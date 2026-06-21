@@ -67,7 +67,9 @@
 - **本週族群榜封面**：`headline`·`winner_sector`+`return`·`top3`·`rotation_note`·`forecast_review_teaser`(開獎 x/3)；排行條第 2 頁。
 - **下週預測榜封面**：同版型、語氣轉未來；`prediction_id`·`evaluation_window`·top3 預測+理由+觀察股；視覺加**虛線/問號**暗示「未發生」，與本週榜一眼區分。
 
-各格式建議左上角加一個系列 icon（放大鏡/帳本/長條圖）做一眼識別。封面 canonical 尺寸 1080×1080，必要時另出 1080×1350 給 IG/Threads（slot 不變、只換 layout）。完整 slot 表見 `.tmp/podcast-format-system/proposals.md`。
+各格式建議左上角加一個系列 icon（放大鏡/帳本/長條圖）做一眼識別。完整 slot 表見 `.tmp/podcast-format-system/proposals.md`。
+
+> ⚠️ **尺寸鐵則（不准再漏）**：**IG / 所有圖卡預設 = `1080×1080`（1:1）**。這是 canonical，技嘉/三集瑞既有卡都是 1:1。只有用戶**明確說**要 4:5 才出 `1080×1350`，長表才出 1080×1654。**做卡前先確認尺寸 = 1:1；render 後逐卡看圖確認內容沒超出卡邊界（1:1 比 4:5 矮 270px，4:5 能塞的內容 1:1 會爆版）。每卡單一概念、寧可多拆一張也不要塞爆。**（2026-06-21 教訓：做估值卡時用了 4:5 還爆版，違反此規範。）
 
 ## 5. 生成 pipeline
 
