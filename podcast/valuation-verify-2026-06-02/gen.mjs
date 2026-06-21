@@ -95,37 +95,40 @@ cards.push(`<div class="card dark"><div class="pad">
 </div></div>`)
 
 const css=`*{margin:0;padding:0;box-sizing:border-box}
-@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700;900&family=Noto+Sans+TC:wght@400;500;700;900&family=IBM+Plex+Mono:wght@500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700;900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap');
+@font-face{font-family:'Gloock';src:url('file:///Users/chenkuichen/.claude/skills/canvas-design/canvas-fonts/Gloock-Regular.ttf');}
+@font-face{font-family:'PlexMono';font-weight:400;src:url('file:///Users/chenkuichen/.claude/skills/canvas-design/canvas-fonts/IBMPlexMono-Regular.ttf');}
+@font-face{font-family:'PlexMono';font-weight:700;src:url('file:///Users/chenkuichen/.claude/skills/canvas-design/canvas-fonts/IBMPlexMono-Bold.ttf');}
 body{background:#b8b1a4;font-family:"Noto Sans TC";padding:30px;display:flex;flex-wrap:wrap;gap:30px}
 .card{width:${S}px;height:${S}px;background:${PAPER};color:${INK};position:relative;overflow:hidden;border:1px solid ${LINE}}
 .card.cover{background:${CREAM}}.card.dark{background:#1C1916;color:${CREAM}}
 .pad{padding:60px 64px;height:100%;display:flex;flex-direction:column;position:relative;z-index:2}
-.rh{display:flex;justify-content:space-between;align-items:baseline;font-family:'IBM Plex Mono';font-size:19px;color:${GRAY}}
-.rh .s{font-family:"Noto Serif TC";font-weight:900;color:${O}}
+.rh{display:flex;justify-content:space-between;align-items:baseline;font-family:'PlexMono';font-size:19px;color:${GRAY}}
+.rh .s{font-family:"Noto Serif TC","Songti TC",serif;font-weight:900;color:${O}}
 .dark .rh{color:#9a8e7c}
-.rf{margin-top:auto;padding-top:22px;border-top:1px solid ${LINE};display:flex;justify-content:space-between;font-family:'IBM Plex Mono';font-size:17px;color:${GRAY}}
+.rf{margin-top:auto;padding-top:22px;border-top:1px solid ${LINE};display:flex;justify-content:space-between;font-family:'PlexMono';font-size:17px;color:${GRAY}}
 .dark .rf{border-top-color:#3a322a;color:#9a8e7c}
-.wm{position:absolute;right:-16px;bottom:36px;font-family:"Noto Serif TC";font-weight:900;font-size:150px;color:rgba(28,25,22,.045);letter-spacing:12px;writing-mode:vertical-rl;z-index:1}
-.h1{font-family:"Noto Serif TC";font-weight:900;font-size:78px;line-height:1.1;margin-top:30px;letter-spacing:1px}.h1 .o{color:${O}}
+.wm{position:absolute;right:-16px;bottom:36px;font-family:"Noto Serif TC","Songti TC",serif;font-weight:900;font-size:150px;color:rgba(28,25,22,.045);letter-spacing:12px;writing-mode:vertical-rl;z-index:1}
+.h1{font-family:"Noto Serif TC","Songti TC",serif;font-weight:900;font-size:78px;line-height:1.1;margin-top:30px;letter-spacing:1px}.h1 .o{color:${O}}
 .lead{font-family:"Noto Sans TC";font-weight:500;font-size:27px;color:${GRAY};line-height:1.6;margin-top:24px}.lead b{color:${INK};font-weight:900}
 /* cover */
-.ckick{margin-top:40px;font-family:'IBM Plex Mono';font-weight:700;font-size:24px;color:${O};letter-spacing:3px}
-.ch1{font-family:"Noto Serif TC";font-weight:900;font-size:130px;line-height:1.02;margin-top:26px;letter-spacing:2px}.ch1 .o{color:${O}}
+.ckick{margin-top:40px;font-family:'PlexMono';font-weight:700;font-size:24px;color:${O};letter-spacing:3px}
+.ch1{font-family:"Noto Serif TC","Songti TC",serif;font-weight:900;font-size:130px;line-height:1.02;margin-top:26px;letter-spacing:2px}.ch1 .o{color:${O}}
 .csub{font-family:"Noto Sans TC";font-weight:500;font-size:34px;color:${GRAY};line-height:1.6;margin-top:40px}.csub b{color:${INK};font-weight:900}
 .chips{display:flex;gap:14px;margin-top:48px;flex-wrap:wrap}
-.chip{font-family:'IBM Plex Mono';font-weight:600;font-size:24px;color:${O};border:1.5px solid ${O};border-radius:30px;padding:12px 26px}
+.chip{font-family:'PlexMono';font-weight:600;font-size:24px;color:${O};border:1.5px solid ${O};border-radius:30px;padding:12px 26px}
 /* steps */
 .steps{margin-top:46px;display:flex;flex-direction:column;gap:30px}
 .step{display:flex;gap:28px;align-items:flex-start}
-.sn{font-family:"Noto Serif TC";font-weight:900;font-size:80px;color:${O};line-height:1}
+.sn{font-family:"Noto Serif TC","Songti TC",serif;font-weight:900;font-size:80px;color:${O};line-height:1}
 .st{font-family:"Noto Sans TC";font-weight:900;font-size:40px}
 .sx{font-family:"Noto Sans TC";font-weight:500;font-size:28px;color:${GRAY};margin-top:8px;line-height:1.5}.sx b{color:${INK};font-weight:900}
 .kbox{margin-top:auto;margin-bottom:8px;background:${PAPER};border:1px solid ${LINE};border-left:5px solid ${O};border-radius:8px;padding:26px 30px;font-family:"Noto Sans TC";font-weight:700;font-size:27px;line-height:1.55}
 /* ruler */
-.rk{margin-top:36px;font-family:'IBM Plex Mono';font-weight:700;font-size:26px;color:${O};letter-spacing:2px}
-.ren{font-family:'IBM Plex Mono';font-weight:700;font-size:60px;color:${GRAY}}
+.rk{margin-top:36px;font-family:'PlexMono';font-weight:700;font-size:26px;color:${O};letter-spacing:2px}
+.ren{font-family:'PlexMono';font-weight:700;font-size:60px;color:${GRAY}}
 .rwhen,.rform{margin-top:44px}
-.rwl{font-family:'IBM Plex Mono';font-weight:700;font-size:22px;color:${O};letter-spacing:1px}
+.rwl{font-family:'PlexMono';font-weight:700;font-size:22px;color:${O};letter-spacing:1px}
 .rwv{font-family:"Noto Sans TC";font-weight:700;font-size:36px;margin-top:12px}
 .rfv{font-family:"Noto Sans TC";font-weight:700;font-size:34px;margin-top:12px;line-height:1.5}.rfv b{color:${O}}
 .rmini{font-family:"Noto Sans TC";font-weight:500;font-size:24px;color:${GRAY}}
@@ -137,15 +140,15 @@ body{background:#b8b1a4;font-family:"Noto Sans TC";padding:30px;display:flex;fle
 /* verify */
 .vrows{margin-top:38px;display:flex;flex-direction:column;gap:20px}
 .vrow{display:flex;align-items:center;gap:24px;border:1px solid ${LINE};border-radius:10px;padding:24px 30px;background:${PAPER}}
-.vn{font-family:"Noto Serif TC";font-weight:900;font-size:42px;width:200px;flex:none}.vn small{font-family:'IBM Plex Mono';font-size:20px;color:${GRAY};margin-left:8px}
+.vn{font-family:"Noto Serif TC","Songti TC",serif;font-weight:900;font-size:42px;width:200px;flex:none}.vn small{font-family:'PlexMono';font-size:20px;color:${GRAY};margin-left:8px}
 .vmid{flex:1}.va{font-family:"Noto Sans TC";font-weight:500;font-size:23px;color:${GRAY}}
-.vb{font-family:'IBM Plex Mono';font-weight:700;font-size:30px;margin-top:4px}.vb.up{color:${O}}.vb.dn{color:${GRAY}}
+.vb{font-family:'PlexMono';font-weight:700;font-size:30px;margin-top:4px}.vb.up{color:${O}}.vb.dn{color:${GRAY}}
 .vck{font-family:"Noto Sans TC";font-weight:900;font-size:44px;flex:none}.vck.up{color:${O}}.vck.dn{color:${GRAY}}
 .honest{margin-top:32px;background:${PAPER};border:1px solid ${LINE};border-left:5px solid ${O};border-radius:8px;padding:24px 30px;font-family:"Noto Sans TC";font-weight:500;font-size:25px;line-height:1.6}.honest b{font-weight:900}
 /* dark quote */
-.qbig{font-family:"Noto Serif TC";font-weight:900;font-size:90px;line-height:1.28;margin-top:60px;letter-spacing:2px}.qbig .o{color:${O}}
+.qbig{font-family:"Noto Serif TC","Songti TC",serif;font-weight:900;font-size:90px;line-height:1.28;margin-top:60px;letter-spacing:2px}.qbig .o{color:${O}}
 .qsub{font-family:"Noto Sans TC";font-weight:500;font-size:30px;color:#C9BCA8;line-height:1.65;margin-top:46px}
 .qask{margin-top:42px;font-family:"Noto Sans TC";font-weight:500;font-size:27px;color:#C9BCA8;line-height:1.6}.qask b{color:${CREAM};font-weight:900}.qask b.o{color:${O}}
-.qbrand{margin-top:auto;font-family:"Noto Serif TC";font-weight:900;font-size:60px}.qbrand .o{color:${O}}`
+.qbrand{margin-top:auto;font-family:"Noto Serif TC","Songti TC",serif;font-weight:900;font-size:60px}.qbrand .o{color:${O}}`
 writeFileSync('/Users/chenkuichen/app/test/.tmp/valuation-verify/cards11.html',`<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><style>${css}</style></head><body>${cards.join('\n')}</body></html>`,'utf8')
 console.log('written cards11.html ·', cards.length, 'cards · 1080x1080')
