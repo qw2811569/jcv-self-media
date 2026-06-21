@@ -37,3 +37,10 @@
 ## 待整理 / 待拍板
 
 見 `stock-reports/report-workflow-system.md §11`（資產備份、小市值門檻、復盤公開、分級鎖法、renderer 進 git、umbrella 命名）。
+
+## 備份 remote（異地備份）
+
+- **私人 repo**：`https://github.com/qw2811569/jcv-self-media`（PRIVATE，branch `main`）。
+- 這是**獨立 repo**，與持倉看板專案完全無關；本專案 root `.gitignore` 排除 `docs/self-media/`，兩邊互不干擾。
+- **內容更新後要備份**：`git -C docs/self-media add -A && git -C docs/self-media commit -m "..." && git -C docs/self-media push`。
+- 用途：版控 + 異地備份 + 未來韭菜之聲 RAG/微調訓練集。
