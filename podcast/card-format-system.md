@@ -60,7 +60,7 @@
 
 ## 4. 封面規範（共用 DNA + 各格式 slot）
 
-共用 DNA：cream `#F6F1E7`／ink `#1C1916`／主橘 `#F4541E`／gray `#857C70`；**漲橘跌灰**；重宋體(Noto Serif TC 900)大標 + IBM Plex Mono/Montserrat 數字；頂列「韭菜之聲 EP.NN · 主題 · 截至X/XX · 頁碼」；淡浮水印；底列「觀念分享 · 非投資建議」。**對帳單與族群榜要補獨立封面**（目前打開就進表，社群第一眼要主結論）。
+共用 DNA：cream `#F4EEE1`／ink `#23201B`／主橘 `#F0501C`／micro `#A99A86`／gloss `#6F665B`／line `#D8CDBA`；**漲橘跌灰**；重宋體(Noto Serif TC 900)大標 + **Gloock 展示數字** + Plex Mono/PlexMonoB 標籤；頂列「韭菜之聲 EP.NN · 主題 · 截至X/XX · 頁碼」；淡浮水印；底列「觀念分享 · 非投資建議」。**對帳單與族群榜要補獨立封面**（目前打開就進表，社群第一眼要主結論）。**完整字型/色票/字距/render 契約見 §4.5（DESIGN LOCK），改卡前必照它。**
 
 - **個股解析封面**：`stock_name`(巨大)·`code`·`industry_tag` pill·`lead_sentence`(母題口吻「高檔，我不追漲最兇的…」)·`headline`(橘)·`kpi×1-2`·`asOf`。內頁序：發生什麼 → 核心數字 → 比較尺 → 下車門檻。
 - **對帳單封面**：巨大 `net_summary`(如 3紅7綠/平均-2.4%)·最佳`best`/最差`worst` ±%·`period`(對帳期間)·`scope_label`·`headline`·`disclosure`；表格移第 2 頁。
@@ -70,6 +70,80 @@
 各格式建議左上角加一個系列 icon（放大鏡/帳本/長條圖）做一眼識別。完整 slot 表見 `.tmp/podcast-format-system/proposals.md`。
 
 > ⚠️ **尺寸鐵則（不准再漏）**：**IG / 所有圖卡預設 = `1080×1080`（1:1）**。這是 canonical，技嘉/三集瑞既有卡都是 1:1。只有用戶**明確說**要 4:5 才出 `1080×1350`，長表才出 1080×1654。**做卡前先確認尺寸 = 1:1；render 後逐卡看圖確認內容沒超出卡邊界（1:1 比 4:5 矮 270px，4:5 能塞的內容 1:1 會爆版）。每卡單一概念、寧可多拆一張也不要塞爆。**（2026-06-21 教訓：做估值卡時用了 4:5 還爆版，違反此規範。）
+
+## 4.5 設計系統契約（DESIGN LOCK · 2026-06-22 三方確立）
+
+> ⚠️ **改任何圖卡 CSS 前必讀本節並逐條對齊。** 歷史教訓：做估值卡時憑記憶手刻 CSS、用了自創色票/字距/字體，用戶反覆「字型跟之前不一樣」。三方診斷（Claude 視覺＋Codex/Qwen code）發現**根因不是單一字體，是整套系統漂掉**。
+> **唯一權威基準檔＝`.tmp/threads-output/ep30-carousel.html`（三集瑞卡）。新卡的 CSS 要從它 derive，不要從零手刻。**
+
+### A. 色票（authoritative :root，禁自創）
+
+| 變數 | 值 | 用途 |
+|---|---|---|
+| cream | `#F4EEE1` | 卡底（暖奶油，**不是** `#F6F1E7`/`#FBF8F1` 那種偏白冷） |
+| ink | `#23201B` | 主文字（暖黑棕，不是純冷黑 `#1C1916`） |
+| orange | `#F0501C` | 證據錨點/重點（沉穩橘，**不是** 偏螢光的 `#F4541E`） |
+| micro | `#A99A86` | 最淡標籤/meta |
+| gloss | `#6F665B` | 次要說明文 |
+| line | `#D8CDBA` | 分隔線/邊框 |
+| 深底卡 | bg `#23201B`、文字 `#F4EEE1` | 金句卡 |
+
+漲橘跌灰；浮水印「韭菜之聲」用 `rgba(35,32,27,.045)`。
+
+### B. 字型（local @font-face + Google Noto，順序有規矩）
+
+```css
+/* ① @import 必在最前(任何普通 rule 之前),否則被瀏覽器忽略→Noto 沒載入 */
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700;900&family=Noto+Sans+TC:wght@500;700;900&display=swap');
+/* ② local 字型檔 ~/.claude/skills/canvas-design/canvas-fonts/ */
+@font-face{font-family:'Gloock';src:url('file://…/Gloock-Regular.ttf');}
+@font-face{font-family:'PlexMono';src:url('file://…/IBMPlexMono-Regular.ttf');}
+@font-face{font-family:'PlexMonoB';src:url('file://…/IBMPlexMono-Bold.ttf');}
+/* ③ 普通 rule 才開始 */
+*{margin:0;padding:0;box-sizing:border-box}
+```
+
+| 角色 | 字型 | 備註 |
+|---|---|---|
+| 主標/股名/章標 | `"Noto Serif TC","Songti TC",serif` **900** | serif **必寫 fallback**，否則沒載到掉黑體 |
+| 副標/hook/收束句 punch | `"Noto Serif TC",serif` **700** | 中間層，**不是 sans、不是全 900**（全 900＝墨豬） |
+| 內文/說明 | `"Noto Sans TC"` 500/700 | body＝`"Noto Sans TC",sans-serif` |
+| **展示數字**（價格/倍數/KPI/舉例算式） | `'Gloock',serif` | 金融感，**禁用等寬 PlexMono 當主數字**（收據感） |
+| 標籤/meta/foot/代號 | `'PlexMono'`(regular) / `'PlexMonoB'`(bold) | 拆兩 family，別靠 font-weight 合成 |
+
+### C. 字距（letter-spacing）
+
+- 封面主標 **8-10px**（如 `.ch1` 9px）；內頁大標 **8px**；**禁 1-2px**（太擠＝沒大氣）。
+- 副標/hook **3px**；浮水印 **16px**（`text-align:center` 時要補同量 `text-indent:16px` 防視覺偏左）。
+- 標籤/foot 0.5-1px。
+
+### D. 版面密度
+
+- **封面簡約**（大標＋副標＋chips＋大量留白 OK）；**內頁豐富、底部不留大塊空白**。
+- 補空用**乾貨**（如「舉例」計算框，數字走 Gloock）——不是放大字級充版面。
+- 每卡單一概念，寧可多拆一張。
+
+### E. Render（截圖前必等字型載完）
+
+```js
+await page.goto(url,{waitUntil:'networkidle'})
+await page.evaluate(async () => {
+  await Promise.all([                       // 明確載入各重量
+    document.fonts.load('900 104px "Noto Serif TC"'),
+    document.fonts.load('700 46px "Noto Serif TC"'),
+    document.fonts.load('500 25px "Noto Sans TC"'),
+    document.fonts.load('40px "Gloock"'),
+    document.fonts.load('700 20px "PlexMonoB"'),
+  ]); await document.fonts.ready
+})
+// deviceScaleFactor:2 截圖 → CJK 大字檔 networkidle+1500ms 還沒載完會截到黑體 fallback
+```
+
+權威 generator 參考：`docs/self-media/podcast/valuation-verify-2026-06-02/gen.mjs` + `render.mjs`。
+
+### F. 改卡自檢（任一中＝還沒對齊）
+
+□ @import 在最前 □ 色票＝§A 不是自創 □ serif 有 fallback □ 大標字距 8-10px □ 副標 serif 700 不是 sans □ 數字 Gloock 不是等寬 □ 不是全 900 □ render 有 `fonts.ready` □ 內頁底部沒留大白 □ 尺寸 1:1。
 
 ## 5. 生成 pipeline
 
