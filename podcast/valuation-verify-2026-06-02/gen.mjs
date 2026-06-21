@@ -14,7 +14,7 @@ cards.push(`<div class="card cover"><div class="pad">
   ${head('01')}
   <div class="ckick">教你自己算估值</div>
   <div class="ch1">股價高，<br><span class="o">不一定貴。</span></div>
-  <div class="csub">用三把尺，算出一檔股票的<br>「上車站」和「<b>下車站</b>」。</div>
+  <div class="csub">跌得多，也不一定便宜。<br>用三把尺，算出<b>上車站、下車站、高壓站</b>。</div>
   <div class="chips"><span class="chip">P/E 本益比</span><span class="chip">P/S 股價營收比</span><span class="chip">P/B 股價淨值比</span></div>
   ${wm}${foot('滑下去 → 一張一把尺')}
 </div></div>`)
@@ -25,9 +25,9 @@ cards.push(`<div class="card"><div class="pad">
   <div class="h1">估值，<span class="o">就兩步。</span></div>
   <div class="steps">
     <div class="step"><div class="sn">①</div><div class="sb"><div class="st">先看現在</div><div class="sx">股價是基本面的<b>幾倍</b>？倍數越高，越靠「高壓站」。</div></div></div>
-    <div class="step"><div class="sn">②</div><div class="sb"><div class="st">再反推</div><div class="sx"><b>合理股價 = 合理倍數 × 基本面</b><br>反推出該在哪裡「下車」。</div></div></div>
+    <div class="step"><div class="sn">②</div><div class="sb"><div class="st">再反推</div><div class="sx"><b>合理股價 = 合理倍數 × 基本面</b><br>先算下車站，別等過站了才想跳車。</div></div></div>
   </div>
-  <div class="kbox">看股性，挑對尺 —— 賺錢的、成長的、資產重的，用的尺不一樣。</div>
+  <div class="kbox">看股性，挑對尺。賺錢穩的看 P/E，衝營收的看 P/S，拼資產的看 P/B。</div>
   ${wm}${foot('先挑尺，再算價')}
 </div></div>`)
 
@@ -40,15 +40,15 @@ const ruler=(p,n,en,what,when,formula)=>`<div class="card"><div class="pad">
   <div class="rform"><div class="rwl">怎麼算</div><div class="rfv">${formula}</div></div>
   ${wm}${foot('一把尺，量一種股性')}
 </div></div>`
-cards.push(ruler('03','一','本益比','看一年<span class="o">賺多少</span>','穩定賺錢、獲利穩定的公司。','合理股價 = 合理本益比 × <b>EPS</b><br><span class="rmini">（EPS＝每股盈餘）</span>'))
-cards.push(ruler('04','二','股價營收比','看一年<span class="o">營收多大</span>','還在衝營收、成長/轉機股（還沒穩定獲利）。','合理股價 = 合理 P/S × <b>每股營收</b><br><span class="rmini">App 找不到？市值 ÷ 近 12 月營收，自己算。</span>'))
-cards.push(ruler('05','三','股價淨值比','看每股<span class="o">家底多厚</span>','景氣循環股、資產重的公司。','合理股價 = 合理 P/B × <b>每股淨值</b><br><span class="rmini">（每股淨值＝公司家底 ÷ 股數）</span>'))
+cards.push(ruler('03','一','本益比','看一年<span class="o">賺多少</span>','穩定賺錢、年年有獲利的公司。','合理股價 = 合理本益比 × <b>EPS</b><br><span class="rmini">P/E = 股價 ÷ EPS。EPS = 每股盈餘，公司每股賺多少。</span>'))
+cards.push(ruler('04','二','股價營收比','看一年<span class="o">營收多大</span>','營收還在衝、獲利還沒穩的成長股或轉機股。','合理股價 = 合理 P/S × <b>每股營收</b><br><span class="rmini">P/S = 股價 ÷ 每股營收 = 市值 ÷ 近 12 月營收。App 沒顯示就自己按。</span>'))
+cards.push(ruler('05','三','股價淨值比','看每股<span class="o">家底多厚</span>','景氣循環股、金融股、資產重的公司。','合理股價 = 合理 P/B × <b>每股淨值</b><br><span class="rmini">P/B = 股價 ÷ 每股淨值。每股淨值 = 股東權益 ÷ 股數。</span>'))
 
 // 6 畫成站牌
 cards.push(`<div class="card"><div class="pad">
   ${head('06')}
   <div class="h1">算出來，<span class="o">畫成站牌。</span></div>
-  <div class="lead">把合理價畫成三段。一眼看出「現在這班車，坐到哪一站了」。</div>
+  <div class="lead">把合理價分成三段。一眼看懂，現在這班車開到哪了。</div>
   <svg viewBox="0 0 960 150" class="stmap">
     <line x1="20" y1="95" x2="940" y2="95" stroke="${LINE}" stroke-width="3"/>
     <circle cx="80" cy="95" r="9" fill="none" stroke="${GRAY}" stroke-width="3"/>
@@ -60,9 +60,9 @@ cards.push(`<div class="card"><div class="pad">
     <defs><pattern id="h2" patternUnits="userSpaceOnUse" width="9" height="9" patternTransform="rotate(45)"><rect width="9" height="9" fill="#F4541E" fill-opacity="0.08"/><line x1="0" y1="0" x2="0" y2="9" stroke="#F4541E" stroke-opacity="0.35" stroke-width="3"/></pattern></defs>
   </svg>
   <div class="zones">
-    <div class="z"><b>上車站</b>＝便宜、估值低，值得排隊。</div>
-    <div class="z"><b class="o">下車安全帶</b>＝合理價，差不多該準備落袋。</div>
-    <div class="z"><b style="color:#C0392B">高壓站</b>＝估值偏貴的<b>風險區</b>。進高壓站不是叫你追，是把手放在「下車鈕」上。</div>
+    <div class="z"><b>上車站</b>＝估值低。可以排隊觀察，別急著追。</div>
+    <div class="z"><b class="o">下車安全帶</b>＝接近合理價。先扣安全帶，手放車門邊。</div>
+    <div class="z"><b style="color:#C0392B">高壓站</b>＝估值偏貴的<b>風險區</b>。進站不是叫你追，是提醒你把手放到下車鈕旁邊。</div>
   </div>
   ${wm}${foot('高壓站是警報器，不是目標價')}
 </div></div>`)
@@ -76,11 +76,11 @@ const ver=[
 cards.push(`<div class="card"><div class="pad">
   ${head('07')}
   <div class="h1">這套尺，<span class="o">準不準？</span></div>
-  <div class="lead">6/2 我用三把尺示範算了 3 檔（<b>範例，不是明牌</b>）。3 週後驗票：</div>
+  <div class="lead">6/2 我用三把尺示範算 3 檔（<b>範例，不是明牌</b>）。到 6/18 驗票：</div>
   <div class="vrows">
   ${ver.map(v=>`<div class="vrow"><div class="vn">${v.n}<small>${v.c}</small></div><div class="vmid"><div class="va">${v.a}</div><div class="vb ${v.up?'up':'dn'}">${v.b} ${v.up?'↗':'↘'}</div></div><div class="vck ${v.up?'up':'dn'}">✓</div></div>`).join('')}
   </div>
-  <div class="honest">往上的進高壓、往下的真回落 —— <b>三檔都被尺量對方向</b>。尺量的是風險位置，不是漲跌保證。</div>
+  <div class="honest">往上走的，進高壓。原本偏貴的，也回落。<b>這次方向有對上</b>。尺量的是風險位置，不是漲跌保證。</div>
   ${wm}${foot('FinMind 6/18 收盤 · 過去驗證不代表未來')}
 </div></div>`)
 
@@ -88,8 +88,8 @@ cards.push(`<div class="card"><div class="pad">
 cards.push(`<div class="card dark"><div class="pad">
   ${head('08')}
   <div class="qbig">魚頭不搶，<br>魚身留自己，<br><span class="o">魚尾給別人搶。</span></div>
-  <div class="qsub">在最高點賣出很難。學會算下車站，<br>就不會抱到大風吹、吹到自己倒大霉。</div>
-  <div class="qask"><b>存起來</b>，下次主力喊單，自己拿三把尺量一量。<br>你手上那一檔 —— <b class="o">現在坐到哪一站了？</b></div>
+  <div class="qsub">最高點很難賣。先算下車站，<br>就比較不會抱到大風吹、吹到自己倒大霉。</div>
+  <div class="qask"><b>存起來</b>。下次有人喊單，先拿三把尺量一下。<br>你手上那一檔，現在開到哪一站：<b class="o">上車站、下車安全帶，還是高壓站？</b></div>
   <div class="qbrand">韭菜之聲<span class="o">.</span></div>
   ${foot('投資有風險 · 自負盈虧')}
 </div></div>`)
