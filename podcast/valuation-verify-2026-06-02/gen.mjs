@@ -5,7 +5,7 @@ import { writeFileSync } from 'node:fs'
 // 既有權威色票(ep30 :root)
 const O='#F0501C', INK='#23201B', CREAM='#F4EEE1', MICRO='#A99A86', GLOSS='#6F665B', LINE='#D8CDBA', GRAYBG='#E4DACA'
 const S=1080
-const head=(p)=>`<div class="meta"><span><b>韭菜之聲</b> · 估值三把尺</span><span class="pg">${p} / 08</span></div>`
+const head=(p)=>`<div class="meta"><span><b>韭菜之聲</b> · 估值三把尺</span><span class="pg">${p} / 09</span></div>`
 const foot=(l)=>`<div class="foot"><span>${l}</span><span>觀念分享 · 非投資建議</span></div>`
 const wm=`<div class="wm">韭菜之聲</div>`
 const cards=[]
@@ -72,14 +72,24 @@ cards.push(`<div class="card"><div class="layer">
   ${wm}${foot('高壓站是警報器，不是目標價')}
 </div></div>`)
 
-// 07 驗票
-const ver=[
-  {n:'台燿',c:'6274',a:'6/2 接近高壓',f:'1705',t:'1835',up:true,m:'進高壓站'},
-  {n:'立隆電',c:'2472',a:'6/2 已在高壓',f:'392',t:'402',up:true,m:'仍守高壓'},
-  {n:'頎邦',c:'6147',a:'6/2 過站偏貴',f:'285.5',t:'252',up:false,m:'真的回落'},
-]
+// 07 6/2 原圖存證(放在驗票前,形成 6/2 預測→6/18 驗票 證據鏈)
 cards.push(`<div class="card"><div class="layer">
   ${head('07')}
+  <div class="peb">6/2 原始紀錄 · THREADS</div>
+  <div class="chap">這條線，<span class="o">6/2</span> 就畫了。</div>
+  <div class="pwrap"><img class="pimg" src="file:///Users/chenkuichen/app/test/docs/self-media/podcast/valuation-verify-2026-06-02/6-2-threads-原圖.jpg"></div>
+  <div class="pcap">6/2 發在 Threads、帳號後來被誤封，原檔搬來 IG 補存證。圖中「5月待公布」是 6/2 當下、原圖不重算。<b class="o">下一頁 6/18 驗票：到站還是翻車？</b></div>
+  ${wm}${foot('沒有重算依據，就不硬畫新站')}
+</div></div>`)
+
+// 08 驗票
+const ver=[
+  {n:'頎邦',c:'6147',a:'6/2 過站偏貴',f:'285.5',t:'252',up:false,m:'真的回落'},
+  {n:'立隆電',c:'2472',a:'6/2 已在高壓',f:'392',t:'402',up:true,m:'仍守高壓'},
+  {n:'台燿',c:'6274',a:'6/2 接近高壓',f:'1705',t:'1835',up:true,m:'進高壓站'},
+]
+cards.push(`<div class="card"><div class="layer">
+  ${head('08')}
   <div class="chap">這套尺，<span class="o">準不準？</span></div>
   <div class="lead2">6/2 我用三把尺示範算 3 檔（<b>範例，不是明牌</b>）。到 6/18 驗票：</div>
   <div class="vrows">
@@ -89,9 +99,9 @@ cards.push(`<div class="card"><div class="layer">
   ${wm}${foot('FinMind 6/18 收盤 · 過去驗證不代表未來')}
 </div></div>`)
 
-// 08 金句(深底)
+// 09 金句(深底)
 cards.push(`<div class="card dark"><div class="layer">
-  ${head('08')}
+  ${head('09')}
   <div class="qbig">魚頭不搶，<br>魚身留自己，<br><span class="o">魚尾給別人搶。</span></div>
   <div class="qsub">最高點很難賣。先算下車站，就比較不會抱到大風吹、吹到自己倒大霉。</div>
   <div class="qask"><b>存起來。</b>下次有人喊單，先拿三把尺量一下。你手上那一檔，現在開到哪一站：<span class="o">上車站、下車安全帶，還是高壓站？</span></div>
@@ -168,6 +178,11 @@ body{background:#cfc8ba;font-family:"Noto Sans TC",sans-serif;padding:40px;displ
 .arr{font-family:'PlexMono';font-size:26px;color:${MICRO}}
 .vm{font-family:'PlexMonoB';font-size:20px;letter-spacing:.5px;margin-left:6px}
 .vm.up,.arr.up{color:${O}}.vm.dn,.arr.dn{color:${GLOSS}}
+/* 07 6/2 原圖存證 */
+.peb{margin-top:30px;font-family:'PlexMonoB';font-size:21px;color:${O};letter-spacing:3px}
+.pwrap{position:relative;flex:1;display:flex;align-items:center;justify-content:center;margin-top:18px;min-height:0}
+.pimg{height:100%;max-height:620px;width:auto;border:1px solid ${LINE};box-shadow:0 12px 32px rgba(35,32,27,.14);background:#fff}
+.pcap{font-family:"Noto Sans TC";font-weight:500;font-size:23px;color:${GLOSS};line-height:1.55;margin-top:18px}.pcap b{font-weight:900}.pcap .o{color:${O};font-weight:900}
 /* 08 dark quote */
 .qbig{font-family:"Noto Serif TC",serif;font-weight:700;font-size:78px;letter-spacing:7px;line-height:1.3;margin-top:54px}.qbig .o{font-weight:900;color:${O}}
 .qsub{font-family:"Noto Sans TC";font-weight:500;font-size:25px;color:#b7ab98;line-height:1.55;margin-top:36px}
