@@ -45,8 +45,8 @@ const ruler=(p,n,what,en,when,big,mini,eg)=>`<div class="card"><div class="layer
   <div class="eg"><div class="egl">舉例</div><div class="egv">${eg}</div></div>
   ${wm}${foot('一把尺，量一種股性')}
 </div></div>`
-cards.push(ruler('03','一','看一年<span class="o">賺多少</span>','本益比 P/E','穩定賺錢、年年有獲利的公司。','合理股價 = 合理本益比 × <b>EPS</b>','P/E = 股價 ÷ EPS。EPS = 每股盈餘，公司每股賺多少。','一檔 EPS <span class="n">10</span> 元，你覺得合理本益比 <span class="n">15</span> 倍，<br>合理股價就是 <span class="n">10</span>×<span class="n">15</span> = <b class="n">150</b> 元。'))
-cards.push(ruler('04','二','看一年<span class="o">營收多大</span>','股價營收比 P/S','營收還在衝、獲利還沒穩的成長股或轉機股。','合理股價 = 合理 P/S × <b>每股營收</b>','P/S = 股價 ÷ 每股營收 = 市值 ÷ 近 12 月營收。App 沒顯示就自己按。','每股營收 <span class="n">20</span> 元，給它合理 P/S <span class="n">3</span> 倍，<br>合理股價就是 <span class="n">20</span>×<span class="n">3</span> = <b class="n">60</b> 元。'))
+cards.push(ruler('03','一','看一年<span class="o">賺多少</span>','本益比 P/E','穩定賺錢、年年有獲利的公司。','合理股價 = 合理本益比 × <b>EPS</b>','P/E = 股價 ÷ EPS。EPS = 公司一年每股賺多少錢，App 基本資料直接有。','一檔 EPS <span class="n">10</span> 元，你覺得合理本益比 <span class="n">15</span> 倍，<br>合理股價就是 <span class="n">10</span>×<span class="n">15</span> = <b class="n">150</b> 元。'))
+cards.push(ruler('04','二','看一年<span class="o">營收多大</span>','股價營收比 P/S','營收還在衝、獲利還沒穩的成長股或轉機股。','合理股價 = 合理 P/S × <b>每股營收</b>','P/S = 股價 ÷ 每股營收。每股營收 = 公司一年每股做多少生意，App 沒列就用 市值 ÷ 近一年營收 自己算。','每股營收 <span class="n">20</span> 元，給它合理 P/S <span class="n">3</span> 倍，<br>合理股價就是 <span class="n">20</span>×<span class="n">3</span> = <b class="n">60</b> 元。'))
 cards.push(ruler('05','三','看每股<span class="o">家底多厚</span>','股價淨值比 P/B','景氣循環股、金融股、資產重的公司。','合理股價 = 合理 P/B × <b>每股淨值</b>','P/B = 股價 ÷ 每股淨值。每股淨值 = 公司還完債後、每股分到的家底，App 基本資料直接有，不用自己算。','每股淨值 <span class="n">30</span> 元，給它合理 P/B <span class="n">1.5</span> 倍，<br>合理股價就是 <span class="n">30</span>×<span class="n">1.5</span> = <b class="n">45</b> 元。'))
 
 // 06 站牌
