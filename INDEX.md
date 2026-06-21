@@ -1,0 +1,39 @@
+# 韭菜之聲 · 自媒體內容總入口（self-media）
+
+> ⚠️ **local-only · 不進 git / 不上 VM**（用戶 2026-06-20）。本目錄＝奎叔自媒體**內容 + 內容規範**，用專案能力產出但不污染專案進度。找自媒體任何東西，先看這份。
+> 最後更新：2026-06-20
+
+## git/VM 三層邊界（鐵則）
+
+| 層 | 進 git？ | 例子 |
+|---|---|---|
+| 能力 capability | ✅ tracked | FinMind adapters、generic renderer、cron、`docs/podcast/` 資料引擎 spec（tracking-universe/validation-spec/production-guideline） |
+| 內容 content | ❌ local-only（root `.gitignore`） | 本目錄全部、podcast 圖卡、個股報告 PDF/JPG |
+| 暫存 scratch | ❌ `.tmp/` | 三方 log、render debug |
+
+## 內容 tracks
+
+| track | 入口 / 規範 | trigger | 產出 |
+|---|---|---|---|
+| **Podcast 圖卡** | `docs/podcast/INDEX.md` + `docs/podcast/card-format-system.md`（local-only） | 「做這集圖卡 / 做最新一集 podcast」 | 個股解析/對帳單/族群榜圖卡、預測→開獎 ledger |
+| **個股深度報告** | `docs/self-media/stock-reports/report-workflow-system.md`（local-only） | 「做一份個股深度報告 / 做成神達那種報告」 | 多頁 PDF/JPG → Notion DB「韭菜之聲·個股深度報告」 |
+| 未來 track | 另定 `docs/self-media/<track>/INDEX.md` | 先定 trigger/folder/archive | — |
+
+## 導流漏斗（Qwen）
+
+頂端流量（Shorts/Threads/圖卡）→ 中端信任（Podcast）→ 底端變現黏著（深度報告 + 月考對帳 + 社群）。共用韭菜之聲視覺/語氣 DNA，資訊密度由上到下遞增。
+
+## 資料引擎（tracked＝能力，不在本目錄但相依）
+
+- `docs/podcast/tracking-universe.md` — 唯一權威 10 檔追蹤池（PR 才能改）
+- `docs/podcast/stock-tracking-and-strategy-validation-spec.md` — 追蹤/驗證資料系統
+- `docs/podcast/podcast-production-guideline.md` — 逐字稿三段規範
+- cron（VM）、FinMind/TWSE adapters
+
+## legacy paths（已 gitignore，新內容不再放這）
+
+`docs/feigu-report/`（神達報告）· `docs/ep28-圖卡/` · `docs/ep29-圖卡/` · `docs/ep30-podcast/` · `docs/podcast/INDEX.md` · `docs/podcast/card-format-system.md`
+
+## 待整理 / 待拍板
+
+見 `stock-reports/report-workflow-system.md §11`（資產備份、小市值門檻、復盤公開、分級鎖法、renderer 進 git、umbrella 命名）。

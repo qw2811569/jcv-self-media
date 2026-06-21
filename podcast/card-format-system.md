@@ -1,0 +1,92 @@
+# 韭菜之聲 Podcast 圖卡格式系統（cover 規範 + 每週節奏 + 預測命中 loop + 生成 pipeline）
+
+> ⚠️ **local-only · 不進 git / 不上 VM**（用戶 2026-06-20）。本檔是 podcast **內容規劃**，已 gitignore、不放進專案決策日誌（避免污染專案進度）。用專案能力（FinMind / tracking-universe / render）產出，內容留本機。入口：`docs/podcast/INDEX.md`。
+
+- 日期：2026-06-20
+- 狀態：內容規劃（三方收斂 + 奎叔拍板 3 項）· **非專案 decision**
+- 來源：用戶從 EP28/29/30 歸納固定格式，要求制定封面規範與每週節奏
+- 三方提案彙整：`.tmp/podcast-format-system/proposals.md`
+- **統整入口**：`docs/podcast/INDEX.md`（所有 podcast 文件/資產的單一地圖）
+
+---
+
+## 0. 與既有 `docs/podcast/` 系統的關係（先讀，避免重複）
+
+本決議是**圖卡（社群輪播）層**的格式規範，**疊在既有 podcast 系統之上、不取代它**：
+
+| 既有權威文件 | 管什麼 | 本決議的關係 |
+|---|---|---|
+| `docs/podcast/podcast-production-guideline.md` | 節目**逐字稿/音檔**製作（固定三段：大盤週報／10 檔追蹤／持倉動作、tone、工作流） | 圖卡從逐字稿衍生；三段內容 → 對應圖卡格式 |
+| `docs/podcast/tracking-universe.md` | **唯一權威 10 檔追蹤池**（label/估值法/status/下車訊號，cron/dashboard 讀它，PR 才能改） | 「每週對帳單」圖卡標的池**直接讀此檔**，不另立清單 |
+| `docs/podcast/stock-tracking-and-strategy-validation-spec.md` | 追蹤/驗證資料系統（週一/三/五資料交付、signal_score、回測命中率≥48%） | 族群榜/對帳單圖卡的數據來源 |
+
+**命中率分兩種別混**：validation-spec 的命中率是**內部回測**（策略好不好）；本決議「族群預測榜命中」是**對外社群 track record**（週五喊→下週三開獎）。兩套分開。
+**節奏對齊**：validation-spec §7 週一/三/五＝**資料文件**交付節奏；本決議週三/週五＝**podcast 集數＋圖卡發佈**節奏，消費既有資料文件，不衝突。
+
+## 1. 內容格式分類（3 大家族 + 2 附屬 = 5 種可生產出物）
+
+| canonical | 中文 | 用途 | 產出 | 對應 |
+|---|---|---|---|---|
+| `stock_deep_dive` | 個股解析 | 單檔完整邏輯/風險/下車門檻 | 1 封面 + 3-5 內頁 | EP29 技嘉、EP30 三集瑞 |
+| `weekly_scorecard` | 每週對帳單 | 固定追蹤池報酬+紀律回顧 | 1 封面 + 1-2 明細 | EP28 |
+| `sector_board.actual` | 本週族群榜 | 實際族群輪動 + 開獎 | 1 封面 + 1 排行榜(+開獎頁) | EP29 本週族群榜 |
+| `sector_board.forecast` | 下週預測榜 | 族群榜的預測變體（非第 4 家族） | 1 封面 + 1 預測榜 | 新 |
+| `stock_monthly_review` | 個股月考（附屬） | 個股解析事後 1 個月回測，避免「放煙火只講不追蹤」 | 1 頁，併入月底對帳單 | 新（奎叔加） |
+| `quote_meme` | 韭菜語錄/迷因卡（附屬） | 逐字稿萃取奎叔幹話/散戶心聲，低成本引流 | 純文字卡 | 新（奎叔加） |
+
+**關鍵決定**：「下週預測榜」是 `sector_board` 的時間變體，**不獨立成第 4 家族**——預測榜與實際榜必須共用同一套族群分類、排名欄位、命中率結算規則，拆開會資料重複、命中率各說各話。
+
+## 2. 每週節奏（一週 2 集，深度＋數據綁同天，避免純數據疲乏）
+
+| 集 | 定位 | 固定圖卡 | 可選 |
+|---|---|---|---|
+| **週三** | 開獎 + 實際輪動 | `sector_board.actual` + 開獎(上週五預測命中 x/3) | 逐字稿深講某檔才加 `stock_deep_dive` |
+| **週五** | 預測 + 對帳 | `sector_board.forecast` + `weekly_scorecard` | 本集主軸是一檔股票時 `stock_deep_dive` 可為主輪播 |
+
+- `stock_deep_dive` **不硬性每週**，逐字稿真的深講一檔才生（否則湊數）。
+- 月底那集的 `weekly_scorecard` 併入 `stock_monthly_review`（個股月考回測）。
+
+## 3. 預測 → 開獎 loop（凍結 + 誠實）
+
+```
+週五(N) 收盤後：產 sector_board.forecast，frozen prediction_id（top3 族群 + 理由 + 觀察股 + 資料時間）
+週三(N+1) 收盤後：產 sector_board.actual + 開獎，吃同一套族群分類比對
+```
+
+- **結算窗誠實**：週五→下週三只有 ~3 個交易日。圖上可叫「下週預測榜」，但帳本欄位寫死 `evaluation_window = Fri close → next Wed close`；**禁止結算時偷換成整週挑漂亮數字**。（可另存 `final_check = next Friday close` 但主命中率固定用週三開獎。）
+- **命中規則（拒灌水）**：週五只預測 **top3**；命中 = 實際榜進**全市場 Top5**（`hit@5` 主規則）**或**漲幅贏 TAIEX 同期 ≥ 2pp（alpha 輔）。主標只顯示嚴格 `hit@5 = x/3`，擦邊(top10)不算。
+- **累積戰績**：輪播末頁「近 N 週命中 X 次／勝率 X%」等寬進度條，**敢秀真實勝率**（真 40% > 灌水 90%）。
+- **預測失準當內容**：連續失準就做一期「奎叔覆盤：這週被巴，問題在哪」——散戶最怕裝神，認錯反而圈粉。
+
+## 4. 封面規範（共用 DNA + 各格式 slot）
+
+共用 DNA：cream `#F6F1E7`／ink `#1C1916`／主橘 `#F4541E`／gray `#857C70`；**漲橘跌灰**；重宋體(Noto Serif TC 900)大標 + IBM Plex Mono/Montserrat 數字；頂列「韭菜之聲 EP.NN · 主題 · 截至X/XX · 頁碼」；淡浮水印；底列「觀念分享 · 非投資建議」。**對帳單與族群榜要補獨立封面**（目前打開就進表，社群第一眼要主結論）。
+
+- **個股解析封面**：`stock_name`(巨大)·`code`·`industry_tag` pill·`lead_sentence`(母題口吻「高檔，我不追漲最兇的…」)·`headline`(橘)·`kpi×1-2`·`asOf`。內頁序：發生什麼 → 核心數字 → 比較尺 → 下車門檻。
+- **對帳單封面**：巨大 `net_summary`(如 3紅7綠/平均-2.4%)·最佳`best`/最差`worst` ±%·`period`(對帳期間)·`scope_label`·`headline`·`disclosure`；表格移第 2 頁。
+- **本週族群榜封面**：`headline`·`winner_sector`+`return`·`top3`·`rotation_note`·`forecast_review_teaser`(開獎 x/3)；排行條第 2 頁。
+- **下週預測榜封面**：同版型、語氣轉未來；`prediction_id`·`evaluation_window`·top3 預測+理由+觀察股；視覺加**虛線/問號**暗示「未發生」，與本週榜一眼區分。
+
+各格式建議左上角加一個系列 icon（放大鏡/帳本/長條圖）做一眼識別。封面 canonical 尺寸 1080×1080，必要時另出 1080×1350 給 IG/Threads（slot 不變、只換 layout）。完整 slot 表見 `.tmp/podcast-format-system/proposals.md`。
+
+## 5. 生成 pipeline
+
+```
+transcript.md → classify(依日期+內容) → fetch/compute 市場資料 → 寫 data snapshot
+  → 填 template slot → Playwright render → 匯出 docs/epXX-圖卡/
+```
+
+- 模板拆 `templates/*.html`（共 4 封面型 + 內頁型），每張圖一個 JSON data。
+- 命中率帳本 `sector-predictions.json`：每筆 frozen 預測 + settlement（開獎只能填 settlement，禁止回頭改預測）。奎叔以後不用記上週五講了啥，系統自動開獎。
+- 最小落地順序：① `sector-predictions.json` + `sector-snapshots/` ② 族群榜 actual/forecast/review 三模板（週三週五 loop 核心）③ 對帳單封面（EP28 表格改內頁）④ 個股解析 template 化。
+
+## 6. 奎叔拍板（2026-06-20）
+
+1. **對帳單追蹤池 ＝ `docs/podcast/tracking-universe.md` 那 10 檔**（既定追蹤池，非「持倉 vs 模擬」問題；該檔為唯一權威清單、PR 才能改，本決議不另列清單避免兩份打架）。三組來源去重 10 檔：創意圖卡 4（欣興 3037／日月光 3711／南電 8046／景碩 3189）、真重疊 4（緯創 3231／營邦 3693／緯穎 6669／英業達 2356）、5-28 A 級 3（技嘉 2376／緯創 3231 重複／宏捷科 8086）＝**緯創雙來源去重共 10 檔**。奎叔實際建倉者標 `持倉` badge；利益揭露、非買賣建議。
+2. **附屬格式兩個都加**：`stock_monthly_review`（個股月考）+ `quote_meme`（迷因/金句卡）。
+3. **Hook 句 = AI 生草稿、奎叔微調**（不全自動、不純手寫）。
+
+## 7. 後續
+
+- 待做：建 `templates/*.html` + `render-template.mjs` 通用渲染 + `sector-predictions.json` schema + classify 邏輯。
+- 族群分類 taxonomy 需自建（FinMind/TWSE 沒有現成「奎叔族群」分組）——預測榜與實際榜共用此 taxonomy。
