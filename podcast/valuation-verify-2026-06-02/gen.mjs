@@ -89,9 +89,9 @@ cards.push(`<div class="card dark"><div class="pad">
   ${head('08')}
   <div class="qbig">魚頭不搶，<br>魚身留自己，<br><span class="o">魚尾給別人搶。</span></div>
   <div class="qsub">在最高點賣出很難。學會算下車站，<br>就不會抱到大風吹、吹到自己倒大霉。</div>
-  <div class="qask"><b>存起來</b>，下次主力喊單，自己拿三把尺量。<br>手上哪檔讓你焦慮？<b class="o">留言代號</b>，下集幫你量。</div>
+  <div class="qask"><b>存起來</b>，下次主力喊單，自己拿三把尺量一量。<br>你手上那一檔 —— <b class="o">現在坐到哪一站了？</b></div>
   <div class="qbrand">韭菜之聲<span class="o">.</span></div>
-  ${foot('觀念分享 · 非投資建議')}
+  ${foot('投資有風險 · 自負盈虧')}
 </div></div>`)
 
 const css=`*{margin:0;padding:0;box-sizing:border-box}
