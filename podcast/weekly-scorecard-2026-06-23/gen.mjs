@@ -40,23 +40,24 @@ body{background:#cfc8ba;font-family:"Noto Sans TC",sans-serif;padding:40px}
 .layer{padding:60px 64px;height:100%;display:flex;flex-direction:column;position:relative;z-index:2}
 .wm{position:absolute;left:0;right:0;top:46%;text-align:center;font-family:"Noto Sans TC";font-weight:900;font-size:150px;letter-spacing:14px;text-indent:14px;color:rgba(35,32,27,.05);z-index:0}
 .eb{font-family:"Noto Sans TC";font-weight:900;font-size:24px;color:${O};letter-spacing:.5px;line-height:1.5}
-.title{font-family:"Noto Sans TC";font-weight:900;font-size:116px;letter-spacing:2px;line-height:1;margin-top:10px;padding-left:22px;border-left:13px solid ${O}}
-.hr{height:4px;background:${O};margin:26px 0 8px}
-.grp{margin-top:30px}
+.title{font-family:"Noto Sans TC";font-weight:900;font-size:104px;letter-spacing:2px;line-height:1;margin-top:8px;padding-left:22px;border-left:13px solid ${O}}
+.hr{height:4px;background:${O};margin:22px 0 6px}
+.grp{margin-top:22px}
 .gh{display:flex;align-items:baseline;gap:16px;padding-left:16px;border-left:8px solid ${O}}
 .gt{font-family:"Noto Sans TC";font-weight:900;font-size:44px;letter-spacing:1px}
 .gp{font-family:"Noto Sans TC";font-weight:700;font-size:22px;color:${GLOSS};letter-spacing:.5px}
 .gsrc{font-family:"Noto Sans TC";font-weight:500;font-size:21px;color:${MICRO};letter-spacing:.5px;margin:8px 0 6px 24px}
-.tr{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 4px;border-bottom:1px solid ${LINE}}
+.tr{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 4px;border-bottom:1px solid ${LINE}}
 .tn{display:flex;align-items:center;gap:13px;font-family:"Noto Sans TC";font-weight:900;font-size:46px;letter-spacing:1px}
 .tc{font-family:"Noto Sans TC";font-weight:500;font-size:22px;color:${MICRO};letter-spacing:.5px}
 .ttag{font-family:"Noto Sans TC";font-weight:900;font-size:18px;color:#fff;background:${O};border-radius:7px;padding:6px 12px;letter-spacing:.5px}
 .thold{font-family:"Noto Sans TC";font-weight:700;font-size:18px;color:${GLOSS};border:1.5px solid ${LINE};border-radius:7px;padding:4px 12px;letter-spacing:1px}
 .tv{flex:none}
 .ret{font-family:"Noto Sans TC";font-weight:900;font-size:52px;line-height:.95;letter-spacing:0}.ret small{font-size:30px}
-.legend{margin-top:auto;padding-top:22px;border-top:1px solid ${LINE};text-align:center}
+.legend{margin-top:auto;padding-top:20px;border-top:1px solid ${LINE};text-align:center}
+.lgpill{margin-bottom:10px}
+.lgpill .b{font-family:"Noto Sans TC";font-weight:700;font-size:18px;color:${GLOSS};border:1.5px solid ${LINE};border-radius:7px;padding:4px 13px;letter-spacing:1px}
 .lg1{font-family:"Noto Sans TC";font-weight:700;font-size:22px;color:${INK};line-height:1.5}
-.lg1 .b{font-family:"Noto Sans TC";font-weight:700;font-size:18px;color:${GLOSS};border:1.5px solid ${LINE};border-radius:7px;padding:3px 11px;letter-spacing:1px}
 .lg2{font-family:"Noto Sans TC";font-weight:500;font-size:19px;color:${MICRO};letter-spacing:1px;margin-top:12px}
 </style></head><body>
 <div class="card"><div class="layer">
@@ -65,7 +66,8 @@ body{background:#cfc8ba;font-family:"Noto Sans TC",sans-serif;padding:40px}
   <div class="hr"></div>
   ${groups.map(grp).join('')}
   <div class="legend">
-    <div class="lg1"><span class="b">持倉</span> ＝ 我已自行建倉的部位，利益揭露、非買賣建議，進出與停損紀律見本集 Podcast</div>
+    <div class="lgpill"><span class="b">持倉</span></div>
+    <div class="lg1">＝ 我已自行建倉的部位，利益揭露、非買賣建議，進出與停損紀律見本集 Podcast</div>
     <div class="lg2">未扣成本 · 陪跑非帶單 · 過去績效不代表未來 · 非投資建議</div>
   </div>
   <div class="wm">韭菜之聲</div>
