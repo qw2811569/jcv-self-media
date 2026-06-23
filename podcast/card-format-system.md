@@ -162,6 +162,7 @@ await page.evaluate(async () => {
 6. **組內順序照既有卡**,不自行重排。漲橘跌灰。**字型 = 黑體 Noto Sans TC 900（標題/族群名/股名/報酬數字全黑體）——對帳單自己一套,不是 §4.5 個股卡的重宋體+Gloock!**（教訓:Claude 把個股卡的 serif+Gloock 套到對帳單,被抓兩次:先整版格式錯、改對格式後字型又套錯系統。對帳單=資料記分卡=黑體;個股/估值卡=敘事=重宋體+Gloock,兩套別混。）
 7. **禁止**：不要自己加「分級回顧 / 主攻 vs Watch」卡或任何 tracking-universe 內部 status 的對外呈現——那是內部分類,不是對帳格式。
 8. **驗證**：數字要驗「格式/口徑對不對」(對照既有卡同日重算),不是只驗「自己跟自己算一致」。權威 generator：`weekly-scorecard-2026-06-23/gen.mjs`。
+9. **長卡必量 overflow,不准只看縮圖**（2026-06-23 教訓:對帳單長卡 footer 被 `overflow:hidden` 切 61px,我只看縮圖沒抓到）。render 後必跑 Playwright 量 `layer.scrollHeight` vs `clientHeight`(或 legend `getBoundingClientRect().bottom` vs 卡高),**overflow 必為 0 且 footer 留 ≥25px 底邊距**才算過;並 crop 原圖底部(非縮圖)用眼睛確認 footer 三行(持倉 pill 置中 / 說明 / 免責)完整沒切。縮圖會把底部跑版糊掉。
 
 ## 5. 生成 pipeline
 
