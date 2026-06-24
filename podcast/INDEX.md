@@ -44,3 +44,5 @@
 
 1. 各集圖卡輸出命名/位置不一致（`docs/ep28-圖卡` vs `docs/ep30-podcast`）→ 是否統一成 `docs/podcast/epNN-<topic>/` 或 `docs/podcast/YYYY-MM-DD/cards/`（**需用戶定，會動 git-tracked 目錄**）。
 2. 圖卡 HTML 原始檔在 `.tmp/`（ephemeral）→ 建議移進 git（`docs/podcast/templates/` 或 `assets/`）。
+
+- [奎叔口吻規範 voice-profile](voice-profile-奎叔.md) — 寫逐字稿前必讀:人設/誠實三段/比喻禁用表/每週節奏
