@@ -29,7 +29,7 @@
 | EP28 | `docs/self-media/podcast/ep28/` | 每週對帳單 + SpaceX + 金句 |
 | EP29 | `docs/self-media/podcast/ep29/` | 技嘉個股解析 + 本週族群榜 + 停利SOP + 金句 |
 | EP30 | `docs/self-media/podcast/ep30/`（含 draft / research / title-and-description） | 三集瑞個股解析 + 可轉債 |
-| EP31 | `docs/self-media/podcast/ep31/`（完整版 mp3 / 逐字稿 / 短影音 / 16 張 IG 圖卡） | 主力做局 + 投資vs投機 + 投信買盤 + 族群榜 |
+| EP31 | `docs/self-media/podcast/ep31/`：完整版 mp3 / 逐字稿 / 短影音；圖卡**按系列分夾** `主力做局/`(6)、`投信買盤/`(6)、`投資vs投機/`(3) + 族群榜(單張留 root) | 主力做局 + 投資vs投機 + 投信買盤 + 族群榜 |
 
 ## 🎨 圖卡 HTML 原始檔與 render 腳本
 
