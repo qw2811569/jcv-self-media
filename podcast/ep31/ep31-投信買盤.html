@@ -1,0 +1,195 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700;900&family=Noto+Sans+TC:wght@500;700;900&display=swap');
+@font-face{font-family:'Gloock';src:url('file:///Users/chenkuichen/.claude/skills/canvas-design/canvas-fonts/Gloock-Regular.ttf');}
+@font-face{font-family:'PlexMono';src:url('file:///Users/chenkuichen/.claude/skills/canvas-design/canvas-fonts/IBMPlexMono-Regular.ttf');}
+@font-face{font-family:'PlexMonoB';src:url('file:///Users/chenkuichen/.claude/skills/canvas-design/canvas-fonts/IBMPlexMono-Bold.ttf');}
+:root{--cream:#F4EEE1;--ink:#23201B;--o:#F0501C;--micro:#A99A86;--line:#D8CDBA;--gloss:#6F665B;--gray:#E4DACA;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--line);font-family:"Noto Sans TC",sans-serif;padding:40px;display:flex;flex-wrap:wrap;gap:40px;}
+.card{width:1080px;height:1080px;background:var(--cream);color:var(--ink);position:relative;overflow:hidden;padding:58px 70px;display:flex;flex-direction:column;}
+.wm{position:absolute;left:0;right:0;top:45%;text-align:center;font-family:"Noto Serif TC","Songti TC",serif;font-weight:900;font-size:122px;letter-spacing:16px;text-indent:16px;color:rgba(35,32,27,.045);z-index:0;}
+.meta{display:flex;justify-content:space-between;align-items:baseline;font-family:'PlexMono',monospace;font-size:20px;color:var(--micro);letter-spacing:1px;z-index:3;}
+.meta b{font-family:"Noto Sans TC";font-weight:900;color:var(--ink);letter-spacing:2px;}
+.meta .ix{color:var(--o);}
+.foot{margin-top:auto;padding-top:16px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:24px;font-family:'PlexMono';font-size:17px;color:var(--micro);letter-spacing:.5px;z-index:3;}
+.foot b{font-family:'PlexMonoB';color:var(--gloss);}
+.chap{font-family:"Noto Serif TC","Songti TC",serif;font-weight:900;font-size:53px;line-height:1.18;letter-spacing:8px;margin-top:28px;z-index:3;}
+o,.o{color:var(--o);font-weight:900;}
+.copy{font-family:"Noto Sans TC",sans-serif;font-weight:500;font-size:29px;line-height:1.58;color:var(--ink);z-index:3;}
+.copy b{font-weight:900;}
+.warn{background:rgba(240,80,28,.07);border-left:4px solid var(--o);border-radius:8px;padding:18px 22px;z-index:3;}
+.warn .p{font-family:"Noto Sans TC";font-weight:700;font-size:24px;line-height:1.5;color:var(--ink);}
+
+/* ===== Card 1 封面 ===== */
+.cv .body{flex:1;display:flex;flex-direction:column;justify-content:center;z-index:3;}
+.cv .lead{font-family:'PlexMono';font-size:21px;color:var(--gloss);letter-spacing:.5px;margin-bottom:24px;line-height:1.55;}
+.cv .kicker{font-family:'PlexMonoB';font-size:22px;color:var(--o);letter-spacing:1px;margin-bottom:18px;}
+.cv .title{font-family:"Noto Serif TC","Songti TC",serif;font-weight:900;font-size:89px;line-height:1.12;letter-spacing:9px;color:var(--ink);max-width:940px;}
+.cv .hook{font-family:"Noto Serif TC",serif;font-weight:700;font-size:48px;line-height:1.32;letter-spacing:3px;color:var(--ink);margin-top:34px;max-width:930px;}
+.cv .anchor{margin-top:48px;display:flex;align-items:center;gap:16px;z-index:3;flex-wrap:wrap;}
+.cv .anchor .pill{font-family:'PlexMonoB';font-size:22px;color:var(--o);letter-spacing:.8px;border:1.5px solid var(--o);border-radius:26px;padding:10px 17px;white-space:nowrap;}
+
+/* ===== Concept card ===== */
+.concept .content{flex:1;display:flex;flex-direction:column;justify-content:center;gap:28px;z-index:3;}
+.concept .copy{font-size:29px;}
+.concept .rule{display:flex;align-items:flex-start;gap:18px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:22px 0;z-index:3;}
+.concept .rule .no{font-family:'Gloock',serif;font-size:72px;line-height:.9;color:var(--o);flex:none;width:88px;text-align:center;}
+.concept .rule .txt{font-family:"Noto Serif TC",serif;font-weight:700;font-size:34px;line-height:1.35;letter-spacing:2px;}
+
+/* ===== LZ rows + schematic ===== */
+.lz .content{flex:1;display:flex;flex-direction:column;justify-content:center;gap:16px;z-index:3;}
+.schematic{width:940px;height:238px;border:1.5px solid var(--line);border-radius:8px;background:rgba(35,32,27,.025);padding:12px 16px;z-index:3;}
+.schematic svg{display:block;width:908px;height:214px;}
+.rows{display:flex;flex-direction:column;z-index:3;}
+.row{display:flex;align-items:flex-start;gap:16px;padding:13px 0;border-bottom:1px solid rgba(216,205,186,.72);}
+.row:last-child{border-bottom:0;}
+.row .no{font-family:'Gloock',serif;font-size:42px;line-height:1;color:var(--o);width:54px;flex:none;text-align:center;}
+.row .txt{font-family:"Noto Sans TC";font-weight:500;font-size:24px;line-height:1.46;color:var(--ink);}
+.row .txt b{font-weight:900;}
+.take{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:4px;z-index:3;}
+.take .box{border:1.5px solid var(--line);border-radius:8px;padding:15px 18px;background:rgba(35,32,27,.03);}
+.take .box.hot{border-color:var(--o);background:rgba(240,80,28,.07);}
+.take .k{font-family:'PlexMonoB';font-size:17px;color:var(--o);letter-spacing:.8px;}
+.take .v{font-family:"Noto Serif TC",serif;font-weight:700;font-size:27px;line-height:1.34;letter-spacing:1px;margin-top:6px;}
+
+/* ===== Card 6 深底金句 ===== */
+.dark{background:#23201B;color:#F4EEE1;}
+.dark .wm{color:rgba(244,238,225,.05);}
+.dark .meta{color:rgba(244,238,225,.46);}
+.dark .meta b{color:#F4EEE1;}
+.dark .foot{border-top-color:rgba(244,238,225,.22);color:rgba(244,238,225,.56);}
+.dark .body{flex:1;display:flex;flex-direction:column;justify-content:center;z-index:3;}
+.dark .quote-mark{font-family:'Gloock',serif;font-size:94px;line-height:.7;color:var(--o);margin-bottom:22px;}
+.dark .line{font-family:"Noto Serif TC","Songti TC",serif;font-weight:900;font-size:70px;line-height:1.24;letter-spacing:8px;color:#F4EEE1;}
+.dark .line o{color:var(--o);}
+.dark .subline{font-family:"Noto Serif TC",serif;font-weight:700;font-size:34px;line-height:1.42;letter-spacing:2px;color:#F4EEE1;margin-top:34px;max-width:900px;}
+.dark .sig{font-family:'PlexMonoB';font-size:24px;color:rgba(244,238,225,.62);letter-spacing:1px;margin-top:42px;}
+</style></head><body>
+
+<!-- ===== Card 1 封面 ===== -->
+<div class="card cv"><div class="wm">韭菜之聲</div>
+  <div class="meta"><span><b>韭菜之聲</b> EP.31</span><span>投信買盤 · <span class="ix">01 / 06</span></span></div>
+  <div class="body">
+    <div class="lead">投信買盤 · 01/06</div>
+    <div class="kicker">看懂投信慣性</div>
+    <div class="title">投信一直買，<br><o>真的能跟嗎？</o></div>
+    <div class="hook">先看它，是<b>哪一種買盤</b>。</div>
+    <div class="anchor"><span class="pill">趨勢型</span><span class="pill">月底績效型</span><span class="pill">轉向型</span></div>
+  </div>
+  <div class="foot"><span>滑下去，分清三種買盤</span><span>觀念分享 · 非投資建議</span></div>
+</div>
+
+<!-- ===== Card 2 為什麼投信動向讀得出來 ===== -->
+<div class="card concept"><div class="wm">韭菜之聲</div>
+  <div class="meta"><span><b>韭菜之聲</b> EP.31</span><span>投信買盤 · <span class="ix">02 / 06</span></span></div>
+  <div class="chap">投信的錢，<o>不是它自己的</o></div>
+  <div class="content">
+    <div class="copy">投信＝國內基金，拿<b>別人的錢</b>操盤，有績效、有月底/季底作帳壓力。所以它的進出<b>很多時候有慣性、不是完全隨機</b>——這也是它比外資更貼台股中小型股的原因。</div>
+    <div class="rule"><div class="no">3</div><div class="txt">同樣都是投信買，背後可能是三種完全不同的動機。</div></div>
+    <div class="warn"><div class="p">重點不是「投信有沒有買」，是「它<b>為什麼</b>買」。</div></div>
+  </div>
+  <div class="foot"><span>奎叔籌碼觀察 · 投信慣性</span><span>觀念分享 · 非投資建議</span></div>
+</div>
+
+<!-- ===== Card 3 趨勢型買盤 ===== -->
+<div class="card lz"><div class="wm">韭菜之聲</div>
+  <div class="meta"><span><b>韭菜之聲</b> EP.31</span><span>投信買盤 · <span class="ix">03 / 06</span></span></div>
+  <div class="chap">① 趨勢型：<o>投信真的想做波段</o></div>
+  <div class="content">
+    <div class="schematic">
+      <svg viewBox="0 0 908 214" fill="none">
+        <line x1="50" y1="162" x2="858" y2="162" stroke="#D8CDBA" stroke-width="2"/>
+        <line x1="310" y1="36" x2="310" y2="174" stroke="#A99A86" stroke-width="2" stroke-dasharray="7 8"/>
+        <line x1="610" y1="36" x2="610" y2="174" stroke="#A99A86" stroke-width="2" stroke-dasharray="7 8"/>
+        <polyline points="62,146 180,138 300,124 420,104 540,98 665,76 790,58 848,50" stroke="#F0501C" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="310" cy="124" r="10" fill="#F4EEE1" stroke="#F0501C" stroke-width="4"/>
+        <circle cx="610" cy="84" r="10" fill="#F0501C" stroke="#F4EEE1" stroke-width="4"/>
+        <text x="235" y="196" fill="#6F665B" font-family="PlexMonoB" font-size="20">月底</text>
+        <text x="538" y="196" fill="#6F665B" font-family="PlexMonoB" font-size="20">事件日</text>
+        <text x="666" y="42" fill="#F0501C" font-family="PlexMonoB" font-size="22">還在買</text>
+      </svg>
+    </div>
+    <div class="rows">
+      <div class="row"><div class="no">1</div><div class="txt">跨過月底、事件日後<b>還在買</b></div></div>
+      <div class="row"><div class="no">2</div><div class="txt">股價<b>守住平台</b>或緩步墊高</div></div>
+      <div class="row"><div class="no">3</div><div class="txt">營收、法說、報價<b>接得上</b></div></div>
+    </div>
+    <div class="take"><div class="box hot"><div class="k">解讀</div><div class="v">比較像波段資金進場</div></div><div class="box"><div class="k">觀察</div><div class="v">續抱觀察，拉回分批看</div></div></div>
+  </div>
+  <div class="foot"><span>類型 01 · 趨勢型</span><span>觀念分享 · 非投資建議</span></div>
+</div>
+
+<!-- ===== Card 4 月底績效型買盤 ===== -->
+<div class="card lz"><div class="wm">韭菜之聲</div>
+  <div class="meta"><span><b>韭菜之聲</b> EP.31</span><span>投信買盤 · <span class="ix">04 / 06</span></span></div>
+  <div class="chap">② 月底績效型：<o>月底前交成績單</o></div>
+  <div class="content">
+    <div class="schematic">
+      <svg viewBox="0 0 908 214" fill="none">
+        <line x1="50" y1="162" x2="858" y2="162" stroke="#D8CDBA" stroke-width="2"/>
+        <rect x="530" y="72" width="28" height="90" fill="#F0501C" opacity=".35"/>
+        <rect x="572" y="52" width="28" height="110" fill="#F0501C" opacity=".5"/>
+        <rect x="614" y="34" width="28" height="128" fill="#F0501C" opacity=".72"/>
+        <rect x="704" y="116" width="28" height="46" fill="#A99A86" opacity=".55"/>
+        <rect x="746" y="128" width="28" height="34" fill="#A99A86" opacity=".45"/>
+        <polyline points="62,144 170,132 282,112 392,86 514,58 628,42 720,88 828,104" stroke="#23201B" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+        <polyline points="514,58 628,42" stroke="#F0501C" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+        <line x1="670" y1="30" x2="670" y2="174" stroke="#A99A86" stroke-width="2" stroke-dasharray="7 8"/>
+        <text x="515" y="196" fill="#F0501C" font-family="PlexMonoB" font-size="22">月底前</text>
+        <text x="695" y="196" fill="#6F665B" font-family="PlexMonoB" font-size="20">跨月後降溫</text>
+      </svg>
+    </div>
+    <div class="rows">
+      <div class="row"><div class="no">1</div><div class="txt"><b>月底前</b>密集買強勢股</div></div>
+      <div class="row"><div class="no">2</div><div class="txt"><b>同業還在橫盤</b>，這檔已創月新高</div></div>
+      <div class="row"><div class="no">3</div><div class="txt"><b>跨月後</b>買盤降溫、動能減弱</div></div>
+    </div>
+    <div class="take"><div class="box hot"><div class="k">解讀</div><div class="v">可能是在交成績單</div></div><div class="box"><div class="k">提醒</div><div class="v">不要月底後才<b>追菜尾</b></div></div></div>
+  </div>
+  <div class="foot"><span>類型 02 · 月底績效型</span><span>觀念分享 · 非投資建議</span></div>
+</div>
+
+<!-- ===== Card 5 轉向型買盤 ===== -->
+<div class="card lz"><div class="wm">韭菜之聲</div>
+  <div class="meta"><span><b>韭菜之聲</b> EP.31</span><span>投信買盤 · <span class="ix">05 / 06</span></span></div>
+  <div class="chap">③ 轉向型：<o>原本一起撐，現在先跑了</o></div>
+  <div class="content">
+    <div class="schematic">
+      <svg viewBox="0 0 908 214" fill="none">
+        <line x1="56" y1="118" x2="846" y2="118" stroke="#D8CDBA" stroke-width="3" stroke-dasharray="9 8"/>
+        <rect x="110" y="142" width="34" height="30" fill="#A99A86" opacity=".45"/>
+        <rect x="170" y="132" width="34" height="40" fill="#A99A86" opacity=".55"/>
+        <rect x="230" y="138" width="34" height="34" fill="#A99A86" opacity=".45"/>
+        <rect x="580" y="72" width="42" height="100" fill="#F0501C" opacity=".42"/>
+        <rect x="646" y="42" width="42" height="130" fill="#F0501C" opacity=".62"/>
+        <polyline points="58,116 160,106 260,112 360,98 460,104 560,114 650,144 770,166 844,158" stroke="#23201B" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+        <polyline points="560,114 650,144 770,166" stroke="#F0501C" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="650" cy="144" r="12" fill="#F4EEE1" stroke="#F0501C" stroke-width="5"/>
+        <text x="62" y="94" fill="#6F665B" font-family="PlexMonoB" font-size="20">短線平台</text>
+        <text x="600" y="32" fill="#F0501C" font-family="PlexMonoB" font-size="22">爆量不漲</text>
+        <text x="690" y="196" fill="#F0501C" font-family="PlexMonoB" font-size="22">跌破</text>
+      </svg>
+    </div>
+    <div class="rows">
+      <div class="row"><div class="no">1</div><div class="txt">原本連買<b>突然轉賣</b></div></div>
+      <div class="row"><div class="no">2</div><div class="txt"><b>量放大 2 倍卻不漲</b>、跌破近期低點</div></div>
+      <div class="row"><div class="no">3</div><div class="txt"><b>外資也同步賣超</b></div></div>
+    </div>
+    <div class="take"><div class="box hot"><div class="k">解讀</div><div class="v">轉向後沒人接手，<b>跌起來比你想的快</b></div></div><div class="box"><div class="k">觀察</div><div class="v">放下堅持，重新評估</div></div></div>
+  </div>
+  <div class="foot"><span>類型 03 · 轉向型</span><span>觀念分享 · 非投資建議</span></div>
+</div>
+
+<!-- ===== Card 6 收束金句 ===== -->
+<div class="card dark"><div class="wm">韭菜之聲</div>
+  <div class="meta"><span><b>韭菜之聲</b> EP.31</span><span>投信買盤 · <span class="ix">06 / 06</span></span></div>
+  <div class="body">
+    <div class="quote-mark">“</div>
+    <div class="line">看懂投信操作慣性，<br><o>上下車更安心</o>。</div>
+    <div class="subline">投信的錢不是它的——所以它比你更在意績效數字，進出比你想得更現實。</div>
+    <div class="sig">韭菜之聲 · 投信買盤</div>
+  </div>
+  <div class="foot"><span>韭菜之聲 EP.31</span><span>投資有風險，自負風險</span></div>
+</div>
+
+</body></html>

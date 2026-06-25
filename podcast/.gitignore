@@ -1,0 +1,7 @@
+
+# BlamePrompt staging (auto-generated)
+.blameprompt/
+
+# 大音檔不進 git(本機保留)
+*.mp3
+*.wav

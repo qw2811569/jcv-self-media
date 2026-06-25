@@ -1,0 +1,104 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700;900&family=Noto+Sans+TC:wght@500;700;900&display=swap');
+@font-face{font-family:'Gloock';src:url('file:///Users/chenkuichen/.claude/skills/canvas-design/canvas-fonts/Gloock-Regular.ttf');}
+@font-face{font-family:'PlexMono';src:url('file:///Users/chenkuichen/.claude/skills/canvas-design/canvas-fonts/IBMPlexMono-Regular.ttf');}
+@font-face{font-family:'PlexMonoB';src:url('file:///Users/chenkuichen/.claude/skills/canvas-design/canvas-fonts/IBMPlexMono-Bold.ttf');}
+:root{--cream:#F4EEE1;--ink:#23201B;--o:#F0501C;--micro:#A99A86;--line:#D8CDBA;--gloss:#6F665B;--gray:#E4DACA;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--line);font-family:"Noto Sans TC",sans-serif;padding:40px;display:flex;flex-wrap:wrap;gap:40px;}
+.card{width:1080px;height:1080px;background:var(--cream);color:var(--ink);position:relative;overflow:hidden;padding:58px 70px;display:flex;flex-direction:column;}
+.wm{position:absolute;left:0;right:0;top:45%;text-align:center;font-family:"Noto Serif TC","Songti TC",serif;font-weight:900;font-size:122px;letter-spacing:16px;text-indent:16px;color:rgba(35,32,27,.045);z-index:0;}
+.meta{display:flex;justify-content:space-between;align-items:baseline;font-family:'PlexMono',monospace;font-size:20px;color:var(--micro);letter-spacing:1px;z-index:3;}
+.meta b{font-family:"Noto Sans TC";font-weight:900;color:var(--ink);letter-spacing:2px;}
+.meta .ix{color:var(--o);}
+.foot{margin-top:auto;padding-top:16px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:24px;font-family:'PlexMono';font-size:17px;color:var(--micro);letter-spacing:.5px;z-index:3;}
+.foot b{font-family:'PlexMonoB';color:var(--gloss);}
+.chap{font-family:"Noto Serif TC","Songti TC",serif;font-weight:900;font-size:54px;line-height:1.18;letter-spacing:8px;margin-top:28px;z-index:3;}
+o,.o{color:var(--o);font-weight:900;}
+.copy{font-family:"Noto Sans TC",sans-serif;font-weight:500;font-size:29px;line-height:1.58;color:var(--ink);z-index:3;}
+.copy b{font-weight:900;}
+.sub{font-family:"Noto Serif TC",serif;font-weight:700;font-size:34px;line-height:1.42;letter-spacing:3px;color:var(--ink);z-index:3;}
+
+/* ===== Card 1 封面（derive from ep30 .cv + 估值封面）===== */
+.cv .body{flex:1;display:flex;flex-direction:column;justify-content:center;z-index:3;}
+.cv .lead{font-family:'PlexMono';font-size:21px;color:var(--gloss);letter-spacing:.5px;margin-bottom:24px;line-height:1.55;}
+.cv .kicker{font-family:'PlexMonoB';font-size:22px;color:var(--o);letter-spacing:1px;margin-bottom:18px;}
+.cv .title{font-family:"Noto Serif TC","Songti TC",serif;font-weight:900;font-size:96px;line-height:1.12;letter-spacing:9px;color:var(--ink);max-width:940px;}
+.cv .hook{font-family:"Noto Serif TC",serif;font-weight:700;font-size:48px;line-height:1.32;letter-spacing:3px;color:var(--ink);margin-top:34px;max-width:930px;}
+.cv .anchor{margin-top:50px;display:flex;align-items:center;gap:18px;z-index:3;flex-wrap:wrap;}
+.cv .anchor .pill{font-family:'PlexMonoB';font-size:23px;color:var(--o);letter-spacing:.8px;border:1.5px solid var(--o);border-radius:26px;padding:10px 18px;white-space:nowrap;}
+.cv .hint{font-family:'PlexMono';font-size:18px;color:var(--micro);letter-spacing:.5px;margin-top:26px;}
+
+/* ===== Concept card ===== */
+.concept .content{flex:1;display:flex;flex-direction:column;justify-content:center;gap:28px;z-index:3;}
+.concept .mini{display:grid;grid-template-columns:1fr 1fr;gap:18px;z-index:3;}
+.concept .mini .box{border:1.5px solid var(--line);border-radius:8px;padding:20px 22px;background:rgba(35,32,27,.03);}
+.concept .mini .box.hot{border-color:var(--o);background:rgba(240,80,28,.07);}
+.concept .mini .label{font-family:'PlexMonoB';font-size:20px;letter-spacing:.8px;color:var(--o);}
+.concept .mini .txt{font-family:"Noto Sans TC";font-weight:700;font-size:25px;line-height:1.42;margin-top:8px;}
+.concept .punch{font-family:"Noto Serif TC",serif;font-weight:700;font-size:37px;line-height:1.36;letter-spacing:2px;z-index:3;}
+
+/* ===== Curve card ===== */
+.curve .content{flex:1;display:flex;flex-direction:column;justify-content:center;gap:24px;z-index:3;}
+.curve .year{display:flex;align-items:baseline;gap:18px;z-index:3;}
+.curve .year .num{font-family:'Gloock',serif;font-size:116px;line-height:.82;color:var(--o);}
+.curve .year .txt{font-family:"Noto Serif TC","Songti TC",serif;font-weight:900;font-size:48px;letter-spacing:8px;}
+.curve .viz{width:940px;height:270px;border:1.5px solid var(--line);border-radius:8px;background:rgba(35,32,27,.025);padding:16px 20px;z-index:3;}
+.curve svg{display:block;width:900px;height:238px;}
+.curve .punch{font-family:"Noto Serif TC",serif;font-weight:700;font-size:42px;line-height:1.34;letter-spacing:3px;z-index:3;}
+</style></head><body>
+
+<!-- ===== Card 1 封面 ===== -->
+<div class="card cv"><div class="wm">韭菜之聲</div>
+  <div class="meta"><span><b>韭菜之聲</b> EP.31</span><span>Tesla 拆解 · <span class="ix">01 / 03</span></span></div>
+  <div class="body">
+    <div class="lead">Tesla 拆解 · 01/03</div>
+    <div class="kicker">EP31 專訪來賓 Tesla</div>
+    <div class="title">投資，還是投機？</div>
+    <div class="hook">差的不是時間，是你買的是<o>公司</o>、還是<o>價格</o>。</div>
+    <div class="anchor"><span class="pill">資產思維</span><span class="pill">短線價差</span></div>
+    <div class="hint">滑下去，看差別在哪</div>
+  </div>
+  <div class="foot"><span>韭菜之聲 EP.31</span><span>觀念分享 · 非投資建議</span></div>
+</div>
+
+<!-- ===== Card 2 資產 vs 股票 ===== -->
+<div class="card concept"><div class="wm">韭菜之聲</div>
+  <div class="meta"><span><b>韭菜之聲</b> EP.31</span><span>Tesla 拆解 · <span class="ix">02 / 03</span></span></div>
+  <div class="chap">把它當資產，<o>還是當股票？</o></div>
+  <div class="content">
+    <div class="mini">
+      <div class="box hot"><div class="label">ASSET</div><div class="txt">看的是長期所有權，不是下一根 K 棒。</div></div>
+      <div class="box"><div class="label">TICKER</div><div class="txt">看的是價差速度，錯了就要能承認。</div></div>
+    </div>
+    <div class="copy">來賓 Tesla 的角度：像買房地產，你不會今天買、後天就賣。<b>你永遠會有台積電、聯發科</b>——對你來說，他是<b>資產</b>，不是一張隨時要賣的股票。</div>
+    <div class="punch">敢不敢賭、賭多久，才決定你抱多長。</div>
+  </div>
+  <div class="foot"><span>來賓觀點 · 資產思維</span><span>觀念分享 · 非投資建議</span></div>
+</div>
+
+<!-- ===== Card 3 台積電20年金句 ===== -->
+<div class="card curve"><div class="wm">韭菜之聲</div>
+  <div class="meta"><span><b>韭菜之聲</b> EP.31</span><span>Tesla 拆解 · <span class="ix">03 / 03</span></span></div>
+  <div class="chap">抱了 20 年，<o>卻賣在最壞的一天</o></div>
+  <div class="content">
+    <div class="year"><span class="num">20</span><span class="txt">年，不等於拿到完整報酬</span></div>
+    <div class="copy">你可以投資台積電 20 年——但<b>舉例</b>說，2025 年 4 月關稅恐慌那波急跌，如果太慌在最低那天砍掉，後面反彈最甜那段就<b>沒你的份</b>。</div>
+    <div class="viz">
+      <svg viewBox="0 0 900 238" fill="none">
+        <line x1="48" y1="188" x2="852" y2="188" stroke="#D8CDBA" stroke-width="2"/>
+        <line x1="48" y1="58" x2="852" y2="58" stroke="#D8CDBA" stroke-width="2" stroke-dasharray="8 9" opacity=".75"/>
+        <polyline points="52,174 160,156 270,142 380,112 490,82 590,54 690,150 805,66 852,46" stroke="#F0501C" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="690" cy="150" r="13" fill="#F4EEE1" stroke="#23201B" stroke-width="4"/>
+        <circle cx="852" cy="46" r="13" fill="#F0501C" stroke="#F4EEE1" stroke-width="5"/>
+        <text x="52" y="220" fill="#A99A86" font-family="PlexMono" font-size="20">20Y</text>
+        <text x="620" y="132" fill="#23201B" font-family="PlexMonoB" font-size="20">2025/4/7</text>
+        <text x="720" y="92" fill="#F0501C" font-family="PlexMonoB" font-size="22">後面那段</text>
+      </svg>
+    </div>
+    <div class="punch"><o>把它當資產</o>，你才拿得到完整那條曲線。</div>
+  </div>
+  <div class="foot"><span>Tesla 拆解 · 台積電 20 年案例</span><span>來賓觀點 · 非投資建議</span></div>
+</div>
+
+</body></html>

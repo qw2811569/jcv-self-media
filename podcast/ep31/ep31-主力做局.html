@@ -1,0 +1,164 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700;900&family=Noto+Sans+TC:wght@500;700;900&display=swap');
+@font-face{font-family:'Gloock';src:url('file:///Users/chenkuichen/.claude/skills/canvas-design/canvas-fonts/Gloock-Regular.ttf');}
+@font-face{font-family:'PlexMono';src:url('file:///Users/chenkuichen/.claude/skills/canvas-design/canvas-fonts/IBMPlexMono-Regular.ttf');}
+@font-face{font-family:'PlexMonoB';src:url('file:///Users/chenkuichen/.claude/skills/canvas-design/canvas-fonts/IBMPlexMono-Bold.ttf');}
+:root{--cream:#F4EEE1;--ink:#23201B;--o:#F0501C;--micro:#A99A86;--line:#D8CDBA;--gloss:#6F665B;--gray:#E4DACA;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:#cfc8ba;font-family:"Noto Sans TC",sans-serif;padding:40px;display:flex;flex-wrap:wrap;gap:40px;}
+.card{width:1080px;height:1080px;background:var(--cream);color:var(--ink);position:relative;overflow:hidden;padding:58px 70px;display:flex;flex-direction:column;}
+.wm{position:absolute;left:0;right:0;top:45%;text-align:center;font-family:"Noto Serif TC","Songti TC",serif;font-weight:900;font-size:122px;letter-spacing:16px;text-indent:16px;color:rgba(35,32,27,.045);z-index:0;}
+.meta{display:flex;justify-content:space-between;align-items:baseline;font-family:'PlexMono',monospace;font-size:20px;color:var(--micro);letter-spacing:1px;z-index:3;}
+.meta b{font-family:"Noto Sans TC";font-weight:900;color:var(--ink);letter-spacing:2px;}
+.meta .ix{color:var(--o);}
+.foot{margin-top:auto;padding-top:16px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:24px;font-family:'PlexMono';font-size:17px;color:var(--micro);letter-spacing:.5px;z-index:3;}
+.foot b{font-family:'PlexMonoB';color:var(--gloss);}
+.chap{font-family:"Noto Serif TC","Songti TC",serif;font-weight:900;font-size:54px;line-height:1.18;letter-spacing:8px;margin-top:28px;z-index:3;}
+.o{color:var(--o);}
+.chap .o{color:var(--o);}
+.eyebrow{font-family:'PlexMonoB';font-size:18px;color:var(--o);letter-spacing:1px;text-transform:uppercase;z-index:3;}
+.sub{font-family:"Noto Serif TC",serif;font-weight:700;font-size:31px;line-height:1.45;letter-spacing:3px;color:var(--ink);z-index:3;}
+.copy{font-family:"Noto Sans TC",sans-serif;font-weight:500;font-size:28px;line-height:1.58;color:var(--ink);z-index:3;}
+.copy b{font-weight:900;}
+.warn{background:rgba(240,80,28,.07);border-left:4px solid var(--o);border-radius:8px;padding:18px 22px;z-index:3;}
+.warn .p{font-family:"Noto Sans TC";font-weight:700;font-size:24px;line-height:1.5;color:var(--ink);}
+.quote{margin-top:auto;display:flex;align-items:flex-start;gap:24px;z-index:3;padding-top:14px;}
+.quote .big{font-family:"Noto Serif TC","Songti TC",serif;font-weight:900;font-size:108px;line-height:.82;color:var(--o);flex:none;}
+.quote .qx .h{font-family:"Noto Serif TC",serif;font-weight:700;font-size:34px;line-height:1.28;letter-spacing:2px;}
+.quote .qx .p{font-family:'PlexMono';font-size:20px;color:var(--gloss);line-height:1.55;margin-top:10px;letter-spacing:.3px;}
+
+/* ===== Card 1 封面（derive from ep30 .cv）===== */
+.cv .body{flex:1;display:flex;flex-direction:column;justify-content:center;z-index:3;}
+.cv .lead{font-family:'PlexMono';font-size:21px;color:var(--gloss);letter-spacing:.5px;margin-bottom:28px;line-height:1.55;}
+.cv .kicker{font-family:'PlexMonoB';font-size:22px;color:var(--o);letter-spacing:1px;margin-bottom:20px;}
+.cv .title{font-family:"Noto Serif TC","Songti TC",serif;font-weight:900;font-size:93px;line-height:1.12;letter-spacing:9px;color:var(--ink);max-width:930px;}
+.cv .hook{font-family:"Noto Serif TC",serif;font-weight:700;font-size:50px;line-height:1.28;letter-spacing:3px;color:var(--ink);margin-top:32px;}
+.cv .hook .o{font-weight:900;}
+.cv .anchor{margin-top:54px;display:flex;align-items:center;gap:20px;z-index:3;}
+.cv .anchor .pill{font-family:'PlexMonoB';font-size:23px;color:var(--o);letter-spacing:.8px;border:1.5px solid var(--o);border-radius:26px;padding:10px 18px;white-space:nowrap;}
+.cv .anchor .role{font-family:'PlexMono';font-size:19px;color:var(--gloss);letter-spacing:.5px;}
+
+/* ===== Concept card ===== */
+.concept .content{flex:1;display:flex;flex-direction:column;justify-content:center;gap:28px;z-index:3;}
+.concept .copy{font-size:29px;}
+.concept .warn{margin-top:4px;}
+
+/* ===== Card 3 圈層 funnel（穩固堆疊，不用定位 hack）===== */
+.rings .content{flex:1;display:flex;flex-direction:column;justify-content:center;gap:22px;z-index:3;}
+.funnel{display:flex;flex-direction:column;align-items:center;gap:12px;}
+.tier{display:flex;align-items:center;gap:28px;border-radius:16px;padding:20px 38px;}
+.tier .n{font-family:'Gloock',serif;font-size:58px;line-height:.85;flex:none;min-width:104px;text-align:center;}
+.tier .lb{font-family:"Noto Sans TC";font-weight:900;font-size:27px;letter-spacing:1px;}
+.tier .lb s{display:block;font-family:'PlexMono';font-weight:400;font-size:18px;color:var(--gloss);text-decoration:none;margin-top:5px;letter-spacing:.5px;}
+.tier.t1{width:520px;background:rgba(240,80,28,.12);border:2px solid var(--o);}
+.tier.t1 .n{color:var(--o);}
+.tier.t2{width:720px;background:rgba(35,32,27,.05);border:1.5px solid var(--line);}
+.tier.t2 .n{color:var(--ink);}
+.tier.t3{width:920px;background:rgba(35,32,27,.03);border:1.5px dashed var(--micro);}
+.tier.t3 .n{color:var(--gloss);font-size:50px;}
+.funnel .ar{font-family:'PlexMonoB';font-size:24px;color:var(--micro);}
+.rings .punch{font-family:"Noto Serif TC",serif;font-weight:700;font-size:35px;line-height:1.38;letter-spacing:2px;z-index:3;}
+
+/* ===== Card 4 / 5 rows ===== */
+.lz .content{flex:1;display:flex;flex-direction:column;justify-content:center;gap:17px;z-index:3;}
+.row{display:flex;align-items:flex-start;gap:18px;padding:17px 0;border-bottom:1px solid rgba(216,205,186,.72);}
+.row:last-child{border-bottom:0;}
+.row .no{font-family:'Gloock',serif;font-size:48px;line-height:1;color:var(--o);width:66px;flex:none;text-align:center;}
+.row .txt{font-family:"Noto Sans TC";font-weight:500;font-size:25px;line-height:1.52;color:var(--ink);}
+.row .txt b{font-weight:900;}
+.lz .punch{font-family:"Noto Serif TC",serif;font-weight:700;font-size:35px;line-height:1.35;letter-spacing:2px;margin-top:20px;z-index:3;}
+
+/* ===== Card 6 深底金句 ===== */
+.dark{background:#23201B;color:#F4EEE1;}
+.dark .wm{color:rgba(244,238,225,.05);}
+.dark .meta{color:rgba(244,238,225,.46);}
+.dark .meta b{color:#F4EEE1;}
+.dark .foot{border-top-color:rgba(244,238,225,.22);color:rgba(244,238,225,.56);}
+.dark .body{flex:1;display:flex;flex-direction:column;justify-content:center;z-index:3;}
+.dark .quote-mark{font-family:'Gloock',serif;font-size:94px;line-height:.7;color:var(--o);margin-bottom:22px;}
+.dark .line{font-family:"Noto Serif TC","Songti TC",serif;font-weight:900;font-size:74px;line-height:1.22;letter-spacing:8px;color:#F4EEE1;}
+.dark .line .o{color:var(--o);}
+.dark .sig{font-family:'PlexMonoB';font-size:24px;color:rgba(244,238,225,.62);letter-spacing:1px;margin-top:42px;}
+</style></head><body>
+
+<!-- ===== Card 1 封面 ===== -->
+<div class="card cv"><div class="wm">韭菜之聲</div>
+  <div class="meta"><span><b>韭菜之聲</b> EP.31</span><span>專訪 Tesla · <span class="ix">01 / 06</span></span></div>
+  <div class="body">
+    <div class="lead">你盯著他的分點，他卻換一家賣給你看。</div>
+    <div class="kicker">TESLA 拆解</div>
+    <div class="title">主力，知道你在看他</div>
+    <div class="hook">你追蹤籌碼的方式，<span class="o">主力比你更清楚</span></div>
+    <div class="anchor"><span class="pill">來賓 Tesla</span><span class="role">興櫃公司董事長 · 來賓觀點</span></div>
+  </div>
+  <div class="foot"><span>韭菜之聲 EP.31</span><span>觀念分享 · 非投資建議</span></div>
+</div>
+
+<!-- ===== Card 2 洗分點 ===== -->
+<div class="card concept"><div class="wm">韭菜之聲</div>
+  <div class="meta"><span><b>韭菜之聲</b> EP.31</span><span>Tesla 拆解 · 洗分點 · <span class="ix">02 / 06</span></span></div>
+  <div class="chap">你看到的「買進」，<span class="o">可能是給你看的</span></div>
+  <div class="content">
+    <div class="eyebrow">Guest observation</div>
+    <div class="copy">Tesla 觀察裡，主力可以在 <b>A 券商買</b>、同時打電話到 <b>B 券商賣</b>。你只把單一分點的「買進」當買訊號，看到的其實是他<b>故意讓你看到的</b>。</div>
+    <div class="copy">真正要追的，不是某個分點今天買了多少，而是「大量出貨」可能躲在哪個券商、哪段時間。</div>
+    <div class="warn"><div class="p">Tesla 的習慣：把所有分點拉一個月，看誰在偷偷出貨。</div></div>
+  </div>
+  <div class="foot"><span>來賓觀點 · 分點只是線索</span><span>觀念分享 · 非投資建議</span></div>
+</div>
+
+<!-- ===== Card 3 圈層 ===== -->
+<div class="card rings"><div class="wm">韭菜之聲</div>
+  <div class="meta"><span><b>韭菜之聲</b> EP.31</span><span>來賓觀點 · 資訊圈層 · <span class="ix">03 / 06</span></span></div>
+  <div class="chap">你拿到的明牌，<span class="o">是第幾手？</span></div>
+  <div class="content">
+    <div class="funnel">
+      <div class="tier t1"><span class="n">10</span><span class="lb">第一圈 · 核心<s>拿到第一手研究</s></span></div>
+      <div class="ar">↓</div>
+      <div class="tier t2"><span class="n">100</span><span class="lb">第二圈<s>跟著吃一點、賺小錢</s></span></div>
+      <div class="ar">↓</div>
+      <div class="tier t3"><span class="n">你</span><span class="lb">第三圈 · 這 100 人的朋友<s>消息傳到你，已是最後一手</s></span></div>
+    </div>
+    <div class="punch">Tesla 的說法是：你以為大哥每天照顧你，其實你可能只是他<span class="o">最後一層散布資訊的工具</span>。</div>
+  </div>
+  <div class="foot"><span>10 → 100 → 你</span><span>觀念分享 · 非投資建議</span></div>
+</div>
+
+<!-- ===== Card 4 分批出貨 ===== -->
+<div class="card lz"><div class="wm">韭菜之聲</div>
+  <div class="meta"><span><b>韭菜之聲</b> EP.31</span><span>Tesla 觀察 · 分批出貨 · <span class="ix">04 / 06</span></span></div>
+  <div class="chap">主力出貨，<span class="o">不會一刀砍下來</span></div>
+  <div class="content">
+    <div class="row"><div class="no">1</div><div class="txt">十幾個人一起賣會直接跌停，所以常見手法是<b>每天各賣一點、隔天漲一點誘導</b>。</div></div>
+    <div class="row"><div class="no">2</div><div class="txt">量很整齊，例如 <b>100、100、100</b> 地賣，在他的觀察裡常是分批出場的訊號。</div></div>
+    <div class="row"><div class="no">3</div><div class="txt">有的人讓朋友先賣、自己最後出；真的卸貨時，才可能一路灌到跌停。</div></div>
+    <div class="punch">Tesla 的觀察：下跌常有前兆，但<span class="o">不代表每次都會跌</span>。</div>
+  </div>
+  <div class="foot"><span>來賓觀察 · 非驗證規則</span><span>觀念分享 · 非投資建議</span></div>
+</div>
+
+<!-- ===== Card 5 散戶能做什麼 ===== -->
+<div class="card lz"><div class="wm">韭菜之聲</div>
+  <div class="meta"><span><b>韭菜之聲</b> EP.31</span><span>Tesla 檢查表 · 散戶視角 · <span class="ix">05 / 06</span></span></div>
+  <div class="chap">看懂主力，<span class="o">從改看方式開始</span></div>
+  <div class="content">
+    <div class="row"><div class="no">1</div><div class="txt">籌碼<b>別只看當日</b>。拉 5 天、10 天、一個月，才比較看得出規律。</div></div>
+    <div class="row"><div class="no">2</div><div class="txt">別只盯一個分點。Tesla 的重點是：主力知道你會看，他也可能換券商。</div></div>
+    <div class="row"><div class="no">3</div><div class="txt">大型權值股像台積電，主力太多；單日籌碼訊號在他的框架裡參考價值很低。</div></div>
+    <div class="punch">你的優勢不是消息更快，是<span class="o">看得比他更久</span>。</div>
+  </div>
+  <div class="foot"><span>來賓 Tesla · 興櫃公司董事長</span><span>觀念分享 · 非投資建議 · 來賓觀點</span></div>
+</div>
+
+<!-- ===== Card 6 金句卡 ===== -->
+<div class="card dark"><div class="wm">韭菜之聲</div>
+  <div class="meta"><span><b>韭菜之聲</b> EP.31</span><span>金句卡 · <span class="ix">06 / 06</span></span></div>
+  <div class="body">
+    <div class="quote-mark">“</div>
+    <div class="line">你以為大哥照顧你？<br>你只是他最後一層<span class="o">出貨</span>的工具。</div>
+    <div class="sig">EP.31 專訪 Tesla · 來賓觀點</div>
+  </div>
+  <div class="foot"><span>韭菜之聲 EP.31</span><span>觀念分享 · 非投資建議</span></div>
+</div>
+
+</body></html>
