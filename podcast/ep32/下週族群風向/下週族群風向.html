@@ -1,0 +1,119 @@
+<!DOCTYPE html><html lang="zh-TW"><head><meta charset="UTF-8">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&family=Noto+Serif+TC:wght@700;900&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--cream:#F4EEE1;--ink:#23201B;--orange:#F0501C;--micro:#A99A86;--gloss:#6F665B;--line:#D8CDBA;--grey:#8C8478}
+body{font-family:"Noto Sans TC","PingFang TC",sans-serif}
+.card{width:1080px;height:1080px;position:relative;overflow:hidden;padding:66px 76px;display:flex;flex-direction:column}
+.cream{background:var(--cream);color:var(--ink)}
+.dark{background:var(--ink);color:var(--cream)}
+.top{display:flex;justify-content:space-between;font-family:"Noto Sans TC";font-weight:700;font-size:20px;letter-spacing:1.5px;color:var(--gloss)}
+.dark .top{color:#B9AE9C}
+.wm{position:absolute;font-family:"Noto Serif TC";font-weight:900;font-size:215px;color:rgba(35,32,27,.05);right:-8px;bottom:30px;letter-spacing:6px}
+.dark .wm{color:rgba(244,238,225,.05)}
+.foot{margin-top:auto;font-family:"Noto Sans TC";font-weight:500;font-size:18px;letter-spacing:.5px;color:var(--micro);padding-top:14px}
+.dark .foot{color:#8C8273}
+.up{color:var(--orange)}.dn{color:var(--grey)}
+/* cover (cream) */
+.cv-k{font-family:"Noto Sans TC";font-weight:900;font-size:28px;letter-spacing:6px;color:var(--orange);margin-top:104px}
+.cv-h{font-family:"Noto Serif TC";font-weight:900;font-size:140px;line-height:1.1;letter-spacing:4px;margin-top:20px;color:var(--ink)}
+.cv-sub{font-family:"Noto Serif TC";font-weight:700;font-size:46px;line-height:1.62;margin-top:58px;max-width:900px;color:#3a352d}
+.cv-sub b{color:var(--orange)}
+/* matrix */
+.m-title{font-family:"Noto Serif TC";font-weight:900;font-size:48px;letter-spacing:1px;margin-top:16px}
+.m-title .o{color:var(--orange)}
+.m-note{font-family:"Noto Sans TC";font-weight:500;font-size:20px;color:var(--gloss);margin-top:10px;line-height:1.4}
+table{width:100%;border-collapse:collapse;margin-top:22px}
+th{font-family:"Noto Sans TC";font-weight:700;font-size:20px;color:var(--gloss);text-align:right;padding:0 3px 12px;border-bottom:2px solid var(--line)}
+th:first-child{text-align:left}
+td{font-family:"Noto Sans TC";font-weight:900;font-size:28px;text-align:right;padding:14px 3px;border-bottom:1px solid var(--line)}
+td:first-child{text-align:left;font-size:28px}
+td.tag{font-family:"Noto Sans TC";font-weight:700;font-size:19px;text-align:right}
+.sub{font-size:17px;color:var(--gloss);font-weight:500}
+.t-orange{color:var(--orange)}.t-grey{color:var(--grey)}
+/* ranking (dark) */
+.r-title{font-family:"Noto Serif TC";font-weight:900;font-size:47px;letter-spacing:1px;margin-top:14px;color:var(--ink)}
+.dark .r-title{color:var(--cream)}
+.r-title .o{color:var(--orange)}
+.r-note{font-family:"Noto Sans TC";font-weight:500;font-size:19px;color:var(--gloss);margin-top:9px;line-height:1.5}
+.dark .r-note{color:#B0A794}
+.tier{margin-top:24px}
+.tier-h{font-family:"Noto Sans TC";font-weight:900;font-size:23px;letter-spacing:.5px;display:flex;align-items:center;gap:11px;margin-bottom:11px;color:var(--ink)}
+.dark .tier-h{color:var(--cream)}
+.dot{width:15px;height:15px;border-radius:3px;display:inline-block}
+.item{display:flex;gap:14px;margin-top:11px;align-items:baseline}
+.nm{font-family:"Noto Sans TC";font-weight:900;font-size:25px;min-width:184px;color:var(--ink)}
+.dark .nm{color:var(--cream)}
+.sig{font-family:"Noto Sans TC";font-weight:500;font-size:21px;line-height:1.45;color:#4a443b;flex:1}
+.dark .sig{color:#CDC4B2}
+.sig b{font-weight:900;color:var(--ink)}
+.dark .sig b{color:#FBF3E4}
+</style></head><body>
+
+<!-- ===== CARD 1 · 封面（淺色）===== -->
+<section class="card cream">
+  <div class="top"><span>韭菜之聲 EP.32 · 下週族群風向</span><span>截至 6/26 · 1/3</span></div>
+  <div class="cv-k">外資一週倒 3,300 億之後</div>
+  <div class="cv-h">下週<br>誰先表態？</div>
+  <div class="cv-sub">錢沒走，只是換了手。<br>大盤跌，誰先<b>偷偷加量不加價</b>？</div>
+  <div class="wm">風向</div>
+  <div class="foot">觀念分享 · 非投資建議 · 看籌碼方向，不是買進排序</div>
+</section>
+
+<!-- ===== CARD 2 · 完整籌碼矩陣（淺色）===== -->
+<section class="card cream">
+  <div class="top"><span>韭菜之聲 EP.32 · 誰在偷偷買（全族群掃描）</span><span>截至 6/26 · 2/3</span></div>
+  <div class="m-title">投信、外資<span class="o">兩隻手各買各的</span></div>
+  <div class="m-note">本週（6/22–6/26）各主題族群法人淨買賣（張）。<span class="t-orange">橘＝買</span> · <span class="t-grey">灰＝賣</span>。看「兩隻手同向 + 價有沒有跟」。</div>
+  <table>
+    <tr><th>族群（類股／籃子）</th><th>投信</th><th>外資</th><th>本週價</th><th>性質</th></tr>
+    <tr><td>聯茂 <span class="sub">CCL銅箔基板</span></td><td class="t-orange">+0.2萬</td><td class="t-orange">+2.5萬</td><td class="t-orange">+23.8%</td><td class="tag t-orange">雙買·最一致</td></tr>
+    <tr><td>塑化 <span class="sub">塑膠類股</span></td><td class="t-orange">+7.7萬</td><td class="t-orange">+5.0萬</td><td class="t-orange">+3.9%</td><td class="tag t-orange">雙買</td></tr>
+    <tr><td>ABF載板 <span class="sub">欣興/南電/景碩</span></td><td class="t-orange">+2.0萬</td><td class="t-orange">+1.2萬</td><td class="t-orange">南電+28.7%</td><td class="tag t-orange">雙買·南電領</td></tr>
+    <tr><td>航空 <span class="sub">華航/長榮航</span></td><td class="t-grey">≈0</td><td class="t-orange">+20萬</td><td class="t-orange">華航+5.5%</td><td class="tag t-orange">外資·事件型</td></tr>
+    <tr><td>封測 <span class="sub">日月光/京元電</span></td><td class="t-grey">−5.5萬</td><td class="t-orange">+12萬</td><td class="t-grey">日月光+3.1%</td><td class="tag t-grey">外資買·價沒跟</td></tr>
+    <tr><td>鋼鐵</td><td class="t-grey">−2.4萬</td><td class="t-orange">+6.4萬</td><td class="t-grey">−1.3%</td><td class="tag t-orange">外資買</td></tr>
+    <tr><td>記憶體 <span class="sub">華邦/南亞科</span></td><td class="t-orange">+21萬</td><td class="t-grey">−25萬</td><td class="t-grey">跌</td><td class="tag t-grey">接刀·卡位</td></tr>
+    <tr><td>金融 <span class="sub">全金融類股</span></td><td class="t-orange">+49萬</td><td class="t-grey">−32萬</td><td class="t-grey">−2.7%</td><td class="tag t-grey">作帳·買不漲</td></tr>
+    <tr><td>AI 伺服器</td><td class="t-orange">+6萬</td><td class="t-grey">−22萬</td><td class="t-grey">跌</td><td class="tag t-grey">還在流出</td></tr>
+  </table>
+  <div class="wm">籌碼</div>
+  <div class="foot">數據：TWSE T86 全市場（6/22–6/26）· 類股＝bySec、籃子標成分 · 四捨五入到萬張</div>
+</section>
+
+<!-- ===== CARD 3 · 觀察排行（深色）===== -->
+<section class="card dark">
+  <div class="top"><span>韭菜之聲 EP.32 · 本週已表態 · 下週觀察順序</span><span>截至 6/26 · 3/3</span></div>
+  <div class="r-title">本週已表態，<span class="o">下週看誰延續</span></div>
+  <div class="r-note">外資買≠保證漲，投信買最多≠先漲。最乾淨的是兩隻手同向又有價。這是觀察順序，不是買進排序。</div>
+
+  <div class="tier">
+    <div class="tier-h"><span class="dot" style="background:#F0501C"></span>雙買又有價 · 兩隻手同向、價也漲（最乾淨）</div>
+    <div class="item"><span class="nm">聯茂 <span class="sub">CCL材料</span></span><span class="sig">投信＋外資<b>雙買</b>、單週 <b class="up">+23.8%</b>，本週全市場籌碼最一致。</span></div>
+    <div class="item"><span class="nm">塑化 <span class="sub">塑膠類股</span></span><span class="sig">類股投信＋外資雙買、逆勢紅 <b class="up">+3.9%</b>（我抱的南亞是投信買漲那檔、外資其實在賣）。</span></div>
+    <div class="item"><span class="nm">ABF載板 <span class="sub">三雄</span></span><span class="sig">三雄淨雙買，但<b>只南電外資真買</b>（+28.7%），景碩靠投信 +10%、欣興外資仍賣。</span></div>
+  </div>
+
+  <div class="tier">
+    <div class="tier-h"><span class="dot" style="background:#D98A2B"></span>外資單邊買 · 看個股，外資買也未必漲</div>
+    <div class="item"><span class="nm">封測/聯電</span><span class="sig">日月光外資買卻只 +3.1%、聯電 +12.7% 但投信狂砍 9.2 萬張＝<b>別只看外資一隻手</b>。</span></div>
+    <div class="item"><span class="nm">航空 <span class="sub">華航</span></span><span class="sig">外資買 +5.5%，但集中單一股、停火＋暑假旺季<b>事件型</b>，不是航運輪動。</span></div>
+    <div class="item"><span class="nm">鋼鐵</span><span class="sig">外資買 +6.4 萬，但類股仍 <b>−1.3%</b>＝買了沒帶動價，當觀察就好。</span></div>
+  </div>
+
+  <div class="tier">
+    <div class="tier-h"><span class="dot" style="background:#C9A24B"></span>投信單邊買、量先行 · 價還沒跟（在布局）</div>
+    <div class="item"><span class="nm">記憶體</span><span class="sig">投信第二大買 +21 萬先卡位，<b>量先行、價還沒跟</b>；外資一停賣，它彈性最大。</span></div>
+    <div class="item"><span class="nm">金融／紡織</span><span class="sig">投信作帳買最大（金融 +49 萬），量先到、價待跟，6/30 季底過看價有沒有跟上。</span></div>
+  </div>
+
+  <div class="tier">
+    <div class="tier-h"><span class="dot" style="background:#B7AE9F"></span>還在流出 · 等外資停手</div>
+    <div class="item"><span class="nm">AI 伺服器／台積</span><span class="sig">AI 外資 −22 萬還在跌，別搶跑；台積翻紅＝外資真的回來的紅綠燈。</span></div>
+  </div>
+
+  <div class="wm">表態</div>
+  <div class="foot">觀念分享 · 非投資建議 · 籌碼：TWSE T86 + 三大法人（6/22–6/26）</div>
+</section>
+
+</body></html>
