@@ -29,7 +29,16 @@
 | EP28 | `docs/self-media/podcast/ep28/` | 每週對帳單 + SpaceX + 金句 |
 | EP29 | `docs/self-media/podcast/ep29/` | 技嘉個股解析 + 本週族群榜 + 停利SOP + 金句 |
 | EP30 | `docs/self-media/podcast/ep30/`（含 draft / research / title-and-description） | 三集瑞個股解析 + 可轉債 |
-| EP31 | `docs/self-media/podcast/ep31/`：完整版 mp3 / 逐字稿 / 短影音；圖卡**按系列分夾** `主力做局/`(6)、`投信買盤/`(6)、`投資vs投機/`(3) + 族群榜(單張留 root) | 主力做局 + 投資vs投機 + 投信買盤 + 族群榜 |
+| EP31 | `docs/self-media/podcast/ep31/`：完整版 mp3 / 逐字稿 / 短影音；圖卡**按系列分夾** `主力做局/`(6)、`投資vs投機/`(3) + 族群榜(單張留 root) | 主力做局 + 投資vs投機 + 族群榜 |
+
+## 📚 獨立教學系列（不綁單集 · 常青內容）
+
+> 通用觀念輪播，**不掛 EP 編號**、各自一個資料夾。
+
+| 系列 | 位置 | 主題 |
+|---|---|---|
+| 投信買盤 | `docs/self-media/podcast/投信買盤/`（6 卡 + HTML） | 3 種買盤(趨勢/月底績效/轉向) · 怎麼判斷投信慣性 |
+| 估值三把尺 | `docs/self-media/podcast/valuation-verify-2026-06-02/`（9 卡） | P/E·P/S·P/B 自己算估值 |
 
 ## 🎨 圖卡 HTML 原始檔與 render 腳本
 
