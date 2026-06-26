@@ -9,7 +9,7 @@
 |---|---|---|
 | 能力 capability | ✅ tracked | FinMind adapters、generic renderer、cron、`docs/podcast/` 資料引擎 spec（tracking-universe/validation-spec/production-guideline） |
 | 內容 content | ❌ local-only（root `.gitignore`） | 本目錄全部、podcast 圖卡、個股報告 PDF/JPG |
-| 暫存 scratch | ❌ `.tmp/` | 三方 log、render debug |
+| 暫存 scratch | ❌ `.tmp/` | 多輪 log、render debug |
 
 ## 內容 tracks
 
@@ -19,7 +19,7 @@
 | **個股深度報告** | `docs/self-media/stock-reports/report-workflow-system.md`（local-only） | 「做一份個股深度報告 / 做成神達那種報告」 | 多頁 PDF/JPG → Notion DB「韭菜之聲·個股深度報告」 |
 | 未來 track | 另定 `docs/self-media/<track>/INDEX.md` | 先定 trigger/folder/archive | — |
 
-## 導流漏斗（Qwen）
+## 導流漏斗（QA）
 
 頂端流量（Shorts/Threads/圖卡）→ 中端信任（Podcast）→ 底端變現黏著（深度報告 + 月考對帳 + 社群）。共用韭菜之聲視覺/語氣 DNA，資訊密度由上到下遞增。
 
