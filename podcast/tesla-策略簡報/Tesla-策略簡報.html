@@ -1,0 +1,951 @@
+<!DOCTYPE html>
+<!-- ==================================================================
+     LONG DOCUMENT TEMPLATE · parchment design system
+     多页 A4 白皮书/技术报告/年度总结
+     结构：封面 -> 目录 -> 执行摘要 -> 正文章节 -> 附录
+     ================================================================== -->
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<title>主力桌邊的人 · 頻道策略簡報</title>
+<meta name="author" content="韭菜之聲三方協作策略組">
+<meta name="description" content="把現任興櫃董事長做成台股唯一從牌桌內側揭露籌碼的頻道——策略、人設、Roadmap、合規、命名完整簡報">
+<meta name="keywords" content="個人品牌,Podcast策略,籌碼揭露,合規護欄,頻道定位">
+<meta name="generator" content="Kami">
+<style>
+  /* Regular weight */
+  @font-face {
+    font-family: "TsangerJinKai02";
+    src: url("../fonts/TsangerJinKai02-W04.ttf") format("truetype"),
+       url("https://cdn.jsdelivr.net/gh/tw93/Kami@main/assets/fonts/TsangerJinKai02-W04.ttf") format("truetype");
+    font-weight: 400;
+    font-style: normal;
+  }
+
+  /* Bold weight - W05 for all bold variants */
+  @font-face {
+    font-family: "TsangerJinKai02";
+    src: url("../fonts/TsangerJinKai02-W05.ttf") format("truetype"),
+       url("https://cdn.jsdelivr.net/gh/tw93/Kami@main/assets/fonts/TsangerJinKai02-W05.ttf") format("truetype");
+    font-weight: 500;
+    font-style: normal;
+  }
+
+  @page {
+    size: A4;
+    margin: 20mm 22mm 22mm 22mm;
+    background: #f5f4ed;
+
+    @top-right {
+      content: string(section-title);
+      font-family: "TsangerJinKai02", "Source Han Serif SC",
+                   "Noto Serif CJK SC", "Songti SC", Georgia, serif;
+      font-size: 8pt;
+      color: #6b6a64;
+    }
+
+    @bottom-center {
+      content: counter(page) "  ·  主力桌邊的人 · 頻道策略簡報";
+      font-family: "TsangerJinKai02", "Source Han Serif SC",
+                   "Noto Serif CJK SC", "Songti SC", Georgia, serif;
+      font-size: 9pt;
+      color: #6b6a64;
+    }
+  }
+
+  @page:first {
+    @top-right { content: ""; }
+    @bottom-center { content: ""; }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --parchment: #f5f4ed;
+    --ivory:     #faf9f5;
+    --near-black:#141413;
+    --dark-warm: #3d3d3a;
+    --olive:     #504e49;
+    --stone:     #6b6a64;
+    --brand:     #1B365D;
+    --border:    #e8e6dc;
+    --border-soft:#e5e3d8;
+    --tag-bg:    #E4ECF5;
+    --serif: "TsangerJinKai02", "Source Han Serif SC", "Noto Serif CJK SC", "Songti SC", "STSong", Georgia, serif;
+    --sans: var(--serif);
+
+    --rhythm-module:  14pt;
+    --rhythm-section: 18pt;
+  }
+
+  html, body { background: var(--parchment); }
+
+  @media screen {
+    body { max-width: 210mm; margin: 0 auto; padding: 20mm 22mm 22mm 22mm; }
+  }
+
+  body {
+    color: var(--near-black);
+    font-family: var(--serif);
+    font-size: 10.5pt;
+    line-height: 1.55;
+    letter-spacing: 0.3pt;
+    widows: 3;
+    orphans: 3;
+  }
+
+  .sans {
+    font-family: var(--sans);
+  }
+
+  /* ========== COVER ========== */
+  .cover {
+    min-height: 240mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 40mm 0 0 0;
+    break-after: page;
+  }
+  .cover-eyebrow {
+    font-family: var(--sans);
+    font-size: 10pt;
+    color: var(--brand);
+    letter-spacing: 1pt;
+    text-transform: uppercase;
+    margin-bottom: 18pt;
+  }
+  .cover-title {
+    font-size: 36pt;
+    font-weight: 500;
+    color: var(--near-black);
+    line-height: 1.15;
+    letter-spacing: 0.3pt;
+    margin-bottom: 16pt;
+  }
+  .cover-sub {
+    font-family: var(--sans);
+    font-size: 14pt;
+    color: var(--olive);
+    line-height: 1.5;
+    max-width: 85%;
+    margin-bottom: 30pt;
+  }
+  .cover-meta {
+    font-family: var(--sans);
+    font-size: 10pt;
+    color: var(--stone);
+    line-height: 1.5;
+  }
+  .cover-meta strong {
+    color: var(--dark-warm);
+    font-weight: 500;
+  }
+
+  /* ========== TOC（目录）========== */
+  .toc { break-after: page; }
+  .toc h2 {
+    font-size: 22pt;
+    font-weight: 500;
+    margin-bottom: var(--rhythm-module);
+    border-left: 2.5pt solid var(--brand);
+    border-radius: 1.5pt;
+    padding-left: 8pt;
+  }
+  .toc-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 6pt 0;
+    border-bottom: 0.3pt dotted var(--border);
+    font-size: 11pt;
+  }
+  .toc-item:last-of-type { border-bottom: none; }
+  .toc-num {
+    color: var(--brand);
+    font-weight: 500;
+    min-width: 30pt;
+  }
+  .toc-title {
+    flex: 1;
+    color: var(--near-black);
+    padding-left: 6pt;
+  }
+  .toc-page {
+    color: var(--stone);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* ========== HEADINGS ========== */
+  h1 {
+    font-size: 22pt;
+    font-weight: 500;
+    line-height: 1.2;
+    margin: 0 0 10pt 0;
+    border-left: 2.5pt solid var(--brand);
+    border-radius: 1.5pt;
+    padding-left: 8pt;
+    color: var(--near-black);
+    break-after: avoid;
+  }
+
+  h2 {
+    font-size: 16pt;
+    font-weight: 500;
+    line-height: 1.25;
+    margin: 24pt 0 8pt 0;
+    color: var(--near-black);
+    break-after: avoid;
+    string-set: section-title content();
+  }
+
+  h3 {
+    font-size: 13pt;
+    font-weight: 500;
+    line-height: 1.3;
+    margin: 18pt 0 6pt 0;
+    color: var(--dark-warm);
+    break-after: avoid;
+  }
+
+  .chapter-num {
+    font-family: var(--sans);
+    font-size: 10pt;
+    color: var(--brand);
+    letter-spacing: 1pt;
+    text-transform: uppercase;
+    margin-bottom: 6pt;
+  }
+
+  /* ========== PARAGRAPHS ========== */
+  p {
+    margin: 0 0 10pt 0;
+    line-height: 1.55;
+    color: var(--near-black);
+    widows: 2;
+    orphans: 2;
+  }
+
+  .lead {
+    font-size: 12pt;
+    line-height: 1.55;
+    color: var(--dark-warm);
+    margin-bottom: var(--rhythm-module);
+  }
+
+  .hl { color: var(--brand); font-weight: 500; }
+  strong { font-weight: 500; }
+
+  /* ========== LISTS ========== */
+  ul, ol {
+    margin: 6pt 0 10pt 0;
+    padding-left: 20pt;
+    line-height: 1.55;
+  }
+  ul li::marker { color: var(--brand); }
+  ol li::marker { color: var(--brand); font-weight: 500; }
+
+  /* ========== QUOTE ========== */
+  blockquote, .quote {
+    border-left: 2pt solid var(--brand);
+    margin: 12pt 0;
+    padding: 4pt 0 4pt 16pt;
+    color: var(--olive);
+    line-height: 1.55;
+    break-inside: avoid;
+  }
+  blockquote .cite, .quote .cite {
+    display: block;
+    font-size: 9pt;
+    color: var(--stone);
+    margin-top: 4pt;
+  }
+
+  /* ========== CODE ========== */
+  /* Mono first for English glyphs, then CJK fallback so Chinese comments
+     inside code/pre render correctly. A mono-only chain causes missing
+     glyphs rendered as "?" or missing-glyph boxes in WeasyPrint when the system lacks
+     a mono font with CJK coverage. */
+  code {
+    font-family: "JetBrains Mono", "SF Mono", Consolas,
+                 "TsangerJinKai02", "Source Han Serif SC",
+                 "Noto Serif CJK SC", "Songti SC", monospace;
+    font-size: 9pt;
+    background: var(--ivory);
+    padding: 1pt 4pt;
+    border-radius: 2pt;
+    color: var(--dark-warm);
+  }
+  pre {
+    font-family: "JetBrains Mono", "SF Mono", Consolas,
+                 "TsangerJinKai02", "Source Han Serif SC",
+                 "Noto Serif CJK SC", "Songti SC", monospace;
+    font-size: 9pt;
+    line-height: 1.5;
+    background: var(--ivory);
+    border-radius: 4pt;
+    padding: 10pt 14pt;
+    margin: 10pt 0;
+    white-space: pre-wrap;
+    color: var(--near-black);
+    break-inside: avoid;
+  }
+  pre code { background: transparent; padding: 0; font-size: inherit; }
+
+  /* ========== TABLE (kami-table) ========== */
+  table, .kami-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 9.5pt;
+    margin: 12pt 0;
+    break-inside: avoid;
+  }
+  table th, .kami-table th {
+    text-align: left;
+    font-weight: 500;
+    color: var(--dark-warm);
+    padding: 6pt 8pt;
+    border-bottom: 1pt solid var(--border);
+    background: transparent;
+  }
+  table td, .kami-table td {
+    padding: 5pt 8pt;
+    border-bottom: 0.3pt solid var(--border-soft);
+    vertical-align: top;
+  }
+  table.compact th, .kami-table.compact th { padding: 3pt 6pt; font-size: 8pt; }
+  table.compact td, .kami-table.compact td { padding: 2pt 6pt; font-size: 8pt; line-height: 1.4; }
+  table.financial td:not(:first-child), .kami-table.financial td:not(:first-child) {
+    text-align: right; font-variant-numeric: tabular-nums;
+  }
+  table.financial th:not(:first-child), .kami-table.financial th:not(:first-child) { text-align: right; }
+  table.striped tbody tr:nth-child(even) td, .kami-table.striped tbody tr:nth-child(even) td {
+    background: var(--ivory);
+  }
+  table .total td, .kami-table .total td {
+    font-weight: 500; border-top: 1pt solid var(--brand); border-bottom: none; color: var(--near-black);
+  }
+
+  /* ========== CALLOUT ========== */
+  .callout {
+    background: var(--ivory);
+    border-left: 2pt solid var(--brand);
+    padding: 10pt 14pt;
+    border-radius: 3pt;
+    margin: 12pt 0;
+    line-height: 1.55;
+    break-inside: avoid;
+  }
+  .callout blockquote,
+  .callout .quote {
+    border-left: none;
+    padding-left: 0;
+    margin: 6pt 0;
+    color: var(--olive);
+  }
+  .callout blockquote:first-child,
+  .callout .quote:first-child { margin-top: 0; }
+  .callout blockquote:last-child,
+  .callout .quote:last-child  { margin-bottom: 0; }
+
+  .takeaway {
+    background: var(--ivory);
+    border-radius: 4pt;
+    padding: 10pt 14pt;
+    margin: 14pt 0;
+    break-inside: avoid;
+  }
+  .takeaway-label {
+    font-family: var(--sans);
+    font-size: 9pt;
+    color: var(--brand);
+    letter-spacing: 0.5pt;
+    text-transform: uppercase;
+    margin-bottom: 4pt;
+  }
+
+  /* ========== TAG ========== */
+  .tag {
+    display: inline-block;
+    background: var(--tag-bg);
+    color: var(--brand);
+    font-family: var(--sans);
+    font-size: 9pt;
+    font-weight: 500;
+    padding: 1pt 6pt;
+    border-radius: 3pt;
+    margin-right: 4pt;
+  }
+
+  /* ========== FIGURE ========== */
+  figure {
+    margin: 14pt 0;
+    break-inside: avoid;
+  }
+  figure img {
+    max-width: 100%;
+    border-radius: 4pt;
+  }
+  figcaption {
+    font-family: var(--sans);
+    font-size: 9pt;
+    color: var(--stone);
+    margin-top: 6pt;
+    text-align: center;
+  }
+
+  /* ========== EXECUTIVE SUMMARY ========== */
+  .exec-summary {
+    background: var(--ivory);
+    border-left: 1.4pt solid var(--brand);
+    border-radius: 6pt;
+    padding: 16pt 20pt;
+    margin: 14pt 0;
+    break-inside: avoid;
+  }
+  .exec-summary h2 {
+    margin-top: 0;
+    font-size: 13pt;
+  }
+
+  /* ========== CHAPTER BREAK ========== */
+  .chapter { break-before: page; }
+</style>
+</head>
+<body>
+
+<!-- ═════════════ COVER ═════════════ -->
+<section class="cover">
+  <div>
+    <div class="cover-eyebrow">個人品牌策略簡報 · STRATEGY BRIEF</div>
+    <div class="cover-title">主力桌邊的人<br>—— 一位現任董事長的<br>頻道策略</div>
+    <div class="cover-sub">把一位現任興櫃董事長，做成台股市場唯一「從牌桌裡面往外講」的籌碼揭露者——不教你方法，告訴你為什麼你學的方法早就被算進去了。</div>
+  </div>
+  <div class="cover-meta">
+    <strong>韭菜之聲 · 三方協作策略組（Codex／Qwen／Claude）</strong><br>
+    v2 · 2026.06　·　三方嚴格互評修訂版<br>
+    ⚠️ 交付前須補：① 在地證券律師確認合規法條與紅線　② 競品名單在地查證定稿
+  </div>
+</section>
+
+<!-- ═════════════ 目錄 ═════════════ -->
+<section class="toc">
+  <h2>目錄</h2>
+  <div class="toc-item"><span class="toc-num">01</span><span class="toc-title">執行摘要：一句話策略與一頁路線圖</span><span class="toc-page">03</span></div>
+  <div class="toc-item"><span class="toc-num">02</span><span class="toc-title">為什麼是你：身分護城河與稀缺性</span><span class="toc-page">04</span></div>
+  <div class="toc-item"><span class="toc-num">03</span><span class="toc-title">人設：主力桌邊的人</span><span class="toc-page">05</span></div>
+  <div class="toc-item"><span class="toc-num">04</span><span class="toc-title">Tone and Manner：懂局的說書型教練</span><span class="toc-page">06</span></div>
+  <div class="toc-item"><span class="toc-num">05</span><span class="toc-title">競爭對手與定位：站在空角</span><span class="toc-page">07</span></div>
+  <div class="toc-item"><span class="toc-num">06</span><span class="toc-title">短中長期 Roadmap 與一魚多吃</span><span class="toc-page">08</span></div>
+  <div class="toc-item"><span class="toc-num">07</span><span class="toc-title">短期人員佈置與製作 SOP</span><span class="toc-page">10</span></div>
+  <div class="toc-item"><span class="toc-num">08</span><span class="toc-title">合規護欄：能不能長久做下去的生死線</span><span class="toc-page">11</span></div>
+  <div class="toc-item"><span class="toc-num">09</span><span class="toc-title">最大風險：持續力與第二曲線</span><span class="toc-page">13</span></div>
+  <div class="toc-item"><span class="toc-num">10</span><span class="toc-title">命名建議</span><span class="toc-page">15</span></div>
+  <div class="toc-item"><span class="toc-num">11</span><span class="toc-title">下一步：三個立即動作</span><span class="toc-page">16</span></div>
+</section>
+
+<!-- ═════════════ 01 執行摘要 ═════════════ -->
+<section class="chapter">
+  <div class="chapter-num">01 · Executive Summary</div>
+  <h1>執行摘要</h1>
+
+  <p class="lead">一句話策略：<span class="hl">把一位現任興櫃董事長，做成台股唯一「從牌桌裡面往外講」的籌碼揭露者——不教你方法，告訴你為什麼你學的方法早就被算進去了。</span></p>
+
+  <h2>三句話講完整盤生意</h2>
+  <ul>
+    <li><strong>賣什麼</strong>：不是分析、不是明牌，是「視角」。一個別人拿不到的位置——發行端、主力桌邊、董事長的眼睛。</li>
+    <li><strong>怎麼發</strong>：Podcast-first。深嗓 110Hz 是純音頻的主場。但 day 1 就架鏡頭錄影像，一場錄製同時產出音頻、短影音、未來 YT 長片素材。錄一次，餵三條線。</li>
+    <li><strong>靠什麼活下去</strong>：合規。他是現任董事長，講錯一句的法律份量比任何 KOL 都重。六條護欄不是綁手綁腳，是讓他能用真身分一直講下去的安全帶。</li>
+  </ul>
+
+  <div class="callout">
+    <strong>媒介結論（先講清楚，後面不再反覆）</strong>：這其實是一個「<span class="hl">以 Podcast 為主發行管道的影音多平台節目</span>」，不是「一人一麥的低成本純 podcast」。因為 day 1 就錄 4K 影像＋切短影音，製作成本與人力（攝影兼導演＋剪輯）要照影音節目編。「podcast-first」指的是<strong>發行優先序</strong>，不是製作很輕。
+  </div>
+
+  <h2>一頁路線圖</h2>
+  <p>下面的數字是「目標假設」不是預測，且高度依賴韭菜之聲導流。台股利基 podcast 純有機成長很慢，破萬等級的純台股 podcast 全台手指數得出。追蹤要拆 follower／7 日下載／30 日下載／留存／短影音 CTR，別只看訂閱數。完聽率 45% 是<strong>最低警戒線</strong>（業界常在 50–70%），不是亮點。</p>
+
+  <figure>
+    <svg viewBox="0 0 1000 384" xmlns="http://www.w3.org/2000/svg" font-family="'TsangerJinKai02','Source Han Serif SC',serif">
+      <defs><pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="0.9" fill="#E3E2DC"/></pattern></defs>
+      <rect width="100%" height="100%" fill="#f5f4ed"/>
+      <rect width="100%" height="100%" fill="url(#dots)" opacity="0.55"/>
+      <text x="48" y="40" fill="#1B365D" font-size="14" font-family="monospace" letter-spacing="3">FIGURE  1</text>
+      <text x="160" y="40" fill="#504e49" font-size="14" font-family="monospace" letter-spacing="3">一頁路線圖 · 訂閱目標（保守／基準／樂觀）</text>
+      <line x1="48" y1="56" x2="952" y2="56" stroke="#1B365D" stroke-width="0.8"/>
+      <!-- spine -->
+      <line x1="160" y1="200" x2="840" y2="200" stroke="#504e49" stroke-width="2"/>
+      <!-- node 短期 -->
+      <circle cx="200" cy="200" r="10" fill="#faf9f5" stroke="#504e49" stroke-width="2"/>
+      <text x="200" y="120" text-anchor="middle" fill="#1B365D" font-size="22" font-weight="500">短期</text>
+      <text x="200" y="146" text-anchor="middle" fill="#6b6a64" font-size="15" font-family="monospace">0–3 月</text>
+      <text x="200" y="256" text-anchor="middle" fill="#141413" font-size="24" font-weight="500">500</text>
+      <text x="200" y="280" text-anchor="middle" fill="#6b6a64" font-size="14">300／500／800</text>
+      <text x="200" y="312" text-anchor="middle" fill="#504e49" font-size="15">定位鎖死 · 設備到位 · 試錄前 3 集</text>
+      <!-- node 中期 -->
+      <circle cx="500" cy="200" r="10" fill="#faf9f5" stroke="#504e49" stroke-width="2"/>
+      <text x="500" y="120" text-anchor="middle" fill="#1B365D" font-size="22" font-weight="500">中期</text>
+      <text x="500" y="146" text-anchor="middle" fill="#6b6a64" font-size="15" font-family="monospace">3–9 月</text>
+      <text x="500" y="256" text-anchor="middle" fill="#141413" font-size="24" font-weight="500">3,000</text>
+      <text x="500" y="280" text-anchor="middle" fill="#6b6a64" font-size="14">1,500／3,000／5,000</text>
+      <text x="500" y="312" text-anchor="middle" fill="#504e49" font-size="15">週更穩定 · 短影音放量 · 開 YT · 首波變現</text>
+      <!-- node 長期 (focal) -->
+      <circle cx="800" cy="200" r="12" fill="#EEF2F7" stroke="#1B365D" stroke-width="2.5"/>
+      <text x="800" y="120" text-anchor="middle" fill="#1B365D" font-size="22" font-weight="500">長期</text>
+      <text x="800" y="146" text-anchor="middle" fill="#6b6a64" font-size="15" font-family="monospace">9–18 月</text>
+      <text x="800" y="256" text-anchor="middle" fill="#1B365D" font-size="24" font-weight="500">10,000</text>
+      <text x="800" y="280" text-anchor="middle" fill="#6b6a64" font-size="14">6,000／10,000／15,000</text>
+      <text x="800" y="312" text-anchor="middle" fill="#504e49" font-size="15">付費社群 · 品牌符號 · 線下與出版</text>
+    </svg>
+    <figcaption>圖 1．訂閱數為「目標假設」非預測，高度依賴韭菜之聲導流；付費轉化以業界 1–3% 估，基準 10,000 訂閱 × 2% ≈ 200 付費會員。</figcaption>
+  </figure>
+
+  <div class="takeaway">
+    <div class="takeaway-label">本簡報回答的問題</div>
+    為什麼這個位置只有他能站？怎麼用一場錄製餵三條內容線？以及——身分帶來的信任與法律放大鏡，怎麼用六條護欄換成「能做 18 個月」的安全帶？
+  </div>
+</section>
+
+<!-- ═════════════ 02 稀缺性 ═════════════ -->
+<section class="chapter">
+  <div class="chapter-num">02 · Why You</div>
+  <h1>為什麼是你：身分護城河</h1>
+
+  <p class="lead">台股投資內容不是沒人做，是太多人擠在同樣那幾條路上。但有一個角落是空的——而他剛好站在那裡。</p>
+
+  <div class="callout"><strong>有 insider 視角的人，通常不能講；能講的人，通常沒有 insider 視角。</strong>爆料暗黑型有內線感，但全靠匿名；分析師、技術派、籌碼派則全是「外部觀察者」，隔著玻璃看魚缸。</div>
+
+  <table class="compact">
+    <thead><tr><th>條件</th><th>一般 KOL</th><th>Tesla</th></tr></thead>
+    <tbody>
+      <tr><td><strong>真身分</strong></td><td>散戶／老師／工具商</td><td>現任興櫃公司董事長</td></tr>
+      <tr><td><strong>insider 視角</strong></td><td>隔著玻璃看</td><td>坐在發行端、被人盯著的那一側</td></tr>
+      <tr><td><strong>願意露臉講</strong></td><td>敢講的沒料、有料的不敢露臉</td><td>真身分 ＋ 願意講</td></tr>
+    </tbody>
+  </table>
+  <p>三個條件同時成立，在台股內容市場幾乎找不到。<span class="hl">稀缺性 ★★★★★。</span></p>
+
+  <h2>護城河是「身分」，不是「內容」</h2>
+  <p>籌碼派的工具可以被複製，技術派的型態可以被複製。但「我坐在發行端、用經營者角度看過這個市場怎麼運作」這個位置，沒有身分的人模仿不來——這是最難跨、最持久的護城河。</p>
+
+  <div class="callout"><strong>全篇最重要的一句：</strong>這個身分是雙面刃，它同時是<span class="hl">法律與公司治理的風險放大器</span>。所以人設只能走「經營者／市場參與者的觀察」，<strong>絕不能走「我親眼被主力玩過的第一手爆料」</strong>——後者不只失真，更直接踩內線與操縱的觀感紅線。</div>
+
+  <h2>只有他能講的五件事</h2>
+  <ol>
+    <li><strong>主力的「人性視角」</strong>：你看他，他也知道你在看他；你想跟他，他也準備好要騙你。</li>
+    <li><strong>分點是煙霧彈，不是訊號</strong>：主力一通電話劃撥到別家券商賣——元大買、富邦賣是同一個人。單看分點＝倖存者偏差。</li>
+    <li><strong>下跌有前兆</strong>：有個 60 幾歲的老主力，會讓跟隨者先賣、自己最後走，下跌是有人性節奏可循的。</li>
+    <li><strong>訊息圈層模型</strong>：等消息到你手上，你很可能已經是最後接棒的那一層。</li>
+    <li><strong>董事長視角看市場</strong>：站在經營者位置，怎麼看股價、資金、題材、投資人關係。</li>
+  </ol>
+
+  <figure>
+    <svg viewBox="0 0 1000 432" xmlns="http://www.w3.org/2000/svg" font-family="'TsangerJinKai02','Source Han Serif SC',serif">
+      <defs><pattern id="dots2" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="0.9" fill="#E3E2DC"/></pattern></defs>
+      <rect width="100%" height="100%" fill="#f5f4ed"/>
+      <rect width="100%" height="100%" fill="url(#dots2)" opacity="0.55"/>
+      <text x="48" y="40" fill="#1B365D" font-size="14" font-family="monospace" letter-spacing="3">FIGURE  2</text>
+      <text x="160" y="40" fill="#504e49" font-size="14" font-family="monospace" letter-spacing="3">訊息圈層模型 · 你拿到的是第幾手？</text>
+      <line x1="48" y1="56" x2="952" y2="56" stroke="#1B365D" stroke-width="0.8"/>
+      <!-- funnel: gentle widening downward; every tier wide enough for its CJK label -->
+      <!-- tier 1 focal -->
+      <path d="M280 100 L720 100 L700 164 L300 164 Z" fill="#EEF2F7" stroke="#1B365D" stroke-width="2"/>
+      <text x="500" y="130" text-anchor="middle" fill="#1B365D" font-size="22" font-weight="500">第一層 · 約 10 人</text>
+      <text x="500" y="152" text-anchor="middle" fill="#504e49" font-size="14">跟主力最近，拿到最第一手的研究</text>
+      <!-- tier 2 -->
+      <path d="M300 168 L700 168 L684 232 L316 232 Z" fill="#faf9f5" stroke="#504e49" stroke-width="1.5"/>
+      <text x="500" y="198" text-anchor="middle" fill="#141413" font-size="22" font-weight="500">第二層 · 約 100 人</text>
+      <text x="500" y="220" text-anchor="middle" fill="#504e49" font-size="14">能賺到小錢的一群</text>
+      <!-- tier 3 -->
+      <path d="M316 236 L684 236 L664 300 L336 300 Z" fill="#faf9f5" stroke="#504e49" stroke-width="1.5"/>
+      <text x="500" y="266" text-anchor="middle" fill="#141413" font-size="22" font-weight="500">第三層 · 朋友的朋友</text>
+      <text x="500" y="288" text-anchor="middle" fill="#504e49" font-size="14">消息開始變稀、變慢</text>
+      <!-- tier 4 you -->
+      <path d="M336 304 L664 304 L800 380 L200 380 Z" fill="#E9E8E1" stroke="#6b6a64" stroke-width="1.5"/>
+      <text x="500" y="338" text-anchor="middle" fill="#141413" font-size="24" font-weight="500">你 · 最後一棒</text>
+      <text x="500" y="362" text-anchor="middle" fill="#504e49" font-size="14">人最多、最晚知道——你以為在跟單，其實是被用來散布消息的工具</text>
+      <!-- value arrow -->
+      <text x="116" y="124" fill="#6b6a64" font-size="14" font-family="monospace">資訊價值</text>
+      <line x1="120" y1="140" x2="120" y2="356" stroke="#6b6a64" stroke-width="1.2"/>
+      <path d="M114 346 L120 356 L126 346" fill="none" stroke="#6b6a64" stroke-width="1.5" stroke-linecap="round"/>
+      <text x="116" y="378" fill="#6b6a64" font-size="14" font-family="monospace">遞減</text>
+    </svg>
+    <figcaption>圖 2．圈層越外、人越多、消息越慢——「等資訊到你手上，你已經是出貨對象」。這也是節目第二集（EP2）的腳本骨架。</figcaption>
+  </figure>
+
+  <p>還有一個別人沒有的起手優勢：朋友圈裡有韭菜之聲（奎叔／申哥），現成的交叉導流節點。<span class="hl">0 成本起量，開台前三集最該用。</span></p>
+</section>
+
+<!-- ═════════════ 03 人設 ═════════════ -->
+<section class="chapter">
+  <div class="chapter-num">03 · Persona</div>
+  <h1>人設：主力桌邊的人</h1>
+
+  <p class="lead">這一章把「主力桌邊的人」這個定位，落到「他開口時實際長什麼樣」。所有規範對齊合規六護欄與聲音實測（110Hz 深嗓、有聲比例 83%）。</p>
+
+  <div class="callout"><strong>人設一句話：</strong>「我不是分析師，我是坐在主力桌邊、剛好願意跟你說真話的那個董事長。」<br><span class="cite">副標：唯一用現任董事長身分，拆給你看「籌碼遊戲是怎麼設計來騙你」的人。</span></div>
+
+  <h2>三層人設（身分越高，姿態越低）</h2>
+  <table class="compact">
+    <thead><tr><th>層</th><th>內容</th><th>反差設計</th></tr></thead>
+    <tbody>
+      <tr><td><strong>他是誰</strong></td><td>興櫃公司現任董事長，坐在發行端那一側——不是看盤的人，是被盯著的那個標的。</td><td>別人講股票是「我研究出來的」；他是「我這邊看出去的」。</td></tr>
+      <tr><td><strong>他憑什麼</strong></td><td>經營者與市場參與者的位置，看過、聽過主力怎麼用分點當煙霧彈。是業餘投資人摸爬滾打＋董事長視角，<strong>不是「我親眼被玩過」的爆料</strong>。</td><td>籌碼派教你看懂分點；他告訴你分點本來就是設計來給你看錯的。</td></tr>
+      <tr><td><strong>跟你的關係</strong></td><td>同一張桌子，他坐你看不到那側，但選擇轉頭跟你說話。不施恩、不收徒，只掀開布幕一角。</td><td>不是「老師帶學生」，是「圈內人對圈外人的一次坦白」。講完你會發涼，不是發財。</td></tr>
+    </tbody>
+  </table>
+  <div class="callout">董事長身分給了他<strong>權威</strong>，業餘投資人的自稱給了他<strong>謙虛</strong>，insider 經驗給了他<strong>真話的重量</strong>。三者疊起來，才是別人模仿不了的「Tesla 味」。</div>
+
+  <h2>人設禁忌（不能變成什麼）</h2>
+  <table class="compact">
+    <thead><tr><th>不能變成</th><th>為什麼會死</th><th>一句話判準</th></tr></thead>
+    <tbody>
+      <tr><td><strong>明牌仔</strong></td><td>董事長喊單＝合規自殺，瞬間掉到老師紅海，護城河歸零。</td><td>講完聽眾想下單＝錯；想關燈想三秒＝對。</td></tr>
+      <tr><td><strong>爆料暗黑型</strong></td><td>指名＝法律地雷，人設變洩恨的內鬼。</td><td>罵的是遊戲規則，不是某個人。對象一變人名就踩線。</td></tr>
+      <tr><td><strong>高高在上的老師</strong></td><td>殺掉「謙虛說真話」的核心反差。</td><td>主詞是「我教你」＝錯；是「我看到的是」＝對。</td></tr>
+      <tr><td><strong>內線仔</strong></td><td>把 insider 視角誤讀成報明牌，最致命，直接坐實內線觀感。</td><td>賣視角與規則，不是某一檔的進行式情報。</td></tr>
+      <tr><td><strong>賣慘業配仔</strong></td><td>保守董事長的可信度禁不起「最後是要賣東西」的轉折。</td><td>整集沒有任何「所以你該買 X」的收尾。</td></tr>
+    </tbody>
+  </table>
+  <div class="takeaway"><div class="takeaway-label">一句總綱</div><strong>Tesla 是「掀一角布幕的人」，不是「賣布幕後面那張票的人」。</strong></div>
+</section>
+
+<!-- ═════════════ 04 Tone ═════════════ -->
+<section class="chapter">
+  <div class="chapter-num">04 · Tone &amp; Manner</div>
+  <h1>Tone and Manner</h1>
+
+  <p class="lead">風格定調是「懂局的說書型教練」——不是分析師、也不是純爆料。網紅化要把比例倒過來：<span class="hl">案例先行、原則收尾。</span></p>
+
+  <h2>三軸定義</h2>
+  <table class="compact">
+    <thead><tr><th>軸</th><th>具體要求</th><th>對抗的壞習慣</th></tr></thead>
+    <tbody>
+      <tr><td><strong>語氣</strong></td><td>沉穩、桌邊聊天、不說教。像深夜咖啡廳低聲講一件「其實不該跟你講」的事。權威來自「我看過」，不來自音量。</td><td>不興奮、不販賣焦慮、不用驚嘆號口氣。</td></tr>
+      <tr><td><strong>用詞</strong></td><td>白話為底，黑話一集 3–5 個就好，每個順帶白話翻譯，照顧 35–45 歲非專業聽眾。永遠「我看到…」「你以為…」。</td><td>不堆術語顯擺、不用法人簡報腔、不講「各位聽眾」。</td></tr>
+      <tr><td><strong>節奏</strong></td><td>慢、留白、一句一重點。對應有聲比例 83% 偏趕，金句後、反問後刻意停 1.5–2 秒。</td><td>不連珠炮、不一口氣塞三個 insight、不怕沉默。</td></tr>
+    </tbody>
+  </table>
+  <div class="callout">這條節奏律一路串：<span class="hl">聲音深嗓 → tone 留白 → 製作端導演現場用手勢逼出停頓</span>。三章講的是同一件事。</div>
+
+  <h2>可說 vs 不可說（給 Tesla 與剪輯當對照卡）</h2>
+  <table class="compact">
+    <thead><tr><th>情境</th><th>✅ 可說（這就是 Tesla）</th><th>❌ 不可說（人設崩／踩線）</th></tr></thead>
+    <tbody>
+      <tr><td>講某檔走勢</td><td>「三個月前有一檔，我先不講名字，分點看起來像主力在進，其實是劃撥到別家在倒。」</td><td>「最近 ○○○○，主力在進，可以留意。」</td></tr>
+      <tr><td>講分點</td><td>「你看到的買超分點，常常只是他要你看到的那張臉。」</td><td>「○○證券○○分點在買，跟著做。」</td></tr>
+      <tr><td>講方法</td><td>「你學的籌碼分析沒有錯，錯的是——它本來就被算進去了。」</td><td>「正確的籌碼分析應該這樣看，我教你。」</td></tr>
+      <tr><td>收尾</td><td>「今天就講到這。你不用馬上做什麼，只要下次看到一樣的局，心裡有個底。」</td><td>「所以這週可以開始布局了。」</td></tr>
+    </tbody>
+  </table>
+  <p class="cite">剪輯紅線：任何一句出現「現在／這週／可以買／可以留意／目標價／某公司名／某券商名」一律剪掉或重錄。這是合規護欄 ①②③④ 的口語落地。</p>
+
+  <h2>Sample 開場白 ×3（可直接給 Tesla 試錄）</h2>
+  <blockquote>「歡迎你坐下來。我先說清楚——我不是來報明牌的，我連我自己公司都不會跟你講。（停 2 秒）我只是剛好坐在一個，能看到你看不到的位置。今天，把我看到的，講給你聽。」</blockquote>
+  <blockquote>「你有沒有想過一件事……（停 1.5 秒）你在盯著主力，主力也知道你在盯著他。你想跟他，他也準備好要騙你。這集，我們從『被看的那一側』，重新看一次籌碼。」</blockquote>
+  <blockquote>「我是個業餘投資人，這點我很老實。（停 1 秒）但我有一個別人沒有的身分——我是發行這張股票的人之一。從這個位置看出去，很多你以為的訊號，其實是煙霧。我們慢慢講。」</blockquote>
+
+  <h2>Sample 金句 ×5（insider 味、零下單指令）</h2>
+  <blockquote>「分點不是訊號，是一張臉。而那張臉，是給你看的。」</blockquote>
+  <blockquote>「你以為你在跟單，其實你是那個把消息散出去的最後一棒。」</blockquote>
+  <blockquote>「主力最怕的不是你看穿他，是你看穿他、卻還是忍不住手癢。」</blockquote>
+  <blockquote>「下跌很少是沒有前兆的——有人比你早知道，因為那個人，就是讓你晚知道的人。」</blockquote>
+  <blockquote>「我不告訴你買什麼。我只告訴你，當你想買的時候，是誰希望你想買。」<span class="cite">金句守則：每集塞 1–2 句就夠，講完務必停 2 秒讓它沉下去。</span></blockquote>
+
+  <h2>聲音教練 Note</h2>
+  <p>善用 110Hz 深嗓——麥克風拉近（15–20cm）＋心型指向，做成「貼著耳朵說悄悄話」的質地；金句與自我定位句的<strong>句尾音高往下收</strong>，下沉尾音＝「我說的是事實，不是在問你」；情緒上來時<strong>降音量、放慢</strong>，跟一般網紅「越講越嗨」相反，正是差異化。練留白用「三停點」訓練（反問後／金句後／轉折後標 ● 停頓），把有聲比例從 83% 降到 70–75%。</p>
+</section>
+
+<!-- ═════════════ 05 競品 ═════════════ -->
+<section class="chapter">
+  <div class="chapter-num">05 · Positioning</div>
+  <h1>競爭對手與定位</h1>
+
+  <p class="lead">把整個賽道攤開，看清楚哪裡塞車、哪裡是空的。Tesla 不在任何一格——他站的是還沒人佔的角落。</p>
+
+  <table class="compact">
+    <thead><tr><th>賽道</th><th>代表</th><th>擁擠度</th><th>天花板</th></tr></thead>
+    <tbody>
+      <tr><td>分析師型</td><td>技術＋基本面投教</td><td>★★★★★</td><td>受法規綁、同質化、老面孔多</td></tr>
+      <tr><td>技術派</td><td>K 線／型態／波浪</td><td>★★★★</td><td>工具教學人人會，差異全靠剪輯與人設</td></tr>
+      <tr><td>籌碼派</td><td>分點／主力進出</td><td>★★★</td><td>教表面動作，永遠站散戶這側看牌</td></tr>
+      <tr><td>價值派</td><td>財報／護城河</td><td>★★★</td><td>慢、悶，跟短線題材天生不對盤</td></tr>
+      <tr><td>爆料暗黑型</td><td>匿名 TG／地下老師</td><td>★★</td><td>沒人敢用真身分，合規地雷遍地</td></tr>
+      <tr><td>陪跑型</td><td>韭菜之聲</td><td>★★★</td><td>黏度高但天花板低，難規模化成知識權威</td></tr>
+    </tbody>
+  </table>
+  <p class="cite">⚠️ 名單需在地查證後再定稿（部分分類待修正）：籌碼 K 線是工具 App 非人名；蔡森更接近技術／投顧而非純籌碼派等。交付前請逐一核實，不要把不確定的名字當定論。</p>
+
+  <figure>
+    <svg viewBox="0 0 1000 640" xmlns="http://www.w3.org/2000/svg" font-family="'TsangerJinKai02','Source Han Serif SC',serif">
+      <defs><pattern id="dots3" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="0.9" fill="#E3E2DC"/></pattern></defs>
+      <rect width="100%" height="100%" fill="#f5f4ed"/>
+      <rect width="100%" height="100%" fill="url(#dots3)" opacity="0.55"/>
+      <text x="48" y="40" fill="#1B365D" font-size="14" font-family="monospace" letter-spacing="3">FIGURE  3</text>
+      <text x="160" y="40" fill="#504e49" font-size="14" font-family="monospace" letter-spacing="3">賽道定位 · 擁擠度 × 身分真實性</text>
+      <line x1="48" y1="56" x2="952" y2="56" stroke="#1B365D" stroke-width="0.8"/>
+      <!-- axes -->
+      <line x1="120" y1="120" x2="120" y2="568" stroke="#504e49" stroke-width="1.5"/>
+      <line x1="120" y1="568" x2="920" y2="568" stroke="#504e49" stroke-width="1.5"/>
+      <text x="116" y="108" text-anchor="end" fill="#6b6a64" font-size="15" font-family="monospace">高 · 牌桌內側（真 insider）</text>
+      <text x="116" y="588" text-anchor="end" fill="#6b6a64" font-size="15" font-family="monospace">低 · 外部觀察</text>
+      <text x="120" y="612" text-anchor="middle" fill="#6b6a64" font-size="15" font-family="monospace">賽道不擁擠</text>
+      <text x="920" y="612" text-anchor="end" fill="#6b6a64" font-size="15" font-family="monospace">賽道擁擠 →</text>
+      <text x="92" y="340" text-anchor="middle" fill="#6b6a64" font-size="15" font-family="monospace" transform="rotate(-90 92 340)">身分真實性 ↑</text>
+      <!-- competitors (neutral) -->
+      <circle cx="800" cy="500" r="8" fill="#faf9f5" stroke="#504e49" stroke-width="1.5"/><text x="800" y="528" text-anchor="middle" fill="#504e49" font-size="16">分析師型</text>
+      <circle cx="720" cy="470" r="8" fill="#faf9f5" stroke="#504e49" stroke-width="1.5"/><text x="720" y="450" text-anchor="middle" fill="#504e49" font-size="16">技術派</text>
+      <circle cx="560" cy="430" r="8" fill="#faf9f5" stroke="#504e49" stroke-width="1.5"/><text x="560" y="410" text-anchor="middle" fill="#504e49" font-size="16">籌碼派</text>
+      <circle cx="600" cy="500" r="8" fill="#faf9f5" stroke="#504e49" stroke-width="1.5"/><text x="600" y="528" text-anchor="middle" fill="#504e49" font-size="16">價值派</text>
+      <circle cx="560" cy="300" r="8" fill="#E9E8E1" stroke="#6b6a64" stroke-width="1.5"/><text x="560" y="280" text-anchor="middle" fill="#6b6a64" font-size="16">爆料暗黑（假匿名）</text>
+      <circle cx="480" cy="468" r="8" fill="#faf9f5" stroke="#504e49" stroke-width="1.5"/><text x="468" y="492" text-anchor="middle" fill="#504e49" font-size="16">陪跑型</text>
+      <!-- Tesla focal: low crowding + high identity = empty corner top-left -->
+      <circle cx="260" cy="200" r="16" fill="#EEF2F7" stroke="#1B365D" stroke-width="3"/>
+      <text x="260" y="170" text-anchor="middle" fill="#1B365D" font-size="24" font-weight="500">Tesla</text>
+      <text x="260" y="240" text-anchor="middle" fill="#1B365D" font-size="16">主力桌邊的人 · 空角</text>
+      <rect x="148" y="120" width="280" height="200" fill="none" stroke="#1B365D" stroke-width="1" stroke-dasharray="4 4"/>
+      <text x="288" y="138" text-anchor="middle" fill="#1B365D" font-size="14" font-family="monospace" letter-spacing="2">沒人佔的空白角</text>
+    </svg>
+    <figcaption>圖 3．「唯一／真空」基於目前觀察、非市場普查；文案對外用「幾乎沒看到」而非「絕對唯一」。</figcaption>
+  </figure>
+
+  <h2>差異化 slogan 與守法心法</h2>
+  <div class="callout"><strong>「你學的籌碼分析，主力都在笑。讓我告訴你為什麼。」</strong><br>籌碼派教方法，Tesla 拆方法。這是「反教學」——不再給一套招式，是告訴你為什麼你練的招式在實戰裡會失靈。</div>
+  <p>最大的危險不是沒人看，是<strong>被默默歸進「又一個籌碼老師」</strong>，跟人比準度。一旦被這樣定位，身分優勢就蒸發。一句話守法：<span class="hl">只要他賣的是「視角」而不是「方法」，就永遠不會被歸類成籌碼老師</span>——方法可以被比較、複製、檢驗準度；視角不行。而「不教操作步驟」剛好跟「不給操作建議」的合規護欄完全重合：差異化與合規在這裡是同一件事。</p>
+</section>
+
+<!-- ═════════════ 06 Roadmap ═════════════ -->
+<section class="chapter">
+  <div class="chapter-num">06 · Roadmap</div>
+  <h1>短中長期 Roadmap</h1>
+
+  <p class="lead">貫穿全程的執行心臟：<span class="hl">Day 1 就錄影像，一場錄製一魚多吃。</span>每場進棚同步 4K 錄下，當下切三種資產——錄一次、產三路。</p>
+
+  <figure>
+    <svg viewBox="0 0 1000 528" xmlns="http://www.w3.org/2000/svg" font-family="'TsangerJinKai02','Source Han Serif SC',serif">
+      <defs><pattern id="dots4" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="0.9" fill="#E3E2DC"/></pattern></defs>
+      <rect width="100%" height="100%" fill="#f5f4ed"/>
+      <rect width="100%" height="100%" fill="url(#dots4)" opacity="0.55"/>
+      <text x="48" y="40" fill="#1B365D" font-size="14" font-family="monospace" letter-spacing="3">FIGURE  4</text>
+      <text x="160" y="40" fill="#504e49" font-size="14" font-family="monospace" letter-spacing="3">一魚多吃工作流 · 錄一次，餵三條線</text>
+      <line x1="48" y1="56" x2="952" y2="56" stroke="#1B365D" stroke-width="0.8"/>
+      <!-- top: one recording (focal) -->
+      <rect x="360" y="84" width="280" height="64" rx="8" fill="#EEF2F7" stroke="#1B365D" stroke-width="2.5"/>
+      <text x="500" y="116" text-anchor="middle" fill="#1B365D" font-size="22" font-weight="500">一場進棚錄製</text>
+      <text x="500" y="138" text-anchor="middle" fill="#504e49" font-size="15">4K 雙機 + 動圈麥</text>
+      <!-- 3 split arrows -->
+      <path d="M500 148 L200 212" fill="none" stroke="#504e49" stroke-width="1.5"/>
+      <path d="M500 148 L500 212" fill="none" stroke="#504e49" stroke-width="1.5"/>
+      <path d="M500 148 L800 212" fill="none" stroke="#504e49" stroke-width="1.5"/>
+      <!-- 3 asset boxes -->
+      <rect x="80" y="216" width="240" height="80" rx="8" fill="#faf9f5" stroke="#141413" stroke-width="1.5"/>
+      <text x="200" y="248" text-anchor="middle" fill="#141413" font-size="20" font-weight="500">① 音頻母帶</text>
+      <text x="200" y="272" text-anchor="middle" fill="#504e49" font-size="15">→ Podcast 主發（Day 1 即上）</text>
+      <rect x="380" y="216" width="240" height="80" rx="8" fill="#faf9f5" stroke="#141413" stroke-width="1.5"/>
+      <text x="500" y="248" text-anchor="middle" fill="#141413" font-size="20" font-weight="500">② 直式精華 3–5 段</text>
+      <text x="500" y="272" text-anchor="middle" fill="#504e49" font-size="15">→ Reels／Shorts（不露臉）</text>
+      <rect x="680" y="216" width="240" height="80" rx="8" fill="#faf9f5" stroke="#141413" stroke-width="1.5"/>
+      <text x="800" y="248" text-anchor="middle" fill="#141413" font-size="20" font-weight="500">③ 橫式長片母檔</text>
+      <text x="800" y="272" text-anchor="middle" fill="#504e49" font-size="15">→ YT 素材庫（中期開台）</text>
+      <!-- converge arrows -->
+      <path d="M200 296 L500 356" fill="none" stroke="#504e49" stroke-width="1.5"/>
+      <path d="M500 296 L500 356" fill="none" stroke="#504e49" stroke-width="1.5"/>
+      <path d="M800 296 L500 356" fill="none" stroke="#504e49" stroke-width="1.5"/>
+      <!-- converge box -->
+      <rect x="240" y="360" width="520" height="56" rx="8" fill="#faf9f5" stroke="#504e49" stroke-width="1.5"/>
+      <text x="500" y="394" text-anchor="middle" fill="#141413" font-size="20" font-weight="500">全部導流回 Podcast 訂閱 + 免費名單</text>
+      <!-- to MRR -->
+      <path d="M500 416 L500 452" fill="none" stroke="#1B365D" stroke-width="1.5"/>
+      <path d="M494 442 L500 452 L506 442" fill="none" stroke="#1B365D" stroke-width="1.5" stroke-linecap="round"/>
+      <rect x="320" y="456" width="360" height="52" rx="8" fill="#EEF2F7" stroke="#1B365D" stroke-width="2.5"/>
+      <text x="500" y="488" text-anchor="middle" fill="#1B365D" font-size="20" font-weight="500">長期轉化為付費社群 MRR</text>
+    </svg>
+    <figcaption>圖 4．一次 2 小時錄製，後面養音頻＋短影音＋YT 素材三條線——這是整套策略的支點。</figcaption>
+  </figure>
+
+  <h2>三階段：不追量，追對</h2>
+  <table class="compact">
+    <thead><tr><th>階段</th><th>主軸</th><th>關鍵動作</th><th>KPI</th></tr></thead>
+    <tbody>
+      <tr><td><strong>短期 0–3 月</strong></td><td>從 0 到「能聽、有梗、有人轉」</td><td>定位／格式／合規三件事站住；錄前 3 集試水溫（不急上架）；韭菜之聲交叉導流起量</td><td>訂閱 ≥ 800；完聽率 ≥ 45%（低於此回頭改結構）</td></tr>
+      <tr><td><strong>中期 3–9 月</strong></td><td>從「能聽」到「會傳」</td><td>週更穩定＋棚期批錄；短影音每週 ≥ 5 支當漏斗入口；匿名主力故事庫累積 20+ 篇；Month 5–9 開 YT；首波變現（只接非個股品牌）</td><td>訂閱 ≥ 5,000；IG+Shorts ≥ 8,000；短影音月曝光 ≥ 50 萬</td></tr>
+      <tr><td><strong>長期 9–18 月</strong></td><td>信任與故事庫變現</td><td>付費社群（反教學深度，非報明牌）；品牌符號沉澱；線下售票分享會；出書／線上課閉環</td><td>付費社群 ≥ 300 人（MRR）；訂閱 ≥ 15,000；故事庫 ≥ 40 篇</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ═════════════ 07 SOP ═════════════ -->
+<section class="chapter">
+  <div class="chapter-num">07 · Production SOP</div>
+  <h1>短期人員佈置與製作 SOP</h1>
+
+  <p class="lead">核心約束：團隊只有 4 人。媒介是 Podcast-first 但 day 1 就錄影像。整套 SOP 的重點：<span class="hl">一次拍攝、多軌產出、最少人力。</span></p>
+
+  <h2>角色分工（成敗押在兩個瓶頸）</h2>
+  <table class="compact">
+    <thead><tr><th>角色</th><th>主責</th><th>為何是這人</th></tr></thead>
+    <tbody>
+      <tr><td><strong>攝影兼導演</strong></td><td>架影像、收音 monitor、<strong>導 Tesla 出鏡</strong>、把控節奏、現場救場</td><td>要會「帶不善鏡頭的素人」。Tesla 第一次保守、講太密，導演要用追問、停頓手勢、重錄暗號把他拆開。4 人組裡<strong>最稀缺</strong>。</td></tr>
+      <tr><td><strong>剪輯</strong></td><td>音頻精剪（補留白）、切短影音、字幕、縮圖、多平台輸出</td><td>一人吃四件事——<strong>整條線的瓶頸</strong>。要能模板化，不能每集從零設計。</td></tr>
+      <tr><td><strong>Tesla（主講）</strong></td><td>出鏡主講、提供匿名故事與 insider 視角</td><td>唯一護城河持有者。<strong>只需出現在錄製當天</strong>，前後製不占用他。</td></tr>
+      <tr><td><strong>用戶（製作統籌）</strong></td><td>選題拍板、合規初篩、<strong>建議下場陪聊主持</strong></td><td>韭菜之聲樞紐＋懂題材。熟人在對面問，Tesla 的 83% 密度會自然鬆開，比導演硬導更有效。</td></tr>
+    </tbody>
+  </table>
+
+  <h2>每集 Pipeline 與一週節奏</h2>
+  <p>前製（用戶主）→ 錄製（導演主）→ 後製（剪輯主，全線瓶頸 1.5–2 天）→ 發布＋導流。一週範例：週一前製、週二錄製、週三音頻精剪＋合規複核、週四切短影音、週五上架＋導流、週六機動重錄／蒐集留言。</p>
+  <div class="callout"><strong>可選「攢集」策略</strong>：站穩後一天錄 2 集，錄製從每週變每兩週一次，Tesla 出鏡頻率減半——對保守、忙碌的董事長，這是延長合作壽命的關鍵手段。</div>
+
+  <h2>4 人精實組的兩個瓶頸</h2>
+  <p>成敗押在<strong>會「導素人」的攝影兼導演</strong>（決定內容放不放得開）和<strong>不被四件事壓垮的剪輯</strong>（決定頻率撐不撐得住）。所有備援都在保護這兩個瓶頸。降載手段：模板化片頭片尾／字幕／縮圖砍 30–40% 工時、攢集錄製錯峰、分軌優先級 Podcast 正片 &gt; 短影音 &gt; YT 素材（只存不剪）。<span class="hl">最高 CP 值的一招：用戶親自下場兼陪聊主持</span>，零額外成本，直接解掉「Tesla 放不開」這個最大內容風險。</p>
+</section>
+
+<!-- ═════════════ 08 合規 ═════════════ -->
+<section class="chapter">
+  <div class="chapter-num">08 · Compliance</div>
+  <h1>合規護欄</h1>
+
+  <p class="lead">他是現任興櫃公司董事長。這一章不是加分項，是<span class="hl">能不能長久做下去的生死線</span>。核心思維：寧可少講十句精彩的，也不踩一條紅線。</p>
+
+  <div class="callout"><strong>保守是信任憑證，不是弱點。</strong>匿名爆料者沒有約束，所以也沒有可信度。Tesla 戴著鐐銬跳舞、把人名全改成匿名劇本，反而證明「這是個守規矩的真人在講真東西」。</div>
+
+  <h2>六護欄與風險矩陣</h2>
+  <table class="compact">
+    <thead><tr><th>#</th><th>風險類型</th><th>嚴重度</th><th>護欄</th></tr></thead>
+    <tbody>
+      <tr><td>R1</td><td><strong>內線交易</strong>（刑事·§157-1）</td><td>🔴 極高</td><td>完全不碰自家公司及產業鏈個股；只用已公開、非進行式、改寫到不可識別的資訊（⚠️時間久≠安全）；錄前自查「有沒有因身分才知道的資訊」。</td></tr>
+      <tr><td>R2</td><td><strong>操縱市場</strong>（刑事·§155）</td><td>🔴 極高</td><td>不指名進行式個股、不喊價、不報目標價；定位文案明示「拆過去案例的遊戲規則，非當下建議」。</td></tr>
+      <tr><td>R3</td><td><strong>未經許可投顧</strong>（刑責·§107，可處 5 年以下）</td><td>🔴 極高</td><td>永遠不回答個股操作，固定話術「我們只拆遊戲規則」；disclaimer 不是免責；<strong>付費社群一律禁答個股處置</strong>（收費＋推介＝最危險組合）。</td></tr>
+      <tr><td>R4</td><td>得罪主力／券商</td><td>🟠 高</td><td>不指名特定主力、特定券商分點；主力故事抽掉年份、產業、金額；用通則講「分點是煙霧彈」。</td></tr>
+      <tr><td>R5</td><td>董事長身分衝突</td><td>🟠 高</td><td>節目不掛公司名／真名職稱，IP 化人設；事前向董事會報備；每集 disclaimer 加「個人觀點，不代表任何公司立場」。</td></tr>
+      <tr><td>R6</td><td>法規動態／個案被點名</td><td>🟡 中</td><td>律師每季審紅線；保留每集逐字稿＋錄製日期；建危機 SOP。</td></tr>
+    </tbody>
+  </table>
+  <p class="cite">🔴 涉刑事（§157-1／§155／§107），一次就可能毀掉公司與董座資格，零容忍；🟠 商譽／治理風險，可控但需嚴守流程；🟡 需有預案、可事後補救。</p>
+
+  <h2>每集必過的合規 Checklist（錄製前＋上架前各跑一次）</h2>
+  <pre>□ 1 零提及自家公司、上下游、同業個股（含暗示）
+□ 2 案例只用已公開＋非進行式＋改寫到不可對號入座（時間久≠安全）
+□ 3 無指名特定主力、特定券商分點；故事已抽掉可定位線索
+□ 4 無喊進喊出、無目標價、無「該買／該賣」
+□ 5 聽眾問「個股怎麼辦」→ 已改為「只拆遊戲規則」話術
+□ 6 30 秒 disclaimer 已錄入（非投資建議／無報酬推介／不代表公司立場）
+□ 7 框架自檢：這集是「揭露方法為何失靈」，還是變成「教你照做」？（後者→重寫）
+□ 8 逐字稿＋錄製日期已存檔備查</pre>
+  <div class="callout">第 7 條是靈魂——它把合規和定位綁在一起。但<strong>別誤會：定位對不會讓你自動合規</strong>。合規靠每集逐句審，不靠一句定位口號。<span class="hl">把它當持續的紀律守，才守得久。</span></div>
+
+  <h2>董事會／公司端事前溝通</h2>
+  <p>公開做自媒體前，先把公司內部這關打通，比事後滅火便宜一百倍。<strong>時點</strong>：錄製首集前完成內部溝通，別先紅了才補報備；<strong>對象</strong>：董事會（至少私下知會重要董事／獨董）、公司或外部律師、發言人窗口；<strong>三要點</strong>：① 這是個人 IP 不是公司業務 ② 反而是護城河不是風險 ③ 已內建合規機制。取得「最低限度共識」即可——一份內部知會 email ＋律師確認紅線即構成足夠證據鏈。</p>
+  <div class="callout"><strong>disclaimer 標準句（每集必念）</strong>：「本節目為個人觀點分享，所有案例皆為已公開資訊改寫之說明性劇本，不構成任何投資建議，亦不代表任何公司立場；投資請自行判斷、風險自負。」<span class="cite">提醒：disclaimer 只是聲明，不能把實質個股推介變合法。</span></div>
+
+  <h2>危機情境沙盤</h2>
+  <table class="compact">
+    <thead><tr><th>情境</th><th>處置（通用三不：不刪文、不臨場即興、不單獨認領）</th></tr></thead>
+    <tbody>
+      <tr><td><strong>A · 有人對號入座</strong></td><td>不承認、不否認特定個案，回到「都是匿名劇本」。聲明：所有案例皆為多檔事件改寫，非影射任何特定個人／公司／標的。不刪該集、不私下道歉認領。</td></tr>
+      <tr><td><strong>B · 被檢舉／問詢</strong></td><td>第一時間找律師，不自行回應。立即調出逐字稿＋錄製日期＋checklist，證明案例為歷史、無指名、無建議、錄製早於市場事件——完整舉證鏈，問詢多半止於釐清。</td></tr>
+      <tr><td><strong>C · 股價異動被連連看</strong></td><td>用時間軸自證：出示錄製／上架日期早於市場事件、未指名該標的。同步知會公司發言窗口統一口徑。</td></tr>
+    </tbody>
+  </table>
+
+  <h2>貫穿一切的框架：「拆解遊戲規則」≠「帶你操作」</h2>
+  <table class="compact">
+    <thead><tr><th>✅ 可以做（拆解規則）</th><th>❌ 絕對不做（帶你操作）</th></tr></thead>
+    <tbody>
+      <tr><td>「為什麼單看分點會踩坑」（通則）</td><td>「某分點在買，跟進」（指名＋操作）</td></tr>
+      <tr><td>「主力如何用劃撥製造煙霧彈」（機制）</td><td>「這檔籌碼乾淨，可以進」（喊進）</td></tr>
+      <tr><td>「60 歲老主力出貨前的行為前兆」（歷史劇本）</td><td>「現在這檔要出貨了，快跑」（進行式建議）</td></tr>
+    </tbody>
+  </table>
+  <div class="callout">給 Tesla 的內心 OS：<strong>揭露規則，我有資格；指導操作，我不碰。</strong>站在「揭露」這側能讓六大風險大幅降低，但不會被「結構性地擋在門外」——再對的定位，每一集還是要逐句審。<span class="hl">合規是持續的紀律，不是一勞永逸的免疫系統。</span></div>
+</section>
+
+<!-- ═════════════ 09 第二曲線 ═════════════ -->
+<section class="chapter">
+  <div class="chapter-num">09 · The Real Risk</div>
+  <h1>最大風險：持續力與第二曲線</h1>
+
+  <p class="lead">這份簡報最該誠實面對的事：<span class="hl">它把「一個很好的第一集」當成「一門很好的 18 個月生意」在規劃。</span>定位是真的好，但從「能開台」到「能持續」之間，有幾道結構性裂縫。</p>
+
+  <table class="compact">
+    <thead><tr><th>風險</th><th>為什麼致命</th><th>對策（第二曲線）</th></tr></thead>
+    <tbody>
+      <tr><td><strong>素材會枯竭</strong></td><td>主力做局故事原型就那幾種，公式化結構保鮮期約 15–20 集。</td><td>把「故事庫」升級成「框架庫」：前 20 集講故事建信任，之後用同一套拆局框架解聽眾投來的匿名案例。從「我講」變「我帶你看」。</td></tr>
+      <tr><td><strong>勇氣會被磨平</strong></td><td>律師季審＋金融圈壓力，內容銳度逐季遞減。</td><td>提早把賣點從「敢講」轉到「講得透」——深度與框架越做越強，護城河從「勇氣」換成「思考框架」。</td></tr>
+      <tr><td><strong>人設 vs 合規打架</strong></td><td>合規把牙拔光 → 變成「安全的真話」，聽眾聞得出來。</td><td>把張力變成節目的誠實感：公開講「有些話我不能講，因為我是董事長——但我能講的，每句都是真的」。</td></tr>
+      <tr><td><strong>持續力撐不住</strong></td><td>現任董事長本業忙季／財報季產出就斷；主力看到他做揭祕節目會打電話問「你什麼意思」。</td><td>節奏退成雙週更／攢集錄製；用戶下場陪聊；KPI 與商業模式建在<strong>保守版</strong>產能上，不建在「content machine」幻想上。</td></tr>
+    </tbody>
+  </table>
+
+  <h2>成長曲線要畫對：先升後降，不是一路向上</h2>
+  <figure>
+    <svg viewBox="0 0 1000 416" xmlns="http://www.w3.org/2000/svg" font-family="'TsangerJinKai02','Source Han Serif SC',serif">
+      <defs><pattern id="dots5" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="0.9" fill="#E3E2DC"/></pattern></defs>
+      <rect width="100%" height="100%" fill="#f5f4ed"/>
+      <rect width="100%" height="100%" fill="url(#dots5)" opacity="0.55"/>
+      <text x="48" y="40" fill="#1B365D" font-size="14" font-family="monospace" letter-spacing="3">FIGURE  5</text>
+      <text x="160" y="40" fill="#504e49" font-size="14" font-family="monospace" letter-spacing="3">成長曲線 · 簡報假設 vs 現實</text>
+      <line x1="48" y1="56" x2="952" y2="56" stroke="#1B365D" stroke-width="0.8"/>
+      <!-- axes -->
+      <line x1="120" y1="96" x2="120" y2="344" stroke="#504e49" stroke-width="1.5"/>
+      <line x1="120" y1="344" x2="920" y2="344" stroke="#504e49" stroke-width="1.5"/>
+      <text x="108" y="104" text-anchor="end" fill="#6b6a64" font-size="15" font-family="monospace">影響力</text>
+      <text x="120" y="368" text-anchor="middle" fill="#6b6a64" font-size="14" font-family="monospace">0</text>
+      <text x="520" y="368" text-anchor="middle" fill="#6b6a64" font-size="14" font-family="monospace">第 6 月</text>
+      <text x="900" y="368" text-anchor="middle" fill="#6b6a64" font-size="14" font-family="monospace">第 18 月</text>
+      <!-- naive straight line (stone, dashed) -->
+      <polyline points="120,328 920,120" fill="none" stroke="#6b6a64" stroke-width="2" stroke-dasharray="6 5"/>
+      <text x="784" y="140" fill="#6b6a64" font-size="16">簡報原本假設（一路向上）</text>
+      <!-- reality bell + second curve (brand solid) -->
+      <path d="M120,320 C280,300 420,160 520,160 C600,160 660,224 720,272" fill="none" stroke="#1B365D" stroke-width="2.5"/>
+      <!-- second curve lift -->
+      <path d="M720,272 C770,250 820,210 920,196" fill="none" stroke="#1B365D" stroke-width="2.5" stroke-dasharray="2 4"/>
+      <circle cx="520" cy="160" r="6" fill="#EEF2F7" stroke="#1B365D" stroke-width="2"/>
+      <text x="520" y="146" text-anchor="middle" fill="#1B365D" font-size="15">新鮮感衝高</text>
+      <text x="650" y="300" fill="#504e49" font-size="15">內容開始重複、銳度被磨</text>
+      <text x="828" y="184" text-anchor="middle" fill="#1B365D" font-size="15">第二曲線接力</text>
+      <text x="828" y="206" text-anchor="middle" fill="#6b6a64" font-size="13">框架庫＋共創＋社群</text>
+    </svg>
+    <figcaption>圖 5．現實更可能是鐘形：靠稀缺與新鮮衝高 → 約第 6 月內容重複、銳度被磨 → 若沒有第二曲線就進入衰退。</figcaption>
+  </figure>
+
+  <div class="takeaway"><div class="takeaway-label">給 Tesla 與用戶的一句實話</div><strong>稀有不是護城河，產出頻率與持續力才是。</strong>這件事值得做，但要用「馬拉松配速」做，不是衝刺。這個定位若被證明有市場，6 個月內就會出現模仿者——真正擋得住的不是「我是唯一」，是「我<strong>持續</strong>用一套別人學不來的框架在輸出」。</div>
+</section>
+
+<!-- ═════════════ 10 命名 + 下一步 ═════════════ -->
+<section class="chapter">
+  <div class="chapter-num">10 · Naming</div>
+  <h1>命名建議</h1>
+
+  <p class="lead">三個候選從<strong>安全性、定位貼合度、傳播力</strong>三維度排序。</p>
+
+  <table class="compact">
+    <thead><tr><th>排名</th><th>名稱</th><th>安全性</th><th>定位貼合</th><th>傳播力</th><th>適用場景</th></tr></thead>
+    <tbody>
+      <tr><td>🥇 主名</td><td><strong>《主力的劇本》</strong></td><td>★★★★★</td><td>★★★★★</td><td>★★★★</td><td>Podcast 節目主名、同名書</td></tr>
+      <tr><td>🥈 副品牌</td><td><strong>《籌碼照妖鏡》</strong></td><td>★★★☆</td><td>★★★★</td><td>★★★★★</td><td>YT 長片標題、Shorts 系列</td></tr>
+      <tr><td>🥉 不採用</td><td>《主力請我喝咖啡》</td><td>★★</td><td>★★★★</td><td>★★★★</td><td>暫不採用</td></tr>
+    </tbody>
+  </table>
+  <p><strong>《主力的劇本》最安全</strong>：純粹講「拆局」，不暗示資訊來源，沒有「被餵料＝內線」的觀感風險——對現任董事長，這點壓倒一切；「劇本」也最貼定位（每集一齣匿名主力劇本），可延伸成同名書與課程。<strong>《籌碼照妖鏡》傳播力最強但攻擊性偏高</strong>，不當主名、當 YT／短影音副品牌，強標題吸新流量再導回主品牌。<strong>《主力請我喝咖啡》</strong>致命傷在觀感——會聯想到「我跟主力有私下往來、被餵料」，對董事長踩在最敏感的內線神經上，暫不採用。</p>
+
+  <p>下一步見次章。</p>
+</section>
+
+<!-- ═════════════ 11 下一步 ═════════════ -->
+<section class="chapter">
+  <div class="chapter-num">11 · Next Steps</div>
+  <h1>下一步：三個立即動作</h1>
+  <p class="lead">不用等萬事俱備，這三件本週就能啟動，且彼此不卡。</p>
+  <ol>
+    <li><strong>鎖定名稱與 slogan，做出第一版視覺。</strong>拍板《主力的劇本》為主名、《籌碼照妖鏡》為 YT 副品牌；slogan「你學的籌碼分析，主力都在笑。讓我告訴你為什麼。」做成片頭／封面／IG bio 三處統一。定位一鎖，後面所有內容才有錨點。</li>
+    <li><strong>走完公司端與律師的事前溝通，把 disclaimer 定稿。</strong>首集錄製前完成董事會最低限度知會（一份內部 email）＋律師確認六護欄紅線，30 秒 disclaimer 標準句定稿。合規沒到位，其餘免談。</li>
+    <li><strong>用前 3 集試水溫，把保守的 Tesla 拆開。</strong>EP1 分點煙霧彈 → EP2 訊息圈層 → EP3 60 歲主力下跌前兆，全程錄影像（音頻先上、影像先囤）。用戶下場陪聊，導演現場練「導素人＋逼留白」。先求站得住，不追量。</li>
+  </ol>
+
+  <div class="takeaway"><div class="takeaway-label">交付前未竟事項（須在地查證）</div>① 在地證券律師確認本簡報引用之法條（§157-1／§155／§107）與紅線；② 競品名單與分類在地查證定稿。本簡報為策略框架，非法律意見。</div>
+</section>
+
+
+</body>
+</html>
