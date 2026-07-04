@@ -1,22 +1,26 @@
 # 韭菜之聲 Podcast · 統一入口 INDEX
 
 > podcast **內容側**入口（圖卡 / 逐字稿 / 各集成品 / voice）。tracked 的 spec 與決議入口見 [docs/podcast/INDEX.md](../../podcast/INDEX.md)；兩份互指、各管領域，不是全域唯一地圖。
-> 最後更新：2026-06-25
+> 最後更新：2026-07-01
 
-> ⚠️ **git/VM 邊界（用戶 2026-06-20）**：podcast **內容**（圖卡輸出 `ep*`、各集草稿、`card-format-system.md`、本 INDEX）＝**從主專案 repo gitignore（不進本專案 git、不上 VM）**；自媒體內容自己版控在獨立 repo `jcv-self-media`（github.com/qw2811569/jcv-self-media）。只有**資料引擎 spec**（`tracking-universe.md` / `stock-tracking-and-strategy-validation-spec.md` / `podcast-production-guideline.md` / cron）仍 tracked＝這是「運用專案的能力」那塊。產內容用專案能力，但不污染專案進度。
+> ⚠️ **git/VM 邊界（用戶 2026-06-20）**：podcast **內容**（圖卡輸出 `ep*`、各集草稿、`card-format-system.md`、本 INDEX）＝**從主專案 repo gitignore（不進本專案 git、不上 VM）**；自媒體內容自己版控在獨立 repo `jcv-self-media`（github.com/qw2811569/jcv-self-media）。只有**資料引擎 spec**（`tracking-universe.md` / `stock-tracking-and-strategy-validation-spec.md` / cron）仍 tracked＝這是「運用專案的能力」那塊。產內容用專案能力，但不污染專案進度。
+
+> 🚧 **ENGINE vs 創作 分界鐵律（2026-07-04 · 三方定案）**：`docs/podcast/`（tracked，會進主 repo）只放 **code/cron 真的讀或實作的 ENGINE 檔**（tracking-universe / validation-spec / mvp-cron-plan / 2026-05-06 那批）；**任何純創作、人看的規範（tone／逐字稿標記／短影音挑段／選股論述）一律寫進本 gitignored 的 `docs/self-media/`**。只要 `git status` 在 `docs/podcast/` 冒出創作內容的 `M` ＝ 走錯門：先 `git restore` 還原、再改到 self-media。（2026-07-04 教訓：短影音標示慣例一度誤加進 tracked 的 production-guideline，已 revert 改放 [`short-video-tagging.md`](./short-video-tagging.md)。）註：`podcast-production-guideline.md`（節目製作規範）**2026-07-04 已搬進本 self-media**（`production-guideline.md`；原 tracked 版由 portfolio-dashboard PR #699 從 `docs/podcast/` git rm 移除），推翻 2026-06-20 舊分類（純創作規範不 tracked 主 repo），理由與邊界原則見該 PR 描述。
 
 ## 🔑 規範與權威文件（canonical specs）
 
-> 這些 spec 住在 tracked 的 `docs/podcast/`（不在本 self-media repo）。tracked 側登錄處 = [docs/podcast/INDEX.md](../../podcast/INDEX.md)。本表給內容創作者用（管什麼/觸發）；要 tracked 檔清單看那邊。
+> 標「local-only」的住本 self-media（gitignored）；其餘（tracking-universe / validation-spec / mvp-cron-plan）是 code/cron 讀的 ENGINE 檔，住 tracked 的 `docs/podcast/`，tracked 側登錄處 = [docs/podcast/INDEX.md](../../podcast/INDEX.md)。本表給內容創作者用（管什麼/觸發）。
 
 | 文件 | 管什麼 | 觸發 |
 |---|---|---|
-| [`podcast-production-guideline.md`](../../podcast/podcast-production-guideline.md) | **節目逐字稿/音檔**製作規範：固定三段（①大盤週報 ②10檔追蹤 ③持倉動作）、tone、工作流、去 AI 規則 | 說「做最新一集 podcast / 寫本週 podcast」 |
+| [`production-guideline.md`](./production-guideline.md)（local-only · 2026-07-04 搬入） | **節目逐字稿/音檔**製作規範：固定三段（①大盤週報 ②10檔追蹤 ③持倉動作）、tone、工作流、去 AI 規則 | 說「做最新一集 podcast / 寫本週 podcast」 |
 | [`tracking-universe.md`](../../podcast/tracking-universe.md) | **唯一權威 10 檔追蹤池**（label/估值法/status/下車訊號）。cron/dashboard/對帳單圖卡全讀此檔。**改動須 PR** | 增減追蹤股、做對帳單 |
 | [`stock-tracking-and-strategy-validation-spec.md`](../../podcast/stock-tracking-and-strategy-validation-spec.md) | 個股追蹤/驗證資料系統：週一/三/五資料交付、signal_score、回測命中率≥48% | 跑 cron / 驗策略 |
 | [`stock-selection-strategy-framework.md`](../../podcast/stock-selection-strategy-framework.md) | 選股邏輯框架（三策略面：產業輪動/籌碼/估值） | 選股、定 label |
 | [`2026-05-29-mvp-cron-plan.md`](../../podcast/2026-05-29-mvp-cron-plan.md) | **計畫文件（operational plan，非 capability spec）**：cron 自動化 MVP（資料→trade-decision→draft） | 動 cron |
 | [`card-format-system.md`](./card-format-system.md)（local-only，非 decision） | **圖卡（社群輪播）格式系統**：3家族+2附屬、封面規範、族群預測→開獎 loop、render pipeline | 說「做這集圖卡」 |
+| [`ep-planning-checklist.md`](./ep-planning-checklist.md)（local-only · 2026-07-03 立） | **⚠️ EP 企劃前必過 gate**：必讀上一集＋上個同型集逐字稿、集型鎖定（週五§2=上週趨勢一一驗證+下週趨勢；週三§2=10檔股池）、主題 Ledger 防重講、企劃 brief 必附路徑 | **企劃任何新 EP 的第一步**（違規案例：EP34 v1 重講南亞＋排錯週五格式，用戶抓兩次） |
+| [`short-video-tagging.md`](./short-video-tagging.md)（local-only · 2026-07-04 立） | **短影音（Reels／Shorts）逐字稿標記慣例**：🎬 短影片 #N 標記格式、一集 3-4 支、挑段五型、明牌紅線、口徑鐵律 | 錄完／寫稿時要標「哪些段落可切短影音」 |
 
 **層次關係**：逐字稿規範（內容）→ tracking-universe（標的池）+ validation-spec（數據）→ 圖卡格式決議（呈現）。詳見圖卡決議 §0。
 
@@ -31,6 +35,7 @@
 | EP30 | `docs/self-media/podcast/ep30/`（含 draft / research / title-and-description） | 三集瑞個股解析 + 可轉債 |
 | EP31 | `docs/self-media/podcast/ep31/`：完整版 mp3 / 逐字稿 / 短影音；圖卡**按系列分夾** `主力做局/`(6)、`投資vs投機/`(3) + 族群榜(單張留 root) | 主力做局 + 投資vs投機 + 族群榜 |
 | EP32 | `docs/self-media/podcast/ep32/`：逐字稿 draft + research（資料底·多輪互評 R1-R4） | 週五下週預測：①大盤週報（節後創高→外資高檔倒貨3300億/換手·跨年煙火）②下週族群與關鍵個股（載板🔴最貴 vs AI server🟢便宜·全觀望）③本週對帳開獎 |
+| EP33 | `docs/self-media/podcast/ep33/`：逐字稿 draft + research + title-and-description | 週三輪動開獎：外資手翻了但市場在轉線；南電九百多買 1200 賣復盤、南亞從 110 抱到漲停與台塑集團帳本重估、未補坑清單 |
 
 ## 📚 獨立教學系列（不綁單集 · 常青內容）
 
@@ -39,7 +44,7 @@
 | 系列 | 位置 | 主題 |
 |---|---|---|
 | 投信買盤 | `docs/self-media/podcast/投信買盤/`（6 卡 + HTML） | 3 種買盤(趨勢/月底績效/轉向) · 怎麼判斷投信慣性 |
-| 估值三把尺 | `docs/self-media/podcast/valuation-verify-2026-06-02/`（9 卡） | P/E·P/S·P/B 自己算估值 |
+| 估值三把尺 | `docs/self-media/podcast/估值三把尺/part1-基礎-2026-06-02/`（9 卡） | P/E·P/S·P/B 自己算估值 |
 
 ## 🎨 圖卡 HTML 原始檔與 render 腳本
 
