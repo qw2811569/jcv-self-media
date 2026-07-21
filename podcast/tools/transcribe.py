@@ -1,0 +1,37 @@
+#!/usr/bin/env python3
+# 韭菜之聲 podcast 逐字稿 pipeline（固定工具 · 別再每次翻找）
+#
+# 用法（CLI 與舊版完全相同）：
+#   PATH="/opt/homebrew/bin:$PATH" /Library/Developer/CommandLineTools/usr/bin/python3 \
+#     docs/self-media/podcast/tools/transcribe.py <音檔.mp3> [model=large-v3]
+#
+# generic engine 位於主 repo scripts/research/yt/transcribe.py；本 wrapper 只注入奎叔詞彙 prompt。
+
+import os
+import sys
+from pathlib import Path
+
+
+HERE = Path(__file__).resolve().parent
+MAIN_REPO_ROOT = (HERE / "../../../..").resolve()
+ENGINE = MAIN_REPO_ROOT / "scripts/research/yt/transcribe.py"
+PROMPT_FILE = HERE / "kuishu-prompt.txt"
+
+
+def fail(message):
+    print(f"FAIL podcast transcribe wrapper: {message}", file=sys.stderr)
+    raise SystemExit(1)
+
+
+if len(sys.argv) < 2:
+    fail("用法：transcribe.py <音檔.mp3> [model=large-v3]")
+if not ENGINE.is_file():
+    fail(f"找不到主 repo generic engine: {ENGINE}")
+if not PROMPT_FILE.is_file():
+    fail(f"找不到奎叔 prompt: {PROMPT_FILE}")
+
+command = [sys.executable, str(ENGINE), sys.argv[1]]
+if len(sys.argv) > 2:
+    command.append(sys.argv[2])
+command.extend(["--prompt-file", str(PROMPT_FILE)])
+os.execv(sys.executable, command)
