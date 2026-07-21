@@ -30,8 +30,8 @@ if not ENGINE.is_file():
 if not PROMPT_FILE.is_file():
     fail(f"找不到奎叔 prompt: {PROMPT_FILE}")
 
-command = [sys.executable, str(ENGINE), sys.argv[1]]
-if len(sys.argv) > 2:
-    command.append(sys.argv[2])
-command.extend(["--prompt-file", str(PROMPT_FILE)])
+# 全量轉發 argv（含 --out-dir 等未來 flag），奎叔 prompt 注入在最後（後者優先權交 engine argparse）
+command = [sys.executable, str(ENGINE), *sys.argv[1:]]
+if "--prompt-file" not in sys.argv:
+    command.extend(["--prompt-file", str(PROMPT_FILE)])
 os.execv(sys.executable, command)
