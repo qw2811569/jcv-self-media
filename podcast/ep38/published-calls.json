@@ -47,7 +47,19 @@
       "slot": "偷偷埋伏 · 最值錢",
       "price_at_issue": "+1.0%",
       "signal": "外資 連 5 日 +69,760 · 投信連 2 日",
-      "scored": true
+      "scored": true,
+      "attribution": {
+        "q": 0.051133,
+        "foreign_lots": 69759.668,
+        "trust_lots": 2724.29,
+        "recent2_foreign": 60718.193,
+        "recent2_trust": 650.867,
+        "price_state": "latent",
+        "raw_return_pct": 1.007194,
+        "excess_pct_points": 6.92355,
+        "avg_daily_volume_lots": 53278.465,
+        "industry": "金融保險"
+      }
     },
     {
       "call_id": "EP38-2006",
@@ -58,7 +70,19 @@
       "slot": "偷偷埋伏 · 最值錢",
       "price_at_issue": "0.0%",
       "signal": "外資、投信 雙連 5 日買",
-      "scored": true
+      "scored": true,
+      "attribution": {
+        "q": 0.372145,
+        "foreign_lots": 6249.164,
+        "trust_lots": 1137.407,
+        "recent2_foreign": 3436.28,
+        "recent2_trust": 362.407,
+        "price_state": "latent",
+        "raw_return_pct": 0,
+        "excess_pct_points": 5.916356,
+        "avg_daily_volume_lots": 3056.355,
+        "industry": "鋼鐵"
+      }
     },
     {
       "call_id": "EP38-2912",
@@ -69,7 +93,19 @@
       "slot": "偷偷埋伏 · 最值錢",
       "price_at_issue": "+0.8%",
       "signal": "外資 +2,350 · 投信連 2 日 +2,176",
-      "scored": true
+      "scored": true,
+      "attribution": {
+        "q": 0.557484,
+        "foreign_lots": 2350.282,
+        "trust_lots": 2175.965,
+        "recent2_foreign": -77.522,
+        "recent2_trust": 1996.451,
+        "price_state": "latent",
+        "raw_return_pct": 0.829876,
+        "excess_pct_points": 6.746231,
+        "avg_daily_volume_lots": 3903.187,
+        "industry": "貿易百貨"
+      }
     },
     {
       "call_id": "EP38-5483",
@@ -80,7 +116,19 @@
       "slot": "追高別上",
       "price_at_issue": "+11.9%",
       "signal": "投信 連 5 日買 · 對櫃買 +22.83pp",
-      "scored": true
+      "scored": true,
+      "attribution": {
+        "q": 0.165014,
+        "foreign_lots": 8175.684,
+        "trust_lots": 14369.797,
+        "recent2_foreign": 3672.274,
+        "recent2_trust": 1854.096,
+        "price_state": "expressed",
+        "raw_return_pct": 11.876485,
+        "excess_pct_points": 22.829683,
+        "avg_daily_volume_lots": 49545.467,
+        "industry": "半導體"
+      }
     },
     {
       "call_id": "EP38-4904",
@@ -91,7 +139,19 @@
       "slot": "追高別上",
       "price_at_issue": "+8.4%",
       "signal": "外資 連 5 日買 · excess +14.3pp",
-      "scored": true
+      "scored": true,
+      "attribution": {
+        "q": 0.118873,
+        "foreign_lots": 14483.986,
+        "trust_lots": 1910.509,
+        "recent2_foreign": 11222.311,
+        "recent2_trust": -3660.428,
+        "price_state": "expressed",
+        "raw_return_pct": 8.421053,
+        "excess_pct_points": 14.337408,
+        "avg_daily_volume_lots": 16071.797,
+        "industry": "通信網路"
+      }
     },
     {
       "call_id": "EP38-2303",
@@ -102,7 +162,19 @@
       "slot": "流出要避",
       "price_at_issue": "−7.7%",
       "signal": "外資 連 3 日賣 4.77 萬張",
-      "scored": true
+      "scored": true,
+      "attribution": {
+        "q": -0.392392,
+        "foreign_lots": -47683.065,
+        "trust_lots": -10887.698,
+        "recent2_foreign": -59888.086,
+        "recent2_trust": -4483.63,
+        "price_state": "latent",
+        "raw_return_pct": -7.692308,
+        "excess_pct_points": -1.775952,
+        "avg_daily_volume_lots": 121518.855,
+        "industry": "半導體"
+      }
     },
     {
       "call_id": "EP38-1802",
@@ -113,7 +185,19 @@
       "slot": "流出要避",
       "price_at_issue": "−12.9%",
       "signal": "外資 連 5 日賣 3.61 萬張",
-      "scored": true
+      "scored": true,
+      "attribution": {
+        "q": -0.902502,
+        "foreign_lots": -36071.547,
+        "trust_lots": -972,
+        "recent2_foreign": -12759.668,
+        "recent2_trust": -4,
+        "price_state": "latent",
+        "raw_return_pct": -12.923077,
+        "excess_pct_points": -7.006721,
+        "avg_daily_volume_lots": 39968.399,
+        "industry": "玻璃陶瓷"
+      }
     },
     {
       "call_id": "EP38-1303",
@@ -124,7 +208,19 @@
       "slot": "看戲別當佈局",
       "price_at_issue": "+9.6%",
       "signal": "投信 連 5 買 +13.85 萬 vs 外資 連 5 賣 15.63 萬",
-      "scored": true
+      "scored": true,
+      "attribution": {
+        "q": -1.191678,
+        "foreign_lots": -156268.433,
+        "trust_lots": 140556.075,
+        "recent2_foreign": -102776.628,
+        "recent2_trust": 100594.408,
+        "price_state": "expressed",
+        "raw_return_pct": 9.641873,
+        "excess_pct_points": 15.558229,
+        "avg_daily_volume_lots": 131133.098,
+        "industry": "塑膠"
+      }
     },
     {
       "call_id": "EP38-2618",
@@ -135,7 +231,19 @@
       "slot": "看戲別當佈局",
       "price_at_issue": "完全反向",
       "signal": "外資 連 5 買 +15.2 萬 vs 投信 連 5 賣",
-      "scored": true
+      "scored": true,
+      "attribution": {
+        "q": -0.410538,
+        "foreign_lots": 152008.99,
+        "trust_lots": -23867.201,
+        "recent2_foreign": 24561.823,
+        "recent2_trust": -15729.775,
+        "price_state": "building",
+        "raw_return_pct": 4.040404,
+        "excess_pct_points": 9.95676,
+        "avg_daily_volume_lots": 58136.395,
+        "industry": "航運"
+      }
     },
     {
       "call_id": "EP38-2892",

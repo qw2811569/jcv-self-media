@@ -51,6 +51,34 @@ function section(role) {
   return html.slice(start === -1 ? i : start, end === -1 ? html.length : end)
 }
 
+// 從同集 biaotai-scan.json 撈發卡當下的量化特徵（找不到就留 null，不編造）
+let scanEvidence = null
+try {
+  const sp = path.join(epDir, 'biaotai-scan.json')
+  if (fs.existsSync(sp)) {
+    const scan = JSON.parse(fs.readFileSync(sp, 'utf8'))
+    scanEvidence = Object.fromEntries((scan.evidence ?? []).map((e) => [e.stock_id, e]))
+  }
+} catch { scanEvidence = null }
+
+function attributionOf(code) {
+  const e = scanEvidence?.[code]
+  if (!e) return null
+  const m = e.metrics ?? {}
+  return {
+    q: m.q_weaker_side_over_adv ?? null,
+    foreign_lots: m.foreign_lots ?? null,
+    trust_lots: m.trust_lots ?? null,
+    recent2_foreign: m.recent2_foreign_lots ?? null,
+    recent2_trust: m.recent2_trust_lots ?? null,
+    price_state: m.price_state ?? null,
+    raw_return_pct: m.raw_return_pct ?? null,
+    excess_pct_points: m.excess_pct_points ?? null,
+    avg_daily_volume_lots: m.avg_daily_volume_lots ?? null,
+    industry: e.industry ?? null,
+  }
+}
+
 function stripTags(s) {
   return s.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim()
 }
@@ -87,6 +115,9 @@ for (const role of SCORED_ROLES) {
         price_at_issue: price ? price[1].trim() : null,
         signal: sig ? stripTags(sig[1]).slice(0, 140) : '',
         scored: true,
+        // 歸因快照（R24 A 裁決）：月底要回答「什麼特徵的 call 比較準」，
+        // 這些值在開獎時 scan 已被覆蓋，必須在發卡當下凍住。
+        attribution: attributionOf(code[1]),
       })
     }
   }

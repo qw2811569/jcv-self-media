@@ -47,6 +47,7 @@ for (const ep of eps) {
     const ct = contracts[`${pub.episode}-${c.code}`]
     const v = verdictByCode[c.code]
     rows.push({
+      層: 'scored',
       發卡集: pub.episode,
       發卡日: pub.issued_at,
       代號: c.code,
@@ -63,12 +64,26 @@ for (const ep of eps) {
       扣大盤個百分點: v?.excess_pp ?? '',
       結案狀態: v?.case_status ?? '',
       已發佈: pub.published_at ?? '',
+      // 發卡當下的量化特徵（R24 A：月底歸因用）
+      q值: c.attribution?.q ?? '',
+      外資張數: c.attribution?.foreign_lots ?? '',
+      投信張數: c.attribution?.trust_lots ?? '',
+      最後兩日外資: c.attribution?.recent2_foreign ?? '',
+      最後兩日投信: c.attribution?.recent2_trust ?? '',
+      價格狀態: c.attribution?.price_state ?? '',
+      發卡週漲跌: c.attribution?.raw_return_pct ?? '',
+      日均量張: c.attribution?.avg_daily_volume_lots ?? '',
+      產業: c.attribution?.industry ?? '',
     })
   }
   // 揭露層也收（月底分析要看「沒放進來的後來怎樣」）
+  // 但同集已在計分層的代號不重複收，否則 group-by 會 double-count（R24 Qwen 抓）
+  const scoredCodes = new Set((pub.calls ?? []).map((c) => c.code))
   for (const d of pub.disclosure ?? []) {
     if (!d.code || !d.name) continue
+    if (scoredCodes.has(d.code)) continue
     rows.push({
+      層: 'disclosure',
       發卡集: pub.episode, 發卡日: pub.issued_at, 代號: d.code, 名稱: d.name,
       象限: '', 定位: '（卡③回顧層·不計分）', 發卡時訊號: (d.nature ?? '').slice(0, 60),
       發卡時價格: '', 契約: '', 觀察窗起: pub.window?.start ?? '', 觀察窗迄: pub.window?.end ?? '',
@@ -87,7 +102,8 @@ if (args.includes('--json')) {
     console.log(cols.map((k) => `"${String(r[k] ?? '').replace(/"/g, '""')}"`).join(','))
   }
 } else {
-  console.log(`\n=== 逐檔點名資料表（${rows.length} 列，涵蓋 ${eps.length} 集）===\n`)
+  const epsWithData = new Set(rows.map((r) => r.發卡集))
+  console.log(`\n=== 逐檔點名資料表（${rows.length} 列，涵蓋 ${epsWithData.size} 集：${[...epsWithData].join('、')}）===\n`)
   const scored = rows.filter((r) => r.判定)
   const pending = rows.filter((r) => r.象限 && !r.判定)
   console.log(`已開獎 ${scored.length} 列｜待開獎 ${pending.length} 列｜回顧層 ${rows.length - scored.length - pending.length} 列\n`)

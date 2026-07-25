@@ -64,7 +64,19 @@
       "slot": "已發動 · 追高別上",
       "price_at_issue": "+28.8%",
       "signal": "外資 連 5 日買 +154,948 張 · 成交值全場最大",
-      "scored": true
+      "scored": true,
+      "attribution": {
+        "q": 0.062681,
+        "foreign_lots": 154948.461,
+        "trust_lots": 7278.749,
+        "recent2_foreign": 111451.751,
+        "recent2_trust": 12150.529,
+        "price_state": "expressed",
+        "raw_return_pct": 28.776978,
+        "excess_pct_points": 26.471985,
+        "avg_daily_volume_lots": 116123.447,
+        "industry": "電腦及週邊設備"
+      }
     },
     {
       "call_id": "EP40-6669",
@@ -75,7 +87,19 @@
       "slot": "已發動 · 追高別上",
       "price_at_issue": "+24.0%",
       "signal": "張數小，但 佔它日均量比例全榜最高 （日均量僅 2,366 張）",
-      "scored": true
+      "scored": true,
+      "attribution": {
+        "q": 0.295545,
+        "foreign_lots": 747.366,
+        "trust_lots": 699.187,
+        "recent2_foreign": 468.745,
+        "recent2_trust": 440.229,
+        "price_state": "expressed",
+        "raw_return_pct": 24.025974,
+        "excess_pct_points": 21.720981,
+        "avg_daily_volume_lots": 2365.758,
+        "industry": "電腦及週邊設備"
+      }
     },
     {
       "call_id": "EP40-2317",
@@ -86,7 +110,19 @@
       "slot": "已發動 · 追高別上",
       "price_at_issue": "+7.9%",
       "signal": "外資 +58,616 張，但 最後一天 轉賣 −5,515 張",
-      "scored": true
+      "scored": true,
+      "attribution": {
+        "q": 0.072499,
+        "foreign_lots": 58615.732,
+        "trust_lots": 3846.188,
+        "recent2_foreign": 18239.719,
+        "recent2_trust": 635.605,
+        "price_state": "building",
+        "raw_return_pct": 7.905983,
+        "excess_pct_points": 5.600989,
+        "avg_daily_volume_lots": 53051.728,
+        "industry": "其他電子"
+      }
     },
     {
       "call_id": "EP40-6488",
@@ -97,7 +133,19 @@
       "slot": "流出要避",
       "price_at_issue": "−16.9%",
       "signal": "外資投信 雙賣 · 週報酬全母體最弱 · 破月線",
-      "scored": true
+      "scored": true,
+      "attribution": {
+        "q": -0.085446,
+        "foreign_lots": -990.942,
+        "trust_lots": -613.422,
+        "recent2_foreign": 3071.032,
+        "recent2_trust": -1306.052,
+        "price_state": "latent",
+        "raw_return_pct": -16.935484,
+        "excess_pct_points": -16.721447,
+        "avg_daily_volume_lots": 11597.347,
+        "industry": "半導體"
+      }
     },
     {
       "call_id": "EP40-5483",
@@ -108,7 +156,19 @@
       "slot": "流出要避",
       "price_at_issue": "−12.5%",
       "signal": "外資 −9,876 張 · 三個退場條件同時中 · 上週領軍",
-      "scored": true
+      "scored": true,
+      "attribution": {
+        "q": -0.296512,
+        "foreign_lots": -9876.358,
+        "trust_lots": 2211.897,
+        "recent2_foreign": -8236.016,
+        "recent2_trust": 995.425,
+        "price_state": "latent",
+        "raw_return_pct": -13.58811,
+        "excess_pct_points": -12.312503,
+        "avg_daily_volume_lots": 33308.45,
+        "industry": "半導體"
+      }
     },
     {
       "call_id": "EP40-2880",
@@ -119,7 +179,19 @@
       "slot": "看戲別當佈局",
       "price_at_issue": "+1.4%",
       "signal": "外資 賣 58,764 張 vs 投信 買 45,865 張",
-      "scored": true
+      "scored": true,
+      "attribution": {
+        "q": -1.923229,
+        "foreign_lots": -58764.146,
+        "trust_lots": 45865.058,
+        "recent2_foreign": -25108.882,
+        "recent2_trust": 14552.315,
+        "price_state": "latent",
+        "raw_return_pct": 1.369863,
+        "excess_pct_points": -0.93513,
+        "avg_daily_volume_lots": 30554.944,
+        "industry": "金融保險"
+      }
     },
     {
       "call_id": "EP40-2892",
@@ -130,7 +202,19 @@
       "slot": "看戲別當佈局",
       "price_at_issue": "+1.5%",
       "signal": "外資 賣 39,572 張 vs 投信 買 36,315 張 · 金控整批同型",
-      "scored": true
+      "scored": true,
+      "attribution": {
+        "q": -1.125595,
+        "foreign_lots": -39571.905,
+        "trust_lots": 36315.331,
+        "recent2_foreign": -16828.973,
+        "recent2_trust": 8805.921,
+        "price_state": "latent",
+        "raw_return_pct": 0.58651,
+        "excess_pct_points": -1.718483,
+        "avg_daily_volume_lots": 35156.434,
+        "industry": "金融保險"
+      }
     }
   ],
   "disclosure": [
@@ -224,5 +308,6 @@
     "5483",
     "2880",
     "2892"
-  ]
+  ],
+  "attribution_backfilled": "2026-07-26（R24 A 裁決：發卡當下的量化特徵，供月底歸因）"
 }
