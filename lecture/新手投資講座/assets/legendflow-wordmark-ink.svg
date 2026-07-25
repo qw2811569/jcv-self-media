@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 160" role="img" aria-label="legendflow">
+  
+  <text x="0" y="120" font-size="140" fill="#0B120E">legend</text>
+  <circle cx="412" cy="76" r="14" fill="#EC662D"></circle>
+  <text x="440" y="120" font-size="140" fill="#0B120E">flow</text>
+</svg>

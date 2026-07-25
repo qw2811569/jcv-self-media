@@ -1,0 +1,207 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700;900&family=Noto+Sans+TC:wght@500;700;900&display=swap');
+@font-face{font-family:'Gloock';src:url('file:///Users/chenkuichen/.claude/skills/canvas-design/canvas-fonts/Gloock-Regular.ttf');}
+@font-face{font-family:'PlexMono';src:url('file:///Users/chenkuichen/.claude/skills/canvas-design/canvas-fonts/IBMPlexMono-Regular.ttf');}
+@font-face{font-family:'PlexMonoB';src:url('file:///Users/chenkuichen/.claude/skills/canvas-design/canvas-fonts/IBMPlexMono-Bold.ttf');}
+:root{--cream:#F4EEE1;--ink:#23201B;--orange:#F0501C;--micro:#A99A86;--gloss:#6F665B;--line:#D8CDBA;--grey:#8C8478;--soft:#E9DDC8;--darkSoft:#3A342B}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#cfc8ba;font-family:"Noto Sans TC","PingFang TC",sans-serif;padding:40px;display:flex;flex-direction:column;gap:40px}
+.card{width:1080px;height:1080px;background:var(--cream);color:var(--ink);position:relative;overflow:hidden;padding:58px 70px;display:flex;flex-direction:column}
+.card.dark{background:var(--ink);color:var(--cream)}
+.top{display:flex;justify-content:space-between;align-items:baseline;font-family:"PlexMono";font-size:20px;letter-spacing:.8px;color:var(--micro);position:relative;z-index:2}
+.top b{font-family:"Noto Sans TC";font-weight:900;color:var(--ink);letter-spacing:2px}.dark .top{color:rgba(244,238,225,.56)}.dark .top b{color:var(--cream)}
+.wm{position:absolute;right:28px;bottom:36px;font-family:"Noto Serif TC","Songti TC",serif;font-weight:900;font-size:142px;letter-spacing:13px;color:rgba(35,32,27,.045);z-index:0}.dark .wm{color:rgba(244,238,225,.055)}
+.foot{margin-top:auto;padding-top:14px;border-top:1px solid var(--line);font-family:"Noto Sans TC";font-weight:700;font-size:18px;letter-spacing:.4px;color:var(--micro);position:relative;z-index:2}.dark .foot{border-top-color:rgba(244,238,225,.2);color:rgba(244,238,225,.52)}
+.orange{color:var(--orange)}.grey{color:var(--grey)}
+.kicker{font-family:"Noto Sans TC";font-weight:900;font-size:32px;letter-spacing:5px;color:var(--orange);margin-top:78px;position:relative;z-index:2}
+.hero{font-family:"Noto Serif TC","Songti TC",serif;font-weight:900;font-size:106px;line-height:1.05;letter-spacing:8px;margin-top:12px;position:relative;z-index:2}
+.hero b{color:var(--orange)}
+.hero .num{font-family:"Gloock",serif;font-weight:400;font-size:156px;line-height:.88;letter-spacing:0;color:var(--orange)}
+.sub{font-family:"Noto Serif TC","Songti TC",serif;font-weight:700;font-size:35px;line-height:1.45;letter-spacing:2px;color:var(--gloss);margin-top:28px;max-width:900px;position:relative;z-index:2}
+.chips{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px;position:relative;z-index:2}
+.chips span{font-family:"Noto Sans TC";font-weight:900;font-size:22px;letter-spacing:1px;color:var(--gloss);border:1.5px solid var(--line);border-radius:999px;padding:8px 16px;background:rgba(244,238,225,.64)}
+.cover-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-top:30px;position:relative;z-index:2}
+.cover-grid div{min-height:106px;border-radius:8px;background:rgba(244,238,225,.68);box-shadow:inset 0 0 0 1px var(--line);padding:16px 18px}
+.cover-grid b{display:block;font-family:"Gloock",serif;font-weight:400;font-size:43px;line-height:1;color:var(--orange);letter-spacing:0}
+.cover-grid b.zhstat{font-family:"Noto Serif TC";font-weight:900;font-size:38px;letter-spacing:1px}
+.cover-grid span{display:block;margin-top:10px;font-family:"Noto Sans TC";font-weight:900;font-size:21px;letter-spacing:1px;color:var(--gloss)}
+.page-title{font-family:"Noto Serif TC","Songti TC",serif;font-weight:900;font-size:72px;line-height:1.08;letter-spacing:7px;margin-top:42px;position:relative;z-index:2}
+.page-title b{color:var(--orange)}.dark .page-title{color:var(--cream)}
+.page-sub{font-family:"Noto Serif TC","Songti TC",serif;font-weight:700;font-size:31px;line-height:1.42;letter-spacing:2px;color:var(--gloss);margin-top:18px;position:relative;z-index:2;max-width:900px}.dark .page-sub{color:rgba(244,238,225,.72)}
+.settle-list{display:flex;flex-direction:column;gap:12px;margin-top:26px;position:relative;z-index:2}
+.settle-row{display:grid;grid-template-columns:160px 170px 150px 1fr;align-items:center;gap:14px;border-radius:8px;background:rgba(244,238,225,.72);box-shadow:inset 0 0 0 1px var(--line);padding:14px 16px;border-left:8px solid var(--grey)}
+.settle-row.hot{border-left-color:var(--orange)}
+.stock-name{display:grid;grid-template-columns:auto 1fr;align-items:baseline;gap:10px}
+.stock-name b{font-family:"Noto Serif TC";font-weight:900;font-size:34px;letter-spacing:2px;line-height:1}.stock-name span{font-family:"PlexMonoB";font-size:17px;color:var(--micro)}
+.metric span{display:block;font-family:"Noto Sans TC";font-weight:900;font-size:15px;letter-spacing:.6px;color:var(--micro);line-height:1}.metric b{display:block;font-family:"Gloock",serif;font-weight:400;font-size:38px;line-height:1;color:var(--orange);letter-spacing:0;margin-top:5px}.metric.pull b{color:var(--grey)}
+.ret{font-family:"Gloock",serif;font-weight:400;font-size:49px;line-height:1;color:var(--grey);letter-spacing:0}.ret.orange{color:var(--orange)}
+.tagline{font-family:"Noto Sans TC";font-weight:900;font-size:22px;letter-spacing:.5px;color:var(--gloss);line-height:1.25}.tagline b{color:var(--ink)}
+.quote{font-family:"Noto Serif TC";font-weight:900;font-size:34px;line-height:1.32;letter-spacing:3px;border-left:8px solid var(--orange);padding-left:20px;margin-top:28px;color:var(--ink);position:relative;z-index:2}
+.flow{display:grid;grid-template-columns:1fr 44px 1fr 44px 1fr;gap:10px;align-items:center;margin-top:30px;position:relative;z-index:2}
+.flow span{height:78px;border-radius:8px;background:rgba(244,238,225,.72);box-shadow:inset 0 0 0 1px var(--line);display:flex;align-items:center;justify-content:center;font-family:"Noto Sans TC";font-weight:900;font-size:25px;letter-spacing:1px;color:var(--gloss);text-align:center;line-height:1.18}
+.flow span.hot{background:rgba(240,80,28,.1);box-shadow:inset 0 0 0 2px rgba(240,80,28,.55);color:var(--orange)}
+.flow i{height:3px;background:var(--line);position:relative}.flow i:after{content:"";position:absolute;right:-3px;top:-6px;border-left:12px solid var(--line);border-top:7px solid transparent;border-bottom:7px solid transparent}
+.bar-box{margin-top:26px;border-radius:8px;background:rgba(244,238,225,.72);box-shadow:inset 0 0 0 1px var(--line);padding:20px 20px;position:relative;z-index:2}
+.bar-row{display:grid;grid-template-columns:190px 1fr 170px;align-items:center;gap:16px;margin-top:14px}.bar-row:first-child{margin-top:0}
+.bar-row span{font-family:"Noto Sans TC";font-weight:900;font-size:25px;letter-spacing:1px}.bar-row i{height:19px;border-radius:999px;background:#DED2BE;overflow:hidden}.bar-row em{display:block;width:var(--w);height:100%;background:var(--orange);border-radius:999px}.bar-row b{font-family:"Gloock",serif;font-weight:400;font-size:34px;line-height:1;color:var(--orange);text-align:right;letter-spacing:0}
+.phase-box{margin-top:26px;border-radius:8px;background:rgba(244,238,225,.72);box-shadow:inset 0 0 0 1px var(--line);padding:18px 20px;position:relative;z-index:2;display:flex;flex-direction:column;gap:12px}
+.phase{display:grid;grid-template-columns:72px 1fr;gap:16px;align-items:center;border-bottom:1px solid rgba(216,205,186,.75);padding-bottom:12px}.phase:last-child{border-bottom:0;padding-bottom:0}
+.phase b{font-family:"Gloock",serif;font-weight:400;font-size:42px;line-height:1;color:var(--orange);letter-spacing:0}.phase strong{display:block;font-family:"Noto Sans TC";font-weight:900;font-size:27px;line-height:1.18;letter-spacing:.8px;color:var(--ink)}.phase span{display:block;margin-top:5px;font-family:"Noto Sans TC";font-weight:900;font-size:20px;line-height:1.25;color:var(--gloss);letter-spacing:.4px}
+.reject-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-top:28px;position:relative;z-index:2}
+.reject{min-height:390px;border-radius:8px;background:rgba(244,238,225,.72);box-shadow:inset 0 0 0 1px var(--line);padding:20px 18px;display:flex;flex-direction:column}
+.reject h3{font-family:"Noto Serif TC";font-weight:900;font-size:40px;letter-spacing:3px;line-height:1}.reject h3 span{display:block;font-family:"PlexMonoB";font-size:18px;color:var(--micro);letter-spacing:.5px;margin-top:6px}
+.reject .price{font-family:"Gloock",serif;font-weight:400;font-size:48px;line-height:1;color:var(--grey);letter-spacing:0;margin-top:20px}
+.mini{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:18px}.mini div{border-left:3px solid var(--line);padding-left:10px}.mini span{display:block;font-family:"PlexMonoB";font-size:16px;color:var(--micro);letter-spacing:.8px}.mini b{display:block;font-family:"Gloock",serif;font-weight:400;font-size:34px;line-height:1;color:var(--orange);letter-spacing:0;margin-top:4px}.mini b.neg{color:var(--grey)}.mini b.cn{font-family:"Noto Serif TC";font-weight:900;font-size:34px;letter-spacing:2px}
+.reject p{font-family:"Noto Sans TC";font-weight:900;font-size:22px;line-height:1.32;letter-spacing:.5px;color:var(--gloss);margin-top:auto}.reject p b{color:var(--ink)}
+.radar{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:26px;position:relative;z-index:2}
+.pick{border-radius:8px;background:rgba(244,238,225,.74);box-shadow:inset 0 0 0 1px var(--line);padding:20px 20px;border-top:10px solid var(--orange)}
+.pick h3{font-family:"Noto Serif TC";font-weight:900;font-size:48px;line-height:1.02;letter-spacing:4px}.pick h3 span{font-family:"PlexMonoB";font-size:20px;color:var(--micro);letter-spacing:.5px;margin-left:8px}
+.pick .why{font-family:"Noto Sans TC";font-weight:900;font-size:22px;line-height:1.28;color:var(--gloss);margin-top:14px;min-height:84px}.pick .why b{color:var(--ink)}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.kpis div{border-radius:7px;background:rgba(240,80,28,.08);padding:12px 12px}.kpis span{display:block;font-family:"PlexMonoB";font-size:15px;color:var(--micro);letter-spacing:.7px}.kpis b{display:block;font-family:"Gloock",serif;font-weight:400;font-size:37px;line-height:1;color:var(--orange);letter-spacing:0;margin-top:4px}
+.risk{margin-top:14px;border-left:5px solid var(--grey);padding-left:13px;font-family:"Noto Sans TC";font-weight:900;font-size:21px;line-height:1.28;color:var(--gloss);letter-spacing:.5px}
+.watch{margin-top:14px;border-radius:8px;background:rgba(35,32,27,.06);box-shadow:inset 0 0 0 1px rgba(35,32,27,.1);padding:16px 18px;display:grid;grid-template-columns:170px 1fr;gap:14px;align-items:center;position:relative;z-index:2}
+.watch h3{font-family:"Noto Serif TC";font-weight:900;font-size:34px;letter-spacing:3px}.watch h3 span{font-family:"PlexMonoB";font-size:17px;color:var(--micro);letter-spacing:.5px;margin-left:6px}.watch p{font-family:"Noto Sans TC";font-weight:900;font-size:21px;line-height:1.28;color:var(--gloss)}
+.dark .rule-wrap{display:grid;grid-template-columns:1fr;gap:13px;margin-top:28px;position:relative;z-index:2}
+.rule{display:grid;grid-template-columns:190px 180px 1fr;gap:18px;align-items:center;border-radius:8px;background:rgba(244,238,225,.055);box-shadow:inset 0 0 0 1px rgba(244,238,225,.18);padding:17px 18px;border-left:8px solid var(--orange)}
+.rule span{font-family:"Noto Serif TC";font-weight:900;font-size:34px;letter-spacing:3px}.rule b{font-family:"Gloock",serif;font-weight:400;font-size:46px;line-height:1;color:var(--orange);letter-spacing:0}.rule em{font-style:normal;font-family:"Noto Sans TC";font-weight:900;font-size:23px;line-height:1.28;color:rgba(244,238,225,.72);letter-spacing:.5px}
+.dark-call{font-family:"Noto Serif TC";font-weight:900;font-size:42px;line-height:1.25;letter-spacing:4px;border-left:8px solid var(--orange);padding-left:22px;margin-top:28px;position:relative;z-index:2;color:var(--cream)}
+</style></head><body>
+
+<section class="card">
+  <div class="top"><span><b>韭菜之聲</b> EP35 · 收盤後改判</span><span>截至 7/8 · 01/06</span></div>
+  <div class="kicker">EP35 · 三把尺回測</div>
+  <div class="hero"><span class="num">3</span><br>把尺<br><b>全沒過</b></div>
+  <div class="sub">景碩彈 9.9%，但帆宣破 552、聖暉跌停。先別換線。</div>
+  <div class="cover-grid">
+    <div><b>+9.9%</b><span>景碩急彈</span></div>
+    <div><b class="zhstat">帆宣</b><span>破 552</span></div>
+    <div><b class="zhstat">聖暉</b><span>跌停</span></div>
+  </div>
+  <div class="chips"><span>資料口徑 2026/7/8 收盤</span><span>法人明細待補</span><span>先別換線</span></div>
+  <div class="wm">換線</div>
+  <div class="foot">觀念分享 · 非投資建議 · 價格已更新，法人明細等官方補上</div>
+</section>
+
+<section class="card">
+  <div class="top"><span><b>韭菜之聲</b> 創意鏈對帳</span><span>截至 7/8 · 02/06</span></div>
+  <div class="page-title">ABF 急彈，<br><b>還沒翻案</b></div>
+  <div class="page-sub">第二張回落重算到 7/8。景碩、南電有彈，但整條線還沒回來。</div>
+  <div class="settle-list">
+    <div class="settle-row hot">
+      <div class="stock-name"><b>景碩</b><span>3189</span></div>
+      <div class="metric"><span>上週對帳</span><b>+34.19%</b></div>
+      <div class="metric pull"><span>目前回落</span><b>-15.3%</b></div>
+      <div class="tagline"><b>急彈</b>。7/8 +9.9%，但還在回落區。</div>
+    </div>
+    <div class="settle-row hot">
+      <div class="stock-name"><b>南電</b><span>8046</span></div>
+      <div class="metric"><span>上週對帳</span><b>+26.06%</b></div>
+      <div class="metric pull"><span>目前回落</span><b>-6.8%</b></div>
+      <div class="tagline"><b>已下車</b>。反彈歸反彈，這筆不回頭凹。</div>
+    </div>
+    <div class="settle-row">
+      <div class="stock-name"><b>日月光</b><span>3711</span></div>
+      <div class="metric"><span>上週對帳</span><b>+13.71%</b></div>
+      <div class="metric pull"><span>目前回落</span><b>-8.1%</b></div>
+      <div class="tagline"><b>轉弱</b>。封測沒有接棒，還多跌一天。</div>
+    </div>
+    <div class="settle-row">
+      <div class="stock-name"><b>欣興</b><span>3037</span></div>
+      <div class="metric"><span>上週對帳</span><b>+4.90%</b></div>
+      <div class="metric pull"><span>目前回落</span><b>-19.3%</b></div>
+      <div class="tagline"><b>剔除</b>。有彈，但離修復還很遠。</div>
+    </div>
+  </div>
+  <div class="quote">急彈可以看，翻案還太早。</div>
+  <div class="wm">結算</div>
+  <div class="foot">上週對帳：EP33 6/30 圖卡 · 目前回落：2026/6/30 收盤 → 2026/7/8 收盤</div>
+</section>
+
+<section class="card">
+  <div class="top"><span><b>韭菜之聲</b> 工程端回測</span><span>截至 7/8 · 03/06</span></div>
+  <div class="page-title">工程端，<br><b>先退觀察</b></div>
+  <div class="page-sub">7/7 設三條防守線，7/8 全破。法人明細還沒出，工程端先退一格。</div>
+  <div class="flow">
+    <span>7/7 設<br>三把尺</span><i></i><span class="hot">7/8 收盤<br>全沒過</span><i></i><span>法人明細<br>待補</span>
+  </div>
+  <div class="phase-box">
+    <div class="phase"><b>01</b><div><strong>帆宣破 552</strong><span>收 546，昨天的防守線沒守住。</span></div></div>
+    <div class="phase"><b>02</b><div><strong>漢科破 146.5</strong><span>收 143.5，提前卡位先退一格。</span></div></div>
+    <div class="phase"><b>03</b><div><strong>聖暉跌停</strong><span>收 1260，價格先把觀察席打掉。</span></div></div>
+  </div>
+  <div class="quote">廠還是要蓋，但今天價格先說不。</div>
+  <div class="wm">工程</div>
+  <div class="foot">7/8 收盤價格已更新 · 7/8 法人明細官方尚未發布</div>
+</section>
+
+<section class="card">
+  <div class="top"><span><b>韭菜之聲</b> 排除名單回測</span><span>截至 7/8 · 04/06</span></div>
+  <div class="page-title">原本排除，<br><b>今天更弱</b></div>
+  <div class="page-sub">漢唐、洋基、亞翔 7/8 都續跌。工程端沒有整排接棒。</div>
+  <div class="reject-grid">
+    <div class="reject">
+      <h3>漢唐<span>2404</span></h3>
+      <div class="price">-9.1%</div>
+      <div class="mini"><div><span>7/8</span><b class="neg">-4.8%</b></div><div><span>6/30→7/8</span><b class="neg">-9.1%</b></div></div>
+      <p><b>續破。</b>原本籌碼分歧，今天價格也沒撐住。</p>
+    </div>
+    <div class="reject">
+      <h3>洋基<span>6691</span></h3>
+      <div class="price">-6.0%</div>
+      <div class="mini"><div><span>7/8</span><b class="neg">-1.8%</b></div><div><span>6/30→7/8</span><b class="neg">-6.0%</b></div></div>
+      <p><b>還在往下。</b>投信接外資賣的疑慮沒有解除。</p>
+    </div>
+    <div class="reject">
+      <h3>亞翔<span>6139</span></h3>
+      <div class="price">-6.2%</div>
+      <div class="mini"><div><span>7/8</span><b class="neg">-1.9%</b></div><div><span>6/30→7/8</span><b class="neg">-6.2%</b></div></div>
+      <p><b>一樣偏弱。</b>沒有新的法人資料前，不升級。</p>
+    </div>
+  </div>
+  <div class="quote">被排除的，今天沒有翻案。</div>
+  <div class="wm">排除</div>
+  <div class="foot">價格窗：2026/6/30 → 2026/7/8 · 7/8 法人明細待官方補上</div>
+</section>
+
+<section class="card">
+  <div class="top"><span><b>韭菜之聲</b> 雷達降級</span><span>截至 7/8 · 05/06</span></div>
+  <div class="page-title">兩檔半，<br><b>先降觀察</b></div>
+  <div class="page-sub">帆宣、漢科都破昨天防守線；聖暉跌停。工程端還在雷達上，但今天不能叫主角。</div>
+  <div class="radar">
+    <div class="pick">
+      <h3>帆宣<span>6196</span></h3>
+      <div class="why"><b>廠務整合</b>還能看，但 7/8 收 546，跌破昨天設的 552。</div>
+      <div class="kpis"><div><span>6/30→7/8</span><b>-1.4%</b></div><div><span>防守線</span><b>552 破</b></div></div>
+      <div class="risk">降級：先看能不能站回 552。</div>
+    </div>
+    <div class="pick">
+      <h3>漢科<span>3402</span></h3>
+      <div class="why"><b>特殊氣體配管</b>位置仍純，但 7/8 收 143.5，跌破 146.5。</div>
+      <div class="kpis"><div><span>6/30→7/8</span><b>-3.0%</b></div><div><span>防守線</span><b>146.5 破</b></div></div>
+      <div class="risk">降級：外資故事先等法人明細補上。</div>
+    </div>
+  </div>
+  <div class="watch">
+    <h3>聖暉<span>5536</span></h3>
+    <p>7/8 收 1260 跌停，6/30 到 7/8 轉成 -2.3%。基本面先放一邊，價格已經先轉弱。</p>
+  </div>
+  <div class="wm">雷達</div>
+  <div class="foot">帆宣、漢科降回觀察 · 聖暉跌停 · 7/8 法人明細待補</div>
+</section>
+
+<section class="card dark">
+  <div class="top"><span><b>韭菜之聲</b> 三把尺結果</span><span>截至 7/8 · 06/06</span></div>
+  <div class="page-title">三把尺，<br><b>今天沒過</b></div>
+  <div class="page-sub">帆宣破 552、漢科破 146.5、聖暉跌停。工程端先降回觀察。</div>
+  <div class="rule-wrap">
+    <div class="rule"><span>帆宣</span><b>546</b><em>收在 552 下方，昨天的防守線沒有守住。</em></div>
+    <div class="rule"><span>漢科</span><b>143.5</b><em>收在 146.5 下方，提前卡位先退一格。</em></div>
+    <div class="rule"><span>聖暉</span><b>跌停</b><em>收 1260，價格先把觀察席打掉。</em></div>
+  </div>
+  <div class="dark-call">創意鏈先結算。<br>今天量完就是沒過。</div>
+  <div class="wm">三尺</div>
+  <div class="foot">觀念分享 · 非投資建議 · 7/8 收盤價格已更新 · 法人明細待補</div>
+</section>
+
+</body></html>

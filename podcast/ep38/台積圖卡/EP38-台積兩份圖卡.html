@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>韭菜之聲 EP.38 · 台積電兩份圖卡</title>
+  <style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700;900&family=Noto+Sans+TC:wght@500;700;900&display=swap');
+@font-face{font-family:'Gloock';src:url('file:///Users/chenkuichen/.claude/skills/canvas-design/canvas-fonts/Gloock-Regular.ttf');}
+@font-face{font-family:'PlexMono';src:url('file:///Users/chenkuichen/.claude/skills/canvas-design/canvas-fonts/IBMPlexMono-Regular.ttf');}
+@font-face{font-family:'PlexMonoB';src:url('file:///Users/chenkuichen/.claude/skills/canvas-design/canvas-fonts/IBMPlexMono-Bold.ttf');}
+:root{--cream:#F4EEE1;--ink:#23201B;--orange:#F0501C;--micro:#A99A86;--gloss:#6F665B;--line:#D8CDBA;}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{min-width:1080px;background:#D8CDBA}
+body{font-family:"Noto Sans TC",sans-serif;padding:40px;display:flex;flex-wrap:wrap;gap:40px}
+.card{width:1080px;height:1080px;overflow:hidden;position:relative;background:var(--cream);color:var(--ink)}
+.layer{height:100%;padding:64px 76px;position:relative;display:flex;flex-direction:column}
+.meta{height:28px;display:flex;justify-content:space-between;align-items:baseline;gap:20px;position:relative;z-index:4;font-family:"Noto Sans TC",sans-serif;font-size:20px;font-weight:700;color:var(--micro);letter-spacing:1.1px;white-space:nowrap}
+.meta .brand{font-weight:900;color:var(--ink);letter-spacing:1.5px}.meta .pg{color:var(--orange);font-family:'PlexMonoB',monospace;font-size:18px;letter-spacing:.5px}
+.foot{height:43px;margin-top:auto;padding-top:16px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:flex-start;gap:20px;position:relative;z-index:4;font-family:'PlexMono',monospace;font-size:16px;color:var(--micro);letter-spacing:.5px;white-space:nowrap}
+.wm{position:absolute;left:0;right:0;top:43%;z-index:0;text-align:center;text-indent:16px;font-family:"Noto Serif TC","Songti TC",serif;font-size:164px;font-weight:900;letter-spacing:16px;color:rgba(35,32,27,.045);pointer-events:none;white-space:nowrap}
+.o,.positive{color:var(--orange)}
+
+/* Cover lock: section G. */
+.cover{position:relative;z-index:2;flex:1}.cover-kicker{margin-top:112px;font-family:"Noto Sans TC",sans-serif;font-size:34px;font-weight:900;letter-spacing:5px;color:var(--orange)}
+.cover-title{margin-top:30px;font-family:"Noto Serif TC","Songti TC",serif;font-size:96px;font-weight:900;line-height:1.12;letter-spacing:9px}.cover-number{margin-top:34px;font-family:'Gloock',serif;font-size:154px;line-height:.82;color:var(--gloss);letter-spacing:0}.cover-number .unit{margin-left:7px;font-family:"Noto Serif TC","Songti TC",serif;font-size:50px;font-weight:700;letter-spacing:3px;color:var(--gloss)}
+.cover-sub{margin-top:26px;font-family:"Noto Serif TC","Songti TC",serif;font-size:42px;font-weight:700;line-height:1.45;letter-spacing:3px;color:var(--orange)}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}.chip{border:1px solid var(--line);padding:7px 14px;font-family:'PlexMono',monospace;font-size:18px;letter-spacing:.5px;color:var(--gloss);white-space:nowrap}
+.cover-b .cover-title{font-size:102px}.cover-b .cover-number{font-size:160px;margin-top:30px}.cover-b .cover-sub{font-size:40px;margin-top:25px}
+
+/* Magazine interiors: section I, derived from the approved six-card CSS. */
+.stage{height:817px;flex:none;position:relative;z-index:2}.ghost{position:absolute;z-index:0;font-family:'Gloock',serif;font-size:370px;line-height:.75;letter-spacing:-18px;color:rgba(35,32,27,.05);pointer-events:none}
+.kick{position:absolute;top:56px;left:0;z-index:2;display:flex;align-items:center;gap:12px;font-family:'PlexMonoB',monospace;font-size:18px;letter-spacing:1px;color:var(--gloss)}.kick .idx{color:var(--orange)}.kick .tick{width:42px;height:2px;background:var(--orange)}.kick .en{font-family:'PlexMono',monospace;color:var(--micro);font-size:15px;letter-spacing:.5px}
+.h1{position:absolute;top:102px;left:0;z-index:2;font-family:"Noto Serif TC","Songti TC",serif;font-size:66px;font-weight:900;line-height:1.18;letter-spacing:8px}.h1 .num-inline{font-family:'Gloock',serif;letter-spacing:0;font-weight:400}
+.data-tab{position:absolute;z-index:2;right:0;top:60px;border:1px solid var(--line);padding:10px 13px;font-family:'PlexMonoB',monospace;font-size:15px;line-height:1.5;letter-spacing:.5px;text-align:right;color:var(--gloss)}.data-tab .k{color:var(--orange);letter-spacing:1px}
+.pull{position:absolute;z-index:2;border-left:4px solid var(--orange);padding-left:22px;font-family:"Noto Serif TC","Songti TC",serif;font-size:31px;font-weight:700;line-height:1.48;letter-spacing:3px}.pull .o{font-weight:900}
+.bridge{position:absolute;z-index:2;bottom:28px;font-family:'PlexMonoB',monospace;font-size:17px;letter-spacing:.5px;color:var(--orange)}.bridge.right{right:0;text-align:right}
+/* Spine alternation belongs to the content/ghost only; folio, title, and data tab keep the base grid alignment. */
+
+/* A02: emotion layer and the gears of sell-the-news. */
+.a02 .ghost{right:-38px;bottom:-110px}.a02 .h1{font-size:60px;letter-spacing:7px}.reason-line{position:absolute;z-index:2;left:0;top:204px;width:760px;border-left:4px solid var(--orange);padding-left:20px;font-family:"Noto Serif TC","Songti TC",serif;font-size:27px;font-weight:700;line-height:1.45;letter-spacing:3px}
+.price-run{position:absolute;z-index:2;left:0;top:318px;width:252px}.price-run-label{font-family:'PlexMonoB',monospace;font-size:15px;letter-spacing:1px;color:var(--gloss)}.price-run-values{margin-top:18px;display:flex;align-items:baseline;gap:12px}.price-run-num{font-family:'Gloock',serif;font-size:58px;line-height:.8;color:var(--ink);letter-spacing:0}.price-run-arrow{font-family:'PlexMono',monospace;font-size:25px;color:var(--micro)}.price-run-note{margin-top:20px;padding-top:17px;border-top:1px solid var(--line);font-family:"Noto Sans TC",sans-serif;font-size:18px;font-weight:500;line-height:1.5;color:var(--gloss)}
+.gear-list{position:absolute;z-index:2;left:306px;right:0;top:290px;border-left:1px solid var(--line);padding-left:32px}.gear{display:grid;grid-template-columns:54px 1fr;gap:18px;padding:13px 0 15px;border-bottom:1px solid var(--line)}.gear-no{font-family:'Gloock',serif;font-size:45px;line-height:.9;color:var(--micro)}.gear-title{font-family:"Noto Serif TC","Songti TC",serif;font-size:25px;font-weight:700;line-height:1.3;letter-spacing:3px}.gear-text{margin-top:5px;font-family:"Noto Sans TC",sans-serif;font-size:18px;font-weight:500;line-height:1.5;color:var(--gloss)}
+.a02 .pull{left:0;right:0;top:622px;font-size:29px}.a02 .bridge{bottom:22px}
+
+/* A03: Q3 gross-margin cost ledger, with the spine flipped. */
+.a03 .ghost{left:-48px;bottom:-105px}.a03 .h1{font-size:54px;line-height:1.2;letter-spacing:7px}.margin-hero{position:absolute;z-index:2;left:0;top:268px;width:330px}.margin-label{font-family:'PlexMonoB',monospace;font-size:15px;letter-spacing:1px;color:var(--gloss)}.margin-range{margin-top:15px;font-family:'Gloock',serif;font-size:41px;line-height:.9;color:var(--gloss);letter-spacing:0}.margin-mid{margin-top:12px;display:flex;align-items:baseline;gap:10px}.margin-mid .q2,.margin-mid .q3{font-family:'Gloock',serif;font-size:65px;line-height:.8;letter-spacing:0}.margin-mid .q2{color:var(--gloss)}.margin-mid .q3{color:var(--ink)}.margin-arrow{font-family:'PlexMono',monospace;font-size:25px;color:var(--micro)}.margin-gap{margin-top:22px;border-top:1px solid var(--line);padding-top:18px}.margin-gap-num{font-family:'Gloock',serif;font-size:76px;line-height:.78;color:var(--orange);letter-spacing:0}.margin-gap-num small{font-family:'PlexMonoB',monospace;font-size:18px;letter-spacing:.5px}.margin-gap-text{margin-top:10px;font-family:"Noto Sans TC",sans-serif;font-size:18px;font-weight:500;line-height:1.45;color:var(--gloss)}
+.cost-ledger{position:absolute;z-index:2;left:382px;right:0;top:258px;border-left:4px solid var(--orange);padding-left:24px}.cost-item{display:grid;grid-template-columns:40px 1fr;gap:16px;padding:13px 0 15px;border-bottom:1px solid var(--line)}.cost-no{font-family:'Gloock',serif;font-size:35px;line-height:1;color:var(--micro)}.cost-title{font-family:"Noto Serif TC","Songti TC",serif;font-size:23px;font-weight:700;line-height:1.3;letter-spacing:2px}.cost-text{margin-top:5px;font-family:"Noto Sans TC",sans-serif;font-size:18px;font-weight:500;line-height:1.45;color:var(--gloss)}.cost-cross{margin-top:14px;font-family:'PlexMonoB',monospace;font-size:15px;line-height:1.5;letter-spacing:.5px;color:var(--orange)}
+.a03 .pull{left:0;right:0;top:628px;font-size:27px}.a03 .bridge{bottom:22px}
+
+/* A04: global trigger, local amplification, and the index boundary. */
+.a04 .ghost{right:-42px;bottom:-120px}.a04 .h1{font-size:56px;line-height:1.18;letter-spacing:7px}.trigger-grid{position:absolute;z-index:2;left:0;right:0;top:268px;display:grid;grid-template-columns:1.18fr .82fr;gap:34px}.global-trigger{border-left:4px solid var(--gloss);padding-left:20px}.local-trigger{border-left:1px solid var(--line);padding-left:32px}.trigger-label{font-family:'PlexMonoB',monospace;font-size:15px;letter-spacing:1px;color:var(--gloss)}.trigger-label.orange{color:var(--orange)}.sox-row,.adr-row{display:flex;justify-content:space-between;align-items:baseline;gap:18px;padding:11px 0;border-bottom:1px solid var(--line);font-family:"Noto Sans TC",sans-serif;font-size:20px;font-weight:700;line-height:1.3}.sox-num,.adr-num{font-family:'Gloock',serif;font-size:38px;font-weight:400;line-height:.85;color:var(--gloss);letter-spacing:0;white-space:nowrap}.chip-falls{padding:12px 0;border-bottom:1px solid var(--line);font-family:'PlexMonoB',monospace;font-size:15px;line-height:1.55;color:var(--gloss);letter-spacing:.2px}.adr-row{border-bottom:2px solid var(--ink)}.adr-row .adr-num{color:var(--ink)}.adr-note{margin-top:11px;font-family:"Noto Serif TC","Songti TC",serif;font-size:22px;font-weight:700;line-height:1.4;letter-spacing:2px}.local-factor{margin-top:10px;display:flex;align-items:flex-end;gap:14px}.local-factor-num{font-family:'Gloock',serif;font-size:86px;line-height:.78;color:var(--ink);letter-spacing:0}.local-factor-unit{font-family:"Noto Serif TC","Songti TC",serif;font-size:30px;font-weight:700;letter-spacing:3px}.local-compare{margin-top:14px;padding-bottom:12px;border-bottom:1px solid var(--line);font-family:'PlexMonoB',monospace;font-size:16px;line-height:1.5;color:var(--gloss)}.amplifiers{margin-top:10px}.amplifier{display:flex;align-items:baseline;gap:10px;padding:5px 0;font-family:"Noto Sans TC",sans-serif;font-size:17px;font-weight:700;line-height:1.35}.amplifier-no{font-family:'Gloock',serif;font-size:25px;color:var(--orange)}
+.index-boundary{position:absolute;z-index:2;left:0;right:0;top:560px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px 0;display:grid;grid-template-columns:.75fr 1.15fr 1.1fr}.boundary-item{min-height:66px;padding:0 22px;border-left:1px solid var(--line)}.boundary-item:first-child{padding-left:0;border-left:0}.boundary-num{font-family:'Gloock',serif;font-size:39px;line-height:.85;color:var(--ink);letter-spacing:0}.boundary-text{margin-top:8px;font-family:"Noto Sans TC",sans-serif;font-size:16px;font-weight:500;line-height:1.35;color:var(--gloss)}
+.a04 .pull{left:0;right:0;top:682px;font-size:27px}.conclusion{position:absolute;z-index:2;left:0;right:0;top:758px;font-family:"Noto Serif TC","Songti TC",serif;font-size:24px;font-weight:700;line-height:1.45;letter-spacing:2px;color:var(--ink)}
+
+/* B02: outlook data table. */
+.b02 .ghost{right:-40px;bottom:-112px}.outlook-grid{position:absolute;z-index:2;left:0;right:0;top:244px;display:grid;grid-template-columns:1fr 1fr;gap:0 36px}.outlook-item{min-height:130px;padding:13px 0 16px 20px;border-left:4px solid var(--gloss);border-bottom:1px solid var(--line)}.outlook-item.wide{grid-column:1 / 3;min-height:105px;margin-top:10px;border-left-color:var(--orange);display:grid;grid-template-columns:255px 1fr;align-items:center;gap:25px}.outlook-k{font-family:'PlexMonoB',monospace;font-size:15px;color:var(--micro);letter-spacing:.7px}.outlook-v{margin-top:7px;font-family:'Gloock',serif;font-size:43px;line-height:.9;color:var(--ink);letter-spacing:0}.outlook-v .unit{font-family:"Noto Serif TC","Songti TC",serif;font-size:24px;font-weight:700;letter-spacing:2px}.outlook-note{margin-top:10px;font-family:"Noto Sans TC",sans-serif;font-size:19px;font-weight:500;line-height:1.42;color:var(--gloss)}.outlook-item.wide .outlook-note{margin-top:0;font-size:21px}
+.b02 .pull{left:0;right:0;top:670px}.b02 .bridge{bottom:20px}
+
+/* B03: foreign selling versus local-fund support, with the spine flipped. */
+.b03 .ghost{left:-48px;bottom:-108px}.b03 .h1{font-size:64px}.chip-grid{position:absolute;z-index:2;left:0;right:0;top:250px;display:grid;grid-template-columns:1.2fr .8fr;gap:40px}.seller{border-left:4px solid var(--gloss);padding-left:22px}.support{border-left:1px solid var(--line);padding-left:36px}.chip-head{font-family:"Noto Serif TC","Songti TC",serif;font-size:29px;font-weight:700;letter-spacing:3px}.chip-head small{display:block;margin-top:6px;font-family:'PlexMonoB',monospace;font-size:15px;color:var(--micro);letter-spacing:.5px}.chip-stat{padding:18px 0;border-bottom:1px solid var(--line)}.chip-num{font-family:'Gloock',serif;font-size:48px;line-height:.85;color:var(--gloss);letter-spacing:0}.chip-desc{margin-top:8px;font-family:"Noto Sans TC",sans-serif;font-size:19px;font-weight:500;line-height:1.45;color:var(--ink)}.support .chip-num{font-size:96px;color:var(--ink)}.support .chip-desc{font-size:22px;line-height:1.55}.support-note{margin-top:22px;padding-top:18px;border-top:1px solid var(--line);font-family:"Noto Serif TC","Songti TC",serif;font-size:29px;font-weight:700;line-height:1.45;letter-spacing:2px;color:var(--gloss)}
+.b03 .pull{left:0;right:0;top:660px;font-size:27px}.b03 .bridge{bottom:20px}
+
+/* B04: decision framework. */
+.b04 .ghost{right:-46px;bottom:-120px}.framework-grid{position:absolute;z-index:2;left:0;right:0;top:245px;display:grid;grid-template-columns:1fr 1fr;gap:28px 38px}.signal{min-height:155px;border-left:4px solid var(--orange);padding:8px 0 12px 20px}.signal-no{font-family:'Gloock',serif;font-size:55px;line-height:.8;color:var(--micro)}.signal-title{margin-top:12px;font-family:"Noto Serif TC","Songti TC",serif;font-size:29px;font-weight:700;line-height:1.35;letter-spacing:3px}.signal-note{margin-top:9px;font-family:"Noto Sans TC",sans-serif;font-size:18px;font-weight:500;line-height:1.45;color:var(--gloss)}
+.valuation{grid-column:1 / 3;border-top:1px solid var(--line);padding-top:22px}.valuation-label{font-family:'PlexMonoB',monospace;font-size:16px;color:var(--micro);letter-spacing:1px}.valuation-track{margin-top:18px;display:grid;grid-template-columns:1fr 1fr 1fr;align-items:start}.valuation-step{min-height:105px;padding:0 24px;border-left:1px solid var(--line)}.valuation-step:first-child{padding-left:0;border-left:0}.valuation-n{font-family:'Gloock',serif;font-size:43px;line-height:.85;color:var(--ink)}.valuation-t{margin-top:10px;font-family:"Noto Sans TC",sans-serif;font-size:18px;font-weight:500;line-height:1.42;color:var(--gloss)}
+.close-note{position:absolute;z-index:2;left:0;right:0;top:660px;border-left:4px solid var(--orange);padding-left:22px;font-family:"Noto Serif TC","Songti TC",serif;font-size:29px;font-weight:700;line-height:1.48;letter-spacing:3px}.b04 .bridge{bottom:20px}
+  </style>
+</head>
+<body>
+  <!-- 圖卡一：台積電為什麼崩 -->
+  <section class="card cover-a" aria-label="台積電為什麼崩封面">
+    <div class="layer">
+      <div class="meta"><span><span class="brand">韭菜之聲</span> EP.38 · 台積電為什麼崩 · 截至 <span data-date="2026-07-17"></span></span><span class="pg">· 1/4</span></div>
+      <div class="cover">
+        <div class="cover-kicker">台積電法說 為什麼崩</div>
+        <h1 class="cover-title">成績完美<br>卻是最大跌點</h1>
+        <div class="cover-number">−7.29<span class="unit">%</span></div>
+        <p class="cover-sub">好到沒有更好，就是最高點</p>
+        <div class="chips"><span class="chip">EPS 27.25 元</span><span class="chip">毛利率 67.7%</span><span class="chip">展望上修</span></div>
+      </div>
+      <div class="wm">韭菜之聲</div>
+      <div class="foot"><span>台積電 2330 · 法說 <span data-date="2026-07-16"></span></span><span>觀念分享 · 非投資建議</span></div>
+    </div>
+  </section>
+
+  <section class="card a02" aria-label="台積電利多出盡機制">
+    <div class="layer">
+      <div class="meta"><span><span class="brand">韭菜之聲</span> EP.38 · 台積電為什麼崩 · 截至 <span data-date="2026-07-17"></span></span><span class="pg">· 2/4</span></div>
+      <div class="stage">
+        <div class="ghost">02</div>
+        <div class="kick"><span class="idx">02</span><span class="tick"></span><span>情緒層</span><span class="en">SELL THE NEWS</span></div>
+        <h2 class="h1">股價早就跑在成績前面</h2>
+        <div class="data-tab"><span class="k" data-date="2026-07-16"></span><br>最後一個利多兌現</div>
+        <div class="reason-line">法說前，「會很好」早已先變成價格。</div>
+        <div class="price-run">
+          <div class="price-run-label">BEFORE EARNINGS</div>
+          <div class="price-run-values"><span class="price-run-num">2,440</span><span class="price-run-arrow">→</span><span class="price-run-num">2,470</span></div>
+          <div class="price-run-note">成績還沒公布，<br>「會很好」已經有價格。</div>
+        </div>
+        <div class="gear-list">
+          <div class="gear"><div class="gear-no">01</div><div><div class="gear-title">預期先買進</div><div class="gear-text">法說前台積電從 2,440 漲到 2,470，市場先把「會很好」買進股價。</div></div></div>
+          <div class="gear"><div class="gear-no">02</div><div><div class="gear-title">問號變句號</div><div class="gear-text">成績一公布，「問號」變「句號」，最後一個利多兌現。</div></div></div>
+          <div class="gear"><div class="gear-no">03</div><div><div class="gear-title">獲利了結</div><div class="gear-text">沒有下一個催化，先進場的人開始獲利了結，這才是利多出盡的齒輪。</div></div></div>
+        </div>
+        <div class="pull">所有好消息，同一天兌現。<span class="o">兌現那天，就是最高點。</span></div>
+        <div class="bridge right">情緒兌完就過，真正跟著它好幾季的，是下一張成本帳 →</div>
+      </div>
+      <div class="wm">韭菜之聲</div>
+      <div class="foot"><span>台積電 2330 · 法說 <span data-date="2026-07-16"></span></span><span>觀念分享 · 非投資建議</span></div>
+    </div>
+  </section>
+
+  <section class="card a03 flip" aria-label="台積電第三季毛利率成本帳">
+    <div class="layer">
+      <div class="meta"><span><span class="brand">韭菜之聲</span> EP.38 · 台積電為什麼崩 · 截至 <span data-date="2026-07-17"></span></span><span class="pg">· 3/4</span></div>
+      <div class="stage">
+        <div class="ghost">03</div>
+        <div class="kick"><span class="idx">03</span><span class="tick"></span><span>基本面層</span><span class="en">Q3 COST LEDGER</span></div>
+        <h2 class="h1">Q2 交 <span class="num-inline">67.7%</span><br>市場先算 Q3 的成本帳</h2>
+        <div class="data-tab"><span class="k">Q3 GUIDANCE</span><br>毛利率 65 至 67%</div>
+        <div class="margin-hero">
+          <div class="margin-label">Q2 ACTUAL → Q3 MIDPOINT</div>
+          <div class="margin-range">65 至 67%</div>
+          <div class="margin-mid"><span class="q2">67.7</span><span class="margin-arrow">→</span><span class="q3">66</span></div>
+          <div class="margin-gap"><div class="margin-gap-num">−1.7 <small>pp</small></div><div class="margin-gap-text">市場沒停在 Q2 的高點，而是先算下一季。</div></div>
+        </div>
+        <div class="cost-ledger">
+          <div class="cost-item"><div class="cost-no">01</div><div><div class="cost-title">台幣升值</div><div class="cost-text">一樣的美元營收，換回台幣就變薄。</div></div></div>
+          <div class="cost-item"><div class="cost-no">02</div><div><div class="cost-title">Arizona、日本廠爬坡</div><div class="cost-text">海外成本正在燒。</div></div></div>
+          <div class="cost-item"><div class="cost-no">03</div><div><div class="cost-title">N2 前期折舊</div><div class="cost-text">N2 前期折舊開始入帳。</div></div></div>
+          <div class="cost-cross">三股壓力都跨季，不是一季雜訊。</div>
+        </div>
+        <div class="pull">市場定價的不是已經發生的壞事，<span class="o">是還沒來、但確定會來的成本。</span></div>
+        <div class="bridge right">台積電自己的帳講完，前一晚，全球晶片股先燒起來 →</div>
+      </div>
+      <div class="wm">韭菜之聲</div>
+      <div class="foot"><span>台積電 Q3 指引 · 毛利率 65 至 67%</span><span>觀念分享 · 非投資建議</span></div>
+    </div>
+  </section>
+
+  <section class="card a04" aria-label="台積電全球觸發與台股放大">
+    <div class="layer">
+      <div class="meta"><span><span class="brand">韭菜之聲</span> EP.38 · 台積電為什麼崩 · 截至 <span data-date="2026-07-17"></span></span><span class="pg">· 4/4</span></div>
+      <div class="stage">
+        <div class="ghost">04</div>
+        <div class="kick"><span class="idx">04</span><span class="tick"></span><span>全球觸發與本地放大</span><span class="en">GLOBAL TO LOCAL</span></div>
+        <h2 class="h1">美股先殺半導體<br>台股再放大 <span class="num-inline">3</span> 倍</h2>
+        <div class="data-tab"><span class="k" data-date="2026-07-17"></span><br>台股收盤拆解</div>
+        <div class="trigger-grid">
+          <div class="global-trigger">
+            <div class="trigger-label"><span data-date="2026-07-16"></span> · GLOBAL TRIGGER</div>
+            <div class="sox-row"><span>費城半導體 SOX</span><span class="sox-num">−4.29%</span></div>
+            <div class="chip-falls">美光 −5.65% · 超微 −5.33% · 博通 −5.03%</div>
+            <div class="adr-row"><span>台積電 ADR</span><span class="adr-num">−2.32%</span></div>
+            <div class="adr-note">全球層台積電被掃到，<span class="o">但不是領跌者。</span></div>
+          </div>
+          <div class="local-trigger">
+            <div class="trigger-label orange">回到台股 · <span data-date="2026-07-17"></span></div>
+            <div class="local-factor"><span class="local-factor-num">3.1</span><span class="local-factor-unit">倍</span></div>
+            <div class="local-compare">ADR −2.32% → 現貨 −7.29%</div>
+            <div class="amplifiers">
+              <div class="amplifier"><span class="amplifier-no">01</span><span>毛利率重估</span></div>
+              <div class="amplifier"><span class="amplifier-no">02</span><span>外資賣壓集中一檔</span></div>
+              <div class="amplifier"><span class="amplifier-no">03</span><span>融資停損連鎖</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="index-boundary">
+          <div class="boundary-item"><div class="boundary-num">35%</div><div class="boundary-text">台積電約佔大盤權重</div></div>
+          <div class="boundary-item"><div class="boundary-num">四成</div><div class="boundary-text">佔大盤跌點約 1,160 點</div></div>
+          <div class="boundary-item"><div class="boundary-num">六成</div><div class="boundary-text">其他權值股，仍是廣泛修正</div></div>
+        </div>
+        <div class="pull">全球踩第一腳，<span class="o">台股本地賣壓補第二腳。</span></div>
+        <p class="conclusion">不是成績突然變差，是期待、成本、全球、本地連鎖，同一天落地。</p>
+      </div>
+      <div class="wm">韭菜之聲</div>
+      <div class="foot"><span>台股 <span data-date="2026-07-17"></span> · 收 42,671</span><span>觀念分享 · 非投資建議</span></div>
+    </div>
+  </section>
+
+  <!-- 圖卡二：台積電展望與籌碼 -->
+  <section class="card cover-b" aria-label="台積電展望與籌碼封面">
+    <div class="layer">
+      <div class="meta"><span><span class="brand">韭菜之聲</span> EP.38 · 台積電展望籌碼 · 截至 <span data-date="2026-07-17"></span></span><span class="pg">· 1/4</span></div>
+      <div class="cover">
+        <div class="cover-kicker">法說後 展望與籌碼</div>
+        <h1 class="cover-title">台積電成績完美<br>能進場嗎？</h1>
+        <div class="cover-number">4,200</div>
+        <p class="cover-sub">券商估 4,200，盤面收 2,290</p>
+        <div class="chips"><span class="chip">Q3 毛利率 ↓</span><span class="chip">CAPEX 創新高</span><span class="chip">外資倒 4.4 萬張</span></div>
+      </div>
+      <div class="wm">韭菜之聲</div>
+      <div class="foot"><span>台積電 2330 · 法說 <span data-date="2026-07-16"></span></span><span>觀念分享 · 非投資建議</span></div>
+    </div>
+  </section>
+
+  <section class="card b02" aria-label="台積電法說給的未來展望">
+    <div class="layer">
+      <div class="meta"><span><span class="brand">韭菜之聲</span> EP.38 · 台積電展望籌碼 · 截至 <span data-date="2026-07-17"></span></span><span class="pg">· 2/4</span></div>
+      <div class="stage">
+        <div class="ghost">02</div>
+        <div class="kick"><span class="idx">02</span><span class="tick"></span><span>法說給的未來</span><span class="en">GUIDANCE</span></div>
+        <h2 class="h1">展望全上修</h2>
+        <div class="data-tab"><span class="k" data-date="2026-07-16"></span><br>台積電法說</div>
+        <div class="outlook-grid">
+          <div class="outlook-item"><div class="outlook-k">Q3 REVENUE</div><div class="outlook-v">446 至 458 <span class="unit">億美元</span></div><div class="outlook-note">Q3 營收展望</div></div>
+          <div class="outlook-item"><div class="outlook-k">Q3 GROSS MARGIN</div><div class="outlook-v">65 至 67<span class="unit">%</span></div><div class="outlook-note">較 Q2 的 67.7% 下滑</div></div>
+          <div class="outlook-item"><div class="outlook-k">CAPEX</div><div class="outlook-v">600 至 640 <span class="unit">億美元</span></div><div class="outlook-note">資本支出創新高</div></div>
+          <div class="outlook-item"><div class="outlook-k">FULL YEAR REVENUE</div><div class="outlook-v">略高於 40<span class="unit">%</span></div><div class="outlook-note">全年美元營收年增</div></div>
+          <div class="outlook-item wide"><div><div class="outlook-k">BROKER ESTIMATE</div><div class="outlook-v">3,380 → 4,200</div></div><div class="outlook-note">亞系券商目標價，<br>券商預估非台積電官方</div></div>
+        </div>
+        <div class="pull">展望全上修，<span class="o">市場卻不買單</span></div>
+        <div class="bridge right">法說說好，誰在賣？下一張看籌碼 →</div>
+      </div>
+      <div class="wm">韭菜之聲</div>
+      <div class="foot"><span>法說 <span data-date="2026-07-16"></span> · 展望口徑</span><span>觀念分享 · 非投資建議</span></div>
+    </div>
+  </section>
+
+  <section class="card b03 flip" aria-label="台積電誰在賣誰在撐">
+    <div class="layer">
+      <div class="meta"><span><span class="brand">韭菜之聲</span> EP.38 · 台積電展望籌碼 · 截至 <span data-date="2026-07-17"></span></span><span class="pg">· 3/4</span></div>
+      <div class="stage">
+        <div class="ghost">03</div>
+        <div class="kick"><span class="idx">03</span><span class="tick"></span><span>籌碼面狀態</span><span class="en">WHO SOLD</span></div>
+        <h2 class="h1">誰在賣，誰在撐</h2>
+        <div class="data-tab"><span class="k" data-date="2026-07-17"></span><br>三大法人與成交量</div>
+        <div class="chip-grid">
+          <div class="seller">
+            <h3 class="chip-head">外資賣壓<small>FOREIGN SELLING</small></h3>
+            <div class="chip-stat"><div class="chip-num">44,184 張</div><div class="chip-desc"><span data-date="2026-07-17"></span> 賣超，法說日的 10.5 倍</div></div>
+            <div class="chip-stat"><div class="chip-num">12,416 張</div><div class="chip-desc">法說前 3 天，<span data-date="2026-07-14"></span> 已先賣</div></div>
+            <div class="chip-stat"><div class="chip-num">97,363 張</div><div class="chip-desc">成交量爆到均量 2.4 至 2.7 倍</div></div>
+          </div>
+          <div class="support">
+            <h3 class="chip-head">投信護盤<small>LOCAL FUNDS</small></h3>
+            <div class="chip-stat"><div class="chip-num">17%</div><div class="chip-desc">整週吸收外資賣壓</div></div>
+            <div class="support-note">有撐，<br>但只是杯水車薪</div>
+          </div>
+        </div>
+        <div class="pull">恐慌一次性殺，還是趨勢轉空？<span class="o">外資賣壓量級異常，還沒見連續回補</span></div>
+        <div class="bridge right">不喊方向，給你框架。下一張看進場訊號 →</div>
+      </div>
+      <div class="wm">韭菜之聲</div>
+      <div class="foot"><span>籌碼窗截至 <span data-date="2026-07-17"></span></span><span>觀念分享 · 非投資建議</span></div>
+    </div>
+  </section>
+
+  <section class="card b04" aria-label="台積電觀察框架">
+    <div class="layer">
+      <div class="meta"><span><span class="brand">韭菜之聲</span> EP.38 · 台積電展望籌碼 · 截至 <span data-date="2026-07-17"></span></span><span class="pg">· 4/4</span></div>
+      <div class="stage">
+        <div class="ghost">04</div>
+        <div class="kick"><span class="idx">04</span><span class="tick"></span><span>不給方向給框架</span><span class="en">WATCHLIST</span></div>
+        <h2 class="h1">觀察框架</h2>
+        <div class="data-tab"><span class="k" data-date="2026-07-17"></span><br>奎叔定調</div>
+        <div class="framework-grid">
+          <div class="signal"><div class="signal-no">01</div><div class="signal-title">外資連兩天回補</div><div class="signal-note">先等賣壓轉向，我才會動</div></div>
+          <div class="signal"><div class="signal-no">02</div><div class="signal-title">守住 2,200 且量縮</div><div class="signal-note">2,200 只是參考，破了也不意外</div></div>
+          <div class="valuation">
+            <div class="valuation-label">VALUATION MAP</div>
+            <div class="valuation-track">
+              <div class="valuation-step"><div class="valuation-n">22 至 24x</div><div class="valuation-t">forward PER<br>不算貴也不便宜</div></div>
+              <div class="valuation-step"><div class="valuation-n">25 至 27x</div><div class="valuation-t">台幣續升時的估值帶</div></div>
+              <div class="valuation-step"><div class="valuation-n">1,900 至 2,100</div><div class="valuation-t">對應參考區間</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="close-note">等訊號出現，<span class="o">再談進場</span></div>
+        <div class="bridge right">把框架留著，下一次只檢查訊號有沒有出現 →</div>
+      </div>
+      <div class="wm">韭菜之聲</div>
+      <div class="foot"><span>觀察基準截至 <span data-date="2026-07-17"></span></span><span>觀念分享 · 非投資建議</span></div>
+    </div>
+  </section>
+
+  <script>
+    const wd = (dateStr) => new Date(dateStr).toLocaleDateString('en', {
+      weekday: 'short',
+      timeZone: 'UTC',
+    })
+    const stamp = (dateStr) => `${dateStr}(${wd(dateStr)})`
+    document.querySelectorAll('[data-date]').forEach((node) => {
+      node.textContent = stamp(node.dataset.date)
+    })
+  </script>
+</body>
+</html>

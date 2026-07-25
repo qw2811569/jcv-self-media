@@ -1,0 +1,148 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700;900&family=Noto+Sans+TC:wght@500;700;900&display=swap');
+@font-face{font-family:'Gloock';src:url('file:///Users/chenkuichen/.claude/skills/canvas-design/canvas-fonts/Gloock-Regular.ttf');}
+@font-face{font-family:'PlexMono';src:url('file:///Users/chenkuichen/.claude/skills/canvas-design/canvas-fonts/IBMPlexMono-Regular.ttf');}
+@font-face{font-family:'PlexMonoB';src:url('file:///Users/chenkuichen/.claude/skills/canvas-design/canvas-fonts/IBMPlexMono-Bold.ttf');}
+:root{--cream:#F4EEE1;--ink:#23201B;--o:#F0501C;--micro:#A99A86;--line:#D8CDBA;--gloss:#6F665B;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:#cfc8ba;font-family:"Noto Sans TC",sans-serif;padding:40px;display:flex;flex-wrap:wrap;gap:40px;}
+.card{width:1080px;height:1080px;background:var(--cream);color:var(--ink);position:relative;overflow:hidden;padding:62px 70px;display:flex;flex-direction:column;}
+.wm{position:absolute;left:0;right:0;top:45%;text-align:center;font-family:"Noto Serif TC",serif;font-weight:900;font-size:150px;letter-spacing:16px;text-indent:16px;color:rgba(35,32,27,.045);z-index:0;}
+.meta{display:flex;justify-content:space-between;align-items:baseline;font-family:'PlexMono',monospace;font-size:20px;color:var(--micro);letter-spacing:1px;z-index:3;}
+.meta b{font-family:"Noto Sans TC";font-weight:900;color:var(--ink);letter-spacing:2px;}
+.meta .ix{color:var(--o);}
+.foot{margin-top:auto;padding-top:18px;border-top:1px solid var(--line);display:flex;justify-content:space-between;font-family:'PlexMono';font-size:18px;color:var(--micro);letter-spacing:.5px;z-index:3;}
+.chap{font-family:"Noto Serif TC",serif;font-weight:900;font-size:56px;line-height:1.3;letter-spacing:8px;margin-top:34px;z-index:3;}
+.chap .o{color:var(--o);}
+.note{font-family:"Noto Sans TC";font-weight:500;font-size:24px;line-height:1.6;color:var(--gloss);margin-top:28px;z-index:3;}
+.note b{font-weight:900;color:var(--o);}
+.num{font-family:'Gloock',serif;}
+
+/* 封面 §G */
+.cv .kicker{font-family:"Noto Sans TC";font-weight:900;font-size:34px;letter-spacing:5px;color:var(--o);margin-top:100px;z-index:3;}
+.cv .h{font-family:"Noto Serif TC",serif;font-weight:900;font-size:98px;line-height:1.2;letter-spacing:8px;margin-top:30px;z-index:3;}
+.cv .h .num{font-size:104px;letter-spacing:0;}
+.cv .h .o{color:var(--o);}
+.cv .sub{font-family:"Noto Serif TC",serif;font-weight:700;font-size:43px;line-height:1.55;letter-spacing:3px;margin-top:38px;z-index:3;}
+.cv .sub .o{color:var(--o);}
+.cv .chips{display:flex;gap:16px;margin-top:44px;z-index:3;}
+.cv .chips span{font-family:'PlexMono';font-size:20px;color:var(--gloss);border:1px solid var(--line);border-radius:22px;padding:8px 18px;}
+
+/* 卡2 表 */
+.pt{margin-top:36px;border-top:3px solid var(--ink);z-index:3;}
+.pr{display:grid;grid-template-columns:225px 1fr 1fr 235px;align-items:center;padding:23px 4px;border-bottom:1px solid var(--line);}
+.pr.hd{padding:14px 4px;font-family:'PlexMonoB';font-size:19px;color:var(--micro);border-bottom:2px solid var(--ink);letter-spacing:.5px;}
+.pn{font-family:"Noto Serif TC",serif;font-weight:900;font-size:33px;letter-spacing:2px;}
+.pn small{font-family:'PlexMono';font-size:18px;color:var(--micro);margin-left:10px;letter-spacing:0;}
+.pv{font-size:33px;}
+.pm{font-size:37px;color:var(--o);text-align:right;}
+.pm.low{color:var(--gloss);}
+
+/* 卡3 chips */
+.rows{margin-top:36px;display:flex;flex-direction:column;gap:18px;z-index:3;}
+.row{border:2px solid var(--ink);background:rgba(255,255,255,.35);padding:24px 28px;display:flex;align-items:baseline;gap:22px;}
+.row .tag{flex:none;font-family:"Noto Sans TC";font-weight:900;font-size:27px;padding:4px 15px;letter-spacing:2px;}
+.row .tag.buy{background:var(--o);color:var(--cream);}
+.row .tag.roll{background:var(--ink);color:var(--cream);}
+.row .tag.sell{border:2px solid var(--gloss);color:var(--gloss);}
+.row .tag.fb{border:2px solid var(--ink);color:var(--ink);}
+.row .who{flex:none;width:138px;font-family:"Noto Serif TC",serif;font-weight:900;font-size:31px;letter-spacing:2px;}
+.row .why{font-family:"Noto Sans TC";font-weight:500;font-size:23px;line-height:1.5;color:var(--ink);}
+
+/* 卡4 2x2 */
+.grid{margin-top:36px;display:grid;grid-template-columns:1fr 1fr;gap:20px;z-index:3;}
+.gv{border:2px solid var(--ink);background:rgba(255,255,255,.35);padding:28px 28px 24px;}
+.gv .w{font-family:"Noto Serif TC",serif;font-weight:900;font-size:29px;letter-spacing:2px;}
+.gv .v{font-family:'Gloock',serif;font-size:62px;margin-top:6px;color:var(--o);}
+.gv .c{font-family:'PlexMono';font-size:17px;color:var(--micro);margin-top:6px;letter-spacing:.5px;}
+
+/* 卡5 深底 CTA */
+.dark{background:var(--ink);color:var(--cream);}
+.dark .meta b{color:var(--cream);}
+.dark .chap{color:var(--cream);}
+.dark .wm{color:rgba(244,238,225,.05);}
+.list{margin-top:38px;display:flex;flex-direction:column;gap:22px;z-index:3;}
+.list div{font-family:"Noto Sans TC";font-weight:700;font-size:28px;letter-spacing:1px;display:flex;align-items:center;}
+.list i{width:10px;height:10px;border-radius:50%;background:var(--o);margin-right:16px;flex:none;}
+.ctabox{margin-top:44px;border:2.5px solid var(--o);padding:32px 36px;background:rgba(240,80,28,.1);z-index:3;}
+.ctabox .l1{font-family:"Noto Serif TC",serif;font-weight:900;font-size:40px;letter-spacing:3px;color:var(--o);}
+.ctabox .l2{font-family:"Noto Sans TC";font-weight:500;font-size:25px;margin-top:12px;color:rgba(244,238,225,.85);}
+.dark .foot{border-top-color:rgba(244,238,225,.25);}
+</style></head><body>
+
+<!-- 卡1 封面（標題待三方定案後填）-->
+<div class="card cv">
+  <div class="meta"><span><b>韭菜之聲</b> · 族群完整研究</span><span class="ix">矽晶圓四雄 · 1/5</span></div>
+  <div class="wm">韭菜之聲</div>
+  <div class="kicker">矽晶圓四雄 · 完整拆帳</div>
+  <div class="h">矽晶圓超級循環，<br><span class="o">三千倍本益比</span>？</div>
+  <div class="sub">合晶本益比 <span class="num">3,737</span> 倍，環球晶要價 <span class="num">76</span> 倍。<br>谷底獲利撐出的天價，<span class="o">是否還有造夢空間</span>。</div>
+  <div class="chips"><span>四檔全拆</span><span>TTM 本益比 · 谷底失真</span><span>估值推估 · 非預測</span></div>
+  <div class="foot"><span>觀念分享 · 非投資建議</span><span>asOf 2026-07-17（五）收盤</span></div>
+</div>
+
+<!-- 卡2 估值拆帳 -->
+<div class="card">
+  <div class="meta"><span><b>韭菜之聲</b> · 族群完整研究</span><span class="ix">矽晶圓四雄 · 2/5</span></div>
+  <div class="wm">韭菜之聲</div>
+  <div class="chap">這個價位，多少<span class="o">有底</span>，<br>多少<span class="o">靠故事</span>。</div>
+  <div class="pt">
+    <div class="pr hd"><div>檔</div><div>現價</div><div>可守錨（估）</div><div style="text-align:right">相對可守錨溢價</div></div>
+    <div class="pr"><div class="pn">環球晶<small>6488</small></div><div class="pv num">1,240</div><div class="pv num">約 770</div><div class="pm num">+61%</div></div>
+    <div class="pr"><div class="pn">中美晶<small>5483</small></div><div class="pv num">235.5</div><div class="pv num">約 217</div><div class="pm num low">+8%</div></div>
+    <div class="pr"><div class="pn">台勝科<small>3532</small></div><div class="pv num">424</div><div class="pv num">約 275</div><div class="pm num">+54%</div></div>
+    <div class="pr"><div class="pn">合晶<small>6182</small></div><div class="pv num">149.5</div><div class="pv num">約 72</div><div class="pm num">+108%</div></div>
+  </div>
+  <div class="note">可守錨＝七年估值河流缺貨帶，合約供給與需求交叉對過。故事變現金看四張牌：<b>Micron 條款、長約實現價、新廠成本、日廠取消或延後</b>。</div>
+  <div class="foot"><span>觀念分享 · 非投資建議 · 估值區間推估非預測</span><span>asOf 2026-07-17（五）收盤</span></div>
+</div>
+
+<!-- 卡3 籌碼 -->
+<div class="card">
+  <div class="meta"><span><b>韭菜之聲</b> · 族群完整研究</span><span class="ix">矽晶圓四雄 · 3/5</span></div>
+  <div class="wm">韭菜之聲</div>
+  <div class="chap">錢都進來了，<span class="o">姿勢差很多</span>。</div>
+  <div class="rows">
+    <div class="row"><div class="tag buy">佈局</div><div class="who">中美晶</div><div class="why">外資投信二十日同向，千張大戶加碼 3.68 個百分點</div></div>
+    <div class="row"><div class="tag roll">換手</div><div class="who">環球晶</div><div class="why">本土短線退場，外資通道五日轉為買超</div></div>
+    <div class="row"><div class="tag sell">沖出</div><div class="who">台勝科</div><div class="why">投信獨撐，千張大戶減碼</div></div>
+    <div class="row"><div class="tag sell">沖出</div><div class="who">合晶</div><div class="why">主力二十日大出三萬張，融資同步大減</div></div>
+  </div>
+  <div class="note">判籌碼看行為：<b>雙手同向、跨日留倉、大戶集中度升</b>，三個全中才算佈局。分點屬第三方網頁源，通道不等於受益人。</div>
+  <div class="foot"><span>觀念分享 · 非投資建議 · 法人官方源 / 分點僅供方向</span><span>事件週 2026-07-13（一）～07-17（五）</span></div>
+</div>
+
+<!-- 卡4 生命線 -->
+<div class="card">
+  <div class="meta"><span><b>韭菜之聲</b> · 族群完整研究</span><span class="ix">矽晶圓四雄 · 4/5</span></div>
+  <div class="wm">韭菜之聲</div>
+  <div class="chap">褪掉動能，<span class="o">基本面剩什麼</span>？</div>
+  <div class="rows">
+    <div class="row"><div class="tag fb">產能</div><div class="who">環球晶</div><div class="why">Micron 出錢綁產能還在談，美國稀缺產能先卡位</div></div>
+    <div class="row"><div class="tag fb">持股</div><div class="who">中美晶</div><div class="why">持環球晶 46.64%，市值只給約 55 折，帳上藏一座環球晶</div></div>
+    <div class="row"><div class="tag fb">財報</div><div class="who">台勝科</div><div class="why">營收年增 15.8%，獲利還沒跟上，Q2 財報是開獎點</div></div>
+    <div class="row"><div class="tag fb">技術</div><div class="who">合晶</div><div class="why">重摻雜磊晶打進台積電 8 吋供應鏈，12 吋產能兩岸開出</div></div>
+  </div>
+  <div class="note">故事要兌現，先看下一季財報：<b>毛利率回升、預收款增加、長約簽落地</b>，三個訊號比股價誠實。</div>
+  <div class="foot"><span>觀念分享 · 非投資建議 · 持股比依 2025 年報實查</span><span>asOf 2026-07-17（五）收盤</span></div>
+</div>
+
+<!-- 卡5 CTA 深底 -->
+<div class="card dark">
+  <div class="meta"><span><b>韭菜之聲</b> · 族群完整研究</span><span class="ix">矽晶圓四雄 · 5/5</span></div>
+  <div class="wm">韭菜之聲</div>
+  <div class="chap">完整版十二頁，<br>功課我們<span class="o">啃完了</span>。</div>
+  <div class="list">
+    <div><i></i>四本現金流折現模型結果（保守 / 基準 / 樂觀）</div>
+    <div><i></i>七年估值河流與可守錨</div>
+    <div><i></i>溢價拆帳與四張開獎牌</div>
+    <div><i></i>籌碼與量價分析</div>
+    <div><i></i>九十天追蹤表，到期逐項開獎</div>
+  </div>
+  <div class="ctabox">
+    <div class="l1">追蹤韭菜之聲，私訊「矽晶圓」</div>
+    <div class="l2">完整十二頁報告直接傳給你。</div>
+  </div>
+  <div class="foot"><span>研究分享，不是投資建議</span><span>asOf 2026-07-17（五）收盤</span></div>
+</div>
+</body></html>

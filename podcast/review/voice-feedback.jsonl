@@ -1,0 +1,14 @@
+{"ep": "EP40", "surface": "card", "pattern": "顏色當名詞", "before": "週線紅的背後", "after": "指數漲的同時", "why": "「週線收紅」是術語，硬拆成名詞加「的背後」＝AI 修辭慣性，台灣人不這樣講", "caught_by": "user"}
+{"ep": "EP40", "surface": "card", "pattern": "顏色當名詞", "before": "指數的紅是投信扛的", "after": "指數會漲是投信撐的", "why": "同上，把漲跌顏色名詞化", "caught_by": "user"}
+{"ep": "EP40", "surface": "card", "pattern": "造作動詞", "before": "法人已經先換位", "after": "法人在換股", "why": "法人買賣叫換股／換邊，沒人說換位", "caught_by": "user"}
+{"ep": "EP40", "surface": "card", "pattern": "四字壓縮名詞", "before": "錢進價沒動", "after": "法人買、價沒動", "why": "整句壓成四字名詞讀不順，拆回主謂就自然", "caught_by": "claude-proposed-user-approved"}
+{"ep": "EP40", "surface": "card", "pattern": "術語包裝", "before": "佈局強度全榜最高", "after": "佔它日均量比例全榜最高", "why": "「佈局強度」是 q 值的中文包裝，聽眾不知道在比什麼", "caught_by": "claude-proposed-user-approved"}
+{"ep": "EP40", "surface": "card", "pattern": "意思不明", "before": "EP39 現場檢驗", "after": "EP39 講過", "why": "「現場檢驗」意思不明", "caught_by": "claude-proposed-user-approved"}
+{"ep": "EP40", "surface": "card", "pattern": "文青詞", "before": "最後一天退溫", "after": "最後一天轉賣", "why": "直接講動作，不要修飾", "caught_by": "claude-proposed-user-approved"}
+{"ep": "EP40", "surface": "card", "pattern": "§13.5F 自我表態", "before": "這裡沒有我的意見，數字自己講話；我怎麼看，翻下一頁。", "after": "（刪）", "why": "宣告自己客觀＝誠實是秀出來不是說出來", "caught_by": "user"}
+{"ep": "EP40", "surface": "card", "pattern": "§13.5F 自我表態", "before": "這頁點名的每一檔都是我的判斷，說對說錯都照講。", "after": "（EP42）逐檔開獎。", "why": "同上", "caught_by": "user"}
+{"ep": "EP40", "surface": "card", "pattern": "§13.5F 自我表態", "before": "空格不硬湊。", "after": "（刪）", "why": "空格本身就證明沒硬湊，講出來變宣告", "caught_by": "user"}
+{"ep": "EP40", "surface": "card", "pattern": "§13.5F 解釋性導語", "before": "以圖卡為準：上週卡③④點名，一檔一條共 11 條。", "after": "（刪，只留四詞定義）", "why": "大標已說是開獎、表格就在下面，不必再解釋規則", "caught_by": "user"}
+{"ep": "EP40", "surface": "card", "pattern": "§13.5F 解釋性導語", "before": "前一頁是籌碼事實，這頁是我怎麼看它們。同一批數字，我把它分成四種處境⋯", "after": "上市＋上櫃全掃。", "why": "版面結構要自明", "caught_by": "user"}
+{"ep": "EP40", "surface": "card", "pattern": "贅詞重複標籤", "before": "每列都標「· 卡③④ ·」", "after": "（刪）", "why": "出處標籤逐列重複＝視覺噪音", "caught_by": "user"}
+{"ep": "EP40", "surface": "card", "pattern": "第一人稱過度", "before": "這週我只點七檔", "after": "這週只點七檔", "why": "卡面自我指涉，去掉「我」更乾淨", "caught_by": "user"}

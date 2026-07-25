@@ -1,0 +1,32 @@
+{
+  "_note": "開工前先鎖定義，三方對齊後才動手。EP40 母體被連抓四輪的根因是定義沒鎖（Qwen R22 反駁一）。",
+  "episode": "EP42",
+  "scoring_population": {
+    "source_episode": "EP40",
+    "source_role": "quadrants（卡④四象限）",
+    "codes": [
+      "3231",
+      "6669",
+      "2317",
+      "6488",
+      "5483",
+      "2880",
+      "2892"
+    ],
+    "note": "遠東新 1402 經用戶裁定移出（低 Beta 防禦型），在 EP40 snapshot 的 disclosure[]，不計分。禁用「7+1」這種口頭簡稱。"
+  },
+  "broadcast_addition_policy": "揭露不計分（口播加點放 broadcast_disclosure[]，結果照報）",
+  "card03_is_forecast_role": false,
+  "carryover_policy": "續用案必須同時在當集預測卡④佔一席，否則當集收案（不得只在開獎卡掛續用）",
+  "evaluation_window": {
+    "start": "2026-07-27",
+    "end": "2026-07-31",
+    "source": "EP40 卡④觀察週"
+  },
+  "locked_by": [
+    "Claude",
+    "Codex",
+    "Qwen"
+  ],
+  "locked_at": "2026-07-26"
+}

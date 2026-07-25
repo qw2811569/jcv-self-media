@@ -1,0 +1,80 @@
+#!/usr/bin/env node
+// check-definition-lock.mjs — 開工前的「定義鎖定」gate（Qwen R22 反駁一）
+//
+// 為什麼要這支：EP40 母體被用戶連抓四輪，每輪吵的都是**定義**（口播算不算？卡③算不算？
+// 續用案算不算？），不是資料存哪。`published-calls.json` 凍的是「卡上有什麼」，
+// 不凍「我們同意什麼算 call」。定義沒鎖，資料層再完整也會再吵。
+//
+// 用法：node tools/check-definition-lock.mjs ep42
+// 要求 ep<N>/definition-lock.json 五項全填，且與上集 snapshot 交叉驗一致。
+import fs from 'node:fs'
+import path from 'node:path'
+
+const epArg = process.argv[2]
+if (!epArg) {
+  console.error('用法：node tools/check-definition-lock.mjs ep42')
+  process.exit(2)
+}
+const podcastDir = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..')
+const lockPath = path.join(podcastDir, epArg, 'definition-lock.json')
+if (!fs.existsSync(lockPath)) {
+  console.error(`BLOCK: 找不到 ${epArg}/definition-lock.json`)
+  console.error('  開工前必須先鎖定義。範本：tools/definition-lock.template.json')
+  process.exit(1)
+}
+const lock = JSON.parse(fs.readFileSync(lockPath, 'utf8'))
+const errors = []
+
+const REQUIRED = {
+  scoring_population: '本集計分母體是誰（要指到上集哪張卡的哪個 role）',
+  broadcast_addition_policy: '口播加點怎麼處理（計分／揭露不計分）',
+  card03_is_forecast_role: '卡③算不算 forecast role（true/false）',
+  carryover_policy: '續用案規則（必上預測卡佔位？否則收案？）',
+  evaluation_window: '觀察窗起訖（由 datetime 計算，禁手算）',
+}
+for (const [k, desc] of Object.entries(REQUIRED)) {
+  if (lock[k] === undefined || lock[k] === null || lock[k] === '') {
+    errors.push(`缺 ${k} — ${desc}`)
+  }
+}
+
+// 交叉驗：計分母體要能對到上集 snapshot
+const src = lock.scoring_population?.source_episode
+if (src) {
+  const snapPath = path.join(podcastDir, String(src).toLowerCase(), 'published-calls.json')
+  if (!fs.existsSync(snapPath)) {
+    errors.push(`scoring_population.source_episode=${src}，但找不到 ${src.toLowerCase()}/published-calls.json`)
+  } else {
+    const snap = JSON.parse(fs.readFileSync(snapPath, 'utf8'))
+    const actual = (snap.calls ?? []).filter((c) => c.scored !== false).map((c) => c.code).sort()
+    const declared = [...(lock.scoring_population.codes ?? [])].map(String).sort()
+    if (!declared.length) {
+      errors.push('scoring_population.codes 未填 — 定義鎖定要逐檔列出代號，不能只寫「上集卡④」')
+    } else {
+      const missing = actual.filter((c) => !declared.includes(c))
+      const extra = declared.filter((c) => !actual.includes(c))
+      for (const c of missing) errors.push(`母體缺漏：${c} 在 ${src} snapshot 的 scored calls 內，definition-lock 沒列`)
+      for (const c of extra) errors.push(`母體灌水：${c} 不在 ${src} snapshot 的 scored calls 內`)
+    }
+    if (lock.card03_is_forecast_role === true && snap.forecast_role_policy === 'quadrants-v2') {
+      errors.push('card03_is_forecast_role=true 與上集 policy=quadrants-v2 衝突（v2 明定卡③不計分）')
+    }
+  }
+}
+
+if (lock.evaluation_window) {
+  const { start, end } = lock.evaluation_window
+  if (!start || !end) errors.push('evaluation_window 需同時有 start 與 end')
+  else if (new Date(start) >= new Date(end)) errors.push(`evaluation_window 起訖顛倒：${start} → ${end}`)
+}
+
+if (errors.length) {
+  console.error(`BLOCK: ${errors.length} 項定義未鎖`)
+  for (const e of errors) console.error(`  - ${e}`)
+  console.error('\n  定義沒鎖就動手＝EP40 母體吵四輪的重演。三方對齊後重填。')
+  process.exit(1)
+}
+console.log(`PASS: ${epArg.toUpperCase()} 定義已鎖`)
+console.log(`  母體＝${lock.scoring_population.source_episode} ${lock.scoring_population.codes.length} 檔：${lock.scoring_population.codes.join('、')}`)
+console.log(`  口播加點：${lock.broadcast_addition_policy}｜卡③計分：${lock.card03_is_forecast_role}`)
+console.log(`  觀察窗：${lock.evaluation_window.start} → ${lock.evaluation_window.end}`)

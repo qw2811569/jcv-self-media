@@ -1,0 +1,36 @@
+{
+  "_note": "回溯補建（2026-07-26）。EP40 當初沒有這一步，所以母體被連抓四輪。此檔記錄最終定案的定義，供 EP42 交叉驗與日後稽核。",
+  "episode": "EP40",
+  "scoring_population": {
+    "source_episode": "EP38",
+    "source_role": "legacy-card03-card04（卡③籌碼矩陣 ∪ 卡④四象限聯集）",
+    "codes": [
+      "2303",
+      "1802",
+      "2327",
+      "5483",
+      "4904",
+      "2884",
+      "2892",
+      "2006",
+      "2912",
+      "1303",
+      "2618"
+    ],
+    "note": "EP38 卡③實物含個股級前瞻語（誰在佈局／先看戲），且逐字稿明講第一金埋伏、國巨要避，故當時卡③④聯集才是真正的公開承諾。EP42 起改 quadrants-v2（僅卡④）。"
+  },
+  "broadcast_addition_policy": "揭露不計分（群益證／台塑／彰銀／華航／友達／上海商銀六檔放 broadcast_disclosure[]）",
+  "card03_is_forecast_role": true,
+  "carryover_policy": "EP36 微星續用案未在 EP38 卡③④佔位＝孤兒帳，以揭露層收案不計分",
+  "evaluation_window": {
+    "start": "2026-07-17",
+    "end": "2026-07-24",
+    "source": "EP38 發卡日→EP40 開獎日收盤"
+  },
+  "locked_by": [
+    "Claude",
+    "Codex",
+    "Qwen"
+  ],
+  "locked_at": "2026-07-26（回溯）"
+}

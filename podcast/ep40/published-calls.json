@@ -1,0 +1,228 @@
+{
+  "episode": "EP40",
+  "issued_at": "2026-07-24",
+  "card_source": "ep40/下週族群風向/EP40-下週族群風向.html",
+  "card_html_sha256": "f1d97923f997aff236fafeceb88511c2ee4dc9decca3b89bb2c9958c9925178f",
+  "forecast_role_policy": "quadrants-v2",
+  "scoring_basis": "計分母體＝卡④四象限點名個股（§2.2.6 · 2026-07-25 R14 收窄：卡③籌碼矩陣＝回顧不計分）",
+  "benchmark": "個股除權息還原總報酬，扣同窗 TAIEX（FMTQIK 價指數）",
+  "window": {
+    "start": "2026-07-27",
+    "end": "2026-07-31",
+    "source": "卡④觀察週"
+  },
+  "reveal_episode": null,
+  "published_at": "2026-07-26 01:32:30",
+  "published_urls": [],
+  "published_versions": [
+    {
+      "version": 1,
+      "published_at": "2026-07-26 01:32:30",
+      "url": null,
+      "card_html_sha256": "f1d97923f997aff236fafeceb88511c2ee4dc9decca3b89bb2c9958c9925178f",
+      "calls": [
+        "3231",
+        "6669",
+        "2317",
+        "6488",
+        "5483",
+        "2880",
+        "2892"
+      ],
+      "correction": null
+    }
+  ],
+  "assets": [
+    {
+      "file": "EP40-下週族群風向-01-封面.png",
+      "sha256": "9104687a7b20862aabc3f8f45234bac632e79887987b60eb582c9e12eda17825",
+      "bytes": 221733
+    },
+    {
+      "file": "EP40-下週族群風向-02-上週開獎.png",
+      "sha256": "c254862ef285bcbee824e99e969959c4006f52b70ffc4d4f9367172b3c39f9a6",
+      "bytes": 486734
+    },
+    {
+      "file": "EP40-下週族群風向-03-籌碼矩陣.png",
+      "sha256": "de46d554042f966c42eddafd0b499dd4d357ee9a47c7fa85d93b6f009cfb6e30",
+      "bytes": 392604
+    },
+    {
+      "file": "EP40-下週族群風向-04-排行.png",
+      "sha256": "19ef6fd3cb6ad0a3de792b24f344df5d7d380f7c147695766ced0639e90655f0",
+      "bytes": 462953
+    }
+  ],
+  "calls": [
+    {
+      "call_id": "EP40-3231",
+      "code": "3231",
+      "name": "緯創",
+      "card_role": "quadrants",
+      "quadrant": 2,
+      "slot": "已發動 · 追高別上",
+      "price_at_issue": "+28.8%",
+      "signal": "外資 連 5 日買 +154,948 張 · 成交值全場最大",
+      "scored": true
+    },
+    {
+      "call_id": "EP40-6669",
+      "code": "6669",
+      "name": "緯穎",
+      "card_role": "quadrants",
+      "quadrant": 2,
+      "slot": "已發動 · 追高別上",
+      "price_at_issue": "+24.0%",
+      "signal": "張數小，但 佔它日均量比例全榜最高 （日均量僅 2,366 張）",
+      "scored": true
+    },
+    {
+      "call_id": "EP40-2317",
+      "code": "2317",
+      "name": "鴻海",
+      "card_role": "quadrants",
+      "quadrant": 2,
+      "slot": "已發動 · 追高別上",
+      "price_at_issue": "+7.9%",
+      "signal": "外資 +58,616 張，但 最後一天 轉賣 −5,515 張",
+      "scored": true
+    },
+    {
+      "call_id": "EP40-6488",
+      "code": "6488",
+      "name": "環球晶",
+      "card_role": "quadrants",
+      "quadrant": 3,
+      "slot": "流出要避",
+      "price_at_issue": "−16.9%",
+      "signal": "外資投信 雙賣 · 週報酬全母體最弱 · 破月線",
+      "scored": true
+    },
+    {
+      "call_id": "EP40-5483",
+      "code": "5483",
+      "name": "中美晶",
+      "card_role": "quadrants",
+      "quadrant": 3,
+      "slot": "流出要避",
+      "price_at_issue": "−12.5%",
+      "signal": "外資 −9,876 張 · 三個退場條件同時中 · 上週領軍",
+      "scored": true
+    },
+    {
+      "call_id": "EP40-2880",
+      "code": "2880",
+      "name": "華南金",
+      "card_role": "quadrants",
+      "quadrant": 4,
+      "slot": "看戲別當佈局",
+      "price_at_issue": "+1.4%",
+      "signal": "外資 賣 58,764 張 vs 投信 買 45,865 張",
+      "scored": true
+    },
+    {
+      "call_id": "EP40-2892",
+      "code": "2892",
+      "name": "第一金",
+      "card_role": "quadrants",
+      "quadrant": 4,
+      "slot": "看戲別當佈局",
+      "price_at_issue": "+1.5%",
+      "signal": "外資 賣 39,572 張 vs 投信 買 36,315 張 · 金控整批同型",
+      "scored": true
+    }
+  ],
+  "disclosure": [
+    {
+      "code": "1402",
+      "name": "遠東新",
+      "card_role": "matrix",
+      "layer": "retrospective",
+      "nature": "法人買、價沒動",
+      "scored": false,
+      "note": "卡③籌碼矩陣＝回顧已發生法人籌碼，不是下週承諾（§2.2.6 R14）"
+    },
+    {
+      "code": "2412",
+      "name": "中華電",
+      "card_role": "matrix",
+      "layer": "retrospective",
+      "nature": "法人買、價沒動",
+      "scored": false,
+      "note": "卡③籌碼矩陣＝回顧已發生法人籌碼，不是下週承諾（§2.2.6 R14）"
+    },
+    {
+      "code": "3231",
+      "name": "緯創",
+      "card_role": "matrix",
+      "layer": "retrospective",
+      "nature": "已發動",
+      "scored": false,
+      "note": "卡③籌碼矩陣＝回顧已發生法人籌碼，不是下週承諾（§2.2.6 R14）"
+    },
+    {
+      "code": "6669",
+      "name": "緯穎",
+      "card_role": "matrix",
+      "layer": "retrospective",
+      "nature": "已發動",
+      "scored": false,
+      "note": "卡③籌碼矩陣＝回顧已發生法人籌碼，不是下週承諾（§2.2.6 R14）"
+    },
+    {
+      "code": "2317",
+      "name": "鴻海",
+      "card_role": "matrix",
+      "layer": "retrospective",
+      "nature": "最後一天轉賣",
+      "scored": false,
+      "note": "卡③籌碼矩陣＝回顧已發生法人籌碼，不是下週承諾（§2.2.6 R14）"
+    },
+    {
+      "code": "2880",
+      "name": "華南金",
+      "card_role": "matrix",
+      "layer": "retrospective",
+      "nature": "分歧",
+      "scored": false,
+      "note": "卡③籌碼矩陣＝回顧已發生法人籌碼，不是下週承諾（§2.2.6 R14）"
+    },
+    {
+      "code": "2892",
+      "name": "第一金",
+      "card_role": "matrix",
+      "layer": "retrospective",
+      "nature": "分歧",
+      "scored": false,
+      "note": "卡③籌碼矩陣＝回顧已發生法人籌碼，不是下週承諾（§2.2.6 R14）"
+    },
+    {
+      "code": "5483",
+      "name": "中美晶",
+      "card_role": "matrix",
+      "layer": "retrospective",
+      "nature": "雙賣破月線",
+      "scored": false,
+      "note": "卡③籌碼矩陣＝回顧已發生法人籌碼，不是下週承諾（§2.2.6 R14）"
+    },
+    {
+      "code": "6488",
+      "name": "環球晶",
+      "card_role": "matrix",
+      "layer": "retrospective",
+      "nature": "雙賣破月線",
+      "scored": false,
+      "note": "卡③籌碼矩陣＝回顧已發生法人籌碼，不是下週承諾（§2.2.6 R14）"
+    }
+  ],
+  "scored_population_union": [
+    "3231",
+    "6669",
+    "2317",
+    "6488",
+    "5483",
+    "2880",
+    "2892"
+  ]
+}

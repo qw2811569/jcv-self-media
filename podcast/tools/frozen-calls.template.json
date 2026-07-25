@@ -1,0 +1,66 @@
+{
+  "_template": "forecast contract 範本 · 自下一個週五『下週趨勢』集（EP38）起每集『下週趨勢』出卡定案前，每個 call 都要 register 進該集 ep<N>/frozen-calls.json 的 calls[]。歷史集(EP32/34)當時未正式 register → 不回填假契約(那是 M2/E7『替沒register的call補目標』)，其失準只在 ledger 以 benchmark_adj=false 記、待真 excess 回填。",
+  "_required_fields": [
+    "call_id",
+    "group",
+    "unit",
+    "direction",
+    "window",
+    "threshold",
+    "benchmark",
+    "signals",
+    "invalidation"
+  ],
+  "_gate": "check-ep-return-basis.mjs --frozen-calls <此檔> 會驗：(a) 每個 call 必填欄齊(缺=M2 BLOCK) (b) dedup(calls[].group)===groups[](drift BLOCK) (c) §2.2.4 groups[]逐族群開獎完整性。groups[] 必保留為實體陣列。",
+  "episode": "EP38",
+  "issued": "YYYY-MM-DD",
+  "note": "此集下週趨勢點名的完整 frozen-call 清單。開獎在 EP40。",
+  "groups": [
+    "<族群1>",
+    "<族群2>"
+  ],
+  "calls": [
+    {
+      "call_id": "EP38-<族群>",
+      "group": "<族群>",
+      "unit": "group",
+      "named_constituents": [
+        "<代號 名稱>",
+        "<代號 名稱>"
+      ],
+      "direction": "止跌反彈 | 續跌 | 佈局 | 出貨 | 對砍觀望 | 追高別上山 …（要能被開獎二分驗證）",
+      "window": {
+        "start": "YYYY-MM-DD",
+        "end": "next-reveal"
+      },
+      "threshold": {
+        "metric": "excess_return_vs_twii_pp",
+        "hit": ">=+3",
+        "partial": "-3..+3",
+        "miss": "<=-3"
+      },
+      "benchmark": "TAIEX同期(FMTQIK)",
+      "signals": [
+        {
+          "family": "外資",
+          "stance": "…"
+        },
+        {
+          "family": "投信",
+          "stance": "…"
+        },
+        {
+          "family": "價量",
+          "stance": "…"
+        }
+      ],
+      "sided_with": "foreign | trust | both | none",
+      "basis_type": "trend | event",
+      "event_tag": null,
+      "confidence": "高 | 中 | 低（高=雙手同向+價確認+無衝突才可用『會彈/會跌』；低=訊號衝突只描述籌碼）",
+      "invalidation": "什麼條件出現＝這條 call 論述失效（開獎時對此驗證，不事後改寫）",
+      "spoken_evidence": "draft.md:L<n> 或 ep<N>-逐字稿.md:L<n>；null＝register-only 不入公開開獎"
+    }
+  ],
+  "_public_scoring": "公開開獎計分母體＝上集口播逐字點名個股（§2.2.6）。register 是內部凍結細帳，非公開母體。每個 call 開獎前必填 spoken_evidence（口播稿/逐字稿行號）；spoken_evidence=null＝register-only，永不入公開計分、只走內部追蹤。計分單位＝named_constituents 逐檔一條，禁族群聚合一條。"
+}

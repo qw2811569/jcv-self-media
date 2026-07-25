@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<title>日月光投控 3711 · 個股完整研究 第二號</title>
+<style>
+@font-face { font-family:'Gloock'; src:url('assets/Gloock.ttf') format('truetype'); }
+:root{
+  --cream:#F4EFE4; --ink:#1A1714; --ink2:#3A352E; --grey:#81796D; --line:#D5CCBA;
+  --orange:#E8500F; --orange2:#F0A26B; --dark:#17120E; --card:#EDE5D5; --paper:#FAF6ED;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+@page{size:1080px 1527px;margin:0;}
+@media print{html,body{background:none}.page{margin:0}.page:last-child{page-break-after:auto}}
+html,body{background:#555;}
+body{font-family:'PingFang TC','Noto Sans TC',sans-serif;}
+.page{
+  width:1080px;height:1527px;position:relative;overflow:hidden;margin:0 auto;
+  color:var(--ink);background:var(--cream);page-break-after:always;
+}
+.inner{height:1390px;padding:62px 72px 120px;display:flex;flex-direction:column;justify-content:space-between;}
+.serif{font-family:'Songti TC','Noto Serif TC',serif;}
+.gloock{font-family:'Gloock','Songti TC',serif;}
+.sechead{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px;}
+.secno{font-family:'Gloock',serif;color:var(--orange);font-size:30px;}
+.seclabel{color:var(--grey);font-size:18px;letter-spacing:.30em;margin-left:12px;}
+.pageno{color:var(--grey);font-size:18px;letter-spacing:.12em;white-space:nowrap;flex:0 0 auto;}
+h1.pagetitle{font-family:'Songti TC','Noto Serif TC',serif;font-weight:900;font-size:58px;line-height:1.18;letter-spacing:.01em;margin:6px 0 16px;}
+h1.pagetitle .o,.o{color:var(--orange);}
+.lede{font-size:20.5px;line-height:1.68;color:var(--ink2);margin-bottom:23px;}
+.wm{position:absolute;right:29px;bottom:116px;writing-mode:vertical-rl;font-family:'Songti TC',serif;font-weight:900;font-size:108px;color:rgba(26,23,20,.045);letter-spacing:.16em;}
+.foot{position:absolute;left:72px;right:72px;bottom:37px;display:flex;justify-content:space-between;align-items:flex-end;color:var(--grey);font-size:15.5px;line-height:1.45;}
+.foot b{color:var(--ink2);}
+.foot .disclaimer{font-weight:900;color:var(--ink2);letter-spacing:.05em;}
+.eyebrow{color:var(--orange);font-weight:900;font-size:17px;letter-spacing:.28em;}
+.rule{height:2px;background:var(--ink);margin:16px 0;}
+.soft-rule{height:1px;background:var(--line);margin:14px 0;}
+.chip{display:inline-block;border-radius:7px;padding:4px 12px;font-size:15.5px;font-weight:900;letter-spacing:.04em;white-space:nowrap;}
+.chip.orange{background:var(--orange2);color:#4B210A;}
+.chip.hollow{border:1.8px solid var(--ink2);color:var(--ink2);}
+.chip.grey{background:#D9D1C1;color:#4E4941;}
+.chip.dark{background:var(--dark);color:var(--paper);}
+.tnum{font-variant-numeric:tabular-nums;white-space:nowrap;}
+.up{color:var(--orange);font-weight:900;}
+.dn{color:#625D55;font-weight:900;}
+.small{font-size:14.5px;color:var(--grey);line-height:1.5;}
+.note{font-size:15px;color:var(--grey);line-height:1.55;margin-top:7px;}
+.quote{border-left:6px solid var(--orange);padding:5px 0 5px 24px;margin-top:22px;}
+.quote p{font-family:'Songti TC','Noto Serif TC',serif;font-weight:800;font-style:italic;font-size:24px;line-height:1.55;}
+
+table.t{width:100%;border-collapse:collapse;table-layout:fixed;}
+table.t th{font-size:15.5px;color:var(--grey);font-weight:800;text-align:left;padding:0 8px 9px;border-bottom:2.3px solid var(--ink);vertical-align:bottom;}
+table.t td{font-size:16.6px;line-height:1.45;padding:12px 8px;border-bottom:1px solid var(--line);vertical-align:middle;overflow-wrap:anywhere;}
+table.t tr:last-child td{border-bottom:none;}
+table.compact td{padding:9px 8px;font-size:15.6px;line-height:1.42;}
+table.compact th{font-size:14.5px;}
+
+.kpirow{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:3px 0 20px;}
+.kpi{background:var(--card);border-radius:12px;padding:16px 17px;min-height:124px;}
+.kpi .k{color:var(--grey);font-size:14.5px;margin-bottom:6px;}
+.kpi .v{font-family:'Gloock','Songti TC',serif;font-size:31px;line-height:1.05;}
+.kpi .s{color:var(--ink2);font-size:14px;line-height:1.42;margin-top:7px;}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+.card{background:var(--card);border-radius:13px;padding:18px 20px;}
+.card.paper{background:var(--paper);border:1px solid var(--line);}
+.card.dark{background:var(--dark);color:var(--paper);}
+.ct{font-size:19px;font-weight:900;margin-bottom:7px;}
+.cb{font-size:16.5px;line-height:1.6;color:var(--ink2);}
+.dark .cb{color:#D7CEBC;}
+.roman{font-family:'Gloock',serif;font-style:italic;color:var(--orange);font-size:28px;margin-bottom:6px;}
+.alert{border:2px solid var(--orange);border-radius:11px;padding:12px 16px;font-size:16px;line-height:1.55;background:rgba(232,80,15,.035);}
+.alert b{color:var(--orange);}
+.metric{font-family:'Gloock',serif;font-size:35px;line-height:1;color:var(--orange);}
+
+/* 封面 */
+.cover{background:#191512;color:#F4EFE4;}
+.cover .bgimg{position:absolute;inset:0;background:url('assets/wafer-1.jpg') center 22%/cover no-repeat;opacity:.62;}
+.cover .veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,16,13,.16) 0%,rgba(20,16,13,.26) 40%,rgba(20,16,13,.9) 66%,#14100D 86%);}
+.cover:before{content:none;}
+.cover:after{content:none;}
+.cover .top{display:flex;justify-content:space-between;align-items:center;padding:52px 64px 0;position:relative;z-index:2;}
+.brandlock{display:flex;align-items:center;gap:13px;font-size:23px;font-weight:900;}
+.brandlock img{width:56px;height:56px;border-radius:50%;box-shadow:0 0 0 2px rgba(232,80,15,.55);}
+.brandlock span{font-weight:500;color:var(--grey);font-size:18px;}
+.cover .date{font-family:'Gloock',serif;font-size:22px;color:var(--ink2);}
+.covermain{position:relative;z-index:2;margin:700px 64px 0;width:940px;}
+.cover .series{font-weight:900;color:var(--orange);font-size:20px;letter-spacing:.34em;margin-bottom:18px;}
+.cover h1{font-family:'Songti TC','Noto Serif TC',serif;font-size:94px;line-height:1.12;letter-spacing:.01em;color:#F4EFE4;text-shadow:0 2px 16px rgba(0,0,0,.45);}
+.cover h1 .codebig{font-family:'Gloock',serif;font-size:73px;color:var(--orange);}
+.cover .deck{font-size:20px;line-height:1.72;color:rgba(244,239,228,.92);margin-top:24px;width:900px;}
+.coverfacts{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:46px;border-top:2px solid rgba(244,239,228,.85);border-bottom:1px solid rgba(244,239,228,.25);background:transparent;position:relative;z-index:3;}
+.coverfact{padding:17px 22px 17px 0;border-right:1px solid rgba(244,239,228,.25);color:#F4EFE4;}
+.coverfact+ .coverfact{padding-left:22px;}
+.coverfact:last-child{border-right:none;}
+.coverfact .v{font-family:'Gloock',serif;font-size:31px;color:#FF7A3D;}
+.coverfact .k{font-size:14.5px;color:rgba(244,239,228,.6);margin-top:5px;line-height:1.4;}
+.coverfoot{position:absolute;left:64px;right:64px;bottom:42px;z-index:3;display:flex;justify-content:space-between;align-items:flex-end;border-top:1px solid rgba(244,239,228,.3);padding-top:16px;color:rgba(244,239,228,.6);font-size:15.5px;line-height:1.6;}
+.coverfoot b{color:rgba(244,239,228,.9);}
+
+/* 二元週期 */
+.cyclepair{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:18px;}
+.cycle{padding:20px 22px;border-radius:14px;min-height:262px;}
+.cycle.ai{background:var(--dark);color:var(--paper);}
+.cycle.trad{background:var(--card);}
+.cycle .tag{font-size:14.5px;letter-spacing:.18em;font-weight:900;color:var(--orange2);}
+.cycle.trad .tag{color:var(--orange);}
+.cycle h2{font-family:'Songti TC',serif;font-size:30px;margin:9px 0;}
+.cycle p{font-size:16.5px;line-height:1.58;color:#D8CEBA;}
+.cycle.trad p{color:var(--ink2);}
+.timeline{display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin:25px 0 12px;position:relative;}
+.timeline:before{content:'';position:absolute;left:4%;right:4%;top:9px;height:3px;background:var(--line);}
+.tl{position:relative;text-align:center;padding:28px 8px 0;}
+.tl:before{content:'';position:absolute;top:2px;left:50%;transform:translateX(-50%);width:16px;height:16px;border-radius:50%;background:#ACA28F;}
+.tl.hot:before{background:var(--orange);}
+.tl.hollow:before{background:var(--cream);border:3px solid var(--orange);}
+.tl .y{font-family:'Gloock',serif;font-size:17px;}
+.tl .e{font-size:13.5px;color:var(--ink2);line-height:1.42;margin-top:3px;}
+
+/* stack map */
+.stack{display:grid;grid-template-columns:182px 1fr 136px;gap:0;border-top:2px solid var(--ink);}
+.stack>div{padding:14px 13px;border-bottom:1px solid var(--line);}
+.stack .stage{font-weight:900;font-size:18px;}
+.stack .truth{font-size:15.5px;line-height:1.52;color:var(--ink2);}
+.stack .badge{text-align:right;}
+
+/* DCF */
+.dcfscenario{display:grid;grid-template-columns:150px 160px 1fr 145px;gap:16px;align-items:center;padding:19px 0;border-bottom:1px solid var(--line);}
+.dcfscenario:last-child{border-bottom:none;}
+.dcfscenario .name{font-family:'Songti TC',serif;font-size:27px;font-weight:900;}
+.dcfscenario .value{font-family:'Gloock',serif;font-size:41px;color:var(--orange);}
+.dcfscenario .desc{font-size:15.5px;line-height:1.55;color:var(--ink2);}
+.tv{background:var(--card);border-radius:10px;padding:11px 9px;text-align:center;}
+.tv .v{font-family:'Gloock',serif;font-size:25px;}
+.tv .k{font-size:12.5px;color:var(--grey);margin-top:3px;}
+
+/* 獨立情境卡 */
+.scenario-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin:12px 0 15px;}
+.scenario{background:var(--paper);border:1.5px solid var(--line);border-radius:12px;padding:15px 16px;min-height:147px;}
+.scenario:nth-child(2),.scenario:nth-child(5){border-color:var(--orange2);}
+.scenario .label{font-size:14px;color:var(--grey);line-height:1.3;}
+.scenario .price{font-family:'Gloock',serif;font-size:35px;margin:7px 0 5px;}
+.scenario .basis{font-size:14.3px;color:var(--ink2);line-height:1.45;}
+
+/* 量價 */
+.relay{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:18px;border-top:2px solid var(--ink);border-bottom:1px solid var(--line);}
+.relay>div{padding:17px 20px;border-right:1px solid var(--line);}
+.relay>div:last-child{border-right:none;}
+.relay .n{font-family:'Gloock',serif;font-size:25px;color:var(--orange);}
+.relay .t{font-size:19px;font-weight:900;margin:6px 0;}
+.relay .d{font-size:14.8px;line-height:1.5;color:var(--ink2);}
+.calendar td:first-child{white-space:normal;}
+
+/* 風險 */
+.riskgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:10px;}
+.risk{border-top:3px solid var(--ink);padding:14px 16px 15px 0;min-height:190px;}
+.risk:nth-child(5){grid-column:1 / 3;min-height:145px;display:grid;grid-template-columns:90px 1fr;gap:15px;align-items:start;}
+.risk .n{font-family:'Gloock',serif;font-size:30px;color:var(--orange);}
+.risk .t{font-size:19px;font-weight:900;margin:5px 0 7px;}
+.risk .d{font-size:15.5px;line-height:1.55;color:var(--ink2);}
+
+/* 封底 */
+.back{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;}
+.back:before{content:'';position:absolute;width:720px;height:720px;border:1px solid var(--line);border-radius:50%;}
+.back img{width:240px;height:240px;border-radius:50%;box-shadow:0 0 0 3px rgba(232,80,15,.55);position:relative;z-index:1;}
+.back h2{font-family:'Songti TC',serif;font-size:48px;margin:34px 0 12px;position:relative;z-index:1;}
+.back .meta{font-size:17px;line-height:1.8;color:var(--grey);position:relative;z-index:1;}
+.back .legal{position:relative;z-index:1;width:760px;margin-top:36px;border-top:2px solid var(--ink);padding-top:20px;font-size:15.5px;line-height:1.72;color:var(--ink2);}
+.back .endfoot{position:absolute;left:64px;right:64px;bottom:42px;display:flex;justify-content:space-between;color:var(--grey);font-size:15.5px;}
+</style>
+</head>
+<body>
+
+<!-- 封面 -->
+<section class="page cover">
+<div class="bgimg"></div><div class="veil"></div>
+  <div class="top">
+    <div class="brandlock"><img src="assets/wafer-2.png" alt="韭菜之聲 logo">韭菜之聲<span>· 個股完整研究</span></div>
+    <div class="date">2026-07-20（星期一）</div>
+  </div>
+  <div class="covermain">
+    <div class="series">個股完整研究 · 第二號</div>
+    <h1>日月光投控<br><span class="codebig">3711</span></h1>
+    <div class="deck">LEAP、oS 量產與毛利率升級是真的；SPIL CoW 6–8 萬片仍是傳聞，597 元則已把可量化情境甩在後面。這份報告把產業週期、台積電委外層級、DCF、合約進度、籌碼與下一次開獎拆成同一張誠實地圖。</div>
+    <div class="coverfacts">
+      <div class="coverfact"><div class="v">597</div><div class="k">2026-07-20（星期一）收盤 · 元</div></div>
+      <div class="coverfact"><div class="v">55.43×</div><div class="k">證交所 官方本益比 · 同日口徑</div></div>
+      <div class="coverfact"><div class="v">75 / 250 / 373</div><div class="k">DCF 三情境約數 · 非價格預測</div></div>
+    </div>
+  </div>
+  <div class="coverfoot">
+    <div>報告 ID <b>2026-07-20-ase-3711</b><br>截至 <b>2026-07-20（星期一）收盤</b></div>
+    <div style="text-align:right"><b>觀念分享·非投資建議</b><br>韭菜之聲出品</div>
+  </div>
+</section>
+
+<!-- 01 結論總覽 -->
+<section class="page">
+  <div class="inner">
+    <div class="sechead"><div><span class="secno">§1</span><span class="seclabel">結論總覽</span></div><div class="pageno">01 / 10</div></div>
+    <h1 class="pagetitle">故事有實體，<span class="o">價格先跑太遠</span>。</h1>
+    <p class="lede">日月光已從傳統封測循環股，重估成 AI 先進封裝成長股；故事是真的；要秤的是 597 元裡有多少已經被營收、合約與現金流接住。</p>
+    <div class="kpirow">
+      <div class="kpi"><div class="k">收盤／官方 P/E</div><div class="v">597 / 55.43×</div><div class="s">證交所 2026-07-20（星期一）同日</div></div>
+      <div class="kpi"><div class="k">官方 P/B／殖利率</div><div class="v">7.47× / 1.10%</div><div class="s">重估已不在歷史正常帶</div></div>
+      <div class="kpi"><div class="k">LEAP 2026 目標</div><div class="v">&gt;35 億美元</div><div class="s">約年增 118% · 公司原文</div></div>
+      <div class="kpi"><div class="k">最近籌碼狀態</div><div class="v">換手</div><div class="s">外資退、投信回補、融資承接</div></div>
+    </div>
+    <div class="ct" style="margin-bottom:9px;">估值快照 · 五把互不獨立的尺</div>
+    <table class="t">
+      <colgroup><col style="width:188px"><col style="width:150px"><col><col style="width:170px"></colgroup>
+      <thead><tr><th>方法／情境</th><th>輸出</th><th>誠實讀法</th><th>相對現價</th></tr></thead>
+      <tr><td><b>現金流折現 · 保守</b></td><td class="tnum">75.46 元</td><td>下行情境；終值占 EV 114.2%，不直接決定倉位</td><td class="tnum">597 高 691.1%</td></tr>
+      <tr><td><b>現金流折現 · 基準</b></td><td class="tnum">250.25 元</td><td>2026 先進封裝已含 35 億美元；終值佔 96.7%</td><td class="tnum">597 高 138.6%</td></tr>
+      <tr><td><b>兩項齊開情境</b></td><td class="tnum">326.68 元</td><td>只合併「2027 先進封裝 65 億美元＋樂觀毛利率路徑」兩張牌</td><td class="tnum">殘差 270.32 元</td></tr>
+      <tr><td><b>現金流折現 · 樂觀</b></td><td class="tnum">373.19 元</td><td>多參數同時轉強；不是上表組件直接相加</td><td class="tnum">殘差 223.81 元</td></tr>
+      <tr><td><b>歷史河流</b></td><td class="tnum">185 / 211 元</td><td>重估前 P90／全窗 P90；用歷史股價除以年營收換算，與現金流折現共享營收基礎</td><td>只描述價格差距</td></tr>
+    </table>
+    <div class="quote"><p>一句話：<span class="o">LEAP 故事是真的</span>，可量化的 185–373 元全情境仍裝不下 597；最後一段靠倍數維持，籌碼的邊際定價者已從外資換成投信＋融資。</p></div>
+    <div class="alert" style="margin-top:19px;"><b>閱讀規則：</b>估值輸出全部是條件式情境，不寫成目標價、支撐或天花板；證據若改變，重跑模型，不替舊數字找理由。</div>
+  </div>
+  <div class="wm">韭菜之聲</div>
+  <div class="foot"><div class="disclaimer">觀念分享·非投資建議</div><div>證交所 同日口徑 · 截至 <b>2026-07-20（星期一）收盤</b></div></div>
+</section>
+
+<!-- 02 產業循環 -->
+<section class="page">
+  <div class="inner">
+    <div class="sechead"><div><span class="secno">§2</span><span class="seclabel">產業循環 · 二元週期</span></div><div class="pageno">02 / 10</div></div>
+    <h1 class="pagetitle">同一座封測廠，<span class="o">兩個世界</span>。</h1>
+    <p class="lede">AI 先進封裝由供給稀缺與組合升級驅動；傳統封裝才剛看見回溫。把兩條週期混成一句「封測景氣向上」，會高估定價權，也會低估折舊風險。</p>
+    <div class="cyclepair">
+      <div class="cycle ai">
+        <div class="tag">AI ADVANCED PACKAGING</div>
+        <h2>供給約束週期</h2>
+        <p>CoWoS extremely tight；先進封裝 2025 年 16 億美元 → 2026 &gt;35 億美元。ATM 毛利率一年內由 22% 走向 26%，成長靠稀缺產能、封裝組合與測試時數。</p>
+        <div class="soft-rule" style="background:#443B31;"></div>
+        <p><b style="color:var(--orange2);">不能偷換：</b>滿載不等於沒有庫存週期。GPU、HBM、載板庫存與取消條款都沒有公開完整數據。</p>
+      </div>
+      <div class="cycle trad">
+        <div class="tag">MAINSTREAM PACKAGING</div>
+        <h2>復甦初段週期</h2>
+        <p>2023 曾降價保稼動；2026 wirebond 只確認「saw some pickup」。傳統業務估成長約 13%，但報價、稼動、營收與毛利的谷底可能不是同一季。</p>
+        <div class="soft-rule"></div>
+        <p><b style="color:var(--orange);">還要驗：</b>調價實現率、續約留存、材料與折舊後的淨毛利增量，以及傳統端價格是否守住。</p>
+      </div>
+    </div>
+    <div class="timeline">
+      <div class="tl"><div class="y">2023</div><div class="e">傳統封裝<br>降價保稼動</div></div>
+      <div class="tl"><div class="y">2025</div><div class="e">先進封裝<br>16 億美元</div></div>
+      <div class="tl hot"><div class="y">2026Q1</div><div class="e">合併毛利率<br>20.1%</div></div>
+      <div class="tl hot"><div class="y">2026Q2</div><div class="e">營收 1,910.6 億<br>單季新高</div></div>
+      <div class="tl hollow"><div class="y">2026H2</div><div class="e">漲價實現率<br>等待財報驗證</div></div>
+    </div>
+    <div class="grid2" style="margin-top:19px;">
+      <div class="card paper"><div class="ct">獲利主體：ATM</div><div class="cb">2026Q1 ATM 營收 1,124.3 億，約占合併 64.7%；營業利益 158.8 億，約占兩段營業利益 89%。LEAP 是增量成長主體，不是整個 ATM 的同義詞。</div></div>
+      <div class="card paper"><div class="ct">資本壓力：先花錢</div><div class="cb">2026Q1 營業現金流 364 億，購置不動產、廠房及設備現金支出 441 億。2026 資本支出由 70 億美元上修到逾 80 億美元，股東會口徑再到 85 億美元。</div></div>
+    </div>
+    <div class="quote"><p>這一輪可以是成長週期，但還不能叫跨週期定價權。<span class="o">漲價＝表態非實績</span>，財報才是收據。</p></div>
+  </div>
+  <div class="wm">韭菜之聲</div>
+  <div class="foot"><div class="disclaimer">觀念分享·非投資建議</div><div>公司申報／法說 · 截至 <b>2026-07-20（星期一）</b></div></div>
+</section>
+
+<!-- 03 台積電委外分層 -->
+<section class="page">
+  <div class="inner">
+    <div class="sechead"><div><span class="secno">§3</span><span class="seclabel">台積電委外分層</span></div><div class="pageno">03 / 10</div></div>
+    <h1 class="pagetitle">同樣叫 CoW，<span class="o">不是同一塊錢</span>。</h1>
+    <p class="lede">SoIC 的 CoW 是前段 3D hybrid bonding；CoWoS 的 CoW 是 chip-last 放上 interposer wafer。名稱一樣、製程不同。先分層，才不會把傳聞片量乘上整套 CoWoS 價格。</p>
+    <div class="stack">
+      <div class="stage">SoIC-X<br>CoW / WoW</div>
+      <div class="truth"><b>TSMC 自有前段 3D stacking 平台。</b>SoIC-X CoW 已量產，SoIC die stack 可再進 CoWoS；但「日月光承接 SoIC」查無公開證據，不能分配收入。</div>
+      <div class="badge"><span class="chip grey">零證據</span></div>
+
+      <div class="stage">CoWoS<br>CoW</div>
+      <div class="truth"><b>台積電 proprietary platform 的委外加工段。</b>SPIL 6–8 萬片／年來自供應鏈估計，台積電與日月光均未正式確認；若承接，SPIL 只認 CoW service fee，不是整包代工價。</div>
+      <div class="badge"><span class="chip hollow">傳聞級</span></div>
+
+      <div class="stage">oS<br>on substrate</div>
+      <div class="truth"><b>法說具名的量產服務。</b>日月光 LEAP 已含 wafer-on-substrate，屬 CoWoS 一環；收入 owner 仍看合約對手是台積電 turnkey 或客戶直下。</div>
+      <div class="badge"><span class="chip orange">實錘</span></div>
+
+      <div class="stage">final test<br>CP / WAT</div>
+      <div class="truth"><b>測試能力與 LEAP 測試收入存在。</b>但特定 CoWoS final test 是否歸日月光，官方句查無；不能拿一般測試營收代替具名配置。</div>
+      <div class="badge"><span class="chip grey">未具名</span></div>
+
+      <div class="stage">FOCoS<br>VIPack</div>
+      <div class="truth"><b>日月光自有競爭／替代方案。</b>FOCoS-CL 已量產，FOCoS-Bridge 已 qualified；它不是「台積電 CoWoS 授權版」，必須與委外收入分帳。</div>
+      <div class="badge"><span class="chip dark">自有平台</span></div>
+    </div>
+    <div class="grid3" style="margin-top:22px;">
+      <div class="card"><div class="roman">A.</div><div class="ct">台積電委外</div><div class="cb">台積電付費給 SPIL／ASE。只認承作段 service fee；6–8 萬片不能再加到客戶直下或 FOCoS。</div></div>
+      <div class="card"><div class="roman">B.</div><div class="ct">客戶直下</div><div class="cb">fabless／CSP 直接採購 oS、測試或客製段。公開量、代工價、客戶與條款查無，本報告不估值。</div></div>
+      <div class="card"><div class="roman">C.</div><div class="ct">ASE 自有平台</div><div class="cb">FOCoS／VIPack 可捕獲較完整價值；但分項收入查無，不拿台積電片量代理。</div></div>
+    </div>
+    <div class="alert" style="margin-top:20px;"><b>總帳規則：</b>A／B／C 都可能已包含在 2026 先進封裝 35 億美元目標內。委外橋是其中 內部來源歸因，不是在公司目標上再加一遍。</div>
+    <div class="quote"><p>oS 有法說實錘，CoW 只有供應鏈傳聞，SoIC 是零證據。<span class="o">三層不能寫成同一張訂單</span>。</p></div>
+  </div>
+  <div class="wm">韭菜之聲</div>
+  <div class="foot"><div class="disclaimer">觀念分享·非投資建議</div><div>TSMC 3DFabric／公司法說／消息逐筆對帳 · <b>2026-07-20（星期一）</b></div></div>
+</section>
+
+<!-- 04 DCF -->
+<section class="page">
+  <div class="inner">
+    <div class="sechead"><div><span class="secno">§4</span><span class="seclabel">DCF 三情境</span></div><div class="pageno">04 / 10</div></div>
+    <h1 class="pagetitle">算得出數字，<span class="o">不代表算得準未來</span>。</h1>
+    <p class="lede">三條路都把營業利益轉成稅後營業利益、自由現金流、企業價值，再扣淨負債。算術與公式已獨立重算覆核；真正的風險在 2030 年後終值占比太高。</p>
+    <div class="alert" style="font-size:20px;text-align:center;padding:15px;margin-bottom:12px;"><b>情境分析非估值結論</b>：75／250／373 是三套假設的輸出，不是價格預測，也不直接對應倉位。</div>
+    <div>
+      <div class="dcfscenario">
+        <div class="name">保守</div>
+        <div><div class="value">75.46</div><div class="small">元／股 · 約 75</div></div>
+        <div class="desc">成長與毛利率回落、資本支出／營運資金壓力較高。終值占比超過 100%，因明示期現金流折現合計為負，代表此情境特別脆弱。</div>
+        <div class="tv"><div class="v">114.2%</div><div class="k">終值占 EV</div></div>
+      </div>
+      <div class="dcfscenario">
+        <div class="name">基準</div>
+        <div><div class="value">250.25</div><div class="small">元／股 · 約 250</div></div>
+        <div class="desc">已含 2026 先進封裝（LEAP）目標 35 億美元，並假設 2027 約 56 億美元。CoW、FOPLP 與隱藏資產沒有被額外偷加。</div>
+        <div class="tv"><div class="v">96.7%</div><div class="k">終值占 EV</div></div>
+      </div>
+      <div class="dcfscenario">
+        <div class="name">樂觀</div>
+        <div><div class="value">373.19</div><div class="small">元／股 · 約 373</div></div>
+        <div class="desc">下半年營收動能、先進封裝、傳統成長、獲利率、資本支出、營運資金、稅率與終值成長同時轉強；不是單一催化的價值。</div>
+        <div class="tv"><div class="v">95.6%</div><div class="k">終值占 EV</div></div>
+      </div>
+    </div>
+    <div class="grid2" style="margin-top:20px;">
+      <div class="card"><div class="ct">終值誠實框</div><div class="cb">基準與樂觀的企業價值，逾 95% 來自 2030 年後。只要遠期毛利率、折現率或永續成長率小幅改變，輸出就會大幅移動。模型最精確的部分是算術，不是遠期世界。</div></div>
+      <div class="card"><div class="ct">597 元在說什麼</div><div class="cb">現價比保守／基準／樂觀分別高約 691.1%／138.6%／60.0%。這只說市場採用更遠期、更高倍數或模型未捕捉的假設，不能把差距單一命名成某個故事。</div></div>
+    </div>
+    <div class="quote"><p>DCF 在這裡不是拿來喊便宜或昂貴，而是逼自己回答：<span class="o">要相信多少年、多少毛利、多少終值</span>，才能走到今天的價格。</p></div>
+  </div>
+  <div class="wm">韭菜之聲</div>
+  <div class="foot"><div class="disclaimer">觀念分享·非投資建議</div><div>DCF 四層驗證全綠 · 截至 <b>2026-07-20（星期一）</b></div></div>
+</section>
+
+<!-- 05 河流 + 溢價 -->
+<section class="page">
+  <div class="inner">
+    <div class="sechead"><div><span class="secno">§5</span><span class="seclabel">歷史河流 × 溢價拆帳</span></div><div class="pageno">05 / 10</div></div>
+    <h1 class="pagetitle">五個參考點，<span class="o">不是一座階梯</span>。</h1>
+    <p class="lede">每張卡都回答不同問題：歷史市場怎麼定價、基準現金流怎麼走、兩項參數同時轉強、或樂觀全套假設成立。它們互相重疊，不能排成「逐關攻克」的價格路線。</p>
+    <div class="scenario-grid">
+      <div class="scenario"><div class="label">重估前河流 P90</div><div class="price">184.51</div><div class="basis">約 185 元 · 截至 2025-09 的 73 筆月頻「股價÷近 12 個月營收」換算值</div></div>
+      <div class="scenario"><div class="label">全窗河流 P90</div><div class="price">210.70</div><div class="basis">約 211 元 · 已包含重估期；也是同一筆觀測，不是第二次獨立確認</div></div>
+      <div class="scenario"><div class="label">現金流折現 · 基準</div><div class="price">250.25</div><div class="basis">約 250 元 · 已含 2026 先進封裝目標 35 億美元；終值佔 96.7%</div></div>
+      <div class="scenario"><div class="label">兩項齊開情境</div><div class="price">326.68</div><div class="basis">約 327 元 · 2027 先進封裝 65 億美元＋樂觀毛利率路徑，其餘維持基準</div></div>
+      <div class="scenario"><div class="label">現金流折現 · 樂觀</div><div class="price">373.19</div><div class="basis">約 373 元 · 多個參數同時轉強，不是兩項齊開情境再加更多牌</div></div>
+      <div class="scenario" style="background:var(--dark);color:var(--paper);border-color:var(--dark);"><div class="label" style="color:#AFA491;">證交所現價</div><div class="price" style="color:var(--orange2);">597</div><div class="basis" style="color:#D7CEBC;">2026-07-20（星期一）收盤 · 用來比較情境差距，不是第六個估值情境</div></div>
+    </div>
+    <div class="ct" style="margin:13px 0 6px;">基準情境逐項加減帳（一次只動一個參數，看每張牌值多少）</div>
+    <table class="t compact">
+      <colgroup><col style="width:218px"><col style="width:138px"><col><col style="width:236px"></colgroup>
+      <thead><tr><th>組件</th><th>增量</th><th>為何不能直加</th><th>下一個可驗證證據</th></tr></thead>
+      <tr><td>2027 先進封裝營收拉到 65 億美元</td><td class="tnum up">+0.91 元</td><td>只改 2027 單一年，2028–2030 不跟著拉</td><td>公司首次給出具體 2027 目標</td></tr>
+      <tr><td>毛利率走樂觀路徑（漲價＋產品組合＋營運槓桿混合）</td><td class="tnum up">+75.43 元</td><td>三個因素混在一起，不能單獨說這是漲價的價值</td><td>封測本業毛利率實績、能否拆出漲價貢獻</td></tr>
+      <tr><td>台積電 CoW 段委外訂單</td><td class="tnum">0.00 元</td><td>已包在先進封裝目標裡；總目標沒上修前不能再算一次</td><td>正式合約、具名片量、CoW 單段代工價</td></tr>
+      <tr><td>面板級封裝（FOPLP）與帳上資產</td><td>暫不列入</td><td>缺具名客戶、投資額與現金流對應，先不給數字</td><td>量產營收出現、資產可實現價值算得出來</td></tr>
+    </table>
+    <div class="alert" style="margin-top:15px;"><b>殘差不排他命名：</b>597 相對兩項齊開情境 326.68 的 270.32 元、相對樂觀情境 373.19 的 223.81 元，都可能混合漏項、參數、期間、風險偏好、供需與倍數變化；不命名為純動能或純敘事。</div>
+  </div>
+  <div class="wm">韭菜之聲</div>
+  <div class="foot"><div class="disclaimer">觀念分享·非投資建議</div><div>河流／DCF／組件橋 · <b>各值為獨立情境，不是價格階梯</b></div></div>
+</section>
+
+<!-- 06 消息面 -->
+<section class="page">
+  <div class="inner">
+    <div class="sechead"><div><span class="secno">§6</span><span class="seclabel">消息面 · 合約經濟學</span></div><div class="pageno">06 / 10</div></div>
+    <h1 class="pagetitle">先問走到哪一步，<span class="o">再問值多少</span>。</h1>
+    <p class="lede">產能、補助、合作年限與營收不能互相代稱。五筆事件只有一筆走到「正式簽約」；正式金額、最低量、取消條款與認列時點，大多還沒公開。</p>
+    <table class="t compact">
+      <colgroup><col style="width:205px"><col style="width:118px"><col style="width:190px"><col><col style="width:188px"></colgroup>
+      <thead><tr><th>事件／合約形式</th><th>進度</th><th>已知金額量</th><th>經濟讀法</th><th>仍缺什麼</th></tr></thead>
+      <tr><td><b>台積電→SPIL CoW</b></td><td><span class="chip hollow">研議中</span></td><td>6–8 萬片／年〔估計〕</td><td>完成代工且客戶驗收後才認列服務營收</td><td>正式合約、代工價、最低量、取消條款</td></tr>
+      <tr><td><b>台積電×Amkor 十年框架</b><br><span class="small">2026-06-16（星期二）</span></td><td><span class="chip orange">正式簽約</span></td><td>10 年；金額／量查無</td><td>制度化 Arizona 合作，不等於十年保證採購的在手訂單</td><td>價格、最低採購量、解約金</td></tr>
+      <tr><td><b>日月光大客戶長約傾向</b></td><td><span class="chip grey">僅表態</span></td><td>客戶／年限／金額查無</td><td>只證明客戶要產能確定性；在手訂單增量現階段記 0</td><td>具名工具、保量、預付款、取消費</td></tr>
+      <tr><td><b>310×310mm FOPLP 線</b><br><span class="small">2026-05-26（星期二）</span></td><td><span class="chip dark">已核准</span></td><td>專案投資額查無</td><td>可供使用後折舊；量產驗收出貨才認產品營收</td><td>首發客戶、良率、獨立 capex</td></tr>
+      <tr><td><b>Amkor Arizona 兩期案</b></td><td><span class="chip dark">已核准</span></td><td>70 億美元；補助上限 4.07 億美元</td><td>補助降低負擔但不替代訂單；2028 年初才預計生產</td><td>實際履約量與最終銷售</td></tr>
+    </table>
+    <div class="ct" style="margin:18px 0 7px;">SPIL CoW 橋 · 6–8 萬片不是完整 CoWoS 營收</div>
+    <table class="t">
+      <colgroup><col style="width:156px"><col><col><col></colgroup>
+      <thead><tr><th>情境</th><th>保守</th><th>基準</th><th>樂觀</th></tr></thead>
+      <tr><td>CoW 單段代工價（每片美元）</td><td class="tnum">2,500</td><td class="tnum">4,000</td><td class="tnum">6,000</td></tr>
+      <tr><td>有效認列片數</td><td class="tnum">40,500</td><td class="tnum">56,525</td><td class="tnum">74,480</td></tr>
+      <tr><td>年營收</td><td class="tnum">29.6 億元</td><td class="tnum">66.0 億元</td><td class="tnum">130.5 億元</td></tr>
+      <tr><td><b>歸母 EPS 增量</b></td><td class="tnum"><b>0.06 元</b></td><td class="tnum"><b>0.19 元</b></td><td class="tnum"><b>0.48 元</b></td></tr>
+    </table>
+    <div class="alert" style="margin-top:15px;"><b>散戶防護：</b>漲價＝表態非實績；6–8 萬片＝供應鏈估計非正式在手訂單；FOPLP＝資本選擇權非當期營收。任何一項升級都要先有工具、條款或財報收據。</div>
+  </div>
+  <div class="wm">韭菜之聲</div>
+  <div class="foot"><div class="disclaimer">觀念分享·非投資建議</div><div>五筆事件逐一對帳 · 缺口誠實標示 <b>查無項不硬湊</b></div></div>
+</section>
+
+<!-- 07 籌碼 -->
+<section class="page">
+  <div class="inner">
+    <div class="sechead"><div><span class="secno">§7</span><span class="seclabel">籌碼 · 邊際定價者</span></div><div class="pageno">07 / 10</div></div>
+    <h1 class="pagetitle">外資先推，<span class="o">投信與融資接手</span>。</h1>
+    <p class="lede">籌碼模型共同截止在 2026-07-17（星期五），不把 2026-07-20（星期一）盤後資料混進 5D／20D。結論是換手＋投信回補；最後一日升為沖出警報，但信心還不到「全面沖出」。</p>
+    <div class="kpirow">
+      <div class="kpi"><div class="k">外資最近 10D</div><div class="v dn">−44,898 張</div><div class="s">事件前 5D＋事件 5D</div></div>
+      <div class="kpi"><div class="k">投信最近 10D</div><div class="v up">+10,842 張</div><div class="s">20D 仍為 −23,942 張</div></div>
+      <div class="kpi"><div class="k">融資最近 10D</div><div class="v up">+2,147 張</div><div class="s">股價回落、槓桿籌碼未退</div></div>
+      <div class="kpi"><div class="k">千張大戶</div><div class="v">+0.07pp</div><div class="s">弱反證，不足以叫佈局</div></div>
+    </div>
+    <table class="t">
+      <colgroup><col style="width:166px"><col><col><col><col style="width:260px"></colgroup>
+      <thead><tr><th>法人（張）</th><th>事件前 5D</th><th>事件 5D</th><th>20D</th><th>行為讀法</th></tr></thead>
+      <tr><td><b>外資</b></td><td class="tnum dn">−30,100</td><td class="tnum dn">−14,797</td><td class="tnum up">+11,731</td><td>20D 淨值被前半段大量買超稀釋；後段明顯轉賣</td></tr>
+      <tr><td><b>投信</b></td><td class="tnum up">+7,760</td><td class="tnum up">+3,081</td><td class="tnum dn">−23,942</td><td>較長窗未翻正，但最近 10D 回補成立</td></tr>
+      <tr><td><b>自營商</b></td><td class="tnum">+423</td><td class="tnum">+490</td><td class="tnum">+2,302</td><td>小幅承接，量級遠小於外資與投信</td></tr>
+      <tr><td><b>三大法人</b></td><td class="tnum dn">−21,917</td><td class="tnum dn">−11,226</td><td class="tnum dn">−9,909</td><td>20D 仍淨流出；事件窗流出集中外資</td></tr>
+    </table>
+    <div class="grid2" style="margin-top:22px;">
+      <div class="card dark"><div class="ct">判定：換手＋沖出警報</div><div class="cb">換手成立：外資持續賣、投信與融資承接。2026-07-17（星期五）三手同步轉賣、跌停且破 MA20，沖出警報成立；但量僅 20D 均量 0.94×、大戶微升，所以尚非高信心。</div></div>
+      <div class="card"><div class="ct">雙口徑 reconciliation warning</div><div class="cb">2026-07-09（星期四）至 2026-07-17（星期五）：外資持股減 15,253 張，盤面外資賣超 14,797 張，相差 456 張〔待確認〕。持股比率含策略股東，不能硬湊等式。</div></div>
+    </div>
+    <div class="alert" style="margin-top:20px;font-size:18px;"><b>沖出警報是觀察狀態，不是退出指令。</b>站回 MA20 660.8 且外資止賣，警報解除；跌破續賣則升級。判定詞不替讀者下單。</div>
+    <div class="note">取整口徑：逐日「股÷1,000 取整再加總」與「整窗原值÷1,000」可能差 ±1 張，屬取整差，不是對帳失敗。</div>
+  </div>
+  <div class="wm">韭菜之聲</div>
+  <div class="foot"><div class="disclaimer">觀念分享·非投資建議</div><div>籌碼共同截止 <b>2026-07-17（星期五）</b> · FinMind／證交所／TDCC</div></div>
+</section>
+
+<!-- 08 量價 + 接力賽 -->
+<section class="page">
+  <div class="inner">
+    <div class="sechead"><div><span class="secno">§8</span><span class="seclabel">量價 × 三層接力賽</span></div><div class="pageno">08 / 10</div></div>
+    <h1 class="pagetitle">破線不爆量，<span class="o">承接卻不夠</span>。</h1>
+    <p class="lede">2026-07-17（星期五）收 614，跌破 MA20 660.8；量只有 27,892 張，約為 20D 均量 0.94×。不是爆量洗盤，更像正常量級下承接意願不足。2026-07-20（星期一）再收 597，報告估值時鐘更新，籌碼模型仍維持共同截止。</p>
+    <div class="kpirow">
+      <div class="kpi"><div class="k">MA20</div><div class="v">660.8</div><div class="s">動能生命線 · 非支撐價</div></div>
+      <div class="kpi"><div class="k">2026-07-17（星期五）</div><div class="v">614</div><div class="s">低於 MA20 7.08%</div></div>
+      <div class="kpi"><div class="k">事件 5D 報酬</div><div class="v dn">−8.36%</div><div class="s">670 → 614</div></div>
+      <div class="kpi"><div class="k">事件 5D 量能</div><div class="v">0.86×</div><div class="s">25,540 vs 20D 均量 29,805 張</div></div>
+    </div>
+    <table class="t compact">
+      <colgroup><col style="width:190px"><col style="width:135px"><col style="width:145px"><col style="width:150px"><col></colgroup>
+      <thead><tr><th>日期</th><th>收盤</th><th>成交量</th><th>外資／投信</th><th>量價判讀</th></tr></thead>
+      <tr><td>2026-07-13（星期一）</td><td class="tnum">670</td><td class="tnum">27,795 張</td><td class="tnum">−3,122 / +402</td><td>外資賣、投信接，量未放大</td></tr>
+      <tr><td>2026-07-15（星期三）</td><td class="tnum">683</td><td class="tnum">26,453 張</td><td class="tnum">+4,273 / +1,066</td><td>短暫雙手同向，但沒有跨窗延續</td></tr>
+      <tr><td>2026-07-16（星期四）</td><td class="tnum">682</td><td class="tnum">21,802 張</td><td class="tnum">−1,017 / +1,277</td><td>量縮、外資再轉賣</td></tr>
+      <tr><td>2026-07-17（星期五）</td><td class="tnum"><b>614</b></td><td class="tnum">27,892 張</td><td class="tnum"><b>−11,743 / −61</b></td><td><b>三手同賣、跌停、破 MA20；警報成立</b></td></tr>
+    </table>
+    <div class="relay">
+      <div><div class="n">I.</div><div class="t">持股聽籌碼</div><div class="d">已持有的人先看外資是否止賣、投信回補能否延續、融資是否降溫。籌碼回答「誰在承接」，不回答公司值多少。</div></div>
+      <div><div class="n">II.</div><div class="t">加碼聽開獎</div><div class="d">先進封裝目標、資本支出、封測毛利率、Q3 指引與 CoW 正式工具，任何加碼論點都要等事件證據，不靠價格自己證明。</div></div>
+      <div><div class="n">III.</div><div class="t">部位用情境區間</div><div class="d">75／185／211／250／327／373 是壓力測試輸出，用來理解假設差，不是部位上限、進出點或價格階梯。</div></div>
+    </div>
+    <div class="alert" style="margin-top:18px;"><b>兩個時鐘：</b>估值與收盤更新到 2026-07-20（星期一）；5D／20D、法人、融資、大戶與 MA20 共同截止 2026-07-17（星期五）。不把不同截止日混成同一筆訊號。</div>
+    <div class="quote"><p>持股先聽籌碼，加碼要等開獎，部位只用情境做壓力測試。<span class="o">三層各管一件事</span>，別讓一條均線代替全部判斷。</p></div>
+  </div>
+  <div class="wm">韭菜之聲</div>
+  <div class="foot"><div class="disclaimer">觀念分享·非投資建議</div><div>量價截止 <b>2026-07-17（星期五）</b> · 報告收盤 <b>2026-07-20（星期一）</b></div></div>
+</section>
+
+<!-- 09 Bear case -->
+<section class="page">
+  <div class="inner">
+    <div class="sechead"><div><span class="secno">§9</span><span class="seclabel">反方劇本 · 五條反證</span></div><div class="pageno">09 / 10</div></div>
+    <h1 class="pagetitle">要守 55 倍，<span class="o">五條都不能斷</span>。</h1>
+    <p class="lede">下行不是「大盤不好」四個字，而是五條可逐項追蹤的機制。任何一條出現，公司可能仍成長，但市場願意付的倍數會先重算。</p>
+    <div class="riskgrid">
+      <div class="risk"><div class="n">I.</div><div class="t">LEAP 兌現不及</div><div class="d">2026 年 35 億美元目標沒達成，或 2027 增速明顯放緩。55.43 倍本益比的分母故事直接受損，尤其基準情境已把 35 億美元放進去，沒有第二次加分。</div></div>
+      <div class="risk"><div class="n">II.</div><div class="t">外溢紅利收斂</div><div class="d">台積電自有產能超額開出，或把新增委外絕對量轉向其他 OSAT。判讀要同看總需求、自有供給、委外絕對量、SPIL 份額與 ASP，不能只看 tightness 一句話。</div></div>
+      <div class="risk"><div class="n">III.</div><div class="t">AI 資本支出週期回落</div><div class="d">GPU／HBM 庫存修正回傳封測，先進封裝從稀缺翻向過剩。2023 的降價保稼動會從歷史案例，變成眼前的壓力測試。</div></div>
+      <div class="risk"><div class="n">IV.</div><div class="t">大客戶議價反撲</div><div class="d">ATM 前五大客戶約 43%、前十大 58%。單一大客戶轉單、自建或壓價，任何一項都可能讓漲價實現率低於管理層談判姿態。</div></div>
+      <div class="risk"><div class="n">V.</div><div><div class="t">共同放大器：高資本支出的折舊</div><div class="d">2026 資本支出逾 80 億美元，股東會口徑 85 億美元；2026Q1 購置 PP&E 現金支出 441 億已高於營業現金流 364 億。上行時折舊被高稼動吸收，下行時就變固定負擔，放大毛利率與自由現金流壓力。</div></div></div>
+    </div>
+    <div class="grid2" style="margin-top:18px;">
+      <div class="card"><div class="ct">最早會在哪裡露餡</div><div class="cb">Q3 指引、封測毛利率、資本支出口徑與先進封裝目標的任何下修；或月營收仍成長，毛利卻被材料、折舊與產品組合吃掉。</div></div>
+      <div class="card"><div class="ct">什麼不是反證</div><div class="cb">單日跌停、單一媒體標題、未具名的片量傳聞，都不足以推翻產業結論。價格與證據分開記帳，才不會跌了才發明 bear case。</div></div>
+    </div>
+    <div class="quote"><p>多頭要同時押中需求、委外、毛利、客戶與資本效率。<span class="o">錯一條，不一定錯公司，但一定要重算倍數</span>。</p></div>
+  </div>
+  <div class="wm">韭菜之聲</div>
+  <div class="foot"><div class="disclaimer">觀念分享·非投資建議</div><div>反方劇本＝可驗證反證，不是價格預言</div></div>
+</section>
+
+<!-- 10 追蹤 -->
+<section class="page">
+  <div class="inner">
+    <div class="sechead"><div><span class="secno">§10</span><span class="seclabel">追蹤開獎表</span></div><div class="pageno">10 / 10</div></div>
+    <h1 class="pagetitle">下一步不是猜，<span class="o">是按時開獎</span>。</h1>
+    <p class="lede">先把事件、證據與模型欄位綁在一起。到期只做兩件事：更新數字、重跑情境。命中不追封神，失效不找藉口。</p>
+    <table class="t calendar">
+      <colgroup><col style="width:215px"><col style="width:226px"><col><col style="width:182px"></colgroup>
+      <thead><tr><th>日期／窗口</th><th>事件</th><th>要開的牌</th><th>影響欄位</th></tr></thead>
+      <tr><td><b>2026-07-27（星期一）</b><br><span class="small">美股盤後</span></td><td><b>Amkor Q2 財報</b></td><td>AI 封裝展望是否上修；若疲弱，歸因是終端需求、時程或資本壓力？</td><td>OSAT 外溢潮的行業性驗證</td></tr>
+      <tr><td><b>2026-07-30（星期四）15:00</b></td><td><b>日月光 Q2 法說</b><br><span class="small">發布前以公開資訊觀測站複核</span></td><td>四開獎：①LEAP ≥35 億美元 ②資本支出 80 億／85 億美元口徑 ③ATM 毛利率 ④Q3 指引</td><td>基準情境／毛利率橋／現金流</td></tr>
+      <tr><td><b>2026-07-31（星期五）</b></td><td><b>股利 6.6 元發放</b></td><td>填息力道只作觀察，不升格成基本面或買賣判準</td><td>市場行為旁證</td></tr>
+      <tr><td><b>2026-08-10（星期一）前</b></td><td><b>7 月月營收</b></td><td>ATM YoY 趨勢、LEAP 新產能爬坡；門檻值須先做歷史分布回測</td><td>營收動能／估值分母</td></tr>
+      <tr><td><b>2026 年下半年</b><br><span class="small">精確日期未公告</span></td><td><b>FOPLP 試產／投產</b></td><td>首發客戶、客戶驗證、良率、獨立投資額；量產不等於當期營收</td><td>defer 項是否可建 橋</td></tr>
+      <tr><td><b>2027 年上半年</b><br><span class="small">官方保守基準</span></td><td><b>FOPLP 量產放量</b></td><td>正式出貨與營收認列；收斂「2026 年底投產」與「2027H1 量產」兩種進度</td><td>FOPLP 收入／margin／折舊</td></tr>
+      <tr><td><b>持續</b></td><td><b>CoW／LTA 工具</b></td><td>具名合約、年限、片量、價格公式、預付款、最低量、取消費，任一出現先更新對帳表</td><td>CoW 每股獲利橋／在手訂單進度</td></tr>
+    </table>
+    <div class="grid2" style="margin-top:23px;">
+      <div class="card"><div class="ct">資料與方法</div><div class="cb">證交所／公司申報／法說為主要錨；29 條資料主張逐條留來源與狀態；DCF、天地板與 組件 橋 可重跑。全文經 15 輪交叉覆核，核心算術另做獨立重算覆核。</div></div>
+      <div class="card"><div class="ct">更新紀律</div><div class="cb">新數據若和已知事實矛盾，預設先查日期、單位、分母與來源。推翻已驗結論前，先把衝突列出；不靠敘事合理化可疑數字。</div></div>
+    </div>
+    <div class="alert" style="margin-top:20px;"><b>最後提醒：</b>漲價＝表態非實績；沖出警報＝觀察狀態非指令；DCF＝情境分析非估值結論。三句是整份報告的散戶防護欄。</div>
+    <div class="quote"><p>報告不是寫完就封存。<span class="o">2026-07-30（星期四）</span>把四張牌攤開，模型該升就升、該降就降。</p></div>
+  </div>
+  <div class="wm">韭菜之聲</div>
+  <div class="foot"><div class="disclaimer">觀念分享·非投資建議</div><div>報告 ID <b>2026-07-20-ase-3711</b> · 韭菜之聲出品</div></div>
+</section>
+
+<!-- 封底 -->
+<section class="page back">
+  <img src="assets/wafer-2.png" alt="韭菜之聲 logo">
+  <h2>日月光投控 3711</h2>
+  <div class="meta">個股完整研究 · 第二號<br>報告 ID 2026-07-20-ase-3711<br>資料基準 2026-07-20（星期一）收盤 · 韭菜之聲出品</div>
+  <div class="legal"><b>總免責聲明</b><br>本報告僅供觀念分享與研究討論，不構成投資建議、招攬或任何買賣指令。歷史河流、DCF、組件 橋、CoW EPS 與情境區間均依公開資料與明示假設估算，可能因營收、毛利率、資本支出、匯率、合約條款與終值假設改變而大幅變動。媒體片量、ASP、客戶推測與產能時程均依證據層級標示；漲價表態不等於財報實績，量產不等於當期收入。投資人應自行判斷並承擔風險。</div>
+  <div class="endfoot"><div>© 2026 韭菜之聲</div><div><b style="color:var(--ink2);">觀念分享·非投資建議</b></div></div>
+</section>
+
+</body>
+</html>

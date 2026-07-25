@@ -1,0 +1,16 @@
+{
+  "config_version": "1.0.0",
+  "trigger_weeks": 4,
+  "count_unit": "primary_type_x_group",
+  "noise_floor_excess_pp": 5,
+  "p1_spread_pp": 15,
+  "primary_precedence": ["P5", "P3", "P4", "P2", "P1", "C1"],
+  "counting_layers": ["P", "C"],
+  "process_fix_layers": ["M"],
+  "process_fix_min": 2,
+  "counting_verdicts": ["失準", "翻轉"],
+  "banned_tone_tokens": ["就", "都", "別碰", "不要碰", "一定", "必", "保證", "穩", "鎖死", "閉著眼", "放心買", "必漲", "沒懸念"],
+  "hedge_tokens": ["可能", "傾向", "觀察", "門檻", "若", "如果", "失效條件", "不是買進排序"],
+  "event_tags": ["季底作帳", "單日爆買", "除息前卡位", "單月營收"],
+  "_note": "門檻常數鎖在此檔。改任何值＝git diff 現形＝有人動過敏感度。機制不自動改此檔、不自動降門檻。"
+}

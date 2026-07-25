@@ -1,0 +1,164 @@
+{
+  "episode": "EP38",
+  "issued_at": "2026-07-17",
+  "card_source": "ep38/誰先表態圖卡/EP38-誰先表態.html",
+  "card_html_sha256": "daf090b7ff846062ca28d73c432f25b9f915f9f47c01a9254151035c644ecc5b",
+  "forecast_role_policy": "legacy-card03-card04",
+  "scoring_basis": "計分母體＝卡④四象限點名個股（§2.2.6 · 2026-07-25 R14 收窄：卡③籌碼矩陣＝回顧不計分）",
+  "benchmark": "個股除權息還原總報酬，扣同窗 TAIEX（FMTQIK 價指數）",
+  "window": {
+    "start": "2026-07-20",
+    "end": "2026-07-24",
+    "source": "卡④觀察週"
+  },
+  "reveal_episode": null,
+  "published_at": null,
+  "published_urls": [],
+  "published_versions": [],
+  "assets": [
+    {
+      "file": "EP38-誰先表態-01封面.png",
+      "sha256": "35ae1d6a1322d1d5d3c44f55cee9f23240a3f4b330bdc78efb058afed42e587c",
+      "bytes": 224186
+    },
+    {
+      "file": "EP38-誰先表態-02上週開獎.png",
+      "sha256": "d5a484751af46243d1ac6495ee4745c7134382c70cf44cd5c0663640b29e475e",
+      "bytes": 456529
+    },
+    {
+      "file": "EP38-誰先表態-03籌碼矩陣.png",
+      "sha256": "ce13f9e59bea4b1e72efaea988537ddde5a5608a44e41dcd98b6dbddf8cde651",
+      "bytes": 372706
+    },
+    {
+      "file": "EP38-誰先表態-04四象限.png",
+      "sha256": "d071794118e0cdb8afeb0fbbd6d0434dcc7e3f9608e1bc71d7d79e8d1041f300",
+      "bytes": 432492
+    }
+  ],
+  "calls": [
+    {
+      "call_id": "EP38-2884",
+      "code": "2884",
+      "name": "玉山金",
+      "card_role": "quadrants",
+      "quadrant": 1,
+      "slot": "偷偷埋伏 · 最值錢",
+      "price_at_issue": "+1.0%",
+      "signal": "外資 連 5 日 +69,760 · 投信連 2 日",
+      "scored": true
+    },
+    {
+      "call_id": "EP38-2006",
+      "code": "2006",
+      "name": "東和鋼鐵",
+      "card_role": "quadrants",
+      "quadrant": 1,
+      "slot": "偷偷埋伏 · 最值錢",
+      "price_at_issue": "0.0%",
+      "signal": "外資、投信 雙連 5 日買",
+      "scored": true
+    },
+    {
+      "call_id": "EP38-2912",
+      "code": "2912",
+      "name": "統一超",
+      "card_role": "quadrants",
+      "quadrant": 1,
+      "slot": "偷偷埋伏 · 最值錢",
+      "price_at_issue": "+0.8%",
+      "signal": "外資 +2,350 · 投信連 2 日 +2,176",
+      "scored": true
+    },
+    {
+      "call_id": "EP38-5483",
+      "code": "5483",
+      "name": "中美晶",
+      "card_role": "quadrants",
+      "quadrant": 2,
+      "slot": "追高別上",
+      "price_at_issue": "+11.9%",
+      "signal": "投信 連 5 日買 · 對櫃買 +22.83pp",
+      "scored": true
+    },
+    {
+      "call_id": "EP38-4904",
+      "code": "4904",
+      "name": "遠傳",
+      "card_role": "quadrants",
+      "quadrant": 2,
+      "slot": "追高別上",
+      "price_at_issue": "+8.4%",
+      "signal": "外資 連 5 日買 · excess +14.3pp",
+      "scored": true
+    },
+    {
+      "call_id": "EP38-2303",
+      "code": "2303",
+      "name": "聯電",
+      "card_role": "quadrants",
+      "quadrant": 3,
+      "slot": "流出要避",
+      "price_at_issue": "−7.7%",
+      "signal": "外資 連 3 日賣 4.77 萬張",
+      "scored": true
+    },
+    {
+      "call_id": "EP38-1802",
+      "code": "1802",
+      "name": "台玻",
+      "card_role": "quadrants",
+      "quadrant": 3,
+      "slot": "流出要避",
+      "price_at_issue": "−12.9%",
+      "signal": "外資 連 5 日賣 3.61 萬張",
+      "scored": true
+    },
+    {
+      "call_id": "EP38-1303",
+      "code": "1303",
+      "name": "南亞",
+      "card_role": "quadrants",
+      "quadrant": 4,
+      "slot": "看戲別當佈局",
+      "price_at_issue": "+9.6%",
+      "signal": "投信 連 5 買 +13.85 萬 vs 外資 連 5 賣 15.63 萬",
+      "scored": true
+    },
+    {
+      "call_id": "EP38-2618",
+      "code": "2618",
+      "name": "長榮航",
+      "card_role": "quadrants",
+      "quadrant": 4,
+      "slot": "看戲別當佈局",
+      "price_at_issue": "完全反向",
+      "signal": "外資 連 5 買 +15.2 萬 vs 投信 連 5 賣",
+      "scored": true
+    },
+    {
+      "call_id": "EP38-2892",
+      "code": "2892",
+      "name": "第一金",
+      "card_role": "matrix",
+      "quadrant": null,
+      "slot": ".0／+1.5% 真沒動",
+      "price_at_issue": null,
+      "signal": "金控 玉山金 2884／第一金 2892 ＋ ＋ +1.0／+1.5% 真沒動",
+      "scored": true
+    },
+    {
+      "call_id": "EP38-2327",
+      "code": "2327",
+      "name": "國巨",
+      "card_role": "matrix",
+      "quadrant": null,
+      "slot": ".7／−22.3% 雙賣",
+      "price_at_issue": null,
+      "signal": "科技流出 聯電 2303／國巨* 2327 − − −7.7／−22.3% 雙賣",
+      "scored": true
+    }
+  ],
+  "disclosure": []
+}

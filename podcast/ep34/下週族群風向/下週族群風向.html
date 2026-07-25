@@ -1,0 +1,170 @@
+<!DOCTYPE html><html lang="zh-TW"><head><meta charset="UTF-8">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&family=Noto+Serif+TC:wght@700;900&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--cream:#F4EEE1;--ink:#23201B;--orange:#F0501C;--micro:#A99A86;--gloss:#6F665B;--line:#D8CDBA;--grey:#8C8478}
+body{font-family:"Noto Sans TC","PingFang TC",sans-serif}
+.card{width:1080px;height:1080px;position:relative;overflow:hidden;padding:66px 76px;display:flex;flex-direction:column}
+.cream{background:var(--cream);color:var(--ink)}
+.dark{background:var(--ink);color:var(--cream)}
+.top{display:flex;justify-content:space-between;font-family:"Noto Sans TC";font-weight:700;font-size:20px;letter-spacing:1.5px;color:var(--gloss)}
+.dark .top{color:#B9AE9C}
+.wm{position:absolute;font-family:"Noto Serif TC";font-weight:900;font-size:215px;color:rgba(35,32,27,.05);right:-8px;bottom:30px;letter-spacing:6px}
+.dark .wm{color:rgba(244,238,225,.05)}
+.foot{margin-top:auto;font-family:"Noto Sans TC";font-weight:500;font-size:18px;letter-spacing:.5px;color:var(--micro);padding-top:14px}
+.dark .foot{color:#8C8273}
+.up{color:var(--orange)}.dn{color:var(--grey)}
+/* cover (cream) */
+.cv-k{font-family:"Noto Sans TC";font-weight:900;font-size:28px;letter-spacing:6px;color:var(--orange);margin-top:104px}
+.cv-h{font-family:"Noto Serif TC";font-weight:900;font-size:140px;line-height:1.1;letter-spacing:4px;margin-top:20px;color:var(--ink)}
+.cv-week{font-family:"Noto Sans TC";font-weight:900;font-size:31px;letter-spacing:5px;color:var(--gloss);margin-top:30px}
+.cv-week b{color:var(--orange)}
+.cv-sub{font-family:"Noto Serif TC";font-weight:700;font-size:46px;line-height:1.62;margin-top:44px;max-width:900px;color:#3a352d}
+.cv-sub b{color:var(--orange)}
+/* matrix */
+.m-title{font-family:"Noto Serif TC";font-weight:900;font-size:48px;letter-spacing:1px;margin-top:16px}
+.m-title .o{color:var(--orange)}
+.m-note{font-family:"Noto Sans TC";font-weight:500;font-size:20px;color:var(--gloss);margin-top:10px;line-height:1.4}
+table{width:100%;border-collapse:collapse;margin-top:22px}
+th{font-family:"Noto Sans TC";font-weight:700;font-size:20px;color:var(--gloss);text-align:right;padding:0 3px 12px;border-bottom:2px solid var(--line)}
+th:first-child{text-align:left}
+td{font-family:"Noto Sans TC";font-weight:900;font-size:28px;text-align:right;padding:14px 3px;border-bottom:1px solid var(--line)}
+td:first-child{text-align:left;font-size:28px}
+td.tag{font-family:"Noto Sans TC";font-weight:700;font-size:19px;text-align:right}
+.sub{font-size:17px;color:var(--gloss);font-weight:500}
+.t-orange{color:var(--orange)}.t-grey{color:var(--grey)}
+/* ranking (dark) */
+.r-title{font-family:"Noto Serif TC";font-weight:900;font-size:47px;letter-spacing:1px;margin-top:14px;color:var(--ink)}
+.dark .r-title{color:var(--cream)}
+.r-title .o{color:var(--orange)}
+.r-note{font-family:"Noto Sans TC";font-weight:500;font-size:19px;color:var(--gloss);margin-top:9px;line-height:1.5}
+.dark .r-note{color:#B0A794}
+.tier{margin-top:24px}
+.dark .tier{margin-top:11px}
+.dark .item{margin-top:5px}
+.dark .sig{font-size:20px;line-height:1.4}
+.dark .r-title{margin-top:10px}
+.dark .tier-h{margin-bottom:8px}
+.tier-h{font-family:"Noto Sans TC";font-weight:900;font-size:23px;letter-spacing:.5px;display:flex;align-items:center;gap:11px;margin-bottom:11px;color:var(--ink)}
+.dark .tier-h{color:var(--cream)}
+.dot{width:15px;height:15px;border-radius:3px;display:inline-block}
+.item{display:flex;gap:14px;margin-top:11px;align-items:baseline}
+.nm{font-family:"Noto Sans TC";font-weight:900;font-size:25px;min-width:184px;color:var(--ink)}
+.dark .nm{color:var(--cream)}
+.sig{font-family:"Noto Sans TC";font-weight:500;font-size:21px;line-height:1.45;color:#4a443b;flex:1}
+.dark .sig{color:#CDC4B2}
+.sig b{font-weight:900;color:var(--ink)}
+.dark .sig b{color:#FBF3E4}
+/* verdict page */
+.score{display:flex;gap:34px;margin-top:14px;align-items:baseline}
+.sc{display:flex;gap:10px;align-items:baseline}
+.sc .n{font-family:"Noto Serif TC";font-weight:900;font-size:52px;color:var(--ink)}
+.sc .n.o{color:var(--orange)}.sc .n.g{color:var(--grey)}
+.sc .t{font-family:"Noto Sans TC";font-weight:900;font-size:22px;color:var(--gloss)}
+.vt td{font-size:23px;padding:10px 3px}
+.vt td:first-child{font-weight:700;font-size:23px}
+.vt td.act{font-weight:900}
+.mv{display:inline-block;font-family:"Noto Sans TC";font-weight:900;font-size:14px;padding:2px 8px;border-radius:5px;margin-left:8px;vertical-align:middle;letter-spacing:1px}
+.mv-keep{border:1.5px solid #D98A2B;color:#D98A2B}
+.mv-flip{background:#8C4A3B;color:#F4EEE1}
+.mv-down{border:1.5px solid #8C8478;color:#B7AE9F}
+.mv-new{background:#F0501C;color:#F4EEE1}
+.pill{display:inline-block;font-family:"Noto Sans TC";font-weight:900;font-size:18px;padding:5px 14px;border-radius:18px;letter-spacing:1px}
+.p-hit{background:var(--orange);color:var(--cream)}
+.p-mid{border:2px solid var(--orange);color:var(--orange)}
+.p-miss{background:var(--grey);color:var(--cream)}
+.p-keep{border:2px solid var(--line);color:var(--gloss)}
+.p-fix{border:2px solid var(--gloss);color:var(--gloss)}
+</style></head><body>
+
+<!-- ===== CARD 1 · 封面（淺色）===== -->
+<section class="card cream">
+  <div class="top"><span>韭菜之聲 EP.34 · 下週族群風向</span><span>截至 7/3 · 1/4</span></div>
+  <div class="cv-k">外資兩天倒 1,668 億之後</div>
+  <div class="cv-h">下週<br>誰先表態？</div>
+  <div class="cv-week">下週＝<b>7/6 – 7/10</b></div>
+  <div class="cv-sub">指數躺平，單日近百檔漲停。<br>錢沒走，<b>只是換到場邊在跑</b>。</div>
+  <div class="wm">風向</div>
+  <div class="foot">觀念分享 · 非投資建議 · 看籌碼方向，不是買進排序</div>
+</section>
+
+
+<!-- ===== CARD 2 · 上週預測開獎（淺色·新增）===== -->
+<section class="card cream">
+  <div class="top"><span>韭菜之聲 EP.34 · 上週預測開獎</span><span>截至 7/3 · 2/4</span></div>
+  <div class="m-title">上週的表，<span class="o">先開獎</span></div>
+  <div class="m-note">6/26（EP32）發的那張四層風向表，用本週 6/29–7/3 走勢逐條驗證，以最後一次公開表態為準。失準的不遮，才知道下週怎麼修。</div>
+  <div class="score">
+    <div class="sc"><span class="n o">2</span><span class="t">大中</span></div>
+    <div class="sc"><span class="n">4</span><span class="t">中</span></div>
+    <div class="sc"><span class="n">1</span><span class="t">下修</span></div>
+    <div class="sc"><span class="n g">1</span><span class="t">失準</span></div>
+    <div class="sc"><span class="n">1</span><span class="t">續用</span></div>
+  </div>
+  <table class="vt">
+    <tr><th>6/26 的 call</th><th>本週實際（6/29–7/3）</th><th>判定</th></tr>
+    <tr><td>CCL 雙買最一致</td><td class="act t-orange">聯茂 +13.7%、台光電 +15.7%</td><td class="tag"><span class="pill p-hit">大中</span></td></tr>
+    <tr><td>塑化雙買逆勢紅</td><td class="act t-orange">台塑 +19%、南亞 +33%</td><td class="tag"><span class="pill p-hit">大中</span></td></tr>
+    <tr><td>ABF 南電領軍</td><td class="act t-grey">週三喊過高下車，本週急剎剩 +5.3%</td><td class="tag"><span class="pill p-fix">下修</span></td></tr>
+    <tr><td>封測聯電別只看外資</td><td class="act">聯電外資買、投信對砍</td><td class="tag"><span class="pill p-mid">中</span></td></tr>
+    <tr><td>航空事件型非輪動</td><td class="act t-grey">華航 −2.8%，換投信接</td><td class="tag"><span class="pill p-mid">中</span></td></tr>
+    <tr><td>鋼鐵買了沒帶動價</td><td class="act t-grey">續無動靜</td><td class="tag"><span class="pill p-mid">中</span></td></tr>
+    <tr><td>記憶體外資停賣就彈</td><td class="act t-grey">投信倒 6 萬張、華邦 −11%</td><td class="tag"><span class="pill p-miss">失準</span></td></tr>
+    <tr><td>金融作帳，季底過看價</td><td class="act">投信日別縮 94%、價 −2.7%</td><td class="tag"><span class="pill p-mid">中</span></td></tr>
+    <tr><td>AI 別搶跑，台積當燈</td><td class="act">燈亮一天又滅</td><td class="tag"><span class="pill p-keep">續用</span></td></tr>
+  </table>
+  <div class="wm">開獎</div>
+  <div class="foot">口徑：EP32 圖卡 frozen call 逐條驗證 · 本週實際 6/29–7/3 · 失準項目不回頭改寫</div>
+</section>
+
+<!-- ===== CARD 3 · 完整籌碼矩陣（淺色·全市場含上櫃）===== -->
+<section class="card cream">
+  <div class="top"><span>韭菜之聲 EP.34 · 全市場掃描（上市＋上櫃 2,143 檔）</span><span>截至 7/3 · 3/4</span></div>
+  <div class="m-title">外資大倒貨，<span class="o">科技先落，籌碼在跑</span></div>
+  <div class="m-note">本週（6/29–7/3 五日）外資＋投信淨買賣（張）· 價＝對上週五 6/26 收盤。<span class="t-orange">橘＝買</span> · <span class="t-grey">灰＝賣</span>。這次連<b>上櫃</b>一起掃，看「兩隻手同向 + 價跟不跟」。</div>
+  <table>
+    <tr><th>族群（含上櫃）</th><th>投信</th><th>外資</th><th>本週價</th><th>性質</th></tr>
+    <tr><td>塑化 <span class="sub">南亞/台塑/中石化</span></td><td class="t-orange">+2.5萬</td><td class="t-orange">+15萬</td><td class="t-orange">+28%</td><td class="tag t-orange">雙買·已發動</td></tr>
+    <tr><td>矽晶圓 <span class="sub">合晶/中美晶（櫃）</span></td><td class="t-orange">+1.3萬</td><td class="t-orange">+3.3萬</td><td class="t-orange">+28~36%</td><td class="tag t-orange">雙買·已噴</td></tr>
+    <tr><td>中小電子 <span class="sub">神達/佳世達/微星</span></td><td class="t-orange">+14萬</td><td class="t-grey">−9.2萬</td><td class="t-orange">+3~10%</td><td class="tag t-orange">投信買·價已跟</td></tr>
+    <tr><td>CCL <span class="sub">聯茂/台光電/台燿</span></td><td class="t-grey">≈0</td><td class="t-grey">−0.3萬</td><td class="t-orange">台光電+15.7%</td><td class="tag t-grey">價噴·手沒跟</td></tr>
+    <tr><td>記憶體 <span class="sub">旺宏/華邦/南亞科/力積電</span></td><td class="t-grey">−8萬</td><td class="t-grey">−24萬</td><td class="t-grey">−9~12%</td><td class="tag t-grey">雙手都逃</td></tr>
+    <tr><td>面板 <span class="sub">群創（友達逆勢買）</span></td><td class="t-grey">≈0</td><td class="t-grey">−6.6萬</td><td class="t-grey">+1.5%</td><td class="tag t-grey">外資清倉</td></tr>
+    <tr><td>上櫃半導體 <span class="sub">世界/頎邦/鈺創</span></td><td class="t-grey">−1.8萬</td><td class="t-grey">−3萬</td><td class="t-grey">−4~6%</td><td class="tag t-grey">同步流出</td></tr>
+    <tr><td>金融 <span class="sub">公股＋民營</span></td><td class="t-orange">投買</td><td class="t-grey">外賣/價跌</td><td class="t-grey">−3~12%</td><td class="tag t-grey">對砍·作帳</td></tr>
+    <tr><td>電子權值 <span class="sub">聯電/鴻海/台積</span></td><td class="t-grey">聯電−17萬</td><td class="t-orange">聯電+13萬</td><td class="t-grey">台積回落</td><td class="tag t-grey">對砍·觀望</td></tr>
+  </table>
+  <div class="wm">籌碼</div>
+  <div class="foot">數據：TWSE T86＋TPEx 上櫃三大法人＋FinMind（6/29–7/3 五日）· 全市場 2,143 檔（上市1,070＋上櫃851）· 四捨五入到萬張</div>
+</section>
+
+<!-- ===== CARD 4 · 下週三種盤（深色）===== -->
+<section class="card dark">
+  <div class="top"><span>韭菜之聲 EP.34 · 下週三種盤 · 流出／追高／對砍</span><span>截至 7/3 · 4/4</span></div>
+  <div class="r-title">找不到佈局盤，<span class="o">就看清三種盤</span></div>
+  <div class="r-note">下週＝7/6–7/10。全市場 2,143 檔（含上櫃）實掃後，<b>沒有一檔乾淨的「悄悄佈局」</b>。外資兩天倒 1,668 億的一週，是出貨盤不是吸籌盤。真正的盤只有三種：</div>
+
+  <div class="tier">
+    <div class="tier-h"><span class="dot" style="background:#B7AE9F"></span>① 流出要避 · 法人在清倉（最強訊號）</div>
+    <div class="item"><span class="nm">記憶體</span><span class="sig"><b>雙手都逃</b>：旺宏 −11 萬張/−12%、華邦電 −9 萬/−11%、力積電 −8 萬、南亞科 −3.7 萬。三星財報（7 月初）先改寫這格。</span></div>
+    <div class="item"><span class="nm">上櫃半導體 <span class="sub">世界/頎邦/鈺創</span></span><span class="sig">成熟製程、封測、DRAM 一起被清，各 −1.5~1.6 萬張。<b>這格上週的掃描根本沒看到，因為漏掉上櫃</b>。</span></div>
+    <div class="item"><span class="nm">面板／傳產</span><span class="sig">群創外資 −6.6 萬張清倉（<b>友達本週反而買超 +3 萬/+7.3%，別跟群創混</b>）；台泥 −6.6 萬、中鋼 −6.4 萬，外資連傳產一起調節。</span></div>
+  </div>
+
+  <div class="tier">
+    <div class="tier-h"><span class="dot" style="background:#C9A24B"></span>② 追高別上山頂 · 已發動</div>
+    <div class="item"><span class="nm">矽晶圓 <span class="sub">合晶/中美晶（櫃）</span></span><span class="sig">法人大買、價 <b class="up">+36% / +28%</b>，但<b>合晶 7/2 單日外資買超佔全週 122%</b>＝事件型爆買不是逐步佈局。漲一個月的量了，追進是追山頂。</span></div>
+    <div class="item"><span class="nm">塑化 <span class="sub">南亞/中石化</span></span><span class="sig">南亞<b>雙買</b>、中石化外資 +9.9 萬張、一週 <b class="up">+24~33%</b>。普通好的營收＝利多出盡，7/10 要的是超預期。</span></div>
+  </div>
+
+  <div class="tier">
+    <div class="tier-h"><span class="dot" style="background:#8C4A3B"></span>③ 對砍看戲 · 別把合計買超當佈局</div>
+    <div class="item"><span class="nm">金融 <span class="sub">季底作帳</span></span><span class="sig">外資↔投信整週對倒：國泰金外資買 +10 萬但投信砍 6 萬、<b>價還跌 −11.7%</b>；富邦金 −9.7%。合計「買超」是統計幻覺，價在垮＝國內法人用腳投票。</span></div>
+    <div class="item"><span class="nm">電子權值 <span class="sub">聯電/台積</span></span><span class="sig">聯電外資 +13 萬 vs 投信 −17 萬、價只 +4%，兩手對砍。台積 <b>2410–2400</b> 是燈：守不守、外資回不回，決定下週權值走向。</span></div>
+  </div>
+
+  <div class="wm">三盤</div>
+  <div class="foot">觀念分享 · 非投資建議 · 全市場實掃：TWSE T86＋TPEx 上櫃＋FinMind（6/29–7/3）· 看方向不是買進排序</div>
+</section>
+
+</body></html>

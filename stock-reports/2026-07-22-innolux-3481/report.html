@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<title>群創光電 3481 · 個股完整研究 第三號</title>
+<style>
+@font-face { font-family:'Gloock'; src:url('assets/Gloock.ttf') format('truetype'); }
+:root{
+  --cream:#F4EFE4; --ink:#1A1714; --ink2:#3A352E; --grey:#81796D; --line:#D5CCBA;
+  --orange:#E8500F; --orange2:#F0A26B; --dark:#17120E; --card:#EDE5D5; --paper:#FAF6ED;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+@page{size:1080px 1527px;margin:0;}
+@media print{html,body{background:none}.page{margin:0}.page:last-child{page-break-after:auto}}
+html,body{background:#555;}
+body{font-family:'PingFang TC','Noto Sans TC',sans-serif;}
+.page{
+  width:1080px;height:1527px;position:relative;overflow:hidden;margin:0 auto;
+  color:var(--ink);background:var(--cream);page-break-after:always;
+}
+.inner{height:1390px;padding:62px 72px 120px;display:flex;flex-direction:column;justify-content:space-between;}
+.serif{font-family:'Songti TC','Noto Serif TC',serif;}
+.gloock{font-family:'Gloock','Songti TC',serif;}
+.sechead{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px;}
+.secno{font-family:'Gloock',serif;color:var(--orange);font-size:30px;}
+.seclabel{color:var(--grey);font-size:18px;letter-spacing:.30em;margin-left:12px;}
+.pageno{color:var(--grey);font-size:18px;letter-spacing:.12em;white-space:nowrap;flex:0 0 auto;}
+h1.pagetitle{font-family:'Songti TC','Noto Serif TC',serif;font-weight:900;font-size:58px;line-height:1.18;letter-spacing:.01em;margin:6px 0 16px;}
+h1.pagetitle .o,.o{color:var(--orange);}
+.lede{font-size:20.5px;line-height:1.68;color:var(--ink2);margin-bottom:23px;}
+.wm{position:absolute;right:29px;bottom:116px;writing-mode:vertical-rl;font-family:'Songti TC',serif;font-weight:900;font-size:108px;color:rgba(26,23,20,.045);letter-spacing:.16em;}
+.foot{position:absolute;left:72px;right:72px;bottom:37px;display:flex;justify-content:space-between;align-items:flex-end;color:var(--grey);font-size:15.5px;line-height:1.45;}
+.foot b{color:var(--ink2);}
+.foot .disclaimer{font-weight:900;color:var(--ink2);letter-spacing:.05em;}
+.eyebrow{color:var(--orange);font-weight:900;font-size:17px;letter-spacing:.28em;}
+.rule{height:2px;background:var(--ink);margin:16px 0;}
+.soft-rule{height:1px;background:var(--line);margin:14px 0;}
+.chip{display:inline-block;border-radius:7px;padding:4px 12px;font-size:15.5px;font-weight:900;letter-spacing:.04em;white-space:nowrap;}
+.chip.orange{background:var(--orange2);color:#4B210A;}
+.chip.hollow{border:1.8px solid var(--ink2);color:var(--ink2);}
+.chip.grey{background:#D9D1C1;color:#4E4941;}
+.chip.dark{background:var(--dark);color:var(--paper);}
+.tnum{font-variant-numeric:tabular-nums;white-space:nowrap;}
+.up{color:var(--orange);font-weight:900;}
+.dn{color:#625D55;font-weight:900;}
+.small{font-size:14.5px;color:var(--grey);line-height:1.5;}
+.note{font-size:15px;color:var(--grey);line-height:1.55;margin-top:7px;}
+.quote{border-left:6px solid var(--orange);padding:5px 0 5px 24px;margin-top:22px;}
+.quote p{font-family:'Songti TC','Noto Serif TC',serif;font-weight:800;font-style:italic;font-size:24px;line-height:1.55;}
+
+table.t{width:100%;border-collapse:collapse;table-layout:fixed;}
+table.t th{font-size:15.5px;color:var(--grey);font-weight:800;text-align:left;padding:0 8px 9px;border-bottom:2.3px solid var(--ink);vertical-align:bottom;}
+table.t td{font-size:16.6px;line-height:1.45;padding:12px 8px;border-bottom:1px solid var(--line);vertical-align:middle;overflow-wrap:anywhere;}
+table.t tr:last-child td{border-bottom:none;}
+table.compact td{padding:9px 8px;font-size:15.6px;line-height:1.42;}
+table.compact th{font-size:14.5px;}
+
+.kpirow{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:3px 0 20px;}
+.kpi{background:var(--card);border-radius:12px;padding:16px 17px;min-height:124px;}
+.kpi .k{color:var(--grey);font-size:14.5px;margin-bottom:6px;}
+.kpi .v{font-family:'Gloock','Songti TC',serif;font-size:31px;line-height:1.05;}
+.kpi .s{color:var(--ink2);font-size:14px;line-height:1.42;margin-top:7px;}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+.card{background:var(--card);border-radius:13px;padding:18px 20px;}
+.card.paper{background:var(--paper);border:1px solid var(--line);}
+.card.dark{background:var(--dark);color:var(--paper);}
+.ct{font-size:19px;font-weight:900;margin-bottom:7px;}
+.cb{font-size:16.5px;line-height:1.6;color:var(--ink2);}
+.dark .cb{color:#D7CEBC;}
+.roman{font-family:'Gloock',serif;font-style:italic;color:var(--orange);font-size:28px;margin-bottom:6px;}
+.alert{border:2px solid var(--orange);border-radius:11px;padding:12px 16px;font-size:16px;line-height:1.55;background:rgba(232,80,15,.035);}
+.alert b{color:var(--orange);}
+.metric{font-family:'Gloock',serif;font-size:35px;line-height:1;color:var(--orange);}
+
+/* 封面 */
+.cover{background:#191512;color:#F4EFE4;}
+.cover .bgimg{position:absolute;inset:0;background:url('assets/wafer-1.jpg') center 22%/cover no-repeat;opacity:.62;}
+.cover .veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,16,13,.16) 0%,rgba(20,16,13,.26) 40%,rgba(20,16,13,.9) 66%,#14100D 86%);}
+.cover:before{content:none;}
+.cover:after{content:none;}
+.cover .top{display:flex;justify-content:space-between;align-items:center;padding:52px 64px 0;position:relative;z-index:2;}
+.brandlock{display:flex;align-items:center;gap:13px;font-size:23px;font-weight:900;}
+.brandlock img{width:56px;height:56px;border-radius:50%;box-shadow:0 0 0 2px rgba(232,80,15,.55);}
+.brandlock span{font-weight:500;color:var(--grey);font-size:18px;}
+.cover .date{font-family:'Gloock',serif;font-size:22px;color:var(--ink2);}
+.covermain{position:relative;z-index:2;margin:700px 64px 0;width:940px;}
+.cover .series{font-weight:900;color:var(--orange);font-size:20px;letter-spacing:.34em;margin-bottom:18px;}
+.cover h1{font-family:'Songti TC','Noto Serif TC',serif;font-size:94px;line-height:1.12;letter-spacing:.01em;color:#F4EFE4;text-shadow:0 2px 16px rgba(0,0,0,.45);}
+.cover h1 .codebig{font-family:'Gloock',serif;font-size:73px;color:var(--orange);}
+.cover .deck{font-size:20px;line-height:1.72;color:rgba(244,239,228,.92);margin-top:24px;width:900px;}
+.coverfacts{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:46px;border-top:2px solid rgba(244,239,228,.85);border-bottom:1px solid rgba(244,239,228,.25);background:transparent;position:relative;z-index:3;}
+.coverfact{padding:17px 22px 17px 0;border-right:1px solid rgba(244,239,228,.25);color:#F4EFE4;}
+.coverfact+ .coverfact{padding-left:22px;}
+.coverfact:last-child{border-right:none;}
+.coverfact .v{font-family:'Gloock',serif;font-size:31px;color:#FF7A3D;}
+.coverfact .k{font-size:14.5px;color:rgba(244,239,228,.6);margin-top:5px;line-height:1.4;}
+.coverfoot{position:absolute;left:64px;right:64px;bottom:42px;z-index:3;display:flex;justify-content:space-between;align-items:flex-end;border-top:1px solid rgba(244,239,228,.3);padding-top:16px;color:rgba(244,239,228,.6);font-size:15.5px;line-height:1.6;}
+.coverfoot b{color:rgba(244,239,228,.9);}
+
+/* 二元週期 */
+.cyclepair{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:18px;}
+.cycle{padding:20px 22px;border-radius:14px;min-height:262px;}
+.cycle.ai{background:var(--dark);color:var(--paper);}
+.cycle.trad{background:var(--card);}
+.cycle .tag{font-size:14.5px;letter-spacing:.18em;font-weight:900;color:var(--orange2);}
+.cycle.trad .tag{color:var(--orange);}
+.cycle h2{font-family:'Songti TC',serif;font-size:30px;margin:9px 0;}
+.cycle p{font-size:16.5px;line-height:1.58;color:#D8CEBA;}
+.cycle.trad p{color:var(--ink2);}
+.timeline{display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin:25px 0 12px;position:relative;}
+.timeline:before{content:'';position:absolute;left:4%;right:4%;top:9px;height:3px;background:var(--line);}
+.tl{position:relative;text-align:center;padding:28px 8px 0;}
+.tl:before{content:'';position:absolute;top:2px;left:50%;transform:translateX(-50%);width:16px;height:16px;border-radius:50%;background:#ACA28F;}
+.tl.hot:before{background:var(--orange);}
+.tl.hollow:before{background:var(--cream);border:3px solid var(--orange);}
+.tl .y{font-family:'Gloock',serif;font-size:17px;}
+.tl .e{font-size:13.5px;color:var(--ink2);line-height:1.42;margin-top:3px;}
+
+/* stack map */
+.stack{display:grid;grid-template-columns:182px 1fr 136px;gap:0;border-top:2px solid var(--ink);}
+.stack>div{padding:14px 13px;border-bottom:1px solid var(--line);}
+.stack .stage{font-weight:900;font-size:18px;}
+.stack .truth{font-size:15.5px;line-height:1.52;color:var(--ink2);}
+.stack .badge{text-align:right;}
+
+/* DCF */
+.dcfscenario{display:grid;grid-template-columns:150px 160px 1fr 145px;gap:16px;align-items:center;padding:19px 0;border-bottom:1px solid var(--line);}
+.dcfscenario:last-child{border-bottom:none;}
+.dcfscenario .name{font-family:'Songti TC',serif;font-size:27px;font-weight:900;}
+.dcfscenario .value{font-family:'Gloock',serif;font-size:41px;color:var(--orange);}
+.dcfscenario .desc{font-size:15.5px;line-height:1.55;color:var(--ink2);}
+.tv{background:var(--card);border-radius:10px;padding:11px 9px;text-align:center;}
+.tv .v{font-family:'Gloock',serif;font-size:25px;}
+.tv .k{font-size:12.5px;color:var(--grey);margin-top:3px;}
+
+/* 獨立情境卡 */
+.scenario-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin:12px 0 15px;}
+.scenario{background:var(--paper);border:1.5px solid var(--line);border-radius:12px;padding:15px 16px;min-height:147px;}
+.scenario:nth-child(2),.scenario:nth-child(5){border-color:var(--orange2);}
+.scenario .label{font-size:14px;color:var(--grey);line-height:1.3;}
+.scenario .price{font-family:'Gloock',serif;font-size:35px;margin:7px 0 5px;}
+.scenario .basis{font-size:14.3px;color:var(--ink2);line-height:1.45;}
+
+/* 量價 */
+.relay{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:18px;border-top:2px solid var(--ink);border-bottom:1px solid var(--line);}
+.relay>div{padding:17px 20px;border-right:1px solid var(--line);}
+.relay>div:last-child{border-right:none;}
+.relay .n{font-family:'Gloock',serif;font-size:25px;color:var(--orange);}
+.relay .t{font-size:19px;font-weight:900;margin:6px 0;}
+.relay .d{font-size:14.8px;line-height:1.5;color:var(--ink2);}
+.calendar td:first-child{white-space:normal;}
+
+/* 風險 */
+.riskgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:10px;}
+.risk{border-top:3px solid var(--ink);padding:14px 16px 15px 0;min-height:190px;}
+.risk:nth-child(5){grid-column:1 / 3;min-height:145px;display:grid;grid-template-columns:90px 1fr;gap:15px;align-items:start;}
+.risk .n{font-family:'Gloock',serif;font-size:30px;color:var(--orange);}
+.risk .t{font-size:19px;font-weight:900;margin:5px 0 7px;}
+.risk .d{font-size:15.5px;line-height:1.55;color:var(--ink2);}
+
+/* 封底 */
+.back{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;}
+.back:before{content:'';position:absolute;width:720px;height:720px;border:1px solid var(--line);border-radius:50%;}
+.back img{width:240px;height:240px;border-radius:50%;box-shadow:0 0 0 3px rgba(232,80,15,.55);position:relative;z-index:1;}
+.back h2{font-family:'Songti TC',serif;font-size:48px;margin:34px 0 12px;position:relative;z-index:1;}
+.back .meta{font-size:17px;line-height:1.8;color:var(--grey);position:relative;z-index:1;}
+.back .legal{position:relative;z-index:1;width:760px;margin-top:36px;border-top:2px solid var(--ink);padding-top:20px;font-size:15.5px;line-height:1.72;color:var(--ink2);}
+.back .endfoot{position:absolute;left:64px;right:64px;bottom:42px;display:flex;justify-content:space-between;color:var(--grey);font-size:15.5px;}
+</style>
+</head>
+<body>
+
+<!-- 封面 -->
+<section class="page cover">
+<div class="bgimg"></div><div class="veil"></div>
+  <div class="top">
+    <div class="brandlock"><img src="assets/wafer-2.png" alt="韭菜之聲 logo">韭菜之聲<span>· 個股完整研究</span></div>
+    <div class="date">2026-07-22（星期三）</div>
+  </div>
+  <div class="covermain">
+    <div class="series">個股完整研究 · 第三號</div>
+    <h1>群創光電<br><span class="codebig">3481</span></h1>
+    <div class="deck">半年漲三倍半的面板廠，靠的不是面板：南科廠房一棟一棟賣進先進封裝聚落、FOPLP 接到低軌衛星訂單、台積電把它拉進玻璃基板驗證名單。這份報告逐筆核對公告原文與財報，量出 50.7 元裡有多少已經簽約、多少還在想像。</div>
+    <div class="coverfacts">
+      <div class="coverfact"><div class="v">50.7</div><div class="k">2026-07-21（星期二）收盤 · 元</div></div>
+      <div class="coverfact"><div class="v">460.9×</div><div class="k">證交所 官方本益比 · 同日口徑</div></div>
+      <div class="coverfact"><div class="v">23 / 42 / 56</div><div class="k">DCF 三情境約數 · 非價格預測</div></div>
+    </div>
+  </div>
+  <div class="coverfoot">
+    <div>報告 ID <b>2026-07-22-innolux-3481</b><br>截至 <b>2026-07-21（星期二）收盤</b></div>
+    <div style="text-align:right"><b>觀念分享·非投資建議</b><br>韭菜之聲出品</div>
+  </div>
+</section>
+
+<!-- 01 結論總覽 -->
+<section class="page">
+  <div class="inner">
+    <div><div class="sechead"><div><span class="secno">§1</span><span class="seclabel">結論總覽</span></div><div class="pageno">01 / 10</div></div>
+    <h1 class="pagetitle">面板語言只解釋到 23 元，<br>剩下的 <span class="o">27 元</span>掛在轉型兌現</h1>
+    <div class="lede">群創 2026 年從 16.2 元漲到最高 72.6 元、回落到 50.7 元。用七年歷史帶與現金流三情境各自獨立去量，面板本業的定價語言在兩套方法下都只走到 23 元附近；現價落在基準情境（41.6）與樂觀情境（55.8）之間 64% 的位置，也就是股價已先計入獲利率轉型路徑的大半兌現。</div>
+    <div class="kpirow">
+      <div class="kpi"><div class="k">收盤 · 7/21（星期二）</div><div class="v tnum">50.70</div><div class="s">距 6/24 高點 72.6 回落 30.2%</div></div>
+      <div class="kpi"><div class="k">七年河流帶 · 市值/年營收</div><div class="v tnum">0.31–0.74</div><div class="s">現值 1.65 倍：2026 年 5 月單月破帶</div></div>
+      <div class="kpi"><div class="k">DCF 三情境 · 元/股</div><div class="v tnum">23/42/56</div><div class="s">保守/基準/樂觀；終值占比 67–81%</div></div>
+      <div class="kpi"><div class="k">已簽約待完成處分利益</div><div class="v tnum">197.6億</div><div class="s">稅前、扣費前、完成前的預計值</div></div>
+    </div>
+    <div class="rule"></div>
+    <div class="relay">
+      <div><div class="n">短期</div><div class="t">持不持股，聽籌碼</div><div class="d">跌破月線 19.5%、大戶與外資持股同步下降、融資仍在高檔。目前是警報狀態，解除條件是放量收復月線。</div></div>
+      <div><div class="n">中期</div><div class="t">加不加碼，聽財務兌現</div><div class="d">8 月第二季法說是最近一張開獎牌：4 月大賺的內容、三筆賣廠認列進度、本業獲利連續性一次揭曉。</div></div>
+      <div><div class="n">長期</div><div class="t">部位上限，聽基本面</div><div class="d">保守情境 23.3 元（低於現價 54%）是轉型不兌現時的量尺；上檔樂觀情境只比現價高一成。</div></div>
+    </div>
+    <div class="soft-rule"></div>
+    <div style="margin:6px 0 4px;font-size:16px;font-weight:900;letter-spacing:.06em;">50.7 元落在哪裡：四個刻度一條線</div>
+    <div style="position:relative;height:104px;margin:12px 0 0;">
+      <div style="position:absolute;left:0;right:0;top:44px;height:10px;background:linear-gradient(90deg,#D9D1C1 0%,#D9D1C1 32%,#F0A26B 32%,#F0A26B 71%,#E8500F 71%,#E8500F 88%,#17120E 88%,#17120E 100%);border-radius:5px;"></div>
+      <div style="position:absolute;left:0;top:6px;font-size:14px;color:#81796D;">16.2<br><span style="font-size:12.5px">年初低點</span></div>
+      <div style="position:absolute;left:29%;top:64px;font-size:14px;color:#3A352E;text-align:center;transform:translateX(-50%);"><b>23.3</b><br><span style="font-size:12.5px">保守情境≈河流帶頂</span></div>
+      <div style="position:absolute;left:60%;top:6px;font-size:14px;color:#3A352E;text-align:center;transform:translateX(-50%);"><b>41.6</b><br><span style="font-size:12.5px">基準情境</span></div>
+      <div style="position:absolute;left:83%;top:64px;font-size:15px;color:#E8500F;text-align:center;transform:translateX(-50%);"><b>50.7 現價</b></div>
+      <div style="position:absolute;right:0;top:6px;font-size:14px;color:#3A352E;text-align:right;"><b>55.8</b><br><span style="font-size:12.5px">樂觀情境</span></div>
+    </div>
+    <div class="note">刻度為情境輸出的相對位置示意，非線性比例尺；各值均為未經公司驗證之情境假設。</div>
+    <div class="quote"><p>「上檔是假設全對才有一成，下檔量尺低五成四。這個不對稱，就是現在買群創要先想清楚的那件事。」</p></div>
+    </div>
+  </div>
+  <div class="wm">群創光電</div>
+  <div class="foot"><div>群創光電 <b>3481</b> · 個股完整研究 第三號</div><div class="disclaimer">情境分析 · 非目標價 · 非投資建議</div></div>
+</section>
+
+<!-- 02 產業與轉型全景 -->
+<section class="page">
+  <div class="inner">
+    <div><div class="sechead"><div><span class="secno">§2</span><span class="seclabel">產業與轉型全景</span></div><div class="pageno">02 / 10</div></div>
+    <h1 class="pagetitle">控產壓扁了面板循環，<br>群創把自己搬進<span class="o">半導體聚落</span></h1>
+    <div class="lede">大尺寸面板由中國三強主導、月度控產讓價格帶收窄：2026 年 7 月電視面板全面轉跌，但研調預估全年需求也只小減 2%。台廠的劇本是收縮：群創的南科廠房被台積電、日月光、矽品、南茂接手，顯示產能集中回竹南與南科三廠。</div>
+    <div class="cyclepair">
+      <div class="cycle trad"><div class="tag">面板本業</div><h2>有紀律的中位循環</h2><p>7 月報價：32 吋約 33 美元（跌 1 美元）、43-55 吋 64/88/114 美元（跌約 2 美元）。BOE 稼動 90-94%、TCL 華星降到 85% 以下，7 月減產檢討中。價格下跌有控產地板、上行被品牌砍單封頂。</p></div>
+      <div class="cycle ai"><div class="tag">轉型段</div><h2>方形玻璃的入場券</h2><p>AI 封裝要大面積方形載板。群創已量產出貨的是成熟製程封裝；高階的 RDL 與玻璃通孔目標一到兩年內取得客戶認證，台積電的下一代封裝平台驗證名單裡有它。可驗證度遞減、想像空間遞增。</p></div>
+    </div>
+    <div class="grid2">
+      <div class="card paper"><div class="ct">OLED 的錢正在轉向</div><div class="cb">研調預估 2026 年全球顯示設備支出大增 53%、其中 OLED 佔金額約 76%。群創的選擇不是跟進 OLED 資本競賽，而是把舊產能變現、轉進半導體級玻璃製程：LCD 長期衰減的風險，因此轉化為「轉型要在時間內兌現」的壓力。</div></div>
+      <div class="card"><div class="ct">同業對照 · 2026-07-21（星期二）同日口徑</div><div class="cb">友達收盤 25.6 元、本益比 80 倍、股價淨值比 1.29、市值約當年營收 0.69 倍。群創 1.65 倍是友達的 2.4 倍：雙虎同步重估，但市場給群創的營收倍數多出一截，內容物是處分利益與封裝敘事。兩者不能互為價格錨。</div></div>
+    </div>
+    <div class="soft-rule"></div>
+    <table class="t compact">
+      <tr><th style="width:30%">2025 年產品組合（法說口徑）</th><th style="width:18%">占營收</th><th>方向</th></tr>
+      <tr><td>消費性顯示（電視/資訊）</td><td class="tnum">55%</td><td>控產下的現金牛；報價 7 月轉跌</td></tr>
+      <tr><td>非消費性顯示（工控/航太/船用）</td><td class="tnum">16%</td><td>利基毛利帶，台廠退守的主陣地</td></tr>
+      <tr><td><b>非顯示（車用/半導體封裝/醫療）</b></td><td class="tnum"><b>29%</b></td><td>2025 年第四季單季已達 35%：轉型的量化足跡</td></tr>
+    </table>
+    <div class="note">面板報價與稼動率為研調單一來源轉述；同業比較採證交所與月營收申報同日同法計算；產線整併（南科二廠、五廠至 2026 年中停產）為媒體彙整含推測成分。</div>
+    </div>
+  </div>
+  <div class="wm">產業全景</div>
+  <div class="foot"><div>群創光電 <b>3481</b> · 個股完整研究 第三號</div><div class="disclaimer">情境分析 · 非目標價 · 非投資建議</div></div>
+</section>
+
+<!-- 03 財務體質 -->
+<section class="page">
+  <div class="inner">
+    <div><div class="sechead"><div><span class="secno">§3</span><span class="seclabel">財務體質</span></div><div class="pageno">03 / 10</div></div>
+    <h1 class="pagetitle">本業真的轉正了，<br>但去年歸母只賺 <span class="o">2.5 億</span></h1>
+    <div class="lede">2025 年全年營收 2,267 億元、本業虧 41.6 億元，靠業外救回合併稅後 6.7 億元；歸屬母公司的部分只剩 2.5 億元、每股 0.03 元。轉折出現在 2026 年第一季：本業營業利益轉正 15.0 億元，處分利益屬業外、不在這個數字裡。</div>
+    <div class="kpirow">
+      <div class="kpi"><div class="k">2026Q1 營業利益</div><div class="v tnum">+15.0億</div><div class="s">2025 全年為 −41.6 億；本業自己翻身</div></div>
+      <div class="kpi"><div class="k">2026 上半年營收</div><div class="v tnum">1,302億</div><div class="s">年增 16.1%，含 Pioneer 併表墊高</div></div>
+      <div class="kpi"><div class="k">淨現金 · 2026Q1</div><div class="v tnum">+72.6億</div><div class="s">現金 585.5 億 vs 借款 512.9 億</div></div>
+      <div class="kpi"><div class="k">4 月單月自結稅後</div><div class="v tnum">21.6億</div><div class="s">被要求公開；業內業外拆分未揭露</div></div>
+    </div>
+    <div class="rule"></div>
+    <table class="t compact">
+      <tr><th style="width:26%">資本紀律紀錄</th><th style="width:37%">內容</th><th>對股東的意義</th></tr>
+      <tr><td><b>連三年現金減資</b></td><td>2022 年 9.5%（退 0.95 元）、2023 年 5%（退 0.5 元）、2024 年 12%（退 1.2 元）</td><td>股數從 105.6 億股縮到 79.9 億股；退還金額經官方減資參考價逐筆驗算吻合</td></tr>
+      <tr><td><b>連兩年配息 1 元</b></td><td>2025、2026 各 1.0 元（盈餘＋公積各半）；2026-06-11（星期四）除息</td><td>在本業虧損年份仍配息，靠公積與業外支撐</td></tr>
+      <tr><td><b>4 月自結的懸念</b></td><td>單月稅前 23.1 億 vs 第一季本業月均約 5 億</td><td>單月與季均口徑不同不能直接相減；內容是台積電案分期認列、其他處分還是本業跳升，第二季財報附註揭曉</td></tr>
+    </table>
+    <div class="timeline" style="margin-top:22px;">
+      <div class="tl"><div class="y">2021</div><div class="e">增資到頂<br>105.6 億股</div></div>
+      <div class="tl hot"><div class="y">2022</div><div class="e">減資 9.5%<br>95.6 億股</div></div>
+      <div class="tl hot"><div class="y">2023</div><div class="e">減資 5%<br>90.8 億股</div></div>
+      <div class="tl hot"><div class="y">2024</div><div class="e">減資 12%<br>79.9 億股</div></div>
+      <div class="tl hollow"><div class="y">2026</div><div class="e">每股淨值 28.38 元<br>股價淨值比 1.79</div></div>
+    </div>
+    <div class="alert" style="margin-top:14px;"><b>口徑提醒：</b>媒體慣稱的「稅後淨利」多為含少數股權的合併口徑。2025 年合併 6.7 億、歸母只有 2.5 億，差額由子公司少數股東吸收；讀群創的獲利數字，先問是哪一個口徑。</div>
+    </div>
+  </div>
+  <div class="wm">財務體質</div>
+  <div class="foot"><div>群創光電 <b>3481</b> · 個股完整研究 第三號</div><div class="disclaimer">情境分析 · 非目標價 · 非投資建議</div></div>
+</section>
+
+<!-- 04 廠房變現合約經濟學 -->
+<section class="page">
+  <div class="inner">
+    <div><div class="sechead"><div><span class="secno">§4</span><span class="seclabel">廠房變現</span></div><div class="pageno">04 / 10</div></div>
+    <h1 class="pagetitle">四筆賣廠公告逐字核對：<br><span class="o">197.6 億</span>是預計值，不是入袋</h1>
+    <div class="lede">買方全是南台灣先進封裝聚落。台積電案 2024 年已完成認列；2026 年新簽三筆（南茂、矽品、日月光）到 7 月 21 日為止都查無完成或認列公告，公告寫的是「預計」處分利益，稅前、扣費前、完成前。</div>
+    <table class="t compact">
+      <tr><th style="width:15%">買方</th><th style="width:19%">公告簽約日</th><th style="width:15%">交易額</th><th style="width:17%">預計處分利益</th><th>進度（截至 2026-07-21（星期二））</th></tr>
+      <tr><td><b>台積電</b></td><td class="tnum">2024-08-15（星期四）</td><td class="tnum">171.4 億</td><td class="tnum">約 147 億</td><td>已完成；2024 年第四季起認列，單案實際金額未單獨揭露。成交價低於公告附兩份估價 3.5%／6.5%</td></tr>
+      <tr><td><b>南茂</b></td><td class="tnum">2026-03-10（星期二）</td><td class="tnum">8.8 億</td><td class="tnum">6.59 億</td><td>已簽約未完成</td></tr>
+      <tr><td><b>矽品</b></td><td class="tnum">2026-03-24（星期二）</td><td class="tnum">63.25 億（未稅）</td><td class="tnum">58 億</td><td>已簽約未完成；分期電匯付款</td></tr>
+      <tr><td><b>日月光半導體</b></td><td class="tnum">2026-04-15（星期三）</td><td class="tnum">148.5 億（未稅）</td><td>133 億＋搬遷補償<br>約 9.8 億</td><td>已簽約未完成；買方為日月光投控子公司</td></tr>
+    </table>
+    <div class="soft-rule"></div>
+    <div class="grid3">
+      <div class="card"><div class="ct">三個數字並列著讀</div><div class="cb">2026 三筆預計利益合計 <b>197.59 億</b>。用兩成稅率粗算約 158 億、換算每股約 <b>1.98 元</b>級；三情境估值裡基準情境已放入九成、樂觀情境再多的只有 <b>0.2 元</b>。單獨引用任何一個數字都會失真。</div></div>
+      <div class="card paper"><div class="ct">稅是情境，不是上限</div><div class="cb">兩成是示意稅率。實際淨額受稅基、土地增值稅、費用與抵減影響，方向未定，可能高於也可能低於 158 億。市面上「每股進補 2.47 元」的說法是稅前預計值除以股數，不是每股盈餘。</div></div>
+      <div class="card dark"><div class="ct">誰在買單</div><div class="cb">買方是資本支出充沛的半導體與先進封裝擴產業者。別人的擴產變成群創的特別利益，但它是一次性的；每年省下的維護費約 14 億，量級上只有處分利益的零頭。</div></div>
+    </div>
+    <div class="soft-rule"></div>
+    <div class="grid3">
+      <div class="tv"><div class="v tnum">220.6 億</div><div class="k">2026 三筆交易總額（未稅合計）</div></div>
+      <div class="tv"><div class="v tnum">197.6 億</div><div class="k">三筆預計處分利益（稅前扣費前）</div></div>
+      <div class="tv"><div class="v tnum">23.0 億</div><div class="k">兩者差＝隱含出售資產帳面值</div></div>
+    </div>
+    <div class="note">四筆交易均以公開資訊觀測站買賣雙方公告原文核對；南科五廠傳由記憶體廠接手，公司未公告，僅列傳聞不採計。</div>
+    </div>
+  </div>
+  <div class="wm">廠房變現</div>
+  <div class="foot"><div>群創光電 <b>3481</b> · 個股完整研究 第三號</div><div class="disclaimer">情境分析 · 非目標價 · 非投資建議</div></div>
+</section>
+
+<!-- 05 FOPLP 三層錢途 -->
+<section class="page">
+  <div class="inner">
+    <div><div class="sechead"><div><span class="secno">§5</span><span class="seclabel">半導體封裝</span></div><div class="pageno">05 / 10</div></div>
+    <h1 class="pagetitle">FOPLP 的三層樓：<br>現金流在一樓，故事在<span class="o">三樓</span></h1>
+    <div class="lede">群創的面板級封裝從 2019 年起與工研院合作起步。現在量產出貨的、正在認證的、還在驗證的，是三個可驗證度完全不同的樓層；公司累積營收只有「數億元」級，對照一年 2,267 億的營收，市場買的顯然不是現在的收入。</div>
+    <div class="stack">
+      <div class="stage">一樓 · 已量產</div><div class="truth">Chip-First 成熟製程封裝 2025 年第二季量產出貨。已證實的訂單：低軌衛星地面接收元件（公司證實為「國際大廠」；媒體引消息人士稱 SpaceX，公司未證實）。單一客戶專案、良率九成以上、產能滿載到 2026 年上半年。歐系大廠恩智浦、意法的訂單說法只有媒體單一來源。</div><div class="badge"><span class="chip orange">現金流 · 小</span></div>
+      <div class="stage">二樓 · 認證中</div><div class="truth">RDL-First 與玻璃通孔（TGV）：公司目標一到兩年內取得客戶認證，約 2027 到 2028 年開獎。這一層打通，先進封裝的單價與量才真正進場。</div><div class="badge"><span class="chip hollow">1–2 年開獎</span></div>
+      <div class="stage">三樓 · 驗證中</div><div class="truth">台積電首度公開與揖斐電、群創共同驗證玻璃基板用於下一代封裝平台 CoPoS：0.8mm 玻璃核心、85×110mm 大尺寸，翹曲改善 16%、電感降 42%。驗證不是訂單、更不是營收；時點掛在台積電的平台節奏，群創不可控。</div><div class="badge"><span class="chip dark">平台級想像</span></div>
+    </div>
+    <div class="quote"><p>「三層樓的可驗證度往上遞減、想像空間往上遞增。市場實際在為哪一層付錢，資料無法指認；能指認的是公司現金流還在一樓。」</p></div>
+    <div class="note">技術驗證數據為台積電對外揭露經媒體轉載；智慧財產歸屬（工研院合作衍生、TGV 專利）公司未揭露。</div>
+    </div>
+  </div>
+  <div class="wm">封裝轉型</div>
+  <div class="foot"><div>群創光電 <b>3481</b> · 個股完整研究 第三號</div><div class="disclaimer">情境分析 · 非目標價 · 非投資建議</div></div>
+</section>
+
+<!-- 06 CarUX × Pioneer -->
+<section class="page">
+  <div class="inner">
+    <div><div class="sechead"><div><span class="secno">§6</span><span class="seclabel">智慧座艙</span></div><div class="pageno">06 / 10</div></div>
+    <h1 class="pagetitle">用 <span class="o">1,636 億日圓</span>現金<br>把先鋒買進車用艙裡</h1>
+    <div class="lede">群創持股 90.67% 的子公司 CarUX，以股權價值 1,636 億日圓（約台幣 337 億）全現金收購日本先鋒（Pioneer）百分之百股權，2025-06-26（星期四）公告簽約、2025-12-01（星期一）完成股東變更。這是群創轉型的第二引擎：車用音響、多媒體與人機介面的客戶組合一次入袋。</div>
+    <div class="kpirow">
+      <div class="kpi"><div class="k">收購對價</div><div class="v tnum">¥1,636億</div><div class="s">全現金；價格按營運資金與淨負債調整</div></div>
+      <div class="kpi"><div class="k">群創對 CarUX 持股</div><div class="v tnum">90.67%</div><div class="s">2025 年報揭露 · 2025 年底基準</div></div>
+      <div class="kpi"><div class="k">賣方</div><div class="v" style="font-size:24px">WINDCREST</div><div class="s">非關係人交易</div></div>
+      <div class="kpi"><div class="k">美國上市計畫</div><div class="v" style="font-size:24px">延後中</div><div class="s">因整合收購案；重啟時點未公告</div></div>
+    </div>
+    <div class="rule"></div>
+    <div class="grid2">
+      <div class="card paper"><div class="ct">還沒開的三個盒子</div><div class="cb">收購溢價與商譽金額、Pioneer 併入的首期損益貢獻、資金來源結構，公司都還沒揭露，第二季財報附註是開箱點。「2025 年 12 月起併入報表」目前只有法說轉述，同樣待財報確認。</div></div>
+      <div class="card"><div class="ct">對估值的兩面刃</div><div class="cb">2026 上半年營收年增 16.1% 裡含 Pioneer 併表墊高，估成長時不宜當作有機動能外推。CarUX 若重啟美國上市且定價理想，是價值顯性化；若折價發行或稀釋，同一件事就轉成負向。本報告因輸入不足，不對 CarUX 單獨估值。</div></div>
+    </div>
+    <div class="timeline" style="margin-top:20px;">
+      <div class="tl hot"><div class="y">2025-06-26（四）</div><div class="e">公告簽約</div></div>
+      <div class="tl"><div class="y">2025 下半</div><div class="e">反壟斷與主管<br>機關程序</div></div>
+      <div class="tl hot"><div class="y">2025-12-01（一）</div><div class="e">完成股東變更</div></div>
+      <div class="tl"><div class="y">2025-12-10（三）</div><div class="e">澄清媒體財測</div></div>
+      <div class="tl hollow"><div class="y">2026-08 前後</div><div class="e">財報附註開箱：<br>商譽與併表貢獻</div></div>
+    </div>
+    <div class="note">交易條款以公開資訊觀測站公告原文與 Pioneer 官方完成公告核對；商譽與購價分攤未揭露前不入估值。</div>
+    </div>
+  </div>
+  <div class="wm">智慧座艙</div>
+  <div class="foot"><div>群創光電 <b>3481</b> · 個股完整研究 第三號</div><div class="disclaimer">情境分析 · 非目標價 · 非投資建議</div></div>
+</section>
+
+<!-- 07 河流天地板 -->
+<section class="page">
+  <div class="inner">
+    <div><div class="sechead"><div><span class="secno">§7</span><span class="seclabel">歷史河流帶</span></div><div class="pageno">07 / 10</div></div>
+    <h1 class="pagetitle">七年河流帶在 5 月被衝破：<br>單月從帶內跳到<span class="o">帶外一倍</span></h1>
+    <div class="lede">把每月底市值除以近十二個月營收，畫出七年 85 個月的河流（三次減資造成股數縮 24%，本報告用市值口徑修正）。2026 年 4 月它還在歷史帶內（0.80 倍），5 月跳到 1.69、6 月頂到 2.24，7 月 21 日收在 1.65：仍是七年中位數的 3.2 倍。</div>
+    <div class="kpirow">
+      <div class="kpi"><div class="k">七年帶 · 市值/年營收</div><div class="v tnum">0.31–0.74</div><div class="s">第 10 到第 90 百分位；隱含股價 9.5–22.7 元</div></div>
+      <div class="kpi"><div class="k">2021 缺貨潮極值</div><div class="v tnum">0.99</div><div class="s">隱含 30.2 元：七年窗內最貴的定價</div></div>
+      <div class="kpi"><div class="k">現在</div><div class="v tnum">1.65</div><div class="s">歷史第 90 百分位的 2.2 倍、缺貨潮極值的 1.7 倍</div></div>
+      <div class="kpi"><div class="k">破帶月</div><div class="v tnum">2026-05</div><div class="s">月頻資料只有兩個月在帶外，尚不足以判定結構性換檔</div></div>
+    </div>
+    <div class="rule"></div>
+    <div class="timeline">
+      <div class="tl"><div class="y">2026-01</div><div class="e">16.2 元起步<br>帶內 0.5 倍級</div></div>
+      <div class="tl hot"><div class="y">03-12 法說</div><div class="e">史上量 169 萬張<br>收 32.95 元</div></div>
+      <div class="tl"><div class="y">04 月</div><div class="e">回檔 23-24 元<br>仍在歷史帶內</div></div>
+      <div class="tl hot"><div class="y">05 月</div><div class="e">Q1 財報＋4 月自結公開<br>單月破七年帶</div></div>
+      <div class="tl hollow"><div class="y">06-24</div><div class="e">高點 72.6 元（2.24 倍）<br>而後回落三成</div></div>
+    </div>
+    <div class="alert"><b>誠實聲明：</b>5 月 4 日到 8 日的第一段上漲（24.8 到 29.4 元）發生在 Q1 財報公告之前，觸媒無法從公開資料指認。河流帶是歷史比較尺，不是支撐或壓力；帶外可以停留很久，也可以回得很快。</div>
+    </div>
+  </div>
+  <div class="wm">河流帶</div>
+  <div class="foot"><div>群創光電 <b>3481</b> · 個股完整研究 第三號</div><div class="disclaimer">情境分析 · 非目標價 · 非投資建議</div></div>
+</section>
+
+<!-- 08 DCF 三情境＋拆帳橋 -->
+<section class="page">
+  <div class="inner">
+    <div><div class="sechead"><div><span class="secno">§8</span><span class="seclabel">現金流三情境</span></div><div class="pageno">08 / 10</div></div>
+    <h1 class="pagetitle">50.7 元站在基準與樂觀之間：<br>已隱含<span class="o">轉型大半兌現</span></h1>
+    <div class="lede">現金流模型把賣廠利益與本業分開算：三筆已簽未完成的處分照完成度打折後放進資產橋，本業另走五年現金流。三情境的差別主要不是營收，是獲利率路徑與長期成長假設，而那正是最難驗證的兩件事。</div>
+    <div class="dcfscenario"><div class="name">保守</div><div class="value tnum">23.32</div><div class="desc">面板回落、本業回到小虧、處分只完成一半。與七年河流帶頂緣（22.7 元）數值相近，屬兩套獨立方法的並置，不是互相印證。</div><div class="tv"><div class="v tnum">67%</div><div class="k">終值占企業價值</div></div></div>
+    <div class="dcfscenario"><div class="name">基準</div><div class="value tnum">41.59</div><div class="desc">本業獲利率 2030 年走到 +2.5%、處分九成完成。現價高於基準 21.9%。</div><div class="tv"><div class="v tnum">74%</div><div class="k">終值占企業價值</div></div></div>
+    <div class="dcfscenario"><div class="name">樂觀</div><div class="value tnum">55.81</div><div class="desc">獲利率 2030 年拉到 +5.5%、長期成長 2%、處分全數完成。只比現價高 10.1%：假設全對，上檔一成。</div><div class="tv"><div class="v tnum">81%</div><div class="k">終值占企業價值</div></div></div>
+    <div class="soft-rule"></div>
+    <table class="t compact">
+      <tr><th style="width:34%">基準到樂觀的 14.2 元，拆開來看</th><th style="width:15%">元/股</th><th>兌現要看什麼</th></tr>
+      <tr><td><b>獲利率路徑</b>（+2.5%→+5.5%）</td><td class="tnum up">+11.31</td><td>RDL/TGV 認證後的實際單價與量；季度獲利率跨過基準路徑</td></tr>
+      <tr><td><b>長期成長上修</b>（1%→2%）</td><td class="tnum up">+5.43</td><td>沒有單獨開獎點：最不可驗證的一塊</td></tr>
+      <tr><td>營收成長＋短期動能＋處分完成</td><td class="tnum up">+1.55</td><td>月營收、交割公告（處分全完成也只多 0.2 元）</td></tr>
+      <tr><td><b>擴產的再投資成本</b></td><td class="tnum dn">−7.32</td><td>樂觀情境的資本支出更高，先吃掉現金流；讀故事必須同時讀成本</td></tr>
+      <tr><td>參數交互作用</td><td class="tnum">+3.25</td><td>多參數同時全開的複合效果，無法歸給單一組件</td></tr>
+    </table>
+    <div class="note">獲利率、成長率、稅率、終值成長均為未經公司驗證之情境假設；三情境值不是價格預測。模型與敏感度表全數經獨立重算，至 0.01 元吻合。</div>
+    </div>
+  </div>
+  <div class="wm">三情境</div>
+  <div class="foot"><div>群創光電 <b>3481</b> · 個股完整研究 第三號</div><div class="disclaimer">情境分析 · 非目標價 · 非投資建議</div></div>
+</section>
+
+<!-- 09 籌碼量價 -->
+<section class="page">
+  <div class="inner">
+    <div><div class="sechead"><div><span class="secno">§9</span><span class="seclabel">籌碼與量價</span></div><div class="pageno">09 / 10</div></div>
+    <h1 class="pagetitle">五月進場的人，<br>七月已在<span class="o">往外走</span></h1>
+    <div class="lede">外資 3、4 月先大賣 24.2 萬張（賣在起漲前），5 月追進把持股拉高 4.9 個百分點，6、7 月又吐回大半。千張大戶持股從 5 月中的 45.2% 一路降到 35.35% 的今年最低；融資餘額卻比年初多一倍還沒退。行為證據不符合任何一條佈局定義。</div>
+    <div class="kpirow">
+      <div class="kpi"><div class="k">外資持股走勢</div><div class="v tnum">25.7→21.6%</div><div class="s">5 月掃進、6-7 月倒出（TWSE 申報口徑）</div></div>
+      <div class="kpi"><div class="k">千張大戶</div><div class="v tnum">35.35%</div><div class="s">今年最低；5 月中高點 45.2% 一路下滑</div></div>
+      <div class="kpi"><div class="k">融資餘額</div><div class="v tnum">38.4萬張</div><div class="s">年初 21.5 萬張；高檔只退 16%</div></div>
+      <div class="kpi"><div class="k">近 20 日三大法人</div><div class="v tnum">−31.9萬張</div><div class="s">近 5 日投信再賣 7.0 萬張</div></div>
+    </div>
+    <div class="rule"></div>
+    <div class="grid2">
+      <div class="card"><div class="ct">動能讀數 · 2026-07-21（星期二）</div><div class="cb">收盤 50.7 元，在月線（63.0）下方 19.5%、僅高於季線（49.1）3.2%。當日量 31.7 萬張只有 20 日均量的 0.62 倍：反彈無量。季線支撐是時間衰減的，股價橫盤兩三週它就自己追上來，等於不跌也會破；解除警報的條件是放量收復月線，不是守住季線。</div></div>
+      <div class="card paper"><div class="ct">籌碼位移，只寫到證據為止</div><div class="cb">大戶與外資下降、融資高檔並存，與「槓桿散戶承接、下檔有斷頭鏈」的風險情境相容。但法人買賣超、股權分散表、融資餘額都不是逐筆交易對手資料，「誰把股票轉給誰」無法識別，本報告不做這種指認。</div></div>
+    </div>
+    <div class="note">法人買賣超原始單位為股，本頁已換算為張；外資申報持股與盤面買賣超為兩套口徑，僅對照不硬湊。讀數為單日時點觀察。</div>
+    </div>
+  </div>
+  <div class="wm">籌碼量價</div>
+  <div class="foot"><div>群創光電 <b>3481</b> · 個股完整研究 第三號</div><div class="disclaimer">情境分析 · 非目標價 · 非投資建議</div></div>
+</section>
+
+<!-- 10 開獎牌與方法限制 -->
+<section class="page">
+  <div class="inner">
+    <div><div class="sechead"><div><span class="secno">§10</span><span class="seclabel">開獎牌與方法</span></div><div class="pageno">10 / 10</div></div>
+    <h1 class="pagetitle">五張開獎牌，<br>最近的一張在 <span class="o">8 月</span></h1>
+    <div class="lede">這份研究的所有懸念都有明確的開獎方式。每張牌同時寫正反兩面：兌現長什麼樣、跳票長什麼樣。</div>
+    <table class="t compact">
+      <tr><th style="width:32%">開獎牌</th><th style="width:20%">時點</th><th style="width:24%">兌現的樣子</th><th>跳票的樣子</th></tr>
+      <tr><td><b>1 · 第二季財報＋法說</b>：4 月大賺的內容、三筆賣廠認列、本業連續性、先鋒商譽</td><td>約 2026 年 8 月（日期未公告）</td><td>本業連續轉正、認列如期</td><td>本業轉負、認列縮水遞延、商譽減損跡象</td></tr>
+      <tr><td><b>2 · 三筆處分完成公告</b></td><td>未公告</td><td>實際稅後數不低於預計</td><td>低於預計、附加費用、交割延宕</td></tr>
+      <tr><td><b>3 · RDL／TGV 客戶認證</b></td><td>約 2027-2028（依法說一到兩年目標推算）</td><td>具名客戶＋量產時點</td><td>時程跳票即敘事斷點</td></tr>
+      <tr><td><b>4 · 玻璃基板從驗證到量產採用</b></td><td>台積電平台節奏，群創不可控</td><td>具名採用＋商業條款；技術重申不算</td><td>平台改採他家或延後</td></tr>
+      <tr><td><b>5 · CarUX 重啟美國上市</b></td><td>未公告</td><td>遞件且定價理想</td><td>折價、稀釋、再延後</td></tr>
+    </table>
+    <div class="soft-rule"></div>
+    <div class="grid2">
+      <div class="card paper"><div class="ct">查了，但查不到的</div><div class="cb">工研院合作智財歸屬與 TGV 專利權利、10% 以下客戶名單、逐廠帳面價值與抵押限制、量化匯率敏感度（年報 141 頁查畢僅定性敘述）、封裝單價與合約條款、先鋒商譽。以上任何一項揭露，對應章節就要重寫。</div></div>
+      <div class="card"><div class="ct">方法一句話</div><div class="cb">全數以買賣雙方公告原文、年報、財報與交易所官方資料逐筆核對；估值模型與敏感度表經獨立重算至 0.01 元吻合、多輪交叉覆核逐條修正。媒體單一來源的說法全文標示，不作事實引用。</div></div>
+    </div>
+    <div class="quote"><p>「短期聽籌碼、中期聽財務兌現、長期用保守情境管部位上限。三層各管各的決策，別讓一層的訊號替另一層做主。」</p></div>
+    </div>
+  </div>
+  <div class="wm">開獎牌</div>
+  <div class="foot"><div>群創光電 <b>3481</b> · 個股完整研究 第三號</div><div class="disclaimer">情境分析 · 非目標價 · 非投資建議</div></div>
+</section>
+
+<!-- 封底 -->
+<section class="page back">
+  <img src="assets/wafer-2.png" alt="韭菜之聲">
+  <h2>韭菜之聲</h2>
+  <div class="meta">個股完整研究 · 第三號<br>群創光電 3481 · 2026-07-22（星期三）<br>資料截至 2026-07-21（星期二）收盤</div>
+  <div class="legal">本報告為個人研究筆記與觀念分享，非投資建議、非目標價、非買賣邀約。內文所有情境數字均為未經公司驗證之假設推演，實際結果可能顯著不同。引用資料以公開資訊觀測站、臺灣證券交易所、公司年報與法說會公開內容為準；媒體單一來源之說法均已標示。投資有風險，決策請自負其責。</div>
+  <div class="endfoot"><div>© 2026 韭菜之聲</div><div>追蹤私訊，索取完整研究</div></div>
+</section>
+
+</body>
+</html>

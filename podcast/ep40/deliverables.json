@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "episode": 40,
+  "slot": "fri",
+  "artifacts": {
+    "draft": "draft.md",
+    "title_and_description": "title-and-description.md",
+    "research": "research.md",
+    "rundown": "rundown.md",
+    "biaotai_scan": "biaotai-scan.json",
+    "frozen_calls": "frozen-calls.json",
+    "friday_carousel": {
+      "cover": "下週族群風向/EP40-下週族群風向-01-封面.png",
+      "reveal": "下週族群風向/EP40-下週族群風向-02-上週開獎.png",
+      "matrix": "下週族群風向/EP40-下週族群風向-03-籌碼矩陣.png",
+      "ranking": "下週族群風向/EP40-下週族群風向-04-排行.png"
+    },
+    "scoring_population": "scoring-population.json",
+    "published_calls": "published-calls.json",
+    "forecast_contracts": "forecast-contracts.json"
+  }
+}

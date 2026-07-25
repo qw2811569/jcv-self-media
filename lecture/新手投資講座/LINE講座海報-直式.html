@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>韭菜之聲 × legendflow｜LINE 直式講座海報</title>
+  <style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700;900&family=Noto+Sans+TC:wght@500;700;900&display=swap');
+@font-face{font-family:'Gloock';src:url('file:///Users/chenkuichen/.claude/skills/canvas-design/canvas-fonts/Gloock-Regular.ttf');}
+@font-face{font-family:'PlexMono';src:url('file:///Users/chenkuichen/.claude/skills/canvas-design/canvas-fonts/IBMPlexMono-Regular.ttf');}
+@font-face{font-family:'PlexMonoB';src:url('file:///Users/chenkuichen/.claude/skills/canvas-design/canvas-fonts/IBMPlexMono-Bold.ttf');}
+:root{--cream:#F4EEE1;--bone:#F8F5ED;--ink:#0B120E;--warm:#23201B;--orange:#EC662D;--line:#D8CDBA;--gloss:#6F665B;--micro:#A99A86}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{min-width:1080px;background:#CFC7B8}
+body{padding:40px;display:flex;flex-wrap:wrap;gap:40px;font-family:"Noto Sans TC","PingFang TC",sans-serif}
+.poster{position:relative;width:1080px;height:1440px;overflow:hidden;background:var(--cream)}
+.photo{position:absolute;inset:0;background:url('assets/speaker-stage-v1.png') center center/cover no-repeat}
+.brandbar{position:absolute;z-index:5;top:56px;left:62px;right:62px;height:50px;display:flex;align-items:center;justify-content:space-between}
+.brand-jcv{display:flex;align-items:center;gap:13px;color:var(--warm)}
+.sound{height:34px;display:flex;align-items:center;gap:5px}.sound i{display:block;width:5px;border-radius:4px;background:var(--orange)}
+.sound i:nth-child(1),.sound i:nth-child(7){height:13px}.sound i:nth-child(2),.sound i:nth-child(6){height:22px}.sound i:nth-child(3),.sound i:nth-child(5){height:30px}.sound i:nth-child(4){height:38px}
+.brand-jcv strong{font-family:"Noto Serif TC","Songti TC",serif;font-size:28px;font-weight:900;letter-spacing:3px;white-space:nowrap}
+.brandbar img{width:230px;height:auto}.cross{font-family:'PlexMonoB',monospace;font-size:17px;color:var(--micro);margin-left:18px}
+.brand-left{display:flex;align-items:center}
+
+/* Main forwarding poster */
+.main .copy-panel{position:absolute;z-index:3;left:0;top:0;bottom:0;width:57%;background:rgba(244,238,225,.95);padding:160px 56px 58px 62px;display:flex;flex-direction:column}
+.eyebrow{font-family:'PlexMonoB',monospace;font-size:19px;color:var(--orange);letter-spacing:2.5px}
+.audience{margin-top:28px;font-size:24px;font-weight:900;line-height:1.5;letter-spacing:1.5px;color:var(--gloss)}
+.audience strong{color:var(--orange)}
+.main h1{margin-top:32px;font-family:"Noto Serif TC","Songti TC",serif;font-size:82px;font-weight:900;line-height:1.18;letter-spacing:7px;color:var(--warm)}
+.main h1 em{display:block;color:var(--orange);font-style:normal}
+.main .sub{margin-top:28px;font-family:"Noto Serif TC","Songti TC",serif;font-size:29px;font-weight:700;line-height:1.62;letter-spacing:2px;color:var(--gloss)}
+.speaker-proof{margin-top:32px;padding:19px 0 18px;border-top:2px solid var(--line);border-bottom:2px solid var(--line)}
+.proof-kicker{display:flex;align-items:center;gap:11px;font-family:'PlexMonoB',monospace;font-size:13px;color:var(--gloss);letter-spacing:1.2px}.proof-kicker::before{content:'';width:28px;height:3px;background:var(--orange)}
+.proof-flow{margin-top:9px;display:flex;align-items:baseline;gap:13px;white-space:nowrap}.proof-flow .money{font-family:'Gloock',serif;font-size:42px;line-height:1;color:var(--warm)}.proof-flow .arrow{font-family:'PlexMonoB',monospace;font-size:24px;color:var(--orange)}
+.proof-result{margin-top:11px;display:flex;align-items:baseline;gap:18px;color:var(--orange)}.proof-result strong{font-family:'Gloock',serif;font-size:34px;line-height:1;font-weight:400}.proof-result span{font-family:'PlexMonoB',monospace;font-size:14px;letter-spacing:1px}
+.speaker-name{margin-top:20px;font-size:18px;font-weight:900;line-height:1.45;color:var(--warm)}
+.speaker-name span{font-weight:500;color:var(--gloss)}
+.main .offer{margin-top:auto;padding:22px 20px;border-left:5px solid var(--orange);background:rgba(236,102,45,.08)}
+.offer .small{font-family:'PlexMonoB',monospace;font-size:13px;color:var(--orange);letter-spacing:1px}.offer .big{margin-top:5px;font-family:"Noto Serif TC","Songti TC",serif;font-size:24px;font-weight:900;line-height:1.45;color:var(--warm)}.offer .big strong{color:var(--orange)}
+.main .event-info{margin-top:20px;font-size:15px;font-weight:700;line-height:1.5;color:var(--micro)}
+.main .photo-caption{position:absolute;z-index:5;right:45px;bottom:52px;padding:12px 18px;background:rgba(11,18,14,.86);color:var(--bone);font-size:15px;font-weight:700;letter-spacing:1px}
+
+/* Detail poster */
+.detail{background:var(--ink);color:var(--bone)}
+.detail .art-bg{position:absolute;z-index:1;inset:0;background:url('assets/voice-art-bg-v1.png') center center/cover no-repeat}
+.detail .art-shade{position:absolute;z-index:2;inset:0;background:rgba(9,18,15,.62)}
+.detail .brandbar{color:var(--bone)}.detail .brand-jcv{color:var(--bone)}
+.detail .content{position:absolute;z-index:4;left:64px;right:64px;top:168px;bottom:52px;padding:0;display:flex;flex-direction:column}
+.detail .tag{font-family:'PlexMonoB',monospace;font-size:17px;color:#F08A5E;letter-spacing:2px}
+.detail h2{margin-top:22px;max-width:780px;font-family:"Noto Serif TC","Songti TC",serif;font-size:76px;font-weight:900;line-height:1.2;letter-spacing:7px;color:var(--bone)}
+.detail h2 strong{color:#F08A5E}
+.detail .intro{margin-top:22px;max-width:760px;font-family:"Noto Serif TC","Songti TC",serif;font-size:27px;font-weight:700;line-height:1.6;letter-spacing:2px;color:#DDD4C4}
+.qa-list{margin-top:45px;width:72%;border-top:1px solid rgba(244,238,225,.48)}
+.qa{padding:21px 0;border-bottom:1px solid rgba(244,238,225,.34);display:grid;grid-template-columns:42px 1fr;gap:16px}.qa .n{font-family:'Gloock',serif;font-size:28px;color:#F08A5E}.qa p{font-family:"Noto Serif TC","Songti TC",serif;font-size:24px;font-weight:700;line-height:1.42;letter-spacing:2px;color:var(--bone)}
+.detail-bottom{margin-top:auto;display:grid;grid-template-columns:1.1fr .9fr;gap:38px;align-items:end}
+.about{padding-left:18px;border-left:4px solid #F08A5E}.about .k{font-family:'PlexMonoB',monospace;font-size:13px;color:#C4BAAA;letter-spacing:1px}.about .v{margin-top:8px;font-family:"Noto Serif TC","Songti TC",serif;font-size:22px;font-weight:700;line-height:1.55;color:var(--bone)}.about .v strong{color:#F08A5E}
+.detail-offer{padding:0 0 0 20px;border-left:1px solid rgba(244,238,225,.48)}.detail-offer .price{font-family:'Gloock',serif;font-size:54px;line-height:1;color:#F08A5E}.detail-offer .copy{margin-top:8px;font-size:17px;font-weight:700;line-height:1.5;color:var(--bone)}.detail-offer .copy strong{color:#F08A5E}
+.detail .foot{margin-top:32px;padding-top:18px;border-top:1px solid rgba(244,238,225,.34);display:flex;justify-content:space-between;font-size:14px;font-weight:700;color:#C4BAAA}
+  </style>
+</head>
+<body>
+  <section class="poster main" data-role="main">
+    <div class="photo" aria-hidden="true"></div>
+    <div class="copy-panel">
+      <div class="brandbar">
+        <div class="brand-left"><div class="brand-jcv"><span class="sound"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><strong>韭菜之聲</strong></div><span class="cross">×</span></div>
+        <img src="assets/legendflow-wordmark-ink.svg" alt="legendflow">
+      </div>
+      <div class="eyebrow">線下投資入門講座</div>
+      <p class="audience">給只買過 ETF、<strong>證券戶還沒開</strong>的人。</p>
+      <h1>股票到底<em>在買什麼？</em></h1>
+      <p class="sub">從一間公司在做什麼、股價是誰定的、人性在哪裡絆倒你，講到第一筆錢該怎麼分。</p>
+      <div class="speaker-proof">
+        <div class="proof-kicker">10 個月實戰紀錄</div>
+        <div class="proof-flow"><span class="money">NT$25K</span><span class="arrow">→</span><span class="money">NT$230K</span></div>
+        <div class="proof-result"><strong>資金規模 9.2×</strong><span>累積成長 +820%</span></div>
+      </div>
+      <p class="speaker-name">奎叔｜韭菜之聲主持人</p>
+      <div class="offer"><div class="small">現場加贈 · VALUE NT$799</div><div class="big">legendflow 持倉看板<br><strong>1 個月使用資格</strong></div></div>
+      <div class="event-info">日期・地點・報名方式｜請見主辦單位活動資訊</div>
+    </div>
+    <div class="photo-caption">奎叔｜韭菜之聲</div>
+  </section>
+
+  <section class="poster detail" data-role="detail">
+    <div class="art-bg" aria-hidden="true"></div><div class="art-shade" aria-hidden="true"></div>
+    <div class="brandbar">
+      <div class="brand-left"><div class="brand-jcv"><span class="sound"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><strong>韭菜之聲</strong></div><span class="cross">×</span></div>
+      <img src="assets/legendflow-wordmark-bone.svg" alt="legendflow">
+    </div>
+    <div class="content">
+      <div class="tag">給投資新手的第一堂課</div>
+      <h2><strong>先把這四件事</strong><br>弄懂。</h2>
+      <p class="intro">這堂從股票跟公司是什麼關係開始。<br>術語等你需要才學。</p>
+      <div class="qa-list">
+        <div class="qa"><div class="n">01</div><p>股價到底是誰定的？</p></div>
+        <div class="qa"><div class="n">02</div><p>董事長為什麼在意股價？</p></div>
+        <div class="qa"><div class="n">03</div><p>為什麼越怕賠，越容易做錯？</p></div>
+        <div class="qa"><div class="n">04</div><p>錢要怎麼分，才不會全卡在市場？</p></div>
+      </div>
+      <div class="detail-bottom">
+        <div class="about"><div class="k">課後怎麼練</div><div class="v">還沒開戶也能先建<strong>模擬持倉</strong>，回家照著練一個月。</div></div>
+        <div class="detail-offer"><div class="price">NT$799</div><div class="copy">現場加贈 legendflow 持倉看板<br><strong>1 個月使用資格</strong></div></div>
+      </div>
+      <div class="foot"><span>主講｜奎叔・韭菜之聲</span><span>日期・地點・報名方式｜請見主辦資訊</span></div>
+    </div>
+  </section>
+</body>
+</html>

@@ -1,0 +1,89 @@
+date,code,name,basket,foreign_shares,investment_trust_shares,dealer_shares,total_inst_shares,foreign_lots,investment_trust_lots,dealer_lots,total_inst_lots,source
+2026-06-15,1301,台塑,台塑四寶,11569449,0,585448,12154897,11569,0,585,12155,https://www.twse.com.tw/rwd/zh/fund/T86?date=20260615&selectType=ALLBUT0999&response=json
+2026-06-15,1303,南亞,台塑四寶,12310454,880000,917061,14107515,12310,880,917,14108,https://www.twse.com.tw/rwd/zh/fund/T86?date=20260615&selectType=ALLBUT0999&response=json
+2026-06-15,1326,台化,台塑四寶,11354081,0,1105719,12459800,11354,0,1106,12460,https://www.twse.com.tw/rwd/zh/fund/T86?date=20260615&selectType=ALLBUT0999&response=json
+2026-06-15,6505,台塑化,台塑四寶,1372870,0,135664,1508534,1373,0,136,1509,https://www.twse.com.tw/rwd/zh/fund/T86?date=20260615&selectType=ALLBUT0999&response=json
+2026-06-15,2408,南亞科,集團科技股,-6507054,1251674,-187298,-5442678,-6507,1252,-187,-5443,https://www.twse.com.tw/rwd/zh/fund/T86?date=20260615&selectType=ALLBUT0999&response=json
+2026-06-15,8046,南電,集團科技股,3402512,-410000,-93921,2898591,3403,-410,-94,2899,https://www.twse.com.tw/rwd/zh/fund/T86?date=20260615&selectType=ALLBUT0999&response=json
+2026-06-15,3532,台勝科,集團科技股,7143,0,-127458,-120315,7,0,-127,-120,https://www.twse.com.tw/rwd/zh/fund/T86?date=20260615&selectType=ALLBUT0999&response=json
+2026-06-15,1434,福懋,集團其他,1063380,0,54966,1118346,1063,0,55,1118,https://www.twse.com.tw/rwd/zh/fund/T86?date=20260615&selectType=ALLBUT0999&response=json
+2026-06-16,1301,台塑,台塑四寶,5010079,-881,-366978,4642220,5010,-1,-367,4642,https://www.twse.com.tw/rwd/zh/fund/T86?date=20260616&selectType=ALLBUT0999&response=json
+2026-06-16,1303,南亞,台塑四寶,11392303,-385854,-755091,10251358,11392,-386,-755,10251,https://www.twse.com.tw/rwd/zh/fund/T86?date=20260616&selectType=ALLBUT0999&response=json
+2026-06-16,1326,台化,台塑四寶,12642731,0,239130,12881861,12643,0,239,12882,https://www.twse.com.tw/rwd/zh/fund/T86?date=20260616&selectType=ALLBUT0999&response=json
+2026-06-16,6505,台塑化,台塑四寶,1081038,-8788,44937,1117187,1081,-9,45,1117,https://www.twse.com.tw/rwd/zh/fund/T86?date=20260616&selectType=ALLBUT0999&response=json
+2026-06-16,2408,南亞科,集團科技股,46936671,5807775,95412,52839858,46937,5808,95,52840,https://www.twse.com.tw/rwd/zh/fund/T86?date=20260616&selectType=ALLBUT0999&response=json
+2026-06-16,8046,南電,集團科技股,2623901,124476,213663,2962040,2624,124,214,2962,https://www.twse.com.tw/rwd/zh/fund/T86?date=20260616&selectType=ALLBUT0999&response=json
+2026-06-16,3532,台勝科,集團科技股,196999,146000,-28951,314048,197,146,-29,314,https://www.twse.com.tw/rwd/zh/fund/T86?date=20260616&selectType=ALLBUT0999&response=json
+2026-06-16,1434,福懋,集團其他,921293,0,4665,925958,921,0,5,926,https://www.twse.com.tw/rwd/zh/fund/T86?date=20260616&selectType=ALLBUT0999&response=json
+2026-06-17,1301,台塑,台塑四寶,5934505,-6762,34662,5962405,5935,-7,35,5962,https://www.twse.com.tw/rwd/zh/fund/T86?date=20260617&selectType=ALLBUT0999&response=json
+2026-06-17,1303,南亞,台塑四寶,19476048,-56319,1124865,20544594,19476,-56,1125,20545,https://www.twse.com.tw/rwd/zh/fund/T86?date=20260617&selectType=ALLBUT0999&response=json
+2026-06-17,1326,台化,台塑四寶,8280490,0,-596908,7683582,8280,0,-597,7684,https://www.twse.com.tw/rwd/zh/fund/T86?date=20260617&selectType=ALLBUT0999&response=json
+2026-06-17,6505,台塑化,台塑四寶,-1336597,9179,-373689,-1701107,-1337,9,-374,-1701,https://www.twse.com.tw/rwd/zh/fund/T86?date=20260617&selectType=ALLBUT0999&response=json
+2026-06-17,2408,南亞科,集團科技股,4145978,2241034,646365,7033377,4146,2241,646,7033,https://www.twse.com.tw/rwd/zh/fund/T86?date=20260617&selectType=ALLBUT0999&response=json
+2026-06-17,8046,南電,集團科技股,-1637366,-2327000,97141,-3867225,-1637,-2327,97,-3867,https://www.twse.com.tw/rwd/zh/fund/T86?date=20260617&selectType=ALLBUT0999&response=json
+2026-06-17,3532,台勝科,集團科技股,-245094,807000,-516718,45188,-245,807,-517,45,https://www.twse.com.tw/rwd/zh/fund/T86?date=20260617&selectType=ALLBUT0999&response=json
+2026-06-17,1434,福懋,集團其他,34895,0,-3000,31895,35,0,-3,32,https://www.twse.com.tw/rwd/zh/fund/T86?date=20260617&selectType=ALLBUT0999&response=json
+2026-06-18,1301,台塑,台塑四寶,142290326,-107362798,375053,35302581,142290,-107363,375,35303,https://www.twse.com.tw/rwd/zh/fund/T86?date=20260618&selectType=ALLBUT0999&response=json
+2026-06-18,1303,南亞,台塑四寶,4408573,331086,-56683,4682976,4409,331,-57,4683,https://www.twse.com.tw/rwd/zh/fund/T86?date=20260618&selectType=ALLBUT0999&response=json
+2026-06-18,1326,台化,台塑四寶,428520,1755000,437468,2620988,429,1755,437,2621,https://www.twse.com.tw/rwd/zh/fund/T86?date=20260618&selectType=ALLBUT0999&response=json
+2026-06-18,6505,台塑化,台塑四寶,3813660,132776,-115758,NaN,3814,133,-116,NaN,https://www.twse.com.tw/rwd/zh/fund/T86?date=20260618&selectType=ALLBUT0999&response=json
+2026-06-18,2408,南亞科,集團科技股,-5297426,13354963,305795,8363332,-5297,13355,306,8363,https://www.twse.com.tw/rwd/zh/fund/T86?date=20260618&selectType=ALLBUT0999&response=json
+2026-06-18,8046,南電,集團科技股,-5808053,4790463,120884,-896706,-5808,4790,121,-897,https://www.twse.com.tw/rwd/zh/fund/T86?date=20260618&selectType=ALLBUT0999&response=json
+2026-06-18,3532,台勝科,集團科技股,-281921,307000,-148448,-123369,-282,307,-148,-123,https://www.twse.com.tw/rwd/zh/fund/T86?date=20260618&selectType=ALLBUT0999&response=json
+2026-06-18,1434,福懋,集團其他,973143,0,4000,NaN,973,0,4,NaN,https://www.twse.com.tw/rwd/zh/fund/T86?date=20260618&selectType=ALLBUT0999&response=json
+2026-06-22,1301,台塑,台塑四寶,16495001,-104280,937642,17328363,16495,-104,938,17328,https://www.twse.com.tw/rwd/zh/fund/T86?date=20260622&selectType=ALLBUT0999&response=json
+2026-06-22,1303,南亞,台塑四寶,-5341770,3716000,310946,-1314824,-5342,3716,311,-1315,https://www.twse.com.tw/rwd/zh/fund/T86?date=20260622&selectType=ALLBUT0999&response=json
+2026-06-22,1326,台化,台塑四寶,10088805,-988,861760,10949577,10089,-1,862,10950,https://www.twse.com.tw/rwd/zh/fund/T86?date=20260622&selectType=ALLBUT0999&response=json
+2026-06-22,6505,台塑化,台塑四寶,-278003,6000,92203,-179800,-278,6,92,-180,https://www.twse.com.tw/rwd/zh/fund/T86?date=20260622&selectType=ALLBUT0999&response=json
+2026-06-22,2408,南亞科,集團科技股,9625608,4046000,1855502,15527110,9626,4046,1856,15527,https://www.twse.com.tw/rwd/zh/fund/T86?date=20260622&selectType=ALLBUT0999&response=json
+2026-06-22,8046,南電,集團科技股,-2620417,-3241738,400641,-5461514,-2620,-3242,401,-5462,https://www.twse.com.tw/rwd/zh/fund/T86?date=20260622&selectType=ALLBUT0999&response=json
+2026-06-22,3532,台勝科,集團科技股,32916,0,55100,88016,33,0,55,88,https://www.twse.com.tw/rwd/zh/fund/T86?date=20260622&selectType=ALLBUT0999&response=json
+2026-06-22,1434,福懋,集團其他,1462975,-1000,5885,1467860,1463,-1,6,1468,https://www.twse.com.tw/rwd/zh/fund/T86?date=20260622&selectType=ALLBUT0999&response=json
+2026-06-23,1301,台塑,台塑四寶,-5531611,8000,-848967,-6372578,-5532,8,-849,-6373,https://www.twse.com.tw/rwd/zh/fund/T86?date=20260623&selectType=ALLBUT0999&response=json
+2026-06-23,1303,南亞,台塑四寶,-16414621,40655919,-1268137,22973161,-16415,40656,-1268,22973,https://www.twse.com.tw/rwd/zh/fund/T86?date=20260623&selectType=ALLBUT0999&response=json
+2026-06-23,1326,台化,台塑四寶,-11592217,6000,-849710,-12435927,-11592,6,-850,-12436,https://www.twse.com.tw/rwd/zh/fund/T86?date=20260623&selectType=ALLBUT0999&response=json
+2026-06-23,6505,台塑化,台塑四寶,-1816683,35447,140633,-1640603,-1817,35,141,-1641,https://www.twse.com.tw/rwd/zh/fund/T86?date=20260623&selectType=ALLBUT0999&response=json
+2026-06-23,2408,南亞科,集團科技股,-23554786,15734608,-1621599,-9441777,-23555,15735,-1622,-9442,https://www.twse.com.tw/rwd/zh/fund/T86?date=20260623&selectType=ALLBUT0999&response=json
+2026-06-23,8046,南電,集團科技股,11482025,746083,438918,12667026,11482,746,439,12667,https://www.twse.com.tw/rwd/zh/fund/T86?date=20260623&selectType=ALLBUT0999&response=json
+2026-06-23,3532,台勝科,集團科技股,55737,300,71684,127721,56,0,72,128,https://www.twse.com.tw/rwd/zh/fund/T86?date=20260623&selectType=ALLBUT0999&response=json
+2026-06-23,1434,福懋,集團其他,1787330,0,-6953,1780377,1787,0,-7,1780,https://www.twse.com.tw/rwd/zh/fund/T86?date=20260623&selectType=ALLBUT0999&response=json
+2026-06-24,1301,台塑,台塑四寶,20646302,-1000,1163606,21808908,20646,-1,1164,21809,EP33 verified fallback; TWSE T86 intermittently returned duplicated 2026-06-18 rows during rerun
+2026-06-24,1303,南亞,台塑四寶,-19380665,18072000,6445,-1302220,-19381,18072,6,-1302,EP33 verified fallback; TWSE T86 intermittently returned duplicated 2026-06-18 rows during rerun
+2026-06-24,1326,台化,台塑四寶,20604701,0,867080,21471781,20605,0,867,21472,EP33 verified fallback; TWSE T86 intermittently returned duplicated 2026-06-18 rows during rerun
+2026-06-24,6505,台塑化,台塑四寶,3879657,-205000,-292907,3381750,3880,-205,-293,3382,EP33 verified fallback; TWSE T86 intermittently returned duplicated 2026-06-18 rows during rerun
+2026-06-24,2408,南亞科,集團科技股,-20242569,13077000,15023,-7150546,-20243,13077,15,-7151,EP33 verified fallback; TWSE T86 intermittently returned duplicated 2026-06-18 rows during rerun
+2026-06-24,8046,南電,集團科技股,3229117,577000,367624,4173741,3229,577,368,4174,EP33 verified fallback; TWSE T86 intermittently returned duplicated 2026-06-18 rows during rerun
+2026-06-24,3532,台勝科,集團科技股,14401,0,12018,26419,14,0,12,26,EP33 verified fallback; TWSE T86 intermittently returned duplicated 2026-06-18 rows during rerun
+2026-06-24,1434,福懋,集團其他,2547720,0,-2209,2545511,2548,0,-2,2546,EP33 verified fallback; TWSE T86 intermittently returned duplicated 2026-06-18 rows during rerun
+2026-06-25,1301,台塑,台塑四寶,39475499,0,-7754,39467745,39475,0,-8,39468,https://www.twse.com.tw/rwd/zh/fund/T86?date=20260625&selectType=ALLBUT0999&response=json
+2026-06-25,1303,南亞,台塑四寶,-6802796,11009450,892044,5098698,-6803,11009,892,5099,https://www.twse.com.tw/rwd/zh/fund/T86?date=20260625&selectType=ALLBUT0999&response=json
+2026-06-25,1326,台化,台塑四寶,5900123,0,477329,6377452,5900,0,477,6377,https://www.twse.com.tw/rwd/zh/fund/T86?date=20260625&selectType=ALLBUT0999&response=json
+2026-06-25,6505,台塑化,台塑四寶,3925278,-240705,-150619,3533954,3925,-241,-151,3534,https://www.twse.com.tw/rwd/zh/fund/T86?date=20260625&selectType=ALLBUT0999&response=json
+2026-06-25,2408,南亞科,集團科技股,-10245685,15911000,173455,5838770,-10246,15911,173,5839,https://www.twse.com.tw/rwd/zh/fund/T86?date=20260625&selectType=ALLBUT0999&response=json
+2026-06-25,8046,南電,集團科技股,4302579,485000,297305,5084884,4303,485,297,5085,https://www.twse.com.tw/rwd/zh/fund/T86?date=20260625&selectType=ALLBUT0999&response=json
+2026-06-25,3532,台勝科,集團科技股,-4236,-1000,26552,21316,-4,-1,27,21,https://www.twse.com.tw/rwd/zh/fund/T86?date=20260625&selectType=ALLBUT0999&response=json
+2026-06-25,1434,福懋,集團其他,1954880,0,0,1954880,1955,0,0,1955,https://www.twse.com.tw/rwd/zh/fund/T86?date=20260625&selectType=ALLBUT0999&response=json
+2026-06-26,1301,台塑,台塑四寶,-23336273,0,-1596407,-24932680,-23336,0,-1596,-24933,https://www.twse.com.tw/rwd/zh/fund/T86?date=20260626&selectType=ALLBUT0999&response=json
+2026-06-26,1303,南亞,台塑四寶,-1013815,3627959,-3914654,-1300510,-1014,3628,-3915,-1301,https://www.twse.com.tw/rwd/zh/fund/T86?date=20260626&selectType=ALLBUT0999&response=json
+2026-06-26,1326,台化,台塑四寶,-18102782,0,-1147600,-19250382,-18103,0,-1148,-19250,https://www.twse.com.tw/rwd/zh/fund/T86?date=20260626&selectType=ALLBUT0999&response=json
+2026-06-26,6505,台塑化,台塑四寶,1171839,49223,131465,1352527,1172,49,131,1353,https://www.twse.com.tw/rwd/zh/fund/T86?date=20260626&selectType=ALLBUT0999&response=json
+2026-06-26,2408,南亞科,集團科技股,-519501,3698373,-2642269,536603,-520,3698,-2642,537,https://www.twse.com.tw/rwd/zh/fund/T86?date=20260626&selectType=ALLBUT0999&response=json
+2026-06-26,8046,南電,集團科技股,3130115,3280042,-843018,5567139,3130,3280,-843,5567,https://www.twse.com.tw/rwd/zh/fund/T86?date=20260626&selectType=ALLBUT0999&response=json
+2026-06-26,3532,台勝科,集團科技股,-60597,0,53036,-7561,-61,0,53,-8,https://www.twse.com.tw/rwd/zh/fund/T86?date=20260626&selectType=ALLBUT0999&response=json
+2026-06-26,1434,福懋,集團其他,-365970,0,-9197,-375167,-366,0,-9,-375,https://www.twse.com.tw/rwd/zh/fund/T86?date=20260626&selectType=ALLBUT0999&response=json
+2026-06-29,1301,台塑,台塑四寶,5987870,-10000,-1852,5976018,5988,-10,-2,5976,https://www.twse.com.tw/rwd/zh/fund/T86?date=20260629&selectType=ALLBUT0999&response=json
+2026-06-29,1303,南亞,台塑四寶,-625937,7505877,-1269880,5610060,-626,7506,-1270,5610,https://www.twse.com.tw/rwd/zh/fund/T86?date=20260629&selectType=ALLBUT0999&response=json
+2026-06-29,1326,台化,台塑四寶,-1571872,-7000,88490,-1490382,-1572,-7,88,-1490,https://www.twse.com.tw/rwd/zh/fund/T86?date=20260629&selectType=ALLBUT0999&response=json
+2026-06-29,6505,台塑化,台塑四寶,1841079,28670,-100292,1769457,1841,29,-100,1769,https://www.twse.com.tw/rwd/zh/fund/T86?date=20260629&selectType=ALLBUT0999&response=json
+2026-06-29,2408,南亞科,集團科技股,-2700682,3370159,-2832625,-2163148,-2701,3370,-2833,-2163,https://www.twse.com.tw/rwd/zh/fund/T86?date=20260629&selectType=ALLBUT0999&response=json
+2026-06-29,8046,南電,集團科技股,2358882,1906125,44003,4309010,2359,1906,44,4309,https://www.twse.com.tw/rwd/zh/fund/T86?date=20260629&selectType=ALLBUT0999&response=json
+2026-06-29,3532,台勝科,集團科技股,111043,0,-23989,87054,111,0,-24,87,https://www.twse.com.tw/rwd/zh/fund/T86?date=20260629&selectType=ALLBUT0999&response=json
+2026-06-29,1434,福懋,集團其他,306690,-3000,6000,309690,307,-3,6,310,https://www.twse.com.tw/rwd/zh/fund/T86?date=20260629&selectType=ALLBUT0999&response=json
+2026-06-30,1301,台塑,台塑四寶,7914255,0,676109,8590364,7914,0,676,8590,https://www.twse.com.tw/rwd/zh/fund/T86?date=20260630&selectType=ALLBUT0999&response=json
+2026-06-30,1303,南亞,台塑四寶,4065227,3288000,488607,7841834,4065,3288,489,7842,https://www.twse.com.tw/rwd/zh/fund/T86?date=20260630&selectType=ALLBUT0999&response=json
+2026-06-30,1326,台化,台塑四寶,-3272347,0,322967,-2949380,-3272,0,323,-2949,https://www.twse.com.tw/rwd/zh/fund/T86?date=20260630&selectType=ALLBUT0999&response=json
+2026-06-30,6505,台塑化,台塑四寶,-241686,0,-122260,-363946,-242,0,-122,-364,https://www.twse.com.tw/rwd/zh/fund/T86?date=20260630&selectType=ALLBUT0999&response=json
+2026-06-30,2408,南亞科,集團科技股,-18345212,749000,-1164297,-18760509,-18345,749,-1164,-18761,https://www.twse.com.tw/rwd/zh/fund/T86?date=20260630&selectType=ALLBUT0999&response=json
+2026-06-30,8046,南電,集團科技股,-676369,205000,297499,-173870,-676,205,297,-174,https://www.twse.com.tw/rwd/zh/fund/T86?date=20260630&selectType=ALLBUT0999&response=json
+2026-06-30,3532,台勝科,集團科技股,-37001,0,-11691,-48692,-37,0,-12,-49,https://www.twse.com.tw/rwd/zh/fund/T86?date=20260630&selectType=ALLBUT0999&response=json
+2026-06-30,1434,福懋,集團其他,-157000,0,-5000,-162000,-157,0,-5,-162,https://www.twse.com.tw/rwd/zh/fund/T86?date=20260630&selectType=ALLBUT0999&response=json

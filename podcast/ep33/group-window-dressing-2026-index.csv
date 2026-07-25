@@ -1,0 +1,9 @@
+year,code,name,basket,window,start_date,end_date,start_close,end_close,return_pct,source
+2026,發行量加權股價指數,發行量加權股價指數,index,6/15→6/30,2026-06-15,2026-06-30,45396.99,46125.91,1.6057,TWSE MI_INDEX index table live fetch
+2026,發行量加權股價指數,發行量加權股價指數,index,6/20→6/30,2026-06-22,2026-06-30,47741.51,46125.91,-3.3841,TWSE MI_INDEX index table live fetch
+2026,塑膠類指數,塑膠類指數,index,6/15→6/30,2026-06-15,2026-06-30,230.98,294.46,27.4829,TWSE MI_INDEX index table live fetch
+2026,塑膠類指數,塑膠類指數,index,6/20→6/30,2026-06-22,2026-06-30,278.68,294.46,5.6624,TWSE MI_INDEX index table live fetch
+2026,電子零組件類指數,電子零組件類指數,index,6/15→6/30,2026-06-15,2026-06-30,983.92,999.74,1.6079,TWSE MI_INDEX index table live fetch
+2026,電子零組件類指數,電子零組件類指數,index,6/20→6/30,2026-06-22,2026-06-30,1030.59,999.74,-2.9934,TWSE MI_INDEX index table live fetch
+2026,半導體類指數,半導體類指數,index,6/15→6/30,2026-06-15,2026-06-30,1538.77,1571.57,2.1316,TWSE MI_INDEX index table live fetch
+2026,半導體類指數,半導體類指數,index,6/20→6/30,2026-06-22,2026-06-30,1636.92,1571.57,-3.9923,TWSE MI_INDEX index table live fetch

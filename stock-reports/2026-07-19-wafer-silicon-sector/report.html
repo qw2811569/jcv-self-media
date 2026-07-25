@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<title>矽晶圓四雄 · 族群完整研究</title>
+<style>
+@font-face { font-family:'Gloock'; src:url('assets/Gloock.ttf') format('truetype'); }
+:root{
+  --cream:#F4EFE4; --ink:#1A1714; --ink2:#3A352E; --grey:#8A8378; --line:#D8D0BF;
+  --orange:#E8500F; --orange-soft:#F0A26B; --dark:#14100C; --card:#EDE6D6;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+@page{size:1080px 1527px;margin:0;}
+@media print{html,body{background:none;}.page{margin:0;}}
+.page:last-child{page-break-after:auto;}
+html,body{background:#555;}
+.page{
+  width:1080px;height:1527px;position:relative;overflow:hidden;
+  background:var(--cream);color:var(--ink);
+  font-family:'Noto Sans TC','PingFang TC',sans-serif;
+  page-break-after:always;margin:0 auto;
+}
+.serif{font-family:'Source Han Serif TC','Songti TC',serif;}
+.gloock{font-family:'Gloock','Songti TC',serif;}
+
+/* ========== 共用內頁骨架 ========== */
+.inner{padding:64px 72px 56px;}
+.sechead{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px;}
+.secno{font-family:'Gloock',serif;color:var(--orange);font-size:30px;}
+.seclabel{color:var(--grey);font-size:19px;letter-spacing:.35em;margin-left:12px;}
+.pageno{color:var(--grey);font-size:19px;letter-spacing:.12em;}
+h1.pagetitle{font-family:'Source Han Serif TC',serif;font-weight:900;font-size:62px;line-height:1.18;letter-spacing:.01em;margin:6px 0 18px;}
+h1 .o{color:var(--orange);}
+p.lede{font-size:21.5px;line-height:1.72;color:var(--ink2);margin-bottom:30px;}
+.wm{position:absolute;right:34px;bottom:120px;writing-mode:vertical-rl;
+  font-family:'Source Han Serif TC',serif;font-weight:900;font-size:120px;color:rgba(26,23,20,.055);letter-spacing:.18em;}
+.foot{position:absolute;left:72px;right:72px;bottom:40px;display:flex;justify-content:space-between;
+  color:var(--grey);font-size:16.5px;}
+.foot b{color:var(--ink2);font-weight:700;}
+
+/* 三欄羅馬卡 */
+.roman3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0;margin:8px 0 26px;}
+.roman3>div{padding:0 26px;border-left:1px solid var(--line);}
+.roman3>div:first-child{border-left:none;padding-left:0;}
+.rn{font-family:'Gloock',serif;font-style:italic;color:var(--orange);font-size:30px;margin-bottom:8px;}
+.rt{font-size:22.5px;font-weight:900;margin-bottom:8px;}
+.rd{font-size:18.5px;line-height:1.66;color:var(--ink2);}
+
+/* 表格 */
+table.t{width:100%;border-collapse:collapse;table-layout:fixed;}
+table.t th{font-size:17px;color:var(--grey);font-weight:700;text-align:left;padding:0 10px 10px;border-bottom:2.5px solid var(--ink);}
+table.t td{font-size:18.5px;line-height:1.5;padding:16px 10px;border-bottom:1px solid var(--line);vertical-align:middle;}
+table.t tr:last-child td{border-bottom:none;}
+.tnum{font-variant-numeric:tabular-nums;white-space:nowrap;}
+.stock{font-family:'Source Han Serif TC',serif;font-weight:900;font-size:24px;}
+.code{color:var(--grey);font-size:16.5px;margin-left:6px;font-weight:400;}
+.up{color:var(--orange);font-weight:700;}
+.dn{color:#6B655B;font-weight:700;}
+.big-o{color:var(--orange);font-weight:900;}
+
+/* 引言帶 */
+.quote{border-left:6px solid var(--orange);padding:6px 0 6px 26px;margin-top:26px;}
+.quote p{font-family:'Source Han Serif TC',serif;font-weight:700;font-style:italic;font-size:26px;line-height:1.62;}
+.quote .o{color:var(--orange);}
+
+/* chips */
+.chip{display:inline-block;border-radius:8px;padding:4px 14px;font-size:17px;font-weight:900;letter-spacing:.06em;white-space:nowrap;}
+.chip.orange{background:var(--orange-soft);color:#5A2506;background:linear-gradient(0deg,#F2A961,#F2A961);}
+.chip.hollow{border:2px solid var(--ink2);color:var(--ink2);}
+.chip.greyed{background:#DCD5C5;color:#5B554A;}
+
+/* KPI 卡 */
+.kpirow{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:4px 0 26px;}
+.kpi{background:var(--card);border-radius:14px;padding:18px 20px;}
+.kpi .k{color:var(--grey);font-size:16.5px;margin-bottom:6px;}
+.kpi .v{font-family:'Gloock','Source Han Serif TC',serif;font-size:34px;line-height:1.1;}
+.kpi .v.small{font-size:26px;padding-top:5px;}
+.kpi .s{color:var(--ink2);font-size:15.5px;margin-top:6px;line-height:1.45;}
+
+/* ========== P1 封面 ========== */
+.cover{background:var(--dark);color:#F2EBDD;}
+.cover .top{display:flex;justify-content:space-between;padding:56px 64px 0;}
+.cover .brand{font-weight:900;font-size:24px;letter-spacing:.06em;}
+.cover .brand span{color:#9A917F;font-weight:400;font-size:20px;margin-left:10px;}
+.cover .date{font-family:'Gloock',serif;font-size:24px;color:#C9BFA9;letter-spacing:.08em;}
+.cover .coverbg{position:absolute;inset:0;z-index:0;}
+.cover .coverbg img{width:100%;height:100%;object-fit:cover;object-position:center 30%;}
+.cover .coverbg .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,16,12,.10) 0%,rgba(20,16,12,.16) 26%,rgba(20,16,12,.38) 38%,rgba(20,16,12,.80) 50%,rgba(20,16,12,.95) 60%,#14100C 70%);}
+.cover .top,.cover .serieslabel,.cover h1,.cover .sub,.cover .list,.cover .foot2{position:relative;z-index:1;}
+.cover .serieslabel{color:var(--orange);font-weight:900;font-size:21px;letter-spacing:.42em;padding:0 64px;margin-top:568px;}
+.cover h1{font-family:'Source Han Serif TC',serif;font-weight:900;font-size:92px;line-height:1.14;padding:10px 64px 0;letter-spacing:.015em;text-shadow:0 2px 24px rgba(0,0,0,.45);}
+.cover h1 .x{font-family:'Gloock',serif;color:var(--orange);font-size:70px;}
+.cover .sub{padding:18px 64px 0;font-size:20px;line-height:1.74;color:#D9D1C0;max-width:930px;}
+.cover .list{margin:28px 64px 0;border-top:1px solid rgba(242,235,221,.22);}
+.cover .row{display:grid;grid-template-columns:86px 150px 150px 1fr;align-items:center;gap:8px;
+  padding:11.5px 0;border-bottom:1px solid rgba(242,235,221,.16);}
+.cover .row .c{color:#8F8672;font-size:19px;font-variant-numeric:tabular-nums;}
+.cover .row .n{font-family:'Source Han Serif TC',serif;font-weight:900;font-size:31px;}
+.cover .row .d{font-size:18px;line-height:1.5;color:#CFC7B4;}
+.cover .foot2{position:absolute;left:64px;right:64px;bottom:42px;color:#C9BFA9;font-size:18px;line-height:1.7;}
+.cover .foot2 b{color:#C9BFA9;}
+.chip.dk-orange{background:#E8853B;color:#20130A;}
+.chip.dk-hollow{border:1.6px solid #7E7663;color:#BDB49F;background:transparent;}
+
+/* wafer art */
+.waferwrap{position:relative;width:100%;height:100%;}
+.waferwrap svg{position:absolute;top:-40px;left:50%;transform:translateX(-50%);}
+
+/* ========== P2 結論 ========== */
+.verdict td .why{font-size:15.5px;color:var(--ink2);line-height:1.46;}
+.verdict td{padding:8px 10px;}
+.verdict td .kill{font-size:15.5px;color:#8A4A22;line-height:1.48;margin-top:5px;}
+.verdict td .kill b{color:var(--orange);}
+
+/* ========== P3 循環 ========== */
+.cycle-grid{display:grid;grid-template-columns:500px 1fr;gap:30px;align-items:start;}
+.timeline{display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin:30px 0 4px;position:relative;}
+.timeline:before{content:'';position:absolute;left:4%;right:4%;top:11px;height:3px;background:var(--line);}
+.tl{position:relative;text-align:center;padding-top:30px;}
+.tl:before{content:'';position:absolute;top:4px;left:50%;transform:translateX(-50%);width:16px;height:16px;border-radius:50%;background:#B7AE9A;}
+.tl.hot:before{background:var(--orange);}
+.tl.hollow:before{background:var(--cream);border:3px solid var(--orange);}
+.tl .y{font-family:'Gloock',serif;font-size:19px;}
+.tl .e{font-size:15.5px;color:var(--ink2);line-height:1.45;margin-top:2px;}
+.mini-t th{font-size:16px;}
+.mini-t td{font-size:18px;padding:12px 10px;}
+.barrow{display:flex;align-items:center;gap:10px;margin:10px 0;}
+.barrow .lab{width:96px;font-size:17px;color:var(--ink2);white-space:nowrap;}
+.barrow .bar{height:26px;border-radius:5px;}
+.barrow .dot{width:14px;height:14px;border-radius:50%;flex:0 0 auto;}
+.barrow .val{font-size:17px;font-weight:700;white-space:nowrap;}
+
+/* ========== P5 估值 ========== */
+.dcfband{margin:14px 0 8px;}
+.dcfrow{display:grid;grid-template-columns:146px 1fr 228px;gap:16px;align-items:center;margin:18px 0;}
+.track{position:relative;height:76px;}
+.track .rail{position:absolute;top:24px;left:0;right:0;height:8px;background:#DCD4C2;border-radius:4px;}
+.track .range{position:absolute;top:22px;height:12px;background:linear-gradient(90deg,#C9BFa5,#B5AA8D);border-radius:6px;}
+.track .base{position:absolute;top:14px;width:4px;height:28px;background:var(--ink);border-radius:2px;}
+.track .px{position:absolute;top:6px;width:0;height:0;}
+.track .px .flag{position:absolute;left:-34px;top:-8px;background:var(--orange);color:#fff;
+  font-size:15.5px;font-weight:900;border-radius:6px;padding:3px 8px;white-space:nowrap;}
+.track .px .pin{position:absolute;left:-2px;top:18px;width:4px;height:26px;background:var(--orange);border-radius:2px;}
+.track .lbl{position:absolute;top:44px;font-size:14.5px;color:var(--grey);white-space:nowrap;transform:translateX(-50%);}
+.track .lbl.r2{top:62px;color:var(--ink2);}
+
+/* ========== P7 追蹤 ========== */
+.cal td{padding:13px 10px;}
+.cal .d{font-family:'Gloock',serif;font-size:19px;white-space:nowrap;}
+</style>
+</head>
+<body>
+
+<!-- ═══════════ P1 封面 ═══════════ -->
+<div class="page cover">
+  <div class="top">
+    <div class="brand" style="display:flex;align-items:center;gap:14px;"><img src="assets/wafer-2.png" style="width:58px;height:58px;border-radius:50%;box-shadow:0 0 0 2px rgba(232,133,59,.55);" alt="">韭菜之聲<span>· 族群完整研究</span></div>
+    <div class="date">2026-07-19（日）</div>
+  </div>
+  <div class="coverbg"><img src="assets/wafer-1.jpg" alt=""><div class="shade"></div></div>
+  <div class="serieslabel">族群完整研究 · 第一號 ── 半導體的地板</div>
+  <h1>矽晶圓四雄 <span class="x">✕</span><br>一片晶圓的戰爭</h1>
+  <div class="sub">環球晶 1,240 元，DCF 只算得出 241。差那麼多，因為市場買的是「美國稀缺產能＋2027 缺口（賣方估計、未驗證）」這套預期，賭的是後面幾年的現金流。這份報告把量、價、供給、估值一次講清楚：哪些已經發生，哪些還只是故事。</div>
+  <div class="list">
+    <div class="row">
+      <div class="c">6488</div><div class="n">環球晶</div><div><span class="chip dk-orange">C+ 動能倉</span></div>
+      <div class="d">全球第三 · Micron 擬融資綁產能 · 價遠超基本面錨，買的是預期</div>
+    </div>
+    <div class="row">
+      <div class="c">5483</div><div class="n">中美晶</div><div><span class="chip dk-orange">B 級</span></div>
+      <div class="d">唯一折現模型撐得住的一檔 · 持環球晶 46.6%，市值約打 55 折</div>
+    </div>
+    <div class="row">
+      <div class="c">3532</div><div class="n">台勝科</div><div><span class="chip dk-hollow">C 投機</span></div>
+      <div class="d">無長約＝現貨槓桿最大 · 營收 +15.8%，Q1 由盈轉虧</div>
+    </div>
+    <div class="row">
+      <div class="c">6182</div><div class="n">合晶</div><div><span class="chip dk-hollow">D 投機</span></div>
+      <div class="d">12 吋新兵兩岸 ramp · 價格跟基本面脫節最嚴重，已高檔回 23%</div>
+    </div>
+  </div>
+  <div class="foot2">
+    資料基準：<b>2026-07-17（五）收盤</b> · FinMind／SEMI／各公司法說<br>
+    本報告為研究與節目素材，不構成投資建議；DCF 與投機帶為估值區間推估，非預測。韭菜之聲出品。
+  </div>
+</div>
+
+<!-- ═══════════ P2 結論分級 ═══════════ -->
+<div class="page">
+  <div class="inner">
+    <div class="sechead"><div><span class="secno">§1</span><span class="seclabel">結論與分級</span></div><div class="pageno">01 / 10</div></div>
+    <h1 class="pagetitle" style="font-size:58px;">表面都叫矽晶圓，<br><span class="o">其實各玩各的</span>。</h1>
+    <p class="lede" style="margin-bottom:8px;font-size:20px;">四檔掛同一個牌子，骨子裡各做各的生意：一檔在跑動能、一檔是打折的控股、兩檔還在講故事。當成「矽晶圓概念股」一起買，等於一次押四件不相干的事。</p>
+    <div style="border:2px solid var(--orange);border-radius:10px;padding:8px 14px;margin-bottom:14px;font-size:15.5px;line-height:1.5;"><b style="color:var(--orange);">分級 ≠ 買賣評等</b>——它標的是「邏輯類型與驗證難度」。分級與失效門檻為本報告依研究提出的<b>追蹤規則〔假說〕</b>（口徑：月營收＝FinMind 月報、折價比率＝市值 ÷ 46.64% 環球晶持股市值（2025 年報實查））；條件破了，該檔邏輯作廢，本報告看法同步作廢。</div>
+    <table class="t verdict">
+      <colgroup><col style="width:172px"><col style="width:118px"><col><col style="width:322px"></colgroup>
+      <thead><tr><th>個股</th><th>分級</th><th>為什麼看 / 為什麼不追</th><th>失效條件（破了就走）</th></tr></thead>
+      <tr>
+        <td><span class="stock">環球晶</span><span class="code">6488</span></td>
+        <td><span class="chip orange">C+ 動能</span></td>
+        <td class="why"><b>看</b>：美國唯一先進 12 吋在地產能，Micron 擬 5 億美元融資＋規劃 10 年約（待交割）；capex 已過峰；技術壁壘被低估（2,737 件專利、Apple 指名 Sherman 晶圓供台積電／德儀）。<br><b>不追的理由</b>：現價 1,240 vs 折現基準 241，連樂觀情境再加碼也只有 634。買的是重估預期，進出按動能紀律。</td>
+        <td class="kill">Q3-Q4 毛利率沒回升（漲價沒落地）· Micron 案破局 · <b>營收 YoY 連 3 個月不轉正</b>（目前 YTD −7.6%）</td>
+      </tr>
+      <tr>
+        <td><span class="stock">中美晶</span><span class="code">5483</span></td>
+        <td><span class="chip orange">B</span></td>
+        <td class="why"><b>看</b>：唯一折現模型撐得住的（基準 206 vs 現價 235.5）；持環球晶 46.64%，持股市值約 2,765 億 vs 自身市值 1,510 億，約打 55 折；加計其他持股與本業，全拆開折價約五成。收不收斂看催化劑。<br><b>不追的理由</b>：折價可能永遠不收斂，沒催化就是死錢。</td>
+        <td class="kill">環球晶動能崩（連動）· 折價比率<b>持續擴大且無集團動作</b> · 太陽能本業惡化</td>
+      </tr>
+      <tr>
+        <td><span class="stock">台勝科</span><span class="code">3532</span></td>
+        <td><span class="chip hollow">C 投機</span></td>
+        <td class="why"><b>題材</b>：無長約緩衝＝漲價循環中營收彈性全族群最大；H1 營收 +15.8% 四檔最強，六成出給記憶體；CoWoS 中介層送樣中，過了有升級空間。<br><b>不追的理由</b>：Q1 還在虧（每股 −0.18）；技術全靠 SUMCO 授權、擴產要兩個母公司點頭；台積電訂單還在送樣、未成營收。</td>
+        <td class="kill"><b>8 月中 Q2 財報營益未轉正</b> · 月營收動能轉弱 · 12 吋現貨價回落</td>
+      </tr>
+      <tr>
+        <td><span class="stock">合晶</span><span class="code">6182</span></td>
+        <td><span class="chip greyed">D 投機</span></td>
+        <td class="why"><b>題材</b>：兩岸 12 吋同步 ramp；重摻雜磊晶是真利基，上海合晶招股書具名供台積電 8 吋磊晶。<br><b>不追的理由</b>：H1 營收僅 +9%、獲利近零，價格與基本面脫節族群最嚴重。</td>
+        <td class="kill">上海合晶 12 吋<b>稼動/良率證據缺席</b>超過兩季 · 月營收 YoY 轉負 · 增資稀釋再現</td>
+      </tr>
+    </table>
+    </div>
+  <div class="wm">韭菜之聲</div>
+  <div class="foot"><div>分級不構成買賣建議 · 失效條件破＝該檔邏輯作廢</div><div>資料基準 <b>2026-07-17（五）</b> · FinMind + 本地驗證模型</div></div>
+</div>
+
+<!-- ═══════════ P3 循環位置 ═══════════ -->
+<div class="page">
+  <div class="inner">
+    <div class="sechead"><div><span class="secno">§2</span><span class="seclabel">循環位置</span></div><div class="pageno">02 / 10</div></div>
+    <h1 class="pagetitle">量已經回來了。<span class="o">價還沒</span>。</h1>
+    <p class="lede">矽晶圓的循環要拆兩條線看：出貨量 2024 年觸底、2026Q1 年增 13.1% 已明確回升；但營收 2025 年才觸底，而「價格」谷底是否已過，SEMI 從來沒說過，只有環球晶自己說 Q1 是底。量先價後是假說，價格的驗證要等 Q3-Q4。</p>
+    <div class="cycle-grid">
+      <div>
+        <table class="t mini-t">
+          <colgroup><col style="width:128px"><col><col style="width:96px"><col><col style="width:96px"></colgroup>
+          <thead><tr><th>年度</th><th>出貨 (MSI)</th><th>YoY</th><th>營收 (US$B)</th><th>YoY</th></tr></thead>
+          <tr><td>2022 峰</td><td class="tnum">14,713</td><td class="tnum up">+3.9%</td><td class="tnum">13.8</td><td class="tnum up">+9.5%</td></tr>
+          <tr><td>2023</td><td class="tnum">12,602</td><td class="tnum dn">−14.3%</td><td class="tnum">12.3</td><td class="tnum dn">−10.9%</td></tr>
+          <tr><td>2024 <b>量底</b></td><td class="tnum">12,266</td><td class="tnum dn">−2.7%</td><td class="tnum">11.5</td><td class="tnum dn">−6.5%</td></tr>
+          <tr><td>2025 <b>營收底</b></td><td class="tnum">12,973</td><td class="tnum up">+5.8%</td><td class="tnum">11.4</td><td class="tnum dn">−1.2%</td></tr>
+          <tr><td><b>2026Q1</b></td><td class="tnum"><b>3,275</b></td><td class="tnum up"><b>+13.1%</b></td><td class="tnum">—</td><td class="tnum">—</td></tr>
+        </table>
+        <div style="color:var(--grey);font-size:15.5px;margin-top:10px;line-height:1.6;">SEMI SMG 官方數據（多源覆核）。峰谷：出貨 −16.6%、營收 −17.4%。SEMI 明言：復甦不均（recovery is not uniform）。</div>
+      </div>
+      <div>
+        <div class="rt" style="margin-bottom:12px;">同一個 2026H1，三種溫度</div>
+        <div class="barrow"><div class="dot" style="background:var(--orange);"></div><div class="lab">信越</div><div class="val up">電材營益創高（最強）</div></div>
+        <div class="barrow"><div class="dot" style="background:#B7AE9A;"></div><div class="lab">環球晶</div><div class="val">EPS +30%＝業外撐；核心營益 −43%</div></div>
+        <div class="barrow"><div class="dot" style="background:#B7AE9A;"></div><div class="lab">SUMCO</div><div class="val dn">連三季營業虧損</div></div>
+        <div class="barrow"><div class="dot" style="background:#B7AE9A;"></div><div class="lab">Siltronic</div><div class="val dn">指引營收續降（最弱）</div></div>
+        <div style="font-size:17px;line-height:1.64;color:var(--ink2);margin-top:14px;">
+          循環反轉不代表所有晶圓廠都賺錢。AI 級 12 吋滿載緊俏；<b>非先進 12 吋與 8 吋還在收庫存尾巴</b>，SUMCO 客戶「仍在優化庫存」、Siltronic 連時間表都不給。三家共識只有一個：AI 相關 300mm 不在修正範圍。
+        </div>
+        <div style="background:var(--card);border-radius:14px;padding:16px 20px;margin-top:14px;">
+          <div style="font-weight:900;font-size:18.5px;margin-bottom:6px;">價格什麼時候算「確認反轉」？</div>
+          <div style="font-size:16.5px;line-height:1.6;color:var(--ink2);">① 12 吋 LTA 重議談成（2026-07-01（三）客戶還沒點頭）② 台日廠毛利率連兩季回升 ③ 環球晶預收款餘額回升（搶約的量化證據）。三個都沒發生前，「漲價」都還在進行，算不上完成。</div>
+        </div>
+      </div>
+    </div>
+    <div class="timeline">
+      <div class="tl"><div class="y">2022</div><div class="e">循環峰<br>出貨 14,713 MSI</div></div>
+      <div class="tl"><div class="y">2024</div><div class="e"><b>量的谷底</b><br>−16.6% 峰谷</div></div>
+      <div class="tl"><div class="y">2025</div><div class="e"><b>營收谷底</b><br>量先回 +5.8%</div></div>
+      <div class="tl hot"><div class="y">2026Q1</div><div class="e"><b>量增 +13.1%</b><br>已確認回升</div></div>
+      <div class="tl hollow"><div class="y">2026H2</div><div class="e"><b>價格？</b><br>LTA 談判＋毛利率驗證</div></div>
+    </div>
+    <div class="quote"><p>環球晶說 Q1 是底，那是<span class="o">公司的口徑</span>；SUMCO 同一季還在虧。底部不是宣告出來的，要靠毛利率走出來。</p></div>
+  </div>
+  <div class="wm">韭菜之聲</div>
+  <div class="foot"><div>量先價後＝假說，不是機制</div><div>SEMI SMG · 2026/04/29（三）稿</div></div>
+</div>
+
+<!-- ═══════════ P4 供給×需求×Micron ═══════════ -->
+<div class="page">
+  <div class="inner">
+    <div class="sechead"><div><span class="secno">§3</span><span class="seclabel">供給與需求</span></div><div class="pageno">03 / 10</div></div>
+    <h1 class="pagetitle">賣方在縮手，<span class="o">買方開始搶</span>。</h1>
+    <p class="lede">這一輪最不尋常的是供給端：日德廠集體踩煞車，買方（Micron）直接把錢押到晶圓廠身上。但注意，克制的是「非中資的先進產能」，中國廠同一時間在全力擴。</p>
+    <div class="roman3">
+      <div><div class="rn">I.</div><div class="rt">日德踩煞車</div><div class="rd">SUMCO 2026-03-27（五）正式推遲兩座新廠，投資 2,250 億日圓砍到 580 億；Siltronic capex 砍到 2023 高峰的 1/6、新加坡廠放緩 ramp。五強合計約 75%（營收口徑）～85-90%（產能口徑估計；營收＝誰賺最多、產能＝誰廠最大，兩個排名不同）的供給在同步收斂。</div></div>
+      <div><div class="rn">II.</div><div class="rt">美國稀缺產能</div><div class="rd">環球晶德州 Sherman＝美國 20 餘年來首座整合式 12 吋廠（2027 年 120 萬片/年 ≈ 10 萬片/月），CHIPS 補助 4.06 億美元。它是「已確認的大型非中資增量之一」，全球不只一座，但美國只有這一座。</div></div>
+      <div><div class="rn">III.</div><div class="rt">中國全力擴</div><div class="rd">奕斯偉 2026 目標 120 萬片/月（≈中國 12 吋需求四成）；Nikkei 報導 2026 年國產採用率 70% 引導目標（單源）。已揭露事證顯示 12 吋仍虧（立昂微毛利率約 −27%）卻照擴，這就是成熟端價格的結構性天花板。</div></div>
+    </div>
+    <div style="background:var(--dark);color:#EFE7D6;border-radius:16px;padding:26px 30px;margin:4px 0 20px;">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;">
+        <div style="font-family:'Source Han Serif TC',serif;font-weight:900;font-size:27px;">本輪最強單一訊號：Micron 押注環球晶</div>
+        <div style="color:#E8853B;font-family:'Gloock',serif;font-size:21px;">2026-07-09（四）</div>
+      </div>
+      <div style="font-size:18.5px;line-height:1.7;color:#D8D0BE;margin-top:10px;">
+        Micron 宣布<b style="color:#F2A961;">擬</b>對環球晶（GlobalWafers Co., Ltd. 母公司）提供 <b style="color:#F2A961;">5 億美元策略性融資</b>、用途指向美國子公司 GWA/Sherman 廠，並<b style="color:#F2A961;">規劃 10 年供應協議</b>，尚待最終協議、核准與交割，還不算入股定案。若成局將是環球晶史上年期最長的供應合約（此前最長 8 年）。意義：客戶從「簽約保產能」升級成「出錢綁產能」。
+      </div>
+      <div style="font-size:17px;color:#9A917F;margin-top:10px;">市場反應：2026-07-13（一）環球晶、中美晶、台勝科、合晶、嘉晶五檔齊漲停；族群 2026-07-15（三）見波段高後兩日回 20%+。</div>
+    </div>
+    <div class="roman3" style="margin-top:2px;">
+      <div><div class="rn">→</div><div class="rt">12 吋 AI 端</div><div class="rd">最強。TSMC capex 上調至 600-640 億美元、N2 供不應求；DRAM 合約價 Q1 季漲 90-95%（TrendForce）。HBM 每 GB 耗 3 倍晶圓＝記憶體擴產直接變拋光片需求。</div></div>
+      <div><div class="rn">→</div><div class="rt">8 吋</div><div class="rd">觸底回溫但分歧：代工稼動率升向 90%、UMC/世界 4 月調漲最高 10%；但 SUMCO 宮崎 200mm 線年底停產、Siltronic 說 power 庫存還在惡化，同一個 8 吋，客戶組合決定體感。</div></div>
+      <div><div class="rn">→</div><div class="rt">6 吋</div><div class="rd">結構性退場。國際廠關線讓 6 吋年初率先漲價，這是縮量市場的價格支撐，跟需求復甦無關，別看錯。</div></div>
+    </div>
+    <div class="quote"><p>供給紀律加上 4-5 年建廠週期，才撐得起 2027-2028 趨緊這個<span class="o">假說</span>，前提是中國先進良率持續卡關。</p></div>
+  </div>
+  <div class="wm">韭菜之聲</div>
+  <div class="foot"><div>克制的是非中資產能，全口徑供給並不緊</div><div>SUMCO/Siltronic/信越法說 · Micron 官方稿</div></div>
+</div>
+
+<!-- ═══════════ P5 估值 ═══════════ -->
+<div class="page">
+  <div class="inner">
+    <div class="sechead"><div><span class="secno">§4</span><span class="seclabel">估值：錨 vs 市價</span></div><div class="pageno">04 / 10</div></div>
+    <h1 class="pagetitle">現金流當錨，<span class="o">市價是另一回事</span>。</h1>
+    <p class="lede">四本現金流折現模型（DCF，各配保守／基準／樂觀三情境，公式經獨立重算覆核）攤出來：除了中美晶，市價全部遠在樂觀情境之上。這不代表明天會跌，只說市場買的是後面的重估預期，現金流那套數字早被甩在後面。DCF 的用途是給這套預期一個參考點：跌回哪裡是價值接手區，往上留給動能。</p>
+    <div class="dcfband">
+      <!-- scale note: each track maps 0→max independently, labels give absolute -->
+      <div class="dcfrow">
+        <div><span class="stock">環球晶</span><span class="code">6488</span></div>
+        <div class="track">
+          <div class="rail"></div>
+          <div class="range" style="left:4.5%;right:69.5%;"></div>
+          <div class="base" style="left:15.5%;"></div>
+          <div class="px" style="left:80%;"><div class="flag">現價 1,240</div><div class="pin"></div></div>
+          <div class="lbl" style="left:4.5%;">Bear 71</div><div class="lbl r2" style="left:15.5%;">Base 241</div><div class="lbl" style="left:30.5%;">Bull 472</div><div class="lbl r2" style="left:41%;">Bull+4pp 634</div>
+        </div>
+        <div style="font-size:15.5px;color:var(--ink2);line-height:1.55;">本益比 76.5 倍 · EV/EBITDA 37.1 倍<br>溢價 vs 中循環 Base：<b class="big-o">5.1 倍</b></div>
+      </div>
+      <div class="dcfrow">
+        <div><span class="stock">中美晶</span><span class="code">5483</span></div>
+        <div class="track">
+          <div class="rail"></div>
+          <div class="range" style="left:22%;right:13.6%;"></div>
+          <div class="base" style="left:48.6%;"></div>
+          <div class="px" style="left:55%;"><div class="flag">現價 235.5</div><div class="pin"></div></div>
+          <div class="lbl" style="left:22%;">Bear 94</div><div class="lbl r2" style="left:48.6%;">Base 206</div><div class="lbl" style="left:86.4%;">Bull 367</div>
+        </div>
+        <div style="font-size:15.5px;color:var(--ink2);line-height:1.55;">本益比 33.5 倍 · EV/EBITDA 11.0 倍<br>Base −12%／Bull +56%<br><span style="font-size:13.5px;color:var(--grey);">（Bull＝全假設最樂觀，非預期值）</span></div>
+      </div>
+      <div class="dcfrow">
+        <div><span class="stock">台勝科</span><span class="code">3532</span></div>
+        <div class="track">
+          <div class="rail"></div>
+          <div class="range" style="left:5%;right:72%;"></div>
+          <div class="base" style="left:14.5%;"></div>
+          <div class="px" style="left:80%;"><div class="flag">現價 424</div><div class="pin"></div></div>
+          <div class="lbl" style="left:5%;">Bear 28</div><div class="lbl r2" style="left:14.5%;">Base 77</div><div class="lbl" style="left:28%;">Bull 147</div>
+        </div>
+        <div style="font-size:15.5px;color:var(--ink2);line-height:1.55;">本益比 534 倍（谷底沒意義）<br>溢價 vs 中循環 Base：<b class="big-o">5.5 倍</b></div>
+      </div>
+      <div class="dcfrow">
+        <div><span class="stock">合晶</span><span class="code">6182</span></div>
+        <div class="track">
+          <div class="rail"></div>
+          <div class="range" style="left:1.4%;right:84%;"></div>
+          <div class="base" style="left:7.2%;"></div>
+          <div class="px" style="left:80%;"><div class="flag">現價 149.5</div><div class="pin"></div></div>
+          <div class="lbl" style="left:2%;">Bear 2.6</div><div class="lbl r2" style="left:8.5%;">Base 13.5</div><div class="lbl" style="left:19%;">Bull 29.7</div>
+        </div>
+        <div style="font-size:15.5px;color:var(--ink2);line-height:1.55;">本益比 3,637 倍（幾乎沒獲利）<br>溢價 vs 中循環 Base：<b class="big-o">11 倍</b></div>
+      </div>
+      <div style="color:var(--grey);font-size:15px;margin-top:2px;">軌道刻度：各檔獨立、線性映射至現價右側定位；灰帶＝Bear→Bull 區間、黑桿＝Base、橘桿＝現價（2026-07-17（五）收盤）。DCF 為保守中循環假設（例：環球晶 EBIT 由 TTM 12.8% 回到 26%）。</div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:20px;">
+      <div style="background:var(--card);border-radius:14px;padding:20px 24px;">
+        <div style="font-weight:900;font-size:20px;margin-bottom:8px;">中美晶的算術題</div>
+        <div style="font-size:17.5px;line-height:1.66;color:var(--ink2);">中美晶市值 1,510 億，光是手上 46.64% 的環球晶持股市值就有約 2,765 億，<b>市值約是持股價值的 55 折</b>。這叫 holdco 折價：可能永遠不收斂，但它讓中美晶成為族群裡唯一「跌下來有東西接」的一檔。</div>
+      </div>
+      <div style="background:var(--card);border-radius:14px;padding:20px 24px;">
+        <div style="font-weight:900;font-size:20px;margin-bottom:8px;">模型的誠實聲明</div>
+        <div style="font-size:16.5px;line-height:1.6;color:var(--ink);margin-bottom:8px;"><b>白話版：這四組數字是「如果一切回到正常年」的估算，別當股價預測</b>；「正常」長怎樣，每個假設都能在模型敏感度表自己改。</div>
+        <div style="font-size:17.5px;line-height:1.66;color:var(--ink2);">終值佔 EV 76-88%（谷底進場的循環股必然後置）；WACC 用實算 beta 1.2-1.75；驗證範圍＝算術與公式一致性，<b>經濟假設本身沒有被驗證</b>。要什麼假設才撐得起現價？模型附三張敏感度表，自己轉。</div>
+      </div>
+    </div>
+    <div class="quote" style="margin-top:26px;"><p>「241 所以不能買 1,240」這種直覺在這檔行不通。這檔<span class="o">買的是動能，就按動能的紀律進出</span>；模型只負責說，安全網在多深。</p></div>
+  </div>
+  <div class="wm">韭菜之聲</div>
+  <div class="foot"><div>估值區間用來追蹤，不是喊價</div><div>DCF/comps 模型 · 公式獨立重算覆核 · asOf 2026-07-17（五）</div></div>
+</div>
+
+
+<!-- ═══════════ P6 三把尺天地板 ═══════════ -->
+<div class="page">
+  <div class="inner">
+    <div class="sechead"><div><span class="secno">§5</span><span class="seclabel">估值三把尺 · 天地板</span></div><div class="pageno">05 / 10</div></div>
+    <h1 class="pagetitle">三把尺量下去，<span class="o">四檔全部破表</span>。</h1>
+    <p class="lede">三把尺的選尺規則是這樣：獲利穩的看本益比、營收衝但獲利還沒穩的看股價營收比（P/S）、資產景氣循環看股價淨值比。四檔現在通通落到股價營收比這把尺。台勝科合晶獲利還在谷底，本益比量不出來；環球晶中美晶的本益比早衝出自己三年的合理區間，那把尺也量不準。換各檔三年的營收比河流來抓天地，四檔現價全部站到天花板上面。</p>
+    <table class="t">
+      <colgroup><col style="width:150px"><col><col><col><col><col style="width:150px"><col style="width:168px"></colgroup>
+      <thead><tr><th>個股（尺）</th><th>地板 P10</th><th>低標 P25</th><th>高標 P75</th><th>天花板 P90</th><th>現價</th><th>現價 vs 天花板</th></tr></thead>
+      <tr><td><span class="stock" style="font-size:21px;">環球晶</span><span class="code">P/S</span></td><td class="tnum">294</td><td class="tnum">355</td><td class="tnum">483</td><td class="tnum">487</td><td class="tnum big-o">1,240</td><td class="tnum"><b>2.5 倍</b>・分位 100</td></tr>
+      <tr><td><span class="stock" style="font-size:21px;">中美晶</span><span class="code">P/S</span></td><td class="tnum">107</td><td class="tnum">113</td><td class="tnum">180</td><td class="tnum">192</td><td class="tnum big-o">235.5</td><td class="tnum"><b>1.2 倍</b>・分位 100</td></tr>
+      <tr><td><span class="stock" style="font-size:21px;">台勝科</span><span class="code">P/S</span></td><td class="tnum">88</td><td class="tnum">102</td><td class="tnum">148</td><td class="tnum">167</td><td class="tnum big-o">424</td><td class="tnum"><b>2.5 倍</b>・分位 100</td></tr>
+      <tr><td><span class="stock" style="font-size:21px;">合晶</span><span class="code">P/S</span></td><td class="tnum">24</td><td class="tnum">30</td><td class="tnum">43</td><td class="tnum">44</td><td class="tnum big-o">149.5</td><td class="tnum"><b>3.4 倍</b>・分位 100</td></tr>
+    </table>
+    <div style="color:var(--grey);font-size:14.5px;margin-top:8px;">口徑：選尺與 P/S proxy（價 ÷ TTM 月營收）、P25/P75 帶與分位皆為三把尺引擎口徑（scripts/lib/podcast-valuation.mjs 實跑）；P10/P90 為本頁擴充刻度，非引擎原生帶。河流＝各檔自身 2023-07 至 2026-06 共 36 個月點。注意：proxy 絕對值不等於真實 P/S；股本變動偏差未校正，環球晶（2023 GDR）與合晶（2026 增資）兩檔的帶只當粗略位置參考，要定量需以股本序列重建。天地板是「舊河道」刻度，不是目標價。asOf 2026-07-17（五）。</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:22px;">
+      <div style="background:var(--card);border-radius:14px;padding:20px 24px;">
+        <div style="font-weight:900;font-size:20px;margin-bottom:8px;">破表在講什麼</div>
+        <div style="font-size:17.5px;line-height:1.66;color:var(--ink2);">現價不在舊河道裡，白話講，市場已經先押了「重估」這個注。把矽晶圓從景氣循環股，改當成 AI 成長股在算，整把尺的刻度跟著往上搬。這跟第 4 頁 DCF 的結論對得上，市場出的價，買的是這個新身份。</div>
+      </div>
+      <div style="background:var(--card);border-radius:14px;padding:20px 24px;">
+        <div style="font-weight:900;font-size:20px;margin-bottom:8px;">天地板要怎麼用</div>
+        <div style="font-size:17.5px;line-height:1.66;color:var(--ink2);">重估失敗、跌回舊河道：低標到高標（像環球晶 355~483）就是接手參考區。重估成立（毛利率連兩季回升坐實）：舊天花板變新地板，再加一把 forward 本益比量新的天。兩把一起看，不用二選一。</div>
+      </div>
+    </div>
+    <div style="margin-top:20px;background:var(--dark);color:#EFE7D6;border-radius:14px;padding:16px 22px;font-size:17.5px;line-height:1.6;"><b style="color:#F2A961;">煞車句：</b>破表不是買點，也不是放空訊號。量尺是讓我們知道自己站在哪裡，量完搞不好更買不下手，這正是它的價值。</div>
+    <div class="quote"><p>中美晶最有意思：DCF 說它貼近合理，河流圖說它已破自己的天。<span class="o">兩把尺吵架的地方，就是要盯最緊的地方。</span></p></div>
+  </div>
+  <div class="wm">韭菜之聲</div>
+  <div class="foot"><div>天地板量位置，不是喊進出</div><div>三把尺引擎實算 · 自身 3 年 P/S 河流 · asOf 2026-07-17（五）</div></div>
+</div>
+
+<!-- ═══════════ P7 三把尺前瞻修正 ═══════════ -->
+<div class="page">
+  <div class="inner">
+    <div class="sechead"><div><span class="secno">§5</span><span class="seclabel">估值三把尺 · 前瞻修正</span></div><div class="pageno">06 / 10</div></div>
+    <h1 class="pagetitle">分母換掉再量，<span class="o">破表還在</span>。</h1>
+    <p class="lede">差這麼多，第一個要問的就是：是不是尺抓錯位置、沒算前瞻？好，分母換掉重量。三個版本：過去 12 個月、最近三個月年化、2027 復甦情境，同一把 P90 舊刻度。</p>
+    <div style="margin-top:6px;">
+      <div style="font-weight:900;font-size:20px;margin-bottom:8px;">前瞻天花板對照</div>
+      <table class="t" style="font-size:17px;">
+        <colgroup><col style="width:210px"><col><col><col><col></colgroup>
+        <thead><tr><th>天花板（九成分位刻度）用的分母</th><th>環球晶</th><th>中美晶</th><th>台勝科</th><th>合晶</th></tr></thead>
+        <tr><td>過去 12 個月（TTM）</td><td class="tnum">488 · <b>2.5x</b></td><td class="tnum">192 · <b>1.2x</b></td><td class="tnum">167 · <b>2.5x</b></td><td class="tnum">44 · <b>3.4x</b></td></tr>
+        <tr><td>近 3 個月年化（run-rate）</td><td class="tnum">510 · 2.4x</td><td class="tnum">205 · 1.2x</td><td class="tnum">182 · 2.3x</td><td class="tnum">47 · 3.2x</td></tr>
+        <tr><td>2027 復甦情境（DCF Base 路徑）</td><td class="tnum">515 · <b>2.4x</b></td><td class="tnum">207 · <b>1.1x</b></td><td class="tnum">194 · <b>2.2x</b></td><td class="tnum">50 · <b>3.0x</b></td></tr>
+      </table>
+      <div style="color:var(--grey);font-size:14.5px;margin-top:6px;">格式＝天花板價 · 現價為其幾倍。前瞻分母：run-rate＝2026 年 4-6 月營收 ×4；2027 情境＝DCF Base 營收路徑（保守復甦）。無券商共識 forward 可稽核，若 H2 漲價 20% 級別落地，2027 分母有上修空間，但那要等驗證，現在寫不進表。</div>
+      <div style="font-size:17.5px;line-height:1.66;color:var(--ink2);margin-top:10px;">分母落後只解釋得掉 6~17%。剩下的差距，我們把消息面一條一條拆到底，拆出來的東西在下面這張表。</div>
+    </div>
+    <div style="margin-top:18px;">
+      <div style="font-weight:900;font-size:20px;margin-bottom:6px;">溢價拆帳：三條路殊途同歸</div>
+      <div style="font-size:16.5px;line-height:1.6;color:var(--ink2);margin-bottom:10px;">①拉長河流到七年（含 2021-22 缺貨潮、股本調整）②合約與供給由下往上算（Micron 出錢綁產能 +0.10~0.15x、LTA 地板抬升毛利中樞 32%→35-37% +0.15~0.25x、美國稀缺租金與供給紀律 +0.10~0.20x）③AI 需求由上往下算（HBM 3 倍耗片＋CoWoS，貢獻 12 吋年增約 1~1.5 個百分點）。三條路各自獨立，答案卻收在同一個區間：<b>基本面撐得起的位置 ≈ 舊天花板的 1.3~1.6 倍 ≈ 回到 2021-22 缺貨潮的水位</b>。</div>
+      <table class="t" style="font-size:17px;">
+        <colgroup><col style="width:128px"><col><col><col><col style="width:300px"></colgroup>
+        <thead><tr><th>個股</th><th>可守區（≈缺貨帶 P90）</th><th>現價</th><th>敘事溢價</th><th>vs 2021-22 缺貨潮最高</th></tr></thead>
+        <tr><td><span class="stock" style="font-size:20px;">環球晶</span></td><td class="tnum">約 770</td><td class="tnum big-o">1,240</td><td class="tnum"><b>+61%</b></td><td class="tnum">1.48 倍（841）</td></tr>
+        <tr><td><span class="stock" style="font-size:20px;">中美晶</span></td><td class="tnum">約 217</td><td class="tnum big-o">235.5</td><td class="tnum"><b>+8%</b></td><td class="tnum">0.95 倍（248）— 還沒破前高帶</td></tr>
+        <tr><td><span class="stock" style="font-size:20px;">台勝科</span></td><td class="tnum">約 275</td><td class="tnum big-o">424</td><td class="tnum"><b>+54%</b></td><td class="tnum">1.34 倍（316）</td></tr>
+        <tr><td><span class="stock" style="font-size:20px;">合晶</span></td><td class="tnum">約 72</td><td class="tnum big-o">149.5</td><td class="tnum"><b>+108%</b></td><td class="tnum">1.94 倍（77）— 全族群唯一無前例</td></tr>
+      </table>
+      <div style="color:var(--grey);font-size:14.5px;margin-top:6px;">可守區＝自身 7 年 P/S 河流的 2021-22 缺貨帶 P90（股本調整後換算價），與合約/供給法（舊天花板 ×1.35~1.6）交叉一致。〔實算＋估計〕敘事溢價要兌現，掛在四個還沒公開的硬資料上：Micron 最終條款與最低採購量、LTA 新約實現價、Sherman 單廠成本、日廠是取消還是只延後。四個都沒開牌前，那一段是市場先付的選擇權錢。</div>
+    </div>
+    <div class="quote"><p>消息面拆到底：市場沒有瘋，它把這輪讀成比 2021-22 更強的缺貨循環，那部分值回缺貨帶水位。<span class="o">超過可守區的 8% 到 108%，才是真正在賭的部分</span>，四張牌開完才知道。</p></div>
+  </div>
+  <div class="wm">韭菜之聲</div>
+  <div class="foot"><div>前瞻修正過了，重估成分才是主角</div><div>run-rate＝2026 年 4-6 月 ×4 · 2027＝DCF Base 路徑 · asOf 2026-07-17（五）</div></div>
+</div>
+    
+
+
+<!-- ═══════════ 籌碼頁 ═══════════ -->
+<div class="page">
+  <div class="inner">
+    <div class="sechead"><div><span class="secno">§6</span><span class="seclabel">籌碼：誰在買單</span></div><div class="pageno">07 / 10</div></div>
+    <h1 class="pagetitle">錢進來了，<span class="o">但不是同一種錢</span>。</h1>
+    <p class="lede" style="margin-bottom:16px;">Micron 案那一週，四檔的買單來路完全不同。法人帳（FinMind）與分點帳（網頁源）擺在一起看：只有一檔是真佈局。</p>
+    <table class="t" style="font-size:16.5px;">
+      <colgroup><col style="width:96px"><col><col><col><col><col style="width:186px"></colgroup>
+      <thead><tr><th>個股</th><th>外資 事件週/近20日</th><th>投信 事件週/近20日</th><th>融資 事件週</th><th>外資持股%（4月起）</th><th>分點判定〔網頁源〕</th></tr></thead>
+      <tr><td class="stock" style="font-size:19px;">環球晶</td><td class="tnum up">+5,639 / +9,629</td><td class="tnum up">+1,425 / +473</td><td class="tnum dn">−818 張</td><td class="tnum">23.2→29.5</td><td><b>觀望</b>：漲停日的本土分點隔日反手，7/17 摩根系低接</td></tr>
+      <tr><td class="stock" style="font-size:19px;">中美晶</td><td class="tnum up">+8,176 / +12,822</td><td class="tnum up">+14,370 / +22,655</td><td class="tnum up">+1,122</td><td class="tnum">22.5→28.5</td><td><b>佈局</b>：千張大戶兩週 +3.68pp、外資本土輪流接棒</td></tr>
+      <tr><td class="stock" style="font-size:19px;">台勝科</td><td class="tnum">+958 / −841</td><td class="tnum up">+5,209 / +8,494</td><td class="tnum dn">−2,295</td><td class="tnum dn">49.6→43.5*</td><td><b>沖出</b>：買方分點 7/15-16 集中反手、千張 −1.34pp</td></tr>
+      <tr><td class="stock" style="font-size:19px;">合晶</td><td class="tnum dn">−6,608 / −20,803</td><td class="tnum dn">−418 / +24,089</td><td class="tnum dn">−11,018</td><td class="tnum">16.0→23.5</td><td><b>沖出</b>：7/13 大買分點隔日全反手、千張 −3.80pp</td></tr>
+    </table>
+    <div style="color:var(--grey);font-size:14px;margin-top:6px;">單位張。法人=FinMind 三大法人買賣超；分點=HiStock/玩股網雙源（非官方、通道≠最終受益人）。*台勝科外資持股含策略性股東（母公司 SUMCO 屬外資身分），−6.1pp 大部分對不上盤面賣超（僅 −6 千張），來源待確認——外資「出貨」以盤面帳為準、持股% 僅供參考。</div>
+    <div class="roman3" style="margin-top:18px;">
+      <div><div class="rn">I.</div><div class="rt">隔日沖點</div><div class="rd">凱基台北、元大總公司這類短打分點：漲停日敲進、隔天出掉。四檔漲停日買單裡都有它們，環球晶/台勝科/合晶隔日全反手——事件財，不是判斷。</div></div>
+      <div><div class="rn">II.</div><div class="rt">外資通道</div><div class="rd">摩根士丹利、摩根大通、美林：連續多日同向才有意義。中美晶 7/14-17 外資系輪流接棒；環球晶 7/17 回檔日摩根系 +1,900 張低接——這兩筆比漲停日的熱鬧更值得記。</div></div>
+      <div><div class="rn">III.</div><div class="rt">看千張大戶</div><div class="rd">分點會騙（拆單、借券），千張大戶持股比不會：兩週中美晶 +3.68pp、環球晶持平、台勝科 −1.34pp、合晶 −3.80pp。跟分點判定完全同向。</div></div>
+    </div>
+    <div class="quote"><p>四檔同一天漲停，一週後帳本攤開：<span class="o">中美晶是佈局，環球晶是換手，另外兩檔是沖出</span>。行情看盤面，真相看籌碼。</p></div>
+  </div>
+  <div class="wm">韭菜之聲</div>
+  <div class="foot"><div>分點非官方資料，方向參考</div><div>FinMind 法人/融資/持股 · HiStock/玩股網分點 · asOf 2026-07-17（五）</div></div>
+</div>
+
+<!-- ═══════════ 量價頁 ═══════════ -->
+<div class="page">
+  <div class="inner">
+    <div class="sechead"><div><span class="secno">§7</span><span class="seclabel">量價：事件週解剖</span></div><div class="pageno">08 / 10</div></div>
+    <h1 class="pagetitle" style="font-size:56px;">五天走完一輪：<br><span class="o">鎖死、天量、回檔</span>。</h1>
+    <p class="lede" style="margin-bottom:16px;">2026-07-13（一）漲停鎖死買不到，7/14-15 天量打開換手，7/16-17 回檔。量能倍數（vs 事件前 20 日均量）與收在哪條均線，決定這叫健康換手還是出貨。</p>
+    <table class="t" style="font-size:16px;">
+      <colgroup><col style="width:92px"><col><col><col><col><col><col style="width:150px"></colgroup>
+      <thead><tr><th>個股</th><th>7/13（一）</th><th>7/14（二）</th><th>7/15（三）</th><th>7/16（四）</th><th>7/17（五）</th><th>現價 vs 均線</th></tr></thead>
+      <tr><td class="stock" style="font-size:19px;">環球晶</td><td class="tnum">1,485 鎖死<br>0.3×</td><td class="tnum"><b>1,515 天量 4.0×</b></td><td class="tnum">1,480 高點1,600<br>1.7×</td><td class="tnum">1,370<br>1.1×</td><td class="tnum">1,240<br>1.8×</td><td class="tnum">MA5 下<br><b>MA20 上</b><br>（1,194）</td></tr>
+      <tr><td class="stock" style="font-size:19px;">中美晶</td><td class="tnum">231.5<br>0.5×</td><td class="tnum"><b>253 天量 2.8×</b></td><td class="tnum">278 高點<br>2.5×</td><td class="tnum">259<br>1.4×</td><td class="tnum">235.5<br>1.1×</td><td class="tnum">MA5 下<br><b>MA20 上</b><br>（204）</td></tr>
+      <tr><td class="stock" style="font-size:19px;">台勝科</td><td class="tnum">465.5 鎖死<br>0.3×</td><td class="tnum"><b>510 天量 4.2×</b></td><td class="tnum">523 高點552<br>3.3×</td><td class="tnum">471<br>1.7×</td><td class="tnum">424<br>2.1×</td><td class="tnum">MA5 下<br><b>MA20 上</b><br>（409）</td></tr>
+      <tr><td class="stock" style="font-size:19px;">合晶</td><td class="tnum">189.5<br>0.8×</td><td class="tnum"><b>186.5 天量 1.9×</b></td><td class="tnum">179.5<br>1.3×</td><td class="tnum">166<br>1.2×</td><td class="tnum">149.5<br>0.6×</td><td class="tnum">MA5 下<br><b>貼 MA20</b><br>（145）</td></tr>
+    </table>
+    <div style="color:var(--grey);font-size:14px;margin-top:6px;">格＝收盤價＋量能倍數（當日量 ÷ 事件前 20 日均量）。高點＝盤中最高。合晶 7/13 未鎖死且 7/14 起連四天收黑——與另外三檔節奏不同。</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:18px;">
+      <div style="background:var(--card);border-radius:14px;padding:18px 22px;">
+        <div style="font-weight:900;font-size:19px;margin-bottom:6px;">綜合判讀</div>
+        <div style="font-size:16.5px;line-height:1.62;color:var(--ink2);">環球晶/台勝科：鎖死→4 倍天量換手→縮量回檔，回檔量沒有再放大，暫看<b>高檔換手</b>；但天量那天的買方隔日就反手（見上頁），換手的成分是短錢。中美晶：唯一回檔量縮到 1.1 倍、籌碼帳同向的，結構最完整。合晶：天量收黑、連四黑、破 MA5 貼 MA20，<b>教科書出貨節奏</b>。</div>
+      </div>
+      <div style="background:var(--card);border-radius:14px;padding:18px 22px;">
+        <div style="font-weight:900;font-size:19px;margin-bottom:6px;">接下來看什麼</div>
+        <div style="font-size:16.5px;line-height:1.62;color:var(--ink2);">① MA20 是這波的生命線：四檔都還在線上（合晶貼著）——跌破且量放大＝事件行情結束。② 環球晶 1,194、中美晶 204、台勝科 409、合晶 145，就是那條線。③ 回檔若縮量抵 MA20 反彈＋外資通道續接＝二波；放量破線＝回到 §5 的天地板找接手區。</div>
+      </div>
+    </div>
+    <div class="quote"><p>量價不預測未來，它只誠實記錄過去五天誰急著進、誰急著走。<span class="o">MA20 之上都還是多方的故事</span>，破了再說破了的話。</p></div>
+  </div>
+  <div class="wm">韭菜之聲</div>
+  <div class="foot"><div>量能倍數 vs 事件前 20 日均量</div><div>FinMind 日 K · 本地實算 · asOf 2026-07-17（五）</div></div>
+</div>
+
+<!-- ═══════════ P6 風險與反證 ═══════════ -->
+<div class="page">
+  <div class="inner">
+    <div class="sechead"><div><span class="secno">§8</span><span class="seclabel">風險與反證</span></div><div class="pageno">09 / 10</div></div>
+    <h1 class="pagetitle">看多之前，<span class="o">先看會怎麼死</span>。</h1>
+    <p class="lede">這一節是整份報告最重要的一頁。四個最容易被漲勢掩蓋的事實，每一個都有數字。</p>
+    <div class="roman3" style="grid-template-columns:1fr 1fr;row-gap:26px;">
+      <div style="padding-right:26px;"><div class="rn">I.</div><div class="rt">環球晶的 EPS 是業外撐的</div><div class="rd">Q1 EPS +30.2% 很亮眼，但拆開看：毛利<b>年減 29%</b>、營業利益<b>年減 43%</b>，獲利成長全部發生在營業利益以下（業外由負轉正）。核心營運還在年減，YTD 營收 −7.6%。「收割期」的敘事要跟這組數字一起讀。</div></div>
+      <div style="padding-left:26px;border-left:1px solid var(--line);"><div class="rn">II.</div><div class="rt">漲價還沒落地</div><div class="rd">12 吋 LTA 調漲到 2026-07-01（三）為止「客戶尚未點頭、仍在談判」。SunSirs 傳的 AI 級漲 18-22%〔單源待確認〕；研究方向錨為 Q3 拋光片約 $80／磊晶片約 $100〔估計〕，合約價本質不公開。若 H2 談判結果低於預期，<b>漲價已被股價預支</b>，台廠 Q3-Q4 毛利率是唯一誠實的裁判。</div></div>
+      <div style="padding-right:26px;"><div class="rn">III.</div><div class="rt">中國的終局劇本</div><div class="rd">Wolfspeed 的警示案例：SiC 基板價格數年內崩跌約七成（價格幅度為單源估計）、公司最終進入 Chapter 11，成因是需求、供給與高槓桿<b>共同作用</b>，不能單算到「中國殺價」頭上。矽晶圓成熟端有相似壓力（負毛利照擴產），拿它當<b>壓力測試</b>不當預言，它告訴你 8 吋以下的天花板是誰在管。AI 高階段短中期中國打不進（良率牆），這是台廠溢價唯一站得住的地方。</div></div>
+      <div style="padding-left:26px;border-left:1px solid var(--line);"><div class="rn">IV.</div><div class="rt">回檔已經示範過一次</div><div class="rd">2026-07-13（一）五檔漲停 → 2026-07-15（三）見波段高（環球晶盤中 1,600）→ 兩日回檔 20%+。三檔台股 beta 全在 1.7 上下：<b>不管這套預期兌不兌現，波動都會很大</b>。停損不是選配。</div></div>
+    </div>
+    <div style="background:var(--card);border-radius:14px;padding:20px 24px;margin-top:24px;">
+      <div style="font-weight:900;font-size:20px;margin-bottom:8px;">「台灣溢價」目前只能叫股價分化</div>
+      <div style="font-size:17.5px;line-height:1.68;color:var(--ink2);">台股三檔 YTD +205% / +346% / +385%；同期 SUMCO 連三季虧損、Siltronic 淨負債攀高。但本報告沒有建日德同日估值倍數對照（幣別/會計準則/虧損期倍數失真都要處理），補上之前，「台灣比較貴有道理」還停在敘事層，稱不上量化結論。這是已聲明的研究缺口，不假裝有。</div>
+    </div>
+    <div style="margin-top:24px;">
+      <div style="font-weight:900;font-size:20px;margin-bottom:10px;">反過來看：這套預期如果成真，會先看到什麼？</div>
+      <div class="roman3">
+        <div><div class="rn">①</div><div class="rd"><b>台廠毛利率連兩季回升</b>，漲價落地最誠實的證據，比任何新聞稿都可信。</div></div>
+        <div><div class="rn">②</div><div class="rd"><b>環球晶預收款餘額回升</b>，客戶搶簽長約的量化痕跡（2026Q1 為 NT$235 億，看它轉向）。</div></div>
+        <div><div class="rn">③</div><div class="rd"><b>SUMCO 轉盈</b>，最弱的日廠都開始賺錢，才叫全面反轉，別只看 AI 獨強。</div></div>
+      </div>
+    </div>
+    <div class="quote"><p>多頭要同時押中三件事：漲價落地、缺口成真、中國卡關。<span class="o">錯一件，現在的價格就要重算。</span></p></div>
+  </div>
+  <div class="wm">韭菜之聲</div>
+  <div class="foot"><div>反證比論點值錢</div><div>環球晶/SUMCO 官方財報 · 本地實算</div></div>
+</div>
+
+<!-- ═══════════ P7 追蹤表 ═══════════ -->
+<div class="page">
+  <div class="inner">
+    <div class="sechead"><div><span class="secno">§9</span><span class="seclabel">追蹤與開獎</span></div><div class="pageno">10 / 10</div></div>
+    <h1 class="pagetitle">接下來 90 天就<span class="o">照表操課</span>。</h1>
+    <p class="lede">每個事件配觸發條件，到期就開獎，命中或失效都記帳。這張表就是下一集節目的素材來源。</p>
+    <table class="t cal">
+      <colgroup><col style="width:186px"><col style="width:236px"><col><col style="width:118px"></colgroup>
+      <thead><tr><th>日期</th><th>事件</th><th>觸發條件（怎麼判讀）</th><th>影響</th></tr></thead>
+      <tr><td class="d">2026-07-24（五）</td><td><b>信越</b> FY2027Q1 法說</td><td>追加訂單有沒有延續＋新 LTA 有沒有簽，兩者皆無 → 順風敘事降級</td><td>族群風向</td></tr>
+      <tr><td class="d">2026-07-30（四）</td><td><b>Siltronic</b> Q2</td><td>200mm 去化給不給時間表，再不給 → 8 吋復甦時點後移</td><td>8 吋鏈</td></tr>
+      <tr><td class="d">2026 年 8 月<br><span style="font-size:13px;color:var(--grey);">（精確日未公告）</span></td><td><b>SUMCO</b> Q2</td><td>營業虧損是否收斂至 25 億日圓內，沒收斂 → 「價格觸底」存疑</td><td>價格判讀</td></tr>
+      <tr><td class="d">2026 年 8 月中</td><td><b>台勝科</b> Q2 財報</td><td>營益/EPS 轉正與否＝「獲利反轉」第一個可驗證點，續虧 → C 級失效〔PDF 分級規則〕</td><td>3532</td></tr>
+      <tr><td class="d">每月 10 日</td><td>四檔<b>月營收</b><br><span style="font-size:13px;color:var(--grey);">〔PDF 追蹤規則〕</span></td><td>環球晶 YoY 連 3 個月轉正＝動能倉論點確立；台勝科/合晶月營收 YoY 轉弱＝投機帶降級（口徑：FinMind 月報）</td><td>逐月開獎</td></tr>
+      <tr><td class="d">Q3–Q4</td><td><b>LTA 談判</b>＋毛利率</td><td>台廠毛利率連兩季回升＝漲價落地；環球晶預收款回升＝搶約證據</td><td>核心驗證</td></tr>
+      <tr><td class="d">2026 年 10 月</td><td><b>SEMI</b> 年度預測</td><td>首次官方 2026/2027 數字，對照本報告 6.1% CAGR 基準</td><td>產業錨</td></tr>
+      <tr><td class="d">持續</td><td>Micron 案交割 · SK Siltron 出售案 · Sherman Phase 2 · 奕斯偉三星/海力士驗證</td><td>交割完成＝融資綁產能模式確立；SK 留下擴產＝供給紀律鬆動</td><td>結構面</td></tr>
+    </table>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:24px;">
+      <div>
+        <div style="font-weight:900;font-size:19px;margin-bottom:8px;">資料與可信度</div>
+        <div style="font-size:16.5px;line-height:1.7;color:var(--ink2);">SEMI 官方數據多源覆核 · 四本 DCF＋comps 公式經獨立平行計算驗證 · 全文 95 條主張建 claim ledger 逐條標狀態 · 經 15 輪交叉覆核逐條修正。已聲明缺口：capacity bridge、日德同日倍數、歷史估值 band，不假裝有。四檔公司級深查後修正：中美晶持環球晶 46.64%（原誤用 51%）、環球晶技術壁壘上修、台勝科台積電訂單降為送樣中、合晶台積電 8 吋磊晶關係具名證實。</div>
+      </div>
+      <div>
+        <div style="font-weight:900;font-size:19px;margin-bottom:8px;">免責＝紀律</div>
+        <div style="font-size:16.5px;line-height:1.7;color:var(--ink2);">本報告為研究與節目素材，不構成投資建議。分級全部掛失效條件：<b>條件破了，該檔邏輯作廢，本報告對它的看法同步作廢</b>。DCF 與投機帶是估值區間推估、非預測；晶圓合約價不公開，所有每片價格皆第三方估計。韭菜之聲出品。</div>
+      </div>
+    </div>
+    <div class="quote"><p>90 天後回來對這張表，<span class="o">命中的邏輯坐實，沒中的老實復盤</span>。這比裝神準值錢。</p></div>
+  </div>
+  <div class="wm">韭菜之聲</div>
+  <div class="foot"><div>下次檢查：2026-08-15（六）· Q2 財報季</div><div>報告 ID 2026-07-19-wafer-silicon-sector · v1.2</div></div>
+</div>
+
+<!-- ═══════════ P8 封底 ═══════════ -->
+<div class="page cover" style="display:flex;flex-direction:column;align-items:center;justify-content:center;">
+  <img src="assets/wafer-2.png" style="width:300px;height:300px;border-radius:50%;box-shadow:0 0 0 3px rgba(232,133,59,.45), 0 0 80px rgba(232,80,15,.18);" alt="韭菜之聲">
+  <div style="margin-top:44px;text-align:center;color:#C9BFA9;font-size:18px;line-height:1.9;">
+    族群完整研究 · 第一號 ── 矽晶圓四雄<br>
+    <span style="color:#8F8672;font-size:16px;">報告 ID 2026-07-19-wafer-silicon-sector · v1.2 · 資料基準 2026-07-17（五）收盤</span><br>
+    <span style="color:#8F8672;font-size:16px;">本報告為研究與節目素材，不構成投資建議。韭菜之聲出品。</span>
+  </div>
+</div>
+
+</body>
+</html>

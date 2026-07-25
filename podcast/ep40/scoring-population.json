@@ -1,0 +1,268 @@
+{
+  "episode": "EP40",
+  "scoring_basis": "以圖卡為準（用戶終裁）：EP40 開獎計分母體＝EP38 卡③④點名聯集，純 11 條，一檔一條。EP36 微星遺留案於揭露層收案不計分；口播加點 6 檔揭露層不計分。",
+  "verification_status": "verified-asr-transcript＋card-PNG 眼讀＋reverse-set gate（11 條計分全對 EP38 issuance snapshot 核過）",
+  "note": "ASR 諧音變體教訓：群益證→群運證、台玻→臺波、南亞→藍芽、彰銀→張穎、玉山金→玉山晶——grep 逐字稿必須人工讀原音段落，不能只 grep 標準股名。register 三條（統一/義隆/微星偏多）仍撤帳不入。",
+  "expected_strip": {
+    "大中": 5,
+    "中": 3,
+    "失準": 1,
+    "未定": 2
+  },
+  "items": [
+    {
+      "id": "卡-流出-聯電",
+      "stock": "2303 聯電",
+      "verdict": "大中",
+      "excess_pp": -13.42,
+      "layer": "card+broadcast",
+      "spoken_in_broadcast": true,
+      "broadcast_location": "../ep38/ep38-逐字稿.md:L101",
+      "card_evidence": "ep38/誰先表態圖卡/EP38-誰先表態.html",
+      "raw_audio_note": "[18:58]",
+      "case_status": "closed"
+    },
+    {
+      "id": "卡-流出-台玻",
+      "stock": "1802 台玻",
+      "verdict": "大中",
+      "excess_pp": -12.2,
+      "layer": "card+broadcast",
+      "spoken_in_broadcast": true,
+      "broadcast_location": "../ep38/ep38-逐字稿.md:L101",
+      "card_evidence": "ep38/誰先表態圖卡/EP38-誰先表態.html",
+      "raw_audio_note": "[19:07] ASR 臺波",
+      "case_status": "closed"
+    },
+    {
+      "id": "卡-流出-國巨",
+      "stock": "2327 國巨",
+      "verdict": "大中",
+      "excess_pp": -10.46,
+      "layer": "card+broadcast",
+      "spoken_in_broadcast": true,
+      "broadcast_location": "../ep38/ep38-逐字稿.md:L101",
+      "card_evidence": "ep38/誰先表態圖卡/EP38-誰先表態.html",
+      "raw_audio_note": "[19:13]（卡03 有、卡04 無·聯集）",
+      "case_status": "closed"
+    },
+    {
+      "id": "卡-已噴-中美晶",
+      "stock": "5483 中美晶",
+      "verdict": "大中",
+      "excess_pp": -14.83,
+      "layer": "card+broadcast",
+      "spoken_in_broadcast": true,
+      "broadcast_location": "../ep38/ep38-逐字稿.md:L99",
+      "card_evidence": "ep38/誰先表態圖卡/EP38-誰先表態.html",
+      "raw_audio_note": "[18:35] ASR 中美金",
+      "case_status": "closed"
+    },
+    {
+      "id": "卡-已噴-遠傳",
+      "stock": "4904 遠傳",
+      "verdict": "未定",
+      "excess_pp": 0.12,
+      "layer": "card-only",
+      "spoken_in_broadcast": false,
+      "broadcast_location": null,
+      "card_evidence": "ep38/誰先表態圖卡/EP38-誰先表態.html",
+      "raw_audio_note": "口播未唸·卡04 追高別上·貼大盤沒再噴",
+      "case_status": "open",
+      "pending_since": "2026-07-24",
+      "resolve_by": "2026-08-21",
+      "pending_reason": "band_noise"
+    },
+    {
+      "id": "卡-埋伏-玉山金",
+      "stock": "2884 玉山金",
+      "verdict": "中",
+      "excess_pp": 0.12,
+      "layer": "card+broadcast",
+      "spoken_in_broadcast": true,
+      "broadcast_location": "../ep38/ep38-逐字稿.md:L97",
+      "card_evidence": "ep38/誰先表態圖卡/EP38-誰先表態.html",
+      "raw_audio_note": "[17:48] ASR 玉山晶·防禦定位裁定",
+      "case_status": "closed"
+    },
+    {
+      "id": "卡-埋伏-第一金",
+      "stock": "2892 第一金",
+      "verdict": "中",
+      "excess_pp": -1.72,
+      "layer": "card+broadcast",
+      "spoken_in_broadcast": true,
+      "broadcast_location": "../ep38/ep38-逐字稿.md:L97",
+      "card_evidence": "ep38/誰先表態圖卡/EP38-誰先表態.html",
+      "raw_audio_note": "[18:12]（卡03 有、卡04 無·聯集）·防禦定位裁定",
+      "case_status": "closed"
+    },
+    {
+      "id": "卡-埋伏-東和鋼鐵",
+      "stock": "2006 東和鋼鐵",
+      "verdict": "未定",
+      "excess_pp": -0.03,
+      "layer": "card+broadcast",
+      "spoken_in_broadcast": true,
+      "broadcast_location": "../ep38/ep38-逐字稿.md:L97",
+      "card_evidence": "ep38/誰先表態圖卡/EP38-誰先表態.html",
+      "raw_audio_note": "[18:05] ASR 東核鋼鐵",
+      "case_status": "open",
+      "pending_since": "2026-07-24",
+      "resolve_by": "2026-08-21",
+      "pending_reason": "band_noise"
+    },
+    {
+      "id": "卡-埋伏-統一超",
+      "stock": "2912 統一超",
+      "verdict": "失準",
+      "excess_pp": -3.13,
+      "layer": "card+broadcast",
+      "spoken_in_broadcast": true,
+      "broadcast_location": "../ep38/ep38-逐字稿.md:L97",
+      "card_evidence": "ep38/誰先表態圖卡/EP38-誰先表態.html",
+      "raw_audio_note": "[18:13] ASR 同一超",
+      "case_status": "closed"
+    },
+    {
+      "id": "卡-看戲-南亞",
+      "stock": "1303 南亞",
+      "verdict": "大中",
+      "excess_pp": -13.11,
+      "layer": "card+broadcast",
+      "spoken_in_broadcast": true,
+      "broadcast_location": "../ep38/ep38-逐字稿.md:L103",
+      "card_evidence": "ep38/誰先表態圖卡/EP38-誰先表態.html",
+      "raw_audio_note": "[19:40] ASR 藍芽·13.85/15.63 萬張數吻合",
+      "case_status": "closed"
+    },
+    {
+      "id": "卡-看戲-長榮航",
+      "stock": "2618 長榮航",
+      "verdict": "中",
+      "excess_pp": -3.52,
+      "layer": "card-only",
+      "spoken_in_broadcast": false,
+      "broadcast_location": null,
+      "card_evidence": "ep38/誰先表態圖卡/EP38-誰先表態.html",
+      "raw_audio_note": "口播未唸（口播講成華航）·卡04 完全反向·看戲對",
+      "case_status": "closed"
+    }
+  ],
+  "withdrawn": [
+    {
+      "stock": "1216 統一",
+      "reason": "register-only；EP38 原音 [16:50-17:06] 僅開 EP36 獎記全命中結案",
+      "spoken_in_broadcast": false
+    },
+    {
+      "stock": "2458 義隆",
+      "reason": "register-only 偏空；原音 [16:30] 僅 EP36 開獎（ASR 翼龍）",
+      "spoken_in_broadcast": false
+    },
+    {
+      "stock": "2377 微星（偏多）",
+      "reason": "register-only 偏多；原音只有 EP36 落空條款",
+      "spoken_in_broadcast": false
+    }
+  ],
+  "broadcast_disclosure": [
+    {
+      "id": "播-埋伏-彰銀",
+      "stock": "2801 彰銀",
+      "verdict": "中",
+      "excess_pp": -0.42,
+      "layer": "broadcast-only",
+      "spoken_in_broadcast": true,
+      "broadcast_location": "../ep38/ep38-逐字稿.md:L97",
+      "card_evidence": null,
+      "raw_audio_note": "[18:12] ASR 張穎·卡上無·防禦定位裁定",
+      "scored": false,
+      "disclosure_note": "口播加點·卡上沒有·不入計分（用戶 2026-07-24 裁定以圖卡為準）·結果照報"
+    },
+    {
+      "id": "播-已噴-上海商銀",
+      "stock": "5876 上海商銀",
+      "verdict": "未定",
+      "excess_pp": -0.2,
+      "layer": "broadcast-only",
+      "spoken_in_broadcast": true,
+      "broadcast_location": "../ep38/ep38-逐字稿.md:L99",
+      "card_evidence": null,
+      "raw_audio_note": "[18:40]·卡上無·7/28 權息事件未到",
+      "scored": false,
+      "disclosure_note": "口播加點·卡上沒有·不入計分（用戶 2026-07-24 裁定以圖卡為準）·結果照報"
+    },
+    {
+      "id": "播-流出-群益證",
+      "stock": "6005 群益證",
+      "verdict": "失準",
+      "excess_pp": 3.15,
+      "layer": "broadcast-only",
+      "spoken_in_broadcast": true,
+      "broadcast_location": "../ep38/ep38-逐字稿.md:L101",
+      "card_evidence": null,
+      "raw_audio_note": "[19:19] ASR 群運證·卡上無",
+      "scored": false,
+      "disclosure_note": "口播加點·卡上沒有·不入計分（用戶 2026-07-24 裁定以圖卡為準）·結果照報"
+    },
+    {
+      "id": "播-看戲-華航",
+      "stock": "2610 華航",
+      "verdict": "中",
+      "excess_pp": -3.51,
+      "layer": "broadcast-only",
+      "spoken_in_broadcast": true,
+      "broadcast_location": "../ep38/ep38-逐字稿.md:L103",
+      "card_evidence": null,
+      "raw_audio_note": "[19:58]·卡04 該格寫長榮航",
+      "scored": false,
+      "disclosure_note": "口播加點·卡上沒有·不入計分（用戶 2026-07-24 裁定以圖卡為準）·結果照報"
+    },
+    {
+      "id": "播-看戲-友達",
+      "stock": "2409 友達",
+      "verdict": "中",
+      "excess_pp": -3.47,
+      "layer": "broadcast-only",
+      "spoken_in_broadcast": true,
+      "broadcast_location": "../ep38/ep38-逐字稿.md:L103",
+      "card_evidence": null,
+      "raw_audio_note": "[20:04]",
+      "scored": false,
+      "disclosure_note": "口播加點·卡上沒有·不入計分（用戶 2026-07-24 裁定以圖卡為準）·結果照報"
+    },
+    {
+      "id": "播-看戲-台塑",
+      "stock": "1301 台塑",
+      "verdict": "失準",
+      "excess_pp": -2.46,
+      "layer": "broadcast-only",
+      "spoken_in_broadcast": true,
+      "broadcast_location": "../ep38/ep38-逐字稿.md:L105",
+      "card_evidence": null,
+      "raw_audio_note": "[20:12-20:24] 錄音原話「還是可以看好」→看好沒兌現",
+      "scored": false,
+      "disclosure_note": "口播加點·卡上沒有·不入計分（用戶 2026-07-24 裁定以圖卡為準）·結果照報"
+    }
+  ],
+  "legacy_closure": [
+    {
+      "id": "EP36案-微星",
+      "stock": "2377 微星",
+      "verdict": "失準",
+      "excess_pp": 1.23,
+      "layer": "ep36-legacy",
+      "spoken_in_broadcast": true,
+      "broadcast_location": "../ep38/ep38-逐字稿.md:L89",
+      "card_evidence": "誰先表態圖卡/EP38-誰先表態.html",
+      "raw_audio_note": "[16:38-16:48]「沒發動基本上就是落空」＋EP38 卡②掛「續用」pill＝卡面公開延續",
+      "scored": false,
+      "disclosure_note": "EP36 遺留案收案（不入 EP40 計分·用戶裁定母體＝EP38 卡③④純 11 條）：EP38 開獎卡掛續用、原話不發動就落空，本週沒發動，內部帳記落空結案。"
+    }
+  ],
+  "call_episode": "EP38",
+  "reveal_date": "2026-07-24",
+  "forecast_role_policy": "legacy-card03-card04",
+  "forecast_role_policy_note": "EP38 卡③實物含個股級前瞻語（「偷偷收」「流出要避」＋口播明講第一金埋伏/國巨要避），故聯集為當時真正公開承諾。EP42 起改 quadrants-v2。"
+}

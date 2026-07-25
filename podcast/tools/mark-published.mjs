@@ -1,0 +1,75 @@
+#!/usr/bin/env node
+// mark-published.mjs — 卡實際發佈後蓋章，啟動 append-only 保護
+//
+// 為什麼要這支：freeze 只是「凍住當下」，真正的公開承諾要等卡貼上 IG 才成立。
+// 蓋章後 published-calls.json 進入 append-only：freeze 連 --force 都不能覆寫，
+// 後續更正只能 append 新版本，母體＝所有已公開版本的聯集（不得刪輸家）。
+//
+// 用法：
+//   node tools/mark-published.mjs ep40 --url https://www.instagram.com/p/XXXX/
+//   node tools/mark-published.mjs ep40 --url <新版網址> --correction "修正中美晶除息還原數字"
+import fs from 'node:fs'
+import path from 'node:path'
+import crypto from 'node:crypto'
+
+const args = process.argv.slice(2)
+const epArg = args[0]
+const urlIdx = args.indexOf('--url')
+const corrIdx = args.indexOf('--correction')
+const url = urlIdx !== -1 ? args[urlIdx + 1] : null
+const correction = corrIdx !== -1 ? args[corrIdx + 1] : null
+if (!epArg) {
+  console.error('用法：node tools/mark-published.mjs ep40 [--url <貼文網址>] [--correction "更正說明"]')
+  process.exit(2)
+}
+// URL 是選填：真相是本機 snapshot＋SHA-256，IG 網址只是額外的對外指標。
+// 沒有網址照樣可以蓋章鎖定母體（R24 用戶指正：不該用一個連結當唯一證明）。
+const podcastDir = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..')
+const snapPath = path.join(podcastDir, epArg, 'published-calls.json')
+if (!fs.existsSync(snapPath)) {
+  console.error(`找不到 ${epArg}/published-calls.json`)
+  process.exit(2)
+}
+const snap = JSON.parse(fs.readFileSync(snapPath, 'utf8'))
+const stamp = new Intl.DateTimeFormat('sv-SE', {
+  timeZone: 'Asia/Taipei',
+  dateStyle: 'short',
+  timeStyle: 'medium',
+}).format(new Date())
+
+const cardPath = path.join(podcastDir, snap.card_source)
+const cardSha = crypto.createHash('sha256').update(fs.readFileSync(cardPath)).digest('hex')
+if (cardSha !== snap.card_html_sha256) {
+  console.error('BLOCK: 卡 HTML 指紋與 snapshot 不符 — 先重跑 freeze 再蓋章，否則蓋的是舊母體')
+  process.exit(1)
+}
+
+const versions = snap.published_versions ?? []
+const isFirst = versions.length === 0
+if (!isFirst && !correction) {
+  console.error('BLOCK: 已有公開版本，追加版本必須帶 --correction 說明（append-only：更正要留紀錄）')
+  process.exit(1)
+}
+
+versions.push({
+  version: versions.length + 1,
+  published_at: stamp,
+  url: url ?? null,
+  card_html_sha256: snap.card_html_sha256,
+  calls: (snap.calls ?? []).map((c) => c.code),
+  correction: correction ?? null,
+})
+
+// 母體＝所有公開版本的聯集（已公開的不得因刪文／重發消失）
+const union = [...new Set(versions.flatMap((v) => v.calls))]
+snap.published_versions = versions
+snap.published_at = versions[0].published_at
+snap.published_urls = versions.map((v) => v.url).filter(Boolean)
+snap.scored_population_union = union
+
+fs.writeFileSync(snapPath, `${JSON.stringify(snap, null, 2)}\n`)
+console.log(`PUBLISHED: ${epArg.toUpperCase()} v${versions.length} @ ${stamp}`)
+if (url) console.log(`  ${url}`)
+if (correction) console.log(`  更正：${correction}`)
+console.log(`  計分母體聯集 ${union.length} 檔：${union.join('、')}`)
+console.log('  ⚠ 已進入 append-only：freeze 連 --force 都不能再覆寫，更正只能 append')

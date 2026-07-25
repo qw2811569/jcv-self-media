@@ -77,7 +77,7 @@ cards.push(`<div class="card"><div class="layer">
   ${head('07')}
   <div class="peb">6/2 原始紀錄 · THREADS</div>
   <div class="chap">這條線，<span class="o">6/2</span> 就畫了。</div>
-  <div class="pwrap"><img class="pimg" src="file:///Users/chenkuichen/app/test/docs/self-media/podcast/valuation-verify-2026-06-02/6-2-threads-原圖.jpg"></div>
+  <div class="pwrap"><img class="pimg" src="file:///Users/chenkuichen/app/test/docs/self-media/podcast/估值三把尺/part1-基礎-2026-06-02/6-2-threads-原圖.jpg"></div>
   <div class="pcap">6/2 發在 Threads、帳號後來被誤封，原檔搬來 IG 補存證。圖中「5月待公布」是 6/2 當下、原圖不重算。<b class="o">下一頁 6/18 驗票：到站還是翻車？</b></div>
   ${wm}${foot('沒有重算依據，就不硬畫新站')}
 </div></div>`)

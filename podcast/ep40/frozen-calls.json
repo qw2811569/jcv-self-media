@@ -1,0 +1,107 @@
+{
+  "episode": "EP40",
+  "issued": "2026-07-24",
+  "note": "EP40 週五集凍結 call。榜單由 scan_biaotai.py v2-2026-07-21 產出（ep40/biaotai-scan.json · 無人工增刪），call 由企劃自掃描四觸發中 register。報酬口徑：price_anchor_date 收盤＝基價，至 reveal 當日收盤，扣同窗 TAIEX（FMTQIK 價指數）；除權息一律還原總報酬。判定次序（任何輸入唯一 verdict）：(1) invalidation 依各 call 標註的連接詞成立（OR＝任一原子條件、AND＝全部）→失準；(2) 否則 excess>+2pp 且 hit 附帶法人條件成立→中；(3) 否則 excess>+2pp 但法人條件不成立→未定（價過帶、論述未確認）；(4) 否則 −2pp≤excess≤+2pp→未定；(5) 否則 excess<−2pp→失準（偏空 call 鏡像）。(0) 前置：任一必要輸入（價格／法人 T86／invalidation 原子條件）於開獎時 unavailable（未發布/停牌/缺檔）→ verdict=data_pending（未定），null 不得當 0，需標 resolved_as_of 並於資料齊後補判。invalidation 連接詞以各 call 明載為準（合取條款逐條件列真值表、部分命中不觸發——EP38 統一案：A 真 B 假→帶內未定，.tmp/ep40-data/reveal.md 補遺三）；invalidation 成立時優先於價格帶。EP38 開獎終版：統一 未定（帶內）／微星 中（貼線）／義隆 中，全數收案不續押。分點資料抓不到，籌碼只用官方 T86 法人淨買。 企劃判斷（2026-07-24 主持人裁定）：中華電為防守型權值、幾乎不漲的屬性與 ±2pp 發動判準天生不合，register 收錄只會稀釋命中率——掃描訊號照列卡面埋伏格（v2 純訊號不增刪榜單），但不入 register、不記分，僅追蹤「外資續買與否」作下週敘事驗證。 大中規則（2026-07-24 定）：說對且相對大盤差距 ≥10 個百分點（雙位數）才記大中，機械適用不挑格。",
+  "groups": [
+    "緯創",
+    "緯穎"
+  ],
+  "calls": [
+    {
+      "call_id": "EP40-緯創",
+      "group": "緯創",
+      "unit": "stock",
+      "named_constituents": [
+        "3231 緯創"
+      ],
+      "direction": "已發動高位觀察（外資連 5 買 +154,948 張、週 +28.78% 超額 +26.47pp；已經噴出，驗證法人續買撐不撐得住高位，明示非追買名單）",
+      "window": {
+        "start": "2026-07-27",
+        "end": "2026-07-31"
+      },
+      "threshold": {
+        "metric": "excess_return_vs_twii_pp",
+        "hit": ">+2 且 當窗外資淨買 >0 且 投信淨買 ≥0（高位撐住＝法人真佈局）",
+        "partial": "-2..+2（含端點）",
+        "miss": "<-2（獲利了結壓過佈局）"
+      },
+      "benchmark": "TAIEX同期(FMTQIK 價指數)",
+      "signals": [
+        {
+          "family": "外資",
+          "stance": "連 5 買 +154,948 張（7/23 單日 +79,017 佔成交 36%）"
+        },
+        {
+          "family": "投信",
+          "stance": "最後兩日 +12,151 張跟進"
+        },
+        {
+          "family": "價量",
+          "stance": "週 +28.78%、7/24 成交值 323.4 億全場最大"
+        },
+        {
+          "family": "掃描",
+          "stance": "v2 已發動榜新訊號；EP39 隔日沖框架開獎：7/22 當沖率 30.47% 兩旗標未亮、7/23-24 兩日 +9.15% 布局面勝出"
+        }
+      ],
+      "sided_with": "both",
+      "basis_type": "trend",
+      "event_tag": null,
+      "confidence": "中（雙手同向量極大，但位置極高、週五大盤翻臉日它照漲＝動能強也擁擠）",
+      "invalidation": "【OR·任一命中】外資單日淨賣 ≥30,000 張／收盤跌破 165.5（7/23 低點）→ 高位換手轉派籌"
+    },
+    {
+      "call_id": "EP40-緯穎",
+      "group": "緯穎",
+      "unit": "stock",
+      "named_constituents": [
+        "6669 緯穎"
+      ],
+      "direction": "已發動重手佈局驗證（外資+747/投信+699 張絕對量小但 ADV 僅 2,366 張、q=29.6% 全榜最高；看重手佈局延不延續）",
+      "window": {
+        "start": "2026-07-27",
+        "end": "2026-07-31"
+      },
+      "threshold": {
+        "metric": "excess_return_vs_twii_pp",
+        "hit": ">+2 且 當窗外資淨買 >0 且 投信淨買 >0（重手佈局延續）",
+        "partial": "-2..+2（含端點）",
+        "miss": "<-2（短錢）"
+      },
+      "benchmark": "TAIEX同期(FMTQIK 價指數)",
+      "signals": [
+        {
+          "family": "外資",
+          "stance": "+747 張（ADV 2,366 張 → 佈局強度 q=29.6% 全榜最高）"
+        },
+        {
+          "family": "投信",
+          "stance": "+699 張同向"
+        },
+        {
+          "family": "價量",
+          "stance": "週 +24.03%、超額 +21.72pp"
+        },
+        {
+          "family": "掃描",
+          "stance": "v2 已發動榜新訊號；與緯創同屬電腦及週邊、同產業 2 席 cap 用盡"
+        }
+      ],
+      "sided_with": "both",
+      "basis_type": "trend",
+      "event_tag": null,
+      "confidence": "中（q 極高但絕對張數小、高價股波動大）",
+      "invalidation": "【AND·全部命中】外資當窗轉淨賣 且 投信當窗轉淨賣 → 重手佈局論述失效"
+    }
+  ],
+  "price_anchor_date": "2026-07-24",
+  "reveal_episode": "EP42",
+  "resolved_end": "2026-07-31",
+  "observation_only": [
+    {
+      "sid": "2412",
+      "name": "中華電",
+      "reason": "防守型權值·埋伏格掃描訊號照列·不入 register 不記分·追蹤外資續買"
+    }
+  ]
+}

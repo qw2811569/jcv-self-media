@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "episode": 41,
+  "slot": "wed",
+  "artifacts": {
+    "draft": "draft.md",
+    "title_and_description": "title-and-description.md",
+    "research": "research.md",
+    "rundown": "rundown.md",
+    "weekly_scorecard": "EP41-每週對帳單-YYYY-MM-DD.jpg",
+    "sector_board": "EP41-本週族群榜-YYYY-MM-DD.jpg"
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "episode": "EP38",
+  "issued": "2026-07-14",
+  "note": "三檔埋伏股觀察 call，2026-07-12 三方(Claude/Codex/Qwen)復盤已驗數據 register。基準截至 7/9。開獎在 EP40。判準一律用『扣大盤(TAIEX FMTQIK) 的 excess 報酬』，非絕對漲跌。分點抓不到→籌碼只用官方 T86 法人淨買，不宣稱『某主力吸籌』。",
+  "groups": ["統一", "微星", "義隆"],
+  "calls": [
+    {
+      "call_id": "EP38-微星",
+      "group": "微星",
+      "unit": "stock",
+      "named_constituents": ["2377 微星"],
+      "direction": "偏多續強（法人續買+相對領漲延續；體質最好但位置高，續抱>追買）",
+      "window": { "start": "2026-07-14", "end": "next-reveal" },
+      "threshold": { "metric": "excess_return_vs_twii_pp", "hit": ">=+2（續領漲）", "partial": "-2..+2", "miss": "<=-2（相對轉弱=追高失敗）" },
+      "benchmark": "TAIEX同期(FMTQIK 價指數)",
+      "signals": [
+        { "family": "投信", "stance": "20/20日連買+4.5萬張、近5日續買" },
+        { "family": "外資", "stance": "近5日+1.07萬張" },
+        { "family": "基本面", "stance": "2026Q1 EPS 4.04 營業利益驅動(業外僅6%)、PER 15.2/3y 31%ile" },
+        { "family": "價量", "stance": "60日excess +46.6pp但近5日縮量0.55x=追價降溫" }
+      ],
+      "sided_with": "both",
+      "basis_type": "trend",
+      "event_tag": null,
+      "confidence": "中（籌碼強但位置高、縮量雙面刃、forward EPS能否延續未知）",
+      "invalidation": "放量跌破 / 投信轉賣 / 縮量續縮且價跌 → 追高失敗，call 失效"
+    },
+    {
+      "call_id": "EP38-統一",
+      "group": "統一",
+      "unit": "stock",
+      "named_constituents": ["1216 統一"],
+      "direction": "觀察偏多、換手驗證期（投信前段吸完停手→外資近5日接棒，看外資買氣是否延續）",
+      "window": { "start": "2026-07-14", "end": "next-reveal" },
+      "threshold": { "metric": "excess_return_vs_twii_pp", "hit": ">=+2（外資延續、換手吸籌成立）", "partial": "-2..+2", "miss": "<=-2（只買一段=補漲尾端）" },
+      "benchmark": "TAIEX同期(FMTQIK 價指數)",
+      "signals": [
+        { "family": "投信", "stance": "20日+5.5萬張(買17日)但近4日停手(+607)" },
+        { "family": "外資", "stance": "20日淨賣-1.05萬但近5日+2.8萬(官方T86已交叉驗;動機被動/套利/看多不明)" },
+        { "family": "價量", "stance": "近5日excess +7.7pp剛轉強、但60日excess -7.8pp落後、量1.26x" },
+        { "family": "估值", "stance": "PER 21.2/3y 36%ile 🟡合理" }
+      ],
+      "sided_with": "none",
+      "basis_type": "trend",
+      "event_tag": null,
+      "confidence": "低（外資近5日買超動機無法驗證、20日仍淨賣、投信停手）",
+      "invalidation": "外資這波買只一段就停 + 投信不回補 → 補漲尾端，偏多論述失效"
+    },
+    {
+      "call_id": "EP38-義隆",
+      "group": "義隆",
+      "unit": "stock",
+      "named_constituents": ["2458 義隆"],
+      "direction": "偏空/高位換手偏派籌，不追高（勸退『追高新買』，非叫持有人全砍）",
+      "window": { "start": "2026-07-14", "end": "next-reveal" },
+      "threshold": { "metric": "excess_return_vs_twii_pp", "hit": "<=-2（回檔/相對轉弱兌現=判對）", "partial": "-2..+2", "miss": ">=+2（續強=我們看錯，需認錯）" },
+      "benchmark": "TAIEX同期(FMTQIK 價指數)",
+      "signals": [
+        { "family": "外資", "stance": "20日淨賣-1,094(買9日)、近5日續賣-403" },
+        { "family": "投信", "stance": "20日+9,229(買12日)、近5日+5,329 高位承接" },
+        { "family": "價量", "stance": "近5日爆量1.75x卻收-1.1%=量增價不漲、賣壓浮現" },
+        { "family": "估值", "stance": "PER 20.2/3y 81%ile、PBR 5.43 🔴偏貴、容錯低" }
+      ],
+      "sided_with": "foreign",
+      "basis_type": "trend",
+      "event_tag": null,
+      "confidence": "中（爆量+高位+外資走指向派籌；但非法人全面倒貨，投信仍撐→高位換手而非崩跌）",
+      "invalidation": "外資回補 + 價量重新站穩(放量收紅) → 非派籌，需認錯改判洗盤/再攻"
+    }
+  ]
+}

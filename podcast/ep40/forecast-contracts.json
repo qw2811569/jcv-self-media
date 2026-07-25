@@ -1,0 +1,163 @@
+{
+  "schema_version": "forecast-contracts-v2",
+  "episode": "EP40",
+  "issued_at": "2026-07-24",
+  "parent_population": "published-calls.json",
+  "note": "契約檔只存 call_id＋profile＋例外條件。股名/代號/是否計分一律由 published-calls.json 管，此檔不得複製人口（Codex R17 C3：避免第二母體）。",
+  "window": {
+    "start": "2026-07-27",
+    "end": "2026-07-31"
+  },
+  "benchmark": "individual_total_return_minus_TAIEX_FMTQIK_price_return_pp",
+  "evaluation_order": [
+    "data_pending",
+    "invalidation",
+    "threshold",
+    "large_hit_upgrade"
+  ],
+  "large_hit_rule": "hit 且 |excess| >= 10pp → 公開 verdict 由「中」升「大中」",
+  "profile_snapshots": {
+    "quadrants-v2.q2-high-hold@1": {
+      "direction": "outperform",
+      "note": "②已發動：高位撐不撐得住，看法人續不續買",
+      "threshold": {
+        "metric": "excess_return_vs_taiex_pp",
+        "hit": "excess > +2 且 法人 confirmation 成立",
+        "partial": "-2 <= excess <= +2，或 excess > +2 但 confirmation 未成立",
+        "miss": "excess < -2"
+      }
+    },
+    "quadrants-v2.q3-flow-out@1": {
+      "direction": "underperform",
+      "note": "③流出要避：避開才算說對，反彈贏大盤＝說錯",
+      "threshold": {
+        "metric": "excess_return_vs_taiex_pp",
+        "hit": "excess < -2",
+        "partial": "-2 <= excess <= +2",
+        "miss": "excess > +2"
+      }
+    },
+    "quadrants-v2.q4-divergence-avoid@1": {
+      "direction": "underperform",
+      "note": "④外資投信對做：看戲不下場＝我判斷它贏不了大盤；與 ③ 分開因失效條件不同（④是兩邊轉同買且突破發卡週高）",
+      "arbitration": "Qwen R17 主張改用 |excess| 二元中性尺（漲跌都算看戲成功）；Claude 裁定不採，理由：EP40 開 EP38 獎時，看戲格的南亞 -13.11pp 記大中、長榮航 -3.52pp 記中，用的就是 underperform 尺。改中性尺會讓剛發出去的開獎卡口徑不一致。卡面「看戲別當佈局」語意＝我認為它贏不了大盤，照此判。",
+      "threshold": {
+        "metric": "excess_return_vs_taiex_pp",
+        "hit": "excess < -2",
+        "partial": "-2 <= excess <= +2",
+        "miss": "excess > +2"
+      }
+    }
+  },
+  "contracts": [
+    {
+      "call_id": "EP40-3231",
+      "contract_profile": "quadrants-v2.q2-high-hold@1",
+      "stance": "高位續強",
+      "overrides": {
+        "confirmation": "窗口外資淨買 >0 且 投信淨買 >=0",
+        "invalidation": {
+          "connector": "OR",
+          "atoms": [
+            "任一日外資淨賣 >= 30000 張",
+            "收盤跌破 165.5"
+          ]
+        }
+      }
+    },
+    {
+      "call_id": "EP40-6669",
+      "contract_profile": "quadrants-v2.q2-high-hold@1",
+      "stance": "重度佈局延續",
+      "overrides": {
+        "confirmation": "窗口外資淨買 >0 且 投信淨買 >0",
+        "invalidation": {
+          "connector": "AND",
+          "atoms": [
+            "窗口外資轉淨賣",
+            "窗口投信轉淨賣"
+          ]
+        }
+      }
+    },
+    {
+      "call_id": "EP40-2317",
+      "contract_profile": "quadrants-v2.q2-high-hold@1",
+      "stance": "退溫後重新續強",
+      "overrides": {
+        "confirmation": "窗口外資淨買 >0 且 投信淨買 >=0",
+        "invalidation": {
+          "connector": "AND",
+          "atoms": [
+            "窗口外資淨賣",
+            "收盤跌破發卡日月線 242.85"
+          ]
+        }
+      }
+    },
+    {
+      "call_id": "EP40-6488",
+      "contract_profile": "quadrants-v2.q3-flow-out@1",
+      "stance": "流出續弱",
+      "overrides": {
+        "invalidation": {
+          "connector": "AND",
+          "atoms": [
+            "窗口外資與投信都轉淨買",
+            "收盤站回發卡日月線 1224.55"
+          ]
+        }
+      }
+    },
+    {
+      "call_id": "EP40-5483",
+      "contract_profile": "quadrants-v2.q3-flow-out@1",
+      "stance": "退場續弱",
+      "overrides": {
+        "invalidation": {
+          "connector": "AND",
+          "atoms": [
+            "窗口外資與投信都轉淨買",
+            "收盤站回發卡日月線 214.95"
+          ]
+        }
+      }
+    },
+    {
+      "call_id": "EP40-2880",
+      "contract_profile": "quadrants-v2.q4-divergence-avoid@1",
+      "stance": "背離不當佈局",
+      "overrides": {
+        "invalidation": {
+          "connector": "AND",
+          "atoms": [
+            "窗口外資與投信都淨買",
+            "收盤突破發卡週高 41.35"
+          ]
+        }
+      }
+    },
+    {
+      "call_id": "EP40-2892",
+      "contract_profile": "quadrants-v2.q4-divergence-avoid@1",
+      "stance": "背離不當佈局",
+      "overrides": {
+        "invalidation": {
+          "connector": "AND",
+          "atoms": [
+            "窗口外資與投信都淨買",
+            "收盤突破發卡週高 34.75"
+          ]
+        }
+      }
+    }
+  ],
+  "excluded_by_editorial": [
+    {
+      "call_id": "EP40-1402",
+      "stock": "遠東新 1402",
+      "reason": "用戶裁定比照中華電移出①格：Beta 0.09（中華電 0.02、緯創 0.84）＝低 Beta 防禦型，跟大盤脫鉤、股性不會動；一年報酬 −17.6% 但殖利率約 4.6%，外資買它更像賺息＋等填息，不是等發動。籌碼事實留卡③並標『高殖利率傳產』。",
+      "evidence": "年化波動 25.6%／Beta 0.09／一年 −17.6%；外資本週買超 TOP20 中金融4＋通信3＋航運3＋鋼鐵2＝防禦配置盤"
+    }
+  ]
+}

@@ -1,11 +1,27 @@
 # 韭菜之聲 Podcast · 統一入口 INDEX
 
 > podcast **內容側**入口（圖卡 / 逐字稿 / 各集成品 / voice）。tracked 的 spec 與決議入口見 [docs/podcast/INDEX.md](../../podcast/INDEX.md)；兩份互指、各管領域，不是全域唯一地圖。
-> 最後更新：2026-07-01
+> 最後更新：2026-07-15
+
+> ✅ **內容製作 canonical（2026-07-09 整合）**：凡是逐字稿、口播、圖卡、標題敘述、短影音、EP 企劃，一律以本資料夾為入口。`docs/podcast/` 只保留 code / cron 真的讀的 ENGINE spec 與 cron 產物；舊 `docs/podcast/podcast-production-guideline.md` 只保留 redirect stub，避免舊連結 404，但不得放完整創作規範。
+
+## AI 讀檔優先序（避免讀錯規範）
+
+> 🚦 **所有交付物（口播稿／圖卡／對帳單／Notion）在說「好了」之前，必跑 [`handoff-gate.md`](./handoff-gate.md) 並把填好的表貼給奎叔**（2026-07-18 立 · 「每一步都要我告訴你哪邊不對，不是都有規範了？」）。gate 把散落檢查收成一關，奎叔看到的是「通過證據」不是等他抓錯的成品。
+
+1. 做新 EP 企劃：先讀 [`ep-planning-checklist.md`](./ep-planning-checklist.md)，再讀上集與上個同星期別集。
+2. 寫逐字稿 / podcast copy：讀 [`production-guideline.md`](./production-guideline.md) + [`voice-profile-奎叔.md`](./voice-profile-奎叔.md)。
+3. 做 IG 圖卡：讀 [`card-format-system.md`](./card-format-system.md)，再看同系列最近兩張成品。
+4. 做短影音：讀 [`short-video-tagging.md`](./short-video-tagging.md)。
+5. 需要追蹤股池 / cron / signal_score 才回到 `docs/podcast/` 的 ENGINE spec。
+
+> ⚠️ **Notion 直連 LOCK（2026-07-15）**：這台 Mac 是使用者遠端操作的主機，這是正常環境，不是 Notion 斷線證據。讀寫 Notion 集數一律用 Codex 已設定的 `notion` MCP（token-backed stdio）；不得繞道 Claude 消耗額度，不得把本機 `draft.md` 或 Notion SQLite 快取當成即時頁面。修改前先 fetch 核對頁名，修改後再 fetch 驗證區塊順序與數量；連線診斷見 [`docs/runbooks/notion-mcp-remote-host.md`](../../runbooks/notion-mcp-remote-host.md)。
+
+> ⚠️ **本週族群榜雙市場 BLOCK gate（2026-07-15）**：不論口播或圖卡，都必須先掃 TWSE 上市＋TPEx 上櫃四碼普通股，並在 research 留下兩邊候選檔數、指數／廣度與強弱代表股。TPEx `dailyQuotes` 的 10,000 多筆原始資料含 ETF／權證，不能因總筆數大就誤判無效。若櫃買與加權明顯分化、上櫃廣度偏單邊，或上櫃股進入全市場流動性 Top／Bottom 10，成品不得完全省略上櫃；詳見 [`production-guideline.md`](./production-guideline.md)「上市／上櫃雙市場 coverage LOCK」與 [`card-format-system.md`](./card-format-system.md)「全市場籌碼掃描鐵律」。
 
 > ⚠️ **git/VM 邊界（用戶 2026-06-20）**：podcast **內容**（圖卡輸出 `ep*`、各集草稿、`card-format-system.md`、本 INDEX）＝**從主專案 repo gitignore（不進本專案 git、不上 VM）**；自媒體內容自己版控在獨立 repo `jcv-self-media`（github.com/qw2811569/jcv-self-media）。只有**資料引擎 spec**（`tracking-universe.md` / `stock-tracking-and-strategy-validation-spec.md` / cron）仍 tracked＝這是「運用專案的能力」那塊。產內容用專案能力，但不污染專案進度。
 
-> 🚧 **ENGINE vs 創作 分界鐵律（2026-07-04 · 三方定案）**：`docs/podcast/`（tracked，會進主 repo）只放 **code/cron 真的讀或實作的 ENGINE 檔**（tracking-universe / validation-spec / mvp-cron-plan / 2026-05-06 那批）；**任何純創作、人看的規範（tone／逐字稿標記／短影音挑段／選股論述）一律寫進本 gitignored 的 `docs/self-media/`**。只要 `git status` 在 `docs/podcast/` 冒出創作內容的 `M` ＝ 走錯門：先 `git restore` 還原、再改到 self-media。（2026-07-04 教訓：短影音標示慣例一度誤加進 tracked 的 production-guideline，已 revert 改放 [`short-video-tagging.md`](./short-video-tagging.md)。）註：`podcast-production-guideline.md`（節目製作規範）**2026-07-04 已搬進本 self-media**（`production-guideline.md`；原 tracked 版由 portfolio-dashboard PR #699 從 `docs/podcast/` git rm 移除），推翻 2026-06-20 舊分類（純創作規範不 tracked 主 repo），理由與邊界原則見該 PR 描述。
+> 🚧 **ENGINE vs 創作 分界鐵律（2026-07-04 · 三方定案）**：`docs/podcast/`（tracked，會進主 repo）只放 **code/cron 真的讀或實作的 ENGINE 檔**（tracking-universe / validation-spec / mvp-cron-plan / 2026-05-06 那批）；**任何純創作、人看的規範（tone／逐字稿標記／短影音挑段／選股論述）一律寫進本 gitignored 的 `docs/self-media/`**。唯一例外是 `docs/podcast/podcast-production-guideline.md` 可以保留極短 redirect stub，用來兜住舊連結；不得放完整規範內容。只要 `git status` 在 `docs/podcast/` 冒出完整創作內容的 `M` ＝ 走錯門：先 `git restore` 還原、再改到 self-media。（2026-07-04 教訓：短影音標示慣例一度誤加進 tracked 的 production-guideline，已 revert 改放 [`short-video-tagging.md`](./short-video-tagging.md)。）
 
 ## 🔑 規範與權威文件（canonical specs）
 
