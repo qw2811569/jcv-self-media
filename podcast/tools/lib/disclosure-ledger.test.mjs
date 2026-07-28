@@ -180,3 +180,35 @@ test('EP41 卡的結構下一集爬得到，且與 ledger 解析一致', () => {
     markers, cardDate: '2026-07-28', cardName: path.basename(cardPath),
   }))
 })
+
+// EP33/34/35/37 是舊版型：沒有 data-code，代碼在 <div class="tn"> 裡的 <span class="tc">，
+// 標記用 class="thold"/"texit"。既有卡 6 張裡有 4 張是這個格式，解析不到就等於
+// 任何歷史集重跑都會炸。仍然要 row-scoped，不准用鄰近視窗。
+test('舊版型卡也要解析得到，且一樣不得吃到隔壁列', () => {
+  const legacy =
+    '<div class="tr"> <div class="tn">景碩<span class="tc">3189</span></div> <div class="tv">x</div> </div>' +
+    '<div class="tr"> <div class="tn">南電<span class="tc">8046</span><span class="texit">已下車</span></div> <div class="tv">x</div> </div>' +
+    '<div class="tr"> <div class="tn">英業達<span class="tc">2356</span><span class="thold">持倉</span></div> <div class="tv">x</div> </div>'
+  const { markers } = parseCardMarkers(legacy)
+  assert.equal(markers.get('8046'), '已下車')
+  assert.equal(markers.get('2356'), '持倉')
+  assert.equal(markers.has('3189'), false, '景碩沒有標記，不能吃到南電的已下車')
+})
+
+// 期望值來自三方獨立實查（不是跑這支 parser 得到的）：EP33→EP41 六張卡的揭露狀態
+// 一個字都沒變過，一律 4 持倉 + 1 已下車。舊 fallback 在 EP37 會多吐 6669 持倉、
+// 3189 已下車、3711 已下車三個假值，這支測試就是釘住「不准再吐假值」。
+test('六張既有卡（含四張舊版型）都解析得到，且值等於獨立實查的結果', () => {
+  const expected = { 2356: '持倉', 2376: '持倉', 3231: '持倉', 8046: '已下車', 8086: '持倉' }
+  const cards = [
+    ['ep33', 'EP33-每週對帳單-2026-06-30.html'],
+    ['ep34', 'EP34-每週對帳單-2026-07-07.html'],
+    ['ep35', 'EP35-每週對帳單-2026-07-08.html'],
+    ['ep37', 'EP37-每週對帳單-2026-07-14.html'],
+    ['ep39', 'EP39-每週對帳單-2026-07-21.html'],
+  ]
+  for (const [dir, name] of cards) {
+    const { markers } = parseCardMarkers(fs.readFileSync(path.join(podcastDir, dir, name), 'utf8'), name)
+    assert.deepEqual(Object.fromEntries([...markers].sort()), expected, `${name} 揭露狀態不符`)
+  }
+})

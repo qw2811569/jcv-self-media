@@ -60,6 +60,18 @@ export function parseCardMarkers(html, cardName = '對帳單') {
     if (/marker exit/.test(match[2])) markers.set(match[1], '已下車')
     else if (/marker hold/.test(match[2])) markers.set(match[1], '持倉')
   }
+  // 舊版型（EP33/34/35/37，既有 6 張卡裡的 4 張）：沒有 data-code，代碼在 <div class="tn">
+  // 裡的 <span class="tc">，標記是 class="thold"/"texit"。一樣 row-scoped——切出 .tn 那一塊，
+  // 只認塊內的標記，絕不用鄰近字元視窗。
+  if (!matched) {
+    for (const match of html.matchAll(/<div class="tn">([\s\S]*?)<\/div>/g)) {
+      const code = match[1].match(/<span class="tc">(\d{4})<\/span>/)?.[1]
+      if (!code) continue
+      matched += 1
+      if (/class="texit"/.test(match[1])) markers.set(code, '已下車')
+      else if (/class="thold"/.test(match[1])) markers.set(code, '持倉')
+    }
+  }
   if (!matched) {
     throw new Error(
       `${cardName} 一列都解析不出來（結構可能改過）；` +
