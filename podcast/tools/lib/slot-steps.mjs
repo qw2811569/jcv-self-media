@@ -26,11 +26,28 @@ const PRODUCE_CHAIN = {
     promote: 'promote-draft sector-board',
     needs: ['marketPack'],
   },
+  // 對帳單線與 market-pack→sector-board 線完全並行（§5.3）：不同資料源、不同窗。
+  // 一條紅了不得餓死另一條。
+  weeklyScorecard: {
+    collect: 'collect-weekly-scorecard',
+    check: 'verify-weekly-scorecard',
+    promote: null,
+    needs: [],
+  },
 }
 
-export function nextSteps(state) {
+/**
+ * @param {Record<string, string>} state       每個 artifact 的 absent / draft / canonical
+ * @param {Record<string, string>} gateResults 已知的 gate 結果，例如 { 'check-market-pack': 'fail' }
+ *
+ * fail-closed：某支 gate 紅了，它所屬的那條線本輪不再提供任何 step——
+ * 既不叫下游開跑，也不叫同一支 gate 立刻重跑（紅的原因要人看過才知道能不能重跑）。
+ * 但只卡那條線，其他獨立支線照常。
+ */
+export function nextSteps(state, gateResults = {}) {
   const steps = []
   for (const [key, chain] of Object.entries(PRODUCE_CHAIN)) {
+    if (gateResults[chain.check] === 'fail') continue
     const blocked = chain.needs.some((dep) => (state[dep] ?? 'absent') !== 'canonical')
     if (blocked) continue
     const status = state[key] ?? 'absent'
