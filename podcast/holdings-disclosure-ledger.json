@@ -1,0 +1,74 @@
+{
+  "_note": [
+    "持倉／已下車 揭露狀態的唯一權威來源（append-only，只加不改）。",
+    "為什麼有這檔：在此之前，狀態是 collect 用 regex 從『上一集對帳單的 HTML』爬出來的",
+    "（collect-weekly-scorecard.mjs previousMarkers()）。那條路徑只能傳話、不能發起——",
+    "新的下車揭露根本沒有入口，而且呈現層被當成資料層，標錯了沒有任何 gate 會叫。",
+    "現在 collect 讀本檔決定 marker，爬上一集 HTML 降級成交叉見證：兩邊不一致就 throw。",
+    "",
+    "語意：state 是對外的利益揭露標籤，不是母體進出。已下車的股票仍留在追蹤池、報酬照算",
+    "（先例：8046 南電 EP33 起標已下車，累計/本週報酬持續計算）。真正退出母體是另一回事",
+    "（tracking-universe 的『已結算退出』，走 exited_this_week）。",
+    "",
+    "解析規則：某檔在某期的狀態 = events 中該 code 所有 effective_date <= 該期 window.end 的事件裡，",
+    "effective_date 最大的那一筆；同日多筆取檔案中較後者。沒有任何事件 = 無標籤（卡面不印）。"
+  ],
+  "schema_version": 1,
+  "states": ["持倉", "已下車"],
+  "events": [
+    {
+      "code": "2356",
+      "name": "英業達",
+      "state": "持倉",
+      "effective_date": "2026-06-30",
+      "episode": "EP33",
+      "source": "seed:EP33 對帳單卡面已印（實際建倉日未留紀錄，取最早可查到的卡）",
+      "note": "seed 自 EP33–EP41 六張卡一致的既有狀態"
+    },
+    {
+      "code": "2376",
+      "name": "技嘉",
+      "state": "持倉",
+      "effective_date": "2026-06-30",
+      "episode": "EP33",
+      "source": "seed:EP33 對帳單卡面已印（實際建倉日未留紀錄，取最早可查到的卡）",
+      "note": "seed 自 EP33–EP41 六張卡一致的既有狀態"
+    },
+    {
+      "code": "3231",
+      "name": "緯創",
+      "state": "持倉",
+      "effective_date": "2026-06-30",
+      "episode": "EP33",
+      "source": "seed:EP33 對帳單卡面已印（實際建倉日未留紀錄，取最早可查到的卡）",
+      "note": "seed 自 EP33–EP41 六張卡一致的既有狀態"
+    },
+    {
+      "code": "8086",
+      "name": "宏捷科",
+      "state": "持倉",
+      "effective_date": "2026-06-30",
+      "episode": "EP33",
+      "source": "seed:EP33 對帳單卡面已印（實際建倉日未留紀錄，取最早可查到的卡）",
+      "note": "seed 自 EP33–EP41 六張卡一致的既有狀態"
+    },
+    {
+      "code": "8046",
+      "name": "南電",
+      "state": "已下車",
+      "effective_date": "2026-06-30",
+      "episode": "EP33",
+      "source": "seed:EP33 對帳單卡面已印（實際出場日未留紀錄，取最早可查到的卡）",
+      "note": "seed 自 EP33–EP41 六張卡一致的既有狀態；已下車後仍留在追蹤池、報酬照算"
+    },
+    {
+      "code": "3231",
+      "name": "緯創",
+      "state": "已下車",
+      "effective_date": "2026-07-28",
+      "episode": "EP41",
+      "source": "奎叔 2026-07-28 告知已出場",
+      "note": "本期揭露出場；仍留在追蹤池，累計／本週報酬照算"
+    }
+  ]
+}
