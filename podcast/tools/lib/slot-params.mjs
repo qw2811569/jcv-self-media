@@ -15,3 +15,16 @@ export function deriveParams(ledgerTailLine) {
   const episode = Number(match[1]) + 1
   return { episode, slotType: episode % 2 === 1 ? 'wed' : 'fri' }
 }
+
+// 集數命名一律 `ep<N>`（用戶 2026-07-29 定）。
+// 兩支 collector 原本吃裸數字（`--episode 42`），其餘工具吃 `ep42`——
+// 兩種寫法並存，runner spawn 時遲早混用。這支把規範拉回來：裸數字擋下並指回正確寫法，
+// 不默默接受（默默接受＝讓偏離活下去）。
+export function parseEpisodeArg(value) {
+  const raw = String(value ?? '').trim()
+  const match = raw.match(/^ep(\d+)$/i)
+  if (!match) {
+    throw new Error(`集號要寫成 ep<N>（例如 ep42），收到「${raw}」`)
+  }
+  return Number(match[1])
+}
