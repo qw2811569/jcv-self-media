@@ -505,6 +505,9 @@ function parseExitedRows(universeText, weekStartDate, endDate) {
       exit_close_raw: exitClose,
       final_return_pct: finalReturn,
       removal_rationale: cells[8] ?? '',
+      // 卡面用的短理由。removal_rationale 是內部全文（含 signal_score、tier 術語、markdown），
+      // 印上卡沒人看得懂；短理由另立一欄，缺了就不印，不從全文硬截。
+      removal_summary: stripMarkdown(cells[9] ?? ''),
     })
   }
   return exited

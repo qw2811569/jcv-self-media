@@ -110,6 +110,22 @@ function retHtml(value, type) {
   return `<div class="metric ${type}"><span class="mlabel">${type === 'cum' ? '累計' : '本週'}</span><span class="ret ${value >= 0 ? 'up' : 'down'}" data-value="${value.toFixed(2)}">${pct(value)}<small>%</small></span></div>`
 }
 
+// 分級標籤。「重點追」是池子的預設狀態，每檔都掛等於沒說話，只是佔版面——
+// 所以主攻不印，只印偏離預設的兩種（觀察中／候補區）。卡面沒標＝重點追。
+const STATUS_LABELS = { 主攻: '', Watch: '觀察中', Radar: '候補區' }
+
+function statusLabelOf(row) {
+  const mapped = STATUS_LABELS[row.status_label]
+  if (mapped === undefined) throw new Error(`${row.code} 未知 status_label：${row.status_label}`)
+  return mapped
+}
+
+function statusHtml(row) {
+  const label = statusLabelOf(row)
+  if (!label) return ''
+  return `<span class="status ${String(row.status_label).toLowerCase()}">${escapeHtml(label)}</span>`
+}
+
 function markerHtml(marker) {
   if (marker === '持倉') return '<span class="marker hold">持倉</span>'
   if (marker === '已下車') return '<span class="marker exit">已下車</span>'
@@ -135,7 +151,7 @@ function rowHtml(row) {
   }
   return `<div class="tr${row.weekly.events.length ? ' has-event' : ''}" data-code="${row.code}" data-cum="${cumulative.toFixed(2)}" data-week="${weekly.toFixed(2)}">
   <div class="stock">
-    <div class="stock-main"><span class="name">${escapeHtml(row.name)}</span><span class="code">${row.code}</span><span class="status ${String(row.status_label).toLowerCase()}">${escapeHtml({ 主攻: '重點追', Watch: '觀察中', Radar: '候補區' }[row.status_label] || row.status_label)}</span>${markerHtml(row.discipline_marker)}</div>
+    <div class="stock-main"><span class="name">${escapeHtml(row.name)}</span><span class="code">${row.code}</span>${statusHtml(row)}${markerHtml(row.discipline_marker)}</div>
     ${eventHtml(row)}
   </div>
   <div class="metrics">${retHtml(cumulative, 'cum')}${retHtml(weekly, 'week')}</div>
@@ -200,7 +216,9 @@ const exitedHtml = exitedRows.length ? `<section class="settled">
     if (settledLabel !== dateLabel(row.settled_on)) {
       throw new Error(`${row.code} settled_on_label 錯誤：${settledLabel}`)
     }
-    return `<div class="sr" data-exited-code="${row.code}" data-final-return="${row.final_return_pct.toFixed(2)}"><span><b>${escapeHtml(row.name)}</b> ${row.code}</span><span>${escapeHtml(settledLabel)} 結算</span><strong class="${row.final_return_pct >= 0 ? 'up' : 'down'}">${pct(row.final_return_pct)}%</strong></div>`
+    const reason = String(row.removal_summary ?? '').trim()
+    const reasonHtml = reason ? `<div class="srw">${escapeHtml(reason)}</div>` : ''
+    return `<div class="sr" data-exited-code="${row.code}" data-final-return="${row.final_return_pct.toFixed(2)}"><span><b>${escapeHtml(row.name)}</b> ${row.code}</span><span>${escapeHtml(settledLabel)} 結算</span><strong class="${row.final_return_pct >= 0 ? 'up' : 'down'}">${pct(row.final_return_pct)}%</strong></div>${reasonHtml}`
   }).join('')}
 </section>` : ''
 
@@ -246,6 +264,7 @@ body{background:#cfc8ba;font-family:"Noto Sans TC Local","PingFang TC",sans-seri
 .sh small{font-weight:600;color:${C.micro};font-size:12px}
 .sr{display:grid;grid-template-columns:1fr auto 115px;gap:12px;align-items:center;margin-top:5px;color:${C.gloss};font-size:13px}
 .sr b{color:${C.ink};font-size:17px}.sr strong{text-align:right;font-size:18px}
+.srw{color:${C.micro};font-size:13px;line-height:1.35;margin-top:3px}
 .legend{margin-top:auto;padding-top:10px;border-top:1px solid ${C.line};text-align:center}
 .discipline{font-weight:900;font-size:17px;color:${C.ink};line-height:1.35}
 .discipline b{color:${C.orange}}
@@ -260,7 +279,7 @@ body{background:#cfc8ba;font-family:"Noto Sans TC Local","PingFang TC",sans-seri
   ${groupsHtml}
   ${exitedHtml}
   <div class="legend">
-    <div class="discipline"><b>紀律回顧</b>｜重點追＝主力追蹤 · 觀察中＝等訊號 · 候補區＝還沒到進場條件；分級直讀權威池，不因單週漲跌改標；持倉／已下車依最新揭露狀態，變更當期更新</div>
+    <div class="discipline"><b>紀律回顧</b>｜未標示＝主力追蹤中 · 觀察中＝等訊號 · 候補區＝還沒到進場條件；分級直讀權威池，不因單週漲跌改標；持倉／已下車依最新揭露狀態，變更當期更新</div>
     <div class="lg1">持倉＝我已自行建倉的部位；已下車＝已揭露出場，利益揭露、非買賣建議</div>
     <div class="lg2">FinMind TaiwanStockPrice＋TaiwanStockDividendResult｜TWSE／TPEx 官方抽核，以官方為準<br>追蹤清單非等權投組 · 未扣成本 · 陪跑非帶單 · 過去績效不代表未來 · 非投資建議</div>
   </div>
@@ -288,7 +307,9 @@ async function renderCard() {
     })
     await page.waitForTimeout(700)
 
-    const check = await page.evaluate(({ expectedRows, expectedExited, expectedWeekWindow, expectedMarkers }) => {
+    const check = await page.evaluate(({
+      expectedRows, expectedExited, expectedWeekWindow, expectedMarkers, expectedStatuses, expectedExitReasons,
+    }) => {
       const card = document.querySelector('.card')
       const layer = document.querySelector('.layer')
       const legend = document.querySelector('.legend')
@@ -330,6 +351,20 @@ async function renderCard() {
         throw new Error(`抬頭缺本週窗口「本週 ${expectedWeekWindow}」：${eb.textContent.trim()}`)
       }
 
+      // 退出理由：有寫就必須一字不差印出來，沒寫就不准憑空出現。
+      for (const exitedRow of exited) {
+        const exitedCode = exitedRow.getAttribute('data-exited-code')
+        const shownReason = exitedRow.nextElementSibling?.classList.contains('srw')
+          ? exitedRow.nextElementSibling.textContent.trim()
+          : ''
+        const wantReason = expectedExitReasons[exitedCode] ?? ''
+        if (shownReason !== wantReason) {
+          throw new Error(
+            `${exitedCode} 退出理由不符：卡面「${shownReason || '無'}」≠ 資料「${wantReason || '無'}」`
+          )
+        }
+      }
+
       const zhWeekday = ['日', '一', '二', '三', '四', '五', '六']
       const datePairs = [...document.body.innerText.matchAll(/(20\d{2}-\d{2}-\d{2})（星期([日一二三四五六])）/g)]
       for (const [, date, shown] of datePairs) {
@@ -347,12 +382,18 @@ async function renderCard() {
         if (week !== row.getAttribute('data-week')) {
           throw new Error(`${row.getAttribute('data-code')} weekly mismatch`)
         }
-        if (!row.querySelector('.status')) {
-          throw new Error(`${row.getAttribute('data-code')} missing status`)
+        const code = row.getAttribute('data-code')
+        // 分級標籤：主攻不印，所以不能只驗「有沒有 .status」（那會把不印當成缺件）。
+        // 改成逐列比對印出來的字，該空的必須空、該有的必須一字不差。
+        const shownStatus = row.querySelector('.status')?.textContent.trim() ?? ''
+        const wantStatus = expectedStatuses[code] ?? ''
+        if (shownStatus !== wantStatus) {
+          throw new Error(
+            `${code} 分級標籤不符：卡面「${shownStatus || '無'}」≠ 預期「${wantStatus || '無'}」`
+          )
         }
         // 利益揭露標籤：卡面印的必須等於資料層算出來的。少印、多印、印錯都要擋——
         // 在此之前沒有任何 gate 碰過 marker，標錯會一路綠燈出街。
-        const code = row.getAttribute('data-code')
         const shownMarker = row.querySelector('.marker')?.textContent.trim() ?? ''
         const wantMarker = expectedMarkers[code] ?? ''
         if (shownMarker !== wantMarker) {
@@ -381,6 +422,17 @@ async function renderCard() {
       expectedWeekWindow: weekWindowLabel,
       expectedMarkers: Object.fromEntries(
         allRows.map((row) => [row.code, row.discipline_marker === '追蹤' ? '' : row.discipline_marker])
+      ),
+      // 故意不呼叫 statusLabelOf／不共用 STATUS_LABELS：共用就變成自己驗自己，
+      // 改掉那張 map 兩邊會一起變、gate 永遠綠。這份是獨立寫死的預期值，
+      // 要改分級呈現必須同時改兩處，改漏一處 gate 就會叫。
+      expectedStatuses: Object.fromEntries(allRows.map((row) => {
+        const expect = { 主攻: '', Watch: '觀察中', Radar: '候補區' }[row.status_label]
+        if (expect === undefined) throw new Error(`${row.code} 未知 status_label：${row.status_label}`)
+        return [row.code, expect]
+      })),
+      expectedExitReasons: Object.fromEntries(
+        exitedRows.map((row) => [String(row.code), String(row.removal_summary ?? '').trim()])
       ),
     })
     if (check.layer_overflow > 0 || check.legend_bottom_gap < 30) {

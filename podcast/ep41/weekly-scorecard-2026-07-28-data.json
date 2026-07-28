@@ -45,7 +45,8 @@
       "entry_basis_raw": 623,
       "exit_close_raw": 509,
       "final_return_pct": -18.3,
-      "removal_rationale": "**預先寫好的下車訊號成立**:原文「6/1 keynote + 下次法說兩個事件都過,EPS 沒回來 → 降 C 級」。6/1 keynote 已過,Q1 EPS YoY -81.73% 未回。佐證:signal_score 41(6/26)→39(7/1)、籌碼 投機→出貨。**未遞補**——同標準(O2)替補不存在,見下節"
+      "removal_rationale": "**預先寫好的下車訊號成立**:原文「6/1 keynote + 下次法說兩個事件都過,EPS 沒回來 → 降 C 級」。6/1 keynote 已過,Q1 EPS YoY -81.73% 未回。佐證:signal_score 41(6/26)→39(7/1)、籌碼 投機→出貨。**未遞補**——同標準(O2)替補不存在,見下節",
+      "removal_summary": "事件都過了，EPS 沒回來"
     }
   ],
   "window": {
@@ -65,7 +66,7 @@
     "path": "ep39/weekly-scorecard-2026-07-21-data.json",
     "pinned_end": "2026-07-21"
   },
-  "generated_at_asia_taipei": "2026-07-28 17:28:02",
+  "generated_at_asia_taipei": "2026-07-28 17:40:35",
   "sources": [
     "FinMind TaiwanStockPrice 整理以官方為準",
     "FinMind TaiwanStockDividendResult 整理以官方為準",
