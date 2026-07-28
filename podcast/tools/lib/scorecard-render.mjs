@@ -34,6 +34,17 @@ export function assertHeaderFits({ textWidth, availableWidth, text = '' }) {
   return slack
 }
 
+// 版面剩餘容量：legend 用 margin-top:auto 貼底，它的 computed margin 就是還沒被吃掉的垂直餘裕。
+// 追蹤池加一檔就多一列，餘裕不夠就把 legend 推出卡外，gen 會 throw ——
+// 也就是換股當天才會發現卡產不出來。把「還吃得下幾檔」算出來印在 QA 輸出，
+// 換股前就看得到，不用等它爆。
+export function layoutHeadroom({ slackPx, rowHeightPx }) {
+  if (!Number.isFinite(slackPx) || !Number.isFinite(rowHeightPx) || rowHeightPx <= 0) {
+    throw new Error(`layoutHeadroom 參數不合法：${JSON.stringify({ slackPx, rowHeightPx })}`)
+  }
+  return Math.max(0, Math.floor(slackPx / rowHeightPx))
+}
+
 export function weekWindowLabel(window) {
   const monthDay = (iso) => `${iso.slice(5, 7)}/${iso.slice(8, 10)}`
   return `${monthDay(window.week_start)}–${monthDay(window.end)}`

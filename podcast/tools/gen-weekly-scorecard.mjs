@@ -15,7 +15,7 @@ import {
   parseValueArgs,
   playwrightLaunchOptions,
 } from './lib/episode-artifacts.mjs'
-import { assertHeaderFits, statusLabel, weekWindowLabel as buildWeekWindowLabel } from './lib/scorecard-render.mjs'
+import { assertHeaderFits, layoutHeadroom, statusLabel, weekWindowLabel as buildWeekWindowLabel } from './lib/scorecard-render.mjs'
 
 const usage = [
   '用法：node tools/gen-weekly-scorecard.mjs --episode ep41',
@@ -409,6 +409,10 @@ async function renderCard() {
         eb_text_width: ebTextWidth,
         eb_available_width: eb.clientWidth,
         eb_text: eb.textContent.trim(),
+        // legend 用 margin-top:auto 貼底，它的 computed margin 就是還沒被吃掉的垂直餘裕。
+        // 只量，換算成「還吃得下幾檔」在 Node 端做（那支有測試）。
+        vertical_slack_px: parseFloat(getComputedStyle(legend).marginTop),
+        min_row_height_px: Math.min(...rows.map((row) => row.getBoundingClientRect().height)),
         markers_checked: Object.keys(expectedMarkers).length,
       }
     }, {
@@ -434,6 +438,10 @@ async function renderCard() {
       textWidth: check.eb_text_width,
       availableWidth: check.eb_available_width,
       text: check.eb_text,
+    })
+    check.rows_headroom = layoutHeadroom({
+      slackPx: check.vertical_slack_px,
+      rowHeightPx: check.min_row_height_px,
     })
     if (check.layer_overflow > 0 || check.legend_bottom_gap < 30) {
       throw new Error(`layout check failed: ${JSON.stringify(check)}`)
