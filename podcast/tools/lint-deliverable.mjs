@@ -78,10 +78,13 @@ for (const file of files) {
     if (tsmc) at('全名', '「台積」須作「台積電」（voice §9.1）');
 
     // 6. 完整日期必帶星期，且星期要算對
+    // 只掃顯示文字：HTML 標籤內的屬性（data-source="…-2026-07-28-data.json" 這類檔名）
+    // 不是給人看的日期標籤，掃了每張圖卡都會誤報，gate 很快就會被繞過。
+    const shown = line.replace(/<[^>]*>/g, ' ');
     const dateRe = /(\d{4}-\d{2}-\d{2})(（(?:星期)?([一二三四五六日])）)?/g;
     let m;
-    while ((m = dateRe.exec(line)) !== null) {
-      const inUrl = /https?:\/\/\S*$/.test(line.slice(0, m.index));
+    while ((m = dateRe.exec(shown)) !== null) {
+      const inUrl = /https?:\/\/\S*$/.test(shown.slice(0, m.index));
       if (inUrl) continue;
       if (!m[2]) at('日期', `${m[1]} 缺（星期X）`);
       else if (m[3] !== weekdayOf(m[1])) at('日期', `${m[1]} 標（${m[3]}）實為（${weekdayOf(m[1])}）`);
