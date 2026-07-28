@@ -20,6 +20,12 @@ import {
   podcastDir,
   scorecardDataFiles,
 } from './lib/episode-artifacts.mjs'
+import {
+  assertLedgerMatchesCard,
+  parseCardMarkers,
+  parseDisclosureLedger,
+  resolveMarkers,
+} from './lib/disclosure-ledger.mjs'
 
 const usage = [
   '用法：node tools/collect-weekly-scorecard.mjs --episode ep41',
@@ -165,82 +171,22 @@ function previousCardMarkers() {
   const cardName = htmlNames.at(-1)
   const cardDate = cardName.match(/(\d{4}-\d{2}-\d{2})\.html$/)[1]
   const cardPath = path.join(priorEpisode.dir, cardName)
-  const html = fs.readFileSync(cardPath, 'utf8')
-  const markers = new Map()
-
-  // 只認整列 block 內的 marker。舊版還有一段「以股號為中心取前 250／後 500 字元」的
-  // fallback，那會把隔壁列的已下車貼到本列頭上（利益揭露標到別檔）——已刪除，不補回來。
-  const rowRe = /<div class="tr[^"]*"[^>]*data-code="(\d{4})"[^>]*>([\s\S]*?)(?=<div class="tr|<\/section>)/g
-  let matched = 0
-  for (const match of html.matchAll(rowRe)) {
-    matched += 1
-    if (/marker exit/.test(match[2])) markers.set(match[1], '已下車')
-    else if (/marker hold/.test(match[2])) markers.set(match[1], '持倉')
-  }
-  if (!matched) {
-    throw new Error(
-      `${cardName} 一列都解析不出來（結構可能改過）；` +
-      '拒絕當成「前卡沒有任何 marker」通過，否則揭露漂掉不會有人知道'
-    )
-  }
+  const { markers } = parseCardMarkers(fs.readFileSync(cardPath, 'utf8'), cardName)
   return { markers, cardPath, cardDate, cardName }
 }
 
 const disclosureLedgerPath = path.join(podcastDir, 'holdings-disclosure-ledger.json')
 
 function loadDisclosureLedger() {
-  const raw = JSON.parse(fs.readFileSync(disclosureLedgerPath, 'utf8'))
-  const allowed = new Set(raw.states ?? [])
-  if (!allowed.size) throw new Error('holdings-disclosure-ledger 缺 states')
-  if (!Array.isArray(raw.events) || !raw.events.length) {
-    throw new Error('holdings-disclosure-ledger 缺 events')
-  }
-  raw.events.forEach((event, index) => {
-    for (const field of ['code', 'state', 'effective_date', 'episode', 'source']) {
-      if (!event[field]) throw new Error(`holdings-disclosure-ledger events[${index}] 缺 ${field}`)
-    }
-    if (!/^\d{4}$/.test(event.code)) {
-      throw new Error(`holdings-disclosure-ledger events[${index}] code 不是四位數字：${event.code}`)
-    }
-    if (!allowed.has(event.state)) {
-      throw new Error(
-        `holdings-disclosure-ledger events[${index}] state「${event.state}」不在 ${[...allowed].join('／')}`
-      )
-    }
-    assertIsoDate(event.effective_date, `holdings-disclosure-ledger events[${index}].effective_date`)
-  })
-  return raw.events
+  return parseDisclosureLedger(JSON.parse(fs.readFileSync(disclosureLedgerPath, 'utf8')))
 }
 
-// 某檔在 asOf 當期的狀態 = 所有 effective_date <= asOf 的事件中日期最大的那筆；
-// 同日多筆取檔案順序較後者（append-only，後寫的是更新的揭露）。
-function resolveMarkers(events, asOf) {
-  const latest = new Map()
-  events.forEach((event, index) => {
-    if (event.effective_date > asOf) return
-    const held = latest.get(event.code)
-    if (held && (held.effective_date > event.effective_date
-      || (held.effective_date === event.effective_date && held.index > index))) return
-    latest.set(event.code, { ...event, index })
-  })
-  return new Map([...latest].map(([code, event]) => [code, event.state]))
-}
-
-// ledger 是權威，前卡是見證。兩邊在「前卡自己的截止日」上必須一致。
-// 不一致有兩種可能，都必須擋下來：ledger 漏記了某次揭露，或有人手改了卡繞過 ledger。
 function assertLedgerMatchesPriorCard(events, prior) {
-  if (!prior) return
-  const expected = resolveMarkers(events, prior.cardDate)
-  const codes = [...new Set([...expected.keys(), ...prior.markers.keys()])].sort()
-  const diffs = codes
-    .filter((code) => (expected.get(code) ?? '無') !== (prior.markers.get(code) ?? '無'))
-    .map((code) => `${code}：ledger=${expected.get(code) ?? '無'}／${prior.cardName}=${prior.markers.get(code) ?? '無'}`)
-  if (diffs.length) {
-    throw new Error(
-      `揭露 ledger 與前一張卡在 ${dateLabel(prior.cardDate)} 對不上：\n  ${diffs.join('\n  ')}\n` +
-      `修法：確認事實後往 ${path.relative(podcastDir, disclosureLedgerPath)} append 事件（不要改卡）`
-    )
-  }
+  assertLedgerMatchesCard(
+    events,
+    prior,
+    `檔案：${path.relative(podcastDir, disclosureLedgerPath)}`
+  )
 }
 
 function groupFor(row) {

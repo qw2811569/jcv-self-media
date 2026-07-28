@@ -15,6 +15,7 @@ import {
   parseValueArgs,
   playwrightLaunchOptions,
 } from './lib/episode-artifacts.mjs'
+import { assertHeaderFits, statusLabel, weekWindowLabel as buildWeekWindowLabel } from './lib/scorecard-render.mjs'
 
 const usage = [
   '用法：node tools/gen-weekly-scorecard.mjs --episode ep41',
@@ -110,14 +111,12 @@ function retHtml(value, type) {
   return `<div class="metric ${type}"><span class="mlabel">${type === 'cum' ? '累計' : '本週'}</span><span class="ret ${value >= 0 ? 'up' : 'down'}" data-value="${value.toFixed(2)}">${pct(value)}<small>%</small></span></div>`
 }
 
-// 分級標籤。「重點追」是池子的預設狀態，每檔都掛等於沒說話，只是佔版面——
-// 所以主攻不印，只印偏離預設的兩種（觀察中／候補區）。卡面沒標＝重點追。
-const STATUS_LABELS = { 主攻: '', Watch: '觀察中', Radar: '候補區' }
-
 function statusLabelOf(row) {
-  const mapped = STATUS_LABELS[row.status_label]
-  if (mapped === undefined) throw new Error(`${row.code} 未知 status_label：${row.status_label}`)
-  return mapped
+  try {
+    return statusLabel(row.status_label)
+  } catch (error) {
+    throw new Error(`${row.code} ${error.message}`)
+  }
 }
 
 function statusHtml(row) {
@@ -195,10 +194,7 @@ const worst = [...allRows].sort((left, right) => left.cumulative.display_return_
 // 本週窗口（抬頭那行）。固定補零成 MM/DD，寬度才不會隨月份跳動——抬頭是 white-space:nowrap，
 // 只剩 23px 餘裕（960px 可用、實測 937px），變寬就會被 .card 的 overflow:hidden 靜默裁掉。
 // 所以 render QA 的 out-of-bounds 清單一定要含 .eb，別把這行拿掉。
-function monthDay(iso) {
-  return `${iso.slice(5, 7)}/${iso.slice(8, 10)}`
-}
-const weekWindowLabel = `${monthDay(data.window.week_start)}–${monthDay(data.window.end)}`
+const weekWindowLabel = buildWeekWindowLabel(data.window)
 
 const groupsHtml = groups.map((group) => `<section class="grp">
   <div class="gh"><span class="gt">${escapeHtml(group.title)}</span><span class="gp">貼文 ${dateLabel(group.post_date)}</span></div>
@@ -340,13 +336,11 @@ async function renderCard() {
       // 橫向溢出只能用 scrollWidth 對 clientWidth 量。
       const eb = document.querySelector('.eb')
       if (!eb) throw new Error('missing .eb')
+      // 只在瀏覽器裡「量」，門檻判斷拉回 Node 用 assertHeaderFits（那支有測試）。
+      // 判斷寫在這裡的話等於一份沒人測的副本。
       const ebRange = document.createRange()
       ebRange.selectNodeContents(eb)
-      const ebTextWidth = ebRange.getBoundingClientRect().width
-      const ebOverflow = Math.max(eb.scrollWidth - eb.clientWidth, Math.ceil(ebTextWidth - eb.clientWidth))
-      if (ebOverflow > 0) {
-        throw new Error(`抬頭橫向溢出 ${ebOverflow}px（會被裁掉）：${eb.textContent.trim()}`)
-      }
+      const ebTextWidth = Math.ceil(ebRange.getBoundingClientRect().width)
       if (!eb.textContent.includes(`本週 ${expectedWeekWindow}`)) {
         throw new Error(`抬頭缺本週窗口「本週 ${expectedWeekWindow}」：${eb.textContent.trim()}`)
       }
@@ -412,8 +406,9 @@ async function renderCard() {
         out_of_bounds: outOfBounds,
         // scrollWidth 永遠 ≥ clientWidth，不溢出時差值恆為 0，看不出還剩多少餘裕。
         // 用 Range 量真實文字寬，數字才有意義（例：937/960 = 只剩 23px，下次加字前要先看這個）。
-        eb_text_width: Math.round(ebTextWidth),
+        eb_text_width: ebTextWidth,
         eb_available_width: eb.clientWidth,
+        eb_text: eb.textContent.trim(),
         markers_checked: Object.keys(expectedMarkers).length,
       }
     }, {
@@ -434,6 +429,11 @@ async function renderCard() {
       expectedExitReasons: Object.fromEntries(
         exitedRows.map((row) => [String(row.code), String(row.removal_summary ?? '').trim()])
       ),
+    })
+    assertHeaderFits({
+      textWidth: check.eb_text_width,
+      availableWidth: check.eb_available_width,
+      text: check.eb_text,
     })
     if (check.layer_overflow > 0 || check.legend_bottom_gap < 30) {
       throw new Error(`layout check failed: ${JSON.stringify(check)}`)
