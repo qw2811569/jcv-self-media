@@ -302,6 +302,24 @@ Preflight 產出一份 `.tmp/ep<N>/brief.md`（實體檔，禁 process substitut
 
 ### 5.3 週三工序（相依鏈；同層可並行）
 
+> **⚡ 資料層已經是一支指令，不要再照下面的圖一條一條打。**
+>
+> ```bash
+> node tools/run-slot.mjs --dry-run --week <本集交易週任一日> --baseline <上週五 ISO> --end <本集交易日 ISO>
+> node tools/run-slot.mjs           --week <…> --baseline <…> --end <…>   # 確認 dry-run 沒問題再真跑
+> ```
+>
+> 它自己從 `ep-planning-checklist.md §3 Ledger` 尾列推集號與集型（不可手填），
+> 照下圖的相依順序 spawn，每步後重讀 artifact；某支 gate 紅就只卡那條線，獨立線繼續跑。
+> 三條 data lane 都 canonical 時回 `WAITING_FOR_INPUT`（等 research／稿）。
+>
+> **下面的圖留作對照與除錯用**——要知道它「為什麼跑這個順序」再讀，不是拿來手動執行。
+> 相依關係的 canonical 是 `tools/lib/slot-steps.mjs` 的 DAG，不是這張圖；兩者不一致以程式為準。
+>
+> ⚠ `run-slot` 只跑 **producer** 那一半。release 判定要另外重跑
+> `node tools/ep-deliverables.check-all.mjs ep<N> --slot wed`——
+> produce 與 verify 是兩個 seam，不合併（`2026-07-27-wed-fri-production-capability.md` §D1）。
+
 ```
 Preflight(P1-P6) ─► deliverables.json
         │
