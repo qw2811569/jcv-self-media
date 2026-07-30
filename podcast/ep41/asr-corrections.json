@@ -1,0 +1,265 @@
+{
+  "_purpose": "EP41 逐字稿的 ASR 誤字對照表。發布字幕吃這份，不必重聽音檔。",
+  "_ruling": "用戶 2026-07-30 裁定：全部是台灣口音造成的 ASR 辨識誤，不是口誤。奎叔照稿唸，稿上數字本來就對。",
+  "_policy": "逐字稿 .txt 保留 ASR 原文不改（歷史紀錄·feedback_transcript_fidelity_not_overclean）；Notion 版（.notion.md）與字幕一律套 term_map 修正專有名詞。2026-07-30 用戶指示：「你們不會去對你們給的腳本的專有名詞去修改嗎」。",
+  "audio": "EP41-2026-07-29.mp3",
+  "corrections": [
+    {
+      "at": "07:52",
+      "asr": "臺灣武航漲了5.1%",
+      "correct": "台灣虎航漲了 5.92%",
+      "source": "research.md §5.2"
+    },
+    {
+      "at": "09:19",
+      "asr": "創意跌了49%",
+      "correct": "創意跌了 19.04%",
+      "source": "fullmarket-weekly-returns.json"
+    },
+    {
+      "at": "17:06",
+      "asr": "一週工作是11.5小時",
+      "correct": "一週工作是 41.5 小時",
+      "source": "research.md §9.2（Voth）"
+    },
+    {
+      "at": "17:35",
+      "asr": "工時多了兩成五",
+      "correct": "工時多了四成五",
+      "source": "research.md §9.2"
+    },
+    {
+      "at": "19:16",
+      "asr": "降到二○○四年的是三人",
+      "correct": "降到 2004 年是 13 人",
+      "source": "research.md §9.3(b)"
+    },
+    {
+      "at": "20:31",
+      "asr": "有95%的人覺得被要求表現得更好",
+      "correct": "有 59% 的人覺得被要求表現得更好",
+      "source": "research.md §9.4"
+    }
+  ],
+  "live_edit_map_rule": "只逐字保留 2026-07-30 22:54 同步後、sidecar 上線前使用者直接在 Notion 做的訂正；來源綁 page_id 與 live_tail_sha256，不把它冒充成 draft/research 查核結果。",
+  "live_edit_map_source": {
+    "page_id": "3ac41c31-5276-813b-a7fa-f02dc575d08c",
+    "live_tail_sha256": "12a3d22c1568b0cd5758c1884d0ca47c1cd888c89b4cf7ab84323cf27203cc6a",
+    "observed_at": "2026-07-30T23:43:25+08:00",
+    "evidence": ".tmp/ep41/notion-terms-r4-codex/notion-live-unregistered-differences.json"
+  },
+  "live_edit_map": [
+    {
+      "asr": "風車",
+      "correct": "封測"
+    },
+    {
+      "asr": "小郭",
+      "correct": "小鍋"
+    },
+    {
+      "asr": "指的也快",
+      "correct": "止的也快"
+    },
+    {
+      "asr": "美洲對賬單",
+      "correct": "每週對帳單"
+    },
+    {
+      "asr": "引以續國家",
+      "correct": "英語系國家"
+    },
+    {
+      "asr": "大家的手機這麼小",
+      "correct": "大家也是這麼想"
+    },
+    {
+      "asr": "更顯",
+      "correct": "更閒"
+    },
+    {
+      "asr": "成品看的",
+      "correct": "誠品看的"
+    },
+    {
+      "asr": "支部",
+      "correct": "織布"
+    },
+    {
+      "asr": "支一碼",
+      "correct": "織一碼"
+    },
+    {
+      "asr": "布架大疊",
+      "correct": "布價大跌"
+    },
+    {
+      "asr": "4乘3",
+      "correct": "4成3"
+    },
+    {
+      "asr": "快緊了",
+      "correct": "快近了"
+    }
+  ],
+  "term_map_rule": "每一組的 correct 必須真的出現在該集 draft.md 或 research.md——稿是事實查核過的，逐字稿不是。查不到就不准自己編。",
+  "term_map": [
+    {
+      "asr": "銀幫",
+      "correct": "營邦"
+    },
+    {
+      "asr": "藍店",
+      "correct": "南電"
+    },
+    {
+      "asr": "偽創",
+      "correct": "緯創"
+    },
+    {
+      "asr": "微創",
+      "correct": "緯創"
+    },
+    {
+      "asr": "偉創",
+      "correct": "緯創"
+    },
+    {
+      "asr": "洪傑科",
+      "correct": "宏捷科"
+    },
+    {
+      "asr": "警所",
+      "correct": "景碩"
+    },
+    {
+      "asr": "立成",
+      "correct": "力成"
+    },
+    {
+      "asr": "臺大電",
+      "correct": "台達電"
+    },
+    {
+      "asr": "音樂達",
+      "correct": "英業達"
+    },
+    {
+      "asr": "應業達",
+      "correct": "英業達"
+    },
+    {
+      "asr": "聯誼光點",
+      "correct": "聯一光電"
+    },
+    {
+      "asr": "佳麟",
+      "correct": "佳凌"
+    },
+    {
+      "asr": "日池",
+      "correct": "日馳"
+    },
+    {
+      "asr": "臺鴻",
+      "correct": "台虹"
+    },
+    {
+      "asr": "艾普",
+      "correct": "愛普"
+    },
+    {
+      "asr": "中探偵",
+      "correct": "中探針"
+    },
+    {
+      "asr": "臺灣武航",
+      "correct": "台灣虎航"
+    },
+    {
+      "asr": "合泰汽車",
+      "correct": "和泰車"
+    },
+    {
+      "asr": "藍芽科",
+      "correct": "南亞科"
+    },
+    {
+      "asr": "合金",
+      "correct": "合晶"
+    },
+    {
+      "asr": "機體",
+      "correct": "記憶體"
+    },
+    {
+      "asr": "提管機",
+      "correct": "提款機"
+    },
+    {
+      "asr": "教訓指數",
+      "correct": "加權指數"
+    },
+    {
+      "asr": "半寶體",
+      "correct": "半導體"
+    },
+    {
+      "asr": "貴買",
+      "correct": "櫃買"
+    },
+    {
+      "asr": "抗鐵",
+      "correct": "抗跌"
+    },
+    {
+      "asr": "DLAN",
+      "correct": "DRAM"
+    },
+    {
+      "asr": "諸群網",
+      "correct": "族群榜"
+    },
+    {
+      "asr": "杯水抽薪",
+      "correct": "杯水車薪"
+    },
+    {
+      "asr": "託弗勒",
+      "correct": "托佛勒"
+    },
+    {
+      "asr": "老鴨黨",
+      "correct": "老亞當"
+    },
+    {
+      "asr": "距離知識",
+      "correct": "距離之死"
+    },
+    {
+      "asr": "全職",
+      "correct": "權值"
+    },
+    {
+      "asr": "緊縮",
+      "correct": "景碩"
+    },
+    {
+      "asr": "隔日蟲",
+      "correct": "隔日沖"
+    },
+    {
+      "asr": "成品看的",
+      "correct": "誠品看的",
+      "source": "用戶 2026-07-30 在 Notion 上自己訂正（誠品書店；draft/research 未提及此細節，故循 term_map_rule 的例外：來源是用戶本人編輯，權威高於稿）"
+    }
+  ],
+  "term_map_verified_against": [
+    "ep41/draft.md",
+    "ep41/research.md"
+  ],
+  "term_map_exceptions": [
+    "隔日蟲→隔日沖（EP39 用語，本集稿未出現但「蟲」明顯是誤字）",
+    "成品看的→誠品看的（用戶本人在 Notion 訂正）"
+  ]
+}
