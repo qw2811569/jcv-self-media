@@ -17,10 +17,16 @@
 #   不得靜默退回「先把 300+ MB raw 塞 git」。真要走那條路要另寫 decision
 #   明示 size / LFS / retention / migration,不能靠刪這一行偷換 storage 架構。
 #
+# 備份收據擋掉的理由（2026-07-30 · Qwen 敵意審查 blocking #2）：
+#   收據宣稱「這台機器把 raw 備份到某個私人 Drive 了」。它進 git 之後，
+#   乾淨 clone 會拿到一張自己無法查證、也無法據以 restore 的別人家備份聲明，
+#   而 check-all 會對它印 PASS ＝ 假綠。收據是**生產者機器的本機狀態**，不是可攜產物。
+#
 # 路徑一律 anchored(前導 /),避免誤擋子目錄同名資料夾。
 # 全文:docs/decisions/2026-07-27-podcast-asset-architecture.md 決策 A(A3)
 /.cache/
 /data/raw/
+/data/raw-backup-receipt.json
 /data/cas-outbox/
 /data/.cas-staging/
 /.tmp-fixtures/
