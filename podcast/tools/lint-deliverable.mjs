@@ -25,6 +25,14 @@ if (!files.length) {
 }
 
 // 比喻禁用表：動態讀 voice-profile §8（單一權威源，不在本檔硬編）
+//
+// 為什麼要保留 ownerEp（2026-07-30）：PLAYBOOK §7.5 規定本集主比喻「錄完才回寫」進 §8。
+// 但回寫之後，本集自己的稿就永遠會被判「舊比喻」——EP41 回寫「整條街跳電」後
+// check-all 由 18/18 掉成 17/18，而那兩行正是它自己首用的地方。
+// 結果是「照規矩回寫」與「gate 全綠」互斥，操作者只能二選一，
+// 而先前的處置是「延後回寫」——延到最後就是忘記（EP39／EP40 的主比喻至今沒進表）。
+// 修法：記住每個詞是哪一集首用，lint 該集自己的檔時跳過自己的詞。
+// 對「下一集不准重用」的效力零影響，那才是這張表的目的。
 function loadBannedMetaphors() {
   const text = readFileSync(voiceProfilePath, 'utf8');
   const line = text.split('\n').find((l) => l.includes('已用過禁用表'));
@@ -32,22 +40,33 @@ function loadBannedMetaphors() {
   const list = line.split(':').slice(1).join(':');
   return list
     .split('·')
-    .flatMap((item) => item.replace(/\(EP\d+[^)]*\)/g, '').replace(/\([^)]*\)/g, '').trim().split('/'))
-    .map((t) => t.trim())
-    .filter((t) => t.length >= 2);
+    .flatMap((item) => {
+      // (EP38 用) 這種標記可能掛在該項最後一個子詞上，先抽出來再清括號。
+      const owner = item.match(/\(EP(\d+)[^)]*\)/i);
+      const ownerEp = owner ? Number(owner[1]) : null;
+      return item
+        .replace(/\([^)]*\)/g, '')
+        .trim()
+        .split('/')
+        .map((t) => ({ term: t.trim(), ownerEp }));
+    })
+    .filter((e) => e.term.length >= 2);
 }
 
-const WEEKDAYS = ['日', '一', '二', '三', '四', '五', '六'];
+const WEEKDAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 function weekdayOf(iso) {
   const [y, m, d] = iso.split('-').map(Number);
   return WEEKDAYS[new Date(Date.UTC(y, m - 1, d)).getUTCDay()];
 }
 
-const banned = loadBannedMetaphors().filter((t) => !allow.has(t));
+const banned = loadBannedMetaphors().filter((e) => !allow.has(e.term));
 const findings = [];
 let disclaimerTotal = 0;
 
 for (const file of files) {
+  // 從路徑推集號（ep39/draft.md → 39）。推不出來就當最新集，所有規則都跑。
+  const epMatch = file.match(/\bep(\d+)\b/i);
+  const episodeNo = epMatch ? Number(epMatch[1]) : null;
   const lines = readFileSync(file, 'utf8').split('\n');
   let ignoring = false;
   lines.forEach((line, idx) => {
@@ -81,13 +100,13 @@ for (const file of files) {
     // 只掃顯示文字：HTML 標籤內的屬性（data-source="…-2026-07-28-data.json" 這類檔名）
     // 不是給人看的日期標籤，掃了每張圖卡都會誤報，gate 很快就會被繞過。
     const shown = line.replace(/<[^>]*>/g, ' ');
-    const dateRe = /(\d{4}-\d{2}-\d{2})(（(?:星期)?([一二三四五六日])）)?/g;
+    const dateRe = /(\d{4}-\d{2}-\d{2})(?:\(([A-Za-z]{3})\))?/g;
     let m;
     while ((m = dateRe.exec(shown)) !== null) {
       const inUrl = /https?:\/\/\S*$/.test(shown.slice(0, m.index));
       if (inUrl) continue;
-      if (!m[2]) at('日期', `${m[1]} 缺（星期X）`);
-      else if (m[3] !== weekdayOf(m[1])) at('日期', `${m[1]} 標（${m[3]}）實為（${weekdayOf(m[1])}）`);
+      if (!m[2]) at('日期', `${m[1]} 缺(Ddd)`);
+      else if (m[2] !== weekdayOf(m[1])) at('日期', `${m[1]} 標(${m[2]})實為(${weekdayOf(m[1])})`);
     }
 
     // 7. 命令句速檢（voice §9 不命令）
@@ -95,12 +114,23 @@ for (const file of files) {
     if (cmd) at('命令句', cmd[0]);
 
     // 8. 比喻禁用表（動態自 voice-profile §8；--allow 可個案放行）
-    for (const term of banned) {
+    for (const { term, ownerEp } of banned) {
+      // 首用集不判自己（見 loadBannedMetaphors 的說明）；推不出集號時一律照判。
+      if (ownerEp !== null && episodeNo === ownerEp) continue;
       if (line.includes(term)) at('舊比喻', term);
     }
 
 
+    // ---- 以下規則有生效集數（sinceEp）------------------------------------
+    // 為什麼要 sinceEp：規則 10-14 是 2026-07-26 依用戶回饋新增的（防衛性 AI 文案、造作詞）。
+    // 回頭判 EP39 之前的稿子紅，等於用今天的規則罰昨天的人——而且會讓 gate 每次都紅，
+    // 訓練操作者忽略它。歷史集數的違規是紀錄不是待修項。
+    // 新增規則時：標上你加規則那一集的集號，不要讓它回溯。
+    const SINCE_NEW_VOICE_RULES = 40;
+    const ruleActive = (sinceEp) => episodeNo === null || episodeNo >= sinceEp;
+
     // 10. §13.5B 框架開場詞（先宣告「我要講了」再講內容）
+    if (ruleActive(SINCE_NEW_VOICE_RULES)) {
     const frame = line.match(/醜話講在前面|先講清楚|講在前面|一句話版本|坦白講|老實說|說實話|先說結論/);
     if (frame) at('§13.5B框架開場', frame[0]);
 
@@ -125,6 +155,7 @@ for (const file of files) {
     // 14. 造作動詞／文青詞（EP40 實例）
     const fancy = line.match(/換位|退溫|升溫(?!器)|發酵中|醞釀中|蓄勢待發/);
     if (fancy) at('造作詞', fancy[0]);
+    }  // ← ruleActive(SINCE_NEW_VOICE_RULES) 區塊結束
 
     disclaimerTotal += (line.match(/非投資建議/g) || []).length;
   });
