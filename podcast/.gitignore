@@ -5,3 +5,28 @@
 # 大音檔不進 git(本機保留)
 *.mp3
 *.wav
+
+# ── 2026-07-30 三方定案 · Step 0 護欄 ──────────────────────────────
+# 本檔在此之前只有三行,沒有任何規則擋 .cache/ 或 data/。
+# 實測未追蹤量 453 檔 / 736,926,042 bytes(.cache 675.7 MB + data 35.0 MB),
+# 在本 repo 打一次 `git add -A` 就會把它們送進 index,commit + push 後不可逆。
+#
+# `data/raw/` 一起擋是明文取捨,不是順手:
+#   raw bytes 的 durable home 是外部 content-addressed 儲存,不是 jcv-self-media git。
+#   CAS 未 ready 時,raw 保持 local-only、episode 保持 BLOCKED——
+#   不得靜默退回「先把 300+ MB raw 塞 git」。真要走那條路要另寫 decision
+#   明示 size / LFS / retention / migration,不能靠刪這一行偷換 storage 架構。
+#
+# 備份收據擋掉的理由（2026-07-30 · Qwen 敵意審查 blocking #2）：
+#   收據宣稱「這台機器把 raw 備份到某個私人 Drive 了」。它進 git 之後，
+#   乾淨 clone 會拿到一張自己無法查證、也無法據以 restore 的別人家備份聲明，
+#   而 check-all 會對它印 PASS ＝ 假綠。收據是**生產者機器的本機狀態**，不是可攜產物。
+#
+# 路徑一律 anchored(前導 /),避免誤擋子目錄同名資料夾。
+# 全文:docs/decisions/2026-07-27-podcast-asset-architecture.md 決策 A(A3)
+/.cache/
+/data/raw/
+/data/raw-backup-receipt.json
+/data/cas-outbox/
+/data/.cas-staging/
+/.tmp-fixtures/

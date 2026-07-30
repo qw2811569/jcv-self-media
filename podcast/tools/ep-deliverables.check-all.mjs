@@ -133,6 +133,17 @@ if (slot === 'wed') {
   results.push(['十檔股池新鮮度（30 天門檻／content_hash／event horizon）', r.ok, r.out])
 }
 
+// 原始證據備份（2026-07-30 立·用戶指定「每次做 podcast 固定上傳」）：
+// data/raw 是每一集數字的物證，gate 逐份重算 sha，拿掉就 FAIL。但它只活在本機、
+// 沒進 git（podcast/.gitignore 明文擋掉，見 Step 0 護欄），所以硬碟壞了＝過去每一集一起沒。
+// 這一關**純本機、零網路**——只驗「備份收據涵蓋了現在所有 raw」。
+// 真正的上傳是獨立一步（node tools/backup-raw.mjs），不藏在 verifier 裡：
+// gate 內藏網路 I/O，斷網那天不是變 flaky 就是變假綠。
+{
+  const r = run('backup-raw.mjs', ['--check'])
+  results.push(['原始證據備份收據（純本機·上傳是獨立一步）', r.ok, r.out])
+}
+
 // 族群榜（P0-2）：週三集的主產物。有 sector-board.json 就驗；沒有明說待接。
 const sectorPath = path.join(podcastDir, epArg, 'sector-board.json')
 if (fs.existsSync(sectorPath)) {
