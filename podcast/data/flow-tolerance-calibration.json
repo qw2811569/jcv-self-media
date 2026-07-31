@@ -1,0 +1,118 @@
+{
+  "_purpose": "BFI82U(元) vs T86(股數→VWAP 元化) 的 gross-leg 差異校準。容忍值來自實測分佈，不是拍腦袋。",
+  "_formula": "abs(BFI_leg − T86_VWAP_leg) <= max(recommended_floor_ntd, 0.01 × max(abs(BFI_leg), abs(T86_VWAP_leg)))",
+  "_recalibration_policy": "重校準時機：每季一次；或任一交易日成交量 > 60 日均值 1.5 倍後；或官方改表結構後。（Qwen R29 保留意見）",
+  "calibrated_at": "2026-07-26 14:39:24",
+  "sample_days": 60,
+  "requested_days": 60,
+  "window": {
+    "from": "2026-04-29",
+    "to": "2026-07-24"
+  },
+  "safety_margin": 1.5,
+  "per_actor_leg": {
+    "foreign_ex_dealer.buy": {
+      "n": 60,
+      "p50": 232027846,
+      "p95": 1071578175,
+      "p99": 1741608463,
+      "max": 2068667065,
+      "floor": 3103000598,
+      "p99_equals_max": false,
+      "worst_day": "2026-06-10"
+    },
+    "foreign_ex_dealer.sell": {
+      "n": 60,
+      "p50": 492749302,
+      "p95": 1171886512,
+      "p99": 1265942884,
+      "max": 1278123423,
+      "floor": 1917185135,
+      "p99_equals_max": false,
+      "worst_day": "2026-06-26"
+    },
+    "foreign_dealer.buy": {
+      "n": 60,
+      "p50": 0,
+      "p95": 0,
+      "p99": 0,
+      "max": 0,
+      "floor": 0,
+      "p99_equals_max": true,
+      "worst_day": "2026-07-24"
+    },
+    "foreign_dealer.sell": {
+      "n": 60,
+      "p50": 0,
+      "p95": 0,
+      "p99": 0,
+      "max": 0,
+      "floor": 0,
+      "p99_equals_max": true,
+      "worst_day": "2026-07-24"
+    },
+    "investment_trust.buy": {
+      "n": 60,
+      "p50": 141153298,
+      "p95": 373097665,
+      "p99": 445514550,
+      "max": 450315823,
+      "floor": 675473735,
+      "p99_equals_max": false,
+      "worst_day": "2026-06-02"
+    },
+    "investment_trust.sell": {
+      "n": 60,
+      "p50": 98506768,
+      "p95": 324734033,
+      "p99": 583388851,
+      "max": 598300485,
+      "floor": 897450728,
+      "p99_equals_max": false,
+      "worst_day": "2026-06-23"
+    },
+    "dealer_proprietary.buy": {
+      "n": 60,
+      "p50": 9902820,
+      "p95": 39605160,
+      "p99": 64116327,
+      "max": 75803827,
+      "floor": 113705741,
+      "p99_equals_max": false,
+      "worst_day": "2026-07-15"
+    },
+    "dealer_proprietary.sell": {
+      "n": 60,
+      "p50": 16526966,
+      "p95": 54564191,
+      "p99": 70248578,
+      "max": 83401005,
+      "floor": 125101508,
+      "p99_equals_max": false,
+      "worst_day": "2026-06-09"
+    },
+    "dealer_hedge.buy": {
+      "n": 60,
+      "p50": 1907127109,
+      "p95": 2864486947,
+      "p99": 5298095640,
+      "max": 8165632183,
+      "floor": 12248448274,
+      "p99_equals_max": false,
+      "worst_day": "2026-05-29"
+    },
+    "dealer_hedge.sell": {
+      "n": 60,
+      "p50": 1890957035,
+      "p95": 2600911327,
+      "p99": 4986695550,
+      "max": 8385976652,
+      "floor": 12578964977,
+      "p99_equals_max": false,
+      "worst_day": "2026-05-29"
+    }
+  },
+  "_global_floor_warning": "全域 floor 會被自營避險綁架（它的差距比其他法人大兩個數量級）。checker 一律用 per_actor_leg 的個別 floor。",
+  "recommended_floor_ntd": 12578964977,
+  "skipped_days": []
+}
