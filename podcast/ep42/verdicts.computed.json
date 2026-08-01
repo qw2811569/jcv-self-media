@@ -1,0 +1,117 @@
+{
+  "_purpose": "機械算出的開獎結果。verdict 由契約 ＋ 報酬掃描決定，不經 LLM。",
+  "_ruling": "2026-08-01 主持人裁定：②格看窗內路徑，①③④ 純期末超額；法人型 invalidation 不計分。",
+  "episode": "ep42",
+  "computed_at": null,
+  "parent_population": "ep40/published-calls.json",
+  "strip": {
+    "大中": 2,
+    "中": 3,
+    "失準": 2,
+    "平手": 0
+  },
+  "data_pending": 0,
+  "hit_rate_pct": 71.4,
+  "hit_rate_basis": "（大中＋中）÷（大中＋中＋失準）；平手不進分母",
+  "results": [
+    {
+      "call_id": "EP40-3231",
+      "code": "3231",
+      "name": "緯創",
+      "quadrant": 2,
+      "profile": "quadrants-v2.q2-no-chase@2",
+      "excess_pp": -0.5138,
+      "verdict": "中",
+      "trace": [
+        "excess = -0.5138 pp（total_return_adjusted）",
+        "stage_a: 對前日收漲 1 天 · 紅K 1 天 → max 1/5（門檻 >= 3）",
+        "stage_a 未觸發 → 走 stage_b 勸退尺",
+        "stage_b: 中（勸退尺無平手帶）"
+      ]
+    },
+    {
+      "call_id": "EP40-6669",
+      "code": "6669",
+      "name": "緯穎",
+      "quadrant": 2,
+      "profile": "quadrants-v2.q2-no-chase@2",
+      "excess_pp": -4.7715,
+      "verdict": "中",
+      "trace": [
+        "excess = -4.7715 pp（total_return_adjusted）",
+        "stage_a: 對前日收漲 2 天 · 紅K 1 天 → max 2/5（門檻 >= 3）",
+        "stage_a 未觸發 → 走 stage_b 勸退尺",
+        "stage_b: 中（勸退尺無平手帶）"
+      ]
+    },
+    {
+      "call_id": "EP40-2317",
+      "code": "2317",
+      "name": "鴻海",
+      "quadrant": 2,
+      "profile": "quadrants-v2.q2-no-chase@2",
+      "excess_pp": 0.3701,
+      "verdict": "中",
+      "trace": [
+        "excess = 0.3701 pp（total_return_adjusted）",
+        "stage_a: 對前日收漲 2 天 · 紅K 1 天 → max 2/5（門檻 >= 3）",
+        "stage_a 未觸發 → 走 stage_b 勸退尺",
+        "stage_b: 中（勸退尺無平手帶）"
+      ]
+    },
+    {
+      "call_id": "EP40-6488",
+      "code": "6488",
+      "name": "環球晶",
+      "quadrant": 3,
+      "profile": "quadrants-v2.q3-flow-out@1",
+      "excess_pp": -15.8281,
+      "verdict": "大中",
+      "trace": [
+        "excess = -15.8281 pp（total_return_adjusted）",
+        "threshold（underperform）→ 中",
+        "large_hit_upgrade: |excess| 15.83 >= 10pp → 大中"
+      ]
+    },
+    {
+      "call_id": "EP40-5483",
+      "code": "5483",
+      "name": "中美晶",
+      "quadrant": 3,
+      "profile": "quadrants-v2.q3-flow-out@1",
+      "excess_pp": -21.6879,
+      "verdict": "大中",
+      "trace": [
+        "excess = -21.6879 pp（total_return_adjusted）",
+        "threshold（underperform）→ 中",
+        "large_hit_upgrade: |excess| 21.69 >= 10pp → 大中"
+      ]
+    },
+    {
+      "call_id": "EP40-2880",
+      "code": "2880",
+      "name": "華南金",
+      "quadrant": 4,
+      "profile": "quadrants-v2.q4-divergence-avoid@1",
+      "excess_pp": 8.5332,
+      "verdict": "失準",
+      "trace": [
+        "excess = 8.5332 pp（total_return_adjusted）",
+        "threshold（underperform）→ 失準"
+      ]
+    },
+    {
+      "call_id": "EP40-2892",
+      "code": "2892",
+      "name": "第一金",
+      "quadrant": 4,
+      "profile": "quadrants-v2.q4-divergence-avoid@1",
+      "excess_pp": 8.3051,
+      "verdict": "失準",
+      "trace": [
+        "excess = 8.3051 pp（total_return_adjusted）",
+        "threshold（underperform）→ 失準"
+      ]
+    }
+  ]
+}

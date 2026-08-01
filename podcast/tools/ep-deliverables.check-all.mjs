@@ -198,6 +198,53 @@ if (fs.existsSync(sectorPath)) {
   }
 }
 
+// 開獎判定機械對帳（EP42 起）：scoring-population 的 verdict 必須等於 compute-verdicts 算出來的。
+// 為什麼：EP42 的開獎判定花了 3h20m 三輪三方 review，而 verdict 一直是 LLM 讀散文填進 JSON 的，
+// 沒有任何 code 在算它。機械化後這關就是「人填的跟機器算的一不一致」——不一致要嘛人錯、
+// 要嘛尺變了沒同步，兩種都該擋（CLAUDE.md 鐵律 15）。
+{
+  const epNoV = Number(String(epArg).replace(/\D/g, '')) || 0
+  const SINCE_VERDICTS = 42
+  const hasPop = fs.existsSync(path.join(podcastDir, epArg, 'scoring-population.json'))
+  const hasScan = fs.existsSync(path.join(podcastDir, epArg, 'reveal-scan-contract.json'))
+  if (slot !== 'fri') {
+    results.push(['開獎判定機械對帳（不適用）', true, '週三集不開獎；此關適用週五集'])
+  } else if (epNoV < SINCE_VERDICTS) {
+    results.push(['開獎判定機械對帳（不適用）', true,
+      `EP${epNoV} 早於機制生效集數 EP${SINCE_VERDICTS}。舊集的 verdict 是人工填的，回溯判紅只會讓人忽略 gate。`])
+  } else if (hasPop && hasScan) {
+    const r = run('compute-verdicts.mjs', [epArg, '--verify'])
+    results.push(['開獎判定機械對帳（verdict === computed）', r.ok, r.out])
+  } else {
+    results.push(['開獎判定機械對帳（不適用）', true,
+      '尚未產出 scoring-population.json／reveal-scan-contract.json'])
+  }
+}
+
+// 短影音挑段（EP42 起）：60-90s 預算、鉤子、兩層證據、標題、錯誤數字不得入片。
+// 為什麼要 gate：規範早就寫「原窗 − 刪除 ≥ 60 秒」，EP41 照樣標出 45 秒的成品——
+// 有規格沒量測等於沒規格（同 SCRIPT-LEN 的教訓）。
+{
+  const shortsPath = path.join(podcastDir, epArg, 'shorts.json')
+  const timingPath = path.join(podcastDir, epArg, 'transcript-timing.json')
+  const epNoS = Number(String(epArg).replace(/\D/g, '')) || 0
+  const SINCE_SHORTS = 42
+  if (fs.existsSync(shortsPath) && fs.existsSync(timingPath)) {
+    const r = run('check-shorts.mjs', [epArg])
+    results.push(['短影音挑段（60-90s 預算／鉤子／兩層證據／錯誤數字）', r.ok, r.out])
+  } else if (epNoS < SINCE_SHORTS) {
+    results.push(['短影音挑段（不適用）', true,
+      `EP${epNoS} 早於工具化集數 EP${SINCE_SHORTS}。當時是手標 Notion 逐字稿，沒有 transcript-timing.json 可對。`])
+  } else if (!fs.existsSync(timingPath)) {
+    results.push(['短影音挑段（不適用）', true,
+      '尚未錄音／尚未轉逐字稿（無 transcript-timing.json）。錄完跑 tools/build-transcript.mjs。'])
+  } else {
+    // 有逐字稿卻沒挑段＝漏做，不是不適用。錄完必須挑 3-4 支（short-video-tagging.md）。
+    results.push(['短影音挑段', false,
+      `已有 ${epArg}/transcript-timing.json 但缺 shorts.json。錄完要挑 3-4 支，見 short-video-tagging.md。`])
+  }
+}
+
 // 視覺簽核（P0-4 §C3）：機械 gate 驗不了視覺平衡、文案聲音、跨卡敘事、品牌感。
 // 但「必須人眼看」不等於「靠人記得看」——簽核綁 PNG sha，重 render 後自動失效。
 {

@@ -16,7 +16,17 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import crypto from 'node:crypto'
-import { podcastDir, fetchOfficial, freezeRaw, colIndex, num, ymd, rocSlash } from './lib/market-fetch.mjs'
+import {
+  podcastDir,
+  fetchOfficial,
+  loadOfficialCompanyMaster,
+  loadOfficialCorporateActions,
+  adjustedTotalReturnPct,
+  colIndex,
+  num,
+  ymd,
+  rocSlash,
+} from './lib/market-fetch.mjs'
 import { isOrdinaryShare, runCanary, rule as ordinaryRule } from './lib/ordinary-share.mjs'
 import { parseEpisodeArg } from './lib/slot-params.mjs'
 
@@ -35,29 +45,25 @@ const TOP_N = Number(arg('--top-n', '40'))
 const nowTaipei = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Taipei', dateStyle: 'short', timeStyle: 'medium' }).format(new Date())
 const errors = []
 const evidence = []
-const addEvidence = (id, role, market, endpoint, returnedDate, payload, paths) =>
-  evidence.push({ source_id: id, role, market, metric_paths: paths, endpoint, returned_date: returnedDate, raw_sha256: freezeRaw(payload), fetched_at: nowTaipei })
-
-// ---- master（普通股判定的必要條件）----------------------------------------
-async function loadMaster() {
-  const m = new Map()
-  const { json: tw } = await fetchOfficial('https://openapi.twse.com.tw/v1/opendata/t187ap03_L', 'twse_master')
-  for (const r of tw) {
-    const c = String(r['公司代號'] ?? '').trim()
-    if (c) m.set(c, { industry_code: String(r['產業別'] ?? '').trim(), name: String(r['公司簡稱'] ?? '').trim(), market: 'twse' })
-  }
-  const { json: tp } = await fetchOfficial('https://www.tpex.org.tw/openapi/v1/mopsfin_t187ap03_O', 'tpex_master')
-  for (const r of tp) {
-    const c = String(r.SecuritiesCompanyCode ?? '').trim()
-    if (c && !m.has(c)) m.set(c, { industry_code: String(r.SecuritiesIndustryCode ?? '').trim(), name: String(r.CompanyAbbreviation ?? r.CompanyName ?? '').trim(), market: 'tpex' })
-  }
-  return m
-}
+const addEvidence = (id, role, market, endpoint, returnedDate, rawSha256, paths, extra = {}) =>
+  evidence.push({
+    source_id: id,
+    role,
+    market,
+    metric_paths: paths,
+    endpoint,
+    returned_date: returnedDate,
+    raw_sha256: rawSha256,
+    fetched_at: nowTaipei,
+    ...extra,
+  })
 
 // ---- 兩市當日行情 ----------------------------------------------------------
+const quoteRaw = new Map()
 async function quotesTwse(iso) {
-  const { json } = await fetchOfficial(
+  const { json, raw_sha256: rawSha256 } = await fetchOfficial(
     `https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?date=${ymd(iso)}&type=ALL&response=json`, `mi_${ymd(iso)}`)
+  quoteRaw.set(`twse:${iso}`, rawSha256)
   if (json.stat !== 'OK') return null
   const t = (json.tables ?? []).find((x) => Array.isArray(x.fields) && x.fields.includes('證券代號') && x.fields.includes('成交金額'))
   if (!t) { errors.push(`${iso} TWSE 找不到每日收盤行情表`); return null }
@@ -71,8 +77,9 @@ async function quotesTwse(iso) {
   return out
 }
 async function quotesTpex(iso) {
-  const { json } = await fetchOfficial(
+  const { json, raw_sha256: rawSha256 } = await fetchOfficial(
     `https://www.tpex.org.tw/www/zh-tw/afterTrading/dailyQuotes?date=${rocSlash(iso)}&response=json`, `tpex_q_${ymd(iso)}`)
+  quoteRaw.set(`tpex:${iso}`, rawSha256)
   const t = json.tables?.[0]
   if (!t?.data?.length) return null
   const iC = colIndex(t.fields, '代號', '股票代號'), iN = colIndex(t.fields, '名稱', '股票名稱')
@@ -85,16 +92,6 @@ async function quotesTpex(iso) {
   return out
 }
 
-const master = await loadMaster()
-
-// canary 先跑：規則過期時 parity 會全綠，只有 canary 抓得到
-const canaryFails = runCanary(master)
-if (canaryFails.length) {
-  console.error('❌ 普通股規則 canary 失敗，不得繼續掃描：')
-  for (const f of canaryFails) console.error(`   ${f}`)
-  process.exit(1)
-}
-
 const startQ = { twse: await quotesTwse(baseline), tpex: await quotesTpex(baseline) }
 const endQ = { twse: await quotesTwse(endDate), tpex: await quotesTpex(endDate) }
 for (const [mk, q] of Object.entries(endQ)) if (!q) errors.push(`${endDate} ${mk} 沒有行情資料`)
@@ -105,19 +102,53 @@ if (errors.length) {
   process.exit(1)
 }
 
-// ---- 公司行動還原（複用累積帳本）------------------------------------------
-const ledgerPath = path.join(podcastDir, 'data/tpex-corporate-actions.json')
-const ledger = fs.existsSync(ledgerPath) ? JSON.parse(fs.readFileSync(ledgerPath, 'utf8')) : { events: {} }
-const adjustFactor = (code) => {
-  // 基期 < 事件 ≤ 期末 的公司行動要還原，否則除息股會被算成大跌
-  let cash = 0, ratio = 0, subR = 0, subP = 0
-  for (const ev of ledger.events?.[code] ?? []) {
-    if (ev.date > baseline && ev.date <= endDate) {
-      cash += ev.cash ?? 0; ratio += ev.stock_ratio ?? 0
-      subR += ev.sub_ratio ?? 0; subP = ev.sub_price ?? subP
-    }
-  }
-  return { cash, ratio, subR, subP, any: cash > 0 || ratio > 0 || subR > 0 }
+// master 必須在期末行情之後載入，才能把「最近上市」fallback 限縮到
+// 當天 MI_INDEX 真正出現的代號；否則歷史已下市但仍留在 recent-listing 的舊代號
+// 也會被誤補進 master。
+const masterBundle = await loadOfficialCompanyMaster(endDate, {
+  twseCandidateCodes: endQ.twse.keys(),
+})
+const master = masterBundle.master
+for (const source of masterBundle.sources) {
+  addEvidence(
+    source.source_id,
+    'master',
+    source.market,
+    source.endpoint,
+    source.returned_date,
+    source.raw_sha256,
+    ['scan_contract.ordinary_rule_id'],
+    {
+      ...(source.date_semantics ? { date_semantics: source.date_semantics } : {}),
+      ...(source.fallback_codes_used ? { fallback_codes_used: source.fallback_codes_used } : {}),
+    },
+  )
+}
+
+// canary 先跑：規則過期時 parity 會全綠，只有 canary 抓得到
+const canaryFails = runCanary(master)
+if (canaryFails.length) {
+  console.error('❌ 普通股規則 canary 失敗，不得繼續掃描：')
+  for (const f of canaryFails) console.error(`   ${f}`)
+  process.exit(1)
+}
+
+// ---- 公司行動還原（TWSE 歷史表＋TPEx live／累積帳本）------------------------
+const corporateActionBundle = await loadOfficialCorporateActions(baseline, endDate)
+for (const source of corporateActionBundle.sources) {
+  addEvidence(
+    source.source_id,
+    'corporate_actions',
+    source.market,
+    source.endpoint,
+    source.returned_date,
+    source.raw_sha256,
+    ['rows[].measures.published_return_pct', 'rows[].measures.return_basis'],
+    {
+      ...(source.date_semantics ? { date_semantics: source.date_semantics } : {}),
+      ...(source.fallback_events_used ? { fallback_events_used: source.fallback_events_used } : {}),
+    },
+  )
 }
 
 // ---- 逐檔算 ---------------------------------------------------------------
@@ -125,6 +156,38 @@ const taxonomy = JSON.parse(fs.readFileSync(path.join(podcastDir, 'data/sector-t
 const groupOfCode = new Map()
 for (const [g, codes] of Object.entries(taxonomy.groups)) for (const c of codes) groupOfCode.set(c, g)
 const CATCH_ALL = taxonomy.catch_all_group_ids?.[0] ?? '其他'
+const industryFallback = taxonomy.official_industry_fallback ?? {}
+const industryNames = industryFallback.names ?? {}
+const classify = (code, company) => {
+  const manualTopic = groupOfCode.get(code)
+  if (manualTopic) {
+    return {
+      id: manualTopic,
+      label: manualTopic,
+      basis: 'curated_topic_taxonomy',
+      evidenceIds: [`taxonomy@${taxonomy.version}`],
+    }
+  }
+  const industryCode = company?.industry_code ?? ''
+  const industryName = industryFallback.enabled ? industryNames[industryCode] : null
+  if (industryName) {
+    return {
+      id: `${industryFallback.id_prefix ?? 'industry:'}${industryCode}`,
+      label: industryName,
+      basis: 'official_industry_fallback',
+      evidenceIds: [
+        `taxonomy@${taxonomy.version}`,
+        company?.market === 'tpex' ? 'tpex_master' : 'twse_master',
+      ],
+    }
+  }
+  return {
+    id: CATCH_ALL,
+    label: CATCH_ALL,
+    basis: 'catch_all',
+    evidenceIds: [`taxonomy@${taxonomy.version}`],
+  }
+}
 
 const rows = []
 const universe = {}
@@ -132,17 +195,29 @@ for (const mk of ['twse', 'tpex']) {
   const endMap = endQ[mk], startMap = startQ[mk]
   const codes = [...endMap.keys()].filter((c) => isOrdinaryShare(c, master.get(c)).ok).sort()
   let returnEligible = 0, liquidityEligible = 0
-  const excluded = []
+  // 四碼候選若在 predicate 階段被排除也要留痕。舊版先 filter 再建 excluded，
+  // 7689 這種真差異股因此在 rows 與 excluded[] 兩邊都消失。
+  const excluded = [...endMap.keys()]
+    .filter((code) => /^[1-9]\d{3}$/.test(code))
+    .map((code) => ({ code, verdict: isOrdinaryShare(code, master.get(code)) }))
+    .filter(({ verdict }) => !verdict.ok)
+    .map(({ code, verdict }) => ({
+      code,
+      name: endMap.get(code)?.name ?? master.get(code)?.name ?? '',
+      stage: 'predicate',
+      reason: verdict.reason,
+    }))
   for (const code of codes) {
     const e = endMap.get(code), s = startMap.get(code)
     const co = master.get(code)
-    const adj = adjustFactor(code)
-    let pct = null, status = 'ok'
+    const actions = corporateActionBundle.events[mk].get(code) ?? []
+    const membership = classify(code, co)
+    let pct = null, rawPct = null, status = 'ok'
     if (!s || !Number.isFinite(s.close) || !Number.isFinite(e.close)) { status = 'no_baseline'; excluded.push({ code, stage: 'return', reason: 'no_baseline' }) }
     else {
-      // 還原：把基期價調到期末基準，公式同 scan_biaotai（現金＋配股＋現增）
-      const startAdj = (s.close - adj.cash + adj.subR * adj.subP) / (1 + adj.ratio + adj.subR)
-      pct = startAdj > 0 ? ((e.close / startAdj) - 1) * 100 : null
+      rawPct = ((e.close / s.close) - 1) * 100
+      // 多事件按日期序累乘持股、累計現金流；與 scan_biaotai 的 published return 契約一致。
+      pct = s.close > 0 ? adjustedTotalReturnPct(s.close, e.close, actions) : null
       if (pct === null) { status = 'bad_baseline'; excluded.push({ code, stage: 'return', reason: 'bad_baseline' }) }
       else returnEligible += 1
     }
@@ -151,20 +226,47 @@ for (const mk of ['twse', 'tpex']) {
     if (eligible) liquidityEligible += 1
     rows.push({
       security: { stock_id: code, name: e.name || co?.name || '', market: mk, security_type: 'ordinary',
-        official_industry_code: co?.industry_code ?? '', official_industry_name: '' },
+        official_industry_code: co?.industry_code ?? '',
+        official_industry_name: industryNames[co?.industry_code ?? ''] ?? '' },
       measures: { start_close: s?.close ?? null, end_close: e.close,
         published_return_pct: pct === null ? null : Math.round(pct * 100) / 100,
-        return_basis: adj.any ? 'total_return_adjusted' : 'total_return',
+        debug_raw_return_pct: rawPct === null ? null : Math.round(rawPct * 1_000_000) / 1_000_000,
+        return_basis: actions.length ? 'total_return_adjusted' : 'total_return',
+        corporate_actions: actions,
         return_status: status, turnover_ntd: Math.round(e.turnover ?? 0), eligible },
-      memberships: { leader_topic_id: groupOfCode.get(code) ?? CATCH_ALL, secondary_topic_ids: [],
-        taxonomy_version: taxonomy.version, membership_evidence_ids: [`taxonomy@${taxonomy.version}`] },
+      memberships: {
+        leader_topic_id: membership.id,
+        leader_topic_label: membership.label,
+        leader_topic_basis: membership.basis,
+        secondary_topic_ids: [],
+        taxonomy_version: taxonomy.version,
+        membership_evidence_ids: membership.evidenceIds,
+      },
     })
   }
   const shaCodes = crypto.createHash('sha256').update(codes.join(',')).digest('hex')
   universe[mk] = { endpoint_count: codes.length, scanned_count: codes.length,
     return_eligible_count: returnEligible, liquidity_eligible_count: liquidityEligible,
     codes_sha256: shaCodes, excluded }
-  addEvidence(`${mk}_quotes_end`, 'quotes_end', mk, `${mk} 當日行情`, endDate, { codes }, [`universe.${mk}.codes_sha256`])
+  addEvidence(
+    `${mk}_quotes_baseline`,
+    'quotes_baseline',
+    mk,
+    `${mk} 當日行情`,
+    baseline,
+    quoteRaw.get(`${mk}:${baseline}`),
+    ['rows[].measures.start_close'],
+  )
+  addEvidence(
+    `${mk}_quotes_end`,
+    'quotes_end',
+    mk,
+    `${mk} 當日行情`,
+    endDate,
+    quoteRaw.get(`${mk}:${endDate}`),
+    ['universe.' + mk + '.codes_sha256', 'rows[].measures.end_close', 'rows[].measures.turnover_ntd'],
+    { selector: { ordinary_rule_id: ordinaryRule.rule_id } },
+  )
 }
 
 // ---- 領軍：必要（≥3 過門檻）∩ 充分（TOP40≥3 且 TOP20≥2）--------------------
@@ -172,10 +274,12 @@ const ranked = rows.filter((r) => r.measures.eligible && Number.isFinite(r.measu
   .sort((a, b) => b.measures.published_return_pct - a.measures.published_return_pct)
 const rankOf = new Map(ranked.map((r, i) => [r.security.stock_id, i + 1]))
 const byGroup = new Map()
+const groupLabel = new Map()
 for (const r of rows) {
   const g = r.memberships.leader_topic_id
   if (!byGroup.has(g)) byGroup.set(g, [])
   byGroup.get(g).push(r)
+  groupLabel.set(g, r.memberships.leader_topic_label ?? g)
 }
 const catchAllSet = new Set(taxonomy.catch_all_group_ids ?? [])
 const leaders = []
@@ -190,13 +294,16 @@ for (const [g, members] of byGroup) {
 
 const board = {
   claims: [{
-    text: leaders.length ? `本週全市場${'一二三四五六七八九'[leaders.length - 1] ?? leaders.length}個頭領軍` : '本週全市場沒有成形的領軍族群',
+    // 用詞（2026-07-29 用戶定）：「領軍」在崩盤週會把縮頭避險講成攻勢。
+    // 改「N 個大類還站得住」——同時保留可被 check-sector-board 逐字重算的數量詞。
+    text: leaders.length ? `本週全市場${'一二三四五六七八九'[leaders.length - 1] ?? leaders.length}個大類還站得住` : '本週全市場沒有整群站得住的大類',
     scope: 'all_market_ordinary', basis: 'published_return_pct',
   }],
   view_kind: 'representative',
   strong_row_ids: ranked.slice(0, 7).map((r) => r.security.stock_id),
   weak_row_ids: ranked.slice(-3).map((r) => r.security.stock_id),
   leader_topic_ids: leaders,
+  leader_topic_labels: leaders.map((id) => groupLabel.get(id) ?? id),
   display_precision: 1,
 }
 
@@ -206,14 +313,21 @@ const scan = {
   scan_contract: {
     claim_scope: 'all_market_ordinary', candidate_source: 'official_full_market',
     ordinary_rule_id: ordinaryRule.rule_id, rank_metric: 'published_return_pct',
-    return_basis: 'total_return', min_turnover_ntd: MIN_TURNOVER, turnover_window: 'end_day',
+    ordinary_master_fallback_codes: masterBundle.fallback_codes,
+    return_basis: 'published_total_return_adjusted_when_action',
+    debug_raw_metric: 'debug_raw_return_pct',
+    min_turnover_ntd: MIN_TURNOVER, turnover_window: 'end_day',
     top_n: TOP_N, leader_profile: 'necessary_ge3_sufficient_top40ge3_top20ge2', sort: 'desc',
     catch_all_group_ids: taxonomy.catch_all_group_ids,
+    grouping_precedence: industryFallback.enabled
+      ? ['curated_topic_taxonomy', 'official_industry_fallback', 'catch_all']
+      : ['curated_topic_taxonomy', 'catch_all'],
+    official_industry_id_prefix: industryFallback.id_prefix ?? 'industry:',
   },
   universe, taxonomy: {
     version: taxonomy.version, snapshot_path: 'data/sector-taxonomy.json',
     sha256: crypto.createHash('sha256').update(fs.readFileSync(path.join(podcastDir, 'data/sector-taxonomy.json'))).digest('hex'),
-    leader_level: 'topic',
+    leader_level: 'topic_then_official_industry_fallback',
   },
   source_evidence: evidence, board, rows,
 }
@@ -224,6 +338,6 @@ fs.writeFileSync(draft, `${JSON.stringify(scan, null, 1)}\n`)
 console.log(`草稿：${path.relative(podcastDir, draft)}`)
 console.log(`  母體：上市 ${universe.twse.scanned_count}／上櫃 ${universe.tpex.scanned_count} 檔普通股`)
 console.log(`  可算報酬 ${universe.twse.return_eligible_count + universe.tpex.return_eligible_count}｜過門檻 ${universe.twse.liquidity_eligible_count + universe.tpex.liquidity_eligible_count}`)
-console.log(`  領軍 ${leaders.length} 個：${leaders.join('、') || '（無）'}`)
+console.log(`  領軍 ${leaders.length} 個：${leaders.map((id) => groupLabel.get(id) ?? id).join('、') || '（無）'}`)
 console.log(`  TOP5：${ranked.slice(0, 5).map((r) => `${r.security.name} ${r.measures.published_return_pct}%`).join('、')}`)
 console.log('\n下一步：node tools/check-sector-board.mjs --scan <draft> 通過後才 rename')

@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>韭菜之聲 EP.42 · 兩家都創紀錄，兩家都輸大盤</title>
+  <style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700;900&family=Noto+Sans+TC:wght@500;700;900&display=swap');
+@font-face{font-family:'Gloock';src:url('file:///Users/chenkuichen/.claude/skills/canvas-design/canvas-fonts/Gloock-Regular.ttf');}
+@font-face{font-family:'PlexMono';src:url('file:///Users/chenkuichen/.claude/skills/canvas-design/canvas-fonts/IBMPlexMono-Regular.ttf');}
+@font-face{font-family:'PlexMonoB';src:url('file:///Users/chenkuichen/.claude/skills/canvas-design/canvas-fonts/IBMPlexMono-Bold.ttf');}
+:root{--cream:#F4EEE1;--ink:#23201B;--orange:#F0501C;--micro:#A99A86;--gloss:#6F665B;--line:#D8CDBA;--grey:#8C8478;}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{min-width:1080px;background:var(--line)}
+body{font-family:"Noto Sans TC",sans-serif;padding:40px;display:flex;flex-wrap:wrap;gap:40px}
+.card{width:1080px;height:1080px;overflow:hidden;position:relative}
+.cream{background:var(--cream);color:var(--ink)}
+.dark{background:var(--ink);color:var(--cream)}
+.layer{height:100%;padding:64px 76px;position:relative;display:flex;flex-direction:column}
+.top{height:28px;flex:none;display:flex;justify-content:space-between;align-items:baseline;gap:18px;position:relative;z-index:4;font-size:20px;font-weight:700;color:var(--gloss);letter-spacing:1.5px;white-space:nowrap}
+.top .brand{font-weight:900;color:var(--ink)}
+.top .pg{font-family:'PlexMonoB',monospace;font-size:17px;color:var(--orange);letter-spacing:.5px}
+.dark .top{color:#B9AE9C}.dark .top .brand{color:var(--cream)}
+.wm{position:absolute;z-index:0;right:-4px;bottom:36px;font-family:"Noto Serif TC","Songti TC",serif;font-size:205px;font-weight:900;letter-spacing:16px;color:rgba(35,32,27,.045);pointer-events:none;white-space:nowrap}
+.dark .wm{color:rgba(244,238,225,.05)}
+.foot{height:46px;flex:none;margin-top:auto;padding-top:15px;border-top:1px solid rgba(169,154,134,.55);display:flex;justify-content:space-between;align-items:flex-start;gap:16px;position:relative;z-index:4;font-family:'PlexMono',monospace;font-size:16px;color:var(--micro);letter-spacing:.35px;white-space:nowrap}
+.dark .foot{border-top-color:rgba(216,205,186,.25);color:#8C8273}
+.up{color:var(--orange)}.down{color:var(--grey)}
+
+/* 01 封面 · §G LOCK 階層 */
+.cover-body{position:relative;z-index:2;flex:1}
+.cover-kicker{margin-top:104px;font-size:32px;font-weight:900;letter-spacing:5px;color:var(--orange)}
+.cover-title{margin-top:24px;font-family:"Noto Serif TC","Songti TC",serif;font-size:130px;font-weight:900;line-height:1.06;letter-spacing:8px;color:var(--ink)}
+.cover-title .o{color:var(--orange)}
+.cover-week{margin-top:30px;font-size:26px;font-weight:900;letter-spacing:2px;color:var(--gloss)}
+.cover-week .range{color:var(--orange)}
+.cover-sub{margin-top:34px;font-family:"Noto Serif TC","Songti TC",serif;font-size:42px;font-weight:700;line-height:1.5;letter-spacing:3px;color:#3A352D}
+
+/* 內頁共用階層 */
+.inner-title{position:relative;z-index:2;margin-top:20px;font-family:"Noto Serif TC","Songti TC",serif;font-size:48px;font-weight:900;line-height:1.22;letter-spacing:8px;color:var(--ink)}
+.inner-title .o{color:var(--orange)}
+.inner-note{position:relative;z-index:2;margin-top:12px;font-size:22px;font-weight:500;line-height:1.45;color:var(--gloss)}
+.inner-note b{font-weight:900;color:var(--ink)}
+.dark .inner-title{color:var(--cream);font-size:46px;letter-spacing:7px}
+.dark .inner-note{color:#B0A794}.dark .inner-note b{color:var(--cream)}
+
+/* 02 財報亮點當主角 */
+.hl-list{position:relative;z-index:2;margin-top:24px;flex:1;display:flex;flex-direction:column;justify-content:center;gap:32px}
+.hl{display:flex;align-items:center;gap:24px;padding:30px 22px;background:rgba(216,205,186,.22);border-left:4px solid var(--orange)}
+.hl-name{flex:none;width:214px}
+.hl-name .n{font-family:"Noto Serif TC","Songti TC",serif;font-size:29px;font-weight:900;letter-spacing:2px;color:var(--ink);display:block}
+.hl-name .c{display:block;margin-top:5px;font-family:'PlexMono',monospace;font-size:16px;color:var(--gloss);letter-spacing:.4px}
+.hl-good{flex:1;font-family:"Noto Serif TC","Songti TC",serif;font-size:26px;font-weight:700;line-height:1.36;letter-spacing:1.5px;color:var(--ink)}
+.hl-good .o{color:var(--orange);font-size:35px;font-weight:900;letter-spacing:2px}
+.hl-good .sub{display:block;margin-top:6px;font-family:"Noto Sans TC",sans-serif;font-size:20px;font-weight:500;letter-spacing:0;color:var(--gloss)}
+.hl-ret{flex:none;width:118px;text-align:right}
+.hl-ret .v{font-family:'Gloock',serif;font-size:33px;line-height:1;color:var(--grey)}
+.hl-ret .v.win{color:var(--orange)}
+.hl-ret .t{margin-top:5px;font-family:'PlexMono',monospace;font-size:15px;line-height:1.3;color:var(--micro)}
+.punch{position:relative;z-index:2;margin-top:14px;padding:11px 20px;border-left:4px solid var(--orange);font-family:"Noto Serif TC","Songti TC",serif;font-size:25px;font-weight:700;line-height:1.42;letter-spacing:2px;color:var(--gloss)}
+.punch strong{font-weight:900;color:var(--ink)}
+.gate-note{position:relative;z-index:2;margin-top:14px;font-family:'PlexMono',monospace;font-size:17px;line-height:1.5;color:var(--micro)}
+
+/* 03 兩件事 */
+.two{position:relative;z-index:2;margin-top:32px;flex:1;display:flex;flex-direction:column;justify-content:space-evenly;gap:32px}
+.two-blk{display:flex;gap:34px;align-items:center;padding:54px 32px;border:2px solid var(--line)}
+.two-num{flex:none;width:296px;text-align:center}
+.two-num .big{font-family:'Gloock',serif;font-size:100px;line-height:.95;color:var(--ink)}
+.two-num .unit{margin-top:8px;font-family:'PlexMonoB',monospace;font-size:13px;line-height:1.4;color:var(--gloss);letter-spacing:.6px}
+.two-txt{flex:1}
+.two-txt h3{font-family:"Noto Serif TC","Songti TC",serif;font-size:35px;font-weight:900;line-height:1.28;letter-spacing:2px;color:var(--ink)}
+.two-txt h3 .o{color:var(--orange)}
+.two-txt .bd{margin-top:9px;font-size:17px;font-weight:500;line-height:1.5;color:var(--gloss)}
+.two-txt .bd b{font-weight:900;color:var(--ink)}
+.tail{position:relative;z-index:2;margin-top:44px;font-family:'PlexMono',monospace;font-size:13.5px;line-height:1.5;color:var(--micro)}
+
+/* 04 收尾 */
+.rows{position:relative;z-index:2;margin-top:30px;flex:1;display:flex;flex-direction:column;justify-content:space-evenly;gap:24px}
+.row{padding-left:20px;border-left:4px solid var(--orange)}
+.row{display:flex;gap:28px;align-items:flex-start}
+.row .rq{flex:1}
+.row .rn{flex:none;width:196px;text-align:right}
+.row .rn .v{font-family:'Gloock',serif;font-size:52px;line-height:1;color:var(--orange)}
+.row .rn .t{margin-top:6px;font-family:'PlexMono',monospace;font-size:15px;line-height:1.35;color:#8C8273}
+.row .q{font-family:"Noto Serif TC","Songti TC",serif;font-size:28px;font-weight:900;letter-spacing:2px;color:var(--cream)}
+.row .a{margin-top:8px;font-size:23px;font-weight:500;line-height:1.48;color:#CDC4B2}
+.row .a b{font-weight:900;color:var(--cream)}
+.closing{position:relative;z-index:2;margin-top:42px;padding:18px 22px;border-left:4px solid var(--orange);font-family:"Noto Serif TC","Songti TC",serif;font-size:26px;font-weight:700;line-height:1.42;letter-spacing:2px;color:#CDC4B2}
+.closing strong{font-weight:900;color:var(--cream)}
+  </style>
+</head>
+<body>
+
+  <!-- 01 封面 · 淺 -->
+  <section class="card cream" data-role="cover" aria-label="財報開好了錢卻變貴了封面">
+    <div class="layer">
+      <div class="top"><span><span class="brand">韭菜之聲 EP.42 · 財報開獎</span></span><span class="pg">截至 <span data-date="2026-07-30"></span> · 1/3</span></div>
+      <div class="cover-body">
+        <div class="cover-kicker">力成 7/28、台達電 7/30</div>
+        <h1 class="cover-title">兩家都創紀錄<br>兩家都<span class="o">輸大盤</span></h1>
+        <div class="cover-week">市場窗＝<span class="range" data-period-start="2026-07-27" data-period-end="2026-07-30"></span></div>
+        <p class="cover-sub">一家毛利率十六季最高，<br>一家單季三創新高。</p>
+      </div>
+      <div class="wm">法說</div>
+      <div class="foot"><span>報酬＝除權息還原 · 基準＝加權報酬指數</span><span>觀念分享 · 非投資建議</span></div>
+    </div>
+  </section>
+
+  <!-- 02 財報亮點 · 淺 -->
+  <section class="card cream" data-role="results" aria-label="法說在窗內的兩家財報亮點與同窗報酬">
+    <div class="layer">
+      <div class="top"><span><span class="brand">韭菜之聲 EP.42 · 財報開獎</span></span><span class="pg">截至 <span data-date="2026-07-30"></span> · 2/3</span></div>
+      <h2 class="inner-title">財報都有亮點，<span class="o">股價照樣重摔</span></h2>
+      <p class="inner-note">右邊是 <b><span data-date="2026-07-27"></span> 收盤到 <span data-date="2026-07-30"></span> 收盤</b>這段市場窗的還原報酬，同期加權報酬指數跌 8.42%。這兩家沒有自己的訊號卡，財報單獨在這裡開。<b>力成的法說在窗內</b>，價格已經回答；<b>台達電 7/30 盤後才開</b>，這段窗還沒輪到它回答。</p>
+      <div class="hl-list">
+        <article class="hl">
+          <div class="hl-name"><span class="n">力成</span><span class="c">6239 · 法說 7/28</span></div>
+          <div class="hl-good">毛利率 21.8%，<span class="o">16 季最高</span><span class="sub">母公司淨利年增約 131%，上半年每股賺 5.5 元</span></div>
+          <div class="hl-ret"><div class="v">−21.5%</div><div class="t">輸大盤 13.09<br>個百分點</div></div>
+        </article>
+        <article class="hl">
+          <div class="hl-name"><span class="n">台達電</span><span class="c">2308 · 法說 7/30 盤後</span></div>
+          <div class="hl-good">每股賺 9.68 元，<span class="o">三創單季新高</span><span class="sub">毛利率 35.6%，全年 AI 營收占比看 25% 以上</span></div>
+          <div class="hl-ret"><div class="v">−12.8%</div><div class="t">輸大盤 4.40<br>個百分點</div></div>
+        </article>
+      </div>
+      <div class="punch"><strong>一家毛利率十六季最高，一家單季三創新高，兩家照樣輸大盤。</strong>對照組：台積電同窗跌 6.17%，是七檔裡唯一贏大盤的。<br>日月光投控與欣興不在這張，那兩檔是追蹤名單的成員，財報與下車訊號都在「訊號對帳」那份卡。</div>
+      <div class="wm">亮點</div>
+      <div class="foot"><span>收盤價＝TWSE 官方 · 力成 7/30 除息 4.5 元已還原</span><span>觀念分享 · 非投資建議</span></div>
+    </div>
+  </section>
+
+  <!-- 03 收尾 · 深 -->
+  <section class="card dark" data-role="checkpoints" aria-label="加權相對抗跌櫃買沒有">
+    <div class="layer">
+      <div class="top"><span><span class="brand">韭菜之聲 EP.42 · 財報開獎</span></span><span class="pg">截至 <span data-date="2026-07-30"></span> · 3/3</span></div>
+      <h2 class="inner-title">加權指數相對抗跌，<span class="o">櫃買指數沒有</span></h2>
+      <p class="inner-note">EP41 留的三個驗證點，<b><span data-date="2026-07-30"></span> 收盤數字</b>。</p>
+      <div class="rows">
+        <div class="row">
+          <div class="rq"><div class="q">聯準會講完之後外面怎麼收</div>
+          <p class="a">那斯達克跌 1.74%。台股隔天加權指數<b>只跌 105 點、0.26%</b>，其中約 17.8 點是除息反推掉的，還原後約跌 88 點。<b>一天不能當轉強</b>，這是三天重摔 8.48% 之後的第一天沒再追跌。</p></div><div class="rn"><div class="v">17.8</div><div class="t">除息反推掉的點數<br>還原後約跌 88 點</div></div>
+        </div>
+        <div class="row">
+          <div class="rq"><div class="q">櫃買還會不會比大盤多跌</div>
+          <p class="a">還在多跌。同一天櫃買跌 2.40%，比加權多跌 <b>2.13 個百分點</b>；三天累計櫃買跌 13.72%、加權跌 8.48%，差距<b>擴大到 5.23 個百分點</b>。抗跌只成立在加權指數。</p></div><div class="rn"><div class="v">5.23</div><div class="t">櫃買三天多跌<br>個百分點</div></div>
+        </div>
+        <div class="row">
+          <div class="rq"><div class="q">外資期貨空單有沒有開始回補</div>
+          <p class="a">淨空單從 82,785 口收到 <b>81,017 口</b>。但<b>空單是反增 72 口</b>，淨空會縮全靠多單增加 1,840 口。<b>淨空單還有 8.1 萬口</b>，空方沒退場。</p></div><div class="rn"><div class="v">8.1萬</div><div class="t">外資淨空單<br>仍未平倉</div></div>
+        </div>
+      </div>
+      <div class="closing"><strong><span data-date="2026-07-31"></span> 聯發科、光寶科收尾，</strong>日月光投控與台達電的法說也才輪到價格回答。<br>同一週外面在算什麼，另一份卡攤開。</div>
+      <div class="wm">檢查</div>
+      <div class="foot"><span>指數＝價格指數 · 期貨＝台指期外資未平倉淨額</span><span>觀念分享 · 非投資建議</span></div>
+    </div>
+  </section>
+
+  <script>
+    const weekday = (dateStr) => new Date(`${dateStr}T00:00:00Z`).toLocaleDateString('en', { weekday: 'short', timeZone: 'UTC' })
+    const stamp = (dateStr) => `${dateStr}(${weekday(dateStr)})`
+    document.querySelectorAll('[data-date]').forEach((node) => { node.textContent = stamp(node.dataset.date) })
+    document.querySelectorAll('[data-period-start][data-period-end]').forEach((node) => {
+      node.textContent = `${stamp(node.dataset.periodStart)}–${stamp(node.dataset.periodEnd)}`
+    })
+  </script>
+</body>
+</html>

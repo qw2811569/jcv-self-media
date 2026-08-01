@@ -1,0 +1,262 @@
+{
+  "episode": "EP42",
+  "issued": "2026-07-31",
+  "status": "FROZEN — published-calls.json 已凍結且 verify PASS（8 檔計分／4 張 PNG 指紋相符）。發布後補 published_at／published_urls。",
+  "note": "EP42 下週族群風向新榜的 frozen call 清單。來源＝ep42/biaotai-scan.json 入榜檔（main_ranking＋expressed_ranking），零人工增刪。開獎在 EP44（2026-08-07）。",
+  "price_anchor_date": "2026-07-31",
+  "reveal_episode": "EP44",
+  "resolved_end": "2026-08-07",
+  "groups": [
+    "富邦金",
+    "東和鋼鐵",
+    "華航",
+    "華碩"
+  ],
+  "calls": [
+    {
+      "call_id": "EP42-2881",
+      "group": "富邦金",
+      "unit": "stock",
+      "named_constituents": [
+        "2881 富邦金"
+      ],
+      "direction": "埋伏：法人在買、價還沒動（週 +1.96%、超額 +3.19pp），驗證投信連五買會不會把它推出去",
+      "window": {
+        "start": "2026-08-03",
+        "end": "2026-08-07"
+      },
+      "threshold": {
+        "metric": "excess_return_vs_taiex_total_return_pp",
+        "hit": ">+2",
+        "partial": "-2..+2（含端點）",
+        "miss": "<-2"
+      },
+      "benchmark": "TAIEX 發行量加權股價報酬指數（TWSE MI_INDEX 表內「發行量加權股價報酬指數」列）",
+      "_benchmark_why": "個股用除權息還原總報酬，基準就要用報酬指數；拿還原總報酬去扣價指數是兩種口徑相減。EP40 契約寫 FMTQIK 價指數，本集起改正並明寫欄名，不回改 EP40。",
+      "signals": [
+        {
+          "family": "外資",
+          "stance": "+7,340 張，連買 3 日（7/28 曾單日賣 7,700）"
+        },
+        {
+          "family": "投信",
+          "stance": "+10,118 張，連買 5 日且尾盤加速（399→2,534→3,093→894→3,198）"
+        },
+        {
+          "family": "價量",
+          "stance": "週 +1.96%、日均量 24,852 張、弱側/量 0.295 為全榜最高"
+        },
+        {
+          "family": "類股",
+          "stance": "金融保險類指數本週 +4.46%，全市場最強"
+        }
+      ],
+      "sided_with": "trust",
+      "basis_type": "trend",
+      "event_tag": null,
+      "confidence": "中（投信是主買方且連五日，但外資 7/28 曾大賣一天；價已在 MA20 之上 3.7%，不是最乾淨的埋伏位）",
+      "invalidation": {
+        "connector": "OR",
+        "_why_structured": "2026-07-31 教訓：EP40 的原子寫『收盤跌破 X』沒有時間量詞，開獎時期末讀法與窗內讀法差 31 個百分點的命中率。本集起每個價格原子強制寫 reducer。",
+        "atoms": [
+          {
+            "metric": "trust_lots_window_sum",
+            "reducer": "window_sum",
+            "op": "<=",
+            "value": 0,
+            "label": "投信窗內由買轉賣（主買方熄火）"
+          },
+          {
+            "metric": "close",
+            "reducer": "any_window",
+            "op": "<",
+            "value": 125.42,
+            "label": "8/7 收盤跌破 MA20 125.42"
+          }
+        ]
+      },
+      "spoken_evidence": null
+    },
+    {
+      "call_id": "EP42-2006",
+      "group": "東和鋼鐵",
+      "unit": "stock",
+      "named_constituents": [
+        "2006 東和鋼鐵"
+      ],
+      "direction": "續案再驗：EP38 埋伏那筆已於本集收案記中（+5.06pp），本週重新觸發新訊號，驗證第二段起不起得來",
+      "window": {
+        "start": "2026-08-03",
+        "end": "2026-08-07"
+      },
+      "threshold": {
+        "_ref": "見 forecast-contracts.json profile_snapshots['quadrants-v2.q2-no-chase@2']",
+        "_why": "不在此檔複製門檻。Codex R3 P0-3：frozen-calls 原本寫 hit=excess>+2（outperform），forecast-contracts 掛 q2-no-chase@2（兩段尺），同一筆 call 兩把相反的尺，EP44 讀不同檔會判出相反 verdict。"
+      },
+      "benchmark": "TAIEX 發行量加權股價報酬指數",
+      "signals": [
+        {
+          "family": "外資",
+          "stance": "+4,982 張，連買 5 日且尾盤放大（1,320→456→378→1,193→1,635）"
+        },
+        {
+          "family": "投信",
+          "stance": "+576 張，連買 5 日但逐日熄火：294→160→100→16→6，最後一天剩 6 張"
+        },
+        {
+          "family": "價量",
+          "stance": "週 +3.90%、超額 +5.13pp、日均量僅 4,398 張"
+        },
+        {
+          "family": "體檢",
+          "stance": "preflight REVIEW_DECOUPLED：Beta 0.179 低但年化波動 23.4% 過門檻＝低市場共振、不是不會動（Codex R1 §7.1）"
+        }
+      ],
+      "sided_with": "foreign",
+      "basis_type": "trend",
+      "event_tag": null,
+      "confidence": "低（雙手同向只是形式：投信弱側最後一日只剩 6 張，等於已經停手。真正在買的只有外資一邊）",
+      "invalidation": {
+        "connector": "AND",
+        "atoms": [
+          {
+            "metric": "close",
+            "reducer": "sustained_n_of_window",
+            "min_days": 2,
+            "op": ">",
+            "value": 76.3,
+            "label": "窗內至少 2 個交易日收盤站上 76.3（發卡週高 74.8 ＋2% 緩衝）＝它真的繼續噴，「別追」說錯"
+          }
+        ],
+        "_why_sustained": "突破型不能用 any_window。勸退尺的命題是「追了會被傷」：若窗內只有一天穿刺週高、隨即反轉下殺，那天追高的人正好被傷＝警語應驗＝我們說對，any_window 卻會在那天判失準。跌破型（kill-switch）用 any_window 對，突破型必須要求持續站穩。（Qwen R3 §5.2、Codex R3 P1「一 tick kill-switch」）",
+        "_why_buffer": "門檻用發卡週高 74.8 ＋2% ＝ 76.3。原本直接用週高會貼在現價上（華碩收 810 即週高、東鋼收 74.6 對門檻 74.8 只差 0.27%），零緩衝＝任一小漲日就觸發。",
+        "_single_atom_note": "只有一顆原子，連接詞寫 AND 以符合真值表紀律（AND 於單原子等同該原子本身）。"
+      },
+      "spoken_evidence": null
+    },
+    {
+      "call_id": "EP42-2610",
+      "group": "華航",
+      "unit": "stock",
+      "named_constituents": [
+        "2610 華航"
+      ],
+      "direction": "已發動高位：外資 117,483 張是全榜最大買超、週 +9.27%，驗證這種量能撐不撐得住高位（明示非追買名單）",
+      "window": {
+        "start": "2026-08-03",
+        "end": "2026-08-07"
+      },
+      "threshold": {
+        "_ref": "見 forecast-contracts.json profile_snapshots['quadrants-v2.q2-no-chase@2']",
+        "_why": "不在此檔複製門檻。Codex R3 P0-3：frozen-calls 原本寫 hit=excess>+2（outperform），forecast-contracts 掛 q2-no-chase@2（兩段尺），同一筆 call 兩把相反的尺，EP44 讀不同檔會判出相反 verdict。"
+      },
+      "benchmark": "TAIEX 發行量加權股價報酬指數",
+      "signals": [
+        {
+          "family": "外資",
+          "stance": "+117,483 張，連買 5 日（7/28 單日 +52,784、7/31 +37,781）"
+        },
+        {
+          "family": "投信",
+          "stance": "+6,033 張，連買 5 日但集中在 7/27（+4,459），之後幾乎不動"
+        },
+        {
+          "family": "價量",
+          "stance": "週 +9.27%、超額 +10.49pp、日均量 64,230 張、收 22.4 已在 MA20 21.42 之上"
+        },
+        {
+          "family": "掃描",
+          "stance": "v2 已發動榜新訊號，全榜唯一 expressed"
+        }
+      ],
+      "sided_with": "foreign",
+      "basis_type": "trend",
+      "event_tag": null,
+      "confidence": "中（外資量能無可爭議，但位置已高、投信只在第一天跟；一年報酬僅 +3.0%，這是一週噴出來的，不是長趨勢）",
+      "invalidation": {
+        "connector": "AND",
+        "atoms": [
+          {
+            "metric": "close",
+            "reducer": "sustained_n_of_window",
+            "min_days": 2,
+            "op": ">",
+            "value": 23.1,
+            "label": "窗內至少 2 個交易日收盤站上 23.1（發卡週高 22.65 ＋2% 緩衝）＝它真的繼續噴，「別追」說錯"
+          }
+        ],
+        "_why_sustained": "突破型不能用 any_window。勸退尺的命題是「追了會被傷」：若窗內只有一天穿刺週高、隨即反轉下殺，那天追高的人正好被傷＝警語應驗＝我們說對，any_window 卻會在那天判失準。跌破型（kill-switch）用 any_window 對，突破型必須要求持續站穩。（Qwen R3 §5.2、Codex R3 P1「一 tick kill-switch」）",
+        "_why_buffer": "門檻用發卡週高 22.65 ＋2% ＝ 23.1。原本直接用週高會貼在現價上（華碩收 810 即週高、東鋼收 74.6 對門檻 74.8 只差 0.27%），零緩衝＝任一小漲日就觸發。",
+        "_single_atom_note": "只有一顆原子，連接詞寫 AND 以符合真值表紀律（AND 於單原子等同該原子本身）。"
+      },
+      "spoken_evidence": null
+    },
+    {
+      "call_id": "EP42-2357",
+      "group": "華碩",
+      "unit": "stock",
+      "named_constituents": [
+        "2357 華碩"
+      ],
+      "direction": "建倉中：週 +5.06%、超額 +6.28pp，驗證這是佈局起手還是單日拉抬",
+      "window": {
+        "start": "2026-08-03",
+        "end": "2026-08-07"
+      },
+      "threshold": {
+        "_ref": "見 forecast-contracts.json profile_snapshots['quadrants-v2.q2-no-chase@2']",
+        "_why": "不在此檔複製門檻。Codex R3 P0-3：frozen-calls 原本寫 hit=excess>+2（outperform），forecast-contracts 掛 q2-no-chase@2（兩段尺），同一筆 call 兩把相反的尺，EP44 讀不同檔會判出相反 verdict。"
+      },
+      "benchmark": "TAIEX 發行量加權股價報酬指數",
+      "signals": [
+        {
+          "family": "外資",
+          "stance": "+4,637 張，但連買只有 1 日：−567／+782／+1,575／−1,227／+4,074，全靠最後一天"
+        },
+        {
+          "family": "投信",
+          "stance": "+1,361 張，連買 5 日但量小"
+        },
+        {
+          "family": "價量",
+          "stance": "週 +5.06%、收 810 即週高、日均量 5,853 張"
+        },
+        {
+          "family": "體檢",
+          "stance": "preflight 通過 hard gate：Beta 0.647、年化波動 38.4%；殖利率 5.19% 僅列背景，不構成防禦股否決"
+        }
+      ],
+      "sided_with": "both",
+      "basis_type": "trend",
+      "event_tag": null,
+      "confidence": "低（外資五天有兩天在賣，整週買超幾乎全來自 7/31 一天的 +4,074 張；那天全市場外資回頭買 675.5 億，可能是大盤性買盤而非個股佈局）",
+      "invalidation": {
+        "connector": "AND",
+        "atoms": [
+          {
+            "metric": "close",
+            "reducer": "sustained_n_of_window",
+            "min_days": 2,
+            "op": ">",
+            "value": 826.2,
+            "label": "窗內至少 2 個交易日收盤站上 826.2（發卡週高 810.0 ＋2% 緩衝）＝它真的繼續噴，「別追」說錯"
+          }
+        ],
+        "_why_sustained": "突破型不能用 any_window。勸退尺的命題是「追了會被傷」：若窗內只有一天穿刺週高、隨即反轉下殺，那天追高的人正好被傷＝警語應驗＝我們說對，any_window 卻會在那天判失準。跌破型（kill-switch）用 any_window 對，突破型必須要求持續站穩。（Qwen R3 §5.2、Codex R3 P1「一 tick kill-switch」）",
+        "_why_buffer": "門檻用發卡週高 810.0 ＋2% ＝ 826.2。原本直接用週高會貼在現價上（華碩收 810 即週高、東鋼收 74.6 對門檻 74.8 只差 0.27%），零緩衝＝任一小漲日就觸發。",
+        "_single_atom_note": "只有一顆原子，連接詞寫 AND 以符合真值表紀律（AND 於單原子等同該原子本身）。"
+      },
+      "spoken_evidence": null
+    }
+  ],
+  "observation_only": [
+    {
+      "stock": "2845 遠東銀",
+      "reason": "preflight HARD_BLOCK：年化波動 14.8% < 20%（振幅不足，拿它賭發動先天不合）。Beta 0.109、一年報酬 +3.4% 同方向佐證。外資 +26,822 張是全榜第二大，籌碼事實在卡③具名保留，但不進計分格。",
+      "precedent": "EP40 遠東新 1402（Beta 0.09）同案同判",
+      "trio": "Codex R1 §7.1 與 Qwen R1 §7 一致同意；五檔裡兩方都點它是最不該進卡的一檔",
+      "spoken_in_broadcast": null
+    }
+  ],
+  "_public_scoring": "公開計分母體＝卡④四象限點名（quadrants-v2），本檔是內部凍結細帳。卡④除本檔四檔外另含 ③格 2337 旺宏／2344 華邦電、④格 2330 台積電／1303 南亞（皆已跑 preflight、全數通過 hard gate），該四檔屬全市場推導非入榜檔，故不進 frozen-calls，由 EP44 的 definition-lock 收進母體。"
+}

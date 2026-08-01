@@ -68,10 +68,7 @@
       "broadcast_location": null,
       "card_evidence": "ep38/誰先表態圖卡/EP38-誰先表態.html",
       "raw_audio_note": "口播未唸·卡04 追高別上·貼大盤沒再噴",
-      "case_status": "open",
-      "pending_since": "2026-07-24",
-      "resolve_by": "2026-08-21",
-      "pending_reason": "band_noise"
+      "case_status": "closed"
     },
     {
       "id": "卡-埋伏-玉山金",
@@ -107,10 +104,7 @@
       "broadcast_location": "../ep38/ep38-逐字稿.md:L97",
       "card_evidence": "ep38/誰先表態圖卡/EP38-誰先表態.html",
       "raw_audio_note": "[18:05] ASR 東核鋼鐵",
-      "case_status": "open",
-      "pending_since": "2026-07-24",
-      "resolve_by": "2026-08-21",
-      "pending_reason": "band_noise"
+      "case_status": "closed"
     },
     {
       "id": "卡-埋伏-統一超",
@@ -264,5 +258,6 @@
   "call_episode": "EP38",
   "reveal_date": "2026-07-24",
   "forecast_role_policy": "legacy-card03-card04",
-  "forecast_role_policy_note": "EP38 卡③實物含個股級前瞻語（「偷偷收」「流出要避」＋口播明講第一金埋伏/國巨要避），故聯集為當時真正公開承諾。EP42 起改 quadrants-v2。"
+  "forecast_role_policy_note": "EP38 卡③實物含個股級前瞻語（「偷偷收」「流出要避」＋口播明講第一金埋伏/國巨要避），故聯集為當時真正公開承諾。EP42 起改 quadrants-v2。",
+  "_carryover_abolished": "2026-07-31 用戶裁定「判平手不用續案」：本集這兩筆（4904 遠傳／2006 東和鋼鐵）原本掛 case_status=open 等後續集數收案，機制已廢除。verdict 維持當集公開的平手＝終局判決，先前加的 resolved_verdict 覆蓋一併撤回，命中率回到當集公開的 88.9%。"
 }

@@ -20,9 +20,14 @@ if (!target) {
 const baseDir = path.dirname(path.resolve(target))
 const podcastDir = path.resolve(baseDir, '..')
 const pop = JSON.parse(fs.readFileSync(target, 'utf8'))
-const VERDICTS = ['大中', '中', '失準', '未定']
+// 2026-07-31 起第四詞由「未定」改「平手」；歷史卡已公開不追改，兩詞都收（見 card-format-system §4.1）
+const normVerdict = (v) => (v === '未定' ? '平手' : v)
+const VERDICTS = ['大中', '中', '失準', '平手', '未定']
 const errors = []
-const counts = { 大中: 0, 中: 0, 失準: 0, 未定: 0 }
+// warnings 不擋 exit code：真的發過但沒留網址是常見情況，擋掉會讓開獎做不下去；
+// 但月底報績效時這批不能算進「公開承諾命中率」。分開記，不要用 error 假裝嚴重度。
+const warnings = []
+const counts = { 大中: 0, 中: 0, 失準: 0, 平手: 0 }
 const seenCodes = new Map()
 
 // forecast role 由 scoring-population.json 的 forecast_role_policy 顯式決定（Codex R14 E：不用集號猜）。
@@ -77,7 +82,7 @@ for (const item of pop.items ?? []) {
   if (!VERDICTS.includes(item.verdict)) {
     errors.push(`${id}: verdict「${item.verdict}」不在四詞（${VERDICTS.join('/')}）`)
   } else {
-    counts[item.verdict] += 1
+    counts[normVerdict(item.verdict)] += 1
   }
 
   const raw = String(item.stock ?? '')
@@ -139,6 +144,25 @@ if (callEp) {
     for (const code of extra) {
       errors.push(`母體灌水：代號 ${code} 不在 ${callEp} 公開卡的計分母體內`)
     }
+    // 發布證明等級（R26 D-2 · R27 三方簽字）：開獎只認 proof.type != local_seal 的版本。
+    // local_seal 只證明「我們有一份完整的卡」，不證明「這張卡公開過」。
+    // 這是 WARNING 不是 ERROR——真的發過但沒留網址是常見情況，擋掉會讓開獎做不下去；
+    // 但月底報績效時這批不能算進「公開承諾命中率」（monthly-performance 的①區）。
+    const RANK = { local_seal: 0, url_claimed: 1, url_verified: 2 }
+    const proofLevel = (snap.published_versions ?? []).reduce((best, v) => {
+      const t = v.proof?.type ?? (v.url ? 'url_claimed' : 'local_seal')
+      return RANK[t] > RANK[best] ? t : best
+    }, 'local_seal')
+    if (!snap.published_versions?.length) {
+      warnings.push(`${callEp} 還沒蓋章（published_versions 空）— 開獎母體無發布紀錄`)
+    } else if (proofLevel === 'local_seal') {
+      warnings.push(
+        `${callEp} 發布證明只有 local_seal（無公開網址）— 母體完整性可驗、公開狀態不可驗。` +
+          `月底不得列入「公開承諾命中率」；補法：mark-published --url <網址> 後跑 verify-publication.mjs`
+      )
+    } else if (proofLevel === 'url_claimed') {
+      warnings.push(`${callEp} 發布證明是 url_claimed（有網址未 readback）— 跑 verify-publication.mjs 升級`)
+    }
     if (snap.forecast_role_policy && pop.forecast_role_policy && snap.forecast_role_policy !== pop.forecast_role_policy) {
       errors.push(
         `policy 不一致：snapshot=${snap.forecast_role_policy}、本集宣告=${pop.forecast_role_policy}`
@@ -185,12 +209,14 @@ if (forecastRolePolicy === 'quadrants-v2') {
 // ---- case_status 生命週期（Codex R16 Q1：未定不得無限延期）------------------
 for (const item of pop.items ?? []) {
   const id = item.id ?? item.stock ?? '(no id)'
-  if (item.verdict === '未定') {
-    if (item.case_status !== 'open') {
-      errors.push(`${id}: 未定必須標 case_status="open"（沒結案就要掛著，不能默默消失）`)
+  if (normVerdict(item.verdict) === '平手') {
+    // 2026-07-31 用戶裁定：判平手就是終局，不掛續案。
+    // 舊制允許 case_status=open ＋ resolve_by 掛著等下集，那讓同一筆 call 跨兩個窗被算兩次。
+    if (item.case_status && item.case_status !== 'closed') {
+      errors.push(`${id}: 平手是終局判決，case_status 必須是 "closed"（不得掛續案 — 2026-07-31 裁定）`)
     }
-    for (const f of ['pending_since', 'resolve_by', 'pending_reason']) {
-      if (!item[f]) errors.push(`${id}: 未定缺 ${f} — 未定要有 deadline，否則會被拿來無限稀釋分母`)
+    for (const f of ['pending_since', 'resolve_by', 'pending_reason', 'resolved_in', 'resolved_verdict']) {
+      if (item[f]) errors.push(`${id}: 平手不得帶 ${f} — 續案機制已廢除`)
     }
   } else if (item.case_status && item.case_status !== 'closed') {
     errors.push(`${id}: verdict=${item.verdict} 已判定，case_status 應為 "closed"`)
@@ -203,23 +229,31 @@ for (const row of pop.broadcast_disclosure ?? []) {
   }
 }
 
+// 歷史檔的 expected_strip 用「未定」當 key，新檔用「平手」。讀取時正規化，
+// 否則改詞會讓所有既有集的 gate 一起變紅（新增鍵不該讓既有檔失效）。
+const declaredStrip = {}
+for (const [k, v] of Object.entries(pop.expected_strip ?? {})) {
+  const key = normVerdict(k)
+  declaredStrip[key] = (declaredStrip[key] ?? 0) + v
+}
 if (!pop.expected_strip) {
   errors.push('缺 expected_strip 加總宣告')
 } else {
-  for (const verdict of VERDICTS) {
-    if (!(verdict in pop.expected_strip)) {
+  for (const verdict of ['大中', '中', '失準', '平手']) {
+    if (!(verdict in declaredStrip)) {
       errors.push(`expected_strip 缺 key「${verdict}」— 四詞須齊全（零也要寫 0）`)
-    } else if (counts[verdict] !== pop.expected_strip[verdict]) {
-      errors.push(`strip 不一致：${verdict} 宣告 ${pop.expected_strip[verdict]}、items 實際 ${counts[verdict]}`)
+    } else if (counts[verdict] !== declaredStrip[verdict]) {
+      errors.push(`strip 不一致：${verdict} 宣告 ${declaredStrip[verdict]}、items 實際 ${counts[verdict]}`)
     }
   }
 }
 
+for (const w of warnings) console.warn(`  ⚠ ${w}`)
 if (errors.length) {
   console.error(`BLOCK: ${errors.length} 項計分母體問題`)
   for (const e of errors) console.error(`  - ${e}`)
   process.exit(1)
 }
 console.log(
-  `PASS: ${pop.items.length} items verified（${counts['大中']} 大中／${counts['中']} 中／${counts['失準']} 失準／${counts['未定']} 未定）`
+  `PASS: ${pop.items.length} items verified（${counts['大中']} 大中／${counts['中']} 中／${counts['失準']} 失準／${counts['平手']} 平手）`
 )

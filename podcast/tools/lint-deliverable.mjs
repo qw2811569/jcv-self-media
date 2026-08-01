@@ -114,7 +114,9 @@ for (const file of files) {
     const at = (rule, detail) => findings.push(`${file}:${idx + 1}: [${rule}] ${detail}`);
 
     // 1. LLM 痕跡（公開成品零容忍；內部底稿不該用本 linter）
-    const llm = line.match(/Codex|Qwen|GLM|LLM|三方|雙簽|sign-off|對抗審查/);
+    // 「第三方」是正常財經用詞（第三方報價／第三方數列），裸 /三方/ 會誤報。
+    // 誤報跟漏報一樣會讓人學會忽略 gate（2026-07-30 EP42 圖卡踩到）。
+    const llm = line.match(/Codex|Qwen|GLM|LLM|(?<!第)三方|雙簽|sign-off|對抗審查/);
     if (llm) at('LLM痕跡', llm[0]);
 
     // 2. 尺量詞禁令（「估值三把尺」IP 專名放行）

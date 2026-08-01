@@ -1,0 +1,214 @@
+{
+  "_purpose": "卡圖 ↔ 資料源的綁定。只 hash PNG／JPEG 檔案的話，用錯資料 render 的圖只要沒人動它就永遠通過。",
+  "_decoded_note": "output hash 用解碼後的像素，不是檔案 bytes——PNG 重壓縮或 JPEG metadata 改寫會換 bytes但畫面可能不變，用檔案 hash 會製造假警報。",
+  "episode": "EP42",
+  "recorded_at": "2026-08-01 00:51:40",
+  "source_hashes": {
+    "market-pack.json": "a13b5bef8adabcf0e91ab8b695fbd39aabf7d695a9a4c996167d2d1674200f40",
+    "published-calls.json": "27ecdc147dd97ab6f901b976176ccdd9bc9f3b2ad497438dd04316884bcbe51d",
+    "biaotai-scan.json": "4ba475ec3aae4659385a9fc2ca5185fb913bac8d77bde8021cf620a9cf6aa684",
+    "財報開獎/card-data.json": "48777ea552ec48b1a9d1d2808ede5d02d36b5a390a657cca7d4b189ea757e349"
+  },
+  "template_hashes": {
+    "下週族群風向/EP42-下週族群風向.html": "f9ff85b3cab192e7acdc2764893d3eb7258f8bec4451fef1afba4d2c9efcbff6",
+    "財報開獎/EP42-外面在算的帳-2026-07-30.html": "d99b44e1be6769e9a62973d1e07920ecf64b634cd329728d8b84e55f12e3a7fd",
+    "財報開獎/EP42-訊號對帳-2026-07-30.html": "ec85d3f54e2fe13b9b3352616b36f48b53da11776d329bb3386ded92cf542839",
+    "財報開獎/EP42-財報開獎-2026-07-30.html": "a30d2553cf39a57b945f6ab9df6f6d2f299aefca22448b137d45aa301ac1a397"
+  },
+  "render_fingerprint": {
+    "shared": [
+      "tools/render-card.mjs:absent",
+      "tools/lib/card-render.mjs:absent",
+      "tools/gen-sector-card.mjs:7c5a95fe447bfb01",
+      "tools/gen-weekly-scorecard.mjs:b2d0a425b08bf0aa",
+      "tools/lib/episode-artifacts.mjs:975e44cc478e88cd",
+      "tools/lib/scorecard-render.mjs:5fda67ab755d48ed"
+    ],
+    "episode_local": [
+      "下週族群風向/shot.mjs:09a1a9a74f79a2f2",
+      "財報開獎/render.mjs:0537c360de26e243"
+    ]
+  },
+  "cards": [
+    {
+      "rel": "下週族群風向/EP42-下週族群風向-01-封面.png",
+      "hash": "538d1ff75263d377a1cea8232d05fd232b83c1f957d60dbf5661a15be1b12fa0",
+      "size": "2160x2160",
+      "method": "rgba_pixels"
+    },
+    {
+      "rel": "下週族群風向/EP42-下週族群風向-02-上週開獎.png",
+      "hash": "f91b3f82f22825ece569fe5293f82cdbb7f2b9d0e2bb3a102ba5e73944c88d5d",
+      "size": "2160x2160",
+      "method": "rgba_pixels"
+    },
+    {
+      "rel": "下週族群風向/EP42-下週族群風向-03-籌碼矩陣.png",
+      "hash": "9ed348112cf603da0b86ed67c0c01a4a74d7e7074fd167b67ca914e9c7a41248",
+      "size": "2160x2160",
+      "method": "rgba_pixels"
+    },
+    {
+      "rel": "下週族群風向/EP42-下週族群風向-04-排行.png",
+      "hash": "7a0b711d0856bae41f9d60b61684c2446767197f37e262b7ea905e9230030df2",
+      "size": "2160x2160",
+      "method": "rgba_pixels"
+    },
+    {
+      "rel": "財報開獎/EP42-外面在算的帳-01-封面.png",
+      "hash": "e3ef82b938f4a3827d1dfaca7e592fa8c451b11cff056b019a9bed2a2c722aca",
+      "size": "2160x2160",
+      "method": "rgba_pixels"
+    },
+    {
+      "rel": "財報開獎/EP42-外面在算的帳-02-利率.png",
+      "hash": "6a24489f9bba047925b1edf5f2859826f254e408a2b8dc93448b206972db2af5",
+      "size": "2160x2160",
+      "method": "rgba_pixels"
+    },
+    {
+      "rel": "財報開獎/EP42-外面在算的帳-03-利率反應.png",
+      "hash": "0b615a1dca47d0fb5cad89c884d7d00a12fdf5615449da266a6e052fa11c9d8b",
+      "size": "2160x2160",
+      "method": "rgba_pixels"
+    },
+    {
+      "rel": "財報開獎/EP42-外面在算的帳-04-誰付錢.png",
+      "hash": "d884453ccef4dd6c4651b3f92bd12d5e983f2beb94d512b21f3f796636493985",
+      "size": "2160x2160",
+      "method": "rgba_pixels"
+    },
+    {
+      "rel": "財報開獎/EP42-外面在算的帳-05-擔保機制.png",
+      "hash": "544ac5e5f9429abb410d74d00d06bccd05a33bef87c82d2015ec5592eefc348c",
+      "size": "2160x2160",
+      "method": "rgba_pixels"
+    },
+    {
+      "rel": "財報開獎/EP42-外面在算的帳-06-花錢.png",
+      "hash": "f70fd8f6c90ed3bc3ebded03bdbad6d6930134201e8ca3538f242bac4bbbd885",
+      "size": "2160x2160",
+      "method": "rgba_pixels"
+    },
+    {
+      "rel": "財報開獎/EP42-訊號對帳-01-封面.png",
+      "hash": "43a5fbe3e30e6300b746dd45ef1e33ae2a1bc4c8cef6f4c1a9f0451764caf812",
+      "size": "2160x2160",
+      "method": "rgba_pixels"
+    },
+    {
+      "rel": "財報開獎/EP42-訊號對帳-02-日月光投控.png",
+      "hash": "44fa1abc2e373a8d11cfc8988792d0c6bd64c271b5c3c0572197c8cbfba0f76e",
+      "size": "2160x2160",
+      "method": "rgba_pixels"
+    },
+    {
+      "rel": "財報開獎/EP42-訊號對帳-03-欣興.png",
+      "hash": "45d550adfbb2531e31ceb1f6a8e4ae60a6b1a7c63a3c44c5c5c28597cbfcaa16",
+      "size": "2160x2160",
+      "method": "rgba_pixels"
+    },
+    {
+      "rel": "財報開獎/EP42-訊號對帳-04-位置.png",
+      "hash": "0c2e03da7c119a30132ea1024ebf5f635f2e4cf1ba21c1a04ea73d689901c95c",
+      "size": "2160x2160",
+      "method": "rgba_pixels"
+    },
+    {
+      "rel": "財報開獎/EP42-財報開獎-01-封面.png",
+      "hash": "c25114c3bddce669d9bb14cb53f2d64b3d5d411dabdebbb0e5d2d7af083489a5",
+      "size": "2160x2160",
+      "method": "rgba_pixels"
+    },
+    {
+      "rel": "財報開獎/EP42-財報開獎-02-財報亮點.png",
+      "hash": "03efa58ece6c6d3c9ee42e64dbba52a9a4f8467220c9e52f6a4be5e90942cfcf",
+      "size": "2160x2160",
+      "method": "rgba_pixels"
+    },
+    {
+      "rel": "財報開獎/EP42-財報開獎-03-加權櫃買.png",
+      "hash": "42cb03baf4eb6addb96af6d6bdbfc3a26aa963b4e4d204dd90a30b27bfd786c1",
+      "size": "2160x2160",
+      "method": "rgba_pixels"
+    },
+    {
+      "rel": "財報開獎/thumb-EP42-外面在算的帳-01-封面.png",
+      "hash": "d49bf19e5a7ac3037eb0ef0021098d3b393f15d2b353145d782b7365a3eaa4d0",
+      "size": "240x240",
+      "method": "rgba_pixels"
+    },
+    {
+      "rel": "財報開獎/thumb-EP42-外面在算的帳-02-利率.png",
+      "hash": "6bd2b0673c2c26274241f2a2bf32e3bbef1bb34d5c5e2ea4812cc0c7d1c48457",
+      "size": "240x240",
+      "method": "rgba_pixels"
+    },
+    {
+      "rel": "財報開獎/thumb-EP42-外面在算的帳-03-利率反應.png",
+      "hash": "47f7f6e00eee8ee01186c31cb8e4264f575ab0c7b0b42572051c0f474278b31f",
+      "size": "240x240",
+      "method": "rgba_pixels"
+    },
+    {
+      "rel": "財報開獎/thumb-EP42-外面在算的帳-04-誰付錢.png",
+      "hash": "2ebd1288026fab880238e90dc0ddc6cdc7e46840709922f4bac7d6a6686e1c27",
+      "size": "240x240",
+      "method": "rgba_pixels"
+    },
+    {
+      "rel": "財報開獎/thumb-EP42-外面在算的帳-05-擔保機制.png",
+      "hash": "13f628ece2b7f92c2e68f22acb5912451bdb26474a3c70ea74389cabbce7af2f",
+      "size": "240x240",
+      "method": "rgba_pixels"
+    },
+    {
+      "rel": "財報開獎/thumb-EP42-外面在算的帳-06-花錢.png",
+      "hash": "7a94afc0be4df34eb0eb2bb7510b05ab5476629eee1daaf739212bc338332419",
+      "size": "240x240",
+      "method": "rgba_pixels"
+    },
+    {
+      "rel": "財報開獎/thumb-EP42-訊號對帳-01-封面.png",
+      "hash": "bb9fe511fe8d7d5378faee9acb18a731060455b68a5228d5e8b37455a2363c28",
+      "size": "240x240",
+      "method": "rgba_pixels"
+    },
+    {
+      "rel": "財報開獎/thumb-EP42-訊號對帳-02-日月光投控.png",
+      "hash": "e875713a4c84d6020afe1b32d00cbaffbd304c86dff3b680b66eca8082d77da7",
+      "size": "240x240",
+      "method": "rgba_pixels"
+    },
+    {
+      "rel": "財報開獎/thumb-EP42-訊號對帳-03-欣興.png",
+      "hash": "150e61ff27e2eeb31b24700587033a6b8a6726b3ad5465554419c5f66d5bab27",
+      "size": "240x240",
+      "method": "rgba_pixels"
+    },
+    {
+      "rel": "財報開獎/thumb-EP42-訊號對帳-04-位置.png",
+      "hash": "4daabac71498bd1b8054feeed984eaa756c8809ecf91912a8c6ba30bacc7e7d1",
+      "size": "240x240",
+      "method": "rgba_pixels"
+    },
+    {
+      "rel": "財報開獎/thumb-EP42-財報開獎-01-封面.png",
+      "hash": "1db5bcd735504540aff59410d2ba9b74cdeaefdcf68d7ccbaec10fea403c3610",
+      "size": "240x240",
+      "method": "rgba_pixels"
+    },
+    {
+      "rel": "財報開獎/thumb-EP42-財報開獎-02-財報亮點.png",
+      "hash": "40a315c3764a06c6c21ae5adaf7e6943d38fda745c1401c8fcf8fdc422612485",
+      "size": "240x240",
+      "method": "rgba_pixels"
+    },
+    {
+      "rel": "財報開獎/thumb-EP42-財報開獎-03-加權櫃買.png",
+      "hash": "a59a90da7980c3fb93f0fcc5c74957691afc67ccb8bffb584e2386c5b03f9f2e",
+      "size": "240x240",
+      "method": "rgba_pixels"
+    }
+  ]
+}

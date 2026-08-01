@@ -1,0 +1,7 @@
+{
+  "_purpose": "報酬口徑 gate 的每集輸入宣告。footer 列的每個來源都必須真的餵進計算（source_trace 找得到），否則是假背書。",
+  "scan": "ep41/weekly-scorecard-2026-07-28-weekly-scan.json",
+  "footer": "FinMind TaiwanStockPrice 整理以官方為準,FinMind TaiwanStockDividendResult 整理以官方為準,TWSE t187ap45_L 股利金額官方抽核,TWSE MI_INDEX 官方抽核",
+  "_footer_note": "沿用 EP39 定案的宣告集合：卡面 footer 印的是「FinMind TaiwanStockPrice＋TaiwanStockDividendResult｜TWSE／TPEx 官方抽核，以官方為準」，FinMind 依 §2.2.2 標角色降級（整理源、以官方為準），不與官方實算源並列冒充三源共同計算。",
+  "_window_note": "這份 config 綁的是對帳單窗 2026-07-21→2026-07-28，不是族群榜的交易週子窗 2026-07-24→2026-07-29。兩個窗不同，不可互相套用。"
+}

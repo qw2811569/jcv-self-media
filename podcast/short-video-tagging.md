@@ -5,7 +5,42 @@
 
 ## 這是什麼
 
-錄完後（或寫稿時），在 **Notion 逐字稿**裡把可以獨立切成 Reels／Shorts 的段落就地標出來，剪輯直接照標記切。
+錄完後把可以獨立切成 Reels／Shorts 的段落標出來，剪輯直接照標記切。
+
+## 流程（2026-08-01 起工具化 · EP42 首用）
+
+**不要再手標逐字稿。** 逐字稿現在是生成物，手標會在重跑時被蓋掉。
+
+```
+音檔 ─┬─► tools/transcribe.py ──► ep<N>/<檔名>.srt
+      │
+      └─► tools/build-transcript.mjs ep<N> --srt <srt>
+              │  套 tools/asr-fixes.json（專有名詞；口誤數字一律不動）
+              ├─► ep<N>/ep<N>-逐字稿.md          給人看／貼 Notion
+              └─► ep<N>/transcript-timing.json    每句 start/end/dur ← 預算計算唯一依據
+
+挑段 ──► ep<N>/shorts.json（窗、鉤子、兩層證據、逐句刪除清單）
+              │
+              ├─► tools/check-shorts.mjs ep<N>    ← 過不了不准定稿
+              └─► tools/render-shorts.mjs ep<N>   ← 產 ep<N>-逐字稿-標註版.md 給 Notion／剪輯
+```
+
+`check-shorts.mjs` 實際會擋的（不是提醒，是 exit 1）：
+
+| 檢查 | 判準 |
+| --- | --- |
+| 成品長度 | `to.end − from.start − 刪除秒數` 落在 60-90s。**用牆鐘不用 dur 加總**——你剪掉的是整段時間軸，句間停頓也一起帶走 |
+| 宣稱 vs 實算 | `final_seconds` 與實算差 >3s 就擋 |
+| 鉤子 | `hook_cue` 必填，且必須落在窗起點後 8 秒內、不能是被整句刪掉的那句 |
+| 兩層證據 | `evidence` 至少兩項 |
+| 型別 | 必須是五型之一 |
+| 標題 | ≤20 字、禁破折號、禁買賣指令詞 |
+| 錯誤數字 | 窗內若含 `recording-corrections.md` 標 ⚠ 的句子且沒刪掉 → 擋 |
+| 段落重疊 | 同一段素材不能剪兩支 |
+
+> ⚠ **`recording-corrections.md` 的引文必須逐字**（含贅字、含口誤）。gate 是拿引文去 substring 比對逐字稿；引文被順過就比不到，gate 就變裝飾品。EP42 差點因此漏放一句「64 **張**股票」——單位講錯，字幕會放大。
+
+> ⚠ **ASR 沒解出來的專有名詞不進短影音**。不確定就標記待確認、不要猜一個像的填上去。EP42 的「銀幫」曾被順手改成「鴻準」——那是編的，不是聽到的。
 
 ## 標示格式（固定）
 

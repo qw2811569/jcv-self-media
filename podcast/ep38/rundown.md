@@ -6,7 +6,7 @@
 
 ---
 
-## ⚠️ 雙市場 coverage gate（claude.md line 28 · production-guideline §113 · 定稿前必過）
+## ⚠️ 雙市場 coverage gate（CLAUDE.md §鐵律·全市場含上櫃紀律 · production-guideline §113 · 定稿前必過）
 | 項 | 上市（TWSE） | 上櫃（TPEx） |
 |---|---|---|
 | 同期漲跌 7/9→7/17 | 加權 **−5.92%**（FMTQIK 45,354→42,671） | 櫃買 **−10.95%**（官方 TPEx tradingIndex 424.99→378.44；FinMind 報酬指數 −10.78% 印證）＝**上櫃崩近加權 2 倍** |

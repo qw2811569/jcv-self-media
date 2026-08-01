@@ -1,0 +1,65 @@
+{
+  "_purpose": "錄音 × 稿 × 卡 的三方指紋綁定。錄完立刻跑，之後任一邊改動 --verify 會指出是哪一邊漂了。",
+  "episode": "EP39",
+  "bound_at": "2026-07-26 14:08:38",
+  "audio": {
+    "rel": "ep39/EP39-mp3.mp3",
+    "sha256": "52490a5918a950813afc5aa6d68a37dfa821decba124b9c61add95c0397e4cef",
+    "bytes": 18014149,
+    "duration_seconds": 1492,
+    "duration_source": "（ffprobe 不可用，時長未知——不用檔案大小猜，bitrate 會變）",
+    "_duration_backfilled": "2026-08-01 · ffprobe 不在 PATH 導致當初留 null，已修 bind-recording.mjs 的候選路徑"
+  },
+  "targets": [
+    {
+      "kind": "text",
+      "rel": "draft.md",
+      "sha256": "586ca25a73b62554db2a71c9d439ce042678da98bae8964c7e126c11f10081c0",
+      "bytes": 16275
+    },
+    {
+      "kind": "text",
+      "rel": "title-and-description.md",
+      "sha256": "7f71b432015121772bd460b0eccc2a0edf9ad22c4f2667f775da7f9726557478",
+      "bytes": 3116
+    },
+    {
+      "kind": "text",
+      "rel": "rundown.md",
+      "sha256": "a66ee2fa7f16f0bf10aa2ab6254fa8f0bb51b7eeb4bb2bac3cf097bce5a3363f",
+      "bytes": 1738
+    },
+    {
+      "kind": "text",
+      "rel": "research.md",
+      "sha256": "faaa130e3ba43e38a00ac6cadb4d7d1999710832b54cdde374d480adc50e8dac",
+      "bytes": 10428
+    },
+    {
+      "kind": "card_html",
+      "rel": "EP39-本週族群榜-2026-07-22.html",
+      "sha256": "63f8c45e4f09a6bd29603b2b0026dd719249e9c7c796d3202b21bd753d0ab5ba",
+      "bytes": 7184
+    },
+    {
+      "kind": "card_image",
+      "rel": "EP39-本週族群榜-2026-07-22.jpg",
+      "sha256": "6c0eae3530fa3cc95dc40487c0051492f8c99a15c33175f5c39390855313354a",
+      "bytes": 530236
+    },
+    {
+      "kind": "card_html",
+      "rel": "EP39-每週對帳單-2026-07-21.html",
+      "sha256": "5376b06a5c883c45a401957532bed2b143fbdbd2e55bfdb896d8683eda1cc25a",
+      "bytes": 11130
+    },
+    {
+      "kind": "card_image",
+      "rel": "EP39-每週對帳單-2026-07-21.jpg",
+      "sha256": "75602d78c291cfee0b690c8dab4ff0a4071d6434f7b211dc3a3ade9ba8cda0fb",
+      "bytes": 733052
+    }
+  ],
+  "signed_off_by": "奎叔",
+  "signed_off_note": "主持人已聽過成品"
+}

@@ -76,6 +76,17 @@ export function dateLabel(value) {
   return `${value}（${weekday}）`
 }
 
+// 卡面通用 QA 的唯一日期格式。資料 JSON 仍保留 dateLabel() 的中文標籤，
+// renderer 一律把已驗過的 ISO date 轉成 YYYY-MM-DD(Ddd)，避免每張卡各自手打星期。
+export function cardDateLabel(value) {
+  assertIsoDate(value, '日期')
+  const weekday = new Intl.DateTimeFormat('en-US', {
+    timeZone: 'Asia/Taipei',
+    weekday: 'short',
+  }).format(new Date(`${value}T12:00:00+08:00`))
+  return `${value}(${weekday})`
+}
+
 export function scorecardDataFiles(episodeDir) {
   if (!fs.existsSync(episodeDir)) return []
   return fs.readdirSync(episodeDir)

@@ -31,7 +31,54 @@ for (const [p, label] of [[contractPath, 'forecast-contracts.json'], [popPath, '
 }
 const contract = JSON.parse(fs.readFileSync(contractPath, 'utf8'))
 const pop = JSON.parse(fs.readFileSync(popPath, 'utf8'))
+
+// ── 原子方向 × profile 相容性（2026-07-31 R3 兩方共同要求的根因 gate）─────────
+// 事故：EP40 的「跌破 165.5」是 q2-high-hold@1（outperform）下寫的，被沿用進
+// q2-no-chase@2（勸退尺）執行。跌破在勸退尺下是「警語應驗」不是「論述失效」，方向整個相反，
+// 直接把兩檔說對的判成說錯。當時 checker 完全看不見——它只驗覆蓋、profile 存在、connector。
+//
+// 通用不變式：**invalidation 原子的方向 ＝ profile hit 方向的否定。**
+//   outperform（hit＝漲贏）        → 失效＝breakdown（跌破）
+//   underperform（hit＝跌贏）      → 失效＝breakout／recover（突破／站回）
+//   two_stage_no_chase（勸退）     → 失效＝breakout，且 reducer 必須 sustained
+//     （單日穿刺後反轉＝追高的人被傷＝警語應驗，any_window 會誤判失準）
+const EXPECT_DIR = {
+  outperform: ['breakdown'],
+  underperform: ['breakout', 'recover'],
+  two_stage_no_chase: ['breakout'],
+}
+function checkAtomDirection(pack, push) {
+  const snaps = pack.profile_snapshots ?? {}
+  for (const call of pack.contracts ?? []) {
+    const prof = snaps[call.contract_profile]
+    if (!prof) continue
+    const want = EXPECT_DIR[prof.direction]
+    const inv = (call.overrides ?? {}).invalidation
+    for (const atom of inv?.atoms ?? []) {
+      if (atom?.metric !== 'close') continue
+      if (!atom.direction) {
+        push(`${call.call_id}: 價格原子沒宣告 direction — 沒有方向就無法機械判斷它跟 profile 相不相容`)
+        continue
+      }
+      if (want && !want.includes(atom.direction)) {
+        push(
+          `${call.call_id}: 原子方向「${atom.direction}」與 profile ${call.contract_profile}` +
+          `（direction=${prof.direction}）不相容，應為 ${want.join(' 或 ')} — ` +
+          '這正是 2026-07-31 把緯創／鴻海誤判失準的那個 bug'
+        )
+      }
+      if (prof.direction === 'two_stage_no_chase' && atom.reducer === 'any_window') {
+        push(
+          `${call.call_id}: 勸退尺的突破型原子不得用 any_window — ` +
+          '單日穿刺後反轉代表追高的人被傷、警語應驗，應改 sustained_n_of_window'
+        )
+      }
+    }
+  }
+}
+
 const errors = []
+checkAtomDirection(contract, (m) => errors.push(m))
 
 for (const field of ['window', 'benchmark', 'evaluation_order', 'profile_snapshots']) {
   if (!contract[field]) errors.push(`缺必填欄 ${field}`)

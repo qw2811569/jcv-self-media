@@ -1,0 +1,26 @@
+{
+  "_purpose": "普通股判定規則的唯一宣告。Python（scan_biaotai.py）與 JS（tools/lib/ordinary-share.mjs）同讀這份，不互相 subprocess、不各自手刻。",
+  "_why_not_subprocess": "R32 三方定案：subprocess 引入 runtime 跨語言依賴（Python 要在、版本要對、錯誤要跨邊界傳）。規則檔讓兩邊透明可審，等價性由 check-predicate-parity.mjs 機械證明。",
+  "_blind_spot": "parity gate 抓不到「兩邊同等地錯」——官方若把存託憑證代碼從 91 改成別的，規則檔沒跟上時兩邊會一致地放行 DR。那是 canary_set 要擋的，不是 parity。",
+  "rule_id": "ordinary-share@2026-07-26",
+  "conditions": {
+    "code_pattern": "^[1-9]\\d{3}$",
+    "must_exist_in_official_master": true,
+    "excluded_industry_codes": ["91"],
+    "_excluded_industry_note": "91＝存託憑證（TDR）。外國發行人的台灣存託憑證，法人買賣、籌碼結構、產業歸屬都不可跟本國普通股放同一母體比較。實測 TWSE 有 10 檔、TPEx 有 0 檔（DR 都在上市）。"
+  },
+  "canary_set": {
+    "_purpose": "錨在『這幾檔是什麼證券』這個不會變的事實，不錨在『代碼是不是 91』這個會變的實作細節。規則過期時 parity 全綠但 canary 會 FAIL。",
+    "must_exclude": [
+      { "code": "9103", "name": "美德醫療-DR", "why": "存託憑證" },
+      { "code": "9105", "name": "泰金寶-DR", "why": "存託憑證" },
+      { "code": "9136", "name": "巨騰-DR", "why": "存託憑證" }
+    ],
+    "must_include": [
+      { "code": "2330", "name": "台積電", "why": "上市普通股" },
+      { "code": "6488", "name": "環球晶", "why": "上櫃普通股" },
+      { "code": "1402", "name": "遠東新", "why": "上市普通股" },
+      { "code": "2317", "name": "鴻海", "why": "上市普通股" }
+    ]
+  }
+}

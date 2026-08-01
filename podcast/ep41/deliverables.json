@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "episode": 41,
+  "slot": "wed",
+  "artifacts": {
+    "draft": "draft.md",
+    "title_and_description": "title-and-description.md",
+    "research": "research.md",
+    "rundown": "rundown.md",
+    "weekly_scorecard": "EP41-每週對帳單-2026-07-28.jpg",
+    "sector_board": "EP41-本週個股強弱榜-2026-07-29.jpg"
+  }
+}

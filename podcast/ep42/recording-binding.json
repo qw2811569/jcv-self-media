@@ -1,0 +1,244 @@
+{
+  "_purpose": "錄音 × 稿 × 卡 的三方指紋綁定。錄完立刻跑，之後任一邊改動 --verify 會指出是哪一邊漂了。",
+  "episode": "EP42",
+  "bound_at": "2026-08-01 02:23:06",
+  "audio": {
+    "rel": "ep42/42最終版.mp3",
+    "sha256": "e0e60041acff0fb1b498f21faccdbbdff8091b36641637d97b6cd634dc1783f0",
+    "bytes": 34964978,
+    "duration_seconds": 1457,
+    "duration_source": "ffprobe"
+  },
+  "targets": [
+    {
+      "kind": "text",
+      "rel": "draft.md",
+      "sha256": "726c98fd0eeeae444f666ac7cff6f54fe3c16278d13259308204a44ece93d992",
+      "bytes": 22502
+    },
+    {
+      "kind": "text",
+      "rel": "title-and-description.md",
+      "sha256": "9172182abc25323262e8f7c26bfc97d3245c596ed119f193c5c07796658063ad",
+      "bytes": 4352
+    },
+    {
+      "kind": "text",
+      "rel": "rundown.md",
+      "sha256": "c1c25514b4fb9997c5cd6adeb1e57909ee0a771ab3b68ebb967290868eb5a692",
+      "bytes": 7167
+    },
+    {
+      "kind": "text",
+      "rel": "research.md",
+      "sha256": "f3108bf80510ef2952b1db4130fbd39d2471d6f05c73776ad2bedd5aa7e0d519",
+      "bytes": 15267
+    },
+    {
+      "kind": "card_image",
+      "rel": "下週族群風向/EP42-下週族群風向-01-封面.png",
+      "sha256": "ddfa5d97e810b56e5dcafa75b0378806743d4dcdac7c2301ae55b7a95782d88f",
+      "bytes": 231840
+    },
+    {
+      "kind": "card_image",
+      "rel": "下週族群風向/EP42-下週族群風向-02-上週開獎.png",
+      "sha256": "8d25a9da4b9daf4ca6337206c3ca482acba3cf0d564df3fd983776fe0aafc8e1",
+      "bytes": 493878
+    },
+    {
+      "kind": "card_image",
+      "rel": "下週族群風向/EP42-下週族群風向-03-籌碼矩陣.png",
+      "sha256": "3f2b96c063faf484abdc3ce774a6ab84f86a78899746fc9490b15ebe91708d3b",
+      "bytes": 461085
+    },
+    {
+      "kind": "card_image",
+      "rel": "下週族群風向/EP42-下週族群風向-04-排行.png",
+      "sha256": "4e8d70364aff3afc612a16797e1e65c3ccb0e88fff18c52758dab8bbe4f9a3f8",
+      "bytes": 484430
+    },
+    {
+      "kind": "card_html",
+      "rel": "下週族群風向/EP42-下週族群風向.html",
+      "sha256": "f9ff85b3cab192e7acdc2764893d3eb7258f8bec4451fef1afba4d2c9efcbff6",
+      "bytes": 24066
+    },
+    {
+      "kind": "card_image",
+      "rel": "財報開獎/EP42-外面在算的帳-01-封面.png",
+      "sha256": "a58ae852829758345f388d9723f75e33f13f674db5942c0f7bc97cdeee00c952",
+      "bytes": 239979
+    },
+    {
+      "kind": "card_image",
+      "rel": "財報開獎/EP42-外面在算的帳-02-利率.png",
+      "sha256": "fdcb0f46394fcf9dde78ada32fed0b1238307ad3d7663c6fbacfbdbb584eb865",
+      "bytes": 385162
+    },
+    {
+      "kind": "card_image",
+      "rel": "財報開獎/EP42-外面在算的帳-03-利率反應.png",
+      "sha256": "53d7296b3f27c7940b131a28ed3872c57f5a41e91a6aa790bb2ec34a09ec6cf2",
+      "bytes": 428319
+    },
+    {
+      "kind": "card_image",
+      "rel": "財報開獎/EP42-外面在算的帳-04-誰付錢.png",
+      "sha256": "65d588be8f8c3a2b7c67f41303ab74314f5fcfd6da7af7e95c6771e797343a72",
+      "bytes": 483880
+    },
+    {
+      "kind": "card_image",
+      "rel": "財報開獎/EP42-外面在算的帳-05-擔保機制.png",
+      "sha256": "49e584fc22ef97e24a0d84d131308d0785f25e4bd1cc198447aca35c454ad1f3",
+      "bytes": 443531
+    },
+    {
+      "kind": "card_image",
+      "rel": "財報開獎/EP42-外面在算的帳-06-花錢.png",
+      "sha256": "4880f5dc90f18858c58b746217037ffe21ead88979aac1fbc326efdedf74ba26",
+      "bytes": 477197
+    },
+    {
+      "kind": "card_html",
+      "rel": "財報開獎/EP42-外面在算的帳-2026-07-30.html",
+      "sha256": "d99b44e1be6769e9a62973d1e07920ecf64b634cd329728d8b84e55f12e3a7fd",
+      "bytes": 18671
+    },
+    {
+      "kind": "card_image",
+      "rel": "財報開獎/EP42-訊號對帳-01-封面.png",
+      "sha256": "c691ded789ee06f061e589770a976643b24826c0428d92fbcbcd2c87b5db9b3a",
+      "bytes": 235239
+    },
+    {
+      "kind": "card_image",
+      "rel": "財報開獎/EP42-訊號對帳-02-日月光投控.png",
+      "sha256": "f74513f43119b119a89a61061425a07d53e57974ba19f169c34647580c77d7fc",
+      "bytes": 468773
+    },
+    {
+      "kind": "card_image",
+      "rel": "財報開獎/EP42-訊號對帳-03-欣興.png",
+      "sha256": "e5f2df4bd83c4c3e48609eb9a66faabd60ba711a68abca42367459deb2714c90",
+      "bytes": 488386
+    },
+    {
+      "kind": "card_image",
+      "rel": "財報開獎/EP42-訊號對帳-04-位置.png",
+      "sha256": "492706d920c39b59203902fed649d4b95ec6e9ffb413bba3be214ed4132f3708",
+      "bytes": 441445
+    },
+    {
+      "kind": "card_html",
+      "rel": "財報開獎/EP42-訊號對帳-2026-07-30.html",
+      "sha256": "ec85d3f54e2fe13b9b3352616b36f48b53da11776d329bb3386ded92cf542839",
+      "bytes": 16003
+    },
+    {
+      "kind": "card_image",
+      "rel": "財報開獎/EP42-財報開獎-01-封面.png",
+      "sha256": "a9c2b30df95772fbb9abb9ed9f40e595ad600d0970f5674404b98d34764f62fb",
+      "bytes": 286093
+    },
+    {
+      "kind": "card_image",
+      "rel": "財報開獎/EP42-財報開獎-02-財報亮點.png",
+      "sha256": "06d681a85dfbc90d1ef6b0a754f36161907989d01ca91a01f7f469c69db6b2f6",
+      "bytes": 481528
+    },
+    {
+      "kind": "card_image",
+      "rel": "財報開獎/EP42-財報開獎-03-加權櫃買.png",
+      "sha256": "f294bcfb65c7d862b661ca2df759a3502599e4f12b06f7b869ddacaa663f27b8",
+      "bytes": 547206
+    },
+    {
+      "kind": "card_html",
+      "rel": "財報開獎/EP42-財報開獎-2026-07-30.html",
+      "sha256": "a30d2553cf39a57b945f6ab9df6f6d2f299aefca22448b137d45aa301ac1a397",
+      "bytes": 13802
+    },
+    {
+      "kind": "card_image",
+      "rel": "財報開獎/thumb-EP42-外面在算的帳-01-封面.png",
+      "sha256": "679bff4d7c350c856814d14649a08e39e91df90f5e6b3edc0bf6874c99af1c78",
+      "bytes": 20317
+    },
+    {
+      "kind": "card_image",
+      "rel": "財報開獎/thumb-EP42-外面在算的帳-02-利率.png",
+      "sha256": "ccbe822e253ca053e683168518792b84e31d340b392765d56770af9a421461e6",
+      "bytes": 25533
+    },
+    {
+      "kind": "card_image",
+      "rel": "財報開獎/thumb-EP42-外面在算的帳-03-利率反應.png",
+      "sha256": "2ed3c03efe9f36e3d258ef0d7c9ab9066f16a662f88976d24d9a36d8e8f336d2",
+      "bytes": 29347
+    },
+    {
+      "kind": "card_image",
+      "rel": "財報開獎/thumb-EP42-外面在算的帳-04-誰付錢.png",
+      "sha256": "acc7d85a0f22371bf6758b4dcf9b7d9a70a5fc0642498c4d12c1163f52549aff",
+      "bytes": 30719
+    },
+    {
+      "kind": "card_image",
+      "rel": "財報開獎/thumb-EP42-外面在算的帳-05-擔保機制.png",
+      "sha256": "f060adcdd22e79dc4ece40c0c766dfc52360c0a4b242fe37e4105d438e24c51c",
+      "bytes": 30377
+    },
+    {
+      "kind": "card_image",
+      "rel": "財報開獎/thumb-EP42-外面在算的帳-06-花錢.png",
+      "sha256": "87cb023704e0bcfdafaa85bd69b1e4947353868aa96f6d974494683e4462e5ef",
+      "bytes": 29696
+    },
+    {
+      "kind": "card_image",
+      "rel": "財報開獎/thumb-EP42-訊號對帳-01-封面.png",
+      "sha256": "354e057b2df1381c3dc1ee36169ec2667a1406f99857ecd45988ffe9f000b0d9",
+      "bytes": 20189
+    },
+    {
+      "kind": "card_image",
+      "rel": "財報開獎/thumb-EP42-訊號對帳-02-日月光投控.png",
+      "sha256": "464832718e0e916b1d76bfc3f16b7549a86c4cdc87ea1c45f48b2323cba36f26",
+      "bytes": 32133
+    },
+    {
+      "kind": "card_image",
+      "rel": "財報開獎/thumb-EP42-訊號對帳-03-欣興.png",
+      "sha256": "af023da091456c80ffbeb39349931b114022f908da0234fa0616a4d27124f662",
+      "bytes": 33295
+    },
+    {
+      "kind": "card_image",
+      "rel": "財報開獎/thumb-EP42-訊號對帳-04-位置.png",
+      "sha256": "14ae2d608329d91eb0f8227fc0c42c56834099ddbbd1c432788a6953c6195264",
+      "bytes": 29976
+    },
+    {
+      "kind": "card_image",
+      "rel": "財報開獎/thumb-EP42-財報開獎-01-封面.png",
+      "sha256": "b5f732031c28b2c51b574942b30d92b0bf8305b12d52d42880c76bb2eb748e25",
+      "bytes": 20498
+    },
+    {
+      "kind": "card_image",
+      "rel": "財報開獎/thumb-EP42-財報開獎-02-財報亮點.png",
+      "sha256": "e1b64326b1c7a40666aeabb76ee403344c8d7341fc89aaa0369674c9443353ce",
+      "bytes": 29321
+    },
+    {
+      "kind": "card_image",
+      "rel": "財報開獎/thumb-EP42-財報開獎-03-加權櫃買.png",
+      "sha256": "791e1b5b6fc4097f80dfb953240fd97748df5ea3cd755eb3fd025f4d8eb3a223",
+      "bytes": 35347
+    }
+  ],
+  "signed_off_by": "奎叔",
+  "signed_off_note": "主持人已聽過成品"
+}

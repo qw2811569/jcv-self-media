@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>韭菜之聲 EP.42 · 下週族群風向</title>
+  <style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700;900&family=Noto+Sans+TC:wght@500;700;900&display=swap');
+@font-face{font-family:'Gloock';src:url('file:///Users/chenkuichen/.claude/skills/canvas-design/canvas-fonts/Gloock-Regular.ttf');}
+@font-face{font-family:'PlexMono';src:url('file:///Users/chenkuichen/.claude/skills/canvas-design/canvas-fonts/IBMPlexMono-Regular.ttf');}
+@font-face{font-family:'PlexMonoB';src:url('file:///Users/chenkuichen/.claude/skills/canvas-design/canvas-fonts/IBMPlexMono-Bold.ttf');}
+:root{--cream:#F4EEE1;--ink:#23201B;--orange:#F0501C;--micro:#A99A86;--gloss:#6F665B;--line:#D8CDBA;--gold:#C9A24B;--grey:#8C8478;--brown:#8C4A3B;}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{min-width:1080px;background:var(--line)}
+body{font-family:"Noto Sans TC",sans-serif;padding:40px;display:flex;flex-wrap:wrap;gap:40px}
+.card{width:1080px;height:1080px;overflow:hidden;position:relative}
+.cream{background:var(--cream);color:var(--ink)}
+.dark{background:var(--ink);color:var(--cream)}
+.layer{height:100%;padding:64px 76px;position:relative;display:flex;flex-direction:column}
+.top{height:28px;flex:none;display:flex;justify-content:space-between;align-items:baseline;gap:18px;position:relative;z-index:4;font-family:"Noto Sans TC",sans-serif;font-size:20px;font-weight:700;color:var(--gloss);letter-spacing:1.5px;white-space:nowrap}
+.top .brand{font-weight:900;color:var(--ink)}
+.top .pg{font-family:'PlexMonoB',monospace;font-size:17px;color:var(--orange);letter-spacing:.5px}
+.dark .top{color:#B9AE9C}.dark .top .brand{color:var(--cream)}
+.wm{position:absolute;z-index:0;right:-4px;bottom:36px;font-family:"Noto Serif TC","Songti TC",serif;font-size:205px;font-weight:900;letter-spacing:16px;color:rgba(35,32,27,.045);pointer-events:none;white-space:nowrap}
+.dark .wm{color:rgba(244,238,225,.05)}
+.foot{height:42px;flex:none;margin-top:auto;padding-top:15px;border-top:1px solid rgba(169,154,134,.55);display:flex;justify-content:space-between;align-items:flex-start;gap:16px;position:relative;z-index:4;font-family:'PlexMono',monospace;font-size:14px;color:var(--micro);letter-spacing:.35px;white-space:nowrap}
+.dark .foot{border-top-color:rgba(216,205,186,.25);color:#8C8273}
+.up{color:var(--orange)}.down{color:var(--grey)}
+
+/* 01 cover: §4.1 + §G lock */
+.cover-body{position:relative;z-index:2;flex:1}
+.cover-kicker{margin-top:108px;font-family:"Noto Sans TC",sans-serif;font-size:32px;font-weight:900;letter-spacing:5px;color:var(--orange)}
+.cover-title{margin-top:22px;font-family:"Noto Serif TC","Songti TC",serif;font-size:140px;font-weight:900;line-height:1.1;letter-spacing:4px;color:var(--ink)}
+.cover-week{margin-top:27px;font-family:"Noto Sans TC",sans-serif;font-size:27px;font-weight:900;letter-spacing:2px;color:var(--gloss)}
+.cover-week .range{color:var(--orange)}
+.cover-sub{margin-top:37px;font-family:"Noto Serif TC","Songti TC",serif;font-size:43px;font-weight:700;line-height:1.52;letter-spacing:3px;color:#3A352D}
+.cover-sub .o{color:var(--orange)}
+
+/* shared inner-page hierarchy */
+.inner-title{position:relative;z-index:2;margin-top:18px;font-family:"Noto Serif TC","Songti TC",serif;font-size:48px;font-weight:900;line-height:1.22;letter-spacing:8px;color:var(--ink)}
+.inner-title .o{color:var(--orange)}
+.inner-note{position:relative;z-index:2;margin-top:10px;font-family:"Noto Sans TC",sans-serif;font-size:18px;font-weight:500;line-height:1.45;color:var(--gloss)}
+.inner-note b{font-weight:900;color:var(--ink)}
+
+/* 02 opening */
+.score{position:relative;z-index:2;display:flex;gap:27px;align-items:baseline;margin-top:12px}
+.score-item{display:flex;gap:8px;align-items:baseline;white-space:nowrap;flex:none}.score-item .n{font-family:'Gloock',serif;font-size:48px;line-height:1;color:var(--ink)}.score-item .n.big{color:var(--orange)}.score-item .n.miss{color:var(--grey)}
+.score-item .t{font-family:"Noto Sans TC",sans-serif;font-size:19px;font-weight:900;color:var(--gloss)}
+.score .strip-note{font-family:"Noto Sans TC",sans-serif;font-size:13.5px;font-weight:700;line-height:1.4;color:var(--gloss);margin-left:4px;max-width:560px}
+.open-table{position:relative;z-index:2;width:100%;border-collapse:collapse;margin-top:9px;table-layout:fixed}
+.open-table col:nth-child(1){width:37%}.open-table col:nth-child(2){width:46%}.open-table col:nth-child(3){width:17%}
+.open-table th{padding:0 5px 7px;border-bottom:2px solid var(--line);font-family:"Noto Sans TC",sans-serif;font-size:16px;font-weight:700;color:var(--gloss);text-align:left}
+.open-table th:last-child{text-align:right}
+.open-table td{padding:5px 5px;border-bottom:1px solid var(--line);vertical-align:middle;font-family:"Noto Sans TC",sans-serif;font-size:16px;font-weight:700;line-height:1.32;color:var(--ink)}
+.open-table td.actual{font-weight:900}.open-table td.verdict{text-align:right}
+.open-table tr.sect td{padding:10px 5px 4px;border-bottom:2px solid var(--line);font-family:'PlexMonoB',monospace;font-size:13px;letter-spacing:1px;color:var(--gloss)}
+.mini{font-size:14px;font-weight:500;color:var(--gloss)}
+.pill{display:inline-block;min-width:66px;padding:4px 10px;border-radius:16px;text-align:center;font-family:"Noto Sans TC",sans-serif;font-size:15px;font-weight:900;letter-spacing:.5px}
+.p-big{background:var(--orange);color:var(--cream)}.p-hit{border:2px solid var(--orange);color:var(--orange)}.p-miss{background:var(--grey);color:var(--cream)}.p-keep{border:2px solid var(--line);color:var(--gloss)}.p-obs{border:2px solid var(--micro);color:var(--gloss)}
+.lesson{position:relative;z-index:2;margin-top:10px;padding:10px 15px;border-left:4px solid var(--orange);font-family:"Noto Serif TC","Songti TC",serif;font-size:19px;font-weight:700;line-height:1.4;letter-spacing:1.5px;color:var(--gloss)}
+.lesson strong{font-weight:900;color:var(--ink)}
+
+/* 03 market matrix */
+.market-score{position:relative;z-index:2;display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-top:17px}
+.market-stat{padding:13px 15px;border-top:3px solid var(--orange);background:rgba(216,205,186,.23)}
+.market-stat .k{font-family:'PlexMonoB',monospace;font-size:13px;color:var(--gloss);letter-spacing:.7px}.market-stat .v{margin-top:4px;font-family:'Gloock',serif;font-size:31px;color:var(--ink);line-height:1}.market-stat .s{margin-top:4px;font-family:"Noto Sans TC",sans-serif;font-size:14px;font-weight:700;color:var(--gloss)}
+.matrix{position:relative;z-index:2;width:100%;border-collapse:collapse;margin-top:16px;table-layout:fixed}
+.matrix col:nth-child(1){width:30%}.matrix col:nth-child(2){width:18%}.matrix col:nth-child(3){width:18%}.matrix col:nth-child(4){width:17%}.matrix col:nth-child(5){width:17%}
+.matrix th{padding:0 4px 10px;border-bottom:2px solid var(--line);font-family:"Noto Sans TC",sans-serif;font-size:17px;font-weight:700;color:var(--gloss);text-align:right}.matrix th:first-child{text-align:left}
+.matrix td{padding:9px 4px;border-bottom:1px solid var(--line);font-family:"Noto Sans TC",sans-serif;font-size:19px;font-weight:900;text-align:right;vertical-align:middle;color:var(--ink)}.matrix td:first-child{text-align:left;font-size:20px}.matrix .sub{display:block;margin-top:2px;font-size:13px;font-weight:500;color:var(--gloss)}.matrix .nature{font-size:17px}
+.matrix-why{position:relative;z-index:2;margin-top:13px;padding-left:18px;border-left:4px solid var(--orange);font-family:"Noto Serif TC","Songti TC",serif;font-size:21px;font-weight:700;line-height:1.42;letter-spacing:1.7px;color:var(--gloss)}.matrix-why strong{font-weight:900;color:var(--ink)}
+
+/* 04 four quadrants, one dark closing page */
+.dark .inner-title{color:var(--cream);font-size:46px;letter-spacing:7px}.dark .inner-note{color:#B0A794}.dark .inner-note b{color:var(--cream)}
+.register-note{position:relative;z-index:2;margin-top:7px;font-family:'PlexMono',monospace;font-size:13px;line-height:1.35;color:#8C8273}
+.quad-list{position:relative;z-index:2;margin-top:13px;display:grid;grid-template-columns:1fr 1fr;gap:16px 28px}
+.quad{min-height:255px;padding-left:18px;border-left:4px solid var(--orange)}.quad.gold{border-left-color:var(--gold)}.quad.grey{border-left-color:#B7AE9F}.quad.brown{border-left-color:var(--brown)}
+.quad-label{display:flex;align-items:center;gap:9px;font-family:'PlexMonoB',monospace;font-size:14px;color:#B9AE9C;letter-spacing:.55px}.dot{width:13px;height:13px;border-radius:3px;background:var(--orange)}.gold .dot{background:var(--gold)}.grey .dot{background:#B7AE9F}.brown .dot{background:var(--brown)}
+.quad h3{margin-top:8px;font-family:"Noto Serif TC","Songti TC",serif;font-size:27px;font-weight:900;line-height:1.25;letter-spacing:3px;color:var(--cream)}
+.quad .rule{margin-top:5px;font-family:'PlexMono',monospace;font-size:12px;color:#8C8273;letter-spacing:.3px}
+.q-stock{padding:9px 0 8px;border-bottom:1px solid rgba(216,205,186,.2)}.q-stock:last-of-type{border-bottom:0}.q-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px}.q-name{font-family:"Noto Serif TC","Songti TC",serif;font-size:20px;font-weight:900;letter-spacing:1.5px;color:var(--cream);white-space:nowrap}.q-code{font-family:'PlexMono',monospace;font-size:12px;color:#8C8273}.q-price{font-family:'Gloock',serif;font-size:27px;white-space:nowrap}.q-sig{margin-top:4px;font-family:"Noto Sans TC",sans-serif;font-size:14px;font-weight:500;line-height:1.34;color:#CDC4B2}.q-sig b{font-weight:900;color:var(--cream)}
+.q-tag{display:inline-block;margin-left:7px;padding:2px 8px;border:1.5px solid var(--gold);border-radius:12px;font-family:"Noto Sans TC",sans-serif;font-size:12px;font-weight:900;color:var(--gold);vertical-align:2px}
+.q-empty{margin-top:8px;font-family:"Noto Sans TC",sans-serif;font-size:15px;font-weight:700;line-height:1.5;color:#B0A794}
+.quad-take{position:relative;z-index:2;margin-top:13px;padding:11px 17px;border-left:4px solid var(--orange);font-family:"Noto Serif TC","Songti TC",serif;font-size:21px;font-weight:700;line-height:1.42;letter-spacing:2px;color:#CDC4B2}.quad-take strong{font-weight:900;color:var(--cream)}.quad-take .o{color:var(--orange)}
+  </style>
+</head>
+<body>
+  <!-- 01 封面 · 淺 -->
+  <section class="card cream" data-role="cover" aria-label="下週族群風向封面">
+    <div class="layer">
+      <div class="top"><span><span class="brand">韭菜之聲 EP.42 · 下週族群風向</span></span><span class="pg">截至 <span data-date="2026-07-31"></span> · 1/4</span></div>
+      <div class="cover-body">
+        <div class="cover-kicker">兩檔金控贏 8 個百分點之後</div>
+        <h1 class="cover-title">下週<br>誰先表態？</h1>
+        <div class="cover-week">下週＝<span class="range" data-period-start="2026-08-03" data-period-end="2026-08-07"></span></div>
+        <p class="cover-sub">上週說金融看戲別當佈局，<br><span class="o">它是全市場最強的類股。</span></p>
+      </div>
+      <div class="wm">風向</div>
+      <div class="foot"><span>觀念分享 · 非投資建議</span><span>看籌碼方向，不是買進排序</span></div>
+    </div>
+  </section>
+
+  <!-- 02 上週開獎 · 淺 -->
+  <section class="card cream" data-role="opening" aria-label="上週開獎">
+    <div class="layer">
+      <div class="top"><span><span class="brand">韭菜之聲 EP.42 · 下週族群風向</span></span><span class="pg">截至 <span data-date="2026-07-31"></span> · 2/4</span></div>
+      <h2 class="inner-title">上週五（EP40）的個股預測<span class="o">開獎</span></h2>
+      <p class="inner-note"><b>中＝說對，大中＝說對且差距雙位數，失準＝說錯，平手＝差距在 2 個百分點內。</b>基準：大盤本週跌 1.16%。<b>「追高別上」那格今天起改判法：別追＝進去買也沒意思，所以只要它沒真的贏大盤，警語就算應驗。</b></p>
+      <div class="score" aria-label="開獎計分">
+        <div class="score-item"><span class="n big" data-score="big">2</span><span class="t">大中</span></div>
+        <div class="score-item"><span class="n" data-score="hit">3</span><span class="t">中</span></div>
+        <div class="score-item"><span class="n miss" data-score="miss">2</span><span class="t">失準</span></div>
+        <div class="score-item"><span class="n" data-score="tbd">0</span><span class="t">平手</span></div>
+        <div class="strip-note">母體＝EP40 卡④四象限 7 檔・卡③籌碼回顧不計分</div>
+      </div>
+      <table class="open-table" aria-label="EP40 卡④四象限點名 7 檔逐條驗證">
+        <colgroup><col><col><col></colgroup>
+        <thead><tr><th>上週 call</th><th>本週實際</th><th>判定</th></tr></thead>
+        <tbody>
+          <tr data-call-count="1" data-verdict="big"><td>中美晶 5483（櫃）<span class="mini"> · 流出要避</span></td><td class="actual down">跌 22.9%，輸大盤 21.69 個百分點 · 躲開了</td><td class="verdict"><span class="pill p-big">大中</span></td></tr>
+          <tr data-call-count="1" data-verdict="big"><td>環球晶 6488（櫃）<span class="mini"> · 流出要避</span></td><td class="actual down">跌 17.0%，輸大盤 15.83 個百分點 · 躲開了</td><td class="verdict"><span class="pill p-big">大中</span></td></tr>
+          <tr data-call-count="1" data-verdict="hit"><td>緯穎 6669<span class="mini"> · 已發動追高別上</span></td><td class="actual down">五天只有 1 根紅K，跌 5.9%，輸大盤 4.77 個百分點</td><td class="verdict"><span class="pill p-hit">中</span></td></tr>
+          <tr data-call-count="1" data-verdict="hit"><td>緯創 3231<span class="mini"> · 已發動追高別上</span></td><td class="actual">貼平大盤 · 追進去等於白忙一場</td><td class="verdict"><span class="pill p-hit">中</span></td></tr>
+          <tr data-call-count="1" data-verdict="hit"><td>鴻海 2317<span class="mini"> · 已發動追高別上</span></td><td class="actual">貼平大盤 · 外資同期淨賣，追了也沒賺</td><td class="verdict"><span class="pill p-hit">中</span></td></tr>
+          <tr data-call-count="1" data-verdict="miss"><td>華南金 2880<span class="mini"> · 看戲別當佈局</span></td><td class="actual">漲 7.4%，贏大盤 8.53 個百分點 · 說錯</td><td class="verdict"><span class="pill p-miss">失準</span></td></tr>
+          <tr data-call-count="1" data-verdict="miss"><td>第一金 2892<span class="mini"> · 看戲別當佈局</span></td><td class="actual">漲 7.1%，贏大盤 8.31 個百分點 · 說錯</td><td class="verdict"><span class="pill p-miss">失準</span></td></tr>
+        </tbody>
+      </table>
+      <div class="lesson"><strong>最該記帳：</strong>這週錯兩題，都在金融。金融保險漲 4.55% 是全市場最強，我們卻說看戲別當佈局。一邊連五天加碼，那就是方向。<strong>另外「追高別上」那格的尺量錯了東西：勸退講的是值不值得追，不是贏不贏大盤。貼著大盤走，追進去就是白忙一場。</strong></div>
+      <div class="wm">開獎</div>
+      <div class="foot"><span>開獎窗 <span data-date="2026-07-24"></span>→<span data-date="2026-07-31"></span> 收盤 · 窗內七檔皆無除權息</span><span>失準不改寫 · 還原總報酬扣加權報酬指數</span></div>
+    </div>
+  </section>
+
+  <!-- 03 籌碼矩陣 · 淺 -->
+  <section class="card cream" data-role="matrix" aria-label="籌碼矩陣">
+    <div class="layer">
+      <div class="top"><span><span class="brand">韭菜之聲 EP.42 · 下週族群風向</span></span><span class="pg">截至 <span data-date="2026-07-31"></span> · 3/4</span></div>
+      <h2 class="inner-title">金融漲最凶，<span class="o">櫃買沒人接</span></h2>
+      <p class="inner-note">法人窗 <span data-date="2026-07-27"></span>–<span data-date="2026-07-31"></span>；價格窗 <span data-date="2026-07-24"></span>→<span data-date="2026-07-31"></span>。</p>
+      <div class="market-score">
+        <div class="market-stat"><div class="k">SCAN · 上市＋上櫃</div><div class="v">1,079＋855</div><div class="s">四碼普通股全掃</div></div>
+        <div class="market-stat"><div class="k">SIGNALS</div><div class="v">22＋0</div><div class="s">上櫃 855 檔觸發掛零</div></div>
+        <div class="market-stat"><div class="k">EXITS</div><div class="v">3</div><div class="s">鴻海・緯創・緯穎全退</div></div>
+      </div>
+      <table class="matrix" aria-label="全市場籌碼矩陣">
+        <colgroup><col><col><col><col><col></colgroup>
+        <thead><tr><th>層／代表股</th><th>外資</th><th>投信</th><th>價</th><th>性質</th></tr></thead>
+        <tbody>
+          <tr><td>金融雙買<span class="sub">富邦金 2881</span></td><td class="up">+7,340</td><td class="up">+10,118</td><td class="up">+1.96%</td><td class="nature up">法人買、價沒動</td></tr>
+          <tr><td>防禦型金融<span class="sub">遠東銀 2845</span></td><td class="up">+26,822</td><td class="up">+2,560</td><td class="up">+1.12%</td><td class="nature">買最多、股性最死（不入計分）</td></tr>
+          <tr><td>鋼鐵建倉<span class="sub">東和鋼鐵 2006</span></td><td class="up">+4,982</td><td class="up">+576</td><td class="up">+3.90%</td><td class="nature up">投信只有 576 張</td></tr>
+          <tr><td>航運已發動<span class="sub">華航 2610</span></td><td class="up">+117,483</td><td class="up">+6,033</td><td class="up">+9.27%</td><td class="nature">全榜買最兇</td></tr>
+          <tr><td>電腦週邊建倉<span class="sub">華碩 2357</span></td><td class="up">+4,637</td><td class="up">+1,361</td><td class="up">+5.06%</td><td class="nature up">外資投信同向</td></tr>
+          <tr><td>記憶體雙賣<span class="sub">旺宏 2337／華邦電 2344</span></td><td class="down">−37,730／−14,262</td><td class="down">−4,051／−11,963</td><td class="down">−19.0／−15.9%</td><td class="nature down">雙賣破月線</td></tr>
+          <tr><td>退場<span class="sub">鴻海 2317／緯穎 6669／緯創 3231</span></td><td>−4,629／−803／+27,758</td><td class="up">+6,839／+1,390／+12,746</td><td class="down">−0.8／−5.9／−1.7%</td><td class="nature">前兩檔外資轉賣，緯創價先垮</td></tr>
+        </tbody>
+      </table>
+      <div class="matrix-why"><strong>怎麼讀？</strong>投信一週買 578.2 億、連五天而且逐日加碼；外資賣 824.5 億，但 <span data-date="2026-07-31"></span> 一天回頭買 675.5 億。<strong>上櫃 855 檔全掃，觸發雙買的是零檔。</strong></div>
+      <div class="wm">籌碼</div>
+      <div class="foot"><span>TWSE T86＋TPEx 官方原始 · scan_biaotai v2 · 本頁掃描結果未增刪</span><span>觀念分享 · 非投資建議</span></div>
+    </div>
+  </section>
+
+  <!-- 04 法人買賣 × 價 四象限 · 深 -->
+  <section class="card dark" data-role="quadrants" aria-label="法人買賣與價格四象限">
+    <div class="layer">
+      <div class="top"><span><span class="brand">韭菜之聲 EP.42 · 下週族群風向</span></span><span class="pg">截至 <span data-date="2026-07-31"></span> · 4/4</span></div>
+      <h2 class="inner-title">下週看哪一格，<span class="o">不是哪一檔</span></h2>
+      <p class="inner-note">觀察週 <span data-date="2026-08-03"></span>–<span data-date="2026-08-07"></span>。上市＋上櫃全掃。</p>
+      <p class="register-note"><span data-date="2026-08-07"></span>（EP44）逐檔開獎。</p>
+      <div class="quad-list">
+        <article class="quad" data-quadrant="1">
+          <div class="quad-label"><span class="dot"></span>① 法人買＋價沒動</div><h3>偷偷埋伏 · 最值錢</h3><div class="rule">PRICE STILL FLAT ≤ +2%</div>
+          <div class="q-stock"><div class="q-head"><span><span class="q-name">富邦金</span> <span class="q-code">2881</span></span><span class="q-price up">+2.0%</span></div><div class="q-sig">外資 +7,340 張、投信 <b>+10,118 張</b>，投信是主買方</div></div>
+          <div class="q-empty">遠東銀 2845 外資買 26,822 張、全榜第二大，但 Beta 0.11、一年只動 3.4%，照 EP40 遠東新前例：籌碼留前頁、不入計分。</div>
+        </article>
+        <article class="quad gold" data-quadrant="2">
+          <div class="quad-label"><span class="dot"></span>② 法人買＋價已動</div><h3>已發動 · 追高別上</h3><div class="rule">YOU SEE THE RESULT</div>
+          <div class="q-stock"><div class="q-head"><span><span class="q-name">華航</span> <span class="q-code">2610</span></span><span class="q-price up">+9.3%</span></div><div class="q-sig">外資 <b>+117,483 張</b>，全榜最大，投信同向 +6,033</div></div>
+          <div class="q-stock"><div class="q-head"><span><span class="q-name">華碩</span> <span class="q-code">2357</span></span><span class="q-price up">+5.1%</span></div><div class="q-sig">外資投信同向，量不大但方向一致（外 +4,637／投 +1,361）</div></div>
+          <div class="q-stock"><div class="q-head"><span><span class="q-name">東和鋼鐵</span> <span class="q-code">2006</span></span><span class="q-price up">+3.9%</span></div><div class="q-sig">EP38 埋伏那筆等到了，<b>但投信弱側只有 576 張</b>，信心降一級</div></div>
+        </article>
+        <article class="quad grey" data-quadrant="3">
+          <div class="quad-label"><span class="dot"></span>③ 法人賣＋價跌</div><h3>流出要避</h3><div class="rule">SELLING + PRICE DOWN</div>
+          <div class="q-stock"><div class="q-head"><span><span class="q-name">旺宏</span> <span class="q-code">2337</span></span><span class="q-price down">−19.0%</span></div><div class="q-sig">外資 <b>−37,730 張</b>，雙賣破月線</div></div>
+          <div class="q-stock"><div class="q-head"><span><span class="q-name">華邦電</span> <span class="q-code">2344</span></span><span class="q-price down">−15.9%</span></div><div class="q-sig">外資 −14,262／投信 −11,963，<b>記憶體兩檔同時被砍</b></div></div>
+        </article>
+        <article class="quad brown" data-quadrant="4">
+          <div class="quad-label"><span class="dot"></span>④ 外資投信對做／背離</div><h3>看戲別當佈局</h3><div class="rule">PROS DISAGREE</div>
+          <div class="q-stock"><div class="q-head"><span><span class="q-name">台積電</span> <span class="q-code">2330</span></span><span class="q-price up">+3.2%</span></div><div class="q-sig">外資<b>賣 18,709 張</b> vs 投信<b>買 10,507 張</b>，價還是漲</div></div>
+          <div class="q-stock"><div class="q-head"><span><span class="q-name">南亞</span> <span class="q-code">1303</span></span><span class="q-price down">−10.1%</span></div><div class="q-sig">外資<b>買 34,415 張</b> vs 投信<b>賣 21,678 張</b>，價跌兩位數</div></div>
+        </article>
+      </div>
+      <div class="quad-take">上一次這格我們說看戲，金融就漲了 4.55%。<strong>這次改法：對做不代表沒方向，<span class="o">先看哪一邊在連續加碼。</span></strong></div>
+      <div class="wm">表態</div>
+      <div class="foot"><span>全市場實掃 · 上市 1,079＋上櫃 855 · 觀察分格</span><span>觀念分享 · 非投資建議 · 不是買進排序</span></div>
+    </div>
+  </section>
+
+  <script>
+    const weekday = (dateStr) => new Date(`${dateStr}T00:00:00Z`).toLocaleDateString('en', {
+      weekday: 'short',
+      timeZone: 'UTC',
+    })
+    const stamp = (dateStr) => `${dateStr}(${weekday(dateStr)})`
+    document.querySelectorAll('[data-date]').forEach((node) => {
+      node.textContent = stamp(node.dataset.date)
+    })
+    document.querySelectorAll('[data-period-start][data-period-end]').forEach((node) => {
+      node.textContent = `${stamp(node.dataset.periodStart)}–${stamp(node.dataset.periodEnd)}`
+    })
+  </script>
+</body>
+</html>

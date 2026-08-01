@@ -51,6 +51,13 @@ if (!isFirst && !correction) {
   process.exit(1)
 }
 
+// 發布證明分三級（R26 D-2 · R27 三方簽字）：
+//   local_seal   本機 SHA-256 只能證明卡面完整，**不能證明貼文真的存在**
+//   url_claimed  有網址但沒回頭驗證內容
+//   url_verified 有網址且 readback 確認得到
+// 用戶 R24 指正「不該用一個 IG 連結當唯一證明」是對的（連結會被刪、格式會變），
+// Codex R25 latent P0-5「本機 seal 不等於公開承諾」也是對的——兩者解的不是同一個問題。
+// SHA 是完整性主體，proof.type 是公開狀態，分開記就不衝突。
 versions.push({
   version: versions.length + 1,
   published_at: stamp,
@@ -58,6 +65,13 @@ versions.push({
   card_html_sha256: snap.card_html_sha256,
   calls: (snap.calls ?? []).map((c) => c.code),
   correction: correction ?? null,
+  proof: {
+    type: url ? 'url_claimed' : 'local_seal',
+    note: url
+      ? '有網址但尚未 readback 驗證。跑 tools/verify-publication.mjs 才會升為 url_verified。'
+      : '只有本機 SHA-256。可驗卡面完整性，不能證明公開承諾存在。開獎母體會標警示。',
+    verified_at: null,
+  },
 })
 
 // 母體＝所有公開版本的聯集（已公開的不得因刪文／重發消失）
@@ -72,4 +86,10 @@ console.log(`PUBLISHED: ${epArg.toUpperCase()} v${versions.length} @ ${stamp}`)
 if (url) console.log(`  ${url}`)
 if (correction) console.log(`  更正：${correction}`)
 console.log(`  計分母體聯集 ${union.length} 檔：${union.join('、')}`)
+const proofType = versions[versions.length - 1].proof.type
+console.log(`  發布證明等級：${proofType}`)
+if (proofType === 'local_seal') {
+  console.log('  ⚠ 只有本機封存——這證明卡面完整，不證明貼文存在。')
+  console.log('    帶 --url 再跑 verify-publication.mjs 才算有公開證明。')
+}
 console.log('  ⚠ 已進入 append-only：freeze 連 --force 都不能再覆寫，更正只能 append')

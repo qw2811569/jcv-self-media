@@ -50,13 +50,41 @@ const universeText = readFileSync(universePath, 'utf8')
 const universeRows = [...universeText.matchAll(/^\|\s*\d+\s*\|\s*(\d{4})\s*\|\s*([^|]+?)\s*\|/gm)]
   .map((match) => ({ code: match[1], name: match[2].trim() }))
 
-if (data.rows.length !== 10 || csvRows.length !== 10 || universeRows.length !== 10) {
-  throw new Error(`row count JSON/CSV/universe = ${data.rows.length}/${csvRows.length}/${universeRows.length}`)
+// **對釘住的快照驗，不對 live 檔驗。**
+// 資料自己帶了收集當下的 universe（`data.universe.version` / `.count`）。
+// 原本這裡拿 live `tracking-universe.md` 比，代表任何一次換股都會**追溯性**
+// 讓過去每一集的 verify 變紅——2026-07-27 3693 營邦結算退出後實測 10/10/9，
+// 而 ep39 的資料本來就是 roster 還有 10 檔那週收的，它沒有錯。
+//
+// 不變式改成兩層：
+//   1. JSON / CSV / 該集釘住的 universe.count 三方一致（跨檔數都成立）
+//   2. live universe 與釘住版本不同時，印出來但**不當失敗**——那是換股不是資料錯
+const pinnedCount = data.universe?.count
+const pinnedVersion = data.universe?.version
+if (typeof pinnedVersion !== 'string' || !pinnedVersion) {
+  throw new Error(`資料沒有釘住 universe.version——無法確認驗的是哪一版名單，不得當通過`)
 }
+if (!Number.isInteger(pinnedCount) || pinnedCount <= 0) {
+  throw new Error(`資料沒有釘住 universe.count（實際 ${JSON.stringify(data.universe)}）——無法驗證，不得當通過`)
+}
+if (data.rows.length !== pinnedCount || csvRows.length !== pinnedCount) {
+  throw new Error(
+    `row count JSON/CSV = ${data.rows.length}/${csvRows.length}，與該集釘住的 universe.count=${pinnedCount} 不符`
+  )
+}
+if (universeRows.length !== pinnedCount) {
+  console.log(
+    `ℹ 追蹤池已變動：本集釘住 ${pinnedVersion}（${pinnedCount} 檔），live 現為 ${universeRows.length} 檔。` +
+      `\n  本集仍對釘住的快照驗證——過去的對帳單不因之後換股而失效。`
+  )
+}
+// 名稱比對只在 live 與釘住版本一致時才有意義；換股後 live 少了退出檔，
+// 拿它比會對已結算的個股報「不在池內」——那是對的事實，不是錯誤。
+const universeDrifted = universeRows.length !== pinnedCount
 const universeMap = new Map(universeRows.map((row) => [row.code, row.name]))
 const jsonMap = new Map(data.rows.map((row) => [row.code, row]))
 const csvMap = new Map(csvRows.map((row) => [row.code, row]))
-if (jsonMap.size !== 10 || csvMap.size !== 10) throw new Error('JSON/CSV 代碼有重複')
+if (jsonMap.size !== data.rows.length || csvMap.size !== csvRows.length) throw new Error('JSON/CSV 代碼有重複')
 
 for (const [code, name] of universeMap) {
   const jsonRow = jsonMap.get(code)
@@ -113,9 +141,9 @@ for (const [name, text] of [['HTML', html], ['CSV', readFileSync(csvPath, 'utf8'
 
 console.log(JSON.stringify({
   status: 'PASS',
-  universe_codes: '10/10',
-  official_price_crosscheck: '10/10 match',
-  json_csv_html_return_consistency: '10/10',
+  universe_codes: `${data.rows.length}/${pinnedCount}`,
+  official_price_crosscheck: `${data.rows.length}/${pinnedCount} match`,
+  json_csv_html_return_consistency: `${data.rows.length}/${pinnedCount}`,
   weekly_event: '2356 英業達 2026-07-15（星期三）除息 2.00 元，單次殖利率 3.14%',
   forbidden_words: 0,
   complete_date_weekday_labels: 'PASS',

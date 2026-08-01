@@ -1,0 +1,6 @@
+{
+  "_purpose": "報酬口徑 gate 的每集輸入宣告。footer 列的每個來源都必須真的餵進計算（source_trace 找得到），否則是假背書。",
+  "scan": "ep39/weekly-scorecard-2026-07-21-weekly-scan.json",
+  "footer": "FinMind TaiwanStockPrice 整理以官方為準,FinMind TaiwanStockDividendResult 整理以官方為準,TWSE t187ap45_L 股利金額官方抽核,TWSE MI_INDEX 官方抽核",
+  "_footer_note": "原本 EP39 的 footer 宣告了 TWSE T86／TPEX insti／TPEx tpex_exright_prepost 三個來源，但 gate 實測它們不在任何 source_trace——沒實際餵進計算的來源不得掛在 footer。"
+}

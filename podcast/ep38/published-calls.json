@@ -251,7 +251,7 @@
       "name": "第一金",
       "card_role": "matrix",
       "quadrant": null,
-      "slot": ".0／+1.5% 真沒動",
+      "slot": "真沒動",
       "price_at_issue": null,
       "signal": "金控 玉山金 2884／第一金 2892 ＋ ＋ +1.0／+1.5% 真沒動",
       "scored": true
@@ -262,7 +262,7 @@
       "name": "國巨",
       "card_role": "matrix",
       "quadrant": null,
-      "slot": ".7／−22.3% 雙賣",
+      "slot": "雙賣",
       "price_at_issue": null,
       "signal": "科技流出 聯電 2303／國巨* 2327 − − −7.7／−22.3% 雙賣",
       "scored": true

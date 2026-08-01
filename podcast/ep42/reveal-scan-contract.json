@@ -1,0 +1,317 @@
+{
+  "meta": {
+    "candidate_source": "節目事前凍結母體（ep42/definition-lock.json：EP40 卡④四象限 7 檔 quadrants-v2），非全市場篩選",
+    "requested_end": "2026-07-31",
+    "resolved_end": "2026-07-31",
+    "as_of_label": "開獎窗 2026-07-24(Fri) 收 → 2026-07-31(Fri) 收",
+    "contract_version": "v2",
+    "row_composition": "7 列＝definition-lock 母體逐檔，無增刪",
+    "_footer": "開獎窗 2026-07-24(Fri)→2026-07-31(Fri) 收盤 · 窗內七檔皆無除權息 · 還原總報酬扣加權報酬指數",
+    "_source_policy": "上市收盤走 TWSE STOCK_DAY、上櫃走 TPEx tradingStock，皆官方主源；FinMind 僅供抽核。除權息分兩市場查（TWT49U 蓋不到上櫃，Codex R1 §1.2 指出後更正）。法人為五日全窗官方源，原先四日窗的錯誤已修。",
+    "_benchmark_source": "基準用 TWSE MI_INDEX（type=IND）表內的「發行量加權股價報酬指數」，官方源。2026-07-31 更正：先前檔案寫『官方含息報酬指數沒有公開 API，只能用 FinMind，屬已知降級』——那是錯的，MI_INDEX 一直有刊。Codex R1 §1.1 的官方表列出同一組數值後回查證實。假的限制被當事實抄了不只一份檔案。",
+    "_status": "開獎口徑已定案（裁定一至五）。verdict 見 scoring-population.json；本檔只固定價格與來源口徑。"
+  },
+  "rows": [
+    {
+      "id": "3231",
+      "name": "緯創",
+      "market": "上市",
+      "close_start": 179.0,
+      "close_end": 176.0,
+      "raw_pct": -1.675978,
+      "adj_pct": -1.675978,
+      "published_return_pct": -1.676,
+      "return_basis": "total_return_adjusted",
+      "return_status": "ok",
+      "corporate_action_flag": false,
+      "corporate_action_types": [],
+      "adjustment_method": "none_required_no_action_in_window",
+      "debug_raw_return_pct": -1.675978,
+      "excess_pp_vs_taiex_total_return": -0.5138,
+      "requested_end": "2026-07-31",
+      "resolved_end": "2026-07-31",
+      "trading_days_used": 5,
+      "window": "2026-07-24→2026-07-31",
+      "source_trace": [
+        {
+          "dataset": "TWSE STOCK_DAY",
+          "role": "上市收盤價（2026-07-24、2026-07-31）"
+        },
+        {
+          "dataset": "TWSE TWT49U",
+          "role": "上市除權息查證（2026-07-27→07-31，目標 0 列）"
+        },
+        {
+          "dataset": "TWSE T86",
+          "role": "上市法人逐日（2026-07-27→07-31 五日全窗）"
+        },
+        {
+          "dataset": "TWSE MI_INDEX",
+          "role": "基準：發行量加權股價報酬指數 2026-07-24 收 100,574.58 → 07-31 收 99,405.70 ＝ −1.1622%（官方源，type=IND 表內直接刊載）"
+        },
+        {
+          "dataset": "footer",
+          "role": "開獎窗 2026-07-24(Fri)→2026-07-31(Fri) 收盤 · 窗內七檔皆無除權息 · 還原總報酬扣加權報酬指數"
+        }
+      ]
+    },
+    {
+      "id": "6669",
+      "name": "緯穎",
+      "market": "上市",
+      "close_start": 5730.0,
+      "close_end": 5390.0,
+      "raw_pct": -5.933682,
+      "adj_pct": -5.933682,
+      "published_return_pct": -5.9337,
+      "return_basis": "total_return_adjusted",
+      "return_status": "ok",
+      "corporate_action_flag": false,
+      "corporate_action_types": [],
+      "adjustment_method": "none_required_no_action_in_window",
+      "debug_raw_return_pct": -5.933682,
+      "excess_pp_vs_taiex_total_return": -4.7715,
+      "requested_end": "2026-07-31",
+      "resolved_end": "2026-07-31",
+      "trading_days_used": 5,
+      "window": "2026-07-24→2026-07-31",
+      "source_trace": [
+        {
+          "dataset": "TWSE STOCK_DAY",
+          "role": "上市收盤價（2026-07-24、2026-07-31）"
+        },
+        {
+          "dataset": "TWSE TWT49U",
+          "role": "上市除權息查證（2026-07-27→07-31，目標 0 列）"
+        },
+        {
+          "dataset": "TWSE T86",
+          "role": "上市法人逐日（2026-07-27→07-31 五日全窗）"
+        },
+        {
+          "dataset": "TWSE MI_INDEX",
+          "role": "基準：發行量加權股價報酬指數 2026-07-24 收 100,574.58 → 07-31 收 99,405.70 ＝ −1.1622%（官方源，type=IND 表內直接刊載）"
+        },
+        {
+          "dataset": "footer",
+          "role": "開獎窗 2026-07-24(Fri)→2026-07-31(Fri) 收盤 · 窗內七檔皆無除權息 · 還原總報酬扣加權報酬指數"
+        }
+      ]
+    },
+    {
+      "id": "2317",
+      "name": "鴻海",
+      "market": "上市",
+      "close_start": 252.5,
+      "close_end": 250.5,
+      "raw_pct": -0.792079,
+      "adj_pct": -0.792079,
+      "published_return_pct": -0.7921,
+      "return_basis": "total_return_adjusted",
+      "return_status": "ok",
+      "corporate_action_flag": false,
+      "corporate_action_types": [],
+      "adjustment_method": "none_required_no_action_in_window",
+      "debug_raw_return_pct": -0.792079,
+      "excess_pp_vs_taiex_total_return": 0.3701,
+      "requested_end": "2026-07-31",
+      "resolved_end": "2026-07-31",
+      "trading_days_used": 5,
+      "window": "2026-07-24→2026-07-31",
+      "source_trace": [
+        {
+          "dataset": "TWSE STOCK_DAY",
+          "role": "上市收盤價（2026-07-24、2026-07-31）"
+        },
+        {
+          "dataset": "TWSE TWT49U",
+          "role": "上市除權息查證（2026-07-27→07-31，目標 0 列）"
+        },
+        {
+          "dataset": "TWSE T86",
+          "role": "上市法人逐日（2026-07-27→07-31 五日全窗）"
+        },
+        {
+          "dataset": "TWSE MI_INDEX",
+          "role": "基準：發行量加權股價報酬指數 2026-07-24 收 100,574.58 → 07-31 收 99,405.70 ＝ −1.1622%（官方源，type=IND 表內直接刊載）"
+        },
+        {
+          "dataset": "footer",
+          "role": "開獎窗 2026-07-24(Fri)→2026-07-31(Fri) 收盤 · 窗內七檔皆無除權息 · 還原總報酬扣加權報酬指數"
+        }
+      ]
+    },
+    {
+      "id": "6488",
+      "name": "環球晶",
+      "market": "上櫃",
+      "close_start": 1030.0,
+      "close_end": 855.0,
+      "raw_pct": -16.990291,
+      "adj_pct": -16.990291,
+      "published_return_pct": -16.9903,
+      "return_basis": "total_return_adjusted",
+      "return_status": "ok",
+      "corporate_action_flag": false,
+      "corporate_action_types": [],
+      "adjustment_method": "none_required_no_action_in_window",
+      "debug_raw_return_pct": -16.990291,
+      "excess_pp_vs_taiex_total_return": -15.8281,
+      "requested_end": "2026-07-31",
+      "resolved_end": "2026-07-31",
+      "trading_days_used": 5,
+      "window": "2026-07-24→2026-07-31",
+      "source_trace": [
+        {
+          "dataset": "TPEx tradingStock",
+          "role": "上櫃收盤價（2026-07-24、2026-07-31）"
+        },
+        {
+          "dataset": "TPEx exDailyQ",
+          "role": "上櫃除權息查證（2026-07-27→07-31，目標 0 列）"
+        },
+        {
+          "dataset": "TPEx dailyTrade sect=EW",
+          "role": "上櫃法人逐日（2026-07-27→07-31 五日全窗）"
+        },
+        {
+          "dataset": "TWSE MI_INDEX",
+          "role": "基準：發行量加權股價報酬指數 2026-07-24 收 100,574.58 → 07-31 收 99,405.70 ＝ −1.1622%（官方源，type=IND 表內直接刊載）"
+        },
+        {
+          "dataset": "footer",
+          "role": "開獎窗 2026-07-24(Fri)→2026-07-31(Fri) 收盤 · 窗內七檔皆無除權息 · 還原總報酬扣加權報酬指數"
+        }
+      ]
+    },
+    {
+      "id": "5483",
+      "name": "中美晶",
+      "market": "上櫃",
+      "close_start": 203.5,
+      "close_end": 157.0,
+      "raw_pct": -22.850123,
+      "adj_pct": -22.850123,
+      "published_return_pct": -22.8501,
+      "return_basis": "total_return_adjusted",
+      "return_status": "ok",
+      "corporate_action_flag": false,
+      "corporate_action_types": [],
+      "adjustment_method": "none_required_no_action_in_window",
+      "debug_raw_return_pct": -22.850123,
+      "excess_pp_vs_taiex_total_return": -21.6879,
+      "requested_end": "2026-07-31",
+      "resolved_end": "2026-07-31",
+      "trading_days_used": 5,
+      "window": "2026-07-24→2026-07-31",
+      "source_trace": [
+        {
+          "dataset": "TPEx tradingStock",
+          "role": "上櫃收盤價（2026-07-24、2026-07-31）"
+        },
+        {
+          "dataset": "TPEx exDailyQ",
+          "role": "上櫃除權息查證（2026-07-27→07-31，目標 0 列）"
+        },
+        {
+          "dataset": "TPEx dailyTrade sect=EW",
+          "role": "上櫃法人逐日（2026-07-27→07-31 五日全窗）"
+        },
+        {
+          "dataset": "TWSE MI_INDEX",
+          "role": "基準：發行量加權股價報酬指數 2026-07-24 收 100,574.58 → 07-31 收 99,405.70 ＝ −1.1622%（官方源，type=IND 表內直接刊載）"
+        },
+        {
+          "dataset": "footer",
+          "role": "開獎窗 2026-07-24(Fri)→2026-07-31(Fri) 收盤 · 窗內七檔皆無除權息 · 還原總報酬扣加權報酬指數"
+        }
+      ]
+    },
+    {
+      "id": "2880",
+      "name": "華南金",
+      "market": "上市",
+      "close_start": 40.7,
+      "close_end": 43.7,
+      "raw_pct": 7.371007,
+      "adj_pct": 7.371007,
+      "published_return_pct": 7.371,
+      "return_basis": "total_return_adjusted",
+      "return_status": "ok",
+      "corporate_action_flag": false,
+      "corporate_action_types": [],
+      "adjustment_method": "none_required_no_action_in_window",
+      "debug_raw_return_pct": 7.371007,
+      "excess_pp_vs_taiex_total_return": 8.5332,
+      "requested_end": "2026-07-31",
+      "resolved_end": "2026-07-31",
+      "trading_days_used": 5,
+      "window": "2026-07-24→2026-07-31",
+      "source_trace": [
+        {
+          "dataset": "TWSE STOCK_DAY",
+          "role": "上市收盤價（2026-07-24、2026-07-31）"
+        },
+        {
+          "dataset": "TWSE TWT49U",
+          "role": "上市除權息查證（2026-07-27→07-31，目標 0 列）"
+        },
+        {
+          "dataset": "TWSE T86",
+          "role": "上市法人逐日（2026-07-27→07-31 五日全窗）"
+        },
+        {
+          "dataset": "TWSE MI_INDEX",
+          "role": "基準：發行量加權股價報酬指數 2026-07-24 收 100,574.58 → 07-31 收 99,405.70 ＝ −1.1622%（官方源，type=IND 表內直接刊載）"
+        },
+        {
+          "dataset": "footer",
+          "role": "開獎窗 2026-07-24(Fri)→2026-07-31(Fri) 收盤 · 窗內七檔皆無除權息 · 還原總報酬扣加權報酬指數"
+        }
+      ]
+    },
+    {
+      "id": "2892",
+      "name": "第一金",
+      "market": "上市",
+      "close_start": 34.3,
+      "close_end": 36.75,
+      "raw_pct": 7.142857,
+      "adj_pct": 7.142857,
+      "published_return_pct": 7.1429,
+      "return_basis": "total_return_adjusted",
+      "return_status": "ok",
+      "corporate_action_flag": false,
+      "corporate_action_types": [],
+      "adjustment_method": "none_required_no_action_in_window",
+      "debug_raw_return_pct": 7.142857,
+      "excess_pp_vs_taiex_total_return": 8.3051,
+      "requested_end": "2026-07-31",
+      "resolved_end": "2026-07-31",
+      "trading_days_used": 5,
+      "window": "2026-07-24→2026-07-31",
+      "source_trace": [
+        {
+          "dataset": "TWSE STOCK_DAY",
+          "role": "上市收盤價（2026-07-24、2026-07-31）"
+        },
+        {
+          "dataset": "TWSE TWT49U",
+          "role": "上市除權息查證（2026-07-27→07-31，目標 0 列）"
+        },
+        {
+          "dataset": "TWSE T86",
+          "role": "上市法人逐日（2026-07-27→07-31 五日全窗）"
+        },
+        {
+          "dataset": "TWSE MI_INDEX",
+          "role": "基準：發行量加權股價報酬指數 2026-07-24 收 100,574.58 → 07-31 收 99,405.70 ＝ −1.1622%（官方源，type=IND 表內直接刊載）"
+        },
+        {
+          "dataset": "footer",
+          "role": "開獎窗 2026-07-24(Fri)→2026-07-31(Fri) 收盤 · 窗內七檔皆無除權息 · 還原總報酬扣加權報酬指數"
+        }
+      ]
+    }
+  ]
+}

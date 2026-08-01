@@ -130,6 +130,11 @@ if (SCORED_ROLES.includes('matrix')) {
   let rm
   while ((rm = rowRe.exec(sec)) !== null) {
     const rowText = stripTags(rm[1])
+    // 性質欄＝最後一個 <td>。原本用 rowText.slice(-12) 盲切字元，
+    // 一列兩檔時（「玉山金 2884／第一金 2892 … +1.0／+1.5% 真沒動」）
+    // 會把價格欄一起切進來還被截頭，產出 ".0／+1.5% 真沒動" 這種髒字串。
+    const cells = [...rm[1].matchAll(/<t[dh][^>]*>([\s\S]*?)<\/t[dh]>/g)].map((c) => stripTags(c[1]).trim())
+    const nature = cells.length ? cells[cells.length - 1] : rowText.slice(-12)
     const codes = [...rowText.matchAll(/(\d{4})\b/g)].map((m) => m[1]).filter((c) => c !== '2026')
     for (const code of new Set(codes)) {
       if (calls.some((c) => c.code === code)) continue
@@ -141,7 +146,7 @@ if (SCORED_ROLES.includes('matrix')) {
         name: nameMatch[1],
         card_role: 'matrix',
         quadrant: null,
-        slot: rowText.slice(-12),
+        slot: nature,
         price_at_issue: null,
         signal: rowText.slice(0, 120),
         scored: true,
