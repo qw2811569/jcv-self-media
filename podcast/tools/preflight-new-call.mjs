@@ -57,27 +57,49 @@ try {
   process.exit(1)
 }
 
-// 門檻：用戶已裁定「防禦股不拿來賭發動」。Beta 與波動度是股性的結構性證據。
+// 門檻：用戶已裁定「防禦股不拿來賭發動」。但 2026-07-31 三方複核（Codex R1 §8／Qwen R1 §8）
+// 一致認定舊的 OR 邏輯是壞 gate：華碩只因殖利率 5.19% 被 flag（Beta .647／波動 38.4%，明明會動），
+// 東和鋼鐵只因 Beta .179 被 flag（波動 23.4% 過門檻）。每集都要人工豁免的門檻＝沒有門檻。
+//
+// 分軸：
+//   振幅（年化波動）才是「會不會動」的否決軸 → hard block
+//   Beta 量的是「跟大盤一起動多少」，不是「會不會動」 → 低 Beta 高波動只標註，不擋
+//   殖利率／長期趨勢是不同風險軸 → 背景資訊或複查，不冒充防禦股 veto
+const VOL_HARD = 20
 const BETA_LOW = 0.3
-const VOL_LOW = 20
 console.log('\n=== 新標的 pre-flight 體檢（進卡前必跑）===\n')
-let flagged = 0
+let hardBlocked = 0
 for (const r of rows) {
   if (r.error) { console.log(`${r.code}  ⚠ ${r.error}\n`); continue }
-  const flags = []
-  if (r.beta < BETA_LOW) flags.push(`Beta ${r.beta} < ${BETA_LOW}（股性不跟大盤動）`)
-  if (r.vol < VOL_LOW) flags.push(`年化波動 ${r.vol}% < ${VOL_LOW}%（本來就不太動）`)
-  if (r.yield >= 4) flags.push(`殖利率 ${r.yield}%（買盤可能是賺息不是等發動）`)
-  if (r.yr < -10) flags.push(`一年 ${r.yr}%（長期趨勢向下）`)
+  const hard = []
+  const review = []
+  const info = []
+  if (r.vol < VOL_HARD) hard.push(`年化波動 ${r.vol}% < ${VOL_HARD}%（振幅不足，拿它賭發動先天不合）`)
+  if (r.beta < BETA_LOW && r.vol >= VOL_HARD) {
+    review.push(`低市場共振：Beta ${r.beta} < ${BETA_LOW}，但波動 ${r.vol}% 已過門檻（會動，只是不跟大盤動）`)
+  }
+  if (r.yr < -10) review.push(`一年 ${r.yr}%（長期趨勢向下）`)
+  if (r.yield >= 4) info.push(`殖利率 ${r.yield}%（買盤可能含賺息成分）`)
+
   console.log(`${r.name} ${r.code}`)
   console.log(`   Beta ${r.beta}｜年化波動 ${r.vol}%｜一年報酬 ${r.yr}%｜殖利率 ${r.yield}%｜股本 ${r.lots ? r.lots.toLocaleString() + ' 張' : '—'}`)
-  if (flags.length) {
-    flagged += 1
-    console.log(`   🚩 FLAGGED：${flags.join('；')}`)
-    console.log('      → 放進①格前要有書面理由，否則比照中華電／遠東新處理（籌碼留卡③、不入計分）')
+  if (hard.length) {
+    hardBlocked += 1
+    console.log(`   ⛔ HARD_BLOCK：${hard.join('；')}`)
+    console.log('      → 不得進卡④計分格。籌碼事實可留卡③具名（EP40 遠東新／EP42 遠東銀前例）。')
+    console.log('      → 真要 override：在 issuance snapshot 寫 override_reason ＋ owner，不接受口頭「這次例外」。')
+  } else if (review.length) {
+    console.log(`   🔎 REVIEW：${review.join('；')}`)
+    console.log('      → 可進卡，但把這行寫進 call 的 signals 當背景，不要當成不會動。')
   } else {
     console.log('   ✅ 無防禦股特徵')
   }
+  if (info.length) console.log(`   ℹ️  ${info.join('；')}`)
   console.log('')
 }
-console.log(flagged ? `${flagged}/${rows.length} 檔被標記，動卡前先決定怎麼處理` : '全部通過')
+if (hardBlocked) {
+  console.error(`${hardBlocked}/${rows.length} 檔 HARD_BLOCK — 不得進計分格`)
+  process.exitCode = 1
+} else {
+  console.log(`全部 ${rows.length} 檔通過 hard gate`)
+}

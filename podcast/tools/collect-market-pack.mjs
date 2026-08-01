@@ -21,7 +21,7 @@
 //   加 --out <dir> 指定輸出（預設 ep<N>/）
 import fs from 'node:fs'
 import path from 'node:path'
-import { podcastDir, fetchOfficial, freezeRaw, colIndex, num, ymd } from './lib/market-fetch.mjs'
+import { podcastDir, fetchOfficial, freezeRaw, colIndex, num, rocToIso, ymd } from './lib/market-fetch.mjs'
 import { isOrdinaryShare } from './lib/ordinary-share.mjs'
 import { parseEpisodeArg } from './lib/slot-params.mjs'
 
@@ -65,17 +65,26 @@ const nowTaipei = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Taipei', da
 const todayTaipei = nowTaipei.slice(0, 10)
 const hourTaipei = Number(nowTaipei.slice(11, 13))
 
+// 官方同一交易日會在盤後修訂。2026-07-29(Wed) 實際發生 BFI82U／TPEx
+// 法人數值改版，而舊 HTTP cache 因 key 日期相同仍回舊 payload。
+// 每次重建 pack 都強制刷新最近 7 個日曆日；更早的歷史 raw 仍由 content hash 重現。
+const mutableSessionFloor = isoAddDays(todayTaipei, -7)
+const fetchSessionOfficial = (url, cacheKey, iso) => fetchOfficial(url, cacheKey, {
+  forceRefresh: iso >= mutableSessionFloor && iso <= todayTaipei,
+})
+
 const errors = []
 const rows = []
 const evidence = []
 
-const addEvidence = (sourceId, role, market, endpoint, returnedDate, payload, metricPaths) => {
+const addEvidence = (sourceId, role, market, endpoint, returnedDate, rawSha256, metricPaths, extra = {}) => {
   evidence.push({
     source_id: sourceId, role, market,
     metric_paths: metricPaths,
     endpoint, returned_date: returnedDate,
-    raw_sha256: freezeRaw(payload),
+    raw_sha256: rawSha256,
     fetched_at: nowTaipei,
+    ...extra,
   })
 }
 
@@ -85,10 +94,101 @@ const splitParen = (s) => {
   return { value: m ? num(m[1]) : null, paren: m?.[2] ? Number(m[2]) : 0 }
 }
 
+const vwapLegWitness = ({
+  iso,
+  market,
+  quoteJson,
+  quoteRawSha256,
+  detailJson,
+  detailRawSha256,
+}) => {
+  const quoteTable = market === 'twse'
+    ? (quoteJson.tables ?? []).find((t) =>
+        Array.isArray(t.fields)
+        && t.fields.includes('證券代號')
+        && t.fields.includes('成交股數')
+        && t.fields.includes('成交金額'))
+    : detailJson && quoteJson.tables?.[0]
+  if (!quoteTable?.data?.length) throw new Error(`${iso} ${market} 缺逐檔行情，無法做法人 VWAP witness`)
+  const qi = {
+    code: colIndex(quoteTable.fields, '證券代號', '股票代號', '代號'),
+    shares: colIndex(quoteTable.fields, '成交股數', '成交量'),
+    value: colIndex(quoteTable.fields, '成交金額(元)', '成交金額'),
+  }
+  const vwap = new Map()
+  for (const row of quoteTable.data) {
+    const shares = num(row[qi.shares])
+    const value = num(row[qi.value])
+    if (shares > 0 && value > 0) vwap.set(String(row[qi.code]).trim(), value / shares)
+  }
+
+  let detailRows
+  let detailFields
+  let legs
+  if (market === 'twse') {
+    detailRows = detailJson.data ?? []
+    detailFields = detailJson.fields ?? []
+    const idx = (name) => colIndex(detailFields, name)
+    legs = {
+      foreign_ex_dealer: [idx('外陸資買進股數(不含外資自營商)'), idx('外陸資賣出股數(不含外資自營商)')],
+      foreign_dealer: [idx('外資自營商買進股數'), idx('外資自營商賣出股數')],
+      investment_trust: [idx('投信買進股數'), idx('投信賣出股數')],
+      dealer_proprietary: [idx('自營商買進股數(自行買賣)'), idx('自營商賣出股數(自行買賣)')],
+      dealer_hedge: [idx('自營商買進股數(避險)'), idx('自營商賣出股數(避險)')],
+    }
+  } else {
+    const table = (detailJson.tables ?? []).find((t) => String(t.title ?? '').includes('三大法人買賣明細'))
+    if (!table?.data?.length || table.fields?.length !== 24) {
+      throw new Error(`${iso} TPEx 三大法人明細欄位數不是已驗的 24 欄`)
+    }
+    detailRows = table.data
+    detailFields = table.fields
+    // 官方 HTML 的雙層表頭順序：外資不含自營商、外資自營商、外資合計、
+    // 投信、自營自行、自營避險、自營合計；每組 buy/sell/net 三欄。
+    legs = {
+      foreign_ex_dealer: [2, 3],
+      foreign_dealer: [5, 6],
+      investment_trust: [11, 12],
+      dealer_proprietary: [14, 15],
+      dealer_hedge: [17, 18],
+    }
+  }
+
+  const estimates = Object.fromEntries(
+    Object.keys(legs).flatMap((actor) => [[`${actor}.buy`, 0], [`${actor}.sell`, 0]]),
+  )
+  let matchedRows = 0
+  let unmatchedRows = 0
+  for (const row of detailRows) {
+    const price = vwap.get(String(row[0]).trim())
+    if (!Number.isFinite(price)) { unmatchedRows += 1; continue }
+    matchedRows += 1
+    for (const [actor, [buyIdx, sellIdx]] of Object.entries(legs)) {
+      estimates[`${actor}.buy`] += (num(row[buyIdx]) ?? 0) * price
+      estimates[`${actor}.sell`] += (num(row[sellIdx]) ?? 0) * price
+    }
+  }
+  const witness = {
+    date: iso,
+    market,
+    method: 'detail_shares_x_daily_security_vwap',
+    input_raw_sha256: {
+      quotes: quoteRawSha256,
+      institutional_detail: detailRawSha256,
+    },
+    coverage: { matched_rows: matchedRows, unmatched_rows: unmatchedRows },
+    vwap_legs: Object.fromEntries(
+      Object.entries(estimates).map(([key, value]) => [key, Math.round(value)]),
+    ),
+  }
+  return { witness, raw_sha256: freezeRaw(witness) }
+}
+
 async function collectTwse(iso) {
-  const { json } = await fetchOfficial(
+  const { json, raw_sha256: miRawSha256 } = await fetchSessionOfficial(
     `https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?date=${ymd(iso)}&type=ALL&response=json`,
-    `mi_${ymd(iso)}`
+    `mi_${ymd(iso)}`,
+    iso,
   )
   if (json.stat !== 'OK' || !json.tables?.length) return null   // 非交易日
 
@@ -117,15 +217,36 @@ async function collectTwse(iso) {
   const notTraded = pick('未成交'), noComp = pick('無比價')
   const universe = up.value + down.value + flat.value + notTraded.value + noComp.value
 
-  const statsTable = tables.find((t) => /大盤統計資訊/.test(String(t.title ?? '')))
-  const turnoverRow = statsTable?.data?.find((r) => String(r[0]).includes('總計') || String(r[0]).includes('合計'))
-    ?? statsTable?.data?.[0]
-  const turnover = turnoverRow ? num(turnoverRow[colIndex(statsTable.fields, '成交金額(元)')]) : null
+  // FMTQIK 才是 `all_twse_securities` 的成交值口徑。舊版從 MI_INDEX
+  // 大盤統計資訊先命中「證券合計」，卻標成全市場，2026-07-29 因而把
+  // 956,109,851,638 說成 1~15 類總計 1,141,825,426,766。
+  const { json: fmt, raw_sha256: fmtRawSha256 } = await fetchSessionOfficial(
+    `https://www.twse.com.tw/exchangeReport/FMTQIK?response=json&date=${ymd(iso)}`,
+    `fmtqik_${ymd(iso)}`,
+    iso,
+  )
+  const fmtFields = fmt.fields ?? []
+  const fmtDateIdx = colIndex(fmtFields, '日期')
+  const fmtTurnoverIdx = colIndex(fmtFields, '成交金額')
+  const fmtIndexIdx = colIndex(fmtFields, '發行量加權股價指數')
+  const fmtRow = (fmt.data ?? []).find((row) => rocToIso(row[fmtDateIdx]) === iso)
+  if (!fmtRow) throw new Error(`${iso} TWSE FMTQIK 月表找不到目標交易日`)
+  const turnover = num(fmtRow[fmtTurnoverIdx])
+  const fmtClose = num(fmtRow[fmtIndexIdx])
+  if (!Number.isFinite(fmtClose) || Math.abs(fmtClose - close) > 0.01) {
+    throw new Error(`${iso} TWSE MI_INDEX ${close} 與 FMTQIK ${fmtClose} 不一致`)
+  }
 
   // 法人三腿
-  const { json: bfi } = await fetchOfficial(
+  const { json: bfi, raw_sha256: bfiRawSha256 } = await fetchSessionOfficial(
     `https://www.twse.com.tw/rwd/zh/fund/BFI82U?dayDate=${ymd(iso)}&type=day&response=json`,
-    `bfi_${ymd(iso)}`
+    `bfi_${ymd(iso)}`,
+    iso,
+  )
+  const { json: t86, raw_sha256: t86RawSha256 } = await fetchSessionOfficial(
+    `https://www.twse.com.tw/rwd/zh/fund/T86?date=${ymd(iso)}&selectType=ALLBUT0999&response=json`,
+    `t86_${ymd(iso)}`,
+    iso,
   )
   const ACTOR = [
     [/自營商.*自行/, 'dealer_proprietary'], [/自營商.*避險/, 'dealer_hedge'],
@@ -153,14 +274,23 @@ async function collectTwse(iso) {
     data_status: 'published',
   }
 
+  const flowCross = vwapLegWitness({
+    iso,
+    market: 'twse',
+    quoteJson: json,
+    quoteRawSha256: miRawSha256,
+    detailJson: t86,
+    detailRawSha256: t86RawSha256,
+  })
   addEvidence(`twse_index_${iso}`, 'index_primary', 'twse', 'TWSE MI_INDEX 價格指數',
-    iso, { index_close: close }, [`rows[date=${iso},market=twse].index_close`])
+    iso, miRawSha256, [`rows[date=${iso},market=twse].index_close`, `rows[date=${iso},market=twse].breadth`])
   addEvidence(`twse_index_cross_${iso}`, 'index_cross', 'twse', 'TWSE FMTQIK',
-    iso, { index_close: close }, [`rows[date=${iso},market=twse].index_close`])
+    iso, fmtRawSha256, [`rows[date=${iso},market=twse].index_close`, `rows[date=${iso},market=twse].turnover_ntd`])
   addEvidence(`twse_flow_${iso}`, 'flow_primary', 'twse', 'TWSE BFI82U',
-    iso, { ok: true }, [`rows[date=${iso},market=twse].institutional_flows`])
-  addEvidence(`twse_flow_cross_${iso}`, 'flow_cross', 'twse', 'TWSE T86 VWAP',
-    iso, { vwap_legs: {} }, [`rows[date=${iso},market=twse].institutional_flows`])
+    iso, bfiRawSha256, [`rows[date=${iso},market=twse].institutional_flows`])
+  addEvidence(`twse_flow_cross_${iso}`, 'flow_cross', 'twse', 'derived: TWSE T86 shares × MI_INDEX security VWAP',
+    iso, flowCross.raw_sha256, [`rows[date=${iso},market=twse].institutional_flows`],
+    { selector: { method: flowCross.witness.method, input_raw_sha256: flowCross.witness.input_raw_sha256 } })
 
   return {
     date: iso, market: 'twse', index_id: 'TAIEX', index_basis: 'price_index',
@@ -180,9 +310,10 @@ async function collectTwse(iso) {
 
 async function collectTpex(iso) {
   const roc = (() => { const [y, m, d] = iso.split('-'); return `${Number(y) - 1911}/${m}/${d}` })()
-  const { json: hl } = await fetchOfficial(
+  const { json: hl, raw_sha256: hlRawSha256 } = await fetchSessionOfficial(
     `https://www.tpex.org.tw/www/zh-tw/afterTrading/highlight?date=${roc}&response=json`,
-    `tpex_hl_${ymd(iso)}`
+    `tpex_hl_${ymd(iso)}`,
+    iso,
   )
   const t = hl.tables?.[0]
   if (!t?.data?.length) return null   // 非交易日
@@ -196,9 +327,10 @@ async function collectTpex(iso) {
   const listedRaw = g('上櫃家數')
   const upRaw = g('上漲家數'), downRaw = g('下跌家數'), flatRaw = g('平盤家數')
   const notTradedRaw = g('未成交(含暫停交易)家數', '未成交')
-  const { json: dq } = await fetchOfficial(
+  const { json: dq, raw_sha256: dqRawSha256 } = await fetchSessionOfficial(
     `https://www.tpex.org.tw/www/zh-tw/afterTrading/dailyQuotes?date=${roc}&response=json`,
-    `tpex_q_${ymd(iso)}`
+    `tpex_q_${ymd(iso)}`,
+    iso,
   )
   const qt = dq.tables?.[0]
   if (!qt?.data?.length) { errors.push(`${iso} TPEx 缺 dailyQuotes，無法算普通股廣度`); return null }
@@ -228,9 +360,20 @@ async function collectTpex(iso) {
     errors.push(`${iso} TPEx 普通股重算 ${listed} 檔 vs highlight 上櫃家數 ${listedRaw}，差 ${listed - listedRaw} 檔超過合理範圍（換股權利證書等應只差個位數）`)
   }
 
-  const { json: ins } = await fetchOfficial(
+  const { json: ins, raw_sha256: insRawSha256 } = await fetchSessionOfficial(
     `https://www.tpex.org.tw/www/zh-tw/insti/summary?type=Daily&date=${roc}&response=json`,
-    `tpex_insti_${ymd(iso)}`
+    `tpex_insti_${ymd(iso)}`,
+    iso,
+  )
+  const { json: tradingIndex, raw_sha256: tradingIndexRawSha256 } = await fetchSessionOfficial(
+    `https://www.tpex.org.tw/www/zh-tw/afterTrading/tradingIndex?date=${encodeURIComponent(roc)}&response=json`,
+    `tpex_index_${ymd(iso)}`,
+    iso,
+  )
+  const { json: detail, raw_sha256: detailRawSha256 } = await fetchSessionOfficial(
+    `https://www.tpex.org.tw/www/zh-tw/insti/dailyTrade?date=${encodeURIComponent(roc)}&type=Daily&response=json`,
+    `tpex_detail_${ymd(iso)}`,
+    iso,
   )
   const it = ins.tables?.[0]
   const ACTOR_TP = [
@@ -262,14 +405,32 @@ async function collectTpex(iso) {
   // 成交值單位是佰萬元，要換成 raw NTD 元（億／仟元／佰萬元混用會差 1,000 倍）
   const turnoverM = g('本日總成交值(佰萬元)')
 
+  const indexTable = (tradingIndex.tables ?? []).find((table) => String(table.title ?? '').includes('日成交量值指數'))
+  const indexDateIdx = colIndex(indexTable?.fields ?? [], '日期')
+  const indexCloseIdx = colIndex(indexTable?.fields ?? [], '櫃買指數')
+  const indexRow = (indexTable?.data ?? []).find((item) => rocToIso(item[indexDateIdx]) === iso)
+  if (!indexRow) throw new Error(`${iso} TPEx tradingIndex 月表找不到目標交易日`)
+  const tradingIndexClose = num(indexRow[indexCloseIdx])
+  if (!Number.isFinite(tradingIndexClose) || Math.abs(tradingIndexClose - close) > 0.01) {
+    throw new Error(`${iso} TPEx highlight ${close} 與 tradingIndex ${tradingIndexClose} 不一致`)
+  }
+  const flowCross = vwapLegWitness({
+    iso,
+    market: 'tpex',
+    quoteJson: dq,
+    quoteRawSha256: dqRawSha256,
+    detailJson: detail,
+    detailRawSha256,
+  })
   addEvidence(`tpex_index_${iso}`, 'index_primary', 'tpex', 'TPEx highlight',
-    iso, { index_close: close }, [`rows[date=${iso},market=tpex].index_close`])
+    iso, hlRawSha256, [`rows[date=${iso},market=tpex].index_close`, `rows[date=${iso},market=tpex].turnover_ntd`])
   addEvidence(`tpex_index_cross_${iso}`, 'index_cross', 'tpex', 'TPEx tradingIndex',
-    iso, { index_close: close }, [`rows[date=${iso},market=tpex].index_close`])
+    iso, tradingIndexRawSha256, [`rows[date=${iso},market=tpex].index_close`])
   addEvidence(`tpex_flow_${iso}`, 'flow_primary', 'tpex', 'TPEx insti/summary',
-    iso, { ok: true }, [`rows[date=${iso},market=tpex].institutional_flows`])
-  addEvidence(`tpex_flow_cross_${iso}`, 'flow_cross', 'tpex', 'TPEx insti/dailyTrade VWAP',
-    iso, { vwap_legs: {} }, [`rows[date=${iso},market=tpex].institutional_flows`])
+    iso, insRawSha256, [`rows[date=${iso},market=tpex].institutional_flows`])
+  addEvidence(`tpex_flow_cross_${iso}`, 'flow_cross', 'tpex', 'derived: TPEx insti/dailyTrade shares × dailyQuotes security VWAP',
+    iso, flowCross.raw_sha256, [`rows[date=${iso},market=tpex].institutional_flows`],
+    { selector: { method: flowCross.witness.method, input_raw_sha256: flowCross.witness.input_raw_sha256 } })
 
   return {
     date: iso, market: 'tpex', index_id: 'TPEX_WEIGHTED', index_basis: 'price_index',
@@ -325,7 +486,9 @@ const pack = {
   rows,
   source_evidence: evidence,
   validation: {
-    overall: provisional ? 'FAIL' : 'PASS',
+    // collector 只負責落盤；下列四維要到 check-market-pack 才真的執行。
+    // 在這裡先寫 PASS 會讓只讀 artifact 的下游把「待驗」誤認成「已驗」。
+    overall: provisional ? 'FAIL' : 'PENDING_CHECKER',
     date_coverage: `${sessions.length} 個交易日`,
     index_crosscheck: 'pending-checker',
     breadth_reconciliation: 'pending-checker',

@@ -28,7 +28,10 @@ const FUTURE_RISK = [
   'KD（9 日）', 'N 日高低點', '年線 ma240', '波動度／Beta（需長期序列）',
 ]
 
-console.log('=== 價格衍生指標 × 除權息還原稽核 ===\n')
+console.log('=== 價格衍生指標 × 除權息還原稽核（ADVISORY，不是 gate）===\n')
+console.log('⚠ 這支只 grep 原始碼有沒有出現變數名，對任何含該字串的程式都回 PASS，')
+console.log('  抓不到「變數存在但取數窗太短」這種邏輯錯（2026-07-26 就是這樣讓 178 檔漏還原）。')
+console.log('  真正的 gate 是 tools/check-ma20-coverage.mjs（驗輸出，不驗原始碼）。\n')
 let risk = 0
 for (const ind of INDICATORS) {
   const exists = ind.pattern.test(src)

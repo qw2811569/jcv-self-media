@@ -312,8 +312,14 @@ function validateDraft(text) {
     clipOrderBroken = true
     closeClip()
   }
-  if (clipNumbers.length < 2 || clipNumbers.length > 4) {
-    bad(`🎬 短影音標記須 2-4 支，實為 ${clipNumbers.length}`)
+  // 2026-07-31 用戶定案：短影音改成**錄完在逐字稿上標**，不在寫稿階段標。
+  // 理由是寫稿時挑的段落沒重點——真正能獨立成片的是實際講出來的那一段，
+  // 逐字稿有時間碼、剪輯直接照切，寫稿階段標等於憑空猜。
+  // 所以 draft 允許 0 支；有標就仍要 2-4 支且編號連續成對（避免標一半）。
+  if (clipNumbers.length === 0) {
+    ok('🎬 0 支（本階段不標；依 short-video-tagging.md 錄完在逐字稿標）')
+  } else if (clipNumbers.length < 2 || clipNumbers.length > 4) {
+    bad(`🎬 有標就須 2-4 支，實為 ${clipNumbers.length}`)
   } else ok(`🎬 ${clipNumbers.length} 支`)
   const expectedNumbers = clipNumbers.map((_, index) => index + 1)
   if (!clipNumbers.every((number, index) => number === expectedNumbers[index])) {

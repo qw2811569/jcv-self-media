@@ -1,15 +1,19 @@
 #!/usr/bin/env node
+// check-all 的 required-artifact wiring 測試。
+//
+// 為什麼 fixture 是 hermetic 的：原版把整包真 tools/、真 ep39/、真 ep41 artifact
+// 與父 repo 的 node_modules／.tmp 都 link 進來，所以 ep39 散文自己的違規與外層
+// tracking-universe 的新鮮度都會計進總數，`FAIL: 1/N` 從 commit 當下就不可能過。
+// 現在只複製 check-all.mjs 進 temp 樹的 podcast/tools/——check-all.mjs 的 podcastDir
+// 是從腳本自身位置推的，所以它 spawn 的每一支 child gate 都解析到 temp 樹。
+//
+// **stub 清單刻意寫死在 EXPECTED_WED_INVOCATIONS，不從待測 source 掃出來。**
+// 曾經寫過掃 source 的版本，Codex 反證它是 self-fulfilling oracle：把 check-all 裡的
+// 工具名拼錯成 `lint-deliverabl.mjs`，掃描版會照著錯字造替身，測試照樣綠。
+// 從待測物自動生成名稱與數量，邏輯上不可能抓到待測物自己腐爛。
+// 代價是新增 gate 時這張表要一起改——那正是要的 review signal，不是維護負擔。
 import assert from 'node:assert/strict'
-import {
-  copyFileSync,
-  cpSync,
-  mkdirSync,
-  mkdtempSync,
-  readdirSync,
-  rmSync,
-  symlinkSync,
-  writeFileSync,
-} from 'node:fs'
+import { mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -17,100 +21,178 @@ import { spawnSync } from 'node:child_process'
 import test, { after } from 'node:test'
 
 const toolsDir = path.dirname(fileURLToPath(import.meta.url))
-const podcastDir = path.dirname(toolsDir)
-const repoRoot = path.resolve(toolsDir, '../../../..')
+const checkAllSource = path.join(toolsDir, 'ep-deliverables.check-all.mjs')
 const scratch = mkdtempSync(path.join(tmpdir(), 'ep-check-all-cli-'))
 after(() => rmSync(scratch, { recursive: true, force: true }))
 
-function link(source, target, type) {
-  mkdirSync(path.dirname(target), { recursive: true })
-  symlinkSync(source, target, type)
+// slot=wed、ep39、三個 artifact 都在時，check-all 該 spawn 的完整序列（含順序與 argv）。
+// 這張表是照 ep-deliverables.check-all.mjs 逐段讀出來的，不是跑一次抄回來的。
+// `<POD>` 會在比對前替換成 temp podcastDir。
+const EXPECTED_WED_INVOCATIONS = [
+  ['check-ep-deliverables.mjs', 'ep39', '--slot', 'wed'],
+  ['check-roster-coverage.mjs'],
+  ['lint-deliverable.mjs', 'ep39/draft.md'],
+  ['lint-deliverable.mjs', 'ep39/title-and-description.md'],
+  ['check-ep-return-basis.mjs', '--scan', 'stub.json', '--footer', 'stub'],
+  ['check-predicate-parity.mjs'],
+  ['check-market-pack.mjs', 'ep39'],
+  ['check-tracking-universe.mjs'],
+  ['backup-raw.mjs', '--check'],
+  ['check-sector-board.mjs', 'ep39', '--market-pack', '<POD>/ep39/market-pack.json'],
+]
+
+// slot=wed 的總關數。刻意寫死、不從 production source 推導——推導出來的數字
+// 跟被測物同源，「刪掉一關」會變成 1/16 照樣過。組成：
+//   5  週五限定關轉「不適用」（定義鎖定／計分母體／issuance／契約覆蓋／MA20）
+//   5  checks 迴圈（交付物結構／名冊／口播稿 lint／上架文案 lint／報酬口徑）
+//   1  普通股判定 parity
+//   1  大盤 pack（有 pack 就驗，沒有就是「尚未接上」❌）
+//   1  持倉段簽核（ep39 < EP42 → 不適用）
+//   1  十檔股池新鮮度
+//   1  原始證據備份收據
+//   1  族群榜（同大盤 pack）
+//   1  錄音綁定（無音檔 → 不適用）
+// 卡面視覺 QA／卡圖↔資料源／視覺簽核三關需要 ep 目錄裡有 html/png，fixture 沒放，整關不出現。
+const WED_GATE_COUNT = 17
+
+const CALL_LOG_ENV = 'CHECK_ALL_TEST_CALL_LOG'
+
+function stubSource(name, { fail = false } = {}) {
+  // stub 記下 argv 與 cwd。argv 驗 aggregate 怎麼呼叫它；cwd 驗 aggregate 有沒有把
+  // child 放在 podcastDir 下跑——拿掉 production 的 `cwd: podcastDir` 而測試不紅，
+  // 就是漏掉的牙齒。
+  return `import fs from 'node:fs'\n` +
+    `fs.appendFileSync(process.env.${CALL_LOG_ENV}, JSON.stringify(` +
+    `{ script: '${name}', args: process.argv.slice(2), cwd: process.cwd() }) + '\\n')\n` +
+    (fail
+      ? `console.error('STUB FAIL ${name}')\nprocess.exit(1)\n`
+      : `console.log('STUB PASS ${name}')\n`)
 }
 
-function createCase(name, { includeMarketPack, includeSectorBoard }) {
-  const caseRoot = path.join(scratch, name)
-  const isolatedPodcastDir = path.join(caseRoot, 'docs/self-media/podcast')
-  const isolatedToolsDir = path.join(isolatedPodcastDir, 'tools')
-  const isolatedEpisodeDir = path.join(isolatedPodcastDir, 'ep39')
+function createCase(name, {
+  includeMarketPack,
+  includeSectorBoard,
+  includeReturnBasisConfig = true,
+  omitStubs = [],
+  failingStubs = [],
+}) {
+  const podcastDir = path.join(scratch, name, 'podcast')
+  const isolatedTools = path.join(podcastDir, 'tools')
+  const episodeDir = path.join(podcastDir, 'ep39')
+  mkdirSync(isolatedTools, { recursive: true })
+  mkdirSync(episodeDir, { recursive: true })
 
-  mkdirSync(isolatedPodcastDir, { recursive: true })
-  cpSync(toolsDir, isolatedToolsDir, { recursive: true })
-  link(path.join(repoRoot, 'node_modules'), path.join(caseRoot, 'node_modules'), 'dir')
-  link(path.join(repoRoot, '.tmp'), path.join(caseRoot, '.tmp'), 'dir')
-  link(path.join(podcastDir, 'data'), path.join(isolatedPodcastDir, 'data'), 'dir')
-  link(
-    path.join(podcastDir, 'voice-profile-奎叔.md'),
-    path.join(isolatedPodcastDir, 'voice-profile-奎叔.md'),
-    'file',
-  )
-  mkdirSync(path.join(isolatedPodcastDir, '.cache'))
-
-  for (const episode of ['ep32', 'ep34', 'ep36', 'ep38', 'ep40']) {
-    link(path.join(podcastDir, episode), path.join(isolatedPodcastDir, episode), 'dir')
-  }
-
-  mkdirSync(isolatedEpisodeDir)
-  for (const entry of readdirSync(path.join(podcastDir, 'ep39'), { withFileTypes: true })) {
-    if (entry.name.endsWith('.mp3')) continue
-    const source = path.join(podcastDir, 'ep39', entry.name)
-    const target = path.join(isolatedEpisodeDir, entry.name)
-    if (entry.isDirectory()) cpSync(source, target, { recursive: true })
-    else copyFileSync(source, target)
-  }
-
-  if (includeMarketPack) {
-    link(
-      path.join(podcastDir, 'ep41/market-pack.json'),
-      path.join(isolatedEpisodeDir, 'market-pack.json'),
-      'file',
-    )
-  }
-  if (includeSectorBoard) {
-    link(
-      path.join(podcastDir, 'ep41/sector-board.json'),
-      path.join(isolatedEpisodeDir, 'sector-board.json'),
-      'file',
-    )
-  }
-
-  const asOf = new Intl.DateTimeFormat('sv-SE', {
-    timeZone: 'Asia/Taipei',
-    dateStyle: 'short',
-  }).format(new Date())
-  const trackingDir = path.join(caseRoot, 'docs/podcast')
-  mkdirSync(trackingDir, { recursive: true })
   writeFileSync(
-    path.join(trackingDir, 'tracking-universe.md'),
-    `---
-last_updated: ${asOf}
-last_reviewed: ${asOf}
-reviewed_by: cli-fixture
-content_hash: cli-fixture-v1
-reviewed_roster_hash: cli-fixture-v1
----
-
-# CLI fixture
-
-event_horizon: 2099-12-31
-`,
+    path.join(isolatedTools, 'ep-deliverables.check-all.mjs'),
+    readFileSync(checkAllSource, 'utf8'),
   )
+  for (const [script] of EXPECTED_WED_INVOCATIONS) {
+    if (omitStubs.includes(script)) continue
+    writeFileSync(path.join(isolatedTools, script), stubSource(script, {
+      fail: failingStubs.includes(script),
+    }))
+  }
 
-  return { isolatedPodcastDir, isolatedToolsDir }
+  // 只放讓各「不適用」分支成立所需的最小檔案。
+  // return-basis.config.json 不能省——沒有它 slot=wed 會走 __missing_config__ 恆 false，
+  // 多一關紅就測不到「只有目標關紅」。
+  writeFileSync(path.join(episodeDir, 'draft.md'), '非投資建議\n')
+  writeFileSync(path.join(episodeDir, 'title-and-description.md'), '非投資建議\n')
+  if (includeReturnBasisConfig) {
+    writeFileSync(
+      path.join(episodeDir, 'return-basis.config.json'),
+      JSON.stringify({ scan: 'stub.json', footer: 'stub' }),
+    )
+  }
+  if (includeMarketPack) writeFileSync(path.join(episodeDir, 'market-pack.json'), '{}')
+  if (includeSectorBoard) writeFileSync(path.join(episodeDir, 'sector-board.json'), '{}')
+
+  const callLog = path.join(scratch, name, 'calls.jsonl')
+  writeFileSync(callLog, '')
+  return { podcastDir, isolatedTools, callLog }
 }
 
-function runMissingWedArtifact(name, options) {
-  const { isolatedPodcastDir, isolatedToolsDir } = createCase(name, options)
-  const checker = path.join(isolatedToolsDir, 'ep-deliverables.check-all.mjs')
-  const result = spawnSync(process.execPath, [checker, 'ep39', '--slot', 'wed'], {
-    cwd: isolatedPodcastDir,
-    encoding: 'utf8',
-    timeout: 30_000,
+function runWedCase(name, options) {
+  const { podcastDir, isolatedTools, callLog } = createCase(name, options)
+  const result = spawnSync(
+    process.execPath,
+    [path.join(isolatedTools, 'ep-deliverables.check-all.mjs'), 'ep39', '--slot', 'wed'],
+    {
+      // 刻意從 podcastDir **外面**啟動。從裡面啟動的話，child 就算沒被 chdir 也會
+      // 剛好在對的地方，production 的 `cwd: podcastDir` 被拿掉時測試不會紅。
+      cwd: scratch,
+      encoding: 'utf8',
+      timeout: 30_000,
+      env: { ...process.env, [CALL_LOG_ENV]: callLog },
+    },
+  )
+  // macOS 的 /var/folders 有 /private realpath；check-all 的 podcastDir 是從
+  // import.meta.url 解出來的（已 realpath），測試這邊拿到的是原路徑，兩種都要正規化。
+  // 長的先替換：先換掉短的 /var/... 會把 /private/var/... 切成 `/private<POD>`，長的就對不上了。
+  const roots = [...new Set([podcastDir, realpathSync(podcastDir)])].sort((a, b) => b.length - a.length)
+  const norm = (v) => roots.reduce((s, root) => s.split(root).join('<POD>'), v)
+  const logged = readFileSync(callLog, 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l))
+  return {
+    ...result,
+    all: `${result.stdout}${result.stderr}`,
+    calls: logged.map((e) => [e.script, ...e.args.map(norm)]),
+    cwds: [...new Set(logged.map((e) => norm(e.cwd)))],
+  }
+}
+
+const expect = (...scripts) => EXPECTED_WED_INVOCATIONS.filter((inv) => scripts.includes(inv[0]))
+
+test('三個 artifact 都在時全過，且逐項呼叫的工具與 argv 都對', () => {
+  const result = runWedCase('all-present', { includeMarketPack: true, includeSectorBoard: true })
+
+  assert.equal(result.status, 0, result.all)
+  assert.match(result.all, new RegExp(`^PASS: ${WED_GATE_COUNT}/${WED_GATE_COUNT} 關全過$`, 'm'))
+  // 完整 invocation snapshot：工具名拼錯、argv 指錯檔、少呼叫一支、多呼叫一支，都會在這裡爆。
+  assert.deepEqual(result.calls, EXPECTED_WED_INVOCATIONS)
+  // 每一支 child 都必須在 podcastDir 下跑。相對路徑 argv（ep39/draft.md）全靠這個。
+  assert.deepEqual(result.cwds, ['<POD>'])
+})
+
+test('child gate 存在但執行失敗時要判紅，並把它的輸出帶出來', () => {
+  // 其餘案的替身全部 exit 0，所以 production run() 的 catch（ok:false）沒被走到——
+  // 把那裡改成 ok:true（child 失敗也放行）其餘案全綠。
+  const result = runWedCase('child-fails', {
+    includeMarketPack: true,
+    includeSectorBoard: true,
+    failingStubs: ['check-roster-coverage.mjs'],
   })
-  return { ...result, all: `${result.stdout}${result.stderr}` }
-}
+
+  assert.equal(result.status, 1, result.all)
+  assert.match(result.all, /STUB FAIL check-roster-coverage/)
+  assert.match(
+    result.all,
+    new RegExp(`^FAIL: 1/${WED_GATE_COUNT} 關未過 — 名冊 × 卡面最後一頁雙向覆蓋$`, 'm'),
+  )
+  // 一支 gate 紅不該讓後面的 gate 不跑
+  assert.deepEqual(result.calls, EXPECTED_WED_INVOCATIONS)
+})
+
+test('缺 return-basis.config.json 時報酬口徑要判紅，不是靜默跳過', () => {
+  // 週三集沒有這份 config 等於「報酬口徑那關沒跑」。production 走 __missing_config__
+  // 恆 false 擋掉；把那個分支停用，其餘案因為永遠有 config 所以全綠。
+  const result = runWedCase('no-return-basis-config', {
+    includeMarketPack: true,
+    includeSectorBoard: true,
+    includeReturnBasisConfig: false,
+  })
+
+  assert.equal(result.status, 1, result.all)
+  assert.match(result.all, /週三集必須有 ep39\/return-basis\.config\.json/)
+  assert.match(
+    result.all,
+    new RegExp(`^FAIL: 1/${WED_GATE_COUNT} 關未過 — 報酬口徑（除權息還原＋footer 實餵驗證）$`, 'm'),
+  )
+  // 沒 config 就不該去呼叫那支 checker
+  assert.ok(!result.calls.some(([s]) => s === 'check-ep-return-basis.mjs'), JSON.stringify(result.calls))
+})
 
 test('missing required market-pack is explicitly BLOCKED by the CLI', () => {
-  const result = runMissingWedArtifact('market-pack-missing', {
+  const result = runWedCase('market-pack-missing', {
     includeMarketPack: false,
     includeSectorBoard: true,
   })
@@ -118,11 +200,28 @@ test('missing required market-pack is explicitly BLOCKED by the CLI', () => {
   assert.equal(result.status, 1, result.all)
   assert.match(result.all, /❌ 大盤 pack（尚未接上）/)
   assert.match(result.all, /✅ 族群榜（候選源／母體 code-set／領軍證據／斷言 parity）/)
-  assert.match(result.all, /FAIL: 1\/\d+ 關未過 — 大盤 pack（尚未接上）/)
+  // 錨整行 + 寫死關數：同時鎖「失敗清單只有目標關」「兄弟關不在裡面」「沒有人偷刪關」
+  assert.match(
+    result.all,
+    new RegExp(`^FAIL: 1/${WED_GATE_COUNT} 關未過 — 大盤 pack（尚未接上）$`, 'm'),
+  )
+  // 缺 pack 時 check-market-pack 不該被呼叫；check-sector-board 也不該再帶 --market-pack
+  assert.deepEqual(result.calls, [
+    ...expect(
+      'check-ep-deliverables.mjs',
+      'check-roster-coverage.mjs',
+      'lint-deliverable.mjs',
+      'check-ep-return-basis.mjs',
+      'check-predicate-parity.mjs',
+      'check-tracking-universe.mjs',
+      'backup-raw.mjs',
+    ),
+    ['check-sector-board.mjs', 'ep39'],
+  ])
 })
 
 test('missing required sector-board is explicitly BLOCKED by the CLI', () => {
-  const result = runMissingWedArtifact('sector-board-missing', {
+  const result = runWedCase('sector-board-missing', {
     includeMarketPack: true,
     includeSectorBoard: false,
   })
@@ -130,5 +229,52 @@ test('missing required sector-board is explicitly BLOCKED by the CLI', () => {
   assert.equal(result.status, 1, result.all)
   assert.match(result.all, /❌ 族群榜（尚未接上）/)
   assert.match(result.all, /✅ 大盤 pack（廣度對帳／法人 identity／交叉驗）/)
-  assert.match(result.all, /FAIL: 1\/\d+ 關未過 — 族群榜（尚未接上）/)
+  assert.match(
+    result.all,
+    new RegExp(`^FAIL: 1/${WED_GATE_COUNT} 關未過 — 族群榜（尚未接上）$`, 'm'),
+  )
+  assert.deepEqual(
+    result.calls,
+    expect(
+      'check-ep-deliverables.mjs',
+      'check-roster-coverage.mjs',
+      'lint-deliverable.mjs',
+      'check-ep-return-basis.mjs',
+      'check-predicate-parity.mjs',
+      'check-market-pack.mjs',
+      'check-tracking-universe.mjs',
+      'backup-raw.mjs',
+    ),
+  )
+})
+
+test('child gate 工具本身不存在時要判紅並點名，不能當作沒這關', () => {
+  // 這一案存在的理由：其餘四案每支工具都有替身，check-all 的「工具不存在」分支
+  // 從來沒被走到——把那行的 false 改成 true（缺工具卻放行）四案全都照樣綠。
+  // repo 現在真的有 11 支 child tool 沒進版控，這條分支是唯一擋得住的東西。
+  const result = runWedCase('tool-missing', {
+    includeMarketPack: true,
+    includeSectorBoard: true,
+    omitStubs: ['check-roster-coverage.mjs'],
+  })
+
+  assert.equal(result.status, 1, result.all)
+  assert.match(result.all, /工具不存在：check-roster-coverage\.mjs/)
+  assert.match(
+    result.all,
+    new RegExp(`^FAIL: 1/${WED_GATE_COUNT} 關未過 — 名冊 × 卡面最後一頁雙向覆蓋$`, 'm'),
+  )
+})
+
+test('兩個 required artifact 都缺時，兩關都要點名，不是只報第一個', () => {
+  const result = runWedCase('both-missing', {
+    includeMarketPack: false,
+    includeSectorBoard: false,
+  })
+
+  assert.equal(result.status, 1, result.all)
+  assert.match(
+    result.all,
+    new RegExp(`^FAIL: 2/${WED_GATE_COUNT} 關未過 — 大盤 pack（尚未接上）、族群榜（尚未接上）$`, 'm'),
+  )
 })

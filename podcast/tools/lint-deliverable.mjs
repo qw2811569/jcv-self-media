@@ -53,10 +53,47 @@ function loadBannedMetaphors() {
     .filter((e) => e.term.length >= 2);
 }
 
-const WEEKDAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
-function weekdayOf(iso) {
+// 中英兩種星期都是合法輸出。依據 card-format-system.md §E.1（2026-07-17 LOCK）：
+// `(Thu)`／`(Fri)`／`星期四` 三種都列為合法，LOCK 管的是「程式算出來 vs 手打」，不是語系。
+//
+// 2026-07-30 三方定案（Claude/Codex/Qwen 獨立同意）：這支收雙格式，不改測試去遷就
+// 一度只收 ASCII 的實作——那等於用測試合法化 regression，後果是所有歷史中文星期卡永久判紅，
+// 操作者很快就學會忽略這關。
+//
+// EPISODE-PLAYBOOK.md §8.1 目前記的是「兩支 gate 互斥」的舊狀態（`verify-weekly-scorecard`
+// 要中文、`card-qa-base` 只認英文），真修法列為待排。本次先把 lint 這側收成雙格式；
+// §8.1 與 card-qa-base 那側不在本次範圍。
+const WEEKDAYS_EN = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+const WEEKDAYS_ZH = ['日', '一', '二', '三', '四', '五', '六'];
+// 回傳星期序號；日期本身不存在（2026-02-31）回 null。
+// Date.UTC 會把 2/31 正規化成 3/3，正規化後的星期還可能剛好對——那就變成
+// 「假日期配對的星期」靜默通過。必須 round-trip 比對年月日。
+const WEEKDAY_NAMES = ['sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday'];
+// 「看起來想寫星期、但格式不合法」的後綴。
+// 為什麼要另外抓：合法後綴串用 `*` 只吃得下**連續的合法後綴**，
+// `2026-07-28(Tue)(Tu)` 這種「前面對、後面壞」的第二個會被整個忽略而 exit 0。
+// 一般註記（`（更新）`、`(draft)`）不算——把所有括號都當錯會製造誤報，誤報跟漏報一樣殺 gate。
+function malformedWeekdayTag(rest) {
+  // 中文：字首是 星期／週／禮拜，**而且**緊接著是星期字（或什麼都沒有＝`（星期）`）。
+  // 只看字首會誤殺 `（週報）`、`（週期）`；不收「禮拜」則抓不到 `（禮拜二）`
+  //（ep32/research.md 真的有 `2026-06-26（禮拜五…）`）。
+  const zh = rest.match(/^（(?:星期|週|禮拜)(?:[日一二三四五六][^）]*)?）/);
+  if (zh) return zh[0];
+  // 英文：內容必須是某個星期全名的前綴（≥2 字母）。
+  // 不能用「以三字母縮寫開頭」——那會把 `(Satellite)`、`(Monthly)` 判成星期。
+  const en = rest.match(/^\(([A-Za-z]{2,})\)/);
+  if (en) {
+    const w = en[1].toLowerCase();
+    if (WEEKDAY_NAMES.some((n) => n.startsWith(w))) return en[0];
+  }
+  return null;
+}
+
+function weekdayIndex(iso) {
   const [y, m, d] = iso.split('-').map(Number);
-  return WEEKDAYS[new Date(Date.UTC(y, m - 1, d)).getUTCDay()];
+  const dt = new Date(Date.UTC(y, m - 1, d));
+  if (dt.getUTCFullYear() !== y || dt.getUTCMonth() !== m - 1 || dt.getUTCDate() !== d) return null;
+  return dt.getUTCDay();
 }
 
 const banned = loadBannedMetaphors().filter((e) => !allow.has(e.term));
@@ -77,7 +114,9 @@ for (const file of files) {
     const at = (rule, detail) => findings.push(`${file}:${idx + 1}: [${rule}] ${detail}`);
 
     // 1. LLM 痕跡（公開成品零容忍；內部底稿不該用本 linter）
-    const llm = line.match(/Codex|Qwen|GLM|LLM|三方|雙簽|sign-off|對抗審查/);
+    // 「第三方」是正常財經用詞（第三方報價／第三方數列），裸 /三方/ 會誤報。
+    // 誤報跟漏報一樣會讓人學會忽略 gate（2026-07-30 EP42 圖卡踩到）。
+    const llm = line.match(/Codex|Qwen|GLM|LLM|(?<!第)三方|雙簽|sign-off|對抗審查/);
     if (llm) at('LLM痕跡', llm[0]);
 
     // 2. 尺量詞禁令（「估值三把尺」IP 專名放行）
@@ -100,13 +139,52 @@ for (const file of files) {
     // 只掃顯示文字：HTML 標籤內的屬性（data-source="…-2026-07-28-data.json" 這類檔名）
     // 不是給人看的日期標籤，掃了每張圖卡都會誤報，gate 很快就會被繞過。
     const shown = line.replace(/<[^>]*>/g, ' ');
-    const dateRe = /(\d{4}-\d{2}-\d{2})(?:\(([A-Za-z]{3})\))?/g;
+    // 中文的「星期」前綴可有可無——舊卡有 `（二）`，新卡是 `（星期二）`，兩種都合法。
+    // 後綴用 `*` 吃完整串：只驗第一個的話，`2026-07-28（星期二）(Wed)` 這種
+    // 「前面對、後面再掛一個錯的」會靜默通過。
+    // 英文只認七個真正的縮寫。用 `[A-Za-z]{3}` 的話，台股文案常見的
+    // `(ADR)`、`(ETF)`、`(YoY)`、`(QoQ)`、`(UTC)` 全會被吃成星期後綴而誤報。
+    const SUFFIX = String.raw`\((?:${WEEKDAYS_EN.join('|')})\)|（(?:星期)?[日一二三四五六]）`;
+    const dateRe = new RegExp(String.raw`(\d{4}-\d{2}-\d{2})((?:${SUFFIX})*)`, 'gi');
     let m;
     while ((m = dateRe.exec(shown)) !== null) {
       const inUrl = /https?:\/\/\S*$/.test(shown.slice(0, m.index));
       if (inUrl) continue;
-      if (!m[2]) at('日期', `${m[1]} 缺(Ddd)`);
-      else if (m[2] !== weekdayOf(m[1])) at('日期', `${m[1]} 標(${m[2]})實為(${weekdayOf(m[1])})`);
+      const idx = weekdayIndex(m[1]);
+      if (idx === null) {
+        at('日期', `${m[1]} 不是有效日期`);
+        continue;
+      }
+      const tags = m[2].match(new RegExp(SUFFIX, 'gi')) || [];
+      // 先看緊接在後面的是不是「壞掉的星期後綴」。它可能出現在完全沒有合法後綴時
+      // （`2026-07-28(Tu)`），也可能出現在合法後綴之後（`2026-07-28(Tue)(Tu)`）。
+      // 報「格式錯」不報「缺星期」——後者會叫操作者去「加」一個他其實已經寫了的東西。
+      const malformed = malformedWeekdayTag(shown.slice(dateRe.lastIndex));
+      if (malformed) {
+        at('日期', `${m[1]} 星期後綴格式錯（${malformed}）`);
+        continue;
+      }
+      if (tags.length === 0) {
+        at('日期', `${m[1]} 缺星期（(Ddd) 或（星期X）都可以）`);
+        continue;
+      }
+      if (tags.length > 1) {
+        at('日期', `${m[1]} 掛了 ${tags.length} 個星期後綴（${tags.join('')}）`);
+        continue;
+      }
+      const tag = tags[0];
+      if (tag.startsWith('(')) {
+        // 大小寫不拘：§E.1 的教訓就是同一份卡出現 `(Wed)` 與 `(WED)` 兩套
+        const en = tag.slice(1, -1);
+        if (en.toLowerCase() !== WEEKDAYS_EN[idx].toLowerCase()) {
+          at('日期', `${m[1]} 標(${en})實為(${WEEKDAYS_EN[idx]})`);
+        }
+      } else {
+        const zh = tag.replace(/[（）]|星期/g, '');
+        if (zh !== WEEKDAYS_ZH[idx]) {
+          at('日期', `${m[1]} 標（${zh}）實為（${WEEKDAYS_ZH[idx]}）`);
+        }
+      }
     }
 
     // 7. 命令句速檢（voice §9 不命令）

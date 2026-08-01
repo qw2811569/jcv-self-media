@@ -8,6 +8,7 @@ import { pathToFileURL } from 'node:url'
 import { chromium } from 'playwright'
 
 import {
+  cardDateLabel,
   dateLabel,
   episodeContext,
   loadScorecardData,
@@ -138,7 +139,7 @@ function eventHtml(row) {
     if (event.date_label !== dateLabel(event.date)) {
       throw new Error(`${row.code} event date_label 錯誤：${event.date_label}`)
     }
-    return `<div class="event"><b>${escapeHtml(event.date_label)}</b> ${escapeHtml(event.type_label)} ${event.cash_dividend_per_share.toFixed(2)} 元｜單次殖利率 ${event.event_yield_pct.toFixed(2)}%</div>`
+    return `<div class="event"><b>${cardDateLabel(event.date)}</b> ${escapeHtml(event.type_label)} ${event.cash_dividend_per_share.toFixed(2)} 元｜單次殖利率 ${event.event_yield_pct.toFixed(2)}%</div>`
   }).join('')
 }
 
@@ -197,7 +198,7 @@ const worst = [...allRows].sort((left, right) => left.cumulative.display_return_
 const weekWindowLabel = buildWeekWindowLabel(data.window)
 
 const groupsHtml = groups.map((group) => `<section class="grp">
-  <div class="gh"><span class="gt">${escapeHtml(group.title)}</span><span class="gp">貼文 ${dateLabel(group.post_date)}</span></div>
+  <div class="gh"><span class="gt">${escapeHtml(group.title)}</span><span class="gp">貼文 ${cardDateLabel(group.post_date)}</span></div>
   <div class="gsrc">${escapeHtml(group.source_label)}</div>
   ${group.rows.map(rowHtml).join('')}
 </section>`).join('')
@@ -208,13 +209,13 @@ const exitedHtml = exitedRows.length ? `<section class="settled">
     if (!/^\d{4,5}$/.test(String(row.code)) || !Number.isFinite(row.final_return_pct)) {
       throw new Error(`exited row 不合法：${JSON.stringify(row)}`)
     }
-    const settledLabel = row.settled_on_label ?? dateLabel(row.settled_on)
-    if (settledLabel !== dateLabel(row.settled_on)) {
-      throw new Error(`${row.code} settled_on_label 錯誤：${settledLabel}`)
+    const storedSettledLabel = row.settled_on_label ?? dateLabel(row.settled_on)
+    if (storedSettledLabel !== dateLabel(row.settled_on)) {
+      throw new Error(`${row.code} settled_on_label 錯誤：${storedSettledLabel}`)
     }
     const reason = String(row.removal_summary ?? '').trim()
     const reasonHtml = reason ? `<div class="srw">${escapeHtml(reason)}</div>` : ''
-    return `<div class="sr" data-exited-code="${row.code}" data-final-return="${row.final_return_pct.toFixed(2)}"><span><b>${escapeHtml(row.name)}</b> ${row.code}</span><span>${escapeHtml(settledLabel)} 結算</span><strong class="${row.final_return_pct >= 0 ? 'up' : 'down'}">${pct(row.final_return_pct)}%</strong></div>${reasonHtml}`
+    return `<div class="sr" data-exited-code="${row.code}" data-final-return="${row.final_return_pct.toFixed(2)}"><span><b>${escapeHtml(row.name)}</b> ${row.code}</span><span>${cardDateLabel(row.settled_on)} 結算</span><strong class="${row.final_return_pct >= 0 ? 'up' : 'down'}">${pct(row.final_return_pct)}%</strong></div>${reasonHtml}`
   }).join('')}
 </section>` : ''
 
@@ -268,7 +269,7 @@ body{background:#cfc8ba;font-family:"Noto Sans TC Local","PingFang TC",sans-seri
 .lg2{font-weight:500;font-size:13px;color:${C.micro};letter-spacing:.3px;margin-top:4px;line-height:1.35}
 </style></head><body>
 <div class="card" data-episode="${episode.label}" data-source="${escapeHtml(artifact.name)}"><div class="layer">
-  <div class="eb" data-week-window="${data.window.week_start}/${data.window.end}">隔日開盤起算 ｜ 重複點名只算最早那次 ｜ 除權息還原 ｜ 本週 ${weekWindowLabel} ｜ 截至 ${escapeHtml(data.window.end_label)}</div>
+  <div class="eb" data-week-window="${data.window.week_start}/${data.window.end}">隔日開盤起算 ｜ 重複點名只算最早那次 ｜ 除權息還原 ｜ 本週 ${weekWindowLabel} ｜ 截至 ${cardDateLabel(data.window.end)}</div>
   <div class="title">每週對帳單</div>
   <div class="summary"><b>累計 ${cumulativeUp} 紅 ${cumulativeDown} 綠</b> · 本週 ${weeklyUp} 紅 ${weeklyDown} 綠 · 最強 ${escapeHtml(best.name)} ${pct(best.cumulative.display_return_pct)} / 最弱 ${escapeHtml(worst.name)} ${pct(worst.cumulative.display_return_pct)}</div>
   <div class="hr"></div>
@@ -359,11 +360,13 @@ async function renderCard() {
         }
       }
 
-      const zhWeekday = ['日', '一', '二', '三', '四', '五', '六']
-      const datePairs = [...document.body.innerText.matchAll(/(20\d{2}-\d{2}-\d{2})（星期([日一二三四五六])）/g)]
+      const datePairs = [...document.body.innerText.matchAll(/(20\d{2}-\d{2}-\d{2})\(([A-Za-z]{3})\)/g)]
       for (const [, date, shown] of datePairs) {
-        const actual = zhWeekday[new Date(`${date}T12:00:00+08:00`).getDay()]
-        if (shown !== actual) throw new Error(`weekday mismatch ${date}: 星期${shown} != 星期${actual}`)
+        const actual = new Date(`${date}T12:00:00+08:00`).toLocaleDateString(
+          'en-US',
+          { weekday: 'short', timeZone: 'Asia/Taipei' },
+        )
+        if (shown !== actual) throw new Error(`weekday mismatch ${date}: ${shown} != ${actual}`)
       }
       if (!datePairs.length) throw new Error('no full date weekday label found')
 

@@ -6,6 +6,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 
 import {
+  cardDateLabel,
   dateLabel,
   episodeContext,
   loadScorecardData,
@@ -241,9 +242,10 @@ if (exitedRows.length > 0) {
 }
 
 let dateLabelsChecked = 0
-for (const match of html.matchAll(/(20\d{2}-\d{2}-\d{2})（星期[日一二三四五六]）/g)) {
+for (const match of html.matchAll(/(20\d{2}-\d{2}-\d{2})(?:\(([A-Za-z]{3})\)|（(星期[日一二三四五六])）)/g)) {
   dateLabelsChecked += 1
-  if (match[0] !== dateLabel(match[1])) throw new Error(`星期錯誤：${match[0]}`)
+  const expected = match[2] ? cardDateLabel(match[1]) : dateLabel(match[1])
+  if (match[0] !== expected) throw new Error(`星期錯誤：${match[0]}，應為 ${expected}`)
 }
 if (dateLabelsChecked === 0) throw new Error('HTML 沒有完整西元年＋星期標籤')
 if (data.window.week_start_label !== dateLabel(data.window.week_start)) {
@@ -253,7 +255,9 @@ if (data.window.end_label !== dateLabel(data.window.end)) {
   throw new Error('JSON end_label 與日期重算不一致')
 }
 if (!csvText.includes(data.window.week_start)) throw new Error('CSV 缺週起點')
-if (!html.includes(data.window.end_label)) throw new Error('HTML 缺完整截止日與星期')
+if (!html.includes(data.window.end_label) && !html.includes(cardDateLabel(data.window.end))) {
+  throw new Error('HTML 缺完整截止日與星期')
+}
 
 const forbiddenTerms = [
   ['Co', 'dex'].join(''),

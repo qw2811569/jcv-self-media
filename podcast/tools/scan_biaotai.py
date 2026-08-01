@@ -15,9 +15,9 @@
    - 價量用 TWSE MI_INDEX、TPEx dailyQuotes；上市對加權 FMTQIK、上櫃
      對櫃買 tradingIndex。只收四碼普通股，收盤至少 5 元、週日均成交額
      至少新台幣 0.5 億元。
-   - 除權息用上市 MI_INDEX 的 X 旗標加 t187ap45_L 金額、上櫃
-     tpex_exright_prepost；金額無法核對即 corporate_action_verified=false，
-     不得觸發。所有日期由 YYYY-MM-DD 經 datetime 轉換，禁止手算時間戳。
+   - 除權息用上市 TWT49U/TWT49UDetail、上櫃 tpex_exright_prepost 逐事件還原；
+     MI_INDEX 的 X 只是無比價記號，不得把停牌後恢復交易誤當除權息。
+     所有日期由 YYYY-MM-DD 經 datetime 轉換，禁止手算時間戳。
 
 2. 純訊號入榜（節目是否講過不參與 eligibility）
    - F>=500 張、T>=500 張、q=min(F/ADV,T/ADV)>=0.02，且最後兩個交易日
@@ -90,21 +90,22 @@ from typing import Any, Callable, Iterable
 from zoneinfo import ZoneInfo
 
 
-RULE_VERSION = "v2-2026-07-21"
+RULE_VERSION = "v2-2026-07-29"
+# 所有價格衍生指標中最長的回看窗（交易日）。公司行動的取數範圍必須 ≥ 這個數字。
+# 目前最長的是 MA20；加 ma60／布林／RSI／年線時**必須同步調大**，
+# 否則會重演 2026-07-26 的上櫃 178 檔漏還原（回看窗 20 天但只抓觀察窗 5 天）。
+MAX_LOOKBACK_DAYS = 20
 USER_AGENT = {"User-Agent": "Mozilla/5.0 (biaotai-v2; official-market-data)"}
 WEEKDAY_EN = ("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun")
 WEEKDAY_ZH = ("一", "二", "三", "四", "五", "六", "日")
-INDUSTRY_NAMES = {
-    "01": "水泥", "02": "食品", "03": "塑膠", "04": "紡織纖維",
-    "05": "電機機械", "06": "電器電纜", "08": "玻璃陶瓷", "09": "造紙",
-    "10": "鋼鐵", "11": "橡膠", "12": "汽車", "14": "建材營造",
-    "15": "航運", "16": "觀光餐旅", "17": "金融保險", "18": "貿易百貨",
-    "19": "綜合", "20": "其他", "21": "化學", "22": "生技醫療",
-    "23": "油電燃氣", "24": "半導體", "25": "電腦及週邊設備", "26": "光電",
-    "27": "通信網路", "28": "電子零組件", "29": "電子通路", "30": "資訊服務",
-    "31": "其他電子", "32": "文化創意", "33": "農業科技", "34": "電子商務",
-    "35": "綠能環保", "36": "數位雲端", "37": "運動休閒", "38": "居家生活",
-}
+_TAXONOMY_PATH = Path(__file__).resolve().parent.parent / "data" / "sector-taxonomy.json"
+try:
+    with _TAXONOMY_PATH.open(encoding="utf-8") as _taxonomy_handle:
+        INDUSTRY_NAMES = json.load(_taxonomy_handle)["official_industry_fallback"]["names"]
+except (FileNotFoundError, KeyError) as _taxonomy_error:
+    raise SystemExit(
+        f"找不到官方產業 fallback {_TAXONOMY_PATH}；不得讓 JS/Python 各自維護一份 map"
+    ) from _taxonomy_error
 
 
 class DataAbort(RuntimeError):
@@ -151,6 +152,13 @@ def roc_compact_to_iso(value: Any) -> str | None:
     return f"{int(digits[:3]) + 1911:04d}-{digits[3:5]}-{digits[5:7]}"
 
 
+def roc_chinese_to_iso(value: Any) -> str | None:
+    match = re.fullmatch(r"\s*(\d{3})年(\d{2})月(\d{2})日\s*", str(value or ""))
+    if not match:
+        return None
+    return f"{int(match.group(1)) + 1911:04d}-{match.group(2)}-{match.group(3)}"
+
+
 def strip_html(value: Any) -> str:
     return re.sub(r"<[^>]+>", "", str(value if value is not None else "")).strip()
 
@@ -166,8 +174,96 @@ def number(value: Any) -> float | None:
     return parsed if math.isfinite(parsed) else None
 
 
+def first_number(value: Any) -> float | None:
+    """取含單位字串中的第一個數字，例如 `0.12 元／股`。"""
+    match = re.search(r"-?[\d,]+(?:\.\d+)?", strip_html(value))
+    return number(match.group(0)) if match else None
+
+
+def event_date(event: dict[str, Any]) -> date | None:
+    raw = str(event.get("date", ""))[:10]
+    try:
+        return date.fromisoformat(raw)
+    except ValueError:
+        return None
+
+
+def return_window_events(
+    events: Iterable[dict[str, Any]], price_start: date, week_end: date
+) -> list[dict[str, Any]]:
+    """只留基期收盤之後、期末收盤之前（含）的公司行動。
+
+    MA20 需要更長的 action window，但那個長窗不能直接拿來算本段報酬。
+    EP41 重現：基期 2026-07-24(Fri)，若把 2026-07-20(Mon) 的配股也算進去，
+    青雲 5386 會由 raw -15.91% 被假還原成 +26.72%。
+    """
+    return sorted(
+        (
+            event for event in events
+            if (day := event_date(event)) is not None and price_start < day <= week_end
+        ),
+        key=lambda event: str(event["date"]),
+    )
+
+
+def adjusted_total_return_pct(
+    start_close: float, end_close: float, events: Iterable[dict[str, Any]]
+) -> float:
+    """除權息還原總報酬；多事件依日期序累乘持股、累計現金流。
+
+    單一純現金事件退化為 (P1 + cash) / P0 - 1；
+    含配股退化為 (P1 * (1 + stock_ratio) + cash) / P0 - 1。
+    現增假設按原持股比例參與：認購款列負現金流、取得的新股列入期末持股。
+    """
+    shares = 1.0
+    cashflow = 0.0
+    for event in sorted(events, key=lambda item: str(item.get("date", ""))):
+        held_before = shares
+        cash = float(event.get("cash_dividend", 0.0) or 0.0)
+        stock_ratio = float(event.get("stock_dividend_ratio", 0.0) or 0.0)
+        subscription_ratio = float(event.get("subscription_ratio", 0.0) or 0.0)
+        subscription_price = float(event.get("subscription_price", 0.0) or 0.0)
+        cashflow += held_before * cash
+        cashflow -= held_before * subscription_ratio * subscription_price
+        shares = held_before * (1.0 + stock_ratio + subscription_ratio)
+    return ((end_close * shares + cashflow) / start_close - 1.0) * 100.0
+
+
+# 普通股判定規則改讀共享宣告檔（R32 三方定案：規則檔＋parity gate＋canary）。
+# 不在這裡手刻，也不被 JS subprocess 呼叫——兩邊各自實作但同讀這份，
+# 等價性由 tools/check-predicate-parity.mjs 對當日完整母體機械證明。
+_RULE_PATH = Path(__file__).resolve().parent.parent / "data" / "ordinary-share-rule.json"
+try:
+    with _RULE_PATH.open(encoding="utf-8") as _fh:
+        ORDINARY_RULE = json.load(_fh)
+except FileNotFoundError as _e:  # 規則檔是硬相依，缺了不得用預設值繼續
+    raise SystemExit(f"找不到普通股規則檔 {_RULE_PATH}；不得用寫死的預設值繼續") from _e
+
+ORDINARY_CODE_RE = re.compile(ORDINARY_RULE["conditions"]["code_pattern"])
+EXCLUDED_INDUSTRY_CODES = set(ORDINARY_RULE["conditions"]["excluded_industry_codes"])
+# 舊名保留給既有引用；值來自規則檔不再寫死
+DEPOSITARY_RECEIPT_INDUSTRY = next(iter(EXCLUDED_INDUSTRY_CODES), "91")
+
+
 def is_common_stock(stock_id: str) -> bool:
+    """四碼數字。注意這只是**字形**判斷，擋不掉 TDR——TDR 也是四碼（91xx）。
+
+    真正的證券類型判斷要配 `is_ordinary_share()`（需要官方公司基本資料的產業別）。
+    """
     return bool(re.fullmatch(r"[1-9]\d{3}", stock_id))
+
+
+def is_ordinary_share(stock_id: str, company: dict[str, str] | None) -> bool:
+    """普通股判斷：四碼字形 + 官方產業別不是存託憑證。
+
+    company 來自 fetch_company_maps（TWSE t187ap03_L／TPEx mopsfin_t187ap03_O）。
+    查不到公司基本資料就不算普通股——寧可漏收也不要把非普通股放進全市場排名。
+    """
+    if not ORDINARY_CODE_RE.fullmatch(stock_id):
+        return False
+    if ORDINARY_RULE["conditions"].get("must_exist_in_official_master") and not company:
+        return False
+    return str(company.get("industry_code", "")).strip() not in EXCLUDED_INDUSTRY_CODES
 
 
 def clamp(value: float, low: float = 0.0, high: float = 1.0) -> float:
@@ -478,16 +574,22 @@ def fetch_benchmarks(
     }
 
 
-def fetch_company_maps(fetcher: OfficialFetcher) -> dict[str, dict[str, dict[str, str]]]:
+def fetch_company_maps(
+    fetcher: OfficialFetcher, as_of: date
+) -> dict[str, dict[str, dict[str, str]]]:
     twse_url = "https://openapi.twse.com.tw/v1/opendata/t187ap03_L"
     tpex_url = "https://www.tpex.org.tw/openapi/v1/mopsfin_t187ap03_O"
+    recent_url = "https://www.twse.com.tw/rwd/zh/company/newlisting?response=json"
     twse = fetcher.json(
         "TWSE company profile", twse_url, "twse_ind.json", max_age_seconds=21_600
     )
     tpex = fetcher.json(
         "TPEx company profile", tpex_url, "tpex_ind.json", max_age_seconds=21_600
     )
-    return {
+    recent = fetcher.json(
+        "TWSE recent listings", recent_url, "twse_newlisting.json", max_age_seconds=21_600
+    )
+    companies = {
         "上市": {
             str(row.get("公司代號", "")).strip(): {
                 "name": str(row.get("公司簡稱", "")).strip(),
@@ -505,50 +607,141 @@ def fetch_company_maps(fetcher: OfficialFetcher) -> dict[str, dict[str, dict[str
             if is_common_stock(str(row.get("SecuritiesCompanyCode", "")).strip())
         },
     }
+    fields = recent.get("fields") or ((recent.get("tables") or [{}])[0].get("fields") or [])
+    rows = recent.get("data") or ((recent.get("tables") or [{}])[0].get("data") or [])
+    try:
+        code_idx = fields.index("公司代號")
+        name_idx = fields.index("公司簡稱")
+        date_idx = fields.index("股票上市買賣日期")
+    except ValueError as exc:
+        raise DataAbort(f"TWSE recent listings 欄位不完整：{fields}") from exc
+    for row in rows:
+        stock_id = str(row[code_idx] or "").strip()
+        match = re.fullmatch(r"(\d{3})[./](\d{2})[./](\d{2})", str(row[date_idx] or "").strip())
+        listed_at = (
+            date(int(match.group(1)) + 1911, int(match.group(2)), int(match.group(3)))
+            if match else None
+        )
+        if (
+            is_common_stock(stock_id)
+            and listed_at
+            and listed_at <= as_of
+            and stock_id not in companies["上市"]
+        ):
+            companies["上市"][stock_id] = {
+                "name": str(row[name_idx] or "").strip(),
+                "industry_code": "",
+                "master_source": "TWSE recent listings",
+                "listed_at": listed_at.isoformat(),
+            }
+    return companies
 
 
 def fetch_corporate_actions(
-    fetcher: OfficialFetcher, price_start: date, week_end: date
-) -> tuple[dict[str, tuple[float, float]], dict[str, list[dict[str, Any]]]]:
-    twse_url = "https://openapi.twse.com.tw/v1/opendata/t187ap45_L"
+    fetcher: OfficialFetcher, action_start: date, week_end: date
+) -> tuple[dict[str, tuple[float, float]], dict[str, list[dict[str, Any]]], dict[str, Any]]:
+    """公司行動取數。
+
+    action_start 必須是**所有下游指標中最長回看窗的起點**，不是觀察窗起點。
+
+    2026-07-26 教訓：這裡原本收 price_start（觀察窗前一日），但 MA20 回看 20 個交易日，
+    所以上櫃股在觀察窗之外、回看窗之內的除息全部被濾掉。實測 EP40 有 178 檔上櫃漏還原、
+    其中 21 檔「破月線」判定是假的（信驊 5274 月線被高估 517 元），而
+    ma20_adjust_verified 因為 all([]) 的 vacuous truth 全部宣稱 true。
+
+    第三個回傳值是來源自身的日期覆蓋範圍：TPEx openapi 只回溯約六週，
+    蓋不滿回看窗時下游必須輸出 unknown，不得宣稱 verified。
+    """
+    twse_url = (
+        "https://www.twse.com.tw/rwd/zh/exRight/TWT49U"
+        f"?startDate={compact(action_start)}&endDate={compact(week_end)}&response=json"
+    )
     tpex_url = "https://www.tpex.org.tw/openapi/v1/tpex_exright_prepost"
-    listed_rows = fetcher.json(
-        "TWSE dividend allocation", twse_url, "twse_div.json", max_age_seconds=21_600
+    listed_body = fetcher.json(
+        "TWSE historical ex-right/ex-dividend",
+        twse_url,
+        f"twse_exright_{compact(action_start)}_{compact(week_end)}.json",
     )
     tpex_rows = fetcher.json(
         "TPEx ex-right/ex-dividend", tpex_url, "tpex_prepost.json", max_age_seconds=21_600
     )
-    listed_amounts: dict[str, tuple[float, float]] = {}
-    for row in listed_rows:
-        stock_id = str(row.get("公司代號", "")).strip()
+    listed_fields = listed_body.get("fields") or []
+    required = (
+        "資料日期",
+        "股票代號",
+        "權值+息值",
+        "權/息",
+        "詳細資料",
+    )
+    try:
+        listed_idx = {name: listed_fields.index(name) for name in required}
+    except ValueError as exc:
+        raise DataAbort(f"TWSE TWT48U 欄位不完整：{listed_fields}") from exc
+    listed_events: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    listed_source_days: list[date] = []
+    for row in listed_body.get("data", []):
+        iso = roc_chinese_to_iso(row[listed_idx["資料日期"]])
+        if not iso:
+            continue
+        action_day = date.fromisoformat(iso)
+        listed_source_days.append(action_day)
+        if not (action_start <= action_day <= week_end):
+            continue
+        stock_id = str(row[listed_idx["股票代號"]] or "").strip()
         if not is_common_stock(stock_id):
             continue
-        cash = sum(
-            number(row.get(field)) or 0.0
-            for field in (
-                "股東配發-盈餘分配之現金股利(元/股)",
-                "股東配發-法定盈餘公積發放之現金(元/股)",
-                "股東配發-資本公積發放之現金(元/股)",
+        action_kind = str(row[listed_idx["權/息"]] or "").strip()
+        cash = number(row[listed_idx["權值+息值"]]) or 0.0
+        stock_ratio = 0.0
+        subscription_ratio = 0.0
+        subscription_price = 0.0
+        if "權" in action_kind:
+            detail_key = str(row[listed_idx["詳細資料"]] or "")
+            detail_parts = re.sub(r"[^\w,.\-]", "", detail_key).split(",")
+            if len(detail_parts) != 2:
+                raise DataAbort(f"TWSE TWT49U 詳細資料 key 不合法：{detail_key}")
+            detail_url = (
+                "https://www.twse.com.tw/rwd/zh/exRight/TWT49UDetail"
+                f"?STK_NO={detail_parts[0]}&T1={detail_parts[1]}&response=json"
             )
-        )
-        stock_ratio = sum(
-            number(row.get(field)) or 0.0
-            for field in (
-                "股東配發-盈餘轉增資配股(元/股)",
-                "股東配發-法定盈餘公積轉增資配股(元/股)",
-                "股東配發-資本公積轉增資配股(元/股)",
+            detail = fetcher.json(
+                f"TWSE ex-right detail {stock_id}",
+                detail_url,
+                f"twse_exright_detail_{detail_parts[0]}_{detail_parts[1]}.json",
             )
-        ) / 10.0
-        if cash > 0 or stock_ratio > 0:
-            listed_amounts[stock_id] = (cash, stock_ratio)
+            detail_fields = detail.get("fields") or []
+            detail_row = (detail.get("data") or [None])[0]
+            if not detail_row:
+                raise DataAbort(f"TWSE TWT49UDetail {stock_id} 無資料")
+            detail_map = dict(zip(detail_fields, detail_row))
+            cash = first_number(detail_map.get("(每股配發現金股利)除息")) or 0.0
+            stock_per_thousand = first_number(
+                detail_map.get("A. 按普通股股東持股比例每千股無償配股")
+            ) or 0.0
+            subscription_per_thousand = first_number(
+                detail_map.get("按股東持股比例每千股認購")
+            ) or 0.0
+            stock_ratio = stock_per_thousand / 1000.0
+            subscription_ratio = subscription_per_thousand / 1000.0
+            subscription_price = first_number(detail_map.get("每股認購金額")) or 0.0
+        listed_events[stock_id].append({
+            "date": date_label(action_day),
+            "cash_dividend": cash,
+            "stock_dividend_ratio": stock_ratio,
+            "subscription_ratio": subscription_ratio,
+            "subscription_price": subscription_price,
+            "source": "TWSE TWT49U/TWT49UDetail",
+        })
 
     tpex_events: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    source_days: list[date] = []
     for row in tpex_rows:
         iso = roc_compact_to_iso(row.get("ExRrightsExDividendDate"))
         if not iso:
             continue
         event_day = date.fromisoformat(iso)
-        if not (price_start < event_day <= week_end):
+        source_days.append(event_day)
+        if not (action_start <= event_day <= week_end):
             continue
         stock_id = str(row.get("SecuritiesCompanyCode", "")).strip()
         if not is_common_stock(stock_id):
@@ -557,9 +750,59 @@ def fetch_corporate_actions(
             "date": date_label(event_day),
             "cash_dividend": number(row.get("CashDividend")) or 0.0,
             "stock_dividend_ratio": number(row.get("StockDividendRatio")) or 0.0,
+            "subscription_ratio": number(row.get("SubscriptionRatioToNewSharesIssued")) or 0.0,
+            "subscription_price": number(row.get("SubscriptionPricePerShare")) or 0.0,
             "source": "TPEx tpex_exright_prepost",
         })
-    return listed_amounts, dict(tpex_events)
+    # 單次抓取只有滾動視窗（實測 2026-07-26 當天最早只到 2026-07-15，但回看窗要 06-26）。
+    # 累積帳本補歷史：每次抓取都併進去，覆蓋範圍隨時間長大。
+    # 帳本工具：tools/build-corporate-action-ledger.mjs（--status 看覆蓋與缺口）
+    ledger_path = Path(__file__).resolve().parent.parent / "data" / "tpex-corporate-actions.json"
+    ledger_from = ledger_to = None
+    if ledger_path.exists():
+        with ledger_path.open(encoding="utf-8") as handle:
+            ledger = json.load(handle)
+        ledger_from, ledger_to = ledger.get("covered_from"), ledger.get("covered_to")
+        for stock_id, events in (ledger.get("events") or {}).items():
+            if not is_common_stock(stock_id):
+                continue
+            known = {e["date"] for e in tpex_events.get(stock_id, [])}
+            for ev in events:
+                iso = ev.get("date")
+                if not iso:
+                    continue
+                event_day = date.fromisoformat(iso)
+                if not (action_start <= event_day <= week_end):
+                    continue
+                label = date_label(event_day)
+                if label in known:
+                    continue
+                tpex_events[stock_id].append({
+                    "date": label,
+                    "cash_dividend": float(ev.get("cash") or 0.0),
+                    "stock_dividend_ratio": float(ev.get("stock_ratio") or 0.0),
+                    "subscription_ratio": float(ev.get("sub_ratio") or 0.0),
+                    "subscription_price": float(ev.get("sub_price") or 0.0),
+                    "source": "TPEx 累積帳本",
+                })
+
+    live_from = min(source_days).isoformat() if source_days else None
+    # 有效覆蓋起點 = 本次抓取與帳本兩者能一起蓋到的最早日
+    effective_from = min([x for x in (live_from, ledger_from) if x], default=None)
+    coverage = {
+        "requested_from": action_start.isoformat(),
+        "requested_to": week_end.isoformat(),
+        "twse_live_from": min(listed_source_days).isoformat() if listed_source_days else None,
+        "twse_live_to": max(listed_source_days).isoformat() if listed_source_days else None,
+        "tpex_live_from": live_from,
+        "tpex_live_to": max(source_days).isoformat() if source_days else None,
+        "tpex_ledger_from": ledger_from,
+        "tpex_ledger_to": ledger_to,
+        "effective_from": effective_from,
+        # 有效起點晚於我們要的起點 = 有一段回看窗沒有任何來源覆蓋，下游必須輸出 unknown
+        "tpex_covers_window": bool(effective_from) and effective_from <= action_start.isoformat(),
+    }
+    return dict(listed_events), dict(tpex_events), coverage
 
 
 def load_history(path: Path) -> dict[str, Any]:
@@ -781,11 +1024,34 @@ def main() -> int:
     ]
     if not trading_days or trading_days[-1] != args.week_end:
         raise DataAbort(f"法人窗未涵蓋目標末日 {date_label(args.week_end)}")
+
+    # 完整交易週驗證（2026-07-26 新增）。原本只驗「起 < 迄」與末日存在，
+    # 所以打錯參數餵一個三日窗也能跑完，還會產出自稱「本週」的法人累計與排名——
+    # 聽眾看到的「一週雙買」其實只有三天。這裡驗「窗必須蓋滿它所屬那個 ISO 週的所有交易日」。
+    iso_week = args.week_end.isocalendar()[:2]
+    same_week_days = [d for d in price_history if d.isocalendar()[:2] == iso_week]
+    if args.week_start.isocalendar()[:2] != iso_week:
+        raise DataAbort(
+            f"法人窗跨週：起日 {date_label(args.week_start)} 與末日 {date_label(args.week_end)} 不在同一 ISO 週"
+        )
+    missing_days = [d for d in same_week_days if not (args.week_start <= d <= args.week_end)]
+    if missing_days:
+        raise DataAbort(
+            "法人窗不是完整交易週："
+            f"{date_label(args.week_start)}~{date_label(args.week_end)} 漏掉同週的 "
+            + "、".join(date_label(d) for d in missing_days)
+            + "。餵不完整的窗會產出自稱「本週」但其實只有部分天數的法人累計。"
+        )
     flow_by_day = {day: fetch_flow_day(fetcher, day) for day in trading_days}
     benchmarks = fetch_benchmarks(fetcher, args.price_start, args.week_end)
-    companies = fetch_company_maps(fetcher)
-    listed_dividends, tpex_events = fetch_corporate_actions(
-        fetcher, args.price_start, args.week_end
+    companies = fetch_company_maps(fetcher, args.week_end)
+    # 公司行動的取數範圍必須覆蓋所有下游指標中最長的回看窗，不是觀察窗。
+    # MA20 是目前最長的（20 個交易日）；未來加 ma60／布林／RSI 要同步改 MAX_LOOKBACK_DAYS，
+    # 否則會重演 2026-07-26 那次上櫃 178 檔漏還原。
+    price_days_desc = sorted(price_history)
+    action_start = price_days_desc[-MAX_LOOKBACK_DAYS] if len(price_days_desc) >= MAX_LOOKBACK_DAYS else price_days_desc[0]
+    listed_events, tpex_events, action_coverage = fetch_corporate_actions(
+        fetcher, action_start, args.week_end
     )
 
     previous_week = latest_history_week(history, args.week_end)
@@ -811,6 +1077,8 @@ def main() -> int:
         for market in ("上市", "上櫃")
     }
 
+    # 被排除的非普通股要留紀錄：靜默剔除等於「我們宣稱掃了全市場」但沒說掃了什麼
+    excluded_non_ordinary: list[dict[str, Any]] = []
     for market in ("上市", "上櫃"):
         stock_ids = sorted(end_prices[market])
         for stock_id in stock_ids:
@@ -819,6 +1087,16 @@ def main() -> int:
             if not start_row:
                 continue
             company = companies[market].get(stock_id, {})
+            # 母體只收普通股。四碼字形擋不掉 TDR（91xx 也是四碼），要看官方產業別。
+            if not is_ordinary_share(stock_id, company):
+                excluded_non_ordinary.append({
+                    "stock_id": stock_id,
+                    "market": market,
+                    "name": company.get("name", ""),
+                    "industry_code": company.get("industry_code", ""),
+                    "reason": "存託憑證" if company.get("industry_code") == DEPOSITARY_RECEIPT_INDUSTRY else "查無官方公司基本資料",
+                })
+                continue
             industry_code = company.get("industry_code") or "unknown"
             industry = INDUSTRY_NAMES.get(industry_code, f"產業代碼 {industry_code}")
 
@@ -861,41 +1139,20 @@ def main() -> int:
             corporate_actions: list[dict[str, Any]] = []
             corporate_action_verified = True
             if market == "上市":
-                marked_days = [
-                    day for day, row in week_price_rows if row.get("exdiv_marker")
-                ]
-                if marked_days:
-                    amount = listed_dividends.get(stock_id)
-                    if amount is None:
-                        corporate_action_verified = False
-                        for marked_day in marked_days:
-                            corporate_actions.append({
-                                "date": date_label(marked_day),
-                                "source": "TWSE MI_INDEX X",
-                                "amount_status": "missing",
-                            })
-                    else:
-                        cash, stock_ratio = amount
-                        for marked_day in marked_days:
-                            corporate_actions.append({
-                                "date": date_label(marked_day),
-                                "cash_dividend": cash,
-                                "stock_dividend_ratio": stock_ratio,
-                                "source": "TWSE MI_INDEX X + t187ap45_L",
-                            })
+                corporate_actions.extend(return_window_events(
+                    listed_events.get(stock_id, []), args.price_start, args.week_end
+                ))
             else:
-                corporate_actions.extend(tpex_events.get(stock_id, []))
+                corporate_actions.extend(return_window_events(
+                    tpex_events.get(stock_id, []), args.price_start, args.week_end
+                ))
 
-            cash_total = sum(float(item.get("cash_dividend", 0.0)) for item in corporate_actions)
-            stock_ratio_total = sum(
-                float(item.get("stock_dividend_ratio", 0.0)) for item in corporate_actions
-            )
             start_close = float(start_row["close"])
             end_close = float(end_row["close"])
             raw_return = (end_close / start_close - 1) * 100
-            adjusted_return = (
-                (end_close * (1 + stock_ratio_total) + cash_total) / start_close - 1
-            ) * 100
+            adjusted_return = adjusted_total_return_pct(
+                start_close, end_close, corporate_actions
+            )
             benchmark_return = float(benchmarks[market]["return_pct"])
             alpha = adjusted_return - benchmark_return
             regime = market_summary[market]["regime"]
@@ -952,38 +1209,73 @@ def main() -> int:
             ma20_dividends: list[dict[str, Any]] = []
             window_labels = {date_label(day) for day, _ in closes}
             if market == "上市":
-                # 上市靠 MI_INDEX 的 X 旗標逐日標記
-                for day, _ in closes:
-                    row = price_history[day][market].get(stock_id) or {}
-                    if not row.get("exdiv_marker"):
-                        continue
-                    amount = listed_dividends.get(stock_id)
-                    ma20_dividends.append(
-                        {
-                            "date": date_label(day),
-                            "cash": float(amount[0]) if amount is not None else None,
-                        }
-                    )
+                # MI_INDEX 的 X 是「無比價」記號，不必然是除權息；6988 在停牌後
+                # 恢復交易也會出現 X。上市公司行動改以官方 TWT48U 日期與金額為準。
+                for ev in listed_events.get(stock_id, []):
+                    if ev.get("date") in window_labels:
+                        ma20_dividends.append({
+                            "date": ev["date"],
+                            "cash": float(ev.get("cash_dividend", 0.0)),
+                            "stock_ratio": float(ev.get("stock_dividend_ratio", 0.0)),
+                            "sub_ratio": float(ev.get("subscription_ratio", 0.0)),
+                            "sub_price": float(ev.get("subscription_price", 0.0)),
+                        })
             else:
                 # 上櫃沒有 X 旗標（exdiv_marker 恆 False），改用 tpex_exright_prepost 的日期比對
                 for ev in tpex_events.get(stock_id, []):
                     if ev.get("date") in window_labels:
-                        ma20_dividends.append(
-                            {"date": ev["date"], "cash": float(ev.get("cash_dividend", 0.0))}
-                        )
-            ma20_adjust_verified = all(x["cash"] is not None for x in ma20_dividends)
+                        ma20_dividends.append({
+                            "date": ev["date"],
+                            "cash": float(ev.get("cash_dividend", 0.0)),
+                            "stock_ratio": float(ev.get("stock_dividend_ratio", 0.0)),
+                            "sub_ratio": float(ev.get("subscription_ratio", 0.0)),
+                            "sub_price": float(ev.get("subscription_price", 0.0)),
+                        })
+            # all([]) 是 vacuous truth：空陣列不等於「查過了沒有事件」。
+            # 上櫃在來源覆蓋不到整個回看窗時，空陣列可能只是「沒查到」，必須輸出 unknown。
+            # 2026-07-26 實測：EP40 有 178 檔上櫃處於這個狀態，卻全部宣稱 verified=true。
+            amounts_known = all(x["cash"] is not None for x in ma20_dividends)
+            if market == "上市":
+                ma20_adjust_verified: bool | None = amounts_known
+            elif action_coverage.get("tpex_covers_window"):
+                ma20_adjust_verified = amounts_known
+            else:
+                # 來源蓋不滿回看窗：有查到事件就照還原但標 unknown（可能還有沒查到的），
+                # 完全沒查到更不能宣稱已驗。
+                ma20_adjust_verified = None
             if closes and len(closes) == 20:
                 adjusted_closes = []
+                # 台股除權息參考價（三類公司行動同一條公式）：
+                #   (前一日收盤 − 現金股利 + 認購率 × 認購價) ÷ (1 + 配股率 + 認購率)
+                # 三類都要，缺一類就會漏還原一整群股票（2026-07-26 逐項實證）：
+                #   除息   環球晶 6488 現金 5.7
+                #   除權   信驊 5274 現金 0、配股率 0.1 —— 只扣現金等於完全沒還原
+                #   現金增資 進泰電子 3465 現金 0、配股率 0、認購率 0.198／認購價 30
+                #            —— 前兩項都是 0，只看現金與配股會把整列丟掉
+                # 多個事件由早到晚依序套用，不可把現金加總後一次扣。
+                later_events = sorted(ma20_dividends, key=lambda x: x["date"])
                 for day, value in closes:
                     label = date_label(day)
-                    # 該日之後（含）才發生的除息，要從當日價格扣掉
-                    later_cash = sum(
-                        x["cash"] or 0.0 for x in ma20_dividends if x["date"] > label
-                    )
-                    adjusted_closes.append(value - later_cash)
+                    adjusted = value
+                    for ev in later_events:
+                        if ev["date"] <= label:
+                            continue
+                        cash = ev.get("cash") or 0.0
+                        stock_ratio = ev.get("stock_ratio") or 0.0
+                        sub_ratio = ev.get("sub_ratio") or 0.0
+                        sub_price = ev.get("sub_price") or 0.0
+                        adjusted = (adjusted - cash + sub_ratio * sub_price) / (
+                            1.0 + stock_ratio + sub_ratio
+                        )
+                    adjusted_closes.append(adjusted)
                 ma20 = sum(adjusted_closes) / 20
             else:
                 ma20 = None
+                # 沒算出 MA20 就不能宣稱「還原驗過」——那是對一個不存在的指標背書。
+                # 2026-07-31 實測：欣新網 2949 收盤不足 20 日、ma20=None，
+                # 卻仍輸出 ma20_adjust_verified=true，被 check-ma20-coverage 抓到
+                # 「月線高估 0.00 元」（因為根本沒有月線）。verified 必須綁到指標真的算出來。
+                ma20_adjust_verified = None
             week_high = max(
                 (row.get("high") or row["close"] for _, row in week_price_rows),
                 default=end_close,
@@ -1020,10 +1312,21 @@ def main() -> int:
                         "label": "第4週仍未創高",
                     })
                 if ma20 is not None and end_close < ma20:
-                    exit_reasons.append({
-                        "rule": "exit_4_below_ma20",
-                        "label": "破月線硬退",
-                    })
+                    if ma20_adjust_verified is False or ma20_adjust_verified is None:
+                        # 月線的除權息還原沒驗過就不准硬退：未還原的月線偏高，
+                        # 「破月線」可能是假的（EP40 實測 21 檔上櫃是這種假跌破，
+                        # 信驊 5274 月線被高估 517 元）。改成浮出來讓人判，不靜默誤殺。
+                        exit_reasons.append({
+                            "rule": "exit_4_below_ma20_unverified",
+                            "label": "疑破月線（除權息還原未驗證·需人工確認）",
+                            "needs_adjudication": True,
+                            "ma20_adjust_verified": ma20_adjust_verified,
+                        })
+                    else:
+                        exit_reasons.append({
+                            "rule": "exit_4_below_ma20",
+                            "label": "破月線硬退",
+                        })
                 if not base_trigger and not exit_reasons:
                     exit_reasons.append({
                         "rule": "exit_1_signal_reversed_or_failed",
@@ -1287,6 +1590,13 @@ def main() -> int:
             "week_end_zh": date_label_zh(args.week_end),
             "price_start_zh": date_label_zh(args.price_start),
             "trading_days": [date_label(day) for day in trading_days],
+            # 母體排除紀錄：宣稱「全市場」就要說清楚排除了什麼、為什麼
+            "excluded_non_ordinary_count": len(excluded_non_ordinary),
+            "excluded_non_ordinary": excluded_non_ordinary,
+            # 公司行動的取數範圍 vs 來源自身的覆蓋範圍。下游 gate（check-ma20-coverage）
+            # 要靠這段判斷「空的除息陣列」是真的沒事件、還是來源根本沒蓋到。
+            "max_lookback_days": MAX_LOOKBACK_DAYS,
+            "corporate_action_coverage": action_coverage,
             "history_path": str(history_path),
             "history_previous_week_end": (previous_week or {}).get("week_end"),
         },
