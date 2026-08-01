@@ -1,0 +1,724 @@
+{
+  "_purpose": "五集（EP32/34/36/38/40）下週族群風向『最後一頁』的逐檔點名總表。月底選股優化與績效計算的唯一資料來源。",
+  "_why_this_file": "用戶 2026-07-26 指正：從第一次族群表態（EP32）開始，最後一頁就在點名個股，不是只有 EP38 之後才有。之前只掃 <tr> 表格漏掉 div 結構的卡，導致誤判 EP32/34/36 是純族群制。這份把五集全部攤平。",
+  "_role_semantics": {
+    "primary": "主體點名——這檔是該格要看的標的，計入績效",
+    "evidence": "佐證舉例——用來說明族群論點的例子，該集若為族群制則不單獨計分",
+    "counter_example": "反例對照——卡上明講『別跟它混』『反而買超』，方向與該格相反，絕不可計為看好",
+    "self_holding": "自述持股——講自己抱的部位，不是點名推薦",
+    "reference_marker": "指標參照——當紅綠燈用（如台積 2400 是燈），不是標的"
+  },
+  "_scoring_unit_note": "EP32/34 的最後一頁標題是『觀察順序』『三種盤』，主體是族群、個股是佐證；EP36 起改成個股四象限，主體才是個股。月底算績效時 unit=group 的集數不可把 evidence 列當獨立點名，否則母體虛胖。",
+  "episodes": [
+    {
+      "episode": "EP32",
+      "issued": "2026-06-26",
+      "window": "2026-06-29~2026-07-03",
+      "last_page_title": "本週已表態 · 下週觀察順序",
+      "scoring_unit": "group",
+      "card_structure": "div",
+      "rows": [
+        {
+          "section": "① 雙買又有價",
+          "group": "CCL材料",
+          "code": "6213",
+          "name": "聯茂",
+          "role": "primary",
+          "price_note": "+23.8%",
+          "claim": "投信＋外資雙買、單週 +23.8%，本週全市場籌碼最一致",
+          "market": "twse"
+        },
+        {
+          "section": "① 雙買又有價",
+          "group": "塑膠類股",
+          "code": "1303",
+          "name": "南亞",
+          "role": "self_holding",
+          "price_note": "",
+          "claim": "我抱的南亞是投信買漲那檔、外資其實在賣",
+          "market": "twse"
+        },
+        {
+          "section": "① 雙買又有價",
+          "group": "ABF載板三雄",
+          "code": "8046",
+          "name": "南電",
+          "role": "evidence",
+          "price_note": "+28.7%",
+          "claim": "三雄淨雙買，但只南電外資真買",
+          "market": "twse"
+        },
+        {
+          "section": "① 雙買又有價",
+          "group": "ABF載板三雄",
+          "code": "3189",
+          "name": "景碩",
+          "role": "evidence",
+          "price_note": "+10%",
+          "claim": "景碩靠投信 +10%",
+          "market": "twse"
+        },
+        {
+          "section": "① 雙買又有價",
+          "group": "ABF載板三雄",
+          "code": "3037",
+          "name": "欣興",
+          "role": "counter_example",
+          "price_note": "",
+          "claim": "欣興外資仍賣",
+          "market": "twse"
+        },
+        {
+          "section": "② 外資單邊買",
+          "group": "封測/聯電",
+          "code": "3711",
+          "name": "日月光",
+          "role": "evidence",
+          "price_note": "+3.1%",
+          "claim": "日月光外資買卻只 +3.1%",
+          "market": "twse",
+          "name_official": "日月光投控"
+        },
+        {
+          "section": "② 外資單邊買",
+          "group": "封測/聯電",
+          "code": "2303",
+          "name": "聯電",
+          "role": "counter_example",
+          "price_note": "+12.7%",
+          "claim": "聯電 +12.7% 但投信狂砍 9.2 萬張＝別只看外資一隻手",
+          "market": "twse"
+        },
+        {
+          "section": "② 外資單邊買",
+          "group": "航空",
+          "code": "2610",
+          "name": "華航",
+          "role": "evidence",
+          "price_note": "+5.5%",
+          "claim": "外資買 +5.5%，但集中單一股、停火＋暑假旺季事件型，不是航運輪動",
+          "market": "twse"
+        },
+        {
+          "section": "② 外資單邊買",
+          "group": "鋼鐵",
+          "code": null,
+          "name": "鋼鐵類股",
+          "role": "primary",
+          "price_note": "−1.3%",
+          "claim": "外資買 +6.4 萬，但類股仍 −1.3%＝買了沒帶動價，當觀察就好"
+        },
+        {
+          "section": "③ 投信單邊買、量先行",
+          "group": "記憶體",
+          "code": null,
+          "name": "記憶體類股",
+          "role": "primary",
+          "price_note": "",
+          "claim": "投信第二大買 +21 萬先卡位，量先行、價還沒跟"
+        },
+        {
+          "section": "③ 投信單邊買、量先行",
+          "group": "金融／紡織",
+          "code": null,
+          "name": "金融類股",
+          "role": "primary",
+          "price_note": "",
+          "claim": "投信作帳買最大（金融 +49 萬），量先到、價待跟"
+        },
+        {
+          "section": "④ 還在流出",
+          "group": "AI 伺服器／台積",
+          "code": "2330",
+          "name": "台積電",
+          "role": "reference_marker",
+          "price_note": "",
+          "claim": "台積翻紅＝外資真的回來的紅綠燈",
+          "market": "twse"
+        }
+      ]
+    },
+    {
+      "episode": "EP34",
+      "issued": "2026-07-03",
+      "window": "2026-07-06~2026-07-10",
+      "last_page_title": "下週三種盤 · 流出／追高／對砍",
+      "scoring_unit": "group",
+      "card_structure": "div",
+      "explicit_no_ambush": "全市場 2,143 檔（含上櫃）實掃後，沒有一檔乾淨的「悄悄佈局」",
+      "rows": [
+        {
+          "section": "① 流出要避",
+          "group": "記憶體",
+          "code": "2337",
+          "name": "旺宏",
+          "role": "primary",
+          "price_note": "−12%",
+          "claim": "−11 萬張/−12%",
+          "market": "twse"
+        },
+        {
+          "section": "① 流出要避",
+          "group": "記憶體",
+          "code": "2344",
+          "name": "華邦電",
+          "role": "primary",
+          "price_note": "−11%",
+          "claim": "−9 萬/−11%",
+          "market": "twse"
+        },
+        {
+          "section": "① 流出要避",
+          "group": "記憶體",
+          "code": "6770",
+          "name": "力積電",
+          "role": "primary",
+          "price_note": "",
+          "claim": "−8 萬",
+          "market": "twse"
+        },
+        {
+          "section": "① 流出要避",
+          "group": "記憶體",
+          "code": "2408",
+          "name": "南亞科",
+          "role": "primary",
+          "price_note": "",
+          "claim": "−3.7 萬",
+          "market": "twse"
+        },
+        {
+          "section": "① 流出要避",
+          "group": "上櫃半導體",
+          "code": "5347",
+          "name": "世界先進",
+          "role": "evidence",
+          "price_note": "",
+          "claim": "各 −1.5~1.6 萬張",
+          "market": "tpex",
+          "name_official": "世界",
+          "market_verified": "tpex（上櫃）— 卡上分類正確"
+        },
+        {
+          "section": "① 流出要避",
+          "group": "上櫃半導體",
+          "code": "6147",
+          "name": "頎邦",
+          "role": "evidence",
+          "price_note": "",
+          "claim": "各 −1.5~1.6 萬張",
+          "market": "tpex"
+        },
+        {
+          "section": "① 流出要避",
+          "group": "上櫃半導體",
+          "code": "5351",
+          "name": "鈺創",
+          "role": "evidence",
+          "price_note": "",
+          "claim": "各 −1.5~1.6 萬張",
+          "market": "tpex"
+        },
+        {
+          "section": "① 流出要避",
+          "group": "面板／傳產",
+          "code": "3481",
+          "name": "群創",
+          "role": "primary",
+          "price_note": "",
+          "claim": "外資 −6.6 萬張清倉",
+          "market": "twse"
+        },
+        {
+          "section": "① 流出要避",
+          "group": "面板／傳產",
+          "code": "2409",
+          "name": "友達",
+          "role": "counter_example",
+          "price_note": "+7.3%",
+          "claim": "友達本週反而買超 +3 萬/+7.3%，別跟群創混",
+          "market": "twse"
+        },
+        {
+          "section": "① 流出要避",
+          "group": "面板／傳產",
+          "code": "1101",
+          "name": "台泥",
+          "role": "evidence",
+          "price_note": "",
+          "claim": "台泥 −6.6 萬",
+          "market": "twse"
+        },
+        {
+          "section": "① 流出要避",
+          "group": "面板／傳產",
+          "code": "2002",
+          "name": "中鋼",
+          "role": "evidence",
+          "price_note": "",
+          "claim": "中鋼 −6.4 萬",
+          "market": "twse"
+        },
+        {
+          "section": "② 追高別上山頂",
+          "group": "矽晶圓",
+          "code": "6182",
+          "name": "合晶",
+          "role": "primary",
+          "price_note": "+36%",
+          "claim": "7/2 單日外資買超佔全週 122%＝事件型爆買不是逐步佈局",
+          "market": "tpex"
+        },
+        {
+          "section": "② 追高別上山頂",
+          "group": "矽晶圓",
+          "code": "5483",
+          "name": "中美晶",
+          "role": "primary",
+          "price_note": "+28%",
+          "claim": "法人大買、價已漲一個月的量",
+          "market": "tpex"
+        },
+        {
+          "section": "② 追高別上山頂",
+          "group": "塑化",
+          "code": "1303",
+          "name": "南亞",
+          "role": "primary",
+          "price_note": "+24~33%",
+          "claim": "南亞雙買，普通好的營收＝利多出盡",
+          "market": "twse"
+        },
+        {
+          "section": "② 追高別上山頂",
+          "group": "塑化",
+          "code": "1314",
+          "name": "中石化",
+          "role": "primary",
+          "price_note": "+24~33%",
+          "claim": "中石化外資 +9.9 萬張",
+          "market": "twse"
+        },
+        {
+          "section": "③ 對砍看戲",
+          "group": "金融",
+          "code": "2882",
+          "name": "國泰金",
+          "role": "primary",
+          "price_note": "−11.7%",
+          "claim": "外資買 +10 萬但投信砍 6 萬、價還跌＝合計買超是統計幻覺",
+          "market": "twse"
+        },
+        {
+          "section": "③ 對砍看戲",
+          "group": "金融",
+          "code": "2881",
+          "name": "富邦金",
+          "role": "primary",
+          "price_note": "−9.7%",
+          "claim": "富邦金 −9.7%",
+          "market": "twse"
+        },
+        {
+          "section": "③ 對砍看戲",
+          "group": "電子權值",
+          "code": "2303",
+          "name": "聯電",
+          "role": "primary",
+          "price_note": "+4%",
+          "claim": "外資 +13 萬 vs 投信 −17 萬、價只 +4%，兩手對砍",
+          "market": "twse"
+        },
+        {
+          "section": "③ 對砍看戲",
+          "group": "電子權值",
+          "code": "2330",
+          "name": "台積電",
+          "role": "reference_marker",
+          "price_note": "",
+          "claim": "2410–2400 是燈：守不守、外資回不回，決定下週權值走向",
+          "market": "twse"
+        }
+      ]
+    },
+    {
+      "episode": "EP36",
+      "issued": "2026-07-10",
+      "window": "2026-07-13~2026-07-17",
+      "last_page_title": "下週觀察 · 手 × 價 四象限",
+      "scoring_unit": "stock",
+      "card_structure": "div",
+      "rows": [
+        {
+          "section": "① 手進＋價還沒動（埋伏）",
+          "group": "金控",
+          "code": "2886",
+          "name": "兆豐金",
+          "role": "primary",
+          "price_note": "+2.6%",
+          "claim": "投信連 4 日 +2.4 萬張、外資 +0.9 萬",
+          "market": "twse"
+        },
+        {
+          "section": "① 手進＋價還沒動（埋伏）",
+          "group": "IC設計",
+          "code": "2458",
+          "name": "義隆",
+          "role": "primary",
+          "price_note": "−0.3%",
+          "claim": "投信連 4 日 +3,500 張、外資 +1,600，價原地踏步＝最標準的埋伏",
+          "market": "twse"
+        },
+        {
+          "section": "① 手進＋價還沒動（埋伏）",
+          "group": "AI伺服器",
+          "code": "2377",
+          "name": "微星",
+          "role": "primary",
+          "price_note": "+1.4%",
+          "claim": "外投雙手買、價才 +1.4%",
+          "market": "twse"
+        },
+        {
+          "section": "① 手進＋價還沒動（埋伏）",
+          "group": "食品內需",
+          "code": "1216",
+          "name": "統一",
+          "role": "primary",
+          "price_note": "+2.8%",
+          "claim": "四天天天雙買",
+          "market": "twse"
+        },
+        {
+          "section": "① 手進＋價還沒動（埋伏）",
+          "group": "金融",
+          "code": "2845",
+          "name": "遠東銀",
+          "role": "primary",
+          "price_note": "",
+          "claim": "遠東銀也在這格",
+          "market": "twse"
+        },
+        {
+          "section": "② 手進＋價已噴",
+          "group": "封測",
+          "code": "8150",
+          "name": "南茂",
+          "role": "primary",
+          "price_note": "+11.4%",
+          "claim": "籌碼進去但價已經發動",
+          "market": "twse"
+        },
+        {
+          "section": "② 手進＋價已噴",
+          "group": "矽晶圓",
+          "code": "6488",
+          "name": "環球晶",
+          "role": "primary",
+          "price_note": "+7.6%",
+          "claim": "櫃買、價已發動",
+          "market": "tpex"
+        },
+        {
+          "section": "② 手進＋價已噴",
+          "group": "記憶體",
+          "code": "5351",
+          "name": "鈺創",
+          "role": "primary",
+          "price_note": "+20%",
+          "claim": "櫃買、價已發動",
+          "market": "tpex"
+        },
+        {
+          "section": "③ 手退＋價跌",
+          "group": "傳產景氣循環",
+          "code": "1101",
+          "name": "台泥",
+          "role": "primary",
+          "price_note": "",
+          "claim": "−4.7 萬張",
+          "market": "twse"
+        },
+        {
+          "section": "③ 手退＋價跌",
+          "group": "傳產景氣循環",
+          "code": "1301",
+          "name": "台塑",
+          "role": "primary",
+          "price_note": "",
+          "claim": "−3.5 萬",
+          "market": "twse"
+        },
+        {
+          "section": "③ 手退＋價跌",
+          "group": "傳產景氣循環",
+          "code": "2002",
+          "name": "中鋼",
+          "role": "evidence",
+          "price_note": "",
+          "claim": "被雙手清",
+          "market": "twse"
+        },
+        {
+          "section": "③ 手退＋價跌",
+          "group": "傳產景氣循環",
+          "code": "1802",
+          "name": "台玻",
+          "role": "evidence",
+          "price_note": "",
+          "claim": "被雙手清",
+          "market": "twse"
+        },
+        {
+          "section": "③ 手退＋價跌",
+          "group": "傳產景氣循環",
+          "code": "1605",
+          "name": "華新",
+          "role": "evidence",
+          "price_note": "",
+          "claim": "被雙手清",
+          "market": "twse"
+        },
+        {
+          "section": "③ 手退＋價跌",
+          "group": "AI權值",
+          "code": "2308",
+          "name": "台達電",
+          "role": "primary",
+          "price_note": "−9.4%",
+          "claim": "外資投信雙賣＝AI 權值股高檔鬆動，別當回檔照買",
+          "market": "twse"
+        },
+        {
+          "section": "③ 手退＋價跌",
+          "group": "記憶體",
+          "code": "2344",
+          "name": "華邦電",
+          "role": "evidence",
+          "price_note": "",
+          "claim": "華邦電也還在被砍",
+          "market": "twse"
+        },
+        {
+          "section": "④ 兩手對砍／背離",
+          "group": "ABF載板",
+          "code": "8046",
+          "name": "南電",
+          "role": "primary",
+          "price_note": "",
+          "claim": "投信買、外資賣＝投信綠外資賣，不是三綠",
+          "market": "twse"
+        },
+        {
+          "section": "④ 兩手對砍／背離",
+          "group": "CCL",
+          "code": "6274",
+          "name": "台燿",
+          "role": "primary",
+          "price_note": "−12.3%",
+          "claim": "六月營收翻倍，股價卻崩、投信沒接＝營收好不等於股價撐",
+          "market": "tpex"
+        }
+      ],
+      "mentions_not_calls": [
+        {
+          "code": "2912",
+          "name": "統一超",
+          "reason": "出現在描述統一 1216 的業務組成「（台灣統一超＋中國食品）」，是說明 1216 為什麼被買，不是另外點名 2912。對照 EP38 的統一超 2912 才是真點名。"
+        }
+      ]
+    },
+    {
+      "episode": "EP38",
+      "issued": "2026-07-17",
+      "window": "2026-07-20~2026-07-24",
+      "last_page_title": "下週看哪一格，不是哪一檔",
+      "scoring_unit": "stock",
+      "card_structure": "div",
+      "exclusion_note": "排除 EP36 正文已點名 11 檔",
+      "rows": [
+        {
+          "section": "① 法人買＋價沒動（偷偷埋伏）",
+          "group": "金控",
+          "code": "2884",
+          "name": "玉山金",
+          "role": "primary",
+          "price_note": "+1.0%",
+          "claim": "外資連 5 日 +69,760 · 投信連 2 日",
+          "market": "twse"
+        },
+        {
+          "section": "① 法人買＋價沒動（偷偷埋伏）",
+          "group": "鋼鐵",
+          "code": "2006",
+          "name": "東和鋼鐵",
+          "role": "primary",
+          "price_note": "0.0%",
+          "claim": "外資、投信雙連 5 日買",
+          "market": "twse"
+        },
+        {
+          "section": "① 法人買＋價沒動（偷偷埋伏）",
+          "group": "內需",
+          "code": "2912",
+          "name": "統一超",
+          "role": "primary",
+          "price_note": "+0.8%",
+          "claim": "外資 +2,350 · 投信連 2 日 +2,176",
+          "market": "twse"
+        },
+        {
+          "section": "② 法人買＋價已噴",
+          "group": "矽晶圓",
+          "code": "5483",
+          "name": "中美晶",
+          "role": "primary",
+          "price_note": "+11.9%",
+          "claim": "投信連 5 日買 · 對櫃買 +22.83pp",
+          "market": "tpex"
+        },
+        {
+          "section": "② 法人買＋價已噴",
+          "group": "電信",
+          "code": "4904",
+          "name": "遠傳",
+          "role": "primary",
+          "price_note": "+8.4%",
+          "claim": "外資連 5 日買 · excess +14.3pp",
+          "market": "twse"
+        },
+        {
+          "section": "③ 法人賣＋價跌",
+          "group": "晶圓代工",
+          "code": "2303",
+          "name": "聯電",
+          "role": "primary",
+          "price_note": "−7.7%",
+          "claim": "外資連 3 日賣 4.77 萬張",
+          "market": "twse"
+        },
+        {
+          "section": "③ 法人賣＋價跌",
+          "group": "傳產",
+          "code": "1802",
+          "name": "台玻",
+          "role": "primary",
+          "price_note": "−12.9%",
+          "claim": "外資連 5 日賣 3.61 萬張",
+          "market": "twse"
+        },
+        {
+          "section": "④ 外資投信對做／背離",
+          "group": "塑化",
+          "code": "1303",
+          "name": "南亞",
+          "role": "primary",
+          "price_note": "+9.6%",
+          "claim": "投信連 5 買 +13.85 萬 vs 外資連 5 賣 15.63 萬",
+          "market": "twse"
+        },
+        {
+          "section": "④ 外資投信對做／背離",
+          "group": "航空",
+          "code": "2618",
+          "name": "長榮航",
+          "role": "primary",
+          "price_note": "",
+          "claim": "完全反向：外資連 5 買 +15.2 萬 vs 投信連 5 賣",
+          "market": "twse"
+        }
+      ]
+    },
+    {
+      "episode": "EP40",
+      "issued": "2026-07-24",
+      "window": "2026-07-27~2026-07-31",
+      "last_page_title": "下週看哪一格",
+      "scoring_unit": "stock",
+      "card_structure": "div",
+      "frozen_source": "ep40/published-calls.json（已 freeze + mark-published，append-only）",
+      "rows": [
+        {
+          "section": "① 法人買＋價沒動",
+          "group": "—",
+          "code": null,
+          "name": "（本格空白）",
+          "role": "primary",
+          "price_note": "",
+          "claim": "全市場錢進價沒動的兩檔都是低 Beta 股性，不賭發動；籌碼數字在前一頁"
+        },
+        {
+          "section": "② 已發動 · 追高別上",
+          "group": "AI伺服器",
+          "code": "3231",
+          "name": "緯創",
+          "role": "primary",
+          "price_note": "",
+          "claim": "見 published-calls.json",
+          "market": "twse"
+        },
+        {
+          "section": "② 已發動 · 追高別上",
+          "group": "AI伺服器",
+          "code": "6669",
+          "name": "緯穎",
+          "role": "primary",
+          "price_note": "",
+          "claim": "見 published-calls.json",
+          "market": "twse"
+        },
+        {
+          "section": "② 已發動 · 追高別上",
+          "group": "AI伺服器",
+          "code": "2317",
+          "name": "鴻海",
+          "role": "primary",
+          "price_note": "",
+          "claim": "見 published-calls.json",
+          "market": "twse"
+        },
+        {
+          "section": "③ 流出要避",
+          "group": "矽晶圓",
+          "code": "6488",
+          "name": "環球晶",
+          "role": "primary",
+          "price_note": "",
+          "claim": "雙賣破月線",
+          "market": "tpex"
+        },
+        {
+          "section": "③ 流出要避",
+          "group": "矽晶圓",
+          "code": "5483",
+          "name": "中美晶",
+          "role": "primary",
+          "price_note": "",
+          "claim": "雙賣破月線",
+          "market": "tpex"
+        },
+        {
+          "section": "④ 看戲別當佈局",
+          "group": "金控",
+          "code": "2880",
+          "name": "華南金",
+          "role": "primary",
+          "price_note": "",
+          "claim": "分歧",
+          "market": "twse"
+        },
+        {
+          "section": "④ 看戲別當佈局",
+          "group": "金控",
+          "code": "2892",
+          "name": "第一金",
+          "role": "primary",
+          "price_note": "",
+          "claim": "分歧",
+          "market": "twse"
+        }
+      ]
+    }
+  ],
+  "_mentions_not_calls_note": "卡上出現名稱但不是點名的股票，必須逐筆登記理由。不准靠啟發式偷偷濾掉——那樣下次真的漏收也會被一起濾掉。"
+}

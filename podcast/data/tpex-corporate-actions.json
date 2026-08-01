@@ -1,0 +1,3832 @@
+{
+  "_purpose": "TPEx 上櫃除權息累積帳本。單次 openapi 抓取只有滾動視窗，這裡累積成連續歷史。",
+  "_coverage_semantics": "windows 記錄每次抓取自身的事件日期範圍。covered_from/covered_to 是這些窗聯集後的最大連續區間；gaps 是斷掉的地方。下游用 covered_from 判斷回看窗有沒有被完整覆蓋，不可用 events 的最小日期（那只是剛好有股票在那天除息）。",
+  "windows": [
+    {
+      "from": "2026-06-30",
+      "to": "2026-08-17",
+      "source": "ep36-chip-fullscan"
+    },
+    {
+      "from": "2026-07-08",
+      "to": "2026-08-17",
+      "source": "ep38-chip-fullscan"
+    },
+    {
+      "from": "2026-07-15",
+      "to": "2026-09-07",
+      "source": "biaotai-cache"
+    }
+  ],
+  "events": {
+    "1240": [
+      {
+        "date": "2026-07-15",
+        "cash": 3,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "1264": [
+      {
+        "date": "2026-07-15",
+        "cash": 15,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "1294": [
+      {
+        "date": "2026-07-03",
+        "cash": 3,
+        "stock_ratio": 0.19999998,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除權息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "1336": [
+      {
+        "date": "2026-07-15",
+        "cash": 0.26,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "1580": [
+      {
+        "date": "2026-07-14",
+        "cash": 8.5,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "1777": [
+      {
+        "date": "2026-07-16",
+        "cash": 4,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "1785": [
+      {
+        "date": "2026-07-16",
+        "cash": 2.000099,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "1796": [
+      {
+        "date": "2026-07-14",
+        "cash": 0.7,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "2073": [
+      {
+        "date": "2026-07-24",
+        "cash": 0.3,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep38-chip-fullscan"
+      }
+    ],
+    "2221": [
+      {
+        "date": "2026-07-15",
+        "cash": 1.5,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "2230": [
+      {
+        "date": "2026-07-01",
+        "cash": 0.60895126,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "2235": [
+      {
+        "date": "2026-07-15",
+        "cash": 1.5,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "2596": [
+      {
+        "date": "2026-07-30",
+        "cash": 1.5,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep38-chip-fullscan"
+      }
+    ],
+    "2640": [
+      {
+        "date": "2026-07-20",
+        "cash": 8,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep38-chip-fullscan"
+      }
+    ],
+    "2745": [
+      {
+        "date": "2026-07-23",
+        "cash": 7.5,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "2755": [
+      {
+        "date": "2026-07-16",
+        "cash": 3.45042781,
+        "stock_ratio": 0.24645914,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除權息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "2947": [
+      {
+        "date": "2026-07-06",
+        "cash": 0,
+        "stock_ratio": 0.1,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除權",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "2949": [
+      {
+        "date": "2026-07-30",
+        "cash": 2.03099616,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep38-chip-fullscan"
+      }
+    ],
+    "3071": [
+      {
+        "date": "2026-07-06",
+        "cash": 0.8,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "3081": [
+      {
+        "date": "2026-07-15",
+        "cash": 3,
+        "stock_ratio": 0.09999999,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除權息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "3083": [
+      {
+        "date": "2026-07-17",
+        "cash": 0.33,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "3088": [
+      {
+        "date": "2026-07-23",
+        "cash": 2.93044459,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "3093": [
+      {
+        "date": "2026-07-02",
+        "cash": 1.15,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "3131": [
+      {
+        "date": "2026-07-29",
+        "cash": 46.08446132,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep38-chip-fullscan"
+      }
+    ],
+    "3152": [
+      {
+        "date": "2026-08-06",
+        "cash": 7.11102372,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "biaotai-cache"
+      }
+    ],
+    "3162": [
+      {
+        "date": "2026-07-09",
+        "cash": 0.86510256,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "3163": [
+      {
+        "date": "2026-07-28",
+        "cash": 1.75,
+        "stock_ratio": 0.17499999,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除權息",
+        "source": "ep38-chip-fullscan"
+      }
+    ],
+    "3171": [
+      {
+        "date": "2026-07-09",
+        "cash": 4.64034443,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "3206": [
+      {
+        "date": "2026-07-23",
+        "cash": 1.5,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "3211": [
+      {
+        "date": "2026-07-02",
+        "cash": 11.46554,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "3217": [
+      {
+        "date": "2026-07-10",
+        "cash": 10,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "3219": [
+      {
+        "date": "2026-07-23",
+        "cash": 1.359535,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep38-chip-fullscan"
+      }
+    ],
+    "3221": [
+      {
+        "date": "2026-07-08",
+        "cash": 0.27699409,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "3227": [
+      {
+        "date": "2026-07-13",
+        "cash": 10.00700533,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "3264": [
+      {
+        "date": "2026-06-30",
+        "cash": 4.2,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "3265": [
+      {
+        "date": "2026-07-03",
+        "cash": 4.1,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "3276": [
+      {
+        "date": "2026-07-20",
+        "cash": 0.06,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "3284": [
+      {
+        "date": "2026-07-09",
+        "cash": 0.5,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "3285": [
+      {
+        "date": "2026-07-27",
+        "cash": 0.5,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "3289": [
+      {
+        "date": "2026-08-05",
+        "cash": 1.1984133,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "biaotai-cache"
+      }
+    ],
+    "3290": [
+      {
+        "date": "2026-07-07",
+        "cash": 1.5,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "3293": [
+      {
+        "date": "2026-07-08",
+        "cash": 36,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "3303": [
+      {
+        "date": "2026-07-10",
+        "cash": 3,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "3306": [
+      {
+        "date": "2026-08-03",
+        "cash": 1.7,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "biaotai-cache"
+      }
+    ],
+    "3332": [
+      {
+        "date": "2026-08-04",
+        "cash": 2,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "biaotai-cache"
+      }
+    ],
+    "3372": [
+      {
+        "date": "2026-06-30",
+        "cash": 0,
+        "stock_ratio": 0,
+        "sub_ratio": 0.34222354,
+        "sub_price": 16.8,
+        "kind": "除權",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "3379": [
+      {
+        "date": "2026-07-27",
+        "cash": 1.2,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep38-chip-fullscan"
+      }
+    ],
+    "3402": [
+      {
+        "date": "2026-07-22",
+        "cash": 6,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "3430": [
+      {
+        "date": "2026-07-09",
+        "cash": 1.6,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "3438": [
+      {
+        "date": "2026-07-09",
+        "cash": 1.5,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "3444": [
+      {
+        "date": "2026-07-23",
+        "cash": 1.8,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep38-chip-fullscan"
+      }
+    ],
+    "3465": [
+      {
+        "date": "2026-07-14",
+        "cash": 0,
+        "stock_ratio": 0,
+        "sub_ratio": 0.19813267,
+        "sub_price": 30,
+        "kind": "除權",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "3467": [
+      {
+        "date": "2026-07-10",
+        "cash": 0.5,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "3479": [
+      {
+        "date": "2026-07-03",
+        "cash": 4.6230529,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "3483": [
+      {
+        "date": "2026-08-04",
+        "cash": 3,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "biaotai-cache"
+      }
+    ],
+    "3485": [
+      {
+        "date": "2026-07-30",
+        "cash": 4.5,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "3489": [
+      {
+        "date": "2026-07-10",
+        "cash": 3,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "3490": [
+      {
+        "date": "2026-07-14",
+        "cash": 0.5,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "3491": [
+      {
+        "date": "2026-07-23",
+        "cash": 6.8,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep38-chip-fullscan"
+      }
+    ],
+    "3512": [
+      {
+        "date": "2026-07-14",
+        "cash": 1.8,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "3516": [
+      {
+        "date": "2026-08-06",
+        "cash": 0.2,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep38-chip-fullscan"
+      }
+    ],
+    "3527": [
+      {
+        "date": "2026-07-29",
+        "cash": 1,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "3537": [
+      {
+        "date": "2026-07-29",
+        "cash": 2,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "3540": [
+      {
+        "date": "2026-07-29",
+        "cash": 0.25737554,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep38-chip-fullscan"
+      }
+    ],
+    "3546": [
+      {
+        "date": "2026-07-07",
+        "cash": 2,
+        "stock_ratio": 0.05000001,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除權息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "3548": [
+      {
+        "date": "2026-07-28",
+        "cash": 1,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep38-chip-fullscan"
+      }
+    ],
+    "3551": [
+      {
+        "date": "2026-07-16",
+        "cash": 4.8,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "3552": [
+      {
+        "date": "2026-07-27",
+        "cash": 0.5,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep38-chip-fullscan"
+      }
+    ],
+    "3564": [
+      {
+        "date": "2026-07-10",
+        "cash": 0.27,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "3567": [
+      {
+        "date": "2026-07-14",
+        "cash": 1,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "3570": [
+      {
+        "date": "2026-07-02",
+        "cash": 9.7,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "3577": [
+      {
+        "date": "2026-07-14",
+        "cash": 2,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "3581": [
+      {
+        "date": "2026-07-14",
+        "cash": 0.6,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "3587": [
+      {
+        "date": "2026-07-27",
+        "cash": 4.20831878,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep38-chip-fullscan"
+      }
+    ],
+    "3611": [
+      {
+        "date": "2026-07-20",
+        "cash": 10,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "3615": [
+      {
+        "date": "2026-07-16",
+        "cash": 0.7,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "3624": [
+      {
+        "date": "2026-07-08",
+        "cash": 1.1,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "3628": [
+      {
+        "date": "2026-07-16",
+        "cash": 3.25,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "3687": [
+      {
+        "date": "2026-07-16",
+        "cash": 2.00283945,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "3689": [
+      {
+        "date": "2026-08-03",
+        "cash": 3.64839886,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "biaotai-cache"
+      }
+    ],
+    "4107": [
+      {
+        "date": "2026-07-28",
+        "cash": 5.5,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "4114": [
+      {
+        "date": "2026-07-17",
+        "cash": 0.8483847,
+        "stock_ratio": 0.07984798,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除權息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "4116": [
+      {
+        "date": "2026-07-01",
+        "cash": 2,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "4120": [
+      {
+        "date": "2026-07-20",
+        "cash": 4,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "4126": [
+      {
+        "date": "2026-07-15",
+        "cash": 4.5,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "4129": [
+      {
+        "date": "2026-07-23",
+        "cash": 4.5,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "4161": [
+      {
+        "date": "2026-07-16",
+        "cash": 0.7,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "4167": [
+      {
+        "date": "2026-07-28",
+        "cash": 0.80456341,
+        "stock_ratio": 0.068,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除權息",
+        "source": "ep38-chip-fullscan"
+      }
+    ],
+    "4175": [
+      {
+        "date": "2026-07-07",
+        "cash": 3,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "4205": [
+      {
+        "date": "2026-07-17",
+        "cash": 3.5,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "4305": [
+      {
+        "date": "2026-07-01",
+        "cash": 3.1,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "4401": [
+      {
+        "date": "2026-07-30",
+        "cash": 0.6,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep38-chip-fullscan"
+      }
+    ],
+    "4413": [
+      {
+        "date": "2026-07-16",
+        "cash": 0.3,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "4417": [
+      {
+        "date": "2026-07-13",
+        "cash": 3.5,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "4432": [
+      {
+        "date": "2026-08-17",
+        "cash": 0.4,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "4433": [
+      {
+        "date": "2026-07-09",
+        "cash": 1,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "4506": [
+      {
+        "date": "2026-07-22",
+        "cash": 5.3,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "4523": [
+      {
+        "date": "2026-07-01",
+        "cash": 2.64194037,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "4535": [
+      {
+        "date": "2026-07-02",
+        "cash": 0.8,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "4541": [
+      {
+        "date": "2026-06-30",
+        "cash": 1.4,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "4549": [
+      {
+        "date": "2026-07-29",
+        "cash": 3,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep38-chip-fullscan"
+      }
+    ],
+    "4556": [
+      {
+        "date": "2026-07-09",
+        "cash": 0.6,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "4561": [
+      {
+        "date": "2026-07-24",
+        "cash": 0.2,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep38-chip-fullscan"
+      }
+    ],
+    "4568": [
+      {
+        "date": "2026-07-16",
+        "cash": 1.98027127,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "4580": [
+      {
+        "date": "2026-08-11",
+        "cash": 4,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep38-chip-fullscan"
+      }
+    ],
+    "4584": [
+      {
+        "date": "2026-07-30",
+        "cash": 2,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep38-chip-fullscan"
+      }
+    ],
+    "4702": [
+      {
+        "date": "2026-07-06",
+        "cash": 0.5,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "4711": [
+      {
+        "date": "2026-07-10",
+        "cash": 0.5,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "4721": [
+      {
+        "date": "2026-07-15",
+        "cash": 2.3,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "4747": [
+      {
+        "date": "2026-07-06",
+        "cash": 1.05,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "4767": [
+      {
+        "date": "2026-07-27",
+        "cash": 1.1,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep38-chip-fullscan"
+      }
+    ],
+    "4772": [
+      {
+        "date": "2026-07-07",
+        "cash": 3,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "4911": [
+      {
+        "date": "2026-07-28",
+        "cash": 1.1660682,
+        "stock_ratio": 0.07999999,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除權息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "4931": [
+      {
+        "date": "2026-07-02",
+        "cash": 2.5,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "4933": [
+      {
+        "date": "2026-07-23",
+        "cash": 2.88744052,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep38-chip-fullscan"
+      }
+    ],
+    "4953": [
+      {
+        "date": "2026-06-30",
+        "cash": 5.14055403,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "4971": [
+      {
+        "date": "2026-07-27",
+        "cash": 0.84741153,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep38-chip-fullscan"
+      }
+    ],
+    "4979": [
+      {
+        "date": "2026-07-14",
+        "cash": 2.15335026,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "5014": [
+      {
+        "date": "2026-08-03",
+        "cash": 0.5,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "biaotai-cache"
+      }
+    ],
+    "5015": [
+      {
+        "date": "2026-07-07",
+        "cash": 0.5,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "5206": [
+      {
+        "date": "2026-07-16",
+        "cash": 1,
+        "stock_ratio": 0.05,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除權息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "5209": [
+      {
+        "date": "2026-07-03",
+        "cash": 12.94579196,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "5220": [
+      {
+        "date": "2026-07-02",
+        "cash": 0.3,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "5263": [
+      {
+        "date": "2026-07-24",
+        "cash": 0,
+        "stock_ratio": 0,
+        "sub_ratio": 0.07048519,
+        "sub_price": 0,
+        "kind": "除權",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "5274": [
+      {
+        "date": "2026-07-07",
+        "cash": 0,
+        "stock_ratio": 0.09999999,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除權",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "5276": [
+      {
+        "date": "2026-07-21",
+        "cash": 0.8,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "5299": [
+      {
+        "date": "2026-07-14",
+        "cash": 3.66,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "5315": [
+      {
+        "date": "2026-07-03",
+        "cash": 1.6,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "5347": [
+      {
+        "date": "2026-07-06",
+        "cash": 4.47377334,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "5353": [
+      {
+        "date": "2026-07-02",
+        "cash": 0.99912875,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "5356": [
+      {
+        "date": "2026-07-08",
+        "cash": 2,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "5386": [
+      {
+        "date": "2026-07-20",
+        "cash": 1.5,
+        "stock_ratio": 0.50000001,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除權息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "5410": [
+      {
+        "date": "2026-07-30",
+        "cash": 2.07469706,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep38-chip-fullscan"
+      }
+    ],
+    "5425": [
+      {
+        "date": "2026-07-27",
+        "cash": 2.02154968,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "5432": [
+      {
+        "date": "2026-07-13",
+        "cash": 1.5,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "5439": [
+      {
+        "date": "2026-07-22",
+        "cash": 7.19992263,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "5450": [
+      {
+        "date": "2026-08-04",
+        "cash": 0.25,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "biaotai-cache"
+      }
+    ],
+    "5452": [
+      {
+        "date": "2026-07-09",
+        "cash": 0.25,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "5457": [
+      {
+        "date": "2026-07-30",
+        "cash": 1.50020312,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep38-chip-fullscan"
+      }
+    ],
+    "5465": [
+      {
+        "date": "2026-07-14",
+        "cash": 1.2,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "5474": [
+      {
+        "date": "2026-07-01",
+        "cash": 4,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "5483": [
+      {
+        "date": "2026-07-23",
+        "cash": 2.5,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "5488": [
+      {
+        "date": "2026-07-24",
+        "cash": 0.06,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep38-chip-fullscan"
+      }
+    ],
+    "5490": [
+      {
+        "date": "2026-07-02",
+        "cash": 1.5,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "5493": [
+      {
+        "date": "2026-07-13",
+        "cash": 2.7,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "5508": [
+      {
+        "date": "2026-07-22",
+        "cash": 2.77637,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "5511": [
+      {
+        "date": "2026-07-09",
+        "cash": 3.6,
+        "stock_ratio": 0.19887165,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除權息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "5536": [
+      {
+        "date": "2026-07-06",
+        "cash": 14.5,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "5547": [
+      {
+        "date": "2026-07-07",
+        "cash": 0.68,
+        "stock_ratio": 0.12612613,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除權息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "5548": [
+      {
+        "date": "2026-07-21",
+        "cash": 0.98846548,
+        "stock_ratio": 0.08896191,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除權息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "5864": [
+      {
+        "date": "2026-07-03",
+        "cash": 0.5,
+        "stock_ratio": 0.11,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除權息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "5903": [
+      {
+        "date": "2026-08-05",
+        "cash": 6.5,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "5904": [
+      {
+        "date": "2026-07-16",
+        "cash": 25.5,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "6016": [
+      {
+        "date": "2026-07-27",
+        "cash": 0.155,
+        "stock_ratio": 0.125,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除權息",
+        "source": "ep38-chip-fullscan"
+      }
+    ],
+    "6023": [
+      {
+        "date": "2026-07-17",
+        "cash": 4,
+        "stock_ratio": 0.15,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除權息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "6026": [
+      {
+        "date": "2026-06-30",
+        "cash": 1.36413977,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "6114": [
+      {
+        "date": "2026-07-29",
+        "cash": 0.5,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "6121": [
+      {
+        "date": "2026-07-13",
+        "cash": 12.3,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "6122": [
+      {
+        "date": "2026-08-03",
+        "cash": 3.4,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "6125": [
+      {
+        "date": "2026-08-06",
+        "cash": 0.5,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "biaotai-cache"
+      }
+    ],
+    "6134": [
+      {
+        "date": "2026-08-05",
+        "cash": 0.2,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "biaotai-cache"
+      }
+    ],
+    "6138": [
+      {
+        "date": "2026-07-31",
+        "cash": 10.94800583,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep38-chip-fullscan"
+      }
+    ],
+    "6150": [
+      {
+        "date": "2026-07-16",
+        "cash": 0.6,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "6156": [
+      {
+        "date": "2026-07-14",
+        "cash": 0.2,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "6161": [
+      {
+        "date": "2026-07-16",
+        "cash": 2.2,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "6170": [
+      {
+        "date": "2026-07-08",
+        "cash": 4,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "6173": [
+      {
+        "date": "2026-07-09",
+        "cash": 1.8,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "6174": [
+      {
+        "date": "2026-07-01",
+        "cash": 0.34,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "6175": [
+      {
+        "date": "2026-07-28",
+        "cash": 1.5,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep38-chip-fullscan"
+      }
+    ],
+    "6180": [
+      {
+        "date": "2026-07-30",
+        "cash": 1.02524353,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep38-chip-fullscan"
+      }
+    ],
+    "6185": [
+      {
+        "date": "2026-07-02",
+        "cash": 0.39261977,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "6186": [
+      {
+        "date": "2026-08-06",
+        "cash": 5.00793304,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "6187": [
+      {
+        "date": "2026-08-03",
+        "cash": 11.68780816,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "6190": [
+      {
+        "date": "2026-07-16",
+        "cash": 1.93303817,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "6194": [
+      {
+        "date": "2026-07-17",
+        "cash": 1.5,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "6203": [
+      {
+        "date": "2026-08-04",
+        "cash": 4,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "biaotai-cache"
+      }
+    ],
+    "6207": [
+      {
+        "date": "2026-07-17",
+        "cash": 0.60275886,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "6220": [
+      {
+        "date": "2026-07-09",
+        "cash": 0.7,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "6223": [
+      {
+        "date": "2026-07-09",
+        "cash": 22,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "6229": [
+      {
+        "date": "2026-07-16",
+        "cash": 0.6,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "6231": [
+      {
+        "date": "2026-07-22",
+        "cash": 5.7,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "6233": [
+      {
+        "date": "2026-07-08",
+        "cash": 0.75047485,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "6237": [
+      {
+        "date": "2026-07-14",
+        "cash": 0.1,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "6244": [
+      {
+        "date": "2026-07-22",
+        "cash": 0.14,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "6259": [
+      {
+        "date": "2026-07-27",
+        "cash": 0.34875249,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep38-chip-fullscan"
+      }
+    ],
+    "6270": [
+      {
+        "date": "2026-07-02",
+        "cash": 1,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "6275": [
+      {
+        "date": "2026-07-22",
+        "cash": 1.99201364,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "6284": [
+      {
+        "date": "2026-07-09",
+        "cash": 1.88959997,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "6290": [
+      {
+        "date": "2026-07-23",
+        "cash": 6.192344,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "6411": [
+      {
+        "date": "2026-07-29",
+        "cash": 2.21608,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep38-chip-fullscan"
+      }
+    ],
+    "6417": [
+      {
+        "date": "2026-08-04",
+        "cash": 2.4,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "biaotai-cache"
+      }
+    ],
+    "6425": [
+      {
+        "date": "2026-07-01",
+        "cash": 0.98915842,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "6435": [
+      {
+        "date": "2026-07-24",
+        "cash": 7.5,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep38-chip-fullscan"
+      }
+    ],
+    "6469": [
+      {
+        "date": "2026-08-04",
+        "cash": 3.15763797,
+        "stock_ratio": 0.05995515,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除權息",
+        "source": "biaotai-cache"
+      }
+    ],
+    "6470": [
+      {
+        "date": "2026-07-31",
+        "cash": 2.5,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep38-chip-fullscan"
+      }
+    ],
+    "6485": [
+      {
+        "date": "2026-08-13",
+        "cash": 0.47825482,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "biaotai-cache"
+      }
+    ],
+    "6486": [
+      {
+        "date": "2026-07-15",
+        "cash": 6,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "6488": [
+      {
+        "date": "2026-07-16",
+        "cash": 5.7,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "6492": [
+      {
+        "date": "2026-07-28",
+        "cash": 0,
+        "stock_ratio": 0,
+        "sub_ratio": 0.28031425,
+        "sub_price": 0,
+        "kind": "除權",
+        "source": "ep38-chip-fullscan"
+      }
+    ],
+    "6506": [
+      {
+        "date": "2026-07-23",
+        "cash": 1,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "6508": [
+      {
+        "date": "2026-07-16",
+        "cash": 0.5,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "6509": [
+      {
+        "date": "2026-07-30",
+        "cash": 1.39368235,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep38-chip-fullscan"
+      }
+    ],
+    "6510": [
+      {
+        "date": "2026-07-09",
+        "cash": 15.23489734,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "6517": [
+      {
+        "date": "2026-07-28",
+        "cash": 1.5,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep38-chip-fullscan"
+      }
+    ],
+    "6523": [
+      {
+        "date": "2026-07-01",
+        "cash": 2,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "6527": [
+      {
+        "date": "2026-07-21",
+        "cash": 2.9,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "6542": [
+      {
+        "date": "2026-07-01",
+        "cash": 0.0204878,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "6546": [
+      {
+        "date": "2026-07-07",
+        "cash": 2.5,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "6556": [
+      {
+        "date": "2026-07-14",
+        "cash": 3.5,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "6561": [
+      {
+        "date": "2026-07-08",
+        "cash": 7.69875469,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "6569": [
+      {
+        "date": "2026-06-30",
+        "cash": 3,
+        "stock_ratio": 0,
+        "sub_ratio": 0.09597974,
+        "sub_price": 88,
+        "kind": "除權息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "6620": [
+      {
+        "date": "2026-07-06",
+        "cash": 2.07384778,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "6643": [
+      {
+        "date": "2026-07-27",
+        "cash": 1.19167362,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "6662": [
+      {
+        "date": "2026-08-07",
+        "cash": 1.55,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "biaotai-cache"
+      }
+    ],
+    "6664": [
+      {
+        "date": "2026-07-28",
+        "cash": 10.14249808,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep38-chip-fullscan"
+      }
+    ],
+    "6683": [
+      {
+        "date": "2026-07-07",
+        "cash": 9.00146991,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "6692": [
+      {
+        "date": "2026-07-09",
+        "cash": 0.2030269,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "6693": [
+      {
+        "date": "2026-07-08",
+        "cash": 0.6,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "6703": [
+      {
+        "date": "2026-07-16",
+        "cash": 0,
+        "stock_ratio": 0.10000001,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除權",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "6725": [
+      {
+        "date": "2026-08-05",
+        "cash": 7,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "biaotai-cache"
+      }
+    ],
+    "6727": [
+      {
+        "date": "2026-07-16",
+        "cash": 4.5,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "6728": [
+      {
+        "date": "2026-08-04",
+        "cash": 6.5,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "biaotai-cache"
+      }
+    ],
+    "6730": [
+      {
+        "date": "2026-07-06",
+        "cash": 1.5,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "6735": [
+      {
+        "date": "2026-07-21",
+        "cash": 0.7,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "6762": [
+      {
+        "date": "2026-07-10",
+        "cash": 0.5,
+        "stock_ratio": 0.05000003,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除權息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "6763": [
+      {
+        "date": "2026-07-13",
+        "cash": 2.05,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "6803": [
+      {
+        "date": "2026-07-03",
+        "cash": 15.78463295,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "6804": [
+      {
+        "date": "2026-07-07",
+        "cash": 0.5,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "6829": [
+      {
+        "date": "2026-07-08",
+        "cash": 3.5,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "6840": [
+      {
+        "date": "2026-07-07",
+        "cash": 0.99915904,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "6843": [
+      {
+        "date": "2026-07-13",
+        "cash": 2,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "6844": [
+      {
+        "date": "2026-07-02",
+        "cash": 4,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "6855": [
+      {
+        "date": "2026-08-06",
+        "cash": 5.5,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "6856": [
+      {
+        "date": "2026-07-06",
+        "cash": 3,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "6870": [
+      {
+        "date": "2026-07-21",
+        "cash": 3.21161109,
+        "stock_ratio": 0.19763285,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除權息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "6877": [
+      {
+        "date": "2026-07-20",
+        "cash": 0.5,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "6899": [
+      {
+        "date": "2026-07-09",
+        "cash": 2.8,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "6904": [
+      {
+        "date": "2026-07-22",
+        "cash": 5,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "6907": [
+      {
+        "date": "2026-07-02",
+        "cash": 0.99438385,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "6922": [
+      {
+        "date": "2026-07-06",
+        "cash": 4.83,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "6967": [
+      {
+        "date": "2026-07-21",
+        "cash": 0,
+        "stock_ratio": 0,
+        "sub_ratio": 0.22536848,
+        "sub_price": 0,
+        "kind": "除權",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "6997": [
+      {
+        "date": "2026-08-05",
+        "cash": 4.6,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep38-chip-fullscan"
+      }
+    ],
+    "7402": [
+      {
+        "date": "2026-07-14",
+        "cash": 0.49936115,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "7556": [
+      {
+        "date": "2026-07-09",
+        "cash": 4.0423906,
+        "stock_ratio": 0.04929743,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除權息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "7708": [
+      {
+        "date": "2026-07-30",
+        "cash": 5.5,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep38-chip-fullscan"
+      }
+    ],
+    "7716": [
+      {
+        "date": "2026-07-06",
+        "cash": 1.7,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "7717": [
+      {
+        "date": "2026-07-15",
+        "cash": 3.29284754,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "7734": [
+      {
+        "date": "2026-07-06",
+        "cash": 19.8506333,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "7747": [
+      {
+        "date": "2026-07-10",
+        "cash": 3,
+        "stock_ratio": 0.1,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除權息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "7753": [
+      {
+        "date": "2026-07-29",
+        "cash": 1.5,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep38-chip-fullscan"
+      }
+    ],
+    "7770": [
+      {
+        "date": "2026-07-14",
+        "cash": 2,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "7772": [
+      {
+        "date": "2026-07-13",
+        "cash": 1.5,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "7810": [
+      {
+        "date": "2026-07-30",
+        "cash": 5,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep38-chip-fullscan"
+      }
+    ],
+    "7811": [
+      {
+        "date": "2026-07-10",
+        "cash": 5.66995644,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "7839": [
+      {
+        "date": "2026-07-03",
+        "cash": 2.03529174,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "8032": [
+      {
+        "date": "2026-07-02",
+        "cash": 1.2,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "8048": [
+      {
+        "date": "2026-07-23",
+        "cash": 2,
+        "stock_ratio": 0.02999999,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除權息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "8050": [
+      {
+        "date": "2026-07-24",
+        "cash": 2.14765656,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep38-chip-fullscan"
+      }
+    ],
+    "8054": [
+      {
+        "date": "2026-07-30",
+        "cash": 0,
+        "stock_ratio": 0,
+        "sub_ratio": 0.02363562,
+        "sub_price": 0,
+        "kind": "除權",
+        "source": "ep38-chip-fullscan"
+      }
+    ],
+    "8069": [
+      {
+        "date": "2026-07-20",
+        "cash": 5.88820682,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "8083": [
+      {
+        "date": "2026-07-06",
+        "cash": 10,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "8088": [
+      {
+        "date": "2026-07-01",
+        "cash": 1.5,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "8099": [
+      {
+        "date": "2026-09-07",
+        "cash": 2.1,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "biaotai-cache"
+      }
+    ],
+    "8147": [
+      {
+        "date": "2026-07-09",
+        "cash": 2.99750251,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "8155": [
+      {
+        "date": "2026-07-08",
+        "cash": 5.15772039,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "8182": [
+      {
+        "date": "2026-07-15",
+        "cash": 0.25,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "8183": [
+      {
+        "date": "2026-07-09",
+        "cash": 0.8,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "8240": [
+      {
+        "date": "2026-07-01",
+        "cash": 1.3,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "8255": [
+      {
+        "date": "2026-07-03",
+        "cash": 3.4951245,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "8284": [
+      {
+        "date": "2026-07-08",
+        "cash": 4.00287477,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "8299": [
+      {
+        "date": "2026-06-30",
+        "cash": 16.96425749,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "8354": [
+      {
+        "date": "2026-08-05",
+        "cash": 0.11,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "biaotai-cache"
+      }
+    ],
+    "8358": [
+      {
+        "date": "2026-07-17",
+        "cash": 2,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "8383": [
+      {
+        "date": "2026-07-15",
+        "cash": 2.5,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "8390": [
+      {
+        "date": "2026-07-17",
+        "cash": 3.8,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "8415": [
+      {
+        "date": "2026-07-02",
+        "cash": 1.5,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "8426": [
+      {
+        "date": "2026-07-08",
+        "cash": 0.8,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "8905": [
+      {
+        "date": "2026-07-31",
+        "cash": 0.71,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep38-chip-fullscan"
+      }
+    ],
+    "8917": [
+      {
+        "date": "2026-07-02",
+        "cash": 2.1,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "8921": [
+      {
+        "date": "2026-07-03",
+        "cash": 0.2659,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "8923": [
+      {
+        "date": "2026-07-07",
+        "cash": 0.9,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "8931": [
+      {
+        "date": "2026-07-30",
+        "cash": 1.6,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "8941": [
+      {
+        "date": "2026-07-02",
+        "cash": 1,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "8942": [
+      {
+        "date": "2026-07-23",
+        "cash": 1,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "00950B": [
+      {
+        "date": "2026-07-02",
+        "cash": 0.063,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "00959B": [
+      {
+        "date": "2026-07-02",
+        "cash": 0.048,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "00966B": [
+      {
+        "date": "2026-07-02",
+        "cash": 0.068,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "00983B": [
+      {
+        "date": "2026-07-02",
+        "cash": 0.063,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "00984B": [
+      {
+        "date": "2026-07-02",
+        "cash": 0.082,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "00986B": [
+      {
+        "date": "2026-07-02",
+        "cash": 0.042,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep36-chip-fullscan"
+      }
+    ],
+    "00734B": [
+      {
+        "date": "2026-07-15",
+        "cash": 0.16,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep38-chip-fullscan"
+      }
+    ],
+    "00842B": [
+      {
+        "date": "2026-07-15",
+        "cash": 0.8,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep38-chip-fullscan"
+      }
+    ],
+    "00942B": [
+      {
+        "date": "2026-07-15",
+        "cash": 0.062,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep38-chip-fullscan"
+      }
+    ],
+    "00970B": [
+      {
+        "date": "2026-07-15",
+        "cash": 0.05,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep38-chip-fullscan"
+      }
+    ],
+    "00980B": [
+      {
+        "date": "2026-07-15",
+        "cash": 0.047,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep38-chip-fullscan"
+      }
+    ],
+    "00989B": [
+      {
+        "date": "2026-07-15",
+        "cash": 0.082,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep38-chip-fullscan"
+      }
+    ],
+    "00694B": [
+      {
+        "date": "2026-07-16",
+        "cash": 0.317,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep38-chip-fullscan"
+      }
+    ],
+    "00695B": [
+      {
+        "date": "2026-07-16",
+        "cash": 0.339,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep38-chip-fullscan"
+      }
+    ],
+    "00696B": [
+      {
+        "date": "2026-07-16",
+        "cash": 0.297,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep38-chip-fullscan"
+      }
+    ],
+    "00722B": [
+      {
+        "date": "2026-07-16",
+        "cash": 0.52,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep38-chip-fullscan"
+      }
+    ],
+    "00723B": [
+      {
+        "date": "2026-07-16",
+        "cash": 0.44,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep38-chip-fullscan"
+      }
+    ],
+    "00724B": [
+      {
+        "date": "2026-07-16",
+        "cash": 0.483,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep38-chip-fullscan"
+      }
+    ],
+    "00725B": [
+      {
+        "date": "2026-07-16",
+        "cash": 0.49,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep38-chip-fullscan"
+      }
+    ],
+    "00727B": [
+      {
+        "date": "2026-07-16",
+        "cash": 0.85,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep38-chip-fullscan"
+      }
+    ],
+    "00740B": [
+      {
+        "date": "2026-07-16",
+        "cash": 0.175,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep38-chip-fullscan"
+      }
+    ],
+    "00741B": [
+      {
+        "date": "2026-07-16",
+        "cash": 0.199,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep38-chip-fullscan"
+      }
+    ],
+    "00746B": [
+      {
+        "date": "2026-07-16",
+        "cash": 0.433,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep38-chip-fullscan"
+      }
+    ],
+    "00749B": [
+      {
+        "date": "2026-07-16",
+        "cash": 0.43,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep38-chip-fullscan"
+      }
+    ],
+    "00750B": [
+      {
+        "date": "2026-07-16",
+        "cash": 0.41,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep38-chip-fullscan"
+      }
+    ],
+    "00772B": [
+      {
+        "date": "2026-07-16",
+        "cash": 0.14,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep38-chip-fullscan"
+      }
+    ],
+    "00773B": [
+      {
+        "date": "2026-07-16",
+        "cash": 0.145,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep38-chip-fullscan"
+      }
+    ],
+    "00777B": [
+      {
+        "date": "2026-07-16",
+        "cash": 0.14,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep38-chip-fullscan"
+      }
+    ],
+    "00778B": [
+      {
+        "date": "2026-07-16",
+        "cash": 0.14,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep38-chip-fullscan"
+      }
+    ],
+    "00782B": [
+      {
+        "date": "2026-07-16",
+        "cash": 0.5,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep38-chip-fullscan"
+      }
+    ],
+    "00785B": [
+      {
+        "date": "2026-07-16",
+        "cash": 0.453,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep38-chip-fullscan"
+      }
+    ],
+    "00840B": [
+      {
+        "date": "2026-07-16",
+        "cash": 0.123,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep38-chip-fullscan"
+      }
+    ],
+    "00848B": [
+      {
+        "date": "2026-07-16",
+        "cash": 0.37,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep38-chip-fullscan"
+      }
+    ],
+    "00849B": [
+      {
+        "date": "2026-07-16",
+        "cash": 0.33,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep38-chip-fullscan"
+      }
+    ],
+    "00884B": [
+      {
+        "date": "2026-07-16",
+        "cash": 0.36,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep38-chip-fullscan"
+      }
+    ],
+    "00890B": [
+      {
+        "date": "2026-07-16",
+        "cash": 0.145,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep38-chip-fullscan"
+      }
+    ],
+    "00928": [
+      {
+        "date": "2026-07-16",
+        "cash": 2.75,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep38-chip-fullscan"
+      }
+    ],
+    "00933B": [
+      {
+        "date": "2026-07-16",
+        "cash": 0.073,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep38-chip-fullscan"
+      }
+    ],
+    "00937B": [
+      {
+        "date": "2026-07-16",
+        "cash": 0.072,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep38-chip-fullscan"
+      }
+    ],
+    "00948B": [
+      {
+        "date": "2026-07-16",
+        "cash": 0.042,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep38-chip-fullscan"
+      }
+    ],
+    "00957B": [
+      {
+        "date": "2026-07-16",
+        "cash": 0.06,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep38-chip-fullscan"
+      }
+    ],
+    "00980D": [
+      {
+        "date": "2026-07-16",
+        "cash": 0.114,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep38-chip-fullscan"
+      }
+    ],
+    "009814": [
+      {
+        "date": "2026-07-16",
+        "cash": 0.042,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep38-chip-fullscan"
+      }
+    ],
+    "00981D": [
+      {
+        "date": "2026-07-16",
+        "cash": 0.07,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep38-chip-fullscan"
+      }
+    ],
+    "00982B": [
+      {
+        "date": "2026-07-16",
+        "cash": 0.045,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep38-chip-fullscan"
+      }
+    ],
+    "00988B": [
+      {
+        "date": "2026-07-16",
+        "cash": 0.157,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep38-chip-fullscan"
+      }
+    ],
+    "00931B": [
+      {
+        "date": "2026-07-17",
+        "cash": 0.141,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep38-chip-fullscan"
+      }
+    ],
+    "00985D": [
+      {
+        "date": "2026-07-17",
+        "cash": 0.061,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep38-chip-fullscan"
+      }
+    ],
+    "00834B": [
+      {
+        "date": "2026-07-21",
+        "cash": 0.406,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep38-chip-fullscan"
+      }
+    ],
+    "00981B": [
+      {
+        "date": "2026-07-21",
+        "cash": 0.063,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "ep38-chip-fullscan"
+      }
+    ],
+    "00719B": [
+      {
+        "date": "2026-07-21",
+        "cash": 0.27,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "biaotai-cache"
+      }
+    ],
+    "00720B": [
+      {
+        "date": "2026-07-21",
+        "cash": 0.47,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "biaotai-cache"
+      }
+    ],
+    "00788B": [
+      {
+        "date": "2026-07-21",
+        "cash": 0.37,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "biaotai-cache"
+      }
+    ],
+    "00789B": [
+      {
+        "date": "2026-07-21",
+        "cash": 0.65,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "biaotai-cache"
+      }
+    ],
+    "00791B": [
+      {
+        "date": "2026-07-21",
+        "cash": 0.6,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "biaotai-cache"
+      }
+    ],
+    "00870B": [
+      {
+        "date": "2026-07-21",
+        "cash": 0.38,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "biaotai-cache"
+      }
+    ],
+    "00967B": [
+      {
+        "date": "2026-07-21",
+        "cash": 0.033,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "biaotai-cache"
+      }
+    ],
+    "00968B": [
+      {
+        "date": "2026-07-21",
+        "cash": 0.043,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "biaotai-cache"
+      }
+    ],
+    "00986D": [
+      {
+        "date": "2026-07-21",
+        "cash": 0.09,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "biaotai-cache"
+      }
+    ],
+    "00858": [
+      {
+        "date": "2026-07-27",
+        "cash": 1.4,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "biaotai-cache"
+      }
+    ],
+    "00888": [
+      {
+        "date": "2026-07-27",
+        "cash": 1.753,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "biaotai-cache"
+      }
+    ],
+    "00958B": [
+      {
+        "date": "2026-07-27",
+        "cash": 0.041,
+        "stock_ratio": 0,
+        "sub_ratio": 0,
+        "sub_price": 0,
+        "kind": "除息",
+        "source": "biaotai-cache"
+      }
+    ]
+  },
+  "covered_from": "2026-06-30",
+  "covered_to": "2026-09-07",
+  "gaps": []
+}

@@ -1,0 +1,318 @@
+{
+  "episode": "EP42",
+  "issued_at": "2026-07-31",
+  "card_source": "ep42/下週族群風向/EP42-下週族群風向.html",
+  "card_html_sha256": "f9ff85b3cab192e7acdc2764893d3eb7258f8bec4451fef1afba4d2c9efcbff6",
+  "forecast_role_policy": "quadrants-v2",
+  "scoring_basis": "計分母體＝卡④四象限點名個股（§2.2.6 · 2026-07-25 R14 收窄：卡③籌碼矩陣＝回顧不計分）",
+  "benchmark": "個股除權息還原總報酬，扣同窗 TAIEX（FMTQIK 價指數）",
+  "window": {
+    "start": "2026-08-03",
+    "end": "2026-08-07",
+    "source": "卡④觀察週"
+  },
+  "reveal_episode": null,
+  "published_at": null,
+  "published_urls": [],
+  "published_versions": [],
+  "assets": [
+    {
+      "file": "EP42-下週族群風向-01-封面.png",
+      "sha256": "ddfa5d97e810b56e5dcafa75b0378806743d4dcdac7c2301ae55b7a95782d88f",
+      "bytes": 231840
+    },
+    {
+      "file": "EP42-下週族群風向-02-上週開獎.png",
+      "sha256": "8d25a9da4b9daf4ca6337206c3ca482acba3cf0d564df3fd983776fe0aafc8e1",
+      "bytes": 493878
+    },
+    {
+      "file": "EP42-下週族群風向-03-籌碼矩陣.png",
+      "sha256": "3f2b96c063faf484abdc3ce774a6ab84f86a78899746fc9490b15ebe91708d3b",
+      "bytes": 461085
+    },
+    {
+      "file": "EP42-下週族群風向-04-排行.png",
+      "sha256": "4e8d70364aff3afc612a16797e1e65c3ccb0e88fff18c52758dab8bbe4f9a3f8",
+      "bytes": 484430
+    }
+  ],
+  "calls": [
+    {
+      "call_id": "EP42-2881",
+      "code": "2881",
+      "name": "富邦金",
+      "card_role": "quadrants",
+      "quadrant": 1,
+      "slot": "偷偷埋伏 · 最值錢",
+      "price_at_issue": "+2.0%",
+      "signal": "外資 +7,340 張、投信 +10,118 張 ，投信是主買方",
+      "scored": true,
+      "attribution": {
+        "q": 0.295342,
+        "foreign_lots": 7339.987,
+        "trust_lots": 10118.122,
+        "recent2_foreign": 10797.815,
+        "recent2_trust": 4092.593,
+        "price_state": "latent",
+        "raw_return_pct": 1.960784,
+        "excess_pct_points": 3.186513,
+        "avg_daily_volume_lots": 24852.465,
+        "industry": "金融保險"
+      }
+    },
+    {
+      "call_id": "EP42-2610",
+      "code": "2610",
+      "name": "華航",
+      "card_role": "quadrants",
+      "quadrant": 2,
+      "slot": "已發動 · 追高別上",
+      "price_at_issue": "+9.3%",
+      "signal": "外資 +117,483 張 ，全榜最大，投信同向 +6,033",
+      "scored": true,
+      "attribution": {
+        "q": 0.093934,
+        "foreign_lots": 117482.772,
+        "trust_lots": 6033.409,
+        "recent2_foreign": 38772.474,
+        "recent2_trust": 401.409,
+        "price_state": "expressed",
+        "raw_return_pct": 9.268293,
+        "excess_pct_points": 10.494022,
+        "avg_daily_volume_lots": 64230.401,
+        "industry": "航運"
+      }
+    },
+    {
+      "call_id": "EP42-2357",
+      "code": "2357",
+      "name": "華碩",
+      "card_role": "quadrants",
+      "quadrant": 2,
+      "slot": "已發動 · 追高別上",
+      "price_at_issue": "+5.1%",
+      "signal": "外資投信同向，量不大但方向一致（外 +4,637／投 +1,361）",
+      "scored": true,
+      "attribution": {
+        "q": 0.232554,
+        "foreign_lots": 4636.522,
+        "trust_lots": 1361.061,
+        "recent2_foreign": 2846.358,
+        "recent2_trust": 711.76,
+        "price_state": "building",
+        "raw_return_pct": 5.058366,
+        "excess_pct_points": 6.284095,
+        "avg_daily_volume_lots": 5852.656,
+        "industry": "電腦及週邊設備"
+      }
+    },
+    {
+      "call_id": "EP42-2006",
+      "code": "2006",
+      "name": "東和鋼鐵",
+      "card_role": "quadrants",
+      "quadrant": 2,
+      "slot": "已發動 · 追高別上",
+      "price_at_issue": "+3.9%",
+      "signal": "EP38 埋伏那筆等到了， 但投信弱側只有 576 張 ，信心降一級",
+      "scored": true,
+      "attribution": {
+        "q": 0.131012,
+        "foreign_lots": 4981.533,
+        "trust_lots": 576.2,
+        "recent2_foreign": 2828.457,
+        "recent2_trust": 22.2,
+        "price_state": "building",
+        "raw_return_pct": 3.899721,
+        "excess_pct_points": 5.12545,
+        "avg_daily_volume_lots": 4398.071,
+        "industry": "鋼鐵"
+      }
+    },
+    {
+      "call_id": "EP42-2337",
+      "code": "2337",
+      "name": "旺宏",
+      "card_role": "quadrants",
+      "quadrant": 3,
+      "slot": "流出要避",
+      "price_at_issue": "−19.0%",
+      "signal": "外資 −37,730 張 ，雙賣破月線",
+      "scored": true,
+      "attribution": {
+        "q": -0.724829,
+        "foreign_lots": -37730.073,
+        "trust_lots": -4051,
+        "recent2_foreign": -13701.949,
+        "recent2_trust": 5,
+        "price_state": "latent",
+        "raw_return_pct": -18.951613,
+        "excess_pct_points": -17.725884,
+        "avg_daily_volume_lots": 52053.754,
+        "industry": "半導體"
+      }
+    },
+    {
+      "call_id": "EP42-2344",
+      "code": "2344",
+      "name": "華邦電",
+      "card_role": "quadrants",
+      "quadrant": 3,
+      "slot": "流出要避",
+      "price_at_issue": "−15.9%",
+      "signal": "外資 −14,262／投信 −11,963， 記憶體兩檔同時被砍",
+      "scored": true,
+      "attribution": {
+        "q": -0.143167,
+        "foreign_lots": -14262.392,
+        "trust_lots": -11962.95,
+        "recent2_foreign": 29699.167,
+        "recent2_trust": -9960.203,
+        "price_state": "latent",
+        "raw_return_pct": -15.857605,
+        "excess_pct_points": -14.631876,
+        "avg_daily_volume_lots": 99620.327,
+        "industry": "半導體"
+      }
+    },
+    {
+      "call_id": "EP42-2330",
+      "code": "2330",
+      "name": "台積電",
+      "card_role": "quadrants",
+      "quadrant": 4,
+      "slot": "看戲別當佈局",
+      "price_at_issue": "+3.2%",
+      "signal": "外資 賣 18,709 張 vs 投信 買 10,507 張 ，價還是漲",
+      "scored": true,
+      "attribution": {
+        "q": -0.355336,
+        "foreign_lots": -18709.337,
+        "trust_lots": 10506.819,
+        "recent2_foreign": 9822.644,
+        "recent2_trust": 7986.256,
+        "price_state": "building",
+        "raw_return_pct": 3.191489,
+        "excess_pct_points": 4.417218,
+        "avg_daily_volume_lots": 52652.502,
+        "industry": "半導體"
+      }
+    },
+    {
+      "call_id": "EP42-1303",
+      "code": "1303",
+      "name": "南亞",
+      "card_role": "quadrants",
+      "quadrant": 4,
+      "slot": "看戲別當佈局",
+      "price_at_issue": "−10.1%",
+      "signal": "外資 買 34,415 張 vs 投信 賣 21,678 張 ，價跌兩位數",
+      "scored": true,
+      "attribution": {
+        "q": -0.292178,
+        "foreign_lots": 34415.143,
+        "trust_lots": -21677.634,
+        "recent2_foreign": -11194.831,
+        "recent2_trust": 1341.56,
+        "price_state": "latent",
+        "raw_return_pct": -10.140845,
+        "excess_pct_points": -8.915116,
+        "avg_daily_volume_lots": 74193.141,
+        "industry": "塑膠"
+      }
+    }
+  ],
+  "disclosure": [
+    {
+      "code": "2881",
+      "name": "富邦金",
+      "card_role": "matrix",
+      "layer": "retrospective",
+      "nature": "法人買、價沒動",
+      "scored": false,
+      "note": "卡③籌碼矩陣＝回顧已發生法人籌碼，不是下週承諾（§2.2.6 R14）"
+    },
+    {
+      "code": "2845",
+      "name": "遠東銀",
+      "card_role": "matrix",
+      "layer": "retrospective",
+      "nature": "買最多、股性最死（不入計分）",
+      "scored": false,
+      "note": "卡③籌碼矩陣＝回顧已發生法人籌碼，不是下週承諾（§2.2.6 R14）"
+    },
+    {
+      "code": "2006",
+      "name": "東和鋼鐵",
+      "card_role": "matrix",
+      "layer": "retrospective",
+      "nature": "投信只有 576 張",
+      "scored": false,
+      "note": "卡③籌碼矩陣＝回顧已發生法人籌碼，不是下週承諾（§2.2.6 R14）"
+    },
+    {
+      "code": "2610",
+      "name": "華航",
+      "card_role": "matrix",
+      "layer": "retrospective",
+      "nature": "全榜買最兇",
+      "scored": false,
+      "note": "卡③籌碼矩陣＝回顧已發生法人籌碼，不是下週承諾（§2.2.6 R14）"
+    },
+    {
+      "code": "2357",
+      "name": "華碩",
+      "card_role": "matrix",
+      "layer": "retrospective",
+      "nature": "外資投信同向",
+      "scored": false,
+      "note": "卡③籌碼矩陣＝回顧已發生法人籌碼，不是下週承諾（§2.2.6 R14）"
+    },
+    {
+      "code": "2337",
+      "name": "旺宏",
+      "card_role": "matrix",
+      "layer": "retrospective",
+      "nature": "雙賣破月線",
+      "scored": false,
+      "note": "卡③籌碼矩陣＝回顧已發生法人籌碼，不是下週承諾（§2.2.6 R14）"
+    },
+    {
+      "code": "2344",
+      "name": "華邦電",
+      "card_role": "matrix",
+      "layer": "retrospective",
+      "nature": "雙賣破月線",
+      "scored": false,
+      "note": "卡③籌碼矩陣＝回顧已發生法人籌碼，不是下週承諾（§2.2.6 R14）"
+    },
+    {
+      "code": "2317",
+      "name": "鴻海",
+      "card_role": "matrix",
+      "layer": "retrospective",
+      "nature": "前兩檔外資轉賣，緯創價先垮",
+      "scored": false,
+      "note": "卡③籌碼矩陣＝回顧已發生法人籌碼，不是下週承諾（§2.2.6 R14）"
+    },
+    {
+      "code": "6669",
+      "name": "緯穎",
+      "card_role": "matrix",
+      "layer": "retrospective",
+      "nature": "前兩檔外資轉賣，緯創價先垮",
+      "scored": false,
+      "note": "卡③籌碼矩陣＝回顧已發生法人籌碼，不是下週承諾（§2.2.6 R14）"
+    },
+    {
+      "code": "3231",
+      "name": "緯創",
+      "card_role": "matrix",
+      "layer": "retrospective",
+      "nature": "前兩檔外資轉賣，緯創價先垮",
+      "scored": false,
+      "note": "卡③籌碼矩陣＝回顧已發生法人籌碼，不是下週承諾（§2.2.6 R14）"
+    }
+  ]
+}

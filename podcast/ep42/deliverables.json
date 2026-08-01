@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "episode": 42,
+  "slot": "fri",
+  "artifacts": {
+    "draft": "draft.md",
+    "title_and_description": "title-and-description.md",
+    "research": "research.md",
+    "rundown": "rundown.md",
+    "biaotai_scan": "biaotai-scan.json",
+    "frozen_calls": "frozen-calls.json",
+    "friday_carousel": {
+      "cover": "下週族群風向/EP42-下週族群風向-01-封面.png",
+      "reveal": "下週族群風向/EP42-下週族群風向-02-上週開獎.png",
+      "matrix": "下週族群風向/EP42-下週族群風向-03-籌碼矩陣.png",
+      "ranking": "下週族群風向/EP42-下週族群風向-04-排行.png"
+    }
+  },
+  "_lock": {
+    "target_episode": "EP42",
+    "air_date": "2026-07-31(週五)",
+    "slot_type": "fri",
+    "previous_published_episode": "EP41 · 2026-07-29(週三)",
+    "_weekday_source": "date -j -f %Y-%m-%d 2026-07-31 +%A → Friday（禁心算）"
+  },
+  "_reveal_binding": {
+    "population_from": "ep40/published-calls.json",
+    "window": "2026-07-27 → 2026-07-31",
+    "calls": [
+      "3231 緯創",
+      "6669 緯穎",
+      "2317 鴻海",
+      "6488 環球晶",
+      "5483 中美晶",
+      "2880 華南金",
+      "2892 第一金"
+    ],
+    "why_here": "EP40 發卡時 reveal_episode=null，依 ep-planning-checklist §-1(d) 只能在下一個週五型集正式開獎；EP41 是週三型只做中場更新，所以正式開獎落在 EP42",
+    "blocked_until": "2026-07-31 台股 13:30 收盤（觀察窗最後一天就是今天）"
+  },
+  "_extra_series_not_in_manifest": {
+    "note": "財報開獎／外面在算的帳／訊號對帳 三個系列（11 張）是本集額外系列，不是週五四卡角色，不進 manifest。已過 check-card-qa／check-card-source-alignment／check-ep-return-basis。",
+    "dir": "ep42/財報開獎/"
+  }
+}

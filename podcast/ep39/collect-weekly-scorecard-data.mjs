@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // EP39 每週對帳單資料管線
-// - 10 檔清單與 status 只讀 docs/podcast/tracking-universe.md
+// - 追蹤池清單與 status 只讀 docs/podcast/tracking-universe.md（檔數以該檔為準，不寫死）
 // - 起算價是加入日後第一個交易日的開盤價
 // - 發布報酬一律用除權息還原總報酬；raw 只留 debug
 // - 價格與除權息事件來自 FinMind，起終價另用 TWSE／TPEx 官方日行情抽核
@@ -70,8 +70,11 @@ function parseUniverse(markdown) {
       added_date: addedDate,
     })
   }
-  if (rows.length !== 10) throw new Error(`權威池應為 10 檔，實際解析到 ${rows.length} 檔`)
-  if (new Set(rows.map((row) => row.code)).size !== 10) throw new Error('權威池代碼重複')
+  // roster 大小由權威檔決定，不寫死。寫死 10 會在每次增減檔時 crash（2026-07-27：
+  // 3693 營邦結算退出 → 9 檔，本行原本的 `!== 10` 讓 EP41 第一跑就掛）。
+  // 真正的不變式是「至少一檔」＋「代碼不重複」，與檔數無關。
+  if (rows.length === 0) throw new Error('權威池解析到 0 檔——表格格式可能壞了')
+  if (new Set(rows.map((row) => row.code)).size !== rows.length) throw new Error('權威池代碼重複')
   return rows.sort((a, b) => a.index - b.index)
 }
 
@@ -406,6 +409,48 @@ const generatedAt = new Intl.DateTimeFormat('sv-SE', {
   hour12: false,
 }).format(new Date())
 
+// ---- 已結算退出（R39b Qwen D6）------------------------------------------------
+// 為什麼要這段：3693 營邦上週還在榜上，2026-07-27 結算退出。若對帳單只顯示 active N 檔，
+// 聽眾會問「營邦呢？」——名單默默變了比賠錢更傷信任。
+// R36 決策 D 已定「outgoing 在 effective date 凍 final return、不從歷史對帳表消失」，
+// 但一直沒有 consumer 落地；這裡是第一個。
+//
+// **不混回 active**：exited 是獨立區塊，active count 不含它，
+// 否則「本週九檔幾紅幾綠」的分母會被退場檔污染。
+function parseExitedRows(universeText, weekStartDate, endDate) {
+  // 已結算退出表的表頭是 `| 代碼 | 名稱 | 來源 | 加入日 | 結算日 | 進場基準 | 結算價 | 最終報酬 | ...`
+  // ——刻意沒有前導 `#` 序號欄，才不會被 active 表的 parser（找 `| #`）吃進去。
+  const lines = universeText.split('\n')
+  const headerIdx = lines.findIndex(
+    (l) => l.startsWith('|') && l.includes('結算日') && l.includes('最終報酬')
+  )
+  if (headerIdx === -1) return []
+  const out = []
+  for (let i = headerIdx + 2; i < lines.length; i += 1) {
+    const line = lines[i]
+    if (!line.startsWith('|')) break
+    const c = line.split('|').slice(1, -1).map((x) => x.trim())
+    if (c.length < 8 || !/^[0-9]{4,5}$/.test(c[0])) continue
+    const settledOn = c[4]
+    // 只收「本期窗內結算」的——上上週退場的不該每週重複出現在對帳單上。
+    if (!(settledOn >= weekStartDate && settledOn <= endDate)) continue
+    out.push({
+      code: c[0],
+      name: c[1],
+      source: c[2],
+      added_date: c[3],
+      settled_on: settledOn,
+      entry_basis_raw: Number(c[5]),
+      exit_close_raw: Number(c[6]),
+      final_return_pct: Number(String(c[7]).replace('%', '')),
+      removal_rationale: c[8] ?? '',
+    })
+  }
+  return out
+}
+
+const exitedThisWeek = parseExitedRows(universeMarkdown, WEEK_START_DATE, END_DATE)
+
 const payload = {
   schema_version: 1,
   episode: 'EP39',
@@ -413,7 +458,12 @@ const payload = {
     path: 'docs/podcast/tracking-universe.md',
     version: universeVersion,
     count: rows.length,
+    // count 只算 active。退場檔在 exited_this_week，不混進來——
+    // 否則「幾紅幾綠」的分母會被已結算的檔污染。
+    exited_count: exitedThisWeek.length,
   },
+  // 本期窗內結算退出的個股：報酬凍結在結算日，不重寫起算點，也不從歷史消失。
+  exited_this_week: exitedThisWeek,
   window: {
     cumulative_basis: '加入日後第一個交易日開盤至期末收盤，除權息還原總報酬',
     weekly_basis: '前一期截止收盤至本期截止收盤，除權息還原總報酬',

@@ -1,0 +1,65 @@
+{
+  "_purpose": "錄音 × 稿 × 卡 的三方指紋綁定。錄完立刻跑，之後任一邊改動 --verify 會指出是哪一邊漂了。",
+  "episode": "EP41",
+  "bound_at": "2026-07-30 05:49:41",
+  "audio": {
+    "rel": "ep41/EP41-2026-07-29.mp3",
+    "sha256": "5f36e00776054710ac20f6f198245dde1ca3ac31754ec8a2437fe4fc57b5597a",
+    "bytes": 25017307,
+    "duration_seconds": 1563,
+    "duration_source": "（ffprobe 不可用，時長未知——不用檔案大小猜，bitrate 會變）",
+    "_duration_backfilled": "2026-08-01 · ffprobe 不在 PATH 導致當初留 null，已修 bind-recording.mjs 的候選路徑"
+  },
+  "targets": [
+    {
+      "kind": "text",
+      "rel": "draft.md",
+      "sha256": "ed68cf27fe6cd7f9897def77d560c2e5dfe47503db03b6a35515361cd150196a",
+      "bytes": 26722
+    },
+    {
+      "kind": "text",
+      "rel": "title-and-description.md",
+      "sha256": "1f35385f079352a8d0a20500ae6934878d9afc3788e123a5f74e980ab49ae37a",
+      "bytes": 4465
+    },
+    {
+      "kind": "text",
+      "rel": "rundown.md",
+      "sha256": "cd8af4af84f77d51cbc2d854169d9199bd22cc89a067b54bf082d3e53697f815",
+      "bytes": 10767
+    },
+    {
+      "kind": "text",
+      "rel": "research.md",
+      "sha256": "08286febad14f333329fd2f246932ffa8d9e999c11156b17bb5c446e654385b9",
+      "bytes": 41127
+    },
+    {
+      "kind": "card_html",
+      "rel": "EP41-本週個股強弱榜-2026-07-29.html",
+      "sha256": "6bd051002b2e772b3deee3b2f491228b6aa14b1e78fd4dffa8eccb30ce548068",
+      "bytes": 8567
+    },
+    {
+      "kind": "card_image",
+      "rel": "EP41-本週個股強弱榜-2026-07-29.jpg",
+      "sha256": "b4fa2c9c9ef03fb91d41303f4384cfa5ba45a679de3d508c3e9383dbc4adaaa7",
+      "bytes": 412592
+    },
+    {
+      "kind": "card_html",
+      "rel": "EP41-每週對帳單-2026-07-28.html",
+      "sha256": "a27c7e957852f6f26aa4556cc29cee66877be089773cf130867f82760499f52f",
+      "bytes": 11306
+    },
+    {
+      "kind": "card_image",
+      "rel": "EP41-每週對帳單-2026-07-28.jpg",
+      "sha256": "95ce0aaf75b6714a6fd3d300a6af8a4c5aca8ad629a334dfca9cad63911cfef2",
+      "bytes": 706751
+    }
+  ],
+  "signed_off_by": "奎叔",
+  "signed_off_note": "主持人已聽過成品"
+}

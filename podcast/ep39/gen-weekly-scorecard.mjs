@@ -79,7 +79,7 @@ const groups = groupOrder.map((key) => {
 })
 
 const allRows = data.rows
-if (allRows.length !== 10) throw new Error(`卡面要求 10 檔，資料為 ${allRows.length} 檔`)
+if (allRows.length === 0) throw new Error('卡面沒有資料列——資料源可能壞了')
 const cumulativeUp = allRows.filter((row) => row.cumulative.display_return_pct > 0).length
 const weeklyUp = allRows.filter((row) => row.weekly.display_return_pct > 0).length
 const best = [...allRows].sort((a, b) => b.cumulative.display_return_pct - a.cumulative.display_return_pct)[0]
@@ -137,7 +137,7 @@ body{background:#cfc8ba;font-family:"Noto Sans TC Local","PingFang TC",sans-seri
 <div class="card"><div class="layer">
   <div class="eb">隔日開盤起算 ｜ 重複點名只算最早那次 ｜ 除權息還原 ｜ 截至 ${escapeHtml(data.window.end_label)}</div>
   <div class="title">每週對帳單</div>
-  <div class="summary"><b>累計 ${cumulativeUp} 紅 ${10 - cumulativeUp} 綠</b> · 本週 ${weeklyUp} 紅 ${10 - weeklyUp} 綠 · 最強 ${escapeHtml(best.name)} ${pct(best.cumulative.display_return_pct)} / 最弱 ${escapeHtml(worst.name)} ${pct(worst.cumulative.display_return_pct)}</div>
+  <div class="summary"><b>累計 ${cumulativeUp} 紅 ${allRows.length - cumulativeUp} 綠</b> · 本週 ${weeklyUp} 紅 ${allRows.length - weeklyUp} 綠 · 最強 ${escapeHtml(best.name)} ${pct(best.cumulative.display_return_pct)} / 最弱 ${escapeHtml(worst.name)} ${pct(worst.cumulative.display_return_pct)}</div>
   <div class="hr"></div>
   ${groupsHtml}
   <div class="legend">
@@ -165,13 +165,15 @@ async function renderCard() {
     })
     await page.waitForTimeout(700)
 
-    const check = await page.evaluate(() => {
+    // expectedRows 必須「傳進」closure：page.evaluate 的函式在瀏覽器端執行，
+    // 抓不到 Node 端的 allRows（原本寫死的 10 之所以能跑，是因為字面量會被序列化）。
+    const check = await page.evaluate((expectedRows) => {
       const card = document.querySelector('.card')
       const layer = document.querySelector('.layer')
       const legend = document.querySelector('.legend')
       const rows = [...document.querySelectorAll('.tr')]
       if (!card || !layer || !legend) throw new Error('missing card/layer/legend')
-      if (rows.length !== 10) throw new Error(`row count ${rows.length} != 10`)
+      if (rows.length !== expectedRows) throw new Error(`row count ${rows.length} != ${expectedRows}（與資料源不一致）`)
       const cardRect = card.getBoundingClientRect()
       const outOfBounds = [...document.querySelectorAll('.title,.summary,.grp,.tr,.legend')]
         .filter((element) => {
@@ -204,7 +206,7 @@ async function renderCard() {
         legend_bottom_gap: cardRect.bottom - legend.getBoundingClientRect().bottom,
         out_of_bounds: outOfBounds,
       }
-    })
+    }, allRows.length)
     if (check.layer_overflow > 0 || check.legend_bottom_gap < 30) {
       throw new Error(`layout check failed: ${JSON.stringify(check)}`)
     }
@@ -220,7 +222,7 @@ async function renderCard() {
 const check = await renderCard()
 console.log(JSON.stringify({
   wrote: [htmlPath, imagePath],
-  cumulative: { up: cumulativeUp, down: 10 - cumulativeUp, best: `${best.name} ${pct(best.cumulative.display_return_pct)}`, worst: `${worst.name} ${pct(worst.cumulative.display_return_pct)}` },
-  weekly: { up: weeklyUp, down: 10 - weeklyUp },
+  cumulative: { up: cumulativeUp, down: allRows.length - cumulativeUp, best: `${best.name} ${pct(best.cumulative.display_return_pct)}`, worst: `${worst.name} ${pct(worst.cumulative.display_return_pct)}` },
+  weekly: { up: weeklyUp, down: allRows.length - weeklyUp },
   check,
 }, null, 2))

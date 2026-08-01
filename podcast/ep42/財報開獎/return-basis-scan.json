@@ -1,0 +1,219 @@
+{
+  "meta": {
+    "_why": "check-ep-return-basis 的 §2.2.3 契約輸入。Codex R3 §7-1 指出：這支 gate 的適用範圍是「點名任何個股報酬 % 與 footer」，不是只有 forecast 開獎；我原先判 N/A 是錯的。",
+    "candidate_source": "節目事前指定（EP39 draft:119 ／ EP40 draft:39 的法說清單），非全市場篩選，故無 candidate 篩選源",
+    "requested_end": "2026-07-30",
+    "resolved_end": "2026-07-30",
+    "as_of_label": "市場窗 2026-07-27(Mon) → 2026-07-30(Thu) 收盤",
+    "_source_policy": "個股收盤價一律以 TWSE STOCK_DAY 官方為主源，FinMind 僅作抽核（gate 的 FinMind 角色降級規則）。2026-07-30 用官方重算七檔：六檔與 FinMind 差 0.00pp，力成差 0.09pp（官方單式「收盤＋現金股利」vs FinMind 連續調整因子），已改採官方值。",
+    "_known_degradation": "（2026-07-31 更正）原記「官方含息報酬指數沒有公開 API」為誤。TWSE MI_INDEX type=IND 表內即有「發行量加權股價報酬指數」，是官方源；本檔基準改記官方，不再宣稱降級。"
+  },
+  "rows": [
+    {
+      "code": "6239",
+      "name": "力成",
+      "published_return_pct": -21.51,
+      "debug_raw_return_pct": -23.12,
+      "return_basis": "total_return_adjusted",
+      "return_status": "ok",
+      "source_trace": [
+        {
+          "dataset": "TWSE STOCK_DAY",
+          "role": "primary",
+          "note": "官方收盤價，2026-07-30 重算"
+        },
+        {
+          "dataset": "FinMind TaiwanStockPriceAdj",
+          "role": "抽核，以官方為準",
+          "note": "交叉比對用，非計算主源"
+        }
+      ],
+      "resolved_end": "2026-07-30",
+      "trading_days_used": 3,
+      "close_start": 279,
+      "close_end": 214.5,
+      "corporate_action_flag": true,
+      "corporate_action_types": [
+        "cash_dividend"
+      ],
+      "adjustment_method": "back_adjusted_close",
+      "cash_dividend_per_share": 4.5,
+      "stock_dividend_ratio": 0,
+      "_note": "官方單式：(214.5 + 4.5) / 279 − 1 = −21.51%；FinMind 還原序列給 −21.60%，差 0.09pp，以官方為準"
+    },
+    {
+      "code": "3711",
+      "name": "日月光投控",
+      "published_return_pct": -16.94,
+      "debug_raw_return_pct": -16.94,
+      "return_basis": "total_return_adjusted",
+      "return_status": "ok",
+      "source_trace": [
+        {
+          "dataset": "TWSE STOCK_DAY",
+          "role": "primary",
+          "note": "官方收盤價，2026-07-30 重算"
+        },
+        {
+          "dataset": "FinMind TaiwanStockPriceAdj",
+          "role": "抽核，以官方為準",
+          "note": "交叉比對用，非計算主源"
+        }
+      ],
+      "resolved_end": "2026-07-30",
+      "trading_days_used": 3,
+      "close_start": 608,
+      "close_end": 505,
+      "corporate_action_flag": false,
+      "corporate_action_types": [],
+      "adjustment_method": "back_adjusted_close",
+      "cash_dividend_per_share": 0,
+      "stock_dividend_ratio": 0
+    },
+    {
+      "code": "3037",
+      "name": "欣興",
+      "published_return_pct": -15.57,
+      "debug_raw_return_pct": -15.57,
+      "return_basis": "total_return_adjusted",
+      "return_status": "ok",
+      "source_trace": [
+        {
+          "dataset": "TWSE STOCK_DAY",
+          "role": "primary",
+          "note": "官方收盤價，2026-07-30 重算"
+        },
+        {
+          "dataset": "FinMind TaiwanStockPriceAdj",
+          "role": "抽核，以官方為準",
+          "note": "交叉比對用，非計算主源"
+        }
+      ],
+      "resolved_end": "2026-07-30",
+      "trading_days_used": 3,
+      "close_start": 848,
+      "close_end": 716,
+      "corporate_action_flag": false,
+      "corporate_action_types": [],
+      "adjustment_method": "back_adjusted_close",
+      "cash_dividend_per_share": 0,
+      "stock_dividend_ratio": 0
+    },
+    {
+      "code": "2308",
+      "name": "台達電",
+      "published_return_pct": -12.82,
+      "debug_raw_return_pct": -12.82,
+      "return_basis": "total_return_adjusted",
+      "return_status": "ok",
+      "source_trace": [
+        {
+          "dataset": "TWSE STOCK_DAY",
+          "role": "primary",
+          "note": "官方收盤價，2026-07-30 重算"
+        },
+        {
+          "dataset": "FinMind TaiwanStockPriceAdj",
+          "role": "抽核，以官方為準",
+          "note": "交叉比對用，非計算主源"
+        }
+      ],
+      "resolved_end": "2026-07-30",
+      "trading_days_used": 3,
+      "close_start": 1755,
+      "close_end": 1530,
+      "corporate_action_flag": false,
+      "corporate_action_types": [],
+      "adjustment_method": "back_adjusted_close",
+      "cash_dividend_per_share": 0,
+      "stock_dividend_ratio": 0
+    },
+    {
+      "code": "2454",
+      "name": "聯發科",
+      "published_return_pct": -12.09,
+      "debug_raw_return_pct": -12.09,
+      "return_basis": "total_return_adjusted",
+      "return_status": "ok",
+      "source_trace": [
+        {
+          "dataset": "TWSE STOCK_DAY",
+          "role": "primary",
+          "note": "官方收盤價，2026-07-30 重算"
+        },
+        {
+          "dataset": "FinMind TaiwanStockPriceAdj",
+          "role": "抽核，以官方為準",
+          "note": "交叉比對用，非計算主源"
+        }
+      ],
+      "resolved_end": "2026-07-30",
+      "trading_days_used": 3,
+      "close_start": 3680,
+      "close_end": 3235,
+      "corporate_action_flag": false,
+      "corporate_action_types": [],
+      "adjustment_method": "back_adjusted_close",
+      "cash_dividend_per_share": 0,
+      "stock_dividend_ratio": 0
+    },
+    {
+      "code": "2301",
+      "name": "光寶科",
+      "published_return_pct": -10.38,
+      "debug_raw_return_pct": -10.38,
+      "return_basis": "total_return_adjusted",
+      "return_status": "ok",
+      "source_trace": [
+        {
+          "dataset": "TWSE STOCK_DAY",
+          "role": "primary",
+          "note": "官方收盤價，2026-07-30 重算"
+        },
+        {
+          "dataset": "FinMind TaiwanStockPriceAdj",
+          "role": "抽核，以官方為準",
+          "note": "交叉比對用，非計算主源"
+        }
+      ],
+      "resolved_end": "2026-07-30",
+      "trading_days_used": 3,
+      "close_start": 212,
+      "close_end": 190,
+      "corporate_action_flag": false,
+      "corporate_action_types": [],
+      "adjustment_method": "back_adjusted_close",
+      "cash_dividend_per_share": 0,
+      "stock_dividend_ratio": 0
+    },
+    {
+      "code": "2330",
+      "name": "台積電",
+      "published_return_pct": -6.17,
+      "debug_raw_return_pct": -6.17,
+      "return_basis": "total_return_adjusted",
+      "return_status": "ok",
+      "source_trace": [
+        {
+          "dataset": "TWSE STOCK_DAY",
+          "role": "primary",
+          "note": "官方收盤價，2026-07-30 重算"
+        },
+        {
+          "dataset": "FinMind TaiwanStockPriceAdj",
+          "role": "抽核，以官方為準",
+          "note": "交叉比對用，非計算主源"
+        }
+      ],
+      "resolved_end": "2026-07-30",
+      "trading_days_used": 3,
+      "close_start": 2350,
+      "close_end": 2205,
+      "corporate_action_flag": false,
+      "corporate_action_types": [],
+      "adjustment_method": "back_adjusted_close",
+      "cash_dividend_per_share": 0,
+      "stock_dividend_ratio": 0
+    }
+  ]
+}

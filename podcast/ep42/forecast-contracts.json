@@ -1,0 +1,302 @@
+{
+  "schema_version": "forecast-contracts-v2",
+  "episode": "EP42",
+  "issued_at": "2026-07-31",
+  "parent_population": "published-calls.json",
+  "note": "契約檔只存 call_id＋profile＋例外條件。股名/代號/是否計分一律由 published-calls.json 管，此檔不得複製人口。",
+  "window": {
+    "start": "2026-08-03",
+    "end": "2026-08-07"
+  },
+  "benchmark": "individual_total_return_minus_TAIEX_total_return_index_pp",
+  "_benchmark_change": "EP40 用 FMTQIK 價指數；EP42 起改用 TWSE MI_INDEX（type=IND）表內「發行量加權股價報酬指數」。理由：個股用除權息還原總報酬，基準就要用報酬指數，拿還原總報酬扣價指數是兩種口徑相減。兩者本週差 0.0635pp。EP40 的契約不回改。",
+  "evaluation_order": [
+    "data_pending",
+    "invalidation",
+    "threshold",
+    "large_hit_upgrade"
+  ],
+  "large_hit_rule": "hit 且 |excess| >= 10pp → 公開 verdict 由「中」升「大中」",
+  "atom_reducer_required": {
+    "rule": "每個價格型 invalidation atom 必須寫 reducer（any_window / evaluation_end），禁留自然語言讓開獎者猜。",
+    "why": "2026-07-31 EP42 實證：EP40 的原子只寫「收盤跌破 165.5」，期末讀法與窗內讀法讓命中率差 31.4 個百分點（60.0% ↔ 28.6%），必須由主持人裁定才能收斂。這種洞不該再出現第二次。",
+    "default_for_invalidation": "any_window（invalidation 是 kill-switch，論述被證偽後不因站回而復活 — 2026-07-31 主持人裁定一）"
+  },
+  "profile_snapshots": {
+    "quadrants-v2.q2-no-chase@2": {
+      "direction": "two_stage_no_chase",
+      "note": "②已發動·追高別上：先驗警語有沒有保護到人（窗內收紅天數），再驗結果（超額）。",
+      "supersedes": "quadrants-v2.q2-high-hold@1",
+      "stage_a_red_day_guard": {
+        "metric": "red_days_in_window",
+        "definition": "窗內收盤 > 前一交易日收盤 的天數；平盤不計。另同時記錄紅K（收盤 > 開盤）天數供對帳，兩者取較大值判門檻。",
+        "threshold": ">= 3 of 5 trading days",
+        "verdict_if_fired": "失準",
+        "why": "判『別追』但它多數天在漲，代表不聽勸去追的人沒被傷到，警語沒有價值 — 這時不論週末超額多負都算我們說錯。",
+        "price_basis": "除權息還原收盤，與 return basis 同口徑。⚠ 用 raw 會讓除息日變成假黑日、壓低紅天數 → stage(a) 更不容易觸發 → 更容易拿到中／大中，那是對我們自己有利的偏差，違反這把尺「對自己更嚴」的前提（Qwen R2 §4 漏洞 A）。",
+        "denominator": "trading_days ＝ **官方市場交易日數**，不因個股停牌或缺價而縮小。必要收盤缺失 → 整案走 data_pending（判定次序第 0 步），不是縮分母也不是降 info-only。⚠ 2026-07-31 改採 Codex 版、推翻先前的 Qwen R2 建議：停牌是個股自己可能造成的狀態，讓它縮分母等於讓標的自己關掉紅天數 guard、把案子推進對我們較寬的 stage(b) 路徑（Qwen R3 §7.1 自行改口站 Codex 這邊）。",
+        "why_max_of_two": "取 max(對前日收漲, 紅K) 是刻意選最嚴的一邊。兩者量的是不同人：對前日收漲量的是抱著的人，紅K量的是當天開盤追進去的人。「追高別上」這句話同時對這兩種人講，所以任一種人這週過得不錯，警語就該算沒保護到人。（Qwen R2 §11 反駁二指出原本沒寫正當化理由）"
+      },
+      "stage_b_threshold": {
+        "metric": "excess_return_vs_taiex_total_return_pp",
+        "hit": "excess <= +2（含貼平大盤）",
+        "miss": "excess > +2",
+        "partial": "（無平手帶）",
+        "_why_no_tie": "勸退型 call 量的是「值不值得追」不是「贏不贏」。貼著大盤＝追進去白忙＝警語應驗＝說對。±2 平手帶是從 outperform 尺誤植過來的（2026-07-31 裁定六）。"
+      },
+      "_short_week_rule": "全市場交易日不足 5 天（颱風等）時門檻改為 ceil(trading_days × 0.6)。敘事上別寫死「六成」：4 天週的 3 紅是 75%、5 天週的 3 紅是 60%。個股停牌不適用本條——那走 data_pending，見 stage_a_red_day_guard.denominator。",
+      "invalidation_direction_rule": "② 格用勸退尺，invalidation 只能是「它真的繼續噴」型：`close > 發卡週高×1.02`，reducer 必須是 sustained（窗內 ≥2 日站上），**禁用 any_window**（單日穿刺後反轉＝追的人被傷＝警語應驗）。**禁用跌破型與 bearish 法人型**（跌破、外資轉賣、投信轉賣在勸退尺下都是警語被證實，不是論述失效）。"
+    },
+    "quadrants-v2.q1-latent@1": {
+      "direction": "outperform",
+      "note": "①法人買＋價沒動：埋伏格，驗證買盤會不會把它推出去",
+      "threshold": {
+        "metric": "excess_return_vs_taiex_total_return_pp",
+        "hit": "excess > +2",
+        "partial": "-2 <= excess <= +2",
+        "miss": "excess < -2"
+      }
+    },
+    "quadrants-v2.q3-flow-out@1": {
+      "direction": "underperform",
+      "note": "③流出要避：避開才算說對，反彈贏大盤＝說錯",
+      "threshold": {
+        "metric": "excess_return_vs_taiex_total_return_pp",
+        "hit": "excess < -2",
+        "partial": "-2 <= excess <= +2",
+        "miss": "excess > +2"
+      }
+    },
+    "quadrants-v2.q4-divergence-avoid@1": {
+      "direction": "underperform",
+      "note": "④外資投信對做：看戲不下場＝我認為它贏不了大盤",
+      "threshold": {
+        "metric": "excess_return_vs_taiex_total_return_pp",
+        "hit": "excess < -2",
+        "partial": "-2 <= excess <= +2",
+        "miss": "excess > +2"
+      }
+    }
+  },
+  "_q2_scale_history": {
+    "what_happened": "EP40 發卡時 ② 格卡面寫「已發動 · 追高別上」（勸退語意），契約 q2-high-hold@1 卻寫 direction=outperform、hit=excess>+2 且法人 confirmation 成立。卡與契約問的是兩個不同的問題，這是 issuance 缺陷。",
+    "r1_split": "Qwen R1 §2 主張以卡面為準改 underperform（緯穎失準→中）；Codex R1 §2 反對事後改尺，主張照 @1 判失準、另建 @2 從下次發卡生效。",
+    "owner_ruling_2026_07_31": "兩者都不採，改用兩段尺（本檔 q2-no-chase@2）。",
+    "scope_honest": "⚠ 這把新尺在 **EP42 這次開獎就已套用**，也就是套在 EP40 已發出的 ② 格 call 上（緯穎判中）。這確實是 Codex 反對的『事後換尺』。主持人採用的理由是新尺加的是一道**對自己更嚴**的前置檢查（收紅天數 guard），不是挑對自己有利的一邊 — 若只改成 underperform，緯穎同樣是中，但『多數天在漲卻記成說對』的漏洞會留著。",
+    "what_is_not_changed": "EP40 的 ep40/forecast-contracts.json q2-high-hold@1 一個字不動，issuance snapshot 永久保留。EP40 已公開的卡與 scoring-population 也不回改。",
+    "audit_trail": "ep42/scoring-population.json._rulings_2026_07_31 / ep42/research.md §6",
+    "ep38_backtest": "把新尺回套 EP38 那批的 ② 格兩檔（Qwen R2 §5）：5483 中美晶窗內紅 1 天 < 3 → 落回 stage(b) → excess −14.83 → 大中，**與已公開一致**；4904 遠傳窗內紅 3/5 天（07-20 104.5、07-22 103.0、07-24 105.5，紅K 亦為 3）→ stage(a) 觸發 → **會判失準，與 EP40 已公開的平手不同**。不追改歷史。⚠ 但不要拿這件事當「新尺對自己更嚴」的證據（Qwen R3 §1.3 反駁成立）：那是**回套歷史**才看得到的方向。本期實際發生的三檔 verdict 移動——緯穎 失準→中、緯創／鴻海 失準→平手——**全部是對我們有利的方向，沒有一檔更嚴**。副作用：命中率時間序列跨集不同尺（EP40 88.9% 舊尺／EP42 60.0% 新尺＋owner override），跨集比較須標口徑。"
+  },
+  "contracts": [
+    {
+      "call_id": "EP42-2881",
+      "contract_profile": "quadrants-v2.q1-latent@1",
+      "stance": "埋伏·投信主買",
+      "overrides": {
+        "invalidation": {
+          "connector": "OR",
+          "atoms": [
+            {
+              "metric": "trust_lots_window_sum",
+              "reducer": "window_sum",
+              "op": "<=",
+              "value": 0
+            },
+            {
+              "metric": "close",
+              "reducer": "any_window",
+              "op": "<",
+              "value": 125.42,
+              "direction": "breakdown"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "call_id": "EP42-2006",
+      "contract_profile": "quadrants-v2.q2-no-chase@2",
+      "stance": "續案再驗·外資單邊",
+      "overrides": {
+        "invalidation": {
+          "connector": "AND",
+          "atoms": [
+            {
+              "metric": "close",
+              "reducer": "sustained_n_of_window",
+              "min_days": 2,
+              "op": ">",
+              "value": 76.3,
+              "label": "窗內至少 2 個交易日收盤站上 76.3（發卡週高 74.8 ＋2% 緩衝）＝它真的繼續噴，「別追」說錯",
+              "direction": "breakout"
+            }
+          ],
+          "_why_sustained": "突破型不能用 any_window。勸退尺的命題是「追了會被傷」：若窗內只有一天穿刺週高、隨即反轉下殺，那天追高的人正好被傷＝警語應驗＝我們說對，any_window 卻會在那天判失準。跌破型（kill-switch）用 any_window 對，突破型必須要求持續站穩。（Qwen R3 §5.2、Codex R3 P1「一 tick kill-switch」）",
+          "_why_buffer": "門檻用發卡週高 74.8 ＋2% ＝ 76.3。原本直接用週高會貼在現價上（華碩收 810 即週高、東鋼收 74.6 對門檻 74.8 只差 0.27%），零緩衝＝任一小漲日就觸發。",
+          "_single_atom_note": "只有一顆原子，連接詞寫 AND 以符合真值表紀律（AND 於單原子等同該原子本身）。"
+        }
+      }
+    },
+    {
+      "call_id": "EP42-2610",
+      "contract_profile": "quadrants-v2.q2-no-chase@2",
+      "stance": "已發動高位·外資量能最大",
+      "overrides": {
+        "invalidation": {
+          "connector": "AND",
+          "atoms": [
+            {
+              "metric": "close",
+              "reducer": "sustained_n_of_window",
+              "min_days": 2,
+              "op": ">",
+              "value": 23.1,
+              "label": "窗內至少 2 個交易日收盤站上 23.1（發卡週高 22.65 ＋2% 緩衝）＝它真的繼續噴，「別追」說錯",
+              "direction": "breakout"
+            }
+          ],
+          "_why_sustained": "突破型不能用 any_window。勸退尺的命題是「追了會被傷」：若窗內只有一天穿刺週高、隨即反轉下殺，那天追高的人正好被傷＝警語應驗＝我們說對，any_window 卻會在那天判失準。跌破型（kill-switch）用 any_window 對，突破型必須要求持續站穩。（Qwen R3 §5.2、Codex R3 P1「一 tick kill-switch」）",
+          "_why_buffer": "門檻用發卡週高 22.65 ＋2% ＝ 23.1。原本直接用週高會貼在現價上（華碩收 810 即週高、東鋼收 74.6 對門檻 74.8 只差 0.27%），零緩衝＝任一小漲日就觸發。",
+          "_single_atom_note": "只有一顆原子，連接詞寫 AND 以符合真值表紀律（AND 於單原子等同該原子本身）。"
+        }
+      }
+    },
+    {
+      "call_id": "EP42-2357",
+      "contract_profile": "quadrants-v2.q2-no-chase@2",
+      "stance": "建倉中·外資買超集中單日",
+      "overrides": {
+        "invalidation": {
+          "connector": "AND",
+          "atoms": [
+            {
+              "metric": "close",
+              "reducer": "sustained_n_of_window",
+              "min_days": 2,
+              "op": ">",
+              "value": 826.2,
+              "label": "窗內至少 2 個交易日收盤站上 826.2（發卡週高 810.0 ＋2% 緩衝）＝它真的繼續噴，「別追」說錯",
+              "direction": "breakout"
+            }
+          ],
+          "_why_sustained": "突破型不能用 any_window。勸退尺的命題是「追了會被傷」：若窗內只有一天穿刺週高、隨即反轉下殺，那天追高的人正好被傷＝警語應驗＝我們說對，any_window 卻會在那天判失準。跌破型（kill-switch）用 any_window 對，突破型必須要求持續站穩。（Qwen R3 §5.2、Codex R3 P1「一 tick kill-switch」）",
+          "_why_buffer": "門檻用發卡週高 810.0 ＋2% ＝ 826.2。原本直接用週高會貼在現價上（華碩收 810 即週高、東鋼收 74.6 對門檻 74.8 只差 0.27%），零緩衝＝任一小漲日就觸發。",
+          "_single_atom_note": "只有一顆原子，連接詞寫 AND 以符合真值表紀律（AND 於單原子等同該原子本身）。"
+        }
+      }
+    },
+    {
+      "call_id": "EP42-2337",
+      "contract_profile": "quadrants-v2.q3-flow-out@1",
+      "stance": "外資 −37,730 張、投信 −4,051，雙賣破月線",
+      "_added_why": "Codex R2 P0-2：卡④點名 8 檔，契約原本只有入榜的 4 檔。③④ 兩格是全市場推導、不進 frozen-calls，但它們一樣會在 EP44 被計分，沒有事前判定尺就是這一集出事的同一種洞。",
+      "overrides": {
+        "invalidation": {
+          "connector": "AND",
+          "atoms": [
+            {
+              "metric": "foreign_lots_window_sum",
+              "reducer": "window_sum",
+              "op": ">",
+              "value": 0
+            },
+            {
+              "metric": "trust_lots_window_sum",
+              "reducer": "window_sum",
+              "op": ">",
+              "value": 0
+            }
+          ],
+          "_label": "外資與投信雙雙轉淨買（流出／對做的論述被推翻）"
+        }
+      }
+    },
+    {
+      "call_id": "EP42-2344",
+      "contract_profile": "quadrants-v2.q3-flow-out@1",
+      "stance": "外資 −14,262／投信 −11,963，記憶體兩檔同時被砍",
+      "_added_why": "Codex R2 P0-2：卡④點名 8 檔，契約原本只有入榜的 4 檔。③④ 兩格是全市場推導、不進 frozen-calls，但它們一樣會在 EP44 被計分，沒有事前判定尺就是這一集出事的同一種洞。",
+      "overrides": {
+        "invalidation": {
+          "connector": "AND",
+          "atoms": [
+            {
+              "metric": "foreign_lots_window_sum",
+              "reducer": "window_sum",
+              "op": ">",
+              "value": 0
+            },
+            {
+              "metric": "trust_lots_window_sum",
+              "reducer": "window_sum",
+              "op": ">",
+              "value": 0
+            }
+          ],
+          "_label": "外資與投信雙雙轉淨買（流出／對做的論述被推翻）"
+        }
+      }
+    },
+    {
+      "call_id": "EP42-2330",
+      "contract_profile": "quadrants-v2.q4-divergence-avoid@1",
+      "stance": "外資賣 18,709 張 vs 投信買 10,507 張，價還是漲",
+      "_added_why": "Codex R2 P0-2：卡④點名 8 檔，契約原本只有入榜的 4 檔。③④ 兩格是全市場推導、不進 frozen-calls，但它們一樣會在 EP44 被計分，沒有事前判定尺就是這一集出事的同一種洞。",
+      "overrides": {
+        "invalidation": {
+          "connector": "AND",
+          "atoms": [
+            {
+              "metric": "foreign_lots_window_sum",
+              "reducer": "window_sum",
+              "op": ">",
+              "value": 0
+            },
+            {
+              "metric": "trust_lots_window_sum",
+              "reducer": "window_sum",
+              "op": ">",
+              "value": 0
+            }
+          ],
+          "_label": "外資與投信雙雙轉淨買（流出／對做的論述被推翻）"
+        }
+      }
+    },
+    {
+      "call_id": "EP42-1303",
+      "contract_profile": "quadrants-v2.q4-divergence-avoid@1",
+      "stance": "外資買 34,415 張 vs 投信賣 21,678 張，價跌兩位數",
+      "_added_why": "Codex R2 P0-2：卡④點名 8 檔，契約原本只有入榜的 4 檔。③④ 兩格是全市場推導、不進 frozen-calls，但它們一樣會在 EP44 被計分，沒有事前判定尺就是這一集出事的同一種洞。",
+      "overrides": {
+        "invalidation": {
+          "connector": "AND",
+          "atoms": [
+            {
+              "metric": "foreign_lots_window_sum",
+              "reducer": "window_sum",
+              "op": ">",
+              "value": 0
+            },
+            {
+              "metric": "trust_lots_window_sum",
+              "reducer": "window_sum",
+              "op": ">",
+              "value": 0
+            }
+          ],
+          "_label": "外資與投信雙雙轉淨買（流出／對做的論述被推翻）"
+        }
+      }
+    }
+  ],
+  "excluded_by_editorial": [
+    {
+      "stock": "2845 遠東銀",
+      "reason": "preflight HARD_BLOCK（年化波動 14.8% < 20%，振幅不足）。機械擋下，非人工裁決。籌碼事實留卡③具名。",
+      "precedent": "EP40 遠東新 1402"
+    }
+  ],
+  "_coverage_note": "卡④點名 8 檔全部有契約：①富邦金／②華航・華碩・東和鋼鐵（入榜、亦在 frozen-calls）＋③旺宏・華邦電／④台積電・南亞（全市場推導、不入 frozen-calls 但同樣事前宣告判定尺）。",
+  "_call_id_convention": "call_id 一律 EP<N>-<四碼代號>，與 published-calls.json 對齊（名稱會因簡稱/全名寫法漂，代號不會）。"
+}

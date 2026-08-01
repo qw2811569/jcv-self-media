@@ -1,0 +1,266 @@
+{
+  "episode": "ep42",
+  "_source": "三方對帳：#1 Codex 窗＋Claude gate 修正（刪 64張 口誤句）；#2 Codex／Qwen 窗完全一致；#3 採 Qwen（鉤子較強、砍掉 cue 514-531 離題支線）＋刪 cue 549「銀幫」（ASR 未解專有名詞，不進字幕）",
+  "clips": [
+    {
+      "n": 1,
+      "title": "指數只跌1.23%，這週真的平淡嗎",
+      "type": "族群反差",
+      "from_cue": 116,
+      "to_cue": 177,
+      "hook_cue": 117,
+      "cuts": [
+        {
+          "cue": 118,
+          "whole": true
+        },
+        {
+          "cue": 122,
+          "whole": true
+        },
+        {
+          "cue": 125,
+          "whole": true
+        },
+        {
+          "cue": 129,
+          "whole": true
+        },
+        {
+          "cue": 131,
+          "whole": true
+        },
+        {
+          "cue": 139,
+          "whole": true
+        },
+        {
+          "cue": 140,
+          "whole": true
+        },
+        {
+          "cue": 145,
+          "whole": true
+        },
+        {
+          "cue": 148,
+          "whole": true
+        },
+        {
+          "cue": 151,
+          "whole": true
+        },
+        {
+          "cue": 154,
+          "whole": true
+        },
+        {
+          "cue": 157,
+          "whole": true
+        },
+        {
+          "cue": 158,
+          "whole": true
+        },
+        {
+          "cue": 159,
+          "whole": true
+        },
+        {
+          "cue": 163,
+          "whole": true
+        },
+        {
+          "cue": 168,
+          "whole": true
+        },
+        {
+          "cue": 170,
+          "whole": true
+        }
+      ],
+      "evidence": [
+        "上市931家下跌/55跌停/週三64檔跌停 → 週五892家上漲/113漲停/跌停剩1檔",
+        "同週上市小跌、櫃買-7.9%、創新板-17.3%，三層級最多差16個百分點"
+      ],
+      "final_seconds": 88.56,
+      "outro_card": "指數只跌一點二三，內部兩種極端都做完了"
+    },
+    {
+      "n": 2,
+      "title": "金融股老是判錯，問題不只在籌碼",
+      "type": "認錯",
+      "from_cue": 276,
+      "to_cue": 317,
+      "hook_cue": 277,
+      "cuts": [
+        {
+          "cue": 289,
+          "whole": true
+        },
+        {
+          "cue": 291,
+          "whole": true
+        },
+        {
+          "cue": 293,
+          "whole": true
+        },
+        {
+          "cue": 296,
+          "whole": true
+        },
+        {
+          "cue": 298,
+          "whole": true
+        },
+        {
+          "cue": 299,
+          "whole": true
+        },
+        {
+          "cue": 300,
+          "whole": true
+        },
+        {
+          "cue": 305,
+          "whole": true
+        },
+        {
+          "cue": 306,
+          "whole": true
+        },
+        {
+          "cue": 309,
+          "whole": true
+        },
+        {
+          "cue": 310,
+          "whole": true
+        },
+        {
+          "cue": 311,
+          "whole": true
+        }
+      ],
+      "evidence": [
+        "華南金+7.4%贏大盤8.53pp、第一金+7.1%贏8.3pp，與「對做看戲」原判完全相反",
+        "明知市場已轉防禦股，仍讓純籌碼規則壓過自己的市場判斷"
+      ],
+      "final_seconds": 62.88,
+      "outro_card": "純籌碼不加看法，那不叫選股，那只是一個很死的規則"
+    },
+    {
+      "n": 3,
+      "title": "最安全的錢一年給你5.2%",
+      "type": "白話教學",
+      "from_cue": 491,
+      "to_cue": 554,
+      "hook_cue": 492,
+      "cuts": [
+        {
+          "cue": 494,
+          "whole": true
+        },
+        {
+          "cue": 495,
+          "whole": true
+        },
+        {
+          "cue": 496,
+          "whole": true
+        },
+        {
+          "cue": 514,
+          "whole": true
+        },
+        {
+          "cue": 515,
+          "whole": true
+        },
+        {
+          "cue": 516,
+          "whole": true
+        },
+        {
+          "cue": 517,
+          "whole": true
+        },
+        {
+          "cue": 518,
+          "whole": true
+        },
+        {
+          "cue": 519,
+          "whole": true
+        },
+        {
+          "cue": 520,
+          "whole": true
+        },
+        {
+          "cue": 521,
+          "whole": true
+        },
+        {
+          "cue": 522,
+          "whole": true
+        },
+        {
+          "cue": 523,
+          "whole": true
+        },
+        {
+          "cue": 524,
+          "whole": true
+        },
+        {
+          "cue": 525,
+          "whole": true
+        },
+        {
+          "cue": 526,
+          "whole": true
+        },
+        {
+          "cue": 527,
+          "whole": true
+        },
+        {
+          "cue": 528,
+          "whole": true
+        },
+        {
+          "cue": 529,
+          "whole": true
+        },
+        {
+          "cue": 530,
+          "whole": true
+        },
+        {
+          "cue": 531,
+          "whole": true
+        },
+        {
+          "cue": 539,
+          "whole": true
+        },
+        {
+          "cue": 542,
+          "whole": true
+        },
+        {
+          "cue": 549,
+          "whole": true
+        }
+      ],
+      "evidence": [
+        "30年公債殖利率5.2%，美國政府是全世界最不可能倒的借款人＝最安全的地方一年確定拿5.2%",
+        "靠幾年後故事撐的族群（群創、矽晶圓）這季下季賺不賺錢沒人確定，殖利率一升那個幾年後今天就不值錢"
+      ],
+      "final_seconds": 76.92,
+      "outro_card": "故事越遠的股票，越怕利率上升"
+    }
+  ]
+}

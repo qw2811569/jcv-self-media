@@ -1,0 +1,9 @@
+{
+  "_purpose": "族群榜卡右下角那個大字＝本集口播的一字定調。卡與稿必須同一個字。",
+  "_rule": "定調字是每集重新判斷的編輯決定（EPISODE-PLAYBOOK §3「每集重新判斷」）。renderer 舊版寫死「領／散」，2026-07-29 用戶抓到 EP41 稿講「躲」卡卻印「領」後改成讀這一檔。",
+  "episode": 41,
+  "verdict_char": "躲",
+  "verdict_line": "這三天用一個字講：躲。躲起來的躲。",
+  "draft_anchor": "ep41/draft.md 第一段結尾",
+  "decided_by": "Claude（族群收斂與一字定調的裁決權在 PLAYBOOK §5.1 W6）"
+}

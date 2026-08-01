@@ -1,0 +1,135 @@
+{
+  "_purpose": "人眼看過的憑證。綁在當時那幾張 PNG 的 sha256 上——重 render 後這份自動失效，不是靠人記得重看。",
+  "_what_human_checks": [
+    "bar 寬度比例看起來對不對（機械只驗數值，驗不了視覺平衡）",
+    "kicker 文案像不像韭菜之聲會講的話",
+    "四張卡滑過去敘事連不連貫",
+    "品牌感：#F4EEE1/#F0501C、數字是主角"
+  ],
+  "episode": "EP42",
+  "reviewed_at": "2026-08-01 00:51:42",
+  "reviewed_by": "Claude",
+  "note": null,
+  "pngs": [
+    {
+      "rel": "下週族群風向/EP42-下週族群風向-01-封面.png",
+      "sha256": "ddfa5d97e810b56e5dcafa75b0378806743d4dcdac7c2301ae55b7a95782d88f"
+    },
+    {
+      "rel": "下週族群風向/EP42-下週族群風向-02-上週開獎.png",
+      "sha256": "8d25a9da4b9daf4ca6337206c3ca482acba3cf0d564df3fd983776fe0aafc8e1"
+    },
+    {
+      "rel": "下週族群風向/EP42-下週族群風向-03-籌碼矩陣.png",
+      "sha256": "3f2b96c063faf484abdc3ce774a6ab84f86a78899746fc9490b15ebe91708d3b"
+    },
+    {
+      "rel": "下週族群風向/EP42-下週族群風向-04-排行.png",
+      "sha256": "4e8d70364aff3afc612a16797e1e65c3ccb0e88fff18c52758dab8bbe4f9a3f8"
+    },
+    {
+      "rel": "財報開獎/EP42-外面在算的帳-01-封面.png",
+      "sha256": "a58ae852829758345f388d9723f75e33f13f674db5942c0f7bc97cdeee00c952"
+    },
+    {
+      "rel": "財報開獎/EP42-外面在算的帳-02-利率.png",
+      "sha256": "fdcb0f46394fcf9dde78ada32fed0b1238307ad3d7663c6fbacfbdbb584eb865"
+    },
+    {
+      "rel": "財報開獎/EP42-外面在算的帳-03-利率反應.png",
+      "sha256": "53d7296b3f27c7940b131a28ed3872c57f5a41e91a6aa790bb2ec34a09ec6cf2"
+    },
+    {
+      "rel": "財報開獎/EP42-外面在算的帳-04-誰付錢.png",
+      "sha256": "65d588be8f8c3a2b7c67f41303ab74314f5fcfd6da7af7e95c6771e797343a72"
+    },
+    {
+      "rel": "財報開獎/EP42-外面在算的帳-05-擔保機制.png",
+      "sha256": "49e584fc22ef97e24a0d84d131308d0785f25e4bd1cc198447aca35c454ad1f3"
+    },
+    {
+      "rel": "財報開獎/EP42-外面在算的帳-06-花錢.png",
+      "sha256": "4880f5dc90f18858c58b746217037ffe21ead88979aac1fbc326efdedf74ba26"
+    },
+    {
+      "rel": "財報開獎/EP42-訊號對帳-01-封面.png",
+      "sha256": "c691ded789ee06f061e589770a976643b24826c0428d92fbcbcd2c87b5db9b3a"
+    },
+    {
+      "rel": "財報開獎/EP42-訊號對帳-02-日月光投控.png",
+      "sha256": "f74513f43119b119a89a61061425a07d53e57974ba19f169c34647580c77d7fc"
+    },
+    {
+      "rel": "財報開獎/EP42-訊號對帳-03-欣興.png",
+      "sha256": "e5f2df4bd83c4c3e48609eb9a66faabd60ba711a68abca42367459deb2714c90"
+    },
+    {
+      "rel": "財報開獎/EP42-訊號對帳-04-位置.png",
+      "sha256": "492706d920c39b59203902fed649d4b95ec6e9ffb413bba3be214ed4132f3708"
+    },
+    {
+      "rel": "財報開獎/EP42-財報開獎-01-封面.png",
+      "sha256": "a9c2b30df95772fbb9abb9ed9f40e595ad600d0970f5674404b98d34764f62fb"
+    },
+    {
+      "rel": "財報開獎/EP42-財報開獎-02-財報亮點.png",
+      "sha256": "06d681a85dfbc90d1ef6b0a754f36161907989d01ca91a01f7f469c69db6b2f6"
+    },
+    {
+      "rel": "財報開獎/EP42-財報開獎-03-加權櫃買.png",
+      "sha256": "f294bcfb65c7d862b661ca2df759a3502599e4f12b06f7b869ddacaa663f27b8"
+    },
+    {
+      "rel": "財報開獎/thumb-EP42-外面在算的帳-01-封面.png",
+      "sha256": "679bff4d7c350c856814d14649a08e39e91df90f5e6b3edc0bf6874c99af1c78"
+    },
+    {
+      "rel": "財報開獎/thumb-EP42-外面在算的帳-02-利率.png",
+      "sha256": "ccbe822e253ca053e683168518792b84e31d340b392765d56770af9a421461e6"
+    },
+    {
+      "rel": "財報開獎/thumb-EP42-外面在算的帳-03-利率反應.png",
+      "sha256": "2ed3c03efe9f36e3d258ef0d7c9ab9066f16a662f88976d24d9a36d8e8f336d2"
+    },
+    {
+      "rel": "財報開獎/thumb-EP42-外面在算的帳-04-誰付錢.png",
+      "sha256": "acc7d85a0f22371bf6758b4dcf9b7d9a70a5fc0642498c4d12c1163f52549aff"
+    },
+    {
+      "rel": "財報開獎/thumb-EP42-外面在算的帳-05-擔保機制.png",
+      "sha256": "f060adcdd22e79dc4ece40c0c766dfc52360c0a4b242fe37e4105d438e24c51c"
+    },
+    {
+      "rel": "財報開獎/thumb-EP42-外面在算的帳-06-花錢.png",
+      "sha256": "87cb023704e0bcfdafaa85bd69b1e4947353868aa96f6d974494683e4462e5ef"
+    },
+    {
+      "rel": "財報開獎/thumb-EP42-訊號對帳-01-封面.png",
+      "sha256": "354e057b2df1381c3dc1ee36169ec2667a1406f99857ecd45988ffe9f000b0d9"
+    },
+    {
+      "rel": "財報開獎/thumb-EP42-訊號對帳-02-日月光投控.png",
+      "sha256": "464832718e0e916b1d76bfc3f16b7549a86c4cdc87ea1c45f48b2323cba36f26"
+    },
+    {
+      "rel": "財報開獎/thumb-EP42-訊號對帳-03-欣興.png",
+      "sha256": "af023da091456c80ffbeb39349931b114022f908da0234fa0616a4d27124f662"
+    },
+    {
+      "rel": "財報開獎/thumb-EP42-訊號對帳-04-位置.png",
+      "sha256": "14ae2d608329d91eb0f8227fc0c42c56834099ddbbd1c432788a6953c6195264"
+    },
+    {
+      "rel": "財報開獎/thumb-EP42-財報開獎-01-封面.png",
+      "sha256": "b5f732031c28b2c51b574942b30d92b0bf8305b12d52d42880c76bb2eb748e25"
+    },
+    {
+      "rel": "財報開獎/thumb-EP42-財報開獎-02-財報亮點.png",
+      "sha256": "e1b64326b1c7a40666aeabb76ee403344c8d7341fc89aaa0369674c9443353ce"
+    },
+    {
+      "rel": "財報開獎/thumb-EP42-財報開獎-03-加權櫃買.png",
+      "sha256": "791e1b5b6fc4097f80dfb953240fd97748df5ea3cd755eb3fd025f4d8eb3a223"
+    }
+  ]
+}

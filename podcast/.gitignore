@@ -27,6 +27,7 @@
 /.cache/
 /data/raw/
 /data/raw-backup-receipt.json
+/data/notion-sync-state.json
 /data/cas-outbox/
 /data/.cas-staging/
 /.tmp-fixtures/

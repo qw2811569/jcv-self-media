@@ -1,0 +1,60 @@
+草稿：ep41/market-pack.draft.json
+  3 個交易日 2026-07-27、2026-07-28、2026-07-29｜6 列
+  2026-07-27 twse：指數 43634.19（-20.65）｜漲 436(7) 跌 542(8) 平 96 無比價 5 未成交 1＝1080
+  2026-07-27 tpex：指數 378.09（+0.46）｜漲 331(13) 跌 435(3) 平 77 無比價 0 未成交 46＝889
+  2026-07-28 twse：指數 41603.36（-2030.83）｜漲 96(2) 跌 931(55) 平 43 無比價 9 未成交 2＝1081
+  2026-07-28 tpex：指數 352.42（-25.67）｜漲 51(2) 跌 774(42) 平 30 無比價 0 未成交 34＝889
+  2026-07-29 twse：指數 40039.18（-1564.18）｜漲 243(6) 跌 777(64) 平 49 無比價 10 未成交 2＝1081
+  2026-07-29 tpex：指數 334.24（-18.18）｜漲 96(4) 跌 733(51) 平 38 無比價 0 未成交 22＝889
+
+下一步：node tools/check-market-pack.mjs --pack <draft> 通過後才 rename 成 market-pack.json
+{
+  "status": "PASS",
+  "window_completeness": "full",
+  "window_end": "2026-07-28",
+  "window_expected_full_end": "2026-07-28",
+  "episode": "EP41",
+  "pinned_universe": "2026-07-27.002 (9/9)",
+  "live_universe": "2026-07-27.002 (9)",
+  "live_drift_is_informational": false,
+  "official_price_crosscheck": "9/9 match",
+  "json_csv_html_return_consistency": "9/9",
+  "weekly_events": [],
+  "exited_this_week": [
+    "3693 營邦 -18.30%"
+  ],
+  "forbidden_words": 0,
+  "complete_date_weekday_labels": "5 PASS"
+}
+=== 大盤 pack gate（ep41/market-pack.draft.json）===
+
+EP41｜3 個交易日｜6 列｜as_of 2026-07-29
+容忍校準：60 個交易日（2026-04-29~2026-07-24）· 每 actor×leg 各自 floor
+  foreign_ex_d.buy 31.0億｜foreign_ex_d.sell 19.2億｜foreign_deal.buy 0.0億｜foreign_deal.sell 0.0億｜investment_t.buy 6.8億｜investment_t.sell 9.0億｜dealer_propr.buy 1.1億｜dealer_propr.sell 1.3億｜dealer_hedge.buy 122.5億｜dealer_hedge.sell 125.8億
+
+
+PASS: 契約、日期覆蓋、廣度對帳、法人 identity、交叉驗全部成立
+PASS: 契約、日期覆蓋、廣度對帳、法人 identity、交叉驗全部成立
+PROMOTED: ep41/market-pack.json
+草稿：ep41/sector-board.draft.json
+  母體：上市 1080／上櫃 889 檔普通股
+  可算報酬 1933｜過門檻 735
+  領軍 0 個：（無）
+  TOP5：聯一光 31.88%、佳凌 22.2%、光鼎 19.95%、日馳 17.39%、先進光 15.28%
+
+下一步：node tools/check-sector-board.mjs --scan <draft> 通過後才 rename
+=== 族群榜 gate（ep41/sector-board.draft.json）===
+
+EP41｜窗 2026-07-29（single_day）
+候選源 official_full_market｜rows 1969 檔｜族群 13 個｜領軍 0 個
+market-pack 錨：已接上
+
+❌ 1 項不合格：
+   【母體】twse：單日窗下 endpoint_count 1080 必須 === market-pack universe_count 1081（同日同市場同 ordinary 規則，差異只能是 bug）
+
+FAIL: 族群榜不得定案
+  注意：這些錯不是「數字算錯」。EP39 那 10 檔漲幅完全正確，錯的是 scope——
+  池內 10 檔被講成全市場領軍。數字對不代表可以發。
+RUN-SLOT ep41 slot=wed status=BLOCKED
+RAN collect-market-pack → verify-weekly-scorecard → check-market-pack → collect-sector-board → check-sector-board
+BLOCKED check-sector-board: check-sector-board.mjs exit 1

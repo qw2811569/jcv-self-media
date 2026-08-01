@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>韭菜之聲 EP.42 · 聯準會九比三，三票投要升息</title>
+  <style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700;900&family=Noto+Sans+TC:wght@500;700;900&display=swap');
+@font-face{font-family:'Gloock';src:url('file:///Users/chenkuichen/.claude/skills/canvas-design/canvas-fonts/Gloock-Regular.ttf');}
+@font-face{font-family:'PlexMono';src:url('file:///Users/chenkuichen/.claude/skills/canvas-design/canvas-fonts/IBMPlexMono-Regular.ttf');}
+@font-face{font-family:'PlexMonoB';src:url('file:///Users/chenkuichen/.claude/skills/canvas-design/canvas-fonts/IBMPlexMono-Bold.ttf');}
+:root{--cream:#F4EEE1;--ink:#23201B;--orange:#F0501C;--micro:#A99A86;--gloss:#6F665B;--line:#D8CDBA;--grey:#8C8478;}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{min-width:1080px;background:var(--line)}
+body{font-family:"Noto Sans TC",sans-serif;padding:40px;display:flex;flex-wrap:wrap;gap:40px}
+.card{width:1080px;height:1080px;overflow:hidden;position:relative}
+.cream{background:var(--cream);color:var(--ink)}
+.dark{background:var(--ink);color:var(--cream)}
+.layer{height:100%;padding:64px 76px;position:relative;display:flex;flex-direction:column}
+.top{height:28px;flex:none;display:flex;justify-content:space-between;align-items:baseline;gap:18px;position:relative;z-index:4;font-size:20px;font-weight:700;color:var(--gloss);letter-spacing:1.5px;white-space:nowrap}
+.top .brand{font-weight:900;color:var(--ink)}
+.top .pg{font-family:'PlexMonoB',monospace;font-size:17px;color:var(--orange);letter-spacing:.5px}
+.dark .top{color:#B9AE9C}.dark .top .brand{color:var(--cream)}
+.wm{position:absolute;z-index:0;right:-4px;bottom:36px;font-family:"Noto Serif TC","Songti TC",serif;font-size:205px;font-weight:900;letter-spacing:16px;color:rgba(35,32,27,.045);pointer-events:none;white-space:nowrap}
+.dark .wm{color:rgba(244,238,225,.05)}
+.foot{height:46px;flex:none;margin-top:auto;padding-top:15px;border-top:1px solid rgba(169,154,134,.55);display:flex;justify-content:space-between;align-items:flex-start;gap:16px;position:relative;z-index:4;font-family:'PlexMono',monospace;font-size:16px;color:var(--micro);letter-spacing:.35px;white-space:nowrap}
+.dark .foot{border-top-color:rgba(216,205,186,.25);color:#8C8273}
+.up{color:var(--orange)}.down{color:var(--grey)}
+
+/* 01 封面 · §G LOCK */
+.cover-body{position:relative;z-index:2;flex:1}
+.cover-kicker{margin-top:104px;font-size:32px;font-weight:900;letter-spacing:5px;color:var(--orange)}
+.cover-title{margin-top:24px;font-family:"Noto Serif TC","Songti TC",serif;font-size:130px;font-weight:900;line-height:1.06;letter-spacing:8px;color:var(--ink)}
+.cover-title .o{color:var(--orange)}
+.cover-week{margin-top:30px;font-size:26px;font-weight:900;letter-spacing:2px;color:var(--gloss)}
+.cover-week .range{color:var(--orange)}
+.cover-sub{margin-top:34px;font-family:"Noto Serif TC","Songti TC",serif;font-size:42px;font-weight:700;line-height:1.5;letter-spacing:3px;color:#3A352D}
+
+/* 內頁共用 */
+.inner-title{position:relative;z-index:2;margin-top:20px;font-family:"Noto Serif TC","Songti TC",serif;font-size:48px;font-weight:900;line-height:1.22;letter-spacing:8px;color:var(--ink)}
+.inner-title .o{color:var(--orange)}
+.inner-note{position:relative;z-index:2;margin-top:12px;font-size:22px;font-weight:500;line-height:1.45;color:var(--gloss)}
+.inner-note b{font-weight:900;color:var(--ink)}
+.dark .inner-title{color:var(--cream);font-size:46px;letter-spacing:7px}
+.dark .inner-note{color:#B0A794}.dark .inner-note b{color:var(--cream)}
+
+/* 大數字 + 說明（02 / 03） */
+.hero{position:relative;z-index:2;margin-top:30px;flex:1;display:flex;gap:44px;align-items:center;padding:56px 40px;border:2px solid var(--line)}
+.hero-num{flex:none;width:412px;text-align:center;overflow:hidden}
+.hero-num .big{font-family:'Gloock',serif;font-size:138px;line-height:.94;white-space:nowrap;color:var(--ink)}
+.hero-num .flag{display:inline-block;margin-top:14px;padding:7px 18px;border:2px solid var(--grey);border-radius:16px;font-family:"Noto Sans TC",sans-serif;font-size:19px;font-weight:900;letter-spacing:1px;color:var(--gloss)}
+.hero-num .unit{margin-top:16px;font-family:'PlexMonoB',monospace;font-size:18px;line-height:1.45;color:var(--gloss);letter-spacing:.6px}
+.hero-txt{flex:1}
+.hero-txt h3{font-family:"Noto Serif TC","Songti TC",serif;font-size:40px;font-weight:900;line-height:1.28;letter-spacing:2px;color:var(--ink)}
+.hero-txt h3 .o{color:var(--orange)}
+.hero-txt .bd{margin-top:12px;font-size:18px;font-weight:500;line-height:1.52;color:var(--gloss)}
+.hero-txt .bd b{font-weight:900;color:var(--ink)}
+.side-list{position:relative;z-index:2;margin-top:26px;flex:1;display:flex;flex-direction:column;justify-content:space-evenly;gap:20px}
+.side-row{padding-left:20px;border-left:4px solid var(--orange)}
+.side-row .k{font-family:'PlexMonoB',monospace;font-size:16px;color:var(--gloss);letter-spacing:.7px}
+.side-row .t{margin-top:7px;font-family:"Noto Serif TC","Songti TC",serif;font-size:29px;font-weight:900;line-height:1.3;letter-spacing:2px;color:var(--ink)}
+.side-row .t .o{color:var(--orange)}
+.side-row .d{margin-top:8px;font-size:23px;font-weight:500;line-height:1.5;color:var(--gloss)}
+.side-row .d b{font-weight:900;color:var(--ink)}
+.cav{position:relative;z-index:2;margin-top:20px;font-family:"Noto Sans TC",sans-serif;font-size:20px;font-weight:500;line-height:1.5;color:var(--gloss)}
+
+/* 04 兩欄對照 */
+.duo{position:relative;z-index:2;margin-top:28px;flex:1;display:flex;gap:26px;align-items:stretch}
+.duo-col{flex:1;display:flex;flex-direction:column;padding:26px 24px;background:rgba(244,238,225,.06);border-top:4px solid var(--orange)}
+.duo-col.grey{border-top-color:#B7AE9F}
+.duo-col .k{font-family:'PlexMonoB',monospace;font-size:16px;color:#B9AE9C;letter-spacing:.7px}
+.duo-col .n{margin-top:12px;font-family:'Gloock',serif;font-size:74px;line-height:.95;color:var(--orange)}
+.duo-col.grey .n{color:#B7AE9F}
+.duo-col .nl{margin-top:8px;font-family:"Noto Serif TC","Songti TC",serif;font-size:27px;font-weight:900;line-height:1.3;letter-spacing:1.5px;color:var(--cream)}
+.duo-col .d{margin-top:14px;font-size:22px;font-weight:500;line-height:1.55;color:#CDC4B2}
+.duo-col .d b{font-weight:900;color:var(--cream)}
+.duo-col .tail{margin-top:auto;min-height:96px;display:flex;align-items:flex-end;padding-top:18px;border-top:1px solid rgba(216,205,186,.18);font-family:"Noto Serif TC","Songti TC",serif;font-size:23px;font-weight:700;line-height:1.4;letter-spacing:1.5px;color:var(--cream)}
+.closing{position:relative;z-index:2;margin-top:26px;padding:16px 22px;border-left:4px solid var(--orange);font-family:"Noto Serif TC","Songti TC",serif;font-size:26px;font-weight:700;line-height:1.42;letter-spacing:2px;color:#CDC4B2}
+.closing strong{font-weight:900;color:var(--cream)}
+  </style>
+</head>
+<body>
+
+  <!-- 01 封面 · 淺 -->
+  <section class="card cream" data-role="cover" aria-label="都在等降息三票投要升息封面">
+    <div class="layer">
+      <div class="top"><span><span class="brand">韭菜之聲 EP.42 · 外面在算的帳</span></span><span class="pg">截至 <span data-date="2026-07-30"></span> · 1/6</span></div>
+      <div class="cover-body">
+        <div class="cover-kicker">2026 第二季法說週 · 台股收盤之後</div>
+        <h1 class="cover-title"><span class="o">聯準會</span>九比三<br>三票投要升息</h1>
+        <div class="cover-week">決議日＝<span class="range" data-date="2026-07-29"></span></div>
+        <p class="cover-sub">市場都在等降息，<br>這三票投的是反方向。</p>
+      </div>
+      <div class="wm">升息</div>
+      <div class="foot"><span>只並列同期事實 · 不宣稱台股跌幅的因果</span><span>觀念分享 · 非投資建議</span></div>
+    </div>
+  </section>
+
+  <!-- 02 利率 · 淺 -->
+  <section class="card cream" data-role="rates" aria-label="錢變貴了">
+    <div class="layer">
+      <div class="top"><span><span class="brand">韭菜之聲 EP.42 · 外面在算的帳</span></span><span class="pg">截至 <span data-date="2026-07-30"></span> · 2/6</span></div>
+      <h2 class="inner-title">錢變貴了，<span class="o">未來的錢就折得更兇</span></h2>
+      <p class="inner-note">最安全的那種錢，利息回到 2007 年的水位。</p>
+      <div class="hero">
+        <div class="hero-num">
+          <div class="big">5.20%</div>
+          <div class="unit">30 年期美國公債殖利率 · 官方日終<br><span data-date="2026-07-29"></span> 收盤<br>隔天再升到 5.21%</div>
+        </div>
+        <div class="hero-txt">
+          <h3>押得越後面，<span class="o">折掉越多</span></h3>
+          <p class="bd">同一天聯準會利率<b>連五次不動</b>，維持 3.50% 到 3.75%。票數 <b>9 比 3</b>，三張反對票主張的<b>不是降息，是升息</b>。新主席上任第一次主持，明講不再預告未來政策路徑。<b>隔天這個利率沒有回頭，再升到 5.21%</b>。</p>
+        </div>
+      </div>
+      <p class="cav">殖利率為官方日終值（FRED DGS30 與美國財政部日利率曲線一致）：7/28 收 5.09%、7/29 收 5.20%（當天跳 0.11 個百分點）、7/30 收 5.21%。「盤中一度 5.24%、2007 年以來最高」為當日財經媒體報導，官方日終表不含盤中值</p>
+      <div class="wm">利率</div>
+      <div class="foot"><span>折現＝把未來的錢換算成現在值多少</span><span>觀念分享 · 非投資建議</span></div>
+    </div>
+  </section>
+
+  <!-- 03 利率的市場反應 · 淺 -->
+  <section class="card cream" data-role="rates-reaction" aria-label="短天期與長天期打架">
+    <div class="layer">
+      <div class="top"><span><span class="brand">韭菜之聲 EP.42 · 外面在算的帳</span></span><span class="pg">截至 <span data-date="2026-07-30"></span> · 3/6</span></div>
+      <h2 class="inner-title">同一天，<span class="o">短天期和長天期打架</span></h2>
+      <p class="inner-note">利率決議出來之後，兩端往反方向走。</p>
+      <div class="side-list">
+        <div class="side-row">
+          <div class="k">市場的反應自己打架</div>
+          <div class="t">短天期押<span class="o">不升息</span>，長天期<span class="o">照樣噴</span></div>
+          <p class="d">近期升息機率被調降，但 30 年期殖利率反而衝到 2007 年以來最高。<b>債市在說的是「你抗通膨的力道不夠」</b>，不是「你要升息了」。</p>
+        </div>
+        <div class="side-row">
+          <div class="k">當天晚上補上的兩個數字</div>
+          <div class="t">成長掉到 <span class="o">1.5%</span>，通膨還在 <span class="o">3.3%</span></div>
+          <p class="d">第二季 GDP 年化成長 <b>1.5%</b>，低於預期，前一季是 2.1%；六月核心 PCE 年增 <b>3.3%</b>。<b>成長在降，通膨沒跟著降</b>，這是那三張升息票的背景。</p>
+        </div>
+        <div class="side-row">
+          <div class="k">為什麼債市不買單</div>
+          <div class="t">不再預告路徑，<span class="o">市場只能自己算</span></div>
+          <p class="d">記者會上拒答什麼條件下會升息。少了官方預告，長天期要自己扛判斷錯的風險，<b>風險溢價就往上加</b>。這是同一天短天期與長天期方向相反的原因之一。</p>
+        </div>
+      </div>
+      <p class="cav">第二季 GDP 為美國經濟分析局初值、六月核心 PCE 為官方統計；殖利率的官方口徑見前一頁</p>
+      <div class="wm">分歧</div>
+      <div class="foot"><span>短天期＝政策利率預期 · 長天期＝加上通膨與風險溢價</span><span>觀念分享 · 非投資建議</span></div>
+    </div>
+  </section>
+
+  <!-- 04 誰付錢 · 淺 -->
+  <section class="card cream" data-role="funding" aria-label="這筆需求誰付錢">
+    <div class="layer">
+      <div class="top"><span><span class="brand">韭菜之聲 EP.42 · 外面在算的帳</span></span><span class="pg">截至 <span data-date="2026-07-30"></span> · 4/6</span></div>
+      <h2 class="inner-title">問題換了一個：<span class="o">這筆需求誰付錢</span></h2>
+      <p class="inner-note">以前市場問「需求是真的嗎」。這一週問的是「錢從哪來」。</p>
+      <div class="hero">
+        <div class="hero-num">
+          <div class="big">2,500</div>
+          <div class="flag">洽談中 · 未經公司確認</div>
+          <div class="unit">億美元 · 輝達擬提供的擔保上限<br>擔保 OpenAI 的<b>租賃與建設債務</b><br>標的＝俄亥俄 10GW 園區 · <b>不含晶片</b></div>
+        </div>
+        <div class="hero-txt">
+          <h3>擔保不是給錢，<span class="o">是把別人的風險記在自己帳上</span></h3>
+          <p class="bd">輝達擬替 OpenAI 承租算力的債務擔保，園區靠這份擔保去融資。晶片採購是<b>另一條</b>最高 3,500 億美元的融資線，兩件事不同。市場把這整個結構叫循環融資。那是媒體與分析師的描述，不是輝達承認的定性。<br>對照：輝達最新一季財報揭露的租賃擔保總額約 <b>35 億美元</b>，2,500 億是它的 <b>七十倍</b>。</p>
+        </div>
+      </div>
+      <p class="cav">2,500 億擔保由 The Wall Street Journal 2026-07-26(Sun) 首報；7,500 億是 Bloomberg 2026-07-27(Mon) 彙整多筆安排的潛在規模，非單一交易也非已承諾金額（含輝達官方公告的 SK 集團逾 5,000 億一案）。全數仍在洽談、可能生變，輝達對此不予評論（未回應不等於否認）。
+      <div class="wm">擔保</div>
+      <div class="foot"><span>信用違約交換＝替一家公司的債買保險的價格</span><span>觀念分享 · 非投資建議</span></div>
+    </div>
+  </section>
+
+  <!-- 05 擔保的機制 · 淺 -->
+  <section class="card cream" data-role="funding-mechanism" aria-label="為什麼信用市場先反應">
+    <div class="layer">
+      <div class="top"><span><span class="brand">韭菜之聲 EP.42 · 外面在算的帳</span></span><span class="pg">截至 <span data-date="2026-07-30"></span> · 5/6</span></div>
+      <h2 class="inner-title">股價跟信用市場，<span class="o">看的不是同一件事</span></h2>
+      <p class="inner-note">同一則消息，兩邊各自重新定價，量的東西不一樣。</p>
+      <div class="side-list">
+        <div class="side-row">
+          <div class="k">兩邊都動了，但量的不同</div>
+          <div class="t">股價看賺多少，<span class="o">信用市場看還不還得出來</span></div>
+          <p class="d">2026-07-27(Mon) 輝達股價收 196.51 美元、<b>跌 4.99%</b>；同日五年期信用違約交換盤中一度升約 <b>0.14 個百分點到約 0.82%／年</b>。兩邊都有反應。差別在信用市場重新定價的是<b>擔保帶來的或有負債</b>，那在損益表上看不到。</p>
+        </div>
+        <div class="side-row">
+          <div class="k">跟這條鏈上的台廠差在哪</div>
+          <div class="t">訂單看月營收，<span class="o">評價看這種消息</span></div>
+          <p class="d">融資結構鬆不鬆，短期不會出現在訂單上。<b>台廠的訂單要等每月十號的營收，市場給的評價卻是當天就改</b>。兩件事不同步，別拿其中一件去推另一件。</p>
+        </div>
+      </div>
+      <p class="cav">CDS 報價引自 ICE Data Services（經 Bloomberg），為 2025 年 11 月該合約開始活躍交易以來最大<b>盤中</b>升幅，非收盤對收盤。股價為 Yahoo Finance 歷史資料。此段對「兩邊看什麼」的說明是判讀，不是資料商結論。
+      <div class="wm">機制</div>
+      <div class="foot"><span>或有負債＝還沒發生、但條件成立就要認的責任</span><span>觀念分享 · 非投資建議</span></div>
+    </div>
+  </section>
+
+  <!-- 06 客戶還在花錢 · 深 -->
+  <section class="card dark" data-role="hyperscaler" aria-label="客戶還在花錢但賺得比較少">
+    <div class="layer">
+      <div class="top"><span><span class="brand">韭菜之聲 EP.42 · 外面在算的帳</span></span><span class="pg">截至 <span data-date="2026-07-30"></span> · 6/6</span></div>
+      <h2 class="inner-title">花錢的人沒少花，<span class="o">自己賺得比較少</span></h2>
+      <p class="inner-note">微軟與 Meta 在 <b><span data-date="2026-07-29"></span> 盤後</b>同一天交財報。買算力的錢都沒縮，但獲利的樣子差很多。</p>
+      <div class="duo">
+        <div class="duo-col">
+          <div class="k">微軟 · 資本支出維持不變</div>
+          <div class="n">1,900</div>
+          <div class="nl">億美元 · 今年資本支出</div>
+          <p class="d">營收 900 億美元、<b>年增 18%</b> 優於預期；雲端業務固定匯率成長 <b>43%</b>。這一季資本支出超過 400 億美元，全年維持原本的量，<b>沒有縮手</b>。</p>
+          <p class="tail">雲端還在雙位數成長，所以錢繼續投。</p>
+        </div>
+        <div class="duo-col grey">
+          <div class="k">Meta · 獲利被費用吃掉</div>
+          <div class="n">−14%</div>
+          <div class="nl">淨利年減幅</div>
+          <p class="d">營收 608 億美元、年增 28% 小勝預期，但每股盈餘 6.18 美元<b>遠低於預期的 7.22</b>。成本費用年增 55%，含 35.8 億美元一次性法律與遣散。資本支出指引下限反而上調。<b>盤後跌逾 7%</b>。</p>
+          <p class="tail">錢照花，今年的獲利先讓費用吃掉。</p>
+        </div>
+      </div>
+      <div class="closing"><strong>買算力的錢沒有縮，</strong>但市場已經開始問，這些錢什麼時候變成獲利。</div>
+      <div class="wm">花錢</div>
+      <div class="foot"><span>微軟為 6 月止會計季 · Meta 為 2026 第二季</span><span>觀念分享 · 非投資建議</span></div>
+    </div>
+  </section>
+
+  <script>
+    const weekday = (dateStr) => new Date(`${dateStr}T00:00:00Z`).toLocaleDateString('en', { weekday: 'short', timeZone: 'UTC' })
+    const stamp = (dateStr) => `${dateStr}(${weekday(dateStr)})`
+    document.querySelectorAll('[data-date]').forEach((node) => { node.textContent = stamp(node.dataset.date) })
+    document.querySelectorAll('[data-period-start][data-period-end]').forEach((node) => {
+      node.textContent = `${stamp(node.dataset.periodStart)}–${stamp(node.dataset.periodEnd)}`
+    })
+  </script>
+</body>
+</html>

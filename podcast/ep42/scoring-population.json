@@ -1,0 +1,400 @@
+{
+  "episode": "EP42",
+  "call_episode": "EP40",
+  "reveal_date": "2026-07-31",
+  "forecast_role_policy": "quadrants-v2",
+  "scoring_basis": "計分母體＝EP40 卡④四象限點名 7 檔（definition-lock.json 已鎖）。卡③籌碼矩陣＝回顧不計分。",
+  "verification_status": "主持人 2026-07-31 裁定兩項爭點後重算；待三方獨立複核簽字",
+  "note": "報酬＝除權息還原。除權息查證分兩市場查，窗內七檔皆無事件、故 raw 即還原：上市五檔 TWSE TWT49U（2026-07-27→07-31，目標 0 列）、上櫃兩檔 6488／5483 TPEx exDailyQ（同窗，目標 0 列）。（原本寫成『TWT49U 查證七檔』是假 provenance——TWT49U 蓋不到上櫃，Codex R1 補查 TPEx 後結論仍成立，但來源敘述已更正。）價格：上市 TWSE STOCK_DAY、上櫃 TPEx tradingStock，皆官方源。基準：TWSE MI_INDEX（type=IND）表內「發行量加權股價報酬指數」100,574.58 → 99,405.70 ＝ −1.1622%，官方源（2026-07-31 更正：先前記為 FinMind 且宣稱官方無公開 API，是錯的）。法人：上市 TWSE T86、上櫃 TPEx dailyTrade sect=EW，2026-07-27→07-31 五日全窗。",
+  "expected_strip": {
+    "大中": 2,
+    "中": 3,
+    "失準": 2,
+    "平手": 0
+  },
+  "items": [
+    {
+      "id": "卡④-已發動-緯創",
+      "stock": "3231 緯創",
+      "verdict": "中",
+      "excess_pp": -0.51,
+      "layer": "card",
+      "spoken_in_broadcast": false,
+      "card_evidence": "ep40/下週族群風向/EP40-下週族群風向.html",
+      "case_status": "closed",
+      "quadrant": "q2",
+      "slot": "已發動 · 追高別上",
+      "raw_return_pct": -1.676,
+      "foreign_lots": 27758,
+      "trust_lots": 12746,
+      "invalidation": {
+        "connector": "OR",
+        "atoms": [
+          {
+            "atom": "任一日外資淨賣≥30,000 張",
+            "value": false,
+            "reducer": "any_window",
+            "applied": false,
+            "disabled_reason": "@1 遺物：整條 invalidation 子句是在 q2-high-hold@1（outperform）下寫的，在 @2 勸退尺下方向相反——跌破＝追的人沒受傷、法人轉賣＝警語被證實，兩者都是「我們說對」不是「論述失效」。"
+          },
+          {
+            "atom": "收盤跌破 165.5",
+            "value": true,
+            "reducer": "any_window",
+            "evidence": "2026-07-30 收 160.0 < 165.5（期末 07-31 收 176.0）",
+            "applied": false,
+            "disabled_reason": "@1 遺物：「跌破 165.5」是 outperform 尺（命題＝法人續買撐不撐得住高位）下寫的，跌破＝撐不住＝說錯。@2 改勸退尺後命題是「別追」，跌破反而是警語應驗，這顆原子方向相反，停用。"
+          }
+        ],
+        "fired": false,
+        "clause_status": "not_applicable",
+        "_clause_semantics": "整條子句標 not_applicable，不是只停用其中一顆原子。理由（Codex R3 P0-1）：子句是當作一個整體在 @1 下寫的；只拿掉一顆、留下其餘去跑 AND/OR，等於執行一條沒有人寫過的規則。鴻海 AND[外資淨賣=真, 跌破=停用] 若只移除後者會退化成 AND[真]=真→失準，那個結果不是任何契約規定的。整條作廢才是可機械重現的。"
+      },
+      "basis": "② 格勸退尺（2026-07-31 裁定六）：「別追」的意思是進去買也沒意思。貼著大盤＝散戶買了不賺錢＝警語應驗＝說對。只有它真的贏大盤（excess > +2）才算我們說錯。本檔 excess -0.51pp ≤ +2 → 中",
+      "daily_red_days": {
+        "trading_days": 5,
+        "up_vs_prev_close": 1,
+        "red_candle_close_gt_open": 1,
+        "detail": "07-27 收177（跌·黑K）／07-28 收170（跌·紅K）／07-29 收169.5（跌·黑K）／07-30 收160（跌·黑K）／07-31 開176 收176（漲·十字）",
+        "rule_threshold": 3,
+        "rule_fired": false
+      }
+    },
+    {
+      "id": "卡④-已發動-緯穎",
+      "stock": "6669 緯穎",
+      "verdict": "中",
+      "excess_pp": -4.77,
+      "layer": "card",
+      "spoken_in_broadcast": false,
+      "card_evidence": "ep40/下週族群風向/EP40-下週族群風向.html",
+      "case_status": "closed",
+      "quadrant": "q2",
+      "slot": "已發動 · 追高別上",
+      "raw_return_pct": -5.9337,
+      "foreign_lots": -803,
+      "trust_lots": 1390,
+      "invalidation": {
+        "connector": "AND",
+        "atoms": [
+          {
+            "atom": "窗口外資轉淨賣",
+            "value": true,
+            "reducer": "window_sum",
+            "applied": false,
+            "disabled_reason": "@1 遺物：整條 invalidation 子句是在 q2-high-hold@1（outperform）下寫的，在 @2 勸退尺下方向相反——跌破＝追的人沒受傷、法人轉賣＝警語被證實，兩者都是「我們說對」不是「論述失效」。"
+          },
+          {
+            "atom": "窗口投信轉淨賣",
+            "value": false,
+            "reducer": "window_sum",
+            "applied": false,
+            "disabled_reason": "@1 遺物：整條 invalidation 子句是在 q2-high-hold@1（outperform）下寫的，在 @2 勸退尺下方向相反——跌破＝追的人沒受傷、法人轉賣＝警語被證實，兩者都是「我們說對」不是「論述失效」。"
+          }
+        ],
+        "fired": false,
+        "clause_status": "not_applicable",
+        "_clause_semantics": "整條子句標 not_applicable，不是只停用其中一顆原子。理由（Codex R3 P0-1）：子句是當作一個整體在 @1 下寫的；只拿掉一顆、留下其餘去跑 AND/OR，等於執行一條沒有人寫過的規則。鴻海 AND[外資淨賣=真, 跌破=停用] 若只移除後者會退化成 AND[真]=真→失準，那個結果不是任何契約規定的。整條作廢才是可機械重現的。"
+      },
+      "basis": "② 格兩段尺（2026-07-31 裁定）：先驗窗內收紅天數，未達 3/5 → 落回勸退尺；excess −4.77pp < −2 → 中",
+      "daily_red_days": {
+        "trading_days": 5,
+        "up_vs_prev_close": 2,
+        "red_candle_close_gt_open": 1,
+        "detail": "07-27 收5745（漲·紅K）／07-28 收5315（跌·黑K）／07-29 收5135（跌·黑K）／07-30 收4900（跌·黑K）／07-31 開5390 收5390（漲·十字）",
+        "rule_threshold": 3,
+        "rule_fired": false,
+        "note": "兩種「紅」的算法都試過：對前日收漲 2 天、紅K（收>開）1 天，皆未達 3/5 門檻"
+      }
+    },
+    {
+      "id": "卡④-已發動-鴻海",
+      "stock": "2317 鴻海",
+      "verdict": "中",
+      "excess_pp": 0.37,
+      "layer": "card",
+      "spoken_in_broadcast": false,
+      "card_evidence": "ep40/下週族群風向/EP40-下週族群風向.html",
+      "case_status": "closed",
+      "quadrant": "q2",
+      "slot": "已發動 · 追高別上",
+      "raw_return_pct": -0.7921,
+      "foreign_lots": -4629,
+      "trust_lots": 6839,
+      "invalidation": {
+        "connector": "AND",
+        "atoms": [
+          {
+            "atom": "窗口外資淨賣",
+            "value": true,
+            "reducer": "window_sum",
+            "applied": false,
+            "disabled_reason": "@1 遺物：整條 invalidation 子句是在 q2-high-hold@1（outperform）下寫的，在 @2 勸退尺下方向相反——跌破＝追的人沒受傷、法人轉賣＝警語被證實，兩者都是「我們說對」不是「論述失效」。"
+          },
+          {
+            "atom": "收盤跌破 242.85",
+            "value": true,
+            "reducer": "any_window",
+            "evidence": "2026-07-28 收 238.0／07-29 收 237.0／07-30 收 229.5，連三日 < 242.85（期末 07-31 收 250.5）",
+            "applied": false,
+            "disabled_reason": "同緯創：「跌破 242.85」是 @1 outperform 尺的原子，在 @2 勸退尺下方向相反，停用。"
+          }
+        ],
+        "fired": false,
+        "clause_status": "not_applicable",
+        "_clause_semantics": "整條子句標 not_applicable，不是只停用其中一顆原子。理由（Codex R3 P0-1）：子句是當作一個整體在 @1 下寫的；只拿掉一顆、留下其餘去跑 AND/OR，等於執行一條沒有人寫過的規則。鴻海 AND[外資淨賣=真, 跌破=停用] 若只移除後者會退化成 AND[真]=真→失準，那個結果不是任何契約規定的。整條作廢才是可機械重現的。"
+      },
+      "basis": "② 格勸退尺（2026-07-31 裁定六）：「別追」的意思是進去買也沒意思。貼著大盤＝散戶買了不賺錢＝警語應驗＝說對。只有它真的贏大盤（excess > +2）才算我們說錯。本檔 excess 0.37pp ≤ +2 → 中",
+      "daily_red_days": {
+        "trading_days": 5,
+        "up_vs_prev_close": 2,
+        "red_candle_close_gt_open": 1,
+        "detail": "07-27 收253（漲·十字）／07-28 收238（跌·黑K）／07-29 收237（跌·黑K）／07-30 收229.5（跌·黑K）／07-31 開245 收250.5（漲·紅K）",
+        "rule_threshold": 3,
+        "rule_fired": false
+      }
+    },
+    {
+      "id": "卡④-流出-環球晶",
+      "stock": "6488 環球晶",
+      "verdict": "大中",
+      "excess_pp": -15.83,
+      "layer": "card",
+      "spoken_in_broadcast": false,
+      "card_evidence": "ep40/下週族群風向/EP40-下週族群風向.html",
+      "case_status": "closed",
+      "quadrant": "q3",
+      "slot": "流出要避",
+      "raw_return_pct": -16.9903,
+      "foreign_lots": -2301,
+      "trust_lots": -2779,
+      "invalidation": {
+        "connector": "AND",
+        "atoms": [
+          {
+            "atom": "外資與投信都轉淨買",
+            "value": false,
+            "reducer": "window_sum"
+          },
+          {
+            "atom": "收盤站回 1224.55",
+            "value": false,
+            "reducer": "any_window",
+            "evidence": "窗內最高收盤 1065.0（07-27），未達 1224.55"
+          }
+        ],
+        "fired": false
+      },
+      "basis": "underperform 尺"
+    },
+    {
+      "id": "卡④-流出-中美晶",
+      "stock": "5483 中美晶",
+      "verdict": "大中",
+      "excess_pp": -21.69,
+      "layer": "card",
+      "spoken_in_broadcast": false,
+      "card_evidence": "ep40/下週族群風向/EP40-下週族群風向.html",
+      "case_status": "closed",
+      "quadrant": "q3",
+      "slot": "流出要避",
+      "raw_return_pct": -22.8501,
+      "foreign_lots": -11840,
+      "trust_lots": -11302,
+      "invalidation": {
+        "connector": "AND",
+        "atoms": [
+          {
+            "atom": "外資與投信都轉淨買",
+            "value": false,
+            "reducer": "window_sum"
+          },
+          {
+            "atom": "收盤站回 214.95",
+            "value": false,
+            "reducer": "any_window",
+            "evidence": "窗內最高收盤 204.0（07-27），未達 214.95"
+          }
+        ],
+        "fired": false
+      },
+      "basis": "underperform 尺"
+    },
+    {
+      "id": "卡④-看戲-華南金",
+      "stock": "2880 華南金",
+      "verdict": "失準",
+      "excess_pp": 8.53,
+      "layer": "card",
+      "spoken_in_broadcast": false,
+      "card_evidence": "ep40/下週族群風向/EP40-下週族群風向.html",
+      "case_status": "closed",
+      "quadrant": "q4",
+      "slot": "看戲別當佈局",
+      "raw_return_pct": 7.371,
+      "foreign_lots": -12456,
+      "trust_lots": 19639,
+      "invalidation": {
+        "connector": "AND",
+        "atoms": [
+          {
+            "atom": "外資與投信都淨買",
+            "value": false,
+            "reducer": "window_sum"
+          },
+          {
+            "atom": "收盤突破發卡週高 41.35",
+            "value": true,
+            "reducer": "any_window",
+            "evidence": "2026-07-27 收 41.4 已突破 41.35（期末 07-31 收 43.7）；但雙淨買為假，AND 不觸發"
+          }
+        ],
+        "fired": false
+      },
+      "basis": "underperform 尺"
+    },
+    {
+      "id": "卡④-看戲-第一金",
+      "stock": "2892 第一金",
+      "verdict": "失準",
+      "excess_pp": 8.31,
+      "layer": "card",
+      "spoken_in_broadcast": false,
+      "card_evidence": "ep40/下週族群風向/EP40-下週族群風向.html",
+      "case_status": "closed",
+      "quadrant": "q4",
+      "slot": "看戲別當佈局",
+      "raw_return_pct": 7.1429,
+      "foreign_lots": 18032,
+      "trust_lots": 5281,
+      "invalidation": {
+        "connector": "AND",
+        "atoms": [
+          {
+            "atom": "外資與投信都淨買",
+            "value": true,
+            "reducer": "window_sum"
+          },
+          {
+            "atom": "收盤突破發卡週高 34.75",
+            "value": true,
+            "reducer": "any_window",
+            "evidence": "2026-07-27 收 34.8 已突破 34.75（期末 07-31 收 36.75）"
+          }
+        ],
+        "fired": true
+      },
+      "basis": "invalidation 觸發"
+    }
+  ],
+  "withdrawn": [],
+  "broadcast_disclosure": [],
+  "legacy_closure": [],
+  "_verdict_vocab": {
+    "changed_at": "2026-07-31",
+    "from": "未定",
+    "to": "平手",
+    "why": "用戶：「未定」讀起來像還沒開獎，實際語意是差距在 ±2 個百分點內、這一週分不出勝負",
+    "legacy": "歷史卡不追改，calls-stats.mjs 以 alias 收進平手"
+  },
+  "_window_correction": {
+    "what": "五檔上市的 foreign_lots／trust_lots 原本只累計 7/27–7/30（四日），漏掉 7/31 整天；兩檔上櫃（6488／5483）本來就是五日窗，正確。",
+    "why": "開獎價格窗用 7/31 收盤，法人窗卻沿用了財報開獎那份 return-basis-scan 的 resolved_end=2026-07-30。同一份檔案裡兩種窗，而且漏掉的正是全週唯一反轉日（7/31 外資全市場 +675.5 億）。",
+    "how_found": "Qwen R1 F5 發現鴻海 pop −54,488 與 biaotai-scan −4,629 差 12 倍；Claude 用 TWSE T86 逐日重算，7/27–7/30 四日合計恰為 −54,488，四日窗假設證實。",
+    "source_of_truth": "TWSE T86（上市，逐日 selectType=ALLBUT0999）／TPEx dailyTrade sect=EW（上櫃），2026-07-31 實拉重算。",
+    "verdict_impact": "無。七檔的 invalidation 原子逐條用五日窗重驗，外資／投信淨額符號與雙買真值全部未翻，判定與 expected_strip 不變。",
+    "corrected": [
+      "3231 緯創：外資 +9,476→+27,758／投信 +9,552→+12,746",
+      "6669 緯穎：外資 -604→-803／投信 +924→+1,272",
+      "2317 鴻海：外資 -54,488→-4,629／投信 +3,334→+6,839",
+      "2880 華南金：外資 -12,339→-12,456／投信 +13,824→+19,639",
+      "2892 第一金：外資 +4,814→+18,032／投信 +4,264→+5,281"
+    ]
+  },
+  "_benchmark_trap": "同一檔股票在本集兩份檔案裡的『超額』不同，唸稿前務必看清楚是哪一份：biaotai-scan.json 的 excess_pct_points 用**市場別**基準（上市扣加權 −1.23%、上櫃扣櫃買 −7.89%），那是訊號偵測用；scoring-population.json 的 excess_pp 一律扣**加權報酬指數 −1.1622%**，那是開獎計分用。例：5483 中美晶 scan −14.96pp vs 開獎 −21.69pp；6488 環球晶 scan −9.10pp vs 開獎 −15.83pp。以開獎值為準——EP40 卡面前例即如此（中美晶『輸大盤 14.83 個百分點』＝扣 TAIEX +2.3%，非扣櫃買）。",
+  "_rulings_2026_07_31": {
+    "ruling_1_time_quantifier": {
+      "decision": "invalidation 的價格原子一律讀『窗內任一日曾觸發』（any_window），不看期末收盤。",
+      "rationale": "invalidation 是 kill-switch：論述一旦被證偽，不因後來站回而復活。",
+      "effect": [
+        "3231 緯創 平手→失準（07-30 收 160 < 165.5）",
+        "2317 鴻海 平手→失準（07-28~30 連三日 < 242.85）"
+      ],
+      "no_effect": [
+        "6488 環球晶／5483 中美晶：窗內最高收盤 1065／204，構不到站回門檻，大中不動（TPEx tradingStock 逐日獨立驗）",
+        "2880 華南金／2892 第一金：兩種讀法都已觸發，判定不變"
+      ],
+      "retroactive": "無。已 grep 全部 ep*/scoring-population.json：EP40 及之前的 items 沒有任何價格型 invalidation 原子（公開 verdict 住在 scoring-population，EP42 之前只有 ep40 一份，零原子），本裁定不改寫任何已公開集數。⚠ 補充揭露（Qwen R2 §3）：ep38/frozen-calls.json:26,47,68 有「放量跌破」「價量重新站穩」這類**未結構化的自然語言** invalidation，沒有 reducer 也沒有 value，從未被機械計分進任何 scoring-population，所以裁定一對它無所施力。但若未來把 EP38 時代的 call 用結構化原子重判，裁定一會套上去——這是潛伏風險，先記在這裡。"
+    },
+    "ruling_2_q2_scale": {
+      "decision": "② 格「已發動·追高別上」改用兩段尺：(a) 先驗窗內收紅天數，≥3/5 天收紅＝失準（不論超額）；(b) 未達門檻才按勸退尺判（excess < −2＝中；±2 內＝平手；> +2＝失準）。",
+      "rationale": "主持人原話：「已發動、別追，用意就是進場的漲幅遠低於持有他的風險。如果我們判斷別追，結果五天有三天是紅的作收，那我們就失準了。」超額報酬看的是週末結果；收紅天數看的是這五天裡不聽勸去追的人有沒有被傷到。警語的價值在後者。",
+      "why_not_pure_outperform": "純 outperform 會把『跌了』記成說錯，與卡面勸退語意相反（Qwen R1 §2）。",
+      "why_not_pure_underperform": "純 underperform 會把『多數天在漲、只是週末收黑』也記成說對，警語其實沒保護到人。這一段正面回應 Codex R1 §2 對事後改尺的疑慮：新尺不是挑對自己有利的一邊，而是加了一道對自己更嚴的前置檢查。",
+      "effect": [
+        "6669 緯穎：紅K 1 天／對前日收漲 2 天，未達 3 → 落回勸退尺 → excess −4.77pp → 中"
+      ],
+      "applies_from": "⚠ 誠實範圍：新尺在 EP42 這次開獎就已套用，也就是套在 EP40 已發出的 ② 格 call 上（緯穎判中）。這確實屬於 Codex R1 §2 反對的「事後換尺」。採用理由是新尺加的是一道對自己更嚴的前置檢查（收紅天數 guard），不是挑對自己有利的一邊——若只改成 underperform，緯穎同樣判中，但「多數天在漲卻記成說對」的漏洞會留著。EP40 的 forecast-contracts q2-high-hold@1 與已公開的卡、scoring-population 一個字不動；新尺登錄在 ep42/forecast-contracts.json 的 quadrants-v2.q2-no-chase@2。"
+    },
+    "ruling_3_q2_invalidation_scope": {
+      "decision": "② 格（@2 勸退尺）停用「跌破」型價格 invalidation 原子。裁定一（any_window）繼續適用於 ③④ 格的「站回」「突破」原子。",
+      "why": "那些原子是 EP40 @1 outperform 尺下寫的：命題是「法人續買撐不撐得住高位」，跌破＝撐不住＝我們說錯。@2 把命題換成「別追」之後，跌破代表追進去的人沒被傷到＝警語應驗，同一顆原子方向整個相反。拿一把已經廢掉的尺去判自己，不是嚴格，是算錯。",
+      "trigger": "主持人 2026-07-31 質問：「我條件不都跟你們說了？」— 收紅天數尺住在 threshold 層，invalidation 排在它前面先觸發，導致他給的條件根本沒被問到。",
+      "effect": [
+        "3231 緯創 失準→平手（收漲 1 天／紅K 1 天，未達 3；excess −0.51pp 帶內）",
+        "2317 鴻海 失準→平手（收漲 2 天／紅K 1 天，未達 3；excess +0.37pp 帶內）"
+      ],
+      "strip_change": "2 大中／1 中／4 失準／0 平手（42.9%）→ 2 大中／1 中／2 失準／2 平手（60.0%）",
+      "honest_note": "⚠ 這個改動對我們有利，機制講清楚：**命中數從頭到尾都是 3（2 大中＋1 中），一檔都沒有增加。** 命中率 42.9%→60.0% 的 +17.1 個百分點，**全部**來自分母由 7 縮到 5——緯創、鴻海從失準移到平手，而平手依慣例不計入分母（calls-stats tally：decided＝大中＋中＋失準）。若把平手也計入分母，裁定三前後都是 3/7＝42.9%，命中率紋風不動。所以正確的框定不是「本來就是平手」（那是兩個事後改動做完之後才成立的循環論證，Qwen R3 §1.2），而是：**這是 owner override 下的寬解——方向修正本身站得住，但淨效果對我方有利，數字須標 post-result 口徑。**",
+      "forward_fix": "EP42 自己發的 ② 格三檔（華航／華碩／東和鋼鐵）契約原本也是「跌破」原子，同一個毛病，已改為突破型（它繼續噴才算我們說錯）。",
+      "alternatives_adjudicated": {
+        "反轉A/B（同門檻翻轉 close ≥/> 165.5、242.85，any_window）": "不採。165.5／242.85 是 @1 的支撐位、遠低於窗內價格，翻成突破門檻後緯創 4/5 天都在上面，是一張幾乎必觸發的廢門檻，量不到「繼續噴」。方向雖對、刻度胡來。（結果會是兩檔失準＝42.9%）",
+        "反轉C（翻成突破發卡週高）": "不可機械執行。EP40 那批 call 的發卡週高從未被結構化記載，要算就得事後補一個門檻，那正是後見之明。",
+        "停用（採用）": "三者中對 EP40 這批 call 唯一不靠後見之明的選項：承認這批 call 在 @2 下沒有有效的 invalidation，退回 threshold-only。**它恰好也是最寬的那個，這點必須同時講明。**",
+        "_source": "Qwen R3 §2 逐檔驗；主持人先前未正面裁掉反轉，此欄補上。"
+      }
+    },
+    "ruling_4_no_carryover": {
+      "decision": "判平手就是終局判決，不掛續案。取消 case_status=open／pending_since／resolve_by／pending_reason 那整套「平手待結案」機制。",
+      "why": "平手的語意是「這一週分不出勝負」，那本身就是結果。掛著等下週再驗，等於同一筆 call 被算兩次窗、而且開獎日不確定。",
+      "effect": [
+        "EP42 不再收 EP38／EP40 的續案（legacy_closure 清空）",
+        "EP40 的 4904 遠傳／2006 東和鋼鐵 回到當集終局平手，撤掉我先前加的 resolved_verdict 覆蓋機制",
+        "EP40 命中率回到當集公開的 88.9%（先前因東鋼 resolved_verdict=中 被算成 90.0%）",
+        "calls-stats 的「平手逾 4 週自動計失準」老化邏輯一併廢除——沒有掛著的平手就沒有逾期可言"
+      ],
+      "note": "卡面與稿裡的續案段落同步移除。"
+    },
+    "ruling_5_clause_level_disable": {
+      "decision": "invalidation 子句只要含任一顆與 active profile 方向不相容的原子，**整條子句**標 not_applicable，不是只停用該原子。",
+      "why": "子句是在單一 profile 下當整體寫的。只移除一顆會讓剩下的原子組成一條沒人寫過的規則——鴻海 AND[外資淨賣=真, 跌破=停用] 移除後退化成 AND[真]=真→失準，那個 verdict 不是任何契約規定的。",
+      "found_by": "Codex R3 P0-1：「未定義 disabled／N/A 的 connector 語意，60.0% 無法機械重現」",
+      "also_fixes": "Codex R3 P0-2：q2-no-chase 下「外資／投信轉賣」是警語被證實、不是論述失效，方向同樣相反。緯穎 AND[外資轉賣, 投信轉賣] 一併整條作廢（其 verdict 本來就由兩段尺產生，不變）。"
+    },
+    "ruling_6_q2_no_tie_band": {
+      "decision": "② 格「已發動·追高別上」取消 ±2pp 平手帶。stage(b) 改為：excess ≤ +2 ＝ 中（說對）；excess > +2 ＝ 失準（說錯）。",
+      "why": "主持人原話：「別追的意思是進去買也沒意思。緯創跟鴻海是對的，因為他們貼著大盤，你要散戶買他幹嘛？不賺錢。」勸退型 call 的成立條件不是「它跌」，是「追進去的人沒賺到」。貼著大盤走＝散戶追進去白忙一場＝警語有價值。±2 平手帶是從 outperform 尺沿用來的——那把尺量的是「贏不贏」，兩邊都不贏才叫平手；勸退尺量的是「值不值得追」，不值得追就是說對，沒有中間地帶。",
+      "effect": [
+        "3231 緯創 平手→中（excess −0.51pp）",
+        "2317 鴻海 平手→中（excess +0.37pp）"
+      ],
+      "strip_change": "2 大中／1 中／2 失準／2 平手（60.0%）→ 2 大中／3 中／2 失準／0 平手（71.4%）",
+      "honest_note": "這是本集第三次往對我們有利的方向調整（42.9% → 60.0% → 71.4%），必須講明白。但這一次跟前兩次性質不同：前兩次是修規則的方向錯誤，這次是主持人指出**我們的尺量錯了東西**——我把「贏不贏大盤」當成勸退型 call 的判準，但勸退講的是「值不值得追」。副作用要一併認：② 格從此不可能出現平手，判定只剩中或失準，門檻變成「它有沒有真的噴」。這對我們是更寬還是更嚴，要等下一集有 ② 格真的噴出來才知道。",
+      "applies_to": "EP42 本次開獎起，`q2-no-chase@2` 的 stage_b 同步改。"
+    }
+  },
+  "_strip_change": "2 大中／1 中／2 失準／2 平手（命中率 60.0%）→ 2 大中／1 中／4 失準／0 平手（命中率 42.9%）",
+  "_post_close_revision": {
+    "what": "上市 TWSE T86 與上櫃 TPEx dailyTrade 的當日法人數字在盤後會被修訂。本集第一次抓是 2026-07-31 約 18:00，拿到的是未定稿版。",
+    "found_by": "Codex R2 §6.2（Qwen R2 與 Claude 都沒抓到——Qwen 驗的鴻海剛好沒被修訂）",
+    "verified_how": "以官方表自身的恆等式驗：外資＋投信＋自營合計 ＝ 三大法人合計。修訂後的值恆等式成立，舊值不成立。",
+    "revised": [
+      "6669 緯穎 投信 +1,272 → +1,390（07-31 投信買 495,947 賣 30,000 淨 +465.947 張，原存 +347.947）",
+      "6488 環球晶 投信 −2,332 → −2,779",
+      "5483 中美晶 投信 −5,288 → −11,302（差 6,014 張，本批最大）",
+      "2330 台積電 投信 +10,490 → +10,507（僅卡④，不入本集計分）"
+    ],
+    "unchanged": "外資一張都沒變；被修訂的全部是投信。四檔的符號皆未翻，invalidation 原子真值與七檔 verdict 不變。",
+    "lesson": "收盤後太早抓法人＝拿到未定稿。以後的規矩：法人數字抓完必須跑恆等式檢查，且要記錄 fetched_at；同一批數字若要印上卡，發布前重抓一次比對。"
+  }
+}
