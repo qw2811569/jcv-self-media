@@ -60,9 +60,19 @@ export function readArtifactState(podcastDir, episodeArg, gateResults = {}) {
     /^weekly-scorecard-\d{4}-\d{2}-\d{2}-data\.json$/.test(name)
   )
 
+  const has = (f) => names.includes(f)
   return {
     marketPack: draftOrCanonical(episodeDir, 'market-pack', episode),
     sectorBoard: draftOrCanonical(episodeDir, 'sector-board', episode),
+    // 週五線（2026-08-01 補）。這三個沒有 draft/canonical 兩段式——
+    // 產物本身就是最終型，過不過由各自的 checker 決定。
+    revealDaily: has('reveal-daily.json') ? 'canonical' : 'absent',
+    verdicts: !has('verdicts.computed.json')
+      ? 'absent'
+      : gateResults['check-scoring-population'] === 'pass' ? 'canonical' : 'draft',
+    biaotaiScan: !has('biaotai-scan.json')
+      ? 'absent'
+      : gateResults['check-ma20-coverage'] === 'pass' ? 'canonical' : 'draft',
     weeklyScorecard: !hasWeeklyScorecard
       ? 'absent'
       : gateResults['verify-weekly-scorecard'] === 'pass'
@@ -93,6 +103,22 @@ export function buildCommands(step, params) {
           '--week', requiredParam(params, 'week', step)
         ),
       ]
+    case 'collect-reveal-daily':
+      return [nodeCommand('collect-reveal-daily.mjs', episodeArg, '--write')]
+    case 'compute-verdicts':
+      return [nodeCommand('compute-verdicts.mjs', episodeArg, '--write')]
+    case 'check-scoring-population':
+      return [nodeCommand('check-scoring-population.mjs', `${episodeArg}/scoring-population.json`)]
+    case 'scan-biaotai':
+      return [{
+        file: 'python3',
+        args: ['tools/scan_biaotai.py', '--episode', episodeArg,
+          '--week-start', requiredParam(params, 'week', step),
+          '--week-end', requiredParam(params, 'end', step),
+          '--price-start', requiredParam(params, 'baseline', step)],
+      }]
+    case 'check-ma20-coverage':
+      return [nodeCommand('check-ma20-coverage.mjs', episodeArg)]
     case 'check-market-pack':
       return [
         nodeCommand('check-market-pack.mjs', '--pack', `${episodeArg}/market-pack.draft.json`),
@@ -143,6 +169,10 @@ const GATE_BY_STEP = {
   'check-sector-board': 'check-sector-board',
   'collect-weekly-scorecard': 'verify-weekly-scorecard',
   'verify-weekly-scorecard': 'verify-weekly-scorecard',
+  'compute-verdicts': 'check-scoring-population',
+  'check-scoring-population': 'check-scoring-population',
+  'scan-biaotai': 'check-ma20-coverage',
+  'check-ma20-coverage': 'check-ma20-coverage',
 }
 
 const DRY_RUN_EFFECT = {
@@ -152,6 +182,11 @@ const DRY_RUN_EFFECT = {
   'check-sector-board': ['sectorBoard', 'canonical'],
   'collect-weekly-scorecard': ['weeklyScorecard', 'draft'],
   'verify-weekly-scorecard': ['weeklyScorecard', 'canonical'],
+  'collect-reveal-daily': ['revealDaily', 'canonical'],
+  'compute-verdicts': ['verdicts', 'draft'],
+  'check-scoring-population': ['verdicts', 'canonical'],
+  'scan-biaotai': ['biaotaiScan', 'draft'],
+  'check-ma20-coverage': ['biaotaiScan', 'canonical'],
 }
 
 function shellWord(value) {

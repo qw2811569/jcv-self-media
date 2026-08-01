@@ -124,7 +124,7 @@ Preflight 產出一份 `.tmp/ep<N>/brief.md`（實體檔，禁 process substitut
 | 三段骨架 | 週三＝大盤週報／十檔追蹤／持倉；週五＝大盤＋前瞻／開獎＋下週趨勢／持倉（`ep-planning-checklist.md §1`） |
 | 卡角色 | wed 兩張（weekly_scorecard／sector_board）；fri 四張且頁序鎖死 cover→reveal→matrix→ranking（manifest ＋ `card-format-system.md §4.1`） |
 | 卡 DNA | 色票六色、字型分工、字距、浮水印字串、封面主標「下週<br>誰先表態？」、footer 口徑（`card-format-system.md §4.5 A–C`、`§4.1`、`§4.6`） |
-| 口徑 | 「本週」＝完整交易週；報酬＝除權息還原總報酬；判定四詞（中／大中／失準／未定） |
+| 口徑 | 「本週」＝完整交易週；報酬＝除權息還原總報酬；判定四詞（中／大中／失準／平手；2026-07-31 起第四詞由「未定」改「平手」，歷史卡不追改） |
 | gate 鏈 | 本檔 §5.3／§6.3 的指令序列 |
 
 **每集重新判斷（不准照抄，照抄＝事故來源）**
@@ -484,25 +484,39 @@ manifest 一件、四個角色，**角色不可消失、頁序鎖死**。
 
 ### 6.3 週五工序
 
+> **⚡ 2026-08-01 改版：關鍵路徑是「收盤 → 拿到錄音稿」，圖卡不在上面。**
+> EP42 的稿 21:30 才好（收盤後 8 小時），其中 3h20m 是人工判定開獎、1h37m 是等人發下一輪 brief。
+> 判定已機械化（`compute-verdicts.mjs`，實測 0.03s 且與三輪人工判定完全一致），
+> 週五線也進了 `run-slot` DAG（`lib/slot-steps.mjs`），15:01 由 launchd 自動觸發。
+>
+> **新榜線（`scan_biaotai.py`，EP42 實測 2h42m）不在關鍵路徑上**——
+> 裁定新榜不在節目講細節、只做圖卡導流 IG，所以它慢不擋錄音。
+
 ```
-Preflight ─► deliverables.json ─► definition-lock.json ─► check-definition-lock
+T−1：Preflight ─► deliverables.json ─► definition-lock.json ─► check-definition-lock
+     ＋ 預寫不依賴收盤的段（持倉／下週行事曆／法說／聯準會／收尾＝約 44% 的稿）
+
+T 日 15:01 自動觸發 run-slot（兩線並行，needs 都是 []）
         │
-        ├─[開獎線] 讀 ep<N-2>/published-calls.json 母體
-        │        ─► 全市場報酬還原 scan ─► check-ep-return-basis(--frozen-calls --cards)
-        │        ─► scoring-population.json ─► check-scoring-population
+        ├─[開獎線·關鍵路徑] collect-reveal-daily ─► compute-verdicts ─► check-scoring-population
+        │        （逐日 OHLC 是 ②格 stage_a 紅天數的唯一輸入；①③④ 只吃期末超額）
+        │        ─► check-ep-return-basis(--frozen-calls --cards)
         │
-        └─[新榜線] scan_biaotai.py ─► check-ma20-coverage ─► preflight-new-call ─► frozen-calls.json
-                │
-        兩線齊 ─► 四卡 HTML ─► shot.mjs render ─► lint --profile card ─► check-card-qa
-                             ─► freeze-published-calls ─► verify-published-calls
-                             ─► forecast-contracts.json ─► check-forecast-contracts
-                             ─► check-card-source-alignment --record ─► check-visual-signoff --sign
-                │
-                ─► research.md ─► rundown.md ─► draft.md ─► title-and-description.md ─► lint
-                │
-                ─► node tools/ep-deliverables.check-all.mjs ep<N> --slot fri   （總 gate）
-                ─► handoff-gate 全表 ─► 錄音 ─► bind-recording
-                ─► 卡貼上 IG 後 mark-published.mjs --url ─► error-ledger 記帳 ─► review-error-ledger
+        └─[新榜線·不擋錄音] scan_biaotai.py ─► check-ma20-coverage ─► preflight-new-call
+                 ─► frozen-calls.json
+        │
+        ─► research.md ─► rundown.md ─► draft.md ─► title ─► lint ─► **可錄**
+        │
+        ─► 錄音 ─► bind-recording
+        │
+        ─► 四卡 HTML ─► shot.mjs render ─► lint --profile card ─► check-card-qa
+                     ─► freeze-published-calls ─► verify-published-calls
+                     ─► forecast-contracts.json ─► check-forecast-contracts
+                     ─► check-card-source-alignment --record ─► check-visual-signoff --sign
+        │
+        ─► node tools/ep-deliverables.check-all.mjs ep<N> --slot fri   （總 gate）
+        ─► handoff-gate 全表
+        ─► 卡貼上 IG 後 mark-published.mjs --url ─► error-ledger 記帳 ─► review-error-ledger
                 ─► §3 Ledger append
 ```
 
@@ -517,11 +531,19 @@ Preflight ─► deliverables.json ─► definition-lock.json ─► check-defi
 
 規範零時間表，導致「資料要等盤後官方檔」與「定稿時間」每集重談。以下為預設，可依當集調整但要寫進 rundown：
 
+> ⚠ **15:00 是硬地板，不是 14:30。** `collect-market-pack.mjs:454` code 硬擋：未到 15:00（Asia/Taipei）
+> 只能加 `--provisional`，而「provisional 不進 canonical」。本表原本寫 14:30 是過時的——
+> **規範與 code 打架時以 code 為準**（2026-08-01 修）。
+>
+> ⚠ **開獎最早 15:00，不是等 18:00。** 官方法人數字約 18:00 才定稿，但 2026-08-01 裁定
+> **開獎判定只吃價格**（①③④ 期末超額、② 窗內路徑），價格 13:30 就 FINAL。
+> 法人只在「下週新榜」用，而新榜不進節目、只做圖卡導流 IG，所以它慢不擋錄音。
+
 | 時點 | 動作 | 卡在誰 |
 | --- | --- | --- |
 | T−1 日 21:00 | Preflight 全過、manifest 落地、brief 派出 | Claude |
 | T−1 日 22:30 | 對帳單 collect/gen/verify 完成（窗接前一份釘住 end） | Codex |
-| T 日 14:30 後 | 官方收盤檔可取 → market-pack / sector-board / 全市場掃描 / biaotai scan | Codex |
+| **T 日 15:01** | **自動觸發**（`tools/post-close-trigger.sh` ← launchd `com.jiucai.podcast.postclose`）→ `run-slot` 跑 producer 線 | 機器 |
 | T 日 16:00 | research.md 資料節齊、depth audit 出 PASS/PARTIAL | Codex＋Qwen |
 | T 日 17:00 | 稿定版（rundown→draft→title 全過 lint） | Claude |
 | T 日 18:30 | 卡 render＋QA＋receipt＋簽核完成 | Codex＋奎叔 |
@@ -569,10 +591,8 @@ Preflight ─► deliverables.json ─► definition-lock.json ─► check-defi
 
 ## 8. 已知落差與 workaround（【本檔新增】·不修就會每集重撞）
 
-### 8.1 卡面日期格式：兩支 gate 互斥
-`verify-weekly-scorecard` 要中文全形 `YYYY-MM-DD（星期X）`（`lint-deliverable` 規則 6 同）；`tools/lib/card-qa-base.mjs` 的 unpairedDates 只認英文 `YYYY-MM-DD(Www)`。→ 週三對帳單目前 `check-card-qa` FAIL 5 項**全是誤報**。
-**現行 workaround**：`check-card-qa` 的日期項以 `verify-weekly-scorecard` 的 `complete_date_weekday_labels` 為準，在 handoff-gate B 區貼兩支輸出並註明誤報。
-**真修法（待排）**：`card-qa-base.mjs` 支援中文格式。修一邊會弄紅另一邊，屬 A/B level 決策 → 三方定案即可，不問用戶。
+### 8.1 卡面日期格式：中文／英文都機械驗
+`verify-weekly-scorecard` 與 `tools/lib/card-qa-base.mjs` 都同時驗中文全形 `YYYY-MM-DD（星期X）` 與英文 `YYYY-MM-DD(Www)`，並依日期各自重算星期（`lint-deliverable` 規則 6 同）。任何一支報日期錯都是真紅，不再用 handoff 註解放行。
 
 ### 8.2 `check-card-qa` 的靜默逃生口
 只在「該集目錄下找得到 `.html`」且集號 ≥40 才跑；卡在別處 render、只把 PNG 搬進 `ep<N>/`，整條視覺 QA 靜默跳過卻報綠。→ **卡的 HTML 一律留在 `ep<N>/` 內**。

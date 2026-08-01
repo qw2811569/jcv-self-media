@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  盤後自動觸發（2026-08-01 立）。安裝：
+    cp tools/com.jiucai.podcast.postclose.plist ~/Library/LaunchAgents/
+    launchctl load ~/Library/LaunchAgents/com.jiucai.podcast.postclose.plist
+  停用：
+    launchctl unload ~/Library/LaunchAgents/com.jiucai.podcast.postclose.plist
+
+  15:01 是因為 collect-market-pack.mjs:454 硬擋 15:00 前只能產 provisional。
+  週一到週五各跑一次；週末由 trigger 自己再擋一層。
+-->
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.jiucai.podcast.postclose</string>
+
+    <key>ProgramArguments</key>
+    <array>
+        <string>/bin/bash</string>
+        <string>/Users/chenkuichen/app/test/docs/self-media/podcast/tools/post-close-trigger.sh</string>
+    </array>
+
+    <key>StartCalendarInterval</key>
+    <array>
+        <dict><key>Weekday</key><integer>1</integer><key>Hour</key><integer>15</integer><key>Minute</key><integer>1</integer></dict>
+        <dict><key>Weekday</key><integer>2</integer><key>Hour</key><integer>15</integer><key>Minute</key><integer>1</integer></dict>
+        <dict><key>Weekday</key><integer>3</integer><key>Hour</key><integer>15</integer><key>Minute</key><integer>1</integer></dict>
+        <dict><key>Weekday</key><integer>4</integer><key>Hour</key><integer>15</integer><key>Minute</key><integer>1</integer></dict>
+        <dict><key>Weekday</key><integer>5</integer><key>Hour</key><integer>15</integer><key>Minute</key><integer>1</integer></dict>
+    </array>
+
+    <key>RunAtLoad</key>
+    <false/>
+
+    <key>StandardOutPath</key>
+    <string>/Users/chenkuichen/app/test/docs/self-media/podcast/.tmp/post-close/launchd.out.log</string>
+    <key>StandardErrorPath</key>
+    <string>/Users/chenkuichen/app/test/docs/self-media/podcast/.tmp/post-close/launchd.err.log</string>
+</dict>
+</plist>

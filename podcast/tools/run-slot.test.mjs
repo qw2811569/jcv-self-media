@@ -12,6 +12,7 @@ import {
   readArtifactState,
   runSlotShell,
 } from './run-slot.mjs'
+import { nextSteps } from './lib/slot-steps.mjs'
 
 const FAKE_TOOL_SOURCE = String.raw`#!/usr/bin/env node
 import fs from 'node:fs'
@@ -162,6 +163,9 @@ test('Slice 2：artifact 回讀以 draft 優先；scorecard 驗過前仍是 draf
     marketPack: 'draft',
     sectorBoard: 'canonical',
     weeklyScorecard: 'draft',
+    revealDaily: 'absent',
+    verdicts: 'absent',
+    biaotaiScan: 'absent',
   })
   assert.equal(
     readArtifactState(podcastDir, 'ep41', { 'verify-weekly-scorecard': 'pass' }).weeklyScorecard,
@@ -236,6 +240,9 @@ test('Slice 4：真 spawn 後逐步回讀 artifact，跑完整條 §5.3 producer
     marketPack: 'canonical',
     sectorBoard: 'canonical',
     weeklyScorecard: 'canonical',
+    revealDaily: 'absent',
+    verdicts: 'absent',
+    biaotaiScan: 'absent',
   })
   assert.deepEqual(
     fs.readFileSync(path.join(podcastDir, 'spawn.log'), 'utf8').trim().split('\n'),
@@ -283,6 +290,9 @@ test('Slice 5：子行程非零即 fail-closed 該線，獨立 scorecard 仍跑�
     marketPack: 'draft',
     sectorBoard: 'absent',
     weeklyScorecard: 'canonical',
+    revealDaily: 'absent',
+    verdicts: 'absent',
+    biaotaiScan: 'absent',
   })
   assert.deepEqual(
     fs.readFileSync(path.join(podcastDir, 'spawn.log'), 'utf8').trim().split('\n'),
@@ -424,5 +434,34 @@ test('Slice 9：pipeline_dryrun／identity 漂移不得被存在性誤判 canoni
     marketPack: 'absent',
     sectorBoard: 'absent',
     weeklyScorecard: 'absent',
+    // 週五線（2026-08-01 補進 DAG）
+    revealDaily: 'absent',
+    verdicts: 'absent',
+    biaotaiScan: 'absent',
   })
+})
+
+test('週五集只排週五線，不會把週三的 collector 叫起來（反之亦然）', () => {
+  const friSteps = nextSteps({
+    slot: 'fri', marketPack: 'absent', sectorBoard: 'absent', weeklyScorecard: 'absent',
+    revealDaily: 'absent', verdicts: 'absent', biaotaiScan: 'absent',
+  })
+  assert.deepEqual(friSteps.sort(), ['collect-reveal-daily', 'scan-biaotai'].sort(),
+    '週五第一輪只有兩條無相依線；verdicts 要等 revealDaily canonical')
+  assert.ok(!friSteps.includes('collect-market-pack'), '§8.4：週五不產 market-pack')
+
+  const wedSteps = nextSteps({
+    slot: 'wed', marketPack: 'absent', sectorBoard: 'absent', weeklyScorecard: 'absent',
+    revealDaily: 'absent', verdicts: 'absent', biaotaiScan: 'absent',
+  })
+  assert.ok(!wedSteps.includes('collect-reveal-daily'), '週三集不開獎')
+  assert.ok(!wedSteps.includes('scan-biaotai'), '週三集不掃新榜')
+})
+
+test('開獎線：日線到位才准算 verdict', () => {
+  const before = nextSteps({ slot: 'fri', revealDaily: 'absent', verdicts: 'absent', biaotaiScan: 'canonical' })
+  assert.ok(!before.includes('compute-verdicts'), 'revealDaily 還沒好就不得算 verdict（②格 stage_a 會缺輸入）')
+
+  const after = nextSteps({ slot: 'fri', revealDaily: 'canonical', verdicts: 'absent', biaotaiScan: 'canonical' })
+  assert.ok(after.includes('compute-verdicts'), '日線 canonical 後才排 compute-verdicts')
 })
