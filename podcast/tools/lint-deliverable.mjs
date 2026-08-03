@@ -106,11 +106,24 @@ for (const file of files) {
   const episodeNo = epMatch ? Number(epMatch[1]) : null;
   const lines = readFileSync(file, 'utf8').split('\n');
   let ignoring = false;
+  // Markdown 稿的 HTML 註解區塊＝內部 metadata（資料底、gate 指令、裁定摘要），
+  // 不會被念出來也不會被渲染。對它套語氣規則是誤報，而誤報跟漏報一樣會讓人學會
+  // 忽略 gate（2026-07-30 EP42 圖卡踩過一次）。卡片 HTML 不套此邏輯——
+  // 卡的 <!-- --> 是版面註解，本來就不該有口播文案。
+  const skipHtmlComments = profile !== 'card';
+  let inComment = false;
   lines.forEach((line, idx) => {
     // 內部註記區（不進口播/不渲染的 header）：<!-- lint-ignore-start --> ... <!-- lint-ignore-end -->
     if (line.includes('lint-ignore-start')) { ignoring = true; return; }
     if (line.includes('lint-ignore-end')) { ignoring = false; return; }
     if (ignoring) return;
+    if (skipHtmlComments) {
+      const opened = line.includes('<!--');
+      const closed = line.includes('-->');
+      if (inComment) { if (closed) inComment = false; return; }
+      if (opened && !closed) { inComment = true; return; }
+      if (opened && closed) return;            // 單行註解整行跳過
+    }
     const at = (rule, detail) => findings.push(`${file}:${idx + 1}: [${rule}] ${detail}`);
 
     // 1. LLM 痕跡（公開成品零容忍；內部底稿不該用本 linter）
@@ -219,7 +232,7 @@ for (const file of files) {
 
     // 12. §13.5F 解釋性導語（告訴讀者這張卡／這段在幹嘛）
     if (profile === 'card') {
-      const meta = line.match(/以圖卡為準[：:]|本頁只(?:報|講)|這頁是我怎麼看|前一頁是|翻下一頁|以下(?:逐一|逐條)/);
+      const meta = line.match(/以圖卡為準[：:]|本頁只(?:報|講)|這頁是我怎麼看|前一頁是|翻下一頁|以下(?:逐一|逐條)|怎麼讀[？?]|這張(?:卡)?(?:要|在)看|先看這裡/);
       if (meta) at('§13.5F解釋導語', meta[0]);
     }
 
@@ -233,6 +246,25 @@ for (const file of files) {
     // 14. 造作動詞／文青詞（EP40 實例）
     const fancy = line.match(/換位|退溫|升溫(?!器)|發酵中|醞釀中|蓄勢待發/);
     if (fancy) at('造作詞', fancy[0]);
+
+    // 14b. §13.5A 說教收束句（上帝視角宣告「我要幫你整理」）
+    // 原本只擋「誠實地圖」一個實例，族譜本體沒接。2026-08-04 補齊。
+    const sermon = line.match(/把[^，。]{0,14}(?:拆|織|收|串)成一(?:張|份|條)[^，。]{0,6}(?:地圖|圖|表)|一次(?:講清楚|看懂|說完|搞懂|弄懂)|帶你(?:看懂|走一遍|拆解)/);
+    if (sermon) at('§13.5A說教收束', sermon[0]);
+
+    // 15. §13.5G 方法論解釋（2026-08-01 用戶當場退回 EP42 卡面）
+    // 用戶原話：「這個不用寫，沒人在意，大家只在意結果，別老是解釋過程！」
+    // 規則的**結論**可以講（「中＝說對」），規則的**推導**不行。
+    // 這些東西的家是 research.md 與 scoring-population.json 的 _rulings。
+    const howItWorks = line.match(
+      /那格的尺|尺量錯|量錯了東西|這次改法|改判法|判法[:：]|警語就算應驗|平手帶|勸退尺|outperform\s*尺|兩段尺|判定次序|契約原子|invalidation|@\d+\s*尺|沿用來的/
+    );
+    if (howItWorks) at('§13.5G方法論解釋', howItWorks[0]);
+
+    // 16. §4.1 人稱：講自己的判斷／成績／認錯時一律「我」（2026-08-01 用戶收窄）
+    // 「我們來看下一張」這種共同推演引導語仍可用，所以只抓「我們 ＋ 判斷動詞」。
+    const weJudge = line.match(/我們(?:卻|才|就|都|本來|當初|上次|上週|這週|一直)?(?:說|判|看成|以為|漏看|點名|叫大家|認為|抓到|錯過)/);
+    if (weJudge) at('§4.1人稱', `${weJudge[0]} — 判斷是誰下的就是誰扛，改「我」`);
     }  // ← ruleActive(SINCE_NEW_VOICE_RULES) 區塊結束
 
     disclaimerTotal += (line.match(/非投資建議/g) || []).length;
@@ -246,6 +278,120 @@ if (profile === 'podcast') {
 } else if (profile === 'card') {
   if (disclaimerTotal === 0) findings.push(`(全檔): [免責] 圖卡缺「非投資建議」標示`);
 }
+
+// 10. 已知的「台灣人看不懂」句式（regression guard·非偵測器）
+//
+// 用戶 2026-08-01：「什麼叫給『錢』看，台灣人看不懂」「70X 是什麼意思」。
+// 病灶＝英文式壓縮：動賓短語硬當主語（給錢看／擔保看）、倍數只寫 × 不寫「倍」、
+// 抽象名詞硬接及物動詞（責任標價）。
+//
+// ⚠ 這是**白名單阻擋**，不是通用偵測器。三方確認：中文自然度屬語意層
+// （這個詞能不能自主做那個動作），詞性 regex 抓不到，硬寫通用規則會亂殺。
+// 寧可零誤判、覆蓋率低，也不要再造一條像 density gate 那樣獎勵錯東西的假 gate。
+// 每被用戶抓到一次同類病，就把那個實例加進來，讓它不會第二次出現。
+const KNOWN_UNREADABLE = [
+  [/給錢看/, '「給錢」是動賓短語，不能當主語接「看」。改「借錢給你，看的是…」'],
+  [/擔保看(?!得|不)/, '「擔保」不能自主「看」。改「替你擔保，看的是…」'],
+  [/責任標價|風險標價/, '責任／風險不會自己標價。改「把…算進價格」'],
+  [/\d+\s*[×xX](?![\d年月])/, '倍數只寫 × 讀者看不懂單位。寫「N 倍」'],
+  [/保費往上跳/, '「往上跳」不是台灣口語慣用。改「保費變貴」'],
+  [/(大盤|加權|櫃買|指數|股價)自己(跌|漲|收|走)/, '台灣不會說大盤「自己」跌。去掉「自己」'],
+
+];
+
+// 11. 封面大標必須點名個股（profile=card · fail-closed）
+//
+// 用戶抓第三次了：技嘉、三集瑞、EP42 財報開獎——股名都只縮在 32px 的 kicker，
+// 大標寫「兩家都創紀錄兩家都輸大盤」，IG 滑過去不知道在講誰，點擊率就沒了。
+// memory 跟 card-format-system 都寫過「個股名要當標題主角」，寫了還是再犯 → 上 gate。
+//
+// ⚠ 觸發條件必須是 **HTML 自己宣告 `data-subject="stocks"`**，不能只看同目錄有沒有
+// card-data.json：一個目錄可以放好幾套主題不同的卡（EP42 財報開獎／訊號對帳／外面在算的帳
+// 共用一份 card-data，但「外面在算的帳」講的是聯準會不是個股）。第一版用目錄推斷，
+// 立刻誤判了「外面在算的帳」——那就是一條會懲罰做對的人的 gate，跟 density gate 同一型。
+// 代價：忘了掛 opt-in 就沒有保護。這個交換是刻意的，寧可漏也不要亂殺。
+import { existsSync } from 'fs';
+import { dirname, join } from 'path';
+for (const file of files) {
+  if (profile !== 'card') break;
+  const html = readFileSync(file, 'utf8');
+  // fail-closed：有 stocks[] 就預設要驗，除非明文宣告 data-subject="macro"。
+  // 舊版是 opt-in（要記得掛 data-subject="stocks"），忘了掛就完全沒保護——
+  // 那正是這條規範被漏掉三次（技嘉／三集瑞／EP42）之後還能再漏第四次的原因。
+  // Qwen 2026-08-02：「fail-open 的 gate 被跳過的代價是 0，所以一定會被錯過。」
+  if (/data-subject="macro"/.test(html)) continue;
+  const dataPath = join(dirname(file), 'card-data.json');
+  if (!existsSync(dataPath)) continue;
+  let stocks = [];
+  try { stocks = (JSON.parse(readFileSync(dataPath, 'utf8')).stocks ?? []).map((x) => x?.name).filter(Boolean); } catch { continue }
+  if (!stocks.length) continue;
+  const covers = [...html.matchAll(/class="(?:cover-title|h1)"[^>]*>([\s\S]*?)<\/(?:h1|h2)>/g)]
+    .map((m) => m[1].replace(/<[^>]*>/g, '').replace(/\s+/g, ''));
+  if (!covers.length) continue;
+  const cover = covers[0];
+  if (!stocks.some((n) => cover.includes(n))) {
+    findings.push(`${file}: [封面] 大標「${cover.slice(0, 24)}」沒點名任何個股 — card-data 宣告了 ${stocks.slice(0, 4).join('／')}。股名要當標題主角，別只縮在 kicker`);
+  }
+}
+
+// 已發布並進 append-only 鎖的卡：HTML 指紋被 published-calls.json 釘住，改它會破壞發行快照。
+// 規則對它報紅只會製造永遠修不掉的紅燈，而紅燈修不掉就會訓練大家忽略紅燈（Codex 2026-08-02）。
+// 這類檔一律豁免，並在 PASS 訊息裡標明豁免了幾份，不靜默跳過。
+const lockedCards = (() => {
+  const out = new Set();
+  for (const file of files) {
+    let dir = dirname(file);
+    for (let up = 0; up < 3; up += 1) {
+      const pc = join(dir, 'published-calls.json');
+      if (existsSync(pc)) {
+        try {
+          const snap = JSON.parse(readFileSync(pc, 'utf8'));
+          if (snap.published_at && snap.card_source && file.endsWith(snap.card_source.split('/').pop())) out.add(file);
+        } catch { /* 壞檔不豁免 */ }
+      }
+      dir = dirname(dir);
+    }
+  }
+  return out;
+})();
+
+// 13.5E 否定式開頭（2026-08-04 接上 runner）
+// 只看**文案區塊的第一個字**，句中對比否定不在此限（族譜原文明列例外）。
+// 用 DOM 級的 class 錨定，不用整行 regex——否則「不」出現在句中就會誤殺。
+if (profile === 'card') {
+  const BLOCKS = /class="(?:cover-title|inner-title|h1|cover-sub|sub|inner-note|closing|q|panel-title|punch)"[^>]*>\s*(?:<[^>]+>\s*)*([不別沒沒])/g;
+  for (const file of files) {
+    if (lockedCards.has(file)) continue;
+    const html = readFileSync(file, 'utf8');
+    let m;
+    while ((m = BLOCKS.exec(html))) {
+      // 從匹配結束處往後取，才拿得到真正的文案；從 m.index 取會把 class 屬性一起抓進來
+      const excerpt = html.slice(m.index + m[0].length - 1, m.index + m[0].length + 60)
+        .replace(/<[^>]*>/g, '').replace(/\s+/g, '').trim();
+      findings.push(`${file}: [§13.5E否定開頭] 「${excerpt.slice(0, 18)}」 — 文案區塊禁用否定句起手，改正面直給。句中對比否定不在此限`);
+    }
+  }
+}
+
+// 10b. 「窗」字族只擋卡面（2026-08-03）
+// 為什麼不放進 KNOWN_UNREADABLE：那份會掃所有 profile。
+// draft.md 綁著已完成的錄音，改字會跟音檔對不上；title-and-description 檔尾是內部方法論區塊。
+// 這條要擋的是「內部口徑術語滲進對外圖卡」，卡面才是它的作用域。
+if (profile === 'card') {
+  for (const file of files) {
+    if (lockedCards.has(file)) continue;
+    const m = readFileSync(file, 'utf8').match(/市場窗|窗內|同窗|開獎窗/);
+    if (m) findings.push(`${file}: [看不懂] 「${m[0]}」 — 「窗」是內部口徑術語，台灣人不這樣講。改「計算期間」「這 N 天」`);
+  }
+}
+
+for (const file of files) {
+  const text = readFileSync(file, 'utf8');
+  for (const [re, why] of KNOWN_UNREADABLE) {
+    const m = text.match(re);
+    if (m) findings.push(`${file}: [看不懂] 「${m[0]}」 — ${why}`);
+  }
+}
 // report profile：頁尾逐頁免責屬版型，不計次。
 
 if (findings.length) {
@@ -253,4 +399,4 @@ if (findings.length) {
   console.error(`\nFAIL：${findings.length} 項（profile=${profile}·比喻表 ${banned.length} 詞動態載入）`);
   process.exit(1);
 }
-console.log(`PASS：0 項（profile=${profile}·檔數 ${files.length}·比喻表 ${banned.length} 詞）`);
+console.log(`PASS：0 項（profile=${profile}·檔數 ${files.length}${lockedCards.size ? `·豁免已鎖卡 ${lockedCards.size}` : ''}·比喻表 ${banned.length} 詞）`);

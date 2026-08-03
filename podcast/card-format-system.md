@@ -295,6 +295,8 @@ Qwen / GLM 文案檢查：
 
 ### I. 教學卡雜誌式編輯版面 LOCK（2026-07-10 · 匯率×台股教學卡多輪確立 · 用戶「下次別再叼」）
 
+> ⚠ **本節多條為 `planned`，不是「已保護」。** 逐條狀態看 **§Z 規範執行矩陣**；那裡沒標 ✅ live 的，代表**沒有任何東西會擋你違反它**。（§Z.3 治理第 2 條）
+
 > ⚠️ **敘事教學型輪播（估值三把尺 / 匯率×台股 這類「觀念教學」系列）的內頁套這套。** 封面仍走 §G LOCK；對帳單走 §4.6；本節只管教學型內頁（02 起）。核心：**內頁不要每張都「大標置中 → 圖置中 → 字置中」，那＝單調，用戶會嫌。** 要做成「雜誌編輯版面」。
 
 **版面（不對稱編輯感）：**
@@ -302,18 +304,46 @@ Qwen / GLM 文案檢查：
 2. **脊線逐張左右翻面**造翻頁節奏：02 文左圖右 → 03 圖左文右 → 04 題左圖右 → …。folio 恆左上，內容左右交替（翻右卡的 kicker/大標可整組右移，但大標基線縱向仍與翻左卡對齊）。
 3. **插畫出血到卡片邊緣被裁**（`.card overflow:hidden`），不是乖乖置中的小圖。
 4. 用**分層編輯元素**代替一段置中長文：資料表（Gloock 數字＋標籤＋hairline 分隔）、`border-left:4px` **直角色條側欄**（橘＝正向 mech、紅＝警示 warn）、左掛橘條 **pull-quote**、右上描邊 **data-tab** 當不對稱配重、雙欄對照（中間 hairline 置中固定高、別懸空拖長）。
-5. **巨型章號當角落 ghost 底紋**（Gloock 數字、opacity .05、出血），取代內頁的置中大浮水印。
+5. ⚠ **廢止（2026-08-01 用戶：「浮水印一直重疊，不如留韭菜之聲就好」）**：巨型章號 ghost 底紋與「韭菜之聲」浮水印同時出現會互相打架。**只留浮水印，章號 ghost 移除**；頁碼已在 folio 與 meta 兩處交代，不需要第三次。
 6. **骨架＝沿用封面版心當網格底盤**（`.layer padding:58/66`、live 寬 948、stage 可用高 ≈880），別自創座標系。內頁用一層 `position:relative` 的 `.stage`，子塊絕對定位；插畫/ghost `z-index:0` 墊底、文字 `z-index:1` 恆在其上。
 
 **垂直重心平衡（用戶會抓「跑版 / 字太靠上或太靠下」）：**
 7. 別讓任一塊擠頂（距 folio <40px）或貼死底（footnote 上方無喘息）；別留中段大空洞（沒東西就補一句 pull-quote 或把塊下沉）。
+7.1 **閱讀動線要標出來**（2026-08-01 用戶：「受眾會不知道上下看還是左右看」）。內容塊掛 `data-seq="1|2|3"`，CSS `::before` 出 Gloock 橘色序號＋`::after` 出一條 hairline 橫過該塊頂端——雜誌式段落編號，順序即動線。⚠ **序號用絕對定位，掛序號的塊本身必須已是 positioned**；對 static 塊要補 `position:relative`，否則 `::before` 會退到更外層的定位祖先、所有序號疊在同一點（卡 07 `.time-col` 就踩過）。**反過來，對已經 `position:absolute` 的塊不得再宣告 `relative`**，會把它踢回文件流（卡 04 `.flow-board` 因此越界 68px）。 **序號上方要留 ≥ 34px 淨空**；副標折行後會吃掉這段留白（卡 02 副標折兩行就撞上第一個序號），改卡時先確認副標實際行數再定第一塊的 `top`。⚠ 這類碰撞是 `::before` 裝飾層，`check-card-qa` 的溢出／裁字檢查**掃不到**——只能 render 後用眼睛看。
+7.2 **資料口徑／免責這類長段落不得放版面中段**，一律沉到 footer 上方獨立一列（`flex:none` 的 `.layer` 直屬子元素，不佔 `.stage`）。放中段會把版面切成兩半、讀者以為內容結束了。
 8. 每張**最低內容塊底緣落 ≈800px**；各卡**大標基線統一**（絕對定位 `top≈60`）；pull-quote 一律貼底、與 footnote 間距一致。
 9. 座標是手調 →**render 後每張用眼睛看重心**，別只信程式的「文字沒出界」檢查（絕對定位塞不爆 parent、不觸發 scroll 溢出；要另量每個文字塊 `getBoundingClientRect` 是否在 1080×1080 內，插畫/ghost 出血屬預期例外）。
 
-**插畫（純文字＋圖表會被嫌「呆板」）：**
-10. 用 `scripts/qwen-image-generate.mjs`（`--model qwen-image-2.0-pro`、size 在 zsh 要引號 `'1024*1024'`）生「扁平極簡編輯風、**只用墨黑＋燒橙兩色**、奶油底、主體置中留白、無字無框」。
-11. 生完用 Playwright canvas **去背成透明＋自動裁切到主體**（四角取樣背景色 → 距離羽化 alpha → 裁 bbox），透明底直接疊卡片＝**零接縫**（比 `mix-blend-mode:multiply/darken` 乾淨，後者會露色階方框）。
-12. 插畫概念要**貼題**：背離→兩線分岔（不是河流）、慢→乾淨掛鐘（別有雜刻度點）、同一批錢→一隻手牽線。生歪就重生，別將就。
+**插畫（純文字＋圖表會被嫌「呆板」· 2026-08-01 三方 R2 對簽改寫）：**
+
+> 舊版只鎖色票、沒鎖畫法，且用了會召喚 flat-vector 填色的「扁平」二字。實證：`匯率與台股` 同一批同 prompt slug 生出 `illo-card2`（墨線雙手，合格）與 `illo-card4`（**實心橘火焰＋灰爐盤，三色填色的剪貼畫**，且渲染在卡3、檔名與卡號已漂）。同規格兩極結果 ⇒ 規格沒約束到畫法。
+
+10. **先分軌（lane），不是所有視覺都交給生圖。** 判準：這個視覺有沒有在宣稱一個可核對的事實？
+    - `factual_diagram`（結構／流程／順序／層級／比例／K線／時間軸）→ **deterministic inline SVG，禁生圖**。範例 `投信買盤.html:99,127`、`ep42/循環融資` 五張。
+    - `editorial_metaphor`（低風險隱喻）→ AI 線稿 → 去背 → `illoabs` 疊層。
+    - `decoration`（紙紋／筆觸／ghost 章號）→ **預設關**，不得拿來代替插畫。
+    ⚠ 「低風險」由逐卡命題／禁止推論／確定性簽核決定，**不能靠物件白名單**——局部手勢一樣能宣稱狀態成立。
+10.1 **AI 線稿 prompt 硬規格**（`--model qwen-image-2.0-pro`、`--size '1024*1024'`（zsh 要引號）、`--no-prompt-extend`、`--n 4`）：
+    - **墨黑 `#23201B` ＝ 線條 only，`outlines only, no fill anywhere`**；燒橙 `#F0501C` ＝ **最多一筆重點筆觸，不得面狀填充**
+    - 中等均勻線寬；禁 faint pencil／hatching（會變 AI 素描味）
+    - **禁人臉、禁完整人形**（空白臉＝恐怖谷）；可畫手、物件、容器、文件
+    - negative 必含：`filled shapes, solid color fill, flat color blocks, silhouette, faces, human figures, faint pencil sketch, hatching, clipart, stock icon, 3D render, isometric, gradient, shadow, text, letters, numbers, logos, watermark, frame, chart, candlestick, brown, muddy color`
+10.2 **生圖前填概念合約**：唯一命題／允許物件／允許關係方向／不得讓人推論／事實狀態（已確認·擬議·假設）／版位。
+10.3 **三條語意紅線**（安全邊界不是「不含數字」，是「**不得超出已審核命題與同等確定性**」）：
+    - **時態對齊**：條件式命題（「觸發才…」）禁用已在承擔的動作意象（握手／托著／扛著），改中性物件。
+    - **幾何不得暗示量值**：相對傾斜／面積比會被讀成倍數關係時，改走 `factual_diagram`。
+    - **情緒中立**：不得出現可辨識情緒（焦慮／亢奮／壓力）——會放大或弱化文字強度，且現有 gate 完全掃不到。
+11. 生完用 Playwright canvas **去背成透明＋自動裁切到主體**（四角取樣背景色 → 距離羽化 alpha → 裁 bbox），透明底直接疊卡片＝**零接縫**（比 `mix-blend-mode:multiply/darken` 乾淨，後者會露色階方框）。⚠ 假設背景均勻且主體不碰角；遇 vignette／陰影／角落主體會留接縫或吃線。
+12. **重生紀律（把「生歪就重生」量化）**：一輪生 **4 張**（不准單抽一張就判整條路失敗）；**最多 3 輪共 12 張**（R1 找方向／R2 只修共同缺陷／R3 只收構圖）；候選**必先去背疊進實卡**再看 **2160px 與 240px 兩種尺寸**，不准只看裸素材；三輪不合格 → **停 AI lane 改 deterministic SVG**，輪數上限不是「第三輪就將就」。**製作者不得兼任視覺簽核**：語意 reviewer 驗命題、獨立 design reviewer 驗 AI 味／構圖，兩者都 PASS 才採用。
+12.1 **Provenance**〔`CARD-PROV-01` · status: **planned**（未接 runner）〕：`scripts/qwen-image-generate.mjs` 目前只把 prompt 前 48 個 ASCII 字做檔名（`:157`）、JSON summary 不存 prompt／negative／promptExtend（`:250`）⇒ 產線可再跑但**成功版本不可重現**。要補存 model／完整 prompt／negative／promptExtend／候選／淘汰理由／選中 hash／兩位 reviewer。
+12.2 **Gate**〔`CARD-ILLO-03` · status: **planned**（未接 runner）〕：`check-card-qa` 目前對插畫零檢查（共用 QA 只把 IMG／SVG 當「這塊有東西」算中段空洞，`tools/lib/card-qa-base.mjs:155`）。`card-qa.config.json` 要加逐卡 `illustrations[]`：`card` / `required` / `lane` / `selector` / `proposition` / `forbidden_inferences` / `asset_receipt` / `semantic_signoff` / `visual_signoff`，缺一 FAIL。
+12.3 **插畫要帶文字標籤（2026-08-01 · 用戶「這圖太不明所理」）。** 驗收標準是**一秒可讀**：遮住卡上所有內文，只看插畫，能不能講出這張卡在說什麼。
+    - **「無字」是從 AI 生圖時代繼承的約束**（§10.1 negative prompt 列 `text, letters, numbers`），理由是生圖模型會亂拼字。**deterministic lane 不適用**——手寫 inline SVG 的 `<text>` 精確、可 grep、可被 gate 核對。
+    - 每張 ≥ 2 個標籤，全部掛 `data-editorial-label="<角色>"`；**沒掛的 `<text>` 一律 FAIL**（繞過 provenance 的字不准存在）。標籤字級 ≥ 14px。
+    - 標籤走**縮碼**（角色名、方向詞、條件句），內文走白話句。**卡上已經印出來的數字，插畫不得再畫一次**——EP42 卡 03 的數字帶已有 `35 億／2,500 億／70×`，插畫再做同一組比例圖＝同一張卡講兩次。插畫要畫的是數字說不出的那件事（結構、方向、條件）。
+    - **不得畫沒有資料支撐的走勢**。`card-data.json` 只有點值時，只能畫方向（↑↓）不能畫曲線；畫出來的線就是捏造。
+    - 橘色語意錨點改驗 **`data-accent-anchor` 群組恰好一個、無漏網橘色元素**（舊版「只准一個 `.accent` DOM node」會逼人把所有橘線塞進同一條 path；一個語意錨點本來就能由數個幾何元件組成）。
+12.4 ⚠ **廢止：density／segDensity／tierShare 三條密度 gate（同日立、同日拆）。** 它們量的是墨水不是意思——把一條線拆成 50 段就能灌爆、填滿無意義排線就能過關。用戶連續兩句「插畫極簡到好陽春」→「這圖太不明所理」正是這條假 gate 造出來的：照著它補密度，補出一堆沒有所指的筆畫。**假訊號比沒有訊號更危險。** 三方確認：「有意義」是認知結果不是視覺屬性，任何純幾何度量都能被 fake，舉不出誠實的 proxy。改用 `labelCount ≥ 2` — 仍是 proxy，但至少換到「意思」那個維度。多尺度語意細節仍靠 render 後逐張看圖。
 
 **文案角度（帶散戶「好用」，不是 pro 級 caveat）：**
 13. 受眾是沒空盯盤的散戶。講「**這是最方便的單一觀察角度、看一個數就抓大方向**」；把「其實有很多因素影響／別只看它」這種嚴謹但書**降級**到最後的誠實頁，別當某張的主訊息。
@@ -322,11 +352,77 @@ Qwen / GLM 文案檢查：
 **署名 / 防盜：**
 15. **內頁 folio + 封面浮水印都用「韭菜之聲」**（不是主題字）——常有人盜圖轉 LINE 群，浮水印要能當署名（opacity ~.06 可辨識但不搶版）。
 
-**禁止（本輪明確否決）：** 中文首字下沉 drop-cap；每卡都放巨型數字當英雄；圓角 `rgba` tint「app 皮膚」盒（改直角色條側欄）；把嚴謹 caveat 當教學主訊息；插畫用 blend 硬融（改去背透明）。
+**禁止（本輪明確否決）：** 中文首字下沉 drop-cap；每卡都放巨型數字當英雄；圓角 `rgba` tint「app 皮膚」盒（改直角色條側欄）；把嚴謹 caveat 當教學主訊息；插畫用 blend 硬融（改去背透明）；**面狀填色的插畫（＝剪貼畫）**；**紙紋／手繪標記層預設開**（`z-index` 蓋在內容上、整層旋轉會動到字緣與縮圖可讀性，且檔案膨脹約 14×）。
 
-**改教學卡自檢（接 §F）：** □ 大標齊左非置中 □ 脊線有左右翻面 □ 插畫去背透明有出血 □ 無圓角 tint 盒 □ 每張最低塊底 ≈800、無擠頂/貼底/中段空洞 □ 有 bridge 到下一張 □ 浮水印＝韭菜之聲 □ render 後逐張看圖（含重心，非只看有無出界）。
+**改教學卡自檢（接 §F）：** □ 大標齊左非置中 □ 脊線有左右翻面 □ 插畫分軌正確（事實結構走 SVG）□ AI 線稿零填色·無人臉·時態與文案一致 □ 遮住內文只看插畫講得出這張在說什麼 □ 標籤全掛 data-editorial-label □ 插畫去背透明有出血 □ 無圓角 tint 盒 □ 每張最低塊底 ≈800、無擠頂/貼底/中段空洞 □ 有 bridge 到下一張 □ 浮水印＝韭菜之聲 □ render 後逐張看圖（含重心，非只看有無出界）。
 
 **流程**：整組版面「定方向 / 把關」級的大改走三方 workflow（發散多套雜誌範式 → 評審 → 收斂藍圖），Claude 落地＋逐張看圖迭代；明確指令的文字微調直接改＋看圖即可。權威 generator 參考：`docs/self-media/podcast/匯率與台股/gen.mjs`（`.stage` 絕對定位 + `.ghost`/`.kick`/`.h1`/`.stats`/`.pull`/`.side`/`.two`/`.nowtab` 雜誌元素）+ `trim-illos.mjs`（去背裁切）+ `shot.mjs`（QA：文字出界 + 破折號）。
+
+## §Z 規範執行矩陣（做卡前看這裡 · 2026-08-02 三方定案）
+
+> **立此節的原因**：2026-08-02 一輪內違反 9 條已白紙黑字寫下的規範，其中 **8 條靠用戶的眼睛抓到，只有 1 條（禁破折號）被 gate 擋下**。同一輪裡**有 gate 的規則一條都沒被違反**。
+> 結論不是「要更用心」，是 **規範寫在散文裡，產出當下不會重讀它**（承 CLAUDE.md 鐵律 15：散文 SOP ＝延後的決策）。
+> ⚠ Codex 的限定：**「錯的是把散文當執行機制，不是散文本身」**——散文仍負責意圖、例外與人審 rubric。
+
+### Z.1 執行等級
+
+`BLOCK` 不過不出卡（接在 runner 上，會中止流程）｜`WARN` 出卡但紅字提醒｜`MANUAL` 由簽核人判定，工具不管
+
+### Z.2 矩陣
+
+| ID | 規範 | 執行方式 | 等級 | 狀態 |
+|---|---|---|---|---|
+| `CARD-RHYTHM-01` | 色彩節奏 淺→…→深，深色只准最後一張（§4.1） | `render.mjs` `assertColorRhythm`：`.card` 的 cream／dark class 序列 | BLOCK | ✅ live · mutation 驗過 |
+| `CARD-COVER-01` | 封面大標必須點名個股（§G） | `lint-deliverable` 規則 11 · **fail-closed**：同目錄 `card-data.json` 有 `stocks[]` 就驗，除非明文 `data-subject="macro"` | BLOCK | ✅ live · mutation 驗過 |
+| `CARD-COPY-01` | 禁破折號 | `lint-deliverable` 規則 4 | BLOCK | ✅ live |
+| `CARD-COPY-02` | 已知「台灣人看不懂」句型（給錢看／N×／大盤自己跌…） | `lint-deliverable` 規則 10 · **白名單** | BLOCK | ✅ live · 每被抓一次加一條 |
+| `CARD-ILLO-01` | 插畫線寬階梯、≥2 標籤、無未標記文字、單一橘色錨點 | `ep<N>/*/shot.mjs` | BLOCK | ✅ live |
+| `CARD-COPY-03` | AI 文案病 §13.5A 說教收束／B 框架開場／E 否定式開頭 | `lint-deliverable` 規則 10、14b、13.5E（E 用 class 錨定只驗區塊起手，句中對比否定不誤殺） | BLOCK | ✅ live · mutation 驗過 |
+| `CARD-COPY-04` | AI 文案病 §13.5C 疊格言／D 工整對仗、§13.5F 自我指涉 | **收據制**：`check-card-process` 逐項要填發現，空白 FAIL | MANUAL·收據 BLOCK | ✅ live |
+| `CARD-COPY-05` | 禁解釋製作過程（「那兩檔在另一份卡」） | **收據制**：同上 | MANUAL·收據 BLOCK | ✅ live |
+| `CARD-ILLO-02` | 生歪就重生：一輪 4 張、最多 3 輪（§I 12） | **收據制**：要寫跑幾輪、留哪張，或 n/a | MANUAL·收據 BLOCK | ✅ live |
+| `CARD-PROC-01` | 動手前必 audit 既有成品，不得 invent | **收據制**：`audited[]` 必須列**真的存在的路徑**，只寫「有查」FAIL | MANUAL·收據 BLOCK | ✅ live |
+| `CARD-PROC-02` | 設計／文案定案不得 solo（鐵律 7） | **收據制**：`reviewers[]` < 2 個名字直接 FAIL | MANUAL·收據 BLOCK | ✅ live |
+
+### Z.3 文件治理四條（Codex 提 · 防止本節變成第 10 條散文）
+
+1. 每條規範必有 `id / scope / 斷言或人審問題 / owner / status`。沒有 id 的提醒不算規範。
+2. **沒接進 runner 的一律標 `planned`，不得寫成「LOCK」或「已保護」。** 文件層的假訊號跟 code 層一樣危險。
+3. 自動規則**必有合法與違規兩側 fixture**（mutation witness），只有單側的不准標 live。
+4. 已知句型白名單**明寫是 regression guard**，不得冒充通用偵測器。
+
+### Z.4 什麼配當 BLOCK（Codex 的六條前提）
+
+selector 明確 · FAIL 就是真錯 · 合法變體誤殺低 · 修法局部明確 · **不容易靠堆 DOM／筆畫灌分** · 有人維護測試。
+
+**六條缺一 → 只能做 WARN、已知實例 guard 或人審。**
+
+⚠ **Goodhart 反例（同日立同日拆，留著防再犯）**：density gate 量到的是墨水不是意思，加無意義線段反而更容易 PASS，照著它做把插畫做成看不懂。替代的 `labelCount ≥ 2` 也只證明有兩個標籤，**不證明看得懂**——它是往「意思」那個維度靠一步，不是解決。
+
+### Z.5 為什麼不再加一份 checklist
+
+repo 已經有 §F 圖卡自檢，照樣漏。Qwen 的診斷：**checklist 在產出「之後」跑，作者已經做完所有決策，打勾只是回憶確認。** 要有效必須把規範編譯進**產出當下**看得到的地方（產生器樣板、gate 訊息、fail-closed 的預設值），不是另開一份文件。
+
+
+### Z.6 收據制：把「只能靠人」變成留得下證據的人審（2026-08-04）
+
+`tools/check-card-process.mjs`，每個系列一份收據，**綁卡 HTML 的 sha256**，HTML 一改就失效（跟 `check-visual-signoff` 同型）。
+
+**它問「做了什麼」，不問「有沒有做」**——Qwen 的診斷：checklist 在產出**之後**跑，作者已經做完所有決策，打勾只是回憶確認。
+
+反橡皮圖章三條，每條都有 mutation witness：
+- `audited[]` 必須列**真的存在的路徑**，至少一條。只寫「有查過既有 pipeline」→ FAIL
+- `reviewers[]` 至少兩個不同名字 → solo 直接 FAIL
+- 五個人審項每項都要填，**空字串 FAIL**；沒發現就明寫 `none`／`n/a`
+
+⚠ 收據**允許誠實地記錄自己沒做到**（EP42 財報開獎的 `CARD-PROC-01` 就寫著「本輪失敗過兩次」）。
+gate 驗的是「有沒有留下可查的紀錄」，不是「有沒有做得完美」——把失敗寫進去比留白有價值。
+
+### Z.7 已進 append-only 鎖的卡一律豁免 lint
+
+卡 HTML 指紋被 `published-calls.json` 釘住之後就不能改，規則對它報紅只會製造**永遠修不掉的紅燈**，
+而修不掉的紅燈會訓練大家忽略紅燈（Codex 2026-08-02）。`lint-deliverable` 自動豁免這類檔，
+並在 PASS 訊息印「豁免已鎖卡 N」——**不靜默跳過**。
 
 ## 4.6 每週對帳單格式 LOCK（2026-06-23 · 因 主筆 做錯一整版而鎖死）
 

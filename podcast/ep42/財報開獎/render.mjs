@@ -6,11 +6,27 @@ import { dirname, join } from 'node:path'
 
 const DIR = dirname(fileURLToPath(import.meta.url))
 
+
+// §4.1 色彩節奏 gate：淺→淺→…→深，深色只准是收尾那張。
+// 2026-08-02 立：拆頁時把一張深卡拆成兩張深卡，規則寫在散文裡沒人重讀，用戶親自抓到。
+// 這條純結構、零語意，是典型該進 gate 的規則。
+const assertColorRhythm = async (page, prefix) => {
+  const kinds = await page.$$eval('.card', (cards) =>
+    cards.map((c) => (c.classList.contains('dark') ? 'dark' : c.classList.contains('cream') ? 'cream' : 'unknown')))
+  const bad = []
+  if (kinds.includes('unknown')) bad.push(`有卡沒有 cream／dark class：${kinds.join('→')}`)
+  const darkAt = kinds.map((k, i) => (k === 'dark' ? i : -1)).filter((i) => i >= 0)
+  if (darkAt.length > 1) bad.push(`深色卡有 ${darkAt.length} 張（位置 ${darkAt.map((i) => i + 1).join('、')}），只准收尾那張是深的`)
+  if (darkAt.length === 1 && darkAt[0] !== kinds.length - 1) bad.push(`深色卡在第 ${darkAt[0] + 1} 張，不是最後一張`)
+  if (bad.length) throw new Error(`${prefix} 色彩節奏 FAIL（§4.1 淺→淺→深）\n- ${bad.join('\n- ')}`)
+  console.log(`  色彩節奏 PASS：${kinds.join(' → ')}`)
+}
+
 const JOBS = [
   {
     html: 'EP42-財報開獎-2026-07-30.html',
     prefix: 'EP42-財報開獎',
-    names: ['01-封面', '02-財報亮點', '03-加權櫃買'],
+    names: ['01-封面', '02-財報亮點', '03-法說指引', '04-估值三把尺', '05-外資與檢查點'],
   },
   {
     html: 'EP42-外面在算的帳-2026-07-30.html',
@@ -52,6 +68,7 @@ for (const job of JOBS) {
     await document.fonts.ready
   })
   await page.waitForTimeout(1500)
+  await assertColorRhythm(page, job.prefix)
 
   const cards = await page.$$('.card')
   if (cards.length !== job.names.length) {

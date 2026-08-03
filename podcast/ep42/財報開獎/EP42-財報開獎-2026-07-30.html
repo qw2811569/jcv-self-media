@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>韭菜之聲 EP.42 · 兩家都創紀錄，兩家都輸大盤</title>
+  <title>韭菜之聲 EP.42 · 力成跌更深，台達電憑什麼</title>
   <style>
 @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700;900&family=Noto+Sans+TC:wght@500;700;900&display=swap');
 @font-face{font-family:'Gloock';src:url('file:///Users/chenkuichen/.claude/skills/canvas-design/canvas-fonts/Gloock-Regular.ttf');}
@@ -87,19 +87,54 @@ body{font-family:"Noto Sans TC",sans-serif;padding:40px;display:flex;flex-wrap:w
 .row .a b{font-weight:900;color:var(--cream)}
 .closing{position:relative;z-index:2;margin-top:42px;padding:18px 22px;border-left:4px solid var(--orange);font-family:"Noto Serif TC","Songti TC",serif;font-size:26px;font-weight:700;line-height:1.42;letter-spacing:2px;color:#CDC4B2}
 .closing strong{font-weight:900;color:var(--cream)}
+/* 淺色卡的 rows／closing 覆寫（§4.1 色彩節奏：深色只留給收尾那張） */
+.cream .row .q{color:var(--ink)}
+.cream .row .a{color:#5C5346}
+.cream .row .a b{color:var(--ink)}
+.cream .row .rn .t{color:var(--micro)}
+.cream .closing{color:#5C5346}
+.cream .closing strong{color:var(--ink)}
+.cream .row{border-left-color:var(--orange)}
+.svg-illo .illo-axis{font-family:'PlexMono',monospace;font-size:19px;fill:var(--micro);text-anchor:middle}
+.svg-illo .illo-pin{font-family:"Noto Serif TC","Songti TC",serif;font-weight:900;font-size:30px;fill:var(--ink);text-anchor:middle;letter-spacing:1px}
+.svg-illo .illo-gap{font-family:"Noto Sans TC",sans-serif;font-weight:900;font-size:24px;text-anchor:middle}
+.svg-illo .illo-hot{fill:var(--orange)}
+.svg-illo text{stroke:none}
+.svg-illo .ink,.svg-illo .accent{fill:none;stroke-width:2px;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.svg-illo .w-contour{stroke-width:3.4px}.svg-illo .w-hair{stroke-width:1.1px}
+.svg-illo .ink{stroke:var(--ink)}.svg-illo .accent{stroke:var(--orange)}
+.illo-val{position:relative;z-index:2;display:block;width:948px;height:237px;margin-top:26px}
+.series-eyebrow{position:relative;z-index:2;margin-bottom:8px;font-family:'PlexMonoB',monospace;font-size:19px;letter-spacing:1.4px;color:var(--orange)}
+.station-row{position:relative;z-index:2;margin-top:30px;display:flex;gap:44px;align-items:center;padding-left:20px;border-left:4px solid var(--orange)}
+.station-row .st{display:flex;align-items:center;gap:10px;font-family:"Noto Sans TC",sans-serif;font-weight:700;font-size:21px;color:var(--gloss)}
+.station-row .st .hot{color:var(--orange)}
+.station-row .stmark{width:34px;height:34px;flex:none}
+.peline{position:relative;z-index:2;display:block;width:948px;height:142px;margin-top:8px;overflow:visible}
+.peline .pl-name{font-family:"Noto Serif TC","Songti TC",serif;font-weight:900;font-size:27px;fill:var(--ink);letter-spacing:1px}
+.peline .ztag{font-family:'PlexMonoB',monospace;font-size:20px;fill:var(--gloss);text-anchor:end}
+.peline .ztag.hot{fill:var(--orange)}
+.peline .pl-z{font-family:"Noto Sans TC",sans-serif;font-weight:700;font-size:17px;fill:var(--gloss);text-anchor:middle}
+.peline .pl-z.hot{fill:var(--orange)}
+.peline .pl-v{font-family:'PlexMono',monospace;font-size:16px;fill:var(--micro);text-anchor:middle}
+.peline .pl-now{font-family:'Gloock',serif;font-size:32px;fill:var(--orange);text-anchor:middle}
+.peline text{stroke:none}
+.peline .ink,.peline .accent{fill:none;stroke-width:2px;stroke-linecap:butt;stroke-linejoin:miter;vector-effect:non-scaling-stroke}
+.peline .w-hair{stroke-width:1.4px}.peline .w-contour{stroke-width:3px}
+.peline .ink{stroke:var(--ink)}.peline .accent{stroke:var(--orange)}
+.peline .pressure{fill:url(#hatch);stroke:var(--orange);stroke-width:1.4px;vector-effect:non-scaling-stroke}
   </style>
 </head>
-<body>
+<body data-subject="stocks">
 
   <!-- 01 封面 · 淺 -->
   <section class="card cream" data-role="cover" aria-label="財報開好了錢卻變貴了封面">
     <div class="layer">
-      <div class="top"><span><span class="brand">韭菜之聲 EP.42 · 財報開獎</span></span><span class="pg">截至 <span data-date="2026-07-30"></span> · 1/3</span></div>
+      <div class="top"><span><span class="brand">韭菜之聲 EP.42 · 財報開獎</span></span><span class="pg">截至 <span data-date="2026-07-31"></span> · 1/5</span></div>
       <div class="cover-body">
-        <div class="cover-kicker">力成 7/28、台達電 7/30</div>
-        <h1 class="cover-title">兩家都創紀錄<br>兩家都<span class="o">輸大盤</span></h1>
-        <div class="cover-week">市場窗＝<span class="range" data-period-start="2026-07-27" data-period-end="2026-07-30"></span></div>
-        <p class="cover-sub">一家毛利率十六季最高，<br>一家單季三創新高。</p>
+        <div class="cover-kicker">7/28、7/30 兩場法說開完</div>
+        <h1 class="cover-title">力成跌更深<br>台達電<span class="o">憑什麼</span></h1>
+        <div class="cover-week">計算期間＝<span class="range" data-period-start="2026-07-27" data-period-end="2026-07-31"></span></div>
+        <p class="cover-sub">財報都創高，四天都輸大盤。</p>
       </div>
       <div class="wm">法說</div>
       <div class="foot"><span>報酬＝除權息還原 · 基準＝加權報酬指數</span><span>觀念分享 · 非投資建議</span></div>
@@ -107,52 +142,145 @@ body{font-family:"Noto Sans TC",sans-serif;padding:40px;display:flex;flex-wrap:w
   </section>
 
   <!-- 02 財報亮點 · 淺 -->
-  <section class="card cream" data-role="results" aria-label="法說在窗內的兩家財報亮點與同窗報酬">
+  <section class="card cream" data-role="results" aria-label="兩家財報亮點與同期間報酬">
     <div class="layer">
-      <div class="top"><span><span class="brand">韭菜之聲 EP.42 · 財報開獎</span></span><span class="pg">截至 <span data-date="2026-07-30"></span> · 2/3</span></div>
+      <div class="top"><span><span class="brand">韭菜之聲 EP.42 · 財報開獎</span></span><span class="pg">截至 <span data-date="2026-07-31"></span> · 2/5</span></div>
       <h2 class="inner-title">財報都有亮點，<span class="o">股價照樣重摔</span></h2>
-      <p class="inner-note">右邊是 <b><span data-date="2026-07-27"></span> 收盤到 <span data-date="2026-07-30"></span> 收盤</b>這段市場窗的還原報酬，同期加權報酬指數跌 8.42%。這兩家沒有自己的訊號卡，財報單獨在這裡開。<b>力成的法說在窗內</b>，價格已經回答；<b>台達電 7/30 盤後才開</b>，這段窗還沒輪到它回答。</p>
+      <p class="inner-note">下面的漲跌，算的是 <b><span data-date="2026-07-27"></span> 收盤到 <span data-date="2026-07-31"></span> 收盤</b>這四個交易日，同期加權報酬指數跌 1.12%。中間週四殺到最深，<b>週五大盤又彈回 7.98%</b>，這兩家都沒跟上。</p>
       <div class="hl-list">
         <article class="hl">
           <div class="hl-name"><span class="n">力成</span><span class="c">6239 · 法說 7/28</span></div>
           <div class="hl-good">毛利率 21.8%，<span class="o">16 季最高</span><span class="sub">母公司淨利年增約 131%，上半年每股賺 5.5 元</span></div>
-          <div class="hl-ret"><div class="v">−21.5%</div><div class="t">輸大盤 13.09<br>個百分點</div></div>
+          <div class="hl-ret"><div class="v">−14.0%</div><div class="t">輸大盤 12.86<br>個百分點</div></div>
         </article>
         <article class="hl">
           <div class="hl-name"><span class="n">台達電</span><span class="c">2308 · 法說 7/30 盤後</span></div>
           <div class="hl-good">每股賺 9.68 元，<span class="o">三創單季新高</span><span class="sub">毛利率 35.6%，全年 AI 營收占比看 25% 以上</span></div>
-          <div class="hl-ret"><div class="v">−12.8%</div><div class="t">輸大盤 4.40<br>個百分點</div></div>
+          <div class="hl-ret"><div class="v">−6.6%</div><div class="t">輸大盤 5.44<br>個百分點</div></div>
         </article>
       </div>
-      <div class="punch"><strong>一家毛利率十六季最高，一家單季三創新高，兩家照樣輸大盤。</strong>對照組：台積電同窗跌 6.17%，是七檔裡唯一贏大盤的。<br>日月光投控與欣興不在這張，那兩檔是追蹤名單的成員，財報與下車訊號都在「訊號對帳」那份卡。</div>
+      <div class="punch"><strong>一家毛利率十六季最高，一家單季三創新高，兩家照樣輸大盤。</strong><br>同樣這四天，台積電是 <b>+3.19%</b>，收在比一週前更高的位置。</div>
       <div class="wm">亮點</div>
       <div class="foot"><span>收盤價＝TWSE 官方 · 力成 7/30 除息 4.5 元已還原</span><span>觀念分享 · 非投資建議</span></div>
     </div>
   </section>
 
   <!-- 03 收尾 · 深 -->
-  <section class="card dark" data-role="checkpoints" aria-label="加權相對抗跌櫃買沒有">
+  <section class="card cream" data-role="guidance" aria-label="兩家法說給的時間表">
     <div class="layer">
-      <div class="top"><span><span class="brand">韭菜之聲 EP.42 · 財報開獎</span></span><span class="pg">截至 <span data-date="2026-07-30"></span> · 3/3</span></div>
-      <h2 class="inner-title">加權指數相對抗跌，<span class="o">櫃買指數沒有</span></h2>
-      <p class="inner-note">EP41 留的三個驗證點，<b><span data-date="2026-07-30"></span> 收盤數字</b>。</p>
+      <div class="top"><span><span class="brand">韭菜之聲 EP.42 · 財報開獎</span></span><span class="pg">截至 <span data-date="2026-07-31"></span> · 3/5</span></div>
+      <h2 class="inner-title">法說講的是 <span class="o">2027</span>，不是這一季</h2>
+      <p class="inner-note">財報是已經發生的好，指引是還沒發生的好。</p>
       <div class="rows">
         <div class="row">
-          <div class="rq"><div class="q">聯準會講完之後外面怎麼收</div>
-          <p class="a">那斯達克跌 1.74%。台股隔天加權指數<b>只跌 105 點、0.26%</b>，其中約 17.8 點是除息反推掉的，還原後約跌 88 點。<b>一天不能當轉強</b>，這是三天重摔 8.48% 之後的第一天沒再追跌。</p></div><div class="rn"><div class="v">17.8</div><div class="t">除息反推掉的點數<br>還原後約跌 88 點</div></div>
+          <div class="rq"><div class="q">台達電法說講了什麼</div>
+          <p class="a">正負 <b>400V 高壓直流第三季量產、第四季小量出貨</b>；<b>800V 放量延到明年</b>。全年 AI 相關營收占比目標從 20% <b>上修到 25% 以上</b>，資本支出去年 461 億元、今年上看 <b>700 億元</b>。公司在加碼，但出貨時間表落在明年。</p></div><div class="rn"><div class="v">700億</div><div class="t">今年資本支出<br>去年 461 億</div></div>
         </div>
         <div class="row">
-          <div class="rq"><div class="q">櫃買還會不會比大盤多跌</div>
-          <p class="a">還在多跌。同一天櫃買跌 2.40%，比加權多跌 <b>2.13 個百分點</b>；三天累計櫃買跌 13.72%、加權跌 8.48%，差距<b>擴大到 5.23 個百分點</b>。抗跌只成立在加權指數。</p></div><div class="rn"><div class="v">5.23</div><div class="t">櫃買三天多跌<br>個百分點</div></div>
-        </div>
-        <div class="row">
-          <div class="rq"><div class="q">外資期貨空單有沒有開始回補</div>
-          <p class="a">淨空單從 82,785 口收到 <b>81,017 口</b>。但<b>空單是反增 72 口</b>，淨空會縮全靠多單增加 1,840 口。<b>淨空單還有 8.1 萬口</b>，空方沒退場。</p></div><div class="rn"><div class="v">8.1萬</div><div class="t">外資淨空單<br>仍未平倉</div></div>
+          <div class="rq"><div class="q">力成法說講了什麼</div>
+          <p class="a">毛利率 21.8%、比上一季升 2.4 個百分點，<b>16 季最高</b>；母公司淨利年增約 131%，上半年每股賺 5.5 元。董事長在法說上<b>正式具名 AMD</b>。這是力成單方面的說法，AMD 沒有出面確認，也還沒有量產收入。</p></div><div class="rn"><div class="v">16季</div><div class="t">毛利率<br>最高一季</div></div>
         </div>
       </div>
-      <div class="closing"><strong><span data-date="2026-07-31"></span> 聯發科、光寶科收尾，</strong>日月光投控與台達電的法說也才輪到價格回答。<br>同一週外面在算什麼，另一份卡攤開。</div>
+      <div class="closing"><strong>兩家都在加碼，錢卻大部分不在今年。</strong><br>下一張看市場現在替它們標多少價。</div>
+      <div class="wm">指引</div>
+      <div class="foot"><span>指引＝兩家 7/28、7/30 法說公開說法</span><span>觀念分享 · 非投資建議</span></div>
+    </div>
+  </section>
+
+  <section class="card cream" data-role="valuation" aria-label="三檔各自的本益比站牌：跟自己三年歷史比">
+    <div class="layer">
+      <div class="top"><span><span class="brand">韭菜之聲 EP.42 · 財報開獎</span></span><span class="pg">截至 <span data-date="2026-07-31"></span> · 4/5</span></div>
+      <div class="series-eyebrow">估值三把尺 · 應用篇｜本益比</div>
+      <h2 class="inner-title">跟自己比，站最高的是 <span class="o">光寶科</span></h2>
+      <p class="inner-note">每一檔用<b>自己近三年的本益比</b>畫站牌，不是三家擠同一條軸。上車站＝最低到 25 分位，下車安全帶＝25 到 75 分位，高壓站＝90 分位以上。</p>
+    <svg width="0" height="0" style="position:absolute"><defs>
+      <pattern id="hatch" patternUnits="userSpaceOnUse" width="9" height="9" patternTransform="rotate(45)">
+        <line x1="0" y1="0" x2="0" y2="9" stroke="#F0501C" stroke-opacity="0.45" stroke-width="3"/>
+      </pattern></defs></svg>
+    <svg class="peline" viewBox="0 0 1000 150" fill="none" role="img" aria-label="台達電本益比站牌：現在 52.2，位置 過安全帶">
+      <title>台達電本益比站牌：現在 52.2，位置 過安全帶</title>
+      <text class="pl-name" data-editorial-label="stock" x="0" y="26">台達電 2308</text>
+      <text class="ztag" data-editorial-label="zone" x="1000" y="26">過安全帶</text>
+      <path class="ink w-hair" d="M120 86H880"></path>
+      <rect class="ink w-hair" x="120.0" y="71" width="52.099999999999994" height="30"></rect>
+      <text class="pl-z" data-editorial-label="band" x="146.05" y="122">上車站</text>
+      <text class="pl-v" data-editorial-label="band-value" x="146.05" y="142">20.7–25.7</text>
+      <rect class="accent w-hair" x="172.1" y="71" width="253.4" height="30"></rect>
+      <text class="pl-z hot" data-editorial-label="band" x="298.8" y="122">下車安全帶</text>
+      <text class="pl-v" data-editorial-label="band-value" x="298.8" y="142">25.7–50</text>
+      <g data-accent-anchor="pressure">
+        <rect class="pressure" x="610.0" y="71" width="270.0" height="30"></rect>
+        <text class="pl-z hot" data-editorial-label="band" x="745.0" y="122">高壓站</text>
+        <text class="pl-v" data-editorial-label="band-value" x="745.0" y="142">67.7 以上</text>
+        <circle class="accent w-contour" cx="448.4" cy="86" r="11"></circle>
+        <path class="accent w-contour" d="M448.4 75V54"></path>
+        <text class="pl-now" data-editorial-label="current" x="448.4" y="44">52.2</text>
+      </g>
+    </svg>
+    <svg class="peline" viewBox="0 0 1000 150" fill="none" role="img" aria-label="力成本益比站牌：現在 28.0，位置 過安全帶">
+      <title>力成本益比站牌：現在 28.0，位置 過安全帶</title>
+      <text class="pl-name" data-editorial-label="stock" x="0" y="26">力成 6239</text>
+      <text class="ztag" data-editorial-label="zone" x="1000" y="26">過安全帶</text>
+      <path class="ink w-hair" d="M120 86H880"></path>
+      <rect class="ink w-hair" x="120.0" y="71" width="71.4" height="30"></rect>
+      <text class="pl-z" data-editorial-label="band" x="155.7" y="122">上車站</text>
+      <text class="pl-v" data-editorial-label="band-value" x="155.7" y="142">8.9–12.3</text>
+      <rect class="accent w-hair" x="191.4" y="71" width="205.70000000000002" height="30"></rect>
+      <text class="pl-z hot" data-editorial-label="band" x="294.25" y="122">下車安全帶</text>
+      <text class="pl-v" data-editorial-label="band-value" x="294.25" y="142">12.3–22.1</text>
+      <g data-accent-anchor="pressure">
+        <rect class="pressure" x="602.9" y="71" width="277.1" height="30"></rect>
+        <text class="pl-z hot" data-editorial-label="band" x="741.45" y="122">高壓站</text>
+        <text class="pl-v" data-editorial-label="band-value" x="741.45" y="142">31.9 以上</text>
+        <circle class="accent w-contour" cx="521.0" cy="86" r="11"></circle>
+        <path class="accent w-contour" d="M521.0 75V54"></path>
+        <text class="pl-now" data-editorial-label="current" x="521.0" y="44">28.0</text>
+      </g>
+    </svg>
+    <svg class="peline" viewBox="0 0 1000 150" fill="none" role="img" aria-label="光寶科本益比站牌：現在 30.7，位置 高壓站內">
+      <title>光寶科本益比站牌：現在 30.7，位置 高壓站內</title>
+      <text class="pl-name" data-editorial-label="stock" x="0" y="26">光寶科 2301</text>
+      <text class="ztag hot" data-editorial-label="zone" x="1000" y="26">高壓站內</text>
+      <path class="ink w-hair" d="M120 86H880"></path>
+      <rect class="ink w-hair" x="120.0" y="71" width="115.69999999999999" height="30"></rect>
+      <text class="pl-z" data-editorial-label="band" x="177.85" y="122">上車站</text>
+      <text class="pl-v" data-editorial-label="band-value" x="177.85" y="142">13.8–17.3</text>
+      <rect class="accent w-hair" x="235.7" y="71" width="234.60000000000002" height="30"></rect>
+      <text class="pl-z hot" data-editorial-label="band" x="353.0" y="122">下車安全帶</text>
+      <text class="pl-v" data-editorial-label="band-value" x="353.0" y="142">17.3–24.4</text>
+      <g data-accent-anchor="pressure">
+        <rect class="pressure" x="635.5" y="71" width="244.5" height="30"></rect>
+        <text class="pl-z hot" data-editorial-label="band" x="757.75" y="122">高壓站</text>
+        <text class="pl-v" data-editorial-label="band-value" x="757.75" y="142">29.4 以上</text>
+        <circle class="accent w-contour" cx="678.4" cy="86" r="11"></circle>
+        <path class="accent w-contour" d="M678.4 75V54"></path>
+        <text class="pl-now" data-editorial-label="current" x="678.4" y="44">30.7</text>
+      </g>
+    </svg>
+      <div class="closing"><strong>台達電 52.2 看起來最貴，但那是它三年的常態；光寶科 30.7 才是站上自己的九成分位。</strong><br>只跟同業比會看反，要跟自己的歷史比。</div>
+      <div class="wm">站牌</div>
+      <div class="foot"><span>本益比＝TWSE 官方逐日 · 區間取 2023-08 至 2026-07 共 728 個交易日</span><span>觀念分享 · 非投資建議</span></div>
+    </div>
+  </section>
+
+  <section class="card dark" data-role="checkpoints" aria-label="外資投票與接下來的檢查點">
+    <div class="layer">
+      <div class="top"><span><span class="brand">韭菜之聲 EP.42 · 財報開獎</span></span><span class="pg">截至 <span data-date="2026-07-31"></span> · 5/5</span></div>
+      <h2 class="inner-title">法說隔天，外資<span class="o">往反方向走</span></h2>
+      <p class="inner-note">大盤那天彈 7.98%。同一天，兩家的外資買賣超走向完全相反。</p>
+      <div class="rows">
+        <div class="row">
+          <div class="rq"><div class="q">外資怎麼投票</div>
+          <p class="a">法說開完的第一個交易日，<b>台達電外資賣超從 1,198 張放大到 6,105 張</b>；同一天力成的賣壓反而從 6,582 張收斂到 1,713 張。大盤那天彈 7.98%，兩家一個被倒、一個止血。</p></div><div class="rn"><div class="v">6,105</div><div class="t">台達電法說隔天<br>外資賣超張數</div></div>
+        </div>
+        <div class="row">
+          <div class="rq"><div class="q">內資接不接</div>
+          <p class="a">台達電投信同日買超 <b>1,947 張</b>，力成只買 <b>527 張</b>，比前一天的 3,686 張少了八成。台達電那天的 +7.19% 是內資扛上去的，<b>力成則是賣方退場後的自然彈</b>。投信接了，但沒有追。</p></div><div class="rn"><div class="v">1,947</div><div class="t">台達電同日<br>投信買超張數</div></div>
+        </div>
+      </div>
+      <div class="closing"><strong>台達電先看第四季那批小量出貨有沒有如期，力成先看 8/10 的七月營收。</strong><br>時間表跳票，或外資賣超回到單日五千張以上，這兩條就要重看。</div>
       <div class="wm">檢查</div>
-      <div class="foot"><span>指數＝價格指數 · 期貨＝台指期外資未平倉淨額</span><span>觀念分享 · 非投資建議</span></div>
+      <div class="foot"><span>法人＝TWSE T86 外陸資買賣超</span><span>觀念分享 · 非投資建議</span></div>
     </div>
   </section>
 

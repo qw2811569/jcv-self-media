@@ -257,6 +257,11 @@ if (fs.existsSync(sectorPath)) {
   if (hasCards && epNo2 >= 40) {
     const r = run('check-visual-signoff.mjs', [epArg])
     results.push(['視覺簽核（人眼 receipt 綁 PNG 指紋）', r.ok, r.out])
+    // 卡面製程收據（§Z 矩陣「只能靠人」那幾條 · 2026-08-04 接上）
+    // 視覺簽核驗「看過成品」，這支驗「做的過程」——audit 了什麼、誰參與、人審項發現什麼。
+    // 兩者都綁指紋：前者綁 PNG，後者綁卡 HTML，改了就失效。
+    const rp = run('check-card-process.mjs', [epArg])
+    results.push(['卡面製程收據（audit／不得 solo／人審項）', rp.ok, rp.out])
   } else if (hasCards) {
     results.push(['視覺簽核（不適用）', true, `EP${epNo2} 早於機制生效集數 EP40（R33 建立）`])
   }

@@ -2,7 +2,7 @@
   "episode": "EP42",
   "issued_at": "2026-07-31",
   "card_source": "ep42/下週族群風向/EP42-下週族群風向.html",
-  "card_html_sha256": "f9ff85b3cab192e7acdc2764893d3eb7258f8bec4451fef1afba4d2c9efcbff6",
+  "card_html_sha256": "1558c5923662637a7a4d08f4905fb98b3806945062d7d077f9c703d16fbdcfc2",
   "forecast_role_policy": "quadrants-v2",
   "scoring_basis": "計分母體＝卡④四象限點名個股（§2.2.6 · 2026-07-25 R14 收窄：卡③籌碼矩陣＝回顧不計分）",
   "benchmark": "個股除權息還原總報酬，扣同窗 TAIEX（FMTQIK 價指數）",
@@ -12,9 +12,32 @@
     "source": "卡④觀察週"
   },
   "reveal_episode": null,
-  "published_at": null,
+  "published_at": "2026-08-02 07:13:33",
   "published_urls": [],
-  "published_versions": [],
+  "published_versions": [
+    {
+      "version": 1,
+      "published_at": "2026-08-02 07:13:33",
+      "url": null,
+      "card_html_sha256": "1558c5923662637a7a4d08f4905fb98b3806945062d7d077f9c703d16fbdcfc2",
+      "calls": [
+        "2881",
+        "2610",
+        "2357",
+        "2006",
+        "2337",
+        "2344",
+        "2330",
+        "1303"
+      ],
+      "correction": null,
+      "proof": {
+        "type": "local_seal",
+        "note": "只有本機 SHA-256。可驗卡面完整性，不能證明公開承諾存在。開獎母體會標警示。",
+        "verified_at": null
+      }
+    }
+  ],
   "assets": [
     {
       "file": "EP42-下週族群風向-01-封面.png",
@@ -23,18 +46,18 @@
     },
     {
       "file": "EP42-下週族群風向-02-上週開獎.png",
-      "sha256": "8d25a9da4b9daf4ca6337206c3ca482acba3cf0d564df3fd983776fe0aafc8e1",
-      "bytes": 493878
+      "sha256": "b752c87c9aa71fc0da2ca638b8b5c5429828f1eeef9f65e4407094204e1656c4",
+      "bytes": 418857
     },
     {
       "file": "EP42-下週族群風向-03-籌碼矩陣.png",
-      "sha256": "3f2b96c063faf484abdc3ce774a6ab84f86a78899746fc9490b15ebe91708d3b",
-      "bytes": 461085
+      "sha256": "0e3b574c945428b162f5cd7b5a4410008b833d1fb1975894a67649f28b91fe94",
+      "bytes": 432549
     },
     {
       "file": "EP42-下週族群風向-04-排行.png",
-      "sha256": "4e8d70364aff3afc612a16797e1e65c3ccb0e88fff18c52758dab8bbe4f9a3f8",
-      "bytes": 484430
+      "sha256": "eb1503f6416cdaf1d903d27907e480e22f5a9d7d41d0c6a6adc93343cef45962",
+      "bytes": 477431
     }
   ],
   "calls": [
@@ -314,5 +337,22 @@
       "scored": false,
       "note": "卡③籌碼矩陣＝回顧已發生法人籌碼，不是下週承諾（§2.2.6 R14）"
     }
-  ]
+  ],
+  "scored_population_union": [
+    "2881",
+    "2610",
+    "2357",
+    "2006",
+    "2337",
+    "2344",
+    "2330",
+    "1303"
+  ],
+  "_posting_confirmed": {
+    "by": "奎叔",
+    "at": "2026-08-04",
+    "statement": "五組圖卡皆已貼出（下週族群風向／循環融資／財報開獎／訊號對帳／外面在算的帳）",
+    "urls_captured": false,
+    "note": "主持人口頭確認已發布，未留貼文網址。發布證明維持 local_seal——本機 snapshot 與 PNG 指紋完整，但無平台端證據。要升級成 verified 需事後補 --url 再跑 verify-publication。"
+  }
 }

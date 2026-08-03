@@ -140,6 +140,71 @@ export const GENERIC_QA_FN = () => {
   // 破折號：voice 規則禁用
   out.emDash = (body.match(/—/g) ?? []).length
 
+  // 垂直重心（§I 第 7-9 條，2026-08-01 立）
+  //
+  // 為什麼要放在共用層而不是每集的 shot.mjs：這支檔頭記載過同一個病——
+  // 「每集自寫的結果是 EP40 有 15 類斷言、另一支只有 22 行純截圖」。
+  // 2026-08-01 EP42 循環融資卡第一版就是這樣：Codex 自刻一套版面，
+  // 內容全擠在上半部、下 1/3 空白，用戶當場退「都太靠上面了」。
+  // 程式的出界檢查抓不到這個——絕對定位塞不爆 parent、不觸發 scroll，
+  // 所以要另量每個文字塊的 bounding box 落在哪（§I 第 9 條原文）。
+  out.balance = []
+  cards.forEach((card, i) => {
+    const cr = card.getBoundingClientRect()
+    if (!cr.height) return
+    // 「有東西」的塊＝看得見的文字葉節點 **＋ 插畫**。
+    // ⚠ 插畫一定要算進來：它視覺上就是佔著那塊版面。只算文字的話，
+    //   「大標 → 插畫 → 數字列」這種正常編輯版面會被誤判成中段空洞
+    //   （2026-08-01 first cut 就這樣誤報 EP42 卡 06 的天秤那塊 294px）。
+    //   誤報跟漏報一樣會讓人學會忽略 gate。
+    // ghost 章號／浮水印靠 opacity < 0.2 排除——它們是底紋不是內容。
+    const blocks = [...card.querySelectorAll('*')].filter((el) => {
+      const st = getComputedStyle(el)
+      if (st.display === 'none' || st.visibility === 'hidden') return false
+      if (Number(st.opacity) < 0.2) return false                 // ghost 章號／浮水印
+      const tagName = el.tagName?.toUpperCase()
+      const isArt = tagName === 'IMG' || tagName === 'SVG' ||
+        st.backgroundImage !== 'none'
+      if (isArt) {
+        const r = el.getBoundingClientRect()
+        return r.width > 40 && r.height > 40                     // 排掉 icon 級小圖
+      }
+      if (el.querySelector('*')) return false                    // 文字只取葉節點，避免容器灌水
+      const t = el.textContent?.trim()
+      return !!t && t.length >= 2
+    })
+    if (!blocks.length) return
+    const scale = 1080 / cr.height                               // 一律換算回 1080 基準
+
+    // ⚠ 別量「最低內容塊底緣」——卡底永遠有 bridge／folio，那條斷言恆真、永遠不會紅
+    //   （2026-08-01 first cut 就是這樣寫的，mutation 測出來過關才發現）。
+    // 用戶抱怨的「太靠上」，實體是**中段空洞**：內容擠在上半，中間一大段沒東西，
+    // 底下只剩一行 footer。所以要量的是**相鄰內容塊之間的最大垂直間隙**。
+    const spans = blocks
+      .map((el) => {
+        const r = el.getBoundingClientRect()
+        return { top: (r.top - cr.top) * scale, bottom: (r.bottom - cr.top) * scale }
+      })
+      .filter((s) => s.bottom > 0 && s.top < 1080)
+      .sort((a, b) => a.top - b.top)
+
+    // 掃描線：合併重疊/相鄰區間，剩下的空檔就是真空洞
+    let maxGap = 0
+    let gapAt = null
+    let reach = spans[0].bottom
+    for (const s of spans.slice(1)) {
+      const gap = s.top - reach
+      if (gap > maxGap) { maxGap = gap; gapAt = Math.round(reach) }
+      reach = Math.max(reach, s.bottom)
+    }
+    out.balance.push({
+      card: i + 1,
+      firstTop: Math.round(spans[0].top),
+      maxGap: Math.round(maxGap),
+      gapAt,
+    })
+  })
+
   // 字型有沒有真的載入（沒載入會 fallback 成系統字，畫面完全不同）
   try {
     for (const f of document.fonts) out.fonts[f.family] = f.status === 'loaded'
@@ -149,8 +214,29 @@ export const GENERIC_QA_FN = () => {
 }
 
 /** 判定：吃 GENERIC_QA_FN 的輸出，回傳 errors 陣列 */
-export function evaluateGeneric(qa, { expectSize = null } = {}) {
+export function evaluateGeneric(qa, { expectSize = null, checkBalance = false } = {}) {
   const errors = []
+  // §I 第 8 條：每張最低內容塊底緣落 ≈800px；別擠頂（距 folio <40px）。
+  // 預設不開——舊卡（封面、對帳單長卡、非教學型）版面不吃這條，回溯判紅只會讓人忽略 gate。
+  // 教學型輪播在 episode config 開 `check_balance: true`。
+  if (checkBalance) {
+    // 220px ≈ 卡高的兩成。比這更大的空檔，縮圖上就是一片空——正是「太靠上」的實體。
+    const MAX_GAP = 220
+    for (const b of qa.balance ?? []) {
+      // 封面走 §G LOCK，版面本來就是 kicker→大標→週期行→副標＋右下 data-tab，
+      // 中間留白是設計不是缺陷。§I 原文：「封面仍走 §G LOCK；本節只管教學型內頁（02 起）」。
+      if (b.card === 1) continue
+      if (b.maxGap > MAX_GAP) {
+        errors.push(
+          `card ${b.card} 中段空洞 ${b.maxGap}px（從 y≈${b.gapAt} 起，上限 ${MAX_GAP}）— ` +
+          '§I 第 7 條：沒東西就補一句 pull-quote 或把塊下沉'
+        )
+      }
+      if (b.firstTop < 40) {
+        errors.push(`card ${b.card} 擠頂：最高內容塊距卡頂只有 ${b.firstTop}px（§I 要 ≥40）`)
+      }
+    }
+  }
   if (!qa.cardCount) errors.push('找不到任何 .card 元素 — 卡的 class 慣例變了或 HTML 沒 render')
   // 尺寸判定移到呼叫端（允許清單由 config 宣告），這裡只在明確指定時檢查
   if (expectSize !== null) {

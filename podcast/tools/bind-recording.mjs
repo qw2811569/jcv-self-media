@@ -12,6 +12,12 @@
 // 用法：
 //   node tools/bind-recording.mjs ep40 --audio ep40/EP40.mp3 [--by 奎叔]
 //   node tools/bind-recording.mjs ep40 --verify
+//   node tools/bind-recording.mjs ep42 --exclude 財報開獎 --exclude 循環融資 --reason "錄音沒講到這兩組"
+//
+// ⚠ --exclude 是 2026-08-02 補的。原本假設「ep<N>/ 底下所有卡都是這支錄音講過的」，
+// 但 EP42 有三組卡，其中兩組是錄完之後才額外做的 IG 素材——錄音裡一個字都沒提到力成、台達電。
+// 舊模型下只有兩條路：重綁（＝謊稱錄音背書了這些卡）或退回改動（＝不能做額外素材）。
+// 兩條都錯。額外素材要能明文標成 out-of-scope，並記下理由，讓 verify 不再假裝它被背書過。
 import fs from 'node:fs'
 import path from 'node:path'
 import crypto from 'node:crypto'
@@ -89,7 +95,10 @@ if (process.argv.includes('--verify')) {
   } else {
     console.log(`✅ 音檔一致 ${b.audio.rel}（${b.audio.duration_seconds ? `${Math.floor(b.audio.duration_seconds / 60)} 分 ${b.audio.duration_seconds % 60} 秒` : '時長未知'}）`)
   }
-  const now = new Map(collectTargets().map((t) => [t.rel, t.sha256]))
+  const skip = b.out_of_scope?.paths ?? []
+  const covered = (rel) => !skip.some((x) => rel === x || rel.startsWith(`${x}/`))
+  const now = new Map(collectTargets().filter((t) => covered(t.rel)).map((t) => [t.rel, t.sha256]))
+  if (skip.length) console.log(`（不在錄音範圍：${skip.join('、')} — ${b.out_of_scope.reason}）\n`)
   const drifted = []
   for (const t of b.targets) {
     const cur = now.get(t.rel)
@@ -124,7 +133,11 @@ if (!audioRel) { console.error('缺 --audio <mp3 路徑>'); process.exit(2) }
 const audioAbs = path.resolve(podcastDir, audioRel.startsWith(epArg) ? audioRel : path.join(epArg, audioRel))
 if (!fs.existsSync(audioAbs)) { console.error(`找不到音檔 ${audioAbs}`); process.exit(2) }
 
-const targets = collectTargets()
+const excludes = process.argv.reduce((acc, a, i) => (a === '--exclude' && process.argv[i + 1] ? [...acc, process.argv[i + 1]] : acc), [])
+const excludeReason = (() => { const i = process.argv.indexOf('--reason'); return i !== -1 ? process.argv[i + 1] : null })()
+const inScope = (rel) => !excludes.some((x) => rel === x || rel.startsWith(`${x}/`))
+if (excludes.length && !excludeReason) { console.error('❌ --exclude 必須同時給 --reason，說明為什麼這組沒被錄音涵蓋'); process.exit(2) }
+const targets = collectTargets().filter((t) => inScope(t.rel))
 const duration = probeDuration(audioAbs)
 const binding = {
   _purpose: '錄音 × 稿 × 卡 的三方指紋綁定。錄完立刻跑，之後任一邊改動 --verify 會指出是哪一邊漂了。',
@@ -138,6 +151,7 @@ const binding = {
     duration_source: duration === null ? '（ffprobe 不可用，時長未知——不用檔案大小猜，bitrate 會變）' : 'ffprobe',
   },
   targets,
+  out_of_scope: excludes.length ? { paths: excludes, reason: excludeReason } : null,
   signed_off_by: arg('--by'),
   signed_off_note: arg('--by') ? '主持人已聽過成品' : null,
 }

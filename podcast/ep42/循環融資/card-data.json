@@ -1,0 +1,292 @@
+{
+  "schema_version": "card-data/v1",
+  "_comment": "EP42 循環融資怎麼看，卡面可見數字與 render metadata。每筆都固定為 value、unit、role、source；同一卡重複出現的同義數字只列一次。",
+  "shared": [
+    {
+      "value": 42,
+      "unit": "episode",
+      "role": "卡 01 至卡 07 的集數標籤",
+      "source": "使用者交付 brief：EP42"
+    },
+    {
+      "value": "2026-08-01(Sat)",
+      "unit": "date",
+      "role": "卡 01 至卡 07 的截至日",
+      "source": "使用者交付 brief 的檔名與交付日期；星期由 HTML datetime helper 計算"
+    },
+    {
+      "value": 7,
+      "unit": "cards",
+      "role": "輪播總張數與分頁分母",
+      "source": "使用者交付 brief：1080×1080，7 張"
+    },
+    {
+      "value": 1080,
+      "unit": "px",
+      "role": "每張卡寬度",
+      "source": "使用者交付 brief 與 card-format-system.md §G"
+    },
+    {
+      "value": 1080,
+      "unit": "px",
+      "role": "每張卡高度",
+      "source": "使用者交付 brief 與 card-format-system.md §G"
+    }
+  ],
+  "cards": {
+    "01": [
+      {
+        "value": 1,
+        "unit": "page",
+        "role": "卡 01 分頁序號",
+        "source": "使用者核定的七卡順序"
+      },
+      {
+        "value": 2500,
+        "unit": "億美元",
+        "role": "租賃與建設債務的擬提供擔保上限",
+        "source": "The Wall Street Journal 2026-07-26(Sun) 首報；.tmp/ep42-funding-explainer/brief.md 已查證事實"
+      },
+      {
+        "value": 35,
+        "unit": "億美元",
+        "role": "輝達最新一季財報揭露的租賃擔保總額",
+        "source": "輝達最新一季財報；.tmp/ep42-funding-explainer/brief.md 已查證事實"
+      },
+      {
+        "value": 70,
+        "unit": "倍（約）",
+        "role": "新聞上限相對現有租賃擔保揭露規模",
+        "source": "2,500 億美元 ÷ 約 35 億美元；.tmp/ep42-funding-explainer/brief.md 已查證事實"
+      }
+    ],
+    "02": [
+      {
+        "value": 2,
+        "unit": "page",
+        "role": "卡 02 分頁序號",
+        "source": "使用者核定的七卡順序"
+      },
+      {
+        "value": 10,
+        "unit": "GW",
+        "role": "OpenAI 俄亥俄園區規模",
+        "source": "The Wall Street Journal 2026-07-26(Sun) 首報；.tmp/ep42-funding-explainer/brief.md 已查證事實"
+      },
+      {
+        "value": 2500,
+        "unit": "億美元",
+        "role": "不是當場匯出的金額，而是擬提供擔保上限",
+        "source": "The Wall Street Journal 2026-07-26(Sun) 首報；.tmp/ep42-funding-explainer/brief.md 已查證事實"
+      }
+    ],
+    "03": [
+      {
+        "value": 3,
+        "unit": "page",
+        "role": "卡 03 分頁序號",
+        "source": "使用者核定的七卡順序"
+      },
+      {
+        "value": 2500,
+        "unit": "億美元",
+        "role": "擬提供擔保上限；當期損益表不會出現同額費用列",
+        "source": "The Wall Street Journal 2026-07-26(Sun) 首報；.tmp/ep42-funding-explainer/codex.md R1 收窄口徑"
+      },
+      {
+        "value": 35,
+        "unit": "億美元（約）",
+        "role": "輝達最新一季財報揭露的租賃擔保總額",
+        "source": "輝達最新一季財報；.tmp/ep42-funding-explainer/brief.md 已查證事實"
+      },
+      {
+        "value": 70,
+        "unit": "倍（約）",
+        "role": "新聞上限相對現有揭露規模",
+        "source": "2,500 億美元 ÷ 約 35 億美元；.tmp/ep42-funding-explainer/brief.md 已查證事實"
+      }
+    ],
+    "04": [
+      {
+        "value": 4,
+        "unit": "page",
+        "role": "卡 04 分頁序號",
+        "source": "使用者核定的七卡順序"
+      },
+      {
+        "value": 2500,
+        "unit": "億美元",
+        "role": "OpenAI 租賃與建設債務的擬提供擔保上限，不含晶片",
+        "source": "The Wall Street Journal 2026-07-26(Sun) 首報；.tmp/ep42-funding-explainer/brief.md 已查證事實"
+      },
+      {
+        "value": "2026-07-26(Sun)",
+        "unit": "date",
+        "role": "2,500 億美元擔保上限首報日",
+        "source": "The Wall Street Journal；星期由 HTML datetime helper 計算"
+      },
+      {
+        "value": 3500,
+        "unit": "億美元（最高）",
+        "role": "另一條晶片採購融資上限",
+        "source": "Bloomberg 2026-07-27(Mon) 報導；docs/self-media/podcast/ep42/delivery-vs-script.md 已核定口徑"
+      },
+      {
+        "value": 7500,
+        "unit": "億美元",
+        "role": "多筆安排彙整的潛在規模，非單一交易",
+        "source": "Bloomberg 2026-07-27(Mon) 報導；.tmp/ep42-funding-explainer/brief.md 已查證事實"
+      },
+      {
+        "value": "2026-07-27(Mon)",
+        "unit": "date",
+        "role": "3,500 億與 7,500 億美元報導日",
+        "source": "Bloomberg；星期由 HTML datetime helper 計算"
+      },
+      {
+        "value": 10,
+        "unit": "GW",
+        "role": "俄亥俄園區規模",
+        "source": "The Wall Street Journal 2026-07-26(Sun) 首報；.tmp/ep42-funding-explainer/brief.md 已查證事實"
+      },
+      {
+        "value": 2,
+        "unit": "lines",
+        "role": "租賃／建設與晶片採購兩條分開呈現的融資線",
+        "source": ".tmp/ep42-funding-explainer/codex.md R1 結構裁定"
+      }
+    ],
+    "05": [
+      {
+        "value": 5,
+        "unit": "page",
+        "role": "卡 05 分頁序號",
+        "source": "使用者核定的七卡順序"
+      },
+      {
+        "value": 5,
+        "unit": "year tenor",
+        "role": "輝達 CDS 合約年期",
+        "source": "ICE Data Services 經 Bloomberg 2026-07-27(Mon) 報價"
+      },
+      {
+        "value": "2026-07-27(Mon)",
+        "unit": "date",
+        "role": "CDS 盤中明顯上升日",
+        "source": "Bloomberg；星期由 HTML datetime helper 計算"
+      },
+      {
+        "value": 0.82,
+        "unit": "%／年（約）",
+        "role": "五年期 CDS 盤中一度到達的保費水準",
+        "source": "ICE Data Services 經 Bloomberg 2026-07-27(Mon) 報價"
+      },
+      {
+        "value": 0.14,
+        "unit": "個百分點（約）",
+        "role": "五年期 CDS 同日盤中升幅",
+        "source": "ICE Data Services 經 Bloomberg 2026-07-27(Mon) 報價"
+      },
+      {
+        "value": "2025-11",
+        "unit": "month",
+        "role": "該 CDS 合約開始活躍交易月份",
+        "source": "Bloomberg 2026-07-27(Mon) 報導，報價來自 ICE Data Services"
+      }
+    ],
+    "06": [
+      {
+        "value": 6,
+        "unit": "page",
+        "role": "卡 06 分頁序號",
+        "source": "使用者核定的七卡順序"
+      },
+      {
+        "value": "2026-07-27(Mon)",
+        "unit": "date",
+        "role": "股價與 CDS 對照日",
+        "source": "Yahoo Finance 歷史股價與 Bloomberg／ICE Data Services；星期由 HTML datetime helper 計算"
+      },
+      {
+        "value": 196.51,
+        "unit": "美元",
+        "role": "輝達當日收盤價",
+        "source": "Yahoo Finance 歷史資料；docs/self-media/podcast/ep42/recording-corrections.md"
+      },
+      {
+        "value": -4.99,
+        "unit": "%",
+        "role": "輝達當日股價漲跌幅",
+        "source": "Yahoo Finance 歷史資料；docs/self-media/podcast/ep42/recording-corrections.md"
+      },
+      {
+        "value": 5,
+        "unit": "year tenor",
+        "role": "對照的輝達 CDS 合約年期",
+        "source": "ICE Data Services 經 Bloomberg 2026-07-27(Mon) 報價"
+      },
+      {
+        "value": 0.82,
+        "unit": "%／年（約）",
+        "role": "五年期 CDS 盤中一度到達的保費水準",
+        "source": "ICE Data Services 經 Bloomberg 2026-07-27(Mon) 報價"
+      },
+      {
+        "value": 0.14,
+        "unit": "個百分點（約）",
+        "role": "五年期 CDS 同日盤中升幅",
+        "source": "ICE Data Services 經 Bloomberg 2026-07-27(Mon) 報價"
+      }
+    ],
+    "07": [
+      {
+        "value": 7,
+        "unit": "page",
+        "role": "卡 07 分頁序號",
+        "source": "使用者核定的七卡順序"
+      },
+      {
+        "value": 10,
+        "unit": "day of month",
+        "role": "台灣上市櫃公司月營收申報觀察節點",
+        "source": ".tmp/ep42-funding-explainer/codex.md 卡 07 教學結構"
+      },
+      {
+        "value": 2500,
+        "unit": "億美元",
+        "role": "卡底資料口徑中的租賃與建設擔保上限",
+        "source": "The Wall Street Journal 2026-07-26(Sun) 首報"
+      },
+      {
+        "value": "2026-07-26(Sun)",
+        "unit": "date",
+        "role": "WSJ 首報日",
+        "source": "The Wall Street Journal；星期由 HTML datetime helper 計算"
+      },
+      {
+        "value": 3500,
+        "unit": "億美元（最高）",
+        "role": "卡底資料口徑中的另一條晶片採購融資上限",
+        "source": "Bloomberg 2026-07-27(Mon) 報導；docs/self-media/podcast/ep42/delivery-vs-script.md"
+      },
+      {
+        "value": 7500,
+        "unit": "億美元",
+        "role": "卡底資料口徑中的多筆安排潛在規模",
+        "source": "Bloomberg 2026-07-27(Mon) 報導"
+      },
+      {
+        "value": "2026-07-27(Mon)",
+        "unit": "date",
+        "role": "Bloomberg 報導日",
+        "source": "Bloomberg；星期由 HTML datetime helper 計算"
+      },
+      {
+        "value": 2,
+        "unit": "lines",
+        "role": "資料口徑再次說明兩條融資線沒有被證實接成一圈",
+        "source": ".tmp/ep42-funding-explainer/codex.md R1 結構裁定"
+      }
+    ]
+  }
+}
