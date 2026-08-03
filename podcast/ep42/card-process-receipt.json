@@ -1,0 +1,100 @@
+{
+  "episode": "EP42",
+  "reviews": [
+    {
+      "scope": "下週族群風向",
+      "reviewed_at": "2026-08-04 00:41:31",
+      "reviewers": [
+        "奎叔",
+        "Claude"
+      ],
+      "audited": [
+        "card-format-system.md",
+        "voice-profile-奎叔.md"
+      ],
+      "items": {
+        "CARD-COPY-04": "本輪只做文案修正（我們→我、移除方法論解釋），none。",
+        "CARD-COPY-05": "抓到並移除：副標的「改判法」與四象限的「這次改法：」開頭，屬方法論解釋（§13.5G）。",
+        "CARD-ILLO-02": "n/a — 本組無插畫。",
+        "CARD-PROC-01": "⚠ 本輪未做完整既有 audit，只依 card-format-system §4.1 系列 LOCK 與 voice-profile 修文案。",
+        "CARD-PROC-02": "Claude 落地、奎叔裁定文案並簽核。⚠ 未經 Codex／Qwen，因本輪只動文案未動結構。"
+      },
+      "cards": [
+        {
+          "rel": "下週族群風向/EP42-下週族群風向.html",
+          "sha256": "1558c5923662637a7a4d08f4905fb98b3806945062d7d077f9c703d16fbdcfc2"
+        }
+      ]
+    },
+    {
+      "scope": "循環融資",
+      "reviewed_at": "2026-08-04 00:41:31",
+      "reviewers": [
+        "奎叔",
+        "Claude",
+        "Codex",
+        "Qwen"
+      ],
+      "audited": [
+        "匯率與台股/gen.mjs",
+        "匯率與台股/trim-illos.mjs",
+        "匯率與台股/卡2.png",
+        "匯率與台股/illo-card4.png",
+        "投信買盤/投信買盤.html",
+        "card-format-system.md"
+      ],
+      "items": {
+        "CARD-COPY-04": "逐張讀過。none——本組沒有工整對仗或自我指涉句。",
+        "CARD-COPY-05": "none。卡面沒有解釋「哪張卡放哪裡」的製程話。",
+        "CARD-ILLO-02": "跑過兩輪 AI 生圖（clipart／鉛筆素描）都被用戶否決，第三輪 Codex 手寫 SVG 也不合格；最終全部改 deterministic inline SVG，五張含帶標籤結構圖。過程中發現既有 illo-card4.png 是三色填色剪貼畫且檔名與卡號錯配，已記錄不修（屬 匯率與台股）。",
+        "CARD-PROC-01": "審了匯率與台股整條既有插畫產線（gen/trim-illos/成品 PNG）與 投信買盤 的 inline SVG 折線圖，確認 pipeline 早已存在；也因此推翻「§I 第 10 條是元兇」的初判。",
+        "CARD-PROC-02": "Claude 落地；Codex R1-R3 抓到 illo-card4 填色違規、gen.mjs stale 孿生地雷、density gate 批評；Qwen 提 fail-closed 與插畫語意紅線；奎叔逐張視覺簽核。"
+      },
+      "cards": [
+        {
+          "rel": "循環融資/EP42-循環融資怎麼看-2026-08-01.html",
+          "sha256": "b872a59d3545f0944e41385c72355cfb1254c3addb0e9365a44c35ae8c709c6d"
+        }
+      ]
+    },
+    {
+      "scope": "財報開獎",
+      "reviewed_at": "2026-08-04 00:41:31",
+      "reviewers": [
+        "奎叔",
+        "Claude",
+        "Codex",
+        "Qwen"
+      ],
+      "audited": [
+        "估值三把尺/part1-基礎-2026-06-02/gen.mjs",
+        "估值三把尺/part1-基礎-2026-06-02/估值三把尺-06-畫成站牌.jpg",
+        "估值三把尺/part1-基礎-2026-06-02/企劃.md",
+        "估值三把尺/part2-進階-2026-07-03/gen.mjs",
+        "估值三把尺/README.md"
+      ],
+      "items": {
+        "CARD-COPY-04": "抓到兩處並改掉：卡 03 大標「不是財報沒用，是整個盤在跌」（否定式開頭），收尾「財報是公司的事，這三天的跌是整個市場的事」（工整對仗＋說教收束）。",
+        "CARD-COPY-05": "抓到一處並整段刪除：卡 02「日月光投控與欣興不在這張，那兩檔是追蹤名單的成員，財報與下車訊號都在訊號對帳那份卡」——純製程說明。",
+        "CARD-ILLO-02": "n/a — 本組零 AI 生圖，估值站牌是 deterministic inline SVG，資料來自 TWSE 官方逐日本益比。",
+        "CARD-PROC-01": "⚠ 這條本輪失敗過兩次：先只 grep gen.mjs 沒開成品圖，宣告「沒有 forward EPS 就畫不出站區」；用戶丟出 6/2 原圖後才回頭開 part1 卡06、企劃.md 與 part2，發現 part2 標題就是「合理倍數怎麼抓」、方法是「跟自己歷史與同業比」，不需要券商預估。教訓已寫進 memory：查既有要開圖，不是只 grep code。",
+        "CARD-PROC-02": "Claude 落地；Codex 提「站牌狀態待定」設計與 §I 優先裁決；Qwen 判「不算三把尺畫法」三層理由；奎叔裁定站區用 90 分位（方案 B）並逐張簽核。⚠ 標題那輪 Claude 曾 solo 被用戶當場抓到，已補三方。"
+      },
+      "cards": [
+        {
+          "rel": "財報開獎/EP42-外面在算的帳-2026-07-30.html",
+          "sha256": "e21207203e4a99a6780e8943b4b833cec9b46881464f4947ad1bac1b1c381bab"
+        },
+        {
+          "rel": "財報開獎/EP42-訊號對帳-2026-07-30.html",
+          "sha256": "e9668240545da60079865d5e5bd1ff7692eeeaf5c19d05c1f5d848781fa0b554"
+        },
+        {
+          "rel": "財報開獎/EP42-財報開獎-2026-07-30.html",
+          "sha256": "c70071de1e438dfedd1a59e8350798a0db08214c2d053797f6b6e8c63671b16f"
+        }
+      ]
+    }
+  ],
+  "_purpose": "§Z 矩陣「只能靠人」那幾條的收據。綁卡 HTML 的 sha256，HTML 一改就失效。"
+}

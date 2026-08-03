@@ -76,7 +76,11 @@ for (const html of htmls) {
       .map((sz, i) => (allowed.some(([w, h]) => sz.width === w && sz.height === h)
         ? null : `card ${i + 1} 尺寸 ${sz.width}x${sz.height} 不在允許清單（${allowed.map(([w, h]) => `${w}x${h}`).join('、')}）`))
       .filter(Boolean)
-    const errors = [...sizeErrors, ...evaluateGeneric(qa, { expectSize: null })]
+    const errors = [...sizeErrors, ...evaluateGeneric(qa, {
+      expectSize: null,
+      // 教學型輪播才吃 §I 垂直重心。舊卡與非教學型不吃——回溯判紅會讓人忽略 gate。
+      checkBalance: cfg.check_balance === true,
+    })]
 
     // 該集特有：必列全名／禁詞／必含句
     const body = await page.evaluate(() => document.body.innerText)
