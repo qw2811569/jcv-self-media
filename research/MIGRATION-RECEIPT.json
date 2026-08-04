@@ -1,0 +1,205 @@
+{
+  "_purpose": "從產品 repo 搬過來的**研究能力**（gate scripts 與其測試）的來源收據。corpus 於 jcv-self-media#11 先搬，這批是驗那些 corpus 的工具。",
+  "_why": "corpus 搬走後，這五支 gate 在產品 repo 失去唯一實目標——check-research-artifact-consistency 的『掃描集合不得為空』斷言直接紅。gate 要跟著它驗的東西走，不是留在原地空轉。",
+  "source_repo": "github.com/qw2811569/portfolio-dashboard",
+  "source_commit": "23eda00fafdc0db46a2cf9e2618f94794e161919",
+  "migrated_at": "2026-08-05",
+  "file_count": 24,
+  "total_bytes": 565241,
+  "_verification": "逐檔兩側重算 sha256：24/24 相符。",
+  "_not_yet": "這批**尚未接上本 repo 的 CI**。接線（package.json script + workflow step + 非零覆蓋 witness）是下一支 PR，在那之前不得宣稱與原本主 repo 的 gate 等價。",
+  "files": [
+    {
+      "src": "scripts/check-research-artifact-consistency.mjs",
+      "dst": "research/scripts/check-research-artifact-consistency.mjs",
+      "git_oid": "fcf354adb2b626c94b07a2cca89bad15c3984fb2",
+      "mode": "100644",
+      "sha256": "990c5e3a9e0b00222b0a5311909866431dee62e63ba44bca02fff9a29f88f07e",
+      "bytes": 12275
+    },
+    {
+      "src": "scripts/check-research-reviews.mjs",
+      "dst": "research/scripts/check-research-reviews.mjs",
+      "git_oid": "6d5d436dce57fea120963b8cd9757a66c7ca4ed9",
+      "mode": "100644",
+      "sha256": "9a7e4ee6d04039f75b0d12f20e7026dac650ea07d8e8202995a5db1f1e5b49fe",
+      "bytes": 9622
+    },
+    {
+      "src": "scripts/research/check_module_names.py",
+      "dst": "research/scripts/research/check_module_names.py",
+      "git_oid": "2e918703ced9d454984bdf8a1ca52514a19a43c0",
+      "mode": "100644",
+      "sha256": "7a71b4e5d3f9c7ccccac1a4fcdf794eafc68880fb1f0409d64ee9c03f97adfd7",
+      "bytes": 29208
+    },
+    {
+      "src": "scripts/research/check_publication_contract.py",
+      "dst": "research/scripts/research/check_publication_contract.py",
+      "git_oid": "f3e5b2b102b48939c7cc7b91b1a9f8b45218e206",
+      "mode": "100644",
+      "sha256": "746b7472271b7134437ff8f5f353331506944fef53e93a5e83a66f597783d4b7",
+      "bytes": 14988
+    },
+    {
+      "src": "scripts/research/report_guard.py",
+      "dst": "research/scripts/research/report_guard.py",
+      "git_oid": "1df7ee10857f77425208d84ad4247ad43b0a839a",
+      "mode": "100644",
+      "sha256": "e611a447f04c5918b4b6e2604d30d17cff632f70cced70267f5f472261181a79",
+      "bytes": 15448
+    },
+    {
+      "src": "scripts/research/test_check_module_names.py",
+      "dst": "research/scripts/research/test_check_module_names.py",
+      "git_oid": "2360570ae22006734a71728d5d5fd02e2d6bb78c",
+      "mode": "100644",
+      "sha256": "d3fcce4259667d07b28d2b9af85f2156f4529099466f42c89b4fef3fc1529f43",
+      "bytes": 15871
+    },
+    {
+      "src": "scripts/research/test_check_publication_contract.py",
+      "dst": "research/scripts/research/test_check_publication_contract.py",
+      "git_oid": "cbdf16debf18d957ace1af1f7e3829e06c9a227c",
+      "mode": "100644",
+      "sha256": "61d51172c07fe9a057ee09824a4e83405f09e65fad47d2c3d8eb2fb702590e15",
+      "bytes": 9970
+    },
+    {
+      "src": "scripts/research/test_module_names_differential.py",
+      "dst": "research/scripts/research/test_module_names_differential.py",
+      "git_oid": "6cabceaba30369b77e011f3a5c5114509f8b16cf",
+      "mode": "100644",
+      "sha256": "42e6a549038f1a3400a460ce2d1d81ae55ad77f69beca7727e30ac9425b817be",
+      "bytes": 9225
+    },
+    {
+      "src": "scripts/research/test_report_guard.py",
+      "dst": "research/scripts/research/test_report_guard.py",
+      "git_oid": "c2d1a83fe2e95292da03bb92f1172b59a2827243",
+      "mode": "100644",
+      "sha256": "0da4f7fbe652d12ebf6579390813d3cc6efe49888a0e3222a017247b607c113e",
+      "bytes": 13579
+    },
+    {
+      "src": "scripts/research/test_validate_ledger.py",
+      "dst": "research/scripts/research/test_validate_ledger.py",
+      "git_oid": "c938849d1456e15792e7aa5d5b451954b9612e5c",
+      "mode": "100644",
+      "sha256": "a2af6f24e49c192ca2c8f08e15672d849cf1079bbabe12e14f30e4ffac45ebeb",
+      "bytes": 21173
+    },
+    {
+      "src": "scripts/research/validate_ledger.py",
+      "dst": "research/scripts/research/validate_ledger.py",
+      "git_oid": "266b623d7a0fd0c30f1d99c9ab8666ced63ec708",
+      "mode": "100644",
+      "sha256": "2baa4826b53df2f5124ec4e13a7909acdb7a739b130e7264b51b2bcee6c69c38",
+      "bytes": 16866
+    },
+    {
+      "src": "scripts/research/yt/number_hotspots.py",
+      "dst": "research/scripts/research/yt/number_hotspots.py",
+      "git_oid": "fba2a791dd038edc40bd6efb3f3fd2958d25cedf",
+      "mode": "100755",
+      "sha256": "eec72682951eff5f4f1d9a344066019caf5ecf96752965b680d8c3c87b135a00",
+      "bytes": 3566
+    },
+    {
+      "src": "scripts/research/yt/test_number_hotspots.py",
+      "dst": "research/scripts/research/yt/test_number_hotspots.py",
+      "git_oid": "ac7f0a489c9a63da0fe3df4600636fd92fd4f89f",
+      "mode": "100644",
+      "sha256": "42aaa71048aaee46ebf534226b6a828ffd2c941284b97f7e6904a36c35d2c916",
+      "bytes": 3744
+    },
+    {
+      "src": "scripts/research/yt/test_transcribe_cli.py",
+      "dst": "research/scripts/research/yt/test_transcribe_cli.py",
+      "git_oid": "bf93415365cecd700adec0711fed8402fe982d35",
+      "mode": "100644",
+      "sha256": "25d67c072a49c34efb91ac77964fc638beb188f5835159e513a09e220a0120e2",
+      "bytes": 5431
+    },
+    {
+      "src": "scripts/research/yt/test_yt_inventory.py",
+      "dst": "research/scripts/research/yt/test_yt_inventory.py",
+      "git_oid": "c0bc9903bbffb9a1b63a8dbc308ec77f07982162",
+      "mode": "100644",
+      "sha256": "3ffd5249e470dcb45ddb22d9ba91a39eb12a75719ff8e1faf4303d39202eb0f6",
+      "bytes": 14312
+    },
+    {
+      "src": "scripts/research/yt/tests/fixtures/raw-shorts.json",
+      "dst": "research/scripts/research/yt/tests/fixtures/raw-shorts.json",
+      "git_oid": "40f63b1ea47d47db8b07bbf83abb621fb2605c0d",
+      "mode": "100644",
+      "sha256": "05eac442066a567e4732cb4615b5d64ea737527684cd2d983070c5ae2012ae00",
+      "bytes": 125068
+    },
+    {
+      "src": "scripts/research/yt/tests/fixtures/raw-streams.json",
+      "dst": "research/scripts/research/yt/tests/fixtures/raw-streams.json",
+      "git_oid": "6e8bd55e1ea0d1b737f6d38aa22377f923bf15ed",
+      "mode": "100644",
+      "sha256": "53106a429d245ab913bf956b22a515c3458b5387739af6ebc03c97293b3fdea2",
+      "bytes": 110932
+    },
+    {
+      "src": "scripts/research/yt/tests/fixtures/raw-videos.json",
+      "dst": "research/scripts/research/yt/tests/fixtures/raw-videos.json",
+      "git_oid": "ae64b77f5b1fca19eebbd549f2a1a2c33659631d",
+      "mode": "100644",
+      "sha256": "d1447a3a70b49551b2b21efe938fe1c3461af6d3a34c35b90417f9a7707f3432",
+      "bytes": 76672
+    },
+    {
+      "src": "scripts/research/yt/transcribe.py",
+      "dst": "research/scripts/research/yt/transcribe.py",
+      "git_oid": "a034f8fbcdf609332ee34a153c30d2239ac90413",
+      "mode": "100755",
+      "sha256": "b1b2e83ebb5ff90fb48201922b8587a9a68560671cf30d5efa94bf448d4244c8",
+      "bytes": 4594
+    },
+    {
+      "src": "scripts/research/yt/transcribe_batch.sh",
+      "dst": "research/scripts/research/yt/transcribe_batch.sh",
+      "git_oid": "5422c4106ebfe4e9181e290e09eaad75327d9c8a",
+      "mode": "100755",
+      "sha256": "f8ced82c4115d747d0e8ca64f315645b5e34fc8d8e2b7367c197411432faf092",
+      "bytes": 2875
+    },
+    {
+      "src": "scripts/research/yt/yt_fetch_audio.sh",
+      "dst": "research/scripts/research/yt/yt_fetch_audio.sh",
+      "git_oid": "c843b82512f2338b0d756c779ec609b55e644227",
+      "mode": "100755",
+      "sha256": "fe2ba2abfee986dfd93342ff87a1aea5c5136424a39fb6c29855bf5952eb81e1",
+      "bytes": 2794
+    },
+    {
+      "src": "scripts/research/yt/yt_inventory.py",
+      "dst": "research/scripts/research/yt/yt_inventory.py",
+      "git_oid": "8a0bd5d7726d00a22b077427ff0ed30f868dc079",
+      "mode": "100644",
+      "sha256": "c75807163a653671e2f988099aab987f422fe6a6972d4db863754b3c661fa95a",
+      "bytes": 21605
+    },
+    {
+      "src": "tests/scripts/check-research-artifact-consistency.test.mjs",
+      "dst": "research/tests/scripts/check-research-artifact-consistency.test.mjs",
+      "git_oid": "a5160753dc0d4ca985b3aca26895e5c794d394f8",
+      "mode": "100644",
+      "sha256": "1b7db265c20feb594accffa94329a8c4079b00dd1b3d085d01caee3d957a0887",
+      "bytes": 15053
+    },
+    {
+      "src": "tests/scripts/check-research-reviews.test.mjs",
+      "dst": "research/tests/scripts/check-research-reviews.test.mjs",
+      "git_oid": "bb9a60c1308a67fd27543576ae937e32a66bd0da",
+      "mode": "100644",
+      "sha256": "6fe366c9c71740a6fddd7772949c815377bde14a669d5f87290e3c6ed7ff9c07",
+      "bytes": 10370
+    }
+  ]
+}
