@@ -1,0 +1,230 @@
+{
+  "_purpose": "從產品 repo portfolio-dashboard 搬過來的研究 corpus 的來源收據。沒有這份，日後沒人證得出這批東西原本在哪、有沒有被改過。",
+  "_ruling": "owner 2026-08-04/08-05 裁定：個股／族群完整分析屬韭菜之聲 podcast 線，歸本 repo，不歸產品 repo。全文見 portfolio-dashboard: docs/decisions/2026-08-04-research-corpus-belongs-to-self-media.md",
+  "source_repo": "github.com/qw2811569/portfolio-dashboard",
+  "source_commit": "996f17a83104e788b9e08a5165d2ef32576b01d6",
+  "migrated_at": "2026-08-05",
+  "file_count": 31,
+  "total_bytes": 574301,
+  "_verification": "逐檔從來源 commit 的 blob 與本 repo 落地檔各自重算 sha256 比對，31/31 相符。",
+  "_note": "本收據只證明 bytes 一致。**不證明** provenance receipt／input hash／report SHA 在新路徑下仍然有效——那些綁的是舊路徑，必須在本 repo 重生產物並重跑 gate。",
+  "files": [
+    {
+      "src": "docs/podcast/2026-05-06/draft.md",
+      "dst": "podcast/legacy/2026-05-06/draft.md",
+      "git_oid": "1930abc1575102949fb74dc401ea7e60b607b233",
+      "sha256": "abce913b3e2b9ad21332e0d9adcf851c535d735f46c6196b9dd7dc682a54aa45",
+      "bytes": 20264
+    },
+    {
+      "src": "docs/podcast/2026-05-06/research-notes.md",
+      "dst": "podcast/legacy/2026-05-06/research-notes.md",
+      "git_oid": "0342901247c950295869a78cefccf497aabcd67b",
+      "sha256": "7dff627945c6df98dfb60de722972b9e8da7eda529690341dd0ebd880d77e42b",
+      "bytes": 30560
+    },
+    {
+      "src": "docs/podcast/2026-05-15/h2-investment-strategy.md",
+      "dst": "podcast/legacy/2026-05-15/h2-investment-strategy.md",
+      "git_oid": "cf4c90c77d70f942af8d42867274e227976b71ef",
+      "sha256": "e8839a0c502fc285da48332c53f038e07df32d4c27fa4feed6dfd238a9a6ab74",
+      "bytes": 16674
+    },
+    {
+      "src": "docs/research/innolux-3481/INDEX.md",
+      "dst": "stock-reports/2026-07-22-innolux-3481/corpus/INDEX.md",
+      "git_oid": "ac475762fd3d017a082abdf26c6941c6316461dd",
+      "sha256": "65730f82fffa1ae4d4ff5477fbc3711356d97045349b51d755f95317d4c32982",
+      "bytes": 2727
+    },
+    {
+      "src": "docs/research/innolux-3481/chips-momentum.md",
+      "dst": "stock-reports/2026-07-22-innolux-3481/corpus/chips-momentum.md",
+      "git_oid": "ed27118fac548bd98af9b9a24a93e56a0d2fc218",
+      "sha256": "ef072d2216218bf3c1ec1c1d21110543113e342e3460ab7e416da3663e78dedc",
+      "bytes": 6716
+    },
+    {
+      "src": "docs/research/innolux-3481/company-deep-dive.md",
+      "dst": "stock-reports/2026-07-22-innolux-3481/corpus/company-deep-dive.md",
+      "git_oid": "d5eac99df365b3be64d702d3194eb1a215d40dff",
+      "sha256": "9ed54b893559ba26b2b9e4ac041bb256db1025713c8217171a22f7a23ec299c9",
+      "bytes": 7385
+    },
+    {
+      "src": "docs/research/innolux-3481/coverage.md",
+      "dst": "stock-reports/2026-07-22-innolux-3481/corpus/coverage.md",
+      "git_oid": "aa69ea96a372b61b0d8ac2106938dfd04b35c30d",
+      "sha256": "b53a82c49ba3443e1723e50460eb6f72fe75671583d51920769b58c6139dabd3",
+      "bytes": 8565
+    },
+    {
+      "src": "docs/research/innolux-3481/dcf/3481-群創-DCF.xlsx",
+      "dst": "stock-reports/2026-07-22-innolux-3481/corpus/dcf/3481-群創-DCF.xlsx",
+      "git_oid": "f1fc03d275a38cc4d55b5505f5c82e9819c8d2ae",
+      "sha256": "c26aba230fb6e976be9a6413ae480ba4d3669ee83117f4969f0a3e8aa45c68bf",
+      "bytes": 31228
+    },
+    {
+      "src": "docs/research/innolux-3481/entity-map.md",
+      "dst": "stock-reports/2026-07-22-innolux-3481/corpus/entity-map.md",
+      "git_oid": "b03fc62955fd0d5561838dd129f0283fd252b528",
+      "sha256": "60eb6d68306392db2da2d155788f3605f5fc5a467cf53a34b4f600d84c059d10",
+      "bytes": 3893
+    },
+    {
+      "src": "docs/research/innolux-3481/news-contract-economics.md",
+      "dst": "stock-reports/2026-07-22-innolux-3481/corpus/news-contract-economics.md",
+      "git_oid": "c03db519108ac368962090ec5e08e939a6630892",
+      "sha256": "bd371338e09dc13d073518b6659b76de87931e79d19f71554e33b43eca465aeb",
+      "bytes": 9310
+    },
+    {
+      "src": "docs/research/innolux-3481/pipeline/analysis.json",
+      "dst": "stock-reports/2026-07-22-innolux-3481/corpus/pipeline/analysis.json",
+      "git_oid": "d8375a282b1964a909668a4798d42578714855de",
+      "sha256": "e3d22d54bcf1ae0a29ad4921ce3b9e331350cda2a8a59de1b83b4d2350710bdf",
+      "bytes": 15757
+    },
+    {
+      "src": "docs/research/innolux-3481/pipeline/build_models_3481.py",
+      "dst": "stock-reports/2026-07-22-innolux-3481/corpus/pipeline/build_models_3481.py",
+      "git_oid": "d45061b8b9a42a28d571e9a4e2114a83027b6270",
+      "sha256": "2b47ea15786a04ed3433b73dcd471313555289fd44eed3bc1933ca80d1005200",
+      "bytes": 40371
+    },
+    {
+      "src": "docs/research/innolux-3481/pipeline/build_premium_bridge_3481.py",
+      "dst": "stock-reports/2026-07-22-innolux-3481/corpus/pipeline/build_premium_bridge_3481.py",
+      "git_oid": "a84424d681ef9fd2e20604f4c1cb784e87749ae4",
+      "sha256": "a4689dcdf39bafca978762cbc4b576e290b0d3f6badf9ebcadd278feff26a8d1",
+      "bytes": 9515
+    },
+    {
+      "src": "docs/research/innolux-3481/pipeline/build_tiandi_3481.mjs",
+      "dst": "stock-reports/2026-07-22-innolux-3481/corpus/pipeline/build_tiandi_3481.mjs",
+      "git_oid": "ab47245b759424adf17baf0dca85848d1e8d58e2",
+      "sha256": "e58be3e8cffa2363b4753504611c9fabd8cbaf75cc103c5429d89e70b04f29df",
+      "bytes": 12040
+    },
+    {
+      "src": "docs/research/innolux-3481/pipeline/data-lock.json",
+      "dst": "stock-reports/2026-07-22-innolux-3481/corpus/pipeline/data-lock.json",
+      "git_oid": "0f02831cbbcb35741a38692e0a306561eeca8b3e",
+      "sha256": "7c5b97c330ca075442b8862c87e1678b395d33b030c6ce4df2eb27e970339d50",
+      "bytes": 4948
+    },
+    {
+      "src": "docs/research/innolux-3481/pipeline/premium_bridge_3481.json",
+      "dst": "stock-reports/2026-07-22-innolux-3481/corpus/pipeline/premium_bridge_3481.json",
+      "git_oid": "3ecee53491844c55381901b8012d2ca1566a7d5e",
+      "sha256": "80650d1f4581fa1cde5589a3bcbbf34ca995b2f8f87869897798b3287356e0a2",
+      "bytes": 2473
+    },
+    {
+      "src": "docs/research/innolux-3481/pipeline/prep_data_3481.py",
+      "dst": "stock-reports/2026-07-22-innolux-3481/corpus/pipeline/prep_data_3481.py",
+      "git_oid": "75bde7b2e3486f41d201e340b7ee0915c41c3e2c",
+      "sha256": "831ffd869a815e503c1ec827c9ed04ebc58c34faada43169e3af57d44bb1e631",
+      "bytes": 19079
+    },
+    {
+      "src": "docs/research/innolux-3481/pipeline/sources.jsonl",
+      "dst": "stock-reports/2026-07-22-innolux-3481/corpus/pipeline/sources.jsonl",
+      "git_oid": "97fe889324a1c2c0d92f4c72fadb6ac47a2ccf22",
+      "sha256": "5efc26b7173ba61b22f73a0776b1b1b55f430656f67966b7e89849143b321e53",
+      "bytes": 38572
+    },
+    {
+      "src": "docs/research/innolux-3481/pipeline/sources.md",
+      "dst": "stock-reports/2026-07-22-innolux-3481/corpus/pipeline/sources.md",
+      "git_oid": "9f29659eca61009037c9953a3033d47e92ff092b",
+      "sha256": "760fd0e5f284ba841e47465655a3f92a5c02245ecdfc81fd5b85d495aa32ddd2",
+      "bytes": 3749
+    },
+    {
+      "src": "docs/research/innolux-3481/pipeline/test_bridge_fail_closed.py",
+      "dst": "stock-reports/2026-07-22-innolux-3481/corpus/pipeline/test_bridge_fail_closed.py",
+      "git_oid": "dd8cd93e84ff784f97e88cab0b37e7b78730e9b9",
+      "sha256": "912797a6a32655cb4c33eb63b4d1c32e6518c42590fb7f8c5b8110e39cee7c6d",
+      "bytes": 5880
+    },
+    {
+      "src": "docs/research/innolux-3481/pipeline/tiandi_3481.json",
+      "dst": "stock-reports/2026-07-22-innolux-3481/corpus/pipeline/tiandi_3481.json",
+      "git_oid": "c86585c62312640793eecf59b1ea053a612f858b",
+      "sha256": "14948d8c08e602f9ffcc29e346fe1aee2f3d73d8306fddb872bf87c6f95afebe",
+      "bytes": 30966
+    },
+    {
+      "src": "docs/research/innolux-3481/pipeline/tiandi_3481_corporate_actions.json",
+      "dst": "stock-reports/2026-07-22-innolux-3481/corpus/pipeline/tiandi_3481_corporate_actions.json",
+      "git_oid": "c2afb3696bbcc89406469d866b32230bfdd3684b",
+      "sha256": "bceb6d39f510ecda7508077903a433f12db33494414df8e4ba31d78813053367",
+      "bytes": 5459
+    },
+    {
+      "src": "docs/research/innolux-3481/pipeline/verify_models_3481.py",
+      "dst": "stock-reports/2026-07-22-innolux-3481/corpus/pipeline/verify_models_3481.py",
+      "git_oid": "2fdeb0356dd9c8900b8cc58e9c904b07c783aa52",
+      "sha256": "42f0cb0defc0f2ae1d35d3d7094c8a8121116a1d3d21fd3edfd4cff240eccdba",
+      "bytes": 35892
+    },
+    {
+      "src": "docs/research/innolux-3481/pipeline/verify_report.json",
+      "dst": "stock-reports/2026-07-22-innolux-3481/corpus/pipeline/verify_report.json",
+      "git_oid": "21802dd3d277771389401c8308f3cca331380d98",
+      "sha256": "54743b85b5ce39fd875598c26d7fcb95d995f328132dc69cded8f034d446edfd",
+      "bytes": 15145
+    },
+    {
+      "src": "docs/research/innolux-3481/premium-decomposition.md",
+      "dst": "stock-reports/2026-07-22-innolux-3481/corpus/premium-decomposition.md",
+      "git_oid": "eed2367df59e5560d2c978d9de43816de34e1e14",
+      "sha256": "9f346d584d7cd5763aa5fb92de58c0b347d241b2f87b37f98b2c96ccb9e29146",
+      "bytes": 13463
+    },
+    {
+      "src": "docs/research/innolux-3481/reviews.md",
+      "dst": "stock-reports/2026-07-22-innolux-3481/corpus/reviews.md",
+      "git_oid": "e7113340a923a708a650695ecc06370df4618927",
+      "sha256": "4ff7d7b3ead5382cc9a2013a0a47dd9f57fdf22557eeb12d83a9d9b2dc763cd2",
+      "bytes": 96491
+    },
+    {
+      "src": "docs/research/innolux-3481/sector-overview.md",
+      "dst": "stock-reports/2026-07-22-innolux-3481/corpus/sector-overview.md",
+      "git_oid": "ddd95368a503ffff252fb2944399524224526af3",
+      "sha256": "61b0ccaa3bb7c8ce0768c70bd29285f13a6b585871415b76a08b223a03bbae14",
+      "bytes": 9146
+    },
+    {
+      "src": "docs/archive/2026-Q2/single-stock-cases/6862-verification-report.md",
+      "dst": "stock-reports/legacy/2026-04-12-6862-sanjirui/6862-verification-report.md",
+      "git_oid": "1847817e683a337c6280bf8c9e2058bc40e651cb",
+      "sha256": "0cfc6a0bb99e86d3c22ff7457bf9c84fd69e2ee10ab9c104abf9f58120f636c0",
+      "bytes": 12769
+    },
+    {
+      "src": "docs/archive/2026-Q2/single-stock-cases/podcast-6862-三集瑞-KY-thread版.md",
+      "dst": "stock-reports/legacy/2026-04-12-6862-sanjirui/podcast-6862-三集瑞-KY-thread版.md",
+      "git_oid": "008d88b4e566c8a78a84b70ac44d874a35ec1425",
+      "sha256": "9c47041b5f75011d8a19c953737fb3090bcfb1bf44eb381eba9d0d98245b1c63",
+      "bytes": 17397
+    },
+    {
+      "src": "docs/archive/2026-Q2/single-stock-cases/podcast-6862-三集瑞-KY-深度分析.md",
+      "dst": "stock-reports/legacy/2026-04-12-6862-sanjirui/podcast-6862-三集瑞-KY-深度分析.md",
+      "git_oid": "4dfd053525a7bd80e304c77240a2153433d62c56",
+      "sha256": "a25105d2075082692b4b1683431cf157b0ded9ca36a891d56c1d01e6bf480641",
+      "bytes": 39799
+    },
+    {
+      "src": "docs/archive/2026-Q2/single-stock-cases/threads-3013-晟銘電-主力進場.md",
+      "dst": "stock-reports/legacy/2026-04-12-6862-sanjirui/threads-3013-晟銘電-主力進場.md",
+      "git_oid": "389c13352ad54c4ea72f3f8253fef29a09c966c9",
+      "sha256": "e12e4ac012e0363d819639ef21c21a56ca270a6a46f6b30d412311b2c3adf8ae",
+      "bytes": 8068
+    }
+  ]
+}

@@ -1,0 +1,495 @@
+{
+  "as_of": "2026-07-21",
+  "as_of_label": "2026-07-21（星期二）",
+  "data_lock_path": "docs/research/innolux-3481/pipeline/data-lock.json",
+  "data_lock": {
+    "lock_version": 1,
+    "asOf": "2026-07-21",
+    "entries": [
+      {
+        "key": "price_close",
+        "entity": "群創3481",
+        "value": 50.7,
+        "unit": "TWD/股",
+        "source": "TWSE STOCK_DAY 直查（.tmp/innolux-3481-data/twse_stockday_3481.json）；FinMind 鏡像同值",
+        "asOf": "2026-07-21",
+        "methodology": "當日收盤；BWIBBU 同日 artifact 互證"
+      },
+      {
+        "key": "per_twse",
+        "entity": "群創3481",
+        "value": 460.91,
+        "unit": "倍",
+        "source": "TWSE BWIBBU 直查",
+        "asOf": "2026-07-21",
+        "methodology": "TWSE 官方口徑，財報基期 115/1"
+      },
+      {
+        "key": "pbr_twse",
+        "entity": "群創3481",
+        "value": 1.79,
+        "unit": "倍",
+        "source": "TWSE BWIBBU 直查",
+        "asOf": "2026-07-21",
+        "methodology": "TWSE 官方口徑，財報基期 115/1；自算 50.7/28.38=1.786 吻合"
+      },
+      {
+        "key": "shares_outstanding",
+        "entity": "群創3481",
+        "value": 7989197337,
+        "unit": "股",
+        "source": "資產負債表 CapitalStock 798.92 億元/面額 10（FinMind 鏡像 2026-03-31 季報）；媒體 2026-07-20 已發行股數同值",
+        "asOf": "2026-03-31",
+        "methodology": "季末申報股本/10；三次減資軌跡 105.596→95.565→90.786→79.892 億股全數對齊官方參考價"
+      },
+      {
+        "key": "ttm_revenue",
+        "entity": "群創3481",
+        "value": 244831000000,
+        "unit": "TWD",
+        "source": "FinMind TaiwanStockMonthRevenue 2025-07..2026-06 加總",
+        "asOf": "2026-06-30",
+        "methodology": "月營收申報 12 個月滾動；build_tiandi_3481.mjs current_ttm_revenue 同值（244,831,215 千元級）"
+      },
+      {
+        "key": "fy2025_revenue",
+        "entity": "群創3481",
+        "value": 226724000000,
+        "unit": "TWD",
+        "source": "FinMind 財報 artifact 四季加總（2,267.24 億）",
+        "asOf": "2025-12-31",
+        "methodology": "單季粒度實證後加總；月營收自結加總 2,267.50 億差 0.01%"
+      },
+      {
+        "key": "fy2025_operating_income",
+        "entity": "群創3481",
+        "value": -4160000000,
+        "unit": "TWD",
+        "source": "FinMind 財報 artifact 四季加總",
+        "asOf": "2025-12-31",
+        "methodology": "OperatingIncome 四季和 −41.60 億"
+      },
+      {
+        "key": "q1_2026_operating_income",
+        "entity": "群創3481",
+        "value": 1498000000,
+        "unit": "TWD",
+        "source": "FinMind 財報 artifact 2026-03-31 單季",
+        "asOf": "2026-03-31",
+        "methodology": "OperatingIncome +14.98 億；本業轉正，處分利益屬業外不在此數"
+      },
+      {
+        "key": "net_cash_2026q1",
+        "entity": "群創3481",
+        "value": 7260000000,
+        "unit": "TWD",
+        "source": "FinMind 資產負債表 2026-03-31：現金 585.5 億 − 短借 329.0 億 − 長借 183.9 億",
+        "asOf": "2026-03-31",
+        "methodology": "未含租賃負債與應付公司債（該季 artifact 無 BondsPayable 條目）；淨現金 +72.6 億"
+      },
+      {
+        "key": "equity_parent_2026q1",
+        "entity": "群創3481",
+        "value": 226730000000,
+        "unit": "TWD",
+        "source": "FinMind 資產負債表 2026-03-31 EquityAttributableToOwnersOfParent",
+        "asOf": "2026-03-31",
+        "methodology": "歸母權益 2,267.3 億；BPS=28.38 元"
+      },
+      {
+        "key": "dividend_2026",
+        "entity": "群創3481",
+        "value": 1.0,
+        "unit": "TWD/股",
+        "source": "FinMind TaiwanStockDividend：盈餘 0.5＋資本公積 0.5，除息 2026-06-11，參與分派 7,985,125,137 股",
+        "asOf": "2026-06-11",
+        "methodology": "官方股利 artifact 兩部分加總；2025 年同為 1.0（0.75+0.25）"
+      },
+      {
+        "key": "capreduction_history",
+        "entity": "群創3481",
+        "value": 3,
+        "unit": "次",
+        "source": "TWSE 減資參考價 artifact（FinMind 鏡像）＋媒體比例",
+        "asOf": "2024-08-26",
+        "methodology": "2022 9.5%/0.95 元、2023 5%/0.5 元、2024 12%/1.2 元；參考價公式覆核三筆 PASS（corporate_actions.json math_check）"
+      },
+      {
+        "key": "river_band_mktcap",
+        "entity": "群創3481",
+        "value": 1.654,
+        "unit": "倍（市值/TTM營收）",
+        "source": "build_tiandi_3481.mjs（85/85 觀測·parity PASS）",
+        "asOf": "2026-07-21",
+        "methodology": "現值 1.654；帶 p10 0.310/p50 0.525/p90 0.741/2021-04 極值 0.985（cutoff 2026-04 前）；主序列市值口徑（股數 spread 32.17%）"
+      }
+    ],
+    "overrides": []
+  },
+  "data_lock_date_labels": {
+    "price_close": "2026-07-21（星期二）",
+    "per_twse": "2026-07-21（星期二）",
+    "pbr_twse": "2026-07-21（星期二）",
+    "shares_outstanding": "2026-03-31（星期二）",
+    "ttm_revenue": "2026-06-30（星期二）",
+    "fy2025_revenue": "2025-12-31（星期三）",
+    "fy2025_operating_income": "2025-12-31（星期三）",
+    "q1_2026_operating_income": "2026-03-31（星期二）",
+    "net_cash_2026q1": "2026-03-31（星期二）",
+    "equity_parent_2026q1": "2026-03-31（星期二）",
+    "dividend_2026": "2026-06-11（星期四）",
+    "capreduction_history": "2024-08-26（星期一）",
+    "river_band_mktcap": "2026-07-21（星期二）",
+    "carux_ownership": "2025-12-31（星期三）"
+  },
+  "source_references": {
+    "C011": {
+      "metric": "南科四廠廠房及附屬設施售予台積電：交易額 171.4 億元、預計處分利益約 147 億元（實際額待扣費）",
+      "as_of": "2024-08-15",
+      "as_of_label": "2024-08-15（星期四）",
+      "status": "confirmed",
+      "stage": "closed",
+      "origin_id": "mops-innolux-fab4-tsmc"
+    },
+    "C012": {
+      "metric": "南科廠房設施售予矽品：2026-03-24 簽約、交易額 63.25 億元（未稅）、預計處分利益 58 億元（實際額待完成扣費）",
+      "as_of": "2026-03-24",
+      "as_of_label": "2026-03-24（星期二）",
+      "status": "confirmed",
+      "stage": "definitive",
+      "origin_id": "mops-innolux-spil"
+    },
+    "C013": {
+      "metric": "南科廠售予日月光半導體：2026-04-15 簽約、交易額 148.5 億元（未稅）、預計處分利益 133 億元＋買方補償搬遷移除成本約 9.82 億元",
+      "as_of": "2026-04-15",
+      "as_of_label": "2026-04-15（星期三）",
+      "status": "confirmed",
+      "stage": "definitive",
+      "origin_id": "mops-innolux-asesemi"
+    },
+    "C014": {
+      "metric": "模組廠售予南茂：2026-03-10 簽約、交易額 8.8 億元、預計處分利益 6.59 億元",
+      "as_of": "2026-03-10",
+      "as_of_label": "2026-03-10（星期二）",
+      "status": "confirmed",
+      "stage": "definitive",
+      "origin_id": "mops-innolux-chipmos"
+    },
+    "C042": {
+      "metric": "2026 年三筆已簽約處分案預計處分利益合計 197.59 億元（58＋133＋6.59；稅前、扣費前、完成前）",
+      "as_of": "2026-04-15",
+      "as_of_label": "2026-04-15（星期三）",
+      "status": "unverified",
+      "stage": null,
+      "origin_id": "derived-2026-disposal-sum"
+    },
+    "C043": {
+      "metric": "媒體「三度賣廠 EPS 進補 2.47 元」——本研究不採用",
+      "as_of": "2026-07-20",
+      "as_of_label": "2026-07-20（星期一）",
+      "status": "not-adopted",
+      "stage": null,
+      "origin_id": "media-sinotrade-ase-fab"
+    },
+    "C022": {
+      "metric": "資本支出：2025 年 160 億元、2026 年預計 130 億元",
+      "as_of": "2026-03-27",
+      "as_of_label": "2026-03-27（星期五）",
+      "status": "unverified",
+      "stage": null,
+      "origin_id": "innolux-earnings-call-2026q1"
+    }
+  },
+  "granularity": {
+    "income": {
+      "status": "PASS",
+      "mode": "single",
+      "proof_period": "2025Q2",
+      "q2_financial_statement_mm": 56231.396,
+      "apr_jun_monthly_mm": 56231.397,
+      "jan_jun_monthly_mm": 112163.678,
+      "single_error_pct": 2e-08,
+      "cumulative_error_pct": 0.49866662
+    },
+    "cashflow": {
+      "status": "PASS",
+      "mode": "cumulative",
+      "proof_period": "FY2025",
+      "depreciation_quarters_mm": [
+        7430.263,
+        14793.011,
+        22042.549,
+        29450.142
+      ],
+      "monotonic": true,
+      "q4_to_q1_ratio": 3.9635
+    }
+  },
+  "historical": {
+    "income_mm": {
+      "Revenue": {
+        "2021": 350076.69,
+        "2022": 223715.758,
+        "2023": 211740.557,
+        "2024": 216509.919,
+        "2025": 226724.264
+      },
+      "GrossProfit": {
+        "2021": 91499.68,
+        "2022": -6905.772,
+        "2023": 3109.044,
+        "2024": 14172.977,
+        "2025": 18656.921
+      },
+      "OperatingIncome": {
+        "2021": 62713.075,
+        "2022": -31664.998,
+        "2023": -18708.934,
+        "2024": -7918.921,
+        "2025": -4160.282
+      },
+      "PreTaxIncome": {
+        "2021": 62411.097,
+        "2022": -26222.453,
+        "2023": -16363.131,
+        "2024": 8228.464,
+        "2025": 296.486
+      },
+      "TAX": {
+        "2021": 4865.974,
+        "2022": 1692.323,
+        "2023": 2235.599,
+        "2024": 1501.132,
+        "2025": -368.809
+      },
+      "IncomeAfterTaxes": {
+        "2021": 57545.123,
+        "2022": -27914.776,
+        "2023": -18598.73,
+        "2024": 6727.332,
+        "2025": 665.295
+      },
+      "NoncontrollingInterests": {
+        "2021": 10.662,
+        "2022": 75.48,
+        "2023": 43.809,
+        "2024": 254.449,
+        "2025": 415.531
+      },
+      "EquityAttributableToOwnersOfParent": {
+        "2021": 57534.461,
+        "2022": -27990.256,
+        "2023": -18642.539,
+        "2024": 6472.883,
+        "2025": 249.764
+      }
+    },
+    "cashflow_mm": {
+      "Depreciation": {
+        "2021": 36122.542,
+        "2022": 32323.938,
+        "2023": 30643.516,
+        "2024": 31002.731,
+        "2025": 29450.142
+      },
+      "AmortizationExpense": {
+        "2021": 178.109,
+        "2022": 133.839,
+        "2023": 129.853,
+        "2024": 147.203,
+        "2025": 271.351
+      },
+      "CashFlowsFromOperatingActivities": {
+        "2021": 101752.198,
+        "2022": -1983.093,
+        "2023": 9555.881,
+        "2024": 17533.386,
+        "2025": 20167.804
+      },
+      "InterestExpense": {
+        "2021": 977.035,
+        "2022": 915.668,
+        "2023": 1704.725,
+        "2024": 1139.462,
+        "2025": 838.366
+      },
+      "D&A": {
+        "2021": 36300.651,
+        "2022": 32457.777,
+        "2023": 30773.369,
+        "2024": 31149.934,
+        "2025": 29721.493
+      },
+      "Capex": {
+        "2021": 28138.827,
+        "2022": 21048.162,
+        "2023": 21351.84,
+        "2024": 16055.103,
+        "2025": 11690.206
+      }
+    },
+    "operating_nwc_mm": {
+      "2021": -6996.105,
+      "2022": -15328.771,
+      "2023": -14873.038,
+      "2024": -3550.795,
+      "2025": 8353.366
+    }
+  },
+  "balance_mm": {
+    "date": "2026-03-31",
+    "date_label": "2026-03-31（星期二）",
+    "cash": 58551.743,
+    "total_debt": 51292.811,
+    "net_cash": 7258.932,
+    "nci_book": 2354.171,
+    "parent_equity": 226730.961,
+    "ppe": 107362.619,
+    "treasury_shares": 4072200
+  },
+  "market": {
+    "locked_price": 50.7,
+    "locked_price_date": "2026-07-21",
+    "locked_price_date_label": "2026-07-21（星期二）",
+    "raw_latest_price": 50.7,
+    "raw_latest_price_date": "2026-07-21",
+    "raw_latest_price_date_label": "2026-07-21（星期二）",
+    "issued_shares": 7989197337,
+    "treasury_shares": 4072200,
+    "outstanding_shares": 7985125137,
+    "per": 460.91,
+    "pbr": 1.79,
+    "beta": 1.267437,
+    "beta_correlation": 0.451603,
+    "beta_weeks": 151,
+    "beta_first_date": "2023-07-21",
+    "beta_first_date_label": "2023-07-21（星期五）",
+    "beta_last_date": "2026-07-21",
+    "beta_last_date_label": "2026-07-21（星期二）",
+    "beta_methodology": "3-year aligned weekly close-to-close log returns versus TAIEX; price return only, not adjusted for dividends or cash capital reductions.",
+    "pretax_cost_of_debt": 0.018459
+  },
+  "actual_2026": {
+    "q1_revenue_mm": 66644.538,
+    "q1_operating_income_mm": 1498.477,
+    "q1_operating_margin": 0.02248462,
+    "h1_revenue_mm": 130244.968,
+    "ttm_revenue_mm": 244831.248,
+    "h2_ttm_run_rate_mm": 122415.624
+  },
+  "disposal_bridge_mm": {
+    "source_claims": [
+      "C012",
+      "C013",
+      "C014",
+      "C042",
+      "C043"
+    ],
+    "gross_consideration": 22055.0,
+    "expected_pretax_gain": 19759.0,
+    "implied_carrying_value_reserve": 2296.0,
+    "assumed_tax_rate": 0.2,
+    "estimated_after_tax_gross_cash": 18103.2,
+    "estimated_after_tax_equity_uplift": 15807.2,
+    "relocation_compensation_excluded": 982.0,
+    "policy": "Bridge shows estimated after-tax gross cash and subtracts the inferred carrying-value/double-count reserve. Completion haircut applies to both. This is not recognized cash or EPS."
+  },
+  "model_assumptions": {
+    "rf": 0.0155,
+    "erp": 0.055,
+    "existing_da_runoff": 0.08,
+    "new_capex_asset_life_years": 8.0,
+    "capex_guidance_source": "C022",
+    "capex_guidance_status": "unverified",
+    "scenario_note_required_text": "未經公司驗證之情境假設",
+    "scenarios": {
+      "Bear": {
+        "h2_run_rate_multiplier": 0.94,
+        "revenue_growth": [
+          0.0,
+          -0.04,
+          -0.03,
+          -0.02,
+          0.0
+        ],
+        "ebit_margin": [
+          -0.01,
+          -0.015,
+          -0.02,
+          -0.02,
+          -0.02
+        ],
+        "capex_mm": [
+          11000.0,
+          9000.0,
+          8000.0,
+          7500.0,
+          7500.0
+        ],
+        "incremental_nwc_ratio": 0.01,
+        "tax_rate": 0.2,
+        "terminal_growth": 0.0,
+        "disposal_completion_haircut": 0.5,
+        "note": "未經公司驗證之情境假設：需求回落、營業利益率回到 -2%；低 capex 代表收縮/延後投資，不自動等同較低估值。"
+      },
+      "Base": {
+        "h2_run_rate_multiplier": 1.02,
+        "revenue_growth": [
+          0.0,
+          0.025,
+          0.03,
+          0.025,
+          0.02
+        ],
+        "ebit_margin": [
+          0.01,
+          0.015,
+          0.02,
+          0.023,
+          0.025
+        ],
+        "capex_mm": [
+          13000.0,
+          12500.0,
+          11500.0,
+          10500.0,
+          10000.0
+        ],
+        "incremental_nwc_ratio": 0.02,
+        "tax_rate": 0.2,
+        "terminal_growth": 0.01,
+        "disposal_completion_haircut": 0.9,
+        "note": "未經公司驗證之情境假設：2026H2 採近 12 月 run-rate 微調，2027 起只給 2%-3% 成長，2030 營業利益率 2.5%。"
+      },
+      "Bull": {
+        "h2_run_rate_multiplier": 1.08,
+        "revenue_growth": [
+          0.0,
+          0.08,
+          0.07,
+          0.06,
+          0.05
+        ],
+        "ebit_margin": [
+          0.02,
+          0.03,
+          0.04,
+          0.05,
+          0.055
+        ],
+        "capex_mm": [
+          16000.0,
+          18000.0,
+          19000.0,
+          18000.0,
+          17000.0
+        ],
+        "incremental_nwc_ratio": 0.03,
+        "tax_rate": 0.2,
+        "terminal_growth": 0.02,
+        "disposal_completion_haircut": 1.0,
+        "note": "未經公司驗證之情境假設：FOPLP/CarUX mix 改善但不拆 SOTP；2030 營業利益率 5.5%，高 capex 代表擴張路徑。"
+      }
+    }
+  }
+}
