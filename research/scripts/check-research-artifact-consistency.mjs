@@ -1,4 +1,8 @@
 #!/usr/bin/env node
+// ⚠ 2026-08-05：本檔從 portfolio-dashboard 搬過來。原本掃 `docs/research/<topic>/`，
+// 那是產品 repo 的舊結構；corpus 已依 owner 裁定遷來本 repo 的
+// `stock-reports/<report_id>/corpus/`，pathspec 一併改指新結構。
+// 搬家沒改 pathspec 的話，下面那條「找不到就拒絕給綠燈」的防呆會擋住——實測擋到了。
 // @ts-check
 //
 // Gate：bridge 產出物必須是從 tracked 的那一份 verify_report 產生的。
@@ -50,8 +54,8 @@ import { promisify } from 'node:util'
 const execFileAsync = promisify(execFile)
 
 export const REPORT_PATHSPEC = Object.freeze([
-  'docs/research/*/pipeline/verify_report.json',
-  'docs/research/**/pipeline/verify_report.json',
+  'stock-reports/*/corpus/pipeline/verify_report.json',
+  'stock-reports/**/corpus/pipeline/verify_report.json',
   'docs/archive/**/pipeline/verify_report.json',
 ])
 
@@ -212,9 +216,9 @@ export async function trackedReports() {
 async function main() {
   // research 目錄本身不在 = 不是這個 repo，或 pathspec 打錯。
   // 那種時候給綠燈跟「掃過而且乾淨」無法區分。
-  const anyResearch = await gitLsFiles(['docs/research/'])
+  const anyResearch = await gitLsFiles(['stock-reports/'])
   if (anyResearch.length === 0) {
-    console.error('check-research-artifact-consistency: git 找不到 docs/research/ —— 拒絕給綠燈')
+    console.error('check-research-artifact-consistency: git 找不到 stock-reports/ —— 拒絕給綠燈')
     process.exitCode = 1
     return
   }
