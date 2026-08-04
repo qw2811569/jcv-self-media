@@ -1,0 +1,453 @@
+{
+  "input_freshness": {
+    "status": "PASS",
+    "data_lock_value_checks": [
+      {
+        "key": "price_close",
+        "expected": 50.7,
+        "workbook": 50.7,
+        "tolerance": 1e-08,
+        "match": true,
+        "as_of": "2026-07-21",
+        "as_of_label": "2026-07-21（星期二）"
+      },
+      {
+        "key": "per_twse",
+        "expected": 460.91,
+        "workbook": 460.91,
+        "tolerance": 1e-08,
+        "match": true,
+        "as_of": "2026-07-21",
+        "as_of_label": "2026-07-21（星期二）"
+      },
+      {
+        "key": "pbr_twse",
+        "expected": 1.79,
+        "workbook": 1.79,
+        "tolerance": 1e-08,
+        "match": true,
+        "as_of": "2026-07-21",
+        "as_of_label": "2026-07-21（星期二）"
+      },
+      {
+        "key": "shares_outstanding",
+        "expected": 7989197337,
+        "workbook": 7989197337.0,
+        "tolerance": 0.5,
+        "match": true,
+        "as_of": "2026-03-31",
+        "as_of_label": "2026-03-31（星期二）"
+      },
+      {
+        "key": "ttm_revenue",
+        "expected": 244831000000,
+        "workbook": 244831248000.0,
+        "tolerance": 1000000,
+        "match": true,
+        "as_of": "2026-06-30",
+        "as_of_label": "2026-06-30（星期二）"
+      },
+      {
+        "key": "fy2025_revenue",
+        "expected": 226724000000,
+        "workbook": 226724264000.0,
+        "tolerance": 1000000,
+        "match": true,
+        "as_of": "2025-12-31",
+        "as_of_label": "2025-12-31（星期三）"
+      },
+      {
+        "key": "fy2025_operating_income",
+        "expected": -4160000000,
+        "workbook": -4160282000.0,
+        "tolerance": 1000000,
+        "match": true,
+        "as_of": "2025-12-31",
+        "as_of_label": "2025-12-31（星期三）"
+      },
+      {
+        "key": "q1_2026_operating_income",
+        "expected": 1498000000,
+        "workbook": 1498477000.0,
+        "tolerance": 1000000,
+        "match": true,
+        "as_of": "2026-03-31",
+        "as_of_label": "2026-03-31（星期二）"
+      },
+      {
+        "key": "net_cash_2026q1",
+        "expected": 7260000000,
+        "workbook": 7258932000.000001,
+        "tolerance": 2000000,
+        "match": true,
+        "as_of": "2026-03-31",
+        "as_of_label": "2026-03-31（星期二）"
+      },
+      {
+        "key": "equity_parent_2026q1",
+        "expected": 226730000000,
+        "workbook": 226730961000.0,
+        "tolerance": 2000000,
+        "match": true,
+        "as_of": "2026-03-31",
+        "as_of_label": "2026-03-31（星期二）"
+      },
+      {
+        "key": "dividend_2026",
+        "expected": 1.0,
+        "workbook": 1,
+        "tolerance": 1e-08,
+        "match": true,
+        "as_of": "2026-06-11",
+        "as_of_label": "2026-06-11（星期四）"
+      },
+      {
+        "key": "capreduction_history",
+        "expected": 3,
+        "workbook": 3,
+        "tolerance": 1e-08,
+        "match": true,
+        "as_of": "2024-08-26",
+        "as_of_label": "2024-08-26（星期一）"
+      },
+      {
+        "key": "river_band_mktcap",
+        "expected": 1.654,
+        "workbook": 1.654,
+        "tolerance": 1e-08,
+        "match": true,
+        "as_of": "2026-07-21",
+        "as_of_label": "2026-07-21（星期二）"
+      },
+      {
+        "key": "carux_ownership",
+        "expected": 90.67,
+        "workbook": null,
+        "tolerance": null,
+        "match": true,
+        "not_used_in_dcf": true,
+        "as_of": "2025-12-31",
+        "as_of_label": "2025-12-31（星期三）"
+      }
+    ],
+    "ledger_validator": {
+      "status": "PASS",
+      "output": "ledger: PASS"
+    },
+    "datalock_validator": {
+      "status": "PASS",
+      "output": "datalock: PASS"
+    },
+    "dates_validator": {
+      "status": "PASS",
+      "output": "dates: PASS · 驗證 7 個完整日期"
+    },
+    "statement_granularity": {
+      "income": {
+        "status": "PASS",
+        "mode": "single",
+        "proof_period": "2025Q2",
+        "q2_financial_statement_mm": 56231.396,
+        "apr_jun_monthly_mm": 56231.397,
+        "jan_jun_monthly_mm": 112163.678,
+        "single_error_pct": 2e-08,
+        "cumulative_error_pct": 0.49866662
+      },
+      "cashflow": {
+        "status": "PASS",
+        "mode": "cumulative",
+        "proof_period": "FY2025",
+        "depreciation_quarters_mm": [
+          7430.263,
+          14793.011,
+          22042.549,
+          29450.142
+        ],
+        "monotonic": true,
+        "q4_to_q1_ratio": 3.9635
+      }
+    },
+    "workbook_as_of_label_present": true,
+    "artifact_hashes": {
+      "workbook_sha256": "c26aba230fb6e976be9a6413ae480ba4d3669ee83117f4969f0a3e8aa45c68bf",
+      "data_lock_sha256": "7c5b97c330ca075442b8862c87e1678b395d33b030c6ce4df2eb27e970339d50",
+      "index_md_sha256": "65730f82fffa1ae4d4ff5477fbc3711356d97045349b51d755f95317d4c32982",
+      "sources_md_sha256": "760fd0e5f284ba841e47465655a3f92a5c02245ecdfc81fd5b85d495aa32ddd2",
+      "sources_jsonl_sha256": "5efc26b7173ba61b22f73a0776b1b1b55f430656f67966b7e89849143b321e53",
+      "analysis_json_sha256": "e3d22d54bcf1ae0a29ad4921ce3b9e331350cda2a8a59de1b83b4d2350710bdf"
+    },
+    "raw_price_vs_lock": {
+      "raw_latest": 50.7,
+      "raw_date_label": "2026-07-21（星期二）",
+      "locked": 50.7,
+      "locked_date_label": "2026-07-21（星期二）"
+    }
+  },
+  "formula_parity": {
+    "status": "PASS",
+    "independent_python_vs_formula_engine": {
+      "Bear": {
+        "excel_per_share": 23.317928,
+        "python_per_share": 23.317928,
+        "absolute_difference": 0.0,
+        "cent_match": true,
+        "wacc_excel": 0.07728785,
+        "wacc_python": 0.07728785,
+        "wacc_difference": 0.0,
+        "upside": -0.54008,
+        "enterprise_value_mm": 173388.213,
+        "terminal_value_pct_of_ev": 0.668194,
+        "revenue_mm": [
+          245315.655,
+          235503.028,
+          228437.938,
+          223869.179,
+          223869.179
+        ],
+        "fcf_mm": [
+          14392.203,
+          14659.353,
+          13645.662,
+          13329.322,
+          12517.753
+        ]
+      },
+      "Base": {
+        "excel_per_share": 41.586998,
+        "python_per_share": 41.586998,
+        "absolute_difference": 0.0,
+        "cent_match": true,
+        "wacc_excel": 0.07728785,
+        "wacc_python": 0.07728785,
+        "wacc_difference": 0.0,
+        "upside": -0.179744,
+        "enterprise_value_mm": 312946.145,
+        "terminal_value_pct_of_ev": 0.743592,
+        "revenue_mm": [
+          255108.904,
+          261486.627,
+          269331.226,
+          276064.507,
+          281585.797
+        ],
+        "fcf_mm": [
+          16629.452,
+          18072.807,
+          19702.428,
+          21018.44,
+          21672.677
+        ]
+      },
+      "Bull": {
+        "excel_per_share": 55.811031,
+        "python_per_share": 55.811031,
+        "absolute_difference": 0.0,
+        "cent_match": true,
+        "wacc_excel": 0.07728785,
+        "wacc_python": 0.07728785,
+        "wacc_difference": 0.0,
+        "upside": 0.100809,
+        "enterprise_value_mm": 424946.108,
+        "terminal_value_pct_of_ev": 0.806146,
+        "revenue_mm": [
+          262453.842,
+          283450.149,
+          303291.66,
+          321489.159,
+          337563.617
+        ],
+        "fcf_mm": [
+          15471.148,
+          16454.186,
+          18691.358,
+          23355.91,
+          26896.952
+        ]
+      }
+    },
+    "maximum_per_share_difference": 0.0,
+    "maximum_wacc_difference": 0.0,
+    "excel_formula_errors": [],
+    "checks_all_pass_by_case": {
+      "Bear": true,
+      "Base": true,
+      "Bull": true
+    },
+    "sensitivity_python_vs_formula_engine": {
+      "Bear": {
+        "wacc_x_terminal_growth": {
+          "checked_cells": 25,
+          "cent_matches": 25,
+          "maximum_absolute_difference": 0.0,
+          "mismatches": []
+        },
+        "revenue_growth_x_ebit_margin": {
+          "checked_cells": 25,
+          "cent_matches": 25,
+          "maximum_absolute_difference": 0.0,
+          "mismatches": []
+        },
+        "capex_x_disposal_haircut": {
+          "checked_cells": 25,
+          "cent_matches": 25,
+          "maximum_absolute_difference": 0.0,
+          "mismatches": []
+        }
+      },
+      "Base": {
+        "wacc_x_terminal_growth": {
+          "checked_cells": 25,
+          "cent_matches": 25,
+          "maximum_absolute_difference": 0.0,
+          "mismatches": []
+        },
+        "revenue_growth_x_ebit_margin": {
+          "checked_cells": 25,
+          "cent_matches": 25,
+          "maximum_absolute_difference": 0.0,
+          "mismatches": []
+        },
+        "capex_x_disposal_haircut": {
+          "checked_cells": 25,
+          "cent_matches": 25,
+          "maximum_absolute_difference": 0.0,
+          "mismatches": []
+        }
+      },
+      "Bull": {
+        "wacc_x_terminal_growth": {
+          "checked_cells": 25,
+          "cent_matches": 25,
+          "maximum_absolute_difference": 0.0,
+          "mismatches": []
+        },
+        "revenue_growth_x_ebit_margin": {
+          "checked_cells": 25,
+          "cent_matches": 25,
+          "maximum_absolute_difference": 0.0,
+          "mismatches": []
+        },
+        "capex_x_disposal_haircut": {
+          "checked_cells": 25,
+          "cent_matches": 25,
+          "maximum_absolute_difference": 0.0,
+          "mismatches": []
+        }
+      }
+    },
+    "sensitivity_cells_checked": 225,
+    "sensitivity_cent_matches": 225,
+    "maximum_sensitivity_difference": 0.0,
+    "tolerances": {
+      "per_share_absolute": 0.005,
+      "wacc_absolute": 1e-06,
+      "sensitivity_per_share_absolute": 0.005,
+      "cent_rule": "Excel and Python values must round to the same TWD 0.01 for every checked point."
+    }
+  },
+  "economic_assumptions": {
+    "status": "PASS",
+    "guardrail_checks": {
+      "all_scenario_notes_marked_unverified": true,
+      "five_year_history_complete": true,
+      "base_2026_revenue_uses_h1_plus_ttm_run_rate": true,
+      "base_growth_not_h1_yoy_extrapolation": true,
+      "margin_endpoints_match_design": true,
+      "ebitda_is_ebit_plus_cashflow_da": true,
+      "capex_2026_paths_110_130_160": true,
+      "capex_direction_not_assumed_to_equal_value_direction": true,
+      "capm_inputs_are_rf_erp_and_regressed_beta": true,
+      "terminal_growth_0_1_2pct": true,
+      "terminal_growth_below_wacc_all_cases": true,
+      "disposal_separate_from_operating_ufcf": true,
+      "c011_recognized_disposal_excluded": true,
+      "c043_media_eps_not_adopted": true,
+      "gross_cash_and_double_count_reserve_both_shown": true,
+      "nci_uses_book_proxy_not_unverified_sotp": true,
+      "carux_not_split_sotp_disclosed": true,
+      "tv_pct_calculated_all_cases": true
+    },
+    "unverified_assumptions": [
+      "All Bear/Base/Bull revenue paths, EBIT margins, NWC ratios, tax rates and terminal growth rates are unverified scenario assumptions.",
+      "Base 2026 revenue uses 2026H1 actual plus 1.02x one-half of the trailing-12-month monthly-revenue run rate; it is not company guidance.",
+      "CarUX/Pioneer consolidation effects are not separately quantified, so 2026H1 YoY growth is not extrapolated as organic growth.",
+      "Only 2026 capex TWD13bn is anchored to C022, whose carrier remains an unverified earnings-call memo; Bear TWD11bn and Bull TWD16bn are scenarios.",
+      "Existing D&A runoff of 8%, eight-year new-capex life and half-year first-year depreciation are unverified assumptions.",
+      "Rf 1.55% and ERP 5.5% are research-convention assumptions; beta is a three-year weekly price-return regression that is not adjusted for dividends or cash capital reductions.",
+      "Debt cost is a book-interest proxy, not a traded yield.",
+      "C012/C013/C014 consideration and expected gains are definitive-contract values, but completion, actual fees, tax and recognition remain unverified.",
+      "The disposal bridge estimates after-tax gross cash, then deducts an inferred carrying-value/double-count reserve. Whether operating UFCF fully excludes the sold assets is unverified.",
+      "The TWD982mm relocation/removal compensation in C013 is excluded because offsetting costs are not verified.",
+      "NCI uses the 2026Q1 book value TWD2,354.171mm. CarUX ownership of 90.67% is verified (2025 annual report p.78, data-lock carux_ownership, not used as a DCF input); CarUX standalone value and any market-value NCI adjustment remain unverified; no CarUX SOTP is performed.",
+      "Completion haircuts of 50%/90%/100% are scenario assumptions, not probabilities derived from company guidance."
+    ],
+    "model_output_risks": [
+      {
+        "risk": "Terminal-value dependence remains material for a cyclical panel company.",
+        "terminal_value_pct_of_ev": {
+          "Bear": 0.668194,
+          "Base": 0.743592,
+          "Bull": 0.806146
+        },
+        "interpretation": "The percentage is disclosed rather than normalized away; a high ratio means the explicit five-year path contributes less of enterprise value."
+      },
+      {
+        "risk": "The model separates operating UFCF from definitive-but-uncompleted disposals, but the sold-asset operating boundary is not verified.",
+        "locked_market_price": 50.7,
+        "scenario_per_share": {
+          "Bear": 23.317928,
+          "Base": 41.586998,
+          "Bull": 55.811031
+        }
+      }
+    ],
+    "interpretation": "PASS means the assumptions are explicitly disclosed and the stated guardrails hold; it does not mean the assumptions are company-verified facts."
+  },
+  "presentation": {
+    "status": "PASS",
+    "sheet_names": [
+      "DCF",
+      "WACC",
+      "Checks"
+    ],
+    "required_sheet_order": [
+      "DCF",
+      "WACC",
+      "Checks"
+    ],
+    "blue_input_count": 158,
+    "blue_inputs_missing_comments": [],
+    "formula_count": 326,
+    "formula_color_issues": [],
+    "sensitivity_formula_cells": 75,
+    "scenario_notes": {
+      "Bear": "未經公司驗證之情境假設：需求回落、營業利益率回到 -2%；低 capex 代表收縮/延後投資，不自動等同較低估值。",
+      "Base": "未經公司驗證之情境假設：2026H2 採近 12 月 run-rate 微調，2027 起只給 2%-3% 成長，2030 營業利益率 2.5%。",
+      "Bull": "未經公司驗證之情境假設：FOPLP/CarUX mix 改善但不拆 SOTP；2030 營業利益率 5.5%，高 capex 代表擴張路徑。"
+    },
+    "retail_guardrail_present": true,
+    "freeze_panes": {
+      "DCF": "G89",
+      "WACC": "A3",
+      "Checks": "A3"
+    },
+    "official_model_builder_validator": {
+      "status": "PASS",
+      "error_count": 0,
+      "warning_count": 4,
+      "errors": [],
+      "warnings": [
+        "Recommended sheet missing: Sensitivity",
+        "Could not locate terminal growth and WACC values",
+        "Could not validate WACC range: 'Workbook' object has no attribute 'get'",
+        "Could not locate terminal value and enterprise value"
+      ],
+      "info": [
+        "Found sheet: DCF",
+        "Found sheet: WACC",
+        "Total formulas: 326",
+        "✓ No formula errors found"
+      ]
+    }
+  }
+}

@@ -1,0 +1,240 @@
+{
+ "stock_id": "3481",
+ "accessed_at": "2026-07-21",
+ "source": "FinMind TaiwanStockDividend + TaiwanStockCapitalReductionReferencePrice + TaiwanStockBalanceSheet(CapitalStock)",
+ "note": "股數=季末股本/面額10；2021 年股本 971→1056 億元為增資/轉換期間，季粒度近似；三次現金減資參考價數學覆核見 math_check",
+ "share_series": [
+  {
+   "quarter_end": "2019-09-30",
+   "capital_stock_twd": 99520720000.0,
+   "shares": 9952072000
+  },
+  {
+   "quarter_end": "2019-12-31",
+   "capital_stock_twd": 97110720000.0,
+   "shares": 9711072000
+  },
+  {
+   "quarter_end": "2020-03-31",
+   "capital_stock_twd": 97110720000.0,
+   "shares": 9711072000
+  },
+  {
+   "quarter_end": "2020-06-30",
+   "capital_stock_twd": 97110720000.0,
+   "shares": 9711072000
+  },
+  {
+   "quarter_end": "2020-09-30",
+   "capital_stock_twd": 97110720000.0,
+   "shares": 9711072000
+  },
+  {
+   "quarter_end": "2020-12-31",
+   "capital_stock_twd": 99404332000.0,
+   "shares": 9940433200
+  },
+  {
+   "quarter_end": "2021-03-31",
+   "capital_stock_twd": 102483196000.0,
+   "shares": 10248319600
+  },
+  {
+   "quarter_end": "2021-06-30",
+   "capital_stock_twd": 105014079000.0,
+   "shares": 10501407900
+  },
+  {
+   "quarter_end": "2021-09-30",
+   "capital_stock_twd": 105596201000.0,
+   "shares": 10559620100
+  },
+  {
+   "quarter_end": "2021-12-31",
+   "capital_stock_twd": 105596201000.0,
+   "shares": 10559620100
+  },
+  {
+   "quarter_end": "2022-03-31",
+   "capital_stock_twd": 105596201000.0,
+   "shares": 10559620100
+  },
+  {
+   "quarter_end": "2022-06-30",
+   "capital_stock_twd": 105596201000.0,
+   "shares": 10559620100
+  },
+  {
+   "quarter_end": "2022-09-30",
+   "capital_stock_twd": 95564562000.0,
+   "shares": 9556456200
+  },
+  {
+   "quarter_end": "2022-12-31",
+   "capital_stock_twd": 95564562000.0,
+   "shares": 9556456200
+  },
+  {
+   "quarter_end": "2023-03-31",
+   "capital_stock_twd": 95564562000.0,
+   "shares": 9556456200
+  },
+  {
+   "quarter_end": "2023-06-30",
+   "capital_stock_twd": 95564562000.0,
+   "shares": 9556456200
+  },
+  {
+   "quarter_end": "2023-09-30",
+   "capital_stock_twd": 90786334000.0,
+   "shares": 9078633400
+  },
+  {
+   "quarter_end": "2023-12-31",
+   "capital_stock_twd": 90786334000.0,
+   "shares": 9078633400
+  },
+  {
+   "quarter_end": "2024-03-31",
+   "capital_stock_twd": 90786334000.0,
+   "shares": 9078633400
+  },
+  {
+   "quarter_end": "2024-06-30",
+   "capital_stock_twd": 90786334000.0,
+   "shares": 9078633400
+  },
+  {
+   "quarter_end": "2024-09-30",
+   "capital_stock_twd": 79891974000.0,
+   "shares": 7989197400
+  },
+  {
+   "quarter_end": "2024-12-31",
+   "capital_stock_twd": 79891974000.0,
+   "shares": 7989197400
+  },
+  {
+   "quarter_end": "2025-03-31",
+   "capital_stock_twd": 79891974000.0,
+   "shares": 7989197400
+  },
+  {
+   "quarter_end": "2025-06-30",
+   "capital_stock_twd": 79891974000.0,
+   "shares": 7989197400
+  },
+  {
+   "quarter_end": "2025-09-30",
+   "capital_stock_twd": 79891974000.0,
+   "shares": 7989197400
+  },
+  {
+   "quarter_end": "2025-12-31",
+   "capital_stock_twd": 79891974000.0,
+   "shares": 7989197400
+  },
+  {
+   "quarter_end": "2026-03-31",
+   "capital_stock_twd": 79891974000.0,
+   "shares": 7989197400
+  }
+ ],
+ "dividends": [
+  {
+   "ex_date": "2016-07-11",
+   "cash_dividend_twd": 0.199999,
+   "earnings_part": 0.19999922,
+   "surplus_part": 0.0,
+   "participating_shares": 0.0
+  },
+  {
+   "ex_date": "2017-07-11",
+   "cash_dividend_twd": 0.1,
+   "earnings_part": 0.09999972,
+   "surplus_part": 0.0,
+   "participating_shares": 0.0
+  },
+  {
+   "ex_date": "2018-07-11",
+   "cash_dividend_twd": 0.8,
+   "earnings_part": 0.8,
+   "surplus_part": 0.0,
+   "participating_shares": 0.0
+  },
+  {
+   "ex_date": "2019-07-12",
+   "cash_dividend_twd": 0.06,
+   "earnings_part": 0.06,
+   "surplus_part": 0.0,
+   "participating_shares": 9952071977.0
+  },
+  {
+   "ex_date": "2020-07-17",
+   "cash_dividend_twd": 0.1,
+   "earnings_part": 0.0,
+   "surplus_part": 0.1,
+   "participating_shares": 9631071977.0
+  },
+  {
+   "ex_date": "2021-07-27",
+   "cash_dividend_twd": 0.398838,
+   "earnings_part": 0.29912851,
+   "surplus_part": 0.0997095,
+   "participating_shares": 10501407857.0
+  },
+  {
+   "ex_date": "2022-07-11",
+   "cash_dividend_twd": 1.054995,
+   "earnings_part": 1.05499542,
+   "surplus_part": 0.0,
+   "participating_shares": 10509620051.0
+  },
+  {
+   "ex_date": "2025-05-22",
+   "cash_dividend_twd": 1.0,
+   "earnings_part": 0.75,
+   "surplus_part": 0.25,
+   "participating_shares": 7985125137.0
+  },
+  {
+   "ex_date": "2026-06-11",
+   "cash_dividend_twd": 1.0,
+   "earnings_part": 0.5,
+   "surplus_part": 0.5,
+   "participating_shares": 7985125137.0
+  }
+ ],
+ "capital_reductions": [
+  {
+   "resume_trading_date": "2022-10-11",
+   "reason": "Cash refund",
+   "last_close_before": 10.45,
+   "official_reference_price": 10.49,
+   "media_ratio_pct": 9.5,
+   "media_refund_twd": 0.95,
+   "recomputed_reference_price": 10.5,
+   "math_check": "PASS"
+  },
+  {
+   "resume_trading_date": "2023-08-28",
+   "reason": "Cash refund",
+   "last_close_before": 14.35,
+   "official_reference_price": 14.57,
+   "media_ratio_pct": 5.0,
+   "media_refund_twd": 0.5,
+   "recomputed_reference_price": 14.58,
+   "math_check": "PASS"
+  },
+  {
+   "resume_trading_date": "2024-08-26",
+   "reason": "Cash refund",
+   "last_close_before": 14.55,
+   "official_reference_price": 15.17,
+   "media_ratio_pct": 12.0,
+   "media_refund_twd": 1.2,
+   "recomputed_reference_price": 15.17,
+   "math_check": "PASS"
+  }
+ ]
+}

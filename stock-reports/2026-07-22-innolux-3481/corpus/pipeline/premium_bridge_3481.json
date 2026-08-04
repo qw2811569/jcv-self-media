@@ -1,0 +1,63 @@
+{
+ "generator": "docs/research/innolux-3481/pipeline/build_premium_bridge_3481.py",
+ "method": "one-at-a-time swap of each Bull parameter group onto Base, shared Python core with verify_models_3481.py; raw-precision deltas, fail-closed parity + key-set check",
+ "input_manifest": {
+  "workbook_sha256": "c26aba230fb6e976be9a6413ae480ba4d3669ee83117f4969f0a3e8aa45c68bf",
+  "data_lock_sha256": "7c5b97c330ca075442b8862c87e1678b395d33b030c6ce4df2eb27e970339d50",
+  "verify_report_sha256": "54743b85b5ce39fd875598c26d7fcb95d995f328132dc69cded8f034d446edfd",
+  "verify_report_layers": {
+   "input_freshness": "PASS",
+   "formula_parity": "PASS",
+   "economic_assumptions": "PASS",
+   "presentation": "PASS"
+  },
+  "verify_report_sensitivity": "225/225"
+ },
+ "base_per_share": 41.587,
+ "bull_per_share": 55.811,
+ "bear_per_share": 23.3179,
+ "components_vs_base": {
+  "h2_2026": {
+   "per_share": 41.840234,
+   "delta_vs_base": 0.253236
+  },
+  "growth_2027_30": {
+   "per_share": 42.681463,
+   "delta_vs_base": 1.094465
+  },
+  "ebit_margin_path": {
+   "per_share": 52.900819,
+   "delta_vs_base": 11.31382
+  },
+  "capex_path": {
+   "per_share": 34.406951,
+   "delta_vs_base": -7.180047
+  },
+  "nwc_ratio": {
+   "per_share": 41.451765,
+   "delta_vs_base": -0.135233
+  },
+  "disposal_completion_100": {
+   "per_share": 41.784956,
+   "delta_vs_base": 0.197958
+  },
+  "terminal_growth": {
+   "per_share": 47.012883,
+   "delta_vs_base": 5.425884
+  }
+ },
+ "combined_all_on_per_share": 55.811031,
+ "base_plus_deltas_sum": 52.557081,
+ "unresolved_higher_order_residual": 3.25395,
+ "display_precision_note": "sum 與 residual 均由 raw 全精度計算後各自 round(6)，self-consistent 至 1e-6",
+ "residual_note": "combined−Base−Σ(one-at-a-time raw deltas)；混合所有高階交互（margin×growth×tg、capex×tg、growth×NWC…），未做 pairwise/Shapley 分解，不得命名為特定組合",
+ "bull_parity_check": {
+  "combined_minus_bull": 0.0,
+  "status": "PASS"
+ },
+ "notes": [
+  "capex_path 是 Bull business case 的再投資成本抵減（reinvestment debit）：one-at-a-time −7.18、last-added（其餘全 Bull 後最後加入）實跑約 −8.09——兩口徑下都是成本抵減，不是價值 driver",
+  "disposal_completion_100 只把 haircut 0.9→1.0，量級小；三數並列（完整 uplift ~1.98／Base 已含 ~1.78／Bull 邊際 +0.20）見 sources.md V010",
+  "所有值屬情境敏感度非公允價值；未經公司驗證之情境假設"
+ ]
+}

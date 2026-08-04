@@ -1,0 +1,1102 @@
+{
+ "run": {
+  "generator": "docs/research/innolux-3481/pipeline/build_tiandi_3481.mjs",
+  "command": "node docs/research/innolux-3481/pipeline/build_tiandi_3481.mjs --data-dir .tmp/innolux-3481-data/data",
+  "current_price": 50.7,
+  "current_price_date": "2026-07-21",
+  "current_ttm_revenue": 244831248000,
+  "current_shares": 7989197400,
+  "selector": "sorted[Math.floor((n-1)*p)]",
+  "canonical_engine": "scripts/lib/podcast-valuation.mjs",
+  "primary_series": "proxy_mktcap",
+  "primary_series_reason": "窗內股數 105.6 億股→79.9 億股（減資×3＋2021 增資），spread 見 max_share_spread_pct；raw per-share proxy 受股數事件機械扭曲",
+  "canonical_ps_parity": {
+   "status": "PASS",
+   "p25_difference": 0,
+   "median_difference": 0,
+   "p75_difference": 0,
+   "selected_metric": "PS",
+   "per_current": 460.91
+  },
+  "raw_inputs": [
+   {
+    "path": ".tmp/innolux-3481-data/data/3481_price.json",
+    "sha256": "ec1e9b9abcdace3321a53432e38d042159babfb1152168b35cb3e8d32dbcc6ac"
+   },
+   {
+    "path": ".tmp/innolux-3481-data/data/3481_monthrev.json",
+    "sha256": "fd28e34e6fce96d19000b2df318f6471cc75ce8bfa6c02dc7d5e80ef842b9e51"
+   },
+   {
+    "path": ".tmp/innolux-3481-data/data/3481_per.json",
+    "sha256": "fd4a1ddf52b124680763c5835d8430298fa04c4e8ce761a4585e0b530a73d2e4"
+   },
+   {
+    "path": "docs/research/innolux-3481/pipeline/tiandi_3481_corporate_actions.json",
+    "sha256": "bceb6d39f510ecda7508077903a433f12db33494414df8e4ba31d78813053367"
+   }
+  ]
+ },
+ "window": {
+  "expected_first": "2019-06",
+  "expected_last": "2026-06",
+  "expected_observations": 85,
+  "actual_observations": 85,
+  "missing_months": [],
+  "max_share_spread_pct": 32.17
+ },
+ "band_raw": {
+  "p10": {
+   "proxy": 3.117082019818644e-11,
+   "implied_price": 7.63,
+   "month": "2019-11"
+  },
+  "p25": {
+   "proxy": 4.182132885994834e-11,
+   "implied_price": 10.24,
+   "month": "2022-04"
+  },
+  "p50": {
+   "proxy": 5.820961356489989e-11,
+   "implied_price": 14.25,
+   "month": "2021-02"
+  },
+  "p75": {
+   "proxy": 6.979139398405094e-11,
+   "implied_price": 17.09,
+   "month": "2024-11"
+  },
+  "p90": {
+   "proxy": 7.57856756618377e-11,
+   "implied_price": 18.55,
+   "month": "2024-01"
+  },
+  "max": {
+   "proxy": 2.8060143695383196e-10,
+   "implied_price": 68.7,
+   "month": "2026-06"
+  },
+  "min": {
+   "proxy": 2.1572458133344688e-11,
+   "implied_price": 5.28,
+   "month": "2020-03"
+  }
+ },
+ "band_mktcap": {
+  "p10": {
+   "proxy": 0.31021424691140576,
+   "implied_price": 9.51,
+   "month": "2019-11"
+  },
+  "p25": {
+   "proxy": 0.42275996955540207,
+   "implied_price": 12.96,
+   "month": "2025-06"
+  },
+  "p50": {
+   "proxy": 0.5248761984134884,
+   "implied_price": 16.08,
+   "month": "2021-08"
+  },
+  "p75": {
+   "proxy": 0.6304208413176713,
+   "implied_price": 19.32,
+   "month": "2024-03"
+  },
+  "p90": {
+   "proxy": 0.7412407811087954,
+   "implied_price": 22.72,
+   "month": "2023-06"
+  },
+  "max": {
+   "proxy": 2.2417802705478183,
+   "implied_price": 68.7,
+   "month": "2026-06"
+  },
+  "min": {
+   "proxy": 0.20949169414989585,
+   "implied_price": 6.42,
+   "month": "2020-03"
+  }
+ },
+ "structural_break_mktcap": {
+  "month": "2026-05",
+  "prior_max_proxy": 0.985392593733,
+  "confirm": "INSUFFICIENT-TAIL(1)"
+ },
+ "pre_break_mktcap": null,
+ "cutoff_sensitivity_mktcap": [
+  {
+   "cutoff_month": "2024-12",
+   "observations": 67,
+   "p90_implied_price_mktcap": 20.91,
+   "max_implied_price_mktcap": 30.2,
+   "max_month": "2021-04"
+  },
+  {
+   "cutoff_month": "2025-06",
+   "observations": 73,
+   "p90_implied_price_mktcap": 20.81,
+   "max_implied_price_mktcap": 30.2,
+   "max_month": "2021-04"
+  },
+  {
+   "cutoff_month": "2025-12",
+   "observations": 79,
+   "p90_implied_price_mktcap": 20.81,
+   "max_implied_price_mktcap": 30.2,
+   "max_month": "2021-04"
+  },
+  {
+   "cutoff_month": "2026-03",
+   "observations": 82,
+   "p90_implied_price_mktcap": 21.08,
+   "max_implied_price_mktcap": 30.2,
+   "max_month": "2021-04"
+  },
+  {
+   "cutoff_month": "2026-04",
+   "observations": 83,
+   "p90_implied_price_mktcap": 21.29,
+   "max_implied_price_mktcap": 30.2,
+   "max_month": "2021-04"
+  }
+ ],
+ "observations": [
+  {
+   "month": "2019-06",
+   "price_date": "2019-06-28",
+   "month_end_close": 7.33,
+   "ttm_revenue": 269250055000,
+   "shares": 9952072000,
+   "proxy_raw": 2.7223764169704625e-11,
+   "proxy_mktcap": 0.27093286112792064,
+   "implied_price_raw": 6.665228156926467,
+   "implied_price_mktcap": 8.302815313357948
+  },
+  {
+   "month": "2019-07",
+   "price_date": "2019-07-31",
+   "month_end_close": 7.23,
+   "ttm_revenue": 264640883000,
+   "shares": 9952072000,
+   "proxy_raw": 2.732004185460642e-11,
+   "proxy_mktcap": 0.2718910235800566,
+   "implied_price_raw": 6.688799942675525,
+   "implied_price_mktcap": 8.332178476789508
+  },
+  {
+   "month": "2019-08",
+   "price_date": "2019-08-30",
+   "month_end_close": 7.02,
+   "ttm_revenue": 261307629000,
+   "shares": 9952072000,
+   "proxy_raw": 2.6864887285782228e-11,
+   "proxy_mktcap": 0.26736129253998936,
+   "implied_price_raw": 6.577363881557396,
+   "implied_price_mktcap": 8.193363568593098
+  },
+  {
+   "month": "2019-09",
+   "price_date": "2019-09-27",
+   "month_end_close": 6.6,
+   "ttm_revenue": 258636659000,
+   "shares": 9952072000,
+   "proxy_raw": 2.5518424284934796e-11,
+   "proxy_mktcap": 0.25396119581021964,
+   "implied_price_raw": 6.247707664674094,
+   "implied_price_mktcap": 7.782713757177717
+  },
+  {
+   "month": "2019-10",
+   "price_date": "2019-10-31",
+   "month_end_close": 6.77,
+   "ttm_revenue": 255756760000,
+   "shares": 9952072000,
+   "proxy_raw": 2.647046357640752e-11,
+   "proxy_mktcap": 0.2634359593857851,
+   "implied_price_raw": 6.480796632550396,
+   "implied_price_mktcap": 8.07307060712996
+  },
+  {
+   "month": "2019-11",
+   "price_date": "2019-11-29",
+   "month_end_close": 7.9,
+   "ttm_revenue": 253442160000,
+   "shares": 9952072000,
+   "proxy_raw": 3.117082019818644e-11,
+   "proxy_mktcap": 0.31021424691140576,
+   "implied_price_raw": 7.631590810305593,
+   "implied_price_mktcap": 9.506604658272634
+  },
+  {
+   "month": "2019-12",
+   "price_date": "2019-12-31",
+   "month_end_close": 8.33,
+   "ttm_revenue": 251971209000,
+   "shares": 9711072000,
+   "proxy_raw": 3.3059332584303313e-11,
+   "proxy_mktcap": 0.32104155899811554,
+   "implied_price_raw": 8.093957654662047,
+   "implied_price_mktcap": 9.838410745661918
+  },
+  {
+   "month": "2020-01",
+   "price_date": "2020-01-31",
+   "month_end_close": 8.8,
+   "ttm_revenue": 247344726000,
+   "shares": 9711072000,
+   "proxy_raw": 3.557787603686363e-11,
+   "proxy_mktcap": 0.34549931580105736,
+   "implied_price_raw": 8.710575791294616,
+   "implied_price_mktcap": 10.587925724644005
+  },
+  {
+   "month": "2020-02",
+   "price_date": "2020-02-27",
+   "month_end_close": 7.9,
+   "ttm_revenue": 243335450000,
+   "shares": 9711072000,
+   "proxy_raw": 3.2465471019532915e-11,
+   "proxy_mktcap": 0.31527452658459754,
+   "implied_price_raw": 7.948561786620076,
+   "implied_price_mktcap": 9.661678381650226
+  },
+  {
+   "month": "2020-03",
+   "price_date": "2020-03-31",
+   "month_end_close": 5.23,
+   "ttm_revenue": 242438760000,
+   "shares": 9711072000,
+   "proxy_raw": 2.1572458133344688e-11,
+   "proxy_mktcap": 0.20949169414989585,
+   "implied_price_raw": 5.28161184721453,
+   "implied_price_mktcap": 6.4199331117232505
+  },
+  {
+   "month": "2020-04",
+   "price_date": "2020-04-30",
+   "month_end_close": 6.54,
+   "ttm_revenue": 242239590000,
+   "shares": 9711072000,
+   "proxy_raw": 2.6998064189259898e-11,
+   "proxy_mktcap": 0.2621801452025245,
+   "implied_price_raw": 6.6099697490406095,
+   "implied_price_mktcap": 8.034585820943075
+  },
+  {
+   "month": "2020-05",
+   "price_date": "2020-05-29",
+   "month_end_close": 6.22,
+   "ttm_revenue": 243277266000,
+   "shares": 9711072000,
+   "proxy_raw": 2.556753494590818e-11,
+   "proxy_mktcap": 0.24828817272223044,
+   "implied_price_raw": 6.259731489090313,
+   "implied_price_mktcap": 7.608862335936678
+  },
+  {
+   "month": "2020-06",
+   "price_date": "2020-06-30",
+   "month_end_close": 7.9,
+   "ttm_revenue": 246146427000,
+   "shares": 9711072000,
+   "proxy_raw": 3.209471734481037e-11,
+   "proxy_mktcap": 0.31167411095510233,
+   "implied_price_raw": 7.857789701737169,
+   "implied_price_mktcap": 9.551342611014741
+  },
+  {
+   "month": "2020-07",
+   "price_date": "2020-07-31",
+   "month_end_close": 8.3,
+   "ttm_revenue": 249379320000,
+   "shares": 9711072000,
+   "proxy_raw": 3.328263145476538e-11,
+   "proxy_mktcap": 0.3232100304066913,
+   "implied_price_raw": 8.148628195794263,
+   "implied_price_mktcap": 9.904864174540007
+  },
+  {
+   "month": "2020-08",
+   "price_date": "2020-08-31",
+   "month_end_close": 9.12,
+   "ttm_revenue": 252773709000,
+   "shares": 9711072000,
+   "proxy_raw": 3.60797016275138e-11,
+   "proxy_mktcap": 0.3503725802433037,
+   "implied_price_raw": 8.833438376931834,
+   "implied_price_mktcap": 10.737268312577706
+  },
+  {
+   "month": "2020-09",
+   "price_date": "2020-09-30",
+   "month_end_close": 9.37,
+   "ttm_revenue": 257421109000,
+   "shares": 9711072000,
+   "proxy_raw": 3.6399501332270304e-11,
+   "proxy_mktcap": 0.35347817820177285,
+   "implied_price_raw": 8.911735337757401,
+   "implied_price_mktcap": 10.83244025362378
+  },
+  {
+   "month": "2020-10",
+   "price_date": "2020-10-30",
+   "month_end_close": 9.91,
+   "ttm_revenue": 260372194000,
+   "shares": 9711072000,
+   "proxy_raw": 3.806089985169461e-11,
+   "proxy_mktcap": 0.36961213884459565,
+   "implied_price_raw": 9.318497610693408,
+   "implied_price_mktcap": 11.326870109539618
+  },
+  {
+   "month": "2020-11",
+   "price_date": "2020-11-30",
+   "month_end_close": 10.05,
+   "ttm_revenue": 264968864000,
+   "shares": 9711072000,
+   "proxy_raw": 3.792898474290172e-11,
+   "proxy_mktcap": 0.36833110172522004,
+   "implied_price_raw": 9.286200669977587,
+   "implied_price_mktcap": 11.287612359234055
+  },
+  {
+   "month": "2020-12",
+   "price_date": "2020-12-31",
+   "month_end_close": 14.1,
+   "ttm_revenue": 269911050000,
+   "shares": 9940433200,
+   "proxy_raw": 5.2239432212945707e-11,
+   "proxy_mktcap": 0.519282586318715,
+   "implied_price_raw": 12.7898453835069,
+   "implied_price_mktcap": 15.913563942365318
+  },
+  {
+   "month": "2021-01",
+   "price_date": "2021-01-29",
+   "month_end_close": 13.05,
+   "ttm_revenue": 280841108000,
+   "shares": 9940433200,
+   "proxy_raw": 4.646755630945595e-11,
+   "proxy_mktcap": 0.4619076394613854,
+   "implied_price_raw": 11.376709802754375,
+   "implied_price_mktcap": 14.155292223730138
+  },
+  {
+   "month": "2021-02",
+   "price_date": "2021-02-26",
+   "month_end_close": 17,
+   "ttm_revenue": 292047979000,
+   "shares": 9940433200,
+   "proxy_raw": 5.820961356489989e-11,
+   "proxy_mktcap": 0.5786287752397012,
+   "implied_price_raw": 14.25153233469217,
+   "implied_price_mktcap": 17.732244939979523
+  },
+  {
+   "month": "2021-03",
+   "price_date": "2021-03-31",
+   "month_end_close": 21.1,
+   "ttm_revenue": 303358170000,
+   "shares": 10248319600,
+   "proxy_raw": 6.955474447910864e-11,
+   "proxy_mktcap": 0.7128192511182408,
+   "implied_price_raw": 17.029174895141278,
+   "implied_price_mktcap": 21.844550599000634
+  },
+  {
+   "month": "2021-04",
+   "price_date": "2021-04-29",
+   "month_end_close": 30.1,
+   "ttm_revenue": 313047228000,
+   "shares": 10248319600,
+   "proxy_raw": 9.615162604155052e-11,
+   "proxy_mktcap": 0.9853925937334925,
+   "implied_price_raw": 23.540922600982114,
+   "implied_price_mktcap": 30.197638938515645
+  },
+  {
+   "month": "2021-05",
+   "price_date": "2021-05-31",
+   "month_end_close": 24.35,
+   "ttm_revenue": 322381101000,
+   "shares": 10248319600,
+   "proxy_raw": 7.553172293434162e-11,
+   "proxy_mktcap": 0.7740732365697827,
+   "implied_price_raw": 18.49252598960508,
+   "implied_price_mktcap": 23.72169656901695
+  },
+  {
+   "month": "2021-06",
+   "price_date": "2021-06-30",
+   "month_end_close": 20.75,
+   "ttm_revenue": 329710500000,
+   "shares": 10501407900,
+   "proxy_raw": 6.293399815899099e-11,
+   "proxy_mktcap": 0.6608955854454135,
+   "implied_price_raw": 15.408209310895467,
+   "implied_price_mktcap": 20.253334957312635
+  },
+  {
+   "month": "2021-07",
+   "price_date": "2021-07-30",
+   "month_end_close": 18.6,
+   "ttm_revenue": 338185435000,
+   "shares": 10501407900,
+   "proxy_raw": 5.4999411787204854e-11,
+   "proxy_mktcap": 0.5775712574375061,
+   "implied_price_raw": 13.465574627127275,
+   "implied_price_mktcap": 17.69983700332075
+  },
+  {
+   "month": "2021-08",
+   "price_date": "2021-08-31",
+   "month_end_close": 17.25,
+   "ttm_revenue": 345127645000,
+   "shares": 10501407900,
+   "proxy_raw": 4.998150756657004e-11,
+   "proxy_mktcap": 0.5248761984134884,
+   "implied_price_raw": 12.237034874444788,
+   "implied_price_mktcap": 16.084981790920576
+  },
+  {
+   "month": "2021-09",
+   "price_date": "2021-09-30",
+   "month_end_close": 17,
+   "ttm_revenue": 348227970000,
+   "shares": 10559620100,
+   "proxy_raw": 4.8818594324861384e-11,
+   "proxy_mktcap": 0.5155058098865521,
+   "implied_price_raw": 11.952317374161531,
+   "implied_price_mktcap": 15.79782354429937
+  },
+  {
+   "month": "2021-10",
+   "price_date": "2021-10-29",
+   "month_end_close": 16.7,
+   "ttm_revenue": 350066688000,
+   "shares": 10559620100,
+   "proxy_raw": 4.7705196102520896e-11,
+   "proxy_mktcap": 0.5037487476386213,
+   "implied_price_raw": 11.679722697864927,
+   "implied_price_mktcap": 15.437524996290705
+  },
+  {
+   "month": "2021-11",
+   "price_date": "2021-11-30",
+   "month_end_close": 17.45,
+   "ttm_revenue": 350563713000,
+   "shares": 10559620100,
+   "proxy_raw": 4.977697163995978e-11,
+   "proxy_mktcap": 0.5256259102464492,
+   "implied_price_raw": 12.18695808827196,
+   "implied_price_mktcap": 16.1079569252819
+  },
+  {
+   "month": "2021-12",
+   "price_date": "2021-12-30",
+   "month_end_close": 19.6,
+   "ttm_revenue": 350076690000,
+   "shares": 10559620100,
+   "proxy_raw": 5.598773228803095e-11,
+   "proxy_mktcap": 0.5912091832221106,
+   "implied_price_raw": 13.707546368768513,
+   "implied_price_mktcap": 18.117775154401617
+  },
+  {
+   "month": "2022-01",
+   "price_date": "2022-01-26",
+   "month_end_close": 16.95,
+   "ttm_revenue": 346578124000,
+   "shares": 10559620100,
+   "proxy_raw": 4.8906722110366086e-11,
+   "proxy_mktcap": 0.5164364058217362,
+   "implied_price_raw": 11.973893809870123,
+   "implied_price_mktcap": 15.826341923904664
+  },
+  {
+   "month": "2022-02",
+   "price_date": "2022-02-25",
+   "month_end_close": 16.75,
+   "ttm_revenue": 343188467000,
+   "shares": 10559620100,
+   "proxy_raw": 4.880700143108247e-11,
+   "proxy_mktcap": 0.5153833933323873,
+   "implied_price_raw": 11.949479071509709,
+   "implied_price_mktcap": 15.794072053851526
+  },
+  {
+   "month": "2022-03",
+   "price_date": "2022-03-31",
+   "month_end_close": 16.8,
+   "ttm_revenue": 336124013000,
+   "shares": 10559620100,
+   "proxy_raw": 4.9981552493246e-11,
+   "proxy_mktcap": 0.5277862063368856,
+   "implied_price_raw": 12.237045873898929,
+   "implied_price_mktcap": 16.174159819188496
+  },
+  {
+   "month": "2022-04",
+   "price_date": "2022-04-29",
+   "month_end_close": 13.65,
+   "ttm_revenue": 326388481000,
+   "shares": 10559620100,
+   "proxy_raw": 4.182132885994834e-11,
+   "proxy_mktcap": 0.44161734483822057,
+   "implied_price_raw": 10.239168137799568,
+   "implied_price_mktcap": 13.533490319714454
+  },
+  {
+   "month": "2022-05",
+   "price_date": "2022-05-31",
+   "month_end_close": 13.95,
+   "ttm_revenue": 313017008000,
+   "shares": 10559620100,
+   "proxy_raw": 4.456626842462183e-11,
+   "proxy_mktcap": 0.47060286383863204,
+   "implied_price_raw": 10.911215117103158,
+   "implied_price_mktcap": 14.421759871146302
+  },
+  {
+   "month": "2022-06",
+   "price_date": "2022-06-30",
+   "month_end_close": 12.1,
+   "ttm_revenue": 300790068000,
+   "shares": 10559620100,
+   "proxy_raw": 4.022739208264018e-11,
+   "proxy_mktcap": 0.42478597800642803,
+   "implied_price_raw": 9.848922607378114,
+   "implied_price_mktcap": 13.017688250914206
+  },
+  {
+   "month": "2022-07",
+   "price_date": "2022-07-29",
+   "month_end_close": 10.3,
+   "ttm_revenue": 284302008000,
+   "shares": 10559620100,
+   "proxy_raw": 3.622907932468771e-11,
+   "proxy_mktcap": 0.3825653142414668,
+   "implied_price_raw": 8.87001070495429,
+   "implied_price_mktcap": 11.723823888398412
+  },
+  {
+   "month": "2022-08",
+   "price_date": "2022-08-31",
+   "month_end_close": 12.1,
+   "ttm_revenue": 268199478000,
+   "shares": 10559620100,
+   "proxy_raw": 4.511567319307012e-11,
+   "proxy_mktcap": 0.47640436947457443,
+   "implied_price_raw": 11.045726572219502,
+   "implied_price_mktcap": 14.599548676956358
+  },
+  {
+   "month": "2022-09",
+   "price_date": "2022-09-28",
+   "month_end_close": 10.45,
+   "ttm_revenue": 255719437000,
+   "shares": 9556456200,
+   "proxy_raw": 4.086509857285506e-11,
+   "proxy_mktcap": 0.3905255246201719,
+   "implied_price_raw": 10.005053083235124,
+   "implied_price_mktcap": 11.967766820808738
+  },
+  {
+   "month": "2022-10",
+   "price_date": "2022-10-31",
+   "month_end_close": 11.85,
+   "ttm_revenue": 244532502000,
+   "shares": 9556456200,
+   "proxy_raw": 4.8459815783506765e-11,
+   "proxy_mktcap": 0.4631041069951511,
+   "implied_price_raw": 11.86447717612606,
+   "implied_price_mktcap": 14.191958314804985
+  },
+  {
+   "month": "2022-11",
+   "price_date": "2022-11-30",
+   "month_end_close": 12.4,
+   "ttm_revenue": 234123333000,
+   "shares": 9556456200,
+   "proxy_raw": 5.296353781192753e-11,
+   "proxy_mktcap": 0.5061437292967292,
+   "implied_price_raw": 12.967129060989407,
+   "implied_price_mktcap": 15.510919896796189
+  },
+  {
+   "month": "2022-12",
+   "price_date": "2022-12-30",
+   "month_end_close": 11.05,
+   "ttm_revenue": 223715757000,
+   "shares": 9556456200,
+   "proxy_raw": 4.939303403648944e-11,
+   "proxy_mktcap": 0.47202236635482053,
+   "implied_price_raw": 12.092958165660187,
+   "implied_price_mktcap": 14.465260933290237
+  },
+  {
+   "month": "2023-01",
+   "price_date": "2023-01-31",
+   "month_end_close": 12.2,
+   "ttm_revenue": 212299059000,
+   "shares": 9556456200,
+   "proxy_raw": 5.746610492512828e-11,
+   "proxy_mktcap": 0.5491723147015927,
+   "implied_price_raw": 14.069498186518105,
+   "implied_price_mktcap": 16.829543249918906
+  },
+  {
+   "month": "2023-02",
+   "price_date": "2023-02-24",
+   "month_end_close": 14.7,
+   "ttm_revenue": 205842967000,
+   "shares": 9556456200,
+   "proxy_raw": 7.14136616579181e-11,
+   "proxy_mktcap": 0.6824615297155137,
+   "implied_price_raw": 17.484295907957836,
+   "implied_price_mktcap": 20.914229510994222
+  },
+  {
+   "month": "2023-03",
+   "price_date": "2023-03-31",
+   "month_end_close": 14.5,
+   "ttm_revenue": 199425147000,
+   "shares": 9556456200,
+   "proxy_raw": 7.270898489045616e-11,
+   "proxy_mktcap": 0.6948402294521061,
+   "implied_price_raw": 17.801431511543527,
+   "implied_price_mktcap": 21.293578318313365
+  },
+  {
+   "month": "2023-04",
+   "price_date": "2023-04-28",
+   "month_end_close": 13.4,
+   "ttm_revenue": 195846758000,
+   "shares": 9556456200,
+   "proxy_raw": 6.842084156430101e-11,
+   "proxy_mktcap": 0.653860775576382,
+   "implied_price_raw": 16.75156002939809,
+   "implied_price_mktcap": 20.03775118920125
+  },
+  {
+   "month": "2023-05",
+   "price_date": "2023-05-31",
+   "month_end_close": 13.9,
+   "ttm_revenue": 196548314000,
+   "shares": 9556456200,
+   "proxy_raw": 7.072052523431974e-11,
+   "proxy_mktcap": 0.6758376018427713,
+   "implied_price_raw": 17.314594452333996,
+   "implied_price_mktcap": 20.711237339622226
+  },
+  {
+   "month": "2023-06",
+   "price_date": "2023-06-30",
+   "month_end_close": 15.25,
+   "ttm_revenue": 196610819000,
+   "shares": 9556456200,
+   "proxy_raw": 7.756439893574727e-11,
+   "proxy_mktcap": 0.7412407811087954,
+   "implied_price_raw": 18.990188591808877,
+   "implied_price_mktcap": 22.715536545305692
+  },
+  {
+   "month": "2023-07",
+   "price_date": "2023-07-31",
+   "month_end_close": 16.65,
+   "ttm_revenue": 199365730000,
+   "shares": 9556456200,
+   "proxy_raw": 8.351485483488059e-11,
+   "proxy_mktcap": 0.7981060522788946,
+   "implied_price_raw": 20.44704613576265,
+   "implied_price_mktcap": 24.45818910617918
+  },
+  {
+   "month": "2023-08",
+   "price_date": "2023-08-31",
+   "month_end_close": 14.45,
+   "ttm_revenue": 203309636000,
+   "shares": 9556456200,
+   "proxy_raw": 7.107385702072675e-11,
+   "proxy_mktcap": 0.6792142015836377,
+   "implied_price_raw": 17.40110111455809,
+   "implied_price_mktcap": 20.814714208093744
+  },
+  {
+   "month": "2023-09",
+   "price_date": "2023-09-28",
+   "month_end_close": 13.15,
+   "ttm_revenue": 206249231000,
+   "shares": 9078633400,
+   "proxy_raw": 6.375781347761728e-11,
+   "proxy_mktcap": 0.5788338149488664,
+   "implied_price_raw": 15.609905043476259,
+   "implied_price_mktcap": 17.738528440733237
+  },
+  {
+   "month": "2023-10",
+   "price_date": "2023-10-31",
+   "month_end_close": 12.15,
+   "ttm_revenue": 207922409000,
+   "shares": 9078633400,
+   "proxy_raw": 5.843525985695943e-11,
+   "proxy_mktcap": 0.5305123018750711,
+   "implied_price_raw": 14.306777597983679,
+   "implied_price_mktcap": 16.25770179961086
+  },
+  {
+   "month": "2023-11",
+   "price_date": "2023-11-30",
+   "month_end_close": 12.6,
+   "ttm_revenue": 209186832000,
+   "shares": 9078633400,
+   "proxy_raw": 6.023323686072172e-11,
+   "proxy_mktcap": 0.5468354759538593,
+   "implied_price_raw": 14.7469785516901,
+   "implied_price_mktcap": 16.757930155594522
+  },
+  {
+   "month": "2023-12",
+   "price_date": "2023-12-29",
+   "month_end_close": 14.3,
+   "ttm_revenue": 211836886000,
+   "shares": 9078633400,
+   "proxy_raw": 6.750476873985015e-11,
+   "proxy_mktcap": 0.6128510481408795,
+   "implied_price_raw": 16.5272767765289,
+   "implied_price_mktcap": 18.78099631815827
+  },
+  {
+   "month": "2024-01",
+   "price_date": "2024-01-31",
+   "month_end_close": 16.35,
+   "ttm_revenue": 215739978000,
+   "shares": 9078633400,
+   "proxy_raw": 7.57856756618377e-11,
+   "proxy_mktcap": 0.6880303663051268,
+   "implied_price_raw": 18.55470155281095,
+   "implied_price_mktcap": 21.08488810708086
+  },
+  {
+   "month": "2024-02",
+   "price_date": "2024-02-29",
+   "month_end_close": 15.15,
+   "ttm_revenue": 214113209000,
+   "shares": 9078633400,
+   "proxy_raw": 7.075696109902309e-11,
+   "proxy_mktcap": 0.6423765103160917,
+   "implied_price_raw": 17.323515090561276,
+   "implied_price_mktcap": 19.685812583198107
+  },
+  {
+   "month": "2024-03",
+   "price_date": "2024-03-29",
+   "month_end_close": 15.05,
+   "ttm_revenue": 216733686000,
+   "shares": 9078633400,
+   "proxy_raw": 6.944005926240742e-11,
+   "proxy_mktcap": 0.6304208413176713,
+   "implied_price_raw": 17.00109637040917,
+   "implied_price_mktcap": 19.31942767430123
+  },
+  {
+   "month": "2024-04",
+   "price_date": "2024-04-30",
+   "month_end_close": 14.25,
+   "ttm_revenue": 218956747000,
+   "shares": 9078633400,
+   "proxy_raw": 6.508134686527838e-11,
+   "proxy_mktcap": 0.5908496893681016,
+   "implied_price_raw": 15.933947374546996,
+   "implied_price_mktcap": 18.106758362035798
+  },
+  {
+   "month": "2024-05",
+   "price_date": "2024-05-31",
+   "month_end_close": 13.95,
+   "ttm_revenue": 219114626000,
+   "shares": 9078633400,
+   "proxy_raw": 6.366530730814838e-11,
+   "proxy_mktcap": 0.57799398534902,
+   "implied_price_raw": 15.58725664255749,
+   "implied_price_mktcap": 17.712791621533135
+  },
+  {
+   "month": "2024-06",
+   "price_date": "2024-06-28",
+   "month_end_close": 14.35,
+   "ttm_revenue": 218507112000,
+   "shares": 9078633400,
+   "proxy_raw": 6.567291960730321e-11,
+   "proxy_mktcap": 0.5962203614223779,
+   "implied_price_raw": 16.078782867259715,
+   "implied_price_mktcap": 18.271344149044538
+  },
+  {
+   "month": "2024-07",
+   "price_date": "2024-07-31",
+   "month_end_close": 15.35,
+   "ttm_revenue": 217645878000,
+   "shares": 9078633400,
+   "proxy_raw": 7.052740966681666e-11,
+   "proxy_mktcap": 0.6402924970166446,
+   "implied_price_raw": 17.26731372693399,
+   "implied_price_mktcap": 19.62194739732196
+  },
+  {
+   "month": "2024-08",
+   "price_date": "2024-08-30",
+   "month_end_close": 15.8,
+   "ttm_revenue": 216900935000,
+   "shares": 9078633400,
+   "proxy_raw": 7.284431484815868e-11,
+   "proxy_mktcap": 0.6613268297806093,
+   "implied_price_raw": 17.83456451397962,
+   "implied_price_mktcap": 20.266550563773794
+  },
+  {
+   "month": "2024-09",
+   "price_date": "2024-09-30",
+   "month_end_close": 16.15,
+   "ttm_revenue": 216109019000,
+   "shares": 7989197400,
+   "proxy_raw": 7.473080056876293e-11,
+   "proxy_mktcap": 0.5970391176038793,
+   "implied_price_raw": 18.29643516728934,
+   "implied_price_mktcap": 18.29643516728934
+  },
+  {
+   "month": "2024-10",
+   "price_date": "2024-10-30",
+   "month_end_close": 15.6,
+   "ttm_revenue": 215714237000,
+   "shares": 7989197400,
+   "proxy_raw": 7.231789712609465e-11,
+   "proxy_mktcap": 0.5777619556932628,
+   "implied_price_raw": 17.705681006117366,
+   "implied_price_mktcap": 17.705681006117366
+  },
+  {
+   "month": "2024-11",
+   "price_date": "2024-11-29",
+   "month_end_close": 15.15,
+   "ttm_revenue": 217075475000,
+   "shares": 7989197400,
+   "proxy_raw": 6.979139398405094e-11,
+   "proxy_mktcap": 0.5575772233597555,
+   "implied_price_raw": 17.087114088774886,
+   "implied_price_mktcap": 17.087114088774886
+  },
+  {
+   "month": "2024-12",
+   "price_date": "2024-12-31",
+   "month_end_close": 14.35,
+   "ttm_revenue": 216292480000,
+   "shares": 7989197400,
+   "proxy_raw": 6.634534866861761e-11,
+   "proxy_mktcap": 0.5300460870854132,
+   "implied_price_raw": 16.243414513532787,
+   "implied_price_mktcap": 16.243414513532787
+  },
+  {
+   "month": "2025-01",
+   "price_date": "2025-01-22",
+   "month_end_close": 14.05,
+   "ttm_revenue": 218455471000,
+   "shares": 7989197400,
+   "proxy_raw": 6.431516654485618e-11,
+   "proxy_mktcap": 0.513826561340732,
+   "implied_price_raw": 15.746362490504989,
+   "implied_price_mktcap": 15.746362490504989
+  },
+  {
+   "month": "2025-02",
+   "price_date": "2025-02-27",
+   "month_end_close": 14.9,
+   "ttm_revenue": 223092995000,
+   "shares": 7989197400,
+   "proxy_raw": 6.678829158217182e-11,
+   "proxy_mktcap": 0.533584845458729,
+   "implied_price_raw": 16.35186077985102,
+   "implied_price_mktcap": 16.35186077985102
+  },
+  {
+   "month": "2025-03",
+   "price_date": "2025-03-31",
+   "month_end_close": 15.1,
+   "ttm_revenue": 221732553000,
+   "shares": 7989197400,
+   "proxy_raw": 6.810005926373832e-11,
+   "proxy_mktcap": 0.5440648164097042,
+   "implied_price_raw": 16.673022498415015,
+   "implied_price_mktcap": 16.67302249841502
+  },
+  {
+   "month": "2025-04",
+   "price_date": "2025-04-30",
+   "month_end_close": 13.7,
+   "ttm_revenue": 221474492000,
+   "shares": 7989197400,
+   "proxy_raw": 6.185813940144402e-11,
+   "proxy_mktcap": 0.49419688647485416,
+   "implied_price_raw": 15.144805468613514,
+   "implied_price_mktcap": 15.144805468613514
+  },
+  {
+   "month": "2025-05",
+   "price_date": "2025-05-29",
+   "month_end_close": 12.2,
+   "ttm_revenue": 221333712000,
+   "shares": 7989197400,
+   "proxy_raw": 5.512038762536093e-11,
+   "proxy_mktcap": 0.44036765750352574,
+   "implied_price_raw": 13.495193292560872,
+   "implied_price_mktcap": 13.495193292560876
+  },
+  {
+   "month": "2025-06",
+   "price_date": "2025-06-30",
+   "month_end_close": 11.7,
+   "ttm_revenue": 221103265000,
+   "shares": 7989197400,
+   "proxy_raw": 5.2916450600582487e-11,
+   "proxy_mktcap": 0.42275996955540207,
+   "implied_price_raw": 12.95560064027096,
+   "implied_price_mktcap": 12.95560064027096
+  },
+  {
+   "month": "2025-07",
+   "price_date": "2025-07-31",
+   "month_end_close": 11.55,
+   "ttm_revenue": 222714205000,
+   "shares": 7989197400,
+   "proxy_raw": 5.186018556831613e-11,
+   "proxy_mktcap": 0.4143212597059087,
+   "implied_price_raw": 12.696993954202428,
+   "implied_price_mktcap": 12.696993954202428
+  },
+  {
+   "month": "2025-08",
+   "price_date": "2025-08-29",
+   "month_end_close": 14.05,
+   "ttm_revenue": 222926418000,
+   "shares": 7989197400,
+   "proxy_raw": 6.302528038646367e-11,
+   "proxy_mktcap": 0.5035214061978065,
+   "implied_price_raw": 15.430558052567823,
+   "implied_price_mktcap": 15.43055805256782
+  },
+  {
+   "month": "2025-09",
+   "price_date": "2025-09-30",
+   "month_end_close": 14.4,
+   "ttm_revenue": 223665999000,
+   "shares": 7989197400,
+   "proxy_raw": 6.438171230487294e-11,
+   "proxy_mktcap": 0.5143582085536389,
+   "implied_price_raw": 15.762654971978998,
+   "implied_price_mktcap": 15.762654971978998
+  },
+  {
+   "month": "2025-10",
+   "price_date": "2025-10-31",
+   "month_end_close": 13.3,
+   "ttm_revenue": 224976964000,
+   "shares": 7989197400,
+   "proxy_raw": 5.911716365769787e-11,
+   "proxy_mktcap": 0.47229869018945425,
+   "implied_price_raw": 14.473728956534414,
+   "implied_price_mktcap": 14.473728956534414
+  },
+  {
+   "month": "2025-11",
+   "price_date": "2025-11-28",
+   "month_end_close": 13.55,
+   "ttm_revenue": 223293940000,
+   "shares": 7989197400,
+   "proxy_raw": 6.06823454322137e-11,
+   "proxy_mktcap": 0.4848032363529436,
+   "implied_price_raw": 14.856934363735983,
+   "implied_price_mktcap": 14.856934363735983
+  },
+  {
+   "month": "2025-12",
+   "price_date": "2025-12-31",
+   "month_end_close": 17.05,
+   "ttm_revenue": 226749958000,
+   "shares": 7989197400,
+   "proxy_raw": 7.519295769836483e-11,
+   "proxy_mktcap": 0.6007313821420862,
+   "implied_price_raw": 18.40958567410187,
+   "implied_price_mktcap": 18.409585674101866
+  },
+  {
+   "month": "2026-01",
+   "price_date": "2026-01-30",
+   "month_end_close": 21.8,
+   "ttm_revenue": 230226623000,
+   "shares": 7989197400,
+   "proxy_raw": 9.468930967206169e-11,
+   "proxy_mktcap": 0.7564915866398301,
+   "implied_price_raw": 23.182901859269336,
+   "implied_price_mktcap": 23.182901859269332
+  },
+  {
+   "month": "2026-02",
+   "price_date": "2026-02-26",
+   "month_end_close": 26.8,
+   "ttm_revenue": 231262514000,
+   "shares": 7989197400,
+   "proxy_raw": 1.1588562078850358e-10,
+   "proxy_mktcap": 0.9258331003008987,
+   "implied_price_raw": 28.372421162904075,
+   "implied_price_mktcap": 28.372421162904075
+  },
+  {
+   "month": "2026-03",
+   "price_date": "2026-03-31",
+   "month_end_close": 23.85,
+   "ttm_revenue": 237474122000,
+   "shares": 7989197400,
+   "proxy_raw": 1.0043199570183062e-10,
+   "proxy_mktcap": 0.8023710389378763,
+   "implied_price_raw": 24.58889084680983,
+   "implied_price_mktcap": 24.588890846809825
+  },
+  {
+   "month": "2026-04",
+   "price_date": "2026-04-30",
+   "month_end_close": 23.95,
+   "ttm_revenue": 239714587000,
+   "shares": 7989197400,
+   "proxy_raw": 9.991048229367869e-11,
+   "proxy_mktcap": 0.7982045653734038,
+   "implied_price_raw": 24.46120806824326,
+   "implied_price_mktcap": 24.461208068243256
+  },
+  {
+   "month": "2026-05",
+   "price_date": "2026-05-29",
+   "month_end_close": 51,
+   "ttm_revenue": 241638553000,
+   "shares": 7989197400,
+   "proxy_raw": 2.1105903576570415e-10,
+   "proxy_mktcap": 1.6861922997858707,
+   "implied_price_raw": 51.673847128193984,
+   "implied_price_mktcap": 51.673847128193984
+  },
+  {
+   "month": "2026-06",
+   "price_date": "2026-06-30",
+   "month_end_close": 68.7,
+   "ttm_revenue": 244831248000,
+   "shares": 7989197400,
+   "proxy_raw": 2.8060143695383196e-10,
+   "proxy_mktcap": 2.2417802705478183,
+   "implied_price_raw": 68.7,
+   "implied_price_mktcap": 68.7
+  }
+ ]
+}
