@@ -19,9 +19,17 @@ name: CI
 # 註冊一台，那是 VM mutation，需要另外授權。先用 hosted，額度真的不夠再談。
 
 on:
+  # 刻意**不加 `branches:` 過濾**。
+  #
+  # 2026-08-05：初版寫 `branches: [main]`，那會讓 stacked PR 的中間層
+  # （base 不是 main 的那幾支）完全不觸發 CI——姊妹 repo portfolio-dashboard
+  # 的 `#943`／`#944` 就是這樣零 checks，而「no checks」很容易被誤讀成
+  # 「還沒跑」而不是「永遠不會跑」。
+  #
+  # 即將 port 進來的四支研究 PR 正是 stacked 的（`#921`／`#943`／`#944` 的 base
+  # 都是 `#920` 的 branch），加上限制等於把同一個陷阱原封不動複製過來。
+  # 讓所有 PR base 都跑，中間層才有 gate。
   pull_request:
-    branches:
-      - main
   # 手動觸發：用來在不開 PR 的情況下驗 workflow 本身。
   workflow_dispatch:
 
