@@ -22,12 +22,13 @@ const toolsDir = path.dirname(fileURLToPath(import.meta.url))
 const podcastDir = path.resolve(toolsDir, '..')
 const repoRoot = path.resolve(podcastDir, '..')
 
-// check-all 會 spawn 的 19 支 child tool。**寫死，不從 check-all 掃出來**——
+// check-all 會 spawn 的 22 支 child tool。**寫死，不從 check-all 掃出來**——
 // 從待測物自動生成的清單，待測物自己少呼叫一支時不會有人發現。
 // 下面第二個測試再拿它跟實際掃描結果做 exact equality，兩邊對不上就是有人動了接線。
 const EXPECTED_CHILD_GATES = [
   'backup-raw.mjs',
   'bind-recording.mjs',
+  'check-card-process.mjs',
   'check-card-qa.mjs',
   'check-card-source-alignment.mjs',
   'check-definition-lock.mjs',
