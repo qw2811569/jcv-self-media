@@ -53,7 +53,12 @@ const EXPECTED_WED_INVOCATIONS = [
 //   1  族群榜（同大盤 pack）
 //   1  錄音綁定（無音檔 → 不適用）
 // 卡面視覺 QA／卡圖↔資料源／視覺簽核三關需要 ep 目錄裡有 html/png，fixture 沒放，整關不出現。
-const WED_GATE_COUNT = 17
+// 週三集的關卡總數。這是**格式字串的一部分**，不是本檔要守的不變式——
+// 真正防漂移的 witness 在 gate-inventory.test.mjs：它對 check-all 會 spawn 的
+// child gate 清單做 exact equality，少一支多一支都紅。
+// 2026-08-04：17 → 19。這個數字停在 17 好一段時間而沒人發現，因為這個 repo
+// 當時**沒有 CI**——測試紅在 main 上躺著。CI 建起來的第一件事就是抓到它。
+const WED_GATE_COUNT = 19
 
 const CALL_LOG_ENV = 'CHECK_ALL_TEST_CALL_LOG'
 
