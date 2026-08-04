@@ -1,7 +1,11 @@
 #!/usr/bin/env node
+// ⚠ 2026-08-05：本檔從 portfolio-dashboard 搬過來。原本掃 `docs/research/<topic>/`，
+// 那是產品 repo 的舊結構；corpus 已依 owner 裁定遷來本 repo 的
+// `stock-reports/<report_id>/corpus/`，pathspec 一併改指新結構。
+// 搬家沒改 pathspec 的話，下面那條「找不到就拒絕給綠燈」的防呆會擋住——實測擋到了。
 // @ts-check
 //
-// Gate：`docs/research/<topic>/reviews.md` 的進版控衛生。
+// Gate：`stock-reports/<topic>/reviews.md` 的進版控衛生。
 //
 // 為什麼需要（2026-07-30 三方 review）：
 // PLAYBOOK 紀律 #1 規定三方對抗全文進版控（理由：`.tmp/` 被批量清理過，
@@ -121,18 +125,18 @@ export async function trackedReviewLogs() {
   const { stdout } = await execFileAsync('git', [
     'ls-files',
     '-z',
-    'docs/research/*/reviews.md',
-    'docs/research/**/reviews.md',
+    'stock-reports/*/corpus/reviews.md',
+    'stock-reports/**/corpus/reviews.md',
   ])
   return [...new Set(stdout.split('\0').filter(Boolean))].sort()
 }
 
 async function main() {
-  // `docs/research/` 本身不在＝不是這個 repo，或 pathspec 打錯。
+  // `stock-reports/` 本身不在＝不是這個 repo，或 pathspec 打錯。
   // 這種時候給綠燈跟「掃過而且乾淨」無法區分。
-  const { stdout: researchDir } = await execFileAsync('git', ['ls-files', '-z', 'docs/research/'])
+  const { stdout: researchDir } = await execFileAsync('git', ['ls-files', '-z', 'stock-reports/'])
   if (!researchDir.trim()) {
-    console.error('check-research-reviews: git 找不到 docs/research/ —— 拒絕給綠燈')
+    console.error('check-research-reviews: git 找不到 stock-reports/ —— 拒絕給綠燈')
     process.exitCode = 1
     return
   }

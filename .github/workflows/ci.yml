@@ -65,6 +65,26 @@ jobs:
       # 為什麼要數：`node --test <glob>` 在 glob 沒中任何檔時**exit 0**。
       # 測試檔被改名、目錄被搬、glob 打錯——三種情況都會讓 CI 綠燈而實際零覆蓋。
       # 本 repo 即將承接主 repo 搬過來的 research gate，這種 vacuous pass 特別危險。
+      # 研究 corpus 的 gate。2026-08-05 隨 corpus 從 portfolio-dashboard 搬來。
+      # 這一步**不得加 if:**：它驗的是本 repo 的 corpus，沒有理由條件執行。
+      - name: 'verify:research (corpus gate 五支)'
+        run: npm run verify:research
+
+      # 為什麼要數：那兩支 mjs gate 的 pathspec 是寫死的，搬家時就已經踩過一次
+      # ——原本掃 `docs/research/<topic>/`，在本 repo 掃到 0 份。
+      # 它們自己有「找不到就拒絕給綠燈」的防呆（實測擋住了），但 pathspec 若被改成
+      # 「掃得到某些東西、卻不是全部」就沒人會講。這一步把「至少掃到幾份」釘住。
+      - name: 'witness: corpus gate 的掃描集合不得為零'
+        run: |
+          reviews=$(git ls-files 'stock-reports/*/corpus/reviews.md' 'stock-reports/**/corpus/reviews.md' | wc -l | tr -d ' ')
+          reports=$(git ls-files 'stock-reports/*/corpus/pipeline/verify_report.json' 'stock-reports/**/corpus/pipeline/verify_report.json' | wc -l | tr -d ' ')
+          echo "reviews.md=$reviews  verify_report.json=$reports"
+          if [ "$reviews" -lt 1 ] || [ "$reports" -lt 1 ]; then
+            echo "::error::corpus gate 的掃描集合是空的——pathspec 壞了，或 corpus 不在預期位置。" >&2
+            echo "::error::gate 會在「零份受檢」的狀態下回綠燈，那跟沒有 gate 是同一件事。" >&2
+            exit 1
+          fi
+
       - name: 'witness: 測試檔數量不得為零'
         run: |
           count=$(ls podcast/tools/*.test.mjs podcast/tools/lib/*.test.mjs 2>/dev/null | wc -l | tr -d ' ')

@@ -74,3 +74,37 @@ test('npm test 與非零覆蓋 witness 兩步都在', () => {
   // 測試檔改名／搬家會讓 CI 綠燈而實際零覆蓋。
   assert.match(src, /測試檔數量不得為零/, '少了 vacuous-pass witness')
 })
+
+test('research corpus gate 有接進 CI，且沒被 if: 關掉', () => {
+  // 2026-08-05：五支 gate 隨 corpus 從 portfolio-dashboard 搬來。
+  // 那邊的教訓是「gate 從 chain 被靜默拔掉，210 條 fixture 仍全綠、沒有東西會講」——
+  // 所以接線本身要有 witness，不能只有 gate 本體有測試。
+  const src = readWorkflow()
+  assert.match(src, /run: npm run verify:research/, 'CI 沒有跑 verify:research')
+  assert.match(src, /corpus gate 的掃描集合不得為零/, '少了非零覆蓋 witness')
+
+  // 那個 step 不得帶 if:——帶了就等於「某些 PR 不驗 corpus」，而那不會有人發現
+  const lines = src.split('\n')
+  const idx = lines.findIndex((l) => l.includes('npm run verify:research'))
+  let start = idx
+  while (start > 0 && !/^\s*- name:/.test(lines[start])) start -= 1
+  const block = lines.slice(start, idx + 1).join('\n')
+  assert.doesNotMatch(block, /^\s*if:/m, 'verify:research 帶了 if:')
+  assert.doesNotMatch(block, /continue-on-error/, 'verify:research 帶了 continue-on-error')
+})
+
+test('package.json 的 verify:research 涵蓋五支 gate', () => {
+  // 只斷言 workflow 有呼叫 verify:research 不夠——把其中一支從那條 chain 拿掉，
+  // workflow 仍會綠。所以另外釘住它實際跑什麼。
+  const pkg = JSON.parse(readFileSync(path.join(repoRoot, 'package.json'), 'utf8'))
+  const chain = String(pkg.scripts['verify:research'] ?? '')
+  for (const gate of [
+    'check:research-reviews',
+    'check:research-artifact-consistency',
+    'check:research-module-names',
+    'check:research-publication-contract',
+    'test:research-python',
+  ]) {
+    assert.ok(chain.includes(gate), `verify:research 少了 ${gate}`)
+  }
+})

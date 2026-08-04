@@ -17,7 +17,7 @@
 不能是從別的資料結構取出來的東西（Subscript／Attribute／Call）。
 
 零第三方相依，系統 python 就跑得動。
-掃 `docs/research/*/pipeline/*.py` 與 `scripts/research/*.py`。
+掃 `stock-reports/*/corpus/pipeline/*.py` 與 `research/scripts/research/*.py`。
 """
 
 from __future__ import annotations
@@ -238,11 +238,12 @@ _GATE_NAME = "check_publication_contract"
 # 而真正的 research pipeline 不再被掃。
 #
 # 「兩個 family 都要非空」也不行——framework 單獨存在時（還沒有任何研究目錄）
-# `docs/research/*/pipeline/` 本來就是空的，那會變成誤擋。
+# `stock-reports/*/corpus/pipeline/` 本來就是空的，那會變成誤擋。
+# 2026-08-05 搬家：pathspec 從產品 repo 的 docs/research/ 改指本 repo 結構。
 #
 # 所以驗的是**有沒有被動手腳**：斷言自己用同一份 pathspec 獨立重跑一次 git，
 # 比對集合。要繞過就得同時改兩處，而那在 diff 上藏不住。
-TARGET_PATHSPEC = ("scripts/research/*.py", "docs/research/*/pipeline/*.py")
+TARGET_PATHSPEC = ("research/scripts/research/*.py", "stock-reports/*/corpus/pipeline/*.py")
 
 
 def _git_ls_files(pathspec):
@@ -264,7 +265,7 @@ def assert_not_narrowed(targets):
 
 def tracked_targets():
     result = subprocess.run(
-        ["git", "ls-files", "-z", "scripts/research/*.py", "docs/research/*/pipeline/*.py"],
+        ["git", "ls-files", "-z", "research/scripts/research/*.py", "stock-reports/*/corpus/pipeline/*.py"],
         capture_output=True,
         text=True,
         check=True,
