@@ -1,0 +1,73 @@
+{
+  "_comment": "name → [sheet, cell]。獨立於 producer 的 mapping 契約：producer 改 mapping 而 workbook／cells 值不變時，唯一會紅的東西。",
+  "cells": {
+    "base_da": [
+      "DCF",
+      "F88"
+    ],
+    "base_revenue": [
+      "DCF",
+      "F76"
+    ],
+    "beta": [
+      "WACC",
+      "B5"
+    ],
+    "cash": [
+      "DCF",
+      "B13"
+    ],
+    "debt": [
+      "DCF",
+      "B14"
+    ],
+    "erp": [
+      "WACC",
+      "B6"
+    ],
+    "fx": [
+      "DCF",
+      "B18"
+    ],
+    "h1_actual": [
+      "DCF",
+      "B26"
+    ],
+    "issued": [
+      "DCF",
+      "B9"
+    ],
+    "life": [
+      "DCF",
+      "B25"
+    ],
+    "nci": [
+      "DCF",
+      "B19"
+    ],
+    "pretax_kd": [
+      "WACC",
+      "B10"
+    ],
+    "price": [
+      "DCF",
+      "B8"
+    ],
+    "q2_actual": [
+      "DCF",
+      "B27"
+    ],
+    "rf": [
+      "WACC",
+      "B4"
+    ],
+    "runoff": [
+      "DCF",
+      "B24"
+    ],
+    "treasury": [
+      "DCF",
+      "B10"
+    ]
+  }
+}

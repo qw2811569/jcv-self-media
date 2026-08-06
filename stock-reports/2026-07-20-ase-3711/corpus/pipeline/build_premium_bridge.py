@@ -21,8 +21,8 @@ ROOT = Path(__file__).resolve().parent
 def _find_repo(path: Path) -> Path:
     """往上找到 self-media repo root。
 
-    共用的 report_guard 住在 research/scripts/research/，而本檔埋在 stock-reports/<report>/corpus/
-    底下——相對層數會隨 repo 佈局改變，寫死就是下一個 tiandi_bands.mjs
+    共用的 report_guard 住在 research/scripts/research/，而本檔埋在
+    stock-reports/<report>/corpus/ 底下——相對層數會隨 repo 佈局改變，寫死就是下一個 tiandi_bands.mjs
     （2026-07-30（星期四）：歸檔讓路徑深兩層，specifier 沒重算，parse 得過但跑不起來）。
     """
     for candidate in [path, *path.parents]:
@@ -38,102 +38,60 @@ ANALYSIS = json.loads((ROOT / "analysis.json").read_text())
 PC = list("GHIJK")
 
 
-def value_case(overrides: dict | None = None) -> dict:
-    """Hold every non-overridden Base input fixed and rebuild the DCF in Python."""
+# 純計算核心搬到 `research/scripts/research/ase3711_core.py`（零第三方相依、CI 跑得動）。
+# 這裡只留「用 openpyxl 讀 17 個儲存格」那一步——那是整條鏈唯一需要 openpyxl 的地方。
+#
+# 為什麼要拆：CI 不裝 openpyxl，所以在此之前沒有任何東西能證明
+# 「已提交的產出物 ＝ 拿這些輸入現在重算會得到的東西」。收據與 input freshness
+# 都只是代理量（Codex R5-R9）。拆開之後 CI 能真重算再 byte-compare。
+CELLS_PATH = ROOT / "cells.json"
+
+WORKBOOK_CELLS = {
+    "price": ("DCF", "B8"),
+    "issued": ("DCF", "B9"),
+    "treasury": ("DCF", "B10"),
+    "debt": ("DCF", "B14"),
+    "cash": ("DCF", "B13"),
+    "fx": ("DCF", "B18"),
+    "nci": ("DCF", "B19"),
+    "runoff": ("DCF", "B24"),
+    "life": ("DCF", "B25"),
+    "h1_actual": ("DCF", "B26"),
+    "q2_actual": ("DCF", "B27"),
+    "base_da": ("DCF", "F88"),
+    "base_revenue": ("DCF", "F76"),
+    "rf": ("WACC", "B4"),
+    "beta": ("WACC", "B5"),
+    "erp": ("WACC", "B6"),
+    "pretax_kd": ("WACC", "B10"),
+}
+
+
+def read_workbook_cells() -> dict:
+    """**唯一**需要 openpyxl 的函式：把用得到的儲存格讀成純量 dict。"""
     workbook = openpyxl.load_workbook(BOOK, data_only=False)
-    dcf = workbook["DCF"]
-    wacc_sheet = workbook["WACC"]
-    case = deepcopy(SCENARIOS["Base"])
-    for key, value in (overrides or {}).items():
-        case[key] = value
-
-    price = float(dcf["B8"].value)
-    issued = float(dcf["B9"].value)
-    treasury = float(dcf["B10"].value)
-    shares = issued - treasury
-    debt = float(dcf["B14"].value)
-    cash = float(dcf["B13"].value)
-    net_debt = debt - cash
-    fx = float(dcf["B18"].value)
-    nci = float(dcf["B19"].value)
-    runoff = float(dcf["B24"].value)
-    life = float(dcf["B25"].value)
-    h1_actual = float(dcf["B26"].value)
-    q2_actual = float(dcf["B27"].value)
-    base_da = float(dcf["F88"].value)
-    base_revenue = float(dcf["F76"].value)
-
-    market_cap = price * shares
-    rf = float(wacc_sheet["B4"].value)
-    beta = float(wacc_sheet["B5"].value)
-    erp = float(wacc_sheet["B6"].value)
-    pretax_kd = float(wacc_sheet["B10"].value)
-    cost_equity = rf + beta * erp
-    equity_weight = market_cap / (market_cap + debt)
-    debt_weight = debt / (market_cap + debt)
-    wacc = equity_weight * cost_equity + debt_weight * pretax_kd * (1 - case["tax"])
-
-    leap_twd = [value * fx * 1000 for value in case["leap"]]
-    revenue = [h1_actual + 2 * q2_actual * case["h2_mult"]]
-    traditional = [revenue[0] - leap_twd[0]]
-    for index in range(1, 5):
-        traditional.append(traditional[index - 1] * (1 + case["trad_g"][index]))
-        revenue.append(traditional[index] + leap_twd[index])
-
-    capex = [value * fx * 1000 for value in case["capex_usd"]]
-    depreciation = []
-    for year in range(5):
-        existing = base_da * (1 - runoff) ** (year + 1)
-        cohorts = sum(
-            capex[cohort] / life * (0.5 if cohort == year else 1.0)
-            for cohort in range(year + 1)
-        )
-        depreciation.append(existing + cohorts)
-
-    fcf = []
-    previous_revenue = base_revenue
-    for year in range(5):
-        ebitda = revenue[year] * case["ebitda_m"][year]
-        operating_income = ebitda - depreciation[year]
-        tax = max(operating_income * case["tax"], 0.0)
-        nopat = operating_income - tax
-        delta_nwc = (revenue[year] - previous_revenue) * case["nwc"]
-        fcf.append(nopat + depreciation[year] - capex[year] - delta_nwc)
-        previous_revenue = revenue[year]
-
-    pv_fcf = sum(value / (1 + wacc) ** (year + 0.5) for year, value in enumerate(fcf))
-    terminal_value_pv = (
-        fcf[-1]
-        * (1 + case["tg"])
-        / (wacc - case["tg"])
-        / (1 + wacc) ** 4.5
-    )
-    enterprise_value = pv_fcf + terminal_value_pv
-    parent_equity = (enterprise_value - net_debt) * (1 - nci)
     return {
-        "per_share": parent_equity / shares,
-        "terminal_value_pct_of_ev": terminal_value_pv / enterprise_value,
-        "fcf_mm": fcf,
+        name: float(workbook[sheet][cell].value)
+        for name, (sheet, cell) in WORKBOOK_CELLS.items()
     }
 
 
-def rounded_case(result: dict) -> dict:
-    return {
-        "per_share": round(result["per_share"], 6),
-        "terminal_value_pct_of_ev": round(result["terminal_value_pct_of_ev"], 6),
-        "fcf_mm": [round(value, 3) for value in result["fcf_mm"]],
-    }
+sys.path.insert(0, str(REPO / "research" / "scripts" / "research"))
+import ase3711_core  # noqa: E402
+from ase3711_core import rounded_case, value_case  # noqa: E402
+
+cells = read_workbook_cells()
 
 
-base = value_case()
+base = value_case(cells, SCENARIOS)
 
 leap_path = deepcopy(SCENARIOS["Base"]["leap"])
 leap_path[1] = SCENARIOS["Bull"]["leap"][1]
-leap_2027 = value_case({"leap": leap_path})
+leap_2027 = value_case(cells, SCENARIOS, {"leap": leap_path})
 
 margin_path = deepcopy(SCENARIOS["Bull"]["ebitda_m"])
-margin_proxy = value_case({"ebitda_m": margin_path})
-combined = value_case({"leap": leap_path, "ebitda_m": margin_path})
+margin_proxy = value_case(cells, SCENARIOS, {"ebitda_m": margin_path})
+combined = value_case(cells, SCENARIOS, {"leap": leap_path, "ebitda_m": margin_path})
 
 leap_increment = leap_2027["per_share"] - base["per_share"]
 margin_increment = margin_proxy["per_share"] - base["per_share"]
@@ -169,9 +127,9 @@ def _statuses(node, path=""):
 
 
 # 四層檢查／provenance／finite 全部走共用的 report_guard
-# （PR A 的 scripts/research/report_guard.py）。原本 B、C 各寫一遍同一組不變式，
+# （PR A 的 research/scripts/research/report_guard.py）。原本 B、C 各寫一遍同一組不變式，
 # 實測只有 C 被硬化過（Qwen review R8）——同一件事寫兩遍，遲早只有一遍被修。
-sys.path.insert(0, str(REPO / "research" / "scripts" / "research"))
+sys.path.insert(0, str(REPO / "scripts" / "research"))
 from report_guard import (  # noqa: E402
     ReportRejected,
     assert_all_finite,
@@ -365,7 +323,7 @@ try:
 except ReportRejected as error:
     raise SystemExit(f"REFUSE: {error}")
 
-_bull_case = value_case(deepcopy(SCENARIOS["Bull"]))
+_bull_case = value_case(cells, SCENARIOS, deepcopy(SCENARIOS["Bull"]))
 try:
     assert_matches_recomputed(
         bull["python_per_share"], _bull_case["per_share"], BULL_TOLERANCE, "Bull per-share"
@@ -379,64 +337,7 @@ try:
 except ReportRejected as error:
     raise SystemExit(f"REFUSE: {error}")
 
-output = {
-    "generator": "stock-reports/2026-07-20-ase-3711/corpus/pipeline/build_premium_bridge.py",
-    "methodology": (
-        "Base-relative one-at-a-time bridge. Only the named parameter path changes; "
-        "all other Base inputs remain fixed. This is not a fair-value conclusion."
-    ),
-    "base": rounded_case(base),
-    "components": {
-        "leap_2026_target_3_5bn": {
-            "model_mapping": "Base already assumes 2026 LEAP US$3.5bn",
-            "increment_per_share": 0.0,
-        },
-        "leap_2027_6_5bn_vs_base_5_6bn": {
-            "model_mapping": "LEAP 2027 only; 6.5 vs 5.6 US$bn",
-            "case": rounded_case(leap_2027),
-            "increment_per_share": round(leap_increment, 6),
-        },
-        "cow_within_leap": {
-            "model_mapping": "Internal source of total LEAP; no separate DCF parameter",
-            "increment_per_share": 0.0,
-        },
-        "pricing_margin_proxy": {
-            "model_mapping": "EBITDA margin path only; Bull margins on otherwise Base case",
-            "warning": "Proxy also captures mix/operating leverage; it is not isolated pricing revenue.",
-            "case": rounded_case(margin_proxy),
-            "increment_per_share": round(margin_increment, 6),
-        },
-        "foplp": {
-            "model_mapping": "No independently disclosed revenue, margin, capex or timing bridge",
-            "increment_per_share": None,
-            "status": "defer-not-added",
-        },
-        "sotp_equity_method_and_property": {
-            "model_mapping": "Operating DCF contains no completed asset/FCF mapping",
-            "increment_per_share": None,
-            "status": "defer-not-added",
-        },
-    },
-    "combined_quantified_components": {
-        "case": rounded_case(combined),
-        "increment_vs_base_per_share": round(combined_increment, 6),
-        "interaction_per_share": round(interaction, 6),
-        "gap_to_current_price_per_share": round(current_price - combined["per_share"], 6),
-    },
-    "published_bull_reference": {
-        "per_share": bull["python_per_share"],
-        "terminal_value_pct_of_ev": bull["terminal_value_pct_of_ev"],
-        "gap_to_current_price_per_share": round(current_price - bull["python_per_share"], 6),
-        "warning": (
-            "Bull changes h2 run-rate, LEAP, traditional growth, margin, capex, NWC, tax and "
-            "terminal growth together; it is not the sum of Phase 5 components."
-        ),
-    },
-    "current_price": current_price,
-    # 把來源 report 的指紋一起發出去：output 說「我是根據哪一份 report 算的」，
-    # 事後可對帳。沒有這個欄位的話，output 與 report 的對應關係只能靠時間戳猜。
-    "verify_report_sha256": _report_digest,
-}
+output = ase3711_core.build_payload(cells, SCENARIOS, _report_digest, current_price)
 
 # 發布前掃整份 output；allow_nan=False 讓 json 遇到 NaN/Infinity 直接拋。
 try:
@@ -486,7 +387,7 @@ _SINK = [
 #
 # 所以先列舉 output 裡**每一個**數字葉子，再要求每一個都被 `_SINK` 或
 # `_SINK_DERIVED` 覆蓋。漏一個就拒絕發布。
-# 這段邏輯搬到 `scripts/research/output_sink.py`：本檔在 module 層
+# 這段邏輯搬到 `research/scripts/research/output_sink.py`：本檔在 module 層
 # `import openpyxl` / `formulas`，CI 沒有那些套件，於是整段對帳在 CI 上
 # **零執行**（Qwen 第二輪 B3：`grep -rn 'build_premium_bridge' tests/`
 # 只命中一個 fixture 字串）。抽出去之後純 python 就驗得動。
@@ -504,11 +405,23 @@ _SINK_DERIVED = [
     (("combined_quantified_components", "case"), rounded_case(combined)),
 ]
 
-# 對帳＋拒絕＋寫檔整段搬進 `scripts/research/output_sink.py` 的 `publish_or_refuse`。
+# 對帳＋拒絕＋寫檔整段搬進 `research/scripts/research/output_sink.py` 的 `publish_or_refuse`。
 # 上一版只抽了 `uncovered_numbers`，拒絕分支還留在這裡——把 `if _uncovered` 改成
 # 恆假，helper 照樣算得出漏項、helper 的測試照樣全綠，但發布不再被擋
 # （Codex #920 F5）。連寫檔一起搬過去之後，繞過 seam ＝ 產出物根本沒被寫出來，
 # 那是可觀察的行為差異，不是要靠讀原始碼才看得出來的 source pattern。
+# ⚠️ 快照**寫在所有 guard 之後**。第一版寫在 `read_workbook_cells()` 之後、
+# provenance／parameter／Bull guard 之前——任何後段 REFUSE 都會留下
+# 「cells 已更新、artifact 未更新」的半套狀態（Codex R10）。
+# 把這 17 個純量釘進版控。CI 不裝 openpyxl，拿這份就能用 `ase3711_core.build_payload`
+# 真重算整份 payload，再跟已提交的 `premium_bridge.json` byte-compare
+# ——那是唯一能直接證明 output equivalence 的機制，其餘（收據、input freshness）
+# 都只是代理量（Codex R5-R9）。
+CELLS_PATH.write_text(
+    json.dumps(cells, ensure_ascii=False, indent=2, sort_keys=True, allow_nan=False) + "\n",
+    encoding="utf-8",
+)
+
 publish_or_refuse(
     output,
     _SINK,

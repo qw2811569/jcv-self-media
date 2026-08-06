@@ -107,6 +107,19 @@ GUARDED = [
         "seam": "publish_or_refuse",
         # seam 呼叫的第四個引數必須是這個名字（destination）。
         "destination_name": "OUTPUT",
+        # producer 唯一被允許自己寫的東西：deterministic core 的輸入快照。
+        # 它不是「對帳過的產出物」（那只能由 seam 寫），是 workbook 讀出來的
+        # 17 個純量——CI 沒有 openpyxl，這份快照是它能重算的前提。
+        # 例外用**變數名**釘死：只有 `CELLS_PATH.write_text` 放行，
+        # 其他任何 receiver 照樣紅。
+        # 例外要**同時**釘三件事，缺一就是後門（Codex R10 實播：
+        # 只比 receiver 名字的話，把 `CELLS_PATH = OUTPUT` 一改、重生收據，
+        # 就能在 guard 之前覆寫正式產出物，而三道 gate 全綠）。
+        "allowed_write_target": "CELLS_PATH",
+        "allowed_write_verb": "write_text",
+        # 寫成 `ast.unparse` 的正規化形式（單引號），不是原始碼的寫法
+        # ——否則這條會變成引號風格檢查。
+        "allowed_write_assignment": "ROOT / 'cells.json'",
     },
 ]
 
@@ -146,10 +159,11 @@ def _write_sites(tree):
     sites = []
     for node in ast.walk(tree):
         if isinstance(node, ast.Attribute) and node.attr in WRITE_ATTRS:
-            sites.append((node.attr, node.lineno))
+            receiver = node.value.id if isinstance(node.value, ast.Name) else None
+            sites.append((node.attr, node.lineno, receiver))
         elif isinstance(node, ast.Call) and isinstance(node.func, ast.Name):
             if node.func.id in WRITE_CALLS:
-                sites.append((f"{node.func.id}()", node.lineno))
+                sites.append((f"{node.func.id}()", node.lineno, None))
     return sites
 
 
@@ -253,7 +267,34 @@ def check_producer(producer_path, relative, spec, failures):
     tree = ast.parse(producer_path.read_text(encoding="utf-8"), filename=str(producer_path))
     seam = spec["seam"]
 
-    for verb, lineno in _write_sites(tree):
+    allowed = spec.get("allowed_write_target")
+    allowed_verb = spec.get("allowed_write_verb")
+    if allowed:
+        # 那個名字**必須恰好被賦值一次，且值就是宣告的那個運算式**。
+        # 只比名字 = 誰都能把它指向別的檔案。
+        bindings = [
+            node
+            for node in ast.walk(tree)
+            if isinstance(node, ast.Assign)
+            and any(isinstance(t, ast.Name) and t.id == allowed for t in node.targets)
+        ]
+        if len(bindings) != 1:
+            failures.append(
+                f"{relative}：`{allowed}` 被賦值 {len(bindings)} 次（要求恰好 1 次）"
+                " —— rebind 之後那個寫檔例外就指向別的檔案了"
+            )
+        else:
+            rendered = ast.unparse(bindings[0].value) if hasattr(ast, "unparse") else None
+            expected = spec.get("allowed_write_assignment")
+            if expected and rendered != expected:
+                failures.append(
+                    f"{relative}:{bindings[0].lineno} `{allowed}` 指向 `{rendered}`，"
+                    f"宣告的是 `{expected}` —— 寫檔例外只對宣告的那個路徑成立"
+                )
+
+    for verb, lineno, receiver in _write_sites(tree):
+        if allowed and receiver == allowed and verb == allowed_verb:
+            continue
         failures.append(
             f"{relative}:{lineno} 出現寫檔動作 `{verb}` —— producer 不該自己寫任何東西，"
             f"產出物只能由 {seam}() 寫出去"

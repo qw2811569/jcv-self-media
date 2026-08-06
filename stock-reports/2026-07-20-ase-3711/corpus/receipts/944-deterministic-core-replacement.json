@@ -1,0 +1,173 @@
+{
+  "schema_version": 1,
+  "replacement_for": {
+    "repository": "github.com/qw2811569/portfolio-dashboard",
+    "pull_request": 944,
+    "head": "1bbb44c44eba8cb3b6099c0232feb6f6dea159c3"
+  },
+  "destination": {
+    "repository": "github.com/qw2811569/jcv-self-media",
+    "base_branch": "migration/ase-input-freshness-r2"
+  },
+  "created_on": "2026-08-07",
+  "source_policy": "port the #944 deterministic-core semantic delta onto the #943 replacement; no uncommitted source-worktree files",
+  "boundary_correction": {
+    "stacking": "The original #944 head was based on #920, not #943. This replacement keeps #943 input freshness and adds recompute parity after it.",
+    "excluded_product_only": [
+      "scripts/check-fidelity-skips.mjs"
+    ],
+    "workbook_note": "The #944 exact head does not modify the workbook. It remains the byte-identical #920 input; verify_models.py was rerun after build_models.py changed.",
+    "cells_note": "cells.json was emitted by the relocated producer. Its bytes happen to equal the source artifact, but its mode is regenerated because it is path-bound output."
+  },
+  "path_rebindings": [
+    "corpus root: docs/research/ase-3711 -> stock-reports/2026-07-20-ase-3711/corpus",
+    "research library root: scripts/research -> research/scripts/research",
+    "producer repo marker: docs/research/PLAYBOOK.md -> package.json + stock-reports/",
+    "gate script repo root: Path(__file__).parents[2] -> parents[3]",
+    "payload generator identity: docs/research/ase-3711/pipeline/build_premium_bridge.py -> stock-reports/2026-07-20-ase-3711/corpus/pipeline/build_premium_bridge.py"
+  ],
+  "generation_environment": {
+    "ASE_RESEARCH_PYTHON": "Python 3 with numpy 2.0.2, openpyxl 3.1.5, formulas 1.3.4",
+    "inputs": "committed #920/#943 replacement corpus and workbook; no external market fetch"
+  },
+  "verification": [
+    "$ASE_RESEARCH_PYTHON stock-reports/2026-07-20-ase-3711/corpus/pipeline/verify_models.py",
+    "$ASE_RESEARCH_PYTHON stock-reports/2026-07-20-ase-3711/corpus/pipeline/build_premium_bridge.py",
+    "python3 research/scripts/research/check_publication_seam.py",
+    "python3 research/scripts/research/check_input_freshness.py",
+    "python3 research/scripts/research/check_recompute_parity.py",
+    "npm run verify:research",
+    "npm test"
+  ],
+  "file_count": 13,
+  "files": [
+    {
+      "source": "docs/research/ase-3711/pipeline/build_models.py",
+      "destination": "stock-reports/2026-07-20-ase-3711/corpus/pipeline/build_models.py",
+      "source_sha256": "8e6959d26129f1f3248c38dcb8c42627c3adb5bc82f21e9e1ed4933d55004074",
+      "destination_sha256": "ff732a0b91af69f4721465f3e1c399bdef742d00b72aea7daf29dffc9de0dd04",
+      "source_bytes": 38940,
+      "destination_bytes": 38882,
+      "mode": "regenerated",
+      "command": "materialize 1bbb44c44eba8cb3b6099c0232feb6f6dea159c3:docs/research/ase-3711/pipeline/build_models.py, then apply path_rebindings from this receipt"
+    },
+    {
+      "source": "docs/research/ase-3711/pipeline/build_premium_bridge.py",
+      "destination": "stock-reports/2026-07-20-ase-3711/corpus/pipeline/build_premium_bridge.py",
+      "source_sha256": "1835799c7fea540fe109cadb98ed87aeef71d514bd13be4249af376c930c9a54",
+      "destination_sha256": "004e9ddc2023222b993f7acc6afd4001ed4bf68619b006b550824c7a1a8bbd62",
+      "source_bytes": 21736,
+      "destination_bytes": 21766,
+      "mode": "regenerated",
+      "command": "materialize 1bbb44c44eba8cb3b6099c0232feb6f6dea159c3:docs/research/ase-3711/pipeline/build_premium_bridge.py, then apply path_rebindings from this receipt"
+    },
+    {
+      "source": "docs/research/ase-3711/pipeline/cell-address-contract.json",
+      "destination": "stock-reports/2026-07-20-ase-3711/corpus/pipeline/cell-address-contract.json",
+      "source_sha256": "db49451586ad2b2272cacf470fc3f1fa51c24df25d2d564ed352154e65182d33",
+      "destination_sha256": "db49451586ad2b2272cacf470fc3f1fa51c24df25d2d564ed352154e65182d33",
+      "source_bytes": 994,
+      "destination_bytes": 994,
+      "mode": "byte-identical"
+    },
+    {
+      "source": "docs/research/ase-3711/pipeline/cells.json",
+      "destination": "stock-reports/2026-07-20-ase-3711/corpus/pipeline/cells.json",
+      "source_sha256": "93270c17c7662c98dc2c44be26b54f3ec38d5dd7e571c9430487592ed20c7b86",
+      "destination_sha256": "93270c17c7662c98dc2c44be26b54f3ec38d5dd7e571c9430487592ed20c7b86",
+      "source_bytes": 363,
+      "destination_bytes": 363,
+      "mode": "regenerated",
+      "command": "$ASE_RESEARCH_PYTHON stock-reports/2026-07-20-ase-3711/corpus/pipeline/build_premium_bridge.py"
+    },
+    {
+      "source": "docs/research/ase-3711/pipeline/premium_bridge.json",
+      "destination": "stock-reports/2026-07-20-ase-3711/corpus/pipeline/premium_bridge.json",
+      "source_sha256": "31436721afe5c386375f6aec9f4248fad1c42255c041dbb1999779f19a3647c8",
+      "destination_sha256": "822d8d02247a63ebff194e2182ecdd8bc18430297f6bbadfffed9c91168415db",
+      "source_bytes": 3710,
+      "destination_bytes": 3800,
+      "mode": "regenerated",
+      "command": "$ASE_RESEARCH_PYTHON stock-reports/2026-07-20-ase-3711/corpus/pipeline/build_premium_bridge.py"
+    },
+    {
+      "source": "docs/research/ase-3711/pipeline/verify_report.json",
+      "destination": "stock-reports/2026-07-20-ase-3711/corpus/pipeline/verify_report.json",
+      "source_sha256": "6aecf1396022b14135595a706ba0bd8474653a849c426d07f94b06108a21984b",
+      "destination_sha256": "0b8493c2d9bf397506e04a886a049f56520402a1d5bb7baeda1963dc6024fb66",
+      "source_bytes": 13532,
+      "destination_bytes": 13892,
+      "mode": "regenerated",
+      "command": "$ASE_RESEARCH_PYTHON stock-reports/2026-07-20-ase-3711/corpus/pipeline/verify_models.py"
+    },
+    {
+      "source": "scripts/research/ase3711_core.py",
+      "destination": "research/scripts/research/ase3711_core.py",
+      "source_sha256": "4789a13d2ce5ef561000b620112933980c8b7bcea4b0891d95e6b556f244cfd2",
+      "destination_sha256": "62c47804ef5e676cb967af408c354a3c38f28a28095c8d0e30b87b18f234acc3",
+      "source_bytes": 10530,
+      "destination_bytes": 10548,
+      "mode": "regenerated",
+      "command": "materialize 1bbb44c44eba8cb3b6099c0232feb6f6dea159c3:scripts/research/ase3711_core.py, then apply path_rebindings from this receipt"
+    },
+    {
+      "source": "scripts/research/ase3711_scenarios.py",
+      "destination": "research/scripts/research/ase3711_scenarios.py",
+      "source_sha256": "474f730789e47e684968cedc5764940b11ba80d527bcfc6169ce6a7fc776e8e7",
+      "destination_sha256": "474f730789e47e684968cedc5764940b11ba80d527bcfc6169ce6a7fc776e8e7",
+      "source_bytes": 2385,
+      "destination_bytes": 2385,
+      "mode": "byte-identical"
+    },
+    {
+      "source": "scripts/research/check_publication_seam.py",
+      "destination": "research/scripts/research/check_publication_seam.py",
+      "source_sha256": "a98c7ce35fd10a1cd65a25ae3d15705e02497da1043874031965fac7a4ed374c",
+      "destination_sha256": "971591f6e45c9e1933aec5be65a7d3606eda934b4dda3d72903d57ef0f41c903",
+      "source_bytes": 15487,
+      "destination_bytes": 15532,
+      "mode": "regenerated",
+      "command": "materialize 1bbb44c44eba8cb3b6099c0232feb6f6dea159c3:scripts/research/check_publication_seam.py, then apply path_rebindings from this receipt"
+    },
+    {
+      "source": "scripts/research/check_recompute_parity.py",
+      "destination": "research/scripts/research/check_recompute_parity.py",
+      "source_sha256": "c7810bda562c032dc919f275fa2f4f9707b256a36ed9320ff78b3ef2b026cd02",
+      "destination_sha256": "4c6267a94e935c6c9efd2fd9d9b6691dce2dcb94a0a3d15291823b6e0b76a989",
+      "source_bytes": 10503,
+      "destination_bytes": 10620,
+      "mode": "regenerated",
+      "command": "materialize 1bbb44c44eba8cb3b6099c0232feb6f6dea159c3:scripts/research/check_recompute_parity.py, then apply path_rebindings from this receipt"
+    },
+    {
+      "source": "scripts/research/test_recompute_parity.py",
+      "destination": "research/scripts/research/test_recompute_parity.py",
+      "source_sha256": "215c5118ded69bb8d309323833017ad9a3325980b6b91f17f9b13c72c3567afc",
+      "destination_sha256": "927afbb5e1554e4d96f449f763d8e63130e9c881df006751240d3c063fbc325c",
+      "source_bytes": 8592,
+      "destination_bytes": 8601,
+      "mode": "regenerated",
+      "command": "materialize 1bbb44c44eba8cb3b6099c0232feb6f6dea159c3:scripts/research/test_recompute_parity.py, then apply path_rebindings from this receipt"
+    },
+    {
+      "source": "package.json",
+      "destination": "package.json",
+      "source_sha256": "c8ce28ce6bb45348c009c57c136561be321179332d9292f69243fd1ee1db8025",
+      "destination_sha256": "84826ab0f54cb0adcc3d18be769b378a3842b40f989d7a674d5658af949bff16",
+      "source_bytes": 8356,
+      "destination_bytes": 2210,
+      "mode": "regenerated",
+      "command": "port only #944 recompute-parity and test wiring into self-media package.json, preserving #943 input freshness"
+    },
+    {
+      "source": "tests/scripts/verify-chain-wiring.test.js",
+      "destination": "podcast/tools/ci-workflow-shape.test.mjs",
+      "source_sha256": "1588280f3576d3d3f45e0cafa4ff68ded8bf9045b28b5088dea6f075de82bdee",
+      "destination_sha256": "e38b2f871ae0d442a3e15824710a9ddad972f86024c7c4b718cd832546fea235",
+      "source_bytes": 13589,
+      "destination_bytes": 4983,
+      "mode": "regenerated",
+      "command": "translate the #944 verify-chain recompute assertion into self-media's existing CI-shape witness while preserving #943"
+    }
+  ]
+}
