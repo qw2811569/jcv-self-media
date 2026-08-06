@@ -1,0 +1,212 @@
+{
+ "6488": {
+  "file": "6488_環球晶_DCF_Model_2026-07-19.xlsx",
+  "excel_errors": [],
+  "implied_px_excel": 241.26,
+  "py_base_px": 241.26,
+  "diff_base": 0.0,
+  "sens1_center_diff": 0.0,
+  "sens3_center_diff": 0.0,
+  "sens2_center_diff": 0.0,
+  "checks_all_pass": true,
+  "tv_pct_of_ev": 0.813,
+  "wacc": 0.1088,
+  "py_px": {
+   "Bear": 71.4,
+   "Base": 241.3,
+   "Bull": 472.2
+  },
+  "py_upside": {
+   "Bear": -0.942,
+   "Base": -0.805,
+   "Bull": -0.619
+  },
+  "case_switch": {
+   "Bear": {
+    "excel": 71.4,
+    "python": 71.4,
+    "match": true
+   },
+   "Bull": {
+    "excel": 472.18,
+    "python": 472.18,
+    "match": true
+   }
+  },
+  "validate_dcf": {
+   "status": "PASS",
+   "errors": 0,
+   "warnings": 4,
+   "warn_detail": [
+    "Recommended sheet missing: Sensitivity",
+    "Could not locate terminal growth and WACC values",
+    "Could not validate WACC range: 'Workbook' object has no attribute 'get'",
+    "Could not locate terminal value and enterprise value"
+   ]
+  }
+ },
+ "5483": {
+  "file": "5483_中美晶_DCF_Model_2026-07-19.xlsx",
+  "excel_errors": [],
+  "implied_px_excel": 206.39,
+  "py_base_px": 206.39,
+  "diff_base": 0.0,
+  "sens1_center_diff": 0.0,
+  "sens3_center_diff": 0.0,
+  "sens2_center_diff": 0.0,
+  "checks_all_pass": true,
+  "tv_pct_of_ev": 0.874,
+  "wacc": 0.075,
+  "py_px": {
+   "Bear": 93.7,
+   "Base": 206.4,
+   "Bull": 367.2
+  },
+  "py_upside": {
+   "Bear": -0.602,
+   "Base": -0.124,
+   "Bull": 0.559
+  },
+  "case_switch": {
+   "Bear": {
+    "excel": 93.67,
+    "python": 93.67,
+    "match": true
+   },
+   "Bull": {
+    "excel": 367.2,
+    "python": 367.2,
+    "match": true
+   }
+  },
+  "validate_dcf": {
+   "status": "PASS",
+   "errors": 0,
+   "warnings": 4,
+   "warn_detail": [
+    "Recommended sheet missing: Sensitivity",
+    "Could not locate terminal growth and WACC values",
+    "Could not validate WACC range: 'Workbook' object has no attribute 'get'",
+    "Could not locate terminal value and enterprise value"
+   ]
+  }
+ },
+ "3532": {
+  "file": "3532_台勝科_DCF_Model_2026-07-19.xlsx",
+  "excel_errors": [],
+  "implied_px_excel": 76.88,
+  "py_base_px": 76.88,
+  "diff_base": 0.0,
+  "sens1_center_diff": 0.0,
+  "sens3_center_diff": 0.0,
+  "sens2_center_diff": 0.0,
+  "checks_all_pass": true,
+  "tv_pct_of_ev": 0.763,
+  "wacc": 0.1002,
+  "py_px": {
+   "Bear": 28.0,
+   "Base": 76.9,
+   "Bull": 147.2
+  },
+  "py_upside": {
+   "Bear": -0.934,
+   "Base": -0.819,
+   "Bull": -0.653
+  },
+  "case_switch": {
+   "Bear": {
+    "excel": 28.03,
+    "python": 28.03,
+    "match": true
+   },
+   "Bull": {
+    "excel": 147.17,
+    "python": 147.17,
+    "match": true
+   }
+  },
+  "validate_dcf": {
+   "status": "PASS",
+   "errors": 0,
+   "warnings": 4,
+   "warn_detail": [
+    "Recommended sheet missing: Sensitivity",
+    "Could not locate terminal growth and WACC values",
+    "Could not validate WACC range: 'Workbook' object has no attribute 'get'",
+    "Could not locate terminal value and enterprise value"
+   ]
+  }
+ },
+ "6182": {
+  "file": "6182_合晶_DCF_Model_2026-07-19.xlsx",
+  "excel_errors": [],
+  "implied_px_excel": 13.54,
+  "py_base_px": 13.54,
+  "diff_base": 0.0,
+  "sens1_center_diff": 0.0,
+  "sens3_center_diff": 0.0,
+  "sens2_center_diff": 0.0,
+  "checks_all_pass": true,
+  "tv_pct_of_ev": 0.878,
+  "wacc": 0.1061,
+  "py_px": {
+   "Bear": 2.6,
+   "Base": 13.5,
+   "Bull": 29.7
+  },
+  "py_upside": {
+   "Bear": -0.983,
+   "Base": -0.909,
+   "Bull": -0.801
+  },
+  "case_switch": {
+   "Bear": {
+    "excel": 2.58,
+    "python": 2.58,
+    "match": true
+   },
+   "Bull": {
+    "excel": 29.68,
+    "python": 29.68,
+    "match": true
+   }
+  },
+  "validate_dcf": {
+   "status": "PASS",
+   "errors": 0,
+   "warnings": 4,
+   "warn_detail": [
+    "Recommended sheet missing: Sensitivity",
+    "Could not locate terminal growth and WACC values",
+    "Could not validate WACC range: 'Workbook' object has no attribute 'get'",
+    "Could not locate terminal value and enterprise value"
+   ]
+  }
+ },
+ "comps": {
+  "file": "矽晶圓四檔_Comps_2026-07-19.xlsx",
+  "excel_errors": [],
+  "ev_ebitda": {
+   "6488": {
+    "excel": 37.06,
+    "python": 37.06,
+    "match": true
+   },
+   "5483": {
+    "excel": 11.02,
+    "python": 11.02,
+    "match": true
+   },
+   "3532": {
+    "excel": 60.81,
+    "python": 60.81,
+    "match": true
+   },
+   "6182": {
+    "excel": 42.26,
+    "python": 42.26,
+    "match": true
+   }
+  }
+ }
+}
