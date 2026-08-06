@@ -1,0 +1,99 @@
+{
+  "generator": "stock-reports/2026-07-20-ase-3711/corpus/pipeline/build_premium_bridge.py",
+  "methodology": "Base-relative one-at-a-time bridge. Only the named parameter path changes; all other Base inputs remain fixed. This is not a fair-value conclusion.",
+  "base": {
+    "per_share": 250.249634,
+    "terminal_value_pct_of_ev": 0.966812,
+    "fcf_mm": [
+      -117072.254,
+      -37283.992,
+      40719.345,
+      92729.654,
+      127580.599
+    ]
+  },
+  "components": {
+    "leap_2026_target_3_5bn": {
+      "model_mapping": "Base already assumes 2026 LEAP US$3.5bn",
+      "increment_per_share": 0.0
+    },
+    "leap_2027_6_5bn_vs_base_5_6bn": {
+      "model_mapping": "LEAP 2027 only; 6.5 vs 5.6 US$bn",
+      "case": {
+        "per_share": 251.163251,
+        "terminal_value_pct_of_ev": 0.963715,
+        "fcf_mm": [
+          -117072.254,
+          -36443.032,
+          44924.145,
+          92729.654,
+          127580.599
+        ]
+      },
+      "increment_per_share": 0.913617
+    },
+    "cow_within_leap": {
+      "model_mapping": "Internal source of total LEAP; no separate DCF parameter",
+      "increment_per_share": 0.0
+    },
+    "pricing_margin_proxy": {
+      "model_mapping": "EBITDA margin path only; Bull margins on otherwise Base case",
+      "warning": "Proxy also captures mix/operating leverage; it is not isolated pricing revenue.",
+      "case": {
+        "per_share": 325.681899,
+        "terminal_value_pct_of_ev": 0.928899,
+        "fcf_mm": [
+          -111097.432,
+          -23940.651,
+          62218.938,
+          119149.904,
+          155097.604
+        ]
+      },
+      "increment_per_share": 75.432266
+    },
+    "foplp": {
+      "model_mapping": "No independently disclosed revenue, margin, capex or timing bridge",
+      "increment_per_share": null,
+      "status": "defer-not-added"
+    },
+    "sotp_equity_method_and_property": {
+      "model_mapping": "Operating DCF contains no completed asset/FCF mapping",
+      "increment_per_share": null,
+      "status": "defer-not-added"
+    }
+  },
+  "combined_quantified_components": {
+    "case": {
+      "per_share": 326.677335,
+      "terminal_value_pct_of_ev": 0.926336,
+      "fcf_mm": [
+        -111097.432,
+        -22679.211,
+        66423.738,
+        119149.904,
+        155097.604
+      ]
+    },
+    "increment_vs_base_per_share": 76.427701,
+    "interaction_per_share": 0.081819,
+    "gap_to_current_price_per_share": 270.322665
+  },
+  "published_bull_reference": {
+    "per_share": 373.192323,
+    "terminal_value_pct_of_ev": 0.956479,
+    "gap_to_current_price_per_share": 223.807677,
+    "warning": "Bull changes h2 run-rate, LEAP, traditional growth, margin, capex, NWC, tax and terminal growth together; it is not the sum of Phase 5 components."
+  },
+  "current_price": 597.0,
+  "verify_report_sha256": "4b7b39364e933ea68bc1da515a764094bc1d30807f8b9c1d6352f0f8ecff885f",
+  "_publication_receipt": {
+    "payload_sha256": "0ddb96013c97e0b45f37e606406722cdfb76f7eb2d9117f712d3684b952f2d80",
+    "sources": {
+      "research/scripts/research/output_sink.py": "d15088a2a4d9177e6c3c4f23fc8f39b4c0a4afedd5d11c50b2b02238ad174a8f",
+      "research/scripts/research/report_guard.py": "e611a447f04c5918b4b6e2604d30d17cff632f70cced70267f5f472261181a79",
+      "stock-reports/2026-07-20-ase-3711/corpus/pipeline/build_models.py": "a8bef7640d41ee675be216e306db942feaeb1a8014cf08b9efecbcbb3a930066",
+      "stock-reports/2026-07-20-ase-3711/corpus/pipeline/build_premium_bridge.py": "b1ca6f0bc39b9198b6ae681dc995c50621f2af93b6fd91b2391b4e0aaff1f30c"
+    }
+  }
+}
