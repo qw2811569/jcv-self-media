@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "replacement_for": {
+    "repository": "github.com/qw2811569/portfolio-dashboard",
+    "pull_request": 943,
+    "head": "3637d3bb9638dfeacad2a8800f5288ad251ed4ea"
+  },
+  "destination": {
+    "repository": "github.com/qw2811569/jcv-self-media",
+    "base_branch": "migration/ase-corpus-r2"
+  },
+  "created_on": "2026-08-07",
+  "source_policy": "port the #943 input-freshness semantic delta onto the exact #920 replacement; no uncommitted source-worktree files",
+  "boundary_correction": {
+    "added_here": [
+      "scripts/research/check_input_freshness.py",
+      "scripts/research/test_input_freshness.py",
+      "package.json freshness wiring",
+      "tests/scripts/verify-chain-wiring.test.js freshness witness"
+    ],
+    "deliberately_not_replayed": [
+      "scripts/research/output_sink.py regression from #920 fail-closed import-closure behavior",
+      "scripts/research/test_output_sink.py deletion of #920 closure fixtures",
+      "scripts/research/check_publication_seam.py stale honest-boundary text",
+      "docs/research/ase-3711/pipeline/premium_bridge.json receipt-hash fallout from that regression",
+      "scripts/check-fidelity-skips.mjs product-only wiring"
+    ],
+    "artifact_note": "The #920 replacement already regenerated premium_bridge.json with verify_report_sha256. Because #943 changes no producer or data input after excluding its provenance regression, regenerating it would be a byte-identical no-op."
+  },
+  "path_rebindings": [
+    "corpus root: docs/research/ase-3711 -> stock-reports/2026-07-20-ase-3711/corpus",
+    "gate script repo root: Path(__file__).parents[2] -> parents[3]",
+    "gate command root: scripts/research -> research/scripts/research"
+  ],
+  "generation_environment": {
+    "python": "Python 3; freshness gate itself has zero third-party dependencies",
+    "inputs": "existing committed #920 replacement artifacts; no external market fetch"
+  },
+  "verification": [
+    "python3 research/scripts/research/check_input_freshness.py",
+    "python3 research/scripts/research/test_input_freshness.py",
+    "npm run verify:research",
+    "npm test"
+  ],
+  "file_count": 4,
+  "files": [
+    {
+      "source": "scripts/research/check_input_freshness.py",
+      "destination": "research/scripts/research/check_input_freshness.py",
+      "source_sha256": "37e0e57bd30631b4b4d552a87bde35aed9c3e08d5262f9ab2f67b0ec73f56110",
+      "destination_sha256": "5d00a4b9fe221aec258425ea4ef81282b2d502f9e2e2f18eee24e3a8bf127d6b",
+      "source_bytes": 11569,
+      "destination_bytes": 11650,
+      "mode": "regenerated",
+      "command": "materialize 3637d3bb9638dfeacad2a8800f5288ad251ed4ea:scripts/research/check_input_freshness.py, then apply path_rebindings from this receipt"
+    },
+    {
+      "source": "scripts/research/test_input_freshness.py",
+      "destination": "research/scripts/research/test_input_freshness.py",
+      "source_sha256": "8840a4093b660fc6f090b63a9ebbc6d41d95edc98bd1e64b597b55da160090ec",
+      "destination_sha256": "a562c0c2a84c3e98e53bdddd0443b7bfba8a7201fbf09a163f845f64181356b1",
+      "source_bytes": 8619,
+      "destination_bytes": 8628,
+      "mode": "regenerated",
+      "command": "materialize 3637d3bb9638dfeacad2a8800f5288ad251ed4ea:scripts/research/test_input_freshness.py, then apply path_rebindings from this receipt"
+    },
+    {
+      "source": "package.json",
+      "destination": "package.json",
+      "source_sha256": "8e262c3d185df0ad98a3c06c30dfbb68ce9d6fb9e613c44dd97af09ba91945f7",
+      "destination_sha256": "21262336fca8e9b616c976d57956af128ce1477a34bbbfd1809fd7fdef6467ac",
+      "source_bytes": 8352,
+      "destination_bytes": 2003,
+      "mode": "regenerated",
+      "command": "port only #943 check:research-input-freshness and test wiring into the self-media package.json, preserving its existing verify:research chain"
+    },
+    {
+      "source": "tests/scripts/verify-chain-wiring.test.js",
+      "destination": "podcast/tools/ci-workflow-shape.test.mjs",
+      "source_sha256": "00e0134649ad0b998310e7c930d4370173566fb34e33cff8b080391c63344e6f",
+      "destination_sha256": "5265bdbb932b6b7da9ca88e68d725d37e37ad298c80add72ab451243b67719b9",
+      "source_bytes": 16828,
+      "destination_bytes": 4944,
+      "mode": "regenerated",
+      "command": "translate the #943 verify-chain freshness assertion into self-media's existing CI-shape witness"
+    }
+  ]
+}
