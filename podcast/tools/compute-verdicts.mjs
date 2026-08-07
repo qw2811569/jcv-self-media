@@ -80,11 +80,25 @@ const officialDays = dailyDoc?.official_trading_days || null
 // 在 typed 化落地前，這裡只認得下面這組固定樣式，**認不得就 throw**——
 // 絕不猜，否則就是把歧義程式化（Codex R2 §Phase2 原話）。
 const parseCmp = (s) => {
-  const m = String(s).match(/excess\s*(<=|>=|<|>)\s*([+-]?\d+(?:\.\d+)?)/)
-  if (m) return { op: m[1], value: Number(m[2]) }
+  // band 必須先試：單邊 regex 會在 "-2 <= excess <= +2" 裡先咬到後半段的 "excess <= +2"，
+  // 於是 band 分支永遠不可達、partial 被靜默放寬成「excess <= +2」，q1 的 miss 變成不可能命中。
+  // EP44 富邦金 excess −4.91（契約 miss: excess < −2）因此被判成平手，而平手不進分母——
+  // 同一個 bug 少記一筆失準又縮小分母，方向對節目有利，這種錯最不該留。
   const band = String(s).match(/([+-]?\d+(?:\.\d+)?)\s*<=\s*excess\s*<=\s*([+-]?\d+(?:\.\d+)?)/)
   if (band) return { op: 'band', lo: Number(band[1]), hi: Number(band[2]) }
+  const m = String(s).match(/excess\s*(<=|>=|<|>)\s*([+-]?\d+(?:\.\d+)?)/)
+  if (m) return { op: m[1], value: Number(m[2]) }
   return null
+}
+
+// 自我檢查：這條規則被打穿過一次，往後每次跑都先驗 parser 本身。
+// 契約是散文，代碼是 regex——兩者漂移沒有其他 gate 在管（--verify 是拿同一次運算自己驗自己）。
+{
+  const b = parseCmp('-2 <= excess <= +2')
+  if (!b || b.op !== 'band' || b.lo !== -2 || b.hi !== 2) {
+    console.error(`❌ parseCmp 自我檢查失敗：band 字串被解析成 ${JSON.stringify(b)}`)
+    process.exit(1)
+  }
 }
 const cmpHolds = (c, x) => {
   if (!c) return false
