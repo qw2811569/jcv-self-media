@@ -1,0 +1,188 @@
+{
+  "episode": "EP44",
+  "call_episode": "EP42",
+  "reveal_date": "2026-08-08",
+  "forecast_role_policy": "quadrants-v2",
+  "_forecast_role_note": "卡④四象限為計分角色；卡③籌碼具名不計分（definition-lock.card03_is_forecast_role=false）。policy 欄只收枚舉值，說明寫這裡。",
+  "scoring_basis": "total_return_adjusted vs TAIEX 發行量加權股價報酬指數（TWSE MI_INDEX type=IND）",
+  "verification_status": "computed",
+  "note": "items 由 tools/compute-verdicts.mjs 的機械判定轉出，verdict 與 excess_pp 不得手改；改判定要回去改契約或尺，並在此註明裁定編號。",
+  "expected_strip": {
+    "大中": 0,
+    "中": 1,
+    "失準": 7,
+    "平手": 0
+  },
+  "hit_rate_pct": 12.5,
+  "hit_rate_basis": "（大中＋中）÷（大中＋中＋失準）；平手不進分母",
+  "items": [
+    {
+      "id": "卡④-埋伏-富邦金",
+      "stock": "2881 富邦金",
+      "verdict": "失準",
+      "excess_pp": -4.91,
+      "layer": "card",
+      "spoken_in_broadcast": false,
+      "card_evidence": "ep42/下週族群風向/EP42-下週族群風向.html",
+      "case_status": "closed",
+      "quadrant": "q1",
+      "slot": "偷偷埋伏 · 最值錢",
+      "raw_return_pct": -2.3077,
+      "contract_profile": "quadrants-v2.q1-latent@1",
+      "verdict_trace": [
+        "excess = -4.9072 pp（total_return_adjusted）",
+        "threshold（outperform）→ 失準"
+      ]
+    },
+    {
+      "id": "卡④-已發動-華航",
+      "stock": "2610 華航",
+      "verdict": "失準",
+      "excess_pp": -2.15,
+      "layer": "card",
+      "spoken_in_broadcast": false,
+      "card_evidence": "ep42/下週族群風向/EP42-下週族群風向.html",
+      "case_status": "closed",
+      "quadrant": "q2",
+      "slot": "已發動 · 追高別上",
+      "raw_return_pct": 0.4464,
+      "contract_profile": "quadrants-v2.q2-no-chase@2",
+      "verdict_trace": [
+        "excess = -2.1530 pp（total_return_adjusted）",
+        "stage_a: 對前日收漲 3 天 · 紅K 3 天 → max 3/5（門檻 >= 3）",
+        "stage_a 觸發 → 失準（不聽勸去追的人沒被傷到，警語沒價值）"
+      ]
+    },
+    {
+      "id": "卡④-已發動-華碩",
+      "stock": "2357 華碩",
+      "verdict": "失準",
+      "excess_pp": -1.74,
+      "layer": "card",
+      "spoken_in_broadcast": false,
+      "card_evidence": "ep42/下週族群風向/EP42-下週族群風向.html",
+      "case_status": "closed",
+      "quadrant": "q2",
+      "slot": "已發動 · 追高別上",
+      "raw_return_pct": 0.8642,
+      "contract_profile": "quadrants-v2.q2-no-chase@2",
+      "verdict_trace": [
+        "excess = -1.7353 pp（total_return_adjusted）",
+        "stage_a: 對前日收漲 2 天 · 紅K 4 天 → max 4/5（門檻 >= 3）",
+        "stage_a 觸發 → 失準（不聽勸去追的人沒被傷到，警語沒價值）"
+      ]
+    },
+    {
+      "id": "卡④-已發動-東和鋼鐵",
+      "stock": "2006 東和鋼鐵",
+      "verdict": "失準",
+      "excess_pp": 16.03,
+      "layer": "card",
+      "spoken_in_broadcast": false,
+      "card_evidence": "ep42/下週族群風向/EP42-下週族群風向.html",
+      "case_status": "closed",
+      "quadrant": "q2",
+      "slot": "已發動 · 追高別上",
+      "raw_return_pct": 18.6327,
+      "contract_profile": "quadrants-v2.q2-no-chase@2",
+      "verdict_trace": [
+        "excess = 16.0332 pp（total_return_adjusted）",
+        "stage_a: 對前日收漲 4 天 · 紅K 4 天 → max 4/5（門檻 >= 3）",
+        "stage_a 觸發 → 失準（不聽勸去追的人沒被傷到，警語沒價值）"
+      ]
+    },
+    {
+      "id": "卡④-流出-旺宏",
+      "stock": "2337 旺宏",
+      "verdict": "失準",
+      "excess_pp": 18.3,
+      "layer": "card",
+      "spoken_in_broadcast": false,
+      "card_evidence": "ep42/下週族群風向/EP42-下週族群風向.html",
+      "case_status": "closed",
+      "quadrant": "q3",
+      "slot": "流出要避",
+      "raw_return_pct": 20.8955,
+      "contract_profile": "quadrants-v2.q3-flow-out@1",
+      "verdict_trace": [
+        "excess = 18.2961 pp（total_return_adjusted）",
+        "threshold（underperform）→ 失準"
+      ]
+    },
+    {
+      "id": "卡④-流出-華邦電",
+      "stock": "2344 華邦電",
+      "verdict": "失準",
+      "excess_pp": 23.17,
+      "layer": "card",
+      "spoken_in_broadcast": false,
+      "card_evidence": "ep42/下週族群風向/EP42-下週族群風向.html",
+      "case_status": "closed",
+      "quadrant": "q3",
+      "slot": "流出要避",
+      "raw_return_pct": 25.7692,
+      "contract_profile": "quadrants-v2.q3-flow-out@1",
+      "verdict_trace": [
+        "excess = 23.1698 pp（total_return_adjusted）",
+        "threshold（underperform）→ 失準"
+      ]
+    },
+    {
+      "id": "卡④-看戲-台積電",
+      "stock": "2330 台積電",
+      "verdict": "中",
+      "excess_pp": -4.87,
+      "layer": "card",
+      "spoken_in_broadcast": false,
+      "card_evidence": "ep42/下週族群風向/EP42-下週族群風向.html",
+      "case_status": "closed",
+      "quadrant": "q4",
+      "slot": "看戲別當佈局",
+      "raw_return_pct": -2.268,
+      "contract_profile": "quadrants-v2.q4-divergence-avoid@1",
+      "verdict_trace": [
+        "excess = -4.8675 pp（total_return_adjusted）",
+        "threshold（underperform）→ 中"
+      ]
+    },
+    {
+      "id": "卡④-看戲-南亞",
+      "stock": "1303 南亞",
+      "verdict": "失準",
+      "excess_pp": 15.27,
+      "layer": "card",
+      "spoken_in_broadcast": false,
+      "card_evidence": "ep42/下週族群風向/EP42-下週族群風向.html",
+      "case_status": "closed",
+      "quadrant": "q4",
+      "slot": "看戲別當佈局",
+      "raw_return_pct": 17.8683,
+      "contract_profile": "quadrants-v2.q4-divergence-avoid@1",
+      "verdict_trace": [
+        "excess = 15.2689 pp（total_return_adjusted）",
+        "threshold（underperform）→ 失準"
+      ]
+    }
+  ],
+  "withdrawn": [],
+  "broadcast_disclosure": [],
+  "legacy_closure": [],
+  "observation_only": [
+    {
+      "stock": "2845 遠東銀",
+      "reason": "EP42 preflight HARD_BLOCK（年化波動 14.8% < 20%），不進計分格，籌碼事實在卡③具名保留"
+    }
+  ],
+  "_verdict_vocab": [
+    "大中",
+    "中",
+    "失準",
+    "平手"
+  ],
+  "_ruleset": {
+    "q2_scale": "q2-no-chase@2（EP42 裁定二立，② 格先驗窗內收紅天數 ≥3/5 才論超額）",
+    "q2_invalidation": "EP42 裁定三：② 格停用「跌破」型 invalidation 原子，一律用突破型",
+    "invalidation_read": "EP42 裁定一：價格原子讀 any_window（窗內曾觸發即算，不看期末收盤）",
+    "_why": "跨集命中率不同尺，比較時要標尺；EP40 的 q2-high-hold@1 不回改。"
+  }
+}

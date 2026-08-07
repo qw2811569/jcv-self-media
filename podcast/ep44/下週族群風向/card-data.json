@@ -1,0 +1,550 @@
+{
+  "schema_version": 1,
+  "episode": "EP44",
+  "generated_from": {
+    "scoring-population.json": "60ff470b4172e523d704b769e5dc0d418acd1387fd6b46cabdfbb48146ac94ae",
+    "biaotai-scan.json": "c887831e27c3f53b0d66ef8e5bc325887102b8438b0e42530d85402359c2391d",
+    "card04-draft.md": "f8112623b6f8b142a067725dc5db3067bd347b08653595b1b8b53b2318eb3b22"
+  },
+  "dates": {
+    "price_start": "2026-07-31",
+    "actual_start": "2026-08-03",
+    "as_of": "2026-08-07",
+    "prediction_start": "2026-08-10",
+    "prediction_end": "2026-08-14"
+  },
+  "score": {
+    "counts": {
+      "大中": 0,
+      "中": 1,
+      "失準": 7,
+      "平手": 0
+    },
+    "hit_rate_pct": 12.5,
+    "items": [
+      {
+        "id": "卡④-埋伏-富邦金",
+        "stock": "2881 富邦金",
+        "verdict": "失準",
+        "excess_pp": -4.91,
+        "layer": "card",
+        "spoken_in_broadcast": false,
+        "card_evidence": "ep42/下週族群風向/EP42-下週族群風向.html",
+        "case_status": "closed",
+        "quadrant": "q1",
+        "slot": "偷偷埋伏 · 最值錢",
+        "raw_return_pct": -2.3077,
+        "contract_profile": "quadrants-v2.q1-latent@1",
+        "verdict_trace": [
+          "excess = -4.9072 pp（total_return_adjusted）",
+          "threshold（outperform）→ 失準"
+        ]
+      },
+      {
+        "id": "卡④-已發動-華航",
+        "stock": "2610 華航",
+        "verdict": "失準",
+        "excess_pp": -2.15,
+        "layer": "card",
+        "spoken_in_broadcast": false,
+        "card_evidence": "ep42/下週族群風向/EP42-下週族群風向.html",
+        "case_status": "closed",
+        "quadrant": "q2",
+        "slot": "已發動 · 追高別上",
+        "raw_return_pct": 0.4464,
+        "contract_profile": "quadrants-v2.q2-no-chase@2",
+        "verdict_trace": [
+          "excess = -2.1530 pp（total_return_adjusted）",
+          "stage_a: 對前日收漲 3 天 · 紅K 3 天 → max 3/5（門檻 >= 3）",
+          "stage_a 觸發 → 失準（不聽勸去追的人沒被傷到，警語沒價值）"
+        ]
+      },
+      {
+        "id": "卡④-已發動-華碩",
+        "stock": "2357 華碩",
+        "verdict": "失準",
+        "excess_pp": -1.74,
+        "layer": "card",
+        "spoken_in_broadcast": false,
+        "card_evidence": "ep42/下週族群風向/EP42-下週族群風向.html",
+        "case_status": "closed",
+        "quadrant": "q2",
+        "slot": "已發動 · 追高別上",
+        "raw_return_pct": 0.8642,
+        "contract_profile": "quadrants-v2.q2-no-chase@2",
+        "verdict_trace": [
+          "excess = -1.7353 pp（total_return_adjusted）",
+          "stage_a: 對前日收漲 2 天 · 紅K 4 天 → max 4/5（門檻 >= 3）",
+          "stage_a 觸發 → 失準（不聽勸去追的人沒被傷到，警語沒價值）"
+        ]
+      },
+      {
+        "id": "卡④-已發動-東和鋼鐵",
+        "stock": "2006 東和鋼鐵",
+        "verdict": "失準",
+        "excess_pp": 16.03,
+        "layer": "card",
+        "spoken_in_broadcast": false,
+        "card_evidence": "ep42/下週族群風向/EP42-下週族群風向.html",
+        "case_status": "closed",
+        "quadrant": "q2",
+        "slot": "已發動 · 追高別上",
+        "raw_return_pct": 18.6327,
+        "contract_profile": "quadrants-v2.q2-no-chase@2",
+        "verdict_trace": [
+          "excess = 16.0332 pp（total_return_adjusted）",
+          "stage_a: 對前日收漲 4 天 · 紅K 4 天 → max 4/5（門檻 >= 3）",
+          "stage_a 觸發 → 失準（不聽勸去追的人沒被傷到，警語沒價值）"
+        ]
+      },
+      {
+        "id": "卡④-流出-旺宏",
+        "stock": "2337 旺宏",
+        "verdict": "失準",
+        "excess_pp": 18.3,
+        "layer": "card",
+        "spoken_in_broadcast": false,
+        "card_evidence": "ep42/下週族群風向/EP42-下週族群風向.html",
+        "case_status": "closed",
+        "quadrant": "q3",
+        "slot": "流出要避",
+        "raw_return_pct": 20.8955,
+        "contract_profile": "quadrants-v2.q3-flow-out@1",
+        "verdict_trace": [
+          "excess = 18.2961 pp（total_return_adjusted）",
+          "threshold（underperform）→ 失準"
+        ]
+      },
+      {
+        "id": "卡④-流出-華邦電",
+        "stock": "2344 華邦電",
+        "verdict": "失準",
+        "excess_pp": 23.17,
+        "layer": "card",
+        "spoken_in_broadcast": false,
+        "card_evidence": "ep42/下週族群風向/EP42-下週族群風向.html",
+        "case_status": "closed",
+        "quadrant": "q3",
+        "slot": "流出要避",
+        "raw_return_pct": 25.7692,
+        "contract_profile": "quadrants-v2.q3-flow-out@1",
+        "verdict_trace": [
+          "excess = 23.1698 pp（total_return_adjusted）",
+          "threshold（underperform）→ 失準"
+        ]
+      },
+      {
+        "id": "卡④-看戲-台積電",
+        "stock": "2330 台積電",
+        "verdict": "中",
+        "excess_pp": -4.87,
+        "layer": "card",
+        "spoken_in_broadcast": false,
+        "card_evidence": "ep42/下週族群風向/EP42-下週族群風向.html",
+        "case_status": "closed",
+        "quadrant": "q4",
+        "slot": "看戲別當佈局",
+        "raw_return_pct": -2.268,
+        "contract_profile": "quadrants-v2.q4-divergence-avoid@1",
+        "verdict_trace": [
+          "excess = -4.8675 pp（total_return_adjusted）",
+          "threshold（underperform）→ 中"
+        ]
+      },
+      {
+        "id": "卡④-看戲-南亞",
+        "stock": "1303 南亞",
+        "verdict": "失準",
+        "excess_pp": 15.27,
+        "layer": "card",
+        "spoken_in_broadcast": false,
+        "card_evidence": "ep42/下週族群風向/EP42-下週族群風向.html",
+        "case_status": "closed",
+        "quadrant": "q4",
+        "slot": "看戲別當佈局",
+        "raw_return_pct": 17.8683,
+        "contract_profile": "quadrants-v2.q4-divergence-avoid@1",
+        "verdict_trace": [
+          "excess = 15.2689 pp（total_return_adjusted）",
+          "threshold（underperform）→ 失準"
+        ]
+      }
+    ]
+  },
+  "market": {
+    "listed_count": 1076,
+    "otc_count": 855,
+    "exits": [
+      {
+        "stock_id": "1402",
+        "name": "遠東新",
+        "market": "上市",
+        "foreign_lots": 38884.026,
+        "trust_lots": -3736.318,
+        "end_close": 27.5,
+        "ma20": 27.1525,
+        "exit_reasons": [
+          {
+            "rule": "exit_1_signal_reversed_or_failed",
+            "label": "外資投信雙買訊號翻轉／失效"
+          }
+        ]
+      },
+      {
+        "stock_id": "2006",
+        "name": "東和鋼鐵",
+        "market": "上市",
+        "foreign_lots": 15070.173,
+        "trust_lots": -479.119,
+        "end_close": 88.5,
+        "ma20": 74.615,
+        "exit_reasons": [
+          {
+            "rule": "exit_1_signal_reversed_or_failed",
+            "label": "外資投信雙買訊號翻轉／失效"
+          }
+        ]
+      },
+      {
+        "stock_id": "2347",
+        "name": "聯強",
+        "market": "上市",
+        "foreign_lots": 1323.252,
+        "trust_lots": 1197.363,
+        "end_close": 93.4,
+        "ma20": 88.49,
+        "exit_reasons": [
+          {
+            "rule": "exit_1_signal_reversed_or_failed",
+            "label": "外資投信雙買訊號翻轉／失效"
+          }
+        ]
+      },
+      {
+        "stock_id": "2357",
+        "name": "華碩",
+        "market": "上市",
+        "foreign_lots": 4667.835,
+        "trust_lots": -819.444,
+        "end_close": 817,
+        "ma20": 756.8,
+        "exit_reasons": [
+          {
+            "rule": "exit_1_signal_reversed_or_failed",
+            "label": "外資投信雙買訊號翻轉／失效"
+          }
+        ]
+      },
+      {
+        "stock_id": "2412",
+        "name": "中華電",
+        "market": "上市",
+        "foreign_lots": 760.365,
+        "trust_lots": -565.772,
+        "end_close": 137.5,
+        "ma20": 137.8,
+        "exit_reasons": [
+          {
+            "rule": "exit_1_signal_reversed_or_failed",
+            "label": "外資投信雙買訊號翻轉／失效"
+          },
+          {
+            "rule": "exit_3_week4_no_new_high",
+            "label": "第4週仍未創高"
+          },
+          {
+            "rule": "exit_4_below_ma20",
+            "label": "破月線硬退"
+          }
+        ]
+      },
+      {
+        "stock_id": "2486",
+        "name": "一詮",
+        "market": "上市",
+        "foreign_lots": 1732.141,
+        "trust_lots": 850,
+        "end_close": 231,
+        "ma20": 222.325,
+        "exit_reasons": [
+          {
+            "rule": "exit_1_signal_reversed_or_failed",
+            "label": "外資投信雙買訊號翻轉／失效"
+          }
+        ]
+      },
+      {
+        "stock_id": "2633",
+        "name": "台灣高鐵",
+        "market": "上市",
+        "foreign_lots": -7708.693,
+        "trust_lots": -2031,
+        "end_close": 25.8,
+        "ma20": 25.9175,
+        "exit_reasons": [
+          {
+            "rule": "exit_1_signal_reversed_or_failed",
+            "label": "外資投信雙買訊號翻轉／失效"
+          },
+          {
+            "rule": "exit_4_below_ma20",
+            "label": "破月線硬退"
+          }
+        ]
+      },
+      {
+        "stock_id": "2845",
+        "name": "遠東銀",
+        "market": "上市",
+        "foreign_lots": -7080.542,
+        "trust_lots": 1,
+        "end_close": 13.2,
+        "ma20": 13.345,
+        "exit_reasons": [
+          {
+            "rule": "exit_1_signal_reversed_or_failed",
+            "label": "外資投信雙買訊號翻轉／失效"
+          },
+          {
+            "rule": "exit_4_below_ma20",
+            "label": "破月線硬退"
+          }
+        ]
+      },
+      {
+        "stock_id": "2881",
+        "name": "富邦金",
+        "market": "上市",
+        "foreign_lots": 1115.027,
+        "trust_lots": 6733.32,
+        "end_close": 127,
+        "ma20": 126.65,
+        "exit_reasons": [
+          {
+            "rule": "exit_1_signal_reversed_or_failed",
+            "label": "外資投信雙買訊號翻轉／失效"
+          }
+        ]
+      },
+      {
+        "stock_id": "2882",
+        "name": "國泰金",
+        "market": "上市",
+        "foreign_lots": -7331.189,
+        "trust_lots": 10517.197,
+        "end_close": 99.4,
+        "ma20": 97.185,
+        "exit_reasons": [
+          {
+            "rule": "exit_1_signal_reversed_or_failed",
+            "label": "外資投信雙買訊號翻轉／失效"
+          }
+        ]
+      },
+      {
+        "stock_id": "2883",
+        "name": "凱基金",
+        "market": "上市",
+        "foreign_lots": 19435.131,
+        "trust_lots": 15347.203,
+        "end_close": 30.85,
+        "ma20": 30.2225,
+        "exit_reasons": [
+          {
+            "rule": "exit_1_signal_reversed_or_failed",
+            "label": "外資投信雙買訊號翻轉／失效"
+          }
+        ]
+      },
+      {
+        "stock_id": "2884",
+        "name": "玉山金",
+        "market": "上市",
+        "foreign_lots": -11319.112,
+        "trust_lots": 1017.676,
+        "end_close": 38.15,
+        "ma20": 36.5075,
+        "exit_reasons": [
+          {
+            "rule": "exit_1_signal_reversed_or_failed",
+            "label": "外資投信雙買訊號翻轉／失效"
+          }
+        ]
+      },
+      {
+        "stock_id": "2885",
+        "name": "元大金",
+        "market": "上市",
+        "foreign_lots": -500.096,
+        "trust_lots": 9134.295,
+        "end_close": 67.7,
+        "ma20": 64.97,
+        "exit_reasons": [
+          {
+            "rule": "exit_1_signal_reversed_or_failed",
+            "label": "外資投信雙買訊號翻轉／失效"
+          }
+        ]
+      },
+      {
+        "stock_id": "2886",
+        "name": "兆豐金",
+        "market": "上市",
+        "foreign_lots": -54445.747,
+        "trust_lots": 22916.748,
+        "end_close": 50.9,
+        "ma20": 49.1925,
+        "exit_reasons": [
+          {
+            "rule": "exit_1_signal_reversed_or_failed",
+            "label": "外資投信雙買訊號翻轉／失效"
+          },
+          {
+            "rule": "exit_2_expressed_back_to_latent",
+            "label": "已發動跌回埋伏格（表態失敗）"
+          }
+        ]
+      },
+      {
+        "stock_id": "2887",
+        "name": "台新新光金",
+        "market": "上市",
+        "foreign_lots": 19087.474,
+        "trust_lots": -4282.756,
+        "end_close": 35.15,
+        "ma20": 34.5444,
+        "exit_reasons": [
+          {
+            "rule": "exit_1_signal_reversed_or_failed",
+            "label": "外資投信雙買訊號翻轉／失效"
+          }
+        ]
+      },
+      {
+        "stock_id": "2890",
+        "name": "永豐金",
+        "market": "上市",
+        "foreign_lots": 21785.775,
+        "trust_lots": -3131.937,
+        "end_close": 38.95,
+        "ma20": 38.7475,
+        "exit_reasons": [
+          {
+            "rule": "exit_1_signal_reversed_or_failed",
+            "label": "外資投信雙買訊號翻轉／失效"
+          }
+        ]
+      },
+      {
+        "stock_id": "2892",
+        "name": "第一金",
+        "market": "上市",
+        "foreign_lots": -88667.637,
+        "trust_lots": 13817.099,
+        "end_close": 35.55,
+        "ma20": 34.7225,
+        "exit_reasons": [
+          {
+            "rule": "exit_1_signal_reversed_or_failed",
+            "label": "外資投信雙買訊號翻轉／失效"
+          }
+        ]
+      },
+      {
+        "stock_id": "3045",
+        "name": "台灣大",
+        "market": "上市",
+        "foreign_lots": -1805.053,
+        "trust_lots": -1725.467,
+        "end_close": 111.5,
+        "ma20": 111.7,
+        "exit_reasons": [
+          {
+            "rule": "exit_1_signal_reversed_or_failed",
+            "label": "外資投信雙買訊號翻轉／失效"
+          },
+          {
+            "rule": "exit_4_below_ma20",
+            "label": "破月線硬退"
+          }
+        ]
+      },
+      {
+        "stock_id": "3450",
+        "name": "聯鈞",
+        "market": "上市",
+        "foreign_lots": 3933.818,
+        "trust_lots": -1972,
+        "end_close": 477,
+        "ma20": 438.075,
+        "exit_reasons": [
+          {
+            "rule": "exit_1_signal_reversed_or_failed",
+            "label": "外資投信雙買訊號翻轉／失效"
+          }
+        ]
+      },
+      {
+        "stock_id": "5880",
+        "name": "合庫金",
+        "market": "上市",
+        "foreign_lots": -17601.149,
+        "trust_lots": 6338.781,
+        "end_close": 26.2,
+        "ma20": 25.9775,
+        "exit_reasons": [
+          {
+            "rule": "exit_1_signal_reversed_or_failed",
+            "label": "外資投信雙買訊號翻轉／失效"
+          }
+        ]
+      }
+    ]
+  },
+  "stocks": [
+    {
+      "code": "2603",
+      "name": "長榮",
+      "quadrant": 1
+    },
+    {
+      "code": "2610",
+      "name": "華航",
+      "quadrant": 1
+    },
+    {
+      "code": "3017",
+      "name": "奇鋐",
+      "quadrant": 2
+    },
+    {
+      "code": "3081",
+      "name": "聯亞",
+      "quadrant": 2
+    }
+  ],
+  "supplemental": {
+    "2603": {
+      "beta": 0.165,
+      "annualizedVolatilityPct": 28.8,
+      "dividendYieldPct": 7.71
+    },
+    "2610": {
+      "beta": 0.299,
+      "annualizedVolatilityPct": 25.7
+    },
+    "3017": {
+      "beta": 1.081,
+      "annualizedVolatilityPct": 61.4,
+      "oneYearReturnPct": 268.9,
+      "pullbackFromHighPct": 6.1
+    },
+    "3081": {
+      "beta": 1.001,
+      "annualizedVolatilityPct": 84.2,
+      "oneYearReturnPct": 599.5,
+      "pullbackFromHighPct": 9.8
+    }
+  },
+  "source_exception": "card04-draft.md 是 brief 指定的卡④唯一文字來源；殖利率、Beta、年化波動與一年漲幅不存在 biaotai-scan.json，由 renderer 直接從 draft 擷取。"
+}

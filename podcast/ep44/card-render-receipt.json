@@ -1,0 +1,55 @@
+{
+  "_purpose": "卡圖 ↔ 資料源的綁定。只 hash PNG／JPEG 檔案的話，用錯資料 render 的圖只要沒人動它就永遠通過。",
+  "_decoded_note": "output hash 用解碼後的像素，不是檔案 bytes——PNG 重壓縮或 JPEG metadata 改寫會換 bytes但畫面可能不變，用檔案 hash 會製造假警報。",
+  "episode": "EP44",
+  "recorded_at": "2026-08-08 07:37:53",
+  "source_hashes": {
+    "biaotai-scan.json": "c887831e27c3f53b0d66ef8e5bc325887102b8438b0e42530d85402359c2391d",
+    "下週族群風向/card-data.json": "d0667a174dee8ae4f6d003038114890ff292ae3b96f8b890c1c216331705102f"
+  },
+  "template_hashes": {
+    "下週族群風向/EP44-下週族群風向.html": "f77aba90c4aa236d96edd89e8e0f0f8592ddb9922a8a4fee9c6c9f66c34c3a20"
+  },
+  "render_fingerprint": {
+    "shared": [
+      "tools/render-card.mjs:absent",
+      "tools/lib/card-render.mjs:absent",
+      "tools/lib/episode-artifacts.mjs:975e44cc478e88cd",
+      "tools/gen-weekly-scorecard.mjs:22a3e9bf44e50111",
+      "tools/lib/scorecard-render.mjs:5fda67ab755d48ed",
+      "tools/lib/scorecard-sources.mjs:b02083792df6d43c",
+      "tools/lib/correction-display-decisions.mjs:94df0f65b30583b0",
+      "tools/gen-sector-card.mjs:146c88846c735587",
+      "tools/lib/sector-card-window.mjs:864f401ec0c08894"
+    ],
+    "episode_local": [
+      "下週族群風向/shot.mjs:608d8f480309dbb8"
+    ]
+  },
+  "cards": [
+    {
+      "rel": "下週族群風向/EP44-下週族群風向-01-封面.png",
+      "hash": "43a10db3f0ec31901d5a4b95d9ca0fdaf3fb5ca8ad3b04823fa67e7146cd2ca3",
+      "size": "2160x2160",
+      "method": "ffmpeg_rgba_pixels"
+    },
+    {
+      "rel": "下週族群風向/EP44-下週族群風向-02-上週開獎.png",
+      "hash": "9a8ced2ca44f18ed0392754094ba7d70afc6b71a0470417d2b1ad5aa84bf3701",
+      "size": "2160x2160",
+      "method": "ffmpeg_rgba_pixels"
+    },
+    {
+      "rel": "下週族群風向/EP44-下週族群風向-03-籌碼矩陣.png",
+      "hash": "e0140889357c3a8e422566ea063e3c2af5c061d8784736a439f931b22317a18f",
+      "size": "2160x2160",
+      "method": "ffmpeg_rgba_pixels"
+    },
+    {
+      "rel": "下週族群風向/EP44-下週族群風向-04-排行.png",
+      "hash": "2505f939f528751c4a42df03ac98499d891b7d08f3a939429b865e368d6da708",
+      "size": "2160x2160",
+      "method": "ffmpeg_rgba_pixels"
+    }
+  ]
+}

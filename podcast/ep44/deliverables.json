@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "episode": 44,
+  "slot": "fri",
+  "artifacts": {
+    "draft": "draft.md",
+    "title_and_description": "title-and-description.md",
+    "research": "research.md",
+    "rundown": "rundown.md",
+    "biaotai_scan": "biaotai-scan.json",
+    "frozen_calls": "frozen-calls.json",
+    "friday_carousel": {
+      "cover": "下週族群風向/EP44-下週族群風向-01-封面.png",
+      "reveal": "下週族群風向/EP44-下週族群風向-02-上週開獎.png",
+      "matrix": "下週族群風向/EP44-下週族群風向-03-籌碼矩陣.png",
+      "ranking": "下週族群風向/EP44-下週族群風向-04-排行.png"
+    }
+  },
+  "target_episode": "EP44",
+  "air_date": "2026-08-08(六)",
+  "previous_published_episode": "EP43",
+  "exception": {
+    "reason": "原定週五時段有台北線下見面會，整理資料時間太趕，主持人在 EP43 [00:41]-[01:05] 預告「禮拜五會稍微暫停，然後禮拜六錄」",
+    "original_slot": "2026-08-07(五)",
+    "replaces": "2026-08-07(五) 的週五型時段",
+    "counts_as_episode": true,
+    "next_normal_slot": "2026-08-12(三)"
+  },
+  "reconciliation_window": {
+    "start": "2026-08-03(一)",
+    "end": "2026-08-07(五)",
+    "_why": "週六沒有盤，改期不改變資料窗"
+  }
+}

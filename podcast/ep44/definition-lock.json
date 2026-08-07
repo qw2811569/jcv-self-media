@@ -1,0 +1,39 @@
+{
+  "_note": "開工前先鎖定義，三方對齊後才動手。母體 codes 由 ep42/published-calls.json 機械讀出，不是人工重打。",
+  "episode": "EP44",
+  "scoring_population": {
+    "source_episode": "EP42",
+    "source_role": "quadrants（卡④四象限）",
+    "codes": [
+      "2881",
+      "2610",
+      "2357",
+      "2006",
+      "2337",
+      "2344",
+      "2330",
+      "1303"
+    ],
+    "note": "2845 遠東銀在 EP42 preflight 被 HARD_BLOCK（年化波動 14.8% < 20%），列 observation_only 不計分，籌碼事實在卡③具名保留。同 EP40 遠東新 1402 前例。"
+  },
+  "broadcast_addition_policy": "揭露不計分（口播加點放 broadcast_disclosure[]，結果照報）",
+  "card03_is_forecast_role": false,
+  "carryover_policy": "續用案必須同時在當集預測卡④佔一席，否則當集收案（不得只在開獎卡掛續用）",
+  "evaluation_window": {
+    "start": "2026-08-03",
+    "end": "2026-08-07",
+    "source": "EP42 卡④觀察週（frozen-calls.json 的 window/resolved_end，非人工填）"
+  },
+  "ruleset": {
+    "q2_scale": "q2-no-chase@2（EP42 裁定二立，② 格先驗窗內收紅天數 ≥3/5 才論超額）",
+    "q2_invalidation": "EP42 裁定三：② 格停用「跌破」型 invalidation 原子，一律用突破型",
+    "invalidation_read": "EP42 裁定一：價格原子讀 any_window（窗內曾觸發即算，不看期末收盤）",
+    "_why": "跨集命中率不同尺，比較時要標尺；EP40 的 q2-high-hold@1 不回改。"
+  },
+  "benchmark": "個股除權息還原總報酬，扣同窗 TAIEX（FMTQIK 價指數）",
+  "locked_by": [
+    "Claude"
+  ],
+  "locked_at": "2026-08-08",
+  "_pending": "三方尚未簽字——Codex／Qwen 對齊後補進 locked_by（CLAUDE.md 鐵律 7／12）"
+}
