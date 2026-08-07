@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import json
+import sys
 from pathlib import Path
 
 from openpyxl import Workbook
@@ -14,7 +15,8 @@ from openpyxl.worksheet.datavalidation import DataValidation
 
 
 ROOT = Path(__file__).resolve().parent
-OUT = ROOT.parent / "dcf" if ROOT.name == "pipeline" else ROOT / "dcf"
+REPO = ROOT.parents[3]
+OUT = ROOT.parent / "dcf"
 OUT.mkdir(exist_ok=True)
 ANALYSIS = json.load((ROOT / "analysis.json").open())
 LOCKED = {entry["key"]: entry for entry in ANALYSIS["data_lock"]["entries"]}
@@ -56,41 +58,14 @@ RETAIL_GUARDRAIL = "本模型為現金流情境分析非估值結論；三情境
 RF = 0.0155
 ERP = 0.055
 
-SCENARIOS = {
-    "Bear": {
-        "h2_mult": 0.97,
-        "leap": [3.0, 3.8, 4.3, 4.6, 4.8],
-        "trad_g": [0.0, -0.01, 0.01, 0.015, 0.02],
-        "ebitda_m": [0.20, 0.205, 0.21, 0.215, 0.22],
-        "capex_usd": [8.1, 6.2, 4.8, 4.0, 3.6],
-        "nwc": 0.18,
-        "tax": 0.21,
-        "tg": 0.015,
-        "note": "Bear：傳統封裝 2027 續回落、LEAP 2026 僅 US$3.0bn，2027 ramp 偏弱；2026 capex 仍高於 US$8bn。未經公司驗證之情境假設。",
-    },
-    "Base": {
-        "h2_mult": 1.00,
-        "leap": [3.5, 5.6, 6.8, 7.6, 8.2],
-        "trad_g": [0.0, 0.04, 0.04, 0.035, 0.03],
-        "ebitda_m": [0.22, 0.24, 0.26, 0.27, 0.28],
-        "capex_usd": [8.5, 7.0, 5.5, 4.5, 4.0],
-        "nwc": 0.16,
-        "tax": 0.20,
-        "tg": 0.020,
-        "note": "Base：2Q26 實績 run-rate 延續、LEAP 2026 達 US$3.5bn，2027 US$5.6bn 使增量高於 2026；2026 capex 採 US$8.5bn。未經公司驗證之情境假設。",
-    },
-    "Bull": {
-        "h2_mult": 1.04,
-        "leap": [3.8, 6.5, 8.2, 9.5, 10.5],
-        "trad_g": [0.0, 0.07, 0.06, 0.05, 0.04],
-        "ebitda_m": [0.23, 0.26, 0.29, 0.305, 0.315],
-        "capex_usd": [9.0, 8.0, 6.8, 5.5, 4.8],
-        "nwc": 0.14,
-        "tax": 0.19,
-        "tg": 0.025,
-        "note": "Bull：2H26 高於 2Q26 run-rate、LEAP 2026 上修至 US$3.8bn，2027 US$6.5bn 且傳統封裝同步回升。未經公司驗證之情境假設。",
-    },
-}
+# SCENARIOS 搬到 `research/scripts/research/ase3711_scenarios.py`（純資料、零相依）。
+# 理由：payload 的兩個輸入是「17 個儲存格」與「三情境假設」，而本檔 module 層
+# `from openpyxl import Workbook`，CI 裝不了 → 情境假設卡在裝不了的模組裡，
+# CI 就重算不了 payload。搬出去之後 deterministic core 才成立。
+# 這裡 import 回來，**定義只有一份**，兩邊不會漂。
+sys.path.insert(0, str(REPO / "research" / "scripts" / "research"))
+from ase3711_scenarios import SCENARIOS  # noqa: E402
+
 
 
 # Styles

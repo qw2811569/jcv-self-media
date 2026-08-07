@@ -4,7 +4,7 @@
     "generator_sha256": "b4749e68665f09b62423fdc7f0dd2bb629f8383fdb0a005f853d0c572966440c",
     "workbook_sha256": "d52315706088d9c2a1e33ec4566552d6bcb41c91381ac9372cf59994ac6a4ce3",
     "data_lock_sha256": "56930e4cc6ed45084f53da0b19cc32b1a11a70c091ea826fb2bdf4b6a21232ae",
-    "build_models_sha256": "a8bef7640d41ee675be216e306db942feaeb1a8014cf08b9efecbcbb3a930066",
+    "build_models_sha256": "ff732a0b91af69f4721465f3e1c399bdef742d00b72aea7daf29dffc9de0dd04",
     "analysis_sha256": "20d1f9e38c4d6d140b657b90a9b2ad052106a5eac4563ffb24705a4850aadebd",
     "validator_inputs": {
       "stock-reports/2026-07-20-ase-3711/corpus/INDEX.md": "058af2f156d2a025e5ca0be079f1eba1a4385825a1c319128e829de433e1c819",
