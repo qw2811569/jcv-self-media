@@ -1,0 +1,60 @@
+{
+  "stock_id": "3711",
+  "accessed_at": "2026-07-20",
+  "source": "FinMind TaiwanStockDividend + TaiwanStockCapitalReductionReferencePrice",
+  "query_window": {
+    "start_date": "2018-01-01",
+    "end_date": "2026-07-20"
+  },
+  "dividends": [
+    {
+      "ex_date": "2019-08-13",
+      "cash_dividend_twd": 2.49868226,
+      "stock_dividend_twd": 0.0,
+      "participating_shares": 4324861082
+    },
+    {
+      "ex_date": "2020-08-13",
+      "cash_dividend_twd": 1.99802982,
+      "stock_dividend_twd": 0.0,
+      "participating_shares": 4338439132
+    },
+    {
+      "ex_date": "2021-09-06",
+      "cash_dividend_twd": 4.19149913,
+      "stock_dividend_twd": 0.0,
+      "participating_shares": 4387417232
+    },
+    {
+      "ex_date": "2022-06-29",
+      "cash_dividend_twd": 6.9959828,
+      "stock_dividend_twd": 0.0,
+      "participating_shares": 4359927932
+    },
+    {
+      "ex_date": "2023-06-30",
+      "cash_dividend_twd": 8.7931696,
+      "stock_dividend_twd": 0.0,
+      "participating_shares": 4376360787
+    },
+    {
+      "ex_date": "2024-07-01",
+      "cash_dividend_twd": 5.20228257,
+      "stock_dividend_twd": 0.0,
+      "participating_shares": 4390178137
+    },
+    {
+      "ex_date": "2025-07-02",
+      "cash_dividend_twd": 5.29612031,
+      "stock_dividend_twd": 0.0,
+      "participating_shares": 4422175232
+    },
+    {
+      "ex_date": "2026-07-03",
+      "cash_dividend_twd": 6.58483862,
+      "stock_dividend_twd": 0.0,
+      "participating_shares": 4470572282
+    }
+  ],
+  "capital_reductions": []
+}

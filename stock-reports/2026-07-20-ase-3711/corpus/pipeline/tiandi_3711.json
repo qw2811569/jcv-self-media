@@ -1,0 +1,210 @@
+{
+  "run": {
+    "generator": "stock-reports/2026-07-20-ase-3711/corpus/pipeline/build_tiandi_3711.mjs",
+    "command": "node stock-reports/2026-07-20-ase-3711/corpus/pipeline/build_tiandi_3711.mjs --data-dir .tmp/ase-3711-data/data",
+    "current_price": 597,
+    "current_price_date": "2026-07-20",
+    "selector": "sorted[Math.floor((n-1)*p)]",
+    "canonical_engine": "scripts/lib/podcast-valuation.mjs",
+    "canonical_ps_parity": {
+      "status": "PASS",
+      "p25_proxy_difference": 0,
+      "median_proxy_difference": 0,
+      "p75_proxy_difference": 0,
+      "selected_metric": "PS"
+    },
+    "raw_inputs": [
+      {
+        "path": ".tmp/ase-3711-data/data/3711_price_old.json",
+        "sha256": "6f2bb74d686a1656c29260a2418e35e7344f94bbf32b2a847cb9fc7836a491d8"
+      },
+      {
+        "path": ".tmp/ase-3711-data/data/3711_price.json",
+        "sha256": "e040992e5615caa2f6036c5da06821d05cf0251f68c77f94392b9e9e0d47a068"
+      },
+      {
+        "path": ".tmp/ase-3711-data/data/3711_monthrev_old.json",
+        "sha256": "f76a78ab4e1327384a45883ded6fcf0278218f7b4f1c94ca15990f24e783541e"
+      },
+      {
+        "path": ".tmp/ase-3711-data/data/3711_monthrev.json",
+        "sha256": "5b94754f9c8781c2ef6af0b5bcfbcc5051750a6e3302f20bc22d5f1f4a451888"
+      },
+      {
+        "path": ".tmp/ase-3711-data/data/3711_per_old.json",
+        "sha256": "e239a5c5e4a025ed99b0236ead131477f18501c75a8b713c0e19aa20a729182b"
+      },
+      {
+        "path": ".tmp/ase-3711-data/data/3711_per.json",
+        "sha256": "8ac373e291a8709e46fd0594c3429dfba51aaf4963567b03bf8d5cf534c48e28"
+      },
+      {
+        "path": "stock-reports/2026-07-20-ase-3711/corpus/pipeline/tiandi_3711_corporate_actions.json",
+        "sha256": "4882774d8438b2c7be9945ea8fe5b9dc7eb49ee14f70ce79291d68bd19a87163"
+      }
+    ]
+  },
+  "觀測": {
+    "expected": 88,
+    "actual": 82,
+    "起": "2019-03",
+    "迄": "2026-06",
+    "missing_months": [
+      "2023-01",
+      "2023-02",
+      "2023-03",
+      "2023-04",
+      "2023-05",
+      "2023-06"
+    ]
+  },
+  "PE尺7Y": {
+    "P10": 5.25,
+    "P50": 12.64,
+    "P90": 19.95,
+    "現值_TWSE": 55.43,
+    "選尺檢查": "55.43/12.64=4.39x 中位數（>2.5x 上限=true）"
+  },
+  "營收比尺_全窗": {
+    "P25價": 121,
+    "P50價": 138,
+    "P75價": 180,
+    "P90價": 211,
+    "P90精確價": 210.697618,
+    "P90觀測月": "2025-01",
+    "P90價格日期": "2025-01-22",
+    "歷史最高價": 680,
+    "歷史最高月": "2026-06"
+  },
+  "營收比尺_重估前帶": {
+    "cutoff_month": "2025-09",
+    "P90價": 185,
+    "單點最高價": 211,
+    "單點最高月": "2025-01",
+    "單點最高價格日期": "2025-01-22",
+    "shared_observation_warning": "全窗 P90 與重估前單點最高均選到 2025-01 同一筆 proxy；兩個 211 不構成獨立確認。"
+  },
+  "cutoff_audit": {
+    "rule": "針對 2025 起的本輪重估候選期，第一個月頻 proxy 創此前全窗新高，且其後連續兩個觀測仍高於 break 前高，才確認結構 break；pre-break cutoff 取 break 前一月。",
+    "first_confirmed_break_month": "2025-10",
+    "pre_break_cutoff_month": "2025-09",
+    "sensitivity": [
+      {
+        "cutoff_month": "2024-12",
+        "actual_observations": 64,
+        "p90_implied_price": 180.88,
+        "maximum_implied_price": 203.88,
+        "maximum_observation_month": "2024-06",
+        "maximum_price_date": "2024-06-28"
+      },
+      {
+        "cutoff_month": "2025-03",
+        "actual_observations": 67,
+        "p90_implied_price": 184.51,
+        "maximum_implied_price": 210.7,
+        "maximum_observation_month": "2025-01",
+        "maximum_price_date": "2025-01-22"
+      },
+      {
+        "cutoff_month": "2025-06",
+        "actual_observations": 70,
+        "p90_implied_price": 184.51,
+        "maximum_implied_price": 210.7,
+        "maximum_observation_month": "2025-01",
+        "maximum_price_date": "2025-01-22"
+      },
+      {
+        "cutoff_month": "2025-09",
+        "actual_observations": 73,
+        "p90_implied_price": 184.51,
+        "maximum_implied_price": 210.7,
+        "maximum_observation_month": "2025-01",
+        "maximum_price_date": "2025-01-22"
+      },
+      {
+        "cutoff_month": "2025-10",
+        "actual_observations": 74,
+        "p90_implied_price": 185.22,
+        "maximum_implied_price": 277.84,
+        "maximum_observation_month": "2025-10",
+        "maximum_price_date": "2025-10-31"
+      }
+    ]
+  },
+  "corporate_action_audit": {
+    "source_snapshot": "stock-reports/2026-07-20-ase-3711/corpus/pipeline/tiandi_3711_corporate_actions.json",
+    "cash_dividend_events": [
+      {
+        "ex_date": "2019-08-13",
+        "cash_dividend_twd": 2.49868226
+      },
+      {
+        "ex_date": "2020-08-13",
+        "cash_dividend_twd": 1.99802982
+      },
+      {
+        "ex_date": "2021-09-06",
+        "cash_dividend_twd": 4.19149913
+      },
+      {
+        "ex_date": "2022-06-29",
+        "cash_dividend_twd": 6.9959828
+      },
+      {
+        "ex_date": "2023-06-30",
+        "cash_dividend_twd": 8.7931696
+      },
+      {
+        "ex_date": "2024-07-01",
+        "cash_dividend_twd": 5.20228257
+      },
+      {
+        "ex_date": "2025-07-02",
+        "cash_dividend_twd": 5.29612031
+      },
+      {
+        "ex_date": "2026-07-03",
+        "cash_dividend_twd": 6.58483862
+      }
+    ],
+    "stock_dividend_events": [],
+    "capital_reduction_events": [],
+    "participating_share_observations": [
+      {
+        "ex_date": "2019-08-13",
+        "participating_shares": 4324861082
+      },
+      {
+        "ex_date": "2020-08-13",
+        "participating_shares": 4338439132
+      },
+      {
+        "ex_date": "2021-09-06",
+        "participating_shares": 4387417232
+      },
+      {
+        "ex_date": "2022-06-29",
+        "participating_shares": 4359927932
+      },
+      {
+        "ex_date": "2023-06-30",
+        "participating_shares": 4376360787
+      },
+      {
+        "ex_date": "2024-07-01",
+        "participating_shares": 4390178137
+      },
+      {
+        "ex_date": "2025-07-02",
+        "participating_shares": 4422175232
+      },
+      {
+        "ex_date": "2026-07-03",
+        "participating_shares": 4470572282
+      }
+    ],
+    "maximum_share_count_spread_pct": 3.3692,
+    "treatment": "河流沿用 canonical price/TTM-revenue proxy，未逐月股數還原；視窗內無股票股利與減資，但參與分派股數非固定，最大差約 3.37%，故帶值僅作近似參考。現金股利事件已列出，月末 raw close 未改寫為總報酬價格。"
+  },
+  "現價": 597
+}

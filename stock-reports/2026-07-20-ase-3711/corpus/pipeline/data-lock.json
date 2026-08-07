@@ -1,0 +1,88 @@
+{
+ "lock_version": 1,
+ "asOf": "2026-07-20",
+ "entries": [
+  {
+   "key": "shares:3711:issued",
+   "entity": "日月光投控",
+   "value": 4453797582,
+   "unit": "股",
+   "source": "SEC 20-F FY2025",
+   "asOf": "2026-02-28",
+   "methodology": "申報揭露"
+  },
+  {
+   "key": "shares:3711:treasury",
+   "entity": "日月光投控",
+   "value": 72941000,
+   "unit": "股",
+   "source": "SEC 20-F FY2025",
+   "asOf": "2026-02-28",
+   "methodology": "申報揭露（72,941 千股）"
+  },
+  {
+   "key": "price:3711:close",
+   "entity": "日月光投控",
+   "value": 597,
+   "unit": "TWD",
+   "source": "TWSE STOCK_DAY",
+   "asOf": "2026-07-20",
+   "methodology": "TWSE API 直查"
+  },
+  {
+   "key": "ratio:3711:PER",
+   "entity": "日月光投控",
+   "value": 55.43,
+   "unit": "倍",
+   "source": "TWSE BWIBBU",
+   "asOf": "2026-07-20",
+   "methodology": "TWSE API 直查（財報基期115/1）"
+  },
+  {
+   "key": "ratio:3711:PBR",
+   "entity": "日月光投控",
+   "value": 7.47,
+   "unit": "倍",
+   "source": "TWSE BWIBBU",
+   "asOf": "2026-07-20",
+   "methodology": "TWSE API 直查"
+  },
+  {
+   "key": "nci:usi:actual-fy2025",
+   "entity": "環旭電子",
+   "value": 0.249,
+   "unit": "比例（少數股東）",
+   "source": "20-F 審計附註+環旭年報",
+   "asOf": "2025-12-31",
+   "methodology": "75.1% 扣庫藏審計口徑之補數；年內轉股非常數，僅作敏感度"
+  },
+  {
+   "key": "nci:usi:forward",
+   "entity": "環旭電子",
+   "value": 0.284,
+   "unit": "比例（少數股東）",
+   "source": "20-F Item 4+環旭 2026-01-30 轉股公告",
+   "asOf": "2026-01-31",
+   "methodology": "71.6% 轉股後口徑之補數；forward 橋用"
+  },
+  {
+   "key": "fx:usdtwd:assumption",
+   "entity": "匯率",
+   "value": 29.2,
+   "unit": "TWD/USD",
+   "source": "假設（Phase 3 模型輸入，非市場鎖值）",
+   "asOf": "2026-07-20",
+   "methodology": "模型假設欄，敏感度 ±3%"
+  },
+  {
+   "key": "holding:spil",
+   "entity": "矽品精密",
+   "value": 1.0,
+   "unit": "比例",
+   "source": "SEC 20-F Item 4 wholly owned",
+   "asOf": "2025-12-31",
+   "methodology": "申報原文；本體無頂層 NCI"
+  }
+ ],
+ "overrides": []
+}

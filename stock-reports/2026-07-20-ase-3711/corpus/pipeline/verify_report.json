@@ -1,0 +1,397 @@
+{
+  "provenance": {
+    "generator": "stock-reports/2026-07-20-ase-3711/corpus/pipeline/verify_models.py",
+    "generator_sha256": "b4749e68665f09b62423fdc7f0dd2bb629f8383fdb0a005f853d0c572966440c",
+    "workbook_sha256": "d52315706088d9c2a1e33ec4566552d6bcb41c91381ac9372cf59994ac6a4ce3",
+    "data_lock_sha256": "56930e4cc6ed45084f53da0b19cc32b1a11a70c091ea826fb2bdf4b6a21232ae",
+    "build_models_sha256": "a8bef7640d41ee675be216e306db942feaeb1a8014cf08b9efecbcbb3a930066",
+    "analysis_sha256": "20d1f9e38c4d6d140b657b90a9b2ad052106a5eac4563ffb24705a4850aadebd",
+    "validator_inputs": {
+      "stock-reports/2026-07-20-ase-3711/corpus/INDEX.md": "058af2f156d2a025e5ca0be079f1eba1a4385825a1c319128e829de433e1c819",
+      "stock-reports/2026-07-20-ase-3711/corpus/chips-momentum.md": "e91456fd634e4b92ab8f72b7dd5fa9c39c7a2db673ba1987f6989dd121488e1a",
+      "stock-reports/2026-07-20-ase-3711/corpus/company-deep-dive.md": "e431f84eb737263535ccd45f407727659d07e556996486dcfdc13b9776b913e5",
+      "stock-reports/2026-07-20-ase-3711/corpus/coverage.md": "dbece30cfc64e3e95c69f1c917360e45489c514f2f18ce9e9a1bed88468984c1",
+      "stock-reports/2026-07-20-ase-3711/corpus/entity-map.md": "6f102ecb3ffb02da1fbf33f334cb7d2578eaa70573f2bbd9559e796b0f8d459d",
+      "stock-reports/2026-07-20-ase-3711/corpus/news-contract-economics.md": "191e34a127fede0abf0082ac64a0a663019c04fa5084f543d660e201b94818f7",
+      "stock-reports/2026-07-20-ase-3711/corpus/pipeline/sources.jsonl": "0ed1a1fc2338b058baf824f45444aac57d8a64f9b2dfb4f14a830b0e0d4ffd73",
+      "stock-reports/2026-07-20-ase-3711/corpus/pipeline/sources.md": "507324ba01920a1b20a4841b938a075c3ad7891e0ec590c9c422a7af05d56bba",
+      "stock-reports/2026-07-20-ase-3711/corpus/premium-decomposition.md": "8ffa898d89fee1e3ed2e98934e4839767187040d1cfbf854b6e7f4142a8f50a2",
+      "stock-reports/2026-07-20-ase-3711/corpus/sector-overview.md": "a2d303d93da983cae5598ac0638d427b158fdffd1e2d1a61004052c4739da1a9"
+    }
+  },
+  "input_freshness": {
+    "status": "PASS",
+    "data_lock_value_checks": [
+      {
+        "key": "shares:3711:issued",
+        "expected": 4453797582,
+        "workbook": 4453797582.0,
+        "match": true,
+        "as_of": "2026-02-28"
+      },
+      {
+        "key": "shares:3711:treasury",
+        "expected": 72941000,
+        "workbook": 72941000.0,
+        "match": true,
+        "as_of": "2026-02-28"
+      },
+      {
+        "key": "price:3711:close",
+        "expected": 597,
+        "workbook": 597,
+        "match": true,
+        "as_of": "2026-07-20"
+      },
+      {
+        "key": "ratio:3711:PER",
+        "expected": 55.43,
+        "workbook": 55.43,
+        "match": true,
+        "as_of": "2026-07-20"
+      },
+      {
+        "key": "ratio:3711:PBR",
+        "expected": 7.47,
+        "workbook": 7.47,
+        "match": true,
+        "as_of": "2026-07-20"
+      },
+      {
+        "key": "nci:usi:actual-fy2025",
+        "expected": 0.249,
+        "workbook": 0.249,
+        "match": true,
+        "as_of": "2025-12-31"
+      },
+      {
+        "key": "nci:usi:forward",
+        "expected": 0.284,
+        "workbook": 0.284,
+        "match": true,
+        "as_of": "2026-01-31"
+      },
+      {
+        "key": "fx:usdtwd:assumption",
+        "expected": 29.2,
+        "workbook": 29.2,
+        "match": true,
+        "as_of": "2026-07-20"
+      },
+      {
+        "key": "holding:spil",
+        "expected": 1.0,
+        "workbook": 1,
+        "match": true,
+        "as_of": "2025-12-31"
+      }
+    ],
+    "datalock_validator": {
+      "status": "PASS",
+      "output": "datalock: PASS"
+    },
+    "ledger_validator": {
+      "status": "PASS",
+      "output": "ledger: PASS"
+    },
+    "dates_validator": {
+      "status": "PASS",
+      "targets": [
+        "stock-reports/2026-07-20-ase-3711/corpus/INDEX.md",
+        "stock-reports/2026-07-20-ase-3711/corpus/chips-momentum.md",
+        "stock-reports/2026-07-20-ase-3711/corpus/company-deep-dive.md",
+        "stock-reports/2026-07-20-ase-3711/corpus/coverage.md",
+        "stock-reports/2026-07-20-ase-3711/corpus/entity-map.md",
+        "stock-reports/2026-07-20-ase-3711/corpus/news-contract-economics.md",
+        "stock-reports/2026-07-20-ase-3711/corpus/pipeline/sources.md",
+        "stock-reports/2026-07-20-ase-3711/corpus/premium-decomposition.md",
+        "stock-reports/2026-07-20-ase-3711/corpus/sector-overview.md"
+      ],
+      "output": "dates: PASS · 驗證 145 個完整日期"
+    },
+    "statement_granularity": {
+      "income": {
+        "status": "PASS",
+        "mode": "single",
+        "proof_period": "2025Q2",
+        "q2_financial_statement_mm": 150750.323,
+        "apr_jun_monthly_mm": 150750.323,
+        "jan_jun_monthly_mm": 298903.585,
+        "single_error_pct": 0.0,
+        "cumulative_error_pct": 0.49565569
+      },
+      "cashflow": {
+        "status": "PASS",
+        "mode": "cumulative",
+        "proof_period": "FY2025",
+        "depreciation_quarters_mm": [
+          15153.219,
+          30722.238,
+          46751.585,
+          63607.075
+        ],
+        "monotonic": true,
+        "q4_to_q1_ratio": 4.1976
+      }
+    },
+    "workbook_as_of_label_present": true,
+    "raw_price_override": {
+      "finmind_latest": 614.0,
+      "finmind_date": "2026-07-17",
+      "locked_price_used": 597,
+      "locked_date": "2026-07-20"
+    }
+  },
+  "formula_parity": {
+    "status": "PASS",
+    "independent_python_vs_formula_engine": {
+      "Bear": {
+        "excel_per_share": 75.458834,
+        "python_per_share": 75.458834,
+        "absolute_difference": 0.0,
+        "wacc_excel": 0.09091799,
+        "wacc_python": 0.09091799,
+        "wacc_difference": 0.0,
+        "upside": -0.873603,
+        "enterprise_value_mm": 494024.04,
+        "terminal_value_pct_of_ev": 1.141813,
+        "fcf_mm": [
+          -119970.196,
+          -40882.154,
+          9288.485,
+          42063.265,
+          62414.574
+        ]
+      },
+      "Base": {
+        "excel_per_share": 250.249634,
+        "python_per_share": 250.249634,
+        "absolute_difference": 0.0,
+        "wacc_excel": 0.09094511,
+        "wacc_python": 0.09094511,
+        "wacc_difference": 0.0,
+        "upside": -0.580821,
+        "enterprise_value_mm": 1282352.32,
+        "terminal_value_pct_of_ev": 0.966812,
+        "fcf_mm": [
+          -117072.254,
+          -37283.992,
+          40719.345,
+          92729.654,
+          127580.599
+        ]
+      },
+      "Bull": {
+        "excel_per_share": 373.192323,
+        "python_per_share": 373.192323,
+        "absolute_difference": 0.0,
+        "wacc_excel": 0.09097223,
+        "wacc_python": 0.09097223,
+        "wacc_difference": 0.0,
+        "upside": -0.374887,
+        "enterprise_value_mm": 1836839.163,
+        "terminal_value_pct_of_ev": 0.956479,
+        "fcf_mm": [
+          -121865.1,
+          -43729.809,
+          43504.624,
+          117882.297,
+          167319.095
+        ]
+      }
+    },
+    "maximum_per_share_difference": 0.0,
+    "maximum_wacc_difference": 0.0,
+    "excel_formula_errors": [],
+    "checks_all_pass_by_case": {
+      "Bear": true,
+      "Base": true,
+      "Bull": true
+    },
+    "sensitivity_selected_or_center_differences": {
+      "Bear": {
+        "wacc_terminal_selected_diff": 0.0,
+        "growth_margin_center_diff": 0.0,
+        "fx_ems_center_diff": 0.0
+      },
+      "Base": {
+        "wacc_terminal_selected_diff": 0.0,
+        "growth_margin_center_diff": 0.0,
+        "fx_ems_center_diff": 0.0
+      },
+      "Bull": {
+        "wacc_terminal_selected_diff": 0.0,
+        "growth_margin_center_diff": 0.0,
+        "fx_ems_center_diff": 0.0
+      }
+    },
+    "maximum_sensitivity_difference": 0.0,
+    "leap_2027_sensitivity_python_vs_formula_engine": {
+      "Bear": {
+        "3.8": {
+          "excel_per_share": 75.458834,
+          "python_per_share": 75.458834,
+          "absolute_difference": 0.0
+        },
+        "4.9": {
+          "excel_per_share": 76.377303,
+          "python_per_share": 76.377303,
+          "absolute_difference": 0.0
+        },
+        "5.6": {
+          "excel_per_share": 76.961783,
+          "python_per_share": 76.961783,
+          "absolute_difference": 0.0
+        },
+        "6.5": {
+          "excel_per_share": 77.713257,
+          "python_per_share": 77.713257,
+          "absolute_difference": 0.0
+        }
+      },
+      "Base": {
+        "3.8": {
+          "excel_per_share": 248.422399,
+          "python_per_share": 248.422399,
+          "absolute_difference": 0.0
+        },
+        "4.9": {
+          "excel_per_share": 249.539043,
+          "python_per_share": 249.539043,
+          "absolute_difference": 0.0
+        },
+        "5.6": {
+          "excel_per_share": 250.249634,
+          "python_per_share": 250.249634,
+          "absolute_difference": 0.0
+        },
+        "6.5": {
+          "excel_per_share": 251.163251,
+          "python_per_share": 251.163251,
+          "absolute_difference": 0.0
+        }
+      },
+      "Bull": {
+        "3.8": {
+          "excel_per_share": 370.140714,
+          "python_per_share": 370.140714,
+          "absolute_difference": 0.0
+        },
+        "4.9": {
+          "excel_per_share": 371.383963,
+          "python_per_share": 371.383963,
+          "absolute_difference": 0.0
+        },
+        "5.6": {
+          "excel_per_share": 372.17512,
+          "python_per_share": 372.17512,
+          "absolute_difference": 0.0
+        },
+        "6.5": {
+          "excel_per_share": 373.192323,
+          "python_per_share": 373.192323,
+          "absolute_difference": 0.0
+        }
+      }
+    },
+    "maximum_leap_2027_sensitivity_difference": 0.0,
+    "tolerances": {
+      "per_share": 0.01,
+      "wacc": 1e-06,
+      "sensitivity_per_share": 0.05,
+      "leap_2027_per_share": 0.01
+    }
+  },
+  "economic_assumptions": {
+    "status": "PASS",
+    "guardrail_checks": {
+      "base_2026_leap_target_usd_bn": true,
+      "base_2027_increment_exceeds_2026_increment": true,
+      "all_2026_capex_above_usd8bn": true,
+      "terminal_growth_cap_2_5pct": true,
+      "terminal_growth_below_wacc_all_cases": true,
+      "main_nci_is_group_actual_not_28_4pct": true,
+      "forward_nci_confined_to_ems_bridge": true,
+      "fx_sensitivity_includes_plus_minus_3pct": true,
+      "depreciation_bridge_five_capex_cohorts": true,
+      "leap_2027_one_dimensional_sensitivity_present": true,
+      "nci_ems_mix_risk_note_present": true,
+      "rf_research_convention_disclosure_present": true,
+      "retail_guardrail_in_model_body": true
+    },
+    "unverified_assumptions": [
+      "2H26 revenue run-rate multipliers (0.97x/1.00x/1.04x) are scenario assumptions, not guidance.",
+      "LEAP after 2026, including Base 2027 US$5.6bn, is an unverified scenario path.",
+      "Traditional/other revenue growth and EBITDA margins are model assumptions; LEAP standalone profit is not disclosed.",
+      "2027-2030 capex paths are unverified; only 2026 company guidance above US$8bn is anchored.",
+      "New-capex depreciation uses an 8-year straight-line life, half-year first year, and 5% annual runoff for existing assets.",
+      "NWC ratios, effective tax rates, and terminal growth rates are scenario assumptions.",
+      "Rf 1.55% is a research-convention assumption, not a same-day market value; ERP 5.5% is likewise unrefreshed in this phase.",
+      "Cost of debt is a book-interest proxy, not a current traded yield.",
+      "Main-model NCI uses the 1Q26 consolidated NCI/net-income ratio as a pragmatic value haircut; it is not a subsidiary SOTP valuation.",
+      "The 28.4% forward USI NCI ratio is used only with an EMS value-share sensitivity and never against consolidated value."
+    ],
+    "model_output_risks": [
+      {
+        "risk": "Terminal-value dependence is high because the >US$8bn capex cycle makes near-term FCF negative.",
+        "terminal_value_pct_of_ev": {
+          "Bear": 1.141813,
+          "Base": 0.966812,
+          "Bull": 0.956479
+        },
+        "interpretation": "Bear exceeds 100% because the explicit forecast-period FCF contribution is negative; Base and Bull also depend primarily on value beyond 2030."
+      },
+      {
+        "risk": "The model is cash-flow scenario analysis, not a valuation conclusion; the width of the three-scenario range is the primary message.",
+        "locked_market_price": 597,
+        "scenario_per_share": {
+          "Bear": 75.458834,
+          "Base": 250.249634,
+          "Bull": 373.192323
+        }
+      }
+    ],
+    "interpretation": "PASS means every material unverified assumption is disclosed and guardrails hold; it does not mean the assumptions are facts."
+  },
+  "presentation": {
+    "status": "PASS",
+    "sheet_names": [
+      "DCF",
+      "WACC",
+      "Checks"
+    ],
+    "required_sheet_order": [
+      "DCF",
+      "WACC",
+      "Checks"
+    ],
+    "blue_input_count": 156,
+    "blue_inputs_missing_comments": [],
+    "formula_count": 335,
+    "formula_color_issues": [],
+    "sensitivity_formula_cells": 75,
+    "leap_2027_sensitivity_formula_cells": 4,
+    "retail_guardrail_present": true,
+    "freeze_panes": {
+      "DCF": "G75",
+      "WACC": "A3",
+      "Checks": "A3"
+    },
+    "official_model_builder_validator": {
+      "status": "PASS",
+      "error_count": 0,
+      "warning_count": 4,
+      "errors": [],
+      "warnings": [
+        "Recommended sheet missing: Sensitivity",
+        "Could not locate terminal growth and WACC values",
+        "Could not validate WACC range: 'Workbook' object has no attribute 'get'",
+        "Terminal value is 96.7% of EV (typically should be 50-70%). Model may be over-reliant on terminal assumptions."
+      ],
+      "validator": {
+        "plugin_cache_relative_path": "claude-for-financial-services/model-builder/0.1.0/skills/dcf-model/scripts/validate_dcf.py",
+        "pinned_sha256": "6892a153a0b834f0f31d8676602341a4d721bbb2c294dbed64a03262512e738a"
+      }
+    }
+  }
+}

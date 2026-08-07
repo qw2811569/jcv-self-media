@@ -1,0 +1,260 @@
+{
+  "as_of": "2026-07-20",
+  "as_of_label": "2026-07-20（星期一）",
+  "data_lock_path": "stock-reports/2026-07-20-ase-3711/corpus/pipeline/data-lock.json",
+  "data_lock": {
+    "lock_version": 1,
+    "asOf": "2026-07-20",
+    "entries": [
+      {
+        "key": "shares:3711:issued",
+        "entity": "日月光投控",
+        "value": 4453797582,
+        "unit": "股",
+        "source": "SEC 20-F FY2025",
+        "asOf": "2026-02-28",
+        "methodology": "申報揭露"
+      },
+      {
+        "key": "shares:3711:treasury",
+        "entity": "日月光投控",
+        "value": 72941000,
+        "unit": "股",
+        "source": "SEC 20-F FY2025",
+        "asOf": "2026-02-28",
+        "methodology": "申報揭露（72,941 千股）"
+      },
+      {
+        "key": "price:3711:close",
+        "entity": "日月光投控",
+        "value": 597,
+        "unit": "TWD",
+        "source": "TWSE STOCK_DAY",
+        "asOf": "2026-07-20",
+        "methodology": "TWSE API 直查"
+      },
+      {
+        "key": "ratio:3711:PER",
+        "entity": "日月光投控",
+        "value": 55.43,
+        "unit": "倍",
+        "source": "TWSE BWIBBU",
+        "asOf": "2026-07-20",
+        "methodology": "TWSE API 直查（財報基期115/1）"
+      },
+      {
+        "key": "ratio:3711:PBR",
+        "entity": "日月光投控",
+        "value": 7.47,
+        "unit": "倍",
+        "source": "TWSE BWIBBU",
+        "asOf": "2026-07-20",
+        "methodology": "TWSE API 直查"
+      },
+      {
+        "key": "nci:usi:actual-fy2025",
+        "entity": "環旭電子",
+        "value": 0.249,
+        "unit": "比例（少數股東）",
+        "source": "20-F 審計附註+環旭年報",
+        "asOf": "2025-12-31",
+        "methodology": "75.1% 扣庫藏審計口徑之補數；年內轉股非常數，僅作敏感度"
+      },
+      {
+        "key": "nci:usi:forward",
+        "entity": "環旭電子",
+        "value": 0.284,
+        "unit": "比例（少數股東）",
+        "source": "20-F Item 4+環旭 2026-01-30 轉股公告",
+        "asOf": "2026-01-31",
+        "methodology": "71.6% 轉股後口徑之補數；forward 橋用"
+      },
+      {
+        "key": "fx:usdtwd:assumption",
+        "entity": "匯率",
+        "value": 29.2,
+        "unit": "TWD/USD",
+        "source": "假設（Phase 3 模型輸入，非市場鎖值）",
+        "asOf": "2026-07-20",
+        "methodology": "模型假設欄，敏感度 ±3%"
+      },
+      {
+        "key": "holding:spil",
+        "entity": "矽品精密",
+        "value": 1.0,
+        "unit": "比例",
+        "source": "SEC 20-F Item 4 wholly owned",
+        "asOf": "2025-12-31",
+        "methodology": "申報原文；本體無頂層 NCI"
+      }
+    ],
+    "overrides": []
+  },
+  "granularity": {
+    "income": {
+      "status": "PASS",
+      "mode": "single",
+      "proof_period": "2025Q2",
+      "q2_financial_statement_mm": 150750.323,
+      "apr_jun_monthly_mm": 150750.323,
+      "jan_jun_monthly_mm": 298903.585,
+      "single_error_pct": 0.0,
+      "cumulative_error_pct": 0.49565569
+    },
+    "cashflow": {
+      "status": "PASS",
+      "mode": "cumulative",
+      "proof_period": "FY2025",
+      "depreciation_quarters_mm": [
+        15153.219,
+        30722.238,
+        46751.585,
+        63607.075
+      ],
+      "monotonic": true,
+      "q4_to_q1_ratio": 4.1976
+    }
+  },
+  "historical": {
+    "income_mm": {
+      "Revenue": {
+        "2021": 569997.133,
+        "2022": 670872.643,
+        "2023": 581914.471,
+        "2024": 595409.585,
+        "2025": 645387.71,
+        "TTM": 670896.6
+      },
+      "GrossProfit": {
+        "2021": 110368.777,
+        "2022": 134930.012,
+        "2023": 91757.132,
+        "2024": 96931.744,
+        "2025": 114192.874,
+        "TTM": 124149.977
+      },
+      "OperatingIncome": {
+        "2021": 62124.349,
+        "2022": 80175.583,
+        "2023": 40327.707,
+        "2024": 39166.385,
+        "2025": 50755.533,
+        "TTM": 58616.025
+      },
+      "PreTaxIncome": {
+        "2021": 80335.407,
+        "2022": 81625.713,
+        "2023": 42600.349,
+        "2024": 41683.487,
+        "2025": 51300.829,
+        "TTM": 59691.153
+      },
+      "TAX": {
+        "2021": 14321.826,
+        "2022": 16398.575,
+        "2023": 9042.952,
+        "2024": 7757.845,
+        "2025": 9460.293,
+        "TTM": 11073.927
+      },
+      "IncomeAfterTaxes": {
+        "2021": 66013.581,
+        "2022": 65227.138,
+        "2023": 33557.397,
+        "2024": 33925.642,
+        "2025": 41840.536,
+        "TTM": 48617.226
+      },
+      "NoncontrollingInterests": {
+        "2021": 2105.901,
+        "2022": 3136.644,
+        "2023": 1831.994,
+        "2024": 1443.163,
+        "2025": 1182.34,
+        "TTM": 1365.326
+      },
+      "EquityAttributableToOwnersOfParent": {
+        "2021": 63907.68,
+        "2022": 62090.494,
+        "2023": 31725.403,
+        "2024": 32482.479,
+        "2025": 40658.196,
+        "TTM": 47251.9
+      }
+    },
+    "cashflow_mm": {
+      "Depreciation": {
+        "2021": 50470.157,
+        "2022": 51520.81,
+        "2023": 54195.38,
+        "2024": 55995.198,
+        "2025": 63607.075,
+        "TTM": 66140.278
+      },
+      "AmortizationExpense": {
+        "2021": 4054.12,
+        "2022": 3931.079,
+        "2023": 3906.483,
+        "2024": 3820.014,
+        "2025": 3832.762,
+        "TTM": 3856.167
+      },
+      "PropertyAndPlantAndEquipment": {
+        "2021": 70905.659,
+        "2022": 72639.905,
+        "2023": 54158.229,
+        "2024": 79521.938,
+        "2025": 164642.502,
+        "TTM": 173468.092
+      },
+      "CashFlowsFromOperatingActivities": {
+        "2021": 81733.902,
+        "2022": 111000.972,
+        "2023": 114421.849,
+        "2024": 90787.754,
+        "2025": 142249.287,
+        "TTM": 158663.419
+      },
+      "InterestExpense": {
+        "2021": 2831.307,
+        "2022": 4009.782,
+        "2023": 6272.086,
+        "2024": 6777.032,
+        "2025": 7503.269,
+        "TTM": 7818.547
+      }
+    }
+  },
+  "balance_mm": {
+    "date": "2026-03-31",
+    "cash": 87811.246,
+    "total_debt": 241506.548,
+    "net_debt": 153695.302,
+    "nci_book": 30526.562,
+    "parent_equity": 350617.392,
+    "ppe": 459469.716
+  },
+  "market": {
+    "locked_price": 597,
+    "locked_price_date": "2026-07-20",
+    "raw_latest_price": 614.0,
+    "raw_latest_price_date": "2026-07-17",
+    "issued_shares": 4453797582,
+    "treasury_shares": 72941000,
+    "outstanding_shares": 4380856582,
+    "per": 55.43,
+    "pbr": 7.47,
+    "beta": 1.481329,
+    "beta_weeks": 156,
+    "beta_first_date": "2023-07-07",
+    "beta_last_date": "2026-07-17",
+    "pretax_cost_of_debt": 0.032082
+  },
+  "actual_2026": {
+    "h1_revenue_mm": 364725.674,
+    "q2_revenue_mm": 191063.522,
+    "q1_net_income_mm": 14564.995,
+    "q1_nci_profit_mm": 417.458,
+    "group_nci_profit_ratio": 0.02866173
+  }
+}

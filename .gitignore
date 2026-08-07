@@ -1,6 +1,7 @@
 .DS_Store
 .blameprompt/
 *.tmp
+/.tmp/
 
 # npm 安裝產物，不進版控（瀏覽器 binary 另外落在 OS cache，不在這裡）
 node_modules/

@@ -103,6 +103,7 @@ test('package.json 的 verify:research 涵蓋五支 gate', () => {
     'check:research-artifact-consistency',
     'check:research-module-names',
     'check:research-publication-contract',
+    'check:research-publication-seam',
     'test:research-python',
   ]) {
     assert.ok(chain.includes(gate), `verify:research 少了 ${gate}`)

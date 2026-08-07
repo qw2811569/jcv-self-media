@@ -1,0 +1,333 @@
+{
+  "schema_version": 1,
+  "replacement_for": {
+    "repository": "github.com/qw2811569/portfolio-dashboard",
+    "pull_request": 920,
+    "head": "9212c346fb6c35738c340036d7e785fcaa85f52a"
+  },
+  "destination": {
+    "repository": "github.com/qw2811569/jcv-self-media",
+    "root": "stock-reports/2026-07-20-ase-3711/corpus"
+  },
+  "created_on": "2026-08-07",
+  "source_policy": "exact PR head; no uncommitted source-worktree files",
+  "boundary_correction": {
+    "brief_snapshot_extra_not_in_pr_head": [
+      "docs/research/ase-3711/pipeline/.gitignore"
+    ],
+    "exact_pr_head_file_missing_from_brief_snapshot": [
+      "docs/research/ase-3711/reviews.md"
+    ],
+    "executable_closure_added_beyond_corpus": [
+      "scripts/lib/podcast-valuation.mjs",
+      "scripts/research/check_publication_seam.py",
+      "scripts/research/output_sink.py",
+      "scripts/research/test_output_sink.py",
+      "scripts/research/test_publication_seam_checker.py",
+      "scripts/research/test_validator_result.py",
+      "scripts/research/validator_result.py"
+    ]
+  },
+  "generation_environment": {
+    "ASE_RESEARCH_PYTHON": "Python 3 with numpy 2.0.2, openpyxl 3.1.5, formulas 1.3.4",
+    "node": "24.13.1",
+    "raw_inputs": ".tmp/ase-3711-data/data copied byte-identically from the locked source snapshot; not committed"
+  },
+  "path_rebindings": [
+    "repo root marker: docs/research/PLAYBOOK.md -> package.json + stock-reports/",
+    "corpus root: docs/research/ase-3711 -> stock-reports/2026-07-20-ase-3711/corpus",
+    "research library root: scripts/research -> research/scripts/research",
+    "gate script repo root: Path(__file__).parents[2] -> parents[3]"
+  ],
+  "verification": [
+    "npm run verify:research",
+    "producer output contains no docs/research/ase-3711 or absolute user path",
+    "14 corpus inputs + 3 executable dependencies are byte-identical"
+  ],
+  "file_count": 30,
+  "files": [
+    {
+      "source": "docs/research/ase-3711/INDEX.md",
+      "destination": "stock-reports/2026-07-20-ase-3711/corpus/INDEX.md",
+      "source_sha256": "058af2f156d2a025e5ca0be079f1eba1a4385825a1c319128e829de433e1c819",
+      "destination_sha256": "058af2f156d2a025e5ca0be079f1eba1a4385825a1c319128e829de433e1c819",
+      "source_bytes": 7235,
+      "destination_bytes": 7235,
+      "mode": "byte-identical"
+    },
+    {
+      "source": "docs/research/ase-3711/chips-momentum.md",
+      "destination": "stock-reports/2026-07-20-ase-3711/corpus/chips-momentum.md",
+      "source_sha256": "e91456fd634e4b92ab8f72b7dd5fa9c39c7a2db673ba1987f6989dd121488e1a",
+      "destination_sha256": "e91456fd634e4b92ab8f72b7dd5fa9c39c7a2db673ba1987f6989dd121488e1a",
+      "source_bytes": 11839,
+      "destination_bytes": 11839,
+      "mode": "byte-identical"
+    },
+    {
+      "source": "docs/research/ase-3711/company-deep-dive.md",
+      "destination": "stock-reports/2026-07-20-ase-3711/corpus/company-deep-dive.md",
+      "source_sha256": "e431f84eb737263535ccd45f407727659d07e556996486dcfdc13b9776b913e5",
+      "destination_sha256": "e431f84eb737263535ccd45f407727659d07e556996486dcfdc13b9776b913e5",
+      "source_bytes": 8132,
+      "destination_bytes": 8132,
+      "mode": "byte-identical"
+    },
+    {
+      "source": "docs/research/ase-3711/coverage.md",
+      "destination": "stock-reports/2026-07-20-ase-3711/corpus/coverage.md",
+      "source_sha256": "dbece30cfc64e3e95c69f1c917360e45489c514f2f18ce9e9a1bed88468984c1",
+      "destination_sha256": "dbece30cfc64e3e95c69f1c917360e45489c514f2f18ce9e9a1bed88468984c1",
+      "source_bytes": 3669,
+      "destination_bytes": 3669,
+      "mode": "byte-identical"
+    },
+    {
+      "source": "docs/research/ase-3711/dcf/3711-日月光投控-DCF.xlsx",
+      "destination": "stock-reports/2026-07-20-ase-3711/corpus/dcf/3711-日月光投控-DCF.xlsx",
+      "source_sha256": "d52315706088d9c2a1e33ec4566552d6bcb41c91381ac9372cf59994ac6a4ce3",
+      "destination_sha256": "d52315706088d9c2a1e33ec4566552d6bcb41c91381ac9372cf59994ac6a4ce3",
+      "source_bytes": 32179,
+      "destination_bytes": 32179,
+      "mode": "byte-identical"
+    },
+    {
+      "source": "docs/research/ase-3711/entity-map.md",
+      "destination": "stock-reports/2026-07-20-ase-3711/corpus/entity-map.md",
+      "source_sha256": "6f102ecb3ffb02da1fbf33f334cb7d2578eaa70573f2bbd9559e796b0f8d459d",
+      "destination_sha256": "6f102ecb3ffb02da1fbf33f334cb7d2578eaa70573f2bbd9559e796b0f8d459d",
+      "source_bytes": 1427,
+      "destination_bytes": 1427,
+      "mode": "byte-identical"
+    },
+    {
+      "source": "docs/research/ase-3711/news-contract-economics.md",
+      "destination": "stock-reports/2026-07-20-ase-3711/corpus/news-contract-economics.md",
+      "source_sha256": "191e34a127fede0abf0082ac64a0a663019c04fa5084f543d660e201b94818f7",
+      "destination_sha256": "191e34a127fede0abf0082ac64a0a663019c04fa5084f543d660e201b94818f7",
+      "source_bytes": 20395,
+      "destination_bytes": 20395,
+      "mode": "byte-identical"
+    },
+    {
+      "source": "docs/research/ase-3711/pipeline/data-lock.json",
+      "destination": "stock-reports/2026-07-20-ase-3711/corpus/pipeline/data-lock.json",
+      "source_sha256": "56930e4cc6ed45084f53da0b19cc32b1a11a70c091ea826fb2bdf4b6a21232ae",
+      "destination_sha256": "56930e4cc6ed45084f53da0b19cc32b1a11a70c091ea826fb2bdf4b6a21232ae",
+      "source_bytes": 2176,
+      "destination_bytes": 2176,
+      "mode": "byte-identical"
+    },
+    {
+      "source": "docs/research/ase-3711/pipeline/sources.jsonl",
+      "destination": "stock-reports/2026-07-20-ase-3711/corpus/pipeline/sources.jsonl",
+      "source_sha256": "0ed1a1fc2338b058baf824f45444aac57d8a64f9b2dfb4f14a830b0e0d4ffd73",
+      "destination_sha256": "0ed1a1fc2338b058baf824f45444aac57d8a64f9b2dfb4f14a830b0e0d4ffd73",
+      "source_bytes": 22532,
+      "destination_bytes": 22532,
+      "mode": "byte-identical"
+    },
+    {
+      "source": "docs/research/ase-3711/pipeline/sources.md",
+      "destination": "stock-reports/2026-07-20-ase-3711/corpus/pipeline/sources.md",
+      "source_sha256": "507324ba01920a1b20a4841b938a075c3ad7891e0ec590c9c422a7af05d56bba",
+      "destination_sha256": "507324ba01920a1b20a4841b938a075c3ad7891e0ec590c9c422a7af05d56bba",
+      "source_bytes": 3188,
+      "destination_bytes": 3188,
+      "mode": "byte-identical"
+    },
+    {
+      "source": "docs/research/ase-3711/pipeline/tiandi_3711_corporate_actions.json",
+      "destination": "stock-reports/2026-07-20-ase-3711/corpus/pipeline/tiandi_3711_corporate_actions.json",
+      "source_sha256": "4882774d8438b2c7be9945ea8fe5b9dc7eb49ee14f70ce79291d68bd19a87163",
+      "destination_sha256": "4882774d8438b2c7be9945ea8fe5b9dc7eb49ee14f70ce79291d68bd19a87163",
+      "source_bytes": 1532,
+      "destination_bytes": 1532,
+      "mode": "byte-identical"
+    },
+    {
+      "source": "docs/research/ase-3711/premium-decomposition.md",
+      "destination": "stock-reports/2026-07-20-ase-3711/corpus/premium-decomposition.md",
+      "source_sha256": "8ffa898d89fee1e3ed2e98934e4839767187040d1cfbf854b6e7f4142a8f50a2",
+      "destination_sha256": "8ffa898d89fee1e3ed2e98934e4839767187040d1cfbf854b6e7f4142a8f50a2",
+      "source_bytes": 8973,
+      "destination_bytes": 8973,
+      "mode": "byte-identical"
+    },
+    {
+      "source": "docs/research/ase-3711/reviews.md",
+      "destination": "stock-reports/2026-07-20-ase-3711/corpus/reviews.md",
+      "source_sha256": "be6b28d72793248e9b2c35bb4d55f209bcf2effeaff684a971730a54e3afdb2d",
+      "destination_sha256": "be6b28d72793248e9b2c35bb4d55f209bcf2effeaff684a971730a54e3afdb2d",
+      "source_bytes": 157486,
+      "destination_bytes": 157486,
+      "mode": "byte-identical"
+    },
+    {
+      "source": "docs/research/ase-3711/sector-overview.md",
+      "destination": "stock-reports/2026-07-20-ase-3711/corpus/sector-overview.md",
+      "source_sha256": "a2d303d93da983cae5598ac0638d427b158fdffd1e2d1a61004052c4739da1a9",
+      "destination_sha256": "a2d303d93da983cae5598ac0638d427b158fdffd1e2d1a61004052c4739da1a9",
+      "source_bytes": 15388,
+      "destination_bytes": 15388,
+      "mode": "byte-identical"
+    },
+    {
+      "source": "docs/research/ase-3711/pipeline/analysis.json",
+      "destination": "stock-reports/2026-07-20-ase-3711/corpus/pipeline/analysis.json",
+      "source_sha256": "db069487c5be48324f519246b3c23a88690cab0ec46b3d547ff1ac6f43c0ce9f",
+      "destination_sha256": "20d1f9e38c4d6d140b657b90a9b2ad052106a5eac4563ffb24705a4850aadebd",
+      "source_bytes": 6850,
+      "destination_bytes": 6868,
+      "mode": "regenerated",
+      "command": "$ASE_RESEARCH_PYTHON stock-reports/2026-07-20-ase-3711/corpus/pipeline/prep_data.py"
+    },
+    {
+      "source": "docs/research/ase-3711/pipeline/tiandi_3711.json",
+      "destination": "stock-reports/2026-07-20-ase-3711/corpus/pipeline/tiandi_3711.json",
+      "source_sha256": "eff0acaffd2edf92cf21f8e0c64d913b9fe7662f2e51ea304a7fd3babf4a401d",
+      "destination_sha256": "4e0406805b57aa21c3e2ad2a81cb2c84af533997448de48e4879de74987aad68",
+      "source_bytes": 6506,
+      "destination_bytes": 6578,
+      "mode": "regenerated",
+      "command": "node stock-reports/2026-07-20-ase-3711/corpus/pipeline/build_tiandi_3711.mjs --data-dir .tmp/ase-3711-data/data"
+    },
+    {
+      "source": "docs/research/ase-3711/pipeline/verify_report.json",
+      "destination": "stock-reports/2026-07-20-ase-3711/corpus/pipeline/verify_report.json",
+      "source_sha256": "207bfc3496198b2acde259447f9138bec1eb89f3df5e02f6313b3c2d38cdf45f",
+      "destination_sha256": "4b7b39364e933ea68bc1da515a764094bc1d30807f8b9c1d6352f0f8ecff885f",
+      "source_bytes": 13532,
+      "destination_bytes": 13892,
+      "mode": "regenerated",
+      "command": "$ASE_RESEARCH_PYTHON stock-reports/2026-07-20-ase-3711/corpus/pipeline/verify_models.py"
+    },
+    {
+      "source": "docs/research/ase-3711/pipeline/premium_bridge.json",
+      "destination": "stock-reports/2026-07-20-ase-3711/corpus/pipeline/premium_bridge.json",
+      "source_sha256": "b282e4f84a37cd11b1358894dbabc9ac8672d889b7a91430a2998687bded7efc",
+      "destination_sha256": "bfb6174867c62e1c6b14320efcd86279f13c7feb5df8c809792131b050c604e0",
+      "source_bytes": 3485,
+      "destination_bytes": 3557,
+      "mode": "regenerated",
+      "command": "$ASE_RESEARCH_PYTHON stock-reports/2026-07-20-ase-3711/corpus/pipeline/build_premium_bridge.py"
+    },
+    {
+      "source": "docs/research/ase-3711/pipeline/prep_data.py",
+      "destination": "stock-reports/2026-07-20-ase-3711/corpus/pipeline/prep_data.py",
+      "source_sha256": "f3826cd2f8851d8a0e66f0493efa0375aee81247321863205c0235357f61eabc",
+      "destination_sha256": "1e142413395e750e3c6cfeb69e3623a92cb400ea8fe237de88bf87a87e213a9c",
+      "source_bytes": 10420,
+      "destination_bytes": 10460,
+      "mode": "regenerated",
+      "command": "materialize 9212c346fb6c35738c340036d7e785fcaa85f52a:docs/research/ase-3711/pipeline/prep_data.py, then apply path_rebindings from this receipt"
+    },
+    {
+      "source": "docs/research/ase-3711/pipeline/build_models.py",
+      "destination": "stock-reports/2026-07-20-ase-3711/corpus/pipeline/build_models.py",
+      "source_sha256": "504f1374f8b7da8470ba5aad8d80e61c54d48cad18aba85adc59a19a91638e60",
+      "destination_sha256": "a8bef7640d41ee675be216e306db942feaeb1a8014cf08b9efecbcbb3a930066",
+      "source_bytes": 39798,
+      "destination_bytes": 39763,
+      "mode": "regenerated",
+      "command": "materialize 9212c346fb6c35738c340036d7e785fcaa85f52a:docs/research/ase-3711/pipeline/build_models.py, then apply path_rebindings from this receipt"
+    },
+    {
+      "source": "docs/research/ase-3711/pipeline/build_premium_bridge.py",
+      "destination": "stock-reports/2026-07-20-ase-3711/corpus/pipeline/build_premium_bridge.py",
+      "source_sha256": "a8d3ad4cfdfa9edb5a6171bf3e5b9014436f5dd590f92c47b452e84f25d8b422",
+      "destination_sha256": "b1ca6f0bc39b9198b6ae681dc995c50621f2af93b6fd91b2391b4e0aaff1f30c",
+      "source_bytes": 25260,
+      "destination_bytes": 25272,
+      "mode": "regenerated",
+      "command": "materialize 9212c346fb6c35738c340036d7e785fcaa85f52a:docs/research/ase-3711/pipeline/build_premium_bridge.py, then apply path_rebindings from this receipt"
+    },
+    {
+      "source": "docs/research/ase-3711/pipeline/build_tiandi_3711.mjs",
+      "destination": "stock-reports/2026-07-20-ase-3711/corpus/pipeline/build_tiandi_3711.mjs",
+      "source_sha256": "da3b93a21170bb6b268fb2b563f7ac1b81bf38492ae003d817e11d136c0f3bb2",
+      "destination_sha256": "f2068c56321ddff56df7603b56c9af829a09a3dcb7f67dead6eee342891f8a99",
+      "source_bytes": 11627,
+      "destination_bytes": 11736,
+      "mode": "regenerated",
+      "command": "materialize 9212c346fb6c35738c340036d7e785fcaa85f52a:docs/research/ase-3711/pipeline/build_tiandi_3711.mjs, then apply path_rebindings from this receipt"
+    },
+    {
+      "source": "docs/research/ase-3711/pipeline/verify_models.py",
+      "destination": "stock-reports/2026-07-20-ase-3711/corpus/pipeline/verify_models.py",
+      "source_sha256": "ed6a979be1cf3435218665218cbf3834d9316105fd34eae469c9c81cb40ca90c",
+      "destination_sha256": "b4749e68665f09b62423fdc7f0dd2bb629f8383fdb0a005f853d0c572966440c",
+      "source_bytes": 33076,
+      "destination_bytes": 33154,
+      "mode": "regenerated",
+      "command": "materialize 9212c346fb6c35738c340036d7e785fcaa85f52a:docs/research/ase-3711/pipeline/verify_models.py, then apply path_rebindings from this receipt"
+    },
+    {
+      "source": "scripts/research/check_publication_seam.py",
+      "destination": "research/scripts/research/check_publication_seam.py",
+      "source_sha256": "de97c9086aaf980c3ede088ffb18ce0cc5b4ad4e4ba24f506b31043c44fb0282",
+      "destination_sha256": "ed913ea681b18a2ca3894fac9f8949052b7c991d92b717f46fbab108b66dccac",
+      "source_bytes": 13114,
+      "destination_bytes": 13159,
+      "mode": "regenerated",
+      "command": "materialize 9212c346fb6c35738c340036d7e785fcaa85f52a:scripts/research/check_publication_seam.py, then apply path_rebindings from this receipt"
+    },
+    {
+      "source": "scripts/research/output_sink.py",
+      "destination": "research/scripts/research/output_sink.py",
+      "source_sha256": "d15088a2a4d9177e6c3c4f23fc8f39b4c0a4afedd5d11c50b2b02238ad174a8f",
+      "destination_sha256": "d15088a2a4d9177e6c3c4f23fc8f39b4c0a4afedd5d11c50b2b02238ad174a8f",
+      "source_bytes": 17040,
+      "destination_bytes": 17040,
+      "mode": "byte-identical"
+    },
+    {
+      "source": "scripts/research/test_output_sink.py",
+      "destination": "research/scripts/research/test_output_sink.py",
+      "source_sha256": "96e3ee80aeae51e22c11307e4e2280ede2cbcbf92e410c2c333b83f19df7a3a5",
+      "destination_sha256": "172941452ea56ebf5e28f0fae4fed023241ed1f84ce2b410f7c7bdeefa455c45",
+      "source_bytes": 12369,
+      "destination_bytes": 12408,
+      "mode": "regenerated",
+      "command": "materialize 9212c346fb6c35738c340036d7e785fcaa85f52a:scripts/research/test_output_sink.py, then apply path_rebindings from this receipt"
+    },
+    {
+      "source": "scripts/research/test_publication_seam_checker.py",
+      "destination": "research/scripts/research/test_publication_seam_checker.py",
+      "source_sha256": "9b3ba5bd60aae418a0ebf9befdb7172784f63639bc2becca0a7472dd22e680a3",
+      "destination_sha256": "f950d0f57b8e173d52c8c30c5fd9c0fa2b75ec574dbb4e7f508628fa9fa4f440",
+      "source_bytes": 10348,
+      "destination_bytes": 10357,
+      "mode": "regenerated",
+      "command": "materialize 9212c346fb6c35738c340036d7e785fcaa85f52a:scripts/research/test_publication_seam_checker.py, then apply path_rebindings from this receipt"
+    },
+    {
+      "source": "scripts/research/test_validator_result.py",
+      "destination": "research/scripts/research/test_validator_result.py",
+      "source_sha256": "daab6ff5a9c3282ef00421f69a5b2d912d3a734691e8c0b36678b14cf419238a",
+      "destination_sha256": "a756c0ac32a845ed9d2e7b89acacd191fc2a7481f96fd6f3db645c755d2e44f7",
+      "source_bytes": 3997,
+      "destination_bytes": 4006,
+      "mode": "regenerated",
+      "command": "materialize 9212c346fb6c35738c340036d7e785fcaa85f52a:scripts/research/test_validator_result.py, then apply path_rebindings from this receipt"
+    },
+    {
+      "source": "scripts/research/validator_result.py",
+      "destination": "research/scripts/research/validator_result.py",
+      "source_sha256": "ab78453e11370608609f8d9f655d7cbeceeb8180f459a7eaae0f7c021ecc9108",
+      "destination_sha256": "ab78453e11370608609f8d9f655d7cbeceeb8180f459a7eaae0f7c021ecc9108",
+      "source_bytes": 2636,
+      "destination_bytes": 2636,
+      "mode": "byte-identical"
+    },
+    {
+      "source": "scripts/lib/podcast-valuation.mjs",
+      "destination": "scripts/lib/podcast-valuation.mjs",
+      "source_sha256": "641264fd7cee6915930f2c1fe9fae878f15c83329dc60166784475fdfbb79aec",
+      "destination_sha256": "641264fd7cee6915930f2c1fe9fae878f15c83329dc60166784475fdfbb79aec",
+      "source_bytes": 12305,
+      "destination_bytes": 12305,
+      "mode": "byte-identical"
+    }
+  ]
+}
