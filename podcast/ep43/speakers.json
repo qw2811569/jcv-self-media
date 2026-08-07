@@ -1,0 +1,478 @@
+{
+  "_why": "EP43 是訪談集。剪短影音要讓觀眾知道誰在講（用戶 2026-08-08 指示），所以講者歸屬是 build-transcript.mjs 的輸入，不是手加在成稿上——成稿每次重跑都從 SRT 重生，手改會被洗掉。",
+  "_how": "from_cue = 最終稿（收斂重複句之後）的 cue 序號，下一段的 from_cue 就是上一段的界。at 只是人可讀備註，跟 cue 對不上 build 會 fail。",
+  "_confidence": "問答主體切點是高信心（問句/答句語法明確）。單字附和（對／哦／哇／哈哈哈哈）跟 §低信心切點 列的幾處是語意推斷，沒有聲學證據——要 100% 準得做 speaker diarization 或請奎叔本人聽辨。",
+  "episode": "ep43",
+  "speakers": {
+    "host": "奎叔",
+    "guest": "Brian"
+  },
+  "_guest_name_note": "來賓正式寫法＝Brian（奎叔 2026-08-08 確認）。ASR 在 [03:40]/[03:43] 聽成「布蘭特」是被 50 秒前的「布蘭特原油」帶偏，已修。",
+  "_low_confidence_cuts": [
+    {
+      "from_cue": 51,
+      "at": "05:49",
+      "why": "「簡大來講的話，他的資金部位很大…所以我的看法還是不變」判為奎叔（「我的看法還是不變」是他開場 [03:24] 用過的句型），但也可能是 Brian 在解釋為什麼大資金不做隔日沖"
+    },
+    {
+      "from_cue": 62,
+      "at": "06:12",
+      "why": "「對啊」判為 Brian 附和後續講，也可能是奎叔附和"
+    },
+    {
+      "from_cue": 246,
+      "at": "11:57",
+      "why": "「沒有沒有／很年輕大家都很年輕很年輕」整段判給 Brian，後半也可能是奎叔自嘲"
+    },
+    {
+      "from_cue": 280,
+      "at": "13:08",
+      "why": "「我覺得有人帶真的會成長很快」判為奎叔，也可能是 Brian 自述"
+    },
+    {
+      "from_cue": 382,
+      "at": "16:01",
+      "why": "「還蠻不錯的一個／就是／興趣」判為奎叔接話"
+    },
+    {
+      "note": "未切的附和：[07:33]「對因為他是有邏輯性的」、[09:35]、[10:03]、[12:36]、[14:49]、[16:14]「哈哈哈哈」全部歸在當時說話者那一段，沒有單獨切開"
+    }
+  ],
+  "segments": [
+    {
+      "from_cue": 0,
+      "at": "00:00",
+      "speaker": "host"
+    },
+    {
+      "from_cue": 35,
+      "at": "03:46",
+      "speaker": "guest"
+    },
+    {
+      "from_cue": 37,
+      "at": "03:56",
+      "speaker": "host"
+    },
+    {
+      "from_cue": 40,
+      "at": "04:21",
+      "speaker": "guest"
+    },
+    {
+      "from_cue": 43,
+      "at": "04:48",
+      "speaker": "host"
+    },
+    {
+      "from_cue": 47,
+      "at": "05:10",
+      "speaker": "guest"
+    },
+    {
+      "from_cue": 51,
+      "at": "05:49",
+      "speaker": "host"
+    },
+    {
+      "from_cue": 62,
+      "at": "06:12",
+      "speaker": "guest"
+    },
+    {
+      "from_cue": 83,
+      "at": "06:50",
+      "speaker": "host"
+    },
+    {
+      "from_cue": 87,
+      "at": "06:58",
+      "speaker": "guest"
+    },
+    {
+      "from_cue": 110,
+      "at": "07:42",
+      "speaker": "host"
+    },
+    {
+      "from_cue": 112,
+      "at": "07:45",
+      "speaker": "guest"
+    },
+    {
+      "from_cue": 129,
+      "at": "08:15",
+      "speaker": "host"
+    },
+    {
+      "from_cue": 131,
+      "at": "08:19",
+      "speaker": "guest"
+    },
+    {
+      "from_cue": 134,
+      "at": "08:24",
+      "speaker": "host"
+    },
+    {
+      "from_cue": 137,
+      "at": "08:32",
+      "speaker": "guest"
+    },
+    {
+      "from_cue": 157,
+      "at": "09:09",
+      "speaker": "host"
+    },
+    {
+      "from_cue": 158,
+      "at": "09:12",
+      "speaker": "guest"
+    },
+    {
+      "from_cue": 159,
+      "at": "09:15",
+      "speaker": "host"
+    },
+    {
+      "from_cue": 162,
+      "at": "09:20",
+      "speaker": "guest"
+    },
+    {
+      "from_cue": 171,
+      "at": "09:42",
+      "speaker": "host"
+    },
+    {
+      "from_cue": 172,
+      "at": "09:45",
+      "speaker": "guest"
+    },
+    {
+      "from_cue": 185,
+      "at": "10:08",
+      "speaker": "host"
+    },
+    {
+      "from_cue": 186,
+      "at": "10:10",
+      "speaker": "guest"
+    },
+    {
+      "from_cue": 198,
+      "at": "10:28",
+      "speaker": "host"
+    },
+    {
+      "from_cue": 199,
+      "at": "10:30",
+      "speaker": "guest"
+    },
+    {
+      "from_cue": 207,
+      "at": "10:44",
+      "speaker": "host"
+    },
+    {
+      "from_cue": 210,
+      "at": "10:48",
+      "speaker": "guest"
+    },
+    {
+      "from_cue": 212,
+      "at": "10:52",
+      "speaker": "host"
+    },
+    {
+      "from_cue": 219,
+      "at": "11:06",
+      "speaker": "guest"
+    },
+    {
+      "from_cue": 228,
+      "at": "11:28",
+      "speaker": "host"
+    },
+    {
+      "from_cue": 229,
+      "at": "11:30",
+      "speaker": "guest"
+    },
+    {
+      "from_cue": 232,
+      "at": "11:35",
+      "speaker": "host"
+    },
+    {
+      "from_cue": 233,
+      "at": "11:36",
+      "speaker": "guest"
+    },
+    {
+      "from_cue": 235,
+      "at": "11:39",
+      "speaker": "host"
+    },
+    {
+      "from_cue": 237,
+      "at": "11:41",
+      "speaker": "guest"
+    },
+    {
+      "from_cue": 241,
+      "at": "11:49",
+      "speaker": "host"
+    },
+    {
+      "from_cue": 242,
+      "at": "11:51",
+      "speaker": "guest"
+    },
+    {
+      "from_cue": 245,
+      "at": "11:55",
+      "speaker": "host"
+    },
+    {
+      "from_cue": 246,
+      "at": "11:57",
+      "speaker": "guest"
+    },
+    {
+      "from_cue": 248,
+      "at": "12:01",
+      "speaker": "host"
+    },
+    {
+      "from_cue": 252,
+      "at": "12:08",
+      "speaker": "guest"
+    },
+    {
+      "from_cue": 253,
+      "at": "12:12",
+      "speaker": "host"
+    },
+    {
+      "from_cue": 255,
+      "at": "12:16",
+      "speaker": "guest"
+    },
+    {
+      "from_cue": 266,
+      "at": "12:38",
+      "speaker": "host"
+    },
+    {
+      "from_cue": 268,
+      "at": "12:42",
+      "speaker": "guest"
+    },
+    {
+      "from_cue": 269,
+      "at": "12:45",
+      "speaker": "host"
+    },
+    {
+      "from_cue": 271,
+      "at": "12:48",
+      "speaker": "guest"
+    },
+    {
+      "from_cue": 280,
+      "at": "13:08",
+      "speaker": "host"
+    },
+    {
+      "from_cue": 284,
+      "at": "13:17",
+      "speaker": "guest"
+    },
+    {
+      "from_cue": 285,
+      "at": "13:18",
+      "speaker": "host"
+    },
+    {
+      "from_cue": 290,
+      "at": "13:28",
+      "speaker": "guest"
+    },
+    {
+      "from_cue": 299,
+      "at": "13:46",
+      "speaker": "host"
+    },
+    {
+      "from_cue": 301,
+      "at": "13:50",
+      "speaker": "guest"
+    },
+    {
+      "from_cue": 327,
+      "at": "14:33",
+      "speaker": "host"
+    },
+    {
+      "from_cue": 330,
+      "at": "14:39",
+      "speaker": "guest"
+    },
+    {
+      "from_cue": 341,
+      "at": "14:55",
+      "speaker": "host"
+    },
+    {
+      "from_cue": 350,
+      "at": "15:14",
+      "speaker": "guest"
+    },
+    {
+      "from_cue": 353,
+      "at": "15:19",
+      "speaker": "host"
+    },
+    {
+      "from_cue": 357,
+      "at": "15:24",
+      "speaker": "guest"
+    },
+    {
+      "from_cue": 358,
+      "at": "15:25",
+      "speaker": "host"
+    },
+    {
+      "from_cue": 359,
+      "at": "15:26",
+      "speaker": "guest"
+    },
+    {
+      "from_cue": 361,
+      "at": "15:29",
+      "speaker": "host"
+    },
+    {
+      "from_cue": 363,
+      "at": "15:32",
+      "speaker": "guest"
+    },
+    {
+      "from_cue": 364,
+      "at": "15:35",
+      "speaker": "host"
+    },
+    {
+      "from_cue": 372,
+      "at": "15:48",
+      "speaker": "guest"
+    },
+    {
+      "from_cue": 373,
+      "at": "15:50",
+      "speaker": "host"
+    },
+    {
+      "from_cue": 375,
+      "at": "15:52",
+      "speaker": "guest"
+    },
+    {
+      "from_cue": 377,
+      "at": "15:56",
+      "speaker": "host"
+    },
+    {
+      "from_cue": 378,
+      "at": "15:57",
+      "speaker": "guest"
+    },
+    {
+      "from_cue": 379,
+      "at": "15:57",
+      "speaker": "host"
+    },
+    {
+      "from_cue": 380,
+      "at": "15:59",
+      "speaker": "guest"
+    },
+    {
+      "from_cue": 382,
+      "at": "16:01",
+      "speaker": "host"
+    },
+    {
+      "from_cue": 385,
+      "at": "16:05",
+      "speaker": "guest"
+    },
+    {
+      "from_cue": 386,
+      "at": "16:06",
+      "speaker": "host"
+    },
+    {
+      "from_cue": 387,
+      "at": "16:08",
+      "speaker": "guest"
+    },
+    {
+      "from_cue": 388,
+      "at": "16:09",
+      "speaker": "host"
+    },
+    {
+      "from_cue": 389,
+      "at": "16:11",
+      "speaker": "guest"
+    },
+    {
+      "from_cue": 394,
+      "at": "16:17",
+      "speaker": "host"
+    },
+    {
+      "from_cue": 395,
+      "at": "16:21",
+      "speaker": "guest"
+    },
+    {
+      "from_cue": 396,
+      "at": "16:22",
+      "speaker": "host"
+    },
+    {
+      "from_cue": 398,
+      "at": "16:24",
+      "speaker": "guest"
+    },
+    {
+      "from_cue": 403,
+      "at": "16:30",
+      "speaker": "host"
+    },
+    {
+      "from_cue": 407,
+      "at": "16:33",
+      "speaker": "guest"
+    },
+    {
+      "from_cue": 409,
+      "at": "16:36",
+      "speaker": "host"
+    },
+    {
+      "from_cue": 414,
+      "at": "16:46",
+      "speaker": "guest"
+    },
+    {
+      "from_cue": 462,
+      "at": "18:20",
+      "speaker": "host"
+    }
+  ]
+}

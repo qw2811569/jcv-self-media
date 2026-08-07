@@ -93,19 +93,108 @@ const applyFixes = (s) => {
   return out
 }
 
+// ── 講者（訪談集才有）─────────────────────────────────────
+// 為什麼進 runner 而不是手改成稿：這支檔案每次重跑都從 SRT 重生，手加的「奎叔：」
+// 下次會被洗掉。訪談集剪短影音要知道誰在講（EP43 用戶要求），所以講者歸屬得是輸入，
+// 不是產物。ep<N>/speakers.json 缺席時行為與以前完全相同。
+// 切點用 cue 索引不用時間碼：同一個 mm:ss 秒內可以有兩句不同人講的話
+// （EP43 [15:57] 就是「對」跟「喔 那現在還會彈嗎」擠在同一秒），用秒當界切不開。
+// `at` 欄位是人可讀的備註，跟 cue 對不上就 fail——防的是有人手改 at 卻忘了改 from_cue。
+const speakersPath = path.join(podcastDir, ep, 'speakers.json')
+let speakerConf = null
+if (fs.existsSync(speakersPath)) {
+  speakerConf = JSON.parse(fs.readFileSync(speakersPath, 'utf8'))
+}
+const validateSpeakers = (cueList) => {
+  if (!speakerConf) return
+  const names = speakerConf.speakers || {}
+  const segs = speakerConf.segments || []
+  if (!segs.length) { console.error(`❌ ${ep}/speakers.json 沒有 segments`); process.exit(1) }
+  if (segs[0].from_cue !== 0) { console.error(`❌ speakers.json 第一段的 from_cue 必須是 0（現在是 ${segs[0].from_cue}）`); process.exit(1) }
+  let prev = -1
+  for (const s of segs) {
+    if (!names[s.speaker]) { console.error(`❌ speakers.json 用了沒定義的講者：${s.speaker}`); process.exit(1) }
+    if (!Number.isInteger(s.from_cue) || s.from_cue <= prev) {
+      console.error(`❌ speakers.json 的 from_cue 必須是嚴格遞增的整數，卡在 ${s.from_cue}`); process.exit(1)
+    }
+    if (s.from_cue >= cueList.length) {
+      console.error(`❌ speakers.json 的 from_cue ${s.from_cue} 超出 cue 數（${cueList.length}）——SRT 換過了就要重判講者`); process.exit(1)
+    }
+    const actual = mmss(cueList[s.from_cue].start)
+    if (s.at && s.at !== actual) {
+      console.error(`❌ speakers.json cue ${s.from_cue} 的 at 寫 ${s.at}，實際是 ${actual}`); process.exit(1)
+    }
+    prev = s.from_cue
+  }
+}
+const speakerAtIndex = (i) => {
+  if (!speakerConf) return null
+  let cur = speakerConf.segments[0]
+  for (const s of speakerConf.segments) { if (s.from_cue <= i) cur = s; else break }
+  return { key: cur.speaker, name: speakerConf.speakers[cur.speaker] }
+}
+
 // ── 主流程 ──────────────────────────────────────────────────
 const raw = fs.readFileSync(srtPath, 'utf8')
 let cues = parseSrt(raw).map((c) => ({ ...c, text: applyFixes(c.text) }))
 
-// large-v3 偶爾把同一句連吐 N 次（ASR bug，不是主持人重複）。連續完全相同才收斂。
-let collapsed = 0
-cues = cues.filter((c, i) => {
-  if (i > 0 && cues[i - 1].text === c.text) { collapsed++; return false }
-  return true
+// large-v3 偶爾把同一句連吐 N 次。連續完全相同才收斂。
+//
+// 但「連續完全相同＝ASR bug」是假設不是事實——講者真的會重複自己。EP43 [11:34]
+// 「自相不在這裡」就是奎叔真的講了兩次（small 與 large-v3 兩個模型的隔離重轉錄都聽到
+// 兩次），被這條規則靜默刪掉。所以：收斂處全部寫進 collapsed-cues.json 供回頭稽核，
+// 並讓 ep<N>/keep-repeats.json 可以指名保留。
+// large-v3 的另一種故障：把前面十幾秒的整段話重新吐一次，塞進一個 0.14–0.50 秒的 cue。
+// 那不是重複（前後文字不完全相同，exact-dedupe 抓不到），是幻覺——0.50 秒講不完 61 個字。
+// 刪掉哪些由 ep<N>/drop-cues.json 指名，每筆都要寫依據；指名而沒命中就 fail-closed。
+const dropPath = path.join(podcastDir, ep, 'drop-cues.json')
+const dropList = fs.existsSync(dropPath) ? JSON.parse(fs.readFileSync(dropPath, 'utf8')).drop || [] : []
+const dropHit = new Set()
+
+const keepPath = path.join(podcastDir, ep, 'keep-repeats.json')
+const keepList = fs.existsSync(keepPath) ? JSON.parse(fs.readFileSync(keepPath, 'utf8')).keep || [] : []
+const keepHit = new Set()
+const mmssRaw = (s) => `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(Math.floor(s % 60)).padStart(2, '0')}`
+const dropped = []
+cues = cues.filter((c) => {
+  const at = mmssRaw(c.start)
+  const hit = dropList.find((d) => d.at === at && d.text === c.text)
+  if (!hit) return true
+  dropHit.add(`${at}|${c.text}`)
+  dropped.push({ at, dur: Number((c.end - c.start).toFixed(2)), text: c.text, why: hit.why })
+  return false
 })
+const dropMissed = dropList.filter((d) => !dropHit.has(`${d.at}|${d.text}`))
+if (dropMissed.length) {
+  console.error(`❌ ${ep}/drop-cues.json 有 ${dropMissed.length} 筆沒對上任何 cue：`)
+  dropMissed.forEach((d) => console.error(`   [${d.at}] ${d.text}`))
+  console.error('   SRT 換過或字串沒跟著 asr-fixes 更新——留著等於以為刪掉了其實沒有。')
+  process.exit(1)
+}
+
+const collapsedLog = []
+cues = cues.filter((c, i) => {
+  if (i === 0 || cues[i - 1].text !== c.text) return true
+  const at = mmssRaw(c.start)
+  const kept = keepList.find((k) => k.at === at && k.text === c.text)
+  if (kept) { keepHit.add(`${at}|${c.text}`); return true }
+  collapsedLog.push({ at, start: Number(c.start.toFixed(2)), text: c.text })
+  return false
+})
+const collapsed = collapsedLog.length
+const keepMissed = keepList.filter((k) => !keepHit.has(`${k.at}|${k.text}`))
+if (keepMissed.length) {
+  console.error(`❌ ${ep}/keep-repeats.json 有 ${keepMissed.length} 筆沒對上任何被收斂的句子：`)
+  keepMissed.forEach((k) => console.error(`   [${k.at}] ${k.text}`))
+  console.error('   SRT 換過或時間碼寫錯——留著等於以為保住了其實沒有。')
+  process.exit(1)
+}
 
 const total = cues.length ? cues[cues.length - 1].end : 0
 const mmss = (s) => `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(Math.floor(s % 60)).padStart(2, '0')}`
+
+// 收斂重複句之後才驗：from_cue 指的是最終稿的 cue 序號，不是 SRT 原始序號。
+validateSpeakers(cues)
 
 const timing = {
   episode: ep,
@@ -120,26 +209,50 @@ const timing = {
     start: Number(c.start.toFixed(2)),
     end: Number(c.end.toFixed(2)),
     dur: Number((c.end - c.start).toFixed(2)),
+    // 每個 cue 都帶講者（md 只在切換時印，但剪短影音是逐 cue 挑的，工具端不能靠往上找）
+    ...(speakerConf ? { speaker: speakerAtIndex(i).name } : {}),
     text: c.text,
   })),
 }
+
+// md 只在講者切換時印前綴：每行都印會把 476 行洗成雜訊，切換點才是讀者要的資訊。
+let lastSpeaker = null
+const lines = cues.map((c, i) => {
+  const at = `[${mmss(c.start)}]`
+  if (!speakerConf) return `${at} ${c.text}`
+  const s = speakerAtIndex(i)
+  if (s.key === lastSpeaker) return `${at} ${c.text}`
+  lastSpeaker = s.key
+  return `${at} **${s.name}**：${c.text}`
+})
 
 const md = [
   `# ${ep.toUpperCase()} 逐字稿（真集錄音 · large-v3 · 全長 ${mmss(total)}）`,
   '',
   `> 由 \`tools/build-transcript.mjs\` 從 \`${timing.source_srt}\` 產生，**不要手改**——改了下次重跑會被蓋掉。`,
   '> 專有名詞修正表在 `tools/asr-fixes.json`；**口誤與數字一律保留原樣**，差異列在 `recording-corrections.md`。',
-  `> 連續重複的同一句（ASR bug）已收斂 ${collapsed} 句。`,
+  `> 連續完全相同的句子已收斂 ${collapsed} 句、重疊幻覺 cue 已刪 ${dropped.length} 句` +
+    `（逐句證據見 \`collapsed-cues.json\`；講者真的重複的寫進 \`${ep}/keep-repeats.json\` 保留）。`,
+  ...(speakerConf
+    ? [`> 講者標記來自 \`${ep}/speakers.json\`（訪談集），只在**換人講**時印；每句的講者在 \`transcript-timing.json\`。`]
+    : []),
   '',
-  ...cues.map((c) => `[${mmss(c.start)}] ${c.text}`),
+  ...lines,
   '',
 ].join('\n')
 
 const mdPath = path.join(podcastDir, ep, `${ep}-逐字稿.md`)
 const timingPath = path.join(podcastDir, ep, 'transcript-timing.json')
+const collapsedPath = path.join(podcastDir, ep, 'collapsed-cues.json')
 
 console.log(`=== ${ep.toUpperCase()} 逐字稿 ===`)
 console.log(`全長 ${mmss(total)}（${Math.round(total)} 秒）· ${cues.length} 句 · 收斂重複 ${collapsed} 句`)
+if (speakerConf) {
+  const tally = new Map()
+  cues.forEach((_, i) => { const n = speakerAtIndex(i).name; tally.set(n, (tally.get(n) || 0) + 1) })
+  const switches = lines.filter((l) => l.includes('**：')).length
+  console.log(`講者：${[...tally].map(([n, k]) => `${n} ${k} 句`).join(' · ')} · 換人 ${switches} 次`)
+}
 const unused = fixes.filter(([from]) => !applied.has(from))
 console.log(`ASR 修正命中 ${applied.size}/${fixes.length} 條`)
 if (unused.length) console.log(`  ⚠ 沒命中（本集用不到，或該從表裡拿掉）：${unused.map(([f]) => f).join('、')}`)
@@ -153,5 +266,13 @@ if (collisions.length) {
 if (checkOnly) { console.log('\n--check：只驗不寫'); process.exit(0) }
 fs.writeFileSync(mdPath, md)
 fs.writeFileSync(timingPath, `${JSON.stringify(timing, null, 2)}\n`)
+fs.writeFileSync(collapsedPath, `${JSON.stringify({
+  episode: ep,
+  _why: '被當成 ASR 重複吐句刪掉的行。刪錯了就把該筆抄進 keep-repeats.json。',
+  collapsed: collapsedLog,
+  kept_by_keep_repeats: keepList,
+  dropped_by_drop_cues: dropped,
+}, null, 2)}\n`)
 console.log(`\n寫出 ${path.relative(podcastDir, mdPath)}`)
 console.log(`寫出 ${path.relative(podcastDir, timingPath)}`)
+console.log(`寫出 ${path.relative(podcastDir, collapsedPath)}`)

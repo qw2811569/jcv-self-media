@@ -1,0 +1,13 @@
+{
+  "_why": "build-transcript.mjs 預設把「連續完全相同的 cue」當 large-v3 重複吐句刪掉。這裡列的是**講者真的講了兩次**的，要保留——逐字稿是歷史紀錄，他重複就記重複。",
+  "_how": "at + text 必須跟被收斂的那一筆完全對上（見 collapsed-cues.json），對不上 build 會 fail，不會讓你以為保住了其實沒有。",
+  "episode": "ep43",
+  "keep": [
+    {
+      "at": "11:34",
+      "text": "志向不在這裡",
+      "evidence": "Qwen 對 688–700s 隔離重轉錄：small 聽到「自相不在這裡 對吧 自相不在這裡」、large-v3 聽到「志向不在這裡志向不在這裡」；Codex 的 large-v3 隔離短窗（initial_prompt=None、condition_on_previous_text=False）也辨出「對吧，志向不在這裡」兩次。兩個獨立稽核、三次解碼一致。",
+      "_note": "text 寫的是**套完 asr-fixes 之後**的字（自相不在這裡 → 志向不在這裡）——builder 是先修正再收斂。改了 fix 表就要同步改這裡，否則 fail-closed。"
+    }
+  ]
+}

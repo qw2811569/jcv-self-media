@@ -31,3 +31,6 @@
 /data/cas-outbox/
 /data/.cas-staging/
 /.tmp-fixtures/
+
+# 轉錄過程 log（產物，看完就沒用）
+*.transcribe.log
