@@ -177,7 +177,7 @@ describe('check-research-artifact-consistency', () => {
     // 「沒有 manifest」這個形狀，而它的 pipeline 現在預設拒絕執行
     // （跑起來會覆寫被歸檔的凍結產物）。判它紅等於要求修改凍結的歷史，
     // 而且會讓 #937 一合、main 的 verify-local 就紅在一支跟改動無關的 gate 上。
-    const legacy = 'docs/archive/2026-Q3/research/wafer-silicon/pipeline/verify_report.json'
+    const legacy = 'stock-reports/2026-07-19-wafer-silicon-sector/corpus/pipeline/verify_report.json'
     const file = writeJson(join(dir, 'legacy/verify_report.json'), { 6488: { ok: true } })
 
     const audit = auditReport(file, [], legacy)
@@ -191,7 +191,7 @@ describe('check-research-artifact-consistency', () => {
     // manifest 就靜默豁免——gate 等於不存在。
     const file = writeJson(join(dir, 'not-legacy/verify_report.json'), { 6488: { ok: true } })
 
-    const audit = auditReport(file, [], 'docs/research/brand-new/pipeline/verify_report.json')
+    const audit = auditReport(file, [], 'stock-reports/brand-new/corpus/pipeline/verify_report.json')
 
     expect(audit.problems.join(' ')).toMatch(/既沒有 provenance.validator_inputs/)
     expect(audit.problems.join(' '), '訊息要教人怎麼辦').toMatch(/LEGACY_REPORTS_WITHOUT_MANIFEST/)
@@ -210,10 +210,10 @@ describe('check-research-artifact-consistency', () => {
           encoding: 'utf8',
         })
       )
-      const reportDir = join(repo, 'docs/research/topic/pipeline')
+      const reportDir = join(repo, 'stock-reports/topic/corpus/pipeline')
       mkdirSync(reportDir, { recursive: true })
       writeJson(join(reportDir, 'verify_report.json'), {
-        provenance: { validator_inputs: { 'docs/research/topic/pipeline/missing.md': sha('x') } },
+        provenance: { validator_inputs: { 'stock-reports/topic/corpus/pipeline/missing.md': sha('x') } },
       })
       execFileSync('git', ['add', '-A'], { cwd: repo })
 
@@ -253,12 +253,10 @@ describe('check-research-artifact-consistency', () => {
       )
       // 唯一一份 report 是 legacy（沒 manifest，不紅）而且同目錄沒有 bridge
       // → `bad` 是 0、`totalChecked` 也是 0。舊版會印「通過」並 exit 0。
-      const reportDir = join(repo, 'docs/archive/2026-Q3/research/wafer-silicon/pipeline')
+      const reportDir = join(repo, 'stock-reports/2026-07-19-wafer-silicon-sector/corpus/pipeline')
       mkdirSync(reportDir, { recursive: true })
       writeJson(join(reportDir, 'verify_report.json'), { 6488: { ok: true } })
-      // `docs/research/` 必須存在，否則會先撞「找不到 docs/research/」那條早退
-      mkdirSync(join(repo, 'docs/research'), { recursive: true })
-      writeFileSync(join(repo, 'docs/research/INDEX.md'), '# seed\n')
+      // report 本身已讓 `stock-reports/` 非空，不另造無關 seed。
       execFileSync('git', ['add', '-A'], { cwd: repo })
 
       let status = 0
@@ -302,10 +300,10 @@ describe('check-research-artifact-consistency', () => {
       const via = join(repo, 'scripts/via-symlink.mjs')
       symlinkSync(real, via)
 
-      const reportDir = join(repo, 'docs/research/topic/pipeline')
+      const reportDir = join(repo, 'stock-reports/topic/corpus/pipeline')
       mkdirSync(reportDir, { recursive: true })
       writeJson(join(reportDir, 'verify_report.json'), {
-        provenance: { validator_inputs: { 'docs/research/topic/pipeline/missing.md': sha('x') } },
+        provenance: { validator_inputs: { 'stock-reports/topic/corpus/pipeline/missing.md': sha('x') } },
       })
       execFileSync('git', ['add', '-A'], { cwd: repo })
 
@@ -328,7 +326,7 @@ describe('check-research-artifact-consistency', () => {
     }
   })
 
-  it('掛在 verify:local:static 上，且掃描範圍涵蓋 archive', async () => {
+  it('掛在 verify:local:static 上，且掃描範圍涵蓋 legacy corpus', async () => {
     const pkg = JSON.parse(execFileSync('cat', [join(REPO, 'package.json')], { encoding: 'utf8' }))
     expect(pkg.scripts['check:research-artifact-consistency']).toBe(
       'node scripts/check-research-artifact-consistency.mjs'
@@ -338,13 +336,15 @@ describe('check-research-artifact-consistency', () => {
       'gate 存在但沒接上 static 鏈＝本機與 CI 都不會跑到'
     ).toContain('npm run check:research-artifact-consistency')
 
-    // 歸檔不等於退出守備範圍（團 2 PR D 的教訓：搬檔案讓 5 支 .py 靜默
-    // 掉出掃描集合）。
-    expect(REPORT_PATHSPEC).toContain('docs/archive/**/pipeline/verify_report.json')
+    // 歸檔不等於退出守備範圍；新家必須仍在 corpus pathspec 裡。
+    expect(REPORT_PATHSPEC).toContain('stock-reports/*/corpus/pipeline/verify_report.json')
 
     // 驗**實際掃到什麼**，不只驗 pathspec 字串在不在——
     // 在 return 加個 filter 就能讓上面那條仍綠而實際掃不到。
     const found = await trackedReports()
     expect(found.length, '掃描集合是空的＝pathspec 壞了').toBeGreaterThan(0)
+    expect(found).toContain(
+      'stock-reports/2026-07-19-wafer-silicon-sector/corpus/pipeline/verify_report.json'
+    )
   })
 })

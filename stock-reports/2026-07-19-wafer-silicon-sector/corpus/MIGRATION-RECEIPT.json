@@ -1,0 +1,301 @@
+{
+  "schema_version": "wafer-corpus-migration-receipt/v1",
+  "purpose": "portfolio-dashboard 的矽晶圓 legacy corpus 遷入 private jcv-self-media；原檔不刪。",
+  "source_repo": "github.com/qw2811569/portfolio-dashboard",
+  "source_worktree_head": "db98443981315a8a870aa974d4f103c5d19263db",
+  "source_worktree_status_sha256": "74bb5daa8aa6067b953a503db73f58a1ac623e2232ae3bedd1e09d4fd8ffa432",
+  "source_pr_replaced": {
+    "number": 921,
+    "head_sha": "bac380acf6e81bd7cecdc97a9a2a95d19d9c2e8f",
+    "url": "https://github.com/qw2811569/portfolio-dashboard/pull/921"
+  },
+  "destination_repo": "github.com/qw2811569/jcv-self-media",
+  "migrated_at": "2026-08-07（星期五）",
+  "file_count": 22,
+  "byte_identical_count": 10,
+  "regenerated_count": 12,
+  "generator": "research/scripts/migrations/regenerate_wafer_legacy_fixture.py",
+  "regeneration_command": "python3 research/scripts/migrations/regenerate_wafer_legacy_fixture.py --source-root \"$PORTFOLIO_DASHBOARD_ROOT\"",
+  "legacy_contract": {
+    "validator_expected_exit": 1,
+    "observed_validator_summary": "ledger: FAIL (394)",
+    "required_failure_marker": "sources.md 需恰一行 anchored `ledger_count: N`",
+    "python_guard_expected_exit": 2
+  },
+  "required_path_rewrites": [
+    {
+      "file": "pipeline/tiandi_bands.mjs",
+      "binding": "valuation engine",
+      "env": "PODCAST_VALUATION_MJS"
+    },
+    {
+      "file": "pipeline/tiandi_bands.mjs",
+      "binding": "raw data directory",
+      "env": "WAFER_DATA_DIR"
+    },
+    {
+      "file": "pipeline/river7y.mjs",
+      "binding": "raw data directory",
+      "env": "WAFER_DATA_DIR"
+    },
+    {
+      "file": "pipeline/tiandi_forward.mjs",
+      "binding": "raw data directory",
+      "env": "WAFER_DATA_DIR"
+    },
+    {
+      "file": "pipeline/tiandi_forward.mjs",
+      "binding": "analysis input",
+      "env": "WAFER_ANALYSIS_JSON"
+    },
+    {
+      "file": "pipeline/fetch_finmind.py",
+      "binding": "FinMind env file",
+      "env": "FINMIND_ENV_FILE"
+    }
+  ],
+  "additional_portability_fix": {
+    "file": "pipeline/verify_models.py",
+    "binding": "machine-local DCF validator under a home-directory plugin cache",
+    "env": "DCF_VALIDATE_SCRIPT"
+  },
+  "xlsx_audit": [
+    {
+      "file": "stock-reports/2026-07-19-wafer-silicon-sector/corpus/comps/矽晶圓四檔_Comps_2026-07-19.xlsx",
+      "external_parts": [],
+      "path_binding_hits": []
+    },
+    {
+      "file": "stock-reports/2026-07-19-wafer-silicon-sector/corpus/dcf/3532_台勝科_DCF_Model_2026-07-19.xlsx",
+      "external_parts": [],
+      "path_binding_hits": []
+    },
+    {
+      "file": "stock-reports/2026-07-19-wafer-silicon-sector/corpus/dcf/5483_中美晶_DCF_Model_2026-07-19.xlsx",
+      "external_parts": [],
+      "path_binding_hits": []
+    },
+    {
+      "file": "stock-reports/2026-07-19-wafer-silicon-sector/corpus/dcf/6182_合晶_DCF_Model_2026-07-19.xlsx",
+      "external_parts": [],
+      "path_binding_hits": []
+    },
+    {
+      "file": "stock-reports/2026-07-19-wafer-silicon-sector/corpus/dcf/6488_環球晶_DCF_Model_2026-07-19.xlsx",
+      "external_parts": [],
+      "path_binding_hits": []
+    }
+  ],
+  "files": [
+    {
+      "src": "docs/research/wafer-silicon/INDEX.md",
+      "dst": "stock-reports/2026-07-19-wafer-silicon-sector/corpus/INDEX.md",
+      "source_sha256": "76679916cff35d7f8de00dd1593c2e202d5ec61de646f8a3b7c83ab549752422",
+      "destination_sha256": "e6c2628d631d6eaa76be96535ec9acba9d4097f933d625928d9a1d17b89121b2",
+      "source_bytes": 6004,
+      "destination_bytes": 6689,
+      "status": "regenerated",
+      "regeneration_command": "python3 research/scripts/migrations/regenerate_wafer_legacy_fixture.py --source-root \"$PORTFOLIO_DASHBOARD_ROOT\""
+    },
+    {
+      "src": "docs/research/wafer-silicon/SKILLS-PLAYBOOK.md",
+      "dst": "stock-reports/2026-07-19-wafer-silicon-sector/corpus/SKILLS-PLAYBOOK.md",
+      "source_sha256": "fe49352a8c19928b050184ef3ce855075002d0bd6a0fafc7f2c1e9d9e9e603d5",
+      "destination_sha256": "b0fd5041b88b291cd07b77abbcc4f654dfd397e1d0ffda9895ecaf233c73990b",
+      "source_bytes": 4815,
+      "destination_bytes": 5104,
+      "status": "regenerated",
+      "regeneration_command": "python3 research/scripts/migrations/regenerate_wafer_legacy_fixture.py --source-root \"$PORTFOLIO_DASHBOARD_ROOT\""
+    },
+    {
+      "src": "docs/research/wafer-silicon/chips-momentum.md",
+      "dst": "stock-reports/2026-07-19-wafer-silicon-sector/corpus/chips-momentum.md",
+      "source_sha256": "e555978d9625e07c0038b23435b8672b863530c62e4c5830340fbbf57d441605",
+      "destination_sha256": "d811adcde364f6ee0d90d6303815507210b1f4b26b0b3e953d80abec1b2268ba",
+      "source_bytes": 3750,
+      "destination_bytes": 3734,
+      "status": "regenerated",
+      "regeneration_command": "python3 research/scripts/migrations/regenerate_wafer_legacy_fixture.py --source-root \"$PORTFOLIO_DASHBOARD_ROOT\""
+    },
+    {
+      "src": "docs/research/wafer-silicon/comps/矽晶圓四檔_Comps_2026-07-19.xlsx",
+      "dst": "stock-reports/2026-07-19-wafer-silicon-sector/corpus/comps/矽晶圓四檔_Comps_2026-07-19.xlsx",
+      "source_sha256": "851b641f9f8ebe0e03fdde167142cbe8a691b955287b60c6fb6923d3723a7d05",
+      "destination_sha256": "851b641f9f8ebe0e03fdde167142cbe8a691b955287b60c6fb6923d3723a7d05",
+      "source_bytes": 10751,
+      "destination_bytes": 10751,
+      "status": "byte-identical"
+    },
+    {
+      "src": "docs/research/wafer-silicon/dcf/3532_台勝科_DCF_Model_2026-07-19.xlsx",
+      "dst": "stock-reports/2026-07-19-wafer-silicon-sector/corpus/dcf/3532_台勝科_DCF_Model_2026-07-19.xlsx",
+      "source_sha256": "b8784ed2d954b9918ee0f1a691685ef13aad9aedd94b4b408cf8e37bf33b3260",
+      "destination_sha256": "b8784ed2d954b9918ee0f1a691685ef13aad9aedd94b4b408cf8e37bf33b3260",
+      "source_bytes": 19623,
+      "destination_bytes": 19623,
+      "status": "byte-identical"
+    },
+    {
+      "src": "docs/research/wafer-silicon/dcf/5483_中美晶_DCF_Model_2026-07-19.xlsx",
+      "dst": "stock-reports/2026-07-19-wafer-silicon-sector/corpus/dcf/5483_中美晶_DCF_Model_2026-07-19.xlsx",
+      "source_sha256": "915b0e3564d6eb8ed1809a4201abc3a15b4a765f85a22dc898081f6cc812c6f1",
+      "destination_sha256": "915b0e3564d6eb8ed1809a4201abc3a15b4a765f85a22dc898081f6cc812c6f1",
+      "source_bytes": 19743,
+      "destination_bytes": 19743,
+      "status": "byte-identical"
+    },
+    {
+      "src": "docs/research/wafer-silicon/dcf/6182_合晶_DCF_Model_2026-07-19.xlsx",
+      "dst": "stock-reports/2026-07-19-wafer-silicon-sector/corpus/dcf/6182_合晶_DCF_Model_2026-07-19.xlsx",
+      "source_sha256": "1850273eba024285c801449598389f9662d0f932acab3d44cc0e764a30f47f3c",
+      "destination_sha256": "1850273eba024285c801449598389f9662d0f932acab3d44cc0e764a30f47f3c",
+      "source_bytes": 19691,
+      "destination_bytes": 19691,
+      "status": "byte-identical"
+    },
+    {
+      "src": "docs/research/wafer-silicon/dcf/6488_環球晶_DCF_Model_2026-07-19.xlsx",
+      "dst": "stock-reports/2026-07-19-wafer-silicon-sector/corpus/dcf/6488_環球晶_DCF_Model_2026-07-19.xlsx",
+      "source_sha256": "85ff7d4f6fb674af8d66e319e64d6e72dce58d22f1cab138631525818a47e4e5",
+      "destination_sha256": "85ff7d4f6fb674af8d66e319e64d6e72dce58d22f1cab138631525818a47e4e5",
+      "source_bytes": 19744,
+      "destination_bytes": 19744,
+      "status": "byte-identical"
+    },
+    {
+      "src": "docs/research/wafer-silicon/pipeline/analysis.json",
+      "dst": "stock-reports/2026-07-19-wafer-silicon-sector/corpus/pipeline/analysis.json",
+      "source_sha256": "10dd203ee8255221c2b4b62aa483bbadd64c7ee6d8a01e482fbfc7d733372fca",
+      "destination_sha256": "10dd203ee8255221c2b4b62aa483bbadd64c7ee6d8a01e482fbfc7d733372fca",
+      "source_bytes": 17729,
+      "destination_bytes": 17729,
+      "status": "byte-identical"
+    },
+    {
+      "src": "docs/research/wafer-silicon/pipeline/build_comps.py",
+      "dst": "stock-reports/2026-07-19-wafer-silicon-sector/corpus/pipeline/build_comps.py",
+      "source_sha256": "1818bc53be4c145f3253ecd3b1336350d861bd47f50351ea3cdc11fab5e3894e",
+      "destination_sha256": "d44313408ec62b518fbdf5f4c137d4bee1c04ce6d827f2db94be2c98cab03f7e",
+      "source_bytes": 10302,
+      "destination_bytes": 10613,
+      "status": "regenerated",
+      "regeneration_command": "python3 research/scripts/migrations/regenerate_wafer_legacy_fixture.py --source-root \"$PORTFOLIO_DASHBOARD_ROOT\""
+    },
+    {
+      "src": "docs/research/wafer-silicon/pipeline/build_models.py",
+      "dst": "stock-reports/2026-07-19-wafer-silicon-sector/corpus/pipeline/build_models.py",
+      "source_sha256": "65a73d840087cddeb2ee3c6497415bef0f49ae2b746abe79888c427c8f2e8e90",
+      "destination_sha256": "996b707710f7666d06b0c8856ce34a9210fbd1d4b9753f1f33c214b0779fd4e3",
+      "source_bytes": 28719,
+      "destination_bytes": 29030,
+      "status": "regenerated",
+      "regeneration_command": "python3 research/scripts/migrations/regenerate_wafer_legacy_fixture.py --source-root \"$PORTFOLIO_DASHBOARD_ROOT\""
+    },
+    {
+      "src": "docs/research/wafer-silicon/pipeline/fetch_finmind.py",
+      "dst": "stock-reports/2026-07-19-wafer-silicon-sector/corpus/pipeline/fetch_finmind.py",
+      "source_sha256": "698b336a6eafa29db6724175ffda26302a70fa8ebe92729b76760db3ad2833cd",
+      "destination_sha256": "8df7fb1526a68ff9c1fd6c13505d1b3c6c082037e895232b58aad57fde0898a5",
+      "source_bytes": 3169,
+      "destination_bytes": 3630,
+      "status": "regenerated",
+      "regeneration_command": "python3 research/scripts/migrations/regenerate_wafer_legacy_fixture.py --source-root \"$PORTFOLIO_DASHBOARD_ROOT\""
+    },
+    {
+      "src": "docs/research/wafer-silicon/pipeline/prep_data.py",
+      "dst": "stock-reports/2026-07-19-wafer-silicon-sector/corpus/pipeline/prep_data.py",
+      "source_sha256": "47a9d0d937ea10369e065284585a3ddccd7bcc0e1ac41aa7d4037ef3f7e5e769",
+      "destination_sha256": "cfcb09de2a62ce22b7642f85830b33cf2a5e60dde3aa1791ff6c42f3b06b2f5f",
+      "source_bytes": 11546,
+      "destination_bytes": 11857,
+      "status": "regenerated",
+      "regeneration_command": "python3 research/scripts/migrations/regenerate_wafer_legacy_fixture.py --source-root \"$PORTFOLIO_DASHBOARD_ROOT\""
+    },
+    {
+      "src": "docs/research/wafer-silicon/pipeline/river7y.mjs",
+      "dst": "stock-reports/2026-07-19-wafer-silicon-sector/corpus/pipeline/river7y.mjs",
+      "source_sha256": "ad2183f644d1e7a787c1633bebfd1f63ffc83412b3cceaee7f9bc57b417b1196",
+      "destination_sha256": "3c4d075140fb6ea788f7be39b58ec534b309076331a6538d4f40b87205fbdb09",
+      "source_bytes": 2793,
+      "destination_bytes": 2911,
+      "status": "regenerated",
+      "regeneration_command": "python3 research/scripts/migrations/regenerate_wafer_legacy_fixture.py --source-root \"$PORTFOLIO_DASHBOARD_ROOT\""
+    },
+    {
+      "src": "docs/research/wafer-silicon/pipeline/sources.jsonl",
+      "dst": "stock-reports/2026-07-19-wafer-silicon-sector/corpus/pipeline/sources.jsonl",
+      "source_sha256": "d2e178b59923d28875d84ffd62c22f7e72671be7ee1ce632dd626a5bdee8aba4",
+      "destination_sha256": "d2e178b59923d28875d84ffd62c22f7e72671be7ee1ce632dd626a5bdee8aba4",
+      "source_bytes": 96011,
+      "destination_bytes": 96011,
+      "status": "byte-identical"
+    },
+    {
+      "src": "docs/research/wafer-silicon/pipeline/sources.md",
+      "dst": "stock-reports/2026-07-19-wafer-silicon-sector/corpus/pipeline/sources.md",
+      "source_sha256": "eeb4d4dcd7f44c3ca3241be57668525485ed1042a7eb1d102165d4128c236d21",
+      "destination_sha256": "eeb4d4dcd7f44c3ca3241be57668525485ed1042a7eb1d102165d4128c236d21",
+      "source_bytes": 32889,
+      "destination_bytes": 32889,
+      "status": "byte-identical"
+    },
+    {
+      "src": "docs/research/wafer-silicon/pipeline/tiandi_bands.mjs",
+      "dst": "stock-reports/2026-07-19-wafer-silicon-sector/corpus/pipeline/tiandi_bands.mjs",
+      "source_sha256": "7af79958d2b31035cb937ccb92d1e3c0dfeec256e09639d26501d94593694173",
+      "destination_sha256": "3e44ca1ae6e1c021c79df4d5c18de2277f7895d1dc93800074de230d10a8b775",
+      "source_bytes": 3619,
+      "destination_bytes": 3957,
+      "status": "regenerated",
+      "regeneration_command": "python3 research/scripts/migrations/regenerate_wafer_legacy_fixture.py --source-root \"$PORTFOLIO_DASHBOARD_ROOT\""
+    },
+    {
+      "src": "docs/research/wafer-silicon/pipeline/tiandi_forward.mjs",
+      "dst": "stock-reports/2026-07-19-wafer-silicon-sector/corpus/pipeline/tiandi_forward.mjs",
+      "source_sha256": "b8553d7068d3dce9c1af18c3ca0f67f7ac6a030aa0d5c31412b2b523c31f2418",
+      "destination_sha256": "65f4f713e0a902ba9ad31f308c56130ed9609dab1eb85d6971caaa4e82a7930a",
+      "source_bytes": 3076,
+      "destination_bytes": 3160,
+      "status": "regenerated",
+      "regeneration_command": "python3 research/scripts/migrations/regenerate_wafer_legacy_fixture.py --source-root \"$PORTFOLIO_DASHBOARD_ROOT\""
+    },
+    {
+      "src": "docs/research/wafer-silicon/pipeline/verify_models.py",
+      "dst": "stock-reports/2026-07-19-wafer-silicon-sector/corpus/pipeline/verify_models.py",
+      "source_sha256": "1081859213934af9606033c5fa9c6c7de1599f12fd03d05d1160415e685aa15f",
+      "destination_sha256": "f70c2d3ab8c25d6c829ce73af9b45f21effbc1cb3decffe15f9bd8cf4188a14f",
+      "source_bytes": 7997,
+      "destination_bytes": 8285,
+      "status": "regenerated",
+      "regeneration_command": "python3 research/scripts/migrations/regenerate_wafer_legacy_fixture.py --source-root \"$PORTFOLIO_DASHBOARD_ROOT\""
+    },
+    {
+      "src": "docs/research/wafer-silicon/pipeline/verify_report.json",
+      "dst": "stock-reports/2026-07-19-wafer-silicon-sector/corpus/pipeline/verify_report.json",
+      "source_sha256": "ed82b1686ebcba43fb443b9cee5bbc0460ab41a4d32a6ab3b3f55406678c9caa",
+      "destination_sha256": "ed82b1686ebcba43fb443b9cee5bbc0460ab41a4d32a6ab3b3f55406678c9caa",
+      "source_bytes": 4370,
+      "destination_bytes": 4370,
+      "status": "byte-identical"
+    },
+    {
+      "src": "docs/research/wafer-silicon/premium-decomposition.md",
+      "dst": "stock-reports/2026-07-19-wafer-silicon-sector/corpus/premium-decomposition.md",
+      "source_sha256": "42591cb65c590b285ba1ed00e130c991b6958058a27d667a100e50f1c7f3f277",
+      "destination_sha256": "df8e2811431f736abebda7f6ee055b7669e1107b69e67b43f38310f6802f5a17",
+      "source_bytes": 4289,
+      "destination_bytes": 4273,
+      "status": "regenerated",
+      "regeneration_command": "python3 research/scripts/migrations/regenerate_wafer_legacy_fixture.py --source-root \"$PORTFOLIO_DASHBOARD_ROOT\""
+    },
+    {
+      "src": "docs/research/wafer-silicon/sector-overview.md",
+      "dst": "stock-reports/2026-07-19-wafer-silicon-sector/corpus/sector-overview.md",
+      "source_sha256": "0f163864340ed96e0cb1f69963925459085edc403fb2304e2120e45284e89de2",
+      "destination_sha256": "0f163864340ed96e0cb1f69963925459085edc403fb2304e2120e45284e89de2",
+      "source_bytes": 24061,
+      "destination_bytes": 24061,
+      "status": "byte-identical"
+    }
+  ]
+}

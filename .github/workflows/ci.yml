@@ -67,7 +67,7 @@ jobs:
       # 本 repo 即將承接主 repo 搬過來的 research gate，這種 vacuous pass 特別危險。
       # 研究 corpus 的 gate。2026-08-05 隨 corpus 從 portfolio-dashboard 搬來。
       # 這一步**不得加 if:**：它驗的是本 repo 的 corpus，沒有理由條件執行。
-      - name: 'verify:research (corpus gate 五支)'
+      - name: 'verify:research (一般 corpus gates + wafer legacy expected-fail witness)'
         run: npm run verify:research
 
       # 為什麼要數：那兩支 mjs gate 的 pathspec 是寫死的，搬家時就已經踩過一次

@@ -56,7 +56,6 @@ const execFileAsync = promisify(execFile)
 export const REPORT_PATHSPEC = Object.freeze([
   'stock-reports/*/corpus/pipeline/verify_report.json',
   'stock-reports/**/corpus/pipeline/verify_report.json',
-  'docs/archive/**/pipeline/verify_report.json',
 ])
 
 /** @param {string} file */
@@ -145,7 +144,7 @@ export function auditReport(reportFile, siblingFiles, repoRelative = reportFile)
   } else if (LEGACY_REPORTS_WITHOUT_MANIFEST.has(repoRelative)) {
     // 這道 contract 上線**之前**就存在的產出物。它們的 verifier 當年沒有寫
     // manifest，而它們是歸檔的凍結歷史——重跑會覆寫被歸檔的東西
-    // （見 `docs/archive/2026-Q3/research/wafer-silicon/pipeline/_archived.py`）。
+    // （見 `stock-reports/2026-07-19-wafer-silicon-sector/corpus/pipeline/_archived.py`）。
     // 對它們判紅等於要求「修改凍結的歷史」，所以列為 unverifiable。
     unverifiable.push(`${reportFile}: 這道 contract 上線前的產出物，沒有 manifest 可比`)
   } else {
@@ -200,7 +199,7 @@ export function auditReport(reportFile, siblingFiles, repoRelative = reportFile)
  * @type {ReadonlySet<string>}
  */
 const LEGACY_REPORTS_WITHOUT_MANIFEST = new Set([
-  'docs/archive/2026-Q3/research/wafer-silicon/pipeline/verify_report.json',
+  'stock-reports/2026-07-19-wafer-silicon-sector/corpus/pipeline/verify_report.json',
 ])
 
 /** @param {readonly string[]} pathspec */
