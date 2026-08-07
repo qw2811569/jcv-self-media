@@ -13,12 +13,13 @@
     "install:browsers": "playwright install chromium",
     "check:research-reviews": "node research/scripts/check-research-reviews.mjs",
     "check:research-artifact-consistency": "node research/scripts/check-research-artifact-consistency.mjs",
-    "test:research-python": "python3 research/scripts/research/test_validate_ledger.py && python3 research/scripts/research/test_report_guard.py && python3 research/scripts/research/test_check_module_names.py && python3 research/scripts/research/test_module_names_differential.py && python3 research/scripts/research/test_check_publication_contract.py && python3 research/scripts/research/test_output_sink.py && python3 research/scripts/research/test_validator_result.py && python3 research/scripts/research/test_publication_seam_checker.py",
+    "test:research-python": "python3 research/scripts/research/test_validate_ledger.py && python3 research/scripts/research/test_report_guard.py && python3 research/scripts/research/test_check_module_names.py && python3 research/scripts/research/test_module_names_differential.py && python3 research/scripts/research/test_check_publication_contract.py && python3 research/scripts/research/test_output_sink.py && python3 research/scripts/research/test_validator_result.py && python3 research/scripts/research/test_publication_seam_checker.py && python3 research/scripts/research/test_input_freshness.py",
     "check:research-module-names": "python3 research/scripts/research/check_module_names.py",
     "check:research-publication-contract": "python3 research/scripts/research/check_publication_contract.py",
     "check:research-publication-seam": "python3 research/scripts/research/check_publication_seam.py",
+    "check:research-input-freshness": "python3 research/scripts/research/check_input_freshness.py",
     "test:wafer-legacy": "python3 research/scripts/research/test_wafer_legacy_fixture.py",
-    "verify:research": "npm run check:research-reviews && npm run check:research-artifact-consistency && npm run check:research-module-names && npm run check:research-publication-contract && npm run check:research-publication-seam && npm run test:research-python && npm run test:wafer-legacy"
+    "verify:research": "npm run check:research-reviews && npm run check:research-artifact-consistency && npm run check:research-module-names && npm run check:research-publication-contract && npm run check:research-publication-seam && npm run test:research-python && npm run test:wafer-legacy && npm run check:research-input-freshness"
   },
   "dependencies": {
     "ajv": "^8.20.0",
