@@ -7,6 +7,7 @@
     "node": ">=22"
   },
   "scripts": {
+    "pr:merge": "node \"${PORTFOLIO_DASHBOARD_ROOT:-../..}/scripts/merge-pr.mjs\" --repo qw2811569/jcv-self-media",
     "test": "node --test podcast/tools/lib/*.test.mjs podcast/tools/*.test.mjs",
     "test:browser": "node --test podcast/tools/browser/*.test.mjs",
     "install:browsers": "playwright install chromium",
