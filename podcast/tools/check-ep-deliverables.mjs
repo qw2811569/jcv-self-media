@@ -275,6 +275,27 @@ function validateDraft(text) {
     )
   } else ok('draft 固定三段 heading 齊且有序')
 
+  // 三個標題存在＋有序，不代表那一段裝的是對的東西。EP44 把第一段寫成開獎、
+  // 大盤週報整段漏掉，這關照樣綠——因為主題契約以前只活在上一集的稿裡，
+  // 每開一集就要有人翻舊檔還原。契約現在寫在 manifest 的 segment_contract。
+  const segContract = manifest?.segment_contract
+  if (Array.isArray(segContract) && segContract.length && segmentsValid) {
+    for (const rule of segContract) {
+      const idx = segmentPositions[rule.n - 1]?.[0]
+      const headingLine = idx == null ? '' : publicLines[idx]
+      const hit = (rule.must_include || []).some((kw) => headingLine.includes(kw))
+      if (!hit) {
+        bad(
+          `draft 第${'一二三'[rule.n - 1]}段主題不符 ${slot} 契約：需含「${(rule.must_include || []).join('／')}」` +
+            `（${rule.note}），實為「${headingLine.replace(/^#+\s*/, '').trim() || '（空）'}」`
+        )
+      }
+    }
+    ok('draft 三段主題已對集型契約逐段驗過')
+  } else if (!segContract && manifestRequired) {
+    bad('manifest 缺 segment_contract — 段落主題無人把關（從 tools/ep-deliverables.<slot>.template.json 補）')
+  }
+
   const clipStart = /^##\s+🎬\s*短影片\s*#(\d+)｜.+｜\s*$/
   const clipEnd = /^##\s+這裡結束(?:（[^\n]*）)?\s*$/
   const clipNumbers = []
