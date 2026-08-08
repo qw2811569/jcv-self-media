@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "topic": "ase-3711",
+  "policy": "Tracked snapshots are the byte-canonical recovery source. A later FinMind refetch is an audit/refresh operation and may include provider revisions.",
+  "endpoint": "https://api.finmindtrade.com/api/v4/data",
+  "files": [
+    {
+      "path": "raw/3711_balance.json",
+      "bytes": 303518,
+      "sha256": "808ad5e254392b6f8440e227403a01547eea390c07d6d0542c86653445f8cba9",
+      "consumers": ["prep_data.py"],
+      "source": {"provider": "FinMind", "dataset": "TaiwanStockBalanceSheet", "data_id": "3711", "start_date": "2020-01-01", "end_date": null}
+    },
+    {
+      "path": "raw/3711_cashflow.json",
+      "bytes": 94406,
+      "sha256": "6e3ece7ecaa4e03c360f2e73b931b59e3f9fd5dcfe7ac765439521b180546884",
+      "consumers": ["prep_data.py"],
+      "source": {"provider": "FinMind", "dataset": "TaiwanStockCashFlowsStatement", "data_id": "3711", "start_date": "2020-01-01", "end_date": null}
+    },
+    {
+      "path": "raw/3711_income.json",
+      "bytes": 58497,
+      "sha256": "1e97f46d1ebb5ff08620b20bf52426226029675b9ab88ac6a29a3bb0eedfba6a",
+      "consumers": ["prep_data.py"],
+      "source": {"provider": "FinMind", "dataset": "TaiwanStockFinancialStatements", "data_id": "3711", "start_date": "2020-01-01", "end_date": null}
+    },
+    {
+      "path": "raw/3711_monthrev.json",
+      "bytes": 11919,
+      "sha256": "5b94754f9c8781c2ef6af0b5bcfbcc5051750a6e3302f20bc22d5f1f4a451888",
+      "consumers": ["prep_data.py", "build_tiandi_3711.mjs"],
+      "source": {"provider": "FinMind", "dataset": "TaiwanStockMonthRevenue", "data_id": "3711", "start_date": "2020-01-01", "end_date": null}
+    },
+    {
+      "path": "raw/3711_monthrev_old.json",
+      "bytes": 8404,
+      "sha256": "f76a78ab4e1327384a45883ded6fcf0278218f7b4f1c94ca15990f24e783541e",
+      "consumers": ["build_tiandi_3711.mjs"],
+      "source": {"provider": "FinMind", "dataset": "TaiwanStockMonthRevenue", "data_id": "3711", "query_status": "legacy parameters unavailable; exact snapshot tracked", "observed_first": "2018-05", "observed_last": "2022-12"}
+    },
+    {
+      "path": "raw/3711_per.json",
+      "bytes": 1136,
+      "sha256": "8ac373e291a8709e46fd0594c3429dfba51aaf4963567b03bf8d5cf534c48e28",
+      "consumers": ["build_tiandi_3711.mjs"],
+      "source": {"provider": "FinMind", "dataset": "TaiwanStockPER", "data_id": "3711", "start_date": "2026-07-01", "end_date": "2026-07-18"}
+    },
+    {
+      "path": "raw/3711_per_old.json",
+      "bytes": 108138,
+      "sha256": "e239a5c5e4a025ed99b0236ead131477f18501c75a8b713c0e19aa20a729182b",
+      "consumers": ["build_tiandi_3711.mjs"],
+      "source": {"provider": "FinMind", "dataset": "TaiwanStockPER", "data_id": "3711", "query_status": "legacy parameters unavailable; exact snapshot tracked", "observed_first": "2018-04-30(Mon)", "observed_last": "2022-12-30(Fri)"}
+    },
+    {
+      "path": "raw/3711_price.json",
+      "bytes": 149132,
+      "sha256": "e040992e5615caa2f6036c5da06821d05cf0251f68c77f94392b9e9e0d47a068",
+      "consumers": ["prep_data.py", "build_tiandi_3711.mjs"],
+      "source": {"provider": "FinMind", "dataset": "TaiwanStockPrice", "data_id": "3711", "start_date": "2023-07-01", "end_date": "2026-07-18"}
+    },
+    {
+      "path": "raw/3711_price_old.json",
+      "bytes": 226999,
+      "sha256": "6f2bb74d686a1656c29260a2418e35e7344f94bbf32b2a847cb9fc7836a491d8",
+      "consumers": ["build_tiandi_3711.mjs"],
+      "source": {"provider": "FinMind", "dataset": "TaiwanStockPrice", "data_id": "3711", "query_status": "legacy parameters unavailable; exact snapshot tracked", "observed_first": "2018-04-30(Mon)", "observed_last": "2022-12-30(Fri)"}
+    },
+    {
+      "path": "raw/TAIEX_price.json",
+      "bytes": 165083,
+      "sha256": "5642561c99d98a9c295dd31891c4caaec2cea11f3f2893081876bf7ffcb47949",
+      "consumers": ["prep_data.py"],
+      "source": {"provider": "FinMind", "dataset": "TaiwanStockPrice", "data_id": "TAIEX", "start_date": "2023-07-01", "end_date": "2026-07-18"}
+    }
+  ]
+}

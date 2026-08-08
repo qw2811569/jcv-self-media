@@ -23,9 +23,7 @@
 Canonical 重跑命令：
 
 ```bash
-node docs/research/ase-3711/pipeline/build_tiandi_3711.mjs \
-  --data-dir .tmp/ase-3711-data/data
-npx vitest run tests/lib/podcast-valuation.test.mjs
+node stock-reports/2026-07-20-ase-3711/corpus/pipeline/build_tiandi_3711.mjs
 ```
 
 產生器直接引用 `scripts/lib/podcast-valuation.mjs` 做 P/S parity；`tiandi_3711.json` 已落 `generator`、完整命令、六份 raw input＋corporate-action snapshot 的 SHA-256、selector、expected／actual、`missing_months`、選中觀測與 corporate-action audit。實際缺月是 **2023-01 至 2023-06** 六個月，不是 2019 資料縫。82／88 是河流觀測數；PE 歷史樣本另計，不得混稱。

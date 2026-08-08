@@ -133,7 +133,7 @@ for key, current in current_hashes.items():
 # 各寫一遍，實測只有 C 被硬化過，B 沒有）。
 # 原本的 `report[name]["status"]` 缺欄位時是 KeyError——會擋，但訊息沒說是什麼問題；
 # 而且只看頂層四個 status，巢狀在 list 裡的 FAIL 看不到。
-sys.path.insert(0, str(vm.REPO / "scripts" / "research"))
+sys.path.insert(0, str(vm.REPO / "research" / "scripts" / "research"))
 from report_guard import (  # noqa: E402
     ReportRejected,
     assert_all_finite,
@@ -167,7 +167,7 @@ for case, expected in (("Bear", bear_result), ("Base", base_result), ("Bull", bu
         raise SystemExit(f"FAIL: {error}")
 
 output = {
-    "generator": "docs/research/innolux-3481/pipeline/build_premium_bridge_3481.py",
+    "generator": "stock-reports/2026-07-22-innolux-3481/corpus/pipeline/build_premium_bridge_3481.py",
     "method": "one-at-a-time swap of each Bull parameter group onto Base, shared Python core with verify_models_3481.py; raw-precision deltas, fail-closed parity + key-set check",
     "input_manifest": {
         "workbook_sha256": digest(vm.BOOK),

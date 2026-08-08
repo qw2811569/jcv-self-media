@@ -93,7 +93,7 @@ test('research corpus gate 有接進 CI，且沒被 if: 關掉', () => {
   assert.doesNotMatch(block, /continue-on-error/, 'verify:research 帶了 continue-on-error')
 })
 
-test('package.json 的 verify:research 涵蓋七支 gate', () => {
+test('package.json 的 verify:research 涵蓋全部 research gate', () => {
   // 只斷言 workflow 有呼叫 verify:research 不夠——把其中一支從那條 chain 拿掉，
   // workflow 仍會綠。所以另外釘住它實際跑什麼。
   const pkg = JSON.parse(readFileSync(path.join(repoRoot, 'package.json'), 'utf8'))
@@ -106,6 +106,7 @@ test('package.json 的 verify:research 涵蓋七支 gate', () => {
     'check:research-publication-seam',
     'check:research-input-freshness',
     'check:research-recompute-parity',
+    'check:research-raw-inputs',
     'test:research-python',
   ]) {
     assert.ok(chain.includes(gate), `verify:research 少了 ${gate}`)

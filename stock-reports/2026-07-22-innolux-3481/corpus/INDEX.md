@@ -14,7 +14,9 @@
 | [chips-momentum.md](./chips-momentum.md) | P6 |
 | PDF 12 頁 —— 成品在**獨立的 self-media repo** `stock-reports/2026-07-22-innolux-3481/exports/`，不在本 repo（原本的相對連結是死鏈）；另有桌面副本 | P8 |
 
-**審修軌跡**：`docs/research/innolux-3481/reviews.md`（Round 0-12，已隨研究進版控）——**append-only 歷史軌跡，不是交付物**：舊輪次照原樣保留（含當時的裸日期與數字），依 PLAYBOOK 紀律 #4 排除在 `--dates` gate 之外；已知洩漏的本機路徑就地遮蔽為 `<LOCAL_HOME>/`（遮蔽洩漏物不算竄改紀錄，且不改行數）。這段寫在這裡而不是寫進 reviews.md 檔頭——插行會把整份行號往下推，而該檔內部大量用 `:NNN` 互相引用。· **原始資料**：`.tmp/innolux-3481-data/data/`（**未進版控**，暫存區隨時可能被清理；fresh clone 跑不了 pipeline，可稽核的來源以 `pipeline/sources.jsonl` 為準）（FinMind 16 檔＋comps 快照，2026-07-21（星期二）抓）＋TWSE/MOPS/114 年報一手（見 coverage 抓取紀錄）
+**審修軌跡**：[`reviews.md`](./reviews.md)（Round 0-12，已隨研究進版控）——**append-only 歷史軌跡，不是交付物**：舊輪次照原樣保留（含當時的裸日期與數字），依 PLAYBOOK 紀律 #4 排除在 `--dates` gate 之外；已知洩漏的本機路徑就地遮蔽為 `<LOCAL_HOME>/`（遮蔽洩漏物不算竄改紀錄，且不改行數）。這段寫在這裡而不是寫進 reviews.md 檔頭——插行會把整份行號往下推，而該檔內部大量用 `:NNN` 互相引用。· **原始資料**：producer 實際讀取的 7 份 FinMind snapshot 已版控於 `pipeline/raw/`，SHA、查詢口徑與 consumer 見 `pipeline/raw-inputs.lock.json`；TWSE/MOPS/114 年報一手來源見 coverage 抓取紀錄。
+
+重跑 validator：`python3 research/scripts/research/validate_ledger.py stock-reports/2026-07-22-innolux-3481/corpus`。完整 producer 順序與 Python 3.9.6 建置見 [`research/REPRODUCIBILITY.md`](../../../research/REPRODUCIBILITY.md)。
 
 **開案錨點**：收盤 50.7（2026-07-21（星期二））· PER 460.91（PE 尺失效 ⇒ P/S proxy）· PBR 1.79 · 三次現金減資（2022／2023／2024）· More than Panel 雙軌轉型（FOPLP＋CarUX）＋南科廠房變現。
 

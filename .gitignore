@@ -5,3 +5,8 @@
 
 # npm 安裝產物，不進版控（瀏覽器 binary 另外落在 OS cache，不在這裡）
 node_modules/
+
+# Python 執行產物；research producer 可重跑，cache 不進版控。
+__pycache__/
+*.pyc
+.venv-research/

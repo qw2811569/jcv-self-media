@@ -167,7 +167,15 @@ export function auditReport(reportFile, siblingFiles, repoRelative = reportFile)
     } catch {
       continue
     }
-    const declared = doc?.input_manifest?.verify_report_sha256
+    const nested = doc?.input_manifest?.verify_report_sha256
+    const topLevel = doc?.verify_report_sha256
+    if (typeof nested === 'string' && typeof topLevel === 'string' && nested !== topLevel) {
+      sawBridge = true
+      checked += 1
+      problems.push(`${sibling} 的 top-level 與 input_manifest.verify_report_sha256 互相衝突`)
+      continue
+    }
+    const declared = typeof nested === 'string' ? nested : topLevel
     if (typeof declared !== 'string') continue
     sawBridge = true
     checked += 1

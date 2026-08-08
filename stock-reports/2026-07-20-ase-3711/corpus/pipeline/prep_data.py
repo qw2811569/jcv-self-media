@@ -26,7 +26,7 @@ def find_repo(path: Path):
 
 
 REPO = find_repo(ROOT)
-DATA = REPO / ".tmp" / "ase-3711-data" / "data"
+DATA = ROOT / "raw"
 LOCK_PATH = REPO / "stock-reports" / "2026-07-20-ase-3711" / "corpus" / "pipeline" / "data-lock.json"
 MM = 1_000_000.0
 

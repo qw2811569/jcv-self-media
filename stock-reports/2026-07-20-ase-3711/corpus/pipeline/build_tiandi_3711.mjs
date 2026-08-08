@@ -17,7 +17,9 @@ function argValue(name, fallback) {
   return index >= 0 && process.argv[index + 1] ? process.argv[index + 1] : fallback
 }
 
-const dataDir = resolve(REPO, argValue('--data-dir', '.tmp/ase-3711-data/data'))
+const defaultDataDir = 'stock-reports/2026-07-20-ase-3711/corpus/pipeline/raw'
+const dataDirArg = argValue('--data-dir', defaultDataDir)
+const dataDir = resolve(REPO, dataDirArg)
 const outputPath = resolve(
   REPO,
   argValue('--output', 'stock-reports/2026-07-20-ase-3711/corpus/pipeline/tiandi_3711.json'),
@@ -197,8 +199,7 @@ const maxShareSpreadPct = (Math.max(...shareValues) / Math.min(...shareValues) -
 const output = {
   run: {
     generator: 'stock-reports/2026-07-20-ase-3711/corpus/pipeline/build_tiandi_3711.mjs',
-    command:
-      'node stock-reports/2026-07-20-ase-3711/corpus/pipeline/build_tiandi_3711.mjs --data-dir .tmp/ase-3711-data/data',
+    command: 'node stock-reports/2026-07-20-ase-3711/corpus/pipeline/build_tiandi_3711.mjs',
     current_price: currentPrice,
     current_price_date: currentPriceDate,
     selector: 'sorted[Math.floor((n-1)*p)]',
@@ -217,7 +218,7 @@ const output = {
     },
     raw_inputs: [
       ...rawFiles.map((name) => ({
-        path: `${argValue('--data-dir', '.tmp/ase-3711-data/data')}/${name}`,
+        path: `${dataDirArg}/${name}`,
         sha256: digest(sourcePaths[name]),
       })),
       {

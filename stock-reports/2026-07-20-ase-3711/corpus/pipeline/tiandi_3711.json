@@ -1,7 +1,7 @@
 {
   "run": {
     "generator": "stock-reports/2026-07-20-ase-3711/corpus/pipeline/build_tiandi_3711.mjs",
-    "command": "node stock-reports/2026-07-20-ase-3711/corpus/pipeline/build_tiandi_3711.mjs --data-dir .tmp/ase-3711-data/data",
+    "command": "node stock-reports/2026-07-20-ase-3711/corpus/pipeline/build_tiandi_3711.mjs",
     "current_price": 597,
     "current_price_date": "2026-07-20",
     "selector": "sorted[Math.floor((n-1)*p)]",
@@ -15,27 +15,27 @@
     },
     "raw_inputs": [
       {
-        "path": ".tmp/ase-3711-data/data/3711_price_old.json",
+        "path": "stock-reports/2026-07-20-ase-3711/corpus/pipeline/raw/3711_price_old.json",
         "sha256": "6f2bb74d686a1656c29260a2418e35e7344f94bbf32b2a847cb9fc7836a491d8"
       },
       {
-        "path": ".tmp/ase-3711-data/data/3711_price.json",
+        "path": "stock-reports/2026-07-20-ase-3711/corpus/pipeline/raw/3711_price.json",
         "sha256": "e040992e5615caa2f6036c5da06821d05cf0251f68c77f94392b9e9e0d47a068"
       },
       {
-        "path": ".tmp/ase-3711-data/data/3711_monthrev_old.json",
+        "path": "stock-reports/2026-07-20-ase-3711/corpus/pipeline/raw/3711_monthrev_old.json",
         "sha256": "f76a78ab4e1327384a45883ded6fcf0278218f7b4f1c94ca15990f24e783541e"
       },
       {
-        "path": ".tmp/ase-3711-data/data/3711_monthrev.json",
+        "path": "stock-reports/2026-07-20-ase-3711/corpus/pipeline/raw/3711_monthrev.json",
         "sha256": "5b94754f9c8781c2ef6af0b5bcfbcc5051750a6e3302f20bc22d5f1f4a451888"
       },
       {
-        "path": ".tmp/ase-3711-data/data/3711_per_old.json",
+        "path": "stock-reports/2026-07-20-ase-3711/corpus/pipeline/raw/3711_per_old.json",
         "sha256": "e239a5c5e4a025ed99b0236ead131477f18501c75a8b713c0e19aa20a729182b"
       },
       {
-        "path": ".tmp/ase-3711-data/data/3711_per.json",
+        "path": "stock-reports/2026-07-20-ase-3711/corpus/pipeline/raw/3711_per.json",
         "sha256": "8ac373e291a8709e46fd0594c3429dfba51aaf4963567b03bf8d5cf534c48e28"
       },
       {
