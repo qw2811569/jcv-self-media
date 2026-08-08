@@ -43,7 +43,15 @@ const SECTION = /<!--\s*holdings:start\s*-->([\s\S]*?)<!--\s*holdings:end\s*-->/
 const m = draft.match(SECTION)
 if (!m) {
   // 稿裡有講持倉但沒標記段落，跟「這集不談持倉」是兩件事
-  const mentions = /持倉|部位|成本|出場|買進|抱著/.test(draft)
+  //
+  // 但偵測前要先扣掉固定收尾詞：check-ep-deliverables 強制每一集收尾寫
+  // 「祝大家買進就漲停，賣出就跌停」，那句必然含「買進」。不扣掉的話，
+  // 一個 gate 要求你寫的字會讓另一個 gate 判你違規——任何沒有持倉段的集數
+  // 都會被誤報卡死（EP44 實例）。扣的是那一整行，不是「買進」兩個字，
+  // 所以正文裡真的講「買進成本」「買進部位」仍然抓得到。
+  const OUTRO_LINE = /^韭菜之聲[，,]\s*祝大家買進就漲停[，,]\s*賣出就跌停[。.]?\s*我是奎叔[，,]\s*(?:下)?星期[三五]見[。.]?$/gm
+  const scanText = draft.replace(OUTRO_LINE, '')
+  const mentions = /持倉|部位|成本|出場|買進|抱著/.test(scanText)
   if (mentions) {
     console.error('❌ 稿裡提到持倉相關字眼，但沒有 <!-- holdings:start/end --> 標記')
     console.error('   沒有界定的段就無法綁簽核——研究候選、現股、權證、已出場會混在散文裡（Codex R25 P0-9）')
