@@ -279,19 +279,23 @@ function validateDraft(text) {
   // 大盤週報整段漏掉，這關照樣綠——因為主題契約以前只活在上一集的稿裡，
   // 每開一集就要有人翻舊檔還原。契約現在寫在 manifest 的 segment_contract。
   const segContract = manifest?.segment_contract
+  let segViolations = 0
   if (Array.isArray(segContract) && segContract.length && segmentsValid) {
     for (const rule of segContract) {
       const idx = segmentPositions[rule.n - 1]?.[0]
       const headingLine = idx == null ? '' : publicLines[idx]
       const hit = (rule.must_include || []).some((kw) => headingLine.includes(kw))
       if (!hit) {
+        segViolations += 1
         bad(
           `draft 第${'一二三'[rule.n - 1]}段主題不符 ${slot} 契約：需含「${(rule.must_include || []).join('／')}」` +
             `（${rule.note}），實為「${headingLine.replace(/^#+\s*/, '').trim() || '（空）'}」`
         )
       }
     }
-    ok('draft 三段主題已對集型契約逐段驗過')
+    // 這行以前是無條件呼叫——同一次 run 會先印「已逐段驗過」再列三段全錯（Codex retro §4 抓到）。
+    // 綠燈只能在真的沒有違規時亮。
+    if (!segViolations) ok('draft 三段主題已對集型契約逐段驗過')
   } else if (!segContract && manifestRequired) {
     bad('manifest 缺 segment_contract — 段落主題無人把關（從 tools/ep-deliverables.<slot>.template.json 補）')
   }
