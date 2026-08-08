@@ -20,8 +20,13 @@ function argValue(name, fallback) {
   return index >= 0 && process.argv[index + 1] ? process.argv[index + 1] : fallback
 }
 
-const dataDir = resolve(REPO, argValue('--data-dir', '.tmp/innolux-3481-data/data'))
-const outputPath = resolve(REPO, argValue('--output', 'docs/research/innolux-3481/pipeline/tiandi_3481.json'))
+const defaultDataDir = 'stock-reports/2026-07-22-innolux-3481/corpus/pipeline/raw'
+const dataDirArg = argValue('--data-dir', defaultDataDir)
+const dataDir = resolve(REPO, dataDirArg)
+const outputPath = resolve(
+  REPO,
+  argValue('--output', 'stock-reports/2026-07-22-innolux-3481/corpus/pipeline/tiandi_3481.json'),
+)
 const actionPath = resolve(ROOT, 'tiandi_3481_corporate_actions.json')
 const currentPrice = Number(argValue('--current-price', '50.7'))
 const currentPriceDate = argValue('--current-price-date', '2026-07-21')
@@ -220,8 +225,8 @@ const maxShareSpreadPct = (Math.max(...shareValues) / Math.min(...shareValues) -
 
 const output = {
   run: {
-    generator: 'docs/research/innolux-3481/pipeline/build_tiandi_3481.mjs',
-    command: 'node docs/research/innolux-3481/pipeline/build_tiandi_3481.mjs --data-dir .tmp/innolux-3481-data/data',
+    generator: 'stock-reports/2026-07-22-innolux-3481/corpus/pipeline/build_tiandi_3481.mjs',
+    command: 'node stock-reports/2026-07-22-innolux-3481/corpus/pipeline/build_tiandi_3481.mjs',
     current_price: currentPrice,
     current_price_date: currentPriceDate,
     current_ttm_revenue: currentTtmRevenue,
@@ -244,8 +249,8 @@ const output = {
       per_current: perCurrent,
     },
     raw_inputs: [
-      ...rawFiles.map((name) => ({ path: `.tmp/innolux-3481-data/data/${name}`, sha256: digest(sourcePaths[name]) })),
-      { path: 'docs/research/innolux-3481/pipeline/tiandi_3481_corporate_actions.json', sha256: digest(actionPath) },
+      ...rawFiles.map((name) => ({ path: `${dataDirArg}/${name}`, sha256: digest(sourcePaths[name]) })),
+      { path: 'stock-reports/2026-07-22-innolux-3481/corpus/pipeline/tiandi_3481_corporate_actions.json', sha256: digest(actionPath) },
     ],
   },
   window: {

@@ -1,9 +1,5 @@
 #!/usr/bin/env python3
-"""Four-layer verification for the Innolux 3481 DCF workbook.
-
-The output deliberately has exactly the four PLAYBOOK v1.7 top-level keys:
-input_freshness, formula_parity, economic_assumptions, presentation.
-"""
+"""Four-layer verification for the Innolux 3481 DCF workbook."""
 
 from __future__ import annotations
 
@@ -29,13 +25,13 @@ ROOT = Path(__file__).resolve().parent
 
 def find_repo(path: Path) -> Path:
     for candidate in [path, *path.parents]:
-        if (candidate / "docs" / "research" / "PLAYBOOK.md").exists():
+        if (candidate / "package.json").exists() and (candidate / "stock-reports").is_dir():
             return candidate
     raise RuntimeError("Cannot locate repository root")
 
 
 REPO = find_repo(ROOT)
-TOPIC = REPO / "docs" / "research" / "innolux-3481"
+TOPIC = ROOT.parent
 BOOK = TOPIC / "dcf" / "3481-群創-DCF.xlsx"
 LOCK_PATH = ROOT / "data-lock.json"
 REPORT_PATH = ROOT / "verify_report.json"
@@ -89,10 +85,8 @@ CHECK_ALL_ROW = 23
 REQUIRED_SCENARIO_NOTE = "未經公司驗證之情境假設"
 RETAIL_GUARDRAIL = "本模型為現金流情境分析，不是估值結論；TV 佔比必須與情境值一起閱讀。"
 EXCEL_ERRORS = ["#REF!", "#DIV/0!", "#VALUE!", "#NAME?", "#NUM!", "#NULL!", "#N/A"]
-OFFICIAL_VALIDATOR = (
-    Path.home()
-    / ".claude/plugins/cache/claude-for-financial-services/model-builder/0.1.0/skills/dcf-model/scripts/validate_dcf.py"
-)
+OFFICIAL_VALIDATOR = REPO / "research" / "scripts" / "research" / "validate_dcf.py"
+OFFICIAL_VALIDATOR_SHA256 = "634db82282a6861e90c3ff07a33237f683c52c4cb03915b9dcc8c92723190e14"
 
 
 def scalar(value):
@@ -426,7 +420,7 @@ def is_close(actual, expected, tolerance=1e-8):
 
 def run_validator(args):
     run = subprocess.run(
-        [sys.executable, str(REPO / "scripts/research/validate_ledger.py"), *args],
+        [sys.executable, str(REPO / "research/scripts/research/validate_ledger.py"), *args],
         capture_output=True,
         text=True,
         cwd=REPO,
@@ -526,7 +520,15 @@ def input_layer(raw_workbook):
 
 def official_validation():
     if not OFFICIAL_VALIDATOR.exists():
-        return {"status": "SKIP", "reason": "official validator absent"}
+        return {"status": "ERROR", "reason": "repo-local model validator absent"}
+    actual_hash = _sha256(OFFICIAL_VALIDATOR)
+    if actual_hash != OFFICIAL_VALIDATOR_SHA256:
+        return {
+            "status": "ERROR",
+            "reason": "repo-local model validator sha256 mismatch",
+            "expected_sha256": OFFICIAL_VALIDATOR_SHA256,
+            "actual_sha256": actual_hash,
+        }
     run = subprocess.run(
         [sys.executable, str(OFFICIAL_VALIDATOR), str(BOOK)],
         capture_output=True,
@@ -800,6 +802,19 @@ def main():
     official = official_validation()
     presentation = presentation_layer(raw, official)
     report = {
+        "provenance": {
+            "generator": "stock-reports/2026-07-22-innolux-3481/corpus/pipeline/verify_models_3481.py",
+            "validator_inputs": {
+                str(path.relative_to(REPO)): _sha256(path)
+                for path in sorted(
+                    {
+                        *FRESHNESS_INPUTS.values(),
+                        Path(__file__).resolve(),
+                        OFFICIAL_VALIDATOR,
+                    }
+                )
+            },
+        },
         "input_freshness": input_freshness,
         "formula_parity": formula_parity,
         "economic_assumptions": economic_assumptions,
@@ -809,7 +824,10 @@ def main():
         json.dump(report, fh, ensure_ascii=False, indent=2)
         fh.write("\n")
 
-    statuses = {key: value["status"] for key, value in report.items()}
+    statuses = {
+        key: report[key]["status"]
+        for key in ("input_freshness", "formula_parity", "economic_assumptions", "presentation")
+    }
     print(json.dumps(statuses, ensure_ascii=False))
     print("Scenario values:")
     for name in ["Bear", "Base", "Bull"]:

@@ -1,6 +1,6 @@
 # 日月光投控 3711 完整分析 — ase-3711
 
-**建立**：2026-07-20（星期一）· PLAYBOOK v1.7 全 pipeline 首個個股案例（Phase 0-6 全數三方雙簽）· 審修軌跡 `docs/research/ase-3711/reviews.md`（已隨研究進版控）——**append-only 歷史軌跡，不是交付物**：舊輪次照原樣保留（含當時的裸日期與數字），依 PLAYBOOK 紀律 #4 排除在 `--dates` gate 之外。這段寫在這裡而不是寫進 reviews.md 檔頭——插行會把整份行號往下推，而該檔內部大量用 `:NNN` 互相引用。
+**建立**：2026-07-20（星期一）· PLAYBOOK v1.7 全 pipeline 首個個股案例（Phase 0-6 全數三方雙簽）· 審修軌跡 [`reviews.md`](./reviews.md)（已隨研究進版控）——**append-only 歷史軌跡，不是交付物**：舊輪次照原樣保留（含當時的裸日期與數字），依 PLAYBOOK 紀律 #4 排除在 `--dates` gate 之外。這段寫在這裡而不是寫進 reviews.md 檔頭——插行會把整份行號往下推，而該檔內部大量用 `:NNN` 互相引用。
 
 ## 📁 檔案
 
@@ -32,18 +32,19 @@
 
 `pipeline/` 各腳本，重跑需求**分兩層**：
 
-- `build_models.py` / `verify_models.py` / `build_premium_bridge.py` — 只需要版控內的檔案 + 裝了 `formulas`＋`openpyxl` 的 venv
-- `prep_data.py` / `build_tiandi_3711.mjs` — 另需 `.tmp/ase-3711-data/`（gitignored raw data）
+- `build_models.py` / `verify_models.py` / `build_premium_bridge.py` — 只需要版控內的檔案 + 依 [`research/requirements.lock.txt`](../../../research/requirements.lock.txt) 建出的 Python 3.9.6 venv
+- `prep_data.py` / `build_tiandi_3711.mjs` — raw snapshot 已版控於 `pipeline/raw/`，SHA 與原始查詢口徑見 `pipeline/raw-inputs.lock.json`
 
 （原本這裡還列了 `.tmp/ase-3711-model/`「模型工作區」當必要輸入，**全 repo 沒有任何腳本讀它**——窮舉 sweep 抓到。）
 
-validator：`python3 scripts/research/validate_ledger.py docs/research/ase-3711`＋`--dates`＋`--datalock`。
+validator：`python3 research/scripts/research/validate_ledger.py stock-reports/2026-07-20-ase-3711/corpus`；`verify_models.py` 另以同一支 validator 執行 `--dates`＋`--datalock`。
 
 ## ⚠️ 已知狀態（2026-07-31（星期五））
 
 - **`pipeline/verify_report.json` 與 `premium_bridge.json` 已用當前的
   `verify_models.py` / `build_premium_bridge.py` 重新產生**，四層全 PASS。
-  重跑用 `formulas` + `openpyxl` 的 venv（`.tmp/research-venv/`，不進版控）。
+  重跑用 Python 3.9.6 與 `research/requirements.lock.txt` 建出的
+  `.venv-research/`（不進版控）。
   連跑兩次結果 bit-identical，`premium_bridge.verify_report_sha256` 等於
   tracked report 的 SHA——也就是這兩個 JSON 現在可以引用。
 

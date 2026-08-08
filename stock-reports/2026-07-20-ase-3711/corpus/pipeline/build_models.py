@@ -65,6 +65,7 @@ ERP = 0.055
 # 這裡 import 回來，**定義只有一份**，兩邊不會漂。
 sys.path.insert(0, str(REPO / "research" / "scripts" / "research"))
 from ase3711_scenarios import SCENARIOS  # noqa: E402
+from deterministic_xlsx import canonicalize_xlsx  # noqa: E402
 
 
 
@@ -729,6 +730,7 @@ def build():
 
     path = OUT / "3711-日月光投控-DCF.xlsx"
     wb.save(path)
+    canonicalize_xlsx(path)
     print(f"WROTE {path}")
     return path
 

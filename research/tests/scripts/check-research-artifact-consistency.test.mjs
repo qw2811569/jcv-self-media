@@ -71,6 +71,31 @@ describe('check-research-artifact-consistency', () => {
     expect(audit.checked).toBeGreaterThan(0)
   })
 
+  it('ASE 的 top-level verify_report_sha256 也要被辨識', () => {
+    const reportBody = { input_freshness: { artifact_hashes: {} } }
+    const report = writeJson(join(dir, 'top-level/pipeline/verify_report.json'), reportBody)
+    const bridge = writeJson(join(dir, 'top-level/pipeline/premium_bridge.json'), {
+      verify_report_sha256: sha(JSON.stringify(reportBody, null, 1)),
+    })
+
+    const audit = auditReport(report, [bridge])
+
+    expect(audit.problems, `誤報：${audit.problems.join('; ')}`).toEqual([])
+    expect(audit.unverifiable.join(' ')).not.toMatch(/找不到.*bridge/)
+  })
+
+  it('top-level 與 input_manifest 的 report sha 衝突時要紅', () => {
+    const report = writeJson(join(dir, 'conflict/pipeline/verify_report.json'), {})
+    const bridge = writeJson(join(dir, 'conflict/pipeline/premium_bridge.json'), {
+      verify_report_sha256: 'a'.repeat(64),
+      input_manifest: { verify_report_sha256: 'b'.repeat(64) },
+    })
+
+    const audit = auditReport(report, [bridge])
+
+    expect(audit.problems.join(' ')).toMatch(/互相衝突/)
+  })
+
   it('provenance.validator_inputs 的每一份都逐一比對', () => {
     const inputRel = 'package.json' // 用 repo 內真實存在的檔當輸入
     const report = writeJson(join(dir, 'c/pipeline/verify_report.json'), {

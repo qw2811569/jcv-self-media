@@ -2,9 +2,9 @@
 """Fail-closed fixtures for build_premium_bridge_3481.py（Codex R6 最小收斂 #1）.
 
 跑法：python3 \
-#   （需 openpyxl + formulas；無 pinned manifest，自建 venv 安裝。
+#   （需依 research/requirements.lock.txt 建出的 Python 3.9.6 venv。
 #    舊版寫死 .tmp/model-builder-wafer/venv 的 python，那是 gitignored 暫存區且屬別的 topic）
-      docs/research/innolux-3481/pipeline/test_bridge_fail_closed.py
+      stock-reports/2026-07-22-innolux-3481/corpus/pipeline/test_bridge_fail_closed.py
 
 Fixture 1（clean）：未動任何輸入 → builder 必須 exit 0。
 Fixture 2（stale-report mutation）：把 data-lock 的 carux_ownership 90.67→90.68

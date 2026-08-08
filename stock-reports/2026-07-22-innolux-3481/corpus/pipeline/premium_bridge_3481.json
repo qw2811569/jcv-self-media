@@ -1,10 +1,10 @@
 {
- "generator": "docs/research/innolux-3481/pipeline/build_premium_bridge_3481.py",
+ "generator": "stock-reports/2026-07-22-innolux-3481/corpus/pipeline/build_premium_bridge_3481.py",
  "method": "one-at-a-time swap of each Bull parameter group onto Base, shared Python core with verify_models_3481.py; raw-precision deltas, fail-closed parity + key-set check",
  "input_manifest": {
-  "workbook_sha256": "c26aba230fb6e976be9a6413ae480ba4d3669ee83117f4969f0a3e8aa45c68bf",
+  "workbook_sha256": "69e23db2ea0c56c1a5130a74b53c3aa4092d69e57076912485c3481e3701145e",
   "data_lock_sha256": "7c5b97c330ca075442b8862c87e1678b395d33b030c6ce4df2eb27e970339d50",
-  "verify_report_sha256": "54743b85b5ce39fd875598c26d7fcb95d995f328132dc69cded8f034d446edfd",
+  "verify_report_sha256": "78ee3b65d82477f17af18d852cf75f41e1ed7cb8cf749e1a58149958c33b134b",
   "verify_report_layers": {
    "input_freshness": "PASS",
    "formula_parity": "PASS",

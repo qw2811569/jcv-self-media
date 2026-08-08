@@ -63,7 +63,7 @@ S4_HDR, S4_VALUE = 151, 152
 LEAP_2027_VALUES = [3.8, 4.9, 5.6, 6.5]
 RETAIL_GUARDRAIL = "本模型為現金流情境分析非估值結論；三情境區間寬度即主要訊息；TV 佔比 Base 96.7%"
 EXCEL_ERRORS = ["#REF!", "#DIV/0!", "#VALUE!", "#NAME?", "#NUM!", "#NULL!", "#N/A"]
-OFFICIAL_VALIDATOR = Path.home() / ".claude/plugins/cache/claude-for-financial-services/model-builder/0.1.0/skills/dcf-model/scripts/validate_dcf.py"
+OFFICIAL_VALIDATOR = REPO / "research" / "scripts" / "research" / "validate_dcf.py"
 
 
 def scalar(value):
@@ -365,28 +365,26 @@ def input_layer(raw_workbook):
     }
 
 
-# 官方 validator 的**釘住**版本。它住在 `$HOME/.claude/plugins/cache/...`，
-# 不在版控裡，plugin 一更新就換一份。
+# model-builder-compatible validator 的**釘住**版本。它已經 vendored 為
+# repo-local 實作，不再依賴某台機器的 plugin cache。
 #
 # 為什麼是釘住而不是「把實際讀到的 hash 寫進 report」：後者會讓
 # `verify_report.json` 帶著一個**機器相依**的值，於是「換一台機器重生必須
 # byte-identical」這條 freshness contract 就永遠不成立。釘住的話 report 記的
 # 是常數，可重現；而 hash 不符時直接 ERROR，換版本就會逼出一次明確的
 # review 事件——跟這個 repo 其他 sealed registry 同一套做法。
-OFFICIAL_VALIDATOR_SHA256 = "6892a153a0b834f0f31d8676602341a4d721bbb2c294dbed64a03262512e738a"
+OFFICIAL_VALIDATOR_SHA256 = "634db82282a6861e90c3ff07a33237f683c52c4cb03915b9dcc8c92723190e14"
 
 
 def validator_provenance():
     """這份 report 是由哪一個 validator 簽的。回傳值必須是常數，不能含機器狀態。
 
-    路徑記成 **plugin cache 內的相對路徑**，連 `~/` 都不留：`~/` 本身就命中
-    `check-research-reviews` 的 `home-shortcut` pattern（實測 CI 紅在
-    `verify_report.json` 的整檔與 :392 兩處）。要識別「哪一份 validator」
-    靠的是 sha256，不是路徑長什麼樣。
+    路徑記成 repo-relative，避免任何機器相依的 home path。要識別「哪一份
+    validator」靠的是 sha256，不是路徑長什麼樣。
     """
-    plugin_relative = str(OFFICIAL_VALIDATOR.relative_to(Path.home() / ".claude/plugins/cache"))
+    repo_relative = str(OFFICIAL_VALIDATOR.relative_to(REPO))
     return {
-        "plugin_cache_relative_path": plugin_relative,
+        "repo_relative_path": repo_relative,
         "pinned_sha256": OFFICIAL_VALIDATOR_SHA256,
     }
 
@@ -402,14 +400,14 @@ def validator_hash_matches():
 
 def official_validation(model):
     if not OFFICIAL_VALIDATOR.exists():
-        return {"status": "SKIP", "reason": "validator absent", "validator": validator_provenance()}
+        return {"status": "ERROR", "reason": "repo-local validator absent", "validator": validator_provenance()}
     matches, actual = validator_hash_matches()
     if not matches:
         # 不是釘住的那一份就不跑。跑了也沒有意義：報告會宣稱「官方 validator
         # 說 PASS」，而沒有人知道那是哪一份 script 說的。
         return {
             "status": "ERROR",
-            "reason": "official validator sha256 mismatch —— 更新 OFFICIAL_VALIDATOR_SHA256 前請先審那份 script 的 diff",
+            "reason": "model validator sha256 mismatch —— 更新 OFFICIAL_VALIDATOR_SHA256 前請先審那份 script 的 diff",
             "actual_sha256": actual,
             "validator": validator_provenance(),
         }

@@ -1,7 +1,7 @@
 {
   "as_of": "2026-07-21",
   "as_of_label": "2026-07-21（星期二）",
-  "data_lock_path": "docs/research/innolux-3481/pipeline/data-lock.json",
+  "data_lock_path": "stock-reports/2026-07-22-innolux-3481/corpus/pipeline/data-lock.json",
   "data_lock": {
     "lock_version": 1,
     "asOf": "2026-07-21",
@@ -38,9 +38,9 @@
         "entity": "群創3481",
         "value": 7989197337,
         "unit": "股",
-        "source": "資產負債表 CapitalStock 798.92 億元/面額 10（FinMind 鏡像 2026-03-31 季報）；媒體 2026-07-20 已發行股數同值",
+        "source": "primary=TWSE OpenAPI t187ap03_L（observed_at=2026-07-20 出表·當前已發行股數）；corroborating=資產負債表 CapitalStock（FinMind 鏡像·effective_as_of=2026-03-31 季末）兩期同值",
         "asOf": "2026-03-31",
-        "methodology": "季末申報股本/10；三次減資軌跡 105.596→95.565→90.786→79.892 億股全數對齊官方參考價"
+        "methodology": "asOf 取財報 effective 基準日；observed_at 與 effective_as_of 拆列於 source（Codex R5 fix #7）；此值＝已發行普通股；DCF 每股分母另扣庫藏股 4,072,200 股＝7,985,125,137 股（兩口徑並存明標）；三次減資軌跡 105.596→95.565→90.786→79.892 億股全數對齊官方參考價"
       },
       {
         "key": "ttm_revenue",
@@ -115,6 +115,15 @@
         "methodology": "2022 9.5%/0.95 元、2023 5%/0.5 元、2024 12%/1.2 元；參考價公式覆核三筆 PASS（corporate_actions.json math_check）"
       },
       {
+        "key": "carux_ownership",
+        "entity": "CarUX",
+        "value": 90.67,
+        "unit": "%",
+        "source": "群創 114 年報頁 78（2026-03-31 刊印；Codex R4 抽取）https://www.innolux.com/Uploads/22/群創114年報_130948_31473b.pdf",
+        "asOf": "2025-12-31",
+        "methodology": "綜合持股口徑；observed_at=2026-07-22（年報抽取日）、effective_as_of=2025-12-31（年報基準日）；DCF 未用此欄（NCI 採帳面 proxy），SOTP 建參數時才成 input"
+      },
+      {
         "key": "river_band_mktcap",
         "entity": "群創3481",
         "value": 1.654,
@@ -139,8 +148,8 @@
     "equity_parent_2026q1": "2026-03-31（星期二）",
     "dividend_2026": "2026-06-11（星期四）",
     "capreduction_history": "2024-08-26（星期一）",
-    "river_band_mktcap": "2026-07-21（星期二）",
-    "carux_ownership": "2025-12-31（星期三）"
+    "carux_ownership": "2025-12-31（星期三）",
+    "river_band_mktcap": "2026-07-21（星期二）"
   },
   "source_references": {
     "C011": {

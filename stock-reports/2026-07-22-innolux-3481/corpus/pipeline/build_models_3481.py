@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import json
+import sys
 from pathlib import Path
 
 from openpyxl import Workbook
@@ -14,6 +15,7 @@ from openpyxl.worksheet.datavalidation import DataValidation
 
 
 ROOT = Path(__file__).resolve().parent
+REPO = ROOT.parents[3]
 OUT = ROOT.parent / "dcf"
 OUT.mkdir(exist_ok=True)
 ANALYSIS = json.load((ROOT / "analysis.json").open(encoding="utf-8"))
@@ -63,6 +65,9 @@ RF = ANALYSIS["model_assumptions"]["rf"]
 ERP = ANALYSIS["model_assumptions"]["erp"]
 REQUIRED_SCENARIO_NOTE = ANALYSIS["model_assumptions"]["scenario_note_required_text"]
 RETAIL_GUARDRAIL = "本模型為現金流情境分析，不是估值結論；TV 佔比必須與情境值一起閱讀。"
+
+sys.path.insert(0, str(REPO / "research" / "scripts" / "research"))
+from deterministic_xlsx import canonicalize_xlsx  # noqa: E402
 
 # Styles
 NAVY = "17365D"
@@ -766,6 +771,7 @@ def build():
 
     path = OUT / "3481-群創-DCF.xlsx"
     wb.save(path)
+    canonicalize_xlsx(path)
     print(f"WROTE {path}")
     return path
 

@@ -1,0 +1,16 @@
+# Direct dependencies of the tracked research workbook producers.
+formulas==1.3.4
+numpy==2.0.2
+openpyxl==3.1.5
+
+# Exact transitive closure captured from the last known-good Python 3.9.6
+# environment. requirements.lock.txt adds distribution hashes.
+click==8.1.8
+et-xmlfile==2.0.0
+numpy-financial==1.0.0
+python-dateutil==2.9.0.post0
+regex==2026.1.15
+schedula==1.6.15
+scipy==1.13.1
+six==1.17.0
+tqdm==4.70.0

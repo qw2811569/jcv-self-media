@@ -1,7 +1,7 @@
 {
  "run": {
-  "generator": "docs/research/innolux-3481/pipeline/build_tiandi_3481.mjs",
-  "command": "node docs/research/innolux-3481/pipeline/build_tiandi_3481.mjs --data-dir .tmp/innolux-3481-data/data",
+  "generator": "stock-reports/2026-07-22-innolux-3481/corpus/pipeline/build_tiandi_3481.mjs",
+  "command": "node stock-reports/2026-07-22-innolux-3481/corpus/pipeline/build_tiandi_3481.mjs",
   "current_price": 50.7,
   "current_price_date": "2026-07-21",
   "current_ttm_revenue": 244831248000,
@@ -20,19 +20,19 @@
   },
   "raw_inputs": [
    {
-    "path": ".tmp/innolux-3481-data/data/3481_price.json",
+    "path": "stock-reports/2026-07-22-innolux-3481/corpus/pipeline/raw/3481_price.json",
     "sha256": "ec1e9b9abcdace3321a53432e38d042159babfb1152168b35cb3e8d32dbcc6ac"
    },
    {
-    "path": ".tmp/innolux-3481-data/data/3481_monthrev.json",
+    "path": "stock-reports/2026-07-22-innolux-3481/corpus/pipeline/raw/3481_monthrev.json",
     "sha256": "fd28e34e6fce96d19000b2df318f6471cc75ce8bfa6c02dc7d5e80ef842b9e51"
    },
    {
-    "path": ".tmp/innolux-3481-data/data/3481_per.json",
+    "path": "stock-reports/2026-07-22-innolux-3481/corpus/pipeline/raw/3481_per.json",
     "sha256": "fd4a1ddf52b124680763c5835d8430298fa04c4e8ce761a4585e0b530a73d2e4"
    },
    {
-    "path": "docs/research/innolux-3481/pipeline/tiandi_3481_corporate_actions.json",
+    "path": "stock-reports/2026-07-22-innolux-3481/corpus/pipeline/tiandi_3481_corporate_actions.json",
     "sha256": "bceb6d39f510ecda7508077903a433f12db33494414df8e4ba31d78813053367"
    }
   ]

@@ -23,11 +23,10 @@
 ## 2 · 天地板可重現性
 
 ```bash
-node docs/research/innolux-3481/pipeline/build_tiandi_3481.mjs --data-dir .tmp/innolux-3481-data/data
+node stock-reports/2026-07-22-innolux-3481/corpus/pipeline/build_tiandi_3481.mjs
 npx vitest run tests/lib/podcast-valuation.test.mjs
-python3 docs/research/innolux-3481/pipeline/build_premium_bridge_3481.py
-# 需要 openpyxl 與 formulas；本 repo 目前沒有 pinned manifest（已知缺口），
-# 請自建 venv 後 pip install openpyxl formulas。
+.venv-research/bin/python stock-reports/2026-07-22-innolux-3481/corpus/pipeline/build_premium_bridge_3481.py
+# Python 環境以 research/requirements.lock.txt 與 Python 3.9.6 建立。
 # 舊版此處寫死 .tmp/model-builder-wafer/venv 的 python —— 那是 gitignored 暫存區
 # 且屬 wafer 那個 topic，fresh clone 跑不了。
 ```

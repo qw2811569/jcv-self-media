@@ -1,13 +1,13 @@
 {
   "provenance": {
     "generator": "stock-reports/2026-07-20-ase-3711/corpus/pipeline/verify_models.py",
-    "generator_sha256": "b4749e68665f09b62423fdc7f0dd2bb629f8383fdb0a005f853d0c572966440c",
-    "workbook_sha256": "d52315706088d9c2a1e33ec4566552d6bcb41c91381ac9372cf59994ac6a4ce3",
+    "generator_sha256": "380c94e0745e2f9db65aa47b6b7176db1e42cb5c953d6f31790a88d1d4c1b3b0",
+    "workbook_sha256": "4b9b2d4f80fa5a66fb6be6b0c765a7a428753e201859e90fe8632bb645124ae8",
     "data_lock_sha256": "56930e4cc6ed45084f53da0b19cc32b1a11a70c091ea826fb2bdf4b6a21232ae",
-    "build_models_sha256": "ff732a0b91af69f4721465f3e1c399bdef742d00b72aea7daf29dffc9de0dd04",
+    "build_models_sha256": "5991344e3812ad5e87befe37107eacf69fa3c7074a5311ae9f67606abcbeaf2a",
     "analysis_sha256": "20d1f9e38c4d6d140b657b90a9b2ad052106a5eac4563ffb24705a4850aadebd",
     "validator_inputs": {
-      "stock-reports/2026-07-20-ase-3711/corpus/INDEX.md": "058af2f156d2a025e5ca0be079f1eba1a4385825a1c319128e829de433e1c819",
+      "stock-reports/2026-07-20-ase-3711/corpus/INDEX.md": "29f99d6f6580d62036b82d3feb5e30586a0e400ec8e2083b56d0d297eaee4911",
       "stock-reports/2026-07-20-ase-3711/corpus/chips-momentum.md": "e91456fd634e4b92ab8f72b7dd5fa9c39c7a2db673ba1987f6989dd121488e1a",
       "stock-reports/2026-07-20-ase-3711/corpus/company-deep-dive.md": "e431f84eb737263535ccd45f407727659d07e556996486dcfdc13b9776b913e5",
       "stock-reports/2026-07-20-ase-3711/corpus/coverage.md": "dbece30cfc64e3e95c69f1c917360e45489c514f2f18ce9e9a1bed88468984c1",
@@ -15,7 +15,7 @@
       "stock-reports/2026-07-20-ase-3711/corpus/news-contract-economics.md": "191e34a127fede0abf0082ac64a0a663019c04fa5084f543d660e201b94818f7",
       "stock-reports/2026-07-20-ase-3711/corpus/pipeline/sources.jsonl": "0ed1a1fc2338b058baf824f45444aac57d8a64f9b2dfb4f14a830b0e0d4ffd73",
       "stock-reports/2026-07-20-ase-3711/corpus/pipeline/sources.md": "507324ba01920a1b20a4841b938a075c3ad7891e0ec590c9c422a7af05d56bba",
-      "stock-reports/2026-07-20-ase-3711/corpus/premium-decomposition.md": "8ffa898d89fee1e3ed2e98934e4839767187040d1cfbf854b6e7f4142a8f50a2",
+      "stock-reports/2026-07-20-ase-3711/corpus/premium-decomposition.md": "dbc7831aa4c9639ce0a7e4afebb71e16cbbb622108f3bc0af8b0421b6d55c4fd",
       "stock-reports/2026-07-20-ase-3711/corpus/sector-overview.md": "a2d303d93da983cae5598ac0638d427b158fdffd1e2d1a61004052c4739da1a9"
     }
   },
@@ -380,17 +380,15 @@
     "official_model_builder_validator": {
       "status": "PASS",
       "error_count": 0,
-      "warning_count": 4,
+      "warning_count": 2,
       "errors": [],
       "warnings": [
-        "Recommended sheet missing: Sensitivity",
-        "Could not locate terminal growth and WACC values",
-        "Could not validate WACC range: 'Workbook' object has no attribute 'get'",
-        "Terminal value is 96.7% of EV (typically should be 50-70%). Model may be over-reliant on terminal assumptions."
+        "Recommended sheet missing: Checks",
+        "Could not locate cached terminal growth and WACC values"
       ],
       "validator": {
-        "plugin_cache_relative_path": "claude-for-financial-services/model-builder/0.1.0/skills/dcf-model/scripts/validate_dcf.py",
-        "pinned_sha256": "6892a153a0b834f0f31d8676602341a4d721bbb2c294dbed64a03262512e738a"
+        "repo_relative_path": "research/scripts/research/validate_dcf.py",
+        "pinned_sha256": "634db82282a6861e90c3ff07a33237f683c52c4cb03915b9dcc8c92723190e14"
       }
     }
   }

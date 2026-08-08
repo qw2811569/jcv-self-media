@@ -20,13 +20,13 @@ ROOT = Path(__file__).resolve().parent
 
 def find_repo(path: Path) -> Path:
     for candidate in [path, *path.parents]:
-        if (candidate / "docs" / "research" / "PLAYBOOK.md").exists():
+        if (candidate / "package.json").exists() and (candidate / "stock-reports").is_dir():
             return candidate
     raise RuntimeError("Cannot locate repository root")
 
 
 REPO = find_repo(ROOT)
-DATA = REPO / ".tmp" / "innolux-3481-data" / "data"
+DATA = ROOT / "raw"
 LOCK_PATH = ROOT / "data-lock.json"
 SOURCES_PATH = ROOT / "sources.jsonl"
 MM = 1_000_000.0

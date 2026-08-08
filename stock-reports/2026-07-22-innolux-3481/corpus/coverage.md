@@ -66,12 +66,12 @@
 
 ## Validator scope 聲明（Codex R4 P2-12）
 
-- dates gate 範圍＝研究正文（docs/research/innolux-3481/*.md＋pipeline/sources.md）＝PASS；**review log（`docs/research/innolux-3481/reviews.md`）為 append-only 歷史檔，不在 dates gate 範圍**（舊輪次含裸日期，不回改）。
+- dates gate 範圍＝研究正文（`stock-reports/2026-07-22-innolux-3481/corpus/*.md`＋`pipeline/sources.md`）＝PASS；**review log（`reviews.md`）為 append-only 歷史檔，不在 dates gate 範圍**（舊輪次含裸日期，不回改）。
 - data-lock `carux_ownership` 採 observed_at/effective_as_of 雙日期語意（記在 methodology）。
 
 ## 資料抓取紀錄（P0）
 
-- FinMind 16 檔＋2409/6116 comps 快照落 `.tmp/innolux-3481-data/data/`（2026-07-21（星期二）抓）。
+- producer 實際讀取的 7 份 FinMind snapshot 已版控於 `pipeline/raw/`，SHA 與查詢口徑見 `pipeline/raw-inputs.lock.json`；其餘 Phase 6／comps 原始抓取仍由 ledger 與既有研究收據稽核（2026-07-21（星期二）抓）。
 - TWSE 直查：STOCK_DAY＋BWIBBU（2026-07-21（星期二））＋OpenAPI t187ap03_L。
 - MOPS 重訊：C011-C014 雙方公告（Codex R1）。
 - **群創 114 年報**（2026-03-31（星期二）刊印·官網 PDF）：頁 77 前十大股東／頁 78 CarUX 90.67%／頁 111 客戶集中度／頁 128 合併 PPE（Codex R4）。

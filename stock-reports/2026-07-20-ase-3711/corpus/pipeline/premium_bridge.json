@@ -86,15 +86,16 @@
     "warning": "Bull changes h2 run-rate, LEAP, traditional growth, margin, capex, NWC, tax and terminal growth together; it is not the sum of Phase 5 components."
   },
   "current_price": 597.0,
-  "verify_report_sha256": "0b8493c2d9bf397506e04a886a049f56520402a1d5bb7baeda1963dc6024fb66",
+  "verify_report_sha256": "a6635dae273db54413f5ee4be0627d46fa268407b1ca9f8d96b1da8ebf0878c5",
   "_publication_receipt": {
-    "payload_sha256": "ae342170c02e5abad45a903c431d4f66bb7538a1a214dd20158d417645d402ce",
+    "payload_sha256": "e1a72d2b419a692115887aceb10ddf28ca7a5832ae5b5449bca36307c7f4a2b5",
     "sources": {
       "research/scripts/research/ase3711_core.py": "62c47804ef5e676cb967af408c354a3c38f28a28095c8d0e30b87b18f234acc3",
       "research/scripts/research/ase3711_scenarios.py": "474f730789e47e684968cedc5764940b11ba80d527bcfc6169ce6a7fc776e8e7",
+      "research/scripts/research/deterministic_xlsx.py": "c3ae75be0acfbb73179e57f6676e17eb15d4bccd699e6cb68ab6be79c354495d",
       "research/scripts/research/output_sink.py": "d15088a2a4d9177e6c3c4f23fc8f39b4c0a4afedd5d11c50b2b02238ad174a8f",
       "research/scripts/research/report_guard.py": "e611a447f04c5918b4b6e2604d30d17cff632f70cced70267f5f472261181a79",
-      "stock-reports/2026-07-20-ase-3711/corpus/pipeline/build_models.py": "ff732a0b91af69f4721465f3e1c399bdef742d00b72aea7daf29dffc9de0dd04",
+      "stock-reports/2026-07-20-ase-3711/corpus/pipeline/build_models.py": "5991344e3812ad5e87befe37107eacf69fa3c7074a5311ae9f67606abcbeaf2a",
       "stock-reports/2026-07-20-ase-3711/corpus/pipeline/build_premium_bridge.py": "004e9ddc2023222b993f7acc6afd4001ed4bf68619b006b550824c7a1a8bbd62"
     }
   }
