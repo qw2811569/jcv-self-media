@@ -86,7 +86,7 @@ REQUIRED_SCENARIO_NOTE = "未經公司驗證之情境假設"
 RETAIL_GUARDRAIL = "本模型為現金流情境分析，不是估值結論；TV 佔比必須與情境值一起閱讀。"
 EXCEL_ERRORS = ["#REF!", "#DIV/0!", "#VALUE!", "#NAME?", "#NUM!", "#NULL!", "#N/A"]
 OFFICIAL_VALIDATOR = REPO / "research" / "scripts" / "research" / "validate_dcf.py"
-OFFICIAL_VALIDATOR_SHA256 = "634db82282a6861e90c3ff07a33237f683c52c4cb03915b9dcc8c92723190e14"
+OFFICIAL_VALIDATOR_SHA256 = "2233ae6c64c189c74ed5613d86f03aca863a4ad84e79479249e0e0424dff3fd9"
 
 
 def scalar(value):

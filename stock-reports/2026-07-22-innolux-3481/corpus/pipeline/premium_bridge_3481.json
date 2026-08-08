@@ -4,7 +4,7 @@
  "input_manifest": {
   "workbook_sha256": "69e23db2ea0c56c1a5130a74b53c3aa4092d69e57076912485c3481e3701145e",
   "data_lock_sha256": "7c5b97c330ca075442b8862c87e1678b395d33b030c6ce4df2eb27e970339d50",
-  "verify_report_sha256": "78ee3b65d82477f17af18d852cf75f41e1ed7cb8cf749e1a58149958c33b134b",
+  "verify_report_sha256": "d6f51d555ecac3984c625c8c4ae2d66a7d25c8bd263c9f3da64906aeb21391d0",
   "verify_report_layers": {
    "input_freshness": "PASS",
    "formula_parity": "PASS",

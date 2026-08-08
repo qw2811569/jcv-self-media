@@ -86,9 +86,9 @@
     "warning": "Bull changes h2 run-rate, LEAP, traditional growth, margin, capex, NWC, tax and terminal growth together; it is not the sum of Phase 5 components."
   },
   "current_price": 597.0,
-  "verify_report_sha256": "a6635dae273db54413f5ee4be0627d46fa268407b1ca9f8d96b1da8ebf0878c5",
+  "verify_report_sha256": "466aac81ce2596f52fb8a7aacebd35e3c1d75d84542b768f63d252bf4d25a84e",
   "_publication_receipt": {
-    "payload_sha256": "e1a72d2b419a692115887aceb10ddf28ca7a5832ae5b5449bca36307c7f4a2b5",
+    "payload_sha256": "839c19b930c7ff2133c04df5c03075f8b90892e9af889354dbfbbc118a981d3a",
     "sources": {
       "research/scripts/research/ase3711_core.py": "62c47804ef5e676cb967af408c354a3c38f28a28095c8d0e30b87b18f234acc3",
       "research/scripts/research/ase3711_scenarios.py": "474f730789e47e684968cedc5764940b11ba80d527bcfc6169ce6a7fc776e8e7",

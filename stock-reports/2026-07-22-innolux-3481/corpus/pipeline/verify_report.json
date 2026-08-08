@@ -2,14 +2,14 @@
   "provenance": {
     "generator": "stock-reports/2026-07-22-innolux-3481/corpus/pipeline/verify_models_3481.py",
     "validator_inputs": {
-      "research/scripts/research/validate_dcf.py": "634db82282a6861e90c3ff07a33237f683c52c4cb03915b9dcc8c92723190e14",
+      "research/scripts/research/validate_dcf.py": "2233ae6c64c189c74ed5613d86f03aca863a4ad84e79479249e0e0424dff3fd9",
       "stock-reports/2026-07-22-innolux-3481/corpus/INDEX.md": "868b5c6a137d38e6f62ab6cb7ada97b5896e9e702a98e9d9191488a2f68b6501",
       "stock-reports/2026-07-22-innolux-3481/corpus/dcf/3481-群創-DCF.xlsx": "69e23db2ea0c56c1a5130a74b53c3aa4092d69e57076912485c3481e3701145e",
       "stock-reports/2026-07-22-innolux-3481/corpus/pipeline/analysis.json": "62dbdf397494ce82556272cdff62f7b71bf954d4eca27784594ed41f6741f382",
       "stock-reports/2026-07-22-innolux-3481/corpus/pipeline/data-lock.json": "7c5b97c330ca075442b8862c87e1678b395d33b030c6ce4df2eb27e970339d50",
       "stock-reports/2026-07-22-innolux-3481/corpus/pipeline/sources.jsonl": "5efc26b7173ba61b22f73a0776b1b1b55f430656f67966b7e89849143b321e53",
       "stock-reports/2026-07-22-innolux-3481/corpus/pipeline/sources.md": "760fd0e5f284ba841e47465655a3f92a5c02245ecdfc81fd5b85d495aa32ddd2",
-      "stock-reports/2026-07-22-innolux-3481/corpus/pipeline/verify_models_3481.py": "f496b096aa7c03b0b0375ab83e7ae8ff235af8518b0cd9794563aaaf34a150ab"
+      "stock-reports/2026-07-22-innolux-3481/corpus/pipeline/verify_models_3481.py": "4f3a4f2aeed2003f40830eb5d39fd1597f8177803993d26ca33572e201c85a3c"
     }
   },
   "input_freshness": {
@@ -447,17 +447,19 @@
     "official_model_builder_validator": {
       "status": "PASS",
       "error_count": 0,
-      "warning_count": 1,
+      "warning_count": 4,
       "errors": [],
       "warnings": [
-        "Could not locate cached terminal growth and WACC values"
+        "Recommended sheet missing: Sensitivity",
+        "Could not locate terminal growth and WACC values",
+        "Could not validate WACC range: 'Workbook' object has no attribute 'get'",
+        "Could not locate terminal value and enterprise value"
       ],
       "info": [
         "Found sheet: DCF",
         "Found sheet: WACC",
-        "Found sheet: Checks",
         "Total formulas: 326",
-        "No cached formula errors found"
+        "✓ No formula errors found"
       ]
     }
   }

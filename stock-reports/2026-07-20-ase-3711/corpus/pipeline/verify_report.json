@@ -1,7 +1,7 @@
 {
   "provenance": {
     "generator": "stock-reports/2026-07-20-ase-3711/corpus/pipeline/verify_models.py",
-    "generator_sha256": "380c94e0745e2f9db65aa47b6b7176db1e42cb5c953d6f31790a88d1d4c1b3b0",
+    "generator_sha256": "a41a11439963490c63aee8bf14797b1851de2ed53559bb4cff0d9490f531d16b",
     "workbook_sha256": "4b9b2d4f80fa5a66fb6be6b0c765a7a428753e201859e90fe8632bb645124ae8",
     "data_lock_sha256": "56930e4cc6ed45084f53da0b19cc32b1a11a70c091ea826fb2bdf4b6a21232ae",
     "build_models_sha256": "5991344e3812ad5e87befe37107eacf69fa3c7074a5311ae9f67606abcbeaf2a",
@@ -380,15 +380,17 @@
     "official_model_builder_validator": {
       "status": "PASS",
       "error_count": 0,
-      "warning_count": 2,
+      "warning_count": 4,
       "errors": [],
       "warnings": [
-        "Recommended sheet missing: Checks",
-        "Could not locate cached terminal growth and WACC values"
+        "Recommended sheet missing: Sensitivity",
+        "Could not locate terminal growth and WACC values",
+        "Could not validate WACC range: 'Workbook' object has no attribute 'get'",
+        "Terminal value is 96.7% of EV (typically should be 50-70%). Model may be over-reliant on terminal assumptions."
       ],
       "validator": {
         "repo_relative_path": "research/scripts/research/validate_dcf.py",
-        "pinned_sha256": "634db82282a6861e90c3ff07a33237f683c52c4cb03915b9dcc8c92723190e14"
+        "pinned_sha256": "2233ae6c64c189c74ed5613d86f03aca863a4ad84e79479249e0e0424dff3fd9"
       }
     }
   }

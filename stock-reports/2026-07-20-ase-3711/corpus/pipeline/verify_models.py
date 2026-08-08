@@ -373,7 +373,7 @@ def input_layer(raw_workbook):
 # byte-identical」這條 freshness contract 就永遠不成立。釘住的話 report 記的
 # 是常數，可重現；而 hash 不符時直接 ERROR，換版本就會逼出一次明確的
 # review 事件——跟這個 repo 其他 sealed registry 同一套做法。
-OFFICIAL_VALIDATOR_SHA256 = "634db82282a6861e90c3ff07a33237f683c52c4cb03915b9dcc8c92723190e14"
+OFFICIAL_VALIDATOR_SHA256 = "2233ae6c64c189c74ed5613d86f03aca863a4ad84e79479249e0e0424dff3fd9"
 
 
 def validator_provenance():
