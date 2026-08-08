@@ -1,0 +1,37 @@
+{
+  "episode": "EP44",
+  "reviews": [
+    {
+      "scope": "下週族群風向",
+      "reviewed_at": "2026-08-08 08:24:28",
+      "reviewers": [
+        "Codex（出 HTML／shot.mjs／4 張 PNG，依 EP42 版型 LOCK）",
+        "Qwen（卡④ 編輯裁決：只放 4 檔、③④ 留空、華航進①、不改尺）",
+        "Claude（定內容來源 card04-draft.md、逐張看圖簽 visual-signoff）"
+      ],
+      "audited": [
+        "ep42/下週族群風向/EP42-下週族群風向.html",
+        "ep42/published-calls.json",
+        "ep44/card04-draft.md",
+        "ep44/scoring-population.json",
+        "ep44/biaotai-scan.json",
+        "card-format-system.md",
+        ".tmp/ep44/CARD04-qwen.md"
+      ],
+      "items": {
+        "CARD-COPY-04": "none。四張逐句看過，沒有疊格言、工整對仗或自我指涉。卡④ footer「觀察週 5 天若有 3 天收紅，這條勸退語就算我錯」是事前自判條件、不是格言——它在下一集會被機械判定引用（q2-no-chase@2 stage_a 門檻 ≥3/5），屬可證偽承諾。",
+        "CARD-COPY-05": "none。沒有出現「那兩檔在另一份卡」「本卡由 XX 產生」這類製作過程說明。③④ 空格沒有加任何解釋文案——依 card-format-system 卡④ LOCK，空格本身就是訊息，替它寫理由等於化妝。",
+        "CARD-ILLO-02": "n/a。四張皆 deterministic HTML/CSS 出圖，無 AI 生圖。",
+        "CARD-PROC-01": "動手前 audit：EP42 同系列 HTML（版型 LOCK 來源）、EP42 published-calls（slot 用字與 quadrant 對應，修掉我第一版自己編的四個 slot 名）、card-format-system.md（卡④ 空格 LOCK）、EP44 的 scoring-population／biaotai-scan（卡面數字唯一來源，禁手打）。路徑列於 audited。",
+        "CARD-PROC-02": "三方定案：Qwen 裁決卡④ 結構（Q1 只放 4 檔不從退場榜湊、Q2 華航進①埋伏格、Q3 不改尺），並在同一輪抓出 compute-verdicts 的 parseCmp band 解析 bug（命中率 14.3%→12.5%，已於 commit eaea806 修）；Codex 出卡；Claude 定內容與看圖。奎叔尚未看過這組卡。"
+      },
+      "cards": [
+        {
+          "rel": "下週族群風向/EP44-下週族群風向.html",
+          "sha256": "f77aba90c4aa236d96edd89e8e0f0f8592ddb9922a8a4fee9c6c9f66c34c3a20"
+        }
+      ]
+    }
+  ],
+  "_purpose": "§Z 矩陣「只能靠人」那幾條的收據。綁卡 HTML 的 sha256，HTML 一改就失效。"
+}

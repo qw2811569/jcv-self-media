@@ -2,8 +2,9 @@
   "_purpose": "卡圖 ↔ 資料源的綁定。只 hash PNG／JPEG 檔案的話，用錯資料 render 的圖只要沒人動它就永遠通過。",
   "_decoded_note": "output hash 用解碼後的像素，不是檔案 bytes——PNG 重壓縮或 JPEG metadata 改寫會換 bytes但畫面可能不變，用檔案 hash 會製造假警報。",
   "episode": "EP44",
-  "recorded_at": "2026-08-08 07:37:53",
+  "recorded_at": "2026-08-08 08:21:44",
   "source_hashes": {
+    "published-calls.json": "a71be7e33c879c1c9cb2945f900f6b38e2c21614f7ef1a3cc7f85a0c98af38c1",
     "biaotai-scan.json": "c887831e27c3f53b0d66ef8e5bc325887102b8438b0e42530d85402359c2391d",
     "下週族群風向/card-data.json": "d0667a174dee8ae4f6d003038114890ff292ae3b96f8b890c1c216331705102f"
   },

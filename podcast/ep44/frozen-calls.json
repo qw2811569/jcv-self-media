@@ -1,0 +1,209 @@
+{
+  "episode": "EP44",
+  "issued": "2026-08-08",
+  "status": "FROZEN — published-calls.json 已凍結且 verify PASS（計分 4 檔／回顧 4 筆／PNG 4 張指紋相符）。發布後補 published_at／published_urls。",
+  "note": "契約與卡面同源：卡④ 內容來自 ep44/card04-draft.md，判定尺見 forecast-contracts.json。② 格勸退語在卡面 footer 已公開自判條件「觀察週 5 天若有 3 天收紅，這條勸退語就算我錯」。",
+  "price_anchor_date": "2026-08-07",
+  "reveal_episode": "EP46",
+  "resolved_end": "2026-08-14",
+  "calls": [
+    {
+      "call_id": "EP44-2603",
+      "group": "長榮",
+      "unit": "stock",
+      "named_constituents": [
+        "2603 長榮"
+      ],
+      "direction": "埋伏：外資投信同向、價還沒動（週 +1.72%、超額 −0.85pp），驗證買盤會不會把它推出去。⚠ 殖利率 7.71%，買盤可能含賺息成分，不能一律讀成看好股價",
+      "window": {
+        "start": "2026-08-10",
+        "end": "2026-08-14"
+      },
+      "contract_profile": "quadrants-v2.q1-latent@1",
+      "benchmark": "TAIEX 發行量加權股價報酬指數（TWSE MI_INDEX 表內「發行量加權股價報酬指數」列）",
+      "_benchmark_why": "個股用除權息還原總報酬，基準就要用報酬指數；拿還原總報酬去扣價指數是兩種口徑相減。EP40 契約寫 FMTQIK 價指數，本集起改正並明寫欄名，不回改 EP40。",
+      "signals": [
+        {
+          "family": "外資",
+          "stance": "5794.646 張（五日加總）",
+          "source": "TWSE T86／TPEx insti"
+        },
+        {
+          "family": "投信",
+          "stance": "555.687 張（五日加總）",
+          "source": "同上"
+        },
+        {
+          "family": "價格",
+          "stance": "204 → 207.5，週高 208，MA20 202.075（除權息還原）",
+          "source": "TWSE STOCK_DAY／TPEx"
+        },
+        {
+          "family": "preflight",
+          "stance": "hard gate 通過；REVIEW 事項見 ep44/card04-draft.md",
+          "source": "tools/preflight-new-call.mjs"
+        }
+      ]
+    },
+    {
+      "call_id": "EP44-2610",
+      "group": "華航",
+      "unit": "stock",
+      "named_constituents": [
+        "2610 華航"
+      ],
+      "direction": "埋伏但力道收斂：F+T 由上週 123,516 張降到 42,066 張（只剩 34%，觸發衰退標籤）。週五外資 +6,171／投信 +6,997 雙買回歸，last_day_fading=false，不得讀成資金在撤",
+      "window": {
+        "start": "2026-08-10",
+        "end": "2026-08-14"
+      },
+      "contract_profile": "quadrants-v2.q1-latent@1",
+      "benchmark": "TAIEX 發行量加權股價報酬指數（TWSE MI_INDEX 表內「發行量加權股價報酬指數」列）",
+      "_benchmark_why": "個股用除權息還原總報酬，基準就要用報酬指數；拿還原總報酬去扣價指數是兩種口徑相減。EP40 契約寫 FMTQIK 價指數，本集起改正並明寫欄名，不回改 EP40。",
+      "signals": [
+        {
+          "family": "外資",
+          "stance": "35915.403 張（五日加總）",
+          "source": "TWSE T86／TPEx insti"
+        },
+        {
+          "family": "投信",
+          "stance": "6150.629 張（五日加總）",
+          "source": "同上"
+        },
+        {
+          "family": "價格",
+          "stance": "22.4 → 22.5，週高 22.85，MA20 21.505（除權息還原）",
+          "source": "TWSE STOCK_DAY／TPEx"
+        },
+        {
+          "family": "preflight",
+          "stance": "hard gate 通過；REVIEW 事項見 ep44/card04-draft.md",
+          "source": "tools/preflight-new-call.mjs"
+        }
+      ]
+    },
+    {
+      "call_id": "EP44-3017",
+      "group": "奇鋐",
+      "unit": "stock",
+      "named_constituents": [
+        "3017 奇鋐"
+      ],
+      "direction": "已發動·追高別上：週 +20.04%，但發卡日已見裂縫——週五外資 −240 翻賣、收 2,785 距週高 2,965 回落 6.1%",
+      "window": {
+        "start": "2026-08-10",
+        "end": "2026-08-14"
+      },
+      "contract_profile": "quadrants-v2.q2-no-chase@2",
+      "benchmark": "TAIEX 發行量加權股價報酬指數（TWSE MI_INDEX 表內「發行量加權股價報酬指數」列）",
+      "_benchmark_why": "個股用除權息還原總報酬，基準就要用報酬指數；拿還原總報酬去扣價指數是兩種口徑相減。EP40 契約寫 FMTQIK 價指數，本集起改正並明寫欄名，不回改 EP40。",
+      "signals": [
+        {
+          "family": "外資",
+          "stance": "4196.396 張（五日加總）",
+          "source": "TWSE T86／TPEx insti"
+        },
+        {
+          "family": "投信",
+          "stance": "3057.61 張（五日加總）",
+          "source": "同上"
+        },
+        {
+          "family": "價格",
+          "stance": "2320 → 2785，週高 2965，MA20 2362.25（除權息還原）",
+          "source": "TWSE STOCK_DAY／TPEx"
+        },
+        {
+          "family": "preflight",
+          "stance": "hard gate 通過；REVIEW 事項見 ep44/card04-draft.md",
+          "source": "tools/preflight-new-call.mjs"
+        }
+      ],
+      "overrides": {
+        "invalidation": {
+          "connector": "AND",
+          "atoms": [
+            {
+              "metric": "close",
+              "reducer": "sustained_n_of_window",
+              "min_days": 2,
+              "op": ">",
+              "value": 3024,
+              "label": "窗內至少 2 個交易日收盤站上 3024（發卡週高 2965 ＋2% 緩衝）＝它真的繼續噴，「別追」說錯",
+              "direction": "breakout"
+            }
+          ],
+          "_why_sustained": "突破型不能用 any_window。勸退尺的命題是「追了會被傷」：窗內只穿刺一天隨即反轉下殺，那天追高的人正好被傷＝警語應驗＝我們說對，any_window 卻會判失準。跌破型 kill-switch 用 any_window 才對。",
+          "_why_buffer": "門檻用發卡週高 +2%。零緩衝會讓門檻貼在現價上，任一小漲日就觸發（EP42 華碩收盤即週高、東鋼距門檻僅 0.27%）。",
+          "_single_atom_note": "單原子仍寫 AND 以符合真值表紀律。"
+        }
+      }
+    },
+    {
+      "call_id": "EP44-3081",
+      "group": "聯亞",
+      "unit": "stock",
+      "named_constituents": [
+        "3081 聯亞"
+      ],
+      "direction": "已發動·追高別上：週 +41.41%，發卡日裂縫更明顯——週五外資 −336、收 2,305 距週高 2,555 回落 9.8%、外資全週 5 天有 3 天淨賣",
+      "window": {
+        "start": "2026-08-10",
+        "end": "2026-08-14"
+      },
+      "contract_profile": "quadrants-v2.q2-no-chase@2",
+      "benchmark": "TAIEX 發行量加權股價報酬指數（TWSE MI_INDEX 表內「發行量加權股價報酬指數」列）",
+      "_benchmark_why": "個股用除權息還原總報酬，基準就要用報酬指數；拿還原總報酬去扣價指數是兩種口徑相減。EP40 契約寫 FMTQIK 價指數，本集起改正並明寫欄名，不回改 EP40。",
+      "signals": [
+        {
+          "family": "外資",
+          "stance": "797.551 張（五日加總）",
+          "source": "TWSE T86／TPEx insti"
+        },
+        {
+          "family": "投信",
+          "stance": "609.466 張（五日加總）",
+          "source": "同上"
+        },
+        {
+          "family": "價格",
+          "stance": "1630 → 2305，週高 2555，MA20 1768.9318（除權息還原）",
+          "source": "TWSE STOCK_DAY／TPEx"
+        },
+        {
+          "family": "preflight",
+          "stance": "hard gate 通過；REVIEW 事項見 ep44/card04-draft.md",
+          "source": "tools/preflight-new-call.mjs"
+        }
+      ],
+      "overrides": {
+        "invalidation": {
+          "connector": "AND",
+          "atoms": [
+            {
+              "metric": "close",
+              "reducer": "sustained_n_of_window",
+              "min_days": 2,
+              "op": ">",
+              "value": 2606,
+              "label": "窗內至少 2 個交易日收盤站上 2606（發卡週高 2555 ＋2% 緩衝）＝它真的繼續噴，「別追」說錯",
+              "direction": "breakout"
+            }
+          ],
+          "_why_sustained": "突破型不能用 any_window。勸退尺的命題是「追了會被傷」：窗內只穿刺一天隨即反轉下殺，那天追高的人正好被傷＝警語應驗＝我們說對，any_window 卻會判失準。跌破型 kill-switch 用 any_window 才對。",
+          "_why_buffer": "門檻用發卡週高 +2%。零緩衝會讓門檻貼在現價上，任一小漲日就觸發（EP42 華碩收盤即週高、東鋼距門檻僅 0.27%）。",
+          "_single_atom_note": "單原子仍寫 AND 以符合真值表紀律。"
+        }
+      }
+    }
+  ],
+  "observation_only": [],
+  "_scale_note": "沿用 EP42 三項裁定：q2-no-chase@2 兩段尺、② 格停用跌破型 invalidation（本集突破型一律 sustained_n_of_window）、價格原子讀 any_window。跨集比命中率要標尺。",
+  "groups": [
+    "長榮",
+    "華航",
+    "奇鋐",
+    "聯亞"
+  ]
+}
