@@ -24,7 +24,6 @@
 
 ```bash
 node stock-reports/2026-07-22-innolux-3481/corpus/pipeline/build_tiandi_3481.mjs
-npx vitest run tests/lib/podcast-valuation.test.mjs
 .venv-research/bin/python stock-reports/2026-07-22-innolux-3481/corpus/pipeline/build_premium_bridge_3481.py
 # Python 環境以 research/requirements.lock.txt 與 Python 3.9.6 建立。
 # 舊版此處寫死 .tmp/model-builder-wafer/venv 的 python —— 那是 gitignored 暫存區
