@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "policy_version": "q34-r6-2026-08-09",
+  "q1_share_floor": 0.0002,
+  "q1_weak_ntd_floor": 10000000,
+  "q3_share_floor": 0.001,
+  "q4_share_floor": 0.001,
+  "q4_narrative_ratio": 5,
+  "ranking": "weak_share_ratio",
+  "q4_public_capacity": 0,
+  "q4_shadow_top_k": 2,
+  "same_quadrant_cooldown_complete_weeks": 8,
+  "review_after_valid_complete_weeks": 8,
+  "shares_source": "issued_common_shares_field"
+}
