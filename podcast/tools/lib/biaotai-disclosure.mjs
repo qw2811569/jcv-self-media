@@ -9,9 +9,36 @@ const OPENED_VERDICTS = new Set([
   ...TIE_VERDICTS,
   ...MISS_VERDICTS,
 ])
+const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/
+const TAIPEI_TIME_ZONE = 'Asia/Taipei'
 
 const episodeNumber = (value) => Number(String(value).match(/\d+/)?.[0] ?? 0)
 const episodeSort = (a, b) => episodeNumber(a) - episodeNumber(b) || String(a).localeCompare(String(b))
+
+const dateLabel = (value, field) => {
+  const date = String(value ?? '')
+  if (!ISO_DATE.test(date)) throw new Error(`${field} 不是 YYYY-MM-DD：${date || '(空值)'}`)
+  const instant = new Date(`${date}T12:00:00+08:00`)
+  if (Number.isNaN(instant.getTime()) || instant.toISOString().slice(0, 10) !== date) {
+    throw new Error(`${field} 不是有效日期：${date}`)
+  }
+  const weekday = new Intl.DateTimeFormat('en-US', {
+    weekday: 'short',
+    timeZone: TAIPEI_TIME_ZONE,
+  }).format(instant)
+  return `${date}(${weekday})`
+}
+
+const taipeiToday = () => {
+  const parts = new Intl.DateTimeFormat('en-CA', {
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+    timeZone: TAIPEI_TIME_ZONE,
+  }).formatToParts(new Date())
+  const byType = Object.fromEntries(parts.map((part) => [part.type, part.value]))
+  return `${byType.year}-${byType.month}-${byType.day}`
+}
 
 const readJson = (file) => {
   try {
@@ -42,12 +69,14 @@ export const q4DisclosureCardCopy = (historical) =>
  * 因此歷史週不可用 --refresh 重掃來取代這些 issuance records。
  * F-4：selection_week_end 應由 freeze 顯式寫入；本 gate 不從 issued_at 猜選股週。
  */
-export function deriveQ4Disclosure(podcastDir) {
+export function deriveQ4Disclosure(podcastDir, { asOf = taipeiToday() } = {}) {
+  const asOfLabel = dateLabel(asOf, 'asOf')
   const publishedFiles = artifactPaths(podcastDir, 'published-calls.json')
   const verdictFiles = artifactPaths(podcastDir, 'verdicts.computed.json')
   if (!publishedFiles.length) throw new Error('找不到 ep*/published-calls.json，拒絕產生空揭露')
 
   const verdictByCallId = new Map()
+  const exclusionByCallId = new Map()
   for (const file of verdictFiles) {
     const payload = readJson(file)
     if (!Array.isArray(payload.results)) throw new Error(`${repoRelative(podcastDir, file)} 缺 results[]`)
@@ -57,31 +86,77 @@ export function deriveQ4Disclosure(podcastDir) {
       if (verdictByCallId.has(callId)) throw new Error(`verdict call_id 重複：${callId}`)
       verdictByCallId.set(callId, { ...result, _source: repoRelative(podcastDir, file) })
     }
+    if (payload.excluded_records != null && !Array.isArray(payload.excluded_records)) {
+      throw new Error(`${repoRelative(podcastDir, file)} 的 excluded_records 不是陣列`)
+    }
+    for (const exclusion of payload.excluded_records ?? []) {
+      const callId = String(exclusion?.call_id ?? '').trim()
+      const stockId = String(exclusion?.code ?? '').trim()
+      const name = String(exclusion?.name ?? '').trim()
+      const reason = String(exclusion?.reason ?? '').trim()
+      if (!callId || !stockId || !name || !reason) {
+        throw new Error(`${repoRelative(podcastDir, file)} 有 exclusion 缺 call_id／code／name／reason`)
+      }
+      if (verdictByCallId.has(callId) || exclusionByCallId.has(callId)) {
+        throw new Error(`verdict／exclusion call_id 重複：${callId}`)
+      }
+      exclusionByCallId.set(callId, { ...exclusion, _source: repoRelative(podcastDir, file) })
+    }
   }
 
   const q4Calls = []
   const seenCallIds = new Set()
+  const overdueMissing = []
   for (const file of publishedFiles) {
     const payload = readJson(file)
     if (!Array.isArray(payload.calls)) throw new Error(`${repoRelative(podcastDir, file)} 缺 calls[]`)
     const episode = String(payload.episode ?? path.basename(path.dirname(file)).toUpperCase())
     for (const call of payload.calls) {
-      if (Number(call?.quadrant) !== 4) continue
       const callId = String(call?.call_id ?? '').trim()
       const stockId = String(call?.code ?? '').trim()
       const name = String(call?.name ?? '').trim()
       if (!callId || !stockId || !name) {
-        throw new Error(`${repoRelative(podcastDir, file)} 的 ④ call 缺 call_id／code／name`)
+        throw new Error(`${repoRelative(podcastDir, file)} 的 published call 缺 call_id／code／name`)
       }
       if (seenCallIds.has(callId)) throw new Error(`published call_id 重複：${callId}`)
       seenCallIds.add(callId)
 
       const result = verdictByCallId.get(callId)
+      const exclusion = exclusionByCallId.get(callId)
+      if (result && (String(result.code ?? '') !== stockId || String(result.name ?? '') !== name)) {
+        throw new Error(`${callId} 的 verdict code／name 與 published call 不符（${result._source}）`)
+      }
+      if (exclusion && (String(exclusion.code ?? '') !== stockId || String(exclusion.name ?? '') !== name)) {
+        throw new Error(`${callId} 的 exclusion code／name 與 published call 不符（${exclusion._source}）`)
+      }
+
+      const scored = call?.scored !== false
+      if (scored && !result && !exclusion) {
+        const windowEnd = String(payload?.window?.end ?? '')
+        const windowEndLabel = dateLabel(
+          windowEnd,
+          `${repoRelative(podcastDir, file)} window.end（${callId} 尚未開獎）`,
+        )
+        if (windowEnd < asOf) {
+          overdueMissing.push({
+            call_id: callId,
+            code: stockId,
+            name,
+            window_end: windowEndLabel,
+            source: repoRelative(podcastDir, file),
+          })
+        }
+      }
+
+      if (Number(call?.quadrant) !== 4) continue
+      if (exclusion) {
+        throw new Error(`${callId} 是 ④ published call，不能用 exclusion 跳過（${exclusion._source}）`)
+      }
       if (!result) {
         q4Calls.push({ episode, call_id: callId, stock_id: stockId, name, state: 'pending' })
         continue
       }
-      if (String(result.code ?? '') !== stockId || Number(result.quadrant) !== 4) {
+      if (Number(result.quadrant) !== 4) {
         throw new Error(`${callId} 的 verdict code／quadrant 與 published call 不符（${result._source}）`)
       }
       if (!OPENED_VERDICTS.has(result.verdict)) {
@@ -100,6 +175,15 @@ export function deriveQ4Disclosure(podcastDir) {
         excess_pp: result.excess_pp,
       })
     }
+  }
+  if (overdueMissing.length) {
+    const rows = overdueMissing.map((call) =>
+      `${call.call_id} ${call.code} ${call.name}｜window_end=${call.window_end}｜source=${call.source}`,
+    )
+    throw new Error(
+      `OVERDUE_VERDICT_GAP: ${overdueMissing.length} 筆 published call 已過觀察窗仍無 verdict` +
+      `（as_of=${asOfLabel}）\n${rows.join('\n')}`,
+    )
   }
   q4Calls.sort((a, b) => episodeSort(a.episode, b.episode) || a.call_id.localeCompare(b.call_id))
 

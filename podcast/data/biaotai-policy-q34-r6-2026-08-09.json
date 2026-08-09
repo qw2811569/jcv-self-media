@@ -21,19 +21,40 @@
         "podcast/ep42/published-calls.json"
       ],
       "verdicts": [
-        "podcast/ep42/verdicts.computed.json"
+        "podcast/ep38/verdicts.computed.json",
+        "podcast/ep42/verdicts.computed.json",
+        "podcast/ep44/verdicts.computed.json"
       ]
     },
     "historical_record": {
       "published_count": 6,
-      "opened_count": 2,
-      "pending_count": 4,
+      "opened_count": 6,
+      "pending_count": 0,
       "tie_count": 0,
-      "effective_denominator": 2,
-      "hit_count": 0,
-      "miss_count": 2
+      "effective_denominator": 6,
+      "hit_count": 3,
+      "miss_count": 3
     },
     "opened_pairs": [
+      {
+        "episode": "EP38",
+        "calls": [
+          {
+            "call_id": "EP38-1303",
+            "stock_id": "1303",
+            "name": "南亞",
+            "excess_pp": -13.1921,
+            "verdict": "大中"
+          },
+          {
+            "call_id": "EP38-2618",
+            "stock_id": "2618",
+            "name": "長榮航",
+            "excess_pp": -3.6017,
+            "verdict": "中"
+          }
+        ]
+      },
       {
         "episode": "EP40",
         "calls": [
@@ -52,9 +73,28 @@
             "verdict": "失準"
           }
         ]
+      },
+      {
+        "episode": "EP42",
+        "calls": [
+          {
+            "call_id": "EP42-1303",
+            "stock_id": "1303",
+            "name": "南亞",
+            "excess_pp": 15.2689,
+            "verdict": "失準"
+          },
+          {
+            "call_id": "EP42-2330",
+            "stock_id": "2330",
+            "name": "台積電",
+            "excess_pp": -4.8675,
+            "verdict": "中"
+          }
+        ]
       }
     ],
-    "card_copy": "④ 歷史發布 6 筆，其中 4 筆尚未開獎；已開獎 2 筆為 0 中、0 平手、2 失準。"
+    "card_copy": "④ 歷史發布 6 筆，其中 0 筆尚未開獎；已開獎 6 筆為 3 中、0 平手、3 失準。"
   },
   "same_quadrant_cooldown_complete_weeks": 8,
   "review_after_valid_complete_weeks": 8,

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// ④ disclosure semantic-class gate。
+// ④ disclosure semantic-class + 全 published call 開獎時效 gate。
 // policy snapshot 必須等於 ep*/published-calls.json × ep*/verdicts.computed.json 的推導值；
 // --write 是唯一更新入口，手填多一欄、少一筆未開獎、塞回測 pair 都會被 default check 擋下。
 import fs from 'node:fs'
@@ -14,15 +14,20 @@ const option = (name, fallback) => {
   const index = process.argv.indexOf(name)
   return index === -1 ? fallback : path.resolve(process.argv[index + 1])
 }
+const rawOption = (name, fallback) => {
+  const index = process.argv.indexOf(name)
+  return index === -1 ? fallback : process.argv[index + 1]
+}
 const podcastDir = option('--podcast-dir', defaultPodcastDir)
 const policyPath = option(
   '--policy',
   path.join(podcastDir, 'data', 'biaotai-policy-q34-r6-2026-08-09.json'),
 )
+const asOf = rawOption('--as-of', undefined)
 const write = process.argv.includes('--write')
 
 try {
-  const expected = deriveQ4Disclosure(podcastDir)
+  const expected = deriveQ4Disclosure(podcastDir, { asOf })
   const policy = JSON.parse(fs.readFileSync(policyPath, 'utf8'))
   if (write) {
     policy.q4_disclosure_payload = expected
