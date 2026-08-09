@@ -75,6 +75,15 @@ test('npm test 與非零覆蓋 witness 兩步都在', () => {
   assert.match(src, /測試檔數量不得為零/, '少了 vacuous-pass witness')
 })
 
+test('誰先表態 disclosure grounding 有接進 CI 與 Round 6 chain', () => {
+  const src = readWorkflow()
+  assert.match(src, /run: npm run check:biaotai-round6/, 'CI 沒有跑 check:biaotai-round6')
+  const pkg = JSON.parse(readFileSync(path.join(repoRoot, 'package.json'), 'utf8'))
+  const chain = String(pkg.scripts['check:biaotai-round6'] ?? '')
+  assert.ok(chain.includes('check:biaotai-issued-shares'), 'Round 6 chain 少了 issued-shares gate')
+  assert.ok(chain.includes('check:biaotai-disclosure'), 'Round 6 chain 少了 disclosure grounding gate')
+})
+
 test('research corpus gate 有接進 CI，且沒被 if: 關掉', () => {
   // 2026-08-05：五支 gate 隨 corpus 從 portfolio-dashboard 搬來。
   // 那邊的教訓是「gate 從 chain 被靜默拔掉，210 條 fixture 仍全綠、沒有東西會講」——

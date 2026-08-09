@@ -260,6 +260,8 @@ def resolve_q4_disclosure(policy: dict[str, Any]) -> dict[str, Any] | None:
     historical = payload.get("historical_record")
     count_fields = (
         "published_count",
+        "opened_count",
+        "pending_count",
         "tie_count",
         "effective_denominator",
         "hit_count",
@@ -274,64 +276,85 @@ def resolve_q4_disclosure(policy: dict[str, Any]) -> dict[str, Any] | None:
         return None
     if (
         historical["published_count"]
+        != historical["opened_count"] + historical["pending_count"]
+        or historical["opened_count"]
         != historical["tie_count"] + historical["effective_denominator"]
         or historical["effective_denominator"]
         != historical["hit_count"] + historical["miss_count"]
     ):
         return None
 
-    evidence = payload.get("selection_limit_evidence")
+    if set(payload) != {
+        "requirement",
+        "record_source",
+        "historical_record",
+        "opened_pairs",
+        "card_copy",
+    }:
+        return None
+    source = payload.get("record_source")
     if (
-        not isinstance(evidence, dict)
-        or evidence.get("indistinguishable_at_selection") is not True
+        not isinstance(source, dict)
+        or source.get("quadrant") != 4
+        or source.get("join_key") != "call_id"
+        or not isinstance(source.get("published_calls"), list)
+        or not source["published_calls"]
+        or not isinstance(source.get("verdicts"), list)
+        or any(not isinstance(item, str) or not item for item in source["published_calls"] + source["verdicts"])
     ):
         return None
-    try:
-        selection_week_end = date.fromisoformat(str(evidence["selection_week_end"]))
-    except (KeyError, ValueError):
+
+    pairs = payload.get("opened_pairs")
+    if not isinstance(pairs, list):
         return None
-    if evidence.get("selection_week_end_label") != date_label(selection_week_end):
-        return None
-    outcomes = evidence.get("contrasting_outcomes")
-    required_outcome_fields = {
+    required_call_fields = {
+        "call_id",
         "stock_id",
         "name",
-        "foreign_direction",
-        "investment_trust_direction",
-        "relative_outcome_direction",
         "excess_pp",
         "verdict",
     }
-    if (
-        not isinstance(outcomes, list)
-        or len(outcomes) != 2
-        or any(
-            not isinstance(outcome, dict)
-            or not required_outcome_fields <= set(outcome)
-            for outcome in outcomes
-        )
-    ):
-        return None
-    for outcome in outcomes:
+    calls: list[dict[str, Any]] = []
+    for pair in pairs:
         if (
-            not re.fullmatch(r"\d{4}", str(outcome["stock_id"]))
-            or not str(outcome["name"]).strip()
-            or outcome["foreign_direction"] not in {"buy", "sell"}
-            or outcome["investment_trust_direction"] not in {"buy", "sell"}
-            or outcome["foreign_direction"]
-            == outcome["investment_trust_direction"]
-            or outcome["relative_outcome_direction"] not in {"up", "down"}
-            or isinstance(outcome["excess_pp"], bool)
-            or not isinstance(outcome["excess_pp"], (int, float))
-            or not math.isfinite(float(outcome["excess_pp"]))
-            or not str(outcome["verdict"]).strip()
+            not isinstance(pair, dict)
+            or not str(pair.get("episode") or "").strip()
+            or not isinstance(pair.get("calls"), list)
+            or not pair["calls"]
         ):
             return None
-    if (
-        len({str(outcome["stock_id"]) for outcome in outcomes}) != 2
-        or {outcome["relative_outcome_direction"] for outcome in outcomes}
-        != {"up", "down"}
-    ):
+        calls.extend(pair["calls"])
+    if len(calls) != historical["opened_count"]:
+        return None
+    for call in calls:
+        if (
+            not isinstance(call, dict)
+            or set(call) != required_call_fields
+            or not str(call["call_id"]).strip()
+            or not str(call["stock_id"]).strip()
+            or not str(call["name"]).strip()
+            or call["verdict"] not in {"大中", "中", "平手", "失準"}
+            or isinstance(call["excess_pp"], bool)
+            or not isinstance(call["excess_pp"], (int, float))
+            or not math.isfinite(float(call["excess_pp"]))
+        ):
+            return None
+    if len({str(call["call_id"]) for call in calls}) != len(calls):
+        return None
+    if sum(call["verdict"] in {"大中", "中"} for call in calls) != historical["hit_count"]:
+        return None
+    if sum(call["verdict"] == "平手" for call in calls) != historical["tie_count"]:
+        return None
+    if sum(call["verdict"] == "失準" for call in calls) != historical["miss_count"]:
+        return None
+
+    expected_copy = (
+        f"④ 歷史發布 {historical['published_count']} 筆，其中 "
+        f"{historical['pending_count']} 筆尚未開獎；已開獎 "
+        f"{historical['opened_count']} 筆為 {historical['hit_count']} 中、"
+        f"{historical['tie_count']} 平手、{historical['miss_count']} 失準。"
+    )
+    if payload.get("card_copy") != expected_copy:
         return None
     return payload
 

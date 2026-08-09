@@ -12,38 +12,49 @@
   "q4_disclosure": "required",
   "q4_disclosure_payload": {
     "requirement": "required",
+    "record_source": {
+      "quadrant": 4,
+      "join_key": "call_id",
+      "published_calls": [
+        "podcast/ep38/published-calls.json",
+        "podcast/ep40/published-calls.json",
+        "podcast/ep42/published-calls.json"
+      ],
+      "verdicts": [
+        "podcast/ep42/verdicts.computed.json"
+      ]
+    },
     "historical_record": {
-      "published_count": 4,
-      "tie_count": 1,
-      "effective_denominator": 3,
-      "hit_count": 1,
+      "published_count": 6,
+      "opened_count": 2,
+      "pending_count": 4,
+      "tie_count": 0,
+      "effective_denominator": 2,
+      "hit_count": 0,
       "miss_count": 2
     },
-    "selection_limit_evidence": {
-      "selection_week_end": "2026-07-31",
-      "selection_week_end_label": "2026-07-31(Fri)",
-      "indistinguishable_at_selection": true,
-      "contrasting_outcomes": [
-        {
-          "stock_id": "2360",
-          "name": "致茂",
-          "foreign_direction": "buy",
-          "investment_trust_direction": "sell",
-          "relative_outcome_direction": "down",
-          "excess_pp": -5.9,
-          "verdict": "中"
-        },
-        {
-          "stock_id": "3653",
-          "name": "健策",
-          "foreign_direction": "sell",
-          "investment_trust_direction": "buy",
-          "relative_outcome_direction": "up",
-          "excess_pp": 24.5,
-          "verdict": "失準"
-        }
-      ]
-    }
+    "opened_pairs": [
+      {
+        "episode": "EP40",
+        "calls": [
+          {
+            "call_id": "EP40-2880",
+            "stock_id": "2880",
+            "name": "華南金",
+            "excess_pp": 8.5332,
+            "verdict": "失準"
+          },
+          {
+            "call_id": "EP40-2892",
+            "stock_id": "2892",
+            "name": "第一金",
+            "excess_pp": 8.3051,
+            "verdict": "失準"
+          }
+        ]
+      }
+    ],
+    "card_copy": "④ 歷史發布 6 筆，其中 4 筆尚未開獎；已開獎 2 筆為 0 中、0 平手、2 失準。"
   },
   "same_quadrant_cooldown_complete_weeks": 8,
   "review_after_valid_complete_weeks": 8,

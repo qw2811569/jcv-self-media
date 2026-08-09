@@ -22,12 +22,13 @@ const toolsDir = path.dirname(fileURLToPath(import.meta.url))
 const podcastDir = path.resolve(toolsDir, '..')
 const repoRoot = path.resolve(podcastDir, '..')
 
-// check-all 會 spawn 的 22 支 child tool。**寫死，不從 check-all 掃出來**——
+// check-all 會 spawn 的 23 支 child tool。**寫死，不從 check-all 掃出來**——
 // 從待測物自動生成的清單，待測物自己少呼叫一支時不會有人發現。
 // 下面第二個測試再拿它跟實際掃描結果做 exact equality，兩邊對不上就是有人動了接線。
 const EXPECTED_CHILD_GATES = [
   'backup-raw.mjs',
   'bind-recording.mjs',
+  'check-biaotai-card-disclosure.mjs',
   'check-card-process.mjs',
   'check-card-qa.mjs',
   'check-card-source-alignment.mjs',
@@ -64,6 +65,7 @@ const DEPENDENCY_TIERS = [
     'data/forecast-roster.json',   // check-roster-coverage.mjs:20 top-level readFileSync，無護衛
     'data/stock-names.json',       // 同上，:21
     'data/ordinary-share-rule.json', // lib/ordinary-share.mjs 在 import 時讀
+    'tools/lib/biaotai-disclosure.mjs',
     'tools/lib/card-qa-base.mjs',
     'tools/lib/market-fetch.mjs',
     'tools/lib/ordinary-share.mjs',
@@ -140,7 +142,7 @@ function assertShipped(rel, why) {
   }
 }
 
-test('check-all 呼叫的 19 支 child tool 全部進版控', () => {
+test('check-all 呼叫的 child tool 全部進版控', () => {
   for (const gate of EXPECTED_CHILD_GATES) {
     assertShipped(`tools/${gate}`, 'check-all 會 spawn 它，缺了那一關就永遠是「工具不存在」')
   }
@@ -169,7 +171,7 @@ for (const [tier, files] of DEPENDENCY_TIERS) {
   })
 }
 
-test('19 支 child tool 語法正確，且每一個 import 目標都解析得到', () => {
+test('child tool 語法正確，且每一個 import 目標都解析得到', () => {
   // **絕對不能 import 它們。** 這些是 CLI，top-level 就會動作——第一版用
   // `await import()` 去試「載不載得起來」，結果 import `backup-raw.mjs` 時
   // 因為沒有 `--check` 進了真備份模式，跑了 rclone、把 78 個檔 38 MB 傳上雲端、

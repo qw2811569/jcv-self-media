@@ -62,6 +62,11 @@ jobs:
       - name: 'npm test (node --test + Python unittest)'
         run: npm test
 
+      # 誰先表態 Round 6 的 disclosure 是 user-facing 數字，不能只靠 unit test。
+      # 這支 chain 會從 published-calls × verdicts 重算 payload；手填舊回測帳會直接紅。
+      - name: 'check:biaotai-round6 (backtest + issued shares + disclosure grounding)'
+        run: npm run check:biaotai-round6
+
       # 為什麼要數：`node --test <glob>` 在 glob 沒中任何檔時**exit 0**。
       # 測試檔被改名、目錄被搬、glob 打錯——三種情況都會讓 CI 綠燈而實際零覆蓋。
       # 本 repo 即將承接主 repo 搬過來的 research gate，這種 vacuous pass 特別危險。
