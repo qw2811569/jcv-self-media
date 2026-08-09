@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """「誰先表態」常設掃描器。
 
-規則版本：v2 2026-07-21（用戶拍板）。
-合議出處：`.tmp/shorts-analysis/trio-review.md` 的「誰先表態機制修正」
-三節（Codex 雙榜與分數、Qwen 標籤與退場、Claude 合議），以及
-`.tmp/shorts-analysis/qwen-biaotai-out.md`。文件只引用本 docstring；規則以
-本檔實作為唯一權威。
+規則版本：v4 2026-08-09（Round 6 定案 + Round 7 主持人 ④ 席次裁定）。
+①②、標籤與退場的合議出處：`.tmp/shorts-analysis/trio-review.md` 的
+「誰先表態機制修正」三節，以及 `.tmp/shorts-analysis/qwen-biaotai-out.md`。
+③④由主持人於 2026-08-09 定案。文件只引用本 docstring；規則以本檔實作為
+唯一權威。
 
 完整規則：
 
@@ -19,26 +19,38 @@
      MI_INDEX 的 X 只是無比價記號，不得把停牌後恢復交易誤當除權息。
      所有日期由 YYYY-MM-DD 經 datetime 轉換，禁止手算時間戳。
 
-2. 純訊號入榜（節目是否講過不參與 eligibility）
-   - F>=500 張、T>=500 張、q=min(F/ADV,T/ADV)>=0.02，且最後兩個交易日
-     recent2_F>0、recent2_T>0；ADV 是本週日均成交張數。
+2. ①②雙買訊號（節目是否講過不參與 eligibility）
+   - ①（raw price stage <=3%）：弱側股本比 >=0.02%、弱側名目金額
+     >=NT$1,000 萬，取代 F/T 各 500 張；q>=0.02 與最後兩個交易日
+     recent2_F>0、recent2_T>0 不動。股本比只用 TWSE
+     `已發行普通股數或TDR原股發行股數`／TPEx `IssueShares`，缺值 ABORT。
+   - ②（raw price stage >3%）：F>=500 張、T>=500 張，完全不動。門檻依
+     raw price stage 選，不依 building 最後落在哪個 display bucket 選。
    - 每個市場用自己的基準自動判斷 regime：基準週跌幅 < -3% 是修正週，
      否則是正常週。修正週價格 gate 為 excess > -2pp（上市）或 > -6pp
      （上櫃）；正常週為 raw price return <= +2%（真埋伏）或 excess > +5pp
      （相對強勢）。
 
-3. 雙格與分數
-   - 價格階段看 raw price return（除息總報酬不能冒充「價已噴」）：R_raw<=3%
-     為 latent；3%<R_raw<=8% 為 building；R_raw>8% 為 expressed。
-     building 同時計兩分，放入分數較高的格，最終只輸出「埋伏主榜」與
-     「已發動榜」，不做誤導性的單一總榜。
+3. 四格與分數
+   - ①②沿用雙買與價格階段：價格階段看 raw price return（除息總報酬不能
+     冒充「價已噴」）。R_raw<=3% 為 latent；3%<R_raw<=8% 為 building；
+     R_raw>8% 為 expressed。building 同時計兩分，放入分數較高的格。
    - 分數沿用合議公式的還原總報酬 R_adj：C=clamp(q/0.25)、
      A=clamp((alpha-2)/8)、U=clamp((8-R_adj)/8)、M=clamp(R_adj/8)；
      latent_score=100*C*A*U，
      expressed_score=100*C*A*M。raw score 不受節目歷史影響。
+   - ③「流出要避」：F<0、T<0；最後兩日 recent2_F<0、recent2_T<0；
+     |excess|<=5pp；弱側股本比 >=0.10%，取代 500 張。無敘事均衡 gate。
+   - ④「看戲別當佈局」：一買一賣；最後兩日兩邊各自延續本週方向；
+     |R_raw|<=3%；弱側股本比 >=0.10%，取代雙側 1,000 張；並要求
+     5*min(|F|,|T|)>=max(|F|,|T|)，只收兩側可比的對做。
+   - ③④排序 B 純式都是 min(|F|,|T|)*1000/已發行普通股數；不乘均衡度、
+     不乘貼近零。
    - display_score=raw_lane_score*0.85^(min(N,3)-1)。埋伏榜最多 3 檔、
-     已發動榜最多 2 檔；兩榜合計同產業最多 2 席。所有未展示的有效訊號
-     留在 overflow，並明列 same_industry_cap 或 lane_capacity；另輸出卡面小字
+     已發動榜最多 2 檔；兩榜合計同產業最多 2 席。③④各最多 2 檔，未入席
+     者沿用 overflow 並標 lane_capacity。④ public capacity 與 shadow top-k
+     由 hash-bound policy 控制，預設 public=2、shadow=2；④ 只有在 policy 宣告
+     `q4_disclosure=required` 且歷史紀錄 payload 完整時才可發布。另輸出卡面小字
      overflow_display，最多 3 檔且只含代號、status pill 與「席次讓位」。
 
 4. 標籤與開獎連結
@@ -65,9 +77,16 @@
    - 每次成功執行在 `biaotai-history.json` 以 episode+週窗 upsert 本週完整
      訊號摘要；重跑同一週不製造重複週。called_in 只由人工編輯，不由掃描
      器自行猜測或刪除。
+   - ③④在 B 排序後、席次前，會依正式 `ep*/published-calls.json` 的
+     (stock_id, quadrant, selection_week_end) 做同股同格 8 個完整交易週
+     cooldown；不同格不擋，且不看前次 verdict。原始排序、前次 call_id/verdict
+     與完整 evidence 全保留。
+   - 每個資料 gate 成功週在 policy ledger append 完整日期星期、policy/input hashes、
+     raw pool、cooldown 後 pool與 shadow ranks；ABORT 週不計。
    - 輸出 `ep<N>/biaotai-scan.json`、`biaotai-scan.md`，包含埋伏主榜、
-     已發動榜、overflow_display、完整 overflow、退場名單、雙市場計數、逐檔
-     evidence、來源 URL 與完整西元日期／星期。官方回應日期不符、任一市場
+     已發動榜、流出要避榜、看戲別當佈局榜、overflow_display、完整 overflow、
+     退場名單、雙市場計數、逐檔 evidence、來源 URL 與完整西元日期／星期。
+     官方回應日期不符、任一市場
      缺正式交易日資料，或目標交易日未涵蓋時直接 ABORT，禁止拿錯年份／
      舊日資料補敘事。
 """
@@ -75,8 +94,10 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import math
+import os
 import re
 import sys
 import tempfile
@@ -90,7 +111,7 @@ from typing import Any, Callable, Iterable
 from zoneinfo import ZoneInfo
 
 
-RULE_VERSION = "v2-2026-07-29"
+RULE_VERSION = "v4-round6-2026-08-09"
 # 所有價格衍生指標中最長的回看窗（交易日）。公司行動的取數範圍必須 ≥ 這個數字。
 # 目前最長的是 MA20；加 ma60／布林／RSI／年線時**必須同步調大**，
 # 否則會重演 2026-07-26 的上櫃 178 檔漏還原（回看窗 20 天但只抓觀察窗 5 天）。
@@ -99,6 +120,30 @@ USER_AGENT = {"User-Agent": "Mozilla/5.0 (biaotai-v2; official-market-data)"}
 WEEKDAY_EN = ("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun")
 WEEKDAY_ZH = ("一", "二", "三", "四", "五", "六", "日")
 _TAXONOMY_PATH = Path(__file__).resolve().parent.parent / "data" / "sector-taxonomy.json"
+DEFAULT_POLICY_PATH = (
+    Path(__file__).resolve().parent.parent
+    / "data"
+    / "biaotai-policy-q34-r6-2026-08-09.json"
+)
+ISSUED_SHARES_FIELDS = {
+    "上市": "已發行普通股數或TDR原股發行股數",
+    "上櫃": "IssueShares",
+}
+REQUIRED_POLICY_FIELDS = {
+    "schema_version",
+    "policy_version",
+    "q1_share_floor",
+    "q1_weak_ntd_floor",
+    "q3_share_floor",
+    "q4_share_floor",
+    "q4_narrative_ratio",
+    "ranking",
+    "q4_public_capacity",
+    "q4_shadow_top_k",
+    "same_quadrant_cooldown_complete_weeks",
+    "review_after_valid_complete_weeks",
+    "shares_source",
+}
 try:
     with _TAXONOMY_PATH.open(encoding="utf-8") as _taxonomy_handle:
         INDUSTRY_NAMES = json.load(_taxonomy_handle)["official_industry_fallback"]["names"]
@@ -172,6 +217,178 @@ def number(value: Any) -> float | None:
     except ValueError:
         return None
     return parsed if math.isfinite(parsed) else None
+
+
+def sha256_file(path: Path) -> str:
+    digest = hashlib.sha256()
+    with path.open("rb") as handle:
+        for chunk in iter(lambda: handle.read(1024 * 1024), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def issued_common_shares(row: dict[str, Any], market: str) -> float:
+    """Return the official issued-common-shares field; never derive a denominator.
+
+    This is deliberately one small behavioral seam. The mutation gate replaces the
+    marked assignment in a temporary copy with paid-in-capital/par and must turn red.
+    """
+    field = ISSUED_SHARES_FIELDS.get(market)
+    if field is None:
+        raise DataAbort(f"未知市場，無法選股數欄位：{market}")
+    # ISSUED_SHARES_SOURCE: mutation gate anchors this exact direct-field read.
+    value = number(row.get(field))
+    if value is None or value <= 0:
+        stock_id = str(
+            row.get("公司代號") or row.get("SecuritiesCompanyCode") or "unknown"
+        ).strip()
+        raise DataAbort(
+            f"{market} {stock_id} 專屬股數欄位 {field} 缺值／非正數；"
+            "不得以實收資本額÷面額或 0 代替"
+        )
+    return value
+
+
+def resolve_q4_disclosure(policy: dict[str, Any]) -> dict[str, Any] | None:
+    """Return the card payload only when the required disclosure is complete."""
+    if policy.get("q4_disclosure") != "required":
+        return None
+    payload = policy.get("q4_disclosure_payload")
+    if not isinstance(payload, dict) or payload.get("requirement") != "required":
+        return None
+
+    historical = payload.get("historical_record")
+    count_fields = (
+        "published_count",
+        "tie_count",
+        "effective_denominator",
+        "hit_count",
+        "miss_count",
+    )
+    if not isinstance(historical, dict) or any(
+        isinstance(historical.get(field), bool)
+        or not isinstance(historical.get(field), int)
+        or historical[field] < 0
+        for field in count_fields
+    ):
+        return None
+    if (
+        historical["published_count"]
+        != historical["tie_count"] + historical["effective_denominator"]
+        or historical["effective_denominator"]
+        != historical["hit_count"] + historical["miss_count"]
+    ):
+        return None
+
+    evidence = payload.get("selection_limit_evidence")
+    if (
+        not isinstance(evidence, dict)
+        or evidence.get("indistinguishable_at_selection") is not True
+    ):
+        return None
+    try:
+        selection_week_end = date.fromisoformat(str(evidence["selection_week_end"]))
+    except (KeyError, ValueError):
+        return None
+    if evidence.get("selection_week_end_label") != date_label(selection_week_end):
+        return None
+    outcomes = evidence.get("contrasting_outcomes")
+    required_outcome_fields = {
+        "stock_id",
+        "name",
+        "foreign_direction",
+        "investment_trust_direction",
+        "relative_outcome_direction",
+        "excess_pp",
+        "verdict",
+    }
+    if (
+        not isinstance(outcomes, list)
+        or len(outcomes) != 2
+        or any(
+            not isinstance(outcome, dict)
+            or not required_outcome_fields <= set(outcome)
+            for outcome in outcomes
+        )
+    ):
+        return None
+    for outcome in outcomes:
+        if (
+            not re.fullmatch(r"\d{4}", str(outcome["stock_id"]))
+            or not str(outcome["name"]).strip()
+            or outcome["foreign_direction"] not in {"buy", "sell"}
+            or outcome["investment_trust_direction"] not in {"buy", "sell"}
+            or outcome["foreign_direction"]
+            == outcome["investment_trust_direction"]
+            or outcome["relative_outcome_direction"] not in {"up", "down"}
+            or isinstance(outcome["excess_pp"], bool)
+            or not isinstance(outcome["excess_pp"], (int, float))
+            or not math.isfinite(float(outcome["excess_pp"]))
+            or not str(outcome["verdict"]).strip()
+        ):
+            return None
+    if (
+        len({str(outcome["stock_id"]) for outcome in outcomes}) != 2
+        or {outcome["relative_outcome_direction"] for outcome in outcomes}
+        != {"up", "down"}
+    ):
+        return None
+    return payload
+
+
+def load_policy(path: Path) -> tuple[dict[str, Any], str]:
+    if not path.exists():
+        raise DataAbort(f"找不到誰先表態 policy：{path}")
+    try:
+        policy = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        raise DataAbort(f"誰先表態 policy 無法解析：{path}：{exc}") from exc
+    if not isinstance(policy, dict):
+        raise DataAbort(f"誰先表態 policy 必須是 JSON object：{path}")
+    missing = sorted(REQUIRED_POLICY_FIELDS - set(policy))
+    if missing:
+        raise DataAbort(f"誰先表態 policy 缺欄位：{', '.join(missing)}")
+    if policy["schema_version"] != 1:
+        raise DataAbort(f"不支援的 policy schema：{policy['schema_version']}")
+    if policy["shares_source"] != "issued_common_shares_field":
+        raise DataAbort("shares_source 只能是 issued_common_shares_field")
+    if policy["ranking"] != "weak_share_ratio":
+        raise DataAbort("ranking 只能是 weak_share_ratio")
+    disclosure_mode = policy.get("q4_disclosure")
+    if (
+        disclosure_mode is not None
+        and disclosure_mode is not False
+        and disclosure_mode != "required"
+    ):
+        raise DataAbort("policy q4_disclosure 只能是 required、false 或未設")
+    if disclosure_mode == "required" and resolve_q4_disclosure(policy) is None:
+        raise DataAbort("policy q4_disclosure=required 但歷史揭露 payload 不完整")
+    for key in ("q1_share_floor", "q3_share_floor", "q4_share_floor"):
+        value = policy[key]
+        if isinstance(value, bool) or not isinstance(value, (int, float)) or value <= 0:
+            raise DataAbort(f"policy {key} 必須是正數")
+    if (
+        isinstance(policy["q1_weak_ntd_floor"], bool)
+        or not isinstance(policy["q1_weak_ntd_floor"], (int, float))
+        or policy["q1_weak_ntd_floor"] <= 0
+    ):
+        raise DataAbort("policy q1_weak_ntd_floor 必須是正數")
+    if (
+        isinstance(policy["q4_narrative_ratio"], bool)
+        or not isinstance(policy["q4_narrative_ratio"], (int, float))
+        or policy["q4_narrative_ratio"] <= 0
+    ):
+        raise DataAbort("policy q4_narrative_ratio 必須是正數")
+    for key in (
+        "q4_public_capacity",
+        "q4_shadow_top_k",
+        "same_quadrant_cooldown_complete_weeks",
+        "review_after_valid_complete_weeks",
+    ):
+        value = policy[key]
+        if isinstance(value, bool) or not isinstance(value, int) or value < 0:
+            raise DataAbort(f"policy {key} 必須是非負整數")
+    return policy, sha256_file(path)
 
 
 def first_number(value: Any) -> float | None:
@@ -253,7 +470,7 @@ def is_common_stock(stock_id: str) -> bool:
     return bool(re.fullmatch(r"[1-9]\d{3}", stock_id))
 
 
-def is_ordinary_share(stock_id: str, company: dict[str, str] | None) -> bool:
+def is_ordinary_share(stock_id: str, company: dict[str, Any] | None) -> bool:
     """普通股判斷：四碼字形 + 官方產業別不是存託憑證。
 
     company 來自 fetch_company_maps（TWSE t187ap03_L／TPEx mopsfin_t187ap03_O）。
@@ -268,6 +485,142 @@ def is_ordinary_share(stock_id: str, company: dict[str, str] | None) -> bool:
 
 def clamp(value: float, low: float = 0.0, high: float = 1.0) -> float:
     return max(low, min(high, value))
+
+
+def weak_share_ratio(
+    foreign_lots: float, trust_lots: float, issued_shares: float
+) -> float:
+    if not math.isfinite(issued_shares) or issued_shares <= 0:
+        raise DataAbort("已發行普通股數缺值／非正數；股本比不得降級成 0")
+    return min(abs(foreign_lots), abs(trust_lots)) * 1000.0 / issued_shares
+
+
+def evaluate_quadrants_1_2(
+    *,
+    foreign_lots: float,
+    trust_lots: float,
+    recent2_foreign_lots: float,
+    recent2_trust_lots: float,
+    q: float | None,
+    raw_return_pct: float,
+    end_close: float,
+    issued_shares: float,
+    liquidity_pass: bool,
+    price_floor_pass: bool,
+    corporate_action_verified: bool,
+    regime_price_gate_pass: bool,
+    policy: dict[str, Any],
+) -> dict[str, Any]:
+    """Evaluate ①/② while choosing the flow scale from raw price stage."""
+    common_pass = all((
+        liquidity_pass,
+        price_floor_pass,
+        corporate_action_verified,
+    ))
+    weekly_dual_buy = foreign_lots > 0 and trust_lots > 0
+    q_pass = q is not None and q >= 0.02
+    recent2_pass = recent2_foreign_lots > 0 and recent2_trust_lots > 0
+    share_ratio = weak_share_ratio(foreign_lots, trust_lots, issued_shares)
+    weak_ntd = min(abs(foreign_lots), abs(trust_lots)) * 1000.0 * end_close
+    raw_price_stage = "q1" if raw_return_pct <= 3.0 else "q2"
+    q1_scale_pass = (
+        share_ratio >= float(policy["q1_share_floor"])
+        and weak_ntd >= float(policy["q1_weak_ntd_floor"])
+    )
+    q2_scale_pass = foreign_lots >= 500 and trust_lots >= 500
+    selected_scale_pass = q1_scale_pass if raw_price_stage == "q1" else q2_scale_pass
+    trigger = all((
+        weekly_dual_buy,
+        q_pass,
+        recent2_pass,
+        selected_scale_pass,
+        common_pass,
+        regime_price_gate_pass,
+    ))
+    return {
+        "trigger": trigger,
+        "raw_price_stage": raw_price_stage,
+        "weekly_dual_buy": weekly_dual_buy,
+        "q_at_least_0_02": q_pass,
+        "recent2_both_positive": recent2_pass,
+        "common_pass": common_pass,
+        "regime_price_gate": regime_price_gate_pass,
+        "weak_share_ratio": share_ratio,
+        "weak_ntd": weak_ntd,
+        "q1_share_floor_pass": share_ratio >= float(policy["q1_share_floor"]),
+        "q1_weak_ntd_floor_pass": weak_ntd >= float(policy["q1_weak_ntd_floor"]),
+        "q1_scale_pass": q1_scale_pass,
+        "q2_foreign_at_least_500": foreign_lots >= 500,
+        "q2_trust_at_least_500": trust_lots >= 500,
+        "q2_scale_pass": q2_scale_pass,
+        "selected_scale_pass": selected_scale_pass,
+    }
+
+
+def evaluate_quadrants_3_4(
+    *,
+    foreign_lots: float,
+    trust_lots: float,
+    recent2_foreign_lots: float,
+    recent2_trust_lots: float,
+    issued_shares: float,
+    raw_return_pct: float,
+    excess_pct_points: float,
+    liquidity_pass: bool,
+    price_floor_pass: bool,
+    corporate_action_verified: bool,
+    policy: dict[str, Any],
+) -> dict[str, Any]:
+    """Evaluate the Round 6 quadrant ③/④ gates on one stock-week."""
+    common_pass = all((
+        liquidity_pass,
+        price_floor_pass,
+        corporate_action_verified,
+    ))
+    share_ratio = weak_share_ratio(foreign_lots, trust_lots, issued_shares)
+    weak_lots = min(abs(foreign_lots), abs(trust_lots))
+    strong_lots = max(abs(foreign_lots), abs(trust_lots))
+    flow_out = {
+        "weekly_dual_sell": foreign_lots < 0 and trust_lots < 0,
+        "recent2_dual_sell": (
+            recent2_foreign_lots < 0 and recent2_trust_lots < 0
+        ),
+        "near_market_before_drop": abs(excess_pct_points) <= 5.0,
+        "common_pass": common_pass,
+        "weak_share_at_least_floor": (
+            share_ratio >= float(policy["q3_share_floor"])
+        ),
+    }
+    flow_out["trigger"] = all(flow_out.values())
+    divergence = {
+        "weekly_opposite_sides": foreign_lots * trust_lots < 0,
+        "recent2_preserves_sides": (
+            recent2_foreign_lots * foreign_lots > 0
+            and recent2_trust_lots * trust_lots > 0
+        ),
+        "price_stuck_within_3pct": abs(raw_return_pct) <= 3.0,
+        "common_pass": common_pass,
+        "weak_share_at_least_floor": (
+            share_ratio >= float(policy["q4_share_floor"])
+        ),
+        "narrative_weak_side_comparable": (
+            float(policy["q4_narrative_ratio"]) * weak_lots >= strong_lots
+        ),
+    }
+    divergence["trigger"] = all(divergence.values())
+    return {
+        "bucket": (
+            "flow_out" if flow_out["trigger"]
+            else "divergence" if divergence["trigger"]
+            else None
+        ),
+        "ranking_score": share_ratio,
+        "weak_share_ratio": share_ratio,
+        "weak_lots": weak_lots,
+        "strong_lots": strong_lots,
+        "flow_out": flow_out,
+        "divergence": divergence,
+    }
 
 
 def rounded(value: float | None, digits: int = 4) -> float | None:
@@ -358,6 +711,7 @@ class OfficialFetcher:
             "url": url,
             "cache": str(cache_path),
             "cache_hit": cache_hit,
+            "sha256": sha256_file(cache_path),
         }
         return body
 
@@ -576,7 +930,7 @@ def fetch_benchmarks(
 
 def fetch_company_maps(
     fetcher: OfficialFetcher, as_of: date
-) -> dict[str, dict[str, dict[str, str]]]:
+) -> dict[str, dict[str, dict[str, Any]]]:
     twse_url = "https://openapi.twse.com.tw/v1/opendata/t187ap03_L"
     tpex_url = "https://www.tpex.org.tw/openapi/v1/mopsfin_t187ap03_O"
     recent_url = "https://www.twse.com.tw/rwd/zh/company/newlisting?response=json"
@@ -594,6 +948,8 @@ def fetch_company_maps(
             str(row.get("公司代號", "")).strip(): {
                 "name": str(row.get("公司簡稱", "")).strip(),
                 "industry_code": str(row.get("產業別", "")).strip(),
+                "issued_common_shares": issued_common_shares(row, "上市"),
+                "issued_common_shares_field": ISSUED_SHARES_FIELDS["上市"],
             }
             for row in twse
             if is_common_stock(str(row.get("公司代號", "")).strip())
@@ -602,6 +958,8 @@ def fetch_company_maps(
             str(row.get("SecuritiesCompanyCode", "")).strip(): {
                 "name": str(row.get("CompanyAbbreviation") or row.get("CompanyName") or "").strip(),
                 "industry_code": str(row.get("SecuritiesIndustryCode", "")).strip(),
+                "issued_common_shares": issued_common_shares(row, "上櫃"),
+                "issued_common_shares_field": ISSUED_SHARES_FIELDS["上櫃"],
             }
             for row in tpex
             if is_common_stock(str(row.get("SecuritiesCompanyCode", "")).strip())
@@ -633,6 +991,8 @@ def fetch_company_maps(
                 "industry_code": "",
                 "master_source": "TWSE recent listings",
                 "listed_at": listed_at.isoformat(),
+                "issued_common_shares": None,
+                "issued_common_shares_field": ISSUED_SHARES_FIELDS["上市"],
             }
     return companies
 
@@ -835,6 +1195,96 @@ def called_entries(history: dict[str, Any], stock_id: str) -> list[dict[str, Any
     return [entry for entry in raw if isinstance(entry, dict)]
 
 
+def load_published_call_ledger(
+    podcast_dir: Path,
+) -> tuple[list[dict[str, Any]], dict[str, str]]:
+    """Load actual frozen publications, never scan/history candidates.
+
+    `issued_at` is the legacy selection-week end. New ledgers may state the same
+    fact explicitly as `selection_week_end`; outcome/verdict is metadata only.
+    """
+    verdicts: dict[str, str | None] = {}
+    input_hashes: dict[str, str] = {}
+    for path in sorted(podcast_dir.glob("ep*/verdicts.computed.json")):
+        try:
+            payload = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError) as exc:
+            raise DataAbort(f"正式 verdict ledger 無法解析：{path}：{exc}") from exc
+        input_hashes[str(path.relative_to(podcast_dir.parent))] = sha256_file(path)
+        for row in payload.get("results", []):
+            call_id = str(row.get("call_id") or "").strip()
+            if call_id:
+                verdicts[call_id] = row.get("verdict")
+
+    calls: list[dict[str, Any]] = []
+    for path in sorted(podcast_dir.glob("ep*/published-calls.json")):
+        try:
+            payload = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError) as exc:
+            raise DataAbort(f"正式 published call ledger 無法解析：{path}：{exc}") from exc
+        input_hashes[str(path.relative_to(podcast_dir.parent))] = sha256_file(path)
+        raw_selection_end = str(
+            payload.get("selection_week_end") or payload.get("issued_at") or ""
+        )[:10]
+        try:
+            selection_end = date.fromisoformat(raw_selection_end)
+        except ValueError as exc:
+            raise DataAbort(
+                f"正式 published call ledger 缺 selection week end：{path}"
+            ) from exc
+        for row in payload.get("calls", []):
+            quadrant = row.get("quadrant")
+            stock_id = str(row.get("code") or row.get("stock_id") or "").strip()
+            call_id = str(row.get("call_id") or "").strip()
+            if row.get("card_role") != "quadrants" or quadrant not in (1, 2, 3, 4):
+                continue
+            if not stock_id or not call_id:
+                raise DataAbort(f"正式 published call 缺 code/call_id：{path}")
+            calls.append({
+                "stock_id": stock_id,
+                "quadrant": int(quadrant),
+                "selection_week_end": selection_end.isoformat(),
+                "selection_week_end_label": date_label(selection_end),
+                "call_id": call_id,
+                "episode": payload.get("episode"),
+                "verdict": verdicts.get(call_id),
+                "ledger_path": str(path.relative_to(podcast_dir.parent)),
+            })
+    return calls, input_hashes
+
+
+def complete_week_distance(previous: date, current: date) -> int:
+    previous_monday = previous - timedelta(days=previous.weekday())
+    current_monday = current - timedelta(days=current.weekday())
+    return (current_monday - previous_monday).days // 7
+
+
+def latest_same_quadrant_call_in_cooldown(
+    published_calls: list[dict[str, Any]],
+    *,
+    stock_id: str,
+    quadrant: int,
+    selection_week_end: date,
+    complete_weeks: int,
+) -> dict[str, Any] | None:
+    prior: list[dict[str, Any]] = []
+    for call in published_calls:
+        if call.get("stock_id") != stock_id or call.get("quadrant") != quadrant:
+            continue
+        try:
+            call_week_end = date.fromisoformat(str(call["selection_week_end"])[:10])
+        except (KeyError, ValueError) as exc:
+            raise DataAbort(f"published call selection_week_end 不合法：{call}") from exc
+        distance = complete_week_distance(call_week_end, selection_week_end)
+        if 1 <= distance <= complete_weeks:
+            prior.append({**call, "complete_weeks_ago": distance})
+    return max(
+        prior,
+        key=lambda call: (str(call["selection_week_end"]), str(call["call_id"])),
+        default=None,
+    )
+
+
 def sign_streak(values: list[float]) -> int:
     if not values or values[-1] == 0:
         return 0
@@ -879,18 +1329,404 @@ def ranking_view(evidence: dict[str, Any]) -> dict[str, Any]:
     }
 
 
+def evaluate_evidence_quadrants_3_4(
+    evidence: dict[str, Any], policy: dict[str, Any]
+) -> dict[str, Any]:
+    metrics = evidence["metrics"]
+    gates = evidence["gates"]
+    return evaluate_quadrants_3_4(
+        foreign_lots=float(metrics["foreign_lots"]),
+        trust_lots=float(metrics["trust_lots"]),
+        recent2_foreign_lots=float(metrics["recent2_foreign_lots"]),
+        recent2_trust_lots=float(metrics["recent2_trust_lots"]),
+        issued_shares=float(metrics["issued_common_shares"]),
+        raw_return_pct=float(metrics["raw_return_pct"]),
+        excess_pct_points=float(metrics["excess_pct_points"]),
+        liquidity_pass=bool(gates["liquidity_at_least_50m"]),
+        price_floor_pass=bool(gates["close_at_least_5"]),
+        corporate_action_verified=bool(gates["corporate_action_verified"]),
+        policy=policy,
+    )
+
+
+def quadrant_34_ranking_view(
+    evidence: dict[str, Any], evaluation: dict[str, Any]
+) -> dict[str, Any]:
+    metrics = evidence["metrics"]
+    status = evidence["status"]
+    bucket = evaluation["bucket"]
+    labels = {
+        "flow_out": (3, "流出要避"),
+        "divergence": (4, "看戲別當佈局"),
+    }
+    quadrant, label = labels[bucket]
+    score = rounded(float(evaluation["ranking_score"]), 6)
+    return {
+        "stock_id": evidence["stock_id"],
+        "name": evidence["name"],
+        "market": evidence["market"],
+        "industry": evidence["industry"],
+        "quadrant": quadrant,
+        "status": label,
+        "called_in_status": status.get("called_in_status"),
+        "called_in_label": status.get("called_in_label"),
+        "price_state": metrics["price_state"],
+        "display_bucket": bucket,
+        "foreign_lots": metrics["foreign_lots"],
+        "trust_lots": metrics["trust_lots"],
+        "previous_total_buy_lots": None,
+        "raw_return_pct": metrics["raw_return_pct"],
+        "adjusted_return_pct": metrics["adjusted_return_pct"],
+        "excess_pct_points": metrics["excess_pct_points"],
+        "issued_common_shares": metrics["issued_common_shares"],
+        "weak_share_ratio": metrics["weak_share_ratio"],
+        "ranking_score": score,
+        "raw_lane_score": score,
+        "display_score": score,
+        "trigger_streak_weeks": 1,
+        "last_day_fading": status.get("last_day_fading", False),
+    }
+
+
+def select_quadrants_1_2(evidence: list[dict[str, Any]]) -> tuple[
+    dict[str, list[dict[str, Any]]],
+    list[dict[str, Any]],
+    dict[str, int],
+]:
+    """Run the published ①/② ranking and overflow rules unchanged."""
+    candidates = [row for row in evidence if row["status"]["trigger"]]
+    latent_candidates = sorted(
+        (row for row in candidates if row["metrics"]["display_bucket"] == "latent"),
+        key=lambda row: (
+            -row["metrics"]["display_score"],
+            -row["metrics"]["raw_lane_score"],
+            row["stock_id"],
+        ),
+    )
+    expressed_candidates = sorted(
+        (
+            row for row in candidates
+            if row["metrics"]["display_bucket"] == "expressed"
+        ),
+        key=lambda row: (
+            -row["metrics"]["display_score"],
+            -row["metrics"]["raw_lane_score"],
+            row["stock_id"],
+        ),
+    )
+    sector_counts: dict[str, int] = defaultdict(int)
+    selected: dict[str, list[dict[str, Any]]] = {
+        "latent": [],
+        "expressed": [],
+    }
+    overflow: list[dict[str, Any]] = []
+    for bucket, rows, capacity in (
+        ("latent", latent_candidates, 3),
+        ("expressed", expressed_candidates, 2),
+    ):
+        for row in rows:
+            projection = ranking_view(row)
+            sector_key = row["industry_code"]
+            if sector_counts[sector_key] >= 2:
+                projection["overflow_reason"] = "same_industry_cap"
+                overflow.append(projection)
+            elif len(selected[bucket]) >= capacity:
+                projection["overflow_reason"] = "lane_capacity"
+                overflow.append(projection)
+            else:
+                sector_counts[sector_key] += 1
+                selected[bucket].append(projection)
+    return selected, overflow, sector_counts
+
+
+def select_quadrants_3_4(
+    evidence: list[dict[str, Any]],
+    *,
+    policy: dict[str, Any],
+    published_calls: list[dict[str, Any]],
+    selection_week_end: date,
+) -> tuple[
+    dict[str, list[dict[str, Any]]],
+    list[dict[str, Any]],
+    dict[str, Any],
+]:
+    """Rank ③/④, then apply published-call cooldown before public seats."""
+    candidates: dict[str, list[tuple[dict[str, Any], dict[str, Any]]]] = {
+        "flow_out": [],
+        "divergence": [],
+    }
+    for row in evidence:
+        evaluation = evaluate_evidence_quadrants_3_4(row, policy)
+        bucket = evaluation["bucket"]
+        if bucket:
+            candidates[bucket].append((row, evaluation))
+
+    for rows in candidates.values():
+        rows.sort(
+            key=lambda item: (
+                -float(item[1]["ranking_score"]),
+                item[0]["stock_id"],
+            )
+        )
+
+    raw_rankings: dict[str, list[dict[str, Any]]] = {
+        "flow_out": [],
+        "divergence": [],
+    }
+    eligible_rankings: dict[str, list[dict[str, Any]]] = {
+        "flow_out": [],
+        "divergence": [],
+    }
+    cooldown_exclusions: list[dict[str, Any]] = []
+    for bucket in ("flow_out", "divergence"):
+        quadrant = 3 if bucket == "flow_out" else 4
+        for raw_rank, (row, evaluation) in enumerate(candidates[bucket], 1):
+            projection = quadrant_34_ranking_view(row, evaluation)
+            projection["original_rank"] = raw_rank
+            raw_rankings[bucket].append(projection)
+            previous_call = latest_same_quadrant_call_in_cooldown(
+                published_calls,
+                stock_id=row["stock_id"],
+                quadrant=quadrant,
+                selection_week_end=selection_week_end,
+                complete_weeks=int(policy["same_quadrant_cooldown_complete_weeks"]),
+            )
+            if previous_call:
+                excluded = {
+                    **projection,
+                    "public_eligibility": "same_quadrant_cooldown",
+                    "overflow_reason": "same_quadrant_cooldown",
+                    "previous_published_call": previous_call,
+                }
+                cooldown_exclusions.append(excluded)
+            else:
+                projection["public_eligibility"] = "eligible"
+                eligible_rankings[bucket].append(projection)
+
+    q4_disclosure = resolve_q4_disclosure(policy)
+    selected: dict[str, list[dict[str, Any]]] = {
+        "flow_out": [],
+        "divergence": [],
+    }
+    overflow: list[dict[str, Any]] = []
+    for bucket in ("flow_out", "divergence"):
+        if bucket == "flow_out":
+            capacity = 2
+        else:
+            capacity = (
+                int(policy["q4_public_capacity"])
+                if q4_disclosure is not None
+                else 0
+            )
+        for projection in eligible_rankings[bucket]:
+            if len(selected[bucket]) >= capacity:
+                projection = dict(projection)
+                projection["overflow_reason"] = "lane_capacity"
+                overflow.append(projection)
+            else:
+                selected[bucket].append(projection)
+
+    shadow_rankings = {
+        "flow_out": [],
+        "divergence": [
+            {**row, "shadow_rank": rank}
+            for rank, row in enumerate(
+                eligible_rankings["divergence"][: int(policy["q4_shadow_top_k"])],
+                1,
+            )
+        ],
+    }
+    audit = {
+        "raw_candidate_counts": {
+            bucket: len(rows) for bucket, rows in candidates.items()
+        },
+        "public_eligible_counts": {
+            bucket: len(rows) for bucket, rows in eligible_rankings.items()
+        },
+        "raw_rankings": raw_rankings,
+        "eligible_rankings": eligible_rankings,
+        "cooldown_exclusions": cooldown_exclusions,
+        "shadow_rankings": shadow_rankings,
+        "q4_disclosure": q4_disclosure,
+    }
+    return selected, overflow, audit
+
+
+def canonical_payload_sha256(payload: Any) -> str:
+    encoded = json.dumps(
+        payload, ensure_ascii=False, sort_keys=True, separators=(",", ":")
+    ).encode("utf-8")
+    return hashlib.sha256(encoded).hexdigest()
+
+
+def validate_policy_week_record(record: dict[str, Any]) -> None:
+    required = {
+        "schema_version",
+        "selection_week_start",
+        "selection_week_start_label",
+        "selection_week_end",
+        "selection_week_end_label",
+        "price_start",
+        "price_start_label",
+        "episode",
+        "policy_version",
+        "policy_sha256",
+        "policy",
+        "input_hashes",
+        "raw_pool",
+        "dedup_after_pool",
+        "shadow_ranks",
+        "public_ranks",
+        "data_gate",
+    }
+    missing = sorted(required - set(record))
+    if missing:
+        raise DataAbort(f"policy week record 缺欄位：{', '.join(missing)}")
+    if record["data_gate"] != "PASS":
+        raise DataAbort("資料 gate 非 PASS 的週不得 append policy ledger")
+    parsed_dates: dict[str, date] = {}
+    for key in ("selection_week_start", "selection_week_end", "price_start"):
+        try:
+            parsed_dates[key] = date.fromisoformat(str(record[key]))
+        except ValueError as exc:
+            raise DataAbort(f"policy week record {key} 不是 YYYY-MM-DD") from exc
+        expected_label = date_label(parsed_dates[key])
+        if record[f"{key}_label"] != expected_label:
+            raise DataAbort(
+                f"policy week record {key}_label 必須是 {expected_label}"
+            )
+    if not (
+        parsed_dates["price_start"] < parsed_dates["selection_week_start"]
+        <= parsed_dates["selection_week_end"]
+    ):
+        raise DataAbort("policy week record 日期順序不合法")
+    if not re.fullmatch(r"[0-9a-f]{64}", str(record["policy_sha256"])):
+        raise DataAbort("policy week record policy_sha256 不合法")
+    if not isinstance(record["policy"], dict):
+        raise DataAbort("policy week record policy 必須是 object")
+    if record["policy"].get("policy_version") != record["policy_version"]:
+        raise DataAbort("policy week record policy_version 未綁定 policy payload")
+    input_hashes = record["input_hashes"]
+    if not isinstance(input_hashes, dict) or not input_hashes:
+        raise DataAbort("policy week record input_hashes 必須是非空 object")
+    for name, digest in input_hashes.items():
+        if not name or not re.fullmatch(r"[0-9a-f]{64}", str(digest)):
+            raise DataAbort(f"policy week record input hash 不合法：{name}")
+    for key in ("raw_pool", "dedup_after_pool"):
+        pool = record[key]
+        if not isinstance(pool, dict) or set(pool) != {"q1", "q2", "q3", "q4"}:
+            raise DataAbort(f"policy week record {key} 必須完整列 q1-q4")
+        if any(not isinstance(rows, list) for rows in pool.values()):
+            raise DataAbort(f"policy week record {key} 各格必須是 list")
+    if not isinstance(record["shadow_ranks"].get("q4"), list):
+        raise DataAbort("policy week record shadow_ranks.q4 必須是 list")
+
+
+def load_policy_week_records(path: Path) -> list[dict[str, Any]]:
+    existing: list[dict[str, Any]] = []
+    if not path.exists():
+        return existing
+    for line_number, line in enumerate(
+        path.read_text(encoding="utf-8").splitlines(), 1
+    ):
+        if not line.strip():
+            continue
+        try:
+            row = json.loads(line)
+        except json.JSONDecodeError as exc:
+            raise DataAbort(
+                f"policy ledger 第 {line_number} 行不是合法 JSON：{path}"
+            ) from exc
+        if not isinstance(row, dict):
+            raise DataAbort(f"policy ledger 第 {line_number} 行不是 object：{path}")
+        existing.append(row)
+    return existing
+
+
+def valid_policy_week_records(
+    path: Path, policy_sha256: str | None = None
+) -> list[dict[str, Any]]:
+    """Return only latest, non-void weekly revisions for the 8-week review."""
+    latest: dict[str, dict[str, Any]] = {}
+    for row in load_policy_week_records(path):
+        selection_week_end = str(row.get("selection_week_end") or "")
+        if not selection_week_end:
+            raise DataAbort(f"policy ledger record 缺 selection_week_end：{path}")
+        latest[selection_week_end] = row
+    return [
+        latest[week]
+        for week in sorted(latest)
+        if latest[week].get("valid_for_review") is True
+        and (
+            policy_sha256 is None
+            or latest[week].get("policy_sha256") == policy_sha256
+        )
+    ]
+
+
+def append_policy_week_record(path: Path, record: dict[str, Any]) -> str:
+    """Append one preregistration record; exact reruns are idempotent.
+
+    A changed rerun cannot silently replace the record that existed before outcomes:
+    it appends a superseding invalid revision, so that week does not count toward the
+    eight valid complete weeks.
+    """
+    validate_policy_week_record(record)
+    existing = load_policy_week_records(path)
+    identity = record["selection_week_end"]
+    prior = [
+        row for row in existing
+        if row.get("selection_week_end") == identity
+    ]
+    comparable = {
+        key: value for key, value in record.items()
+        if key not in {
+            "run_id",
+            "revision",
+            "supersedes_run_id",
+            "valid_for_review",
+            "invalid_reason",
+        }
+    }
+    content_sha = canonical_payload_sha256(comparable)
+    if prior and prior[-1].get("content_sha256") == content_sha:
+        return "already_recorded"
+
+    revision = len(prior) + 1
+    appended = {
+        **record,
+        "revision": revision,
+        "content_sha256": content_sha,
+        "valid_for_review": not prior,
+        "invalid_reason": (
+            None if not prior
+            else "input_or_rank_changed_after_preregistration; week_void"
+        ),
+        "supersedes_run_id": prior[-1].get("run_id") if prior else None,
+    }
+    appended["run_id"] = canonical_payload_sha256(appended)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("a", encoding="utf-8") as handle:
+        handle.write(json.dumps(appended, ensure_ascii=False, sort_keys=True))
+        handle.write("\n")
+        handle.flush()
+        os.fsync(handle.fileno())
+    return "appended_valid" if appended["valid_for_review"] else "appended_week_void"
+
+
 def build_markdown(result: dict[str, Any]) -> str:
     metadata = result["metadata"]
     lines = [
-        f"# EP{metadata['episode']} 誰先表態 v2 掃描",
+        f"# EP{metadata['episode']} 誰先表態 v4 四格掃描",
         "",
         f"> 法人窗：{metadata['week_start_zh']}–{metadata['week_end_zh']}；"
         f"價格窗：{metadata['price_start_zh']}→{metadata['week_end_zh']}。",
         f"> 規則唯一權威：`{metadata['rule_source']}` docstring（{metadata['rule_version']}）。",
+        f"> Policy：{metadata['policy_version']} · sha256 `{metadata['policy_sha256']}`。",
         "",
         "## 市場 regime",
         "",
-        "| 市場 | 基準報酬 | regime | 普通股 evidence | 觸發數 |",
+        "| 市場 | 基準報酬 | regime | 普通股 evidence | ①②觸發數 |",
         "|---|---:|---|---:|---:|",
     ]
     for market in ("上市", "上櫃"):
@@ -922,6 +1758,29 @@ def build_markdown(result: dict[str, Any]) -> str:
 
     ranking_section("埋伏主榜", result["main_ranking"])
     ranking_section("已發動榜", result["expressed_ranking"])
+    lines.extend([
+        "",
+        f"> ③ 全市場候選 {result['quadrant_34_candidate_counts']['flow_out']} 檔；"
+        f"④ 全市場候選 {result['quadrant_34_candidate_counts']['divergence']} 檔。",
+    ])
+    ranking_section("③ 流出要避", result["flow_out_ranking"])
+    ranking_section("④ 看戲別當佈局", result["divergence_ranking"])
+    ranking_section("④ shadow top-k（不發布）", result["divergence_shadow_ranking"])
+    if result["same_quadrant_cooldown"]:
+        lines.extend([
+            "",
+            "## Same-quadrant cooldown",
+            "",
+            "| 股 | 原始名次 | 前次 call | 前次 verdict |",
+            "|---|---:|---|---|",
+        ])
+        for row in result["same_quadrant_cooldown"]:
+            previous = row["previous_published_call"]
+            lines.append(
+                f"| {row['name']} {row['stock_id']} | {row['original_rank']} | "
+                f"{previous['call_id']}（{previous['selection_week_end_label']}） | "
+                f"{previous.get('verdict') or '尚未開獎'} |"
+            )
 
     lines.extend([
         "", "## Overflow 卡面小字區", "",
@@ -978,7 +1837,7 @@ def build_markdown(result: dict[str, Any]) -> str:
 
 def parse_args() -> argparse.Namespace:
     repo_root = Path(__file__).resolve().parents[4]
-    parser = argparse.ArgumentParser(description="誰先表態 v2 雙市場常設掃描器")
+    parser = argparse.ArgumentParser(description="誰先表態 v4 雙市場四格常設掃描器")
     parser.add_argument("--episode", type=int, required=True, help="輸出 episode 編號，例如 38")
     parser.add_argument("--week-start", type=parse_iso_date, required=True, help="法人週窗起日 YYYY-MM-DD")
     parser.add_argument("--week-end", type=parse_iso_date, required=True, help="法人週窗末日 YYYY-MM-DD")
@@ -988,6 +1847,18 @@ def parse_args() -> argparse.Namespace:
         type=Path,
         default=Path(__file__).resolve().with_name("biaotai-history.json"),
         help="歷史榜單 JSON",
+    )
+    parser.add_argument(
+        "--policy",
+        type=Path,
+        default=DEFAULT_POLICY_PATH,
+        help="versioned/hash-bound 四格 policy JSON",
+    )
+    parser.add_argument(
+        "--policy-ledger",
+        type=Path,
+        default=Path(__file__).resolve().with_name("biaotai-policy-ledger.jsonl"),
+        help="每週事前 shadow/policy append-only ledger",
     )
     parser.add_argument(
         "--output-dir",
@@ -1002,6 +1873,11 @@ def parse_args() -> argparse.Namespace:
     )
     parser.add_argument("--refresh", action="store_true", help="忽略 cache，重抓官方資料")
     parser.add_argument("--no-history-write", action="store_true", help="驗證用：不更新 history")
+    parser.add_argument(
+        "--no-policy-ledger-write",
+        action="store_true",
+        help="驗證用：不 append policy ledger",
+    )
     return parser.parse_args()
 
 
@@ -1012,6 +1888,13 @@ def main() -> int:
     if not (args.price_start < args.week_start <= args.week_end):
         raise DataAbort("日期必須滿足 price-start < week-start <= week-end")
     output_dir = args.output_dir or Path(__file__).resolve().parent.parent / f"ep{args.episode}"
+    policy_path = args.policy.resolve()
+    policy, policy_sha256 = load_policy(policy_path)
+    policy_ledger_path = args.policy_ledger.resolve()
+    podcast_dir = Path(__file__).resolve().parent.parent
+    published_calls, published_call_input_hashes = load_published_call_ledger(
+        podcast_dir
+    )
     fetcher = OfficialFetcher(args.cache_dir.resolve(), refresh=args.refresh)
     history_path = args.history.resolve()
     history = load_history(history_path)
@@ -1097,6 +1980,18 @@ def main() -> int:
                     "reason": "存託憑證" if company.get("industry_code") == DEPOSITARY_RECEIPT_INDUSTRY else "查無官方公司基本資料",
                 })
                 continue
+            issued_shares_value = company.get("issued_common_shares")
+            if (
+                isinstance(issued_shares_value, bool)
+                or not isinstance(issued_shares_value, (int, float))
+                or not math.isfinite(float(issued_shares_value))
+                or float(issued_shares_value) <= 0
+            ):
+                raise DataAbort(
+                    f"{market} {stock_id} 專屬股數欄位缺值／非正數；"
+                    "不得以實收資本額÷面額或 0 代替"
+                )
+            issued_shares_value = float(issued_shares_value)
             industry_code = company.get("industry_code") or "unknown"
             industry = INDUSTRY_NAMES.get(industry_code, f"產業代碼 {industry_code}")
 
@@ -1157,9 +2052,6 @@ def main() -> int:
             alpha = adjusted_return - benchmark_return
             regime = market_summary[market]["regime"]
 
-            flow_abs_pass = foreign_lots >= 500 and trust_lots >= 500
-            q_pass = q is not None and q >= 0.02
-            recent2_pass = recent2_foreign > 0 and recent2_trust > 0
             liquidity_pass = avg_daily_turnover >= 50_000_000
             price_floor_pass = end_close >= 5
             if regime == "修正週":
@@ -1170,15 +2062,22 @@ def main() -> int:
                 price_gate_pass = raw_return <= 2.0 or alpha > 5.0
                 price_gate_detail = "raw R<=+2% or excess>+5pp"
 
-            base_trigger = all((
-                flow_abs_pass,
-                q_pass,
-                recent2_pass,
-                liquidity_pass,
-                price_floor_pass,
-                corporate_action_verified,
-                price_gate_pass,
-            ))
+            quadrant_12 = evaluate_quadrants_1_2(
+                foreign_lots=foreign_lots,
+                trust_lots=trust_lots,
+                recent2_foreign_lots=recent2_foreign,
+                recent2_trust_lots=recent2_trust,
+                q=q,
+                raw_return_pct=raw_return,
+                end_close=end_close,
+                issued_shares=issued_shares_value,
+                liquidity_pass=liquidity_pass,
+                price_floor_pass=price_floor_pass,
+                corporate_action_verified=corporate_action_verified,
+                regime_price_gate_pass=price_gate_pass,
+                policy=policy,
+            )
+            base_trigger = bool(quadrant_12["trigger"])
             c_score = clamp((q or 0.0) / 0.25)
             a_score = clamp((alpha - 2.0) / 8.0)
             u_score = clamp((8.0 - adjusted_return) / 8.0)
@@ -1291,7 +2190,12 @@ def main() -> int:
             )
             exit_reasons: list[dict[str, str]] = []
             if previous:
-                if foreign_lots < 0 or trust_lots < 0 or not (flow_abs_pass and q_pass and recent2_pass):
+                if not (
+                    quadrant_12["weekly_dual_buy"]
+                    and quadrant_12["selected_scale_pass"]
+                    and quadrant_12["q_at_least_0_02"]
+                    and quadrant_12["recent2_both_positive"]
+                ):
                     exit_reasons.append({
                         "rule": "exit_1_signal_reversed_or_failed",
                         "label": "外資投信雙買訊號翻轉／失效",
@@ -1371,6 +2275,19 @@ def main() -> int:
                     f"{adjusted_return:+.1f}%{realized}{warning}"
                 )
             last_day_fading = foreign_values[-1] < 0 or trust_values[-1] < 0
+            quadrant_34 = evaluate_quadrants_3_4(
+                foreign_lots=foreign_lots,
+                trust_lots=trust_lots,
+                recent2_foreign_lots=recent2_foreign,
+                recent2_trust_lots=recent2_trust,
+                issued_shares=issued_shares_value,
+                raw_return_pct=raw_return,
+                excess_pct_points=alpha,
+                liquidity_pass=liquidity_pass,
+                price_floor_pass=price_floor_pass,
+                corporate_action_verified=corporate_action_verified,
+                policy=policy,
+            )
 
             row = {
                 "stock_id": stock_id,
@@ -1415,6 +2332,14 @@ def main() -> int:
                     "recent2_trust_lots": rounded(recent2_trust, 3),
                     "avg_daily_volume_lots": rounded(avg_daily_volume_lots, 3),
                     "avg_daily_turnover_ntd": rounded(avg_daily_turnover, 0),
+                    "issued_common_shares": rounded(issued_shares_value, 0),
+                    "issued_common_shares_field": company.get(
+                        "issued_common_shares_field"
+                    ),
+                    "weak_share_ratio": rounded(
+                        quadrant_34["weak_share_ratio"], 9
+                    ),
+                    "weak_ntd": rounded(quadrant_12["weak_ntd"], 0),
                     "q_weaker_side_over_adv": rounded(q, 6),
                     "raw_return_pct": rounded(raw_return, 6),
                     "adjusted_return_pct": rounded(adjusted_return, 6),
@@ -1429,18 +2354,25 @@ def main() -> int:
                     "display_score": rounded(display_score, 4),
                     "price_state": price_state,
                     "display_bucket": display_bucket,
+                    "quadrant_34_ranking_score": rounded(
+                        quadrant_34["ranking_score"], 6
+                    ),
+                    "quadrant_34_bucket": quadrant_34["bucket"],
                 },
                 "gates": {
                     "foreign_at_least_500": foreign_lots >= 500,
                     "trust_at_least_500": trust_lots >= 500,
-                    "q_at_least_0_02": q_pass,
-                    "recent2_both_positive": recent2_pass,
+                    "q_at_least_0_02": quadrant_12["q_at_least_0_02"],
+                    "recent2_both_positive": quadrant_12["recent2_both_positive"],
                     "liquidity_at_least_50m": liquidity_pass,
                     "close_at_least_5": price_floor_pass,
                     "corporate_action_verified": corporate_action_verified,
                     "regime_price_gate": price_gate_pass,
                     "regime_price_gate_detail": price_gate_detail,
+                    "quadrant_1_2": quadrant_12,
                     "base_trigger": base_trigger,
+                    "quadrant_3_flow_out": quadrant_34["flow_out"],
+                    "quadrant_4_divergence": quadrant_34["divergence"],
                 },
                 "history": {
                     "previous_week_end": (previous_week or {}).get("week_end"),
@@ -1467,34 +2399,17 @@ def main() -> int:
             if trigger:
                 market_summary[market]["trigger_count"] += 1
 
-    candidates = [row for row in evidence if row["status"]["trigger"]]
-    latent_candidates = sorted(
-        (row for row in candidates if row["metrics"]["display_bucket"] == "latent"),
-        key=lambda row: (-row["metrics"]["display_score"], -row["metrics"]["raw_lane_score"], row["stock_id"]),
+    selected, overflow, _ = select_quadrants_1_2(evidence)
+
+    quadrant_34_selected, quadrant_34_overflow, quadrant_34_audit = (
+        select_quadrants_3_4(
+            evidence,
+            policy=policy,
+            published_calls=published_calls,
+            selection_week_end=args.week_end,
+        )
     )
-    expressed_candidates = sorted(
-        (row for row in candidates if row["metrics"]["display_bucket"] == "expressed"),
-        key=lambda row: (-row["metrics"]["display_score"], -row["metrics"]["raw_lane_score"], row["stock_id"]),
-    )
-    sector_counts: dict[str, int] = defaultdict(int)
-    selected: dict[str, list[dict[str, Any]]] = {"latent": [], "expressed": []}
-    overflow: list[dict[str, Any]] = []
-    for bucket, rows, capacity in (
-        ("latent", latent_candidates, 3),
-        ("expressed", expressed_candidates, 2),
-    ):
-        for row in rows:
-            projection = ranking_view(row)
-            sector_key = row["industry_code"]
-            if sector_counts[sector_key] >= 2:
-                projection["overflow_reason"] = "same_industry_cap"
-                overflow.append(projection)
-            elif len(selected[bucket]) >= capacity:
-                projection["overflow_reason"] = "lane_capacity"
-                overflow.append(projection)
-            else:
-                sector_counts[sector_key] += 1
-                selected[bucket].append(projection)
+    overflow.extend(quadrant_34_overflow)
 
     exits = []
     for row in evidence:
@@ -1576,8 +2491,105 @@ def main() -> int:
         if failures:
             raise DataAbort(f"EP38 v2 regression failed：{', '.join(failures)}")
 
+    history_input = {
+        "called_in": history.get("called_in", {}),
+        "weeks": [
+            week for week in history.get("weeks", [])
+            if str(week.get("week_end", "")) < args.week_end.isoformat()
+        ],
+    }
+    input_hashes = {
+        **{
+            f"official:{name}": source["sha256"]
+            for name, source in sorted(fetcher.sources.items())
+        },
+        **{
+            f"published:{name}": digest
+            for name, digest in sorted(published_call_input_hashes.items())
+        },
+        "history:prior_semantic_payload": canonical_payload_sha256(history_input),
+    }
+    raw_pool_12 = {
+        "q1": [
+            row["stock_id"] for row in evidence
+            if row["status"]["trigger"]
+            and row["metrics"]["display_bucket"] == "latent"
+        ],
+        "q2": [
+            row["stock_id"] for row in evidence
+            if row["status"]["trigger"]
+            and row["metrics"]["display_bucket"] == "expressed"
+        ],
+    }
+    policy_week_record = {
+        "schema_version": 1,
+        "selection_week_start": args.week_start.isoformat(),
+        "selection_week_start_label": date_label(args.week_start),
+        "selection_week_end": args.week_end.isoformat(),
+        "selection_week_end_label": date_label(args.week_end),
+        "price_start": args.price_start.isoformat(),
+        "price_start_label": date_label(args.price_start),
+        "episode": args.episode,
+        "policy_version": policy["policy_version"],
+        "policy_sha256": policy_sha256,
+        "policy": policy,
+        "input_hashes": input_hashes,
+        "raw_pool": {
+            **raw_pool_12,
+            "q3": [
+                row["stock_id"]
+                for row in quadrant_34_audit["raw_rankings"]["flow_out"]
+            ],
+            "q4": [
+                row["stock_id"]
+                for row in quadrant_34_audit["raw_rankings"]["divergence"]
+            ],
+        },
+        "dedup_after_pool": {
+            **raw_pool_12,
+            "q3": [
+                row["stock_id"]
+                for row in quadrant_34_audit["eligible_rankings"]["flow_out"]
+            ],
+            "q4": [
+                row["stock_id"]
+                for row in quadrant_34_audit["eligible_rankings"]["divergence"]
+            ],
+        },
+        "same_quadrant_cooldown": [
+            {
+                "stock_id": row["stock_id"],
+                "quadrant": row["quadrant"],
+                "original_rank": row["original_rank"],
+                "previous_published_call": row["previous_published_call"],
+            }
+            for row in quadrant_34_audit["cooldown_exclusions"]
+        ],
+        "shadow_ranks": {
+            "q4": [
+                {
+                    "rank": row["shadow_rank"],
+                    "stock_id": row["stock_id"],
+                    "ranking_score": row["ranking_score"],
+                }
+                for row in quadrant_34_audit["shadow_rankings"]["divergence"]
+            ]
+        },
+        "public_ranks": {
+            "q3": [row["stock_id"] for row in quadrant_34_selected["flow_out"]],
+            "q4": [row["stock_id"] for row in quadrant_34_selected["divergence"]],
+        },
+        "data_gate": "PASS",
+    }
+    policy_ledger_operation = (
+        "skipped"
+        if args.no_policy_ledger_write
+        else append_policy_week_record(policy_ledger_path, policy_week_record)
+    )
+
     result = {
         "schema_version": 1,
+        "policy": policy,
         "metadata": {
             "episode": args.episode,
             "rule_version": RULE_VERSION,
@@ -1599,10 +2611,28 @@ def main() -> int:
             "corporate_action_coverage": action_coverage,
             "history_path": str(history_path),
             "history_previous_week_end": (previous_week or {}).get("week_end"),
+            "policy_path": str(policy_path),
+            "policy_version": policy["policy_version"],
+            "policy_sha256": policy_sha256,
+            "policy_ledger_path": str(policy_ledger_path),
         },
         "market_summary": market_summary,
         "main_ranking": selected["latent"],
         "expressed_ranking": selected["expressed"],
+        "flow_out_ranking": quadrant_34_selected["flow_out"],
+        "divergence_ranking": quadrant_34_selected["divergence"],
+        "divergence_shadow_ranking": quadrant_34_audit["shadow_rankings"][
+            "divergence"
+        ],
+        "q4_disclosure": quadrant_34_audit["q4_disclosure"],
+        "quadrant_34_candidate_counts": quadrant_34_audit[
+            "raw_candidate_counts"
+        ],
+        "quadrant_34_public_eligible_counts": quadrant_34_audit[
+            "public_eligible_counts"
+        ],
+        "quadrant_34_raw_rankings": quadrant_34_audit["raw_rankings"],
+        "same_quadrant_cooldown": quadrant_34_audit["cooldown_exclusions"],
         "overflow_display": overflow_display,
         "overflow": overflow,
         "exits": exits,
@@ -1615,6 +2645,9 @@ def main() -> int:
             "dual_market_institutional": "PASS",
             "ma20_sessions": 20,
             "history_operation": "skipped" if args.no_history_write else "upsert",
+            "policy_ledger_operation": policy_ledger_operation,
+            "policy_hash_gate": "PASS",
+            "issued_common_shares_gate": "PASS",
             "regression_fixture": "EP38-v2" if regression_checks else None,
             "regression_checks": regression_checks,
         },
@@ -1658,6 +2691,8 @@ def main() -> int:
         week_record = {
             "episode": args.episode,
             "rule_version": RULE_VERSION,
+            "policy_version": policy["policy_version"],
+            "policy_sha256": policy_sha256,
             "week_start": args.week_start.isoformat(),
             "week_start_label": date_label(args.week_start),
             "week_end": args.week_end.isoformat(),
@@ -1667,6 +2702,29 @@ def main() -> int:
             "generated_at_asia_taipei": generated_at,
             "main_ranking": [row["stock_id"] for row in selected["latent"]],
             "expressed_ranking": [row["stock_id"] for row in selected["expressed"]],
+            "flow_out_ranking": [
+                row["stock_id"] for row in quadrant_34_selected["flow_out"]
+            ],
+            "divergence_ranking": [
+                row["stock_id"] for row in quadrant_34_selected["divergence"]
+            ],
+            "divergence_shadow_ranking": [
+                row["stock_id"]
+                for row in quadrant_34_audit["shadow_rankings"]["divergence"]
+            ],
+            "quadrant_34_raw_rankings": {
+                bucket: [row["stock_id"] for row in rows]
+                for bucket, rows in quadrant_34_audit["raw_rankings"].items()
+            },
+            "same_quadrant_cooldown": [
+                {
+                    "stock_id": row["stock_id"],
+                    "quadrant": row["quadrant"],
+                    "original_rank": row["original_rank"],
+                    "previous_published_call": row["previous_published_call"],
+                }
+                for row in quadrant_34_audit["cooldown_exclusions"]
+            ],
             "overflow": [row["stock_id"] for row in overflow],
             "signals": signal_rows,
             "output_json": str(output_json),
@@ -1691,6 +2749,8 @@ def main() -> int:
     print(f"[saved] {output_markdown}")
     if not args.no_history_write:
         print(f"[history upsert] {history_path}")
+    if not args.no_policy_ledger_write:
+        print(f"[policy ledger {policy_ledger_operation}] {policy_ledger_path}")
     return 0
 
 
