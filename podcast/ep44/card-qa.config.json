@@ -1,0 +1,36 @@
+{
+  "_comment": "EP44 誰先表態卡面斷言；通用斷言由 podcast/tools/check-card-qa.mjs 執行",
+  "allowed_canvas": [
+    [
+      1080,
+      1080
+    ]
+  ],
+  "required_full_names": [
+    "長榮",
+    "華航",
+    "奇鋐",
+    "聯亞",
+    "百和",
+    "昇陽半導體",
+    "崇越",
+    "智伸科"
+  ],
+  "forbidden_words": [
+    "——",
+    "Codex",
+    "Qwen",
+    "Gemini",
+    "目標價",
+    "支撐",
+    "建議買",
+    "可以買",
+    "跟著我",
+    "進場訊號"
+  ],
+  "required_phrases": [
+    "非投資建議",
+    "④ 歷史發布 6 筆，其中 4 筆尚未開獎；已開獎 2 筆為 0 中、0 平手、2 失準。"
+  ],
+  "check_balance": false
+}

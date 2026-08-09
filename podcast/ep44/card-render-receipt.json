@@ -1,0 +1,45 @@
+{
+  "_purpose": "卡圖 ↔ 資料源的綁定。只 hash PNG／JPEG 檔案的話，用錯資料 render 的圖只要沒人動它就永遠通過。",
+  "_decoded_note": "output hash 用解碼後的像素，不是檔案 bytes——PNG 重壓縮或 JPEG metadata 改寫會換 bytes但畫面可能不變，用檔案 hash 會製造假警報。",
+  "episode": "EP44",
+  "recorded_at": "2026-08-09 23:43:08",
+  "source_hashes": {
+    "biaotai-scan.json": "ea4eaccd398f817e28c376e7cdf3864d0d3433fb50cdd39e1a20b8c90dc16fe9"
+  },
+  "template_hashes": {
+    "下週族群風向/EP44-下週族群風向.html": "3abd7992eea5fe6f4d0c4a9ebb36ef59964101f9a4048aea7beb5d1e4bdf7eb6"
+  },
+  "render_fingerprint": {
+    "shared": [
+      "tools/render-card.mjs:absent",
+      "tools/lib/card-render.mjs:absent",
+      "tools/gen-sector-card.mjs:7c5a95fe447bfb01",
+      "tools/gen-weekly-scorecard.mjs:b2d0a425b08bf0aa",
+      "tools/lib/episode-artifacts.mjs:975e44cc478e88cd",
+      "tools/lib/scorecard-render.mjs:5fda67ab755d48ed"
+    ],
+    "episode_local": [
+      "下週族群風向/shot.mjs:715f7b0fff65ad3e"
+    ]
+  },
+  "cards": [
+    {
+      "rel": "下週族群風向/EP44-下週族群風向-01-封面.png",
+      "hash": "7712389a31aec444a66576fef24756c5eb3d89f83b54943e2575a43ae1ecdbab",
+      "size": "2160x2160",
+      "method": "ffmpeg_rgba_pixels"
+    },
+    {
+      "rel": "下週族群風向/EP44-下週族群風向-03-籌碼矩陣.png",
+      "hash": "22dbad0de73959f0112896c0a4cee43f0b8723a63f2b4805b643f0d4cad22107",
+      "size": "2160x2160",
+      "method": "ffmpeg_rgba_pixels"
+    },
+    {
+      "rel": "下週族群風向/EP44-下週族群風向-04-排行.png",
+      "hash": "4f5f1d429a7657c89caef7997b796143b9a0970cd91aa6729ffedc1bbd7b10f2",
+      "size": "2160x2160",
+      "method": "ffmpeg_rgba_pixels"
+    }
+  ]
+}
