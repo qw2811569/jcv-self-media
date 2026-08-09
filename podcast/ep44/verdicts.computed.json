@@ -1,0 +1,125 @@
+{
+  "_purpose": "機械算出的開獎結果。verdict 由契約 ＋ 報酬掃描決定，不經 LLM。",
+  "_ruling": "2026-08-08 主持人裁定：全格一律用期末超額報酬（total_return_adjusted vs 發行量加權股價報酬指數）。②格原本的「窗內收紅天數」路徑判法作廢——大盤上漲時它會把所有勸退判成失敗，量錯了東西。取代 2026-08-01 裁定。",
+  "episode": "ep44",
+  "computed_at": "2026-08-08T09:42:46.078Z",
+  "parent_population": "ep42/published-calls.json",
+  "strip": {
+    "大中": 0,
+    "中": 3,
+    "失準": 5,
+    "平手": 0
+  },
+  "data_pending": 0,
+  "hit_rate_pct": 37.5,
+  "hit_rate_basis": "（大中＋中）÷（大中＋中＋失準）；平手不進分母",
+  "results": [
+    {
+      "call_id": "EP42-2881",
+      "code": "2881",
+      "name": "富邦金",
+      "quadrant": 1,
+      "profile": "quadrants-v2.q1-latent@1",
+      "excess_pp": -4.9072,
+      "verdict": "失準",
+      "trace": [
+        "excess = -4.9072 pp（total_return_adjusted）",
+        "threshold（outperform）→ 失準"
+      ]
+    },
+    {
+      "call_id": "EP42-2610",
+      "code": "2610",
+      "name": "華航",
+      "quadrant": 2,
+      "profile": "quadrants-v2.q2-no-chase@2",
+      "excess_pp": -2.153,
+      "verdict": "中",
+      "trace": [
+        "excess = -2.1530 pp（total_return_adjusted）",
+        "②格裁定（2026-08-08）：窗內收紅天數路徑作廢，一律期末超額報酬",
+        "期末超額 <= 0 → 中（沒有跑贏報酬指數）"
+      ]
+    },
+    {
+      "call_id": "EP42-2357",
+      "code": "2357",
+      "name": "華碩",
+      "quadrant": 2,
+      "profile": "quadrants-v2.q2-no-chase@2",
+      "excess_pp": -1.7353,
+      "verdict": "中",
+      "trace": [
+        "excess = -1.7353 pp（total_return_adjusted）",
+        "②格裁定（2026-08-08）：窗內收紅天數路徑作廢，一律期末超額報酬",
+        "期末超額 <= 0 → 中（沒有跑贏報酬指數）"
+      ]
+    },
+    {
+      "call_id": "EP42-2006",
+      "code": "2006",
+      "name": "東和鋼鐵",
+      "quadrant": 2,
+      "profile": "quadrants-v2.q2-no-chase@2",
+      "excess_pp": 16.0332,
+      "verdict": "失準",
+      "trace": [
+        "excess = 16.0332 pp（total_return_adjusted）",
+        "②格裁定（2026-08-08）：窗內收紅天數路徑作廢，一律期末超額報酬",
+        "期末超額 > 0 → 失準（跑贏報酬指數）"
+      ]
+    },
+    {
+      "call_id": "EP42-2337",
+      "code": "2337",
+      "name": "旺宏",
+      "quadrant": 3,
+      "profile": "quadrants-v2.q3-flow-out@1",
+      "excess_pp": 18.2961,
+      "verdict": "失準",
+      "trace": [
+        "excess = 18.2961 pp（total_return_adjusted）",
+        "threshold（underperform）→ 失準"
+      ]
+    },
+    {
+      "call_id": "EP42-2344",
+      "code": "2344",
+      "name": "華邦電",
+      "quadrant": 3,
+      "profile": "quadrants-v2.q3-flow-out@1",
+      "excess_pp": 23.1698,
+      "verdict": "失準",
+      "trace": [
+        "excess = 23.1698 pp（total_return_adjusted）",
+        "threshold（underperform）→ 失準"
+      ]
+    },
+    {
+      "call_id": "EP42-2330",
+      "code": "2330",
+      "name": "台積電",
+      "quadrant": 4,
+      "profile": "quadrants-v2.q4-divergence-avoid@1",
+      "excess_pp": -4.8675,
+      "verdict": "中",
+      "trace": [
+        "excess = -4.8675 pp（total_return_adjusted）",
+        "threshold（underperform）→ 中"
+      ]
+    },
+    {
+      "call_id": "EP42-1303",
+      "code": "1303",
+      "name": "南亞",
+      "quadrant": 4,
+      "profile": "quadrants-v2.q4-divergence-avoid@1",
+      "excess_pp": 15.2689,
+      "verdict": "失準",
+      "trace": [
+        "excess = 15.2689 pp（total_return_adjusted）",
+        "threshold（underperform）→ 失準"
+      ]
+    }
+  ]
+}

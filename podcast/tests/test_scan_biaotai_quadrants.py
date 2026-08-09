@@ -102,17 +102,20 @@ class PolicyAndSharesTests(unittest.TestCase):
             POLICY["q4_disclosure_payload"]["historical_record"],
             {
                 "published_count": 6,
-                "opened_count": 2,
-                "pending_count": 4,
+                "opened_count": 6,
+                "pending_count": 0,
                 "tie_count": 0,
-                "effective_denominator": 2,
-                "hit_count": 0,
-                "miss_count": 2,
+                "effective_denominator": 6,
+                "hit_count": 3,
+                "miss_count": 3,
             },
         )
         self.assertEqual(
-            [call["stock_id"] for call in POLICY["q4_disclosure_payload"]["opened_pairs"][0]["calls"]],
-            ["2880", "2892"],
+            [
+                [call["stock_id"] for call in pair["calls"]]
+                for pair in POLICY["q4_disclosure_payload"]["opened_pairs"]
+            ],
+            [["1303", "2618"], ["2880", "2892"], ["1303", "2330"]],
         )
         self.assertNotIn("selection_limit_evidence", POLICY["q4_disclosure_payload"])
         self.assertEqual(POLICY["same_quadrant_cooldown_complete_weeks"], 8)

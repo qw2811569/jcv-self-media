@@ -60,7 +60,7 @@ def record() -> dict:
 
 
 class PolicyLedgerTests(unittest.TestCase):
-    def test_tracked_host_patch_is_hash_bound_week_void_and_keeps_shadow(self) -> None:
+    def test_tracked_host_patch_stays_immutable_after_disclosure_correction(self) -> None:
         rows = SCAN.load_policy_week_records(TRACKED_LEDGER_PATH)
         self.assertEqual([row["revision"] for row in rows], [1, 2, 3])
         original = rows[0]
@@ -70,13 +70,46 @@ class PolicyLedgerTests(unittest.TestCase):
             [entry["stock_id"] for entry in original["shadow_ranks"]["q4"]],
             ["5434", "4551"],
         )
-        matching = [
+        # EP44 發布後才補齊 EP38／EP42 verdict grounding；只更新下一集使用的
+        # policy，不得回寫 EP44 append-only ledger 冒充當時已知。歷史 revision 3
+        # 因此刻意保留舊 policy hash，且兩版除了 disclosure payload 必須完全相同。
+        matching_current_policy = [
             row for row in rows
             if row.get("selection_week_end") == "2026-08-07"
             and row.get("policy_sha256") == POLICY_SHA256
         ]
-        self.assertEqual(len(matching), 1)
-        row = matching[0]
+        self.assertEqual(matching_current_policy, [])
+        row = rows[-1]
+        self.assertNotEqual(row["policy_sha256"], POLICY_SHA256)
+        historical_policy = copy.deepcopy(row["policy"])
+        current_policy = copy.deepcopy(POLICY)
+        historical_disclosure = historical_policy.pop("q4_disclosure_payload")
+        current_disclosure = current_policy.pop("q4_disclosure_payload")
+        self.assertEqual(historical_policy, current_policy)
+        self.assertEqual(
+            historical_disclosure["historical_record"],
+            {
+                "published_count": 6,
+                "opened_count": 2,
+                "pending_count": 4,
+                "tie_count": 0,
+                "effective_denominator": 2,
+                "hit_count": 0,
+                "miss_count": 2,
+            },
+        )
+        self.assertEqual(
+            current_disclosure["historical_record"],
+            {
+                "published_count": 6,
+                "opened_count": 6,
+                "pending_count": 0,
+                "tie_count": 0,
+                "effective_denominator": 6,
+                "hit_count": 3,
+                "miss_count": 3,
+            },
+        )
         self.assertEqual(
             (
                 row["selection_week_start_label"],
@@ -96,7 +129,6 @@ class PolicyLedgerTests(unittest.TestCase):
         )
         self.assertEqual(row["supersedes_run_id"], rows[-2]["run_id"])
         self.assertEqual(row["data_gate"], "PASS")
-        self.assertEqual(row["policy"], POLICY)
         self.assertEqual(len(row["input_hashes"]), 97)
         self.assertEqual(
             row["input_hashes"]["official:twse_ind.json"],

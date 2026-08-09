@@ -127,6 +127,32 @@ const runGate = (script, args) => {
 
 const FIXTURES = [
   {
+    n: 37,
+    name: 'published call 已過觀察窗卻沒有任何 verdict',
+    gate: 'check-biaotai-disclosure.mjs',
+    setup() {
+      const f = P('ep42/published-calls.json')
+      const bak = path.join(tmp, 'biaotai-overdue-published-calls.json')
+      fs.copyFileSync(f, bak)
+      const published = readJson(f)
+      published.calls.push({
+        call_id: 'EP42-9999-FIXTURE',
+        code: '9999',
+        name: '逾期未開獎 fixture',
+        quadrant: 1,
+        card_role: 'quadrants',
+        scored: true,
+      })
+      writeJson(f, published)
+      return {
+        args: ['--as-of', '2026-08-10'],
+        restore: () => fs.copyFileSync(bak, f),
+        detail: '在已於 2026-08-07(Fri) 到期的 EP42 注入一筆無 verdict call',
+      }
+    },
+    expect: /OVERDUE_VERDICT_GAP.*as_of=2026-08-10\(Mon\)[\s\S]*EP42-9999-FIXTURE.*window_end=2026-08-07\(Fri\)/,
+  },
+  {
     n: 36,
     name: '④ disclosure 倒回回測帳 4/1/3/1/2 + 致茂／健策',
     gate: 'check-biaotai-disclosure.mjs',

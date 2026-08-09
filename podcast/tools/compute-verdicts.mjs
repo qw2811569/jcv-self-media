@@ -6,16 +6,16 @@
 // 沒有一段 code 在算它——verdict 一直是 LLM 讀散文填進 scoring-population.json 的。
 // 這是「確定性重複流程要進 runner」（CLAUDE.md 鐵律 15）最貴的一個違反。
 //
-// 判定尺（2026-08-01 主持人裁定「②格留路徑，其他純期末」）：
-//   ①③④ → 純期末超額 vs threshold
-//   ②    → stage_a 窗內紅天數 guard，未觸發才走 stage_b 勸退尺
+// 判定尺（2026-08-08 主持人裁定「全格一律用期末超額報酬」，取代 2026-08-01 裁定）：
+//   全部 → 純期末超額 vs threshold；② 格窗內收紅天數（stage_a）路徑作廢——
+//          大盤上漲時它會把所有勸退判成失敗，量錯了東西。
 //   全部 → 法人型 invalidation atom 一律不計分（實查 EP42 七檔從沒觸發過）
 //
 // 用法：
 //   node tools/compute-verdicts.mjs ep42                    # 算，印表
 //   node tools/compute-verdicts.mjs ep42 --write            # 寫進 ep42/verdicts.computed.json
 //   node tools/compute-verdicts.mjs ep42 --verify           # 比對現有 scoring-population.json
-//   node tools/compute-verdicts.mjs ep42 --daily <json>     # 餵逐日收盤（② 格需要）
+//   node tools/compute-verdicts.mjs ep42 --legacy-two-stage # 只供回放 2026-08-01 舊尺
 
 import fs from 'node:fs'
 import path from 'node:path'
@@ -27,6 +27,7 @@ const ep = argv.find((a) => /^ep\d+$/.test(a))
 const arg = (f) => { const i = argv.indexOf(f); return i >= 0 ? argv[i + 1] : null }
 const doWrite = argv.includes('--write')
 const doVerify = argv.includes('--verify')
+const legacyTwoStage = argv.includes('--legacy-two-stage')
 
 if (!ep) {
   console.error('用法：node tools/compute-verdicts.mjs ep42 [--write] [--verify] [--daily <json>]')
@@ -44,6 +45,26 @@ const readJson = (rel, required = true) => {
 }
 
 // ── 輸入 ───────────────────────────────────────────────────
+const contractTriplet = [
+  ep + '/forecast-contracts.json',
+  ep + '/reveal-scan-contract.json',
+  ep + '/definition-lock.json',
+]
+const missingContracts = contractTriplet.filter((rel) => !fs.existsSync(path.join(podcastDir, rel)))
+if (missingContracts.length) {
+  const publishedPath = path.join(podcastDir, ep, 'published-calls.json')
+  let legacy = false
+  if (fs.existsSync(publishedPath)) {
+    const published = JSON.parse(fs.readFileSync(publishedPath, 'utf8'))
+    legacy = String(published.forecast_role_policy || '').startsWith('legacy')
+  }
+  console.error(
+    '❌ ' + (legacy ? 'LEGACY_CONTRACT_GAP' : 'CONTRACT_GAP') + ': ' +
+    ep.toUpperCase() + ' 缺 ' + missingContracts.join(', '),
+  )
+  console.error('   compute-verdicts 不會把缺契約降級成 data_pending，也不會覆寫事後凍結的 verdict 檔。')
+  process.exit(1)
+}
 const contracts = readJson(`${ep}/forecast-contracts.json`)
 const scan = readJson(`${ep}/reveal-scan-contract.json`)
 const lock = readJson(`${ep}/definition-lock.json`)
@@ -68,7 +89,8 @@ const parent = readJson(parentRel)
   }
 }
 
-// ②格 stage_a 的逐日 OHLC。預設讀 collect-reveal-daily.mjs 的產物。
+// ②格 stage_a（窗內紅天數）已於 2026-08-08 裁定作廢，不再參與現行判定。
+// daily 讀入與 redDays() 保留只供歷史回放（EP42 舊尺審計）。
 const dailyPath = arg('--daily') || path.join(podcastDir, ep, 'reveal-daily.json')
 const dailyDoc = fs.existsSync(dailyPath) ? JSON.parse(fs.readFileSync(dailyPath, 'utf8')) : null
 const daily = dailyDoc?.series || null
@@ -80,11 +102,20 @@ const officialDays = dailyDoc?.official_trading_days || null
 // 在 typed 化落地前，這裡只認得下面這組固定樣式，**認不得就 throw**——
 // 絕不猜，否則就是把歧義程式化（Codex R2 §Phase2 原話）。
 const parseCmp = (s) => {
-  const m = String(s).match(/excess\s*(<=|>=|<|>)\s*([+-]?\d+(?:\.\d+)?)/)
-  if (m) return { op: m[1], value: Number(m[2]) }
+  // band 必須先試；否則單邊 regex 會先咬到後半段 excess <= +2，
+  // 把 q1 的 miss 分支變成不可達，並把失準假報成平手。
   const band = String(s).match(/([+-]?\d+(?:\.\d+)?)\s*<=\s*excess\s*<=\s*([+-]?\d+(?:\.\d+)?)/)
   if (band) return { op: 'band', lo: Number(band[1]), hi: Number(band[2]) }
+  const m = String(s).match(/excess\s*(<=|>=|<|>)\s*([+-]?\d+(?:\.\d+)?)/)
+  if (m) return { op: m[1], value: Number(m[2]) }
   return null
+}
+{
+  const band = parseCmp('-2 <= excess <= +2')
+  if (!band || band.op !== 'band' || band.lo !== -2 || band.hi !== 2) {
+    console.error('❌ parseCmp 自我檢查失敗：partial band 沒被解析成 -2..+2')
+    process.exit(1)
+  }
 }
 const cmpHolds = (c, x) => {
   if (!c) return false
@@ -129,6 +160,32 @@ const QUADRANT_PROFILE = {
   4: 'quadrants-v2.q4-divergence-avoid@1',
 }
 
+// 舊 reveal schema 只有 published_return_pct，沒有相對報酬欄位。
+// return_status=ok 代表個股報酬已齊，不代表 runner 擁有可判定的 benchmark；
+// 這種 shape 必須明確 ABORT，絕不能包裝成 data_pending。
+const schemaGapCalls = (parent.calls || []).filter((call) => {
+  if (call.scored === false) return false
+  const row = byCode.get(String(call.code))
+  return row?.return_status === 'ok' &&
+    !Number.isFinite(row.excess_pp_vs_taiex_total_return)
+})
+if (schemaGapCalls.length) {
+  const legacyCount = schemaGapCalls.filter((call) => {
+    const row = byCode.get(String(call.code))
+    return Number.isFinite(row?.published_return_pct)
+  }).length
+  console.error(
+    '❌ RETURN_SCHEMA_GAP: ' + ep.toUpperCase() + ' 有 ' + schemaGapCalls.length +
+    ' 筆 return_status=ok，卻缺 excess_pp_vs_taiex_total_return。',
+  )
+  console.error(
+    '   其中 ' + legacyCount +
+    ' 筆只有 published_return_pct；runner 無法憑個股報酬猜 benchmark，拒絕假報 data_pending。',
+  )
+  console.error('   calls: ' + schemaGapCalls.map((call) => call.call_id).join(', '))
+  process.exit(1)
+}
+
 const results = []
 for (const call of parent.calls || []) {
   if (call.scored === false) continue
@@ -144,10 +201,14 @@ for (const call of parent.calls || []) {
       verdict: 'data_pending', reason: '報酬掃描沒有這一檔', trace })
     continue
   }
-  if (row.return_status !== 'ok' || !Number.isFinite(row.excess_pp_vs_taiex_total_return)) {
+  if (row.return_status !== 'ok') {
     results.push({ call_id: call.call_id, code, name: call.name, quadrant: call.quadrant,
       verdict: 'data_pending', reason: `return_status=${row.return_status}`, trace })
     continue
+  }
+  if (!Number.isFinite(row.excess_pp_vs_taiex_total_return)) {
+    console.error(`❌ ${call.call_id}: return_status=ok 但缺 excess_pp_vs_taiex_total_return`)
+    process.exit(1)
   }
   if (!prof) {
     console.error(`❌ ${call.call_id}: 象限 ${call.quadrant} 找不到 profile ${profileId}`)
@@ -159,7 +220,16 @@ for (const call of parent.calls || []) {
 
   let verdict
 
-  if (prof.direction === 'two_stage_no_chase') {
+  if (prof.direction === 'two_stage_no_chase' && !legacyTwoStage) {
+    // ② 格：2026-08-08 裁定，窗內收紅天數（stage_a）路徑作廢，
+    // 現行尺改成期末超額 <= 0 為中、> 0 為失準；舊 contract 裡的
+    // stage_b +2pp 邊界只屬於凍結帳，不得拿來算現行尺。
+    trace.push('②格裁定（2026-08-08）：窗內收紅天數路徑作廢，一律期末超額報酬')
+    verdict = excess <= 0 ? '中' : '失準'
+    trace.push(excess <= 0
+      ? '期末超額 <= 0 → 中（沒有跑贏報酬指數）'
+      : '期末超額 > 0 → 失準（跑贏報酬指數）')
+  } else if (prof.direction === 'two_stage_no_chase') {
     // ② 格：先 stage_a，未觸發才 stage_b
     const series = daily?.[code]
     const rd = redDays(series)
@@ -222,7 +292,7 @@ const hitRate = denom ? ((strip['大中'] + strip['中']) / denom) * 100 : null
 
 const out = {
   _purpose: '機械算出的開獎結果。verdict 由契約 ＋ 報酬掃描決定，不經 LLM。',
-  _ruling: '2026-08-01 主持人裁定：②格看窗內路徑，①③④ 純期末超額；法人型 invalidation 不計分。',
+  _ruling: '2026-08-08 主持人裁定：全格一律用期末超額報酬（total_return_adjusted vs 發行量加權股價報酬指數）。②格原本的「窗內收紅天數」路徑判法作廢——大盤上漲時它會把所有勸退判成失敗，量錯了東西。取代 2026-08-01 裁定。',
   episode: ep,
   computed_at: null,
   parent_population: parentRel,

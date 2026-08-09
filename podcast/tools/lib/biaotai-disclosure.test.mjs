@@ -14,26 +14,44 @@ const toolsDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'
 const podcastDir = path.resolve(toolsDir, '..')
 const policyPath = path.join(podcastDir, 'data', 'biaotai-policy-q34-r6-2026-08-09.json')
 
-test('第一手發布帳推導出 ④ 的 6 發布／2 開獎／4 未開獎與 EP40 pair', () => {
-  const payload = deriveQ4Disclosure(podcastDir)
+const writeJson = (file, value) => fs.writeFileSync(file, `${JSON.stringify(value, null, 2)}\n`)
+
+test('第一手發布帳推導出 ④ 的 6 發布／6 開獎與 EP38／EP40／EP42 pair', () => {
+  const payload = deriveQ4Disclosure(podcastDir, { asOf: '2026-08-10' })
   assert.deepEqual(payload.historical_record, {
     published_count: 6,
-    opened_count: 2,
-    pending_count: 4,
+    opened_count: 6,
+    pending_count: 0,
     tie_count: 0,
-    effective_denominator: 2,
-    hit_count: 0,
-    miss_count: 2,
+    effective_denominator: 6,
+    hit_count: 3,
+    miss_count: 3,
   })
-  assert.deepEqual(payload.opened_pairs, [{
-    episode: 'EP40',
-    calls: [
-      { call_id: 'EP40-2880', stock_id: '2880', name: '華南金', excess_pp: 8.5332, verdict: '失準' },
-      { call_id: 'EP40-2892', stock_id: '2892', name: '第一金', excess_pp: 8.3051, verdict: '失準' },
-    ],
-  }])
+  assert.deepEqual(payload.opened_pairs, [
+    {
+      episode: 'EP38',
+      calls: [
+        { call_id: 'EP38-1303', stock_id: '1303', name: '南亞', excess_pp: -13.1921, verdict: '大中' },
+        { call_id: 'EP38-2618', stock_id: '2618', name: '長榮航', excess_pp: -3.6017, verdict: '中' },
+      ],
+    },
+    {
+      episode: 'EP40',
+      calls: [
+        { call_id: 'EP40-2880', stock_id: '2880', name: '華南金', excess_pp: 8.5332, verdict: '失準' },
+        { call_id: 'EP40-2892', stock_id: '2892', name: '第一金', excess_pp: 8.3051, verdict: '失準' },
+      ],
+    },
+    {
+      episode: 'EP42',
+      calls: [
+        { call_id: 'EP42-1303', stock_id: '1303', name: '南亞', excess_pp: 15.2689, verdict: '失準' },
+        { call_id: 'EP42-2330', stock_id: '2330', name: '台積電', excess_pp: -4.8675, verdict: '中' },
+      ],
+    },
+  ])
   assert.equal(Object.hasOwn(payload, 'selection_limit_evidence'), false)
-  assert.match(payload.card_copy, /發布 6 筆，其中 4 筆尚未開獎；已開獎 2 筆/)
+  assert.match(payload.card_copy, /發布 6 筆，其中 0 筆尚未開獎；已開獎 6 筆/)
 })
 
 test('舊 4/1/3/1/2 + 致茂／健策 payload 會被 CLI gate 擋下', () => {
@@ -63,6 +81,7 @@ test('舊 4/1/3/1/2 + 致茂／健策 payload 會被 CLI gate 擋下', () => {
         path.join(toolsDir, 'check-biaotai-disclosure.mjs'),
         '--podcast-dir', podcastDir,
         '--policy', mutatedPolicy,
+        '--as-of', '2026-08-10',
       ], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }),
       (error) => {
         assert.equal(error.status, 1)
@@ -75,8 +94,75 @@ test('舊 4/1/3/1/2 + 致茂／健策 payload 會被 CLI gate 擋下', () => {
   }
 })
 
+test('觀察窗已過但 published call 無 verdict 會明確 ABORT 並印完整日期', () => {
+  const tempPodcast = fs.mkdtempSync(path.join(os.tmpdir(), 'biaotai-overdue-verdict-'))
+  const epDir = path.join(tempPodcast, 'ep50')
+  fs.mkdirSync(epDir)
+  writeJson(path.join(epDir, 'published-calls.json'), {
+    episode: 'EP50',
+    window: { start: '2026-08-03', end: '2026-08-07' },
+    calls: [{ call_id: 'EP50-1234', code: '1234', name: '逾期測試', quadrant: 1, scored: true }],
+  })
+  try {
+    assert.throws(
+      () => deriveQ4Disclosure(tempPodcast, { asOf: '2026-08-10' }),
+      (error) => {
+        assert.match(error.message, /OVERDUE_VERDICT_GAP: 1 筆/)
+        assert.match(error.message, /EP50-1234 1234 逾期測試/)
+        assert.match(error.message, /window_end=2026-08-07\(Fri\)/)
+        assert.match(error.message, /as_of=2026-08-10\(Mon\)/)
+        return true
+      },
+    )
+  } finally {
+    fs.rmSync(tempPodcast, { recursive: true, force: true })
+  }
+})
+
+test('尚未到期可維持 pending；有明確 matrix exclusion 的 legacy 行不算缺獎', () => {
+  const tempPodcast = fs.mkdtempSync(path.join(os.tmpdir(), 'biaotai-verdict-coverage-'))
+  const futureDir = path.join(tempPodcast, 'ep50')
+  const legacyDir = path.join(tempPodcast, 'ep48')
+  fs.mkdirSync(futureDir)
+  fs.mkdirSync(legacyDir)
+  writeJson(path.join(futureDir, 'published-calls.json'), {
+    episode: 'EP50',
+    window: { start: '2026-08-10', end: '2026-08-14' },
+    calls: [{ call_id: 'EP50-5678', code: '5678', name: '未到期測試', quadrant: 4, scored: true }],
+  })
+  writeJson(path.join(legacyDir, 'published-calls.json'), {
+    episode: 'EP48',
+    window: { start: '2026-07-27', end: '2026-07-31' },
+    calls: [{
+      call_id: 'EP48-9012', code: '9012', name: '矩陣測試', quadrant: null,
+      card_role: 'matrix', scored: true,
+    }],
+  })
+  writeJson(path.join(legacyDir, 'verdicts.computed.json'), {
+    results: [],
+    excluded_records: [{
+      call_id: 'EP48-9012', code: '9012', name: '矩陣測試', quadrant: null,
+      card_role: 'matrix', reason: 'legacy matrix 不進象限帳',
+    }],
+  })
+  try {
+    const payload = deriveQ4Disclosure(tempPodcast, { asOf: '2026-08-10' })
+    assert.deepEqual(payload.historical_record, {
+      published_count: 1,
+      opened_count: 0,
+      pending_count: 1,
+      tie_count: 0,
+      effective_denominator: 0,
+      hit_count: 0,
+      miss_count: 0,
+    })
+  } finally {
+    fs.rmSync(tempPodcast, { recursive: true, force: true })
+  }
+})
+
 test('④ 有入席但卡面缺 disclosure 會紅，放入同一句才綠', () => {
-  const payload = deriveQ4Disclosure(podcastDir)
+  const payload = deriveQ4Disclosure(podcastDir, { asOf: '2026-08-10' })
   const scan = { divergence_ranking: [{ stock_id: '5434' }], q4_disclosure: payload }
   assert.match(q4DisclosureCoverageError(scan, ['只有排行，沒有揭露']), /④ 有入席.*缺 disclosure/)
   assert.equal(q4DisclosureCoverageError(scan, [`前文 ${payload.card_copy} 後文`]), null)
@@ -87,7 +173,7 @@ test('卡面 consumer CLI 對缺句 RED、補句 GREEN', () => {
   const tempPodcast = fs.mkdtempSync(path.join(os.tmpdir(), 'biaotai-card-disclosure-'))
   const epDir = path.join(tempPodcast, 'ep44')
   fs.mkdirSync(epDir)
-  const payload = deriveQ4Disclosure(podcastDir)
+  const payload = deriveQ4Disclosure(podcastDir, { asOf: '2026-08-10' })
   fs.writeFileSync(path.join(epDir, 'biaotai-scan.json'), JSON.stringify({
     divergence_ranking: [{ stock_id: '5434' }],
     q4_disclosure: payload,
