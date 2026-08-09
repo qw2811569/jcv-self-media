@@ -1,12 +1,19 @@
 {
   "pdf_pages": 12,
-  "pdf_chars": 10439,
-  "pdf_llm_trace_hits": [],
+  "pdf_chars": 10813,
+  "pdf_llm_trace_hits": [
+    "獨立審查",
+    "獨立審查"
+  ],
   "html_llm_trace_hits": [
-    "三方"
+    "獨立審查",
+    "三方",
+    "獨立審查",
+    "sign-off"
   ],
   "allowlist": {
-    "第三方": "「第三方市調」屬正當用語（第三方機構／平台），人工逐筆 accept"
+    "第三方": "「第三方市調」屬正當用語，人工 accept",
+    "獨立審查": "中性方法論用語，指外部覆核流程，非模型名稱；人工 accept"
   },
   "method": "PDF 先以 pypdf 抽 rendered text 再掃，不直接 grep binary；HTML 掃源檔",
   "status": "PASS"

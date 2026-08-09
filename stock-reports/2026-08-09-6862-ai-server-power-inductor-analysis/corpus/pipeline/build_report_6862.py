@@ -93,18 +93,23 @@ def build_gap_items(coverage_gaps) -> str:
     )
 
 
+# 缺口清單必須與 coverage.md 的 A＋C 兩組逐格對應。第一版報告自行拆格後
+# 仍沿用 coverage 的計數，導致三處數字不一致（獨立審查指出）。
 GAPS = [
-    {"title": "2026 年第二季財報", "why": "尚未到法定申報期限 2026-08-31（星期一）"},
-    {"title": "功率電感個別廠商市佔", "why": "市調只發全品類或前五合計，不揭露個別公司"},
-    {"title": "AI 伺服器絕對出貨台數", "why": "市調只發成長率；賣方預估彼此差一倍以上"},
-    {"title": "每台伺服器電感顆數", "why": "官方未揭露供電相數，拆解報告查無等價數字"},
-    {"title": "台灣電感單獨產值", "why": "官方統計只到電子零組件業大類且含半導體"},
-    {"title": "客戶官方具名", "why": "年報依規定得以代號揭露，只能以成長率反推〔假說〕"},
-    {"title": "分廠產能與利用率", "why": "年報、公開說明書與四份法說會簡報均未揭露"},
-    {"title": "AI 級電感同規格價差", "why": "三種倍數說法互相矛盾且無一有原始口徑"},
-    {"title": "泰國廠實際完工／試產日", "why": "公司只給季度口徑且已後移三次，無公告"},
-    {"title": "可轉債未轉換餘額", "why": "轉換期剛開始，尚無月轉換情形公告"},
-    {"title": "千張大戶週頻序列", "why": "官方開放資料只給最新一週，商業源為付費層"},
+    # A · 對外揭露不存在（8 格）
+    {"title": "2026 年第二季財報", "why": "A｜尚未到法定申報期限 2026-08-31（星期一）"},
+    {"title": "功率電感個別廠商市佔", "why": "A｜市調只發全品類或前五合計，不揭露個別公司"},
+    {"title": "AI 伺服器絕對出貨台數與單機顆數", "why": "A｜市調只發成長率；官方未揭露供電相數"},
+    {"title": "客戶官方具名", "why": "A｜年報依規定得以代號揭露，只能以成長率反推〔假說〕"},
+    {"title": "AI 級電感同規格價差", "why": "A｜三種倍數說法互相矛盾且無一有原始口徑"},
+    {"title": "泰國廠實際完工／試產日", "why": "A｜公司只給季度口徑且已後移三次，無公告"},
+    {"title": "可轉債未轉換餘額", "why": "A｜轉換期剛開始，尚無月轉換情形公告"},
+    {"title": "「全球前三」排名的原始口徑", "why": "A｜查無任何原始統計，故本報告不寫排名"},
+    # C · 查得到但本輪未取得（4 格）
+    {"title": "分廠產能與利用率", "why": "C｜本輪漏查——公開說明書其實有，且就在本案聲稱查過的文件裡"},
+    {"title": "千張大戶週頻序列", "why": "C｜集保官方歷史頁保存一年，但需 JS／token，本輪取不到"},
+    {"title": "台灣電感出口統計", "why": "C｜關務署有 8504.50 號列可查，本輪查到大類就停手"},
+    {"title": "資本支出路徑的公開依據", "why": "C｜2027 年起用維持性假設，未與公開付款表分開列示"},
 ]
 
 
@@ -213,6 +218,20 @@ def main() -> int:
         "RECON_GAP": number(bridge["reconciliation_to_dcf"]["steps"][2]["delta_per_share"], 2),
         "IMPLIED_NET_PROFIT": number(bridge["reconciliation_to_dcf"]["earnings_level_gap"]["multiple_method_implied_net_profit_mm"], 1),
         "DCF_NOPAT_2026": number(bridge["reconciliation_to_dcf"]["earnings_level_gap"]["dcf_base_nopat_2026_mm"], 1),
+        "REGIME_SPLIT": tiandi["pe_regime_split"]["split_date_label"],
+        "REGIME_JUMP": f"{100 * tiandi['pe_regime_split']['split_detection']['jump_pct']:.1f}%",
+        "BETA_WEEKLY": number(analysis["beta"]["weekly"]["beta"], 3),
+        "BETA_DAILY": number(analysis["beta"]["daily"]["beta"], 3),
+        "BETA_SPREAD": f"{100 * analysis['beta']['frequency_spread_pct']:.1f}%",
+        "WACC": f"{100 * model['wacc']['wacc']:.2f}%",
+        "WACC_DAILY": f"{100 * model['beta_frequency_sensitivity']['scenarios'][1]['wacc']:.2f}%",
+        "DCF_BULL_DAILY": number(model["beta_frequency_sensitivity"]["scenarios"][1]["value_per_share"]["Bull"], 2),
+        "BASE_SENS_LOW": number(
+            min(v for row in model["sensitivity"]["Base"] for v in row if v is not None), 1
+        ),
+        "BASE_SENS_HIGH": number(
+            max(v for row in model["sensitivity"]["Base"] for v in row if v is not None), 1
+        ),
         "PEER_PER": number(bridge["inputs"]["peer_3357_pe"], 2),
         "PEER_MKTCAP": number(peer_3357["market_cap_100m"], 1),
 
@@ -242,8 +261,8 @@ def main() -> int:
         "DCF_BULL": number(model["scenarios"]["Bull"]["valuation"]["value_per_share"], 2),
 
         "TOP_TIER_PCT": number(chips["holding_distribution"]["top_tier_pct"], 2),
-        "FLOAT_PCT": number(chips["holding_distribution"]["implied_float_pct"], 2),
-        "FLOAT_VAL": number(chips["holding_distribution"]["implied_float_value_mm"] / 100, 1),
+        "FLOAT_PCT": number(chips["holding_distribution"]["below_top_tier_pct"], 2),
+        "FLOAT_VAL": number(chips["holding_distribution"]["below_top_tier_value_mm"] / 100, 1),
         "MA20": number(chips["price_volume"]["ma20"], 2),
         "VOL_MULT": number(chips["price_volume"]["volume_multiple"], 2),
 

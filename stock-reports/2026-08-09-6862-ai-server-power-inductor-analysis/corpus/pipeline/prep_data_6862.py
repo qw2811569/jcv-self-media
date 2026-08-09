@@ -93,14 +93,10 @@ def weekly_last(rows):
     return {date: close for date, close in sorted(by_week.values())}
 
 
-def beta_vs_taiex(stock_rows, index_rows):
-    stock = weekly_last(stock_rows)
-    index = weekly_last(index_rows)
+def _beta_from(stock, index, label: str, minimum: int):
     dates = sorted(set(stock) & set(index))
-    if len(dates) - 1 < MIN_BETA_WEEKS:
-        raise RuntimeError(
-            f"Only {len(dates) - 1} aligned weekly returns; below the {MIN_BETA_WEEKS} floor"
-        )
+    if len(dates) - 1 < minimum:
+        raise RuntimeError(f"{label}: only {len(dates) - 1} aligned returns; below the {minimum} floor")
     import math
 
     stock_returns = [math.log(stock[new] / stock[old]) for old, new in zip(dates, dates[1:])]
@@ -116,21 +112,59 @@ def beta_vs_taiex(stock_rows, index_rows):
     beta = covariance / index_variance
     correlation = covariance / math.sqrt(stock_variance * index_variance)
     return {
+        "frequency": label,
         "beta": round(beta, 6),
         "correlation": round(correlation, 6),
-        "weekly_returns": len(stock_returns),
+        "observations": len(stock_returns),
         "first_date": dates[0],
         "first_date_label": weekday_label(dates[0]),
         "last_date": dates[-1],
         "last_date_label": weekday_label(dates[-1]),
+    }
+
+
+def beta_vs_taiex(stock_rows, index_rows):
+    """日與週兩個頻率都算，兩個都印。
+
+    只報一個頻率是本輪被獨立審查打中的地方：同一份快照、同一條公式，
+    週報酬給 1.88、日報酬給 1.14，差 65%。頻率選擇會直接改變 WACC 與所有情境值，
+    所以它必須是一個看得見的選擇，不能藏在函式裡。
+    """
+    weekly = _beta_from(weekly_last(stock_rows), weekly_last(index_rows), "weekly", MIN_BETA_WEEKS)
+    daily = _beta_from(
+        {row["date"]: row["close"] for row in stock_rows},
+        {row["date"]: row["close"] for row in index_rows},
+        "daily",
+        200,
+    )
+    return {
+        "primary_frequency": "weekly",
+        "primary_frequency_reason": (
+            "週報酬對非同步交易與微結構雜訊較不敏感，是台股中小型股 beta 的常見做法；"
+            "但本案兩個頻率差 65%，所以模型另跑日 beta 的敏感度，不宣稱週值是正確答案"
+        ),
+        "beta": weekly["beta"],
+        "correlation": weekly["correlation"],
+        "weekly_returns": weekly["observations"],
+        "weekly": weekly,
+        "daily": daily,
+        "frequency_spread_pct": round(weekly["beta"] / daily["beta"] - 1, 4),
+        "first_date": weekly["first_date"],
+        "first_date_label": weekly["first_date_label"],
+        "last_date": weekly["last_date"],
+        "last_date_label": weekly["last_date_label"],
         "expected_weekly_returns_for_3y": 156,
         "window_shortfall_reason": (
             "6862 於 2024-10-23（星期三）掛牌，可得報價期間短於三年；"
-            "本 beta 以全部可得週報酬計算，未以任何方式外推補齊"
+            "兩個頻率的 beta 都以全部可得報酬計算，未以任何方式外推補齊"
         ),
         "methodology": (
-            "與 TAIEX 對齊之週收盤對數報酬，母體共變異數／變異數；"
+            "與 TAIEX 對齊之收盤對數報酬，樣本共變異數／變異數；"
             "僅價格報酬，未還原股利與現金減資"
+        ),
+        "caveat": (
+            "beta 衡量的是與市場報酬的共變動，不是個股自身的跌幅。"
+            "第一版把「股價從 259 跌到 110 所以 beta 偏高」寫進理由，那是錯的機制描述"
         ),
     }
 
@@ -238,7 +272,7 @@ def peer_snapshot(stock_id: str):
         "fy2025_gross_margin_pct": (
             round(100 * fy2025_gross / fy2025_revenue, 1) if fy2025_revenue else None
         ),
-        "fy2025_eps": round(fy2025_eps, 2) if fy2025_eps is not None else None,
+        "fy2025_eps_sum_rounded_quarters": round(fy2025_eps, 2) if fy2025_eps is not None else None,
         "latest_quarter": latest_quarter,
         "latest_quarter_gross_margin_pct": (
             round(100 * latest.get("GrossProfit", 0.0) / latest["Revenue"], 1)
@@ -423,7 +457,7 @@ def main() -> int:
         locked["fy2025_revenue"]["value"],
         1.0,
     )
-    assert_near("fy2025_eps", annual_single(income, 2025, "EPS"), locked["fy2025_eps"]["value"], 0.005)
+    assert_near("fy2025_eps_sum_rounded_quarters", annual_single(income, 2025, "EPS"), locked["fy2025_eps_sum_rounded_quarters"]["value"], 0.005)
     assert_near("fy2024_eps", annual_single(income, 2024, "EPS"), locked["fy2024_eps"]["value"], 0.005)
     assert_near("ttm_eps", ttm_eps, locked["ttm_eps"]["value"], 0.005)
     assert_near("ttm_revenue", ttm_revenue, locked["ttm_revenue"]["value"], 1.0)

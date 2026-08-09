@@ -129,9 +129,30 @@ const perHistory = pers.filter((row) => row.PER > 0).map((row) => row.PER)
 // 匯損調整做了兩次（分母加回去、倍數卻還留著因為分母被壓低而墊高的部分）。
 // 溢價拆帳的殘差因此從 +2.8% 被算成 -20.5%，方向完全相反。
 //
-// 切點取 2025Q2 財報公告後的第一個交易日。兩段各自的中位數一起印出來，
-// 讓「拿哪一段乘哪一種 EPS」變成看得見的選擇而不是預設。
-const FX_QUARTER_IN_DENOMINATOR_FROM = '2025-08-15'
+// 切點**由序列自己找**，不用猜的日期。第一版拿 2025-08-15 當切點是憑「財報大概
+// 那時候公告」猜的；獨立審查指出實際跳點在 2025-08-26（12.84 → 16.38，+27.6%），
+// 差 7 個交易日，中位數因此差 0.20 倍、殘差差 1.3 個百分點。
+// 現在改成掃出序列中第一個單日跳幅超過門檻的位置，並把跳點前後值一起存證。
+const PER_REGIME_JUMP_THRESHOLD = 1.15
+function findRegimeBreak(rows) {
+  const positive = rows.filter((row) => row.PER > 0)
+  for (let index = 1; index < positive.length; index += 1) {
+    const before = positive[index - 1]
+    const after = positive[index]
+    if (after.PER / before.PER > PER_REGIME_JUMP_THRESHOLD) {
+      return {
+        date: after.date,
+        before_date: before.date,
+        before_per: before.PER,
+        after_per: after.PER,
+        jump_pct: Number((after.PER / before.PER - 1).toFixed(6)),
+      }
+    }
+  }
+  throw new Error('no P/E regime break found; the split must not be guessed')
+}
+const regimeBreak = findRegimeBreak(pers)
+const FX_QUARTER_IN_DENOMINATOR_FROM = regimeBreak.date
 const perBeforeFx = pers.filter((row) => row.PER > 0 && row.date < FX_QUARTER_IN_DENOMINATOR_FROM).map((row) => row.PER)
 const perAfterFx = pers.filter((row) => row.PER > 0 && row.date >= FX_QUARTER_IN_DENOMINATOR_FROM).map((row) => row.PER)
 const pbrHistory = pers.filter((row) => row.PBR > 0).map((row) => row.PBR)
@@ -328,6 +349,18 @@ const payload = {
   pe_regime_split: {
     split_date: FX_QUARTER_IN_DENOMINATOR_FROM,
     split_date_label: weekdayLabel(FX_QUARTER_IN_DENOMINATOR_FROM),
+    split_detection: {
+      method: `掃描本益比序列，取第一個單日跳幅超過 ${PER_REGIME_JUMP_THRESHOLD}× 的位置；不使用推測的財報公告日`,
+      previous_trading_day: regimeBreak.before_date,
+      previous_trading_day_label: weekdayLabel(regimeBreak.before_date),
+      per_before: regimeBreak.before_per,
+      per_after: regimeBreak.after_per,
+      jump_pct: regimeBreak.jump_pct,
+      superseded_guess: '2025-08-15（星期五）',
+      superseded_reason:
+        '第一版憑「財報大概那時候公告」猜切點，比實際跳點早 7 個交易日，' +
+        '中位數因此算成 15.28 倍（實際 15.08 倍）、殘差算成 +2.8%（實際 +4.1%）',
+    },
     split_reason:
       '2025Q2 財報公告後，該季被匯兌損失壓到近零的 EPS 進入交易所本益比的最近四季分母。' +
       '此日之前的倍數由乾淨分母算出，之後的倍數含被壓低的分母',

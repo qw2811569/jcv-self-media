@@ -116,12 +116,17 @@ def main() -> int:
         },
         {
             "id": "C",
-            "name": "匯兌損失不重演",
+            "name": "2025Q2 業外損失不重演（正常化營業利益情境）",
             "base_denominator": "同上",
             "eps_contribution": fx_addback_eps,
             "mechanism": (
-                "2025 年第二季營業利益 199.574 百萬元，業外 -188.375 百萬元把稅後淨利壓到 17 千元。"
-                "本組件把該季還原為「營業利益 × (1 − 20% 有效稅率)」，其餘三季不動"
+                "2025 年第二季營業利益 199.574 百萬元，**營業外收入及支出合計** -188.375 百萬元，"
+                "把稅後淨利壓到 17 千元。本組件把該季換成「營業利益 × (1 − 20% 有效稅率)」，其餘三季不動"
+            ),
+            "naming_correction": (
+                "-188.375 百萬元是**營業外損益合計**，不是單一筆匯兌損失。本組件的算法也不是"
+                "「精確匯損加回」：它把整段業外歸零並重建稅負，所以正確名稱是**正常化營業利益情境**。"
+                "第一版寫成「匯兌損失還原」是科目錯置，由獨立審查指出"
             ),
             "overlap_with": ["B"],
             "overlap_handling": "B 用的是含匯損的實績 TTM，C 只加回那一季的差額，兩者不重疊",
@@ -134,7 +139,7 @@ def main() -> int:
                 "把它記成 0% haircut 而不加註，是第一版被獨立審查指出的問題"
             ),
             "reveal_card": "每季業外損益",
-            "revocation_trigger": "新台幣再度單季升值逾 10%，或公司未採取避險",
+            "revocation_trigger": "新台幣再度單季升值逾 10%、或出現其他規模相當的業外損失",
         },
     ]
 
@@ -203,13 +208,18 @@ def main() -> int:
             "book_value_per_share": analysis["balance"]["book_value_per_share"],
         },
         "eps_ladder": ladder,
-        "fx_normalisation": {
+        "normalised_operating_income_scenario": {
             "quarter": "2025-06-30（星期一）",
             "reported_eps": q2_2025_reported_eps,
             "operating_income_mm": round(q2_2025_operating_mm, 3),
             "normalised_eps": q2_2025_normalised_eps,
             "addback_eps": fx_addback_eps,
             "method": "營業利益 × (1 − 20% 有效稅率) ÷ 50,000,000 股；其餘三季不動",
+            "what_this_is_not": (
+                "這不是精確的匯兌損失加回。精確做法是從已公告稅後淨利加回「匯兌損失 ×(1 − 稅率)」"
+                "並保留其他業外項目；本案的 raw 快照沒有財報附註的業外分項，做不到，"
+                "所以改用正常化營業利益情境並照實命名"
+            ),
             "caveat": "有效稅率 20% 是假設，非該季實際稅率（該季稅費 11,182 千元對稅前 11,199 千元）",
         },
         "components": components,

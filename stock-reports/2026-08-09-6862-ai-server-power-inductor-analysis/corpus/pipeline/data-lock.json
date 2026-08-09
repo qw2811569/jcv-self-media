@@ -1,5 +1,5 @@
 {
-  "lock_version": 2,
+  "lock_version": 3,
   "asOf": "2026-08-10（星期一）",
   "entries": [
     {
@@ -66,13 +66,13 @@
       "methodology": "單季損益表加總（粒度由 prep_data_6862.py 實證：季報 Revenue = 該季三個月月營收合計）"
     },
     {
-      "key": "fy2025_eps",
+      "key": "fy2025_eps_sum_rounded_quarters",
       "entity": "三集瑞-KY",
       "value": 8.28,
       "unit": "TWD/share",
       "source": "FinMind TaiwanStockFinancialStatements，2025 四個單季 EPS 合計",
       "asOf": "2025-12-31（星期三）",
-      "methodology": "3.19 + 0.00 + 2.82 + 2.27。2025Q2 EPS 為 0 不是缺值：該季稅後淨利僅 17 千元，被 -188,375 千元業外損失吃掉"
+      "methodology": "3.19 + 0.00 + 2.82 + 2.27＝8.28。**這不是公司公告值**：公司於重大訊息公告的 FY2025 EPS 為 8.29 元，差 0.01 元來自各季 EPS 分別四捨五入的累積。對外引用一律用 8.29；本鍵僅供 pipeline 對帳，故 key 名稱明載 sum_rounded_quarters"
     },
     {
       "key": "fy2024_eps",
@@ -108,7 +108,7 @@
       "unit": "ratio",
       "source": "FinMind TaiwanStockFinancialStatements 2026-03-31",
       "asOf": "2026-03-31（星期二）",
-      "methodology": "153,404 ÷ 471,241。對照 FY2025 全年 40.22%、FY2024 全年 41.63%"
+      "methodology": "153,404 ÷ 471,241。對照 FY2025 全年 40.22%、FY2024 全年 41.59%（915,067 ÷ 2,200,240 = 41.5894%）"
     },
     {
       "key": "q1_2026_eps",
@@ -210,5 +210,20 @@
       "methodology": "同日對照：6862 為 23.93x"
     }
   ],
-  "overrides": []
+  "overrides": [],
+  "entry_count_note": "entries 共 23 筆 ＝ 22 個數值鎖定值 ＋ 1 個 scope identifier（scope.target_stock_id）。第一版正文寫「22 筆鎖定值」而未說明組成，容易被讀成 entries 長度",
+  "version_history": [
+    {
+      "lock_version": 1,
+      "note": "Phase 0 起建，只有 scope.target_stock_id"
+    },
+    {
+      "lock_version": 2,
+      "note": "補入市場／財務／籌碼鎖定值"
+    },
+    {
+      "lock_version": 3,
+      "note": "獨立審查後：修正 FY2024 毛利率 methodology 的 41.63%（實為 41.5894%）；fy2025_eps 更名為 fy2025_eps_sum_rounded_quarters 以免與公司公告的 8.29 混用。兩者皆非數值變更，故 overrides 維持空陣列"
+    }
+  ]
 }

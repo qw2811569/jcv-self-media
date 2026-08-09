@@ -3,21 +3,26 @@
     "generator": "stock-reports/2026-08-09-6862-ai-server-power-inductor-analysis/corpus/pipeline/verify_models_6862.py",
     "generated_as_of": "2026-08-10（星期一）",
     "validator_inputs": {
-      "stock-reports/2026-08-09-6862-ai-server-power-inductor-analysis/corpus/INDEX.md": "36ec63e89e9aed7fcbb28fe9a3f44a1d7ef7ca962e3babf554bda8ccc40000f3",
-      "stock-reports/2026-08-09-6862-ai-server-power-inductor-analysis/corpus/chips-momentum.md": "732c2bbaa544a8eddf39a99f37a780e6861972b05ce2fac1711a99b116190cd3",
-      "stock-reports/2026-08-09-6862-ai-server-power-inductor-analysis/corpus/company-deep-dive.md": "d45d15078f40fc703b0aede0aae0a64e93ffa70a85f861066d63bbb21a6b4229",
-      "stock-reports/2026-08-09-6862-ai-server-power-inductor-analysis/corpus/coverage.md": "bb487efc702497b1e7edc09dbc93373b6ccce7b2f8833633af8c0d51c0958315",
-      "stock-reports/2026-08-09-6862-ai-server-power-inductor-analysis/corpus/dcf/6862-三集瑞-KY-DCF.xlsx": "2c3540d1349614d248cfcdd85304de0180396420ee2a297ccc3ec62d7b3b7897",
+      "stock-reports/2026-08-09-6862-ai-server-power-inductor-analysis/corpus/INDEX.md": "2a256663e400555b861159304712f54d01270bcc24a12cbdc9916daaef65de22",
+      "stock-reports/2026-08-09-6862-ai-server-power-inductor-analysis/corpus/chips-momentum.md": "5d98b2965579c516f918a3aa9252eda5ae6265bdd1952c092257dab0c2f99635",
+      "stock-reports/2026-08-09-6862-ai-server-power-inductor-analysis/corpus/company-deep-dive.md": "f699bfe7e50c16ed934bee52d0d2251972abdd72dc0d0ea30d0beaf771054773",
+      "stock-reports/2026-08-09-6862-ai-server-power-inductor-analysis/corpus/coverage.md": "82cbc777484b401f4dd55f96d791b4834f6df2e062a7baced8c522172a67aec2",
+      "stock-reports/2026-08-09-6862-ai-server-power-inductor-analysis/corpus/dcf/6862-三集瑞-KY-DCF.xlsx": "243195c746989d64db80e4f0180bfb76c90a8baeae7db79d2fd6d808806850cc",
       "stock-reports/2026-08-09-6862-ai-server-power-inductor-analysis/corpus/entity-map.md": "b420b66c1ce03f83013163cad29642a13aea03c809aa4186615fb3b00a0c1e37",
       "stock-reports/2026-08-09-6862-ai-server-power-inductor-analysis/corpus/news-contract-economics.md": "5e367c3fdce32a68488947ea2ace3675af3953d9e648743029e45c6e6677619d",
-      "stock-reports/2026-08-09-6862-ai-server-power-inductor-analysis/corpus/pipeline/build_models_6862.py": "9ae22bb96859b8c2ea8eff3047a0d7a1a69360c64d10c82b60d3bdebb8a249a4",
-      "stock-reports/2026-08-09-6862-ai-server-power-inductor-analysis/corpus/pipeline/data-lock.json": "b68f79ed59d4c7a93adb101de82b4425fb1780576f152a59c16f5a401e01218a",
+      "stock-reports/2026-08-09-6862-ai-server-power-inductor-analysis/corpus/pipeline/analysis.json": "19dbd4fb2f6fde94279f08b39b4c66f30e5ad5a99006e5f58f0db5f2a318bb73",
+      "stock-reports/2026-08-09-6862-ai-server-power-inductor-analysis/corpus/pipeline/build_models_6862.py": "f56521e78e805c858b88c5a85f726a8e6597213e26d8fe670943e6eb5d63fee0",
+      "stock-reports/2026-08-09-6862-ai-server-power-inductor-analysis/corpus/pipeline/chips_6862.json": "7a683a4e8b76411ce81848a77f28f49227abb411001bea811d10de807753ada9",
+      "stock-reports/2026-08-09-6862-ai-server-power-inductor-analysis/corpus/pipeline/comps_6862.json": "d90eaf86f9d7c3f1f4a9e3725d5696bd8f843d1dc26bc4ddf381fab2e5a629c1",
+      "stock-reports/2026-08-09-6862-ai-server-power-inductor-analysis/corpus/pipeline/data-lock.json": "af31b061a840b2660092e73a3609a56e592822c27d46df3b4dba2ff97ddab5cc",
+      "stock-reports/2026-08-09-6862-ai-server-power-inductor-analysis/corpus/pipeline/dcf_model_6862.json": "db81032defbe8e1d9f05ac9bf47751181644cef703079201f6e181f66e824f89",
       "stock-reports/2026-08-09-6862-ai-server-power-inductor-analysis/corpus/pipeline/raw-inputs.lock.json": "d8b63c497dbe9d65c91daf548f15dbe125202583d279b5953e36b5534eee63ef",
-      "stock-reports/2026-08-09-6862-ai-server-power-inductor-analysis/corpus/pipeline/sources.jsonl": "f686e77e763b5327e171839a66dfe60e50e7f8531cc38fd00fb23e0e4420dd1a",
-      "stock-reports/2026-08-09-6862-ai-server-power-inductor-analysis/corpus/pipeline/sources.md": "adaf892c72c4f99159532dfa159dd799ac9ce42e5ed71e3b7666826a52aff0dc",
-      "stock-reports/2026-08-09-6862-ai-server-power-inductor-analysis/corpus/pipeline/verify_models_6862.py": "8a8fc06d6875a6f2a5457b799bfffd8e19c25aa7220fccc5b2977ef6ddc1caf9",
-      "stock-reports/2026-08-09-6862-ai-server-power-inductor-analysis/corpus/premium-decomposition.md": "5a1fa44de0b6327012c4b05dcbcbaf2bf5daf14c593aa24fbce53a4c31a83b79",
-      "stock-reports/2026-08-09-6862-ai-server-power-inductor-analysis/corpus/sector-overview.md": "5c6388c30de7215915e712a5762dd56dd145fe51f81392feaf19f954a4c43140"
+      "stock-reports/2026-08-09-6862-ai-server-power-inductor-analysis/corpus/pipeline/sources.jsonl": "bf2f1d524a5ea0bf97a65b0453ee7e427d2358ded2489955b708f9f7bb186a03",
+      "stock-reports/2026-08-09-6862-ai-server-power-inductor-analysis/corpus/pipeline/sources.md": "39198720da51942d5a967f4ae722c2ac10ad68bcab652758e82de1fda5d8d7d3",
+      "stock-reports/2026-08-09-6862-ai-server-power-inductor-analysis/corpus/pipeline/tiandi_6862.json": "d73a78615c368996e68bf5f443bd7ffb7c10f5be8a621a322c10e03e6adf00ea",
+      "stock-reports/2026-08-09-6862-ai-server-power-inductor-analysis/corpus/pipeline/verify_models_6862.py": "2cc2c6f0b12ae524ae8ab03df235768157aad7054dea7dd27289eb08a4e3c080",
+      "stock-reports/2026-08-09-6862-ai-server-power-inductor-analysis/corpus/premium-decomposition.md": "028a39596ea3f2b62dd8ceafa8684acc6dc8c3964d86c42a0adb7b270920f411",
+      "stock-reports/2026-08-09-6862-ai-server-power-inductor-analysis/corpus/sector-overview.md": "1f6d1ca151948613a2c335e2ba3e80e502b461094ef568520d226292e0232d01"
     }
   },
   "input_freshness": {
@@ -66,7 +71,7 @@
         "status": "PASS"
       },
       {
-        "name": "comps.peer_3357_per",
+        "name": "comps.single_peer_per",
         "declared_by_artifact": 21.3,
         "data_lock_value": 21.3,
         "tolerance": 1e-09,
@@ -103,13 +108,13 @@
     ],
     "checked_values": 11,
     "failures": 0,
-    "data_lock_version": 2,
+    "data_lock_version": 3,
     "artifact_lock_versions": {
-      "analysis.json": 2,
-      "dcf_model_6862.json": 2,
-      "comps_6862.json": 2,
-      "chips_6862.json": 2,
-      "tiandi_6862.json": 2
+      "analysis.json": 3,
+      "dcf_model_6862.json": 3,
+      "comps_6862.json": 3,
+      "chips_6862.json": 3,
+      "tiandi_6862.json": 3
     },
     "lock_version_consistent": true,
     "scope_note": "本層只證明產出物宣稱用的鎖定值等於 data-lock 現值。它不證明 data-lock 的值本身正確——那由 prep_data_6862.py 對 raw 快照的20 條 assert_near 與 raw-inputs.lock.json 的 SHA 清單負責"
@@ -147,8 +152,8 @@
       }
     },
     "choose_selector": {
-      "excel_value": 58.156376,
-      "python_value": 58.156376,
+      "excel_value": 71.723869,
+      "python_value": 71.723869,
       "selector_meaning": "CHOOSE 分頁 B7=2 對應 Base 情境"
     },
     "cells_checked": 10,
@@ -158,7 +163,7 @@
     "scope_note": "本層只證明 Excel 與 Python 對同一組假設算出同一個數。兩邊用同一組錯的假設會一起錯——那由第三層負責揭露"
   },
   "economic_assumptions": {
-    "status": "PASS",
+    "status": "DISCLOSED_NOT_VERIFIED",
     "meaning_of_pass": "本層的 PASS 是「未驗假設都列出來了」，不是「假設都對」。把它讀成後者就是 PLAYBOOK 禁止的單一全綠總括",
     "unverified_assumptions": [
       {
@@ -215,31 +220,31 @@
       "淨負債組成（合併資產負債表）",
       "月營收（交易所彙總表）"
     ],
-    "window_caveat": "6862 於 2024-10-23（星期三）掛牌，可得報價期間短於三年；本 beta 以全部可得週報酬計算，未以任何方式外推補齊"
+    "window_caveat": "6862 於 2024-10-23（星期三）掛牌，可得報價期間短於三年；兩個頻率的 beta 都以全部可得報酬計算，未以任何方式外推補齊"
   },
   "presentation": {
     "status": "PASS",
     "findings": [
       {
         "check": "Bear 終值佔企業價值比重",
-        "value": 0.9498,
-        "threshold": 0.85,
+        "value": 0.9478,
+        "threshold": 0.5,
         "status": "NOTE",
-        "comment": "終值佔比偏高代表價值集中在預測期之外，敏感度必須與主值同頁呈現"
+        "comment": "價值的 94.8% 來自預測期之外，敏感度必須與主值同頁呈現"
       },
       {
         "check": "Base 終值佔企業價值比重",
-        "value": 0.8025,
-        "threshold": 0.85,
-        "status": "OK",
-        "comment": "預測期本身承擔了多數價值"
+        "value": 0.8287,
+        "threshold": 0.5,
+        "status": "NOTE",
+        "comment": "價值的 82.9% 來自預測期之外，敏感度必須與主值同頁呈現"
       },
       {
         "check": "Bull 終值佔企業價值比重",
-        "value": 0.8031,
-        "threshold": 0.85,
-        "status": "OK",
-        "comment": "預測期本身承擔了多數價值"
+        "value": 0.833,
+        "threshold": 0.5,
+        "status": "NOTE",
+        "comment": "價值的 83.3% 來自預測期之外，敏感度必須與主值同頁呈現"
       },
       {
         "check": "情境標籤是否暗示 Bull 為預期值",
@@ -250,7 +255,7 @@
       },
       {
         "check": "DCF 與現價的落差是否被揭露",
-        "value": "Bear 24.72 / Base 58.16 / Bull 92.41 vs 現價 146.0",
+        "value": "Bear 30.53 / Base 71.72 / Bull 116.12 vs 現價 146.0",
         "threshold": "三情境皆低於現價時必須明文說明成因",
         "status": "OK",
         "comment": "成因寫在 dcf_model_6862.json 的 why_dcf_below_market，並在報告正文重述"
@@ -267,7 +272,7 @@
         "value": "母體 n=5，P/E 可用 n=1",
         "threshold": "n<3 不得稱中位數",
         "status": "NOTE",
-        "comment": "中位數母體 5 家中只有 1 家的 P/E 在描述獲利，另 4 家分母趨近零。含全部的中位數 60.59x 是被撐爆的值，不採用；下列比較一律以可用組中位數 21.3x 為準，並同時報 P/S 與 P/B 兩把不受獲利波動影響的尺"
+        "comment": "中位數母體 5 家中只有 1 家的 P/E 在描述獲利，另 4 家分母趨近零或無本益比。含全部的中位數 60.59x 是被撐爆的值，不採用；可用組只剩 1 家，低於 3 家的門檻，**沒有中位數可言**——只能對臺慶科 3357 做單一對照。族群層級的估值比較改看 P/S 與 P/B 兩把不受單季獲利波動影響的尺"
       },
       {
         "check": "不可比指標是否被畫在同一連續尺度",
@@ -277,7 +282,7 @@
         "comment": "三尺結論不一致本身是結論，未取平均"
       }
     ],
-    "note_count": 3,
+    "note_count": 5,
     "scope_note": "NOTE 不是 FAIL，但它要求對應的揭露必須與數字同頁出現。本層檢查揭露有沒有做到，不檢查數字對不對"
   }
 }

@@ -2,7 +2,7 @@
   "schema_version": 1,
   "topic": "6862-ai-server-power-inductor-analysis",
   "as_of": "2026-08-10（星期一）",
-  "data_lock_version": 2,
+  "data_lock_version": 3,
   "unit_contract": {
     "institutional_source_unit": "股（FinMind TaiwanStockInstitutionalInvestorsBuySell 原始單位）",
     "reported_unit": "張（= 1,000 股）",
@@ -248,6 +248,9 @@
     "volume_multiple": 0.404,
     "all_time_high_close": 259.0,
     "all_time_high_date": "2024-10-23",
+    "trading_days_below_current_close": 111,
+    "trading_days_total": 435,
+    "below_current_note": "上市以來有相當比例的交易日收在現價之下，所以「除了最低點附近，每個買點都在套牢區」這種說法不成立",
     "drawdown_from_high": -0.4363
   },
   "margin": {
@@ -293,9 +296,10 @@
     "retail_under_10k_holders": 6301,
     "retail_under_10k_shares": 8069585,
     "retail_under_10k_pct": 16.14,
-    "implied_float_shares": 15581000,
-    "implied_float_pct": 31.17,
-    "implied_float_value_mm": 2274.8,
+    "below_top_tier_shares": 15581000,
+    "below_top_tier_pct": 31.17,
+    "naming_caveat": "below_top_tier 只表示「集保級距不在 1,000,001 股以上」，不等於可自由流通股數——它沒有扣除法規限制轉讓、內部人持股或策略性持股。本案不用它推導邊際定價者",
+    "below_top_tier_value_mm": 2274.8,
     "single_snapshot_caveat": "集保開放資料只提供最新一週，無週頻序列，故本案不宣稱大戶集中度的『上升／下降』；FinMind 的千張大戶週頻資料集屬付費層（免費層回 status 400），本項在 coverage matrix 記為 explicitly-unavailable"
   },
   "behaviour_verdict": {
@@ -304,6 +308,6 @@
     "cross_day_inventory": false,
     "concentration_rising": null,
     "verdict": "不成立",
-    "reasoning": "近 60 個交易日三大法人合計買賣超規模不到 210 張，投信 0 張、外資自營 0 張，融資餘額僅 928 張、佔股本 1.86%。『雙手同向』的樣本量根本不存在，第三個條件（大戶集中度趨勢）又因集保只有單週快照而無法判斷。三個條件缺兩個，本案不給任何籌碼方向判定，改把結論寫成流動性描述：這是一檔法人幾乎不參與、可流通籌碼不到三分之一的小型股"
+    "reasoning": "近 60 個交易日三大法人合計買賣超規模不到 210 張，投信 0 張、外資自營 0 張，融資餘額僅 928 張、佔股本 1.86%。『雙手同向』的樣本量不存在，第三個條件（大戶集中度趨勢）又因集保只有單週快照而無法判斷。三個條件缺兩個，本案不給任何籌碼方向判定。可以說的只有描述性事實：法人參與度低、集保單週快照顯示持股高度集中。**不能說**大戶「不動」（沒有時間序列）、也不能說價格「由散戶決定」（法人交易量小不足以證明誰是邊際定價者）"
   }
 }

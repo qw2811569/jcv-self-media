@@ -43,7 +43,11 @@ RETRACTED_IN_PUBLIC = {
     r"\b6224\b": "鈞寶的錯誤代號（正確為 6155）",
     r"38\s*項專利": "專利舊口徑（2025 年底為 58 件）",
     r"殘差.{0,12}-20\.5%": "以全期倍數算出的殘差，已因 regime 不一致被撤回",
-    r"175\.92": "以全期倍數算出的小計，已被 141.85 取代",
+    r"175\.92": "以全期倍數算出的小計，已被 139.99 取代",
+    r"141\.85": "以猜測切點 2025-08-15 算出的小計，已被 139.99 取代",
+    r"15\.28\s*倍": "以猜測切點算出的錨定倍數，已被 15.08 倍取代",
+    r"部位上限聽": "直接部位指示，與免責聲明衝突，已刪除",
+    r"價格由那": "邊際定價者的因果推論，證據不足，已刪除",
 }
 
 # 逐值 parity：(canonical 名稱, 值的字串樣式, 必須出現在哪些檔)
@@ -62,8 +66,8 @@ def build_checks(lock, bridge, tiandi, comps, chips, model):
         ("dcf_bear", [f"{model['scenarios']['Bear']['valuation']['value_per_share']:.2f}"], PUBLIC_SURFACES + CORPUS_DOCS),
         ("dcf_base", [f"{model['scenarios']['Base']['valuation']['value_per_share']:.2f}"], PUBLIC_SURFACES + CORPUS_DOCS),
         ("dcf_bull", [f"{model['scenarios']['Bull']['valuation']['value_per_share']:.2f}"], PUBLIC_SURFACES + CORPUS_DOCS),
-        ("float_pct", [f"{chips['holding_distribution']['implied_float_pct']}"], PUBLIC_SURFACES + CORPUS_DOCS),
-        ("peer_3357_per", [f"{comps['summary']['core_median_per_usable']}"], PUBLIC_SURFACES + CORPUS_DOCS),
+        ("float_pct", [f"{chips['holding_distribution']['below_top_tier_pct']}"], PUBLIC_SURFACES + CORPUS_DOCS),
+        ("peer_3357_per", [f"{comps['summary']['single_peer_per']}"], PUBLIC_SURFACES + CORPUS_DOCS),
         ("pe_percentile", [str(tiandi["pe_river"]["percentile"])], PUBLIC_SURFACES + CORPUS_DOCS),
     ]
 

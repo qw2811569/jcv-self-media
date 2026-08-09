@@ -187,6 +187,14 @@ def main() -> int:
             "volume_multiple": round(latest_volume / volume_ma20, 3),
             "all_time_high_close": max(row["close"] for row in prices),
             "all_time_high_date": max(prices, key=lambda row: row["close"])["date"],
+            "trading_days_below_current_close": sum(
+                1 for row in prices if row["close"] < close_by_date[price_dates[-1]]
+            ),
+            "trading_days_total": len(prices),
+            "below_current_note": (
+                "上市以來有相當比例的交易日收在現價之下，"
+                "所以「除了最低點附近，每個買點都在套牢區」這種說法不成立"
+            ),
             "drawdown_from_high": round(
                 close_by_date[price_dates[-1]] / max(row["close"] for row in prices) - 1, 4
             ),
@@ -241,9 +249,16 @@ def main() -> int:
             "retail_under_10k_holders": retail_holders,
             "retail_under_10k_shares": retail_shares,
             "retail_under_10k_pct": round(100 * retail_shares / tdcc_total["shares"], 2),
-            "implied_float_shares": tdcc_total["shares"] - tdcc_top["shares"],
-            "implied_float_pct": round(100 - tdcc_top["pct_of_custody"], 2),
-            "implied_float_value_mm": round(
+            # 這不是法規或策略股東調整後的 free float，只是「不在百萬股以上級距」的股數。
+            # 第一版直接叫它 free float 並據此推「價格由這些人決定」，屬過度推論（獨立審查指出）。
+            "below_top_tier_shares": tdcc_total["shares"] - tdcc_top["shares"],
+            "below_top_tier_pct": round(100 - tdcc_top["pct_of_custody"], 2),
+            "naming_caveat": (
+                "below_top_tier 只表示「集保級距不在 1,000,001 股以上」，"
+                "不等於可自由流通股數——它沒有扣除法規限制轉讓、內部人持股或策略性持股。"
+                "本案不用它推導邊際定價者"
+            ),
+            "below_top_tier_value_mm": round(
                 (tdcc_total["shares"] - tdcc_top["shares"]) * close_by_date[price_dates[-1]] / 1e6, 1
             ),
             "single_snapshot_caveat": (
@@ -259,12 +274,13 @@ def main() -> int:
             "concentration_rising": None,
             "verdict": "不成立",
             "reasoning": (
-                "近 60 個交易日三大法人合計買賣超規模不到 210 張，投信 0 張、"
-                "外資自營 0 張，融資餘額僅 928 張、佔股本 1.86%。"
-                "『雙手同向』的樣本量根本不存在，第三個條件（大戶集中度趨勢）"
-                "又因集保只有單週快照而無法判斷。三個條件缺兩個，"
-                "本案不給任何籌碼方向判定，改把結論寫成流動性描述："
-                "這是一檔法人幾乎不參與、可流通籌碼不到三分之一的小型股"
+                "近 60 個交易日三大法人合計買賣超規模不到 210 張，投信 0 張、外資自營 0 張，"
+                "融資餘額僅 928 張、佔股本 1.86%。『雙手同向』的樣本量不存在，"
+                "第三個條件（大戶集中度趨勢）又因集保只有單週快照而無法判斷。"
+                "三個條件缺兩個，本案不給任何籌碼方向判定。"
+                "可以說的只有描述性事實：法人參與度低、集保單週快照顯示持股高度集中。"
+                "**不能說**大戶「不動」（沒有時間序列）、也不能說價格「由散戶決定」"
+                "（法人交易量小不足以證明誰是邊際定價者）"
             ),
         },
     }
@@ -280,9 +296,9 @@ def main() -> int:
         f"{holding_delta_shares:,} 股 vs 盤面 {flow_net_shares:,} 股，殘差 {residual:,} 股"
     )
     print(
-        "float          : "
-        f"{payload['holding_distribution']['implied_float_pct']}%"
-        f"（{payload['holding_distribution']['implied_float_value_mm']} 百萬元）"
+        "below top tier : "
+        f"{payload['holding_distribution']['below_top_tier_pct']}%"
+        f"（{payload['holding_distribution']['below_top_tier_value_mm']} 百萬元）"
     )
     print(f"WROTE {OUT_PATH}")
     return 0

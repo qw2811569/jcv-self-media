@@ -104,19 +104,28 @@ def load_json(path: Path):
     return json.loads(path.read_text(encoding="utf-8"))
 
 
-def compute_wacc(beta: float, equity_value: float, net_debt: float) -> dict:
+def compute_wacc(beta: float, equity_value: float, gross_debt: float) -> dict:
+    """權重用**毛有息負債**，不用淨負債。
+
+    第一版拿 `max(net_debt, 0)` 當負債權重，而本案是淨現金，於是 debt weight 變成 0%、
+    WACC 直接等於權益資金成本——但模型的文字同時宣稱「可轉債當債不當股」。
+    一邊說它是債、一邊給它零權重，是自相矛盾（獨立審查指出）。
+    現在改用資產負債表的毛有息負債 1,530.04 百萬元計權重；淨現金仍在 equity bridge
+    裡以 net debt 扣除，兩者各司其職。
+    """
     cost_of_equity = RISK_FREE_RATE + beta * EQUITY_RISK_PREMIUM
     after_tax_cost_of_debt = PRETAX_COST_OF_DEBT * (1 - TAX_RATE)
-    debt = max(net_debt, 0.0)
-    total = equity_value + debt
+    total = equity_value + gross_debt
     equity_weight = equity_value / total
-    debt_weight = debt / total
+    debt_weight = gross_debt / total
     wacc = cost_of_equity * equity_weight + after_tax_cost_of_debt * debt_weight
     return {
         "cost_of_equity": cost_of_equity,
         "after_tax_cost_of_debt": after_tax_cost_of_debt,
-        "equity_weight": equity_weight,
-        "debt_weight": debt_weight,
+        "equity_weight": round(equity_weight, 6),
+        "debt_weight": round(debt_weight, 6),
+        "gross_debt_mm": round(gross_debt, 3),
+        "weight_basis": "市值 × 帳面毛有息負債（短期借款＋長期借款＋應付公司債）",
         "wacc": wacc,
     }
 
@@ -377,9 +386,12 @@ def main() -> int:
     nwc_ratio = 0.15
 
     beta = analysis["beta"]["beta"]
+    beta_daily = analysis["beta"]["daily"]["beta"]
     market_cap_mm = price * shares / MM
-    wacc_parts = compute_wacc(beta, market_cap_mm, net_debt_mm)
+    gross_debt_mm = balance["total_debt_mm"]
+    wacc_parts = compute_wacc(beta, market_cap_mm, gross_debt_mm)
     wacc = wacc_parts["wacc"]
+    wacc_daily_parts = compute_wacc(beta_daily, market_cap_mm, gross_debt_mm)
 
     scenarios = {}
     for name, scenario in SCENARIOS.items():
@@ -407,6 +419,22 @@ def main() -> int:
             grid.append(line)
         sensitivity[name] = grid
 
+    beta_frequency_scenarios = []
+    for label, used_beta, used_wacc in (
+        ("weekly beta（主用）", beta, wacc),
+        ("daily beta", beta_daily, wacc_daily_parts["wacc"]),
+    ):
+        row = {"label": label, "beta": used_beta, "wacc": round(used_wacc, 6), "value_per_share": {}}
+        for name, scenario in SCENARIOS.items():
+            rows_alt = project(scenario, base_revenue_mm, da_mm, nwc_ratio)
+            row["value_per_share"][name] = round(
+                discount(rows_alt, used_wacc, scenario["terminal_growth"], net_debt_mm, shares)[
+                    "value_per_share"
+                ],
+                2,
+            )
+        beta_frequency_scenarios.append(row)
+
     payload = {
         "schema_version": 1,
         "topic": "6862-ai-server-power-inductor-analysis",
@@ -433,7 +461,10 @@ def main() -> int:
             "beta": beta,
             "beta_weekly_returns": analysis["beta"]["weekly_returns"],
         },
-        "wacc": {key: round(value, 8) for key, value in wacc_parts.items()},
+        "wacc": {
+            key: (round(value, 8) if isinstance(value, (int, float)) else value)
+            for key, value in wacc_parts.items()
+        },
         "scenarios": scenarios,
         "sensitivity": sensitivity,
         "why_dcf_below_market": {
@@ -453,6 +484,19 @@ def main() -> int:
                 "把三個情境當成「用現金流量的語言重述公司自己的申報數字」會比較準確。"
                 "現價與 DCF 的差距，就是市場對「泰國廠與 AI 產品線會比公司自己申報的更早、更好」"
                 "這件事所付的錢。這筆錢的拆解見 premium-decomposition.md"
+            ),
+        },
+        "beta_frequency_sensitivity": {
+            "why": (
+                "同一份快照、同一條公式，週報酬 beta 1.882、日報酬 1.139，差 65.3%。"
+                "頻率選擇直接決定折現率與所有情境值，所以兩個都跑、兩個都印。"
+                "本案主用週 beta，但不宣稱它是正確答案"
+            ),
+            "scenarios": beta_frequency_scenarios,
+            "reading": (
+                "採日 beta 時三個情境全面上移。"
+                "所以「三情境全部低於現價」這句話成立與否，取決於 beta 頻率——"
+                "本案因此把它改寫成「在主用參數下三情境低於現價」，並要求與本表同頁呈現"
             ),
         },
         "sensitivity_axes": {

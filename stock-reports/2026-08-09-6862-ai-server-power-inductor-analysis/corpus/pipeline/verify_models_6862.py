@@ -85,7 +85,8 @@ def layer_input_freshness(lock, analysis, model, comps, tiandi, chips) -> dict:
     )
     check("dcf.beta", model["inputs"]["beta"], analysis["beta"]["beta"], 1e-9)
     check("comps.target_per", comps["summary"]["target_per"], locked["per_twse"]["value"], 1e-9)
-    check("comps.peer_3357_per", comps["summary"]["core_median_per_usable"], locked["peer_3357_per"]["value"], 1e-9)
+    # comps 的 P/E 可用樣本只剩一家，已不再輸出中位數；改對單一同業值。
+    check("comps.single_peer_per", comps["summary"]["single_peer_per"], locked["peer_3357_per"]["value"], 1e-9)
     check("tiandi.price_close", tiandi["price"]["close"], locked["price_close"]["value"], 1e-9)
     check(
         "tiandi.shares_issued",
@@ -266,7 +267,9 @@ def layer_economic_assumptions(model, analysis) -> dict:
         },
     ]
     return {
-        "status": "PASS",
+        # 這一層不叫 PASS。它從來就不是「驗過了」，只是「列出來了」——
+        # 對外寫「四層全數 PASS」會讓讀者以為經濟有效性已驗證（獨立審查指出）。
+        "status": "DISCLOSED_NOT_VERIFIED",
         "meaning_of_pass": (
             "本層的 PASS 是「未驗假設都列出來了」，不是「假設都對」。"
             "把它讀成後者就是 PLAYBOOK 禁止的單一全綠總括"
@@ -286,18 +289,23 @@ def layer_economic_assumptions(model, analysis) -> dict:
 
 def layer_presentation(model, tiandi, comps) -> dict:
     findings = []
+    # 門檻改成 50%：終值佔比只要過半，價值就主要來自預測期之外。
+    # 第一版把門檻設在 85%，於是 80.3% 被標成 OK 並附註「預測期本身承擔了多數價值」——
+    # 那句話在 80% 終值佔比下是反的（獨立審查指出）。
+    TERMINAL_SHARE_THRESHOLD = 0.50
     for name, scenario in model["scenarios"].items():
         share = scenario["valuation"]["terminal_share_of_ev"]
+        dominated_by_terminal = share > TERMINAL_SHARE_THRESHOLD
         findings.append(
             {
                 "check": f"{name} 終值佔企業價值比重",
                 "value": round(share, 4),
-                "threshold": 0.85,
-                "status": "NOTE" if share > 0.85 else "OK",
+                "threshold": TERMINAL_SHARE_THRESHOLD,
+                "status": "NOTE" if dominated_by_terminal else "OK",
                 "comment": (
-                    "終值佔比偏高代表價值集中在預測期之外，敏感度必須與主值同頁呈現"
-                    if share > 0.85
-                    else "預測期本身承擔了多數價值"
+                    f"價值的 {share:.1%} 來自預測期之外，敏感度必須與主值同頁呈現"
+                    if dominated_by_terminal
+                    else f"預測期本身承擔了多數價值（終值僅佔 {share:.1%}）"
                 ),
             }
         )
@@ -388,6 +396,16 @@ def validator_inputs() -> dict:
     files.append(Path(__file__).resolve())
     files.append(ROOT / "build_models_6862.py")
     files.append(WORKBOOK_PATH)
+    # 下游會被引用的 JSON 與對外 HTML 也要鎖進來。第一版只鎖 .md 與 sources.jsonl，
+    # 於是 bridge JSON 裡三處互斥敘述照樣通過（獨立審查指出）。
+    for name in (
+        "analysis.json",
+        "comps_6862.json",
+        "tiandi_6862.json",
+        "chips_6862.json",
+        "dcf_model_6862.json",
+    ):
+        files.append(ROOT / name)
     return {
         str(path.resolve().relative_to(REPO)): sha256_of(path)
         for path in sorted(set(files))
@@ -430,11 +448,12 @@ def main() -> int:
     print(f"  ② formula_parity       {statuses['formula_parity']}"
           f"（{report['formula_parity']['cells_checked']} 格，容差 {PER_SHARE_TOLERANCE}）")
     print(f"  ③ economic_assumptions {statuses['economic_assumptions']}"
-          f"（{report['economic_assumptions']['count']} 條未驗假設已列出，不代表假設正確）")
+          f"（{report['economic_assumptions']['count']} 條未驗假設已列出；此層永遠不會是 PASS）")
     print(f"  ④ presentation         {statuses['presentation']}"
           f"（{report['presentation']['note_count']} 條 NOTE，需與數字同頁揭露）")
     print(f"WROTE {REPORT_PATH}")
-    return 0 if all(value == "PASS" for value in statuses.values()) else 1
+    acceptable = {"PASS", "DISCLOSED_NOT_VERIFIED"}
+    return 0 if all(value in acceptable for value in statuses.values()) else 1
 
 
 if __name__ == "__main__":

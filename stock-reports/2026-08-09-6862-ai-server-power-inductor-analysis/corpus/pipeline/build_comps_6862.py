@@ -221,11 +221,11 @@ def build_readings(target, rows, core, summary, locked):
         ),
         (
             f"本益比：6862 為 {target['per']}x，"
-            f"對可用組中位數 {summary['core_median_per_usable']}x "
+            f"對唯一可用同業 {summary['single_peer_id']} 的 {summary['single_peer_per']}x "
             + direction(
-                summary["per_premium_vs_usable_median"],
-                f"溢價 {round(100 * (summary['per_premium_vs_usable_median'] or 0), 1)}%",
-                f"折價 {abs(round(100 * (summary['per_premium_vs_usable_median'] or 0), 1))}%",
+                summary["per_relative_to_single_peer"],
+                f"高 {round(100 * (summary['per_relative_to_single_peer'] or 0), 1)}%",
+                f"低 {abs(round(100 * (summary['per_relative_to_single_peer'] or 0), 1))}%",
             )
             + f"。{summary['per_median_usability_note']}"
         ),
@@ -335,8 +335,19 @@ def main() -> int:
             }
             for row in core_per_unusable
         ],
+        # n<3 不叫中位數。policy 自己這樣寫，第一版卻仍輸出 core_median_per_usable
+        # 並在下游用它算「族群溢價」——n=1 沒有中位數（獨立審查指出）。
         "core_median_per_all": median(collect("per", core)),
-        "core_median_per_usable": median(collect("per", core_per_usable)),
+        "per_usable_available_n": len(core_per_usable),
+        "single_peer_per": (
+            collect("per", core_per_usable)[0] if len(core_per_usable) == 1 else None
+        ),
+        "single_peer_id": (
+            core_per_usable[0]["stock_id"] if len(core_per_usable) == 1 else None
+        ),
+        "core_median_per_usable": (
+            median(collect("per", core_per_usable)) if len(core_per_usable) >= MIN_MEDIAN_SAMPLE else None
+        ),
         "core_median_pbr": median(collect("pbr", core)),
         "core_median_ps_ttm": median(collect("ps_ttm", core), 4),
         "core_median_ttm_yoy_pct": median(collect("ttm_revenue_yoy_pct", core)),
@@ -351,9 +362,15 @@ def main() -> int:
         "target_fy2025_gross_margin_pct": target["fy2025_gross_margin_pct"],
         "target_latest_quarter_gross_margin_pct": target["latest_quarter_gross_margin_pct"],
     }
+    # P/E 只剩一家可用時不算「族群溢價」，只算對單一同業的相對值。
     summary["per_premium_vs_usable_median"] = (
         round(summary["target_per"] / summary["core_median_per_usable"] - 1, 4)
         if summary["core_median_per_usable"]
+        else None
+    )
+    summary["per_relative_to_single_peer"] = (
+        round(summary["target_per"] / summary["single_peer_per"] - 1, 4)
+        if summary["single_peer_per"]
         else None
     )
     summary["ps_premium_vs_core_median"] = (
@@ -369,12 +386,29 @@ def main() -> int:
     summary["growth_gap_pp_vs_core_median"] = round(
         summary["target_ttm_yoy_pct"] - summary["core_median_ttm_yoy_pct"], 1
     )
+    summary["available_n_by_metric"] = {
+        field: len(collect(field, core))
+        for field in (
+            "per",
+            "pbr",
+            "ps_ttm",
+            "ttm_revenue_yoy_pct",
+            "fy2025_gross_margin_pct",
+            "latest_quarter_gross_margin_pct",
+        )
+    }
+    summary["available_n_note"] = (
+        "母體納入 5 家，但興櫃的 7912 無本益比、無季報、無集保申報，各欄實際有值只有 4 家；"
+        "P/E 再扣掉 3 家分母趨近零者只剩 1 家。中位數一律看 available_n_by_metric，"
+        "不要沿用納入家數"
+    )
     summary["per_median_usability_note"] = (
         f"中位數母體 {len(core)} 家中只有 {len(core_per_usable)} 家的 P/E 在描述獲利，"
-        f"另 {len(core_per_unusable)} 家分母趨近零。"
+        f"另 {len(core_per_unusable)} 家分母趨近零或無本益比。"
         f"含全部的中位數 {summary['core_median_per_all']}x 是被撐爆的值，不採用；"
-        f"下列比較一律以可用組中位數 {summary['core_median_per_usable']}x 為準，"
-        "並同時報 P/S 與 P/B 兩把不受獲利波動影響的尺"
+        f"可用組只剩 {len(core_per_usable)} 家，低於 {MIN_MEDIAN_SAMPLE} 家的門檻，"
+        "**沒有中位數可言**——只能對臺慶科 3357 做單一對照。"
+        "族群層級的估值比較改看 P/S 與 P/B 兩把不受單季獲利波動影響的尺"
     )
 
     payload = {
@@ -431,12 +465,17 @@ def main() -> int:
     OUT_PATH.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
     print(f"rows            : {len(rows)}（target 1 + peers {len(rows) - 1}）")
-    print(
-        f"median universe : {len(core)} 家（P/E 可用 {summary['core_per_usable_count']} 家）"
-        f"，P/E 中位數 {summary['core_median_per_usable']}x / P/S {summary['core_median_ps_ttm']}x"
-        f" / P/B {summary['core_median_pbr']}x"
+    per_label = (
+        f"P/E 中位數 {summary['core_median_per_usable']}x"
+        if summary["core_median_per_usable"]
+        else f"P/E 無中位數（可用 n={summary['per_usable_available_n']}，改對 {summary['single_peer_id']} 的 {summary['single_peer_per']}x）"
     )
-    print(f"target premium  : P/E {summary['per_premium_vs_usable_median']} · P/S {summary['ps_premium_vs_core_median']} · P/B {summary['pbr_premium_vs_core_median']}")
+    print(f"median universe : {len(core)} 家 · {per_label} / P/S {summary['core_median_ps_ttm']}x / P/B {summary['core_median_pbr']}x")
+    print(
+        f"target relative : P/E {summary['per_relative_to_single_peer']}（對單一同業）"
+        f" · P/S {summary['ps_premium_vs_core_median']} · P/B {summary['pbr_premium_vs_core_median']}"
+    )
+    print(f"available_n     : {summary['available_n_by_metric']}")
     print(f"growth gap      : {summary['growth_gap_pp_vs_core_median']} pp")
     print(f"exclusions      : {len(EXCLUSIONS)}")
     print(f"WROTE {OUT_PATH}")

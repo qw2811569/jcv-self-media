@@ -2,7 +2,7 @@
   "schema_version": 1,
   "topic": "6862-ai-server-power-inductor-analysis",
   "generated_from": {
-    "data_lock_version": 2,
+    "data_lock_version": 3,
     "as_of": "2026-08-10（星期一）",
     "raw_sha256": {
       "6862_price.json": "b63103bc4a6c97a0a3d50c84e33bd82d712e3d49ca92958d0c8fcb23c138fbce",
@@ -87,20 +87,30 @@
     "observations": 435
   },
   "pe_regime_split": {
-    "split_date": "2025-08-15",
-    "split_date_label": "2025-08-15（星期五）",
+    "split_date": "2025-08-26",
+    "split_date_label": "2025-08-26（星期二）",
+    "split_detection": {
+      "method": "掃描本益比序列，取第一個單日跳幅超過 1.15× 的位置；不使用推測的財報公告日",
+      "previous_trading_day": "2025-08-25",
+      "previous_trading_day_label": "2025-08-25（星期一）",
+      "per_before": 12.84,
+      "per_after": 16.38,
+      "jump_pct": 0.275701,
+      "superseded_guess": "2025-08-15（星期五）",
+      "superseded_reason": "第一版憑「財報大概那時候公告」猜切點，比實際跳點早 7 個交易日，中位數因此算成 15.28 倍（實際 15.08 倍）、殘差算成 +2.8%（實際 +4.1%）"
+    },
     "split_reason": "2025Q2 財報公告後，該季被匯兌損失壓到近零的 EPS 進入交易所本益比的最近四季分母。此日之前的倍數由乾淨分母算出，之後的倍數含被壓低的分母",
     "before": {
-      "observations": 198,
-      "p25": 12.94,
-      "median": 15.28,
-      "p75": 18.55
+      "observations": 205,
+      "p25": 12.84,
+      "median": 15.08,
+      "p75": 18.5
     },
     "after": {
-      "observations": 237,
-      "p25": 19.04,
-      "median": 21.05,
-      "p75": 24.51
+      "observations": 230,
+      "p25": 19.15,
+      "median": 21.13,
+      "p75": 24.6
     },
     "usage_rule": "要乘「剔除匯損後的 EPS」時，倍數必須取 before 段（分母同樣乾淨）；要乘「交易所口徑的 TTM EPS」時，倍數取全期或 after 段。混用就是把同一個匯損調整做兩次"
   },

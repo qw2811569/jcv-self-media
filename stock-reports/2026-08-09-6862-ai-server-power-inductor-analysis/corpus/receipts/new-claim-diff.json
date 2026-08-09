@@ -1,7 +1,7 @@
 {
   "report": "stock-reports/2026-08-09-6862-ai-server-power-inductor-analysis/report.html",
-  "distinct_numeric_tokens": 253,
-  "in_corpus": 230,
+  "distinct_numeric_tokens": 257,
+  "in_corpus": 234,
   "allowlisted": 23,
   "missing": [],
   "allowlist": {

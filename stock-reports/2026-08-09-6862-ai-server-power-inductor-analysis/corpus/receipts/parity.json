@@ -1,13 +1,13 @@
 {
   "as_of": "2026-08-10（星期一）",
-  "data_lock_version": 2,
+  "data_lock_version": 3,
   "artifact_lock_versions": {
-    "analysis.json": 2,
-    "comps_6862.json": 2,
-    "chips_6862.json": 2,
-    "dcf_model_6862.json": 2,
-    "premium_bridge_6862.json": 2,
-    "tiandi_6862.json": 2
+    "analysis.json": 3,
+    "comps_6862.json": 3,
+    "chips_6862.json": 3,
+    "dcf_model_6862.json": 3,
+    "premium_bridge_6862.json": 3,
+    "tiandi_6862.json": 3
   },
   "lock_version_status": "PASS",
   "value_parity": [
@@ -100,7 +100,7 @@
     {
       "canonical": "own_median_pe_used",
       "patterns": [
-        "15.28"
+        "15.08"
       ],
       "found_in": [
         "report.html",
@@ -111,7 +111,7 @@
     {
       "canonical": "bridge_subtotal",
       "patterns": [
-        "141.85"
+        "139.99"
       ],
       "found_in": [
         "report.html",
@@ -122,7 +122,7 @@
     {
       "canonical": "bridge_residual",
       "patterns": [
-        "4.15"
+        "6.01"
       ],
       "found_in": [
         "report.html",
@@ -133,10 +133,11 @@
     {
       "canonical": "dcf_bear",
       "patterns": [
-        "24.72"
+        "30.53"
       ],
       "found_in": [
         "report.html",
+        "corpus/INDEX.md",
         "corpus/premium-decomposition.md"
       ],
       "status": "PASS"
@@ -144,10 +145,11 @@
     {
       "canonical": "dcf_base",
       "patterns": [
-        "58.16"
+        "71.72"
       ],
       "found_in": [
         "report.html",
+        "corpus/INDEX.md",
         "corpus/premium-decomposition.md"
       ],
       "status": "PASS"
@@ -155,10 +157,11 @@
     {
       "canonical": "dcf_bull",
       "patterns": [
-        "92.41"
+        "116.12"
       ],
       "found_in": [
         "report.html",
+        "corpus/INDEX.md",
         "corpus/premium-decomposition.md"
       ],
       "status": "PASS"
@@ -193,6 +196,7 @@
       ],
       "found_in": [
         "report.html",
+        "corpus/INDEX.md",
         "corpus/chips-momentum.md",
         "corpus/coverage.md",
         "corpus/entity-map.md",
@@ -230,7 +234,31 @@
     },
     {
       "pattern": "175\\.92",
-      "reason": "以全期倍數算出的小計，已被 141.85 取代",
+      "reason": "以全期倍數算出的小計，已被 139.99 取代",
+      "public_hits": [],
+      "status": "PASS"
+    },
+    {
+      "pattern": "141\\.85",
+      "reason": "以猜測切點 2025-08-15 算出的小計，已被 139.99 取代",
+      "public_hits": [],
+      "status": "PASS"
+    },
+    {
+      "pattern": "15\\.28\\s*倍",
+      "reason": "以猜測切點算出的錨定倍數，已被 15.08 倍取代",
+      "public_hits": [],
+      "status": "PASS"
+    },
+    {
+      "pattern": "部位上限聽",
+      "reason": "直接部位指示，與免責聲明衝突，已刪除",
+      "public_hits": [],
+      "status": "PASS"
+    },
+    {
+      "pattern": "價格由那",
+      "reason": "邊際定價者的因果推論，證據不足，已刪除",
       "public_hits": [],
       "status": "PASS"
     }
