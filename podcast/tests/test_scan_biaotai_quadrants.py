@@ -88,15 +88,26 @@ def evaluate_12(**overrides: object) -> dict:
 
 
 class PolicyAndSharesTests(unittest.TestCase):
-    def test_policy_locks_every_round6_parameter_and_has_a_content_hash(self) -> None:
+    def test_policy_locks_round6_parameters_and_round7_q4_disclosure(self) -> None:
         self.assertEqual(POLICY["q1_share_floor"], 0.0002)
         self.assertEqual(POLICY["q1_weak_ntd_floor"], 10_000_000)
         self.assertEqual(POLICY["q3_share_floor"], 0.001)
         self.assertEqual(POLICY["q4_share_floor"], 0.001)
         self.assertEqual(POLICY["q4_narrative_ratio"], 5)
         self.assertEqual(POLICY["ranking"], "weak_share_ratio")
-        self.assertEqual(POLICY["q4_public_capacity"], 0)
+        self.assertEqual(POLICY["q4_public_capacity"], 2)
         self.assertEqual(POLICY["q4_shadow_top_k"], 2)
+        self.assertEqual(POLICY["q4_disclosure"], "required")
+        self.assertEqual(
+            POLICY["q4_disclosure_payload"]["historical_record"],
+            {
+                "published_count": 4,
+                "tie_count": 1,
+                "effective_denominator": 3,
+                "hit_count": 1,
+                "miss_count": 2,
+            },
+        )
         self.assertEqual(POLICY["same_quadrant_cooldown_complete_weeks"], 8)
         self.assertEqual(POLICY["review_after_valid_complete_weeks"], 8)
         self.assertEqual(POLICY["shares_source"], "issued_common_shares_field")
@@ -259,23 +270,85 @@ class QuadrantRankingAndCooldownTests(unittest.TestCase):
             selection_week_end=date(2026, 8, 7),
         )
 
-    def test_q3_keeps_two_while_q4_is_shadow_only_by_policy(self) -> None:
+    def test_q3_and_disclosed_q4_each_publish_two_while_q4_shadow_continues(self) -> None:
         selected, overflow, audit = self.select()
         self.assertEqual([row["stock_id"] for row in selected["flow_out"]], ["3001", "3002"])
-        self.assertEqual(selected["divergence"], [])
+        self.assertEqual(
+            [row["stock_id"] for row in selected["divergence"]],
+            ["4001", "4002"],
+        )
         self.assertEqual(
             [row["stock_id"] for row in audit["shadow_rankings"]["divergence"]],
             ["4001", "4002"],
         )
         self.assertEqual(audit["raw_candidate_counts"], {"flow_out": 3, "divergence": 3})
-        self.assertIn(("4001", "lane_capacity"), [(r["stock_id"], r["overflow_reason"]) for r in overflow])
+        self.assertIn(("4003", "lane_capacity"), [(r["stock_id"], r["overflow_reason"]) for r in overflow])
 
-    def test_q4_capacity_flips_from_zero_to_two_with_one_policy_value(self) -> None:
+    def test_q4_capacity_remains_policy_controlled_after_disclosure_gate(self) -> None:
         changed = copy.deepcopy(POLICY)
-        changed["q4_public_capacity"] = 2
+        changed["q4_public_capacity"] = 1
         selected, _, audit = self.select(policy=changed)
-        self.assertEqual([row["stock_id"] for row in selected["divergence"]], ["4001", "4002"])
+        self.assertEqual([row["stock_id"] for row in selected["divergence"]], ["4001"])
         self.assertEqual([row["stock_id"] for row in audit["shadow_rankings"]["divergence"]], ["4001", "4002"])
+
+    def test_q4_publication_requires_disclosure_and_exposes_card_record(self) -> None:
+        disclosure = {
+            "requirement": "required",
+            "historical_record": {
+                "published_count": 4,
+                "tie_count": 1,
+                "effective_denominator": 3,
+                "hit_count": 1,
+                "miss_count": 2,
+            },
+            "selection_limit_evidence": {
+                "selection_week_end": "2026-07-31",
+                "selection_week_end_label": "2026-07-31(Fri)",
+                "indistinguishable_at_selection": True,
+                "contrasting_outcomes": [
+                    {
+                        "stock_id": "2360",
+                        "name": "致茂",
+                        "foreign_direction": "buy",
+                        "investment_trust_direction": "sell",
+                        "relative_outcome_direction": "down",
+                        "excess_pp": -5.9,
+                        "verdict": "中",
+                    },
+                    {
+                        "stock_id": "3653",
+                        "name": "健策",
+                        "foreign_direction": "sell",
+                        "investment_trust_direction": "buy",
+                        "relative_outcome_direction": "up",
+                        "excess_pp": 24.5,
+                        "verdict": "失準",
+                    },
+                ],
+            },
+        }
+        publish_policy = copy.deepcopy(POLICY)
+        publish_policy["q4_public_capacity"] = 2
+        publish_policy["q4_disclosure"] = "required"
+        publish_policy["q4_disclosure_payload"] = disclosure
+
+        selected, _, audit = self.select(policy=publish_policy)
+        self.assertEqual(
+            [row["stock_id"] for row in selected["divergence"]],
+            ["4001", "4002"],
+        )
+        self.assertEqual(audit["q4_disclosure"], disclosure)
+
+        for disclosure_mode in (None, False):
+            with self.subTest(q4_disclosure=disclosure_mode):
+                blocked_policy = copy.deepcopy(publish_policy)
+                if disclosure_mode is None:
+                    blocked_policy.pop("q4_disclosure")
+                else:
+                    blocked_policy["q4_disclosure"] = disclosure_mode
+                selected, _, audit = self.select(policy=blocked_policy)
+                self.assertEqual(selected["divergence"], [])
+                self.assertIsNone(audit["q4_disclosure"])
 
     def test_same_quadrant_eight_week_call_is_removed_after_ranking_with_receipt(self) -> None:
         calls = [{

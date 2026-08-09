@@ -533,7 +533,11 @@ def build_report() -> dict[str, Any]:
             "cooldown_exclusions": audit["cooldown_exclusions"],
         }
 
-    require_equal(q34["LIVE"]["q4_public_ids"], [], "policy q4 public capacity=0")
+    require_equal(
+        q34["LIVE"]["q4_public_ids"],
+        ["5434", "4551"],
+        "policy q4 public capacity=2 with required disclosure",
+    )
     require_equal(q34["LIVE"]["q4_shadow_ids"], ["5434", "4551"], "LIVE q4 shadow top-2")
     require_equal(
         [row["stock_id"] for row in q34["LIVE"]["cooldown_exclusions"]],
@@ -580,6 +584,7 @@ def build_report() -> dict[str, Any]:
             "sha256": policy_hash,
             "q4_public_capacity": policy["q4_public_capacity"],
             "q4_shadow_top_k": policy["q4_shadow_top_k"],
+            "q4_disclosure": policy.get("q4_disclosure"),
         },
         "fixture": {
             "path": str(FIXTURE_PATH.relative_to(REPO_ROOT)),

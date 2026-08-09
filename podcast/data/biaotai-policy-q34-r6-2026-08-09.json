@@ -7,8 +7,44 @@
   "q4_share_floor": 0.001,
   "q4_narrative_ratio": 5,
   "ranking": "weak_share_ratio",
-  "q4_public_capacity": 0,
+  "q4_public_capacity": 2,
   "q4_shadow_top_k": 2,
+  "q4_disclosure": "required",
+  "q4_disclosure_payload": {
+    "requirement": "required",
+    "historical_record": {
+      "published_count": 4,
+      "tie_count": 1,
+      "effective_denominator": 3,
+      "hit_count": 1,
+      "miss_count": 2
+    },
+    "selection_limit_evidence": {
+      "selection_week_end": "2026-07-31",
+      "selection_week_end_label": "2026-07-31(Fri)",
+      "indistinguishable_at_selection": true,
+      "contrasting_outcomes": [
+        {
+          "stock_id": "2360",
+          "name": "致茂",
+          "foreign_direction": "buy",
+          "investment_trust_direction": "sell",
+          "relative_outcome_direction": "down",
+          "excess_pp": -5.9,
+          "verdict": "中"
+        },
+        {
+          "stock_id": "3653",
+          "name": "健策",
+          "foreign_direction": "sell",
+          "investment_trust_direction": "buy",
+          "relative_outcome_direction": "up",
+          "excess_pp": 24.5,
+          "verdict": "失準"
+        }
+      ]
+    }
+  },
   "same_quadrant_cooldown_complete_weeks": 8,
   "review_after_valid_complete_weeks": 8,
   "shares_source": "issued_common_shares_field"

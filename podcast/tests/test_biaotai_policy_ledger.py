@@ -54,14 +54,22 @@ def record() -> dict:
                 {"rank": 2, "stock_id": "4551"},
             ]
         },
-        "public_ranks": {"q3": ["9938"], "q4": []},
+        "public_ranks": {"q3": ["9938"], "q4": ["5434", "4551"]},
         "data_gate": "PASS",
     }
 
 
 class PolicyLedgerTests(unittest.TestCase):
-    def test_tracked_live_week_is_hash_bound_complete_and_valid(self) -> None:
+    def test_tracked_host_patch_is_hash_bound_week_void_and_keeps_shadow(self) -> None:
         rows = SCAN.load_policy_week_records(TRACKED_LEDGER_PATH)
+        self.assertEqual([row["revision"] for row in rows], [1, 2])
+        original = rows[0]
+        self.assertTrue(original["valid_for_review"])
+        self.assertEqual(original["public_ranks"]["q4"], [])
+        self.assertEqual(
+            [entry["stock_id"] for entry in original["shadow_ranks"]["q4"]],
+            ["5434", "4551"],
+        )
         matching = [
             row for row in rows
             if row.get("selection_week_end") == "2026-08-07"
@@ -81,7 +89,12 @@ class PolicyLedgerTests(unittest.TestCase):
                 "2026-07-31(Fri)",
             ),
         )
-        self.assertTrue(row["valid_for_review"])
+        self.assertFalse(row["valid_for_review"])
+        self.assertEqual(
+            row["invalid_reason"],
+            "input_or_rank_changed_after_preregistration; week_void",
+        )
+        self.assertEqual(row["supersedes_run_id"], original["run_id"])
         self.assertEqual(row["data_gate"], "PASS")
         self.assertEqual(row["policy"], POLICY)
         self.assertEqual(len(row["input_hashes"]), 97)
@@ -109,10 +122,10 @@ class PolicyLedgerTests(unittest.TestCase):
             [entry["stock_id"] for entry in row["shadow_ranks"]["q4"]],
             ["5434", "4551"],
         )
-        self.assertEqual(row["public_ranks"]["q4"], [])
-        self.assertIn(
-            row,
+        self.assertEqual(row["public_ranks"]["q4"], ["5434", "4551"])
+        self.assertEqual(
             SCAN.valid_policy_week_records(TRACKED_LEDGER_PATH, POLICY_SHA256),
+            [],
         )
 
     def test_exact_rerun_is_idempotent_and_changed_rerun_voids_week(self) -> None:
@@ -132,7 +145,7 @@ class PolicyLedgerTests(unittest.TestCase):
 
             changed = copy.deepcopy(first)
             changed["policy_sha256"] = "b" * 64
-            changed["policy"] = {**POLICY, "q4_public_capacity": 2}
+            changed["policy"] = {**POLICY, "q4_public_capacity": 1}
             self.assertEqual(
                 SCAN.append_policy_week_record(path, changed),
                 "appended_week_void",

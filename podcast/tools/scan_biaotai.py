@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """「誰先表態」常設掃描器。
 
-規則版本：v4 2026-08-09（Round 6 最終裁定）。
+規則版本：v4 2026-08-09（Round 6 定案 + Round 7 主持人 ④ 席次裁定）。
 ①②、標籤與退場的合議出處：`.tmp/shorts-analysis/trio-review.md` 的
 「誰先表態機制修正」三節，以及 `.tmp/shorts-analysis/qwen-biaotai-out.md`。
 ③④由主持人於 2026-08-09 定案。文件只引用本 docstring；規則以本檔實作為
@@ -49,8 +49,9 @@
    - display_score=raw_lane_score*0.85^(min(N,3)-1)。埋伏榜最多 3 檔、
      已發動榜最多 2 檔；兩榜合計同產業最多 2 席。③④各最多 2 檔，未入席
      者沿用 overflow 並標 lane_capacity。④ public capacity 與 shadow top-k
-     由 hash-bound policy 控制，預設 public=0、shadow=2。另輸出卡面小字 overflow_display，
-     最多 3 檔且只含代號、status pill 與「席次讓位」。
+     由 hash-bound policy 控制，預設 public=2、shadow=2；④ 只有在 policy 宣告
+     `q4_disclosure=required` 且歷史紀錄 payload 完整時才可發布。另輸出卡面小字
+     overflow_display，最多 3 檔且只含代號、status pill 與「席次讓位」。
 
 4. 標籤與開獎連結
    - 上一個歷史週窗未觸發、本週觸發：新訊號。
@@ -248,6 +249,93 @@ def issued_common_shares(row: dict[str, Any], market: str) -> float:
     return value
 
 
+def resolve_q4_disclosure(policy: dict[str, Any]) -> dict[str, Any] | None:
+    """Return the card payload only when the required disclosure is complete."""
+    if policy.get("q4_disclosure") != "required":
+        return None
+    payload = policy.get("q4_disclosure_payload")
+    if not isinstance(payload, dict) or payload.get("requirement") != "required":
+        return None
+
+    historical = payload.get("historical_record")
+    count_fields = (
+        "published_count",
+        "tie_count",
+        "effective_denominator",
+        "hit_count",
+        "miss_count",
+    )
+    if not isinstance(historical, dict) or any(
+        isinstance(historical.get(field), bool)
+        or not isinstance(historical.get(field), int)
+        or historical[field] < 0
+        for field in count_fields
+    ):
+        return None
+    if (
+        historical["published_count"]
+        != historical["tie_count"] + historical["effective_denominator"]
+        or historical["effective_denominator"]
+        != historical["hit_count"] + historical["miss_count"]
+    ):
+        return None
+
+    evidence = payload.get("selection_limit_evidence")
+    if (
+        not isinstance(evidence, dict)
+        or evidence.get("indistinguishable_at_selection") is not True
+    ):
+        return None
+    try:
+        selection_week_end = date.fromisoformat(str(evidence["selection_week_end"]))
+    except (KeyError, ValueError):
+        return None
+    if evidence.get("selection_week_end_label") != date_label(selection_week_end):
+        return None
+    outcomes = evidence.get("contrasting_outcomes")
+    required_outcome_fields = {
+        "stock_id",
+        "name",
+        "foreign_direction",
+        "investment_trust_direction",
+        "relative_outcome_direction",
+        "excess_pp",
+        "verdict",
+    }
+    if (
+        not isinstance(outcomes, list)
+        or len(outcomes) != 2
+        or any(
+            not isinstance(outcome, dict)
+            or not required_outcome_fields <= set(outcome)
+            for outcome in outcomes
+        )
+    ):
+        return None
+    for outcome in outcomes:
+        if (
+            not re.fullmatch(r"\d{4}", str(outcome["stock_id"]))
+            or not str(outcome["name"]).strip()
+            or outcome["foreign_direction"] not in {"buy", "sell"}
+            or outcome["investment_trust_direction"] not in {"buy", "sell"}
+            or outcome["foreign_direction"]
+            == outcome["investment_trust_direction"]
+            or outcome["relative_outcome_direction"] not in {"up", "down"}
+            or isinstance(outcome["excess_pp"], bool)
+            or not isinstance(outcome["excess_pp"], (int, float))
+            or not math.isfinite(float(outcome["excess_pp"]))
+            or not str(outcome["verdict"]).strip()
+        ):
+            return None
+    if (
+        len({str(outcome["stock_id"]) for outcome in outcomes}) != 2
+        or {outcome["relative_outcome_direction"] for outcome in outcomes}
+        != {"up", "down"}
+    ):
+        return None
+    return payload
+
+
 def load_policy(path: Path) -> tuple[dict[str, Any], str]:
     if not path.exists():
         raise DataAbort(f"找不到誰先表態 policy：{path}")
@@ -266,6 +354,15 @@ def load_policy(path: Path) -> tuple[dict[str, Any], str]:
         raise DataAbort("shares_source 只能是 issued_common_shares_field")
     if policy["ranking"] != "weak_share_ratio":
         raise DataAbort("ranking 只能是 weak_share_ratio")
+    disclosure_mode = policy.get("q4_disclosure")
+    if (
+        disclosure_mode is not None
+        and disclosure_mode is not False
+        and disclosure_mode != "required"
+    ):
+        raise DataAbort("policy q4_disclosure 只能是 required、false 或未設")
+    if disclosure_mode == "required" and resolve_q4_disclosure(policy) is None:
+        raise DataAbort("policy q4_disclosure=required 但歷史揭露 payload 不完整")
     for key in ("q1_share_floor", "q3_share_floor", "q4_share_floor"):
         value = policy[key]
         if isinstance(value, bool) or not isinstance(value, (int, float)) or value <= 0:
@@ -1406,13 +1503,21 @@ def select_quadrants_3_4(
                 projection["public_eligibility"] = "eligible"
                 eligible_rankings[bucket].append(projection)
 
+    q4_disclosure = resolve_q4_disclosure(policy)
     selected: dict[str, list[dict[str, Any]]] = {
         "flow_out": [],
         "divergence": [],
     }
     overflow: list[dict[str, Any]] = []
     for bucket in ("flow_out", "divergence"):
-        capacity = 2 if bucket == "flow_out" else int(policy["q4_public_capacity"])
+        if bucket == "flow_out":
+            capacity = 2
+        else:
+            capacity = (
+                int(policy["q4_public_capacity"])
+                if q4_disclosure is not None
+                else 0
+            )
         for projection in eligible_rankings[bucket]:
             if len(selected[bucket]) >= capacity:
                 projection = dict(projection)
@@ -1442,6 +1547,7 @@ def select_quadrants_3_4(
         "eligible_rankings": eligible_rankings,
         "cooldown_exclusions": cooldown_exclusions,
         "shadow_rankings": shadow_rankings,
+        "q4_disclosure": q4_disclosure,
     }
     return selected, overflow, audit
 
@@ -2518,6 +2624,7 @@ def main() -> int:
         "divergence_shadow_ranking": quadrant_34_audit["shadow_rankings"][
             "divergence"
         ],
+        "q4_disclosure": quadrant_34_audit["q4_disclosure"],
         "quadrant_34_candidate_counts": quadrant_34_audit[
             "raw_candidate_counts"
         ],

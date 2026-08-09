@@ -82,7 +82,7 @@ class Round6AcceptanceTests(unittest.TestCase):
                 "LIVE": (8, 6, ["5434", "4551"], 3),
             },
         )
-        self.assertEqual(windows["LIVE"]["q4_public_ids"], [])
+        self.assertEqual(windows["LIVE"]["q4_public_ids"], ["5434", "4551"])
         self.assertEqual(windows["LIVE"]["q4_shadow_ids"], ["5434", "4551"])
 
     def test_nine_stock_ledger_is_unchanged_under_all_three_semantics(self) -> None:
