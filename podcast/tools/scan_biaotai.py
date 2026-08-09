@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """「誰先表態」常設掃描器。
 
-規則版本：v2 2026-07-21（用戶拍板）。
-合議出處：`.tmp/shorts-analysis/trio-review.md` 的「誰先表態機制修正」
-三節（Codex 雙榜與分數、Qwen 標籤與退場、Claude 合議），以及
-`.tmp/shorts-analysis/qwen-biaotai-out.md`。文件只引用本 docstring；規則以
-本檔實作為唯一權威。
+規則版本：v3 2026-08-09（主持人拍板）。
+①②、標籤與退場的合議出處：`.tmp/shorts-analysis/trio-review.md` 的
+「誰先表態機制修正」三節，以及 `.tmp/shorts-analysis/qwen-biaotai-out.md`。
+③④由主持人於 2026-08-09 定案。文件只引用本 docstring；規則以本檔實作為
+唯一權威。
 
 完整規則：
 
@@ -19,7 +19,7 @@
      MI_INDEX 的 X 只是無比價記號，不得把停牌後恢復交易誤當除權息。
      所有日期由 YYYY-MM-DD 經 datetime 轉換，禁止手算時間戳。
 
-2. 純訊號入榜（節目是否講過不參與 eligibility）
+2. ①②雙買訊號（節目是否講過不參與 eligibility）
    - F>=500 張、T>=500 張、q=min(F/ADV,T/ADV)>=0.02，且最後兩個交易日
      recent2_F>0、recent2_T>0；ADV 是本週日均成交張數。
    - 每個市場用自己的基準自動判斷 regime：基準週跌幅 < -3% 是修正週，
@@ -27,19 +27,24 @@
      （上櫃）；正常週為 raw price return <= +2%（真埋伏）或 excess > +5pp
      （相對強勢）。
 
-3. 雙格與分數
-   - 價格階段看 raw price return（除息總報酬不能冒充「價已噴」）：R_raw<=3%
-     為 latent；3%<R_raw<=8% 為 building；R_raw>8% 為 expressed。
-     building 同時計兩分，放入分數較高的格，最終只輸出「埋伏主榜」與
-     「已發動榜」，不做誤導性的單一總榜。
+3. 四格與分數
+   - ①②沿用雙買與價格階段：價格階段看 raw price return（除息總報酬不能
+     冒充「價已噴」）。R_raw<=3% 為 latent；3%<R_raw<=8% 為 building；
+     R_raw>8% 為 expressed。building 同時計兩分，放入分數較高的格。
    - 分數沿用合議公式的還原總報酬 R_adj：C=clamp(q/0.25)、
      A=clamp((alpha-2)/8)、U=clamp((8-R_adj)/8)、M=clamp(R_adj/8)；
      latent_score=100*C*A*U，
      expressed_score=100*C*A*M。raw score 不受節目歷史影響。
+   - ③「流出要避」：F<=-500、T<=-500；最後兩日 recent2_F<0、
+     recent2_T<0；|excess|<=5pp，代表貼著市場且還沒大跌。
+   - ④「看戲別當佈局」：|F|>=1000、|T|>=1000 且一買一賣；最後兩日
+     兩邊各自延續本週方向；|R_raw|<=3%，只收價格仍膠著的對做。
+   - ③④排序分數都是 min(|F|,|T|)/ADV；這是主持人指定的四格同形排序尺，
+     不把 ①② 的吃貨語意偷套成 ③④的因果解釋。
    - display_score=raw_lane_score*0.85^(min(N,3)-1)。埋伏榜最多 3 檔、
-     已發動榜最多 2 檔；兩榜合計同產業最多 2 席。所有未展示的有效訊號
-     留在 overflow，並明列 same_industry_cap 或 lane_capacity；另輸出卡面小字
-     overflow_display，最多 3 檔且只含代號、status pill 與「席次讓位」。
+     已發動榜最多 2 檔；兩榜合計同產業最多 2 席。③④各最多 2 檔，未入席
+     者沿用 overflow 並標 lane_capacity。另輸出卡面小字 overflow_display，
+     最多 3 檔且只含代號、status pill 與「席次讓位」。
 
 4. 標籤與開獎連結
    - 上一個歷史週窗未觸發、本週觸發：新訊號。
@@ -66,8 +71,9 @@
      訊號摘要；重跑同一週不製造重複週。called_in 只由人工編輯，不由掃描
      器自行猜測或刪除。
    - 輸出 `ep<N>/biaotai-scan.json`、`biaotai-scan.md`，包含埋伏主榜、
-     已發動榜、overflow_display、完整 overflow、退場名單、雙市場計數、逐檔
-     evidence、來源 URL 與完整西元日期／星期。官方回應日期不符、任一市場
+     已發動榜、流出要避榜、看戲別當佈局榜、overflow_display、完整 overflow、
+     退場名單、雙市場計數、逐檔 evidence、來源 URL 與完整西元日期／星期。
+     官方回應日期不符、任一市場
      缺正式交易日資料，或目標交易日未涵蓋時直接 ABORT，禁止拿錯年份／
      舊日資料補敘事。
 """
@@ -90,7 +96,7 @@ from typing import Any, Callable, Iterable
 from zoneinfo import ZoneInfo
 
 
-RULE_VERSION = "v2-2026-07-29"
+RULE_VERSION = "v3-2026-08-09"
 # 所有價格衍生指標中最長的回看窗（交易日）。公司行動的取數範圍必須 ≥ 這個數字。
 # 目前最長的是 MA20；加 ma60／布林／RSI／年線時**必須同步調大**，
 # 否則會重演 2026-07-26 的上櫃 178 檔漏還原（回看窗 20 天但只抓觀察窗 5 天）。
@@ -268,6 +274,64 @@ def is_ordinary_share(stock_id: str, company: dict[str, str] | None) -> bool:
 
 def clamp(value: float, low: float = 0.0, high: float = 1.0) -> float:
     return max(low, min(high, value))
+
+
+def evaluate_quadrants_3_4(
+    *,
+    foreign_lots: float,
+    trust_lots: float,
+    recent2_foreign_lots: float,
+    recent2_trust_lots: float,
+    avg_daily_volume_lots: float,
+    raw_return_pct: float,
+    excess_pct_points: float,
+    liquidity_pass: bool,
+    price_floor_pass: bool,
+    corporate_action_verified: bool,
+) -> dict[str, Any]:
+    """Evaluate the host-approved quadrant ③/④ gates on one stock-week."""
+    common_pass = all((
+        liquidity_pass,
+        price_floor_pass,
+        corporate_action_verified,
+    ))
+    flow_out = {
+        "weekly_dual_sell": foreign_lots <= -500 and trust_lots <= -500,
+        "recent2_dual_sell": (
+            recent2_foreign_lots < 0 and recent2_trust_lots < 0
+        ),
+        "near_market_before_drop": abs(excess_pct_points) <= 5.0,
+        "common_pass": common_pass,
+    }
+    flow_out["trigger"] = all(flow_out.values())
+    divergence = {
+        "both_sides_at_least_1000": (
+            abs(foreign_lots) >= 1_000 and abs(trust_lots) >= 1_000
+        ),
+        "weekly_opposite_sides": foreign_lots * trust_lots < 0,
+        "recent2_preserves_sides": (
+            recent2_foreign_lots * foreign_lots > 0
+            and recent2_trust_lots * trust_lots > 0
+        ),
+        "price_stuck_within_3pct": abs(raw_return_pct) <= 3.0,
+        "common_pass": common_pass,
+    }
+    divergence["trigger"] = all(divergence.values())
+    ranking_score = (
+        min(abs(foreign_lots), abs(trust_lots)) / avg_daily_volume_lots
+        if avg_daily_volume_lots > 0
+        else 0.0
+    )
+    return {
+        "bucket": (
+            "flow_out" if flow_out["trigger"]
+            else "divergence" if divergence["trigger"]
+            else None
+        ),
+        "ranking_score": ranking_score,
+        "flow_out": flow_out,
+        "divergence": divergence,
+    }
 
 
 def rounded(value: float | None, digits: int = 4) -> float | None:
@@ -879,10 +943,157 @@ def ranking_view(evidence: dict[str, Any]) -> dict[str, Any]:
     }
 
 
+def evaluate_evidence_quadrants_3_4(evidence: dict[str, Any]) -> dict[str, Any]:
+    metrics = evidence["metrics"]
+    gates = evidence["gates"]
+    return evaluate_quadrants_3_4(
+        foreign_lots=float(metrics["foreign_lots"]),
+        trust_lots=float(metrics["trust_lots"]),
+        recent2_foreign_lots=float(metrics["recent2_foreign_lots"]),
+        recent2_trust_lots=float(metrics["recent2_trust_lots"]),
+        avg_daily_volume_lots=float(metrics["avg_daily_volume_lots"]),
+        raw_return_pct=float(metrics["raw_return_pct"]),
+        excess_pct_points=float(metrics["excess_pct_points"]),
+        liquidity_pass=bool(gates["liquidity_at_least_50m"]),
+        price_floor_pass=bool(gates["close_at_least_5"]),
+        corporate_action_verified=bool(gates["corporate_action_verified"]),
+    )
+
+
+def quadrant_34_ranking_view(
+    evidence: dict[str, Any], evaluation: dict[str, Any]
+) -> dict[str, Any]:
+    metrics = evidence["metrics"]
+    status = evidence["status"]
+    bucket = evaluation["bucket"]
+    labels = {
+        "flow_out": (3, "流出要避"),
+        "divergence": (4, "看戲別當佈局"),
+    }
+    quadrant, label = labels[bucket]
+    score = rounded(float(evaluation["ranking_score"]), 6)
+    return {
+        "stock_id": evidence["stock_id"],
+        "name": evidence["name"],
+        "market": evidence["market"],
+        "industry": evidence["industry"],
+        "quadrant": quadrant,
+        "status": label,
+        "called_in_status": status.get("called_in_status"),
+        "called_in_label": status.get("called_in_label"),
+        "price_state": metrics["price_state"],
+        "display_bucket": bucket,
+        "foreign_lots": metrics["foreign_lots"],
+        "trust_lots": metrics["trust_lots"],
+        "previous_total_buy_lots": None,
+        "raw_return_pct": metrics["raw_return_pct"],
+        "adjusted_return_pct": metrics["adjusted_return_pct"],
+        "excess_pct_points": metrics["excess_pct_points"],
+        "ranking_score": score,
+        "raw_lane_score": score,
+        "display_score": score,
+        "trigger_streak_weeks": 1,
+        "last_day_fading": status.get("last_day_fading", False),
+    }
+
+
+def select_quadrants_1_2(evidence: list[dict[str, Any]]) -> tuple[
+    dict[str, list[dict[str, Any]]],
+    list[dict[str, Any]],
+    dict[str, int],
+]:
+    """Run the published ①/② ranking and overflow rules unchanged."""
+    candidates = [row for row in evidence if row["status"]["trigger"]]
+    latent_candidates = sorted(
+        (row for row in candidates if row["metrics"]["display_bucket"] == "latent"),
+        key=lambda row: (
+            -row["metrics"]["display_score"],
+            -row["metrics"]["raw_lane_score"],
+            row["stock_id"],
+        ),
+    )
+    expressed_candidates = sorted(
+        (
+            row for row in candidates
+            if row["metrics"]["display_bucket"] == "expressed"
+        ),
+        key=lambda row: (
+            -row["metrics"]["display_score"],
+            -row["metrics"]["raw_lane_score"],
+            row["stock_id"],
+        ),
+    )
+    sector_counts: dict[str, int] = defaultdict(int)
+    selected: dict[str, list[dict[str, Any]]] = {
+        "latent": [],
+        "expressed": [],
+    }
+    overflow: list[dict[str, Any]] = []
+    for bucket, rows, capacity in (
+        ("latent", latent_candidates, 3),
+        ("expressed", expressed_candidates, 2),
+    ):
+        for row in rows:
+            projection = ranking_view(row)
+            sector_key = row["industry_code"]
+            if sector_counts[sector_key] >= 2:
+                projection["overflow_reason"] = "same_industry_cap"
+                overflow.append(projection)
+            elif len(selected[bucket]) >= capacity:
+                projection["overflow_reason"] = "lane_capacity"
+                overflow.append(projection)
+            else:
+                sector_counts[sector_key] += 1
+                selected[bucket].append(projection)
+    return selected, overflow, sector_counts
+
+
+def select_quadrants_3_4(evidence: list[dict[str, Any]]) -> tuple[
+    dict[str, list[dict[str, Any]]],
+    list[dict[str, Any]],
+    dict[str, int],
+]:
+    """Rank quadrant ③/④ candidates after the unchanged ①/② selection."""
+    candidates: dict[str, list[tuple[dict[str, Any], dict[str, Any]]]] = {
+        "flow_out": [],
+        "divergence": [],
+    }
+    for row in evidence:
+        evaluation = evaluate_evidence_quadrants_3_4(row)
+        bucket = evaluation["bucket"]
+        if bucket:
+            candidates[bucket].append((row, evaluation))
+
+    for rows in candidates.values():
+        rows.sort(
+            key=lambda item: (
+                -float(item[1]["ranking_score"]),
+                item[0]["stock_id"],
+            )
+        )
+
+    selected: dict[str, list[dict[str, Any]]] = {
+        "flow_out": [],
+        "divergence": [],
+    }
+    overflow: list[dict[str, Any]] = []
+    for bucket in ("flow_out", "divergence"):
+        for row, evaluation in candidates[bucket]:
+            projection = quadrant_34_ranking_view(row, evaluation)
+            if len(selected[bucket]) >= 2:
+                projection["overflow_reason"] = "lane_capacity"
+                overflow.append(projection)
+            else:
+                selected[bucket].append(projection)
+
+    counts = {bucket: len(rows) for bucket, rows in candidates.items()}
+    return selected, overflow, counts
+
+
 def build_markdown(result: dict[str, Any]) -> str:
     metadata = result["metadata"]
     lines = [
-        f"# EP{metadata['episode']} 誰先表態 v2 掃描",
+        f"# EP{metadata['episode']} 誰先表態 v3 四格掃描",
         "",
         f"> 法人窗：{metadata['week_start_zh']}–{metadata['week_end_zh']}；"
         f"價格窗：{metadata['price_start_zh']}→{metadata['week_end_zh']}。",
@@ -890,7 +1101,7 @@ def build_markdown(result: dict[str, Any]) -> str:
         "",
         "## 市場 regime",
         "",
-        "| 市場 | 基準報酬 | regime | 普通股 evidence | 觸發數 |",
+        "| 市場 | 基準報酬 | regime | 普通股 evidence | ①②觸發數 |",
         "|---|---:|---|---:|---:|",
     ]
     for market in ("上市", "上櫃"):
@@ -922,6 +1133,13 @@ def build_markdown(result: dict[str, Any]) -> str:
 
     ranking_section("埋伏主榜", result["main_ranking"])
     ranking_section("已發動榜", result["expressed_ranking"])
+    lines.extend([
+        "",
+        f"> ③ 全市場候選 {result['quadrant_34_candidate_counts']['flow_out']} 檔；"
+        f"④ 全市場候選 {result['quadrant_34_candidate_counts']['divergence']} 檔。",
+    ])
+    ranking_section("③ 流出要避", result["flow_out_ranking"])
+    ranking_section("④ 看戲別當佈局", result["divergence_ranking"])
 
     lines.extend([
         "", "## Overflow 卡面小字區", "",
@@ -978,7 +1196,7 @@ def build_markdown(result: dict[str, Any]) -> str:
 
 def parse_args() -> argparse.Namespace:
     repo_root = Path(__file__).resolve().parents[4]
-    parser = argparse.ArgumentParser(description="誰先表態 v2 雙市場常設掃描器")
+    parser = argparse.ArgumentParser(description="誰先表態 v3 雙市場四格常設掃描器")
     parser.add_argument("--episode", type=int, required=True, help="輸出 episode 編號，例如 38")
     parser.add_argument("--week-start", type=parse_iso_date, required=True, help="法人週窗起日 YYYY-MM-DD")
     parser.add_argument("--week-end", type=parse_iso_date, required=True, help="法人週窗末日 YYYY-MM-DD")
@@ -1371,6 +1589,18 @@ def main() -> int:
                     f"{adjusted_return:+.1f}%{realized}{warning}"
                 )
             last_day_fading = foreign_values[-1] < 0 or trust_values[-1] < 0
+            quadrant_34 = evaluate_quadrants_3_4(
+                foreign_lots=foreign_lots,
+                trust_lots=trust_lots,
+                recent2_foreign_lots=recent2_foreign,
+                recent2_trust_lots=recent2_trust,
+                avg_daily_volume_lots=avg_daily_volume_lots,
+                raw_return_pct=raw_return,
+                excess_pct_points=alpha,
+                liquidity_pass=liquidity_pass,
+                price_floor_pass=price_floor_pass,
+                corporate_action_verified=corporate_action_verified,
+            )
 
             row = {
                 "stock_id": stock_id,
@@ -1429,6 +1659,10 @@ def main() -> int:
                     "display_score": rounded(display_score, 4),
                     "price_state": price_state,
                     "display_bucket": display_bucket,
+                    "quadrant_34_ranking_score": rounded(
+                        quadrant_34["ranking_score"], 6
+                    ),
+                    "quadrant_34_bucket": quadrant_34["bucket"],
                 },
                 "gates": {
                     "foreign_at_least_500": foreign_lots >= 500,
@@ -1441,6 +1675,8 @@ def main() -> int:
                     "regime_price_gate": price_gate_pass,
                     "regime_price_gate_detail": price_gate_detail,
                     "base_trigger": base_trigger,
+                    "quadrant_3_flow_out": quadrant_34["flow_out"],
+                    "quadrant_4_divergence": quadrant_34["divergence"],
                 },
                 "history": {
                     "previous_week_end": (previous_week or {}).get("week_end"),
@@ -1467,34 +1703,12 @@ def main() -> int:
             if trigger:
                 market_summary[market]["trigger_count"] += 1
 
-    candidates = [row for row in evidence if row["status"]["trigger"]]
-    latent_candidates = sorted(
-        (row for row in candidates if row["metrics"]["display_bucket"] == "latent"),
-        key=lambda row: (-row["metrics"]["display_score"], -row["metrics"]["raw_lane_score"], row["stock_id"]),
+    selected, overflow, _ = select_quadrants_1_2(evidence)
+
+    quadrant_34_selected, quadrant_34_overflow, quadrant_34_counts = (
+        select_quadrants_3_4(evidence)
     )
-    expressed_candidates = sorted(
-        (row for row in candidates if row["metrics"]["display_bucket"] == "expressed"),
-        key=lambda row: (-row["metrics"]["display_score"], -row["metrics"]["raw_lane_score"], row["stock_id"]),
-    )
-    sector_counts: dict[str, int] = defaultdict(int)
-    selected: dict[str, list[dict[str, Any]]] = {"latent": [], "expressed": []}
-    overflow: list[dict[str, Any]] = []
-    for bucket, rows, capacity in (
-        ("latent", latent_candidates, 3),
-        ("expressed", expressed_candidates, 2),
-    ):
-        for row in rows:
-            projection = ranking_view(row)
-            sector_key = row["industry_code"]
-            if sector_counts[sector_key] >= 2:
-                projection["overflow_reason"] = "same_industry_cap"
-                overflow.append(projection)
-            elif len(selected[bucket]) >= capacity:
-                projection["overflow_reason"] = "lane_capacity"
-                overflow.append(projection)
-            else:
-                sector_counts[sector_key] += 1
-                selected[bucket].append(projection)
+    overflow.extend(quadrant_34_overflow)
 
     exits = []
     for row in evidence:
@@ -1603,6 +1817,9 @@ def main() -> int:
         "market_summary": market_summary,
         "main_ranking": selected["latent"],
         "expressed_ranking": selected["expressed"],
+        "flow_out_ranking": quadrant_34_selected["flow_out"],
+        "divergence_ranking": quadrant_34_selected["divergence"],
+        "quadrant_34_candidate_counts": quadrant_34_counts,
         "overflow_display": overflow_display,
         "overflow": overflow,
         "exits": exits,
@@ -1667,6 +1884,12 @@ def main() -> int:
             "generated_at_asia_taipei": generated_at,
             "main_ranking": [row["stock_id"] for row in selected["latent"]],
             "expressed_ranking": [row["stock_id"] for row in selected["expressed"]],
+            "flow_out_ranking": [
+                row["stock_id"] for row in quadrant_34_selected["flow_out"]
+            ],
+            "divergence_ranking": [
+                row["stock_id"] for row in quadrant_34_selected["divergence"]
+            ],
             "overflow": [row["stock_id"] for row in overflow],
             "signals": signal_rows,
             "output_json": str(output_json),

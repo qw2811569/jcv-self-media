@@ -54,12 +54,23 @@ jobs:
           node-version: 22
           cache: npm
 
+      - name: Setup canonical Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.9.6'
+
+      - name: Bootstrap hash-locked Python environment
+        run: python3 research/scripts/bootstrap_research_env.py .venv-research
+
+      - name: Use hash-locked Python environment
+        run: echo "$PWD/.venv-research/bin" >> "$GITHUB_PATH"
+
       - name: Install dependencies
         run: npm ci
 
       # 這一步刻意**不加 if:**。跑 0 個測試而回綠燈，跟沒有 CI 是同一件事，
       # 只是多了一個讓人安心的綠勾。下一步的 witness 就是在擋這個。
-      - name: 'npm test (node --test)'
+      - name: 'npm test (node --test + Python unittest)'
         run: npm test
 
       # 為什麼要數：`node --test <glob>` 在 glob 沒中任何檔時**exit 0**。
@@ -87,10 +98,11 @@ jobs:
 
       - name: 'witness: 測試檔數量不得為零'
         run: |
-          count=$(ls podcast/tools/*.test.mjs podcast/tools/lib/*.test.mjs 2>/dev/null | wc -l | tr -d ' ')
-          echo "測試檔：$count 支"
-          if [ "$count" -lt 1 ]; then
-            echo "::error::npm test 的 glob 沒有命中任何測試檔——CI 在跑 0 個測試而回綠燈。" >&2
-            echo "::error::檢查 package.json 的 test script glob 與 podcast/tools/ 的實際結構。" >&2
+          node_count=$(ls podcast/tools/*.test.mjs podcast/tools/lib/*.test.mjs 2>/dev/null | wc -l | tr -d ' ')
+          python_count=$(ls podcast/tests/test_*.py 2>/dev/null | wc -l | tr -d ' ')
+          echo "Node 測試檔：$node_count 支；Python 測試檔：$python_count 支"
+          if [ "$node_count" -lt 1 ] || [ "$python_count" -lt 1 ]; then
+            echo "::error::npm test 的 Node 或 Python glob 沒有命中測試檔——CI 可能在漏跑測試。" >&2
+            echo "::error::檢查 package.json 的 test script 與 podcast/tools、podcast/tests 的實際結構。" >&2
             exit 1
           fi
