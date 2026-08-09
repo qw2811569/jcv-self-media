@@ -1,7 +1,7 @@
 # 韭菜之聲 · 自媒體內容總入口（self-media）
 
 > 🔒 **只進 private repo `qw2811569/jcv-self-media`，不進持倉看板 repo／VM。** 本 repo 收奎叔自媒體的內容、內容規範與研究 gate；找自媒體任何東西，先看這份。
-> 最後更新：2026-08-08（星期六）
+> 最後更新：2026-08-10（星期一）
 
 ## git/VM 三層邊界（鐵則）
 
@@ -19,6 +19,15 @@
 | **產業／個股完整研究**    | [`research/PLAYBOOK.md`](research/PLAYBOOK.md)                      | 「完整了解 X / 分析 XX 族群或個股 / 深度研究 X」 | `stock-reports/<report-id>/corpus/`＋可稽核 gate evidence        |
 | **個股深度報告**          | `stock-reports/report-workflow-system.md`                           | 「做一份個股深度報告 / 做成神達那種報告」    | 多頁 PDF/JPG → Notion DB「韭菜之聲·個股深度報告」               |
 | 未來 track                | 另定 `<track>/INDEX.md`                                             | 先定 trigger/folder/archive                   | —                                                               |
+
+## 已完成的個股／族群完整研究
+
+| 報告 | 標的 | 狀態 |
+| --- | --- | --- |
+| [`stock-reports/2026-07-19-wafer-silicon-sector/`](stock-reports/2026-07-19-wafer-silicon-sector/) | 矽晶圓四檔 | 首戰，v1.2 schema 之前 |
+| [`stock-reports/2026-07-20-ase-3711/`](stock-reports/2026-07-20-ase-3711/) | 日月光投控 3711 | 已歸檔 |
+| [`stock-reports/2026-07-22-innolux-3481/`](stock-reports/2026-07-22-innolux-3481/) | 群創 3481 | 已歸檔 |
+| [`stock-reports/2026-08-09-6862-ai-server-power-inductor-analysis/`](stock-reports/2026-08-09-6862-ai-server-power-inductor-analysis/corpus/INDEX.md) | 三集瑞-KY 6862 · 高功率電感／AI 伺服器供電族群 | **ACCEPTED-PARTIAL · Phase 9 BLOCKED**（只取得一位獨立 reviewer） |
 
 ## 導流漏斗（QA）
 

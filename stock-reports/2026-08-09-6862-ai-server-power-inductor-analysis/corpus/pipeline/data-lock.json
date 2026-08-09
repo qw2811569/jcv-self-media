@@ -1,0 +1,214 @@
+{
+  "lock_version": 2,
+  "asOf": "2026-08-10（星期一）",
+  "entries": [
+    {
+      "key": "scope.target_stock_id",
+      "entity": "三集瑞-KY",
+      "value": "6862",
+      "unit": "ticker",
+      "source": "FinMind TaiwanStockInfo（TWSE 電子零組件業）",
+      "asOf": "2026-08-10（星期一）",
+      "methodology": "Phase 0 範圍宣告；代號經交易所名單實查"
+    },
+    {
+      "key": "shares_issued",
+      "entity": "三集瑞-KY",
+      "value": 50000000,
+      "unit": "shares",
+      "source": "FinMind TaiwanStockShareholding.NumberOfSharesIssued（TWSE 每日集保申報）；集保結算所 OD-1-5 第 17 級合計同值",
+      "asOf": "2026-08-07（星期五）",
+      "methodology": "兩個獨立來源同值：交易所每日申報 50,000,000 股，集保週報合計 50,000,000 股。無庫藏股（資產負債表 NumberOfSharesInEntityHeldByEntityAndByItsSubsidiaries = 0）"
+    },
+    {
+      "key": "price_close",
+      "entity": "三集瑞-KY",
+      "value": 146.0,
+      "unit": "TWD/share",
+      "source": "FinMind TaiwanStockPrice 收盤價",
+      "asOf": "2026-08-07（星期五）",
+      "methodology": "最後一個有報價的交易日收盤價，未還原權息"
+    },
+    {
+      "key": "per_twse",
+      "entity": "三集瑞-KY",
+      "value": 23.93,
+      "unit": "x",
+      "source": "FinMind TaiwanStockPER（轉載 TWSE 本益比）",
+      "asOf": "2026-08-07（星期五）",
+      "methodology": "TWSE 口徑＝股價 ÷ 最近四季累計 EPS。以本案自算 TTM EPS 6.09 交叉驗證：146.0 ÷ 6.09 = 23.98，與交易所值差 0.2% 內"
+    },
+    {
+      "key": "pbr_twse",
+      "entity": "三集瑞-KY",
+      "value": 2.33,
+      "unit": "x",
+      "source": "FinMind TaiwanStockPER（轉載 TWSE 股價淨值比）",
+      "asOf": "2026-08-07（星期五）",
+      "methodology": "以 2026Q1 母公司業主權益 3,127,933 千元 ÷ 50,000,000 股 = 62.56 元/股交叉驗證：146.0 ÷ 62.56 = 2.33"
+    },
+    {
+      "key": "dividend_yield",
+      "entity": "三集瑞-KY",
+      "value": 3.42,
+      "unit": "%",
+      "source": "FinMind TaiwanStockPER（轉載 TWSE 殖利率）",
+      "asOf": "2026-08-07（星期五）",
+      "methodology": "交易所口徑，以最近一次配發現金股利計算"
+    },
+    {
+      "key": "fy2025_revenue",
+      "entity": "三集瑞-KY（合併）",
+      "value": 2265718000,
+      "unit": "TWD",
+      "source": "FinMind TaiwanStockFinancialStatements，2025 四個單季合計",
+      "asOf": "2025-12-31（星期三）",
+      "methodology": "單季損益表加總（粒度由 prep_data_6862.py 實證：季報 Revenue = 該季三個月月營收合計）"
+    },
+    {
+      "key": "fy2025_eps",
+      "entity": "三集瑞-KY",
+      "value": 8.28,
+      "unit": "TWD/share",
+      "source": "FinMind TaiwanStockFinancialStatements，2025 四個單季 EPS 合計",
+      "asOf": "2025-12-31（星期三）",
+      "methodology": "3.19 + 0.00 + 2.82 + 2.27。2025Q2 EPS 為 0 不是缺值：該季稅後淨利僅 17 千元，被 -188,375 千元業外損失吃掉"
+    },
+    {
+      "key": "fy2024_eps",
+      "entity": "三集瑞-KY",
+      "value": 11.41,
+      "unit": "TWD/share",
+      "source": "FinMind TaiwanStockFinancialStatements，2024 四個單季 EPS 合計",
+      "asOf": "2024-12-31（星期二）",
+      "methodology": "3.31 + 2.77 + 2.42 + 2.91；上市後第一個完整年度，作為獲利高點錨"
+    },
+    {
+      "key": "q2_2025_nonoperating",
+      "entity": "三集瑞-KY（合併）",
+      "value": -188375000,
+      "unit": "TWD",
+      "source": "FinMind TaiwanStockFinancialStatements 2025-06-30 營業外收入及支出",
+      "asOf": "2025-06-30（星期一）",
+      "methodology": "單季值。同期營業利益 199,574 千元、稅前淨利僅剩 11,199 千元、稅後 17 千元。原因待公司財報附註確認，本案不臆測"
+    },
+    {
+      "key": "q1_2026_revenue",
+      "entity": "三集瑞-KY（合併）",
+      "value": 471241000,
+      "unit": "TWD",
+      "source": "FinMind TaiwanStockFinancialStatements 2026-03-31 單季",
+      "asOf": "2026-03-31（星期二）",
+      "methodology": "單季；與月營收 1-3 月合計 471,241 千元一致"
+    },
+    {
+      "key": "q1_2026_gross_margin",
+      "entity": "三集瑞-KY（合併）",
+      "value": 0.32553,
+      "unit": "ratio",
+      "source": "FinMind TaiwanStockFinancialStatements 2026-03-31",
+      "asOf": "2026-03-31（星期二）",
+      "methodology": "153,404 ÷ 471,241。對照 FY2025 全年 40.22%、FY2024 全年 41.63%"
+    },
+    {
+      "key": "q1_2026_eps",
+      "entity": "三集瑞-KY",
+      "value": 1.0,
+      "unit": "TWD/share",
+      "source": "FinMind TaiwanStockFinancialStatements 2026-03-31",
+      "asOf": "2026-03-31（星期二）",
+      "methodology": "單季；對照 2025Q1 的 3.19 元"
+    },
+    {
+      "key": "ttm_revenue",
+      "entity": "三集瑞-KY（合併）",
+      "value": 1959803000,
+      "unit": "TWD",
+      "source": "FinMind TaiwanStockMonthRevenue，2025-08 至 2026-07 共 12 個月",
+      "asOf": "2026-07-31（星期五）",
+      "methodology": "月營收合計。分母口徑＝合併營收，與季報 Revenue 同口徑（已實證）"
+    },
+    {
+      "key": "ttm_eps",
+      "entity": "三集瑞-KY",
+      "value": 6.09,
+      "unit": "TWD/share",
+      "source": "FinMind TaiwanStockFinancialStatements，2025Q2 至 2026Q1 四個單季 EPS 合計",
+      "asOf": "2026-03-31（星期二）",
+      "methodology": "0.00 + 2.82 + 2.27 + 1.00。這是 TWSE PER 23.93 的分母"
+    },
+    {
+      "key": "net_cash_2026q1",
+      "entity": "三集瑞-KY（合併）",
+      "value": 159507000,
+      "unit": "TWD",
+      "source": "FinMind TaiwanStockBalanceSheet 2026-03-31",
+      "asOf": "2026-03-31（星期二）",
+      "methodology": "現金及約當現金 1,689,547 −（短期借款 534,506 + 長期借款 64,303 + 應付公司債 931,231）"
+    },
+    {
+      "key": "bonds_payable_2026q1",
+      "entity": "三集瑞-KY（合併）",
+      "value": 931231000,
+      "unit": "TWD",
+      "source": "FinMind TaiwanStockBalanceSheet 2026-03-31 應付公司債",
+      "asOf": "2026-03-31（星期二）",
+      "methodology": "帳列金額（含折價攤銷後），非面額。對應 2026-03 發行之可轉換公司債"
+    },
+    {
+      "key": "equity_parent_2026q1",
+      "entity": "三集瑞-KY（合併）",
+      "value": 3127933000,
+      "unit": "TWD",
+      "source": "FinMind TaiwanStockBalanceSheet 2026-03-31 歸屬母公司業主權益",
+      "asOf": "2026-03-31（星期二）",
+      "methodology": "非控制權益為 0，合併權益＝母公司業主權益"
+    },
+    {
+      "key": "foreign_holding_ratio",
+      "entity": "三集瑞-KY",
+      "value": 64.65,
+      "unit": "%",
+      "source": "FinMind TaiwanStockShareholding.ForeignInvestmentSharesRatio（TWSE 每日外資持股）",
+      "asOf": "2026-08-07（星期五）",
+      "methodology": "交易所口徑含策略性股東。本案不把它讀成外資法人部位——KY 架構的境外控股母體同樣計入此欄，交叉證據見 tdcc_top_tier_pct"
+    },
+    {
+      "key": "tdcc_top_tier_pct",
+      "entity": "三集瑞-KY",
+      "value": 68.83,
+      "unit": "%",
+      "source": "集保結算所開放資料 OD-1-5 股權分散表，1,000,001 股以上級距",
+      "asOf": "2026-08-07（星期五）",
+      "methodology": "6 個持有人合計 34,419,000 股，佔集保庫存 50,000,000 股的 68.83%。集保庫存與發行股數同值，故此比例即佔股本比例"
+    },
+    {
+      "key": "tdcc_top_tier_holders",
+      "entity": "三集瑞-KY",
+      "value": 6,
+      "unit": "holders",
+      "source": "集保結算所開放資料 OD-1-5 股權分散表，1,000,001 股以上級距人數",
+      "asOf": "2026-08-07（星期五）",
+      "methodology": "全體集保戶 6,477 人；6 人佔 68.83%，餘 6,471 人分食 31.17%"
+    },
+    {
+      "key": "peer_3357_ttm_revenue",
+      "entity": "臺慶科（3357）",
+      "value": 7708028000,
+      "unit": "TWD",
+      "source": "FinMind TaiwanStockMonthRevenue，2025-08 至 2026-07",
+      "asOf": "2026-07-31（星期五）",
+      "methodology": "同業對照組主要 comp；同窗口 YoY +24.8%，與本案標的 -18.1% 形成對照"
+    },
+    {
+      "key": "peer_3357_per",
+      "entity": "臺慶科（3357）",
+      "value": 21.3,
+      "unit": "x",
+      "source": "FinMind TaiwanStockPER（轉載 TPEx 本益比）",
+      "asOf": "2026-08-07（星期五）",
+      "methodology": "同日對照：6862 為 23.93x"
+    }
+  ],
+  "overrides": []
+}

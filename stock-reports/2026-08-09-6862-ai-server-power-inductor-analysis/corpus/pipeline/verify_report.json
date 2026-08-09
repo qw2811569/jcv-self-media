@@ -1,0 +1,283 @@
+{
+  "provenance": {
+    "generator": "stock-reports/2026-08-09-6862-ai-server-power-inductor-analysis/corpus/pipeline/verify_models_6862.py",
+    "generated_as_of": "2026-08-10（星期一）",
+    "validator_inputs": {
+      "stock-reports/2026-08-09-6862-ai-server-power-inductor-analysis/corpus/INDEX.md": "36ec63e89e9aed7fcbb28fe9a3f44a1d7ef7ca962e3babf554bda8ccc40000f3",
+      "stock-reports/2026-08-09-6862-ai-server-power-inductor-analysis/corpus/chips-momentum.md": "732c2bbaa544a8eddf39a99f37a780e6861972b05ce2fac1711a99b116190cd3",
+      "stock-reports/2026-08-09-6862-ai-server-power-inductor-analysis/corpus/company-deep-dive.md": "d45d15078f40fc703b0aede0aae0a64e93ffa70a85f861066d63bbb21a6b4229",
+      "stock-reports/2026-08-09-6862-ai-server-power-inductor-analysis/corpus/coverage.md": "bb487efc702497b1e7edc09dbc93373b6ccce7b2f8833633af8c0d51c0958315",
+      "stock-reports/2026-08-09-6862-ai-server-power-inductor-analysis/corpus/dcf/6862-三集瑞-KY-DCF.xlsx": "2c3540d1349614d248cfcdd85304de0180396420ee2a297ccc3ec62d7b3b7897",
+      "stock-reports/2026-08-09-6862-ai-server-power-inductor-analysis/corpus/entity-map.md": "b420b66c1ce03f83013163cad29642a13aea03c809aa4186615fb3b00a0c1e37",
+      "stock-reports/2026-08-09-6862-ai-server-power-inductor-analysis/corpus/news-contract-economics.md": "5e367c3fdce32a68488947ea2ace3675af3953d9e648743029e45c6e6677619d",
+      "stock-reports/2026-08-09-6862-ai-server-power-inductor-analysis/corpus/pipeline/build_models_6862.py": "9ae22bb96859b8c2ea8eff3047a0d7a1a69360c64d10c82b60d3bdebb8a249a4",
+      "stock-reports/2026-08-09-6862-ai-server-power-inductor-analysis/corpus/pipeline/data-lock.json": "b68f79ed59d4c7a93adb101de82b4425fb1780576f152a59c16f5a401e01218a",
+      "stock-reports/2026-08-09-6862-ai-server-power-inductor-analysis/corpus/pipeline/raw-inputs.lock.json": "d8b63c497dbe9d65c91daf548f15dbe125202583d279b5953e36b5534eee63ef",
+      "stock-reports/2026-08-09-6862-ai-server-power-inductor-analysis/corpus/pipeline/sources.jsonl": "f686e77e763b5327e171839a66dfe60e50e7f8531cc38fd00fb23e0e4420dd1a",
+      "stock-reports/2026-08-09-6862-ai-server-power-inductor-analysis/corpus/pipeline/sources.md": "adaf892c72c4f99159532dfa159dd799ac9ce42e5ed71e3b7666826a52aff0dc",
+      "stock-reports/2026-08-09-6862-ai-server-power-inductor-analysis/corpus/pipeline/verify_models_6862.py": "8a8fc06d6875a6f2a5457b799bfffd8e19c25aa7220fccc5b2977ef6ddc1caf9",
+      "stock-reports/2026-08-09-6862-ai-server-power-inductor-analysis/corpus/premium-decomposition.md": "5a1fa44de0b6327012c4b05dcbcbaf2bf5daf14c593aa24fbce53a4c31a83b79",
+      "stock-reports/2026-08-09-6862-ai-server-power-inductor-analysis/corpus/sector-overview.md": "5c6388c30de7215915e712a5762dd56dd145fe51f81392feaf19f954a4c43140"
+    }
+  },
+  "input_freshness": {
+    "status": "PASS",
+    "checks": [
+      {
+        "name": "dcf.price_close",
+        "declared_by_artifact": 146.0,
+        "data_lock_value": 146.0,
+        "tolerance": 1e-09,
+        "status": "PASS"
+      },
+      {
+        "name": "dcf.shares_issued",
+        "declared_by_artifact": 50000000,
+        "data_lock_value": 50000000,
+        "tolerance": 0.5,
+        "status": "PASS"
+      },
+      {
+        "name": "dcf.fy2025_revenue_mm",
+        "declared_by_artifact": 2265718000.0,
+        "data_lock_value": 2265718000,
+        "tolerance": 1000.0,
+        "status": "PASS"
+      },
+      {
+        "name": "dcf.net_debt_mm",
+        "declared_by_artifact": -159507000.0,
+        "data_lock_value": -159507000,
+        "tolerance": 1000.0,
+        "status": "PASS"
+      },
+      {
+        "name": "dcf.beta",
+        "declared_by_artifact": 1.882237,
+        "data_lock_value": 1.882237,
+        "tolerance": 1e-09,
+        "status": "PASS"
+      },
+      {
+        "name": "comps.target_per",
+        "declared_by_artifact": 23.93,
+        "data_lock_value": 23.93,
+        "tolerance": 1e-09,
+        "status": "PASS"
+      },
+      {
+        "name": "comps.peer_3357_per",
+        "declared_by_artifact": 21.3,
+        "data_lock_value": 21.3,
+        "tolerance": 1e-09,
+        "status": "PASS"
+      },
+      {
+        "name": "tiandi.price_close",
+        "declared_by_artifact": 146,
+        "data_lock_value": 146.0,
+        "tolerance": 1e-09,
+        "status": "PASS"
+      },
+      {
+        "name": "tiandi.shares_issued",
+        "declared_by_artifact": 50000000,
+        "data_lock_value": 50000000,
+        "tolerance": 0.5,
+        "status": "PASS"
+      },
+      {
+        "name": "chips.tdcc_top_tier_pct",
+        "declared_by_artifact": 68.83,
+        "data_lock_value": 68.83,
+        "tolerance": 1e-09,
+        "status": "PASS"
+      },
+      {
+        "name": "analysis.ttm_revenue",
+        "declared_by_artifact": 1959803000.0,
+        "data_lock_value": 1959803000,
+        "tolerance": 1000.0,
+        "status": "PASS"
+      }
+    ],
+    "checked_values": 11,
+    "failures": 0,
+    "data_lock_version": 2,
+    "artifact_lock_versions": {
+      "analysis.json": 2,
+      "dcf_model_6862.json": 2,
+      "comps_6862.json": 2,
+      "chips_6862.json": 2,
+      "tiandi_6862.json": 2
+    },
+    "lock_version_consistent": true,
+    "scope_note": "本層只證明產出物宣稱用的鎖定值等於 data-lock 現值。它不證明 data-lock 的值本身正確——那由 prep_data_6862.py 對 raw 快照的20 條 assert_near 與 raw-inputs.lock.json 的 SHA 清單負責"
+  },
+  "formula_parity": {
+    "status": "PASS",
+    "engine": "formulas（Excel 公式求值引擎），非讀取 openpyxl 的快取值",
+    "cases": {
+      "Bear": {
+        "excel_revenue_2030_mm": 2057.156664,
+        "python_revenue_2030_mm": 2057.156664,
+        "excel_ebit_2030_mm": 246.8588,
+        "python_ebit_2030_mm": 246.8588,
+        "excel_fcf_2030_mm": 213.526028,
+        "python_fcf_2030_mm": 213.526028,
+        "maximum_absolute_difference": 0.0
+      },
+      "Base": {
+        "excel_revenue_2030_mm": 2572.991739,
+        "python_revenue_2030_mm": 2572.991739,
+        "excel_ebit_2030_mm": 514.598348,
+        "python_ebit_2030_mm": 514.598348,
+        "excel_fcf_2030_mm": 417.739722,
+        "python_fcf_2030_mm": 417.739722,
+        "maximum_absolute_difference": 0.0
+      },
+      "Bull": {
+        "excel_revenue_2030_mm": 3285.905055,
+        "python_revenue_2030_mm": 3285.905055,
+        "excel_ebit_2030_mm": 821.476264,
+        "python_ebit_2030_mm": 821.476264,
+        "excel_fcf_2030_mm": 610.280415,
+        "python_fcf_2030_mm": 610.280415,
+        "maximum_absolute_difference": 0.0
+      }
+    },
+    "choose_selector": {
+      "excel_value": 58.156376,
+      "python_value": 58.156376,
+      "selector_meaning": "CHOOSE 分頁 B7=2 對應 Base 情境"
+    },
+    "cells_checked": 10,
+    "tolerances": {
+      "absolute_twd": 0.01
+    },
+    "scope_note": "本層只證明 Excel 與 Python 對同一組假設算出同一個數。兩邊用同一組錯的假設會一起錯——那由第三層負責揭露"
+  },
+  "economic_assumptions": {
+    "status": "PASS",
+    "meaning_of_pass": "本層的 PASS 是「未驗假設都列出來了」，不是「假設都對」。把它讀成後者就是 PLAYBOOK 禁止的單一全綠總括",
+    "unverified_assumptions": [
+      {
+        "assumption": "有效稅率 20%",
+        "basis": "情境假設。公司未揭露未來有效稅率；泰國 BOI 免稅期的實際適用範圍未公告",
+        "impact": "稅率每差 1 個百分點，Base 每股價值變動約 0.8 元"
+      },
+      {
+        "assumption": "beta 1.882237",
+        "basis": "以上市後 91 週對數報酬對加權指數計算，目標窗口 156 週。可得窗口含一段自 259 元跌至 110 元的走勢，短窗口容易被單一段走勢主導",
+        "impact": "WACC ±2 個百分點的完整格點已列於 Sensitivity 分頁；Base 區間 44.5 至 82.3 元"
+      },
+      {
+        "assumption": "市場風險溢酬 5.5%、無風險利率 1.55%",
+        "basis": "台股長期假設，非當日市場報價",
+        "impact": "與 beta 同向影響折現率"
+      },
+      {
+        "assumption": "營運資金增額佔營收變動 15%",
+        "basis": "以歷史存貨與應收對營收變動推估後取整；公司未揭露營運資金政策",
+        "impact": "在營收回升的年度會壓低自由現金流，Base 全期影響約 3 元"
+      },
+      {
+        "assumption": "折舊自最近一年基礎逐年遞增 12%",
+        "basis": "反映泰國廠與蘇州設備陸續啟用；公司未揭露折舊年限與提列方式，亦未揭露泰國廠資產的資本化時點",
+        "impact": "折舊只影響非現金項目，對自由現金流的影響小於資本支出"
+      },
+      {
+        "assumption": "2026 年資本支出 7 億元",
+        "basis": "由公開說明書的泰國廠設備 2026 年度支付額 THB 302,576 仟元加建築工程款推估，並非公司公告的年度資本支出預算",
+        "impact": "資本支出每差 1 億元，Base 每股價值變動約 1.8 元"
+      },
+      {
+        "assumption": "三個情境的營收成長與營益率路徑",
+        "basis": "全部標示為未經公司驗證之情境假設。公司曾於 2025-06-25（星期三）發重大訊息澄清未提供財務預測，故本案不存在可對照的官方 guidance",
+        "impact": "情境之間的每股價值差距 24.72 元至 92.41 元，就是這組假設的敏感度"
+      },
+      {
+        "assumption": "泰國廠不給正貢獻",
+        "basis": "採公司自己在公開說明書申報的效益評估：2026–2031 年年年負毛利、投資回收 19.19 年。三個情境只調整拖累期長短，不調整成貢獻",
+        "impact": "這是本模型最重要的方向性選擇，也是它與市場敘事分歧的主因"
+      },
+      {
+        "assumption": "可轉債計入淨負債、不計入股數",
+        "basis": "轉換價 191.9 元對現價 146.0 元價外 31.4%，且 2028-03-13（星期一）賣回權按面額 100%",
+        "impact": "若股價站上約 249.5 元觸發買回權，股數增至 55,076 仟股、稀釋 9.22%"
+      }
+    ],
+    "count": 9,
+    "verified_inputs": [
+      "股數（交易所與集保兩源同值）",
+      "現價與本益比（交易所盤後揭示）",
+      "FY2025 與 2026Q1 損益（公司重大訊息公告）",
+      "淨負債組成（合併資產負債表）",
+      "月營收（交易所彙總表）"
+    ],
+    "window_caveat": "6862 於 2024-10-23（星期三）掛牌，可得報價期間短於三年；本 beta 以全部可得週報酬計算，未以任何方式外推補齊"
+  },
+  "presentation": {
+    "status": "PASS",
+    "findings": [
+      {
+        "check": "Bear 終值佔企業價值比重",
+        "value": 0.9498,
+        "threshold": 0.85,
+        "status": "NOTE",
+        "comment": "終值佔比偏高代表價值集中在預測期之外，敏感度必須與主值同頁呈現"
+      },
+      {
+        "check": "Base 終值佔企業價值比重",
+        "value": 0.8025,
+        "threshold": 0.85,
+        "status": "OK",
+        "comment": "預測期本身承擔了多數價值"
+      },
+      {
+        "check": "Bull 終值佔企業價值比重",
+        "value": 0.8031,
+        "threshold": 0.85,
+        "status": "OK",
+        "comment": "預測期本身承擔了多數價值"
+      },
+      {
+        "check": "情境標籤是否暗示 Bull 為預期值",
+        "value": "Bear／Base／Bull 三者均標註『未經公司驗證之情境假設』",
+        "threshold": "不得暗示任一情境為公允價值",
+        "status": "OK",
+        "comment": "CHOOSE 分頁預設選 Base，但三個值同頁並列，未做單值強調"
+      },
+      {
+        "check": "DCF 與現價的落差是否被揭露",
+        "value": "Bear 24.72 / Base 58.16 / Bull 92.41 vs 現價 146.0",
+        "threshold": "三情境皆低於現價時必須明文說明成因",
+        "status": "OK",
+        "comment": "成因寫在 dcf_model_6862.json 的 why_dcf_below_market，並在報告正文重述"
+      },
+      {
+        "check": "估值帶的窗口長度是否與 PLAYBOOK 目標一致",
+        "value": "24/84 個月",
+        "threshold": "七年河流（84 個月）",
+        "status": "NOTE",
+        "comment": "ACCEPTED-PARTIAL"
+      },
+      {
+        "check": "comps 中位數的樣本數是否逐欄揭露",
+        "value": "母體 n=5，P/E 可用 n=1",
+        "threshold": "n<3 不得稱中位數",
+        "status": "NOTE",
+        "comment": "中位數母體 5 家中只有 1 家的 P/E 在描述獲利，另 4 家分母趨近零。含全部的中位數 60.59x 是被撐爆的值，不採用；下列比較一律以可用組中位數 21.3x 為準，並同時報 P/S 與 P/B 兩把不受獲利波動影響的尺"
+      },
+      {
+        "check": "不可比指標是否被畫在同一連續尺度",
+        "value": "P/E、P/S、P/B 三尺分開呈現，各自標百分位",
+        "threshold": "不同分母的倍數不得共用一條軸",
+        "status": "OK",
+        "comment": "三尺結論不一致本身是結論，未取平均"
+      }
+    ],
+    "note_count": 3,
+    "scope_note": "NOTE 不是 FAIL，但它要求對應的揭露必須與數字同頁出現。本層檢查揭露有沒有做到，不檢查數字對不對"
+  }
+}

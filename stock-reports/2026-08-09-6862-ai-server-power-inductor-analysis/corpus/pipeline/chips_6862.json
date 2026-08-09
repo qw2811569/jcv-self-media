@@ -1,0 +1,309 @@
+{
+  "schema_version": 1,
+  "topic": "6862-ai-server-power-inductor-analysis",
+  "as_of": "2026-08-10（星期一）",
+  "data_lock_version": 2,
+  "unit_contract": {
+    "institutional_source_unit": "股（FinMind TaiwanStockInstitutionalInvestorsBuySell 原始單位）",
+    "reported_unit": "張（= 1,000 股）",
+    "conversion": "net_shares ÷ 1000；非整除者保留三位小數並列在 non_integral_conversions",
+    "non_integral_conversions": [
+      {
+        "date": "2024-12-12",
+        "investor": "Dealer_self",
+        "net_shares": 68
+      },
+      {
+        "date": "2025-02-03",
+        "investor": "Dealer_self",
+        "net_shares": -68
+      },
+      {
+        "date": "2025-02-17",
+        "investor": "Foreign_Investor",
+        "net_shares": -24900
+      },
+      {
+        "date": "2025-03-31",
+        "investor": "Dealer_self",
+        "net_shares": -17
+      },
+      {
+        "date": "2025-04-01",
+        "investor": "Dealer_self",
+        "net_shares": -1357
+      },
+      {
+        "date": "2025-04-11",
+        "investor": "Dealer_self",
+        "net_shares": -4393
+      },
+      {
+        "date": "2025-04-15",
+        "investor": "Dealer_self",
+        "net_shares": -982
+      },
+      {
+        "date": "2025-04-30",
+        "investor": "Foreign_Investor",
+        "net_shares": -6771
+      },
+      {
+        "date": "2025-05-05",
+        "investor": "Foreign_Investor",
+        "net_shares": 18814
+      },
+      {
+        "date": "2025-05-05",
+        "investor": "Dealer_self",
+        "net_shares": -1338
+      },
+      {
+        "date": "2025-05-06",
+        "investor": "Foreign_Investor",
+        "net_shares": 26193
+      },
+      {
+        "date": "2025-05-06",
+        "investor": "Dealer_self",
+        "net_shares": -1030
+      },
+      {
+        "date": "2025-05-07",
+        "investor": "Foreign_Investor",
+        "net_shares": -63149
+      },
+      {
+        "date": "2025-05-07",
+        "investor": "Dealer_self",
+        "net_shares": -883
+      },
+      {
+        "date": "2025-05-08",
+        "investor": "Foreign_Investor",
+        "net_shares": 28134
+      },
+      {
+        "date": "2025-05-09",
+        "investor": "Foreign_Investor",
+        "net_shares": 44790
+      },
+      {
+        "date": "2025-05-12",
+        "investor": "Foreign_Investor",
+        "net_shares": 55497
+      },
+      {
+        "date": "2025-05-13",
+        "investor": "Foreign_Investor",
+        "net_shares": 27893
+      },
+      {
+        "date": "2025-05-14",
+        "investor": "Foreign_Investor",
+        "net_shares": 30805
+      },
+      {
+        "date": "2025-05-15",
+        "investor": "Foreign_Investor",
+        "net_shares": -22612
+      }
+    ],
+    "non_integral_count": 418,
+    "margin_source_unit": "張（FinMind 融資融券原始單位即為張，未再除 1000）"
+  },
+  "event": {
+    "date": "2026-08-06",
+    "date_label": "2026-08-06（星期四）",
+    "description": "2026 年 7 月營收公告（單月 YoY 自 2025 年 8 月以來首度轉正）",
+    "close_on_event": 144.0,
+    "close_latest": 146.0,
+    "latest_date": "2026-08-07",
+    "latest_date_label": "2026-08-07（星期五）"
+  },
+  "windows": [
+    {
+      "label": "事件前窗（20 個交易日）",
+      "first_date": "2026-07-08",
+      "first_date_label": "2026-07-08（星期三）",
+      "last_date": "2026-08-05",
+      "last_date_label": "2026-08-05（星期三）",
+      "trading_days": 20,
+      "net_shares": {
+        "自營商（避險）": -164961,
+        "自營商（自行買賣）": -2000,
+        "外資自營商": 0,
+        "外資及陸資（不含外資自營）": -131710,
+        "投信": 0
+      },
+      "net_lots": {
+        "自營商（避險）": -164.961,
+        "自營商（自行買賣）": -2,
+        "外資自營商": 0,
+        "外資及陸資（不含外資自營）": -131.71,
+        "投信": 0
+      },
+      "net_lots_all_investors": -298.671
+    },
+    {
+      "label": "事件窗（公告日起）",
+      "first_date": "2026-08-06",
+      "first_date_label": "2026-08-06（星期四）",
+      "last_date": "2026-08-07",
+      "last_date_label": "2026-08-07（星期五）",
+      "trading_days": 2,
+      "net_shares": {
+        "自營商（避險）": -1861,
+        "自營商（自行買賣）": 0,
+        "外資自營商": 0,
+        "外資及陸資（不含外資自營）": -3737,
+        "投信": 0
+      },
+      "net_lots": {
+        "自營商（避險）": -1.861,
+        "自營商（自行買賣）": 0,
+        "外資自營商": 0,
+        "外資及陸資（不含外資自營）": -3.737,
+        "投信": 0
+      },
+      "net_lots_all_investors": -5.598
+    },
+    {
+      "label": "近 5 個交易日",
+      "first_date": "2026-08-03",
+      "first_date_label": "2026-08-03（星期一）",
+      "last_date": "2026-08-07",
+      "last_date_label": "2026-08-07（星期五）",
+      "trading_days": 5,
+      "net_shares": {
+        "自營商（避險）": 8247,
+        "自營商（自行買賣）": -12585,
+        "外資自營商": 0,
+        "外資及陸資（不含外資自營）": -84737,
+        "投信": 0
+      },
+      "net_lots": {
+        "自營商（避險）": 8.247,
+        "自營商（自行買賣）": -12.585,
+        "外資自營商": 0,
+        "外資及陸資（不含外資自營）": -84.737,
+        "投信": 0
+      },
+      "net_lots_all_investors": -89.075
+    },
+    {
+      "label": "近 20 個交易日",
+      "first_date": "2026-07-13",
+      "first_date_label": "2026-07-13（星期一）",
+      "last_date": "2026-08-07",
+      "last_date_label": "2026-08-07（星期五）",
+      "trading_days": 20,
+      "net_shares": {
+        "自營商（避險）": -148852,
+        "自營商（自行買賣）": 0,
+        "外資自營商": 0,
+        "外資及陸資（不含外資自營）": -49562,
+        "投信": 0
+      },
+      "net_lots": {
+        "自營商（避險）": -148.852,
+        "自營商（自行買賣）": 0,
+        "外資自營商": 0,
+        "外資及陸資（不含外資自營）": -49.562,
+        "投信": 0
+      },
+      "net_lots_all_investors": -198.414
+    },
+    {
+      "label": "近 60 個交易日",
+      "first_date": "2026-05-14",
+      "first_date_label": "2026-05-14（星期四）",
+      "last_date": "2026-08-07",
+      "last_date_label": "2026-08-07（星期五）",
+      "trading_days": 60,
+      "net_shares": {
+        "自營商（避險）": -39087,
+        "自營商（自行買賣）": -6000,
+        "外資自營商": 0,
+        "外資及陸資（不含外資自營）": -157621,
+        "投信": 0
+      },
+      "net_lots": {
+        "自營商（避險）": -39.087,
+        "自營商（自行買賣）": -6,
+        "外資自營商": 0,
+        "外資及陸資（不含外資自營）": -157.621,
+        "投信": 0
+      },
+      "net_lots_all_investors": -202.708
+    }
+  ],
+  "price_volume": {
+    "close": 146.0,
+    "ma20": 145.45,
+    "close_over_ma20": 1.0038,
+    "ma20_stance": "站上",
+    "latest_volume_shares": 133785,
+    "volume_ma20_shares": 330962.6,
+    "volume_multiple": 0.404,
+    "all_time_high_close": 259.0,
+    "all_time_high_date": "2024-10-23",
+    "drawdown_from_high": -0.4363
+  },
+  "margin": {
+    "date": "2026-08-07",
+    "date_label": "2026-08-07（星期五）",
+    "margin_balance_lots": 928,
+    "margin_balance_lots_20d_ago": 1572,
+    "margin_balance_change_lots": -644,
+    "margin_limit_lots": 12500,
+    "margin_utilisation": 0.0742,
+    "short_balance_lots": 8,
+    "margin_shares_pct_of_issued": 1.856
+  },
+  "ownership_reconciliation": {
+    "window_first_date": "2026-05-14",
+    "window_first_date_label": "2026-05-14（星期四）",
+    "window_last_date": "2026-08-07",
+    "window_last_date_label": "2026-08-07（星期五）",
+    "trading_days": 60,
+    "foreign_ratio_first_pct": 64.67,
+    "foreign_ratio_last_pct": 64.65,
+    "foreign_ratio_change_pp": -0.02,
+    "holding_delta_shares": -7621,
+    "market_flow_net_shares": -39621,
+    "residual_shares": 32000,
+    "residual_lots": 32,
+    "status": "對帳警告，不硬湊等式",
+    "candidate_causes": [
+      "〔待確認〕鉅額逐筆交易與盤後定價交易不計入盤中買賣超統計",
+      "〔待確認〕外資持股統計以集保實際交割後餘額為準，與成交日存在時差",
+      "〔待確認〕境外控股主體的持股移轉不經由集中市場買賣"
+    ]
+  },
+  "holding_distribution": {
+    "date": "2026-08-07",
+    "date_label": "2026-08-07（星期五）",
+    "source": "集保結算所開放資料 OD-1-5",
+    "total_holders": 6477,
+    "total_shares": 50000000,
+    "top_tier_holders": 6,
+    "top_tier_shares": 34419000,
+    "top_tier_pct": 68.83,
+    "retail_under_10k_holders": 6301,
+    "retail_under_10k_shares": 8069585,
+    "retail_under_10k_pct": 16.14,
+    "implied_float_shares": 15581000,
+    "implied_float_pct": 31.17,
+    "implied_float_value_mm": 2274.8,
+    "single_snapshot_caveat": "集保開放資料只提供最新一週，無週頻序列，故本案不宣稱大戶集中度的『上升／下降』；FinMind 的千張大戶週頻資料集屬付費層（免費層回 status 400），本項在 coverage matrix 記為 explicitly-unavailable"
+  },
+  "behaviour_verdict": {
+    "framework": "佈局＝雙手同向＋跨日庫存＋大戶集中度升，三缺一不算（PLAYBOOK Phase 6）",
+    "hands_same_direction": false,
+    "cross_day_inventory": false,
+    "concentration_rising": null,
+    "verdict": "不成立",
+    "reasoning": "近 60 個交易日三大法人合計買賣超規模不到 210 張，投信 0 張、外資自營 0 張，融資餘額僅 928 張、佔股本 1.86%。『雙手同向』的樣本量根本不存在，第三個條件（大戶集中度趨勢）又因集保只有單週快照而無法判斷。三個條件缺兩個，本案不給任何籌碼方向判定，改把結論寫成流動性描述：這是一檔法人幾乎不參與、可流通籌碼不到三分之一的小型股"
+  }
+}

@@ -1,0 +1,595 @@
+{
+  "as_of": "2026-08-10（星期一）",
+  "topic": "6862-ai-server-power-inductor-analysis",
+  "data_lock_version": 2,
+  "granularity": {
+    "income": {
+      "status": "PASS",
+      "mode": "single",
+      "proof_period": "2025Q2",
+      "statement_revenue_mm": 649.029,
+      "apr_jun_monthly_mm": 649.03,
+      "jan_jun_monthly_mm": 1259.41,
+      "single_error": 1.5408e-06,
+      "cumulative_error": 0.4846563073
+    },
+    "cashflow": {
+      "status": "PASS",
+      "mode": "cumulative",
+      "proof_period": "FY2025",
+      "depreciation_quarters_mm": [
+        34.339,
+        67.98,
+        101.685,
+        139.251
+      ],
+      "monotonic": true,
+      "q4_to_q1_ratio": 4.0552
+    }
+  },
+  "annual": {
+    "2024": {
+      "revenue_mm": 2200.24,
+      "gross_profit_mm": 915.067,
+      "gross_margin": 0.415894,
+      "operating_income_mm": 544.197,
+      "operating_margin": 0.247335,
+      "nonoperating_mm": 129.607,
+      "net_profit_parent_mm": 515.623,
+      "eps": 11.41,
+      "da_mm": 123.613,
+      "operating_cash_flow_mm": 504.841,
+      "capex_mm": 550.762,
+      "free_cash_flow_mm": -45.921
+    },
+    "2025": {
+      "revenue_mm": 2265.718,
+      "gross_profit_mm": 911.367,
+      "gross_margin": 0.402242,
+      "operating_income_mm": 557.874,
+      "operating_margin": 0.246224,
+      "nonoperating_mm": -45.23,
+      "net_profit_parent_mm": 414.511,
+      "eps": 8.28,
+      "da_mm": 142.442,
+      "operating_cash_flow_mm": 585.613,
+      "capex_mm": 1094.246,
+      "free_cash_flow_mm": -508.633
+    }
+  },
+  "quarterly": {
+    "2022-12-31": {
+      "date_label": "2022-12-31（星期六）",
+      "revenue_mm": 1324.203,
+      "gross_margin": 0.437514,
+      "operating_margin": 0.256658,
+      "nonoperating_mm": 88.931,
+      "net_profit_parent_mm": 343.491,
+      "eps": 8.26
+    },
+    "2023-12-31": {
+      "date_label": "2023-12-31（星期日）",
+      "revenue_mm": 1594.621,
+      "gross_margin": 0.46238,
+      "operating_margin": 0.304842,
+      "nonoperating_mm": 5.755,
+      "net_profit_parent_mm": 392.336,
+      "eps": 9.02
+    },
+    "2024-03-31": {
+      "date_label": "2024-03-31（星期日）",
+      "revenue_mm": 527.852,
+      "gross_margin": 0.440347,
+      "operating_margin": 0.300101,
+      "nonoperating_mm": 51.176,
+      "net_profit_parent_mm": 145.845,
+      "eps": 3.31
+    },
+    "2024-06-30": {
+      "date_label": "2024-06-30（星期日）",
+      "revenue_mm": 497.506,
+      "gross_margin": 0.409963,
+      "operating_margin": 0.253736,
+      "nonoperating_mm": 26.796,
+      "net_profit_parent_mm": 121.945,
+      "eps": 2.77
+    },
+    "2024-09-30": {
+      "date_label": "2024-09-30（星期一）",
+      "revenue_mm": 616.691,
+      "gross_margin": 0.39969,
+      "operating_margin": 0.258462,
+      "nonoperating_mm": -25.058,
+      "net_profit_parent_mm": 106.286,
+      "eps": 2.42
+    },
+    "2024-12-31": {
+      "date_label": "2024-12-31（星期二）",
+      "revenue_mm": 558.191,
+      "gross_margin": 0.41596,
+      "operating_margin": 0.17944,
+      "nonoperating_mm": 76.693,
+      "net_profit_parent_mm": 141.547,
+      "eps": 2.91
+    },
+    "2025-03-31": {
+      "date_label": "2025-03-31（星期一）",
+      "revenue_mm": 610.38,
+      "gross_margin": 0.40556,
+      "operating_margin": 0.253067,
+      "nonoperating_mm": 40.891,
+      "net_profit_parent_mm": 159.735,
+      "eps": 3.19
+    },
+    "2025-06-30": {
+      "date_label": "2025-06-30（星期一）",
+      "revenue_mm": 649.029,
+      "gross_margin": 0.433688,
+      "operating_margin": 0.307496,
+      "nonoperating_mm": -188.375,
+      "net_profit_parent_mm": 0.017,
+      "eps": 0.0
+    },
+    "2025-09-30": {
+      "date_label": "2025-09-30（星期二）",
+      "revenue_mm": 503.013,
+      "gross_margin": 0.380006,
+      "operating_margin": 0.219849,
+      "nonoperating_mm": 55.409,
+      "net_profit_parent_mm": 141.065,
+      "eps": 2.82
+    },
+    "2025-12-31": {
+      "date_label": "2025-12-31（星期三）",
+      "revenue_mm": 503.296,
+      "gross_margin": 0.37989,
+      "operating_margin": 0.185271,
+      "nonoperating_mm": 46.845,
+      "net_profit_parent_mm": 113.694,
+      "eps": 2.27
+    },
+    "2026-03-31": {
+      "date_label": "2026-03-31（星期二）",
+      "revenue_mm": 471.241,
+      "gross_margin": 0.325532,
+      "operating_margin": 0.128911,
+      "nonoperating_mm": 9.819,
+      "net_profit_parent_mm": 50.137,
+      "eps": 1.0
+    }
+  },
+  "monthly_revenue": [
+    {
+      "month": "2024-08",
+      "revenue_mm": 217.759
+    },
+    {
+      "month": "2024-09",
+      "revenue_mm": 206.118
+    },
+    {
+      "month": "2024-10",
+      "revenue_mm": 187.579
+    },
+    {
+      "month": "2024-11",
+      "revenue_mm": 209.987
+    },
+    {
+      "month": "2024-12",
+      "revenue_mm": 160.625
+    },
+    {
+      "month": "2025-01",
+      "revenue_mm": 185.095
+    },
+    {
+      "month": "2025-02",
+      "revenue_mm": 207.618
+    },
+    {
+      "month": "2025-03",
+      "revenue_mm": 217.667
+    },
+    {
+      "month": "2025-04",
+      "revenue_mm": 277.995
+    },
+    {
+      "month": "2025-05",
+      "revenue_mm": 200.842
+    },
+    {
+      "month": "2025-06",
+      "revenue_mm": 170.193
+    },
+    {
+      "month": "2025-07",
+      "revenue_mm": 150.229
+    },
+    {
+      "month": "2025-08",
+      "revenue_mm": 171.504
+    },
+    {
+      "month": "2025-09",
+      "revenue_mm": 181.279
+    },
+    {
+      "month": "2025-10",
+      "revenue_mm": 167.698
+    },
+    {
+      "month": "2025-11",
+      "revenue_mm": 178.913
+    },
+    {
+      "month": "2025-12",
+      "revenue_mm": 156.685
+    },
+    {
+      "month": "2026-01",
+      "revenue_mm": 183.004
+    },
+    {
+      "month": "2026-02",
+      "revenue_mm": 107.42
+    },
+    {
+      "month": "2026-03",
+      "revenue_mm": 180.817
+    },
+    {
+      "month": "2026-04",
+      "revenue_mm": 141.437
+    },
+    {
+      "month": "2026-05",
+      "revenue_mm": 130.543
+    },
+    {
+      "month": "2026-06",
+      "revenue_mm": 168.424
+    },
+    {
+      "month": "2026-07",
+      "revenue_mm": 192.079
+    }
+  ],
+  "revenue_momentum": {
+    "ttm_revenue_mm": 1959.803,
+    "prior_ttm_revenue_mm": 2391.707,
+    "ttm_yoy": -0.180584,
+    "latest_month": "2026-07",
+    "latest_month_revenue_mm": 192.079,
+    "latest_month_yoy": 0.278575,
+    "q1_2026_revenue_mm": 471.241,
+    "q2_2026_revenue_mm": 440.404,
+    "q1_2026_yoy": -0.227955,
+    "q2_2026_yoy": -0.321443
+  },
+  "balance": {
+    "date": "2026-03-31",
+    "date_label": "2026-03-31（星期二）",
+    "cash_mm": 1689.547,
+    "short_term_borrowings_mm": 534.477,
+    "long_term_borrowings_mm": 64.332,
+    "bonds_payable_mm": 931.231,
+    "total_debt_mm": 1530.04,
+    "net_cash_mm": 159.507,
+    "inventories_mm": 418.377,
+    "ppe_mm": 1896.05,
+    "equity_parent_mm": 3127.933,
+    "noncontrolling_interests_mm": 0.0,
+    "treasury_shares": 0,
+    "book_value_per_share": 62.5587
+  },
+  "market": {
+    "price_close": 146.0,
+    "price_date": "2026-08-07",
+    "price_date_label": "2026-08-07（星期五）",
+    "listing_date": "2024-10-23",
+    "listing_date_label": "2024-10-23（星期三）",
+    "trading_days_since_listing": 435,
+    "all_time_high_close": 259.0,
+    "all_time_high_date": "2024-10-23",
+    "all_time_low_close": 110.0,
+    "all_time_low_date": "2025-04-09",
+    "issued_shares": 50000000,
+    "market_cap_mm": 7300.0,
+    "per": 23.93,
+    "pbr": 2.33,
+    "dividend_yield": 3.42,
+    "ttm_eps": 6.09,
+    "ps_ttm": 3.7249,
+    "per_percentiles": {
+      "p0": 10.67,
+      "p10": 12.7,
+      "p25": 15.37,
+      "p50": 18.95,
+      "p75": 22.09,
+      "p90": 26.48,
+      "p100": 37.21
+    },
+    "pbr_percentiles": {
+      "p0": 1.87,
+      "p10": 2.2,
+      "p25": 2.42,
+      "p50": 2.97,
+      "p75": 3.52,
+      "p90": 4.33,
+      "p100": 7.75
+    },
+    "per_observations": 435,
+    "pbr_observations": 435,
+    "percentile_selector": "floor selector sorted[floor((n-1)*p)]，與估值引擎同法，非線性內插",
+    "history_caveat": "百分位母體只有上市後 435 個交易日（2024-10-23（星期三）起），不含 2021-22 缺貨潮，不可當長週期估值帶使用"
+  },
+  "beta": {
+    "beta": 1.882237,
+    "correlation": 0.604829,
+    "weekly_returns": 91,
+    "first_date": "2024-10-25",
+    "first_date_label": "2024-10-25（星期五）",
+    "last_date": "2026-08-07",
+    "last_date_label": "2026-08-07（星期五）",
+    "expected_weekly_returns_for_3y": 156,
+    "window_shortfall_reason": "6862 於 2024-10-23（星期三）掛牌，可得報價期間短於三年；本 beta 以全部可得週報酬計算，未以任何方式外推補齊",
+    "methodology": "與 TAIEX 對齊之週收盤對數報酬，母體共變異數／變異數；僅價格報酬，未還原股利與現金減資"
+  },
+  "ownership": {
+    "foreign_ratio_pct": 64.65,
+    "foreign_ratio_date": "2026-08-07",
+    "foreign_ratio_date_label": "2026-08-07（星期五）",
+    "foreign_shares": 32328642,
+    "tdcc_date": "2026-08-07",
+    "tdcc_date_label": "2026-08-07（星期五）",
+    "tdcc_total_holders": 6477,
+    "tdcc_top_tier_holders": 6,
+    "tdcc_top_tier_shares": 34419000,
+    "tdcc_top_tier_pct": 68.83,
+    "implied_float_pct": 31.17,
+    "implied_float_shares": 15581000,
+    "reconciliation_note": "交易所外資持股 64.65% 與集保千張以上級距 68.83% 兩個口徑同向且量級相近，指向同一批境外控股主體；本案只做對帳警告，不硬湊等式，實際身分待年報前十大股東表確認〔待確認〕"
+  },
+  "peers": [
+    {
+      "stock_id": "3357",
+      "name": "臺慶科",
+      "price_close": 207.0,
+      "price_date": "2026-08-07",
+      "price_date_label": "2026-08-07（星期五）",
+      "per": 21.3,
+      "pbr": 2.4,
+      "per_date": "2026-08-07",
+      "ttm_revenue_mm": 7708.0,
+      "ttm_revenue_yoy_pct": 24.8,
+      "fy2025_revenue_mm": 6623.8,
+      "fy2025_gross_margin_pct": 26.4,
+      "fy2025_eps": 10.26,
+      "latest_quarter": "2026-03-31",
+      "latest_quarter_gross_margin_pct": 28.9,
+      "latest_quarter_operating_margin_pct": 14.9,
+      "shares_issued": 114936971,
+      "shares_issued_date": "2026-08-07",
+      "shares_issued_date_label": "2026-08-07（星期五）",
+      "data_gaps": [],
+      "market_cap_mm": 23792.0,
+      "ps_ttm": 3.0866,
+      "ttm_eps_implied": 9.72,
+      "per_usable": true,
+      "per_usable_basis": "P/E < 60 倍且最新季營益率 ≥ 5%。兩者都是為了排除『分母趨近零把倍數撐爆』的情形；不可用者不進 core 中位數，但仍列在表上並標明原因"
+    },
+    {
+      "stock_id": "7912",
+      "name": "新聿科",
+      "price_close": 390.5,
+      "price_date": "2026-08-07",
+      "price_date_label": "2026-08-07（星期五）",
+      "per": null,
+      "pbr": null,
+      "per_date": null,
+      "ttm_revenue_mm": null,
+      "ttm_revenue_yoy_pct": null,
+      "fy2025_revenue_mm": null,
+      "fy2025_gross_margin_pct": null,
+      "fy2025_eps": null,
+      "latest_quarter": null,
+      "latest_quarter_gross_margin_pct": null,
+      "latest_quarter_operating_margin_pct": null,
+      "shares_issued": null,
+      "shares_issued_date": null,
+      "shares_issued_date_label": null,
+      "data_gaps": [
+        "per",
+        "income",
+        "shareholding"
+      ],
+      "market_cap_mm": null,
+      "ps_ttm": null,
+      "ttm_eps_implied": null,
+      "per_usable": false,
+      "per_usable_basis": "P/E < 60 倍且最新季營益率 ≥ 5%。兩者都是為了排除『分母趨近零把倍數撐爆』的情形；不可用者不進 core 中位數，但仍列在表上並標明原因"
+    },
+    {
+      "stock_id": "3236",
+      "name": "千如",
+      "price_close": 40.9,
+      "price_date": "2026-08-07",
+      "price_date_label": "2026-08-07（星期五）",
+      "per": 97.38,
+      "pbr": 2.64,
+      "per_date": "2026-08-07",
+      "ttm_revenue_mm": 2316.0,
+      "ttm_revenue_yoy_pct": 18.9,
+      "fy2025_revenue_mm": 2067.6,
+      "fy2025_gross_margin_pct": 25.3,
+      "fy2025_eps": 0.32,
+      "latest_quarter": "2026-03-31",
+      "latest_quarter_gross_margin_pct": 22.8,
+      "latest_quarter_operating_margin_pct": 2.2,
+      "shares_issued": 105000613,
+      "shares_issued_date": "2026-08-07",
+      "shares_issued_date_label": "2026-08-07（星期五）",
+      "data_gaps": [],
+      "market_cap_mm": 4294.5,
+      "ps_ttm": 1.8543,
+      "ttm_eps_implied": 0.42,
+      "per_usable": false,
+      "per_usable_basis": "P/E < 60 倍且最新季營益率 ≥ 5%。兩者都是為了排除『分母趨近零把倍數撐爆』的情形；不可用者不進 core 中位數，但仍列在表上並標明原因"
+    },
+    {
+      "stock_id": "6155",
+      "name": "鈞寶",
+      "price_close": 53.3,
+      "price_date": "2026-08-07",
+      "price_date_label": "2026-08-07（星期五）",
+      "per": 106.6,
+      "pbr": 2.92,
+      "per_date": "2026-08-07",
+      "ttm_revenue_mm": 705.4,
+      "ttm_revenue_yoy_pct": 13.5,
+      "fy2025_revenue_mm": 631.7,
+      "fy2025_gross_margin_pct": 24.4,
+      "fy2025_eps": 0.74,
+      "latest_quarter": "2026-03-31",
+      "latest_quarter_gross_margin_pct": 26.8,
+      "latest_quarter_operating_margin_pct": 7.2,
+      "shares_issued": 88023988,
+      "shares_issued_date": "2026-08-07",
+      "shares_issued_date_label": "2026-08-07（星期五）",
+      "data_gaps": [],
+      "market_cap_mm": 4691.7,
+      "ps_ttm": 6.6509,
+      "ttm_eps_implied": 0.5,
+      "per_usable": false,
+      "per_usable_basis": "P/E < 60 倍且最新季營益率 ≥ 5%。兩者都是為了排除『分母趨近零把倍數撐爆』的情形；不可用者不進 core 中位數，但仍列在表上並標明原因"
+    },
+    {
+      "stock_id": "6284",
+      "name": "佳邦",
+      "price_close": 73.3,
+      "price_date": "2026-08-07",
+      "price_date_label": "2026-08-07（星期五）",
+      "per": 23.8,
+      "pbr": 1.37,
+      "per_date": "2026-08-07",
+      "ttm_revenue_mm": 7317.9,
+      "ttm_revenue_yoy_pct": -5.3,
+      "fy2025_revenue_mm": 7619.5,
+      "fy2025_gross_margin_pct": 24.7,
+      "fy2025_eps": 4.36,
+      "latest_quarter": "2026-03-31",
+      "latest_quarter_gross_margin_pct": 20.0,
+      "latest_quarter_operating_margin_pct": 4.9,
+      "shares_issued": 148980341,
+      "shares_issued_date": "2026-08-07",
+      "shares_issued_date_label": "2026-08-07（星期五）",
+      "data_gaps": [],
+      "market_cap_mm": 10920.3,
+      "ps_ttm": 1.4923,
+      "ttm_eps_implied": 3.08,
+      "per_usable": false,
+      "per_usable_basis": "P/E < 60 倍且最新季營益率 ≥ 5%。兩者都是為了排除『分母趨近零把倍數撐爆』的情形；不可用者不進 core 中位數，但仍列在表上並標明原因"
+    },
+    {
+      "stock_id": "2492",
+      "name": "華新科",
+      "price_close": 251.0,
+      "price_date": "2026-08-07",
+      "price_date_label": "2026-08-07（星期五）",
+      "per": 48.08,
+      "pbr": 2.28,
+      "per_date": "2026-08-07",
+      "ttm_revenue_mm": 39141.8,
+      "ttm_revenue_yoy_pct": 8.8,
+      "fy2025_revenue_mm": 36462.8,
+      "fy2025_gross_margin_pct": 17.3,
+      "fy2025_eps": 4.74,
+      "latest_quarter": "2026-06-30",
+      "latest_quarter_gross_margin_pct": 20.3,
+      "latest_quarter_operating_margin_pct": 10.3,
+      "shares_issued": 485204774,
+      "shares_issued_date": "2026-08-07",
+      "shares_issued_date_label": "2026-08-07（星期五）",
+      "data_gaps": [],
+      "market_cap_mm": 121786.4,
+      "ps_ttm": 3.1114,
+      "ttm_eps_implied": 5.22,
+      "per_usable": true,
+      "per_usable_basis": "P/E < 60 倍且最新季營益率 ≥ 5%。兩者都是為了排除『分母趨近零把倍數撐爆』的情形；不可用者不進 core 中位數，但仍列在表上並標明原因"
+    },
+    {
+      "stock_id": "2327",
+      "name": "國巨",
+      "price_close": 540.0,
+      "price_date": "2026-08-07",
+      "price_date_label": "2026-08-07（星期五）",
+      "per": 42.52,
+      "pbr": 6.65,
+      "per_date": "2026-08-07",
+      "ttm_revenue_mm": 151676.9,
+      "ttm_revenue_yoy_pct": 20.7,
+      "fy2025_revenue_mm": 132930.0,
+      "fy2025_gross_margin_pct": 36.2,
+      "fy2025_eps": 26.9,
+      "latest_quarter": "2026-03-31",
+      "latest_quarter_gross_margin_pct": 38.1,
+      "latest_quarter_operating_margin_pct": 25.2,
+      "shares_issued": 2058730688,
+      "shares_issued_date": "2026-08-07",
+      "shares_issued_date_label": "2026-08-07（星期五）",
+      "data_gaps": [],
+      "market_cap_mm": 1111714.6,
+      "ps_ttm": 7.3295,
+      "ttm_eps_implied": 12.7,
+      "per_usable": true,
+      "per_usable_basis": "P/E < 60 倍且最新季營益率 ≥ 5%。兩者都是為了排除『分母趨近零把倍數撐爆』的情形；不可用者不進 core 中位數，但仍列在表上並標明原因"
+    },
+    {
+      "stock_id": "2308",
+      "name": "台達電",
+      "price_close": 1650.0,
+      "price_date": "2026-08-07",
+      "price_date_label": "2026-08-07（星期五）",
+      "per": 52.51,
+      "pbr": 14.59,
+      "per_date": "2026-08-07",
+      "ttm_revenue_mm": 654539.4,
+      "ttm_revenue_yoy_pct": 39.5,
+      "fy2025_revenue_mm": 554885.2,
+      "fy2025_gross_margin_pct": 34.3,
+      "fy2025_eps": 23.14,
+      "latest_quarter": "2026-06-30",
+      "latest_quarter_gross_margin_pct": 35.6,
+      "latest_quarter_operating_margin_pct": 16.7,
+      "shares_issued": 2597543329,
+      "shares_issued_date": "2026-08-07",
+      "shares_issued_date_label": "2026-08-07（星期五）",
+      "data_gaps": [],
+      "market_cap_mm": 4285946.5,
+      "ps_ttm": 6.548,
+      "ttm_eps_implied": 31.42,
+      "per_usable": true,
+      "per_usable_basis": "P/E < 60 倍且最新季營益率 ≥ 5%。兩者都是為了排除『分母趨近零把倍數撐爆』的情形；不可用者不進 core 中位數，但仍列在表上並標明原因"
+    }
+  ],
+  "delisted_peer": {
+    "stock_id": "2456",
+    "name": "奇力新",
+    "price_rows": 0,
+    "per_rows": 15,
+    "monthrev_rows": 0,
+    "last_per_date": "2026-07-09",
+    "last_per_value": 18.73,
+    "reading": "FinMind 對這檔已下市個股回傳了到 2026-07-09（星期四）為止的凍結本益比序列，看起來像『2026 年年中才停止交易』。實際是 TWSE 官方終止上市清單記載的 2022-01-05（星期三）——差了四年半。本案不採信 FinMind 的存續狀態，2456 依官方紀錄移出可比清單",
+    "official_record": {
+      "delisting_date": "2022-01-05",
+      "delisting_date_label": "2022-01-05（星期三）",
+      "source": "臺灣證券交易所 OpenAPI 終止上市公司清單（DelistingDate 111/01/05）",
+      "url": "https://openapi.twse.com.tw/v1/company/suspendListingCsvAndHtml",
+      "mechanism": "依企業併購法股份轉換予國巨（2327），每 1 股換發 0.2002 股國巨，最後交易日 2021-12-28（星期二）收 94.60 元"
+    },
+    "lesson": "資料源的『序列到哪一天』不能拿來推論存續狀態。本案第一版就是這樣把終止上市日推成 2026-07，被交易所官方清單推翻。存續狀態一律以交易所清單為準"
+  }
+}

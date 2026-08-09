@@ -1,0 +1,125 @@
+# 三集瑞-KY 6862 · 高功率電感／AI 伺服器供電族群完整研究
+
+**建立**：2026-08-09（星期日）· **本版**：2026-08-10（星期一）· PLAYBOOK v1.8
+**觸發語**：「做 6862 三集瑞-KY 的族群完整分析報告」
+**資料基準**：2026-08-10（星期一）；市場資料為 2026-08-07（星期五）收盤 146.0 元
+
+**全案終評：`ACCEPTED-PARTIAL`，且 Phase 9 為 `BLOCKED`。** 資料缺 12 格，全部落在「公司未揭露」或「資料源不提供」；Phase 9 缺的是第二位獨立 reviewer——本輪只取得一位（Codex），它交出 5 條 finding 含一條會改變結論的 P0，全數採納。詳見 [reviews.md](./reviews.md)。
+
+---
+
+## 一句話結論
+
+本益比 23.93 倍看起來偏貴，但那個分母含 2025 年第二季一筆 1.88 億元匯兌損失。把它還原後，現價隱含倍數只有 15.73 倍，落在自身乾淨期 12.94 到 18.55 倍區間的中段。**「貴不貴」這件事，換一個分母就換一個答案；而殘差的擺動幅度大於殘差本身，所以本案不宣稱市場有沒有為 AI 付溢價。**
+
+真正硬的一條是：公司自己在公開說明書申報的泰國廠效益是 2026 到 2031 年年年負毛利、投資回收 19.19 年，而那筆資本支出佔 2025 年營收 66.9%。
+
+---
+
+## 產物盤點（artifact inventory）
+
+### 對外產物
+
+| 檔案 | 內容 |
+| --- | --- |
+| [`../report.html`](../report.html) | 12 頁對外報告（由 `report.template.html` ＋ pipeline JSON 生成，數字不手打） |
+| [`../report.template.html`](../report.template.html) | 版面模板，數字為 `{{TOKEN}}` |
+| [`../render.mjs`](../render.mjs) | Playwright 渲染：12 頁 PNG ＋ PDF，含頁數硬檢查與跑版偵測 |
+| `../exports/三集瑞-KY-6862-高功率電感族群完整研究.pdf` | 成品 PDF |
+| `../exports/page-01.png` ～ `page-12.png` | 逐頁圖 |
+
+### 頁 × req_id 映射
+
+| 頁 | 節 | 內容 | 對應 req_id |
+| --- | --- | --- | --- |
+| 01 | — | 封面 | — |
+| 02 | §01 | 三個結論與各自的開獎日 | R7a |
+| 03 | §02 | 公司與產品：台灣沒有產能 | R0d、R2a、R2e |
+| 04 | §03 | 客戶結構：AI 敘事與客戶名單的落差 | R2b、R4e |
+| 05 | §04 | 財務體質：獲利下修的機械成因 | R3b、R3d |
+| 06 | §05 | 2025 年第二季：營業利益兩億，稅後一萬七 | R3b |
+| 07 | §06 | 泰國廠：公司自己申報的十九年 | R4a、R4c |
+| 08 | §07 | 可轉債 68621 的時間軸約束 | R4b、R4d |
+| 09 | §08 | 產業層：需求機制與三個查不到 | R1a、R1d、R1e、R1c |
+| 10 | §09 | 族群對照：成長最差、毛利率領先收斂中 | R3e、R0b |
+| 11 | §10 | 估值三把尺與溢價拆帳 | R5a～R5e、R3c |
+| 12 | §11 | 判讀框架、工具分工、12 格缺口 | R7a、R9b |
+
+### 底稿
+
+| 檔案 | Phase |
+| --- | --- |
+| [coverage.md](./coverage.md) | 全案 · coverage matrix 與 12 格 explicitly-unavailable |
+| [entity-map.md](./entity-map.md) | P0 · 集團架構、實質控制方、交易生命週期 |
+| [sector-overview.md](./sector-overview.md) | P1 · 7 lens |
+| [company-deep-dive.md](./company-deep-dive.md) | P2 · 四件套與財務體質 |
+| [news-contract-economics.md](./news-contract-economics.md) | P4 · 泰國廠與可轉債的合約經濟學 |
+| [premium-decomposition.md](./premium-decomposition.md) | P5 · 估值天地板與溢價拆帳 |
+| [chips-momentum.md](./chips-momentum.md) | P6 · 籌碼與量價 |
+| [reviews.md](./reviews.md) | 審修軌跡（append-only 歷史，日期格式豁免） |
+
+### pipeline
+
+執行順序即相依順序。任一鎖定值變更＝從第一支重跑到最後一支。
+
+| 順序 | 檔案 | 產出 |
+| --- | --- | --- |
+| 1 | `pipeline/fetch_finmind_6862.py` | `raw/*.json`（53 份）＋`raw-inputs.lock.json` |
+| 2 | `pipeline/prep_data_6862.py` | `analysis.json`（含粒度實證與 20 條 data-lock 對帳） |
+| 3 | `pipeline/build_comps_6862.py` | `comps_6862.json` |
+| 4 | `pipeline/build_tiandi_6862.mjs` | `tiandi_6862.json`（三把尺＋P/E regime 切分） |
+| 5 | `pipeline/build_chips_6862.py` | `chips_6862.json` |
+| 6 | `pipeline/build_ledger_6862.py` | `sources.jsonl`＋`sources.md` |
+| 7 | `pipeline/build_models_6862.py` | `dcf/6862-三集瑞-KY-DCF.xlsx`＋`dcf_model_6862.json` |
+| 8 | `pipeline/verify_models_6862.py` | `verify_report.json`（四層分報） |
+| 9 | `pipeline/build_premium_bridge_6862.py` | `premium_bridge_6862.json` |
+| 10 | `pipeline/build_report_6862.py` | `../report.html` |
+| 11 | `../render.mjs` | `../exports/` |
+| 12 | `pipeline/check_new_claims_6862.py` | `receipts/new-claim-diff.json` |
+| 13 | `pipeline/check_parity_6862.py` | `receipts/parity.json` |
+
+第 7 與第 8 支需要釘住的研究環境（`research/REPRODUCIBILITY.md`）；其餘用系統 python3 與 node 即可。
+
+---
+
+## Exit evidence
+
+| 檢查 | 指令 | 結果 |
+| --- | --- | --- |
+| claim ledger | `validate_ledger.py <corpus>` | **PASS** · 53 條（confirmed 26／unverified 26／not-adopted 1） |
+| data-lock schema | `validate_ledger.py --datalock` | **PASS** · lock_version 2、22 筆鎖定值 |
+| 日期格式 | `validate_ledger.py --dates`（8 份 .md ＋ sources.jsonl ＋ sources.md） | **PASS** · 302 個完整日期 |
+| raw 快照 manifest | `check_raw_input_manifests.py` | **PASS** · 53 份 SHA 逐檔對上 |
+| 四層驗證 | `verify_models_6862.py` | **四層全 PASS** · 11 個鎖定值／10 格公式／9 條未驗假設／3 條呈現 NOTE |
+| 去 LLM 痕跡（HTML） | grep 源檔 | 1 命中「第三方市調」，屬 allowlist 的正當用語，人工 accept |
+| 去 LLM 痕跡（PDF） | pypdf 抽取 12 頁文字後 grep | **0 命中**（`receipts/report-extracted.txt`） |
+| 衍生物禁新 claim | `check_new_claims_6862.py` | **PASS** · 241 個數值 token，218 在底稿、23 版面用字、缺 0 |
+| canonical parity | `check_parity_6862.py` | **PASS** · 15 個 canonical 值逐值比對、5 條撤回值全庫 grep 歸零、6 份產物 lock_version 一致 |
+| 渲染 | `render.mjs` | 12 頁，無內容溢出 |
+| 獨立 reviewer（第一位） | codex | **完成** · 5 條 finding（P0×1、P1×3、P2×1）全數採納並修正 |
+| 獨立 reviewer（第二位） | qwen / gemini | **不可用** · Qwen 403、Gemini 缺 API key |
+
+四層驗證的 PASS 要照它自己寫的意思讀：`economic_assumptions` 的 PASS 是「未驗假設都列出來了」，不是「假設都對」。
+
+---
+
+## 終評雙欄
+
+| 面向 | 聲明範圍內 | 12 格資料補齊後可達 |
+| --- | --- | --- |
+| 資料完整度 | 7.0 / 10 | 9.0 / 10 |
+| 方法可稽核度 | 8.5 / 10 | 9.0 / 10 |
+| 結論穩健度 | 7.0 / 10 | 8.5 / 10 |
+| **獨立審查** | **4.0 / 10（一位到位、一位缺席）** | 8.0 / 10（第二位 reviewer 恢復可用） |
+| **綜合** | **7.5 / 10（不含獨立審查）· 含獨立審查 6.8 / 10** | **9.0 / 10** |
+
+獨立審查那一列刻意單獨拉出來。它不是資料缺口，是流程缺口，而且是本案唯一一個 open 的 P1。
+
+---
+
+## 這一輪學到、值得帶去下一案的四件事
+
+1. **股票代號也是「禁記憶數字」。** 上一輪的 comps 清單四處代號錯誤，全部來自憑記憶查、查不到就寫「查無」。存續狀態一律以交易所終止上市清單為準——行情資料源會對已下市個股回傳到近期為止的凍結序列（奇力新實際下市日 2022-01-05（星期三），資料源給到 2026-07-09（星期四），差四年半）。
+2. **口徑相容性是 gate 抓不到的錯。** 本輪的 P0 通過了 ledger validator、四層驗證、parity 與 new-claim diff——因為每個數字都真的來自底稿，錯的是兩個正確數字之間的 regime 不一致。要抓它只能靠「這個分母和這個倍數是不是同一段期間算出來的」這種問題，而那是人問的，不是 gate 問的。
+3. **自查抓得到算術與口徑，抓不到自己的過度解讀。** 本輪有兩個 P0：一個是主筆自查抓到的（倍數與分母 regime 不一致），一個是獨立審查抓到的（把落在錨定雜訊裡的殘差當成方向性結論）。第二種錯，當事人結構上看不見——因為它不是算錯，是把自己算對的東西講得太滿。
+4. **敘事句要從數字生，不要寫死方向。** comps 的結論句第一版把「溢價」寫死，重跑後實際是折價 75%，整句反了而沒有任何東西會紅。現在比較句一律由 `direction()` 從數值產生。

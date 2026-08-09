@@ -1,0 +1,176 @@
+{
+  "schema_version": 1,
+  "topic": "6862-ai-server-power-inductor-analysis",
+  "generated_from": {
+    "data_lock_version": 2,
+    "as_of": "2026-08-10（星期一）",
+    "raw_sha256": {
+      "6862_price.json": "b63103bc4a6c97a0a3d50c84e33bd82d712e3d49ca92958d0c8fcb23c138fbce",
+      "6862_per.json": "d9c5c4be4564c33ee84d7a9ecaa7cf7eea08274d41e35eca904a0f6128d3f519",
+      "6862_monthrev.json": "a4d23f688470b49b76b86e07d68b5a261d3e740dd2d8dc2138fb53ba417227a6",
+      "6862_income.json": "d3d168f6bff5f89981405ebf72eb62b1063717a24abc32f4e9a626f2d54f6973",
+      "6862_dividend.json": "25aac52a7d82ec399a5f4b504727c2563bf4da134da578be1ae597090f17c400"
+    },
+    "engine": "scripts/lib/podcast-valuation.mjs",
+    "engine_sha256": "641264fd7cee6915930f2c1fe9fae878f15c83329dc60166784475fdfbb79aec"
+  },
+  "price": {
+    "close": 146,
+    "date": "2026-08-07",
+    "date_label": "2026-08-07（星期五）"
+  },
+  "window_contract": {
+    "playbook_target": "7 年河流（84 個月）",
+    "listing_date": "2024-10-23",
+    "listing_date_label": "2024-10-23（星期三）",
+    "revenue_months_expected_for_7y": 84,
+    "revenue_months_actual": 24,
+    "revenue_months_first": "2024-08",
+    "revenue_months_last": "2026-07",
+    "revenue_months_missing": [],
+    "ps_windows_expected_for_7y": 73,
+    "ps_windows_actual": 13,
+    "per_observations_expected_for_7y": "約 1,700 個交易日",
+    "per_observations_actual": 435,
+    "coverage_ratio_vs_7y": 0.2857,
+    "verdict": "ACCEPTED-PARTIAL",
+    "verdict_reason": "可得歷史只有七年目標的四分之一弱，且完全不含 2021-22 缺貨潮。本案的百分位帶只描述「上市至今這 22 個月」，不能當長週期估值帶引用；PLAYBOOK Phase 5 要求的「2021-22 缺貨潮帶當可守區錨」在本標的不存在，改以同業 3357 臺慶科的同窗口數字作橫向錨（見 comps_6862.json）"
+  },
+  "share_count_audit": {
+    "shares_issued": 50000000,
+    "stock_dividend_total": 0,
+    "capital_reduction_events": 0,
+    "split_events": 0,
+    "events": [
+      {
+        "announcement_date": "2025-06-13",
+        "announcement_date_label": "2025-06-13（星期五）",
+        "ex_dividend_date": "2025-07-02",
+        "ex_dividend_date_label": "2025-07-02（星期三）",
+        "cash_dividend": 6,
+        "stock_dividend": 0,
+        "shares_participating": 50000000
+      },
+      {
+        "announcement_date": "2026-06-18",
+        "announcement_date_label": "2026-06-18（星期四）",
+        "ex_dividend_date": "2026-07-07",
+        "ex_dividend_date_label": "2026-07-07（星期二）",
+        "cash_dividend": 5,
+        "stock_dividend": 0,
+        "shares_participating": 50000000
+      }
+    ],
+    "verdict": "窗內只有兩次現金股利（2025-07-02（星期三）除息 6.0 元、2026-07-07（星期二）除息 5.0 元），無股票股利、無減資、無分割，發行股數自掛牌起固定 50,000,000 股。故 per-share proxy 不需要股數橋接；價格序列未還原現金股利，兩次除息合計 11.0 元的價格缺口內含在河流帶裡"
+  },
+  "metric_selection": {
+    "chosen": "PE",
+    "engine_agrees": true,
+    "eps_history_quarters": 11,
+    "negative_eps_quarters": 0,
+    "per_current_over_median": 1.2628,
+    "gate_band": "[0.4, 2.5]× 自身中位數",
+    "caveat": "引擎判定 EPS「乾淨」的條件是沒有負值季度——2025Q2 EPS 0.00 元不是負值，所以機器讓 P/E 尺過關。但那一季稅後淨利只有 17 千元，是被 -188,375 千元業外壓掉的結果，分母因此被墊低、現值 P/E 被墊高。本案照引擎結果報 P/E 尺，同時在 forward_scenarios 給出剔除業外的第二把尺，兩個都印，不擇一。"
+  },
+  "pe_river": {
+    "current_multiple": 23.93,
+    "current_multiple_basis": "引擎 robustLatest：時序最後 5 筆的中位數，非單日值",
+    "twse_reported_per": 23.93,
+    "p25": 15.37,
+    "median": 18.95,
+    "p75": 22.09,
+    "percentile": 84,
+    "percentile_selector": "floor selector sorted[floor((n-1)*p)]，非線性內插",
+    "band_low": 93.7743,
+    "band_high": 134.7739,
+    "position": "expensive",
+    "observations": 435
+  },
+  "pe_regime_split": {
+    "split_date": "2025-08-15",
+    "split_date_label": "2025-08-15（星期五）",
+    "split_reason": "2025Q2 財報公告後，該季被匯兌損失壓到近零的 EPS 進入交易所本益比的最近四季分母。此日之前的倍數由乾淨分母算出，之後的倍數含被壓低的分母",
+    "before": {
+      "observations": 198,
+      "p25": 12.94,
+      "median": 15.28,
+      "p75": 18.55
+    },
+    "after": {
+      "observations": 237,
+      "p25": 19.04,
+      "median": 21.05,
+      "p75": 24.51
+    },
+    "usage_rule": "要乘「剔除匯損後的 EPS」時，倍數必須取 before 段（分母同樣乾淨）；要乘「交易所口徑的 TTM EPS」時，倍數取全期或 after 段。混用就是把同一個匯損調整做兩次"
+  },
+  "pb_reference": {
+    "current_multiple": 2.33,
+    "p25": 2.42,
+    "median": 2.97,
+    "p75": 3.52,
+    "percentile": 20,
+    "observations": 435,
+    "reading": "P/E 在自身分布高位、P/B 在低位，是同一件事的兩面：分子（股價）跌，但分母的 E 跌得比 B 更快——CB 進來把淨值墊高，獲利卻同時縮水"
+  },
+  "ps_reference": {
+    "current": 3.7249,
+    "p25": 3.2319,
+    "median": 3.7737,
+    "p75": 4.4177,
+    "percentile": 46,
+    "windows": 13,
+    "unit": "市值 ÷ 近 12 個月營收（倍）",
+    "scaling_note": "引擎回傳值為股價÷營收總額（量級 1e-8），本欄乘回發行股數 50,000,000 股換算為市值口徑；百分位由引擎在未縮放序列上計算，縮放是單調變換不改變百分位",
+    "ps_ttm_crosscheck": 3.7249
+  },
+  "forward_scenarios": [
+    {
+      "id": "trough-run-rate",
+      "label": "谷底延續",
+      "annual_eps": 4,
+      "basis": "2026Q1 單季 EPS 1.00 元 × 4，假設毛利率與營收都停在 Q1 水準",
+      "implied_per_at_current_price": 36.5,
+      "price_at_median_per": 75.8,
+      "price_at_p25_per": 61.5,
+      "price_at_p75_per": 88.4
+    },
+    {
+      "id": "ttm",
+      "label": "TTM 現況",
+      "annual_eps": 6.09,
+      "basis": "2025Q2 至 2026Q1 四季合計，含 2025Q2 被業外吃掉的那一季",
+      "implied_per_at_current_price": 23.97,
+      "price_at_median_per": 115.4,
+      "price_at_p25_per": 93.6,
+      "price_at_p75_per": 134.5
+    },
+    {
+      "id": "operating-only",
+      "label": "剔除業外",
+      "annual_eps": 8.93,
+      "basis": "FY2025 營業利益 557.874 百萬元，套 20% 有效稅率、除以 50,000,000 股；隔離 2025Q2 的一次性業外",
+      "implied_per_at_current_price": 16.35,
+      "price_at_median_per": 169.2,
+      "price_at_p25_per": 137.3,
+      "price_at_p75_per": 197.3
+    },
+    {
+      "id": "fy2024-peak",
+      "label": "2024 高點",
+      "annual_eps": 11.41,
+      "basis": "上市後獲利高點，作為循環上緣錨；不是預測值",
+      "implied_per_at_current_price": 12.8,
+      "price_at_median_per": 216.2,
+      "price_at_p25_per": 175.4,
+      "price_at_p75_per": 252
+    }
+  ],
+  "engine_parity": {
+    "status": "PASS",
+    "checked_cells": 8,
+    "method": "不搬引擎輸出比對，改用同一份輸入在本檔獨立重算 P/E 各格與 band 兩端後逐格比較",
+    "gaps": []
+  },
+  "rationale_policy": "引擎 rationale 字串固定寫「自身 3Y 第 N 百分位」。本標的窗口是 22 個月不是 3 年，故本產物不採用該字串，正文一律改述為「上市至今 22 個月」。"
+}

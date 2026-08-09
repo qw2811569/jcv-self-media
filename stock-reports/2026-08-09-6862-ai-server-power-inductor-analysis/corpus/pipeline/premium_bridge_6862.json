@@ -1,0 +1,258 @@
+{
+  "schema_version": 1,
+  "topic": "6862-ai-server-power-inductor-analysis",
+  "as_of": "2026-08-10（星期一）",
+  "data_lock_version": 2,
+  "verify_report_sha256": "dfa538efd4fb0895176c8dfda322ce8170e6f11ce6b5ca855fe6fd99346450d2",
+  "inputs": {
+    "price_close": 146.0,
+    "shares_issued": 50000000,
+    "own_median_pe": 15.28,
+    "own_median_pe_basis": "匯損季進入最近四季分母之前（2025-08-15（星期五） 以前，198 個交易日）的中位數。與本橋剔除匯損後的 EPS 同口徑",
+    "own_median_pe_all_period": 18.95,
+    "own_median_pe_after_fx": 21.05,
+    "own_pe_p25": 15.37,
+    "own_pe_p75": 22.09,
+    "peer_3357_pe": 21.3,
+    "book_value_per_share": 62.5587
+  },
+  "eps_ladder": {
+    "L0_latest_quarter_annualised": 4.0,
+    "L1_ttm_reported": 6.09,
+    "L2_counterfactual_ltm_ex_fx": 9.2832,
+    "L3_fy2024_peak": 11.41
+  },
+  "fx_normalisation": {
+    "quarter": "2025-06-30（星期一）",
+    "reported_eps": 0.0,
+    "operating_income_mm": 199.574,
+    "normalised_eps": 3.1932,
+    "addback_eps": 3.1932,
+    "method": "營業利益 × (1 − 20% 有效稅率) ÷ 50,000,000 股；其餘三季不動",
+    "caveat": "有效稅率 20% 是假設，非該季實際稅率（該季稅費 11,182 千元對稅前 11,199 千元）"
+  },
+  "components": [
+    {
+      "id": "A",
+      "name": "已實現獲利（最近一季年化）",
+      "base_denominator": "年化每股盈餘 × 自身本益比中位數；股數 50,000,000 股",
+      "eps_contribution": 4.0,
+      "mechanism": "2026 年第一季 EPS 1.00 元 × 4。這是完全不含任何回升假設的下限",
+      "overlap_with": [],
+      "haircut": 0.0,
+      "haircut_reason": "已實現數字，無需折價",
+      "reveal_card": "每季財報",
+      "revocation_trigger": "2026Q2 EPS 低於 1.00 元，代表下限還要再往下",
+      "value_per_share_at_own_median": 61.12,
+      "value_per_share_at_peer_multiple": 85.2
+    },
+    {
+      "id": "B",
+      "name": "單季年化與最近四季的差額",
+      "base_denominator": "同上",
+      "eps_contribution": 2.09,
+      "mechanism": "最近四季實績 EPS 6.09 元與最近一季年化 4.00 元的差額。把它叫「谷底回升」是過度解讀——這個差額也可能是季節性或營運趨勢差異，本案未做季節調整（可得月營收只有 24 個月，季節因子樣本不足）",
+      "overlap_with": [
+        "A"
+      ],
+      "overlap_handling": "以差額計入，不重複計 A 已含的部分",
+      "haircut": 0.0,
+      "haircut_reason": "四季實績均為已公告數字",
+      "reveal_card": "2026Q2 財報（法定期限 2026-08-31（星期一））",
+      "revocation_trigger": "2026Q2 毛利率續跌且營益率低於 12.89%，代表第一季就是新常態",
+      "value_per_share_at_own_median": 31.9352,
+      "value_per_share_at_peer_multiple": 44.517
+    },
+    {
+      "id": "C",
+      "name": "匯兌損失不重演",
+      "base_denominator": "同上",
+      "eps_contribution": 3.1932,
+      "mechanism": "2025 年第二季營業利益 199.574 百萬元，業外 -188.375 百萬元把稅後淨利壓到 17 千元。本組件把該季還原為「營業利益 × (1 − 20% 有效稅率)」，其餘三季不動",
+      "overlap_with": [
+        "B"
+      ],
+      "overlap_handling": "B 用的是含匯損的實績 TTM，C 只加回那一季的差額，兩者不重疊",
+      "haircut": 0.0,
+      "haircut_reason": "還原基礎是已公告的營業利益，所以金額不是預測；但「不再發生同等規模匯兌損失」本身是對未來的假設，而公司未揭露任何避險政策。本案不對金額打 haircut，改把這個不確定性完整留在殘差裡，並在 tax_rate_sensitivity 與 identification_limit 兩處量出它的擺動幅度。把它記成 0% haircut 而不加註，是第一版被獨立審查指出的問題",
+      "reveal_card": "每季業外損益",
+      "revocation_trigger": "新台幣再度單季升值逾 10%，或公司未採取避險",
+      "value_per_share_at_own_median": 48.7921,
+      "value_per_share_at_peer_multiple": 68.0152
+    }
+  ],
+  "bridge": {
+    "subtotal_at_own_median_pe": 141.8473,
+    "subtotal_at_peer_pe": 197.7322,
+    "market_price": 146.0,
+    "residual_at_own_median_pe": 4.1527,
+    "residual_at_peer_pe": -51.7322,
+    "residual_pct_of_price_own": 0.0284,
+    "residual_pct_of_price_peer": -0.3543,
+    "residual_interpretation": "殘差是市場對「A＋B＋C 以外的一切」的隱含定價，主要就是泰國廠、AI 產品線的未來貢獻，以及對這三個組件本身的不信任折價。殘差為負，代表市場付的錢比「三個已實現或已還原的組件 × 自身常態倍數」還少"
+  },
+  "tax_rate_sensitivity": {
+    "why": "C 組件把 2025Q2 還原為「營業利益 ×(1−有效稅率)」，而該季實際稅費 11,182 千元對稅前 11,199 千元、有效稅率 99.8%——那是因為匯損吃掉稅前而稅是按營業利益課的，不能拿來當還原稅率。所以要證明 20% 這個假設不是隨手挑的",
+    "observed_effective_rates": {
+      "FY2022": 0.199,
+      "FY2023": 0.202,
+      "FY2024": 0.235,
+      "FY2025": 0.191
+    },
+    "chosen": 0.2,
+    "chosen_basis": "四個完整年度的有效稅率落在 19.1% 到 23.5%，20% 位於區間內",
+    "scenarios": [
+      {
+        "tax_rate": 0.15,
+        "q2_restored_eps": 3.3928,
+        "l2_eps": 9.4828,
+        "subtotal_per_share": 144.8965,
+        "residual_pct_of_price": 0.0076
+      },
+      {
+        "tax_rate": 0.2,
+        "q2_restored_eps": 3.1932,
+        "l2_eps": 9.2832,
+        "subtotal_per_share": 141.847,
+        "residual_pct_of_price": 0.0284
+      },
+      {
+        "tax_rate": 0.235,
+        "q2_restored_eps": 3.0535,
+        "l2_eps": 9.1435,
+        "subtotal_per_share": 139.7124,
+        "residual_pct_of_price": 0.0431
+      },
+      {
+        "tax_rate": 0.3,
+        "q2_restored_eps": 2.794,
+        "l2_eps": 8.884,
+        "subtotal_per_share": 135.748,
+        "residual_pct_of_price": 0.0702
+      },
+      {
+        "tax_rate": 0.35,
+        "q2_restored_eps": 2.5945,
+        "l2_eps": 8.6845,
+        "subtotal_per_share": 132.6985,
+        "residual_pct_of_price": 0.0911
+      }
+    ],
+    "keep_actual_tax_expense": {
+      "method": "不套稅率，直接用該季實際稅費 11.182 百萬元：(營業利益 − 實際稅費) ÷ 股數",
+      "q2_restored_eps": 3.7678,
+      "l2_eps": 9.8578,
+      "subtotal_per_share": 150.6277,
+      "residual_pct_of_price": -0.0317,
+      "note": "這個處理把殘差翻成負值。它與 20% 情境的差距，說明稅務處理本身就足以改變殘差的正負號"
+    },
+    "reading": "殘差在 15% 到 35% 的稅率區間內都是小額正值（+0.8% 到 +9.1%）。稅率假設不會翻轉「市場沒為 AI 題材付溢價」這個結論"
+  },
+  "identification_limit": {
+    "headline": "在 20% 還原稅率與 15.28 倍錨定倍數之下，未解釋殘差為 2.8%。這個結果不足以判定市場是否給予 AI 溢價",
+    "why_not_identifiable": "現價只有一個數字，卻要同時決定三個未知數：市場採用的可持續 EPS、基礎倍數、以及 AI 溢價。三未知一方程式，無解。市場可能用較低的基礎倍數再加正 AI 溢價，也可能用較高倍數再扣執行風險折價，兩者會落在同一個現價上",
+    "price_implied_multiple_on_l2": 15.7273,
+    "chosen_anchor": 15.28,
+    "gap_vs_chosen_anchor_pct": 0.0293,
+    "anchor_own_p25": 12.94,
+    "anchor_own_p75": 18.55,
+    "residual_at_anchor_p25": 0.1772,
+    "residual_at_anchor_p75": -0.1795,
+    "breakeven_tax_rate": 0.1319,
+    "verdict": "殘差的絕對值小於錨定倍數本身的四分位距所造成的擺動幅度，所以它落在錨定雜訊裡。可以說的是「現價與這組假設算出來的值很接近」，不能說「市場沒為 AI 付一毛錢」"
+  },
+  "reconciliation_to_dcf": {
+    "why": "第一版寫「兩套方法的分歧點是資本支出」。實算下來不成立：把 2026 年 7 億元資本支出整筆刪掉，Base 情境只從 58.16 元升到約 70.67 元，離倍數法的 141.85 元還差一大截。真正的差在獲利起點",
+    "steps": [
+      {
+        "step": "1. 現金流量法 Base",
+        "value_per_share": 58.156376184963754
+      },
+      {
+        "step": "2. 加回 2026 年資本支出現值（視為擴張性而非維持性）",
+        "delta_per_share": 12.51,
+        "value_per_share": 70.67
+      },
+      {
+        "step": "3. 剩餘差距（獲利起點與折現率）",
+        "delta_per_share": 71.18,
+        "value_per_share": 141.85
+      }
+    ],
+    "earnings_level_gap": {
+      "multiple_method_implied_net_profit_mm": 464.2,
+      "dcf_base_nopat_2026_mm": 196.8,
+      "dcf_base_nopat_2030_mm": 411.7,
+      "reading": "倍數法假設獲利「已經」回到 464.2 百萬元；現金流量法假設 2026 年只有 196.8 百萬元、到 2030 年才 411.7 百萬元。兩者連起點都不同，這才是主要差距"
+    },
+    "discount_rate_gap": {
+      "multiple_implied_earnings_yield": 0.0654,
+      "dcf_wacc": 0.11902303,
+      "reading": "15.28 倍隱含 6.54% 的盈餘殖利率；現金流量法用 11.90% 折現。但即使把折現率降 2 個百分點、永續成長率升 1 個百分點，Base 也只到 82.3 元——折現率解釋得了一部分，解釋不了全部"
+    },
+    "corrected_statement": "分歧不是單一原因。按貢獻排序：獲利起點差異最大，折現率次之，資本支出最小。第一版把最小的那一項寫成唯一原因"
+  },
+  "multiple_sensitivity": {
+    "why": "殘差對倍數的選擇極度敏感——四個合理倍數給出的殘差從 +2.8% 到 -35.4%。所以本案不報單一殘差數字，而是報這張表，並明講哪一個組合才是口徑相容的",
+    "scenarios": [
+      {
+        "label": "乾淨 regime 中位數（本案採用）",
+        "multiple": 15.28,
+        "subtotal_per_share": 141.8473,
+        "residual_per_share": 4.1527,
+        "residual_pct_of_price": 0.0284,
+        "note": "與剔除匯損後的 EPS 同口徑，是唯一沒有重複計算匯損的組合"
+      },
+      {
+        "label": "全期中位數",
+        "multiple": 18.95,
+        "subtotal_per_share": 175.9166,
+        "residual_per_share": -29.9166,
+        "residual_pct_of_price": -0.2049,
+        "note": "含匯損進分母之後那段被墊高的倍數；乘剔除匯損的 EPS 等於把同一個調整做兩次，本案不採用"
+      },
+      {
+        "label": "匯損後 regime 中位數",
+        "multiple": 21.05,
+        "subtotal_per_share": 195.4114,
+        "residual_per_share": -49.4114,
+        "residual_pct_of_price": -0.3384,
+        "note": "只該拿去乘交易所口徑的 TTM EPS，不該乘剔除匯損後的 EPS"
+      },
+      {
+        "label": "同業 3357 當日本益比",
+        "multiple": 21.3,
+        "subtotal_per_share": 197.7322,
+        "residual_per_share": -51.7322,
+        "residual_pct_of_price": -0.3543,
+        "note": "橫向錨。該同業的分母未受同類匯損壓抑，與本橋 EPS 口徑相容"
+      }
+    ]
+  },
+  "sanity_check": {
+    "add_path_per_share": 141.8473,
+    "multiply_path_per_share": 141.8473,
+    "gap": 0.0,
+    "tolerance": 0.01,
+    "status": "PASS",
+    "eps_component_total": 9.2832,
+    "eps_ladder_l2": 9.2832,
+    "ladder_gap": 0.0,
+    "ladder_status": "PASS",
+    "meaning": "相加路徑與相乘路徑必須落在同一個值，且組件 EPS 合計必須等於階梯的 L2。任一條不成立就代表某段被重複計價"
+  },
+  "cross_check_dcf": {
+    "bear": 24.720103231034955,
+    "base": 58.156376184963754,
+    "bull": 92.40972989084862,
+    "disagreement": "現金流量法的三個情境都低於本橋的 A＋B＋C 小計，也都低於現價。兩套方法的分歧點是資本支出：本橋用倍數法，倍數法把資本支出藏在倍數裡；現金流量法把 2026 年 7 億元資本支出明列在第一年，而它對應的產能貢獻按公司自己的申報要到 2032 年毛利率才轉正"
+  },
+  "cross_check_comps": {
+    "target_ps": 3.7249,
+    "peer_median_ps": 2.4705,
+    "ps_premium": 0.5078,
+    "target_pbr": 2.33,
+    "peer_median_pbr": 2.52,
+    "pbr_premium": -0.0754
+  }
+}

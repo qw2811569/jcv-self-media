@@ -1,0 +1,13 @@
+{
+  "pdf_pages": 12,
+  "pdf_chars": 10439,
+  "pdf_llm_trace_hits": [],
+  "html_llm_trace_hits": [
+    "三方"
+  ],
+  "allowlist": {
+    "第三方": "「第三方市調」屬正當用語（第三方機構／平台），人工逐筆 accept"
+  },
+  "method": "PDF 先以 pypdf 抽 rendered text 再掃，不直接 grep binary；HTML 掃源檔",
+  "status": "PASS"
+}
