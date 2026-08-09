@@ -62,7 +62,7 @@ def record() -> dict:
 class PolicyLedgerTests(unittest.TestCase):
     def test_tracked_host_patch_is_hash_bound_week_void_and_keeps_shadow(self) -> None:
         rows = SCAN.load_policy_week_records(TRACKED_LEDGER_PATH)
-        self.assertEqual([row["revision"] for row in rows], [1, 2])
+        self.assertEqual([row["revision"] for row in rows], [1, 2, 3])
         original = rows[0]
         self.assertTrue(original["valid_for_review"])
         self.assertEqual(original["public_ranks"]["q4"], [])
@@ -94,7 +94,7 @@ class PolicyLedgerTests(unittest.TestCase):
             row["invalid_reason"],
             "input_or_rank_changed_after_preregistration; week_void",
         )
-        self.assertEqual(row["supersedes_run_id"], original["run_id"])
+        self.assertEqual(row["supersedes_run_id"], rows[-2]["run_id"])
         self.assertEqual(row["data_gate"], "PASS")
         self.assertEqual(row["policy"], POLICY)
         self.assertEqual(len(row["input_hashes"]), 97)

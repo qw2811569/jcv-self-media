@@ -13,6 +13,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { chromium } from 'playwright'
 import { GENERIC_QA_FN, evaluateGeneric } from './lib/card-qa-base.mjs'
+import { q4DisclosureCoverageError } from './lib/biaotai-disclosure.mjs'
 
 const podcastDir = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..')
 const epArg = process.argv[2]
@@ -60,6 +61,7 @@ const launchBrowser = async () => {
 }
 const browser = await launchBrowser()
 let fail = 0
+const visibleCardTexts = []
 for (const html of htmls) {
   const rel = path.relative(podcastDir, html)
   const page = await browser.newPage({ viewport: { width: 1200, height: 1400 }, deviceScaleFactor: 1 })
@@ -84,6 +86,8 @@ for (const html of htmls) {
 
     // 該集特有：必列全名／禁詞／必含句
     const body = await page.evaluate(() => document.body.innerText)
+    visibleCardTexts.push(...await page.evaluate(() =>
+      [...document.querySelectorAll('.card')].map((card) => card.innerText)))
     for (const name of cfg.required_full_names ?? []) {
       if (!body.includes(name)) errors.push(`必列全名缺「${name}」`)
     }
@@ -110,6 +114,18 @@ for (const html of htmls) {
   }
 }
 await browser.close()
+
+const scanPath = path.join(epDir, 'biaotai-scan.json')
+if (fs.existsSync(scanPath)) {
+  const disclosureError = q4DisclosureCoverageError(
+    JSON.parse(fs.readFileSync(scanPath, 'utf8')),
+    visibleCardTexts,
+  )
+  if (disclosureError) {
+    console.error(`\n   ❌ ${disclosureError}`)
+    fail += 1
+  }
+}
 
 if (fail) {
   console.error(`\nFAIL: ${fail} 項視覺 QA 不合格`)

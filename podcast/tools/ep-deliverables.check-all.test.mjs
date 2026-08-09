@@ -43,7 +43,7 @@ const EXPECTED_WED_INVOCATIONS = [
 
 // slot=wed 的總關數。刻意寫死、不從 production source 推導——推導出來的數字
 // 跟被測物同源，「刪掉一關」會變成 1/16 照樣過。組成：
-//   5  週五限定關轉「不適用」（定義鎖定／計分母體／issuance／契約覆蓋／MA20）
+//   6  週五限定關轉「不適用」（定義鎖定／計分母體／issuance／契約覆蓋／MA20／④ 揭露）
 //   5  checks 迴圈（交付物結構／名冊／口播稿 lint／上架文案 lint／報酬口徑）
 //   1  普通股判定 parity
 //   1  大盤 pack（有 pack 就驗，沒有就是「尚未接上」❌）
@@ -56,9 +56,9 @@ const EXPECTED_WED_INVOCATIONS = [
 // 週三集的關卡總數。這是**格式字串的一部分**，不是本檔要守的不變式——
 // 真正防漂移的 witness 在 gate-inventory.test.mjs：它對 check-all 會 spawn 的
 // child gate 清單做 exact equality，少一支多一支都紅。
-// 2026-08-04：17 → 19。這個數字停在 17 好一段時間而沒人發現，因為這個 repo
+// 2026-08-04：17 → 19；2026-08-09：19 → 20（④ 揭露卡面接地）。這個數字停在 17 好一段時間而沒人發現，因為這個 repo
 // 當時**沒有 CI**——測試紅在 main 上躺著。CI 建起來的第一件事就是抓到它。
-const WED_GATE_COUNT = 19
+const WED_GATE_COUNT = 20
 
 const CALL_LOG_ENV = 'CHECK_ALL_TEST_CALL_LOG'
 
