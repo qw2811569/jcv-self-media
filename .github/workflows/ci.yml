@@ -54,17 +54,6 @@ jobs:
           node-version: 22
           cache: npm
 
-      - name: Setup canonical Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: '3.9.6'
-
-      - name: Bootstrap hash-locked Python environment
-        run: python3 research/scripts/bootstrap_research_env.py .venv-research
-
-      - name: Use hash-locked Python environment
-        run: echo "$PWD/.venv-research/bin" >> "$GITHUB_PATH"
-
       - name: Install dependencies
         run: npm ci
 
