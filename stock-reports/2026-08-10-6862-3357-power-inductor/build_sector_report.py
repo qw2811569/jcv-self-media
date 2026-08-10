@@ -169,6 +169,80 @@ def render_comps_table(comps):
     return "\n".join(body)
 
 
+def render_chips_table():
+    chips = json.loads((ROOT / "sector_chips.json").read_text(encoding="utf-8"))
+    order = {code: i for i, code in enumerate(SELECTED)}
+    out = []
+    for row in sorted(chips["companies"], key=lambda r: order.get(r["code"], 99)):
+        net = row["net_20d_lots"]
+        tdcc = row["tdcc"]
+        out.append(
+            "<tr><td>{name}<br><span class='small tnum'>{code}</span></td>"
+            "<td class='tnum'>{close}</td><td class='tnum'>{ma20}</td>"
+            "<td class='tnum {vc}'>{vol}</td>"
+            "<td class='tnum {fc}'>{fo}</td><td class='tnum {tc}'>{tr}</td>"
+            "<td class='tnum {mc}'>{mg}</td><td class='tnum {cc}'>{con}</td>"
+            "<td><b>{verdict}</b></td></tr>".format(
+                name=row["name"], code=row["code"],
+                close=number(row["close"], 1), ma20=number(row["ma20"], 1),
+                vol=number(row["volume_multiple"], 2),
+                vc="dn" if (row["volume_multiple"] or 1) < 1 else "up",
+                fo=number(net["foreign"], 0), fc="up" if net["foreign"] > 0 else "dn",
+                tr=number(net["trust"], 0), tc="up" if net["trust"] > 0 else "dn",
+                mg=number(row["margin_lots"]["change"], 0),
+                mc="up" if row["margin_lots"]["change"] > 0 else "dn",
+                con=number(tdcc["top_tier_custody_pct_change"], 2),
+                cc="up" if tdcc["top_tier_custody_pct_change"] > 0 else "dn",
+                verdict=row["verdict"],
+            )
+        )
+    return "\n".join(out)
+
+
+def summarise_conditions(chip):
+    used = [k for k, v in chip.get("verdict_rule_inputs", {}).items() if v]
+    others = list(chip.get("other_conditions_observed", {}).keys())
+    parts = []
+    if used:
+        parts.append("規則條件：" + "、".join(used))
+    if others:
+        parts.append("另觀察到：" + "、".join(others))
+    return "；".join(parts) if parts else "無條件成立"
+
+
+def render_company_cards(codes):
+    chips = {r["code"]: r for r in json.loads((ROOT / "sector_chips.json").read_text(encoding="utf-8"))["companies"]}
+    models = {m["code"]: m for m in json.loads((ROOT / "sector_models.json").read_text(encoding="utf-8"))["models"]}
+    comps = {r["stock_id"]: r for r in json.loads((PIPELINE / "comps_6862.json").read_text(encoding="utf-8"))["rows"]}
+    out = []
+    for code in codes:
+        chip, model, comp = chips[code], models[code], comps[code]
+        base = model["scenarios"]["Base"]["value_per_share"]
+        warn = chip["tdcc"].get("dilution_warning")
+        out.append(
+            f'<div class="card"><div class="cb">'
+            f'<div class="ct">{comp["name"]} <span class="tnum">{code}</span> · 市值 '
+            f'<span class="tnum">{number(comp.get("market_cap_100m"), 0)}</span> 億元</div>'
+            f'<div class="grid3">'
+            f'<div><div class="gk">估值</div><div class="gv">現價 {number(model["price"],1)} 元對 Base '
+            f'<b>{number(base,1)}</b> 元（{number((base/model["price"]-1)*100,0)}%）；'
+            f'WACC {number(model["capm"]["wacc"]*100,1)}%、終值佔企業價值 '
+            f'{number((model["scenarios"]["Base"]["terminal_share_of_ev"] or 0)*100,0)}%</div></div>'
+            f'<div><div class="gk">籌碼 20 日</div><div class="gv">外資 {number(chip["net_20d_lots"]["foreign"],0)} 張、'
+            f'投信 {number(chip["net_20d_lots"]["trust"],0)} 張、自營自行 {number(chip["net_20d_lots"]["dealer_proprietary"],0)} 張；'
+            f'融資 {number(chip["margin_lots"]["change"],0)} 張；量能 {number(chip["volume_multiple"],2)} 倍</div></div>'
+            f'<div><div class="gk">判定</div><div class="gv"><b>{chip["verdict"]}</b><br>'
+            f'{summarise_conditions(chip)}</div></div>'
+            f'</div>'
+            + (f'<div class="note">⚠ {warn}</div>' if warn else "")
+            + f'<div class="note">營運：FY2025 毛利率 {number(comp.get("fy2025_gross_margin_pct"),1)}%、'
+            f'近季 {number(comp.get("latest_quarter_gross_margin_pct"),1)}%、TTM 營收年增 '
+            f'{number(comp.get("ttm_revenue_yoy_pct"),1)}%。{comp.get("inclusion_reason","")}</div>'
+            f'</div></div>'
+        )
+    return "\n".join(out)
+
+
 def render_valuation_snapshot():
     """四檔並列的估值快照——族群報告的定義性表格（對齊矽晶圓四雄那份的形狀）。"""
     models = json.loads((ROOT / "sector_models.json").read_text(encoding="utf-8"))["models"]
@@ -217,6 +291,9 @@ def main() -> int:
         "PROXY_CARD": render_rating_cards(proxy),
         "COMPS_ROWS": render_comps_table(comps),
         "VALUATION_ROWS": render_valuation_snapshot(),
+        "CHIPS_ROWS": render_chips_table(),
+        "COMPANY_CARDS_A": render_company_cards(["3357", "6862"]),
+        "COMPANY_CARDS_B": render_company_cards(["3236", "6155"]),
         "TARGET_PRICE": number(locked["price_close"]["value"], 1),
         "TARGET_PER": number(locked["per_twse"]["value"], 2),
         "NORMALISED_MULTIPLE": number(

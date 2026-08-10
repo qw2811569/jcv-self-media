@@ -16,7 +16,7 @@ const dir = path.dirname(fileURLToPath(import.meta.url))
 const outputDir = path.join(dir, 'exports')
 mkdirSync(outputDir, { recursive: true })
 
-const EXPECTED_PAGES = 7
+const EXPECTED_PAGES = 12
 const WIDTH = 1080
 const HEIGHT = 1527
 
