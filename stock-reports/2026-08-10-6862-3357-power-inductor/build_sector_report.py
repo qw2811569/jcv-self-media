@@ -147,6 +147,19 @@ def render_rating_cards(rows):
     return "\n".join(out)
 
 
+def render_proxy_line(rows):
+    """族群代理不評級，用一行帶過就好——給它一張跟核心檔一樣大的卡，
+    版面上等於暗示它同等重要，而它明明不進任何比較。"""
+    out = []
+    for row in rows:
+        out.append(
+            f'<div class="note" style="margin-top:6px"><b>{row["name"]} {row["code"]}</b>'
+            f'（市值 {number(row["cap"], 0)} 億元）· <b>不評級、不進任何比較與中位數</b>。'
+            f'{row["why"]}。但{row["why_not"]}</div>'
+        )
+    return "\n".join(out)
+
+
 def render_comps_table(comps):
     by_code = {row["stock_id"]: row for row in comps["rows"]}
     body = []
@@ -288,7 +301,7 @@ def main() -> int:
         "PRICE_DATE": locked["price_close"]["asOf"],
         "LEDGER_COUNT": str(ledger_count),
         "RATING_CARDS": render_rating_cards(ratings),
-        "PROXY_CARD": render_rating_cards(proxy),
+        "PROXY_CARD": render_proxy_line(proxy),
         "COMPS_ROWS": render_comps_table(comps),
         "VALUATION_ROWS": render_valuation_snapshot(),
         "CHIPS_ROWS": render_chips_table(),
