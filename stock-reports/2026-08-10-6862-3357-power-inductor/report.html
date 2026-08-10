@@ -127,6 +127,13 @@ table.compact th{font-size:13.5px;}
 </style>
 </head><body>
 <style>
+.gk{font-size:15.6px;font-weight:900;color:var(--ink);margin-bottom:3px;}
+.gv{font-size:16.4px;color:var(--ink2);line-height:1.62;}
+.chainrow .cv .gk,.chainrow .cv .gv{font-size:inherit;}
+/* §4 漲橘跌灰：表格內的漲跌一律走 .up/.dn，不吃預設色 */
+table.t td.tnum{font-variant-numeric:tabular-nums;}
+table.t td.up{color:var(--orange);font-weight:900;}
+table.t td.dn{color:#625D55;font-weight:900;}
 .chain{display:flex;flex-direction:column;gap:14px;margin-top:6px;}
 .chainrow{display:grid;grid-template-columns:186px 1fr;gap:22px;align-items:start;
   background:#FBF7EF;border:1px solid #E4DACA;border-radius:14px;padding:20px 24px;}
@@ -148,9 +155,9 @@ table.compact th{font-size:13.5px;}
   <div class="covermain">
     <div class="series">族群 · 主題報告 · 第一號</div>
     <h1>高功率電感<br><span class="codebig">AI 伺服器供電</span></h1>
-    <div class="deck">錢先進了 MLCC，才輪到電感；而族群裡 AI 佔比最高的那一檔，營收是唯一negative的。這份報告用五檔的申報文件對照市場敘事，量出「族群在漲」跟「這家公司在賺」是不是同一件事。</div>
+    <div class="deck">錢先進了 MLCC，才輪到電感；而族群裡 AI 佔比最高的那一檔，營收是唯一衰退的。這份報告用五檔的申報文件對照市場敘事，量出「族群在漲」跟「這家公司在賺」是不是同一件事。</div>
     <div class="coverfacts">
-      <div class="coverfact"><div class="v">5</div><div class="k">納入檔數 · 另 1 檔興櫃列觀察名單</div></div>
+      <div class="coverfact"><div class="v">4+1</div><div class="k">核心可比 4 檔各建一本 DCF · 另 1 檔集團代理不評級</div></div>
       <div class="coverfact"><div class="v">+133.8%</div><div class="k">族群年初至今最強（國巨）· 但距高點 -55.7%</div></div>
       <div class="coverfact"><div class="v">4.23%</div><div class="k">全球電感市場 2026-31 年複合成長率</div></div>
     </div>
@@ -167,10 +174,11 @@ table.compact th{font-size:13.5px;}
     <div class="sechead"><span class="secno">§01</span><span class="seclabel">結論與分級</span></div>
     <div class="lede">分級不是打分，是把已驗證的事實映到 A–D 尺。每一檔都配<b>失效條件</b>——寫明「什麼情況下本報告的邏輯作廢」，讓免責變成紀律而不是免責聲明。</div>
     <div class="card"><div class="cb"><div class="ct">臺慶科 <span class="tnum">3357</span> · <span class="chip">龍頭 · 穩</span> · 分級 <b>B</b> · 市值 <span class="tnum">238</span> 億元</div><div class="grid3"><div><div class="gk">為什麼看</div><div class="gv">族群內唯一在法說會逐年揭露 AI Related 佔比且逐年上升（2024 年 7%→2025 年 10%→2026Q1 12%），TTM 營收年增 24.8 %，本益比 21.3 倍是五檔最低</div></div><div><div class="gk">為什麼不追</div><div class="gv">毛利率 26.4 % 明顯低於 6862，產品組合仍以標準品為主；距 2026 年高點已跌 44.3%</div></div><div><div class="gk">失效條件</div><div class="gv">AI Related 佔比在下一次法說停止上升，或 TTM 營收年增轉負</div></div></div></div></div>
-<div class="card"><div class="cb"><div class="ct">三集瑞-KY <span class="tnum">6862</span> · <span class="chip">轉機 · 爆</span> · 分級 <b>C</b> · 市值 <span class="tnum">73</span> 億元</div><div class="grid3"><div><div class="gk">為什麼看</div><div class="gv">AI／伺服器＋BBU 佔比 41.98% 為族群最高，毛利率 40.2 % 為族群最高，泰國廠 2026 下半年投產</div></div><div><div class="gk">為什麼不追</div><div class="gv">TTM 營收年增 -18.1 % 為族群唯一負值，近季毛利率已掉到 32.6 %，2026Q2 財報尚未公告；公司自估泰國廠投資回收 19.19 年、2032 年毛利率才轉正</div></div><div><div class="gk">失效條件</div><div class="gv">2026Q2 毛利率未止跌，或 8 月營收未延續 7 月的年增轉正</div></div></div></div></div>
+<div class="card"><div class="cb"><div class="ct">三集瑞-KY <span class="tnum">6862</span> · <span class="chip">轉機 · 未兌現</span> · 分級 <b>C</b> · 市值 <span class="tnum">73</span> 億元</div><div class="grid3"><div><div class="gk">為什麼看</div><div class="gv">AI／伺服器＋BBU 佔比 41.98% 為族群最高（該分類為公司自訂、含通用伺服器，不等於 NVIDIA GPU 平台），毛利率 40.2 % 為族群最高，泰國廠 2026 下半年投產</div></div><div><div class="gk">為什麼不追</div><div class="gv">TTM 營收年增 -18.1 % 為族群唯一負值，近季毛利率已掉到 32.6 %，2026Q2 財報尚未公告；公司自估泰國廠投資回收 19.19 年、2032 年毛利率才轉正</div></div><div><div class="gk">失效條件</div><div class="gv">2026Q2 毛利率未止跌，或 8 月營收未延續 7 月的年增轉正</div></div></div></div></div>
 <div class="card"><div class="cb"><div class="ct">千如 <span class="tnum">3236</span> · <span class="chip">外圍</span> · 分級 <b>C</b> · 市值 <span class="tnum">43</span> 億元</div><div class="grid3"><div><div class="gk">為什麼看</div><div class="gv">電感產線佔營收 97.2%，TTM 營收年增 18.9 %</div></div><div><div class="gk">為什麼不追</div><div class="gv">應用別以工業 44.3%、通訊 23.2% 為主，TLVR 仍在 roadmap 未量產；本益比 97.4 倍的分母是很小的獲利，不是估值便宜</div></div><div><div class="gk">失效條件</div><div class="gv">TLVR 未在 2026 年內進入量產，或工業／通訊需求轉弱</div></div></div><div class="note">⚠ 市值 43 億元低於 50 億元防火牆門檻：本報告對它<b>不給最高評級</b>，並提醒流動性與籌碼集中度風險</div></div></div>
-<div class="card"><div class="cb"><div class="ct">鈞寶 <span class="tnum">6155</span> · <span class="chip">上游材料</span> · 分級 <b>C</b> · 市值 <span class="tnum">47</span> 億元</div><div class="grid3"><div><div class="gk">為什麼看</div><div class="gv">鐵氧體磁芯 62%＋積層晶片 21%，位在電感廠的上游，TTM 營收年增 13.5 %</div></div><div><div class="gk">為什麼不追</div><div class="gv">屬 EMI 材料而非功率電感，全年營收僅 6.3 億元；本益比 106.6 倍同樣是小分母造成</div></div><div><div class="gk">失效條件</div><div class="gv">磁芯出貨未隨下游電感擴產同步成長</div></div></div><div class="note">⚠ 市值 47 億元低於 50 億元防火牆門檻：本報告對它<b>不給最高評級</b>，並提醒流動性與籌碼集中度風險</div></div></div>
-<div class="card"><div class="cb"><div class="ct">國巨 <span class="tnum">2327</span> · <span class="chip">族群代理</span> · 分級 <b>B</b> · 市值 <span class="tnum">11,117</span> 億元</div><div class="grid3"><div><div class="gk">為什麼看</div><div class="gv">已吸收奇力新，台股相當比例的電感產能在此集團內；近季毛利率 38.1 %、TTM 營收年增 20.7 %</div></div><div><div class="gk">為什麼不追</div><div class="gv">MLCC 為主體，電感只是其中一塊且未單獨揭露；量級與其餘四檔差兩到三個數量級；距 2026 年高點已跌 55.7%</div></div><div><div class="gk">失效條件</div><div class="gv">MLCC 接單出貨比回落到 1.0 以下，或集團停止揭露被動元件稼動率</div></div></div></div></div>
+<div class="card"><div class="cb"><div class="ct">鈞寶 <span class="tnum">6155</span> · <span class="chip">上游材料</span> · 分級 <b>C</b> · 市值 <span class="tnum">47</span> 億元</div><div class="grid3"><div><div class="gk">為什麼看</div><div class="gv">鐵氧體磁芯 62%＋積層晶片 21%，位在電感廠的上游，TTM 營收年增 13.5 %</div></div><div><div class="gk">為什麼不追</div><div class="gv">屬 EMI 材料而非功率電感，FY2025 全年營收僅 6.3 億元；本益比 106.6 倍同樣是小分母造成</div></div><div><div class="gk">失效條件</div><div class="gv">磁芯出貨未隨下游電感擴產同步成長</div></div></div><div class="note">⚠ 市值 47 億元低於 50 億元防火牆門檻：本報告對它<b>不給最高評級</b>，並提醒流動性與籌碼集中度風險</div></div></div>
+    <div class="ct" style="margin-top:14px">族群代理（不評級、不進任何比較中位數）</div>
+    <div class="card"><div class="cb"><div class="ct">國巨 <span class="tnum">2327</span> · <span class="chip">族群代理 · 不評級</span> · 分級 <b>—</b> · 市值 <span class="tnum">11,117</span> 億元</div><div class="grid3"><div><div class="gk">為什麼看</div><div class="gv">已吸收奇力新，台股相當比例的電感產能在此集團內；近季毛利率 38.1 %、TTM 營收年增 20.7 %</div></div><div><div class="gk">為什麼不追</div><div class="gv">MLCC 為主體，電感只是其中一塊且未單獨揭露；量級與其餘四檔差兩到三個數量級；距 2026 年高點已跌 55.7%</div></div><div><div class="gk">失效條件</div><div class="gv">MLCC 接單出貨比回落到 1.0 以下，或集團停止揭露被動元件稼動率</div></div></div></div></div>
     <div class="alert"><b>族群層的一句話：這一輪不是 2021-22 那種全面缺貨。</b>買方換成手上有兩到三年 roadmap 的雲端服務業者，缺的是高階規格，中低階通用品產能還閒著。已公告的擴產計畫幾乎全落在 MLCC 而不是功率電感——電感端真正的新產能是台廠的東南亞新廠。</div>
   </div>
   <div class="wm">分級</div>
@@ -181,10 +189,10 @@ table.compact th{font-size:13.5px;}
 <section class="page">
   <div class="inner">
     <div class="sechead"><span class="secno">§02</span><span class="seclabel">估值方法：兩個陷阱先講</span></div>
-    <div class="lede">族群裡五檔都still在賺錢，所以尺是本益比。但這條尺在這個族群有兩個會騙人的地方，不先講清楚，整張表就是誤導。</div>
+    <div class="lede">核心可比四檔目前都在賺錢，所以尺是本益比。但這條尺在這個族群有兩個會騙人的地方，不先講清楚，整張表就是誤導。</div>
 
     <div class="ct">五檔橫向對照（2026-08-07（星期五））</div>
-    <table class="metric">
+    <table class="t compact">
       <colgroup><col style="width:20%"><col style="width:13%"><col style="width:12%"><col style="width:12%"><col style="width:14%"><col style="width:14%"><col style="width:15%"></colgroup>
       <thead><tr><th>公司</th><th>市值（億）</th><th>本益比</th><th>股價淨值比</th><th>FY2025 毛利率%</th><th>近季毛利率%</th><th>TTM 營收年增%</th></tr></thead>
       <tbody><tr><td>臺慶科<br><span class='small tnum'>3357</span></td><td class='tnum'>238</td><td class='tnum'>21.3</td><td class='tnum'>2.40</td><td class='tnum'>26.4</td><td class='tnum'>28.9</td><td class='tnum'>24.8</td></tr>
@@ -195,20 +203,23 @@ table.compact th{font-size:13.5px;}
     </table>
 
     <div class="ct" style="margin-top:18px">陷阱一：本益比 97 倍與 106 倍不是「貴」，是「賺得少」</div>
-    <div class="gv">千如與鈞寶的本益比看起來像泡沫，但它們的分母是很小的獲利——鈞寶全年營收只有 6.3 億元。<b>小分母造成的高倍數，跟高成長預期造成的高倍數，是兩件完全不同的事</b>，不可以放在同一句話裡比較。</div>
+    <div class="gv">千如與鈞寶的本益比看起來像泡沫，但它們的分母是很小的獲利——鈞寶 FY2025 全年營收只有 6.3 億元。<b>小分母造成的高倍數，跟高成長預期造成的高倍數，是兩件完全不同的事</b>，不可以放在同一句話裡比較。</div>
 
     <div class="ct" style="margin-top:18px">陷阱二：6862 的本益比 23.93 倍，分母被一次匯損墊低</div>
-    <div class="gv">最近四季每股盈餘裡有一整季（2025 年第二季）的獲利被業外匯兌損失吃光——那一季營業利益是當年最高的，稅後淨利卻只有 1.7 萬元。把那一季正常化之後，現價的隱含倍數是 <b>15.73 倍</b>，不是 23.93 倍。<b>「貴不貴」換一個分母就換一個答案。</b></div>
+    <div class="gv">最近四季每股盈餘裡有一整季（2025 年第二季）的獲利被業外匯兌損失吃光——那一季營業利益是當年最高的，稅後淨利卻只有 1.7 萬元。把那一季正常化之後，現價的隱含倍數是 <b>15.73 倍</b>，不是 23.93 倍（表中四捨五入為 23.9）。<b>「貴不貴」換一個分母就換一個答案。</b></div>
 
-    <div class="ct" style="margin-top:18px">現金流量法：只對 6862 做，且區間橫跨現價兩側</div>
-    <div class="kpirow">
-      <div class="kpi"><div class="v">30.53</div><div class="k">Bear · 元／股</div></div>
-      <div class="kpi"><div class="v">71.72</div><div class="k">Base · 元／股</div></div>
-      <div class="kpi"><div class="v">116.12</div><div class="k">Bull · 元／股</div></div>
-      <div class="kpi"><div class="v">10.16%</div><div class="k">加權平均資金成本</div></div>
-    </div>
-    <div class="note">三情境是<b>作者自建的集團情境</b>，不是重述公司申報，也不是目標價。改用日報酬 beta 時 Bull 情境會高於現價——這句話成立與否取決於 beta 頻率。<b>需條件兌現·非保證。</b></div>
-  </div>
+    <div class="ct" style="margin-top:20px">四檔各建一本 DCF：現價全部遠高於自己的 Base</div>
+    <table class="t compact">
+      <colgroup><col style="width:19%"><col style="width:11%"><col style="width:10%"><col style="width:11%"><col style="width:10%"><col style="width:13%"><col style="width:12%"><col style="width:14%"></colgroup>
+      <thead><tr><th>檔</th><th>現價</th><th>Bear</th><th>Base</th><th>Bull</th><th>Base 隱含空間</th><th>WACC</th><th>終值佔企業價值</th></tr></thead>
+      <tbody><tr><td>臺慶科<br><span class='small tnum'>3357</span></td><td class='tnum'>207.0</td><td class='tnum'>71.5</td><td class='tnum'><b>117.0</b></td><td class='tnum'>275.1</td><td class='tnum dn'>-43%</td><td class='tnum'>7.0%</td><td class='tnum'>75%</td></tr>
+<tr><td>三集瑞-KY<br><span class='small tnum'>6862</span></td><td class='tnum'>146.0</td><td class='tnum'>30.5</td><td class='tnum'><b>71.7</b></td><td class='tnum'>116.1</td><td class='tnum dn'>-51%</td><td class='tnum'>10.2%</td><td class='tnum'>83%</td></tr>
+<tr><td>千如<br><span class='small tnum'>3236</span></td><td class='tnum'>40.9</td><td class='tnum'>3.2</td><td class='tnum'><b>16.6</b></td><td class='tnum'>61.9</td><td class='tnum dn'>-59%</td><td class='tnum'>5.7%</td><td class='tnum'>80%</td></tr>
+<tr><td>鈞寶<br><span class='small tnum'>6155</span></td><td class='tnum'>53.3</td><td class='tnum'>0.6</td><td class='tnum'><b>4.7</b></td><td class='tnum'>13.3</td><td class='tnum dn'>-91%</td><td class='tnum'>5.9%</td><td class='tnum'>79%</td></tr></tbody>
+    </table>
+    <div class="note">三檔同業套<b>同一組機械規則</b>（營收沿用 TTM 年增率並逐年收斂、營益率沿用近四季實績±3 個百分點、資本支出設為折舊的 1.1 倍），不逐檔手調——手調會讓「誰比較好」變成作者挑參數挑出來的結果。6862 沿用個股版逐條寫過理由的情境，不在此重算，避免同一標的出現兩組數字。四本工作簿在 <span class="tnum">dcf/</span>。</div>
+    <div class="alert"><b>四檔的 Base 都在現價下方 43% 到 91%，而終值佔企業價值都在 75% 以上。</b>兩件事要一起讀：現價定價的<b>不是</b>中循環的現金流，而終值佔比這麼高也代表這組估值本身對永續假設極度敏感。<b>這不是目標價，是「現在輪到誰定價」的量測結果。</b>三情境皆為作者自建，需條件兌現·非保證。</div>
+
   <div class="wm">估值</div>
   <div class="foot"><div><b>韭菜之聲 · 族群完整研究</b><br>高功率電感／AI 伺服器供電 · 資料基準 2026-08-10（星期一）</div><div class="disclaimer">本報告不構成投資建議</div></div>
 </section>
@@ -221,7 +232,7 @@ table.compact th{font-size:13.5px;}
 
     <div class="chain">
       <div class="chainrow"><div class="ck">上游<br>磁性材料</div><div class="cv"><b>鈞寶 6155</b> — 鐵氧體磁芯 62%＋積層晶片 21%。屬 EMI 材料，不是功率電感本身。<div class="cnote">它的客戶就是下面那一層</div></div></div>
-      <div class="chainrow"><div class="ck">中游<br>電感製造</div><div class="cv"><b>三集瑞-KY 6862</b>（一體成型逾八成；蘇州＋東莞量產，泰國建置中）· <b>臺慶科 3357</b>（純電感，族群唯一逐年揭露 AI 佔比）· <b>千如 3236</b>（電感佔營收 97.2%，但應用在工業與通訊）· 新聿科 7912（興櫃，觀察名單）<div class="cnote">這一層才是本族群的主體</div></div></div>
+      <div class="chainrow"><div class="ck">中游<br>電感製造</div><div class="cv"><b>三集瑞-KY 6862</b>（一體成型逾八成；蘇州＋東莞量產，泰國建置中）· <b>臺慶科 3357</b>（純電感，族群唯一逐年揭露 AI 佔比）· <b>千如 3236</b>（電感佔營收 97.2%，但應用在工業與通訊）· 新聿科 7912（興櫃 · <b>觀察名單，未納評級</b>）<div class="cnote">這一層才是本族群的主體</div></div></div>
       <div class="chainrow"><div class="ck">下游<br>電源模組與<br>供電架構</div><div class="cv">TLVR、垂直供電、電源模塊電感、BBU 備援電池模組、800V 高壓直流。電感廠是<b>賣給電源大廠</b>，不是直接賣給晶片商。<div class="cnote">「終端客戶是 NVIDIA」講的是這一層再往下，不是直接客戶</div></div></div>
       <div class="chainrow"><div class="ck">集團代理</div><div class="cv"><b>國巨 2327</b> 已於 2022-01-05（星期三）以股份轉換吸收奇力新；<b>台達電 2308</b> 已於 2010-03-31（星期三）吸收乾坤。台股不少電感產能其實已經在這兩個集團體內，且不單獨揭露。<div class="cnote">量級差兩到三個數量級，只作族群方向與估值上緣參考</div></div></div>
     </div>
@@ -238,7 +249,7 @@ table.compact th{font-size:13.5px;}
     <div class="sechead"><span class="secno">§04</span><span class="seclabel">資金輪動順序：誰先漲、誰還沒動</span></div>
     <div class="lede">年初至今漲幅與距高點跌幅<b>必須並列</b>。只放前者會讓人以為現在是起漲，只放後者會讓人以為族群完蛋。</div>
 
-    <table class="metric">
+    <table class="t compact">
       <colgroup><col style="width:26%"><col style="width:24%"><col style="width:24%"><col style="width:26%"></colgroup>
       <thead><tr><th>標的</th><th>年初至今</th><th>距 2026 年 6–7 月高點</th><th>位置判讀</th></tr></thead>
       <tbody>
@@ -254,7 +265,7 @@ table.compact th{font-size:13.5px;}
     <div class="ct" style="margin-top:16px">順序讀出來的三件事</div>
     <div class="grid3">
       <div><div class="gk">錢從大型 MLCC 開始</div><div class="gv">國巨與華新科先漲一倍以上，才輪到電感。這符合被動元件的歷史循環：缺貨訊號先出現在 MLCC。</div></div>
-      <div><div class="gk">但全部都已經回檔四到六成</div><div class="gv">先漲的兩檔距高點 -55.7% 與 -61.1%。<b>「族群在漲」是年初到高點那一段的事，不是現在。</b></div></div>
+      <div><div class="gk">有高點紀錄的三檔已回檔四到六成</div><div class="gv">國巨與華新科距高點 -55.7% 與 -61.1%，臺慶科 -44.3%；千如、鈞寶、三集瑞本案未取得可比高點，表中以「—」標示，<b>不併入這句話</b>。<b>「族群在漲」是年初到高點那一段的事，不是現在。</b></div></div>
       <div><div class="gk">AI 佔比最高的那檔沒漲</div><div class="gv">6862 年初至今 -4.3%。族群輪動沒有輪到它，因為它的營收在衰退——敘事與帳的落差就在這裡。</div></div>
     </div>
 

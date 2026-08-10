@@ -1,0 +1,599 @@
+{
+  "schema_version": 1,
+  "as_of": "2026-08-10（星期一）",
+  "price_as_of": "2026-08-07",
+  "rules": {
+    "Bear": {
+      "growth_decay": 0.0,
+      "margin_delta": -0.03,
+      "terminal_growth": 0.0
+    },
+    "Base": {
+      "growth_decay": 0.5,
+      "margin_delta": 0.0,
+      "terminal_growth": 0.01
+    },
+    "Bull": {
+      "growth_decay": 1.0,
+      "margin_delta": 0.03,
+      "terminal_growth": 0.02
+    }
+  },
+  "rules_note": "三檔同業套同一組機械規則，不逐檔手調——手調會讓「誰比較好」變成作者挑參數的結果。6862 沿用個股版逐條寫過理由的情境，不在此重算",
+  "market_assumptions": {
+    "risk_free_rate": 0.0155,
+    "equity_risk_premium": 0.055,
+    "pretax_cost_of_debt": 0.023,
+    "tax_rate": 0.2
+  },
+  "models": [
+    {
+      "code": "3357",
+      "name": "臺慶科",
+      "price": 207.0,
+      "price_date": "2026-08-07",
+      "shares": 114936971,
+      "inputs": {
+        "ttm_revenue_mm": 6799.9,
+        "ttm_ebit_margin": 0.127671,
+        "revenue_growth_used": 0.153735,
+        "da_mm": 340.0,
+        "net_debt_mm": -1065.5,
+        "ttm_quarters": [
+          "2025-06-30",
+          "2025-09-30",
+          "2025-12-31",
+          "2026-03-31"
+        ],
+        "balance_as_of": "2026-03-31"
+      },
+      "capm": {
+        "beta": 1.0431,
+        "observations": 627,
+        "cost_of_equity": 0.07287,
+        "wacc": 0.06957
+      },
+      "scenarios": {
+        "Bear": {
+          "projection": [
+            {
+              "year": 2026,
+              "revenue_mm": 6799.9,
+              "ebit_margin": 0.097671,
+              "nopat_mm": 531.3,
+              "fcf_mm": 497.3,
+              "pv_mm": 465.0
+            },
+            {
+              "year": 2027,
+              "revenue_mm": 6799.9,
+              "ebit_margin": 0.097671,
+              "nopat_mm": 531.3,
+              "fcf_mm": 497.3,
+              "pv_mm": 434.7
+            },
+            {
+              "year": 2028,
+              "revenue_mm": 6799.9,
+              "ebit_margin": 0.097671,
+              "nopat_mm": 531.3,
+              "fcf_mm": 497.3,
+              "pv_mm": 406.5
+            },
+            {
+              "year": 2029,
+              "revenue_mm": 6799.9,
+              "ebit_margin": 0.097671,
+              "nopat_mm": 531.3,
+              "fcf_mm": 497.3,
+              "pv_mm": 380.0
+            },
+            {
+              "year": 2030,
+              "revenue_mm": 6799.9,
+              "ebit_margin": 0.097671,
+              "nopat_mm": 531.3,
+              "fcf_mm": 497.3,
+              "pv_mm": 355.3
+            }
+          ],
+          "sum_pv_fcf_mm": 2041.5,
+          "discounted_terminal_mm": 5106.8,
+          "terminal_share_of_ev": 0.714411,
+          "enterprise_value_mm": 7148.3,
+          "equity_value_mm": 8213.8,
+          "value_per_share": 71.4637
+        },
+        "Base": {
+          "projection": [
+            {
+              "year": 2026,
+              "revenue_mm": 7322.6,
+              "ebit_margin": 0.127671,
+              "nopat_mm": 747.9,
+              "fcf_mm": 713.9,
+              "pv_mm": 667.5
+            },
+            {
+              "year": 2027,
+              "revenue_mm": 7604.0,
+              "ebit_margin": 0.127671,
+              "nopat_mm": 776.6,
+              "fcf_mm": 742.7,
+              "pv_mm": 649.2
+            },
+            {
+              "year": 2028,
+              "revenue_mm": 7750.1,
+              "ebit_margin": 0.127671,
+              "nopat_mm": 791.6,
+              "fcf_mm": 757.6,
+              "pv_mm": 619.2
+            },
+            {
+              "year": 2029,
+              "revenue_mm": 7824.6,
+              "ebit_margin": 0.127671,
+              "nopat_mm": 799.2,
+              "fcf_mm": 765.2,
+              "pv_mm": 584.7
+            },
+            {
+              "year": 2030,
+              "revenue_mm": 7862.2,
+              "ebit_margin": 0.127671,
+              "nopat_mm": 803.0,
+              "fcf_mm": 769.0,
+              "pv_mm": 549.4
+            }
+          ],
+          "sum_pv_fcf_mm": 3069.9,
+          "discounted_terminal_mm": 9314.8,
+          "terminal_share_of_ev": 0.752121,
+          "enterprise_value_mm": 12384.7,
+          "equity_value_mm": 13450.2,
+          "value_per_share": 117.0227
+        },
+        "Bull": {
+          "projection": [
+            {
+              "year": 2026,
+              "revenue_mm": 7845.3,
+              "ebit_margin": 0.157671,
+              "nopat_mm": 989.6,
+              "fcf_mm": 955.6,
+              "pv_mm": 893.4
+            },
+            {
+              "year": 2027,
+              "revenue_mm": 9051.3,
+              "ebit_margin": 0.157671,
+              "nopat_mm": 1141.7,
+              "fcf_mm": 1107.7,
+              "pv_mm": 968.3
+            },
+            {
+              "year": 2028,
+              "revenue_mm": 10442.9,
+              "ebit_margin": 0.157671,
+              "nopat_mm": 1317.2,
+              "fcf_mm": 1283.2,
+              "pv_mm": 1048.8
+            },
+            {
+              "year": 2029,
+              "revenue_mm": 12048.3,
+              "ebit_margin": 0.157671,
+              "nopat_mm": 1519.7,
+              "fcf_mm": 1485.7,
+              "pv_mm": 1135.3
+            },
+            {
+              "year": 2030,
+              "revenue_mm": 13900.5,
+              "ebit_margin": 0.157671,
+              "nopat_mm": 1753.4,
+              "fcf_mm": 1719.4,
+              "pv_mm": 1228.4
+            }
+          ],
+          "sum_pv_fcf_mm": 5274.1,
+          "discounted_terminal_mm": 25276.1,
+          "terminal_share_of_ev": 0.827363,
+          "enterprise_value_mm": 30550.2,
+          "equity_value_mm": 31615.8,
+          "value_per_share": 275.0707
+        }
+      }
+    },
+    {
+      "code": "3236",
+      "name": "千如",
+      "price": 40.9,
+      "price_date": "2026-08-07",
+      "shares": 105001000,
+      "inputs": {
+        "ttm_revenue_mm": 2155.2,
+        "ttm_ebit_margin": 0.05156,
+        "revenue_growth_used": 0.151985,
+        "da_mm": 107.8,
+        "net_debt_mm": 131.6,
+        "ttm_quarters": [
+          "2025-06-30",
+          "2025-09-30",
+          "2025-12-31",
+          "2026-03-31"
+        ],
+        "balance_as_of": "2026-03-31"
+      },
+      "capm": {
+        "beta": 0.880108,
+        "observations": 627,
+        "cost_of_equity": 0.063906,
+        "wacc": 0.056872
+      },
+      "scenarios": {
+        "Bear": {
+          "projection": [
+            {
+              "year": 2026,
+              "revenue_mm": 2155.2,
+              "ebit_margin": 0.02156,
+              "nopat_mm": 37.2,
+              "fcf_mm": 26.4,
+              "pv_mm": 25.0
+            },
+            {
+              "year": 2027,
+              "revenue_mm": 2155.2,
+              "ebit_margin": 0.02156,
+              "nopat_mm": 37.2,
+              "fcf_mm": 26.4,
+              "pv_mm": 23.6
+            },
+            {
+              "year": 2028,
+              "revenue_mm": 2155.2,
+              "ebit_margin": 0.02156,
+              "nopat_mm": 37.2,
+              "fcf_mm": 26.4,
+              "pv_mm": 22.4
+            },
+            {
+              "year": 2029,
+              "revenue_mm": 2155.2,
+              "ebit_margin": 0.02156,
+              "nopat_mm": 37.2,
+              "fcf_mm": 26.4,
+              "pv_mm": 21.2
+            },
+            {
+              "year": 2030,
+              "revenue_mm": 2155.2,
+              "ebit_margin": 0.02156,
+              "nopat_mm": 37.2,
+              "fcf_mm": 26.4,
+              "pv_mm": 20.0
+            }
+          ],
+          "sum_pv_fcf_mm": 112.1,
+          "discounted_terminal_mm": 352.0,
+          "terminal_share_of_ev": 0.758402,
+          "enterprise_value_mm": 464.2,
+          "equity_value_mm": 332.6,
+          "value_per_share": 3.1678
+        },
+        "Base": {
+          "projection": [
+            {
+              "year": 2026,
+              "revenue_mm": 2318.9,
+              "ebit_margin": 0.05156,
+              "nopat_mm": 95.7,
+              "fcf_mm": 84.9,
+              "pv_mm": 80.3
+            },
+            {
+              "year": 2027,
+              "revenue_mm": 2407.0,
+              "ebit_margin": 0.05156,
+              "nopat_mm": 99.3,
+              "fcf_mm": 88.5,
+              "pv_mm": 79.2
+            },
+            {
+              "year": 2028,
+              "revenue_mm": 2452.8,
+              "ebit_margin": 0.05156,
+              "nopat_mm": 101.2,
+              "fcf_mm": 90.4,
+              "pv_mm": 76.6
+            },
+            {
+              "year": 2029,
+              "revenue_mm": 2476.1,
+              "ebit_margin": 0.05156,
+              "nopat_mm": 102.1,
+              "fcf_mm": 91.4,
+              "pv_mm": 73.2
+            },
+            {
+              "year": 2030,
+              "revenue_mm": 2487.8,
+              "ebit_margin": 0.05156,
+              "nopat_mm": 102.6,
+              "fcf_mm": 91.8,
+              "pv_mm": 69.7
+            }
+          ],
+          "sum_pv_fcf_mm": 379.0,
+          "discounted_terminal_mm": 1500.2,
+          "terminal_share_of_ev": 0.798314,
+          "enterprise_value_mm": 1879.2,
+          "equity_value_mm": 1747.6,
+          "value_per_share": 16.6437
+        },
+        "Bull": {
+          "projection": [
+            {
+              "year": 2026,
+              "revenue_mm": 2482.7,
+              "ebit_margin": 0.08156,
+              "nopat_mm": 162.0,
+              "fcf_mm": 151.2,
+              "pv_mm": 143.1
+            },
+            {
+              "year": 2027,
+              "revenue_mm": 2860.0,
+              "ebit_margin": 0.08156,
+              "nopat_mm": 186.6,
+              "fcf_mm": 175.8,
+              "pv_mm": 157.4
+            },
+            {
+              "year": 2028,
+              "revenue_mm": 3294.7,
+              "ebit_margin": 0.08156,
+              "nopat_mm": 215.0,
+              "fcf_mm": 204.2,
+              "pv_mm": 173.0
+            },
+            {
+              "year": 2029,
+              "revenue_mm": 3795.5,
+              "ebit_margin": 0.08156,
+              "nopat_mm": 247.6,
+              "fcf_mm": 236.9,
+              "pv_mm": 189.9
+            },
+            {
+              "year": 2030,
+              "revenue_mm": 4372.3,
+              "ebit_margin": 0.08156,
+              "nopat_mm": 285.3,
+              "fcf_mm": 274.5,
+              "pv_mm": 208.2
+            }
+          ],
+          "sum_pv_fcf_mm": 871.5,
+          "discounted_terminal_mm": 5758.9,
+          "terminal_share_of_ev": 0.868556,
+          "enterprise_value_mm": 6630.4,
+          "equity_value_mm": 6498.8,
+          "value_per_share": 61.8928
+        }
+      }
+    },
+    {
+      "code": "6155",
+      "name": "鈞寶",
+      "price": 53.3,
+      "price_date": "2026-08-07",
+      "shares": 88024000,
+      "inputs": {
+        "ttm_revenue_mm": 639.8,
+        "ttm_ebit_margin": 0.052998,
+        "revenue_growth_used": 0.059932,
+        "da_mm": 32.0,
+        "net_debt_mm": 94.7,
+        "ttm_quarters": [
+          "2025-06-30",
+          "2025-09-30",
+          "2025-12-31",
+          "2026-03-31"
+        ],
+        "balance_as_of": "2026-06-30"
+      },
+      "capm": {
+        "beta": 0.859361,
+        "observations": 627,
+        "cost_of_equity": 0.062765,
+        "wacc": 0.058639
+      },
+      "scenarios": {
+        "Bear": {
+          "projection": [
+            {
+              "year": 2026,
+              "revenue_mm": 639.8,
+              "ebit_margin": 0.022998,
+              "nopat_mm": 11.8,
+              "fcf_mm": 8.6,
+              "pv_mm": 8.1
+            },
+            {
+              "year": 2027,
+              "revenue_mm": 639.8,
+              "ebit_margin": 0.022998,
+              "nopat_mm": 11.8,
+              "fcf_mm": 8.6,
+              "pv_mm": 7.6
+            },
+            {
+              "year": 2028,
+              "revenue_mm": 639.8,
+              "ebit_margin": 0.022998,
+              "nopat_mm": 11.8,
+              "fcf_mm": 8.6,
+              "pv_mm": 7.2
+            },
+            {
+              "year": 2029,
+              "revenue_mm": 639.8,
+              "ebit_margin": 0.022998,
+              "nopat_mm": 11.8,
+              "fcf_mm": 8.6,
+              "pv_mm": 6.8
+            },
+            {
+              "year": 2030,
+              "revenue_mm": 639.8,
+              "ebit_margin": 0.022998,
+              "nopat_mm": 11.8,
+              "fcf_mm": 8.6,
+              "pv_mm": 6.4
+            }
+          ],
+          "sum_pv_fcf_mm": 36.2,
+          "discounted_terminal_mm": 110.3,
+          "terminal_share_of_ev": 0.752672,
+          "enterprise_value_mm": 146.5,
+          "equity_value_mm": 51.8,
+          "value_per_share": 0.5888
+        },
+        "Base": {
+          "projection": [
+            {
+              "year": 2026,
+              "revenue_mm": 659.0,
+              "ebit_margin": 0.052998,
+              "nopat_mm": 27.9,
+              "fcf_mm": 24.7,
+              "pv_mm": 23.4
+            },
+            {
+              "year": 2027,
+              "revenue_mm": 668.8,
+              "ebit_margin": 0.052998,
+              "nopat_mm": 28.4,
+              "fcf_mm": 25.2,
+              "pv_mm": 22.4
+            },
+            {
+              "year": 2028,
+              "revenue_mm": 673.8,
+              "ebit_margin": 0.052998,
+              "nopat_mm": 28.6,
+              "fcf_mm": 25.4,
+              "pv_mm": 21.4
+            },
+            {
+              "year": 2029,
+              "revenue_mm": 676.4,
+              "ebit_margin": 0.052998,
+              "nopat_mm": 28.7,
+              "fcf_mm": 25.5,
+              "pv_mm": 20.3
+            },
+            {
+              "year": 2030,
+              "revenue_mm": 677.6,
+              "ebit_margin": 0.052998,
+              "nopat_mm": 28.7,
+              "fcf_mm": 25.5,
+              "pv_mm": 19.2
+            }
+          ],
+          "sum_pv_fcf_mm": 106.7,
+          "discounted_terminal_mm": 398.2,
+          "terminal_share_of_ev": 0.788698,
+          "enterprise_value_mm": 504.9,
+          "equity_value_mm": 410.2,
+          "value_per_share": 4.6602
+        },
+        "Bull": {
+          "projection": [
+            {
+              "year": 2026,
+              "revenue_mm": 678.1,
+              "ebit_margin": 0.082998,
+              "nopat_mm": 45.0,
+              "fcf_mm": 41.8,
+              "pv_mm": 39.5
+            },
+            {
+              "year": 2027,
+              "revenue_mm": 718.8,
+              "ebit_margin": 0.082998,
+              "nopat_mm": 47.7,
+              "fcf_mm": 44.5,
+              "pv_mm": 39.7
+            },
+            {
+              "year": 2028,
+              "revenue_mm": 761.9,
+              "ebit_margin": 0.082998,
+              "nopat_mm": 50.6,
+              "fcf_mm": 47.4,
+              "pv_mm": 39.9
+            },
+            {
+              "year": 2029,
+              "revenue_mm": 807.5,
+              "ebit_margin": 0.082998,
+              "nopat_mm": 53.6,
+              "fcf_mm": 50.4,
+              "pv_mm": 40.1
+            },
+            {
+              "year": 2030,
+              "revenue_mm": 855.9,
+              "ebit_margin": 0.082998,
+              "nopat_mm": 56.8,
+              "fcf_mm": 53.6,
+              "pv_mm": 40.3
+            }
+          ],
+          "sum_pv_fcf_mm": 199.7,
+          "discounted_terminal_mm": 1064.1,
+          "terminal_share_of_ev": 0.842014,
+          "enterprise_value_mm": 1263.8,
+          "equity_value_mm": 1169.1,
+          "value_per_share": 13.2813
+        }
+      }
+    },
+    {
+      "code": "6862",
+      "name": "三集瑞-KY",
+      "price": 146.0,
+      "price_date": "2026-08-07",
+      "shares": 50000000,
+      "reused_from": "corpus/pipeline/dcf_model_6862.json（不重算，避免同一標的兩組數字）",
+      "capm": {
+        "beta": 1.882237,
+        "wacc": 0.10158741
+      },
+      "scenarios": {
+        "Bear": {
+          "value_per_share": 30.5330830580594,
+          "terminal_share_of_ev": 0.9477654099206112
+        },
+        "Base": {
+          "value_per_share": 71.72386876679148,
+          "terminal_share_of_ev": 0.8287474145956902
+        },
+        "Bull": {
+          "value_per_share": 116.11798709629646,
+          "terminal_share_of_ev": 0.8329915350881854
+        }
+      }
+    }
+  ],
+  "workbooks": [
+    "dcf/3357-臺慶科-DCF.xlsx",
+    "dcf/3236-千如-DCF.xlsx",
+    "dcf/6155-鈞寶-DCF.xlsx"
+  ]
+}

@@ -244,6 +244,234 @@
       }
     },
     {
+      "path": "raw/3357_balance.json",
+      "bytes": 347250,
+      "sha256": "fa1d3c81e7d8077e4c131baa9922c317a4e82412e945740b62fe289a7fc51cee",
+      "consumers": [
+        "build_comps_6862.py",
+        "build_chips_6862.py"
+      ],
+      "rows": 2663,
+      "observed_first": "2018-06-30",
+      "observed_last": "2026-03-31",
+      "source": {
+        "provider": "FinMind",
+        "dataset": "TaiwanStockBalanceSheet",
+        "data_id": "3357",
+        "start_date": "2018-01-01",
+        "end_date": null
+      }
+    },
+    {
+      "path": "raw/3357_cashflow.json",
+      "bytes": 105027,
+      "sha256": "eb1aec3874ee936b97d0d8b0e8d833d2bad876b21db4ddecfebe0c2394375b9c",
+      "consumers": [
+        "build_comps_6862.py",
+        "build_chips_6862.py"
+      ],
+      "rows": 763,
+      "observed_first": "2018-06-30",
+      "observed_last": "2026-03-31",
+      "source": {
+        "provider": "FinMind",
+        "dataset": "TaiwanStockCashFlowsStatement",
+        "data_id": "3357",
+        "start_date": "2018-01-01",
+        "end_date": null
+      }
+    },
+    {
+      "path": "raw/3357_inst.json",
+      "bytes": 193886,
+      "sha256": "8fd37b60928957cf0e825122ff1513d93a3479d633848a5f63558e4d5b1a432b",
+      "consumers": [
+        "build_comps_6862.py",
+        "build_chips_6862.py"
+      ],
+      "rows": 2245,
+      "observed_first": "2024-10-01",
+      "observed_last": "2026-08-10",
+      "source": {
+        "provider": "FinMind",
+        "dataset": "TaiwanStockInstitutionalInvestorsBuySell",
+        "data_id": "3357",
+        "start_date": "2024-10-01",
+        "end_date": null
+      }
+    },
+    {
+      "path": "raw/3357_margin.json",
+      "bytes": 178229,
+      "sha256": "5c2db99801570157131573d8c8b88acb2dfe386dce8f1150789d138b3fa0e059",
+      "consumers": [
+        "build_comps_6862.py",
+        "build_chips_6862.py"
+      ],
+      "rows": 449,
+      "observed_first": "2024-10-01",
+      "observed_last": "2026-08-10",
+      "source": {
+        "provider": "FinMind",
+        "dataset": "TaiwanStockMarginPurchaseShortSale",
+        "data_id": "3357",
+        "start_date": "2024-10-01",
+        "end_date": null
+      }
+    },
+    {
+      "path": "raw/3236_balance.json",
+      "bytes": 322072,
+      "sha256": "984a15642868ecc6e28e353341f143a0d540fdc7fc5c7ba2d463c42922c7fc45",
+      "consumers": [
+        "build_comps_6862.py",
+        "build_chips_6862.py"
+      ],
+      "rows": 2514,
+      "observed_first": "2018-03-31",
+      "observed_last": "2026-03-31",
+      "source": {
+        "provider": "FinMind",
+        "dataset": "TaiwanStockBalanceSheet",
+        "data_id": "3236",
+        "start_date": "2018-01-01",
+        "end_date": null
+      }
+    },
+    {
+      "path": "raw/3236_cashflow.json",
+      "bytes": 104676,
+      "sha256": "b1060f3dad8c706bc183dc9a3dd59bdd9823d50c22bc0024c01cb21f58dffbad",
+      "consumers": [
+        "build_comps_6862.py",
+        "build_chips_6862.py"
+      ],
+      "rows": 762,
+      "observed_first": "2018-03-31",
+      "observed_last": "2026-03-31",
+      "source": {
+        "provider": "FinMind",
+        "dataset": "TaiwanStockCashFlowsStatement",
+        "data_id": "3236",
+        "start_date": "2018-01-01",
+        "end_date": null
+      }
+    },
+    {
+      "path": "raw/3236_inst.json",
+      "bytes": 189462,
+      "sha256": "bb228d00dcacf4f71415f989973b1d5c8f557bd429ec9329b859c63ff698ec89",
+      "consumers": [
+        "build_comps_6862.py",
+        "build_chips_6862.py"
+      ],
+      "rows": 2235,
+      "observed_first": "2024-10-01",
+      "observed_last": "2026-08-10",
+      "source": {
+        "provider": "FinMind",
+        "dataset": "TaiwanStockInstitutionalInvestorsBuySell",
+        "data_id": "3236",
+        "start_date": "2024-10-01",
+        "end_date": null
+      }
+    },
+    {
+      "path": "raw/3236_margin.json",
+      "bytes": 177921,
+      "sha256": "1ebc0e57a2cf0d5c62c1bedd84e3cbbcfcb9b4491e430254a4b36747326e062b",
+      "consumers": [
+        "build_comps_6862.py",
+        "build_chips_6862.py"
+      ],
+      "rows": 449,
+      "observed_first": "2024-10-01",
+      "observed_last": "2026-08-10",
+      "source": {
+        "provider": "FinMind",
+        "dataset": "TaiwanStockMarginPurchaseShortSale",
+        "data_id": "3236",
+        "start_date": "2024-10-01",
+        "end_date": null
+      }
+    },
+    {
+      "path": "raw/6155_balance.json",
+      "bytes": 404341,
+      "sha256": "b2e866c51f9361878b2d10437b6c6208d87593a554fe6ef472a0dec1c9b3d2f4",
+      "consumers": [
+        "build_comps_6862.py",
+        "build_chips_6862.py"
+      ],
+      "rows": 3022,
+      "observed_first": "2018-03-31",
+      "observed_last": "2026-06-30",
+      "source": {
+        "provider": "FinMind",
+        "dataset": "TaiwanStockBalanceSheet",
+        "data_id": "6155",
+        "start_date": "2018-01-01",
+        "end_date": null
+      }
+    },
+    {
+      "path": "raw/6155_cashflow.json",
+      "bytes": 108335,
+      "sha256": "773a22e579ae661b383d20e20c5279bc89e8a87743a630dded4c828e00293148",
+      "consumers": [
+        "build_comps_6862.py",
+        "build_chips_6862.py"
+      ],
+      "rows": 788,
+      "observed_first": "2018-03-31",
+      "observed_last": "2026-06-30",
+      "source": {
+        "provider": "FinMind",
+        "dataset": "TaiwanStockCashFlowsStatement",
+        "data_id": "6155",
+        "start_date": "2018-01-01",
+        "end_date": null
+      }
+    },
+    {
+      "path": "raw/6155_inst.json",
+      "bytes": 189526,
+      "sha256": "01d12da9502532da9a144ea87c3ffce2f222cf32b9d1f2ef2090a94816645007",
+      "consumers": [
+        "build_comps_6862.py",
+        "build_chips_6862.py"
+      ],
+      "rows": 2235,
+      "observed_first": "2024-10-01",
+      "observed_last": "2026-08-10",
+      "source": {
+        "provider": "FinMind",
+        "dataset": "TaiwanStockInstitutionalInvestorsBuySell",
+        "data_id": "6155",
+        "start_date": "2024-10-01",
+        "end_date": null
+      }
+    },
+    {
+      "path": "raw/6155_margin.json",
+      "bytes": 177884,
+      "sha256": "f6b0bb3e7f72015e5ffbe93dd31ba9fbe2e44bea2d9128348d6ce690afffc796",
+      "consumers": [
+        "build_comps_6862.py",
+        "build_chips_6862.py"
+      ],
+      "rows": 449,
+      "observed_first": "2024-10-01",
+      "observed_last": "2026-08-10",
+      "source": {
+        "provider": "FinMind",
+        "dataset": "TaiwanStockMarginPurchaseShortSale",
+        "data_id": "6155",
+        "start_date": "2024-10-01",
+        "end_date": null
+      }
+    },
+    {
       "path": "raw/3357_price.json",
       "bytes": 111239,
       "sha256": "65ae840a9eb22caafeca8350980f71f3adb1ded9ecd231d89125fd9bc295e4d2",
