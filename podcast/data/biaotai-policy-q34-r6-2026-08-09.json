@@ -12,38 +12,89 @@
   "q4_disclosure": "required",
   "q4_disclosure_payload": {
     "requirement": "required",
-    "historical_record": {
-      "published_count": 4,
-      "tie_count": 1,
-      "effective_denominator": 3,
-      "hit_count": 1,
-      "miss_count": 2
-    },
-    "selection_limit_evidence": {
-      "selection_week_end": "2026-07-31",
-      "selection_week_end_label": "2026-07-31(Fri)",
-      "indistinguishable_at_selection": true,
-      "contrasting_outcomes": [
-        {
-          "stock_id": "2360",
-          "name": "致茂",
-          "foreign_direction": "buy",
-          "investment_trust_direction": "sell",
-          "relative_outcome_direction": "down",
-          "excess_pp": -5.9,
-          "verdict": "中"
-        },
-        {
-          "stock_id": "3653",
-          "name": "健策",
-          "foreign_direction": "sell",
-          "investment_trust_direction": "buy",
-          "relative_outcome_direction": "up",
-          "excess_pp": 24.5,
-          "verdict": "失準"
-        }
+    "record_source": {
+      "quadrant": 4,
+      "join_key": "call_id",
+      "published_calls": [
+        "podcast/ep38/published-calls.json",
+        "podcast/ep40/published-calls.json",
+        "podcast/ep42/published-calls.json"
+      ],
+      "verdicts": [
+        "podcast/ep38/verdicts.computed.json",
+        "podcast/ep42/verdicts.computed.json",
+        "podcast/ep44/verdicts.computed.json"
       ]
-    }
+    },
+    "historical_record": {
+      "published_count": 6,
+      "opened_count": 6,
+      "pending_count": 0,
+      "tie_count": 0,
+      "effective_denominator": 6,
+      "hit_count": 3,
+      "miss_count": 3
+    },
+    "opened_pairs": [
+      {
+        "episode": "EP38",
+        "calls": [
+          {
+            "call_id": "EP38-1303",
+            "stock_id": "1303",
+            "name": "南亞",
+            "excess_pp": -13.1921,
+            "verdict": "大中"
+          },
+          {
+            "call_id": "EP38-2618",
+            "stock_id": "2618",
+            "name": "長榮航",
+            "excess_pp": -3.6017,
+            "verdict": "中"
+          }
+        ]
+      },
+      {
+        "episode": "EP40",
+        "calls": [
+          {
+            "call_id": "EP40-2880",
+            "stock_id": "2880",
+            "name": "華南金",
+            "excess_pp": 8.5332,
+            "verdict": "失準"
+          },
+          {
+            "call_id": "EP40-2892",
+            "stock_id": "2892",
+            "name": "第一金",
+            "excess_pp": 8.3051,
+            "verdict": "失準"
+          }
+        ]
+      },
+      {
+        "episode": "EP42",
+        "calls": [
+          {
+            "call_id": "EP42-1303",
+            "stock_id": "1303",
+            "name": "南亞",
+            "excess_pp": 15.2689,
+            "verdict": "失準"
+          },
+          {
+            "call_id": "EP42-2330",
+            "stock_id": "2330",
+            "name": "台積電",
+            "excess_pp": -4.8675,
+            "verdict": "中"
+          }
+        ]
+      }
+    ],
+    "card_copy": "④ 歷史發布 6 筆，其中 0 筆尚未開獎；已開獎 6 筆為 3 中、0 平手、3 失準。"
   },
   "same_quadrant_cooldown_complete_weeks": 8,
   "review_after_valid_complete_weeks": 8,

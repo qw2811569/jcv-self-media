@@ -1,0 +1,204 @@
+{
+  "_purpose": "EP38 legacy 四象限母體的事後機械補算凍結檔；九筆 verdict 由收盤價、除權息還原、報酬指數與現行判定尺計算，不由 LLM 填判。",
+  "_ruling": "2026-08-08 主持人裁定：全格一律用期末超額報酬（個股 total return vs 發行量加權股價報酬指數）；②格以 excess <= 0 為中、> 0 為失準；命中且 |excess| >= 10pp 升級大中。",
+  "_legacy_context": {
+    "legacy_collection": true,
+    "contract_triplet_available": false,
+    "missing_contracts": [
+      "ep38/definition-lock.json",
+      "ep38/forecast-contracts.json",
+      "ep38/reveal-scan-contract.json"
+    ],
+    "mechanical_path": "compute-verdicts.mjs 對本集明確 LEGACY_CONTRACT_GAP ABORT；本檔不是 runner 假裝成功的輸出。",
+    "calculation_kind": "post_hoc_independent_recomputation",
+    "post_hoc_computed_on": "2026-08-10(Mon)"
+  },
+  "episode": "ep38",
+  "computed_at": null,
+  "parent_population": "ep38/published-calls.json",
+  "evaluation_window": {
+    "baseline_close": "2026-07-17(Fri)",
+    "observation_start": "2026-07-20(Mon)",
+    "observation_end_close": "2026-07-24(Fri)"
+  },
+  "benchmark": {
+    "primary": {
+      "name": "發行量加權股價報酬指數",
+      "source": "TWSE MI_INDEX type=IND",
+      "close_start": 98228.75,
+      "close_end": 100574.58,
+      "return_pct": 2.3881,
+      "window": "2026-07-17(Fri) 收盤 → 2026-07-24(Fri) 收盤"
+    },
+    "declared_at_issue_sensitivity": {
+      "name": "發行量加權股價指數（EP38 發行時宣告口徑）",
+      "close_start": 42671.27,
+      "close_end": 43654.84,
+      "return_pct": 2.305,
+      "difference_vs_primary_pp": -0.0831,
+      "verdict_flip_count": 0,
+      "checked_calls": 9
+    }
+  },
+  "source_evidence": [
+    "上市八檔：TWSE MI_INDEX 與 TWSE STOCK_DAY 對 2026-07-17(Fri)、2026-07-24(Fri) 收盤逐檔相等；TWT49U 同窗八檔 0 事件。",
+    "5483 中美晶：ep38/biaotai-scan.json 的 2026-07-17(Fri) 期末 235.50，與 ep40/biaotai-scan.json 下一窗起點相等；ep40 期末 203.50 又與 ep42/reveal-scan-contract.json 的 2026-07-24(Fri) 下一窗起點相等。",
+    "5483 公司行動：data/tpex-corporate-actions.json 記錄 2026-07-23(Thu) 除息 2.5 元，coverage 2026-06-30(Tue) 至 2026-09-07(Mon)、gaps=0。"
+  ],
+  "strip": {
+    "大中": 4,
+    "中": 1,
+    "失準": 2,
+    "平手": 2
+  },
+  "data_pending": 0,
+  "hit_rate_pct": 71.4,
+  "hit_rate_basis": "（大中＋中）÷（大中＋中＋失準）；平手不進分母",
+  "results": [
+    {
+      "call_id": "EP38-2884",
+      "code": "2884",
+      "name": "玉山金",
+      "quadrant": 1,
+      "profile": "quadrants-v2.q1-latent@1",
+      "excess_pp": 0.0335,
+      "verdict": "平手",
+      "trace": [
+        "2026-07-17(Fri) 35.10 → 2026-07-24(Fri) 35.95；同窗無公司行動，total return = +2.4217%",
+        "benchmark total return = +2.3881%；excess = +0.0335 pp",
+        "-2 <= excess <= +2 → 平手"
+      ]
+    },
+    {
+      "call_id": "EP38-2006",
+      "code": "2006",
+      "name": "東和鋼鐵",
+      "quadrant": 1,
+      "profile": "quadrants-v2.q1-latent@1",
+      "excess_pp": -0.1089,
+      "verdict": "平手",
+      "trace": [
+        "2026-07-17(Fri) 70.20 → 2026-07-24(Fri) 71.80；同窗無公司行動，total return = +2.2792%",
+        "benchmark total return = +2.3881%；excess = -0.1089 pp",
+        "-2 <= excess <= +2 → 平手"
+      ]
+    },
+    {
+      "call_id": "EP38-2912",
+      "code": "2912",
+      "name": "統一超",
+      "quadrant": 1,
+      "profile": "quadrants-v2.q1-latent@1",
+      "excess_pp": -3.2112,
+      "verdict": "失準",
+      "trace": [
+        "2026-07-17(Fri) 243.00 → 2026-07-24(Fri) 241.00；2026-07-30(Thu) 除息在窗外，total return = -0.8230%",
+        "benchmark total return = +2.3881%；excess = -3.2112 pp",
+        "excess < -2 → 失準"
+      ]
+    },
+    {
+      "call_id": "EP38-5483",
+      "code": "5483",
+      "name": "中美晶",
+      "quadrant": 2,
+      "profile": "quadrants-v2.q2-no-chase@2",
+      "excess_pp": -14.9147,
+      "verdict": "大中",
+      "trace": [
+        "2026-07-17(Fri) 235.50 → 2026-07-24(Fri) 203.50；還原 2026-07-23(Thu) 現金股利 2.5 元，total return = -12.5265%",
+        "benchmark total return = +2.3881%；excess = -14.9147 pp",
+        "②格 2026-08-08(Sat) 現行尺：excess <= 0 → 中",
+        "large_hit_upgrade: |excess| 14.91 >= 10pp → 大中"
+      ]
+    },
+    {
+      "call_id": "EP38-4904",
+      "code": "4904",
+      "name": "遠傳",
+      "quadrant": 2,
+      "profile": "quadrants-v2.q2-no-chase@2",
+      "excess_pp": 0.0391,
+      "verdict": "失準",
+      "trace": [
+        "2026-07-17(Fri) 103.00 → 2026-07-24(Fri) 105.50；同窗無公司行動，total return = +2.4272%",
+        "benchmark total return = +2.3881%；excess = +0.0391 pp",
+        "②格 2026-08-08(Sat) 現行尺：excess > 0 → 失準"
+      ]
+    },
+    {
+      "call_id": "EP38-2303",
+      "code": "2303",
+      "name": "聯電",
+      "quadrant": 3,
+      "profile": "quadrants-v2.q3-flow-out@1",
+      "excess_pp": -13.4992,
+      "verdict": "大中",
+      "trace": [
+        "2026-07-17(Fri) 144.00 → 2026-07-24(Fri) 128.00；同窗無公司行動，total return = -11.1111%",
+        "benchmark total return = +2.3881%；excess = -13.4992 pp",
+        "excess < -2 → 中；|excess| 13.50 >= 10pp → 大中"
+      ]
+    },
+    {
+      "call_id": "EP38-1802",
+      "code": "1802",
+      "name": "台玻",
+      "quadrant": 3,
+      "profile": "quadrants-v2.q3-flow-out@1",
+      "excess_pp": -12.2821,
+      "verdict": "大中",
+      "trace": [
+        "2026-07-17(Fri) 56.60 → 2026-07-24(Fri) 51.00；同窗無公司行動，total return = -9.8940%",
+        "benchmark total return = +2.3881%；excess = -12.2821 pp",
+        "excess < -2 → 中；|excess| 12.28 >= 10pp → 大中"
+      ]
+    },
+    {
+      "call_id": "EP38-1303",
+      "code": "1303",
+      "name": "南亞",
+      "quadrant": 4,
+      "profile": "quadrants-v2.q4-divergence-avoid@1",
+      "excess_pp": -13.1921,
+      "verdict": "大中",
+      "trace": [
+        "2026-07-17(Fri) 199.00 → 2026-07-24(Fri) 177.50；同窗無公司行動，total return = -10.8040%",
+        "benchmark total return = +2.3881%；excess = -13.1921 pp",
+        "excess < -2 → 中；|excess| 13.19 >= 10pp → 大中"
+      ]
+    },
+    {
+      "call_id": "EP38-2618",
+      "code": "2618",
+      "name": "長榮航",
+      "quadrant": 4,
+      "profile": "quadrants-v2.q4-divergence-avoid@1",
+      "excess_pp": -3.6017,
+      "verdict": "中",
+      "trace": [
+        "2026-07-17(Fri) 41.20 → 2026-07-24(Fri) 40.70；同窗無公司行動，total return = -1.2136%",
+        "benchmark total return = +2.3881%；excess = -3.6017 pp",
+        "excess < -2 → 中"
+      ]
+    }
+  ],
+  "excluded_records": [
+    {
+      "call_id": "EP38-2892",
+      "code": "2892",
+      "name": "第一金",
+      "card_role": "matrix",
+      "quadrant": null,
+      "reason": "legacy 卡③ matrix 回顧行，不是卡④四象限點名個股；無象限 profile，不進象限帳。"
+    },
+    {
+      "call_id": "EP38-2327",
+      "code": "2327",
+      "name": "國巨",
+      "card_role": "matrix",
+      "quadrant": null,
+      "reason": "legacy 卡③ matrix 回顧行，不是卡④四象限點名個股；無象限 profile，不進象限帳。"
+    }
+  ]
+}

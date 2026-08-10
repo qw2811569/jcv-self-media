@@ -51,6 +51,7 @@ const checks = [
   ['契約覆蓋 exact equality', 'check-forecast-contracts.mjs', [epArg], 'fri', FRI_ONLY],
   ['名冊 × 卡面最後一頁雙向覆蓋', 'check-roster-coverage.mjs', [], ALL_SLOTS],
   ['MA20 除權息還原 runtime 對帳', 'check-ma20-coverage.mjs', [epArg], 'fri', '週五集才跑全市場籌碼掃描'],
+  ['④ 入席揭露卡面接地', 'check-biaotai-card-disclosure.mjs', [epArg], 'fri', '週五集才有誰先表態 ④ 卡面'],
   ['口播稿 lint', 'lint-deliverable.mjs', [`${epArg}/draft.md`], ALL_SLOTS],
   ['上架文案 lint', 'lint-deliverable.mjs', [`${epArg}/title-and-description.md`], ALL_SLOTS],
 ].filter(([label, , , onlySlot, reason]) => {

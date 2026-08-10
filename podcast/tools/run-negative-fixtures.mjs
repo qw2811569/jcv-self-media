@@ -127,6 +127,89 @@ const runGate = (script, args) => {
 
 const FIXTURES = [
   {
+    n: 37,
+    name: 'published call 已過觀察窗卻沒有任何 verdict',
+    gate: 'check-biaotai-disclosure.mjs',
+    setup() {
+      const f = P('ep42/published-calls.json')
+      const bak = path.join(tmp, 'biaotai-overdue-published-calls.json')
+      fs.copyFileSync(f, bak)
+      const published = readJson(f)
+      published.calls.push({
+        call_id: 'EP42-9999-FIXTURE',
+        code: '9999',
+        name: '逾期未開獎 fixture',
+        quadrant: 1,
+        card_role: 'quadrants',
+        scored: true,
+      })
+      writeJson(f, published)
+      return {
+        args: ['--as-of', '2026-08-10'],
+        restore: () => fs.copyFileSync(bak, f),
+        detail: '在已於 2026-08-07(Fri) 到期的 EP42 注入一筆無 verdict call',
+      }
+    },
+    expect: /OVERDUE_VERDICT_GAP.*as_of=2026-08-10\(Mon\)[\s\S]*EP42-9999-FIXTURE.*window_end=2026-08-07\(Fri\)/,
+  },
+  {
+    n: 36,
+    name: '④ disclosure 倒回回測帳 4/1/3/1/2 + 致茂／健策',
+    gate: 'check-biaotai-disclosure.mjs',
+    setup() {
+      const f = P('data/biaotai-policy-q34-r6-2026-08-09.json')
+      const bak = path.join(tmp, 'biaotai-disclosure-policy.json')
+      fs.copyFileSync(f, bak)
+      const policy = readJson(f)
+      policy.q4_disclosure_payload = {
+        requirement: 'required',
+        historical_record: {
+          published_count: 4,
+          tie_count: 1,
+          effective_denominator: 3,
+          hit_count: 1,
+          miss_count: 2,
+        },
+        selection_limit_evidence: {
+          contrasting_outcomes: [
+            { stock_id: '2360', name: '致茂', verdict: '中' },
+            { stock_id: '3653', name: '健策', verdict: '失準' },
+          ],
+        },
+      }
+      writeJson(f, policy)
+      return {
+        args: [],
+        restore: () => fs.copyFileSync(bak, f),
+        detail: '注入舊 4/1/3/1/2 + 2360/3653 payload',
+      }
+    },
+    expect: /q4_disclosure_payload 與第一手發布帳不一致/,
+  },
+  {
+    n: 35,
+    name: '④ 有公開入席，但手工卡 HTML 沒有 disclosure 段',
+    gate: 'check-biaotai-card-disclosure.mjs',
+    setup() {
+      const dir = path.join(tmp, 'q4-card-consumer')
+      fs.rmSync(dir, { recursive: true, force: true })
+      fs.mkdirSync(dir, { recursive: true })
+      const payload = readJson(P('data/biaotai-policy-q34-r6-2026-08-09.json')).q4_disclosure_payload
+      writeJson(path.join(dir, 'biaotai-scan.json'), {
+        divergence_ranking: [{ stock_id: '5434' }],
+        q4_disclosure: payload,
+      })
+      const html = path.join(dir, 'card.html')
+      fs.writeFileSync(html, '<div class="card">④ 看戲別當佈局</div>')
+      return {
+        args: [path.relative(podcastDir, dir)],
+        restore: () => fs.writeFileSync(html, `<div class="card"><p>${payload.card_copy}</p></div>`),
+        detail: '先缺揭露句，restore 後放入 generator 的 exact card_copy',
+      }
+    },
+    expect: /④ 有入席.*缺 disclosure/,
+  },
+  {
     n: 27,
     name: '持倉段改過但沿用舊簽核（候選被講成已買的入口）',
     gate: 'check-holdings-signoff.mjs',

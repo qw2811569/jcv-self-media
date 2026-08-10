@@ -101,13 +101,23 @@ class PolicyAndSharesTests(unittest.TestCase):
         self.assertEqual(
             POLICY["q4_disclosure_payload"]["historical_record"],
             {
-                "published_count": 4,
-                "tie_count": 1,
-                "effective_denominator": 3,
-                "hit_count": 1,
-                "miss_count": 2,
+                "published_count": 6,
+                "opened_count": 6,
+                "pending_count": 0,
+                "tie_count": 0,
+                "effective_denominator": 6,
+                "hit_count": 3,
+                "miss_count": 3,
             },
         )
+        self.assertEqual(
+            [
+                [call["stock_id"] for call in pair["calls"]]
+                for pair in POLICY["q4_disclosure_payload"]["opened_pairs"]
+            ],
+            [["1303", "2618"], ["2880", "2892"], ["1303", "2330"]],
+        )
+        self.assertNotIn("selection_limit_evidence", POLICY["q4_disclosure_payload"])
         self.assertEqual(POLICY["same_quadrant_cooldown_complete_weeks"], 8)
         self.assertEqual(POLICY["review_after_valid_complete_weeks"], 8)
         self.assertEqual(POLICY["shares_source"], "issued_common_shares_field")
@@ -292,41 +302,7 @@ class QuadrantRankingAndCooldownTests(unittest.TestCase):
         self.assertEqual([row["stock_id"] for row in audit["shadow_rankings"]["divergence"]], ["4001", "4002"])
 
     def test_q4_publication_requires_disclosure_and_exposes_card_record(self) -> None:
-        disclosure = {
-            "requirement": "required",
-            "historical_record": {
-                "published_count": 4,
-                "tie_count": 1,
-                "effective_denominator": 3,
-                "hit_count": 1,
-                "miss_count": 2,
-            },
-            "selection_limit_evidence": {
-                "selection_week_end": "2026-07-31",
-                "selection_week_end_label": "2026-07-31(Fri)",
-                "indistinguishable_at_selection": True,
-                "contrasting_outcomes": [
-                    {
-                        "stock_id": "2360",
-                        "name": "致茂",
-                        "foreign_direction": "buy",
-                        "investment_trust_direction": "sell",
-                        "relative_outcome_direction": "down",
-                        "excess_pp": -5.9,
-                        "verdict": "中",
-                    },
-                    {
-                        "stock_id": "3653",
-                        "name": "健策",
-                        "foreign_direction": "sell",
-                        "investment_trust_direction": "buy",
-                        "relative_outcome_direction": "up",
-                        "excess_pp": 24.5,
-                        "verdict": "失準",
-                    },
-                ],
-            },
-        }
+        disclosure = copy.deepcopy(POLICY["q4_disclosure_payload"])
         publish_policy = copy.deepcopy(POLICY)
         publish_policy["q4_public_capacity"] = 2
         publish_policy["q4_disclosure"] = "required"
