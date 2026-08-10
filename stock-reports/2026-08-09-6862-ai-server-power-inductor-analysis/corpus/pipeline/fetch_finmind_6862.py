@@ -181,6 +181,30 @@ _PEER_DATASETS = (
     ("shareholding", "TaiwanStockShareholding", "2026-07-01"),
 )
 
+# 族群報告要對「核心可比」每一檔各建一本 DCF 與各自的籌碼判定（矽晶圓四雄那份
+# 族群完整研究的形狀：四檔平權、四本模型、四個籌碼判定）。建模需要資產負債表與
+# 現金流量表，籌碼判定需要法人與融資融券——這幾份只對核心可比抓，不對集團代理抓，
+# 因為集團代理量級差兩到三個數量級，本來就不進中位數也不建模。
+CORE_PEERS = ("3357", "3236", "6155")
+_CORE_PEER_DATASETS = (
+    ("balance", "TaiwanStockBalanceSheet", "2018-01-01"),
+    ("cashflow", "TaiwanStockCashFlowsStatement", "2018-01-01"),
+    ("inst", "TaiwanStockInstitutionalInvestorsBuySell", "2024-10-01"),
+    ("margin", "TaiwanStockMarginPurchaseShortSale", "2024-10-01"),
+)
+
+for _core in CORE_PEERS:
+    for _suffix, _dataset, _start in _CORE_PEER_DATASETS:
+        RAW_INPUTS.append(
+            {
+                "path": f"raw/{_core}_{_suffix}.json",
+                "dataset": _dataset,
+                "data_id": _core,
+                "start_date": _start,
+                "consumers": [COMPS, CHIPS],
+            }
+        )
+
 for _peer in PEERS:
     for _suffix, _dataset, _start in _PEER_DATASETS:
         if _suffix in PEER_DATASET_GAPS.get(_peer, ()):

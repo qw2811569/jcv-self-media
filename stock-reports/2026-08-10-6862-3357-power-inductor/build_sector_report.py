@@ -26,7 +26,11 @@ OUTPUT = ROOT / "report.html"
 
 # §2「≤5 檔」。7912 新聿科題材純度與 6862 同級，但興櫃無季報、無本益比、無集保申報，
 # 放進正式格會是一整列空白，因此列入觀察名單而不佔五格之一。
-SELECTED = ["3357", "6862", "3236", "6155", "2327"]
+# 獨立審查（第二位 reviewer，P0）：國巨既被承認「量級差兩到三個數量級、電感未單獨
+# 揭露」，就不該和其餘四檔並列在同一張評級表裡——那讓比較基準失真。改為核心可比 4 檔
+# ＋族群代理單列、不評級、不進任何比較表。§2 的「≤5 檔」仍然滿足。
+SELECTED = ["3357", "6862", "3236", "6155"]
+PROXY = ["2327"]
 SMALL_CAP_FLOOR_100M = 50.0  # §4 小市值防火牆建議門檻（§11 待奎叔拍板）
 
 
@@ -43,7 +47,7 @@ def number(value, digits=2):
     return f"{value:,.{digits}f}"
 
 
-def rating_rows(comps):
+def rating_rows(comps, codes=None):
     """分級與三欄理由。分級**不是**打分，是把已驗證事實映到 A-D 尺。
 
     §4 小市值防火牆：市值 < 門檻者，最高只能到 C，且必附流動性警告。
@@ -59,9 +63,9 @@ def rating_rows(comps):
             "invalidate": "AI Related 佔比在下一次法說停止上升，或 TTM 營收年增轉負",
         },
         "6862": {
-            "role": "轉機 · 爆",
+            "role": "轉機 · 未兌現",
             "base": "C",
-            "why": "AI／伺服器＋BBU 佔比 41.98% 為族群最高，毛利率 {gm} % 為族群最高，泰國廠 2026 下半年投產",
+            "why": "AI／伺服器＋BBU 佔比 41.98% 為族群最高（該分類為公司自訂、含通用伺服器，不等於 NVIDIA GPU 平台），毛利率 {gm} % 為族群最高，泰國廠 2026 下半年投產",
             "why_not": "TTM 營收年增 {ttm} % 為族群唯一負值，近季毛利率已掉到 {qgm} %，"
             "2026Q2 財報尚未公告；公司自估泰國廠投資回收 19.19 年、2032 年毛利率才轉正",
             "invalidate": "2026Q2 毛利率未止跌，或 8 月營收未延續 7 月的年增轉正",
@@ -78,12 +82,12 @@ def rating_rows(comps):
             "role": "上游材料",
             "base": "C",
             "why": "鐵氧體磁芯 62%＋積層晶片 21%，位在電感廠的上游，TTM 營收年增 {ttm} %",
-            "why_not": "屬 EMI 材料而非功率電感，全年營收僅 6.3 億元；本益比 {per} 倍同樣是小分母造成",
+            "why_not": "屬 EMI 材料而非功率電感，FY2025 全年營收僅 6.3 億元；本益比 {per} 倍同樣是小分母造成",
             "invalidate": "磁芯出貨未隨下游電感擴產同步成長",
         },
         "2327": {
-            "role": "族群代理",
-            "base": "B",
+            "role": "族群代理 · 不評級",
+            "base": "—",
             "why": "已吸收奇力新，台股相當比例的電感產能在此集團內；近季毛利率 {qgm} %、TTM 營收年增 {ttm} %",
             "why_not": "MLCC 為主體，電感只是其中一塊且未單獨揭露；量級與其餘四檔差兩到三個數量級；"
             "距 2026 年高點已跌 55.7%",
@@ -91,7 +95,7 @@ def rating_rows(comps):
         },
     }
     rows = []
-    for code in SELECTED:
+    for code in (codes or SELECTED):
         source = by_code[code]
         blueprint = spec[code]
         values = {
@@ -101,7 +105,7 @@ def rating_rows(comps):
             "qgm": number(source.get("latest_quarter_gross_margin_pct"), 1),
         }
         cap = source.get("market_cap_100m") or 0.0
-        small = cap < SMALL_CAP_FLOOR_100M
+        small = cap < SMALL_CAP_FLOOR_100M and blueprint["base"] != "—"
         rows.append(
             {
                 "code": code,
@@ -146,7 +150,7 @@ def render_rating_cards(rows):
 def render_comps_table(comps):
     by_code = {row["stock_id"]: row for row in comps["rows"]}
     body = []
-    for code in SELECTED:
+    for code in SELECTED + PROXY:
         row = by_code[code]
         body.append(
             "<tr><td>{name}<br><span class='small tnum'>{code}</span></td>"
@@ -165,6 +169,33 @@ def render_comps_table(comps):
     return "\n".join(body)
 
 
+def render_valuation_snapshot():
+    """四檔並列的估值快照——族群報告的定義性表格（對齊矽晶圓四雄那份的形狀）。"""
+    models = json.loads((ROOT / "sector_models.json").read_text(encoding="utf-8"))["models"]
+    order = {code: index for index, code in enumerate(SELECTED)}
+    rows = []
+    for model in sorted(models, key=lambda m: order.get(m["code"], 99)):
+        base = model["scenarios"]["Base"]["value_per_share"]
+        gap = base / model["price"] - 1
+        rows.append(
+            "<tr><td>{name}<br><span class='small tnum'>{code}</span></td>"
+            "<td class='tnum'>{price}</td><td class='tnum'>{bear}</td>"
+            "<td class='tnum'><b>{base}</b></td><td class='tnum'>{bull}</td>"
+            "<td class='tnum dn'>{gap}%</td><td class='tnum'>{wacc}%</td>"
+            "<td class='tnum'>{tv}%</td></tr>".format(
+                name=model["name"], code=model["code"],
+                price=number(model["price"], 1),
+                bear=number(model["scenarios"]["Bear"]["value_per_share"], 1),
+                base=number(base, 1),
+                bull=number(model["scenarios"]["Bull"]["value_per_share"], 1),
+                gap=number(gap * 100, 0),
+                wacc=number(model["capm"]["wacc"] * 100, 1),
+                tv=number((model["scenarios"]["Base"]["terminal_share_of_ev"] or 0) * 100, 0),
+            )
+        )
+    return "\n".join(rows)
+
+
 def main() -> int:
     comps = load("comps_6862.json")
     chips = load("chips_6862.json")
@@ -175,6 +206,7 @@ def main() -> int:
     ledger_count = sum(1 for _ in (PIPELINE / "sources.jsonl").read_text(encoding="utf-8").splitlines() if _.strip())
 
     ratings = rating_rows(comps)
+    proxy = rating_rows(comps, PROXY)
     weekly = chips["weekly_series"]
 
     tokens = {
@@ -182,16 +214,14 @@ def main() -> int:
         "PRICE_DATE": locked["price_close"]["asOf"],
         "LEDGER_COUNT": str(ledger_count),
         "RATING_CARDS": render_rating_cards(ratings),
+        "PROXY_CARD": render_rating_cards(proxy),
         "COMPS_ROWS": render_comps_table(comps),
+        "VALUATION_ROWS": render_valuation_snapshot(),
         "TARGET_PRICE": number(locked["price_close"]["value"], 1),
         "TARGET_PER": number(locked["per_twse"]["value"], 2),
         "NORMALISED_MULTIPLE": number(
             locked["price_close"]["value"] / bridge["eps_ladder"]["L2_counterfactual_ltm_ex_fx"], 2
         ),
-        "DCF_BEAR": number(model["scenarios"]["Bear"]["valuation"]["value_per_share"], 2),
-        "DCF_BASE": number(model["scenarios"]["Base"]["valuation"]["value_per_share"], 2),
-        "DCF_BULL": number(model["scenarios"]["Bull"]["valuation"]["value_per_share"], 2),
-        "WACC": number(model["wacc"]["wacc"] * 100, 2),
         "TDCC_FIRST": weekly["first_week_label"],
         "TDCC_LAST": weekly["last_week_label"],
         "TDCC_TOP_CHANGE": number(weekly["top_tier_shares_change_pct"], 2),
