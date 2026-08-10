@@ -193,6 +193,21 @@ _CORE_PEER_DATASETS = (
     ("margin", "TaiwanStockMarginPurchaseShortSale", "2024-10-01"),
 )
 
+# 集保週序列對核心可比也要抓——PLAYBOOK Phase 6 的「佈局」判定要三個條件，其中
+# 一條就是大戶集中度趨勢。只對 6862 抓的話，其餘三檔的判定永遠只能寫「無法判定」，
+# 那等於族群報告缺了四分之三的籌碼結論。
+for _core in CORE_PEERS:
+    RAW_INPUTS.append(
+        {
+            "path": f"raw/{_core}_tdcc_weekly.json",
+            "provider": "TDCC_WEEKLY",
+            "dataset": "qryStock-weekly-history",
+            "data_id": _core,
+            "start_date": "rolling-one-year",
+            "consumers": [CHIPS],
+        }
+    )
+
 for _core in CORE_PEERS:
     for _suffix, _dataset, _start in _CORE_PEER_DATASETS:
         RAW_INPUTS.append(

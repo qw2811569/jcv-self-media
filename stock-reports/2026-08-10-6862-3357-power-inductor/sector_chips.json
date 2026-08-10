@@ -1,0 +1,241 @@
+{
+  "schema_version": 1,
+  "price_as_of": "2026-08-07",
+  "unit_contract": {
+    "institutional": "來源單位為股，本檔一律 ÷1000 呈現為張",
+    "margin": "來源單位本來就是張，不再除",
+    "tdcc": "股，不換算；集中度一律用絕對股數判讀，不用佔比"
+  },
+  "verdict_rules": {
+    "佈局": "外資與投信同向淨買 ＋ 千張以上集中度上升（絕對股數與佔比須同向）",
+    "調節": "外資與投信同向淨賣 ＋ 千張以上集中度下降（絕對股數與佔比須同向）",
+    "換手／賣壓耗盡": "量能萎縮至均量六成以下 ＋ 股價未破 20 日低 ＋ 千張以上集中度未下降",
+    "沖出": "量能放大逾均量 ＋ 20 日股價下跌 ＋ 融資減少",
+    "不成立": "上述皆未同時滿足。**不給方向判定**，只列成立的個別條件"
+  },
+  "concentration_caveat": "千張以上級距的**佔比**會被下層戶數變化帶著跑，所以本檔的集中度條件一律用絕對股數。這條是 6862 那份被獨立審查擋下過的過度推論，四檔一體適用",
+  "companies": [
+    {
+      "code": "3357",
+      "name": "臺慶科",
+      "close": 207.0,
+      "price_date_label": "2026-08-07（星期五）",
+      "ma20": 213.62,
+      "above_ma20": false,
+      "volume_lots": 1789.8,
+      "volume_ma20_lots": 2366.4,
+      "volume_multiple": 0.76,
+      "price_change_20d_pct": -24.73,
+      "net_20d_lots": {
+        "foreign": 1027.8,
+        "trust": -594.6,
+        "dealer": -68.1
+      },
+      "margin_lots": {
+        "now": 3521,
+        "twenty_sessions_ago": 4686,
+        "change": -1165
+      },
+      "tdcc": {
+        "weeks": 51,
+        "first_week_label": "2025-08-15（星期五）",
+        "last_week_label": "2026-08-07（星期五）",
+        "top_tier_shares_first": 43222545,
+        "top_tier_shares_last": 50385123,
+        "top_tier_shares_change_pct": 16.57,
+        "top_tier_custody_pct_first": 42.36,
+        "top_tier_custody_pct_last": 42.72,
+        "top_tier_custody_pct_change": 0.36,
+        "total_shares_change_pct": 15.58,
+        "dilution_warning": "窗內總股數變動 +15.58%，千張絕對股數的變動不可單獨讀成集中度"
+      },
+      "conditions": {
+        "雙手同向淨買": false,
+        "雙手同向淨賣": false,
+        "外資單邊淨買": false,
+        "千張以上集中度上升": true,
+        "千張以上集中度下降": false,
+        "量能萎縮至均量六成以下": false,
+        "量能放大逾均量": false,
+        "股價未破 20 日低": true,
+        "融資減少": true
+      },
+      "verdict_rule_inputs": {},
+      "other_conditions_observed": {
+        "千張以上集中度上升": true,
+        "股價未破 20 日低": true,
+        "融資減少": true
+      },
+      "total_shares_stable": false,
+      "verdict": "不成立"
+    },
+    {
+      "code": "6862",
+      "name": "三集瑞-KY",
+      "close": 146.0,
+      "price_date_label": "2026-08-07（星期五）",
+      "ma20": 145.45,
+      "above_ma20": true,
+      "volume_lots": 133.8,
+      "volume_ma20_lots": 331.0,
+      "volume_multiple": 0.4,
+      "price_change_20d_pct": -19.56,
+      "net_20d_lots": {
+        "foreign": -49.6,
+        "trust": 0.0,
+        "dealer": -148.9
+      },
+      "margin_lots": {
+        "now": 928,
+        "twenty_sessions_ago": 1572,
+        "change": -644
+      },
+      "tdcc": {
+        "weeks": 51,
+        "first_week_label": "2025-08-15（星期五）",
+        "last_week_label": "2026-08-07（星期五）",
+        "top_tier_shares_first": 35265000,
+        "top_tier_shares_last": 34419000,
+        "top_tier_shares_change_pct": -2.4,
+        "top_tier_custody_pct_first": 70.53,
+        "top_tier_custody_pct_last": 68.83,
+        "top_tier_custody_pct_change": -1.7,
+        "total_shares_change_pct": 0.0,
+        "dilution_warning": null
+      },
+      "conditions": {
+        "雙手同向淨買": false,
+        "雙手同向淨賣": false,
+        "外資單邊淨買": false,
+        "千張以上集中度上升": false,
+        "千張以上集中度下降": true,
+        "量能萎縮至均量六成以下": true,
+        "量能放大逾均量": false,
+        "股價未破 20 日低": true,
+        "融資減少": true
+      },
+      "verdict_rule_inputs": {},
+      "other_conditions_observed": {
+        "千張以上集中度下降": true,
+        "量能萎縮至均量六成以下": true,
+        "股價未破 20 日低": true,
+        "融資減少": true
+      },
+      "total_shares_stable": true,
+      "verdict": "不成立"
+    },
+    {
+      "code": "3236",
+      "name": "千如",
+      "close": 40.9,
+      "price_date_label": "2026-08-07（星期五）",
+      "ma20": 44.97,
+      "above_ma20": false,
+      "volume_lots": 2136.9,
+      "volume_ma20_lots": 3933.1,
+      "volume_multiple": 0.54,
+      "price_change_20d_pct": -32.73,
+      "net_20d_lots": {
+        "foreign": 1525.7,
+        "trust": 0.0,
+        "dealer": -180.3
+      },
+      "margin_lots": {
+        "now": 3237,
+        "twenty_sessions_ago": 5290,
+        "change": -2053
+      },
+      "tdcc": {
+        "weeks": 51,
+        "first_week_label": "2025-08-15（星期五）",
+        "last_week_label": "2026-08-07（星期五）",
+        "top_tier_shares_first": 27555490,
+        "top_tier_shares_last": 28766350,
+        "top_tier_shares_change_pct": 4.39,
+        "top_tier_custody_pct_first": 26.24,
+        "top_tier_custody_pct_last": 27.39,
+        "top_tier_custody_pct_change": 1.15,
+        "total_shares_change_pct": 0.0,
+        "dilution_warning": null
+      },
+      "conditions": {
+        "雙手同向淨買": false,
+        "雙手同向淨賣": false,
+        "外資單邊淨買": true,
+        "千張以上集中度上升": true,
+        "千張以上集中度下降": false,
+        "量能萎縮至均量六成以下": true,
+        "量能放大逾均量": false,
+        "股價未破 20 日低": true,
+        "融資減少": true
+      },
+      "verdict_rule_inputs": {
+        "量能萎縮至均量六成以下": true,
+        "股價未破 20 日低": true
+      },
+      "other_conditions_observed": {
+        "外資單邊淨買": true,
+        "千張以上集中度上升": true,
+        "融資減少": true
+      },
+      "total_shares_stable": true,
+      "verdict": "換手／賣壓耗盡"
+    },
+    {
+      "code": "6155",
+      "name": "鈞寶",
+      "close": 53.3,
+      "price_date_label": "2026-08-07（星期五）",
+      "ma20": 57.47,
+      "above_ma20": false,
+      "volume_lots": 1067.9,
+      "volume_ma20_lots": 2076.0,
+      "volume_multiple": 0.51,
+      "price_change_20d_pct": -27.19,
+      "net_20d_lots": {
+        "foreign": 1234.1,
+        "trust": 195.0,
+        "dealer": 3.0
+      },
+      "margin_lots": {
+        "now": 2721,
+        "twenty_sessions_ago": 3905,
+        "change": -1184
+      },
+      "tdcc": {
+        "weeks": 51,
+        "first_week_label": "2025-08-15（星期五）",
+        "last_week_label": "2026-08-07（星期五）",
+        "top_tier_shares_first": 47887791,
+        "top_tier_shares_last": 43163523,
+        "top_tier_shares_change_pct": -9.87,
+        "top_tier_custody_pct_first": 54.53,
+        "top_tier_custody_pct_last": 49.03,
+        "top_tier_custody_pct_change": -5.5,
+        "total_shares_change_pct": 0.24,
+        "dilution_warning": null
+      },
+      "conditions": {
+        "雙手同向淨買": true,
+        "雙手同向淨賣": false,
+        "外資單邊淨買": false,
+        "千張以上集中度上升": false,
+        "千張以上集中度下降": true,
+        "量能萎縮至均量六成以下": true,
+        "量能放大逾均量": false,
+        "股價未破 20 日低": true,
+        "融資減少": true
+      },
+      "verdict_rule_inputs": {},
+      "other_conditions_observed": {
+        "雙手同向淨買": true,
+        "千張以上集中度下降": true,
+        "量能萎縮至均量六成以下": true,
+        "股價未破 20 日低": true,
+        "融資減少": true
+      },
+      "total_shares_stable": true,
+      "verdict": "不成立"
+    }
+  ]
+}
