@@ -9,11 +9,16 @@
   "verdict_rules": {
     "佈局": "外資與投信同向淨買 ＋ 千張以上集中度上升（絕對股數與佔比須同向）",
     "調節": "外資與投信同向淨賣 ＋ 千張以上集中度下降（絕對股數與佔比須同向）",
-    "換手／賣壓耗盡": "量能萎縮至均量六成以下 ＋ 股價未破 20 日低 ＋ 千張以上集中度未下降",
+    "外資承接式換手·賣壓耗盡待確認": "量能萎縮至均量六成以下 ＋ 股價未破 20 日低 ＋ 千張以上集中度未下降",
     "沖出": "量能放大逾均量 ＋ 20 日股價下跌 ＋ 融資減少",
     "不成立": "上述皆未同時滿足。**不給方向判定**，只列成立的個別條件"
   },
-  "concentration_caveat": "千張以上級距的**佔比**會被下層戶數變化帶著跑，所以本檔的集中度條件一律用絕對股數。這條是 6862 那份被獨立審查擋下過的過度推論，四檔一體適用",
+  "hands_note": "「雙手」＝外資與投信。自營**不進雙手判定**，但拆成自行買賣與避險兩欄輸出：自行買賣作為同向確認訊號，避險只列背景。上一版把自營整包排除並宣稱它「不具方向性」，獨立審查指出來源端本來就分得開，那個理由不成立",
+  "concentration_note": "集中度主指標為千張以上佔集保庫存比例（分母是庫存總數，不是下層戶數）；絕對股數作輔助，兩者須同向才認列。判定窗口與法人、價格、融資一致取最近 20 個交易日所涵蓋的集保週，51 週序列只列為長期結構背景，不進 verdict",
+  "known_limitations": [
+    "千張級距有門檻跳動：帳戶由 999 張跨到 1,001 張會讓整筆庫存跳進上層級距，不等於當週新增千張買盤；集保亦載明融資融券、借券、擔保品等專戶按專戶股數計算",
+    "verdict 目前是單標籤 if/elif，理論上可能有形狀被前面的分支搶先命中；四檔當前無重疊，但這不等於規則安全（獨立審查 P5，未解）"
+  ],
   "companies": [
     {
       "code": "3357",
@@ -29,7 +34,9 @@
       "net_20d_lots": {
         "foreign": 1027.8,
         "trust": -594.6,
-        "dealer": -68.1
+        "dealer": -68.1,
+        "dealer_proprietary": 33.9,
+        "dealer_hedge": -102.1
       },
       "margin_lots": {
         "now": 3521,
@@ -40,12 +47,12 @@
         "weeks": 51,
         "first_week_label": "2025-08-15（星期五）",
         "last_week_label": "2026-08-07（星期五）",
-        "top_tier_shares_first": 43222545,
+        "top_tier_shares_first": 50063524,
         "top_tier_shares_last": 50385123,
-        "top_tier_shares_change_pct": 16.57,
-        "top_tier_custody_pct_first": 42.36,
+        "top_tier_shares_change_pct": 0.64,
+        "top_tier_custody_pct_first": 42.52,
         "top_tier_custody_pct_last": 42.72,
-        "top_tier_custody_pct_change": 0.36,
+        "top_tier_custody_pct_change": 0.2,
         "total_shares_change_pct": 15.58,
         "dilution_warning": "窗內總股數變動 +15.58%，千張絕對股數的變動不可單獨讀成集中度"
       },
@@ -53,21 +60,24 @@
         "雙手同向淨買": false,
         "雙手同向淨賣": false,
         "外資單邊淨買": false,
-        "千張以上集中度上升": true,
+        "法人分歧": true,
+        "自營自行買賣同向確認": false,
+        "千張以上集中度上升": false,
         "千張以上集中度下降": false,
         "量能萎縮至均量六成以下": false,
         "量能放大逾均量": false,
         "股價未破 20 日低": true,
         "融資減少": true
       },
-      "verdict_rule_inputs": {},
+      "verdict_rule_inputs": {
+        "法人分歧": true
+      },
       "other_conditions_observed": {
-        "千張以上集中度上升": true,
         "股價未破 20 日低": true,
         "融資減少": true
       },
       "total_shares_stable": false,
-      "verdict": "不成立"
+      "verdict": "法人分歧"
     },
     {
       "code": "6862",
@@ -83,7 +93,9 @@
       "net_20d_lots": {
         "foreign": -49.6,
         "trust": 0.0,
-        "dealer": -148.9
+        "dealer": -148.9,
+        "dealer_proprietary": 0.0,
+        "dealer_hedge": -148.9
       },
       "margin_lots": {
         "now": 928,
@@ -94,12 +106,12 @@
         "weeks": 51,
         "first_week_label": "2025-08-15（星期五）",
         "last_week_label": "2026-08-07（星期五）",
-        "top_tier_shares_first": 35265000,
+        "top_tier_shares_first": 34401000,
         "top_tier_shares_last": 34419000,
-        "top_tier_shares_change_pct": -2.4,
-        "top_tier_custody_pct_first": 70.53,
+        "top_tier_shares_change_pct": 0.05,
+        "top_tier_custody_pct_first": 68.8,
         "top_tier_custody_pct_last": 68.83,
-        "top_tier_custody_pct_change": -1.7,
+        "top_tier_custody_pct_change": 0.03,
         "total_shares_change_pct": 0.0,
         "dilution_warning": null
       },
@@ -107,22 +119,24 @@
         "雙手同向淨買": false,
         "雙手同向淨賣": false,
         "外資單邊淨買": false,
+        "法人分歧": false,
+        "自營自行買賣同向確認": false,
         "千張以上集中度上升": false,
-        "千張以上集中度下降": true,
+        "千張以上集中度下降": false,
         "量能萎縮至均量六成以下": true,
         "量能放大逾均量": false,
         "股價未破 20 日低": true,
         "融資減少": true
       },
-      "verdict_rule_inputs": {},
-      "other_conditions_observed": {
-        "千張以上集中度下降": true,
+      "verdict_rule_inputs": {
         "量能萎縮至均量六成以下": true,
-        "股價未破 20 日低": true,
+        "股價未破 20 日低": true
+      },
+      "other_conditions_observed": {
         "融資減少": true
       },
       "total_shares_stable": true,
-      "verdict": "不成立"
+      "verdict": "外資承接式換手·賣壓耗盡待確認"
     },
     {
       "code": "3236",
@@ -138,7 +152,9 @@
       "net_20d_lots": {
         "foreign": 1525.7,
         "trust": 0.0,
-        "dealer": -180.3
+        "dealer": -180.3,
+        "dealer_proprietary": -4.0,
+        "dealer_hedge": -176.3
       },
       "margin_lots": {
         "now": 3237,
@@ -149,12 +165,12 @@
         "weeks": 51,
         "first_week_label": "2025-08-15（星期五）",
         "last_week_label": "2026-08-07（星期五）",
-        "top_tier_shares_first": 27555490,
+        "top_tier_shares_first": 27651503,
         "top_tier_shares_last": 28766350,
-        "top_tier_shares_change_pct": 4.39,
-        "top_tier_custody_pct_first": 26.24,
+        "top_tier_shares_change_pct": 4.03,
+        "top_tier_custody_pct_first": 26.33,
         "top_tier_custody_pct_last": 27.39,
-        "top_tier_custody_pct_change": 1.15,
+        "top_tier_custody_pct_change": 1.06,
         "total_shares_change_pct": 0.0,
         "dilution_warning": null
       },
@@ -162,6 +178,8 @@
         "雙手同向淨買": false,
         "雙手同向淨賣": false,
         "外資單邊淨買": true,
+        "法人分歧": false,
+        "自營自行買賣同向確認": false,
         "千張以上集中度上升": true,
         "千張以上集中度下降": false,
         "量能萎縮至均量六成以下": true,
@@ -179,7 +197,7 @@
         "融資減少": true
       },
       "total_shares_stable": true,
-      "verdict": "換手／賣壓耗盡"
+      "verdict": "外資承接式換手·賣壓耗盡待確認"
     },
     {
       "code": "6155",
@@ -195,7 +213,9 @@
       "net_20d_lots": {
         "foreign": 1234.1,
         "trust": 195.0,
-        "dealer": 3.0
+        "dealer": 3.0,
+        "dealer_proprietary": 14.0,
+        "dealer_hedge": -11.0
       },
       "margin_lots": {
         "now": 2721,
@@ -206,12 +226,12 @@
         "weeks": 51,
         "first_week_label": "2025-08-15（星期五）",
         "last_week_label": "2026-08-07（星期五）",
-        "top_tier_shares_first": 47887791,
+        "top_tier_shares_first": 43404523,
         "top_tier_shares_last": 43163523,
-        "top_tier_shares_change_pct": -9.87,
-        "top_tier_custody_pct_first": 54.53,
+        "top_tier_shares_change_pct": -0.56,
+        "top_tier_custody_pct_first": 49.3,
         "top_tier_custody_pct_last": 49.03,
-        "top_tier_custody_pct_change": -5.5,
+        "top_tier_custody_pct_change": -0.27,
         "total_shares_change_pct": 0.24,
         "dilution_warning": null
       },
@@ -219,23 +239,26 @@
         "雙手同向淨買": true,
         "雙手同向淨賣": false,
         "外資單邊淨買": false,
+        "法人分歧": false,
+        "自營自行買賣同向確認": true,
         "千張以上集中度上升": false,
-        "千張以上集中度下降": true,
+        "千張以上集中度下降": false,
         "量能萎縮至均量六成以下": true,
         "量能放大逾均量": false,
         "股價未破 20 日低": true,
         "融資減少": true
       },
-      "verdict_rule_inputs": {},
+      "verdict_rule_inputs": {
+        "量能萎縮至均量六成以下": true,
+        "股價未破 20 日低": true
+      },
       "other_conditions_observed": {
         "雙手同向淨買": true,
-        "千張以上集中度下降": true,
-        "量能萎縮至均量六成以下": true,
-        "股價未破 20 日低": true,
+        "自營自行買賣同向確認": true,
         "融資減少": true
       },
       "total_shares_stable": true,
-      "verdict": "不成立"
+      "verdict": "外資承接式換手·賣壓耗盡待確認"
     }
   ]
 }

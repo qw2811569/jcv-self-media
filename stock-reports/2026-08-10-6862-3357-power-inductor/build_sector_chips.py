@@ -32,11 +32,26 @@ WEEKDAY = "一二三四五六日"
 VERDICT_RULES = {
     "佈局": "外資與投信同向淨買 ＋ 千張以上集中度上升（絕對股數與佔比須同向）",
     "調節": "外資與投信同向淨賣 ＋ 千張以上集中度下降（絕對股數與佔比須同向）",
-    "換手／賣壓耗盡": "量能萎縮至均量六成以下 ＋ 股價未破 20 日低 ＋ 千張以上集中度未下降",
+    "外資承接式換手·賣壓耗盡待確認": "量能萎縮至均量六成以下 ＋ 股價未破 20 日低 ＋ 千張以上集中度未下降",
     "沖出": "量能放大逾均量 ＋ 20 日股價下跌 ＋ 融資減少",
     "不成立": "上述皆未同時滿足。**不給方向判定**，只列成立的個別條件",
 }
-HANDS_NOTE = "「雙手」＝外資與投信。自營不計入：它含避險部位，不具方向性，算進去會讓避險單被讀成佈局"
+HANDS_NOTE = (
+    "「雙手」＝外資與投信。自營**不進雙手判定**，但拆成自行買賣與避險兩欄輸出："
+    "自行買賣作為同向確認訊號，避險只列背景。上一版把自營整包排除並宣稱它「不具方向性」，"
+    "獨立審查指出來源端本來就分得開，那個理由不成立"
+)
+# 兩位獨立 reviewer 在集中度指標上意見相反，這裡是主筆的裁定：
+#   · A 主張用絕對股數，理由是佔比會被下層戶數帶著跑。
+#   · B 指出佔比的分母是**集保庫存總數**不是下層戶數，所以總庫存因增資或轉換變動時，
+#     正需要佔比才分得出「股數增加但集中度其實下降」。
+# 裁定採 B：概念上 B 對，A 的理由是錯的。但實作**同時要求絕對股數與佔比同向**，
+# 比單看佔比嚴格，因為級距門檻本身有跳動（P3），兩個指標互為防呆。
+CONCENTRATION_NOTE = (
+    "集中度主指標為千張以上佔集保庫存比例（分母是庫存總數，不是下層戶數）；"
+    "絕對股數作輔助，兩者須同向才認列。判定窗口與法人、價格、融資一致取最近 20 個交易日"
+    "所涵蓋的集保週，51 週序列只列為長期結構背景，不進 verdict"
+)
 
 
 def label(iso):
@@ -82,9 +97,11 @@ def analyse(code):
         net[d].get("Foreign_Investor", 0) + net[d].get("Foreign_Dealer_Self", 0) for d in window
     ) / 1000
     trust = sum(net[d].get("Investment_Trust", 0) for d in window) / 1000
-    dealer = sum(
-        net[d].get("Dealer_self", 0) + net[d].get("Dealer_Hedging", 0) for d in window
-    ) / 1000
+    # 獨立審查 P1：自營商本來就分「自行買賣」與「避險」兩欄，來源端可拆。
+    # 用「含避險所以整包沒有方向」把它整組排除，理由不成立。
+    dealer_prop = sum(net[d].get("Dealer_self", 0) for d in window) / 1000
+    dealer_hedge = sum(net[d].get("Dealer_Hedging", 0) for d in window) / 1000
+    dealer = dealer_prop + dealer_hedge
 
     margin_by_date = {row["date"]: row for row in margin}
     margin_dates = [d for d in dates[-21:] if d in margin_by_date]
@@ -95,8 +112,17 @@ def analyse(code):
     for row in weekly:
         by_week[row["date"]][row["level"]] = row
     weeks = sorted(by_week)
-    top_first = by_week[weeks[0]]["15"]["shares"]
-    top_last = by_week[weeks[-1]]["15"]["shares"]
+    # 獨立審查 P4：法人／價格／融資是 20 個交易日，集保卻拿 51 週比——臺慶科的
+    # +16.57% 可能幾個月前就發生完了，不能用來證明「本輪 20 日買盤正在集中」。
+    # 判定改用最接近 20 交易日首尾的兩個集保週；51 週序列只留作長期結構背景。
+    window_start = dates[-20]
+    recent_weeks = [w for w in weeks if w >= window_start] or weeks[-2:]
+    short_first_week, short_last_week = recent_weeks[0], recent_weeks[-1]
+    top_first = by_week[short_first_week]["15"]["shares"]
+    top_last = by_week[short_last_week]["15"]["shares"]
+    long_first = by_week[weeks[0]]["15"]["shares"]
+    long_last = by_week[weeks[-1]]["15"]["shares"]
+    long_change_pct = (long_last / long_first - 1) * 100 if long_first else 0.0
     top_change_pct = (top_last / top_first - 1) * 100 if top_first else 0.0
     # 獨立審查 P1：絕對股數也會被總股本變動（增減資、可轉債轉換）干擾，
     # 所以要先證明窗內總股數穩定，這個條件才讀得出集中度。不穩定就標出來。
@@ -106,13 +132,17 @@ def analyse(code):
     # 稀釋的股票（增資、可轉債轉換、員工認股）會讓千張級距的**絕對股數**跟著總股數一起長，
     # 看起來像大戶加碼。臺慶科 51 週內總股數 +15.58%，千張絕對股數 +16.57%——扣掉稀釋
     # 幾乎沒動。所以集中度條件改為**絕對股數與佔比必須同向**，兩者只要打架就判無法判讀。
-    top_pct_first = by_week[weeks[0]]["15"]["pct_of_custody"]
-    top_pct_last = by_week[weeks[-1]]["15"]["pct_of_custody"]
+    top_pct_first = by_week[short_first_week]["15"]["pct_of_custody"]
+    top_pct_last = by_week[short_last_week]["15"]["pct_of_custody"]
     top_pct_change = top_pct_last - top_pct_first
 
     price_change_20 = (closes[-1] / closes[-21] - 1) * 100 if len(closes) > 21 else None
-    low_20 = min(closes[-20:])
-    not_breaking_low = closes[-1] > low_20
+    # 獨立審查 P6：原本寫 closes[-1] > min(closes[-20:])，把**當日**納入比較基準，
+    # 只有當日剛好是區間最低才會 False——四檔全 true 就是這樣來的，近乎恆真。
+    # 改為用最低價、且基準區間排除當日。
+    lows = [row["min"] for row in prices]
+    prior_low_20 = min(lows[-21:-1])
+    not_breaking_low = lows[-1] >= prior_low_20
 
     # 判定：逐條件輸出真值，不只給一個結論詞。
     # 「雙手」定義為**外資與投信**，不含自營——自營含避險部位，本來就不具方向性，
@@ -121,6 +151,12 @@ def analyse(code):
         "雙手同向淨買": bool(foreign > 0 and trust > 0),
         "雙手同向淨賣": bool(foreign < 0 and trust < 0),
         "外資單邊淨買": bool(foreign > 0 and trust == 0),
+        # 獨立審查 P7：外資買、投信賣不是「沒有形狀」，它是法人分歧
+        "法人分歧": bool((foreign > 0 > trust) or (foreign < 0 < trust)),
+        "自營自行買賣同向確認": bool(
+            (foreign > 0 and trust > 0 and dealer_prop > 0)
+            or (foreign < 0 and trust < 0 and dealer_prop < 0)
+        ),
         "千張以上集中度上升": bool(top_change_pct > 0.5 and top_pct_change > 0.3),
         "千張以上集中度下降": bool(top_change_pct < -0.5 and top_pct_change < -0.3),
         "量能萎縮至均量六成以下": bool((volume_multiple or 1) < 0.6),
@@ -134,20 +170,23 @@ def analyse(code):
     elif conditions["雙手同向淨賣"] and conditions["千張以上集中度下降"]:
         verdict = "調節"
     elif conditions["量能萎縮至均量六成以下"] and conditions["股價未破 20 日低"] and not conditions["千張以上集中度下降"]:
-        verdict = "換手／賣壓耗盡"
+        verdict = "外資承接式換手·賣壓耗盡待確認"
     elif conditions["量能放大逾均量"] and (price_change_20 or 0) < 0 and conditions["融資減少"]:
         verdict = "沖出"
+    elif conditions["法人分歧"]:
+        verdict = "法人分歧"
     else:
-        verdict = "不成立"
+        verdict = "未命中既有模型"
 
     # 獨立審查 P0：上一版把所有成立條件混在同一句 reason 裡，讀起來像它們都是判定依據。
     # 現在明確分成「該 verdict 規則實際用到的條件」與「其他觀察到的條件」。
     rule_inputs = {
         "佈局": ["雙手同向淨買", "千張以上集中度上升"],
         "調節": ["雙手同向淨賣", "千張以上集中度下降"],
-        "換手／賣壓耗盡": ["量能萎縮至均量六成以下", "股價未破 20 日低"],
+        "外資承接式換手·賣壓耗盡待確認": ["量能萎縮至均量六成以下", "股價未破 20 日低"],
         "沖出": ["量能放大逾均量", "融資減少"],
-        "不成立": [],
+        "未命中既有模型": [],
+        "法人分歧": ["法人分歧"],
     }[verdict]
     used = {name: conditions[name] for name in rule_inputs}
     others = {name: value for name, value in conditions.items() if value and name not in rule_inputs}
@@ -167,6 +206,8 @@ def analyse(code):
             "foreign": round(foreign, 1),
             "trust": round(trust, 1),
             "dealer": round(dealer, 1),
+            "dealer_proprietary": round(dealer_prop, 1),
+            "dealer_hedge": round(dealer_hedge, 1),
         },
         "margin_lots": {"now": margin_now, "twenty_sessions_ago": margin_then,
                         "change": margin_now - margin_then},
@@ -205,10 +246,14 @@ def main() -> int:
             "tdcc": "股，不換算；集中度一律用絕對股數判讀，不用佔比",
         },
         "verdict_rules": VERDICT_RULES,
-        "concentration_caveat": (
-            "千張以上級距的**佔比**會被下層戶數變化帶著跑，所以本檔的集中度條件一律用"
-            "絕對股數。這條是 6862 那份被獨立審查擋下過的過度推論，四檔一體適用"
-        ),
+        "hands_note": HANDS_NOTE,
+        "concentration_note": CONCENTRATION_NOTE,
+        "known_limitations": [
+            "千張級距有門檻跳動：帳戶由 999 張跨到 1,001 張會讓整筆庫存跳進上層級距，"
+            "不等於當週新增千張買盤；集保亦載明融資融券、借券、擔保品等專戶按專戶股數計算",
+            "verdict 目前是單標籤 if/elif，理論上可能有形狀被前面的分支搶先命中；"
+            "四檔當前無重疊，但這不等於規則安全（獨立審查 P5，未解）",
+        ],
         "companies": rows,
     }
     OUTPUT.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
