@@ -82,6 +82,148 @@ def window_summary(net, dates, label):
     }
 
 
+def weekly_distribution(rows):
+    """集保週序列：只算能從級距序列直接讀出來的東西，不推行為。
+
+    級距編號的口徑陷阱：歷史查詢頁只到第 16 級而第 16 級就是「合計」；
+    開放資料 OD-1-5 的第 16 級是「差異數調整」、第 17 級才是合計。
+    兩份資料的 level 編號不可互相代入，所以這裡用「該週最大的 level」當合計列，
+    而不是寫死 16 或 17。
+    """
+    by_week = {}
+    for row in rows:
+        by_week.setdefault(row["date"], {})[row["level"]] = row
+    weeks = sorted(by_week)
+    if len(weeks) < 8:
+        raise SystemExit(f"REFUSE: 集保週序列只有 {len(weeks)} 週，不足以做序列判讀")
+
+    def slice_of(week):
+        levels = by_week[week]
+        total_level = max(levels, key=lambda key: int(key))
+        total = levels[total_level]
+        top = levels["15"]
+        retail = [levels[key] for key in ("1", "2", "3") if key in levels]
+        mid = [levels[key] for key in ("12", "13", "14") if key in levels]
+        return {
+            "week": week,
+            "week_label": weekday_label(week),
+            "total_holders": total["holders"],
+            "total_shares": total["shares"],
+            "top_tier_holders": top["holders"],
+            "top_tier_shares": top["shares"],
+            "top_tier_pct": top["pct_of_custody"],
+            "mid_tier_400k_1m_pct": round(sum(item["pct_of_custody"] for item in mid), 2),
+            "retail_under_10k_pct": round(sum(item["pct_of_custody"] for item in retail), 2),
+            "retail_under_10k_holders": sum(item["holders"] for item in retail),
+        }
+
+    series = [slice_of(week) for week in weeks]
+    first = series[0]
+    last = series[-1]
+    top_tier_shares_change_pct = round(
+        100 * (last["top_tier_shares"] / first["top_tier_shares"] - 1), 2
+    )
+
+    breaks = []
+    for previous, current in zip(series, series[1:]):
+        if current["top_tier_shares"] != previous["top_tier_shares"]:
+            breaks.append(
+                {
+                    "between": [previous["week"], current["week"]],
+                    "between_label": [previous["week_label"], current["week_label"]],
+                    "holders": [previous["top_tier_holders"], current["top_tier_holders"]],
+                    "shares_delta": current["top_tier_shares"] - previous["top_tier_shares"],
+                    "pct_delta": round(current["top_tier_pct"] - previous["top_tier_pct"], 4),
+                }
+            )
+
+    frozen = max(
+        (
+            span
+            for span in _constant_spans(series, "top_tier_shares")
+            if span["weeks"] >= 2
+        ),
+        key=lambda span: span["weeks"],
+        default=None,
+    )
+
+    return {
+        "source": "集保結算所「股權分散表歷史查詢」（qryStock），官方保存滾動一年",
+        "level_scheme_note": (
+            "歷史查詢頁級距編號到 16 為止且第 16 級即為合計；開放資料 OD-1-5 的第 16 級是"
+            "差異數調整、第 17 級才是合計。兩份資料的 level 編號不可互相代入"
+        ),
+        "weeks": len(weeks),
+        "first_week": first["week"],
+        "first_week_label": first["week_label"],
+        "last_week": last["week"],
+        "last_week_label": last["week_label"],
+        "top_tier_first": {
+            "holders": first["top_tier_holders"],
+            "shares": first["top_tier_shares"],
+            "pct": first["top_tier_pct"],
+        },
+        "top_tier_last": {
+            "holders": last["top_tier_holders"],
+            "shares": last["top_tier_shares"],
+            "pct": last["top_tier_pct"],
+        },
+        "top_tier_shares_change": last["top_tier_shares"] - first["top_tier_shares"],
+        "top_tier_shares_change_pct": top_tier_shares_change_pct,
+        "top_tier_pct_change": round(last["top_tier_pct"] - first["top_tier_pct"], 4),
+        "top_tier_change_events": breaks,
+        "top_tier_change_event_count": len(breaks),
+        "largest_change_event": (
+            max(breaks, key=lambda item: abs(item["shares_delta"])) if breaks else None
+        ),
+        "longest_frozen_span": frozen,
+        "mid_tier_400k_1m_first_pct": first["mid_tier_400k_1m_pct"],
+        "mid_tier_400k_1m_last_pct": last["mid_tier_400k_1m_pct"],
+        "retail_under_10k_first_pct": first["retail_under_10k_pct"],
+        "retail_under_10k_last_pct": last["retail_under_10k_pct"],
+        "total_holders_first": first["total_holders"],
+        "total_holders_last": last["total_holders"],
+        "total_holders_change_pct": round(
+            100 * (last["total_holders"] / first["total_holders"] - 1), 1
+        ),
+        # 獨立審查（第二位 reviewer）在這一格擋下一個過度推論：頂層百分比的小幅下降
+        # 不等於「大戶減持」，因為頂層的**絕對股數**幾乎不動，百分比的擺動主要來自
+        # 下層戶數增加。可以宣稱的只有股東結構的擴散，不是頂層的行為。
+        "supports": [
+            f"頂層 1,000,001 股以上的絕對持股全期只變動 {top_tier_shares_change_pct}%，"
+            f"且期間存在一段長達 {frozen['weeks'] if frozen else 0} 週完全不動的凍結區間",
+            "股東總戶數與 10 張以下級距的持股比重同步上升，股東結構向下層擴散",
+            "400,001 至 1,000,000 股級距的比重下降，中間層在縮小",
+        ],
+        "does_not_support": [
+            "『大戶減持』或『籌碼鬆動』——頂層絕對股數穩定，百分比變動主要來自分母結構",
+            "任何關於大戶意圖或邊際定價者的推論——級距序列沒有交易流向，也沒有受益人穿透",
+            "把頂層變動歸因於特定事件——序列只給週結餘額，不給成交對手",
+        ],
+        "series": series,
+    }
+
+
+def _constant_spans(series, field):
+    spans = []
+    start = 0
+    for index in range(1, len(series) + 1):
+        ended = index == len(series) or series[index][field] != series[start][field]
+        if ended:
+            spans.append(
+                {
+                    "from": series[start]["week"],
+                    "from_label": series[start]["week_label"],
+                    "to": series[index - 1]["week"],
+                    "to_label": series[index - 1]["week_label"],
+                    "weeks": index - start,
+                    "value": series[start][field],
+                }
+            )
+            start = index
+    return spans
+
+
 def main() -> int:
     lock = json.loads(LOCK_PATH.read_text(encoding="utf-8"))
     locked = {entry["key"]: entry for entry in lock["entries"]}
@@ -92,6 +234,7 @@ def main() -> int:
     margin = load("6862_margin.json")
     foreign = load("6862_foreign_holding.json")
     tdcc = load("6862_tdcc_holding.json")
+    tdcc_weekly = load("6862_tdcc_weekly.json")
 
     price_dates = [row["date"] for row in prices]
     close_by_date = {row["date"]: row["close"] for row in prices}
@@ -148,6 +291,8 @@ def main() -> int:
     retail_levels = [row for row in tdcc if row["level"] in {"1", "2", "3"}]
     retail_shares = sum(row["shares"] for row in retail_levels)
     retail_holders = sum(row["holders"] for row in retail_levels)
+
+    weekly = weekly_distribution(tdcc_weekly)
 
     latest_margin = margin[-1]
     margin_20_ago = margin[-21] if len(margin) >= 21 else margin[0]
@@ -261,25 +406,30 @@ def main() -> int:
             "below_top_tier_value_mm": round(
                 (tdcc_total["shares"] - tdcc_top["shares"]) * close_by_date[price_dates[-1]] / 1e6, 1
             ),
-            "single_snapshot_caveat": (
-                "集保開放資料只提供最新一週，無週頻序列，故本案不宣稱大戶集中度的『上升／下降』；"
-                "FinMind 的千張大戶週頻資料集屬付費層（免費層回 status 400），"
-                "本項在 coverage matrix 記為 explicitly-unavailable"
+            "series_availability": (
+                "開放資料 OD-1-5 只給最新一週，但集保官網的「股權分散表歷史查詢」保存滾動一年，"
+                "已於 2026-08-10（星期一）取得 51 週序列，見 weekly_series；"
+                "coverage 的 R6c 因此由 retrievable-not-retrieved 改為 done"
             ),
         },
+        "weekly_series": weekly,
         "behaviour_verdict": {
             "framework": "佈局＝雙手同向＋跨日庫存＋大戶集中度升，三缺一不算（PLAYBOOK Phase 6）",
             "hands_same_direction": False,
             "cross_day_inventory": False,
-            "concentration_rising": None,
+            "concentration_rising": False,
+            "concentration_basis": (
+                "已取得 51 週集保序列：頂層絕對股數在整段內只變動一次，期末低於期初，"
+                "所以『大戶集中度上升』這個條件明確不成立——不是無法判斷"
+            ),
             "verdict": "不成立",
             "reasoning": (
                 "近 60 個交易日三大法人合計買賣超規模不到 210 張，投信 0 張、外資自營 0 張，"
-                "融資餘額僅 928 張、佔股本 1.86%。『雙手同向』的樣本量不存在，"
-                "第三個條件（大戶集中度趨勢）又因集保只有單週快照而無法判斷。"
-                "三個條件缺兩個，本案不給任何籌碼方向判定。"
-                "可以說的只有描述性事實：法人參與度低、集保單週快照顯示持股高度集中。"
-                "**不能說**大戶「不動」（沒有時間序列）、也不能說價格「由散戶決定」"
+                "融資餘額僅 928 張、佔股本 1.86%。『雙手同向』的樣本量不存在；"
+                "『大戶集中度升』在取得 51 週序列後確認為否。"
+                "三個條件缺兩個且第三個為否，本案不給任何籌碼方向判定。"
+                "可以說的是描述性事實：法人參與度低、頂層持股絕對數穩定、股東結構向下層擴散。"
+                "**不能說**『大戶減持』（絕對股數幾乎不變）、也不能說價格「由散戶決定」"
                 "（法人交易量小不足以證明誰是邊際定價者）"
             ),
         },

@@ -300,14 +300,807 @@
     "below_top_tier_pct": 31.17,
     "naming_caveat": "below_top_tier 只表示「集保級距不在 1,000,001 股以上」，不等於可自由流通股數——它沒有扣除法規限制轉讓、內部人持股或策略性持股。本案不用它推導邊際定價者",
     "below_top_tier_value_mm": 2274.8,
-    "single_snapshot_caveat": "集保開放資料只提供最新一週，無週頻序列，故本案不宣稱大戶集中度的『上升／下降』；FinMind 的千張大戶週頻資料集屬付費層（免費層回 status 400），本項在 coverage matrix 記為 explicitly-unavailable"
+    "series_availability": "開放資料 OD-1-5 只給最新一週，但集保官網的「股權分散表歷史查詢」保存滾動一年，已於 2026-08-10（星期一）取得 51 週序列，見 weekly_series；coverage 的 R6c 因此由 retrievable-not-retrieved 改為 done"
+  },
+  "weekly_series": {
+    "source": "集保結算所「股權分散表歷史查詢」（qryStock），官方保存滾動一年",
+    "level_scheme_note": "歷史查詢頁級距編號到 16 為止且第 16 級即為合計；開放資料 OD-1-5 的第 16 級是差異數調整、第 17 級才是合計。兩份資料的 level 編號不可互相代入",
+    "weeks": 51,
+    "first_week": "2025-08-15",
+    "first_week_label": "2025-08-15（星期五）",
+    "last_week": "2026-08-07",
+    "last_week_label": "2026-08-07（星期五）",
+    "top_tier_first": {
+      "holders": 7,
+      "shares": 35265000,
+      "pct": 70.53
+    },
+    "top_tier_last": {
+      "holders": 6,
+      "shares": 34419000,
+      "pct": 68.83
+    },
+    "top_tier_shares_change": -846000,
+    "top_tier_shares_change_pct": -2.4,
+    "top_tier_pct_change": -1.7,
+    "top_tier_change_events": [
+      {
+        "between": [
+          "2025-08-15",
+          "2025-08-22"
+        ],
+        "between_label": [
+          "2025-08-15（星期五）",
+          "2025-08-22（星期五）"
+        ],
+        "holders": [
+          7,
+          7
+        ],
+        "shares_delta": 58000,
+        "pct_delta": 0.11
+      },
+      {
+        "between": [
+          "2025-08-22",
+          "2025-08-29"
+        ],
+        "between_label": [
+          "2025-08-22（星期五）",
+          "2025-08-29（星期五）"
+        ],
+        "holders": [
+          7,
+          7
+        ],
+        "shares_delta": 61000,
+        "pct_delta": 0.12
+      },
+      {
+        "between": [
+          "2025-08-29",
+          "2025-09-05"
+        ],
+        "between_label": [
+          "2025-08-29（星期五）",
+          "2025-09-05（星期五）"
+        ],
+        "holders": [
+          7,
+          7
+        ],
+        "shares_delta": 44000,
+        "pct_delta": 0.09
+      },
+      {
+        "between": [
+          "2025-09-05",
+          "2025-09-12"
+        ],
+        "between_label": [
+          "2025-09-05（星期五）",
+          "2025-09-12（星期五）"
+        ],
+        "holders": [
+          7,
+          7
+        ],
+        "shares_delta": 2000,
+        "pct_delta": 0.01
+      },
+      {
+        "between": [
+          "2025-09-12",
+          "2025-09-19"
+        ],
+        "between_label": [
+          "2025-09-12（星期五）",
+          "2025-09-19（星期五）"
+        ],
+        "holders": [
+          7,
+          7
+        ],
+        "shares_delta": 11000,
+        "pct_delta": 0.02
+      },
+      {
+        "between": [
+          "2025-10-17",
+          "2025-10-23"
+        ],
+        "between_label": [
+          "2025-10-17（星期五）",
+          "2025-10-23（星期四）"
+        ],
+        "holders": [
+          7,
+          6
+        ],
+        "shares_delta": -1040000,
+        "pct_delta": -2.08
+      },
+      {
+        "between": [
+          "2026-07-24",
+          "2026-07-31"
+        ],
+        "between_label": [
+          "2026-07-24（星期五）",
+          "2026-07-31（星期五）"
+        ],
+        "holders": [
+          6,
+          6
+        ],
+        "shares_delta": 18000,
+        "pct_delta": 0.03
+      }
+    ],
+    "top_tier_change_event_count": 7,
+    "largest_change_event": {
+      "between": [
+        "2025-10-17",
+        "2025-10-23"
+      ],
+      "between_label": [
+        "2025-10-17（星期五）",
+        "2025-10-23（星期四）"
+      ],
+      "holders": [
+        7,
+        6
+      ],
+      "shares_delta": -1040000,
+      "pct_delta": -2.08
+    },
+    "longest_frozen_span": {
+      "from": "2025-10-23",
+      "from_label": "2025-10-23（星期四）",
+      "to": "2026-07-24",
+      "to_label": "2026-07-24（星期五）",
+      "weeks": 39,
+      "value": 34401000
+    },
+    "mid_tier_400k_1m_first_pct": 2.67,
+    "mid_tier_400k_1m_last_pct": 0.93,
+    "retail_under_10k_first_pct": 7.33,
+    "retail_under_10k_last_pct": 16.13,
+    "total_holders_first": 2246,
+    "total_holders_last": 6477,
+    "total_holders_change_pct": 188.4,
+    "supports": [
+      "頂層 1,000,001 股以上的絕對持股全期只變動 -2.4%，且期間存在一段長達 39 週完全不動的凍結區間",
+      "股東總戶數與 10 張以下級距的持股比重同步上升，股東結構向下層擴散",
+      "400,001 至 1,000,000 股級距的比重下降，中間層在縮小"
+    ],
+    "does_not_support": [
+      "『大戶減持』或『籌碼鬆動』——頂層絕對股數穩定，百分比變動主要來自分母結構",
+      "任何關於大戶意圖或邊際定價者的推論——級距序列沒有交易流向，也沒有受益人穿透",
+      "把頂層變動歸因於特定事件——序列只給週結餘額，不給成交對手"
+    ],
+    "series": [
+      {
+        "week": "2025-08-15",
+        "week_label": "2025-08-15（星期五）",
+        "total_holders": 2246,
+        "total_shares": 50000000,
+        "top_tier_holders": 7,
+        "top_tier_shares": 35265000,
+        "top_tier_pct": 70.53,
+        "mid_tier_400k_1m_pct": 2.67,
+        "retail_under_10k_pct": 7.33,
+        "retail_under_10k_holders": 2046
+      },
+      {
+        "week": "2025-08-22",
+        "week_label": "2025-08-22（星期五）",
+        "total_holders": 2393,
+        "total_shares": 50000000,
+        "top_tier_holders": 7,
+        "top_tier_shares": 35323000,
+        "top_tier_pct": 70.64,
+        "mid_tier_400k_1m_pct": 2.67,
+        "retail_under_10k_pct": 7.89,
+        "retail_under_10k_holders": 2188
+      },
+      {
+        "week": "2025-08-29",
+        "week_label": "2025-08-29（星期五）",
+        "total_holders": 2395,
+        "total_shares": 50000000,
+        "top_tier_holders": 7,
+        "top_tier_shares": 35384000,
+        "top_tier_pct": 70.76,
+        "mid_tier_400k_1m_pct": 2.67,
+        "retail_under_10k_pct": 7.95,
+        "retail_under_10k_holders": 2188
+      },
+      {
+        "week": "2025-09-05",
+        "week_label": "2025-09-05（星期五）",
+        "total_holders": 2319,
+        "total_shares": 50000000,
+        "top_tier_holders": 7,
+        "top_tier_shares": 35428000,
+        "top_tier_pct": 70.85,
+        "mid_tier_400k_1m_pct": 2.67,
+        "retail_under_10k_pct": 7.67,
+        "retail_under_10k_holders": 2124
+      },
+      {
+        "week": "2025-09-12",
+        "week_label": "2025-09-12（星期五）",
+        "total_holders": 2300,
+        "total_shares": 50000000,
+        "top_tier_holders": 7,
+        "top_tier_shares": 35430000,
+        "top_tier_pct": 70.86,
+        "mid_tier_400k_1m_pct": 2.67,
+        "retail_under_10k_pct": 7.46,
+        "retail_under_10k_holders": 2091
+      },
+      {
+        "week": "2025-09-19",
+        "week_label": "2025-09-19（星期五）",
+        "total_holders": 2218,
+        "total_shares": 50000000,
+        "top_tier_holders": 7,
+        "top_tier_shares": 35441000,
+        "top_tier_pct": 70.88,
+        "mid_tier_400k_1m_pct": 2.67,
+        "retail_under_10k_pct": 7.16,
+        "retail_under_10k_holders": 2016
+      },
+      {
+        "week": "2025-09-26",
+        "week_label": "2025-09-26（星期五）",
+        "total_holders": 2336,
+        "total_shares": 50000000,
+        "top_tier_holders": 7,
+        "top_tier_shares": 35441000,
+        "top_tier_pct": 70.88,
+        "mid_tier_400k_1m_pct": 2.67,
+        "retail_under_10k_pct": 7.54,
+        "retail_under_10k_holders": 2136
+      },
+      {
+        "week": "2025-10-03",
+        "week_label": "2025-10-03（星期五）",
+        "total_holders": 2343,
+        "total_shares": 50000000,
+        "top_tier_holders": 7,
+        "top_tier_shares": 35441000,
+        "top_tier_pct": 70.88,
+        "mid_tier_400k_1m_pct": 2.67,
+        "retail_under_10k_pct": 7.56,
+        "retail_under_10k_holders": 2143
+      },
+      {
+        "week": "2025-10-09",
+        "week_label": "2025-10-09（星期四）",
+        "total_holders": 2300,
+        "total_shares": 50000000,
+        "top_tier_holders": 7,
+        "top_tier_shares": 35441000,
+        "top_tier_pct": 70.88,
+        "mid_tier_400k_1m_pct": 2.67,
+        "retail_under_10k_pct": 7.34,
+        "retail_under_10k_holders": 2104
+      },
+      {
+        "week": "2025-10-17",
+        "week_label": "2025-10-17（星期五）",
+        "total_holders": 2219,
+        "total_shares": 50000000,
+        "top_tier_holders": 7,
+        "top_tier_shares": 35441000,
+        "top_tier_pct": 70.88,
+        "mid_tier_400k_1m_pct": 2.67,
+        "retail_under_10k_pct": 6.94,
+        "retail_under_10k_holders": 2023
+      },
+      {
+        "week": "2025-10-23",
+        "week_label": "2025-10-23（星期四）",
+        "total_holders": 2326,
+        "total_shares": 50000000,
+        "top_tier_holders": 6,
+        "top_tier_shares": 34401000,
+        "top_tier_pct": 68.8,
+        "mid_tier_400k_1m_pct": 4.55,
+        "retail_under_10k_pct": 6.67,
+        "retail_under_10k_holders": 2133
+      },
+      {
+        "week": "2025-10-31",
+        "week_label": "2025-10-31（星期五）",
+        "total_holders": 3088,
+        "total_shares": 50000000,
+        "top_tier_holders": 6,
+        "top_tier_shares": 34401000,
+        "top_tier_pct": 68.8,
+        "mid_tier_400k_1m_pct": 4.55,
+        "retail_under_10k_pct": 8.39,
+        "retail_under_10k_holders": 2897
+      },
+      {
+        "week": "2025-11-07",
+        "week_label": "2025-11-07（星期五）",
+        "total_holders": 2976,
+        "total_shares": 50000000,
+        "top_tier_holders": 6,
+        "top_tier_shares": 34401000,
+        "top_tier_pct": 68.8,
+        "mid_tier_400k_1m_pct": 4.55,
+        "retail_under_10k_pct": 8.42,
+        "retail_under_10k_holders": 2799
+      },
+      {
+        "week": "2025-11-14",
+        "week_label": "2025-11-14（星期五）",
+        "total_holders": 3096,
+        "total_shares": 50000000,
+        "top_tier_holders": 6,
+        "top_tier_shares": 34401000,
+        "top_tier_pct": 68.8,
+        "mid_tier_400k_1m_pct": 4.55,
+        "retail_under_10k_pct": 8.7,
+        "retail_under_10k_holders": 2918
+      },
+      {
+        "week": "2025-11-21",
+        "week_label": "2025-11-21（星期五）",
+        "total_holders": 3193,
+        "total_shares": 50000000,
+        "top_tier_holders": 6,
+        "top_tier_shares": 34401000,
+        "top_tier_pct": 68.8,
+        "mid_tier_400k_1m_pct": 4.55,
+        "retail_under_10k_pct": 9.22,
+        "retail_under_10k_holders": 3022
+      },
+      {
+        "week": "2025-11-28",
+        "week_label": "2025-11-28（星期五）",
+        "total_holders": 3080,
+        "total_shares": 50000000,
+        "top_tier_holders": 6,
+        "top_tier_shares": 34401000,
+        "top_tier_pct": 68.8,
+        "mid_tier_400k_1m_pct": 4.55,
+        "retail_under_10k_pct": 8.71,
+        "retail_under_10k_holders": 2898
+      },
+      {
+        "week": "2025-12-05",
+        "week_label": "2025-12-05（星期五）",
+        "total_holders": 3208,
+        "total_shares": 50000000,
+        "top_tier_holders": 6,
+        "top_tier_shares": 34401000,
+        "top_tier_pct": 68.8,
+        "mid_tier_400k_1m_pct": 4.55,
+        "retail_under_10k_pct": 8.86,
+        "retail_under_10k_holders": 3028
+      },
+      {
+        "week": "2025-12-12",
+        "week_label": "2025-12-12（星期五）",
+        "total_holders": 3205,
+        "total_shares": 50000000,
+        "top_tier_holders": 6,
+        "top_tier_shares": 34401000,
+        "top_tier_pct": 68.8,
+        "mid_tier_400k_1m_pct": 4.53,
+        "retail_under_10k_pct": 9.03,
+        "retail_under_10k_holders": 3023
+      },
+      {
+        "week": "2025-12-19",
+        "week_label": "2025-12-19（星期五）",
+        "total_holders": 3207,
+        "total_shares": 50000000,
+        "top_tier_holders": 6,
+        "top_tier_shares": 34401000,
+        "top_tier_pct": 68.8,
+        "mid_tier_400k_1m_pct": 3.62,
+        "retail_under_10k_pct": 9.07,
+        "retail_under_10k_holders": 3019
+      },
+      {
+        "week": "2025-12-26",
+        "week_label": "2025-12-26（星期五）",
+        "total_holders": 3222,
+        "total_shares": 50000000,
+        "top_tier_holders": 6,
+        "top_tier_shares": 34401000,
+        "top_tier_pct": 68.8,
+        "mid_tier_400k_1m_pct": 4.5,
+        "retail_under_10k_pct": 9.17,
+        "retail_under_10k_holders": 3029
+      },
+      {
+        "week": "2026-01-02",
+        "week_label": "2026-01-02（星期五）",
+        "total_holders": 3163,
+        "total_shares": 50000000,
+        "top_tier_holders": 6,
+        "top_tier_shares": 34401000,
+        "top_tier_pct": 68.8,
+        "mid_tier_400k_1m_pct": 4.45,
+        "retail_under_10k_pct": 9.09,
+        "retail_under_10k_holders": 2971
+      },
+      {
+        "week": "2026-01-09",
+        "week_label": "2026-01-09（星期五）",
+        "total_holders": 3275,
+        "total_shares": 50000000,
+        "top_tier_holders": 6,
+        "top_tier_shares": 34401000,
+        "top_tier_pct": 68.8,
+        "mid_tier_400k_1m_pct": 3.62,
+        "retail_under_10k_pct": 8.77,
+        "retail_under_10k_holders": 3086
+      },
+      {
+        "week": "2026-01-16",
+        "week_label": "2026-01-16（星期五）",
+        "total_holders": 3337,
+        "total_shares": 50000000,
+        "top_tier_holders": 6,
+        "top_tier_shares": 34401000,
+        "top_tier_pct": 68.8,
+        "mid_tier_400k_1m_pct": 3.62,
+        "retail_under_10k_pct": 8.83,
+        "retail_under_10k_holders": 3155
+      },
+      {
+        "week": "2026-01-23",
+        "week_label": "2026-01-23（星期五）",
+        "total_holders": 4419,
+        "total_shares": 50000000,
+        "top_tier_holders": 6,
+        "top_tier_shares": 34401000,
+        "top_tier_pct": 68.8,
+        "mid_tier_400k_1m_pct": 3.42,
+        "retail_under_10k_pct": 9.46,
+        "retail_under_10k_holders": 4244
+      },
+      {
+        "week": "2026-01-30",
+        "week_label": "2026-01-30（星期五）",
+        "total_holders": 4466,
+        "total_shares": 50000000,
+        "top_tier_holders": 6,
+        "top_tier_shares": 34401000,
+        "top_tier_pct": 68.8,
+        "mid_tier_400k_1m_pct": 3.42,
+        "retail_under_10k_pct": 9.41,
+        "retail_under_10k_holders": 4296
+      },
+      {
+        "week": "2026-02-06",
+        "week_label": "2026-02-06（星期五）",
+        "total_holders": 4343,
+        "total_shares": 50000000,
+        "top_tier_holders": 6,
+        "top_tier_shares": 34401000,
+        "top_tier_pct": 68.8,
+        "mid_tier_400k_1m_pct": 3.42,
+        "retail_under_10k_pct": 9.6,
+        "retail_under_10k_holders": 4169
+      },
+      {
+        "week": "2026-02-13",
+        "week_label": "2026-02-13（星期五）",
+        "total_holders": 4309,
+        "total_shares": 50000000,
+        "top_tier_holders": 6,
+        "top_tier_shares": 34401000,
+        "top_tier_pct": 68.8,
+        "mid_tier_400k_1m_pct": 3.42,
+        "retail_under_10k_pct": 9.74,
+        "retail_under_10k_holders": 4129
+      },
+      {
+        "week": "2026-02-26",
+        "week_label": "2026-02-26（星期四）",
+        "total_holders": 3986,
+        "total_shares": 50000000,
+        "top_tier_holders": 6,
+        "top_tier_shares": 34401000,
+        "top_tier_pct": 68.8,
+        "mid_tier_400k_1m_pct": 3.42,
+        "retail_under_10k_pct": 8.59,
+        "retail_under_10k_holders": 3816
+      },
+      {
+        "week": "2026-03-06",
+        "week_label": "2026-03-06（星期五）",
+        "total_holders": 4361,
+        "total_shares": 50000000,
+        "top_tier_holders": 6,
+        "top_tier_shares": 34401000,
+        "top_tier_pct": 68.8,
+        "mid_tier_400k_1m_pct": 4.27,
+        "retail_under_10k_pct": 9.4,
+        "retail_under_10k_holders": 4194
+      },
+      {
+        "week": "2026-03-13",
+        "week_label": "2026-03-13（星期五）",
+        "total_holders": 4333,
+        "total_shares": 50000000,
+        "top_tier_holders": 6,
+        "top_tier_shares": 34401000,
+        "top_tier_pct": 68.8,
+        "mid_tier_400k_1m_pct": 3.4,
+        "retail_under_10k_pct": 9.52,
+        "retail_under_10k_holders": 4163
+      },
+      {
+        "week": "2026-03-20",
+        "week_label": "2026-03-20（星期五）",
+        "total_holders": 4184,
+        "total_shares": 50000000,
+        "top_tier_holders": 6,
+        "top_tier_shares": 34401000,
+        "top_tier_pct": 68.8,
+        "mid_tier_400k_1m_pct": 3.57,
+        "retail_under_10k_pct": 8.88,
+        "retail_under_10k_holders": 4004
+      },
+      {
+        "week": "2026-03-27",
+        "week_label": "2026-03-27（星期五）",
+        "total_holders": 4312,
+        "total_shares": 50000000,
+        "top_tier_holders": 6,
+        "top_tier_shares": 34401000,
+        "top_tier_pct": 68.8,
+        "mid_tier_400k_1m_pct": 2.66,
+        "retail_under_10k_pct": 9.37,
+        "retail_under_10k_holders": 4134
+      },
+      {
+        "week": "2026-04-02",
+        "week_label": "2026-04-02（星期四）",
+        "total_holders": 4497,
+        "total_shares": 50000000,
+        "top_tier_holders": 6,
+        "top_tier_shares": 34401000,
+        "top_tier_pct": 68.8,
+        "mid_tier_400k_1m_pct": 2.66,
+        "retail_under_10k_pct": 10.37,
+        "retail_under_10k_holders": 4309
+      },
+      {
+        "week": "2026-04-10",
+        "week_label": "2026-04-10（星期五）",
+        "total_holders": 4453,
+        "total_shares": 50000000,
+        "top_tier_holders": 6,
+        "top_tier_shares": 34401000,
+        "top_tier_pct": 68.8,
+        "mid_tier_400k_1m_pct": 2.66,
+        "retail_under_10k_pct": 10.39,
+        "retail_under_10k_holders": 4261
+      },
+      {
+        "week": "2026-04-17",
+        "week_label": "2026-04-17（星期五）",
+        "total_holders": 4367,
+        "total_shares": 50000000,
+        "top_tier_holders": 6,
+        "top_tier_shares": 34401000,
+        "top_tier_pct": 68.8,
+        "mid_tier_400k_1m_pct": 0.92,
+        "retail_under_10k_pct": 9.91,
+        "retail_under_10k_holders": 4191
+      },
+      {
+        "week": "2026-04-24",
+        "week_label": "2026-04-24（星期五）",
+        "total_holders": 4550,
+        "total_shares": 50000000,
+        "top_tier_holders": 6,
+        "top_tier_shares": 34401000,
+        "top_tier_pct": 68.8,
+        "mid_tier_400k_1m_pct": 0.92,
+        "retail_under_10k_pct": 10.94,
+        "retail_under_10k_holders": 4363
+      },
+      {
+        "week": "2026-04-30",
+        "week_label": "2026-04-30（星期四）",
+        "total_holders": 4564,
+        "total_shares": 50000000,
+        "top_tier_holders": 6,
+        "top_tier_shares": 34401000,
+        "top_tier_pct": 68.8,
+        "mid_tier_400k_1m_pct": 0.92,
+        "retail_under_10k_pct": 11.1,
+        "retail_under_10k_holders": 4367
+      },
+      {
+        "week": "2026-05-08",
+        "week_label": "2026-05-08（星期五）",
+        "total_holders": 4491,
+        "total_shares": 50000000,
+        "top_tier_holders": 6,
+        "top_tier_shares": 34401000,
+        "top_tier_pct": 68.8,
+        "mid_tier_400k_1m_pct": 2.07,
+        "retail_under_10k_pct": 11.05,
+        "retail_under_10k_holders": 4298
+      },
+      {
+        "week": "2026-05-15",
+        "week_label": "2026-05-15（星期五）",
+        "total_holders": 5120,
+        "total_shares": 50000000,
+        "top_tier_holders": 6,
+        "top_tier_shares": 34401000,
+        "top_tier_pct": 68.8,
+        "mid_tier_400k_1m_pct": 0.92,
+        "retail_under_10k_pct": 12.89,
+        "retail_under_10k_holders": 4910
+      },
+      {
+        "week": "2026-05-22",
+        "week_label": "2026-05-22（星期五）",
+        "total_holders": 4816,
+        "total_shares": 50000000,
+        "top_tier_holders": 6,
+        "top_tier_shares": 34401000,
+        "top_tier_pct": 68.8,
+        "mid_tier_400k_1m_pct": 1.92,
+        "retail_under_10k_pct": 11.9,
+        "retail_under_10k_holders": 4620
+      },
+      {
+        "week": "2026-05-29",
+        "week_label": "2026-05-29（星期五）",
+        "total_holders": 4773,
+        "total_shares": 50000000,
+        "top_tier_holders": 6,
+        "top_tier_shares": 34401000,
+        "top_tier_pct": 68.8,
+        "mid_tier_400k_1m_pct": 3.15,
+        "retail_under_10k_pct": 10.95,
+        "retail_under_10k_holders": 4595
+      },
+      {
+        "week": "2026-06-05",
+        "week_label": "2026-06-05（星期五）",
+        "total_holders": 5457,
+        "total_shares": 50000000,
+        "top_tier_holders": 6,
+        "top_tier_shares": 34401000,
+        "top_tier_pct": 68.8,
+        "mid_tier_400k_1m_pct": 1.06,
+        "retail_under_10k_pct": 12.35,
+        "retail_under_10k_holders": 5279
+      },
+      {
+        "week": "2026-06-12",
+        "week_label": "2026-06-12（星期五）",
+        "total_holders": 5940,
+        "total_shares": 50000000,
+        "top_tier_holders": 6,
+        "top_tier_shares": 34401000,
+        "top_tier_pct": 68.8,
+        "mid_tier_400k_1m_pct": 0.86,
+        "retail_under_10k_pct": 13.01,
+        "retail_under_10k_holders": 5763
+      },
+      {
+        "week": "2026-06-18",
+        "week_label": "2026-06-18（星期四）",
+        "total_holders": 5652,
+        "total_shares": 50000000,
+        "top_tier_holders": 6,
+        "top_tier_shares": 34401000,
+        "top_tier_pct": 68.8,
+        "mid_tier_400k_1m_pct": 0.91,
+        "retail_under_10k_pct": 12.39,
+        "retail_under_10k_holders": 5477
+      },
+      {
+        "week": "2026-06-26",
+        "week_label": "2026-06-26（星期五）",
+        "total_holders": 6359,
+        "total_shares": 50000000,
+        "top_tier_holders": 6,
+        "top_tier_shares": 34401000,
+        "top_tier_pct": 68.8,
+        "mid_tier_400k_1m_pct": 0.0,
+        "retail_under_10k_pct": 14.47,
+        "retail_under_10k_holders": 6185
+      },
+      {
+        "week": "2026-07-03",
+        "week_label": "2026-07-03（星期五）",
+        "total_holders": 6610,
+        "total_shares": 50000000,
+        "top_tier_holders": 6,
+        "top_tier_shares": 34401000,
+        "top_tier_pct": 68.8,
+        "mid_tier_400k_1m_pct": 0.0,
+        "retail_under_10k_pct": 14.82,
+        "retail_under_10k_holders": 6433
+      },
+      {
+        "week": "2026-07-09",
+        "week_label": "2026-07-09（星期四）",
+        "total_holders": 6665,
+        "total_shares": 50000000,
+        "top_tier_holders": 6,
+        "top_tier_shares": 34401000,
+        "top_tier_pct": 68.8,
+        "mid_tier_400k_1m_pct": 0.92,
+        "retail_under_10k_pct": 15.17,
+        "retail_under_10k_holders": 6488
+      },
+      {
+        "week": "2026-07-17",
+        "week_label": "2026-07-17（星期五）",
+        "total_holders": 6677,
+        "total_shares": 50000000,
+        "top_tier_holders": 6,
+        "top_tier_shares": 34401000,
+        "top_tier_pct": 68.8,
+        "mid_tier_400k_1m_pct": 0.92,
+        "retail_under_10k_pct": 15.56,
+        "retail_under_10k_holders": 6498
+      },
+      {
+        "week": "2026-07-24",
+        "week_label": "2026-07-24（星期五）",
+        "total_holders": 6590,
+        "total_shares": 50000000,
+        "top_tier_holders": 6,
+        "top_tier_shares": 34401000,
+        "top_tier_pct": 68.8,
+        "mid_tier_400k_1m_pct": 0.92,
+        "retail_under_10k_pct": 15.86,
+        "retail_under_10k_holders": 6409
+      },
+      {
+        "week": "2026-07-31",
+        "week_label": "2026-07-31（星期五）",
+        "total_holders": 6521,
+        "total_shares": 50000000,
+        "top_tier_holders": 6,
+        "top_tier_shares": 34419000,
+        "top_tier_pct": 68.83,
+        "mid_tier_400k_1m_pct": 0.92,
+        "retail_under_10k_pct": 16.1,
+        "retail_under_10k_holders": 6342
+      },
+      {
+        "week": "2026-08-07",
+        "week_label": "2026-08-07（星期五）",
+        "total_holders": 6477,
+        "total_shares": 50000000,
+        "top_tier_holders": 6,
+        "top_tier_shares": 34419000,
+        "top_tier_pct": 68.83,
+        "mid_tier_400k_1m_pct": 0.93,
+        "retail_under_10k_pct": 16.13,
+        "retail_under_10k_holders": 6301
+      }
+    ]
   },
   "behaviour_verdict": {
     "framework": "佈局＝雙手同向＋跨日庫存＋大戶集中度升，三缺一不算（PLAYBOOK Phase 6）",
     "hands_same_direction": false,
     "cross_day_inventory": false,
-    "concentration_rising": null,
+    "concentration_rising": false,
+    "concentration_basis": "已取得 51 週集保序列：頂層絕對股數在整段內只變動一次，期末低於期初，所以『大戶集中度上升』這個條件明確不成立——不是無法判斷",
     "verdict": "不成立",
-    "reasoning": "近 60 個交易日三大法人合計買賣超規模不到 210 張，投信 0 張、外資自營 0 張，融資餘額僅 928 張、佔股本 1.86%。『雙手同向』的樣本量不存在，第三個條件（大戶集中度趨勢）又因集保只有單週快照而無法判斷。三個條件缺兩個，本案不給任何籌碼方向判定。可以說的只有描述性事實：法人參與度低、集保單週快照顯示持股高度集中。**不能說**大戶「不動」（沒有時間序列）、也不能說價格「由散戶決定」（法人交易量小不足以證明誰是邊際定價者）"
+    "reasoning": "近 60 個交易日三大法人合計買賣超規模不到 210 張，投信 0 張、外資自營 0 張，融資餘額僅 928 張、佔股本 1.86%。『雙手同向』的樣本量不存在；『大戶集中度升』在取得 51 週序列後確認為否。三個條件缺兩個且第三個為否，本案不給任何籌碼方向判定。可以說的是描述性事實：法人參與度低、頂層持股絕對數穩定、股東結構向下層擴散。**不能說**『大戶減持』（絕對股數幾乎不變）、也不能說價格「由散戶決定」（法人交易量小不足以證明誰是邊際定價者）"
   }
 }

@@ -27,7 +27,7 @@
 | [`stock-reports/2026-07-19-wafer-silicon-sector/`](stock-reports/2026-07-19-wafer-silicon-sector/) | 矽晶圓四檔 | 首戰，v1.2 schema 之前 |
 | [`stock-reports/2026-07-20-ase-3711/`](stock-reports/2026-07-20-ase-3711/) | 日月光投控 3711 | 已歸檔 |
 | [`stock-reports/2026-07-22-innolux-3481/`](stock-reports/2026-07-22-innolux-3481/) | 群創 3481 | 已歸檔 |
-| [`stock-reports/2026-08-09-6862-ai-server-power-inductor-analysis/`](stock-reports/2026-08-09-6862-ai-server-power-inductor-analysis/corpus/INDEX.md) | 三集瑞-KY 6862 · 高功率電感／AI 伺服器供電族群 | **ACCEPTED-PARTIAL · Phase 9 BLOCKED**（只取得一位獨立 reviewer） |
+| [`stock-reports/2026-08-09-6862-ai-server-power-inductor-analysis/`](stock-reports/2026-08-09-6862-ai-server-power-inductor-analysis/corpus/INDEX.md) | 三集瑞-KY 6862 · 高功率電感／AI 伺服器供電族群 | 已歸檔 · **ACCEPTED-PARTIAL**（兩位獨立 reviewer 到齊、open P0/P1＝0；8 格資料缺口為公司未揭露或申報期未到） |
 
 ## 導流漏斗（QA）
 

@@ -3,7 +3,7 @@
   "topic": "6862-ai-server-power-inductor-analysis",
   "as_of": "2026-08-10（星期一）",
   "data_lock_version": 3,
-  "verify_report_sha256": "a84ba692e23614f82a065db8e51d518ed8f14ffbd5eadd7af2a304ec0d56ed1e",
+  "verify_report_sha256": "cce182b3ba8489e94b35b4482b4b3f1419ae1952f6813acaa18fe52c7e3f32a2",
   "inputs": {
     "price_close": 146.0,
     "shares_issued": 50000000,

@@ -226,6 +226,24 @@
       }
     },
     {
+      "path": "raw/6862_tdcc_weekly.json",
+      "bytes": 108973,
+      "sha256": "fddf632e6476d29a8f7bbe16894b199fbca8cb3921c4f8dc1e88777e6fea6354",
+      "consumers": [
+        "build_chips_6862.py"
+      ],
+      "rows": 816,
+      "observed_first": "2025-08-15",
+      "observed_last": "2026-08-07",
+      "source": {
+        "provider": "TDCC_WEEKLY",
+        "dataset": "qryStock-weekly-history",
+        "data_id": "6862",
+        "start_date": "rolling-one-year",
+        "end_date": null
+      }
+    },
+    {
       "path": "raw/3357_price.json",
       "bytes": 111239,
       "sha256": "65ae840a9eb22caafeca8350980f71f3adb1ded9ecd231d89125fd9bc295e4d2",

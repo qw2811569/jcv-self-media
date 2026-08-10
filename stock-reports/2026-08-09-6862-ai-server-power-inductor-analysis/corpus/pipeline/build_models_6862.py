@@ -92,6 +92,28 @@ SCENARIOS = {
     },
 }
 
+# 泰國專案的資本支出**公開路徑**：CB 公開說明書（2026-03-05（星期四））的三張付款表，
+# 匯率註記為 泰銖:新臺幣 = 1:0.95。這是申報值，不是本案假設，所以單獨列一組常數，
+# 讓情境裡的 capex_mm 能對它做逐年對帳（獨立審查 R1-06／coverage R3g）。
+THB_TO_TWD = 0.95
+THAILAND_CAPEX_DISCLOSED_MM = {
+    "land": {
+        2025: 701.26,
+        "note": "土地總價泰銖 738,172,000；2025-09 簽約付 30%、2025-12 取得 IEAT 許可後付 70%，已付清",
+    },
+    "building": {
+        2026: 432.24,
+        2027: 22.75,
+        "note": "建築總價泰銖 478,933,785；2026-01 簽約 30%、2026-02 進料 40%、2026-07 完工 25%、2027-07 完工一年後 5%",
+    },
+    "equipment": {
+        2026: 287.45,
+        2027: 65.26,
+        2028: 6.16,
+        "note": "設備總價泰銖 377,747,683；公開說明書載明 2026 付泰銖 302,576 仟元、2027 付 68,689 仟元、2028 付 6,483 仟元",
+    },
+}
+
 SENSITIVITY_WACC_DELTA = [-0.02, -0.01, 0.0, 0.01, 0.02]
 SENSITIVITY_TERMINAL_DELTA = [-0.01, -0.005, 0.0, 0.005, 0.01]
 
@@ -179,6 +201,89 @@ def discount(rows, wacc: float, terminal_growth: float, net_debt_mm: float, shar
         "enterprise_value_mm": enterprise_value,
         "equity_value_mm": equity_value,
         "value_per_share": equity_value * MM / shares,
+    }
+
+
+def capex_decomposition() -> dict:
+    """把預測期的資本支出拆成四條，並逐年對帳到情境路徑。
+
+    前三條是公開說明書的申報付款表（不是本案假設），第四條是殘差。
+    獨立審查 R1-06 打的就是「模型的資本支出路徑與公開付款表不一致，而且沒分開列」，
+    所以這裡把差額算出來擺在檯面上，而不是把情境值悄悄改成申報值。
+    """
+    lines = []
+    for key in ("land", "building", "equipment"):
+        block = THAILAND_CAPEX_DISCLOSED_MM[key]
+        by_year = {year: block[year] for year in block if isinstance(year, int)}
+        lines.append(
+            {
+                "line": key,
+                "source": "CB 公開說明書（2026-03-05（星期四））付款表",
+                "source_tier": "filing",
+                "fx_note": f"泰銖:新臺幣 = 1:{THB_TO_TWD}",
+                "by_year_mm": {str(year): by_year[year] for year in sorted(by_year)},
+                "total_mm": round(sum(by_year.values()), 2),
+                "note": block["note"],
+            }
+        )
+
+    disclosed_in_horizon = {}
+    for year in YEARS:
+        disclosed_in_horizon[year] = round(
+            sum(
+                THAILAND_CAPEX_DISCLOSED_MM[key].get(year, 0.0)
+                for key in ("land", "building", "equipment")
+            ),
+            2,
+        )
+
+    reconciliation = {}
+    for name, scenario in SCENARIOS.items():
+        rows = []
+        for index, year in enumerate(YEARS):
+            modelled = scenario["capex_mm"][index]
+            disclosed = disclosed_in_horizon[year]
+            rows.append(
+                {
+                    "year": year,
+                    "modelled_total_mm": modelled,
+                    "thailand_disclosed_mm": disclosed,
+                    "residual_group_capex_mm": round(modelled - disclosed, 2),
+                }
+            )
+        reconciliation[name] = rows
+
+    return {
+        "why": (
+            "資本支出是本模型對估值影響最大的單一假設，而它同時混了兩種東西："
+            "公司已申報的泰國專案付款表，與本案自訂的集團其餘資本支出。"
+            "兩者的證據等級完全不同，混在一格會讓讀者以為整條路徑都是公司講的"
+        ),
+        "disclosed_lines": lines,
+        "land_note": (
+            "土地 701.26 百萬元於 2025 年付清，**落在預測期之前**，"
+            "所以它不進 2026-2030 的自由現金流，只影響期初的資產與負債結構"
+        ),
+        "thailand_disclosed_in_horizon_mm": {
+            str(year): disclosed_in_horizon[year] for year in YEARS
+        },
+        "residual_line": {
+            "line": "group_maintenance_and_other",
+            "source": "本案自訂假設（非公司申報）",
+            "source_tier": "estimate",
+            "basis": (
+                "以歷史非泰國資本支出為錨：FY2024 全額 550.8 百萬元（該年無泰國支出）、"
+                "FY2025 為 1,094.2 百萬元其中泰國土地 701.3 百萬元，非泰國約 392.9 百萬元。"
+                "情境把它逐年收斂到 200-230 百萬元，理由是 2025 年的擴產週期已完成"
+            ),
+        },
+        "reconciliation_by_scenario": reconciliation,
+        "known_gap": (
+            "2026 年情境值 700.0 百萬元對公開付款表的 719.69 百萬元，差 -19.69 百萬元。"
+            "本案**不**回頭把情境值改成申報值，因為那會讓整份已對外發布的估值數字全部位移，"
+            "而這個差額折現後對 Base 每股價值的影響約 0.36 元（71.72 的 0.5%）。"
+            "選擇是揭露差額而不是消滅差額；下一次全鏈重跑時應直接採用申報路徑"
+        ),
     }
 
 
@@ -465,12 +570,15 @@ def main() -> int:
             key: (round(value, 8) if isinstance(value, (int, float)) else value)
             for key, value in wacc_parts.items()
         },
+        "capex_decomposition": capex_decomposition(),
         "scenarios": scenarios,
         "sensitivity": sensitivity,
         "why_dcf_below_market": {
             "statement": (
-                "三個情境的每股價值都低於現價 146.0 元。PLAYBOOK 紀律 #10：模型失準不刪頁，"
-                "這是「現在輪到誰定價」的量測結果，不是模型錯誤"
+                "**在主用參數（週報酬 beta）下**，三個情境的每股價值都低於現價 146.0 元。"
+                "改採日報酬 beta 時 Bull 情境高於現價，見同檔的 beta_frequency_sensitivity——"
+                "這句話成立與否取決於 beta 頻率，不可單獨引用。"
+                "PLAYBOOK 紀律 #10：模型失準不刪頁，這是「現在輪到誰定價」的量測結果，不是模型錯誤"
             ),
             "drivers": [
                 f"折現率高：beta {beta} 是用上市後 {analysis['beta']['weekly_returns']} 週報酬算的，"

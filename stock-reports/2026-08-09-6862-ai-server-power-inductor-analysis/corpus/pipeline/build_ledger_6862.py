@@ -22,6 +22,30 @@ PRIMARY_TIERS = {"filing", "company", "official"}
 
 # origin 目錄。每個 origin 是一個獨立的資訊源頭；同一份文件的不同頁共用一個 origin。
 ORIGINS = {
+    "trio-prospectus-ipo": {
+        "publisher": "三集瑞科技國際集團股份有限公司 股票上市用公開說明書",
+        "url": "https://zh-tw.trio.com.tw/uploadfiles/378/News/Financials/%E5%85%AC%E9%96%8B%E8%AA%AA%E6%98%8E%E6%9B%B84%E4%B8%8A%E5%B8%82%E7%89%88.pdf",
+        "published_at": "2024-10-23（星期三）",
+        "tier": "filing",
+    },
+    "trio-prospectus-cb": {
+        "publisher": "三集瑞科技國際集團股份有限公司 國內第一次無擔保轉換公司債公開說明書（公司官網版）",
+        "url": "https://zh-tw.trio.com.tw/uploadfiles/378/News/Financials/%E5%85%AC%E9%96%8B%E8%AA%AA%E6%98%8E%E6%9B%B8CB-1150305-zht.pdf",
+        "published_at": "2026-03-05（星期四）",
+        "tier": "filing",
+    },
+    "tdcc-weekly-history": {
+        "publisher": "臺灣集中保管結算所 股權分散表歷史查詢",
+        "url": "https://www.tdcc.com.tw/portal/zh/smWeb/qryStock",
+        "published_at": "2026-08-07（星期五）",
+        "tier": "official",
+    },
+    "wits-comtrade-850450": {
+        "publisher": "World Bank WITS（上游資料集 UN Comtrade）HS6 850450 出口統計",
+        "url": "https://wits.worldbank.org/trade/comtrade/en/country/OAS/year/2024/tradeflow/Exports/partner/ALL/product/850450",
+        "published_at": "2026-08-10（星期一）",
+        "tier": "official",
+    },
     "prospectus-2026-03": {
         "publisher": "三集瑞科技國際集團股份有限公司 國內第一次無擔保轉換公司債公開說明書",
         "url": "https://www.entrust.com.tw/upload/entrust/download/entrust_pdf/%E3%80%90%E4%B8%89%E9%9B%86%E7%91%9E%E4%B8%80%E3%80%91%E5%85%AC%E9%96%8B%E8%AA%AA%E6%98%8E%E6%9B%B8.pdf",
@@ -429,6 +453,42 @@ CLAIMS = [
      "〔單源〕**只有「國巨 2026 年無新增 MLCC 產能」這一項有一手出處**（該公司法說會）；"
      "村田、太陽誘電、華新科三家的擴產數字來自轉述，各自的原始揭露本案未取得，"
      "不得以一份法說會替另外三家背書（獨立審查指出）"),
+    ("C093", "claim", "三集瑞-KY", "plant_capacity_utilisation", "%", "設備產能利用率",
+     "2024-12-31（星期二）",
+     "IPO 上市版公開說明書（各生產工廠最近二年度設備產能利用率，日期 2024-06-30（星期日））："
+     "三積瑞蘇州 2022 年 54.12%、2023 年 77.24%；東莞德泰利 2022 年 72.53%、2023 年 95.79%；"
+     "合計 2022 年 58.42%、2023 年 81.63%。CB 公開說明書（日期 2025-09-30（星期二））另給 2024 年整體 67.00%",
+     "trio-prospectus-ipo", ["trio-prospectus-cb"], "confirmed",
+     "〔申報文件〕2024 年利用率下滑的機制是產能先擴：產能 742,122→1,210,785 仟 PCS（+63.2%）、"
+     "產量 605,795→811,275 仟 PCS（+33.9%）。**2025 與 2026 的當期利用率仍未揭露**，"
+     "所以毛利率拆解仍不給點估計。上一版把這一格標成 explicitly-unavailable，是漏查"),
+    ("C094", "claim", "三集瑞-KY 泰國廠", "disclosed_capex_payment_schedule", "TWD", "泰國專案資本支出",
+     "2026-03-05（星期四）",
+     "CB 公開說明書付款表（泰銖:新臺幣 = 1:0.95）：土地 701.26 百萬元（2025 年付清）、"
+     "建築 454.99 百萬元（2026 年 432.24、2027 年 22.75）、設備 358.86 百萬元"
+     "（2026 年 287.45、2027 年 65.26、2028 年 6.16）；總計泰銖 1,594,853,468、約新臺幣 1,515.11 百萬元",
+     "trio-prospectus-cb", [], "unverified",
+     "〔申報文件〕〔單源〕本案 DCF 情境的 2026 年資本支出為 700.0 百萬元，對申報值 719.69 差 -19.69 百萬元，"
+     "差額已在 dcf_model_6862.json 的 capex_decomposition 逐年對帳並揭露，未回頭改情境值"),
+    ("C095", "claim", "三集瑞-KY", "tdcc_weekly_top_tier_series", "股", "集保庫存",
+     "2026-08-07（星期五）",
+     "集保「股權分散表歷史查詢」51 週序列（2025-08-15（星期五）至 2026-08-07（星期五））："
+     "千張以上級距由 7 戶 35,265,000 股（70.53%）變為 6 戶 34,419,000 股（68.83%），"
+     "絕對股數全期變動 -2.40%，其中 2025-10-23（星期四）單次減少 1,040,000 股，"
+     "之後連續 39 週凍結於 34,401,000 股；同期 10 張以下級距佔比由 7.33% 升至 16.13%、股東總戶數由 2,246 增至 6,477",
+     "tdcc-weekly-history", [], "unverified",
+     "〔單源〕〔官方〕**不得據此宣稱大戶減持或籌碼鬆動**——頂層絕對股數幾乎不變，佔比變動主要來自分母結構。"
+     "序列只有週結餘額，沒有交易流向與受益人穿透（第二位獨立 reviewer 指出）"),
+    ("C096", "claim", "台灣關境", "inductor_export_value", "千美元", "HS6 850450 出口總值",
+     "2024-12-31（星期二）",
+     "UN Comtrade／World Bank WITS：台灣（Other Asia, nes，code 490）HS6 850450 電感器出口"
+     "2022 年 668,833 千美元、2023 年 567,738 千美元（-15.1%）、2024 年 547,617 千美元（-3.5%）；"
+     "2024 年對中國與香港合計 265,956 千美元、佔 48.6%",
+     "wits-comtrade-850450", [], "unverified",
+     "〔官方〕〔單源〕〔口徑降級〕原目標是關務署 8504.50.90.00-5「其他電感器」10 碼號列，"
+     "該查詢頁以 CAPTCHA 防護、無法程式化取得，故退至 HS6。"
+     "**HS6 涵蓋所有電感器，且量不到本案標的**——三集瑞產品自中國蘇州與東莞出口，不計入台灣出口統計。"
+     "只到 2024 年度，看不到最近這一輪 AI 需求"),
 ]
 
 

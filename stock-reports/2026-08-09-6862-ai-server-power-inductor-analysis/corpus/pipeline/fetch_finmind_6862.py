@@ -32,6 +32,16 @@ ENDPOINT = "https://api.finmindtrade.com/api/v4/data"
 # 官方源比 FinMind 更高階，這不是降級。
 TDCC_ENDPOINT = "https://opendata.tdcc.com.tw/getOD.ashx?id=1-5"
 TDCC_PATH = f"raw/{'6862'}_tdcc_holding.json"
+# 開放資料只給最新一週。一年份的週序列在集保官網的「股權分散表歷史查詢」，
+# 它需要一組 CSRF token（SYNCHRONIZER_TOKEN）與 session cookie，且欄位名是
+# `stockNo` 不是 `StockNo`——大小寫寫錯不會報錯，會安靜地回傳預設的另一檔證券
+# （實測回到 000218 亞東證券）。所以這支抓完一定要核對回傳頁面上的證券代號。
+TDCC_WEEKLY_ENDPOINT = "https://www.tdcc.com.tw/portal/zh/smWeb/qryStock"
+TDCC_WEEKLY_PATH = f"raw/{'6862'}_tdcc_weekly.json"
+TDCC_WEEKLY_UA = (
+    "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
+    "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120 Safari/537.36"
+)
 TOPIC = "6862-ai-server-power-inductor-analysis"
 
 TARGET = "6862"
@@ -150,6 +160,17 @@ RAW_INPUTS.append(
     }
 )
 
+RAW_INPUTS.append(
+    {
+        "path": TDCC_WEEKLY_PATH,
+        "provider": "TDCC_WEEKLY",
+        "dataset": "qryStock-weekly-history",
+        "data_id": TARGET,
+        "start_date": "rolling-one-year",
+        "consumers": [CHIPS],
+    }
+)
+
 _PEER_DATASETS = (
     ("price", "TaiwanStockPrice", "2024-01-01"),
     ("per", "TaiwanStockPER", "2024-01-01"),
@@ -250,6 +271,102 @@ def fetch_tdcc(data_id: str, attempts: int = 4):
     return {"msg": "success", "status": 200, "data": rows}
 
 
+def _tdcc_weekly_post(opener, token, uri, first_date, sca_date, data_id):
+    body = urllib.parse.urlencode(
+        {
+            "SYNCHRONIZER_TOKEN": token,
+            "SYNCHRONIZER_URI": uri,
+            "method": "submit",
+            "firDate": first_date,
+            "scaDate": sca_date,
+            "sqlMethod": "StockNo",
+            "stockNo": data_id,
+            "stockName": "",
+            "REQ_OPR": "SELECT",
+        }
+    ).encode()
+    request = urllib.request.Request(
+        TDCC_WEEKLY_ENDPOINT,
+        data=body,
+        headers={"Content-Type": "application/x-www-form-urlencoded", "User-Agent": TDCC_WEEKLY_UA},
+    )
+    with opener.open(request, timeout=180) as response:
+        return response.read().decode("utf-8", "replace")
+
+
+def fetch_tdcc_weekly(data_id: str):
+    """集保「股權分散表歷史查詢」：滾動一年的週序列，逐週各 17 級。"""
+    import http.cookiejar
+    import html as html_module
+    import re
+
+    opener = urllib.request.build_opener(
+        urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar())
+    )
+    landing_request = urllib.request.Request(
+        TDCC_WEEKLY_ENDPOINT, headers={"User-Agent": TDCC_WEEKLY_UA}
+    )
+    with opener.open(landing_request, timeout=180) as response:
+        landing = response.read().decode("utf-8", "replace")
+    dates = re.findall(r'<option value="(\d{8})"', landing)
+    if not dates:
+        raise RuntimeError("TDCC weekly: no scaDate options on the landing page")
+    token_match = re.search(r'name="SYNCHRONIZER_TOKEN"[^>]*value="([^"]+)"', landing)
+    uri_match = re.search(r'name="SYNCHRONIZER_URI"[^>]*value="([^"]+)"', landing)
+    if not token_match or not uri_match:
+        raise RuntimeError("TDCC weekly: CSRF token missing from the landing page")
+    token = token_match.group(1)
+    uri = uri_match.group(1)
+
+    rows = []
+    for sca_date in sorted(dates):
+        page = _tdcc_weekly_post(opener, token, uri, dates[0], sca_date, data_id)
+        refreshed = re.search(r'name="SYNCHRONIZER_TOKEN"[^>]*value="([^"]+)"', page)
+        if refreshed:
+            token = refreshed.group(1)
+        returned = re.search(r"證券代號：\s*(\w+)", page)
+        if not returned or returned.group(1) != data_id:
+            raise RuntimeError(
+                f"TDCC weekly {sca_date}: page came back for {returned.group(1) if returned else '?'}"
+                f" instead of {data_id}"
+            )
+        table = page[page.find("securities-overview") :]
+        table = table[: table.find("</table>") + 8]
+        cells = [
+            html_module.unescape(re.sub(r"<[^>]+>", "", cell)).strip()
+            for cell in re.findall(r"<td[^>]*>(.*?)</td>", table, re.S)
+        ]
+        parsed = 0
+        for index in range(0, len(cells) - 4, 5):
+            chunk = cells[index : index + 5]
+            if not chunk[0].isdigit():
+                continue
+            # 「差異數調整」那一列在部分週次三個數值欄全空。跳過空列而不是硬轉型，
+            # 但下面仍要求每週至少 15 級解析成功，所以真正的解析失敗不會被吞掉。
+            try:
+                holders = int(chunk[2].replace(",", ""))
+                shares = int(chunk[3].replace(",", ""))
+                pct = float(chunk[4])
+            except ValueError:
+                continue
+            rows.append(
+                {
+                    "date": f"{sca_date[0:4]}-{sca_date[4:6]}-{sca_date[6:8]}",
+                    "stock_id": data_id,
+                    "level": chunk[0],
+                    "level_label": chunk[1],
+                    "holders": holders,
+                    "shares": shares,
+                    "pct_of_custody": pct,
+                }
+            )
+            parsed += 1
+        if parsed < 15:
+            raise RuntimeError(f"TDCC weekly {sca_date}: only parsed {parsed} levels")
+        time.sleep(0.35)
+    return {"msg": "success", "status": 200, "data": rows}
+
+
 def write_snapshot(path: Path, payload) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     text = json.dumps(payload, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
@@ -316,6 +433,8 @@ def main(argv: list[str]) -> int:
         for spec in RAW_INPUTS:
             if spec.get("provider") == "TDCC":
                 payload = fetch_tdcc(spec["data_id"])
+            elif spec.get("provider") == "TDCC_WEEKLY":
+                payload = fetch_tdcc_weekly(spec["data_id"])
             else:
                 payload = fetch(spec["dataset"], spec["data_id"], spec["start_date"])
             write_snapshot(ROOT / spec["path"], payload)

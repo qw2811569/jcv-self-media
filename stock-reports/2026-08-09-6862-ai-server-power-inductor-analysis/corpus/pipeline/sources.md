@@ -1,6 +1,6 @@
 # claim ledger summary
 
-ledger_count: 53
+ledger_count: 57
 
 本檔由 `build_ledger_6862.py` 生成，不要手改。改 claim 請改該程式的 `CLAIMS` 表後重跑。
 
@@ -8,17 +8,17 @@ ledger_count: 53
 
 | status | 筆數 | 意義 |
 | --- | --- | --- |
-| confirmed | 23 | ≥2 個獨立 origin 且 ≥1 個一手源 |
-| unverified | 29 | 單源，正文一律標〔單源〕 |
+| confirmed | 24 | ≥2 個獨立 origin 且 ≥1 個一手源 |
+| unverified | 32 | 單源，正文一律標〔單源〕 |
 | not-adopted | 1 | 查證後不採用（terminal） |
 
 ## 來源層級分佈
 
 | source_tier | 筆數 |
 | --- | --- |
-| filing | 23 |
+| filing | 25 |
 | company | 4 |
-| official | 16 |
+| official | 18 |
 | media | 7 |
 | estimate | 3 |
 
