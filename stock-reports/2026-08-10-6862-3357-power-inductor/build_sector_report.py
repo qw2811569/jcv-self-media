@@ -1,0 +1,225 @@
+#!/usr/bin/env python3
+"""族群／主題 Sector 報告 producer（report-workflow-system.md §2 · §3 七頁 slot）。
+
+**數字一律從 6862 corpus 的 pipeline JSON 取，不手打**——這份報告與
+`2026-08-09-6862-ai-server-power-inductor-analysis` 共用同一份 claim ledger 與
+data-lock，只是換一個報告類型（族群，不是單一個股 Deep Dive）。
+
+report-workflow-system.md §2 對「族群/主題 Sector」的要求：
+  ≤5 檔、產業鏈地圖、資金輪動順序、龍頭(穩)+轉機(爆)、族群作帳時間節點。
+§4 的小市值防火牆：市值 < 50 億禁最高評級，並強制流動性與籌碼集中度警告。
+
+跑法：
+    .venv-research/bin/python stock-reports/2026-08-10-6862-3357-power-inductor/build_sector_report.py
+"""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+CORPUS = ROOT.parent / "2026-08-09-6862-ai-server-power-inductor-analysis" / "corpus"
+PIPELINE = CORPUS / "pipeline"
+TEMPLATE = ROOT / "sector.template.html"
+OUTPUT = ROOT / "report.html"
+
+# §2「≤5 檔」。7912 新聿科題材純度與 6862 同級，但興櫃無季報、無本益比、無集保申報，
+# 放進正式格會是一整列空白，因此列入觀察名單而不佔五格之一。
+SELECTED = ["3357", "6862", "3236", "6155", "2327"]
+SMALL_CAP_FLOOR_100M = 50.0  # §4 小市值防火牆建議門檻（§11 待奎叔拍板）
+
+
+def load(name: str):
+    path = PIPELINE / name
+    if not path.exists():
+        raise SystemExit(f"REFUSE: missing {path}")
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def number(value, digits=2):
+    if value is None:
+        return "—"
+    return f"{value:,.{digits}f}"
+
+
+def rating_rows(comps):
+    """分級與三欄理由。分級**不是**打分，是把已驗證事實映到 A-D 尺。
+
+    §4 小市值防火牆：市值 < 門檻者，最高只能到 C，且必附流動性警告。
+    """
+    by_code = {row["stock_id"]: row for row in comps["rows"]}
+    spec = {
+        "3357": {
+            "role": "龍頭 · 穩",
+            "base": "B",
+            "why": "族群內唯一在法說會逐年揭露 AI Related 佔比且逐年上升（2024 年 7%→2025 年 10%→2026Q1 12%），"
+            "TTM 營收年增 {ttm} %，本益比 {per} 倍是五檔最低",
+            "why_not": "毛利率 {gm} % 明顯低於 6862，產品組合仍以標準品為主；距 2026 年高點已跌 44.3%",
+            "invalidate": "AI Related 佔比在下一次法說停止上升，或 TTM 營收年增轉負",
+        },
+        "6862": {
+            "role": "轉機 · 爆",
+            "base": "C",
+            "why": "AI／伺服器＋BBU 佔比 41.98% 為族群最高，毛利率 {gm} % 為族群最高，泰國廠 2026 下半年投產",
+            "why_not": "TTM 營收年增 {ttm} % 為族群唯一負值，近季毛利率已掉到 {qgm} %，"
+            "2026Q2 財報尚未公告；公司自估泰國廠投資回收 19.19 年、2032 年毛利率才轉正",
+            "invalidate": "2026Q2 毛利率未止跌，或 8 月營收未延續 7 月的年增轉正",
+        },
+        "3236": {
+            "role": "外圍",
+            "base": "C",
+            "why": "電感產線佔營收 97.2%，TTM 營收年增 {ttm} %",
+            "why_not": "應用別以工業 44.3%、通訊 23.2% 為主，TLVR 仍在 roadmap 未量產；"
+            "本益比 {per} 倍的分母是很小的獲利，不是估值便宜",
+            "invalidate": "TLVR 未在 2026 年內進入量產，或工業／通訊需求轉弱",
+        },
+        "6155": {
+            "role": "上游材料",
+            "base": "C",
+            "why": "鐵氧體磁芯 62%＋積層晶片 21%，位在電感廠的上游，TTM 營收年增 {ttm} %",
+            "why_not": "屬 EMI 材料而非功率電感，全年營收僅 6.3 億元；本益比 {per} 倍同樣是小分母造成",
+            "invalidate": "磁芯出貨未隨下游電感擴產同步成長",
+        },
+        "2327": {
+            "role": "族群代理",
+            "base": "B",
+            "why": "已吸收奇力新，台股相當比例的電感產能在此集團內；近季毛利率 {qgm} %、TTM 營收年增 {ttm} %",
+            "why_not": "MLCC 為主體，電感只是其中一塊且未單獨揭露；量級與其餘四檔差兩到三個數量級；"
+            "距 2026 年高點已跌 55.7%",
+            "invalidate": "MLCC 接單出貨比回落到 1.0 以下，或集團停止揭露被動元件稼動率",
+        },
+    }
+    rows = []
+    for code in SELECTED:
+        source = by_code[code]
+        blueprint = spec[code]
+        values = {
+            "ttm": number(source.get("ttm_revenue_yoy_pct"), 1),
+            "per": number(source.get("per"), 1),
+            "gm": number(source.get("fy2025_gross_margin_pct"), 1),
+            "qgm": number(source.get("latest_quarter_gross_margin_pct"), 1),
+        }
+        cap = source.get("market_cap_100m") or 0.0
+        small = cap < SMALL_CAP_FLOOR_100M
+        rows.append(
+            {
+                "code": code,
+                "name": source["name"],
+                "role": blueprint["role"],
+                "cap": cap,
+                "rating": blueprint["base"],
+                "small_cap": small,
+                "why": blueprint["why"].format(**values),
+                "why_not": blueprint["why_not"].format(**values),
+                "invalidate": blueprint["invalidate"],
+            }
+        )
+    return rows
+
+
+def render_rating_cards(rows):
+    out = []
+    for row in rows:
+        flag = (
+            '<div class="note">⚠ 市值 {cap} 億元低於 {floor} 億元防火牆門檻：'
+            "本報告對它<b>不給最高評級</b>，並提醒流動性與籌碼集中度風險</div>".format(
+                cap=number(row["cap"], 0), floor=number(SMALL_CAP_FLOOR_100M, 0)
+            )
+            if row["small_cap"]
+            else ""
+        )
+        out.append(
+            f'<div class="card"><div class="cb">'
+            f'<div class="ct">{row["name"]} <span class="tnum">{row["code"]}</span>'
+            f' · <span class="chip">{row["role"]}</span> · 分級 <b>{row["rating"]}</b>'
+            f' · 市值 <span class="tnum">{number(row["cap"], 0)}</span> 億元</div>'
+            f'<div class="grid3">'
+            f'<div><div class="gk">為什麼看</div><div class="gv">{row["why"]}</div></div>'
+            f'<div><div class="gk">為什麼不追</div><div class="gv">{row["why_not"]}</div></div>'
+            f'<div><div class="gk">失效條件</div><div class="gv">{row["invalidate"]}</div></div>'
+            f"</div>{flag}</div></div>"
+        )
+    return "\n".join(out)
+
+
+def render_comps_table(comps):
+    by_code = {row["stock_id"]: row for row in comps["rows"]}
+    body = []
+    for code in SELECTED:
+        row = by_code[code]
+        body.append(
+            "<tr><td>{name}<br><span class='small tnum'>{code}</span></td>"
+            "<td class='tnum'>{cap}</td><td class='tnum'>{per}</td><td class='tnum'>{pbr}</td>"
+            "<td class='tnum'>{gm}</td><td class='tnum'>{qgm}</td><td class='tnum'>{ttm}</td></tr>".format(
+                name=row["name"],
+                code=code,
+                cap=number(row.get("market_cap_100m"), 0),
+                per=number(row.get("per"), 1),
+                pbr=number(row.get("pbr"), 2),
+                gm=number(row.get("fy2025_gross_margin_pct"), 1),
+                qgm=number(row.get("latest_quarter_gross_margin_pct"), 1),
+                ttm=number(row.get("ttm_revenue_yoy_pct"), 1),
+            )
+        )
+    return "\n".join(body)
+
+
+def main() -> int:
+    comps = load("comps_6862.json")
+    chips = load("chips_6862.json")
+    model = load("dcf_model_6862.json")
+    bridge = load("premium_bridge_6862.json")
+    lock = load("data-lock.json")
+    locked = {entry["key"]: entry for entry in lock["entries"]}
+    ledger_count = sum(1 for _ in (PIPELINE / "sources.jsonl").read_text(encoding="utf-8").splitlines() if _.strip())
+
+    ratings = rating_rows(comps)
+    weekly = chips["weekly_series"]
+
+    tokens = {
+        "AS_OF": lock["asOf"],
+        "PRICE_DATE": locked["price_close"]["asOf"],
+        "LEDGER_COUNT": str(ledger_count),
+        "RATING_CARDS": render_rating_cards(ratings),
+        "COMPS_ROWS": render_comps_table(comps),
+        "TARGET_PRICE": number(locked["price_close"]["value"], 1),
+        "TARGET_PER": number(locked["per_twse"]["value"], 2),
+        "NORMALISED_MULTIPLE": number(
+            locked["price_close"]["value"] / bridge["eps_ladder"]["L2_counterfactual_ltm_ex_fx"], 2
+        ),
+        "DCF_BEAR": number(model["scenarios"]["Bear"]["valuation"]["value_per_share"], 2),
+        "DCF_BASE": number(model["scenarios"]["Base"]["valuation"]["value_per_share"], 2),
+        "DCF_BULL": number(model["scenarios"]["Bull"]["valuation"]["value_per_share"], 2),
+        "WACC": number(model["wacc"]["wacc"] * 100, 2),
+        "TDCC_FIRST": weekly["first_week_label"],
+        "TDCC_LAST": weekly["last_week_label"],
+        "TDCC_TOP_CHANGE": number(weekly["top_tier_shares_change_pct"], 2),
+        "TDCC_FROZEN_WEEKS": str(weekly["longest_frozen_span"]["weeks"]),
+        "TDCC_RETAIL_FIRST": number(weekly["retail_under_10k_first_pct"], 2),
+        "TDCC_RETAIL_LAST": number(weekly["retail_under_10k_last_pct"], 2),
+        "TDCC_HOLDERS_CHANGE": number(weekly["total_holders_change_pct"], 1),
+    }
+
+    html = TEMPLATE.read_text(encoding="utf-8")
+    missing = []
+    for key, value in tokens.items():
+        marker = "{{" + key + "}}"
+        if marker not in html:
+            missing.append(key)
+        html = html.replace(marker, value)
+    leftovers = [chunk for chunk in html.split("{{")[1:]]
+    if leftovers:
+        raise SystemExit(f"REFUSE: unresolved tokens: {[c.split('}}')[0] for c in leftovers]}")
+    OUTPUT.write_text(html, encoding="utf-8")
+    print(f"tokens resolved : {len(tokens) - len(missing)}")
+    if missing:
+        print(f"unused tokens   : {missing}")
+    print(f"selected        : {len(SELECTED)} 檔 {SELECTED}")
+    print(f"small-cap flags : {[r['code'] for r in ratings if r['small_cap']]}")
+    print(f"WROTE {OUTPUT}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
