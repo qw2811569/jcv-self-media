@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "topic": "6862-ai-server-power-inductor-analysis",
+  "req_id": "R1f",
+  "retrieved_date": "2026-08-10",
+  "retrieved_date_label": "2026-08-10（星期一）",
+  "requested": {
+    "taiwan_line": "8504.50.90.00-5",
+    "taiwan_line_name_zh": "其他電感器",
+    "digits": 10
+  },
+  "delivered": {
+    "hs_code": "850450",
+    "level": "HS6",
+    "name_en": "Inductors, electric",
+    "name_zh": "電感器",
+    "is_fallback": true,
+    "fallback_reason_zh": "財政部關務署／關港貿單一窗口的精確號列查詢頁（portal.sw.nat.gov.tw/APGA/GA03/GA30）目前以 CAPTCHA 防護，無法程式化取得；data.gov.tw 的海關進出口貿易統計開放資料只到總體月資料；web02.mof.gov.tw 的公開下載表不提供任意 10 碼號列查詢。因此退至可核驗的 HS6。"
+  },
+  "reporter": {
+    "name_zh": "台灣",
+    "un_comtrade_label": "Other Asia, nes",
+    "un_comtrade_code": "490"
+  },
+  "trade_flow": "Export",
+  "measure_note": "Gross exports",
+  "units": { "quantity": "Item", "export_value": "1000 USD" },
+  "source": {
+    "provider": "World Bank WITS",
+    "upstream_dataset": "UN Comtrade",
+    "hs_nomenclature": "HS 1988/92 (H0)",
+    "source_tier": "official",
+    "urls": [
+      "https://wits.worldbank.org/trade/comtrade/en/country/OAS/year/2022/tradeflow/Exports/partner/ALL/product/850450",
+      "https://wits.worldbank.org/trade/comtrade/en/country/OAS/year/2023/tradeflow/Exports/partner/ALL/product/850450",
+      "https://wits.worldbank.org/trade/comtrade/en/country/OAS/year/2024/tradeflow/Exports/partner/ALL/product/850450"
+    ]
+  },
+  "series": [
+    {
+      "period": "2022",
+      "quantity": 34862700000,
+      "export_value_k_usd": 668833.14,
+      "yoy_value": null,
+      "top_destinations_k_usd": {
+        "China": 209880.05,
+        "Hong Kong, China": 155781.97,
+        "United States": 78545.84,
+        "Germany": 59500.9,
+        "Korea, Rep.": 31045.1
+      }
+    },
+    {
+      "period": "2023",
+      "quantity": 29764700000,
+      "export_value_k_usd": 567738.0,
+      "yoy_value": -0.1512,
+      "top_destinations_k_usd": {
+        "China": 206094.0,
+        "Hong Kong, China": 90825.0,
+        "United States": 50383.0,
+        "Germany": 44264.0,
+        "Korea, Rep.": 28118.0
+      }
+    },
+    {
+      "period": "2024",
+      "quantity": 32972100000,
+      "export_value_k_usd": 547617.0,
+      "yoy_value": -0.0354,
+      "top_destinations_k_usd": {
+        "China": 180785.0,
+        "Hong Kong, China": 85171.0,
+        "United States": 51584.0,
+        "Germany": 41617.0,
+        "India": 31051.0
+      }
+    }
+  ],
+  "what_this_is_not": [
+    "不是「AI 伺服器用高功率電感」的出口——HS6 850450 涵蓋所有電感器，含消費性、通訊、車用與工業標準品。",
+    "不是三集瑞-KY 的出貨代理變數——本案標的量產基地在中國蘇州與東莞，其產品自中國出口，**不計入台灣出口統計**。",
+    "不是台灣廠商的全球銷售——只計自台灣關境出口的貨品。",
+    "不含 2025、2026 年——WITS/Comtrade 在本次抓取日只有到 2024 年度。"
+  ],
+  "supports": [
+    "台灣關境的電感器出口金額 2022 至 2024 年連兩年下滑：668.8 → 567.7 → 547.6 百萬美元。",
+    "出口目的地高度集中在中國與香港：2024 年兩者合計 265,956 千美元、佔 48.6%。"
+  ]
+}

@@ -1,0 +1,279 @@
+{
+  "as_of": "2026-08-10（星期一）",
+  "data_lock_version": 3,
+  "artifact_lock_versions": {
+    "analysis.json": 3,
+    "comps_6862.json": 3,
+    "chips_6862.json": 3,
+    "dcf_model_6862.json": 3,
+    "premium_bridge_6862.json": 3,
+    "tiandi_6862.json": 3
+  },
+  "lock_version_status": "PASS",
+  "value_parity": [
+    {
+      "canonical": "price_close",
+      "patterns": [
+        "146.0"
+      ],
+      "found_in": [
+        "report.html",
+        "corpus/INDEX.md",
+        "corpus/chips-momentum.md",
+        "corpus/news-contract-economics.md",
+        "corpus/premium-decomposition.md",
+        "corpus/sector-overview.md"
+      ],
+      "status": "PASS"
+    },
+    {
+      "canonical": "shares_issued",
+      "patterns": [
+        "50,000,000",
+        "5,000 萬股"
+      ],
+      "found_in": [
+        "report.html",
+        "corpus/chips-momentum.md",
+        "corpus/coverage.md",
+        "corpus/entity-map.md",
+        "corpus/premium-decomposition.md"
+      ],
+      "status": "PASS"
+    },
+    {
+      "canonical": "per_twse",
+      "patterns": [
+        "23.93"
+      ],
+      "found_in": [
+        "report.html",
+        "corpus/INDEX.md",
+        "corpus/company-deep-dive.md",
+        "corpus/premium-decomposition.md",
+        "corpus/sector-overview.md"
+      ],
+      "status": "PASS"
+    },
+    {
+      "canonical": "tdcc_top_tier_pct",
+      "patterns": [
+        "68.83"
+      ],
+      "found_in": [
+        "report.html",
+        "corpus/chips-momentum.md",
+        "corpus/coverage.md",
+        "corpus/entity-map.md"
+      ],
+      "status": "PASS"
+    },
+    {
+      "canonical": "foreign_holding_ratio",
+      "patterns": [
+        "64.65"
+      ],
+      "found_in": [
+        "corpus/chips-momentum.md",
+        "corpus/entity-map.md"
+      ],
+      "status": "PASS"
+    },
+    {
+      "canonical": "as_of",
+      "patterns": [
+        "2026-08-10（星期一）"
+      ],
+      "found_in": [
+        "report.html",
+        "corpus/INDEX.md",
+        "corpus/chips-momentum.md",
+        "corpus/company-deep-dive.md",
+        "corpus/coverage.md",
+        "corpus/entity-map.md",
+        "corpus/news-contract-economics.md",
+        "corpus/premium-decomposition.md",
+        "corpus/sector-overview.md"
+      ],
+      "status": "PASS"
+    },
+    {
+      "canonical": "own_median_pe_used",
+      "patterns": [
+        "15.08"
+      ],
+      "found_in": [
+        "report.html",
+        "corpus/premium-decomposition.md"
+      ],
+      "status": "PASS"
+    },
+    {
+      "canonical": "bridge_subtotal",
+      "patterns": [
+        "139.99"
+      ],
+      "found_in": [
+        "report.html",
+        "corpus/premium-decomposition.md"
+      ],
+      "status": "PASS"
+    },
+    {
+      "canonical": "bridge_residual",
+      "patterns": [
+        "6.01"
+      ],
+      "found_in": [
+        "report.html",
+        "corpus/premium-decomposition.md"
+      ],
+      "status": "PASS"
+    },
+    {
+      "canonical": "dcf_bear",
+      "patterns": [
+        "30.53"
+      ],
+      "found_in": [
+        "report.html",
+        "corpus/INDEX.md",
+        "corpus/premium-decomposition.md"
+      ],
+      "status": "PASS"
+    },
+    {
+      "canonical": "dcf_base",
+      "patterns": [
+        "71.72"
+      ],
+      "found_in": [
+        "report.html",
+        "corpus/INDEX.md",
+        "corpus/premium-decomposition.md"
+      ],
+      "status": "PASS"
+    },
+    {
+      "canonical": "dcf_bull",
+      "patterns": [
+        "116.12"
+      ],
+      "found_in": [
+        "report.html",
+        "corpus/INDEX.md",
+        "corpus/premium-decomposition.md"
+      ],
+      "status": "PASS"
+    },
+    {
+      "canonical": "float_pct",
+      "patterns": [
+        "31.17"
+      ],
+      "found_in": [
+        "report.html",
+        "corpus/chips-momentum.md"
+      ],
+      "status": "PASS"
+    },
+    {
+      "canonical": "peer_3357_per",
+      "patterns": [
+        "21.3"
+      ],
+      "found_in": [
+        "report.html",
+        "corpus/premium-decomposition.md",
+        "corpus/sector-overview.md"
+      ],
+      "status": "PASS"
+    },
+    {
+      "canonical": "pe_percentile",
+      "patterns": [
+        "84"
+      ],
+      "found_in": [
+        "report.html",
+        "corpus/INDEX.md",
+        "corpus/chips-momentum.md",
+        "corpus/coverage.md",
+        "corpus/entity-map.md",
+        "corpus/news-contract-economics.md",
+        "corpus/premium-decomposition.md",
+        "corpus/sector-overview.md"
+      ],
+      "status": "PASS"
+    }
+  ],
+  "retraction_grep": [
+    {
+      "pattern": "\\b6277\\b",
+      "reason": "奇力新的錯誤代號（正確為 2456）",
+      "public_hits": [],
+      "status": "PASS"
+    },
+    {
+      "pattern": "\\b6224\\b",
+      "reason": "鈞寶的錯誤代號（正確為 6155）",
+      "public_hits": [],
+      "status": "PASS"
+    },
+    {
+      "pattern": "38\\s*項專利",
+      "reason": "專利舊口徑（2025 年底為 58 件）",
+      "public_hits": [],
+      "status": "PASS"
+    },
+    {
+      "pattern": "殘差.{0,12}-20\\.5%",
+      "reason": "以全期倍數算出的殘差，已因 regime 不一致被撤回",
+      "public_hits": [],
+      "status": "PASS"
+    },
+    {
+      "pattern": "175\\.92",
+      "reason": "以全期倍數算出的小計，已被 139.99 取代",
+      "public_hits": [],
+      "status": "PASS"
+    },
+    {
+      "pattern": "141\\.85",
+      "reason": "以猜測切點 2025-08-15 算出的小計，已被 139.99 取代",
+      "public_hits": [],
+      "status": "PASS"
+    },
+    {
+      "pattern": "15\\.28\\s*倍",
+      "reason": "以猜測切點算出的錨定倍數，已被 15.08 倍取代",
+      "public_hits": [],
+      "status": "PASS"
+    },
+    {
+      "pattern": "部位上限聽",
+      "reason": "直接部位指示，與免責聲明衝突，已刪除",
+      "public_hits": [],
+      "status": "PASS"
+    },
+    {
+      "pattern": "價格由那",
+      "reason": "邊際定價者的因果推論，證據不足，已刪除",
+      "public_hits": [],
+      "status": "PASS"
+    }
+  ],
+  "surfaces_checked": [
+    "corpus/INDEX.md",
+    "corpus/chips-momentum.md",
+    "corpus/company-deep-dive.md",
+    "corpus/coverage.md",
+    "corpus/entity-map.md",
+    "corpus/news-contract-economics.md",
+    "corpus/premium-decomposition.md",
+    "corpus/sector-overview.md",
+    "report.html"
+  ],
+  "status": "PASS",
+  "scope_note": "本檢查涵蓋敘事句：撤回值的 grep 直接掃對外產物的全文，不只比 JSON 欄位。corpus 文件允許出現舊值，因為那裡要交代它錯在哪"
+}

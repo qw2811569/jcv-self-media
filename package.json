@@ -22,7 +22,7 @@
     "check:research-publication-seam": "python3 research/scripts/research/check_publication_seam.py",
     "check:research-input-freshness": "python3 research/scripts/research/check_input_freshness.py",
     "check:research-recompute-parity": "python3 research/scripts/research/check_recompute_parity.py",
-    "check:research-raw-inputs": "python3 research/scripts/research/check_raw_input_manifests.py stock-reports/2026-07-20-ase-3711/corpus/pipeline/raw-inputs.lock.json stock-reports/2026-07-22-innolux-3481/corpus/pipeline/raw-inputs.lock.json",
+    "check:research-raw-inputs": "python3 research/scripts/research/check_raw_input_manifests.py stock-reports/2026-07-20-ase-3711/corpus/pipeline/raw-inputs.lock.json stock-reports/2026-07-22-innolux-3481/corpus/pipeline/raw-inputs.lock.json stock-reports/2026-08-09-6862-ai-server-power-inductor-analysis/corpus/pipeline/raw-inputs.lock.json",
     "test:wafer-legacy": "python3 research/scripts/research/test_wafer_legacy_fixture.py",
     "verify:research": "npm run check:research-reviews && npm run check:research-artifact-consistency && npm run check:research-module-names && npm run check:research-publication-contract && npm run check:research-publication-seam && npm run test:research-python && npm run test:wafer-legacy && npm run check:research-input-freshness && npm run check:research-recompute-parity && npm run check:research-raw-inputs"
   },

@@ -1,0 +1,985 @@
+{
+  "schema_version": 1,
+  "topic": "6862-ai-server-power-inductor-analysis",
+  "policy": "Tracked snapshots are the byte-canonical recovery source. fetch_finmind_6862.py re-serialises every payload with sorted keys, so a refetch is byte-identical unless the provider revised the data.",
+  "endpoint": "https://api.finmindtrade.com/api/v4/data",
+  "files": [
+    {
+      "path": "raw/6862_price.json",
+      "bytes": 76988,
+      "sha256": "b63103bc4a6c97a0a3d50c84e33bd82d712e3d49ca92958d0c8fcb23c138fbce",
+      "consumers": [
+        "prep_data_6862.py",
+        "build_chips_6862.py",
+        "build_tiandi_6862.mjs"
+      ],
+      "rows": 435,
+      "observed_first": "2024-10-23",
+      "observed_last": "2026-08-07",
+      "source": {
+        "provider": "FinMind",
+        "dataset": "TaiwanStockPrice",
+        "data_id": "6862",
+        "start_date": "2024-01-01",
+        "end_date": null
+      }
+    },
+    {
+      "path": "raw/6862_per.json",
+      "bytes": 36885,
+      "sha256": "d9c5c4be4564c33ee84d7a9ecaa7cf7eea08274d41e35eca904a0f6128d3f519",
+      "consumers": [
+        "prep_data_6862.py",
+        "build_tiandi_6862.mjs"
+      ],
+      "rows": 435,
+      "observed_first": "2024-10-23",
+      "observed_last": "2026-08-07",
+      "source": {
+        "provider": "FinMind",
+        "dataset": "TaiwanStockPER",
+        "data_id": "6862",
+        "start_date": "2024-01-01",
+        "end_date": null
+      }
+    },
+    {
+      "path": "raw/6862_monthrev.json",
+      "bytes": 3322,
+      "sha256": "a4d23f688470b49b76b86e07d68b5a261d3e740dd2d8dc2138fb53ba417227a6",
+      "consumers": [
+        "prep_data_6862.py",
+        "build_tiandi_6862.mjs"
+      ],
+      "rows": 24,
+      "observed_first": "2024-09-01",
+      "observed_last": "2026-08-01",
+      "source": {
+        "provider": "FinMind",
+        "dataset": "TaiwanStockMonthRevenue",
+        "data_id": "6862",
+        "start_date": "2018-01-01",
+        "end_date": null
+      }
+    },
+    {
+      "path": "raw/6862_income.json",
+      "bytes": 19837,
+      "sha256": "d3d168f6bff5f89981405ebf72eb62b1063717a24abc32f4e9a626f2d54f6973",
+      "consumers": [
+        "prep_data_6862.py"
+      ],
+      "rows": 154,
+      "observed_first": "2022-12-31",
+      "observed_last": "2026-03-31",
+      "source": {
+        "provider": "FinMind",
+        "dataset": "TaiwanStockFinancialStatements",
+        "data_id": "6862",
+        "start_date": "2018-01-01",
+        "end_date": null
+      }
+    },
+    {
+      "path": "raw/6862_balance.json",
+      "bytes": 132450,
+      "sha256": "c2f9196ea3ceb8a4f8b4024cf0d07a18993a03ed07d9a0ec3ee0c6c544d3484f",
+      "consumers": [
+        "prep_data_6862.py"
+      ],
+      "rows": 1059,
+      "observed_first": "2021-12-31",
+      "observed_last": "2026-03-31",
+      "source": {
+        "provider": "FinMind",
+        "dataset": "TaiwanStockBalanceSheet",
+        "data_id": "6862",
+        "start_date": "2018-01-01",
+        "end_date": null
+      }
+    },
+    {
+      "path": "raw/6862_cashflow.json",
+      "bytes": 40759,
+      "sha256": "5ed092cce90b4db5aa057018700829feb88bff76abeae30ebacd3930db20491f",
+      "consumers": [
+        "prep_data_6862.py"
+      ],
+      "rows": 299,
+      "observed_first": "2023-06-30",
+      "observed_last": "2026-03-31",
+      "source": {
+        "provider": "FinMind",
+        "dataset": "TaiwanStockCashFlowsStatement",
+        "data_id": "6862",
+        "start_date": "2018-01-01",
+        "end_date": null
+      }
+    },
+    {
+      "path": "raw/6862_inst.json",
+      "bytes": 183974,
+      "sha256": "d7faab05de632d53a84403d7049dae8d8655a7e2a866008c79680ed8e818fb7b",
+      "consumers": [
+        "build_chips_6862.py"
+      ],
+      "rows": 2170,
+      "observed_first": "2024-10-23",
+      "observed_last": "2026-08-07",
+      "source": {
+        "provider": "FinMind",
+        "dataset": "TaiwanStockInstitutionalInvestorsBuySell",
+        "data_id": "6862",
+        "start_date": "2024-10-01",
+        "end_date": null
+      }
+    },
+    {
+      "path": "raw/6862_margin.json",
+      "bytes": 123295,
+      "sha256": "b473b5a6008f58f02344e389b16bc1671f3d0636f51d1dbe5c3b53ff8f6996db",
+      "consumers": [
+        "build_chips_6862.py"
+      ],
+      "rows": 313,
+      "observed_first": "2025-04-29",
+      "observed_last": "2026-08-07",
+      "source": {
+        "provider": "FinMind",
+        "dataset": "TaiwanStockMarginPurchaseShortSale",
+        "data_id": "6862",
+        "start_date": "2024-10-01",
+        "end_date": null
+      }
+    },
+    {
+      "path": "raw/6862_foreign_holding.json",
+      "bytes": 180511,
+      "sha256": "2f17a48392586b9df461bb24a3eec8a69739d589f02449c7bcf7f0cb49e752ff",
+      "consumers": [
+        "prep_data_6862.py",
+        "build_chips_6862.py"
+      ],
+      "rows": 435,
+      "observed_first": "2024-10-22",
+      "observed_last": "2026-08-07",
+      "source": {
+        "provider": "FinMind",
+        "dataset": "TaiwanStockShareholding",
+        "data_id": "6862",
+        "start_date": "2024-10-01",
+        "end_date": null
+      }
+    },
+    {
+      "path": "raw/6862_dividend.json",
+      "bytes": 1508,
+      "sha256": "25aac52a7d82ec399a5f4b504727c2563bf4da134da578be1ae597090f17c400",
+      "consumers": [
+        "build_tiandi_6862.mjs"
+      ],
+      "rows": 2,
+      "observed_first": "2025-07-08",
+      "observed_last": "2026-07-13",
+      "source": {
+        "provider": "FinMind",
+        "dataset": "TaiwanStockDividend",
+        "data_id": "6862",
+        "start_date": "2023-01-01",
+        "end_date": null
+      }
+    },
+    {
+      "path": "raw/TAIEX_price.json",
+      "bytes": 127805,
+      "sha256": "525a0c83d7a375336f7d6ba0f978efab958f4d106e3baef50b18ae80c8bf4f80",
+      "consumers": [
+        "prep_data_6862.py"
+      ],
+      "rows": 628,
+      "observed_first": "2024-01-02",
+      "observed_last": "2026-08-07",
+      "source": {
+        "provider": "FinMind",
+        "dataset": "TaiwanStockPrice",
+        "data_id": "TAIEX",
+        "start_date": "2024-01-01",
+        "end_date": null
+      }
+    },
+    {
+      "path": "raw/6862_tdcc_holding.json",
+      "bytes": 2361,
+      "sha256": "b7dd8bd21ae05ab3a2c3a91678605e698e6ca2900870893e94b67bf085426ae4",
+      "consumers": [
+        "build_chips_6862.py"
+      ],
+      "rows": 17,
+      "observed_first": "2026-08-07",
+      "observed_last": "2026-08-07",
+      "source": {
+        "provider": "TDCC",
+        "dataset": "OD-1-5-shareholding-distribution",
+        "data_id": "6862",
+        "start_date": "latest-week-only",
+        "end_date": null
+      }
+    },
+    {
+      "path": "raw/6862_tdcc_weekly.json",
+      "bytes": 108973,
+      "sha256": "fddf632e6476d29a8f7bbe16894b199fbca8cb3921c4f8dc1e88777e6fea6354",
+      "consumers": [
+        "build_chips_6862.py"
+      ],
+      "rows": 816,
+      "observed_first": "2025-08-15",
+      "observed_last": "2026-08-07",
+      "source": {
+        "provider": "TDCC_WEEKLY",
+        "dataset": "qryStock-weekly-history",
+        "data_id": "6862",
+        "start_date": "rolling-one-year",
+        "end_date": null
+      }
+    },
+    {
+      "path": "raw/3357_price.json",
+      "bytes": 111239,
+      "sha256": "65ae840a9eb22caafeca8350980f71f3adb1ded9ecd231d89125fd9bc295e4d2",
+      "consumers": [
+        "build_comps_6862.py"
+      ],
+      "rows": 628,
+      "observed_first": "2024-01-02",
+      "observed_last": "2026-08-07",
+      "source": {
+        "provider": "FinMind",
+        "dataset": "TaiwanStockPrice",
+        "data_id": "3357",
+        "start_date": "2024-01-01",
+        "end_date": null
+      }
+    },
+    {
+      "path": "raw/3357_per.json",
+      "bytes": 53211,
+      "sha256": "67c5d7bc975eb4d85b05e40f0a4545b7b3605cf2de253bef940b8d79fb8d96c5",
+      "consumers": [
+        "build_comps_6862.py"
+      ],
+      "rows": 628,
+      "observed_first": "2024-01-02",
+      "observed_last": "2026-08-07",
+      "source": {
+        "provider": "FinMind",
+        "dataset": "TaiwanStockPER",
+        "data_id": "3357",
+        "start_date": "2024-01-01",
+        "end_date": null
+      }
+    },
+    {
+      "path": "raw/3357_monthrev.json",
+      "bytes": 7617,
+      "sha256": "1c779fc619b45fb2fa38d49921295a5ff58384b6ed9eb896f6aaaa617478f992",
+      "consumers": [
+        "build_comps_6862.py"
+      ],
+      "rows": 56,
+      "observed_first": "2022-01-01",
+      "observed_last": "2026-08-01",
+      "source": {
+        "provider": "FinMind",
+        "dataset": "TaiwanStockMonthRevenue",
+        "data_id": "3357",
+        "start_date": "2022-01-01",
+        "end_date": null
+      }
+    },
+    {
+      "path": "raw/3357_income.json",
+      "bytes": 35638,
+      "sha256": "17072b820992f81018ed51767be3debce9afc0bf26e47a9ce6575c957c1a698b",
+      "consumers": [
+        "build_comps_6862.py"
+      ],
+      "rows": 268,
+      "observed_first": "2022-03-31",
+      "observed_last": "2026-03-31",
+      "source": {
+        "provider": "FinMind",
+        "dataset": "TaiwanStockFinancialStatements",
+        "data_id": "3357",
+        "start_date": "2022-01-01",
+        "end_date": null
+      }
+    },
+    {
+      "path": "raw/3357_shareholding.json",
+      "bytes": 10868,
+      "sha256": "19a8aea323ca117f6bd3046f529b9b18eeca2877d73da4e17c27917d7daa338b",
+      "consumers": [
+        "build_comps_6862.py"
+      ],
+      "rows": 27,
+      "observed_first": "2026-07-01",
+      "observed_last": "2026-08-07",
+      "source": {
+        "provider": "FinMind",
+        "dataset": "TaiwanStockShareholding",
+        "data_id": "3357",
+        "start_date": "2026-07-01",
+        "end_date": null
+      }
+    },
+    {
+      "path": "raw/7912_price.json",
+      "bytes": 13441,
+      "sha256": "fa05ef797ee57d0bed05aef9a2378b36b22a99f66d463c3c76c3765b4163694f",
+      "consumers": [
+        "build_comps_6862.py"
+      ],
+      "rows": 75,
+      "observed_first": "2026-04-22",
+      "observed_last": "2026-08-07",
+      "source": {
+        "provider": "FinMind",
+        "dataset": "TaiwanStockPrice",
+        "data_id": "7912",
+        "start_date": "2024-01-01",
+        "end_date": null
+      }
+    },
+    {
+      "path": "raw/7912_monthrev.json",
+      "bytes": 616,
+      "sha256": "56a3b8d61dbd009ecf7c99530e2427555add8ceb075992751c8e263240e1809c",
+      "consumers": [
+        "build_comps_6862.py"
+      ],
+      "rows": 4,
+      "observed_first": "2026-05-01",
+      "observed_last": "2026-08-01",
+      "source": {
+        "provider": "FinMind",
+        "dataset": "TaiwanStockMonthRevenue",
+        "data_id": "7912",
+        "start_date": "2022-01-01",
+        "end_date": null
+      }
+    },
+    {
+      "path": "raw/3236_price.json",
+      "bytes": 109604,
+      "sha256": "6f9170320bc9adcf1166422c53b341a405f81206aea6009a16c88b1d88edfc6c",
+      "consumers": [
+        "build_comps_6862.py"
+      ],
+      "rows": 628,
+      "observed_first": "2024-01-02",
+      "observed_last": "2026-08-07",
+      "source": {
+        "provider": "FinMind",
+        "dataset": "TaiwanStockPrice",
+        "data_id": "3236",
+        "start_date": "2024-01-01",
+        "end_date": null
+      }
+    },
+    {
+      "path": "raw/3236_per.json",
+      "bytes": 52907,
+      "sha256": "293c9a21d0f6ab5e7da561fdd6f0345e06732151a898175e412cc7ee2d41a30e",
+      "consumers": [
+        "build_comps_6862.py"
+      ],
+      "rows": 628,
+      "observed_first": "2024-01-02",
+      "observed_last": "2026-08-07",
+      "source": {
+        "provider": "FinMind",
+        "dataset": "TaiwanStockPER",
+        "data_id": "3236",
+        "start_date": "2024-01-01",
+        "end_date": null
+      }
+    },
+    {
+      "path": "raw/3236_monthrev.json",
+      "bytes": 7616,
+      "sha256": "40a04491c2efaa6769dbf12bec1cba0e6ec769db59940abc94e8e02710e92a59",
+      "consumers": [
+        "build_comps_6862.py"
+      ],
+      "rows": 56,
+      "observed_first": "2022-01-01",
+      "observed_last": "2026-08-01",
+      "source": {
+        "provider": "FinMind",
+        "dataset": "TaiwanStockMonthRevenue",
+        "data_id": "3236",
+        "start_date": "2022-01-01",
+        "end_date": null
+      }
+    },
+    {
+      "path": "raw/3236_income.json",
+      "bytes": 31247,
+      "sha256": "c4ceafcb6ce439be33a3d3b924227ecba017be7929f228fcfd9eece10c62e85c",
+      "consumers": [
+        "build_comps_6862.py"
+      ],
+      "rows": 242,
+      "observed_first": "2022-03-31",
+      "observed_last": "2026-03-31",
+      "source": {
+        "provider": "FinMind",
+        "dataset": "TaiwanStockFinancialStatements",
+        "data_id": "3236",
+        "start_date": "2022-01-01",
+        "end_date": null
+      }
+    },
+    {
+      "path": "raw/3236_shareholding.json",
+      "bytes": 10778,
+      "sha256": "7d5f92d889915cdb2bfdc9d73b64292ebc5a8eb59932819615ce072559e8fd5b",
+      "consumers": [
+        "build_comps_6862.py"
+      ],
+      "rows": 27,
+      "observed_first": "2026-07-01",
+      "observed_last": "2026-08-07",
+      "source": {
+        "provider": "FinMind",
+        "dataset": "TaiwanStockShareholding",
+        "data_id": "3236",
+        "start_date": "2026-07-01",
+        "end_date": null
+      }
+    },
+    {
+      "path": "raw/6155_price.json",
+      "bytes": 109288,
+      "sha256": "135245b42af3b9a860ba41b4b1fa4ff392055ae28899409df3787150b1f859d6",
+      "consumers": [
+        "build_comps_6862.py"
+      ],
+      "rows": 628,
+      "observed_first": "2024-01-02",
+      "observed_last": "2026-08-07",
+      "source": {
+        "provider": "FinMind",
+        "dataset": "TaiwanStockPrice",
+        "data_id": "6155",
+        "start_date": "2024-01-01",
+        "end_date": null
+      }
+    },
+    {
+      "path": "raw/6155_per.json",
+      "bytes": 53201,
+      "sha256": "3dbfcb401769f95075003aa2a50e317771c416008db6902a65d6c1671567cd2a",
+      "consumers": [
+        "build_comps_6862.py"
+      ],
+      "rows": 628,
+      "observed_first": "2024-01-02",
+      "observed_last": "2026-08-07",
+      "source": {
+        "provider": "FinMind",
+        "dataset": "TaiwanStockPER",
+        "data_id": "6155",
+        "start_date": "2024-01-01",
+        "end_date": null
+      }
+    },
+    {
+      "path": "raw/6155_monthrev.json",
+      "bytes": 7561,
+      "sha256": "08898712bc7e7c83a4c6ce32ca980c1167565a40037cc7daf85bc53dd70f2a49",
+      "consumers": [
+        "build_comps_6862.py"
+      ],
+      "rows": 56,
+      "observed_first": "2022-01-01",
+      "observed_last": "2026-08-01",
+      "source": {
+        "provider": "FinMind",
+        "dataset": "TaiwanStockMonthRevenue",
+        "data_id": "6155",
+        "start_date": "2022-01-01",
+        "end_date": null
+      }
+    },
+    {
+      "path": "raw/6155_income.json",
+      "bytes": 38153,
+      "sha256": "ba5d1613aada8c9c6ea007e4ec80f0c0b2128d7ac6513f01e9109e0786273275",
+      "consumers": [
+        "build_comps_6862.py"
+      ],
+      "rows": 288,
+      "observed_first": "2022-03-31",
+      "observed_last": "2026-03-31",
+      "source": {
+        "provider": "FinMind",
+        "dataset": "TaiwanStockFinancialStatements",
+        "data_id": "6155",
+        "start_date": "2022-01-01",
+        "end_date": null
+      }
+    },
+    {
+      "path": "raw/6155_shareholding.json",
+      "bytes": 10617,
+      "sha256": "259b6044a6bd23841fba0becad87483305c759dd3c13a7d5bb9c25a77bffd93a",
+      "consumers": [
+        "build_comps_6862.py"
+      ],
+      "rows": 26,
+      "observed_first": "2026-07-01",
+      "observed_last": "2026-08-07",
+      "source": {
+        "provider": "FinMind",
+        "dataset": "TaiwanStockShareholding",
+        "data_id": "6155",
+        "start_date": "2026-07-01",
+        "end_date": null
+      }
+    },
+    {
+      "path": "raw/6284_price.json",
+      "bytes": 109680,
+      "sha256": "68db12d0ea51e400275136fc0428fa7d4dd4ecec4a4047299148463466a8f4f4",
+      "consumers": [
+        "build_comps_6862.py"
+      ],
+      "rows": 628,
+      "observed_first": "2024-01-02",
+      "observed_last": "2026-08-07",
+      "source": {
+        "provider": "FinMind",
+        "dataset": "TaiwanStockPrice",
+        "data_id": "6284",
+        "start_date": "2024-01-01",
+        "end_date": null
+      }
+    },
+    {
+      "path": "raw/6284_per.json",
+      "bytes": 53200,
+      "sha256": "696453b6e037892c61d78670691f328949ff1538e633e4b317f08ac8484d1de7",
+      "consumers": [
+        "build_comps_6862.py"
+      ],
+      "rows": 628,
+      "observed_first": "2024-01-02",
+      "observed_last": "2026-08-07",
+      "source": {
+        "provider": "FinMind",
+        "dataset": "TaiwanStockPER",
+        "data_id": "6284",
+        "start_date": "2024-01-01",
+        "end_date": null
+      }
+    },
+    {
+      "path": "raw/6284_monthrev.json",
+      "bytes": 7617,
+      "sha256": "4239fa2309c798bad936a08b15e9223f9c258f7d00a27d90f14344b998014ff5",
+      "consumers": [
+        "build_comps_6862.py"
+      ],
+      "rows": 56,
+      "observed_first": "2022-01-01",
+      "observed_last": "2026-08-01",
+      "source": {
+        "provider": "FinMind",
+        "dataset": "TaiwanStockMonthRevenue",
+        "data_id": "6284",
+        "start_date": "2022-01-01",
+        "end_date": null
+      }
+    },
+    {
+      "path": "raw/6284_income.json",
+      "bytes": 36083,
+      "sha256": "ce7e5d6f8fc61b53d5a5f2de6556095993a7be7f6fa3a85cbee53ebaf5be1a41",
+      "consumers": [
+        "build_comps_6862.py"
+      ],
+      "rows": 270,
+      "observed_first": "2022-03-31",
+      "observed_last": "2026-03-31",
+      "source": {
+        "provider": "FinMind",
+        "dataset": "TaiwanStockFinancialStatements",
+        "data_id": "6284",
+        "start_date": "2022-01-01",
+        "end_date": null
+      }
+    },
+    {
+      "path": "raw/6284_shareholding.json",
+      "bytes": 10783,
+      "sha256": "ac3ce6ec51c13c30ab8f8ed3e98beae60c30ef146d3fbd43ff0415a0f3ac7880",
+      "consumers": [
+        "build_comps_6862.py"
+      ],
+      "rows": 27,
+      "observed_first": "2026-07-01",
+      "observed_last": "2026-08-07",
+      "source": {
+        "provider": "FinMind",
+        "dataset": "TaiwanStockShareholding",
+        "data_id": "6284",
+        "start_date": "2026-07-01",
+        "end_date": null
+      }
+    },
+    {
+      "path": "raw/2492_price.json",
+      "bytes": 111879,
+      "sha256": "5c196f1aff12dffbfbbb1b4f3e0ff07c0cb14884a67868379bd2bc4fbcc25b99",
+      "consumers": [
+        "build_comps_6862.py"
+      ],
+      "rows": 628,
+      "observed_first": "2024-01-02",
+      "observed_last": "2026-08-07",
+      "source": {
+        "provider": "FinMind",
+        "dataset": "TaiwanStockPrice",
+        "data_id": "2492",
+        "start_date": "2024-01-01",
+        "end_date": null
+      }
+    },
+    {
+      "path": "raw/2492_per.json",
+      "bytes": 53233,
+      "sha256": "cbee235bbeec39fc860d6061bbdcaa8d95571d3b40757224b1e5f261a80a24c9",
+      "consumers": [
+        "build_comps_6862.py"
+      ],
+      "rows": 628,
+      "observed_first": "2024-01-02",
+      "observed_last": "2026-08-07",
+      "source": {
+        "provider": "FinMind",
+        "dataset": "TaiwanStockPER",
+        "data_id": "2492",
+        "start_date": "2024-01-01",
+        "end_date": null
+      }
+    },
+    {
+      "path": "raw/2492_monthrev.json",
+      "bytes": 7528,
+      "sha256": "0856061103c70695df97e41683b4e581d2c20603f32f55e87405d312859a04a9",
+      "consumers": [
+        "build_comps_6862.py"
+      ],
+      "rows": 55,
+      "observed_first": "2022-01-01",
+      "observed_last": "2026-07-01",
+      "source": {
+        "provider": "FinMind",
+        "dataset": "TaiwanStockMonthRevenue",
+        "data_id": "2492",
+        "start_date": "2022-01-01",
+        "end_date": null
+      }
+    },
+    {
+      "path": "raw/2492_income.json",
+      "bytes": 39029,
+      "sha256": "1d401b3abdd50193d77dda76dea40a7513826474d42e80b0e87bffc04f91debf",
+      "consumers": [
+        "build_comps_6862.py"
+      ],
+      "rows": 288,
+      "observed_first": "2022-03-31",
+      "observed_last": "2026-06-30",
+      "source": {
+        "provider": "FinMind",
+        "dataset": "TaiwanStockFinancialStatements",
+        "data_id": "2492",
+        "start_date": "2022-01-01",
+        "end_date": null
+      }
+    },
+    {
+      "path": "raw/2492_shareholding.json",
+      "bytes": 11237,
+      "sha256": "9fc2e3e08af462e486bf9793fe1e850a86e8759730fed653ceb9be554a956f9f",
+      "consumers": [
+        "build_comps_6862.py"
+      ],
+      "rows": 27,
+      "observed_first": "2026-07-01",
+      "observed_last": "2026-08-07",
+      "source": {
+        "provider": "FinMind",
+        "dataset": "TaiwanStockShareholding",
+        "data_id": "2492",
+        "start_date": "2026-07-01",
+        "end_date": null
+      }
+    },
+    {
+      "path": "raw/2327_price.json",
+      "bytes": 112874,
+      "sha256": "2cc6b1b0e42b493bc2b630b6aea19d669d1f6b21c0bab82b85dbd22004a08765",
+      "consumers": [
+        "build_comps_6862.py"
+      ],
+      "rows": 621,
+      "observed_first": "2024-01-02",
+      "observed_last": "2026-08-07",
+      "source": {
+        "provider": "FinMind",
+        "dataset": "TaiwanStockPrice",
+        "data_id": "2327",
+        "start_date": "2024-01-01",
+        "end_date": null
+      }
+    },
+    {
+      "path": "raw/2327_per.json",
+      "bytes": 52644,
+      "sha256": "8c8d481915f50180ba32204d910cd883d275689c5ad744480d19e7473564a445",
+      "consumers": [
+        "build_comps_6862.py"
+      ],
+      "rows": 621,
+      "observed_first": "2024-01-02",
+      "observed_last": "2026-08-07",
+      "source": {
+        "provider": "FinMind",
+        "dataset": "TaiwanStockPER",
+        "data_id": "2327",
+        "start_date": "2024-01-01",
+        "end_date": null
+      }
+    },
+    {
+      "path": "raw/2327_monthrev.json",
+      "bytes": 7564,
+      "sha256": "904bb2a059379d3eeccfbd889e0f1a577e764948e6fdfe787a6be8424a84d998",
+      "consumers": [
+        "build_comps_6862.py"
+      ],
+      "rows": 55,
+      "observed_first": "2022-01-01",
+      "observed_last": "2026-07-01",
+      "source": {
+        "provider": "FinMind",
+        "dataset": "TaiwanStockMonthRevenue",
+        "data_id": "2327",
+        "start_date": "2022-01-01",
+        "end_date": null
+      }
+    },
+    {
+      "path": "raw/2327_income.json",
+      "bytes": 38035,
+      "sha256": "1f51bd4313ec3f83729e318d4cc5017f45669e421334c27dce2a5175c2b9bf8f",
+      "consumers": [
+        "build_comps_6862.py"
+      ],
+      "rows": 280,
+      "observed_first": "2022-03-31",
+      "observed_last": "2026-03-31",
+      "source": {
+        "provider": "FinMind",
+        "dataset": "TaiwanStockFinancialStatements",
+        "data_id": "2327",
+        "start_date": "2022-01-01",
+        "end_date": null
+      }
+    },
+    {
+      "path": "raw/2327_shareholding.json",
+      "bytes": 11463,
+      "sha256": "fb7e6b22691ca9959a79971dc188805ce26402bff2d5e36403d8bfc975dab235",
+      "consumers": [
+        "build_comps_6862.py"
+      ],
+      "rows": 27,
+      "observed_first": "2026-07-01",
+      "observed_last": "2026-08-07",
+      "source": {
+        "provider": "FinMind",
+        "dataset": "TaiwanStockShareholding",
+        "data_id": "2327",
+        "start_date": "2026-07-01",
+        "end_date": null
+      }
+    },
+    {
+      "path": "raw/2308_price.json",
+      "bytes": 115216,
+      "sha256": "477657357392d0f75fb8c0b2632edd93ebccdabd0e5d6b8585facc36d1542a3a",
+      "consumers": [
+        "build_comps_6862.py"
+      ],
+      "rows": 628,
+      "observed_first": "2024-01-02",
+      "observed_last": "2026-08-07",
+      "source": {
+        "provider": "FinMind",
+        "dataset": "TaiwanStockPrice",
+        "data_id": "2308",
+        "start_date": "2024-01-01",
+        "end_date": null
+      }
+    },
+    {
+      "path": "raw/2308_per.json",
+      "bytes": 53449,
+      "sha256": "6cf487238843a5d2a571ab3c85b123ad0d79d5474d88d5b668b410137a8987f9",
+      "consumers": [
+        "build_comps_6862.py"
+      ],
+      "rows": 628,
+      "observed_first": "2024-01-02",
+      "observed_last": "2026-08-07",
+      "source": {
+        "provider": "FinMind",
+        "dataset": "TaiwanStockPER",
+        "data_id": "2308",
+        "start_date": "2024-01-01",
+        "end_date": null
+      }
+    },
+    {
+      "path": "raw/2308_monthrev.json",
+      "bytes": 7583,
+      "sha256": "e2d5ba333ae00c7be1cabbe34f36b6e1551108363fb9e993ff7a1a550d28bf33",
+      "consumers": [
+        "build_comps_6862.py"
+      ],
+      "rows": 55,
+      "observed_first": "2022-01-01",
+      "observed_last": "2026-07-01",
+      "source": {
+        "provider": "FinMind",
+        "dataset": "TaiwanStockMonthRevenue",
+        "data_id": "2308",
+        "start_date": "2022-01-01",
+        "end_date": null
+      }
+    },
+    {
+      "path": "raw/2308_income.json",
+      "bytes": 39318,
+      "sha256": "0e8f73e9d7c9eebf91084bb15c5ef752a0580bdcadbd7374f6e2cf2112107a17",
+      "consumers": [
+        "build_comps_6862.py"
+      ],
+      "rows": 288,
+      "observed_first": "2022-03-31",
+      "observed_last": "2026-06-30",
+      "source": {
+        "provider": "FinMind",
+        "dataset": "TaiwanStockFinancialStatements",
+        "data_id": "2308",
+        "start_date": "2022-01-01",
+        "end_date": null
+      }
+    },
+    {
+      "path": "raw/2308_shareholding.json",
+      "bytes": 13992,
+      "sha256": "1c14f490ee84e31ed2e6fd563582869b3f0fef91a236e5e224621e88d64d2235",
+      "consumers": [
+        "build_comps_6862.py"
+      ],
+      "rows": 27,
+      "observed_first": "2026-07-01",
+      "observed_last": "2026-08-07",
+      "source": {
+        "provider": "FinMind",
+        "dataset": "TaiwanStockShareholding",
+        "data_id": "2308",
+        "start_date": "2026-07-01",
+        "end_date": null
+      }
+    },
+    {
+      "path": "raw/2456_price.json",
+      "bytes": 41,
+      "sha256": "699b68022d31a8849a594fe2c34d4f8bfb50496d01c74af1cd9a55d329174651",
+      "consumers": [
+        "build_comps_6862.py"
+      ],
+      "rows": 0,
+      "observed_first": null,
+      "observed_last": null,
+      "source": {
+        "provider": "FinMind",
+        "dataset": "TaiwanStockPrice",
+        "data_id": "2456",
+        "start_date": "2024-01-01",
+        "end_date": null
+      }
+    },
+    {
+      "path": "raw/2456_per.json",
+      "bytes": 1300,
+      "sha256": "891be3439f570ac20acd880d3faf788d8266e66570684099a95868f8e3ff712e",
+      "consumers": [
+        "build_comps_6862.py"
+      ],
+      "rows": 15,
+      "observed_first": "2026-03-19",
+      "observed_last": "2026-07-09",
+      "source": {
+        "provider": "FinMind",
+        "dataset": "TaiwanStockPER",
+        "data_id": "2456",
+        "start_date": "2024-01-01",
+        "end_date": null
+      }
+    },
+    {
+      "path": "raw/2456_monthrev.json",
+      "bytes": 41,
+      "sha256": "699b68022d31a8849a594fe2c34d4f8bfb50496d01c74af1cd9a55d329174651",
+      "consumers": [
+        "build_comps_6862.py"
+      ],
+      "rows": 0,
+      "observed_first": null,
+      "observed_last": null,
+      "source": {
+        "provider": "FinMind",
+        "dataset": "TaiwanStockMonthRevenue",
+        "data_id": "2456",
+        "start_date": "2022-01-01",
+        "end_date": null
+      }
+    },
+    {
+      "path": "raw/2456_income.json",
+      "bytes": 41,
+      "sha256": "699b68022d31a8849a594fe2c34d4f8bfb50496d01c74af1cd9a55d329174651",
+      "consumers": [
+        "build_comps_6862.py"
+      ],
+      "rows": 0,
+      "observed_first": null,
+      "observed_last": null,
+      "source": {
+        "provider": "FinMind",
+        "dataset": "TaiwanStockFinancialStatements",
+        "data_id": "2456",
+        "start_date": "2022-01-01",
+        "end_date": null
+      }
+    }
+  ]
+}

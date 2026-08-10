@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<title>三集瑞-KY 6862 · 高功率電感族群完整研究</title>
+<style>
+@font-face { font-family:'Gloock'; src:url('assets/Gloock.ttf') format('truetype'); }
+:root{
+  --cream:#F4EFE4; --ink:#1A1714; --ink2:#3A352E; --grey:#81796D; --line:#D5CCBA;
+  --orange:#E8500F; --orange2:#F0A26B; --dark:#17120E; --card:#EDE5D5; --paper:#FAF6ED;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+@page{size:1080px 1527px;margin:0;}
+@media print{html,body{background:none}.page{margin:0}.page:last-child{page-break-after:auto}}
+html,body{background:#555;}
+body{font-family:'PingFang TC','Noto Sans TC',sans-serif;}
+.page{width:1080px;height:1527px;position:relative;overflow:hidden;margin:0 auto;color:var(--ink);background:var(--cream);page-break-after:always;}
+.inner{height:1390px;padding:58px 72px 116px;display:flex;flex-direction:column;justify-content:space-between;}
+.serif{font-family:'Songti TC','Noto Serif TC',serif;}
+.sechead{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px;}
+.secno{font-family:'Gloock',serif;color:var(--orange);font-size:29px;}
+.seclabel{color:var(--grey);font-size:17px;letter-spacing:.30em;margin-left:12px;}
+.pageno{color:var(--grey);font-size:17px;letter-spacing:.12em;white-space:nowrap;flex:0 0 auto;}
+h1.pagetitle{font-family:'Songti TC','Noto Serif TC',serif;font-weight:900;font-size:52px;line-height:1.2;margin:4px 0 14px;}
+h1.pagetitle .o,.o{color:var(--orange);}
+.lede{font-size:19.5px;line-height:1.66;color:var(--ink2);margin-bottom:20px;}
+.wm{position:absolute;right:28px;bottom:112px;writing-mode:vertical-rl;font-family:'Songti TC',serif;font-weight:900;font-size:104px;color:rgba(26,23,20,.045);letter-spacing:.16em;}
+.foot{position:absolute;left:72px;right:72px;bottom:34px;display:flex;justify-content:space-between;align-items:flex-end;color:var(--grey);font-size:14.5px;line-height:1.45;}
+.foot b{color:var(--ink2);}
+.foot .disclaimer{font-weight:900;color:var(--ink2);letter-spacing:.04em;}
+.rule{height:2px;background:var(--ink);margin:14px 0;}
+.soft-rule{height:1px;background:var(--line);margin:12px 0;}
+.chip{display:inline-block;border-radius:7px;padding:3px 11px;font-size:14.5px;font-weight:900;letter-spacing:.03em;white-space:nowrap;}
+.chip.orange{background:var(--orange2);color:#4B210A;}
+.chip.hollow{border:1.6px solid var(--ink2);color:var(--ink2);}
+.chip.grey{background:#D9D1C1;color:#4E4941;}
+.chip.dark{background:var(--dark);color:var(--paper);}
+.tnum{font-variant-numeric:tabular-nums;white-space:nowrap;}
+.up{color:var(--orange);font-weight:900;}
+.dn{color:#625D55;font-weight:900;}
+.small{font-size:14px;color:var(--grey);line-height:1.5;}
+.note{font-size:14.5px;color:var(--grey);line-height:1.55;margin-top:6px;}
+.quote{border-left:6px solid var(--orange);padding:4px 0 4px 22px;margin:18px 0;}
+.quote p{font-family:'Songti TC','Noto Serif TC',serif;font-weight:800;font-size:23px;line-height:1.55;}
+table.t{width:100%;border-collapse:collapse;table-layout:fixed;}
+table.t th{font-size:14.5px;color:var(--grey);font-weight:800;text-align:left;padding:0 7px 8px;border-bottom:2.2px solid var(--ink);vertical-align:bottom;}
+table.t td{font-size:16px;line-height:1.42;padding:10px 7px;border-bottom:1px solid var(--line);vertical-align:middle;overflow-wrap:anywhere;}
+table.t tr:last-child td{border-bottom:none;}
+table.compact td{padding:7.5px 7px;font-size:15px;line-height:1.4;}
+table.compact th{font-size:13.5px;}
+.kpirow{display:grid;grid-template-columns:repeat(4,1fr);gap:11px;margin:2px 0 18px;}
+.kpi{background:var(--card);border-radius:12px;padding:15px 16px;min-height:120px;}
+.kpi .k{color:var(--grey);font-size:14px;margin-bottom:5px;}
+.kpi .v{font-family:'Gloock','Songti TC',serif;font-size:30px;line-height:1.05;}
+.kpi .s{color:var(--ink2);font-size:13.5px;line-height:1.42;margin-top:6px;}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;}
+.card{background:var(--card);border-radius:13px;padding:16px 18px;}
+.card.paper{background:var(--paper);border:1px solid var(--line);}
+.card.dark{background:var(--dark);color:var(--paper);}
+.ct{font-size:18px;font-weight:900;margin-bottom:6px;}
+.cb{font-size:15.8px;line-height:1.58;color:var(--ink2);}
+.dark .cb{color:#D7CEBC;}
+.roman{font-family:'Gloock',serif;font-style:italic;color:var(--orange);font-size:26px;margin-bottom:5px;}
+.alert{border:2px solid var(--orange);border-radius:11px;padding:11px 15px;font-size:15.5px;line-height:1.55;background:rgba(232,80,15,.035);}
+.alert b{color:var(--orange);}
+.metric{font-family:'Gloock',serif;font-size:34px;line-height:1;color:var(--orange);}
+.spacer{display:none;}
+
+/* 封面 */
+.cover{background:#141210;color:#F4EFE4;}
+.cover .bg{position:absolute;inset:0;background:
+  radial-gradient(1200px 700px at 78% 12%, rgba(232,80,15,.42) 0%, rgba(232,80,15,0) 62%),
+  radial-gradient(900px 600px at 12% 82%, rgba(240,162,107,.20) 0%, rgba(240,162,107,0) 60%),
+  linear-gradient(160deg,#1D1814 0%,#141210 55%,#0F0C0A 100%);}
+.cover .coil{position:absolute;right:-90px;top:130px;width:820px;height:820px;opacity:.30;}
+.cover .veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,12,10,.10) 0%,rgba(15,12,10,.30) 46%,rgba(15,12,10,.88) 72%,#0F0C0A 90%);}
+.cover .top{display:flex;justify-content:space-between;align-items:center;padding:52px 64px 0;position:relative;z-index:2;}
+.brandlock{display:flex;align-items:center;gap:12px;font-size:22px;font-weight:900;}
+.brandlock span{font-weight:500;color:#9E958A;font-size:17px;}
+.cover .date{font-family:'Gloock',serif;font-size:21px;color:#9E958A;}
+.covermain{position:relative;z-index:2;margin:648px 64px 0;width:952px;}
+.cover .series{font-weight:900;color:var(--orange);font-size:19px;letter-spacing:.34em;margin-bottom:16px;}
+.cover h1{font-family:'Songti TC','Noto Serif TC',serif;font-size:88px;line-height:1.13;color:#F4EFE4;text-shadow:0 2px 16px rgba(0,0,0,.45);}
+.cover h1 .codebig{font-family:'Gloock',serif;font-size:68px;color:var(--orange);}
+.cover .deck{font-size:19.5px;line-height:1.72;color:rgba(244,239,228,.92);margin-top:22px;width:912px;}
+.coverfacts{display:grid;grid-template-columns:repeat(3,1fr);margin-top:40px;border-top:2px solid rgba(244,239,228,.85);border-bottom:1px solid rgba(244,239,228,.25);position:relative;z-index:3;}
+.coverfact{padding:16px 20px 16px 0;border-right:1px solid rgba(244,239,228,.25);color:#F4EFE4;}
+.coverfact+.coverfact{padding-left:20px;}
+.coverfact:last-child{border-right:none;}
+.coverfact .v{font-family:'Gloock',serif;font-size:30px;color:#FF7A3D;}
+.coverfact .k{font-size:14px;color:rgba(244,239,228,.6);margin-top:4px;line-height:1.4;}
+.coverfoot{position:absolute;left:64px;right:64px;bottom:40px;z-index:3;display:flex;justify-content:space-between;align-items:flex-end;border-top:1px solid rgba(244,239,228,.3);padding-top:14px;color:rgba(244,239,228,.6);font-size:14.5px;line-height:1.6;}
+.coverfoot b{color:rgba(244,239,228,.9);}
+
+/* 專用元件 */
+.ladder{display:grid;grid-template-columns:1fr;gap:8px;}
+.ladderrow{display:grid;grid-template-columns:150px 1fr 118px;align-items:center;gap:12px;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:10px 14px;}
+.ladderrow .lk{font-size:15px;font-weight:900;}
+.ladderrow .lb{height:14px;border-radius:7px;background:linear-gradient(90deg,var(--orange2),var(--orange));}
+.ladderrow .lv{font-family:'Gloock',serif;font-size:22px;text-align:right;}
+.ladderrow.neg .lb{background:linear-gradient(90deg,#B9B0A0,#8C8478);}
+.ladderrow.neg .lv{color:#625D55;}
+.ruler{display:grid;grid-template-columns:88px 1fr 78px;align-items:center;gap:14px;margin-bottom:13px;}
+.ruler .rk{font-size:17px;font-weight:900;}
+.rtrack{position:relative;height:26px;border-radius:13px;background:linear-gradient(90deg,#CFE0CF 0%,#EDE5D5 46%,#F3C9AF 100%);}
+.rmark{position:absolute;top:-5px;width:4px;height:36px;background:var(--ink);border-radius:2px;}
+.rpct{font-family:'Gloock',serif;font-size:23px;text-align:right;}
+.timeline2{position:relative;margin:8px 0 4px;padding-left:22px;border-left:3px solid var(--line);}
+.tlrow{position:relative;padding:0 0 16px 18px;}
+.tlrow:before{content:'';position:absolute;left:-31px;top:5px;width:15px;height:15px;border-radius:50%;background:#ACA28F;border:3px solid var(--cream);}
+.tlrow.hot:before{background:var(--orange);}
+.tlrow .td{font-family:'Gloock',serif;font-size:17px;color:var(--orange);}
+.tlrow .tt{font-size:16.5px;font-weight:900;margin-top:1px;}
+.tlrow .tb{font-size:15px;color:var(--ink2);line-height:1.5;margin-top:2px;}
+.gapgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.gapitem{background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--grey);border-radius:8px;padding:9px 13px;}
+.gapitem .gk{font-size:15.2px;font-weight:900;}
+.gapitem .gv{font-size:13.8px;color:var(--grey);line-height:1.45;margin-top:2px;}
+.verdict{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:6px;}
+.vbox{border-radius:12px;padding:15px 17px;background:var(--card);}
+.vbox .vk{font-size:14px;letter-spacing:.16em;color:var(--grey);font-weight:900;}
+.vbox .vv{font-family:'Gloock',serif;font-size:33px;margin:5px 0 4px;}
+.vbox .vs{font-size:14.5px;line-height:1.5;color:var(--ink2);}
+</style>
+</head>
+<body>
+
+<!-- ══════════ P1 封面 ══════════ -->
+<section class="page cover">
+  <div class="bg"></div>
+  <svg class="coil" viewBox="0 0 400 400" fill="none" stroke="#FF7A3D" stroke-width="2.2">
+    <rect x="118" y="118" width="164" height="164" rx="26" stroke-opacity=".5"/>
+    <rect x="92" y="92" width="216" height="216" rx="38" stroke-opacity=".38"/>
+    <rect x="66" y="66" width="268" height="268" rx="50" stroke-opacity=".26"/>
+    <rect x="40" y="40" width="320" height="320" rx="62" stroke-opacity=".16"/>
+    <path d="M118 200h-52M334 200h-52M200 118v-52M200 334v-52" stroke-opacity=".55"/>
+    <circle cx="200" cy="200" r="13" stroke-opacity=".7"/>
+  </svg>
+  <div class="veil"></div>
+  <div class="top">
+    <div class="brandlock">韭菜之聲 <span>· 個股完整研究</span></div>
+    <div class="date">2026-08-10（星期一）</div>
+  </div>
+  <div class="covermain">
+    <div class="series">高功率電感 · AI 伺服器供電族群</div>
+    <h1>三集瑞-KY <span class="codebig">6862</span><br>市場買的，<br>跟申報文件寫的不一樣</h1>
+    <p class="deck">這家公司的 AI 佔比從三年前的 13% 升到 35.56%，毛利率卻從 46% 掉到 32.55%，最近四季每股盈餘 6.09 元裡有一整季被匯兌損失吃掉。把那一季正常化、再乘上它自己在業外損失進入分母前那段期間的倍數，算出來是 139.99 元——現價 146.0 元。兩者很接近，但接近的程度小於錨定選擇本身造成的擺動，所以這份報告不宣稱市場有沒有為 AI 付溢價。</p>
+    <div class="coverfacts">
+      <div class="coverfact"><div class="v tnum">146.0 元</div><div class="k">收盤價 · 2026-08-07（星期五）</div></div>
+      <div class="coverfact"><div class="v tnum">15.73x</div><div class="k">現價隱含倍數 · 錨定區間 12.84～18.50x</div></div>
+      <div class="coverfact"><div class="v tnum">31.17%</div><div class="k">可流通籌碼佔股本 · 6 個持有人握 68.83%</div></div>
+    </div>
+  </div>
+  <div class="coverfoot">
+    <div><b>資料基準 2026-08-10（星期一）</b><br>依 PLAYBOOK v1.8 九階段流程產出 · claim ledger 57 條 · 四層驗證：三層 PASS，經濟假設層為「已揭露未驗證」</div>
+    <div style="text-align:right"><b>本報告不構成投資建議</b><br>全案終評 ACCEPTED-PARTIAL · 8 格資料缺口已逐格揭露 · 經兩位獨立審查者六個回合修正</div>
+  </div>
+</section>
+
+<!-- ══════════ P2 三個結論 ══════════ -->
+<section class="page">
+  <div class="inner">
+    <div class="sechead"><div><span class="secno">§01</span><span class="seclabel">結論</span></div><div class="pageno">02 / 12</div></div>
+    <h1 class="pagetitle">三個結論，<span class="o">每一個都跟直覺相反</span></h1>
+    <p class="lede">這份報告從交易所、公開資訊觀測站、集保結算所與公司申報文件重建了 57 條可稽核宣稱。三個主要結論如下，每一個都附上它會在哪一天被推翻。</p>
+
+    <div class="grid3" style="margin-bottom:20px">
+      <div class="card dark"><div class="roman">I</div><div class="ct" style="color:#F4EFE4">「它很貴」是分母被壓低的結果</div><div class="cb">本益比 23.93 倍看起來偏貴，但那個分母含 2025 年第二季 1.88 億元的業外損失。正常化後現價隱含倍數只有 15.73 倍，落在自身跳點前 12.84 到 18.50 倍區間的中段。<b style="color:#FF7A3D">貴不貴，換一個分母就換一個答案。</b></div></div>
+      <div class="card dark"><div class="roman">II</div><div class="ct" style="color:#F4EFE4">泰國廠是拖累，不是動能</div><div class="cb">市場敘事把它當成長動能。公司自己在公開說明書申報的是：2026 到 2031 年年年負毛利，2028 年毛利率 -51.62%，投資回收 19.19 年。這筆資本支出佔去年營收 66.9%。</div></div>
+      <div class="card dark"><div class="roman">III</div><div class="ct" style="color:#F4EFE4">AI 敘事的申報級證據是零</div><div class="cb">過去 19 個月，公開資訊觀測站沒有任何一則重大訂單或客戶認證公告。公司簡報對新一代平台的用字是「送測階段」，「通過認證」四個字出自媒體。前兩大客戶是個人電腦品牌。</div></div>
+    </div>
+
+    <div class="rule"></div>
+    <div class="ct" style="margin-bottom:8px">三個結論各自的開獎日</div>
+    <table class="t compact">
+      <colgroup><col style="width:24%"><col style="width:23%"><col style="width:53%"></colgroup>
+      <thead><tr><th>結論</th><th>開獎牌</th><th>被推翻的條件</th></tr></thead>
+      <tbody>
+        <tr><td>I 分母被壓低</td><td>2026 年半年報<br><span class="small">法定期限 2026-08-31（星期一）</span></td><td>第二季營益率低於第一季的 12.89%，代表獲利下滑不是匯損造成的一次性事件</td></tr>
+        <tr><td>II 泰國廠是拖累</td><td>完工與試產公告<br><span class="small">目前無日期</span></td><td>公司提出經修正的效益評估，或公告已取得對應的長期供貨承諾</td></tr>
+        <tr><td>III 證據是零</td><td>重大訊息公告</td><td>出現任何一則具名客戶認證或重大訂單的正式申報</td></tr>
+      </tbody>
+    </table>
+
+    <div class="spacer"></div>
+    <div class="alert"><b>這份報告不給評等。</b>它給的是：兩條路各自的價位、分歧會在哪一天開獎、以及哪 11 格資料現在查不到。第 12 頁列出完整缺口清單。</div>
+  </div>
+  <div class="wm">結論</div>
+  <div class="foot"><div><b>韭菜之聲 · 個股完整研究</b><br>三集瑞-KY 6862 · 資料基準 2026-08-10（星期一）</div><div class="disclaimer">本報告不構成投資建議</div></div>
+</section>
+
+<!-- ══════════ P3 公司與產品 ══════════ -->
+<section class="page">
+  <div class="inner">
+    <div class="sechead"><div><span class="secno">§02</span><span class="seclabel">這家公司是什麼</span></div><div class="pageno">03 / 12</div></div>
+    <h1 class="pagetitle">一家<span class="o">台灣沒有產能</span>的台灣電感廠</h1>
+    <p class="lede">開曼註冊、蘇州與東莞生產、台灣只有 64 人的總部與研發。股本 5 億元、5,000 萬股，是台股電感標的裡題材最純、規模最小的一檔。</p>
+
+    <div class="kpirow">
+      <div class="kpi"><div class="k">已發行股數</div><div class="v tnum">5,000 萬股</div><div class="s">交易所與集保兩源同值；無庫藏股、無特別股</div></div>
+      <div class="kpi"><div class="k">市值</div><div class="v tnum">73.0 億</div><div class="s">2026-08-07（星期五） 收盤 146.0 元</div></div>
+      <div class="kpi"><div class="k">一體成型佔營收</div><div class="v tnum">逾 8 成</div><div class="s">製程工法全為繞線式</div></div>
+      <div class="kpi"><div class="k">已取得專利</div><div class="v tnum">58 件</div><div class="s">市場常引的「38 項」是舊基準日的數字</div></div>
+    </div>
+
+    <div class="grid2" style="margin-bottom:16px">
+      <div class="card paper">
+        <div class="ct">集團層級</div>
+        <div class="cb" style="font-size:15.2px;line-height:1.62">
+          開曼母公司（上市主體，純控股）<br>
+          └ 薩摩亞控股 100%<br>
+          &nbsp;&nbsp;├ 蘇州廠 — 一體成型式主力<br>
+          &nbsp;&nbsp;├ 東莞廠 — 組裝式<br>
+          &nbsp;&nbsp;├ 塞席爾公司 → 台灣分公司（接單＋研發，64 人）<br>
+          &nbsp;&nbsp;├ 越南子公司<br>
+          &nbsp;&nbsp;└ 泰國子公司 — <span class="o">建置中，未投產</span>
+        </div>
+        <div class="note">非控制權益為 0，合併權益全數歸屬母公司業主。估值不需要做少數股權扣除。</div>
+      </div>
+      <div class="card paper">
+        <div class="ct">TLVR 三條路線的實際階段</div>
+        <table class="t compact" style="margin-top:2px">
+          <colgroup><col style="width:44%"><col style="width:56%"></colgroup>
+          <tbody>
+            <tr><td>組裝式 TLVR<br><span class="small">對應 Intel／AMD 伺服器 CPU 平台</span></td><td><span class="chip orange">已量產</span></td></tr>
+            <tr><td>模壓式 TLVR<br><span class="small">已導入品牌大廠、首批交付</span></td><td><span class="chip hollow">下半年才量產</span></td></tr>
+            <tr><td>低高度 TLVR<br><span class="small">對應 NVIDIA 新一代平台</span></td><td><span class="chip grey">送測階段</span></td></tr>
+          </tbody>
+        </table>
+        <div class="note">目前對營收有實質貢獻的 TLVR，對應的是伺服器 CPU 平台，不是 GPU 平台。</div>
+      </div>
+    </div>
+
+    <div class="alert"><b>「全球前三大電感廠」這個說法沒有來源。</b>唯一能引、且被公司自己的公開說明書全文引用的市佔統計，把它列在第 25 名、市佔 0.04%，而那份榜單的「電感」定義涵蓋整個關稅品類含電源模組與變壓器。功率電感的個別廠商市佔查無任何原始統計。</div>
+    <div class="spacer"></div>
+    <div class="note">公開說明書內文有一句「於台灣、中國大陸蘇州、東莞地區設有生產基地」，但同一本說明書的工廠現況表只列蘇州與東莞。本報告採工廠表，並把該句視為同一份文件內部的誤植。</div>
+  </div>
+  <div class="wm">公司</div>
+  <div class="foot"><div><b>韭菜之聲 · 個股完整研究</b><br>三集瑞-KY 6862 · 資料基準 2026-08-10（星期一）</div><div class="disclaimer">本報告不構成投資建議</div></div>
+</section>
+
+<!-- ══════════ P4 客戶結構 ══════════ -->
+<section class="page">
+  <div class="inner">
+    <div class="sechead"><div><span class="secno">§03</span><span class="seclabel">客戶結構</span></div><div class="pageno">04 / 12</div></div>
+    <h1 class="pagetitle">AI 佔比在升，<span class="o">但前兩大客戶是個人電腦品牌</span></h1>
+    <p class="lede">年報一律用 S01 到 S04 代號揭露，沒有具名任何一家銷貨客戶。公開說明書給的客戶營收成長率，可以對回交易所月營收反推——但反推的價值不在名字，在性質。</p>
+
+    <table class="t" style="margin-bottom:14px">
+      <colgroup><col style="width:19%"><col style="width:19%"><col style="width:19%"><col style="width:43%"></colgroup>
+      <thead><tr><th>應用別佔合併營收</th><th>2023 年度</th><th>2025 年度</th><th>2026 年 1-4 月累計</th></tr></thead>
+      <tbody>
+        <tr><td>個人電腦類</td><td class="tnum">78.52%</td><td class="tnum">60.66%</td><td class="tnum dn">47.29%</td></tr>
+        <tr><td>AI／伺服器</td><td class="tnum">13.03%</td><td class="tnum">31.76%</td><td class="tnum up">35.56%</td></tr>
+        <tr><td>備援電池模組</td><td class="tnum">—</td><td class="tnum">0%</td><td class="tnum">6.42%</td></tr>
+        <tr><td>車用</td><td class="tnum">—</td><td class="tnum">2.63%</td><td class="tnum">3.76%</td></tr>
+      </tbody>
+    </table>
+
+    <div class="alert" style="margin-bottom:16px"><b>佔比在動，不是絕對值在長。</b>2026 年上半年合併營收 911,645 千元、年減 27.61%。把 35.56% 乘上一個縮水的分母，AI／伺服器的絕對營收沒有比較好看。</div>
+
+    <div class="grid2">
+      <div class="card">
+        <div class="ct">客戶集中度（年報口徑）</div>
+        <table class="t compact" style="margin-top:4px">
+          <colgroup><col style="width:34%"><col style="width:33%"><col style="width:33%"></colgroup>
+          <thead><tr><th>年度</th><th>前四大合計</th><th>最大單一客戶</th></tr></thead>
+          <tbody>
+            <tr><td>2024</td><td class="tnum">68.03%</td><td class="tnum">20.62%</td></tr>
+            <tr><td>2025</td><td class="tnum">60.76%</td><td class="tnum">20.73%</td></tr>
+          </tbody>
+        </table>
+        <div class="note">供應商端同樣集中：最大單一供應商佔進貨 2024 年 32.71%、2025 年 16.50%。</div>
+      </div>
+      <div class="card">
+        <div class="ct">認證、送樣、量產要分開</div>
+        <div class="cb" style="font-size:15.2px">
+          <b>公司簡報原文</b>：新一代平台低高度 TLVR「完成開發，目前送測階段」。<br><br>
+          <b>媒體用字</b>：「已通過認證」。<br><br>
+          <b>申報文件</b>：過去 19 個月，重大訂單與客戶認證公告共 <span class="metric" style="font-size:26px">0</span> 件。
+        </div>
+      </div>
+    </div>
+
+    <div class="quote"><p>年報具名的四家 IC 設計大廠，身分是「協同設計開發」夥伴，不是客戶。這兩件事在敘事上常被混為一談。</p></div>
+    <div class="spacer"></div>
+    <div class="note">S01 與 S02 的成長率與兩家台灣個人電腦品牌的月營收累計年增率完全吻合，本報告記為〔假說〕，不當已證實事實。公司未具名，交叉吻合再精確也只是強證據不是證明。</div>
+  </div>
+  <div class="wm">客戶</div>
+  <div class="foot"><div><b>韭菜之聲 · 個股完整研究</b><br>三集瑞-KY 6862 · 資料基準 2026-08-10（星期一）</div><div class="disclaimer">本報告不構成投資建議</div></div>
+</section>
+
+<!-- ══════════ P5 財務體質 ══════════ -->
+<section class="page">
+  <div class="inner">
+    <div class="sechead"><div><span class="secno">§04</span><span class="seclabel">財務體質</span></div><div class="pageno">05 / 12</div></div>
+    <h1 class="pagetitle">產能開出來了，<span class="o">營收同時往下掉</span></h1>
+    <p class="lede">毛利率從 2023 年的 46% 掉到 2026 年第一季的 32.55%。三個機制按證據強度排序：營運槓桿反轉、折舊增加、產品組合。第三項因為公司未揭露分廠產能利用率與單價，本報告不給點估計。</p>
+
+    <table class="t" style="margin-bottom:14px">
+      <colgroup><col style="width:34%"><col style="width:22%"><col style="width:22%"><col style="width:22%"></colgroup>
+      <thead><tr><th>合併損益</th><th>2024 年度</th><th>2025 年度</th><th>2026 年第一季</th></tr></thead>
+      <tbody>
+        <tr><td>營業收入（百萬元）</td><td class="tnum">2,200.2</td><td class="tnum">2,265.7</td><td class="tnum">471.2</td></tr>
+        <tr><td>毛利率</td><td class="tnum">41.59%</td><td class="tnum">40.22%</td><td class="tnum dn">32.55%</td></tr>
+        <tr><td>營益率</td><td class="tnum">24.73%</td><td class="tnum">24.62%</td><td class="tnum dn">12.89%</td></tr>
+        <tr><td>業外損益（百萬元）</td><td class="tnum">+129.6</td><td class="tnum dn">-45.2</td><td class="tnum">+9.8</td></tr>
+        <tr><td>每股盈餘（元）</td><td class="tnum">11.41</td><td class="tnum">8.29</td><td class="tnum dn">1.00</td></tr>
+      </tbody>
+    </table>
+
+    <div class="grid2" style="margin-bottom:14px">
+      <div class="card">
+        <div class="ct">資本支出遠超營運現金流</div>
+        <table class="t compact" style="margin-top:4px">
+          <colgroup><col style="width:28%"><col style="width:24%"><col style="width:24%"><col style="width:24%"></colgroup>
+          <thead><tr><th>百萬元</th><th>營運現金流</th><th>資本支出</th><th>自由現金流</th></tr></thead>
+          <tbody>
+            <tr><td>2024</td><td class="tnum">504.8</td><td class="tnum">550.8</td><td class="tnum dn">-45.9</td></tr>
+            <tr><td>2025</td><td class="tnum">585.6</td><td class="tnum">1,094.2</td><td class="tnum dn">-508.6</td></tr>
+          </tbody>
+        </table>
+        <div class="note">2025 年資本支出是營運現金流的 1.87 倍。不動產廠房及設備堆到 1,896.0 百萬元——這是 2026 年 3 月發行可轉債的直接背景。</div>
+      </div>
+      <div class="card">
+        <div class="ct">淨現金看起來安全，但有專款用途</div>
+        <div class="cb" style="font-size:15.4px">
+          現金 1,689.5 百萬元<br>
+          減 總借款與應付公司債 1,530.0 百萬元<br>
+          <span class="soft-rule" style="display:block"></span>
+          <b>淨現金 ＋159.5 百萬元</b>
+        </div>
+        <div class="note">但現金裡有 10.1 億元是三月剛募到的可轉債，而它在公開說明書裡被指定投進泰國子公司。扣掉這筆專款，本業可自由運用的淨現金部位是負的。</div>
+      </div>
+    </div>
+
+    <div class="alert"><b>本報告最大的缺口在這裡。</b>2026 年半年報截至資料基準日尚未公告，法定期限 2026-08-31（星期一）。從月營收看，第二季合併營收 440.4 百萬元、年減 32.1%，比第一季的年減 22.8% 還差。第二季毛利率是否止跌，是這份報告無法回答、而且最需要回答的問題。</div>
+    <div class="spacer"></div>
+  </div>
+  <div class="wm">財務</div>
+  <div class="foot"><div><b>韭菜之聲 · 個股完整研究</b><br>三集瑞-KY 6862 · 資料基準 2026-08-10（星期一）</div><div class="disclaimer">本報告不構成投資建議</div></div>
+</section>
+
+<!-- ══════════ P6 2025Q2 ══════════ -->
+<section class="page">
+  <div class="inner">
+    <div class="sechead"><div><span class="secno">§05</span><span class="seclabel">被忽略的那一季</span></div><div class="pageno">06 / 12</div></div>
+    <h1 class="pagetitle">營業利益兩億，<span class="o">稅後淨利一萬七</span></h1>
+    <p class="lede">2025 年第二季是這家公司當年營收與營益率都最高的一季，稅後淨利卻只有 17 千元、每股盈餘 0.00 元。理解這一季，才理解為什麼現在的本益比看起來那麼貴。</p>
+
+    <table class="t" style="margin-bottom:16px">
+      <colgroup><col style="width:52%"><col style="width:48%"></colgroup>
+      <tbody>
+        <tr><td>營業收入</td><td class="tnum">649,029 千元<span class="small">（當年最高）</span></td></tr>
+        <tr><td>營業毛利</td><td class="tnum">281,476 千元 · 毛利率 43.4%<span class="small">（當年最高）</span></td></tr>
+        <tr><td>營業利益</td><td class="tnum">199,574 千元 · 營益率 30.7%<span class="small">（當年最高）</span></td></tr>
+        <tr><td><b class="o">營業外收入及支出（合計）</b></td><td class="tnum dn" style="font-size:20px"><b>-188,375 千元</b></td></tr>
+        <tr><td>稅前淨利</td><td class="tnum">11,199 千元</td></tr>
+        <tr><td><b>歸屬母公司淨利</b></td><td class="tnum" style="font-size:20px"><b>17 千元</b></td></tr>
+        <tr><td>每股盈餘</td><td class="tnum" style="font-size:20px"><b>0.00 元</b></td></tr>
+      </tbody>
+    </table>
+
+    <div class="grid2" style="margin-bottom:16px">
+      <div class="card dark">
+        <div class="ct" style="color:#F4EFE4">主因是匯率，不是本業</div>
+        <div class="cb">美元兌新台幣自 33.205 貶至 29.30，貶幅 11.76%，產生兌換損失約 1.9 億元。要精確講：−188,375 千元是<b>營業外損益的合計數</b>，不是單一筆匯損——財報附註另列其他業外項目。</div>
+      </div>
+      <div class="card">
+        <div class="ct">影響到今天還在</div>
+        <div class="cb">這一季把 2025 年每股盈餘從本來會有的約 11 元壓到 8.29 元，也把現在計算本益比用的最近四季每股盈餘分母壓到 6.09 元。<br><br><b>所以現在看到的 23.93 倍本益比，有一部分是匯損造成的分母失真，不全是估值溢價。</b></div>
+      </div>
+    </div>
+
+    <div class="ct" style="margin-bottom:6px">把那一季正常化之後的每股盈餘階梯（反事實調整，非可持續獲利）</div>
+    <div class="ladder">
+      <div class="ladderrow"><div class="lk">最近一季年化</div><div class="lb" style="width:35.1%"></div><div class="lv tnum">4.00 元</div></div>
+      <div class="ladderrow"><div class="lk">最近四季實績</div><div class="lb" style="width:53.4%"></div><div class="lv tnum">6.09 元</div></div>
+      <div class="ladderrow"><div class="lk">反事實調整後</div><div class="lb" style="width:81.4%"></div><div class="lv tnum">9.28 元</div></div>
+      <div class="ladderrow"><div class="lk">2024 年高點</div><div class="lb" style="width:100.0%"></div><div class="lv tnum">11.41 元</div></div>
+    </div>
+    <div class="note">正常化方式：把 2025 年第二季換成「營業利益 ×(1 − 20% 有效稅率)」，其餘三季完全不動。<b>這不是精確的匯損加回</b>——它把整段業外歸零並重建稅負，正確名稱是正常化營業利益情境。有效稅率 20% 是假設；改用該季實際稅費殘差會翻成負值，損益兩平稅率 10.02%。</div>
+    <div class="spacer"></div>
+  </div>
+  <div class="wm">匯損</div>
+  <div class="foot"><div><b>韭菜之聲 · 個股完整研究</b><br>三集瑞-KY 6862 · 資料基準 2026-08-10（星期一）</div><div class="disclaimer">本報告不構成投資建議</div></div>
+</section>
+
+<!-- ══════════ P7 泰國廠 ══════════ -->
+<section class="page">
+  <div class="inner">
+    <div class="sechead"><div><span class="secno">§06</span><span class="seclabel">泰國廠</span></div><div class="pageno">07 / 12</div></div>
+    <h1 class="pagetitle">公司自己申報的<span class="o">十九年回本</span></h1>
+    <p class="lede">市場敘事把泰國廠當成 2026 到 2027 年的成長動能。公開說明書第 72 到 76 頁的效益評估表講的是完全相反的事。</p>
+
+    <div class="kpirow">
+      <div class="kpi"><div class="k">整廠資本支出</div><div class="v tnum">15.15 億</div><div class="s">土地＋建築＋設備，新台幣</div></div>
+      <div class="kpi"><div class="k">佔 2025 年營收</div><div class="v tnum">66.9%</div><div class="s">佔期末權益 50.8%</div></div>
+      <div class="kpi"><div class="k">公司自估回收年數</div><div class="v tnum">19.19 年</div><div class="s">起算自 2026 年 2 月投資泰國子公司</div></div>
+      <div class="kpi"><div class="k">毛利率轉正</div><div class="v tnum">2032 年</div><div class="s">稅後淨利轉正 2034 年</div></div>
+    </div>
+
+    <div class="alert" style="margin-bottom:16px"><b>公司在自己的申報文件裡寫的是：</b>這座廠未來六年毛利率為負，2026 年 -14.70%、2028 年最深 -51.62%，要到 2032 年毛利率才轉正、2034 年才有稅後淨利，整個專案回本要 19.19 年。而它對外的口徑是「產能持續增加使經濟規模擴大，致營收及毛利率成長可期」。</div>
+
+    <div class="ct" style="margin-bottom:4px">時程在五個月內後移三次</div>
+    <div class="timeline2">
+      <div class="tlrow"><div class="td">2025-09-26（星期五）</div><div class="tt">土地買賣契約簽訂</div><div class="tb">羅勇府工業區 190,495.60 平方公尺，7.38 億泰銖。尾款 70% 綁定取得工業區管理局許可後 10 日內支付——這是後面時程一直遞延的合約源頭。</div></div>
+      <div class="tlrow"><div class="td">2026-03-05（星期四）</div><div class="tt">公開說明書：7 月完工，第三季試產</div><div class="tb">整廠計畫拆到土地、建築、設備三段，滿載月產能規劃 32,000 仟顆。</div></div>
+      <div class="tlrow"><div class="td">2026-03-13（星期五）</div><div class="tt">法說會：第三季底至第四季初量產</div><div class="tb">第一次後移。</div></div>
+      <div class="tlrow"><div class="td">2026-05-12（星期二）</div><div class="tt">第四季完工，經客戶認證後最快年底投產</div><div class="tb">第二次後移，並新增「客戶認證」這個原本不在時程假設裡的前置作業。</div></div>
+      <div class="tlrow hot"><div class="td">2026-08-10（星期一）</div><div class="tt">實際完工日與試產日：無任何公告</div><div class="tb">董事會對建廠與設備的授權停在核准階段，公告載明交易相對人尚未確定。</div></div>
+    </div>
+
+    <div class="note">誰買單：公司自己。沒有客戶預付款、沒有政府補助、沒有合資夥伴的揭露。客戶要求東南亞產能，但沒有任何一份公開文件顯示客戶承諾了對應的訂單量或最低採購量——這個不對稱是本案最實質的風險。</div>
+    <div class="spacer"></div>
+  </div>
+  <div class="wm">泰國</div>
+  <div class="foot"><div><b>韭菜之聲 · 個股完整研究</b><br>三集瑞-KY 6862 · 資料基準 2026-08-10（星期一）</div><div class="disclaimer">本報告不構成投資建議</div></div>
+</section>
+
+<!-- ══════════ P8 可轉債 ══════════ -->
+<section class="page">
+  <div class="inner">
+    <div class="sechead"><div><span class="secno">§07</span><span class="seclabel">可轉債</span></div><div class="pageno">08 / 12</div></div>
+    <h1 class="pagetitle">2028 年那一天，<span class="o">十億元要用現金還</span></h1>
+    <p class="lede">票面利率 0%、無擔保、三年期。持有人等於用零利率買了一個兩年期的免費選擇權。對公司來說，這是一筆時間軸卡得很死的實質負債。</p>
+
+    <table class="t compact" style="margin-bottom:14px">
+      <colgroup><col style="width:30%"><col style="width:70%"></colgroup>
+      <tbody>
+        <tr><td>發行日 / 到期日</td><td class="tnum">2026-03-13（星期五） / 2029-03-13（星期二）</td></tr>
+        <tr><td>發行總面額 / 實募</td><td class="tnum">10 億元 / 10.1 億元（依票面 101% 發行）</td></tr>
+        <tr><td>票面利率</td><td class="tnum">0%，無擔保</td></tr>
+        <tr><td>轉換價</td><td class="tnum">原始 197 元 → 因除息自 2026-07-13（星期一）調整為 <b>191.9 元</b></td></tr>
+        <tr><td>現價距轉換價</td><td class="tnum dn"><b>價外 31.4%</b>（現價 146.0 元）</td></tr>
+        <tr><td><b class="o">賣回權</b></td><td class="tnum"><b>2028-03-13（星期一）按面額 100% 現金贖回，賣回收益率 0%</b></td></tr>
+        <tr><td>買回權</td><td class="tnum">股價連續 30 個營業日高於轉換價 30%（約 249.5 元）</td></tr>
+        <tr><td>全數轉換稀釋</td><td class="tnum">流通股數 50,000 仟股 → 55,076 仟股，每股盈餘稀釋 9.22%</td></tr>
+        <tr><td>資金用途</td><td>100% 轉投資泰國子公司</td></tr>
+      </tbody>
+    </table>
+
+    <div class="card dark" style="margin-bottom:14px">
+      <div class="ct" style="color:#F4EFE4">把時間軸攤開</div>
+      <div class="cb" style="font-size:15.6px">
+        <b>2026–2028</b>　泰國廠資本支出 15.15 億元陸續支出；公司自估該廠這段期間毛利率為負<br>
+        <b>2028-03-13（星期一）</b>　可轉債賣回基準日。股價若低於 191.9 元，需備妥最高 10 億元現金<br>
+        <b>2029-03-13（星期二）</b>　到期日<br><br>
+        <b style="color:#FF7A3D">公司必須在泰國廠開始賺錢之前四年，先準備好還這筆錢。</b>這個約束不依賴任何預測——條款就寫在那裡。
+      </div>
+    </div>
+
+    <div class="grid2">
+      <div class="card paper"><div class="ct">資金鏈：有一段是再融資</div><div class="cb" style="font-size:15.2px">自有資金付土地首期 → 母公司與塞席爾公司貸與泰國子公司付尾款 → 可轉債到位後支付建廠設備<b>並償還內部借款</b>。第三步有一部分是把已經花掉的錢從內部借款換成外部債務，不是全新增額投入。</div></div>
+      <div class="card paper"><div class="ct">未轉換餘額：查不到</div><div class="cb" style="font-size:15.2px">轉換期自 2026-06-14（星期日）開始，截至資料基準日尚無月轉換情形公告。考慮到深度價外，實際轉換合理推測為零，但本報告不以推測代替揭露——稀釋一律以全數轉換的 9.22% 上限計算。</div></div>
+    </div>
+    <div class="spacer"></div>
+  </div>
+  <div class="wm">可轉債</div>
+  <div class="foot"><div><b>韭菜之聲 · 個股完整研究</b><br>三集瑞-KY 6862 · 資料基準 2026-08-10（星期一）</div><div class="disclaimer">本報告不構成投資建議</div></div>
+</section>
+
+<!-- ══════════ P9 產業層 ══════════ -->
+<section class="page">
+  <div class="inner">
+    <div class="sechead"><div><span class="secno">§08</span><span class="seclabel">產業層</span></div><div class="pageno">09 / 12</div></div>
+    <h1 class="pagetitle">需求機制很扎實，<span class="o">單機用量卻是空的</span></h1>
+    <p class="lede">這一輪不是 2021 到 2022 那種全面缺貨，是 K 型：高階規格極緊、中低階通用品仍閒置。而「每台 AI 伺服器用幾顆電感」這個所有 bottom-up 推算的起點，查不到任何有效來源。</p>
+
+    <div class="grid2" style="margin-bottom:14px">
+      <div class="card">
+        <div class="ct">機制面：扎實</div>
+        <div class="cb" style="font-size:15.4px">TLVR 把每一相的單繞組電感換成雙繞組耦合電感，次級繞組串成一個 loop 再串一顆補償電感。官方技術文件的八相範例：傳統架構 8 顆 120nH，改 TLVR 後 8 顆 70nH 加 1 顆補償電感，輸出電容省逾四成。<br><br><b>所以 TLVR 對顆數只貢獻每個 loop 加一顆，真正推顆數的是相數。</b>相數由電流決定：高階核心電軌持續電流超過 1,000 安培，而單相約 40 到 70 安培。</div>
+      </div>
+      <div class="card">
+        <div class="ct">功耗鏈</div>
+        <table class="t compact" style="margin-top:2px">
+          <colgroup><col style="width:52%"><col style="width:48%"></colgroup>
+          <tbody>
+            <tr><td>H100</td><td class="tnum">700W</td></tr>
+            <tr><td>B200</td><td class="tnum">1,000W 以上</td></tr>
+            <tr><td>B300</td><td class="tnum">1,400W</td></tr>
+            <tr><td>VR200</td><td class="tnum up">1.8kW ~ 2.3kW</td></tr>
+            <tr><td>機櫃功率</td><td class="tnum">130kW → 180~220kW</td></tr>
+          </tbody>
+        </table>
+        <div class="note">功耗上升是傳導起點，但傳導到顆數要經過相數，不是直接等比。</div>
+      </div>
+    </div>
+
+    <div class="alert" style="margin-bottom:14px"><b>三個查不到，直接影響任何需求推算：</b>①全球 AI 伺服器 2026 年的絕對出貨台數（市調只發成長率）②每顆 GPU 的供電相數或電感顆數（官方未揭露，拆解報告查無）③功率電感的個別廠商市佔（市調只發全品類或前五合計）。本報告因此不做任何 bottom-up 需求推算。</div>
+
+    <div class="grid3">
+      <div class="card paper"><div class="ct" style="font-size:16.5px">供給紀律</div><div class="cb" style="font-size:14.8px">已公告的擴產絕大多數落在多層陶瓷電容，不在功率電感。電感端真正的新產能是台廠的東南亞新廠——包含本案標的的泰國廠。設備交期一年到一年半是紀律的實質來源。</div></div>
+      <div class="card paper"><div class="ct" style="font-size:16.5px">中國廠的校準器</div><div class="cb" style="font-size:14.8px">中國最大電感廠 2025 年營收 67.45 億人民幣、綜合毛利率 36.64%，但它自己在機構調研講：截至 2026 年第一季，<b>數據中心業務營收佔比尚不足 5%</b>。</div></div>
+      <div class="card paper"><div class="ct" style="font-size:16.5px">反向風險</div><div class="cb" style="font-size:14.8px">2026 年 3 月已有半導體廠推出四相 TLVR 模組，把 4 個功率級、1 顆 TLVR 電感與去耦電容整合在 9×10×5 立方公釐內。模組化若成主流，離散電感廠的顆數紅利會被切掉一段。</div></div>
+    </div>
+    <div class="spacer"></div>
+    <div class="note">全球電感市場這個分母本身成長很鈍：第三方市調估 2026 年 117.6 億美元、五年複合成長率 4.23%。它與 AI 伺服器高功率電感是兩個不同分母，本報告不混用。</div>
+  </div>
+  <div class="wm">產業</div>
+  <div class="foot"><div><b>韭菜之聲 · 個股完整研究</b><br>三集瑞-KY 6862 · 資料基準 2026-08-10（星期一）</div><div class="disclaimer">本報告不構成投資建議</div></div>
+</section>
+
+<!-- ══════════ P10 族群對照 ══════════ -->
+<section class="page">
+  <div class="inner">
+    <div class="sechead"><div><span class="secno">§09</span><span class="seclabel">族群對照</span></div><div class="pageno">10 / 12</div></div>
+    <h1 class="pagetitle">成長最差，<span class="o">毛利率領先正在收斂</span></h1>
+    <p class="lede">名單先修正過三處：奇力新、乾坤、美磊都已下市，日期以交易所終止上市清單為準，不以行情資料源的序列末日推論。修正後的可比母體只有五家。</p>
+
+    <table class="t compact" style="margin-bottom:12px">
+      <colgroup><col style="width:17%"><col style="width:11%"><col style="width:13%"><col style="width:12%"><col style="width:12%"><col style="width:12%"><col style="width:11%"><col style="width:12%"></colgroup>
+      <thead><tr><th>公司</th><th>分層</th><th>收盤（元）</th><th>本益比</th><th>股價淨值比</th><th>TTM 營收<br>年增率</th><th>2025<br>毛利率</th><th>市值<br>（億元）</th></tr></thead>
+      <tbody><tr style="background:rgba(232,80,15,.07)"><td>三集瑞-KY<br><span class="small">6862 · TWSE</span></td><td><span class="chip orange">標的</span></td><td class="tnum">146.0</td><td class="tnum">23.93</td><td class="tnum">2.33</td><td class="tnum dn">-18.1%</td><td class="tnum">40.2%</td><td class="tnum">73.0</td></tr>
+        <tr><td>臺慶科<br><span class="small">3357 · TPEx</span></td><td><span class="chip hollow">核心</span></td><td class="tnum">207.0</td><td class="tnum">21.30</td><td class="tnum">2.40</td><td class="tnum up">+24.8%</td><td class="tnum">26.4%</td><td class="tnum">237.9</td></tr>
+        <tr><td>新聿科<br><span class="small">7912 · 興櫃</span></td><td><span class="chip hollow">核心</span></td><td class="tnum">390.5</td><td class="tnum">—</td><td class="tnum">—</td><td class="tnum ">—</td><td class="tnum">—</td><td class="tnum">—</td></tr>
+        <tr><td>佳邦<br><span class="small">6284 · TPEx</span></td><td><span class="chip grey">外圍</span></td><td class="tnum">73.3</td><td class="tnum">23.80</td><td class="tnum">1.37</td><td class="tnum dn">-5.3%</td><td class="tnum">24.7%</td><td class="tnum">109.2</td></tr>
+        <tr><td>鈞寶<br><span class="small">6155 · TWSE</span></td><td><span class="chip grey">外圍</span></td><td class="tnum">53.3</td><td class="tnum">106.60</td><td class="tnum">2.92</td><td class="tnum up">+13.5%</td><td class="tnum">24.4%</td><td class="tnum">46.9</td></tr>
+        <tr><td>千如<br><span class="small">3236 · TPEx</span></td><td><span class="chip grey">外圍</span></td><td class="tnum">40.9</td><td class="tnum">97.38</td><td class="tnum">2.64</td><td class="tnum up">+18.9%</td><td class="tnum">25.3%</td><td class="tnum">42.9</td></tr>
+        <tr><td>台達電<br><span class="small">2308 · TWSE</span></td><td><span class="chip grey">集團代理</span></td><td class="tnum">1,650.0</td><td class="tnum">52.51</td><td class="tnum">14.59</td><td class="tnum up">+39.5%</td><td class="tnum">34.3%</td><td class="tnum">42,859.5</td></tr>
+        <tr><td>國巨<br><span class="small">2327 · TWSE</span></td><td><span class="chip grey">集團代理</span></td><td class="tnum">540.0</td><td class="tnum">42.52</td><td class="tnum">6.65</td><td class="tnum up">+20.7%</td><td class="tnum">36.2%</td><td class="tnum">11,117.1</td></tr>
+        <tr><td>華新科<br><span class="small">2492 · TWSE</span></td><td><span class="chip grey">參考</span></td><td class="tnum">251.0</td><td class="tnum">48.08</td><td class="tnum">2.28</td><td class="tnum up">+8.8%</td><td class="tnum">17.3%</td><td class="tnum">1,217.9</td></tr></tbody>
+    </table>
+
+    <div class="grid2" style="margin-bottom:14px">
+      <div class="card">
+        <div class="ct">中位數要先講樣本數</div>
+        <div class="cb" style="font-size:15.2px">母體 5 家，但其中 <b>4 家的本益比在描述分母趨近零而不是估值</b>——千如與鈞寶的三位數本益比是低基期造成的，佳邦最新季營益率低於 5%，新聿科是興櫃沒有本益比。<br><br>所以本益比比較只能對 <b>1 家</b>，那不是中位數，是單一對照。P/S 與 P/B 兩把尺不受單季獲利波動影響，是本表比較可信的基準。</div>
+      </div>
+      <div class="card dark">
+        <div class="ct" style="color:#F4EFE4">最直接的對照</div>
+        <div class="cb" style="font-size:15.4px">臺慶科 3357：同為電感廠、同一天收盤，本益比 21.30 倍、TTM 營收年增 <span style="color:#FF7A3D">+24.8%</span>、市值 237.9 億元。<br><br>三集瑞：23.93 倍、<span style="color:#FF7A3D">-18.1%</span>、73.0 億元。<br><br><b style="color:#FF7A3D">同族群、同時點，成長方向相反而本益比同一級距。</b></div>
+      </div>
+    </div>
+
+    <div class="ct" style="margin-bottom:6px">毛利率領先在一年內收斂了 7.4 個百分點</div>
+    <table class="t compact">
+      <colgroup><col style="width:40%"><col style="width:20%"><col style="width:20%"><col style="width:20%"></colgroup>
+      <thead><tr><th></th><th>三集瑞</th><th>母體中位數</th><th>領先幅度</th></tr></thead>
+      <tbody>
+        <tr><td>2025 年度毛利率</td><td class="tnum">40.22%</td><td class="tnum">25.0%</td><td class="tnum up">＋15.2 pp</td></tr>
+        <tr><td>最新一季毛利率</td><td class="tnum">32.55%</td><td class="tnum">24.8%</td><td class="tnum">＋7.8 pp</td></tr>
+      </tbody>
+    </table>
+    <div class="spacer"></div>
+    <div class="note">本表刻意不放「AI 營收佔比」欄。各家對 AI 的定義與分母都不同，且多數只在法說會口頭揭露，放進同一欄會製造一個看起來可比、實際不可比的數字。</div>
+  </div>
+  <div class="wm">族群</div>
+  <div class="foot"><div><b>韭菜之聲 · 個股完整研究</b><br>三集瑞-KY 6862 · 資料基準 2026-08-10（星期一）</div><div class="disclaimer">本報告不構成投資建議</div></div>
+</section>
+
+<!-- ══════════ P11 估值 ══════════ -->
+<section class="page">
+  <div class="inner">
+    <div class="sechead"><div><span class="secno">§10</span><span class="seclabel">估值</span></div><div class="pageno">11 / 12</div></div>
+    <h1 class="pagetitle">三把尺不同意，<span class="o">而那就是結論</span></h1>
+    <p class="lede">窗口先講清楚：這檔股票 2024-10-23（星期三）才掛牌，可得歷史 22 個月，完全不含 2021 到 2022 缺貨潮。所以下面的百分位只描述上市至今，不是長週期估值帶。</p>
+
+    <div style="margin-bottom:6px">
+      <div class="ruler"><div class="rk">P/E</div><div class="rtrack"><div class="rmark" style="left:84%"></div></div><div class="rpct">84</div></div>
+      <div class="ruler"><div class="rk">P/S</div><div class="rtrack"><div class="rmark" style="left:46%"></div></div><div class="rpct">46</div></div>
+      <div class="ruler"><div class="rk">P/B</div><div class="rtrack"><div class="rmark" style="left:20%"></div></div><div class="rpct">20</div></div>
+    </div>
+    <div class="note" style="margin-bottom:14px">百分位越右代表相對自身歷史越貴。三把尺分歧的原因：股價跌了，但淨值被可轉債墊高、獲利被匯損壓低。三個分母不同，不可畫在同一條連續尺度上取平均。</div>
+
+    <div class="ct" style="margin-bottom:6px">溢價拆帳：倍數固定在跳點前的 15.08 倍，只動分母</div>
+    <table class="t compact" style="margin-bottom:10px">
+      <colgroup><col style="width:31%"><col style="width:15%"><col style="width:16%"><col style="width:38%"></colgroup>
+      <thead><tr><th>組件</th><th>增量 EPS</th><th>價值（元）</th><th>開獎牌 / 撤銷觸發</th></tr></thead>
+      <tbody>
+        <tr><td>A 已實現獲利（最近一季年化）</td><td class="tnum">4.00</td><td class="tnum">60.32</td><td class="small">每季財報 / 2026Q2 每股盈餘低於 1.00 元</td></tr>
+        <tr><td>B 單季年化與最近四季的差額</td><td class="tnum">2.09</td><td class="tnum">31.52</td><td class="small">2026 年半年報 / 營益率低於 12.89%</td></tr>
+        <tr><td>C 2025Q2 業外損失不重演</td><td class="tnum">3.19</td><td class="tnum">48.15</td><td class="small">每季業外損益 / 新台幣再單季升值逾 10%</td></tr>
+        <tr><td><b>小計</b></td><td class="tnum"><b>9.28</b></td><td class="tnum"><b>139.99</b></td><td class="small">三組件皆為已實現或正常化，haircut 0%</td></tr>
+        <tr><td><b>現價</b></td><td></td><td class="tnum"><b>146.0</b></td><td class="small">2026-08-07（星期五） 收盤</td></tr>
+        <tr><td><b class="o">殘差</b></td><td></td><td class="tnum dn" style="font-size:19px"><b>6.01</b></td><td class="small">佔現價 +4.1%</td></tr>
+      </tbody>
+    </table>
+
+    <div class="alert" style="margin-bottom:12px"><b>殘差不足以判定市場有沒有為 AI 付溢價。</b>錨定取中位數 15.08 倍時殘差 +4.1%，取同期 p25（12.84 倍）是 +18.4%、p75（18.50 倍）是 -17.6%。<b>殘差的絕對值小於錨定選擇造成的擺動。</b>換同業 21.30 倍是 -35.4%；改用實際稅費殘差會翻負，損益兩平稅率 10.02%。<b>切點由序列偵測</b>：本益比在 2025-08-26（星期二） 單日跳 27.6%，不是猜的日期；跳點之後中位數被墊高到 18.95 倍。</div>
+
+    <div class="verdict">
+      <div class="vbox"><div class="vk">現金流量法 BEAR</div><div class="vv tnum">30.53</div><div class="vs">泰國廠拖累延長</div></div>
+      <div class="vbox"><div class="vk">現金流量法 BASE</div><div class="vv tnum">71.72</div><div class="vs">WACC×g 敏感度 52.6 ~ 109.5 元</div></div>
+      <div class="vbox"><div class="vk">現金流量法 BULL</div><div class="vv tnum">116.12</div><div class="vs">拖累期縮短，非預期值</div></div>
+    </div>
+    <div class="note">三情境是<b>作者自建的集團情境</b>，不是對公司申報數字的重述。<b>「全部低於現價」只在主用參數下成立</b>：改採日報酬 beta（1.139 對週 1.882，差 65.3%），WACC 由 10.16% 降到 6.78%，Bull 變成 212.63 元、高於現價。<b>分歧也不是單一原因</b>：把 2026 年 7 億元資本支出整筆加回，Base 只從 71.72 升到 84.43 元，剩下 55.56 元來自獲利起點（倍數法隱含年度淨利 464.2 百萬元 vs 現金流量法 2026 年 196.8 百萬元）。</div>
+    <div class="spacer"></div>
+  </div>
+  <div class="wm">估值</div>
+  <div class="foot"><div><b>韭菜之聲 · 個股完整研究</b><br>三集瑞-KY 6862 · 資料基準 2026-08-10（星期一）</div><div class="disclaimer">本報告不構成投資建議</div></div>
+</section>
+
+<!-- ══════════ P12 判讀框架 ══════════ -->
+<section class="page">
+  <div class="inner">
+    <div class="sechead"><div><span class="secno">§11</span><span class="seclabel">判讀框架與缺口</span></div><div class="pageno">12 / 12</div></div>
+    <h1 class="pagetitle">誰在定價，<span class="o">以及哪些格子是空的</span></h1>
+
+    <div class="grid3" style="margin-bottom:14px">
+      <div class="card"><div class="roman">短期</div><div class="ct">籌碼結構</div><div class="cb" style="font-size:15px">集保單週快照：6 個持有人握 68.83%，其餘級距 31.17%、約 22.7 億元。投信在所有窗口都是 0 張。<br><br><b>只有單週快照，不判斷大戶動向；法人交易量小也不足以證明誰是邊際定價者。</b></div></div>
+      <div class="card"><div class="roman">中期</div><div class="ct">財務兌現接棒</div><div class="cb" style="font-size:15px">7 月單月營收年增 27.9%，是 2025 年 8 月以來首度轉正。但前 7 月累計仍年減 21.70%。<br><br><b>一個月不成趨勢。</b>需要第二、第三個月確認，以及半年報的毛利率。</div></div>
+      <div class="card"><div class="roman">長期</div><div class="ct">基本面天花板</div><div class="cb" style="font-size:15px">現金流量法三情境 30.53 到 116.12 元（主用週 beta）；改採日 beta 則上緣到 212.63 元。<br><br><b>區間寬到這個程度，本身就是結論。</b></div></div>
+    </div>
+
+    <div class="ct" style="margin-bottom:5px">工具分工：每一頁管哪個決策</div>
+    <table class="t compact" style="margin-bottom:14px">
+      <colgroup><col style="width:22%"><col style="width:26%"><col style="width:52%"></colgroup>
+      <thead><tr><th>決策</th><th>聽哪個訊號</th><th>目前讀數</th></tr></thead>
+      <tbody>
+        <tr><td>持不持有</td><td>20 日均線</td><td class="tnum">收盤 146.0 元 / MA20 145.45 元，剛站上；但量能只有均量 0.40 倍，站上的品質不高</td></tr>
+        <tr><td>加不加碼</td><td>財務兌現的開獎牌</td><td>2026 年半年報（2026-08-31（星期一） 前）與 8 月營收（2026-09-10（星期四） 前）</td></tr>
+        <tr><td>下檔參考</td><td>Bear 情境值</td><td class="tnum">30.53 元。作者自建的悲觀情境，不是公司申報路徑，也不是部位建議</td></tr>
+      </tbody>
+    </table>
+
+    <div class="ct" style="margin-bottom:5px">8 格資料缺口（對外揭露不存在）＋ 2 條已補齊但仍有殘留限制</div>
+    <div class="gapgrid"><div class="gapitem"><div class="gk">2026 年第二季財報</div><div class="gv">A｜尚未到法定申報期限 2026-08-31（星期一）</div></div>
+      <div class="gapitem"><div class="gk">功率電感個別廠商市佔</div><div class="gv">A｜市調只發全品類或前五合計，不揭露個別公司</div></div>
+      <div class="gapitem"><div class="gk">AI 伺服器絕對出貨台數與單機顆數</div><div class="gv">A｜市調只發成長率；官方未揭露供電相數</div></div>
+      <div class="gapitem"><div class="gk">客戶官方具名</div><div class="gv">A｜年報依規定得以代號揭露，只能以成長率反推〔假說〕</div></div>
+      <div class="gapitem"><div class="gk">AI 級電感同規格價差</div><div class="gv">A｜三種倍數說法互相矛盾且無一有原始口徑</div></div>
+      <div class="gapitem"><div class="gk">泰國廠實際完工／試產日</div><div class="gv">A｜公司只給季度口徑且已後移三次，無公告</div></div>
+      <div class="gapitem"><div class="gk">可轉債未轉換餘額</div><div class="gv">A｜轉換期剛開始，尚無月轉換情形公告</div></div>
+      <div class="gapitem"><div class="gk">「全球前三」排名的原始口徑</div><div class="gv">A｜查無任何原始統計，故本報告不寫排名</div></div>
+      <div class="gapitem"><div class="gk">當期（2025／2026）產能利用率</div><div class="gv">殘留｜2022-2024 已補齊；當期公司仍未揭露，故毛利率拆解不給點估計</div></div>
+      <div class="gapitem"><div class="gk">關務署 10 碼號列出口統計</div><div class="gv">殘留｜已取得 HS6 850450 序列；10 碼查詢頁以 CAPTCHA 防護，且該口徑量不到本案標的</div></div></div>
+
+    <div class="spacer"></div>
+    <div class="alert"><b>全案終評 ACCEPTED-PARTIAL。</b>兩位獨立審查者共六個回合、35 條 finding 全數採納並修正，其中 3 條 P0 會改變結論方向（主筆自查 1、獨立審查 2）。上一版列為「本案漏查而非資料不存在」的 4 格——分廠產能利用率、千張大戶週頻序列、台灣電感出口統計、資本支出公開路徑——<b>已於資料基準日全部補齊</b>。仍為 ACCEPTED-PARTIAL 而非 PASS，是因為六個 Phase 各有一到兩格公司未揭露或法定申報期未到的資料。完整紀錄在 corpus 的審修軌跡。</div>
+  </div>
+  <div class="wm">框架</div>
+  <div class="foot"><div><b>韭菜之聲 · 個股完整研究</b><br>三集瑞-KY 6862 · 資料基準 2026-08-10（星期一） · claim ledger 57 條</div><div class="disclaimer">本報告不構成投資建議</div></div>
+</section>
+
+</body>
+</html>
