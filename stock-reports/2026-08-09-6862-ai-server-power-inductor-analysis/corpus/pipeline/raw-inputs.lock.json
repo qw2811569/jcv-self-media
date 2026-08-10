@@ -244,6 +244,60 @@
       }
     },
     {
+      "path": "raw/3357_tdcc_weekly.json",
+      "bytes": 110383,
+      "sha256": "6cdd1327f84896f0a3ef8728af3725f4f19bc8d87ba590ae2985dda75d4aff10",
+      "consumers": [
+        "build_chips_6862.py"
+      ],
+      "rows": 816,
+      "observed_first": "2025-08-15",
+      "observed_last": "2026-08-07",
+      "source": {
+        "provider": "TDCC_WEEKLY",
+        "dataset": "qryStock-weekly-history",
+        "data_id": "3357",
+        "start_date": "rolling-one-year",
+        "end_date": null
+      }
+    },
+    {
+      "path": "raw/3236_tdcc_weekly.json",
+      "bytes": 110515,
+      "sha256": "b3d70643a09412588beb72b55e51e00ea40ae09f2ae4e39417f47d4243a1028c",
+      "consumers": [
+        "build_chips_6862.py"
+      ],
+      "rows": 816,
+      "observed_first": "2025-08-15",
+      "observed_last": "2026-08-07",
+      "source": {
+        "provider": "TDCC_WEEKLY",
+        "dataset": "qryStock-weekly-history",
+        "data_id": "3236",
+        "start_date": "rolling-one-year",
+        "end_date": null
+      }
+    },
+    {
+      "path": "raw/6155_tdcc_weekly.json",
+      "bytes": 110174,
+      "sha256": "7caed7bf5bf719dd4a2190c69ca05a748c4c0cfd176eb27e5a7276361498f1be",
+      "consumers": [
+        "build_chips_6862.py"
+      ],
+      "rows": 816,
+      "observed_first": "2025-08-15",
+      "observed_last": "2026-08-07",
+      "source": {
+        "provider": "TDCC_WEEKLY",
+        "dataset": "qryStock-weekly-history",
+        "data_id": "6155",
+        "start_date": "rolling-one-year",
+        "end_date": null
+      }
+    },
+    {
       "path": "raw/3357_balance.json",
       "bytes": 347250,
       "sha256": "fa1d3c81e7d8077e4c131baa9922c317a4e82412e945740b62fe289a7fc51cee",

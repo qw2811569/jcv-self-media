@@ -155,7 +155,7 @@ table.t td.dn{color:#625D55;font-weight:900;}
   <div class="covermain">
     <div class="series">族群 · 主題報告 · 第一號</div>
     <h1>高功率電感<br><span class="codebig">AI 伺服器供電</span></h1>
-    <div class="deck">錢先進了 MLCC，才輪到電感；而族群裡 AI 佔比最高的那一檔，營收是唯一衰退的。這份報告用五檔的申報文件對照市場敘事，量出「族群在漲」跟「這家公司在賺」是不是同一件事。</div>
+    <div class="deck">錢先進了 MLCC，才輪到電感；而族群裡<b>宣稱</b> AI／伺服器佔比最高的那一檔，營收卻是唯一衰退的——高佔比未必已經轉成出貨。這份報告用五檔的申報文件對照市場敘事，量出「族群在漲」跟「這家公司在賺」是不是同一件事。</div>
     <div class="coverfacts">
       <div class="coverfact"><div class="v">4+1</div><div class="k">核心可比 4 檔各建一本 DCF · 另 1 檔集團代理不評級</div></div>
       <div class="coverfact"><div class="v">+133.8%</div><div class="k">族群年初至今最強（國巨）· 但距高點 -55.7%</div></div>
@@ -188,7 +188,7 @@ table.t td.dn{color:#625D55;font-weight:900;}
     <div class="sechead"><span class="secno">§02</span><span class="seclabel">估值方法：兩個陷阱先講</span></div>
     <div class="lede">核心可比四檔目前都在賺錢，所以尺是本益比。但這條尺在這個族群有兩個會騙人的地方，不先講清楚，整張表就是誤導。</div>
 
-    <div class="ct">五檔橫向對照（{{PRICE_DATE}}）</div>
+    <div class="ct">核心四檔 ＋ 國巨（集團代理，僅供參考、不進任何中位數）（{{PRICE_DATE}}）</div>
     <table class="t compact">
       <colgroup><col style="width:20%"><col style="width:13%"><col style="width:12%"><col style="width:12%"><col style="width:14%"><col style="width:14%"><col style="width:15%"></colgroup>
       <thead><tr><th>公司</th><th>市值（億）</th><th>本益比</th><th>股價淨值比</th><th>FY2025 毛利率%</th><th>近季毛利率%</th><th>TTM 營收年增%</th></tr></thead>
@@ -201,13 +201,23 @@ table.t td.dn{color:#625D55;font-weight:900;}
     <div class="ct" style="margin-top:18px">陷阱二：6862 的本益比 {{TARGET_PER}} 倍，分母被一次匯損墊低</div>
     <div class="gv">最近四季每股盈餘裡有一整季（2025 年第二季）的獲利被業外匯兌損失吃光——那一季營業利益是當年最高的，稅後淨利卻只有 1.7 萬元。把那一季正常化之後，現價的隱含倍數是 <b>{{NORMALISED_MULTIPLE}} 倍</b>，不是 {{TARGET_PER}} 倍（表中四捨五入為 23.9）。<b>「貴不貴」換一個分母就換一個答案。</b></div>
 
-    <div class="ct" style="margin-top:20px">四檔各建一本 DCF：現價全部遠高於自己的 Base</div>
+  </div>
+  <div class="wm">估值</div>
+  <div class="foot"><div><b>韭菜之聲 · 族群完整研究</b><br>高功率電感／AI 伺服器供電 · 資料基準 {{AS_OF}}</div><div class="disclaimer">本報告不構成投資建議</div></div>
+</section>
+
+<!-- ═══ 四檔 DCF ═══ -->
+<section class="page">
+  <div class="inner">
+    <div class="sechead"><span class="secno">§03</span><span class="seclabel">四檔各建一本 DCF</span></div>
+    <div class="lede">族群報告跟個股報告的差別在這裡：<b>每一檔都要建模</b>，不是一檔深、其餘各佔一行。四本工作簿在 <span class="tnum">dcf/</span>。</div>
+    <div class="ct" style="margin-top:20px">四檔各建一本 DCF：現價均高於各自 Base，隱含 43% 到 91% 的下修空間</div>
     <table class="t compact">
       <colgroup><col style="width:19%"><col style="width:11%"><col style="width:10%"><col style="width:11%"><col style="width:10%"><col style="width:13%"><col style="width:12%"><col style="width:14%"></colgroup>
       <thead><tr><th>檔</th><th>現價</th><th>Bear</th><th>Base</th><th>Bull</th><th>Base 隱含空間</th><th>WACC</th><th>終值佔企業價值</th></tr></thead>
       <tbody>{{VALUATION_ROWS}}</tbody>
     </table>
-    <div class="note">三檔同業套<b>同一組機械規則</b>（營收沿用 TTM 年增率並逐年收斂、營益率沿用近四季實績±3 個百分點、資本支出設為折舊的 1.1 倍），不逐檔手調——手調會讓「誰比較好」變成作者挑參數挑出來的結果。6862 沿用個股版逐條寫過理由的情境，不在此重算，避免同一標的出現兩組數字。四本工作簿在 <span class="tnum">dcf/</span>。</div>
+    <div class="note">臺慶科、千如、鈞寶三檔套<b>同一組機械規則</b>（營收沿用 TTM 年增率並逐年收斂、營益率沿用近四季實績正負 3 個百分點、資本支出設為折舊的 1.1 倍），不逐檔手調——手調會讓「誰比較好」變成作者挑參數挑出來的結果。<b>6862 那一本不是用這組規則生成的</b>：它沿用個股完整研究裡逐條寫過理由的情境假設，本報告直接引用其結果、不重算，避免同一標的出現兩組數字。所以四本工作簿裡有三本同規則、一本另有出處，讀跨檔比較時要記得這件事。工作簿在 <span class="tnum">dcf/</span>。</div>
     <div class="alert"><b>四檔的 Base 都在現價下方 43% 到 91%，而終值佔企業價值都在 75% 以上。</b>兩件事要一起讀：現價定價的<b>不是</b>中循環的現金流，而終值佔比這麼高也代表這組估值本身對永續假設極度敏感。<b>這不是目標價，是「現在輪到誰定價」的量測結果。</b>三情境皆為作者自建，需條件兌現·非保證。</div>
 
   <div class="wm">估值</div>
@@ -217,7 +227,7 @@ table.t td.dn{color:#625D55;font-weight:900;}
 <!-- ═══ 頁 4 · 產業鏈地圖 ═══ -->
 <section class="page">
   <div class="inner">
-    <div class="sechead"><span class="secno">§03</span><span class="seclabel">產業鏈地圖：五檔各站在哪一層</span></div>
+    <div class="sechead"><span class="secno">§04</span><span class="seclabel">產業鏈地圖：五檔各站在哪一層</span></div>
     <div class="lede">同樣叫「電感族群」，五檔其實站在四個不同的層。分不清層，就會拿上游材料廠的成長率去解釋下游模組廠的訂單。</div>
 
     <div class="chain">
@@ -236,7 +246,7 @@ table.t td.dn{color:#625D55;font-weight:900;}
 <!-- ═══ 頁 5 · 資金輪動順序 × 籌碼 ═══ -->
 <section class="page">
   <div class="inner">
-    <div class="sechead"><span class="secno">§04</span><span class="seclabel">資金輪動順序：誰先漲、誰還沒動</span></div>
+    <div class="sechead"><span class="secno">§05</span><span class="seclabel">資金輪動順序：誰先漲、誰還沒動</span></div>
     <div class="lede">年初至今漲幅與距高點跌幅<b>必須並列</b>。只放前者會讓人以為現在是起漲，只放後者會讓人以為族群完蛋。</div>
 
     <table class="t compact">
@@ -255,22 +265,69 @@ table.t td.dn{color:#625D55;font-weight:900;}
     <div class="ct" style="margin-top:16px">順序讀出來的三件事</div>
     <div class="grid3">
       <div><div class="gk">錢從大型 MLCC 開始</div><div class="gv">國巨與華新科先漲一倍以上，才輪到電感。這符合被動元件的歷史循環：缺貨訊號先出現在 MLCC。</div></div>
-      <div><div class="gk">有高點紀錄的三檔已回檔四到六成</div><div class="gv">國巨與華新科距高點 -55.7% 與 -61.1%，臺慶科 -44.3%；千如、鈞寶、三集瑞本案未取得可比高點，表中以「—」標示，<b>不併入這句話</b>。<b>「族群在漲」是年初到高點那一段的事，不是現在。</b></div></div>
+      <div><div class="gk">有高點紀錄的三檔已回檔四到六成</div><div class="gv">國巨與華新科距高點 -55.7% 與 -61.1%，臺慶科 -44.3%；千如、鈞寶、三集瑞在該期間<b>未創近一年新高</b>，因此「距 2026 年 6–7 月高點」對它們不適用，表中以「—」標示，<b>不併入這句話</b>——不是選擇性略過不利數據。<b>「族群在漲」是年初到高點那一段的事，不是現在。</b></div></div>
       <div><div class="gk">AI 佔比最高的那檔沒漲</div><div class="gv">6862 年初至今 -4.3%。族群輪動沒有輪到它，因為它的營收在衰退——敘事與帳的落差就在這裡。</div></div>
     </div>
 
-    <div class="ct" style="margin-top:18px">籌碼：以 6862 為例，51 週集保序列</div>
-    <div class="gv">{{TDCC_FIRST}} 到 {{TDCC_LAST}}，千張以上級距的<b>絕對持股只變動 {{TDCC_TOP_CHANGE}}%</b>，其中含一段連續 {{TDCC_FROZEN_WEEKS}} 週完全不動；同期 10 張以下級距的持股比重由 {{TDCC_RETAIL_FIRST}}% 升到 {{TDCC_RETAIL_LAST}}%，股東總戶數增加 {{TDCC_HOLDERS_CHANGE}}%。<b>股東結構在向下層擴散</b>。</div>
+    <div class="ct" style="margin-top:18px">長期結構背景：6862 的 51 週集保序列</div>
+    <div class="gv">{{TDCC_FIRST}} 到 {{TDCC_LAST}}，千張以上級距的<b>絕對持股只變動 {{TDCC_TOP_CHANGE}}%</b>，其中含一段連續 {{TDCC_FROZEN_WEEKS}} 週完全不動；同期 10 張以下級距的持股比重由 {{TDCC_RETAIL_FIRST}}% 升到 {{TDCC_RETAIL_LAST}}%，股東總戶數增加 {{TDCC_HOLDERS_CHANGE}}%。<b>股東結構在向下層擴散</b>。<br><b>這是 51 週的長期背景，不是判定輸入</b>——下一頁四檔的籌碼判定一律用最近 20 個交易日所涵蓋的集保週，兩個窗口不可互相代入。</div>
     <div class="note">頂層佔比下降<b>不等於大戶減持</b>——絕對股數幾乎沒動，佔比的變化主要來自分母結構。級距序列只有週結餘額，沒有交易流向與受益人穿透，所以本報告不推論大戶意圖，也不宣稱誰是邊際定價者。</div>
   </div>
   <div class="wm">籌碼</div>
   <div class="foot"><div><b>韭菜之聲 · 族群完整研究</b><br>高功率電感／AI 伺服器供電 · 資料基準 {{AS_OF}}</div><div class="disclaimer">本報告不構成投資建議</div></div>
 </section>
 
+<!-- ═══ 四檔籌碼判定 ═══ -->
+<section class="page">
+  <div class="inner">
+    <div class="sechead"><span class="secno">§06</span><span class="seclabel">四檔各給一個籌碼判定</span></div>
+    <div class="lede">判準對四檔一致、寫死在程式裡，不逐檔手調。窗口一律 20 個交易日——法人、價格、融資、集保都取同一段，<b>不混用長短窗</b>。</div>
+
+    <table class="t compact">
+      <colgroup><col style="width:15%"><col style="width:9%"><col style="width:9%"><col style="width:8%"><col style="width:10%"><col style="width:10%"><col style="width:10%"><col style="width:10%"><col style="width:19%"></colgroup>
+      <thead><tr><th>檔</th><th>收盤</th><th>MA20</th><th>量能</th><th>外資（張）</th><th>投信（張）</th><th>融資Δ（張）</th><th>集中度Δ(pp)</th><th>判定</th></tr></thead>
+      <tbody>{{CHIPS_ROWS}}</tbody>
+    </table>
+
+    <div class="ct" style="margin-top:16px">判準（四檔一致）</div>
+    <div class="grid3">
+      <div><div class="gk">佈局</div><div class="gv">外資與投信同向淨買 ＋ 千張以上集中度上升（絕對股數與佔比須同向）</div></div>
+      <div><div class="gk">法人分歧</div><div class="gv">外資與投信方向相反。這不是「沒有形狀」，它就是分歧</div></div>
+      <div><div class="gk">未命中既有模型</div><div class="gv">上述皆未滿足時的 fallback，<b>不給方向判定</b>，只列成立的個別條件</div></div>
+    </div>
+
+    <div class="alert"><b>三件事先講明白，否則這張表會被讀錯。</b>①「雙手」＝外資與投信；自營不進判定但拆成自行買賣與避險兩欄輸出，自行買賣作同向確認。②集中度主指標是千張以上<b>佔集保庫存比例</b>（分母是庫存總數，不是下層戶數），絕對股數作輔助，兩者須同向才認列。③千張級距有<b>門檻跳動</b>：帳戶由 999 張跨到 1,001 張會讓整筆庫存跳進上層級距，不等於當週新增千張買盤。</div>
+  </div>
+  <div class="wm">判定</div>
+  <div class="foot"><div><b>韭菜之聲 · 族群完整研究</b><br>高功率電感／AI 伺服器供電 · 資料基準 {{AS_OF}}</div><div class="disclaimer">本報告不構成投資建議</div></div>
+</section>
+
+<!-- ═══ 各檔細看 A ═══ -->
+<section class="page">
+  <div class="inner">
+    <div class="sechead"><span class="secno">§07</span><span class="seclabel">各檔細看：核心兩檔</span></div>
+    <div class="lede">估值、籌碼、營運三欄並列。同一檔的三個面向常常互相矛盾——矛盾本身就是結論。</div>
+    {{COMPANY_CARDS_A}}
+  </div>
+  <div class="wm">細看</div>
+  <div class="foot"><div><b>韭菜之聲 · 族群完整研究</b><br>高功率電感／AI 伺服器供電 · 資料基準 {{AS_OF}}</div><div class="disclaimer">本報告不構成投資建議</div></div>
+</section>
+
+<!-- ═══ 各檔細看 B ═══ -->
+<section class="page">
+  <div class="inner">
+    <div class="sechead"><span class="secno">§08</span><span class="seclabel">各檔細看：外圍兩檔</span></div>
+    <div class="lede">這兩檔市值都低於 50 億元防火牆門檻，本報告對它們不給最高評級。</div>
+    {{COMPANY_CARDS_B}}
+  </div>
+  <div class="wm">細看</div>
+  <div class="foot"><div><b>韭菜之聲 · 族群完整研究</b><br>高功率電感／AI 伺服器供電 · 資料基準 {{AS_OF}}</div><div class="disclaimer">本報告不構成投資建議</div></div>
+</section>
+
 <!-- ═══ 頁 6 · 風險與反證 ═══ -->
 <section class="page">
   <div class="inner">
-    <div class="sechead"><span class="secno">§05</span><span class="seclabel">風險與反證：五個會讓這個族群論述作廢的東西</span></div>
+    <div class="sechead"><span class="secno">§09</span><span class="seclabel">風險與反證：五個會讓這個族群論述作廢的東西</span></div>
     <div class="lede">五檔都在賺錢，所以這一頁不放投機標的，改放反證——如果這些成立，前面五頁的族群邏輯就不成立。</div>
 
     <div class="ladder">
@@ -288,7 +345,7 @@ table.t td.dn{color:#625D55;font-weight:900;}
 <!-- ═══ 頁 7 · 追蹤表 ═══ -->
 <section class="page">
   <div class="inner">
-    <div class="sechead"><span class="secno">§06</span><span class="seclabel">族群作帳時間節點與追蹤表</span></div>
+    <div class="sechead"><span class="secno">§10</span><span class="seclabel">族群作帳時間節點與追蹤表</span></div>
     <div class="lede">這一頁是這份報告唯一要你「按時回來看」的東西。每一列都寫明：看什麼、什麼時候開獎、看到什麼算邏輯作廢。</div>
 
     <div class="timeline2">
@@ -304,6 +361,33 @@ table.t td.dn{color:#625D55;font-weight:900;}
     <div class="alert"><b>這份報告會在什麼情況下整份作廢：</b>若 2026 年第二季財報顯示族群毛利率<b>普遍</b>下滑（不只 6862 一家），則本報告「這是結構升級而非景氣循環」的前提不成立，應改用循環股的尺重估——族群層的歷史錨是 2018 年那一輪，當時本益比從 46 倍崩到 5 到 8 倍。</div>
   </div>
   <div class="wm">追蹤</div>
+  <div class="foot"><div><b>韭菜之聲 · 族群完整研究</b><br>高功率電感／AI 伺服器供電 · 資料基準 {{AS_OF}}</div><div class="disclaimer">本報告不構成投資建議</div></div>
+</section>
+
+<!-- ═══ 方法與可稽核性 ═══ -->
+<section class="page">
+  <div class="inner">
+    <div class="sechead"><span class="secno">§11</span><span class="seclabel">方法、限制與可稽核性</span></div>
+    <div class="lede">這一頁寫的是「這份報告哪裡靠得住、哪裡靠不住」。願意把限制寫在同一份文件裡，讀者才有辦法判斷前面十一頁的重量。</div>
+
+    <div class="ct">數字從哪裡來</div>
+    <div class="gv">本報告與 6862 個股完整研究<b>共用同一份 claim ledger（{{LEDGER_COUNT}} 條）與 data-lock</b>，不另建一套。一手來源以公開資訊觀測站年報、公開說明書、法說會簡報、交易所與集保結算所申報資料為主；市調機構數字一律標為估計並註明口徑。報告內每個數字都由 producer 從 pipeline JSON 取出，<b>不手打</b>。</div>
+
+    <div class="ct" style="margin-top:16px">四檔 DCF 的規則</div>
+    <div class="gv">三檔同業套<b>同一組機械規則</b>：營收沿用 TTM 年增率並逐年收斂、營益率沿用近四季實績正負 3 個百分點、資本支出設為折舊的 1.1 倍、永續成長率 0、1、2 個百分點三檔。不逐檔手調——手調會讓「誰比較好」變成作者挑參數挑出來的結果。6862 沿用個股版逐條寫過理由的情境，不重算。</div>
+
+    <div class="ct" style="margin-top:16px">已知限制（不藏）</div>
+    <div class="ladder">
+      <div class="ladderrow"><div class="lk">級距門檻跳動</div><div class="lv">帳戶由 999 張跨到 1,001 張，整筆庫存會跳進千張級距，不等於當週新增千張買盤。集保亦載明融資融券、借券、擔保品等專戶按專戶股數計算。</div></div>
+      <div class="ladderrow"><div class="lk">單標籤判定</div><div class="lv">籌碼判定目前是單標籤，理論上可能有形狀被前面的分支搶先命中。四檔當前無重疊，但這不等於規則安全。</div></div>
+      <div class="ladderrow"><div class="lk">終值佔比偏高</div><div class="lv">四檔的終值佔企業價值都在七成五以上，代表這組估值對永續假設極度敏感。這是方法本身的性質，不是調參數能調掉的。</div></div>
+      <div class="ladderrow"><div class="lk">新聿科未納評級</div><div class="lv">7912 題材純度與 6862 同級，但興櫃無季報、無本益比、無集保申報，只能比股價與月營收，因此列觀察名單而不進任何比較或中位數。</div></div>
+      <div class="ladderrow"><div class="lk">半年報未到齊</div><div class="lv">法定申報期限是 2026-08-31（星期一）。本報告的財務面止於各檔最近可得季報加 7 月營收。</div></div>
+    </div>
+
+    <div class="alert"><b>這份報告會在什麼情況下整份作廢：</b>若 2026 年第二季財報顯示族群毛利率<b>普遍</b>下滑（不只單一檔），則「這是結構升級而非景氣循環」的前提不成立，應改用循環股的尺重估——族群層的歷史錨是 2018 年那一輪，當時本益比從 46 倍崩到 5 到 8 倍。</div>
+  </div>
+  <div class="wm">方法</div>
   <div class="foot"><div><b>韭菜之聲 · 族群完整研究</b><br>高功率電感／AI 伺服器供電 · 資料基準 {{AS_OF}}</div><div class="disclaimer">本報告不構成投資建議</div></div>
 </section>
 
