@@ -1,0 +1,75 @@
+{
+  "schema_version": "production-run-receipt/v1",
+  "episode": "ep45",
+  "slot_type": "wed",
+  "started_at": "2026-08-14T10:37:21.179Z",
+  "completed_at": "2026-08-14T10:37:21.225Z",
+  "node": {
+    "exec_path": "/Users/chenkuichen/.nvm/versions/node/v24.13.1/bin/node",
+    "version": "v24.13.1"
+  },
+  "runner": {
+    "path": "tools/run-slot.mjs",
+    "sha256": "6f467496cd231f15a93fdf314d0dc8811f73154557f69d5bb70d00f8cabba7e8"
+  },
+  "contract": {
+    "episode_types_sha256": "cbeaf66586eac2b4f4d5f61445fec8a2f4a212013978cca677ea3f0ec49a05ff",
+    "episode_registry_sha256": "be077968d09e913270662e001b4fc66ef6a235d3b2fdd402dbbd541c1b38f4a3"
+  },
+  "disposition": "REVIEW_REQUIRED",
+  "ran": [
+    "verify-weekly-scorecard"
+  ],
+  "failures": [],
+  "artifacts": [
+    {
+      "id": "marketPack",
+      "state": "canonical",
+      "patterns": [
+        "market-pack.json"
+      ],
+      "files": [
+        {
+          "path": "ep45/market-pack.json",
+          "sha256": "d84ae2a42ff9c5188e41d4016f22868ca2e5c9ac68915cd9fafeaf78f729c02c"
+        }
+      ]
+    },
+    {
+      "id": "sectorBoard",
+      "state": "canonical",
+      "patterns": [
+        "sector-board.json"
+      ],
+      "files": [
+        {
+          "path": "ep45/sector-board.json",
+          "sha256": "9ee00376db976bb643dec5f8c7f4ac9e180da1a427d3cac8abc63f9758e560fc"
+        }
+      ]
+    },
+    {
+      "id": "weeklyScorecard",
+      "state": "canonical",
+      "patterns": [
+        "weekly-scorecard-*-data.json",
+        "EP{episode}-每週對帳單-*.html",
+        "EP{episode}-每週對帳單-*.jpg"
+      ],
+      "files": [
+        {
+          "path": "ep45/EP45-每週對帳單-2026-08-11.html",
+          "sha256": "173dd84f09c38690043f5658ca0356ab75fae591ccbd3b9368b9a76dc7b2c6e3"
+        },
+        {
+          "path": "ep45/EP45-每週對帳單-2026-08-11.jpg",
+          "sha256": "96d1f91ae97f16f3a39f05f23d55e2c79c68555c3f9562b71d07057ebc94fc64"
+        },
+        {
+          "path": "ep45/weekly-scorecard-2026-08-11-data.json",
+          "sha256": "72681a17495fa4b953c74fd28dc3d46bd2c97eb12f388b0d415853d88186c7c2"
+        }
+      ]
+    }
+  ]
+}

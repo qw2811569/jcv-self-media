@@ -1,0 +1,47 @@
+{
+  "_purpose": "錄音 × 稿 × 卡 的三方指紋綁定。錄完立刻跑，之後任一邊改動 --verify 會指出是哪一邊漂了。",
+  "episode": "EP45",
+  "bound_at": "2026-08-12 21:51:27",
+  "audio": {
+    "rel": "ep45/EP45-2026-08-12.mp3",
+    "sha256": "24974aab5b7336c50be71a0338792d6796274d87fd899517d66b1fa187d813b1",
+    "bytes": 29040907,
+    "duration_seconds": 1815,
+    "duration_source": "ffprobe"
+  },
+  "targets": [
+    {
+      "kind": "text",
+      "rel": "draft.md",
+      "sha256": "3eb8b7187cbe0f2e8c331e1c17fbef6a578a0f1d6ee3b66b9d630d00bca1c2f1",
+      "bytes": 19997
+    },
+    {
+      "kind": "text",
+      "rel": "rundown.md",
+      "sha256": "85b1a6454b82e2a1c4c393ffb83f1ca90195cf73bbec4d0d6aab82a5273958ee",
+      "bytes": 8491
+    },
+    {
+      "kind": "text",
+      "rel": "research.md",
+      "sha256": "9cfedd5d613d2c0ca1f86c18b0ab46a211e14a552e50de0c4518248fc5362817",
+      "bytes": 18423
+    },
+    {
+      "kind": "card_html",
+      "rel": "EP45-每週對帳單-2026-08-11.html",
+      "sha256": "173dd84f09c38690043f5658ca0356ab75fae591ccbd3b9368b9a76dc7b2c6e3",
+      "bytes": 11395
+    },
+    {
+      "kind": "card_image",
+      "rel": "EP45-每週對帳單-2026-08-11.jpg",
+      "sha256": "96d1f91ae97f16f3a39f05f23d55e2c79c68555c3f9562b71d07057ebc94fc64",
+      "bytes": 276488
+    }
+  ],
+  "out_of_scope": null,
+  "signed_off_by": null,
+  "signed_off_note": null
+}

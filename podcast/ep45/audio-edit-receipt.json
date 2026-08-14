@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "episode": "EP45",
+  "completed_at": "2026-08-12T21:50:28+08:00",
+  "source": {
+    "path": "ep45.wav",
+    "sha256": "c68f73263db3add4c80a283f9e21182cc942f78de58d9cfab8966ab5bb4a9378",
+    "bytes": 716550726,
+    "duration_seconds": 1866.016,
+    "preserved": true,
+    "post_render_inode": 125518153,
+    "post_render_mtime": "2026-08-12T20:30:49+08:00"
+  },
+  "output": {
+    "path": "EP45-2026-08-12.mp3",
+    "sha256": "24974aab5b7336c50be71a0338792d6796274d87fd899517d66b1fa187d813b1",
+    "bytes": 29040907,
+    "duration_seconds": 1814.987813,
+    "duration_display": "30:14.988",
+    "codec": "mp3",
+    "bitrate_bps": 128000,
+    "sample_rate_hz": 48000,
+    "channels": 1,
+    "channel_layout": "mono"
+  },
+  "edit": {
+    "manifest": "audio-edit-manifest.json",
+    "cut_count": 28,
+    "removed_seconds": 50.8202,
+    "join_count": 26,
+    "crossfade_ms": 8,
+    "policy": "只刪明確重唸、自我更正、卡詞與過長停頓；保留笑聲、自然語氣與有語意的重複"
+  },
+  "processing": {
+    "summary": "dual-mono downmix, 70 Hz high-pass, 3 kHz +0.6 dB presence, 1.6:1 gentle compression, two-pass EBU R128 loudness normalization",
+    "denoise": false,
+    "gate": false,
+    "exciter": false,
+    "mp3_encode_count": 1
+  },
+  "qa": {
+    "strict_full_decode": "pass",
+    "decoded_samples": 87119415,
+    "non_finite_samples": 0,
+    "dual_mono_integrated_lufs": -16.4,
+    "loudness_range_lu": 3.9,
+    "true_peak_dbtp": -2.3,
+    "silence_scan": {
+      "threshold_db": -34,
+      "minimum_seconds": 1.2,
+      "count": 3,
+      "longest_seconds": 1.346708,
+      "count_at_or_above_1_5_seconds": 0
+    },
+    "join_discontinuity": {
+      "global_p99_999_sample_delta": 0.23730469,
+      "max_join_sample_delta": 0.15672667,
+      "max_join_over_global_p99_999": 0.6604,
+      "absolute_click_guard_pass": true
+    },
+    "transcript_alignment": {
+      "full_output_model": "faster-whisper small",
+      "localized_models": [
+        "faster-whisper small beam-5",
+        "faster-whisper large-v3 word timestamps"
+      ],
+      "c005_verdict": "pass: removed the false '百分之二十／不是' correction and retained the intended '簡單年化，26 倍的本益比'"
+    }
+  },
+  "limitations": [
+    "QA is based on full decode, signal analysis, silence detection and multi-pass ASR alignment; this environment cannot perform subjective human listening.",
+    "The recording binding intentionally has no host sign-off until the host has personally auditioned the final MP3."
+  ]
+}

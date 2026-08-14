@@ -1,0 +1,23 @@
+{
+  "source_sha256": "c68f73263db3add4c80a283f9e21182cc942f78de58d9cfab8966ab5bb4a9378",
+  "source_preserved": true,
+  "cut_count": 28,
+  "removed_seconds": 50.8202,
+  "crossfade_ms": 8,
+  "expected_duration_seconds": 1814.9878,
+  "actual_duration_seconds": 1814.987813,
+  "output_bytes": 29040907,
+  "output_sha256": "24974aab5b7336c50be71a0338792d6796274d87fd899517d66b1fa187d813b1",
+  "loudnorm_first_pass": {
+    "input_i": "-24.70",
+    "input_tp": "-3.52",
+    "input_lra": "3.90",
+    "input_thresh": "-35.18",
+    "output_i": "-16.00",
+    "output_tp": "-2.00",
+    "output_lra": "3.80",
+    "output_thresh": "-26.51",
+    "normalization_type": "dynamic",
+    "target_offset": "0.00"
+  }
+}

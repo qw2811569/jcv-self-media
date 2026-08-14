@@ -1,0 +1,250 @@
+{
+  "schema_version": 1,
+  "episode": "EP45",
+  "date": "2026-08-12",
+  "source": {
+    "path": "podcast/ep45/ep45.wav",
+    "sha256": "c68f73263db3add4c80a283f9e21182cc942f78de58d9cfab8966ab5bb4a9378",
+    "bytes": 716550726,
+    "duration_seconds": 1866.016,
+    "format": "pcm_f32le 48000 Hz stereo dual-mono"
+  },
+  "review": {
+    "transcript_models": [
+      "faster-whisper small beam-5 full transcript",
+      "faster-whisper small word timestamps",
+      "faster-whisper large-v3 word timestamps",
+      "localized beam-5 / waveform / silence-boundary checks"
+    ],
+    "policy": "只刪可明確還原完整句子的重唸、自我更正與過長停頓；語意性重複保留"
+  },
+  "crossfade_ms": 8,
+  "cuts": [
+    {
+      "id": "C001",
+      "start": 0.0,
+      "end": 2.776,
+      "type": "long_silence",
+      "reason": "片頭保留約 0.5 秒空氣感"
+    },
+    {
+      "id": "C002",
+      "start": 82.62,
+      "end": 83.5,
+      "type": "repeated_word",
+      "reason": "載板重唸一次；保留前一次"
+    },
+    {
+      "id": "C003",
+      "start": 330.62,
+      "end": 331.7,
+      "type": "repeated_word",
+      "reason": "價格重唸一次；保留前一次"
+    },
+    {
+      "id": "C004",
+      "start": 394.6232,
+      "end": 395.2032,
+      "type": "repeated_word",
+      "reason": "利基電重唸一次；保留前一次"
+    },
+    {
+      "id": "C005",
+      "start": 441.9832,
+      "end": 445.15,
+      "type": "self_correction",
+      "reason": "刪除年化後誤說百分之二十與不是，保留正確的二十六倍本益比"
+    },
+    {
+      "id": "C006",
+      "start": 456.0432,
+      "end": 456.2032,
+      "type": "stutter",
+      "reason": "價能能不能中的多餘能"
+    },
+    {
+      "id": "C007",
+      "start": 617.8032,
+      "end": 621.2032,
+      "type": "self_correction_and_pause",
+      "reason": "刪除所以上禮拜其實、不是上禮拜的重啟，保留之前我就答應過"
+    },
+    {
+      "id": "C008",
+      "start": 753.0664,
+      "end": 755.665,
+      "type": "self_correction",
+      "reason": "刪除每股賺了百分之、不的錯誤起句，保留每股賺了 8.43 元"
+    },
+    {
+      "id": "C009",
+      "start": 786.12,
+      "end": 787.55,
+      "type": "long_silence",
+      "reason": "公司段落轉場停頓縮至約 0.8 秒"
+    },
+    {
+      "id": "C010",
+      "start": 788.6464,
+      "end": 790.2664,
+      "type": "repeated_word",
+      "reason": "英業達重唸一次；保留前一次"
+    },
+    {
+      "id": "C011",
+      "start": 813.1064,
+      "end": 813.8664,
+      "type": "repeated_word",
+      "reason": "技嘉重唸一次；保留前一次"
+    },
+    {
+      "id": "C012",
+      "start": 921.05,
+      "end": 922.9,
+      "type": "long_silence",
+      "reason": "九檔名單轉入高功率電感段落的過長空白"
+    },
+    {
+      "id": "C013",
+      "start": 1047.7,
+      "end": 1049.1,
+      "type": "long_silence",
+      "reason": "全球市場轉入台股觀察的過長空白"
+    },
+    {
+      "id": "C014",
+      "start": 1095.15,
+      "end": 1096.45,
+      "type": "long_silence",
+      "reason": "價量分析句間停頓縮短"
+    },
+    {
+      "id": "C015",
+      "start": 1335.5296,
+      "end": 1336.2896,
+      "type": "repeated_filler",
+      "reason": "那、那個比較難中的第一個那"
+    },
+    {
+      "id": "C016",
+      "start": 1363.5896,
+      "end": 1364.0696,
+      "type": "repeated_phrase",
+      "reason": "還沒有重啟一次；保留還沒有那個很大的業外收益"
+    },
+    {
+      "id": "C017",
+      "start": 1495.95,
+      "end": 1496.95,
+      "type": "long_silence",
+      "reason": "毛利率轉營業利益的過長空白"
+    },
+    {
+      "id": "C018",
+      "start": 1525.0,
+      "end": 1526.05,
+      "type": "long_silence",
+      "reason": "估值段落公司切換的過長空白"
+    },
+    {
+      "id": "C019",
+      "start": 1588.6,
+      "end": 1590.0,
+      "type": "long_silence",
+      "reason": "財報門檻總結後的過長空白"
+    },
+    {
+      "id": "C020",
+      "start": 1605.9528,
+      "end": 1608.8328,
+      "type": "filler_and_pause",
+      "reason": "刪除孤立所以與其後停頓，直接接全部一口氣講完"
+    },
+    {
+      "id": "C021",
+      "start": 1676.8128,
+      "end": 1677.7928,
+      "type": "repeated_phrase",
+      "reason": "它直接去抓整句重唸一次；保留前一次"
+    },
+    {
+      "id": "C022",
+      "start": 1687.7,
+      "end": 1689.52,
+      "type": "filler_stutter_and_pause",
+      "reason": "刪除嗯、第一個我與停頓，保留所以我就覺得"
+    },
+    {
+      "id": "C023",
+      "start": 1769.55,
+      "end": 1770.95,
+      "type": "long_silence",
+      "reason": "上禮拜一詞中間的異常長停頓"
+    },
+    {
+      "id": "C024",
+      "start": 1773.92,
+      "end": 1776.48,
+      "type": "repeated_filler_and_pause",
+      "reason": "刪除第一個然後與長停頓，保留然後忘了講這個"
+    },
+    {
+      "id": "C025",
+      "start": 1778.63,
+      "end": 1784.9128,
+      "type": "self_correction_and_pause",
+      "reason": "刪除禮拜五或禮拜六的卡詞確認，保留是禮拜六錄的"
+    },
+    {
+      "id": "C026",
+      "start": 1790.2128,
+      "end": 1793.8928,
+      "type": "false_start_and_pause",
+      "reason": "分享會後縮短停頓並刪除這是的錯誤起句"
+    },
+    {
+      "id": "C027",
+      "start": 1854.7,
+      "end": 1855.36,
+      "type": "filler",
+      "reason": "結尾固定口號前的嗯"
+    },
+    {
+      "id": "C028",
+      "start": 1863.15,
+      "end": 1866.016,
+      "type": "long_silence",
+      "reason": "片尾保留約 0.6 秒空氣感"
+    }
+  ],
+  "processing": {
+    "downmix": "verified dual-mono to mono at equal gain",
+    "sample_rate_hz": 48000,
+    "highpass_hz": 70,
+    "presence_hz": 3000,
+    "presence_q": 0.8,
+    "presence_db": 0.6,
+    "compressor_threshold": 0.125,
+    "compressor_ratio": 1.6,
+    "compressor_attack_ms": 15,
+    "compressor_release_ms": 150,
+    "compressor_knee": 2.0,
+    "denoise": false,
+    "gate": false,
+    "exciter": false
+  },
+  "loudness": {
+    "integrated_lufs": -16,
+    "lra_lu": 7,
+    "true_peak_dbtp": -2,
+    "dual_mono": true,
+    "method": "EBU R128 two-pass loudnorm"
+  },
+  "encoding": {
+    "codec": "libmp3lame",
+    "bitrate": "128k CBR",
+    "sample_rate_hz": 48000,
+    "channels": 1,
+    "encode_count": 1
+  }
+}
