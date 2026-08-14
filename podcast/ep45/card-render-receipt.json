@@ -1,0 +1,136 @@
+{
+  "_purpose": "卡圖 ↔ 資料源的綁定。只 hash PNG／JPEG 檔案的話，用錯資料 render 的圖只要沒人動它就永遠通過。",
+  "_decoded_note": "output hash 用解碼後的像素，不是檔案 bytes——PNG 重壓縮或 JPEG metadata 改寫會換 bytes但畫面可能不變，用檔案 hash 會製造假警報。",
+  "episode": "EP45",
+  "recorded_at": "2026-08-14 18:35:53",
+  "source_hashes": {
+    "sector-board.json": "9ee00376db976bb643dec5f8c7f4ac9e180da1a427d3cac8abc63f9758e560fc",
+    "market-pack.json": "d84ae2a42ff9c5188e41d4016f22868ca2e5c9ac68915cd9fafeaf78f729c02c",
+    "weekly-scorecard-2026-08-11-data.json": "72681a17495fa4b953c74fd28dc3d46bd2c97eb12f388b0d415853d88186c7c2",
+    "ig-revenue-vs-price/card-data.json": "da79e3462dd7871d5113f0868b4c2b2b7dc2e3b1ffcd2cdf15ff4760c33afb67",
+    "ig-tlvr/card-data.json": "eff445991641eeb9e8c771632cf75e5e632d3b7d970014baef79e9f54265feee"
+  },
+  "template_hashes": {
+    "EP45-本週族群榜-2026-08-12.html": "b1698bf7fbf41733fef8d91c3308135a6bc60d55e53ea1f2d9d46f12ec399edb",
+    "EP45-每週對帳單-2026-08-11.html": "173dd84f09c38690043f5658ca0356ab75fae591ccbd3b9368b9a76dc7b2c6e3",
+    "ig-revenue-vs-price/EP45-營收年增股價分化-2026-08-13.html": "6848994dddc5e31a1c62adb74539fc7756204797e309868a991a1ebe32173343",
+    "ig-tlvr/EP45-TLVR供電白話-2026-08-13.html": "95080beb0e45e4c5b2fbd49c53eb1b3e7880d9d58fe903afc3b26564c2693bf8"
+  },
+  "render_fingerprint": {
+    "shared": [
+      "tools/render-card.mjs:absent",
+      "tools/lib/card-render.mjs:absent",
+      "tools/lib/episode-artifacts.mjs:975e44cc478e88cd",
+      "tools/gen-weekly-scorecard.mjs:71c7aea9182f4d4f",
+      "tools/lib/scorecard-render.mjs:5fda67ab755d48ed",
+      "tools/lib/scorecard-sources.mjs:b02083792df6d43c",
+      "tools/lib/correction-display-decisions.mjs:94df0f65b30583b0",
+      "tools/gen-sector-card.mjs:146c88846c735587",
+      "tools/lib/sector-card-window.mjs:864f401ec0c08894"
+    ],
+    "episode_local": [
+      "gen-ig-card.mjs:1a733cf047853cc2",
+      "ig-revenue-vs-price/gen-revenue-card.mjs:d432523b35404f54",
+      "ig-tlvr/gen-tlvr-card.mjs:962cd40715163fb3",
+      "render.mjs:5f0d6b88ac71490c"
+    ]
+  },
+  "cards": [
+    {
+      "rel": "EP45-本週族群榜-2026-08-12.jpg",
+      "hash": "36f76bca709d49174cf00bc19c49c3e9c4624c984f58d4577975f8c3ce5133b6",
+      "size": "2160x2160",
+      "method": "ffmpeg_rgba_pixels"
+    },
+    {
+      "rel": "EP45-每週對帳單-2026-08-11.jpg",
+      "hash": "6e8698a22be232df13da84e09a6ec883a1a03731fbb9cc393232d09c68117b36",
+      "size": "1080x1920",
+      "method": "ffmpeg_rgba_pixels"
+    },
+    {
+      "rel": "ig-revenue-vs-price/EP45-營收年增股價分化-01.png",
+      "hash": "33fd0313c9be05bd9edcb764660a1cb2b06e1be1b48ecaa20b4ee618b72bea9a",
+      "size": "1080x1080",
+      "method": "ffmpeg_rgba_pixels"
+    },
+    {
+      "rel": "ig-revenue-vs-price/EP45-營收年增股價分化-02.png",
+      "hash": "5e0986614ffbfd18f1c1b9f1b6d38deb5cd4b38acd8773fd249b6669952fdc69",
+      "size": "1080x1080",
+      "method": "ffmpeg_rgba_pixels"
+    },
+    {
+      "rel": "ig-revenue-vs-price/EP45-營收年增股價分化-03.png",
+      "hash": "77fc77f5f60fb7c25dd3d7378824260805eec42281c86a1e80c651ef4e734df1",
+      "size": "1080x1080",
+      "method": "ffmpeg_rgba_pixels"
+    },
+    {
+      "rel": "ig-revenue-vs-price/EP45-營收年增股價分化-04.png",
+      "hash": "16a64702f98540c512529bd0da3f17c14190e04ce1d69e005a988ba25d0c344b",
+      "size": "1080x1080",
+      "method": "ffmpeg_rgba_pixels"
+    },
+    {
+      "rel": "ig-revenue-vs-price/EP45-營收年增股價分化-05.png",
+      "hash": "c7b82603e7dba3bfc9b3aae7908b0590a02d4eb05459b559bf09a0d3a8b855b3",
+      "size": "1080x1080",
+      "method": "ffmpeg_rgba_pixels"
+    },
+    {
+      "rel": "ig-revenue-vs-price/EP45-營收年增股價分化-06.png",
+      "hash": "1ee257ef0d654ce22ca81e346446f27c4f833cf57dcd9728ff34cd3620490e41",
+      "size": "1080x1080",
+      "method": "ffmpeg_rgba_pixels"
+    },
+    {
+      "rel": "ig-revenue-vs-price/EP45-營收年增股價分化-07.png",
+      "hash": "518b7a39d0721c5d953e184d453c5b56efa9b99027d3ec0fab8b12df5f2565c3",
+      "size": "1080x1080",
+      "method": "ffmpeg_rgba_pixels"
+    },
+    {
+      "rel": "ig-tlvr/EP45-TLVR供電白話-01.png",
+      "hash": "1e22c6eb9d5caaf21cbcbaffa83c79ebedac8dd047f0af24dfc195c0130f8bca",
+      "size": "1080x1080",
+      "method": "ffmpeg_rgba_pixels"
+    },
+    {
+      "rel": "ig-tlvr/EP45-TLVR供電白話-02.png",
+      "hash": "6ea212ba2fdcc36c8c7660e6d58ac82e4561dd548799939cebebf415eee184ed",
+      "size": "1080x1080",
+      "method": "ffmpeg_rgba_pixels"
+    },
+    {
+      "rel": "ig-tlvr/EP45-TLVR供電白話-03.png",
+      "hash": "7cff0d5b1f8cf5d8524768e57b6baeb389b558b0017c241d2d881c2d576c6d0a",
+      "size": "1080x1080",
+      "method": "ffmpeg_rgba_pixels"
+    },
+    {
+      "rel": "ig-tlvr/EP45-TLVR供電白話-04.png",
+      "hash": "eb8aa16f2565e6dc3844efa1c74b2dbc57f65770add601e42c5b6cdc7c8bb7f4",
+      "size": "1080x1080",
+      "method": "ffmpeg_rgba_pixels"
+    },
+    {
+      "rel": "ig-tlvr/EP45-TLVR供電白話-05.png",
+      "hash": "b91a283af14c651c0f36531144938e4498f84f16640fd0355d1704cfc73bf41a",
+      "size": "1080x1080",
+      "method": "ffmpeg_rgba_pixels"
+    },
+    {
+      "rel": "ig-tlvr/EP45-TLVR供電白話-06.png",
+      "hash": "a403b35f3f4303fbf0abaa385dab00cd89c5d8c2ff1b2366fc1448e8a2fa317a",
+      "size": "1080x1080",
+      "method": "ffmpeg_rgba_pixels"
+    },
+    {
+      "rel": "ig-tlvr/EP45-TLVR供電白話-07.png",
+      "hash": "46be2084db29ace83b5e565693ede3a935b0899dce6c3a6662358c0d219870d7",
+      "size": "1080x1080",
+      "method": "ffmpeg_rgba_pixels"
+    }
+  ]
+}

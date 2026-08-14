@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "episode": 45,
+  "slot": "wed",
+  "artifacts": {
+    "draft": "draft.md",
+    "title_and_description": "title-and-description.md",
+    "research": "research.md",
+    "rundown": "rundown.md",
+    "weekly_scorecard": "EP45-每週對帳單-2026-08-11.jpg",
+    "sector_board": "EP45-本週族群榜-2026-08-12.jpg",
+    "ig_revenue_vs_price": {
+      "html": "ig-revenue-vs-price/EP45-營收年增股價分化-2026-08-13.html",
+      "caption": "ig-revenue-vs-price/caption.md",
+      "cards": [
+        "ig-revenue-vs-price/EP45-營收年增股價分化-01.png",
+        "ig-revenue-vs-price/EP45-營收年增股價分化-02.png",
+        "ig-revenue-vs-price/EP45-營收年增股價分化-03.png",
+        "ig-revenue-vs-price/EP45-營收年增股價分化-04.png",
+        "ig-revenue-vs-price/EP45-營收年增股價分化-05.png",
+        "ig-revenue-vs-price/EP45-營收年增股價分化-06.png",
+        "ig-revenue-vs-price/EP45-營收年增股價分化-07.png"
+      ]
+    },
+    "ig_tlvr": {
+      "html": "ig-tlvr/EP45-TLVR供電白話-2026-08-13.html",
+      "caption": "ig-tlvr/caption.md",
+      "cards": [
+        "ig-tlvr/EP45-TLVR供電白話-01.png",
+        "ig-tlvr/EP45-TLVR供電白話-02.png",
+        "ig-tlvr/EP45-TLVR供電白話-03.png",
+        "ig-tlvr/EP45-TLVR供電白話-04.png",
+        "ig-tlvr/EP45-TLVR供電白話-05.png",
+        "ig-tlvr/EP45-TLVR供電白話-06.png",
+        "ig-tlvr/EP45-TLVR供電白話-07.png"
+      ]
+    }
+  },
+  "contract_ref": {
+    "episode": "ep45",
+    "slot_type": "wed",
+    "type_sha256": "cbeaf66586eac2b4f4d5f61445fec8a2f4a212013978cca677ea3f0ec49a05ff",
+    "registry_sha256": "66ccb437c835a552c9505055f7a02e2880381ccd757884d1ae6566a8b7e54fd3"
+  }
+}

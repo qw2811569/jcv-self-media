@@ -1,0 +1,441 @@
+{
+  "schema_version": 3,
+  "episode": 45,
+  "series": "ig-revenue-vs-price",
+  "as_of": "2026-08-13（星期四）",
+  "price_window": {
+    "start": "2026-08-04（星期二）收盤",
+    "end": "2026-08-11（星期二）收盤",
+    "basis": "區間收盤報酬",
+    "up_count": 5,
+    "down_count": 4
+  },
+  "revenue_period": "2026 年 7 月",
+  "tracking_context": {
+    "label": "韭菜之聲每週固定追蹤清單",
+    "started": "2026 年 5 月底",
+    "original_unique_count": 10,
+    "current_count": 9,
+    "exit": {
+      "ticker": "3693",
+      "name": "營邦",
+      "date": "2026-07-27（星期一）",
+      "reason": "依原追蹤條件退出"
+    },
+    "next_checkpoint": "2026-09-10（星期四）"
+  },
+  "cumulative_performance": {
+    "start_rule": "各檔加入日後第一個交易日開盤",
+    "end": "2026-08-11（星期二）收盤",
+    "basis": "有除權息者採含息還原總報酬；宏捷科期間無公司行動，採原始價格報酬",
+    "positive_count": 6,
+    "negative_count": 3,
+    "boundary": "固定追蹤清單報酬，不等於實際持股損益"
+  },
+  "valuation_snapshot": {
+    "as_of": "2026-08-13（星期四）收盤",
+    "financials_as_of": "2026-08-14（星期五）盤後；技嘉補入 Q2 財報與 GDR 稀釋敏感度",
+    "history_start": "2023-08-13",
+    "basis": "先依追蹤清單原本為各檔指定的估值尺，和自己近 3 年的歷史位置比較，再用最新財報檢查低倍數是否有獲利支撐",
+    "thresholds": {
+      "low": "第 25 百分位以下",
+      "middle": "第 25 至第 75 百分位",
+      "high": "第 75 百分位以上"
+    },
+    "counts": {
+      "watchable": 2,
+      "wait": 3,
+      "priced_ahead": 4
+    },
+    "bucket_labels": {
+      "watchable": "估值還能談",
+      "wait": "先等答案",
+      "priced_ahead": "價格先跑"
+    },
+    "boundary": "三組是估值位置加財報品質的研究排序，不是合理價、目標價或買賣建議；歷史低檔也可能是獲利轉弱造成",
+    "ps_boundary": "P/S 採月末股價除以近 12 月營收的相對河道，只比較同一家公司；股本大幅變動會影響 proxy，因此不公開絕對 P/S 倍數或合理價",
+    "publish_exact_ps_percentile": false,
+    "rows": [
+      {
+        "ticker": "3037",
+        "name": "欣興",
+        "close": 1000,
+        "metric": "P/S 相對河道",
+        "percentile": 95,
+        "position": "high",
+        "bucket": "priced_ahead",
+        "official_pe": 66.58,
+        "official_pb": 12.84,
+        "official_financial_period": "2026Q2",
+        "q1_gross_margin_pct": 17.96,
+        "q2_gross_margin_pct": 24.80,
+        "q1_eps": 3.28,
+        "q2_eps": 8.45
+      },
+      {
+        "ticker": "3711",
+        "name": "日月光投控",
+        "close": 626,
+        "metric": "P/E",
+        "percentile": 88,
+        "position": "high",
+        "bucket": "priced_ahead",
+        "official_pe": 45.30,
+        "official_pb": 7.07,
+        "official_financial_period": "2026Q2",
+        "q1_gross_margin_pct": 20.07,
+        "q2_gross_margin_pct": 21.00,
+        "q1_eps": 3.24,
+        "q2_eps": 4.80
+      },
+      {
+        "ticker": "8046",
+        "name": "南電",
+        "close": 1215,
+        "metric": "P/S 相對河道",
+        "percentile": 97,
+        "position": "high",
+        "bucket": "priced_ahead",
+        "official_pe": 142.77,
+        "official_pb": 15.94,
+        "official_financial_period": "2026Q2",
+        "q1_gross_margin_pct": 15.85,
+        "q2_gross_margin_pct": 24.75,
+        "q1_eps": 2.03,
+        "q2_eps": 3.50
+      },
+      {
+        "ticker": "3189",
+        "name": "景碩",
+        "close": 851,
+        "metric": "P/S 相對河道",
+        "percentile": 97,
+        "position": "high",
+        "bucket": "priced_ahead",
+        "official_pe": 157.88,
+        "official_pb": 10.08,
+        "official_financial_period": "2026Q2",
+        "q1_gross_margin_pct": 21.16,
+        "q2_gross_margin_pct": 26.09,
+        "q1_eps": 1.17,
+        "q2_eps": 2.57
+      },
+      {
+        "ticker": "3231",
+        "name": "緯創",
+        "close": 197,
+        "metric": "P/S 相對河道",
+        "percentile": 18,
+        "position": "low",
+        "bucket": "watchable",
+        "official_pe": 15.65,
+        "official_pb": 3.23,
+        "official_financial_period": "2026Q2",
+        "q1_gross_margin_pct": 5.21,
+        "q2_gross_margin_pct": 5.66,
+        "q1_operating_margin_pct": 3.44,
+        "q2_operating_margin_pct": 3.74,
+        "q1_eps": 3.06,
+        "q2_eps": 4.72
+      },
+      {
+        "ticker": "6669",
+        "name": "緯穎",
+        "close": 6070,
+        "metric": "P/E",
+        "percentile": 51,
+        "position": "middle",
+        "bucket": "wait",
+        "official_pe": 19.46,
+        "official_pb": 8.26,
+        "official_financial_period": "2026Q2",
+        "q1_gross_margin_pct": 7.55,
+        "q2_gross_margin_pct": 9.26,
+        "q1_eps": 75.95,
+        "q2_eps": 80.43
+      },
+      {
+        "ticker": "2356",
+        "name": "英業達",
+        "close": 68.8,
+        "metric": "P/E",
+        "percentile": 39,
+        "position": "middle",
+        "bucket": "wait",
+        "official_pe": 22.19,
+        "official_pb": 3.18,
+        "official_financial_period": "2026Q2",
+        "q1_gross_margin_pct": 5.08,
+        "q2_gross_margin_pct": 4.23,
+        "q1_eps": 0.68,
+        "q2_eps": 1.09
+      },
+      {
+        "ticker": "2376",
+        "name": "技嘉",
+        "close": 393.5,
+        "metric": "P/E",
+        "percentile": null,
+        "position": "middle",
+        "bucket": "watchable",
+        "official_pe": 18.38,
+        "official_pb": 4.08,
+        "official_pe_financial_period": "2026Q1",
+        "official_financial_period": "2026Q2",
+        "ttm_eps": 26.73,
+        "recomputed_pe": 14.72,
+        "gdr_proposed_shares": "40,000,000～50,000,000 股",
+        "gdr_static_diluted_pe_range": "15.60～15.82 倍",
+        "boundary": "2026-08-13（星期四）交易所官方 18.38 倍仍採 Q1；補入 2026-08-14（星期五）盤後 Q2 後，依 393.5 元收盤重算約 14.72 倍。GDR 股數、價格與基準日未定，15.60～15.82 倍僅為獲利不變的靜態稀釋敏感度，不是完成後正式 P/E"
+      },
+      {
+        "ticker": "8086",
+        "name": "宏捷科",
+        "close": 117,
+        "metric": "P/E",
+        "percentile": 0,
+        "position": "low",
+        "bucket": "wait",
+        "official_pe": 21.83,
+        "official_pb": 2.71,
+        "official_financial_period": "2026Q2",
+        "q1_gross_margin_pct": 34.63,
+        "q2_gross_margin_pct": 29.98,
+        "q1_eps": 1.51,
+        "q2_eps": 1.42
+      }
+    ]
+  },
+  "companies": [
+    { "ticker": "3037", "name": "欣興", "revenue_yoy_pct": 43.69, "window_return_pct": 7.36, "cumulative_return_pct": -2.55 },
+    { "ticker": "3711", "name": "日月光投控", "revenue_yoy_pct": 43.15, "window_return_pct": 7.52, "cumulative_return_pct": 6.29 },
+    { "ticker": "8046", "name": "南電", "revenue_yoy_pct": 50.24, "window_return_pct": 10.05, "cumulative_return_pct": 22.55 },
+    { "ticker": "3189", "name": "景碩", "revenue_yoy_pct": 35.85, "window_return_pct": 9.78, "cumulative_return_pct": 27.07 },
+    { "ticker": "3231", "name": "緯創", "revenue_yoy_pct": 60.76, "window_return_pct": -2.05, "cumulative_return_pct": 31.44 },
+    { "ticker": "6669", "name": "緯穎", "revenue_yoy_pct": 39.23, "window_return_pct": -4.43, "cumulative_return_pct": 8.47 },
+    { "ticker": "2356", "name": "英業達", "revenue_yoy_pct": 65.73, "window_return_pct": -1.36, "cumulative_return_pct": -2.75 },
+    { "ticker": "2376", "name": "技嘉", "revenue_yoy_pct": 59.67, "window_return_pct": 5.57, "cumulative_return_pct": 3.42 },
+    { "ticker": "8086", "name": "宏捷科", "revenue_yoy_pct": 18.39, "window_return_pct": -4.90, "cumulative_return_pct": -30.86 }
+  ],
+  "audience_groups": [
+    {
+      "label": "IC 載板",
+      "count": 3,
+      "tickers": ["3037", "8046", "3189"]
+    },
+    {
+      "label": "封裝測試",
+      "count": 1,
+      "tickers": ["3711"]
+    },
+    {
+      "label": "AI 伺服器鏈",
+      "count": 4,
+      "tickers": ["3231", "6669", "2356", "2376"],
+      "boundary": "觀眾導航分類，不代表各公司營收全部來自 AI 伺服器"
+    },
+    {
+      "label": "射頻晶圓",
+      "count": 1,
+      "tickers": ["8086"]
+    }
+  ],
+  "inventec_timing_example": {
+    "company": "英業達",
+    "july_revenue_yoy_pct": 65.73,
+    "q1_gross_margin_pct": 5.08,
+    "q2_single_quarter_gross_margin_pct": 4.23,
+    "derivation": "Q2 單季毛利率由公司公告 H1 累計數扣除 Q1 後反推：(21,592,770 - 10,176,552) / (470,167,600 - 200,310,505) = 4.23047%",
+    "q2_disclosed_at": "2026-08-11（星期二）13:34",
+    "boundary": "財報在價格窗收盤後公告，只能示範時序，不得倒推為窗內跌因"
+  },
+  "contrast_examples": {
+    "gigabyte": {
+      "ticker": "2376",
+      "name": "技嘉",
+      "july_revenue_yoy_pct": 59.67,
+      "window_return_pct": 5.57,
+      "company_signal": "公司對外說明 AI 市場需求與訂單能見度"
+    },
+    "mactech": {
+      "ticker": "8086",
+      "name": "宏捷科",
+      "july_revenue_yoy_pct": 18.39,
+      "window_return_pct": -4.90,
+      "q1_eps": 1.51,
+      "q2_eps": 1.42,
+      "q1_gross_margin_pct": 34.63,
+      "q2_gross_margin_pct": 29.98
+    }
+  },
+  "next_checks": [
+    {
+      "group": "IC 載板／封裝",
+      "companies": "欣興・南電・景碩・日月光投控",
+      "question": "營收成長能不能繼續留在毛利與淨利"
+    },
+    {
+      "group": "AI 伺服器",
+      "companies": "緯創・緯穎・英業達・技嘉",
+      "question": "出貨成長之後，毛利率與資金需求怎麼走"
+    },
+    {
+      "group": "射頻晶圓",
+      "companies": "宏捷科",
+      "question": "擴產之前，毛利率與 EPS 有沒有先回穩"
+    }
+  ],
+  "news_clippings": [
+    {
+      "featured": true,
+      "companies": ["南電"],
+      "publisher": "MoneyDJ",
+      "published_at": "2026-08-06（星期四）22:18",
+      "headline": "南電董事會通過新增資本支出，預計投資468億元",
+      "url": "https://m.moneydj.com/f1a.aspx?a=DD649771-13B9-413A-AB72-F02D106E15D1",
+      "asset": "../../source-assets/ep45-news-clippings/moneydj-nan-capex-2026-08-06.png",
+      "asset_sha256": "c397c51044a288073ec123d3a29a842a11cb9bc839472cf3a715068b5c324e48"
+    },
+    {
+      "featured": false,
+      "companies": ["欣興", "南電", "景碩"],
+      "publisher": "ETtoday 財經雲",
+      "published_at": "2026-08-10（星期一）10:20",
+      "headline": "處置新制來了！南電明提前出關今漲逾半根　景碩、欣興紅盤同慶",
+      "url": "https://finance.ettoday.net/news/3216379",
+      "asset": "../../source-assets/ep45-news-clippings/ettoday-abf-three-2026-08-10.png",
+      "asset_sha256": "600c7d387d7e02a7964a3dad04272bd6159f45d9908c28f35134305083fdb135"
+    },
+    {
+      "featured": true,
+      "companies": ["緯創", "緯穎"],
+      "publisher": "經濟日報",
+      "published_at": "2026-08-05（星期三）01:38",
+      "headline": "緯創搶進 CSP、Neocloud、AI 模型客戶 與緯穎不再徑渭分明",
+      "url": "https://money.udn.com/money/story/11162/9671180",
+      "asset": "../../source-assets/ep45-news-clippings/udn-wistron-wiwynn-2026-08-05.png",
+      "asset_sha256": "133710856e9616384880a958c9cb1cd2e96ffcf169eac05ed25458ccbf60cda0"
+    },
+    {
+      "featured": true,
+      "companies": ["英業達"],
+      "publisher": "鉅亨網",
+      "published_at": "2026-08-11（星期二）18:37",
+      "headline": "英業達Q2每股大賺1.09元創高 看好伺服器營收年增3成惟需觀察缺料狀況",
+      "url": "https://news.cnyes.com/news/id/6571326",
+      "asset": "../../source-assets/ep45-news-clippings/cnyes-inventec-q2-2026-08-11.png",
+      "asset_sha256": "5c4930196c4de03782dc11749f8aafdd70b14c08f8ae49468ec0053718da9420",
+      "boundary": "發布於價格窗收盤後，不得倒推為價格窗內跌因"
+    },
+    {
+      "featured": true,
+      "companies": ["宏捷科"],
+      "publisher": "鉅亨網",
+      "published_at": "2026-08-06（星期四）17:00",
+      "headline": "宏捷科(8086-TW)砸28億元擴建無塵室提前布局下一波成長，為2027年後擴產預留空間",
+      "url": "https://news.cnyes.com/news/id/6562581",
+      "asset": "../../source-assets/ep45-news-clippings/cnyes-mactech-capex-2026-08-06.png",
+      "asset_sha256": "87c970ef45f76e23acb0e8624ceda18afebad9661a83eb7d5da7071a085d94bf"
+    },
+    {
+      "featured": false,
+      "companies": ["技嘉"],
+      "publisher": "中央社 CNA",
+      "published_at": "2026-08-05（星期三）18:12",
+      "headline": "AI市場需求旺盛　技嘉葉培城：看到明年沒問題",
+      "url": "https://www.cna.com.tw/news/afe/202608050283.aspx"
+    },
+    {
+      "featured": false,
+      "companies": ["日月光投控"],
+      "publisher": "鉅亨網",
+      "published_at": "2026-08-10（星期一）16:40",
+      "headline": "日月光投控7月營收738億元 年增43%飆單月新高",
+      "url": "https://news.cnyes.com/news/id/6560298"
+    }
+  ],
+  "public_claims": [
+    "固定追蹤 9 家截至 2026-08-11（星期二）收盤為 6 家正報酬、3 家負報酬",
+    "累積報酬前三名為緯創 +31.44%、景碩 +27.07%、南電 +22.55%",
+    "截至 2026-08-13（星期四）收盤，依各檔原估值法、自身近 3 年位置與最新財報，2 家估值還能談、3 家等財報證明、4 家價格先跑",
+    "累積報酬前三名中，緯創的 P/S 相對河道仍在自身近 3 年低檔，景碩與南電已在高檔；公開卡面不印未經一手歷史序列鎖定的 P/S 精確百分位",
+    "欣興、日月光投控、南電、景碩的 2026Q2 毛利率皆較 2026Q1 改善，但估值也已在自身近 3 年高檔",
+    "宏捷科 P/E 落在自身近 3 年最低一帶，但 Q2 EPS 與毛利率都低於 Q1",
+    "9 檔 2026 年 7 月營收年增率全為正",
+    "同一價格窗為 5 漲 4 跌",
+    "營收是判讀起點，不是股價單一答案",
+    "同時發生不等於已證實因果"
+  ],
+  "forbidden_claims": [
+    "月營收公布造成其中四檔下跌",
+    "籌資或擴產是特定股票下跌原因",
+    "市場早已知道或已經完全反映",
+    "追蹤名單等於持股名單",
+    "6 家站上入選價",
+    "勝率 67%",
+    "固定追蹤清單報酬等於實際持股損益",
+    "南電區間報酬 10.5%"
+    ,"2 家低檔等於 2 家可以買"
+    ,"偏貴等於股價一定會跌"
+    ,"九家公司使用同一把本益比判斷"
+    ,"把估值百分位省略單位寫成倍數"
+    ,"把 2026-08-11 的績效截止日冒充 2026-08-13 的估值日"
+  ],
+  "sources": [
+    {
+      "label": "TWSE 月營收官方 API",
+      "url": "https://openapi.twse.com.tw/v1/opendata/t187ap05_L",
+      "evidence": "資料年月 11507；8 家上市公司年增率"
+    },
+    {
+      "label": "TPEx 月營收官方 API",
+      "url": "https://www.tpex.org.tw/openapi/v1/mopsfin_t187ap05_O",
+      "evidence": "資料年月 11507；宏捷科年增率"
+    },
+    {
+      "label": "EP45 追蹤清單凍結績效資料",
+      "path": "../weekly-scorecard-2026-08-11-data.json",
+      "evidence": "各檔加入日後第一個交易日開盤至 2026-08-11（星期二）收盤的累積報酬，以及 2026-08-04（星期二）至 2026-08-11（星期二）的單週報酬；官方價格與股利交叉抽核"
+    },
+    {
+      "label": "EP45 研究與公告時序",
+      "path": "../research.md",
+      "evidence": "九檔數值、英業達毛利率與窗後公告因果紅線"
+    },
+    {
+      "label": "MOPS 重大訊息",
+      "url": "https://mopsov.twse.com.tw/mops/web/t05st01",
+      "evidence": "英業達 2026-08-11（星期二）13:34 公告時點；技嘉 2026-08-14（星期五）17:26:23 公告 Q2 財報、17:27:18 公告擬發行 4,000萬～5,000萬股 GDR"
+    },
+    {
+      "label": "英業達 Q1 公司公告",
+      "url": "https://www.inventec.com/investor-detail573.htm",
+      "evidence": "Q1 營收 200,310,505 千元、毛利 10,176,552 千元，毛利率 5.08039%"
+    },
+    {
+      "label": "英業達 H1 公司公告",
+      "url": "https://www.inventec.com/investor-detail618.htm",
+      "evidence": "H1 累計數扣除 Q1 後反推 Q2 單季毛利率 4.23047%"
+    },
+    {
+      "label": "TWSE 個股日本益比、殖利率及股價淨值比",
+      "url": "https://www.twse.com.tw/rwd/zh/afterTrading/BWIBBU_d?date=20260813&selectType=ALL&response=json",
+      "evidence": "2026-08-13（星期四）8 家上市公司收盤價、P/E、P/B 與採用財報季度"
+    },
+    {
+      "label": "TPEx 上櫃股票個股本益比、殖利率、股價淨值比",
+      "url": "https://www.tpex.org.tw/openapi/v1/tpex_mainboard_peratio_analysis",
+      "evidence": "2026-08-13（星期四）宏捷科 P/E 與 P/B"
+    },
+    {
+      "label": "TPEx 上櫃股票行情",
+      "url": "https://www.tpex.org.tw/www/zh-tw/afterTrading/dailyQuotes?date=2026%2F08%2F13&id=&response=json",
+      "evidence": "2026-08-13（星期四）宏捷科收盤價"
+    },
+    {
+      "label": "FinMind 歷史估值、價格、月營收與財報資料",
+      "url": "https://finmindtrade.com/analysis/#/data/api",
+      "evidence": "各檔自身近 3 年估值百分位與季度財報；2026-08-13 末值已逐檔對上 TWSE／TPEx 官方資料"
+    }
+  ]
+}

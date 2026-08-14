@@ -1,0 +1,204 @@
+{
+  "_comment": "EP45 依 deliverables.json 角色分開驗對帳單與族群榜。",
+  "schema_version": 2,
+  "scopes": {
+    "weekly_scorecard": {
+      "allowed_canvas": [[1080, 1920]],
+      "required_full_names": [
+        "緯創",
+        "技嘉",
+        "宏捷科",
+        "緯穎",
+        "英業達",
+        "欣興",
+        "日月光投控",
+        "南電",
+        "景碩"
+      ],
+      "forbidden_words": [
+        "平均報酬",
+        "主攻",
+        "Watch",
+        "Radar",
+        "pp",
+        "建議買",
+        "可以買",
+        "跟著我",
+        "進場訊號",
+        "目標價"
+      ],
+      "required_phrases": [
+        "非投資建議",
+        "紀律回顧",
+        "持倉＝我已自行建倉的部位",
+        "真重疊｜A級"
+      ],
+      "check_balance": false
+    },
+    "sector_board": {
+      "allowed_canvas": [[1080, 1080]],
+      "required_full_names": [
+        "信昌電",
+        "禾伸堂",
+        "凱鈺",
+        "光環",
+        "百一",
+        "新盛力",
+        "健鼎",
+        "廣積",
+        "元太",
+        "承啟"
+      ],
+      "forbidden_words": [
+        "pp",
+        "建議買",
+        "可以買",
+        "跟著我",
+        "進場訊號",
+        "目標價"
+      ],
+      "required_phrases": [
+        "非投資建議",
+        "全市場普通股",
+        "流動性門檻後排名",
+        "這週的族群榜，用一個字講：擴"
+      ],
+      "trading_day_title": {
+        "scan": "sector-board.json"
+      },
+      "check_balance": false
+    },
+    "ig_revenue_vs_price": {
+      "allowed_canvas": [
+        [
+          1080,
+          1080
+        ]
+      ],
+      "required_full_names": [
+        "欣興",
+        "日月光投控",
+        "南電",
+        "景碩",
+        "緯創",
+        "緯穎",
+        "英業達",
+        "技嘉",
+        "宏捷科"
+      ],
+      "forbidden_words": [
+        "10\\.5%",
+        "80\\.43",
+        "站上入選價",
+        "勝率 67%",
+        "我這 9 檔賺了",
+        "ASR",
+        "錄音口誤",
+        "市場早已知道",
+        "市場早就猜到",
+        "建議買",
+        "可以買",
+        "跟著我",
+        "進場訊號",
+        "目標價為",
+        "8/4 收盤",
+        "8/11 13:30"
+      ],
+      "required_phrases": [
+        "9 家",
+        "6 家還在正報酬",
+        "另 3 家為負報酬",
+        "31.44%",
+        "27.07%",
+        "22.55%",
+        "7 月營收 9 家全增",
+        "現在還能追嗎",
+        "估值還能談",
+        "先等答案",
+        "技嘉 +3.42%（含息）",
+        "價格先跑",
+        "P/S 相對河道",
+        "2026-08-13（星期四）收盤",
+        "四則代表性事件",
+        "固定追蹤清單報酬，不等於實際持股損益",
+        "非投資建議"
+      ],
+      "check_balance": true,
+      "font_size": {
+        "body_min_px": 24,
+        "annotation_min_px": 18,
+        "annotation_selectors": [
+          ".meta",
+          ".pg",
+          ".foot",
+          ".source-note",
+          ".svg-illo .note",
+          ".svg-illo .mono"
+        ],
+        "ignore_selectors": [
+          ".wm",
+          ".watermark",
+          "[data-decor]"
+        ],
+        "locked_exemptions": []
+      }
+    },
+    "ig_tlvr": {
+      "allowed_canvas": [
+        [
+          1080,
+          1080
+        ]
+      ],
+      "required_full_names": [
+        "三集瑞-KY",
+        "臺慶科"
+      ],
+      "forbidden_words": [
+        "全球前三",
+        "全球前3",
+        "全球前 N",
+        "電流分配更均勻",
+        "所有系統都有同樣結果",
+        "建議買",
+        "可以買",
+        "跟著我",
+        "進場訊號",
+        "目標價為",
+        "合理價是"
+      ],
+      "required_phrases": [
+        "負載瞬變",
+        "一整套供電系統",
+        "雙繞組耦合電感",
+        "共同迴路",
+        "7.7mF",
+        "4.4mF",
+        "42.9%",
+        "同規格 · 效率近似",
+        "特定設計例",
+        "送測 ≠ 認證／訂單",
+        "非投資建議"
+      ],
+      "check_balance": true,
+      "font_size": {
+        "body_min_px": 24,
+        "annotation_min_px": 18,
+        "annotation_selectors": [
+          ".meta",
+          ".pg",
+          ".foot",
+          ".source-note",
+          ".svg-illo .note",
+          ".svg-illo .mono"
+        ],
+        "ignore_selectors": [
+          ".wm",
+          ".watermark",
+          "[data-decor]"
+        ],
+        "locked_exemptions": []
+      }
+    }
+  }
+}

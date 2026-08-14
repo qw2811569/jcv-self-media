@@ -1,0 +1,137 @@
+{
+  "schema_version": 1,
+  "episode": 45,
+  "series": "ig-tlvr",
+  "as_of": "2026-08-13（星期四）",
+  "load_transient": {
+    "condition": "AI 晶片負載快速升降",
+    "current_effect": "電流需求跟著跳動",
+    "voltage_risk": "供電反應不及時，輸出電壓可能偏離目標"
+  },
+  "vrm": {
+    "function": "把輸入電壓轉成晶片可用的低電壓大電流",
+    "inductor_role": "控制電流變化",
+    "capacitor_role": "協助維持輸出電壓"
+  },
+  "architecture": {
+    "traditional": "傳統多相 VRM 每相使用單繞組電感",
+    "tlvr": "TLVR 每相改用雙繞組耦合電感，次級繞組串進共同迴路",
+    "supported_direction": "改善負載瞬變反應",
+    "unsupported_extension": "不得延伸成電流分配更均勻、所有系統效率更高或固定幅度保證"
+  },
+  "ti_eight_phase_example": {
+    "scope": "TI SLUP413 的特定八相設計例",
+    "comparison_basis": "同規格、效率近似",
+    "output_capacitance_before_mf": 7.7,
+    "output_capacitance_after_mf": 4.4,
+    "reduction_pct": 42.9,
+    "calculation": "(7.7 - 4.4) / 7.7 = 42.857...%",
+    "boundary": "只限該設計例，非所有系統通用保證"
+  },
+  "commercialization_gates": [
+    "送測",
+    "認證",
+    "訂單",
+    "量產",
+    "營收認列"
+  ],
+  "episode_context_companies": [
+    "三集瑞-KY",
+    "臺慶科"
+  ],
+  "company_progress": {
+    "三集瑞-KY": {
+      "business_mix": {
+        "molded_products_pct_min": 80,
+        "ai_server_pct": 35.56,
+        "bbu_pct": 6.42,
+        "boundary": "AI／伺服器與 BBU 分開列示，不合併成單一客戶營收"
+      },
+      "cpu_platform": {
+        "platforms": ["Intel", "AMD"],
+        "product": "伺服器 CPU 平台 TLVR",
+        "status": "已量產"
+      },
+      "gpu_platform": {
+        "platforms": ["NVIDIA Rubin Ultra", "NVIDIA Feynman"],
+        "product": "低高度 TLVR",
+        "status": "送測",
+        "boundary": "送測不等於認證、訂單或營收"
+      }
+    },
+    "臺慶科": {
+      "business_mix": {
+        "power_inductor_2025_pct": 62.1,
+        "ai_related_2026q1_pct": 12,
+        "boundary": "AI Related 不等於 TLVR 營收"
+      },
+      "public_capability": {
+        "application": "AI Server",
+        "product": "TLVR",
+        "status": "產品頁可確認"
+      },
+      "not_separately_disclosed": ["客戶", "出貨量", "TLVR 營收"],
+      "boundary": "產品頁只證產品能力，不證特定訂單或量產規模"
+    }
+  },
+  "next_validation": {
+    "basis": {
+      "price_date": "2026-08-11（星期二）",
+      "assumption": "股價不變，市場仍給公司自身歷史 P/E 上緣",
+      "boundary": "情境門檻，不是獲利預測、目標價、合理價或支撐價；股價改變必須重算"
+    },
+    "三集瑞-KY": {
+      "close_price_twd": 148,
+      "historical_pe_upper": 18.5,
+      "q2_parent_net_income_threshold_twd_100m": 0.95,
+      "q2_eps_threshold_twd": 1.9,
+      "financial_focus": ["本業", "業外損益"],
+      "commercial_focus": "低高度 TLVR 是否由送測進入認證或訂單"
+    },
+    "臺慶科": {
+      "close_price_twd": 219,
+      "historical_pe_upper": 21.28,
+      "q2_parent_net_income_threshold_twd_100m": 3.98,
+      "financial_focus": ["毛利率", "營業利益", "業外收益", "歸母淨利"],
+      "commercial_focus": "TLVR 出貨量或營收是否開始單獨揭露",
+      "boundary": "股數仍在變且有非控制權益，卡面不換算 EPS"
+    }
+  },
+  "public_claims": [
+    "AI 晶片負載快速升降時，供電系統要處理負載瞬變",
+    "VRM 是包含電感與電容等元件的一整套供電系統",
+    "TLVR 改的是多相供電的耦合方式",
+    "功耗、零件顆數與公司營收是三個不同問題",
+    "送測、認證、訂單、量產、營收認列之間任何一關都可能中斷"
+  ],
+  "forbidden_claims": [
+    "全球前三或全球前 N",
+    "龍頭或精確市占",
+    "送測等於認證或訂單",
+    "產品頁等於量產",
+    "輸出電容少 42.9% 是所有 TLVR 系統的固定結果",
+    "TLVR 會讓供應商營收同比例成長"
+  ],
+  "sources": [
+    {
+      "label": "Texas Instruments SLUP413",
+      "url": "https://www.ti.com/lit/pdf/slup413",
+      "evidence": "TLVR 架構、共同次級迴路、負載瞬變方向與 7.7mF→4.4mF 特定八相設計例"
+    },
+    {
+      "label": "三集瑞-KY 2026Q1 法說資料",
+      "url": "https://zh-tw.trio.com.tw/uploadfiles/378/2026/6862-2026Q1-zht.pdf",
+      "evidence": "僅用於 caption 的 EP45 供應鏈研究脈絡，不拿分類比重推單一客戶營收"
+    },
+    {
+      "label": "臺慶科 AI Server 產品頁",
+      "url": "https://www.tai-tech.com.tw/ai-server",
+      "evidence": "僅證產品能力與應用方向，不代表市占、特定訂單或量產"
+    },
+    {
+      "label": "EP45 研究",
+      "path": "../research.md",
+      "evidence": "高功率電感段的公開紅線與節目脈絡"
+    }
+  ]
+}

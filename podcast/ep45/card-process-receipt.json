@@ -1,0 +1,107 @@
+{
+  "episode": "EP45",
+  "reviews": [
+    {
+      "scope": "ig-revenue-vs-price",
+      "reviewed_at": "2026-08-14 18:35:10",
+      "reviewers": [
+        "Claude Opus 4.8 current-pixel and mutual cross-read reviewer",
+        "Codex independent current-pixel and mutual cross-read reviewer",
+        "Codex root maker and live-source verifier"
+      ],
+      "audited": [
+        "audience-and-tone.md",
+        "voice-profile-奎叔.md",
+        "card-format-system.md",
+        "ep45/research.md",
+        "ep45/ig-carousel-design-philosophy.md",
+        "ep45/ig-carousel-reviews.md",
+        "ep45/ig-revenue-vs-price/card-data.json",
+        "ep45/ig-revenue-vs-price/caption.md",
+        "ep45/ig-revenue-vs-price/EP45-營收年增股價分化-2026-08-13.html",
+        "source-assets/ep45-news-clippings"
+      ],
+      "items": {
+        "CARD-COPY-04": "逐張讀過 current 7 張與 caption：none。封面先交付 6/9 與前三名，後段直接回答估值；已移除第一題／四題／收藏、答案很簡單與工整否定對仗等 AI 教學腔。",
+        "CARD-COPY-05": "none。公開卡面與 caption 沒有模型、審稿、產圖、其他成品位置或製程自我解釋；因果邊界只在新聞拼貼頁講一次。",
+        "CARD-ILLO-02": "AI 生圖 0 輪。P6 使用四個 publisher live pages 的真實 headline crops；其餘圖形全為 deterministic HTML/CSS，未把新聞主圖、內文或廣告偽裝成自製內容。",
+        "CARD-PROC-01": "動手前核對 audience-and-tone、奎叔 voice profile、card-format-system、EP45 research、固定追蹤名單與既有系列節奏；修正後逐張檢視 7 張 current 1080 originals、7 張 240px thumbnails、caption、HTML、完整日期與 live MOPS／TWSE 數值。",
+        "CARD-PROC-02": "非 solo：Claude Opus 4.8 與獨立 Codex 的 hostile／closure 原文 append-only 落盤，互相 cross-read、具名 concede/refute；兩者對同一 current hashes 給 correctness／regression-safety／coverage 10/10 PASS。Qwen GLM-5.2 canonical route 為 provider 403，reviewed=0/14，未列 reviewer 或 sign-off。"
+      },
+      "cards": [
+        {
+          "rel": "ig-revenue-vs-price/EP45-營收年增股價分化-2026-08-13.html",
+          "sha256": "6848994dddc5e31a1c62adb74539fc7756204797e309868a991a1ebe32173343"
+        }
+      ]
+    },
+    {
+      "scope": "ig-tlvr",
+      "reviewed_at": "2026-08-14 08:19:28",
+      "reviewers": [
+        "Claude Opus 4.8 R2/R3/R4 copy-and-visual reviewer",
+        "Codex independent R2/R3/R4 copy-and-visual reviewer",
+        "Codex root maker and source verifier"
+      ],
+      "audited": [
+        "audience-and-tone.md",
+        "voice-profile-奎叔.md",
+        "card-format-system.md",
+        "ep45/research.md",
+        "ep45/ig-carousel-design-philosophy.md",
+        "ep45/ig-carousel-reviews.md",
+        "ep45/ig-tlvr/card-data.json",
+        "ep45/ig-tlvr/caption.md",
+        "ep45/ig-tlvr/EP45-TLVR供電白話-2026-08-13.html"
+      ],
+      "items": {
+        "CARD-COPY-04": "逐張讀過 current 7 張與 caption：none。主角從泛 TLVR 科普改成三集瑞-KY／臺慶科的公開進度差異；已移除五道關、收藏 CTA 與第二份報告式 caption。",
+        "CARD-COPY-05": "none。公開卡面與 caption 沒有模型、production、審稿、製作流程或其他成品位置；必要技術邊界直接轉成投資人下一個可驗證訊號。",
+        "CARD-ILLO-02": "n/a：AI 生圖 0 輪；全部使用 deterministic HTML/CSS/SVG。P4 最終拓樸以兩個主繞組各自接共同輸出、兩個次級串獨立共同迴路呈現，沒有 crossing 或假接線。",
+        "CARD-PROC-01": "動手前核對 audience-and-tone、奎叔 voice profile、card-format-system、EP45 research、TI SLUP413 與公司公開資料；修正後逐張檢視 7 張 current 1080 originals、240px contact sheet、caption、HTML、P4 電路語意、P6 商業化邊界與 P7 情境門檻。",
+        "CARD-PROC-02": "非 solo：Claude Opus 4.8 與獨立 Codex 以 append-only 原文做 R1-R4 concede/refute；maker 採較嚴 finding 先縮 caption、再重畫 P4、最後清除標籤重疊，兩者均對 current pixels 給三項 10/10 PASS。Qwen GLM-5.2 canonical route 為 provider 403，reviewed=0/14，未列 reviewer 或 sign-off。"
+      },
+      "cards": [
+        {
+          "rel": "ig-tlvr/EP45-TLVR供電白話-2026-08-13.html",
+          "sha256": "95080beb0e45e4c5b2fbd49c53eb1b3e7880d9d58fe903afc3b26564c2693bf8"
+        }
+      ]
+    },
+    {
+      "scope": "根目錄卡",
+      "reviewed_at": "2026-08-12 22:56:04",
+      "reviewers": [
+        "Codex build_ep45_sector_card",
+        "Codex root 獨立視覺覆核"
+      ],
+      "audited": [
+        "ep41/EP41-本週個股強弱榜-2026-07-29.html",
+        "ep41/EP41-本週個股強弱榜-2026-07-29.jpg",
+        "ep43/EP43-本週個股強弱榜-2026-08-05.html",
+        "ep43/EP43-本週個股強弱榜-2026-08-05.jpg",
+        "ep45/research.md",
+        "ep45/draft.md",
+        "card-format-system.md"
+      ],
+      "items": {
+        "CARD-COPY-04": "逐張讀過：none。新卡的「擴」直接取自 EP45 實際口播，沒有疊格言、工整對仗或自我背書。",
+        "CARD-COPY-05": "none。卡面沒有解釋製作過程、其他卡在哪裡或模型分工。",
+        "CARD-ILLO-02": "n/a，對帳單與族群榜都沒有 AI 插畫；族群榜只用 deterministic HTML/CSS bar。",
+        "CARD-PROC-01": "動手前比對 EP41、EP43 同角色 HTML/JPG，並重讀 card-format-system.md 的週三 sector_board.actual、雙市場、1:1 尺寸、代表個股 bar 與 §Z 規則；資料內容對照 ep45/research.md、draft.md 與實際口播。",
+        "CARD-PROC-02": "Codex build_ep45_sector_card 用官方雙市場 collector 重算、產卡與 original 視覺檢查；Codex root 以 original 獨立覆核，先抓出新盛力／廣積的產業標籤截字，改成「電腦周邊」後再覆核 PASS。第一張對帳單為既有卡，本任務僅保留並確認未被改動。"
+      },
+      "cards": [
+        {
+          "rel": "EP45-本週族群榜-2026-08-12.html",
+          "sha256": "b1698bf7fbf41733fef8d91c3308135a6bc60d55e53ea1f2d9d46f12ec399edb"
+        },
+        {
+          "rel": "EP45-每週對帳單-2026-08-11.html",
+          "sha256": "173dd84f09c38690043f5658ca0356ab75fae591ccbd3b9368b9a76dc7b2c6e3"
+        }
+      ]
+    }
+  ],
+  "_purpose": "§Z 矩陣「只能靠人」那幾條的收據。綁卡 HTML 的 sha256，HTML 一改就失效。"
+}

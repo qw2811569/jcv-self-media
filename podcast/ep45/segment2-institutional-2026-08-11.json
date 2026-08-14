@@ -1,0 +1,436 @@
+{
+  "schema_version": 1,
+  "episode": "EP45",
+  "generated_at_asia_taipei": "2026-08-12 12:41:30",
+  "window": {
+    "start": "2026-08-05",
+    "start_label": "2026-08-05(Wed)",
+    "end": "2026-08-11",
+    "end_label": "2026-08-11(Tue)",
+    "trading_days": 5
+  },
+  "units": {
+    "raw": "shares",
+    "published": "lots (shares / 1000)"
+  },
+  "source_roles": {
+    "TWSE": "T86 official daily institutional trading",
+    "TPEx": "dailyTrade official daily institutional trading"
+  },
+  "rows": [
+    {
+      "code": "2356",
+      "market": "TWSE",
+      "daily": [
+        {
+          "date": "2026-08-05",
+          "date_label": "2026-08-05(Wed)",
+          "foreign_shares": -5100029,
+          "trust_shares": -80114,
+          "source_url": "https://www.twse.com.tw/rwd/zh/fund/T86?date=20260805&selectType=ALLBUT0999&response=json"
+        },
+        {
+          "date": "2026-08-06",
+          "date_label": "2026-08-06(Thu)",
+          "foreign_shares": 1752747,
+          "trust_shares": 545000,
+          "source_url": "https://www.twse.com.tw/rwd/zh/fund/T86?date=20260806&selectType=ALLBUT0999&response=json"
+        },
+        {
+          "date": "2026-08-07",
+          "date_label": "2026-08-07(Fri)",
+          "foreign_shares": 1479463,
+          "trust_shares": -747000,
+          "source_url": "https://www.twse.com.tw/rwd/zh/fund/T86?date=20260807&selectType=ALLBUT0999&response=json"
+        },
+        {
+          "date": "2026-08-10",
+          "date_label": "2026-08-10(Mon)",
+          "foreign_shares": 7193927,
+          "trust_shares": -24122,
+          "source_url": "https://www.twse.com.tw/rwd/zh/fund/T86?date=20260810&selectType=ALLBUT0999&response=json"
+        },
+        {
+          "date": "2026-08-11",
+          "date_label": "2026-08-11(Tue)",
+          "foreign_shares": -535837,
+          "trust_shares": -20283,
+          "source_url": "https://www.twse.com.tw/rwd/zh/fund/T86?date=20260811&selectType=ALLBUT0999&response=json"
+        }
+      ],
+      "foreign_shares": 4790271,
+      "trust_shares": -326519,
+      "foreign_lots": 4790.271,
+      "trust_lots": -326.519,
+      "foreign_all_five_days_same_direction": null
+    },
+    {
+      "code": "2376",
+      "market": "TWSE",
+      "daily": [
+        {
+          "date": "2026-08-05",
+          "date_label": "2026-08-05(Wed)",
+          "foreign_shares": 4976009,
+          "trust_shares": 31850,
+          "source_url": "https://www.twse.com.tw/rwd/zh/fund/T86?date=20260805&selectType=ALLBUT0999&response=json"
+        },
+        {
+          "date": "2026-08-06",
+          "date_label": "2026-08-06(Thu)",
+          "foreign_shares": 1907004,
+          "trust_shares": -234000,
+          "source_url": "https://www.twse.com.tw/rwd/zh/fund/T86?date=20260806&selectType=ALLBUT0999&response=json"
+        },
+        {
+          "date": "2026-08-07",
+          "date_label": "2026-08-07(Fri)",
+          "foreign_shares": 133758,
+          "trust_shares": -167000,
+          "source_url": "https://www.twse.com.tw/rwd/zh/fund/T86?date=20260807&selectType=ALLBUT0999&response=json"
+        },
+        {
+          "date": "2026-08-10",
+          "date_label": "2026-08-10(Mon)",
+          "foreign_shares": 2371204,
+          "trust_shares": -1231160,
+          "source_url": "https://www.twse.com.tw/rwd/zh/fund/T86?date=20260810&selectType=ALLBUT0999&response=json"
+        },
+        {
+          "date": "2026-08-11",
+          "date_label": "2026-08-11(Tue)",
+          "foreign_shares": 1050707,
+          "trust_shares": -13960,
+          "source_url": "https://www.twse.com.tw/rwd/zh/fund/T86?date=20260811&selectType=ALLBUT0999&response=json"
+        }
+      ],
+      "foreign_shares": 10438682,
+      "trust_shares": -1614270,
+      "foreign_lots": 10438.682,
+      "trust_lots": -1614.27,
+      "foreign_all_five_days_same_direction": "buy"
+    },
+    {
+      "code": "3037",
+      "market": "TWSE",
+      "daily": [
+        {
+          "date": "2026-08-05",
+          "date_label": "2026-08-05(Wed)",
+          "foreign_shares": 8712450,
+          "trust_shares": 1817592,
+          "source_url": "https://www.twse.com.tw/rwd/zh/fund/T86?date=20260805&selectType=ALLBUT0999&response=json"
+        },
+        {
+          "date": "2026-08-06",
+          "date_label": "2026-08-06(Thu)",
+          "foreign_shares": -615618,
+          "trust_shares": 581000,
+          "source_url": "https://www.twse.com.tw/rwd/zh/fund/T86?date=20260806&selectType=ALLBUT0999&response=json"
+        },
+        {
+          "date": "2026-08-07",
+          "date_label": "2026-08-07(Fri)",
+          "foreign_shares": -790555,
+          "trust_shares": 74000,
+          "source_url": "https://www.twse.com.tw/rwd/zh/fund/T86?date=20260807&selectType=ALLBUT0999&response=json"
+        },
+        {
+          "date": "2026-08-10",
+          "date_label": "2026-08-10(Mon)",
+          "foreign_shares": 3502767,
+          "trust_shares": 31000,
+          "source_url": "https://www.twse.com.tw/rwd/zh/fund/T86?date=20260810&selectType=ALLBUT0999&response=json"
+        },
+        {
+          "date": "2026-08-11",
+          "date_label": "2026-08-11(Tue)",
+          "foreign_shares": 904230,
+          "trust_shares": -67792,
+          "source_url": "https://www.twse.com.tw/rwd/zh/fund/T86?date=20260811&selectType=ALLBUT0999&response=json"
+        }
+      ],
+      "foreign_shares": 11713274,
+      "trust_shares": 2435800,
+      "foreign_lots": 11713.274,
+      "trust_lots": 2435.8,
+      "foreign_all_five_days_same_direction": null
+    },
+    {
+      "code": "3189",
+      "market": "TWSE",
+      "daily": [
+        {
+          "date": "2026-08-05",
+          "date_label": "2026-08-05(Wed)",
+          "foreign_shares": 3198315,
+          "trust_shares": 931864,
+          "source_url": "https://www.twse.com.tw/rwd/zh/fund/T86?date=20260805&selectType=ALLBUT0999&response=json"
+        },
+        {
+          "date": "2026-08-06",
+          "date_label": "2026-08-06(Thu)",
+          "foreign_shares": -2654964,
+          "trust_shares": 2501546,
+          "source_url": "https://www.twse.com.tw/rwd/zh/fund/T86?date=20260806&selectType=ALLBUT0999&response=json"
+        },
+        {
+          "date": "2026-08-07",
+          "date_label": "2026-08-07(Fri)",
+          "foreign_shares": -1660821,
+          "trust_shares": -142000,
+          "source_url": "https://www.twse.com.tw/rwd/zh/fund/T86?date=20260807&selectType=ALLBUT0999&response=json"
+        },
+        {
+          "date": "2026-08-10",
+          "date_label": "2026-08-10(Mon)",
+          "foreign_shares": -161190,
+          "trust_shares": 192,
+          "source_url": "https://www.twse.com.tw/rwd/zh/fund/T86?date=20260810&selectType=ALLBUT0999&response=json"
+        },
+        {
+          "date": "2026-08-11",
+          "date_label": "2026-08-11(Tue)",
+          "foreign_shares": 208994,
+          "trust_shares": -614,
+          "source_url": "https://www.twse.com.tw/rwd/zh/fund/T86?date=20260811&selectType=ALLBUT0999&response=json"
+        }
+      ],
+      "foreign_shares": -1069666,
+      "trust_shares": 3290988,
+      "foreign_lots": -1069.666,
+      "trust_lots": 3290.988,
+      "foreign_all_five_days_same_direction": null
+    },
+    {
+      "code": "3231",
+      "market": "TWSE",
+      "daily": [
+        {
+          "date": "2026-08-05",
+          "date_label": "2026-08-05(Wed)",
+          "foreign_shares": 35613026,
+          "trust_shares": 5824909,
+          "source_url": "https://www.twse.com.tw/rwd/zh/fund/T86?date=20260805&selectType=ALLBUT0999&response=json"
+        },
+        {
+          "date": "2026-08-06",
+          "date_label": "2026-08-06(Thu)",
+          "foreign_shares": -10142679,
+          "trust_shares": -38000,
+          "source_url": "https://www.twse.com.tw/rwd/zh/fund/T86?date=20260806&selectType=ALLBUT0999&response=json"
+        },
+        {
+          "date": "2026-08-07",
+          "date_label": "2026-08-07(Fri)",
+          "foreign_shares": 17158210,
+          "trust_shares": -10276000,
+          "source_url": "https://www.twse.com.tw/rwd/zh/fund/T86?date=20260807&selectType=ALLBUT0999&response=json"
+        },
+        {
+          "date": "2026-08-10",
+          "date_label": "2026-08-10(Mon)",
+          "foreign_shares": 9681522,
+          "trust_shares": -1074567,
+          "source_url": "https://www.twse.com.tw/rwd/zh/fund/T86?date=20260810&selectType=ALLBUT0999&response=json"
+        },
+        {
+          "date": "2026-08-11",
+          "date_label": "2026-08-11(Tue)",
+          "foreign_shares": -374274,
+          "trust_shares": 629075,
+          "source_url": "https://www.twse.com.tw/rwd/zh/fund/T86?date=20260811&selectType=ALLBUT0999&response=json"
+        }
+      ],
+      "foreign_shares": 51935805,
+      "trust_shares": -4934583,
+      "foreign_lots": 51935.805,
+      "trust_lots": -4934.583,
+      "foreign_all_five_days_same_direction": null
+    },
+    {
+      "code": "3711",
+      "market": "TWSE",
+      "daily": [
+        {
+          "date": "2026-08-05",
+          "date_label": "2026-08-05(Wed)",
+          "foreign_shares": -2332853,
+          "trust_shares": 1710465,
+          "source_url": "https://www.twse.com.tw/rwd/zh/fund/T86?date=20260805&selectType=ALLBUT0999&response=json"
+        },
+        {
+          "date": "2026-08-06",
+          "date_label": "2026-08-06(Thu)",
+          "foreign_shares": -4046813,
+          "trust_shares": 237187,
+          "source_url": "https://www.twse.com.tw/rwd/zh/fund/T86?date=20260806&selectType=ALLBUT0999&response=json"
+        },
+        {
+          "date": "2026-08-07",
+          "date_label": "2026-08-07(Fri)",
+          "foreign_shares": -3053732,
+          "trust_shares": 557000,
+          "source_url": "https://www.twse.com.tw/rwd/zh/fund/T86?date=20260807&selectType=ALLBUT0999&response=json"
+        },
+        {
+          "date": "2026-08-10",
+          "date_label": "2026-08-10(Mon)",
+          "foreign_shares": -283604,
+          "trust_shares": 4484347,
+          "source_url": "https://www.twse.com.tw/rwd/zh/fund/T86?date=20260810&selectType=ALLBUT0999&response=json"
+        },
+        {
+          "date": "2026-08-11",
+          "date_label": "2026-08-11(Tue)",
+          "foreign_shares": -124042,
+          "trust_shares": 36144,
+          "source_url": "https://www.twse.com.tw/rwd/zh/fund/T86?date=20260811&selectType=ALLBUT0999&response=json"
+        }
+      ],
+      "foreign_shares": -9841044,
+      "trust_shares": 7025143,
+      "foreign_lots": -9841.044,
+      "trust_lots": 7025.143,
+      "foreign_all_five_days_same_direction": "sell"
+    },
+    {
+      "code": "6669",
+      "market": "TWSE",
+      "daily": [
+        {
+          "date": "2026-08-05",
+          "date_label": "2026-08-05(Wed)",
+          "foreign_shares": 280697,
+          "trust_shares": -117578,
+          "source_url": "https://www.twse.com.tw/rwd/zh/fund/T86?date=20260805&selectType=ALLBUT0999&response=json"
+        },
+        {
+          "date": "2026-08-06",
+          "date_label": "2026-08-06(Thu)",
+          "foreign_shares": 240815,
+          "trust_shares": -32921,
+          "source_url": "https://www.twse.com.tw/rwd/zh/fund/T86?date=20260806&selectType=ALLBUT0999&response=json"
+        },
+        {
+          "date": "2026-08-07",
+          "date_label": "2026-08-07(Fri)",
+          "foreign_shares": -138166,
+          "trust_shares": 92000,
+          "source_url": "https://www.twse.com.tw/rwd/zh/fund/T86?date=20260807&selectType=ALLBUT0999&response=json"
+        },
+        {
+          "date": "2026-08-10",
+          "date_label": "2026-08-10(Mon)",
+          "foreign_shares": -136532,
+          "trust_shares": -91013,
+          "source_url": "https://www.twse.com.tw/rwd/zh/fund/T86?date=20260810&selectType=ALLBUT0999&response=json"
+        },
+        {
+          "date": "2026-08-11",
+          "date_label": "2026-08-11(Tue)",
+          "foreign_shares": 171340,
+          "trust_shares": -398975,
+          "source_url": "https://www.twse.com.tw/rwd/zh/fund/T86?date=20260811&selectType=ALLBUT0999&response=json"
+        }
+      ],
+      "foreign_shares": 418154,
+      "trust_shares": -548487,
+      "foreign_lots": 418.154,
+      "trust_lots": -548.487,
+      "foreign_all_five_days_same_direction": null
+    },
+    {
+      "code": "8046",
+      "market": "TWSE",
+      "daily": [
+        {
+          "date": "2026-08-05",
+          "date_label": "2026-08-05(Wed)",
+          "foreign_shares": 360300,
+          "trust_shares": 0,
+          "source_url": "https://www.twse.com.tw/rwd/zh/fund/T86?date=20260805&selectType=ALLBUT0999&response=json"
+        },
+        {
+          "date": "2026-08-06",
+          "date_label": "2026-08-06(Thu)",
+          "foreign_shares": -220992,
+          "trust_shares": -41000,
+          "source_url": "https://www.twse.com.tw/rwd/zh/fund/T86?date=20260806&selectType=ALLBUT0999&response=json"
+        },
+        {
+          "date": "2026-08-07",
+          "date_label": "2026-08-07(Fri)",
+          "foreign_shares": -841918,
+          "trust_shares": 0,
+          "source_url": "https://www.twse.com.tw/rwd/zh/fund/T86?date=20260807&selectType=ALLBUT0999&response=json"
+        },
+        {
+          "date": "2026-08-10",
+          "date_label": "2026-08-10(Mon)",
+          "foreign_shares": -424163,
+          "trust_shares": -25618,
+          "source_url": "https://www.twse.com.tw/rwd/zh/fund/T86?date=20260810&selectType=ALLBUT0999&response=json"
+        },
+        {
+          "date": "2026-08-11",
+          "date_label": "2026-08-11(Tue)",
+          "foreign_shares": -407881,
+          "trust_shares": 4298,
+          "source_url": "https://www.twse.com.tw/rwd/zh/fund/T86?date=20260811&selectType=ALLBUT0999&response=json"
+        }
+      ],
+      "foreign_shares": -1534654,
+      "trust_shares": -62320,
+      "foreign_lots": -1534.654,
+      "trust_lots": -62.32,
+      "foreign_all_five_days_same_direction": null
+    },
+    {
+      "code": "8086",
+      "market": "TPEx",
+      "daily": [
+        {
+          "date": "2026-08-05",
+          "date_label": "2026-08-05(Wed)",
+          "foreign_shares": -343916,
+          "trust_shares": -300,
+          "source_url": "https://www.tpex.org.tw/www/zh-tw/insti/dailyTrade?date=2026%2F08%2F05&type=Daily&response=json"
+        },
+        {
+          "date": "2026-08-06",
+          "date_label": "2026-08-06(Thu)",
+          "foreign_shares": -115521,
+          "trust_shares": -1200,
+          "source_url": "https://www.tpex.org.tw/www/zh-tw/insti/dailyTrade?date=2026%2F08%2F06&type=Daily&response=json"
+        },
+        {
+          "date": "2026-08-07",
+          "date_label": "2026-08-07(Fri)",
+          "foreign_shares": -3748880,
+          "trust_shares": 0,
+          "source_url": "https://www.tpex.org.tw/www/zh-tw/insti/dailyTrade?date=2026%2F08%2F07&type=Daily&response=json"
+        },
+        {
+          "date": "2026-08-10",
+          "date_label": "2026-08-10(Mon)",
+          "foreign_shares": 1231917,
+          "trust_shares": 0,
+          "source_url": "https://www.tpex.org.tw/www/zh-tw/insti/dailyTrade?date=2026%2F08%2F10&type=Daily&response=json"
+        },
+        {
+          "date": "2026-08-11",
+          "date_label": "2026-08-11(Tue)",
+          "foreign_shares": -584018,
+          "trust_shares": 0,
+          "source_url": "https://www.tpex.org.tw/www/zh-tw/insti/dailyTrade?date=2026%2F08%2F11&type=Daily&response=json"
+        }
+      ],
+      "foreign_shares": -3560418,
+      "trust_shares": -1500,
+      "foreign_lots": -3560.418,
+      "trust_lots": -1.5,
+      "foreign_all_five_days_same_direction": null
+    }
+  ]
+}
