@@ -9,11 +9,12 @@
 
 > 🚦 **所有交付物（口播稿／圖卡／對帳單／Notion）在說「好了」之前，必跑 [`handoff-gate.md`](./handoff-gate.md) 並把填好的表貼給奎叔**（2026-07-18 立 · 「每一步都要我告訴你哪邊不對，不是都有規範了？」）。gate 把散落檢查收成一關，奎叔看到的是「通過證據」不是等他抓錯的成品。
 
-1. 做新 EP 企劃：先讀 [`ep-planning-checklist.md`](./ep-planning-checklist.md)，再讀上集與上個同星期別集。
-2. 寫逐字稿 / podcast copy：讀 [`production-guideline.md`](./production-guideline.md) + [`voice-profile-奎叔.md`](./voice-profile-奎叔.md)。
-3. 做 IG 圖卡：讀 [`card-format-system.md`](./card-format-system.md)，再看同系列最近兩張成品。
-4. 做短影音：讀 [`short-video-tagging.md`](./short-video-tagging.md)。
-5. 需要追蹤股池 / cron / signal_score 才回到 `docs/podcast/` 的 ENGINE spec。
+1. 任何公開內容先讀 [`audience-and-tone.md`](./audience-and-tone.md)，選定 entry state、主角、衝突與下一個驗證點。
+2. 做新 EP 企劃：先讀 [`ep-planning-checklist.md`](./ep-planning-checklist.md)，再讀上集與上個同星期別集。
+3. 寫逐字稿 / podcast copy：讀 [`production-guideline.md`](./production-guideline.md) + [`voice-profile-奎叔.md`](./voice-profile-奎叔.md)。
+4. 做 IG 圖卡：讀 [`card-format-system.md`](./card-format-system.md)，再看同系列最近兩張成品。
+5. 做短影音：讀 [`short-video-tagging.md`](./short-video-tagging.md)。
+6. 需要追蹤股池 / cron / signal_score 才回到 `docs/podcast/` 的 ENGINE spec。
 
 > ⚠️ **Notion 直連 LOCK（2026-07-15）**：這台 Mac 是使用者遠端操作的主機，這是正常環境，不是 Notion 斷線證據。讀寫 Notion 集數一律用 Codex 已設定的 `notion` MCP（token-backed stdio）；不得繞道 Claude 消耗額度，不得把本機 `draft.md` 或 Notion SQLite 快取當成即時頁面。修改前先 fetch 核對頁名，修改後再 fetch 驗證區塊順序與數量；連線診斷見 [`docs/runbooks/notion-mcp-remote-host.md`](../../runbooks/notion-mcp-remote-host.md)。
 
@@ -29,13 +30,14 @@
 
 | 文件 | 管什麼 | 觸發 |
 |---|---|---|
-| [`production-guideline.md`](./production-guideline.md)（local-only · 2026-07-04 搬入） | **節目逐字稿/音檔**製作規範：固定三段（①大盤週報 ②10檔追蹤 ③持倉動作）、tone、工作流、去 AI 規則 | 說「做最新一集 podcast / 寫本週 podcast」 |
-| [`tracking-universe.md`](../../podcast/tracking-universe.md) | **唯一權威 10 檔追蹤池**（label/估值法/status/下車訊號）。cron/dashboard/對帳單圖卡全讀此檔。**改動須 PR** | 增減追蹤股、做對帳單 |
+| [`audience-and-tone.md`](./audience-and-tone.md)（local-only · 2026-08-14 立） | **受眾與內容適配 canonical**：證據等級、新客／熟客 entry state、內容任務、Tone & Manner、生成 gate、量測假說 | 任何公開文案、圖卡、Podcast 或短影音開工前 |
+| [`production-guideline.md`](./production-guideline.md)（local-only · 2026-07-04 搬入） | **節目逐字稿/音檔**製作規範：固定三段（①大盤週報 ②追蹤池深度 ③持倉動作；檔數現讀 `tracking-universe.md`）、tone、工作流、去 AI 規則 | 說「做最新一集 podcast / 寫本週 podcast」 |
+| [`tracking-universe.md`](../../podcast/tracking-universe.md) | **唯一權威追蹤池**（label/估值法/status/下車訊號；**檔數現讀該檔，不在任何規範寫死**）。cron/dashboard/對帳單圖卡全讀此檔。**改動須 PR** | 增減追蹤股、做對帳單 |
 | [`stock-tracking-and-strategy-validation-spec.md`](../../podcast/stock-tracking-and-strategy-validation-spec.md) | 個股追蹤/驗證資料系統：週一/三/五資料交付、signal_score、回測命中率≥48% | 跑 cron / 驗策略 |
 | [`stock-selection-strategy-framework.md`](../../podcast/stock-selection-strategy-framework.md) | 選股邏輯框架（三策略面：產業輪動/籌碼/估值） | 選股、定 label |
 | [`2026-05-29-mvp-cron-plan.md`](../../podcast/2026-05-29-mvp-cron-plan.md) | **計畫文件（operational plan，非 capability spec）**：cron 自動化 MVP（資料→trade-decision→draft） | 動 cron |
 | [`card-format-system.md`](./card-format-system.md)（local-only，非 decision） | **圖卡（社群輪播）格式系統**：3家族+2附屬、封面規範、族群預測→開獎 loop、render pipeline | 說「做這集圖卡」 |
-| [`ep-planning-checklist.md`](./ep-planning-checklist.md)（local-only · 2026-07-03 立） | **⚠️ EP 企劃前必過 gate**：必讀上一集＋上個同型集逐字稿、集型鎖定（週五§2=上週趨勢一一驗證+下週趨勢；週三§2=10檔股池）、主題 Ledger 防重講、企劃 brief 必附路徑 | **企劃任何新 EP 的第一步**（違規案例：EP34 v1 重講南亞＋排錯週五格式，用戶抓兩次） |
+| [`ep-planning-checklist.md`](./ep-planning-checklist.md)（local-only · 2026-07-03 立） | **⚠️ EP 企劃前必過 gate**：必讀上一集＋上個同型集逐字稿、集型鎖定（週五§2=上週趨勢一一驗證+下週趨勢；週三§2=追蹤池股池，檔數現讀 `tracking-universe.md`）、主題 Ledger 防重講、企劃 brief 必附路徑 | **企劃任何新 EP 的第一步**（違規案例：EP34 v1 重講南亞＋排錯週五格式，用戶抓兩次） |
 | [`short-video-tagging.md`](./short-video-tagging.md)（local-only · 2026-07-04 立） | **短影音（Reels／Shorts）逐字稿標記慣例**：🎬 短影片 #N 標記格式、一集 3-4 支、挑段五型、明牌紅線、口徑鐵律 | 錄完／寫稿時要標「哪些段落可切短影音」 |
 
 **層次關係**：逐字稿規範（內容）→ tracking-universe（標的池）+ validation-spec（數據）→ 圖卡格式決議（呈現）。詳見圖卡決議 §0。

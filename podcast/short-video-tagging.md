@@ -3,6 +3,17 @@
 > **local-only（docs/self-media/ 整包被主 repo gitignore）· 2026-07-04 立 · 範本 EP29／EP30／EP34**
 > 為什麼在這裡不在 `docs/podcast/`：短影音挑段是**純創作規範、無任何 code 讀**，放進 tracked 的 `docs/podcast/` 會污染持倉看板主 repo。所有 tone／逐字稿標記／短影音／選股論述這類人看的規範，一律住 `docs/self-media/`。詳邊界原則見本目錄 [INDEX.md](./INDEX.md)。
 
+> **本檔權威範圍**：短影音的**選段、長度、鉤子、證據、紅線與可機械 gate**。
+>
+> 不在本檔的（去那邊查，不要在這裡複製一份）：
+> - 受眾證據、entry state、內容任務、跨載體 Tone & Manner → [`audience-and-tone.md`](./audience-and-tone.md)
+> - 逐句口吻、人稱、禁語、AI 文案病 → [`voice-profile-奎叔.md`](./voice-profile-奎叔.md)
+> - 圖卡系列 role lock、視覺系統、圖卡 pipeline 與 release gate → [`card-format-system.md`](./card-format-system.md)
+>
+> **權威依維度分，不是單一總排名**：`audience-and-tone.md` 管 content job（這支要完成什麼任務、服務哪個 entry state）；`voice-profile-奎叔.md` 管字句（標題與字幕的措辭、禁語）；**本檔管 clip mechanics**（窗、長度、鉤子位置、證據、重疊、可機械 gate）；`card-format-system.md` 管視覺。使用者當輪裁決高於全部。
+>
+> 所以短影音的**載體任務**（陌生人入口、一支講懂一個衝突）以 `audience-and-tone.md` §9 為準，本檔只管怎麼把它切出來。
+
 ## 這是什麼
 
 錄完後把可以獨立切成 Reels／Shorts 的段落標出來，剪輯直接照標記切。
@@ -42,6 +53,48 @@
 
 > ⚠ **ASR 沒解出來的專有名詞不進短影音**。不確定就標記待確認、不要猜一個像的填上去。EP42 的「銀幫」曾被順手改成「鴻準」——那是編的，不是聽到的。
 
+## 鉤子：8 秒是 gate，0–3 秒是人工目標（2026-08-14 立 · 不要混用）
+
+兩件不同的事，過去混在一起講，導致有人想把 3 秒升格成硬 BLOCK：
+
+| | 判準 | 性質 |
+| --- | --- | --- |
+| **machine gate** | `hook_cue` 必填、落在窗起點後 **8 秒內**、不能是被整句刪掉的那句 | `check-shorts.mjs` 現行行為，**維持不變** |
+| **人工編輯目標** | **0–3 秒內主角或衝突要到場** | 剪輯時的方向，**不是 checker 判準，不得升成 BLOCK** |
+
+**為什麼 3 秒不能當硬 gate**（本輪實測後退回）：
+
+- **本 repo 目前沒有 organic Reels 的逐秒留存或 matched test** 能支持 3 秒 hard BLOCK。沒有這個證據就把它寫成 BLOCK，是拿通則當實證。
+- 只驗 `hook_cue.start − from.start ≤ 3s` 是壞 proxy：它只驗句子**開始**，驗不到內容是否講完，也驗不到語意分類。
+- 會誤殺：某支的口播 hook 落在第 4 秒，但前三秒已有字卡先交付了衝突——按秒數會被判死。
+- 會撞另一條 gate：某支若硬砍前 7 秒，成品會從 60s floor 以上掉到 floor 以下，變成違反長度規範。
+
+**現行 checker 的已知缺口**（`planned`，尚未實作）：`check-shorts.mjs` 沒有驗 `hook_cue` 必須位於 clip window 內，理論上窗外 cue 可用負 offset 假過。要補的判準是 `from ≤ hook ≤ to`，且 hook 未被整句或部分刪除。
+
+## 成品獨立成立（2026-08-14 立）
+
+每支要在自己裡面把**一個衝突講完**，不是 carousel 或 Podcast 的廣告。片尾不得停在「詳細請聽節目」這種把答案外包出去的收法。
+
+⚠ **這條是人審，不做 title regex。** 用標題關鍵字（完整版／詳見／請聽）擋抓不到真問題——導流可能出現在最後一句口播或收尾字卡而標題全乾淨；反過來，一支已經把答案給完、最後才補一句導流，不該被判不獨立。
+
+## 不強迫每集產出（2026-08-14 主持人裁定）
+
+**不設「每集必出一支開獎短影音」。** 有合格素材才做；沒有安全候選要能誠實記錄「本集無」，不得為了湊數把不夠格的段落送出去，也**不得為了過 gate 另寫或補錄原本沒講過的口播**。
+
+短影音一律**從實際錄音挑段**。
+
+⚠ **兩個不要誤讀的邊界**：
+
+- **開獎素材只有週五型才有。** `episode-types.json` 規定週三禁止 `formal_reveal`、也沒有卡②；週三出現開獎型 clip 應判 FAIL。合理的規則是「週五必評估候選、發布非義務」，無合格音窗時交一筆具名的「無安全候選」記錄。
+- **「近零剪輯成本」沒有證據。** `render-shorts.mjs` 只產 Markdown 標註版，**不產 MP4、字幕、9:16、音畫合成或發布 receipt**；方形 PNG＋音檔仍要處理直式安全區與聲音。沒有單人工時資料以前，既不能宣稱撐得住、也不能宣稱撐不住。
+- **「某幾集完全沒做短影音」的說法要小心。** 只有部分集有 canonical `shorts.json`，但缺正式 artifact ≠ 零投入——例如稿內已有標記、或另有選段裁定檔的集數，那是缺 artifact 不是沒工作。
+
+## 定案不得 solo（2026-08-14 立 · 現況 planned）
+
+短影音選段定案要保留：shared-doc 原文互讀、直接 concede／refute、具名 sign-off。
+
+⚠ **現行 runner 沒有驗這份 receipt**，所以這條目前狀態是 `planned`，不是 live BLOCK。在 checker 接上以前，它靠製作紀律執行，不要在報告裡宣稱它已經擋得住。
+
 ## 標示格式（固定）
 
 - **旁白不加說話人前綴**（2026-07-30 用戶定）：逐字稿每行就是 `[MM:SS] 內容`，
@@ -53,6 +106,8 @@
 - **收尾**（放段落結束，獨立成一行）：`## 這裡結束`；
   要收尾字卡就寫 `## 這裡結束（收尾字卡：一句金句）`。
 - 編號 #1 起，一集約 **3-4 支**（對齊 EP29 密度，寧缺勿濫）。
+
+  ⚠ **已知漂移（`planned`，本輪未修 code）**：`check-shorts.mjs` 的 `MIN_CLIPS = 3` 是硬擋，但 `EPISODE-PLAYBOOK.md` 寫 2-4 支，且 EP41 實證只有兩支合格。三處判準不一致時，**以「寧缺勿濫、不湊數」為準**——寧可讓 checker 紅著並具名記錄，也不要為了過 3 支門檻補一支不夠格的。要收斂成單一 typed source（`episode-types` 決定 slot scope／count，checker 與 aggregate 讀同一份）才算真的修好。
 
 ## 挑段標準（要全中）
 

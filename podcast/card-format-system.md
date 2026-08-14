@@ -2,6 +2,15 @@
 
 > ⚠️ **local-only · 不進 git / 不上 VM**（用戶 2026-06-20）。本檔是 podcast **內容規劃**，已 gitignore、不放進專案決策日誌（避免污染專案進度）。用專案能力（FinMind / tracking-universe / render）產出，內容留本機。入口：`docs/self-media/podcast/INDEX.md`。
 
+> **本檔權威範圍**：圖卡的**系列 role lock、視覺系統（色票／字級／版型）、圖卡 pipeline 與 release gate**。
+>
+> 不在本檔的（去那邊查，不要在這裡複製一份）：
+> - 受眾證據、entry state、內容任務、跨載體 Tone & Manner → [`audience-and-tone.md`](./audience-and-tone.md)
+> - 逐句口吻、人稱、禁語、AI 文案病 → [`voice-profile-奎叔.md`](./voice-profile-奎叔.md)
+> - 短影音選段、長度、鉤子、證據與 gate → [`short-video-tagging.md`](./short-video-tagging.md)
+>
+> 衝突時：使用者當輪裁決 > 既有系列 role lock（§4.1 等）> `audience-and-tone.md` 的視覺 Tone & Manner > 本檔其餘建議。**已明文 LOCK 的排版（如 §4.1 卡④ 四象限）不因通用視覺原則被推翻**；真要改要獨立提案交主持人裁決，不得夾在其他修訂裡。
+
 - 日期：2026-06-20
 - 狀態：內容規劃（多輪收斂 + 奎叔拍板 3 項）· **非專案 decision**
 - 來源：用戶從 EP28/29/30 歸納固定格式，要求制定封面規範與每週節奏
@@ -24,7 +33,7 @@
 
 | 集號 | 星期 | 主軸 | 該集 `ep<N>/` 放什麼 |
 |---|---|---|---|
-| **奇數**（EP33/35/**37**/39） | 週三 | 十檔追蹤深度＋**每週對帳單** | `EP<N>-每週對帳單-*.jpg`、gen、csv、逐字稿；EP41 起加 `deliverables.json` |
+| **奇數**（EP33/35/**37**/39） | 週三 | 追蹤池深度＋**每週對帳單** | `EP<N>-每週對帳單-*.jpg`、gen、csv、逐字稿；EP41 起加 `deliverables.json` |
 | **偶數**（EP34/36/**38**/40） | 週五 | 大盤週報＋**上週開獎＋下週趨勢 forecast** | 下週族群風向四卡、**`frozen-calls.json`（forecast register）**、`biaotai-scan.json`、逐字稿；EP40 起加 `deliverables.json` |
 
 → **對帳單＝奇數週三集**；**下週趨勢 forecast / 開獎＝偶數週五集**。`frozen-calls.json` 只在偶數（週五）集出現。
@@ -61,15 +70,15 @@
 
 | 發布日 / 集 | 定位 | 固定圖卡 | 可選 |
 |---|---|---|---|
-| **週二** | 十檔追蹤清單更新 | `weekly_scorecard` | 深講某檔時預告週三 podcast 會補 |
+| **週二** | 追蹤清單更新 | `weekly_scorecard` | 深講某檔時預告週三 podcast 會補 |
 | **週三** | 開獎 + 實際輪動 | `sector_board.actual` + 開獎(上週五預測命中 x/3) | 逐字稿深講某檔才加 `stock_deep_dive` |
 | **週五** | 預測 | `sector_board.forecast` | 本集主軸是一檔股票時 `stock_deep_dive` 可為主輪播 |
 
 - `stock_deep_dive` **不硬性每週**，逐字稿真的深講一檔才生（否則湊數）。
 - 月底那集的 `weekly_scorecard` 併入 `stock_monthly_review`（個股月考回測）。
-- **不要混卡**：週二發「十檔追蹤清單／每週對帳單」，週三發「本週輪動／族群榜」。週三 podcast 可以口頭引用十檔，但圖卡主視覺不要再把十檔表塞進輪動榜。
+- **不要混卡**：週二發「追蹤清單／每週對帳單」，週三發「本週輪動／族群榜」。週三 podcast 可以口頭引用追蹤池，但圖卡主視覺不要再把追蹤清單表塞進輪動榜。
 - 週三 `sector_board.actual` 不能只列漲幅排行，至少要有三欄：`噴上來的族群`、`為什麼噴`、`後續力道/驗證點`。
-- 週三 `sector_board.actual` 要像 EP31 / EP33：一句主結論 + 排行 + 後續驗證。不能只有「漲幅表」，也不能把十檔對帳單塞進週三輪動圖。
+- 週三 `sector_board.actual` 要像 EP31 / EP33：一句主結論 + 排行 + 後續驗證。不能只有「漲幅表」，也不能把追蹤池對帳單塞進週三輪動圖。
 - **週三本週族群榜格式 LOCK（2026-07-08 EP35 反例）**：預設是 EP31 / EP33 那種**單張代表個股榜**，不是大類股摘要。畫面主體必須是「個股名 + 族群 tag + 橘/灰 bar + 週漲跌%」，用代表股承載輪動，再往上收斂成族群結論。禁止把主視覺做成 `生技 / 金融 / 零售 / 塑膠 / 零組件` 這類大分類卡；那會讓口播也變成含糊的族群答案。
 - 正確回答順序：`泰宗 / 禾榮科 / 藥華藥` 這種代表股 → `生技先噴`；`凱基金 / 聯邦銀 / 元大金` → `金融承接`；`金山電 / 信昌電 / 信驊` → `被動 / 高價半導體壓力`。不能反過來只寫「生技、金融、電子」。
 
@@ -120,6 +129,12 @@
 - 淺色卡＋表格式（三欄：上週 call／本週實際／判定），上週每一條 call 全數攤開，**禁止精選**（只放命中=cherry-pick）。
 - **開獎母體＝上集發佈圖卡點名的個股（以圖卡為準）**（2026-07-25 用戶終裁 · 詳 `ep-planning-checklist.md §2.2.6`）：口播加點（卡上沒有）＝揭露層不計分、結果照報；register/回填掃描禁入公開計分。**只認 forecast role（③籌碼矩陣／④四象限排行）的點名**；卡②開獎頁、封面、footer、hidden DOM、aria-label 都不算公開承諾（`check-scoring-population.mjs` 已擋，微星孤兒案）。多張卡取聯集、身份 key＝名稱＋代號、一檔一票。
 - **公開後 append-only、不得刪輸家**（2026-07-25 Codex R13 反駁 last-publish-wins 成立）：卡首次公開**前**可自由修正（「隔天發、會修正好」指的是這段）；**首次公開後**只能 append 更正版，母體＝所有公開版本的聯集，已公開的個股不得因刪文／重發消失，方向以最早公開版為準。評估窗開始後才加的股只進揭露層、不倒算本週。
+
+  **操作上的兩段（2026-08-14 補明）**：
+  - **公開前**：卡可以重畫，但重畫後**必須重新 seal／freeze**，讓 `card_html_sha256` 與 PNG 指紋跟著更新。EP44 就是漏了這一步——卡在 2026-08-10 重出（③ 退場名單移除、④ 加歷史揭露、母體 4→8 檔）但 freeze 沒跟著跑，四天後蓋章時才由人工比對檔案大小發現。
+  - **公開後**：不得覆寫舊版任何欄位，只能 append 完整 vN（含 parent manifest、HTML／PNG hashes、calls、更正理由、平台證明）。
+
+  ⚠ **公開後的更正版目前沒有合法產線**：`mark-published --correction` 只能 append 舊的 top-level hash 與 calls，**沒有輸入新版 HTML／PNG manifest 的入口**。這是 `planned` 缺口，不要把它寫成已存在的 live gate。
 - **一列一檔個股（版式 LOCK · 不得每集自創）**：開獎表每列只放一檔，`data-call-count` 恆＝1，禁族群合併列（EP38 前例即逐檔）；strip 總數＝列數。`shot.mjs` 有硬斷言，出現合併列直接 FAIL。
 - score strip：`N 大中 · N 中 · N 失準 · N 平手`（大數字 Noto Serif 900；大中橘/失準灰）。判定詞彙唯一四詞，禁自造（「兌現」「續用」作為 **verdict** 廢止，2026-07-24）。**第四詞 2026-07-31 由「未定」改「平手」**（用戶：「未定」讀起來像還沒開獎，但實際語意是差距太小分不出勝負）；EP42 起適用，**歷史卡不追改**（已公開），`calls-stats.mjs` 把「未定」當 legacy alias 一起統計。真正「事件還沒發生」的情況走判定次序第 0 步 `data_pending`，不進四詞。**續追不是第五種判定，是案件狀態**：verdict 仍記四詞之一，另用 `case_status=open|closed` 表達要不要延到下集；`open` 必同時在本集卡③④佔一席（§2.2.6 續用案規則），否則當集 closed。
 - 判定 badge 用中文 pill（不用 ✓✗）：`大中`橘底/`中`橘框/`失準`灰底（不用紅，避免情緒化）/`平手`線框（2026-07-31 前的卡印「未定」，已公開不追改）。
@@ -276,7 +291,21 @@ IG 預覽很小，不能做成需要一直放大才看得懂的研究報告。
 - 內文每區最多 2 行，行長短；不要塞長句。
 - 底部不可留大空白。空白過大時，優先補一個有用的小圖、時間軸、三把尺、代表股條列；若補不出乾貨，就把內容置中。
 - 重要數字和狀態用大字：`已下車`、`+475%`、`-81,268口` 這種不能藏在小字。
-- Render 後必看 1080 圖原尺寸與縮圖兩種；縮圖看不懂，等於沒過。
+- Render 後必看 1080 圖原尺寸與縮圖兩種；縮圖看不懂，等於沒過。**兩種都要實看**（1080 原圖與 240px），不是只看其中一種就簽。
+
+**字級 baseline（`planned` · 尚未成為全域 live 規則）**
+
+EP44「第二張字太小」暴露了缺一道可讀性 floor，但**本檔不設全域數值下限**——§G 封面版型 LOCK 已鎖 top meta 20px、chips 18–22px、footer 18px，§4.1 卡④ 四象限另有精確 LOCK。直接寫一條「正文 24／註記 20」會和這些既有 LOCK 自相矛盾。
+
+正確做法是 **role-specific baseline**，且必須同時滿足才可升 live：
+
+- 每個 role 綁定 `selector`＋`font-size`＋`line-height`＋`letter-spacing` 四項，不是只鎖一個數字
+- 合法 fixture 與違規 fixture 都存在，違規版會紅
+- LOCK 例外只有在 series／role／selector／四項數值**完全等於版本化 baseline** 時才通過
+
+⚠ 現行 `card-qa.config.json` 的 `locked_exemptions` **只鎖 selector 與理由、沒鎖實際值**——某元素意外縮成 8px，只要落在豁免 selector 仍會通過。這是已知缺口。
+
+⚠ 具體數值（例如註記要 18 還是 20）**未經主持人裁決**，本檔不預先寫死。EP44 的 24／20 是該集 config 的 episode-local 值，不升格成全品牌規範。
 
 內容檢查：
 
@@ -383,6 +412,12 @@ Qwen / GLM 文案檢查：
 | `CARD-ILLO-02` | 生歪就重生：一輪 4 張、最多 3 輪（§I 12） | **收據制**：要寫跑幾輪、留哪張，或 n/a | MANUAL·收據 BLOCK | ✅ live |
 | `CARD-PROC-01` | 動手前必 audit 既有成品，不得 invent | **收據制**：`audited[]` 必須列**真的存在的路徑**，只寫「有查」FAIL | MANUAL·收據 BLOCK | ✅ live |
 | `CARD-PROC-02` | 設計／文案定案不得 solo（鐵律 7） | **收據制**：`reviewers[]` < 2 個名字直接 FAIL | MANUAL·收據 BLOCK | ✅ live |
+| `CARD-COPY-06` | **卡面／字幕禁內部 token**：renderer、receipt、agent、round、程式檔名、QA 流程詞。需 token boundary 與 Unicode-aware 正規化（NFKC、去 Cf、lowercase），並掃 DOM／SVG／pseudo／alt／aria／title／caption／subtitle | 應接 `lint-deliverable` 具名清單（regression guard，非通用偵測器） | BLOCK | ⚠ **planned**（EP44 三處由人工抓到；`_v\d` 無 token 邊界會誤傷合法版本揭露，`\w` 抓不到 Unicode 變體，現行 checker 只掃 innerText） |
+| `CARD-CLAIM-01` | **卡面每個因果／結構性宣稱必須指名可驗的工具或欄位**；文字與 scanner／definition contract 不一致即 FAIL | 綁 artifact hash 的人審收據 | MANUAL·收據 | ⚠ **planned**（EP44 卡①「③④ 沒訊號就留白」是錯誤因果，regex 治不到，只能靠收據問驗證路徑） |
+| `CARD-AUD-01` | **卡組必須對得上 audience brief**：`audience_version`／`entry_state`／`named_subject`／`current_conflict`／`stock_or_financial_payoff`／`next_public_checkpoint` 六欄齊備且與卡面一致（欄位定義見 `audience-and-tone.md` §11） | 現行 receipt schema 未含這些欄位 | MANUAL | ⚠ **planned**（不得宣稱 live） |
+| `CARD-STATE-01` | **發布狀態機** `DRAFT → SEALED → PUBLISHED(v1) → CORRECTED(v2…)`：DRAFT 可自由改；SEALED 發生 drift 即撤銷 seal 並要求重 render＋freeze；PUBLISHED 永久不可改，只能 append 完整 vN+1 | `verify-published-calls` 擋 frozen HTML identity 與各 PNG artifact SHA 不符；`mark-published` 蓋章前擋舊 snapshot | BLOCK（部分） | ✅ live 的是 **artifact identity**（非 source closure、非可重現性）／⚠ 實際 IG 上傳可能發生在 `mark-published` 之前，該缺口未擋 |
+| `CARD-SOURCE-01` | **source closure**：`card-data.json` 的 `generated_from` 遞迴解析到 immutable raw source，missing／stale／cycle 即 FAIL | 尚無 runner（現行 receipt 只鎖 `card-data.json` 自身） | ⚠ **planned** | EP44 實證 `card04-draft.md` 宣稱 `221b40…`、實算 `113baa…` |
+| `CARD-REPRO-01` | **deterministic rerender**：固定 Node／browser revision／字型 hash／locale／timezone、network-off，連續重畫兩次 canonical DOM 與 decoded RGBA 相同才算可重現 | 尚無 runner | ⚠ **planned**／WARN | raw PNG bytes 受壓縮與 metadata 影響，不可直接當比較基準 |
 
 ### Z.3 文件治理四條（Codex 提 · 防止本節變成第 10 條散文）
 
