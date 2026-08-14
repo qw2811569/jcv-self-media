@@ -19,6 +19,8 @@ d. **逐項做工作歸屬對撞。** 每項工作先標 `midweek_update` 或 `f
 
 e. **EP40 起開工即建交付 manifest，不等收尾才想起 gate。** `ep<N>/` 建立後，依 `slot_type` 複製 `tools/ep-deliverables.fri.template.json` 或 `tools/ep-deliverables.wed.template.json` 為固定檔名 `ep<N>/deliverables.json`，同步填 `episode`／`slot`／各角色路徑。若集型偏離正常奇偶節奏，manifest 另填 `exception.reason`／`original_slot`／`replaces`／`counts_as_episode`／`next_normal_slot`；只改 `--slot` 或 manifest `slot` 不能降級另一集型的 gate。交付前仍須依 handoff-gate 貼 checker 實際輸出；manifest 只解決「檔名／角色／觸發點」，不取代語意、數據與視覺驗收。
 
+f. **EP46 起先鎖受眾與 Tone，再產內容。** 建目錄後跑 `node tools/check-audience-tone.mjs ep<N> --init-brief`；依 `audience-and-tone.md §11` 填完 `ep<N>/audience-brief.json`，`--phase brief` PASS 才能寫稿、出卡、挑短影音或派 reviewer。交付前另跑 `--phase handoff` 綁 current 公開稿與兩名 reviewer 收據；缺一律 BLOCK。
+
 ## 0.5 工具指令（2026-07-27 收斂 · **不要複製上一集的腳本**）
 
 > **為什麼寫在這**：R40 把週三的四支工具從 `ep<N>/` 收斂進 `tools/`
@@ -77,11 +79,12 @@ node tools/ep-deliverables.check-all.mjs $EP --slot wed   # 或 --slot fri
 
 ## 0. 開工前必讀（缺一不可，brief 裡要貼路徑）
 
-1. **上一集逐字稿全文**（`ep<N-1>/` 的逐字稿或 draft）——列出它已講過的主題與留下的鉤子
-2. **上一個「同星期別」集的第二段**（做週五集→讀上個週五集；做週三集→讀上個週三集）——同型集的格式與預測要接力
-3. **上一個「同星期別」集的第一段 / 圖卡**（做週三集→讀 EP31 / EP33 這類週三族群榜；做週五集→讀上個週五預測 / 開獎）——格式和深度要接上
-4. `production-guideline.md` §週三大盤 gate ＋ `card-format-system.md` §2 每週節奏 ＋ 本檔 §1 集型
-5. 本檔 §3 主題 Ledger——**前兩集講過的主題不得重講**，只能一句話開獎/更新
+1. **受眾與 Tone**：`audience-and-tone.md`＋`voice-profile-奎叔.md`＋本集 `ep<N>/audience-brief.json`——quote entry state、主角、衝突、答案、payoff 與 checkpoint
+2. **上一集逐字稿全文**（`ep<N-1>/` 的逐字稿或 draft）——列出它已講過的主題與留下的鉤子
+3. **上一個「同星期別」集的第二段**（做週五集→讀上個週五集；做週三集→讀上個週三集）——同型集的格式與預測要接力
+4. **上一個「同星期別」集的第一段 / 圖卡**（做週三集→讀 EP31 / EP33 這類週三族群榜；做週五集→讀上個週五預測 / 開獎）——格式和深度要接上
+5. `production-guideline.md` §週三大盤 gate ＋ `card-format-system.md` §2 每週節奏 ＋ 本檔 §1 集型
+6. 本檔 §3 主題 Ledger——**前兩集講過的主題不得重講**，只能一句話開獎/更新
 
 ## 1. 集型（第二段格式鎖定）
 

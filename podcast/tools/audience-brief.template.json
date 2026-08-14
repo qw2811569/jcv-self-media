@@ -1,0 +1,66 @@
+{
+  "schema_version": "audience-brief/v1",
+  "episode": "EP<N>",
+  "audience_version": "__FILL__",
+  "canonical_refs": [],
+  "primary_entry_state": "newcomer",
+  "secondary_entry_state": "loyal",
+  "planned_outputs": [
+    "podcast"
+  ],
+  "content_job_primary": "__FILL__",
+  "content_job_secondary": [
+    "__FILL__"
+  ],
+  "named_subject": "__FILL__",
+  "current_conflict": "__FILL__",
+  "one_sentence_answer": "__FILL__",
+  "minimum_context_for_newcomer": "__FILL__",
+  "evidence": [
+    {
+      "claim": "__FILL__",
+      "source": "ep<N>/research.md#__FILL__"
+    },
+    {
+      "claim": "__FILL__",
+      "source": "ep<N>/research.md#__FILL__"
+    }
+  ],
+  "stock_or_financial_payoff": "__FILL__",
+  "next_public_checkpoint": "__FILL__",
+  "conditional_topics": {
+    "performance": {
+      "applies": false,
+      "not_applicable_reason": "__FILL__",
+      "denominator": null,
+      "basis": null,
+      "tracking_vs_holdings_boundary": null
+    },
+    "valuation": {
+      "applies": false,
+      "not_applicable_reason": "__FILL__",
+      "as_of": null,
+      "method_by_subject": null,
+      "financial_quality_check": null,
+      "post_snapshot_evidence": null
+    }
+  },
+  "audience_evidence": {
+    "observed_facts": [
+      "__FILL__"
+    ],
+    "inferences": [
+      "__FILL__"
+    ],
+    "unknowns": [
+      "__FILL__"
+    ],
+    "forbidden_inferences": [
+      "__FILL__"
+    ]
+  },
+  "measurement": {
+    "hypothesis": "__FILL__",
+    "primary_metric": "__FILL__"
+  }
+}

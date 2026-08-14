@@ -22,22 +22,52 @@ import fs from 'node:fs'
 import path from 'node:path'
 import crypto from 'node:crypto'
 
+import {
+  AUDIENCE_GATE_SINCE_EPISODE,
+  readBriefFile,
+  validateAudienceBrief,
+} from './lib/audience-tone-contract.mjs'
+
 const podcastDir = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..')
 const epArg = process.argv[2]
-if (!epArg) { console.error('用法：node tools/check-card-process.mjs ep42 [--scope <系列> --init]'); process.exit(2) }
+if (!epArg || !/^ep\d+$/i.test(epArg)) { console.error('用法：node tools/check-card-process.mjs ep42 [--scope <系列> --init]'); process.exit(2) }
 const epDir = path.join(podcastDir, epArg)
 if (!fs.existsSync(epDir)) { console.error(`找不到 ${epArg}/`); process.exit(2) }
+const inside = (root, target) => {
+  const rel = path.relative(root, target)
+  return rel === '' || (!rel.startsWith(`..${path.sep}`) && rel !== '..' && !path.isAbsolute(rel))
+}
+const realPodcastDir = fs.realpathSync(podcastDir)
+const realEpDir = fs.realpathSync(epDir)
+if (!inside(realPodcastDir, realEpDir) || !fs.statSync(realEpDir).isDirectory()) {
+  console.error(`REFUSE: ${epArg} 經 symlink 解析到 podcast/ 外或不是目錄`)
+  process.exit(2)
+}
+const episode = Number(String(epArg).replace(/\D/g, '')) || 0
+const audienceGateApplies = episode >= AUDIENCE_GATE_SINCE_EPISODE
 const arg = (n) => { const i = process.argv.indexOf(n); return i !== -1 ? process.argv[i + 1] : null }
 const scope = arg('--scope')
 const receiptPath = path.join(epDir, 'card-process-receipt.json')
 const sha = (f) => crypto.createHash('sha256').update(fs.readFileSync(f)).digest('hex')
 
-// 每個系列子夾裡的卡 HTML＝一個 scope
+// HTML 所在資料夾＝一個 scope；遞迴掃描，避免 social/ig/topic 這種深層卡繞過收據。
+// 單張根目錄卡（每週對帳單）也必須進 gate。
 const scopes = {}
-for (const e of fs.readdirSync(epDir, { withFileTypes: true })) {
-  if (!e.isDirectory()) continue
-  const htmls = fs.readdirSync(path.join(epDir, e.name)).filter((f) => f.endsWith('.html'))
-  if (htmls.length) scopes[e.name] = htmls.map((f) => `${e.name}/${f}`).sort()
+const htmls = []
+const walkHtml = (dir) => {
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name)
+    if (entry.isDirectory()) walkHtml(full)
+    else if (entry.isFile() && entry.name.endsWith('.html')) {
+      htmls.push(path.relative(epDir, full).split(path.sep).join('/'))
+    }
+  }
+}
+walkHtml(epDir)
+for (const rel of htmls.sort()) {
+  const dirname = path.posix.dirname(rel)
+  const scopeName = dirname === '.' ? '根目錄卡' : dirname
+  ;(scopes[scopeName] ??= []).push(rel)
 }
 if (!Object.keys(scopes).length) { console.log(`${epArg} 沒有卡 HTML — 製程收據不適用`); process.exit(0) }
 
@@ -48,9 +78,45 @@ const ITEMS = {
   'CARD-PROC-01': '派工／動手前 audit 了哪些既有成品（列真實路徑，至少一條）',
   'CARD-PROC-02': '這組卡的設計與文案定案，誰參與（至少兩個名字）',
 }
+if (audienceGateApplies) {
+  ITEMS['CARD-AUD-01'] = '受眾契約：entry state、主角、衝突、股票／財務 payoff、next checkpoint 如何落到這組 current 卡（逐張寫 finding）'
+}
+
+const requiredAudienceAudits = audienceGateApplies
+  ? ['audience-and-tone.md', 'voice-profile-奎叔.md', 'card-format-system.md', `${epArg}/audience-brief.json`]
+  : []
+
+function currentAudienceSnapshot() {
+  if (!audienceGateApplies) return null
+  let brief
+  try {
+    brief = readBriefFile(epDir)
+  } catch (error) {
+    throw new Error(error.message)
+  }
+  const validated = validateAudienceBrief(brief, { expectedEpisode: episode, podcastDir })
+  if (!validated.ok) throw new Error(`audience brief 未過：${validated.errors.join('；')}`)
+  return {
+    brief_sha256: sha(path.join(epDir, 'audience-brief.json')),
+    audience_version: brief.audience_version,
+    primary_entry_state: brief.primary_entry_state,
+    named_subject: brief.named_subject,
+    current_conflict: brief.current_conflict,
+    stock_or_financial_payoff: brief.stock_or_financial_payoff,
+    next_public_checkpoint: brief.next_public_checkpoint,
+    canonical_refs: brief.canonical_refs,
+  }
+}
 
 if (process.argv.includes('--init')) {
   if (!scope || !scopes[scope]) { console.error(`--init 需要 --scope，可選：${Object.keys(scopes).join('、')}`); process.exit(2) }
+  let audience = null
+  try {
+    audience = currentAudienceSnapshot()
+  } catch (error) {
+    console.error(`REFUSE: ${error.message}`)
+    process.exit(1)
+  }
   const prior = fs.existsSync(receiptPath) ? JSON.parse(fs.readFileSync(receiptPath, 'utf8')) : { episode: epArg.toUpperCase(), reviews: [] }
   prior.reviews = (prior.reviews ?? []).filter((r) => r.scope !== scope)
   prior._purpose = '§Z 矩陣「只能靠人」那幾條的收據。綁卡 HTML 的 sha256，HTML 一改就失效。'
@@ -61,6 +127,7 @@ if (process.argv.includes('--init')) {
     audited: [],
     items: Object.fromEntries(Object.keys(ITEMS).map((k) => [k, ''])),
     cards: scopes[scope].map((rel) => ({ rel, sha256: sha(path.join(epDir, rel)) })),
+    ...(audience ? { audience } : {}),
   })
   prior.reviews.sort((a, b) => a.scope.localeCompare(b.scope))
   fs.writeFileSync(receiptPath, `${JSON.stringify(prior, null, 2)}\n`)
@@ -89,12 +156,28 @@ for (const [name, cards] of Object.entries(scopes)) {
   })
   const empty = Object.keys(ITEMS).filter((k) => !String(rev.items?.[k] ?? '').trim())
   const audited = (rev.audited ?? []).filter((p) => fs.existsSync(path.join(podcastDir, p)) || fs.existsSync(p))
+  const auditedRel = new Set(audited.map((p) => {
+    const abs = path.isAbsolute(p) ? path.resolve(p) : path.resolve(podcastDir, p)
+    return path.relative(podcastDir, abs).split(path.sep).join('/')
+  }))
   const reviewers = [...new Set((rev.reviewers ?? []).map((x) => String(x).trim()).filter(Boolean))]
 
   const bad = []
   if (drift.length) bad.push(`${drift.length} 張卡在收據之後改過：${drift.join('、')}`)
   if (empty.length) bad.push(`${empty.length} 項沒填：${empty.join('、')}`)
   if (!audited.length) bad.push('audited 沒有任何存在的路徑（只寫「有查」不算，要列真的查過的檔）')
+  if (audienceGateApplies) {
+    const missingAudits = requiredAudienceAudits.filter((rel) => !auditedRel.has(rel))
+    if (missingAudits.length) bad.push(`CARD-AUD-01 缺必讀原檔：${missingAudits.join('、')}`)
+    try {
+      const current = currentAudienceSnapshot()
+      if (JSON.stringify(rev.audience) !== JSON.stringify(current)) {
+        bad.push('CARD-AUD-01 audience snapshot 與 current brief／canonical 指紋不一致')
+      }
+    } catch (error) {
+      bad.push(`CARD-AUD-01 ${error.message}`)
+    }
+  }
   if (reviewers.length < 2) bad.push(`reviewers 只有 ${reviewers.length} 個，設計／文案定案不得 solo（鐵律 7）`)
 
   if (bad.length) { console.error(`❌ ${name}`); for (const b of bad) console.error(`   ${b}`); fail += 1 }

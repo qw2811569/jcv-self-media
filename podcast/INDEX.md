@@ -10,7 +10,7 @@
 > 🚦 **所有交付物（口播稿／圖卡／對帳單／Notion）在說「好了」之前，必跑 [`handoff-gate.md`](./handoff-gate.md) 並把填好的表貼給奎叔**（2026-07-18 立 · 「每一步都要我告訴你哪邊不對，不是都有規範了？」）。gate 把散落檢查收成一關，奎叔看到的是「通過證據」不是等他抓錯的成品。
 
 1. 任何公開內容先讀 [`audience-and-tone.md`](./audience-and-tone.md)，選定 entry state、主角、衝突與下一個驗證點。
-2. 做新 EP 企劃：先讀 [`ep-planning-checklist.md`](./ep-planning-checklist.md)，再讀上集與上個同星期別集。
+2. 做新 EP 企劃：先進 [`EPISODE-PLAYBOOK.md`](./EPISODE-PLAYBOOK.md)，EP46 起建立並通過 `ep<N>/audience-brief.json`，再依 [`ep-planning-checklist.md`](./ep-planning-checklist.md) 讀上集與上個同星期別集。
 3. 寫逐字稿 / podcast copy：讀 [`production-guideline.md`](./production-guideline.md) + [`voice-profile-奎叔.md`](./voice-profile-奎叔.md)。
 4. 做 IG 圖卡：讀 [`card-format-system.md`](./card-format-system.md)，再看同系列最近兩張成品。
 5. 做短影音：讀 [`short-video-tagging.md`](./short-video-tagging.md)。
@@ -30,7 +30,7 @@
 
 | 文件 | 管什麼 | 觸發 |
 |---|---|---|
-| [`audience-and-tone.md`](./audience-and-tone.md)（local-only · 2026-08-14 立） | **受眾與內容適配 canonical**：證據等級、新客／熟客 entry state、內容任務、Tone & Manner、生成 gate、量測假說 | 任何公開文案、圖卡、Podcast 或短影音開工前 |
+| [`audience-and-tone.md`](./audience-and-tone.md)（local-only · 2026-08-14 立） | **受眾與內容適配 canonical**：證據等級、新客／熟客 entry state、內容任務、Tone & Manner、生成 gate、量測假說；EP46 起以 `audience-brief.json`＋`audience-tone-signoff.json` 綁到每集 | 任何公開文案、圖卡、Podcast 或短影音開工前 |
 | [`production-guideline.md`](./production-guideline.md)（local-only · 2026-07-04 搬入） | **節目逐字稿/音檔**製作規範：固定三段（①大盤週報 ②追蹤池深度 ③持倉動作；檔數現讀 `tracking-universe.md`）、tone、工作流、去 AI 規則 | 說「做最新一集 podcast / 寫本週 podcast」 |
 | [`tracking-universe.md`](../../podcast/tracking-universe.md) | **唯一權威追蹤池**（label/估值法/status/下車訊號；**檔數現讀該檔，不在任何規範寫死**）。cron/dashboard/對帳單圖卡全讀此檔。**改動須 PR** | 增減追蹤股、做對帳單 |
 | [`stock-tracking-and-strategy-validation-spec.md`](../../podcast/stock-tracking-and-strategy-validation-spec.md) | 個股追蹤/驗證資料系統：週一/三/五資料交付、signal_score、回測命中率≥48% | 跑 cron / 驗策略 |

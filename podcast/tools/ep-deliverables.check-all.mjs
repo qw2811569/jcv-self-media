@@ -44,6 +44,7 @@ const run = (script, args) => {
 const FRI_ONLY = '週五集產物（預測卡／開獎母體）；週三集無此輸入'
 const ALL_SLOTS = null
 const checks = [
+  ['Audience／Tone handoff', 'check-audience-tone.mjs', [epArg, '--phase', 'handoff'], ALL_SLOTS],
   ['定義鎖定', 'check-definition-lock.mjs', [epArg], 'fri', FRI_ONLY],
   ['交付物結構', 'check-ep-deliverables.mjs', [epArg, '--slot', slot], ALL_SLOTS],
   ['計分母體（含反向集合驗）', 'check-scoring-population.mjs', [`${epArg}/scoring-population.json`], 'fri', FRI_ONLY],

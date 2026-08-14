@@ -10,8 +10,75 @@
 // gate 側 `tools/check-card-qa.mjs` 直接呼叫這支，**不依賴 episode-local shot.mjs 存在**。
 
 /** 在 page context 內跑的通用檢查。回傳純資料，判定留給呼叫端。 */
-export const GENERIC_QA_FN = () => {
+export const GENERIC_QA_FN = async () => {
   const cards = [...document.querySelectorAll('.card')]
+  const paintFromStyle = (style, { includeFill = false } = {}) => {
+    if (style.display === 'none' || style.visibility === 'hidden' || Number(style.opacity) < 0.95) return null
+    if (style.backgroundImage !== 'none') return 'background-image'
+    const parseColor = (value) => {
+      const match = value?.match(/^rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*([\d.]+))?\)$/)
+      if (!match) return null
+      const alpha = match[4] == null ? 1 : Number(match[4])
+      return alpha >= 0.95 ? `rgb(${Number(match[1])}, ${Number(match[2])}, ${Number(match[3])})` : null
+    }
+    return parseColor(style.backgroundColor) || (includeFill ? parseColor(style.fill) : null)
+  }
+  const pseudoPaintAt = (element, pseudo) => {
+    const style = getComputedStyle(element, pseudo)
+    if (style.content === 'none' || style.content === 'normal') return null
+    const rect = element.getBoundingClientRect()
+    const px = (value) => Number.parseFloat(value)
+    const insetCover = [style.top, style.right, style.bottom, style.left]
+      .every((value) => Number.isFinite(px(value)) && Math.abs(px(value)) <= 1)
+    const sizeCover = px(style.width) >= rect.width * 0.95 && px(style.height) >= rect.height * 0.95
+    if (!['absolute', 'fixed'].includes(style.position) || (!insetCover && !sizeCover)) return null
+    return paintFromStyle(style)
+  }
+  const opaqueBackgroundAt = (card, x, y) => {
+    for (const element of document.elementsFromPoint(x, y)) {
+      if (element !== card && !card.contains(element)) continue
+      // pseudo-element 不會出現在 elementsFromPoint 清單；要從 origin element 另查。
+      const pseudoPaint = pseudoPaintAt(element, '::after') || pseudoPaintAt(element, '::before')
+      if (pseudoPaint) return pseudoPaint
+      const style = getComputedStyle(element)
+      if (['IMG', 'VIDEO', 'CANVAS'].includes(element.tagName)) return 'replaced-content'
+      const paint = paintFromStyle(style, { includeFill: element.namespaceURI === 'http://www.w3.org/2000/svg' })
+      if (paint) return paint
+    }
+    return 'transparent'
+  }
+  const cardBoxes = cards.map((card) => {
+    const rect = card.getBoundingClientRect()
+    const inset = Math.max(4, Math.min(rect.width, rect.height) * 0.01)
+    return [
+      [rect.left + window.scrollX + inset, rect.top + window.scrollY + inset],
+      [rect.right + window.scrollX - inset, rect.top + window.scrollY + inset],
+      [rect.left + window.scrollX + inset, rect.bottom + window.scrollY - inset],
+      [rect.right + window.scrollX - inset, rect.bottom + window.scrollY - inset],
+    ]
+  })
+  // elementsFromPoint 只接受 viewport 座標；後面的卡若在首屏外，直接量會得到空陣列。
+  // 逐角捲到可見區再 hit-test，才能同時支援直式長卡與多張垂直堆疊 HTML。
+  const originalScroll = { x: window.scrollX, y: window.scrollY }
+  const root = document.documentElement
+  const originalScrollBehavior = root.style.scrollBehavior
+  root.style.scrollBehavior = 'auto'
+  const nextPaint = () => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)))
+  const cornerColors = []
+  for (let cardIndex = 0; cardIndex < cards.length; cardIndex += 1) {
+    const colors = []
+    for (const [docX, docY] of cardBoxes[cardIndex]) {
+      window.scrollTo(
+        Math.max(0, docX - window.innerWidth / 2),
+        Math.max(0, docY - window.innerHeight / 2),
+      )
+      await nextPaint()
+      colors.push(opaqueBackgroundAt(cards[cardIndex], docX - window.scrollX, docY - window.scrollY))
+    }
+    cornerColors.push(colors)
+  }
+  window.scrollTo(originalScroll.x, originalScroll.y)
+  root.style.scrollBehavior = originalScrollBehavior
   const out = {
     cardCount: cards.length,
     sizes: cards.map((c) => ({ width: Math.round(c.getBoundingClientRect().width), height: Math.round(c.getBoundingClientRect().height) })),
@@ -22,6 +89,8 @@ export const GENERIC_QA_FN = () => {
     weekdayErrors: [],
     weekdayMatches: [],
     unpairedDates: [],
+    colors: cards.map((card) => getComputedStyle(card).backgroundColor),
+    cornerColors,
     emDash: 0,
     fonts: {},
     dupFootnotes: [],
@@ -213,9 +282,42 @@ export const GENERIC_QA_FN = () => {
   return out
 }
 
-/** 判定：吃 GENERIC_QA_FN 的輸出，回傳 errors 陣列 */
-export function evaluateGeneric(qa, { expectSize = null, checkBalance = false } = {}) {
+export function evaluateColorRhythm(colors, cornerColors = []) {
   const errors = []
+  const CREAM = 'rgb(244, 238, 225)'
+  const INK = 'rgb(35, 32, 27)'
+  if (!Array.isArray(colors) || colors.length < 2) return errors
+  for (let index = 0; index < colors.length; index += 1) {
+    const expected = index === colors.length - 1 ? INK : CREAM
+    const role = index === colors.length - 1 ? '最後一張必須是 dark' : '前頁必須是 cream'
+    if (colors[index] !== expected) {
+      errors.push(`CARD-RHYTHM-01 card ${index + 1} 底色 ${colors[index]}，${role} ${expected}`)
+    }
+    const corners = Array.isArray(cornerColors[index]) ? cornerColors[index] : []
+    if (corners.length) {
+      const matching = corners.filter((color) => color === expected).length
+      if (matching < 3) {
+        errors.push(`CARD-RHYTHM-01 card ${index + 1} 可視角落只有 ${matching}/4 符合 ${expected}；可能被不透明覆蓋層改色`)
+      }
+    }
+  }
+  return errors
+}
+
+/** 判定：吃 GENERIC_QA_FN 的輸出，回傳 errors 陣列 */
+export function evaluateGeneric(
+  qa,
+  { expectSize = null, checkBalance = false, checkColorRhythm = false } = {},
+) {
+  const errors = []
+  if (checkColorRhythm && qa.cardCount > 1) {
+    const colors = Array.isArray(qa.colors) ? qa.colors : []
+    if (colors.length !== qa.cardCount) {
+      errors.push(`CARD-RHYTHM-01 無法取得全部卡片底色：${colors.length}/${qa.cardCount}`)
+    } else {
+      errors.push(...evaluateColorRhythm(colors, qa.cornerColors))
+    }
+  }
   // §I 第 8 條：每張最低內容塊底緣落 ≈800px；別擠頂（距 folio <40px）。
   // 預設不開——舊卡（封面、對帳單長卡、非教學型）版面不吃這條，回溯判紅只會讓人忽略 gate。
   // 教學型輪播在 episode config 開 `check_balance: true`。

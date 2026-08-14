@@ -29,6 +29,7 @@ after(() => rmSync(scratch, { recursive: true, force: true }))
 // 這張表是照 ep-deliverables.check-all.mjs 逐段讀出來的，不是跑一次抄回來的。
 // `<POD>` 會在比對前替換成 temp podcastDir。
 const EXPECTED_WED_INVOCATIONS = [
+  ['check-audience-tone.mjs', 'ep39', '--phase', 'handoff'],
   ['check-ep-deliverables.mjs', 'ep39', '--slot', 'wed'],
   ['check-roster-coverage.mjs'],
   ['lint-deliverable.mjs', 'ep39/draft.md'],
@@ -44,7 +45,7 @@ const EXPECTED_WED_INVOCATIONS = [
 // slot=wed 的總關數。刻意寫死、不從 production source 推導——推導出來的數字
 // 跟被測物同源，「刪掉一關」會變成 1/16 照樣過。組成：
 //   5  週五限定關轉「不適用」（定義鎖定／計分母體／issuance／契約覆蓋／MA20）
-//   5  checks 迴圈（交付物結構／名冊／口播稿 lint／上架文案 lint／報酬口徑）
+//   6  checks 迴圈（Audience／Tone／交付物結構／名冊／口播稿 lint／上架文案 lint／報酬口徑）
 //   1  普通股判定 parity
 //   1  大盤 pack（有 pack 就驗，沒有就是「尚未接上」❌）
 //   1  持倉段簽核（ep39 < EP42 → 不適用）
@@ -58,7 +59,7 @@ const EXPECTED_WED_INVOCATIONS = [
 // child gate 清單做 exact equality，少一支多一支都紅。
 // 2026-08-04：17 → 19。這個數字停在 17 好一段時間而沒人發現，因為這個 repo
 // 當時**沒有 CI**——測試紅在 main 上躺著。CI 建起來的第一件事就是抓到它。
-const WED_GATE_COUNT = 19
+const WED_GATE_COUNT = 20
 
 const CALL_LOG_ENV = 'CHECK_ALL_TEST_CALL_LOG'
 
@@ -213,6 +214,7 @@ test('missing required market-pack is explicitly BLOCKED by the CLI', () => {
   // 缺 pack 時 check-market-pack 不該被呼叫；check-sector-board 也不該再帶 --market-pack
   assert.deepEqual(result.calls, [
     ...expect(
+      'check-audience-tone.mjs',
       'check-ep-deliverables.mjs',
       'check-roster-coverage.mjs',
       'lint-deliverable.mjs',
@@ -241,6 +243,7 @@ test('missing required sector-board is explicitly BLOCKED by the CLI', () => {
   assert.deepEqual(
     result.calls,
     expect(
+      'check-audience-tone.mjs',
       'check-ep-deliverables.mjs',
       'check-roster-coverage.mjs',
       'lint-deliverable.mjs',

@@ -1,6 +1,6 @@
 # 《韭菜之聲》受眾輪廓與 Tone & Manner
 
-> **CANONICAL · v1.2 · 2026-08-14**
+> **CANONICAL · v1.3 · 2026-08-14**
 >
 > 本檔管受眾證據、進場狀態、內容任務、語氣常數、載體差異、生成前 gate 與量測假說。
 >
@@ -201,37 +201,44 @@
 - 固定系列 role lock 優先。若第二張必須先開舊帳，不為補新人背景破壞 proof-before-promise。
 - 宏觀題有封面個股例外，但產業鏈題既承諾股票 payoff，就要在首屏或最早合法位置具名。
 
-## 11. 生成 brief 必填
+## 11. 每集生成 brief 與簽核
 
-```yaml
-audience_version: 1.2
-primary_entry_state: newcomer | loyal
-secondary_entry_state: newcomer | loyal
-channel:
-content_job_primary:
-content_job_secondary:
-named_subject:
-current_conflict:
-one_sentence_answer:
-minimum_context_for_newcomer:
-evidence_1:
-evidence_2:
-stock_or_financial_payoff:
-next_public_checkpoint:
-performance_denominator:
-performance_basis:
-tracking_vs_holdings_boundary:
-valuation_as_of:
-valuation_method_by_subject:
-financial_quality_check:
-post_snapshot_evidence:
-observed_facts:
-inferences:
-unknowns:
-forbidden_inferences:
-measurement_hypothesis:
-primary_metric:
+EP46 起，每集在寫公開稿、出卡或挑短影音前，先建立 episode-local
+`ep<N>/audience-brief.json`。Exact schema 只維護在
+[`tools/audience-brief.template.json`](./tools/audience-brief.template.json)，不要在 prompt 另抄一份：
+
+```bash
+node tools/check-audience-tone.mjs ep<N> --init-brief
+# 填完 brief
+node tools/check-audience-tone.mjs ep<N> --phase brief
 ```
+
+Brief 必須綁本檔、`voice-profile-奎叔.md`、`card-format-system.md` 的 current SHA-256，並填：
+
+- primary／secondary entry state、預計公開載體、primary job 與一至兩個 secondary jobs；
+- 具名主角、真衝突、一句答案、新觀眾最低背景；
+- 至少兩筆 claim＋source、股票／財務 payoff、下一個公開驗證點；
+- `OBSERVED`／`INFERRED`／`UNKNOWN`／禁止推論；
+- 一個待驗假說與單一 primary metric；
+- 績效、估值兩個條件區塊。適用就填完整口徑；不適用就寫理由，其他欄位保持 `null`。
+
+公開稿與卡都定版後，以
+[`tools/audience-tone-signoff.template.json`](./tools/audience-tone-signoff.template.json)
+建立 `ep<N>/audience-tone-signoff.json`：
+
+```bash
+node tools/check-audience-tone.mjs ep<N> --init-signoff
+# 兩名 reviewer 先各自留下 initial 原文，再互讀並各寫 cross-review
+# 依 tools/audience-tone-review.template.md 填 Concede／Refute／具名 sign-off
+# 最後填 finding 與 current artifact 內找得到的 quote anchors
+node tools/check-audience-tone.mjs ep<N> --phase handoff
+```
+
+Handoff receipt 會綁 brief、`draft.md`、`title-and-description.md`、`recording-binding.json`、最終逐字稿／SRT、caption、shorts 與所有卡 HTML 的 SHA-256；`recording-binding.json` 內的本集音檔、draft／title targets 也會重算 SHA，缺音檔、換檔或稿件漂移直接 BLOCK。Reviewer 至少兩名；每人必須有獨立 initial review、讀過對方 frozen initial SHA 後留下 `Concede`／`Refute` 的 cross-review，以及具名 `PASS | unresolved=none`。Initial 與 cross-review 都要印由 current brief＋artifact manifest＋gate set 算出的 `REVIEW_SUBJECT_SHA256`；只在同一份 JSON 填兩個名字或沿用舊 review 不算「不要 solo」。§12 當集適用的每個 gate 都要有 `pass`、具體 finding 與 current 公開 artifact 可核 quote；除 entry state／量測假說外，不得只引用 brief 自己，VOICE／READ 必須引用最終逐字稿或 SRT。
+
+`performance.applies`／`valuation.applies` 不是人工逃生鈕：brief 或 current 成品一旦出現追蹤績效、正負報酬、估值、便宜／偏貴或「現在能不能買」等命題，checker 會強制打開對應 gate。宣稱不適用但成品實際在講，直接 BLOCK。
+
+機器只能證明 schema、canonical 指紋、artifact hash、gate coverage 與 reviewer receipt 完整；**不能宣稱 AI 味、口吻或受眾適配已由機器判好**。語意裁決仍由 reviewer 讀 current 成品後負責。
 
 ## 12. 生成前 gate
 

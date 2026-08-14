@@ -1,0 +1,9 @@
+{
+  "schema_version": "audience-tone-signoff/v1",
+  "episode": "EP<N>",
+  "brief_sha256": "__FILL__",
+  "review_subject_sha256": "__FILL__",
+  "artifacts": [],
+  "reviewers": [],
+  "checks": []
+}

@@ -1,6 +1,6 @@
 # 韭菜之聲 · 單集製作 PLAYBOOK（canonical）
 
-**這份檔是什麼**：把「做今天的 podcast」變成可執行工序的唯一權威。四本規範（`ep-planning-checklist.md` / `production-guideline.md` / `card-format-system.md` / `voice-profile-奎叔.md`）各自管一個面向且互相 pointer，但**沒有一份寫出「六件／七件交付物誰產、讀哪節、抓什麼、過哪關、卡在誰後面」**。本檔補的就是這一層。
+**這份檔是什麼**：把「做今天的 podcast」變成可執行工序的唯一權威。受眾、企劃、口播、voice、圖卡與短影音規範各自管一個面向且互相 pointer，但**沒有一份寫出「六件／七件交付物誰產、讀哪節、抓什麼、過哪關、卡在誰後面」**。本檔補的就是這一層。
 
 **紀律（違反 = 本檔失效）**：
 - 本檔**不複述規範內容**，只給 `file:§anchor` 指過去。規則全文以 pointer 指向的 canonical 為準；本檔與 canonical 衝突時 **canonical 贏**。
@@ -8,7 +8,7 @@
 - 標【本檔新增】的段落＝規範裡沒有、由本檔決定的事（三方分工、工序相依、時間軸、缺件補救）。這些是本檔自己的 canonical；其餘一律轉指。
 - 所有指令的 cwd 一律 = `docs/self-media/podcast/`。
 
-**三層 authority**：本檔（工序＋分工＋相依）→ 四本規範（規則全文）→ tools/ 各 gate（機械判準；規則與程式碼衝突時以程式碼行為為準，並回頭修文件）。
+**三層 authority**：本檔（工序＋分工＋相依）→ `audience-and-tone.md`／企劃／口播／voice／圖卡／短影音各自 canonical（規則全文）→ tools/ 各 gate（機械判準；規則與程式碼衝突時以程式碼行為為準，並回頭修文件）。
 
 最後更新：2026-07-28（初版 · EP41 現況為基準）
 
@@ -90,15 +90,19 @@ EP40 實物就沒有這檔 = **現況已經在靜默降級**。該集特有的�
 ```bash
 mkdir -p ep<N>
 cp tools/ep-deliverables.wed.template.json ep<N>/deliverables.json   # 或 .fri.
+node tools/check-audience-tone.mjs ep<N> --init-brief
 ```
 改 `episode` / `slot` / 各角色路徑（卡片檔名要填真實日期）。EP40 起缺 manifest checker 不退回猜檔名，直接 FAIL。
 **【本檔新增】中途才發現漏建 manifest（EP41 現況）**：立刻補建，填**已產出物的真實檔名**，不重跑已通過 verify 的產物；manifest 不是 append-only 物件，補建不算違規，漏建才算。
 
-### P5 · 開工前必讀五項（brief 要貼路徑，可 `ls` 到）
+EP46 起，`audience-brief.json` 也是開工必要物；`--init-brief` 拒絕覆寫既有檔。它不是 manifest 角色替代品，而是把受眾、Tone 與各載體任務綁到本集的 durable input。
+
+### P5 · 開工前必讀（brief 要貼路徑，可 `ls` 到）
 清單全文在 `ep-planning-checklist.md §0 開工前必讀`。本檔只補一條**跨檔對照表**（規範刻意不複述，導致只讀一本無法交稿）：
 
 | 這一步 | 開哪本的哪一節 |
 | --- | --- |
+| 選受眾 entry state／內容 job／主角／衝突 | `audience-and-tone.md §1–§12` |
 | 算集號／集型／工作歸屬 | `ep-planning-checklist.md §-1`、`§3` |
 | 排三段骨架 | `ep-planning-checklist.md §1`、`production-guideline.md §固定三段架構` |
 | 週三第一段／族群榜 | `production-guideline.md §週三大盤 / 本週族群榜深度 gate`、`§族群榜口播輸出格式 LOCK`、`§上市／上櫃雙市場 coverage LOCK`、`ep-planning-checklist.md §2.1` |
@@ -110,7 +114,13 @@ cp tools/ep-deliverables.wed.template.json ep<N>/deliverables.json   # 或 .fri.
 | 交付 | `handoff-gate.md` 全表 |
 
 ### P6 · 三方 kickoff（【本檔新增】）
-Preflight 產出一份 `.tmp/ep<N>/brief.md`（實體檔，禁 process substitution），內含：P1–P3 驗算輸出、slot_type、§5/§6 的分工表、本集 exception（如有）、至少一個反駁 prompt。派工規則走 `dispatch-agents` skill。
+先填完 `ep<N>/audience-brief.json`，並取得：
+
+```bash
+node tools/check-audience-tone.mjs ep<N> --phase brief
+```
+
+再產出 `.tmp/ep<N>/brief.md`（實體檔，禁 process substitution），內含：P1–P3 驗算輸出、slot_type、`audience-brief.json` 路徑與 PASS 輸出、§5/§6 的分工表、本集 exception（如有）、至少一個反駁 prompt。所有 reviewer 必讀同一份 audience brief 原文；派工規則走 `dispatch-agents` skill。
 
 ---
 
@@ -625,16 +635,17 @@ T 日 15:01 自動觸發 run-slot（兩線並行，needs 都是 []）
 
 ## 9. 收尾（兩型共用）
 
-1. **總 gate**：`node tools/ep-deliverables.check-all.mjs ep<N> --slot wed|fri`
+1. **Audience／Tone handoff**：公開稿、最終逐字稿／SRT 與卡都定版，且 `recording-binding.json` 已真正綁住本集現存音檔與 current draft／title 後，跑 `node tools/check-audience-tone.mjs ep<N> --init-signoff` 建 current review subject。兩名 reviewer 依 `tools/audience-tone-review.template.md` 各自留下帶同一 `REVIEW_SUBJECT_SHA256` 的 frozen initial 原文，再互讀對方原文、各寫實質 `Concede`／`Refute` 與具名 sign-off，最後跑 `node tools/check-audience-tone.mjs ep<N> --phase handoff`。只填兩個名字或沿用舊 review 不算「不要 solo」；任一 public artifact、final transcript 或音檔改動都要重建、重審。機器 PASS 只證 receipt integrity，不代替文案判斷。
+2. **總 gate**：`node tools/ep-deliverables.check-all.mjs ep<N> --slot wed|fri`
    - 一集只有一種集型，**不要為了全綠同時跑兩型**。
    - 逐行讀輸出：印「（不適用）」的關**沒有驗過**（fri-only 五關對週三集、EP40 起才生效的卡 QA／綁定／簽核、EP42 起的持倉簽核、lint 規則 10–14 的 sinceEp=40）。
    - 「尚未接上＝綠」的兩個逃生口（market-pack、sector-board）＝檔案不存在，不是通過。
-2. **negative fixture**（新增或改動任何 gate 時必跑）：`node tools/run-negative-fixtures.mjs` — 全綠不是驗收標準，擋得住已知錯輸入才是。
-3. **handoff-gate 全表回填**：照 `handoff-gate.md` 的用法鐵律 — B 區貼實際 console（不是「應該過」）、C 區逐列寫結論（空勾＝沒做）、D 區每張圖實際 Read PNG 並寫一句、每段稿實際讀過。首次簽核回填每一列，之後可只複核 delta，但 B 區機器 gate 每輪重跑；集型／manifest／角色／引用的 canonical 規範有變＝視為新首次簽核，重跑全表。
-4. **錄音後**：`node tools/bind-recording.mjs ep<N> --audio <檔> --by <人>`；之後任一邊改動用 `--verify` 指出漂移。
-5. **週五加跑**：卡貼上 IG 後 `node tools/mark-published.mjs ep<N> --url <貼文網址>`；開獎失準記帳 `review/error-ledger.jsonl` → `node tools/review-error-ledger.mjs`。
-6. **Ledger append**：`ep-planning-checklist.md §3` 補本集一行（EP／日期(星期)／已講主題＋下集鉤子）。**未補列不得交接下一集**——下一集的集號就是從這張表的尾列推的。
-7. **回寫**：本檔 §7.5（主比喻進 voice §8 禁用表、改稿回饋進 voice-feedback）。
+3. **negative fixture**（新增或改動任何 gate 時必跑）：`node tools/run-negative-fixtures.mjs` — 全綠不是驗收標準，擋得住已知錯輸入才是。
+4. **handoff-gate 全表回填**：照 `handoff-gate.md` 的用法鐵律 — B 區貼實際 console（不是「應該過」）、C 區逐列寫結論（空勾＝沒做）、D 區每張圖實際 Read PNG 並寫一句、每段稿實際讀過。首次簽核回填每一列，之後可只複核 delta，但 B 區機器 gate 每輪重跑；集型／manifest／角色／引用的 canonical 規範有變＝視為新首次簽核，重跑全表。
+5. **錄音後**：`node tools/bind-recording.mjs ep<N> --audio <檔> --by <人>`；之後任一邊改動用 `--verify` 指出漂移。
+6. **週五加跑**：卡貼上 IG 後 `node tools/mark-published.mjs ep<N> --url <貼文網址>`；開獎失準記帳 `review/error-ledger.jsonl` → `node tools/review-error-ledger.mjs`。
+7. **Ledger append**：`ep-planning-checklist.md §3` 補本集一行（EP／日期(星期)／已講主題＋下集鉤子）。**未補列不得交接下一集**——下一集的集號就是從這張表的尾列推的。
+8. **回寫**：本檔 §7.5（主比喻進 voice §8 禁用表、改稿回饋進 voice-feedback）。
 
 ---
 

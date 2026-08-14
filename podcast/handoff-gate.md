@@ -15,6 +15,7 @@
 
 ## A. 讀過參考才動手（防「憑記憶做上一頁的樣子」）
 
+- [ ] **本集 audience brief 已過 preflight**：讀 `audience-and-tone.md`、`voice-profile-奎叔.md` 與 `ep<N>/audience-brief.json` 原文，貼 `node tools/check-audience-tone.mjs ep<N> --phase brief` 輸出；quote 主角、衝突、一句答案、股票／財務 payoff 與 next checkpoint
 - [ ] **集數驗算過 `ep-planning-checklist §-1`**（尾列＋1、slot_type、配件綁定、工作歸屬四項，貼驗算輸出；發布後已 append §3 Ledger 本集列——未補列不得交接下一集）
 - [ ] 讀了**上一集同型**逐字稿 / 圖卡，quote 出我要對齊的那句或那個版型（貼原文，不 paraphrase）
 - [ ] 讀了對應 **LOCK / spec 段落**並 quote（`card-format §G/§H/§I`、`voice §9.1/§13`、`§2.2` 數據口徑）
@@ -22,6 +23,7 @@
 
 ## B. 機器檢查綠（能自動驗就別靠眼睛）
 
+- [ ] **Audience／Tone receipt `node tools/check-audience-tone.mjs ep<N> --phase handoff` PASS**（EP46 起；綁 brief＋公開稿＋最終逐字稿／SRT＋caption／shorts／卡 HTML，也解析 `recording-binding.json` 重算本集音檔與 draft／title SHA。至少兩名 reviewer 各留同一 `REVIEW_SUBJECT_SHA256` 的 frozen initial 原文，互讀後各寫實質 `Concede`／`Refute` 與具名 sign-off；只填兩個名字或沿用舊 review 不算。逐項 anchors 除 entry state／量測外必須落在 current 成品，VOICE／READ 必須落最終逐字稿／SRT。這只證收據完整，不是機器判斷文案自然）
 - [ ] **交付物齊 `node tools/check-ep-deliverables.mjs ep<N>/ --slot wed|fri` PASS**（每集交付前必跑，不再靠「EP40 起誰記得」。EP39 以前走 legacy；**EP40 起 checker 依目錄集號自動強制 `ep<N>/deliverables.json`，缺 manifest 不會退回猜檔名**。週三角色＝稿／標題敘述／研究／rundown／對帳單／族群榜；週五角色＝稿／標題敘述／研究／rundown／biaotai／frozen calls／四卡的封面・上週開獎・矩陣・排行。manifest 範本：[`fri`](./tools/ep-deliverables.fri.template.json)／[`wed`](./tools/ep-deliverables.wed.template.json)）
 - [ ] 圖卡 `node shot.mjs` QA 全 PASS：溢出 / 裁切 / 破折號 / 字型 / **星期 datetime 一致** / **台積電全名**
 - [ ] 交付文案 `node tools/lint-deliverable.mjs <稿/卡> --profile podcast|card|report` **PASS**（禁句/尺量詞/全名/日期星期/舊比喻/免責/LLM 痕跡 fail-closed；內部註記用 lint-ignore 區塊）
@@ -30,6 +32,7 @@
 
 ## C. 判斷類自審（機器擋不了 · 逐項寫結論不是打勾）
 
+- [ ] **受眾契約有落到成品**：第一次內梗前已有最低背景；主角／衝突早到；技術或新聞最後接回具名公司、營收、獲利或價格；末尾留下公開可驗證的 checkpoint。逐項貼 current artifact quote，不得只引用 brief 自己
 - [ ] **講到原因、不只現象**：每張因果 / 深度卡問「這頁講了 why / 機制，還是只描述 what」→ 寫出它的機制一句
 - [ ] **個股一律全名**：台積電（不是台積）、聯電、南亞…（`voice §9.1`）
 - [ ] **封面吸睛**：大標有沒有放會讓人點的關鍵字（個股名 / 數字 / 衝突），不是抽象口號

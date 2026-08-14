@@ -401,7 +401,7 @@ Qwen / GLM 文案檢查：
 
 | ID | 規範 | 執行方式 | 等級 | 狀態 |
 |---|---|---|---|---|
-| `CARD-RHYTHM-01` | 色彩節奏 淺→…→深，深色只准最後一張（§4.1） | `render.mjs` `assertColorRhythm`：`.card` 的 cream／dark class 序列 | BLOCK | ✅ live · mutation 驗過 |
+| `CARD-RHYTHM-01` | 多圖卡色彩節奏淺→…→深，前頁一律 cream、深色只准最後一張（§4.1） | EP46 起共用 `check-card-qa` 讀每張 `.card` 的 computed background 與可見四角；多張分檔時必在 `card-qa.config.json.rhythm_groups[]` 明列 `id`＋有序 `htmls[]`，真正單卡則列 `standalone_html[]`，禁止靠資料夾／檔名猜群組 | BLOCK | ✅ live · 合法／末頁同色／提早深色／跨目錄一頁一 HTML／partial group／未宣告單卡／div、pseudo、img 不透明覆蓋 mutation 驗過；真正單卡 N/A |
 | `CARD-COVER-01` | 封面大標必須點名個股（§G） | `lint-deliverable` 規則 11 · **fail-closed**：同目錄 `card-data.json` 有 `stocks[]` 就驗，除非明文 `data-subject="macro"` | BLOCK | ✅ live · mutation 驗過 |
 | `CARD-COPY-01` | 禁破折號 | `lint-deliverable` 規則 4 | BLOCK | ✅ live |
 | `CARD-COPY-02` | 已知「台灣人看不懂」句型（給錢看／N×／大盤自己跌…） | `lint-deliverable` 規則 10 · **白名單** | BLOCK | ✅ live · 每被抓一次加一條 |
@@ -414,7 +414,7 @@ Qwen / GLM 文案檢查：
 | `CARD-PROC-02` | 設計／文案定案不得 solo（鐵律 7） | **收據制**：`reviewers[]` < 2 個名字直接 FAIL | MANUAL·收據 BLOCK | ✅ live |
 | `CARD-COPY-06` | **卡面／字幕禁內部 token**：renderer、receipt、agent、round、程式檔名、QA 流程詞。需 token boundary 與 Unicode-aware 正規化（NFKC、去 Cf、lowercase），並掃 DOM／SVG／pseudo／alt／aria／title／caption／subtitle | 應接 `lint-deliverable` 具名清單（regression guard，非通用偵測器） | BLOCK | ⚠ **planned**（EP44 三處由人工抓到；`_v\d` 無 token 邊界會誤傷合法版本揭露，`\w` 抓不到 Unicode 變體，現行 checker 只掃 innerText） |
 | `CARD-CLAIM-01` | **卡面每個因果／結構性宣稱必須指名可驗的工具或欄位**；文字與 scanner／definition contract 不一致即 FAIL | 綁 artifact hash 的人審收據 | MANUAL·收據 | ⚠ **planned**（EP44 卡①「③④ 沒訊號就留白」是錯誤因果，regex 治不到，只能靠收據問驗證路徑） |
-| `CARD-AUD-01` | **卡組必須對得上 audience brief**：`audience_version`／`entry_state`／`named_subject`／`current_conflict`／`stock_or_financial_payoff`／`next_public_checkpoint` 六欄齊備且與卡面一致（欄位定義見 `audience-and-tone.md` §11） | 現行 receipt schema 未含這些欄位 | MANUAL | ⚠ **planned**（不得宣稱 live） |
+| `CARD-AUD-01` | **卡組必須對得上 audience brief**：`audience_version`／`entry_state`／`named_subject`／`current_conflict`／`stock_or_financial_payoff`／`next_public_checkpoint` 六欄齊備且與卡面一致（欄位定義見 `audience-and-tone.md` §11） | EP46 起 `check-card-process` 綁 current `audience-brief.json` 與三份 canonical SHA-256；每個 scope 必 audit 四份原檔、填具體 finding，兩名 reviewer，brief 漂移即 FAIL | MANUAL·收據 BLOCK | ✅ live · positive／missing-audit／brief-drift／legacy fixture |
 | `CARD-STATE-01` | **發布狀態機** `DRAFT → SEALED → PUBLISHED(v1) → CORRECTED(v2…)`：DRAFT 可自由改；SEALED 發生 drift 即撤銷 seal 並要求重 render＋freeze；PUBLISHED 永久不可改，只能 append 完整 vN+1 | `verify-published-calls` 擋 frozen HTML identity 與各 PNG artifact SHA 不符；`mark-published` 蓋章前擋舊 snapshot | BLOCK（部分） | ✅ live 的是 **artifact identity**（非 source closure、非可重現性）／⚠ 實際 IG 上傳可能發生在 `mark-published` 之前，該缺口未擋 |
 | `CARD-SOURCE-01` | **source closure**：`card-data.json` 的 `generated_from` 遞迴解析到 immutable raw source，missing／stale／cycle 即 FAIL | 尚無 runner（現行 receipt 只鎖 `card-data.json` 自身） | ⚠ **planned** | EP44 實證 `card04-draft.md` 宣稱 `221b40…`、實算 `113baa…` |
 | `CARD-REPRO-01` | **deterministic rerender**：固定 Node／browser revision／字型 hash／locale／timezone、network-off，連續重畫兩次 canonical DOM 與 decoded RGBA 相同才算可重現 | 尚無 runner | ⚠ **planned**／WARN | raw PNG bytes 受壓縮與 metadata 影響，不可直接當比較基準 |

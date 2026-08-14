@@ -12,15 +12,33 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { chromium } from 'playwright'
-import { GENERIC_QA_FN, evaluateGeneric } from './lib/card-qa-base.mjs'
+import { GENERIC_QA_FN, evaluateColorRhythm, evaluateGeneric } from './lib/card-qa-base.mjs'
 
-const podcastDir = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..')
 const epArg = process.argv[2]
-if (!epArg) { console.error('用法：node tools/check-card-qa.mjs ep42 [--html <path>]'); process.exit(2) }
+const readArg = (name) => {
+  const index = process.argv.indexOf(name)
+  return index === -1 ? null : process.argv[index + 1]
+}
+const podcastDir = path.resolve(readArg('--podcast-dir') ?? path.resolve(path.dirname(new URL(import.meta.url).pathname), '..'))
+if (!epArg || !/^ep\d+$/i.test(epArg)) {
+  console.error('用法：node tools/check-card-qa.mjs ep42 [--html <path>] [--podcast-dir <path>]')
+  process.exit(2)
+}
 const epDir = path.join(podcastDir, epArg)
 if (!fs.existsSync(epDir)) { console.error(`找不到 ${epArg}/`); process.exit(2) }
+const episode = Number(String(epArg).replace(/\D/g, '')) || 0
+const inside = (root, target) => {
+  const rel = path.relative(root, target)
+  return rel === '' || (!rel.startsWith(`..${path.sep}`) && rel !== '..' && !path.isAbsolute(rel))
+}
+const realPodcastDir = fs.realpathSync(podcastDir)
+const realEpDir = fs.realpathSync(epDir)
+if (!inside(realPodcastDir, realEpDir) || !fs.statSync(realEpDir).isDirectory()) {
+  console.error(`${epArg} 經 symlink 解析到 podcast/ 外或不是目錄，拒絕執行`)
+  process.exit(2)
+}
 
-const htmlArg = (() => { const i = process.argv.indexOf('--html'); return i !== -1 ? process.argv[i + 1] : null })()
+const htmlArg = readArg('--html')
 const findHtml = () => {
   const out = []
   const walk = (d) => {
@@ -33,12 +51,91 @@ const findHtml = () => {
   walk(epDir)
   return out
 }
-const htmls = htmlArg ? [path.resolve(htmlArg)] : findHtml()
+const htmls = (htmlArg ? [path.resolve(htmlArg)] : findHtml()).sort()
 if (!htmls.length) { console.log(`${epArg} 沒有卡 HTML — 視覺 QA 不適用`); process.exit(0) }
+for (const html of htmls) {
+  if (!fs.existsSync(html) || !fs.statSync(html).isFile()) {
+    console.error(`HTML 找不到或不是檔案：${html}`)
+    process.exit(2)
+  }
+  const realHtml = fs.realpathSync(html)
+  if (!inside(realEpDir, realHtml)) {
+    console.error(`HTML 不在 ${epArg}/ 內或經 symlink 逃出：${html}`)
+    process.exit(2)
+  }
+}
 
 // 該集特有的斷言走 config（必列全名、禁詞、必含句）
 const cfgPath = path.join(epDir, 'card-qa.config.json')
 const cfg = fs.existsSync(cfgPath) ? JSON.parse(fs.readFileSync(cfgPath, 'utf8')) : {}
+const toPosix = (value) => value.split(path.sep).join('/')
+const singletonMembership = new Map()
+const singletonStandalone = new Set()
+const rhythmConfigErrors = []
+const rhythmGroups = new Map()
+if (episode >= 46) {
+  const groups = cfg.rhythm_groups ?? []
+  const standalone = cfg.standalone_html ?? []
+  if (!Array.isArray(groups)) rhythmConfigErrors.push('rhythm_groups 必須是陣列')
+  if (!Array.isArray(standalone)) rhythmConfigErrors.push('standalone_html 必須是陣列')
+  for (const [index, group] of (Array.isArray(groups) ? groups : []).entries()) {
+    const keys = group && typeof group === 'object' && !Array.isArray(group) ? Object.keys(group).sort() : []
+    if (JSON.stringify(keys) !== JSON.stringify(['htmls', 'id'])) {
+      rhythmConfigErrors.push(`rhythm_groups[${index}] 欄位必須精確為 id/htmls`)
+      continue
+    }
+    if (typeof group.id !== 'string' || !group.id.trim() || rhythmGroups.has(group.id)) {
+      rhythmConfigErrors.push(`rhythm_groups[${index}].id 空白或重複`)
+      continue
+    }
+    if (!Array.isArray(group.htmls) || group.htmls.length < 2) {
+      rhythmConfigErrors.push(`rhythm_groups[${index}].htmls 至少兩份 HTML`)
+      continue
+    }
+    const normalized = []
+    for (const [order, rel] of group.htmls.entries()) {
+      if (typeof rel !== 'string' || path.isAbsolute(rel)) {
+        rhythmConfigErrors.push(`rhythm_groups[${index}].htmls[${order}] 必須是本集相對路徑`)
+        continue
+      }
+      const abs = path.resolve(epDir, rel)
+      if (!inside(epDir, abs) || !fs.existsSync(abs) || !fs.statSync(abs).isFile() || !/\.html$/i.test(abs)) {
+        rhythmConfigErrors.push(`rhythm_groups[${index}].htmls[${order}] 找不到 HTML：${rel}`)
+        continue
+      }
+      const real = fs.realpathSync(abs)
+      if (!inside(realEpDir, real)) {
+        rhythmConfigErrors.push(`rhythm_groups[${index}].htmls[${order}] 經 symlink 逃出本集：${rel}`)
+        continue
+      }
+      const normalizedRel = toPosix(path.relative(epDir, abs))
+      if (singletonMembership.has(normalizedRel) || singletonStandalone.has(normalizedRel)) {
+        rhythmConfigErrors.push(`單卡 HTML 被重複宣告：${normalizedRel}`)
+        continue
+      }
+      singletonMembership.set(normalizedRel, { id: group.id, order })
+      normalized.push(normalizedRel)
+    }
+    rhythmGroups.set(group.id, normalized)
+  }
+  for (const [index, rel] of (Array.isArray(standalone) ? standalone : []).entries()) {
+    if (typeof rel !== 'string' || path.isAbsolute(rel)) {
+      rhythmConfigErrors.push(`standalone_html[${index}] 必須是本集相對路徑`)
+      continue
+    }
+    const abs = path.resolve(epDir, rel)
+    const normalizedRel = toPosix(path.relative(epDir, abs))
+    if (!inside(epDir, abs) || !fs.existsSync(abs) || !fs.statSync(abs).isFile() || !/\.html$/i.test(abs)) {
+      rhythmConfigErrors.push(`standalone_html[${index}] 找不到 HTML：${rel}`)
+    } else if (!inside(realEpDir, fs.realpathSync(abs))) {
+      rhythmConfigErrors.push(`standalone_html[${index}] 經 symlink 逃出本集：${rel}`)
+    } else if (singletonMembership.has(normalizedRel) || singletonStandalone.has(normalizedRel)) {
+      rhythmConfigErrors.push(`單卡 HTML 被重複宣告：${normalizedRel}`)
+    } else {
+      singletonStandalone.add(normalizedRel)
+    }
+  }
+}
 
 console.log(`=== 卡面視覺 QA（${epArg.toUpperCase()}）===\n`)
 console.log(`卡 HTML ${htmls.length} 份${fs.existsSync(cfgPath) ? '｜有該集 config' : '｜無該集 config（只跑通用斷言）'}`)
@@ -60,6 +157,8 @@ const launchBrowser = async () => {
 }
 const browser = await launchBrowser()
 let fail = 0
+const singletonRhythmGroups = new Map()
+const singletonSeen = new Set()
 for (const html of htmls) {
   const rel = path.relative(podcastDir, html)
   const page = await browser.newPage({ viewport: { width: 1200, height: 1400 }, deviceScaleFactor: 1 })
@@ -68,6 +167,28 @@ for (const html of htmls) {
     // 字型沒載完就量測會得到 fallback 字的尺寸，溢出判定全錯
     await page.evaluate(() => document.fonts?.ready)
     const qa = await page.evaluate(GENERIC_QA_FN)
+    if (episode >= 46 && qa.cardCount === 1) {
+      const singletonRel = toPosix(path.relative(epDir, html))
+      singletonSeen.add(singletonRel)
+      const membership = singletonMembership.get(singletonRel)
+      if (membership) {
+        const entries = singletonRhythmGroups.get(membership.id) ?? []
+        entries.push({
+          rel: singletonRel,
+          order: membership.order,
+          color: qa.colors[0],
+          cornerColors: qa.cornerColors?.[0] ?? [],
+        })
+        singletonRhythmGroups.set(membership.id, entries)
+      } else if (!singletonStandalone.has(singletonRel)) {
+        rhythmConfigErrors.push(`${singletonRel} 是單卡 HTML；EP46 起必須列入 rhythm_groups 或 standalone_html`)
+      }
+    } else if (episode >= 46) {
+      const rel = toPosix(path.relative(epDir, html))
+      if (singletonMembership.has(rel) || singletonStandalone.has(rel)) {
+        rhythmConfigErrors.push(`${rel} 宣告為單卡，但實際含 ${qa.cardCount} 張 .card`)
+      }
+    }
     // 畫布尺寸不是只有 1080 一種：每週對帳單是 1080x1654 的直式版型，那是刻意的。
     // 寫死 1080 會把合法版型判成缺陷——誤報跟漏報一樣讓人忽略 gate。
     // 允許的尺寸由 config 宣告，沒宣告就用 1:1 與常見直式。
@@ -80,6 +201,8 @@ for (const html of htmls) {
       expectSize: null,
       // 教學型輪播才吃 §I 垂直重心。舊卡與非教學型不吃——回溯判紅會讓人忽略 gate。
       checkBalance: cfg.check_balance === true,
+      // EP46 起共用 gate 接手 §4.1；不再依賴每集自己記得寫 assertColorRhythm。
+      checkColorRhythm: episode >= 46,
     })]
 
     // 該集特有：必列全名／禁詞／必含句
@@ -110,6 +233,36 @@ for (const html of htmls) {
   }
 }
 await browser.close()
+
+for (const [id, expected] of rhythmGroups) {
+  const actual = (singletonRhythmGroups.get(id) ?? []).map((entry) => entry.rel)
+  if (JSON.stringify(actual.sort()) !== JSON.stringify([...expected].sort())) {
+    rhythmConfigErrors.push(`rhythm_groups.${id} 必須整組執行；宣告 ${expected.length} 份，實際單卡 ${actual.length} 份`)
+  }
+}
+for (const rel of singletonStandalone) {
+  if (!singletonSeen.has(rel) && !htmlArg) rhythmConfigErrors.push(`standalone_html 宣告但未執行：${rel}`)
+}
+if (rhythmConfigErrors.length) {
+  console.error('\nCARD-RHYTHM-01 設定')
+  for (const error of [...new Set(rhythmConfigErrors)]) console.error(`   ❌ ${error}`)
+  fail += new Set(rhythmConfigErrors).size
+}
+
+for (const [scope, entries] of singletonRhythmGroups) {
+  const ordered = [...entries].sort((a, b) => a.order - b.order)
+  const errors = evaluateColorRhythm(
+    ordered.map((entry) => entry.color),
+    ordered.map((entry) => entry.cornerColors),
+  )
+  if (errors.length) {
+    console.error(`\n跨 HTML 色彩節奏 · ${scope}`)
+    for (const error of errors) console.error(`   ❌ ${error}`)
+    fail += errors.length
+  } else {
+    console.log(`\n跨 HTML 色彩節奏 · ${scope} · ${ordered.length} 張 ✅`)
+  }
+}
 
 if (fail) {
   console.error(`\nFAIL: ${fail} 項視覺 QA 不合格`)

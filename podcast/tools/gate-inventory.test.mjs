@@ -22,12 +22,13 @@ const toolsDir = path.dirname(fileURLToPath(import.meta.url))
 const podcastDir = path.resolve(toolsDir, '..')
 const repoRoot = path.resolve(podcastDir, '..')
 
-// check-all 會 spawn 的 22 支 child tool。**寫死，不從 check-all 掃出來**——
+// check-all 會 spawn 的 23 支 child tool。**寫死，不從 check-all 掃出來**——
 // 從待測物自動生成的清單，待測物自己少呼叫一支時不會有人發現。
 // 下面第二個測試再拿它跟實際掃描結果做 exact equality，兩邊對不上就是有人動了接線。
 const EXPECTED_CHILD_GATES = [
   'backup-raw.mjs',
   'bind-recording.mjs',
+  'check-audience-tone.mjs',
   'check-card-process.mjs',
   'check-card-qa.mjs',
   'check-card-source-alignment.mjs',
@@ -64,11 +65,15 @@ const DEPENDENCY_TIERS = [
     'data/forecast-roster.json',   // check-roster-coverage.mjs:20 top-level readFileSync，無護衛
     'data/stock-names.json',       // 同上，:21
     'data/ordinary-share-rule.json', // lib/ordinary-share.mjs 在 import 時讀
+    'tools/lib/audience-tone-contract.mjs',
     'tools/lib/card-qa-base.mjs',
     'tools/lib/market-fetch.mjs',
     'tools/lib/ordinary-share.mjs',
   ]],
   ['runtime 必需（載得起來，但那一關跑不完）', [
+    'tools/audience-brief.template.json',
+    'tools/audience-tone-review.template.md',
+    'tools/audience-tone-signoff.template.json',
     'tools/market-pack.schema.json',  // check-market-pack 驗契約要用
     'data/sector-taxonomy.json',      // collect-sector-board.mjs:155
     'tools/calibrate-flow-tolerance.mjs', // check-market-pack.mjs:442 叫操作者去跑它
