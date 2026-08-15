@@ -86,7 +86,7 @@ function run(toolsDir, args) {
   })
 }
 
-test('EP46 卡收據必綁 audience snapshot、四份必讀檔與 CARD-AUD-01', (t) => {
+test('EP46 卡收據必綁 audience snapshot、封面停留證據、四份必讀檔與 CARD-AUD-01', (t) => {
   const { podcastDir, toolsDir, epDir } = makeFixture(t)
   const init = run(toolsDir, ['ep46', '--scope', 'cards', '--init'])
   assert.equal(init.status, 0, `${init.stdout}${init.stderr}`)
@@ -97,6 +97,12 @@ test('EP46 卡收據必綁 audience snapshot、四份必讀檔與 CARD-AUD-01', 
   review.reviewers = ['Claude copy reviewer', 'Codex visual reviewer']
   review.audited = ['card-format-system.md']
   for (const id of Object.keys(review.items)) review.items[id] = `${id} current artifact finding: none unresolved`
+  review.items['CARD-COVER-02'] = [
+    '主標：緯創漲過一輪，毛利接得住嗎？',
+    '具體錨點：目前股價與下一季毛利率',
+    '觀眾問題：漲過以後還值不值得等',
+    '淘汰平淡候選：緯創財報解析；只是內容分類，沒有利害或衝突',
+  ].join('\n')
   fs.writeFileSync(receiptPath, `${JSON.stringify(receipt, null, 2)}\n`)
 
   const missing = run(toolsDir, ['ep46'])
@@ -113,6 +119,15 @@ test('EP46 卡收據必綁 audience snapshot、四份必讀檔與 CARD-AUD-01', 
   const pass = run(toolsDir, ['ep46'])
   assert.equal(pass.status, 0, `${pass.stdout}${pass.stderr}`)
   assert.match(pass.stdout, /PASS: 製程收據有效/)
+
+  const coverFinding = review.items['CARD-COVER-02']
+  review.items['CARD-COVER-02'] = coverFinding.replace(/^淘汰平淡候選：.*$/m, '')
+  fs.writeFileSync(receiptPath, `${JSON.stringify(receipt, null, 2)}\n`)
+  const blandEvidenceMissing = run(toolsDir, ['ep46'])
+  assert.equal(blandEvidenceMissing.status, 1, `${blandEvidenceMissing.stdout}${blandEvidenceMissing.stderr}`)
+  assert.match(`${blandEvidenceMissing.stdout}${blandEvidenceMissing.stderr}`, /CARD-COVER-02 缺四行證據：淘汰平淡候選/)
+  review.items['CARD-COVER-02'] = coverFinding
+  fs.writeFileSync(receiptPath, `${JSON.stringify(receipt, null, 2)}\n`)
 
   const briefPath = path.join(epDir, 'audience-brief.json')
   const brief = JSON.parse(fs.readFileSync(briefPath, 'utf8'))
@@ -143,6 +158,7 @@ test('EP45 保持 legacy 相容，不要求新增 audience 欄', (t) => {
   const pass = run(toolsDir, ['ep45'])
   assert.equal(pass.status, 0, `${pass.stdout}${pass.stderr}`)
   assert.ok(!Object.hasOwn(review.items, 'CARD-AUD-01'))
+  assert.ok(!Object.hasOwn(review.items, 'CARD-COVER-02'))
 })
 
 test('深兩層以上的 HTML 仍會形成 scope，不得用資料夾深度繞過', (t) => {

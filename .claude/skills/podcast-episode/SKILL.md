@@ -38,7 +38,7 @@ node tools/check-audience-tone.mjs ep<N> --phase brief
 
 - 每組卡先回答 brief 的主角、衝突、股票／財務 payoff 與 next checkpoint，再決定版型。
 - 每次都讀 `card-format-system.md`，並以 1080 原圖和 240px 縮圖實看；末頁深色、固定系列頁序與 color rhythm 依該檔 live gate。
-- EP46 起的 `card-process-receipt.json` 每個 scope 都必須 audit `audience-and-tone.md`、`voice-profile-奎叔.md`、`card-format-system.md` 與本集 `audience-brief.json`，並填 `CARD-AUD-01`。只跑 renderer／linter 不算文案或風格審核。
+- EP46 起的 `card-process-receipt.json` 每個 scope 都必須 audit `audience-and-tone.md`、`voice-profile-奎叔.md`、`card-format-system.md` 與本集 `audience-brief.json`，並填 `CARD-AUD-01` 與 `CARD-COVER-02`。後者要逐字留下 current 主標、具體錨點、觀眾問題與被淘汰的平淡候選；只跑 renderer／linter 或只列 reviewer 名字，不算文案或風格審核。
 
 ## Final exit
 

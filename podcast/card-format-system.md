@@ -274,6 +274,9 @@ await page.evaluate(async () => {
 
 
 - 第一眼只問一個問題或丟一個反差，例如「下週誰先表態？」、「漲最少，卻賺最兇。」。
+- **封面不是目錄**：`TLVR`、`供應鏈拆解`、`走到哪了`、`看懂 X` 這類題材分類只能放 kicker／meta，不能獨自擔任敘事封面的主標。若 audience brief 有股票／財務 payoff，封面在 240px 必須同時看得出「誰」＋「具體利害」＋「為什麼要滑」；三者可分布在 kicker、主標與副標，不准全塞同一行。
+- **具體利害優先**：可用已驗證的股價、獲利、績效、公司事件或公開期限作錨點，再接一個尚待回答的真問題。例：`148 元、219 元｜Q2 獲利接得住嗎？` 比 `TLVR 走到哪了？` 更接近觀眾的投資問題。這不是鼓勵聳動；數字口徑、日期與未知邊界仍照資料誠實 gate。
+- **多模型不是品質證明**：不論找幾個 reviewer，只要候選仍是題材名換句話說，就全部退回。定案收據必逐字留下 current 主標、具體錨點、觀眾問題，以及至少一個被淘汰的平淡候選與淘汰理由；沒有這段，不得把「三方看過」當封面 PASS。
 - 有交易績效可以當鉤子，但要接紀律，不要像帶單。權證績效必須第一眼標清楚，例如「權證最後一成 +475%」，不要裸寫「一個月 +475%」，更不要用「跟著我賺 475%」。
 - 封面優先使用「數據 + 反差 + 早已驗證」三元素，而不是抽象口號。例：`五月放進名單，七月才被看見` 比 `重新定價` 更像奎叔。
 - 封面大標要白話，能讓非重度聽眾一眼懂。若需要解釋才懂，改掉。
@@ -403,6 +406,7 @@ Qwen / GLM 文案檢查：
 |---|---|---|---|---|
 | `CARD-RHYTHM-01` | 多圖卡色彩節奏淺→…→深，前頁一律 cream、深色只准最後一張（§4.1） | EP46 起共用 `check-card-qa` 讀每張 `.card` 的 computed background 與可見四角；多張分檔時必在 `card-qa.config.json.rhythm_groups[]` 明列 `id`＋有序 `htmls[]`，真正單卡則列 `standalone_html[]`，禁止靠資料夾／檔名猜群組 | BLOCK | ✅ live · 合法／末頁同色／提早深色／跨目錄一頁一 HTML／partial group／未宣告單卡／div、pseudo、img 不透明覆蓋 mutation 驗過；真正單卡 N/A |
 | `CARD-COVER-01` | 封面大標必須點名個股（§G） | `lint-deliverable` 規則 11 · **fail-closed**：同目錄 `card-data.json` 有 `stocks[]` 就驗，除非明文 `data-subject="macro"` | BLOCK | ✅ live · mutation 驗過 |
+| `CARD-COVER-02` | **封面停留命題不得只是題材分類**：current 主標、具體利害、觀眾問題與淘汰的平淡候選都要留證據（§G） | EP46 起 `check-card-process` 要求四行具名 finding；缺任一行即 FAIL。Reviewer 仍須實看 current 1080／240px，機器只驗收據完整，不假裝判斷「吸睛」 | MANUAL·收據 BLOCK | ✅ live · missing-field mutation |
 | `CARD-COPY-01` | 禁破折號 | `lint-deliverable` 規則 4 | BLOCK | ✅ live |
 | `CARD-COPY-02` | 已知「台灣人看不懂」句型（給錢看／N×／大盤自己跌…） | `lint-deliverable` 規則 10 · **白名單** | BLOCK | ✅ live · 每被抓一次加一條 |
 | `CARD-ILLO-01` | 插畫線寬階梯、≥2 標籤、無未標記文字、單一橘色錨點 | `ep<N>/*/shot.mjs` | BLOCK | ✅ live |

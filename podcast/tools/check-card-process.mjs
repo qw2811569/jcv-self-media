@@ -79,7 +79,18 @@ const ITEMS = {
   'CARD-PROC-02': '這組卡的設計與文案定案，誰參與（至少兩個名字）',
 }
 if (audienceGateApplies) {
+  ITEMS['CARD-COVER-02'] = '封面停留命題：用四行「主標：」「具體錨點：」「觀眾問題：」「淘汰平淡候選：」記錄 current 封面與退稿證據'
   ITEMS['CARD-AUD-01'] = '受眾契約：entry state、主角、衝突、股票／財務 payoff、next checkpoint 如何落到這組 current 卡（逐張寫 finding）'
+}
+
+const COVER_FINDING_FIELDS = ['主標', '具體錨點', '觀眾問題', '淘汰平淡候選']
+
+function missingCoverFindingFields(value) {
+  const text = String(value ?? '')
+  return COVER_FINDING_FIELDS.filter((field) => {
+    const match = text.match(new RegExp(`(?:^|\\n)${field}：\\s*(\\S.*)$`, 'm'))
+    return !match || !match[1].trim()
+  })
 }
 
 const requiredAudienceAudits = audienceGateApplies
@@ -167,6 +178,10 @@ for (const [name, cards] of Object.entries(scopes)) {
   if (empty.length) bad.push(`${empty.length} 項沒填：${empty.join('、')}`)
   if (!audited.length) bad.push('audited 沒有任何存在的路徑（只寫「有查」不算，要列真的查過的檔）')
   if (audienceGateApplies) {
+    const missingCoverFields = missingCoverFindingFields(rev.items?.['CARD-COVER-02'])
+    if (missingCoverFields.length) {
+      bad.push(`CARD-COVER-02 缺四行證據：${missingCoverFields.join('、')}`)
+    }
     const missingAudits = requiredAudienceAudits.filter((rel) => !auditedRel.has(rel))
     if (missingAudits.length) bad.push(`CARD-AUD-01 缺必讀原檔：${missingAudits.join('、')}`)
     try {

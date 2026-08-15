@@ -36,6 +36,7 @@ test('Podcast skill 的第一條線包含 audience brief、card canonical 與 ha
     'check-audience-tone.mjs ep<N> --phase brief',
     'check-audience-tone.mjs ep<N> --phase handoff',
     'CARD-AUD-01',
+    'CARD-COVER-02',
   ]) {
     assert.ok(skill.includes(required), `podcast skill 漏掉 ${required}`)
   }
@@ -57,6 +58,7 @@ test('INDEX、PLAYBOOK、handoff 與 aggregate 都接到同一支 audience/tone 
   assert.match(handoff, /Audience／Tone receipt `node tools\/check-audience-tone\.mjs ep<N> --phase handoff` PASS/)
   assert.match(aggregate, /'check-audience-tone\.mjs', \[epArg, '--phase', 'handoff'\]/)
   assert.match(cardProcess, /CARD-AUD-01/)
+  assert.match(cardProcess, /CARD-COVER-02/)
   assert.match(cardProcess, /audience-brief\.json/)
 })
 
