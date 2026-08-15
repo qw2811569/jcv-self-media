@@ -10,7 +10,12 @@ const OUTPUT = join(DIR, 'EP45-TLVR供電白話-2026-08-13.html')
 const example = DATA.ti_eight_phase_example
 const progress = DATA.company_progress
 const validation = DATA.next_validation
+const trio = progress['三集瑞-KY']
+const taiTech = progress['臺慶科']
+const trioValidation = validation['三集瑞-KY']
+const taiTechValidation = validation['臺慶科']
 const reduction = ((example.output_capacitance_before_mf - example.output_capacitance_after_mf) / example.output_capacitance_before_mf) * 100
+const TOTAL = 6
 
 if (Math.abs(reduction - example.reduction_pct) > 0.05) throw new Error(`TI 電容減幅重算不符：${reduction}`)
 if (DATA.commercialization_gates.join('>') !== '送測>認證>訂單>量產>營收認列') {
@@ -22,13 +27,15 @@ const cards = []
 
 cards.push(coverCard({
   topic,
-  ariaLabel: '三集瑞-KY 與臺慶科 TLVR 公開進度封面',
-  title: '三集瑞-KY、臺慶科<br><span class="o">TLVR 走到哪了？</span>',
-  subtitle: '三集瑞-KY 已走到量產、送測<br>臺慶科目前先看到產品能力',
-  footer: '先看 AI 晶片到底把供電難在哪裡。',
+  total: TOTAL,
+  ariaLabel: '三集瑞-KY 與臺慶科 2026 年第二季獲利能否接住 148 元與 219 元股價的封面問題',
+  kicker: '三集瑞-KY、臺慶科｜TLVR',
+  title: '<span class="o">148 元、219 元</span><br>Q2 獲利接得住嗎？',
+  subtitle: '三集瑞-KY：CPU 平台已量產，GPU 送測中<br>臺慶科：AI Server TLVR 產品能力已確認',
+  footer: '價格基準 2026-08-11（星期二）收盤',
   visual: `<div class="cover-visual">
-    <svg class="svg-illo" data-concept="chip-and-power-blocks" data-accent="inductor-location" viewBox="0 0 948 270" role="img" aria-label="AI 晶片周圍有一排供電元件，其中電感位置被橘色標示">
-      <title>AI 晶片周圍有一排供電元件，其中電感位置被橘色標示</title>
+    <svg class="svg-illo" data-concept="company-progress-around-chip" data-accent="different-progress" viewBox="0 0 948 270" role="img" aria-label="AI 晶片供電題材中，三集瑞-KY 與臺慶科的公開進度不同">
+      <title>AI 晶片供電題材中，三集瑞-KY 與臺慶科的公開進度不同</title>
       <path class="ink w-contour" d="M348 42H600V228H348Z"></path>
       <path class="ink w-hair" d="M380 74H568V196H380Z M416 42V20 M474 42V20 M532 42V20 M416 228V250 M474 228V250 M532 228V250 M348 86H326 M348 135H326 M348 184H326 M600 86H622 M600 135H622 M600 184H622"></path>
       <text class="label" data-editorial-label="component" x="474" y="124">AI 晶片</text>
@@ -39,7 +46,7 @@ cards.push(coverCard({
       <text class="note" data-editorial-label="company" x="792" y="93">臺慶科</text><text class="mono" data-editorial-label="status" x="792" y="122">產品能力</text>
       <text class="note" data-editorial-label="company" x="792" y="187">臺慶科</text><text class="mono" data-editorial-label="status" x="792" y="216">營收未拆</text>
       <path class="ink w-hair" d="M238 104H326 M238 196H326 M622 104H710 M622 196H710"></path>
-      <g data-accent-anchor="inductor-location">
+      <g data-accent-anchor="different-progress">
         <path class="accent w-contour" d="M326 54H622V218H326Z"></path>
         <text class="mono hot" data-editorial-label="focus" x="474" y="252">同一題材，進度不同</text>
       </g>
@@ -49,213 +56,214 @@ cards.push(coverCard({
 
 cards.push(innerCard({
   topic,
+  total: TOTAL,
   page: 2,
-  role: 'transient',
-  title: '晶片一下待機，<br>一下又<span class="o">全速</span>',
-  lead: '這種用電突然跳高、又突然掉下來，就叫負載瞬變。供電慢一拍，輸出電壓就可能偏離目標。',
-  bridge: '這份電要先經過一整套 VRM。',
-  label: '負載',
-  pull: '麻煩不只在用電多，而是需求會突然跳上去、又突然掉下來。',
-  visual: `<svg class="svg-illo" data-concept="load-transient" data-accent="voltage-deviation" viewBox="0 0 948 385" role="img" aria-label="電流需求呈階梯式跳升，輸出電壓短暫偏離目標後回穩">
-    <title>電流需求呈階梯式跳升，輸出電壓短暫偏離目標後回穩</title>
-    <text class="label" data-editorial-label="chart" x="150" y="52">電流需求</text>
-    <path class="ink w-contour" d="M70 178H330V82H500V178H650V102H870"></path>
-    <path class="ink w-hair" d="M70 210H870"></path>
-    <text class="mono" data-editorial-label="state" x="190" y="154">待機</text>
-    <text class="mono" data-editorial-label="state" x="415" y="66">全速</text>
-    <text class="mono" data-editorial-label="state" x="760" y="86">再拉高</text>
-    <text class="label" data-editorial-label="chart" x="150" y="270">輸出電壓</text>
-    <path class="ink w-hair" d="M70 326H870"></path>
-    <path class="ink w-contour" d="M70 326H340 C380 326 390 370 430 370 C470 370 480 326 530 326 H660 C700 326 710 286 750 286 C790 286 800 326 870 326"></path>
-    <g data-accent-anchor="voltage-deviation">
-      <path class="accent w-hair" d="M430 326V370 M750 286V326"></path>
-      <text class="note hot" data-editorial-label="effect" x="430" y="300">凹陷</text>
-      <text class="note hot" data-editorial-label="effect" x="750" y="362">突升</text>
-    </g>
-  </svg>`,
-}))
-
-cards.push(innerCard({
-  topic,
-  page: 3,
-  role: 'vrm',
-  title: 'VRM 是<span class="o">一整套供電系統</span>',
-  lead: 'VRM 把輸入電壓轉成晶片可用的低電壓大電流；電感控制電流變化，電容協助維持輸出電壓。',
-  bridge: 'TLVR 改的，是相與相怎麼連。',
-  label: 'VRM',
-  pull: '一顆電感不是整套 VRM；電感與電容要一起工作。',
-  visual: `<svg class="svg-illo" data-concept="vrm-system" data-accent="cooperation" viewBox="0 0 948 385" role="img" aria-label="輸入電壓進入 VRM，經電感與電容共同調節後送到 AI 晶片">
-    <title>輸入電壓進入 VRM，經電感與電容共同調節後送到 AI 晶片</title>
-    <path class="ink w-contour" d="M40 135H210V255H40Z M365 70H735V320H365Z M790 135H920V255H790Z"></path>
-    <text class="label" data-editorial-label="stage" x="125" y="180">輸入電壓</text>
-    <text class="note" data-editorial-label="stage-detail" x="125" y="218">較高電壓</text>
-    <text class="label" data-editorial-label="stage" x="550" y="112">VRM</text>
-    <text class="note" data-editorial-label="stage-detail" x="550" y="145">降壓＋穩定供電</text>
-    <path class="ink w-contour" d="M410 186H535V262H410Z M565 186H690V262H565Z"></path>
-    <text class="label" data-editorial-label="component" x="472" y="222">電感</text>
-    <text class="note" data-editorial-label="component-detail" x="472" y="250">控制電流變化</text>
-    <text class="label" data-editorial-label="component" x="628" y="222">電容</text>
-    <text class="note" data-editorial-label="component-detail" x="628" y="250">維持輸出電壓</text>
-    <text class="label" data-editorial-label="stage" x="855" y="180">AI 晶片</text>
-    <text class="note" data-editorial-label="stage-detail" x="855" y="218">低壓大電流</text>
-    <path class="ink w-contour" d="M210 195H365 M735 195H790"></path>
-    <path class="ink" d="M353 186l13 9-13 9 M778 186l13 9-13 9"></path>
-    <g data-accent-anchor="cooperation">
-      <path class="accent w-hair" d="M472 286C510 332 590 332 628 286"></path>
-      <text class="mono hot" data-editorial-label="relationship" x="550" y="354">一起抑制波動</text>
-    </g>
-  </svg>`,
-}))
-
-cards.push(innerCard({
-  topic,
-  page: 4,
-  role: 'architecture',
-  title: 'TLVR 改的是<span class="o">耦合方式</span>',
-  lead: '傳統每相使用單繞組電感；TLVR 每相改用雙繞組耦合電感，次級繞組串進共同迴路。',
-  bridge: '結構不同，在特定設計例能少多少電容？',
-  label: '架構',
-  pull: '共同次級迴路讓其他相能一起回應負載瞬變；改善幅度仍要看實際設計。',
-  visual: `<svg class="svg-illo" data-concept="single-vs-coupled" data-accent="secondary-loop" viewBox="0 0 948 385" role="img" aria-label="傳統每相單繞組電感與 TLVR 每相雙繞組耦合、次級串共同迴路的比較">
-    <title>傳統每相單繞組電感與 TLVR 每相雙繞組耦合、次級串共同迴路的比較</title>
-    <path class="ink w-contour" d="M470 36V350"></path>
-    <text class="label" data-editorial-label="architecture" x="230" y="56">傳統多相</text>
-    <text class="note" data-editorial-label="architecture-detail" x="230" y="92">每相單繞組，各自工作</text>
-    <path class="ink w-contour" d="M78 170H160 C175 132 190 208 205 170 C220 132 235 208 250 170 C265 132 280 208 295 170 H382"></path>
-    <path class="ink w-hair" d="M78 240H160 C175 202 190 278 205 240 C220 202 235 278 250 240 C265 202 280 278 295 240 H382"></path>
-    <text class="mono" data-editorial-label="phase" x="230" y="144">第 1 相</text>
-    <text class="mono" data-editorial-label="phase" x="230" y="296">第 2 相</text>
-    <text class="label" data-editorial-label="architecture" x="710" y="56">TLVR</text>
-    <text class="note" data-editorial-label="architecture-detail" x="710" y="92">主繞組各相供電 · 次級共用迴路</text>
-    <text class="mono" data-editorial-label="output" x="900" y="88">共同輸出</text>
-    <text class="mono" data-editorial-label="phase" x="575" y="132">第 1 相</text>
-    <text class="mono" data-editorial-label="phase" x="755" y="132">第 2 相</text>
-    <path class="ink w-contour" d="M505 165H545 C555 135 565 195 575 165 C585 135 595 195 605 165 H640V105H900"></path>
-    <path class="ink w-contour" d="M685 165H725 C735 135 745 195 755 165 C765 135 775 195 785 165 H820V105"></path>
-    <path class="ink w-hair" stroke-dasharray="7 7" d="M575 185V225 M755 185V225"></path>
-    <path class="ink w-hair" d="M545 250 C555 220 565 280 575 250 C585 220 595 280 605 250"></path>
-    <path class="ink w-hair" d="M725 250 C735 220 745 280 755 250 C765 220 775 280 785 250"></path>
-    <g data-accent-anchor="secondary-loop">
-      <path class="accent w-contour" d="M545 250H515V320H815V250H785 M605 250H725"></path>
-      <text class="note hot" data-editorial-label="loop" x="665" y="294">次級繞組串成共同迴路</text>
-    </g>
-  </svg>`,
-}))
-
-cards.push(innerCard({
-  topic,
-  page: 5,
-  role: 'ti-example',
-  title: '特定八相設計例，<span class="o">電容少 42.9%</span>',
-  lead: 'TI 的特定八相設計例，在同規格、效率近似下，輸出電容由 7.7mF 降至 4.4mF。',
-  bridge: '工程結果看完，接著看兩家公開進度。',
-  label: 'TI 案例',
-  pull: '這是特定設計例，不是所有 TLVR 系統的通用保證。',
-  visual: `<svg class="svg-illo" data-concept="capacitance-comparison" data-accent="reduction" viewBox="0 0 948 385" role="img" aria-label="TI 特定八相設計例的總輸出電容由 7.7mF 降到 4.4mF，減少 42.9%">
-    <title>TI 特定八相設計例的總輸出電容由 7.7mF 降到 4.4mF，減少 42.9%</title>
-    <path class="ink w-contour" d="M110 326H838"></path>
-    <path class="ink w-contour" d="M180 72H390V326H180Z M560 180H770V326H560Z"></path>
-    <text class="number" data-editorial-label="value" x="285" y="150">7.7mF</text>
-    <text class="note" data-editorial-label="design" x="285" y="360">對照設計</text>
-    <text class="number" data-editorial-label="value" x="665" y="245">4.4mF</text>
-    <text class="note" data-editorial-label="design" x="665" y="360">TLVR 設計</text>
-    <path class="ink w-hair" d="M400 86H548"></path>
-    <path class="ink" d="M536 77l13 9-13 9"></path>
-    <text class="mono" data-editorial-label="basis" x="474" y="66">同規格 · 效率近似</text>
-    <g data-accent-anchor="reduction">
-      <path class="accent w-contour" d="M438 128H510V310H438Z"></path>
-      <text class="number hot" data-editorial-label="reduction" x="474" y="212">42.9%</text>
-      <text class="label hot" data-editorial-label="reduction-detail" x="474" y="258">減少</text>
-    </g>
-  </svg>`,
-}))
-
-cards.push(innerCard({
-  topic,
-  page: 6,
   role: 'company-progress',
-  title: '三集瑞-KY 有量產，<br>臺慶科<span class="o">還沒拆出 TLVR 營收</span>',
-  lead: '三集瑞-KY 已把 CPU 量產與 GPU 送測分開揭露；臺慶科目前確認產品能力，TLVR 營收尚未單獨公布。',
-  bridge: '最後回到價格與財報，看各自先要交哪個答案。',
-  label: '公開進度',
-  pull: '三集瑞-KY 接著看送測有沒有往前；臺慶科則要等公開資料出現出貨或營收。',
+  title: '同樣是 TLVR，<br><span class="o">三集瑞-KY 已量產</span>',
+  lead: '三集瑞-KY 的 CPU 平台已量產；臺慶科目前看到產品能力。',
+  bridge: '三集瑞｜量產、送測 · 臺慶科｜產品能力',
+  label: '公司進度',
   visual: `<div class="company-progress" aria-label="三集瑞-KY 與臺慶科 TLVR 公開進度對照">
     <section class="progress-company">
       <h3>三集瑞-KY <small>6862</small></h3>
-      <div class="progress-row"><b>Intel／AMD</b><span class="status hot-status">TLVR 已量產</span></div>
-      <div class="progress-row"><b>NVIDIA 下一代</b><span class="status">低高度 TLVR 送測</span></div>
-      <p>送測 ≠ 認證／訂單。AI／伺服器 35.56% 與 BBU 6.42% 分開看。</p>
+      <div class="progress-row"><b>Intel／AMD CPU 平台</b><span class="status hot-status">TLVR 已量產</span></div>
+      <div class="progress-row"><b>NVIDIA 低高度款</b><span class="status">TLVR 送測中</span></div>
+      <p><b>下一個公開訊號</b>｜認證或訂單</p>
     </section>
     <section class="progress-company">
       <h3>臺慶科 <small>3357</small></h3>
-      <div class="progress-row"><b>AI Server 產品頁</b><span class="status hot-status">可確認 TLVR 產品</span></div>
-      <div class="progress-row"><b>客戶／出貨／營收</b><span class="status">未單獨揭露</span></div>
-      <p>2025 年電源電感 62.1%；2026Q1 AI Related 12%。</p>
+      <div class="progress-row"><b>AI Server 產品頁</b><span class="status hot-status">確認 TLVR 產品能力</span></div>
+      <div class="progress-row"><b>出貨／客戶／TLVR 營收</b><span class="status">未單獨揭露</span></div>
+      <p><b>下一個公開訊號</b>｜客戶、出貨或營收</p>
     </section>
+  </div>`,
+}))
+
+cards.push(innerCard({
+  topic,
+  total: TOTAL,
+  page: 3,
+  role: 'transient-vrm',
+  title: '晶片一下待機，<br>一下又<span class="o">全速</span>',
+  lead: '用電突然跳高，電壓會先掉。VRM 用電感和電容把它拉回來。',
+  bridge: '負載瞬變｜電壓下掉後拉回目標',
+  label: '供電問題',
+  visual: `<svg class="svg-illo" data-concept="load-transient-to-vrm" data-accent="voltage-recovery" viewBox="0 0 948 385" role="img" aria-label="AI 晶片用電需求突然跳動，VRM 用電感與電容讓輸出電壓回到目標">
+    <title>AI 晶片用電需求突然跳動，VRM 用電感與電容讓輸出電壓回到目標</title>
+    <path class="ink w-contour" d="M38 96H240V288H38Z M342 54H662V330H342Z M760 96H910V288H760Z"></path>
+    <text class="label" data-editorial-label="stage" x="139" y="142">AI 晶片</text>
+    <text class="note" data-editorial-label="stage-detail" x="139" y="178">一下待機 · 一下全速</text>
+    <path class="ink w-contour" d="M76 246H126V210H174V246H212"></path>
+    <text class="mono" data-editorial-label="signal" x="139" y="276">負載瞬變</text>
+    <text class="label" data-editorial-label="stage" x="502" y="101">VRM</text>
+    <text class="note" data-editorial-label="stage-detail" x="502" y="135">晶片的供電系統</text>
+    <path class="ink w-contour" d="M382 182H485V258H382Z M519 182H622V258H519Z"></path>
+    <text class="label" data-editorial-label="component" x="433" y="217">電感</text>
+    <text class="note" data-editorial-label="component-detail" x="433" y="246">管電流</text>
+    <text class="label" data-editorial-label="component" x="570" y="217">電容</text>
+    <text class="note" data-editorial-label="component-detail" x="570" y="246">穩電壓</text>
+    <text class="label" data-editorial-label="stage" x="835" y="142">輸出電壓</text>
+    <path class="ink w-hair" d="M785 224H885"></path>
+    <path class="ink w-contour" d="M785 224H810 C825 224 827 256 842 256 C857 256 860 224 885 224"></path>
+    <text class="mono" data-editorial-label="result" x="835" y="282">拉回目標</text>
+    <path class="ink w-contour" d="M240 192H342 M662 192H760"></path>
+    <path class="ink" d="M330 183l13 9-13 9 M748 183l13 9-13 9"></path>
+    <g data-accent-anchor="voltage-recovery">
+      <path class="accent w-contour" d="M812 222C826 222 829 256 842 256 C857 256 860 224 885 224"></path>
+      <text class="mono hot" data-editorial-label="effect" x="835" y="332">凹陷後回穩</text>
+    </g>
+  </svg>`,
+}))
+
+cards.push(innerCard({
+  topic,
+  total: TOTAL,
+  page: 4,
+  role: 'architecture-evidence',
+  title: '共同迴路，<br><span class="o">TI 八相案例少 42.9%</span>',
+  lead: 'TLVR 每相改用雙繞組耦合電感，次級繞組串成共同迴路。',
+  bridge: 'TI 八相案例｜7.7mF → 4.4mF',
+  label: '架構與案例',
+  visual: `<div class="science-proof" aria-label="TLVR 共同次級迴路與 TI 八相設計電容減少 42.9%">
+    <svg class="svg-illo" data-concept="coupled-inductor-loop" data-accent="secondary-loop" viewBox="0 0 520 380" role="img" aria-label="TLVR 每相雙繞組耦合電感，次級繞組串成共同迴路">
+      <title>TLVR 每相雙繞組耦合電感，次級繞組串成共同迴路</title>
+      <text class="label" data-editorial-label="architecture" x="260" y="42">每相雙繞組耦合電感</text>
+      <text class="mono" data-editorial-label="phase" x="150" y="98">第 1 相</text>
+      <text class="mono" data-editorial-label="phase" x="370" y="98">第 2 相</text>
+      <path class="ink w-contour" d="M48 150H105 C118 112 132 188 145 150 C158 112 172 188 185 150 H235V78H472"></path>
+      <path class="ink w-contour" d="M268 150H325 C338 112 352 188 365 150 C378 112 392 188 405 150 H455V78"></path>
+      <path class="ink w-hair" stroke-dasharray="7 7" d="M145 173V218 M365 173V218"></path>
+      <path class="ink w-hair" d="M105 250 C118 212 132 288 145 250 C158 212 172 288 185 250"></path>
+      <path class="ink w-hair" d="M325 250 C338 212 352 288 365 250 C378 212 392 288 405 250"></path>
+      <g data-accent-anchor="secondary-loop">
+        <path class="accent w-contour" d="M105 250H70V334H440V250H405 M185 250H325"></path>
+        <text class="note hot" data-editorial-label="loop" x="255" y="316">次級共同迴路</text>
+      </g>
+    </svg>
+    <section class="ti-proof">
+      <div class="case-tag">TI 八相｜單一設計案例</div>
+      <div class="cap-row"><b>7.7mF</b><span>→</span><b>4.4mF</b></div>
+      <div class="reduction"><b>42.9%</b><span>電容減少</span></div>
+      <div class="basis">同規格 · 效率近似</div>
+    </section>
+  </div>`,
+}))
+
+cards.push(innerCard({
+  topic,
+  total: TOTAL,
+  page: 5,
+  role: 'valuation-answer',
+  title: '這個價錢，<span class="o">財報要交多少？</span>',
+  lead: `照 ${validation.basis.price_date} 收盤價，Q2 歸母淨利要做到下面的數字，才回到歷史 P/E 上緣。`,
+  bridge: 'Q2 歸母淨利｜0.95 億／3.98 億',
+  label: '價格答案',
+  pull: '現在的價格，還在等獲利追上來。',
+  visual: `<div class="valuation-compare" aria-label="三集瑞-KY 與臺慶科 Q2 歸母淨利情境門檻">
+    <div class="valuation-side">
+      <h3>三集瑞-KY</h3>
+      <div class="valuation-basis">收盤 ${trioValidation.close_price_twd} 元</div>
+      <div class="valuation-threshold"><b>${trioValidation.q2_parent_net_income_threshold_twd_100m} 億元</b><span>Q2 歸母淨利</span></div>
+      <p>對應歷史 P/E 上緣 ${trioValidation.historical_pe_upper} 倍</p>
+    </div>
+    <div class="valuation-divider"></div>
+    <div class="valuation-side">
+      <h3>臺慶科</h3>
+      <div class="valuation-basis">收盤 ${taiTechValidation.close_price_twd} 元</div>
+      <div class="valuation-threshold"><b>${taiTechValidation.q2_parent_net_income_threshold_twd_100m} 億元</b><span>Q2 歸母淨利</span></div>
+      <p>對應歷史 P/E 上緣 ${taiTechValidation.historical_pe_upper} 倍</p>
+    </div>
   </div>`,
 }))
 
 cards.push(sourceCard({
   topic,
-  title: 'Q2 歸母淨利<br><span class="o">情境門檻</span>',
-  lead: `以 ${validation.basis.price_date} 收盤價反推，這是 Q2 歸母淨利要碰到各自歷史 P/E 上緣的情境門檻。`,
-  visual: `<div class="valuation-compare" aria-label="三集瑞-KY 與臺慶科 Q2 歸母淨利情境門檻">
-    <div class="valuation-side">
-      <h3>三集瑞-KY</h3><div class="valuation-price">148 元</div>
-      <div class="valuation-threshold">Q2 歸母淨利 <b>0.95 億元</b></div>
-      <p>財報拆本業／業外<br>低高度 TLVR 看送測是否往前</p>
-    </div>
-    <div class="valuation-divider"></div>
-    <div class="valuation-side">
-      <h3>臺慶科</h3><div class="valuation-price">219 元</div>
-      <div class="valuation-threshold">Q2 歸母淨利 <b>3.98 億元</b></div>
-      <p>財報看毛利／營業利益／業外<br>TLVR 看是否開始單獨揭露</p>
-    </div>
+  page: 6,
+  total: TOTAL,
+  title: '三集瑞-KY 看送測，<br><span class="o">臺慶科等出貨</span>',
+  lead: '財報一起驗：本業獲利、毛利率和營業利益。',
+  visual: `<div class="next-checks" aria-label="三集瑞-KY 與臺慶科下一個公開驗證點">
+    <section class="next-company">
+      <h3>三集瑞-KY</h3>
+      <div class="next-row"><b>財報</b><span>本業獲利回升</span></div>
+      <div class="next-row"><b>NVIDIA 低高度款</b><span>認證或訂單</span></div>
+    </section>
+    <section class="next-company">
+      <h3>臺慶科</h3>
+      <div class="next-row"><b>財報</b><span>毛利率、營業利益回升</span></div>
+      <div class="next-row"><b>TLVR</b><span>首次揭露出貨或營收</span></div>
+    </section>
   </div>`,
-  cta: '財報開出來，我會把這兩條、本業與業外一起對。',
-  source: `<b>資料</b>｜TI SLUP413；三集瑞-KY、臺慶科公司公開資料；價格基準 ${validation.basis.price_date}。數字是情境門檻，不是獲利預測或目標價；股價改變必須重算。`,
-  label: '財報驗證',
+  cta: '公開資料一到，我就回來對帳。',
+  source: `<b>資料</b>｜TI SLUP413；三集瑞-KY、臺慶科公司公開資料；價格基準 ${validation.basis.price_date}。`,
+  label: '下一步',
 }))
 
 const extraCss = `
-.card-cover .cover-title{font-size:78px;width:940px;line-height:1.1;top:112px}
-.card-cover .cover-sub{top:330px;font-size:30px}
-.card-04 .h1{font-size:56px}
-.card-04 .lead{top:194px}
-.card-04 .visual-zone{top:310px;height:400px}
-.card-05 .h1{font-size:53px}
-.card-05 .visual-zone{top:312px;height:390px}
-.card-06 .h1{font-size:48px;line-height:1.18}
-.card-06 .lead{top:195px;font-size:24px}
-.card-06 .visual-zone{top:300px;height:410px}
+.card-cover .cover-kicker{font-size:34px;letter-spacing:3px}
+.card-cover .cover-title{font-size:96px;width:940px;line-height:1.1;top:112px}
+.card-cover .cover-sub{top:352px;font-size:29px}
+.card-02 .h1{font-size:55px}
+.card-02 .lead{top:193px}
+.card-02 .visual-zone{top:326px;height:420px}
 .company-progress{height:100%;display:grid;grid-template-columns:1fr 1fr;gap:24px;border-top:4px solid var(--orange);padding-top:18px}
 .progress-company{border:1px solid var(--line);padding:18px 22px}
 .progress-company h3{font-family:'Noto Serif TC','Songti TC',serif;font-size:30px;font-weight:900;padding-bottom:14px;border-bottom:1px solid var(--line)}
 .progress-company h3 small{font-family:'PlexMono',monospace;font-size:24px;color:var(--micro)}
-.progress-row{padding:15px 0;border-bottom:1px solid var(--line)}
+.progress-row{padding:16px 0;border-bottom:1px solid var(--line)}
 .progress-row b{display:block;font-size:24px;font-weight:900;margin-bottom:7px}
 .status{display:inline-block;font-size:24px;font-weight:800;color:var(--gloss)}
 .hot-status{color:var(--orange)}
-.progress-company p{padding-top:12px;font-size:24px;font-weight:700;line-height:1.38;color:var(--gloss)}
-.card-07 .h1{font-size:52px}
-.card-07 .lead{top:200px;font-size:24px}
-.card-07 .visual-zone{top:318px;height:340px}
-.card-07 .pull{bottom:0}
+.progress-company p{padding-top:14px;font-size:24px;font-weight:700;line-height:1.4;color:var(--gloss)}
+.card-03 .h1{font-size:55px}
+.card-03 .lead{top:194px;font-size:25px}
+.card-03 .visual-zone{top:286px;height:440px}
+.card-04 .h1{font-size:55px}
+.card-04 .lead{top:194px}
+.card-04 .visual-zone{top:286px;height:454px}
+.science-proof{height:100%;display:grid;grid-template-columns:1.12fr .88fr;gap:28px;border-top:4px solid var(--orange);padding-top:18px}
+.science-proof .svg-illo{width:100%;height:100%}
+.ti-proof{height:100%;border-left:1px solid var(--line);padding:18px 0 8px 28px;display:flex;flex-direction:column;justify-content:center}
+.case-tag{font-family:'PlexMonoB',monospace;font-size:24px;color:var(--gloss);margin-bottom:25px}
+.cap-row{display:flex;align-items:baseline;gap:12px;font-family:'Gloock',serif;color:var(--ink);white-space:nowrap}
+.cap-row b{font-size:44px;font-weight:400}.cap-row span{font-size:32px;color:var(--orange)}
+.reduction{margin-top:25px;padding-top:20px;border-top:1px solid var(--line)}
+.reduction b{display:block;font-family:'Gloock',serif;font-size:78px;line-height:.95;font-weight:400;color:var(--orange)}
+.reduction span{display:block;margin-top:10px;font-family:'Noto Serif TC','Songti TC',serif;font-size:27px;font-weight:900;color:var(--ink)}
+.basis{margin-top:24px;font-size:24px;font-weight:800;color:var(--gloss)}
+.card-05 .h1{font-size:54px}
+.card-05 .lead{top:190px;font-size:25px}
+.card-05 .visual-zone{top:306px;height:370px}
+.card-05 .pull{bottom:28px;font-size:27px}
+.card-06 .h1{font-size:54px}
+.card-06 .lead{top:200px;font-size:25px}
+.card-06 .visual-zone{top:305px;height:355px}
+.card-06 .pull{bottom:0;font-size:25px}
 .valuation-compare{height:100%;display:grid;grid-template-columns:1fr 1px 1fr;gap:26px;align-items:stretch;border-top:4px solid var(--orange);padding-top:18px}
-.valuation-divider{background:#6F665B}
+.valuation-divider{background:var(--line)}
 .valuation-side{padding:14px 18px}
-.valuation-side h3{font-family:'Noto Serif TC','Songti TC',serif;font-size:30px;font-weight:900;color:var(--cream)}
-.valuation-price{font-family:'Gloock',serif;font-size:58px;color:var(--orange);margin:10px 0}
-.valuation-threshold{font-size:24px;font-weight:800;color:#D8CDBA;padding-bottom:14px;border-bottom:1px solid #6F665B}
-.valuation-threshold b{display:block;font-family:'Noto Serif TC','Songti TC',serif;font-size:29px;color:var(--cream);margin-top:4px}
-.valuation-side p{font-size:24px;font-weight:700;line-height:1.42;color:#D8CDBA;padding-top:14px}
+.valuation-side h3{font-family:'Noto Serif TC','Songti TC',serif;font-size:31px;font-weight:900;color:var(--ink)}
+.valuation-basis{font-family:'PlexMono',monospace;font-size:24px;color:var(--micro);margin:8px 0 18px;white-space:nowrap}
+.valuation-threshold{padding-bottom:16px;border-bottom:1px solid var(--line)}
+.valuation-threshold b{display:block;font-family:'Gloock',serif;font-size:58px;line-height:1;color:var(--orange)}
+.valuation-threshold span{display:block;font-size:24px;font-weight:900;color:var(--ink);margin-top:8px}
+.valuation-side p{font-size:24px;font-weight:700;line-height:1.42;color:var(--gloss);padding-top:16px}
+.next-checks{height:100%;display:grid;grid-template-columns:1fr 1fr;gap:24px;border-top:4px solid var(--orange);padding-top:18px}
+.next-company{border:1px solid #6F665B;padding:18px 22px}
+.next-company h3{font-family:'Noto Serif TC','Songti TC',serif;font-size:31px;font-weight:900;color:var(--cream);padding-bottom:13px;border-bottom:1px solid #6F665B}
+.next-row{padding:15px 0;border-bottom:1px solid #6F665B}
+.next-row:last-child{border-bottom:0}
+.next-row b{display:block;font-family:'PlexMonoB',monospace;font-size:24px;color:var(--orange);margin-bottom:7px}
+.next-row span{display:block;font-size:24px;font-weight:800;line-height:1.4;color:#D8CDBA}
 `
 
-writeFileSync(OUTPUT, documentHtml({
+const html = documentHtml({
   title: '韭菜之聲 EP45｜AI 伺服器供電與 TLVR',
   cards,
   extraCss,
-}))
+}).replace(/[ \t]+$/gm, '')
+
+writeFileSync(OUTPUT, html)
 
 console.log(`GENERATED ${OUTPUT}`)
 console.log(`ASSERT TI example ${example.output_capacitance_before_mf}mF -> ${example.output_capacitance_after_mf}mF | ${reduction.toFixed(1)}% reduction`)

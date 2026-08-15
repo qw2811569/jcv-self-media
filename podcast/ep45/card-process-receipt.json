@@ -35,36 +35,37 @@
         }
       ]
     },
-    {
-      "scope": "ig-tlvr",
-      "reviewed_at": "2026-08-14 08:19:28",
-      "reviewers": [
-        "Claude Opus 4.8 R2/R3/R4 copy-and-visual reviewer",
-        "Codex independent R2/R3/R4 copy-and-visual reviewer",
-        "Codex root maker and source verifier"
-      ],
-      "audited": [
-        "audience-and-tone.md",
-        "voice-profile-奎叔.md",
-        "card-format-system.md",
-        "ep45/research.md",
-        "ep45/ig-carousel-design-philosophy.md",
-        "ep45/ig-carousel-reviews.md",
-        "ep45/ig-tlvr/card-data.json",
-        "ep45/ig-tlvr/caption.md",
-        "ep45/ig-tlvr/EP45-TLVR供電白話-2026-08-13.html"
-      ],
-      "items": {
-        "CARD-COPY-04": "逐張讀過 current 7 張與 caption：none。主角從泛 TLVR 科普改成三集瑞-KY／臺慶科的公開進度差異；已移除五道關、收藏 CTA 與第二份報告式 caption。",
-        "CARD-COPY-05": "none。公開卡面與 caption 沒有模型、production、審稿、製作流程或其他成品位置；必要技術邊界直接轉成投資人下一個可驗證訊號。",
-        "CARD-ILLO-02": "n/a：AI 生圖 0 輪；全部使用 deterministic HTML/CSS/SVG。P4 最終拓樸以兩個主繞組各自接共同輸出、兩個次級串獨立共同迴路呈現，沒有 crossing 或假接線。",
-        "CARD-PROC-01": "動手前核對 audience-and-tone、奎叔 voice profile、card-format-system、EP45 research、TI SLUP413 與公司公開資料；修正後逐張檢視 7 張 current 1080 originals、240px contact sheet、caption、HTML、P4 電路語意、P6 商業化邊界與 P7 情境門檻。",
-        "CARD-PROC-02": "非 solo：Claude Opus 4.8 與獨立 Codex 以 append-only 原文做 R1-R4 concede/refute；maker 採較嚴 finding 先縮 caption、再重畫 P4、最後清除標籤重疊，兩者均對 current pixels 給三項 10/10 PASS。Qwen GLM-5.2 canonical route 為 provider 403，reviewed=0/14，未列 reviewer 或 sign-off。"
-      },
+  {
+    "scope": "ig-tlvr",
+    "reviewed_at": "2026-08-16 00:05:03",
+    "reviewers": [
+      "Claude R11 independent copy, cross-read, and current P1 pixel reviewer",
+      "Qwen qwen3.8-max R11 independent copy, cross-read, and current P1 pixel reviewer",
+      "Codex R11 maker, cross-read arbiter, and current 6-card pixel reviewer"
+    ],
+    "audited": [
+      "audience-and-tone.md",
+      "voice-profile-奎叔.md",
+      "card-format-system.md",
+      "ep45/ep45-逐字稿.md",
+      "ep45/research.md",
+      "ep45/ig-carousel-design-philosophy.md",
+      "ep45/ig-carousel-reviews.md",
+      "ep45/ig-tlvr/card-data.json",
+      "ep45/ig-tlvr/caption.md",
+      "ep45/ig-tlvr/EP45-TLVR供電白話-2026-08-13.html"
+    ],
+    "items": {
+      "CARD-COPY-04": "Current 6 cards and caption were read card by card. R11 replaces the flat progress-label cover with the episode-specific price question 148 元、219 元／Q2 獲利接得住嗎？; P3 and P4 remain the only two science cards. No explanatory guide copy, repeated defensive negation, neat parallel slogan, or AI-style teaching frame remains.",
+      "CARD-COPY-05": "No model, reviewer, production-process, or sibling-deliverable meta appears in public copy. No four-question/five-gate framework or command CTA. The price basis appears on the cover; sources appear once on the closing card.",
+      "CARD-ILLO-02": "n/a — 0 AI-generated images. All visuals are deterministic HTML/CSS/SVG. R11 retains the factual company-progress SVG and changes only the cover copy hierarchy; P3 and P4 remain the two science diagrams.",
+      "CARD-PROC-01": "Audited the current audience and voice canonicals, card system, actual EP45 transcript, research, local design philosophy, append-only reviews, card data, caption, and HTML. Inspected current P1 at 1080 and 240px plus the unchanged R10 P2–P6 originals for hierarchy, legibility, cropping, and fact mapping.",
+      "CARD-PROC-02": "Non-solo R11 is append-only in ep45/ig-carousel-reviews.md and .tmp/ep45-tlvr-cover-r11/shared-review.md. Claude, Qwen qwen3.8-max, and Codex each proposed candidates, directly cross-read peer text, converged on the current headline, and reviewed current P1 pixels. All three signed PASS with no unresolved item inside R11 cover scope."
+    },
       "cards": [
         {
           "rel": "ig-tlvr/EP45-TLVR供電白話-2026-08-13.html",
-          "sha256": "95080beb0e45e4c5b2fbd49c53eb1b3e7880d9d58fe903afc3b26564c2693bf8"
+          "sha256": "876b498811528a259ee8605b92aaad95b1221917c3463fadfa1cb0a1b41324b5"
         }
       ]
     },

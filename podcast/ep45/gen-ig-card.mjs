@@ -23,11 +23,11 @@ export const foot = (bridge, label) => `<div class="foot">
 export const watermark = () => '<div class="wm" data-decor>韭菜之聲</div>'
 export const spine = (side) => `<div class="spine ${side}" data-decor></div><div class="kick ${side}" data-decor></div>`
 
-export const coverCard = ({ topic, title, subtitle, visual, footer, ariaLabel }) => `<section class="card card-cover" data-role="cover" data-subject="macro" aria-label="${ariaLabel}">
+export const coverCard = ({ topic, title, subtitle, visual, footer, ariaLabel, kicker = `EP45 · ${topic}`, total = 7 }) => `<section class="card card-cover" data-role="cover" data-subject="macro" aria-label="${ariaLabel}">
   <div class="layer">
-    ${meta(topic, 1)}
+    ${meta(topic, 1, total)}
     <div class="cover">
-      <div class="cover-kicker">EP45 · ${topic}</div>
+      <div class="cover-kicker">${kicker}</div>
       <h1 class="cover-title">${title}</h1>
       <p class="cover-sub">${subtitle}</p>
       ${visual}
@@ -37,11 +37,11 @@ export const coverCard = ({ topic, title, subtitle, visual, footer, ariaLabel })
   </div>
 </section>`
 
-export const innerCard = ({ topic, page, role, title, lead, visual, bridge, label, pull = '', extraClass = '' }) => {
+export const innerCard = ({ topic, page, role, title, lead, visual, bridge, label, pull = '', extraClass = '', total = 7 }) => {
   const side = page % 2 === 0 ? 'left' : 'right'
   return `<section class="card card-${String(page).padStart(2, '0')} ${extraClass}" data-role="${role}" data-subject="macro">
   <div class="layer">
-    ${meta(topic, page)}
+    ${meta(topic, page, total)}
     <div class="stage">
       ${spine(side)}
       <h2 class="h1">${title}</h2>
@@ -55,11 +55,11 @@ export const innerCard = ({ topic, page, role, title, lead, visual, bridge, labe
 </section>`
 }
 
-export const sourceCard = ({ topic, title, lead, visual, source, cta, label = '結語' }) => `<section class="card card-07 dark" data-role="takeaway" data-subject="macro">
+export const sourceCard = ({ topic, title, lead, visual, source, cta, label = '結語', page = 7, total = 7 }) => `<section class="card card-${String(page).padStart(2, '0')} dark" data-role="takeaway" data-subject="macro">
   <div class="layer">
-    ${meta(topic, 7)}
+    ${meta(topic, page, total)}
     <div class="stage">
-      ${spine('right')}
+      ${spine(page % 2 === 0 ? 'left' : 'right')}
       <h2 class="h1">${title}</h2>
       <p class="lead">${lead}</p>
       <div class="visual-zone">${visual}</div>
@@ -67,7 +67,7 @@ export const sourceCard = ({ topic, title, lead, visual, source, cta, label = '�
     </div>
     <div class="source-note">${source}</div>
     ${watermark()}
-    ${foot('觀念分享 · 非投資建議', `07 / ${label}`)}
+    ${foot('觀念分享 · 非投資建議', `${String(page).padStart(2, '0')} / ${label}`)}
   </div>
 </section>`
 

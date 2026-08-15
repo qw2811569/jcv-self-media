@@ -24,9 +24,9 @@ const series = [
     dir: join(EP_DIR, 'ig-tlvr'),
     html: 'EP45-TLVR供電白話-2026-08-13.html',
     prefix: 'EP45-TLVR供電白話',
-    roles: ['cover', 'transient', 'vrm', 'architecture', 'ti-example', 'company-progress', 'takeaway'],
-    required: ['三集瑞-KY', '臺慶科', '負載瞬變', '一整套供電系統', '雙繞組耦合電感', '共同迴路', '7.7mF', '4.4mF', '42.9%', 'Intel／AMD', 'TLVR 已量產', '低高度 TLVR 送測', '未單獨揭露', '0.95 億元', '3.98 億元', '情境門檻', '非投資建議'],
-    forbidden: ['收藏這五道關', '五道可中斷關卡', '全球前三', '全球前3', '全球前 N', '全球龍頭', '全球市占第一', '電流分配更均勻', '所有系統都有同樣結果', '建議買', '目標價為', '合理價是'],
+    roles: ['cover', 'company-progress', 'transient-vrm', 'architecture-evidence', 'valuation-answer', 'takeaway'],
+    required: ['三集瑞-KY', '臺慶科', '148 元、219 元', 'Q2 獲利接得住嗎？', 'CPU 平台已量產', 'GPU 送測中', '產品能力已確認', '營收未拆', '下一個公開訊號', '負載瞬變', '晶片的供電系統', '雙繞組耦合電感', '共同迴路', '7.7mF', '4.4mF', '42.9%', '單一設計案例', 'Intel／AMD', 'TLVR 已量產', 'TLVR 送測中', '未單獨揭露', '這個價錢', '2026-08-11（星期二）', '0.95 億元', '3.98 億元', '歷史 P/E 上緣', '還在等獲利追上來', '三集瑞-KY 看送測', '公開資料一到，我就回來對帳', '非投資建議'],
+    forbidden: ['TLVR 走到哪了？', '收藏這五道關', '五道可中斷關卡', '全球前三', '全球前3', '全球前 N', '全球龍頭', '全球市占第一', '電流分配更均勻', '所有系統都有同樣結果', '先看兩家公司公開進度', '知道公司進度後', '問題不只在', '工程價值看完', '最後留兩條', '這是情境門檻', '不是便宜、買點或目標價', '送測 ≠ 認證／訂單', '更不能算營收', '還不能叫便宜', '不是所有 TLVR', '建議買', '目標價為', '合理價是'],
   },
 ]
 
@@ -94,10 +94,10 @@ for (const item of series) {
   const errors = evaluateGeneric(qa, { expectSize: 1080, checkBalance: true })
   const contract = await inspectContract(page, item)
   if (!contract.rolePass) errors.push(`角色順序：${contract.roles.join(' > ')}`)
-  const expectedSpines = ['left', 'right', 'left', 'right', 'left', 'right']
+  const expectedSpines = item.roles.slice(1).map((_, index) => (index + 2) % 2 === 0 ? 'left' : 'right')
   if (JSON.stringify(contract.spines) !== JSON.stringify(expectedSpines)) errors.push(`脊線順序：${contract.spines.join(' > ')}`)
   if (contract.watermarks.some((value) => value !== '韭菜之聲')) errors.push(`浮水印：${contract.watermarks.join(' > ')}`)
-  if (JSON.stringify(contract.darkCards) !== JSON.stringify([7])) errors.push(`色彩節奏：深色卡在 ${contract.darkCards.join('、') || '無'}，預期只有第 7 張`)
+  if (JSON.stringify(contract.darkCards) !== JSON.stringify([item.roles.length])) errors.push(`色彩節奏：深色卡在 ${contract.darkCards.join('、') || '無'}，預期只有第 ${item.roles.length} 張`)
   if (contract.requiredMissing.length) errors.push(`必含句缺：${contract.requiredMissing.join('、')}`)
   if (contract.forbiddenFound.length) errors.push(`禁詞：${contract.forbiddenFound.join('、')}`)
   if (contract.emDash) errors.push(`破折號 ${contract.emDash} 個`)
@@ -127,10 +127,17 @@ for (const item of series) {
   }
 
   const cards = await page.$$('.card')
+  const expectedOutputs = new Set()
   for (let index = 0; index < cards.length; index += 1) {
     const filename = `${item.prefix}-${String(index + 1).padStart(2, '0')}.png`
+    expectedOutputs.add(filename)
     await cards[index].screenshot({ path: join(item.dir, filename) })
     console.log(`✓ ${path.relative(EP_DIR, join(item.dir, filename))}`)
+  }
+  for (const filename of fs.readdirSync(item.dir)) {
+    if (!filename.startsWith(`${item.prefix}-`) || !/-\d{2}\.png$/.test(filename) || expectedOutputs.has(filename)) continue
+    fs.rmSync(join(item.dir, filename))
+    console.log(`✓ removed stale ${path.relative(EP_DIR, join(item.dir, filename))}`)
   }
   await page.close()
 
@@ -141,8 +148,15 @@ for (const item of series) {
   const thumbCards = await thumb.$$('.card')
   const thumbDir = join(TMP_THUMBS, item.key)
   fs.mkdirSync(thumbDir, { recursive: true })
+  const expectedThumbs = new Set()
   for (let index = 0; index < thumbCards.length; index += 1) {
-    await thumbCards[index].screenshot({ path: join(thumbDir, `${String(index + 1).padStart(2, '0')}.png`) })
+    const filename = `${String(index + 1).padStart(2, '0')}.png`
+    expectedThumbs.add(filename)
+    await thumbCards[index].screenshot({ path: join(thumbDir, filename) })
+  }
+  for (const filename of fs.readdirSync(thumbDir)) {
+    if (!/^\d{2}\.png$/.test(filename) || expectedThumbs.has(filename)) continue
+    fs.rmSync(join(thumbDir, filename))
   }
   await thumb.close()
   console.log(`QA ${item.key}: PASS | ${cards.length} cards | 1080x1080 + 240px review thumbnails`)
