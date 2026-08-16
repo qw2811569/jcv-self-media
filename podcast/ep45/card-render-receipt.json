@@ -2,7 +2,7 @@
   "_purpose": "卡圖 ↔ 資料源的綁定。只 hash PNG／JPEG 檔案的話，用錯資料 render 的圖只要沒人動它就永遠通過。",
   "_decoded_note": "output hash 用解碼後的像素，不是檔案 bytes——PNG 重壓縮或 JPEG metadata 改寫會換 bytes但畫面可能不變，用檔案 hash 會製造假警報。",
   "episode": "EP45",
-  "recorded_at": "2026-08-16 03:25:06",
+  "recorded_at": "2026-08-16 15:30:11",
   "source_hashes": {
     "sector-board.json": "9ee00376db976bb643dec5f8c7f4ac9e180da1a427d3cac8abc63f9758e560fc",
     "market-pack.json": "d84ae2a42ff9c5188e41d4016f22868ca2e5c9ac68915cd9fafeaf78f729c02c",
@@ -14,7 +14,7 @@
     "EP45-本週族群榜-2026-08-12.html": "b1698bf7fbf41733fef8d91c3308135a6bc60d55e53ea1f2d9d46f12ec399edb",
     "EP45-每週對帳單-2026-08-11.html": "173dd84f09c38690043f5658ca0356ab75fae591ccbd3b9368b9a76dc7b2c6e3",
     "ig-revenue-vs-price/EP45-營收年增股價分化-2026-08-13.html": "6848994dddc5e31a1c62adb74539fc7756204797e309868a991a1ebe32173343",
-    "ig-tlvr/EP45-TLVR供電白話-2026-08-13.html": "876b498811528a259ee8605b92aaad95b1221917c3463fadfa1cb0a1b41324b5"
+    "ig-tlvr/EP45-TLVR供電白話-2026-08-13.html": "4194c7f66b423017ddd79e0489ffc02056584923953a8442f571a85bec8493e3"
   },
   "render_fingerprint": {
     "shared": [
@@ -26,10 +26,10 @@
       "tools/lib/scorecard-render.mjs:5fda67ab755d48ed"
     ],
     "episode_local": [
-      "gen-ig-card.mjs:eba31e1f77f0a266",
+      "gen-ig-card.mjs:36f6ae060c8de1af",
       "ig-revenue-vs-price/gen-revenue-card.mjs:d432523b35404f54",
-      "ig-tlvr/gen-tlvr-card.mjs:d75f5e8a4d39e914",
-      "render.mjs:4da84b40b958996c"
+      "ig-tlvr/gen-tlvr-card.mjs:fb0c002ed62517b0",
+      "render.mjs:26dc7247ebe90838"
     ]
   },
   "cards": [
@@ -119,7 +119,7 @@
     },
     {
       "rel": "ig-tlvr/EP45-TLVR供電白話-06.png",
-      "hash": "d8531d6d85f7e109eacb1f07c49411622b7fbf077cbc7196f0c41881038d6cd1",
+      "hash": "3dd9054d2a0580d304ac58fd7831bc96b27748416712b39fbd8e7564d662c6e9",
       "size": "1080x1080",
       "method": "ffmpeg_rgba_pixels"
     }

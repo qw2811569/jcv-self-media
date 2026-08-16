@@ -194,7 +194,6 @@ cards.push(sourceCard({
       <div class="next-row"><b>TLVR</b><span>首次揭露出貨或營收</span></div>
     </section>
   </div>`,
-  cta: '公開資料一到，我就回來對帳。',
   source: `<b>資料</b>｜TI SLUP413；三集瑞-KY、臺慶科公司公開資料；價格基準 ${validation.basis.price_date}。`,
   label: '下一步',
 }))
@@ -237,8 +236,7 @@ const extraCss = `
 .card-05 .pull{bottom:28px;font-size:27px}
 .card-06 .h1{font-size:54px}
 .card-06 .lead{top:200px;font-size:25px}
-.card-06 .visual-zone{top:305px;height:355px}
-.card-06 .pull{bottom:0;font-size:25px}
+.card-06 .visual-zone{top:360px;height:355px}
 .valuation-compare{height:100%;display:grid;grid-template-columns:1fr 1px 1fr;gap:26px;align-items:stretch;border-top:4px solid var(--orange);padding-top:18px}
 .valuation-divider{background:var(--line)}
 .valuation-side{padding:14px 18px}

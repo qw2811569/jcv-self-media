@@ -63,7 +63,7 @@ export const sourceCard = ({ topic, title, lead, visual, source, cta, label = 'ç
       <h2 class="h1">${title}</h2>
       <p class="lead">${lead}</p>
       <div class="visual-zone">${visual}</div>
-      <blockquote class="pull">${cta}</blockquote>
+      ${cta ? `<blockquote class="pull">${cta}</blockquote>` : ''}
     </div>
     <div class="source-note">${source}</div>
     ${watermark()}

@@ -63,9 +63,9 @@
     },
     {
       "scope": "ig-tlvr",
-      "reviewed_by": "Claude + Codex R10 base / R11 P1 current-pixel reviewers",
-      "reviewed_at": "2026-08-16 00:06:38",
-      "note": "P2–P6 沿用 R10 current-pixel sign-off 且像素未變；R11 只改 P1。Claude、Qwen qwen3.8-max、Codex 均檢視 current P1 1080 與 240px，標題、kicker、問號、96px、唯一橘色價格錨點與公司／價格順序均 PASS；Qwen 為 P1 copy/fact/pixel reviewer，Claude＋Codex 為 scope visual signers。unresolved=none within R11 cover scope。",
+      "reviewed_by": "Codex + independent R12 current-pixel reviewer",
+      "reviewed_at": "2026-08-16 15:28:26",
+      "note": "R12 依使用者裁決刪除 P6 AI 式承諾旁白，P1–P5 像素未變。Codex 與獨立 visual reviewer 均檢視 current P6 1080 與 240px；無殘句、空洞、裁切、重疊或空 CTA，深色收尾與雙欄層級 PASS。Copy reviewer 另驗 current HTML、caption 與 DOM，unresolved=none。",
       "pngs": [
         {
           "rel": "ig-tlvr/EP45-TLVR供電白話-01.png",
@@ -89,7 +89,7 @@
         },
         {
           "rel": "ig-tlvr/EP45-TLVR供電白話-06.png",
-          "sha256": "c74817e531520f2c1529389262a72a6373e83d0c42f76f2a52ee0e5471463161"
+          "sha256": "764fdca6eec63391fe7675657be1ff5df1d1b76bb4dbe4c115ab28a0ae09b5f8"
         }
       ]
     }

@@ -800,3 +800,35 @@ Claude、Qwen、Codex 均實看 current 1080／240：主標先於分類 chrome �
 `SIGN-OFF: Qwen qwen3.8-max | PASS | current_png=334821b5... | unresolved=none within R11 cover scope`
 
 `FINAL SIGN-OFF: Codex | PASS | current_png=334821b5... | unresolved=none | subject=R11`
+
+## R12 · 刪除 AI 式承諾旁白 · 2026-08-16
+
+### Owner finding
+
+使用者逐字否決 P6「公開資料一到，我就回來對帳。」：這是第一人稱未來承諾式解釋旁白。依使用者裁決直接刪除，不以另一句金句填補。
+
+### Adopted delta
+
+- P6 CTA 整塊移除；shared `sourceCard` 只有在 `cta` 有內容時才輸出 `blockquote`，成品 DOM 沒有空 CTA。
+- P6 雙公司驗證表下移，補回刪句後的版面重心；公司進度、財報門檻、日期與來源均未改。
+- Caption 同步刪除「下一次對帳，我會看……也會等……」的同型旁白，標題改為 current 封面命題。
+- Revenue HTML 與 7 張 PNG 均未改。
+
+### Independent closure
+
+- Copy reviewer 先因 caption 殘留同型旁白判 BLOCK；修正後重讀 generator、HTML、caption 與 DOM，確認 `pullCount=0`、`emptyBlockquotes=0`、禁句零命中，改判 PASS。
+- Visual reviewer 實看 current P6 1080 與 240px：無殘句、空洞、裁切或重疊；深色收尾、雙欄層級與閱讀順序成立，判 PASS。
+- Codex 重跑 current card QA 與 HTML／caption lint，均 PASS。
+
+### Current identity
+
+- HTML SHA-256：`4194c7f66b423017ddd79e0489ffc02056584923953a8442f571a85bec8493e3`
+- P6 1080 SHA-256：`764fdca6eec63391fe7675657be1ff5df1d1b76bb4dbe4c115ab28a0ae09b5f8`
+- P6 240 SHA-256：`33c96721af8d438dc02172be712ef73155a61d4ffb53ba9a7b576233c70b9e9a`
+- Caption SHA-256：`5795472ecaadb8a83d4b624193d77b485b2c08928ea835a4e9fa2b603354bf63`
+
+`SIGN-OFF: Independent copy reviewer | PASS | unresolved=none | subject=R12`
+
+`SIGN-OFF: Independent visual reviewer | PASS | current_png=764fdca6... | unresolved=none | subject=R12`
+
+`FINAL SIGN-OFF: Codex | PASS | unresolved=none | subject=R12`
