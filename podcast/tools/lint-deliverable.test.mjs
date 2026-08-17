@@ -214,3 +214,184 @@ test('FAN-STACK · 「表面…盤面」形要抓得到（ep41:32 漏抓案）',
   const r = lintDraft(47, `表面上大家都在等聯準會，盤面演的是亞洲科技股先跑。${filler(50)}${PIVOT_A}`)
   assert.equal(fanErrors(r.out).length, 1, r.out)
 })
+
+// ---------------------------------------------------------------------------
+// NO-DIRECTIVE (a) 勸導族（voice §9 · 2026-08-17 三方八輪定案 · sinceEp=47）
+//
+// R8 裁決：只有 (a) exact phrase 留 hard gate、永不豁免；(b)(c) 退役走 VOICE-05。
+// 四處事故句（ep38:99、ep42:49/:401/:740）全在逐字稿不在 draft——所以本規則
+// 掃四個面：draft／title（錄前）＋逐字稿／SRT（錄後，utterance 重建）。
+// 逐字稿／SRT 是忠實紀錄：風格規則與免責次數對它們不適用（拔掉 skip 會紅）。
+// ---------------------------------------------------------------------------
+
+const directiveErrors = (out) => out.split('\n').filter((l) => l.includes('[NO-DIRECTIVE]'))
+
+function lintTranscript(epNo, name, body) {
+  const dir = path.join(workDir, `ep${epNo}`)
+  mkdirSync(dir, { recursive: true })
+  const file = path.join(dir, name)
+  writeFileSync(file, body)
+  const run = spawnSync('node', [linter, file, '--profile', 'podcast'], { encoding: 'utf8' })
+  return { status: run.status, out: `${run.stdout}${run.stderr}` }
+}
+
+// (a) 族 11 詞：R7 定案的封閉清單，少一詞＝mutation 殺手（M2/M3/M4 同型）。
+const DIRECTIVE_A_PHRASES = [
+  '不建議大家', '不建議你們', '希望大家不要', '希望大家少', '希望大家別',
+  '勸大家不要', '勸大家別', '建議大家不要', '建議大家別', '建議你們不要', '建議你們別',
+]
+
+for (const phrase of DIRECTIVE_A_PHRASES) {
+  test(`NO-DIRECTIVE · (a) 族逐詞紅 · ${phrase}`, () => {
+    const r = lintDraft(47, `我覺得${phrase}進場。`)
+    assert.equal(directiveErrors(r.out).length, 1, r.out)
+    assert.notEqual(r.status, 0, r.out)
+  })
+}
+
+test('NO-DIRECTIVE · (a) 永不豁免：「我說／我的結論是」錨點也紅（R-7／F18 齒痕）', () => {
+  // 拔掉「永不豁免」（給 (a) 套任何 retro／引述邏輯）這三支會轉綠。
+  for (const body of [
+    '我說建議大家不要買。',           // Codex R6 fixture R-7 原句
+    '所以我的結論是建議大家不要追。', // F18
+    '我上週說過，希望大家不要太多動作。',
+  ]) {
+    const r = lintDraft(47, body)
+    assert.equal(directiveErrors(r.out).length, 1, `${body}\n${r.out}`)
+  }
+})
+
+test('NO-DIRECTIVE · sinceEp=47：EP46 不回溯、EP47 才判', () => {
+  assert.deepEqual(directiveErrors(lintDraft(46, '建議大家不要追。').out), [], 'EP46 應不判')
+  assert.equal(directiveErrors(lintDraft(47, '建議大家不要追。').out).length, 1, 'EP47 應判')
+})
+
+test('NO-DIRECTIVE · draft lint-ignore 區塊排除', () => {
+  const r = lintDraft(47, '<!-- lint-ignore-start -->\n建議大家不要買。\n<!-- lint-ignore-end -->')
+  assert.deepEqual(directiveErrors(r.out), [], r.out)
+})
+
+test('NO-DIRECTIVE · 卡面也命中（profile=card）', () => {
+  const r = lint('directive-card.html', '<div>補充一句：不建議大家追高。</div>\n')
+  assert.equal(directiveErrors(r.out).length, 1, r.out)
+})
+
+test('NO-DIRECTIVE · 逐字稿 cue 命中帶行號與時間戳（ep38:99 形狀）', () => {
+  const body = '# EP47 逐字稿\n\n[18:29] 奎叔：第二個，籌碼已經進去、但價格已經開始噴了，建議大家不要再追。\n'
+  const r = lintTranscript(47, 'ep47-逐字稿.md', body)
+  const errs = directiveErrors(r.out)
+  assert.equal(errs.length, 1, r.out)
+  assert.match(errs[0], /ep47-逐字稿\.md:3: \[NO-DIRECTIVE\] @18:29 「建議大家不要」/, r.out)
+})
+
+test('NO-DIRECTIVE · 片語切在相鄰 cue 仍要抓到（utterance 重建 · ep42:49 真例形狀）', () => {
+  // ep42:49 的口語是「…但是我一個限制就是希望大家不要選超過五十檔股票」；
+  // 逐行掃只看到「希望大家」與「不要選…」各一行＝綠。拔掉 stream 串接這支轉綠。
+  const body = [
+    '[02:38] 當然費用不會很貴',
+    '[02:40] 但是我一個限制就是',
+    '[02:40] 希望大家',
+    '[02:41] 不要選超過五十檔股票',
+  ].join('\n') + '\n'
+  const r = lintTranscript(47, 'ep47-逐字稿.md', body)
+  const errs = directiveErrors(r.out)
+  assert.equal(errs.length, 1, r.out)
+  assert.match(errs[0], /:3: \[NO-DIRECTIVE\] @02:40/, r.out) // 報片語起始 cue
+})
+
+test('NO-DIRECTIVE · SRT 跨 cue stream 重建（R7 S-6 fixture 同形）', () => {
+  const srt = [
+    '45', '00:02:38,000 --> 00:02:40,000', '希望大家', '',
+    '46', '00:02:41,000 --> 00:02:43,000', '不要選超過五十檔股票', '',
+  ].join('\n')
+  const r = lintTranscript(47, 'EP47.srt', srt)
+  assert.equal(directiveErrors(r.out).length, 1, r.out)
+})
+
+test('NO-DIRECTIVE · SRT 單 cue 也命中', () => {
+  const srt = ['12', '00:13:38,000 --> 00:13:42,000', '所以我覺得這一個也不建議大家進場', ''].join('\n')
+  const r = lintTranscript(47, 'EP47.srt', srt)
+  assert.equal(directiveErrors(r.out).length, 1, r.out)
+})
+
+test('NO-DIRECTIVE · 裸文字行逐字稿格式（同音檔 .txt duplicate）', () => {
+  const body = '大家好,歡迎收聽韭菜之聲。\n所以我覺得這一個也不建議大家就是OK\n進場這樣\n'
+  const r = lintTranscript(47, 'ep47.逐字稿.txt', body)
+  assert.equal(directiveErrors(r.out).length, 1, r.out)
+})
+
+test('NO-DIRECTIVE · 換講者不得誤接（來賓界線 · ep31 有來賓格式）', () => {
+  // 拔掉「換講者插句點」這支會把兩句接成「建議大家不要恐慌」而轉紅。
+  const body = [
+    '[08:57] Tesla: 我的想法是，建議大家',
+    '[09:10] 奎叔: 不要恐慌，這只是換投手。',
+  ].join('\n') + '\n'
+  const r = lintTranscript(47, 'ep47-逐字稿.md', body)
+  assert.deepEqual(directiveErrors(r.out), [], r.out)
+})
+
+test('NO-DIRECTIVE · 〔編者註解〕不是語音，剔除後仍按語音流命中（ep38/39 格式）', () => {
+  // 拔〔…〕剔除這支轉綠——註解把「希望大家」與「不要」隔開。
+  const body = '[10:00] 奎叔：希望大家〔編註：此處停頓〕不要追高。\n'
+  const r = lintTranscript(47, 'ep47-逐字稿.md', body)
+  assert.equal(directiveErrors(r.out).length, 1, r.out)
+})
+
+test('NO-DIRECTIVE · 逐字稿 lint-ignore 區塊排除（R7 S-2 契約）', () => {
+  const body = '<!-- lint-ignore-start -->\n[10:00] 建議大家不要買。\n<!-- lint-ignore-end -->\n[10:05] 後面正常。\n'
+  const r = lintTranscript(47, 'ep47-逐字稿.md', body)
+  assert.deepEqual(directiveErrors(r.out), [], r.out)
+})
+
+test('NO-DIRECTIVE · 逐字稿是忠實紀錄：風格規則與免責次數不適用', () => {
+  // 破折號、框架開場詞在逐字稿裡是既成事實；缺「非投資建議」也不是逐字稿的責任。
+  // 拔掉逐行迴圈與免責的 transcript skip，這支會紅（＝誤紅齒痕）。
+  const body = '[00:01] 開場——先講一個故事。\n[00:05] 坦白講，今天盤面很亂。\n'
+  const r = lintTranscript(47, 'ep47-逐字稿.md', body)
+  assert.equal(r.status, 0, r.out)
+})
+
+test('NO-DIRECTIVE · 歷史集逐字稿不回溯（ep42 事故句是紀錄不是待修項）', () => {
+  const body = '[02:41] 希望大家不要選超過50只股票\n'
+  const r = lintTranscript(42, 'ep42-逐字稿.md', body)
+  assert.deepEqual(directiveErrors(r.out), [], r.out)
+  assert.equal(r.status, 0, r.out)
+})
+
+// ---------------------------------------------------------------------------
+// §13.5B 句首「說白了／說穿了」（human-writing #7 繁體化 · sinceEp=47）
+//
+// 只抓句首（行首或 。！？ 之後）：ep32/draft.md:45/:57 的句中「說穿了」是
+// 材料後的口語轉譯（Codex R2 反例），不得紅。「先說結論」規則 10 已涵蓋。
+// 校準（ep31-46 全語料）：寬形狀僅 ep32:45/:57 兩處、逐條判定皆為該反例型；
+// 句首形狀零命中——本規則是族譜圍欄（防範未來），不是清存量。
+// ---------------------------------------------------------------------------
+
+const frameErrors = (out) => out.split('\n').filter((l) => l.includes('[§13.5B框架開場]'))
+
+test('§13.5B · 句首「說白了／說穿了」紅（行首與句號後都算句首）', () => {
+  for (const body of [
+    '說白了，這就是換投手。',
+    '先講數字。說穿了，就是籌碼在換手。',
+    '**說白了**，就是這麼一回事。',
+  ]) {
+    const r = lintDraft(47, body)
+    assert.equal(frameErrors(r.out).length, 1, `${body}\n${r.out}`)
+  }
+})
+
+test('§13.5B · 句中口語轉譯不紅（ep32:45/:57 反例形狀）', () => {
+  // 把句首限制拔掉（改純 token 匹配）這兩支轉紅——Codex R2 反對的就是那個形狀。
+  for (const body of [
+    '到這邊先打個錨：這禮拜的盤說穿了，就是外資趁外面點的這把火，有計畫地把貨換手出去。',
+    '基金每到季底有個習慣，會把自己手上重倉的股票拉一下，說穿了就是讓帳面好看。',
+  ]) {
+    const r = lintDraft(47, body)
+    assert.deepEqual(frameErrors(r.out), [], `${body}\n${r.out}`)
+  }
+})
+
+test('§13.5B · sinceEp=47：EP46 不回溯、EP47 才判', () => {
+  assert.deepEqual(frameErrors(lintDraft(46, '說白了，這就是換投手。').out), [], 'EP46 應不判')
+  assert.equal(frameErrors(lintDraft(47, '說白了，這就是換投手。').out).length, 1, 'EP47 應判')
+})

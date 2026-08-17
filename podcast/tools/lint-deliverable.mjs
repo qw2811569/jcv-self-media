@@ -119,6 +119,21 @@ const FAN_RE =
 const FAN_WINDOW = 200; // inclusive：相距剛好 200 仍 fail（EP31:53→55 是壓線真例）
 const SINCE_FAN_STACK = 47; // 落地後第一集；不得沿用 SINCE_NEW_VOICE_RULES = 40
 
+// ---- 2026-08-17 human-writing 整合輪（Brief B；三方八輪對抗後定案）-----------------
+// 裁決表與校準證據：podcast/gates/NO-DIRECTIVE-closure.md ＋ .tmp impl-B 報告。
+// 同批提議的四條詞形禁令裡，#2 三項排比／#4 名詞化／#8 洞察路標經 ep31-46 全語料
+// 校準後**不做**（#2 三種形狀的命中全是合法內容枚舉；#4/#8 寬形狀命中為零）。
+// 進 runner 的只有兩條：§13.5B 句首「說白了／說穿了」與 NO-DIRECTIVE (a) 勸導族。
+const SINCE_HUMAN_WRITING_RULES = 47; // 落地後第一集；不得沿用 SINCE_NEW_VOICE_RULES = 40
+// NO-DIRECTIVE (a) 勸導族：exact phrase，**永不豁免**（不套任何 retro／引述邏輯——
+// R8 定案：(b)(c) 分支退役走 VOICE-05，(a) 是唯一留下的 hard gate）。
+const DIRECTIVE_A_RE = /不建議大家|不建議你們|希望大家不要|希望大家少|希望大家別|勸大家不要|勸大家別|建議大家不要|建議大家別|建議你們不要|建議你們別/;
+// 逐字稿／SRT＝忠實紀錄面：語氣／標點／防衛詞等風格規則不適用（對忠實紀錄套風格
+// 規則只會產生修不掉的紅燈，或逼人改寫紀錄）。它們只跑 NO-DIRECTIVE——
+// 命令句是 speech-act 禁令，任何載體都禁，而 EP42 的四處事故句全在逐字稿不在 draft。
+const isTranscriptSurface = (file) =>
+  /\.srt$/i.test(file) || (/逐字稿/.test(path.basename(file)) && /\.(?:md|txt)$/.test(file));
+
 // 距離口徑：normalized visible text。所有 Unicode 空白與 Markdown syntax 在計數前移除。
 // EP31:53→55 是壓線案——兩個 match 之間有 12 個 `*`（6 組 `**` bold delimiter），
 // 保留 marker 距離會變 212 而錯翻 PASS。這個 fixture 進測試就是為了釘住這條。
@@ -169,8 +184,16 @@ const nonBroadcastHeadings = loadNonBroadcastHeadings();
 const banned = loadBannedMetaphors().filter((e) => !allow.has(e.term));
 const findings = [];
 let disclaimerTotal = 0;
+// 有沒有任何「錄前交付面」（draft／title／卡／報）被掃。逐字稿單獨送進來時
+//（check-all 的逐字稿 lint 就是單獨送），免責次數規則不該適用——
+// 逐字稿是 ASR 紀錄，「非投資建議」有沒有被念出來不是這份檔的責任。
+let primarySurfaceSeen = false;
 
 for (const file of files) {
+  // 忠實紀錄面（逐字稿／SRT）不走逐行風格規則；NO-DIRECTIVE 在專屬段落用
+  // utterance 重建掃它（見 9.6）。
+  if (isTranscriptSurface(file)) continue;
+  primarySurfaceSeen = true;
   // 從路徑推集號（ep39/draft.md → 39）。推不出來就當最新集，所有規則都跑。
   const epMatch = file.match(/\bep(\d+)\b/i);
   const episodeNo = epMatch ? Number(epMatch[1]) : null;
@@ -335,6 +358,22 @@ for (const file of files) {
     // 「我們來看下一張」這種共同推演引導語仍可用，所以只抓「我們 ＋ 判斷動詞」。
     const weJudge = line.match(/我們(?:卻|才|就|都|本來|當初|上次|上週|這週|一直)?(?:說|判|看成|以為|漏看|點名|叫大家|認為|抓到|錯過)/);
     if (weJudge) at('§4.1人稱', `${weJudge[0]} — 判斷是誰下的就是誰扛，改「我」`);
+
+    // ---- 2026-08-17 human-writing 整合輪新增（sinceEp=47）--------------------
+    if (ruleActive(SINCE_HUMAN_WRITING_RULES)) {
+      // 17. NO-DIRECTIVE (a) 勸導族（voice §9 不命令 · R8 定案唯一的 hard 分支）
+      // 錄前交付面（draft／title／卡／報）逐行掃；逐字稿／SRT 在 9.6 用 utterance 重建掃。
+      // **永不豁免**：不接任何 retro／引述邏輯——「我說建議大家不要買」也紅（R6 fixture R-7）。
+      const directive = line.match(DIRECTIVE_A_RE);
+      if (directive) at('NO-DIRECTIVE', `「${directive[0]}」— (a) 勸導族：對聽眾的指令句任何載體都禁，永不豁免（voice §9）`);
+
+      // 18. §13.5B 句首「說白了／說穿了」框架開場詞（規則 10 同族補齊）
+      // 只抓**句首**（行首或 。！？ 之後）：句中「這禮拜的盤說穿了，就是…」是
+      // 材料後的口語轉譯，合法——ep32/draft.md:45/:57 是 Codex R2 點名的反例，
+      // 測試釘住它不得紅。「先說結論」規則 10 已涵蓋，不重複收。
+      const spoken = line.match(/(?:^|[。！？!?])[\s*_>：-]*?(?:說白了|說穿了)/);
+      if (spoken) at('§13.5B框架開場', spoken[0].match(/說白了|說穿了/)[0]);
+    }
     }  // ← ruleActive(SINCE_NEW_VOICE_RULES) 區塊結束
 
     disclaimerTotal += (line.match(/非投資建議/g) || []).length;
@@ -342,7 +381,8 @@ for (const file of files) {
 }
 
 // 9. 免責次數（profile 級規則）
-if (profile === 'podcast') {
+// primarySurfaceSeen：只送逐字稿／SRT 進來時不驗（見宣告處說明）。
+if (profile === 'podcast' && primarySurfaceSeen) {
   if (disclaimerTotal === 0) findings.push(`(全檔): [免責] 口播稿缺「非投資建議」收尾`);
   if (disclaimerTotal > 1) findings.push(`(全檔): [免責] 「非投資建議」出現 ${disclaimerTotal} 次——收尾一次即可（voice §13 少防衛）`);
 } else if (profile === 'card') {
@@ -389,6 +429,107 @@ if (profile === 'podcast') {
           );
         }
       }
+    }
+  }
+}
+
+// 9.6 NO-DIRECTIVE (a)：逐字稿／SRT 的 utterance 重建掃描（voice §9 · sinceEp=47）
+//
+// 為什麼不能逐行掃：四處事故句裡 ep42:49 的口語是「…但是我一個限制就是希望大家
+// 不要選超過五十檔股票」，ASR 把「希望大家」與「不要選…」切在相鄰 cue——
+// 逐行掃是綠的。所以先把 cue 重建成 utterance stream 再 match（R7 probe 的
+// stream 層移植；corpus 上無跨 cue 實例，能力由 fixture 證明）。
+//
+// 兩種格式（ep31-46 實測）：
+//  - `[02:41] text`／`[17:43] 奎叔：text`：一行一 cue，可帶講者標記（ep31 有來賓）。
+//  - 無時間戳的裸文字行（同音檔 .txt duplicate）：每行當一個 cue。
+// 講者標記不同時在 stream 插入「。」分隔——來賓與主持人的話不得跨講者接成
+// 一句（否則「來賓：…建議大家」＋「奎叔：不要慌」會被誤接成指令）。
+// 〔…〕括號註解是編者加的，不是語音，重建前剔除（ep38/ep39 格式）。
+function parseTranscriptUtterances(rawText) {
+  const lines = rawText.split('\n');
+  // 與逐行規則同一套排除：lint-ignore、HTML 註解、code fence、heading（舞台指示）。
+  let ignoring = false;
+  let inComment = false;
+  let fenced = false;
+  const blanked = lines.map((line) => {
+    if (line.includes('lint-ignore-start')) { ignoring = true; return ''; }
+    if (line.includes('lint-ignore-end')) { ignoring = false; return ''; }
+    if (ignoring) return '';
+    if (/^\s*```/.test(line)) { fenced = !fenced; return ''; }
+    if (fenced) return '';
+    const opened = line.includes('<!--');
+    const closed = line.includes('-->');
+    if (inComment) { if (closed) inComment = false; return ''; }
+    if (opened && !closed) { inComment = true; return ''; }
+    if (opened && closed) return '';
+    if (/^#{1,6}\s/.test(line)) return '';
+    return line;
+  });
+  const cues = [];
+  // 有 [ts] cue 行的檔：非 cue 行是 metadata（標題候選、引言區塊），跳過。
+  // 整檔都沒有 cue 行（同音檔 .txt duplicate）：每個非空行當一個 cue。
+  const hasCueLines = blanked.some((l) => /^\[\d{1,2}:\d{2}/.test(l));
+  blanked.forEach((line, i) => {
+    const m = line.match(/^\[(\d{1,2}:\d{2}(?::\d{2})?)\]\s*(.*)$/);
+    if (!m && hasCueLines) return;
+    if (!m && !line.trim()) return;
+    const ts = m ? m[1] : null;
+    let rest = m ? m[2] : line;
+    let speaker = '';
+    const sp = rest.match(/^([^：:\n[\]]{1,8})[：:]\s*/);
+    if (sp) { speaker = sp[1].trim(); rest = rest.slice(sp[0].length); }
+    rest = rest.replace(/〔[^〕]*〕/g, '').trim();
+    if (rest) cues.push({ lineNo: i + 1, ts, speaker, text: rest });
+  });
+  return cues;
+}
+
+function parseSrtUtterances(rawText) {
+  const cues = [];
+  let cur = null;
+  rawText.split('\n').forEach((line, i) => {
+    const l = line.trim();
+    if (l === '') { if (cur && cur.text) cues.push(cur); cur = null; return; }
+    if (/^\d+$/.test(l)) { if (cur && cur.text) cues.push(cur); cur = { lineNo: i + 1, ts: null, speaker: '', text: '' }; return; }
+    if (/-->/.test(l)) return;
+    if (cur) cur.text += l;
+    else cur = { lineNo: i + 1, ts: null, speaker: '', text: l };
+  });
+  if (cur && cur.text) cues.push(cur);
+  return cues;
+}
+
+if (profile === 'podcast') {
+  const DIRECTIVE_A_GLOBAL = new RegExp(DIRECTIVE_A_RE.source, 'g');
+  for (const file of files) {
+    if (!isTranscriptSurface(file)) continue;
+    const epMatch = file.match(/\bep(\d+)\b/i);
+    const episodeNo = epMatch ? Number(epMatch[1]) : null;
+    if (episodeNo !== null && episodeNo < SINCE_HUMAN_WRITING_RULES) continue;
+
+    const cues = /\.srt$/i.test(file)
+      ? parseSrtUtterances(readFileSync(file, 'utf8'))
+      : parseTranscriptUtterances(readFileSync(file, 'utf8'));
+    // utterance 重建：cue 串接成 stream；換講者插「。」防跨講者誤接。
+    let stream = '';
+    const starts = [];
+    let prevSpeaker = null;
+    for (const c of cues) {
+      if (prevSpeaker && c.speaker && c.speaker !== prevSpeaker) stream += '。';
+      starts.push({ at: stream.length, lineNo: c.lineNo, ts: c.ts });
+      stream += c.text;
+      if (c.speaker) prevSpeaker = c.speaker;
+    }
+    for (const m of stream.matchAll(DIRECTIVE_A_GLOBAL)) {
+      let cue = starts[0];
+      for (let i = starts.length - 1; i >= 0; i -= 1) {
+        if (starts[i].at <= m.index) { cue = starts[i]; break; }
+      }
+      const at = cue.ts ? ` @${cue.ts}` : '';
+      findings.push(
+        `${file}:${cue.lineNo}: [NO-DIRECTIVE]${at} 「${m[0]}」— (a) 勸導族：對聽眾的指令句任何載體都禁，永不豁免（voice §9）。逐字稿是既成事實，紅燈＝記進 recording-corrections，不是改紀錄`,
+      );
     }
   }
 }
@@ -500,6 +641,7 @@ if (profile === 'card') {
 }
 
 for (const file of files) {
+  if (isTranscriptSurface(file)) continue; // 忠實紀錄面不套風格規則（同逐行迴圈）
   const text = readFileSync(file, 'utf8');
   for (const [re, why] of KNOWN_UNREADABLE) {
     const m = text.match(re);
