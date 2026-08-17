@@ -79,12 +79,13 @@ function createCase(name, {
   includeMarketPack,
   includeSectorBoard,
   includeReturnBasisConfig = true,
+  epArg = 'ep39',
   omitStubs = [],
   failingStubs = [],
 }) {
   const podcastDir = path.join(scratch, name, 'podcast')
   const isolatedTools = path.join(podcastDir, 'tools')
-  const episodeDir = path.join(podcastDir, 'ep39')
+  const episodeDir = path.join(podcastDir, epArg)
   mkdirSync(isolatedTools, { recursive: true })
   mkdirSync(episodeDir, { recursive: true })
 
@@ -92,7 +93,9 @@ function createCase(name, {
     path.join(isolatedTools, 'ep-deliverables.check-all.mjs'),
     readFileSync(checkAllSource, 'utf8'),
   )
-  for (const [script] of EXPECTED_WED_INVOCATIONS) {
+  const stubScripts = new Set(EXPECTED_WED_INVOCATIONS.map(([script]) => script))
+  if (Number(epArg.replace(/\D/gu, '')) >= 42) stubScripts.add('check-holdings-signoff.mjs')
+  for (const script of stubScripts) {
     if (omitStubs.includes(script)) continue
     writeFileSync(path.join(isolatedTools, script), stubSource(script, {
       fail: failingStubs.includes(script),
@@ -115,14 +118,14 @@ function createCase(name, {
 
   const callLog = path.join(scratch, name, 'calls.jsonl')
   writeFileSync(callLog, '')
-  return { podcastDir, isolatedTools, callLog }
+  return { podcastDir, isolatedTools, callLog, epArg }
 }
 
-function runWedCase(name, options) {
-  const { podcastDir, isolatedTools, callLog } = createCase(name, options)
+function runWedCase(name, options, extraArgs = []) {
+  const { podcastDir, isolatedTools, callLog, epArg } = createCase(name, options)
   const result = spawnSync(
     process.execPath,
-    [path.join(isolatedTools, 'ep-deliverables.check-all.mjs'), 'ep39', '--slot', 'wed'],
+    [path.join(isolatedTools, 'ep-deliverables.check-all.mjs'), epArg, '--slot', 'wed', ...extraArgs],
     {
       // 刻意從 podcastDir **外面**啟動。從裡面啟動的話，child 就算沒被 chdir 也會
       // 剛好在對的地方，production 的 `cwd: podcastDir` 被拿掉時測試不會紅。
@@ -157,6 +160,50 @@ test('三個 artifact 都在時全過，且逐項呼叫的工具與 argv 都對'
   assert.deepEqual(result.calls, EXPECTED_WED_INVOCATIONS)
   // 每一支 child 都必須在 podcastDir 下跑。相對路徑 argv（ep39/draft.md）全靠這個。
   assert.deepEqual(result.cwds, ['<POD>'])
+})
+
+test('EP46 與 EP47 都預設 Audience/Tone final handoff；錄音前必須明示 brief', () => {
+  for (const epArg of ['ep46', 'ep47']) {
+    const final = runWedCase(`${epArg}-default-handoff`, {
+      includeMarketPack: true,
+      includeSectorBoard: true,
+      epArg,
+    })
+    assert.equal(final.status, 0, final.all)
+    assert.deepEqual(
+      final.calls.find(([script]) => script === 'check-audience-tone.mjs'),
+      ['check-audience-tone.mjs', epArg, '--phase', 'handoff'],
+    )
+  }
+
+  const preRecord = runWedCase('ep47-explicit-brief', {
+    includeMarketPack: true,
+    includeSectorBoard: true,
+    epArg: 'ep47',
+  }, ['--audience-phase', 'brief'])
+  assert.equal(preRecord.status, 0, preRecord.all)
+  assert.deepEqual(
+    preRecord.calls.find(([script]) => script === 'check-audience-tone.mjs'),
+    ['check-audience-tone.mjs', 'ep47', '--phase', 'brief'],
+  )
+})
+
+test('aggregate 拒絕未知、缺值或非法 audience phase 參數', () => {
+  const cases = [
+    ['unknown', ['--unknown']],
+    ['missing', ['--audience-phase']],
+    ['invalid', ['--audience-phase', 'auto']],
+  ]
+  for (const [name, extraArgs] of cases) {
+    const result = runWedCase('invalid-args-' + name, {
+      includeMarketPack: true,
+      includeSectorBoard: true,
+      epArg: 'ep47',
+    }, extraArgs)
+    assert.equal(result.status, 2, result.all)
+    assert.match(result.all, /用法：.*--audience-phase brief\|handoff/)
+    assert.deepEqual(result.calls, [])
+  }
 })
 
 test('child gate 存在但執行失敗時要判紅，並把它的輸出帶出來', () => {

@@ -36,6 +36,7 @@ function write(relativeDir, relativeFile, value) {
 function draftFor(n, slot) {
   const nextDay = slot === 'wed' ? '五' : '三'
   const nextPrefix = slot === 'fri' ? '下' : ''
+  const secondSegment = slot === 'fri' ? '開獎與下週趨勢' : '追蹤名單與專題'
   return `# ${episodeToken(n)} · 第一段 大盤週報
 
 各位好，歡迎收聽韭菜之聲，我是奎叔。
@@ -44,7 +45,7 @@ function draftFor(n, slot) {
 第一段內容至少二十個字，確保短影音不是只有起訖標記的空氣段落。
 ## 這裡結束
 
-# ${episodeToken(n)} · 第二段 主題
+# ${episodeToken(n)} · 第二段 ${secondSegment}
 
 ## 🎬 短影片 #2｜標題「第二支」｜約 60 秒｜
 第二段內容至少二十個字，確保短影音不是只有起訖標記的空氣段落。
@@ -124,7 +125,16 @@ function createEpisode(n, slot) {
     Object.values(artifacts.friday_carousel).forEach((file) => write(epDir, file, cardPng(file)))
   }
 
-  const manifest = { schema_version: 1, episode: n, slot, artifacts }
+  const template = JSON.parse(
+    readFileSync(path.join(toolsDir, `ep-deliverables.${slot}.template.json`), 'utf8'),
+  )
+  const manifest = {
+    schema_version: 1,
+    episode: n,
+    slot,
+    artifacts,
+    segment_contract: structuredClone(template.segment_contract),
+  }
   write(epDir, 'deliverables.json', `${JSON.stringify(manifest, null, 2)}\n`)
   return { epDir, manifest }
 }
@@ -313,7 +323,7 @@ test('the only disclaimer must sit immediately before the fixed outro', () => {
 test('three segments are hard structure, not optional prose', () => {
   const { epDir, manifest } = createEpisode(40, 'fri')
   const original = readFileSync(path.join(epDir, manifest.artifacts.draft), 'utf8')
-  write(epDir, manifest.artifacts.draft, original.replace('# EP40 · 第二段 主題', '# 中間主題'))
+  write(epDir, manifest.artifacts.draft, original.replace('# EP40 · 第二段 開獎與下週趨勢', '# 中間主題'))
   expectFail(run(epDir, 'fri'), /三段|第二段/)
 })
 
