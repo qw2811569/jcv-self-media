@@ -225,8 +225,16 @@ for (const file of files) {
     const llm = line.match(/Codex|Qwen|GLM|LLM|(?<!第)三方|雙簽|sign-off|對抗審查/);
     if (llm) at('LLM痕跡', llm[0]);
 
-    // 2. 尺量詞禁令（「估值三把尺」IP 專名放行）
-    const chi = line.replace(/估值三把尺/g, '');
+    // 2. 尺量詞禁令
+    //
+    // 2026-08-18 用戶：「尺這個詞就是 ai 會創的詞」「估值三把尺保留，往後不要再用就好，
+    // 已發布的就不用管了」。
+    //
+    // 所以 IP 例外從「永久放行」收成「只給舊集」：EP47 起連「估值三把尺」本身也擋。
+    // 已出貨的 61 處（EP42 圖卡、EP45 逐字稿與 Notion 上架文案…）不追改——
+    // 他已經念出去了，改名等於讓聽眾對不上。
+    const rulerExempt = episodeNo !== null && episodeNo < SINCE_HUMAN_WRITING_RULES;
+    const chi = rulerExempt ? line.replace(/估值三把尺/g, '') : line;
     const ruler = chi.match(/[一二三四五六七八九十兩\d]+把尺|檢查尺|這把尺/);
     if (ruler) at('尺量詞', ruler[0]);
 
@@ -313,6 +321,27 @@ for (const file of files) {
     const SINCE_NEW_VOICE_RULES = 40;
     const ruleActive = (sinceEp) => episodeNo === null || episodeNo >= sinceEp;
 
+    // 9.9 過程宣告（voice §13.5H · 2026-08-18 用戶點名「開獎的精神就一條，這就很 ai 啊」）
+    //
+    // 這類句子宣告「我接下來要用什麼態度／方法講」，而不是講內容。
+    // 跟規則 10 的框架開場詞同族但更廣：10 抓的是開場的「我要講了」，
+    // 這條抓的是段中任何位置的「我要用什麼方法／精神講」。
+    //
+    // 校準（ep31-46 全稿面）：命中 7 處／5 集；**逐字稿命中 0**。
+    // 這些句子只存在於我們寫的稿裡，他一次都沒念過——零誤報是結構性的，
+    // 他不講的東西不可能誤傷他的語氣。
+    //
+    // 實例驅動、不做通用偵測器（同 KNOWN_UNREADABLE 的形狀，lint:302-305 已裁）。
+    // 七處出處：ep31:33 我先把口徑講清楚 · ep36:31 開獎的精神就一條 ·
+    // ep36:81 我先把核心結論用四個數字擺出來 · ep37:17 我先把這三天發生的事講清楚 ·
+    // ep38 口播稿:14 我先把話講清楚＋免得大家傳錯 · ep38:82 口徑先講
+    if (ruleActive(SINCE_HUMAN_WRITING_RULES)) {
+      const meta = line.match(
+        /的精神就[一二三四五六七八九十\d]|精神就一條|我先把[^。\n]{0,12}(?:擺出來|講清楚|列出來)|免得(?:大家)?傳錯|口徑先講|先把話講清楚/,
+      );
+      if (meta) at('過程宣告', `${meta[0]} — 態度用結果句講，不宣告要怎麼講（voice §13.5H）`);
+    }
+
     // 10. §13.5B 框架開場詞（先宣告「我要講了」再講內容）
     if (ruleActive(SINCE_NEW_VOICE_RULES)) {
     const frame = line.match(/醜話講在前面|先講清楚|講在前面|一句話版本|坦白講|老實說|說實話|先說結論/);
@@ -381,10 +410,24 @@ for (const file of files) {
 }
 
 // 9. 免責次數（profile 級規則）
+//
+// 2026-08-18 用戶親自澄清：「免責 是因為我會放在上架 podcast 的敘述裡。」
+// 所以口播稿**不強制**念免責——十集實測他就是 0-1 次，強制只會讓 gate 每次紅。
+// 免責的家在上架文案（title-and-description.md），gate 改成驗那裡。
+//
+// 這推翻了 ep42/delivery-vs-script.md §三 的「收尾免責位置正確，保留一次」與
+// production-guideline 的 DISCLAIMER-ONCE 口播版：那兩處是從稿推的，沒問過他放哪。
+//
 // primarySurfaceSeen：只送逐字稿／SRT 進來時不驗（見宣告處說明）。
 if (profile === 'podcast' && primarySurfaceSeen) {
-  if (disclaimerTotal === 0) findings.push(`(全檔): [免責] 口播稿缺「非投資建議」收尾`);
-  if (disclaimerTotal > 1) findings.push(`(全檔): [免責] 「非投資建議」出現 ${disclaimerTotal} 次——收尾一次即可（voice §13 少防衛）`);
+  const uploadCopy = files.filter((f) => /title-and-description\.md$/.test(f));
+  if (uploadCopy.length) {
+    // 上架文案是免責的家：缺了才紅。
+    const inUpload = uploadCopy.some((f) => /非投資建議/.test(readFileSync(f, 'utf8')));
+    if (!inUpload) findings.push(`(全檔): [免責] 上架文案缺「非投資建議」——它的家在這裡，不在口播稿（用戶 2026-08-18 定）`);
+  }
+  // 口播稿零次是正常的，不判。重複才判：講兩次以上＝防衛堆疊（voice §13B）。
+  if (disclaimerTotal > 1) findings.push(`(全檔): [免責] 「非投資建議」出現 ${disclaimerTotal} 次——一次就夠（voice §13B 少防衛）`);
 } else if (profile === 'card') {
   if (disclaimerTotal === 0) findings.push(`(全檔): [免責] 圖卡缺「非投資建議」標示`);
 }

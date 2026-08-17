@@ -395,3 +395,100 @@ test('§13.5B · sinceEp=47：EP46 不回溯、EP47 才判', () => {
   assert.deepEqual(frameErrors(lintDraft(46, '說白了，這就是換投手。').out), [], 'EP46 應不判')
   assert.equal(frameErrors(lintDraft(47, '說白了，這就是換投手。').out).length, 1, 'EP47 應判')
 })
+
+// ---------------------------------------------------------------------------
+// 免責的家在上架文案，不在口播稿。
+// 用戶 2026-08-18：「免責 是因為我會放在上架 podcast 的敘述裡。」
+// 十集實測他念 0-1 次；強制口播念只會讓 gate 每次紅，訓練操作者忽略它。
+// ---------------------------------------------------------------------------
+
+const discErrors = (out) => out.split('\n').filter((l) => l.includes('[免責]'))
+
+function lintNamed(epNo, name, body) {
+  const dir = path.join(workDir, `disc-ep${epNo}`)
+  mkdirSync(dir, { recursive: true })
+  const file = path.join(dir, name)
+  writeFileSync(file, body)
+  const run = spawnSync('node', [linter, file, '--profile', 'podcast'], { encoding: 'utf8' })
+  return { status: run.status, out: `${run.stdout}${run.stderr}` }
+}
+
+test('免責 · 口播稿沒有免責是正常的，不判', () => {
+  const r = lintNamed(47, 'draft.md', '各位好，歡迎收聽韭菜之聲，我是奎叔。\n\n這禮拜金融保險最強。\n')
+  assert.deepEqual(discErrors(r.out), [], r.out)
+})
+
+test('免責 · 口播稿講兩次以上要判（防衛堆疊）', () => {
+  const r = lintNamed(47, 'draft.md', '非投資建議。\n\n中間講一段。\n\n這也是非投資建議。\n')
+  assert.equal(discErrors(r.out).length, 1, r.out)
+})
+
+test('免責 · 上架文案缺免責要判', () => {
+  const r = lintNamed(47, 'title-and-description.md', '# EP47 標題與上架文案\n\n節目描述在這裡。\n')
+  assert.equal(discErrors(r.out).length, 1, r.out)
+})
+
+test('免責 · 上架文案有免責就過', () => {
+  const r = lintNamed(47, 'title-and-description.md', '# EP47 標題與上架文案\n\n節目描述。觀念分享，非投資建議。\n')
+  assert.deepEqual(discErrors(r.out), [], r.out)
+})
+
+// ---------------------------------------------------------------------------
+// 過程宣告（voice §13.5H）。用戶 2026-08-18 點名「開獎的精神就一條，這就很 ai 啊」。
+// 校準：ep31-46 稿面 7 處／5 集，逐字稿 0 處——他從來沒念過這類句子。
+// ---------------------------------------------------------------------------
+
+const metaErrors = (out) => out.split('\n').filter((l) => l.includes('[過程宣告]'))
+
+test('過程宣告 · 六種真例逐一要抓', () => {
+  const cases = [
+    '開獎的精神就一條：命中要講，失準更要講。',
+    '籌碼我先把口徑講清楚，三大法人今天盤後才公布。',
+    '我先把核心結論用四個數字擺出來。',
+    '我先把這三天發生的事講清楚，再進十檔。',
+    '但我先把話講清楚，免得大家傳錯。',
+    '口徑先講。上市股扣加權大盤這週跌 5.92%。',
+  ]
+  for (const c of cases) {
+    assert.ok(metaErrors(lintDraft(47, c).out).length >= 1, `應判：${c}`)
+  }
+})
+
+test('過程宣告 · 講內容本身不判', () => {
+  const ok = [
+    '這禮拜四條 call，六命中四失準，有夠難看。',
+    '上市股扣加權大盤這週跌 5.92%，上櫃跌 10.95%。',
+    '我先看了一下籌碼，外資連五買。',
+  ]
+  for (const c of ok) {
+    assert.deepEqual(metaErrors(lintDraft(47, c).out), [], `不該判：${c}`)
+  }
+})
+
+test('過程宣告 · sinceEp=47：EP46 不回溯', () => {
+  const body = '開獎的精神就一條：命中要講，失準更要講。'
+  assert.deepEqual(metaErrors(lintDraft(46, body).out), [], 'EP46 應不判')
+  assert.equal(metaErrors(lintDraft(47, body).out).length, 1, 'EP47 應判')
+})
+
+// ---------------------------------------------------------------------------
+// 「尺」的 IP 例外從永久放行收成只給舊集。
+// 用戶 2026-08-18：「尺這個詞就是 ai 會創的詞」「估值三把尺保留，往後不要再用就好，
+// 已發布的就不用管了」。已出貨 61 處不追改。
+// ---------------------------------------------------------------------------
+
+const rulerErrors = (out) => out.split('\n').filter((l) => l.includes('[尺量詞]'))
+
+test('尺 · 舊集的「估值三把尺」照放行', () => {
+  assert.deepEqual(rulerErrors(lintDraft(45, '這集我們用估值三把尺來看。').out), [], 'EP45 是已出貨的 IP')
+})
+
+test('尺 · EP47 起連「估值三把尺」也擋', () => {
+  assert.equal(rulerErrors(lintDraft(47, '這集我們用估值三把尺來看。').out).length, 1, 'EP47 應判')
+})
+
+test('尺 · 一般量詞用法在新舊集都擋', () => {
+  for (const ep of [45, 47]) {
+    assert.equal(rulerErrors(lintDraft(ep, '這有四把尺可以量。').out).length, 1, `EP${ep} 應判`)
+  }
+})
