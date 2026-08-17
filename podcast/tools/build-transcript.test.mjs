@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
-import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync } from 'node:fs'
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -20,14 +20,23 @@ const copyFixture = (relativePath) => {
   cpSync(path.join(podcastDir, relativePath), target)
 }
 
-for (const relativePath of [
-  'tools/build-transcript.mjs',
-  'tools/asr-fixes.json',
-  'ep45/EP45-2026-08-12.srt',
-  'ep45/drop-cues.json',
-]) copyFixture(relativePath)
+// EP45 的原始 SRT 住在 feature branch，還沒進 main（main 目前只有 ep28-42、ep44）。
+// 這支測試釘的是「ASR 聽錯的數字會被修回稿面值」，斷言綁死真實語料
+// （728 cues、逐值出現次數），換成合成 SRT 就失去那些保證。
+// 所以 fixture 不在時 skip 並明講原因——不是靜默跳過，也不是為了過 CI 弱化斷言。
+const ep45Srt = path.join(podcastDir, 'ep45/EP45-2026-08-12.srt')
+const hasEp45 = existsSync(ep45Srt)
 
-const sourceSrt = readFileSync(path.join(workDir, 'ep45/EP45-2026-08-12.srt'), 'utf8')
+// tools 這兩份在任何分支都在，無條件複製——底下的規則測試靠它，
+// 那條在 main 上也必須跑（規則本體就是這個 PR 的內容）。
+for (const relativePath of ['tools/build-transcript.mjs', 'tools/asr-fixes.json']) copyFixture(relativePath)
+
+// ep45 語料只在 feature branch，有才複製。
+if (hasEp45) {
+  for (const relativePath of ['ep45/EP45-2026-08-12.srt', 'ep45/drop-cues.json']) copyFixture(relativePath)
+}
+
+const sourceSrt = hasEp45 ? readFileSync(path.join(workDir, 'ep45/EP45-2026-08-12.srt'), 'utf8') : ''
 const occurrenceCount = (text, needle) => text.split(needle).length - 1
 const srtSeconds = (stamp) => {
   const match = stamp.match(/^(\d{2}):(\d{2}):(\d{2}),(\d{3})$/)
@@ -35,7 +44,7 @@ const srtSeconds = (stamp) => {
   return Number(match[1]) * 3600 + Number(match[2]) * 60 + Number(match[3]) + Number(match[4]) / 1000
 }
 
-test('EP45 數字修正以實際 SRT 命中數為邊界，重建後六個 cue 都回到稿面值', () => {
+test('EP45 數字修正以實際 SRT 命中數為邊界，重建後六個 cue 都回到稿面值', { skip: hasEp45 ? false : 'ep45 語料只在 feature branch' }, () => {
   assert.deepEqual(
     ['8.43元', '30.86%', '10.08倍', '27.89倍', '3.89'].map((from) => occurrenceCount(sourceSrt, from)),
     [1, 1, 1, 1, 2],
