@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 import assert from 'node:assert/strict'
-import { mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -122,4 +122,95 @@ test('HTML 屬性裡的日期不算日期標籤', () => {
   )
   assert.deepEqual(dateErrors(r.out), [], r.out)
   assert.equal(r.status, 0, r.out)
+})
+
+// ---------------------------------------------------------------------------
+// FAN-STACK（voice §8.6 · 2026-08-17 三方定案 · sinceEp=47）
+//
+// 它只判「同一 delivery unit 內翻案句連用」，不判「這句有沒有材料托底」——
+// 後者是語意判斷，做成幾何 proxy 就會變成塞個數字即可過關的假 gate
+// （card-format-system.md:380 的 density gate 同型，同日立同日拆）。
+// ---------------------------------------------------------------------------
+
+const fanErrors = (out) => out.split('\n').filter((l) => l.includes('[FAN-STACK]'))
+
+// draft 走 podcast profile，免責只能出現一次，所以 fixture 自帶收尾。
+function lintDraft(epNo, body) {
+  const dir = path.join(workDir, `ep${epNo}`)
+  mkdirSync(dir, { recursive: true })
+  const file = path.join(dir, 'draft.md')
+  writeFileSync(file, `${body}\n\n這些是觀念分享，非投資建議。\n`)
+  const run = spawnSync('node', [linter, file, '--profile', 'podcast'], { encoding: 'utf8' })
+  return { status: run.status, out: `${run.stdout}${run.stderr}` }
+}
+
+// 兩個 pivot 都以「不是」開頭，match 起點就是字串起點，距離換算才不用扣偏移。
+const PIVOT_A = '不是降息，是升息。'
+const PIVOT_B = '不是利率本身，是另外一個數字。'
+const PIVOT_A_LEN = 9 // normalize 後長度＝兩個 match start 的距離基底
+// 填充字自己不含翻案族，也不含標點——normalize 只移除空白與 Markdown syntax。
+const filler = (n) => '零'.repeat(Math.max(0, n))
+
+test('FAN-STACK · 同段連用即紅（ep42:157→161 型）', () => {
+  const r = lintDraft(47, `${PIVOT_A}${filler(117)}${PIVOT_B}`)
+  assert.equal(fanErrors(r.out).length, 1, r.out)
+  assert.notEqual(r.status, 0, r.out)
+})
+
+test('FAN-STACK · 200 是 inclusive：剛好 200 仍紅', () => {
+  const r = lintDraft(47, `${PIVOT_A}${filler(200 - PIVOT_A_LEN)}${PIVOT_B}`)
+  assert.equal(fanErrors(r.out).length, 1, r.out)
+})
+
+test('FAN-STACK · 相距 201 放行', () => {
+  const r = lintDraft(47, `${PIVOT_A}${filler(201 - PIVOT_A_LEN)}${PIVOT_B}`)
+  assert.deepEqual(fanErrors(r.out), [], r.out)
+})
+
+// EP31:53→55 是壓線真例：兩個 match 之間有 6 組 `**` bold delimiter。
+// 若 normalization 保留 marker，距離會被灌大而錯翻 PASS。這支釘住
+// 「Markdown syntax 必須在距離計數前移除」。
+test('FAN-STACK · Markdown marker 不得灌大距離（EP31 壓線案的形狀）', () => {
+  const bare = `${PIVOT_A}${filler(200 - PIVOT_A_LEN)}${PIVOT_B}`
+  // 同樣的可見字數，但中間插入 6 組 `**`；保留 marker 會變 212 而錯翻 PASS。
+  const marked = `${PIVOT_A}${filler(100 - PIVOT_A_LEN)}**零**零**零**零${filler(89)}${PIVOT_B}`
+  assert.equal(fanErrors(lintDraft(47, bare).out).length, 1, '無 marker 版應紅')
+  assert.equal(fanErrors(lintDraft(47, marked).out).length, 1, '有 marker 版必須同判——marker 不算距離')
+})
+
+test('FAN-STACK · 跨 delivery unit 不配對（EP35 假紅消除）', () => {
+  // 標題候選 #2 與正文首句各自成 unit；normalize 距離很近，但不得配對。
+  const r = lintDraft(
+    47,
+    ['## 標題候選', '', `1. ${PIVOT_A}`, '', '## 第一段：大盤週報', '', PIVOT_B].join('\n'),
+  )
+  assert.deepEqual(fanErrors(r.out), [], r.out)
+})
+
+test('FAN-STACK · 兩個標題候選之間也不配對', () => {
+  const r = lintDraft(47, ['## 標題候選', '', `1. ${PIVOT_A}`, `2. ${PIVOT_B}`].join('\n'))
+  assert.deepEqual(fanErrors(r.out), [], r.out)
+})
+
+test('FAN-STACK · `##` 換段不 reset 正文 unit（ep42 隔兩段仍同 unit）', () => {
+  const r = lintDraft(47, [PIVOT_A, '', '## 第二段 · 上週開獎', '', PIVOT_B].join('\n'))
+  assert.equal(fanErrors(r.out).length, 1, r.out)
+})
+
+test('FAN-STACK · sinceEp=47：EP46 不回溯、EP47 才判', () => {
+  const body = `${PIVOT_A}${filler(117)}${PIVOT_B}`
+  assert.deepEqual(fanErrors(lintDraft(46, body).out), [], 'EP46 應不判')
+  assert.equal(fanErrors(lintDraft(47, body).out).length, 1, 'EP47 應判')
+})
+
+test('FAN-STACK · 單處翻案句放行（只判連用，不判有沒有材料）', () => {
+  const r = lintDraft(47, `${PIVOT_A}${filler(400)}普通句子收尾。`)
+  assert.deepEqual(fanErrors(r.out), [], r.out)
+})
+
+test('FAN-STACK · 「表面…盤面」形要抓得到（ep41:32 漏抓案）', () => {
+  // Qwen R1 的 regex 只接「其實／實際／實則」，這句用「盤面演的是」所以漏。
+  // 拔掉 `盤面` 終止詞這支就會轉綠——它是該分支的齒痕。
+  const r = lintDraft(47, `表面上大家都在等聯準會，盤面演的是亞洲科技股先跑。${filler(50)}${PIVOT_A}`)
+  assert.equal(fanErrors(r.out).length, 1, r.out)
 })
