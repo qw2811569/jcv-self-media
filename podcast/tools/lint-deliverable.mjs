@@ -96,6 +96,76 @@ function weekdayIndex(iso) {
   return dt.getUTCDay();
 }
 
+// 非口播段落標題表：動態讀 voice-profile §8.6（單一權威源，同 loadBannedMetaphors 的形狀）。
+// 未選中的標題候選／短影音候選不會被連播，跟正文串成同一個 200 字窗就是假紅
+// （EP35：draft.md:11 是標題候選 #2、:20 才是正文首句，normalized 距 59）。
+// 表上沒有的標題一律當正文——不給任意 heading 當逃生門。
+function loadNonBroadcastHeadings() {
+  const text = readFileSync(voiceProfilePath, 'utf8');
+  const line = text.split('\n').find((l) => l.includes('非口播標題:'));
+  if (!line) throw new Error('voice-profile 找不到「非口播標題:」行——§8.6 被改動，linter 需同步');
+  return line
+    .split('非口播標題:')[1]
+    .split('·')
+    .map((t) => t.trim())
+    .filter((t) => t.length >= 2);
+}
+
+// FAN-STACK 的翻案族錨點。省字版同時收全形與 ASCII comma（EP31 全文用 ASCII 標點，
+// 只收全形會讓 :53→:55 那對整個消失）；X/Y thesis 的終止詞要收「盤面」，
+// 否則 ep41/draft.md:32「表面上大家都在等聯準會，盤面演的是…」不命中。
+const FAN_RE =
+  /不是[^。！？]{1,30}而是|不是[^。！？]{1,20}[，,]是|並非[^。！？]{1,30}而是|與其說|(?:表面|看似|你以為)[^。！？]{1,40}(?:其實|實際(?:上)?|實則|盤面)/g;
+const FAN_WINDOW = 200; // inclusive：相距剛好 200 仍 fail（EP31:53→55 是壓線真例）
+const SINCE_FAN_STACK = 47; // 落地後第一集；不得沿用 SINCE_NEW_VOICE_RULES = 40
+
+// 距離口徑：normalized visible text。所有 Unicode 空白與 Markdown syntax 在計數前移除。
+// EP31:53→55 是壓線案——兩個 match 之間有 12 個 `*`（6 組 `**` bold delimiter），
+// 保留 marker 距離會變 212 而錯翻 PASS。這個 fixture 進測試就是為了釘住這條。
+function normalizeForDistance(text) {
+  return text
+    .replace(/`{1,3}[^`]*`{1,3}/g, '') // inline code
+    .replace(/\*{1,3}|_{1,3}|~~|>{1,}|#{1,6}\s|\[|\]|\(|\)/g, '')
+    .replace(/\s+/gu, '');
+}
+
+// 把稿切成 delivery unit：正文是一個連續 unit（`##` 換段不 reset——EP42:157→161 隔兩個
+// Markdown paragraph 仍算同一 unit），非口播段落各自獨立且不與正文配對，
+// 其中編號清單的每一項再各自成 unit（兩個標題候選不得互相配對）。
+function splitDeliveryUnits(rawLines, nonBroadcast) {
+  const units = [];
+  let body = [];
+  let inNonBroadcast = false;
+  let candidate = null;
+  const pushCandidate = () => {
+    if (candidate && candidate.trim()) units.push(candidate);
+    candidate = null;
+  };
+  for (const line of rawLines) {
+    const heading = line.match(/^#{1,6}\s+(.*)$/);
+    if (heading) {
+      pushCandidate();
+      inNonBroadcast = nonBroadcast.some((h) => heading[1].includes(h));
+      continue;
+    }
+    if (!inNonBroadcast) {
+      body.push(line);
+      continue;
+    }
+    // 非口播區：編號／項目符號起一個新 unit，其餘行接到目前 unit
+    if (/^\s*(?:\d+[.)]|[-*])\s/.test(line)) {
+      pushCandidate();
+      candidate = line;
+    } else if (candidate !== null) {
+      candidate += '\n' + line;
+    }
+  }
+  pushCandidate();
+  units.unshift(body.join('\n'));
+  return units;
+}
+
+const nonBroadcastHeadings = loadNonBroadcastHeadings();
 const banned = loadBannedMetaphors().filter((e) => !allow.has(e.term));
 const findings = [];
 let disclaimerTotal = 0;
@@ -277,6 +347,50 @@ if (profile === 'podcast') {
   if (disclaimerTotal > 1) findings.push(`(全檔): [免責] 「非投資建議」出現 ${disclaimerTotal} 次——收尾一次即可（voice §13 少防衛）`);
 } else if (profile === 'card') {
   if (disclaimerTotal === 0) findings.push(`(全檔): [免責] 圖卡缺「非投資建議」標示`);
+}
+
+// 9.5 FAN-STACK：同一 delivery unit 內翻案句連用（voice §8.6 · sinceEp=47）
+//
+// 它只判**連用**，不判「這句有沒有材料托底」。後者三方 2026-08-17 定案為語意判斷，
+// 立成 gate 會變成可 fake 的幾何 proxy（塞個數字就過），與 card-format-system.md:380
+// 的 density gate 同型——那條同日立同日拆。
+//
+// 校準（38 檔歷史語料，診斷用；實際 sinceEp=47 不回溯）：紅 7 檔 10 對，逐對人工判過皆真陽性、
+// 零誤報；ep44/45/46 全綠。分布健康——不是全紅（會訓練操作者忽略），不是全綠（無牙）。
+if (profile === 'podcast') {
+  for (const file of files) {
+    if (!/(?:draft|title-and-description)\.md$/.test(file)) continue;
+    const epMatch = file.match(/\bep(\d+)\b/i);
+    const episodeNo = epMatch ? Number(epMatch[1]) : null;
+    if (episodeNo !== null && episodeNo < SINCE_FAN_STACK) continue;
+
+    // 與逐行規則同一套排除：lint-ignore 區塊與 HTML 註解是內部 metadata，不會被念出來。
+    let ignoring = false;
+    const visible = readFileSync(file, 'utf8')
+      .split('\n')
+      .map((l) => {
+        if (l.includes('lint-ignore-start')) { ignoring = true; return ''; }
+        if (l.includes('lint-ignore-end')) { ignoring = false; return ''; }
+        if (ignoring) return '';
+        if (l.includes('<!--') && l.includes('-->')) return '';
+        return l;
+      });
+
+    for (const unit of splitDeliveryUnits(visible, nonBroadcastHeadings)) {
+      const text = normalizeForDistance(unit);
+      FAN_RE.lastIndex = 0;
+      const starts = [...text.matchAll(FAN_RE)].map((m) => ({ at: m.index, hit: m[0] }));
+      for (let i = 0; i + 1 < starts.length; i += 1) {
+        const gap = starts[i + 1].at - starts[i].at;
+        if (gap <= FAN_WINDOW) {
+          findings.push(
+            `${file}: [FAN-STACK] 翻案句連用，相距 ${gap} 字（上限 ${FAN_WINDOW}）：` +
+              `「${starts[i].hit}」→「${starts[i + 1].hit}」——同段只留一句，第二處改成正面陳述（voice §8.6）`,
+          );
+        }
+      }
+    }
+  }
 }
 
 // 10. 已知的「台灣人看不懂」句式（regression guard·非偵測器）
