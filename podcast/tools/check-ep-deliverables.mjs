@@ -249,7 +249,13 @@ function validateDraft(text) {
     bad('draft 缺固定開場詞')
   } else ok('draft 固定開場詞')
 
-  const nextDay = slot === 'wed' ? '五' : '三'
+  // 改期／補播集的下一個正常時段由 exception.next_normal_slot 決定，不能從 slot 直推。
+  // exception 原本只被驗格式、從來沒有人讀它——EP46 排在 8/14(fri) 沒錄，改 8/19(wed) 錄並發布，
+  // 下一集回到 8/21(fri)，收尾就該說「星期五見」。純看 slot 會逼稿講錯下集日期。
+  const nextNormalSlot = manifest?.exception?.next_normal_slot
+  const nextDay = nextNormalSlot
+    ? (/wed/i.test(String(nextNormalSlot)) ? '三' : '五')
+    : slot === 'wed' ? '五' : '三'
   const outro = new RegExp(
     `^韭菜之聲[，,]\\s*祝大家買進就漲停[，,]\\s*賣出就跌停[。.]?\\s*我是奎叔[，,]\\s*(?:下)?星期${nextDay}見[。.]?$`
   )

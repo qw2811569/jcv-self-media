@@ -1,0 +1,102 @@
+{
+ "_comment": "EP46 目標價系列卡面資料 · 全部數字取自 ep46/research.md §4（2026-08-14 研究包，含來源連結）。卡面只准從這裡取值。",
+ "series": "EP46-目標價",
+ "data_subject": "stocks",
+ "as_of": "2026-07-23",
+ "as_of_note": "卡上最新市場資料日＝國巨案媒體報導與收盤日；準確度兩研究為歷史統計",
+ "stocks": [
+  {
+   "name": "國巨",
+   "code": "2327"
+  },
+  {
+   "name": "台積電",
+   "code": "2330"
+  }
+ ],
+ "yageo_case": {
+  "report_date": "2026-07-23",
+  "broker": "摩根士丹利",
+  "target_from": 1515,
+  "target_to": 1465,
+  "cut": 50,
+  "rating": "增持（維持）",
+  "eps_revision": "三年 EPS 估計下修 2% 到 3%",
+  "bear_case": 685,
+  "close": 696,
+  "cut_pct": 3.3,
+  "_note_cut_pct": "衍生判讀值：cut ÷ target_from = 50 ÷ 1,515 = 3.3003…%，四捨五入一位小數得 3.3%。卡面用它跟 premium_pct 110.5% 對照：調降幅度很小，目標價卻仍遠高於收盤",
+  "premium_pct": 110.5,
+  "multiple_of_close": 2.1,
+  "source": "聯合新聞網 2026-07-23 14:03 報導（udn.com/news/story/12806/9646359）；收盤價為當日官方收盤",
+  "_note": "僅取得媒體報導時間，卡面一律寫「媒體報導」，不稱原始報告交付時間"
+ },
+ "tsmc_case": {
+  "report_date": "2026-07-17",
+  "event": "台積電法說後同一天",
+  "macquarie": {
+   "broker": "麥格理",
+   "target_to": 4200,
+   "revision": "三年獲利預估上調 12%、23%、24%",
+   "source": "經濟日報 2026-07-17 報導（money.udn.com/money/amp/story/5607/9632998）",
+   "rating": "優於大盤（重申）"
+  },
+  "asian_bank": {
+   "broker": "另一家亞系外資",
+   "source_identity_status": "unidentified_in_source",
+   "source_identity_note": "東森財經新聞原報導未列出機構名稱",
+   "target_from": 2808,
+   "target_to": 2700,
+   "eps_revision": "2026 年 EPS 上調 4%、2027 年上調 0%",
+   "pe_from": 24,
+   "pe_to": 22,
+   "source": "東森財經新聞 2026-07-17 報導（fnc.ebc.net.tw/fncnews/stock/214569）",
+   "rating_to": "中立（由較正面評等調降）",
+   "identity_search_log": "2026-08-19 重查：信傳媒／今周刊／經濟日報／鉅亨網具名的券商全部調升或維持；唯一調降的這家，東森財經與 Yahoo 標題皆寫「一家亞系外資」不具名，國際媒體亦無報導。結論＝台媒對降評方系統性不具名，非查詢能力不足。卡面採「某亞系外資」並把不具名本身當內容，禁止補一個查不到出處的名字。"
+  },
+  "cross": {
+   "pe_cut_pct": 8.3,
+   "_note_pe_cut_pct": "衍生判讀值：目標本益比砍幅 (pe_from − pe_to) ÷ pe_from = (24 − 22) ÷ 24 = 8.333…%，四捨五入一位小數得 8.3%（Node 實算 Math.round((24-22)/24*1000)/10）。右欄原句只列「24 倍降到 22 倍」；8.3% 是把同一欄兩個倍數換算成相對砍幅後才有的判讀，不重複原句",
+   "spread_yuan": 1500,
+   "_note": "衍生比較：4,200 − 2,700 = 1,500，同一天兩份報告目標價差距"
+  }
+ },
+ "accuracy": {
+  "study_2024": {
+   "name": "Lee、Hsieh、Miao（2024，台灣同行評審研究）",
+   "direction_hit_pct": 54,
+   "abs_error_pct": 24.8,
+   "upward_bias_pct": 9.4,
+   "experienced_teams": "過去對同產業、同公司有經驗的券商較準；不是資訊壟斷的券商較準"
+  },
+  "study_2013": {
+   "name": "2013 年台灣研究",
+   "reports": 11446,
+   "hit_within_year": "不到一半",
+   "rating_note": "評等越正面，目標通常越樂觀，達標率反而更低"
+  }
+ },
+ "four_questions": [
+  {
+   "q": "拿什麼獲利算？",
+   "a": "哪一年的 EPS。如果上修，是公司公布的新數字，還是分析師自己的假設。"
+  },
+  {
+   "q": "願意給幾倍？",
+   "a": "同樣 1 元獲利，給 20 倍跟給 30 倍，目標差一大截。倍數反映的是成長跟風險。"
+  },
+  {
+   "q": "報告還新不新？",
+   "a": "目標價不會自己更新。出了新財報、匯率或原料大變，舊數字就要重算。"
+  },
+  {
+   "q": "有沒有利害關係？",
+   "a": "承銷、權證、持股，完整報告的揭露欄會寫。我自己是看完揭露，才決定給這份報告多少重量。"
+  }
+ ],
+ "thesis": {
+  "must_say_1": "目標價有資訊，但不是密碼。",
+  "must_say_2": "要查的是假設、時間跟誰在交易。",
+  "must_say_3": "光看箭頭，猜不出吸籌或派籌。"
+ }
+}
