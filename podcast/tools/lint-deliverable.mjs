@@ -805,6 +805,10 @@ if (profile === 'card') {
   //   正向  「願意給幾倍，不是看好不看好」
   //   反向  「比較準的是長期追同一個產業的團隊，不是哪一塊招牌」
   // 第一版只抓「不是…而是」那個方向，反向整個漏——所以四個分支都要在。
+  const COMPLIANCE_SCOPE = new RegExp(
+    JSON.parse(readFileSync(new URL('./lib/humanizer-patterns.json', import.meta.url), 'utf8')).compliance_scope.re,
+    'g',
+  );
   const DEFENSE = /不是[^。！？<]{0,14}(?:而是|才是)|不是[^。！？<]{0,10}不[^。！？<]{0,6}|[^，。！？<]{4,24}[，,]\s*不是[^。！？<]{2,16}|不等於|不代表/;
   for (const file of files) {
     if (lockedCards.has(file)) continue;
@@ -812,7 +816,9 @@ if (profile === 'card') {
       .replace(/<!--[\s\S]*?-->/g, '')
       .replace(/<(script|style)[\s\S]*?<\/\1>/g, '')
       .replace(/<[^>]+>/g, ' ');
-    const hit = visible.match(DEFENSE);
+    // 合規範圍限定句先挖掉，判準與 check-humanizer 共用同一份 patterns，
+    // 兩支 gate 對同一句話不能給相反答案。詳見 lib/humanizer-patterns.json 的 compliance_scope._why。
+    const hit = visible.replace(COMPLIANCE_SCOPE, ' ').match(DEFENSE);
     if (hit) {
       findings.push(`${file}: [否定式防衛] 「${hit[0].trim()}」 — audience-and-tone §8 不要做：連續使用「不是…而是…」防衛。改成正面直述`);
     }
