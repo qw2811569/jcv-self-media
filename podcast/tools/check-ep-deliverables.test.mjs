@@ -184,10 +184,40 @@ test('a fully documented schedule exception may deviate from odd-even cadence', 
     original_slot: 'fri',
     replaces: '本週週五時段',
     counts_as_episode: true,
-    next_normal_slot: 'wed',
+    // 週五集借用週三時段播出，下一個正常時段回到週五——這一欄要跟 draft 收尾說的星期一致。
+    // 原本填 'wed' 而 fixture 產的稿說「星期五見」，兩邊矛盾；exception 當時沒有任何 gate 讀，所以沒人發現。
+    next_normal_slot: 'fri',
   }
   saveManifest(epDir, manifest)
   expectPass(run(epDir, 'wed'))
+})
+
+// EP46 實例：8/14(fri) 排定未錄，改 8/19(wed) 錄並發布，下一集回 8/21(fri)。
+// 收尾該說「星期五見」，但 slot 仍是 fri，純看 slot 會逼稿講成「星期三見」——講錯下集日期。
+test('a rescheduled episode takes its outro weekday from exception.next_normal_slot', () => {
+  const withException = (nextNormalSlot) => {
+    const { epDir, manifest } = createEpisode(46, 'fri')
+    manifest.exception = {
+      reason: '排定時段未錄，順延錄製並發布',
+      original_slot: 'fri',
+      replaces: 'wed-2026-08-19',
+      counts_as_episode: true,
+      next_normal_slot: nextNormalSlot,
+    }
+    saveManifest(epDir, manifest)
+    return epDir
+  }
+
+  // fri 集正常會被要求說「星期三見」；宣告下一個正常時段是 fri 之後，改成要求「星期五見」。
+  expectFail(run(withException('fri-2026-08-21'), 'fri'), /星期五見/)
+
+  const epDir = withException('fri-2026-08-21')
+  const draft = path.join(epDir, 'copy/show-script.md')
+  writeFileSync(draft, readFileSync(draft, 'utf8').replace('星期三見', '星期五見'))
+  expectPass(run(epDir, 'fri'))
+
+  // 沒有 exception 的一般 fri 集不受影響，仍然是「星期三見」。
+  expectPass(run(createEpisode(46, 'fri').epDir, 'fri'))
 })
 
 test('manifest episode and slot must agree with directory and CLI', () => {

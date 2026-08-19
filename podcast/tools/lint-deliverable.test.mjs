@@ -125,6 +125,242 @@ test('HTML 屬性裡的日期不算日期標籤', () => {
 })
 
 // ---------------------------------------------------------------------------
+// ENTITY-FIRST 未辨識信源例外（card profile）
+//
+// detector 只找窄候選；hard fail 的對象是「research 有沒有對應證據」，不是讓 regex
+// 判斷新聞主體應不應具名。ep28-46 prototype 命中 EP38／EP46 兩處，語料內
+// TP=2、FP=0；但裸 `region+role` 會誤殺「麥格理是美系券商」這類具名描述，
+// 所以 hard gate 只留「未具名／匿名」與 EP46 exact regression guard；某家／另一家
+// 通用詞與寬抓「一家／這家公司」都可能是觀念泛稱，不進 hard gate。
+// ---------------------------------------------------------------------------
+
+const entityErrors = (out) => out.split('\n').filter((l) => l.includes('[ENTITY-FIRST]'))
+let entityFixtureNo = 0
+
+function lintEntity(html, research = null, epNo = 46, cardTag = 'section', ancestor = '') {
+  entityFixtureNo += 1
+  const episodeDir = path.join(workDir, `entity-${entityFixtureNo}`, ancestor, `ep${epNo}`)
+  const cardDir = path.join(episodeDir, '目標價')
+  mkdirSync(cardDir, { recursive: true })
+  const file = path.join(cardDir, 'card.html')
+  const document = cardTag === null
+    ? `${html}\n${DISCLAIMER}`
+    : `<${cardTag} class="card">${html}\n${DISCLAIMER}</${cardTag}>\n`
+  writeFileSync(file, document)
+  if (research !== null) writeFileSync(path.join(episodeDir, 'research.md'), `${research}\n`)
+  const run = spawnSync('node', [linter, file, '--profile', 'card'], { encoding: 'utf8' })
+  return { status: run.status, stdout: run.stdout, stderr: run.stderr, out: `${run.stdout}${run.stderr}` }
+}
+
+test('ENTITY-FIRST · 卡面未具名主體但 research 缺檔要擋', () => {
+  const r = lintEntity('<div>另一家亞系外資把目標價降到 2,700 元。</div>')
+  assert.equal(entityErrors(r.out).length, 1, r.out)
+  assert.notEqual(r.status, 0, r.out)
+})
+
+test('ENTITY-FIRST · research 只有來源敘述、沒有明文例外仍要擋', () => {
+  const r = lintEntity(
+    '<div>另一家亞系外資把目標價降到 2,700 元。</div>',
+    '另一家亞系外資的來源報導未列出機構名稱。',
+  )
+  assert.equal(entityErrors(r.out).length, 1, r.out)
+})
+
+test('ENTITY-FIRST · 對應例外四個錨點齊全才放行', () => {
+  const r = lintEntity(
+    '<div>另一家亞系外資把目標價降到 2,700 元。</div>',
+    'ENTITY-FIRST 例外說明：此處「另一家亞系外資」沿用來源報導原文；該報導未列出機構名稱，屬未辨識信源例外。',
+  )
+  assert.deepEqual(entityErrors(r.out), [], r.out)
+  assert.equal(r.status, 0, r.out)
+})
+
+test('ENTITY-FIRST · canonical 的法律匿名例外也要放行', () => {
+  const r = lintEntity(
+    '<div>匿名的金融機構發布券商報告並調降目標價。</div>',
+    'ENTITY-FIRST 例外說明：此處「匿名的金融機構」依法不得公開名稱，屬法律匿名例外。',
+  )
+  assert.deepEqual(entityErrors(r.out), [], r.out)
+  assert.equal(r.status, 0, r.out)
+})
+
+test('ENTITY-FIRST · 只貼「法律匿名例外」標籤、沒寫法律原因仍要擋', () => {
+  const r = lintEntity(
+    '<div>匿名的金融機構發布券商報告並調降目標價。</div>',
+    'ENTITY-FIRST 例外說明：此處「匿名的金融機構」屬法律匿名例外。',
+  )
+  assert.equal(entityErrors(r.out).length, 1, r.out)
+  assert.notEqual(r.status, 0, r.out)
+})
+
+test('ENTITY-FIRST · 裸區域機構詞退回 report-only，不得 hard fail', () => {
+  const r = lintEntity('<div>亞系券商目標價上看 1,500 元。</div>')
+  assert.deepEqual(entityErrors(r.out), [], r.out)
+  assert.equal(r.status, 0, r.out)
+})
+
+test('ENTITY-FIRST · 已具名機構的區域描述不得誤判匿名', () => {
+  const r = lintEntity('<div>麥格理是美系券商，這次調升目標價。</div>')
+  assert.deepEqual(entityErrors(r.out), [], r.out)
+  assert.equal(r.status, 0, r.out)
+})
+
+test('ENTITY-FIRST · div.card 也要抓，不能只保護 section.card', () => {
+  const r = lintEntity('<div>另一家亞系外資調降目標價。</div>', null, 46, 'div')
+  assert.equal(entityErrors(r.out).length, 1, r.out)
+  assert.notEqual(r.status, 0, r.out)
+})
+
+test('ENTITY-FIRST · 例外必須對到卡面原句，不能拿另一個主體代簽', () => {
+  const r = lintEntity(
+    '<div>另一家亞系外資把目標價降到 2,700 元。</div>',
+    'ENTITY-FIRST 例外說明：此處「另一家美系外資」沿用來源報導原文；該報導未列出機構名稱，屬未辨識信源例外。',
+  )
+  assert.equal(entityErrors(r.out).length, 1, r.out)
+})
+
+test('ENTITY-FIRST · 一般「一家」語句與具名券商不得誤報', () => {
+  for (const html of [
+    '<div>一家公司的股票，就是一張憑證。</div>',
+    '<div>一家毛利率連十六季創高。</div>',
+    '<div>換一家賣給你看，答案也不會比較準。</div>',
+    '<div>麥格理把目標價升到 4,200 元。</div>',
+    '<div>外資連五買，合計買超 300 億元。</div>',
+    '<div>亞系券商來台參加論壇。</div>',
+    '<div>某家券商的目標價，只是他的估算。</div>',
+    '<div>另一家券商也有不同的目標價。</div>',
+  ]) {
+    const r = lintEntity(html)
+    assert.deepEqual(entityErrors(r.out), [], `${html}\n${r.out}`)
+    assert.equal(r.status, 0, `${html}\n${r.out}`)
+  }
+})
+
+test('ENTITY-FIRST · 主體與報告詞分在兩張卡時不得跨卡誤接', () => {
+  const r = lintEntity(
+    '<section class="card"><div>亞系券商來台參加論壇。</div></section>' +
+      '<section class="card"><div>麥格理調升目標價。</div></section>',
+    null,
+    46,
+    null,
+  )
+  assert.deepEqual(entityErrors(r.out), [], r.out)
+  assert.equal(r.status, 0, r.out)
+})
+
+test('ENTITY-FIRST · sinceEp=46：EP45 舊 prose 契約不回溯', () => {
+  const r = lintEntity('<div>另一家亞系外資調升目標價。</div>', null, 45)
+  assert.deepEqual(entityErrors(r.out), [], r.out)
+  assert.equal(r.status, 0, r.out)
+})
+
+test('ENTITY-FIRST · EP46 exact guard 不升格成後續集通用語意規則', () => {
+  const r = lintEntity('<div>另一家亞系外資的目標價，也只是他的估算。</div>', null, 47)
+  assert.deepEqual(entityErrors(r.out), [], r.out)
+  assert.equal(r.status, 0, r.out)
+})
+
+test('ENTITY-FIRST · 生效集數必取最近 episode root，不得被祖先路徑污染', () => {
+  const r = lintEntity(
+    '<div>另一家亞系外資調降目標價。</div>',
+    null,
+    46,
+    'section',
+    'ep45-container',
+  )
+  assert.equal(entityErrors(r.out).length, 1, r.out)
+  assert.match(entityErrors(r.out)[0], /ep45-container\/ep46\/research\.md/, r.out)
+  assert.notEqual(r.status, 0, r.out)
+})
+
+test('ENTITY-FIRST · 深層卡路徑仍須找到最近 episode root，不得因深度 fail-open', () => {
+  const r = lintEntity(
+    '<div>另一家亞系外資調降目標價。</div>',
+    null,
+    46,
+    'section',
+    'a/b/c/d/e/f',
+  )
+  assert.equal(entityErrors(r.out).length, 1, r.out)
+  assert.match(entityErrors(r.out)[0], /ep46\/research\.md/, r.out)
+  assert.notEqual(r.status, 0, r.out)
+})
+
+test('ENTITY-FIRST · 未具名主體跨 inline tag 仍是連續卡面文字，缺例外要擋', () => {
+  const r = lintEntity('<div><span>另一家</span><strong>亞系</strong>外資調降目標價。</div>')
+  assert.equal(entityErrors(r.out).length, 1, r.out)
+  assert.notEqual(r.status, 0, r.out)
+})
+
+test('ENTITY-FIRST · hidden subtree 的匿名主體不在卡面，不得 false block', () => {
+  const r = lintEntity(
+    '<div hidden>匿名的金融機構調降目標價。</div><div>可見內容只談估值方法。</div>',
+    null,
+    47,
+  )
+  assert.deepEqual(entityErrors(r.out), [], r.out)
+  assert.equal(r.status, 0, r.out)
+})
+
+// ---------------------------------------------------------------------------
+// ENTITY-FIRST-WARN 寬候選詞形（Codex 第二輪退修 · 2026-08-18）
+//
+// report-only scanner 不是孤兒 CLI：lint-deliverable --profile card 直接 import
+// scan-entity-first.mjs 的 scanHtml，寬候選詞形（一家…公司／這家公司／某家／
+// 另一家…外資）命中印 file:line WARN，exit 不變；窄契約（11b）照樣 BLOCK。
+// 寬詞形語料校準 FP 60%，不得 hard fail——拔掉 exit-neutral（把 WARN 推進
+// findings）或拔掉接線（WARN 不印）這三支都會轉色。
+// ---------------------------------------------------------------------------
+
+const entityWarns = (out) => out.split('\n').filter((l) => l.includes('[ENTITY-FIRST-WARN]'))
+
+test('ENTITY-FIRST-WARN · 一般寬候選只印 file:line WARN，exit 0', () => {
+  const r = lintEntity('<div>某家券商的目標價，只是他的估算。</div>')
+  const warns = entityWarns(r.out)
+  assert.equal(warns.length, 1, r.out)
+  assert.match(warns[0], /card\.html:\d+:\d+: \[ENTITY-FIRST-WARN\] 寬候選詞形「某家」（某家）/, r.out)
+  assert.match(r.stdout, /\[ENTITY-FIRST-WARN\]/, r.out)
+  assert.equal(r.stderr, '', r.out)
+  assert.deepEqual(entityErrors(r.out), [], r.out)
+  assert.equal(r.status, 0, r.out)
+})
+
+test('ENTITY-FIRST-WARN · brief 明列的一家…公司詞形已接進標準 card lint', () => {
+  const r = lintEntity('<div>一家美國晶片公司發布新品。</div>')
+  const warns = entityWarns(r.out)
+  assert.equal(warns.length, 1, r.out)
+  assert.match(warns[0], /\[ENTITY-FIRST-WARN\] 寬候選詞形「一家美國晶片公司」（一家…公司）/, r.out)
+  assert.match(r.stdout, /\[ENTITY-FIRST-WARN\]/, r.out)
+  assert.equal(r.stderr, '', r.out)
+  assert.deepEqual(entityErrors(r.out), [], r.out)
+  assert.equal(r.status, 0, r.out)
+})
+
+test('ENTITY-FIRST-WARN · 與窄違規並存：窄的照擋 exit，WARN 附印但不計入 FAIL', () => {
+  const r = lintEntity('<div>另一家亞系外資把目標價降到 2,700 元。</div>')
+  assert.equal(entityErrors(r.out).length, 1, r.out)   // 窄契約 BLOCK
+  assert.equal(entityWarns(r.out).length, 1, r.out)    // 寬候選 WARN（另一家…外資）
+  assert.match(entityWarns(r.out)[0], /寬候選詞形「另一家亞系外資」（另一家…外資）/, r.out)
+  assert.match(r.stdout, /\[ENTITY-FIRST-WARN\]/, r.out)
+  assert.doesNotMatch(r.stderr, /\[ENTITY-FIRST-WARN\]/, r.out)
+  assert.match(r.stderr, /\[ENTITY-FIRST\]/, r.out)
+  assert.match(r.stderr, /FAIL：1 項/, r.out)          // WARN 不進 FAIL 計數
+  assert.notEqual(r.status, 0, r.out)
+})
+
+test('ENTITY-FIRST-WARN · research 有例外時窄契約放行，但 WARN 照印（lexical candidate ≠ 已配對）', () => {
+  const r = lintEntity(
+    '<div>另一家亞系外資把目標價降到 2,700 元。</div>',
+    'ENTITY-FIRST 例外說明：此處「另一家亞系外資」沿用來源報導原文；該報導未列出機構名稱，屬未辨識信源例外。',
+  )
+  assert.deepEqual(entityErrors(r.out), [], r.out)
+  assert.equal(entityWarns(r.out).length, 1, r.out)
+  assert.match(r.stdout, /\[ENTITY-FIRST-WARN\]/, r.out)
+  assert.equal(r.stderr, '', r.out)
+  assert.equal(r.status, 0, r.out)
+})
+
+// ---------------------------------------------------------------------------
 // FAN-STACK（voice §8.6 · 2026-08-17 三方定案 · sinceEp=47）
 //
 // 它只判「同一 delivery unit 內翻案句連用」，不判「這句有沒有材料托底」——

@@ -172,6 +172,24 @@ if (fs.existsSync(sectorPath)) {
   if (hasHtml && epNo0 >= 40) {
     const r = run('check-card-qa.mjs', [epArg])
     results.push(['卡面視覺 QA（尺寸／溢出／裁字／安全區／星期／字型）', r.ok, r.out])
+    // AI 味掃描（humanizer-zh-tw 的機械層）。
+    // 為什麼在這裡：humanizer 整合完之後從來沒跑在任何一批卡上，
+    // 結果連續三次是用戶自己當偵測器。這關把已知形狀擋在交付前。
+    // 它抓不到新造的詞與沒見過的句型——那層仍要人看，closure 有寫。
+    const htmls = (() => {
+      const out = []
+      const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).forEach((e) => {
+        const full = path.join(d, e.name)
+        if (e.isDirectory()) walk(full)
+        else if (e.name.endsWith('.html')) out.push(path.relative(podcastDir, full))
+      })
+      walk(path.join(podcastDir, epArg))
+      return out
+    })()
+    if (htmls.length) {
+      const rh = run('check-humanizer.mjs', [...htmls, '--sync'])
+      results.push(['AI 味掃描（翻案腔／洞察路標／黑話／抒情詞）', rh.ok, rh.out])
+    }
   } else if (hasHtml) {
     results.push(['卡面視覺 QA（不適用）', true,
       `EP${epNo0} 早於機制生效集數 EP40（R33 建立）。實跑會抓到真缺陷（破折號、字型未載入、日期沒配星期），但那些是機制前的舊卡，回溯判紅只會讓人忽略 gate。`])

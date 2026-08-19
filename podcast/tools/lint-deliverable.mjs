@@ -1,11 +1,13 @@
 #!/usr/bin/env node
 // 交付物共用 linter（2026-07-22 立·backlog 兌現）：禁句/全名/日期星期/免責次數/比喻禁用表/LLM 字樣，fail-closed。
 // 用法：node tools/lint-deliverable.mjs <file...> [--profile podcast|card|report] [--allow 詞1,詞2]
-// 任一命中 exit 1；--allow 只放行「比喻禁用表」類（其餘規則不可放行）。
+// 任一 BLOCK finding exit 1；明列為 report-only 的 WARN 不改 exit。
+// --allow 只放行「比喻禁用表」類（其餘 BLOCK 規則不可放行）。
 
 import { readFileSync } from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
+import { episodeRootFor, extractHtmlTextNodes, scanHtml } from './scan-entity-first.mjs';
 
 const toolsDir = path.dirname(fileURLToPath(import.meta.url));
 const voiceProfilePath = path.join(toolsDir, '..', 'voice-profile-奎叔.md');
@@ -653,9 +655,170 @@ const lockedCards = (() => {
   return out;
 })();
 
+// 11b. ENTITY-FIRST 未辨識信源例外（profile=card · evidence contract）
+//
+// 這裡不判「新聞裡的主體究竟能不能查到」——那是語意與研究判斷，regex 做不到。
+// 只判一個可重現的窄契約：同一張卡已經用了未具名機構型報告信源，
+// 同一集 research 就必須留下對應主體、規則 ID、來源未具名事實與例外類型。
+//
+// 2026-08-18 校準：ep28-46 可取得的 30 份 card HTML，機構型 prototype 命中 EP38
+// 「亞系券商目標價」與 EP46「另一家亞系外資」，語料內 TP=2、FP=0；但合法反例
+// 「麥格理是美系券商，這次調升目標價」證明裸 `region+role` 仍會誤殺具名機構，
+// 因此裸區域機構只能 report-only；「某家券商的目標價不一定會到」也證明某家／另一家
+// 通用詞會誤殺觀念泛稱。BLOCK 只留明文「未具名／匿名」與 EP46 exact known instance
+// 「另一家亞系外資」（1 TP、0 FP regression guard）。寬抓「一家／這家公司」則
+// 5 候選中有 3 個合法泛稱，FP=60%，同樣不 hard fail。
+const ENTITY_FIRST_SINCE_EP = 46;
+const EXPLICIT_UNNAMED_INSTITUTION_RE =
+  /(?:未具名|匿名)(?:的)?(?:亞系|美系|歐系|日系|港系)?(?:外資|券商|投行|研究機構|金融機構)/gu;
+const REPORT_PREDICATE_RE = /目標價|投資評等|券商報告|獲利預估|上調|下修|調升|調降/;
+
+// Generated cards in the corpus use both `<section class="card">` and
+// `<div class="card">`. A single non-greedy regex cannot safely match nested divs, so use a
+// tiny balanced-tag scanner. It is intentionally not a general HTML parser; malformed markup
+// remains the responsibility of card QA, while this function only returns well-closed card blocks.
+function cardBlocksFromHtml(html) {
+  const clean = html
+    .replace(/<style\b[\s\S]*?<\/style>/gi, ' ')
+    .replace(/<script\b[\s\S]*?<\/script>/gi, ' ')
+    .replace(/<!--[\s\S]*?-->/g, ' ');
+  const blocks = [];
+  const stack = [];
+  const voidTags = new Set(['area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'param', 'source', 'track', 'wbr']);
+  const tagRe = /<\/?([A-Za-z][\w:-]*)\b[^>]*>/g;
+  let m;
+  while ((m = tagRe.exec(clean)) !== null) {
+    const raw = m[0];
+    const name = m[1].toLowerCase();
+    if (raw.startsWith('</')) {
+      let openAt = stack.length - 1;
+      while (openAt >= 0 && stack[openAt].name !== name) openAt -= 1;
+      if (openAt < 0) continue;
+      const [opened] = stack.splice(openAt);
+      if (opened.isCard) blocks.push(clean.slice(opened.start, tagRe.lastIndex));
+      continue;
+    }
+    if (raw.endsWith('/>') || voidTags.has(name)) continue;
+    const classAttr = raw.match(/\bclass\s*=\s*(["'])(.*?)\1/is);
+    const classes = classAttr ? classAttr[2].split(/\s+/).filter(Boolean) : [];
+    stack.push({ name, start: m.index, isCard: classes.includes('card') });
+  }
+  return blocks;
+}
+
+if (profile === 'card') {
+  for (const file of files) {
+    if (lockedCards.has(file)) continue;
+    const episodeRoot = episodeRootFor(file);
+    const epMatch = episodeRoot ? path.basename(episodeRoot).match(/^ep(\d+)$/i) : null;
+    const episodeNo = epMatch ? Number(epMatch[1]) : null;
+    // EP38 有合法 prose 例外但沒有新契約；新 gate 不回溯已完成集數。
+    // 推不出 episode root 時也不猜，留給 report-only／人工檢查。
+    if (episodeNo === null || episodeNo < ENTITY_FIRST_SINCE_EP) continue;
+    const html = readFileSync(file, 'utf8');
+    // 只在 `.card` block 內做同卡配對；跨整份 HTML 的 proximity 會把別張卡的
+    // 「外資」與「目標價」錯接。找不到可靠 block 就不假裝能判。
+    const cardBlocks = cardBlocksFromHtml(html);
+    const candidates = new Set();
+    for (const block of cardBlocks) {
+      // 與 report-only scanner 共用同一個 text-node mouth：inline tag 對 rendered
+      // 文字透明，hidden／script／template 等 subtree 不算卡面主體；`.card` block
+      // 邊界仍由上層 scanner 保證，避免跨卡錯接。
+      const visible = extractHtmlTextNodes(block).text;
+      if (!REPORT_PREDICATE_RE.test(visible)) continue;
+      const explicit = visible.match(EXPLICIT_UNNAMED_INSTITUTION_RE) ?? [];
+      explicit.forEach((hit) => candidates.add(hit));
+      // 「另一家亞系外資」本身仍可能出現在一般舉例；只把已人工裁定的 EP46
+      // 實例做 regression guard，不把 exact phrase 永久升格成通用語意規則。
+      if (episodeNo === 46 && visible.includes('另一家亞系外資')) {
+        candidates.add('另一家亞系外資');
+      }
+    }
+    if (candidates.size === 0) continue;
+
+    const researchPath = episodeRoot ? join(episodeRoot, 'research.md') : null;
+    const researchLines = researchPath && existsSync(researchPath)
+      ? readFileSync(researchPath, 'utf8').split('\n')
+      : [];
+
+    for (const candidate of candidates) {
+      const hasException = researchLines.some((line) => {
+        if (!line.includes(candidate) || !line.includes('ENTITY-FIRST')) return false;
+        const unidentifiedSource =
+          line.includes('未辨識信源例外') &&
+          /(?:來源|報導).{0,24}未(?:列出|揭露|寫出).{0,10}(?:機構|主體|公司|券商)?名稱/.test(line);
+        // `法律匿名例外` 本身不能兼當理由；先移除 marker，再要求法律依據如何導致匿名。
+        const legalWhy = line.replace('法律匿名例外', '');
+        const legalAnonymity =
+          line.includes('法律匿名例外') &&
+          /(?:依法|法律|法規).{0,24}(?:(?:要求|規定|保護).{0,6}匿名|(?:禁止|不得).{0,10}(?:公開|揭露|列出).{0,8}(?:名稱|身分))/.test(legalWhy);
+        return unidentifiedSource || legalAnonymity;
+      });
+      if (!hasException) {
+        const where = researchPath ?? 'epNN/research.md';
+        findings.push(
+          `${file}: [ENTITY-FIRST] 未具名主體「${candidate}」缺 research 對應例外 — ` +
+            `${where} 同一行須含主體原句、ENTITY-FIRST，並寫明「未辨識信源」或「法律匿名」的可核對原因`,
+        );
+      }
+    }
+  }
+}
+
+// 11c. ENTITY-FIRST 寬候選詞形 → WARN（profile=card · report-only，exit 不變）
+//
+// Codex 第二輪退修（2026-08-18）：scan-entity-first.mjs 不能是孤兒 CLI——
+// 它的 scanHtml 直接接進本標準 lint 路徑：寬候選詞形（一家…公司／這家公司／
+// 某家／另一家…外資）命中就印 file:line WARN，交人工判斷是真未具名事件主體
+// 還是合法泛稱。EP28–46 的早期 broader prototype 曾命中 5 處，其中 3 處是合法
+// 泛稱（FP 60%）；current `scanHtml` selector 在同範圍命中 1 處（EP46）。兩種 detector
+// mouth 不混報 precision，也不據此 hard fail：WARN 不進 findings、不改 exit code；
+// 窄契約（11b）照樣 BLOCK。
+// scanner 的 IO／程式錯誤（讀檔失敗等）照 fail-closed 非 0。已鎖卡豁免（同 11b）。
+const entityWarns = [];
+if (profile === 'card') {
+  for (const file of files) {
+    if (lockedCards.has(file)) continue;
+    const html = readFileSync(file, 'utf8');
+    for (const h of scanHtml(html)) {
+      entityWarns.push(
+        `${file}:${h.line}:${h.col}: [ENTITY-FIRST-WARN] 寬候選詞形「${h.match}」（${h.pattern}）— ` +
+          'report-only：人工判斷是否未具名事件主體；若是，research 記例外原因並在卡面揭露（不影響 exit）',
+      );
+    }
+  }
+}
+
 // 13.5E 否定式開頭（2026-08-04 接上 runner）
 // 只看**文案區塊的第一個字**，句中對比否定不在此限（族譜原文明列例外）。
 // 用 DOM 級的 class 錨定，不用整行 regex——否則「不」出現在句中就會誤殺。
+// 17. audience-and-tone §8「不要做」— 否定式防衛連用（2026-08-19 用戶抓「願意給幾倍，不是看好不看好」）
+//
+// canonical 明文：「連續使用『不是…而是…』、『不等於』、『不代表』防衛」列在不要做。
+// 這條之前只活在 audience-and-tone.md 裡，沒有任何 gate 讀它——所以每次都要用戶自己抓。
+//
+// 只掃卡面可見文案（標題／內文／punch／pill），不掃 class、data-* 與註解。
+// 校準：EP46 兩組卡實跑，改前命中 1（該句），改後 0。
+if (profile === 'card') {
+  // 校準：14 支 fixture（6 紅 8 綠）逐句過。
+  // 用戶 2026-08-19 連抓兩次，兩次都是同一個修辭動作、不同語序：
+  //   正向  「願意給幾倍，不是看好不看好」
+  //   反向  「比較準的是長期追同一個產業的團隊，不是哪一塊招牌」
+  // 第一版只抓「不是…而是」那個方向，反向整個漏——所以四個分支都要在。
+  const DEFENSE = /不是[^。！？<]{0,14}(?:而是|才是)|不是[^。！？<]{0,10}不[^。！？<]{0,6}|[^，。！？<]{4,24}[，,]\s*不是[^。！？<]{2,16}|不等於|不代表/;
+  for (const file of files) {
+    if (lockedCards.has(file)) continue;
+    const visible = readFileSync(file, 'utf8')
+      .replace(/<!--[\s\S]*?-->/g, '')
+      .replace(/<(script|style)[\s\S]*?<\/\1>/g, '')
+      .replace(/<[^>]+>/g, ' ');
+    const hit = visible.match(DEFENSE);
+    if (hit) {
+      findings.push(`${file}: [否定式防衛] 「${hit[0].trim()}」 — audience-and-tone §8 不要做：連續使用「不是…而是…」防衛。改成正面直述`);
+    }
+  }
+}
+
 if (profile === 'card') {
   const BLOCKS = /class="(?:cover-title|inner-title|h1|cover-sub|sub|inner-note|closing|q|panel-title|punch)"[^>]*>\s*(?:<[^>]+>\s*)*([不別沒沒])/g;
   for (const file of files) {
@@ -692,6 +855,12 @@ for (const file of files) {
   }
 }
 // report profile：頁尾逐頁免責屬版型，不計次。
+
+// ENTITY-FIRST 寬候選 WARN（11c）：report-only，印在 verdict 前，不計入 FAIL、不改 exit。
+if (entityWarns.length) {
+  console.log(entityWarns.join('\n'));
+  console.log(`\nENTITY-FIRST-WARN：${entityWarns.length} 處寬候選詞形（report-only，不計入 FAIL、不影響 exit）`);
+}
 
 if (findings.length) {
   console.error(findings.join('\n'));
