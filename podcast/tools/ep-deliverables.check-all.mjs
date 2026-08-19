@@ -246,6 +246,16 @@ if (fs.existsSync(sectorPath)) {
   }
 }
 
+// 待更正處置（Brief 3A · sinceEp=47）：上一集與更早未結案的 recording-corrections.md
+// ⚠ 條目要逐條裁處，不然更正清單建了等於沒建——EP42-45 的 ⚠ 躺了 17 天零處置、零 gate 會叫。
+// 兩層裁決（詳見 podcast/gates/ERRATA-GATE-closure.md）：EP47 前的積欠只報不擋
+//（舊帳不能永遠綁架新集），EP47 起未裁處 = 擋下一集出貨。無條件 spawn——
+// 積欠要在每一次 check-all 都看得見，不能因為本集 <47 就整關消失。
+{
+  const r = run('check-errata-dispositions.mjs', [epArg])
+  results.push(['待更正處置（⚠ 逐條裁處／積欠列帳）', r.ok, r.out])
+}
+
 // 視覺簽核（P0-4 §C3）：機械 gate 驗不了視覺平衡、文案聲音、跨卡敘事、品牌感。
 // 但「必須人眼看」不等於「靠人記得看」——簽核綁 PNG sha，重 render 後自動失效。
 {

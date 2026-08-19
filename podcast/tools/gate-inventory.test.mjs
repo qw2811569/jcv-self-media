@@ -35,6 +35,7 @@ const EXPECTED_CHILD_GATES = [
   'check-definition-lock.mjs',
   'check-ep-deliverables.mjs',
   'check-ep-return-basis.mjs',
+  'check-errata-dispositions.mjs',
   'check-forecast-contracts.mjs',
   'check-holdings-signoff.mjs',
   'check-ma20-coverage.mjs',
