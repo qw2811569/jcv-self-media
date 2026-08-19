@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "episode": 46,
+  "slot": "fri",
+  "artifacts": {
+    "draft": "draft.md",
+    "title_and_description": "title-and-description.md",
+    "research": "research.md",
+    "rundown": "rundown.md",
+    "biaotai_scan": "biaotai-scan.json",
+    "frozen_calls": "frozen-calls.json",
+    "friday_carousel": {
+      "cover": "下週族群風向/EP46-下週族群風向-01-封面.png",
+      "reveal": "下週族群風向/EP46-下週族群風向-02-上週開獎.png",
+      "matrix": "下週族群風向/EP46-下週族群風向-03-籌碼矩陣.png",
+      "ranking": "下週族群風向/EP46-下週族群風向-04-排行.png",
+      "source_html": "下週族群風向/EP46-下週族群風向.html"
+    },
+    "target_price_carousel": {
+      "cover": "目標價/EP46-目標價-01-封面.png",
+      "yageo": "目標價/EP46-目標價-02-國巨.png",
+      "tsmc": "目標價/EP46-目標價-03-台積電.png",
+      "four": "目標價/EP46-目標價-04-四件事.png",
+      "accuracy": "目標價/EP46-目標價-05-準確度.png",
+      "closing": "目標價/EP46-目標價-06-收尾.png",
+      "source_html": "目標價/EP46-目標價-2026-08-18.html"
+    },
+    "weekly_taiwan_watch": {
+      "cover": "每週台股大小事/EP46-每週台股大小事-01-cover.png",
+      "lead_event": "每週台股大小事/EP46-每週台股大小事-02-lead-event.png",
+      "event_2": "每週台股大小事/EP46-每週台股大小事-03-event-2.png",
+      "event_3": "每週台股大小事/EP46-每週台股大小事-04-event-3.png",
+      "event_4_close": "每週台股大小事/EP46-每週台股大小事-05-event-4-close.png",
+      "source_html": "每週台股大小事/EP46-每週台股大小事.html"
+    }
+  },
+  "contract_ref": {
+    "episode": "ep46",
+    "slot_type": "fri",
+    "type_sha256": "cbeaf66586eac2b4f4d5f61445fec8a2f4a212013978cca677ea3f0ec49a05ff",
+    "registry_sha256": "be077968d09e913270662e001b4fc66ef6a235d3b2fdd402dbbd541c1b38f4a3"
+  },
+  "exception": {
+    "reason": "8/14(fri) 排定時段未錄；順延至 8/19(wed) 錄製並發布，內容仍為週五型（EP44 八檔開獎）",
+    "original_slot": "fri",
+    "replaces": "wed-2026-08-19",
+    "counts_as_episode": true,
+    "next_normal_slot": "fri-2026-08-21"
+  }
+}
