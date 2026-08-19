@@ -10,7 +10,7 @@
 
 **三層 authority**：本檔（工序＋分工＋相依）→ `audience-and-tone.md`／企劃／口播／voice／圖卡／短影音各自 canonical（規則全文）→ tools/ 各 gate（機械判準；規則與程式碼衝突時以程式碼行為為準，並回頭修文件）。
 
-最後更新：2026-07-28（初版 · EP41 現況為基準）
+最後更新：2026-08-17（星期一；VOICE-05 final seam）
 
 ---
 
@@ -346,9 +346,12 @@ Preflight(P1-P6) ─► deliverables.json
                                                    │
                      卡 QA 鏈：check-card-qa ─► check-card-source-alignment --record ─► check-visual-signoff --sign
                                                    │
-                             ─► node tools/ep-deliverables.check-all.mjs ep<N> --slot wed   （總 gate）
+                             ─► node tools/ep-deliverables.check-all.mjs ep<N> --slot wed --audience-phase brief   （錄前總 gate；讀 VOICE-05 REPORT／DEFERRED）
                                                    │
-                             ─► handoff-gate 全表回填 ─► 錄音 ─► bind-recording ─► §3 Ledger append
+                             ─► handoff-gate 錄前項回填 ─► 錄音 ─► bind-recording
+                                                   │
+                             ─► 最終逐字稿／SRT＋雙 reviewer receipt
+                             ─► check-all --audience-phase handoff ─► handoff-gate 收尾 ─► §3 Ledger append
 ```
 
 **可並行**：[A] 與 [B] 完全獨立；Qwen 的 audit 與 Claude 的 rundown 骨架可同時進行。
@@ -515,7 +518,8 @@ T 日 15:01 自動觸發 run-slot（兩線並行，needs 都是 []）
         └─[新榜線·不擋錄音] scan_biaotai.py ─► check-ma20-coverage ─► preflight-new-call
                  ─► frozen-calls.json
         │
-        ─► research.md ─► rundown.md ─► draft.md ─► title ─► lint ─► **可錄**
+        ─► research.md ─► rundown.md ─► draft.md ─► title ─► lint
+        ─► check-audience-tone.mjs ep<N> --phase brief（讀 VOICE-05 REPORT／DEFERRED）─► **可錄**
         │
         ─► 錄音 ─► bind-recording
         │
@@ -524,7 +528,8 @@ T 日 15:01 自動觸發 run-slot（兩線並行，needs 都是 []）
                      ─► forecast-contracts.json ─► check-forecast-contracts
                      ─► check-card-source-alignment --record ─► check-visual-signoff --sign
         │
-        ─► node tools/ep-deliverables.check-all.mjs ep<N> --slot fri   （總 gate）
+        ─► 最終逐字稿／SRT＋雙 reviewer receipt
+        ─► node tools/ep-deliverables.check-all.mjs ep<N> --slot fri --audience-phase handoff   （錄後總 gate）
         ─► handoff-gate 全表
         ─► 卡貼上 IG 後 mark-published.mjs --url ─► error-ledger 記帳 ─► review-error-ledger
                 ─► §3 Ledger append
@@ -557,10 +562,26 @@ T 日 15:01 自動觸發 run-slot（兩線並行，needs 都是 []）
 | T 日 16:00 | research.md 資料節齊、depth audit 出 PASS/PARTIAL | Codex＋Qwen |
 | T 日 17:00 | 稿定版（rundown→draft→title 全過 lint） | Claude |
 | T 日 18:30 | 卡 render＋QA＋receipt＋簽核完成 | Codex＋奎叔 |
-| T 日 20:30 | 修正窗關閉；`check-all` 全綠、handoff-gate 全表貼出 | 三方 |
-| T 日 21:00 | 上架／錄音 → `bind-recording` → Ledger append | Codex→Claude |
+| T 日 20:30 | 修正窗關閉；錄前 Audience brief 明示跑過，其他當下可跑 gate 逐項回填 | 三方 |
+| T 日 21:00 | 錄音 → `bind-recording` → 最終逐字稿／SRT | Codex→Claude |
+| T 日 21:30 | 雙 reviewer receipt → final `check-all --audience-phase handoff` → handoff-gate 收尾 → Ledger append | 三方 |
 
 **硬邊界**：口播錄完之後只准改圖卡論述與標題，不得回頭大改錄音稿（`production-guideline.md §Codex / Qwen 互評 gate`）。所以稿的實質 deadline 是**錄音前**，不是交付前。
+
+**VOICE-05 的兩階段 seam**：aggregate 不明示 Audience phase 時，一律安全預設 final
+`handoff`；錄音前只驗 brief 必須明示 `--audience-phase brief`，不得從可刪除的
+`recording-binding.json` 推導或自動降級。EP47 起，brief child 有可掃 surface 時首行印
+`VOICE-05=REPORT candidates=<n> surfaces=<n>`，沒有 surface 時印
+`VOICE-05=DEFERRED(no-scannable-artifact)`；兩者都是可見性訊號，不是語意 PASS 或零 candidate
+結論。`node tools/audit-script-progression.mjs ep<N>` 只是 report-only 手動診斷 CLI，沒有
+aggregate／CI 自動 caller。
+
+錄後 final seam 必須先有 current 最終逐字稿／SRT、`recording-binding.json`、candidate manifest
+與兩名 reviewer 的逐 candidate structured receipts，再跑 handoff。任一 public artifact 漂移後，
+刪除 current `audience-tone-signoff.json` 與 `voice05-candidates.json`，重新
+`--init-signoff` 並依新 subject 重審；不得沿用舊 receipt。這個 seam 能阻擋 final 交付，不能倒轉
+已經發生的錄音：**它是 final-only control，不是錄音前 hard block**。完整 receipt、typed evidence
+anchor、anti-copy canary 與 reserved namespace 規則以 `audience-and-tone.md §11` 為準。
 
 ### 7.2 「本週」窗（【本檔新增】·規範對週三集未定義）
 
@@ -635,8 +656,8 @@ T 日 15:01 自動觸發 run-slot（兩線並行，needs 都是 []）
 
 ## 9. 收尾（兩型共用）
 
-1. **Audience／Tone handoff**：公開稿、最終逐字稿／SRT 與卡都定版，且 `recording-binding.json` 已真正綁住本集現存音檔與 current draft／title 後，跑 `node tools/check-audience-tone.mjs ep<N> --init-signoff` 建 current review subject。兩名 reviewer 依 `tools/audience-tone-review.template.md` 各自留下帶同一 `REVIEW_SUBJECT_SHA256` 的 frozen initial 原文，再互讀對方原文、各寫實質 `Concede`／`Refute` 與具名 sign-off，最後跑 `node tools/check-audience-tone.mjs ep<N> --phase handoff`。只填兩個名字或沿用舊 review 不算「不要 solo」；任一 public artifact、final transcript 或音檔改動都要重建、重審。機器 PASS 只證 receipt integrity，不代替文案判斷。
-2. **總 gate**：`node tools/ep-deliverables.check-all.mjs ep<N> --slot wed|fri`
+1. **Audience／Tone handoff**：公開稿、最終逐字稿／SRT 與卡都定版，且 `recording-binding.json` 已真正綁住本集現存音檔與 current draft／title 後，跑 `node tools/check-audience-tone.mjs ep<N> --init-signoff` 建 current review subject。兩名 reviewer 依 `tools/audience-tone-review.template.md` 各自留下帶同一 `REVIEW_SUBJECT_SHA256` 的 frozen initial 原文，再互讀對方原文、各寫實質 `Concede`／`Refute` 與具名 sign-off；EP47 起還要各自逐項覆蓋 current VOICE-05 candidate。最後跑 `node tools/check-audience-tone.mjs ep<N> --phase handoff`。只填兩個名字或沿用舊 review 不算「不要 solo」；任一 public artifact、final transcript 或音檔改動都要重建、重審。機器 PASS 只證 receipt integrity，不代替文案判斷。
+2. **錄前 visibility＋錄後總 gate**：錄前至少明示跑 `node tools/check-audience-tone.mjs ep<N> --phase brief`；若其餘 aggregate inputs 此時已齊（例如週三線），可跑 `node tools/ep-deliverables.check-all.mjs ep<N> --slot wed|fri --audience-phase brief`。週五的卡仍在錄後才完成時，不得把 aggregate 其他缺件誤稱全綠。錄後一律跑 `node tools/ep-deliverables.check-all.mjs ep<N> --slot wed|fri --audience-phase handoff`；省略 phase 的安全預設也是 handoff。宣稱 final handoff 前不得只拿錄前 brief exit 0 充數。
    - 一集只有一種集型，**不要為了全綠同時跑兩型**。
    - 逐行讀輸出：印「（不適用）」的關**沒有驗過**（fri-only 五關對週三集、EP40 起才生效的卡 QA／綁定／簽核、EP42 起的持倉簽核、lint 規則 10–14 的 sinceEp=40）。
    - 「尚未接上＝綠」的兩個逃生口（market-pack、sector-board）＝檔案不存在，不是通過。

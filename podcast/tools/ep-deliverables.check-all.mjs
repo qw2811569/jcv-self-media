@@ -5,16 +5,35 @@
 // 沒串 verify-published-calls／契約 exact equality／禁詞 lint／卡面數字同步。
 // 結果是「有一堆檢查但沒人強制跑」——當時 hash gate 其實是 BLOCK，主 gate 卻放行。
 //
-// 用法：node tools/ep-deliverables.check-all.mjs ep40 [--slot fri]
+// 用法：node tools/ep-deliverables.check-all.mjs ep40 [--slot fri] [--audience-phase brief|handoff]
 // 任一子 gate FAIL → 整體 FAIL，明列是哪一關。
 import { execFileSync } from 'node:child_process'
 import fs from 'node:fs'
 import path from 'node:path'
 
-const epArg = process.argv[2]
-const slot = process.argv.includes('--slot') ? process.argv[process.argv.indexOf('--slot') + 1] : 'fri'
-if (!epArg) {
-  console.error('用法：node tools/ep-deliverables.check-all.mjs ep40 [--slot fri]')
+const args = process.argv.slice(2)
+const epArg = args.shift()
+let slot = 'fri'
+let audiencePhaseOverride = null
+let validArgs = Boolean(epArg && /^ep\d+$/iu.test(epArg))
+const seenArgs = new Set()
+for (let index = 0; index < args.length; index += 1) {
+  const flag = args[index]
+  if (seenArgs.has(flag)) {
+    validArgs = false
+    continue
+  }
+  seenArgs.add(flag)
+  if (flag === '--slot' && ['wed', 'fri'].includes(args[index + 1])) {
+    slot = args[++index]
+  } else if (flag === '--audience-phase' && ['brief', 'handoff'].includes(args[index + 1])) {
+    audiencePhaseOverride = args[++index]
+  } else {
+    validArgs = false
+  }
+}
+if (!validArgs) {
+  console.error('用法：node tools/ep-deliverables.check-all.mjs ep40 [--slot wed|fri] [--audience-phase brief|handoff]')
   process.exit(2)
 }
 const podcastDir = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..')
@@ -43,8 +62,12 @@ const run = (script, args) => {
 // 但**靜默跳過更糟**（操作者會以為全驗過了），所以不適用的關要明列理由。
 const FRI_ONLY = '週五集產物（預測卡／開獎母體）；週三集無此輸入'
 const ALL_SLOTS = null
+// Aggregate 維持既有安全預設 final handoff；錄音前只能由操作者明示
+// --audience-phase brief。不從可刪除的 binding 推導 stage，避免 current 目錄
+// 少一檔就靜默降級。
+const audiencePhase = audiencePhaseOverride ?? 'handoff'
 const checks = [
-  ['Audience／Tone handoff', 'check-audience-tone.mjs', [epArg, '--phase', 'handoff'], ALL_SLOTS],
+  ['Audience／Tone（' + (audiencePhase === 'brief' ? 'explicit pre-record brief' : 'final handoff') + '）', 'check-audience-tone.mjs', [epArg, '--phase', audiencePhase], ALL_SLOTS],
   ['定義鎖定', 'check-definition-lock.mjs', [epArg], 'fri', FRI_ONLY],
   ['交付物結構', 'check-ep-deliverables.mjs', [epArg, '--slot', slot], ALL_SLOTS],
   ['計分母體（含反向集合驗）', 'check-scoring-population.mjs', [`${epArg}/scoring-population.json`], 'fri', FRI_ONLY],

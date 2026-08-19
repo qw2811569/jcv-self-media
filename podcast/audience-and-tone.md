@@ -1,6 +1,6 @@
 # 《韭菜之聲》受眾輪廓與 Tone & Manner
 
-> **CANONICAL · v1.4 · 2026-08-16**
+> **CANONICAL · v1.5 · 2026-08-17**
 >
 > 本檔管受眾證據、進場狀態、內容任務、語氣常數、載體差異、生成前 gate 與量測假說。
 >
@@ -215,6 +215,12 @@ node tools/check-audience-tone.mjs ep<N> --init-brief
 node tools/check-audience-tone.mjs ep<N> --phase brief
 ```
 
+Aggregate 對所有生效集數維持安全預設 final handoff；錄音前總 gate 必須明示
+`node tools/ep-deliverables.check-all.mjs ep<N> --slot wed|fri --audience-phase brief`。
+Audience checker 一旦在 current episode dir 看到 recording binding、signoff、candidate manifest、
+`reviews/` 或任何逐字稿／SRT（含「標註版」），就拒絕 brief。這是 current-state fail-closed，
+不宣稱能證明過去從未刪檔或形成 append-only 歷史。
+
 Brief 必須綁本檔、`voice-profile-奎叔.md`、`card-format-system.md` 的 current SHA-256，並填：
 
 - primary／secondary entry state、預計公開載體、primary job 與一至兩個 secondary jobs；
@@ -236,11 +242,70 @@ node tools/check-audience-tone.mjs ep<N> --init-signoff
 node tools/check-audience-tone.mjs ep<N> --phase handoff
 ```
 
-Handoff receipt 會綁 brief、`draft.md`、`title-and-description.md`、`recording-binding.json`、最終逐字稿／SRT、caption、shorts 與所有卡 HTML 的 SHA-256；`recording-binding.json` 內的本集音檔、draft／title targets 也會重算 SHA，缺音檔、換檔或稿件漂移直接 BLOCK。Reviewer 至少兩名；每人必須有獨立 initial review、讀過對方 frozen initial SHA 後留下 `Concede`／`Refute` 的 cross-review，以及具名 `PASS | unresolved=none`。Initial 與 cross-review 都要印由 current brief＋artifact manifest＋gate set 算出的 `REVIEW_SUBJECT_SHA256`；只在同一份 JSON 填兩個名字或沿用舊 review 不算「不要 solo」。§12 當集適用的每個 gate 都要有 `pass`、具體 finding 與 current 公開 artifact 可核 quote；除 entry state／量測假說外，不得只引用 brief 自己，VOICE／READ 必須引用最終逐字稿或 SRT。
+Handoff receipt 會綁 brief、任意深度 basename 為 `draft.md`／`title-and-description.md`／`caption.md` 的公開稿、`recording-binding.json`、非標註版最終逐字稿／SRT、`shorts.json` 與大小寫不拘的 `.html`／`.htm` 卡面 SHA-256；同一批文字 surface 也必須進 VOICE-05 scanner。`shorts.json` 掃描實際會公開呈現的 title、type、opening／outro／card、evidence，以及未來新增的非 control string field；明示跳過 `_source`、底線開頭 metadata 與 `cuts` 刪除規格。物理檔名必須是 canonical lowercase `shorts.json`，不能用 `SHORTS.JSON` 利用 case-insensitive filesystem 讓 consumer 看見、gate 卻漏綁。`reviews/` 明確排除於公開 artifact manifest 與 carousel／shorts output detection，避免 review HTML 把自己的 subject SHA 再納入 subject 造成 fixpoint。只有「標註版」逐字稿不算 final transcript，但它仍是 post-record marker，且 VOICE-05 scanner 會把它納入高召回 universe，不能拿來藏 candidate 或把流程降回 brief。Canonical transcript 命名目前只接受 basename 含「逐字稿」的 `.md`／`.txt`；SRT 接受 `.srt`。只寫 `transcript.md`／`字幕.md` 不算 canonical final，也不進 VOICE-05 transcript surface；交付請用 `ep<N>-逐字稿.md` 或 SRT。
+
+`recording-binding.json` 內的本集音檔、draft／title targets 也會重算 SHA，缺音檔、換檔或稿件漂移直接 BLOCK。Reviewer 至少兩名；每人必須有 initial review、cross-review，以及具名 `PASS | unresolved=none`。Reviewer identity 以 NFKC、移除 Unicode `Default_Ignorable_Code_Point`、收斂空白與不分大小寫比較；肉眼相同、只插 zero-width 字元的名字仍算同一人。Peer payload SHA 只證明兩份 receipt 對彼此 frozen 內容有雙向引用，**不證明產出時序或實際先獨立後互讀**；時序與誠信仍是人類流程責任。Initial 與 cross-review 都要印由 current brief＋artifact manifest＋gate set 算出的 `REVIEW_SUBJECT_SHA256`；production subject 透過 artifact entry 的 file SHA 間接綁住 `voice05-candidates.json`，不是直接重算另一套 VOICE subject。只在同一份 JSON 填兩個名字或沿用舊 review 不算「不要 solo」。§12 當集適用的每個 gate 都要有 `pass`、具體 finding 與 current 公開 artifact 可核 quote；唯一明示例外是 current candidate count 真為 0 時，`VOICE-05` check 可用 `anchors: []`，但仍須兩份 current zero-candidate receipt。除 entry state／量測假說外，不得只引用 brief 自己，VOICE／READ 必須引用最終逐字稿或 SRT。
+
+任意層級名稱精確為 `reviews` 的目錄是 **control-plane namespace**，只放 review `.md`／`.json`，
+不得藏公開交付物。Public artifact／output walkers 仍跳過其內容以避免 subject SHA fixpoint；另一道
+`findReviewDirectoryViolations(episodeDir)` guard 會遞迴檢查 root 與 nested `reviews`，對 known public
+artifact shapes、transcript-like 檔與 file／directory symlink／hardlink 讓 `--init-signoff` 及 direct handoff
+fail-closed。Namespace 採 strict `.md`／`.json` extension allowlist；unknown `.csv`／`.pdf`／`.webp`／
+`.mp3` 也拒絕，但 `transcript-audit.json` 類 canonical review JSON 可用。這不代表 scanner／output
+detector 看見 namespace 內文，也不代表那些副檔名已進全域 public detector。機械錨點是 tests
+「reviews 不進 public universe，但藏 review HTML 時 direct handoff fail-closed」與「reviews guard
+遞迴拒絕 public artifact 與 file/dir symlink，仍允許 canonical review md/json」。
+
+`.git`／`node_modules` 是另一種、不可存放 episode artifact 的 **reserved namespace**。兩支 walker
+共用 `ARTIFACT_DISCOVERY_RESERVED_NAMESPACES` 與 `isArtifactDiscoveryReservedNamespace`；任意層級
+只要 entry exact name 命中，不論是 file、directory 或 symlink，都要 operational fail-closed；一般公開
+artifact 與 structured receipt 的 hardlink 也拒絕，避免 episode 外 inode 冒充 episode-local control。
+`--init-signoff` 必須在寫 candidate manifest／signoff 前 REFUSE，direct handoff 必須回 errors；正常
+episode root 的 canonical transcript 仍照常掃描與綁定。這條源自 F-C1 mechanical P0：舊 subject 曾讓
+藏在 reserved namespace 的唯一 final transcript 被 Audience 綁定、VOICE 卻掃成零 candidate，兩份
+empty receipts 因而通過；handoff 驗 live tree，不得拿「未被 git 追蹤」當安全前提。
+
+其餘 `reviews` 外的 episode public discovery 也不得靜默略過 symlink／hardlink，episode root 本身也
+不得是 symlink：VOICE 的
+`discoverVoice05Artifacts` 以 `Voice05OperationalError` 拒絕，Audience 的
+`detectEpisodeOutputs`／`expectedHandoffArtifacts` 以 `AudienceArtifactOperationalError` 拒絕；
+`--init-signoff` 友善 REFUSE，direct validator 回傳 errors。測試錨點是「automatic discovery 拒絕
+root/nested artifact 與 public-dir symlink，一般檔案仍可掃描」與「audience public discovery 拒絕
+root/nested artifact 與 public-dir symlink，direct validator 回 errors 不 throw」；reserved namespace
+另由「reserved namespace 單一不變式：root/nested 的 file/dir/symlink 都是 operational failure」與
+「唯一 final transcript 與 candidate 藏在 .git/node_modules 時都 init fail-closed 且不寫檔」見證。
+
+即使同集另有合法 `.srt`，`transcript.md`／`字幕.md` 仍完全在 handoff artifact binding 與
+VOICE-05 scan universe 之外；它們只算 brief 期 post-record marker。這不是「已有 SRT 就順便綁入」的
+別名機制，公開內容不得放在這些未支援名稱下。
+
+自 EP47 起，`VOICE-05` 另有 report-only candidate scanner：
+
+```bash
+node tools/audit-script-progression.mjs ep<N>
+```
+
+`audit-script-progression.mjs` 是**手動診斷 CLI**，沒有 aggregate／CI 自動 caller；錄前例行可見性
+由 `check-audience-tone.mjs --phase brief` 這個 aggregate child 承擔，不得把 inventory 有列檔案
+誤寫成 audit CLI 會自動執行。
+
+scanner 只列出收窄的反差 thesis 與 `NO-DIRECTIVE` (b)(c) 候選；有候選仍 exit 0，只有 CLI／I/O／surface 解析失敗才 exit 2。Visible-text normalization 會移除 Unicode `Default_Ignorable_Code_Point`；Markdown／HTML／SRT rendered entity、inline styling tag 與 comment 不得把肉眼連續字拆開，HTML 相鄰 block、SRT cue 與純文字逐字稿相鄰實體行也保留中文跨行 discovery。`lint-ignore` comment 不能壓掉 VOICE-05 candidate；「標註版」也照掃。`--init-signoff` 會把 current candidate manifest 綁進 review subject；handoff 則獨立重掃，要求兩名 reviewer **各自**精確覆蓋全部 candidate、引用 current quote，並互相引用對方 structured receipt SHA。少一項、多一項、舊 hash、quote 漂移、兩人裁決不一致或任何 `rewrite` 都 BLOCK。
+
+EP47 起跑 `--phase brief` 時，Audience child 本身也會掃 current surface：首行有 surface 就印
+`VOICE-05=REPORT candidates=<n> surfaces=<n>`，無可掃 surface 則印
+`VOICE-05=DEFERRED(no-scannable-artifact)`。`REPORT` 即使命中仍 exit 0；它是錄前可見性，不是語意
+PASS。`DEFERRED` 也不是「零 candidate」，只代表目前還沒有可掃的公開文字 artifact。
+
+`callback`／`recap`／`transition`／`listener_orientation` 不能只填 enum：前兩者要指回 current artifact 的另一行／段落，`listener_orientation` 要有不同於 candidate 本身的 target anchor；`transition_from`／`transition_to` 必須在 candidate 的同一 representation 前後，兩側各距 1–2 units。純文字逐字稿以非空 physical line 作 review unit，candidate location 使用 scan-time provenance，不靠 receipt 再搜尋 occurrence；單一 typed anchor 若橫跨多個 unit（尤其同時吃到 candidate）直接不成立。Supported contrast 的 `contrast_x`／`contrast_y` 必須解析到不同 current location，且至少一側落在 candidate current unit；`first_person_self_strategy` 必須另附 candidate 外的 `self_strategy_context` 與第一人稱策略 marker。Reviewer model 必須能唯一解析到已知 provider family；unknown 或同時命中多 family 的含糊字串直接 BLOCK。
+
+Validator 另有 reason anti-copy canary：同一 reviewer 不得把去 reviewer 名、Unicode default-ignorable、空白與標點後完全相同的 reason 複製給不同 candidate；兩位 reviewer 對同一 candidate 也不得交出同樣的 normalized reason。Reviewer 名先用同一 normalization、去重並按長度降序移除，名字互為前綴或空白／連字號變體也不能逃逸。這只擋逐字／格式性複製，**不證明兩人獨立思考、理由語意不同或 anchor 真能支持裁決**。機器只驗 evidence shape、位置與 currentness，`transition` 即使符合鄰近形狀仍可能被人類亂填；reviewer 誠信永遠不是 machine PASS claim。
+
+這個 canary **只檢查 `judgment.reason`，不檢查 `contrast.relation`**；兩位 reviewer 或多個 contrast
+candidate 重用同一段 relation 仍可能通過。Relation 的具體性與語意正確性仍由 reviewer 負責。
 
 `performance.applies`／`valuation.applies` 不是人工逃生鈕：brief 或 current 成品一旦出現追蹤績效、正負報酬、估值、便宜／偏貴或「現在能不能買」等命題，checker 會強制打開對應 gate。宣稱不適用但成品實際在講，直接 BLOCK。
 
-機器只能證明 schema、canonical 指紋、artifact hash、gate coverage 與 reviewer receipt 完整；**不能宣稱 AI 味、口吻或受眾適配已由機器判好**。語意裁決仍由 reviewer 讀 current 成品後負責。
+機器只能證明 schema、canonical 指紋、artifact hash、gate coverage 與 reviewer receipt 完整；**不能宣稱 AI 味、口吻或受眾適配已由機器判好**。語意裁決仍由 reviewer 讀 current 成品後負責。這是含最終逐字稿／SRT 的 final handoff 控制，不冒充錄音前 script-freeze 防線；brief phase 的 `REPORT` 只讓 candidate 提早可見，不替 handoff 簽 PASS。Artifact 漂移後不得沿用 receipt：刪除 current `audience-tone-signoff.json` 與 `voice05-candidates.json`，重新 `--init-signoff`，再由兩名 reviewer 依新 subject 重做兩份 receipt。
 
 ## 12. 生成前 gate
 
@@ -256,6 +321,7 @@ Handoff receipt 會綁 brief、`draft.md`、`title-and-description.md`、`record
 | `VOICE-02` | 「我／我們／你」符合 speech act 嗎？ | 稀釋責任、讀心或命令。 |
 | `VOICE-03` | 有連續對仗、否定、防衛或格言嗎？ | AI 文案病取代真實股票故事。 |
 | `VOICE-04` | 邊界只講一次且誠實嗎？ | 重複免責，或把送測寫成訂單。 |
+| `VOICE-05` | 反差 thesis 與疑似受眾指令是否逐項由兩名 reviewer 對 current artifact 裁處？ | candidate coverage 不完整、receipt 不 current、結構性 retain 無跨行 anchor、雙審不一致，或任一項仍須 rewrite。 |
 | `CHAN-01` | 符合載體嗎？ | 暖場進 Reel、研究表進 caption、逐字稿塞卡面。 |
 | `VIS-01` | 240px 看到主角、衝突與角色嗎？ | 只有放大才能理解。 |
 | `VIS-02` | 末頁有回扣開場且深色收尾嗎？ | 換無關金句，或全組色彩節奏錯。 |

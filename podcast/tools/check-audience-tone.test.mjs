@@ -9,22 +9,33 @@ import { fileURLToPath } from 'node:url'
 import {
   AUDIENCE_BRIEF_SCHEMA,
   AUDIENCE_SIGNOFF_SCHEMA,
+  AudienceArtifactOperationalError,
   currentCanonicalRefs,
+  detectEpisodeOutputs,
   expectedHandoffArtifacts,
+  findReviewDirectoryViolations,
   requiredReviewIds,
   reviewSubjectSha256,
   sha256File,
   validateAudienceBrief,
   validateAudienceSignoff,
 } from './lib/audience-tone-contract.mjs'
+import {
+  VOICE_05_REVIEW_SCHEMA,
+  Voice05OperationalError,
+  scanVoice05Candidates,
+  voice05ReviewPayloadSha256,
+} from './lib/voice-05-contract.mjs'
 
 const toolsDir = path.dirname(fileURLToPath(import.meta.url))
 const cli = path.join(toolsDir, 'check-audience-tone.mjs')
 
-function fixture(t) {
+function fixture(t, episode = 46) {
   const podcastDir = fs.mkdtempSync(path.join(os.tmpdir(), 'audience-tone-'))
   t.after(() => fs.rmSync(podcastDir, { recursive: true, force: true }))
-  const episodeDir = path.join(podcastDir, 'ep46')
+  const epName = `ep${episode}`
+  const episodeName = `EP${episode}`
+  const episodeDir = path.join(podcastDir, epName)
   fs.mkdirSync(episodeDir, { recursive: true })
   fs.mkdirSync(path.join(podcastDir, 'tools'), { recursive: true })
   for (const template of ['audience-brief.template.json', 'audience-tone-signoff.template.json']) {
@@ -36,8 +47,8 @@ function fixture(t) {
   fs.writeFileSync(path.join(episodeDir, 'research.md'), '# fact\n緯創資料來源\n')
   fs.writeFileSync(path.join(episodeDir, 'draft.md'), '緯創這一季毛利有沒有跟上？本集直接看財報。\n')
   fs.writeFileSync(path.join(episodeDir, 'title-and-description.md'), '緯創這一季留下多少獲利？\n')
-  fs.writeFileSync(path.join(episodeDir, 'ep46-逐字稿.md'), '緯創這一季毛利有沒有跟上？本集直接看財報。\n')
-  const audioPath = path.join(episodeDir, 'EP46-final.mp3')
+  fs.writeFileSync(path.join(episodeDir, `${epName}-逐字稿.md`), '緯創這一季毛利有沒有跟上？本集直接看財報。\n')
+  const audioPath = path.join(episodeDir, `${episodeName}-final.mp3`)
   fs.writeFileSync(audioPath, 'fixture audio bytes\n')
   const targets = ['draft.md', 'title-and-description.md'].map((rel) => ({
     kind: 'text',
@@ -46,9 +57,9 @@ function fixture(t) {
     bytes: fs.statSync(path.join(episodeDir, rel)).size,
   }))
   fs.writeFileSync(path.join(episodeDir, 'recording-binding.json'), `${JSON.stringify({
-    episode: 'EP46',
+    episode: episodeName,
     audio: {
-      rel: 'ep46/EP46-final.mp3',
+      rel: `${epName}/${episodeName}-final.mp3`,
       sha256: sha256File(audioPath),
       bytes: fs.statSync(audioPath).size,
     },
@@ -57,10 +68,10 @@ function fixture(t) {
   return { podcastDir, episodeDir }
 }
 
-function validBrief(podcastDir) {
+function validBrief(podcastDir, episode = 46) {
   return {
     schema_version: AUDIENCE_BRIEF_SCHEMA,
-    episode: 'EP46',
+    episode: `EP${episode}`,
     audience_version: '1.2',
     canonical_refs: currentCanonicalRefs(podcastDir),
     primary_entry_state: 'newcomer',
@@ -73,8 +84,8 @@ function validBrief(podcastDir) {
     one_sentence_answer: '先看下一季毛利與 EPS 能不能接上。',
     minimum_context_for_newcomer: '緯創是固定追蹤清單的一員，不是本週臨時挑的股票。',
     evidence: [
-      { claim: '固定追蹤清單有留下入選紀錄', source: 'ep46/research.md#fact' },
-      { claim: '毛利率要跟公司前一季比較', source: 'ep46/research.md#fact' },
+      { claim: '固定追蹤清單有留下入選紀錄', source: `ep${episode}/research.md#fact` },
+      { claim: '毛利率要跟公司前一季比較', source: `ep${episode}/research.md#fact` },
     ],
     stock_or_financial_payoff: '把營收成長接回下一季毛利率與 EPS。',
     next_public_checkpoint: '下次財報公告後重看毛利率與 EPS。',
@@ -108,15 +119,16 @@ function validBrief(podcastDir) {
   }
 }
 
-function anchorFor(id) {
+function anchorFor(id, episode = 46) {
   if (id === 'AUD-02' || id === 'MEAS-01') return { rel: 'audience-brief.json', quote: '緯創' }
   if (id.startsWith('VOICE-') || id === 'READ-01') {
-    return { rel: 'ep46-逐字稿.md', quote: '緯創這一季毛利有沒有跟上？本集直接看財報。' }
+    return { rel: `ep${episode}-逐字稿.md`, quote: '緯創這一季毛利有沒有跟上？本集直接看財報。' }
   }
   return { rel: 'draft.md', quote: '緯創這一季毛利有沒有跟上？本集直接看財報。' }
 }
 
 function validSignoff(brief, episodeDir) {
+  const episode = Number(String(brief.episode).replace(/\D/gu, ''))
   const briefSha256 = sha256File(path.join(episodeDir, 'audience-brief.json'))
   const artifacts = expectedHandoffArtifacts(episodeDir)
   const reviewIds = requiredReviewIds(brief)
@@ -169,7 +181,7 @@ function validSignoff(brief, episodeDir) {
   })
   return {
     schema_version: AUDIENCE_SIGNOFF_SCHEMA,
-    episode: 'EP46',
+    episode: `EP${episode}`,
     brief_sha256: briefSha256,
     review_subject_sha256: reviewSubject,
     artifacts,
@@ -178,9 +190,85 @@ function validSignoff(brief, episodeDir) {
       id,
       decision: 'pass',
       finding: `${id} 已逐項對照 current artifact，沒有未解 finding。`,
-      anchors: [anchorFor(id)],
+      anchors: id === 'VOICE-05' ? [] : [anchorFor(id, episode)],
     })),
+    voice_05: null,
   }
+}
+
+function replaceBoundArtifact(episodeDir, rel, text) {
+  const targetPath = path.join(episodeDir, rel)
+  fs.writeFileSync(targetPath, text)
+  const bindingPath = path.join(episodeDir, 'recording-binding.json')
+  const binding = JSON.parse(fs.readFileSync(bindingPath, 'utf8'))
+  const target = binding.targets.find((item) => item.rel === rel)
+  assert.ok(target, `recording-binding 缺 ${rel}`)
+  target.sha256 = sha256File(targetPath)
+  target.bytes = fs.statSync(targetPath).size
+  fs.writeFileSync(bindingPath, `${JSON.stringify(binding, null, 2)}\n`)
+}
+
+function initVoice05Fixture(t, { draftText = null } = {}) {
+  const { podcastDir, episodeDir } = fixture(t, 47)
+  if (draftText !== null) replaceBoundArtifact(episodeDir, 'draft.md', draftText)
+  const brief = validBrief(podcastDir, 47)
+  fs.writeFileSync(path.join(episodeDir, 'audience-brief.json'), `${JSON.stringify(brief, null, 2)}\n`)
+  const result = spawnSync(process.execPath, [cli, 'ep47', '--init-signoff', '--podcast-dir', podcastDir], {
+    encoding: 'utf8',
+  })
+  assert.equal(result.status, 0, `${result.stdout}${result.stderr}`)
+  const manifestPath = path.join(episodeDir, 'voice05-candidates.json')
+  const signoffPath = path.join(episodeDir, 'audience-tone-signoff.json')
+  return {
+    podcastDir,
+    episodeDir,
+    brief,
+    result,
+    manifestPath,
+    manifest: JSON.parse(fs.readFileSync(manifestPath, 'utf8')),
+    signoffPath,
+    initializedSignoff: JSON.parse(fs.readFileSync(signoffPath, 'utf8')),
+  }
+}
+
+function writeVoice05Receipts({ episodeDir, manifest, reviewSubject, reviewers, judgments = [] }) {
+  const receipts = reviewers.map((reviewer) => ({
+    schema_version: VOICE_05_REVIEW_SCHEMA,
+    reviewer: { name: reviewer.name, model: reviewer.model },
+    review_subject_sha256: reviewSubject,
+    candidate_set_sha256: manifest.candidate_set_sha256,
+    peer_initial_reviews: [],
+    judgments: structuredClone(judgments),
+  }))
+  const payloadHashes = receipts.map((receipt) => voice05ReviewPayloadSha256(receipt))
+  for (const [index, receipt] of receipts.entries()) {
+    receipt.peer_initial_reviews = receipts.flatMap((peer, peerIndex) => peerIndex === index ? [] : [{
+      name: peer.reviewer.name,
+      sha256: payloadHashes[peerIndex],
+    }])
+  }
+  return receipts.map((receipt) => {
+    const rel = `reviews/audience-tone/${receipt.reviewer.name.toLowerCase()}-voice05.json`
+    const file = path.join(episodeDir, rel)
+    fs.writeFileSync(file, `${JSON.stringify(receipt, null, 2)}\n`)
+    return { rel, sha256: sha256File(file) }
+  })
+}
+
+function clearPostRecordMarkers(episodeDir, episode = 47) {
+  for (const rel of [
+    'recording-binding.json',
+    'audience-tone-signoff.json',
+    'voice05-candidates.json',
+    'ep' + episode + '-逐字稿.md',
+    'ep' + episode + '-逐字稿.txt',
+    'ep' + episode + '-逐字稿-標註版.md',
+    'ep' + episode + '.srt',
+  ]) {
+    fs.rmSync(path.join(episodeDir, rel), { force: true })
+  }
+  fs.rmSync(path.join(episodeDir, 'reviews'), { recursive: true, force: true })
+  fs.rmSync(path.join(episodeDir, 'archive'), { recursive: true, force: true })
 }
 
 test('brief 正常通過；placeholder、unknown key 與 canonical drift 都會紅', (t) => {
@@ -349,6 +437,47 @@ test('handoff 綁 brief 與公開稿、兩名 reviewer、逐項可找到的 anch
   )
 })
 
+test('reviewer identity 以 NFKC、移除 Unicode default-ignorable、壓縮空白後判定，不得冒充兩人', (t) => {
+  const { podcastDir, episodeDir } = fixture(t)
+  const brief = validBrief(podcastDir)
+  fs.writeFileSync(path.join(episodeDir, 'audience-brief.json'), `${JSON.stringify(brief, null, 2)}\n`)
+  const signoff = validSignoff(brief, episodeDir)
+  const disguised = signoff.reviewers[1]
+  const oldName = disguised.name
+  const disguisedName = 'C\uFE0Flaude'
+  const oldInitialSha = disguised.initial_review.sha256
+  disguised.name = disguisedName
+
+  const initialPath = path.join(episodeDir, disguised.initial_review.rel)
+  fs.writeFileSync(
+    initialPath,
+    fs.readFileSync(initialPath, 'utf8').replace(`REVIEWER: ${oldName}`, `REVIEWER: ${disguisedName}`),
+  )
+  disguised.initial_review.sha256 = sha256File(initialPath)
+
+  for (const reviewer of signoff.reviewers) {
+    const crossPath = path.join(episodeDir, reviewer.cross_review.rel)
+    let crossText = fs.readFileSync(crossPath, 'utf8')
+      .replaceAll(oldInitialSha, disguised.initial_review.sha256)
+    if (reviewer === disguised) {
+      crossText = crossText
+        .replace(`REVIEWER: ${oldName}`, `REVIEWER: ${disguisedName}`)
+        .replace(`SIGN-OFF: ${oldName}`, `SIGN-OFF: ${disguisedName}`)
+    }
+    fs.writeFileSync(crossPath, crossText)
+    reviewer.cross_review.sha256 = sha256File(crossPath)
+  }
+
+  const result = validateAudienceSignoff(signoff, {
+    brief,
+    expectedEpisode: 46,
+    episodeDir,
+    podcastDir,
+  })
+  assert.equal(result.ok, false)
+  assert.match(result.errors.join('\n'), /reviewers 至少兩名不同 reviewer；不得 solo/)
+})
+
 test('recording binding 必須指向本集存在且 SHA 未漂移的音檔', (t) => {
   const { podcastDir, episodeDir } = fixture(t)
   const brief = validBrief(podcastDir)
@@ -408,7 +537,7 @@ test('evidence symlink 不得逃出 podcast 目錄', (t) => {
   const outside = fs.mkdtempSync(path.join(os.tmpdir(), 'audience-evidence-outside-'))
   t.after(() => fs.rmSync(outside, { recursive: true, force: true }))
   fs.writeFileSync(path.join(outside, 'external.md'), '# external\n')
-  fs.symlinkSync(path.join(outside, 'external.md'), path.join(episodeDir, 'escaped.md'))
+  fs.symlinkSync(path.join(outside, 'external.md'), path.join(podcastDir, 'escaped.md'))
 
   const brief = validBrief(podcastDir)
   brief.evidence[0].source = 'escaped.md#fact'
@@ -418,18 +547,22 @@ test('evidence symlink 不得逃出 podcast 目錄', (t) => {
   assert.match(result.errors.join('\n'), /evidence\[0\]\.source 找不到/)
 })
 
-test('episode root symlink 不得逃出 podcast 目錄', (t) => {
+test('episode root symlink 即使 target 留在 podcast 內也不得 follow', (t) => {
   const podcastDir = fs.mkdtempSync(path.join(os.tmpdir(), 'audience-root-'))
-  const outside = fs.mkdtempSync(path.join(os.tmpdir(), 'audience-root-outside-'))
   t.after(() => fs.rmSync(podcastDir, { recursive: true, force: true }))
-  t.after(() => fs.rmSync(outside, { recursive: true, force: true }))
-  fs.symlinkSync(outside, path.join(podcastDir, 'ep46'), 'dir')
+  const target = path.join(podcastDir, 'real-ep46')
+  fs.mkdirSync(target)
+  fs.symlinkSync(target, path.join(podcastDir, 'ep46'), 'dir')
 
   const escaped = spawnSync(process.execPath, [cli, 'ep46', '--phase', 'brief', '--podcast-dir', podcastDir], {
     encoding: 'utf8',
   })
   assert.equal(escaped.status, 2, `${escaped.stdout}${escaped.stderr}`)
-  assert.match(`${escaped.stdout}${escaped.stderr}`, /經 symlink 解析到 podcast\/ 外/)
+  assert.match(`${escaped.stdout}${escaped.stderr}`, /episode root 不得是 symlink；不會 follow/)
+  assert.throws(
+    () => expectedHandoffArtifacts(path.join(podcastDir, 'ep46')),
+    (error) => error instanceof AudienceArtifactOperationalError && /episode root symlink/.test(error.message),
+  )
 })
 
 test('CLI 對 EP45 明印 legacy N/A；--init-brief 不覆寫既有檔', (t) => {
@@ -449,4 +582,822 @@ test('CLI 對 EP45 明印 legacy N/A；--init-brief 不覆寫既有檔', (t) => 
   })
   assert.equal(second.status, 1)
   assert.match(second.stderr, /不覆寫/)
+})
+
+test('EP47 brief 只允許明示且 current episode dir 尚無 post-record marker', (t) => {
+  const { podcastDir, episodeDir } = fixture(t, 47)
+  const brief = validBrief(podcastDir, 47)
+  fs.writeFileSync(
+    path.join(episodeDir, 'audience-brief.json'),
+    JSON.stringify(brief, null, 2) + '\n',
+  )
+  clearPostRecordMarkers(episodeDir)
+
+  const clean = spawnSync(process.execPath, [cli, 'ep47', '--phase', 'brief', '--podcast-dir', podcastDir], {
+    encoding: 'utf8',
+  })
+  assert.equal(clean.status, 0, clean.stdout + clean.stderr)
+  assert.match(clean.stdout, /audience brief preflight/)
+  assert.match(clean.stdout.split('\n')[0], /VOICE-05=REPORT candidates=0 surfaces=2/)
+
+  fs.writeFileSync(path.join(episodeDir, 'draft.md'), '不要進場。\n')
+  const withCandidate = spawnSync(process.execPath, [cli, 'ep47', '--phase', 'brief', '--podcast-dir', podcastDir], {
+    encoding: 'utf8',
+  })
+  assert.equal(withCandidate.status, 0, withCandidate.stdout + withCandidate.stderr)
+  assert.match(withCandidate.stdout.split('\n')[0], /VOICE-05=REPORT candidates=1 surfaces=2/)
+
+  const markerCases = [
+    ['recording-binding.json', (dir) => fs.writeFileSync(path.join(dir, 'recording-binding.json'), '{}\n')],
+    ['audience-tone-signoff.json', (dir) => fs.writeFileSync(path.join(dir, 'audience-tone-signoff.json'), '{}\n')],
+    ['voice05-candidates.json', (dir) => fs.writeFileSync(path.join(dir, 'voice05-candidates.json'), '{}\n')],
+    ['ep47-逐字稿.md', (dir) => fs.writeFileSync(path.join(dir, 'ep47-逐字稿.md'), 'final transcript\n')],
+    ['ep47-逐字稿-標註版.md', (dir) => fs.writeFileSync(path.join(dir, 'ep47-逐字稿-標註版.md'), 'annotated transcript\n')],
+    ['reviews/', (dir) => fs.mkdirSync(path.join(dir, 'reviews'), { recursive: true })],
+    ['archive/recording-binding.json', (dir) => {
+      fs.mkdirSync(path.join(dir, 'archive'), { recursive: true })
+      fs.writeFileSync(path.join(dir, 'archive', 'recording-binding.json'), '{}\n')
+    }],
+    ['archive/audience-tone-signoff.json', (dir) => {
+      fs.mkdirSync(path.join(dir, 'archive'), { recursive: true })
+      fs.writeFileSync(path.join(dir, 'archive', 'audience-tone-signoff.json'), '{}\n')
+    }],
+    ['archive/voice05-candidates.json', (dir) => {
+      fs.mkdirSync(path.join(dir, 'archive'), { recursive: true })
+      fs.writeFileSync(path.join(dir, 'archive', 'voice05-candidates.json'), '{}\n')
+    }],
+    ['archive/ep47-transcript.md', (dir) => {
+      fs.mkdirSync(path.join(dir, 'archive'), { recursive: true })
+      fs.writeFileSync(path.join(dir, 'archive', 'ep47-transcript.md'), 'final transcript\n')
+    }],
+    ['archive/reviews/', (dir) => fs.mkdirSync(path.join(dir, 'archive', 'reviews'), { recursive: true })],
+    ['archive/reviews', (dir) => {
+      fs.mkdirSync(path.join(dir, 'archive'), { recursive: true })
+      fs.writeFileSync(path.join(dir, 'archive', 'reviews'), 'post-record marker\n')
+    }],
+  ]
+  for (const [marker, createMarker] of markerCases) {
+    clearPostRecordMarkers(episodeDir)
+    createMarker(episodeDir)
+    const blocked = spawnSync(process.execPath, [cli, 'ep47', '--phase', 'brief', '--podcast-dir', podcastDir], {
+      encoding: 'utf8',
+    })
+    assert.equal(blocked.status, 1, marker + '\n' + blocked.stdout + blocked.stderr)
+    assert.match(blocked.stderr, /--phase brief 只允許乾淨的錄音前階段/)
+    assert.ok(blocked.stderr.includes(marker), blocked.stderr)
+  }
+})
+
+test('EP47 brief 無可掃稿面明印 DEFERRED；surface 解析失敗才 exit 2', (t) => {
+  const { podcastDir, episodeDir } = fixture(t, 47)
+  const brief = validBrief(podcastDir, 47)
+  fs.writeFileSync(path.join(episodeDir, 'audience-brief.json'), `${JSON.stringify(brief, null, 2)}\n`)
+  clearPostRecordMarkers(episodeDir)
+  fs.rmSync(path.join(episodeDir, 'draft.md'))
+  fs.rmSync(path.join(episodeDir, 'title-and-description.md'))
+
+  const deferred = spawnSync(process.execPath, [cli, 'ep47', '--phase', 'brief', '--podcast-dir', podcastDir], {
+    encoding: 'utf8',
+  })
+  assert.equal(deferred.status, 0, deferred.stdout + deferred.stderr)
+  assert.match(deferred.stdout.split('\n')[0], /VOICE-05=DEFERRED\(no-scannable-artifact\)/)
+  assert.doesNotMatch(deferred.stdout, /candidates=0/)
+  assert.equal(fs.existsSync(path.join(episodeDir, 'voice05-candidates.json')), false)
+
+  const unreadableDraft = path.join(episodeDir, 'draft.md')
+  fs.writeFileSync(unreadableDraft, '不要進場。\n')
+  fs.chmodSync(unreadableDraft, 0o000)
+  const broken = spawnSync(process.execPath, [cli, 'ep47', '--phase', 'brief', '--podcast-dir', podcastDir], {
+    encoding: 'utf8',
+  })
+  fs.chmodSync(unreadableDraft, 0o600)
+  assert.equal(broken.status, 2, broken.stdout + broken.stderr)
+  assert.match(broken.stderr, /VOICE-05 BRIEF SCAN ERROR:/)
+})
+
+test('reviews 不進 public universe，但藏 review HTML 時 direct handoff fail-closed', (t) => {
+  const { podcastDir, episodeDir } = fixture(t, 46)
+  const brief = validBrief(podcastDir, 46)
+  fs.writeFileSync(path.join(episodeDir, 'audience-brief.json'), `${JSON.stringify(brief, null, 2)}\n`)
+  const signoff = validSignoff(brief, episodeDir)
+  const reviewDir = path.join(episodeDir, 'reviews', 'audience-tone')
+  fs.writeFileSync(path.join(reviewDir, 'initial.html'), '<main>review only</main>\n')
+
+  assert.equal(expectedHandoffArtifacts(episodeDir).some((artifact) => artifact.rel.startsWith('reviews/')), false)
+  assert.deepEqual(detectEpisodeOutputs(episodeDir), ['podcast'])
+  const result = validateAudienceSignoff(signoff, {
+    brief,
+    expectedEpisode: 46,
+    episodeDir,
+    podcastDir,
+  })
+  assert.equal(result.ok, false)
+  assert.match(result.errors.join('\n'), /reviews\/audience-tone\/initial\.html（public-output-extension）/)
+})
+
+test('reviews guard 遞迴拒絕 public artifact 與 file\/dir symlink，仍允許 canonical review md\/json', (t) => {
+  const { podcastDir, episodeDir } = fixture(t, 47)
+  const reviewDir = path.join(episodeDir, 'reviews', 'audience-tone')
+  const nestedDir = path.join(episodeDir, 'cards', 'reviews', 'nested')
+  fs.mkdirSync(reviewDir, { recursive: true })
+  fs.mkdirSync(nestedDir, { recursive: true })
+  fs.writeFileSync(path.join(reviewDir, 'claude-initial.md'), '# review\n')
+  fs.writeFileSync(path.join(reviewDir, 'claude-cross.md'), '# cross review\n')
+  fs.writeFileSync(path.join(reviewDir, 'qwen-voice05.json'), '{}\n')
+  fs.writeFileSync(path.join(reviewDir, 'transcript-audit.json'), '{}\n')
+  fs.mkdirSync(path.join(reviewDir, 'empty'), { recursive: true })
+  assert.deepEqual(findReviewDirectoryViolations(episodeDir), [])
+
+  for (const rel of [
+    'card.HTML',
+    'card.htm',
+    'cover.png',
+    'cover.jpg',
+    'cover.jpeg',
+    'Shorts.JSON',
+    'draft.md',
+    'title-and-description.md',
+    'caption.md',
+    'recording-binding.json',
+    'voice05-candidates.json',
+    'episode-transcript.txt',
+    'ep47-逐字稿.md',
+    'ep47-字幕.txt',
+    'episode.srt',
+  ]) {
+    fs.writeFileSync(path.join(nestedDir, rel), 'hidden output\n')
+  }
+  for (const rel of ['review.csv', 'review.pdf', 'review.webp', 'review.mp3']) {
+    fs.writeFileSync(path.join(nestedDir, rel), 'unsupported review file\n')
+  }
+  const outsideFile = path.join(podcastDir, 'outside-review.md')
+  const outsideDir = path.join(podcastDir, 'outside-review-dir')
+  fs.writeFileSync(outsideFile, '# outside\n')
+  fs.mkdirSync(outsideDir)
+  fs.symlinkSync(outsideFile, path.join(reviewDir, 'linked-review.md'))
+  fs.symlinkSync(outsideDir, path.join(episodeDir, 'cards', 'reviews', 'linked-review-dir'), 'dir')
+
+  const violations = findReviewDirectoryViolations(episodeDir)
+  const byRel = new Map(violations.map((violation) => [violation.rel, violation.reason]))
+  for (const rel of [
+    'card.HTML',
+    'card.htm',
+    'cover.png',
+    'cover.jpg',
+    'cover.jpeg',
+    'Shorts.JSON',
+    'draft.md',
+    'title-and-description.md',
+    'caption.md',
+    'recording-binding.json',
+    'voice05-candidates.json',
+    'episode-transcript.txt',
+    'ep47-逐字稿.md',
+    'ep47-字幕.txt',
+    'episode.srt',
+  ]) {
+    assert.ok(byRel.has(`cards/reviews/nested/${rel}`), rel)
+  }
+  for (const rel of ['review.csv', 'review.pdf', 'review.webp', 'review.mp3']) {
+    assert.equal(byRel.get(`cards/reviews/nested/${rel}`), 'unsupported-review-extension', rel)
+  }
+  assert.equal(byRel.get('reviews/audience-tone/linked-review.md'), 'symlink')
+  assert.equal(byRel.get('cards/reviews/linked-review-dir'), 'symlink')
+})
+
+test('reviews 內的 .git/node_modules 不論 file、dir、symlink 都 fail-closed', (t) => {
+  const cases = [
+    ['reviews/audience-tone/.git', 'file'],
+    ['reviews/audience-tone/node_modules', 'dir'],
+    ['cards/reviews/nested/.git', 'symlink'],
+  ]
+  for (const [rel, kind] of cases) {
+    const { podcastDir, episodeDir } = fixture(t, 47)
+    const target = path.join(episodeDir, rel)
+    fs.mkdirSync(path.dirname(target), { recursive: true })
+    if (kind === 'file') fs.writeFileSync(target, '{}\n')
+    if (kind === 'dir') fs.mkdirSync(target)
+    if (kind === 'symlink') {
+      const outside = path.join(podcastDir, 'outside-reserved-target')
+      fs.writeFileSync(outside, '{}\n')
+      fs.symlinkSync(outside, target)
+    }
+    assert.ok(
+      findReviewDirectoryViolations(episodeDir)
+        .some((violation) => violation.rel === rel && violation.reason === 'reserved-namespace'),
+      `${kind}: ${rel}`,
+    )
+  }
+})
+
+test('reviews guard 拒絕 root 與 nested reviews directory symlink', (t) => {
+  const rootFixture = fixture(t, 47)
+  const rootTarget = path.join(rootFixture.podcastDir, 'root-review-target')
+  fs.mkdirSync(rootTarget)
+  fs.mkdirSync(path.join(rootFixture.episodeDir, 'reviews'), { recursive: true })
+  fs.rmSync(path.join(rootFixture.episodeDir, 'reviews'), { recursive: true })
+  fs.symlinkSync(rootTarget, path.join(rootFixture.episodeDir, 'reviews'), 'dir')
+  assert.deepEqual(findReviewDirectoryViolations(rootFixture.episodeDir), [
+    { rel: 'reviews', reason: 'symlink' },
+  ])
+
+  const nestedFixture = fixture(t, 47)
+  const nestedTarget = path.join(nestedFixture.podcastDir, 'nested-review-target')
+  fs.mkdirSync(nestedTarget)
+  fs.mkdirSync(path.join(nestedFixture.episodeDir, 'cards'), { recursive: true })
+  fs.symlinkSync(nestedTarget, path.join(nestedFixture.episodeDir, 'cards', 'reviews'), 'dir')
+  assert.deepEqual(findReviewDirectoryViolations(nestedFixture.episodeDir), [
+    { rel: 'cards/reviews', reason: 'symlink' },
+  ])
+})
+
+test('audience public discovery 與 VOICE 同收 .htm/大小寫 HTML，並拒絕 symlink', (t) => {
+  const ordinary = fixture(t, 46)
+  fs.mkdirSync(path.join(ordinary.episodeDir, 'cards'), { recursive: true })
+  fs.writeFileSync(path.join(ordinary.episodeDir, 'cards', 'card.HTM'), '<main>current card</main>\n')
+  assert.deepEqual(detectEpisodeOutputs(ordinary.episodeDir), ['carousel', 'podcast'])
+  assert.equal(
+    expectedHandoffArtifacts(ordinary.episodeDir).some((artifact) => artifact.rel === 'cards/card.HTM'),
+    true,
+  )
+  assert.equal(
+    scanVoice05Candidates({ episodeDir: ordinary.episodeDir }).artifacts
+      .some((artifact) => artifact.rel === 'cards/card.HTM'),
+    true,
+  )
+
+  const nonCanonicalShorts = fixture(t, 46)
+  fs.writeFileSync(path.join(nonCanonicalShorts.episodeDir, 'SHORTS.JSON'), '{"clips":[]}\n')
+  for (const discover of [expectedHandoffArtifacts, detectEpisodeOutputs]) {
+    assert.throws(
+      () => discover(nonCanonicalShorts.episodeDir),
+      (error) => error instanceof AudienceArtifactOperationalError &&
+        /canonical lowercase shorts\.json/.test(error.message),
+    )
+  }
+  assert.throws(
+    () => scanVoice05Candidates({ episodeDir: nonCanonicalShorts.episodeDir }),
+    (error) => error instanceof Voice05OperationalError &&
+      /canonical lowercase shorts\.json/.test(error.message),
+  )
+
+  const cases = [
+    {
+      rel: 'card.html',
+      setup({ podcastDir, episodeDir }) {
+        const target = path.join(podcastDir, 'outside-card.html')
+        fs.writeFileSync(target, '<main>outside card</main>\n')
+        fs.symlinkSync(target, path.join(episodeDir, 'card.html'))
+      },
+    },
+    {
+      rel: 'cards/card.html',
+      setup({ podcastDir, episodeDir }) {
+        const target = path.join(podcastDir, 'outside-nested-card.html')
+        fs.writeFileSync(target, '<main>outside card</main>\n')
+        fs.mkdirSync(path.join(episodeDir, 'cards'), { recursive: true })
+        fs.symlinkSync(target, path.join(episodeDir, 'cards', 'card.html'))
+      },
+    },
+    {
+      rel: 'cards',
+      setup({ podcastDir, episodeDir }) {
+        const target = path.join(podcastDir, 'outside-cards')
+        fs.mkdirSync(target)
+        fs.writeFileSync(path.join(target, 'card.html'), '<main>outside card</main>\n')
+        fs.symlinkSync(target, path.join(episodeDir, 'cards'), 'dir')
+      },
+    },
+  ]
+  for (const item of cases) {
+    const current = fixture(t, 46)
+    const brief = validBrief(current.podcastDir, 46)
+    fs.writeFileSync(
+      path.join(current.episodeDir, 'audience-brief.json'),
+      `${JSON.stringify(brief, null, 2)}\n`,
+    )
+    const signoff = validSignoff(brief, current.episodeDir)
+    item.setup(current)
+    for (const discover of [expectedHandoffArtifacts, detectEpisodeOutputs]) {
+      assert.throws(
+        () => discover(current.episodeDir),
+        (error) => error instanceof AudienceArtifactOperationalError &&
+          error.message.includes('symlink') && error.message.includes(item.rel),
+        `${discover.name}: ${item.rel}`,
+      )
+    }
+    const result = validateAudienceSignoff(signoff, {
+      brief,
+      expectedEpisode: 46,
+      episodeDir: current.episodeDir,
+      podcastDir: current.podcastDir,
+    })
+    assert.equal(result.ok, false)
+    assert.match(result.errors.join('\n'), new RegExp(`operational failure.*symlink.*${item.rel.replace('/', '\\/')}`))
+  }
+})
+
+test('Audience public/review walker 與 review ref resolver 都拒絕 hardlink', (t) => {
+  const publicFixture = fixture(t, 46)
+  const outsideCard = path.join(publicFixture.podcastDir, 'outside-card.HTM')
+  fs.writeFileSync(outsideCard, '<main>hardlinked card</main>\n')
+  fs.mkdirSync(path.join(publicFixture.episodeDir, 'cards'), { recursive: true })
+  fs.linkSync(outsideCard, path.join(publicFixture.episodeDir, 'cards', 'card.HTM'))
+  for (const discover of [expectedHandoffArtifacts, detectEpisodeOutputs]) {
+    assert.throws(
+      () => discover(publicFixture.episodeDir),
+      (error) => error instanceof AudienceArtifactOperationalError &&
+        /hardlink：cards\/card\.HTM/.test(error.message),
+      discover.name,
+    )
+  }
+
+  const reviewFixture = fixture(t, 46)
+  const brief = validBrief(reviewFixture.podcastDir, 46)
+  fs.writeFileSync(
+    path.join(reviewFixture.episodeDir, 'audience-brief.json'),
+    `${JSON.stringify(brief, null, 2)}\n`,
+  )
+  const signoff = validSignoff(brief, reviewFixture.episodeDir)
+  const initialRel = signoff.reviewers[0].initial_review.rel
+  fs.linkSync(
+    path.join(reviewFixture.episodeDir, initialRel),
+    path.join(reviewFixture.podcastDir, 'outside-review-receipt.md'),
+  )
+  assert.ok(findReviewDirectoryViolations(reviewFixture.episodeDir)
+    .some((violation) => violation.rel === initialRel && violation.reason === 'hardlink'))
+
+  const result = validateAudienceSignoff(signoff, {
+    brief,
+    expectedEpisode: 46,
+    episodeDir: reviewFixture.episodeDir,
+    podcastDir: reviewFixture.podcastDir,
+  })
+  assert.equal(result.ok, false)
+  assert.match(result.errors.join('\n'), /reviews\/audience-tone\/claude-initial\.md（hardlink）/)
+  assert.match(result.errors.join('\n'), /reviewers\[0\]\.initial_review 不接受 hardlink/)
+})
+
+test('--init-signoff 遇 public artifact symlink 友善 REFUSE，不寫 manifest/signoff', (t) => {
+  const { podcastDir, episodeDir } = fixture(t, 47)
+  const brief = validBrief(podcastDir, 47)
+  fs.writeFileSync(path.join(episodeDir, 'audience-brief.json'), `${JSON.stringify(brief, null, 2)}\n`)
+  const target = path.join(podcastDir, 'outside-card.html')
+  fs.writeFileSync(target, '<main>outside card</main>\n')
+  fs.symlinkSync(target, path.join(episodeDir, 'card.html'))
+
+  const result = spawnSync(process.execPath, [cli, 'ep47', '--init-signoff', '--podcast-dir', podcastDir], {
+    encoding: 'utf8',
+  })
+  assert.equal(result.status, 1, result.stdout + result.stderr)
+  assert.match(result.stderr, /REFUSE: audience current artifact discovery 失敗.*symlink：card\.html/)
+  assert.equal(fs.existsSync(path.join(episodeDir, 'voice05-candidates.json')), false)
+  assert.equal(fs.existsSync(path.join(episodeDir, 'audience-tone-signoff.json')), false)
+})
+
+test('Audience/VOICE 共同拒絕任意層級 reserved namespace，direct validator 回 errors', (t) => {
+  const cases = [
+    {
+      rel: '.git',
+      setup({ episodeDir }) {
+        fs.mkdirSync(path.join(episodeDir, '.git'))
+      },
+    },
+    {
+      rel: 'cards/node_modules',
+      setup({ episodeDir }) {
+        fs.mkdirSync(path.join(episodeDir, 'cards', 'node_modules'), { recursive: true })
+      },
+    },
+    {
+      rel: 'node_modules',
+      setup({ episodeDir }) {
+        fs.writeFileSync(path.join(episodeDir, 'node_modules'), 'reserved regular file\n')
+      },
+    },
+    {
+      rel: 'cards/.git',
+      setup({ episodeDir }) {
+        fs.mkdirSync(path.join(episodeDir, 'cards'), { recursive: true })
+        fs.writeFileSync(path.join(episodeDir, 'cards', '.git'), 'reserved regular file\n')
+      },
+    },
+    {
+      rel: '.git',
+      setup({ podcastDir, episodeDir }) {
+        const target = path.join(podcastDir, 'outside-git')
+        fs.mkdirSync(target)
+        fs.symlinkSync(target, path.join(episodeDir, '.git'), 'dir')
+      },
+    },
+    {
+      rel: 'cards/node_modules',
+      setup({ podcastDir, episodeDir }) {
+        const target = path.join(podcastDir, 'outside-node-modules')
+        fs.mkdirSync(target)
+        fs.mkdirSync(path.join(episodeDir, 'cards'), { recursive: true })
+        fs.symlinkSync(target, path.join(episodeDir, 'cards', 'node_modules'), 'dir')
+      },
+    },
+  ]
+  for (const item of cases) {
+    const current = fixture(t, 46)
+    const brief = validBrief(current.podcastDir, 46)
+    fs.writeFileSync(
+      path.join(current.episodeDir, 'audience-brief.json'),
+      `${JSON.stringify(brief, null, 2)}\n`,
+    )
+    const signoff = validSignoff(brief, current.episodeDir)
+    item.setup(current)
+    assert.throws(
+      () => scanVoice05Candidates({ episodeDir: current.episodeDir }),
+      (error) => error instanceof Voice05OperationalError && error.message.includes(item.rel),
+      `VOICE: ${item.rel}`,
+    )
+    for (const discover of [expectedHandoffArtifacts, detectEpisodeOutputs]) {
+      assert.throws(
+        () => discover(current.episodeDir),
+        (error) => error instanceof AudienceArtifactOperationalError && error.message.includes(item.rel),
+        `${discover.name}: ${item.rel}`,
+      )
+    }
+    const result = validateAudienceSignoff(signoff, {
+      brief,
+      expectedEpisode: 46,
+      episodeDir: current.episodeDir,
+      podcastDir: current.podcastDir,
+    })
+    assert.equal(result.ok, false)
+    assert.match(result.errors.join('\n'), /保留 namespace/)
+  }
+})
+
+test('唯一 final transcript 與 candidate 藏在 .git/node_modules 時都 init fail-closed 且不寫檔', (t) => {
+  for (const namespace of ['.git', 'node_modules']) {
+    const { podcastDir, episodeDir } = fixture(t, 47)
+    const brief = validBrief(podcastDir, 47)
+    fs.writeFileSync(path.join(episodeDir, 'audience-brief.json'), `${JSON.stringify(brief, null, 2)}\n`)
+    const signoff = validSignoff(brief, episodeDir)
+    fs.rmSync(path.join(episodeDir, 'ep47-逐字稿.md'))
+    fs.mkdirSync(path.join(episodeDir, namespace))
+    fs.writeFileSync(path.join(episodeDir, namespace, 'ep47-逐字稿.md'), '不要進場。\n')
+
+    assert.throws(
+      () => scanVoice05Candidates({ episodeDir }),
+      (error) => error instanceof Voice05OperationalError && error.message.includes(namespace),
+      `VOICE: ${namespace}`,
+    )
+    assert.throws(
+      () => expectedHandoffArtifacts(episodeDir),
+      (error) => error instanceof AudienceArtifactOperationalError && error.message.includes(namespace),
+      `Audience: ${namespace}`,
+    )
+    const direct = validateAudienceSignoff(signoff, {
+      brief,
+      expectedEpisode: 47,
+      episodeDir,
+      podcastDir,
+    })
+    assert.equal(direct.ok, false, namespace)
+    assert.ok(direct.errors.join('\n').includes(`保留 namespace：${namespace}`), namespace)
+
+    const result = spawnSync(process.execPath, [cli, 'ep47', '--init-signoff', '--podcast-dir', podcastDir], {
+      encoding: 'utf8',
+    })
+    assert.equal(result.status, 1, namespace + '\n' + result.stdout + result.stderr)
+    assert.ok(
+      result.stderr.includes('REFUSE: audience current artifact discovery 失敗') &&
+        result.stderr.includes(`保留 namespace：${namespace}`),
+      namespace + '\n' + result.stderr,
+    )
+    assert.equal(fs.existsSync(path.join(episodeDir, 'voice05-candidates.json')), false, namespace)
+    assert.equal(fs.existsSync(path.join(episodeDir, 'audience-tone-signoff.json')), false, namespace)
+  }
+})
+
+test('--init-signoff 在寫 manifest/signoff 前拒絕 reviews/ 內的 nested public artifact', (t) => {
+  const { podcastDir, episodeDir } = fixture(t, 47)
+  const brief = validBrief(podcastDir, 47)
+  fs.writeFileSync(path.join(episodeDir, 'audience-brief.json'), `${JSON.stringify(brief, null, 2)}\n`)
+  const hiddenDir = path.join(episodeDir, 'cards', 'reviews', 'nested')
+  fs.mkdirSync(hiddenDir, { recursive: true })
+  fs.writeFileSync(path.join(hiddenDir, 'shorts.json'), '{}\n')
+
+  const result = spawnSync(process.execPath, [cli, 'ep47', '--init-signoff', '--podcast-dir', podcastDir], {
+    encoding: 'utf8',
+  })
+  assert.equal(result.status, 1, result.stdout + result.stderr)
+  assert.match(result.stderr, /cards\/reviews\/nested\/shorts\.json（known-public-artifact）/)
+  assert.equal(fs.existsSync(path.join(episodeDir, 'voice05-candidates.json')), false)
+  assert.equal(fs.existsSync(path.join(episodeDir, 'audience-tone-signoff.json')), false)
+})
+
+test('刪掉 recording binding 仍不能靠 signoff／final transcript／candidate manifest 降回 brief', (t) => {
+  for (const [name, markerRel] of [
+    ['signoff', 'audience-tone-signoff.json'],
+    ['transcript', 'ep47-逐字稿.md'],
+    ['candidate', 'voice05-candidates.json'],
+  ]) {
+    const { podcastDir, episodeDir } = fixture(t, 47)
+    const brief = validBrief(podcastDir, 47)
+    fs.writeFileSync(
+      path.join(episodeDir, 'audience-brief.json'),
+      JSON.stringify(brief, null, 2) + '\n',
+    )
+    clearPostRecordMarkers(episodeDir)
+    fs.writeFileSync(path.join(episodeDir, markerRel), '{}\n')
+    assert.equal(fs.existsSync(path.join(episodeDir, 'recording-binding.json')), false)
+
+    const result = spawnSync(process.execPath, [cli, 'ep47', '--phase', 'brief', '--podcast-dir', podcastDir], {
+      encoding: 'utf8',
+    })
+    assert.equal(result.status, 1, name + '\n' + result.stdout + result.stderr)
+    assert.match(result.stderr, /不得靠刪除單一 binding 降級/)
+    assert.ok(result.stderr.includes(markerRel), result.stderr)
+  }
+})
+
+test('標註版逐字稿不能冒充 final transcript：init 與 handoff validator 都判紅', (t) => {
+  const initFixture = fixture(t, 47)
+  const initBrief = validBrief(initFixture.podcastDir, 47)
+  fs.writeFileSync(
+    path.join(initFixture.episodeDir, 'audience-brief.json'),
+    JSON.stringify(initBrief, null, 2) + '\n',
+  )
+  fs.renameSync(
+    path.join(initFixture.episodeDir, 'ep47-逐字稿.md'),
+    path.join(initFixture.episodeDir, 'ep47-逐字稿-標註版.md'),
+  )
+  const init = spawnSync(process.execPath, [cli, 'ep47', '--init-signoff', '--podcast-dir', initFixture.podcastDir], {
+    encoding: 'utf8',
+  })
+  assert.equal(init.status, 1, init.stdout + init.stderr)
+  assert.match(init.stderr, /缺最終逐字稿或 SRT/)
+
+  const validationFixture = fixture(t, 46)
+  const validationBrief = validBrief(validationFixture.podcastDir, 46)
+  fs.writeFileSync(
+    path.join(validationFixture.episodeDir, 'audience-brief.json'),
+    JSON.stringify(validationBrief, null, 2) + '\n',
+  )
+  fs.renameSync(
+    path.join(validationFixture.episodeDir, 'ep46-逐字稿.md'),
+    path.join(validationFixture.episodeDir, 'ep46-逐字稿-標註版.md'),
+  )
+  const signoff = validSignoff(validationBrief, validationFixture.episodeDir)
+  const validated = validateAudienceSignoff(signoff, {
+    brief: validationBrief,
+    expectedEpisode: 46,
+    episodeDir: validationFixture.episodeDir,
+    podcastDir: validationFixture.podcastDir,
+  })
+  assert.match(validated.errors.join('\n'), /handoff 缺最終逐字稿或 SRT/)
+  assert.ok(!expectedHandoffArtifacts(validationFixture.episodeDir)
+    .some((artifact) => artifact.rel.includes('標註版')))
+})
+
+test('EP47 --init-signoff 把 VOICE-05 manifest 綁進 artifacts 與 review subject；缺雙 receipt 判紅', (t) => {
+  const {
+    podcastDir,
+    brief,
+    manifestPath,
+    manifest,
+    initializedSignoff,
+  } = initVoice05Fixture(t)
+
+  const requiredIds = requiredReviewIds(brief)
+  assert.ok(requiredIds.includes('VOICE-05'), requiredIds.join(','))
+  assert.equal(manifest.episode, 'EP47')
+  assert.deepEqual(manifest.candidates, [])
+  assert.equal(initializedSignoff.voice_05.candidate_manifest.rel, 'voice05-candidates.json')
+  assert.equal(initializedSignoff.voice_05.candidate_manifest.sha256, sha256File(manifestPath))
+  assert.deepEqual(initializedSignoff.voice_05.reviewer_receipts, [])
+  assert.ok(initializedSignoff.artifacts.some((artifact) => artifact.rel === 'voice05-candidates.json'))
+  assert.ok(initializedSignoff.checks.some((check) => check.id === 'VOICE-05'))
+
+  const checkIds = initializedSignoff.checks.map((check) => check.id)
+  assert.equal(initializedSignoff.review_subject_sha256, reviewSubjectSha256({
+    briefSha256: initializedSignoff.brief_sha256,
+    artifacts: initializedSignoff.artifacts,
+    requiredIds: checkIds,
+  }))
+  assert.notEqual(initializedSignoff.review_subject_sha256, reviewSubjectSha256({
+    briefSha256: initializedSignoff.brief_sha256,
+    artifacts: initializedSignoff.artifacts.filter((artifact) => artifact.rel !== 'voice05-candidates.json'),
+    requiredIds: checkIds,
+  }))
+
+  const handoff = spawnSync(process.execPath, [cli, 'ep47', '--phase', 'handoff', '--podcast-dir', podcastDir], {
+    encoding: 'utf8',
+  })
+  assert.equal(handoff.status, 1, `${handoff.stdout}${handoff.stderr}`)
+  assert.match(handoff.stderr, /VOICE-05: reviewer receipts 至少 2 份/)
+})
+
+test('EP47 零 candidate 仍須兩份 structured receipt，雙 reviewer 完整時 handoff PASS', (t) => {
+  const {
+    podcastDir,
+    episodeDir,
+    brief,
+    manifest,
+    signoffPath,
+    initializedSignoff,
+  } = initVoice05Fixture(t)
+  assert.equal(manifest.candidates.length, 0)
+
+  const signoff = validSignoff(brief, episodeDir)
+  assert.equal(signoff.review_subject_sha256, initializedSignoff.review_subject_sha256)
+  signoff.voice_05 = {
+    candidate_manifest: initializedSignoff.voice_05.candidate_manifest,
+    reviewer_receipts: writeVoice05Receipts({
+      episodeDir,
+      manifest,
+      reviewSubject: signoff.review_subject_sha256,
+      reviewers: signoff.reviewers,
+    }),
+  }
+  fs.writeFileSync(signoffPath, `${JSON.stringify(signoff, null, 2)}\n`)
+
+  const handoff = spawnSync(process.execPath, [cli, 'ep47', '--phase', 'handoff', '--podcast-dir', podcastDir], {
+    encoding: 'utf8',
+  })
+  assert.equal(handoff.status, 0, `${handoff.stdout}${handoff.stderr}`)
+  assert.match(handoff.stdout, /PASS: EP47 audience\/tone receipt integrity/)
+  assert.match(handoff.stdout, /voice05_candidates=0/)
+})
+
+test('VOICE-05 Audience anchor allowlist 接受 nested shorts.json 公開文字', (t) => {
+  const { podcastDir, episodeDir } = fixture(t, 47)
+  fs.mkdirSync(path.join(episodeDir, 'social'), { recursive: true })
+  fs.writeFileSync(path.join(episodeDir, 'social', 'shorts.json'), `${JSON.stringify({
+    episode: 'EP47',
+    clips: [{
+      n: 1,
+      title: '緯創財報拆解',
+      type: '財報整理',
+      evidence: ['本季毛利率與 EPS'],
+      outro_card: '只看下一季公開數字',
+    }],
+  }, null, 2)}\n`)
+  const brief = validBrief(podcastDir, 47)
+  brief.planned_outputs.push('shorts')
+  fs.writeFileSync(path.join(episodeDir, 'audience-brief.json'), `${JSON.stringify(brief, null, 2)}\n`)
+
+  const initialized = spawnSync(process.execPath, [cli, 'ep47', '--init-signoff', '--podcast-dir', podcastDir], {
+    encoding: 'utf8',
+  })
+  assert.equal(initialized.status, 0, initialized.stdout + initialized.stderr)
+  const initializedSignoff = JSON.parse(
+    fs.readFileSync(path.join(episodeDir, 'audience-tone-signoff.json'), 'utf8'),
+  )
+  const manifest = JSON.parse(fs.readFileSync(path.join(episodeDir, 'voice05-candidates.json'), 'utf8'))
+  assert.equal(manifest.candidates.length, 0)
+
+  const signoff = validSignoff(brief, episodeDir)
+  assert.equal(signoff.review_subject_sha256, initializedSignoff.review_subject_sha256)
+  signoff.checks.find((check) => check.id === 'VOICE-05').anchors = [{
+    rel: 'social/shorts.json',
+    quote: '緯創財報拆解',
+  }]
+  signoff.voice_05 = {
+    candidate_manifest: initializedSignoff.voice_05.candidate_manifest,
+    reviewer_receipts: writeVoice05Receipts({
+      episodeDir,
+      manifest,
+      reviewSubject: signoff.review_subject_sha256,
+      reviewers: signoff.reviewers,
+    }),
+  }
+
+  const result = validateAudienceSignoff(signoff, {
+    brief,
+    expectedEpisode: 47,
+    episodeDir,
+    podcastDir,
+  })
+  assert.equal(result.ok, true, result.errors.join('\n'))
+})
+
+test('VOICE-05 manifest 是合法但 falsy 的 JSON 也必須驗 schema，不能跳過 validator', (t) => {
+  const {
+    podcastDir,
+    episodeDir,
+    brief,
+    manifest,
+    manifestPath,
+    initializedSignoff,
+  } = initVoice05Fixture(t)
+  const signoff = validSignoff(brief, episodeDir)
+  signoff.voice_05 = {
+    candidate_manifest: initializedSignoff.voice_05.candidate_manifest,
+    reviewer_receipts: writeVoice05Receipts({
+      episodeDir,
+      manifest,
+      reviewSubject: signoff.review_subject_sha256,
+      reviewers: signoff.reviewers,
+    }),
+  }
+  fs.writeFileSync(manifestPath, 'null\n')
+  signoff.voice_05.candidate_manifest.sha256 = sha256File(manifestPath)
+
+  const result = validateAudienceSignoff(signoff, {
+    brief,
+    expectedEpisode: 47,
+    episodeDir,
+    podcastDir,
+  })
+  assert.equal(result.ok, false)
+  assert.match(result.errors.join('\n'), /VOICE-05: candidate manifest 格式錯誤/)
+})
+
+test('VOICE-05 receipt ref 不得用 reviews prefix 加 .. 逃出 control-plane namespace', (t) => {
+  const {
+    podcastDir,
+    episodeDir,
+    brief,
+    manifest,
+    initializedSignoff,
+  } = initVoice05Fixture(t)
+  const signoff = validSignoff(brief, episodeDir)
+  const refs = writeVoice05Receipts({
+    episodeDir,
+    manifest,
+    reviewSubject: signoff.review_subject_sha256,
+    reviewers: signoff.reviewers,
+  })
+  const original = path.join(episodeDir, refs[0].rel)
+  const escapedRel = 'escaped-voice05-receipt.json'
+  fs.copyFileSync(original, path.join(episodeDir, escapedRel))
+  refs[0] = {
+    rel: `reviews/audience-tone/../../${escapedRel}`,
+    sha256: sha256File(path.join(episodeDir, escapedRel)),
+  }
+  signoff.voice_05 = {
+    candidate_manifest: initializedSignoff.voice_05.candidate_manifest,
+    reviewer_receipts: refs,
+  }
+
+  const result = validateAudienceSignoff(signoff, {
+    brief,
+    expectedEpisode: 47,
+    episodeDir,
+    podcastDir,
+  })
+  assert.equal(result.ok, false)
+  assert.match(result.errors.join('\n'), /canonical path.*不得含 \. 或 \.\./)
+})
+
+test('EP47 每名 reviewer 都要覆蓋 current candidate set，stale receipt 也不能混過', (t) => {
+  const {
+    podcastDir,
+    episodeDir,
+    brief,
+    manifest,
+    initializedSignoff,
+  } = initVoice05Fixture(t, { draftText: '你不要買這一檔，先看財報。\n' })
+  assert.ok(manifest.candidates.length > 0, 'fixture 必須命中至少一個 VOICE-05 candidate')
+
+  const signoff = validSignoff(brief, episodeDir)
+  const voiceCheck = signoff.checks.find((check) => check.id === 'VOICE-05')
+  voiceCheck.anchors = [{
+    rel: manifest.candidates[0].source_anchors[0].rel,
+    quote: manifest.candidates[0].quote,
+  }]
+  signoff.voice_05 = {
+    candidate_manifest: initializedSignoff.voice_05.candidate_manifest,
+    reviewer_receipts: writeVoice05Receipts({
+      episodeDir,
+      manifest,
+      reviewSubject: signoff.review_subject_sha256,
+      reviewers: signoff.reviewers,
+      judgments: [],
+    }),
+  }
+
+  const missingCoverage = validateAudienceSignoff(signoff, {
+    brief,
+    expectedEpisode: 47,
+    episodeDir,
+    podcastDir,
+  })
+  assert.equal(
+    missingCoverage.errors.filter((error) => /judgments 必須各自精確覆蓋 current candidate set/.test(error)).length,
+    2,
+    missingCoverage.errors.join('\n'),
+  )
+
+  const stale = structuredClone(signoff)
+  const staleRef = stale.voice_05.reviewer_receipts[0]
+  const stalePath = path.join(episodeDir, staleRef.rel)
+  const staleReceipt = JSON.parse(fs.readFileSync(stalePath, 'utf8'))
+  staleReceipt.candidate_set_sha256 = '0'.repeat(64)
+  fs.writeFileSync(stalePath, `${JSON.stringify(staleReceipt, null, 2)}\n`)
+  staleRef.sha256 = sha256File(stalePath)
+  const staleResult = validateAudienceSignoff(stale, {
+    brief,
+    expectedEpisode: 47,
+    episodeDir,
+    podcastDir,
+  })
+  assert.match(staleResult.errors.join('\n'), /candidate_set_sha256 與 current 不一致/)
 })

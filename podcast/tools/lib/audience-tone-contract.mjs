@@ -2,9 +2,23 @@ import crypto from 'node:crypto'
 import fs from 'node:fs'
 import path from 'node:path'
 
+import {
+  VOICE_05_SINCE_EPISODE,
+  isArtifactDiscoveryReservedNamespace,
+  validateVoice05Handoff,
+} from './voice-05-contract.mjs'
+
 export const AUDIENCE_BRIEF_SCHEMA = 'audience-brief/v1'
-export const AUDIENCE_SIGNOFF_SCHEMA = 'audience-tone-signoff/v1'
+export const AUDIENCE_SIGNOFF_SCHEMA = 'audience-tone-signoff/v2'
 export const AUDIENCE_GATE_SINCE_EPISODE = 46
+export const VOICE_05_CANDIDATE_REL = 'voice05-candidates.json'
+
+export class AudienceArtifactOperationalError extends Error {
+  constructor(message) {
+    super(message)
+    this.name = 'AudienceArtifactOperationalError'
+  }
+}
 
 const ENTRY_STATES = new Set(['newcomer', 'loyal'])
 const OUTPUTS = new Set(['podcast', 'carousel', 'shorts'])
@@ -22,7 +36,7 @@ const CANONICAL_PATHS = [
   'voice-profile-奎叔.md',
   'card-format-system.md',
 ]
-const CORE_REVIEW_IDS = [
+export const CORE_REVIEW_IDS = [
   'AUD-01',
   'AUD-02',
   'AUD-03',
@@ -33,6 +47,7 @@ const CORE_REVIEW_IDS = [
   'VOICE-02',
   'VOICE-03',
   'VOICE-04',
+  'VOICE-05',
   'CHAN-01',
   'MEAS-01',
   'READ-01',
@@ -47,6 +62,14 @@ const ALL_REVIEW_IDS = new Set([
   ...VALUATION_REVIEW_IDS,
 ])
 const REVIEW_DIR = 'reviews/audience-tone/'
+const FORBIDDEN_REVIEW_PUBLIC_BASENAMES = new Set([
+  'shorts.json',
+  'draft.md',
+  'title-and-description.md',
+  'caption.md',
+  'recording-binding.json',
+  VOICE_05_CANDIDATE_REL,
+])
 const PERFORMANCE_SIGNAL = /(?:累積)?(?:報酬|績效|勝率)|正報酬|負報酬|站上入選價|追蹤(?:清單)?.{0,12}(?:漲|跌|賺|賠)|(?:\d+|[一二三四五六七八九十]+)\s*(?:家|檔).{0,8}(?:在)?(?:賺|賠)|其餘.{0,6}(?:在)?(?:賺|賠)/i
 const VALUATION_SIGNAL = /估值|便宜|偏貴|昂貴|本益比|股價淨值比|股價營收比|P\s*\/\s*[ESB]|合理價|目標價|第\s*\d+\s*百分位|現在.{0,8}(?:買|追)|還能.{0,5}(?:買|追|上車)|漲.{0,10}(?:買|追|上車)|(?:價格|價位|位置).{0,6}合理/i
 
@@ -79,7 +102,9 @@ const SIGNOFF_KEYS = [
   'artifacts',
   'reviewers',
   'checks',
+  'voice_05',
 ]
+const VOICE_05_RECEIPT_DIR = 'reviews/audience-tone/'
 const PLACEHOLDER = /(?:^|\b)(?:TODO|TBD|FIXME|__FILL__)(?:\b|$)|<N>|<[^>]+>/i
 const DATE_WITH_WEEKDAY = /^(\d{4}-\d{2}-\d{2})[（(](?:星期|週)([日一二三四五六])[）)]$/
 const WEEKDAYS = ['日', '一', '二', '三', '四', '五', '六']
@@ -90,6 +115,16 @@ function isObject(value) {
 
 function textIsReady(value) {
   return typeof value === 'string' && value.trim().length >= 2 && !PLACEHOLDER.test(value)
+}
+
+function canonicalReviewerIdentity(value) {
+  if (typeof value !== 'string') return ''
+  return value
+    .normalize('NFKC')
+    .replace(/\p{Default_Ignorable_Code_Point}/gu, '')
+    .replace(/\s+/gu, ' ')
+    .trim()
+    .toLowerCase()
 }
 
 function exactKeys(value, expected, label, errors) {
@@ -138,28 +173,151 @@ export function currentCanonicalRefs(podcastDir) {
   return CANONICAL_PATHS.map((rel) => ({ rel, sha256: sha256File(path.join(podcastDir, rel)) }))
 }
 
-function walkFiles(dir) {
-  if (!fs.existsSync(dir)) return []
+function walkFiles(dir, root = dir) {
+  if (dir === root) {
+    let rootStat
+    try {
+      rootStat = fs.lstatSync(root)
+    } catch (error) {
+      if (error?.code === 'ENOENT') return []
+      throw new AudienceArtifactOperationalError(`artifact discovery 無法檢查 episode root（${error?.code ?? 'unknown'}）`)
+    }
+    if (rootStat.isSymbolicLink()) {
+      throw new AudienceArtifactOperationalError('artifact discovery 不得 follow episode root symlink：.')
+    }
+    if (!rootStat.isDirectory()) {
+      throw new AudienceArtifactOperationalError('artifact discovery episode root 不是目錄：.')
+    }
+  }
   const files = []
-  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+  let entries
+  try {
+    entries = fs.readdirSync(dir, { withFileTypes: true })
+  } catch (error) {
+    const rel = path.relative(root, dir).split(path.sep).join('/') || '.'
+    throw new AudienceArtifactOperationalError(`artifact discovery 無法讀取目錄：${rel}（${error?.code ?? 'unknown'}）`)
+  }
+  for (const entry of entries) {
     const full = path.join(dir, entry.name)
-    if (entry.isDirectory()) files.push(...walkFiles(full))
-    else if (entry.isFile()) files.push(full)
+    const rel = path.relative(root, full).split(path.sep).join('/')
+    if (isArtifactDiscoveryReservedNamespace(entry.name)) {
+      throw new AudienceArtifactOperationalError(`artifact discovery 禁止保留 namespace：${rel}`)
+    }
+    if (entry.name === 'reviews') continue
+    if (entry.name.toLowerCase() === 'shorts.json' && entry.name !== 'shorts.json') {
+      throw new AudienceArtifactOperationalError(`shorts artifact basename 必須是 canonical lowercase shorts.json：${rel}`)
+    }
+    let stat
+    try {
+      stat = fs.lstatSync(full)
+    } catch (error) {
+      throw new AudienceArtifactOperationalError(`artifact discovery 無法檢查路徑：${rel}（${error?.code ?? 'unknown'}）`)
+    }
+    if (stat.isSymbolicLink()) {
+      throw new AudienceArtifactOperationalError(`artifact discovery 不得靜默忽略 symlink：${rel}`)
+    }
+    if (stat.isDirectory()) files.push(...walkFiles(full, root))
+    else if (stat.isFile()) {
+      if (stat.nlink > 1) {
+        throw new AudienceArtifactOperationalError(`artifact discovery 不接受 hardlink：${rel}`)
+      }
+      files.push(full)
+    }
   }
   return files
+}
+
+function forbiddenReviewPublicArtifactReason(rel) {
+  const base = path.basename(rel).normalize('NFKC').toLowerCase()
+  if (FORBIDDEN_REVIEW_PUBLIC_BASENAMES.has(base)) return 'known-public-artifact'
+  if (/\.(?:html?|png|jpe?g)$/iu.test(base)) return 'public-output-extension'
+  if (
+    (/(?:逐字稿|transcript|字幕)/iu.test(base) && /\.(?:md|txt)$/iu.test(base)) ||
+    /\.srt$/iu.test(base)
+  ) {
+    return 'transcript-like-artifact'
+  }
+  if (!/\.(?:md|json)$/iu.test(base)) return 'unsupported-review-extension'
+  return null
+}
+
+export function findReviewDirectoryViolations(episodeDir) {
+  const violations = []
+  const visit = (dir, relDir, insideReviewDirectory) => {
+    let entries
+    try {
+      entries = fs.readdirSync(dir, { withFileTypes: true })
+    } catch (error) {
+      violations.push({ rel: relDir || '.', reason: `filesystem-error:${error?.code ?? 'unknown'}` })
+      return
+    }
+    entries.sort((a, b) => a.name.localeCompare(b.name))
+    for (const entry of entries) {
+      const full = path.join(dir, entry.name)
+      const rel = relDir ? `${relDir}/${entry.name}` : entry.name
+      const entersReviewDirectory = insideReviewDirectory || entry.name.normalize('NFKC').toLowerCase() === 'reviews'
+      if (insideReviewDirectory && isArtifactDiscoveryReservedNamespace(entry.name)) {
+        violations.push({ rel, reason: 'reserved-namespace' })
+        continue
+      }
+      let stat
+      try {
+        stat = fs.lstatSync(full)
+      } catch (error) {
+        violations.push({ rel, reason: `filesystem-error:${error?.code ?? 'unknown'}` })
+        continue
+      }
+      if (stat.isSymbolicLink()) {
+        if (entersReviewDirectory) violations.push({ rel, reason: 'symlink' })
+        continue
+      }
+      if (stat.isDirectory()) {
+        visit(full, rel, entersReviewDirectory)
+        continue
+      }
+      if (!stat.isFile()) {
+        if (entersReviewDirectory) violations.push({ rel, reason: 'unsupported-file-type' })
+        continue
+      }
+      if (entersReviewDirectory && stat.nlink > 1) {
+        violations.push({ rel, reason: 'hardlink' })
+        continue
+      }
+      if (entersReviewDirectory && !insideReviewDirectory) {
+        violations.push({ rel, reason: 'not-directory' })
+        continue
+      }
+      if (insideReviewDirectory) {
+        const reason = forbiddenReviewPublicArtifactReason(rel)
+        if (reason) violations.push({ rel, reason })
+      }
+    }
+  }
+
+  let rootStat
+  try {
+    rootStat = fs.lstatSync(episodeDir)
+  } catch (error) {
+    return [{ rel: '.', reason: `filesystem-error:${error?.code ?? 'unknown'}` }]
+  }
+  if (rootStat.isSymbolicLink()) return [{ rel: '.', reason: 'episode-root-symlink' }]
+  if (!rootStat.isDirectory()) return [{ rel: '.', reason: 'episode-root-not-directory' }]
+  visit(episodeDir, '', false)
+  return violations.sort((a, b) => a.rel.localeCompare(b.rel) || a.reason.localeCompare(b.reason))
 }
 
 export function detectEpisodeOutputs(episodeDir) {
   const files = walkFiles(episodeDir)
   const outputs = new Set(['podcast'])
-  if (files.some((file) => /\.(?:html|png|jpe?g)$/i.test(file))) outputs.add('carousel')
+  if (files.some((file) => /\.(?:html?|png|jpe?g)$/i.test(file))) outputs.add('carousel')
   if (files.some((file) => path.basename(file) === 'shorts.json')) outputs.add('shorts')
   return [...outputs].sort()
 }
 
 export function requiredReviewIds(brief, detectedOutputs = [], detectedTopics = {}) {
   const outputs = new Set([...(brief.planned_outputs ?? []), ...detectedOutputs])
-  const required = [...CORE_REVIEW_IDS]
+  const episode = episodeNumber(brief.episode)
+  const required = CORE_REVIEW_IDS.filter((id) => id !== 'VOICE-05' || episode >= VOICE_05_SINCE_EPISODE)
   if (outputs.has('carousel')) required.push(...VISUAL_REVIEW_IDS)
   if (brief.conditional_topics?.performance?.applies === true || detectedTopics.performance) {
     required.push(...PERFORMANCE_REVIEW_IDS)
@@ -402,6 +560,17 @@ function resolveEpisodeFile(episodeDir, rel, errors, label) {
     errors.push(`${label} 逃到 episode 目錄外：${rel}`)
     return null
   }
+  let rootStat
+  try {
+    rootStat = fs.lstatSync(episodeDir)
+  } catch (error) {
+    errors.push(`${label} 無法檢查 episode root：${error?.code ?? 'unknown'}`)
+    return null
+  }
+  if (rootStat.isSymbolicLink()) {
+    errors.push(`${label} 不得 follow episode root symlink：${rel}`)
+    return null
+  }
   if (!fs.existsSync(target)) {
     errors.push(`${label} 找不到：${rel}`)
     return null
@@ -412,8 +581,13 @@ function resolveEpisodeFile(episodeDir, rel, errors, label) {
     errors.push(`${label} 經 symlink 逃到 episode 目錄外：${rel}`)
     return null
   }
-  if (!fs.statSync(realTarget).isFile()) {
+  const targetStat = fs.statSync(realTarget)
+  if (!targetStat.isFile()) {
     errors.push(`${label} 不是一般檔案：${rel}`)
+    return null
+  }
+  if (targetStat.nlink > 1) {
+    errors.push(`${label} 不接受 hardlink：${rel}`)
     return null
   }
   return realTarget
@@ -493,8 +667,9 @@ export function expectedHandoffArtifacts(episodeDir) {
     if (base === 'draft.md' || base === 'title-and-description.md' || base === 'caption.md') return true
     if (base === 'shorts.json') return true
     if (base === 'recording-binding.json') return true
-    if (/逐字稿.*\.(?:md|txt)$/i.test(base) || /\.srt$/i.test(base)) return true
-    return file.endsWith('.html')
+    if (base === VOICE_05_CANDIDATE_REL) return true
+    if (isFinalTranscriptArtifact(base)) return true
+    return /\.html?$/iu.test(base)
   })
   return selected
     .map((file) => ({
@@ -504,10 +679,17 @@ export function expectedHandoffArtifacts(episodeDir) {
     .sort((a, b) => a.rel.localeCompare(b.rel))
 }
 
+export function isFinalTranscriptArtifact(rel) {
+  if (typeof rel !== 'string') return false
+  const base = path.basename(rel)
+  if (base.includes('標註版')) return false
+  return /逐字稿.*\.(?:md|txt)$/iu.test(base) || /\.srt$/iu.test(base)
+}
+
 export function detectHandoffTopicSignals(artifacts, episodeDir) {
   const text = artifacts
-    .filter((artifact) => /\.(?:md|txt|srt|html|json)$/i.test(artifact.rel))
-    .filter((artifact) => path.basename(artifact.rel) !== 'recording-binding.json')
+    .filter((artifact) => /\.(?:md|txt|srt|html?|json)$/i.test(artifact.rel))
+    .filter((artifact) => !['recording-binding.json', VOICE_05_CANDIDATE_REL].includes(path.basename(artifact.rel)))
     .map((artifact) => fs.readFileSync(path.join(episodeDir, artifact.rel), 'utf8'))
     .join('\n')
   return topicSignalsFromText(text)
@@ -537,24 +719,37 @@ function validateEvidenceSources(brief, episodeDir, podcastDir, errors) {
 
 function anchorPathAllowed(id, rel) {
   if (id === 'AUD-02' || id === 'MEAS-01') return rel === 'audience-brief.json'
-  if (rel === 'audience-brief.json' || path.basename(rel) === 'recording-binding.json') return false
-  if (id.startsWith('VIS-')) return rel.endsWith('.html') || path.basename(rel) === 'caption.md'
+  const base = path.basename(rel)
+  if (rel === 'audience-brief.json' || base === 'recording-binding.json') return false
+  if (id.startsWith('VIS-')) return /\.html?$/iu.test(rel) || path.basename(rel) === 'caption.md'
+  if (id === 'VOICE-05') {
+    return ['draft.md', 'title-and-description.md', 'caption.md', 'shorts.json'].includes(base) ||
+      /\.html?$/iu.test(rel) ||
+      isFinalTranscriptArtifact(rel)
+  }
   if (id.startsWith('VOICE-') || id === 'READ-01') {
-    return /逐字稿.*\.(?:md|txt)$/i.test(path.basename(rel)) || /\.srt$/i.test(rel)
+    return isFinalTranscriptArtifact(rel)
   }
   return rel === 'draft.md' ||
     rel === 'title-and-description.md' ||
-    rel.endsWith('.html') ||
+    /\.html?$/iu.test(rel) ||
     path.basename(rel) === 'caption.md' ||
     rel === 'shorts.json' ||
-    /逐字稿.*\.(?:md|txt)$/i.test(path.basename(rel)) ||
-    /\.srt$/i.test(rel)
+    isFinalTranscriptArtifact(rel)
+}
+
+function isCanonicalReviewFileRel(rel) {
+  return typeof rel === 'string' &&
+    !path.posix.isAbsolute(rel) &&
+    path.posix.normalize(rel) === rel &&
+    rel.startsWith(REVIEW_DIR) &&
+    rel.length > REVIEW_DIR.length
 }
 
 function validateReviewFileRef(ref, { episodeDir, label, errors }) {
   if (!exactKeys(ref, ['rel', 'sha256'], label, errors)) return null
-  if (typeof ref.rel !== 'string' || !ref.rel.startsWith(REVIEW_DIR)) {
-    errors.push(`${label}.rel 必須放在 ${REVIEW_DIR}`)
+  if (!isCanonicalReviewFileRel(ref.rel)) {
+    errors.push(`${label}.rel 必須是 ${REVIEW_DIR} 內的 canonical path，不得含 . 或 .. 路徑段`)
     return null
   }
   const target = resolveEpisodeFile(episodeDir, ref.rel, errors, label)
@@ -562,6 +757,112 @@ function validateReviewFileRef(ref, { episodeDir, label, errors }) {
   const actual = sha256File(target)
   if (ref.sha256 !== actual) errors.push(`${label}.sha256 與 current ${ref.rel} 不符`)
   return { target, actual }
+}
+
+function validateVoice05FileRef(ref, { episodeDir, label, errors, expectedRel = null }) {
+  if (!exactKeys(ref, ['rel', 'sha256'], label, errors)) return null
+  if (typeof ref.rel !== 'string' || (expectedRel ? ref.rel !== expectedRel : !isCanonicalReviewFileRel(ref.rel))) {
+    errors.push(expectedRel
+      ? `${label}.rel 必須是 ${expectedRel}`
+      : `${label}.rel 必須是 ${VOICE_05_RECEIPT_DIR} 內的 canonical path，不得含 . 或 .. 路徑段`)
+    return null
+  }
+  if (!expectedRel && !ref.rel.endsWith('.json')) {
+    errors.push(`${label}.rel 必須是 structured JSON receipt`)
+    return null
+  }
+  const target = resolveEpisodeFile(episodeDir, ref.rel, errors, label)
+  if (!target) return null
+  const actual = sha256File(target)
+  if (ref.sha256 !== actual) errors.push(`${label}.sha256 與 current ${ref.rel} 不符`)
+  return { target, actual }
+}
+
+function readJsonForValidation(file, label, errors) {
+  try {
+    return JSON.parse(fs.readFileSync(file, 'utf8'))
+  } catch (error) {
+    errors.push(`${label} 不是合法 JSON：${error.message}`)
+    return null
+  }
+}
+
+function validateVoice05Section(section, {
+  expectedEpisode,
+  episodeDir,
+  reviewSubjectSha,
+  signoffReviewers,
+  errors,
+}) {
+  if (expectedEpisode < VOICE_05_SINCE_EPISODE) {
+    if (section !== null) errors.push(`EP${expectedEpisode} 早於 VOICE-05 生效集數，voice_05 必須是 null`)
+    return { candidateCount: 0 }
+  }
+  if (!exactKeys(section, ['candidate_manifest', 'reviewer_receipts'], 'voice_05', errors)) {
+    return { candidateCount: 0 }
+  }
+
+  const manifestRef = validateVoice05FileRef(section.candidate_manifest, {
+    episodeDir,
+    label: 'voice_05.candidate_manifest',
+    errors,
+    expectedRel: VOICE_05_CANDIDATE_REL,
+  })
+  const manifest = manifestRef
+    ? readJsonForValidation(manifestRef.target, 'voice_05.candidate_manifest', errors)
+    : null
+
+  if (!Array.isArray(section.reviewer_receipts)) {
+    errors.push('voice_05.reviewer_receipts 必須是陣列')
+    return { candidateCount: manifest?.candidates?.length ?? 0 }
+  }
+  const receiptRels = section.reviewer_receipts.map((ref) => ref?.rel)
+  if (new Set(receiptRels).size !== receiptRels.length) {
+    errors.push('voice_05.reviewer_receipts 不得重複使用同一檔案')
+  }
+  const receipts = []
+  for (const [index, ref] of section.reviewer_receipts.entries()) {
+    const checked = validateVoice05FileRef(ref, {
+      episodeDir,
+      label: `voice_05.reviewer_receipts[${index}]`,
+      errors,
+    })
+    if (!checked) continue
+    const parsed = readJsonForValidation(checked.target, `voice_05.reviewer_receipts[${index}]`, errors)
+    if (parsed) receipts.push(parsed)
+  }
+
+  if (manifestRef) {
+    const handoff = validateVoice05Handoff({
+      episodeDir,
+      manifest,
+      reviewerReceipts: receipts,
+      expectedReviewSubjectSha256: reviewSubjectSha,
+      requiredReviewerCount: 2,
+    })
+    for (const error of handoff.errors) errors.push(`VOICE-05: ${error}`)
+  }
+
+  const expectedPeople = Array.isArray(signoffReviewers)
+    ? signoffReviewers
+      .filter((reviewer) => textIsReady(reviewer?.name) && textIsReady(reviewer?.model))
+      .map((reviewer) => ({
+        name: canonicalReviewerIdentity(reviewer.name),
+        model: canonicalReviewerIdentity(reviewer.model),
+      }))
+      .sort((a, b) => a.name.localeCompare(b.name) || a.model.localeCompare(b.model))
+    : []
+  const receiptPeople = receipts
+    .filter((receipt) => textIsReady(receipt?.reviewer?.name) && textIsReady(receipt?.reviewer?.model))
+    .map((receipt) => ({
+      name: canonicalReviewerIdentity(receipt.reviewer.name),
+      model: canonicalReviewerIdentity(receipt.reviewer.model),
+    }))
+    .sort((a, b) => a.name.localeCompare(b.name) || a.model.localeCompare(b.model))
+  if (JSON.stringify(receiptPeople) !== JSON.stringify(expectedPeople)) {
+    errors.push('voice_05 structured receipts 的 reviewer name/model 必須精確對應 signoff.reviewers')
+  }
+  return { candidateCount: manifest?.candidates?.length ?? 0 }
 }
 
 function reviewSectionBody(text, startHeading, endPattern) {
@@ -602,7 +903,11 @@ function validateReviewers(reviewers, episodeDir, errors, reviewSubjectSha) {
     if (!Array.isArray(reviewer.unresolved) || reviewer.unresolved.length !== 0) {
       errors.push(`${label}.unresolved 必須是空陣列；有未解 finding 不得簽 PASS`)
     }
-    if (textIsReady(reviewer.name)) names.add(reviewer.name.trim().toLowerCase())
+    if (textIsReady(reviewer.name)) {
+      const canonicalName = canonicalReviewerIdentity(reviewer.name)
+      if (canonicalName) names.add(canonicalName)
+      else errors.push(`${label}.name 正規化後不得為空`)
+    }
 
     const initial = validateReviewFileRef(reviewer.initial_review, {
       episodeDir,
@@ -678,6 +983,18 @@ function validateReviewers(reviewers, episodeDir, errors, reviewSubjectSha) {
 
 export function validateAudienceSignoff(signoff, { brief, expectedEpisode, episodeDir, podcastDir }) {
   const errors = []
+  const reviewDirectoryViolations = findReviewDirectoryViolations(episodeDir)
+  for (const violation of reviewDirectoryViolations) {
+    errors.push(`reviews/ 只允許 .md/.json review 證據，且不得藏 public artifact 或 symlink：${violation.rel}（${violation.reason}）`)
+  }
+  if (reviewDirectoryViolations.some((violation) =>
+    violation.rel === '.' && (
+      violation.reason === 'episode-root-symlink' ||
+      violation.reason === 'episode-root-not-directory' ||
+      violation.reason.startsWith('filesystem-error:')
+    ))) {
+    return { ok: false, errors, requiredIds: [], detectedOutputs: [] }
+  }
   if (!exactKeys(signoff, SIGNOFF_KEYS, 'audience-tone-signoff.json', errors)) {
     return { ok: false, errors }
   }
@@ -692,12 +1009,20 @@ export function validateAudienceSignoff(signoff, { brief, expectedEpisode, episo
     errors.push(`brief_sha256 與目前 audience-brief.json 不符；目前應為 ${currentBriefHash}`)
   }
 
-  const expectedArtifacts = expectedHandoffArtifacts(episodeDir)
+  let expectedArtifacts
+  try {
+    expectedArtifacts = expectedHandoffArtifacts(episodeDir)
+  } catch (error) {
+    if (!(error instanceof AudienceArtifactOperationalError)) throw error
+    errors.push(`current artifact discovery operational failure：${error.message}`)
+    return { ok: false, errors, requiredIds: [], detectedOutputs: [] }
+  }
   const requiredNames = new Set(['draft.md', 'title-and-description.md', 'recording-binding.json'])
+  if (expectedEpisode >= VOICE_05_SINCE_EPISODE) requiredNames.add(VOICE_05_CANDIDATE_REL)
   for (const rel of requiredNames) {
     if (!expectedArtifacts.some((artifact) => artifact.rel === rel)) errors.push(`handoff 缺必要公開稿：${rel}`)
   }
-  if (!expectedArtifacts.some((artifact) => /逐字稿.*\.(?:md|txt)$/i.test(artifact.rel) || /\.srt$/i.test(artifact.rel))) {
+  if (!expectedArtifacts.some((artifact) => isFinalTranscriptArtifact(artifact.rel))) {
     errors.push('handoff 缺最終逐字稿或 SRT；只綁口播 draft 不足以代表剪輯後內容')
   }
   if (!Array.isArray(signoff.artifacts)) {
@@ -711,7 +1036,14 @@ export function validateAudienceSignoff(signoff, { brief, expectedEpisode, episo
     }
   }
 
-  const detectedOutputs = detectEpisodeOutputs(episodeDir)
+  let detectedOutputs
+  try {
+    detectedOutputs = detectEpisodeOutputs(episodeDir)
+  } catch (error) {
+    if (!(error instanceof AudienceArtifactOperationalError)) throw error
+    errors.push(`current artifact discovery operational failure：${error.message}`)
+    return { ok: false, errors, requiredIds: [], detectedOutputs: [] }
+  }
   const planned = new Set(brief.planned_outputs ?? [])
   for (const output of detectedOutputs) {
     if (!planned.has(output)) errors.push(`已產出 ${output}，但 audience brief 的 planned_outputs 未宣告`)
@@ -737,6 +1069,13 @@ export function validateAudienceSignoff(signoff, { brief, expectedEpisode, episo
   }
   validateReviewers(signoff.reviewers, episodeDir, errors, currentReviewSubjectSha)
   validateRecordingBinding({ episodeDir, podcastDir, expectedEpisode, errors })
+  const voice05 = validateVoice05Section(signoff.voice_05, {
+    expectedEpisode,
+    episodeDir,
+    reviewSubjectSha: currentReviewSubjectSha,
+    signoffReviewers: signoff.reviewers,
+    errors,
+  })
 
   const checks = Array.isArray(signoff.checks) ? signoff.checks : []
   const actualIds = []
@@ -746,10 +1085,11 @@ export function validateAudienceSignoff(signoff, { brief, expectedEpisode, episo
     if (!ALL_REVIEW_IDS.has(check.id)) errors.push(`checks[${index}].id 未知：${String(check.id)}`)
     if (check.decision !== 'pass') errors.push(`checks.${check.id}.decision 必須是 pass；fail/na 不得出貨`)
     if (!textIsReady(check.finding)) errors.push(`checks.${check.id}.finding 未填具體結論`)
-    if (!Array.isArray(check.anchors) || !check.anchors.length) {
+    if (!Array.isArray(check.anchors) || (!check.anchors.length && !(check.id === 'VOICE-05' && voice05.candidateCount === 0))) {
       errors.push(`checks.${check.id}.anchors 至少一筆`)
       continue
     }
+    if (check.id === 'VOICE-05' && check.anchors.length === 0) continue
     let hasAllowedAnchor = false
     for (const [anchorIndex, anchor] of check.anchors.entries()) {
       if (!exactKeys(anchor, ['rel', 'quote'], `checks.${check.id}.anchors[${anchorIndex}]`, errors)) continue
@@ -778,7 +1118,13 @@ export function validateAudienceSignoff(signoff, { brief, expectedEpisode, episo
     errors.push(`checks 必須精確等於 ${requiredIds.join('/')}；實為 ${actualIds.join('/') || '空'}`)
   }
 
-  return { ok: errors.length === 0, errors, requiredIds, detectedOutputs }
+  return {
+    ok: errors.length === 0,
+    errors,
+    requiredIds,
+    detectedOutputs,
+    voice05CandidateCount: voice05.candidateCount,
+  }
 }
 
 export function readBriefFile(episodeDir) {

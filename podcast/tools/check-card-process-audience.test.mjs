@@ -25,6 +25,10 @@ function makeFixture(t) {
     path.join(sourceTools, 'lib', 'audience-tone-contract.mjs'),
     path.join(libDir, 'audience-tone-contract.mjs'),
   )
+  fs.copyFileSync(
+    path.join(sourceTools, 'lib', 'voice-05-contract.mjs'),
+    path.join(libDir, 'voice-05-contract.mjs'),
+  )
   fs.writeFileSync(path.join(podcastDir, 'audience-and-tone.md'), '> **CANONICAL · v1.3 · 2026-08-14**\n')
   fs.writeFileSync(path.join(podcastDir, 'voice-profile-奎叔.md'), '# Voice\n')
   fs.writeFileSync(path.join(podcastDir, 'card-format-system.md'), '# Card\n')
