@@ -246,6 +246,33 @@ if (fs.existsSync(sectorPath)) {
   }
 }
 
+// 最終逐字稿 lint（NO-DIRECTIVE (a) · EP47 生效）：四處事故句（ep38:99、
+// ep42:49/:401/:740）全在逐字稿不在 draft——只掃錄前交付面，這條 gate 永遠綠。
+// 逐字稿是忠實紀錄：lint-deliverable 對它不套風格規則，只掃 NO-DIRECTIVE
+//（utterance 重建，含跨 cue 斷句）。canonical ep<N>-逐字稿.md 由 build-transcript.mjs
+// 產生、每集一份；SRT 與同音檔 .txt 是同一 utterance 集的 duplicate 面，
+// 同時送會把同一句報兩次，所以有 canonical 時只送 canonical。
+{
+  const epDirN = path.join(podcastDir, epArg)
+  const epNoN = Number(String(epArg).replace(/\D/g, '')) || 0
+  if (fs.existsSync(epDirN)) {
+    const canonical = `${epArg}/ep${epNoN}-逐字稿.md`
+    const transcriptSurfaces = fs.readdirSync(epDirN).filter(
+      (f) => (/逐字稿/.test(f) && /\.(?:md|txt)$/.test(f)) || /\.srt$/i.test(f),
+    )
+    if (fs.existsSync(path.join(podcastDir, canonical))) {
+      const r = run('lint-deliverable.mjs', [canonical])
+      results.push(['最終逐字稿 lint（NO-DIRECTIVE · utterance 重建）', r.ok, r.out])
+    } else if (transcriptSurfaces.length) {
+      const r = run('lint-deliverable.mjs', transcriptSurfaces.map((f) => `${epArg}/${f}`))
+      results.push(['最終逐字稿 lint（NO-DIRECTIVE · 非 canonical 面）', r.ok, r.out])
+    } else {
+      results.push(['最終逐字稿 lint（不適用）', true,
+        '本集尚無逐字稿／SRT（未錄音或尚未跑 build-transcript）。產出後此關自動掃 NO-DIRECTIVE（EP47 生效）。'])
+    }
+  }
+}
+
 // 待更正處置（Brief 3A · sinceEp=47）：上一集與更早未結案的 recording-corrections.md
 // ⚠ 條目要逐條裁處，不然更正清單建了等於沒建——EP42-45 的 ⚠ 躺了 17 天零處置、零 gate 會叫。
 // 兩層裁決（詳見 podcast/gates/ERRATA-GATE-closure.md）：EP47 前的積欠只報不擋
