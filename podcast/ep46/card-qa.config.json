@@ -1,0 +1,18 @@
+{
+  "allowed_canvas": [
+    [1080, 1080]
+  ],
+  "required_full_names": [
+    "奇鋐",
+    "Analog Devices"
+  ],
+  "forbidden_words": [
+    "這系列的精神",
+    "先把話講清楚",
+    "先說結論",
+    "\\bADI\\b"
+  ],
+  "required_phrases": [
+    "我會看什麼"
+  ]
+}

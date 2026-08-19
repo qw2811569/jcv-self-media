@@ -1,0 +1,41 @@
+{
+  "_purpose": "人眼看過的憑證。綁在當時那幾張 PNG 的 sha256 上——重 render 後這份自動失效，不是靠人記得重看。",
+  "_scope_rule": "一次簽一個系列。沒被任何 scope 涵蓋的卡圖＝沒人看過，一律 FAIL；不得用「簽了整集」代替「看了那個系列」。",
+  "_what_human_checks": [
+    "bar 寬度比例看起來對不對（機械只驗數值，驗不了視覺平衡）",
+    "kicker 文案像不像韭菜之聲會講的話",
+    "四張卡滑過去敘事連不連貫",
+    "品牌感：#F4EEE1/#F0501C、數字是主角"
+  ],
+  "episode": "EP46",
+  "reviews": [
+    {
+      "scope": "每週台股大小事",
+      "reviewed_by": "Claude Opus 5 (1M context) claude-opus-5[1m]",
+      "reviewed_at": "2026-08-18 16:19:13",
+      "note": "2026-08-18(Tue) 已逐張檢視 frozen review 5 張原始 1080x1080；release rerender PNG bytes 與核准版 exact equality，封面與 Card 5 窄複審 P0/P1 none。",
+      "pngs": [
+        {
+          "rel": "每週台股大小事/EP46-每週台股大小事-01-cover.png",
+          "sha256": "a0a986281e78ff97493176c0cabaf6058aefb3ac74aa505f470901d280ca2f06"
+        },
+        {
+          "rel": "每週台股大小事/EP46-每週台股大小事-02-lead-event.png",
+          "sha256": "9f8f4c109409dd1c42eeb5703d0dfe19a38d28933453368077097700c24fd3ed"
+        },
+        {
+          "rel": "每週台股大小事/EP46-每週台股大小事-03-event-2.png",
+          "sha256": "00416fd2dab22c9b303416f5f2b2f77b4a961640c7f5ff0cc5364782dba2aeb8"
+        },
+        {
+          "rel": "每週台股大小事/EP46-每週台股大小事-04-event-3.png",
+          "sha256": "cc2cf1ede3f8e8146ba0366e7c854042715a4d08b79effdbfa8484e793f190a6"
+        },
+        {
+          "rel": "每週台股大小事/EP46-每週台股大小事-05-event-4-close.png",
+          "sha256": "c2ccf74b417bb6fca5dbcc2d7bedceb014f6544b2191e6f33d2c65c10ebf24a4"
+        }
+      ]
+    }
+  ]
+}

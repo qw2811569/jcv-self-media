@@ -1,0 +1,127 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "weekly-taiwan-watch-calendar/v2",
+  "title": "每週台股大小事 deterministic calendar 產物",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "episode", "series", "window", "generation", "sources", "events"],
+  "properties": {
+    "schema_version": { "const": "weekly-taiwan-watch-calendar/v2" },
+    "episode": { "type": "string", "pattern": "^EP[1-9][0-9]*$" },
+    "series": { "const": "每週台股大小事" },
+    "window": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["start", "end", "timezone"],
+      "properties": {
+        "start": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "end": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "timezone": { "const": "Asia/Taipei" }
+      }
+    },
+    "generation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["adapter_id", "adapter_version", "input_file", "input_sha256", "generated_at", "coverage", "candidate_count", "emitted_count"],
+      "properties": {
+        "adapter_id": { "const": "weekly-taiwan-watch-feed" },
+        "adapter_version": { "const": 1 },
+        "input_file": { "const": "calendar-feed.json" },
+        "input_sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+        "generated_at": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(?:Z|[+-][0-9]{2}:[0-9]{2})$" },
+        "coverage": { "enum": ["configured", "partial"] },
+        "candidate_count": { "type": "integer", "minimum": 0 },
+        "emitted_count": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "sources": {
+      "type": "array",
+      "minItems": 2,
+      "items": { "$ref": "#/definitions/source" }
+    },
+    "events": {
+      "type": "array",
+      "minItems": 4,
+      "items": { "$ref": "#/definitions/event" }
+    }
+  },
+  "definitions": {
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source_id", "kind", "authority_id", "publisher", "title", "url", "published_or_updated_at", "retrieved_at"],
+      "properties": {
+        "source_id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
+        "kind": { "enum": ["official", "secondary", "news"] },
+        "authority_id": {
+          "anyOf": [
+            { "type": "null" },
+            { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" }
+          ]
+        },
+        "publisher": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "title": { "type": "string", "minLength": 3, "maxLength": 180 },
+        "url": { "type": "string", "pattern": "^https://" },
+        "published_or_updated_at": {
+          "anyOf": [
+            { "type": "null" },
+            { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" }
+          ]
+        },
+        "retrieved_at": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(?:Z|[+-][0-9]{2}:[0-9]{2})$" }
+      }
+    },
+    "event": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["event_id", "event_type", "market", "category", "local_date", "time_precision", "milestones", "title", "fact", "entity_names", "uncertainty", "evidence_groups"],
+      "properties": {
+        "event_id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
+        "event_type": { "enum": ["single", "linked_cluster"] },
+        "market": { "enum": ["taiwan", "global"] },
+        "category": { "enum": ["market_mechanics", "earnings", "policy", "official_data", "corporate_action", "other"] },
+        "local_date": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "time_precision": { "enum": ["exact", "date_only", "unannounced"] },
+        "milestones": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["label", "starts_at"],
+            "properties": {
+              "label": { "type": "string", "minLength": 2, "maxLength": 24 },
+              "starts_at": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(?:Z|[+-][0-9]{2}:[0-9]{2})$" }
+            }
+          }
+        },
+        "title": { "type": "string", "minLength": 4, "maxLength": 48 },
+        "fact": { "type": "string", "minLength": 6, "maxLength": 120 },
+        "entity_names": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "type": "string", "minLength": 2, "maxLength": 80 }
+        },
+        "uncertainty": { "type": ["string", "null"], "maxLength": 60 },
+        "evidence_groups": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["claim_id", "source_ids"],
+            "properties": {
+              "claim_id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
+              "source_ids": {
+                "type": "array",
+                "minItems": 2,
+                "uniqueItems": true,
+                "items": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

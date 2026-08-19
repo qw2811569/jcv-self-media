@@ -1,0 +1,211 @@
+import assert from 'node:assert/strict'
+import crypto from 'node:crypto'
+import fs from 'node:fs'
+import path from 'node:path'
+
+import {
+  buildWeeklyTaiwanWatch,
+  CARD_DATA_FILE,
+  CALENDAR_FILE,
+  EDITORIAL_FILE,
+  FEED_FILE,
+  loadWeeklyTaiwanWatch,
+  serializeJson,
+  seriesCardFilename,
+  seriesHtmlFilename,
+  SERIES_DIR_NAME,
+  SERIES_ROLES,
+  assertWeeklyTaiwanWatchEpisode,
+} from './weekly-taiwan-watch.mjs'
+import { renderWeeklyTaiwanWatchHtml } from './weekly-taiwan-watch-render.mjs'
+import { assertWeeklyTaiwanWatchVisualLock } from './weekly-taiwan-watch-visual-lock.mjs'
+
+const ROLE_NAME = 'weekly_taiwan_watch'
+const SINCE_EPISODE = 46
+
+function sha256(buffer) {
+  return crypto.createHash('sha256').update(buffer).digest('hex')
+}
+
+function sameKeys(value, expected) {
+  if (!value || typeof value !== 'object' || Array.isArray(value)) return false
+  const actual = Object.keys(value).sort()
+  const wanted = [...expected].sort()
+  return actual.length === wanted.length && actual.every((key, index) => key === wanted[index])
+}
+
+function safeFile(epDir, rel, label, errors) {
+  if (typeof rel !== 'string' || !rel) {
+    errors.push(`${label} 路徑缺失`)
+    return null
+  }
+  const abs = path.resolve(epDir, rel)
+  const prefix = `${path.resolve(epDir)}${path.sep}`
+  if (!abs.startsWith(prefix)) {
+    errors.push(`${label} 路徑逃出 episode：${rel}`)
+    return null
+  }
+  let stat
+  try { stat = fs.lstatSync(abs) } catch {
+    errors.push(`${label} 不存在：${rel}`)
+    return null
+  }
+  if (!stat.isFile() || stat.isSymbolicLink()) {
+    errors.push(`${label} 必須是 episode 內的普通檔案：${rel}`)
+    return null
+  }
+  if (stat.size === 0) {
+    errors.push(`${label} 是空檔：${rel}`)
+    return null
+  }
+  return abs
+}
+
+function expectedDescriptor(episodeLabel) {
+  return {
+    feed: `${SERIES_DIR_NAME}/${FEED_FILE}`,
+    calendar: `${SERIES_DIR_NAME}/${CALENDAR_FILE}`,
+    editorial: `${SERIES_DIR_NAME}/${EDITORIAL_FILE}`,
+    card_data: `${SERIES_DIR_NAME}/${CARD_DATA_FILE}`,
+    html: `${SERIES_DIR_NAME}/${seriesHtmlFilename(episodeLabel)}`,
+    cards: Object.fromEntries(SERIES_ROLES.map((role, index) => [
+      role,
+      `${SERIES_DIR_NAME}/${seriesCardFilename(episodeLabel, index + 1, role)}`,
+    ])),
+  }
+}
+
+export function checkWeeklyTaiwanWatch({ podcastDir, episodeArg, slot, runCardLint }) {
+  const match = String(episodeArg ?? '').match(/^ep([1-9]\d*)$/i)
+  if (!match) return { applicable: true, errors: ['episode 必須是 ep<正整數>'], lines: [] }
+  if (!['fri', 'wed'].includes(slot)) return { applicable: true, errors: ['slot 必須 fri 或 wed'], lines: [] }
+  const episode = Number(match[1])
+  const episodeLabel = `EP${episode}`
+  const epDir = path.join(podcastDir, `ep${episode}`)
+  const manifestPath = path.join(epDir, 'deliverables.json')
+  const required = episode >= SINCE_EPISODE && slot === 'fri'
+  const errors = []
+  const lines = []
+  let manifest = null
+
+  if (fs.existsSync(manifestPath)) {
+    try { manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8')) } catch (error) {
+      return { applicable: true, errors: [`deliverables.json 不是合法 JSON：${error.message}`], lines }
+    }
+  }
+  const declared = Object.hasOwn(manifest?.artifacts ?? {}, ROLE_NAME)
+  if (!required && !declared) {
+    return {
+      applicable: false,
+      errors: [],
+      lines: [`不適用：${episodeLabel} ${slot} 未要求且 manifest 未宣告 ${ROLE_NAME}`],
+    }
+  }
+  if (!manifest) {
+    return { applicable: true, errors: [`${episodeLabel} ${slot} 缺 deliverables.json，無法宣告 ${ROLE_NAME}`], lines }
+  }
+  if (manifest.schema_version !== 1) errors.push('deliverables.json schema_version 必須是 1')
+  if (manifest.episode !== episode) errors.push(`deliverables.json episode 必須是 ${episode}`)
+  if (manifest.slot !== slot) errors.push(`deliverables.json slot 必須是 ${slot}`)
+  if (!declared) {
+    errors.push(`${episodeLabel} 起週五集必須宣告 artifacts.${ROLE_NAME}，刪 role 不能跳過本關`)
+    return { applicable: true, errors, lines }
+  }
+
+  const descriptor = manifest.artifacts[ROLE_NAME]
+  const expected = expectedDescriptor(episodeLabel)
+  if (!sameKeys(descriptor, ['feed', 'calendar', 'editorial', 'card_data', 'html', 'cards'])) {
+    errors.push(`${ROLE_NAME} 只能有 feed/calendar/editorial/card_data/html/cards 六個欄位`)
+    return { applicable: true, errors, lines }
+  }
+  if (!sameKeys(descriptor.cards, SERIES_ROLES)) {
+    errors.push(`cards role 必須 exact equality：${SERIES_ROLES.join('、')}`)
+    return { applicable: true, errors, lines }
+  }
+  for (const key of ['feed', 'calendar', 'editorial', 'card_data', 'html']) {
+    if (descriptor[key] !== expected[key]) errors.push(`${key} 固定路徑必須是 ${expected[key]}`)
+  }
+  for (const role of SERIES_ROLES) {
+    if (descriptor.cards[role] !== expected.cards[role]) {
+      errors.push(`card role ${role} 固定路徑必須是 ${expected.cards[role]}`)
+    }
+  }
+  if (errors.length) return { applicable: true, errors, lines }
+
+  const files = {
+    feed: safeFile(epDir, descriptor.feed, 'calendar-feed', errors),
+    calendar: safeFile(epDir, descriptor.calendar, 'calendar', errors),
+    editorial: safeFile(epDir, descriptor.editorial, 'editorial', errors),
+    cardData: safeFile(epDir, descriptor.card_data, 'card-data', errors),
+    html: safeFile(epDir, descriptor.html, 'HTML', errors),
+    cards: SERIES_ROLES.map((role) => safeFile(epDir, descriptor.cards[role], `PNG ${role}`, errors)),
+  }
+  if (errors.length) return { applicable: true, errors, lines }
+
+  const expectedPngNames = files.cards.map((file) => path.basename(file)).sort()
+  const actualPngNames = fs.readdirSync(path.dirname(files.html))
+    .filter((name) => name.toLowerCase().endsWith('.png'))
+    .sort()
+  if (
+    actualPngNames.length !== expectedPngNames.length ||
+    actualPngNames.some((name, index) => name !== expectedPngNames[index])
+  ) {
+    const missing = expectedPngNames.filter((name) => !actualPngNames.includes(name))
+    const extra = actualPngNames.filter((name) => !expectedPngNames.includes(name))
+    errors.push(`同系列 PNG 必須 exact equality；缺少=${missing.join('、') || '無'}；額外=${extra.join('、') || '無'}`)
+    return { applicable: true, errors, lines }
+  }
+
+  let input
+  let cardData
+  try {
+    input = loadWeeklyTaiwanWatch(path.dirname(files.calendar))
+    assertWeeklyTaiwanWatchEpisode(input, episodeLabel)
+    const rebuilt = buildWeeklyTaiwanWatch(input, { requireApproval: true })
+    const raw = fs.readFileSync(files.cardData, 'utf8')
+    cardData = JSON.parse(raw)
+    assert.deepStrictEqual(cardData, rebuilt, 'card-data 與 feed + calendar + editorial 重算不一致')
+    if (raw !== serializeJson(rebuilt)) throw new Error('card-data 不是 canonical 序列化')
+    const actualHtml = fs.readFileSync(files.html, 'utf8')
+    const watermark = '<div class="cover-watermark" data-decor aria-hidden="true">韭菜之聲</div>'
+    const watermarkCount = actualHtml.split(watermark).length - 1
+    if (watermarkCount !== 1) {
+      throw new Error(`封面必須恰好一個 cover-watermark，目前 ${watermarkCount} 個`)
+    }
+    const expectedHtml = renderWeeklyTaiwanWatchHtml(rebuilt, { reviewStatus: 'approved' })
+    if (actualHtml !== expectedHtml) {
+      throw new Error('HTML 與已核准 card-data 重算不一致')
+    }
+    assertWeeklyTaiwanWatchVisualLock(actualHtml)
+  } catch (error) {
+    errors.push(error.message)
+    return { applicable: true, errors, lines }
+  }
+
+  const pngHashes = files.cards.map((file) => sha256(fs.readFileSync(file)))
+  if (new Set(pngHashes).size !== SERIES_ROLES.length) errors.push('五張 PNG bytes 不得重複')
+  for (const [index, file] of files.cards.entries()) {
+    const buffer = fs.readFileSync(file)
+    const pngSignature = buffer.length >= 24 && buffer.subarray(0, 8).equals(Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]))
+    const ihdr = buffer.length >= 24 && buffer.subarray(12, 16).toString('ascii') === 'IHDR'
+    if (!pngSignature || !ihdr) {
+      errors.push(`PNG ${SERIES_ROLES[index]} 不是有效 PNG header`)
+      continue
+    }
+    const width = buffer.readUInt32BE(16)
+    const height = buffer.readUInt32BE(20)
+    if (width !== 1080 || height !== 1080) {
+      errors.push(`PNG ${SERIES_ROLES[index]} 尺寸 ${width}x${height}，必須 1080x1080`)
+    }
+  }
+
+  const lint = runCardLint(files.html)
+  if (!lint.ok) errors.push(`card profile lint 失敗：${lint.message}`)
+  if (!errors.length) {
+    lines.push(`1/${SERIES_ROLES.length} 封面｜${cardData.cover.date_range}｜${cardData.cover.headline}`)
+    for (const card of cardData.cards) {
+      lines.push(`${card.index}/${SERIES_ROLES.length} ${card.date_label}｜${card.time_label ?? card.uncertainty ?? '日期事件'}｜${card.title}`)
+    }
+  }
+  return { applicable: true, errors, lines }
+}

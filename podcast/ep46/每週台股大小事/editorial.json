@@ -1,0 +1,94 @@
+{
+  "schema_version": "weekly-taiwan-watch-editorial/v3",
+  "episode": "EP46",
+  "calendar_sha256": "e0afc51f89c07e052a641cffe985dcf52952c424077dd1802e6056b7340a25df",
+  "authored_from": "podcast/ep46/draft.md:391，來源工作樹讀至 412 行",
+  "cover": {
+    "kicker": "先拆結算雜訊，再看利率與需求方向",
+    "headline": "每週台股大小事",
+    "question": "哪件只放大短線波動，哪件會改變下一段利率與需求預期？"
+  },
+  "slots": [
+    {
+      "role": "lead-event",
+      "event_id": "tw-settlement-avc-ex-dividend",
+      "watch": "中午到收盤如果亂甩，我先看結算換月。除息缺口也要先還原。",
+      "details": [
+        {
+          "label": "結算後",
+          "text": "結算走完以後，尾盤還會不會亂甩。"
+        },
+        {
+          "label": "除息這邊",
+          "text": "參考價守不守得住，買盤有沒有接。"
+        },
+        {
+          "label": "價差還沒排掉",
+          "text": "機械價差排掉以後，才談個股轉弱。"
+        }
+      ]
+    },
+    {
+      "role": "event-2",
+      "event_id": "adi-q3-results-and-call",
+      "watch": "我會看工業、車用、資料中心跟電源，哪一塊需求真的撐住。",
+      "details": [
+        {
+          "label": "工業、車用",
+          "text": "工業跟車用，營收有沒有站穩。"
+        },
+        {
+          "label": "資料中心跟電源",
+          "text": "資料中心跟電源，法說怎麼講後面的需求。"
+        },
+        {
+          "label": "這季好還不夠",
+          "text": "這一季就算好看，後面的展望還是要另外聽。"
+        }
+      ]
+    },
+    {
+      "role": "event-3",
+      "event_id": "fed-july-minutes",
+      "watch": "我看的是利率路徑有沒有變，不拿鷹派、鴿派的標題替台股寫答案。",
+      "details": [
+        {
+          "label": "通膨跟就業",
+          "text": "委員現在更擔心哪一邊，我先看這個。"
+        },
+        {
+          "label": "分歧有多大",
+          "text": "有人想先降、有人想再等，差距有沒有拉大。"
+        },
+        {
+          "label": "先看殖利率",
+          "text": "殖利率走出方向，台股風險偏好也跟著變，我才改判斷。"
+        }
+      ]
+    },
+    {
+      "role": "event-4-close",
+      "event_id": "tw-july-export-orders",
+      "watch": "資訊通信、電子產品跟機械接單有沒有延續，等數字出來再講。",
+      "details": [
+        {
+          "label": "資訊通信、電子",
+          "text": "資訊通信跟電子產品，接單有沒有繼續增加。"
+        },
+        {
+          "label": "機械也要回來",
+          "text": "機械如果也回來，需求才不只靠 AI。"
+        },
+        {
+          "label": "只靠一類不夠",
+          "text": "只有一類撐住，還算不上全面轉強。"
+        }
+      ]
+    }
+  ],
+  "review": {
+    "status": "pending",
+    "reviewers": [],
+    "approved_at": null
+  }
+}

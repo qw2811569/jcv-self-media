@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "episode": 46,
+  "slot": "fri",
+  "_status": "partial",
+  "_scope_note": "本工作樹只交付每週台股大小事系列；EP46 其餘交付物在另一工作樹，未在此複製。",
+  "artifacts": {
+    "weekly_taiwan_watch": {
+      "feed": "每週台股大小事/calendar-feed.json",
+      "calendar": "每週台股大小事/calendar.json",
+      "editorial": "每週台股大小事/editorial.json",
+      "card_data": "每週台股大小事/card-data.json",
+      "html": "每週台股大小事/EP46-每週台股大小事.html",
+      "cards": {
+        "cover": "每週台股大小事/EP46-每週台股大小事-01-cover.png",
+        "lead-event": "每週台股大小事/EP46-每週台股大小事-02-lead-event.png",
+        "event-2": "每週台股大小事/EP46-每週台股大小事-03-event-2.png",
+        "event-3": "每週台股大小事/EP46-每週台股大小事-04-event-3.png",
+        "event-4-close": "每週台股大小事/EP46-每週台股大小事-05-event-4-close.png"
+      }
+    }
+  }
+}

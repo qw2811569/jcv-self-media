@@ -1,0 +1,30 @@
+{
+  "schema_version": "weekly-taiwan-watch-authorities/v1",
+  "authorities": [
+    {
+      "authority_id": "taifex",
+      "publisher": "臺灣期貨交易所",
+      "hosts": ["www.taifex.com.tw"]
+    },
+    {
+      "authority_id": "twse",
+      "publisher": "臺灣證券交易所",
+      "hosts": ["www.twse.com.tw"]
+    },
+    {
+      "authority_id": "analog-devices",
+      "publisher": "Analog Devices",
+      "hosts": ["investor.analog.com"]
+    },
+    {
+      "authority_id": "federal-reserve",
+      "publisher": "Federal Reserve",
+      "hosts": ["www.federalreserve.gov"]
+    },
+    {
+      "authority_id": "moea-statistics",
+      "publisher": "經濟部統計處",
+      "hosts": ["mnscdn.moea.gov.tw"]
+    }
+  ]
+}

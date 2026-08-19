@@ -1,0 +1,52 @@
+{
+  "episode": "EP46",
+  "reviews": [
+    {
+      "scope": "每週台股大小事",
+      "reviewed_at": "2026-08-18 16:19:13",
+      "reviewers": [
+        "Qwen Code qwen3.8-max",
+        "Claude Opus 5 (1M context) claude-opus-5[1m]",
+        "Codex"
+      ],
+      "audited": [
+        "card-format-system.md",
+        "ep46/每週台股大小事/EP46-每週台股大小事.html",
+        "/Users/chenkuichen/app/test/docs/self-media/podcast/ep46/draft.md",
+        "/Users/chenkuichen/app/test/.tmp/human-writing-integration/cards-A-final-review.md"
+      ],
+      "items": {
+        "CARD-COPY-04": "none。逐張讀過可見文案，沒有工整對仗或自我指涉句；Claude 提到四張邊界格的否定節拍相近，列為不阻擋觀察，沒有單卡堆疊。",
+        "CARD-COPY-05": "none。卡面沒有解釋資料蒐集、製作步驟、其他卡位置或 reviewer 過程。",
+        "CARD-ILLO-02": "n/a。全系列由固定 HTML/CSS renderer deterministic 產生，沒有 AI 插畫或挑圖輪次。",
+        "CARD-PROC-01": "動手前核對 card-format-system.md、EP46 draft:391-412、既有 EP46 下週族群風向 renderer，以及 target repo 的通用 card QA、source alignment、visual signoff 與 process receipt gate。",
+        "CARD-PROC-02": "Codex 實作；Qwen Code qwen3.8-max 複審 contract、copy 與 gate；Claude Opus 5 claude-opus-5[1m] 逐張檢視 5 張原始 PNG，提出封面相對時間與 Card 5 孤行，修正後兩位各自核准新 frozen hash。",
+        "CARD-COPY-06": {
+          "tw-settlement-avc-ex-dividend": {
+            "verdict": "adds-judgment",
+            "finding": "把大盤結算換月雜訊與奇鋐填息買盤拆開，新增成交量、未平倉量、參考價與買盤延續四個可觀察條件。"
+          },
+          "adi-q3-results-and-call": {
+            "verdict": "adds-judgment",
+            "finding": "不只重述財報時間，另看終端別營收、展望、出貨量、價格、毛利率與類比 IC／電源鏈傳導。"
+          },
+          "fed-july-minutes": {
+            "verdict": "adds-judgment",
+            "finding": "新增政策條件、委員分歧、降息門檻與殖利率反應，明確不以鷹派或鴿派標題直接替台股下結論。"
+          },
+          "tw-july-export-orders": {
+            "verdict": "adds-judgment",
+            "finding": "新增接單類別廣度、弱項跌幅與非電子同步改善三層條件，用來區分單點支撐與產業擴散。"
+          }
+        }
+      },
+      "cards": [
+        {
+          "rel": "每週台股大小事/EP46-每週台股大小事.html",
+          "sha256": "1e18963e1dd519a74cce1a48cea1ef66a979cd1a0a832d39cb192f825a7aa5e1"
+        }
+      ]
+    }
+  ],
+  "_purpose": "§Z 矩陣「只能靠人」那幾條的收據。綁卡 HTML 的 sha256，HTML 一改就失效。"
+}

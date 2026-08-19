@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "episode": 40,
+  "episode": 46,
   "slot": "fri",
   "artifacts": {
     "draft": "draft.md",
@@ -9,11 +9,25 @@
     "rundown": "rundown.md",
     "biaotai_scan": "biaotai-scan.json",
     "frozen_calls": "frozen-calls.json",
+    "weekly_taiwan_watch": {
+      "feed": "每週台股大小事/calendar-feed.json",
+      "calendar": "每週台股大小事/calendar.json",
+      "editorial": "每週台股大小事/editorial.json",
+      "card_data": "每週台股大小事/card-data.json",
+      "html": "每週台股大小事/EP46-每週台股大小事.html",
+      "cards": {
+        "cover": "每週台股大小事/EP46-每週台股大小事-01-cover.png",
+        "lead-event": "每週台股大小事/EP46-每週台股大小事-02-lead-event.png",
+        "event-2": "每週台股大小事/EP46-每週台股大小事-03-event-2.png",
+        "event-3": "每週台股大小事/EP46-每週台股大小事-04-event-3.png",
+        "event-4-close": "每週台股大小事/EP46-每週台股大小事-05-event-4-close.png"
+      }
+    },
     "friday_carousel": {
-      "cover": "下週族群風向/EP40-下週族群風向-01-封面.png",
-      "reveal": "下週族群風向/EP40-下週族群風向-02-上週開獎.png",
-      "matrix": "下週族群風向/EP40-下週族群風向-03-籌碼矩陣.png",
-      "ranking": "下週族群風向/EP40-下週族群風向-04-排行.png"
+      "cover": "下週族群風向/EP46-下週族群風向-01-封面.png",
+      "reveal": "下週族群風向/EP46-下週族群風向-02-上週開獎.png",
+      "matrix": "下週族群風向/EP46-下週族群風向-03-籌碼矩陣.png",
+      "ranking": "下週族群風向/EP46-下週族群風向-04-排行.png"
     }
   }
 }

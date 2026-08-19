@@ -14,6 +14,11 @@ import path from 'node:path'
 import { chromium } from 'playwright'
 import { GENERIC_QA_FN, evaluateGeneric } from './lib/card-qa-base.mjs'
 import { q4DisclosureCoverageError } from './lib/biaotai-disclosure.mjs'
+import {
+  cardFamilyCoverCountError,
+  manifestFamilyForHtml,
+  resolveCardFamily,
+} from './lib/card-family-cover-contract.mjs'
 
 const podcastDir = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..')
 const epArg = process.argv[2]
@@ -40,6 +45,18 @@ if (!htmls.length) { console.log(`${epArg} 沒有卡 HTML — 視覺 QA 不適�
 // 該集特有的斷言走 config（必列全名、禁詞、必含句）
 const cfgPath = path.join(epDir, 'card-qa.config.json')
 const cfg = fs.existsSync(cfgPath) ? JSON.parse(fs.readFileSync(cfgPath, 'utf8')) : {}
+const familyContractPath = path.join(podcastDir, 'card-format-system.md')
+const familyContract = fs.existsSync(familyContractPath)
+  ? fs.readFileSync(familyContractPath, 'utf8')
+  : null
+const manifestPath = path.join(epDir, 'deliverables.json')
+let manifest = null
+let manifestError = null
+if (fs.existsSync(manifestPath)) {
+  try { manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8')) } catch (error) {
+    manifestError = `deliverables.json 不是合法 JSON：${error.message}`
+  }
+}
 
 console.log(`=== 卡面視覺 QA（${epArg.toUpperCase()}）===\n`)
 console.log(`卡 HTML ${htmls.length} 份${fs.existsSync(cfgPath) ? '｜有該集 config' : '｜無該集 config（只跑通用斷言）'}`)
@@ -83,6 +100,36 @@ for (const html of htmls) {
       // 教學型輪播才吃 §I 垂直重心。舊卡與非教學型不吃——回溯判紅會讓人忽略 gate。
       checkBalance: cfg.check_balance === true,
     })]
+
+    // deliverables.json 是 trusted selector；HTML attribute 只是必須一致的自述。
+    // manifest 沒指到 canonical family 的舊卡不回溯判紅。
+    const declaration = await page.evaluate(() => ({
+      present: document.documentElement.hasAttribute('data-card-family'),
+      value: document.documentElement.getAttribute('data-card-family'),
+    }))
+    if (manifestError) errors.push(manifestError)
+    if (familyContract) {
+      try {
+        const htmlRel = path.relative(epDir, html).split(path.sep).join('/')
+        const manifestFamily = manifestFamilyForHtml(familyContract, manifest, htmlRel)
+        const resolved = resolveCardFamily({
+          markdown: familyContract,
+          manifestFamily,
+          hasDeclaration: declaration.present,
+          declaredFamily: declaration.value,
+        })
+        errors.push(...resolved.errors)
+        if (resolved.family !== null) {
+          const coverCount = await page.locator('.card[data-role="cover"]').count()
+          const coverError = cardFamilyCoverCountError(familyContract, resolved.family, coverCount)
+          if (coverError) errors.push(coverError)
+        }
+      } catch (error) {
+        errors.push(`封面家族契約無法驗證：${error.message}`)
+      }
+    } else if (declaration.present) {
+      errors.push('HTML 已宣告 data-card-family，但缺 card-format-system.md')
+    }
 
     // 該集特有：必列全名／禁詞／必含句
     const body = await page.evaluate(() => document.body.innerText)

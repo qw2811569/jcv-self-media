@@ -48,6 +48,43 @@ const ITEMS = {
   'CARD-PROC-01': '派工／動手前 audit 了哪些既有成品（列真實路徑，至少一條）',
   'CARD-PROC-02': '這組卡的設計與文案定案，誰參與（至少兩個名字）',
 }
+const SCOPE_ITEMS = {
+  '每週台股大小事': {
+    'CARD-COPY-06': '逐卡逐格核對：用四個 event_id 各填 { verdict:"adds-judgment", finding:"具體結論" }，不得用一行總宣告代替',
+  },
+}
+const itemsForScope = (name) => ({ ...ITEMS, ...(SCOPE_ITEMS[name] ?? {}) })
+const itemTemplate = (key) => key === 'CARD-COPY-06' ? {} : ''
+
+function weeklyCopyReviewErrors(review, cards) {
+  const ids = [...new Set(cards.flatMap((rel) => {
+    const html = fs.readFileSync(path.join(epDir, rel), 'utf8')
+    return [...html.matchAll(/data-event-id="([^"]+)"/gu)].map((match) => match[1])
+  }))]
+  const value = review.items?.['CARD-COPY-06']
+  const errors = []
+  if (ids.length !== 4) errors.push(`CARD-COPY-06 從 HTML 讀到 ${ids.length} 個 event_id，必須是 4 個`)
+  if (!value || typeof value !== 'object' || Array.isArray(value)) {
+    errors.push('CARD-COPY-06 必須是以 event_id 為 key 的結構化 object，不能是一行總宣告')
+    return errors
+  }
+  const keys = Object.keys(value).sort()
+  const expected = [...ids].sort()
+  if (keys.length !== expected.length || keys.some((key, index) => key !== expected[index])) {
+    errors.push(`CARD-COPY-06 event_id 必須 exact equality：${expected.join('、')}`)
+    return errors
+  }
+  for (const id of ids) {
+    const row = value[id]
+    if (!row || typeof row !== 'object' || Array.isArray(row)) {
+      errors.push(`CARD-COPY-06 ${id} 缺結構化結論`)
+      continue
+    }
+    if (row.verdict !== 'adds-judgment') errors.push(`CARD-COPY-06 ${id} verdict 必須是 adds-judgment`)
+    if (!String(row.finding ?? '').trim()) errors.push(`CARD-COPY-06 ${id} finding 不得空白`)
+  }
+  return errors
+}
 
 if (process.argv.includes('--init')) {
   if (!scope || !scopes[scope]) { console.error(`--init 需要 --scope，可選：${Object.keys(scopes).join('、')}`); process.exit(2) }
@@ -59,13 +96,13 @@ if (process.argv.includes('--init')) {
     reviewed_at: new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Taipei', dateStyle: 'short', timeStyle: 'medium' }).format(new Date()),
     reviewers: [],
     audited: [],
-    items: Object.fromEntries(Object.keys(ITEMS).map((k) => [k, ''])),
+    items: Object.fromEntries(Object.keys(itemsForScope(scope)).map((k) => [k, itemTemplate(k)])),
     cards: scopes[scope].map((rel) => ({ rel, sha256: sha(path.join(epDir, rel)) })),
   })
   prior.reviews.sort((a, b) => a.scope.localeCompare(b.scope))
   fs.writeFileSync(receiptPath, `${JSON.stringify(prior, null, 2)}\n`)
   console.log(`INIT: ${scope} 空白收據已寫入 ${path.relative(podcastDir, receiptPath)}`)
-  for (const [k, q] of Object.entries(ITEMS)) console.log(`  ${k}  ${q}`)
+  for (const [k, q] of Object.entries(itemsForScope(scope))) console.log(`  ${k}  ${q}`)
   process.exit(0)
 }
 
@@ -87,13 +124,16 @@ for (const [name, cards] of Object.entries(scopes)) {
     const rec = (rev.cards ?? []).find((c) => c.rel === rel)
     return !rec || rec.sha256 !== sha(path.join(epDir, rel))
   })
-  const empty = Object.keys(ITEMS).filter((k) => !String(rev.items?.[k] ?? '').trim())
+  const empty = Object.keys(itemsForScope(name)).filter((k) => (
+    k !== 'CARD-COPY-06' && !String(rev.items?.[k] ?? '').trim()
+  ))
   const audited = (rev.audited ?? []).filter((p) => fs.existsSync(path.join(podcastDir, p)) || fs.existsSync(p))
   const reviewers = [...new Set((rev.reviewers ?? []).map((x) => String(x).trim()).filter(Boolean))]
 
   const bad = []
   if (drift.length) bad.push(`${drift.length} 張卡在收據之後改過：${drift.join('、')}`)
   if (empty.length) bad.push(`${empty.length} 項沒填：${empty.join('、')}`)
+  if (name === '每週台股大小事') bad.push(...weeklyCopyReviewErrors(rev, cards))
   if (!audited.length) bad.push('audited 沒有任何存在的路徑（只寫「有查」不算，要列真的查過的檔）')
   if (reviewers.length < 2) bad.push(`reviewers 只有 ${reviewers.length} 個，設計／文案定案不得 solo（鐵律 7）`)
 

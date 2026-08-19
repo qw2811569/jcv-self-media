@@ -46,6 +46,7 @@ const ALL_SLOTS = null
 const checks = [
   ['定義鎖定', 'check-definition-lock.mjs', [epArg], 'fri', FRI_ONLY],
   ['交付物結構', 'check-ep-deliverables.mjs', [epArg, '--slot', slot], ALL_SLOTS],
+  ['每週台股大小事（一封面＋四事件／資料判讀綁定）', 'check-weekly-taiwan-watch.mjs', [epArg, '--slot', slot], ALL_SLOTS],
   ['計分母體（含反向集合驗）', 'check-scoring-population.mjs', [`${epArg}/scoring-population.json`], 'fri', FRI_ONLY],
   ['issuance snapshot 指紋', 'verify-published-calls.mjs', [epArg], 'fri', FRI_ONLY],
   ['契約覆蓋 exact equality', 'check-forecast-contracts.mjs', [epArg], 'fri', FRI_ONLY],
