@@ -629,6 +629,22 @@ for (const file of files) {
     .map((m) => m[1].replace(/<[^>]*>/g, '').replace(/\s+/g, ''));
   if (!covers.length) continue;
   const cover = covers[0];
+  // 觀念題（data-subject="concept"）：主角是題目本身，個股是舉例。
+  // 這類大標可以不放股名，但**股名必須出現在封面上**（kicker／sub／數據條都算）——
+  // 這條擋的是「股名整個從封面消失」，不是「股名不在大標」。
+  // 不開成無條件豁免的理由：macro 那個逃生口的教訓是 fail-open 的 gate 一定會被錯過，
+  // 所以 concept 仍然要驗，只是驗的範圍從大標放寬到整張封面。
+  if (/data-subject="concept"/.test(html)) {
+    const coverSection = html.match(/<section[^>]*data-role="cover"[\s\S]*?<\/section>/)?.[0] ?? '';
+    const coverText = coverSection
+      .replace(/<!--[\s\S]*?-->/g, ' ')
+      .replace(/<[^>]+>/g, ' ')
+      .replace(/\s+/g, '');
+    if (!stocks.some((n) => coverText.includes(n))) {
+      findings.push(`${file}: [封面·觀念題] 整張封面都沒出現 ${stocks.slice(0, 4).join('／')} — card-data 宣告了個股，觀念題可以不放進大標，但封面上要找得到`);
+    }
+    continue;
+  }
   if (!stocks.some((n) => cover.includes(n))) {
     findings.push(`${file}: [封面] 大標「${cover.slice(0, 24)}」沒點名任何個股 — card-data 宣告了 ${stocks.slice(0, 4).join('／')}。股名要當標題主角，別只縮在 kicker`);
   }

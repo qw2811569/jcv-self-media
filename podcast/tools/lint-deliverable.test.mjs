@@ -728,3 +728,50 @@ test('尺 · 一般量詞用法在新舊集都擋', () => {
     assert.equal(rulerErrors(lintDraft(ep, '這有四把尺可以量。').out).length, 1, `EP${ep} 應判`)
   }
 })
+
+// 觀念題封面分級：大標可以只講題目，但股名不能從封面上消失。
+// 用戶 2026-08-19 指定 EP46 目標價封面大標為「目標價有沒有參考價值」——
+// 這組卡的主角是「目標價怎麼讀」，國巨與台積電是舉例。
+// concept 沒有開成無條件豁免：macro 逃生口的教訓是 fail-open 的 gate 一定會被錯過，
+// 所以 concept 仍然驗，只是把範圍從大標放寬到整張封面。
+test('觀念題大標免放股名，但封面上找不到股名仍要紅', () => {
+  const coverCard = (title, kicker, subject) => `
+    <section class="card"${subject} data-role="cover">
+      <div class="cover-kicker">${kicker}</div>
+      <h1 class="cover-title">${title}</h1>
+    </section>`;
+
+  const withData = (name, html) => {
+    const dir = path.join(workDir, name)
+    mkdirSync(dir, { recursive: true })
+    writeFileSync(path.join(dir, 'card-data.json'),
+      JSON.stringify({ stocks: [{ name: '國巨' }, { name: '台積電' }] }))
+    const file = path.join(dir, 'c.html')
+    writeFileSync(file, html + DISCLAIMER)
+    const run = spawnSync('node', [linter, file, '--profile', 'card'], { encoding: 'utf8' })
+    return `${run.stdout}${run.stderr}`
+  }
+
+  const CONCEPT = ' data-subject="concept"'
+  const TITLE = '目標價有沒有參考價值'
+
+  // 大標沒股名，kicker 有 → 放行
+  assert.ok(
+    !withData('concept-ok', coverCard(TITLE, '新聞寫「外資調降國巨目標價」', CONCEPT)).includes('[封面'),
+    '觀念題大標不放股名應該可以，只要封面上找得到',
+  )
+
+  // 整張封面都沒股名 → 紅
+  assert.match(
+    withData('concept-bad', coverCard(TITLE, '外資報告怎麼讀', CONCEPT)),
+    /\[封面·觀念題\]/,
+    '股名整個從封面消失，觀念題也不能過',
+  )
+
+  // 沒宣告 concept 的照舊嚴格：大標沒股名就紅
+  assert.match(
+    withData('strict', coverCard(TITLE, '新聞寫「外資調降國巨目標價」', '')),
+    /\[封面\]/,
+    '未宣告 concept 仍須大標點名個股',
+  )
+})
