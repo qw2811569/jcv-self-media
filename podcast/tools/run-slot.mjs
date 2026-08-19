@@ -4,8 +4,13 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { spawnSync } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
+import { isDeepStrictEqual } from 'node:util'
 
-import { deriveParams, parseEpisodeArg } from './lib/slot-params.mjs'
+import { buildManifest, loadEpisodeContract } from './lib/episode-contract.mjs'
+import { sha256File, writeProductionReceipt } from './lib/production-receipt.mjs'
+import { addCalendarDays } from './preflight-new-call.mjs'
+import { registerCanonicalIssuances } from './lib/strategy-evaluation-loop.mjs'
+import { parseEpisodeArg } from './lib/slot-params.mjs'
 import { runSlot } from './lib/slot-runner.mjs'
 
 export function findLedgerTail(markdown) {
@@ -52,7 +57,171 @@ function draftOrCanonical(episodeDir, kind, episode) {
   }
 }
 
-export function readArtifactState(podcastDir, episodeArg, gateResults = {}) {
+const BIAOTAI_FINALIZATION_FILE = 'selection-finalization.json'
+
+function restoreExactFileSnapshot(file, raw) {
+  if (raw === null) {
+    if (fs.existsSync(file)) fs.unlinkSync(file)
+  } else {
+    const temporary = `${file}.restore-${process.pid}`
+    fs.writeFileSync(temporary, raw, { mode: 0o600 })
+    const fd = fs.openSync(temporary, 'r')
+    fs.fsyncSync(fd)
+    fs.closeSync(fd)
+    fs.renameSync(temporary, file)
+  }
+  const parentFd = fs.openSync(path.dirname(file), 'r')
+  fs.fsyncSync(parentFd)
+  fs.closeSync(parentFd)
+}
+
+function isoPrefix(value) {
+  return typeof value === 'string' ? value.match(/^(\d{4}-\d{2}-\d{2})/)?.[1] ?? null : null
+}
+
+function requiresProspectiveSelectionExperiment(scan) {
+  const episodeRaw = String(scan?.metadata?.episode ?? '').replace(/^ep/i, '')
+  const ownerOverrideRaw = String(
+    scan?.selection_policy?.adoption?.owner_override_episode ?? '',
+  ).replace(/^ep/i, '')
+  const episode = /^\d+$/.test(episodeRaw) ? Number(episodeRaw) : null
+  const ownerOverride = /^\d+$/.test(ownerOverrideRaw) ? Number(ownerOverrideRaw) : null
+  return Number.isInteger(episode) && Number.isInteger(ownerOverride) &&
+    episode > ownerOverride && scan?.episode_contract?.slot_type === 'fri'
+}
+
+function hasFrozenSelectionExperiment(scan, receipt) {
+  if (!requiresProspectiveSelectionExperiment(scan)) return true
+  const experiment = receipt?.selection_experiment
+  const live = experiment?.rosters?.a2_live
+  const shadow = experiment?.rosters?.a1_shadow
+  const proof = experiment?.shared_source_proof_sha256
+  return (
+    experiment?.contract_version === 'selected-prefix-union-preflight-v1'
+    && experiment.experiment_id === 'q1-a2-live-vs-a1-shadow'
+    && experiment.phase === 'FROZEN'
+    && experiment.required_for_paired_evaluation === true
+    && /^[0-9a-f]{64}$/.test(experiment.experiment_snapshot_sha256 ?? '')
+    && /^[0-9a-f]{64}$/.test(experiment.issuance_contract_sha256 ?? '')
+    && /^[0-9a-f]{64}$/.test(proof ?? '')
+    && experiment.gate_a2 === 'PASS'
+    && ['PASS', 'FAIL'].includes(experiment.gate_a1)
+    && experiment.paired_admissible === (experiment.gate_a1 === 'PASS')
+    && live?.source_proof_sha256 === proof
+    && shadow?.source_proof_sha256 === proof
+    && Array.isArray(live?.actual_selected_stock_ids)
+    && Array.isArray(shadow?.actual_selected_stock_ids)
+    && isDeepStrictEqual(scan.selection_experiment, experiment)
+  )
+}
+
+export function writeBiaotaiFinalizationMarker({
+  podcastDir,
+  episodeArg,
+  weekStart,
+  selectionWeekEnd,
+  priceStart,
+}) {
+  const episode = parseEpisodeArg(episodeArg)
+  const episodeDir = path.join(podcastDir, `ep${episode}`)
+  const scanPath = path.join(episodeDir, 'biaotai-scan.json')
+  const receiptPath = path.join(episodeDir, 'selection-preflight.json')
+  const firstPassPath = path.join(episodeDir, 'selection-first-pass.json')
+  if (!fs.existsSync(scanPath) || !fs.existsSync(receiptPath)) {
+    throw new Error('scan-biaotai finalization 缺 scan／selection receipt')
+  }
+  const scan = JSON.parse(fs.readFileSync(scanPath, 'utf8'))
+  const prospective = requiresProspectiveSelectionExperiment(scan)
+  if (prospective && !fs.existsSync(firstPassPath)) {
+    throw new Error('prospective scan-biaotai finalization 缺 first-pass snapshot')
+  }
+  const marker = {
+    contract_version: 'selected-prefix-finalization-v1',
+    episode: `ep${episode}`,
+    week_start: weekStart,
+    selection_week_end: selectionWeekEnd,
+    selection_slot_date: scan.metadata?.selection_slot_date ?? selectionWeekEnd,
+    market_as_of_date: scan.metadata?.market_as_of_date ?? selectionWeekEnd,
+    price_start: priceStart,
+    scan_sha256: sha256File(scanPath),
+    receipt_sha256: sha256File(receiptPath),
+    ...(fs.existsSync(firstPassPath)
+      ? { first_pass_sha256: sha256File(firstPassPath) }
+      : {}),
+    completed_at: new Date().toISOString(),
+  }
+  const markerPath = path.join(episodeDir, BIAOTAI_FINALIZATION_FILE)
+  const temporary = `${markerPath}.tmp-${process.pid}`
+  fs.writeFileSync(temporary, `${JSON.stringify(marker, null, 2)}\n`)
+  fs.renameSync(temporary, markerPath)
+  return marker
+}
+
+function hasResolvedBiaotaiReceipt(episodeDir, episode, expectedSelection = {}) {
+  const scanPath = path.join(episodeDir, 'biaotai-scan.json')
+  const receiptPath = path.join(episodeDir, 'selection-preflight.json')
+  const markerPath = path.join(episodeDir, BIAOTAI_FINALIZATION_FILE)
+  const firstPassPath = path.join(episodeDir, 'selection-first-pass.json')
+  if (!fs.existsSync(scanPath) || !fs.existsSync(receiptPath) || !fs.existsSync(markerPath)) {
+    return false
+  }
+  try {
+    const scan = JSON.parse(fs.readFileSync(scanPath, 'utf8'))
+    const receipt = JSON.parse(fs.readFileSync(receiptPath, 'utf8'))
+    const marker = JSON.parse(fs.readFileSync(markerPath, 'utf8'))
+    const prospective = requiresProspectiveSelectionExperiment(scan)
+    const embedded = scan.selection_preflight
+    const metadataEpisode = String(scan.metadata?.episode ?? '').replace(/^ep/i, '')
+    const selectionWeekEnd = scan.metadata?.selection_week_end
+    const selectionSlotDate = scan.metadata?.selection_slot_date ?? selectionWeekEnd
+    const marketAsOfDate = scan.metadata?.market_as_of_date ?? selectionWeekEnd
+    const weekStart = isoPrefix(scan.metadata?.week_start)
+    const priceStart = isoPrefix(scan.metadata?.price_start)
+    return (
+      embedded?.contract_version === 'selected-prefix-preflight-v1'
+      && embedded.gate === 'PASS'
+      && isDeepStrictEqual(embedded, receipt)
+      && hasFrozenSelectionExperiment(scan, receipt)
+      && metadataEpisode === String(episode)
+      && (prospective
+        ? (
+            receipt.selection_slot_date === selectionSlotDate
+            && receipt.market_as_of_date === marketAsOfDate
+            && receipt.as_of_date === marketAsOfDate
+            && receipt.end_date_exclusive === addCalendarDays(marketAsOfDate, 1)
+          )
+        : (
+            receipt.as_of_date === selectionWeekEnd
+            && receipt.end_date_exclusive === addCalendarDays(selectionWeekEnd, 1)
+          ))
+      && marker.contract_version === 'selected-prefix-finalization-v1'
+      && marker.episode === `ep${episode}`
+      && marker.week_start === weekStart
+      && marker.selection_week_end === selectionWeekEnd
+      && (!prospective || marker.selection_slot_date === selectionSlotDate)
+      && (!prospective || marker.market_as_of_date === marketAsOfDate)
+      && marker.price_start === priceStart
+      && marker.scan_sha256 === sha256File(scanPath)
+      && marker.receipt_sha256 === sha256File(receiptPath)
+      && (!prospective || (
+        fs.existsSync(firstPassPath)
+        && marker.first_pass_sha256 === sha256File(firstPassPath)
+      ))
+      && (!expectedSelection.week || weekStart === expectedSelection.week)
+      && (!expectedSelection.end || selectionWeekEnd === expectedSelection.end)
+      && (!expectedSelection.baseline || priceStart === expectedSelection.baseline)
+    )
+  } catch {
+    return false
+  }
+}
+
+export function readArtifactState(
+  podcastDir,
+  episodeArg,
+  gateResults = {},
+  expectedSelection = {},
+) {
   const episode = parseEpisodeArg(episodeArg)
   const episodeDir = path.join(podcastDir, `ep${episode}`)
   const names = fs.existsSync(episodeDir) ? fs.readdirSync(episodeDir) : []
@@ -61,6 +230,11 @@ export function readArtifactState(podcastDir, episodeArg, gateResults = {}) {
   )
 
   const has = (f) => names.includes(f)
+  const hasResolvedBiaotaiScan = hasResolvedBiaotaiReceipt(
+    episodeDir,
+    episode,
+    typeof expectedSelection === 'string' ? { end: expectedSelection } : expectedSelection,
+  )
   return {
     marketPack: draftOrCanonical(episodeDir, 'market-pack', episode),
     sectorBoard: draftOrCanonical(episodeDir, 'sector-board', episode),
@@ -70,7 +244,9 @@ export function readArtifactState(podcastDir, episodeArg, gateResults = {}) {
     verdicts: !has('verdicts.computed.json')
       ? 'absent'
       : gateResults['check-scoring-population'] === 'pass' ? 'canonical' : 'draft',
-    biaotaiScan: !has('biaotai-scan.json')
+    // first pass 會先寫 PENDING scan。那不是可以交給 checker 的 draft；
+    // 若 runner/second pass 中斷，resume 必須重跑完整三步，不能只跑 checker 卡死。
+    biaotaiScan: !hasResolvedBiaotaiScan
       ? 'absent'
       : gateResults['check-ma20-coverage'] === 'pass' ? 'canonical' : 'draft',
     weeklyScorecard: !hasWeeklyScorecard
@@ -110,15 +286,43 @@ export function buildCommands(step, params) {
     case 'check-scoring-population':
       return [nodeCommand('check-scoring-population.mjs', `${episodeArg}/scoring-population.json`)]
     case 'scan-biaotai':
-      return [{
-        file: 'python3',
-        args: ['tools/scan_biaotai.py', '--episode', episodeArg,
+      {
+        const asOfDate = requiredParam(params, 'end', step)
+        const receiptPath = `${episodeArg}/selection-preflight.json`
+        const scanArgs = [
+          'tools/scan_biaotai.py',
+          '--episode', episodeArg,
           '--week-start', requiredParam(params, 'week', step),
-          '--week-end', requiredParam(params, 'end', step),
-          '--price-start', requiredParam(params, 'baseline', step)],
-      }]
+          '--week-end', asOfDate,
+          '--price-start', requiredParam(params, 'baseline', step),
+        ]
+        return [
+          {
+            file: 'python3',
+            args: [...scanArgs, '--no-history-write', '--no-policy-ledger-write'],
+            failureGate: 'scan-biaotai-first',
+          },
+          {
+            ...nodeCommand(
+              'preflight-new-call.mjs',
+              '--scan', `${episodeArg}/biaotai-scan.json`,
+              '--output', receiptPath,
+              '--selection-slot-date', asOfDate,
+            ),
+            failureGate: 'selected-prefix-preflight',
+          },
+          {
+            file: 'python3',
+            args: [...scanArgs, '--selection-preflight', receiptPath],
+            failureGate: 'scan-biaotai-final',
+          },
+        ]
+      }
     case 'check-ma20-coverage':
-      return [nodeCommand('check-ma20-coverage.mjs', episodeArg)]
+      return [
+        nodeCommand('check-biaotai-scan-capability.mjs', episodeArg),
+        nodeCommand('check-ma20-coverage.mjs', episodeArg),
+      ]
     case 'check-market-pack':
       return [
         nodeCommand('check-market-pack.mjs', '--pack', `${episodeArg}/market-pack.draft.json`),
@@ -216,20 +420,83 @@ function weeklyScorecardNeedsRender(podcastDir, episodeArg) {
 }
 
 export function runSlotShell(options) {
+  const startedAt = new Date().toISOString()
   const podcastDir = path.resolve(options?.podcastDir ?? path.join(import.meta.dirname, '..'))
-  const checklistPath = path.resolve(
-    options?.checklistPath ?? path.join(podcastDir, 'ep-planning-checklist.md')
-  )
   const stdout = options?.stdout ?? process.stdout
   const stderr = options?.stderr ?? process.stderr
-  const ledgerTail = findLedgerTail(fs.readFileSync(checklistPath, 'utf8'))
-  const { episode, slotType } = deriveParams(ledgerTail)
-  const episodeArg = `ep${episode}`
+  const contract = loadEpisodeContract({ podcastDir, episodeArg: options?.episodeArg })
+  const { episode, episodeArg, slotType } = contract
+  if (options?.assertSlot && options.assertSlot !== slotType) {
+    throw new Error(
+      `${episodeArg} registry slot=${slotType}，但 --assert-slot=${options.assertSlot}；` +
+        'assertion 不得覆蓋 canonical registry',
+    )
+  }
+  const requiredArtifactIds = contract.type.producer_artifacts.map((artifact) => artifact.id)
   const gateResults = {}
   const failures = []
   const initialState = {
-    slot: slotType,
-    ...readArtifactState(podcastDir, episodeArg, gateResults),
+    requiredArtifactIds,
+    ...readArtifactState(podcastDir, episodeArg, gateResults, {
+      week: options?.week,
+      end: options?.end,
+      baseline: options?.baseline,
+    }),
+  }
+
+  if (options?.status) {
+    const state = { ...initialState }
+    delete state.requiredArtifactIds
+    return {
+      episode,
+      episodeArg,
+      slotType,
+      status: 'REVIEW_REQUIRED',
+      ran: [],
+      state,
+      gateResults,
+      failures,
+      requiredArtifactIds,
+      manifestCreated: false,
+    }
+  }
+
+  let manifestCreated = false
+  if (!options?.dryRun && !options?.plan) {
+    const episodeDir = path.join(podcastDir, episodeArg)
+    const manifestPath = path.join(episodeDir, 'deliverables.json')
+    if (!fs.existsSync(manifestPath)) {
+      fs.mkdirSync(episodeDir, { recursive: true })
+      fs.writeFileSync(manifestPath, `${JSON.stringify(buildManifest(contract), null, 2)}\n`)
+      manifestCreated = true
+    }
+  }
+
+  let registrationBlocked = false
+  if (
+    !options?.dryRun
+    && !options?.plan
+    && slotType === 'fri'
+    && initialState.biaotaiScan !== 'absent'
+  ) {
+    try {
+      // Resume 可能已經有 exact finalization，但 cache/index 在先前 crash 中缺失。
+      // checker 前必先從 immutable first-pass/finalization deterministic re-register。
+      registerCanonicalIssuances(podcastDir, {
+        ...options?.registrationOptions,
+        asOfDate: options?.end,
+      })
+    } catch (error) {
+      registrationBlocked = true
+      gateResults['check-ma20-coverage'] = 'fail'
+      failures.push({
+        step: 'scan-biaotai',
+        gate: 'scan-biaotai-registration',
+        command: BIAOTAI_FINALIZATION_FILE,
+        exitCode: null,
+        error: error.message,
+      })
+    }
   }
 
   const exec = (step, state) => {
@@ -240,9 +507,9 @@ export function runSlotShell(options) {
       end: options?.end,
       renderWeeklyScorecard: weeklyScorecardNeedsRender(podcastDir, episodeArg),
     })
-    if (options?.dryRun) {
+    if (options?.dryRun || options?.plan) {
       for (const command of commands) {
-        forward(stdout, `DRY-RUN ${displayCommand(command)}\n`)
+        forward(stdout, `${options?.plan ? 'PLAN' : 'DRY-RUN'} ${displayCommand(command)}\n`)
       }
       if (step === GATE_BY_STEP[step]) gateResults[step] = 'pass'
       const [artifact, status] = DRY_RUN_EFFECT[step]
@@ -257,73 +524,143 @@ export function runSlotShell(options) {
       forward(stdout, child.stdout)
       forward(stderr, child.stderr)
       if (child.error || child.status !== 0) {
-        const gate = GATE_BY_STEP[step]
-        gateResults[gate] = 'fail'
+        const umbrellaGate = GATE_BY_STEP[step]
+        gateResults[umbrellaGate] = 'fail'
         failures.push({
           step,
-          gate,
+          gate: command.failureGate ?? umbrellaGate,
           command: path.basename(command.args[0]),
           exitCode: child.status,
           error: child.error?.message ?? null,
         })
         return {
           ...state,
-          ...readArtifactState(podcastDir, episodeArg, gateResults),
+          ...readArtifactState(podcastDir, episodeArg, gateResults, {
+            week: options?.week,
+            end: options?.end,
+            baseline: options?.baseline,
+          }),
         }
       }
     }
     if (step === GATE_BY_STEP[step]) {
       gateResults[step] = 'pass'
     }
+    if (step === 'scan-biaotai') {
+      const markerPath = path.join(
+        podcastDir,
+        `ep${parseEpisodeArg(episodeArg)}`,
+        BIAOTAI_FINALIZATION_FILE,
+      )
+      const previousMarkerRaw = fs.existsSync(markerPath)
+        ? fs.readFileSync(markerPath, 'utf8')
+        : null
+      try {
+        writeBiaotaiFinalizationMarker({
+          podcastDir,
+          episodeArg,
+          weekStart: options?.week,
+          selectionWeekEnd: options?.end,
+          priceStart: options?.baseline,
+        })
+        // Finalization 與 issuance registration 是同一個 production gate。
+        // Registry/cache 路徑由 evaluator 決定，run-slot 不接受人工 index/envelope。
+        registerCanonicalIssuances(podcastDir, {
+          ...options?.registrationOptions,
+          asOfDate: options?.end,
+        })
+      } catch (error) {
+        restoreExactFileSnapshot(markerPath, previousMarkerRaw)
+        gateResults['check-ma20-coverage'] = 'fail'
+        failures.push({
+          step,
+          gate: 'scan-biaotai-finalization',
+          command: BIAOTAI_FINALIZATION_FILE,
+          exitCode: null,
+          error: error.message,
+        })
+      }
+    }
     return {
       ...state,
-      ...readArtifactState(podcastDir, episodeArg, gateResults),
+      ...readArtifactState(podcastDir, episodeArg, gateResults, {
+        week: options?.week,
+        end: options?.end,
+        baseline: options?.baseline,
+      }),
     }
   }
 
-  const coreResult = runSlot(initialState, { exec, gateResults })
-  const allDataReady = ['marketPack', 'sectorBoard', 'weeklyScorecard']
-    .every((key) => coreResult.state[key] === 'canonical')
+  const coreResult = registrationBlocked
+    ? { ran: [], state: initialState }
+    : runSlot(initialState, { exec, gateResults })
+  const allDataReady = requiredArtifactIds.every((key) => coreResult.state[key] === 'canonical')
+  const state = { ...coreResult.state }
+  delete state.requiredArtifactIds
 
-  return {
+  const result = {
     episode,
     episodeArg,
     slotType,
-    status: options?.dryRun
-      ? 'DRY_RUN'
+    status: options?.plan
+      ? 'PLAN'
+      : options?.dryRun
+        ? 'DRY_RUN'
       : failures.length
-      ? 'BLOCKED'
-      : allDataReady
-        ? 'WAITING_FOR_INPUT'
-        : coreResult.status,
+        ? 'BLOCKED'
+        : 'REVIEW_REQUIRED',
     ran: coreResult.ran,
-    state: coreResult.state,
+    state,
     gateResults: { ...gateResults },
     failures,
+    requiredArtifactIds,
+    allDataReady,
+    manifestCreated,
   }
+  if (!options?.plan && !options?.dryRun && !options?.status) {
+    const witness = writeProductionReceipt({
+      podcastDir,
+      contract,
+      result,
+      runnerPath: fileURLToPath(import.meta.url),
+      startedAt,
+    })
+    result.receiptPath = witness.receiptPath
+  }
+  return result
 }
 
 const USAGE = [
-  '用法：node tools/run-slot.mjs [--dry-run]',
+  '用法：node tools/run-slot.mjs --episode ep<N>|auto [--plan|--dry-run|--status]',
+  '      [--assert-slot wed|fri]',
   '      [--week YYYY-MM-DD --baseline YYYY-MM-DD --end YYYY-MM-DD]',
-  '      [--podcast-dir <path> --checklist <path>]',
+  '      [--podcast-dir <path>]',
   '',
-  '集號與集型固定從 ep-planning-checklist.md §3 Ledger 尾列推導；不可手填。',
+  '集型只由 episode-registry.json → episode-types.json 決定；--assert-slot 不參與決策。',
 ].join('\n')
 
 function cliOptions(argv) {
   const options = {}
   const valueFlags = {
+    '--episode': 'episodeArg',
+    '--assert-slot': 'assertSlot',
     '--week': 'week',
     '--baseline': 'baseline',
     '--end': 'end',
     '--podcast-dir': 'podcastDir',
-    '--checklist': 'checklistPath',
   }
   for (let index = 0; index < argv.length; index += 1) {
     const token = argv[index]
     if (token === '--dry-run') {
       options.dryRun = true
+      continue
+    }
+    if (token === '--plan') {
+      options.plan = true
+      continue
+    }
+    if (token === '--status') {
+      options.status = true
       continue
     }
     if (token === '--help' || token === '-h') {
@@ -337,6 +674,9 @@ function cliOptions(argv) {
     options[key] = value
     index += 1
   }
+  if (!options.help && !options.episodeArg) throw new Error('--episode 缺值（使用 ep<N> 或 auto）')
+  const modes = [options.plan, options.dryRun, options.status].filter(Boolean).length
+  if (modes > 1) throw new Error('--plan、--dry-run、--status 只能擇一')
   return options
 }
 
@@ -351,13 +691,20 @@ export function main(argv = process.argv.slice(2)) {
     process.stdout.write(
       `RUN-SLOT ${result.episodeArg} slot=${result.slotType} status=${result.status}\n`
     )
+    if (result.requiredArtifactIds.length) {
+      process.stdout.write(
+        `STATE ${result.requiredArtifactIds.map((id) => `${id}=${result.state[id]}`).join(' ')}\n`,
+      )
+    }
     if (result.ran.length) process.stdout.write(`RAN ${result.ran.join(' → ')}\n`)
     for (const failure of result.failures) {
       process.stderr.write(
         `BLOCKED ${failure.gate}: ${failure.command} exit ${failure.exitCode ?? 'spawn-error'}\n`
       )
     }
-    return result.status === 'BLOCKED' ? 3 : 0
+    if (result.status === 'BLOCKED') return 1
+    if (result.status === 'REVIEW_REQUIRED') return 3
+    return 0
   } catch (error) {
     process.stderr.write(`RUN-SLOT ERROR: ${error.message}\n${USAGE}\n`)
     return 2

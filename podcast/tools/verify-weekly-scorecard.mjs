@@ -13,6 +13,11 @@ import {
   parseValueArgs,
   podcastDir,
 } from './lib/episode-artifacts.mjs'
+import { sourceTag } from './lib/scorecard-sources.mjs'
+import {
+  correctionSuppressionNotice,
+  resolveCorrectionDisplay,
+} from './lib/correction-display-decisions.mjs'
 
 const usage = [
   '用法：node tools/verify-weekly-scorecard.mjs --episode ep41',
@@ -93,6 +98,20 @@ function exactSequence(left, right) {
   return left.length === right.length && left.every((value, index) => value === right[index])
 }
 
+function decodeHtmlText(value) {
+  return String(value)
+    .replaceAll('&quot;', '"')
+    .replaceAll('&#039;', "'")
+    .replaceAll('&gt;', '>')
+    .replaceAll('&lt;', '<')
+    .replaceAll('&amp;', '&')
+}
+
+function visibleDisclosureCorrectionText(correction) {
+  const text = correction.display_text ?? correction.text
+  return text.replace(/\b20\d{2}-\d{2}-\d{2}\b/g, (date) => dateLabel(date))
+}
+
 const html = fs.readFileSync(htmlPath, 'utf8')
 const csvText = fs.readFileSync(csvPath, 'utf8')
 const jsonText = fs.readFileSync(artifact.path, 'utf8')
@@ -161,11 +180,23 @@ if (universeDrifted) {
 const jsonMap = new Map(data.rows.map((row) => [row.code, row]))
 const csvMap = new Map(csvRows.map((row) => [row.code, row]))
 const liveMap = new Map(live.rows.map((row) => [row.code, row.name]))
-const htmlMatches = [...html.matchAll(/<div class="tr[^"]*" data-code="(\d{4})" data-cum="([^"]+)" data-week="([^"]+)"/g)]
+const htmlMatches = [...html.matchAll(/<div class="tr[^"]*" data-code="(\d{4})" data-cum="([^"]+)" data-week="([^"]+)"(?: data-source-tag="([^"]*)")?/g)]
 const htmlMap = new Map()
-for (const match of htmlMatches) {
+for (const [index, match] of htmlMatches.entries()) {
   if (htmlMap.has(match[1])) throw new Error(`HTML 代碼重複：${match[1]}`)
-  htmlMap.set(match[1], { cumulative: match[2], weekly: match[3] })
+  const rowEnd = htmlMatches[index + 1]?.index ?? html.length
+  const rowHtml = html.slice(match.index, rowEnd)
+  const visibleSourceTag = rowHtml.match(/<span class="source-tag">([^<]*)<\/span>/)?.[1] ?? ''
+  const visibleMarker = rowHtml.match(/<span class="marker (?:hold|exit)">([^<]*)<\/span>/)?.[1] ?? ''
+  if ((match[4] ?? '') !== visibleSourceTag) {
+    throw new Error(
+      `${match[1]} 來源 tag 的 data attribute 與可見文字不一致：` +
+      `data=${match[4] || '無'}／visible=${visibleSourceTag || '無'}`
+    )
+  }
+  htmlMap.set(match[1], {
+    cumulative: match[2], weekly: match[3], sourceTag: visibleSourceTag, marker: visibleMarker,
+  })
 }
 const htmlCodes = [...htmlMap.keys()]
 const missingHtmlCodes = jsonCodes.filter((code) => !htmlMap.has(code))
@@ -200,6 +231,25 @@ for (const code of jsonCodes) {
   }
   if (csvRow.status !== jsonRow.status || csvRow.status_label !== jsonRow.status_label) {
     throw new Error(`${code} status JSON/CSV 不一致`)
+  }
+  const expectedMarker = jsonRow.discipline_marker === '追蹤' ? '' : jsonRow.discipline_marker
+  if (htmlRow.marker !== expectedMarker || csvRow.discipline_marker !== jsonRow.discipline_marker) {
+    throw new Error(
+      `${code} 揭露 marker JSON/CSV/HTML 不一致：` +
+      `${jsonRow.discipline_marker}／${csvRow.discipline_marker}／${htmlRow.marker || '無'}`
+    )
+  }
+  if (jsonRow.source_memberships != null) {
+    const memberships = jsonRow.source_memberships
+    if (csvRow.source_memberships !== memberships.join('|')) {
+      throw new Error(`${code} source_memberships JSON/CSV 不一致`)
+    }
+    const expectedSourceTag = sourceTag(memberships)
+    if (htmlRow.sourceTag !== expectedSourceTag) {
+      throw new Error(
+        `${code} 來源 tag JSON/HTML 不一致：HTML=${htmlRow.sourceTag || '無'}／JSON=${expectedSourceTag || '無'}`
+      )
+    }
   }
   if (
     htmlRow.cumulative !== jsonRow.cumulative.display_return_pct.toFixed(2) ||
@@ -239,6 +289,35 @@ if (exitedRows.length > 0) {
   }
 } else if (htmlExited.length > 0) {
   throw new Error('JSON 沒有 exited_this_week，但 HTML 出現結算退出列')
+}
+const emptyExitStates = (html.match(/class="se"/g) ?? []).length
+const omitsEmptyExit = /data-empty-exit-policy="omit"/.test(html)
+if (omitsEmptyExit) {
+  if (emptyExitStates !== 0) throw new Error(`omit policy 不得出現 empty exit state，實際 ${emptyExitStates}`)
+  if (exitedRows.length === 0 && /<section class="settled">/.test(html)) {
+    throw new Error('沒有結算退出項目時，不得顯示結算退出區塊')
+  }
+} else if (emptyExitStates !== (exitedRows.length === 0 ? 1 : 0)) {
+  throw new Error(`legacy empty exit state=${emptyExitStates}，應為 ${exitedRows.length === 0 ? 1 : 0}`)
+}
+const disclosureCorrections = data.disclosure?.corrections ?? []
+const correctionDisplay = resolveCorrectionDisplay({
+  artifactDir,
+  episodeLabel: episode.label,
+  corrections: disclosureCorrections,
+})
+const expectedDisclosureCorrections = correctionDisplay.visibleCorrections.map((correction) => ({
+  event_id: correction.event_id,
+  text: visibleDisclosureCorrectionText(correction),
+}))
+const htmlDisclosureCorrections = [...html.matchAll(
+  /<div class="correction" data-disclosure-correction="([^"]+)">([^<]*)<\/div>/g
+)].map((match) => ({ event_id: decodeHtmlText(match[1]), text: decodeHtmlText(match[2]) }))
+if (JSON.stringify(htmlDisclosureCorrections) !== JSON.stringify(expectedDisclosureCorrections)) {
+  throw new Error(
+    `揭露更正 JSON/HTML 不一致：JSON=${JSON.stringify(expectedDisclosureCorrections)}／` +
+    `HTML=${JSON.stringify(htmlDisclosureCorrections)}`
+  )
 }
 
 let dateLabelsChecked = 0
@@ -315,6 +394,8 @@ if (!windowIsFull) {
   )
 }
 
+const suppressionNotice = correctionSuppressionNotice(correctionDisplay.suppressedCorrections)
+if (suppressionNotice) console.log(suppressionNotice)
 console.log(JSON.stringify({
   status: windowIsFull ? 'PASS' : 'PASS_PARTIAL_WINDOW',
   window_completeness: windowCompleteness,
@@ -328,6 +409,15 @@ console.log(JSON.stringify({
   json_csv_html_return_consistency: `${pinnedCount}/${pinnedCount}`,
   weekly_events: eventSummary,
   exited_this_week: exitedRows.map((row) => `${row.code} ${row.name} ${row.final_return_pct.toFixed(2)}%`),
+  source_tags: data.rows.flatMap((row) => {
+    if (row.source_memberships == null) return []
+    const tag = sourceTag(row.source_memberships)
+    return tag ? [`${row.code} ${tag}`] : []
+  }),
+  empty_exit_state: emptyExitStates === 1,
+  empty_exit_policy: omitsEmptyExit ? 'omit' : 'legacy',
+  disclosure_corrections: htmlDisclosureCorrections,
+  suppressed_disclosure_corrections: correctionDisplay.suppressedCorrections.map((item) => item.event_id),
   forbidden_words: 0,
   complete_date_weekday_labels: `${dateLabelsChecked} PASS`,
 }, null, 2))

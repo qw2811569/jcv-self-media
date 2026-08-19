@@ -1,0 +1,90 @@
+{
+  "schema_version": "audience-brief/v1",
+  "episode": "EP46",
+  "audience_version": "1.3",
+  "canonical_refs": [
+    {
+      "rel": "audience-and-tone.md",
+      "sha256": "9b8dfb6886b71eec2a2cebf98753320f40e282952f1dce0764f075a4a4351017"
+    },
+    {
+      "rel": "voice-profile-奎叔.md",
+      "sha256": "bdea0a51a2137eb5c7f7055dce037bbe2549d666e87be2d493f0c98dc3f1bb0e"
+    },
+    {
+      "rel": "card-format-system.md",
+      "sha256": "dc8c30a615ed2e5cf5573b5f1a6a2ef0e36b1ad9704ed86cfd9fb4e9bf2df5c4"
+    }
+  ],
+  "primary_entry_state": "newcomer",
+  "secondary_entry_state": "loyal",
+  "planned_outputs": [
+    "podcast",
+    "carousel"
+  ],
+  "content_job_primary": "公開對帳",
+  "content_job_secondary": [
+    "交付判讀",
+    "保留自主性"
+  ],
+  "named_subject": "國巨目標價、EP44 八檔開獎與 EP46 下週四象限",
+  "current_conflict": "目標價常被當成法人交易暗號；同時 EP44 最終 60.0% 含兩筆看完結果後、且對主持人成績有利的裁定，下週卡又必須清楚分開本週回顧與真正計分名單。",
+  "one_sentence_answer": "目標價是會過期的估值假設，不是籌碼密碼；EP44 八檔照實揭露事後裁定，EP46 下週名單只列通過當期規則的四象限八檔。",
+  "minimum_context_for_newcomer": "《韭菜之聲》每逢週五把下週觀察名單凍結，下一個週五用同一觀察窗公開對帳；卡③是本週籌碼回顧，卡④才是下週計分名單。",
+  "evidence": [
+    {
+      "claim": "EP44 最終為 0 大中、3 中、2 失準、3 平手，平手不進分母後命中率 60.0%；華航與崇越兩筆皆為看完結果後的有利裁定。",
+      "source": "ep46/research.md#3-ep44-八檔正式開獎"
+    },
+    {
+      "claim": "目標價應拆估值假設、有效時間與交易主體，不能由升降方向直接推定吸籌或派籌。",
+      "source": "ep46/research.md#4-目標價到底給誰看"
+    },
+    {
+      "claim": "EP46 下週四象限以全市場上市、上櫃普通股掃描產生，卡③回顧與卡④計分母體分層保存。",
+      "source": "ep46/biaotai-scan.json"
+    }
+  ],
+  "stock_or_financial_payoff": "觀眾能把券商目標價還原成假設，而不是跟單；也能看懂 EP44 哪兩檔失準、EP46 哪八檔才是下週正式觀察母體。",
+  "next_public_checkpoint": "2026-08-21（星期五）收盤後，以 2026-08-17（星期一）至 2026-08-21（星期五）的官方行情與公司行動，逐檔開獎 EP46 卡④八檔。",
+  "conditional_topics": {
+    "performance": {
+      "applies": true,
+      "not_applicable_reason": null,
+      "denominator": "EP44 公開卡③與卡④聯集共八檔；3 平手不進命中率分母，已決 5 檔。",
+      "basis": "2026-08-07（星期五）收盤至 2026-08-14（星期五）收盤的還原總報酬，相對 TWSE 發行量加權股價報酬指數；公司行動逐事件查核。",
+      "tracking_vs_holdings_boundary": "這是公開觀察名單的逐檔開獎，不是持股績效、等權投組績效或實際損益；持倉另依主持人原文揭露。"
+    },
+    "valuation": {
+      "applies": true,
+      "not_applicable_reason": null,
+      "as_of": "2026-08-14（星期五）",
+      "method_by_subject": "國巨與台積電案例只用來拆解券商目標價的模型輸入；依原報告辨識 EPS 預估、目標本益比、情境與期限，不另製作主持人目標價。",
+      "financial_quality_check": "檢查獲利預估是否同步上修或下修、估值倍數是否改變，以及報告假設是否已被新財報或法說資訊推翻。",
+      "post_snapshot_evidence": "2026-08-14（星期五）之後的新報告、財報或法說只列為後續新證據，不倒灌成當期目標價案例的原始理由。"
+    }
+  },
+  "audience_evidence": {
+    "observed_facts": [
+      "品牌固定以公開凍結名單回頭逐檔對帳，不只挑贏家。",
+      "使用者本輪直接要求第二格新進股票若沒有約 20% 週漲幅就不要放，並要求深掃市場後再改卡。"
+    ],
+    "inferences": [
+      "把本週回顧與下週計分名單在首屏分開，有助於新觀眾避免把回顧股誤讀成預測。",
+      "先講最終分數，再揭露兩筆事後有利裁定，較能同時服務熟客的對帳需求與新觀眾的理解成本。"
+    ],
+    "unknowns": [
+      "新觀眾與熟客在本集受眾中的比例。",
+      "目標價主題與固定四象限圖卡之間的跨載體重疊率。"
+    ],
+    "forbidden_inferences": [
+      "不得把券商目標價升降推成特定法人帳戶的吸籌或派籌意圖。",
+      "不得把公開觀察名單、主持人持倉與投資建議混為一談。",
+      "不得把本週雙買回顧五檔全部寫成下週正式計分名單。"
+    ]
+  },
+  "measurement": {
+    "hypothesis": "封面先明確區分本週回顧與下週八檔，比只寫雙買檔數更容易讓讀者保存並回查完整對帳。",
+    "primary_metric": "Instagram carousel saves／reach"
+  }
+}

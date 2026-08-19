@@ -19,6 +19,8 @@
 // 用法：
 //   node tools/check-card-source-alignment.mjs ep42
 //   node tools/check-card-source-alignment.mjs ep42 --record   # 產生／更新 receipt
+//   node tools/check-card-source-alignment.mjs ep42 --reconcile-published \
+//     --url <公開網址> --reviewed-by <複核者> --confirmed-by <版本確認者> --reason <原因>
 import fs from 'node:fs'
 import path from 'node:path'
 import crypto from 'node:crypto'
@@ -30,6 +32,15 @@ if (!epArg) { console.error('用法：node tools/check-card-source-alignment.mjs
 const epDir = path.join(podcastDir, epArg)
 if (!fs.existsSync(epDir)) { console.error(`找不到 ${epArg}/`); process.exit(2) }
 const record = process.argv.includes('--record')
+const reconcilePublished = process.argv.includes('--reconcile-published')
+const arg = (name) => {
+  const index = process.argv.indexOf(name)
+  return index === -1 ? null : process.argv[index + 1]
+}
+if (record && reconcilePublished) {
+  console.error('❌ --record 與 --reconcile-published 不得同時使用')
+  process.exit(2)
+}
 const receiptPath = path.join(epDir, 'card-render-receipt.json')
 
 const sha = (buf) => crypto.createHash('sha256').update(buf).digest('hex')
@@ -40,6 +51,7 @@ const SOURCES = [
   'market-pack.json',
   'published-calls.json',
   'biaotai-scan.json',
+  'correction-display-decisions.json',
   ...fs.readdirSync(epDir).filter((name) => /^weekly-scorecard-\d{4}-\d{2}-\d{2}-data\.json$/.test(name)),
 ]
 const sources = {}
@@ -79,19 +91,48 @@ const collectTemplates = () => {
 }
 
 // render fingerprint：同一份資料換 renderer／字型會出不同圖，那不是 drift 是版本
-const renderFingerprint = () => {
+const artifactPaths = (value) => {
+  if (typeof value === 'string') return [value]
+  if (value && typeof value === 'object') return Object.values(value).flatMap(artifactPaths)
+  return []
+}
+const rolesForCards = (cardRels) => {
+  try {
+    const manifest = JSON.parse(fs.readFileSync(path.join(epDir, 'deliverables.json'), 'utf8'))
+    const wanted = new Set(cardRels)
+    return Object.entries(manifest.artifacts ?? {})
+      .filter(([, value]) => artifactPaths(value).some((rel) => wanted.has(rel)))
+      .map(([role]) => role)
+  } catch { return [] }
+}
+
+const renderFingerprint = (activeRoles = []) => {
   // **只收會影響 render 出來的畫面的東西。**
   // QA checker 不影響畫面——把它算進指紋的話，改檢查程式就會讓所有卡的綁定失效，
   // 那是誤報（實測踩過：新增 card-qa-base.mjs 後 EP40 的 receipt 立刻失效）。
-  const parts = []
-  for (const f of [
+  const common = [
     'tools/render-card.mjs',
     'tools/lib/card-render.mjs',
-    'tools/gen-sector-card.mjs',
-    'tools/gen-weekly-scorecard.mjs',
     'tools/lib/episode-artifacts.mjs',
-    'tools/lib/scorecard-render.mjs',
-  ]) {
+  ]
+  const byRole = {
+    weekly_scorecard: [
+      'tools/gen-weekly-scorecard.mjs',
+      'tools/lib/scorecard-render.mjs',
+      'tools/lib/scorecard-sources.mjs',
+      'tools/lib/correction-display-decisions.mjs',
+    ],
+    sector_board: [
+      'tools/gen-sector-card.mjs',
+      'tools/lib/sector-card-window.mjs',
+    ],
+  }
+  // 沒有 manifest／角色對不上時 fail-safe：維持舊版把所有共用 renderer 都綁住。
+  const roleFiles = activeRoles.length
+    ? activeRoles.flatMap((role) => byRole[role] ?? Object.values(byRole).flat())
+    : Object.values(byRole).flat()
+  const parts = []
+  for (const f of [...new Set([...common, ...roleFiles])]) {
     const p = path.join(podcastDir, f)
     parts.push(`${f}:${fs.existsSync(p) ? sha(fs.readFileSync(p)).slice(0, 16) : 'absent'}`)
   }
@@ -168,13 +209,123 @@ const collectCards = () => {
 const cards = collectCards()
 if (!cards.length) { console.log(`${epArg} 沒有卡圖 — 資料綁定不適用`); process.exit(0) }
 
+const nowStamp = () => new Intl.DateTimeFormat('sv-SE', {
+  timeZone: 'Asia/Taipei',
+  dateStyle: 'short',
+  timeStyle: 'medium',
+}).format(new Date())
+
+// 已公開後才發現 source／receipt 落差時，禁止用普通 --record 冒充「這些 source 曾產生 PNG」。
+// 這條路只證明：current HTML／PNG 與 issuance snapshot exact 相符，並把 current source state
+// 記成後續 drift baseline；它明文不提供 source→PNG render provenance。
+const verifyPublishedArtifactIdentity = () => {
+  const snapPath = path.join(epDir, 'published-calls.json')
+  if (!fs.existsSync(snapPath)) throw new Error('缺 published-calls.json，無法證明 current artifact 就是公開母體')
+  const snap = JSON.parse(fs.readFileSync(snapPath, 'utf8'))
+  const htmlPath = path.resolve(podcastDir, String(snap.card_source ?? ''))
+  if (!snap.card_source || !fs.existsSync(htmlPath)) throw new Error('published-calls.card_source 不存在')
+  const htmlHash = sha(fs.readFileSync(htmlPath))
+  if (htmlHash !== snap.card_html_sha256) throw new Error('current HTML 與 published-calls.card_html_sha256 不一致')
+
+  const assets = Array.isArray(snap.assets) ? snap.assets : []
+  if (assets.length !== cards.length) throw new Error(`published-calls.assets=${assets.length}，current cards=${cards.length}`)
+  const assetsByName = new Map()
+  for (const asset of assets) {
+    if (!asset?.file || assetsByName.has(asset.file)) throw new Error(`published-calls.assets 檔名缺漏或重複：${String(asset?.file)}`)
+    assetsByName.set(asset.file, asset)
+  }
+  for (const card of cards) {
+    const name = path.basename(card.rel)
+    const asset = assetsByName.get(name)
+    if (!asset) throw new Error(`published-calls.assets 缺 ${name}`)
+    const bytes = fs.statSync(card.abs).size
+    const fileHash = sha(fs.readFileSync(card.abs))
+    if (fileHash !== asset.sha256 || bytes !== asset.bytes) {
+      throw new Error(`${name} 與 published-calls.assets 的 sha256／bytes 不一致`)
+    }
+  }
+  return {
+    snapshot: 'ep44/published-calls.json'.replace('ep44', epArg),
+    card_source: snap.card_source,
+    card_html_sha256: snap.card_html_sha256,
+    assets: assets.map((asset) => ({ file: asset.file, sha256: asset.sha256, bytes: asset.bytes })),
+  }
+}
+
+if (reconcilePublished) {
+  const url = arg('--url')
+  const reviewedBy = arg('--reviewed-by')
+  const confirmedBy = arg('--confirmed-by')
+  const reason = arg('--reason')
+  const missing = [
+    ['--url', url],
+    ['--reviewed-by', reviewedBy],
+    ['--confirmed-by', confirmedBy],
+    ['--reason', reason],
+  ].filter(([, value]) => !String(value ?? '').trim()).map(([flag]) => flag)
+  if (missing.length) {
+    console.error(`❌ --reconcile-published 缺必要參數：${missing.join('、')}`)
+    process.exit(2)
+  }
+
+  let identity
+  try {
+    identity = verifyPublishedArtifactIdentity()
+  } catch (error) {
+    console.error(`RECONCILE 中止：${error.message}`)
+    console.error('  current HTML／PNG 未與 issuance snapshot exact 對上，不得寫追認收據。')
+    process.exit(1)
+  }
+
+  const prior = fs.existsSync(receiptPath) ? JSON.parse(fs.readFileSync(receiptPath, 'utf8')) : null
+  const priorHistory = prior?.superseded_receipts ?? []
+  const priorBody = prior ? Object.fromEntries(Object.entries(prior).filter(([key]) => key !== 'superseded_receipts')) : null
+  const recordedAt = nowStamp()
+  const fp = renderFingerprint(rolesForCards(cards.map((card) => card.rel)))
+  const receipt = {
+    _purpose: '已公開 artifact 的追認綁定：以 issuance snapshot exact 綁 current HTML／PNG，再記錄 current source state 供後續 drift 檢查；不冒充 source→PNG 出圖 provenance。',
+    _decoded_note: 'output hash 用解碼後的像素，不是檔案 bytes；另以 published-calls.assets 的檔案 sha256／bytes 鎖定公開 artifact identity。',
+    binding_mode: 'retrospective_public_artifact_reconciliation',
+    episode: epArg.toUpperCase(),
+    recorded_at: recordedAt,
+    reconciliation: {
+      no_rerender: true,
+      provenance_claim: 'current sources and renderer are a post-publication drift baseline; this receipt does not claim they produced the published PNGs',
+      publication_url: url,
+      publication_url_status: 'user_claimed_no_live_readback',
+      confirmed_by: confirmedBy,
+      reviewed_by: reviewedBy,
+      reason,
+      artifact_identity: identity,
+    },
+    source_hashes: sources,
+    template_hashes: collectTemplates(),
+    render_fingerprint: fp,
+    cards: cards.map((card) => ({ rel: card.rel, ...decodedHash(card.abs) })),
+    superseded_receipts: [
+      ...priorHistory,
+      ...(priorBody ? [{
+        status: 'superseded',
+        superseded_at: recordedAt,
+        superseded_reason: '改採明列 no-rerender／no-provenance-claim 的已公開 artifact 追認模式。',
+        receipt: priorBody,
+      }] : []),
+    ],
+  }
+  fs.writeFileSync(receiptPath, `${JSON.stringify(receipt, null, 2)}\n`)
+  console.log(`RECONCILED: ${epArg.toUpperCase()} ${cards.length} 張已公開卡（未 rerender）`)
+  console.log(`  issuance snapshot：HTML＋${identity.assets.length} 張 PNG byte identity exact`)
+  console.log('  ⚠ 本收據不證明 current source／renderer 曾產生這些 PNG；只把它們記為後續 drift baseline。')
+  process.exit(0)
+}
+
 if (record) {
-  const fp = renderFingerprint()
+  const fp = renderFingerprint(rolesForCards(cards.map((card) => card.rel)))
   const receipt = {
     _purpose: '卡圖 ↔ 資料源的綁定。只 hash PNG／JPEG 檔案的話，用錯資料 render 的圖只要沒人動它就永遠通過。',
     _decoded_note: 'output hash 用解碼後的像素，不是檔案 bytes——PNG 重壓縮或 JPEG metadata 改寫會換 bytes但畫面可能不變，用檔案 hash 會製造假警報。',
     episode: epArg.toUpperCase(),
-    recorded_at: new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Taipei', dateStyle: 'short', timeStyle: 'medium' }).format(new Date()),
+    recorded_at: nowStamp(),
     source_hashes: sources,
     template_hashes: collectTemplates(),
     render_fingerprint: fp,
@@ -207,6 +358,33 @@ if (!fs.existsSync(receiptPath)) {
 }
 const r = JSON.parse(fs.readFileSync(receiptPath, 'utf8'))
 let fail = 0
+const reconciliationMode = r.binding_mode === 'retrospective_public_artifact_reconciliation'
+if (r.binding_mode && !reconciliationMode) {
+  console.error(`❌ 不認得 binding_mode=${r.binding_mode}`)
+  fail += 1
+}
+if (reconciliationMode) {
+  const meta = r.reconciliation ?? {}
+  const expectedClaim = 'current sources and renderer are a post-publication drift baseline; this receipt does not claim they produced the published PNGs'
+  if (meta.no_rerender !== true || meta.provenance_claim !== expectedClaim ||
+      !String(meta.publication_url ?? '').trim() || !String(meta.confirmed_by ?? '').trim() ||
+      !String(meta.reviewed_by ?? '').trim() || !String(meta.reason ?? '').trim()) {
+    console.error('❌ retrospective reconciliation metadata 不完整或 provenance claim 被改寫')
+    fail += 1
+  }
+  try {
+    verifyPublishedArtifactIdentity()
+    console.log('公開 artifact identity：✅ current HTML／PNG 與 issuance snapshot exact 相符')
+  } catch (error) {
+    console.error(`❌ 公開 artifact identity 失效：${error.message}`)
+    fail += 1
+  }
+  console.warn('⚠ 本 receipt 是發布後追認、未 rerender；不證明 current source／renderer 產生了公開 PNG。')
+}
+const unchangedLabel = reconciliationMode ? '與追認時記錄一致' : '與出圖時一致'
+const driftInstruction = reconciliationMode
+  ? '先確認 current artifact 仍與 issuance snapshot exact 相符；若只是 metadata/source 追認更新，再用 --reconcile-published 留下新紀錄。'
+  : '重跑 render 後重新 --record。'
 
 // 1. 資料源有沒有變（卡是不是用舊資料做的）
 const srcChanged = Object.entries(sources).filter(([f, h]) => r.source_hashes?.[f] && r.source_hashes[f] !== h)
@@ -216,9 +394,9 @@ const srcGone = Object.keys(r.source_hashes ?? {}).filter((f) => !(f in sources)
 console.log(`資料源 ${Object.keys(sources).length} 份`)
 if (srcChanged.length) {
   console.error(`❌ ${srcChanged.length} 份資料源在出圖後變過：${srcChanged.map(([f]) => f).join('、')}`)
-  console.error('   卡上的數字來自舊資料。重跑 render 後重新 --record。')
+  console.error(`   ${driftInstruction}`)
   fail += 1
-} else console.log('   ✅ 與出圖時一致')
+} else console.log(`   ✅ ${unchangedLabel}`)
 if (srcGone.length) {
   console.error(`❌ ${srcGone.length} 份 receipt 記過的資料源已不存在：${srcGone.join('、')}`)
   console.error('   卡圖對不回任何資料版本了。')
@@ -226,7 +404,7 @@ if (srcGone.length) {
 }
 if (srcAdded.length) {
   console.error(`❌ 新增了 ${srcAdded.join('、')}，沒被這份 receipt 涵蓋`)
-  console.error('   新資料源進來就該重跑 --record，否則它對卡圖的影響沒被綁住。')
+  console.error(`   ${driftInstruction}`)
   fail += 1
 }
 
@@ -240,28 +418,45 @@ if (r.template_hashes) {
   }
   for (const k of Object.keys(now)) if (!(k in r.template_hashes)) bad.push(`${k}：新增的卡 HTML 還沒 record`)
   if (bad.length) {
-    console.error(`❌ 卡 HTML ${bad.length} 項與出圖時不一致（改了原始檔卻沒重跑 render，卡圖會是舊的）`)
+    console.error(`❌ 卡 HTML ${bad.length} 項與${reconciliationMode ? '追認時' : '出圖時'}不一致`)
     for (const b of bad) console.error(`   ${b}`)
     fail += 1
-  } else console.log(`卡 HTML ${Object.keys(now).length} 份\n   ✅ 與出圖時一致`)
+  } else console.log(`卡 HTML ${Object.keys(now).length} 份\n   ✅ ${unchangedLabel}`)
 } else {
   console.log('卡 HTML：舊 receipt 沒有這個欄位，跳過（重跑 --record 後就會納入）')
 }
 
-const fpNow = JSON.stringify(renderFingerprint())
-if (fpNow !== JSON.stringify(r.render_fingerprint)) {
+const receiptCardRels = (r.cards ?? []).map((card) => card.rel)
+const fpNow = renderFingerprint(rolesForCards(receiptCardRels))
+const expectedShared = new Map((r.render_fingerprint?.shared ?? []).map((item) => [item.split(':')[0], item]))
+const sharedDrift = fpNow.shared.some((item) => expectedShared.get(item.split(':')[0]) !== item)
+const localDrift = JSON.stringify(fpNow.episode_local) !== JSON.stringify(r.render_fingerprint?.episode_local ?? [])
+if (sharedDrift || localDrift) {
   console.error('❌ renderer 指紋變了（共用 renderer 或 episode-local shot.mjs 被改過）')
-  console.error('   同一份資料換 renderer 會出不同圖 — 重 render 後重新 --record')
+  console.error(`   ${driftInstruction}`)
   fail += 1
 } else console.log('renderer 指紋：✅ 未變')
 
 // 3. 像素有沒有變
 const now = new Map(cards.map((c) => [c.rel, decodedHash(c.abs)]))
 const recorded = new Map((r.cards ?? []).map((c) => [c.rel, c]))
-const pxChanged = [...now].filter(([rel, v]) => recorded.has(rel) && recorded.get(rel).hash !== v.hash)
+// 只有「同一種解碼方式」算得出來的 hash 才能互相比較。record 那台有 ffmpeg、驗這台沒有（或反過來），
+// 兩邊 hash 必然不同但畫面可能一模一樣 — 把它報成「畫面變了」是假警報，而假警報會訓練大家忽略紅燈。
+const pxIncomparable = [...now].filter(([rel, v]) => recorded.has(rel) && recorded.get(rel).method !== v.method)
+const pxChanged = [...now].filter(([rel, v]) =>
+  recorded.has(rel) && recorded.get(rel).method === v.method && recorded.get(rel).hash !== v.hash)
 const pxMissing = [...recorded.keys()].filter((rel) => !now.has(rel))
 const pxNew = [...now.keys()].filter((rel) => !recorded.has(rel))
 console.log(`卡圖 ${cards.length} 張（${now.values().next().value?.method}）`)
+if (pxIncomparable.length) {
+  console.error(`❌ ${pxIncomparable.length} 張的像素 hash 無法比對（解碼方式不同，不是畫面變了）`)
+  for (const [rel, v] of pxIncomparable) {
+    console.error(`   ${rel}：record 用 ${recorded.get(rel).method}／這台是 ${v.method}`)
+  }
+  console.error('   修法：在跟出圖同一種解碼環境重驗（缺 ffmpeg 就裝，或都退到 Pillow）。')
+  console.error('   ⚠ 不要用 --record 蓋掉 — 那是把「沒驗過」洗成「驗過了」，綁定就失去意義。')
+  fail += 1
+}
 if (pxChanged.length) { console.error(`❌ ${pxChanged.length} 張畫面變了：${pxChanged.map(([r_]) => r_).join('、')}`); fail += 1 }
 if (pxNew.length) { console.error(`❌ ${pxNew.length} 張沒被 receipt 涵蓋：${pxNew.join('、')}`); fail += 1 }
 if (pxMissing.length) {
@@ -269,10 +464,14 @@ if (pxMissing.length) {
   console.error('   公開過的卡圖被刪＝那份綁定失效，要嘛把圖找回來，要嘛重跑 --record 並說明為什麼刪。')
   fail += 1
 }
-if (!pxChanged.length && !pxNew.length) console.log('   ✅ 與出圖時一致')
+if (!pxChanged.length && !pxNew.length && !pxIncomparable.length) console.log(`   ✅ ${unchangedLabel}`)
 
 if (r.cards?.[0]?.method === 'file_bytes_fallback') {
   console.warn('\n⚠ 像素 hash 退化成檔案 bytes（PIL 不可用）— PNG 重壓縮會誤報，這是已知退化不是驗過了')
 }
 if (fail) { console.error(`\nFAIL: ${fail} 項 — 卡圖與資料源不同步`); process.exit(1) }
-console.log('\nPASS: 卡圖綁定的資料源、renderer、像素三者皆與出圖時一致')
+if (reconciliationMode) {
+  console.log('\nPASS: 已公開 artifact identity 與追認 baseline 均未漂移（未 rerender；不提供 source→PNG provenance）')
+} else {
+  console.log('\nPASS: 卡圖綁定的資料源、renderer、像素三者皆與出圖時一致')
+}

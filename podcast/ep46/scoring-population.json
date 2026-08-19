@@ -1,0 +1,274 @@
+{
+  "episode": "EP46",
+  "call_episode": "EP44",
+  "reveal_date": "2026-08-14",
+  "forecast_role_policy": "quadrants-v2",
+  "_forecast_role_note": "卡④四象限為計分角色；卡③籌碼具名不計分（definition-lock.card03_is_forecast_role=false）。",
+  "scoring_basis": "total_return_adjusted vs TAIEX 發行量加權股價報酬指數（TWSE MI_INDEX type=IND）",
+  "verification_status": "computed",
+  "publication_proof_level": "url_claimed",
+  "publication_proof_note": "EP44 有公開網址但尚未完成逐張 slide readback；本檔可驗母體與報酬，月底公開承諾績效須保留此證據層級。",
+  "note": "items 由 tools/compute-verdicts.mjs --sync-scoring-population 對齊；verdict/excess/profile/trace 不得手改，改判定要回到 source issuance contract 與 target post-result adjudication。",
+  "expected_strip": {
+    "大中": 0,
+    "中": 3,
+    "失準": 2,
+    "平手": 3
+  },
+  "hit_rate_pct": 60,
+  "hit_rate_basis": "（大中＋中）÷（大中＋中＋失準）；平手不進分母",
+  "items": [
+    {
+      "id": "卡④-埋伏-長榮",
+      "stock": "2603 長榮",
+      "verdict": "平手",
+      "excess_pp": 1.8915,
+      "layer": "card",
+      "spoken_in_broadcast": false,
+      "card_evidence": "ep44/下週族群風向/EP44-下週族群風向.html",
+      "case_status": "closed",
+      "quadrant": "q1",
+      "slot": "偷偷埋伏 · 最值錢",
+      "raw_return_pct": 5.542169,
+      "published_return_pct": 5.5422,
+      "contract_profile": "quadrants-v2.q1-latent@1",
+      "verdict_trace": [
+        "excess = 1.8915 pp（total_return_adjusted）",
+        "issuance contract: ep44/forecast-contracts.json#EP44-2603 → quadrants-v2.q1-latent@1",
+        "baseline: threshold（outperform）→ 平手"
+      ],
+      "effective_profile": "quadrants-v2.q1-latent@1",
+      "baseline_verdict": "平手",
+      "post_result_ruling": null,
+      "effect_on_host": null
+    },
+    {
+      "id": "卡④-埋伏-華航",
+      "stock": "2610 華航",
+      "verdict": "平手",
+      "excess_pp": -15.2062,
+      "layer": "card",
+      "spoken_in_broadcast": false,
+      "card_evidence": "ep44/下週族群風向/EP44-下週族群風向.html",
+      "case_status": "closed",
+      "quadrant": "q1",
+      "slot": "偷偷埋伏 · 最值錢",
+      "raw_return_pct": -11.555556,
+      "published_return_pct": -11.5556,
+      "contract_profile": "quadrants-v2.q1-latent@1",
+      "verdict_trace": [
+        "excess = -15.2062 pp（total_return_adjusted）",
+        "issuance contract: ep44/forecast-contracts.json#EP44-2610 → quadrants-v2.q1-latent@1",
+        "baseline: threshold（outperform）→ 失準",
+        "⚠ post-result owner ruling EP46-OWNER-2610-MIXED-01（2026-08-14；非事前 issuance 尺）",
+        "effective owner-rulings.ep44.q1-decay-mixed-tie@1: fixed_verdict → 平手",
+        "effect disclosure: 失準 → 平手（favorable）"
+      ],
+      "effective_profile": "owner-rulings.ep44.q1-decay-mixed-tie@1",
+      "baseline_verdict": "失準",
+      "post_result_ruling": "EP46-OWNER-2610-MIXED-01",
+      "effect_on_host": "favorable"
+    },
+    {
+      "id": "卡④-已發動-奇鋐",
+      "stock": "3017 奇鋐",
+      "verdict": "失準",
+      "excess_pp": 12.5073,
+      "layer": "card",
+      "spoken_in_broadcast": false,
+      "card_evidence": "ep44/下週族群風向/EP44-下週族群風向.html",
+      "case_status": "closed",
+      "quadrant": "q2",
+      "slot": "已發動 · 追高別上",
+      "raw_return_pct": 16.157989,
+      "published_return_pct": 16.158,
+      "contract_profile": "quadrants-v2.q2-no-chase@2",
+      "verdict_trace": [
+        "excess = 12.5073 pp（total_return_adjusted）",
+        "issuance contract: ep44/forecast-contracts.json#EP44-3017 → quadrants-v2.q2-no-chase@2",
+        "baseline: two_stage_no_chase（2026-08-08 stage_a 作廢）→ 失準"
+      ],
+      "effective_profile": "quadrants-v2.q2-no-chase@2",
+      "baseline_verdict": "失準",
+      "post_result_ruling": null,
+      "effect_on_host": null
+    },
+    {
+      "id": "卡④-已發動-聯亞",
+      "stock": "3081 聯亞",
+      "verdict": "失準",
+      "excess_pp": 6.5445,
+      "layer": "card",
+      "spoken_in_broadcast": false,
+      "card_evidence": "ep44/下週族群風向/EP44-下週族群風向.html",
+      "case_status": "closed",
+      "quadrant": "q2",
+      "slot": "已發動 · 追高別上",
+      "raw_return_pct": 10.195228,
+      "published_return_pct": 10.1952,
+      "contract_profile": "quadrants-v2.q2-no-chase@2",
+      "verdict_trace": [
+        "excess = 6.5445 pp（total_return_adjusted）",
+        "issuance contract: ep44/forecast-contracts.json#EP44-3081 → quadrants-v2.q2-no-chase@2",
+        "baseline: two_stage_no_chase（2026-08-08 stage_a 作廢）→ 失準"
+      ],
+      "effective_profile": "quadrants-v2.q2-no-chase@2",
+      "baseline_verdict": "失準",
+      "post_result_ruling": null,
+      "effect_on_host": null
+    },
+    {
+      "id": "卡④-流出-百和",
+      "stock": "9938 百和",
+      "verdict": "中",
+      "excess_pp": -2.9381,
+      "layer": "card",
+      "spoken_in_broadcast": false,
+      "card_evidence": "ep44/下週族群風向/EP44-下週族群風向.html",
+      "case_status": "closed",
+      "quadrant": "q3",
+      "slot": "流出要避",
+      "raw_return_pct": 0.712589,
+      "published_return_pct": 0.7126,
+      "contract_profile": "quadrants-v2.q3-flow-out@1",
+      "verdict_trace": [
+        "excess = -2.9381 pp（total_return_adjusted）",
+        "issuance contract: ep44/forecast-contracts.json#EP44-9938 → quadrants-v2.q3-flow-out@1",
+        "baseline: threshold（underperform）→ 中"
+      ],
+      "effective_profile": "quadrants-v2.q3-flow-out@1",
+      "baseline_verdict": "中",
+      "post_result_ruling": null,
+      "effect_on_host": null
+    },
+    {
+      "id": "卡④-流出-昇陽半導體",
+      "stock": "8028 昇陽半導體",
+      "verdict": "平手",
+      "excess_pp": -0.1074,
+      "layer": "card",
+      "spoken_in_broadcast": false,
+      "card_evidence": "ep44/下週族群風向/EP44-下週族群風向.html",
+      "case_status": "closed",
+      "quadrant": "q3",
+      "slot": "流出要避",
+      "raw_return_pct": 3.543307,
+      "published_return_pct": 3.5433,
+      "contract_profile": "quadrants-v2.q3-flow-out@1",
+      "verdict_trace": [
+        "excess = -0.1074 pp（total_return_adjusted）",
+        "issuance contract: ep44/forecast-contracts.json#EP44-8028 → quadrants-v2.q3-flow-out@1",
+        "baseline: threshold（underperform）→ 平手"
+      ],
+      "effective_profile": "quadrants-v2.q3-flow-out@1",
+      "baseline_verdict": "平手",
+      "post_result_ruling": null,
+      "effect_on_host": null
+    },
+    {
+      "id": "卡④-看戲-崇越",
+      "stock": "5434 崇越",
+      "verdict": "中",
+      "excess_pp": 0.7581,
+      "layer": "card",
+      "spoken_in_broadcast": false,
+      "card_evidence": "ep44/下週族群風向/EP44-下週族群風向.html",
+      "case_status": "closed",
+      "quadrant": "q4",
+      "slot": "看戲別當佈局",
+      "raw_return_pct": 4.408818,
+      "published_return_pct": 4.4088,
+      "contract_profile": "quadrants-v2.q4-divergence-avoid@1",
+      "verdict_trace": [
+        "excess = 0.7581 pp（total_return_adjusted）",
+        "issuance contract: ep44/forecast-contracts.json#EP44-5434 → quadrants-v2.q4-divergence-avoid@1",
+        "baseline: threshold（underperform）→ 平手",
+        "⚠ post-result owner ruling EP46-OWNER-EP44-Q4-NO-TIE-01（2026-08-14；非事前 issuance 尺）",
+        "effective quadrants-v2.q4-divergence-avoid@2: threshold（risk_reward_no_position · no-tie）→ 中",
+        "effect disclosure: 平手 → 中（favorable）"
+      ],
+      "effective_profile": "quadrants-v2.q4-divergence-avoid@2",
+      "baseline_verdict": "平手",
+      "post_result_ruling": "EP46-OWNER-EP44-Q4-NO-TIE-01",
+      "effect_on_host": "favorable"
+    },
+    {
+      "id": "卡④-看戲-智伸科",
+      "stock": "4551 智伸科",
+      "verdict": "中",
+      "excess_pp": -6.9343,
+      "layer": "card",
+      "spoken_in_broadcast": false,
+      "card_evidence": "ep44/下週族群風向/EP44-下週族群風向.html",
+      "case_status": "closed",
+      "quadrant": "q4",
+      "slot": "看戲別當佈局",
+      "raw_return_pct": -3.283582,
+      "published_return_pct": -3.2836,
+      "contract_profile": "quadrants-v2.q4-divergence-avoid@1",
+      "verdict_trace": [
+        "excess = -6.9343 pp（total_return_adjusted）",
+        "issuance contract: ep44/forecast-contracts.json#EP44-4551 → quadrants-v2.q4-divergence-avoid@1",
+        "baseline: threshold（underperform）→ 中",
+        "⚠ post-result owner ruling EP46-OWNER-EP44-Q4-NO-TIE-01（2026-08-14；非事前 issuance 尺）",
+        "effective quadrants-v2.q4-divergence-avoid@2: threshold（risk_reward_no_position · no-tie）→ 中",
+        "effect disclosure: 中 → 中（unchanged）"
+      ],
+      "effective_profile": "quadrants-v2.q4-divergence-avoid@2",
+      "baseline_verdict": "中",
+      "post_result_ruling": "EP46-OWNER-EP44-Q4-NO-TIE-01",
+      "effect_on_host": "unchanged"
+    }
+  ],
+  "withdrawn": [],
+  "broadcast_disclosure": [],
+  "legacy_closure": [],
+  "observation_only": [],
+  "_verdict_vocab": [
+    "大中",
+    "中",
+    "失準",
+    "平手"
+  ],
+  "_ruleset": {
+    "q2_scale": "q2-no-chase@2 stage_b（2026-08-08 主持人裁定：全格一律期末超額報酬；q2 hit=excess<=0、miss=excess>0）",
+    "benchmark": "TWSE MI_INDEX（type=IND）表內「發行量加權股價報酬指數」：2026-08-07(Fri) 101989.71 → 2026-08-14(Fri) 105713.04 ＝ 3.650692%。"
+  },
+  "verdict_provenance": {
+    "source_contracts": "ep44/forecast-contracts.json",
+    "target_contracts": "ep46/forecast-contracts.json",
+    "post_result_adjudication": {
+      "schema_version": "post-result-owner-rulings-v1",
+      "decided_at": "2026-08-14",
+      "authority": "owner",
+      "timing": "post_result",
+      "favorable_effect_disclosure": "本次事後裁定有兩筆朝主持人有利方向移動：華航 失準→平手、崇越 平手→中；智伸科 中→中不變。不得把 60.0% 命中率寫成完全沿用事前尺的自然結果。",
+      "effects": [
+        {
+          "call_id": "EP44-2610",
+          "baseline_profile": "quadrants-v2.q1-latent@1",
+          "effective_profile": "owner-rulings.ep44.q1-decay-mixed-tie@1",
+          "baseline_verdict": "失準",
+          "effective_verdict": "平手",
+          "effect_on_host": "favorable"
+        },
+        {
+          "call_id": "EP44-5434",
+          "baseline_profile": "quadrants-v2.q4-divergence-avoid@1",
+          "effective_profile": "quadrants-v2.q4-divergence-avoid@2",
+          "baseline_verdict": "平手",
+          "effective_verdict": "中",
+          "effect_on_host": "favorable"
+        },
+        {
+          "call_id": "EP44-4551",
+          "baseline_profile": "quadrants-v2.q4-divergence-avoid@1",
+          "effective_profile": "quadrants-v2.q4-divergence-avoid@2",
+          "baseline_verdict": "中",
+          "effective_verdict": "中",
+          "effect_on_host": "unchanged"
+        }
+      ]
+    }
+  }
+}

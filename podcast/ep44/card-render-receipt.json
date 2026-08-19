@@ -1,23 +1,60 @@
 {
-  "_purpose": "卡圖 ↔ 資料源的綁定。只 hash PNG／JPEG 檔案的話，用錯資料 render 的圖只要沒人動它就永遠通過。",
-  "_decoded_note": "output hash 用解碼後的像素，不是檔案 bytes——PNG 重壓縮或 JPEG metadata 改寫會換 bytes但畫面可能不變，用檔案 hash 會製造假警報。",
+  "_purpose": "已公開 artifact 的追認綁定：以 issuance snapshot exact 綁 current HTML／PNG，再記錄 current source state 供後續 drift 檢查；不冒充 source→PNG 出圖 provenance。",
+  "_decoded_note": "output hash 用解碼後的像素，不是檔案 bytes；另以 published-calls.assets 的檔案 sha256／bytes 鎖定公開 artifact identity。",
+  "binding_mode": "retrospective_public_artifact_reconciliation",
   "episode": "EP44",
-  "recorded_at": "2026-08-08 13:44:08",
+  "recorded_at": "2026-08-14 05:31:49",
+  "reconciliation": {
+    "no_rerender": true,
+    "provenance_claim": "current sources and renderer are a post-publication drift baseline; this receipt does not claim they produced the published PNGs",
+    "publication_url": "https://www.instagram.com/p/Db0-hjpo0ld/",
+    "publication_url_status": "user_claimed_no_live_readback",
+    "confirmed_by": "主持人（user-stated；本輪未做 IG live readback）",
+    "reviewed_by": "Codex agents /root/ep44_card_audit + /root/ep44_gate_audit",
+    "reason": "mark-published 已追加 v1 publication metadata；current HTML／PNG byte identity 未變，本輪只更新追認後的 source drift baseline，未 rerender。",
+    "artifact_identity": {
+      "snapshot": "ep44/published-calls.json",
+      "card_source": "ep44/下週族群風向/EP44-下週族群風向.html",
+      "card_html_sha256": "7a44feab951e441b336353864f38e87b517386dc304cc09ec4312a6c16076bc1",
+      "assets": [
+        {
+          "file": "EP44-下週族群風向-01-封面.png",
+          "sha256": "a4c8c5a1396501f77c2c9f846a1137e59b71154873adb287f71a1efcaca53ec6",
+          "bytes": 170731
+        },
+        {
+          "file": "EP44-下週族群風向-02-上週開獎.png",
+          "sha256": "8363bc5158035a0509d91baa1310108c728581fd7bda12d1733488507dc73e79",
+          "bytes": 471933
+        },
+        {
+          "file": "EP44-下週族群風向-03-籌碼矩陣.png",
+          "sha256": "5e1cbe5c1ce3a1162b7b75430a2abec806da72f377dee3266f4d2d94dd762b13",
+          "bytes": 319424
+        },
+        {
+          "file": "EP44-下週族群風向-04-排行.png",
+          "sha256": "267d938472d8b072bf1916b386de0834adb0ef63dec08ae54bc0478c66b8e718",
+          "bytes": 423563
+        }
+      ]
+    }
+  },
   "source_hashes": {
     "market-pack.json": "55c650b01a942ba7924ded53cb5f06574eb2beb0e03f5eea93e369d42199d6b5",
-    "published-calls.json": "a71be7e33c879c1c9cb2945f900f6b38e2c21614f7ef1a3cc7f85a0c98af38c1",
-    "biaotai-scan.json": "c887831e27c3f53b0d66ef8e5bc325887102b8438b0e42530d85402359c2391d",
-    "下週族群風向/card-data.json": "d0667a174dee8ae4f6d003038114890ff292ae3b96f8b890c1c216331705102f"
+    "published-calls.json": "354395eaedc58ca3d48972f4a66260f261686ea261e31a51de3d6eaaa67a75c2",
+    "biaotai-scan.json": "ea4eaccd398f817e28c376e7cdf3864d0d3433fb50cdd39e1a20b8c90dc16fe9",
+    "下週族群風向/card-data.json": "8be96ccfc180acd0adc4edad48175b2b292326199ee18f583116e3c45f7c9baa"
   },
   "template_hashes": {
-    "下週族群風向/EP44-下週族群風向.html": "f77aba90c4aa236d96edd89e8e0f0f8592ddb9922a8a4fee9c6c9f66c34c3a20"
+    "下週族群風向/EP44-下週族群風向.html": "7a44feab951e441b336353864f38e87b517386dc304cc09ec4312a6c16076bc1"
   },
   "render_fingerprint": {
     "shared": [
       "tools/render-card.mjs:absent",
       "tools/lib/card-render.mjs:absent",
       "tools/lib/episode-artifacts.mjs:975e44cc478e88cd",
-      "tools/gen-weekly-scorecard.mjs:22a3e9bf44e50111",
+      "tools/gen-weekly-scorecard.mjs:71c7aea9182f4d4f",
       "tools/lib/scorecard-render.mjs:5fda67ab755d48ed",
       "tools/lib/scorecard-sources.mjs:b02083792df6d43c",
       "tools/lib/correction-display-decisions.mjs:94df0f65b30583b0",
@@ -25,33 +62,196 @@
       "tools/lib/sector-card-window.mjs:864f401ec0c08894"
     ],
     "episode_local": [
-      "下週族群風向/shot.mjs:608d8f480309dbb8"
+      "下週族群風向/shot.mjs:2297edbe196e7b0b"
     ]
   },
   "cards": [
     {
       "rel": "下週族群風向/EP44-下週族群風向-01-封面.png",
-      "hash": "43a10db3f0ec31901d5a4b95d9ca0fdaf3fb5ca8ad3b04823fa67e7146cd2ca3",
+      "hash": "f91ebfe20f426c483c3c027cace026a7ccdedc3133ec25731498d3c3ef8b3b1a",
       "size": "2160x2160",
       "method": "ffmpeg_rgba_pixels"
     },
     {
       "rel": "下週族群風向/EP44-下週族群風向-02-上週開獎.png",
-      "hash": "9a8ced2ca44f18ed0392754094ba7d70afc6b71a0470417d2b1ad5aa84bf3701",
+      "hash": "d090a5b11b207dc538597965dd2f7ae5ef26d7cb1bcc98214490b15f4e08aba3",
       "size": "2160x2160",
       "method": "ffmpeg_rgba_pixels"
     },
     {
       "rel": "下週族群風向/EP44-下週族群風向-03-籌碼矩陣.png",
-      "hash": "e0140889357c3a8e422566ea063e3c2af5c061d8784736a439f931b22317a18f",
+      "hash": "91dbb7695656ed9dee8e84d39876a47936a7afbe0d0e58663f279f33fb0f6264",
       "size": "2160x2160",
       "method": "ffmpeg_rgba_pixels"
     },
     {
       "rel": "下週族群風向/EP44-下週族群風向-04-排行.png",
-      "hash": "2505f939f528751c4a42df03ac98499d891b7d08f3a939429b865e368d6da708",
+      "hash": "b5793e906259c658f42ba9c35793960a4135cfaf5cf3d4641fdd2695c7526aa7",
       "size": "2160x2160",
       "method": "ffmpeg_rgba_pixels"
+    }
+  ],
+  "superseded_receipts": [
+    {
+      "status": "superseded",
+      "superseded_at": "2026-08-14 05:23:27",
+      "superseded_reason": "改採明列 no-rerender／no-provenance-claim 的已公開 artifact 追認模式。",
+      "receipt": {
+        "_purpose": "卡圖 ↔ 資料源的綁定。只 hash PNG／JPEG 檔案的話，用錯資料 render 的圖只要沒人動它就永遠通過。",
+        "_decoded_note": "output hash 用解碼後的像素，不是檔案 bytes——PNG 重壓縮或 JPEG metadata 改寫會換 bytes但畫面可能不變，用檔案 hash 會製造假警報。",
+        "episode": "EP44",
+        "recorded_at": "2026-08-08 20:38:28",
+        "source_hashes": {
+          "market-pack.json": "55c650b01a942ba7924ded53cb5f06574eb2beb0e03f5eea93e369d42199d6b5",
+          "published-calls.json": "c09926a8ddad9adbc3d428d82231548dbfbde38f5ac1724b3d8ed31c33ed585a",
+          "biaotai-scan.json": "c887831e27c3f53b0d66ef8e5bc325887102b8438b0e42530d85402359c2391d",
+          "下週族群風向/card-data.json": "19b0806962c7b2797a6e1fc1fbec278dc2395fc584a150826acd9c920f5c5ffc"
+        },
+        "template_hashes": {
+          "下週族群風向/EP44-下週族群風向.html": "ffbc3e15050138aee805556aba697e5b3fd3626fc704804adf60f688ed66033d"
+        },
+        "render_fingerprint": {
+          "shared": [
+            "tools/render-card.mjs:absent",
+            "tools/lib/card-render.mjs:absent",
+            "tools/lib/episode-artifacts.mjs:975e44cc478e88cd",
+            "tools/gen-weekly-scorecard.mjs:22a3e9bf44e50111",
+            "tools/lib/scorecard-render.mjs:5fda67ab755d48ed",
+            "tools/lib/scorecard-sources.mjs:b02083792df6d43c",
+            "tools/lib/correction-display-decisions.mjs:94df0f65b30583b0",
+            "tools/gen-sector-card.mjs:146c88846c735587",
+            "tools/lib/sector-card-window.mjs:864f401ec0c08894"
+          ],
+          "episode_local": [
+            "下週族群風向/shot.mjs:969edd28b54ecfc1"
+          ]
+        },
+        "cards": [
+          {
+            "rel": "下週族群風向/EP44-下週族群風向-01-封面.png",
+            "hash": "e04eb0852aba9713a15571ce737ec712862e6d64e947ecdb54bbd9b4713d3dec",
+            "size": "2160x2160",
+            "method": "rgba_pixels"
+          },
+          {
+            "rel": "下週族群風向/EP44-下週族群風向-02-上週開獎.png",
+            "hash": "d090a5b11b207dc538597965dd2f7ae5ef26d7cb1bcc98214490b15f4e08aba3",
+            "size": "2160x2160",
+            "method": "rgba_pixels"
+          },
+          {
+            "rel": "下週族群風向/EP44-下週族群風向-03-籌碼矩陣.png",
+            "hash": "9ad88433acd4662d7b7944885e5833940a9bb8e05e82cf7f1a7ac20802289f3b",
+            "size": "2160x2160",
+            "method": "rgba_pixels"
+          },
+          {
+            "rel": "下週族群風向/EP44-下週族群風向-04-排行.png",
+            "hash": "6da069df03afa6edd8f37306b8aeeb469c0bd94ce91814fae9bdffd91a009080",
+            "size": "2160x2160",
+            "method": "rgba_pixels"
+          }
+        ]
+      }
+    },
+    {
+      "status": "superseded",
+      "superseded_at": "2026-08-14 05:31:49",
+      "superseded_reason": "改採明列 no-rerender／no-provenance-claim 的已公開 artifact 追認模式。",
+      "receipt": {
+        "_purpose": "已公開 artifact 的追認綁定：以 issuance snapshot exact 綁 current HTML／PNG，再記錄 current source state 供後續 drift 檢查；不冒充 source→PNG 出圖 provenance。",
+        "_decoded_note": "output hash 用解碼後的像素，不是檔案 bytes；另以 published-calls.assets 的檔案 sha256／bytes 鎖定公開 artifact identity。",
+        "binding_mode": "retrospective_public_artifact_reconciliation",
+        "episode": "EP44",
+        "recorded_at": "2026-08-14 05:23:27",
+        "reconciliation": {
+          "no_rerender": true,
+          "provenance_claim": "current sources and renderer are a post-publication drift baseline; this receipt does not claim they produced the published PNGs",
+          "publication_url": "https://www.instagram.com/p/Db0-hjpo0ld/",
+          "publication_url_status": "user_claimed_no_live_readback",
+          "confirmed_by": "主持人（user-stated；本輪未做 IG live readback）",
+          "reviewed_by": "Codex agents /root/ep44_card_audit + /root/ep44_gate_audit",
+          "reason": "既有 IG 公開版已成事實；本輪只追認 current artifact identity 與 metadata baseline，禁止 rerender，也不冒充 source-to-PNG provenance。",
+          "artifact_identity": {
+            "snapshot": "ep44/published-calls.json",
+            "card_source": "ep44/下週族群風向/EP44-下週族群風向.html",
+            "card_html_sha256": "7a44feab951e441b336353864f38e87b517386dc304cc09ec4312a6c16076bc1",
+            "assets": [
+              {
+                "file": "EP44-下週族群風向-01-封面.png",
+                "sha256": "a4c8c5a1396501f77c2c9f846a1137e59b71154873adb287f71a1efcaca53ec6",
+                "bytes": 170731
+              },
+              {
+                "file": "EP44-下週族群風向-02-上週開獎.png",
+                "sha256": "8363bc5158035a0509d91baa1310108c728581fd7bda12d1733488507dc73e79",
+                "bytes": 471933
+              },
+              {
+                "file": "EP44-下週族群風向-03-籌碼矩陣.png",
+                "sha256": "5e1cbe5c1ce3a1162b7b75430a2abec806da72f377dee3266f4d2d94dd762b13",
+                "bytes": 319424
+              },
+              {
+                "file": "EP44-下週族群風向-04-排行.png",
+                "sha256": "267d938472d8b072bf1916b386de0834adb0ef63dec08ae54bc0478c66b8e718",
+                "bytes": 423563
+              }
+            ]
+          }
+        },
+        "source_hashes": {
+          "market-pack.json": "55c650b01a942ba7924ded53cb5f06574eb2beb0e03f5eea93e369d42199d6b5",
+          "published-calls.json": "d57c6fa2b432caa4816c8adfafe0626a7a65b7e2abfb4fe86828f1e082d99650",
+          "biaotai-scan.json": "ea4eaccd398f817e28c376e7cdf3864d0d3433fb50cdd39e1a20b8c90dc16fe9",
+          "下週族群風向/card-data.json": "8be96ccfc180acd0adc4edad48175b2b292326199ee18f583116e3c45f7c9baa"
+        },
+        "template_hashes": {
+          "下週族群風向/EP44-下週族群風向.html": "7a44feab951e441b336353864f38e87b517386dc304cc09ec4312a6c16076bc1"
+        },
+        "render_fingerprint": {
+          "shared": [
+            "tools/render-card.mjs:absent",
+            "tools/lib/card-render.mjs:absent",
+            "tools/lib/episode-artifacts.mjs:975e44cc478e88cd",
+            "tools/gen-weekly-scorecard.mjs:71c7aea9182f4d4f",
+            "tools/lib/scorecard-render.mjs:5fda67ab755d48ed",
+            "tools/lib/scorecard-sources.mjs:b02083792df6d43c",
+            "tools/lib/correction-display-decisions.mjs:94df0f65b30583b0",
+            "tools/gen-sector-card.mjs:146c88846c735587",
+            "tools/lib/sector-card-window.mjs:864f401ec0c08894"
+          ],
+          "episode_local": [
+            "下週族群風向/shot.mjs:2297edbe196e7b0b"
+          ]
+        },
+        "cards": [
+          {
+            "rel": "下週族群風向/EP44-下週族群風向-01-封面.png",
+            "hash": "f91ebfe20f426c483c3c027cace026a7ccdedc3133ec25731498d3c3ef8b3b1a",
+            "size": "2160x2160",
+            "method": "ffmpeg_rgba_pixels"
+          },
+          {
+            "rel": "下週族群風向/EP44-下週族群風向-02-上週開獎.png",
+            "hash": "d090a5b11b207dc538597965dd2f7ae5ef26d7cb1bcc98214490b15f4e08aba3",
+            "size": "2160x2160",
+            "method": "ffmpeg_rgba_pixels"
+          },
+          {
+            "rel": "下週族群風向/EP44-下週族群風向-03-籌碼矩陣.png",
+            "hash": "91dbb7695656ed9dee8e84d39876a47936a7afbe0d0e58663f279f33fb0f6264",
+            "size": "2160x2160",
+            "method": "ffmpeg_rgba_pixels"
+          },
+          {
+            "rel": "下週族群風向/EP44-下週族群風向-04-排行.png",
+            "hash": "b5793e906259c658f42ba9c35793960a4135cfaf5cf3d4641fdd2695c7526aa7",
+            "size": "2160x2160",
+            "method": "ffmpeg_rgba_pixels"
+          }
+        ]
+      }
     }
   ]
 }

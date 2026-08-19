@@ -1,35 +1,83 @@
 {
   "episode": "EP44",
-  "reviews": [
+  "_superseded_note": "以下 superseded_reviews 綁的是公開前舊 HTML，且 findings 描述③④留空／卡③列退場名單；保留原文供稽核，但不再是 active process review。",
+  "superseded_reviews": [
     {
       "scope": "下週族群風向",
-      "reviewed_at": "2026-08-08 08:24:28",
+      "reviewed_at": "2026-08-08 19:10:00",
       "reviewers": [
-        "Codex（出 HTML／shot.mjs／4 張 PNG，依 EP42 版型 LOCK）",
-        "Qwen（卡④ 編輯裁決：只放 4 檔、③④ 留空、華航進①、不改尺）",
-        "Claude（定內容來源 card04-draft.md、逐張看圖簽 visual-signoff）"
+        "小奎（用戶）：駁回五張拆頁，裁定回到 card-format-system §4.1 的固定四張規範",
+        "Claude：執行回退（卡④ 字級與 rule 元素回復 LOCK 原狀、頁數 4/4、evidence 頁移除、逐檔摘要回 EP42 一行格式），並逐張開 PNG 複核",
+        "Codex 獨立審查 agent（未讀前輪報告）：抓出對外語言外洩與字級問題，其字級建議因牴觸 §4.1 LOCK 未採用，語言外洩部分已採用"
       ],
       "audited": [
         "ep42/下週族群風向/EP42-下週族群風向.html",
         "ep42/published-calls.json",
         "ep44/card04-draft.md",
         "ep44/scoring-population.json",
+        "ep44/verdicts.computed.json",
         "ep44/biaotai-scan.json",
         "card-format-system.md",
-        ".tmp/ep44/CARD04-qwen.md"
+        "EPISODE-PLAYBOOK.md",
+        "/Users/chenkuichen/app/test/.tmp/ep44/CARDSIZE-codex.md",
+        "/Users/chenkuichen/app/test/.tmp/ep44/DECIDE-qwen.md",
+        "/Users/chenkuichen/app/test/.tmp/ep44/DECIDE-codex.md",
+        "/Users/chenkuichen/app/test/.tmp/ep44/DECISION-card4-final.md",
+        "/Users/chenkuichen/app/test/.tmp/ep44/AUDIT2.md"
       ],
       "items": {
-        "CARD-COPY-04": "none。四張逐句看過，沒有疊格言、工整對仗或自我指涉。卡④ footer「觀察週 5 天若有 3 天收紅，這條勸退語就算我錯」是事前自判條件、不是格言——它在下一集會被機械判定引用（q2-no-chase@2 stage_a 門檻 ≥3/5），屬可證偽承諾。",
-        "CARD-COPY-05": "none。沒有出現「那兩檔在另一份卡」「本卡由 XX 產生」這類製作過程說明。③④ 空格沒有加任何解釋文案——依 card-format-system 卡④ LOCK，空格本身就是訊息，替它寫理由等於化妝。",
-        "CARD-ILLO-02": "n/a。四張皆 deterministic HTML/CSS 出圖，無 AI 生圖。",
-        "CARD-PROC-01": "動手前 audit：EP42 同系列 HTML（版型 LOCK 來源）、EP42 published-calls（slot 用字與 quadrant 對應，修掉我第一版自己編的四個 slot 名）、card-format-system.md（卡④ 空格 LOCK）、EP44 的 scoring-population／biaotai-scan（卡面數字唯一來源，禁手打）。路徑列於 audited。",
-        "CARD-PROC-02": "三方定案：Qwen 裁決卡④ 結構（Q1 只放 4 檔不從退場榜湊、Q2 華航進①埋伏格、Q3 不改尺），並在同一輪抓出 compute-verdicts 的 parseCmp band 解析 bug（命中率 14.3%→12.5%，已於 commit eaea806 修）；Codex 出卡；Claude 定內容與看圖。奎叔尚未看過這組卡。"
+        "CARD-COPY-04": "none。五張逐句讀過，沒有疊格言、工整對仗或自我指涉。排行頁「觀察週若跑贏大盤，這條勸退語就算我錯」是與 forecast contract 同口徑、可在 EP46 驗證的事前承諾。",
+        "CARD-COPY-05": "五張版已作廢。回四張後卡④ 的 quad-label 14px／rule 12px／q-name 20px／q-code 12px／q-tag 12px／q-sig 14px 一律維持 §4.1 LOCK 原值，並在 card-qa.config.json 以具名 locked_exemptions 記錄理由。",
+        "CARD-ILLO-02": "n/a。五張皆 deterministic HTML/CSS 出圖，無 AI 生圖。",
+        "CARD-PROC-01": "動手前完整讀既有卡、系列 LOCK、PLAYBOOK、字級量測、canonical verdict／scoring／scan 與三方裁決檔；路徑列於 audited。實作後另以 final decision 記錄三選項反駁、LOCK 原文與窄幅 variant。",
+        "CARD-PROC-02": "不是 solo：Qwen 主張 (b) 四張＋具名例外；Codex 審稿主張 (a) 拆頁但排行在前；主 agent 與 Arendt arbitrator 裁定 (a) 且 evidence 在排行前、排行保持唯一深色收尾。最終採 core4_plus_evidence，Qwen 異議保留；奎叔仍須對新 PNG 做 visual signoff。",
+        "CARD-COPY-JARGON": "保留三處對外語言修正（不涉 LOCK 字級）：卡④標題「不縮字」→「我憑什麼這樣分」；卡③ footer 程式檔名「scan_biaotai v2」→「全市場掃描 v2」；卡①「③④ 沒訊號就留白」→「③④ 這週留白」（原句因果錯誤）。",
+        "CARD-NUMBERS": "八檔判定與命中率 37.5% 對 verdicts.computed.json、四檔外資／投信張數與週報酬對 biaotai-scan.json，由 Claude 以獨立腳本逐項比對，全部相符。"
       },
       "cards": [
         {
           "rel": "下週族群風向/EP44-下週族群風向.html",
-          "sha256": "f77aba90c4aa236d96edd89e8e0f0f8592ddb9922a8a4fee9c6c9f66c34c3a20"
+          "sha256": "ffbc3e15050138aee805556aba697e5b3fd3626fc704804adf60f688ed66033d"
         }
+      ],
+      "open_items": [
+        "字級 floor（正文 24／註記 20）與 §4.1 卡④ LOCK 在四象限格內互斥。本集以 locked_exemptions 明文記錄衝突並保 LOCK；若日後要提高卡④可讀性，須由用戶裁定改 LOCK，不得由 agent 決議推翻。"
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "scope": "下週族群風向",
+      "review_type": "2026-08-14 retrospective current-artifact review",
+      "reviewed_at": "2026-08-14 05:20:07",
+      "reviewers": [
+        "Codex agent /root/ep44_card_audit（current HTML＋四張 original PNG）",
+        "Codex agent /root/ep44_gate_audit（current HTML＋四張 original PNG）"
+      ],
+      "audited": [
+        "ep44/下週族群風向/EP44-下週族群風向.html",
+        "ep44/下週族群風向/EP44-下週族群風向-01-封面.png",
+        "ep44/下週族群風向/EP44-下週族群風向-02-上週開獎.png",
+        "ep44/下週族群風向/EP44-下週族群風向-03-籌碼矩陣.png",
+        "ep44/下週族群風向/EP44-下週族群風向-04-排行.png"
+      ],
+      "items": {
+        "CARD-COPY-04": "none。兩名 reviewer 各自逐張 original resolution 複核；『下週看哪一格，不是哪一檔』是資訊架構標題，『這條勸退語就算我錯』是可驗證問責條件，不是製作自我指涉。卡③只有退場統計；卡④ 8 檔與④歷史揭露句完整。",
+        "CARD-COPY-05": "none。四張沒有解釋 agent 分工或內部審稿過程；『全市場掃描 v4-round6』是資料方法版本標示，不是製程外洩。",
+        "CARD-ILLO-02": "n/a。current artifacts 為 deterministic HTML/CSS 排版，沒有 AI 插畫。",
+        "CARD-PROC-01": "2026-08-14 兩名 Codex agent 各自實際 audit current HTML 與四張 current PNG；未重 render、未修改 HTML／PNG，也不把本輪追認冒充 2026-08-08 原始製作過程。",
+        "CARD-PROC-02": "本輪不是 solo：/root/ep44_card_audit 與 /root/ep44_gate_audit 分別審查 current artifacts，結論均為 visual accept with limits。主持人只明文確認 IG 上即此版；這是版本身份確認，不冒充主持人做過逐項視覺簽核，也不補造 producer witness。",
+        "CARD-NUMBERS": "本輪只驗 current 公開畫面的逐字呈現與數量：卡② 8 列、卡③ 4 列且無退場逐檔名單、卡④ 8 檔及④揭露句；未查外部市場資料、未重算市場數字。"
+      },
+      "cards": [
+        {
+          "rel": "下週族群風向/EP44-下週族群風向.html",
+          "sha256": "7a44feab951e441b336353864f38e87b517386dc304cc09ec4312a6c16076bc1"
+        }
+      ],
+      "open_items": [
+        "卡④歷史揭露句為 16px、部分 LOCK 元素為 12–14px；original 可讀，但 IG feed 縮圖可能偏小。",
+        "本輪 current-artifact review 不證明 PNG 由 current HTML／shot.mjs 產生，source provenance 另由 retrospective reconciliation receipt 明列限制。"
       ]
     }
   ],

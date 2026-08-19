@@ -17,7 +17,6 @@ const PRODUCE_CHAIN = {
     check: 'check-market-pack',
     promote: 'promote-draft market-pack',
     needs: [],
-    slot: 'wed',
   },
   // check-sector-board 要吃 market-pack.json 做斷言 parity，所以 market-pack
   // 沒 promote 成 canonical 之前，整條 sector-board 線不得開跑。
@@ -26,7 +25,6 @@ const PRODUCE_CHAIN = {
     check: 'check-sector-board',
     promote: 'promote-draft sector-board',
     needs: ['marketPack'],
-    slot: 'wed',
   },
   // 對帳單線與 market-pack→sector-board 線完全並行（§5.3）：不同資料源、不同窗。
   // 一條紅了不得餓死另一條。
@@ -35,7 +33,6 @@ const PRODUCE_CHAIN = {
     check: 'verify-weekly-scorecard',
     promote: null,
     needs: [],
-    slot: 'wed',
   },
 
   // ── 週五線（2026-08-01 補；此前整個週五工序不在 DAG 裡）──────────────
@@ -49,14 +46,12 @@ const PRODUCE_CHAIN = {
     check: null,                       // 產物自帶完整性檢查（缺檔即 exit 1）
     promote: null,
     needs: [],
-    slot: 'fri',
   },
   verdicts: {
     collect: 'compute-verdicts',
     check: 'check-scoring-population',
     promote: null,
     needs: ['revealDaily'],
-    slot: 'fri',
   },
   // 新榜線：與開獎線無相依。**不在錄音關鍵路徑上**——2026-08-01 裁定
   // 新榜不在節目講細節、只做成圖卡導流 IG，所以它慢不擋錄音。
@@ -65,7 +60,6 @@ const PRODUCE_CHAIN = {
     check: 'check-ma20-coverage',
     promote: null,
     needs: [],
-    slot: 'fri',
   },
 }
 
@@ -78,11 +72,16 @@ const PRODUCE_CHAIN = {
  * 但只卡那條線，其他獨立支線照常。
  */
 export function nextSteps(state, gateResults = {}) {
+  if (!Array.isArray(state.requiredArtifactIds) || !state.requiredArtifactIds.length) {
+    throw new Error('nextSteps 需要 canonical requiredArtifactIds')
+  }
+  const required = new Set(state.requiredArtifactIds)
+  for (const id of required) {
+    if (!Object.hasOwn(PRODUCE_CHAIN, id)) throw new Error(`未知 producer artifact：${id}`)
+  }
   const steps = []
   for (const [key, chain] of Object.entries(PRODUCE_CHAIN)) {
-    // 集型過濾：週三線不該在週五集被叫起來，反之亦然。
-    // state.slot 沒給就不過濾（既有呼叫端與測試的行為不變）。
-    if (state.slot && chain.slot && chain.slot !== state.slot) continue
+    if (!required.has(key)) continue
     if (chain.check && gateResults[chain.check] === 'fail') continue
     const blocked = chain.needs.some((dep) => (state[dep] ?? 'absent') !== 'canonical')
     if (blocked) continue

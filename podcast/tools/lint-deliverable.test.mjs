@@ -123,3 +123,22 @@ test('HTML 屬性裡的日期不算日期標籤', () => {
   assert.deepEqual(dateErrors(r.out), [], r.out)
   assert.equal(r.status, 0, r.out)
 })
+
+test('card HTML 的 data:image base64 payload 不算公開文案', () => {
+  const r = lint(
+    'embedded-image.html',
+    '<img alt="原始標題截圖" src="data:image/png;base64,GLM8Xabc123==">\n' +
+    '<figcaption>媒體名稱｜2026-08-13（星期四）</figcaption>\n',
+  )
+  assert.equal(r.status, 0, r.out)
+  assert.doesNotMatch(r.out, /LLM痕跡|看不懂/, r.out)
+})
+
+test('data:image 外面的可見 GLM 仍要擋', () => {
+  const r = lint(
+    'visible-llm.html',
+    '<img alt="來源圖" src="data:image/png;base64,abc123==">\n<div>GLM 寫的</div>\n',
+  )
+  assert.notEqual(r.status, 0, r.out)
+  assert.match(r.out, /\[LLM痕跡\] GLM/, r.out)
+})

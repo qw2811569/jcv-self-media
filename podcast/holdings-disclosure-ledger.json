@@ -10,10 +10,11 @@
     "（先例：8046 南電 EP33 起標已下車，累計/本週報酬持續計算）。真正退出母體是另一回事",
     "（tracking-universe 的『已結算退出』，走 exited_this_week）。",
     "",
-    "解析規則：某檔在某期的狀態 = events 中該 code 所有 effective_date <= 該期 window.end 的事件裡，",
-    "effective_date 最大的那一筆；同日多筆取檔案中較後者。沒有任何事件 = 無標籤（卡面不印）。"
+    "雙時間軸：effective_date 是事實生效日；disclosed_at 是製作端知悉日；recorded_at 是寫入 ledger 日。",
+    "既有事件未填 disclosed_at/recorded_at 時，兩者預設為 effective_date。current card 用事實軸；歷史卡 witness 只看當時已知事件。",
+    "更正既有事件必用 supersedes 明指舊筆；舊筆保留原樣但不再參與更正生效後的解析。"
   ],
-  "schema_version": 1,
+  "schema_version": 2,
   "states": ["持倉", "已下車"],
   "events": [
     {
@@ -69,6 +70,63 @@
       "episode": "EP41",
       "source": "奎叔 2026-07-28 告知已出場",
       "note": "本期揭露出場；仍留在追蹤池，累計／本週報酬照算"
+    },
+    {
+      "event_id": "3231-exit-2026-07-24-correction",
+      "code": "3231",
+      "name": "緯創",
+      "state": "已下車",
+      "effective_date": "2026-07-24",
+      "disclosed_at": "2026-07-28",
+      "recorded_at": "2026-08-05",
+      "episode": "EP43",
+      "source": "奎叔 2026-08-05 補述：實際出場日為 7/24，原 EP41 那筆的 2026-07-28 是告知日不是生效日",
+      "note": "更正事實日；EP41 卡面已下車是 2026-07-28 當時已知狀態，不回寫已出貨卡",
+      "supersedes": {
+        "code": "3231",
+        "state": "已下車",
+        "effective_date": "2026-07-28",
+        "episode": "EP41"
+      },
+      "public_correction": "更正｜EP41 緯創實際於 2026-07-24 出場、2026-07-28 再進場；再進場於 2026-08-05 補揭露。",
+      "evidence": [
+        {
+          "type": "host_statement",
+          "observed_at": "2026-08-05",
+          "quote": "我是那天上車沒錯，是在7/24先下車過，我忘記說而已"
+        },
+        {
+          "type": "prior_card",
+          "observed_at": "2026-07-28",
+          "card_date": "2026-07-28",
+          "path": "ep41/EP41-每週對帳單-2026-07-28.html",
+          "sha256": "a27c7e957852f6f26aa4556cc29cee66877be089773cf130867f82760499f52f"
+        }
+      ]
+    },
+    {
+      "event_id": "3231-reentry-2026-07-28",
+      "code": "3231",
+      "name": "緯創",
+      "state": "持倉",
+      "effective_date": "2026-07-28",
+      "disclosed_at": "2026-08-05",
+      "recorded_at": "2026-08-05",
+      "episode": "EP43",
+      "source": "奎叔 2026-08-05 告知重新上車（實際再進場日為 2026-07-28）",
+      "note": "「那天」指 2026-07-28；本期主動補揭露",
+      "evidence": [
+        {
+          "type": "host_statement",
+          "observed_at": "2026-08-05",
+          "quote": "緯創我又上車囉"
+        },
+        {
+          "type": "host_statement",
+          "observed_at": "2026-08-05",
+          "quote": "我是那天上車沒錯，是在7/24先下車過，我忘記說而已"
+        }
+      ]
     }
   ]
 }

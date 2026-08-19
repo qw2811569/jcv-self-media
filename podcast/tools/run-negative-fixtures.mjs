@@ -51,6 +51,70 @@ const prepareAlignmentWitness = (name) => {
   return { dir, rel, source, image }
 }
 
+const prepareScopedCardWitness = (name, {
+  baselineDate = '2026-07-31',
+  sessionDates = ['2026-08-03', '2026-08-04', '2026-08-05'],
+  title = '這三天還站著的是誰',
+} = {}) => {
+  const dir = path.join(tmp, name)
+  fs.rmSync(dir, { recursive: true, force: true })
+  fs.mkdirSync(dir, { recursive: true })
+  const html = path.join(dir, 'sector-card.html')
+  const sourceHtml = fs.readFileSync(P('ep41/EP41-本週個股強弱榜-2026-07-29.html'), 'utf8')
+  fs.writeFileSync(html, sourceHtml.replace('這三天還站著的是誰', title))
+  writeJson(path.join(dir, 'deliverables.json'), {
+    schema_version: 1,
+    episode: 99,
+    slot: 'wed',
+    artifacts: {
+      weekly_scorecard: 'weekly-card.jpg',
+      sector_board: 'sector-card.jpg',
+    },
+  })
+  writeJson(path.join(dir, 'card-qa.config.json'), {
+    schema_version: 2,
+    scopes: {
+      weekly_scorecard: {
+        allowed_canvas: [[1080, 1654]],
+        required_phrases: ['只屬於對帳單、不得誤套到族群榜的句子'],
+      },
+      sector_board: {
+        allowed_canvas: [[1080, 1080]],
+        required_phrases: ['非投資建議'],
+        trading_day_title: { scan: 'sector-board.json' },
+      },
+    },
+  })
+  const writeWindow = (dates, baseline = baselineDate) => writeJson(path.join(dir, 'sector-board.json'), {
+    schema_version: 'sector-board/v1',
+    window: { baseline_date: baseline, session_dates: dates, as_of: dates.at(-1) },
+  })
+  writeWindow(sessionDates)
+  return { dir, rel: path.relative(podcastDir, dir), html, writeWindow }
+}
+
+const prepareFontSizeWitness = (name) => {
+  const dir = path.join(tmp, name)
+  fs.rmSync(dir, { recursive: true, force: true })
+  fs.mkdirSync(dir, { recursive: true })
+  const html = path.join(dir, 'tiny-type-card.html')
+  const render = (bodyPx) => fs.writeFileSync(html, `<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><style>
+*{box-sizing:border-box}body{margin:0}.card{width:1080px;height:1080px;padding:64px;background:#F4EEE1;color:#23201B}
+.body{font:700 ${bodyPx}px/1.4 sans-serif}.note{margin-top:24px;font:500 20px/1.4 sans-serif}
+</style></head><body><section class="card" data-role="fixture"><p class="body">正文不能靠縮小混過 gate</p><p class="note">註記剛好二十像素</p></section></body></html>\n`)
+  render(16)
+  writeJson(path.join(dir, 'card-qa.config.json'), {
+    allowed_canvas: [[1080, 1080]],
+    font_size: {
+      body_min_px: 24,
+      annotation_min_px: 20,
+      annotation_selectors: ['.note'],
+    },
+  })
+  return { dir, rel: path.relative(podcastDir, dir), render }
+}
+
 // sector-board 的 accept witness 會隨 checker 的顯示集合契約演進。
 // Fixture 本身只測各自聲明的錯誤，先依 checker/collector 的公開規則重建 7 強 3 弱，
 // 避免「正常 witness 已過期」讓負向測試誤報為 gate 失效。
@@ -126,6 +190,232 @@ const runGate = (script, args) => {
 }
 
 const FIXTURES = [
+  {
+    n: 46,
+    name: '五頁 variant 的 evidence 不得偷加／換掉四象限計分個股',
+    gate: 'freeze-published-calls.mjs',
+    setup() {
+      const epDir = path.join(tmp, 'freeze-evidence-parity')
+      const cardDir = path.join(epDir, '卡')
+      fs.rmSync(epDir, { recursive: true, force: true })
+      fs.mkdirSync(cardDir, { recursive: true })
+      const htmlPath = path.join(cardDir, '族群風向.html')
+      const render = (evidenceCode) => fs.writeFileSync(htmlPath, `<!doctype html>
+<html><body>
+  <section data-role="evidence"><article class="evidence-stock" data-stock-code="${evidenceCode}">證據</article></section>
+  <section data-role="quadrants">
+    觀察週 <span data-date="2026-08-10"></span>–<span data-date="2026-08-14"></span>
+    <article class="quad" data-quadrant="1"><h3>偷偷埋伏 · 最值錢</h3><div class="q-stock"><div><span class="q-name">長榮</span><span class="q-code">2603</span><span class="q-price">+1.7%</span></div></div></article>
+  </section>
+</body></html>`)
+      render('9999')
+      return {
+        args: [path.relative(podcastDir, epDir)],
+        restore: () => render('2603'),
+        detail: 'ranking=2603，但 evidence 偷換成 9999',
+      }
+    },
+    expect: /證據頁與四象限點名不同源同序/,
+  },
+  {
+    n: 45,
+    name: '1080 圖卡正文只有 16px，字級 floor 必須擋住',
+    gate: 'check-card-qa.mjs',
+    setup() {
+      const witness = prepareFontSizeWitness('card-font-size-too-small')
+      return {
+        args: [witness.rel],
+        restore: () => witness.render(24),
+        detail: '正文 16px；門檻 24px（註記 20px 為合法對照）',
+      }
+    },
+    expect: /字級過小：card 1 fixture <p\.body> 16px < 正文下限 24px/,
+  },
+  {
+    n: 44,
+    name: '五日窗卡面用「5 天」混排，中文天數 gate 必須擋住',
+    gate: 'check-card-qa.mjs',
+    setup() {
+      const dates = ['2026-07-30', '2026-07-31', '2026-08-03', '2026-08-04', '2026-08-05']
+      const witness = prepareScopedCardWitness('sector-five-day-mixed-title', {
+        baselineDate: '2026-07-29',
+        sessionDates: dates,
+        title: '這5 天還站著的是誰',
+      })
+      return {
+        args: [witness.rel],
+        restore: () => {
+          const html = fs.readFileSync(witness.html, 'utf8').replace('這5 天還站著的是誰', '這五天還站著的是誰')
+          fs.writeFileSync(witness.html, html)
+        },
+        detail: 'window=五個 session，卡面寫「5 天」',
+      }
+    },
+    expect: /交易日天數必須用中文.*不得用「3 天」混排/,
+  },
+  {
+    n: 43,
+    name: '兩日窗卡面仍寫三天，天數一致性 gate 必須擋住',
+    gate: 'check-card-qa.mjs',
+    setup() {
+      const witness = prepareScopedCardWitness('sector-two-day-wrong-title', {
+        baselineDate: '2026-08-03',
+        sessionDates: ['2026-08-04', '2026-08-05'],
+      })
+      return {
+        args: [witness.rel],
+        restore: () => witness.writeWindow(['2026-08-03', '2026-08-04', '2026-08-05'], '2026-07-31'),
+        detail: 'window=兩個 session，卡面仍寫「這三天」',
+      }
+    },
+    expect: /卡面寫「這三天」，sector-board\.window 重算是「這兩天」/,
+  },
+  {
+    n: 42,
+    name: '新增 HTML 沒有任何 deliverables 角色 scope，必須 fail-closed',
+    gate: 'check-card-qa.mjs',
+    setup() {
+      const witness = prepareScopedCardWitness('card-scope-orphan')
+      const orphan = path.join(witness.dir, 'orphan.html')
+      fs.copyFileSync(witness.html, orphan)
+      return {
+        args: [witness.rel],
+        restore: () => fs.rmSync(orphan),
+        detail: '多放一份 deliverables.json 沒有對應角色的 orphan.html',
+      }
+    },
+    expect: /orphan\.html 未被任何 scope 涵蓋/,
+  },
+  {
+    n: 41,
+    name: '對帳單斷言不再誤套到 sector_board',
+    gate: 'check-card-qa.mjs',
+    inverted: true,
+    setup() {
+      const witness = prepareScopedCardWitness('card-scope-no-leak')
+      return {
+        args: [witness.rel],
+        restore: () => fs.rmSync(witness.dir, { recursive: true, force: true }),
+        detail: 'weekly_scorecard scope 放入族群榜不可能有的必含句；sector_board 本身合法',
+      }
+    },
+    expect: /scope sector_board[\s\S]*PASS: 所有卡面通過視覺 QA/,
+  },
+  {
+    n: 40,
+    name: '對帳單更正抑制有決定人與日期，但理由是空字串',
+    gate: 'verify-weekly-scorecard.mjs',
+    setup() {
+      const f = P('ep43/correction-display-decisions.json')
+      const bak = path.join(tmp, 'ep43-correction-suppression-reason.json')
+      fs.copyFileSync(f, bak)
+      const record = readJson(f)
+      record.suppressed_corrections[0].reason = ''
+      writeJson(f, record)
+      return {
+        args: ['--episode', 'ep43'],
+        restore: () => fs.copyFileSync(bak, f),
+        detail: 'reason → 空字串',
+      }
+    },
+    expect: /suppressed_corrections\[0\]\.reason 不得為空字串/,
+  },
+  {
+    n: 39,
+    name: '對帳單更正抑制缺決定人，不得用匿名例外放行',
+    gate: 'verify-weekly-scorecard.mjs',
+    setup() {
+      const f = P('ep43/correction-display-decisions.json')
+      const bak = path.join(tmp, 'ep43-correction-suppression-decider.json')
+      fs.copyFileSync(f, bak)
+      const record = readJson(f)
+      record.suppressed_corrections[0].decided_by = ''
+      writeJson(f, record)
+      return {
+        args: ['--episode', 'ep43'],
+        restore: () => fs.copyFileSync(bak, f),
+        detail: 'decided_by → 空字串',
+      }
+    },
+    expect: /suppressed_corrections\[0\]\.decided_by 不得為空字串/,
+  },
+  {
+    n: 38,
+    name: '對帳單卡面少印更正，卻沒有任何抑制紀錄',
+    gate: 'verify-weekly-scorecard.mjs',
+    setup() {
+      const f = P('ep43/correction-display-decisions.json')
+      const bak = path.join(tmp, 'ep43-correction-suppression-missing.json')
+      fs.copyFileSync(f, bak)
+      fs.rmSync(f)
+      return {
+        args: ['--episode', 'ep43'],
+        restore: () => fs.copyFileSync(bak, f),
+        detail: '移除 correction-display-decisions.json，但 HTML 仍沒有更正行',
+      }
+    },
+    expect: /揭露更正 JSON\/HTML 不一致/,
+  },
+  {
+    n: 37,
+    name: '對帳單有具名抑制紀錄時，卡面不印更正是合法呈現',
+    gate: 'verify-weekly-scorecard.mjs',
+    inverted: true,
+    setup() {
+      const html = fs.readFileSync(P('ep43/EP43-每週對帳單-2026-08-04.html'), 'utf8')
+      if (html.includes('data-disclosure-correction=')) {
+        throw new Error('EP43 accept witness 仍有可見更正行')
+      }
+      if (!fs.existsSync(P('ep43/correction-display-decisions.json'))) {
+        throw new Error('EP43 accept witness 缺 correction-display-decisions.json')
+      }
+      return {
+        args: ['--episode', 'ep43'],
+        restore: () => {},
+        detail: '具名決策檔存在＋HTML 無 data-disclosure-correction',
+      }
+    },
+    expect: /本集有 1 筆更正被抑制：3231-exit-2026-07-24-correction — 奎叔/,
+  },
+  {
+    n: 36,
+    name: '對帳單空退出狀態被刪掉，不能用零列冒充有交代',
+    gate: 'verify-weekly-scorecard.mjs',
+    setup() {
+      const f = P('ep43/EP43-每週對帳單-2026-08-04.html')
+      const bak = path.join(tmp, 'ep43-empty-exit-state.html')
+      fs.copyFileSync(f, bak)
+      const html = fs.readFileSync(f, 'utf8')
+      if (!html.includes('<div class="se">無</div>')) throw new Error('EP43 accept witness 缺 empty exit state')
+      fs.writeFileSync(f, html.replace('<div class="se">無</div>', ''))
+      return {
+        args: ['--episode', 'ep43'],
+        restore: () => fs.copyFileSync(bak, f),
+        detail: '刪除 <div class="se">無</div>',
+      }
+    },
+    expect: /empty exit state=0，應為 1/,
+  },
+  {
+    n: 35,
+    name: '對帳單雙來源 tag 的可見文字與資料不一致',
+    gate: 'verify-weekly-scorecard.mjs',
+    setup() {
+      const f = P('ep43/EP43-每週對帳單-2026-08-04.html')
+      const bak = path.join(tmp, 'ep43-source-tag.html')
+      fs.copyFileSync(f, bak)
+      const html = fs.readFileSync(f, 'utf8')
+      const original = '<span class="source-tag">真重疊｜A級</span>'
+      if (!html.includes(original)) throw new Error('EP43 accept witness 缺雙來源 tag')
+      fs.writeFileSync(f, html.replace(original, '<span class="source-tag">A級</span>'))
+      return {
+        args: ['--episode', 'ep43'],
+        restore: () => fs.copyFileSync(bak, f),
+        detail: '真重疊｜A級 → A級',
+      }
+    },
+    expect: /3231 來源 tag 的 data attribute 與可見文字不一致/,
+  },
   {
     n: 27,
     name: '持倉段改過但沿用舊簽核（候選被講成已買的入口）',

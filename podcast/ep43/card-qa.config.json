@@ -1,0 +1,77 @@
+{
+  "_comment": "EP43 卡面視覺 QA 該集斷言 · schema v2 以 deliverables.json 角色逐 HTML 套用；未被任何 scope 涵蓋的 HTML 直接 FAIL。",
+  "schema_version": 2,
+  "scopes": {
+   "weekly_scorecard": {
+  "allowed_canvas": [
+    [
+      1080,
+      1654
+    ]
+  ],
+  "required_full_names": [
+    "緯創",
+    "技嘉",
+    "宏捷科",
+    "緯穎",
+    "英業達",
+    "欣興",
+    "日月光投控",
+    "南電",
+    "景碩"
+  ],
+  "_required_full_names_note": "擋 roster 漏印：gen 只驗 HTML↔JSON 一致，不驗九檔齊備。九檔＝tracking-universe 2026-07-27.002 去重後 active roster（3693 營邦已於 2026-07-27 結算退出，不列）。",
+  "forbidden_words": [
+    "平均報酬",
+    "主攻",
+    "Watch",
+    "Radar",
+    "pp",
+    "建議買",
+    "可以買",
+    "跟著我",
+    "進場訊號",
+    "目標價"
+  ],
+  "_forbidden_note": "平均報酬＝§4.6 鐵則 5（追蹤名單不是等權投組，印平均會被讀成組合績效）｜主攻／Watch／Radar＝§4.6 鐵則 8：tracking-universe 的內部 status 不得對外呈現，公開層只用「觀察中／候補區」翻譯詞。pp＝card-format-system.md 卡面白話鐵則。gen 的 expectedStatuses 有同意圖但只跑在 gen 時，這裡讓 check-card-qa 也擋得到。其餘為帶單語氣詞。",
+  "required_phrases": [
+    "非投資建議",
+    "除權息還原",
+    "隔日開盤起算",
+    "紀律回顧",
+    "持倉＝我已自行建倉的部位",
+    "真重疊｜A級",
+    "本期結算退出"
+  ],
+  "_required_phrases_note": "口徑聲明、footer 揭露句、§4.6 鐵則 3 的雙來源 tag，以及 D1 的 honest empty-state 標題。2026-08-05 奎叔以原話「這兩行不用」裁定拿掉資料來源行與更正行，因此同步移除「以官方為準」及更正句斷言；更正事實仍在 holdings-disclosure-ledger.json，卡面抑制另由 correction-display-decisions.json 具名留痕。",
+  "check_balance": false,
+  "_check_balance_why": "對帳單是 1080×1654 資料記分卡，不是 §I 教學型輪播，不吃垂直重心斷言（那條是 2026-08-01 為循環融資卡立的）。"
+   },
+   "sector_board": {
+    "allowed_canvas": [
+     [
+      1080,
+      1080
+     ]
+    ],
+    "required_full_names": [],
+    "forbidden_words": [
+     "pp",
+     "建議買",
+     "可以買",
+     "跟著我",
+     "進場訊號",
+     "目標價"
+    ],
+    "required_phrases": [
+     "非投資建議",
+     "全市場普通股",
+     "流動性門檻後排名"
+    ],
+    "trading_day_title": {
+     "scan": "sector-board.json"
+    },
+    "check_balance": false
+   }
+  }
+}

@@ -1,0 +1,962 @@
+#!/usr/bin/env node
+
+import assert from 'node:assert/strict'
+import crypto from 'node:crypto'
+import fs from 'node:fs'
+import os from 'node:os'
+import path from 'node:path'
+import { spawnSync } from 'node:child_process'
+import test from 'node:test'
+
+import {
+  buildSelectionPreflightReceipt,
+  canonicalSha256,
+  createFinMindEvaluator,
+  EXPERIMENT_BENCHMARK,
+  Q1_ISSUANCE_PROFILE,
+  SELECTION_EXPERIMENT_CONTRACT_VERSION,
+  SELECTION_EXPERIMENT_ID,
+} from './preflight-new-call.mjs'
+
+const checker = path.join(import.meta.dirname, 'check-biaotai-scan-capability.mjs')
+const canonicalPolicy = path.join(
+  import.meta.dirname,
+  '..',
+  'data',
+  'biaotai-policy-q34-r6-2026-08-09.json',
+)
+const policy = JSON.parse(fs.readFileSync(canonicalPolicy, 'utf8'))
+const canonicalSelectionPolicy = path.join(
+  import.meta.dirname,
+  '..',
+  'data',
+  'biaotai-selection-policy-a2-r1-2026-08-15.json',
+)
+const selectionPolicy = JSON.parse(fs.readFileSync(canonicalSelectionPolicy, 'utf8'))
+const sha256File = (file) => crypto
+  .createHash('sha256')
+  .update(fs.readFileSync(file))
+  .digest('hex')
+const policyHash = sha256File(canonicalPolicy)
+const selectionPolicyHash = sha256File(canonicalSelectionPolicy)
+const canonicalEpisodeTypes = path.join(import.meta.dirname, 'episode-types.json')
+const canonicalJson = (value) => {
+  if (Array.isArray(value)) return `[${value.map(canonicalJson).join(',')}]`
+  if (value && typeof value === 'object') {
+    return `{${Object.keys(value).sort().map(
+      (key) => `${JSON.stringify(key)}:${canonicalJson(value[key])}`,
+    ).join(',')}}`
+  }
+  return JSON.stringify(value)
+}
+const ep44PublishedCalls = path.join(import.meta.dirname, '..', 'ep44', 'published-calls.json')
+const ep44SourceScan = path.join(import.meta.dirname, '..', 'ep44', 'biaotai-scan.json')
+const canonicalEp46Scan = path.join(
+  import.meta.dirname,
+  '..',
+  'ep46',
+  'biaotai-scan.json',
+)
+
+function refreshLegacyReceiptContract(payload) {
+  if (payload.metadata?.episode !== 46) return
+  const receipt = payload.selection_preflight
+  const resolvedIds = []
+  const failedQuadrants = []
+  for (const quadrant of ['q1', 'q2', 'q3', 'q4']) {
+    const lane = receipt.quadrants[quadrant]
+    const unknown = lane.resolved_prefix.find((row) => row.status === 'UNKNOWN')
+    lane.gate = unknown ? 'FAIL' : 'PASS'
+    if (unknown) lane.unknown_stock_id = String(unknown.stock_id)
+    else delete lane.unknown_stock_id
+    if (lane.gate === 'FAIL') failedQuadrants.push(quadrant)
+    resolvedIds.push(...lane.resolved_prefix.map((row) => String(row.stock_id)))
+  }
+  receipt.generated_at = '2026-08-14T23:10:37.567Z'
+  receipt.lookback_start_date = '2025-08-14'
+  receipt.scan_sha256 = 'f'.repeat(64)
+  receipt.evaluations = Object.fromEntries(resolvedIds.map((stockId) => {
+    const row = Object.values(receipt.quadrants)
+      .flatMap((lane) => lane.resolved_prefix)
+      .find((prefixRow) => String(prefixRow.stock_id) === stockId)
+    return [stockId, { stock_id: stockId, status: row.status }]
+  }))
+  const externalKeys = [...new Set(['0050', ...resolvedIds])]
+    .map((stockId) => `finmind:TaiwanStockPrice:${stockId}`)
+  receipt.source_hashes = Object.fromEntries([
+    ...externalKeys.map((key) => [key, 'a'.repeat(64)]),
+    ['first_pass_scan', receipt.scan_sha256],
+    ['selection_policy', selectionPolicyHash],
+    ['selection_snapshot', payload.selection_snapshot_sha256],
+  ])
+  receipt.request_hashes = Object.fromEntries([
+    ...externalKeys.map((key) => [key, 'b'.repeat(64)]),
+    ['runner', 'c'.repeat(64)],
+  ])
+  receipt.failed_quadrants = failedQuadrants
+  receipt.gate = failedQuadrants.length ? 'FAIL' : 'PASS'
+  receipt.ep46_excluded_from_validation = true
+  for (const key of [
+    'selection_slot_date',
+    'market_as_of_date',
+    'receipt_path',
+    'owner_override_exclusion',
+    'selection_experiment',
+    'first_pass_snapshot_path',
+    'source_evidence',
+  ]) delete receipt[key]
+}
+
+function legacyFinalizationMarkerFor(payload) {
+  const scanRaw = `${JSON.stringify(payload)}\n`
+  const receiptRaw = `${JSON.stringify(payload.selection_preflight, null, 2)}\n`
+  return {
+    contract_version: 'selected-prefix-finalization-v1',
+    episode: 'ep46',
+    week_start: String(payload.metadata?.week_start ?? '').slice(0, 10),
+    selection_week_end: String(
+      payload.metadata?.selection_slot_date
+        ?? payload.metadata?.selection_week_end
+        ?? '',
+    ).slice(0, 10),
+    price_start: String(payload.metadata?.price_start ?? '').slice(0, 10),
+    scan_sha256: crypto.createHash('sha256').update(scanRaw).digest('hex'),
+    receipt_sha256: crypto.createHash('sha256').update(receiptRaw).digest('hex'),
+    completed_at: '2026-08-14T23:10:39.735Z',
+  }
+}
+
+function fixture(overrides = {}) {
+  const provisionalRankings = { q1: [], q2: ['3443'], q3: [], q4: [] }
+  const selectionSnapshotHash = crypto
+    .createHash('sha256')
+    .update(canonicalJson({
+      selection_week_end: '2026-08-14',
+      selection_policy_sha256: selectionPolicyHash,
+      provisional_rankings: provisionalRankings,
+    }))
+    .digest('hex')
+  const payload = {
+    schema_version: 1,
+    policy,
+    selection_policy: selectionPolicy,
+    selection_policy_hash: selectionPolicyHash,
+    selection_snapshot_sha256: selectionSnapshotHash,
+    quadrant_semantics: { q3: selectionPolicy.q3_semantics },
+    q2_entry_policy: {
+      policy_version: 'q2-entry-r1-2026-08-14',
+      entry_class_source: 'latest_prior_published_episode_public_q2_seats',
+      new: {
+        rule_id: 'q2_new_raw_weekly_return_gt_20',
+        raw_return_operator: '>',
+        raw_return_threshold_pct: 20,
+        replaces_foreign_and_trust_each_500_lots: true,
+      },
+      continuation: {
+        rule_id: 'q2_continuation_foreign_and_trust_each_at_least_500_lots',
+        foreign_min_lots: 500,
+        trust_min_lots: 500,
+      },
+      shared_gates: [
+        'weekly_dual_buy',
+        'q_at_least_0_02',
+        'recent2_both_positive',
+        'common_pass',
+        'regime_price_gate',
+      ],
+      adoption: {
+        owner_override_episode: 46,
+        prospective_review_starts_after_episode: 46,
+        prospective_review_episode_type: 'fri_even_episode',
+        owner_override_counts_toward_prospective_review: false,
+      },
+    },
+    q2_entry_baseline: {
+      source_episode: 'EP44',
+      source_selection_week_end: '2026-08-07',
+      source_selection_week_end_label: '2026-08-07(Fri)',
+      source_published_calls_path: 'podcast/ep44/published-calls.json',
+      source_published_calls_sha256: sha256File(ep44PublishedCalls),
+      source_scan_path: 'podcast/ep44/biaotai-scan.json',
+      source_scan_sha256: sha256File(ep44SourceScan),
+      source_published_at: '2026-08-14 05:31:31',
+      public_q2_stock_ids: ['3017', '3081'],
+    },
+    metadata: {
+      episode: 46,
+      rule_version: 'v5.1-a2-provisional-r1-2026-08-15',
+      week_start: '2026-08-10(Mon)',
+      selection_week_end: '2026-08-14',
+      price_start: '2026-08-07(Fri)',
+      policy_version: policy.policy_version,
+      policy_sha256: policyHash,
+      selection_policy_version: selectionPolicy.policy_version,
+      selection_policy_sha256: selectionPolicyHash,
+      q2_entry_policy_version: 'q2-entry-r1-2026-08-14',
+      q2_entry_review_eligible: false,
+    },
+    main_ranking: [],
+    q1_a1_shadow_ranking: [],
+    expressed_ranking: [{ stock_id: '3443' }],
+    flow_out_ranking: [],
+    divergence_ranking: [],
+    divergence_shadow_ranking: [],
+    same_quadrant_cooldown: [],
+    provisional_rankings: provisionalRankings,
+    selection_preflight: {
+      contract_version: 'selected-prefix-preflight-v1',
+      gate: 'PASS',
+      as_of_date: '2026-08-14',
+      end_date_exclusive: '2026-08-15',
+      source_hashes: {
+        selection_policy: selectionPolicyHash,
+        selection_snapshot: selectionSnapshotHash,
+      },
+      ep46_excluded_from_validation: true,
+      quadrants: {
+        q1: { capacity: 2, resolved_prefix: [], selected_stock_ids: [] },
+        q2: {
+          capacity: 2,
+          resolved_prefix: [{ stock_id: '3443', status: 'PASS' }],
+          selected_stock_ids: ['3443'],
+        },
+        q3: { capacity: 2, resolved_prefix: [], selected_stock_ids: [] },
+        q4: { capacity: 2, resolved_prefix: [], selected_stock_ids: [] },
+      },
+    },
+    q4_disclosure: { requirement: 'required' },
+    quadrant_34_candidate_counts: { flow_out: 0, divergence: 0 },
+    quadrant_34_public_eligible_counts: { flow_out: 0, divergence: 0 },
+    quadrant_34_raw_rankings: { flow_out: [], divergence: [] },
+    evidence: [{
+      stock_id: '3443',
+      metrics: {
+        raw_return_pct: 20.242,
+        foreign_lots: 210,
+        trust_lots: 293,
+      },
+      gates: {
+        quadrant_1_2: {
+          trigger: true,
+          raw_price_stage: 'q2',
+          weekly_dual_buy: true,
+          q_at_least_0_02: true,
+          recent2_both_positive: true,
+          common_pass: true,
+          regime_price_gate: true,
+          entry_class: 'new',
+          q2_new_raw_return_gt_20: true,
+          q2_entry_gate: {
+            policy_version: 'q2-entry-r1-2026-08-14',
+            entry_class: 'new',
+            rule_id: 'q2_new_raw_weekly_return_gt_20',
+            passed: true,
+          },
+          q2_entry_gate_pass: true,
+          q2_continuation_lots_gate_pass: false,
+          authoritative_price_stage_gate_pass: true,
+        },
+      },
+      status: { trigger: true },
+    }],
+    validation: {
+      policy_hash_gate: 'PASS',
+      selection_policy_hash_gate: 'PASS',
+      selected_prefix_preflight_gate: 'PASS',
+      q2_entry_policy_gate: 'PASS',
+      q2_entry_baseline_hash_gate: 'PASS',
+      issued_common_shares_gate: 'PASS',
+    },
+    ...overrides,
+  }
+  refreshLegacyReceiptContract(payload)
+  return payload
+}
+
+function run(t, payload, episode = 'ep46', {
+  episodeRegistry = null,
+  firstPassRaw = null,
+  firstPassSymlinkEscape = false,
+  legacyFinalizationMarker = null,
+  legacyFinalizationSymlinkEscape = false,
+} = {}) {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'biaotai-capability-'))
+  t.after(() => fs.rmSync(dir, { recursive: true, force: true }))
+  const scan = path.join(
+    dir,
+    episode === 'ep46' ? 'biaotai-scan.json' : 'scan.json',
+  )
+  const scanRaw = `${JSON.stringify(payload)}\n`
+  fs.writeFileSync(scan, scanRaw)
+  if (episode === 'ep46') {
+    const receiptRaw = `${JSON.stringify(payload.selection_preflight, null, 2)}\n`
+    fs.writeFileSync(path.join(dir, 'selection-preflight.json'), receiptRaw)
+    const marker = legacyFinalizationMarker ?? legacyFinalizationMarkerFor(payload)
+    const markerRaw = `${JSON.stringify(marker, null, 2)}\n`
+    const markerPath = path.join(dir, 'selection-finalization.json')
+    if (legacyFinalizationSymlinkEscape) {
+      const outside = fs.mkdtempSync(path.join(os.tmpdir(), 'biaotai-marker-outside-'))
+      t.after(() => fs.rmSync(outside, { recursive: true, force: true }))
+      const outsideMarker = path.join(outside, 'selection-finalization.json')
+      fs.writeFileSync(outsideMarker, markerRaw)
+      fs.symlinkSync(outsideMarker, markerPath)
+    } else {
+      fs.writeFileSync(markerPath, markerRaw)
+    }
+  }
+  const extraArgs = []
+  if (episodeRegistry) {
+    const registryPath = path.join(dir, 'episode-registry.json')
+    fs.writeFileSync(registryPath, episodeRegistry.bytes)
+    extraArgs.push('--episode-registry', registryPath)
+  }
+  if (firstPassRaw != null) {
+    const snapshotName = payload.selection_preflight?.first_pass_snapshot_path
+    assert.match(snapshotName ?? '', /^[^/]+$/)
+    const snapshotPath = path.join(dir, snapshotName)
+    if (firstPassSymlinkEscape) {
+      const outside = fs.mkdtempSync(path.join(os.tmpdir(), 'biaotai-outside-'))
+      t.after(() => fs.rmSync(outside, { recursive: true, force: true }))
+      const outsideSnapshot = path.join(outside, snapshotName)
+      fs.writeFileSync(outsideSnapshot, firstPassRaw)
+      fs.symlinkSync(outsideSnapshot, snapshotPath)
+    } else {
+      fs.writeFileSync(snapshotPath, firstPassRaw)
+    }
+  }
+  return spawnSync(
+    process.execPath,
+    [
+      checker,
+      episode,
+      '--scan',
+      scan,
+      '--policy',
+      canonicalPolicy,
+      '--selection-policy',
+      canonicalSelectionPolicy,
+      ...extraArgs,
+    ],
+    { encoding: 'utf8' },
+  )
+}
+
+function refreshSelectionSnapshot(payload) {
+  const digest = crypto
+    .createHash('sha256')
+    .update(canonicalJson({
+      ...(payload.metadata.selection_slot_date || payload.metadata.market_as_of_date
+        ? {
+            selection_slot_date: payload.metadata.selection_slot_date,
+            market_as_of_date: payload.metadata.market_as_of_date,
+          }
+        : { selection_week_end: payload.metadata.selection_week_end }),
+      selection_policy_sha256: selectionPolicyHash,
+      provisional_rankings: payload.provisional_rankings,
+    }))
+    .digest('hex')
+  payload.selection_snapshot_sha256 = digest
+  payload.selection_preflight.source_hashes.selection_snapshot = digest
+  refreshLegacyReceiptContract(payload)
+}
+
+function q1CanonicalPrecisionFixture() {
+  const payload = fixture()
+  payload.main_ranking = [{ stock_id: '2347' }]
+  payload.q1_a1_shadow_ranking = [{ stock_id: '2347' }]
+  payload.expressed_ranking = []
+  payload.provisional_rankings = { q1: ['2347'], q2: [], q3: [], q4: [] }
+  payload.selection_preflight.quadrants.q1 = {
+    capacity: 2,
+    resolved_prefix: [{ stock_id: '2347', status: 'PASS' }],
+    selected_stock_ids: ['2347'],
+  }
+  payload.selection_preflight.quadrants.q2 = {
+    capacity: 2,
+    resolved_prefix: [],
+    selected_stock_ids: [],
+  }
+  payload.evidence = [{
+    stock_id: '2347',
+    price: { corporate_actions: [] },
+    metrics: {
+      raw_return_pct: -2.67666,
+      adjusted_return_pct: -2.67666,
+      foreign_lots: 300,
+      trust_lots: 250,
+      weak_share_ratio: 0.001,
+      q_weaker_side_over_adv: 0.05,
+      weak_ntd: 20_000_000,
+      persistence: 0.6,
+    },
+    gates: {
+      corporate_action_verified: true,
+      quadrant_1_2: {
+        trigger: true,
+        raw_price_stage: 'q1',
+        price_stage: 'q1',
+        price_stage_basis: 'raw_return_pct',
+        price_stage_return_pct: -2.67666,
+        q1_price_band_pass: true,
+      },
+    },
+    status: { trigger: true },
+  }]
+  refreshSelectionSnapshot(payload)
+  return payload
+}
+
+function prospectiveEpisodeRegistryFixture() {
+  const value = {
+    schema_version: 1,
+    active_episode: 'ep48',
+    episodes: {
+      ep48: {
+        episode: 48,
+        air_date: '2026-08-14',
+        weekday: 'fri',
+        slot_type: 'fri',
+        previous_published_episode: 'ep46',
+        status: 'planned',
+        exception: null,
+      },
+    },
+  }
+  return { value, bytes: `${JSON.stringify(value, null, 2)}\n` }
+}
+
+function prospectivePriceRows(stockId, dailyReturn) {
+  const rows = []
+  let close = 100
+  const end = new Date('2026-08-14T00:00:00Z')
+  for (let index = 39; index >= 0; index -= 1) {
+    const current = new Date(end)
+    current.setUTCDate(current.getUTCDate() - index)
+    rows.push({
+      date: current.toISOString().slice(0, 10),
+      close,
+      stock_name: stockId,
+    })
+    close *= 1 + (index % 2 ? dailyReturn : -dailyReturn)
+  }
+  return rows
+}
+
+async function prospectiveUnionFixture() {
+  const payload = q1CanonicalPrecisionFixture()
+  payload.metadata.episode = 48
+  payload.metadata.q2_entry_review_eligible = true
+  payload.metadata.selection_slot_date = '2026-08-14'
+  payload.metadata.market_as_of_date = '2026-08-14'
+  payload.q1_a1_shadow_selected = [{ stock_id: '2347' }]
+  refreshSelectionSnapshot(payload)
+  const episodeRegistry = prospectiveEpisodeRegistryFixture()
+  const episodeTypes = JSON.parse(fs.readFileSync(canonicalEpisodeTypes, 'utf8'))
+  const registryEntry = episodeRegistry.value.episodes.ep48
+  const episodeContractPayload = {
+    contract_version: 'episode-slot-contract-v1',
+    episode: 'ep48',
+    slot_type: 'fri',
+    registry_entry: registryEntry,
+    type_snapshot: episodeTypes.types.fri,
+    source_hashes: {
+      episode_registry: crypto.createHash('sha256')
+        .update(episodeRegistry.bytes).digest('hex'),
+      episode_types: sha256File(canonicalEpisodeTypes),
+    },
+  }
+  const episodeContract = {
+    ...episodeContractPayload,
+    snapshot_sha256: canonicalSha256(episodeContractPayload),
+  }
+  const marketCalendarPayload = {
+    contract_version: 'dual-market-session-calendar-v1',
+    selection_slot_date: '2026-08-14',
+    market_as_of_date: '2026-08-14',
+    observations: [{
+      date: '2026-08-14',
+      status: 'COMPLETE',
+      twse_source_sha256: '1'.repeat(64),
+      tpex_source_sha256: '2'.repeat(64),
+    }],
+  }
+  const marketCalendar = {
+    ...marketCalendarPayload,
+    snapshot_sha256: canonicalSha256(marketCalendarPayload),
+  }
+  const ownerOverrideExclusion = {
+    episode: 'EP48',
+    owner_override_episode: 'EP46',
+    owner_override_counts_toward_validation: false,
+    excluded: false,
+  }
+  const issuanceContract = {
+    selection_slot_date: '2026-08-14',
+    market_as_of_date: '2026-08-14',
+    episode_contract_snapshot_sha256: episodeContract.snapshot_sha256,
+    market_calendar_snapshot_sha256: marketCalendar.snapshot_sha256,
+    owner_override_exclusion: ownerOverrideExclusion,
+    q1_profile_id: 'quadrants-v2.q1-latent@1',
+    q1_profile_snapshot: Q1_ISSUANCE_PROFILE.profile_snapshot,
+    benchmark: EXPERIMENT_BENCHMARK,
+    evaluation_window: {
+      start: '2026-08-17',
+      end: '2026-08-21',
+      source: 'selection_slot_date_plus_3_to_plus_7_calendar_days',
+    },
+    reveal_episode: 'EP50',
+  }
+  const issuanceHash = crypto.createHash('sha256')
+    .update(canonicalJson(issuanceContract)).digest('hex')
+  const experimentSnapshot = crypto.createHash('sha256')
+    .update(canonicalJson({
+      contract_version: SELECTION_EXPERIMENT_CONTRACT_VERSION,
+      experiment_id: SELECTION_EXPERIMENT_ID,
+      selection_slot_date: '2026-08-14',
+      market_as_of_date: '2026-08-14',
+      selection_policy_sha256: selectionPolicyHash,
+      episode_contract_snapshot_sha256: episodeContract.snapshot_sha256,
+      market_calendar_snapshot_sha256: marketCalendar.snapshot_sha256,
+      owner_override_exclusion: ownerOverrideExclusion,
+      rosters: { a2_live: ['2347'], a1_shadow: ['2347'] },
+      issuance_contract: issuanceContract,
+    })).digest('hex')
+  payload.episode_contract = episodeContract
+  payload.market_calendar = marketCalendar
+  payload.owner_override_exclusion = ownerOverrideExclusion
+  payload.selection_preflight = {
+    contract_version: 'selected-prefix-preflight-v1',
+    gate: 'PENDING',
+    selection_slot_date: '2026-08-14',
+    market_as_of_date: '2026-08-14',
+    as_of_date: '2026-08-14',
+    end_date_exclusive: '2026-08-15',
+    receipt_path: 'selection-preflight.json',
+    source_hashes: {
+      selection_policy: selectionPolicyHash,
+      selection_snapshot: payload.selection_snapshot_sha256,
+      episode_contract: episodeContract.snapshot_sha256,
+      market_calendar: marketCalendar.snapshot_sha256,
+      experiment_snapshot: experimentSnapshot,
+      experiment_issuance_contract: issuanceHash,
+    },
+  }
+  payload.selection_experiment = {
+    contract_version: SELECTION_EXPERIMENT_CONTRACT_VERSION,
+    experiment_id: SELECTION_EXPERIMENT_ID,
+    phase: 'PENDING',
+    required_for_paired_evaluation: true,
+    experiment_snapshot_sha256: experimentSnapshot,
+    issuance_contract: issuanceContract,
+    issuance_contract_sha256: issuanceHash,
+    roster_rankings: { a2_live: ['2347'], a1_shadow: ['2347'] },
+  }
+  const firstPassRaw = JSON.stringify(payload)
+  const sourceHashes = {}
+  const requestHashes = {}
+  const sourceEvidence = {
+    contract_version: 'selected-prefix-source-evidence-v1',
+    external_keys: [],
+    request_descriptors: {},
+    response_records: {},
+  }
+  const evaluator = createFinMindEvaluator({
+    token: 'fixture-token',
+    asOfDate: '2026-08-14',
+    endDateExclusive: '2026-08-15',
+    sourceHashes,
+    requestHashes,
+    sourceEvidence,
+    fetchImpl: async (url) => {
+      const stockId = new URL(url).searchParams.get('data_id')
+      const dailyReturn = stockId === '0050' ? 0.006 : 0.03
+      return {
+        ok: true,
+        status: 200,
+        text: async () => JSON.stringify({
+          data: prospectivePriceRows(stockId, dailyReturn),
+        }),
+      }
+    },
+  })
+  const receipt = await buildSelectionPreflightReceipt({
+    scan: payload,
+    scanRaw: firstPassRaw,
+    asOfDate: '2026-08-14',
+    endDateExclusive: '2026-08-15',
+    evaluateStock: evaluator,
+    sourceHashes,
+    requestHashes,
+    sourceEvidence,
+    firstPassSnapshotPath: 'selection-first-pass.json',
+  })
+  payload.selection_preflight = receipt
+  payload.selection_experiment = receipt.selection_experiment
+  payload.validation.selection_experiment_gate_a2 = 'PASS'
+  payload.validation.selection_experiment_gate_a1 = 'PASS'
+  return { payload, firstPassRaw, episodeRegistry }
+}
+
+test('v5 四象限 schema 即使 Q3/Q4 本週真空榜也 PASS', (t) => {
+  const child = run(t, fixture())
+  assert.equal(child.status, 0, child.stderr)
+  assert.match(child.stdout, /PASS: EP46 biaotai scan = v5\.1-a2-provisional-r1/)
+  assert.match(child.stdout, /③ 0／④ 0/)
+})
+
+test('Q1 price_stage 與 evidence metric 共用 rounded6 canonical 值時 PASS', (t) => {
+  const child = run(t, q1CanonicalPrecisionFixture())
+  assert.equal(child.status, 0, child.stderr)
+})
+
+test('Q1 price_stage 偷渡 full precision、metrics 為 rounded6 時 fail-closed', (t) => {
+  const payload = q1CanonicalPrecisionFixture()
+  payload.evidence[0].gates.quadrant_1_2.price_stage_return_pct = -2.6766595289
+  const child = run(t, payload)
+  assert.equal(child.status, 1)
+  assert.match(child.stderr, /Q1 event-aware abs<=3 price_stage 不一致：2347/)
+})
+
+test('prospective union issuance freeze 通過；shadow actual roster/hash 漂移 fail-closed', async (t) => {
+  const fixtureValid = await prospectiveUnionFixture()
+  const valid = run(t, fixtureValid.payload, 'ep48', fixtureValid)
+  assert.equal(valid.status, 0, valid.stderr)
+
+  const fixtureDrift = await prospectiveUnionFixture()
+  fixtureDrift.payload.q1_a1_shadow_selected = []
+  const child = run(t, fixtureDrift.payload, 'ep48', fixtureDrift)
+  assert.equal(child.status, 1)
+  assert.match(child.stderr, /A1 shadow actual roster 與 frozen receipt 不一致/)
+})
+
+test('prospective first-pass symlink 逃出 episode raw root 時 fail-closed', async (t) => {
+  const value = await prospectiveUnionFixture()
+  const child = run(t, value.payload, 'ep48', {
+    ...value,
+    firstPassSymlinkEscape: true,
+  })
+  assert.equal(child.status, 1)
+  assert.match(child.stderr, /first-pass snapshot realpath 逃出 episode canonical raw root/)
+})
+
+test('EP46 legacy receipt source/request/evaluation/derived fields 必須 exact', (t) => {
+  const mutations = [
+    {
+      mutate(payload) {
+        delete payload.selection_preflight.source_hashes[
+          'finmind:TaiwanStockPrice:3443'
+        ]
+      },
+      error: /source_hashes keyset/,
+    },
+    {
+      mutate(payload) {
+        delete payload.selection_preflight.request_hashes[
+          'finmind:TaiwanStockPrice:3443'
+        ]
+      },
+      error: /request_hashes keyset/,
+    },
+    {
+      mutate(payload) {
+        payload.selection_preflight.scan_sha256 = '0'.repeat(64)
+      },
+      error: /scan_sha256 未綁/,
+    },
+    {
+      mutate(payload) {
+        payload.selection_preflight.evaluations['3443'].status = 'HARD_BLOCK'
+      },
+      error: /evaluation↔prefix 不一致/,
+    },
+    {
+      mutate(payload) {
+        payload.selection_preflight.quadrants.q2.gate = 'FAIL'
+        payload.selection_preflight.failed_quadrants = ['q2']
+      },
+      error: /derived gate\/unknown\/selected 不一致/,
+    },
+    {
+      mutate(payload) {
+        payload.selection_preflight.unfrozen_extra = true
+      },
+      error: /top-level keyset/,
+    },
+  ]
+  for (const { mutate, error } of mutations) {
+    const payload = fixture()
+    mutate(payload)
+    const child = run(t, payload)
+    assert.equal(child.status, 1)
+    assert.match(child.stderr, error)
+  }
+})
+
+test('EP46 joint re-sign embedded receipt/roster 仍被 immutable finalization marker 擋下', (t) => {
+  const baseline = JSON.parse(fs.readFileSync(canonicalEp46Scan, 'utf8'))
+  const frozenMarker = legacyFinalizationMarkerFor(baseline)
+
+  const evaluationForgery = structuredClone(baseline)
+  evaluationForgery.selection_preflight.evaluations['2892'].reason_code =
+    'jointly_resigned_reason'
+  evaluationForgery.selection_preflight.source_hashes[
+    'finmind:TaiwanStockPrice:2892'
+  ] = '0'.repeat(64)
+  evaluationForgery.selection_preflight.scan_sha256 = '1'.repeat(64)
+  evaluationForgery.selection_preflight.source_hashes.first_pass_scan =
+    '1'.repeat(64)
+  const evaluationChild = run(t, evaluationForgery, 'ep46', {
+    legacyFinalizationMarker: frozenMarker,
+  })
+  assert.equal(evaluationChild.status, 1)
+  assert.match(evaluationChild.stderr, /finalization scan_sha256 未綁實際/)
+  assert.match(evaluationChild.stderr, /finalization receipt_sha256 未綁實際/)
+  assert.doesNotMatch(
+    evaluationChild.stderr,
+    /evaluation↔prefix|source_hashes keyset|request_hashes keyset/,
+  )
+
+  const rosterForgery = structuredClone(baseline)
+  const receipt = rosterForgery.selection_preflight
+  receipt.evaluations['2892'].status = 'PASS'
+  receipt.evaluations['2892'].reason_code = 'hard_gate_pass'
+  delete receipt.evaluations['6409']
+  receipt.quadrants.q1.resolved_prefix = [
+    { stock_id: '2892', status: 'PASS' },
+    { stock_id: '2347', status: 'PASS' },
+  ]
+  receipt.quadrants.q1.selected_stock_ids = ['2892', '2347']
+  rosterForgery.main_ranking = [
+    { stock_id: '2892' },
+    { stock_id: '2347' },
+  ]
+  delete receipt.source_hashes['finmind:TaiwanStockPrice:6409']
+  delete receipt.request_hashes['finmind:TaiwanStockPrice:6409']
+  receipt.scan_sha256 = '2'.repeat(64)
+  receipt.source_hashes.first_pass_scan = '2'.repeat(64)
+  const rosterChild = run(t, rosterForgery, 'ep46', {
+    legacyFinalizationMarker: frozenMarker,
+  })
+  assert.equal(rosterChild.status, 1)
+  assert.match(rosterChild.stderr, /finalization scan_sha256 未綁實際/)
+  assert.match(rosterChild.stderr, /finalization receipt_sha256 未綁實際/)
+  assert.doesNotMatch(
+    rosterChild.stderr,
+    /evaluation↔prefix|source_hashes keyset|request_hashes keyset|不是 provisional ranked prefix|公開 q1 roster/,
+  )
+})
+
+test('EP46 finalization marker symlink 逃出 episode raw root 時 fail-closed', (t) => {
+  const child = run(t, fixture(), 'ep46', {
+    legacyFinalizationSymlinkEscape: true,
+  })
+  assert.equal(child.status, 1)
+  assert.match(child.stderr, /finalization anchor 無法讀取.*realpath 逃出/)
+})
+
+test('EP46 finalization marker week dates 必須由 canonical episode slot 推導', (t) => {
+  const payload = fixture()
+  const marker = legacyFinalizationMarkerFor(payload)
+  marker.week_start = '2026-08-11'
+  const child = run(t, payload, 'ep46', {
+    legacyFinalizationMarker: marker,
+  })
+  assert.equal(child.status, 1)
+  assert.match(child.stderr, /episode\/week dates 未綁 canonical episode slot/)
+})
+
+test('舊 Q1/Q2-only scan fail-closed，不得把缺 schema 當本週空榜', (t) => {
+  const child = run(t, {
+    schema_version: 1,
+    metadata: { episode: 46, rule_version: 'v2-2026-08-14' },
+    main_ranking: [],
+    expressed_ranking: [],
+    validation: {},
+  })
+  assert.equal(child.status, 1)
+  assert.match(child.stderr, /不具 v5 四象限 capability/)
+  assert.match(child.stderr, /flow_out_ranking/)
+  assert.match(child.stderr, /Q3\/Q4 array 可以是空榜/)
+})
+
+test('只改版本字串仍不能冒充 v5 capability', (t) => {
+  const payload = fixture()
+  delete payload.quadrant_34_raw_rankings
+  const child = run(t, payload)
+  assert.equal(child.status, 1)
+  assert.match(child.stderr, /quadrant_34_raw_rankings/)
+})
+
+test('new-entry 邊界或 authoritative gate 造假時 fail-closed', (t) => {
+  const payload = fixture()
+  payload.evidence[0].metrics.raw_return_pct = 20
+  const child = run(t, payload)
+  assert.equal(child.status, 1)
+  assert.match(child.stderr, /new-entry raw>20 typed gate 不一致/)
+})
+
+test('Q2 baseline provenance 缺 hash 時 fail-closed', (t) => {
+  const payload = fixture()
+  delete payload.q2_entry_baseline.source_scan_sha256
+  const child = run(t, payload)
+  assert.equal(child.status, 1)
+  assert.match(child.stderr, /q2_entry_baseline 缺正式/)
+})
+
+test('Q2 baseline source 內容與宣告 hash 不同時 fail-closed', (t) => {
+  const payload = fixture()
+  payload.q2_entry_baseline.source_scan_sha256 = 'c'.repeat(64)
+  const child = run(t, payload)
+  assert.equal(child.status, 1)
+  assert.match(child.stderr, /Q2 baseline source scan source hash 不一致/)
+})
+
+test('本週沒有 new-entry Q2 row 仍是合法 capability', (t) => {
+  const payload = fixture()
+  const q12 = payload.evidence[0].gates.quadrant_1_2
+  payload.expressed_ranking = [{ stock_id: '3017' }]
+  payload.evidence[0].stock_id = '3017'
+  payload.provisional_rankings.q2 = ['3017']
+  payload.selection_preflight.quadrants.q2.resolved_prefix[0].stock_id = '3017'
+  payload.selection_preflight.quadrants.q2.selected_stock_ids = ['3017']
+  payload.evidence[0].metrics.raw_return_pct = 16
+  payload.evidence[0].metrics.foreign_lots = 900
+  payload.evidence[0].metrics.trust_lots = 600
+  q12.entry_class = 'continuation'
+  q12.q2_new_raw_return_gt_20 = false
+  q12.q2_entry_gate = {
+    policy_version: 'q2-entry-r1-2026-08-14',
+    entry_class: 'continuation',
+    rule_id: 'q2_continuation_foreign_and_trust_each_at_least_500_lots',
+    passed: true,
+  }
+  q12.q2_entry_gate_pass = true
+  q12.q2_foreign_at_least_500 = true
+  q12.q2_trust_at_least_500 = true
+  q12.q2_continuation_lots_gate_pass = true
+  refreshSelectionSnapshot(payload)
+  const child = run(t, payload)
+  assert.equal(child.status, 0, child.stderr)
+})
+
+test('baseline 外的 3443 偽裝 continuation 時 fail-closed', (t) => {
+  const payload = fixture()
+  const q12 = payload.evidence[0].gates.quadrant_1_2
+  q12.entry_class = 'continuation'
+  q12.q2_entry_gate = {
+    policy_version: 'q2-entry-r1-2026-08-14',
+    entry_class: 'continuation',
+    rule_id: 'q2_continuation_foreign_and_trust_each_at_least_500_lots',
+    passed: true,
+  }
+  q12.q2_foreign_at_least_500 = true
+  q12.q2_trust_at_least_500 = true
+  q12.q2_continuation_lots_gate_pass = true
+  const child = run(t, payload)
+  assert.equal(child.status, 1)
+  assert.match(child.stderr, /entry_class 與 baseline 公開席不一致.*3443/)
+})
+
+test('continuation F/T 僅 1/1 卻宣告 gate pass 時 fail-closed', (t) => {
+  const payload = fixture()
+  const q12 = payload.evidence[0].gates.quadrant_1_2
+  payload.expressed_ranking = [{ stock_id: '3017' }]
+  payload.evidence[0].stock_id = '3017'
+  payload.provisional_rankings.q2 = ['3017']
+  payload.selection_preflight.quadrants.q2.resolved_prefix[0].stock_id = '3017'
+  payload.selection_preflight.quadrants.q2.selected_stock_ids = ['3017']
+  payload.evidence[0].metrics.raw_return_pct = 16
+  payload.evidence[0].metrics.foreign_lots = 1
+  payload.evidence[0].metrics.trust_lots = 1
+  q12.entry_class = 'continuation'
+  q12.q2_new_raw_return_gt_20 = false
+  q12.q2_entry_gate = {
+    policy_version: 'q2-entry-r1-2026-08-14',
+    entry_class: 'continuation',
+    rule_id: 'q2_continuation_foreign_and_trust_each_at_least_500_lots',
+    passed: true,
+  }
+  q12.q2_entry_gate_pass = true
+  q12.q2_foreign_at_least_500 = true
+  q12.q2_trust_at_least_500 = true
+  q12.q2_continuation_lots_gate_pass = true
+  q12.authoritative_price_stage_gate_pass = true
+  const child = run(t, payload)
+  assert.equal(child.status, 1)
+  assert.match(child.stderr, /continuation F\/T>=500 typed gate 不一致.*3017/)
+})
+
+test('未觸發 evidence 手塞 expressed_ranking 時 fail-closed', (t) => {
+  const payload = fixture()
+  const q12 = payload.evidence[0].gates.quadrant_1_2
+  q12.q_at_least_0_02 = false
+  q12.trigger = false
+  payload.evidence[0].status.trigger = false
+  const child = run(t, payload)
+  assert.equal(child.status, 1)
+  assert.match(child.stderr, /expressed_ranking 含未觸發 evidence：3443/)
+})
+
+test('Q2 公開超過 2 席時 fail-closed', (t) => {
+  const payload = fixture()
+  payload.expressed_ranking = [
+    { stock_id: '3443' },
+    { stock_id: '3443' },
+    { stock_id: '3443' },
+  ]
+  const child = run(t, payload)
+  assert.equal(child.status, 1)
+  assert.match(child.stderr, /expressed_ranking 超過公開 Q2 2 席/)
+})
+
+test('CLI episode 與 scan metadata 不同時 fail-closed', (t) => {
+  const child = run(t, fixture(), 'ep99')
+  assert.equal(child.status, 1)
+  assert.match(child.stderr, /CLI episode EP99 與 scan metadata\.episode=46 不一致/)
+})
+
+test('scanner 第一輪 PENDING receipt 不得通過 capability gate', (t) => {
+  const payload = fixture()
+  payload.selection_preflight.gate = 'PENDING'
+  payload.validation.selected_prefix_preflight_gate = 'PENDING'
+  const child = run(t, payload)
+  assert.equal(child.status, 1)
+  assert.match(child.stderr, /PENDING\/FAIL 一律 fail-closed/)
+})
+
+test('selected prefix 含 UNKNOWN 時 fail-closed', (t) => {
+  const payload = fixture()
+  payload.selection_preflight.quadrants.q2.resolved_prefix[0].status = 'UNKNOWN'
+  payload.selection_preflight.quadrants.q2.selected_stock_ids = []
+  payload.expressed_ranking = []
+  const child = run(t, payload)
+  assert.equal(child.status, 1)
+  assert.match(child.stderr, /prefix 含 UNKNOWN/)
+})
+
+test('receipt 不是 provisional exact prefix 時 fail-closed', (t) => {
+  const payload = fixture()
+  payload.provisional_rankings.q2 = ['9999', '3443']
+  const child = run(t, payload)
+  assert.equal(child.status, 1)
+  assert.match(child.stderr, /不是 provisional ranked prefix/)
+})
+
+test('receipt selection policy hash 不一致時 fail-closed', (t) => {
+  const payload = fixture()
+  payload.selection_preflight.source_hashes.selection_policy = 'a'.repeat(64)
+  const child = run(t, payload)
+  assert.equal(child.status, 1)
+  assert.match(child.stderr, /selection_policy source hash 不一致/)
+})
+
+test('Q3 公開語意退回法人賣加價跌時 fail-closed', (t) => {
+  const payload = fixture()
+  payload.quadrant_semantics.q3 = {
+    ...payload.quadrant_semantics.q3,
+    public_label: '③ 法人賣＋價跌',
+  }
+  const child = run(t, payload)
+  assert.equal(child.status, 1)
+  assert.match(child.stderr, /Q3 canonical machine\/public semantics 不一致/)
+})

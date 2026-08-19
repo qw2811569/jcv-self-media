@@ -1,0 +1,253 @@
+{
+  "schema_version": "weekly-taiwan-watch-calendar/v2",
+  "episode": "EP46",
+  "series": "每週台股大小事",
+  "window": {
+    "start": "2026-08-17",
+    "end": "2026-08-21",
+    "timezone": "Asia/Taipei"
+  },
+  "generation": {
+    "adapter_id": "weekly-taiwan-watch-feed",
+    "adapter_version": 1,
+    "input_file": "calendar-feed.json",
+    "input_sha256": "b485afc7c42f7bd907f46b32e9dc782618a6dd60ec907dc418b3cb7c854c3345",
+    "generated_at": "2026-08-18T14:53:57+08:00",
+    "coverage": "configured",
+    "candidate_count": 4,
+    "emitted_count": 4
+  },
+  "sources": [
+    {
+      "source_id": "taifex-2026-calendar",
+      "kind": "official",
+      "authority_id": "taifex",
+      "publisher": "臺灣期貨交易所",
+      "title": "中華民國 115 年期貨集中交易市場行事曆",
+      "url": "https://www.taifex.com.tw/file/taifex/CHINESE/4/2026Calendar.pdf",
+      "published_or_updated_at": null,
+      "retrieved_at": "2026-08-18T10:41:23+08:00"
+    },
+    {
+      "source_id": "twse-ex-right-calendar",
+      "kind": "official",
+      "authority_id": "twse",
+      "publisher": "臺灣證券交易所",
+      "title": "除權除息預告表",
+      "url": "https://www.twse.com.tw/exchangeReport/TWT48U?response=html",
+      "published_or_updated_at": null,
+      "retrieved_at": "2026-08-18T10:41:23+08:00"
+    },
+    {
+      "source_id": "barits-2026-settlement-calendar",
+      "kind": "secondary",
+      "authority_id": null,
+      "publisher": "元富期貨",
+      "title": "2026 期貨結算日與休市日完整行事曆",
+      "url": "https://www.barits.com.tw/2026-2/",
+      "published_or_updated_at": null,
+      "retrieved_at": "2026-08-18T10:41:23+08:00"
+    },
+    {
+      "source_id": "moneylink-avc-ex-dividend-news",
+      "kind": "news",
+      "authority_id": null,
+      "publisher": "時報資訊",
+      "title": "奇鋐 8 月 19 日除息",
+      "url": "https://ww2.money-link.com.tw/RealtimeNews/NewsContent.aspx?SN=6259040001",
+      "published_or_updated_at": "2026-08-04",
+      "retrieved_at": "2026-08-18T10:41:23+08:00"
+    },
+    {
+      "source_id": "adi-q3-ir-announcement",
+      "kind": "official",
+      "authority_id": "analog-devices",
+      "publisher": "Analog Devices",
+      "title": "Analog Devices to Report Third Quarter Fiscal Year 2026 Financial Results",
+      "url": "https://investor.analog.com/news-releases/news-release-details/analog-devices-report-third-quarter-fiscal-year-2026-financial",
+      "published_or_updated_at": "2026-07-23",
+      "retrieved_at": "2026-08-18T10:41:23+08:00"
+    },
+    {
+      "source_id": "benzinga-adi-q3-earnings-calendar",
+      "kind": "news",
+      "authority_id": null,
+      "publisher": "Benzinga",
+      "title": "Analog Devices Earnings Estimates, EPS & Revenue",
+      "url": "https://www.benzinga.com/quote/adi/earnings",
+      "published_or_updated_at": null,
+      "retrieved_at": "2026-08-18T10:41:23+08:00"
+    },
+    {
+      "source_id": "fed-2026-august-calendar",
+      "kind": "official",
+      "authority_id": "federal-reserve",
+      "publisher": "Federal Reserve",
+      "title": "August 2026 Calendar",
+      "url": "https://www.federalreserve.gov/newsevents/2026-august.htm",
+      "published_or_updated_at": null,
+      "retrieved_at": "2026-08-18T10:41:23+08:00"
+    },
+    {
+      "source_id": "kiplinger-2026-08-17-calendar",
+      "kind": "news",
+      "authority_id": null,
+      "publisher": "Kiplinger",
+      "title": "What to Look Out for in Economic Data This Week, August 17 to 21",
+      "url": "https://www.kiplinger.com/investing/economy/this-weeks-economic-calendar",
+      "published_or_updated_at": null,
+      "retrieved_at": "2026-08-18T10:41:23+08:00"
+    },
+    {
+      "source_id": "moea-2026-release-calendar",
+      "kind": "official",
+      "authority_id": "moea-statistics",
+      "publisher": "經濟部統計處",
+      "title": "2026 Release Calendar",
+      "url": "https://mnscdn.moea.gov.tw/MNS/dos_e/content/Content.aspx?menu_id=6747",
+      "published_or_updated_at": "2026-07-23",
+      "retrieved_at": "2026-08-18T10:41:23+08:00"
+    },
+    {
+      "source_id": "tradingeconomics-taiwan-calendar",
+      "kind": "secondary",
+      "authority_id": null,
+      "publisher": "Trading Economics",
+      "title": "Taiwan Calendar",
+      "url": "https://tradingeconomics.com/taiwan/calendar",
+      "published_or_updated_at": "2026-07-28",
+      "retrieved_at": "2026-08-18T10:41:23+08:00"
+    },
+    {
+      "source_id": "cna-june-export-orders",
+      "kind": "news",
+      "authority_id": null,
+      "publisher": "中央社 Focus Taiwan",
+      "title": "Taiwan's June export orders hit record high on AI demand",
+      "url": "https://focustaiwan.tw/business/202607210027",
+      "published_or_updated_at": "2026-07-21",
+      "retrieved_at": "2026-08-18T10:41:23+08:00"
+    }
+  ],
+  "events": [
+    {
+      "event_id": "tw-settlement-avc-ex-dividend",
+      "event_type": "linked_cluster",
+      "market": "taiwan",
+      "category": "market_mechanics",
+      "local_date": "2026-08-19",
+      "time_precision": "date_only",
+      "milestones": [],
+      "title": "台指期結算，奇鋐同日除息",
+      "fact": "台指期 8 月契約進入結算，奇鋐（3017）同日除息。",
+      "entity_names": [
+        "台指期",
+        "奇鋐"
+      ],
+      "uncertainty": null,
+      "evidence_groups": [
+        {
+          "claim_id": "index-futures-settlement",
+          "source_ids": [
+            "taifex-2026-calendar",
+            "barits-2026-settlement-calendar"
+          ]
+        },
+        {
+          "claim_id": "avc-ex-dividend",
+          "source_ids": [
+            "twse-ex-right-calendar",
+            "moneylink-avc-ex-dividend-news"
+          ]
+        }
+      ]
+    },
+    {
+      "event_id": "adi-q3-results-and-call",
+      "event_type": "single",
+      "market": "global",
+      "category": "earnings",
+      "local_date": "2026-08-19",
+      "time_precision": "exact",
+      "milestones": [
+        {
+          "label": "財報",
+          "starts_at": "2026-08-19T07:00:00-04:00"
+        },
+        {
+          "label": "法說",
+          "starts_at": "2026-08-19T10:00:00-04:00"
+        }
+      ],
+      "title": "Analog Devices 財報與法說",
+      "fact": "Analog Devices 公布 2026 會計年度第 3 季財報，接著舉行法說。",
+      "entity_names": [
+        "Analog Devices"
+      ],
+      "uncertainty": null,
+      "evidence_groups": [
+        {
+          "claim_id": "results-and-call",
+          "source_ids": [
+            "adi-q3-ir-announcement",
+            "benzinga-adi-q3-earnings-calendar"
+          ]
+        }
+      ]
+    },
+    {
+      "event_id": "fed-july-minutes",
+      "event_type": "single",
+      "market": "global",
+      "category": "policy",
+      "local_date": "2026-08-20",
+      "time_precision": "exact",
+      "milestones": [
+        {
+          "label": "紀要",
+          "starts_at": "2026-08-19T14:00:00-04:00"
+        }
+      ],
+      "title": "聯準會 7 月會議紀要",
+      "fact": "聯準會公布最近一次利率會議的紀要。",
+      "entity_names": [
+        "聯準會"
+      ],
+      "uncertainty": null,
+      "evidence_groups": [
+        {
+          "claim_id": "july-minutes",
+          "source_ids": [
+            "fed-2026-august-calendar",
+            "kiplinger-2026-08-17-calendar"
+          ]
+        }
+      ]
+    },
+    {
+      "event_id": "tw-july-export-orders",
+      "event_type": "single",
+      "market": "taiwan",
+      "category": "official_data",
+      "local_date": "2026-08-20",
+      "time_precision": "unannounced",
+      "milestones": [],
+      "title": "台灣 7 月外銷訂單",
+      "fact": "經濟部統計處將公布 7 月接單金額及主要貨品類別變化。",
+      "entity_names": [
+        "經濟部統計處"
+      ],
+      "uncertainty": "精確時間未定",
+      "evidence_groups": [
+        {
+          "claim_id": "release-date",
+          "source_ids": [
+            "moea-2026-release-calendar",
+            "tradingeconomics-taiwan-calendar",
+            "cna-june-export-orders"
+          ]
+        }
+      ]
+    }
+  ]
+}

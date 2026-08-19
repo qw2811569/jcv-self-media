@@ -282,6 +282,97 @@ export const GENERIC_QA_FN = async () => {
   return out
 }
 
+/**
+ * 量每個可見文字節點的 computed font-size。
+ *
+ * 只取元素自己的 direct text node：像 `<td>股名<span class="mini">理由</span></td>`
+ * 會分別量到 td 與 mini，不會用父層字級把真正的小字蓋掉。門檻與語意分類由
+ * episode config 傳入，讓同一支 gate 可區分正文與註記，同時把既有 DESIGN LOCK
+ * 的衝突明列出來，不用靠作者目測或 grep CSS 猜實際渲染值。
+ */
+export const FONT_SIZE_QA_FN = (policy = {}) => {
+  const bodyMin = Number(policy.body_min_px)
+  const annotationMin = Number(policy.annotation_min_px)
+  const annotationSelectors = Array.isArray(policy.annotation_selectors) ? policy.annotation_selectors : []
+  const ignoreSelectors = Array.isArray(policy.ignore_selectors)
+    ? policy.ignore_selectors
+    : ['.wm', '.watermark', '[data-decor]']
+  const lockedExemptions = Array.isArray(policy.locked_exemptions) ? policy.locked_exemptions : []
+  const configErrors = []
+
+  if (!Number.isFinite(bodyMin) || bodyMin <= 0) configErrors.push('font_size.body_min_px 必須是正數')
+  if (!Number.isFinite(annotationMin) || annotationMin <= 0) configErrors.push('font_size.annotation_min_px 必須是正數')
+
+  const allSelectorRecords = [
+    ...annotationSelectors.map((selector) => ({ kind: 'annotation', selector })),
+    ...ignoreSelectors.map((selector) => ({ kind: 'ignore', selector })),
+    ...lockedExemptions.map((entry) => ({ kind: 'locked', selector: entry?.selector })),
+  ]
+  for (const record of allSelectorRecords) {
+    try {
+      if (typeof record.selector !== 'string' || !record.selector.trim()) throw new Error('空 selector')
+      document.querySelector(record.selector)
+    } catch (error) {
+      configErrors.push(`font_size ${record.kind} selector 無效：${String(record.selector)}（${error.message}）`)
+    }
+  }
+  for (const entry of lockedExemptions) {
+    if (typeof entry?.reason !== 'string' || !entry.reason.trim()) {
+      configErrors.push(`font_size locked_exemptions「${entry?.selector ?? '未知'}」缺 reason`)
+    }
+  }
+
+  const matchesAny = (el, selectors) => selectors.some((selector) => el.matches(selector) || el.closest(selector))
+  const lockedFor = (el) => lockedExemptions.find((entry) => (
+    el.matches(entry.selector) || el.closest(entry.selector)
+  ))
+  const elementLabel = (el) => {
+    const classes = typeof el.className === 'string'
+      ? el.className.trim().split(/\s+/).filter(Boolean).slice(0, 2)
+      : []
+    return `<${el.tagName.toLowerCase()}${classes.map((name) => `.${name}`).join('')}>`
+  }
+
+  const violations = []
+  const locked = []
+  const cards = [...document.querySelectorAll('.card')]
+  cards.forEach((card, cardIndex) => {
+    const role = card.dataset.role || `card-${cardIndex + 1}`
+    for (const el of card.querySelectorAll('*')) {
+      if (matchesAny(el, ignoreSelectors)) continue
+      const text = [...el.childNodes]
+        .filter((node) => node.nodeType === Node.TEXT_NODE)
+        .map((node) => node.textContent.trim())
+        .filter(Boolean)
+        .join(' ')
+      if (!text) continue
+      const style = getComputedStyle(el)
+      const rect = el.getBoundingClientRect()
+      if (style.display === 'none' || style.visibility === 'hidden' || Number(style.opacity) === 0) continue
+      if (rect.width === 0 || rect.height === 0) continue
+
+      const tier = matchesAny(el, annotationSelectors) ? 'annotation' : 'body'
+      const minimum = tier === 'annotation' ? annotationMin : bodyMin
+      const actual = Number.parseFloat(style.fontSize)
+      if (!Number.isFinite(actual) || actual + 0.01 >= minimum) continue
+      const row = {
+        card: cardIndex + 1,
+        role,
+        tier,
+        minimum,
+        actual: Math.round(actual * 100) / 100,
+        element: elementLabel(el),
+        text: text.replace(/\s+/g, ' ').slice(0, 72),
+      }
+      const exemption = lockedFor(el)
+      if (exemption) locked.push({ ...row, reason: exemption.reason, exemption_selector: exemption.selector })
+      else violations.push(row)
+    }
+  })
+
+  return { bodyMin, annotationMin, configErrors, violations, locked }
+}
+
 export function evaluateColorRhythm(colors, cornerColors = []) {
   const errors = []
   const CREAM = 'rgb(244, 238, 225)'

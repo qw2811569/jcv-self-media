@@ -1,0 +1,61 @@
+{
+  "episode": "EP46",
+  "_purpose": "§Z 矩陣「只能靠人」那幾條的收據。綁卡 HTML 的 sha256，HTML 一改就失效。",
+  "reviews": [
+    {
+      "scope": "下週族群風向",
+      "reviewed_at": "2026-08-15 07:35:23",
+      "reviewers": [
+        "Codex /root/q2_second_seat_challenge (Rawls)",
+        "Codex /root/weekly_events_pilot_builder (Godel)"
+      ],
+      "audited": [
+        "audience-and-tone.md",
+        "voice-profile-奎叔.md",
+        "card-format-system.md",
+        "ep46/audience-brief.json",
+        "ep44/下週族群風向/EP44-下週族群風向.html",
+        "/Users/chenkuichen/app/test/.tmp/ep46-selection-optimization/three-way-review.md",
+        "/Users/chenkuichen/app/test/.tmp/ep46/card-review.md",
+        "/Users/chenkuichen/app/test/.tmp/ep46/final-visual-review.md"
+      ],
+      "items": {
+        "CARD-COPY-04": "none。兩名 current-hash reviewer 逐張讀過 HTML、2160×2160 原圖與重新產生的 240×240 縮圖；Card1 直接分開本週回顧五檔與下週八檔，Card2 至 Card4 均無工整對仗、格言式收尾或自我宣告誠實。",
+        "CARD-COPY-05": "none。公開卡面沒有 scanner、rule id、selection policy、製作步驟或跨卡補充說明；Card3 只用「不符合本週條件」與「TWSE T86＋TPEx 官方資料 · 上市櫃普通股」交代讀者需要知道的資訊。",
+        "CARD-ILLO-02": "n/a。本系列是 deterministic HTML/CSS editorial layout 與 Playwright 截圖，AI illustration lane 0 輪，沒有生圖候選或挑圖決策。",
+        "CARD-PROC-01": "動手前與定版前實讀 audience-and-tone.md、voice-profile-奎叔.md、card-format-system.md、ep46/audience-brief.json、EP44 同系列 HTML；另以 three-way-review.md 收斂 A2／NO-CAP 規則，current hostile review 與視覺證據分別落在 card-review.md、final-visual-review.md。",
+        "CARD-PROC-02": "Rawls 與 Godel 各自核對同一組 current HTML／PNG hashes、原圖與 fresh 240px；Godel 完整交叉閱讀 Rawls Round A，Rawls 再完整交叉閱讀 Godel Round B，於 card-review.md L552–564 留下 final mutual anchor。雙方 AGREE content／data／audience／visual 無未解 blocker；這不等同奎叔本人 visual signoff。",
+        "CARD-AUD-01": "PASS。primary entry state=newcomer。Card1 先說「本週回顧五檔／下週觀察八檔」；Card2 保留 EP44 的 0／3／2／3、60.0% 與兩筆事後有利裁定；Card3 明標 retrospective 且五檔 scored=false；Card4 才是八檔 forward 母體，四格各最多兩席、NO-CAP，Q3 改為「外資投信雙賣＋股價還撐著」。股票 payoff 是讀懂訊號與正式計分母體；next checkpoint 是 2026-08-21（星期五）以官方行情與公司行動逐檔開獎。卡面沒有宣稱 A2 或 NO-CAP 已被證明能提高命中率。"
+      },
+      "cards": [
+        {
+          "rel": "下週族群風向/EP46-下週族群風向.html",
+          "sha256": "a2d2ac586659428f0025a0a39c5b878ebdb1bf5e409b39cfde92c851cf401812"
+        }
+      ],
+      "audience": {
+        "brief_sha256": "2277a0b7d6861d75c38b6ab5dc72a78ffc04031503ced47d7c110b546ade0137",
+        "audience_version": "1.3",
+        "primary_entry_state": "newcomer",
+        "named_subject": "國巨目標價、EP44 八檔開獎與 EP46 下週四象限",
+        "current_conflict": "目標價常被當成法人交易暗號；同時 EP44 最終 60.0% 含兩筆看完結果後、且對主持人成績有利的裁定，下週卡又必須清楚分開本週回顧與真正計分名單。",
+        "stock_or_financial_payoff": "觀眾能把券商目標價還原成假設，而不是跟單；也能看懂 EP44 哪兩檔失準、EP46 哪八檔才是下週正式觀察母體。",
+        "next_public_checkpoint": "2026-08-21（星期五）收盤後，以 2026-08-17（星期一）至 2026-08-21（星期五）的官方行情與公司行動，逐檔開獎 EP46 卡④八檔。",
+        "canonical_refs": [
+          {
+            "rel": "audience-and-tone.md",
+            "sha256": "9b8dfb6886b71eec2a2cebf98753320f40e282952f1dce0764f075a4a4351017"
+          },
+          {
+            "rel": "voice-profile-奎叔.md",
+            "sha256": "bdea0a51a2137eb5c7f7055dce037bbe2549d666e87be2d493f0c98dc3f1bb0e"
+          },
+          {
+            "rel": "card-format-system.md",
+            "sha256": "dc8c30a615ed2e5cf5573b5f1a6a2ef0e36b1ad9704ed86cfd9fb4e9bf2df5c4"
+          }
+        ]
+      }
+    }
+  ]
+}

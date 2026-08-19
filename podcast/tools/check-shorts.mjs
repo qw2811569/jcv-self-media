@@ -1,9 +1,10 @@
 #!/usr/bin/env node
 // 短影音挑段 gate。驗 `ep<N>/shorts.json` 對得上 `ep<N>/transcript-timing.json`。
 //
-// 為什麼要這支：short-video-tagging.md 的硬規則是「原窗 − 刪除線 ≥ 60 秒」，
+// 為什麼要這支：short-video-tagging.md 的一般規則是「原窗 − 刪除線 ≥ 60 秒」，
 // EP41 沒算預算標完剩 45 秒。這種「輸出由輸入完全決定又會再跑」的檢查
 // 不該靠人每次重算（CLAUDE.md 鐵律 15）。
+// 使用者明確指定的超短版必須另標 ultrashort:true，不能默默放寬所有片。
 //
 // 為什麼標記不寫進逐字稿：逐字稿由 build-transcript.mjs 生成，手標會在重跑時被蓋掉。
 // 所以段落規格住 shorts.json，要給 Notion 的標註版由 render-shorts.mjs 產生。
@@ -34,6 +35,7 @@ const push = (m) => errors.push(m)
 
 // ── 規範常數（改這裡＝改規範，要同步改 short-video-tagging.md）──
 const MIN_SEC = 60
+const ULTRASHORT_MIN_SEC = 20
 const MAX_SEC = 90
 const MIN_CLIPS = 3
 const MAX_CLIPS = 4
@@ -96,9 +98,19 @@ clips.forEach((clip, n) => {
   cutSec = Number(cutSec.toFixed(2))
   const finalSec = Number((rawSec - cutSec).toFixed(2))
 
-  // ① 成品長度
-  if (finalSec < MIN_SEC) {
-    push(`${tag} 成品 ${finalSec}s < ${MIN_SEC}s（原窗 ${rawSec}s − 刪 ${cutSec}s）。刪太多或窗太短`)
+  // ① 成品長度。超短版是明示例外，兩個長度帶不重疊。
+  const hasUltrashortKey = Object.prototype.hasOwnProperty.call(clip, 'ultrashort')
+  if (hasUltrashortKey && clip.ultrashort !== true) {
+    push(`${tag} ultrashort 必須是 boolean true；不用超短版請移除欄位`)
+  }
+  if (clip.ultrashort === true) {
+    if (finalSec < ULTRASHORT_MIN_SEC) {
+      push(`${tag} 超短版成品 ${finalSec}s < ${ULTRASHORT_MIN_SEC}s（原窗 ${rawSec}s − 刪 ${cutSec}s）`)
+    } else if (finalSec >= MIN_SEC) {
+      push(`${tag} ultrashort 旗標與秒數不符：成品 ${finalSec}s ≥ ${MIN_SEC}s，請移除旗標`)
+    }
+  } else if (finalSec < MIN_SEC) {
+    push(`${tag} 成品 ${finalSec}s < ${MIN_SEC}s（原窗 ${rawSec}s − 刪 ${cutSec}s）。刪太多、窗太短，或缺 ultrashort:true`)
   } else if (finalSec > MAX_SEC) {
     push(`${tag} 成品 ${finalSec}s > ${MAX_SEC}s（原窗 ${rawSec}s − 刪 ${cutSec}s）。要再挑掉贅字或縮窗`)
   }
@@ -166,4 +178,4 @@ if (errors.length) {
   errors.forEach((e) => console.error(`   ${e}`))
   process.exit(1)
 }
-console.log(`PASS: ${clips.length} 支全部合規（60-90s、鉤子、兩層證據、標題、無錯誤數字）`)
+console.log(`PASS: ${clips.length} 支全部合規（一般 60-90s／明示超短版 20-59.99s、鉤子、兩層證據、標題、無錯誤數字）`)

@@ -21,11 +21,13 @@ import {
   scorecardDataFiles,
 } from './lib/episode-artifacts.mjs'
 import {
+  assertDisclosureEvidence,
   assertLedgerMatchesCard,
   parseCardMarkers,
   parseDisclosureLedger,
   resolveMarkers,
 } from './lib/disclosure-ledger.mjs'
+import { sourceMemberships } from './lib/scorecard-sources.mjs'
 
 const usage = [
   '用法：node tools/collect-weekly-scorecard.mjs --episode ep41',
@@ -171,14 +173,31 @@ function previousCardMarkers() {
   const cardName = htmlNames.at(-1)
   const cardDate = cardName.match(/(\d{4}-\d{2}-\d{2})\.html$/)[1]
   const cardPath = path.join(priorEpisode.dir, cardName)
+  const dataPath = path.join(priorEpisode.dir, `weekly-scorecard-${cardDate}-data.json`)
+  if (!fs.existsSync(dataPath)) {
+    throw new Error(`${cardName} 缺同日 scorecard data JSON，無法確認實際製卡／揭露知悉日`)
+  }
+  const generatedAt = JSON.parse(fs.readFileSync(dataPath, 'utf8')).generated_at_asia_taipei
+  const disclosedBy = String(generatedAt ?? '').match(/^(\d{4}-\d{2}-\d{2})/)?.[1]
+  if (!disclosedBy) {
+    throw new Error(`${path.basename(dataPath)} 缺 generated_at_asia_taipei，無法確認揭露知悉日`)
+  }
   const { markers } = parseCardMarkers(fs.readFileSync(cardPath, 'utf8'), cardName)
-  return { markers, cardPath, cardDate, cardName }
+  return { markers, cardPath, cardDate, disclosedBy, cardName }
 }
 
 const disclosureLedgerPath = path.join(podcastDir, 'holdings-disclosure-ledger.json')
 
 function loadDisclosureLedger() {
-  return parseDisclosureLedger(JSON.parse(fs.readFileSync(disclosureLedgerPath, 'utf8')))
+  const events = parseDisclosureLedger(JSON.parse(fs.readFileSync(disclosureLedgerPath, 'utf8')))
+  assertDisclosureEvidence(events, (relativePath) => {
+    const witnessPath = path.resolve(podcastDir, relativePath)
+    if (!witnessPath.startsWith(`${podcastDir}${path.sep}`)) {
+      throw new Error(`prior_card witness 超出 podcastDir：${relativePath}`)
+    }
+    return fs.readFileSync(witnessPath, 'utf8')
+  })
+  return events
 }
 
 function assertLedgerMatchesPriorCard(events, prior) {
@@ -189,8 +208,8 @@ function assertLedgerMatchesPriorCard(events, prior) {
   )
 }
 
-function groupFor(row) {
-  if (row.source.includes('A 級') || row.source.includes('A級')) {
+function groupFor(memberships) {
+  if (memberships.includes('a-grade')) {
     return {
       key: 'a-grade',
       title: '下半年 A 級',
@@ -198,7 +217,7 @@ function groupFor(row) {
       source_label: '來源：下半年 A 級飆股',
     }
   }
-  if (row.source.includes('真重疊')) {
+  if (memberships.includes('overlap')) {
     return {
       key: 'overlap',
       title: 'NVIDIA / AMD 真重疊',
@@ -470,6 +489,9 @@ const universeVersion = parseUniverseVersion(universeMarkdown)
 const disclosureEvents = loadDisclosureLedger()
 const priorCard = previousCardMarkers()
 assertLedgerMatchesPriorCard(disclosureEvents, priorCard)
+const publicDisclosureCorrections = disclosureEvents
+  .filter((event) => event.episode === episode.label && String(event.public_correction ?? '').trim())
+  .map((event) => ({ event_id: event.event_id, text: event.public_correction }))
 const token = readToken()
 
 const bootstrap = bootstrapWeekStart()
@@ -542,6 +564,7 @@ const officialByDate = new Map(await Promise.all(
 ))
 
 const rows = rawRows.map(({ row, prices, dividends }) => {
+  const memberships = sourceMemberships(row.source)
   const startRow = prices.find((price) => price.date > row.added_date)
   const startDate = startRow.date
   const startOpen = number(startRow.open)
@@ -597,7 +620,8 @@ const rows = rawRows.map(({ row, prices, dividends }) => {
 
   return {
     ...row,
-    group: groupFor(row),
+    source_memberships: memberships,
+    group: groupFor(memberships),
     discipline_marker: markers.get(row.code) ?? '追蹤',
     start_date: startDate,
     start_date_label: dateLabel(startDate),
@@ -659,12 +683,15 @@ const payload = {
   disclosure: {
     path: 'docs/self-media/podcast/holdings-disclosure-ledger.json',
     resolved_as_of: endDate,
+    resolution_axis: 'effective_date',
     event_count: disclosureEvents.length,
     // 只列本期真的有標籤的，方便 verify 逐檔對帳；沒標籤的不進來
     markers: Object.fromEntries([...markers].filter(([code]) => rows.some((row) => row.code === code)).sort()),
     crosschecked_against: priorCard
       ? { card: path.relative(podcastDir, priorCard.cardPath), as_of: priorCard.cardDate }
       : null,
+    witness_axis: 'effective_date with disclosed_at <= prior card cutoff',
+    corrections: publicDisclosureCorrections,
   },
   exited_this_week: exitedThisWeek,
   window: {
@@ -732,7 +759,7 @@ const csvHeaders = [
   'cumulative_cash_dividend_per_share', 'cumulative_published_return_pct', 'cumulative_debug_raw_return_pct',
   'weekly_cash_dividend_per_share', 'weekly_published_return_pct', 'weekly_debug_raw_return_pct',
   'weekly_event', 'weekly_event_yield_pct', 'status', 'status_label', 'discipline_marker',
-  'group', 'source', 'official_crosscheck',
+  'group', 'source', 'source_memberships', 'official_crosscheck',
 ]
 const csvRows = rows.map((row) => {
   const weeklyEvent = row.weekly.events
@@ -749,7 +776,7 @@ const csvRows = rows.map((row) => {
     row.weekly.display_return_pct.toFixed(2),
     row.weekly.debug_raw_return_pct.toFixed(6),
     weeklyEvent, weeklyYield, row.status, row.status_label, row.discipline_marker,
-    row.group.title, row.source, `${row.official_crosscheck.dataset}:match`,
+    row.group.title, row.source, row.source_memberships.join('|'), `${row.official_crosscheck.dataset}:match`,
   ]
 })
 

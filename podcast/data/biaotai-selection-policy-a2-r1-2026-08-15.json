@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "policy_version": "a2-provisional-r1-2026-08-15",
+  "status": "provisional_live",
+  "public_capacity": {
+    "q1": 2,
+    "q2": 2,
+    "q3": 2,
+    "q4": 2
+  },
+  "q1_price_stage": {
+    "rule": "abs(event_aware_return_pct) <= 3.0",
+    "lower_bound_pct": -3.0,
+    "upper_bound_pct": 3.0,
+    "corporate_action_present_basis": "adjusted_return_pct",
+    "corporate_action_absent_basis": "raw_return_pct",
+    "unverified_action_status": "UNKNOWN"
+  },
+  "q1_ranking": [
+    "weak_share_ratio_desc",
+    "q_weaker_side_over_adv_desc",
+    "weak_ntd_desc",
+    "persistence_desc",
+    "stock_id_asc"
+  ],
+  "q1_shadow_ranking": [
+    "q_weaker_side_over_adv_desc",
+    "weak_share_ratio_desc",
+    "weak_ntd_desc",
+    "persistence_desc",
+    "stock_id_asc"
+  ],
+  "sector_concentration": {
+    "selection_gate": false,
+    "mode": "disclosure_only",
+    "capacity_effect": "none"
+  },
+  "q3_semantics": {
+    "machine_key": "foreign_trust_dual_sell_price_not_materially_lagging_market",
+    "public_label": "③ 外資投信雙賣＋股價還撐著",
+    "source_definition": "外資與投信週賣超、近2日仍同向賣超，且相對對應市場基準報酬差絕對值不超過5個百分點",
+    "max_abs_excess_pct_points": 5.0
+  },
+  "selected_prefix_preflight": {
+    "contract_version": "selected-prefix-preflight-v1",
+    "statuses": [
+      "PASS",
+      "HARD_BLOCK",
+      "UNKNOWN"
+    ],
+    "unknown_policy": "fail_closed",
+    "as_of": "selection_week_end",
+    "end_date_exclusive": "selection_week_end_plus_1_day",
+    "requires_source_hashes": true,
+    "tail_policy": "not_evaluated_after_capacity_filled"
+  },
+  "adoption": {
+    "owner_override_episode": 46,
+    "owner_override_stage": "pre_publication",
+    "owner_override_counts_toward_validation": false,
+    "paired_outcome_n_at_adoption": 0,
+    "superiority_claim": false
+  }
+}

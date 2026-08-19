@@ -22,13 +22,15 @@ const toolsDir = path.dirname(fileURLToPath(import.meta.url))
 const podcastDir = path.resolve(toolsDir, '..')
 const repoRoot = path.resolve(podcastDir, '..')
 
-// check-all 會 spawn 的 23 支 child tool。**寫死，不從 check-all 掃出來**——
+// check-all 會 spawn 的 child tool。**寫死，不從 check-all 掃出來**——
 // 從待測物自動生成的清單，待測物自己少呼叫一支時不會有人發現。
 // 下面第二個測試再拿它跟實際掃描結果做 exact equality，兩邊對不上就是有人動了接線。
 const EXPECTED_CHILD_GATES = [
   'backup-raw.mjs',
   'bind-recording.mjs',
   'check-audience-tone.mjs',
+  'check-biaotai-card-disclosure.mjs',
+  'check-biaotai-scan-capability.mjs',
   'check-card-process.mjs',
   'check-card-qa.mjs',
   'check-card-source-alignment.mjs',
@@ -55,7 +57,12 @@ const EXPECTED_CHILD_GATES = [
 // 分開列是因為它們不被 check-all spawn，卻是 run-slot DAG 的節點——
 // 混進上面那組會讓「check-all 會 spawn 它」這句註解變成謊。
 const EXPECTED_DAG_PRODUCERS = [
+  'collect-market-pack.mjs',
   'collect-reveal-daily.mjs',   // ②格 stage_a 紅天數的唯一輸入
+  'collect-sector-board.mjs',
+  'collect-weekly-scorecard.mjs',
+  'gen-weekly-scorecard.mjs',
+  'promote-draft.mjs',
 ]
 
 // 三種依賴，缺了的後果完全不同——混成一組會讓訊息騙人。全部都要進版控，
@@ -71,10 +78,9 @@ const DEPENDENCY_TIERS = [
     'tools/lib/ordinary-share.mjs',
   ]],
   ['runtime 必需（載得起來，但那一關跑不完）', [
-    'tools/audience-brief.template.json',
-    'tools/audience-tone-review.template.md',
-    'tools/audience-tone-signoff.template.json',
     'tools/market-pack.schema.json',  // check-market-pack 驗契約要用
+    'tools/audience-brief.template.json',
+    'tools/audience-tone-signoff.template.json',
     'data/sector-taxonomy.json',      // collect-sector-board.mjs:155
     'tools/calibrate-flow-tolerance.mjs', // check-market-pack.mjs:442 叫操作者去跑它
   ]],
@@ -157,8 +163,17 @@ test('check-all 呼叫的 19 支 child tool 全部進版控', () => {
 test('寫死的清單與 check-all 實際呼叫的一致（雙向）', () => {
   const source = readFileSync(path.join(toolsDir, 'ep-deliverables.check-all.mjs'), 'utf8')
   const actual = new Set()
-  for (const m of source.matchAll(/'([a-z0-9_.-]+\.mjs)'/g)) {
-    if (m[1] !== 'ep-deliverables.check-all.mjs') actual.add(m[1])
+  const directlySpawned = new Set(
+    [...source.matchAll(/\brun\('([a-z0-9_.-]+\.mjs)'/g)].map((match) => match[1]),
+  )
+  for (const producer of EXPECTED_DAG_PRODUCERS) {
+    assert.ok(!directlySpawned.has(producer), `aggregate 不得偷跑 producer：${producer}`)
+  }
+  for (const match of source.matchAll(/'([a-z0-9_.-]+\.mjs)'/g)) {
+    const script = match[1]
+    if (script === 'ep-deliverables.check-all.mjs') continue
+    if (EXPECTED_DAG_PRODUCERS.includes(script)) continue
+    actual.add(script)
   }
   assert.deepEqual(
     [...actual].sort(),

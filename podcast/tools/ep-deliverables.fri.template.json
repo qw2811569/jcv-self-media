@@ -2,6 +2,7 @@
   "schema_version": 1,
   "episode": 40,
   "slot": "fri",
+  "friday_carousel_variant": "core4",
   "artifacts": {
     "draft": "draft.md",
     "title_and_description": "title-and-description.md",
@@ -15,29 +16,5 @@
       "matrix": "下週族群風向/EP40-下週族群風向-03-籌碼矩陣.png",
       "ranking": "下週族群風向/EP40-下週族群風向-04-排行.png"
     }
-  },
-  "segment_contract": [
-    {
-      "n": 1,
-      "must_include": [
-        "大盤週報"
-      ],
-      "note": "大盤週報＋下週行事曆（約 4-5 分鐘）"
-    },
-    {
-      "n": 2,
-      "must_include": [
-        "開獎"
-      ],
-      "note": "上週開獎＋下週趨勢（約 15-17 分鐘）"
-    },
-    {
-      "n": 3,
-      "must_include": [
-        "持倉"
-      ],
-      "note": "持倉（約 6-7 分鐘）"
-    }
-  ],
-  "_segment_contract_why": "段落主題以前只活在上一集的稿裡，每次開新集都要有人翻舊檔還原——那是散文 SOP，每跑一次付一次（CLAUDE.md 鐵律 15）。EP44 就是這樣把第一段寫成開獎、大盤週報整段漏掉，而 gate 只驗三個標題存在所以全綠。關鍵字取自 EP40/EP42（fri）與 EP41（wed）實際出稿。"
+  }
 }

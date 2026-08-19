@@ -30,7 +30,7 @@ after(() => rmSync(scratch, { recursive: true, force: true }))
 // `<POD>` 會在比對前替換成 temp podcastDir。
 const EXPECTED_WED_INVOCATIONS = [
   ['check-audience-tone.mjs', 'ep39', '--phase', 'handoff'],
-  ['check-ep-deliverables.mjs', 'ep39', '--slot', 'wed'],
+  ['check-ep-deliverables.mjs', 'ep39', '--assert-slot', 'wed'],
   ['check-roster-coverage.mjs'],
   ['lint-deliverable.mjs', 'ep39/draft.md'],
   ['lint-deliverable.mjs', 'ep39/title-and-description.md'],
@@ -45,9 +45,9 @@ const EXPECTED_WED_INVOCATIONS = [
 // slot=wed 的總關數。刻意寫死、不從 production source 推導——推導出來的數字
 // 跟被測物同源，「刪掉一關」會變成 1/16 照樣過。組成：
 //   5  週五限定關轉「不適用」（定義鎖定／計分母體／issuance／契約覆蓋／MA20）
-//   6  checks 迴圈（Audience／Tone／交付物結構／名冊／口播稿 lint／上架文案 lint／報酬口徑）
+//   6  checks 迴圈（受眾 Tone／交付物結構／名冊／口播稿 lint／上架文案 lint／報酬口徑）
 //   1  普通股判定 parity
-//   1  大盤 pack（有 pack 就驗，沒有就是「尚未接上」❌）
+//   1  大盤 pack（有 pack 就驗；缺檔由 capability probe 說明 producer/verifier 現況）
 //   1  持倉段簽核（ep39 < EP42 → 不適用）
 //   1  十檔股池新鮮度
 //   1  原始證據備份收據
@@ -79,8 +79,10 @@ function createCase(name, {
   includeMarketPack,
   includeSectorBoard,
   includeReturnBasisConfig = true,
+  returnBasisConfig = { scan: 'stub.json', footer: 'stub' },
   omitStubs = [],
   failingStubs = [],
+  omitCapabilities = [],
 }) {
   const podcastDir = path.join(scratch, name, 'podcast')
   const isolatedTools = path.join(podcastDir, 'tools')
@@ -92,11 +94,37 @@ function createCase(name, {
     path.join(isolatedTools, 'ep-deliverables.check-all.mjs'),
     readFileSync(checkAllSource, 'utf8'),
   )
+  writeFileSync(
+    path.join(isolatedTools, 'check-production-receipt.mjs'),
+    readFileSync(path.join(toolsDir, 'check-production-receipt.mjs'), 'utf8'),
+  )
+  mkdirSync(path.join(isolatedTools, 'lib'), { recursive: true })
+  writeFileSync(
+    path.join(isolatedTools, 'lib', 'episode-contract.mjs'),
+    readFileSync(path.join(toolsDir, 'lib', 'episode-contract.mjs'), 'utf8'),
+  )
+  writeFileSync(
+    path.join(isolatedTools, 'lib', 'production-receipt.mjs'),
+    readFileSync(path.join(toolsDir, 'lib', 'production-receipt.mjs'), 'utf8'),
+  )
+  writeFileSync(
+    path.join(isolatedTools, 'episode-types.json'),
+    readFileSync(path.join(toolsDir, 'episode-types.json'), 'utf8'),
+  )
+  writeFileSync(
+    path.join(podcastDir, 'episode-registry.json'),
+    readFileSync(path.join(toolsDir, '..', 'episode-registry.json'), 'utf8'),
+  )
   for (const [script] of EXPECTED_WED_INVOCATIONS) {
     if (omitStubs.includes(script)) continue
     writeFileSync(path.join(isolatedTools, script), stubSource(script, {
       fail: failingStubs.includes(script),
     }))
+  }
+  for (const capability of ['collect-market-pack.mjs', 'collect-sector-board.mjs']) {
+    if (!omitCapabilities.includes(capability)) {
+      writeFileSync(path.join(isolatedTools, capability), '// capability fixture\n')
+    }
   }
 
   // 只放讓各「不適用」分支成立所需的最小檔案。
@@ -107,7 +135,7 @@ function createCase(name, {
   if (includeReturnBasisConfig) {
     writeFileSync(
       path.join(episodeDir, 'return-basis.config.json'),
-      JSON.stringify({ scan: 'stub.json', footer: 'stub' }),
+      JSON.stringify(returnBasisConfig),
     )
   }
   if (includeMarketPack) writeFileSync(path.join(episodeDir, 'market-pack.json'), '{}')
@@ -122,7 +150,7 @@ function runWedCase(name, options) {
   const { podcastDir, isolatedTools, callLog } = createCase(name, options)
   const result = spawnSync(
     process.execPath,
-    [path.join(isolatedTools, 'ep-deliverables.check-all.mjs'), 'ep39', '--slot', 'wed'],
+    [path.join(isolatedTools, 'ep-deliverables.check-all.mjs'), 'ep39', '--assert-slot', 'wed'],
     {
       // 刻意從 podcastDir **外面**啟動。從裡面啟動的話，child 就算沒被 chdir 也會
       // 剛好在對的地方，production 的 `cwd: podcastDir` 被拿掉時測試不會紅。
@@ -197,19 +225,43 @@ test('缺 return-basis.config.json 時報酬口徑要判紅，不是靜默跳過
   assert.ok(!result.calls.some(([s]) => s === 'check-ep-return-basis.mjs'), JSON.stringify(result.calls))
 })
 
-test('missing required market-pack is explicitly BLOCKED by the CLI', () => {
+test('多視窗 return-basis config 逐 role 各跑一次，不把兩個 scan 揉成一關', () => {
+  const result = runWedCase('multi-return-basis-config', {
+    includeMarketPack: true,
+    includeSectorBoard: true,
+    returnBasisConfig: {
+      checks: [
+        { role: 'weekly_scorecard', scan: 'weekly.json', footer: 'weekly-footer' },
+        { role: 'sector_board', scan: 'sector.json', footer: 'sector-footer', candidate_source: 'official_full_market' },
+      ],
+    },
+  })
+
+  assert.equal(result.status, 0, result.all)
+  assert.match(result.all, /^PASS: 21\/21 關全過$/m)
+  assert.deepEqual(
+    result.calls.filter(([script]) => script === 'check-ep-return-basis.mjs'),
+    [
+      ['check-ep-return-basis.mjs', '--scan', 'weekly.json', '--footer', 'weekly-footer'],
+      ['check-ep-return-basis.mjs', '--scan', 'sector.json', '--footer', 'sector-footer', '--candidate-source', 'official_full_market'],
+    ],
+  )
+})
+
+test('negative：artifact 缺失時由 capability probe 點名 producer/verifier 現況並 BLOCK', () => {
   const result = runWedCase('market-pack-missing', {
     includeMarketPack: false,
     includeSectorBoard: true,
   })
 
   assert.equal(result.status, 1, result.all)
-  assert.match(result.all, /❌ 大盤 pack（尚未接上）/)
+  assert.match(result.all, /❌ 大盤 pack（artifact=missing producer=present verifier=present）/)
+  assert.match(result.all, /MISSING ep39\/market-pack\.json/)
   assert.match(result.all, /✅ 族群榜（候選源／母體 code-set／領軍證據／斷言 parity）/)
   // 錨整行 + 寫死關數：同時鎖「失敗清單只有目標關」「兄弟關不在裡面」「沒有人偷刪關」
   assert.match(
     result.all,
-    new RegExp(`^FAIL: 1/${WED_GATE_COUNT} 關未過 — 大盤 pack（尚未接上）$`, 'm'),
+    new RegExp(`^FAIL: 1/${WED_GATE_COUNT} 關未過 — 大盤 pack（artifact=missing producer=present verifier=present）$`, 'm'),
   )
   // 缺 pack 時 check-market-pack 不該被呼叫；check-sector-board 也不該再帶 --market-pack
   assert.deepEqual(result.calls, [
@@ -227,18 +279,18 @@ test('missing required market-pack is explicitly BLOCKED by the CLI', () => {
   ])
 })
 
-test('missing required sector-board is explicitly BLOCKED by the CLI', () => {
+test('negative：sector artifact 缺失也只陳述 probe observation', () => {
   const result = runWedCase('sector-board-missing', {
     includeMarketPack: true,
     includeSectorBoard: false,
   })
 
   assert.equal(result.status, 1, result.all)
-  assert.match(result.all, /❌ 族群榜（尚未接上）/)
+  assert.match(result.all, /❌ 族群榜（artifact=missing producer=present verifier=present）/)
   assert.match(result.all, /✅ 大盤 pack（廣度對帳／法人 identity／交叉驗）/)
   assert.match(
     result.all,
-    new RegExp(`^FAIL: 1/${WED_GATE_COUNT} 關未過 — 族群榜（尚未接上）$`, 'm'),
+    new RegExp(`^FAIL: 1/${WED_GATE_COUNT} 關未過 — 族群榜（artifact=missing producer=present verifier=present）$`, 'm'),
   )
   assert.deepEqual(
     result.calls,
@@ -283,6 +335,23 @@ test('兩個 required artifact 都缺時，兩關都要點名，不是只報第�
   assert.equal(result.status, 1, result.all)
   assert.match(
     result.all,
-    new RegExp(`^FAIL: 2/${WED_GATE_COUNT} 關未過 — 大盤 pack（尚未接上）、族群榜（尚未接上）$`, 'm'),
+    new RegExp(`^FAIL: 2/${WED_GATE_COUNT} 關未過 — 大盤 pack（artifact=missing producer=present verifier=present）、族群榜（artifact=missing producer=present verifier=present）$`, 'm'),
   )
+})
+
+test('negative：producer 真缺時 probe 必須與單純 artifact 缺失區分', () => {
+  const result = runWedCase('market-producer-missing', {
+    includeMarketPack: false,
+    includeSectorBoard: true,
+    omitCapabilities: ['collect-market-pack.mjs'],
+  })
+
+  assert.equal(result.status, 1, result.all)
+  assert.match(result.all, /大盤 pack（artifact=missing producer=missing verifier=present）/)
+  assert.match(result.all, /producer=missing tools\/collect-market-pack\.mjs/)
+})
+
+test('runtime capability label 禁止再寫自由文字的安裝狀態猜測', () => {
+  const source = readFileSync(checkAllSource, 'utf8')
+  assert.doesNotMatch(source, /尚未接上|未建|待接/)
 })

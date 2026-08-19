@@ -1,0 +1,165 @@
+{
+  "_purpose": "機械算出的開獎結果。verdict 由契約 ＋ 報酬掃描決定，不經 LLM。",
+  "_ruling": "baseline 一律取 source episode 每檔 issuance contract/profile，不用象限猜。EP46 target 另存 2026-08-14 post-result owner rulings：華航混合 call 失準→平手、EP44 全部 q4 改套 @2 no-tie（崇越平手→中、智伸科中→中）；兩筆對主持人有利，明文留痕，不反寫 EP44 事前尺。",
+  "episode": "ep46",
+  "computed_at": null,
+  "parent_population": "ep44/published-calls.json",
+  "source_contracts": "ep44/forecast-contracts.json",
+  "target_contracts": "ep46/forecast-contracts.json",
+  "strip": {
+    "大中": 0,
+    "中": 3,
+    "失準": 2,
+    "平手": 3
+  },
+  "data_pending": 0,
+  "hit_rate_pct": 60,
+  "hit_rate_basis": "（大中＋中）÷（大中＋中＋失準）；平手不進分母",
+  "results": [
+    {
+      "call_id": "EP44-2603",
+      "code": "2603",
+      "name": "長榮",
+      "quadrant": 1,
+      "issuance_profile": "quadrants-v2.q1-latent@1",
+      "profile": "quadrants-v2.q1-latent@1",
+      "baseline_verdict": "平手",
+      "post_result_ruling": null,
+      "excess_pp": 1.8915,
+      "verdict": "平手",
+      "trace": [
+        "excess = 1.8915 pp（total_return_adjusted）",
+        "issuance contract: ep44/forecast-contracts.json#EP44-2603 → quadrants-v2.q1-latent@1",
+        "baseline: threshold（outperform）→ 平手"
+      ]
+    },
+    {
+      "call_id": "EP44-2610",
+      "code": "2610",
+      "name": "華航",
+      "quadrant": 1,
+      "issuance_profile": "quadrants-v2.q1-latent@1",
+      "profile": "owner-rulings.ep44.q1-decay-mixed-tie@1",
+      "baseline_verdict": "失準",
+      "post_result_ruling": "EP46-OWNER-2610-MIXED-01",
+      "excess_pp": -15.2062,
+      "verdict": "平手",
+      "trace": [
+        "excess = -15.2062 pp（total_return_adjusted）",
+        "issuance contract: ep44/forecast-contracts.json#EP44-2610 → quadrants-v2.q1-latent@1",
+        "baseline: threshold（outperform）→ 失準",
+        "⚠ post-result owner ruling EP46-OWNER-2610-MIXED-01（2026-08-14；非事前 issuance 尺）",
+        "effective owner-rulings.ep44.q1-decay-mixed-tie@1: fixed_verdict → 平手",
+        "effect disclosure: 失準 → 平手（favorable）"
+      ]
+    },
+    {
+      "call_id": "EP44-3017",
+      "code": "3017",
+      "name": "奇鋐",
+      "quadrant": 2,
+      "issuance_profile": "quadrants-v2.q2-no-chase@2",
+      "profile": "quadrants-v2.q2-no-chase@2",
+      "baseline_verdict": "失準",
+      "post_result_ruling": null,
+      "excess_pp": 12.5073,
+      "verdict": "失準",
+      "trace": [
+        "excess = 12.5073 pp（total_return_adjusted）",
+        "issuance contract: ep44/forecast-contracts.json#EP44-3017 → quadrants-v2.q2-no-chase@2",
+        "baseline: two_stage_no_chase（2026-08-08 stage_a 作廢）→ 失準"
+      ]
+    },
+    {
+      "call_id": "EP44-3081",
+      "code": "3081",
+      "name": "聯亞",
+      "quadrant": 2,
+      "issuance_profile": "quadrants-v2.q2-no-chase@2",
+      "profile": "quadrants-v2.q2-no-chase@2",
+      "baseline_verdict": "失準",
+      "post_result_ruling": null,
+      "excess_pp": 6.5445,
+      "verdict": "失準",
+      "trace": [
+        "excess = 6.5445 pp（total_return_adjusted）",
+        "issuance contract: ep44/forecast-contracts.json#EP44-3081 → quadrants-v2.q2-no-chase@2",
+        "baseline: two_stage_no_chase（2026-08-08 stage_a 作廢）→ 失準"
+      ]
+    },
+    {
+      "call_id": "EP44-9938",
+      "code": "9938",
+      "name": "百和",
+      "quadrant": 3,
+      "issuance_profile": "quadrants-v2.q3-flow-out@1",
+      "profile": "quadrants-v2.q3-flow-out@1",
+      "baseline_verdict": "中",
+      "post_result_ruling": null,
+      "excess_pp": -2.9381,
+      "verdict": "中",
+      "trace": [
+        "excess = -2.9381 pp（total_return_adjusted）",
+        "issuance contract: ep44/forecast-contracts.json#EP44-9938 → quadrants-v2.q3-flow-out@1",
+        "baseline: threshold（underperform）→ 中"
+      ]
+    },
+    {
+      "call_id": "EP44-8028",
+      "code": "8028",
+      "name": "昇陽半導體",
+      "quadrant": 3,
+      "issuance_profile": "quadrants-v2.q3-flow-out@1",
+      "profile": "quadrants-v2.q3-flow-out@1",
+      "baseline_verdict": "平手",
+      "post_result_ruling": null,
+      "excess_pp": -0.1074,
+      "verdict": "平手",
+      "trace": [
+        "excess = -0.1074 pp（total_return_adjusted）",
+        "issuance contract: ep44/forecast-contracts.json#EP44-8028 → quadrants-v2.q3-flow-out@1",
+        "baseline: threshold（underperform）→ 平手"
+      ]
+    },
+    {
+      "call_id": "EP44-5434",
+      "code": "5434",
+      "name": "崇越",
+      "quadrant": 4,
+      "issuance_profile": "quadrants-v2.q4-divergence-avoid@1",
+      "profile": "quadrants-v2.q4-divergence-avoid@2",
+      "baseline_verdict": "平手",
+      "post_result_ruling": "EP46-OWNER-EP44-Q4-NO-TIE-01",
+      "excess_pp": 0.7581,
+      "verdict": "中",
+      "trace": [
+        "excess = 0.7581 pp（total_return_adjusted）",
+        "issuance contract: ep44/forecast-contracts.json#EP44-5434 → quadrants-v2.q4-divergence-avoid@1",
+        "baseline: threshold（underperform）→ 平手",
+        "⚠ post-result owner ruling EP46-OWNER-EP44-Q4-NO-TIE-01（2026-08-14；非事前 issuance 尺）",
+        "effective quadrants-v2.q4-divergence-avoid@2: threshold（risk_reward_no_position · no-tie）→ 中",
+        "effect disclosure: 平手 → 中（favorable）"
+      ]
+    },
+    {
+      "call_id": "EP44-4551",
+      "code": "4551",
+      "name": "智伸科",
+      "quadrant": 4,
+      "issuance_profile": "quadrants-v2.q4-divergence-avoid@1",
+      "profile": "quadrants-v2.q4-divergence-avoid@2",
+      "baseline_verdict": "中",
+      "post_result_ruling": "EP46-OWNER-EP44-Q4-NO-TIE-01",
+      "excess_pp": -6.9343,
+      "verdict": "中",
+      "trace": [
+        "excess = -6.9343 pp（total_return_adjusted）",
+        "issuance contract: ep44/forecast-contracts.json#EP44-4551 → quadrants-v2.q4-divergence-avoid@1",
+        "baseline: threshold（underperform）→ 中",
+        "⚠ post-result owner ruling EP46-OWNER-EP44-Q4-NO-TIE-01（2026-08-14；非事前 issuance 尺）",
+        "effective quadrants-v2.q4-divergence-avoid@2: threshold（risk_reward_no_position · no-tie）→ 中",
+        "effect disclosure: 中 → 中（unchanged）"
+      ]
+    }
+  ]
+}

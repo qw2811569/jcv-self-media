@@ -26,7 +26,12 @@ test('一路跑到沒有可跑的 step 為止，並回報跑了哪些、為什�
     'collect-sector-board': { sectorBoard: 'canonical' },
   })
   const result = runSlot(
-    { slot: 'wed', marketPack: 'absent', sectorBoard: 'absent', weeklyScorecard: 'absent' },
+    {
+      requiredArtifactIds: ['marketPack', 'sectorBoard', 'weeklyScorecard'],
+      marketPack: 'absent',
+      sectorBoard: 'absent',
+      weeklyScorecard: 'absent',
+    },
     { exec: executor.exec }
   )
   assert.equal(result.status, 'EXHAUSTED')
@@ -43,7 +48,12 @@ test('一路跑到沒有可跑的 step 為止，並回報跑了哪些、為什�
 test('上游 gate 紅時該線不跑，其餘照跑後正常結束', () => {
   const executor = fakeExecutor({ 'collect-weekly-scorecard': { weeklyScorecard: 'canonical' } })
   const result = runSlot(
-    { slot: 'wed', marketPack: 'draft', sectorBoard: 'absent', weeklyScorecard: 'absent' },
+    {
+      requiredArtifactIds: ['marketPack', 'sectorBoard', 'weeklyScorecard'],
+      marketPack: 'draft',
+      sectorBoard: 'absent',
+      weeklyScorecard: 'absent',
+    },
     { exec: executor.exec, gateResults: { 'check-market-pack': 'fail' } }
   )
   assert.equal(result.status, 'EXHAUSTED')

@@ -1,14 +1,17 @@
 #!/usr/bin/env node
 import assert from 'node:assert/strict'
+import crypto from 'node:crypto'
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import test from 'node:test'
 
 import {
+  assertDisclosureEvidence,
   assertLedgerMatchesCard,
   parseCardMarkers,
   parseDisclosureLedger,
+  resolveDisclosedMarkers,
   resolveMarkers,
 } from './disclosure-ledger.mjs'
 
@@ -16,7 +19,7 @@ const libDir = path.dirname(fileURLToPath(import.meta.url))
 const podcastDir = path.dirname(path.dirname(libDir))
 
 function ledger(events, states = ['持倉', '已下車']) {
-  return { schema_version: 1, states, events }
+  return { schema_version: 2, states, events }
 }
 
 function event(overrides = {}) {
@@ -30,6 +33,9 @@ function event(overrides = {}) {
     ...overrides,
   }
 }
+
+const PRIOR_CARD_HTML = '<section class="grp"><div class="tr" data-code="3231"><div class="stock"><div class="stock-main"><span class="code">3231</span><span class="marker exit">已下車</span></div></div><div class="metrics"></div></div></section>'
+const PRIOR_CARD_SHA256 = crypto.createHash('sha256').update(PRIOR_CARD_HTML).digest('hex')
 
 // ---- T1 解析規則 --------------------------------------------------------
 
@@ -68,6 +74,81 @@ test('沒有任何事件的股票不出現在結果裡（不是空字串，是�
   assert.equal(markers.get('9999'), undefined)
 })
 
+test('既有事件未填 disclosed_at 時，知悉日預設為 effective_date', () => {
+  const events = parseDisclosureLedger(ledger([event({ effective_date: '2026-06-30' })]))
+  assert.equal(events[0].disclosed_at, '2026-06-30')
+  assert.equal(events[0].recorded_at, '2026-06-30')
+})
+
+function delayedWistronEvents() {
+  return parseDisclosureLedger(ledger([
+    event({ code: '3231', name: '緯創', state: '持倉', effective_date: '2026-06-30' }),
+    event({
+      code: '3231', name: '緯創', state: '已下車', effective_date: '2026-07-28',
+      episode: 'EP41', source: 'legacy event',
+    }),
+    event({
+      event_id: '3231-exit-2026-07-24-correction',
+      code: '3231', name: '緯創', state: '已下車', effective_date: '2026-07-24',
+      disclosed_at: '2026-07-28', recorded_at: '2026-08-05', episode: 'EP43',
+      source: '奎叔補述',
+      supersedes: {
+        code: '3231', state: '已下車', effective_date: '2026-07-28', episode: 'EP41',
+      },
+      evidence: [
+        {
+          type: 'host_statement', observed_at: '2026-08-05',
+          quote: '我是那天上車沒錯，是在7/24先下車過，我忘記說而已',
+        },
+        {
+          type: 'prior_card', observed_at: '2026-07-28', card_date: '2026-07-28',
+          path: 'ep41/EP41-每週對帳單-2026-07-28.html',
+          sha256: PRIOR_CARD_SHA256,
+        },
+      ],
+    }),
+    event({
+      event_id: '3231-reentry-2026-07-28',
+      code: '3231', name: '緯創', state: '持倉', effective_date: '2026-07-28',
+      disclosed_at: '2026-08-05', recorded_at: '2026-08-05', episode: 'EP43',
+      source: '奎叔告知',
+      evidence: [{ type: 'host_statement', observed_at: '2026-08-05', quote: '緯創我又上車囉' }],
+    }),
+  ]))
+}
+
+// §Z.3 mutation witness（合法側）：舊實作只走 effective_date，會把 EP41 錯判為持倉而 throw。
+test('合法 fixture：延遲知悉不誤報舊卡，事實軸仍解析成 7/28 再進場', () => {
+  const events = delayedWistronEvents()
+  assert.equal(resolveMarkers(events, '2026-07-28').get('3231'), '持倉')
+  assert.equal(resolveDisclosedMarkers(events, '2026-07-28').get('3231'), '已下車')
+  assert.doesNotThrow(() => assertLedgerMatchesCard(events, {
+    cardDate: '2026-07-28', cardName: 'EP41.html', markers: new Map([['3231', '已下車']]),
+  }))
+})
+
+test('行情截止日與製卡日分開：8/4 卡可納入 8/5 才知悉、但 7/28 已生效的買回', () => {
+  const events = delayedWistronEvents()
+  assert.doesNotThrow(() => assertLedgerMatchesCard(events, {
+    cardDate: '2026-08-04',
+    disclosedBy: '2026-08-05',
+    cardName: 'EP43.html',
+    markers: new Map([['3231', '持倉']]),
+  }))
+})
+
+// §Z.3 mutation witness（違規側）：若有人把 EP41 手改成持倉，舊 effective-only gate 反而會放行；
+// 新 gate 必須用當時已知軸看見「已下車」並擋住。
+test('違規 fixture：手改舊卡再把新事件設晚知悉，仍會被 witness gate 擋住', () => {
+  const events = delayedWistronEvents()
+  assert.throws(
+    () => assertLedgerMatchesCard(events, {
+      cardDate: '2026-07-28', cardName: 'EP41-hand-edited.html', markers: new Map([['3231', '持倉']]),
+    }),
+    /3231：ledger=已下車／EP41-hand-edited\.html=持倉/
+  )
+})
+
 // ---- T2 schema 驗證 -----------------------------------------------------
 
 for (const field of ['code', 'state', 'effective_date', 'episode', 'source']) {
@@ -91,6 +172,67 @@ test('code 不是四位數字要 throw', () => {
 
 test('生效日不是 ISO 日期要 throw', () => {
   assert.throws(() => parseDisclosureLedger(ledger([event({ effective_date: '2026/07/28' })])), /effective_date/)
+})
+
+test('時間軸必須 effective_date <= disclosed_at <= recorded_at', () => {
+  assert.throws(
+    () => parseDisclosureLedger(ledger([event({
+      effective_date: '2026-07-28', disclosed_at: '2026-07-27', recorded_at: '2026-08-05',
+    })])),
+    /effective_date.*disclosed_at.*recorded_at/
+  )
+  assert.throws(
+    () => parseDisclosureLedger(ledger([event({
+      effective_date: '2026-07-28', disclosed_at: '2026-08-06', recorded_at: '2026-08-05',
+    })])),
+    /effective_date.*disclosed_at.*recorded_at/
+  )
+})
+
+test('延遲知悉必附同 recorded_at 的奎叔逐字證據', () => {
+  assert.throws(
+    () => parseDisclosureLedger(ledger([event({
+      effective_date: '2026-07-28', disclosed_at: '2026-08-05', recorded_at: '2026-08-05',
+    })])),
+    /延遲知悉.*host_statement/
+  )
+})
+
+test('回填早於 recorded_at 的知悉日，必附同日 prior_card witness', () => {
+  assert.throws(
+    () => parseDisclosureLedger(ledger([event({
+      effective_date: '2026-07-24', disclosed_at: '2026-07-28', recorded_at: '2026-08-05',
+      evidence: [{
+        type: 'host_statement', observed_at: '2026-08-05',
+        quote: '我是那天上車沒錯，是在7/24先下車過，我忘記說而已',
+      }],
+    })])),
+    /回填知悉日.*prior_card/
+  )
+})
+
+test('supersedes 必須唯一命中前面的同 code/state 事件', () => {
+  assert.throws(
+    () => parseDisclosureLedger(ledger([
+      event({ code: '3231', state: '已下車', effective_date: '2026-07-28', episode: 'EP41' }),
+      event({
+        code: '3231', state: '持倉', effective_date: '2026-07-28', episode: 'EP43',
+        supersedes: { code: '3231', state: '已下車', effective_date: '2026-07-28', episode: 'EP41' },
+      }),
+    ])),
+    /supersedes.*code\/state/
+  )
+})
+
+test('prior_card evidence 必須真的在該卡找到同檔同狀態', () => {
+  const events = delayedWistronEvents()
+  assert.doesNotThrow(() => assertDisclosureEvidence(events, () => PRIOR_CARD_HTML))
+  assert.throws(
+    () => assertDisclosureEvidence(events, () =>
+      `<section class="grp">${ROW('3231', '<span class="marker hold">持倉</span>')}</section>`
+    ),
+    /prior_card witness.*SHA-256 不符/
+  )
 })
 
 test('events 空陣列要 throw（空 ledger 不算通過）', () => {

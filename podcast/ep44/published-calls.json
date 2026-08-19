@@ -1,40 +1,65 @@
 {
   "episode": "EP44",
-  "issued_at": "2026-08-07",
+  "issued_at": "2026-08-08",
   "card_source": "ep44/下週族群風向/EP44-下週族群風向.html",
-  "card_html_sha256": "f77aba90c4aa236d96edd89e8e0f0f8592ddb9922a8a4fee9c6c9f66c34c3a20",
+  "card_html_sha256": "7a44feab951e441b336353864f38e87b517386dc304cc09ec4312a6c16076bc1",
   "forecast_role_policy": "quadrants-v2",
-  "scoring_basis": "計分母體＝卡④四象限點名個股（§2.2.6 · 2026-07-25 R14 收窄：卡③籌碼矩陣＝回顧不計分）",
-  "benchmark": "個股除權息還原總報酬，扣同窗 TAIEX（FMTQIK 價指數）",
+  "scoring_basis": "計分母體＝四象限排行頁點名個股；evidence 頁只補同一母體的依據、不新增點名（§2.2.6 · 卡③籌碼矩陣＝回顧不計分）",
+  "benchmark": "個股除權息還原總報酬，扣同窗 TAIEX 發行量加權股價報酬指數（TWSE MI_INDEX type=IND）",
   "window": {
     "start": "2026-08-10",
     "end": "2026-08-14",
     "source": "卡④觀察週"
   },
   "reveal_episode": null,
-  "published_at": null,
-  "published_urls": [],
-  "published_versions": [],
+  "published_at": "2026-08-14 05:31:31",
+  "published_urls": [
+    "https://www.instagram.com/p/Db0-hjpo0ld/"
+  ],
+  "published_versions": [
+    {
+      "version": 1,
+      "published_at": "2026-08-14 05:31:31",
+      "url": "https://www.instagram.com/p/Db0-hjpo0ld/",
+      "card_html_sha256": "7a44feab951e441b336353864f38e87b517386dc304cc09ec4312a6c16076bc1",
+      "calls": [
+        "2603",
+        "2610",
+        "3017",
+        "3081",
+        "9938",
+        "8028",
+        "5434",
+        "4551"
+      ],
+      "correction": null,
+      "proof": {
+        "type": "url_claimed",
+        "note": "有網址但尚未 readback 驗證。跑 tools/verify-publication.mjs 才會升為 url_verified。",
+        "verified_at": null
+      }
+    }
+  ],
   "assets": [
     {
       "file": "EP44-下週族群風向-01-封面.png",
-      "sha256": "2eecbcc0a1c8d0e4cf3ef0f794b37219d7bc3c6628a423c9df3fff8a1ae43e43",
-      "bytes": 163346
+      "sha256": "a4c8c5a1396501f77c2c9f846a1137e59b71154873adb287f71a1efcaca53ec6",
+      "bytes": 170731
     },
     {
       "file": "EP44-下週族群風向-02-上週開獎.png",
-      "sha256": "a95a60d24abefafdfc21449dc267b270734e19cc79ffe25b680038af2e43eaac",
-      "bytes": 336269
+      "sha256": "8363bc5158035a0509d91baa1310108c728581fd7bda12d1733488507dc73e79",
+      "bytes": 471933
     },
     {
       "file": "EP44-下週族群風向-03-籌碼矩陣.png",
-      "sha256": "ee80ab366b495d96bd5a185b8bd2c0082291eb257b2f79a50519cde987c2208b",
-      "bytes": 338823
+      "sha256": "5e1cbe5c1ce3a1162b7b75430a2abec806da72f377dee3266f4d2d94dd762b13",
+      "bytes": 319424
     },
     {
       "file": "EP44-下週族群風向-04-排行.png",
-      "sha256": "78005f0ea4cf1ee4552e6c40fa0d080f655fe5bc7d84236fa325c68091e0e1bb",
-      "bytes": 465518
+      "sha256": "267d938472d8b072bf1916b386de0834adb0ef63dec08ae54bc0478c66b8e718",
+      "bytes": 423563
     }
   ],
   "calls": [
@@ -46,7 +71,7 @@
       "quadrant": 1,
       "slot": "偷偷埋伏 · 最值錢",
       "price_at_issue": "+1.7%",
-      "signal": "外資 +5,795／投信 +556；週 +1.72%、超額 −0.85 Beta 0.165／波動 28.8%；低市場共振但會動 殖利率 7.71% ，買盤可能含賺息成分",
+      "signal": "外資 +5,795 張 、投信 +556 張",
       "scored": true,
       "attribution": {
         "q": 0.095709,
@@ -69,7 +94,7 @@
       "quadrant": 1,
       "slot": "偷偷埋伏 · 最值錢",
       "price_at_issue": "+0.4%",
-      "signal": "外資 +35,915／投信 +6,151；週 +0.45%、超額 −2.12 上週 123,516 → 本週 42,066 張 ，只剩 34% 外 +6,171／投 +6,997；雙買未翻轉 收 22.5 &gt; 22.4，MA20 21.505；Beta 0.299／波動 2",
+      "signal": "外資 +35,915 張 、投信 +6,151 張 ；上週 123,516 → 本週 42,066 張",
       "scored": true,
       "attribution": {
         "q": 0.192839,
@@ -92,7 +117,7 @@
       "quadrant": 2,
       "slot": "已發動 · 追高別上",
       "price_at_issue": "+20.0%",
-      "signal": "外資 +4,196／投信 +3,058；週 +20.04%、超額 +17.48 外資 −240 翻賣 收 2,785、距高 2,965 回落 6.1% Beta 1.081／波動 61.4%／一年 +268.9%",
+      "signal": "外資 +4,196 張 、投信 +3,058 張",
       "scored": true,
       "attribution": {
         "q": 0.518841,
@@ -115,7 +140,7 @@
       "quadrant": 2,
       "slot": "已發動 · 追高別上",
       "price_at_issue": "+41.4%",
-      "signal": "外資 +798／投信 +609；週 +41.41%、超額 +30.96 外資 −336 翻賣 ；外資 3/5 日賣 收 2,305、距高 2,555 回落 9.8% 外資 +1,116；Beta 1.001／波動 84.2%／一年 +599.5%",
+      "signal": "外資 +798 張 、投信 +609 張",
       "scored": true,
       "attribution": {
         "q": 0.243724,
@@ -128,6 +153,98 @@
         "excess_pct_points": 30.964011,
         "avg_daily_volume_lots": 2500.643,
         "industry": "通信網路"
+      }
+    },
+    {
+      "call_id": "EP44-9938",
+      "code": "9938",
+      "name": "百和",
+      "card_role": "quadrants",
+      "quadrant": 3,
+      "slot": "流出要避",
+      "price_at_issue": "−1.1%",
+      "signal": "外資 −1,905 張 、投信 −1,529 張",
+      "scored": true,
+      "attribution": {
+        "q": -0.999422,
+        "foreign_lots": -1905.346,
+        "trust_lots": -1529.397,
+        "recent2_foreign": -604.346,
+        "recent2_trust": -759,
+        "price_state": "latent",
+        "raw_return_pct": -7.675439,
+        "excess_pct_points": -3.661812,
+        "avg_daily_volume_lots": 1906.448,
+        "industry": "其他"
+      }
+    },
+    {
+      "call_id": "EP44-8028",
+      "code": "8028",
+      "name": "昇陽半導體",
+      "card_role": "quadrants",
+      "quadrant": 3,
+      "slot": "流出要避",
+      "price_at_issue": "+3.7%",
+      "signal": "外資 −4,074 張 、投信 −912 張",
+      "scored": true,
+      "attribution": {
+        "q": -1.303372,
+        "foreign_lots": -4073.92,
+        "trust_lots": -912,
+        "recent2_foreign": -4191.304,
+        "recent2_trust": -812,
+        "price_state": "building",
+        "raw_return_pct": 3.673469,
+        "excess_pct_points": 1.108148,
+        "avg_daily_volume_lots": 3125.678,
+        "industry": "半導體"
+      }
+    },
+    {
+      "call_id": "EP44-5434",
+      "code": "5434",
+      "name": "崇越",
+      "card_role": "quadrants",
+      "quadrant": 4,
+      "slot": "看戲別當佈局",
+      "price_at_issue": "−0.2%",
+      "signal": "外資 +1,118 張 、投信 −1,556 張",
+      "scored": true,
+      "attribution": {
+        "q": -1.448454,
+        "foreign_lots": 1118.439,
+        "trust_lots": -1555.903,
+        "recent2_foreign": 197.049,
+        "recent2_trust": -637.19,
+        "price_state": "latent",
+        "raw_return_pct": -0.2,
+        "excess_pct_points": -2.765321,
+        "avg_daily_volume_lots": 1074.182,
+        "industry": "電子通路"
+      }
+    },
+    {
+      "call_id": "EP44-4551",
+      "code": "4551",
+      "name": "智伸科",
+      "card_role": "quadrants",
+      "quadrant": 4,
+      "slot": "看戲別當佈局",
+      "price_at_issue": "+2.8%",
+      "signal": "外資 −957 張 、投信 +339 張",
+      "scored": true,
+      "attribution": {
+        "q": -1.124688,
+        "foreign_lots": -956.779,
+        "trust_lots": 339,
+        "recent2_foreign": -684.758,
+        "recent2_trust": 334,
+        "price_state": "latent",
+        "raw_return_pct": 2.760736,
+        "excess_pct_points": 0.195415,
+        "avg_daily_volume_lots": 850.706,
+        "industry": "汽車"
       }
     }
   ],
@@ -168,5 +285,15 @@
       "scored": false,
       "note": "卡③籌碼矩陣＝回顧已發生法人籌碼，不是下週承諾（§2.2.6 R14）"
     }
+  ],
+  "scored_population_union": [
+    "2603",
+    "2610",
+    "3017",
+    "3081",
+    "9938",
+    "8028",
+    "5434",
+    "4551"
   ]
 }

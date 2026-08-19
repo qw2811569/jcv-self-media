@@ -1,0 +1,1246 @@
+import { createHash } from 'node:crypto'
+import {
+  closeSync,
+  existsSync,
+  fsyncSync,
+  mkdirSync,
+  openSync,
+  readFileSync,
+  readdirSync,
+  realpathSync,
+  renameSync,
+  statSync,
+  unlinkSync,
+  writeFileSync,
+} from 'node:fs'
+import { dirname, isAbsolute, relative, resolve } from 'node:path'
+
+import {
+  EXPERIMENT_ID,
+  INDEX_VERSION,
+  OUTCOME_VERSION,
+  COVERAGE_DEADLINE_DAYS_AFTER_WINDOW,
+  COVERAGE_MAX_ATTEMPTS,
+  EvaluationContractError,
+  adaptUnionReceipt,
+  appendEvaluationRow,
+  buildReport,
+  deriveUnionReturnSource,
+  expectedCoverageFailureTerminal,
+  loadAuthority,
+  readLedger,
+  rebuildRowsFromAuthority,
+  sha256Object,
+  sha256Text,
+  stableJson,
+  validateCoverageFailureRecord,
+  validateReport,
+  verifyLedgerAgainstAuthority,
+} from './strategy-evaluation.mjs'
+import { fetchOfficial } from './market-fetch.mjs'
+import { loadEpisodeContract } from './episode-contract.mjs'
+import {
+  canonicalSha256,
+  verifySelectionPreflightReceipt,
+} from '../preflight-new-call.mjs'
+
+export const CACHE_VERSION = 'strategy-canonical-issuance-cache-v1'
+export const DISCOVERY_VERSION = 'canonical-selection-finalization-discovery-v1'
+export const FAILURE_VERSION = 'strategy-outcome-coverage-failure-v1'
+export const MARKET_SOURCE_VERSION = 'strategy-union-return-source-v2'
+export const MAX_COLLECTION_ATTEMPTS = COVERAGE_MAX_ATTEMPTS
+export const DEADLINE_DAYS_AFTER_WINDOW = COVERAGE_DEADLINE_DAYS_AFTER_WINDOW
+export const FAILURE_REASONS = Object.freeze([
+  'SOURCE_FETCH_FAILED',
+  'BASELINE_MISSING',
+  'WINDOW_END_MISSING',
+  'STOCK_COVERAGE_INCOMPLETE',
+  'BENCHMARK_COVERAGE_INCOMPLETE',
+  'CORPORATE_ACTION_UNVERIFIED',
+])
+
+export class EvaluationRetryPendingError extends EvaluationContractError {}
+
+const HEX64 = /^[0-9a-f]{64}$/
+const EPISODE = /^ep([1-9]\d*)$/
+const LEGACY_EP46_SELECTION_WEEK_END = '2026-08-14'
+const LEGACY_EP46_RECEIPT_SHA256 = 'b53f05c7bafa736af2cd4d78c35164d80e7b992b4bb729bf93273295ce0611aa'
+const LEGACY_EP46_OWNER_DECISION_SHA256 = '2c876948dc89389f6b639f6358690b367e80da39a99166b30adec2f98fb70c01'
+
+function fail(message) {
+  throw new EvaluationContractError(message)
+}
+
+function assertExactKeys(value, expected, label) {
+  if (!value || typeof value !== 'object' || Array.isArray(value)) fail(`${label} 必須是 object`)
+  const actual = Object.keys(value).sort()
+  const wanted = [...expected].sort()
+  if (stableJson(actual) !== stableJson(wanted)) {
+    const extras = actual.filter((key) => !wanted.includes(key))
+    const missing = wanted.filter((key) => !actual.includes(key))
+    fail(`${label} 必須 closed schema：extras=${extras.join(',') || 'none'} missing=${missing.join(',') || 'none'}`)
+  }
+}
+
+function readJson(path, label) {
+  try {
+    return JSON.parse(readFileSync(path, 'utf8'))
+  } catch (error) {
+    fail(`${label} 無法讀取/解析：${error.message}`)
+  }
+}
+
+function shaFile(path) {
+  return sha256Text(readFileSync(path, 'utf8'))
+}
+
+function dateAdd(date, days) {
+  const value = new Date(`${date}T00:00:00Z`)
+  if (Number.isNaN(value.getTime())) fail(`非法日期：${date}`)
+  value.setUTCDate(value.getUTCDate() + days)
+  return value.toISOString().slice(0, 10)
+}
+
+function assertIsoDate(date, label) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date ?? '')) fail(`${label} 必須是 YYYY-MM-DD`)
+  const parsed = new Date(`${date}T00:00:00Z`)
+  if (Number.isNaN(parsed.getTime()) || parsed.toISOString().slice(0, 10) !== date) fail(`${label} 不是有效日期`)
+}
+
+function weekdayLabel(date) {
+  const weekday = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][new Date(`${date}T00:00:00Z`).getUTCDay()]
+  return `${date}(${weekday})`
+}
+
+function refFrom(cachePath, path) {
+  return { path: relative(dirname(cachePath), path), sha256: shaFile(path) }
+}
+
+function assertRealFileContained(root, path, label) {
+  let rootReal
+  let pathReal
+  try {
+    rootReal = realpathSync(root)
+    pathReal = realpathSync(path)
+  } catch (error) {
+    fail(`${label} realpath 無法解析：${error.message}`)
+  }
+  const rel = relative(rootReal, pathReal)
+  if (rel === '' || rel.startsWith('..') || isAbsolute(rel)) {
+    fail(`${label} realpath 逃出 canonical root`)
+  }
+  if (!statSync(pathReal).isFile()) fail(`${label} 必須是 regular file`)
+  return pathReal
+}
+
+function assertRealDirectoryContained(root, path, label) {
+  let rootReal
+  let pathReal
+  try {
+    rootReal = realpathSync(root)
+    pathReal = realpathSync(path)
+  } catch (error) {
+    fail(`${label} realpath 無法解析：${error.message}`)
+  }
+  const rel = relative(rootReal, pathReal)
+  if (rel === '' || rel.startsWith('..') || isAbsolute(rel)) {
+    fail(`${label} realpath 逃出 canonical root`)
+  }
+  if (!statSync(pathReal).isDirectory()) fail(`${label} 必須是 directory`)
+  return pathReal
+}
+
+function expectedEpisodeContractDeclaration(contract) {
+  const payload = {
+    contract_version: 'episode-slot-contract-v1',
+    episode: contract.episodeArg,
+    slot_type: contract.slotType,
+    registry_entry: contract.registry,
+    type_snapshot: contract.type,
+    source_hashes: {
+      episode_registry: contract.sources.episodeRegistry.sha256,
+      episode_types: contract.sources.episodeTypes.sha256,
+    },
+  }
+  return { ...payload, snapshot_sha256: canonicalSha256(payload) }
+}
+
+function canonicalSelectionSlotDate(contract) {
+  if (contract.slotType !== 'fri') fail(`${contract.episodeArg} 不是 canonical Friday slot`)
+  const originalSlot = contract.registry.exception?.original_slot
+  const expected = originalSlot
+    ? String(originalSlot).match(/\d{4}-\d{2}-\d{2}/)?.[0]
+    : contract.registry.air_date
+  assertIsoDate(expected, `${contract.episodeArg} canonical selection slot`)
+  if (new Date(`${expected}T00:00:00Z`).getUTCDay() !== 5) {
+    fail(`${contract.episodeArg} canonical original Friday slot 不是 calendar Friday`)
+  }
+  return expected
+}
+
+function assertFinalization({
+  episodeKey,
+  contract,
+  episodeDir,
+  scanPath,
+  receiptPath,
+  finalizationPath,
+}) {
+  assertRealFileContained(episodeDir, scanPath, `${episodeKey} final scan`)
+  assertRealFileContained(episodeDir, receiptPath, `${episodeKey} receipt`)
+  assertRealFileContained(episodeDir, finalizationPath, `${episodeKey} finalization`)
+  const marker = readJson(finalizationPath, `${episodeKey} selection finalization`)
+  const scan = readJson(scanPath, `${episodeKey} scan`)
+  const receipt = readJson(receiptPath, `${episodeKey} receipt`)
+  const episodeNumber = Number(episodeKey.match(EPISODE)?.[1])
+  const modern = Object.hasOwn(receipt, 'selection_slot_date')
+  const modernMarker = modern
+    || Object.hasOwn(marker, 'first_pass_sha256')
+    || Object.hasOwn(marker, 'selection_slot_date')
+    || Object.hasOwn(marker, 'market_as_of_date')
+  assertExactKeys(marker, modernMarker
+    ? [
+        'contract_version', 'episode', 'week_start', 'selection_week_end',
+        'selection_slot_date', 'market_as_of_date', 'price_start', 'scan_sha256',
+        'receipt_sha256', 'first_pass_sha256', 'completed_at',
+      ]
+    : [
+        'contract_version', 'episode', 'week_start', 'selection_week_end',
+        'price_start', 'scan_sha256', 'receipt_sha256', 'completed_at',
+      ], `${episodeKey} finalization marker`)
+  const firstPassPath = modern
+    ? resolve(episodeDir, String(receipt.first_pass_snapshot_path ?? ''))
+    : null
+  const canonicalSlotDate = canonicalSelectionSlotDate(contract)
+  const expectedEpisodeContract = modern
+    ? expectedEpisodeContractDeclaration(contract)
+    : null
+  if (
+    marker.contract_version !== 'selected-prefix-finalization-v1'
+    || marker.episode !== episodeKey
+    || marker.selection_week_end !== scan.metadata?.selection_week_end
+    || marker.scan_sha256 !== shaFile(scanPath)
+    || marker.receipt_sha256 !== shaFile(receiptPath)
+    || scan.selection_preflight?.gate !== 'PASS'
+    || stableJson(scan.selection_preflight) !== stableJson(receipt)
+    || String(scan.metadata?.episode) !== String(episodeNumber)
+    || marker.selection_week_end !== canonicalSlotDate
+    || (modern
+      ? (
+          receipt.selection_slot_date !== canonicalSlotDate
+          || receipt.as_of_date !== receipt.market_as_of_date
+          || receipt.end_date_exclusive !== dateAdd(receipt.market_as_of_date, 1)
+          || marker.selection_slot_date !== canonicalSlotDate
+          || marker.market_as_of_date !== receipt.market_as_of_date
+          || scan.metadata?.selection_week_end !== canonicalSlotDate
+          || scan.metadata?.selection_slot_date !== canonicalSlotDate
+          || scan.metadata?.market_as_of_date !== receipt.market_as_of_date
+          || receipt.first_pass_snapshot_path !== 'selection-first-pass.json'
+          || !existsSync(firstPassPath)
+          || marker.first_pass_sha256 !== shaFile(firstPassPath)
+          || receipt.scan_sha256 !== shaFile(firstPassPath)
+          || receipt.source_hashes?.first_pass_scan !== shaFile(firstPassPath)
+          || stableJson(scan.episode_contract) !== stableJson(expectedEpisodeContract)
+          || receipt.source_hashes?.episode_contract !== expectedEpisodeContract.snapshot_sha256
+          || stableJson(scan.selection_experiment ?? null) !== stableJson(receipt.selection_experiment ?? null)
+        )
+      : (
+          receipt.as_of_date !== marker.selection_week_end
+          || receipt.end_date_exclusive !== dateAdd(marker.selection_week_end, 1)
+        ))
+  ) fail(`${episodeKey} finalization/scan/receipt 不是 successful exact finalization`)
+  if (contract.episode !== episodeNumber || contract.slotType !== 'fri') {
+    fail(`${episodeKey} registry identity/slot 與 finalization 不一致`)
+  }
+  if (modern) {
+    assertRealFileContained(episodeDir, firstPassPath, `${episodeKey} immutable first-pass`)
+    const firstPassRaw = readFileSync(firstPassPath, 'utf8')
+    let firstPass
+    try {
+      firstPass = JSON.parse(firstPassRaw)
+    } catch (error) {
+      fail(`${episodeKey} immutable first-pass 無法解析：${error.message}`)
+    }
+    if (stableJson(firstPass.episode_contract) !== stableJson(expectedEpisodeContract)) {
+      fail(`${episodeKey} immutable first-pass 未綁 canonical episode contract bytes`)
+    }
+    try {
+      verifySelectionPreflightReceipt({ scan: firstPass, scanRaw: firstPassRaw, receipt })
+    } catch (error) {
+      fail(`${episodeKey} immutable first-pass/raw replay FAIL：${error.message}`)
+    }
+  }
+  return { marker, scan, receipt, firstPassPath }
+}
+
+function legacyOwnerAuthority({ podcastDir, cachePath, episodeKey, selectionWeekEnd, scan, receipt, receiptSha256 }) {
+  if (receipt.ep46_excluded_from_validation !== true) return null
+  if (
+    episodeKey !== 'ep46'
+    || selectionWeekEnd !== LEGACY_EP46_SELECTION_WEEK_END
+    || receiptSha256 !== LEGACY_EP46_RECEIPT_SHA256
+  ) {
+    fail('validation exclusion 只允許已裁定 EP46/2026-08-14；future boolean 不得自我授權')
+  }
+  const adoption = scan.selection_policy?.adoption
+  if (
+    Number(adoption?.owner_override_episode) !== 46
+    || adoption?.owner_override_stage !== 'pre_publication'
+    || adoption?.owner_override_counts_toward_validation !== false
+    || adoption?.paired_outcome_n_at_adoption !== 0
+    || adoption?.superiority_claim !== false
+  ) fail('EP46 exclusion 未綁 owner adoption authority')
+  if (Object.hasOwn(receipt, 'owner_override_exclusion')) {
+    const expected = {
+      episode: 'EP46',
+      owner_override_episode: 'EP46',
+      owner_override_counts_toward_validation: false,
+      excluded: true,
+    }
+    if (stableJson(receipt.owner_override_exclusion) !== stableJson(expected)) {
+      fail('EP46 exclusion receipt owner authority snapshot 不一致')
+    }
+  }
+  const policyPath = resolve(String(scan.metadata?.selection_policy_path ?? ''))
+  assertRealFileContained(resolve(podcastDir, 'data'), policyPath, 'EP46 legacy selection policy')
+  if (!existsSync(policyPath) || shaFile(policyPath) !== scan.selection_policy_hash) {
+    fail('EP46 exclusion selection policy bytes/hash 不一致')
+  }
+  const decisionPath = resolve(podcastDir, '../../decisions/2026-08-15-biaotai-selection-a2-provisional.md')
+  if (!existsSync(decisionPath)) fail('EP46 exclusion 缺 canonical owner decision')
+  if (shaFile(decisionPath) !== LEGACY_EP46_OWNER_DECISION_SHA256) {
+    fail('EP46 owner decision bytes 未命中已裁定 immutable SHA-256')
+  }
+  const decision = readFileSync(decisionPath, 'utf8')
+  if (!/EP46/.test(decision) || !/week_void/.test(decision) || !/owner/i.test(decision)) {
+    fail('EP46 owner decision 缺 episode/week_void/owner authority 語意')
+  }
+  return {
+    kind: 'legacy_ep46_prepublication_owner_override',
+    episode: episodeKey,
+    selection_week_end: selectionWeekEnd,
+    receipt_sha256: receiptSha256,
+    policy: refFrom(cachePath, policyPath),
+    decision: refFrom(cachePath, decisionPath),
+  }
+}
+
+export function canonicalEvaluationPaths(podcastDir) {
+  const root = resolve(podcastDir, 'data/strategy-evaluation')
+  return {
+    root,
+    cache: resolve(root, 'issuance-cache.json'),
+    index: resolve(root, 'issuance-index.json'),
+    ledger: resolve(root, 'strategy-evaluation-ledger.jsonl'),
+    report: resolve(root, 'strategy-evaluation-report.json'),
+    outcomes: resolve(root, 'outcomes'),
+    sources: resolve(root, 'sources'),
+    failures: resolve(root, 'failures'),
+    collectors: resolve(root, 'collectors'),
+    lock: resolve(root, '.loop.lock'),
+  }
+}
+
+export function outcomePaths(paths, episodeKey, selectionWeekEnd) {
+  const stem = `${selectionWeekEnd}-${episodeKey}`
+  return {
+    outcome: resolve(paths.outcomes, `${stem}.json`),
+    source: resolve(paths.sources, `${stem}-union-total-returns.json`),
+    failure: resolve(paths.failures, `${stem}.json`),
+  }
+}
+
+export function discoverCanonicalIssuances(podcastDir) {
+  const paths = canonicalEvaluationPaths(podcastDir)
+  const registryPath = resolve(podcastDir, 'episode-registry.json')
+  const registry = readJson(registryPath, 'episode registry')
+  if (registry.schema_version !== 1 || !registry.episodes || typeof registry.episodes !== 'object') {
+    fail('episode registry schema 不合法')
+  }
+  const entries = []
+  for (const [episodeKey, record] of Object.entries(registry.episodes)) {
+    const match = episodeKey.match(EPISODE)
+    if (!match || record.slot_type !== 'fri') continue
+    let contract
+    try {
+      contract = loadEpisodeContract({ podcastDir, episodeArg: episodeKey })
+    } catch (error) {
+      fail(`${episodeKey} canonical episode contract 無法驗證：${error.message}`)
+    }
+    if (contract.slotType !== 'fri') fail(`${episodeKey} registry/episode contract slot_type 分叉`)
+    const episodeDir = resolve(podcastDir, episodeKey)
+    const scanPath = resolve(episodeDir, 'biaotai-scan.json')
+    const receiptPath = resolve(episodeDir, 'selection-preflight.json')
+    const finalizationPath = resolve(episodeDir, 'selection-finalization.json')
+    if (!existsSync(finalizationPath)) continue
+    if (!existsSync(scanPath) || !existsSync(receiptPath)) {
+      fail(`${episodeKey} canonical finalization 已存在但 scan/receipt 不完整`)
+    }
+    const { marker, scan, receipt, firstPassPath } = assertFinalization({
+      episodeKey, contract, episodeDir, scanPath, receiptPath, finalizationPath,
+    })
+    const experiment = receipt.selection_experiment
+    const ownerExclusion = legacyOwnerAuthority({
+      podcastDir,
+      cachePath: paths.cache,
+      episodeKey,
+      selectionWeekEnd: marker.selection_week_end,
+      scan,
+      receipt,
+      receiptSha256: marker.receipt_sha256,
+    })
+    if (!experiment && !ownerExclusion) {
+      if (Number(match[1]) > 46) fail(`${episodeKey} successful finalization 缺 prospective selection_experiment`)
+      continue
+    }
+    if (experiment && (
+      experiment.experiment_id !== EXPERIMENT_ID
+      || experiment.phase !== 'FROZEN'
+      || experiment.issuance_contract?.evaluation_window == null
+    )) fail(`${episodeKey} selection_experiment 尚未形成 frozen issuance`)
+    const adapted = adaptUnionReceipt(receipt, marker.selection_week_end)
+    if (experiment && adapted.legacyWeekVoid) fail(`${episodeKey} prospective experiment 不得降級成 legacy week_void`)
+    if (ownerExclusion && !adapted.legacyWeekVoid && !adapted.ownerExcluded) {
+      fail(`${episodeKey} owner exclusion discovery 與 receipt adapter 不一致`)
+    }
+    const generated = outcomePaths(paths, episodeKey, marker.selection_week_end)
+    entries.push({
+      episode: episodeKey,
+      selection_week_end: marker.selection_week_end,
+      selection_week_end_label: weekdayLabel(marker.selection_week_end),
+      evaluation_window: experiment?.issuance_contract?.evaluation_window ?? null,
+      finalization: refFrom(paths.cache, finalizationPath),
+      scan: refFrom(paths.cache, scanPath),
+      receipt: refFrom(paths.cache, receiptPath),
+      first_pass: firstPassPath ? refFrom(paths.cache, firstPassPath) : null,
+      outcome: existsSync(generated.outcome) ? refFrom(paths.cache, generated.outcome) : null,
+      owner_exclusion: ownerExclusion,
+    })
+  }
+  entries.sort((left, right) => left.selection_week_end.localeCompare(right.selection_week_end))
+  return {
+    contract_version: CACHE_VERSION,
+    experiment_id: EXPERIMENT_ID,
+    discovery: {
+      contract_version: DISCOVERY_VERSION,
+      episode_registry: refFrom(paths.cache, registryPath),
+      generated_at: null,
+    },
+    entries,
+  }
+}
+
+export function projectEvaluationIndex(cache) {
+  if (cache.contract_version !== CACHE_VERSION || cache.experiment_id !== EXPERIMENT_ID) {
+    fail('canonical issuance cache contract 不合法')
+  }
+  return {
+    contract_version: INDEX_VERSION,
+    experiment_id: EXPERIMENT_ID,
+    entries: cache.entries.map((entry) => ({
+      selection_week_end: entry.selection_week_end,
+      selection_week_end_label: entry.selection_week_end_label,
+      canonical_authority_sha256: sha256Object({
+        episode: entry.episode,
+        selection_week_end: entry.selection_week_end,
+        finalization: entry.finalization,
+        scan: entry.scan,
+        receipt: entry.receipt,
+        first_pass: entry.first_pass,
+        owner_exclusion: entry.owner_exclusion,
+      }),
+      receipt: entry.receipt,
+      outcome: entry.outcome,
+    })),
+  }
+}
+
+export function assertCacheMatchesDiscovery(podcastDir) {
+  const paths = canonicalEvaluationPaths(podcastDir)
+  const discovered = discoverCanonicalIssuances(podcastDir)
+  if (!existsSync(paths.cache)) fail('canonical issuance cache 缺失；空手填不得 PASS')
+  const cache = readJson(paths.cache, 'canonical issuance cache')
+  if (stableJson(cache) !== stableJson(discovered)) {
+    fail('issuance cache 與 episode registry/finalizations independent discovery 不一致')
+  }
+  return { paths, cache, cacheRaw: readFileSync(paths.cache, 'utf8'), discovered }
+}
+
+export function withLoopLock(paths, callback) {
+  mkdirSync(paths.root, { recursive: true })
+  let fd
+  try {
+    fd = openSync(paths.lock, 'wx', 0o600)
+  } catch (error) {
+    if (error.code === 'EEXIST') fail(`strategy evaluation loop lock 已存在：${paths.lock}`)
+    throw error
+  }
+  try {
+    return callback()
+  } finally {
+    if (fd !== undefined) closeSync(fd)
+    if (existsSync(paths.lock)) unlinkSync(paths.lock)
+  }
+}
+
+export async function withLoopLockAsync(paths, callback) {
+  mkdirSync(paths.root, { recursive: true })
+  let fd
+  try {
+    fd = openSync(paths.lock, 'wx', 0o600)
+  } catch (error) {
+    if (error.code === 'EEXIST') fail(`strategy evaluation loop lock 已存在：${paths.lock}`)
+    throw error
+  }
+  try {
+    return await callback()
+  } finally {
+    if (fd !== undefined) closeSync(fd)
+    if (existsSync(paths.lock)) unlinkSync(paths.lock)
+  }
+}
+
+export function atomicCasWrite(path, value, expectedRaw) {
+  const current = existsSync(path) ? readFileSync(path, 'utf8') : null
+  if (current !== expectedRaw) fail(`${path} CAS snapshot 漂移；拒絕覆寫`)
+  mkdirSync(dirname(path), { recursive: true })
+  const raw = `${stableJson(value)}\n`
+  const temporary = `${path}.tmp-${process.pid}`
+  writeFileSync(temporary, raw, { mode: 0o600 })
+  const fd = openSync(temporary, 'r')
+  fsyncSync(fd)
+  closeSync(fd)
+  renameSync(temporary, path)
+  const parentFd = openSync(dirname(path), 'r')
+  fsyncSync(parentFd)
+  closeSync(parentFd)
+  return raw
+}
+
+function restoreRawSnapshot(path, raw) {
+  mkdirSync(dirname(path), { recursive: true })
+  if (raw === null) {
+    if (existsSync(path)) unlinkSync(path)
+  } else {
+    const temporary = `${path}.rollback-${process.pid}`
+    writeFileSync(temporary, raw, { mode: 0o600 })
+    const fd = openSync(temporary, 'r')
+    fsyncSync(fd)
+    closeSync(fd)
+    renameSync(temporary, path)
+  }
+  const parentFd = openSync(dirname(path), 'r')
+  fsyncSync(parentFd)
+  closeSync(parentFd)
+}
+
+function transactionalCasBundle(writes, { testOnlyFailAfterCommit = null } = {}) {
+  const staged = writes.map((write, index) => ({
+    ...write,
+    raw: `${stableJson(write.value)}\n`,
+    temporary: `${write.path}.bundle-${process.pid}-${index}`,
+  }))
+  const committed = []
+  try {
+    for (const item of staged) {
+      const current = existsSync(item.path) ? readFileSync(item.path, 'utf8') : null
+      if (current !== item.expectedRaw) fail(`${item.path} bundle CAS snapshot 漂移；拒絕覆寫`)
+      mkdirSync(dirname(item.path), { recursive: true })
+      writeFileSync(item.temporary, item.raw, { mode: 0o600 })
+      const fd = openSync(item.temporary, 'r')
+      fsyncSync(fd)
+      closeSync(fd)
+    }
+    for (const item of staged) {
+      const current = existsSync(item.path) ? readFileSync(item.path, 'utf8') : null
+      if (current !== item.expectedRaw) fail(`${item.path} bundle commit 前 snapshot 漂移`)
+    }
+    for (const [index, item] of staged.entries()) {
+      renameSync(item.temporary, item.path)
+      committed.push(item)
+      if (testOnlyFailAfterCommit === index + 1) {
+        throw new Error(`test-only injected bundle failure after commit ${index + 1}`)
+      }
+    }
+    for (const parent of new Set(staged.map((item) => dirname(item.path)))) {
+      const parentFd = openSync(parent, 'r')
+      fsyncSync(parentFd)
+      closeSync(parentFd)
+    }
+  } catch (error) {
+    let rollbackError = null
+    for (const item of [...committed].reverse()) {
+      try {
+        restoreRawSnapshot(item.path, item.expectedRaw)
+      } catch (cause) {
+        rollbackError ??= cause
+      }
+    }
+    if (rollbackError) {
+      fail(`transaction bundle 失敗且 rollback 失敗：${error.message}; rollback=${rollbackError.message}`)
+    }
+    throw error
+  } finally {
+    for (const item of staged) if (existsSync(item.temporary)) unlinkSync(item.temporary)
+  }
+  return Object.fromEntries(staged.map((item) => [item.path, item.raw]))
+}
+
+function immutableIssuanceProjection(entry) {
+  return {
+    episode: entry.episode,
+    selection_week_end: entry.selection_week_end,
+    evaluation_window: entry.evaluation_window,
+    finalization: entry.finalization,
+    scan: entry.scan,
+    receipt: entry.receipt,
+    first_pass: entry.first_pass,
+    owner_exclusion: entry.owner_exclusion,
+  }
+}
+
+function assertRegisteredIssuancesAppendOnly(paths, discovered) {
+  const discoveredByWeek = new Map(discovered.entries.map((entry) => [entry.selection_week_end, entry]))
+  if (existsSync(paths.cache)) {
+    const cache = readJson(paths.cache, 'existing canonical issuance cache')
+    if (cache.contract_version !== CACHE_VERSION || !Array.isArray(cache.entries)) {
+      fail('existing canonical issuance cache contract 不合法')
+    }
+    for (const existing of cache.entries) {
+      const next = discoveredByWeek.get(existing.selection_week_end)
+      if (!next) fail(`已註冊 issuance 不得消失：${existing.selection_week_end}`)
+      if (stableJson(immutableIssuanceProjection(existing)) !== stableJson(immutableIssuanceProjection(next))) {
+        fail(`已註冊 issuance drift；append-once 拒絕重簽：${existing.selection_week_end}`)
+      }
+      if (existing.outcome && stableJson(existing.outcome) !== stableJson(next.outcome)) {
+        fail(`已 pin outcome ref 不得漂移：${existing.selection_week_end}`)
+      }
+    }
+  }
+  if (existsSync(paths.index)) {
+    const current = loadAuthority(paths.index).index
+    const projected = projectEvaluationIndex(discovered)
+    const projectedByWeek = new Map(projected.entries.map((entry) => [entry.selection_week_end, entry]))
+    for (const existing of current.entries) {
+      const next = projectedByWeek.get(existing.selection_week_end)
+      if (!next) fail(`已註冊 index issuance 不得消失：${existing.selection_week_end}`)
+      if (
+        existing.canonical_authority_sha256 !== next.canonical_authority_sha256
+        || stableJson(existing.receipt) !== stableJson(next.receipt)
+      ) fail(`已註冊 index authority drift；append-once 拒絕重簽：${existing.selection_week_end}`)
+      if (existing.outcome && stableJson(existing.outcome) !== stableJson(next.outcome)) {
+        fail(`已註冊 index outcome ref 不得漂移：${existing.selection_week_end}`)
+      }
+    }
+  }
+}
+
+function writeDiscoveryBundle(paths, discovered, options = {}) {
+  const cacheBefore = existsSync(paths.cache) ? readFileSync(paths.cache, 'utf8') : null
+  const indexBefore = existsSync(paths.index) ? readFileSync(paths.index, 'utf8') : null
+  assertRegisteredIssuancesAppendOnly(paths, discovered)
+  return transactionalCasBundle([
+    { path: paths.index, value: projectEvaluationIndex(discovered), expectedRaw: indexBefore },
+    { path: paths.cache, value: discovered, expectedRaw: cacheBefore },
+  ], options)
+}
+
+function writeDiscoveryBundleWithAsOf({
+  paths,
+  discovered,
+  asOfDate,
+  todayDate,
+  bundleOptions = {},
+}) {
+  const indexBefore = existsSync(paths.index) ? readFileSync(paths.index, 'utf8') : null
+  const cacheBefore = existsSync(paths.cache) ? readFileSync(paths.cache, 'utf8') : null
+  writeDiscoveryBundle(paths, discovered, bundleOptions)
+  try {
+    // This second gate intentionally reads the newly registered index/cache.
+    // A marker-only crash recovery therefore cannot bypass a newer selection.
+    assertOperationalAsOf(paths, asOfDate, todayDate)
+    return discovered
+  } catch (error) {
+    let rollbackError = null
+    for (const [path, raw] of [[paths.cache, cacheBefore], [paths.index, indexBefore]]) {
+      try {
+        restoreRawSnapshot(path, raw)
+      } catch (cause) {
+        rollbackError ??= cause
+      }
+    }
+    if (rollbackError) {
+      fail(`issuance registration monotonic gate 失敗且 rollback 失敗：${error.message}; rollback=${rollbackError.message}`)
+    }
+    throw error
+  }
+}
+
+export function registerCanonicalIssuances(podcastDir, options = {}) {
+  const paths = canonicalEvaluationPaths(podcastDir)
+  return withLoopLock(paths, () => {
+    const { asOfDate, todayDate = taipeiToday(), ...bundleOptions } = options
+    if (!asOfDate) fail('canonical issuance registration 缺 asOfDate')
+    const discovered = discoverCanonicalIssuances(podcastDir)
+    return writeDiscoveryBundleWithAsOf({
+      paths, discovered, asOfDate, todayDate, bundleOptions,
+    })
+  })
+}
+
+export function collectorSha256(path) {
+  if (!existsSync(path)) fail(`collector source 不存在：${path}`)
+  return createHash('sha256').update(readFileSync(path)).digest('hex')
+}
+
+function isoWeekdays(start, end) {
+  const days = []
+  const current = new Date(`${start}T00:00:00Z`)
+  const last = new Date(`${end}T00:00:00Z`)
+  if (Number.isNaN(current.getTime()) || Number.isNaN(last.getTime()) || last < current) fail('evaluation window 日期不合法')
+  while (current <= last) {
+    if (![0, 6].includes(current.getUTCDay())) days.push(current.toISOString().slice(0, 10))
+    current.setUTCDate(current.getUTCDate() + 1)
+  }
+  return days
+}
+
+function canonicalRequest({ date, provider, dataset, url, cacheKey, stockId = null, eventDate = null }) {
+  return {
+    date,
+    provider,
+    dataset,
+    url,
+    cache_key: cacheKey,
+    stock_id: stockId,
+    event_date: eventDate,
+  }
+}
+
+function requestSort(left, right) {
+  const key = (row) => `${row.request.date}:${row.request.provider}:${row.request.dataset}:${row.request.stock_id ?? ''}`
+  return key(left).localeCompare(key(right))
+}
+
+function rawRefFor(sourcePath, podcastDir, rawSha256) {
+  if (!HEX64.test(rawSha256 ?? '')) fail('official fetch 缺 raw_sha256')
+  const dataRoot = resolve(podcastDir, 'data')
+  const rawRoot = resolve(dataRoot, 'raw')
+  const rawPath = resolve(rawRoot, `${rawSha256}.json`)
+  assertRealDirectoryContained(dataRoot, rawRoot, 'official raw root')
+  const rawReal = assertRealFileContained(rawRoot, rawPath, 'official content-addressed raw')
+  if (shaFile(rawReal) !== rawSha256) fail(`content-addressed raw 不存在或 hash 不符：${rawSha256}`)
+  return { path: relative(dirname(sourcePath), rawPath), sha256: rawSha256 }
+}
+
+async function collectRequest({ descriptor, sourcePath, podcastDir, fetcher }) {
+  const requestSha256 = sha256Object(descriptor)
+  try {
+    // Settlement is an authoritative result, not a convenience read. A date-keyed
+    // cache may have been populated before close, so every first collection attempt
+    // re-fetches official bytes and then pins the returned content hash.
+    const response = await fetcher(descriptor.url, descriptor.cache_key, { forceRefresh: true })
+    return {
+      ok: true,
+      json: response.json,
+      record: {
+        request: descriptor,
+        request_sha256: requestSha256,
+        response: rawRefFor(sourcePath, podcastDir, response.raw_sha256),
+      },
+    }
+  } catch (error) {
+    if (error instanceof EvaluationContractError) throw error
+    return {
+      ok: false,
+      record: {
+        request: descriptor,
+        request_sha256: requestSha256,
+        reason_code: 'SOURCE_FETCH_FAILED',
+      },
+    }
+  }
+}
+
+function findTwseDetailRequests(payload, baseline, endDate) {
+  const fields = payload?.fields ?? []
+  const exact = (name) => fields.findIndex((field) => String(field).replace(/[\s　]/g, '') === name.replace(/[\s　]/g, ''))
+  const dateIndex = exact('資料日期')
+  const codeIndex = exact('股票代號')
+  const kindIndex = exact('權/息')
+  const detailIndex = exact('詳細資料')
+  if ([dateIndex, codeIndex, kindIndex, detailIndex].some((index) => index < 0)) return []
+  const rows = []
+  for (const row of payload?.data ?? []) {
+    if (!String(row[kindIndex] ?? '').includes('權')) continue
+    const digits = String(row[dateIndex] ?? '').replace(/[^0-9]/g, '')
+    if (!/^\d{7}$/.test(digits)) continue
+    const date = `${Number(digits.slice(0, 3)) + 1911}-${digits.slice(3, 5)}-${digits.slice(5, 7)}`
+    const stockId = String(row[codeIndex] ?? '').trim()
+    if (date <= baseline || date > endDate || !/^\d{4}$/.test(stockId)) continue
+    const parts = String(row[detailIndex] ?? '').replace(/[^\w,.-]/g, '').split(',')
+    if (parts.length !== 2 || !parts[0] || !parts[1]) fail(`TWSE TWT49U detail key 不合法：${stockId}:${date}`)
+    rows.push({ stockId, date, key: parts })
+  }
+  return rows.sort((left, right) => left.stockId.localeCompare(right.stockId) || left.date.localeCompare(right.date))
+}
+
+export async function collectCanonicalMarketRequests({
+  podcastDir,
+  sourcePath,
+  adapted,
+  fetcher = fetchOfficial,
+}) {
+  const successful = []
+  const failed = []
+  const accept = async (descriptor) => {
+    const result = await collectRequest({ descriptor, sourcePath, podcastDir, fetcher })
+    ;(result.ok ? successful : failed).push(result.record)
+    return result
+  }
+  for (const date of isoWeekdays(adapted.selectionWeekEnd, adapted.evaluationWindow.end)) {
+    const ymd = date.replaceAll('-', '')
+    await accept(canonicalRequest({
+      date,
+      provider: 'TWSE',
+      dataset: 'TWSE_MI_INDEX',
+      url: `https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?date=${ymd}&type=ALLBUT0999&response=json`,
+      cacheKey: `strategy_eval_twse_${ymd}`,
+    }))
+    await accept(canonicalRequest({
+      date,
+      provider: 'TPEX',
+      dataset: 'TPEX_DAILY_QUOTES',
+      url: `https://www.tpex.org.tw/www/zh-tw/afterTrading/dailyQuotes?date=${encodeURIComponent(date.replaceAll('-', '/'))}&response=json`,
+      cacheKey: `strategy_eval_tpex_${ymd}`,
+    }))
+  }
+  const startYmd = adapted.selectionWeekEnd.replaceAll('-', '')
+  const endYmd = adapted.evaluationWindow.end.replaceAll('-', '')
+  const twseActions = await accept(canonicalRequest({
+    date: adapted.evaluationWindow.end,
+    provider: 'TWSE',
+    dataset: 'TWSE_TWT49U',
+    url: `https://www.twse.com.tw/rwd/zh/exRight/TWT49U?startDate=${startYmd}&endDate=${endYmd}&response=json`,
+    cacheKey: `strategy_eval_twse_exright_${startYmd}_${endYmd}`,
+  }))
+  await accept(canonicalRequest({
+    date: adapted.evaluationWindow.end,
+    provider: 'TPEX',
+    dataset: 'TPEX_EXRIGHT_PREPOST',
+    url: 'https://www.tpex.org.tw/openapi/v1/tpex_exright_prepost',
+    cacheKey: 'strategy_eval_tpex_exright_prepost',
+  }))
+  if (twseActions.ok) {
+    for (const detail of findTwseDetailRequests(
+      twseActions.json,
+      adapted.selectionWeekEnd,
+      adapted.evaluationWindow.end,
+    )) {
+      await accept(canonicalRequest({
+        date: adapted.evaluationWindow.end,
+        provider: 'TWSE',
+        dataset: 'TWSE_TWT49U_DETAIL',
+        url: `https://www.twse.com.tw/rwd/zh/exRight/TWT49UDetail?STK_NO=${detail.key[0]}&T1=${detail.key[1]}&response=json`,
+        cacheKey: `strategy_eval_twse_exright_detail_${detail.key[0]}_${detail.key[1]}`,
+        stockId: detail.stockId,
+        eventDate: detail.date,
+      }))
+    }
+  }
+  const ledgerPath = resolve(podcastDir, 'data/tpex-corporate-actions.json')
+  if (existsSync(ledgerPath)) {
+    const ledgerReal = assertRealFileContained(resolve(podcastDir, 'data'), ledgerPath, 'TPEx corporate-action ledger')
+    const descriptor = canonicalRequest({
+      date: adapted.evaluationWindow.end,
+      provider: 'LOCAL_CANONICAL',
+      dataset: 'TPEX_CORPORATE_ACTION_LEDGER',
+      url: 'local:data/tpex-corporate-actions.json',
+      cacheKey: null,
+    })
+    successful.push({
+      request: descriptor,
+      request_sha256: sha256Object(descriptor),
+      response: { path: relative(dirname(sourcePath), ledgerPath), sha256: shaFile(ledgerReal) },
+    })
+  }
+  successful.sort(requestSort)
+  failed.sort(requestSort)
+  return { requests: successful, failed_requests: failed }
+}
+
+function immutableJsonWrite(path, value) {
+  const raw = `${stableJson(value)}\n`
+  if (existsSync(path)) {
+    if (readFileSync(path, 'utf8') !== raw) fail(`append-only artifact 已存在但 bytes 不同：${path}`)
+    return raw
+  }
+  return atomicCasWrite(path, value, null)
+}
+
+function immutableBytesWrite(path, bytes) {
+  if (existsSync(path)) {
+    if (!readFileSync(path).equals(bytes)) fail(`immutable bytes artifact 已存在但內容不同：${path}`)
+    return
+  }
+  mkdirSync(dirname(path), { recursive: true })
+  const temporary = `${path}.tmp-${process.pid}`
+  writeFileSync(temporary, bytes, { mode: 0o600 })
+  const fd = openSync(temporary, 'r')
+  fsyncSync(fd)
+  closeSync(fd)
+  renameSync(temporary, path)
+  const parentFd = openSync(dirname(path), 'r')
+  fsyncSync(parentFd)
+  closeSync(parentFd)
+}
+
+function failureAttemptPaths(paths, episode, week) {
+  return Array.from({ length: MAX_COLLECTION_ATTEMPTS }, (_, index) => (
+    resolve(paths.failures, `${week}-${episode}-attempt-${index + 1}.json`)
+  ))
+}
+
+function priorFailure(paths, episode, adapted) {
+  const attempts = failureAttemptPaths(paths, episode, adapted.selectionWeekEnd)
+  let last = null
+  for (const [index, path] of attempts.entries()) {
+    if (!existsSync(path)) break
+    const attempt = index + 1
+    const expectedRealPath = assertRealFileContained(
+      paths.failures,
+      path,
+      `coverage failure attempt ${attempt}`,
+    )
+    const raw = readFileSync(expectedRealPath, 'utf8')
+    const failure = readJson(expectedRealPath, `coverage failure attempt ${attempt}`)
+    const formal = validateCoverageFailureRecord({
+      failure,
+      raw,
+      path: expectedRealPath,
+      adapted,
+      expectedAttempt: attempt,
+      expectedPath: expectedRealPath,
+      previous: last
+        ? { failure: last.value, raw: last.raw, path: last.path }
+        : null,
+    })
+    last = { path: formal.path, raw: formal.raw, value: formal.failure }
+  }
+  return last
+}
+
+function baselineVerdict(excessPp) {
+  if (excessPp > 2) return '中'
+  if (excessPp >= -2) return '平手'
+  return '失準'
+}
+
+function outcomeFromSource({ adapted, sourcePath, source }) {
+  const byStock = new Map(source.results.map((row) => [row.stock_id, row]))
+  const rosters = Object.fromEntries(['a2_live', 'a1_shadow'].map((arm) => [arm, {
+    roster_sha256: adapted.rosters[arm].roster_sha256,
+    results: source.status === 'COMPLETE'
+      ? adapted.rosters[arm].actual_selected_stock_ids.map((stockId) => ({
+          stock_id: stockId,
+          baseline_verdict: baselineVerdict(byStock.get(stockId).excess_pp),
+          excess_pp: byStock.get(stockId).excess_pp,
+        }))
+      : [],
+  }]))
+  const outcomePath = sourcePath.replace(/-union-total-returns\.json$/, '.json').replace('/sources/', '/outcomes/')
+  const sourceRefs = [{
+    role: 'union_total_returns',
+    path: relative(dirname(outcomePath), sourcePath),
+    sha256: sha256Text(`${stableJson(source)}\n`),
+  }]
+  const outcome = {
+    contract_version: OUTCOME_VERSION,
+    experiment_id: adapted.experimentId,
+    selection_week_end: adapted.selectionWeekEnd,
+    experiment_snapshot_sha256: adapted.experimentSnapshotSha256,
+    issuance_contract_sha256: adapted.issuanceContractSha256,
+    benchmark: adapted.benchmark,
+    evaluation_window: adapted.evaluationWindow,
+    source_refs: sourceRefs,
+    outcome_source_proof_sha256: null,
+    status: source.status,
+    incomplete_reason: source.status === 'INCOMPLETE' ? 'typed_coverage_failure' : null,
+    rosters,
+  }
+  outcome.outcome_source_proof_sha256 = sha256Object({
+    experiment_snapshot_sha256: adapted.experimentSnapshotSha256,
+    issuance_contract_sha256: adapted.issuanceContractSha256,
+    benchmark: adapted.benchmark,
+    evaluation_window: adapted.evaluationWindow,
+    rosters: Object.fromEntries(['a2_live', 'a1_shadow'].map((arm) => [arm, rosters[arm].roster_sha256])),
+    source_refs: sourceRefs,
+  })
+  return { outcomePath, outcome }
+}
+
+export async function produceCanonicalOutcome({
+  podcastDir,
+  paths,
+  episode,
+  adapted,
+  asOfDate,
+  fetcher = fetchOfficial,
+}) {
+  const generated = outcomePaths(paths, episode, adapted.selectionWeekEnd)
+  if (existsSync(generated.outcome)) return { status: 'EXISTS', path: generated.outcome }
+  for (const directory of [paths.sources, paths.outcomes, paths.failures, paths.collectors]) {
+    mkdirSync(directory, { recursive: true })
+  }
+  const collectorPath = new URL('./strategy-evaluation-loop.mjs', import.meta.url).pathname
+  const collectorBytes = readFileSync(collectorPath)
+  const collectorDigest = createHash('sha256').update(collectorBytes).digest('hex')
+  const collectorSnapshotPath = resolve(paths.collectors, `${collectorDigest}.mjs`)
+  immutableBytesWrite(collectorSnapshotPath, collectorBytes)
+  const collector = {
+    path: relative(dirname(generated.source), collectorSnapshotPath),
+    sha256: collectorDigest,
+  }
+  const collected = await collectCanonicalMarketRequests({
+    podcastDir,
+    sourcePath: generated.source,
+    adapted,
+    fetcher,
+  })
+  const skeleton = {
+    contract_version: MARKET_SOURCE_VERSION,
+    experiment_id: adapted.experimentId,
+    selection_week_end: adapted.selectionWeekEnd,
+    benchmark: adapted.benchmark,
+    evaluation_window: adapted.evaluationWindow,
+    status: 'INCOMPLETE',
+    collector,
+    requests: collected.requests,
+    failed_requests: collected.failed_requests,
+    trading_day_coverage: {},
+    corporate_actions: [],
+    failure_receipt: null,
+    results: [],
+  }
+  const computed = deriveUnionReturnSource(skeleton, adapted, generated.source, { validateDeclared: false })
+  skeleton.trading_day_coverage = computed.coverage
+  skeleton.corporate_actions = computed.actionEvents
+  skeleton.results = computed.results
+  skeleton.status = computed.coverage.complete ? 'COMPLETE' : 'INCOMPLETE'
+  if (!computed.coverage.complete) {
+    const previous = priorFailure(paths, episode, adapted)
+    if (previous?.value.terminal) fail('terminal failure receipt 已存在但 outcome 缺失')
+    if (previous?.value.next_retry_not_before && asOfDate < previous.value.next_retry_not_before) {
+      throw new EvaluationRetryPendingError(`next retry not before ${previous.value.next_retry_not_before}`)
+    }
+    const attempt = (previous?.value.attempt ?? 0) + 1
+    const deadlineDate = dateAdd(adapted.evaluationWindow.end, DEADLINE_DAYS_AFTER_WINDOW)
+    const terminal = expectedCoverageFailureTerminal(attempt, asOfDate, deadlineDate)
+    const receipt = {
+      contract_version: FAILURE_VERSION,
+      experiment_id: adapted.experimentId,
+      selection_week_end: adapted.selectionWeekEnd,
+      evaluation_window_sha256: sha256Object(adapted.evaluationWindow),
+      attempt,
+      max_attempts: MAX_COLLECTION_ATTEMPTS,
+      attempted_on: asOfDate,
+      deadline_date: deadlineDate,
+      next_retry_not_before: terminal ? null : dateAdd(asOfDate, 1),
+      terminal,
+      reason_codes: [...computed.coverage.failure_reason_codes].sort(),
+      coverage_sha256: sha256Object(computed.coverage),
+      previous_receipt_sha256: previous ? sha256Text(previous.raw) : null,
+    }
+    const failurePath = failureAttemptPaths(paths, episode, adapted.selectionWeekEnd)[attempt - 1]
+    immutableJsonWrite(failurePath, receipt)
+    if (!terminal) throw new EvaluationRetryPendingError(`coverage retry ${attempt}/${MAX_COLLECTION_ATTEMPTS} scheduled`)
+    skeleton.failure_receipt = {
+      path: relative(dirname(generated.source), failurePath),
+      sha256: sha256Text(`${stableJson(receipt)}\n`),
+    }
+  }
+  immutableJsonWrite(generated.source, skeleton)
+  const built = outcomeFromSource({ adapted, sourcePath: generated.source, source: skeleton })
+  immutableJsonWrite(built.outcomePath, built.outcome)
+  return { status: skeleton.status, path: built.outcomePath }
+}
+
+function resolveCacheRef(cachePath, ref) {
+  return isAbsolute(ref.path) ? resolve(ref.path) : resolve(dirname(cachePath), ref.path)
+}
+
+function sameSet(left, right) {
+  return stableJson([...left].sort()) === stableJson([...right].sort())
+}
+
+async function produceAllDue({ podcastDir, paths, cache, asOfDate, fetcher }) {
+  const pending = []
+  for (const entry of cache.entries) {
+    const receiptPath = resolveCacheRef(paths.cache, entry.receipt)
+    const receipt = readJson(receiptPath, `${entry.episode} issuance receipt`)
+    const adapted = adaptUnionReceipt(receipt, entry.selection_week_end)
+    const windowEnd = adapted.evaluationWindow?.end
+    if (!windowEnd || windowEnd > asOfDate || adapted.ownerExcluded || adapted.legacyWeekVoid || !adapted.pairedAdmissible) continue
+    if (sameSet(
+      adapted.rosters.a2_live.actual_selected_stock_ids,
+      adapted.rosters.a1_shadow.actual_selected_stock_ids,
+    )) continue
+    try {
+      await produceCanonicalOutcome({ podcastDir, paths, episode: entry.episode, adapted, asOfDate, fetcher })
+    } catch (error) {
+      if (!(error instanceof EvaluationRetryPendingError)) throw error
+      pending.push({ episode: entry.episode, selection_week_end: entry.selection_week_end, reason: error.message })
+    }
+  }
+  return pending
+}
+
+function writeDiscoveryCaches(paths, discovered) {
+  writeDiscoveryBundle(paths, discovered)
+}
+
+function appendMissingRows(paths, asOfDate) {
+  const authority = { index: projectEvaluationIndex(readJson(paths.cache, 'issuance cache')) }
+  const expected = rebuildRowsFromAuthority(paths.index, authority, asOfDate)
+  let ledger = readLedger(paths.ledger)
+  for (let index = 0; index < ledger.rows.length; index += 1) {
+    if (stableJson(ledger.rows[index]) !== stableJson(expected[index])) fail(`既有 canonical ledger row ${index + 1} 與 authority 不一致`)
+  }
+  while (ledger.rows.length < expected.length) {
+    const next = expected[ledger.rows.length]
+    appendEvaluationRow(paths.ledger, next, ledger.raw)
+    ledger = readLedger(paths.ledger)
+  }
+  return ledger
+}
+
+export function checkCanonicalEvaluationState(podcastDir, asOfDate) {
+  const { paths, cache, cacheRaw } = assertCacheMatchesDiscovery(podcastDir)
+  if (!existsSync(paths.index)) fail('canonical projected issuance index 缺失')
+  const expectedIndexRaw = `${stableJson(projectEvaluationIndex(cache))}\n`
+  if (readFileSync(paths.index, 'utf8') !== expectedIndexRaw) fail('issuance index cache 與 independent discovery projection 不一致')
+  if (!existsSync(paths.report)) fail('canonical strategy evaluation report 缺失；report 不得 optional')
+  const verified = verifyLedgerAgainstAuthority({ indexPath: paths.index, ledgerPath: paths.ledger, asOfDate })
+  const expectedReport = buildReport({
+    rows: verified.ledger.rows,
+    asOfDate,
+    indexPath: paths.index,
+    indexSha256: sha256Text(expectedIndexRaw),
+    ledgerPath: paths.ledger,
+    ledgerRaw: verified.ledger.raw,
+  })
+  validateReport(readJson(paths.report, 'canonical strategy evaluation report'), expectedReport)
+  if (readFileSync(paths.cache, 'utf8') !== cacheRaw) fail('checker 執行期間 issuance cache snapshot 漂移')
+  const after = discoverCanonicalIssuances(podcastDir)
+  if (stableJson(after) !== stableJson(cache)) fail('checker 執行期間 canonical finalizations snapshot 漂移')
+  return { paths, cache, rows: verified.ledger.rows, report: expectedReport }
+}
+
+export function taipeiToday(now = new Date()) {
+  if (!(now instanceof Date) || Number.isNaN(now.getTime())) fail('today clock 必須是有效 Date')
+  const parts = new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Asia/Taipei',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+  }).formatToParts(now)
+  const map = Object.fromEntries(parts.map((part) => [part.type, part.value]))
+  return `${map.year}-${map.month}-${map.day}`
+}
+
+export function assertOperationalAsOf(paths, asOfDate, todayDate = taipeiToday()) {
+  assertIsoDate(asOfDate, '--as-of')
+  assertIsoDate(todayDate, 'Asia/Taipei today')
+  if (asOfDate > todayDate) {
+    fail(`--as-of ${asOfDate} 晚於 Asia/Taipei today ${todayDate}；禁止 future settle`)
+  }
+  const anchors = []
+  if (existsSync(paths.report)) {
+    const report = readJson(paths.report, 'canonical strategy evaluation report')
+    assertIsoDate(report.as_of_date, 'canonical report.as_of_date')
+    anchors.push({ source: 'report', date: report.as_of_date })
+  }
+  if (existsSync(paths.index)) {
+    const index = loadAuthority(paths.index).index
+    for (const entry of index.entries) {
+      anchors.push({ source: 'index', date: entry.selection_week_end })
+    }
+  }
+  if (existsSync(paths.cache)) {
+    const cache = readJson(paths.cache, 'canonical issuance cache')
+    if (cache.contract_version !== CACHE_VERSION || !Array.isArray(cache.entries)) {
+      fail('canonical issuance cache contract 不合法')
+    }
+    for (const entry of cache.entries) {
+      assertIsoDate(entry.selection_week_end, 'issuance cache selection_week_end')
+      anchors.push({ source: 'issuance-cache', date: entry.selection_week_end })
+    }
+  }
+  if (existsSync(paths.failures)) {
+    for (const name of readdirSync(paths.failures).sort()) {
+      if (!/^\d{4}-\d{2}-\d{2}-ep[1-9]\d*-attempt-[1-3]\.json$/.test(name)) continue
+      const failure = readJson(resolve(paths.failures, name), `canonical failure ${name}`)
+      assertIsoDate(failure.attempted_on, `canonical failure ${name}.attempted_on`)
+      anchors.push({ source: `failure:${name}`, date: failure.attempted_on })
+    }
+  }
+  const latest = anchors.sort((left, right) => (
+    right.date.localeCompare(left.date) || left.source.localeCompare(right.source)
+  ))[0]
+  if (latest && asOfDate < latest.date) {
+    fail(`--as-of ${asOfDate} 早於 canonical ${latest.source} as-of ${latest.date}；禁止時間倒退`)
+  }
+  return { todayDate, latest: latest ?? null }
+}
+
+export async function runAutomaticEvaluationLoop({
+  podcastDir,
+  asOfDate,
+  dryRun = false,
+  fetcher = fetchOfficial,
+  todayDate = taipeiToday(),
+}) {
+  const paths = canonicalEvaluationPaths(podcastDir)
+  assertOperationalAsOf(paths, asOfDate, todayDate)
+  const initial = discoverCanonicalIssuances(podcastDir)
+  if (dryRun) {
+    const due = initial.entries.filter((entry) => {
+      if (!entry.evaluation_window) return entry.selection_week_end <= asOfDate
+      return entry.evaluation_window.end <= asOfDate
+    })
+    return { status: 'DRY_RUN', discovered: initial.entries.length, due: due.map((entry) => entry.selection_week_end), writes: 0 }
+  }
+  return withLoopLockAsync(paths, async () => {
+    assertOperationalAsOf(paths, asOfDate, todayDate)
+    const lockedInitial = discoverCanonicalIssuances(podcastDir)
+    writeDiscoveryBundleWithAsOf({
+      paths,
+      discovered: lockedInitial,
+      asOfDate,
+      todayDate,
+    })
+    const pending = await produceAllDue({ podcastDir, paths, cache: lockedInitial, asOfDate, fetcher })
+    const refreshed = discoverCanonicalIssuances(podcastDir)
+    writeDiscoveryCaches(paths, refreshed)
+    if (pending.length) throw new EvaluationRetryPendingError(`official coverage retry pending: ${stableJson(pending)}`)
+    const ledger = appendMissingRows(paths, asOfDate)
+    const indexRaw = readFileSync(paths.index, 'utf8')
+    const report = buildReport({
+      rows: ledger.rows,
+      asOfDate,
+      indexPath: paths.index,
+      indexSha256: sha256Text(indexRaw),
+      ledgerPath: paths.ledger,
+      ledgerRaw: ledger.raw,
+    })
+    const reportBefore = existsSync(paths.report) ? readFileSync(paths.report, 'utf8') : null
+    atomicCasWrite(paths.report, report, reportBefore)
+    const checked = checkCanonicalEvaluationState(podcastDir, asOfDate)
+    return {
+      status: 'PASS',
+      discovered: refreshed.entries.length,
+      settled: checked.rows.length,
+      informative: checked.report.n_informative,
+    }
+  })
+}

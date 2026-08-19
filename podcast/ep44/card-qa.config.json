@@ -18,23 +18,10 @@
     "長榮",
     "奇鋐",
     "聯亞",
-    "遠東新",
-    "聯強",
-    "中華電",
-    "一詮",
-    "台灣高鐵",
-    "遠東銀",
-    "國泰金",
-    "凱基金",
-    "玉山金",
-    "元大金",
-    "兆豐金",
-    "台新新光金",
-    "永豐金",
-    "第一金",
-    "台灣大",
-    "聯鈞",
-    "合庫金"
+    "百和",
+    "昇陽半導體",
+    "崇越",
+    "智伸科"
   ],
   "forbidden_words": [
     "pp",
@@ -54,13 +41,50 @@
     "進場訊號"
   ],
   "required_phrases": [
-    "12.5%",
+    "37.5%",
     "123,516",
     "42,066",
-    "7.71%",
-    "回落 6.1%",
-    "回落 9.8%",
     "非投資建議"
   ],
-  "check_balance": false
+  "check_balance": false,
+  "font_size": {
+    "_basis": "1080px 圖縮到 390pt：正文 24px 約 8.7pt，註記 20px 約 7.2pt；這是密集社群卡最低 floor，不等同原生 UI 字級。",
+    "body_min_px": 24,
+    "annotation_min_px": 20,
+    "annotation_selectors": [
+      ".top",
+      ".foot",
+      ".inner-note",
+      ".score-item .t",
+      ".score .strip-note",
+      ".open-table th",
+      ".market-stat .k",
+      ".market-stat .s",
+      ".matrix th",
+      ".matrix .sub",
+      ".matrix .nature",
+      ".exit-title",
+      ".exit-list",
+      ".register-note",
+      ".quad-label",
+      ".quad .rule",
+      ".q-code",
+      ".q-tag"
+    ],
+    "ignore_selectors": [
+      ".wm",
+      ".watermark",
+      "[data-decor]"
+    ],
+    "locked_exemptions": [
+      {
+        "selector": "[data-role=\"quadrants\"] .quad-label, [data-role=\"quadrants\"] .quad .rule, [data-role=\"quadrants\"] .q-name, [data-role=\"quadrants\"] .q-code, [data-role=\"quadrants\"] .q-tag, [data-role=\"quadrants\"] .q-sig",
+        "reason": "card-format-system §4.1「卡④四象限排版 LOCK（2026-07-25 用戶裁定 · 不准動）」明文鎖定格內元素順序（quad-label → h3 → rule → q-stock）與字級間距。2026-08-08 曾以三方決議拆成五張並放大這些字，用戶當日駁回並要求回到統一規範，故本頁字級一律維持 LOCK 現狀，字級 floor 只對 LOCK 外的元素生效。"
+      },
+      {
+        "selector": "[data-role=\"quadrants\"] .q-empty",
+        "reason": "2026-08-14 追認既有 IG 公開版：主持人已確認該版就是最終版本且本次禁止改圖。④歷史發布揭露句為 16px，agent 以 original PNG 複核可完整讀取，但 IG feed 縮圖可能偏小；這是具名 published-version 例外，不宣稱符合 24px 正文 floor，也不改寫 card-format-system LOCK。"
+      }
+    ]
+  }
 }

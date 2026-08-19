@@ -1,36 +1,47 @@
 # 韭菜之聲 · 自媒體內容總入口（self-media）
 
-> ⚠️ **local-only · 不進 git / 不上 VM**（用戶 2026-06-20）。本目錄＝奎叔自媒體**內容 + 內容規範**，用專案能力產出但不污染專案進度。找自媒體任何東西，先看這份。
-> 最後更新：2026-07-09
+> 🔒 **只進 private repo `qw2811569/jcv-self-media`，不進持倉看板 repo／VM。** 本 repo 收奎叔自媒體的內容、內容規範與研究 gate；找自媒體任何東西，先看這份。
+> 最後更新：2026-08-10（星期一）
 
 ## git/VM 三層邊界（鐵則）
 
-| 層 | 進 git？ | 例子 |
-|---|---|---|
-| 能力 capability | ✅ tracked | FinMind adapters、generic renderer、cron、`docs/podcast/` 資料引擎 spec（tracking-universe/validation-spec/cron-plan） |
-| 內容 content | ❌ local-only（root `.gitignore`） | 本目錄全部、podcast 圖卡、個股報告 PDF/JPG |
-| 暫存 scratch | ❌ `.tmp/` | 多輪 log、render debug |
+| 層                  | 進哪個 git？                       | 例子                                                        |
+| ------------------- | ---------------------------------- | ----------------------------------------------------------- |
+| 內容生產 capability | ✅ 本 private repo                  | `research/PLAYBOOK.md`、research gates、podcast tools        |
+| 內容 content        | ✅ 本 private repo；❌ 持倉看板 repo | podcast 圖卡、逐字稿、個股研究 corpus、報告 PDF/JPG          |
+| 暫存 scratch        | ❌ 不進 git                         | 多輪 log、render debug                                       |
 
 ## 內容 tracks
 
-| track | 入口 / 規範 | trigger | 產出 |
-|---|---|---|---|
-| **Podcast / 圖卡** | `docs/self-media/podcast/INDEX.md` + `docs/self-media/podcast/card-format-system.md`（local-only） | 「做這集圖卡 / 做最新一集 podcast」 | 逐字稿、個股解析/對帳單/族群榜圖卡、預測→開獎 ledger |
-| **個股深度報告** | `docs/self-media/stock-reports/report-workflow-system.md`（local-only） | 「做一份個股深度報告 / 做成神達那種報告」 | 多頁 PDF/JPG → Notion DB「韭菜之聲·個股深度報告」 |
-| 未來 track | 另定 `docs/self-media/<track>/INDEX.md` | 先定 trigger/folder/archive | — |
+| track                     | 入口 / 規範                                                        | trigger                                      | 產出                                                            |
+| ------------------------- | ------------------------------------------------------------------ | -------------------------------------------- | --------------------------------------------------------------- |
+| **Podcast / 圖卡**        | [`podcast/INDEX.md`](podcast/INDEX.md)                              | 「做這集圖卡 / 做最新一集 podcast」          | 逐字稿、個股解析/對帳單/族群榜圖卡、預測→開獎 ledger            |
+| **產業／個股完整研究**    | [`research/PLAYBOOK.md`](research/PLAYBOOK.md)                      | 「完整了解 X / 分析 XX 族群或個股 / 深度研究 X」 | `stock-reports/<report-id>/corpus/`＋可稽核 gate evidence        |
+| **個股深度報告**          | `stock-reports/report-workflow-system.md`                           | 「做一份個股深度報告 / 做成神達那種報告」    | 多頁 PDF/JPG → Notion DB「韭菜之聲·個股深度報告」               |
+| 未來 track                | 另定 `<track>/INDEX.md`                                             | 先定 trigger/folder/archive                   | —                                                               |
+
+## 已完成的個股／族群完整研究
+
+| 報告 | 標的 | 狀態 |
+| --- | --- | --- |
+| [`stock-reports/2026-07-19-wafer-silicon-sector/`](stock-reports/2026-07-19-wafer-silicon-sector/) | 矽晶圓四檔 | 首戰，v1.2 schema 之前 |
+| [`stock-reports/2026-07-20-ase-3711/`](stock-reports/2026-07-20-ase-3711/) | 日月光投控 3711 | 已歸檔 |
+| [`stock-reports/2026-07-22-innolux-3481/`](stock-reports/2026-07-22-innolux-3481/) | 群創 3481 | 已歸檔 |
+| [`stock-reports/2026-08-09-6862-ai-server-power-inductor-analysis/`](stock-reports/2026-08-09-6862-ai-server-power-inductor-analysis/corpus/INDEX.md) | 三集瑞-KY 6862 · 高功率電感／AI 伺服器供電族群 | 已歸檔 · **ACCEPTED-PARTIAL**（兩位獨立 reviewer 到齊、open P0/P1＝0；8 格資料缺口為公司未揭露或申報期未到） |
+| [`stock-reports/2026-08-10-6862-3357-power-inductor/`](stock-reports/2026-08-10-6862-3357-power-inductor/report.html) | 高功率電感／AI 伺服器供電 · **族群／主題 Sector**（核心 4 檔＋代理 1） | 已歸檔 · 12 頁 · 四檔各一本 DCF、各一個籌碼判定、四件套 11/12 格（[peer-deep-dive.md](stock-reports/2026-08-10-6862-3357-power-inductor/peer-deep-dive.md)）；估值與 ledger 與上一列共用，不另建 corpus |
 
 ## 導流漏斗（QA）
 
 頂端流量（Shorts/Threads/圖卡）→ 中端信任（Podcast）→ 底端變現黏著（深度報告 + 月考對帳 + 社群）。共用韭菜之聲視覺/語氣 DNA，資訊密度由上到下遞增。
 
-## 資料引擎（tracked＝能力，不在本目錄但相依）
+## 資料引擎（跨 repo 相依）
 
-- `docs/podcast/tracking-universe.md` — 唯一權威 10 檔追蹤池（PR 才能改）
-- `docs/podcast/stock-tracking-and-strategy-validation-spec.md` — 追蹤/驗證資料系統
-- `docs/podcast/podcast-production-guideline.md` — redirect stub；逐字稿三段規範 canonical 在 `docs/self-media/podcast/production-guideline.md`
-- cron（VM）、FinMind/TWSE adapters
+- [`portfolio-dashboard:docs/podcast/tracking-universe.md`](https://github.com/qw2811569/portfolio-dashboard/blob/main/docs/podcast/tracking-universe.md) — 唯一權威追蹤池（PR 才能改）
+- [`portfolio-dashboard:docs/podcast/stock-tracking-and-strategy-validation-spec.md`](https://github.com/qw2811569/portfolio-dashboard/blob/main/docs/podcast/stock-tracking-and-strategy-validation-spec.md) — 追蹤／驗證資料系統
+- [`podcast/production-guideline.md`](podcast/production-guideline.md) — 本 repo 的逐字稿三段規範 canonical
+- cron（VM）、FinMind/TWSE adapters 留在 `portfolio-dashboard`；本 repo 只消費其產出
 
-## legacy paths（已 gitignore，新內容不再放這）
+## legacy paths（`portfolio-dashboard` 已 gitignore，新內容不再放這）
 
 `docs/feigu-report/`（神達報告）· `docs/ep28-圖卡/` · `docs/ep29-圖卡/` · `docs/ep30-podcast/`
 
@@ -41,6 +52,6 @@
 ## 備份 remote（異地備份）
 
 - **私人 repo**：`https://github.com/qw2811569/jcv-self-media`（PRIVATE，branch `main`）。
-- 這是**獨立 repo**，與持倉看板專案完全無關；本專案 root `.gitignore` 排除 `docs/self-media/`，兩邊互不干擾。
-- **內容更新後要備份**：`git -C docs/self-media add -A && git -C docs/self-media commit -m "..." && git -C docs/self-media push`。
+- 這是**獨立 repo**；持倉看板 root `.gitignore` 排除它的巢狀 checkout，兩邊互不混 stage。
+- **內容更新後要備份**：逐檔 `git add <path>`、commit、push；禁止在任何 repo root 跑 `git add -A`／`git add .`。
 - 用途：版控 + 異地備份 + 未來韭菜之聲 RAG/微調訓練集。

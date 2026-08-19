@@ -1,0 +1,1032 @@
+#!/usr/bin/env node
+
+import crypto from 'node:crypto'
+import fs from 'node:fs'
+import path from 'node:path'
+import { isDeepStrictEqual } from 'node:util'
+
+import {
+  canonicalFridaySelectionSlotDate,
+  canonicalSha256,
+  EPISODE_CONTRACT_VERSION,
+  verifySelectionPreflightReceipt,
+} from './preflight-new-call.mjs'
+import { loadEpisodeContract } from './lib/episode-contract.mjs'
+
+const EXPECTED_RULE_VERSION = 'v5.1-a2-provisional-r1-2026-08-15'
+const EXPECTED_Q2_POLICY_VERSION = 'q2-entry-r1-2026-08-14'
+const EXPECTED_POLICY_VERSION = 'q34-r6-2026-08-09'
+const EXPECTED_SELECTION_POLICY_VERSION = 'a2-provisional-r1-2026-08-15'
+const toolsDir = path.dirname(new URL(import.meta.url).pathname)
+const podcastDir = path.resolve(toolsDir, '..')
+const args = process.argv.slice(2)
+const epArg = args[0]
+const scanIndex = args.indexOf('--scan')
+const policyIndex = args.indexOf('--policy')
+const selectionPolicyIndex = args.indexOf('--selection-policy')
+const episodeRegistryIndex = args.indexOf('--episode-registry')
+const episodeTypesIndex = args.indexOf('--episode-types')
+
+if (!/^ep[1-9]\d*$/.test(epArg ?? '') ||
+    (scanIndex !== -1 && !args[scanIndex + 1]) ||
+    (policyIndex !== -1 && !args[policyIndex + 1]) ||
+    (selectionPolicyIndex !== -1 && !args[selectionPolicyIndex + 1]) ||
+    (episodeRegistryIndex !== -1 && !args[episodeRegistryIndex + 1]) ||
+    (episodeTypesIndex !== -1 && !args[episodeTypesIndex + 1])) {
+  console.error(
+    '用法：node tools/check-biaotai-scan-capability.mjs ep<N> ' +
+    '[--scan <biaotai-scan.json>] [--policy <policy.json>] ' +
+    '[--selection-policy <selection-policy.json>] ' +
+    '[--episode-registry <episode-registry.json>] [--episode-types <episode-types.json>]',
+  )
+  process.exit(2)
+}
+
+const scanPath = path.resolve(
+  scanIndex === -1
+    ? path.join(podcastDir, epArg, 'biaotai-scan.json')
+    : args[scanIndex + 1],
+)
+const policyPath = path.resolve(
+  policyIndex === -1
+    ? path.join(podcastDir, 'data', 'biaotai-policy-q34-r6-2026-08-09.json')
+    : args[policyIndex + 1],
+)
+const selectionPolicyPath = path.resolve(
+  selectionPolicyIndex === -1
+    ? path.join(
+      podcastDir,
+      'data',
+      'biaotai-selection-policy-a2-r1-2026-08-15.json',
+    )
+    : args[selectionPolicyIndex + 1],
+)
+const episodeRegistryPath = path.resolve(
+  episodeRegistryIndex === -1
+    ? path.join(podcastDir, 'episode-registry.json')
+    : args[episodeRegistryIndex + 1],
+)
+const episodeTypesPath = path.resolve(
+  episodeTypesIndex === -1
+    ? path.join(podcastDir, 'tools', 'episode-types.json')
+    : args[episodeTypesIndex + 1],
+)
+
+function readJson(file, label) {
+  if (!fs.existsSync(file)) throw new Error(`${label} 不存在：${file}`)
+  try {
+    return JSON.parse(fs.readFileSync(file, 'utf8'))
+  } catch (error) {
+    throw new Error(`${label} 不是合法 JSON：${error.message}`)
+  }
+}
+
+function nonNegativeInteger(value) {
+  return Number.isInteger(value) && value >= 0
+}
+
+function canonicalJson(value) {
+  if (Array.isArray(value)) return `[${value.map(canonicalJson).join(',')}]`
+  if (value && typeof value === 'object') {
+    return `{${Object.keys(value).sort().map(
+      (key) => `${JSON.stringify(key)}:${canonicalJson(value[key])}`,
+    ).join(',')}}`
+  }
+  return JSON.stringify(value)
+}
+
+function pathIsContained(root, candidate) {
+  const rel = path.relative(root, candidate)
+  return rel === '' || (
+    !path.isAbsolute(rel)
+    && rel !== '..'
+    && !rel.startsWith(`..${path.sep}`)
+  )
+}
+
+function canonicalRawPath(candidate, root, label) {
+  const canonicalRoot = fs.realpathSync(root)
+  const canonicalCandidate = fs.realpathSync(candidate)
+  if (!pathIsContained(canonicalRoot, canonicalCandidate)) {
+    throw new Error(`${label} realpath 逃出 episode canonical raw root`)
+  }
+  return canonicalCandidate
+}
+
+function oneYearBefore(value) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(value ?? '')) return null
+  const parsed = new Date(`${value}T00:00:00Z`)
+  if (Number.isNaN(parsed.getTime())) return null
+  const month = parsed.getUTCMonth()
+  parsed.setUTCFullYear(parsed.getUTCFullYear() - 1)
+  if (parsed.getUTCMonth() !== month) parsed.setUTCDate(0)
+  return parsed.toISOString().slice(0, 10)
+}
+
+function exactKeyset(value, expected) {
+  return Boolean(value) && typeof value === 'object' && !Array.isArray(value) &&
+    isDeepStrictEqual(Object.keys(value).sort(), [...expected].sort())
+}
+
+function validateLegacyEp46Receipt({ receipt, scan, errors }) {
+  const expectedTopKeys = [
+    'as_of_date',
+    'contract_version',
+    'end_date_exclusive',
+    'ep46_excluded_from_validation',
+    'evaluations',
+    'failed_quadrants',
+    'gate',
+    'generated_at',
+    'lookback_start_date',
+    'quadrants',
+    'request_hashes',
+    'scan_sha256',
+    'source_hashes',
+  ]
+  if (!exactKeyset(receipt, expectedTopKeys)) {
+    errors.push('EP46 legacy receipt top-level keyset 不符合 frozen contract')
+  }
+  if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?Z$/.test(receipt.generated_at ?? '') ||
+      Number.isNaN(Date.parse(receipt.generated_at))) {
+    errors.push('EP46 legacy receipt generated_at 不是 UTC ISO timestamp')
+  }
+  if (receipt.lookback_start_date !== oneYearBefore(receipt.as_of_date)) {
+    errors.push('EP46 legacy receipt lookback_start_date 不是 as_of 前一年')
+  }
+  if (!/^[0-9a-f]{64}$/.test(receipt.scan_sha256 ?? '') ||
+      receipt.scan_sha256 !== receipt.source_hashes?.first_pass_scan) {
+    errors.push('EP46 legacy receipt scan_sha256 未綁 source_hashes.first_pass_scan')
+  }
+
+  const resolvedIds = []
+  const expectedFailed = []
+  if (!exactKeyset(receipt.quadrants, ['q1', 'q2', 'q3', 'q4'])) {
+    errors.push('EP46 legacy receipt quadrants keyset 必須 exact q1..q4')
+  }
+  for (const quadrant of ['q1', 'q2', 'q3', 'q4']) {
+    const lane = receipt.quadrants?.[quadrant]
+    if (!lane || typeof lane !== 'object' || Array.isArray(lane) ||
+        !Array.isArray(lane.resolved_prefix) ||
+        !Array.isArray(lane.selected_stock_ids)) {
+      errors.push(`EP46 legacy receipt ${quadrant} lane keyset 不符`)
+      continue
+    }
+    const prefix = Array.isArray(lane.resolved_prefix) ? lane.resolved_prefix : []
+    const statuses = prefix.map((row) => row?.status)
+    if (prefix.some((row) => !exactKeyset(row, ['status', 'stock_id']))) {
+      errors.push(`EP46 legacy receipt ${quadrant} resolved_prefix row keyset 不符`)
+    }
+    const unknownIndex = statuses.indexOf('UNKNOWN')
+    const expectedGate = unknownIndex === -1 ? 'PASS' : 'FAIL'
+    const expectedUnknown = unknownIndex === -1
+      ? null
+      : String(prefix[unknownIndex]?.stock_id ?? '')
+    const expectedSelected = prefix
+      .filter((row) => row?.status === 'PASS')
+      .slice(0, lane.capacity)
+      .map((row) => String(row.stock_id))
+    const laneExpectedKeys = expectedUnknown === null
+      ? ['capacity', 'gate', 'resolved_prefix', 'selected_stock_ids']
+      : ['capacity', 'gate', 'resolved_prefix', 'selected_stock_ids', 'unknown_stock_id']
+    if (!exactKeyset(lane, laneExpectedKeys) ||
+        lane.gate !== expectedGate ||
+        !isDeepStrictEqual((lane.selected_stock_ids ?? []).map(String), expectedSelected) ||
+        (expectedUnknown !== null && lane.unknown_stock_id !== expectedUnknown) ||
+        (expectedUnknown === null && Object.hasOwn(lane, 'unknown_stock_id')) ||
+        (unknownIndex !== -1 && unknownIndex !== prefix.length - 1)) {
+      errors.push(`EP46 legacy receipt ${quadrant} derived gate/unknown/selected 不一致`)
+    }
+    let passCount = 0
+    const terminalIndex = statuses.findIndex((status) => {
+      if (status === 'PASS') passCount += 1
+      return status === 'UNKNOWN' || passCount === lane.capacity
+    })
+    const rankedLength = scan.provisional_rankings?.[quadrant]?.length
+    if ((terminalIndex !== -1 && prefix.length !== terminalIndex + 1) ||
+        (terminalIndex === -1 && prefix.length !== rankedLength)) {
+      errors.push(`EP46 legacy receipt ${quadrant} resolved prefix 未在決定點 exact 停止`)
+    }
+    if (expectedGate === 'FAIL') expectedFailed.push(quadrant)
+    for (const row of prefix) resolvedIds.push(String(row?.stock_id ?? ''))
+  }
+  const uniqueResolvedIds = [...new Set(resolvedIds)]
+  if (uniqueResolvedIds.length !== resolvedIds.length) {
+    errors.push('EP46 legacy receipt resolved prefix 跨格重複 stock_id')
+  }
+  if (!exactKeyset(receipt.evaluations, uniqueResolvedIds)) {
+    errors.push('EP46 legacy receipt evaluations keyset 不等於 resolved prefix')
+  } else {
+    for (const stockId of uniqueResolvedIds) {
+      const evaluation = receipt.evaluations[stockId]
+      const prefixRows = Object.values(receipt.quadrants)
+        .flatMap((lane) => lane.resolved_prefix)
+        .filter((row) => String(row.stock_id) === stockId)
+      if (evaluation?.stock_id !== stockId ||
+          prefixRows.length !== 1 ||
+          evaluation?.status !== prefixRows[0]?.status) {
+        errors.push(`EP46 legacy receipt evaluation↔prefix 不一致：${stockId}`)
+      }
+    }
+  }
+  const externalKeys = ['0050', ...uniqueResolvedIds]
+    .sort()
+    .map((stockId) => `finmind:TaiwanStockPrice:${stockId}`)
+  const expectedSourceKeys = [
+    ...externalKeys,
+    'first_pass_scan',
+    'selection_policy',
+    'selection_snapshot',
+  ]
+  const expectedRequestKeys = [...externalKeys, 'runner']
+  if (!exactKeyset(receipt.source_hashes, expectedSourceKeys)) {
+    errors.push('EP46 legacy receipt source_hashes keyset 不等於 benchmark＋resolved prefix＋frozen inputs')
+  }
+  if (!exactKeyset(receipt.request_hashes, expectedRequestKeys)) {
+    errors.push('EP46 legacy receipt request_hashes keyset 不等於 benchmark＋resolved prefix＋runner')
+  }
+  if (Object.values(receipt.source_hashes ?? {}).some((value) => !/^[0-9a-f]{64}$/.test(value)) ||
+      Object.values(receipt.request_hashes ?? {}).some((value) => !/^[0-9a-f]{64}$/.test(value))) {
+    errors.push('EP46 legacy receipt source/request hash 格式錯誤')
+  }
+  const expectedGate = expectedFailed.length ? 'FAIL' : 'PASS'
+  if (!isDeepStrictEqual(receipt.failed_quadrants, expectedFailed) ||
+      receipt.gate !== expectedGate) {
+    errors.push('EP46 legacy receipt top-level gate/failed_quadrants 非 lane derivation')
+  }
+  if (scan.metadata?.episode !== 46 || receipt.ep46_excluded_from_validation !== true) {
+    errors.push('EP46 legacy receipt exclusion flag 與 canonical owner episode 不一致')
+  }
+}
+
+function datePrefix(value) {
+  const match = String(value ?? '').match(/^(\d{4}-\d{2}-\d{2})/)
+  return match?.[1] ?? null
+}
+
+function offsetDate(value, days) {
+  const parsed = new Date(`${value}T00:00:00Z`)
+  parsed.setUTCDate(parsed.getUTCDate() + days)
+  return parsed.toISOString().slice(0, 10)
+}
+
+function validateLegacyEp46Finalization({
+  scan,
+  receipt,
+  scanPath,
+  episodeContract,
+  errors,
+}) {
+  const episodeRoot = path.dirname(scanPath)
+  if (path.basename(scanPath) !== 'biaotai-scan.json') {
+    errors.push('EP46 finalization 必須錨定 canonical biaotai-scan.json')
+  }
+  let receiptPath
+  let finalizationPath
+  try {
+    receiptPath = canonicalRawPath(
+      path.join(episodeRoot, 'selection-preflight.json'),
+      episodeRoot,
+      'EP46 external selection-preflight',
+    )
+    finalizationPath = canonicalRawPath(
+      path.join(episodeRoot, 'selection-finalization.json'),
+      episodeRoot,
+      'EP46 selection-finalization',
+    )
+    const canonicalRoot = fs.realpathSync(episodeRoot)
+    if (path.dirname(receiptPath) !== canonicalRoot ||
+        path.dirname(finalizationPath) !== canonicalRoot) {
+      throw new Error('EP46 finalization artifacts 必須直屬 episode canonical raw root')
+    }
+  } catch (error) {
+    errors.push(`EP46 legacy finalization anchor 無法讀取：${error.message}`)
+    return
+  }
+
+  let externalReceipt
+  let marker
+  const scanRaw = fs.readFileSync(scanPath)
+  const receiptRaw = fs.readFileSync(receiptPath)
+  try {
+    externalReceipt = JSON.parse(receiptRaw.toString('utf8'))
+    marker = readJson(finalizationPath, 'EP46 selection-finalization')
+  } catch (error) {
+    errors.push(`EP46 legacy finalization JSON 無法解析：${error.message}`)
+    return
+  }
+  if (!isDeepStrictEqual(externalReceipt, receipt) ||
+      canonicalJson(externalReceipt) !== canonicalJson(receipt)) {
+    errors.push('EP46 external receipt JSON 未 stable/exact 等於 embedded selection_preflight')
+  }
+  const markerKeys = [
+    'completed_at',
+    'contract_version',
+    'episode',
+    'price_start',
+    'receipt_sha256',
+    'scan_sha256',
+    'selection_week_end',
+    'week_start',
+  ]
+  if (!exactKeyset(marker, markerKeys) ||
+      marker.contract_version !== 'selected-prefix-finalization-v1') {
+    errors.push('EP46 selection-finalization marker schema/keyset 不符')
+  }
+  let canonicalSelectionSlot = null
+  try {
+    canonicalSelectionSlot = canonicalFridaySelectionSlotDate({
+      slot_type: episodeContract.slotType,
+      registry_entry: episodeContract.registry,
+    })
+  } catch (error) {
+    errors.push(`EP46 finalization 無法解析 canonical selection slot：${error.message}`)
+  }
+  const expectedDates = {
+    episode: 'ep46',
+    week_start: canonicalSelectionSlot == null
+      ? null
+      : offsetDate(canonicalSelectionSlot, -4),
+    selection_week_end: canonicalSelectionSlot,
+    price_start: canonicalSelectionSlot == null
+      ? null
+      : offsetDate(canonicalSelectionSlot, -7),
+  }
+  if (marker.episode !== expectedDates.episode ||
+      marker.week_start !== expectedDates.week_start ||
+      marker.selection_week_end !== expectedDates.selection_week_end ||
+      marker.price_start !== expectedDates.price_start ||
+      Object.values(expectedDates).some((value) => value == null)) {
+    errors.push('EP46 selection-finalization episode/week dates 未綁 canonical episode slot')
+  }
+  if (datePrefix(scan.metadata?.week_start) !== expectedDates.week_start ||
+      datePrefix(
+        scan.metadata?.selection_slot_date ?? scan.metadata?.selection_week_end,
+      ) !== expectedDates.selection_week_end ||
+      datePrefix(scan.metadata?.price_start) !== expectedDates.price_start) {
+    errors.push('EP46 scan metadata week dates 未綁 canonical episode slot')
+  }
+  if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?Z$/.test(marker.completed_at ?? '') ||
+      Number.isNaN(Date.parse(marker.completed_at))) {
+    errors.push('EP46 selection-finalization completed_at 不是 UTC ISO timestamp')
+  }
+  const actualScanHash = crypto.createHash('sha256').update(scanRaw).digest('hex')
+  const actualReceiptHash = crypto.createHash('sha256').update(receiptRaw).digest('hex')
+  if (marker.scan_sha256 !== actualScanHash) {
+    errors.push('EP46 selection-finalization scan_sha256 未綁實際 biaotai-scan.json raw bytes')
+  }
+  if (marker.receipt_sha256 !== actualReceiptHash) {
+    errors.push('EP46 selection-finalization receipt_sha256 未綁實際 selection-preflight.json raw bytes')
+  }
+}
+
+function verifyBaselineSourceHash(relativePath, expectedHash, label, errors) {
+  if (typeof relativePath !== 'string' || !relativePath) return
+  const workspaceRoot = path.resolve(podcastDir, '..')
+  const resolved = path.resolve(workspaceRoot, relativePath)
+  if (!resolved.startsWith(`${podcastDir}${path.sep}`)) {
+    errors.push(`${label} path 逃出 podcastDir：${relativePath}`)
+    return
+  }
+  if (!fs.existsSync(resolved)) {
+    errors.push(`${label} source 不存在：${relativePath}`)
+    return
+  }
+  const actualHash = crypto
+    .createHash('sha256')
+    .update(fs.readFileSync(resolved))
+    .digest('hex')
+  if (actualHash !== expectedHash) {
+    errors.push(`${label} source hash 不一致`)
+  }
+}
+
+let scan
+let policy
+let selectionPolicy
+let episodeContract
+let canonicalScanPath
+try {
+  const requestedEpisodeRoot = fs.realpathSync(path.dirname(scanPath))
+  canonicalScanPath = canonicalRawPath(
+    scanPath,
+    path.dirname(scanPath),
+    'biaotai scan',
+  )
+  if (path.dirname(canonicalScanPath) !== requestedEpisodeRoot) {
+    throw new Error('biaotai scan 必須直屬 episode canonical raw root')
+  }
+  scan = readJson(canonicalScanPath, 'biaotai scan')
+  policy = readJson(policyPath, 'Round 6 policy')
+  selectionPolicy = readJson(selectionPolicyPath, 'A2 selection policy')
+  const expectedEpisodeBeforeContractLoad = Number(epArg.slice(2))
+  if (scan.metadata?.episode !== expectedEpisodeBeforeContractLoad) {
+    throw new Error(
+      `CLI episode ${epArg.toUpperCase()} 與 scan metadata.episode=${String(scan.metadata?.episode)} 不一致`,
+    )
+  }
+  episodeContract = loadEpisodeContract({
+    podcastDir,
+    episodeArg: epArg,
+    episodeRegistryPath,
+    episodeTypesPath,
+  })
+} catch (error) {
+  console.error(`FAIL: ${error.message}`)
+  process.exit(1)
+}
+
+const errors = []
+const expectedEpisode = Number(epArg.slice(2))
+const expectedEpisodeContractPayload = {
+  contract_version: EPISODE_CONTRACT_VERSION,
+  episode: epArg,
+  slot_type: episodeContract.slotType,
+  registry_entry: episodeContract.registry,
+  type_snapshot: episodeContract.type,
+  source_hashes: {
+    episode_registry: episodeContract.sources.episodeRegistry.sha256,
+    episode_types: episodeContract.sources.episodeTypes.sha256,
+  },
+}
+const expectedEpisodeContract = {
+  ...expectedEpisodeContractPayload,
+  snapshot_sha256: canonicalSha256(expectedEpisodeContractPayload),
+}
+try {
+  const canonicalFridaySlot = canonicalFridaySelectionSlotDate(expectedEpisodeContract)
+  const scanSelectionSlot = scan.metadata?.selection_slot_date
+    ?? scan.metadata?.selection_week_end
+  if (canonicalFridaySlot !== null && scanSelectionSlot !== canonicalFridaySlot) {
+    errors.push(
+      `metadata.selection_slot_date 必須綁 canonical episode slot ${canonicalFridaySlot}`,
+    )
+  }
+} catch (error) {
+  errors.push(`canonical episode selection slot 不合法：${error.message}`)
+}
+if (scan.metadata?.episode !== expectedEpisode) {
+  errors.push(
+    `CLI episode ${epArg.toUpperCase()} 與 scan metadata.episode=${String(scan.metadata?.episode)} 不一致`,
+  )
+}
+const requireArray = (key) => {
+  if (!Array.isArray(scan[key])) errors.push(`缺少四格 capability array：${key}`)
+}
+for (const key of [
+  'main_ranking',
+  'q1_a1_shadow_ranking',
+  'expressed_ranking',
+  'flow_out_ranking',
+  'divergence_ranking',
+  'divergence_shadow_ranking',
+  'same_quadrant_cooldown',
+]) requireArray(key)
+
+if (scan.metadata?.rule_version !== EXPECTED_RULE_VERSION) {
+  errors.push(
+    `metadata.rule_version 必須是 ${EXPECTED_RULE_VERSION}，實為 ${String(scan.metadata?.rule_version)}`,
+  )
+}
+const q2Policy = scan.q2_entry_policy
+if (q2Policy?.policy_version !== EXPECTED_Q2_POLICY_VERSION ||
+    q2Policy?.entry_class_source !== 'latest_prior_published_episode_public_q2_seats' ||
+    q2Policy?.new?.rule_id !== 'q2_new_raw_weekly_return_gt_20' ||
+    q2Policy?.new?.raw_return_operator !== '>' ||
+    q2Policy?.new?.raw_return_threshold_pct !== 20 ||
+    q2Policy?.continuation?.foreign_min_lots !== 500 ||
+    q2Policy?.continuation?.trust_min_lots !== 500 ||
+    q2Policy?.adoption?.owner_override_episode !== 46 ||
+    q2Policy?.adoption?.owner_override_counts_toward_prospective_review !== false) {
+  errors.push('q2_entry_policy 未完整綁定 new raw>20／continuation F&T>=500／EP46 override')
+}
+if (scan.metadata?.q2_entry_policy_version !== EXPECTED_Q2_POLICY_VERSION) {
+  errors.push('metadata.q2_entry_policy_version 未綁定 v5 Q2 policy')
+}
+if (scan.metadata?.episode === 46 &&
+    scan.metadata?.q2_entry_review_eligible !== false) {
+  errors.push('EP46 owner override 不得計入 Q2 prospective review')
+}
+
+const q2Baseline = scan.q2_entry_baseline
+if (!q2Baseline ||
+    typeof q2Baseline.source_episode !== 'string' ||
+    !/^\d{4}-\d{2}-\d{2}$/.test(q2Baseline.source_selection_week_end ?? '') ||
+    !/^\d{4}-\d{2}-\d{2}\([A-Z][a-z]{2}\)$/.test(q2Baseline.source_selection_week_end_label ?? '') ||
+    typeof q2Baseline.source_published_at !== 'string' ||
+    q2Baseline.source_published_at.length === 0 ||
+    !/^[0-9a-f]{64}$/.test(q2Baseline.source_published_calls_sha256 ?? '') ||
+    !/^[0-9a-f]{64}$/.test(q2Baseline.source_scan_sha256 ?? '') ||
+    typeof q2Baseline.source_published_calls_path !== 'string' ||
+    typeof q2Baseline.source_scan_path !== 'string' ||
+    !Array.isArray(q2Baseline.public_q2_stock_ids)) {
+  errors.push('q2_entry_baseline 缺正式 published calls／source scan provenance')
+} else {
+  verifyBaselineSourceHash(
+    q2Baseline.source_published_calls_path,
+    q2Baseline.source_published_calls_sha256,
+    'Q2 baseline published calls',
+    errors,
+  )
+  verifyBaselineSourceHash(
+    q2Baseline.source_scan_path,
+    q2Baseline.source_scan_sha256,
+    'Q2 baseline source scan',
+    errors,
+  )
+}
+if (policy.policy_version !== EXPECTED_POLICY_VERSION) {
+  errors.push(
+    `canonical policy_version 必須是 ${EXPECTED_POLICY_VERSION}，實為 ${String(policy.policy_version)}`,
+  )
+}
+if (scan.metadata?.policy_version !== policy.policy_version ||
+    scan.policy?.policy_version !== policy.policy_version) {
+  errors.push('scan metadata／payload 沒有綁定 canonical Round 6 policy_version')
+}
+if (!isDeepStrictEqual(scan.policy, policy)) {
+  errors.push('scan.policy 與 canonical Round 6 policy payload 不一致')
+}
+
+const expectedPolicyHash = crypto
+  .createHash('sha256')
+  .update(fs.readFileSync(policyPath))
+  .digest('hex')
+if (scan.metadata?.policy_sha256 !== expectedPolicyHash) {
+  errors.push(
+    `metadata.policy_sha256 未綁定 canonical policy（expected ${expectedPolicyHash}）`,
+  )
+}
+if (scan.validation?.policy_hash_gate !== 'PASS') {
+  errors.push('validation.policy_hash_gate 不是 PASS')
+}
+if (scan.validation?.q2_entry_policy_gate !== 'PASS') {
+  errors.push('validation.q2_entry_policy_gate 不是 PASS')
+}
+if (scan.validation?.q2_entry_baseline_hash_gate !== 'PASS') {
+  errors.push('validation.q2_entry_baseline_hash_gate 不是 PASS')
+}
+if (scan.validation?.issued_common_shares_gate !== 'PASS') {
+  errors.push('validation.issued_common_shares_gate 不是 PASS')
+}
+
+if (selectionPolicy?.policy_version !== EXPECTED_SELECTION_POLICY_VERSION ||
+    selectionPolicy?.status !== 'provisional_live' ||
+    !isDeepStrictEqual(selectionPolicy?.public_capacity, {
+      q1: 2, q2: 2, q3: 2, q4: 2,
+    }) ||
+    !isDeepStrictEqual(selectionPolicy?.q1_ranking, [
+      'weak_share_ratio_desc',
+      'q_weaker_side_over_adv_desc',
+      'weak_ntd_desc',
+      'persistence_desc',
+      'stock_id_asc',
+    ]) ||
+    selectionPolicy?.sector_concentration?.selection_gate !== false ||
+    selectionPolicy?.sector_concentration?.mode !== 'disclosure_only' ||
+    selectionPolicy?.q3_semantics?.machine_key !==
+      'foreign_trust_dual_sell_price_not_materially_lagging_market' ||
+    selectionPolicy?.q3_semantics?.public_label !==
+      '③ 外資投信雙賣＋股價還撐著' ||
+    selectionPolicy?.adoption?.owner_override_episode !== 46 ||
+    selectionPolicy?.adoption?.owner_override_counts_toward_validation !== false ||
+    selectionPolicy?.adoption?.paired_outcome_n_at_adoption !== 0 ||
+    selectionPolicy?.adoption?.superiority_claim !== false) {
+  errors.push('canonical A2 policy 未鎖定 price/rank/max2/NO-CAP/Q3 semantics')
+}
+if (!isDeepStrictEqual(scan.selection_policy, selectionPolicy)) {
+  errors.push('scan.selection_policy 與 canonical A2 selection policy 不一致')
+}
+const expectedSelectionPolicyHash = crypto
+  .createHash('sha256')
+  .update(fs.readFileSync(selectionPolicyPath))
+  .digest('hex')
+if (scan.selection_policy_hash !== expectedSelectionPolicyHash ||
+    scan.metadata?.selection_policy_sha256 !== expectedSelectionPolicyHash ||
+    scan.metadata?.selection_policy_version !== EXPECTED_SELECTION_POLICY_VERSION) {
+  errors.push('scan 未以 canonical hash/version 綁定 A2 selection policy')
+}
+if (scan.validation?.selection_policy_hash_gate !== 'PASS') {
+  errors.push('validation.selection_policy_hash_gate 不是 PASS')
+}
+if (scan.quadrant_semantics?.q3?.machine_key !==
+      'foreign_trust_dual_sell_price_not_materially_lagging_market' ||
+    scan.quadrant_semantics?.q3?.public_label !==
+      '③ 外資投信雙賣＋股價還撐著') {
+  errors.push('Q3 canonical machine/public semantics 不一致')
+}
+
+const rankingKeys = ['q1', 'q2', 'q3', 'q4']
+if (!scan.provisional_rankings || rankingKeys.some(
+  (key) => !Array.isArray(scan.provisional_rankings?.[key]),
+)) {
+  errors.push('provisional_rankings 必須完整包含 q1..q4 arrays')
+}
+const expectedSelectionSnapshotHash = crypto
+  .createHash('sha256')
+  .update(canonicalJson({
+    ...(scan.metadata?.selection_slot_date || scan.metadata?.market_as_of_date
+      ? {
+          selection_slot_date: scan.metadata?.selection_slot_date,
+          market_as_of_date: scan.metadata?.market_as_of_date,
+        }
+      : { selection_week_end: scan.metadata?.selection_week_end }),
+    selection_policy_sha256: expectedSelectionPolicyHash,
+    provisional_rankings: scan.provisional_rankings,
+  }))
+  .digest('hex')
+if (scan.selection_snapshot_sha256 !== expectedSelectionSnapshotHash) {
+  errors.push('selection_snapshot_sha256 未綁定本週 policy/rankings')
+}
+
+const receipt = scan.selection_preflight
+if (receipt?.contract_version !== 'selected-prefix-preflight-v1' ||
+    receipt?.gate !== 'PASS') {
+  errors.push('selected-prefix preflight 缺失或未 PASS（PENDING/FAIL 一律 fail-closed）')
+} else {
+  const selectionSlotDate = scan.metadata?.selection_slot_date
+    ?? scan.metadata?.selection_week_end
+  const asOf = scan.metadata?.market_as_of_date
+    ?? scan.metadata?.selection_week_end
+  const asOfDate = /^\d{4}-\d{2}-\d{2}$/.test(asOf ?? '')
+    ? new Date(`${asOf}T00:00:00Z`)
+    : null
+  const expectedExclusive = asOfDate
+    ? new Date(asOfDate.getTime() + 86400000).toISOString().slice(0, 10)
+    : null
+  if (receipt.as_of_date !== asOf || receipt.end_date_exclusive !== expectedExclusive ||
+      (receipt.selection_slot_date != null && receipt.selection_slot_date !== selectionSlotDate) ||
+      (receipt.market_as_of_date != null && receipt.market_as_of_date !== asOf)) {
+    errors.push('selected-prefix preflight selection-slot/market-as-of/end-exclusive 不一致')
+  }
+  const hashes = receipt.source_hashes
+  if (!hashes || typeof hashes !== 'object' || Array.isArray(hashes) ||
+      Object.keys(hashes).length === 0 ||
+      Object.values(hashes).some((value) => !/^[0-9a-f]{64}$/.test(value))) {
+    errors.push('selected-prefix preflight source_hashes 缺失或格式錯誤')
+  } else if (hashes.selection_policy !== expectedSelectionPolicyHash) {
+    errors.push('selected-prefix preflight selection_policy source hash 不一致')
+  } else if (hashes.selection_snapshot !== expectedSelectionSnapshotHash) {
+    errors.push('selected-prefix preflight selection_snapshot source hash 不一致')
+  }
+  const publicKeys = {
+    q1: 'main_ranking',
+    q2: 'expressed_ranking',
+    q3: 'flow_out_ranking',
+    q4: 'divergence_ranking',
+  }
+  for (const key of rankingKeys) {
+    const lane = receipt.quadrants?.[key]
+    const ranked = scan.provisional_rankings?.[key]
+    if (!lane || lane.capacity !== 2 || !Array.isArray(lane.resolved_prefix) ||
+        !Array.isArray(lane.selected_stock_ids) || !Array.isArray(ranked)) {
+      errors.push(`selected-prefix preflight ${key} schema/capacity 不符`)
+      continue
+    }
+    const prefixIds = lane.resolved_prefix.map((row) => String(row?.stock_id ?? ''))
+    if (!isDeepStrictEqual(prefixIds, ranked.slice(0, prefixIds.length))) {
+      errors.push(`selected-prefix preflight ${key} 不是 provisional ranked prefix`)
+    }
+    if (lane.resolved_prefix.some(
+      (row) => !['PASS', 'HARD_BLOCK', 'UNKNOWN'].includes(row?.status),
+    )) {
+      errors.push(`selected-prefix preflight ${key} status 非 contract enum`)
+    }
+    if (lane.resolved_prefix.some((row) => row?.status === 'UNKNOWN')) {
+      errors.push(`selected-prefix preflight ${key} prefix 含 UNKNOWN，必須 fail-closed`)
+    }
+    const expectedSelected = lane.resolved_prefix
+      .filter((row) => row.status === 'PASS')
+      .slice(0, lane.capacity)
+      .map((row) => String(row.stock_id))
+    if (!isDeepStrictEqual(lane.selected_stock_ids.map(String), expectedSelected)) {
+      errors.push(`selected-prefix preflight ${key} selected_stock_ids 非 prefix PASS 順序`)
+    }
+    if (expectedSelected.length < lane.capacity && prefixIds.length < ranked.length) {
+      errors.push(`selected-prefix preflight ${key} 未填滿席次卻提前停止 prefix`)
+    }
+    const publicIds = (scan[publicKeys[key]] ?? []).map((row) => String(row?.stock_id))
+    if (!isDeepStrictEqual(publicIds, expectedSelected)) {
+      errors.push(`公開 ${key} roster 與 selected-prefix receipt 不一致`)
+    }
+  }
+  if (expectedEpisode === 46) {
+    validateLegacyEp46Receipt({ receipt, scan, errors })
+    validateLegacyEp46Finalization({
+      scan,
+      receipt,
+      scanPath: canonicalScanPath,
+      episodeContract,
+      errors,
+    })
+  }
+}
+if (scan.validation?.selected_prefix_preflight_gate !== 'PASS') {
+  errors.push('validation.selected_prefix_preflight_gate 不是 PASS')
+}
+
+const experimentOwnerEpisodeRaw = String(
+  scan.selection_policy?.adoption?.owner_override_episode ?? '',
+).replace(/^ep/i, '')
+const experimentOwnerEpisode = /^\d+$/.test(experimentOwnerEpisodeRaw)
+  ? Number(experimentOwnerEpisodeRaw)
+  : null
+const ownerOverrideCounts =
+  scan.selection_policy?.adoption?.owner_override_counts_toward_validation === true
+const expectedExclusion = {
+  episode: `EP${scan.metadata?.episode}`,
+  owner_override_episode: `EP${experimentOwnerEpisode}`,
+  owner_override_counts_toward_validation: ownerOverrideCounts,
+  excluded: scan.metadata?.episode === experimentOwnerEpisode && !ownerOverrideCounts,
+}
+const experimentRequired = Number.isInteger(scan.metadata?.episode) &&
+  Number.isInteger(experimentOwnerEpisode) &&
+  scan.metadata.episode > experimentOwnerEpisode &&
+  episodeContract.slotType === 'fri'
+
+if (receipt?.ep46_excluded_from_validation !== expectedExclusion.excluded) {
+  errors.push('owner override legacy exclusion projection 與 policy/episode 不一致')
+}
+if (receipt?.owner_override_exclusion != null &&
+    !isDeepStrictEqual(receipt.owner_override_exclusion, expectedExclusion)) {
+  errors.push('owner_override_exclusion 與 canonical policy/episode 不一致')
+}
+if (scan.owner_override_exclusion != null &&
+    !isDeepStrictEqual(scan.owner_override_exclusion, expectedExclusion)) {
+  errors.push('scan.owner_override_exclusion 與 canonical policy/episode 不一致')
+}
+
+if (experimentRequired) {
+  if (!isDeepStrictEqual(scan.episode_contract, expectedEpisodeContract)) {
+    errors.push('prospective scan.episode_contract 未 exact 綁定 canonical registry/type bytes')
+  }
+  if (!isDeepStrictEqual(scan.selection_experiment, receipt?.selection_experiment)) {
+    errors.push('final scan.selection_experiment 與 immutable receipt 不一致')
+  }
+  if (!isDeepStrictEqual(receipt?.owner_override_exclusion, expectedExclusion)) {
+    errors.push('prospective receipt 缺 snapshot-bound owner_override_exclusion')
+  }
+  const snapshotName = receipt?.first_pass_snapshot_path
+  let snapshotPath = null
+  if (typeof snapshotName === 'string' && path.basename(snapshotName) === snapshotName) {
+    try {
+      snapshotPath = canonicalRawPath(
+        path.join(path.dirname(scanPath), snapshotName),
+        path.dirname(scanPath),
+        'first-pass snapshot',
+      )
+    } catch (error) {
+      errors.push(error.message)
+    }
+  }
+  if (!snapshotPath || !fs.existsSync(snapshotPath)) {
+    errors.push('prospective receipt 缺 immutable first-pass snapshot bytes')
+  } else {
+    const firstPassRaw = fs.readFileSync(snapshotPath, 'utf8')
+    try {
+      const firstPassScan = JSON.parse(firstPassRaw)
+      verifySelectionPreflightReceipt({ scan: firstPassScan, scanRaw: firstPassRaw, receipt })
+    } catch (error) {
+      errors.push(`prospective immutable source replay FAIL：${error.message}`)
+    }
+  }
+  const shadowActual = (scan.q1_a1_shadow_selected ?? [])
+    .map((row) => String(row?.stock_id ?? ''))
+  if (!isDeepStrictEqual(
+    shadowActual,
+    receipt?.selection_experiment?.rosters?.a1_shadow?.actual_selected_stock_ids ?? [],
+  )) {
+    errors.push('A1 shadow actual roster 與 frozen receipt 不一致')
+  }
+} else if (scan.metadata?.episode > experimentOwnerEpisode &&
+           episodeContract.slotType !== 'fri' && receipt?.selection_experiment) {
+  errors.push('canonical 非 fri slot 不得用 parity 夾帶 selection_experiment')
+}
+
+const raw = scan.quadrant_34_raw_rankings
+if (!raw || !Array.isArray(raw.flow_out) || !Array.isArray(raw.divergence)) {
+  errors.push('quadrant_34_raw_rankings 必須完整包含 flow_out／divergence arrays')
+}
+const counts = scan.quadrant_34_candidate_counts
+if (!counts ||
+    !nonNegativeInteger(counts.flow_out) ||
+    !nonNegativeInteger(counts.divergence)) {
+  errors.push('quadrant_34_candidate_counts 必須完整包含非負整數 flow_out／divergence')
+} else if (raw?.flow_out && raw?.divergence &&
+           (counts.flow_out !== raw.flow_out.length ||
+            counts.divergence !== raw.divergence.length)) {
+  errors.push('quadrant_34_candidate_counts 與 raw rankings 長度不一致')
+}
+const eligible = scan.quadrant_34_public_eligible_counts
+if (!eligible ||
+    !nonNegativeInteger(eligible.flow_out) ||
+    !nonNegativeInteger(eligible.divergence)) {
+  errors.push('quadrant_34_public_eligible_counts 必須完整包含非負整數 flow_out／divergence')
+}
+if (!scan.q4_disclosure || typeof scan.q4_disclosure !== 'object') {
+  errors.push('q4_disclosure 缺失；④ 不得在未揭露歷史紀錄時發布')
+}
+
+const baselineQ2StockIds = new Set(
+  Array.isArray(q2Baseline?.public_q2_stock_ids)
+    ? q2Baseline.public_q2_stock_ids.map(String)
+    : [],
+)
+if (!Array.isArray(scan.evidence) || scan.evidence.length === 0) {
+  errors.push('evidence 必須包含 typed Q2 entry gate')
+} else {
+  for (const row of scan.evidence) {
+    const q12 = row?.gates?.quadrant_1_2
+    if (!q12 || q12.raw_price_stage !== 'q2') continue
+    const stockId = String(row?.stock_id)
+    const expectedEntryClass = baselineQ2StockIds.has(stockId)
+      ? 'continuation'
+      : 'new'
+    if (!['new', 'continuation'].includes(q12.entry_class)) {
+      errors.push(`Q2 evidence entry_class 非 typed enum：${stockId}`)
+      continue
+    }
+    if (q12.entry_class !== expectedEntryClass) {
+      errors.push(
+        `Q2 evidence entry_class 與 baseline 公開席不一致：${stockId} ` +
+        `expected=${expectedEntryClass} actual=${q12.entry_class}`,
+      )
+    }
+    if ('q2_scale_pass' in q12 ||
+        'selected_scale_pass' in q12 ||
+        'selected_entry_gate_pass' in q12) {
+      errors.push(`Q2 evidence 留有曖昧 legacy gate 欄：${stockId}`)
+    }
+    const foreignLots = Number(row?.metrics?.foreign_lots)
+    const trustLots = Number(row?.metrics?.trust_lots)
+    const rawReturn = Number(row?.metrics?.raw_return_pct)
+    let expectedEntryGate
+    if (q12.entry_class === 'new') {
+      expectedEntryGate = Number.isFinite(rawReturn) && rawReturn > 20
+      if (q12.q2_new_raw_return_gt_20 !== expectedEntryGate ||
+          q12.q2_entry_gate?.entry_class !== 'new' ||
+          q12.q2_entry_gate?.rule_id !== 'q2_new_raw_weekly_return_gt_20') {
+        errors.push(`new-entry raw>20 typed gate 不一致：${stockId}`)
+      }
+    } else {
+      expectedEntryGate = (
+        Number.isFinite(foreignLots) && foreignLots >= 500 &&
+        Number.isFinite(trustLots) && trustLots >= 500
+      )
+      if (q12.q2_foreign_at_least_500 !== (foreignLots >= 500) ||
+          q12.q2_trust_at_least_500 !== (trustLots >= 500) ||
+          q12.q2_continuation_lots_gate_pass !== expectedEntryGate ||
+          q12.q2_entry_gate?.entry_class !== 'continuation' ||
+          q12.q2_entry_gate?.rule_id !==
+            'q2_continuation_foreign_and_trust_each_at_least_500_lots') {
+        errors.push(`continuation F/T>=500 typed gate 不一致：${stockId}`)
+      }
+    }
+    if (q12.q2_entry_gate?.policy_version !== EXPECTED_Q2_POLICY_VERSION ||
+        q12.q2_entry_gate?.passed !== expectedEntryGate ||
+        q12.q2_entry_gate_pass !== expectedEntryGate ||
+        q12.authoritative_price_stage_gate_pass !== expectedEntryGate) {
+      errors.push(`Q2 authoritative entry gate 不一致：${stockId}`)
+    }
+    const expectedTrigger = [
+      q12.weekly_dual_buy,
+      q12.q_at_least_0_02,
+      q12.recent2_both_positive,
+      expectedEntryGate,
+      q12.common_pass,
+      q12.regime_price_gate,
+    ].every(Boolean)
+    if (q12.trigger !== expectedTrigger) {
+      errors.push(`Q2 trigger 未保留 shared gates：${stockId}`)
+    }
+    if (row?.status?.trigger === true &&
+        (!q12.trigger || !expectedEntryGate)) {
+      errors.push(`公開 trigger 未通過 authoritative Q2 gate：${stockId}`)
+    }
+  }
+}
+
+if (Array.isArray(scan.evidence) && Array.isArray(scan.provisional_rankings?.q1)) {
+  const q1Rows = scan.evidence.filter((row) => (
+    row?.status?.trigger === true &&
+    row?.gates?.quadrant_1_2?.price_stage === 'q1'
+  ))
+  for (const row of q1Rows) {
+    const stockId = String(row?.stock_id)
+    const q12 = row?.gates?.quadrant_1_2
+    const hasAction = (row?.price?.corporate_actions?.length ?? 0) > 0
+    const expectedBasis = hasAction ? 'adjusted_return_pct' : 'raw_return_pct'
+    const expectedReturn = Number(
+      row?.metrics?.[hasAction ? 'adjusted_return_pct' : 'raw_return_pct'],
+    )
+    if (row?.gates?.corporate_action_verified !== true ||
+        q12?.price_stage_basis !== expectedBasis ||
+        Number(q12?.price_stage_return_pct) !== expectedReturn ||
+        q12?.q1_price_band_pass !== (Number.isFinite(expectedReturn) && Math.abs(expectedReturn) <= 3)) {
+      errors.push(`Q1 event-aware abs<=3 price_stage 不一致：${stockId}`)
+    }
+    for (const metric of [
+      'weak_share_ratio',
+      'q_weaker_side_over_adv',
+      'weak_ntd',
+      'persistence',
+    ]) {
+      if (!Number.isFinite(Number(row?.metrics?.[metric]))) {
+        errors.push(`Q1 A2 ranking metric 缺失：${stockId}.${metric}`)
+      }
+    }
+  }
+  const expectedQ1 = q1Rows.sort((left, right) => {
+    const lm = left.metrics
+    const rm = right.metrics
+    return (Number(rm.weak_share_ratio) - Number(lm.weak_share_ratio)) ||
+      (Number(rm.q_weaker_side_over_adv) - Number(lm.q_weaker_side_over_adv)) ||
+      (Number(rm.weak_ntd) - Number(lm.weak_ntd)) ||
+      (Number(rm.persistence) - Number(lm.persistence)) ||
+      String(left.stock_id).localeCompare(String(right.stock_id))
+  }).map((row) => String(row.stock_id))
+  if (!isDeepStrictEqual(scan.provisional_rankings.q1.map(String), expectedQ1)) {
+    errors.push('provisional Q1 未依 weak_share→q→weak_ntd→persistence→stock_id 排序')
+  }
+  const expectedShadowQ1 = [...q1Rows].sort((left, right) => {
+    const lm = left.metrics
+    const rm = right.metrics
+    return (Number(rm.q_weaker_side_over_adv) - Number(lm.q_weaker_side_over_adv)) ||
+      (Number(rm.weak_share_ratio) - Number(lm.weak_share_ratio)) ||
+      (Number(rm.weak_ntd) - Number(lm.weak_ntd)) ||
+      (Number(rm.persistence) - Number(lm.persistence)) ||
+      String(left.stock_id).localeCompare(String(right.stock_id))
+  }).map((row) => String(row.stock_id))
+  if (!isDeepStrictEqual(
+    scan.q1_a1_shadow_ranking.map((row) => String(row?.stock_id)),
+    expectedShadowQ1,
+  )) {
+    errors.push('Q1 A1 q-first shadow ranking 缺失或排序錯誤')
+  }
+}
+
+if (Array.isArray(scan.expressed_ranking)) {
+  if (scan.expressed_ranking.length > 2) {
+    errors.push('expressed_ranking 超過公開 Q2 2 席')
+  }
+  const evidenceByStockId = new Map()
+  if (Array.isArray(scan.evidence)) {
+    for (const row of scan.evidence) {
+      const stockId = String(row?.stock_id)
+      const rows = evidenceByStockId.get(stockId) ?? []
+      rows.push(row)
+      evidenceByStockId.set(stockId, rows)
+    }
+  }
+  const rankedStockIds = new Set()
+  for (const rankingRow of scan.expressed_ranking) {
+    const stockId = String(rankingRow?.stock_id ?? '')
+    if (!stockId) {
+      errors.push('expressed_ranking 列缺 stock_id')
+      continue
+    }
+    if (rankedStockIds.has(stockId)) {
+      errors.push(`expressed_ranking 重複 stock_id：${stockId}`)
+    }
+    rankedStockIds.add(stockId)
+    const matchingEvidence = evidenceByStockId.get(stockId) ?? []
+    if (matchingEvidence.length !== 1) {
+      errors.push(
+        `expressed_ranking 無唯一 evidence：${stockId} count=${matchingEvidence.length}`,
+      )
+      continue
+    }
+    const evidenceRow = matchingEvidence[0]
+    const q12 = evidenceRow?.gates?.quadrant_1_2
+    if (evidenceRow?.status?.trigger !== true || q12?.trigger !== true) {
+      errors.push(`expressed_ranking 含未觸發 evidence：${stockId}`)
+    }
+  }
+}
+
+for (const [key, quadrant] of [
+  ['flow_out_ranking', 3],
+  ['divergence_ranking', 4],
+]) {
+  if (!Array.isArray(scan[key])) continue
+  if (scan[key].length > 2) errors.push(`${key} 超過公開 2 席`)
+  for (const row of scan[key]) {
+    if (row?.quadrant !== quadrant) {
+      errors.push(`${key} 含 quadrant != ${quadrant} 的列：${String(row?.stock_id)}`)
+    }
+  }
+}
+
+if (errors.length) {
+  console.error(`FAIL: ${epArg.toUpperCase()} biaotai scan 不具 v5 四象限 capability`)
+  for (const error of errors) console.error(`- ${error}`)
+  console.error('Q3/Q4 array 可以是空榜，但 schema／policy／raw pool／candidate counts 不得缺席。')
+  process.exit(1)
+}
+
+console.log(
+  `PASS: ${epArg.toUpperCase()} biaotai scan = ${EXPECTED_RULE_VERSION}；` +
+  `① ${scan.main_ranking.length}／② ${scan.expressed_ranking.length}／` +
+  `③ ${scan.flow_out_ranking.length}／④ ${scan.divergence_ranking.length}；` +
+  `③④全市場候選 ${counts.flow_out}／${counts.divergence}`,
+)

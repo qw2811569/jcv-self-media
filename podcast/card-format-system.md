@@ -25,7 +25,8 @@
 
 - 單集產出＝對帳單、開獎卡、下週族群風向卡、逐字稿、rundown、frozen-calls.json、gen 腳本、data csv… → 全進 `ep<N>/`。
   - 例：`ep37/EP37-每週對帳單-2026-07-14.jpg`（不是 `weekly-scorecard-2026-07-14/`）。
-- **檔名可演進，角色不可消失**：EP40 起 `deliverables.json` 用角色指到實檔；週五四卡固定角色為 `cover`／`reveal`／`matrix`／`ranking`，避免關鍵字改名後 gate 靜默漏驗。範本見 `tools/ep-deliverables.{fri,wed}.template.json`。
+- **檔名可演進，角色不可消失**：EP40 起 `deliverables.json` 用角色指到實檔；週五預設 `core4` 固定角色為 `cover`／`reveal`／`matrix`／`ranking`。角色固定四個，不得靠多塞一個 key 靜默加頁。範本見 `tools/ep-deliverables.{fri,wed}.template.json`。
+- `card-qa.config.json` 要逐卡斷言時，用 `scopes.<deliverable-role>` 綁上述角色；checker 由 manifest 的實檔路徑找 companion HTML。`scopes` 模式下，任何 HTML 對不到角色都直接 FAIL。沒有 `scopes` 的 EP42 等舊 config 維持整集共用，但 console 必須明印 legacy，不得假裝已逐卡。
 - **不進 `ep<N>/` 的只有兩類**：① 跨集基建 `tools/`、`review/`；② 跨集**教學系列**（`估值三把尺/`、`匯率與台股/`、`投信買盤/` 這種一主題多集共用的教材，維持主題命名）。
 - 歷史殘留 `weekly-scorecard-2026-06-23/` 是舊散落（此鐵律前），不追改；**新的一律照上面**。
 
@@ -34,7 +35,7 @@
 | 集號 | 星期 | 主軸 | 該集 `ep<N>/` 放什麼 |
 |---|---|---|---|
 | **奇數**（EP33/35/**37**/39） | 週三 | 追蹤池深度＋**每週對帳單** | `EP<N>-每週對帳單-*.jpg`、gen、csv、逐字稿；EP41 起加 `deliverables.json` |
-| **偶數**（EP34/36/**38**/40） | 週五 | 大盤週報＋**上週開獎＋下週趨勢 forecast** | 下週族群風向四卡、**`frozen-calls.json`（forecast register）**、`biaotai-scan.json`、逐字稿；EP40 起加 `deliverables.json` |
+| **偶數**（EP34/36/**38**/40） | 週五 | 大盤週報＋**上週開獎＋下週趨勢 forecast** | 下週族群風向輪播（預設四卡；必要時依 §4.1 加 evidence）、**`frozen-calls.json`（forecast register）**、`biaotai-scan.json`、逐字稿；EP40 起加 `deliverables.json` |
 
 → **對帳單＝奇數週三集**；**下週趨勢 forecast / 開獎＝偶數週五集**。`frozen-calls.json` 只在偶數（週五）集出現。
 
@@ -105,6 +106,7 @@
 - **個股解析封面**：`stock_name`(巨大)·`code`·`industry_tag` pill·`lead_sentence`(母題口吻「高檔，我不追漲最兇的…」)·`headline`(橘)·`kpi×1-2`·`asOf`。內頁序：發生什麼 → 核心數字 → 比較尺 → 下車門檻。
 - **對帳單封面**：巨大 `net_summary`(如 3紅7綠)·最佳`best`/最差`worst` ±%·`period`(對帳期間)·`scope_label`·`headline`·`disclosure`；表格移第 2 頁。**不放平均報酬**，避免追蹤名單被誤讀成等權投組績效。
 - **本週族群榜 actual**：預設用 EP31 / EP33 單張表格型代表個股榜；`headline` + `top代表股` + `sector tag` + 橘/灰 bar + `rotation_note` + 底部驗證點。若另做 carousel，封面不能取代代表個股排行，第二張以前必須回到個股榜。
+- 族群榜標題若出現「這 N 天」，N 是資料事實：只由 `sector-board.json.window.session_dates` 推導並用中文數字（兩天／三天／五天），不得手填阿拉伯數字；`check-card-qa` 必須反查卡面與資料一致。
 - **下週預測榜封面**：同版型、語氣轉未來；`prediction_id`·`evaluation_window`·top3 預測+理由+觀察股；視覺加**虛線/問號**暗示「未發生」，與本週榜一眼區分。
 
 ### 4.1 「下週族群風向」系列 LOCK（2026-07-03 用戶定案 · EP34 起）
@@ -143,7 +145,7 @@
 - ~~m-note 必帶誠實句~~（2026-07-24 用戶撤銷：自我表態句＝AI 文案病 §13.5F，誠實用開獎內容本身呈現，不用宣告）。
 - **週間下修規則**（2026-07-03 立 · 2026-07-25 依 card-first 收斂）：週三集公開改口**不覆寫原 call 的 verdict**（否則等於把週一到週三已看到的行情回灌原預測，破壞凍結）。原卡照原窗開獎，另在該列加 `下修` 註記（灰框 pill＋「週三喊 X」）呈現修正軌跡；若改口形成新方向，另開新 call、新窗口、下集起算。誠實更新照樣是內容，但不折抵原帳。
 - **排行頁組織原則**（2026-07-04 用戶定調）：排行卡回答「**下週籌碼在哪一種盤**」。用**法人買賣 × 價格 四象限**排序（軸＝外資＋投信在買/在賣 × 價漲了沒）。**不放「對上週變動」標記**（曾做 續/降層/反轉 chip 被用戶否決：meta 資訊不屬於答案欄）；跟上週的對照由開獎頁負責。
-  - **⚠️ 卡面與口播禁用「手」比喻（2026-07-18 用戶定案）**：不寫「手／手進／手退／兩隻手／法人手／先看手／手×價」，一律白話——「法人在買／在賣」「外資投信雙買／雙賣」「外資投信對做（背離）」。四象限格名＝`① 法人買＋價沒動`／`② 法人買＋價已噴`／`③ 法人賣＋價跌`／`④ 外資投信對做／背離`。原因：「手」無定義會卡住聽眾（用戶原話「什麼叫先看手？手是什麼用語」）。shot.mjs 已加 `forbiddenMetaphor` gate（卡面掃到任何「手」即 render FAIL）。
+  - **⚠️ 卡面與口播禁用「手」比喻（2026-07-18 用戶定案）**：不寫「手／手進／手退／兩隻手／法人手／先看手／手×價」，一律白話——「法人在買／在賣」「外資投信雙買／雙賣」「外資投信對做（背離）」。四象限格名＝`① 法人買＋價沒動`／`② 法人買＋價已噴`／`③ 外資投信雙賣＋股價還撐著`／`④ 外資投信對做／背離`。原因：「手」無定義會卡住聽眾（用戶原話「什麼叫先看手？手是什麼用語」）。shot.mjs 已加 `forbiddenMetaphor` gate（卡面掃到任何「手」即 render FAIL）。
 - **⚠ 全市場籌碼掃描鐵律（2026-07-04 升級 · 因 EP32＋EP34 兩集都只掃上市、用戶抓「你們真的掃過上市上櫃所有個股嗎」）**：籌碼榜/矩陣/排行的資料底，**必須是全市場逐檔掃描，含上櫃**。
   1. **含上櫃**：TWSE **T86 只有上市**。必加 TPEx 上櫃三大法人（或 FinMind `TaiwanStockInstitutionalInvestorsBuySell` 一次涵蓋兩市場）。foot 註明「上市 N＋上櫃 N」。**只寫「T86 全市場」= 說謊，那只是全上市。**
   1A. **本週族群榜雙市場 coverage gate（2026-07-15 EP37 漏上櫃後升級）**：掃描輸出必帶 `twse_ordinary_count`／`tpex_ordinary_count`（或同義欄）、加權／櫃買同期漲跌、兩市場廣度、流動性 Top／Bottom 的 `exchange`。TPEx `dailyQuotes` raw rows 含 ETF／權證，必篩四碼普通股；10,000 多筆不是無效證據。若櫃買與加權差 ≥1pp、上櫃上漲占比 >60% 或 <40%，或上櫃股進全市場流動性 Top／Bottom 10，成品至少放一檔上櫃代表並標「櫃」。**footer 有 TPEx、候選層卻沒有上櫃檔數／代表／量化排除理由＝BLOCK。**EP37 第一版全是上市股卻掛 TPEx，正是本條反例。
@@ -416,6 +418,7 @@ Qwen / GLM 文案檢查：
 | `CARD-ILLO-02` | 生歪就重生：一輪 4 張、最多 3 輪（§I 12） | **收據制**：要寫跑幾輪、留哪張，或 n/a | MANUAL·收據 BLOCK | ✅ live |
 | `CARD-PROC-01` | 動手前必 audit 既有成品，不得 invent | **收據制**：`audited[]` 必須列**真的存在的路徑**，只寫「有查」FAIL | MANUAL·收據 BLOCK | ✅ live |
 | `CARD-PROC-02` | 設計／文案定案不得 solo（鐵律 7） | **收據制**：`reviewers[]` < 2 個名字直接 FAIL | MANUAL·收據 BLOCK | ✅ live |
+| `CARD-DISCLOSURE-01` | ledger 的公開更正預設逐筆印出；卡面抑制必須具名、具日、具理由且不靜默 | `gen-weekly-scorecard`／`verify-weekly-scorecard` 讀 episode-local `correction-display-decisions.json`；無紀錄少印即 FAIL | BLOCK | ✅ live · mutation #37-#40 |
 | `CARD-COPY-06` | **卡面／字幕禁內部 token**：renderer、receipt、agent、round、程式檔名、QA 流程詞。需 token boundary 與 Unicode-aware 正規化（NFKC、去 Cf、lowercase），並掃 DOM／SVG／pseudo／alt／aria／title／caption／subtitle | 應接 `lint-deliverable` 具名清單（regression guard，非通用偵測器） | BLOCK | ⚠ **planned**（EP44 三處由人工抓到；`_v\d` 無 token 邊界會誤傷合法版本揭露，`\w` 抓不到 Unicode 變體，現行 checker 只掃 innerText） |
 | `CARD-CLAIM-01` | **卡面每個因果／結構性宣稱必須指名可驗的工具或欄位**；文字與 scanner／definition contract 不一致即 FAIL | 綁 artifact hash 的人審收據 | MANUAL·收據 | ⚠ **planned**（EP44 卡①「③④ 沒訊號就留白」是錯誤因果，regex 治不到，只能靠收據問驗證路徑） |
 | `CARD-AUD-01` | **卡組必須對得上 audience brief**：`audience_version`／`entry_state`／`named_subject`／`current_conflict`／`stock_or_financial_payoff`／`next_public_checkpoint` 六欄齊備且與卡面一致（欄位定義見 `audience-and-tone.md` §11） | EP46 起 `check-card-process` 綁 current `audience-brief.json` 與三份 canonical SHA-256；每個 scope 必 audit 四份原檔、填具體 finding，兩名 reviewer，brief 漂移即 FAIL | MANUAL·收據 BLOCK | ✅ live · positive／missing-audit／brief-drift／legacy fixture |
@@ -468,7 +471,7 @@ gate 驗的是「有沒有留下可查的紀錄」，不是「有沒有做得完
 > ⚠️ **做對帳單前必先開 `docs/self-media/podcast/ep28/EP28-每週對帳單.jpg`（或最近一張）逐項比對 + 讀本節。** 歷史教訓：主筆 沒開既有對帳單、憑抽象 spec + tracking-universe 的「主攻/Watch」內部標籤腦補，做成 3 張 1:1 + 自創「分級回顧」卡,整版格式錯。根因＝把**內部追蹤分類**當成**對外對帳格式**。
 
 **鐵則：**
-1. **版面 = 1 張長卡**（`1080×1654`),不是多張 1:1。標題「每週對帳單」(重宋體 + 橘色左 bar)。
+1. **版面 = 1 張限動長卡**（`1080×1920`，9:16），不是多張 1:1。上下各留 250px 避開限動介面；標題「每週對帳單」(重宋體 + 橘色左 bar)。
 2. **分組 = 按「來源/貼文」**,**不是按主攻/Watch**：固定三組（依 tracking-universe 三來源）——
    - 下半年 A 級（來源:下半年 A 級飆股）
    - NVIDIA / AMD 真重疊（來源:來台投資供應鏈交集）
@@ -477,7 +480,7 @@ gate 驗的是「有沒有留下可查的紀錄」，不是「有沒有做得完
 3. **起算口徑 = 隔日開盤起算**：報酬 = 截至日收盤(adj 還原) ÷ **貼文日的下一個交易日開盤**(adj) − 1。**重複點名只算最早那次**（緯創在真重疊 5/25 + A級 5/28 → 起算用最早 5/25 隔日=5/26,顯示放 A級組,標 `真重疊｜A級` tag）。
 4. **截至日 = 每週二收盤**（奎叔週三錄製前的週二收盤價）。標「截至 YYYY/M/DD」。
 5. **不顯示平均報酬**：這是追蹤名單，不是等權投組；圖卡只放紅綠數、最強、最弱與逐檔報酬，避免被誤讀成實際組合績效。
-6. **持倉揭露**：奎叔實際建倉者標 `持倉` badge（外框 pill）。footer 兩行：①`持倉 ＝ 我已自行建倉的部位,利益揭露、非買賣建議,進出與停損紀律見本集 Podcast` ②`未扣成本 · 陪跑非帶單 · 過去績效不代表未來 · 非投資建議`。
+6. **持倉揭露**：奎叔實際建倉者標 `持倉` badge（外框 pill）。footer 兩行：①`持倉 ＝ 我已自行建倉的部位,利益揭露、非買賣建議,進出與停損紀律見本集 Podcast` ②`未扣成本 · 陪跑非帶單 · 過去績效不代表未來 · 非投資建議`。若本期才補知悉「前一期截止日前已發生」的進出，不能只改 badge／ledger；本期卡或稿預設必有可見的 `更正｜…`，同時交代事實日與補揭露日，舊卡維持已出貨原貌。若奎叔明確裁定卡面不印，必用 episode-local `correction-display-decisions.json` 逐筆記 `event_id / decided_by / decided_on / reason`；`gen` 與 `verify` 都要具名印出抑制摘要，無紀錄少印仍 FAIL。
 7. **組內順序照既有卡**,不自行重排。漲橘跌灰。**字型 = 黑體 Noto Sans TC 900（標題/族群名/股名/報酬數字全黑體）——對帳單自己一套,不是 §4.5 個股卡的重宋體+Gloock!**（教訓:主筆 把個股卡的 serif+Gloock 套到對帳單,被抓兩次:先整版格式錯、改對格式後字型又套錯系統。對帳單=資料記分卡=黑體;個股/估值卡=敘事=重宋體+Gloock,兩套別混。）
 8. **禁止**：不要自己加「分級回顧 / 主攻 vs Watch」卡或任何 tracking-universe 內部 status 的對外呈現——那是內部分類,不是對帳格式。
 9. **驗證**：數字要驗「格式/口徑對不對」(對照既有卡同日重算),不是只驗「自己跟自己算一致」。權威 generator：`weekly-scorecard-2026-06-23/gen.mjs`。

@@ -17,6 +17,11 @@ import {
   playwrightLaunchOptions,
 } from './lib/episode-artifacts.mjs'
 import { assertHeaderFits, layoutHeadroom, statusLabel, weekWindowLabel as buildWeekWindowLabel } from './lib/scorecard-render.mjs'
+import { sourceTag } from './lib/scorecard-sources.mjs'
+import {
+  correctionSuppressionNotice,
+  resolveCorrectionDisplay,
+} from './lib/correction-display-decisions.mjs'
 
 const usage = [
   '用法：node tools/gen-weekly-scorecard.mjs --episode ep41',
@@ -71,6 +76,14 @@ if (data.window.week_start_label !== dateLabel(data.window.week_start)) {
 const allRows = data.rows
 const exitedRows = data.exited_this_week == null ? [] : data.exited_this_week
 if (!Array.isArray(exitedRows)) throw new Error('exited_this_week 必須是 array')
+const disclosureCorrections = data.disclosure?.corrections ?? []
+const correctionDisplay = resolveCorrectionDisplay({
+  artifactDir: path.dirname(artifact.path),
+  episodeLabel: episode.label,
+  corrections: disclosureCorrections,
+})
+const visibleDisclosureCorrections = correctionDisplay.visibleCorrections
+const suppressedDisclosureCorrections = correctionDisplay.suppressedCorrections
 if (
   data.universe.exited_count != null &&
   data.universe.exited_count !== exitedRows.length
@@ -104,6 +117,11 @@ function escapeHtml(value) {
     .replaceAll("'", '&#039;')
 }
 
+function visibleDisclosureCorrectionText(correction) {
+  const text = correction.display_text ?? correction.text
+  return text.replace(/\b20\d{2}-\d{2}-\d{2}\b/g, (date) => dateLabel(date))
+}
+
 function pct(value, digits = 2) {
   return `${value >= 0 ? '+' : '−'}${Math.abs(value).toFixed(digits)}`
 }
@@ -132,6 +150,17 @@ function markerHtml(marker) {
   return ''
 }
 
+function sourceTagOf(row) {
+  // 舊 snapshot 沒這個 additive 欄位：維持歷史重 render 的原貌，不從 source 字串偷偷推。
+  if (row.source_memberships == null) return ''
+  return sourceTag(row.source_memberships)
+}
+
+function sourceTagHtml(row) {
+  const label = sourceTagOf(row)
+  return label ? `<span class="source-tag">${escapeHtml(label)}</span>` : ''
+}
+
 function eventHtml(row) {
   if (!Array.isArray(row.weekly?.events)) throw new Error(`${row.code} 缺 weekly.events array`)
   if (!row.weekly.events.length) return ''
@@ -149,9 +178,10 @@ function rowHtml(row) {
   if (!Number.isFinite(cumulative) || !Number.isFinite(weekly)) {
     throw new Error(`${row.code} 缺合法 cumulative / weekly display return`)
   }
-  return `<div class="tr${row.weekly.events.length ? ' has-event' : ''}" data-code="${row.code}" data-cum="${cumulative.toFixed(2)}" data-week="${weekly.toFixed(2)}">
+  const sourceTagLabel = sourceTagOf(row)
+  return `<div class="tr${row.weekly.events.length ? ' has-event' : ''}" data-code="${row.code}" data-cum="${cumulative.toFixed(2)}" data-week="${weekly.toFixed(2)}" data-source-tag="${escapeHtml(sourceTagLabel)}">
   <div class="stock">
-    <div class="stock-main"><span class="name">${escapeHtml(row.name)}</span><span class="code">${row.code}</span>${statusHtml(row)}${markerHtml(row.discipline_marker)}</div>
+    <div class="stock-main"><span class="name">${escapeHtml(row.name)}</span><span class="code">${row.code}</span>${sourceTagHtml(row)}${statusHtml(row)}${markerHtml(row.discipline_marker)}</div>
     ${eventHtml(row)}
   </div>
   <div class="metrics">${retHtml(cumulative, 'cum')}${retHtml(weekly, 'week')}</div>
@@ -203,6 +233,10 @@ const groupsHtml = groups.map((group) => `<section class="grp">
   ${group.rows.map(rowHtml).join('')}
 </section>`).join('')
 
+const disclosureCorrectionsHtml = visibleDisclosureCorrections.map((correction) => (
+  `<div class="correction" data-disclosure-correction="${escapeHtml(correction.event_id)}">${escapeHtml(visibleDisclosureCorrectionText(correction))}</div>`
+)).join('')
+
 const exitedHtml = exitedRows.length ? `<section class="settled">
   <div class="sh"><span>本期結算退出</span><small>不混入 active ${allRows.length} 檔分母</small></div>
   ${exitedRows.map((row) => {
@@ -223,13 +257,14 @@ const html = `<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><s
 @font-face{font-family:"Noto Sans TC Local";src:url('${localFontUrl}') format('truetype');font-style:normal;font-weight:100 900;font-display:block}
 *{margin:0;padding:0;box-sizing:border-box}
 body{background:#cfc8ba;font-family:"Noto Sans TC Local","PingFang TC",sans-serif;padding:40px}
-.card{width:1080px;height:1654px;background:${C.cream};color:${C.ink};position:relative;overflow:hidden}
-.layer{padding:52px 60px 46px;height:100%;display:flex;flex-direction:column;position:relative;z-index:2}
+.card{width:1080px;height:1920px;background:${C.cream};color:${C.ink};position:relative;overflow:hidden}
+.layer{padding:250px 60px;height:100%;display:flex;flex-direction:column;position:relative;z-index:2}
 .wm{position:absolute;left:0;right:0;top:47%;text-align:center;font-weight:900;font-size:146px;letter-spacing:14px;text-indent:14px;color:rgba(35,32,27,.045);z-index:0}
 .eb{font-weight:900;font-size:19px;color:${C.orange};letter-spacing:.35px;line-height:1.45;white-space:nowrap}
 .title{font-weight:900;font-size:96px;letter-spacing:2px;line-height:1;margin-top:7px;padding-left:20px;border-left:12px solid ${C.orange}}
 .summary{font-weight:900;font-size:25px;color:${C.gloss};letter-spacing:.5px;margin-top:14px;white-space:nowrap}
 .summary b{color:${C.orange}}
+.correction{font-weight:800;font-size:15px;color:${C.gloss};line-height:1.35;margin-top:7px;padding:6px 9px;border-left:4px solid ${C.orange};background:rgba(216,205,186,.22)}
 .hr{height:4px;background:${C.orange};margin:15px 0 2px}
 .grp{margin-top:18px}
 .gh{display:flex;align-items:baseline;gap:12px;padding-left:13px;border-left:7px solid ${C.orange}}
@@ -242,7 +277,8 @@ body{background:#cfc8ba;font-family:"Noto Sans TC Local","PingFang TC",sans-seri
 .stock-main{display:flex;align-items:center;gap:8px;min-width:0}
 .name{font-weight:900;font-size:38px;line-height:1.1;letter-spacing:.5px;white-space:nowrap}
 .code{font-weight:500;font-size:17px;color:${C.micro};letter-spacing:.4px}
-.status,.marker{font-weight:900;font-size:14px;line-height:1;border-radius:6px;padding:5px 8px;letter-spacing:.4px;white-space:nowrap}
+.status,.marker,.source-tag{font-weight:900;font-size:14px;line-height:1;border-radius:6px;padding:5px 8px;letter-spacing:.4px;white-space:nowrap}
+.source-tag{color:${C.gloss};background:rgba(216,205,186,.28);border:1.4px solid ${C.line}}
 .status{color:#fff;background:${C.orange}}
 .status.watch{color:${C.gloss};background:transparent;border:1.4px solid ${C.gloss}}
 .status.radar{color:${C.micro};background:transparent;border:1.4px dashed ${C.micro}}
@@ -262,23 +298,25 @@ body{background:#cfc8ba;font-family:"Noto Sans TC Local","PingFang TC",sans-seri
 .sr{display:grid;grid-template-columns:1fr auto 115px;gap:12px;align-items:center;margin-top:5px;color:${C.gloss};font-size:13px}
 .sr b{color:${C.ink};font-size:17px}.sr strong{text-align:right;font-size:18px}
 .srw{color:${C.micro};font-size:13px;line-height:1.35;margin-top:3px}
+.se{margin-top:5px;color:${C.micro};font-weight:700;font-size:15px;line-height:1.35}
 .legend{margin-top:auto;padding-top:10px;border-top:1px solid ${C.line};text-align:center}
 .discipline{font-weight:900;font-size:17px;color:${C.ink};line-height:1.35}
 .discipline b{color:${C.orange}}
 .lg1{font-weight:700;font-size:16px;color:${C.gloss};line-height:1.35;margin-top:4px}
 .lg2{font-weight:500;font-size:13px;color:${C.micro};letter-spacing:.3px;margin-top:4px;line-height:1.35}
 </style></head><body>
-<div class="card" data-episode="${episode.label}" data-source="${escapeHtml(artifact.name)}"><div class="layer">
+<div class="card" data-episode="${episode.label}" data-source="${escapeHtml(artifact.name)}" data-empty-exit-policy="omit"><div class="layer">
   <div class="eb" data-week-window="${data.window.week_start}/${data.window.end}">隔日開盤起算 ｜ 重複點名只算最早那次 ｜ 除權息還原 ｜ 本週 ${weekWindowLabel} ｜ 截至 ${cardDateLabel(data.window.end)}</div>
   <div class="title">每週對帳單</div>
   <div class="summary"><b>累計 ${cumulativeUp} 紅 ${cumulativeDown} 綠</b> · 本週 ${weeklyUp} 紅 ${weeklyDown} 綠 · 最強 ${escapeHtml(best.name)} ${pct(best.cumulative.display_return_pct)} / 最弱 ${escapeHtml(worst.name)} ${pct(worst.cumulative.display_return_pct)}</div>
+  ${disclosureCorrectionsHtml}
   <div class="hr"></div>
   ${groupsHtml}
   ${exitedHtml}
   <div class="legend">
     <div class="discipline"><b>紀律回顧</b>｜未標示＝主力追蹤中 · 觀察中＝等訊號 · 候補區＝還沒到進場條件；分級直讀權威池，不因單週漲跌改標；持倉／已下車依最新揭露狀態，變更當期更新</div>
     <div class="lg1">持倉＝我已自行建倉的部位；已下車＝已揭露出場，利益揭露、非買賣建議</div>
-    <div class="lg2">FinMind TaiwanStockPrice＋TaiwanStockDividendResult｜TWSE／TPEx 官方抽核，以官方為準<br>追蹤清單非等權投組 · 未扣成本 · 陪跑非帶單 · 過去績效不代表未來 · 非投資建議</div>
+    <div class="lg2">追蹤清單非等權投組 · 未扣成本 · 陪跑非帶單 · 過去績效不代表未來 · 非投資建議</div>
   </div>
   <div class="wm">韭菜之聲</div>
 </div></div>
@@ -290,7 +328,7 @@ async function renderCard() {
   const browser = await chromium.launch(playwrightLaunchOptions(chromium))
   try {
     const page = await browser.newPage({
-      deviceScaleFactor: 2,
+      deviceScaleFactor: 1,
       viewport: { width: 1280, height: 1900 },
     })
     await page.goto(pathToFileURL(htmlPath).href, { waitUntil: 'networkidle' })
@@ -306,21 +344,39 @@ async function renderCard() {
 
     const check = await page.evaluate(({
       expectedRows, expectedExited, expectedWeekWindow, expectedMarkers, expectedStatuses, expectedExitReasons,
+      expectedSourceTags, expectedDisclosureCorrections,
     }) => {
       const card = document.querySelector('.card')
       const layer = document.querySelector('.layer')
       const legend = document.querySelector('.legend')
       const rows = [...document.querySelectorAll('.tr')]
       const exited = [...document.querySelectorAll('.sr')]
+      const exitedSections = document.querySelectorAll('.settled')
+      const emptyExitState = document.querySelectorAll('.settled-empty .se')
+      const disclosureCorrectionNodes = [...document.querySelectorAll('[data-disclosure-correction]')]
       if (!card || !layer || !legend) throw new Error('missing card/layer/legend')
       if (rows.length !== expectedRows) throw new Error(`row count ${rows.length} != ${expectedRows}`)
       if (exited.length !== expectedExited) {
         throw new Error(`exited row count ${exited.length} != ${expectedExited}`)
       }
+      if (exitedSections.length !== (expectedExited > 0 ? 1 : 0)) {
+        throw new Error(`exited section ${exitedSections.length} != ${expectedExited > 0 ? 1 : 0}`)
+      }
+      if (emptyExitState.length !== 0) {
+        throw new Error(`空的結算退出區塊不應顯示，實際 ${emptyExitState.length}`)
+      }
+      const shownDisclosureCorrections = Object.fromEntries(disclosureCorrectionNodes.map((node) => [
+        node.getAttribute('data-disclosure-correction'), node.textContent.trim(),
+      ]))
+      if (JSON.stringify(shownDisclosureCorrections) !== JSON.stringify(expectedDisclosureCorrections)) {
+        throw new Error(
+          `揭露更正不符：卡面=${JSON.stringify(shownDisclosureCorrections)}／資料=${JSON.stringify(expectedDisclosureCorrections)}`
+        )
+      }
       const cardRect = card.getBoundingClientRect()
       // .eb 是 white-space:nowrap 且卡片 overflow:hidden——不列進來的話，抬頭加字會被
       // 靜默裁掉而 QA 照樣綠。2026-07-28 加「本週窗口」時發現它一直不在清單裡。
-      const outOfBounds = [...document.querySelectorAll('.eb,.title,.summary,.grp,.tr,.settled,.legend')]
+      const outOfBounds = [...document.querySelectorAll('.eb,.title,.summary,.correction,.grp,.tr,.settled,.legend')]
         .filter((element) => {
           const rect = element.getBoundingClientRect()
           return (
@@ -398,6 +454,13 @@ async function renderCard() {
             `${code} 揭露標籤不符：卡面「${shownMarker || '無'}」≠ 資料「${wantMarker || '無'}」`
           )
         }
+        const shownSourceTag = row.querySelector('.source-tag')?.textContent.trim() ?? ''
+        const wantSourceTag = expectedSourceTags[code] ?? ''
+        if (shownSourceTag !== wantSourceTag) {
+          throw new Error(
+            `${code} 來源 tag 不符：卡面「${shownSourceTag || '無'}」≠ 資料「${wantSourceTag || '無'}」`
+          )
+        }
       }
 
       return {
@@ -417,6 +480,9 @@ async function renderCard() {
         vertical_slack_px: parseFloat(getComputedStyle(legend).marginTop),
         min_row_height_px: Math.min(...rows.map((row) => row.getBoundingClientRect().height)),
         markers_checked: Object.keys(expectedMarkers).length,
+        source_tags_checked: Object.values(expectedSourceTags).filter(Boolean).length,
+        empty_exit_state: false,
+        disclosure_corrections_checked: disclosureCorrectionNodes.length,
       }
     }, {
       expectedRows: allRows.length,
@@ -424,6 +490,10 @@ async function renderCard() {
       expectedWeekWindow: weekWindowLabel,
       expectedMarkers: Object.fromEntries(
         allRows.map((row) => [row.code, row.discipline_marker === '追蹤' ? '' : row.discipline_marker])
+      ),
+      expectedSourceTags: Object.fromEntries(allRows.map((row) => [row.code, sourceTagOf(row)])),
+      expectedDisclosureCorrections: Object.fromEntries(
+        visibleDisclosureCorrections.map((correction) => [correction.event_id, visibleDisclosureCorrectionText(correction)])
       ),
       // 故意不呼叫 statusLabelOf／不共用 STATUS_LABELS：共用就變成自己驗自己，
       // 改掉那張 map 兩邊會一起變、gate 永遠綠。這份是獨立寫死的預期值，
@@ -459,6 +529,8 @@ async function renderCard() {
 }
 
 const check = await renderCard()
+const suppressionNotice = correctionSuppressionNotice(suppressedDisclosureCorrections)
+if (suppressionNotice) console.log(suppressionNotice)
 console.log(JSON.stringify({
   episode: episode.label,
   source: artifact.path,
@@ -471,5 +543,6 @@ console.log(JSON.stringify({
   },
   weekly: { up: weeklyUp, down: weeklyDown },
   exited: exitedRows.length,
+  suppressed_disclosure_corrections: suppressedDisclosureCorrections.map((item) => item.event_id),
   check,
 }, null, 2))

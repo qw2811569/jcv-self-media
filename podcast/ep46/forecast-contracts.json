@@ -1,0 +1,480 @@
+{
+  "schema_version": "forecast-contracts-v2",
+  "episode": "EP46",
+  "issued_at": "2026-08-14",
+  "parent_population": "published-calls.json",
+  "note": "本檔 contracts[] 與 profile_snapshots 是 EP46 新發行八檔（2／2／2／2；第一金 2892 依 selected-prefix preflight hard gate 排除）；EP44→EP46 八檔開獎的 baseline 一律回讀 ep44/forecast-contracts.json 的逐檔 issuance 契約。本檔 post_result_adjudication 只記 2026-08-14 事後 owner ruling，不反寫成 EP44 事前尺。",
+  "reveal_profile_source": {
+    "path": "ep44/forecast-contracts.json",
+    "sha256": "84580a189326d2eb3b9e7f519c5b7016dae2f7be445420d59157b3b85c8e7e88"
+  },
+  "reveal_population_source": {
+    "path": "ep44/published-calls.json",
+    "sha256": "354395eaedc58ca3d48972f4a66260f261686ea261e31a51de3d6eaaa67a75c2"
+  },
+  "window": {
+    "start": "2026-08-17",
+    "end": "2026-08-21"
+  },
+  "benchmark": "individual_total_return_minus_TAIEX_total_return_index_pp",
+  "evaluation_order": [
+    "data_pending",
+    "invalidation",
+    "threshold",
+    "large_hit_upgrade"
+  ],
+  "large_hit_rule": "hit 且 |excess| >= 10pp → 公開 verdict 由「中」升「大中」",
+  "profile_snapshots": {
+    "quadrants-v2.q1-latent@1": {
+      "direction": "outperform",
+      "note": "①法人買＋價沒動：驗證法人同向買是否把價格推出去。",
+      "threshold": {
+        "metric": "excess_return_vs_taiex_total_return_pp",
+        "hit": "excess > +2",
+        "partial": "-2 <= excess <= +2",
+        "miss": "excess < -2"
+      }
+    },
+    "quadrants-v2.q2-no-chase@2": {
+      "direction": "two_stage_no_chase",
+      "note": "②法人買＋價已動：觀察窗期末跑贏報酬指數算失準，沒有跑贏算中。",
+      "stage_b_threshold": {
+        "metric": "excess_return_vs_taiex_total_return_pp",
+        "hit": "excess <= 0",
+        "miss": "excess > 0",
+        "partial": "無平手帶"
+      },
+      "invalidation_direction_rule": "只接受突破型 breakout；reducer 必須 sustained_n_of_window。"
+    },
+    "quadrants-v2.q3-flow-out@1": {
+      "direction": "underperform",
+      "note": "③流出要避：發卡週股價仍撐著；觀察窗若轉為落後大盤才算警語說對，持續突破則失效。",
+      "threshold": {
+        "metric": "excess_return_vs_taiex_total_return_pp",
+        "hit": "excess < -2",
+        "partial": "-2 <= excess <= +2",
+        "miss": "excess > +2"
+      }
+    },
+    "quadrants-v2.q4-divergence-avoid@2": {
+      "direction": "risk_reward_no_position",
+      "supersedes": "quadrants-v2.q4-divergence-avoid@1",
+      "issued_for_new_calls_from": "EP46",
+      "note": "④外資投信對做：『看戲別當佈局』是風險報酬警語；沒有明顯跑贏大盤（excess <= +2）就算警語有保護到人，只有 excess > +2 才算失準。",
+      "tie_policy": "none",
+      "threshold": {
+        "metric": "excess_return_vs_taiex_total_return_pp",
+        "hit": "excess <= +2",
+        "miss": "excess > +2"
+      },
+      "_version_boundary": "@2 自 EP46 新 call 起才是事前 issuance 尺；套回 EP44 兩檔只能經下方 timing=post_result 的 owner ruling，EP44 @1 baseline 永久保留。"
+    }
+  },
+  "post_result_adjudication": {
+    "schema_version": "post-result-owner-rulings-v1",
+    "source_episode": "EP44",
+    "target_episode": "EP46",
+    "decided_at": "2026-08-14",
+    "authority": "owner",
+    "timing": "post_result",
+    "baseline_policy": "先用 source episode 每檔 contract_profile 算 baseline，再套本區 ruling；不得用 quadrant 猜 profile，也不得改寫 EP44 issuance snapshot。",
+    "qualifiers": [
+      {
+        "call_id": "EP44-2610",
+        "type": "buy_flow_decay_below_50pct",
+        "prior_week_lots": 123516,
+        "issue_week_lots": 42066,
+        "issue_to_prior_ratio": 0.340571,
+        "source": "ep44/published-calls.json#EP44-2610.signal",
+        "meaning": "原始公開 call 同時放在 Q1『偷偷埋伏』，又明列上週 123,516 張降到本週 42,066 張；這是混合訊息，不能只按 Q1 單向尺假裝沒有衰退 qualifier。"
+      }
+    ],
+    "profile_snapshots": {
+      "owner-rulings.ep44.q1-decay-mixed-tie@1": {
+        "direction": "fixed_verdict",
+        "verdict": "平手",
+        "required_qualifier": "buy_flow_decay_below_50pct",
+        "note": "只處理 EP44-2610 的 Q1＋買盤衰退混合 call；這是 2026-08-14 看完結果後的 owner ruling，不是可外推到其他 Q1 的通則。"
+      }
+    },
+    "rulings": [
+      {
+        "ruling_id": "EP46-OWNER-2610-MIXED-01",
+        "timing": "post_result",
+        "applies_to": {
+          "call_ids": [
+            "EP44-2610"
+          ]
+        },
+        "requires_qualifier": "buy_flow_decay_below_50pct",
+        "effective_profile": "owner-rulings.ep44.q1-decay-mixed-tie@1",
+        "reason": "owner final：華航原始 Q1 埋伏語與衰退數字並存，判平手；不得事後宣稱 EP44 q1 profile 原本就有這條。"
+      },
+      {
+        "ruling_id": "EP46-OWNER-EP44-Q4-NO-TIE-01",
+        "timing": "post_result",
+        "applies_to": {
+          "source_contract_profile": "quadrants-v2.q4-divergence-avoid@1",
+          "coverage": "all_source_calls"
+        },
+        "effective_profile": "quadrants-v2.q4-divergence-avoid@2",
+        "reason": "owner final：EP44 所有『看戲別當佈局』Q4 call 改按版本化風險報酬 no-tie 尺；excess <= +2 算中，> +2 才失準。"
+      }
+    ],
+    "expected_effects": [
+      {
+        "call_id": "EP44-2610",
+        "baseline_profile": "quadrants-v2.q1-latent@1",
+        "effective_profile": "owner-rulings.ep44.q1-decay-mixed-tie@1",
+        "baseline_verdict": "失準",
+        "effective_verdict": "平手",
+        "effect_on_host": "favorable"
+      },
+      {
+        "call_id": "EP44-5434",
+        "baseline_profile": "quadrants-v2.q4-divergence-avoid@1",
+        "effective_profile": "quadrants-v2.q4-divergence-avoid@2",
+        "baseline_verdict": "平手",
+        "effective_verdict": "中",
+        "effect_on_host": "favorable"
+      },
+      {
+        "call_id": "EP44-4551",
+        "baseline_profile": "quadrants-v2.q4-divergence-avoid@1",
+        "effective_profile": "quadrants-v2.q4-divergence-avoid@2",
+        "baseline_verdict": "中",
+        "effective_verdict": "中",
+        "effect_on_host": "unchanged"
+      }
+    ],
+    "_favorable_effect_disclosure": "本次事後裁定有 2 筆朝主持人有利方向移動：華航 失準→平手、崇越 平手→中；另有 1 筆不變：智伸科 中→中。不得把 60.0% 命中率寫成完全沿用事前尺的自然結果。"
+  },
+  "contracts": [
+    {
+      "call_id": "EP46-2347",
+      "contract_profile": "quadrants-v2.q1-latent@1",
+      "stance": "法人買＋價沒動",
+      "selection_snapshot": null,
+      "overrides": {
+        "invalidation": {
+          "connector": "AND",
+          "atoms": [
+            {
+              "metric": "close",
+              "reducer": "any_window",
+              "op": "<",
+              "value": 90.065,
+              "label": "觀察窗任一收盤跌破發卡日 MA20 90.065，法人買盤沒有把價格撐住，埋伏論述失效。",
+              "direction": "breakdown"
+            }
+          ],
+          "_single_atom_note": "單原子仍寫 AND，避免開獎時猜 connector。"
+        }
+      }
+    },
+    {
+      "call_id": "EP46-6409",
+      "contract_profile": "quadrants-v2.q1-latent@1",
+      "stance": "法人買＋價沒動",
+      "selection_snapshot": null,
+      "overrides": {
+        "invalidation": {
+          "connector": "AND",
+          "atoms": [
+            {
+              "metric": "close",
+              "reducer": "any_window",
+              "op": "<",
+              "value": 973.6345,
+              "label": "觀察窗任一收盤跌破發卡日 MA20 973.6345，法人買盤沒有把價格撐住，埋伏論述失效。",
+              "direction": "breakdown"
+            }
+          ],
+          "_single_atom_note": "單原子仍寫 AND，避免開獎時猜 connector。"
+        }
+      }
+    },
+    {
+      "call_id": "EP46-3017",
+      "contract_profile": "quadrants-v2.q2-no-chase@2",
+      "stance": "已發動 · 追高別上",
+      "selection_snapshot": {
+        "entry_class": "continuation",
+        "rule_id": "q2_continuation_foreign_and_trust_each_at_least_500_lots",
+        "passed": true,
+        "raw_return_pct": 16.157989
+      },
+      "overrides": {
+        "invalidation": {
+          "connector": "AND",
+          "atoms": [
+            {
+              "metric": "close",
+              "reducer": "sustained_n_of_window",
+              "min_days": 2,
+              "op": ">",
+              "value": 3386.4,
+              "label": "觀察窗至少 2 個交易日收盤站上發卡週高加 2%（3386.4），代表它持續突破，「已發動 · 追高別上」失效。",
+              "direction": "breakout"
+            }
+          ],
+          "_single_atom_note": "單原子仍寫 AND；突破型採 sustained_n_of_window，避免單日穿刺誤判。"
+        }
+      }
+    },
+    {
+      "call_id": "EP46-3443",
+      "contract_profile": "quadrants-v2.q2-no-chase@2",
+      "stance": "已發動 · 追高別上",
+      "selection_snapshot": {
+        "entry_class": "new",
+        "rule_id": "q2_new_raw_weekly_return_gt_20",
+        "passed": true,
+        "raw_return_pct": 20.242024
+      },
+      "overrides": {
+        "invalidation": {
+          "connector": "AND",
+          "atoms": [
+            {
+              "metric": "close",
+              "reducer": "sustained_n_of_window",
+              "min_days": 2,
+              "op": ">",
+              "value": 5946.6,
+              "label": "觀察窗至少 2 個交易日收盤站上發卡週高加 2%（5946.6），代表它持續突破，「已發動 · 追高別上」失效。",
+              "direction": "breakout"
+            }
+          ],
+          "_single_atom_note": "單原子仍寫 AND；突破型採 sustained_n_of_window，避免單日穿刺誤判。"
+        }
+      }
+    },
+    {
+      "call_id": "EP46-8299",
+      "contract_profile": "quadrants-v2.q3-flow-out@1",
+      "stance": "流出要避",
+      "selection_snapshot": {
+        "machine_key": "foreign_trust_dual_sell_price_not_materially_lagging_market",
+        "public_label": "③ 外資投信雙賣＋股價還撐著",
+        "source_definition": "外資與投信週賣超、近2日仍同向賣超，且相對對應市場基準報酬差絕對值不超過5個百分點",
+        "max_abs_excess_pct_points": 5,
+        "excess_pct_points_at_issue": -1.392128
+      },
+      "overrides": {
+        "invalidation": {
+          "connector": "AND",
+          "atoms": [
+            {
+              "metric": "close",
+              "reducer": "sustained_n_of_window",
+              "min_days": 2,
+              "op": ">",
+              "value": 2371.5,
+              "label": "觀察窗至少 2 個交易日收盤站上發卡週高加 2%（2371.5），代表流出後仍持續突破，「流出要避」失效。",
+              "direction": "breakout"
+            }
+          ],
+          "_single_atom_note": "單原子仍寫 AND；突破型採 sustained_n_of_window，避免單日穿刺誤判。"
+        }
+      }
+    },
+    {
+      "call_id": "EP46-2458",
+      "contract_profile": "quadrants-v2.q3-flow-out@1",
+      "stance": "流出要避",
+      "selection_snapshot": {
+        "machine_key": "foreign_trust_dual_sell_price_not_materially_lagging_market",
+        "public_label": "③ 外資投信雙賣＋股價還撐著",
+        "source_definition": "外資與投信週賣超、近2日仍同向賣超，且相對對應市場基準報酬差絕對值不超過5個百分點",
+        "max_abs_excess_pct_points": 5,
+        "excess_pct_points_at_issue": -1.463957
+      },
+      "overrides": {
+        "invalidation": {
+          "connector": "AND",
+          "atoms": [
+            {
+              "metric": "close",
+              "reducer": "sustained_n_of_window",
+              "min_days": 2,
+              "op": ">",
+              "value": 150.45,
+              "label": "觀察窗至少 2 個交易日收盤站上發卡週高加 2%（150.45），代表流出後仍持續突破，「流出要避」失效。",
+              "direction": "breakout"
+            }
+          ],
+          "_single_atom_note": "單原子仍寫 AND；突破型採 sustained_n_of_window，避免單日穿刺誤判。"
+        }
+      }
+    },
+    {
+      "call_id": "EP46-3583",
+      "contract_profile": "quadrants-v2.q4-divergence-avoid@2",
+      "stance": "看戲別當佈局",
+      "selection_snapshot": null,
+      "overrides": {
+        "invalidation": {
+          "connector": "AND",
+          "atoms": [
+            {
+              "metric": "close",
+              "reducer": "sustained_n_of_window",
+              "min_days": 2,
+              "op": ">",
+              "value": 774.18,
+              "label": "觀察窗至少 2 個交易日收盤站上發卡週高加 2%（774.18），代表背離後仍持續突破，「看戲別當佈局」警語失效。",
+              "direction": "breakout"
+            }
+          ],
+          "_single_atom_note": "單原子仍寫 AND；突破型採 sustained_n_of_window，避免單日穿刺誤判。"
+        }
+      }
+    },
+    {
+      "call_id": "EP46-6515",
+      "contract_profile": "quadrants-v2.q4-divergence-avoid@2",
+      "stance": "看戲別當佈局",
+      "selection_snapshot": null,
+      "overrides": {
+        "invalidation": {
+          "connector": "AND",
+          "atoms": [
+            {
+              "metric": "close",
+              "reducer": "sustained_n_of_window",
+              "min_days": 2,
+              "op": ">",
+              "value": 7440.9,
+              "label": "觀察窗至少 2 個交易日收盤站上發卡週高加 2%（7440.9），代表背離後仍持續突破，「看戲別當佈局」警語失效。",
+              "direction": "breakout"
+            }
+          ],
+          "_single_atom_note": "單原子仍寫 AND；突破型採 sustained_n_of_window，避免單日穿刺誤判。"
+        }
+      }
+    }
+  ],
+  "reveal_episode": "EP48",
+  "_call_id_convention": "call_id 一律 EP<N>-<四碼代號>；人口由 published-calls.json 管。",
+  "selection_policy": {
+    "policy_snapshot": {
+      "schema_version": 1,
+      "policy_version": "a2-provisional-r1-2026-08-15",
+      "status": "provisional_live",
+      "public_capacity": {
+        "q1": 2,
+        "q2": 2,
+        "q3": 2,
+        "q4": 2
+      },
+      "q1_price_stage": {
+        "rule": "abs(event_aware_return_pct) <= 3.0",
+        "lower_bound_pct": -3,
+        "upper_bound_pct": 3,
+        "corporate_action_present_basis": "adjusted_return_pct",
+        "corporate_action_absent_basis": "raw_return_pct",
+        "unverified_action_status": "UNKNOWN"
+      },
+      "q1_ranking": [
+        "weak_share_ratio_desc",
+        "q_weaker_side_over_adv_desc",
+        "weak_ntd_desc",
+        "persistence_desc",
+        "stock_id_asc"
+      ],
+      "q1_shadow_ranking": [
+        "q_weaker_side_over_adv_desc",
+        "weak_share_ratio_desc",
+        "weak_ntd_desc",
+        "persistence_desc",
+        "stock_id_asc"
+      ],
+      "sector_concentration": {
+        "selection_gate": false,
+        "mode": "disclosure_only",
+        "capacity_effect": "none"
+      },
+      "q3_semantics": {
+        "machine_key": "foreign_trust_dual_sell_price_not_materially_lagging_market",
+        "public_label": "③ 外資投信雙賣＋股價還撐著",
+        "source_definition": "外資與投信週賣超、近2日仍同向賣超，且相對對應市場基準報酬差絕對值不超過5個百分點",
+        "max_abs_excess_pct_points": 5
+      },
+      "selected_prefix_preflight": {
+        "contract_version": "selected-prefix-preflight-v1",
+        "statuses": [
+          "PASS",
+          "HARD_BLOCK",
+          "UNKNOWN"
+        ],
+        "unknown_policy": "fail_closed",
+        "as_of": "selection_week_end",
+        "end_date_exclusive": "selection_week_end_plus_1_day",
+        "requires_source_hashes": true,
+        "tail_policy": "not_evaluated_after_capacity_filled"
+      },
+      "adoption": {
+        "owner_override_episode": 46,
+        "owner_override_stage": "pre_publication",
+        "owner_override_counts_toward_validation": false,
+        "paired_outcome_n_at_adoption": 0,
+        "superiority_claim": false
+      }
+    },
+    "selection_snapshot_sha256": "93db0a75090b2ab0c23cbbf3144b635527c23f5208e44894954734176997a841",
+    "selected_prefix_preflight": {
+      "path": "ep46/selection-preflight.json",
+      "sha256": "b53f05c7bafa736af2cd4d78c35164d80e7b992b4bb729bf93273295ce0611aa",
+      "gate": "PASS",
+      "as_of_date": "2026-08-14"
+    },
+    "finalization": {
+      "path": "ep46/selection-finalization.json",
+      "sha256": "d936a38636cd4de101a31086e92d6ad4e56971391330a13a5b23f37471f8c176"
+    },
+    "q2_entry_policy": {
+      "policy_version": "q2-entry-r1-2026-08-14",
+      "entry_class_source": "latest_prior_published_episode_public_q2_seats",
+      "new": {
+        "rule_id": "q2_new_raw_weekly_return_gt_20",
+        "raw_return_operator": ">",
+        "raw_return_threshold_pct": 20,
+        "replaces_foreign_and_trust_each_500_lots": true
+      },
+      "continuation": {
+        "rule_id": "q2_continuation_foreign_and_trust_each_at_least_500_lots",
+        "foreign_min_lots": 500,
+        "trust_min_lots": 500
+      },
+      "shared_gates": [
+        "weekly_dual_buy",
+        "q_at_least_0_02",
+        "recent2_both_positive",
+        "common_pass",
+        "regime_price_gate"
+      ],
+      "adoption": {
+        "owner_override_episode": 46,
+        "prospective_review_starts_after_episode": 46,
+        "prospective_review_episode_type": "fri_even_episode",
+        "owner_override_counts_toward_prospective_review": false
+      }
+    },
+    "q2_entry_baseline": {
+      "source_episode": "EP44",
+      "source_selection_week_end": "2026-08-07",
+      "source_selection_week_end_label": "2026-08-07(Fri)",
+      "source_published_calls_path": "podcast/ep44/published-calls.json",
+      "source_published_calls_sha256": "354395eaedc58ca3d48972f4a66260f261686ea261e31a51de3d6eaaa67a75c2",
+      "source_scan_path": "podcast/ep44/biaotai-scan.json",
+      "source_scan_sha256": "ea4eaccd398f817e28c376e7cdf3864d0d3433fb50cdd39e1a20b8c90dc16fe9",
+      "source_published_at": "2026-08-14 05:31:31",
+      "public_q2_stock_ids": [
+        "3017",
+        "3081"
+      ]
+    },
+    "q2_entry_review_eligible": false
+  }
+}

@@ -1,0 +1,259 @@
+import assert from 'node:assert/strict'
+import fs from 'node:fs'
+import os from 'node:os'
+import path from 'node:path'
+import test from 'node:test'
+import { spawnSync } from 'node:child_process'
+import { createHash } from 'node:crypto'
+import { fileURLToPath } from 'node:url'
+
+const toolsDir = path.dirname(fileURLToPath(import.meta.url))
+const podcastDir = path.resolve(toolsDir, '..')
+
+const fixtureFiles = [
+  'tools/compute-verdicts.mjs',
+  'ep44/forecast-contracts.json',
+  'ep44/published-calls.json',
+  'ep46/definition-lock.json',
+  'ep46/forecast-contracts.json',
+  'ep46/reveal-scan-contract.json',
+  'ep46/scoring-population.json',
+]
+
+function makeFixture() {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'compute-verdicts-'))
+  const fixturePodcastDir = path.join(root, 'podcast')
+  for (const rel of fixtureFiles) {
+    const dest = path.join(fixturePodcastDir, rel)
+    fs.mkdirSync(path.dirname(dest), { recursive: true })
+    fs.copyFileSync(path.join(podcastDir, rel), dest)
+  }
+  return { root, podcastDir: fixturePodcastDir }
+}
+
+function readJson(podcastRoot, rel) {
+  return JSON.parse(fs.readFileSync(path.join(podcastRoot, rel), 'utf8'))
+}
+
+function writeJson(podcastRoot, rel, value) {
+  fs.writeFileSync(path.join(podcastRoot, rel), `${JSON.stringify(value, null, 2)}\n`)
+}
+
+function repinPublishedFixture(podcastRoot) {
+  const rel = 'ep44/published-calls.json'
+  const sha256 = createHash('sha256').update(fs.readFileSync(path.join(podcastRoot, rel))).digest('hex')
+  const lock = readJson(podcastRoot, 'ep46/definition-lock.json')
+  lock.scoring_population.source_published_snapshot.sha256 = sha256
+  writeJson(podcastRoot, 'ep46/definition-lock.json', lock)
+  const target = readJson(podcastRoot, 'ep46/forecast-contracts.json')
+  target.reveal_population_source.sha256 = sha256
+  writeJson(podcastRoot, 'ep46/forecast-contracts.json', target)
+}
+
+function runCompute(podcastRoot, extraArgs = []) {
+  return spawnSync(process.execPath, [path.join(podcastRoot, 'tools/compute-verdicts.mjs'), 'ep46', ...extraArgs], {
+    cwd: podcastRoot,
+    encoding: 'utf8',
+  })
+}
+
+test('EP46 uses source per-call issuance profiles, then auditable target rulings', (t) => {
+  const fixture = makeFixture()
+  t.after(() => fs.rmSync(fixture.root, { recursive: true, force: true }))
+
+  const source = readJson(fixture.podcastDir, 'ep44/forecast-contracts.json')
+  assert.equal(source.contracts.find((c) => c.call_id === 'EP44-2610').contract_profile, 'quadrants-v2.q1-latent@1')
+  assert.equal(source.contracts.find((c) => c.call_id === 'EP44-5434').contract_profile, 'quadrants-v2.q4-divergence-avoid@1')
+
+  const run = runCompute(fixture.podcastDir)
+  assert.equal(run.status, 0, run.stderr || run.stdout)
+  assert.match(run.stdout, /2610 華航\s+q1\s+平手/)
+  assert.match(run.stdout, /5434 崇越\s+q4\s+中/)
+  assert.match(run.stdout, /baseline: threshold（outperform）→ 失準/)
+  assert.match(run.stdout, /effect disclosure: 失準 → 平手（favorable）/)
+  assert.match(run.stdout, /effect disclosure: 平手 → 中（favorable）/)
+  assert.match(run.stdout, /strip: 0 大中 \/ 3 中 \/ 2 失準 \/ 3 平手 ＝ 命中率 60\.0%/)
+})
+
+test('EP38 legacy post-hoc snapshot matches the origin/main authority bytes and strip', () => {
+  const snapshotPath = path.join(podcastDir, 'ep38/verdicts.computed.json')
+  const bytes = fs.readFileSync(snapshotPath)
+  const sha256 = createHash('sha256').update(bytes).digest('hex')
+  const payload = JSON.parse(bytes)
+
+  assert.equal(sha256, '89bd62d38f3ff9fe7a23c5f140191bbc2d90c2168dc1caada50acb49592d1270')
+  assert.equal(payload._legacy_context.calculation_kind, 'post_hoc_independent_recomputation')
+  assert.equal(payload._legacy_context.contract_triplet_available, false)
+  assert.equal(payload.computed_at, null)
+  assert.deepEqual(payload.strip, { 大中: 4, 中: 1, 失準: 2, 平手: 2 })
+  assert.equal(payload.results.length, 9)
+  assert.deepEqual(payload.excluded_records.map((item) => item.call_id), ['EP38-2892', 'EP38-2327'])
+})
+
+test('EP38 missing contract triplet aborts explicitly instead of pretending a recompute', () => {
+  const run = spawnSync(process.execPath, [path.join(toolsDir, 'compute-verdicts.mjs'), 'ep38'], {
+    cwd: podcastDir,
+    encoding: 'utf8',
+  })
+  assert.equal(run.status, 1)
+  assert.match(run.stderr, /LEGACY_CONTRACT_GAP/)
+  assert.match(run.stderr, /definition-lock\.json/)
+  assert.match(run.stderr, /forecast-contracts\.json/)
+  assert.match(run.stderr, /reveal-scan-contract\.json/)
+  assert.doesNotMatch(`${run.stdout}${run.stderr}`, /strip:/)
+})
+
+test('quadrant display cannot select a scoring profile', (t) => {
+  const fixture = makeFixture()
+  t.after(() => fs.rmSync(fixture.root, { recursive: true, force: true }))
+
+  const parent = readJson(fixture.podcastDir, 'ep44/published-calls.json')
+  parent.calls.find((c) => c.call_id === 'EP44-9938').quadrant = 1
+  writeJson(fixture.podcastDir, 'ep44/published-calls.json', parent)
+  repinPublishedFixture(fixture.podcastDir)
+
+  const run = runCompute(fixture.podcastDir)
+  assert.equal(run.status, 0, run.stderr || run.stdout)
+  assert.match(run.stdout, /9938 百和\s+q1\s+中/)
+  assert.match(run.stdout, /EP44-9938 → quadrants-v2\.q3-flow-out@1/)
+})
+
+test('--write is byte-for-byte deterministic across repeated runs', (t) => {
+  const fixture = makeFixture()
+  t.after(() => fs.rmSync(fixture.root, { recursive: true, force: true }))
+
+  const first = runCompute(fixture.podcastDir, ['--write'])
+  assert.equal(first.status, 0, first.stderr || first.stdout)
+  const outputPath = path.join(fixture.podcastDir, 'ep46/verdicts.computed.json')
+  const firstBytes = fs.readFileSync(outputPath)
+
+  const second = runCompute(fixture.podcastDir, ['--write'])
+  assert.equal(second.status, 0, second.stderr || second.stdout)
+  const secondBytes = fs.readFileSync(outputPath)
+
+  assert.deepEqual(secondBytes, firstBytes)
+  assert.equal(JSON.parse(secondBytes).computed_at, null)
+})
+
+test('--sync-scoring-population preserves evidence fields and deterministically aligns verdict fields', (t) => {
+  const fixture = makeFixture()
+  t.after(() => fs.rmSync(fixture.root, { recursive: true, force: true }))
+
+  const scoringPath = path.join(fixture.podcastDir, 'ep46/scoring-population.json')
+  const before = JSON.parse(fs.readFileSync(scoringPath, 'utf8'))
+  const first = runCompute(fixture.podcastDir, ['--sync-scoring-population'])
+  assert.equal(first.status, 0, first.stderr || first.stdout)
+  const firstBytes = fs.readFileSync(scoringPath)
+  const synced = JSON.parse(firstBytes)
+
+  assert.deepEqual(synced.expected_strip, { 大中: 0, 中: 3, 失準: 2, 平手: 3 })
+  assert.equal(synced.hit_rate_pct, 60)
+  assert.equal(synced.verdict_provenance.post_result_adjudication.timing, 'post_result')
+  assert.match(synced.verdict_provenance.post_result_adjudication.favorable_effect_disclosure, /華航 失準→平手、崇越 平手→中/)
+  const airline = synced.items.find((item) => item.stock.startsWith('2610 '))
+  assert.equal(airline.verdict, '平手')
+  assert.equal(airline.contract_profile, 'quadrants-v2.q1-latent@1')
+  assert.equal(airline.effective_profile, 'owner-rulings.ep44.q1-decay-mixed-tie@1')
+  assert.equal(airline.post_result_ruling, 'EP46-OWNER-2610-MIXED-01')
+  assert.equal(airline.effect_on_host, 'favorable')
+  assert.equal(airline.card_evidence, before.items.find((item) => item.stock.startsWith('2610 ')).card_evidence)
+  const q4 = synced.items.find((item) => item.stock.startsWith('5434 '))
+  assert.equal(q4.verdict, '中')
+  assert.equal(q4.contract_profile, 'quadrants-v2.q4-divergence-avoid@1')
+  assert.equal(q4.effective_profile, 'quadrants-v2.q4-divergence-avoid@2')
+  assert.equal(q4.effect_on_host, 'favorable')
+
+  const second = runCompute(fixture.podcastDir, ['--sync-scoring-population'])
+  assert.equal(second.status, 0, second.stderr || second.stdout)
+  assert.deepEqual(fs.readFileSync(scoringPath), firstBytes)
+})
+
+test('decay qualifier without its dedicated owner ruling fails closed', (t) => {
+  const fixture = makeFixture()
+  t.after(() => fs.rmSync(fixture.root, { recursive: true, force: true }))
+
+  const target = readJson(fixture.podcastDir, 'ep46/forecast-contracts.json')
+  target.post_result_adjudication.rulings = target.post_result_adjudication.rulings
+    .filter((r) => r.ruling_id !== 'EP46-OWNER-2610-MIXED-01')
+  writeJson(fixture.podcastDir, 'ep46/forecast-contracts.json', target)
+
+  const run = runCompute(fixture.podcastDir)
+  assert.notEqual(run.status, 0)
+  assert.match(run.stderr, /EP44-2610: 衰退 qualifier「buy_flow_decay_below_50pct」必須有且僅有一個專用 post-result owner ruling/)
+})
+
+test('decay qualifier without its dedicated profile fails closed', (t) => {
+  const fixture = makeFixture()
+  t.after(() => fs.rmSync(fixture.root, { recursive: true, force: true }))
+
+  const target = readJson(fixture.podcastDir, 'ep46/forecast-contracts.json')
+  delete target.post_result_adjudication.profile_snapshots['owner-rulings.ep44.q1-decay-mixed-tie@1']
+  writeJson(fixture.podcastDir, 'ep46/forecast-contracts.json', target)
+
+  const run = runCompute(fixture.podcastDir)
+  assert.notEqual(run.status, 0)
+  assert.match(run.stderr, /EP46-OWNER-2610-MIXED-01: effective_profile「owner-rulings\.ep44\.q1-decay-mixed-tie@1」沒有 target-side snapshot/)
+})
+
+test('effect_on_host 與 aggregate favorable disclosure 必須機械重算', (t) => {
+  const fixture = makeFixture()
+  t.after(() => fs.rmSync(fixture.root, { recursive: true, force: true }))
+
+  const target = readJson(fixture.podcastDir, 'ep46/forecast-contracts.json')
+  target.post_result_adjudication._favorable_effect_disclosure = '沒有任何對主持人有利的移動'
+  for (const effect of target.post_result_adjudication.expected_effects) effect.effect_on_host = 'unchanged'
+  writeJson(fixture.podcastDir, 'ep46/forecast-contracts.json', target)
+
+  const run = runCompute(fixture.podcastDir)
+  assert.notEqual(run.status, 0)
+  assert.match(run.stderr, /EP44-2610: effect_on_host 必須由 verdict 機械推導；宣告 unchanged，實算 favorable/)
+})
+
+test('aggregate favorable disclosure 單獨漂移也 fail-closed', (t) => {
+  const fixture = makeFixture()
+  t.after(() => fs.rmSync(fixture.root, { recursive: true, force: true }))
+
+  const target = readJson(fixture.podcastDir, 'ep46/forecast-contracts.json')
+  target.post_result_adjudication._favorable_effect_disclosure = '沒有任何對主持人有利的移動'
+  writeJson(fixture.podcastDir, 'ep46/forecast-contracts.json', target)
+
+  const run = runCompute(fixture.podcastDir)
+  assert.notEqual(run.status, 0)
+  assert.match(run.stderr, /_favorable_effect_disclosure 與機械重算不一致/)
+})
+
+test('decay qualifier 數值與 source 必須 grounding', (t) => {
+  const fixture = makeFixture()
+  t.after(() => fs.rmSync(fixture.root, { recursive: true, force: true }))
+
+  const target = readJson(fixture.podcastDir, 'ep46/forecast-contracts.json')
+  Object.assign(target.post_result_adjudication.qualifiers[0], {
+    prior_week_lots: 1,
+    issue_week_lots: 999,
+    issue_to_prior_ratio: 999,
+    source: 'fabricated://not-source',
+  })
+  writeJson(fixture.podcastDir, 'ep46/forecast-contracts.json', target)
+
+  const run = runCompute(fixture.podcastDir)
+  assert.notEqual(run.status, 0)
+  assert.match(run.stderr, /qualifier source 必須是 ep44\/published-calls\.json#EP44-2610\.signal/)
+})
+
+test('source 與 target mirror 同改仍被 definition-lock authority pin 擋下', (t) => {
+  const fixture = makeFixture()
+  t.after(() => fs.rmSync(fixture.root, { recursive: true, force: true }))
+
+  const source = readJson(fixture.podcastDir, 'ep44/forecast-contracts.json')
+  source.profile_snapshots['quadrants-v2.q4-divergence-avoid@1'].threshold.hit = 'excess <= +2'
+  writeJson(fixture.podcastDir, 'ep44/forecast-contracts.json', source)
+  const changedBytes = fs.readFileSync(path.join(fixture.podcastDir, 'ep44/forecast-contracts.json'))
+
+  const target = readJson(fixture.podcastDir, 'ep46/forecast-contracts.json')
+  target.reveal_profile_source.sha256 = createHash('sha256').update(changedBytes).digest('hex')
+  writeJson(fixture.podcastDir, 'ep46/forecast-contracts.json', target)
+
+  const run = runCompute(fixture.podcastDir)
+  assert.notEqual(run.status, 0)
+  assert.match(run.stderr, /ep44\/forecast-contracts\.json SHA 漂移：lock=/)
+})

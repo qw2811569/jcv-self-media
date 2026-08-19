@@ -53,11 +53,24 @@ function section(role) {
 
 // 從同集 biaotai-scan.json 撈發卡當下的量化特徵（找不到就留 null，不編造）
 let scanEvidence = null
+let scanRankingStatus = null
 try {
   const sp = path.join(epDir, 'biaotai-scan.json')
   if (fs.existsSync(sp)) {
     const scan = JSON.parse(fs.readFileSync(sp, 'utf8'))
     scanEvidence = Object.fromEntries((scan.evidence ?? []).map((e) => [e.stock_id, e]))
+    scanRankingStatus = new Map()
+    for (const key of ['main_ranking', 'expressed_ranking', 'flow_out_ranking', 'divergence_ranking']) {
+      for (const row of scan[key] ?? []) {
+        const code = String(row.stock_id ?? '')
+        if (!code) continue
+        if (scanRankingStatus.has(code)) {
+          console.error(`BLOCK: biaotai scan 公開四格重複代號 ${code}`)
+          process.exit(1)
+        }
+        scanRankingStatus.set(code, typeof row.status === 'string' ? row.status : row.status?.label ?? null)
+      }
+    }
   }
 } catch { scanEvidence = null }
 
@@ -65,6 +78,7 @@ function attributionOf(code) {
   const e = scanEvidence?.[code]
   if (!e) return null
   const m = e.metrics ?? {}
+  const q12 = e.gates?.quadrant_1_2 ?? {}
   return {
     q: m.q_weaker_side_over_adv ?? null,
     foreign_lots: m.foreign_lots ?? null,
@@ -76,11 +90,73 @@ function attributionOf(code) {
     excess_pct_points: m.excess_pct_points ?? null,
     avg_daily_volume_lots: m.avg_daily_volume_lots ?? null,
     industry: e.industry ?? null,
+    q2_entry_class: q12.raw_price_stage === 'q2' ? q12.entry_class ?? null : null,
+    q2_entry_rule_id: q12.raw_price_stage === 'q2' ? q12.q2_entry_gate?.rule_id ?? null : null,
+    q2_entry_gate_pass: q12.raw_price_stage === 'q2' ? q12.q2_entry_gate_pass ?? null : null,
   }
 }
 
 function stripTags(s) {
-  return s.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim()
+  return s
+    .replace(/<[^>]+>/g, ' ')
+    .replaceAll('&gt;', '>')
+    .replaceAll('&lt;', '<')
+    .replaceAll('&amp;', '&')
+    .replaceAll('&quot;', '"')
+    .replace(/\s+/g, ' ')
+    .trim()
+}
+
+const DECAY_QUALIFIER = 'buy_flow_decay_below_50pct'
+
+function statusCodeForLabel(sourceStatus) {
+  const value = String(sourceStatus ?? '')
+  if (value.includes('衰退')) return 'continuation_decay'
+  if (value.includes('流出要避')) return 'flow_out_avoid'
+  if (value.includes('看戲別當佈局')) return 'divergence_watch_only'
+  if (value.includes('新訊號')) return 'new_signal'
+  if (value.includes('續訊號')) return 'continuation'
+  if (value.includes('退場')) return 'exit'
+  if (value.includes('未觸發')) return 'not_triggered'
+  return null
+}
+
+function issuanceQualifiersForStatusCode(statusCode) {
+  return statusCode === 'continuation_decay' ? [DECAY_QUALIFIER] : []
+}
+
+function scanStatusForCode(code, quadrant) {
+  const ranked = scanRankingStatus?.get(code) ?? null
+  const evidenceStatus = scanEvidence?.[code]?.status
+  const evidenceLabel = typeof evidenceStatus === 'string' ? evidenceStatus : evidenceStatus?.label ?? null
+  if (ranked && (quadrant === 1 || quadrant === 2)) {
+    const rankedCode = statusCodeForLabel(ranked)
+    const evidenceCode = statusCodeForLabel(evidenceLabel)
+    if (evidenceCode && rankedCode !== evidenceCode) {
+      console.error(`BLOCK: ${code} Q${quadrant} ranking/evidence status 不同源（ranking=${ranked}；evidence=${evidenceLabel}）`)
+      process.exit(1)
+    }
+  }
+  return ranked ?? ((quadrant === 1 || quadrant === 2) ? evidenceLabel : null)
+}
+
+// core4_plus_evidence：證據頁只補充同一批 call 的可讀依據，不擴大計分母體。
+// 先建 code→signal，再由四象限頁決定 calls；兩頁集合稍後做 fail-closed parity。
+const evidenceSection = section('evidence')
+const evidenceSignals = new Map()
+const evidenceCodes = []
+if (evidenceSection) {
+  const evidenceRe = /<article class="evidence-stock"[^>]*data-stock-code="(\d{4})"[^>]*>([\s\S]*?)<\/article>/g
+  let em
+  while ((em = evidenceRe.exec(evidenceSection)) !== null) {
+    const code = em[1]
+    if (evidenceSignals.has(code)) {
+      console.error(`BLOCK: 證據頁重複個股 ${code}`)
+      process.exit(1)
+    }
+    evidenceCodes.push(code)
+    evidenceSignals.set(code, stripTags(em[2]))
+  }
 }
 
 // ---- 卡④：計分母體 -------------------------------------------------------
@@ -96,15 +172,32 @@ for (const role of SCORED_ROLES) {
     const body = qm[2]
     const h3 = body.match(/<h3>([\s\S]*?)<\/h3>/)
     const slot = h3 ? stripTags(h3[1]) : ''
-    const stockRe = /<div class="q-stock">([\s\S]*?)<\/div>\s*<\/div>/g
+    const stockRe = /<div class="q-stock"([^>]*)>([\s\S]*?)<\/div>\s*<\/div>/g
     let sm
     while ((sm = stockRe.exec(body)) !== null) {
-      const b = sm[1]
+      const attrs = sm[1]
+      const b = sm[2]
       const name = b.match(/q-name">([^<]+)/)
       const code = b.match(/q-code">(\d{4})/)
       if (!name || !code) continue
       const price = b.match(/class="q-price[^"]*">([^<]+)/)
       const sig = b.match(/q-sig">([\s\S]*)/)
+      const statusAttr = attrs.match(/\bdata-source-status="([^"]*)"/)
+      const visibleTag = b.match(/class="q-tag">([^<]*)/)
+      const htmlStatus = stripTags(statusAttr?.[1] ?? visibleTag?.[1] ?? '') || null
+      const scanStatus = scanStatusForCode(code[1], quadrant)
+      const htmlStatusCode = statusCodeForLabel(htmlStatus)
+      const scanStatusCode = statusCodeForLabel(scanStatus)
+      if (scanStatusCode && !htmlStatusCode) {
+        console.error(`BLOCK: ${code[1]} scan status=「${scanStatus}」，但卡面沒有可對齊的 typed status`)
+        process.exit(1)
+      }
+      if (scanStatusCode && htmlStatusCode !== scanStatusCode) {
+        console.error(`BLOCK: ${code[1]} status 不同源（scan=${scanStatus}/${scanStatusCode}；card=${htmlStatus}/${htmlStatusCode}）`)
+        process.exit(1)
+      }
+      const sourceStatus = scanStatus ?? htmlStatus
+      const sourceStatusCode = scanStatusCode ?? htmlStatusCode
       calls.push({
         call_id: `${epArg.toUpperCase()}-${code[1]}`,
         code: code[1],
@@ -113,13 +206,31 @@ for (const role of SCORED_ROLES) {
         quadrant,
         slot,
         price_at_issue: price ? price[1].trim() : null,
-        signal: sig ? stripTags(sig[1]).slice(0, 140) : '',
+        signal: evidenceSignals.get(code[1]) ?? (sig ? stripTags(sig[1]) : ''),
+        // 卡面 q-tag/status 是 issuance 語意的一部分。特別是「衰退」不能在 freeze 時掉字，
+        // 否則 forecast checker 只看見 q1/q2，會把混合 call 靜默當成純方向 call。
+        source_status: sourceStatus,
+        source_status_code: sourceStatusCode,
+        issuance_qualifiers: issuanceQualifiersForStatusCode(sourceStatusCode),
         scored: true,
         // 歸因快照（R24 A 裁決）：月底要回答「什麼特徵的 call 比較準」，
         // 這些值在開獎時 scan 已被覆蓋，必須在發卡當下凍住。
         attribution: attributionOf(code[1]),
       })
     }
+  }
+}
+
+if (evidenceSection) {
+  const callCodes = calls.map((call) => call.code)
+  if (JSON.stringify(evidenceCodes) !== JSON.stringify(callCodes)) {
+    console.error(`BLOCK: 證據頁與四象限點名不同源同序（evidence=${evidenceCodes.join(',')}；calls=${callCodes.join(',')}）`)
+    process.exit(1)
+  }
+  const emptySignals = calls.filter((call) => !call.signal).map((call) => call.code)
+  if (emptySignals.length) {
+    console.error(`BLOCK: 證據頁無法為四象限 call 提供 signal：${emptySignals.join(',')}`)
+    process.exit(1)
   }
 }
 
@@ -196,6 +307,7 @@ const assets = fs
 
 let priorVersions = []
 const asOf = (html.match(/data-date="(\d{4}-\d{2}-\d{2})"/) ?? [])[1] ?? null
+const issuedAt = (html.match(/data-issued-at="(\d{4}-\d{2}-\d{2})"/) ?? [])[1] ?? asOf
 // 評估窗＝卡④「觀察週 <start>–<end>」，不是卡頭的截至日（Codex R16 P0：window 分叉）
 const quadSec = section('quadrants') || section('ranking')
 const windowDates = [...quadSec.matchAll(/觀察週[^<]*<span data-date="(\d{4}-\d{2}-\d{2})"><\/span>[^<]*<span data-date="(\d{4}-\d{2}-\d{2})"><\/span>/g)][0]
@@ -220,13 +332,13 @@ if (fs.existsSync(outPath)) {
 
 const snapshot = {
   episode: epArg.toUpperCase(),
-  issued_at: asOf,
+  issued_at: issuedAt,
   card_source: path.relative(podcastDir, path.join(cardDir, htmlFile)),
   card_html_sha256: cardHtmlSha,
   forecast_role_policy: policyArg,
   scoring_basis:
-    '計分母體＝卡④四象限點名個股（§2.2.6 · 2026-07-25 R14 收窄：卡③籌碼矩陣＝回顧不計分）',
-  benchmark: '個股除權息還原總報酬，扣同窗 TAIEX（FMTQIK 價指數）',
+    '計分母體＝四象限排行頁點名個股；evidence 頁只補同一母體的依據、不新增點名（§2.2.6 · 卡③籌碼矩陣＝回顧不計分）',
+  benchmark: '個股除權息還原總報酬，扣同窗 TAIEX 發行量加權股價報酬指數（TWSE MI_INDEX type=IND）',
   window: evalWindow,
   reveal_episode: null,
   published_at: null,

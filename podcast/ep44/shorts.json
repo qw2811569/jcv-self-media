@@ -1,0 +1,94 @@
+{
+  "episode": "ep44",
+  "_source": "Codex-Qwen-Claude funnel review signed in .tmp/ep44/SHORTS-FUNNEL-REVIEW.md Round 2 through Round 7. Original transcript text remains unchanged; subtitle corrections are recorded in recording-corrections.md.",
+  "clips": [
+    {
+      "n": 1,
+      "title": "外資903億只撐了一天",
+      "type": "族群反差",
+      "from_cue": 72,
+      "to_cue": 120,
+      "hook_cue": 72,
+      "ultrashort": true,
+      "cuts": [
+        { "cue": 75, "whole": true },
+        { "cue": 79, "whole": true },
+        { "cue": 89, "whole": true },
+        { "cue": 91, "whole": true },
+        { "cue": 92, "whole": true },
+        { "cue": 93, "whole": true },
+        { "cue": 101, "whole": true },
+        { "cue": 105, "whole": true },
+        { "cue": 106, "whole": true },
+        { "cue": 107, "whole": true },
+        { "cue": 108, "whole": true },
+        { "cue": 109, "whole": true },
+        { "cue": 110, "whole": true },
+        { "cue": 111, "whole": true },
+        { "cue": 112, "whole": true },
+        { "cue": 113, "whole": true },
+        { "cue": 114, "whole": true },
+        { "cue": 115, "whole": true }
+      ],
+      "evidence": [
+        "加權一週+2.57%，櫃買同期+10.5%，漲幅接近四倍",
+        "投信五天買四天、合計699.61億；外資903億集中單日，其餘四天合計賣超636億"
+      ],
+      "final_seconds": 55,
+      "outro_card": "外資風雨來風雨去，颱風要來他先走"
+    },
+    {
+      "n": 2,
+      "title": "離前高還三成只是跌深反彈",
+      "type": "白話教學",
+      "from_cue": 268,
+      "to_cue": 331,
+      "hook_cue": 274,
+      "cuts": [
+        { "cue": 279, "whole": true },
+        { "cue": 284, "whole": true },
+        { "cue": 285, "whole": true },
+        { "cue": 286, "whole": true },
+        { "cue": 289, "whole": true },
+        { "cue": 294, "whole": true },
+        { "cue": 296, "whole": true },
+        { "cue": 301, "whole": true },
+        { "cue": 308, "whole": true },
+        { "cue": 309, "whole": true },
+        { "cue": 310, "whole": true },
+        { "cue": 319, "whole": true },
+        { "cue": 320, "whole": true },
+        { "cue": 321, "whole": true },
+        { "cue": 328, "whole": true }
+      ],
+      "evidence": [
+        "旺宏192元到121.5元、華邦電233.5元到163.5元，反彈後仍離前高約三成",
+        "外資賣超旺宏約2.76萬張、華邦電約2.2萬張；投信反向買超約1.3萬張、1.1萬張"
+      ],
+      "final_seconds": 66,
+      "outro_card": "先看價格位置，再看誰在接籌碼"
+    },
+    {
+      "n": 3,
+      "title": "準度不好但持股回溫了",
+      "type": "認錯",
+      "from_cue": 415,
+      "to_cue": 440,
+      "hook_cue": 418,
+      "ultrashort": true,
+      "opening_card": "準度只有三檔中",
+      "cuts": [
+        { "cue": 419, "whole": true },
+        { "cue": 420, "whole": true },
+        { "cue": 422, "whole": true },
+        { "cue": 423, "whole": true }
+      ],
+      "evidence": [
+        "本集八檔只有三檔判對，公開承認這次準度不好",
+        "持股已回溫很多，但離高檔仍有兩三成"
+      ],
+      "final_seconds": 27,
+      "outro_card": "你的持股回溫了嗎？離高檔還有多遠？到持倉看板看看"
+    }
+  ]
+}

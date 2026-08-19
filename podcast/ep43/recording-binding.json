@@ -1,0 +1,41 @@
+{
+  "_purpose": "錄音 × 稿 × 卡 的三方指紋綁定。錄完立刻跑，之後任一邊改動 --verify 會指出是哪一邊漂了。",
+  "episode": "EP43",
+  "bound_at": "2026-08-08 04:56:44",
+  "audio": {
+    "rel": "ep43/43.mp3",
+    "sha256": "d419b929e667e95c3b25e651d165c1659a7fcbf6938b1b4af9b61ebe34912bc4",
+    "bytes": 27175154,
+    "duration_seconds": 1132,
+    "duration_source": "ffprobe"
+  },
+  "targets": [
+    {
+      "kind": "card_html",
+      "rel": "EP43-本週個股強弱榜-2026-08-05.html",
+      "sha256": "53982123316a8f403520660a8a523f465e47b9ebf41564fe76a6f7b4e3395457",
+      "bytes": 8649
+    },
+    {
+      "kind": "card_image",
+      "rel": "EP43-本週個股強弱榜-2026-08-05.jpg",
+      "sha256": "528f13e133a452abf649852c15a7487c70878bbd8eaecf3558f8819479ea6756",
+      "bytes": 449512
+    },
+    {
+      "kind": "card_html",
+      "rel": "EP43-每週對帳單-2026-08-04.html",
+      "sha256": "3d307db04653d797be04193c96e3aa8e5c8389c592674ba8dd475a873137232e",
+      "bytes": 11647
+    },
+    {
+      "kind": "card_image",
+      "rel": "EP43-每週對帳單-2026-08-04.jpg",
+      "sha256": "4c887aec527bd0ba22af38c1ef7b9ec4b52b8f7c14c5ba285fd0f65361e7e943",
+      "bytes": 723946
+    }
+  ],
+  "out_of_scope": null,
+  "signed_off_by": null,
+  "signed_off_note": null
+}

@@ -58,6 +58,7 @@ for (const c of timing.cues) {
     const { id, clip } = s
     const extra = clip.card ? `｜配〈${clip.card}〉圖卡` : ''
     lines.push('', `## 🎬 短影片 #${id}｜標題「${clip.title}」｜約 ${Math.round(clip.final_seconds)} 秒｜${extra}`, '')
+    if (clip.opening_card) lines.push(`> 前 3 秒字卡：${clip.opening_card}`, '')
   }
   const cuts = cutsByCue.get(c.i) || []
   const marked = cuts.length ? strike(c.text, cuts) : c.text

@@ -1,0 +1,50 @@
+{
+  "$schema": "../tools/weekly-market-events.schema.json",
+  "schema_version": "weekly-market-events/v1",
+  "artifact_stage": "draft",
+  "episode": "EP<N>",
+  "pilot": {
+    "pilot_id": "weekly-market-events-four-week-pilot-2026-08-14",
+    "week_index": 1,
+    "total_weeks": 4,
+    "timezone": "Asia/Taipei",
+    "cadence": {
+      "weekday": "Sunday",
+      "local_time": "12:00"
+    },
+    "external_scheduler_installed": false
+  },
+  "window": {
+    "start": {
+      "date": "YYYY-MM-DD",
+      "label": "YYYY-MM-DD(Www)"
+    },
+    "end": {
+      "date": "YYYY-MM-DD",
+      "label": "YYYY-MM-DD(Www)"
+    },
+    "start_after_previous_week_close": true,
+    "end_at_current_week_close": true,
+    "close_at": "YYYY-MM-DDT13:30:00+08:00",
+    "as_of": "YYYY-MM-DDT00:00:00+08:00",
+    "late_confirmation_policy": "roll_to_next_week"
+  },
+  "completeness": "partial",
+  "planned_release_at": "YYYY-MM-DDT12:00:00+08:00",
+  "release_action": "skip",
+  "selection_policy": {
+    "max_events": 3,
+    "zero_event_action": "skip",
+    "status_policy": "confirmed_only",
+    "source_policy": "primary_plus_independent_secondary",
+    "same_issuer_cap": 1,
+    "same_category_cap": 2,
+    "forbid_wednesday_actual_copy": true,
+    "forbid_friday_forward_copy": true,
+    "podcast_companion_policy": "same_claim_date_number_source_hash",
+    "history_path": "weekly-market-events-history.jsonl"
+  },
+  "sources": [],
+  "selected_events": [],
+  "excluded_candidates": []
+}

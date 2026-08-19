@@ -1,0 +1,117 @@
+#!/usr/bin/env node
+
+import assert from 'node:assert/strict'
+import fs from 'node:fs'
+import os from 'node:os'
+import path from 'node:path'
+import { spawnSync } from 'node:child_process'
+import test from 'node:test'
+
+const sourceTools = import.meta.dirname
+const PASSING_SCRIPTS = [
+  'check-audience-tone.mjs',
+  'check-definition-lock.mjs',
+  'check-ep-deliverables.mjs',
+  'check-biaotai-card-disclosure.mjs',
+  'check-biaotai-scan-capability.mjs',
+  'check-scoring-population.mjs',
+  'verify-published-calls.mjs',
+  'check-forecast-contracts.mjs',
+  'check-roster-coverage.mjs',
+  'check-ma20-coverage.mjs',
+  'lint-deliverable.mjs',
+  'check-predicate-parity.mjs',
+  'check-market-pack.mjs',
+  'check-holdings-signoff.mjs',
+  'backup-raw.mjs',
+]
+
+function makeFixture(t, { waiver = 'valid', secondFailure = false } = {}) {
+  const podcastDir = fs.mkdtempSync(path.join(os.tmpdir(), 'release-preflight-'))
+  t.after(() => fs.rmSync(podcastDir, { recursive: true, force: true }))
+  const toolsDir = path.join(podcastDir, 'tools')
+  const libDir = path.join(toolsDir, 'lib')
+  const epDir = path.join(podcastDir, 'ep44')
+  fs.mkdirSync(libDir, { recursive: true })
+  fs.mkdirSync(epDir, { recursive: true })
+
+  for (const rel of [
+    'ep-deliverables.check-all.mjs',
+    'check-production-receipt.mjs',
+    'episode-types.json',
+    'lib/episode-contract.mjs',
+    'lib/production-receipt.mjs',
+  ]) {
+    fs.copyFileSync(path.join(sourceTools, rel), path.join(toolsDir, rel))
+  }
+
+  const registry = JSON.parse(fs.readFileSync(path.join(sourceTools, '..', 'episode-registry.json'), 'utf8'))
+  registry.active_episode = 'ep44'
+  registry.episodes.ep44.release_preflight_exception = {
+    waiver_id: 'EP44-MANUAL-PRODUCTION-TEST',
+    kind: 'manual_production',
+    scope: 'mark_published_only',
+    expected_failure_id: 'production_receipt',
+    owner: 'fixture host',
+    expires_on: waiver === 'expired' ? '2000-01-01' : '2099-12-31',
+    reason: 'fixture was manually produced; do not forge a runner receipt',
+  }
+  if (waiver === 'absent') delete registry.episodes.ep44.release_preflight_exception
+  fs.writeFileSync(path.join(podcastDir, 'episode-registry.json'), `${JSON.stringify(registry, null, 2)}\n`)
+
+  for (const script of PASSING_SCRIPTS) {
+    const fail = secondFailure && script === 'check-roster-coverage.mjs'
+    fs.writeFileSync(
+      path.join(toolsDir, script),
+      `${fail ? "console.error('SECOND FAILURE')\nprocess.exit(1)" : "console.log('STUB PASS')"}\n`,
+    )
+  }
+  fs.writeFileSync(path.join(toolsDir, 'collect-market-pack.mjs'), '// capability fixture\n')
+  fs.writeFileSync(path.join(epDir, 'draft.md'), '非投資建議\n')
+  fs.writeFileSync(path.join(epDir, 'title-and-description.md'), '非投資建議\n')
+  fs.writeFileSync(path.join(epDir, 'market-pack.json'), '{}\n')
+
+  const run = (...args) => spawnSync(
+    process.execPath,
+    [path.join(toolsDir, 'ep-deliverables.check-all.mjs'), 'ep44', ...args],
+    {
+      cwd: podcastDir,
+      encoding: 'utf8',
+      env: { ...process.env, NODE_OPTIONS: '--jitless' },
+      timeout: 30_000,
+    },
+  )
+  return { run }
+}
+
+test('一般總 gate 即使 registry 有 waiver，producer receipt 仍如實紅', (t) => {
+  const result = makeFixture(t).run()
+  const all = `${result.stdout}${result.stderr}`
+  assert.equal(result.status, 1, all)
+  assert.match(all, /❌ 唯一 producer 執行收據/)
+  assert.doesNotMatch(all, /PASS_WITH_EXPECTED_RED/)
+})
+
+test('release mode 只接受 valid waiver 加唯一 production_receipt red', (t) => {
+  const result = makeFixture(t).run('--release-preflight')
+  const all = `${result.stdout}${result.stderr}`
+  assert.equal(result.status, 0, all)
+  assert.match(all, /❌ 唯一 producer 執行收據/)
+  assert.match(all, /RELEASE PREFLIGHT: 接受 1 個 expected red/)
+  assert.match(all, /PASS_WITH_EXPECTED_RED/)
+})
+
+test('無 waiver 或過期 waiver 都不得接受 producer red', (t) => {
+  for (const waiver of ['absent', 'expired']) {
+    const result = makeFixture(t, { waiver }).run('--release-preflight')
+    assert.equal(result.status, 1, `${waiver}\n${result.stdout}${result.stderr}`)
+  }
+})
+
+test('producer receipt 再加第二個紅燈時 fail closed', (t) => {
+  const result = makeFixture(t, { secondFailure: true }).run('--release-preflight')
+  const all = `${result.stdout}${result.stderr}`
+  assert.equal(result.status, 1, all)
+  assert.match(all, /FAIL: 2\//)
+  assert.doesNotMatch(all, /PASS_WITH_EXPECTED_RED/)
+})

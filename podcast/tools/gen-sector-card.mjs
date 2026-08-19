@@ -15,6 +15,7 @@ import {
   playwrightLaunchOptions,
   sha256,
 } from './lib/episode-artifacts.mjs'
+import { sectorCardTitle, tradingSessionDates } from './lib/sector-card-window.mjs'
 
 const usage = [
   '用法：node tools/gen-sector-card.mjs --episode ep41',
@@ -49,12 +50,7 @@ if (scan.episode !== episode.number) {
 if (!scan.window?.baseline_date || !scan.window?.as_of) throw new Error('sector-board 缺 window baseline_date / as_of')
 const baselineLabel = cardDateLabel(scan.window.baseline_date)
 const asOfLabel = cardDateLabel(scan.window.as_of)
-if (
-  !Array.isArray(scan.window.session_dates) ||
-  !scan.window.session_dates.includes(scan.window.as_of)
-) {
-  throw new Error('window.session_dates 必須包含 window.as_of')
-}
+const sessionDates = tradingSessionDates(scan.window)
 
 const rows = Array.isArray(scan.rows) ? scan.rows : null
 const board = scan.board
@@ -165,7 +161,7 @@ const leaderCount = board.leader_topic_ids.length
 // 兩種選法放同一張卡，EP41 出現 footer 宣告三個大類、表格只證明得了光電一個。
 // 用戶原話：「下面就是族群，如果跟上面不同，那就是你們找資料找錯了」——資料沒錯，是卡把兩種視圖混在一起。
 // 解法：卡只呈現它自己證明得了的東西（個股強弱），族群收斂整個留給口播。
-const title = '這三天還站著的是誰'
+const title = sectorCardTitle(scan.window)
 const strongNames = strongRows.slice(0, 3).map((row) => row.security.name).join('、')
 const weakNames = weakRows.map((row) => row.security.name).join('、')
 // 大字＝**本集的一字定調**，不是寫死的「領／散」。
@@ -257,7 +253,7 @@ body{background:#cfc8ba;font-family:"Noto Sans TC Local",sans-serif;padding:40px
 .r .tg b{font-family:"Noto Sans TC Local";font-size:14px;color:var(--o);margin-right:4px}
 .r .bar{flex:1;height:12px;background:var(--track);border-radius:7px;position:relative;margin:0 18px}
 .r .bar i{position:absolute;left:0;top:0;bottom:0;border-radius:7px;background:var(--o)}
-.r.dn .bar i{background:var(--gray)}
+.r.dn .bar i{background:var(--gloss)}
 .r .pct{font-family:'Gloock',serif;font-size:42px;color:var(--o);width:118px;flex:none;text-align:right;white-space:nowrap}
 .r .pct s{font-size:23px;text-decoration:none;vertical-align:2px}
 .r.dn .nm{color:var(--gloss)}.r.dn .pct{color:var(--gloss)}
@@ -270,7 +266,7 @@ body{background:#cfc8ba;font-family:"Noto Sans TC Local",sans-serif;padding:40px
 </style></head><body>
 <div class="card" id="card" data-episode="${episode.label}" data-source-sha256="${scanHash}"><div class="wm">韭菜之聲</div>
   <div class="meta"><span><b>韭菜之聲</b> ${episode.label}</span><span>本週個股強弱榜 · 截至 <b style="font-family:'PlexMonoB';color:var(--ink)">${asOfLabel}</b></span></div>
-  <div class="chap"><span class="ix">①</span> ${escapeHtml(title)}</div>
+  <div class="chap" data-trading-days="${sessionDates.length}"><span class="ix">①</span> ${escapeHtml(title)}</div>
   <div class="sub" data-claim="${escapeHtml(primaryClaim)}">價格前段 ${escapeHtml(strongNames)}，壓力端 ${escapeHtml(weakNames)}。</div>
   <div class="rank">
 ${displayRows}
@@ -279,6 +275,56 @@ ${displayRows}
   <div class="foot"><span class="legend">橘＝強勢列 · 灰＝壓力列 ·「櫃」＝上櫃</span><span class="scope">全市場普通股 · 流動性門檻後排名</span><span class="disclaimer">觀念分享 · 非投資建議</span><span class="source">收盤價 ${baselineLabel}→${asOfLabel} · 資料 <b>TWSE / TPEx</b></span></div>
 </div>
 </body></html>`
+
+// ── 弱勢 bar 的對比下限（2026-08-06 立）────────────────────────────────────
+//
+// 為什麼有這條：弱勢 bar 的寬度是 |報酬|/該組最大值，所以跌最慘的那檔寬度＝100%。
+// 舊版填色用 --gray #C9BEAA，對軌道 --track #E4DACA 的亮度對比只有 1.33:1，
+// 兩個都是米灰 — 填滿 100% 的時候整條長得跟空軌道一樣。
+// 結果是**跌最多的看起來最沒事**，視覺編碼對讀者是反的。
+// EP41 沒被發現，是因為那集三檔壓力股都是 −26.9~−27.0、三條都接近 100%，
+// 一起看起來空的，差異倒過來也看不出來。EP43 竣邦-KY −26.9(100%) 配
+// 和泰車 −8.8(32.7%) 才把它照出來。
+//
+// 門檻只管弱勢 bar。強勢橘 --o #F0501C 對軌道是 2.59:1，低於 3.0 但**明文豁免**：
+// 它的可辨識性來自色相（橘 vs 米）不是亮度，且 §4.5 A 色票鎖死不得改。
+// 豁免寫在這裡，不是靜默略過。
+const BAR_MIN_CONTRAST = 3.0
+
+const relativeLuminance = (hex) => {
+  const h = hex.replace('#', '')
+  const [r, g, b] = [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16) / 255)
+  const lin = (c) => (c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4)
+  return 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b)
+}
+const contrastRatio = (a, b) => {
+  const [la, lb] = [relativeLuminance(a), relativeLuminance(b)]
+  return (Math.max(la, lb) + 0.05) / (Math.min(la, lb) + 0.05)
+}
+
+// 斷言綁的是**實際輸出的那份 CSS**，不是另外抄一份常數。
+// 只驗常數的話，有人改了 CSS 卻沒改常數就會靜默通過 — 那是量錯東西。
+function assertWeakBarContrast(cssSource) {
+  const tokens = Object.fromEntries(
+    [...cssSource.matchAll(/--([a-z]+):(#[0-9A-Fa-f]{6})/g)].map((m) => [m[1], m[2]]),
+  )
+  const weakFillVar = cssSource.match(/\.r\.dn \.bar i\{background:var\(--([a-z]+)\)\}/)?.[1]
+  const trackVar = cssSource.match(/\.r \.bar\{[^}]*background:var\(--([a-z]+)\)/)?.[1]
+  if (!weakFillVar || !trackVar) {
+    throw new Error('對比斷言找不到弱勢 bar 或軌道的填色宣告 — CSS 結構改過就要同步改這條斷言，不得讓它靜默失效')
+  }
+  const [fill, track] = [tokens[weakFillVar], tokens[trackVar]]
+  if (!fill || !track) throw new Error(`對比斷言解不出色票：--${weakFillVar}／--${trackVar}`)
+  const ratio = contrastRatio(fill, track)
+  if (ratio < BAR_MIN_CONTRAST) {
+    throw new Error(
+      `弱勢 bar 對比 ${ratio.toFixed(2)}:1 低於門檻 ${BAR_MIN_CONTRAST}:1`
+      + `（填色 --${weakFillVar} ${fill}／軌道 --${trackVar} ${track}）。`
+      + '寬度 100% 的那一列會看起來像空軌道，跌最多的反而最沒事。',
+    )
+  }
+  return { fill_var: weakFillVar, fill, track_var: trackVar, track, ratio: Math.round(ratio * 100) / 100 }
+}
 
 async function renderCard(htmlPath, imagePath) {
   fs.mkdirSync(outDir, { recursive: true })
@@ -375,6 +421,8 @@ async function renderCard(htmlPath, imagePath) {
 
 const htmlPath = path.join(outDir, `${episode.label}-本週個股強弱榜-${scan.window.as_of}.html`)
 const imagePath = path.join(outDir, `${episode.label}-本週個股強弱榜-${scan.window.as_of}.jpg`)
+// 出圖前先擋：對比不過就不該產出一張「跌最多看起來最沒事」的卡。
+const barContrast = assertWeakBarContrast(html)
 const check = await renderCard(htmlPath, imagePath)
 
 console.log(JSON.stringify({
@@ -386,6 +434,7 @@ console.log(JSON.stringify({
     as_of: asOfLabel,
   },
   canonical_rows: expectedDomRows,
+  bar_contrast: barContrast,
   claims: board.claims,
   wrote: [htmlPath, imagePath],
   check,

@@ -1,0 +1,79 @@
+{
+  "schema_version": "production-run-receipt/v1",
+  "episode": "ep44",
+  "slot_type": "fri",
+  "started_at": "2026-08-11T07:01:02.011Z",
+  "completed_at": "2026-08-11T07:01:02.095Z",
+  "node": {
+    "exec_path": "/Users/chenkuichen/.nvm/versions/node/v24.13.1/bin/node",
+    "version": "v24.13.1"
+  },
+  "runner": {
+    "path": "tools/run-slot.mjs",
+    "sha256": "6f467496cd231f15a93fdf314d0dc8811f73154557f69d5bb70d00f8cabba7e8"
+  },
+  "contract": {
+    "episode_types_sha256": "cbeaf66586eac2b4f4d5f61445fec8a2f4a212013978cca677ea3f0ec49a05ff",
+    "episode_registry_sha256": "0d051ffc228a85339a7ccd4d58534ac52aa43ef51ebe0c52dca307fc8ad74cba"
+  },
+  "disposition": "REVIEW_REQUIRED",
+  "ran": [
+    "check-scoring-population",
+    "check-ma20-coverage"
+  ],
+  "failures": [],
+  "artifacts": [
+    {
+      "id": "marketPack",
+      "state": "canonical",
+      "patterns": [
+        "market-pack.json"
+      ],
+      "files": [
+        {
+          "path": "ep44/market-pack.json",
+          "sha256": "55c650b01a942ba7924ded53cb5f06574eb2beb0e03f5eea93e369d42199d6b5"
+        }
+      ]
+    },
+    {
+      "id": "revealDaily",
+      "state": "canonical",
+      "patterns": [
+        "reveal-daily.json"
+      ],
+      "files": [
+        {
+          "path": "ep44/reveal-daily.json",
+          "sha256": "ae42819d1d7dbc76b2b08c719151dffb2b777e86a6b76d15637c6f4041a454c0"
+        }
+      ]
+    },
+    {
+      "id": "verdicts",
+      "state": "canonical",
+      "patterns": [
+        "verdicts.computed.json"
+      ],
+      "files": [
+        {
+          "path": "ep44/verdicts.computed.json",
+          "sha256": "164848d47c203e9dbc843b321f21815df3a42624e18f80ea47b7e98b5a8fb6a6"
+        }
+      ]
+    },
+    {
+      "id": "biaotaiScan",
+      "state": "canonical",
+      "patterns": [
+        "biaotai-scan.json"
+      ],
+      "files": [
+        {
+          "path": "ep44/biaotai-scan.json",
+          "sha256": "ea4eaccd398f817e28c376e7cdf3864d0d3433fb50cdd39e1a20b8c90dc16fe9"
+        }
+      ]
+    }
+  ]
+}

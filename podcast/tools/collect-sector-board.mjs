@@ -29,18 +29,45 @@ import {
 } from './lib/market-fetch.mjs'
 import { isOrdinaryShare, runCanary, rule as ordinaryRule } from './lib/ordinary-share.mjs'
 import { parseEpisodeArg } from './lib/slot-params.mjs'
+import { tradingSessionDates } from './lib/sector-card-window.mjs'
 
 const arg = (n, d = null) => { const i = process.argv.indexOf(n); return i !== -1 ? process.argv[i + 1] : d }
 const episode = parseEpisodeArg(arg('--episode'))
 const baseline = arg('--baseline')
 const endDate = arg('--end')
 if (!baseline || !endDate) {
-  console.error('用法：node tools/collect-sector-board.mjs --episode ep42 --baseline <iso> --end <iso> [--out <dir>]')
+  console.error('用法：node tools/collect-sector-board.mjs --episode ep42 --baseline <iso> --end <iso> [--out <dir>] [--market-pack <path>]')
   process.exit(2)
 }
 const outDir = arg('--out', path.join(podcastDir, `ep${episode}`))
 const MIN_TURNOVER = Number(arg('--min-turnover', '50000000'))
 const TOP_N = Number(arg('--top-n', '40'))
+const marketPackPath = arg('--market-pack', path.join(outDir, 'market-pack.json'))
+if (!fs.existsSync(marketPackPath)) {
+  console.error(`找不到同集 market-pack：${marketPackPath}`)
+  console.error('族群榜 window.session_dates 必須綁已驗 market pack，不能只把期末日冒充整段交易窗。')
+  process.exit(2)
+}
+const marketPack = JSON.parse(fs.readFileSync(marketPackPath, 'utf8'))
+const marketWindow = {
+  baseline_date: marketPack.baseline_date,
+  session_dates: marketPack.session_dates,
+  as_of: marketPack.as_of,
+}
+let sessionDates
+try {
+  sessionDates = tradingSessionDates(marketWindow)
+} catch (error) {
+  console.error(`market-pack 交易窗不合法：${error.message}`)
+  process.exit(2)
+}
+if (marketWindow.baseline_date !== baseline || marketWindow.as_of !== endDate) {
+  console.error(
+    `族群榜窗與 market-pack 不一致：參數 ${baseline}→${endDate}，` +
+    `market-pack ${marketWindow.baseline_date}→${marketWindow.as_of}`
+  )
+  process.exit(2)
+}
 
 const nowTaipei = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Taipei', dateStyle: 'short', timeStyle: 'medium' }).format(new Date())
 const errors = []
@@ -309,7 +336,13 @@ const board = {
 
 const scan = {
   schema_version: 'sector-board/v1', episode,
-  window: { kind: 'single_day', baseline_date: baseline, session_dates: [endDate], as_of: endDate, fetched_at: nowTaipei },
+  window: {
+    kind: sessionDates.length === 1 ? 'single_day' : 'multi_day',
+    baseline_date: baseline,
+    session_dates: sessionDates,
+    as_of: endDate,
+    fetched_at: nowTaipei,
+  },
   scan_contract: {
     claim_scope: 'all_market_ordinary', candidate_source: 'official_full_market',
     ordinary_rule_id: ordinaryRule.rule_id, rank_metric: 'published_return_pct',

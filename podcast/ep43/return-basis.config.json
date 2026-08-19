@@ -1,0 +1,19 @@
+{
+  "schema_version": 2,
+  "_purpose": "EP43 同時有對帳單窗與族群榜交易週子窗。兩者各自跑 scan/footer，不得揉成一個假窗。",
+  "checks": [
+    {
+      "role": "weekly_scorecard",
+      "scan": "ep43/weekly-scorecard-2026-08-04-weekly-scan.json",
+      "footer": "FinMind TaiwanStockPrice 整理以官方為準,FinMind TaiwanStockDividendResult 整理以官方為準,TWSE t187ap45_L 股利金額官方抽核,TWSE MI_INDEX 官方抽核",
+      "_window_note": "對帳單窗 2026-07-28→2026-08-04；只驗 weekly_scorecard，不得套到 sector_board。"
+    },
+    {
+      "role": "sector_board",
+      "scan": "ep43/sector-board.json",
+      "footer": "TWSE / TPEx",
+      "candidate_source": "official_full_market",
+      "_window_note": "族群榜窗 2026-07-31(Fri) 收盤→2026-08-05(Wed) 收盤；交易日為 2026-08-03(Mon)、2026-08-04(Tue)、2026-08-05(Wed)。"
+    }
+  ]
+}

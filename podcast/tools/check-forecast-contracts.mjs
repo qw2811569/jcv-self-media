@@ -31,6 +31,10 @@ for (const [p, label] of [[contractPath, 'forecast-contracts.json'], [popPath, '
 }
 const contract = JSON.parse(fs.readFileSync(contractPath, 'utf8'))
 const pop = JSON.parse(fs.readFileSync(popPath, 'utf8'))
+const frozenPath = path.join(podcastDir, epArg, 'frozen-calls.json')
+const frozen = fs.existsSync(frozenPath) ? JSON.parse(fs.readFileSync(frozenPath, 'utf8')) : null
+const scanPath = path.join(podcastDir, epArg, 'biaotai-scan.json')
+const scan = fs.existsSync(scanPath) ? JSON.parse(fs.readFileSync(scanPath, 'utf8')) : null
 
 // ── 原子方向 × profile 相容性（2026-07-31 R3 兩方共同要求的根因 gate）─────────
 // 事故：EP40 的「跌破 165.5」是 q2-high-hold@1（outperform）下寫的，被沿用進
@@ -46,6 +50,7 @@ const EXPECT_DIR = {
   outperform: ['breakdown'],
   underperform: ['breakout', 'recover'],
   two_stage_no_chase: ['breakout'],
+  risk_reward_no_position: ['breakout'],
 }
 function checkAtomDirection(pack, push) {
   const snaps = pack.profile_snapshots ?? {}
@@ -80,6 +85,42 @@ function checkAtomDirection(pack, push) {
 const errors = []
 checkAtomDirection(contract, (m) => errors.push(m))
 
+const DECAY_QUALIFIER = 'buy_flow_decay_below_50pct'
+const statusCodeForLabel = (value) => String(value ?? '').includes('衰退') ? 'continuation_decay' : null
+const publishedByCall = new Map((pop.calls ?? []).map((c) => [c.call_id ?? `${pop.episode}-${c.code}`, c]))
+const frozenByCall = new Map((frozen?.calls ?? []).map((c) => [c.call_id, c]))
+const scanStatusByCode = new Map((scan?.evidence ?? []).map((row) => [
+  String(row.stock_id),
+  typeof row.status === 'string' ? row.status : row.status?.label ?? null,
+]))
+const qualifierInfo = new Map()
+
+for (const callId of new Set([...publishedByCall.keys(), ...frozenByCall.keys()])) {
+  const publishedCall = publishedByCall.get(callId) ?? {}
+  const frozenCall = frozenByCall.get(callId) ?? {}
+  const sourceStatus = publishedCall.source_status ?? frozenCall.source_status ?? null
+  const sourceStatusCode = publishedCall.source_status_code ?? frozenCall.source_status_code ?? statusCodeForLabel(sourceStatus)
+  const code = String(publishedCall.code ?? callId.match(/(\d{4,6}[A-Z]?)$/)?.[1] ?? '')
+  const scanStatus = scanStatusByCode.get(code) ?? null
+  const scanStatusCode = statusCodeForLabel(scanStatus)
+  const qualifiers = new Set([
+    ...(publishedCall.issuance_qualifiers ?? []),
+    ...(frozenCall.issuance_qualifiers ?? []),
+  ])
+  const statusSaysDecay = sourceStatusCode === 'continuation_decay'
+  if (scanStatusCode === 'continuation_decay' && sourceStatusCode !== 'continuation_decay') {
+    errors.push(`${callId}: scan status=「${scanStatus}」，但 issuance snapshot 沒有 typed continuation_decay`)
+  }
+  if (sourceStatusCode === 'continuation_decay' && scanStatus && scanStatusCode !== 'continuation_decay') {
+    errors.push(`${callId}: issuance snapshot 是 continuation_decay，但 scan status=「${scanStatus}」`)
+  }
+  if (statusSaysDecay && !qualifiers.has(DECAY_QUALIFIER)) {
+    errors.push(`${callId}: 卡面 source_status=「${sourceStatus}」但 freeze 沒保留 typed issuance qualifier「${DECAY_QUALIFIER}」`)
+  }
+  qualifierInfo.set(callId, { sourceStatus, scanStatus, qualifiers,
+    isDecay: statusSaysDecay || scanStatusCode === 'continuation_decay' || qualifiers.has(DECAY_QUALIFIER) })
+}
+
 for (const field of ['window', 'benchmark', 'evaluation_order', 'profile_snapshots']) {
   if (!contract[field]) errors.push(`缺必填欄 ${field}`)
 }
@@ -106,9 +147,33 @@ for (const c of contract.contracts ?? []) {
   } else if (!contract.profile_snapshots?.[c.contract_profile]) {
     errors.push(`${c.call_id}: contract_profile「${c.contract_profile}」不在 profile_snapshots 內`)
   }
+  const qInfo = qualifierInfo.get(c.call_id)
+  if (qInfo?.isDecay) {
+    const callQualifiers = new Set(c.issuance_qualifiers ?? [])
+    const profileQualifiers = new Set(contract.profile_snapshots?.[c.contract_profile]?.issuance_qualifiers ?? [])
+    if (!callQualifiers.has(DECAY_QUALIFIER)) {
+      errors.push(`${c.call_id}: 衰退 call 的逐檔 contract 缺 typed issuance qualifier「${DECAY_QUALIFIER}」`)
+    }
+    if (!profileQualifiers.has(DECAY_QUALIFIER)) {
+      errors.push(`${c.call_id}: 衰退 call 不得沿用純 ${c.contract_profile}；profile snapshot 必須明列 issuance_qualifiers=["${DECAY_QUALIFIER}"]`)
+    }
+  }
   const ov = c.overrides ?? {}
   if (ov.invalidation && !['AND', 'OR'].includes(ov.invalidation.connector)) {
     errors.push(`${c.call_id}: invalidation.connector 必須明寫 AND 或 OR（部分命中不觸發·真值表紀律）`)
+  }
+}
+
+
+// qualifier profile 必須專用，不能把 q1/q2 共用 profile 偷改成「也支援衰退」，
+// 讓同 profile 的普通 call 在沒有 qualifier 的情況下一起換尺。
+for (const c of contract.contracts ?? []) {
+  if (!qualifierInfo.get(c.call_id)?.isDecay) continue
+  const nonDecayUsers = (contract.contracts ?? [])
+    .filter((other) => other.contract_profile === c.contract_profile && !qualifierInfo.get(other.call_id)?.isDecay)
+    .map((other) => other.call_id)
+  if (nonDecayUsers.length) {
+    errors.push(`${c.call_id}: 衰退 qualifier profile「${c.contract_profile}」仍被非衰退 call 共用（${nonDecayUsers.join(', ')}），必須拆成專用 versioned profile`)
   }
 }
 for (const f of POPULATION_FIELDS) {

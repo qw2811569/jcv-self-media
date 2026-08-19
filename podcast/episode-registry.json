@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "active_episode": "ep46",
+  "episodes": {
+    "ep39": {
+      "episode": 39,
+      "air_date": "2026-07-22",
+      "weekday": "wed",
+      "slot_type": "wed",
+      "previous_published_episode": "ep38",
+      "status": "published",
+      "exception": null
+    },
+    "ep40": {
+      "episode": 40,
+      "air_date": "2026-07-24",
+      "weekday": "fri",
+      "slot_type": "fri",
+      "previous_published_episode": "ep39",
+      "status": "published",
+      "exception": null
+    },
+    "ep41": {
+      "episode": 41,
+      "air_date": "2026-07-29",
+      "weekday": "wed",
+      "slot_type": "wed",
+      "previous_published_episode": "ep40",
+      "status": "published",
+      "exception": null
+    },
+    "ep42": {
+      "episode": 42,
+      "air_date": "2026-07-31",
+      "weekday": "fri",
+      "slot_type": "fri",
+      "previous_published_episode": "ep41",
+      "status": "published",
+      "exception": null
+    },
+    "ep43": {
+      "episode": 43,
+      "air_date": "2026-08-05",
+      "weekday": "wed",
+      "slot_type": "wed",
+      "previous_published_episode": "ep42",
+      "status": "published",
+      "exception": null
+    },
+    "ep44": {
+      "episode": 44,
+      "air_date": "2026-08-08",
+      "weekday": "sat",
+      "slot_type": "fri",
+      "previous_published_episode": "ep43",
+      "status": "published",
+      "exception": {
+        "reason": "原定週五時段有台北線下見面會，整理資料時間太趕，主持人在 EP43 [00:41]-[01:05] 預告「禮拜五會稍微暫停，然後禮拜六錄」",
+        "original_slot": "2026-08-07(五)",
+        "replaces": "2026-08-07(五) 的週五型時段",
+        "counts_as_episode": true,
+        "next_normal_slot": "2026-08-12(三)"
+      },
+      "release_preflight_exception": {
+        "waiver_id": "EP44-MANUAL-PRODUCTION-2026-08-14",
+        "kind": "manual_production",
+        "scope": "mark_published_only",
+        "expected_failure_id": "production_receipt",
+        "owner": "主持人",
+        "expires_on": "2026-08-14",
+        "reason": "EP44 實際為手動產製；既存 runner receipt 不是原始產製 witness，不補造。一般總 gate 必須繼續如實紅，只有首次發布蓋章的 release preflight 可接受這一個 expected failure。"
+      }
+    },
+    "ep45": {
+      "episode": 45,
+      "air_date": "2026-08-12",
+      "weekday": "wed",
+      "slot_type": "wed",
+      "previous_published_episode": "ep44",
+      "status": "published",
+      "exception": null
+    },
+    "ep46": {
+      "episode": 46,
+      "air_date": "2026-08-19",
+      "weekday": "wed",
+      "slot_type": "fri",
+      "previous_published_episode": "ep45",
+      "status": "in_production",
+      "exception": {
+        "reason": "8/14(fri) 排定時段未錄；順延至 8/19(wed) 錄製並發布，內容仍為週五型（EP44 八檔開獎）",
+        "original_slot": "fri",
+        "replaces": "wed-2026-08-19",
+        "counts_as_episode": true,
+        "next_normal_slot": "fri-2026-08-21"
+      }
+    }
+  }
+}

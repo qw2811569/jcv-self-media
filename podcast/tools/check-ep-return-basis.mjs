@@ -20,6 +20,7 @@
 
 import { readFileSync, readdirSync, statSync } from 'node:fs'
 import { join } from 'node:path'
+import { tradingSessionDates } from './lib/sector-card-window.mjs'
 
 const args = process.argv.slice(2)
 function opt(name, dflt = null) { const i = args.indexOf(name); return i >= 0 ? args[i + 1] : dflt }
@@ -46,7 +47,73 @@ try { parsed = JSON.parse(readFileSync(scanPath, 'utf8')) }
 catch (e) { console.error(`讀不了 --scan：${e.message}`); process.exit(2) }
 
 let rows, meta = {}
-if (Array.isArray(parsed)) rows = parsed
+if (parsed?.schema_version === 'sector-board/v1') {
+  try {
+    const sessionDates = tradingSessionDates(parsed.window)
+    const evidence = Array.isArray(parsed.source_evidence) ? parsed.source_evidence : []
+    const evidenceById = new Map(evidence.map((item) => [item.source_id, item]))
+    const traceItem = (item) => ({
+      dataset: `${String(item.market ?? '').toUpperCase()} ${item.endpoint ?? item.source_id}`.trim(),
+      fields: item.metric_paths ?? [],
+      as_of: item.returned_date ?? parsed.window.as_of,
+      source_id: item.source_id,
+    })
+    rows = parsed.rows.filter((row) => row.measures?.eligible === true).map((row) => {
+      const measures = row.measures ?? {}
+      const actions = Array.isArray(measures.corporate_actions) ? measures.corporate_actions : []
+      const market = row.security?.market
+      const actionEvidence = new Set(actions.map((action) => action.source_evidence_id).filter(Boolean))
+      const sources = evidence.filter((item) => (
+        item.market === market && (
+          item.role === 'quotes_baseline' ||
+          item.role === 'quotes_end' ||
+          (item.role === 'corporate_actions' && (
+            actionEvidence.size === 0 || actionEvidence.has(item.source_id)
+          ))
+        )
+      ))
+      for (const id of actionEvidence) {
+        if (!evidenceById.has(id)) B(`【${row.security?.stock_id ?? '?'}】公司行動 source_evidence_id=${id} 找不到來源證據`)
+      }
+      const cash = actions.reduce((sum, action) => sum + (Number(action.cash_dividend) || 0), 0)
+      const stock = actions.reduce((ratio, action) => (1 + ratio) * (1 + (Number(action.stock_dividend_ratio) || 0)) - 1, 0)
+      const subscription = actions.reduce((sum, action) => sum + (Number(action.subscription_ratio) || 0), 0)
+      return {
+        id: row.security?.stock_id,
+        name: row.security?.name,
+        published_return_pct: measures.published_return_pct,
+        debug_raw_return_pct: measures.debug_raw_return_pct,
+        return_basis: actions.length ? 'total_return_adjusted' : 'raw_no_action',
+        return_status: measures.return_status,
+        corporate_action_flag: actions.length > 0,
+        corporate_action_types: actions.map((action) => (
+          Number(action.subscription_ratio) ? 'subscription' :
+            Number(action.stock_dividend_ratio) ? 'cash_and_stock_dividend' : 'cash_dividend'
+        )),
+        adjustment_method: actions.length ? 'event_total_return' : 'none',
+        cash_dividend_per_share: cash,
+        stock_dividend_ratio: stock,
+        subscription_ratio: subscription || null,
+        close_start: measures.start_close,
+        close_end: measures.end_close,
+        requested_end: parsed.window.as_of,
+        resolved_end: parsed.window.as_of,
+        trading_days_used: sessionDates.length,
+        source_trace: sources.map(traceItem),
+      }
+    })
+    meta = {
+      candidate_source: parsed.scan_contract?.candidate_source,
+      requested_end: parsed.window.as_of,
+      resolved_end: parsed.window.as_of,
+      as_of_label: parsed.window.as_of,
+      adapted_from: 'sector-board/v1',
+    }
+  } catch (error) {
+    B(`sector-board/v1 轉換失敗：${error.message}`)
+    rows = []
+  }
+} else if (Array.isArray(parsed)) rows = parsed
 else if (parsed && Array.isArray(parsed.rows)) { rows = parsed.rows; meta = parsed.meta || {} }
 else { console.error('--scan 內容不是陣列，也不是 {rows:[]}'); process.exit(2) }
 
@@ -215,7 +282,7 @@ function readGroupLabels(v, warn) {
 
 function normalize(s) { return String(s).toLowerCase().replace(/[\s_\-（）()]/g, '') }
 function stripTags(s) { return s.replace(/<[^>]+>/g, '') }
-function splitSources(s) { return s.split(/[,、＋+]/).map(x => x.trim()).filter(Boolean) }
+function splitSources(s) { return s.split(/[,、＋+\/]/).map(x => x.trim()).filter(Boolean) }
 function readCodes(v, warn, label) {
   try {
     if (v.endsWith('.json')) {

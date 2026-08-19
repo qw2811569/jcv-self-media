@@ -11,6 +11,8 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import crypto from 'node:crypto'
+import { spawnSync } from 'node:child_process'
+import { fileURLToPath } from 'node:url'
 
 const args = process.argv.slice(2)
 const epArg = args[0]
@@ -24,11 +26,27 @@ if (!epArg) {
 }
 // URL 是選填：真相是本機 snapshot＋SHA-256，IG 網址只是額外的對外指標。
 // 沒有網址照樣可以蓋章鎖定母體（R24 用戶指正：不該用一個連結當唯一證明）。
-const podcastDir = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..')
+const podcastDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const snapPath = path.join(podcastDir, epArg, 'published-calls.json')
 if (!fs.existsSync(snapPath)) {
   console.error(`找不到 ${epArg}/published-calls.json`)
   process.exit(2)
+}
+
+// 發布蓋章是不可逆的 append-only 邊界。先跑 aggregate；EP44 起 aggregate 也會
+// 驗 production-run-receipt 的 runner/contract/artifact 指紋。任何紅燈都不得改 snapshot。
+const preflight = spawnSync(
+  process.execPath,
+  [path.join(podcastDir, 'tools', 'ep-deliverables.check-all.mjs'), epArg, '--release-preflight'],
+  { cwd: podcastDir, encoding: 'utf8', maxBuffer: 32 * 1024 * 1024 },
+)
+if (preflight.stdout) process.stdout.write(preflight.stdout)
+if (preflight.stderr) process.stderr.write(preflight.stderr)
+if (preflight.error || preflight.status !== 0) {
+  console.error(
+    `BLOCK: release preflight 未過（exit ${preflight.status ?? 'spawn-error'}）— published-calls.json 未修改`,
+  )
+  process.exit(1)
 }
 const snap = JSON.parse(fs.readFileSync(snapPath, 'utf8'))
 const stamp = new Intl.DateTimeFormat('sv-SE', {

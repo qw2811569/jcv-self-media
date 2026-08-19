@@ -25,8 +25,9 @@
   "profile_snapshots": {
     "quadrants-v2.q2-no-chase@2": {
       "direction": "two_stage_no_chase",
-      "note": "②已發動·追高別上：先驗警語有沒有保護到人（窗內收紅天數），再驗結果（超額）。",
+      "note": "②已發動·追高別上：2026-08-08 主持人裁定後，一律只用觀察窗期末超額報酬判定；跑贏報酬指數算失準，未跑贏算中。",
       "supersedes": "quadrants-v2.q2-high-hold@1",
+      "_ruling_2026_08_08": "stage_a_red_day_guard 作廢，不再參與 EP44 開獎；保留原文只供換尺稽核，判定唯一入口是 stage_b_threshold。",
       "stage_a_red_day_guard": {
         "metric": "red_days_in_window",
         "definition": "窗內收盤 > 前一交易日收盤 的天數；平盤不計。另同時記錄紅K（收盤 > 開盤）天數供對帳，兩者取較大值判門檻。",
@@ -39,10 +40,10 @@
       },
       "stage_b_threshold": {
         "metric": "excess_return_vs_taiex_total_return_pp",
-        "hit": "excess <= +2（含貼平大盤）",
-        "miss": "excess > +2",
+        "hit": "excess <= 0",
+        "miss": "excess > 0",
         "partial": "（無平手帶）",
-        "_why_no_tie": "勸退型 call 量的是「值不值得追」不是「贏不贏」。貼著大盤＝追進去白忙＝警語應驗＝說對。±2 平手帶是從 outperform 尺誤植過來的（2026-07-31 裁定六）。"
+        "_why_no_tie": "2026-08-08 主持人裁定：②格問責句改為「觀察週若跑贏大盤，這條勸退語就算我錯」；因此以期末超額 0 為唯一分界，不設 ±2 平手帶。"
       },
       "_short_week_rule": "全市場交易日不足 5 天（颱風等）時門檻改為 ceil(trading_days × 0.6)。敘事上別寫死「六成」：4 天週的 3 紅是 75%、5 天週的 3 紅是 60%。個股停牌不適用本條——那走 data_pending，見 stage_a_red_day_guard.denominator。",
       "invalidation_direction_rule": "② 格用勸退尺，invalidation 只能是「它真的繼續噴」型：`close > 發卡週高×1.02`，reducer 必須是 sustained（窗內 ≥2 日站上），**禁用 any_window**（單日穿刺後反轉＝追的人被傷＝警語應驗）。**禁用跌破型與 bearish 法人型**（跌破、外資轉賣、投信轉賣在勸退尺下都是警語被證實，不是論述失效）。"
@@ -149,16 +150,40 @@
         }
       },
       "_entry_evidence": "本檔進 ② 格的依據是發卡日已見的裂縫（週五外資翻賣＋高點回落），不是單純「漲多了」——見 ep44/card04-draft.md。"
+    },
+    {
+      "call_id": "EP44-9938",
+      "contract_profile": "quadrants-v2.q3-flow-out@1",
+      "stance": "流出要避",
+      "_note": "2026-08-14 metadata backfill：補錄已公開卡④點名；沿用本檔在發卡前即存在的 profile snapshot，未新增或改動判定尺。"
+    },
+    {
+      "call_id": "EP44-8028",
+      "contract_profile": "quadrants-v2.q3-flow-out@1",
+      "stance": "流出要避",
+      "_note": "2026-08-14 metadata backfill：補錄已公開卡④點名；沿用本檔在發卡前即存在的 profile snapshot，未新增或改動判定尺。"
+    },
+    {
+      "call_id": "EP44-5434",
+      "contract_profile": "quadrants-v2.q4-divergence-avoid@1",
+      "stance": "看戲別當佈局",
+      "_note": "2026-08-14 metadata backfill：補錄已公開卡④點名；沿用本檔在發卡前即存在的 profile snapshot，未新增或改動判定尺。"
+    },
+    {
+      "call_id": "EP44-4551",
+      "contract_profile": "quadrants-v2.q4-divergence-avoid@1",
+      "stance": "看戲別當佈局",
+      "_note": "2026-08-14 metadata backfill：補錄已公開卡④點名；沿用本檔在發卡前即存在的 profile snapshot，未新增或改動判定尺。"
     }
   ],
   "excluded_by_editorial": [
     {
       "stock": "2845 遠東銀",
-      "reason": "preflight HARD_BLOCK（年化波動 14.8% < 20%，振幅不足）。機械擋下，非人工裁決。籌碼事實留卡③具名。",
+      "reason": "preflight HARD_BLOCK（年化波動 14.8% < 20%，振幅不足）。機械擋下，非人工裁決；公開卡③只留退場統計，未列退場逐檔名單。",
       "precedent": "EP40 遠東新 1402"
     }
   ],
-  "_coverage_note": "卡④點名 8 檔全部有契約：①富邦金／②華航・華碩・東和鋼鐵（入榜、亦在 frozen-calls）＋③旺宏・華邦電／④台積電・南亞（全市場推導、不入 frozen-calls 但同樣事前宣告判定尺）。",
+  "_coverage_note": "EP44 已公開卡④點名 8 檔全部有契約：①長榮／華航，②奇鋐／聯亞，③百和／昇陽半導體，④崇越／智伸科。③④四筆於 2026-08-14 追認 metadata 覆蓋，判定尺沿用發卡前已存在的 q3/q4 profile snapshots，沒有事後新增或改尺。",
   "_call_id_convention": "call_id 一律 EP<N>-<四碼代號>，與 published-calls.json 對齊（名稱會因簡稱/全名寫法漂，代號不會）。",
   "reveal_episode": "EP46"
 }

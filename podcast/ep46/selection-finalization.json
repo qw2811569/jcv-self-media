@@ -1,0 +1,10 @@
+{
+  "contract_version": "selected-prefix-finalization-v1",
+  "episode": "ep46",
+  "week_start": "2026-08-10",
+  "selection_week_end": "2026-08-14",
+  "price_start": "2026-08-07",
+  "scan_sha256": "42e0de0b7145276bbda8b9b577c329b916b0e3c5389429efbf389cea1ed6ff5a",
+  "receipt_sha256": "b53f05c7bafa736af2cd4d78c35164d80e7b992b4bb729bf93273295ce0611aa",
+  "completed_at": "2026-08-14T23:10:39.735Z"
+}

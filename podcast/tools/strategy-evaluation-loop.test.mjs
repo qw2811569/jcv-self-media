@@ -1,0 +1,1118 @@
+import assert from 'node:assert/strict'
+import {
+  copyFileSync,
+  existsSync,
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  readdirSync,
+  rmSync,
+  statSync,
+  symlinkSync,
+  writeFileSync,
+} from 'node:fs'
+import { tmpdir } from 'node:os'
+import { dirname, join } from 'node:path'
+import { spawn, spawnSync } from 'node:child_process'
+import test from 'node:test'
+
+import {
+  canonicalEvaluationPaths,
+  checkCanonicalEvaluationState,
+  discoverCanonicalIssuances,
+  assertOperationalAsOf,
+  produceCanonicalOutcome,
+  registerCanonicalIssuances,
+  runAutomaticEvaluationLoop,
+  taipeiToday,
+} from './lib/strategy-evaluation-loop.mjs'
+import {
+  parseLedger,
+  deriveUnionReturnSource,
+  sha256Object,
+  sha256Text,
+  stableJson,
+  validateOutcomeArtifact,
+} from './lib/strategy-evaluation.mjs'
+import {
+  addCalendarDays,
+  buildSelectionPreflightReceipt,
+  createFinMindEvaluator,
+} from './preflight-new-call.mjs'
+
+const H = (seed) => sha256Text(seed)
+const LOOP_CLI = join(import.meta.dirname, 'strategy-evaluation-loop.mjs')
+const LIVE_PODCAST_DIR = join(import.meta.dirname, '..')
+
+function writeJson(path, value) {
+  mkdirSync(dirname(path), { recursive: true })
+  const raw = `${stableJson(value)}\n`
+  writeFileSync(path, raw)
+  return H(raw)
+}
+
+function snapshotTree(root) {
+  if (!existsSync(root)) return []
+  const rows = []
+  const visit = (directory) => {
+    for (const name of readdirSync(directory).sort()) {
+      const path = join(directory, name)
+      const stat = statSync(path)
+      if (stat.isDirectory()) visit(path)
+      else rows.push([path.slice(root.length + 1), H(readFileSync(path))])
+    }
+  }
+  visit(root)
+  return rows
+}
+
+function makeLegacyFixture(t) {
+  const root = mkdtempSync(join(tmpdir(), 'strategy-loop-'))
+  t.after(() => rmSync(root, { recursive: true, force: true }))
+  const podcastDir = join(root, 'docs', 'self-media', 'podcast')
+  const episodeDir = join(podcastDir, 'ep46')
+  mkdirSync(episodeDir, { recursive: true })
+  mkdirSync(join(podcastDir, 'tools'), { recursive: true })
+  copyFileSync(
+    join(LIVE_PODCAST_DIR, 'episode-registry.json'),
+    join(podcastDir, 'episode-registry.json'),
+  )
+  copyFileSync(
+    join(LIVE_PODCAST_DIR, 'tools', 'episode-types.json'),
+    join(podcastDir, 'tools', 'episode-types.json'),
+  )
+  const receiptPath = join(episodeDir, 'selection-preflight.json')
+  copyFileSync(join(LIVE_PODCAST_DIR, 'ep46', 'selection-preflight.json'), receiptPath)
+  const receipt = JSON.parse(readFileSync(receiptPath, 'utf8'))
+  const scan = JSON.parse(readFileSync(join(LIVE_PODCAST_DIR, 'ep46', 'biaotai-scan.json'), 'utf8'))
+  const livePolicyPath = scan.metadata.selection_policy_path
+  const policyPath = join(podcastDir, 'data', livePolicyPath.split('/').at(-1))
+  mkdirSync(dirname(policyPath), { recursive: true })
+  copyFileSync(livePolicyPath, policyPath)
+  scan.metadata.selection_policy_path = policyPath
+  const scanPath = join(episodeDir, 'biaotai-scan.json')
+  const scanSha = writeJson(scanPath, scan)
+  const marker = JSON.parse(readFileSync(join(LIVE_PODCAST_DIR, 'ep46', 'selection-finalization.json'), 'utf8'))
+  marker.scan_sha256 = scanSha
+  marker.receipt_sha256 = H(readFileSync(receiptPath, 'utf8'))
+  writeJson(join(episodeDir, 'selection-finalization.json'), marker)
+  const decisionPath = join(root, 'docs', 'decisions', '2026-08-15-biaotai-selection-a2-provisional.md')
+  mkdirSync(dirname(decisionPath), { recursive: true })
+  copyFileSync(
+    join(LIVE_PODCAST_DIR, '..', '..', 'decisions', '2026-08-15-biaotai-selection-a2-provisional.md'),
+    decisionPath,
+  )
+  return { podcastDir }
+}
+
+function adaptedProspective() {
+  const rosters = {
+    a2_live: ['1001', '1002'],
+    a1_shadow: ['1003', '1001'],
+  }
+  return {
+    legacyWeekVoid: false,
+    ownerExcluded: false,
+    experimentId: 'q1-a2-live-vs-a1-shadow',
+    selectionWeekEnd: '2026-08-14',
+    evaluationWindow: {
+      start: '2026-08-17',
+      end: '2026-08-21',
+      source: 'selection_week_end_datetime_plus_3_to_plus_7_calendar_days',
+    },
+    benchmark: 'individual_total_return_minus_TAIEX_total_return_index_pp',
+    q1ProfileId: 'quadrants-v2.q1-latent@1',
+    q1ProfileSnapshot: {
+      direction: 'outperform',
+      threshold: {
+        metric: 'excess_return_vs_taiex_total_return_pp',
+        hit: 'excess > +2',
+        partial: '-2 <= excess <= +2',
+        miss: 'excess < -2',
+      },
+    },
+    experimentSnapshotSha256: H('experiment'),
+    issuanceContractSha256: H('issuance'),
+    sharedSourceProofSha256: H('proof'),
+    sourceHashesSha256: H('source-hashes'),
+    rosters: Object.fromEntries(Object.entries(rosters).map(([arm, ids]) => [arm, {
+      ranked_stock_ids: ids,
+      actual_selected_stock_ids: ids,
+      roster_sha256: sha256Object(ids),
+      source_proof_sha256: H('proof'),
+    }])),
+    pairedAdmissible: true,
+    pairedInadmissibleReason: null,
+  }
+}
+
+function legacyModernReceipt(firstPassSha) {
+  const week = '2026-08-14'
+  const live = ['1001', '1002', '1003']
+  const shadow = ['1003', '1001', '1002']
+  const owner = {
+    episode: 'EP48', owner_override_episode: 'EP46',
+    owner_override_counts_toward_validation: false, excluded: false,
+  }
+  const episodeContract = H('episode-contract')
+  const marketCalendar = H('market-calendar')
+  const issuance = {
+    selection_slot_date: week,
+    market_as_of_date: week,
+    episode_contract_snapshot_sha256: episodeContract,
+    market_calendar_snapshot_sha256: marketCalendar,
+    owner_override_exclusion: owner,
+    q1_profile_id: 'quadrants-v2.q1-latent@1',
+    q1_profile_snapshot: {
+      direction: 'outperform',
+      threshold: {
+        metric: 'excess_return_vs_taiex_total_return_pp',
+        hit: 'excess > +2', partial: '-2 <= excess <= +2', miss: 'excess < -2',
+      },
+    },
+    benchmark: 'individual_total_return_minus_TAIEX_total_return_index_pp',
+    evaluation_window: {
+      start: '2026-08-17', end: '2026-08-21',
+      source: 'selection_slot_date_plus_3_to_plus_7_calendar_days',
+    },
+    reveal_episode: 'EP50',
+  }
+  const policy = H('policy')
+  const issuanceHash = sha256Object(issuance)
+  const experimentHash = sha256Object({
+    contract_version: 'selected-prefix-union-preflight-v1',
+    experiment_id: 'q1-a2-live-vs-a1-shadow',
+    selection_slot_date: week,
+    market_as_of_date: week,
+    selection_policy_sha256: policy,
+    episode_contract_snapshot_sha256: episodeContract,
+    market_calendar_snapshot_sha256: marketCalendar,
+    owner_override_exclusion: owner,
+    rosters: { a2_live: live, a1_shadow: shadow },
+    issuance_contract: issuance,
+  })
+  const evaluations = Object.fromEntries(live.map((stockId) => [stockId, { stock_id: stockId, status: 'PASS' }]))
+  const sourceEvidence = {
+    contract_version: 'selected-prefix-source-evidence-v1',
+    external_keys: ['0050', ...live].map((id) => `finmind:TaiwanStockPrice:${id}`).sort(),
+    request_descriptors: {},
+    response_records: {},
+  }
+  for (const key of sourceEvidence.external_keys) {
+    const stockId = key.split(':').at(-1)
+    sourceEvidence.request_descriptors[key] = {
+      dataset: 'TaiwanStockPrice', data_id: stockId,
+      start_date: '2025-08-14', end_date: '2026-08-15',
+    }
+    sourceEvidence.response_records[key] = {
+      kind: 'http_response', http_status: 200, ok: true, raw_body: '{"data":[]}',
+    }
+  }
+  const sourceHashes = {
+    episode_contract: episodeContract,
+    experiment_issuance_contract: issuanceHash,
+    experiment_snapshot: experimentHash,
+    first_pass_scan: firstPassSha,
+    market_calendar: marketCalendar,
+    selection_policy: policy,
+    selection_snapshot: H('selection-snapshot'),
+    ...Object.fromEntries(sourceEvidence.external_keys.map((key) => [key, sha256Object(sourceEvidence.response_records[key])])),
+  }
+  const requestHashes = {
+    runner: H('runner'),
+    ...Object.fromEntries(sourceEvidence.external_keys.map((key) => [key, sha256Object(sourceEvidence.request_descriptors[key])])),
+  }
+  const a2Resolution = {
+    capacity: 2, gate: 'PASS',
+    resolved_prefix: live.slice(0, 2).map((stock_id) => ({ stock_id, status: 'PASS' })),
+    selected_stock_ids: live.slice(0, 2),
+  }
+  const a1Resolution = {
+    capacity: 2, gate: 'PASS',
+    resolved_prefix: shadow.slice(0, 2).map((stock_id) => ({ stock_id, status: 'PASS' })),
+    selected_stock_ids: shadow.slice(0, 2),
+  }
+  const unionResolved = ['1001', '1002', '1003']
+  const proof = sha256Object({
+    scan_sha256: firstPassSha,
+    selection_slot_date: week,
+    market_as_of_date: week,
+    end_date_exclusive: '2026-08-15',
+    union_resolved_stock_ids: unionResolved,
+    source_hashes: sourceHashes,
+    request_hashes: requestHashes,
+    source_evidence: sourceEvidence,
+    evaluations,
+  })
+  return {
+    contract_version: 'selected-prefix-preflight-v1',
+    gate: 'PASS',
+    selection_slot_date: week,
+    market_as_of_date: week,
+    as_of_date: week,
+    end_date_exclusive: '2026-08-15',
+    scan_sha256: firstPassSha,
+    first_pass_snapshot_path: 'selection-first-pass.json',
+    source_hashes: sourceHashes,
+    request_hashes: requestHashes,
+    source_evidence: sourceEvidence,
+    evaluations,
+    owner_override_exclusion: owner,
+    ep46_excluded_from_validation: false,
+    selection_experiment: {
+      contract_version: 'selected-prefix-union-preflight-v1',
+      experiment_id: 'q1-a2-live-vs-a1-shadow',
+      phase: 'FROZEN',
+      required_for_paired_evaluation: true,
+      experiment_snapshot_sha256: experimentHash,
+      issuance_contract: issuance,
+      issuance_contract_sha256: issuanceHash,
+      gate_a2: 'PASS', gate_a1: 'PASS', paired_admissible: true,
+      paired_inadmissible_reason: null,
+      union_ranked_stock_ids: live,
+      union_resolved_stock_ids: unionResolved,
+      rosters: {
+        a2_live: {
+          ranked_stock_ids: live, actual_selected_stock_ids: live.slice(0, 2),
+          resolution: a2Resolution, source_proof_sha256: proof,
+        },
+        a1_shadow: {
+          ranked_stock_ids: shadow, actual_selected_stock_ids: shadow.slice(0, 2),
+          resolution: a1Resolution, source_proof_sha256: proof,
+        },
+      },
+      shared_source_proof_sha256: proof,
+    },
+  }
+}
+
+function legacyModernFinalizationFixture(t) {
+  const root = mkdtempSync(join(tmpdir(), 'strategy-modern-finalization-'))
+  t.after(() => rmSync(root, { recursive: true, force: true }))
+  const podcastDir = join(root, 'podcast')
+  const episodeDir = join(podcastDir, 'ep48')
+  mkdirSync(episodeDir, { recursive: true })
+  writeJson(join(podcastDir, 'episode-registry.json'), {
+    schema_version: 1,
+    episodes: { ep48: { episode: 48, slot_type: 'fri', status: 'in_production' } },
+  })
+  const firstPassPath = join(episodeDir, 'selection-first-pass.json')
+  const firstPassSha = writeJson(firstPassPath, { immutable: 'first-pass' })
+  const receipt = legacyModernReceipt(firstPassSha)
+  const receiptPath = join(episodeDir, 'selection-preflight.json')
+  const receiptSha = writeJson(receiptPath, receipt)
+  const scan = {
+    metadata: {
+      episode: 48, selection_week_end: '2026-08-14',
+      selection_slot_date: '2026-08-14', market_as_of_date: '2026-08-14',
+    },
+    selection_policy: { adoption: { owner_override_episode: 46 } },
+    selection_preflight: receipt,
+    selection_experiment: receipt.selection_experiment,
+  }
+  const scanPath = join(episodeDir, 'biaotai-scan.json')
+  const scanSha = writeJson(scanPath, scan)
+  writeJson(join(episodeDir, 'selection-finalization.json'), {
+    contract_version: 'selected-prefix-finalization-v1',
+    episode: 'ep48', week_start: '2026-08-10', selection_week_end: '2026-08-14',
+    selection_slot_date: '2026-08-14', market_as_of_date: '2026-08-14',
+    price_start: '2026-08-07', scan_sha256: scanSha, receipt_sha256: receiptSha,
+    first_pass_sha256: firstPassSha, completed_at: '2026-08-15T00:00:00.000Z',
+  })
+  return { podcastDir, firstPassPath }
+}
+
+function priceRows(stockId, dailyReturn, count, lastDate) {
+  const end = new Date(`${lastDate}T00:00:00Z`)
+  const rows = []
+  let close = 100
+  for (let index = count - 1; index >= 0; index -= 1) {
+    const date = new Date(end)
+    date.setUTCDate(date.getUTCDate() - index)
+    rows.push({ date: date.toISOString().slice(0, 10), close, stock_name: stockId })
+    close *= 1 + (index % 2 ? dailyReturn : -dailyReturn)
+  }
+  return rows
+}
+
+async function makeModernFinalizationFixture(t, {
+  episode = 48,
+  selectionSlotDate = '2026-08-14',
+  marketAsOfDate = selectionSlotDate,
+  airDate = selectionSlotDate,
+  exception = null,
+  stockDailyReturn = 0.03,
+} = {}) {
+  const root = mkdtempSync(join(tmpdir(), 'strategy-modern-finalization-'))
+  t.after(() => rmSync(root, { recursive: true, force: true }))
+  const podcastDir = join(root, 'podcast')
+  const episodeKey = `ep${episode}`
+  const episodeDir = join(podcastDir, episodeKey)
+  mkdirSync(episodeDir, { recursive: true })
+  mkdirSync(join(podcastDir, 'tools'), { recursive: true })
+  copyFileSync(
+    join(LIVE_PODCAST_DIR, 'tools', 'episode-types.json'),
+    join(podcastDir, 'tools', 'episode-types.json'),
+  )
+  const weekday = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'][
+    new Date(`${airDate}T00:00:00Z`).getUTCDay()
+  ]
+  writeJson(join(podcastDir, 'episode-registry.json'), {
+    schema_version: 1,
+    active_episode: episodeKey,
+    episodes: {
+      [episodeKey]: {
+        episode,
+        air_date: airDate,
+        weekday,
+        slot_type: 'fri',
+        previous_published_episode: `ep${episode - 1}`,
+        status: 'in_production',
+        exception,
+      },
+    },
+  })
+  const registryRaw = readFileSync(join(podcastDir, 'episode-registry.json'), 'utf8')
+  const typesRaw = readFileSync(join(podcastDir, 'tools', 'episode-types.json'), 'utf8')
+  const registryEntry = JSON.parse(registryRaw).episodes[episodeKey]
+  const typeSnapshot = JSON.parse(typesRaw).types.fri
+  const episodeContractPayload = {
+    contract_version: 'episode-slot-contract-v1',
+    episode: episodeKey,
+    slot_type: 'fri',
+    registry_entry: registryEntry,
+    type_snapshot: typeSnapshot,
+    source_hashes: {
+      episode_registry: H(registryRaw),
+      episode_types: H(typesRaw),
+    },
+  }
+  const episodeContract = {
+    ...episodeContractPayload,
+    snapshot_sha256: sha256Object(episodeContractPayload),
+  }
+  const observations = [{
+    date: marketAsOfDate,
+    status: 'COMPLETE',
+    twse_source_sha256: H(`twse-${marketAsOfDate}`),
+    tpex_source_sha256: H(`tpex-${marketAsOfDate}`),
+  }]
+  for (
+    let date = addCalendarDays(marketAsOfDate, 1);
+    date <= selectionSlotDate;
+    date = addCalendarDays(date, 1)
+  ) {
+    const day = new Date(`${date}T00:00:00Z`).getUTCDay()
+    if (day !== 0 && day !== 6) observations.push({
+      date,
+      status: 'CLOSED',
+      twse_source_sha256: H(`twse-closed-${date}`),
+      tpex_source_sha256: H(`tpex-closed-${date}`),
+    })
+  }
+  const marketCalendarPayload = {
+    contract_version: 'dual-market-session-calendar-v1',
+    selection_slot_date: selectionSlotDate,
+    market_as_of_date: marketAsOfDate,
+    observations,
+  }
+  const marketCalendar = {
+    ...marketCalendarPayload,
+    snapshot_sha256: sha256Object(marketCalendarPayload),
+  }
+  const live = ['1001', '1002', '1003']
+  const shadow = ['1003', '1001', '1002']
+  const rankings = { q1: live, q2: [], q3: [], q4: [] }
+  const policyHash = H('policy')
+  const selectionSnapshot = sha256Object({
+    selection_slot_date: selectionSlotDate,
+    market_as_of_date: marketAsOfDate,
+    selection_policy_sha256: policyHash,
+    provisional_rankings: rankings,
+  })
+  const owner = {
+    episode: `EP${episode}`,
+    owner_override_episode: 'EP46',
+    owner_override_counts_toward_validation: false,
+    excluded: false,
+  }
+  const issuance = {
+    selection_slot_date: selectionSlotDate,
+    market_as_of_date: marketAsOfDate,
+    episode_contract_snapshot_sha256: episodeContract.snapshot_sha256,
+    market_calendar_snapshot_sha256: marketCalendar.snapshot_sha256,
+    owner_override_exclusion: owner,
+    q1_profile_id: 'quadrants-v2.q1-latent@1',
+    q1_profile_snapshot: {
+      direction: 'outperform',
+      threshold: {
+        metric: 'excess_return_vs_taiex_total_return_pp',
+        hit: 'excess > +2',
+        partial: '-2 <= excess <= +2',
+        miss: 'excess < -2',
+      },
+    },
+    benchmark: 'individual_total_return_minus_TAIEX_total_return_index_pp',
+    evaluation_window: {
+      start: addCalendarDays(selectionSlotDate, 3),
+      end: addCalendarDays(selectionSlotDate, 7),
+      source: 'selection_slot_date_plus_3_to_plus_7_calendar_days',
+    },
+    reveal_episode: `EP${episode + 2}`,
+  }
+  const issuanceHash = sha256Object(issuance)
+  const experimentHash = sha256Object({
+    contract_version: 'selected-prefix-union-preflight-v1',
+    experiment_id: 'q1-a2-live-vs-a1-shadow',
+    selection_slot_date: selectionSlotDate,
+    market_as_of_date: marketAsOfDate,
+    selection_policy_sha256: policyHash,
+    episode_contract_snapshot_sha256: episodeContract.snapshot_sha256,
+    market_calendar_snapshot_sha256: marketCalendar.snapshot_sha256,
+    owner_override_exclusion: owner,
+    rosters: { a2_live: live, a1_shadow: shadow },
+    issuance_contract: issuance,
+  })
+  const firstPass = {
+    metadata: {
+      episode,
+      selection_week_end: selectionSlotDate,
+      selection_slot_date: selectionSlotDate,
+      market_as_of_date: marketAsOfDate,
+    },
+    selection_policy: {
+      policy_version: 'a2-provisional-r1-2026-08-15',
+      adoption: {
+        owner_override_episode: 46,
+        owner_override_counts_toward_validation: false,
+      },
+    },
+    selection_policy_hash: policyHash,
+    episode_contract: episodeContract,
+    market_calendar: marketCalendar,
+    owner_override_exclusion: owner,
+    selection_snapshot_sha256: selectionSnapshot,
+    selection_preflight: {
+      contract_version: 'selected-prefix-preflight-v1',
+      gate: 'PENDING',
+      selection_slot_date: selectionSlotDate,
+      market_as_of_date: marketAsOfDate,
+      as_of_date: marketAsOfDate,
+      end_date_exclusive: addCalendarDays(marketAsOfDate, 1),
+      receipt_path: 'selection-preflight.json',
+      source_hashes: {
+        selection_policy: policyHash,
+        selection_snapshot: selectionSnapshot,
+        episode_contract: episodeContract.snapshot_sha256,
+        market_calendar: marketCalendar.snapshot_sha256,
+        experiment_snapshot: experimentHash,
+        experiment_issuance_contract: issuanceHash,
+      },
+    },
+    provisional_rankings: rankings,
+    selection_experiment: {
+      contract_version: 'selected-prefix-union-preflight-v1',
+      experiment_id: 'q1-a2-live-vs-a1-shadow',
+      phase: 'PENDING',
+      required_for_paired_evaluation: true,
+      experiment_snapshot_sha256: experimentHash,
+      issuance_contract: issuance,
+      issuance_contract_sha256: issuanceHash,
+      roster_rankings: { a2_live: live, a1_shadow: shadow },
+    },
+  }
+  const firstPassPath = join(episodeDir, 'selection-first-pass.json')
+  const firstPassRaw = `${stableJson(firstPass)}\n`
+  writeFileSync(firstPassPath, firstPassRaw)
+  const sourceHashes = {}
+  const requestHashes = {}
+  const sourceEvidence = {
+    contract_version: 'selected-prefix-source-evidence-v1',
+    external_keys: [],
+    request_descriptors: {},
+    response_records: {},
+  }
+  const evaluator = createFinMindEvaluator({
+    token: 'fixture-token',
+    asOfDate: marketAsOfDate,
+    endDateExclusive: addCalendarDays(marketAsOfDate, 1),
+    sourceHashes,
+    requestHashes,
+    sourceEvidence,
+    fetchImpl: async (url) => {
+      const stockId = new URL(url).searchParams.get('data_id')
+      return {
+        ok: true,
+        status: 200,
+        text: async () => JSON.stringify({
+          data: priceRows(
+            stockId,
+            stockId === '0050' ? 0.006 : stockDailyReturn,
+            40,
+            marketAsOfDate,
+          ),
+        }),
+      }
+    },
+  })
+  const receipt = await buildSelectionPreflightReceipt({
+    scan: firstPass,
+    scanRaw: firstPassRaw,
+    asOfDate: marketAsOfDate,
+    endDateExclusive: addCalendarDays(marketAsOfDate, 1),
+    generatedAt: `${addCalendarDays(selectionSlotDate, 1)}T00:00:00.000Z`,
+    evaluateStock: evaluator,
+    sourceHashes,
+    requestHashes,
+    sourceEvidence,
+    firstPassSnapshotPath: 'selection-first-pass.json',
+  })
+  const receiptPath = join(episodeDir, 'selection-preflight.json')
+  const receiptSha = writeJson(receiptPath, receipt)
+  const scan = {
+    ...firstPass,
+    selection_preflight: receipt,
+    selection_experiment: receipt.selection_experiment,
+  }
+  const scanPath = join(episodeDir, 'biaotai-scan.json')
+  const scanSha = writeJson(scanPath, scan)
+  const finalizationPath = join(episodeDir, 'selection-finalization.json')
+  writeJson(finalizationPath, {
+    contract_version: 'selected-prefix-finalization-v1',
+    episode: episodeKey,
+    week_start: addCalendarDays(selectionSlotDate, -4),
+    selection_week_end: selectionSlotDate,
+    selection_slot_date: selectionSlotDate,
+    market_as_of_date: marketAsOfDate,
+    price_start: addCalendarDays(selectionSlotDate, -7),
+    scan_sha256: scanSha,
+    receipt_sha256: receiptSha,
+    first_pass_sha256: H(firstPassRaw),
+    completed_at: `${addCalendarDays(selectionSlotDate, 1)}T00:00:00.000Z`,
+  })
+  return {
+    podcastDir,
+    firstPassPath,
+    episodeKey,
+    receiptPath,
+    scanPath,
+    finalizationPath,
+  }
+}
+
+function fakeOfficialFetcher(podcastDir) {
+  return async (url) => {
+    let payload
+    if (url.includes('/MI_INDEX?')) {
+      const date = url.match(/date=(\d{8})/)?.[1]
+      const isEnd = date === '20260821'
+      payload = {
+        date,
+        stat: 'OK',
+        tables: [{
+          title: '每日收盤行情',
+          fields: ['證券代號', '收盤價'],
+          data: [
+            ['1001', isEnd ? '110' : '100'],
+            ['1002', isEnd ? '105' : '100'],
+            ['1003', '100'],
+          ],
+        }, {
+          title: '報酬指數(臺灣證券交易所)',
+          fields: ['報酬指數', '收盤指數'],
+          data: [['發行量加權股價報酬指數', isEnd ? '102' : '100']],
+        }],
+      }
+    } else if (url.includes('/dailyQuotes?')) {
+      const encoded = url.match(/date=([^&]+)/)?.[1]
+      payload = {
+        date: decodeURIComponent(encoded).replaceAll('/', ''),
+        stat: 'ok',
+        tables: [{ title: '上櫃股票行情', fields: ['代號', '收盤'], data: [] }],
+      }
+    } else if (url.includes('/TWT49U?')) {
+      payload = { fields: ['資料日期', '股票代號', '權值+息值', '權/息'], data: [] }
+    } else if (url.endsWith('/tpex_exright_prepost')) {
+      payload = []
+    } else {
+      throw new Error(`unexpected URL ${url}`)
+    }
+    const raw = stableJson(payload)
+    const sha = H(raw)
+    const rawPath = join(podcastDir, 'data', 'raw', `${sha}.json`)
+    mkdirSync(dirname(rawPath), { recursive: true })
+    writeFileSync(rawPath, raw)
+    return { json: payload, raw_sha256: sha, fromCache: false }
+  }
+}
+
+function registerFixture(fixture, options = {}) {
+  const marker = JSON.parse(readFileSync(
+    join(fixture.podcastDir, fixture.episodeKey ?? 'ep46', 'selection-finalization.json'),
+    'utf8',
+  ))
+  return registerCanonicalIssuances(fixture.podcastDir, {
+    todayDate: '2026-12-31',
+    ...options,
+    asOfDate: options.asOfDate ?? marker.selection_week_end,
+  })
+}
+
+test('dry-run independently discovers EP46 but performs exactly zero canonical writes', async (t) => {
+  const fixture = makeLegacyFixture(t)
+  const result = await runAutomaticEvaluationLoop({
+    podcastDir: fixture.podcastDir,
+    asOfDate: '2026-08-16',
+    dryRun: true,
+  })
+  assert.equal(result.status, 'DRY_RUN')
+  assert.equal(result.writes, 0)
+  assert.deepEqual(result.due, ['2026-08-14'])
+  assert.equal(existsSync(canonicalEvaluationPaths(fixture.podcastDir).root), false)
+})
+
+test('production CLI exposes only fixed-path as-of/dry-run controls', () => {
+  const help = spawnSync(process.execPath, [LOOP_CLI, '--help'], { encoding: 'utf8' })
+  assert.equal(help.status, 0, help.stderr)
+  assert.match(help.stdout, /only production entrypoint/)
+  assert.match(help.stdout, /does not accept hand-written envelopes/)
+  assert.doesNotMatch(help.stdout, /--ledger|--issuance-index|--output/)
+})
+
+test('production CLI rejects future Asia/Taipei as-of before discovery or writes', () => {
+  const future = addCalendarDays(taipeiToday(), 1)
+  const result = spawnSync(process.execPath, [LOOP_CLI, '--as-of', future, '--dry-run'], {
+    encoding: 'utf8',
+  })
+  assert.equal(result.status, 1)
+  assert.match(result.stderr, /晚於 Asia\/Taipei today/)
+})
+
+test('single fixed loop registers, settles week_void, writes mandatory report and verifies it', async (t) => {
+  const fixture = makeLegacyFixture(t)
+  const result = await runAutomaticEvaluationLoop({
+    podcastDir: fixture.podcastDir,
+    asOfDate: '2026-08-16',
+  })
+  assert.equal(result.status, 'PASS')
+  assert.equal(result.settled, 1)
+  assert.equal(result.informative, 0)
+  const paths = canonicalEvaluationPaths(fixture.podcastDir)
+  const rows = parseLedger(readFileSync(paths.ledger, 'utf8'))
+  assert.equal(rows[0].disposition, 'week_void')
+  const report = JSON.parse(readFileSync(paths.report, 'utf8'))
+  assert.equal(report.n_informative, 0)
+  assert.ok(Object.values(report.metrics).every((value) => value === null))
+  assert.equal(checkCanonicalEvaluationState(fixture.podcastDir, '2026-08-16').rows.length, 1)
+})
+
+test('modern prospective finalization registers only when first-pass bytes and union proof are exact', async (t) => {
+  const fixture = await makeModernFinalizationFixture(t)
+  const discovered = discoverCanonicalIssuances(fixture.podcastDir)
+  assert.equal(discovered.entries.length, 1)
+  assert.equal(discovered.entries[0].first_pass.sha256, H(readFileSync(fixture.firstPassPath, 'utf8')))
+  registerFixture(fixture)
+  const before = readFileSync(canonicalEvaluationPaths(fixture.podcastDir).cache)
+  writeFileSync(fixture.firstPassPath, '{"tampered":true}\n')
+  assert.throws(() => registerFixture(fixture), /successful exact finalization/)
+  assert.deepEqual(readFileSync(canonicalEvaluationPaths(fixture.podcastDir).cache), before)
+})
+
+test('receipt root and finalization marker are closed schemas', async (t) => {
+  const receiptFixture = await makeModernFinalizationFixture(t)
+  const receipt = JSON.parse(readFileSync(receiptFixture.receiptPath, 'utf8'))
+  receipt.unknown_root_field = 'forged'
+  const receiptSha = writeJson(receiptFixture.receiptPath, receipt)
+  const scan = JSON.parse(readFileSync(receiptFixture.scanPath, 'utf8'))
+  scan.selection_preflight = receipt
+  const scanSha = writeJson(receiptFixture.scanPath, scan)
+  const marker = JSON.parse(readFileSync(receiptFixture.finalizationPath, 'utf8'))
+  marker.receipt_sha256 = receiptSha
+  marker.scan_sha256 = scanSha
+  writeJson(receiptFixture.finalizationPath, marker)
+  assert.throws(
+    () => registerFixture(receiptFixture),
+    /prospective receipt root.*unknown_root_field|closed schema/,
+  )
+
+  const markerFixture = await makeModernFinalizationFixture(t)
+  const markerWithUnknown = JSON.parse(readFileSync(markerFixture.finalizationPath, 'utf8'))
+  markerWithUnknown.unknown_marker_field = true
+  writeJson(markerFixture.finalizationPath, markerWithUnknown)
+  assert.throws(
+    () => registerFixture(markerFixture),
+    /finalization marker.*closed schema.*unknown_marker_field/,
+  )
+})
+
+test('odd-numbered and special Friday episodes are discovered by canonical slot, not parity', async (t) => {
+  const odd = await makeModernFinalizationFixture(t, {
+    episode: 47,
+    selectionSlotDate: '2026-08-21',
+    airDate: '2026-08-21',
+  })
+  assert.deepEqual(
+    discoverCanonicalIssuances(odd.podcastDir).entries.map((entry) => entry.episode),
+    ['ep47'],
+  )
+
+  const special = await makeModernFinalizationFixture(t, {
+    episode: 49,
+    selectionSlotDate: '2026-08-21',
+    marketAsOfDate: '2026-08-21',
+    airDate: '2026-08-22',
+    exception: {
+      reason: 'special Saturday recording for Friday slot',
+      original_slot: '2026-08-21(五)',
+      replaces: '2026-08-21(五) 的週五型時段',
+      counts_as_episode: true,
+      next_normal_slot: '2026-08-26(三)',
+    },
+  })
+  const discovered = discoverCanonicalIssuances(special.podcastDir)
+  assert.equal(discovered.entries[0].selection_week_end, '2026-08-21')
+  const registryPath = join(special.podcastDir, 'episode-registry.json')
+  const registry = JSON.parse(readFileSync(registryPath, 'utf8'))
+  registry.episodes.ep49.exception.original_slot = '2026-08-14(五)'
+  writeJson(registryPath, registry)
+  assert.throws(
+    () => discoverCanonicalIssuances(special.podcastDir),
+    /canonical episode contract|successful exact finalization|canonical original Friday slot/,
+  )
+})
+
+test('registration bundle rolls index/cache back exactly when the second write phase fails', (t) => {
+  const fixture = makeLegacyFixture(t)
+  registerFixture(fixture)
+  const paths = canonicalEvaluationPaths(fixture.podcastDir)
+  const beforeIndex = readFileSync(paths.index)
+  const beforeCache = readFileSync(paths.cache)
+  assert.throws(
+    () => registerFixture(fixture, { testOnlyFailAfterCommit: 1 }),
+    /test-only injected bundle failure/,
+  )
+  assert.deepEqual(readFileSync(paths.index), beforeIndex)
+  assert.deepEqual(readFileSync(paths.cache), beforeCache)
+})
+
+test('marker-only registration rechecks as-of against newly discovered week and rolls all cache writes back', async (t) => {
+  const fixture = await makeModernFinalizationFixture(t, {
+    selectionSlotDate: '2026-08-21',
+    marketAsOfDate: '2026-08-21',
+    airDate: '2026-08-21',
+  })
+  const paths = canonicalEvaluationPaths(fixture.podcastDir)
+  assert.equal(existsSync(paths.cache), false)
+  assert.equal(existsSync(paths.index), false)
+  assert.throws(
+    () => registerFixture(fixture, { asOfDate: '2026-08-20' }),
+    /canonical index as-of 2026-08-21.*禁止時間倒退/,
+  )
+  assert.equal(existsSync(paths.cache), false)
+  assert.equal(existsSync(paths.index), false)
+  assert.equal(existsSync(fixture.finalizationPath), true, 'pre-existing marker is not a registration write')
+})
+
+test('production entry post-discovery monotonic gate rolls registration bundle back before settle/report', async (t) => {
+  const fixture = await makeModernFinalizationFixture(t, {
+    selectionSlotDate: '2026-08-21',
+    marketAsOfDate: '2026-08-21',
+    airDate: '2026-08-21',
+  })
+  const paths = canonicalEvaluationPaths(fixture.podcastDir)
+  const markerBefore = readFileSync(fixture.finalizationPath)
+  const source = [
+    `import { main } from ${JSON.stringify(new URL('./strategy-evaluation-loop.mjs', import.meta.url).href)}`,
+    `process.exitCode = await main(['--as-of', '2026-08-20'], { podcastDir: ${JSON.stringify(fixture.podcastDir)}, todayDate: '2026-12-31' })`,
+  ].join('\n')
+  const child = spawnSync(process.execPath, ['--input-type=module', '--eval', source], {
+    encoding: 'utf8',
+  })
+  assert.equal(child.status, 1)
+  assert.match(child.stderr, /canonical index as-of 2026-08-21.*禁止時間倒退/)
+  for (const path of [paths.index, paths.cache, paths.ledger, paths.report]) {
+    assert.equal(existsSync(path), false, `${path} must remain absent`)
+  }
+  assert.deepEqual(readFileSync(fixture.finalizationPath), markerBefore)
+})
+
+test('append-once registration rejects coordinated replayable receipt/final scan/marker drift', async (t) => {
+  const original = await makeModernFinalizationFixture(t)
+  registerFixture(original)
+  const paths = canonicalEvaluationPaths(original.podcastDir)
+  const beforeIndex = readFileSync(paths.index)
+  const beforeCache = readFileSync(paths.cache)
+  const replacement = await makeModernFinalizationFixture(t, { stockDailyReturn: 0.025 })
+  copyFileSync(replacement.receiptPath, original.receiptPath)
+  copyFileSync(replacement.scanPath, original.scanPath)
+  copyFileSync(replacement.finalizationPath, original.finalizationPath)
+  assert.throws(
+    () => registerFixture(original),
+    /append-once 拒絕重簽/,
+  )
+  assert.deepEqual(readFileSync(paths.index), beforeIndex)
+  assert.deepEqual(readFileSync(paths.cache), beforeCache)
+})
+
+test('registration rejects episode artifact symlinks whose realpath escapes canonical episode root', async (t) => {
+  const fixture = await makeModernFinalizationFixture(t)
+  const outside = join(fixture.podcastDir, 'outside-selection-preflight.json')
+  copyFileSync(fixture.receiptPath, outside)
+  rmSync(fixture.receiptPath)
+  symlinkSync(outside, fixture.receiptPath)
+  assert.throws(
+    () => registerFixture(fixture),
+    /realpath 逃出 canonical root/,
+  )
+})
+
+test('as-of is monotonic against canonical report, failure attempts, and issuance index', async (t) => {
+  const settled = makeLegacyFixture(t)
+  await runAutomaticEvaluationLoop({
+    podcastDir: settled.podcastDir,
+    asOfDate: '2026-08-16',
+    todayDate: '2026-08-30',
+  })
+  await assert.rejects(
+    runAutomaticEvaluationLoop({
+      podcastDir: settled.podcastDir,
+      asOfDate: '2026-08-15',
+      todayDate: '2026-08-30',
+    }),
+    /禁止時間倒退/,
+  )
+
+  const indexed = makeLegacyFixture(t)
+  registerFixture(indexed)
+  assert.throws(
+    () => assertOperationalAsOf(
+      canonicalEvaluationPaths(indexed.podcastDir),
+      '2026-08-13',
+      '2026-08-30',
+    ),
+    /canonical index as-of 2026-08-14/,
+  )
+
+  const failureRoot = mkdtempSync(join(tmpdir(), 'strategy-failure-asof-'))
+  t.after(() => rmSync(failureRoot, { recursive: true, force: true }))
+  const failurePaths = canonicalEvaluationPaths(failureRoot)
+  writeJson(join(failurePaths.failures, '2026-08-14-ep48-attempt-1.json'), {
+    attempted_on: '2026-08-20',
+  })
+  assert.throws(
+    () => assertOperationalAsOf(failurePaths, '2026-08-19', '2026-08-30'),
+    /canonical failure:.* as-of 2026-08-20/,
+  )
+})
+
+test('empty hand-filled cache/index cannot hide an independently discovered settlement', async (t) => {
+  const fixture = makeLegacyFixture(t)
+  await runAutomaticEvaluationLoop({ podcastDir: fixture.podcastDir, asOfDate: '2026-08-16' })
+  const paths = canonicalEvaluationPaths(fixture.podcastDir)
+  const cache = JSON.parse(readFileSync(paths.cache, 'utf8'))
+  const index = JSON.parse(readFileSync(paths.index, 'utf8'))
+  cache.entries = []
+  index.entries = []
+  writeJson(paths.cache, cache)
+  writeJson(paths.index, index)
+  assert.throws(
+    () => checkCanonicalEvaluationState(fixture.podcastDir, '2026-08-16'),
+    /independent discovery 不一致/,
+  )
+})
+
+test('two automatic writers share one canonical lock; only one may mutate', async (t) => {
+  const fixture = makeLegacyFixture(t)
+  const results = await Promise.allSettled([
+    runAutomaticEvaluationLoop({ podcastDir: fixture.podcastDir, asOfDate: '2026-08-16' }),
+    runAutomaticEvaluationLoop({ podcastDir: fixture.podcastDir, asOfDate: '2026-08-16' }),
+  ])
+  assert.equal(results.filter((row) => row.status === 'fulfilled').length, 1)
+  assert.equal(results.filter((row) => row.status === 'rejected').length, 1)
+  assert.match(results.find((row) => row.status === 'rejected').reason.message, /loop lock 已存在/)
+})
+
+test('two real processes with different as-of cannot roll canonical state backward', async (t) => {
+  const fixture = makeLegacyFixture(t)
+  const runChild = (asOfDate) => new Promise((resolveResult) => {
+    const source = [
+      `import { runAutomaticEvaluationLoop } from ${JSON.stringify(`file://${join(import.meta.dirname, 'lib/strategy-evaluation-loop.mjs')}`)}`,
+      `try { await runAutomaticEvaluationLoop({ podcastDir: ${JSON.stringify(fixture.podcastDir)}, asOfDate: ${JSON.stringify(asOfDate)}, todayDate: '2026-08-30' }); process.exitCode = 0 }`,
+      `catch (error) { process.stderr.write(error.message + '\\n'); process.exitCode = 1 }`,
+    ].join('\n')
+    const child = spawn(process.execPath, ['--input-type=module', '--eval', source], {
+      stdio: ['ignore', 'pipe', 'pipe'],
+    })
+    let stderr = ''
+    child.stderr.on('data', (chunk) => { stderr += chunk })
+    child.on('close', (status) => resolveResult({ status, stderr }))
+  })
+  const raced = await Promise.all([runChild('2026-08-15'), runChild('2026-08-16')])
+  assert.ok(raced.some((row) => row.status === 0))
+  assert.ok(raced.some((row) => row.status === 1 && /loop lock 已存在/.test(row.stderr)))
+  const forward = await runChild('2026-08-16')
+  assert.equal(forward.status, 0, forward.stderr)
+  const backward = await runChild('2026-08-15')
+  assert.equal(backward.status, 1)
+  assert.match(backward.stderr, /禁止時間倒退/)
+  const report = JSON.parse(readFileSync(canonicalEvaluationPaths(fixture.podcastDir).report, 'utf8'))
+  assert.equal(report.as_of_date, '2026-08-16')
+})
+
+test('deterministic producer recomputes stock and TAIEX total returns from pinned official bytes', async (t) => {
+  const root = mkdtempSync(join(tmpdir(), 'strategy-market-producer-'))
+  t.after(() => rmSync(root, { recursive: true, force: true }))
+  const podcastDir = join(root, 'podcast')
+  const paths = canonicalEvaluationPaths(podcastDir)
+  const adapted = adaptedProspective()
+  const produced = await produceCanonicalOutcome({
+    podcastDir,
+    paths,
+    episode: 'ep48',
+    adapted,
+    asOfDate: '2026-08-21',
+    fetcher: fakeOfficialFetcher(podcastDir),
+  })
+  assert.equal(produced.status, 'COMPLETE')
+  const outcome = JSON.parse(readFileSync(produced.path, 'utf8'))
+  validateOutcomeArtifact(outcome, adapted, { outcomePath: produced.path })
+  const sourcePath = join(paths.sources, '2026-08-14-ep48-union-total-returns.json')
+  const source = JSON.parse(readFileSync(sourcePath, 'utf8'))
+  assert.deepEqual(source.results.map((row) => [row.stock_id, row.excess_pp]), [
+    ['1001', 8], ['1002', 3], ['1003', -2],
+  ])
+  assert.equal(source.trading_day_coverage.window_end_trading_date, '2026-08-21')
+})
+
+test('coverage failure has typed bounded retries and only terminal attempt may create INCOMPLETE', async (t) => {
+  const root = mkdtempSync(join(tmpdir(), 'strategy-market-retry-'))
+  t.after(() => rmSync(root, { recursive: true, force: true }))
+  const podcastDir = join(root, 'podcast')
+  const paths = canonicalEvaluationPaths(podcastDir)
+  const adapted = adaptedProspective()
+  const fetcher = async () => { throw new Error('opaque transport error must not enter receipt') }
+  await assert.rejects(
+    produceCanonicalOutcome({ podcastDir, paths, episode: 'ep48', adapted, asOfDate: '2026-08-21', fetcher }),
+    /coverage retry 1\/3 scheduled/,
+  )
+  await assert.rejects(
+    produceCanonicalOutcome({ podcastDir, paths, episode: 'ep48', adapted, asOfDate: '2026-08-21', fetcher }),
+    /next retry not before 2026-08-22/,
+  )
+  await assert.rejects(
+    produceCanonicalOutcome({ podcastDir, paths, episode: 'ep48', adapted, asOfDate: '2026-08-22', fetcher }),
+    /coverage retry 2\/3 scheduled/,
+  )
+  const terminal = await produceCanonicalOutcome({
+    podcastDir, paths, episode: 'ep48', adapted, asOfDate: '2026-08-23', fetcher,
+  })
+  assert.equal(terminal.status, 'INCOMPLETE')
+  const outcome = JSON.parse(readFileSync(terminal.path, 'utf8'))
+  assert.equal(outcome.incomplete_reason, 'typed_coverage_failure')
+  validateOutcomeArtifact(outcome, adapted, { outcomePath: terminal.path })
+  const failure = JSON.parse(readFileSync(join(paths.failures, '2026-08-14-ep48-attempt-3.json'), 'utf8'))
+  assert.equal(failure.terminal, true)
+  assert.equal(failure.next_retry_not_before, null)
+  assert.equal(failure.attempt, 3)
+  assert.ok(failure.reason_codes.every((code) => /^[A-Z_]+$/.test(code)))
+  assert.equal(JSON.stringify(failure).includes('opaque transport error'), false)
+
+  const sourcePath = join(paths.sources, '2026-08-14-ep48-union-total-returns.json')
+  const sourceRaw = readFileSync(sourcePath, 'utf8')
+  const attemptPaths = [1, 2, 3].map((attempt) => (
+    join(paths.failures, `2026-08-14-ep48-attempt-${attempt}.json`)
+  ))
+  const attemptRaws = attemptPaths.map((path) => readFileSync(path, 'utf8'))
+  const validSource = JSON.parse(sourceRaw)
+
+  const wrongName = join(paths.failures, '2026-08-14-ep48-terminal-copy.json')
+  writeFileSync(wrongName, attemptRaws[2])
+  const wrongPathSource = structuredClone(validSource)
+  wrongPathSource.failure_receipt = {
+    path: '../failures/2026-08-14-ep48-terminal-copy.json',
+    sha256: H(attemptRaws[2]),
+  }
+  assert.throws(
+    () => deriveUnionReturnSource(wrongPathSource, adapted, sourcePath),
+    /canonical filename\/path/,
+  )
+
+  const resignTail = () => {
+    let priorRaw = readFileSync(attemptPaths[0], 'utf8')
+    for (let index = 1; index < attemptPaths.length; index += 1) {
+      const row = JSON.parse(readFileSync(attemptPaths[index], 'utf8'))
+      row.previous_receipt_sha256 = H(priorRaw)
+      writeJson(attemptPaths[index], row)
+      priorRaw = readFileSync(attemptPaths[index], 'utf8')
+    }
+    const source = JSON.parse(sourceRaw)
+    source.failure_receipt.sha256 = H(priorRaw)
+    return source
+  }
+
+  const deadlineForgery = JSON.parse(attemptRaws[0])
+  deadlineForgery.deadline_date = '2026-08-25'
+  writeJson(attemptPaths[0], deadlineForgery)
+  assert.throws(
+    () => deriveUnionReturnSource(resignTail(), adapted, sourcePath),
+    /deadline_date 未由 frozen issuance window重算|deadline_date 未由 frozen issuance window 重算/,
+  )
+
+  attemptRaws.forEach((raw, index) => writeFileSync(attemptPaths[index], raw))
+  const terminalForgery = JSON.parse(attemptRaws[0])
+  terminalForgery.terminal = true
+  terminalForgery.next_retry_not_before = null
+  writeJson(attemptPaths[0], terminalForgery)
+  assert.throws(
+    () => deriveUnionReturnSource(resignTail(), adapted, sourcePath),
+    /terminal 未由 typed retry policy 重算/,
+  )
+})
+
+test('prior failure chain is formally validated before a next attempt can write', async (t) => {
+  const root = mkdtempSync(join(tmpdir(), 'strategy-prior-failure-formal-'))
+  t.after(() => rmSync(root, { recursive: true, force: true }))
+  const podcastDir = join(root, 'podcast')
+  const paths = canonicalEvaluationPaths(podcastDir)
+  const adapted = adaptedProspective()
+  const fetcher = async () => { throw new Error('typed fixture transport failure') }
+  await assert.rejects(
+    produceCanonicalOutcome({ podcastDir, paths, episode: 'ep48', adapted, asOfDate: '2026-08-21', fetcher }),
+    /coverage retry 1\/3 scheduled/,
+  )
+  const attempt1Path = join(paths.failures, '2026-08-14-ep48-attempt-1.json')
+  const original = readFileSync(attempt1Path, 'utf8')
+  const mutations = [
+    {
+      label: 'unknown field',
+      pattern: /有未知欄位.*unknown_field/,
+      apply: (value) => { value.unknown_field = true },
+    },
+    {
+      label: 'untyped reason',
+      pattern: /reason_codes.*canonical typed/,
+      apply: (value) => { value.reason_codes = ['FREE_TEXT'] },
+    },
+    {
+      label: 'invalid coverage hash',
+      pattern: /coverage_sha256.*64 位小寫 SHA-256/,
+      apply: (value) => { value.coverage_sha256 = '0'.repeat(63) },
+    },
+  ]
+  for (const mutation of mutations) {
+    writeFileSync(attempt1Path, original)
+    const value = JSON.parse(original)
+    mutation.apply(value)
+    writeJson(attempt1Path, value)
+    const before = snapshotTree(paths.root)
+    await assert.rejects(
+      produceCanonicalOutcome({ podcastDir, paths, episode: 'ep48', adapted, asOfDate: '2026-08-22', fetcher }),
+      mutation.pattern,
+      mutation.label,
+    )
+    assert.deepEqual(snapshotTree(paths.root), before, `${mutation.label} must be zero-write`)
+    assert.equal(existsSync(join(paths.failures, '2026-08-14-ep48-attempt-2.json')), false)
+    assert.equal(existsSync(join(paths.sources, '2026-08-14-ep48-union-total-returns.json')), false)
+    assert.equal(existsSync(join(paths.outcomes, '2026-08-14-ep48.json')), false)
+  }
+})

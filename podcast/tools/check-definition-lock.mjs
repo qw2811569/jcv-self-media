@@ -9,6 +9,7 @@
 // 要求 ep<N>/definition-lock.json 五項全填，且與上集 snapshot 交叉驗一致。
 import fs from 'node:fs'
 import path from 'node:path'
+import crypto from 'node:crypto'
 
 const epArg = process.argv[2]
 if (!epArg) {
@@ -24,6 +25,7 @@ if (!fs.existsSync(lockPath)) {
 }
 const lock = JSON.parse(fs.readFileSync(lockPath, 'utf8'))
 const errors = []
+const sha256 = (file) => crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex')
 
 const REQUIRED = {
   scoring_population: '本集計分母體是誰（要指到上集哪張卡的哪個 role）',
@@ -58,6 +60,30 @@ if (src) {
     }
     if (lock.card03_is_forecast_role === true && snap.forecast_role_policy === 'quadrants-v2') {
       errors.push('card03_is_forecast_role=true 與上集 policy=quadrants-v2 衝突（v2 明定卡③不計分）')
+    }
+
+    const targetEpisode = Number(String(lock.episode ?? epArg).match(/\d+/)?.[0] ?? 0)
+    if (targetEpisode >= 46) {
+      const expectedSources = [
+        ['source_contract_snapshot', `${String(src).toLowerCase()}/forecast-contracts.json`],
+        ['source_published_snapshot', `${String(src).toLowerCase()}/published-calls.json`],
+      ]
+      for (const [field, expectedPath] of expectedSources) {
+        const ref = lock.scoring_population?.[field]
+        if (!ref || ref.path !== expectedPath || !/^[0-9a-f]{64}$/.test(String(ref.sha256 ?? ''))) {
+          errors.push(`scoring_population.${field} 必須鎖 ${expectedPath} 的 sha256`)
+          continue
+        }
+        const sourcePath = path.join(podcastDir, ref.path)
+        if (!fs.existsSync(sourcePath)) {
+          errors.push(`scoring_population.${field}.path 不存在：${ref.path}`)
+          continue
+        }
+        const actualSha = sha256(sourcePath)
+        if (actualSha !== ref.sha256) {
+          errors.push(`${ref.path} SHA 漂移：lock=${ref.sha256}、actual=${actualSha}`)
+        }
+      }
     }
   }
 }

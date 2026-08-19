@@ -1,0 +1,272 @@
+{
+  "contract_version": "selected-prefix-preflight-v1",
+  "gate": "PASS",
+  "generated_at": "2026-08-14T23:10:37.567Z",
+  "as_of_date": "2026-08-14",
+  "end_date_exclusive": "2026-08-15",
+  "lookback_start_date": "2025-08-14",
+  "scan_sha256": "df9a9692ad74c4e916f32787ffdfa403ad8eb5e786f9f34cdc522a3ac7a77003",
+  "source_hashes": {
+    "finmind:TaiwanStockPrice:0050": "d57beb3b794b4e69bd49ddc42a80ae264d8e94b3c86839f02dd34b3c245d7bd3",
+    "finmind:TaiwanStockPrice:2347": "36ac90f29f520c44ce0b6b8f005e3788dd0554c734ef82ed075e692946d47375",
+    "finmind:TaiwanStockPrice:2458": "f8a7dd4ba82e24f4a2837d4c557765ed855d5c32fd0b1744333e5428a509cd02",
+    "finmind:TaiwanStockPrice:2892": "dcbc1a9e4a6254d8e6614e3e879cb3937b750ed6faddbfe4bf83970842e2dcde",
+    "finmind:TaiwanStockPrice:3017": "82da42e5c3d06186f835832865d224288045abc8af394ff6b5132314fcb70380",
+    "finmind:TaiwanStockPrice:3443": "eaad8b53539c257c8c60d876e7758bd81d4efa9d1821ac6ced91144ce2e1c970",
+    "finmind:TaiwanStockPrice:3583": "2d30c412ef780edb1cef0f117028ce85c9c5f4ae55b5984566b650af36c74b65",
+    "finmind:TaiwanStockPrice:6409": "fb7a2a228639aa6745f7ab6847c5fbfddd32fce56d9b9e060a1f55f966510702",
+    "finmind:TaiwanStockPrice:6515": "1bb37e222889b69a09b1fe3fcfbb1e02271df61c1c8122c32882e90f6bb80c13",
+    "finmind:TaiwanStockPrice:8299": "d74d3f5cdc7a6cb543a32957fbf9163335434386627f8d3a0782db1e951b78c4",
+    "first_pass_scan": "df9a9692ad74c4e916f32787ffdfa403ad8eb5e786f9f34cdc522a3ac7a77003",
+    "selection_policy": "3bfec947e182e656def68193ec906bcd58964d749677b552d6a77512c1d35b3d",
+    "selection_snapshot": "93db0a75090b2ab0c23cbbf3144b635527c23f5208e44894954734176997a841"
+  },
+  "request_hashes": {
+    "finmind:TaiwanStockPrice:0050": "1299413ba35d7d8b04b488af15a2e46250557fc8c20b205ab726c462e75adca7",
+    "finmind:TaiwanStockPrice:2347": "dd07f8bd7fa568ae67d39ef945ce5950c70a84d8ac9c3ddb33e3358520d3e363",
+    "finmind:TaiwanStockPrice:2458": "0cf1e75f9206aebdf85af8401ef102510ee36653658a850face8f5679d90f9b9",
+    "finmind:TaiwanStockPrice:2892": "83f225766066c9d8739bf198b55a9620139dff071c9866a5ff9c27500fa04796",
+    "finmind:TaiwanStockPrice:3017": "583c5b25b52e46b28d40a89be4c322fec111ae99e7d0d5c675a152555766f262",
+    "finmind:TaiwanStockPrice:3443": "1f5479a51933665875e0cd3f78785518f2a5a812e1a1303b0b7d7f898df3f909",
+    "finmind:TaiwanStockPrice:3583": "0cb8e111431829934a9a944f28d1f4d9907ce32e04bb9941c16fc327186192e4",
+    "finmind:TaiwanStockPrice:6409": "8956512c19e9c5b32928a706a3742c4bf17bea90a96d9d1e98b315ab82da4990",
+    "finmind:TaiwanStockPrice:6515": "8fa8619c695477891476c2161df159d4daaef5d36f82951c159e7fe3d2b5f8a3",
+    "finmind:TaiwanStockPrice:8299": "70444b3958ddabc2b7012ca3299b7ff0d1a1c8b3edbc6314bd4d7104cf06d68d",
+    "runner": "76f0eb10a4a7953f9fc517be280be6ba3dfb17849ad2ca9bd70e8780e1609de6"
+  },
+  "quadrants": {
+    "q1": {
+      "capacity": 2,
+      "gate": "PASS",
+      "resolved_prefix": [
+        {
+          "stock_id": "2892",
+          "status": "HARD_BLOCK"
+        },
+        {
+          "stock_id": "2347",
+          "status": "PASS"
+        },
+        {
+          "stock_id": "6409",
+          "status": "PASS"
+        }
+      ],
+      "selected_stock_ids": [
+        "2347",
+        "6409"
+      ]
+    },
+    "q2": {
+      "capacity": 2,
+      "gate": "PASS",
+      "resolved_prefix": [
+        {
+          "stock_id": "3017",
+          "status": "PASS"
+        },
+        {
+          "stock_id": "3443",
+          "status": "PASS"
+        }
+      ],
+      "selected_stock_ids": [
+        "3017",
+        "3443"
+      ]
+    },
+    "q3": {
+      "capacity": 2,
+      "gate": "PASS",
+      "resolved_prefix": [
+        {
+          "stock_id": "8299",
+          "status": "PASS"
+        },
+        {
+          "stock_id": "2458",
+          "status": "PASS"
+        }
+      ],
+      "selected_stock_ids": [
+        "8299",
+        "2458"
+      ]
+    },
+    "q4": {
+      "capacity": 2,
+      "gate": "PASS",
+      "resolved_prefix": [
+        {
+          "stock_id": "3583",
+          "status": "PASS"
+        },
+        {
+          "stock_id": "6515",
+          "status": "PASS"
+        }
+      ],
+      "selected_stock_ids": [
+        "3583",
+        "6515"
+      ]
+    }
+  },
+  "evaluations": {
+    "2347": {
+      "stock_id": "2347",
+      "name": "",
+      "status": "PASS",
+      "reason_code": "hard_gate_pass",
+      "metrics": {
+        "annualized_volatility_pct": 33.5,
+        "volatility_hard_floor_pct": 20,
+        "beta": 0.389,
+        "low_beta_review": false,
+        "one_year_return_pct": 53.3,
+        "close": 90.9,
+        "observation_count": 242,
+        "beta_common_observation_count": 242,
+        "last_observation_date": "2026-08-14"
+      }
+    },
+    "2458": {
+      "stock_id": "2458",
+      "name": "",
+      "status": "PASS",
+      "reason_code": "hard_gate_pass",
+      "metrics": {
+        "annualized_volatility_pct": 41.5,
+        "volatility_hard_floor_pct": 20,
+        "beta": 0.581,
+        "low_beta_review": false,
+        "one_year_return_pct": 19.9,
+        "close": 144.5,
+        "observation_count": 242,
+        "beta_common_observation_count": 242,
+        "last_observation_date": "2026-08-14"
+      }
+    },
+    "2892": {
+      "stock_id": "2892",
+      "name": "",
+      "status": "HARD_BLOCK",
+      "reason_code": "annualized_volatility_below_20pct",
+      "metrics": {
+        "annualized_volatility_pct": 18.7,
+        "volatility_hard_floor_pct": 20,
+        "beta": 0.16,
+        "low_beta_review": false,
+        "one_year_return_pct": 13.4,
+        "close": 33.35,
+        "observation_count": 242,
+        "beta_common_observation_count": 242,
+        "last_observation_date": "2026-08-14"
+      }
+    },
+    "3017": {
+      "stock_id": "3017",
+      "name": "",
+      "status": "PASS",
+      "reason_code": "hard_gate_pass",
+      "metrics": {
+        "annualized_volatility_pct": 63.9,
+        "volatility_hard_floor_pct": 20,
+        "beta": 1.087,
+        "low_beta_review": false,
+        "one_year_return_pct": 200.9,
+        "close": 3235,
+        "observation_count": 242,
+        "beta_common_observation_count": 242,
+        "last_observation_date": "2026-08-14"
+      }
+    },
+    "3443": {
+      "stock_id": "3443",
+      "name": "",
+      "status": "PASS",
+      "reason_code": "hard_gate_pass",
+      "metrics": {
+        "annualized_volatility_pct": 71.5,
+        "volatility_hard_floor_pct": 20,
+        "beta": 1.388,
+        "low_beta_review": false,
+        "one_year_return_pct": 353.5,
+        "close": 5465,
+        "observation_count": 242,
+        "beta_common_observation_count": 242,
+        "last_observation_date": "2026-08-14"
+      }
+    },
+    "3583": {
+      "stock_id": "3583",
+      "name": "",
+      "status": "PASS",
+      "reason_code": "hard_gate_pass",
+      "metrics": {
+        "annualized_volatility_pct": 61.4,
+        "volatility_hard_floor_pct": 20,
+        "beta": 0.967,
+        "low_beta_review": false,
+        "one_year_return_pct": 102.6,
+        "close": 711,
+        "observation_count": 242,
+        "beta_common_observation_count": 242,
+        "last_observation_date": "2026-08-14"
+      }
+    },
+    "6409": {
+      "stock_id": "6409",
+      "name": "",
+      "status": "PASS",
+      "reason_code": "hard_gate_pass",
+      "metrics": {
+        "annualized_volatility_pct": 54.4,
+        "volatility_hard_floor_pct": 20,
+        "beta": 0.831,
+        "low_beta_review": false,
+        "one_year_return_pct": -6,
+        "close": 1015,
+        "observation_count": 242,
+        "beta_common_observation_count": 242,
+        "last_observation_date": "2026-08-14"
+      }
+    },
+    "6515": {
+      "stock_id": "6515",
+      "name": "",
+      "status": "PASS",
+      "reason_code": "hard_gate_pass",
+      "metrics": {
+        "annualized_volatility_pct": 77.2,
+        "volatility_hard_floor_pct": 20,
+        "beta": 1.047,
+        "low_beta_review": false,
+        "one_year_return_pct": 442.2,
+        "close": 6750,
+        "observation_count": 242,
+        "beta_common_observation_count": 242,
+        "last_observation_date": "2026-08-14"
+      }
+    },
+    "8299": {
+      "stock_id": "8299",
+      "name": "",
+      "status": "PASS",
+      "reason_code": "hard_gate_pass",
+      "metrics": {
+        "annualized_volatility_pct": 80.7,
+        "volatility_hard_floor_pct": 20,
+        "beta": 1.446,
+        "low_beta_review": false,
+        "one_year_return_pct": 281,
+        "close": 2080,
+        "observation_count": 242,
+        "beta_common_observation_count": 242,
+        "last_observation_date": "2026-08-14"
+      }
+    }
+  },
+  "failed_quadrants": [],
+  "ep46_excluded_from_validation": true
+}

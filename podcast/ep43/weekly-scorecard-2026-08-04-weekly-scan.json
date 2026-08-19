@@ -1,0 +1,544 @@
+{
+  "meta": {
+    "episode": "EP43",
+    "requested_end": "2026-08-04",
+    "resolved_end": "2026-08-04",
+    "as_of_label": "2026-08-04（星期二）",
+    "scope": "weekly_close_to_close"
+  },
+  "rows": [
+    {
+      "id": "3037",
+      "name": "欣興",
+      "published_return_pct": 20.942408,
+      "debug_raw_return_pct": 20.942408,
+      "return_basis": "raw_no_action",
+      "return_status": "ok",
+      "corporate_action_flag": false,
+      "corporate_action_types": [],
+      "adjustment_method": "none",
+      "cash_dividend_per_share": 0,
+      "stock_dividend_ratio": 0,
+      "subscription_ratio": null,
+      "close_start": 764,
+      "close_end": 924,
+      "requested_end": "2026-08-04",
+      "resolved_end": "2026-08-04",
+      "trading_days_used": 6,
+      "source_trace": [
+        {
+          "dataset": "FinMind TaiwanStockPrice 整理以官方為準",
+          "fields": [
+            "open",
+            "close"
+          ],
+          "as_of": "2026-08-04"
+        },
+        {
+          "dataset": "FinMind TaiwanStockDividendResult 整理以官方為準",
+          "fields": [
+            "date",
+            "stock_and_cache_dividend",
+            "stock_or_cache_dividend"
+          ],
+          "as_of": "2026-08-04"
+        },
+        {
+          "dataset": "TWSE t187ap45_L 股利金額官方抽核",
+          "fields": [
+            "公司代號",
+            "股東配發-盈餘分配之現金股利(元/股)",
+            "股東配發-法定盈餘公積發放之現金(元/股)",
+            "股東配發-資本公積發放之現金(元/股)"
+          ],
+          "as_of": "2026-08-04",
+          "role": "cash_dividend_amount"
+        },
+        {
+          "dataset": "TWSE MI_INDEX 官方抽核",
+          "fields": [
+            "name",
+            "open",
+            "close"
+          ],
+          "as_of": "2026-08-04",
+          "role": "crosscheck"
+        }
+      ]
+    },
+    {
+      "id": "3711",
+      "name": "日月光投控",
+      "published_return_pct": 5.595668,
+      "debug_raw_return_pct": 5.595668,
+      "return_basis": "raw_no_action",
+      "return_status": "ok",
+      "corporate_action_flag": false,
+      "corporate_action_types": [],
+      "adjustment_method": "none",
+      "cash_dividend_per_share": 0,
+      "stock_dividend_ratio": 0,
+      "subscription_ratio": null,
+      "close_start": 554,
+      "close_end": 585,
+      "requested_end": "2026-08-04",
+      "resolved_end": "2026-08-04",
+      "trading_days_used": 6,
+      "source_trace": [
+        {
+          "dataset": "FinMind TaiwanStockPrice 整理以官方為準",
+          "fields": [
+            "open",
+            "close"
+          ],
+          "as_of": "2026-08-04"
+        },
+        {
+          "dataset": "FinMind TaiwanStockDividendResult 整理以官方為準",
+          "fields": [
+            "date",
+            "stock_and_cache_dividend",
+            "stock_or_cache_dividend"
+          ],
+          "as_of": "2026-08-04"
+        },
+        {
+          "dataset": "TWSE t187ap45_L 股利金額官方抽核",
+          "fields": [
+            "公司代號",
+            "股東配發-盈餘分配之現金股利(元/股)",
+            "股東配發-法定盈餘公積發放之現金(元/股)",
+            "股東配發-資本公積發放之現金(元/股)"
+          ],
+          "as_of": "2026-08-04",
+          "role": "cash_dividend_amount"
+        },
+        {
+          "dataset": "TWSE MI_INDEX 官方抽核",
+          "fields": [
+            "name",
+            "open",
+            "close"
+          ],
+          "as_of": "2026-08-04",
+          "role": "crosscheck"
+        }
+      ]
+    },
+    {
+      "id": "8046",
+      "name": "南電",
+      "published_return_pct": 7.069672,
+      "debug_raw_return_pct": 7.069672,
+      "return_basis": "raw_no_action",
+      "return_status": "ok",
+      "corporate_action_flag": false,
+      "corporate_action_types": [],
+      "adjustment_method": "none",
+      "cash_dividend_per_share": 0,
+      "stock_dividend_ratio": 0,
+      "subscription_ratio": null,
+      "close_start": 976,
+      "close_end": 1045,
+      "requested_end": "2026-08-04",
+      "resolved_end": "2026-08-04",
+      "trading_days_used": 6,
+      "source_trace": [
+        {
+          "dataset": "FinMind TaiwanStockPrice 整理以官方為準",
+          "fields": [
+            "open",
+            "close"
+          ],
+          "as_of": "2026-08-04"
+        },
+        {
+          "dataset": "FinMind TaiwanStockDividendResult 整理以官方為準",
+          "fields": [
+            "date",
+            "stock_and_cache_dividend",
+            "stock_or_cache_dividend"
+          ],
+          "as_of": "2026-08-04"
+        },
+        {
+          "dataset": "TWSE t187ap45_L 股利金額官方抽核",
+          "fields": [
+            "公司代號",
+            "股東配發-盈餘分配之現金股利(元/股)",
+            "股東配發-法定盈餘公積發放之現金(元/股)",
+            "股東配發-資本公積發放之現金(元/股)"
+          ],
+          "as_of": "2026-08-04",
+          "role": "cash_dividend_amount"
+        },
+        {
+          "dataset": "TWSE MI_INDEX 官方抽核",
+          "fields": [
+            "name",
+            "open",
+            "close"
+          ],
+          "as_of": "2026-08-04",
+          "role": "crosscheck"
+        }
+      ]
+    },
+    {
+      "id": "3189",
+      "name": "景碩",
+      "published_return_pct": 20.031299,
+      "debug_raw_return_pct": 20.031299,
+      "return_basis": "raw_no_action",
+      "return_status": "ok",
+      "corporate_action_flag": false,
+      "corporate_action_types": [],
+      "adjustment_method": "none",
+      "cash_dividend_per_share": 0,
+      "stock_dividend_ratio": 0,
+      "subscription_ratio": null,
+      "close_start": 639,
+      "close_end": 767,
+      "requested_end": "2026-08-04",
+      "resolved_end": "2026-08-04",
+      "trading_days_used": 6,
+      "source_trace": [
+        {
+          "dataset": "FinMind TaiwanStockPrice 整理以官方為準",
+          "fields": [
+            "open",
+            "close"
+          ],
+          "as_of": "2026-08-04"
+        },
+        {
+          "dataset": "FinMind TaiwanStockDividendResult 整理以官方為準",
+          "fields": [
+            "date",
+            "stock_and_cache_dividend",
+            "stock_or_cache_dividend"
+          ],
+          "as_of": "2026-08-04"
+        },
+        {
+          "dataset": "TWSE t187ap45_L 股利金額官方抽核",
+          "fields": [
+            "公司代號",
+            "股東配發-盈餘分配之現金股利(元/股)",
+            "股東配發-法定盈餘公積發放之現金(元/股)",
+            "股東配發-資本公積發放之現金(元/股)"
+          ],
+          "as_of": "2026-08-04",
+          "role": "cash_dividend_amount"
+        },
+        {
+          "dataset": "TWSE MI_INDEX 官方抽核",
+          "fields": [
+            "name",
+            "open",
+            "close"
+          ],
+          "as_of": "2026-08-04",
+          "role": "crosscheck"
+        }
+      ]
+    },
+    {
+      "id": "3231",
+      "name": "緯創",
+      "published_return_pct": 14.705882,
+      "debug_raw_return_pct": 14.705882,
+      "return_basis": "raw_no_action",
+      "return_status": "ok",
+      "corporate_action_flag": false,
+      "corporate_action_types": [],
+      "adjustment_method": "none",
+      "cash_dividend_per_share": 0,
+      "stock_dividend_ratio": 0,
+      "subscription_ratio": null,
+      "close_start": 170,
+      "close_end": 195,
+      "requested_end": "2026-08-04",
+      "resolved_end": "2026-08-04",
+      "trading_days_used": 6,
+      "source_trace": [
+        {
+          "dataset": "FinMind TaiwanStockPrice 整理以官方為準",
+          "fields": [
+            "open",
+            "close"
+          ],
+          "as_of": "2026-08-04"
+        },
+        {
+          "dataset": "FinMind TaiwanStockDividendResult 整理以官方為準",
+          "fields": [
+            "date",
+            "stock_and_cache_dividend",
+            "stock_or_cache_dividend"
+          ],
+          "as_of": "2026-08-04"
+        },
+        {
+          "dataset": "TWSE t187ap45_L 股利金額官方抽核",
+          "fields": [
+            "公司代號",
+            "股東配發-盈餘分配之現金股利(元/股)",
+            "股東配發-法定盈餘公積發放之現金(元/股)",
+            "股東配發-資本公積發放之現金(元/股)"
+          ],
+          "as_of": "2026-08-04",
+          "role": "cash_dividend_amount"
+        },
+        {
+          "dataset": "TWSE MI_INDEX 官方抽核",
+          "fields": [
+            "name",
+            "open",
+            "close"
+          ],
+          "as_of": "2026-08-04",
+          "role": "crosscheck"
+        }
+      ]
+    },
+    {
+      "id": "6669",
+      "name": "緯穎",
+      "published_return_pct": 16.745061,
+      "debug_raw_return_pct": 16.745061,
+      "return_basis": "raw_no_action",
+      "return_status": "ok",
+      "corporate_action_flag": false,
+      "corporate_action_types": [],
+      "adjustment_method": "none",
+      "cash_dividend_per_share": 0,
+      "stock_dividend_ratio": 0,
+      "subscription_ratio": null,
+      "close_start": 5315,
+      "close_end": 6205,
+      "requested_end": "2026-08-04",
+      "resolved_end": "2026-08-04",
+      "trading_days_used": 6,
+      "source_trace": [
+        {
+          "dataset": "FinMind TaiwanStockPrice 整理以官方為準",
+          "fields": [
+            "open",
+            "close"
+          ],
+          "as_of": "2026-08-04"
+        },
+        {
+          "dataset": "FinMind TaiwanStockDividendResult 整理以官方為準",
+          "fields": [
+            "date",
+            "stock_and_cache_dividend",
+            "stock_or_cache_dividend"
+          ],
+          "as_of": "2026-08-04"
+        },
+        {
+          "dataset": "TWSE t187ap45_L 股利金額官方抽核",
+          "fields": [
+            "公司代號",
+            "股東配發-盈餘分配之現金股利(元/股)",
+            "股東配發-法定盈餘公積發放之現金(元/股)",
+            "股東配發-資本公積發放之現金(元/股)"
+          ],
+          "as_of": "2026-08-04",
+          "role": "cash_dividend_amount"
+        },
+        {
+          "dataset": "TWSE MI_INDEX 官方抽核",
+          "fields": [
+            "name",
+            "open",
+            "close"
+          ],
+          "as_of": "2026-08-04",
+          "role": "crosscheck"
+        }
+      ]
+    },
+    {
+      "id": "2356",
+      "name": "英業達",
+      "published_return_pct": 12.244898,
+      "debug_raw_return_pct": 12.244898,
+      "return_basis": "raw_no_action",
+      "return_status": "ok",
+      "corporate_action_flag": false,
+      "corporate_action_types": [],
+      "adjustment_method": "none",
+      "cash_dividend_per_share": 0,
+      "stock_dividend_ratio": 0,
+      "subscription_ratio": null,
+      "close_start": 58.8,
+      "close_end": 66,
+      "requested_end": "2026-08-04",
+      "resolved_end": "2026-08-04",
+      "trading_days_used": 6,
+      "source_trace": [
+        {
+          "dataset": "FinMind TaiwanStockPrice 整理以官方為準",
+          "fields": [
+            "open",
+            "close"
+          ],
+          "as_of": "2026-08-04"
+        },
+        {
+          "dataset": "FinMind TaiwanStockDividendResult 整理以官方為準",
+          "fields": [
+            "date",
+            "stock_and_cache_dividend",
+            "stock_or_cache_dividend"
+          ],
+          "as_of": "2026-08-04"
+        },
+        {
+          "dataset": "TWSE t187ap45_L 股利金額官方抽核",
+          "fields": [
+            "公司代號",
+            "股東配發-盈餘分配之現金股利(元/股)",
+            "股東配發-法定盈餘公積發放之現金(元/股)",
+            "股東配發-資本公積發放之現金(元/股)"
+          ],
+          "as_of": "2026-08-04",
+          "role": "cash_dividend_amount"
+        },
+        {
+          "dataset": "TWSE MI_INDEX 官方抽核",
+          "fields": [
+            "name",
+            "open",
+            "close"
+          ],
+          "as_of": "2026-08-04",
+          "role": "crosscheck"
+        }
+      ]
+    },
+    {
+      "id": "2376",
+      "name": "技嘉",
+      "published_return_pct": 5.198777,
+      "debug_raw_return_pct": 1.529052,
+      "return_basis": "total_return_adjusted",
+      "return_status": "ok",
+      "corporate_action_flag": true,
+      "corporate_action_types": [
+        "cash_dividend"
+      ],
+      "adjustment_method": "cash_addback_total_return",
+      "cash_dividend_per_share": 12,
+      "stock_dividend_ratio": 0,
+      "subscription_ratio": null,
+      "close_start": 327,
+      "close_end": 332,
+      "requested_end": "2026-08-04",
+      "resolved_end": "2026-08-04",
+      "trading_days_used": 6,
+      "source_trace": [
+        {
+          "dataset": "FinMind TaiwanStockPrice 整理以官方為準",
+          "fields": [
+            "open",
+            "close"
+          ],
+          "as_of": "2026-08-04"
+        },
+        {
+          "dataset": "FinMind TaiwanStockDividendResult 整理以官方為準",
+          "fields": [
+            "date",
+            "stock_and_cache_dividend",
+            "stock_or_cache_dividend"
+          ],
+          "as_of": "2026-08-04"
+        },
+        {
+          "dataset": "TWSE t187ap45_L 股利金額官方抽核",
+          "fields": [
+            "公司代號",
+            "股東配發-盈餘分配之現金股利(元/股)",
+            "股東配發-法定盈餘公積發放之現金(元/股)",
+            "股東配發-資本公積發放之現金(元/股)"
+          ],
+          "as_of": "2026-08-04",
+          "role": "cash_dividend_amount"
+        },
+        {
+          "dataset": "TWSE MI_INDEX 官方抽核",
+          "fields": [
+            "name",
+            "open",
+            "close"
+          ],
+          "as_of": "2026-08-04",
+          "role": "crosscheck"
+        }
+      ]
+    },
+    {
+      "id": "8086",
+      "name": "宏捷科",
+      "published_return_pct": 9.375,
+      "debug_raw_return_pct": 9.375,
+      "return_basis": "raw_no_action",
+      "return_status": "ok",
+      "corporate_action_flag": false,
+      "corporate_action_types": [],
+      "adjustment_method": "none",
+      "cash_dividend_per_share": 0,
+      "stock_dividend_ratio": 0,
+      "subscription_ratio": null,
+      "close_start": 112,
+      "close_end": 122.5,
+      "requested_end": "2026-08-04",
+      "resolved_end": "2026-08-04",
+      "trading_days_used": 6,
+      "source_trace": [
+        {
+          "dataset": "FinMind TaiwanStockPrice 整理以官方為準",
+          "fields": [
+            "open",
+            "close"
+          ],
+          "as_of": "2026-08-04"
+        },
+        {
+          "dataset": "FinMind TaiwanStockDividendResult 整理以官方為準",
+          "fields": [
+            "date",
+            "stock_and_cache_dividend",
+            "stock_or_cache_dividend"
+          ],
+          "as_of": "2026-08-04"
+        },
+        {
+          "dataset": "TWSE t187ap45_L 股利金額官方抽核",
+          "fields": [
+            "公司代號",
+            "股東配發-盈餘分配之現金股利(元/股)",
+            "股東配發-法定盈餘公積發放之現金(元/股)",
+            "股東配發-資本公積發放之現金(元/股)"
+          ],
+          "as_of": "2026-08-04",
+          "role": "cash_dividend_amount"
+        },
+        {
+          "dataset": "TPEX dailyQuotes 官方抽核",
+          "fields": [
+            "name",
+            "open",
+            "close"
+          ],
+          "as_of": "2026-08-04",
+          "role": "crosscheck"
+        }
+      ]
+    }
+  ]
+}

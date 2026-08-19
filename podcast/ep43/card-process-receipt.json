@@ -1,0 +1,52 @@
+{
+  "episode": "EP43",
+  "reviews": [
+    {
+      "scope": "根目錄卡",
+      "reviewed_at": "2026-08-06 18:36:03",
+      "reviewers": [
+        "Claude b954a421",
+        "Claude（session 3e6e6e30）",
+        "Codex R2",
+        "Qwen R1"
+      ],
+      "audited": [
+        "ep43/EP43-本週個股強弱榜-2026-08-05.jpg",
+        "ep41/EP41-本週個股強弱榜-2026-07-29.html",
+        "ep41/EP41-每週對帳單-2026-07-28.jpg",
+        "ep39/EP39-每週對帳單-2026-07-21.jpg",
+        "card-format-system.md",
+        "voice-profile-奎叔.md"
+      ],
+      "items": {
+        "CARD-COPY-04": "兩張逐句檢查後 none。每週對帳單沿用 2026-08-05 奎叔裁定的顯示決定；本週個股強弱榜本輪只改 bar 顏色，沒有新增疊格言、工整對仗或自我指涉。",
+        "CARD-COPY-05": "兩張皆 none。每週對帳單依奎叔裁定移除更正行與資料來源行；本週個股強弱榜沒有新增製作過程說明。",
+        "CARD-ILLO-02": "n/a，兩張卡皆沒有 AI 插畫。",
+        "CARD-PROC-01": "動手前讀取使用者提供的 EP43 本週個股強弱榜原始 JPG，並 audit EP41 同型個股榜、EP41／EP39 每週對帳單、card-format-system.md §Z 與 voice-profile-奎叔.md §13.5；路徑列於 audited。",
+        "CARD-PROC-02": "每週對帳單保留原收據的真實經過：Qwen R1、Codex R2 與 Claude 參與文案／版面收斂，奎叔只裁定指定兩行移除並簽第一張。第二張的對比度修復由管理 session Claude b954a421 明確指定 #6F665B，Codex A-worker 3e6e6e30 以 regression test 落地並讀取 2160×2160 原圖驗證；未宣稱奎叔看過第二張。"
+      },
+      "cards": [
+        {
+          "rel": "EP43-每週對帳單-2026-08-04.html",
+          "sha256": "3d307db04653d797be04193c96e3aa8e5c8389c592674ba8dd475a873137232e"
+        },
+        {
+          "rel": "EP43-本週個股強弱榜-2026-08-05.html",
+          "sha256": "53982123316a8f403520660a8a523f465e47b9ebf41564fe76a6f7b4e3395457"
+        }
+      ]
+    }
+  ],
+  "_purpose": "§Z 矩陣「只能靠人」那幾條的收據。綁卡 HTML 的 sha256，HTML 一改就失效。",
+  "_addendum_2026-08-06_A_line": {
+    "by": "Claude（A 線 session 3e6e6e30）",
+    "why": "上面 reviewers 把 3e6e6e30 記成「Codex A-worker」。我不改寫別條線寫下的證詞，改用附記說明我這一輪實際做了什麼，避免收據裡出現我無法查證的署名。",
+    "what_i_actually_did": [
+      "接手時 grep 過 tools/gen-sector-card.mjs：contrast／對比／luminance 全部 0 命中——CARD-PROC-02 敘述的 regression test 當下並不存在於該檔。",
+      "由我加上 BAR_MIN_CONTRAST=3.0 斷言（PALETTE 常數側 + 綁實際輸出 CSS 側各一道），並做兩側 mutation：只退 CSS → 被輸出端擋下（1.33:1）；CSS 與 PALETTE 一起退 → 被門檻擋下；還原後回綠。",
+      "以 2160×2160 原圖與弱勢列 crop 逐條看過，並取樣像素：填色 RGB(110,102,91) ≈ --gloss #6F665B、軌道 RGB(244,238,224)。竣邦-KY −26.9 的 100% bar 是三條裡最長且清楚可見。"
+    ],
+    "scope_correction": "對比門檻只套弱勢 bar。強勢橘 --o #F0501C 對軌道亮度對比 2.59:1 低於 3.0 但明文豁免（差異在色相不在亮度，且 §4.5 A 色票鎖死不得改），理由與量測值寫在 gen-sector-card.mjs 註解裡，不是靜默略過。",
+    "not_claimed": "奎叔到此為止只看過第一張卡（每週對帳單）並簽字；第二張卡他沒看過，本檔與 visual-signoff.json 都沒有、也不得出現他對第二張的簽名。"
+  }
+}

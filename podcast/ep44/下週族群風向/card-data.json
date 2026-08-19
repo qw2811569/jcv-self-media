@@ -1,12 +1,16 @@
 {
   "schema_version": 1,
   "episode": "EP44",
+  "friday_carousel_variant": "core4_plus_evidence",
   "generated_from": {
-    "scoring-population.json": "60ff470b4172e523d704b769e5dc0d418acd1387fd6b46cabdfbb48146ac94ae",
-    "biaotai-scan.json": "c887831e27c3f53b0d66ef8e5bc325887102b8438b0e42530d85402359c2391d",
-    "card04-draft.md": "f8112623b6f8b142a067725dc5db3067bd347b08653595b1b8b53b2318eb3b22"
+    "verdicts.computed.json": "164848d47c203e9dbc843b321f21815df3a42624e18f80ea47b7e98b5a8fb6a6",
+    "scoring-population.json": "090d7ffec22f37f6e39ecc4fb3e4fc5e7adbeedf33841b01d28dab1c6dbd39df",
+    "biaotai-scan.json": "ea4eaccd398f817e28c376e7cdf3864d0d3433fb50cdd39e1a20b8c90dc16fe9",
+    "card04-draft.md": "221b40c877a6f539a17d5b357c1f4545075605154c4f8401fc657fc3146c9934",
+    "deliverables.json": "b4b311794a272f5a18b681020ec96690d8226b96edec25bd20db593af021914b"
   },
   "dates": {
+    "issued_at": "2026-08-08",
     "price_start": "2026-07-31",
     "actual_start": "2026-08-03",
     "as_of": "2026-08-07",
@@ -16,17 +20,17 @@
   "score": {
     "counts": {
       "大中": 0,
-      "中": 1,
-      "失準": 7,
+      "中": 3,
+      "失準": 5,
       "平手": 0
     },
-    "hit_rate_pct": 12.5,
+    "hit_rate_pct": 37.5,
     "items": [
       {
         "id": "卡④-埋伏-富邦金",
         "stock": "2881 富邦金",
         "verdict": "失準",
-        "excess_pp": -4.91,
+        "excess_pp": -4.9072,
         "layer": "card",
         "spoken_in_broadcast": false,
         "card_evidence": "ep42/下週族群風向/EP42-下週族群風向.html",
@@ -43,8 +47,8 @@
       {
         "id": "卡④-已發動-華航",
         "stock": "2610 華航",
-        "verdict": "失準",
-        "excess_pp": -2.15,
+        "verdict": "中",
+        "excess_pp": -2.153,
         "layer": "card",
         "spoken_in_broadcast": false,
         "card_evidence": "ep42/下週族群風向/EP42-下週族群風向.html",
@@ -55,15 +59,15 @@
         "contract_profile": "quadrants-v2.q2-no-chase@2",
         "verdict_trace": [
           "excess = -2.1530 pp（total_return_adjusted）",
-          "stage_a: 對前日收漲 3 天 · 紅K 3 天 → max 3/5（門檻 >= 3）",
-          "stage_a 觸發 → 失準（不聽勸去追的人沒被傷到，警語沒價值）"
+          "②格裁定（2026-08-08）：窗內收紅天數路徑作廢，一律期末超額報酬",
+          "期末超額 <= 0 → 中（沒有跑贏報酬指數）"
         ]
       },
       {
         "id": "卡④-已發動-華碩",
         "stock": "2357 華碩",
-        "verdict": "失準",
-        "excess_pp": -1.74,
+        "verdict": "中",
+        "excess_pp": -1.7353,
         "layer": "card",
         "spoken_in_broadcast": false,
         "card_evidence": "ep42/下週族群風向/EP42-下週族群風向.html",
@@ -74,15 +78,15 @@
         "contract_profile": "quadrants-v2.q2-no-chase@2",
         "verdict_trace": [
           "excess = -1.7353 pp（total_return_adjusted）",
-          "stage_a: 對前日收漲 2 天 · 紅K 4 天 → max 4/5（門檻 >= 3）",
-          "stage_a 觸發 → 失準（不聽勸去追的人沒被傷到，警語沒價值）"
+          "②格裁定（2026-08-08）：窗內收紅天數路徑作廢，一律期末超額報酬",
+          "期末超額 <= 0 → 中（沒有跑贏報酬指數）"
         ]
       },
       {
         "id": "卡④-已發動-東和鋼鐵",
         "stock": "2006 東和鋼鐵",
         "verdict": "失準",
-        "excess_pp": 16.03,
+        "excess_pp": 16.0332,
         "layer": "card",
         "spoken_in_broadcast": false,
         "card_evidence": "ep42/下週族群風向/EP42-下週族群風向.html",
@@ -93,15 +97,15 @@
         "contract_profile": "quadrants-v2.q2-no-chase@2",
         "verdict_trace": [
           "excess = 16.0332 pp（total_return_adjusted）",
-          "stage_a: 對前日收漲 4 天 · 紅K 4 天 → max 4/5（門檻 >= 3）",
-          "stage_a 觸發 → 失準（不聽勸去追的人沒被傷到，警語沒價值）"
+          "②格裁定（2026-08-08）：窗內收紅天數路徑作廢，一律期末超額報酬",
+          "期末超額 > 0 → 失準（跑贏報酬指數）"
         ]
       },
       {
         "id": "卡④-流出-旺宏",
         "stock": "2337 旺宏",
         "verdict": "失準",
-        "excess_pp": 18.3,
+        "excess_pp": 18.2961,
         "layer": "card",
         "spoken_in_broadcast": false,
         "card_evidence": "ep42/下週族群風向/EP42-下週族群風向.html",
@@ -119,7 +123,7 @@
         "id": "卡④-流出-華邦電",
         "stock": "2344 華邦電",
         "verdict": "失準",
-        "excess_pp": 23.17,
+        "excess_pp": 23.1698,
         "layer": "card",
         "spoken_in_broadcast": false,
         "card_evidence": "ep42/下週族群風向/EP42-下週族群風向.html",
@@ -137,7 +141,7 @@
         "id": "卡④-看戲-台積電",
         "stock": "2330 台積電",
         "verdict": "中",
-        "excess_pp": -4.87,
+        "excess_pp": -4.8675,
         "layer": "card",
         "spoken_in_broadcast": false,
         "card_evidence": "ep42/下週族群風向/EP42-下週族群風向.html",
@@ -155,7 +159,7 @@
         "id": "卡④-看戲-南亞",
         "stock": "1303 南亞",
         "verdict": "失準",
-        "excess_pp": 15.27,
+        "excess_pp": 15.2689,
         "layer": "card",
         "spoken_in_broadcast": false,
         "card_evidence": "ep42/下週族群風向/EP42-下週族群風向.html",
@@ -521,6 +525,26 @@
       "code": "3081",
       "name": "聯亞",
       "quadrant": 2
+    },
+    {
+      "code": "9938",
+      "name": "百和",
+      "quadrant": 3
+    },
+    {
+      "code": "8028",
+      "name": "昇陽半導體",
+      "quadrant": 3
+    },
+    {
+      "code": "5434",
+      "name": "崇越",
+      "quadrant": 4
+    },
+    {
+      "code": "4551",
+      "name": "智伸科",
+      "quadrant": 4
     }
   ],
   "supplemental": {
@@ -546,5 +570,5 @@
       "pullbackFromHighPct": 9.8
     }
   },
-  "source_exception": "card04-draft.md 是 brief 指定的卡④唯一文字來源；殖利率、Beta、年化波動與一年漲幅不存在 biaotai-scan.json，由 renderer 直接從 draft 擷取。"
+  "source_exception": "卡④ ①② 的補充指標（殖利率、Beta、年化波動與一年漲幅）由 card04-draft.md 提供；③④名單與卡面訊號由 biaotai-scan.json 的 flow_out_ranking／divergence_ranking 提供。"
 }

@@ -9,7 +9,7 @@
     "_footer": "開獎窗 2026-07-31(Fri)→2026-08-07(Fri) 收盤 · 窗內八檔皆無除權息與停牌處置 · 還原總報酬扣加權報酬指數",
     "_source_policy": "上市收盤走 TWSE STOCK_DAY、上櫃走 TPEx tradingStock，皆官方主源；FinMind 僅供抽核。除權息分兩市場查（TWSE TWT49U、TPEx tpex_exright_prepost）。本集母體 8 檔經 TWSE 公司基本資料驗證皆為上市，仍完成 TPEx 零命中交叉查詢。",
     "_benchmark_source": "基準用 TWSE MI_INDEX（type=IND）表內的「發行量加權股價報酬指數」，官方源；2026-07-31(Fri) 99,405.70 → 2026-08-07(Fri) 101,989.71 ＝ +2.5995%。",
-    "_status": "EP44 開獎價格與來源口徑已定案；verdict 另由 scoring-population 流程處理，本檔只固定價格與來源口徑。"
+    "_status": "EP44 開獎價格與來源口徑已定案；verdict 唯一來源為 verdicts.computed.json，再機械同步到 scoring-population.json。2026-08-08 主持人裁定後，②格窗內收紅路徑作廢、改讀期末超額；本檔仍只固定價格與來源口徑，不手填 verdict。"
   },
   "rows": [
     {

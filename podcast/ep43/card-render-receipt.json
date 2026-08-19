@@ -1,0 +1,44 @@
+{
+  "_purpose": "卡圖 ↔ 資料源的綁定。只 hash PNG／JPEG 檔案的話，用錯資料 render 的圖只要沒人動它就永遠通過。",
+  "_decoded_note": "output hash 用解碼後的像素，不是檔案 bytes——PNG 重壓縮或 JPEG metadata 改寫會換 bytes但畫面可能不變，用檔案 hash 會製造假警報。",
+  "episode": "EP43",
+  "recorded_at": "2026-08-06 19:00:27",
+  "source_hashes": {
+    "sector-board.json": "c20ee1a3ac4018a7891b1719dfea95a98c0a69cafb4e63b6b83b403463475970",
+    "market-pack.json": "d802e4a398b5b9ea7810618f77b236a59956da93bdc7fdda7a802f66a9cefac5",
+    "correction-display-decisions.json": "a1436dcecd9e2fd795aebd7e5416a184ac61c144c660412af010f266c0d1c194",
+    "weekly-scorecard-2026-08-04-data.json": "844a8f1e9e158054c67dfaaa4b523ab279c9a37166c4147f2d8403afa223be14"
+  },
+  "template_hashes": {
+    "EP43-本週個股強弱榜-2026-08-05.html": "53982123316a8f403520660a8a523f465e47b9ebf41564fe76a6f7b4e3395457",
+    "EP43-每週對帳單-2026-08-04.html": "3d307db04653d797be04193c96e3aa8e5c8389c592674ba8dd475a873137232e"
+  },
+  "render_fingerprint": {
+    "shared": [
+      "tools/render-card.mjs:absent",
+      "tools/lib/card-render.mjs:absent",
+      "tools/lib/episode-artifacts.mjs:975e44cc478e88cd",
+      "tools/gen-weekly-scorecard.mjs:22a3e9bf44e50111",
+      "tools/lib/scorecard-render.mjs:5fda67ab755d48ed",
+      "tools/lib/scorecard-sources.mjs:b02083792df6d43c",
+      "tools/lib/correction-display-decisions.mjs:94df0f65b30583b0",
+      "tools/gen-sector-card.mjs:146c88846c735587",
+      "tools/lib/sector-card-window.mjs:864f401ec0c08894"
+    ],
+    "episode_local": []
+  },
+  "cards": [
+    {
+      "rel": "EP43-本週個股強弱榜-2026-08-05.jpg",
+      "hash": "d25cc1893bcc53596f3ede53709d1bca6e685af9685473fe8b56e0b04e614386",
+      "size": "2160x2160",
+      "method": "rgba_pixels"
+    },
+    {
+      "rel": "EP43-每週對帳單-2026-08-04.jpg",
+      "hash": "c4f6a66a24721c5828d34c9bcb0ec277e26bb1ccebeba52435c09fdda2b75c6d",
+      "size": "2160x3308",
+      "method": "rgba_pixels"
+    }
+  ]
+}

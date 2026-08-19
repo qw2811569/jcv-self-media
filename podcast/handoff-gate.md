@@ -24,7 +24,7 @@
 ## B. 機器檢查綠（能自動驗就別靠眼睛）
 
 - [ ] **Audience／Tone receipt `node tools/check-audience-tone.mjs ep<N> --phase handoff` PASS**（EP46 起；綁 brief＋公開稿＋最終逐字稿／SRT＋caption／shorts／卡 HTML，也解析 `recording-binding.json` 重算本集音檔與 draft／title SHA。至少兩名 reviewer 各留同一 `REVIEW_SUBJECT_SHA256` 的 frozen initial 原文，互讀後各寫實質 `Concede`／`Refute` 與具名 sign-off；只填兩個名字或沿用舊 review 不算。逐項 anchors 除 entry state／量測外必須落在 current 成品，VOICE／READ 必須落最終逐字稿／SRT。這只證收據完整，不是機器判斷文案自然）
-- [ ] **交付物齊 `node tools/check-ep-deliverables.mjs ep<N>/ --slot wed|fri` PASS**（每集交付前必跑，不再靠「EP40 起誰記得」。EP39 以前走 legacy；**EP40 起 checker 依目錄集號自動強制 `ep<N>/deliverables.json`，缺 manifest 不會退回猜檔名**。週三角色＝稿／標題敘述／研究／rundown／對帳單／族群榜；週五角色＝稿／標題敘述／研究／rundown／biaotai／frozen calls／四卡的封面・上週開獎・矩陣・排行。manifest 範本：[`fri`](./tools/ep-deliverables.fri.template.json)／[`wed`](./tools/ep-deliverables.wed.template.json)）
+- [ ] **交付物齊 `node tools/check-ep-deliverables.mjs ep<N>/ --slot wed|fri` PASS**（每集交付前必跑，不再靠「EP40 起誰記得」。EP39 以前走 legacy；**EP40 起 checker 依目錄集號自動強制 `ep<N>/deliverables.json`，缺 manifest 不會退回猜檔名**。週三角色＝稿／標題敘述／研究／rundown／對帳單／族群榜；週五 `core4`＝稿／標題敘述／研究／rundown／biaotai／frozen calls／封面・上週開獎・矩陣・排行；`core4_plus_evidence` 另精確要求第 4 張逐檔證據、排行移第 5 張。manifest 範本：[`fri`](./tools/ep-deliverables.fri.template.json)／[`wed`](./tools/ep-deliverables.wed.template.json)）
 - [ ] 圖卡 `node shot.mjs` QA 全 PASS：溢出 / 裁切 / 破折號 / 字型 / **星期 datetime 一致** / **台積電全名**
 - [ ] 交付文案 `node tools/lint-deliverable.mjs <稿/卡> --profile podcast|card|report` **PASS**（禁句/尺量詞/全名/日期星期/舊比喻/免責/LLM 痕跡 fail-closed；內部註記用 lint-ignore 區塊）
 - [ ] 數據 / 開獎 `check-ep-return-basis.mjs`（含 `--frozen-calls`）綠，或寫明為何 N/A

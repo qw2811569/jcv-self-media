@@ -1,0 +1,137 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><style>
+@font-face{font-family:"Noto Sans TC Local";src:url('file:///Users/chenkuichen/Library/Fonts/NotoSansTC-VariableFont_wght.ttf') format('truetype');font-style:normal;font-weight:100 900;font-display:block}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#cfc8ba;font-family:"Noto Sans TC Local","PingFang TC",sans-serif;padding:40px}
+.card{width:1080px;height:1654px;background:#F4EEE1;color:#23201B;position:relative;overflow:hidden}
+.layer{padding:52px 60px 46px;height:100%;display:flex;flex-direction:column;position:relative;z-index:2}
+.wm{position:absolute;left:0;right:0;top:47%;text-align:center;font-weight:900;font-size:146px;letter-spacing:14px;text-indent:14px;color:rgba(35,32,27,.045);z-index:0}
+.eb{font-weight:900;font-size:19px;color:#F0501C;letter-spacing:.35px;line-height:1.45;white-space:nowrap}
+.title{font-weight:900;font-size:96px;letter-spacing:2px;line-height:1;margin-top:7px;padding-left:20px;border-left:12px solid #F0501C}
+.summary{font-weight:900;font-size:25px;color:#6F665B;letter-spacing:.5px;margin-top:14px;white-space:nowrap}
+.summary b{color:#F0501C}
+.correction{font-weight:800;font-size:15px;color:#6F665B;line-height:1.35;margin-top:7px;padding:6px 9px;border-left:4px solid #F0501C;background:rgba(216,205,186,.22)}
+.hr{height:4px;background:#F0501C;margin:15px 0 2px}
+.grp{margin-top:18px}
+.gh{display:flex;align-items:baseline;gap:12px;padding-left:13px;border-left:7px solid #F0501C}
+.gt{font-weight:900;font-size:38px;letter-spacing:.5px}
+.gp{font-weight:700;font-size:15px;color:#6F665B;letter-spacing:.2px}
+.gsrc{font-weight:500;font-size:16px;color:#A99A86;letter-spacing:.3px;margin:5px 0 2px 20px}
+.tr{min-height:88px;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:7px 3px;border-bottom:1px solid #D8CDBA}
+.tr.has-event{min-height:111px;padding-top:8px;padding-bottom:8px}
+.stock{min-width:0;flex:1}
+.stock-main{display:flex;align-items:center;gap:8px;min-width:0}
+.name{font-weight:900;font-size:38px;line-height:1.1;letter-spacing:.5px;white-space:nowrap}
+.code{font-weight:500;font-size:17px;color:#A99A86;letter-spacing:.4px}
+.status,.marker,.source-tag{font-weight:900;font-size:14px;line-height:1;border-radius:6px;padding:5px 8px;letter-spacing:.4px;white-space:nowrap}
+.source-tag{color:#6F665B;background:rgba(216,205,186,.28);border:1.4px solid #D8CDBA}
+.status{color:#fff;background:#F0501C}
+.status.watch{color:#6F665B;background:transparent;border:1.4px solid #6F665B}
+.status.radar{color:#A99A86;background:transparent;border:1.4px dashed #A99A86}
+.marker.hold{font-weight:700;color:#6F665B;border:1.4px solid #D8CDBA}
+.marker.exit{color:#F0501C;border:1.6px solid #F0501C}
+.event{font-weight:700;font-size:15px;color:#6F665B;letter-spacing:.1px;margin-top:4px;white-space:nowrap}
+.event b{color:#F0501C}
+.metrics{width:390px;display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:center}
+.metric{display:grid;grid-template-columns:42px 1fr;align-items:baseline;column-gap:4px;text-align:right}
+.mlabel{font-weight:700;font-size:14px;color:#A99A86;letter-spacing:.5px}
+.ret{font-weight:900;font-size:38px;line-height:.95;letter-spacing:-.6px;white-space:nowrap}
+.ret small{font-size:21px;margin-left:1px}.ret.up,.sr strong.up{color:#F0501C}.ret.down,.sr strong.down{color:#9A8F7E}
+.metric.week .ret{font-size:32px}.metric.week .ret small{font-size:19px}
+.settled{margin-top:13px;border:1px solid #D8CDBA;padding:9px 13px}
+.sh{display:flex;justify-content:space-between;align-items:baseline;font-weight:900;color:#F0501C;font-size:18px}
+.sh small{font-weight:600;color:#A99A86;font-size:12px}
+.sr{display:grid;grid-template-columns:1fr auto 115px;gap:12px;align-items:center;margin-top:5px;color:#6F665B;font-size:13px}
+.sr b{color:#23201B;font-size:17px}.sr strong{text-align:right;font-size:18px}
+.srw{color:#A99A86;font-size:13px;line-height:1.35;margin-top:3px}
+.se{margin-top:5px;color:#A99A86;font-weight:700;font-size:15px;line-height:1.35}
+.legend{margin-top:auto;padding-top:10px;border-top:1px solid #D8CDBA;text-align:center}
+.discipline{font-weight:900;font-size:17px;color:#23201B;line-height:1.35}
+.discipline b{color:#F0501C}
+.lg1{font-weight:700;font-size:16px;color:#6F665B;line-height:1.35;margin-top:4px}
+.lg2{font-weight:500;font-size:13px;color:#A99A86;letter-spacing:.3px;margin-top:4px;line-height:1.35}
+</style></head><body>
+<div class="card" data-episode="EP43" data-source="weekly-scorecard-2026-08-04-data.json"><div class="layer">
+  <div class="eb" data-week-window="2026-07-28/2026-08-04">隔日開盤起算 ｜ 重複點名只算最早那次 ｜ 除權息還原 ｜ 本週 07/28–08/04 ｜ 截至 2026-08-04(Tue)</div>
+  <div class="title">每週對帳單</div>
+  <div class="summary"><b>累計 4 紅 5 綠</b> · 本週 9 紅 0 綠 · 最強 緯創 +34.11 / 最弱 宏捷科 −27.30</div>
+  
+  <div class="hr"></div>
+  <section class="grp">
+  <div class="gh"><span class="gt">下半年 A 級</span><span class="gp">貼文 2026-05-28(Thu)</span></div>
+  <div class="gsrc">來源：下半年 A 級飆股</div>
+  <div class="tr" data-code="3231" data-cum="34.11" data-week="14.71" data-source-tag="真重疊｜A級">
+  <div class="stock">
+    <div class="stock-main"><span class="name">緯創</span><span class="code">3231</span><span class="source-tag">真重疊｜A級</span><span class="marker hold">持倉</span></div>
+    
+  </div>
+  <div class="metrics"><div class="metric cum"><span class="mlabel">累計</span><span class="ret up" data-value="34.11">+34.11<small>%</small></span></div><div class="metric week"><span class="mlabel">本週</span><span class="ret up" data-value="14.71">+14.71<small>%</small></span></div></div>
+</div><div class="tr has-event" data-code="2376" data-cum="-1.85" data-week="5.20" data-source-tag="">
+  <div class="stock">
+    <div class="stock-main"><span class="name">技嘉</span><span class="code">2376</span><span class="marker hold">持倉</span></div>
+    <div class="event"><b>2026-08-03(Mon)</b> 除息 12.00 元｜單次殖利率 3.57%</div>
+  </div>
+  <div class="metrics"><div class="metric cum"><span class="mlabel">累計</span><span class="ret down" data-value="-1.85">−1.85<small>%</small></span></div><div class="metric week"><span class="mlabel">本週</span><span class="ret up" data-value="5.20">+5.20<small>%</small></span></div></div>
+</div><div class="tr" data-code="8086" data-cum="-27.30" data-week="9.38" data-source-tag="">
+  <div class="stock">
+    <div class="stock-main"><span class="name">宏捷科</span><span class="code">8086</span><span class="status watch">觀察中</span><span class="marker hold">持倉</span></div>
+    
+  </div>
+  <div class="metrics"><div class="metric cum"><span class="mlabel">累計</span><span class="ret down" data-value="-27.30">−27.30<small>%</small></span></div><div class="metric week"><span class="mlabel">本週</span><span class="ret up" data-value="9.38">+9.38<small>%</small></span></div></div>
+</div>
+</section><section class="grp">
+  <div class="gh"><span class="gt">NVIDIA / AMD 真重疊</span><span class="gp">貼文 2026-05-25(Mon)</span></div>
+  <div class="gsrc">來源：來台投資供應鏈交集</div>
+  <div class="tr" data-code="6669" data-cum="13.38" data-week="16.75" data-source-tag="">
+  <div class="stock">
+    <div class="stock-main"><span class="name">緯穎</span><span class="code">6669</span><span class="status watch">觀察中</span></div>
+    
+  </div>
+  <div class="metrics"><div class="metric cum"><span class="mlabel">累計</span><span class="ret up" data-value="13.38">+13.38<small>%</small></span></div><div class="metric week"><span class="mlabel">本週</span><span class="ret up" data-value="16.75">+16.75<small>%</small></span></div></div>
+</div><div class="tr" data-code="2356" data-cum="-1.45" data-week="12.24" data-source-tag="">
+  <div class="stock">
+    <div class="stock-main"><span class="name">英業達</span><span class="code">2356</span><span class="status radar">候補區</span><span class="marker hold">持倉</span></div>
+    
+  </div>
+  <div class="metrics"><div class="metric cum"><span class="mlabel">累計</span><span class="ret down" data-value="-1.45">−1.45<small>%</small></span></div><div class="metric week"><span class="mlabel">本週</span><span class="ret up" data-value="12.24">+12.24<small>%</small></span></div></div>
+</div>
+</section><section class="grp">
+  <div class="gh"><span class="gt">創意供應鏈 / 創意圖卡</span><span class="gp">貼文 2026-05-23(Sat)</span></div>
+  <div class="gsrc">來源：創意 ASIC 供應鏈</div>
+  <div class="tr" data-code="3037" data-cum="-9.22" data-week="20.94" data-source-tag="">
+  <div class="stock">
+    <div class="stock-main"><span class="name">欣興</span><span class="code">3037</span></div>
+    
+  </div>
+  <div class="metrics"><div class="metric cum"><span class="mlabel">累計</span><span class="ret down" data-value="-9.22">−9.22<small>%</small></span></div><div class="metric week"><span class="mlabel">本週</span><span class="ret up" data-value="20.94">+20.94<small>%</small></span></div></div>
+</div><div class="tr" data-code="3711" data-cum="-1.07" data-week="5.60" data-source-tag="">
+  <div class="stock">
+    <div class="stock-main"><span class="name">日月光投控</span><span class="code">3711</span></div>
+    
+  </div>
+  <div class="metrics"><div class="metric cum"><span class="mlabel">累計</span><span class="ret down" data-value="-1.07">−1.07<small>%</small></span></div><div class="metric week"><span class="mlabel">本週</span><span class="ret up" data-value="5.60">+5.60<small>%</small></span></div></div>
+</div><div class="tr" data-code="8046" data-cum="11.38" data-week="7.07" data-source-tag="">
+  <div class="stock">
+    <div class="stock-main"><span class="name">南電</span><span class="code">8046</span><span class="status watch">觀察中</span><span class="marker exit">已下車</span></div>
+    
+  </div>
+  <div class="metrics"><div class="metric cum"><span class="mlabel">累計</span><span class="ret up" data-value="11.38">+11.38<small>%</small></span></div><div class="metric week"><span class="mlabel">本週</span><span class="ret up" data-value="7.07">+7.07<small>%</small></span></div></div>
+</div><div class="tr" data-code="3189" data-cum="15.78" data-week="20.03" data-source-tag="">
+  <div class="stock">
+    <div class="stock-main"><span class="name">景碩</span><span class="code">3189</span></div>
+    
+  </div>
+  <div class="metrics"><div class="metric cum"><span class="mlabel">累計</span><span class="ret up" data-value="15.78">+15.78<small>%</small></span></div><div class="metric week"><span class="mlabel">本週</span><span class="ret up" data-value="20.03">+20.03<small>%</small></span></div></div>
+</div>
+</section>
+  <section class="settled settled-empty">
+  <div class="sh"><span>本期結算退出</span><small>不混入 active 9 檔分母</small></div>
+  <div class="se">無</div>
+</section>
+  <div class="legend">
+    <div class="discipline"><b>紀律回顧</b>｜未標示＝主力追蹤中 · 觀察中＝等訊號 · 候補區＝還沒到進場條件；分級直讀權威池，不因單週漲跌改標；持倉／已下車依最新揭露狀態，變更當期更新</div>
+    <div class="lg1">持倉＝我已自行建倉的部位；已下車＝已揭露出場，利益揭露、非買賣建議</div>
+    <div class="lg2">追蹤清單非等權投組 · 未扣成本 · 陪跑非帶單 · 過去績效不代表未來 · 非投資建議</div>
+  </div>
+  <div class="wm">韭菜之聲</div>
+</div></div>
+</body></html>

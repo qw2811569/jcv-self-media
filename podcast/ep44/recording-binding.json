@@ -1,0 +1,71 @@
+{
+  "_purpose": "錄音 × 稿 × 卡 的三方指紋綁定。錄完立刻跑，之後任一邊改動 --verify 會指出是哪一邊漂了。",
+  "episode": "EP44",
+  "bound_at": "2026-08-13 16:58:13",
+  "audio": {
+    "rel": "ep44/ep44.mp3",
+    "sha256": "e4bc4434ad6c396cf0fb5b67e83be36fac807924e0c8ca9b90cbe1773b2f4e35",
+    "bytes": 24542834,
+    "duration_seconds": 1023,
+    "duration_source": "ffprobe"
+  },
+  "targets": [
+    {
+      "kind": "text",
+      "rel": "draft.md",
+      "sha256": "a307a9ff61a9adcc0db52b334d5e4fd978fff935da92b4338f1786dae1bdc47d",
+      "bytes": 13259
+    },
+    {
+      "kind": "text",
+      "rel": "title-and-description.md",
+      "sha256": "6579fe69c5116e7ea2b5f32abd65981efcf36fa02a7ddce0ecadf3849a65b1a9",
+      "bytes": 3099
+    },
+    {
+      "kind": "text",
+      "rel": "rundown.md",
+      "sha256": "face97ffda4305ceee7f2f7a0ac82c195c9297f952af2228ce8e9a76a5d4e011",
+      "bytes": 6933
+    },
+    {
+      "kind": "text",
+      "rel": "research.md",
+      "sha256": "e49b5dd512cd21ef225f26f9d7c7f86e70b9bc7fe19eb060ebc615d444ec3684",
+      "bytes": 23137
+    },
+    {
+      "kind": "card_image",
+      "rel": "下週族群風向/EP44-下週族群風向-01-封面.png",
+      "sha256": "a4c8c5a1396501f77c2c9f846a1137e59b71154873adb287f71a1efcaca53ec6",
+      "bytes": 170731
+    },
+    {
+      "kind": "card_image",
+      "rel": "下週族群風向/EP44-下週族群風向-02-上週開獎.png",
+      "sha256": "8363bc5158035a0509d91baa1310108c728581fd7bda12d1733488507dc73e79",
+      "bytes": 471933
+    },
+    {
+      "kind": "card_image",
+      "rel": "下週族群風向/EP44-下週族群風向-03-籌碼矩陣.png",
+      "sha256": "5e1cbe5c1ce3a1162b7b75430a2abec806da72f377dee3266f4d2d94dd762b13",
+      "bytes": 319424
+    },
+    {
+      "kind": "card_image",
+      "rel": "下週族群風向/EP44-下週族群風向-04-排行.png",
+      "sha256": "267d938472d8b072bf1916b386de0834adb0ef63dec08ae54bc0478c66b8e718",
+      "bytes": 423563
+    },
+    {
+      "kind": "card_html",
+      "rel": "下週族群風向/EP44-下週族群風向.html",
+      "sha256": "7a44feab951e441b336353864f38e87b517386dc304cc09ec4312a6c16076bc1",
+      "bytes": 24201
+    }
+  ],
+  "out_of_scope": null,
+  "signed_off_by": "奎叔",
+  "signed_off_note": "主持人已聽過成品"
+}

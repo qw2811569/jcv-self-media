@@ -1,8 +1,8 @@
 {
   "episode": "EP44",
   "issued": "2026-08-08",
-  "status": "FROZEN — published-calls.json 已凍結且 verify PASS（計分 4 檔／回顧 4 筆／PNG 4 張指紋相符）。發布後補 published_at／published_urls。",
-  "note": "契約與卡面同源：卡④ 內容來自 ep44/card04-draft.md，判定尺見 forecast-contracts.json。② 格勸退語在卡面 footer 已公開自判條件「觀察週 5 天若有 3 天收紅，這條勸退語就算我錯」。",
+  "status": "FROZEN — published-calls.json 已依 IG 公開版凍結且 verify PASS（計分 8 檔／回顧 4 筆／PNG 4 張指紋相符）；公開蓋章狀態以 published-calls.json 為準。",
+  "note": "2026-08-14 metadata backfill：已公開卡④四格共點名 8 檔；③百和／昇陽半導體、④崇越／智伸科不是本輪新增 call，而是補錄已發生的公開承諾。判定尺只引用 forecast-contracts.json 在發卡前已存在的 profile snapshots，沒有事後新增或改尺。卡③公開版只留退場統計，沒有 20 檔逐名名單。",
   "price_anchor_date": "2026-08-07",
   "reveal_episode": "EP46",
   "resolved_end": "2026-08-14",
@@ -20,6 +20,9 @@
         "end": "2026-08-14"
       },
       "contract_profile": "quadrants-v2.q1-latent@1",
+      "threshold": {
+        "profile_ref": "forecast-contracts.json profile_snapshots[quadrants-v2.q1-latent@1].threshold"
+      },
       "benchmark": "TAIEX 發行量加權股價報酬指數（TWSE MI_INDEX 表內「發行量加權股價報酬指數」列）",
       "_benchmark_why": "個股用除權息還原總報酬，基準就要用報酬指數；拿還原總報酬去扣價指數是兩種口徑相減。EP40 契約寫 FMTQIK 價指數，本集起改正並明寫欄名，不回改 EP40。",
       "signals": [
@@ -43,7 +46,8 @@
           "stance": "hard gate 通過；REVIEW 事項見 ep44/card04-draft.md",
           "source": "tools/preflight-new-call.mjs"
         }
-      ]
+      ],
+      "invalidation": "發卡時未另列 call-level invalidation；只按既存 q1 profile threshold 判定，不在 2026-08-14 事後補規則。"
     },
     {
       "call_id": "EP44-2610",
@@ -58,6 +62,9 @@
         "end": "2026-08-14"
       },
       "contract_profile": "quadrants-v2.q1-latent@1",
+      "threshold": {
+        "profile_ref": "forecast-contracts.json profile_snapshots[quadrants-v2.q1-latent@1].threshold"
+      },
       "benchmark": "TAIEX 發行量加權股價報酬指數（TWSE MI_INDEX 表內「發行量加權股價報酬指數」列）",
       "_benchmark_why": "個股用除權息還原總報酬，基準就要用報酬指數；拿還原總報酬去扣價指數是兩種口徑相減。EP40 契約寫 FMTQIK 價指數，本集起改正並明寫欄名，不回改 EP40。",
       "signals": [
@@ -81,7 +88,8 @@
           "stance": "hard gate 通過；REVIEW 事項見 ep44/card04-draft.md",
           "source": "tools/preflight-new-call.mjs"
         }
-      ]
+      ],
+      "invalidation": "發卡時未另列 call-level invalidation；只按既存 q1 profile threshold 判定，不在 2026-08-14 事後補規則。"
     },
     {
       "call_id": "EP44-3017",
@@ -96,6 +104,9 @@
         "end": "2026-08-14"
       },
       "contract_profile": "quadrants-v2.q2-no-chase@2",
+      "threshold": {
+        "profile_ref": "forecast-contracts.json profile_snapshots[quadrants-v2.q2-no-chase@2].stage_b_threshold"
+      },
       "benchmark": "TAIEX 發行量加權股價報酬指數（TWSE MI_INDEX 表內「發行量加權股價報酬指數」列）",
       "_benchmark_why": "個股用除權息還原總報酬，基準就要用報酬指數；拿還原總報酬去扣價指數是兩種口徑相減。EP40 契約寫 FMTQIK 價指數，本集起改正並明寫欄名，不回改 EP40。",
       "signals": [
@@ -138,6 +149,9 @@
           "_why_buffer": "門檻用發卡週高 +2%。零緩衝會讓門檻貼在現價上，任一小漲日就觸發（EP42 華碩收盤即週高、東鋼距門檻僅 0.27%）。",
           "_single_atom_note": "單原子仍寫 AND 以符合真值表紀律。"
         }
+      },
+      "invalidation": {
+        "profile_ref": "forecast-contracts.json contracts[call_id=EP44-3017].overrides.invalidation"
       }
     },
     {
@@ -153,6 +167,9 @@
         "end": "2026-08-14"
       },
       "contract_profile": "quadrants-v2.q2-no-chase@2",
+      "threshold": {
+        "profile_ref": "forecast-contracts.json profile_snapshots[quadrants-v2.q2-no-chase@2].stage_b_threshold"
+      },
       "benchmark": "TAIEX 發行量加權股價報酬指數（TWSE MI_INDEX 表內「發行量加權股價報酬指數」列）",
       "_benchmark_why": "個股用除權息還原總報酬，基準就要用報酬指數；拿還原總報酬去扣價指數是兩種口徑相減。EP40 契約寫 FMTQIK 價指數，本集起改正並明寫欄名，不回改 EP40。",
       "signals": [
@@ -195,15 +212,130 @@
           "_why_buffer": "門檻用發卡週高 +2%。零緩衝會讓門檻貼在現價上，任一小漲日就觸發（EP42 華碩收盤即週高、東鋼距門檻僅 0.27%）。",
           "_single_atom_note": "單原子仍寫 AND 以符合真值表紀律。"
         }
+      },
+      "invalidation": {
+        "profile_ref": "forecast-contracts.json contracts[call_id=EP44-3081].overrides.invalidation"
       }
+    },
+    {
+      "call_id": "EP44-9938",
+      "group": "百和",
+      "unit": "stock",
+      "named_constituents": [
+        "9938 百和"
+      ],
+      "direction": "流出要避：公開卡面為外資 −1,905 張、投信 −1,529 張、−1.1%；避開才算說對，觀察窗反彈贏大盤超過 2 個百分點即失準。",
+      "window": {
+        "start": "2026-08-10",
+        "end": "2026-08-14"
+      },
+      "contract_profile": "quadrants-v2.q3-flow-out@1",
+      "threshold": {
+        "profile_ref": "forecast-contracts.json profile_snapshots[quadrants-v2.q3-flow-out@1].threshold"
+      },
+      "benchmark": "TAIEX 發行量加權股價報酬指數（TWSE MI_INDEX 表內「發行量加權股價報酬指數」列）",
+      "_benchmark_why": "個股用除權息還原總報酬，基準就要用報酬指數；拿還原總報酬去扣價指數是兩種口徑相減。EP40 契約寫 FMTQIK 價指數，本集起改正並明寫欄名，不回改 EP40。",
+      "signals": [
+        {
+          "family": "公開卡面",
+          "stance": "外資 −1,905 張、投信 −1,529 張；卡面報酬 −1.1%",
+          "source": "ep44/published-calls.json（已公開卡凍結值）"
+        }
+      ],
+      "invalidation": "發卡時未另列 call-level invalidation；只按既存 q3 profile threshold 判定，不在 2026-08-14 事後補規則。"
+    },
+    {
+      "call_id": "EP44-8028",
+      "group": "昇陽半導體",
+      "unit": "stock",
+      "named_constituents": [
+        "8028 昇陽半導體"
+      ],
+      "direction": "流出要避：公開卡面為外資 −4,074 張、投信 −912 張、+3.7%；避開才算說對，觀察窗反彈贏大盤超過 2 個百分點即失準。",
+      "window": {
+        "start": "2026-08-10",
+        "end": "2026-08-14"
+      },
+      "contract_profile": "quadrants-v2.q3-flow-out@1",
+      "threshold": {
+        "profile_ref": "forecast-contracts.json profile_snapshots[quadrants-v2.q3-flow-out@1].threshold"
+      },
+      "benchmark": "TAIEX 發行量加權股價報酬指數（TWSE MI_INDEX 表內「發行量加權股價報酬指數」列）",
+      "_benchmark_why": "個股用除權息還原總報酬，基準就要用報酬指數；拿還原總報酬去扣價指數是兩種口徑相減。EP40 契約寫 FMTQIK 價指數，本集起改正並明寫欄名，不回改 EP40。",
+      "signals": [
+        {
+          "family": "公開卡面",
+          "stance": "外資 −4,074 張、投信 −912 張；卡面報酬 +3.7%",
+          "source": "ep44/published-calls.json（已公開卡凍結值）"
+        }
+      ],
+      "invalidation": "發卡時未另列 call-level invalidation；只按既存 q3 profile threshold 判定，不在 2026-08-14 事後補規則。"
+    },
+    {
+      "call_id": "EP44-5434",
+      "group": "崇越",
+      "unit": "stock",
+      "named_constituents": [
+        "5434 崇越"
+      ],
+      "direction": "看戲別當佈局：公開卡面為外資 +1,118 張、投信 −1,556 張、−0.2%；外資投信對做，公開承諾是它贏不了大盤。",
+      "window": {
+        "start": "2026-08-10",
+        "end": "2026-08-14"
+      },
+      "contract_profile": "quadrants-v2.q4-divergence-avoid@1",
+      "threshold": {
+        "profile_ref": "forecast-contracts.json profile_snapshots[quadrants-v2.q4-divergence-avoid@1].threshold"
+      },
+      "benchmark": "TAIEX 發行量加權股價報酬指數（TWSE MI_INDEX 表內「發行量加權股價報酬指數」列）",
+      "_benchmark_why": "個股用除權息還原總報酬，基準就要用報酬指數；拿還原總報酬去扣價指數是兩種口徑相減。EP40 契約寫 FMTQIK 價指數，本集起改正並明寫欄名，不回改 EP40。",
+      "signals": [
+        {
+          "family": "公開卡面",
+          "stance": "外資 +1,118 張、投信 −1,556 張；卡面報酬 −0.2%",
+          "source": "ep44/published-calls.json（已公開卡凍結值）"
+        }
+      ],
+      "invalidation": "發卡時未另列 call-level invalidation；只按既存 q4 profile threshold 判定，不在 2026-08-14 事後補規則。"
+    },
+    {
+      "call_id": "EP44-4551",
+      "group": "智伸科",
+      "unit": "stock",
+      "named_constituents": [
+        "4551 智伸科"
+      ],
+      "direction": "看戲別當佈局：公開卡面為外資 −957 張、投信 +339 張、+2.8%；外資投信對做，公開承諾是它贏不了大盤。",
+      "window": {
+        "start": "2026-08-10",
+        "end": "2026-08-14"
+      },
+      "contract_profile": "quadrants-v2.q4-divergence-avoid@1",
+      "threshold": {
+        "profile_ref": "forecast-contracts.json profile_snapshots[quadrants-v2.q4-divergence-avoid@1].threshold"
+      },
+      "benchmark": "TAIEX 發行量加權股價報酬指數（TWSE MI_INDEX 表內「發行量加權股價報酬指數」列）",
+      "_benchmark_why": "個股用除權息還原總報酬，基準就要用報酬指數；拿還原總報酬去扣價指數是兩種口徑相減。EP40 契約寫 FMTQIK 價指數，本集起改正並明寫欄名，不回改 EP40。",
+      "signals": [
+        {
+          "family": "公開卡面",
+          "stance": "外資 −957 張、投信 +339 張；卡面報酬 +2.8%",
+          "source": "ep44/published-calls.json（已公開卡凍結值）"
+        }
+      ],
+      "invalidation": "發卡時未另列 call-level invalidation；只按既存 q4 profile threshold 判定，不在 2026-08-14 事後補規則。"
     }
   ],
   "observation_only": [],
-  "_scale_note": "沿用 EP42 三項裁定：q2-no-chase@2 兩段尺、② 格停用跌破型 invalidation（本集突破型一律 sustained_n_of_window）、價格原子讀 any_window。跨集比命中率要標尺。",
+  "_scale_note": "2026-08-08 主持人裁定：q2-no-chase@2 的窗內收紅 stage_a 作廢，threshold 一律看期末超額（excess<=0 中、excess>0 失準）；既有 call-level 突破型 invalidation 仍照契約，不在本次同步範圍。跨集比命中率要標尺。",
   "groups": [
     "長榮",
     "華航",
     "奇鋐",
-    "聯亞"
+    "聯亞",
+    "百和",
+    "昇陽半導體",
+    "崇越",
+    "智伸科"
   ]
 }

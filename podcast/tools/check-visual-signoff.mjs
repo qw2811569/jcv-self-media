@@ -2,7 +2,7 @@
 // check-visual-signoff.mjs — 人眼看過的 receipt（R33 §C3）
 //
 // 為什麼機械 gate 不夠：有些東西驗不了——bar 寬度比例「看起來」對不對、
-// kicker 文案「像不像韭菜之聲會講的話」、四張卡滑過去故事連不連貫、
+// kicker 文案「像不像韭菜之聲會講的話」、同系列卡滑過去故事連不連貫、
 // 是不是「靜帳」那個感覺（#F4EEE1/#F0501C、數字是主角）。
 //
 // 但「必須人眼看」不等於「靠人記得看」。receipt 把它變成可查的狀態：
@@ -76,7 +76,7 @@ if (signBy) {
     _what_human_checks: prior._what_human_checks ?? [
       'bar 寬度比例看起來對不對（機械只驗數值，驗不了視覺平衡）',
       'kicker 文案像不像韭菜之聲會講的話',
-      '四張卡滑過去敘事連不連貫',
+      '同系列卡滑過去敘事連不連貫',
       '品牌感：#F4EEE1/#F0501C、數字是主角',
     ],
     episode: epArg.toUpperCase(),

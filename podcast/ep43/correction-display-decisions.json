@@ -1,0 +1,12 @@
+{
+  "schema_version": "correction-display-decisions/v1",
+  "episode": "EP43",
+  "suppressed_corrections": [
+    {
+      "event_id": "3231-exit-2026-07-24-correction",
+      "decided_by": "奎叔",
+      "decided_on": "2026-08-05",
+      "reason": "奎叔原話：「這兩行不用」。更正事實仍留在 holdings-disclosure-ledger.json 的 3231-exit-2026-07-24-correction，只是不印在卡面。"
+    }
+  ]
+}

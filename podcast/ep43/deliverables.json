@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "episode": 43,
+  "slot": "wed",
+  "artifacts": {
+    "draft": "draft.md",
+    "title_and_description": "title-and-description.md",
+    "research": "research.md",
+    "rundown": "rundown.md",
+    "weekly_scorecard": "EP43-每週對帳單-2026-08-04.jpg",
+    "sector_board": "EP43-本週個股強弱榜-2026-08-05.jpg"
+  }
+}

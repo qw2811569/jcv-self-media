@@ -1,0 +1,427 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "weekly-market-events.schema.json",
+  "title": "本週台股大事四週 pilot",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "artifact_stage",
+    "episode",
+    "pilot",
+    "window",
+    "completeness",
+    "planned_release_at",
+    "release_action",
+    "selection_policy",
+    "sources",
+    "selected_events",
+    "excluded_candidates"
+  ],
+  "properties": {
+    "$schema": { "const": "../tools/weekly-market-events.schema.json" },
+    "schema_version": { "const": "weekly-market-events/v1" },
+    "artifact_stage": { "enum": ["draft", "canonical"] },
+    "episode": { "type": "string", "pattern": "^EP[0-9]+$" },
+    "pilot": { "$ref": "#/$defs/pilot" },
+    "window": { "$ref": "#/$defs/window" },
+    "completeness": { "enum": ["full", "partial"] },
+    "planned_release_at": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T12:00:00\\+08:00$"
+    },
+    "release_action": { "enum": ["render", "skip"] },
+    "selection_policy": { "$ref": "#/$defs/selection_policy" },
+    "sources": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/source" }
+    },
+    "selected_events": {
+      "type": "array",
+      "maxItems": 3,
+      "items": { "$ref": "#/$defs/event" }
+    },
+    "excluded_candidates": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/excluded_candidate" }
+    }
+  },
+  "$defs": {
+    "sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "date_label": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["date", "label"],
+      "properties": {
+        "date": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "label": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}\\((Mon|Tue|Wed|Thu|Fri|Sat|Sun)\\)$"
+        }
+      }
+    },
+    "artifact_ref": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "sha256"],
+      "properties": {
+        "path": { "type": "string", "minLength": 1 },
+        "sha256": { "$ref": "#/$defs/sha256" }
+      }
+    },
+    "pilot": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "pilot_id",
+        "week_index",
+        "total_weeks",
+        "timezone",
+        "cadence",
+        "external_scheduler_installed"
+      ],
+      "properties": {
+        "pilot_id": { "const": "weekly-market-events-four-week-pilot-2026-08-14" },
+        "week_index": { "type": "integer", "minimum": 1, "maximum": 4 },
+        "total_weeks": { "const": 4 },
+        "timezone": { "const": "Asia/Taipei" },
+        "cadence": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["weekday", "local_time"],
+          "properties": {
+            "weekday": { "const": "Sunday" },
+            "local_time": { "const": "12:00" }
+          }
+        },
+        "external_scheduler_installed": { "const": false }
+      }
+    },
+    "window": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "start",
+        "end",
+        "start_after_previous_week_close",
+        "end_at_current_week_close",
+        "close_at",
+        "as_of",
+        "late_confirmation_policy"
+      ],
+      "properties": {
+        "start": { "$ref": "#/$defs/date_label" },
+        "end": { "$ref": "#/$defs/date_label" },
+        "start_after_previous_week_close": { "const": true },
+        "end_at_current_week_close": { "const": true },
+        "close_at": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\\+08:00$"
+        },
+        "as_of": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\\+08:00$"
+        },
+        "late_confirmation_policy": { "const": "roll_to_next_week" }
+      }
+    },
+    "selection_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "max_events",
+        "zero_event_action",
+        "status_policy",
+        "source_policy",
+        "same_issuer_cap",
+        "same_category_cap",
+        "forbid_wednesday_actual_copy",
+        "forbid_friday_forward_copy",
+        "podcast_companion_policy",
+        "history_path"
+      ],
+      "properties": {
+        "max_events": { "const": 3 },
+        "zero_event_action": { "const": "skip" },
+        "status_policy": { "const": "confirmed_only" },
+        "source_policy": { "const": "primary_plus_independent_secondary" },
+        "same_issuer_cap": { "const": 1 },
+        "same_category_cap": { "const": 2 },
+        "forbid_wednesday_actual_copy": { "const": true },
+        "forbid_friday_forward_copy": { "const": true },
+        "podcast_companion_policy": { "const": "same_claim_date_number_source_hash" },
+        "history_path": { "const": "weekly-market-events-history.jsonl" }
+      }
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_id",
+        "source_type",
+        "publisher",
+        "domain",
+        "url",
+        "published_at",
+        "published_on",
+        "raw_sha256"
+      ],
+      "properties": {
+        "source_id": { "type": "string", "pattern": "^[A-Za-z0-9._:-]+$" },
+        "source_type": {
+          "enum": ["official", "company_disclosure", "independent_media", "independent_research"]
+        },
+        "publisher": { "type": "string", "minLength": 2 },
+        "domain": { "type": "string", "pattern": "^[A-Za-z0-9.-]+$" },
+        "url": { "type": "string", "pattern": "^https://" },
+        "published_at": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(Z|[+-][0-9]{2}:[0-9]{2})$"
+        },
+        "published_on": { "$ref": "#/$defs/date_label" },
+        "raw_sha256": { "$ref": "#/$defs/sha256" }
+      }
+    },
+    "primary_number": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "required": ["display", "value", "unit", "as_of"],
+      "properties": {
+        "display": { "type": "string", "minLength": 1 },
+        "value": { "type": "number" },
+        "unit": { "type": "string", "minLength": 1 },
+        "as_of": { "$ref": "#/$defs/date_label" }
+      }
+    },
+    "scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "affected_issuer_keys", "evidence", "major_issuer_rank"],
+      "properties": {
+        "kind": { "enum": ["market_wide", "multi_issuer", "major_single_issuer"] },
+        "affected_issuer_keys": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "evidence": { "type": "string", "minLength": 8 },
+        "major_issuer_rank": {
+          "type": ["object", "null"],
+          "additionalProperties": false,
+          "required": ["metric", "rank", "as_of", "source_id"],
+          "properties": {
+            "metric": { "enum": ["taiex_weight", "market_traded_value"] },
+            "rank": { "type": "integer", "minimum": 1, "maximum": 10 },
+            "as_of": { "$ref": "#/$defs/date_label" },
+            "source_id": { "type": "string", "minLength": 1 }
+          }
+        }
+      }
+    },
+    "investor_recalc": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["dimension", "summary"],
+      "properties": {
+        "dimension": { "enum": ["rule", "earnings", "cash_flow", "timing", "supply_demand"] },
+        "summary": { "type": "string", "minLength": 8 }
+      }
+    },
+    "novelty": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["state_version", "prior_state_version", "transition_from", "transition_to"],
+      "properties": {
+        "state_version": { "type": "integer", "minimum": 1 },
+        "prior_state_version": { "type": ["integer", "null"], "minimum": 1 },
+        "transition_from": { "type": "string", "minLength": 1 },
+        "transition_to": { "type": "string", "minLength": 1 }
+      }
+    },
+    "evidence_binding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "primary_source_id",
+        "independent_second_source_id",
+        "supporting_source_ids",
+        "source_set_sha256"
+      ],
+      "properties": {
+        "primary_source_id": { "type": "string", "minLength": 1 },
+        "independent_second_source_id": { "type": "string", "minLength": 1 },
+        "supporting_source_ids": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "source_set_sha256": { "$ref": "#/$defs/sha256" }
+      }
+    },
+    "companion_claim_manifest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "claim_id",
+        "claim_text",
+        "event_date",
+        "primary_number",
+        "source_set_sha256",
+        "claim_integrity_sha256"
+      ],
+      "properties": {
+        "claim_id": { "type": "string", "minLength": 1 },
+        "claim_text": { "type": "string", "minLength": 8 },
+        "event_date": { "$ref": "#/$defs/date_label" },
+        "primary_number": { "$ref": "#/$defs/primary_number" },
+        "source_set_sha256": { "$ref": "#/$defs/sha256" },
+        "claim_integrity_sha256": { "$ref": "#/$defs/sha256" }
+      }
+    },
+    "role_boundary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "mode",
+        "wednesday_actual_copy",
+        "friday_forward_copy",
+        "wednesday_actual_ref",
+        "friday_forward_ref",
+        "finding",
+        "podcast_companion"
+      ],
+      "properties": {
+        "mode": { "enum": ["new_market_event", "podcast_companion"] },
+        "wednesday_actual_copy": { "const": false },
+        "friday_forward_copy": { "const": false },
+        "wednesday_actual_ref": { "$ref": "#/$defs/artifact_ref" },
+        "friday_forward_ref": { "$ref": "#/$defs/artifact_ref" },
+        "finding": { "type": "string", "minLength": 8 },
+        "podcast_companion": {
+          "oneOf": [
+            { "type": "null" },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["badge", "artifact", "claim_manifest"],
+              "properties": {
+                "badge": { "const": "本集重點" },
+                "artifact": { "$ref": "#/$defs/artifact_ref" },
+                "claim_manifest": { "$ref": "#/$defs/companion_claim_manifest" }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "event": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "event_id",
+        "claim_id",
+        "status",
+        "category",
+        "event_date",
+        "confirmed_at",
+        "headline",
+        "new_fact",
+        "investor_recalc",
+        "unknown",
+        "primary_number",
+        "scope",
+        "novelty",
+        "evidence",
+        "claim_integrity_sha256",
+        "selection_rank",
+        "selection_reason",
+        "role_boundary"
+      ],
+      "properties": {
+        "event_id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9._-]+$" },
+        "claim_id": { "type": "string", "pattern": "^[A-Za-z0-9._:-]+$" },
+        "status": { "const": "confirmed" },
+        "category": { "enum": ["market_rule", "policy", "earnings", "cash_flow", "supply_demand", "timing"] },
+        "event_date": { "$ref": "#/$defs/date_label" },
+        "confirmed_at": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(Z|[+-][0-9]{2}:[0-9]{2})$"
+        },
+        "headline": { "type": "string", "minLength": 6, "maxLength": 80 },
+        "new_fact": { "type": "string", "minLength": 8, "maxLength": 300 },
+        "investor_recalc": { "$ref": "#/$defs/investor_recalc" },
+        "unknown": { "type": "string", "minLength": 4, "maxLength": 240 },
+        "primary_number": { "$ref": "#/$defs/primary_number" },
+        "scope": { "$ref": "#/$defs/scope" },
+        "novelty": { "$ref": "#/$defs/novelty" },
+        "evidence": { "$ref": "#/$defs/evidence_binding" },
+        "claim_integrity_sha256": { "$ref": "#/$defs/sha256" },
+        "selection_rank": { "type": "integer", "minimum": 1, "maximum": 3 },
+        "selection_reason": { "type": "string", "minLength": 8 },
+        "role_boundary": { "$ref": "#/$defs/role_boundary" }
+      }
+    },
+    "excluded_candidate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["candidate_id", "status", "headline", "reason_codes"],
+      "properties": {
+        "candidate_id": { "type": "string", "minLength": 1 },
+        "status": { "enum": ["confirmed", "developing", "rumor", "awaiting_release"] },
+        "headline": { "type": "string", "minLength": 1 },
+        "reason_codes": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "not_confirmed",
+              "new_fact_failed",
+              "scope_failed",
+              "payoff_failed",
+              "evidence_failed",
+              "novelty_failed",
+              "overlaps_wednesday_actual",
+              "overlaps_friday_forward",
+              "late_after_window",
+              "capacity",
+              "issuer_cap",
+              "category_cap"
+            ]
+          }
+        }
+      }
+    },
+    "history_row": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "event_id",
+        "state_version",
+        "transition_to",
+        "first_seen_week",
+        "published_at",
+        "artifact_sha256"
+      ],
+      "properties": {
+        "schema_version": { "const": "weekly-market-events-history/v1" },
+        "event_id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9._-]+$" },
+        "state_version": { "type": "integer", "minimum": 1 },
+        "transition_to": { "type": "string", "minLength": 1 },
+        "first_seen_week": { "$ref": "#/$defs/date_label" },
+        "published_at": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(Z|[+-][0-9]{2}:[0-9]{2})$"
+        },
+        "artifact_sha256": { "$ref": "#/$defs/sha256" }
+      }
+    }
+  }
+}

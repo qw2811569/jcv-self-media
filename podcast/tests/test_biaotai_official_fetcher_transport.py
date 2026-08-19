@@ -1,0 +1,200 @@
+#!/usr/bin/env python3
+"""Transport and frozen-as-of tests for the biaotai official fetcher."""
+from __future__ import annotations
+
+from datetime import date
+import importlib.util
+import io
+import json
+import os
+from pathlib import Path
+import ssl
+import subprocess
+import tempfile
+import time
+import unittest
+from unittest import mock
+import urllib.error
+
+
+MODULE_PATH = Path(__file__).resolve().parents[1] / "tools" / "scan_biaotai.py"
+SPEC = importlib.util.spec_from_file_location("scan_biaotai_transport", MODULE_PATH)
+assert SPEC and SPEC.loader
+SCAN = importlib.util.module_from_spec(SPEC)
+SPEC.loader.exec_module(SCAN)
+
+
+class OfficialFetcherTransportTests(unittest.TestCase):
+    def test_certificate_verification_failure_falls_back_to_verified_curl(self) -> None:
+        certificate_error = ssl.SSLCertVerificationError(
+            1, "certificate verify failed: Missing Subject Key Identifier"
+        )
+        completed = subprocess.CompletedProcess(
+            args=[], returncode=0, stdout=b'{"rows":[1]}', stderr=b""
+        )
+        with tempfile.TemporaryDirectory() as temporary:
+            fetcher = SCAN.OfficialFetcher(Path(temporary))
+            with (
+                mock.patch.object(
+                    SCAN.urllib.request,
+                    "urlopen",
+                    side_effect=urllib.error.URLError(certificate_error),
+                ),
+                mock.patch.object(
+                    SCAN.subprocess, "run", return_value=completed
+                ) as curl_run,
+            ):
+                body = fetcher.json(
+                    "fixture", "https://example.test/data", "fixture.json",
+                    validator=lambda payload: self.assertEqual(payload["rows"], [1]),
+                )
+
+            self.assertEqual(body, {"rows": [1]})
+            command = curl_run.call_args.args[0]
+            self.assertEqual(command[0], "curl")
+            for required in (
+                "--fail", "--location", "--silent", "--show-error", "--max-time",
+            ):
+                self.assertIn(required, command)
+            self.assertNotIn("-k", command)
+            self.assertNotIn("--insecure", command)
+            self.assertTrue(curl_run.call_args.kwargs["check"])
+            self.assertEqual(
+                fetcher.sources["fixture.json"]["transport"],
+                "curl_tls_verified",
+            )
+            self.assertRegex(
+                fetcher.sources["fixture.json"]["sha256"], r"^[0-9a-f]{64}$"
+            )
+
+    def test_non_certificate_network_error_never_uses_curl_fallback(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            fetcher = SCAN.OfficialFetcher(Path(temporary))
+            with (
+                mock.patch.object(
+                    SCAN.urllib.request, "urlopen", side_effect=TimeoutError("slow")
+                ) as urlopen,
+                mock.patch.object(SCAN.subprocess, "run") as curl_run,
+                mock.patch.object(SCAN.time, "sleep"),
+            ):
+                with self.assertRaisesRegex(SCAN.DataAbort, "抓取／驗證失敗"):
+                    fetcher.json(
+                        "fixture", "https://example.test/data", "fixture.json"
+                    )
+            self.assertEqual(urlopen.call_count, 4)
+            curl_run.assert_not_called()
+
+    def test_curl_payload_runs_same_validator_and_does_not_cache_failure(self) -> None:
+        certificate_error = ssl.SSLCertVerificationError(
+            1, "certificate verify failed: Missing Subject Key Identifier"
+        )
+        completed = subprocess.CompletedProcess(
+            args=[], returncode=0, stdout=b'{"date":"wrong"}', stderr=b""
+        )
+        with tempfile.TemporaryDirectory() as temporary:
+            cache = Path(temporary)
+            fetcher = SCAN.OfficialFetcher(cache)
+
+            def validator(payload: dict) -> None:
+                if payload.get("date") != "expected":
+                    raise SCAN.DataAbort("wrong as-of")
+
+            with (
+                mock.patch.object(
+                    SCAN.urllib.request,
+                    "urlopen",
+                    side_effect=urllib.error.URLError(certificate_error),
+                ),
+                mock.patch.object(
+                    SCAN.subprocess, "run", return_value=completed
+                ) as curl_run,
+                mock.patch.object(SCAN.time, "sleep"),
+            ):
+                with self.assertRaisesRegex(SCAN.DataAbort, "wrong as-of"):
+                    fetcher.json(
+                        "fixture",
+                        "https://example.test/data",
+                        "fixture.json",
+                        validator=validator,
+                    )
+            self.assertEqual(curl_run.call_count, 4)
+            self.assertFalse((cache / "fixture.json").exists())
+            self.assertNotIn("fixture.json", fetcher.sources)
+
+
+class CompanyProfileAsOfTests(unittest.TestCase):
+    @staticmethod
+    def write_company_caches(cache: Path, *, twse_date: str, tpex_date: str) -> None:
+        (cache / "twse_ind.json").write_text(
+            json.dumps([{
+                "出表日期": twse_date,
+                "公司代號": "1101",
+                "公司簡稱": "台泥",
+                "產業別": "01",
+                "已發行普通股數或TDR原股發行股數": "1000000",
+            }]),
+            encoding="utf-8",
+        )
+        (cache / "tpex_ind.json").write_text(
+            json.dumps([{
+                "Date": tpex_date,
+                "SecuritiesCompanyCode": "1240",
+                "CompanyAbbreviation": "茂生農經",
+                "SecuritiesIndustryCode": "33",
+                "IssueShares": "2000000",
+            }]),
+            encoding="utf-8",
+        )
+        (cache / "twse_newlisting.json").write_text(
+            json.dumps({
+                "fields": ["公司代號", "公司簡稱", "股票上市買賣日期"],
+                "data": [],
+            }),
+            encoding="utf-8",
+        )
+
+    def test_stale_but_exact_as_of_company_cache_is_reused_without_network(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            cache = Path(temporary)
+            self.write_company_caches(
+                cache, twse_date="1150814", tpex_date="1150814"
+            )
+            stale = time.time() - 7 * 24 * 60 * 60
+            for name in ("twse_ind.json", "tpex_ind.json"):
+                os.utime(cache / name, (stale, stale))
+            fetcher = SCAN.OfficialFetcher(cache, refresh=True)
+            recent_payload = json.dumps({
+                "fields": ["公司代號", "公司簡稱", "股票上市買賣日期"],
+                "data": [],
+            }).encode()
+            with mock.patch.object(
+                SCAN.urllib.request,
+                "urlopen",
+                return_value=io.BytesIO(recent_payload),
+            ) as urlopen:
+                companies = SCAN.fetch_company_maps(fetcher, date(2026, 8, 14))
+
+            self.assertIn("1101", companies["上市"])
+            self.assertIn("1240", companies["上櫃"])
+            self.assertEqual(urlopen.call_count, 1)
+            self.assertIn("newlisting", urlopen.call_args.args[0].full_url)
+            self.assertEqual(fetcher.sources["twse_ind.json"]["transport"], "cache")
+            self.assertEqual(fetcher.sources["tpex_ind.json"]["transport"], "cache")
+
+    def test_fresh_wrong_date_company_cache_fails_closed(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            cache = Path(temporary)
+            self.write_company_caches(
+                cache, twse_date="1150815", tpex_date="1150814"
+            )
+            fetcher = SCAN.OfficialFetcher(cache)
+            with mock.patch.object(SCAN.urllib.request, "urlopen") as urlopen:
+                with self.assertRaisesRegex(
+                    SCAN.DataAbort, r"不符 selection as-of 2026-08-14\(Fri\)"
+                ):
+                    SCAN.fetch_company_maps(fetcher, date(2026, 8, 14))
+            urlopen.assert_not_called()
+
+
+if __name__ == "__main__":
+    unittest.main()

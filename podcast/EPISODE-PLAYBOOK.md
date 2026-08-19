@@ -132,7 +132,7 @@ node tools/check-audience-tone.mjs ep<N> --phase brief
 | --- | --- |
 | 稿 | 開場句、收尾句、三段 heading、免責次數與位置。**本檔不抄實際字串**——那些同時是 `voice-profile-奎叔.md §10` 的規範與 `tools/check-ep-deliverables.mjs` 的字串斷言，抄進來等於三份要同步。要知道確切字串就讀那兩處，checker 是最終判準 |
 | 三段骨架 | 週三＝大盤週報／十檔追蹤／持倉；週五＝大盤＋前瞻／開獎＋下週趨勢／持倉（`ep-planning-checklist.md §1`） |
-| 卡角色 | wed 兩張（weekly_scorecard／sector_board）；fri 四張且頁序鎖死 cover→reveal→matrix→ranking（manifest ＋ `card-format-system.md §4.1`） |
+| 卡角色 | wed 兩張（weekly_scorecard／sector_board）；fri 預設 `core4` 四張且頁序鎖死 cover→reveal→matrix→ranking；只有 `card-format-system.md §4.1` 可讀性條件成立且 manifest 明填 `core4_plus_evidence` 時，精確改為 cover→reveal→matrix→evidence→ranking（manifest ＋ checker 共同 fail-closed） |
 | 卡 DNA | 色票六色、字型分工、字距、浮水印字串、封面主標「下週<br>誰先表態？」、footer 口徑（`card-format-system.md §4.5 A–C`、`§4.1`、`§4.6`） |
 | 口徑 | 「本週」＝完整交易週；報酬＝除權息還原總報酬；判定四詞（中／大中／失準／平手；2026-07-31 起第四詞由「未定」改「平手」，歷史卡不追改） |
 | gate 鏈 | 本檔 §5.3／§6.3 的指令序列 |
@@ -305,7 +305,7 @@ node tools/check-audience-tone.mjs ep<N> --phase brief
 | `deliverables.json` | Claude | `§-1(e)` | 無（cp template） | `check-ep-deliverables --slot wed` | 無 |
 | `market-pack.json` | Codex | `§2.1`、`§2.2` | `collect-market-pack.mjs` | `check-market-pack.mjs` → `promote-draft.mjs ep<N> market-pack` | 無 |
 | `sector-board.json` | Codex | `§2.1`、`card-format §4.1` | `collect-sector-board.mjs` | `check-sector-board.mjs` → `promote-draft.mjs ep<N> sector-board` | market-pack |
-| `return-basis.config.json` | Codex | `§2.2.2`、`§2.2.3` | 無（宣告 scan 路徑與 footer 字串） | 週三集缺這檔 `check-all` 直接判 FAIL | 有 scan 輸出 |
+| `return-basis.config.json` | Codex | `§2.2.2`、`§2.2.3` | 無（同集只有一窗可沿用 legacy `scan/footer`；同時有對帳單窗與族群榜窗時用 `checks[]`，每項以 role 分開宣告 scan/footer） | 週三集缺檔、`checks[]` 空陣列或任一項缺 scan/footer，`check-all` 直接判 FAIL | 各窗 scan 輸出 |
 | `card-render-receipt.json` | Codex | `card-format §4.5 E` | 無 | `check-card-source-alignment.mjs ep<N> --record` 產、不帶 `--record` 驗 | 卡 PNG/JPG 已 render |
 | `visual-signoff.json` | 奎叔／Claude | `handoff-gate.md D 區` | 無 | `check-visual-signoff.mjs ep<N> --sign <人>` | receipt 已產（重 render 會失效要重簽） |
 | `recording-binding.json` | Codex | 無 | 音檔 | `node tools/bind-recording.mjs ep<N> --audio <mp3> --by <人>`，之後 `--verify` | 錄音完成 |
@@ -451,20 +451,21 @@ Preflight(P1-P6) ─► deliverables.json
 
 ---
 
-#### F7 · `ep<N>/下週族群風向/` 四張輪播卡
+#### F7 · `ep<N>/下週族群風向/` 輪播卡（預設四張；受限 evidence variant 五張）
 
-manifest 一件、四個角色，**角色不可消失、頁序鎖死**。
+manifest 一件。預設四個角色；若 ranking 的必要證據在 LOCK 下實測不可讀，依 `card-format-system.md §4.1` 明填 `core4_plus_evidence`，則精確使用五個角色。兩種 variant 都是**角色不可消失、未知角色不可混入、頁序鎖死**。
 
 | 角色 | 檔名樣式 | 內容分界 |
 | --- | --- | --- |
 | `cover` | `EP<N>-下週族群風向-01-封面.png` | 主標鎖死、kicker 半鎖公式 |
 | `reveal` | `...-02-上週開獎.png` | 一列一檔、`data-call-count`＝1 |
 | `matrix` | `...-03-籌碼矩陣.png` | 純回顧（policy=quadrants-v2 起），禁個股級前瞻語 |
-| `ranking` | `...-04-排行.png` | 四象限，**唯一計分母體** |
+| `evidence` | `...-04-逐檔證據.png` | 僅 `core4_plus_evidence`；supporting-only／non-scoring；24px 正文、20px 註記；代號集合須與 ranking ①②完全相等 |
+| `ranking` | `core4: ...-04-排行.png`；`core4_plus_evidence: ...-05-排行.png` | 四象限，**唯一計分母體**；深色收尾 |
 
-- **誰產**：Codex（HTML 改寫＋`shot.mjs` render＋Playwright 斷言）→ Qwen（卡面文案 hostile ＋ 縮圖可讀性）→ Claude（四象限歸格裁決）→ 奎叔視覺簽核。
+- **誰產**：Codex（HTML 改寫＋`shot.mjs` render＋Playwright 斷言）→ Qwen（卡面文案 hostile ＋ 縮圖可讀性）→ Claude（四象限歸格裁決）→ 奎叔視覺簽核。`core4_plus_evidence` 仍只由 ranking 形成 forecast register；evidence 不得擴張母體。
 - **讀哪節**：`card-format-system.md §4.1`（整節必讀：鎖死項／每集變／kicker 公式／卡④四象限 LOCK／開獎頁 LOCK／排行頁組織原則／絕對日期規則）、`§4.5 A–G`、`§H`；`ep-planning-checklist.md §2.2.6`（卡③④分工、v2 禁詞、pp 禁令、footer 反洩）。
-- **抓什麼資料**：`biaotai-scan.json`（榜單與 pill status）＋ `scoring-population.json`（開獎 strip）。**卡面每個數字都是人從 JSON 抄進 HTML，無 generator**（見 §8.3），逐格對數字是 Codex 的明確工作項。
+- **抓什麼資料**：`biaotai-scan.json`（榜單與 pill status）＋ `verdicts.computed.json`（開獎 verdict／strip）＋ `scoring-population.json`（其餘開獎 metadata）。卡面數字必由 `shot.mjs` 從 canonical artifact 生成，不得手抄；evidence 與 ranking summary 必共用同一份 source array。
 - **過哪個 gate**：
   ```bash
   node ep<N>/下週族群風向/shot.mjs                      # render＋episode-local 斷言（浮水印/角色/分數/總數/禁「手」比喻/全名/footer 反洩）
@@ -487,7 +488,7 @@ manifest 一件、四個角色，**角色不可消失、頁序鎖死**。
 | `definition-lock.json` | Claude（三方具名 locked_by） | `§2.2.6`、SOP step 1 | cp `tools/definition-lock.template.json`；codes[] 逐檔列代號 | `node tools/check-definition-lock.mjs ep<N>` | Preflight 完成 |
 | `scoring-population.json` | Codex 填（逐檔 evidence）／Claude 裁 verdict | `§2.2.6` | `ep<N-2>/published-calls.json` ＋ N−2 逐字稿（ASR 原檔優先，諧音變體要人工通讀並記時間碼） | `node tools/check-scoring-population.mjs ep<N>/scoring-population.json` | definition-lock PASS |
 | `forecast-contracts.json` | Claude（判準）／Codex（欄位） | `§2.2.6` | 無新資料；profile 選 `q2-high-hold@1` / `q3-flow-out@1` / `q4-divergence-avoid@1` | `node tools/check-forecast-contracts.mjs ep<N>` | published-calls 已 freeze |
-| `published-calls.json` | Codex 跑 freeze | `§2.2.6` | 卡 HTML/PNG | `node tools/freeze-published-calls.mjs ep<N>` → `node tools/verify-published-calls.mjs ep<N>` | 四卡 render 定版 |
+| `published-calls.json` | Codex 跑 freeze | `§2.2.6` | 卡 HTML/PNG | `node tools/freeze-published-calls.mjs ep<N>` → `node tools/verify-published-calls.mjs ep<N>` | 輪播卡 render 定版 |
 | `card-render-receipt.json` / `visual-signoff.json` | Codex / 奎叔 | `card-format §4.5 E`、`handoff-gate D` | 無 | `check-card-source-alignment --record` / `check-visual-signoff --sign` | 卡 PNG 已 render |
 | `review/error-ledger.jsonl` | 三方各記（非主持人單方） | `§2.2.5` | 失準／翻轉 call 的 primary_type | `node tools/review-error-ledger.mjs`（report-only、恆 exit 0） | 開獎判定完成 |
 | `recording-binding.json` | Codex | 無 | 音檔 | `bind-recording.mjs ep<N> --audio <mp3>` → `--verify` | 錄音完成 |
@@ -519,7 +520,7 @@ T 日 15:01 自動觸發 run-slot（兩線並行，needs 都是 []）
         │
         ─► 錄音 ─► bind-recording
         │
-        ─► 四卡 HTML ─► shot.mjs render ─► lint --profile card ─► check-card-qa
+        ─► 輪播卡 HTML（core4／evidence variant）─► shot.mjs render ─► lint --profile card ─► check-card-qa
                      ─► freeze-published-calls ─► verify-published-calls
                      ─► forecast-contracts.json ─► check-forecast-contracts
                      ─► check-card-source-alignment --record ─► check-visual-signoff --sign
@@ -532,6 +533,31 @@ T 日 15:01 自動觸發 run-slot（兩線並行，needs 都是 []）
 
 **可並行**：開獎線與新榜線完全獨立（不同資料源、不同窗），是週五唯一真正的並行機會。
 **必須序列**：definition-lock → scoring-population（母體定義先於判定）；render → freeze → mark-published（蓋章後 append-only，連 `--force` 都不能覆寫）；freeze → forecast-contracts（契約要對母體做 exact equality）。
+
+### 6.4 四週「本週台股大事」pilot（獨立 companion，不改週五 core4）
+
+這條線不屬於 F1–F7，也不進《下週誰先表態》的 manifest、四象限或計分母體。它只在週五資料與 Podcast 定版後準備，pilot 固定規劃週日 12:00（Asia/Taipei）；**目前只落流程契約，沒有安裝 launchd／cron／任何外部排程**。
+
+唯一 artifact 名稱是 `weekly-market-events.*`；禁止使用 `weekly-events.*`，避免撞到 `collect-weekly-scorecard.mjs` 已存在的 `weekly-scorecard-<date>-weekly-events.json` 公司行動輸出。
+
+```bash
+cp tools/weekly-market-events.template.json ep<N>/weekly-market-events.draft.json
+# 填完事件窗、來源 manifest、0–3 件入選與排除原因；本工具不抓資料
+node tools/check-weekly-market-events.mjs ep<N>/weekly-market-events.draft.json --expect-stage draft \
+  --history weekly-market-events-history.jsonl
+
+# draft PASS 後才複製，將 artifact_stage 改成 canonical，再驗一次
+cp ep<N>/weekly-market-events.draft.json ep<N>/weekly-market-events.json
+node tools/check-weekly-market-events.mjs ep<N>/weekly-market-events.json --expect-stage canonical \
+  --history weekly-market-events-history.jsonl
+```
+
+Pilot 第 1 週尚無 history 時可省略 `--history`；第 2–4 週缺該參數會直接 FAIL。
+
+- 0 件時 `release_action=skip`，不 render、不發「本週無大事」空卡；1–3 件才進後續卡片製作與主持人視覺確認。
+- checker 以 `tools/weekly-market-events.schema.json` fail-closed 驗 confirmed-only、primary＋獨立 second source、完整日期與星期、scope／payoff／novelty、同 issuer／category 容量、週三 actual／週五 forward 的 hash-bound role boundary。
+- Podcast 同源再製只可用 `mode=podcast_companion`，卡面 badge 固定「本集重點」；`claim/date/primary_number/source_set` 與 current Podcast artifact hash 必須逐值一致，不得加新因果、預測或推薦。
+- `weekly-market-events-history.jsonl` 只在實際發布後 append `schema.$defs.history_row`；同一 `event_id＋state_version` 不得再次入選。四週只評估供給、overlap 淘汰率、製作工時、首輪視覺通過率、收藏與分享，不用點閱率回頭放寬 selection gates。
 
 ---
 
@@ -607,8 +633,8 @@ T 日 15:01 自動觸發 run-slot（兩線並行，needs 都是 []）
 ### 8.2 `check-card-qa` 的靜默逃生口
 只在「該集目錄下找得到 `.html`」且集號 ≥40 才跑；卡在別處 render、只把 PNG 搬進 `ep<N>/`，整條視覺 QA 靜默跳過卻報綠。→ **卡的 HTML 一律留在 `ep<N>/` 內**。
 
-### 8.3 週五四卡沒有 generator
-`gen-sector-card` / `gen-weekly-scorecard` 只服務週三。四卡 HTML 手寫，`check-card-source-alignment` 只綁 hash 不比對數值，**抄錯數字沒有任何 gate 會抓**。→ 逐格對數字是 F7 的明確工作項（Codex 產、Qwen 複核，兩人各自對一次）。
+### 8.3 週五輪播卡沒有通用 generator
+`gen-sector-card` / `gen-weekly-scorecard` 只服務週三。週五輪播 HTML 由 episode-local renderer 產，`check-card-source-alignment` 只綁 hash 不比對數值，**抄錯數字沒有任何 gate 會抓**。→ 逐格對數字是 F7 的明確工作項；`core4_plus_evidence` 另由 renderer 與 freeze gate 驗 evidence／ranking 代號 exact parity。
 
 ### 8.4 週五不產 market-pack
 週五第一段大盤數字目前仍是人工抄進 `research.md`，`check-all` 會印「大盤 pack（尚未接上）✅」。→ 週五大盤數字由 Codex 附 source＋as-of 表，Qwen 交叉重算一次，兩人數字不一致就停。
@@ -630,6 +656,9 @@ T 日 15:01 自動觸發 run-slot（兩線並行，needs 都是 []）
 
 ### 8.10 全市場掃描樣板腳本已消失
 `§2.1` 指的 `.tmp/ep39-overnight-dump/fullmarket-weekly-scan.mjs` 不在 git。→ 「領軍／最強」斷言的掃描目前每集重寫。**待收進 `tools/`**；在那之前，掃描腳本與 TOP N 名冊一律落檔在 `ep<N>/` 供反查。
+
+### 8.11 卡 QA 逐角色 scope 與族群榜交易日標題
+EP43 起 `card-qa.config.json` 可用 `scopes.<deliverable-role>` 逐 HTML 套斷言；角色一律從 `deliverables.json` 解析 companion HTML，不靠檔名關鍵字。進入 scopes 模式後，未涵蓋 HTML 是 FAIL。舊集沒有 scopes 時保留整集共用語意並明印 legacy。族群榜標題的「N 天」由 `sector-board.window.session_dates` 推導；collector 先綁同集 `market-pack.json` 的 session_dates，renderer 寫中文天數，card QA 再獨立反查。
 
 ---
 

@@ -11,6 +11,7 @@ import {
   findLedgerTail,
   readArtifactState,
   runSlotShell,
+  writeBiaotaiFinalizationMarker,
 } from './run-slot.mjs'
 import { nextSteps } from './lib/slot-steps.mjs'
 
@@ -75,11 +76,109 @@ if (tool === 'collect-market-pack.mjs') {
 }
 `
 
+const FAKE_FRIDAY_SCAN_SOURCE = String.raw`#!/usr/bin/env python3
+import json
+import pathlib
+import sys
+
+args = sys.argv[1:]
+def value(flag):
+    return args[args.index(flag) + 1]
+
+episode = value('--episode')
+episode_dir = pathlib.Path(episode)
+episode_dir.mkdir(parents=True, exist_ok=True)
+with pathlib.Path('scan-args.jsonl').open('a', encoding='utf-8') as handle:
+    handle.write(json.dumps(args, ensure_ascii=False) + '\n')
+
+receipt_flag = '--selection-preflight'
+if receipt_flag not in args:
+    if '--no-history-write' not in args or '--no-policy-ledger-write' not in args:
+        raise SystemExit(11)
+    embedded = {
+        'contract_version': 'selected-prefix-preflight-v1',
+        'gate': 'PENDING',
+        'as_of_date': value('--week-end'),
+        'end_date_exclusive': '2026-08-15',
+    }
+    is_final = False
+else:
+    if '--no-history-write' in args or '--no-policy-ledger-write' in args:
+        raise SystemExit(12)
+    receipt = json.loads(pathlib.Path(value(receipt_flag)).read_text(encoding='utf-8'))
+    if receipt.get('gate') != 'PASS':
+        raise SystemExit(13)
+    embedded = receipt
+    is_final = True
+
+(episode_dir / 'biaotai-scan.json').write_text(
+    json.dumps({
+        'metadata': {
+            'episode': int(episode.removeprefix('ep')),
+            'week_start': value('--week-start') + '(Mon)',
+            'selection_week_end': value('--week-end'),
+            'price_start': value('--price-start') + '(Fri)',
+        },
+        'selection_preflight': embedded,
+    }, ensure_ascii=False) + '\n',
+    encoding='utf-8',
+)
+if is_final:
+    if pathlib.Path('fail-final-after-pass-scan').exists():
+        raise SystemExit(14)
+    pathlib.Path('history-write.log').write_text('final-only\n', encoding='utf-8')
+    pathlib.Path('ledger-write.log').write_text('final-only\n', encoding='utf-8')
+`
+
+const FAKE_FRIDAY_PREFLIGHT_SOURCE = String.raw`#!/usr/bin/env node
+import fs from 'node:fs'
+
+const args = process.argv.slice(2)
+const value = (flag) => args[args.indexOf(flag) + 1]
+const scan = JSON.parse(fs.readFileSync(value('--scan'), 'utf8'))
+if (scan.selection_preflight?.gate !== 'PENDING') process.exit(21)
+if (value('--selection-slot-date') !== '2026-08-14') process.exit(22)
+fs.appendFileSync('spawn.log', 'preflight-new-call.mjs\n')
+fs.writeFileSync('ep46/selection-first-pass.json', JSON.stringify(scan) + '\n')
+fs.writeFileSync(value('--output'), JSON.stringify({
+  contract_version: 'selected-prefix-preflight-v1',
+  gate: 'PASS',
+  as_of_date: '2026-08-14',
+  end_date_exclusive: '2026-08-15',
+}) + '\n')
+`
+
+const FAKE_FRIDAY_TOOL_SOURCE = String.raw`#!/usr/bin/env node
+import fs from 'node:fs'
+import path from 'node:path'
+
+const tool = path.basename(process.argv[1])
+const args = process.argv.slice(2)
+const episode = args.find((arg) => /^ep\d+$/.test(arg)) ?? 'ep46'
+fs.mkdirSync(episode, { recursive: true })
+fs.appendFileSync('spawn.log', tool + '\n')
+if (tool === 'collect-reveal-daily.mjs') {
+  fs.writeFileSync(path.join(episode, 'reveal-daily.json'), '{}\n')
+} else if (tool === 'compute-verdicts.mjs') {
+  fs.writeFileSync(path.join(episode, 'verdicts.computed.json'), '{}\n')
+} else if (tool === 'check-scoring-population.mjs') {
+  if (!fs.existsSync(args[0]) || !fs.existsSync(path.join(episode, 'verdicts.computed.json'))) process.exit(31)
+} else if (tool === 'check-biaotai-scan-capability.mjs' || tool === 'check-ma20-coverage.mjs') {
+  const scan = JSON.parse(fs.readFileSync(path.join(episode, 'biaotai-scan.json'), 'utf8'))
+  if (scan.selection_preflight?.gate !== 'PASS') process.exit(32)
+}
+`
+
 function makeFakePodcast(t, { ledgerEpisode = 40 } = {}) {
   const podcastDir = fs.mkdtempSync(path.join(os.tmpdir(), 'run-slot-spawn-'))
   t.after(() => fs.rmSync(podcastDir, { recursive: true, force: true }))
   const toolsDir = path.join(podcastDir, 'tools')
   fs.mkdirSync(toolsDir)
+  fs.copyFileSync(path.join(import.meta.dirname, 'episode-types.json'), path.join(toolsDir, 'episode-types.json'))
+  fs.copyFileSync(
+    path.join(import.meta.dirname, '..', 'episode-registry.json'),
+    path.join(podcastDir, 'episode-registry.json'),
+  )
   for (const name of [
     'collect-market-pack.mjs',
     'check-market-pack.mjs',
@@ -92,19 +191,27 @@ function makeFakePodcast(t, { ledgerEpisode = 40 } = {}) {
   ]) {
     fs.writeFileSync(path.join(toolsDir, name), FAKE_TOOL_SOURCE)
   }
-  const checklistPath = path.join(podcastDir, 'ep-planning-checklist.md')
-  fs.writeFileSync(
-    checklistPath,
-    [
-      '# checklist',
-      '## 3. 主題 Ledger（每集錄完 append 一行，防重講）',
-      '| EP | 日期 | 主題 |',
-      '|---|---|---|',
-      `| EP${ledgerEpisode} | 7/24(五) | fixture |`,
-      '## 4. next',
-    ].join('\n')
-  )
-  return { checklistPath, podcastDir }
+  return { podcastDir }
+}
+
+function makeFakeFridayPodcast(t) {
+  const fixture = makeFakePodcast(t)
+  const toolsDir = path.join(fixture.podcastDir, 'tools')
+  fs.writeFileSync(path.join(toolsDir, 'scan_biaotai.py'), FAKE_FRIDAY_SCAN_SOURCE)
+  fs.writeFileSync(path.join(toolsDir, 'preflight-new-call.mjs'), FAKE_FRIDAY_PREFLIGHT_SOURCE)
+  for (const name of [
+    'collect-reveal-daily.mjs',
+    'compute-verdicts.mjs',
+    'check-scoring-population.mjs',
+    'check-biaotai-scan-capability.mjs',
+    'check-ma20-coverage.mjs',
+  ]) {
+    fs.writeFileSync(path.join(toolsDir, name), FAKE_FRIDAY_TOOL_SOURCE)
+  }
+  const episodeDir = path.join(fixture.podcastDir, 'ep46')
+  fs.mkdirSync(episodeDir)
+  fs.writeFileSync(path.join(episodeDir, 'scoring-population.json'), '{}\n')
+  return fixture
 }
 
 const quietStream = { write() {} }
@@ -216,15 +323,218 @@ test('Slice 3：每個 logical step 建出 playbook 指令，集號一律 ep<N>'
     command('gen-weekly-scorecard.mjs', '--episode', 'ep41'),
     command('verify-weekly-scorecard.mjs', '--episode', 'ep41'),
   ])
+  assert.deepEqual(buildCommands('scan-biaotai', params), [
+    {
+      file: 'python3',
+      args: [
+        'tools/scan_biaotai.py',
+        '--episode', 'ep41',
+        '--week-start', '2026-07-27',
+        '--week-end', '2026-07-29',
+        '--price-start', '2026-07-24',
+        '--no-history-write',
+        '--no-policy-ledger-write',
+      ],
+      failureGate: 'scan-biaotai-first',
+    },
+    {
+      ...command(
+        'preflight-new-call.mjs',
+        '--scan', 'ep41/biaotai-scan.json',
+        '--output', 'ep41/selection-preflight.json',
+        '--selection-slot-date', '2026-07-29',
+      ),
+      failureGate: 'selected-prefix-preflight',
+    },
+    {
+      file: 'python3',
+      args: [
+        'tools/scan_biaotai.py',
+        '--episode', 'ep41',
+        '--week-start', '2026-07-27',
+        '--week-end', '2026-07-29',
+        '--price-start', '2026-07-24',
+        '--selection-preflight', 'ep41/selection-preflight.json',
+      ],
+      failureGate: 'scan-biaotai-final',
+    },
+  ])
+})
+
+test('PENDING/FAIL/壞 JSON scan 都不得跳過三步 preflight；只有 PASS 才進 checker', (t) => {
+  const podcastDir = fs.mkdtempSync(path.join(os.tmpdir(), 'run-slot-biaotai-state-'))
+  t.after(() => fs.rmSync(podcastDir, { recursive: true, force: true }))
+  const episodeDir = path.join(podcastDir, 'ep46')
+  fs.mkdirSync(episodeDir)
+  const scanPath = path.join(episodeDir, 'biaotai-scan.json')
+
+  for (const gate of ['PENDING', 'FAIL']) {
+    fs.writeFileSync(scanPath, `${JSON.stringify({ selection_preflight: { gate } })}\n`)
+    assert.equal(readArtifactState(podcastDir, 'ep46').biaotaiScan, 'absent')
+  }
+  fs.writeFileSync(scanPath, '{bad json\n')
+  assert.equal(readArtifactState(podcastDir, 'ep46').biaotaiScan, 'absent')
+
+  const receipt = {
+    contract_version: 'selected-prefix-preflight-v1',
+    gate: 'PASS',
+    as_of_date: '2026-08-14',
+    end_date_exclusive: '2026-08-15',
+  }
+  fs.writeFileSync(
+    scanPath,
+    `${JSON.stringify({
+      metadata: {
+        episode: 46,
+        week_start: '2026-08-10(Mon)',
+        selection_week_end: '2026-08-14',
+        price_start: '2026-08-07(Fri)',
+      },
+      selection_preflight: receipt,
+    })}\n`,
+  )
+  assert.equal(readArtifactState(podcastDir, 'ep46').biaotaiScan, 'absent', '缺 receipt 不得進 checker')
+  fs.writeFileSync(
+    path.join(episodeDir, 'selection-preflight.json'),
+    `${JSON.stringify(receipt)}\n`,
+  )
+  assert.equal(
+    readArtifactState(podcastDir, 'ep46').biaotaiScan,
+    'absent',
+    '沒有 final-pass completion marker 仍不得進 checker',
+  )
+  writeBiaotaiFinalizationMarker({
+    podcastDir,
+    episodeArg: 'ep46',
+    weekStart: '2026-08-10',
+    selectionWeekEnd: '2026-08-14',
+    priceStart: '2026-08-07',
+  })
+  assert.equal(readArtifactState(podcastDir, 'ep46').biaotaiScan, 'draft')
+  assert.equal(
+    readArtifactState(podcastDir, 'ep46', {}, { end: '2026-08-15' }).biaotaiScan,
+    'absent',
+    '舊週 PASS receipt 不得套到新 --end',
+  )
+  assert.equal(
+    readArtifactState(podcastDir, 'ep46', {}, {
+      week: '2026-08-11', end: '2026-08-14', baseline: '2026-08-06',
+    }).biaotaiScan,
+    'absent',
+    '同 end 改 week-start/price-start 也不得沿用',
+  )
+  assert.equal(
+    readArtifactState(podcastDir, 'ep46', { 'check-ma20-coverage': 'pass' }).biaotaiScan,
+    'canonical',
+  )
+
+  fs.writeFileSync(
+    path.join(episodeDir, 'selection-preflight.json'),
+    `${JSON.stringify({ ...receipt, as_of_date: '2026-08-13' })}\n`,
+  )
+  assert.equal(
+    readArtifactState(podcastDir, 'ep46', { 'check-ma20-coverage': 'pass' }).biaotaiScan,
+    'absent',
+    'receipt 與 embedded 不同不得沿用既有 gate pass',
+  )
+})
+
+test('prospective issuance 漏 union freeze fail-closed；A1 UNKNOWN 仍可讓 A2 live 進 checker', (t) => {
+  const podcastDir = fs.mkdtempSync(path.join(os.tmpdir(), 'run-slot-union-freeze-'))
+  t.after(() => fs.rmSync(podcastDir, { recursive: true, force: true }))
+  const episodeDir = path.join(podcastDir, 'ep48')
+  fs.mkdirSync(episodeDir)
+  const proof = 'a'.repeat(64)
+  const roster = (ids, gate = 'PASS') => ({
+    ranked_stock_ids: ids,
+    actual_selected_stock_ids: gate === 'PASS' ? ids.slice(0, 2) : ids.slice(0, 1),
+    source_proof_sha256: proof,
+  })
+  const experiment = {
+    contract_version: 'selected-prefix-union-preflight-v1',
+    experiment_id: 'q1-a2-live-vs-a1-shadow',
+    phase: 'FROZEN',
+    required_for_paired_evaluation: true,
+    experiment_snapshot_sha256: 'b'.repeat(64),
+    issuance_contract_sha256: 'c'.repeat(64),
+    gate_a2: 'PASS',
+    gate_a1: 'FAIL',
+    paired_admissible: false,
+    paired_inadmissible_reason: 'a1_prefix_incomplete',
+    shared_source_proof_sha256: proof,
+    rosters: {
+      a2_live: roster(['1001', '1002']),
+      a1_shadow: roster(['1002', '1001'], 'FAIL'),
+    },
+  }
+  const receipt = {
+    contract_version: 'selected-prefix-preflight-v1',
+    gate: 'PASS',
+    selection_slot_date: '2026-08-28',
+    market_as_of_date: '2026-08-28',
+    as_of_date: '2026-08-28',
+    end_date_exclusive: '2026-08-29',
+  }
+  const scan = {
+    metadata: {
+      episode: 48,
+      week_start: '2026-08-24(Mon)',
+      selection_week_end: '2026-08-28',
+      selection_slot_date: '2026-08-28',
+      market_as_of_date: '2026-08-28',
+      price_start: '2026-08-21(Fri)',
+    },
+    selection_policy: { adoption: { owner_override_episode: 46 } },
+    episode_contract: { slot_type: 'fri' },
+    selection_preflight: receipt,
+  }
+  const scanPath = path.join(episodeDir, 'biaotai-scan.json')
+  const receiptPath = path.join(episodeDir, 'selection-preflight.json')
+  fs.writeFileSync(scanPath, `${JSON.stringify(scan)}\n`)
+  fs.writeFileSync(receiptPath, `${JSON.stringify(receipt)}\n`)
+  fs.writeFileSync(
+    path.join(episodeDir, 'selection-first-pass.json'),
+    `${JSON.stringify({ fixture: 'immutable-first-pass' })}\n`,
+  )
+  writeBiaotaiFinalizationMarker({
+    podcastDir,
+    episodeArg: 'ep48',
+    weekStart: '2026-08-24',
+    selectionWeekEnd: '2026-08-28',
+    priceStart: '2026-08-21',
+  })
+  assert.equal(
+    readArtifactState(podcastDir, 'ep48').biaotaiScan,
+    'absent',
+    '錯過 issuance union freeze 不得被 completion marker 洗成完成',
+  )
+
+  receipt.selection_experiment = experiment
+  scan.selection_preflight = receipt
+  scan.selection_experiment = experiment
+  fs.writeFileSync(scanPath, `${JSON.stringify(scan)}\n`)
+  fs.writeFileSync(receiptPath, `${JSON.stringify(receipt)}\n`)
+  writeBiaotaiFinalizationMarker({
+    podcastDir,
+    episodeArg: 'ep48',
+    weekStart: '2026-08-24',
+    selectionWeekEnd: '2026-08-28',
+    priceStart: '2026-08-21',
+  })
+  assert.equal(
+    readArtifactState(podcastDir, 'ep48').biaotaiScan,
+    'draft',
+    'shadow FAIL 只使 paired invalid，不得擋 live A2 進 checker',
+  )
 })
 
 // 這片測的是薄殼的 public seam，不 mock child_process：同名假工具真的由 OS spawn，
 // 但只在 mkdtemp 內寫 fixture artifact，完全不碰 collect 的外部資料源。
 test('Slice 4：真 spawn 後逐步回讀 artifact，跑完整條 §5.3 producer DAG', (t) => {
-  const { checklistPath, podcastDir } = makeFakePodcast(t)
+  const { podcastDir } = makeFakePodcast(t)
   const result = runSlotShell({
     podcastDir,
-    checklistPath,
+    episodeArg: 'ep41',
     week: '2026-07-27',
     baseline: '2026-07-24',
     end: '2026-07-29',
@@ -234,9 +544,8 @@ test('Slice 4：真 spawn 後逐步回讀 artifact，跑完整條 §5.3 producer
 
   assert.equal(result.episodeArg, 'ep41')
   assert.equal(result.slotType, 'wed')
-  assert.equal(result.status, 'WAITING_FOR_INPUT')
+  assert.equal(result.status, 'REVIEW_REQUIRED')
   assert.deepEqual(result.state, {
-    slot: 'wed',
     marketPack: 'canonical',
     sectorBoard: 'canonical',
     weeklyScorecard: 'canonical',
@@ -258,12 +567,25 @@ test('Slice 4：真 spawn 後逐步回讀 artifact，跑完整條 §5.3 producer
       'promote-draft.mjs',
     ]
   )
+  const receipt = JSON.parse(
+    fs.readFileSync(path.join(podcastDir, 'ep41', 'production-run-receipt.json'), 'utf8'),
+  )
+  assert.equal(receipt.schema_version, 'production-run-receipt/v1')
+  assert.equal(receipt.episode, 'ep41')
+  assert.equal(receipt.slot_type, 'wed')
+  assert.equal(receipt.disposition, 'REVIEW_REQUIRED')
+  assert.equal(receipt.runner.path, 'tools/run-slot.mjs')
+  assert.match(receipt.runner.sha256, /^[a-f0-9]{64}$/)
+  assert.deepEqual(receipt.artifacts.map((artifact) => artifact.id), [
+    'marketPack', 'sectorBoard', 'weeklyScorecard',
+  ])
+  assert.ok(receipt.artifacts.every((artifact) => artifact.state === 'canonical'))
 })
 
 // §5.3 明定 A/B 是獨立支線；market gate 紅只能卡 market→sector，
 // 不得讓 scorecard 一起餓死。非零 exit 是薄殼唯一可用的 gate failure 訊號。
 test('Slice 5：子行程非零即 fail-closed 該線，獨立 scorecard 仍跑完', (t) => {
-  const { checklistPath, podcastDir } = makeFakePodcast(t)
+  const { podcastDir } = makeFakePodcast(t)
   fs.writeFileSync(
     path.join(podcastDir, 'tools/check-market-pack.mjs'),
     [
@@ -275,7 +597,7 @@ test('Slice 5：子行程非零即 fail-closed 該線，獨立 scorecard 仍跑�
 
   const result = runSlotShell({
     podcastDir,
-    checklistPath,
+    episodeArg: 'ep41',
     week: '2026-07-27',
     baseline: '2026-07-24',
     end: '2026-07-29',
@@ -286,7 +608,6 @@ test('Slice 5：子行程非零即 fail-closed 該線，獨立 scorecard 仍跑�
   assert.equal(result.status, 'BLOCKED')
   assert.equal(result.gateResults['check-market-pack'], 'fail')
   assert.deepEqual(result.state, {
-    slot: 'wed',
     marketPack: 'draft',
     sectorBoard: 'absent',
     weeklyScorecard: 'canonical',
@@ -304,16 +625,21 @@ test('Slice 5：子行程非零即 fail-closed 該線，獨立 scorecard 仍跑�
       'verify-weekly-scorecard.mjs',
     ]
   )
+  const receipt = JSON.parse(
+    fs.readFileSync(path.join(podcastDir, 'ep41', 'production-run-receipt.json'), 'utf8'),
+  )
+  assert.equal(receipt.disposition, 'BLOCKED')
+  assert.equal(receipt.artifacts.find((artifact) => artifact.id === 'marketPack').state, 'draft')
 })
 
 // dry-run 的命令序仍由 runSlot/nextSteps 產生；薄殼只模擬每支 producer
 // 成功後的 artifact 狀態，不能另抄一份 DAG。
 test('Slice 6：--dry-run 列完整命令但零 spawn、零 artifact 寫入', (t) => {
-  const { checklistPath, podcastDir } = makeFakePodcast(t)
+  const { podcastDir } = makeFakePodcast(t)
   const captured = captureStream()
   const result = runSlotShell({
     podcastDir,
-    checklistPath,
+    episodeArg: 'ep41',
     week: '2026-07-27',
     baseline: '2026-07-24',
     end: '2026-07-29',
@@ -345,7 +671,7 @@ test('Slice 6：--dry-run 列完整命令但零 spawn、零 artifact 寫入', (t
 // 將它翻成 WAITING_FOR_INPUT。resume 時已有卡檔就只重跑 read-only verify，
 // 不重 render，避免讓既有視覺簽核失效。
 test('Slice 7：resume 只補 verify，終態由薄殼翻成 WAITING_FOR_INPUT', (t) => {
-  const { checklistPath, podcastDir } = makeFakePodcast(t)
+  const { podcastDir } = makeFakePodcast(t)
   const episodeDir = path.join(podcastDir, 'ep41')
   fs.mkdirSync(episodeDir)
   for (const [name, body] of [
@@ -368,12 +694,12 @@ test('Slice 7：resume 只補 verify，終態由薄殼翻成 WAITING_FOR_INPUT',
 
   const result = runSlotShell({
     podcastDir,
-    checklistPath,
+    episodeArg: 'ep41',
     stdout: quietStream,
     stderr: quietStream,
   })
 
-  assert.equal(result.status, 'WAITING_FOR_INPUT')
+  assert.equal(result.status, 'REVIEW_REQUIRED')
   assert.deepEqual(result.ran, ['verify-weekly-scorecard'])
   assert.equal(
     fs.readFileSync(path.join(podcastDir, 'spawn.log'), 'utf8').trim(),
@@ -384,13 +710,13 @@ test('Slice 7：resume 只補 verify，終態由薄殼翻成 WAITING_FOR_INPUT',
 // public seam 是 CLI，不是只有測試可 import 的函式。這裡另起真正 node process，
 // dry-run fixture 保證不會誤碰 production collect。
 test('Slice 8：CLI 可直接執行，輸出 ep/slot/status 且 dry-run exit 0', (t) => {
-  const { checklistPath, podcastDir } = makeFakePodcast(t)
+  const { podcastDir } = makeFakePodcast(t)
   const child = spawnSync(
     process.execPath,
     [
       path.join(import.meta.dirname, 'run-slot.mjs'),
+      '--episode', 'ep41',
       '--podcast-dir', podcastDir,
-      '--checklist', checklistPath,
       '--week', '2026-07-27',
       '--baseline', '2026-07-24',
       '--end', '2026-07-29',
@@ -441,17 +767,18 @@ test('Slice 9：pipeline_dryrun／identity 漂移不得被存在性誤判 canoni
   })
 })
 
-test('週五集只排週五線，不會把週三的 collector 叫起來（反之亦然）', () => {
+test('type profile 決定 producer artifacts；Friday 明確包含 market pack', () => {
   const friSteps = nextSteps({
-    slot: 'fri', marketPack: 'absent', sectorBoard: 'absent', weeklyScorecard: 'absent',
+    requiredArtifactIds: ['marketPack', 'revealDaily', 'verdicts', 'biaotaiScan'],
+    marketPack: 'absent', sectorBoard: 'absent', weeklyScorecard: 'absent',
     revealDaily: 'absent', verdicts: 'absent', biaotaiScan: 'absent',
   })
-  assert.deepEqual(friSteps.sort(), ['collect-reveal-daily', 'scan-biaotai'].sort(),
-    '週五第一輪只有兩條無相依線；verdicts 要等 revealDaily canonical')
-  assert.ok(!friSteps.includes('collect-market-pack'), '§8.4：週五不產 market-pack')
+  assert.deepEqual(friSteps.sort(), ['collect-market-pack', 'collect-reveal-daily', 'scan-biaotai'].sort(),
+    '週五第一輪要含 market pack；verdicts 等 revealDaily canonical')
 
   const wedSteps = nextSteps({
-    slot: 'wed', marketPack: 'absent', sectorBoard: 'absent', weeklyScorecard: 'absent',
+    requiredArtifactIds: ['marketPack', 'sectorBoard', 'weeklyScorecard'],
+    marketPack: 'absent', sectorBoard: 'absent', weeklyScorecard: 'absent',
     revealDaily: 'absent', verdicts: 'absent', biaotaiScan: 'absent',
   })
   assert.ok(!wedSteps.includes('collect-reveal-daily'), '週三集不開獎')
@@ -459,9 +786,301 @@ test('週五集只排週五線，不會把週三的 collector 叫起來（反之
 })
 
 test('開獎線：日線到位才准算 verdict', () => {
-  const before = nextSteps({ slot: 'fri', revealDaily: 'absent', verdicts: 'absent', biaotaiScan: 'canonical' })
+  const before = nextSteps({
+    requiredArtifactIds: ['revealDaily', 'verdicts', 'biaotaiScan'],
+    revealDaily: 'absent', verdicts: 'absent', biaotaiScan: 'canonical',
+  })
   assert.ok(!before.includes('compute-verdicts'), 'revealDaily 還沒好就不得算 verdict（②格 stage_a 會缺輸入）')
 
-  const after = nextSteps({ slot: 'fri', revealDaily: 'canonical', verdicts: 'absent', biaotaiScan: 'canonical' })
+  const after = nextSteps({
+    requiredArtifactIds: ['revealDaily', 'verdicts', 'biaotaiScan'],
+    revealDaily: 'canonical', verdicts: 'absent', biaotaiScan: 'canonical',
+  })
   assert.ok(after.includes('compute-verdicts'), '日線 canonical 後才排 compute-verdicts')
+})
+
+test('Friday --plan 從 registry/type 投影且列出 collect-market-pack', (t) => {
+  const { podcastDir } = makeFakePodcast(t)
+  const child = spawnSync(
+    process.execPath,
+    [
+      path.join(import.meta.dirname, 'run-slot.mjs'),
+      '--episode', 'ep44',
+      '--podcast-dir', podcastDir,
+      '--week', '2026-08-03',
+      '--baseline', '2026-07-31',
+      '--end', '2026-08-07',
+      '--plan',
+    ],
+    { encoding: 'utf8' },
+  )
+  assert.equal(child.status, 0, child.stderr)
+  assert.match(child.stdout, /collect-market-pack\.mjs --episode ep44/)
+  assert.doesNotMatch(child.stdout, /collect-sector-board|collect-weekly-scorecard/)
+  assert.match(child.stdout, /slot=fri/)
+})
+
+test('negative：--status 有缺件必回 REVIEW_REQUIRED/exit 3，不得紅燈 exit 0', (t) => {
+  const { podcastDir } = makeFakePodcast(t)
+  const child = spawnSync(
+    process.execPath,
+    [
+      path.join(import.meta.dirname, 'run-slot.mjs'),
+      '--episode', 'ep44',
+      '--podcast-dir', podcastDir,
+      '--status',
+    ],
+    { encoding: 'utf8' },
+  )
+  assert.equal(child.status, 3, `${child.stdout}${child.stderr}`)
+  assert.match(child.stdout, /REVIEW_REQUIRED/)
+  assert.match(child.stdout, /marketPack=absent/)
+  assert.equal(fs.existsSync(path.join(podcastDir, 'ep44')), false, '--status 必須零寫入')
+})
+
+test('actual producer 缺 manifest 時由 canonical type 生成，且沒有 segment_contract shadow copy', (t) => {
+  const { podcastDir } = makeFakePodcast(t)
+  const result = runSlotShell({
+    podcastDir,
+    episodeArg: 'ep41',
+    week: '2026-07-27',
+    baseline: '2026-07-24',
+    end: '2026-07-29',
+    stdout: quietStream,
+    stderr: quietStream,
+  })
+  assert.equal(result.status, 'REVIEW_REQUIRED')
+  const manifest = JSON.parse(fs.readFileSync(path.join(podcastDir, 'ep41', 'deliverables.json')))
+  assert.equal(manifest.slot, 'wed')
+  assert.equal(Object.hasOwn(manifest, 'segment_contract'), false)
+})
+
+test('repo 只能有 run-slot 這一支 producer；package entry 也指向同一實作', () => {
+  assert.equal(fs.existsSync(path.join(import.meta.dirname, 'run-episode.mjs')), false)
+  const pkg = JSON.parse(fs.readFileSync(path.join(import.meta.dirname, '..', '..', 'package.json')))
+  assert.equal(pkg.scripts['episode:produce'], 'node podcast/tools/run-slot.mjs')
+})
+
+test('runner 的 ep<N> argv 可被 Python scan CLI 接受', () => {
+  const child = spawnSync(
+    'python3',
+    [
+      path.join(import.meta.dirname, 'scan_biaotai.py'),
+      '--episode', 'ep44',
+      '--week-start', '2026-08-03',
+      '--week-end', '2026-08-07',
+      '--price-start', '2026-08-08',
+    ],
+    { encoding: 'utf8' },
+  )
+  assert.notEqual(child.status, 0)
+  assert.doesNotMatch(child.stderr, /invalid int value|無效的 int/)
+  assert.match(`${child.stdout}${child.stderr}`, /price-start < week-start|日期必須滿足/)
+})
+
+test('Friday scan 成為 canonical 前先驗 v5 四象限 capability，再驗 MA20', () => {
+  const commands = buildCommands('check-ma20-coverage', { episodeArg: 'ep46' })
+  assert.deepEqual(
+    commands.map((command) => path.basename(command.args[0])),
+    ['check-biaotai-scan-capability.mjs', 'check-ma20-coverage.mjs'],
+  )
+  assert.deepEqual(commands.map((command) => command.args.slice(1)), [['ep46'], ['ep46']])
+})
+
+test('Friday actual runner 以 first→receipt→second 產生 PASS scan，只有 final pass 寫 history/ledger', (t) => {
+  const { podcastDir } = makeFakeFridayPodcast(t)
+  const result = runSlotShell({
+    podcastDir,
+    episodeArg: 'ep46',
+    week: '2026-08-10',
+    baseline: '2026-08-07',
+    end: '2026-08-14',
+    stdout: quietStream,
+    stderr: quietStream,
+  })
+
+  assert.equal(result.status, 'REVIEW_REQUIRED')
+  assert.equal(result.state.biaotaiScan, 'canonical')
+  const calls = fs.readFileSync(path.join(podcastDir, 'scan-args.jsonl'), 'utf8')
+    .trim().split('\n').map((line) => JSON.parse(line))
+  assert.equal(calls.length, 2)
+  const frozen = [
+    '--episode', 'ep46',
+    '--week-start', '2026-08-10',
+    '--week-end', '2026-08-14',
+    '--price-start', '2026-08-07',
+  ]
+  assert.deepEqual(calls[0].slice(0, frozen.length), frozen)
+  assert.deepEqual(calls[1].slice(0, frozen.length), frozen)
+  assert.deepEqual(calls[0].slice(frozen.length), [
+    '--no-history-write', '--no-policy-ledger-write',
+  ])
+  assert.deepEqual(calls[1].slice(frozen.length), [
+    '--selection-preflight', 'ep46/selection-preflight.json',
+  ])
+  assert.equal(
+    fs.readFileSync(path.join(podcastDir, 'history-write.log'), 'utf8'),
+    'final-only\n',
+  )
+  assert.equal(
+    fs.readFileSync(path.join(podcastDir, 'ledger-write.log'), 'utf8'),
+    'final-only\n',
+  )
+  assert.equal(
+    JSON.parse(fs.readFileSync(path.join(podcastDir, 'ep46/biaotai-scan.json')))
+      .selection_preflight.gate,
+    'PASS',
+  )
+  assert.equal(
+    JSON.parse(fs.readFileSync(path.join(podcastDir, 'ep46/selection-preflight.json'))).gate,
+    'PASS',
+  )
+  const issuanceCache = JSON.parse(fs.readFileSync(
+    path.join(podcastDir, 'data/strategy-evaluation/issuance-cache.json'),
+    'utf8',
+  ))
+  assert.equal(issuanceCache.contract_version, 'strategy-canonical-issuance-cache-v1')
+  assert.deepEqual(issuanceCache.entries, [], 'fixture EP46 未帶 owner authority，不得被猜成 settlement')
+  const productionReceipt = JSON.parse(
+    fs.readFileSync(path.join(podcastDir, 'ep46/production-run-receipt.json'), 'utf8'),
+  )
+  assert.deepEqual(
+    productionReceipt.artifacts.find((artifact) => artifact.id === 'biaotaiScan')
+      .files.map((file) => path.basename(file.path)),
+    ['biaotai-scan.json', 'selection-finalization.json', 'selection-preflight.json'],
+  )
+  assert.ok(
+    productionReceipt.artifacts.find((artifact) => artifact.id === 'biaotaiScan')
+      .files.every((file) => /^[a-f0-9]{64}$/.test(file.sha256)),
+  )
+})
+
+test('Friday resume 有 finalization 但 registration cache 缺失時，先 deterministic re-register 才跑 checker', (t) => {
+  const { podcastDir } = makeFakeFridayPodcast(t)
+  const options = {
+    podcastDir,
+    episodeArg: 'ep46',
+    week: '2026-08-10',
+    baseline: '2026-08-07',
+    end: '2026-08-14',
+    stdout: quietStream,
+    stderr: quietStream,
+  }
+  const first = runSlotShell(options)
+  assert.equal(first.status, 'REVIEW_REQUIRED')
+  const evaluationRoot = path.join(podcastDir, 'data/strategy-evaluation')
+  fs.rmSync(evaluationRoot, { recursive: true, force: true })
+  fs.writeFileSync(
+    path.join(podcastDir, 'tools/check-biaotai-scan-capability.mjs'),
+    [
+      "import fs from 'node:fs'",
+      "if (!fs.existsSync('data/strategy-evaluation/issuance-cache.json')) process.exit(71)",
+      "fs.appendFileSync('spawn.log', 'check-biaotai-scan-capability.mjs\\n')",
+    ].join('\n'),
+  )
+  const resumed = runSlotShell(options)
+  assert.equal(resumed.status, 'REVIEW_REQUIRED')
+  assert.deepEqual(resumed.ran, ['check-scoring-population', 'check-ma20-coverage'])
+  assert.equal(fs.existsSync(path.join(evaluationRoot, 'issuance-cache.json')), true)
+  assert.equal(fs.existsSync(path.join(evaluationRoot, 'issuance-index.json')), true)
+  const scanCalls = fs.readFileSync(path.join(podcastDir, 'scan-args.jsonl'), 'utf8')
+    .trim().split('\n')
+  assert.equal(scanCalls.length, 2, 'resume 不得重跑 scanner；但 checker 前必補 registration')
+})
+
+test('registration 第二寫失敗會恢復 index/cache 並移除本輪新 marker', (t) => {
+  const { podcastDir } = makeFakeFridayPodcast(t)
+  const result = runSlotShell({
+    podcastDir,
+    episodeArg: 'ep46',
+    week: '2026-08-10',
+    baseline: '2026-08-07',
+    end: '2026-08-14',
+    registrationOptions: { testOnlyFailAfterCommit: 1 },
+    stdout: quietStream,
+    stderr: quietStream,
+  })
+  assert.equal(result.status, 'BLOCKED')
+  assert.match(
+    result.failures.find((failure) => failure.gate === 'scan-biaotai-finalization')?.error ?? '',
+    /test-only injected bundle failure/,
+  )
+  assert.equal(fs.existsSync(path.join(podcastDir, 'ep46/selection-finalization.json')), false)
+  assert.equal(fs.existsSync(path.join(podcastDir, 'data/strategy-evaluation/issuance-index.json')), false)
+  assert.equal(fs.existsSync(path.join(podcastDir, 'data/strategy-evaluation/issuance-cache.json')), false)
+})
+
+test('Friday preflight FAIL 不得跑 second/checker 或寫 history/ledger，且失敗不冒充 MA20', (t) => {
+  const { podcastDir } = makeFakeFridayPodcast(t)
+  fs.writeFileSync(
+    path.join(podcastDir, 'tools/preflight-new-call.mjs'),
+    [
+      "import fs from 'node:fs'",
+      "fs.appendFileSync('spawn.log', 'preflight-new-call.mjs\\n')",
+      'process.exit(9)',
+    ].join('\n'),
+  )
+  const result = runSlotShell({
+    podcastDir,
+    episodeArg: 'ep46',
+    week: '2026-08-10',
+    baseline: '2026-08-07',
+    end: '2026-08-14',
+    stdout: quietStream,
+    stderr: quietStream,
+  })
+
+  assert.equal(result.status, 'BLOCKED')
+  assert.equal(result.gateResults['check-ma20-coverage'], 'fail')
+  assert.deepEqual(result.failures.map((failure) => failure.gate), [
+    'selected-prefix-preflight',
+  ])
+  assert.equal(result.state.marketPack, 'canonical')
+  assert.equal(result.state.revealDaily, 'canonical')
+  assert.equal(result.state.verdicts, 'canonical')
+  assert.equal(result.state.biaotaiScan, 'absent')
+  const scanCalls = fs.readFileSync(path.join(podcastDir, 'scan-args.jsonl'), 'utf8')
+    .trim().split('\n').map((line) => JSON.parse(line))
+  assert.equal(scanCalls.length, 1, 'preflight 紅後不得執行 final scanner')
+  assert.equal(fs.existsSync(path.join(podcastDir, 'history-write.log')), false)
+  assert.equal(fs.existsSync(path.join(podcastDir, 'ledger-write.log')), false)
+  const spawned = fs.readFileSync(path.join(podcastDir, 'spawn.log'), 'utf8')
+  assert.doesNotMatch(spawned, /check-biaotai-scan-capability|check-ma20-coverage/)
+})
+
+test('final scanner 留下 PASS scan 後 nonzero，resume 仍必須重跑三步', (t) => {
+  const { podcastDir } = makeFakeFridayPodcast(t)
+  const sentinel = path.join(podcastDir, 'fail-final-after-pass-scan')
+  fs.writeFileSync(sentinel, 'fail\n')
+  const options = {
+    podcastDir,
+    episodeArg: 'ep46',
+    week: '2026-08-10',
+    baseline: '2026-08-07',
+    end: '2026-08-14',
+    stdout: quietStream,
+    stderr: quietStream,
+  }
+  const failed = runSlotShell(options)
+  assert.equal(failed.status, 'BLOCKED')
+  assert.deepEqual(failed.failures.map((failure) => failure.gate), ['scan-biaotai-final'])
+  assert.equal(
+    JSON.parse(fs.readFileSync(path.join(podcastDir, 'ep46/biaotai-scan.json')))
+      .selection_preflight.gate,
+    'PASS',
+    '重現 final child 已留 PASS 殘檔',
+  )
+  assert.equal(fs.existsSync(path.join(podcastDir, 'ep46/selection-finalization.json')), false)
+  assert.equal(readArtifactState(podcastDir, 'ep46', {}, {
+    week: '2026-08-10', end: '2026-08-14', baseline: '2026-08-07',
+  }).biaotaiScan, 'absent')
+
+  fs.rmSync(sentinel)
+  const resumed = runSlotShell(options)
+  assert.equal(resumed.status, 'REVIEW_REQUIRED')
+  assert.equal(resumed.state.biaotaiScan, 'canonical')
+  const scanCalls = fs.readFileSync(path.join(podcastDir, 'scan-args.jsonl'), 'utf8')
+    .trim().split('\n').map((line) => JSON.parse(line))
+  assert.equal(scanCalls.length, 4, 'resume 必須再跑 first 與 final，不得只跑 checker')
+  assert.equal(fs.existsSync(path.join(podcastDir, 'ep46/selection-finalization.json')), true)
 })

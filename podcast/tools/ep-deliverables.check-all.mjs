@@ -5,24 +5,46 @@
 // 沒串 verify-published-calls／契約 exact equality／禁詞 lint／卡面數字同步。
 // 結果是「有一堆檢查但沒人強制跑」——當時 hash gate 其實是 BLOCK，主 gate 卻放行。
 //
-// 用法：node tools/ep-deliverables.check-all.mjs ep40 [--slot fri]
+// 用法：node tools/ep-deliverables.check-all.mjs ep40 [--assert-slot fri]
 // 任一子 gate FAIL → 整體 FAIL，明列是哪一關。
 import { execFileSync } from 'node:child_process'
 import fs from 'node:fs'
 import path from 'node:path'
+import { fileURLToPath } from 'node:url'
+import { loadEpisodeContract } from './lib/episode-contract.mjs'
+import { verifyProductionReceipt } from './check-production-receipt.mjs'
 
 const epArg = process.argv[2]
-const slot = process.argv.includes('--slot') ? process.argv[process.argv.indexOf('--slot') + 1] : 'fri'
 if (!epArg) {
-  console.error('用法：node tools/ep-deliverables.check-all.mjs ep40 [--slot fri]')
+  console.error('用法：node tools/ep-deliverables.check-all.mjs ep40 [--assert-slot fri]')
   process.exit(2)
 }
-const podcastDir = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..')
+const releasePreflight = process.argv.includes('--release-preflight')
+const podcastDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
+const assertionFlag = process.argv.includes('--assert-slot')
+  ? '--assert-slot'
+  : process.argv.includes('--slot')
+    ? '--slot'
+    : null
+const assertedSlot = assertionFlag ? process.argv[process.argv.indexOf(assertionFlag) + 1] : null
+let episodeContract
+try {
+  episodeContract = loadEpisodeContract({ podcastDir, episodeArg: epArg })
+  if (assertedSlot && assertedSlot !== episodeContract.slotType) {
+    throw new Error(
+      `${assertionFlag} ${assertedSlot} 與 episode-registry.json 的 ${epArg} type=${episodeContract.slotType} 不一致`,
+    )
+  }
+} catch (error) {
+  console.error(`CONFIG ERROR: ${error.message}`)
+  process.exit(2)
+}
+const slot = episodeContract.slotType
 // slot 不適用的關先收在這，最後併進 results 一起印——不適用要看得見，不能靜默消失
 const results0 = []
 const run = (script, args) => {
   try {
-    const out = execFileSync('node', [path.join(podcastDir, 'tools', script), ...args], {
+    const out = execFileSync(process.execPath, [path.join(podcastDir, 'tools', script), ...args], {
       cwd: podcastDir,
       encoding: 'utf8',
       stdio: ['ignore', 'pipe', 'pipe'],
@@ -44,13 +66,19 @@ const run = (script, args) => {
 const FRI_ONLY = '週五集產物（預測卡／開獎母體）；週三集無此輸入'
 const ALL_SLOTS = null
 const checks = [
-  ['Audience／Tone handoff', 'check-audience-tone.mjs', [epArg, '--phase', 'handoff'], ALL_SLOTS],
+  ['受眾／Tone handoff（brief＋成品 hash＋雙 reviewer）', 'check-audience-tone.mjs', [epArg, '--phase', 'handoff'], ALL_SLOTS],
   ['定義鎖定', 'check-definition-lock.mjs', [epArg], 'fri', FRI_ONLY],
-  ['交付物結構', 'check-ep-deliverables.mjs', [epArg, '--slot', slot], ALL_SLOTS],
+  ['交付物結構', 'check-ep-deliverables.mjs', [epArg, '--assert-slot', slot], ALL_SLOTS],
   ['計分母體（含反向集合驗）', 'check-scoring-population.mjs', [`${epArg}/scoring-population.json`], 'fri', FRI_ONLY],
   ['issuance snapshot 指紋', 'verify-published-calls.mjs', [epArg], 'fri', FRI_ONLY],
   ['契約覆蓋 exact equality', 'check-forecast-contracts.mjs', [epArg], 'fri', FRI_ONLY],
   ['名冊 × 卡面最後一頁雙向覆蓋', 'check-roster-coverage.mjs', [], ALL_SLOTS],
+  ...(episodeContract.episode >= 44
+    ? [
+        ['誰先表態 v5 四象限 capability', 'check-biaotai-scan-capability.mjs', [epArg], 'fri', 'EP44 起週五榜必須保留四格全市場候選與席次'],
+        ['④ 入席揭露卡面接地', 'check-biaotai-card-disclosure.mjs', [epArg], 'fri', 'EP44 起誰先表態 ④ 卡面必須揭露歷史紀錄'],
+      ]
+    : []),
   ['MA20 除權息還原 runtime 對帳', 'check-ma20-coverage.mjs', [epArg], 'fri', '週五集才跑全市場籌碼掃描'],
   ['口播稿 lint', 'lint-deliverable.mjs', [`${epArg}/draft.md`], ALL_SLOTS],
   ['上架文案 lint', 'lint-deliverable.mjs', [`${epArg}/title-and-description.md`], ALL_SLOTS],
@@ -67,11 +95,22 @@ const checks = [
 const rbConfigPath = path.join(podcastDir, epArg, 'return-basis.config.json')
 if (fs.existsSync(rbConfigPath)) {
   const cfg = JSON.parse(fs.readFileSync(rbConfigPath, 'utf8'))
-  const rbArgs = ['--scan', cfg.scan, '--footer', cfg.footer]
-  if (cfg.candidate_source) rbArgs.push('--candidate-source', cfg.candidate_source)
-  if (cfg.twt48u) rbArgs.push('--twt48u', cfg.twt48u)
-  if (cfg.capital_events) rbArgs.push('--capital-events', cfg.capital_events)
-  checks.push(['報酬口徑（除權息還原＋footer 實餵驗證）', 'check-ep-return-basis.mjs', rbArgs])
+  const entries = Array.isArray(cfg.checks) ? cfg.checks : [cfg]
+  if (entries.length === 0) {
+    checks.push(['報酬口徑（config 不合法）', '__missing_config__', []])
+  }
+  for (const entry of entries) {
+    const role = entry.role ? `：${entry.role}` : ''
+    if (!entry.scan || !entry.footer) {
+      checks.push([`報酬口徑${role}（config 不合法）`, '__missing_config__', []])
+      continue
+    }
+    const rbArgs = ['--scan', entry.scan, '--footer', entry.footer]
+    if (entry.candidate_source) rbArgs.push('--candidate-source', entry.candidate_source)
+    if (entry.twt48u) rbArgs.push('--twt48u', entry.twt48u)
+    if (entry.capital_events) rbArgs.push('--capital-events', entry.capital_events)
+    checks.push([`報酬口徑（除權息還原＋footer 實餵驗證${role}）`, 'check-ep-return-basis.mjs', rbArgs])
+  }
 } else if (slot === 'wed') {
   checks.push(['報酬口徑（除權息還原＋footer 實餵驗證）', '__missing_config__', []])
 }
@@ -79,7 +118,7 @@ if (fs.existsSync(rbConfigPath)) {
 const results = [...results0]
 for (const [label, script, args] of checks) {
   if (script === '__missing_config__') {
-    results.push([label, false, `週三集必須有 ${epArg}/return-basis.config.json（宣告 scan 檔與 footer 來源）— 沒有 config 等於這關沒跑`])
+    results.push([label, false, `週三集必須有 ${epArg}/return-basis.config.json（每個 check 都要宣告 scan 與 footer）— 沒有或缺欄等於這關沒跑`])
     continue
   }
   if (!fs.existsSync(path.join(podcastDir, 'tools', script))) {
@@ -90,6 +129,29 @@ for (const [label, script, args] of checks) {
   results.push([label, r.ok, r.out])
 }
 
+// EP44 起 producer 執行本身也要有 witness。這不是 artifact checker 的替代品：
+// receipt 綁 runner、contract 與產物 sha；下方各 gate 繼續驗 artifact 語意。
+const receiptSince = 44
+const receiptEpisode = Number(String(epArg).replace(/\D/g, '')) || 0
+if (receiptEpisode >= receiptSince) {
+  try {
+    verifyProductionReceipt({ podcastDir, episodeArg: epArg })
+    results.push([
+      '唯一 producer 執行收據（runner／contract／artifact 指紋）',
+      true,
+      `PASS production receipt ${epArg} slot=${slot}`,
+      'production_receipt',
+    ])
+  } catch (error) {
+    results.push([
+      '唯一 producer 執行收據（runner／contract／artifact 指紋）',
+      false,
+      `FAIL production receipt: ${error.message}`,
+      'production_receipt',
+    ])
+  }
+}
+
 // 普通股判定 parity（R32）：規則檔＋parity＋canary 三層。
 // 這關與集數無關，是全流程共用的 predicate 健康檢查——規則過期時所有母體都會錯。
 {
@@ -97,18 +159,35 @@ for (const [label, script, args] of checks) {
   results.push(['普通股判定 parity（規則檔／兩邊等價／canary）', r.ok, r.out])
 }
 
-// 大盤 pack（P0-1）：所有大盤數字的唯一來源。有 pack 就驗；沒 pack 明說待接。
+function missingArtifactObservation({ artifactName, producer, verifier }) {
+  const producerPresent = fs.existsSync(path.join(podcastDir, 'tools', producer))
+  const verifierPresent = fs.existsSync(path.join(podcastDir, 'tools', verifier))
+  const state = `artifact=missing producer=${producerPresent ? 'present' : 'missing'} verifier=${verifierPresent ? 'present' : 'missing'}`
+  const detail = [
+    `MISSING ${epArg}/${artifactName}`,
+    `producer=${producerPresent ? 'present' : 'missing'} tools/${producer}`,
+    `verifier=${verifierPresent ? 'present' : 'missing'} tools/${verifier}`,
+  ].join('；')
+  return { state, detail }
+}
+
+// 大盤 pack（P0-1）：所有大盤數字的唯一來源。有 pack 就驗；缺檔就觀測
+// artifact、producer、verifier 三項能力，不把版本歷史寫成 runtime 訊息。
 // **不准靜默跳過**——現況大盤數字是人工抄進 research.md 的 markdown 表，那正是 P0-1 的根因。
 const packPath = path.join(podcastDir, epArg, 'market-pack.json')
 if (fs.existsSync(packPath)) {
   const r = run('check-market-pack.mjs', [epArg])
   results.push(['大盤 pack（廣度對帳／法人 identity／交叉驗）', r.ok, r.out])
 } else {
+  const observation = missingArtifactObservation({
+    artifactName: 'market-pack.json',
+    producer: 'collect-market-pack.mjs',
+    verifier: 'check-market-pack.mjs',
+  })
   results.push([
-    '大盤 pack（尚未接上）',
+    `大盤 pack（${observation.state}）`,
     false,
-    `${epArg} 還沒有 market-pack.json。大盤數字目前仍是人工抄進 research.md——` +
-      'gate 已就緒（tools/check-market-pack.mjs），等 collect-market-pack.mjs 產出後即生效。',
+    observation.detail,
   ])
 }
 
@@ -128,7 +207,7 @@ if (fs.existsSync(packPath)) {
 }
 
 // 十檔股池新鮮度（R30 定案 P1＋gate）：週三對帳單的唯一權威來源。
-// **不設「尚未接上＝綠」的逃生口**——Codex R34 §Wiring：aggregate 漏呼叫本身就該 BLOCK。
+// **不設缺能力逃生口**——Codex R34 §Wiring：aggregate 漏呼叫本身就該 BLOCK。
 if (slot === 'wed') {
   const r = run('check-tracking-universe.mjs', [])
   results.push(['十檔股池新鮮度（30 天門檻／content_hash／event horizon）', r.ok, r.out])
@@ -145,17 +224,21 @@ if (slot === 'wed') {
   results.push(['原始證據備份收據（純本機·上傳是獨立一步）', r.ok, r.out])
 }
 
-// 族群榜（P0-2）：週三集的主產物。有 sector-board.json 就驗；沒有明說待接。
+// 族群榜（P0-2）：週三集的主產物。有 sector-board.json 就驗；缺檔同樣只印能力觀測。
 const sectorPath = path.join(podcastDir, epArg, 'sector-board.json')
 if (fs.existsSync(sectorPath)) {
   const packArg = fs.existsSync(packPath) ? ['--market-pack', packPath] : []
   const r = run('check-sector-board.mjs', [epArg, ...packArg])
   results.push(['族群榜（候選源／母體 code-set／領軍證據／斷言 parity）', r.ok, r.out])
 } else if (slot === 'wed') {
+  const observation = missingArtifactObservation({
+    artifactName: 'sector-board.json',
+    producer: 'collect-sector-board.mjs',
+    verifier: 'check-sector-board.mjs',
+  })
   results.push([
-    '族群榜（尚未接上）', false,
-    `${epArg} 還沒有 sector-board.json。族群榜數字目前是掃描腳本（在 .tmp/）→ 人工抄進 research.md ` +
-      '→ 再人工抄進 gen-sector-card.mjs 的字面陣列。gate 已就緒（tools/check-sector-board.mjs）。',
+    `族群榜（${observation.state}）`, false,
+    observation.detail,
   ])
 }
 
@@ -303,6 +386,31 @@ if (publishNote) console.log(`\n📌 發佈狀態：${publishNote}`)
 
 const failed = results.filter((r) => !r[1])
 if (failed.length) {
+  const waiver = episodeContract.registry.release_preflight_exception
+  const today = new Intl.DateTimeFormat('sv-SE', {
+    timeZone: 'Asia/Taipei',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+  }).format(new Date())
+  const acceptedExpectedRed = releasePreflight &&
+    waiver?.kind === 'manual_production' &&
+    waiver?.scope === 'mark_published_only' &&
+    waiver?.expected_failure_id === 'production_receipt' &&
+    waiver?.expires_on >= today &&
+    failed.length === 1 &&
+    failed[0][3] === waiver.expected_failure_id
+
+  if (acceptedExpectedRed) {
+    console.warn(`\nRELEASE PREFLIGHT: 接受 1 個 expected red（${waiver.expected_failure_id}）`)
+    console.warn(`  waiver=${waiver.waiver_id}｜owner=${waiver.owner}｜expires=${waiver.expires_on}`)
+    console.warn(`  原因：${waiver.reason}`)
+    console.log(`PASS_WITH_EXPECTED_RED: ${results.length - 1}/${results.length} 關綠；producer receipt 仍如實紅且未補造`)
+    process.exit(0)
+  }
+  if (releasePreflight && waiver && waiver.expires_on < today) {
+    console.error(`\nRELEASE PREFLIGHT WAIVER EXPIRED: ${waiver.waiver_id} expired ${waiver.expires_on}（today ${today}）`)
+  }
   console.error(`\nFAIL: ${failed.length}/${results.length} 關未過 — ${failed.map((f) => f[0]).join('、')}`)
   process.exit(1)
 }
