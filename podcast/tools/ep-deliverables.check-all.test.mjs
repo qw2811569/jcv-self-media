@@ -39,6 +39,7 @@ const EXPECTED_WED_INVOCATIONS = [
   ['check-tracking-universe.mjs'],
   ['backup-raw.mjs', '--check'],
   ['check-sector-board.mjs', 'ep39', '--market-pack', '<POD>/ep39/market-pack.json'],
+  ['check-errata-dispositions.mjs', 'ep39'],
 ]
 
 // slot=wed 的總關數。刻意寫死、不從 production source 推導——推導出來的數字
@@ -54,15 +55,18 @@ const EXPECTED_WED_INVOCATIONS = [
 //   1  開獎判定機械對帳（wed → 不適用）
 //   1  短影音挑段（無 transcript-timing → 不適用）
 //   1  最終逐字稿 lint（無逐字稿／SRT → 不適用；2026-08-17 NO-DIRECTIVE (a) 落地新增）
+//   1  待更正處置（Brief 3A · 無條件 spawn；ep39 < EP47 只報積欠不擋）
 //   1  錄音綁定（無音檔 → 不適用）
 // 卡面視覺 QA／卡圖↔資料源／視覺簽核三關需要 ep 目錄裡有 html/png，fixture 沒放，整關不出現。
 // 週三集的關卡總數。這是**格式字串的一部分**，不是本檔要守的不變式——
 // 真正防漂移的 witness 在 gate-inventory.test.mjs：它對 check-all 會 spawn 的
 // child gate 清單做 exact equality，少一支多一支都紅。
 // 2026-08-04：17 → 19；2026-08-09：19 → 20（④ 揭露卡面接地）；
-// 2026-08-17：20 → 21（最終逐字稿 lint · NO-DIRECTIVE (a)）。這個數字停在 17 好一段時間而沒人發現，因為這個 repo
+// 2026-08-17：20 → 21（最終逐字稿 lint · NO-DIRECTIVE (a)）；
+// 2026-08-18：21 → 22（待更正處置 · Brief 3A）。兩支 gate 在不同分支上各自 +1，
+// 合併時兩邊都寫 21——真值是 22。這個數字停在 17 好一段時間而沒人發現，因為這個 repo
 // 當時**沒有 CI**——測試紅在 main 上躺著。CI 建起來的第一件事就是抓到它。
-const WED_GATE_COUNT = 21
+const WED_GATE_COUNT = 22
 
 const CALL_LOG_ENV = 'CHECK_ALL_TEST_CALL_LOG'
 
@@ -226,6 +230,7 @@ test('missing required market-pack is explicitly BLOCKED by the CLI', () => {
       'backup-raw.mjs',
     ),
     ['check-sector-board.mjs', 'ep39'],
+    ['check-errata-dispositions.mjs', 'ep39'],
   ])
 })
 
@@ -244,16 +249,19 @@ test('missing required sector-board is explicitly BLOCKED by the CLI', () => {
   )
   assert.deepEqual(
     result.calls,
-    expect(
-      'check-ep-deliverables.mjs',
-      'check-roster-coverage.mjs',
-      'lint-deliverable.mjs',
-      'check-ep-return-basis.mjs',
-      'check-predicate-parity.mjs',
-      'check-market-pack.mjs',
-      'check-tracking-universe.mjs',
-      'backup-raw.mjs',
-    ),
+    [
+      ...expect(
+        'check-ep-deliverables.mjs',
+        'check-roster-coverage.mjs',
+        'lint-deliverable.mjs',
+        'check-ep-return-basis.mjs',
+        'check-predicate-parity.mjs',
+        'check-market-pack.mjs',
+        'check-tracking-universe.mjs',
+        'backup-raw.mjs',
+      ),
+      ['check-errata-dispositions.mjs', 'ep39'],
+    ],
   )
 })
 
