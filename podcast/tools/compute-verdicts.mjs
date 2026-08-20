@@ -19,6 +19,8 @@
 //   (2) 「從沒觸發過」是經驗觀察不是裁定，而且只涵蓋法人型；EP46 八顆 atom 全是價格型，
 //       實算之下 EP44-3017／EP44-3081 在 EP46 窗內都觸發了。
 //   結果：EP40 起四集的 evaluation_order 都宣告四步，runner 只做三步，沒有任何 gate 發現。
+//   （限定：這句講的是 runner 少做一步。各集實際公開的數字是不是因此錯，要逐集另證——
+//    EP42 的公開值就不是這支 runner 產的，是人工裁定＋卡面路徑。）
 //   ⚠ 範圍限定：這句講的是 **runner 少做一步**。各集實際公開的命中率是不是因此錯，
 //   要逐集另證——EP42 的公開值就不是這支 runner 產的（人工裁定＋卡面路徑）。
 //   現在 invalidation 已實作，且 evaluation_order 宣告了 runner 沒實作的步驟一律 BLOCK。
@@ -35,6 +37,7 @@ import path from 'node:path'
 import { createHash } from 'node:crypto'
 import { fileURLToPath } from 'node:url'
 import { parseCmp, cmpHolds, VERDICT_WORDS, atomProblems } from './lib/threshold-grammar.mjs'
+import { strictPositiveInt, describeValue } from './lib/strict-number.mjs'
 
 const podcastDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const argv = process.argv.slice(2)
@@ -278,7 +281,9 @@ const redDays = (series) => {
 // **三值邏輯，不是二值。** atom 算得出來才給 fired/not_fired，算不出來給 unknown。
 // 為什麼要這樣：reveal-scan 沒有法人欄（實查 ep44/ep46 的 row 只有價格與報酬欄），
 // 所以 `foreign_lots_window_sum` 這類 atom 現在沒有資料源。把「算不出來」當成「沒觸發」
-// 會讓 kill-switch 靜默失效，而且方向永遠對主持人有利——那正是這支 runner 原本的行為。
+// 會讓 kill-switch 靜默失效——那正是這支 runner 原本的行為。
+// （方向不是固定的：少記一筆失準會讓命中率上升，少記一筆中會讓它下降。
+//  問題是分子分母不再對得起來，不是「一定灌高」。）
 const OPS = {
   '<': (x, v) => x < v,
   '<=': (x, v) => x <= v,
@@ -302,7 +307,12 @@ const evalInvalidationAtom = (atom, closes) => {
   if (problems.length) return { state: 'unknown', why: problems.join('；') }
   if (!Array.isArray(closes)) return { state: 'unknown', why: '缺窗內逐日收盤（reveal-daily.json 沒有這一檔）' }
   // 分母是官方交易日數，不因個股停牌縮小（與 stage_a.denominator 同一條紀律）。
-  const missing = Math.max(0, (officialDays ?? closes.length) - closes.length)
+  // **不得 fallback 成 `closes.length`**：那等於讓「抓到幾天」自己當分母，
+  // 於是少抓幾天就沒有 missing、sustained 判不成立、kill-switch 靜默失效。
+  // Codex R3 C-R3-P0-2 實跑：刪掉 official_trading_days 並讓 9938 只留 1 個觀察日，
+  // verdict 由「失準」翻成「中」、命中率 40.0% → 60.0%、EXIT 0。
+  // officialDays 缺值在下面的 evaluateInvalidation 就會先 BLOCK，這裡是第二道。
+  const missing = Math.max(0, officialDays - closes.length)
   const hits = closes.filter((d) => OPS[atom.op](d.close, atom.value))
   const shown = hits.map((h) => `${h.date}=${h.close}`).join('、')
   if (atom.reducer === 'any_window') {
@@ -363,6 +373,13 @@ const invalidationVerdict = (inv, callId) => {
 const evaluateInvalidation = (sourceCall, code, callId) => {
   const inv = (sourceCall.overrides || {}).invalidation
   if (!inv) return { state: 'absent', trace: ['invalidation: 本檔契約沒有 invalidation 原子'] }
+  // 官方交易日數是 reducer 的分母，缺它就沒有「窗內少抓了幾天」這個概念。
+  // 舊版 fallback 成實際抓到的天數 → 少抓＝沒少抓，kill-switch 靜默失效。
+  if (strictPositiveInt(officialDays) === null) {
+    console.error(`❌ ${callId}: evaluation_order 有 invalidation，但 ${path.relative(podcastDir, dailyPath)} 的 official_trading_days=${describeValue(officialDays)} 不是正整數`)
+    console.error('   那是 reducer 的分母；缺它就無法判斷窗內是不是少抓了交易日，不得用「抓到幾天」代替。')
+    process.exit(1)
+  }
   if (!['AND', 'OR'].includes(inv.connector)) {
     console.error(`❌ ${callId}: invalidation.connector 必須明寫 AND 或 OR（部分命中不觸發·真值表紀律）`)
     process.exit(1)
@@ -615,7 +632,7 @@ for (const call of parent.calls || []) {
     : { state: 'skipped', trace: [`invalidation: ${sourceContractRel} 的 evaluation_order 沒有這一步`] }
   trace.push(...inv.trace)
   if (inv.state === 'unknown') {
-    // 「算不出來」不得當成「沒觸發」——那會讓 kill-switch 靜默失效，而且方向永遠對主持人有利。
+    // 「算不出來」不得當成「沒觸發」——那會讓 kill-switch 靜默失效。
     results.push({ call_id: call.call_id, code, name: call.name, quadrant: call.quadrant,
       verdict: 'data_pending', reason: 'invalidation 判不出來（缺逐日收盤或缺資料源的 atom）', trace })
     continue

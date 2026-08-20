@@ -16,10 +16,9 @@ function makeFixture() {
   fs.mkdirSync(path.join(podcastDir, 'ep99/下週族群風向'), { recursive: true })
   // 門檻／原子文法的唯一定義，check-forecast-contracts 匯入它——少了它整支跑不起來
   fs.mkdirSync(path.join(podcastDir, 'tools/lib'), { recursive: true })
-  fs.copyFileSync(
-    path.join(toolsDir, 'lib/threshold-grammar.mjs'),
-    path.join(podcastDir, 'tools/lib/threshold-grammar.mjs'),
-  )
+  for (const libFile of ['threshold-grammar.mjs', 'strict-number.mjs']) {
+    fs.copyFileSync(path.join(toolsDir, 'lib', libFile), path.join(podcastDir, 'tools/lib', libFile))
+  }
   for (const script of ['freeze-published-calls.mjs', 'check-forecast-contracts.mjs']) {
     fs.copyFileSync(path.join(toolsDir, script), path.join(podcastDir, 'tools', script))
   }
@@ -253,5 +252,5 @@ test('發卡端擋下缺 value 的 invalidation 原子', (t) => {
   })
   const result = run(fixture.podcastDir, 'check-forecast-contracts.mjs', ['ep99'])
   assert.notEqual(result.status, 0, result.stdout)
-  assert.match(result.stderr, /invalidation\.atoms\[0\] value=undefined 不是有限數/)
+  assert.match(result.stderr, /invalidation\.atoms\[0\] value=.*不是有限數/)
 })

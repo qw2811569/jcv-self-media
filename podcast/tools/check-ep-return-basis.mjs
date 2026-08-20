@@ -22,6 +22,8 @@ import { readFileSync, readdirSync, statSync } from 'node:fs'
 import { join } from 'node:path'
 import { tradingSessionDates } from './lib/sector-card-window.mjs'
 
+import { strictFinite, strictPositive, describeValue } from './lib/strict-number.mjs'
+
 const args = process.argv.slice(2)
 function opt(name, dflt = null) { const i = args.indexOf(name); return i >= 0 ? args[i + 1] : dflt }
 
@@ -149,22 +151,30 @@ if (revealMode) {
   for (const k of ['name', 'start_date', 'end_date']) {
     if (b[k] === undefined || b[k] === null || b[k] === '') B(`meta.benchmark 缺 ${k}（開獎的超額報酬全部靠它）`)
   }
-  // 數值欄一律 strict finite：`"garbage"` 之類會讓下面的算術全變 NaN，
-  // 而 `Math.abs(NaN - x) > 0.001` 是 false——不驗型別的話 NaN 反而全部靜默過關。
-  for (const k of ['start_value', 'end_value', 'return_pct']) {
-    if (!Number.isFinite(Number(b[k]))) B(`meta.benchmark.${k}=${JSON.stringify(b[k])} 不是有限數`)
+  // 數值欄一律 **strict** finite：兩個坑要一起躲。
+  // (a) `"garbage"` 會讓下面的算術全變 NaN，而 `Math.abs(NaN - x) > 0.001` 是 false——
+  //     不驗型別的話 NaN 反而全部靜默過關。
+  // (b) `Number(null) === 0` 是有限數：第一版用 `Number.isFinite(Number(v))`，
+  //     `start_value: null` 照樣過，然後 `s0 > 0` 不成立 → benchmarkReturnPct 留 null
+  //     → **每一列的 excess 重算整段被跳過**，checker EXIT 0 PASS（Codex R3 C-R3-P0-1 實跑）。
+  //     修 `Number('') === 0` 的人自己又踩一次，所以改用共用的 strict-number。
+  for (const k of ['return_pct']) {
+    if (strictFinite(b[k]) === null) B(`meta.benchmark.${k}=${describeValue(b[k])} 不是有限數`)
+  }
+  for (const k of ['start_value', 'end_value']) {
+    if (strictPositive(b[k]) === null) B(`meta.benchmark.${k}=${describeValue(b[k])} 不是正數（指數點位不可能 <= 0）`)
   }
   if (!/報酬指數/.test(String(b.name ?? ''))) {
     B(`meta.benchmark.name「${b.name}」不是報酬指數——EP40→EP42 修正過的錯就是拿價格指數當基準，除息週會差 1–2pp`)
   }
-  const s0 = Number(b.start_value)
-  const s1 = Number(b.end_value)
-  if (Number.isFinite(s0) && Number.isFinite(s1) && s0 > 0) {
+  const s0 = strictPositive(b.start_value)
+  const s1 = strictPositive(b.end_value)
+  if (s0 !== null && s1 !== null) {
     const recomputed = ((s1 / s0) - 1) * 100
-    if (Math.abs(recomputed - Number(b.return_pct)) > 0.0005) {
+    if (Math.abs(recomputed - (strictFinite(b.return_pct) ?? NaN)) > 0.0005 || strictFinite(b.return_pct) === null) {
       B(`meta.benchmark.return_pct=${b.return_pct} 與 ${b.start_value}→${b.end_value} 重算 ${recomputed.toFixed(6)} 不符`)
     }
-    benchmarkReturnPct = Number(b.return_pct)
+    benchmarkReturnPct = strictFinite(b.return_pct)
   }
 }
 
@@ -235,10 +245,11 @@ for (const r of rows) {
   }
 
   // (3b) 開獎模式：excess 必須等於 published_return_pct − benchmark.return_pct
-  // 這是決定每一個 verdict 的那個數，在此之前沒有任何 checker 讀它。
+  // 走 threshold 路徑的 verdict 靠這個數（invalidation 觸發與 fixed_verdict 裁定不經 threshold）；
+  // 在此之前沒有任何 checker 讀它。
   if (revealMode) {
     for (const k of ['published_return_pct', 'excess_pp_vs_taiex_total_return']) {
-      if (!Number.isFinite(Number(r[k]))) B(`【${tag}】${k}=${JSON.stringify(r[k])} 不是有限數（開獎模式下不接受非數）`)
+      if (strictFinite(r[k]) === null) B(`【${tag}】${k}=${describeValue(r[k])} 不是有限數（開獎模式下不接受非數、null 或字串）`)
     }
   }
   if (revealMode && benchmarkReturnPct !== null && Number.isFinite(Number(r.published_return_pct)) &&

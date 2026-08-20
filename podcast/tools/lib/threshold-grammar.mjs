@@ -11,6 +11,8 @@
 //      `"excess > +2 且 法人 confirmation 成立"` 會被咬成 `excess > +2`，修飾語靜默消失。
 //   2. **這裡是唯一定義**：發卡 gate 與開獎 runner 匯入同一支，兩邊不可能漂。
 
+import { strictFinite, strictPositiveInt, describeValue } from './strict-number.mjs'
+
 const NUM = String.raw`[+-]?\d+(?:\.\d+)?`
 const BAND_RE = new RegExp(String.raw`^(${NUM})\s*(<=|<)\s*excess\s*(<=|<)\s*(${NUM})$`)
 const SINGLE_RE = new RegExp(String.raw`^excess\s*(<=|>=|<|>)\s*(${NUM})$`)
@@ -72,9 +74,11 @@ export const atomProblems = (atom) => {
     return problems
   }
   if (!['<', '<=', '>', '>='].includes(atom.op)) problems.push(`op=${JSON.stringify(atom.op)} 不是 < <= > >= 之一`)
-  if (!Number.isFinite(Number(atom.value))) problems.push(`value=${JSON.stringify(atom.value)} 不是有限數`)
+  // 先驗型別再談有限性：`Number(null) === 0` 會讓缺門檻的 kill-switch 在發卡 gate 假綠
+  // （Codex R3 C-R3-P1-1 實跑：把 value 改 null，check-forecast-contracts EXIT 0 PASS）。
+  if (strictFinite(atom.value) === null) problems.push(`value=${describeValue(atom.value)} 不是有限數`)
   if (!ATOM_REDUCERS.includes(atom.reducer)) problems.push(`reducer=${JSON.stringify(atom.reducer)} 不是 ${ATOM_REDUCERS.join('／')}`)
-  if (atom.reducer === 'sustained_n_of_window' && !(Number.isInteger(atom.min_days) && atom.min_days >= 1)) {
+  if (atom.reducer === 'sustained_n_of_window' && strictPositiveInt(atom.min_days) === null) {
     problems.push(`sustained_n_of_window 缺 min_days（禁留自然語言讓開獎者猜）`)
   }
   if (!ATOM_DIRECTIONS.includes(atom.direction)) problems.push(`direction=${JSON.stringify(atom.direction)} 不是 ${ATOM_DIRECTIONS.join('／')}`)

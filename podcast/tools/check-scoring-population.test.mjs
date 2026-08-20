@@ -16,6 +16,9 @@ function fixtureFor(ep, alsoCopy = []) {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'check-scoring-population-'))
   fs.mkdirSync(path.join(root, 'podcast/tools'), { recursive: true })
   fs.copyFileSync(path.join(toolsDir, 'check-scoring-population.mjs'), path.join(root, 'podcast/tools/check-scoring-population.mjs'))
+  // 嚴格數值解析的共用 lib（`Number(null)===0` 那族的唯一定義），checker 匯入它
+  fs.mkdirSync(path.join(root, 'podcast/tools/lib'), { recursive: true })
+  fs.copyFileSync(path.join(toolsDir, 'lib/strict-number.mjs'), path.join(root, 'podcast/tools/lib/strict-number.mjs'))
   // card_evidence 指向上一集的實體卡檔、母體要反向核對上一集 published-calls，
   // 所以來源集也要整個抄過來——少抄就會量到「卡檔不存在」而不是我們要量的那條規則。
   for (const dirName of [ep, ...alsoCopy]) {

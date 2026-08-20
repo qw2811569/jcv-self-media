@@ -43,8 +43,14 @@ test('atomProblems：缺欄一律點名，不得靜默當成「沒觸發」', ()
   const ok = { metric: 'close', reducer: 'any_window', op: '<', value: 90.065, direction: 'breakdown' }
   assert.deepEqual(atomProblems(ok), [])
 
-  assert.deepEqual(atomProblems({ ...ok, value: undefined }), ['value=undefined 不是有限數'])
-  assert.deepEqual(atomProblems({ ...ok, value: 'garbage' }), ['value="garbage" 不是有限數'])
+  assert.match(atomProblems({ ...ok, value: undefined })[0], /value=.*不是有限數/)
+  assert.match(atomProblems({ ...ok, value: 'garbage' })[0], /value=.*不是有限數/)
+  // `Number(null) === 0`／`Number('') === 0`／`Number(true) === 1` 全是有限數，
+  // 所以型別要先驗——這三個都必須被點名（Codex R3 C-R3-P1-1）
+  assert.match(atomProblems({ ...ok, value: null })[0], /value=null（null）\s*不是有限數/)
+  assert.match(atomProblems({ ...ok, value: '' })[0], /不是有限數/)
+  assert.match(atomProblems({ ...ok, value: true })[0], /不是有限數/)
+  assert.match(atomProblems({ ...ok, value: '90.065' })[0], /不是有限數/)
   assert.match(atomProblems({ ...ok, reducer: 'sustained_n_of_window' })[0], /缺 min_days/)
   assert.deepEqual(atomProblems({ ...ok, reducer: 'sustained_n_of_window', min_days: 2 }), [])
   assert.match(atomProblems({ ...ok, direction: undefined })[0], /direction/)

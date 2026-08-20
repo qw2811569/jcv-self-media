@@ -14,6 +14,7 @@ const fixtureFiles = [
   'tools/compute-verdicts.mjs',
   // 門檻與原子文法的唯一定義；compute-verdicts 匯入它，fixture 少了它整支跑不起來
   'tools/lib/threshold-grammar.mjs',
+  'tools/lib/strict-number.mjs',
   'ep44/forecast-contracts.json',
   'ep44/published-calls.json',
   'ep46/definition-lock.json',
@@ -358,8 +359,11 @@ test('invalidation 算不出來 → data_pending，且不產出命中率（不�
   const fixture = makeFixture()
   t.after(() => fs.rmSync(fixture.root, { recursive: true, force: true }))
 
-  // 變異：拿掉窗內逐日收盤。契約仍宣告 invalidation，於是有原子的那兩檔判不出來。
-  fs.rmSync(path.join(fixture.podcastDir, 'ep46/reveal-daily.json'))
+  // 變異：逐日檔在，但把某一檔的觀察日抽掉 → 那一檔判不出來，走 data_pending。
+  const dailyPath = path.join(fixture.podcastDir, 'ep46/reveal-daily.json')
+  const daily = JSON.parse(fs.readFileSync(dailyPath, 'utf8'))
+  daily.series['3017'] = daily.series['3017'].slice(0, 2)   // 只留基準日＋1 個觀察日
+  fs.writeFileSync(dailyPath, `${JSON.stringify(daily, null, 2)}\n`)
 
   const run = runCompute(fixture.podcastDir)
   // 有 post-result 裁定的集數，母體不完整時連揭露句都無從驗起 → fail closed。
@@ -368,6 +372,35 @@ test('invalidation 算不出來 → data_pending，且不產出命中率（不�
   assert.match(run.stdout, /命中率不計算：\d+ 筆 data_pending/)
   assert.doesNotMatch(run.stdout, /＝ 命中率 \d/)
   assert.match(run.stderr, /母體不完整（\d+ 筆 data_pending）/)
+})
+
+test('逐日檔整份不見 → BLOCK（那是 producer 沒跑，不是資料還沒到）', (t) => {
+  const fixture = makeFixture()
+  t.after(() => fs.rmSync(fixture.root, { recursive: true, force: true }))
+
+  fs.rmSync(path.join(fixture.podcastDir, 'ep46/reveal-daily.json'))
+
+  const run = runCompute(fixture.podcastDir)
+  assert.equal(run.status, 1, run.stdout)
+  assert.match(run.stderr, /official_trading_days=.*不是正整數/)
+  assert.match(run.stderr, /不得用「抓到幾天」代替/)
+})
+
+test('official_trading_days 被拿掉 → BLOCK，不得 fallback 成「抓到幾天」', (t) => {
+  const fixture = makeFixture()
+  t.after(() => fs.rmSync(fixture.root, { recursive: true, force: true }))
+
+  // Codex R3 C-R3-P0-2：舊版 fallback 成 closes.length，於是少抓幾天＝沒少抓，
+  // sustained kill-switch 判不成立，verdict 由「失準」翻成「中」、命中率 40.0% → 60.0%、EXIT 0。
+  const dailyPath = path.join(fixture.podcastDir, 'ep46/reveal-daily.json')
+  const daily = JSON.parse(fs.readFileSync(dailyPath, 'utf8'))
+  delete daily.official_trading_days
+  fs.writeFileSync(dailyPath, `${JSON.stringify(daily, null, 2)}\n`)
+
+  const run = runCompute(fixture.podcastDir)
+  assert.equal(run.status, 1, run.stdout)
+  assert.match(run.stderr, /official_trading_days=.*不是正整數/)
+  assert.doesNotMatch(run.stdout, /＝ 命中率 \d/)
 })
 
 test('threshold 帶修飾語的散文 → BLOCK，不得只截取裸比較', (t) => {
@@ -474,7 +507,7 @@ test('invalidation atom 缺 value → 不得當成沒觸發，該檔走 data_pen
   repinSourceContractFixture(fixture.podcastDir)
 
   const run = runCompute(fixture.podcastDir)
-  assert.match(run.stdout, /value=undefined 不是有限數/)
+  assert.match(run.stdout, /value=.*不是有限數/)
   assert.match(run.stdout, /9938 百和\s+q3\s+data_pending/)
   assert.doesNotMatch(run.stdout, /9938 百和\s+q3\s+中/)
 })

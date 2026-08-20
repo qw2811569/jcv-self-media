@@ -11,6 +11,7 @@
 //   (f) expected_strip 缺欄，或與 items 實際 verdict 計數不一致
 import fs from 'node:fs'
 import path from 'node:path'
+import { strictFinite, describeValue } from './lib/strict-number.mjs'
 
 const target = process.argv[2]
 if (!target) {
@@ -265,14 +266,34 @@ if (!pop.expected_strip) {
     // 公開命中率**根本不存在**時母 gate 還宣告成功，那是另一個假誠實訊號。
     // 現在：缺欄一律 ERROR；真的是舊格式就必須明文宣告 legacy_as_published 並指到播出證據，
     // 讓「這集的對外數字只有 as-published 記錄、不可由 runner 重現」變成寫下來的事實。
+    // legacy escape hatch 自己也要有牙：第一版只驗兩欄 truthy，
+    // `{hit_rate_pct:"garbage", evidence:"does-not-exist.md"}` 照樣 PASS（Codex R3 C-R3-P1-2）。
+    // 而且 truthy 檢查會把**合法的 0%** 判成缺欄。
     const legacy = pop.legacy_as_published
-    if (!legacy || !legacy.hit_rate_pct || !legacy.evidence) {
+    const legacyRate = legacy ? strictFinite(legacy.hit_rate_pct) : null
+    const legacyEvidence = legacy && typeof legacy.evidence === 'string' ? legacy.evidence.trim() : ''
+    if (legacy) {
+      if (legacyRate === null || legacyRate < 0 || legacyRate > 100) {
+        errors.push(`legacy_as_published.hit_rate_pct=${describeValue(legacy.hit_rate_pct)} 必須是 0–100 的數字`)
+      }
+      if (!legacyEvidence) {
+        errors.push('legacy_as_published.evidence 缺——必須指向當集播出成品（逐字稿／SRT／公開卡）')
+      } else {
+        const evidencePath = path.resolve(baseDir, legacyEvidence)
+        if (!evidencePath.startsWith(`${path.resolve(baseDir)}${path.sep}`)) {
+          errors.push(`legacy_as_published.evidence「${legacyEvidence}」必須在本集目錄內`)
+        } else if (!fs.existsSync(evidencePath)) {
+          errors.push(`legacy_as_published.evidence「${legacyEvidence}」檔案不存在——不得指向不存在的 witness`)
+        }
+      }
+    }
+    if (!legacy || legacyRate === null || !legacyEvidence) {
       errors.push(
         `缺 hit_rate_pct 欄。由 items 重算是 ${recomputed === null ? '無法計算' : recomputed}${BASIS}。` +
         '舊格式請補 legacy_as_published: { hit_rate_pct, evidence }（evidence 指向當集播出成品：' +
         '逐字稿／SRT／公開卡），並確認它與播出數字一致；不得只留空欄。'
       )
-    } else if (recomputed !== null && legacy.hit_rate_pct !== recomputed) {
+    } else if (recomputed !== null && legacyRate !== recomputed) {
       warnings.push(
         `legacy_as_published.hit_rate_pct=${legacy.hit_rate_pct} 與 items 重算 ${recomputed}${BASIS} 不同。` +
         `這是已知的 as-published vs 現存 items 落差，證據：${legacy.evidence}。不追改播出值。`
