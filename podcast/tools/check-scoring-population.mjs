@@ -248,6 +248,33 @@ if (!pop.expected_strip) {
   }
 }
 
+// hit_rate_pct 是**真正印給聽眾看的那個數字**，而在 2026-08-21 之前全 repo 沒有任何 gate 讀它：
+// 實測把它從 60 改成 99.9，這支與 compute-verdicts --verify 都照樣 PASS、EXIT=0。
+// 這裡由 items 自行重算再比對；口徑與 compute-verdicts 一致（平手不進分母），
+// 且只要有 data_pending 就不接受任何數字（缺料縮分母算出來的百分比不誠實）。
+{
+  const pendingItems = (pop.items ?? []).filter((item) => !VERDICTS.includes(normVerdict(item.verdict)))
+  const decided = counts['大中'] + counts['中'] + counts['失準']
+  const recomputed = pendingItems.length > 0 || decided === 0
+    ? null
+    : Number((((counts['大中'] + counts['中']) / decided) * 100).toFixed(1))
+  const BASIS = '（口徑：（大中＋中）÷（大中＋中＋失準）；平手不進分母）'
+  if (!('hit_rate_pct' in pop)) {
+    // 欄位不存在＝舊格式（EP40/EP42 就是）。這裡只警告不擋，
+    // 因為「缺欄」那條牙齒長在 compute-verdicts --verify（它會把缺欄算成不一致）。
+    warnings.push(
+      `缺 hit_rate_pct 欄（舊格式）。由 items 重算是 ` +
+      `${recomputed === null ? '無法計算' : recomputed}${BASIS}。` +
+      '補欄前請先確認它與當集實際播報的數字一致——兩者不同就是出貨後被改過，要留更正紀錄。'
+    )
+  } else if (pop.hit_rate_pct !== recomputed) {
+    errors.push(
+      `hit_rate_pct 宣告 ${pop.hit_rate_pct === null ? 'null' : pop.hit_rate_pct}，由 items 重算是 ` +
+      `${recomputed === null ? '無法計算（有未判定列或分母為 0）' : recomputed}${BASIS}`
+    )
+  }
+}
+
 for (const w of warnings) console.warn(`  ⚠ ${w}`)
 if (errors.length) {
   console.error(`BLOCK: ${errors.length} 項計分母體問題`)

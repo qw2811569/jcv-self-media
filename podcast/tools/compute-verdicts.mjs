@@ -770,19 +770,45 @@ if (doVerify) {
     const pop = JSON.parse(fs.readFileSync(popPath, 'utf8'))
     const byCall = new Map((pop.items || []).map((i) => [String(i.stock).split(' ')[0], i]))
     const diffs = []
+    // 舊版只單向掃 results ⊆ pop，而且只比 verdict。於是
+    //   (a) pop 多出來的列沒人管，(b) excess_pp 可以跟 verdict 對不上，
+    //   (c) 對外真正印出去的 expected_strip / hit_rate_pct **完全沒有驗證者**
+    //       （實測把 hit_rate_pct 改成 99.9，這支與 check-scoring-population 都 PASS）。
     for (const r of results) {
       const it = byCall.get(r.code)
       if (!it) { diffs.push(`${r.code} ${r.name}: 現有母體沒有這一檔`); continue }
-      if (it.verdict !== r.verdict) diffs.push(`${r.code} ${r.name}: 現有「${it.verdict}」vs 機械「${r.verdict}」`)
+      if (it.verdict !== r.verdict) diffs.push(`${r.code} ${r.name}: verdict 現有「${it.verdict}」vs 機械「${r.verdict}」`)
+      if (r.excess_pp !== undefined && it.excess_pp !== undefined &&
+          Number(it.excess_pp) !== Number(r.excess_pp)) {
+        diffs.push(`${r.code} ${r.name}: excess_pp 現有 ${it.excess_pp} vs 機械 ${r.excess_pp}`)
+      }
+    }
+    // 反向：現有母體多出來的列（機械算不到）也是不一致
+    const computedCodes = new Set(results.map((r) => r.code))
+    for (const code of byCall.keys()) {
+      if (!computedCodes.has(code)) diffs.push(`${code}: 現有母體有這一檔，機械算不到（母體多列）`)
+    }
+    // 對外印出去的兩個數字：逐項比對，不再只比逐檔 verdict
+    for (const verdict of VERDICTS) {
+      const declared = pop.expected_strip?.[verdict]
+      if (declared === undefined) { diffs.push(`expected_strip 缺「${verdict}」`); continue }
+      if (Number(declared) !== strip[verdict]) {
+        diffs.push(`expected_strip.${verdict}: 現有 ${declared} vs 機械 ${strip[verdict]}`)
+      }
+    }
+    const declaredRate = pop.hit_rate_pct === undefined ? null : pop.hit_rate_pct
+    const computedRate = hitRate === null ? null : Number(hitRate.toFixed(1))
+    if (declaredRate !== computedRate) {
+      diffs.push(`hit_rate_pct: 現有 ${declaredRate === null ? '（缺／null）' : declaredRate} vs 機械 ${computedRate === null ? '無法計算' : computedRate}`)
     }
     console.log('')
     if (diffs.length) {
-      console.error(`❌ --verify：${diffs.length} 筆與現有 scoring-population.json 不一致`)
+      console.error(`❌ --verify：${diffs.length} 項與現有 scoring-population.json 不一致`)
       diffs.forEach((d) => console.error(`   ${d}`))
       console.error('   不一致不代表機械錯——也可能是現有檔是人工填的舊尺。逐筆看 trace 再定。')
       exitCode = 1
     } else {
-      console.log(`PASS --verify：${results.length} 筆與現有 scoring-population.json 完全一致`)
+      console.log(`PASS --verify：${results.length} 筆逐檔 verdict/excess ＋ expected_strip ＋ hit_rate_pct 全部一致`)
     }
   }
 }

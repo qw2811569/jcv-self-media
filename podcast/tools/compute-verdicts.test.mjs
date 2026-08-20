@@ -365,3 +365,36 @@ test('threshold 帶修飾語的散文 → BLOCK，不得只截取裸比較', (t)
   assert.match(run.stderr, /認不得/)
   assert.doesNotMatch(run.stdout, /strip:/)
 })
+
+test('--verify 也要驗對外印的兩個數字：expected_strip 與 hit_rate_pct', (t) => {
+  const fixture = makeFixture()
+  t.after(() => fs.rmSync(fixture.root, { recursive: true, force: true }))
+
+  const baseline = runCompute(fixture.podcastDir, ['--verify'])
+  assert.equal(baseline.status, 0, baseline.stderr)
+  assert.match(baseline.stdout, /PASS --verify/)
+
+  // 只改對外印的那個百分比，逐檔 verdict 一個字都不動。
+  // 2026-08-21 之前這樣改，這支與 check-scoring-population 都照樣 PASS、EXIT=0。
+  const pop = readJson(fixture.podcastDir, 'ep46/scoring-population.json')
+  pop.hit_rate_pct = 99.9
+  writeJson(fixture.podcastDir, 'ep46/scoring-population.json', pop)
+
+  const tampered = runCompute(fixture.podcastDir, ['--verify'])
+  assert.equal(tampered.status, 1, tampered.stdout)
+  assert.match(tampered.stderr, /hit_rate_pct: 現有 99\.9 vs 機械 60/)
+})
+
+test('--verify 反向也要掃：現有母體多出來的列不得被忽略', (t) => {
+  const fixture = makeFixture()
+  t.after(() => fs.rmSync(fixture.root, { recursive: true, force: true }))
+
+  const pop = readJson(fixture.podcastDir, 'ep46/scoring-population.json')
+  pop.items = [...pop.items, { ...pop.items[0], stock: '9999 幽靈股', verdict: '中' }]
+  pop.expected_strip = { ...pop.expected_strip, 中: pop.expected_strip['中'] + 1 }
+  writeJson(fixture.podcastDir, 'ep46/scoring-population.json', pop)
+
+  const run = runCompute(fixture.podcastDir, ['--verify'])
+  assert.equal(run.status, 1, run.stdout)
+  assert.match(run.stderr, /9999: 現有母體有這一檔，機械算不到（母體多列）/)
+})
