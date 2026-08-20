@@ -173,6 +173,24 @@ if (fs.existsSync(sectorPath)) {
   if (hasHtml && epNo0 >= 40) {
     const r = run('check-card-qa.mjs', [epArg])
     results.push(['卡面視覺 QA（尺寸／溢出／裁字／安全區／星期／字型）', r.ok, r.out])
+    // AI 味掃描（humanizer-zh-tw 的機械層）。
+    // 為什麼在這裡：humanizer 整合完之後從來沒跑在任何一批卡上，
+    // 結果連續三次是用戶自己當偵測器。這關把已知形狀擋在交付前。
+    // 它抓不到新造的詞與沒見過的句型——那層仍要人看，closure 有寫。
+    const htmls = (() => {
+      const out = []
+      const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).forEach((e) => {
+        const full = path.join(d, e.name)
+        if (e.isDirectory()) walk(full)
+        else if (e.name.endsWith('.html')) out.push(path.relative(podcastDir, full))
+      })
+      walk(path.join(podcastDir, epArg))
+      return out
+    })()
+    if (htmls.length) {
+      const rh = run('check-humanizer.mjs', [...htmls, '--sync'])
+      results.push(['AI 味掃描（翻案腔／洞察路標／黑話／抒情詞）', rh.ok, rh.out])
+    }
   } else if (hasHtml) {
     results.push(['卡面視覺 QA（不適用）', true,
       `EP${epNo0} 早於機制生效集數 EP40（R33 建立）。實跑會抓到真缺陷（破折號、字型未載入、日期沒配星期），但那些是機制前的舊卡，回溯判紅只會讓人忽略 gate。`])
@@ -272,6 +290,16 @@ if (fs.existsSync(sectorPath)) {
         '本集尚無逐字稿／SRT（未錄音或尚未跑 build-transcript）。產出後此關自動掃 NO-DIRECTIVE（EP47 生效）。'])
     }
   }
+}
+
+// 待更正處置（Brief 3A · sinceEp=47）：上一集與更早未結案的 recording-corrections.md
+// ⚠ 條目要逐條裁處，不然更正清單建了等於沒建——EP42-45 的 ⚠ 躺了 17 天零處置、零 gate 會叫。
+// 兩層裁決（詳見 podcast/gates/ERRATA-GATE-closure.md）：EP47 前的積欠只報不擋
+//（舊帳不能永遠綁架新集），EP47 起未裁處 = 擋下一集出貨。無條件 spawn——
+// 積欠要在每一次 check-all 都看得見，不能因為本集 <47 就整關消失。
+{
+  const r = run('check-errata-dispositions.mjs', [epArg])
+  results.push(['待更正處置（⚠ 逐條裁處／積欠列帳）', r.ok, r.out])
 }
 
 // 視覺簽核（P0-4 §C3）：機械 gate 驗不了視覺平衡、文案聲音、跨卡敘事、品牌感。

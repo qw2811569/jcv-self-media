@@ -35,8 +35,10 @@ const EXPECTED_CHILD_GATES = [
   'check-definition-lock.mjs',
   'check-ep-deliverables.mjs',
   'check-ep-return-basis.mjs',
+  'check-errata-dispositions.mjs',
   'check-forecast-contracts.mjs',
   'check-holdings-signoff.mjs',
+  'check-humanizer.mjs',   // 2026-08-19：AI 味掃描（humanizer 機械層）接進交付前
   'check-ma20-coverage.mjs',
   'check-market-pack.mjs',
   'check-predicate-parity.mjs',

@@ -413,6 +413,7 @@ Qwen / GLM 文案檢查：
 |---|---|---|---|---|
 | `CARD-RHYTHM-01` | 色彩節奏 淺→…→深，深色只准最後一張（§4.1） | `render.mjs` `assertColorRhythm`：`.card` 的 cream／dark class 序列 | BLOCK | ✅ live · mutation 驗過 |
 | `CARD-COVER-01` | 封面大標必須點名個股（§G） | `lint-deliverable` 規則 11 · **fail-closed**：同目錄 `card-data.json` 有 `stocks[]` 就驗，除非明文 `data-subject="macro"` | BLOCK | ✅ live · mutation 驗過 |
+| `CARD-ENTITY-01` | 未具名機構型報告信源須有 research 例外原因（`production-guideline.md` `ENTITY-FIRST`） | `lint-deliverable` 規則 11b · EP46 起只掃同一 `.card` 的「未具名／匿名」與 EP46 exact regression guard；未辨識信源／法律匿名分型驗證。其餘歧義詞形由規則 11c import `scan-entity-first.mjs` 的 `scanHtml` 印成 `[ENTITY-FIRST-WARN]`（file:line，report-only、exit 不變）供人工判斷，不 hard fail | BLOCK | ✅ live · EP46 guard 1 TP／0 FP · 正反與 mutation fixture；寬詞形 WARN 進標準 lint 路徑、exit-neutral |
 | `CARD-COPY-01` | 禁破折號 | `lint-deliverable` 規則 4 | BLOCK | ✅ live |
 | `CARD-COPY-02` | 已知「台灣人看不懂」句型（給錢看／N×／大盤自己跌…） | `lint-deliverable` 規則 10 · **白名單** | BLOCK | ✅ live · 每被抓一次加一條 |
 | `CARD-ILLO-01` | 插畫線寬階梯、≥2 標籤、無未標記文字、單一橘色錨點 | `ep<N>/*/shot.mjs` | BLOCK | ✅ live |
