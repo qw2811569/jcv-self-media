@@ -119,7 +119,37 @@ else { console.error('--scan 內容不是陣列，也不是 {rows:[]}'); process
 
 // as-of 整合的必要欄位（發布列一律要能追溯到解析後的交易日窗）
 const REQUIRED = ['published_return_pct', 'return_basis', 'return_status', 'source_trace', 'resolved_end', 'trading_days_used']
+
+// 開獎掃描（reveal-scan）多一個欄位：`excess_pp_vs_taiex_total_return`。
+// **每一個 verdict 都由它決定**，而 2026-08-21 之前 REQUIRED 不含它、全 repo 也沒有任何
+// checker 讀它——只有消費者、沒有驗證者。基準若被換成價格指數而非報酬指數
+// （正是 EP40→EP42 修正過的那個錯），八檔會同向平移而全程沒有 gate 會亮。
+// 判定條件用「meta.benchmark 在不在」，不用集號、不用檔名——週三對帳單那份沒有這個欄位。
+const revealMode = Boolean(meta?.benchmark)
+if (revealMode) REQUIRED.push('excess_pp_vs_taiex_total_return')
 const usedDatasets = new Set()
+
+// 開獎模式：先驗 benchmark 自己算得對，再用它重算每一列的 excess。
+// meta.benchmark 是 typed 的（start_value / end_value / return_pct），所以這是純算術，不是抽驗。
+let benchmarkReturnPct = null
+if (revealMode) {
+  const b = meta.benchmark
+  for (const k of ['name', 'start_date', 'start_value', 'end_date', 'end_value', 'return_pct']) {
+    if (b[k] === undefined || b[k] === null || b[k] === '') B(`meta.benchmark 缺 ${k}（開獎的超額報酬全部靠它）`)
+  }
+  if (!/報酬指數/.test(String(b.name ?? ''))) {
+    B(`meta.benchmark.name「${b.name}」不是報酬指數——EP40→EP42 修正過的錯就是拿價格指數當基準，除息週會差 1–2pp`)
+  }
+  const s0 = Number(b.start_value)
+  const s1 = Number(b.end_value)
+  if (Number.isFinite(s0) && Number.isFinite(s1) && s0 > 0) {
+    const recomputed = ((s1 / s0) - 1) * 100
+    if (Math.abs(recomputed - Number(b.return_pct)) > 0.0005) {
+      B(`meta.benchmark.return_pct=${b.return_pct} 與 ${b.start_value}→${b.end_value} 重算 ${recomputed.toFixed(6)} 不符`)
+    }
+    benchmarkReturnPct = Number(b.return_pct)
+  }
+}
 
 for (const r of rows) {
   const tag = `${r.id ?? '?'} ${r.name ?? ''}`.trim()
@@ -147,8 +177,30 @@ for (const r of rows) {
       B(`【${tag}】有 corporate action 但 return_basis=${r.return_basis}（必 total_return_adjusted）`)
     if (r.adjustment_method === 'none' || r.adjustment_method == null)
       B(`【${tag}】有 corporate action 但 adjustment_method=${r.adjustment_method}（不得為 none）`)
-    const cash = Number(r.cash_dividend_per_share) || 0
-    const stock = Number(r.stock_dividend_ratio) || 0
+    // `Number('')` 與 `Number(null)` 都是 0，再 `|| 0` 一樣是 0——空值於是偽裝成「本來就沒有配息」，
+    // 一次廢掉下面兩道檢查：`cash > 0` 短路掉「published 不得等於 raw」，
+    // 而公式抽驗的 expect 退化成 raw，published 也等於 raw，差 0 照樣過。
+    // 實測：ep46 的 8028 標成配息但金額留空、published==raw → 整支 PASS。
+    const strictNum = (v) => {
+      if (v === null || v === undefined) return null
+      if (typeof v === 'number') return Number.isFinite(v) ? v : null
+      const t = String(v).trim()
+      if (t === '') return null
+      const n = Number(t)
+      return Number.isFinite(n) ? n : null
+    }
+    const cashRaw = strictNum(r.cash_dividend_per_share)
+    const stockRaw = strictNum(r.stock_dividend_ratio)
+    // 標了現金／股票股利卻沒有金額 → BLOCK。缺值不是 0，缺值是「不知道」。
+    const types = r.corporate_action_types || []
+    const saysCash = types.some((t) => /cash|現金|除息/i.test(String(t)))
+    const saysStock = types.some((t) => /stock|股票|配股|除權/i.test(String(t)))
+    if (saysCash && cashRaw === null)
+      B(`【${tag}】corporate_action_types 含現金股利，但 cash_dividend_per_share=${JSON.stringify(r.cash_dividend_per_share)}（空值不是 0，是「不知道」）`)
+    if (saysStock && stockRaw === null)
+      B(`【${tag}】corporate_action_types 含股票股利，但 stock_dividend_ratio=${JSON.stringify(r.stock_dividend_ratio)}（空值不是 0，是「不知道」）`)
+    const cash = cashRaw ?? 0
+    const stock = stockRaw ?? 0
     if ((cash > 0 || stock > 0) && Number(r.published_return_pct) === Number(r.debug_raw_return_pct))
       B(`【${tag}】published_return_pct 等於 raw（配息>0 卻沒還原，adj 沒生效）`)
     // 公式抽驗（單一事件才能單式重算；多事件標人工抽驗）— 只驗純現金/現金+配股，不含現增減資
@@ -165,8 +217,25 @@ for (const r of rows) {
     }
   }
 
+  // (3b) 開獎模式：excess 必須等於 published_return_pct − benchmark.return_pct
+  // 這是決定每一個 verdict 的那個數，在此之前沒有任何 checker 讀它。
+  if (revealMode && benchmarkReturnPct !== null && Number.isFinite(Number(r.published_return_pct)) &&
+      Number.isFinite(Number(r.excess_pp_vs_taiex_total_return))) {
+    const expected = Number(r.published_return_pct) - benchmarkReturnPct
+    const declared = Number(r.excess_pp_vs_taiex_total_return)
+    // 兩邊都四捨五入到 4 位，容差取 0.001pp（單純吸收小數位表示差異，不吸收口徑差異）
+    if (Math.abs(expected - declared) > 0.001) {
+      B(`【${tag}】excess_pp_vs_taiex_total_return=${declared} 與 ${r.published_return_pct} − ${benchmarkReturnPct}（基準）＝ ${expected.toFixed(4)} 不符`)
+    }
+  }
+
   // (4) price-jump sanity gate：沒標 action 但 |報酬| 超門檻 → 疑漏標減資/現增/分割（穿透漏洞 #1）
-  if (!r.corporate_action_flag && r.return_basis === 'raw_no_action' &&
+  // 2026-08-21 拿掉 `r.return_basis === 'raw_no_action'` 這個 conjunct：
+  // EP42 起的 reveal-scan 把「窗內無事件」列一律標 total_return_adjusted（ep42/44/46 共 23 列全部），
+  // 於是這條 AND 的第二項恆偽、gate 對開獎路徑 100% 不可達。
+  // 實測：ep46 的 3017 published_return_pct 改成 180 仍 PASS；只把 basis 換成 raw_no_action 才 BLOCK。
+  // 要問的是「沒標 corporate action 卻出現異常報酬」，這跟用哪種 basis 表達無關。
+  if (!r.corporate_action_flag &&
       Number.isFinite(Number(r.published_return_pct)) && Math.abs(Number(r.published_return_pct)) > sanityPct)
     B(`【${tag}】無 corporate action 但週報酬 ${r.published_return_pct}% 超 ±${sanityPct}%，疑漏標減資/現增/分割 → 人工確認事件分類（不得直接發布）`)
 

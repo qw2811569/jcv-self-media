@@ -86,6 +86,7 @@ function createCase(name, {
   omitStubs = [],
   failingStubs = [],
   omitCapabilities = [],
+  includeRevealScan = false,
 }) {
   const podcastDir = path.join(scratch, name, 'podcast')
   const isolatedTools = path.join(podcastDir, 'tools')
@@ -93,6 +94,10 @@ function createCase(name, {
   mkdirSync(isolatedTools, { recursive: true })
   mkdirSync(episodeDir, { recursive: true })
 
+  if (includeRevealScan) {
+    // 開獎掃描：決定對外命中率的 published_return_pct 與 excess 都在這一份裡。
+    writeFileSync(path.join(episodeDir, 'reveal-scan-contract.json'), `${JSON.stringify({ rows: [] }, null, 2)}\n`)
+  }
   writeFileSync(
     path.join(isolatedTools, 'ep-deliverables.check-all.mjs'),
     readFileSync(checkAllSource, 'utf8'),
@@ -526,4 +531,41 @@ test('shorts-skipped 要綁集號、日期與那一份逐字稿，且與 shorts.
   ]) {
     assert.ok(block.includes(needle), `shorts-skipped 檢查缺「${needle}」：${why}`)
   }
+})
+
+
+// ── 2026-08-21：報酬口徑「適不適用」要由產物決定，不是由星期幾決定 ──────────
+// 舊版靠 slot 判斷，把週五開獎集記成「不適用＝通過」，理由字串還寫
+// 「週五集無對帳單/族群榜 scan 輸出」——那是錯的事實：`ep<N>/reveal-scan-contract.json`
+// 就是 scan 輸出，而且是全鏈唯一決定對外命中率的那一份。
+// 於是那組數字走的是唯一一條沒有 checker 的路（ep42/ep44/ep46 都沒有 return-basis.config.json）。
+test('有 reveal-scan 但 return-basis.config 沒指向它 → 多一關判紅，不得靜默略過', () => {
+  const withScan = runWedCase('reveal-scan-uncovered', {
+    includeMarketPack: true,
+    includeSectorBoard: true,
+    includeRevealScan: true,
+  })
+  assert.equal(withScan.status, 1, withScan.all)
+  assert.match(withScan.all, /報酬口徑（開獎掃描 ep39\/reveal-scan-contract\.json）/)
+  assert.match(withScan.all, /等於這關沒跑/)
+  assert.doesNotMatch(withScan.all, /報酬口徑（不適用）/)
+
+  // 同一組 fixture 沒有 reveal-scan 時不得多這一關（避免無條件加紅）
+  const without = runWedCase('reveal-scan-absent', {
+    includeMarketPack: true,
+    includeSectorBoard: true,
+  })
+  assert.doesNotMatch(without.all, /報酬口徑（開獎掃描/)
+})
+
+test('return-basis.config 有指向 reveal-scan 時不再多判一關', () => {
+  const covered = runWedCase('reveal-scan-covered', {
+    includeMarketPack: true,
+    includeSectorBoard: true,
+    includeRevealScan: true,
+    returnBasisConfig: { scan: 'ep39/reveal-scan-contract.json', footer: 'stub' },
+  })
+  assert.doesNotMatch(covered.all, /報酬口徑（開獎掃描/)
+  assert.ok(covered.calls.some(([s2, , scan]) => s2 === 'check-ep-return-basis.mjs' && scan === 'ep39/reveal-scan-contract.json'),
+    JSON.stringify(covered.calls))
 })

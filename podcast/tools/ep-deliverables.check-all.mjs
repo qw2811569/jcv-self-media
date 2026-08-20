@@ -147,10 +147,33 @@ if (fs.existsSync(rbConfigPath)) {
   checks.push(['報酬口徑（除權息還原＋footer 實餵驗證）', '__missing_config__', []])
 }
 
+// 週五開獎集也有 scan 輸出：`ep<N>/reveal-scan-contract.json`，裡面正是八檔的
+// published_return_pct 與 excess_pp_vs_taiex_total_return——決定對外命中率的那組數字。
+// 2026-08-21 之前這裡靠 slot 判斷，把週五集記成「不適用＝通過」，理由字串還寫
+// 「週五集無對帳單/族群榜 scan 輸出」——那是**錯的事實**。
+// 於是對外命中率走的是全鏈唯一一條沒有 checker 的路。改成看產物在不在，不看星期幾。
+const revealScanRel = `${epArg}/reveal-scan-contract.json`
+const hasRevealScan = fs.existsSync(path.join(podcastDir, revealScanRel))
+const revealCovered = fs.existsSync(rbConfigPath) && (() => {
+  const cfg = JSON.parse(fs.readFileSync(rbConfigPath, 'utf8'))
+  const entries = Array.isArray(cfg.checks) ? cfg.checks : [cfg]
+  return entries.some((entry) => entry.scan === revealScanRel)
+})()
+if (hasRevealScan && !revealCovered) {
+  checks.push([`報酬口徑（開獎掃描 ${revealScanRel}）`, '__missing_reveal_config__', []])
+}
+
 const results = [...results0]
 for (const [label, script, args] of checks) {
   if (script === '__missing_config__') {
     results.push([label, false, `週三集必須有 ${epArg}/return-basis.config.json（每個 check 都要宣告 scan 與 footer）— 沒有或缺欄等於這關沒跑`])
+    continue
+  }
+  if (script === '__missing_reveal_config__') {
+    results.push([label, false,
+      `${epArg}/reveal-scan-contract.json 存在（決定對外命中率的 published_return_pct 與 excess 都在裡面），` +
+      `但 ${epArg}/return-basis.config.json 沒有任何一筆 checks[].scan 指向它 — 等於這關沒跑。` +
+      `補一筆 {"role":"reveal_scan","scan":"${epArg}/reveal-scan-contract.json","footer":"<開獎卡 footer 實際寫的來源>"}。`])
     continue
   }
   if (!fs.existsSync(path.join(podcastDir, 'tools', script))) {
@@ -420,8 +443,10 @@ if (hasAudio) {
 }
 
 // 明報哪些 gate 不適用本集與理由（孤兒 checker 防線）
-if (!fs.existsSync(rbConfigPath) && slot !== 'wed') {
-  results.push(['報酬口徑（不適用）', true, `週五集無對帳單/族群榜 scan 輸出；此關適用週三集。要跑就補 ${epArg}/return-basis.config.json`])
+// 「不適用」必須由**產物在不在**決定，不能由星期幾決定：這一集若有任何 scan 輸出，
+// 它就適用，缺 config 是 FAIL 不是 pass（上面 __missing_reveal_config__ 已擋）。
+if (!fs.existsSync(rbConfigPath) && slot !== 'wed' && !hasRevealScan) {
+  results.push(['報酬口徑（不適用）', true, `${epArg}/ 底下沒有任何 scan 輸出（無對帳單／族群榜／開獎掃描）可驗`])
 }
 
 // 發佈狀態（不是 FAIL 條件，但要明報）
