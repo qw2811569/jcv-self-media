@@ -26,12 +26,18 @@
       "source_html": "目標價/EP46-目標價-2026-08-18.html"
     },
     "weekly_taiwan_watch": {
-      "cover": "每週台股大小事/EP46-每週台股大小事-01-cover.png",
-      "lead_event": "每週台股大小事/EP46-每週台股大小事-02-lead-event.png",
-      "event_2": "每週台股大小事/EP46-每週台股大小事-03-event-2.png",
-      "event_3": "每週台股大小事/EP46-每週台股大小事-04-event-3.png",
-      "event_4_close": "每週台股大小事/EP46-每週台股大小事-05-event-4-close.png",
-      "source_html": "每週台股大小事/EP46-每週台股大小事.html"
+      "feed": "每週台股大小事/calendar-feed.json",
+      "calendar": "每週台股大小事/calendar.json",
+      "editorial": "每週台股大小事/editorial.json",
+      "card_data": "每週台股大小事/card-data.json",
+      "html": "每週台股大小事/EP46-每週台股大小事.html",
+      "cards": {
+        "cover": "每週台股大小事/EP46-每週台股大小事-01-cover.png",
+        "lead-event": "每週台股大小事/EP46-每週台股大小事-02-lead-event.png",
+        "event-2": "每週台股大小事/EP46-每週台股大小事-03-event-2.png",
+        "event-3": "每週台股大小事/EP46-每週台股大小事-04-event-3.png",
+        "event-4-close": "每週台股大小事/EP46-每週台股大小事-05-event-4-close.png"
+      }
     }
   },
   "contract_ref": {

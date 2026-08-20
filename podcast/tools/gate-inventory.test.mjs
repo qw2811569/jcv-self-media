@@ -48,6 +48,7 @@ const EXPECTED_CHILD_GATES = [
   'check-shorts.mjs',
   'check-tracking-universe.mjs',
   'check-visual-signoff.mjs',
+  'check-weekly-taiwan-watch.mjs',
   'compute-verdicts.mjs',
   'lint-deliverable.mjs',
   'verify-published-calls.mjs',
@@ -57,7 +58,10 @@ const EXPECTED_CHILD_GATES = [
 // 分開列是因為它們不被 check-all spawn，卻是 run-slot DAG 的節點——
 // 混進上面那組會讓「check-all 會 spawn 它」這句註解變成謊。
 const EXPECTED_DAG_PRODUCERS = [
+  'build-weekly-taiwan-watch.mjs',
   'collect-reveal-daily.mjs',   // ②格 stage_a 紅天數的唯一輸入
+  'collect-weekly-taiwan-watch-calendar.mjs',
+  'render-weekly-taiwan-watch.mjs',
 ]
 
 // 三種依賴，缺了的後果完全不同——混成一組會讓訊息騙人。全部都要進版控，
@@ -67,13 +71,23 @@ const DEPENDENCY_TIERS = [
     'data/forecast-roster.json',   // check-roster-coverage.mjs:20 top-level readFileSync，無護衛
     'data/stock-names.json',       // 同上，:21
     'data/ordinary-share-rule.json', // lib/ordinary-share.mjs 在 import 時讀
+    'data/weekly-taiwan-watch-authorities.json',
     'tools/lib/biaotai-disclosure.mjs',
+    'tools/lib/card-family-cover-contract.mjs',
     'tools/lib/card-qa-base.mjs',
     'tools/lib/market-fetch.mjs',
     'tools/lib/ordinary-share.mjs',
+    'tools/lib/weekly-taiwan-watch-gate.mjs',
+    'tools/lib/weekly-taiwan-watch-render.mjs',
+    'tools/lib/weekly-taiwan-watch-visual-lock.mjs',
+    'tools/lib/weekly-taiwan-watch.mjs',
   ]],
   ['runtime 必需（載得起來，但那一關跑不完）', [
     'tools/market-pack.schema.json',  // check-market-pack 驗契約要用
+    'tools/weekly-taiwan-watch.calendar.schema.json',
+    'tools/weekly-taiwan-watch.card-data.schema.json',
+    'tools/weekly-taiwan-watch.editorial.schema.json',
+    'tools/weekly-taiwan-watch.feed.schema.json',
     'data/sector-taxonomy.json',      // collect-sector-board.mjs:155
     'tools/calibrate-flow-tolerance.mjs', // check-market-pack.mjs:442 叫操作者去跑它
   ]],

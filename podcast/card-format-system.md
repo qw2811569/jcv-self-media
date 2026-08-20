@@ -44,12 +44,13 @@
 **命中率分兩種別混**：validation-spec 的命中率是**內部回測**（策略好不好）；本決議「族群預測榜命中」是**對外社群 track record**（週五喊→下週三開獎）。兩套分開。
 **節奏對齊**：validation-spec §7 週一/三/五＝**資料文件**交付節奏；本決議週三/週五＝**podcast 集數＋圖卡發佈**節奏，消費既有資料文件，不衝突。
 
-## 1. 內容格式分類（3 大家族 + 2 附屬 = 5 種可生產出物）
+## 1. 內容格式分類（4 大家族 + 2 附屬 = 6 種可生產出物）
 
 | canonical | 中文 | 用途 | 產出 | 對應 |
 |---|---|---|---|---|
 | `stock_deep_dive` | 個股解析 | 單檔完整邏輯/風險/下車門檻 | 1 封面 + 3-5 內頁 | EP29 技嘉、EP30 三集瑞 |
 | `weekly_scorecard` | 每週對帳單 | 固定追蹤池報酬+紀律回顧 | 1 封面 + 1-2 明細 | EP28 |
+| `weekly_taiwan_watch` | 每週台股大小事 | 週五集的下週事件前瞻 | 1 封面 + 4 事件 | EP46 起 |
 | `sector_board.actual` | 本週族群榜 | 實際族群輪動 + 開獎 | 1 封面 + 1 排行榜(+開獎頁) | EP29 本週族群榜 |
 | `sector_board.forecast` | 下週預測榜 | 族群榜的預測變體（非第 4 家族） | 1 封面 + 1 預測榜 | 新 |
 | `stock_monthly_review` | 個股月考（附屬） | 個股解析事後 1 個月回測，避免「放煙火只講不追蹤」 | 1 頁，併入月底對帳單 | 新（奎叔加） |
@@ -139,6 +140,44 @@
   7. **下週「點名」＝挑「偷偷買進」的埋伏股（2026-07-10 用戶定調）**：下週個股點名的價值＝**籌碼先進、價還沒反映**。篩選尺＝**真雙手（外資≥500 且 投信≥500 同向買）× 本週價還沒動（≤ +3%，最好持平/微跌）**。**已明顯發動的（本週漲一段、如 >+8%）即使法人在買，只列「次選／追高留意」、不當主力點名**（用戶原話：「我要的是偷偷買進，而不是已經漲得過兇的」）。且點名**不能只回收自己/上集講過的股**，要從全市場撈節目沒講過的新血（EP36 案例：留義隆 −0.3%/微星 +1.4%/遠東銀 +0.4% 埋伏型，剔除南茂 +11.4%/鈺創 +20%/環球晶 +7.6% 追高型）。
   6. **每個數字錄前重拉當週窗**：禁止沿用上一集/舊窗的張數（EP34 老卡「友達倒 23 萬」是 3 日舊數，實際本週友達外資買超 +3 萬）。族群籃子逐檔重算。
 - **絕對日期規則**（2026-07-03 用戶裁定）：圖文會被回看，「上週/本週/下週」每張卡**第一次出現必掛絕對日期**——封面主標鎖定不動字，改用固定「週期行」slot（主標下方 `下週＝M/D – M/D`，31px Noto Sans 900、日期橘色）；開獎頁 m-note 寫「M/D（EP.NN）發的表，用本週 M/D–M/D 驗證」＋欄頭帶窗；矩陣 m-note、排行 r-note 開頭同樣掛窗。top bar「截至 M/D」＝資料截止日，與預測對象週分開，不混用。
+
+### 4.2 「每週台股大小事」系列 LOCK（2026-08-18 用戶定案 · EP46 起）
+
+**角色邊界**：這是週五集的下週前瞻，canonical id＝`weekly_taiwan_watch`。既有「本週台股大事」四週 pilot 是收盤後回顧，兩者不得共用 schema、checker 或檔名。
+
+**固定五張＝一張封面＋四張事件**：封面先回答這週的事件叢集與判讀主軸；四張事件卡各自承載一件事件與一段「我會看什麼」。頁序與 role 永久固定，之後不得依當週素材重拆。
+
+| 頁 | role | 固定責任 | 色彩 |
+|---|---|---|---|
+| 1 | `cover` | 本週事件叢集、日期範圍與判讀主軸 | cream |
+| 2 | `lead-event` | 第一順位事件 | cream |
+| 3 | `event-2` | 第二順位事件 | cream |
+| 4 | `event-3` | 第三順位事件 | cream |
+| 5 | `event-4-close` | 第四順位事件與收尾 | ink 深底 |
+
+> **大標是常數不是欄位**（2026-08-18 用戶定：「每週台股大小事，大標就是這幾個字」）：
+> `weekly-taiwan-watch.editorial.schema.json` 的 `cover.headline` 用 `const` 釘死，改成別的字 build 就 fail。
+> 帶狀系列每週固定發，大標週週漂就認不出是同一個系列；本週在演什麼寫 kicker。
+
+
+**封面 anatomy 鎖死**：top meta → 系列 tag → kicker（本週在演什麼）→ 涵蓋事件日期範圍 → **headline 固定＝「每週台股大小事」** → 一句判讀問題 → 四格事件總覽（每格另帶一條已核准的判讀角度）→ 淡浮水印 → footer。日期、台灣／全球標籤與事件全名都由 calendar 產生；判讀角度只可 deterministic 重用該事件已核准的 detail，不得另開第四個人工文案 seam。封面不得只寫系列名。
+
+**事件卡 anatomy 鎖死**：top meta → 市場 tag → `YYYY-MM-DD(Ddd)`＋台灣時間 → 事件標題 → 一句已確認事實 → `我會看什麼` 判讀塊 → 兩格判讀拆解＋一格判讀邊界 → 時間不確定列（有才顯示）→ 雙來源 footer。每張恰好一個 calendar event；同日且共用一個判讀脈絡的事件可標為 `linked_cluster`，每一項 claim 仍各自要官方與第二來源。無關事件不得塞進同一 cluster。
+
+**版型與尺寸**：CSS canvas 與輸出 PNG 都是 `1080×1080`，`deviceScaleFactor=1`。外距上 52px、左右 64px、下 48px；top 與 footer 安全區不得小於 40px。色彩只用 DESIGN LOCK：cream `#F4EEE1`、ink `#23201B`、orange `#F0501C`、micro `#A99A86`、gloss `#6F665B`、line `#D8CDBA`；淡浮水印以 ink 搭配 `opacity:.045`，不另造第四色。色彩節奏固定淺、淺、淺、淺、深。
+
+**字級 LOCK**：封面標題 Noto Serif TC 900／96px／letter-spacing 8px；日期 Gloock 52px；事件標題 Noto Serif TC 900／64px／line-height 1.18／CJK letter-spacing 8px；事件標題內的 Latin run 固定 letter-spacing 0.5px 且不在單字內換行，由 renderer 處理，不開放 editorial 重打機器標題；事實 Noto Serif TC 27px／line-height 1.5；判讀 Noto Serif TC 900／37px／line-height 1.42；tag 19px；台灣時間 PlexMonoB 21px；top 16px；footer 13px。不得每週縮字塞內容；全 CJK 超長標題由 collector 擋下並重取精簡的 machine title。
+
+**資料 ownership 有三層，不能混寫**：
+
+- `calendar-feed.json` 是**機器擁有的 calendar contract input**。本系列採 contract 路線，不在 renderer 內抓網頁，也不從 draft regex 抄事件；上游 exporter 依契約填日期、時間精度、machine entity、claim-level evidence、來源與 configured candidate set，`producer=calendar-contract/v1`、`mode=machine_generated`、`coverage=configured`。人工不得直接改 facts；若某週只能人工填日期或事件，必須維持 preview，不得冒充 release。`configured` 只表示契約輸入的候選集合完整，不宣稱掃完世界上所有事件。此 repo 的 collector 會重跑並要求 feed 到 calendar canonical exact equality，官方來源則由受控 authority registry 的 publisher 與 exact hostname 導出，不能由輸入自己自稱。
+- `calendar.json` 只由 `collect-weekly-taiwan-watch-calendar.mjs` 產生。它記 feed hash、collector id／version、candidate count 與 emitted count。build 與 release 都重跑 collector 並要求 canonical exact equality；feed 有第 5 個 candidate 而 calendar 少一件時必須失敗。`date_only` 與 `unannounced` 不得塞假 `00:00`。
+- `editorial.json` 是唯一人工判讀面。封面只准 kicker／headline／question；事件 slot 只准 `role + event_id + watch + details`。禁止重打日期、時間、事件標題、machine entity 與來源。機械層只硬擋空白、TODO、日期時間、machine entity、完整重貼事件標題或事實、exact duplicate 與 calendar hash 漂移；「換詞後仍只是重述」不得用未校準的字串比例冒充語意判定，改由至少兩位 reviewer 以四個 `event_id` 的結構化 `CARD-COPY-06` 收據逐卡判定。兩位未核准就不准 release。
+- `card-data.json` 是 builder 對 machine facts 與人工判讀做 deterministic join 的產物，必須記 `feed_sha256`、`calendar_sha256` 與 `editorial_sha256`。renderer 只讀這份已驗資料，不讀 draft，也不自動補「看市場反應」之類的 fallback。
+
+**產生與 gate 固定**：先跑 `tools/collect-weekly-taiwan-watch-calendar.mjs`，再由 `tools/build-weekly-taiwan-watch.mjs` 產 card-data，最後由 `tools/render-weekly-taiwan-watch.mjs` 產 HTML 與五張 PNG。每集子夾的 `shot.mjs` 只轉交共用 renderer。`deliverables.json` 的 canonical artifact key 是 trusted family selector；HTML 必另宣告一致的 `data-card-family="weekly_taiwan_watch"`。`check-card-qa.mjs` 動態讀本檔家族表的「產出」欄核對封面數，不在 checker 硬編一張；刪 HTML attribute 也不能關掉 gate。render 後必跑 `check-card-source-alignment.mjs ep<N> --record`，把 feed、calendar、editorial、card-data、HTML、renderer 與解碼後 RGBA 像素綁進 receipt。`ep-deliverables.check-all.mjs` 從 EP46 週五集強制 presence，刪 manifest role 不能跳過；任何集只要主動宣告 role 也必須完整驗。checker 同時重算 feed／facts／judgment join、固定 role 與路徑、HTML exact equality、同系列 PNG exact equality、PNG 1080 方形與 `lint-deliverable --profile card`。
+
+**內容限制**：日期與星期一律由 datetime 產生；個股用全名；卡面禁破折號、過程宣告與防衛性用語堆疊。免責只在第 5 張按 card profile 留一次，不把口播免責搬上其他卡。
 
 各格式建議左上角加一個系列 icon（放大鏡/帳本/長條圖）做一眼識別。完整 slot 表見 `.tmp/podcast-format-system/proposals.md`。
 

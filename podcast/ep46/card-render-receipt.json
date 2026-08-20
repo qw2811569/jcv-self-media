@@ -1,0 +1,68 @@
+{
+  "_purpose": "卡圖 ↔ 資料源的綁定。只 hash PNG／JPEG 檔案的話，用錯資料 render 的圖只要沒人動它就永遠通過。",
+  "_decoded_note": "output hash 用解碼後的像素，不是檔案 bytes——PNG 重壓縮或 JPEG metadata 改寫會換 bytes但畫面可能不變，用檔案 hash 會製造假警報。",
+  "episode": "EP46",
+  "recorded_at": "2026-08-18 16:20:07",
+  "source_hashes": {
+    "每週台股大小事/calendar-feed.json": "b485afc7c42f7bd907f46b32e9dc782618a6dd60ec907dc418b3cb7c854c3345",
+    "每週台股大小事/calendar.json": "e0afc51f89c07e052a641cffe985dcf52952c424077dd1802e6056b7340a25df",
+    "每週台股大小事/card-data.json": "0a61e0a257acc004f1434ce4c6ce306b53f52dc5854483ae843366d795e2cc65",
+    "每週台股大小事/editorial.json": "8f1480e17d69a3a5ec959f901c4847925245f3263b3f8ff18790eb327fdac672"
+  },
+  "template_hashes": {
+    "每週台股大小事/EP46-每週台股大小事.html": "1e18963e1dd519a74cce1a48cea1ef66a979cd1a0a832d39cb192f825a7aa5e1"
+  },
+  "render_fingerprint": {
+    "shared": [
+      "tools/render-card.mjs:absent",
+      "tools/lib/card-render.mjs:absent",
+      "tools/gen-sector-card.mjs:7c5a95fe447bfb01",
+      "tools/gen-weekly-scorecard.mjs:b2d0a425b08bf0aa",
+      "tools/lib/episode-artifacts.mjs:975e44cc478e88cd",
+      "tools/lib/scorecard-render.mjs:5fda67ab755d48ed",
+      "tools/render-weekly-taiwan-watch.mjs:69e028d9348f9bd4",
+      "tools/lib/weekly-taiwan-watch.mjs:a1dfedb8981ca459",
+      "tools/lib/weekly-taiwan-watch-render.mjs:b0e82cb1bd4e690e"
+    ],
+    "episode_local": [
+      "每週台股大小事/shot.mjs:ac851563499ec946"
+    ]
+  },
+  "cards": [
+    {
+      "rel": "每週台股大小事/EP46-每週台股大小事-01-cover.png",
+      "hash": "348db4faff1943921542473c1a15472856ee09090a8fbbe3254159c91a917f7c",
+      "size": "1080x1080",
+      "method": "ffmpeg_rgba_pixels",
+      "pixel_format": "rgba8-v1"
+    },
+    {
+      "rel": "每週台股大小事/EP46-每週台股大小事-02-lead-event.png",
+      "hash": "90075f70c692a442c59144025e0838fa6cc936e5800a6a7c0d6226aa28c6a122",
+      "size": "1080x1080",
+      "method": "ffmpeg_rgba_pixels",
+      "pixel_format": "rgba8-v1"
+    },
+    {
+      "rel": "每週台股大小事/EP46-每週台股大小事-03-event-2.png",
+      "hash": "6acfd7cf97ee508f3fa4173ccd25fd277d67ef734266ecbda6125fe85005ddd5",
+      "size": "1080x1080",
+      "method": "ffmpeg_rgba_pixels",
+      "pixel_format": "rgba8-v1"
+    },
+    {
+      "rel": "每週台股大小事/EP46-每週台股大小事-04-event-3.png",
+      "hash": "ac3e59d00953873124ce41acb6c025ed9b41ab568e02a044a95b749b7ce83f2a",
+      "size": "1080x1080",
+      "method": "ffmpeg_rgba_pixels",
+      "pixel_format": "rgba8-v1"
+    },
+    {
+      "rel": "每週台股大小事/EP46-每週台股大小事-05-event-4-close.png",
+      "hash": "de9b49ef6a7d08e1df4a1b643af76fe147597b68d91e8c55d7d3ff992c44d950",
+      "size": "1080x1080",
+      "method": "ffmpeg_rgba_pixels",
+      "pixel_format": "rgba8-v1"
+    }
+  ]
+}

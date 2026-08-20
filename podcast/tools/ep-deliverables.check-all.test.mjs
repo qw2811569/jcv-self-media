@@ -30,6 +30,7 @@ after(() => rmSync(scratch, { recursive: true, force: true }))
 // `<POD>` 會在比對前替換成 temp podcastDir。
 const EXPECTED_WED_INVOCATIONS = [
   ['check-ep-deliverables.mjs', 'ep39', '--slot', 'wed'],
+  ['check-weekly-taiwan-watch.mjs', 'ep39', '--slot', 'wed'],
   ['check-roster-coverage.mjs'],
   ['lint-deliverable.mjs', 'ep39/draft.md'],
   ['lint-deliverable.mjs', 'ep39/title-and-description.md'],
@@ -66,7 +67,7 @@ const EXPECTED_WED_INVOCATIONS = [
 // 2026-08-18：21 → 22（待更正處置 · Brief 3A）。兩支 gate 在不同分支上各自 +1，
 // 合併時兩邊都寫 21——真值是 22。這個數字停在 17 好一段時間而沒人發現，因為這個 repo
 // 當時**沒有 CI**——測試紅在 main 上躺著。CI 建起來的第一件事就是抓到它。
-const WED_GATE_COUNT = 22
+const WED_GATE_COUNT = 23
 
 const CALL_LOG_ENV = 'CHECK_ALL_TEST_CALL_LOG'
 
@@ -185,6 +186,22 @@ test('child gate 存在但執行失敗時要判紅，並把它的輸出帶出來
   assert.deepEqual(result.calls, EXPECTED_WED_INVOCATIONS)
 })
 
+test('每週台股大小事 child 失敗會進 aggregate FAIL', () => {
+  const result = runWedCase('weekly-watch-fails', {
+    includeMarketPack: true,
+    includeSectorBoard: true,
+    failingStubs: ['check-weekly-taiwan-watch.mjs'],
+  })
+
+  assert.equal(result.status, 1, result.all)
+  assert.match(result.all, /STUB FAIL check-weekly-taiwan-watch/)
+  assert.match(
+    result.all,
+    new RegExp(`^FAIL: 1/${WED_GATE_COUNT} 關未過 — 每週台股大小事（一封面＋四事件／資料判讀綁定）$`, 'm'),
+  )
+  assert.deepEqual(result.calls, EXPECTED_WED_INVOCATIONS)
+})
+
 test('缺 return-basis.config.json 時報酬口徑要判紅，不是靜默跳過', () => {
   // 週三集沒有這份 config 等於「報酬口徑那關沒跑」。production 走 __missing_config__
   // 恆 false 擋掉；把那個分支停用，其餘案因為永遠有 config 所以全綠。
@@ -222,6 +239,7 @@ test('missing required market-pack is explicitly BLOCKED by the CLI', () => {
   assert.deepEqual(result.calls, [
     ...expect(
       'check-ep-deliverables.mjs',
+      'check-weekly-taiwan-watch.mjs',
       'check-roster-coverage.mjs',
       'lint-deliverable.mjs',
       'check-ep-return-basis.mjs',
@@ -252,6 +270,7 @@ test('missing required sector-board is explicitly BLOCKED by the CLI', () => {
     [
       ...expect(
         'check-ep-deliverables.mjs',
+        'check-weekly-taiwan-watch.mjs',
         'check-roster-coverage.mjs',
         'lint-deliverable.mjs',
         'check-ep-return-basis.mjs',
