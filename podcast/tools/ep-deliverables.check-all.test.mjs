@@ -30,7 +30,7 @@ after(() => rmSync(scratch, { recursive: true, force: true }))
 // `<POD>` 會在比對前替換成 temp podcastDir。
 const EXPECTED_WED_INVOCATIONS = [
   ['check-audience-tone.mjs', 'ep39', '--phase', 'handoff'],
-  ['check-ep-deliverables.mjs', 'ep39', '--assert-slot', 'wed'],
+  ['check-ep-deliverables.mjs', 'ep39', '--slot', 'wed'],
   ['check-roster-coverage.mjs'],
   ['lint-deliverable.mjs', 'ep39/draft.md'],
   ['lint-deliverable.mjs', 'ep39/title-and-description.md'],
@@ -354,4 +354,16 @@ test('negative：producer 真缺時 probe 必須與單純 artifact 缺失區分'
 test('runtime capability label 禁止再寫自由文字的安裝狀態猜測', () => {
   const source = readFileSync(checkAllSource, 'utf8')
   assert.doesNotMatch(source, /尚未接上|未建|待接/)
+})
+
+// 子工具的旗標名跟 check-all 自己的不一樣：check-all 收 --assert-slot（也收 --slot），
+// 但 check-ep-deliverables 只認 --slot。寫死成 --assert-slot 時子工具讀不到集型，
+// 印用法 exit 2 —— 那一關永遠紅，而且紅的理由跟交付物結構完全無關。
+// 這種「gate 有掛上但參數錯，永遠不會通過」比沒掛更糟：它訓練操作者忽略紅燈。
+test('交付物結構那一關要真的驗到東西，不能只是印用法', () => {
+  const src = readFileSync(new URL('./ep-deliverables.check-all.mjs', import.meta.url), 'utf8')
+  const row = src.split('\n').find((l) => l.includes("'交付物結構'"))
+  assert.ok(row, '找不到交付物結構那一列')
+  assert.match(row, /'--slot'/, '子工具只認 --slot；傳 --assert-slot 會讓它印用法而不是驗')
+  assert.doesNotMatch(row, /'--assert-slot'/, 'check-all 自己的旗標名不能直接轉給子工具')
 })

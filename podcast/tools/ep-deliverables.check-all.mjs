@@ -68,7 +68,10 @@ const ALL_SLOTS = null
 const checks = [
   ['受眾／Tone handoff（brief＋成品 hash＋雙 reviewer）', 'check-audience-tone.mjs', [epArg, '--phase', 'handoff'], ALL_SLOTS],
   ['定義鎖定', 'check-definition-lock.mjs', [epArg], 'fri', FRI_ONLY],
-  ['交付物結構', 'check-ep-deliverables.mjs', [epArg, '--assert-slot', slot], ALL_SLOTS],
+  // ⚠ 子工具只認 `--slot`。這裡原本寫死 '--assert-slot'（那是 check-all 自己的旗標名），
+  // 子工具讀不到集型就印用法 exit 2 —— 這一關從來沒有真的驗過任何東西，
+  // 每次跑都是「印用法然後判紅」。check-all 長期不是全綠，這是原因之一。
+  ['交付物結構', 'check-ep-deliverables.mjs', [epArg, '--slot', slot], ALL_SLOTS],
   ['計分母體（含反向集合驗）', 'check-scoring-population.mjs', [`${epArg}/scoring-population.json`], 'fri', FRI_ONLY],
   ['issuance snapshot 指紋', 'verify-published-calls.mjs', [epArg], 'fri', FRI_ONLY],
   ['契約覆蓋 exact equality', 'check-forecast-contracts.mjs', [epArg], 'fri', FRI_ONLY],
