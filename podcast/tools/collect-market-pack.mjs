@@ -143,6 +143,33 @@ const vwapLegWitness = ({
     }
     detailRows = table.data
     detailFields = table.fields
+    // ── 為什麼這裡不能「欄名定位」（稽核 #11 的正確版本）─────────────────
+    // `market-fetch.mjs` 檔頭的鐵則是「欄名定位，禁位置 fallback」，而這一段用位置索引。
+    // 但**這個端點的欄名本身無法定位**：實查 tpex_detail 的 24 欄裡
+    // `買進股數` 出現 7 次、`賣出股數` 7 次、`買賣超股數` 7 次——
+    // 真正區分法人別的是官方 HTML 的**雙層表頭**，而 JSON 的 fields 把它攤平掉了。
+    // 所以正解不是改成 colIndex（做不到），是換一個**結構見證**：
+    //   (a) 凍結已驗的欄名序列，官方改版就大聲；
+    //   (b) 用官方自己的加總恆等式驗位置對不對——欄序一旦被換，恆等式立刻不成立。
+    // 這比欄名定位更強：欄名重複時它還能分辨，而且抓得到「換序後仍是合法欄名」的情況。
+    const EXPECTED_TPEX_DETAIL_FIELDS = [
+      '代號', '名稱',
+      '買進股數', '賣出股數', '買賣超股數',   // 外資及陸資(不含外資自營商)
+      '買進股數', '賣出股數', '買賣超股數',   // 外資自營商
+      '買進股數', '賣出股數', '買賣超股數',   // 外資及陸資合計
+      '買進股數', '賣出股數', '買賣超股數',   // 投信
+      '買進股數', '賣出股數', '買賣超股數',   // 自營商(自行買賣)
+      '買進股數', '賣出股數', '買賣超股數',   // 自營商(避險)
+      '買進股數', '賣出股數', '買賣超股數',   // 自營商合計
+      '三大法人買賣超股數合計',
+    ]
+    if (table.fields.join('|') !== EXPECTED_TPEX_DETAIL_FIELDS.join('|')) {
+      throw new Error(
+        `${iso} TPEx 三大法人明細欄名序列與已驗版本不符——官方可能改版，位置索引不再可信。\n` +
+        `  expected: ${EXPECTED_TPEX_DETAIL_FIELDS.join(', ')}\n` +
+        `  actual:   ${table.fields.join(', ')}`,
+      )
+    }
     // 官方 HTML 的雙層表頭順序：外資不含自營商、外資自營商、外資合計、
     // 投信、自營自行、自營避險、自營合計；每組 buy/sell/net 三欄。
     legs = {
@@ -151,6 +178,35 @@ const vwapLegWitness = ({
       investment_trust: [11, 12],
       dealer_proprietary: [14, 15],
       dealer_hedge: [17, 18],
+    }
+    // 恆等式見證：官方自己在同一列給了各組 net 與總計，位置對不對它自己會說。
+    //   外資合計(10) = 外資不含自營(4) + 外資自營(7)
+    //   自營合計(22) = 自營自行(16) + 自營避險(19)
+    //   三大法人合計(23) = 外資合計(10) + 投信(13) + 自營合計(22)
+    // 欄序被換 → 至少一條不成立 → 大聲。這是位置索引唯一能被信任的理由。
+    {
+      const cell = (row, i) => {
+        const v = num(row[i])
+        return Number.isFinite(v) ? v : null
+      }
+      let checked = 0
+      for (const row of detailRows) {
+        const v = [4, 7, 10, 13, 16, 19, 22, 23].map((i) => cell(row, i))
+        if (v.some((x) => x === null)) continue
+        const [nFxD, nFD, nFAll, nIT, nDP, nDH, nDAll, nTotal] = v
+        if (nFAll !== nFxD + nFD || nDAll !== nDP + nDH || nTotal !== nFAll + nIT + nDAll) {
+          throw new Error(
+            `${iso} TPEx 三大法人明細加總恆等式不成立（代號 ${row[0]}）——欄位位置與實際法人別對不上。\n` +
+            `  外資合計 ${nFAll} vs 不含自營 ${nFxD} + 外資自營 ${nFD}\n` +
+            `  自營合計 ${nDAll} vs 自行 ${nDP} + 避險 ${nDH}\n` +
+            `  三大法人 ${nTotal} vs ${nFAll} + 投信 ${nIT} + ${nDAll}`,
+          )
+        }
+        checked += 1
+      }
+      if (checked === 0) {
+        throw new Error(`${iso} TPEx 三大法人明細沒有任何一列能跑加總恆等式——位置索引無見證，不得採用`)
+      }
     }
   }
 
