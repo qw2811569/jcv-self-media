@@ -484,7 +484,6 @@ export function runSlotShell(options) {
       // checker 前必先從 immutable first-pass/finalization deterministic re-register。
       registerCanonicalIssuances(podcastDir, {
         ...options?.registrationOptions,
-        asOfDate: options?.end,
       })
     } catch (error) {
       registrationBlocked = true
@@ -699,7 +698,7 @@ export function main(argv = process.argv.slice(2)) {
     if (result.ran.length) process.stdout.write(`RAN ${result.ran.join(' → ')}\n`)
     for (const failure of result.failures) {
       process.stderr.write(
-        `BLOCKED ${failure.gate}: ${failure.command} exit ${failure.exitCode ?? 'spawn-error'}\n`
+        `BLOCKED ${failure.gate}: ${failure.command} ${formatFailureCause(failure)}\n`
       )
     }
     if (result.status === 'BLOCKED') return 1
@@ -709,6 +708,14 @@ export function main(argv = process.argv.slice(2)) {
     process.stderr.write(`RUN-SLOT ERROR: ${error.message}\n${USAGE}\n`)
     return 2
   }
+}
+
+export function formatFailureCause(failure) {
+  if (failure?.exitCode !== null && failure?.exitCode !== undefined) {
+    return `exit ${failure.exitCode}`
+  }
+  if (failure?.error) return `error ${failure.error}`
+  return 'spawn-error'
 }
 
 const thisFile = fileURLToPath(import.meta.url)

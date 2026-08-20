@@ -1,0 +1,68 @@
+{
+  "episode": "EP47",
+  "reviews": [
+    {
+      "scope": "根目錄卡",
+      "reviewed_at": "2026-08-20 16:40:54",
+      "reviewers": [
+        "Claude"
+      ],
+      "audited": [
+        "audience-and-tone.md",
+        "voice-profile-奎叔.md",
+        "card-format-system.md",
+        "ep47/audience-brief.json",
+        "ep47/EP47-本週個股強弱榜-2026-08-18.html",
+        "ep47/EP47-每週對帳單-2026-08-18.html",
+        "ep47/card-render-receipt.json",
+        "ep47/card-verdict.json",
+        "ep47/visual-signoff.json",
+        "tools/gen-sector-card.mjs",
+        "tools/gen-weekly-scorecard.mjs"
+      ],
+      "items": {
+        "CARD-COPY-04": "逐張讀 current HTML/JPG：族群榜的「價格前段…，壓力端…」是直接對應強弱兩端的資料對照，不是只求工整；「這禮拜的族群榜，我用一個字講：挑」是主持人判斷，不是在解說製作流程。每週對帳單為資料表與紀律說明，未發現工整對仗或自我指涉句。",
+        "CARD-COPY-05": "發現 1 處未解。族群榜沒有 renderer／receipt／agent／跨卡指路等製作流程語句；每週對帳單 footer 的「分級直讀權威池，不因單週漲跌改標；持倉／已下車依最新揭露狀態，變更當期更新」是在公開解釋內部 status／source／update mechanism，不能填 none，並連帶違反 audience brief 與每週對帳單 LOCK 的 internal-status 禁令。本輪未改 public artifact。",
+        "CARD-ILLO-02": "n/a。兩張皆由 tools/gen-sector-card.mjs／tools/gen-weekly-scorecard.mjs 以 deterministic HTML/CSS 加 Playwright screenshot render；AI 生圖 0 輪，沒有插畫候選可留。",
+        "CARD-PROC-01": "none（製程缺口）。2026-08-19 production session 在動手前沒有開過任何既有卡 HTML/JPG/PNG；只曾 ls 看見 ep45 檔名。產卡後才讀 ep45/card-verdict.json 當 schema，不能冒充既有成品 audit。本欄 current audited 路徑是 2026-08-20 事後鑑識，不回填成開工前動作。",
+        "CARD-PROC-02": "只有 Claude。第一手 production session 顯示 Claude 直接跑兩支 generator、裁定「領」改「挑」、修正宏捷科狀態並寫 visual-signoff；沒有第二位設計／文案定案者。奎叔提供「宏捷科已下車」是內容事實，不是卡面 review；Codex／Qwen 的原派工計畫沒有執行證據。本輪 Codex 事後稽核不追溯冒充 2026-08-19 的 participant。",
+        "CARD-COVER-02": "主標：本週個股強弱榜「這兩天還站著的是誰」；每週對帳單「每週對帳單」\n具體錨點：族群榜列 2026-08-14(Fri)→2026-08-18(Tue) 強弱名單並用「挑」定調；對帳單列累計 7 紅 2 綠、南電 +32.66%、宏捷科 −31.75%\n觀眾問題：跌市裡誰還站著；追蹤名單本週與累計誰強誰弱、哪些部位已下車或仍持有\n淘汰平淡候選：none；歷史 session 沒有封面候選輪或平淡候選退稿。「領」→「挑」是修正 generator fallback 與稿卡不一致，不冒充封面候選測試",
+        "CARD-AUD-01": "族群榜：newcomer 可直接看到強弱名單、日期窗與「挑」，但沒有 audience brief 的具名主角 2356 英業達／8086 宏捷科換股衝突、毛利率 payoff 或 2026-09-10(Thu) checkpoint。每週對帳單：有 2356／8086、持倉／已下車與報酬，可承接公開對帳；但仍沒寫換股明細、毛利率判準或 next checkpoint，而且把「觀察中／候補區」與「分級直讀權威池」呈現在卡面，直接撞 audience-brief forbidden_inferences 與 card-format-system §4.6 的內部 status 禁令。結論：current 卡只部分承接受眾契約，非語意 PASS；本輪依禁止修改 public artifact 要求只留證，不改卡。"
+      },
+      "cards": [
+        {
+          "rel": "EP47-本週個股強弱榜-2026-08-18.html",
+          "sha256": "baf69af1ddd3c1725ece59a62d23de1eeb48b04303ffd947a66e5c6aad75fd5d"
+        },
+        {
+          "rel": "EP47-每週對帳單-2026-08-18.html",
+          "sha256": "075d5c2def453a288a7aee48d218a0e03e2baf168c322ed88292ddb72012ee7b"
+        }
+      ],
+      "audience": {
+        "brief_sha256": "0fae6fd3a0f9d9995276f978edb410df1782aec3c576e7f6757a8aa536210e8d",
+        "audience_version": "1.4",
+        "primary_entry_state": "newcomer",
+        "named_subject": "2356 英業達（配 8086 宏捷科換股那一筆）",
+        "current_conflict": "追蹤名單上英業達的警語寫著「毛利率 5.1%／營益率 1.8% 是死穴，Q2 法說 confirm 才追」，EP45 又量到七月營收年增 65.73% 的同時毛利率從 5.08% 降到 4.23%；但我自己在 EP46 把宏捷科現股換成了英業達現股，而且那一集把日期、張數、成本、損益跟理由全部留白。名單上的警語跟我實際的動作對撞，帳還沒對。",
+        "stock_or_financial_payoff": "把 EP46 留白的那筆換股攤開（日期、張數、成本、目前損益），並回答英業達現在這個價格是在等哪一個財報數字：營收已經交出來了，要看的是毛利率與營業利益有沒有跟上。判斷寫成「等財報證明」，不寫成便宜可買。",
+        "next_public_checkpoint": "英業達 2026-09-10 前公告的 8 月營收，以及下一份財報的毛利率是否止跌（追蹤名單 event_horizon 2026-09-10 滾動檢查點）",
+        "canonical_refs": [
+          {
+            "rel": "audience-and-tone.md",
+            "sha256": "988285b8fb9fe1b4eed17a779f7c6a4c9892a8c2d75d787bfc37e12f847cb0e7"
+          },
+          {
+            "rel": "voice-profile-奎叔.md",
+            "sha256": "bdea0a51a2137eb5c7f7055dce037bbe2549d666e87be2d493f0c98dc3f1bb0e"
+          },
+          {
+            "rel": "card-format-system.md",
+            "sha256": "40d0675926e11078ad6f8a565718cc513951fc980ed39f413af23680a9e5f130"
+          }
+        ]
+      }
+    }
+  ],
+  "_purpose": "§Z 矩陣「只能靠人」那幾條的收據。綁卡 HTML 的 sha256，HTML 一改就失效。"
+}

@@ -680,10 +680,13 @@ export function registerCanonicalIssuances(podcastDir, options = {}) {
   const paths = canonicalEvaluationPaths(podcastDir)
   return withLoopLock(paths, () => {
     const { asOfDate, todayDate = taipeiToday(), ...bundleOptions } = options
-    if (!asOfDate) fail('canonical issuance registration 缺 asOfDate')
     const discovered = discoverCanonicalIssuances(podcastDir)
+    const operationalAsOfDate = asOfDate ?? resolveCanonicalOperationalAsOf(
+      paths,
+      discovered.entries,
+    )
     return writeDiscoveryBundleWithAsOf({
-      paths, discovered, asOfDate, todayDate, bundleOptions,
+      paths, discovered, asOfDate: operationalAsOfDate, todayDate, bundleOptions,
     })
   })
 }
@@ -1148,12 +1151,7 @@ export function taipeiToday(now = new Date()) {
   return `${map.year}-${map.month}-${map.day}`
 }
 
-export function assertOperationalAsOf(paths, asOfDate, todayDate = taipeiToday()) {
-  assertIsoDate(asOfDate, '--as-of')
-  assertIsoDate(todayDate, 'Asia/Taipei today')
-  if (asOfDate > todayDate) {
-    fail(`--as-of ${asOfDate} 晚於 Asia/Taipei today ${todayDate}；禁止 future settle`)
-  }
+function canonicalOperationalAnchors(paths, discoveredEntries = []) {
   const anchors = []
   if (existsSync(paths.report)) {
     const report = readJson(paths.report, 'canonical strategy evaluation report')
@@ -1184,9 +1182,32 @@ export function assertOperationalAsOf(paths, asOfDate, todayDate = taipeiToday()
       anchors.push({ source: `failure:${name}`, date: failure.attempted_on })
     }
   }
-  const latest = anchors.sort((left, right) => (
+  for (const entry of discoveredEntries) {
+    assertIsoDate(entry?.selection_week_end, 'discovery selection_week_end')
+    anchors.push({ source: 'discovery', date: entry.selection_week_end })
+  }
+  return anchors
+}
+
+function latestCanonicalOperationalAnchor(paths, discoveredEntries = []) {
+  return canonicalOperationalAnchors(paths, discoveredEntries).sort((left, right) => (
     right.date.localeCompare(left.date) || left.source.localeCompare(right.source)
   ))[0]
+}
+
+export function resolveCanonicalOperationalAsOf(paths, discoveredEntries = []) {
+  const latest = latestCanonicalOperationalAnchor(paths, discoveredEntries)
+  if (!latest) fail('canonical issuance registration 找不到 operational as-of anchor')
+  return latest.date
+}
+
+export function assertOperationalAsOf(paths, asOfDate, todayDate = taipeiToday()) {
+  assertIsoDate(asOfDate, '--as-of')
+  assertIsoDate(todayDate, 'Asia/Taipei today')
+  if (asOfDate > todayDate) {
+    fail(`--as-of ${asOfDate} 晚於 Asia/Taipei today ${todayDate}；禁止 future settle`)
+  }
+  const latest = latestCanonicalOperationalAnchor(paths)
   if (latest && asOfDate < latest.date) {
     fail(`--as-of ${asOfDate} 早於 canonical ${latest.source} as-of ${latest.date}；禁止時間倒退`)
   }

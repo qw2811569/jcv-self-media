@@ -9,6 +9,7 @@ import test from 'node:test'
 import {
   buildCommands,
   findLedgerTail,
+  formatFailureCause,
   readArtifactState,
   runSlotShell,
   writeBiaotaiFinalizationMarker,
@@ -970,6 +971,11 @@ test('Friday resume 有 finalization 但 registration cache 缺失時，先 dete
   assert.equal(first.status, 'REVIEW_REQUIRED')
   const evaluationRoot = path.join(podcastDir, 'data/strategy-evaluation')
   fs.rmSync(evaluationRoot, { recursive: true, force: true })
+  fs.mkdirSync(evaluationRoot, { recursive: true })
+  fs.writeFileSync(
+    path.join(evaluationRoot, 'strategy-evaluation-report.json'),
+    JSON.stringify({ as_of_date: '2026-08-14' }) + '\n',
+  )
   fs.writeFileSync(
     path.join(podcastDir, 'tools/check-biaotai-scan-capability.mjs'),
     [
@@ -986,6 +992,94 @@ test('Friday resume 有 finalization 但 registration cache 缺失時，先 dete
   const scanCalls = fs.readFileSync(path.join(podcastDir, 'scan-args.jsonl'), 'utf8')
     .trim().split('\n')
   assert.equal(scanCalls.length, 2, 'resume 不得重跑 scanner；但 checker 前必補 registration')
+})
+
+test('Friday resume 未重帶日期時，registration 採 canonical operational as-of 且不重跑 scanner', (t) => {
+  const { podcastDir } = makeFakeFridayPodcast(t)
+  const first = runSlotShell({
+    podcastDir,
+    episodeArg: 'ep46',
+    week: '2026-08-10',
+    baseline: '2026-08-07',
+    end: '2026-08-14',
+    stdout: quietStream,
+    stderr: quietStream,
+  })
+  assert.equal(first.status, 'REVIEW_REQUIRED')
+  const markerPath = path.join(podcastDir, 'ep46', 'selection-finalization.json')
+  const markerBefore = fs.readFileSync(markerPath, 'utf8')
+  const evaluationRoot = path.join(podcastDir, 'data/strategy-evaluation')
+  fs.rmSync(evaluationRoot, { recursive: true, force: true })
+  fs.mkdirSync(evaluationRoot, { recursive: true })
+  fs.writeFileSync(
+    path.join(evaluationRoot, 'strategy-evaluation-report.json'),
+    JSON.stringify({ as_of_date: '2026-08-20' }) + '\n',
+  )
+
+  const resumed = runSlotShell({
+    podcastDir,
+    episodeArg: 'ep46',
+    registrationOptions: { todayDate: '2026-08-30' },
+    stdout: quietStream,
+    stderr: quietStream,
+  })
+
+  assert.equal(resumed.status, 'REVIEW_REQUIRED')
+  assert.deepEqual(resumed.ran, ['check-scoring-population', 'check-ma20-coverage'])
+  assert.equal(fs.existsSync(path.join(evaluationRoot, 'issuance-cache.json')), true)
+  assert.equal(fs.existsSync(path.join(evaluationRoot, 'issuance-index.json')), true)
+  assert.equal(
+    JSON.parse(fs.readFileSync(path.join(evaluationRoot, 'strategy-evaluation-report.json')))
+      .as_of_date,
+    '2026-08-20',
+    'registration operational as-of 不得倒退到 selection week end',
+  )
+  assert.equal(fs.readFileSync(markerPath, 'utf8'), markerBefore, 'resume 不得重寫 finalization')
+  const scanCalls = fs.readFileSync(path.join(podcastDir, 'scan-args.jsonl'), 'utf8')
+    .trim().split('\n')
+  assert.equal(scanCalls.length, 2, 'resume 不得重跑 scanner')
+})
+
+test('application exception 不得顯示成 spawn-error', () => {
+  assert.equal(
+    formatFailureCause({ exitCode: null, error: 'canonical issuance registration 缺 asOfDate' }),
+    'error canonical issuance registration 缺 asOfDate',
+  )
+  assert.equal(formatFailureCause({ exitCode: null, error: null }), 'spawn-error')
+  assert.equal(formatFailureCause({ exitCode: 2, error: null }), 'exit 2')
+})
+
+test('CLI registration application error 會印原始原因，不冒充 spawn failure', (t) => {
+  const { podcastDir } = makeFakeFridayPodcast(t)
+  const first = runSlotShell({
+    podcastDir,
+    episodeArg: 'ep46',
+    week: '2026-08-10',
+    baseline: '2026-08-07',
+    end: '2026-08-14',
+    stdout: quietStream,
+    stderr: quietStream,
+  })
+  assert.equal(first.status, 'REVIEW_REQUIRED')
+  const reportPath = path.join(
+    podcastDir,
+    'data/strategy-evaluation/strategy-evaluation-report.json',
+  )
+  fs.writeFileSync(reportPath, JSON.stringify({ as_of_date: '2026-02-30' }) + '\n')
+
+  const child = spawnSync(
+    process.execPath,
+    [
+      path.join(import.meta.dirname, 'run-slot.mjs'),
+      '--episode', 'ep46',
+      '--podcast-dir', podcastDir,
+    ],
+    { encoding: 'utf8' },
+  )
+
+  assert.equal(child.status, 1)
+  assert.match(child.stderr, /canonical report\.as_of_date 不是有效日期/)
+  assert.doesNotMatch(child.stderr, /spawn-error/)
 })
 
 test('registration 第二寫失敗會恢復 index/cache 並移除本輪新 marker', (t) => {

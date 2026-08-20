@@ -2,15 +2,15 @@
   "schema_version": "production-run-receipt/v1",
   "episode": "ep47",
   "slot_type": "wed",
-  "started_at": "2026-08-20T07:01:05.245Z",
-  "completed_at": "2026-08-20T07:01:05.291Z",
+  "started_at": "2026-08-20T08:46:43.136Z",
+  "completed_at": "2026-08-20T08:46:43.182Z",
   "node": {
     "exec_path": "/Users/chenkuichen/.nvm/versions/node/v24.13.1/bin/node",
     "version": "v24.13.1"
   },
   "runner": {
     "path": "tools/run-slot.mjs",
-    "sha256": "d8b9e0926d58d9a246d9088e929a3402baad514ea8f21124eab4cb22e4001392"
+    "sha256": "e88fcb73094dd773686bf4d1d61f74075cd15b4e2430a4d9c6cf506e21bae0a7"
   },
   "contract": {
     "episode_types_sha256": "737d3d90434335d30770d3a729550a46222422826cdb63d20b7cca43a425d6b5",

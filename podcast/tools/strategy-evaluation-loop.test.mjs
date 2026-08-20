@@ -23,6 +23,7 @@ import {
   assertOperationalAsOf,
   produceCanonicalOutcome,
   registerCanonicalIssuances,
+  resolveCanonicalOperationalAsOf,
   runAutomaticEvaluationLoop,
   taipeiToday,
 } from './lib/strategy-evaluation-loop.mjs'
@@ -903,6 +904,35 @@ test('as-of is monotonic against canonical report, failure attempts, and issuanc
     () => assertOperationalAsOf(failurePaths, '2026-08-19', '2026-08-30'),
     /canonical failure:.* as-of 2026-08-20/,
   )
+})
+
+test('registration default as-of 取 canonical report、failure 與 discovery 的最晚日期', () => {
+  const root = mkdtempSync(join(tmpdir(), 'strategy-registration-asof-'))
+  try {
+    const paths = canonicalEvaluationPaths(root)
+    writeJson(paths.report, { as_of_date: '2026-08-20' })
+    writeJson(join(paths.failures, '2026-08-14-ep48-attempt-1.json'), {
+      attempted_on: '2026-08-22',
+    })
+    assert.equal(
+      resolveCanonicalOperationalAsOf(paths, [{ selection_week_end: '2026-08-21' }]),
+      '2026-08-22',
+    )
+  } finally {
+    rmSync(root, { recursive: true, force: true })
+  }
+})
+
+test('registration default as-of 對壞日期與無 anchor fail closed', () => {
+  const root = mkdtempSync(join(tmpdir(), 'strategy-registration-asof-invalid-'))
+  try {
+    const paths = canonicalEvaluationPaths(root)
+    assert.throws(() => resolveCanonicalOperationalAsOf(paths), /找不到 operational as-of anchor/)
+    writeJson(paths.report, { as_of_date: '2026-02-30' })
+    assert.throws(() => resolveCanonicalOperationalAsOf(paths), /不是有效日期/)
+  } finally {
+    rmSync(root, { recursive: true, force: true })
+  }
 })
 
 test('empty hand-filled cache/index cannot hide an independently discovered settlement', async (t) => {
