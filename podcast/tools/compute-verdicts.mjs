@@ -34,6 +34,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { createHash } from 'node:crypto'
 import { fileURLToPath } from 'node:url'
+import { parseCmp, cmpHolds, VERDICT_WORDS, atomProblems } from './lib/threshold-grammar.mjs'
 
 const podcastDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const argv = process.argv.slice(2)
@@ -204,30 +205,9 @@ const officialDays = dailyDoc?.official_trading_days || null
 // 被咬成 `excess > +2`，「且 法人 confirmation 成立」整段靜默消失；
 // `"-2 <= excess <= +2，或 excess > +2 但 confirmation 未成立"` 的第二個 disjunct 同樣消失。
 // 檔頭寫「認不得就 throw」，實作卻在猜——現在改成：**整串必須被文法吃完，吃不完就 null（呼叫端 BLOCK）**。
-const NUM = String.raw`[+-]?\d+(?:\.\d+)?`
-const BAND_RE = new RegExp(String.raw`^(${NUM})\s*(<=|<)\s*excess\s*(<=|<)\s*(${NUM})$`)
-const SINGLE_RE = new RegExp(String.raw`^excess\s*(<=|>=|<|>)\s*(${NUM})$`)
-// 全形符號與空白正規化：契約是人手寫的中文散文，"≤"、"＜"、全形空白都出現過。
-const normalizeCmp = (s) => String(s ?? '')
-  .replace(/[＜]/g, '<').replace(/[＞]/g, '>').replace(/[＝]/g, '=')
-  .replace(/≤/g, '<=').replace(/≥/g, '>=')
-  .replace(/[＋]/g, '+').replace(/[－−]/g, '-')
-  .replace(/[\s　]+/g, ' ')
-  .trim()
-const parseCmp = (s) => {
-  const t = normalizeCmp(s)
-  if (!t) return null
-  // band 先試：單邊 regex 若先跑，會在 "-2 <= excess <= +2" 裡咬到後半段的 "excess <= +2"，
-  // band 分支永遠不可達、partial 被靜默放寬，q1 的 miss 變成不可能命中（EP44 富邦金那次事故）。
-  const band = t.match(BAND_RE)
-  if (band) {
-    return { op: 'band', lo: Number(band[1]), loOp: band[2], hi: Number(band[4]), hiOp: band[3] }
-  }
-  const one = t.match(SINGLE_RE)
-  if (one) return { op: one[1], value: Number(one[2]) }
-  return null
-}
-
+// 門檻文法住在 `lib/threshold-grammar.mjs`——發卡 gate（check-forecast-contracts）與這支開獎 runner
+// 匯入同一份，兩邊不可能漂。舊版文法只活在這支裡，於是寫錯要等到下一集開獎才會知道。
+//
 // 自我檢查：這條規則被打穿過兩次（2026-08-08 band 順序、2026-08-21 部分比對），
 // 所以自檢表必須同時有**正例與負例**——只測一條會通過的字串，通過它不代表安全，是假保證。
 {
@@ -263,20 +243,6 @@ const parseCmp = (s) => {
   mustReject('excess <= +2（含貼平大盤）')
   mustReject('（無平手帶）')
   mustReject('-2..+2')
-}
-const cmpHolds = (c, x) => {
-  if (!c) return false
-  // band 的兩端各自可能是開區間或閉區間，契約寫哪個就是哪個（不再一律當閉區間）
-  if (c.op === 'band') {
-    const loOk = c.loOp === '<' ? x > c.lo : x >= c.lo
-    const hiOk = c.hiOp === '<' ? x < c.hi : x <= c.hi
-    return loOk && hiOk
-  }
-  if (c.op === '<') return x < c.value
-  if (c.op === '<=') return x <= c.value
-  if (c.op === '>') return x > c.value
-  if (c.op === '>=') return x >= c.value
-  return false
 }
 
 const LARGE_HIT_PP = (() => {
@@ -319,7 +285,6 @@ const OPS = {
   '>': (x, v) => x > v,
   '>=': (x, v) => x >= v,
 }
-const VERDICT_WORDS = ['大中', '中', '失準', '平手']
 
 // 觀察窗內的逐日收盤。series[0] 是報酬基準日，不屬於觀察窗。
 const windowCloses = (code) => {
@@ -329,18 +294,12 @@ const windowCloses = (code) => {
 }
 
 const evalInvalidationAtom = (atom, closes) => {
-  if (typeof atom === 'string') {
-    return { state: 'unknown', why: `atom 是自然語言字串「${atom}」，沒有 typed 欄位可判定（EP40 舊格式）` }
-  }
-  if (!atom || atom.metric !== 'close') {
-    return { state: 'unknown', why: `metric=${atom?.metric ?? '（缺）'} 在開獎產物裡沒有資料源（reveal-scan 不含法人欄）` }
-  }
-  if (!OPS[atom.op]) return { state: 'unknown', why: `未知 op=${atom.op}` }
-  // value 缺漏／非數不得靜默變成「沒觸發」——那等於把 kill-switch 關掉，方向永遠對主持人有利。
-  // Codex Round 2 實跑：給 EP44-9938 加一顆缺 value 的 atom，舊版回 not_fired，百和照樣拿「中」。
-  if (!Number.isFinite(Number(atom.value))) {
-    return { state: 'unknown', why: `atom.value=${JSON.stringify(atom.value)} 不是有限數（缺門檻的原子不得當成沒觸發）` }
-  }
+  // schema 由 `lib/threshold-grammar.mjs` 的 atomProblems 定義，發卡 gate 用同一份。
+  // 任何 schema 問題（自然語言字串、非價格 metric、缺 value、缺 min_days⋯）一律回 unknown，
+  // **不得靜默變成「沒觸發」**——那等於把 kill-switch 關掉。
+  // Codex/Qwen Round 2 實跑：給 EP44-9938 加一顆缺 value 的 atom，舊版回 not_fired，百和照樣拿「中」。
+  const problems = atomProblems(atom)
+  if (problems.length) return { state: 'unknown', why: problems.join('；') }
   if (!Array.isArray(closes)) return { state: 'unknown', why: '缺窗內逐日收盤（reveal-daily.json 沒有這一檔）' }
   // 分母是官方交易日數，不因個股停牌縮小（與 stage_a.denominator 同一條紀律）。
   const missing = Math.max(0, (officialDays ?? closes.length) - closes.length)

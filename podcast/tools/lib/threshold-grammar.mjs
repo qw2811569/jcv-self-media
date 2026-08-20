@@ -1,0 +1,82 @@
+// 判定門檻與 invalidation 原子的**唯一文法來源**。
+//
+// 為什麼要抽出來：2026-08-21 之前，門檻文法只活在 compute-verdicts.mjs 的 regex 裡，
+// 而發卡端的 check-forecast-contracts.mjs **完全不驗門檻字串長什麼樣**。
+// 於是回饋環落在開獎時（下一集），不是發卡時（本集）——寫錯一個字元要等一週才會知道，
+// 而且知道的方式是開獎跑不動。`tools/frozen-calls.template.json` 甚至還在教
+// `-3..+3` 這種 runner 永遠拒收的方言（Qwen Round 2 §2 點名）。
+//
+// 兩個不可妥協的性質：
+//   1. **整串消耗才算數**：舊版是無錨點 substring match，
+//      `"excess > +2 且 法人 confirmation 成立"` 會被咬成 `excess > +2`，修飾語靜默消失。
+//   2. **這裡是唯一定義**：發卡 gate 與開獎 runner 匯入同一支，兩邊不可能漂。
+
+const NUM = String.raw`[+-]?\d+(?:\.\d+)?`
+const BAND_RE = new RegExp(String.raw`^(${NUM})\s*(<=|<)\s*excess\s*(<=|<)\s*(${NUM})$`)
+const SINGLE_RE = new RegExp(String.raw`^excess\s*(<=|>=|<|>)\s*(${NUM})$`)
+
+// 全形符號與空白正規化：契約是人手寫的中文散文，"≤"、"＜"、全形空白都出現過。
+export const normalizeCmp = (s) => String(s ?? '')
+  .replace(/[＜]/g, '<').replace(/[＞]/g, '>').replace(/[＝]/g, '=')
+  .replace(/≤/g, '<=').replace(/≥/g, '>=')
+  .replace(/[＋]/g, '+').replace(/[－−]/g, '-')
+  .replace(/[\s　]+/g, ' ')
+  .trim()
+
+/** 認得就回 typed 條件，認不得回 null（呼叫端必須 BLOCK，不准猜）。 */
+export const parseCmp = (s) => {
+  const t = normalizeCmp(s)
+  if (!t) return null
+  // band 先試：單邊 regex 若先跑，會在 "-2 <= excess <= +2" 裡咬到後半段的 "excess <= +2"，
+  // band 分支永遠不可達、partial 被靜默放寬，q1 的 miss 變成不可能命中（EP44 富邦金那次事故）。
+  const band = t.match(BAND_RE)
+  if (band) return { op: 'band', lo: Number(band[1]), loOp: band[2], hi: Number(band[4]), hiOp: band[3] }
+  const one = t.match(SINGLE_RE)
+  if (one) return { op: one[1], value: Number(one[2]) }
+  return null
+}
+
+export const cmpHolds = (c, x) => {
+  if (!c) return false
+  // band 的兩端各自可能是開區間或閉區間，契約寫哪個就是哪個（不再一律當閉區間）
+  if (c.op === 'band') {
+    const loOk = c.loOp === '<' ? x > c.lo : x >= c.lo
+    const hiOk = c.hiOp === '<' ? x < c.hi : x <= c.hi
+    return loOk && hiOk
+  }
+  if (c.op === '<') return x < c.value
+  if (c.op === '<=') return x <= c.value
+  if (c.op === '>') return x > c.value
+  if (c.op === '>=') return x >= c.value
+  return false
+}
+
+export const VERDICT_WORDS = Object.freeze(['大中', '中', '失準', '平手'])
+export const ATOM_REDUCERS = Object.freeze(['any_window', 'sustained_n_of_window', 'evaluation_end'])
+export const ATOM_DIRECTIONS = Object.freeze(['breakdown', 'breakout', 'recover'])
+
+/**
+ * 價格型 invalidation 原子的 closed schema 檢查。
+ * 回傳問題字串陣列（空陣列＝合格）。
+ * 缺 value／缺 min_days 這種漏設定，在開獎端會讓 kill-switch 靜默失效或整檔 data_pending，
+ * 兩種都應該在**發卡當下**就被擋住。
+ */
+export const atomProblems = (atom) => {
+  if (typeof atom === 'string') return [`原子是自然語言字串「${atom}」，沒有 typed 欄位可判定`]
+  if (!atom || typeof atom !== 'object') return ['原子不是物件']
+  const problems = []
+  if (!atom.metric) problems.push('缺 metric')
+  if (atom.metric !== 'close') {
+    // 非價格型目前沒有資料源（reveal-scan 不含法人欄），開獎端只能回 unknown → data_pending。
+    problems.push(`metric=${atom.metric} 在開獎產物裡沒有資料源（reveal-scan 只有價格與報酬欄）`)
+    return problems
+  }
+  if (!['<', '<=', '>', '>='].includes(atom.op)) problems.push(`op=${JSON.stringify(atom.op)} 不是 < <= > >= 之一`)
+  if (!Number.isFinite(Number(atom.value))) problems.push(`value=${JSON.stringify(atom.value)} 不是有限數`)
+  if (!ATOM_REDUCERS.includes(atom.reducer)) problems.push(`reducer=${JSON.stringify(atom.reducer)} 不是 ${ATOM_REDUCERS.join('／')}`)
+  if (atom.reducer === 'sustained_n_of_window' && !(Number.isInteger(atom.min_days) && atom.min_days >= 1)) {
+    problems.push(`sustained_n_of_window 缺 min_days（禁留自然語言讓開獎者猜）`)
+  }
+  if (!ATOM_DIRECTIONS.includes(atom.direction)) problems.push(`direction=${JSON.stringify(atom.direction)} 不是 ${ATOM_DIRECTIONS.join('／')}`)
+  return problems
+}

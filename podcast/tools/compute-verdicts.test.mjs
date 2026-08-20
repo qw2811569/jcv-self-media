@@ -12,6 +12,8 @@ const podcastDir = path.resolve(toolsDir, '..')
 
 const fixtureFiles = [
   'tools/compute-verdicts.mjs',
+  // 門檻與原子文法的唯一定義；compute-verdicts 匯入它，fixture 少了它整支跑不起來
+  'tools/lib/threshold-grammar.mjs',
   'ep44/forecast-contracts.json',
   'ep44/published-calls.json',
   'ep46/definition-lock.json',
@@ -472,7 +474,7 @@ test('invalidation atom 缺 value → 不得當成沒觸發，該檔走 data_pen
   repinSourceContractFixture(fixture.podcastDir)
 
   const run = runCompute(fixture.podcastDir)
-  assert.match(run.stdout, /atom\.value=undefined 不是有限數/)
+  assert.match(run.stdout, /value=undefined 不是有限數/)
   assert.match(run.stdout, /9938 百和\s+q3\s+data_pending/)
   assert.doesNotMatch(run.stdout, /9938 百和\s+q3\s+中/)
 })

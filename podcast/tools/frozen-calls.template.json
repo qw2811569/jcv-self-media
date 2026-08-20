@@ -33,11 +33,12 @@
         "start": "YYYY-MM-DD",
         "end": "next-reveal"
       },
+      "_threshold_grammar": "開獎 runner 只認 \"excess <op> N\" 與 \"N <op> excess <op> N\"（op 可為 < <= > >=，band 兩端可 < 或 <=），整串必須被吃完。帶修飾語的散文（\"excess > +2 且 法人 confirmation 成立\"）與 \"-3..+3\"、\">=+3\" 這種簡寫一律拒收。文法定義在 tools/lib/threshold-grammar.mjs，發卡 gate 與開獎 runner 匯入同一份。",
       "threshold": {
         "metric": "excess_return_vs_twii_pp",
-        "hit": ">=+3",
-        "partial": "-3..+3",
-        "miss": "<=-3"
+        "hit": "excess >= +3",
+        "partial": "-3 <= excess <= +3",
+        "miss": "excess <= -3"
       },
       "benchmark": "TAIEX同期(FMTQIK)",
       "signals": [

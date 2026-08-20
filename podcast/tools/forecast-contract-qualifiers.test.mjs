@@ -14,6 +14,12 @@ function makeFixture() {
   const podcastDir = path.join(root, 'podcast')
   fs.mkdirSync(path.join(podcastDir, 'tools'), { recursive: true })
   fs.mkdirSync(path.join(podcastDir, 'ep99/下週族群風向'), { recursive: true })
+  // 門檻／原子文法的唯一定義，check-forecast-contracts 匯入它——少了它整支跑不起來
+  fs.mkdirSync(path.join(podcastDir, 'tools/lib'), { recursive: true })
+  fs.copyFileSync(
+    path.join(toolsDir, 'lib/threshold-grammar.mjs'),
+    path.join(podcastDir, 'tools/lib/threshold-grammar.mjs'),
+  )
   for (const script of ['freeze-published-calls.mjs', 'check-forecast-contracts.mjs']) {
     fs.copyFileSync(path.join(toolsDir, script), path.join(podcastDir, 'tools', script))
   }
@@ -150,4 +156,102 @@ test('checker 仍用 scan decay 做第二防線，不信同時漏欄的 snapshot
   assert.notEqual(checked.status, 0)
   assert.match(checked.stderr, /scan status=「續訊號・衰退」，但 issuance snapshot 沒有 typed continuation_decay/)
   assert.match(checked.stderr, /衰退 call 的逐檔 contract 缺 typed issuance qualifier/)
+})
+
+// ── 2026-08-21：發卡端也要驗門檻文法與原子 schema ────────────────────────
+// 舊版這支**完全不驗門檻字串長什麼樣**，開獎 runner 的 regex 是唯一文法，
+// 於是寫錯一個字元要等到下一集開獎才會知道，而且知道的方式是開獎跑不動。
+// `tools/frozen-calls.template.json` 一度還在教 `-3..+3`、`>=+3` 這種 runner 永遠拒收的方言。
+function issuanceFixture(t, { threshold, invalidation } = {}) {
+  const fixture = makeFixture()
+  t.after(() => fs.rmSync(fixture.root, { recursive: true, force: true }))
+
+  const html = `<!doctype html>
+<html data-issued-at="2026-08-14"><body>
+<section data-role="quadrants">
+  <p>觀察週 <span data-date="2026-08-17"></span>–<span data-date="2026-08-21"></span></p>
+  <article class="quad" data-quadrant="1">
+    <h3>偷偷埋伏 · 最值錢</h3>
+    <div class="q-stock" data-stock-code="2347"><div class="q-head"><span><span class="q-name">聯強</span> <span class="q-code">2347</span></span><span class="q-price up">+0.4%</span></div><div class="q-sig">外資 +1,000 張</div></div>
+  </article>
+</section>
+</body></html>`
+  fs.writeFileSync(path.join(fixture.podcastDir, 'ep99/下週族群風向/EP99-下週族群風向.html'), html)
+  const frozen = run(fixture.podcastDir, 'freeze-published-calls.mjs', ['ep99'])
+  assert.equal(frozen.status, 0, frozen.stderr || frozen.stdout)
+
+  const contract = {
+    schema_version: 'forecast-contracts-v2',
+    episode: 'EP99',
+    issued_at: '2026-08-14',
+    parent_population: 'published-calls.json',
+    window: { start: '2026-08-17', end: '2026-08-21' },
+    benchmark: 'individual_total_return_minus_TAIEX_total_return_index_pp',
+    evaluation_order: ['data_pending', 'invalidation', 'threshold', 'large_hit_upgrade'],
+    profile_snapshots: {
+      'quadrants-v2.q1-latent@1': {
+        direction: 'outperform',
+        threshold: threshold ?? { hit: 'excess > +2', partial: '-2 <= excess <= +2', miss: 'excess < -2' },
+      },
+    },
+    contracts: [
+      { call_id: 'EP99-2347', contract_profile: 'quadrants-v2.q1-latent@1', ...(invalidation ? { overrides: { invalidation } } : {}) },
+    ],
+  }
+  fs.writeFileSync(path.join(fixture.podcastDir, 'ep99/forecast-contracts.json'), `${JSON.stringify(contract, null, 2)}\n`)
+  return fixture
+}
+
+test('發卡端 baseline：合法契約通過', (t) => {
+  const fixture = issuanceFixture(t)
+  const result = run(fixture.podcastDir, 'check-forecast-contracts.mjs', ['ep99'])
+  assert.equal(result.status, 0, result.stderr || result.stdout)
+})
+
+test('發卡端擋下 runner 解析不了的門檻字串', (t) => {
+  const fixture = issuanceFixture(t, {
+    threshold: {
+      hit: 'excess > +2 且 法人 confirmation 成立',   // ep40 現役寫法
+      partial: '-2 <= excess <= +2',
+      miss: 'excess < -2',
+    },
+  })
+  const result = run(fixture.podcastDir, 'check-forecast-contracts.mjs', ['ep99'])
+  assert.notEqual(result.status, 0, result.stdout)
+  assert.match(result.stderr, /開獎 runner 解析不了/)
+})
+
+test('發卡端擋下 -3..+3 這種 runner 拒收的方言', (t) => {
+  const fixture = issuanceFixture(t, {
+    threshold: { hit: '>=+3', partial: '-3..+3', miss: 'excess <= -3' },
+  })
+  const result = run(fixture.podcastDir, 'check-forecast-contracts.mjs', ['ep99'])
+  assert.notEqual(result.status, 0, result.stdout)
+  assert.match(result.stderr, /開獎 runner 解析不了/)
+})
+
+test('發卡端擋下缺 verdict_if_fired 的 invalidation', (t) => {
+  const fixture = issuanceFixture(t, {
+    invalidation: {
+      connector: 'AND',
+      atoms: [{ metric: 'close', reducer: 'any_window', op: '<', value: 90.065, direction: 'breakdown' }],
+    },
+  })
+  const result = run(fixture.podcastDir, 'check-forecast-contracts.mjs', ['ep99'])
+  assert.notEqual(result.status, 0, result.stdout)
+  assert.match(result.stderr, /有 invalidation 原子卻沒寫 verdict_if_fired/)
+  assert.match(result.stderr, /開獎後才補就是事後改尺/)
+})
+
+test('發卡端擋下缺 value 的 invalidation 原子', (t) => {
+  const fixture = issuanceFixture(t, {
+    invalidation: {
+      connector: 'AND',
+      verdict_if_fired: '失準',
+      atoms: [{ metric: 'close', reducer: 'any_window', op: '<', direction: 'breakdown' }],
+    },
+  })
+  const result = run(fixture.podcastDir, 'check-forecast-contracts.mjs', ['ep99'])
+  assert.notEqual(result.status, 0, result.stdout)
+  assert.match(result.stderr, /invalidation\.atoms\[0\] value=undefined 不是有限數/)
 })

@@ -14,6 +14,7 @@
 //   (e) window 與 published-calls 不一致
 import fs from 'node:fs'
 import path from 'node:path'
+import { parseCmp, atomProblems } from './lib/threshold-grammar.mjs'
 
 const epArg = process.argv[2]
 if (!epArg) {
@@ -123,6 +124,63 @@ for (const callId of new Set([...publishedByCall.keys(), ...frozenByCall.keys()]
 
 for (const field of ['window', 'benchmark', 'evaluation_order', 'profile_snapshots']) {
   if (!contract[field]) errors.push(`缺必填欄 ${field}`)
+}
+
+// ── 門檻文法（發卡端）─────────────────────────────────────
+// 2026-08-21 之前這支**完全不驗門檻字串長什麼樣**：開獎 runner 的 regex 是唯一文法，
+// 於是寫錯一個字元要等到下一集開獎才會知道，而且知道的方式是開獎跑不動。
+// `tools/frozen-calls.template.json` 甚至還在教 `-3..+3` 這種 runner 永遠拒收的方言。
+// 現在發卡端與開獎端匯入同一支 lib/threshold-grammar.mjs，兩邊不可能漂。
+for (const [profileId, prof] of Object.entries(contract.profile_snapshots ?? {})) {
+  if (prof?.direction === 'fixed_verdict') continue   // 明文判決，沒有門檻可解析
+  const t = prof?.threshold ?? prof?.stage_b_threshold
+  if (!t) { errors.push(`profile「${profileId}」缺 threshold／stage_b_threshold`); continue }
+  const slots = [['hit', t.hit], ['miss', t.miss]]
+  // tie_policy=none 或明寫「無平手帶」的格沒有 partial，其餘一定要有而且要解析得動
+  const noTie = prof.tie_policy === 'none' || /無平手帶/.test(String(t.partial ?? ''))
+  if (!noTie) slots.push(['partial', t.partial])
+  for (const [slot, raw] of slots) {
+    if (raw === undefined || raw === null || String(raw).trim() === '') {
+      errors.push(`profile「${profileId}」的 threshold.${slot} 缺值`)
+      continue
+    }
+    if (!parseCmp(raw)) {
+      errors.push(
+        `profile「${profileId}」的 threshold.${slot}＝${JSON.stringify(raw)} 開獎 runner 解析不了。` +
+        '只接受 "excess <op> N" 或 "N <op> excess <op> N"（<、<= 皆可）；' +
+        '帶修飾語的散文與 "-3..+3" 這種方言一律拒收——寫在這裡不會被執行，只會在開獎時炸掉。'
+      )
+    }
+  }
+}
+
+// ── invalidation 原子的 closed schema（發卡端）────────────
+// 缺 value／缺 min_days 這種漏設定，在開獎端會讓 kill-switch 靜默失效或整檔 data_pending，
+// 兩種都該在發卡當下就擋住，而不是下一集才發現。
+for (const c of contract.contracts ?? []) {
+  const inv = (c.overrides ?? {}).invalidation
+  if (!inv) continue
+  if (!Array.isArray(inv.atoms) || inv.atoms.length === 0) {
+    errors.push(`${c.call_id}: invalidation 有 connector 卻沒有 atoms`)
+    continue
+  }
+  // 有失效線就必須寫「觸發了要判什麼」。開獎 runner 不替契約發明這個答案（舊版硬編預設「失準」已移除），
+  // 所以缺欄會在開獎當下 BLOCK——那時窗已經滿了，改判準就是事後改尺。
+  // 這條 gate 把同一個問題移到發卡當下：那時改還來得及，而且是事前規則。
+  if (inv.verdict_if_fired === undefined) {
+    errors.push(
+      `${c.call_id}: 有 invalidation 原子卻沒寫 verdict_if_fired。` +
+      '開獎時 runner 不會替契約決定「觸發＝判什麼」，缺欄會直接 BLOCK；' +
+      '在發卡當下補才是事前規則，開獎後才補就是事後改尺。'
+    )
+  } else if (!['大中', '中', '失準', '平手'].includes(inv.verdict_if_fired)) {
+    errors.push(`${c.call_id}: invalidation.verdict_if_fired「${inv.verdict_if_fired}」不是四詞之一`)
+  }
+  inv.atoms.forEach((atom, i) => {
+    for (const problem of atomProblems(atom)) {
+      errors.push(`${c.call_id}: invalidation.atoms[${i}] ${problem}`)
+    }
+  })
 }
 
 // (a) exact equality
