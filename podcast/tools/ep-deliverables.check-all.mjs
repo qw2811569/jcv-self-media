@@ -9,6 +9,7 @@
 // 任一子 gate FAIL → 整體 FAIL，明列是哪一關。
 import { execFileSync } from 'node:child_process'
 import fs from 'node:fs'
+import crypto from 'node:crypto'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { loadEpisodeContract } from './lib/episode-contract.mjs'
@@ -329,13 +330,26 @@ if (fs.existsSync(sectorPath)) {
     // 「這集刻意不出短影音」跟「忘了挑」是兩件事，gate 原本只有後者，
     // 於是主持人決定不出的集數也會判紅——紅燈說謊比沒有紅燈更糟。
     // 要跳過必須留下具名決定與理由，不能用空 clips 的 shorts.json 混過去。
+    // Codex 2026-08-20 反駁（接受）：只驗 decided_by 與 reason 長度不夠——
+    // 複製舊集的檔、或重轉逐字稿之後，這一關仍會假綠。決定是綁在
+    // 「某一份逐字稿」上的，逐字稿換了就不是同一個決定。
     let skip = null
     try { skip = JSON.parse(fs.readFileSync(path.join(podcastDir, epArg, 'shorts-skipped.json'), 'utf8')) } catch { /* 壞檔不豁免 */ }
-    const ok = Boolean(skip?.decided_by?.trim() && String(skip?.reason ?? '').trim().length >= 8)
+    const timingSha = crypto.createHash('sha256').update(fs.readFileSync(timingPath)).digest('hex')
+    const problems = []
+    if (skip?.episode !== epArg) problems.push(`episode 必須是 ${epArg}（防止整份複製舊集）`)
+    if (!String(skip?.decided_by ?? '').trim()) problems.push('缺 decided_by')
+    if (String(skip?.reason ?? '').trim().length < 8) problems.push('reason 需 ≥8 字')
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(String(skip?.decided_at ?? ''))) problems.push('decided_at 需 YYYY-MM-DD')
+    if (skip?.transcript_timing_sha256 !== timingSha) {
+      problems.push('transcript_timing_sha256 與 current transcript-timing.json 不符——逐字稿換過就不是同一個決定')
+    }
+    if (fs.existsSync(shortsPath)) problems.push('同時存在 shorts.json 與 shorts-skipped.json：不出跟挑了是互斥的')
+    const ok = problems.length === 0
     results.push([ok ? '短影音挑段（本集不出·已具名決定）' : '短影音挑段',
       ok,
-      ok ? `${skip.decided_by}：${skip.reason}`
-         : 'shorts-skipped.json 需要 decided_by 與 ≥8 字的 reason；欄位空白等於沒有決定。'])
+      ok ? `${skip.decided_by}（${skip.decided_at}）：${skip.reason}`
+         : `shorts-skipped.json 不合格：${problems.join('；')}`])
   } else {
     // 有逐字稿卻沒挑段＝漏做，不是不適用。錄完必須挑 3-4 支（short-video-tagging.md）。
     results.push(['短影音挑段', false,

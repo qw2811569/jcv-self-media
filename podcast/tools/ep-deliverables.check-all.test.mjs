@@ -367,3 +367,24 @@ test('交付物結構那一關要真的驗到東西，不能只是印用法', ()
   assert.match(row, /'--slot'/, '子工具只認 --slot；傳 --assert-slot 會讓它印用法而不是驗')
   assert.doesNotMatch(row, /'--assert-slot'/, 'check-all 自己的旗標名不能直接轉給子工具')
 })
+
+// shorts-skipped 的五條門檻：Codex 2026-08-20 反駁「只驗 decided_by 與 reason 長度不夠」。
+// 決定是綁在某一份逐字稿上的——複製舊集的檔、或重轉逐字稿之後，鬆的 schema 仍會假綠。
+// 這一關的價值在「刻意不出」是個有主人、有日期、有對象的決定，不是一個空殼檔。
+test('shorts-skipped 要綁集號、日期與那一份逐字稿，且與 shorts.json 互斥', () => {
+  const src = readFileSync(new URL('./ep-deliverables.check-all.mjs', import.meta.url), 'utf8')
+  const start = src.indexOf("shorts-skipped.json")
+  assert.ok(start > 0, 'check-all 沒有 shorts-skipped 分支')
+  // 只取 skip 分支本體：從第一次提到 shorts-skipped 到該 if/else 鏈結束前的 results.push。
+  const end = src.indexOf('短影音挑段', src.indexOf("shorts-skipped.json 不合格")) + 200
+  const block = src.slice(start, end)
+  for (const [needle, why] of [
+    ['skip?.episode !== epArg', '沒驗 episode＝整份複製舊集也會過'],
+    ['decided_by', '沒驗決定人＝沒有主人'],
+    ['decided_at', '沒驗日期＝不知道什麼時候決定的'],
+    ['transcript_timing_sha256', '沒綁逐字稿＝重轉之後舊決定還在生效'],
+    ['fs.existsSync(shortsPath)', '沒驗互斥＝可以同時宣稱挑了又沒挑'],
+  ]) {
+    assert.ok(block.includes(needle), `shorts-skipped 檢查缺「${needle}」：${why}`)
+  }
+})
