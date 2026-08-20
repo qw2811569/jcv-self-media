@@ -398,3 +398,26 @@ test('--verify 反向也要掃：現有母體多出來的列不得被忽略', (t
   assert.equal(run.status, 1, run.stdout)
   assert.match(run.stderr, /9999: 現有母體有這一檔，機械算不到（母體多列）/)
 })
+
+test('applies_to.call_ids: [] 的 ruling 不得靜默失效（驗證段與消費段必須同一個 predicate）', (t) => {
+  const fixture = makeFixture()
+  t.after(() => fs.rmSync(fixture.root, { recursive: true, force: true }))
+
+  const target = readJson(fixture.podcastDir, 'ep46/forecast-contracts.json')
+  target.post_result_adjudication.rulings.push({
+    ruling_id: 'EMPTY-CALL-IDS-REPRO',
+    timing: 'post_result',
+    applies_to: { call_ids: [], source_contract_profile: 'quadrants-v2.q3-flow-out@1', coverage: 'all_source_calls' },
+    effective_profile: 'quadrants-v2.q4-divergence-avoid@2',
+    reason: 'fixture：空陣列 ＋ profile 範圍',
+  })
+  writeJson(fixture.podcastDir, 'ep46/forecast-contracts.json', target)
+
+  // 修正前：ruling 通過驗證段（byIds=false → 走 profile 分支），
+  // 但 rulingsFor 用 Array.isArray([]) === true 走 ids 分支、[].includes() 恆 false，
+  // 整條 owner 裁定靜默不套用，輸出照樣 60.0%、EXIT=0，沒有一行提到它。
+  // 修正後：真的比中 q3 的兩檔，於是缺 expected_effects 稽核列而 fail closed。
+  const run = runCompute(fixture.podcastDir)
+  assert.equal(run.status, 1, run.stdout)
+  assert.match(run.stderr, /有 post-result ruling 卻缺 expected_effects 稽核列/)
+})

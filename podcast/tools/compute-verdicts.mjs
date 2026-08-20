@@ -470,13 +470,18 @@ for (const q of qualifiers.filter((item) => item.type === 'buy_flow_decay_below_
 }
 
 const rulings = adjudication?.rulings || []
+// 驗證段與消費段（rulingsFor）必須用**同一個** predicate。
+// 舊版驗證段用 `Array.isArray(x) && x.length > 0`、消費段只用 `Array.isArray(x)`：
+// 於是 `call_ids: []` ＋ `source_contract_profile` 的 ruling 通過驗證、卻永遠比不中任何 call，
+// 整條 owner 裁定靜默失效而沒有任何輸出提到它。同一支檔案兩處對「空陣列」語意相反。
+const appliesByIds = (applies) => Array.isArray(applies.call_ids) && applies.call_ids.length > 0
 if (adjudication && (adjudication.authority !== 'owner' || adjudication.timing !== 'post_result')) {
   console.error('❌ post_result_adjudication 必須 authority=owner 且 timing=post_result')
   process.exit(1)
 }
 for (const ruling of rulings) {
   const applies = ruling.applies_to || {}
-  const byIds = Array.isArray(applies.call_ids) && applies.call_ids.length > 0
+  const byIds = appliesByIds(applies)
   const byProfile = typeof applies.source_contract_profile === 'string' && applies.source_contract_profile.length > 0
   if (byIds === byProfile) {
     console.error(`❌ ${ruling.ruling_id || '未命名 ruling'}: applies_to 必須且只能選 call_ids 或 source_contract_profile`)
@@ -496,7 +501,7 @@ for (const ruling of rulings) {
 
 const rulingsFor = (sourceCall) => rulings.filter((ruling) => {
   const applies = ruling.applies_to || {}
-  if (Array.isArray(applies.call_ids)) return applies.call_ids.includes(sourceCall.call_id)
+  if (appliesByIds(applies)) return applies.call_ids.includes(sourceCall.call_id)
   return applies.source_contract_profile === sourceCall.contract_profile
 })
 

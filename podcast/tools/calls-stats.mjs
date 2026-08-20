@@ -75,11 +75,23 @@ const asOf =
   new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Taipei' }).format(new Date())
 const stale = []
 
+// 不認識的 verdict **不得靜默丟掉**。舊版 `if (v in t) t[v] += 1` 會把
+// 缺欄／null／`data_pending`／尾隨空白的「中 」直接扔掉，而 `total: list.length` 照計全部——
+// 分子縮了、分母也縮了，但兩邊縮的量不一樣，表上「點名 8」與「0+3+4+0=7」就對不起來，零警告。
+// 實測：把 ep44 一筆「失準」改成 data_pending，EP44 命中率 37.5%→42.9%；
+// 改成把一筆「中」丟掉則是 37.5%→28.6%。方向取決於丟到誰，但兩邊都是在說謊。
+const unknownVerdicts = []
 function tally(list) {
   const t = { 大中: 0, 中: 0, 失準: 0, 平手: 0 }
+  let unknown = 0
   for (const r of list) {
     const v = norm(r.verdict)
-    if (v in t) t[v] += 1
+    if (v in t) { t[v] += 1; continue }
+    unknown += 1
+    unknownVerdicts.push(`${r.reveal_ep ?? '?'} ${r.code ?? '?'} ${r.name ?? ''}：verdict=${JSON.stringify(r.verdict)}`)
+  }
+  if (t.大中 + t.中 + t.失準 + t.平手 + unknown !== list.length) {
+    throw new Error(`tally 對不起來：四詞 ${t.大中 + t.中 + t.失準 + t.平手} ＋ unknown ${unknown} ≠ ${list.length}`)
   }
   const decided = t.大中 + t.中 + t.失準
   const hit = t.大中 + t.中
@@ -91,6 +103,7 @@ function tally(list) {
     hitRate: decided ? (hit * 100) / decided : null,
     bigRate: decided ? (t.大中 * 100) / decided : null,
     tbdRate: list.length ? (t.平手 * 100) / list.length : null,
+    unknown,
   }
 }
 const pct = (v) => (v === null ? '—' : `${v.toFixed(1)}%`)
@@ -171,4 +184,15 @@ if (!mdOnly) {
   console.error(
     `\n[基礎] 掃 ${byEp.size} 集 · ${filtered.length} 檔 · 已判定 ${all.decided} · 命中 ${all.hit} · 平手 ${all.平手} 不進分母`
   )
+}
+// 這支的輸出會被貼進 Notion 當對外命中率。有任何一筆 verdict 不在四詞裡，
+// 表上的「點名」欄與四詞加總就對不起來，而百分比照樣印得理直氣壯——
+// 所以不認識的 verdict 一律非零退出，不讓它變成一份看起來正常的報表。
+const uniqueUnknown = [...new Set(unknownVerdicts)]
+if (uniqueUnknown.length) {
+  console.error(`\n❌ ${uniqueUnknown.length} 筆 verdict 不在四詞（大中／中／失準／平手）內：`)
+  for (const line of uniqueUnknown) console.error(`   ${line}`)
+  console.error('   這些列不進四詞計數，但「點名」欄照算——命中率的分子分母會對不起來。')
+  console.error('   先把 verdict 補成四詞之一（或把該列移出計分母體），再產這份報表。')
+  process.exit(1)
 }
