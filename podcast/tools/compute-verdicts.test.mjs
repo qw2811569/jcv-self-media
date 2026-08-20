@@ -18,6 +18,10 @@ const fixtureFiles = [
   'ep46/forecast-contracts.json',
   'ep46/reveal-scan-contract.json',
   'ep46/scoring-population.json',
+  // evaluation_order 宣告了 invalidation，那一步要吃窗內逐日收盤。
+  // 少了這一份，fixture 會全數落到 data_pending——那正是 runner 現在該有的行為
+  // （2026-08-21 前它是靜默跳過），所以 fixture 必須把契約宣告要的資料備齊。
+  'ep46/reveal-daily.json',
 ]
 
 function makeFixture() {
@@ -48,6 +52,20 @@ function repinPublishedFixture(podcastRoot) {
   const target = readJson(podcastRoot, 'ep46/forecast-contracts.json')
   target.reveal_population_source.sha256 = sha256
   writeJson(podcastRoot, 'ep46/forecast-contracts.json', target)
+}
+
+// 動到 source issuance 契約的測試要一併重釘 sha，否則會先撞 definition-lock authority pin，
+// 量到的就不是我們要量的那條規則（那條另有專門測試守著）。
+function repinSourceContractFixture(podcastRoot) {
+  const rel = 'ep44/forecast-contracts.json'
+  const sha256 = createHash('sha256').update(fs.readFileSync(path.join(podcastRoot, rel))).digest('hex')
+  const lock = readJson(podcastRoot, 'ep46/definition-lock.json')
+  lock.scoring_population.source_contract_snapshot.sha256 = sha256
+  writeJson(podcastRoot, 'ep46/definition-lock.json', lock)
+  const target = readJson(podcastRoot, 'ep46/forecast-contracts.json')
+  target.reveal_profile_source.sha256 = sha256
+  writeJson(podcastRoot, 'ep46/forecast-contracts.json', target)
+  repinPublishedFixture(podcastRoot)
 }
 
 function runCompute(podcastRoot, extraArgs = []) {
@@ -256,4 +274,94 @@ test('source 與 target mirror 同改仍被 definition-lock authority pin 擋下
   const run = runCompute(fixture.podcastDir)
   assert.notEqual(run.status, 0)
   assert.match(run.stderr, /ep44\/forecast-contracts\.json SHA 漂移：lock=/)
+})
+
+// ── 2026-08-21：evaluation_order 接電 ＋ typed invalidation ＋ 發布 kill-switch ──
+// 這四支測試對應四個「原本靜默、現在要出聲」的行為。每一支都先確認 baseline 是綠的，
+// 再變異一處讓它變紅——沒有這層，gate 只是裝飾（memory: feedback_gate_without_teeth_stays_toothless）。
+
+test('evaluation_order 宣告 runner 沒實作的步驟 → BLOCK，不得靜默跳過', (t) => {
+  const fixture = makeFixture()
+  t.after(() => fs.rmSync(fixture.root, { recursive: true, force: true }))
+
+  const source = readJson(fixture.podcastDir, 'ep44/forecast-contracts.json')
+  source.evaluation_order = ['data_pending', 'invalidation', 'chip_confirmation', 'threshold', 'large_hit_upgrade']
+  writeJson(fixture.podcastDir, 'ep44/forecast-contracts.json', source)
+  repinSourceContractFixture(fixture.podcastDir)
+
+  const run = runCompute(fixture.podcastDir)
+  assert.equal(run.status, 1, run.stdout)
+  assert.match(run.stderr, /evaluation_order 宣告了 runner 沒實作的步驟：chip_confirmation/)
+  assert.doesNotMatch(run.stdout, /strip:/)
+})
+
+test('invalidation 觸發 → 該檔判失準，不再走 threshold', (t) => {
+  const fixture = makeFixture()
+  t.after(() => fs.rmSync(fixture.root, { recursive: true, force: true }))
+
+  // 基準：EP44-9938 百和走 threshold 判「中」，且沒有 post-result ruling（不會撞 expected_effects）。
+  const before = runCompute(fixture.podcastDir)
+  assert.equal(before.status, 0, before.stderr)
+  assert.match(before.stdout, /9938 百和\s+q3\s+中/)
+
+  // 變異：給它一顆窗內必觸發的價格原子（q3 是 underperform 尺，失效型＝breakout）。
+  const source = readJson(fixture.podcastDir, 'ep44/forecast-contracts.json')
+  const call = source.contracts.find((c) => c.call_id === 'EP44-9938')
+  call.overrides = {
+    ...(call.overrides ?? {}),
+    invalidation: {
+      connector: 'AND',
+      atoms: [{ metric: 'close', reducer: 'any_window', op: '>', value: 0, direction: 'breakout' }],
+    },
+  }
+  writeJson(fixture.podcastDir, 'ep44/forecast-contracts.json', source)
+  // 9938 由「中」變「失準」會讓命中率 60.0%→40.0%，而揭露句把命中率寫死在裡面。
+  // 這裡順手把揭露句同步——本測試量的是 invalidation，不是揭露句那條（它另有兩支測試守著）。
+  const target = readJson(fixture.podcastDir, 'ep46/forecast-contracts.json')
+  target.post_result_adjudication._favorable_effect_disclosure =
+    target.post_result_adjudication._favorable_effect_disclosure.replace('60.0%', '40.0%')
+  writeJson(fixture.podcastDir, 'ep46/forecast-contracts.json', target)
+  repinSourceContractFixture(fixture.podcastDir)
+
+  const after = runCompute(fixture.podcastDir)
+  assert.equal(after.status, 0, after.stderr)
+  assert.match(after.stdout, /invalidation（AND）→ fired/)
+  assert.match(after.stdout, /baseline: invalidation 觸發 → 失準（不進 threshold）/)
+  assert.match(after.stdout, /9938 百和\s+q3\s+失準/)
+  // 未觸發的其他檔不受影響——這條擋住「一改就全盤翻掉」的過度作用
+  assert.match(after.stdout, /2610 華航\s+q1\s+平手/)
+})
+
+test('invalidation 算不出來 → data_pending，且不產出命中率（不得當成沒觸發）', (t) => {
+  const fixture = makeFixture()
+  t.after(() => fs.rmSync(fixture.root, { recursive: true, force: true }))
+
+  // 變異：拿掉窗內逐日收盤。契約仍宣告 invalidation，於是有原子的那兩檔判不出來。
+  fs.rmSync(path.join(fixture.podcastDir, 'ep46/reveal-daily.json'))
+
+  const run = runCompute(fixture.podcastDir)
+  // 有 post-result 裁定的集數，母體不完整時連揭露句都無從驗起 → fail closed。
+  assert.equal(run.status, 1, run.stdout)
+  assert.match(run.stdout, /invalidation 判不出來/)
+  assert.match(run.stdout, /命中率不計算：\d+ 筆 data_pending/)
+  assert.doesNotMatch(run.stdout, /＝ 命中率 \d/)
+  assert.match(run.stderr, /母體不完整（\d+ 筆 data_pending）/)
+})
+
+test('threshold 帶修飾語的散文 → BLOCK，不得只截取裸比較', (t) => {
+  const fixture = makeFixture()
+  t.after(() => fs.rmSync(fixture.root, { recursive: true, force: true }))
+
+  // 這是 ep40/forecast-contracts.json 現役 q2-high-hold@1 的真實寫法。
+  // 舊 parser 會咬成 `excess > +2`，把「且 法人 confirmation 成立」整段丟掉。
+  const source = readJson(fixture.podcastDir, 'ep44/forecast-contracts.json')
+  source.profile_snapshots['quadrants-v2.q1-latent@1'].threshold.hit = 'excess > +2 且 法人 confirmation 成立'
+  writeJson(fixture.podcastDir, 'ep44/forecast-contracts.json', source)
+  repinSourceContractFixture(fixture.podcastDir)
+
+  const run = runCompute(fixture.podcastDir)
+  assert.equal(run.status, 1, run.stdout)
+  assert.match(run.stderr, /threshold 認不得，整串吃不完就不猜/)
+  assert.match(run.stderr, /認不得/)
+  assert.doesNotMatch(run.stdout, /strip:/)
 })

@@ -9,7 +9,17 @@
 // 判定尺（2026-08-08 主持人裁定「全格一律用期末超額報酬」，取代 2026-08-01 裁定）：
 //   全部 → 純期末超額 vs threshold；② 格窗內收紅天數（stage_a）路徑作廢——
 //          大盤上漲時它會把所有勸退判成失敗，量錯了東西。
-//   全部 → 法人型 invalidation atom 一律不計分（實查 EP42 七檔從沒觸發過）
+//
+// ⚠ 2026-08-21 更正一段長期錯誤的檔頭敘述：
+//   舊版這裡寫「法人型 invalidation atom 一律不計分（實查 EP42 七檔從沒觸發過）」，
+//   並據此完全不執行 invalidation。兩件事都要更正：
+//   (1) 2026-08-08 裁定的範圍全 repo 每一處記載都只寫「② 格 stage_a 路徑作廢」
+//       （ep44/definition-lock.json、ep44/scoring-population.json、ep44/rundown.md、ep44/card04-draft.md），
+//       **沒有一處說它廢掉 invalidation**。而 2026-07-31 主持人裁定一（價格原子讀 any_window）從未被推翻。
+//   (2) 「從沒觸發過」是經驗觀察不是裁定，而且只涵蓋法人型；EP46 八顆 atom 全是價格型，
+//       實算之下 EP44-3017／EP44-3081 在 EP46 窗內都觸發了。
+//   結果：EP40 起四集的 evaluation_order 都宣告四步，runner 只做三步，沒有任何 gate 發現。
+//   現在 invalidation 已實作，且 evaluation_order 宣告了 runner 沒實作的步驟一律 BLOCK。
 //
 // 用法：
 //   node tools/compute-verdicts.mjs ep42                    # 算，印表
@@ -125,8 +135,48 @@ if (targetEpisodeNumber >= 46) {
   }
 }
 
+// ── 判定步驟登記表：evaluation_order 是契約宣告的執行計畫，不是註解 ──────────
+// EP40／EP42／EP44／EP46 四集的 evaluation_order 都是
+//   ["data_pending", "invalidation", "threshold", "large_hit_upgrade"]
+// 而這支 runner 直到 2026-08-21 都沒有 invalidation 這一步——四集的對外命中率
+// 全部少做一個判定步驟，而且沒有任何 gate 會發現（宣告在契約、執行在程式，中間沒有對帳）。
+// 從此：契約宣告了 runner 沒實作的步驟 → BLOCK。宣告與執行之間不再容許靜默落差。
+const IMPLEMENTED_STEPS = ['data_pending', 'invalidation', 'threshold', 'large_hit_upgrade']
+const assertEvaluationOrder = (contract, label) => {
+  const order = contract?.evaluation_order
+  if (!Array.isArray(order) || order.length === 0) {
+    console.error(`❌ ${label}: 缺 evaluation_order——判定計畫沒宣告，runner 不得自己假設一套`)
+    process.exit(1)
+  }
+  const unknown = order.filter((step) => !IMPLEMENTED_STEPS.includes(step))
+  if (unknown.length) {
+    console.error(`❌ ${label}: evaluation_order 宣告了 runner 沒實作的步驟：${unknown.join('、')}`)
+    console.error(`   runner 已實作：${IMPLEMENTED_STEPS.join('、')}`)
+    console.error('   宣告了卻不執行＝對外命中率少做一步而沒人知道。不得靜默跳過。')
+    process.exit(1)
+  }
+  if (order[0] !== 'data_pending') {
+    console.error(`❌ ${label}: evaluation_order 第一步必須是 data_pending（資料不全不得進入判定）`)
+    process.exit(1)
+  }
+  if (order[order.length - 1] !== 'large_hit_upgrade') {
+    console.error(`❌ ${label}: evaluation_order 最後一步必須是 large_hit_upgrade（升等只作用在已定的 verdict 上）`)
+    process.exit(1)
+  }
+  return order
+}
+// 尺的權威是 issuance（source）契約；target 若也宣告就必須一字不差，否則同一次開獎有兩套判定計畫。
+const evaluationOrder = assertEvaluationOrder(sourceContracts, sourceContractRel)
+if (Array.isArray(targetContracts.evaluation_order) &&
+    targetContracts.evaluation_order.join('>') !== evaluationOrder.join('>')) {
+  console.error('❌ target 與 source 的 evaluation_order 不一致——同一次開獎不得有兩套判定計畫')
+  console.error(`   source(${sourceContractRel}): ${evaluationOrder.join(' > ')}`)
+  console.error(`   target(${ep}/forecast-contracts.json): ${targetContracts.evaluation_order.join(' > ')}`)
+  process.exit(1)
+}
+
 // ②格 stage_a（窗內紅天數）已於 2026-08-08 裁定作廢，不再參與判定。
-// daily 讀入與 redDays() 保留只供歷史回放（EP42 舊尺審計），現行判定不讀它。
+// daily 讀入保留兩個用途：(1) 歷史回放（EP42 舊尺審計）；(2) invalidation 的窗內逐日收盤。
 const dailyPath = arg('--daily') || path.join(podcastDir, ep, 'reveal-daily.json')
 const dailyDoc = fs.existsSync(dailyPath) ? JSON.parse(fs.readFileSync(dailyPath, 'utf8')) : null
 const daily = dailyDoc?.series || null
@@ -137,30 +187,80 @@ const officialDays = dailyDoc?.official_trading_days || null
 // 契約裡 threshold 目前是自然語言字串（"excess > +2"），R2/R3 已定案要 typed 化。
 // 在 typed 化落地前，這裡只認得下面這組固定樣式，**認不得就 throw**——
 // 絕不猜，否則就是把歧義程式化（Codex R2 §Phase2 原話）。
+//
+// 2026-08-21 改寫的根因：舊版是**無錨點 substring match**，「部分命中」照樣回傳。
+// 於是 `"excess > +2 且 法人 confirmation 成立"`（EP40 q2-high-hold@1 的現役 hit 條件）
+// 被咬成 `excess > +2`，「且 法人 confirmation 成立」整段靜默消失；
+// `"-2 <= excess <= +2，或 excess > +2 但 confirmation 未成立"` 的第二個 disjunct 同樣消失。
+// 檔頭寫「認不得就 throw」，實作卻在猜——現在改成：**整串必須被文法吃完，吃不完就 null（呼叫端 BLOCK）**。
+const NUM = String.raw`[+-]?\d+(?:\.\d+)?`
+const BAND_RE = new RegExp(String.raw`^(${NUM})\s*(<=|<)\s*excess\s*(<=|<)\s*(${NUM})$`)
+const SINGLE_RE = new RegExp(String.raw`^excess\s*(<=|>=|<|>)\s*(${NUM})$`)
+// 全形符號與空白正規化：契約是人手寫的中文散文，"≤"、"＜"、全形空白都出現過。
+const normalizeCmp = (s) => String(s ?? '')
+  .replace(/[＜]/g, '<').replace(/[＞]/g, '>').replace(/[＝]/g, '=')
+  .replace(/≤/g, '<=').replace(/≥/g, '>=')
+  .replace(/[＋]/g, '+').replace(/[－−]/g, '-')
+  .replace(/[\s　]+/g, ' ')
+  .trim()
 const parseCmp = (s) => {
-  // band 必須先試：單邊 regex 會在 "-2 <= excess <= +2" 裡先咬到後半段的 "excess <= +2"，
-  // 於是 band 分支永遠不可達、partial 被靜默放寬成「excess <= +2」，q1 的 miss 變成不可能命中。
-  // EP44 富邦金 excess −4.91（契約 miss: excess < −2）因此被判成平手，而平手不進分母——
-  // 同一個 bug 少記一筆失準又縮小分母，方向對節目有利，這種錯最不該留。
-  const band = String(s).match(/([+-]?\d+(?:\.\d+)?)\s*<=\s*excess\s*<=\s*([+-]?\d+(?:\.\d+)?)/)
-  if (band) return { op: 'band', lo: Number(band[1]), hi: Number(band[2]) }
-  const m = String(s).match(/excess\s*(<=|>=|<|>)\s*([+-]?\d+(?:\.\d+)?)/)
-  if (m) return { op: m[1], value: Number(m[2]) }
+  const t = normalizeCmp(s)
+  if (!t) return null
+  // band 先試：單邊 regex 若先跑，會在 "-2 <= excess <= +2" 裡咬到後半段的 "excess <= +2"，
+  // band 分支永遠不可達、partial 被靜默放寬，q1 的 miss 變成不可能命中（EP44 富邦金那次事故）。
+  const band = t.match(BAND_RE)
+  if (band) {
+    return { op: 'band', lo: Number(band[1]), loOp: band[2], hi: Number(band[4]), hiOp: band[3] }
+  }
+  const one = t.match(SINGLE_RE)
+  if (one) return { op: one[1], value: Number(one[2]) }
   return null
 }
 
-// 自我檢查：這條規則被打穿過一次，往後每次跑都先驗 parser 本身。
-// 契約是散文，代碼是 regex——兩者漂移沒有其他 gate 在管（--verify 是拿同一次運算自己驗自己）。
+// 自我檢查：這條規則被打穿過兩次（2026-08-08 band 順序、2026-08-21 部分比對），
+// 所以自檢表必須同時有**正例與負例**——只測一條會通過的字串，通過它不代表安全，是假保證。
 {
-  const b = parseCmp('-2 <= excess <= +2')
-  if (!b || b.op !== 'band' || b.lo !== -2 || b.hi !== 2) {
-    console.error(`❌ parseCmp 自我檢查失敗：band 字串被解析成 ${JSON.stringify(b)}`)
-    process.exit(1)
+  const ok = (s, want) => {
+    const got = parseCmp(s)
+    const same = got && Object.entries(want).every(([k, v]) => got[k] === v)
+    if (!same) {
+      console.error(`❌ parseCmp 自我檢查失敗：「${s}」解析成 ${JSON.stringify(got)}，期望含 ${JSON.stringify(want)}`)
+      process.exit(1)
+    }
   }
+  const mustReject = (s) => {
+    const got = parseCmp(s)
+    if (got !== null) {
+      console.error(`❌ parseCmp 自我檢查失敗：「${s}」應該認不得（整串吃不完），卻被解析成 ${JSON.stringify(got)}`)
+      process.exit(1)
+    }
+  }
+  // 四種 band 寫法都要認得，而且開閉區間要分得出來
+  ok('-2 <= excess <= +2', { op: 'band', lo: -2, hi: 2, loOp: '<=', hiOp: '<=' })
+  ok('-2 < excess < +2', { op: 'band', lo: -2, hi: 2, loOp: '<', hiOp: '<' })
+  ok('-2 <= excess < +2', { op: 'band', lo: -2, hi: 2, loOp: '<=', hiOp: '<' })
+  ok('-2 < excess <= +2', { op: 'band', lo: -2, hi: 2, loOp: '<', hiOp: '<=' })
+  ok('-2 ≤ excess ≤ +2', { op: 'band', lo: -2, hi: 2, loOp: '<=', hiOp: '<=' })
+  // 四種單邊
+  ok('excess > +2', { op: '>', value: 2 })
+  ok('excess >= +2', { op: '>=', value: 2 })
+  ok('excess < -2', { op: '<', value: -2 })
+  ok('excess <= 0', { op: '<=', value: 0 })
+  // 負例：帶修飾語的散文必須整條退回，不得靜默截斷成裸比較
+  mustReject('excess > +2 且 法人 confirmation 成立')
+  mustReject('-2 <= excess <= +2，或 excess > +2 但 confirmation 未成立')
+  mustReject('excess <= +2（含貼平大盤）')
+  mustReject('（無平手帶）')
+  mustReject('-2..+2')
 }
 const cmpHolds = (c, x) => {
   if (!c) return false
-  if (c.op === 'band') return x >= c.lo && x <= c.hi
+  // band 的兩端各自可能是開區間或閉區間，契約寫哪個就是哪個（不再一律當閉區間）
+  if (c.op === 'band') {
+    const loOk = c.loOp === '<' ? x > c.lo : x >= c.lo
+    const hiOk = c.hiOp === '<' ? x < c.hi : x <= c.hi
+    return loOk && hiOk
+  }
   if (c.op === '<') return x < c.value
   if (c.op === '<=') return x <= c.value
   if (c.op === '>') return x > c.value
@@ -189,6 +289,113 @@ const redDays = (series) => {
     if (Number.isFinite(d.close) && Number.isFinite(d.open) && d.close > d.open) redK++
   }
   return { upVsPrev, redK, max: Math.max(upVsPrev, redK), counted }
+}
+
+// ── invalidation：evaluation_order 的第 1 步 ────────────────
+// 語意權威（兩處，互相一致）：
+//   1. `ep-planning-checklist.md` EP42 列 · 主持人 2026-07-31 裁定一：
+//      「invalidation 價格原子一律讀 any_window（窗內曾觸發即算，不看期末收盤）」
+//   2. `forecast-contracts.atom_reducer_required.default_for_invalidation`：
+//      「any_window（invalidation 是 kill-switch，論述被證偽後不因站回而復活）」
+//
+// **三值邏輯，不是二值。** atom 算得出來才給 fired/not_fired，算不出來給 unknown。
+// 為什麼要這樣：reveal-scan 沒有法人欄（實查 ep44/ep46 的 row 只有價格與報酬欄），
+// 所以 `foreign_lots_window_sum` 這類 atom 現在沒有資料源。把「算不出來」當成「沒觸發」
+// 會讓 kill-switch 靜默失效，而且方向永遠對主持人有利——那正是這支 runner 原本的行為。
+const OPS = {
+  '<': (x, v) => x < v,
+  '<=': (x, v) => x <= v,
+  '>': (x, v) => x > v,
+  '>=': (x, v) => x >= v,
+}
+const VERDICT_WORDS = ['大中', '中', '失準', '平手']
+
+// 觀察窗內的逐日收盤。series[0] 是報酬基準日，不屬於觀察窗。
+const windowCloses = (code) => {
+  const rows = daily?.[String(code)]
+  if (!Array.isArray(rows)) return null
+  return rows.filter((d) => (baseDay ? d.date > baseDay : true) && Number.isFinite(d.close))
+}
+
+const evalInvalidationAtom = (atom, closes) => {
+  if (typeof atom === 'string') {
+    return { state: 'unknown', why: `atom 是自然語言字串「${atom}」，沒有 typed 欄位可判定（EP40 舊格式）` }
+  }
+  if (!atom || atom.metric !== 'close') {
+    return { state: 'unknown', why: `metric=${atom?.metric ?? '（缺）'} 在開獎產物裡沒有資料源（reveal-scan 不含法人欄）` }
+  }
+  if (!OPS[atom.op]) return { state: 'unknown', why: `未知 op=${atom.op}` }
+  if (!Array.isArray(closes)) return { state: 'unknown', why: '缺窗內逐日收盤（reveal-daily.json 沒有這一檔）' }
+  // 分母是官方交易日數，不因個股停牌縮小（與 stage_a.denominator 同一條紀律）。
+  const missing = Math.max(0, (officialDays ?? closes.length) - closes.length)
+  const hits = closes.filter((d) => OPS[atom.op](d.close, atom.value))
+  const shown = hits.map((h) => `${h.date}=${h.close}`).join('、')
+  if (atom.reducer === 'any_window') {
+    if (hits.length) return { state: 'fired', why: `any_window 觸發（${shown}）` }
+    if (missing > 0) return { state: 'unknown', why: `any_window 未觸發，但窗內缺 ${missing} 個官方交易日收盤` }
+    return { state: 'not_fired', why: `any_window：${closes.length} 日皆未觸發` }
+  }
+  if (atom.reducer === 'sustained_n_of_window') {
+    const n = atom.min_days
+    if (!Number.isInteger(n) || n < 1) {
+      return { state: 'unknown', why: 'sustained_n_of_window 缺 min_days（契約禁留自然語言讓開獎者猜）' }
+    }
+    if (hits.length >= n) return { state: 'fired', why: `sustained ${hits.length}/${n} 日觸發（${shown}）` }
+    if (hits.length + missing < n) return { state: 'not_fired', why: `sustained ${hits.length} 日（窗內缺 ${missing} 日）< ${n}` }
+    return { state: 'unknown', why: `sustained ${hits.length}/${n}，窗內缺 ${missing} 日，補齊後仍可能成立` }
+  }
+  if (atom.reducer === 'evaluation_end') {
+    if (missing > 0) return { state: 'unknown', why: `evaluation_end 需要真正的期末收盤，但窗內缺 ${missing} 日` }
+    const last = closes[closes.length - 1]
+    if (!last) return { state: 'unknown', why: '缺期末收盤' }
+    return { state: OPS[atom.op](last.close, atom.value) ? 'fired' : 'not_fired', why: `evaluation_end ${last.date}=${last.close}` }
+  }
+  return { state: 'unknown', why: `未知 reducer=${atom.reducer}` }
+}
+
+// AND：任一 not_fired → not_fired（可判定）；全 fired → fired；其餘 unknown
+// OR ：任一 fired → fired（可判定）；全 not_fired → not_fired；其餘 unknown
+const combineInvalidation = (connector, states) => {
+  if (connector === 'AND') {
+    if (states.includes('not_fired')) return 'not_fired'
+    return states.every((s) => s === 'fired') ? 'fired' : 'unknown'
+  }
+  if (states.includes('fired')) return 'fired'
+  return states.every((s) => s === 'not_fired') ? 'not_fired' : 'unknown'
+}
+
+// 觸發後的 verdict：契約可用 verdict_if_fired 明寫；沒寫就是「論述失效＝失準」，
+// 依 2026-07-31 裁定一實際記錄的 effect（`ep42/scoring-population.json._rulings_2026_07_31.ruling_1.effect`
+// ＝「3231 緯創 平手→失準」「2317 鴻海 平手→失準」）。
+const invalidationVerdict = (inv, callId) => {
+  const declared = inv.verdict_if_fired
+  if (declared === undefined) return '失準'
+  if (!VERDICT_WORDS.includes(declared)) {
+    console.error(`❌ ${callId}: invalidation.verdict_if_fired「${declared}」不是四詞之一`)
+    process.exit(1)
+  }
+  return declared
+}
+
+// 回傳 { state, verdict, trace[] }。state==='unknown' 的呼叫端必須走 data_pending。
+const evaluateInvalidation = (sourceCall, code, callId) => {
+  const inv = (sourceCall.overrides || {}).invalidation
+  if (!inv) return { state: 'absent', trace: ['invalidation: 本檔契約沒有 invalidation 原子'] }
+  if (!['AND', 'OR'].includes(inv.connector)) {
+    console.error(`❌ ${callId}: invalidation.connector 必須明寫 AND 或 OR（部分命中不觸發·真值表紀律）`)
+    process.exit(1)
+  }
+  const atoms = Array.isArray(inv.atoms) ? inv.atoms : []
+  if (!atoms.length) {
+    console.error(`❌ ${callId}: invalidation 有 connector 卻沒有 atoms`)
+    process.exit(1)
+  }
+  const closes = windowCloses(code)
+  const results = atoms.map((atom) => evalInvalidationAtom(atom, closes))
+  const state = combineInvalidation(inv.connector, results.map((r) => r.state))
+  const trace = results.map((r, i) => `invalidation atom[${i}] ${r.state}：${r.why}`)
+  trace.push(`invalidation（${inv.connector}）→ ${state}`)
+  return { state, verdict: state === 'fired' ? invalidationVerdict(inv, callId) : null, trace }
 }
 
 // ── 主計算 ─────────────────────────────────────────────────
@@ -331,7 +538,13 @@ const evaluateProfile = (prof, excess, callId, trace, label) => {
     const sb = prof.stage_b_threshold
     const hit = parseCmp(sb?.hit)
     const miss = parseCmp(sb?.miss)
-    if (!hit || !miss) { console.error(`❌ ${callId}: stage_b threshold 解析不了（${sb?.hit} / ${sb?.miss}）`); process.exit(1) }
+    if (!hit || !miss) {
+      console.error(`❌ ${callId}: stage_b threshold 認不得，整串吃不完就不猜（direction=${prof.direction}）`)
+      console.error(`   hit:  ${JSON.stringify(sb?.hit)}${hit ? '' : '   ← 認不得'}`)
+      console.error(`   miss: ${JSON.stringify(sb?.miss)}${miss ? '' : '   ← 認不得'}`)
+      console.error('   只接受 "excess <op> N" 或 "N <op> excess <op> N"；帶修飾語的散文請先 typed 化（改契約要 owner 簽字）。')
+      process.exit(1)
+    }
     const verdict = cmpHolds(hit, excess) ? '中' : cmpHolds(miss, excess) ? '失準' : null
     if (!verdict) { console.error(`❌ ${callId}: stage_b 兩條都不成立，尺有洞（excess=${excess}）`); process.exit(1) }
     trace.push(`${label}: two_stage_no_chase（2026-08-08 stage_a 作廢）→ ${verdict}`)
@@ -343,7 +556,11 @@ const evaluateProfile = (prof, excess, callId, trace, label) => {
   const miss = parseCmp(t?.miss)
   const partial = prof.tie_policy === 'none' ? null : parseCmp(t?.partial)
   if (!hit || !miss || (prof.tie_policy !== 'none' && !partial)) {
-    console.error(`❌ ${callId}: threshold 解析不了（direction=${prof.direction}）`)
+    console.error(`❌ ${callId}: threshold 認不得，整串吃不完就不猜（direction=${prof.direction}）`)
+    console.error(`   hit:     ${JSON.stringify(t?.hit)}${hit ? '' : '   ← 認不得'}`)
+    console.error(`   partial: ${JSON.stringify(t?.partial)}${(prof.tie_policy === 'none' || partial) ? '' : '   ← 認不得'}`)
+    console.error(`   miss:    ${JSON.stringify(t?.miss)}${miss ? '' : '   ← 認不得'}`)
+    console.error('   只接受 "excess <op> N" 或 "N <op> excess <op> N"；帶修飾語的散文請先 typed 化（改契約要 owner 簽字）。')
     process.exit(1)
   }
   const verdict = cmpHolds(hit, excess) ? '中'
@@ -404,16 +621,40 @@ for (const call of parent.calls || []) {
   const excess = Number(row.excess_pp_vs_taiex_total_return)
   trace.push(`excess = ${excess.toFixed(4)} pp（${row.return_basis}）`)
   trace.push(`issuance contract: ${sourceContractRel}#${call.call_id} → ${issuanceProfileId}`)
+
+  // 判定次序第 1 步：invalidation（issuance 端的 kill-switch，排在 threshold 之前）
+  const inv = evaluationOrder.includes('invalidation')
+    ? evaluateInvalidation(sourceCall, code, call.call_id)
+    : { state: 'skipped', trace: [`invalidation: ${sourceContractRel} 的 evaluation_order 沒有這一步`] }
+  trace.push(...inv.trace)
+  if (inv.state === 'unknown') {
+    // 「算不出來」不得當成「沒觸發」——那會讓 kill-switch 靜默失效，而且方向永遠對主持人有利。
+    results.push({ call_id: call.call_id, code, name: call.name, quadrant: call.quadrant,
+      verdict: 'data_pending', reason: 'invalidation 判不出來（缺逐日收盤或缺資料源的 atom）', trace })
+    continue
+  }
+
   const baselineTrace = []
-  let baselineVerdict = evaluateProfile(issuanceProfile, excess, call.call_id, baselineTrace, 'baseline')
+  if (inv.state === 'fired') {
+    baselineTrace.push(`baseline: invalidation 觸發 → ${inv.verdict}（不進 threshold）`)
+  }
+  let baselineVerdict = inv.state === 'fired' ? inv.verdict
+    : evaluateProfile(issuanceProfile, excess, call.call_id, baselineTrace, 'baseline')
   baselineVerdict = largeHitUpgrade(baselineVerdict, excess, baselineTrace, 'baseline large_hit_upgrade')
   trace.push(...baselineTrace)
 
   let verdict = baselineVerdict
   if (ruling) {
     trace.push(`⚠ post-result owner ruling ${ruling.ruling_id}（${adjudication.decided_at}；非事前 issuance 尺）`)
-    verdict = evaluateProfile(prof, excess, call.call_id, trace, `effective ${profileId}`)
-    verdict = largeHitUpgrade(verdict, excess, trace, 'effective large_hit_upgrade')
+    // invalidation 是 issuance 端的事實（論述在窗內被證偽），不因為換一把 threshold 尺就消失。
+    // 只有 owner 明寫 fixed_verdict 的裁定才蓋得過它——那是人明文為這一檔下的判決，不是換尺。
+    if (inv.state === 'fired' && prof.direction !== 'fixed_verdict') {
+      verdict = inv.verdict
+      trace.push(`effective ${profileId}: invalidation 已觸發，非 fixed_verdict 的裁定尺蓋不過 → ${verdict}`)
+    } else {
+      verdict = evaluateProfile(prof, excess, call.call_id, trace, `effective ${profileId}`)
+      verdict = largeHitUpgrade(verdict, excess, trace, 'effective large_hit_upgrade')
+    }
     const expected = expectedEffects.get(call.call_id)
     if (!expected) { console.error(`❌ ${call.call_id}: 有 post-result ruling 卻缺 expected_effects 稽核列`); process.exit(1) }
     if (expected.baseline_profile !== issuanceProfileId || expected.effective_profile !== profileId ||
@@ -450,7 +691,13 @@ const strip = Object.fromEntries(VERDICTS.map((v) => [v, results.filter((r) => r
 const pending = results.filter((r) => r.verdict === 'data_pending').length
 // 命中率分母不含平手（契約既有口徑）
 const denom = strip['大中'] + strip['中'] + strip['失準']
-const hitRate = denom ? ((strip['大中'] + strip['中']) / denom) * 100 : null
+// 發布 kill-switch：只要還有 data_pending，就不產出命中率。
+// 半套母體算出來的百分比看起來一樣權威，但分母已經被缺料悄悄縮小——
+// 而縮分母的方向從來都是對主持人有利的（少一筆失準 vs 少一筆中，前者比較常發生）。
+// 寧可印「無法計算」，也不印一個算得出來但不誠實的數字。
+const hitRate = pending > 0 || !denom
+  ? null
+  : ((strip['大中'] + strip['中']) / denom) * 100
 const favorable = computedEffects.filter((effect) => effect.effect_on_host === 'favorable')
 const unchanged = computedEffects.filter((effect) => effect.effect_on_host === 'unchanged')
 const unfavorable = computedEffects.filter((effect) => effect.effect_on_host === 'unfavorable')
@@ -462,13 +709,6 @@ const disclosureParts = [
 if (unfavorable.length) disclosureParts.push(`另有 ${unfavorable.length} 筆不利移動：${transitionText(unfavorable)}`)
 if (unchanged.length) disclosureParts.push(`另有 ${unchanged.length} 筆不變：${transitionText(unchanged)}`)
 const computedFavorableDisclosure = `${disclosureParts.join('；')}。不得把 ${hitRate === null ? '無法計算的' : `${hitRate.toFixed(1)}%`} 命中率寫成完全沿用事前尺的自然結果。`
-if (adjudication && adjudication._favorable_effect_disclosure !== computedFavorableDisclosure) {
-  console.error('❌ post_result_adjudication._favorable_effect_disclosure 與機械重算不一致')
-  console.error(`   declared: ${adjudication._favorable_effect_disclosure || '（缺）'}`)
-  console.error(`   computed: ${computedFavorableDisclosure}`)
-  process.exit(1)
-}
-
 const out = {
   _purpose: '機械算出的開獎結果。verdict 由契約 ＋ 報酬掃描決定，不經 LLM。',
   _ruling: 'baseline 一律取 source episode 每檔 issuance contract/profile，不用象限猜。EP46 target 另存 2026-08-14 post-result owner rulings：華航混合 call 失準→平手、EP44 全部 q4 改套 @2 no-tie（崇越平手→中、智伸科中→中）；兩筆對主持人有利，明文留痕，不反寫 EP44 事前尺。',
@@ -482,7 +722,9 @@ const out = {
   strip,
   data_pending: pending,
   hit_rate_pct: hitRate === null ? null : Number(hitRate.toFixed(1)),
-  hit_rate_basis: '（大中＋中）÷（大中＋中＋失準）；平手不進分母',
+  hit_rate_basis: pending > 0
+    ? `不計算：仍有 ${pending} 筆 data_pending，母體不完整（缺料縮分母算出來的百分比不誠實）`
+    : '（大中＋中）÷（大中＋中＋失準）；平手不進分母',
   results,
 }
 
@@ -497,6 +739,26 @@ for (const r of results) {
 console.log(`\nstrip: ${VERDICTS.map((v) => `${strip[v]} ${v}`).join(' / ')}` +
   (pending ? ` / ${pending} data_pending` : '') +
   (hitRate === null ? '' : ` ＝ 命中率 ${hitRate.toFixed(1)}%`))
+if (pending > 0) {
+  console.log(`⚠ 命中率不計算：${pending} 筆 data_pending，母體不完整。`)
+  console.log('  半套母體的百分比看起來一樣權威，但分母已被缺料悄悄縮小；補齊資料再算。')
+}
+
+// 揭露句的驗證刻意排在輸出之後：這兩條一旦 BLOCK 就什麼都不印，
+// 診斷資訊反而看不到——2026-08-21 加測試時實際被這個順序絆到一次。
+if (adjudication && pending > 0) {
+  // 揭露句裡含命中率；母體不完整時它本來就無從驗起。
+  // 明說「無法驗證」而不是報成「不一致」——後者會讓人去改揭露句，那是修錯地方。
+  console.error(`❌ 母體不完整（${pending} 筆 data_pending），無法驗證 post_result_adjudication._favorable_effect_disclosure`)
+  console.error('   先把 data_pending 補齊（逐日收盤／invalidation 資料源），再驗揭露句。')
+  process.exit(1)
+}
+if (adjudication && adjudication._favorable_effect_disclosure !== computedFavorableDisclosure) {
+  console.error('❌ post_result_adjudication._favorable_effect_disclosure 與機械重算不一致')
+  console.error(`   declared: ${adjudication._favorable_effect_disclosure || '（缺）'}`)
+  console.error(`   computed: ${computedFavorableDisclosure}`)
+  process.exit(1)
+}
 
 let exitCode = 0
 
