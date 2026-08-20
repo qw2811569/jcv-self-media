@@ -31,34 +31,49 @@ if (!fs.existsSync(epDir)) {
   process.exit(2)
 }
 
-const cardDir = fs
+// 唯一性必須是**整集全域**的，不能只在「第一個命中的目錄」裡成立。
+// 第一版用 `.find()` 挑一個目錄、再數該目錄內的 html：兩個候選目錄各放一份有效卡時，
+// 檔案系統列舉順序就決定了凍哪一張，而且完全沒有 ambiguity 訊號
+// （Codex Round 2 實跑：EXIT 0 FROZEN）。凍結會啟動 append-only 鎖，錯了不可逆。
+const candidates = fs
   .readdirSync(epDir, { withFileTypes: true })
   .filter((d) => d.isDirectory())
   .map((d) => path.join(epDir, d.name))
-  .find((dir) => fs.readdirSync(dir).some((f) => f.endsWith('.html') && /風向|表態/.test(f)))
-if (!cardDir) {
-  console.error(`${epArg}/ 底下找不到族群風向卡目錄`)
+  .flatMap((dir) => fs.readdirSync(dir)
+    .filter((f) => f.endsWith('.html') && /風向|表態/.test(f))
+    .map((f) => ({ dir, file: f, rel: path.relative(epDir, path.join(dir, f)) })))
+  .sort((a, b) => a.rel.localeCompare(b.rel))
+if (!candidates.length) {
+  console.error(`${epArg}/ 底下找不到族群風向卡`)
   process.exit(2)
 }
 // 舊版是 `.find(f => f.endsWith('.html'))`——取目錄裡「第一個」html，
 // 也就是讓檔名排序決定要凍哪一張卡。目錄裡多一份舊版存檔（`0-archive-舊版.html` 之類）
 // 就會凍到錯的來源，連 card_html_sha256 一起錯；而 published_at 一旦回填就被 append-only 鎖住，
 // 錯的 snapshot 變成不可逆。這種事不能靠「目錄剛好只有一張」。
-const htmlFiles = fs.readdirSync(cardDir).filter((f) => f.endsWith('.html')).sort()
+// --card 吃的是 episode-relative path（`<目錄>/<檔名>`），不是裸 basename——
+// 裸 basename 在跨目錄同名時一樣有歧義。
 const cardArg = (() => { const i = process.argv.indexOf('--card'); return i >= 0 ? process.argv[i + 1] : null })()
+let picked
 if (cardArg) {
-  if (!htmlFiles.includes(cardArg)) {
-    console.error(`❌ --card ${cardArg} 不在 ${path.relative(podcastDir, cardDir)} 底下；現有：${htmlFiles.join('、') || '（無）'}`)
+  const matches = candidates.filter((c) => c.rel === cardArg || c.file === cardArg)
+  if (matches.length !== 1) {
+    console.error(`❌ --card ${cardArg} 在 ${epArg}/ 底下命中 ${matches.length} 份（要剛好 1 份）。候選：`)
+    for (const c of candidates) console.error(`   ${c.rel}`)
     process.exit(2)
   }
-} else if (htmlFiles.length !== 1) {
-  console.error(`❌ ${path.relative(podcastDir, cardDir)} 底下有 ${htmlFiles.length} 份 .html，凍結來源不唯一：`)
-  for (const f of htmlFiles) console.error(`   ${f}`)
+  picked = matches[0]
+} else if (candidates.length !== 1) {
+  console.error(`❌ ${epArg}/ 底下有 ${candidates.length} 份族群風向卡，凍結來源不唯一：`)
+  for (const c of candidates) console.error(`   ${c.rel}`)
   console.error('   凍結是不可逆的（published_at 會啟動 append-only 鎖）。')
-  console.error('   把非本次出貨的卡移出這個目錄，或用 --card <檔名> 明寫要凍哪一份。')
+  console.error('   把非本次出貨的卡移出，或用 --card <目錄>/<檔名> 明寫要凍哪一份。')
   process.exit(2)
+} else {
+  picked = candidates[0]
 }
-const htmlFile = cardArg ?? htmlFiles[0]
+const cardDir = picked.dir
+const htmlFile = picked.file
 const html = fs.readFileSync(path.join(cardDir, htmlFile), 'utf8')
 
 function section(role) {

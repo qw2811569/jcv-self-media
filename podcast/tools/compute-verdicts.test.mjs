@@ -24,13 +24,32 @@ const fixtureFiles = [
   'ep46/reveal-daily.json',
 ]
 
-function makeFixture() {
+function makeFixture({ declareVerdictIfFired = true } = {}) {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'compute-verdicts-'))
   const fixturePodcastDir = path.join(root, 'podcast')
   for (const rel of fixtureFiles) {
     const dest = path.join(fixturePodcastDir, rel)
     fs.mkdirSync(path.dirname(dest), { recursive: true })
     fs.copyFileSync(path.join(podcastDir, rel), dest)
+  }
+  // EP44-3017／EP44-3081 的 invalidation 在 EP46 窗內確實觸發，而 production 契約
+  // **沒有寫 verdict_if_fired**——runner 不替契約發明觸發後判什麼，所以 production 資料會 BLOCK。
+  // 那是刻意的 fail-closed（由下面「production 契約缺 verdict_if_fired → BLOCK」那支測試守著）。
+  // 其餘測試要量的是別的規則，所以 fixture 預設把這個欄位補齊，讓它們不會被這條先攔下來。
+  if (declareVerdictIfFired) {
+    const rel = 'ep44/forecast-contracts.json'
+    const source = readJson(fixturePodcastDir, rel)
+    let touched = false
+    for (const call of source.contracts ?? []) {
+      const inv = call.overrides?.invalidation
+      if (!inv || inv.verdict_if_fired) continue
+      inv.verdict_if_fired = '失準'
+      touched = true
+    }
+    if (touched) {
+      writeJson(fixturePodcastDir, rel, source)
+      repinSourceContractFixture(fixturePodcastDir)
+    }
   }
   return { root, podcastDir: fixturePodcastDir }
 }
@@ -291,7 +310,7 @@ test('evaluation_order 宣告 runner 沒實作的步驟 → BLOCK，不得靜默
 
   const run = runCompute(fixture.podcastDir)
   assert.equal(run.status, 1, run.stdout)
-  assert.match(run.stderr, /evaluation_order 宣告了 runner 沒實作的步驟：chip_confirmation/)
+  assert.match(run.stderr, /契約多了：chip_confirmation/)
   assert.doesNotMatch(run.stdout, /strip:/)
 })
 
@@ -311,6 +330,7 @@ test('invalidation 觸發 → 該檔判失準，不再走 threshold', (t) => {
     ...(call.overrides ?? {}),
     invalidation: {
       connector: 'AND',
+      verdict_if_fired: '失準',
       atoms: [{ metric: 'close', reducer: 'any_window', op: '>', value: 0, direction: 'breakout' }],
     },
   }
@@ -420,4 +440,91 @@ test('applies_to.call_ids: [] 的 ruling 不得靜默失效（驗證段與消費
   const run = runCompute(fixture.podcastDir)
   assert.equal(run.status, 1, run.stdout)
   assert.match(run.stderr, /有 post-result ruling 卻缺 expected_effects 稽核列/)
+})
+
+test('production 契約缺 verdict_if_fired → BLOCK，runner 不替契約發明觸發後判什麼', (t) => {
+  const fixture = makeFixture({ declareVerdictIfFired: false })
+  t.after(() => fs.rmSync(fixture.root, { recursive: true, force: true }))
+
+  // 這是**現況 production 資料**：EP44-3017／EP44-3081 的 invalidation 在窗內觸發，
+  // 但 ep44/forecast-contracts.json 沒有任何一處寫 verdict_if_fired。
+  // 舊版硬編預設「失準」；預設值等於 runner 替契約下判決，方向對誰有利都一樣是憑空發明。
+  const run = runCompute(fixture.podcastDir)
+  assert.equal(run.status, 1, run.stdout)
+  assert.match(run.stderr, /invalidation 觸發了，但契約沒寫 verdict_if_fired/)
+})
+
+test('invalidation atom 缺 value → 不得當成沒觸發，該檔走 data_pending', (t) => {
+  const fixture = makeFixture()
+  t.after(() => fs.rmSync(fixture.root, { recursive: true, force: true }))
+
+  const source = readJson(fixture.podcastDir, 'ep44/forecast-contracts.json')
+  const call = source.contracts.find((c) => c.call_id === 'EP44-9938')
+  call.overrides = {
+    ...(call.overrides ?? {}),
+    invalidation: {
+      connector: 'AND',
+      verdict_if_fired: '失準',
+      atoms: [{ metric: 'close', reducer: 'any_window', op: '>', direction: 'breakout' }],  // 故意缺 value
+    },
+  }
+  writeJson(fixture.podcastDir, 'ep44/forecast-contracts.json', source)
+  repinSourceContractFixture(fixture.podcastDir)
+
+  const run = runCompute(fixture.podcastDir)
+  assert.match(run.stdout, /atom\.value=undefined 不是有限數/)
+  assert.match(run.stdout, /9938 百和\s+q3\s+data_pending/)
+  assert.doesNotMatch(run.stdout, /9938 百和\s+q3\s+中/)
+})
+
+test('evaluation_order 少一步（threshold 被刪）也要 BLOCK，不得照跑', (t) => {
+  const fixture = makeFixture()
+  t.after(() => fs.rmSync(fixture.root, { recursive: true, force: true }))
+
+  const source = readJson(fixture.podcastDir, 'ep44/forecast-contracts.json')
+  source.evaluation_order = ['data_pending', 'invalidation', 'large_hit_upgrade']
+  writeJson(fixture.podcastDir, 'ep44/forecast-contracts.json', source)
+  const target = readJson(fixture.podcastDir, 'ep46/forecast-contracts.json')
+  target.evaluation_order = ['data_pending', 'invalidation', 'large_hit_upgrade']
+  writeJson(fixture.podcastDir, 'ep46/forecast-contracts.json', target)
+  repinSourceContractFixture(fixture.podcastDir)
+
+  const run = runCompute(fixture.podcastDir)
+  assert.equal(run.status, 1, run.stdout)
+  assert.match(run.stderr, /契約少了：threshold/)
+  assert.doesNotMatch(run.stdout, /strip:/)
+})
+
+test('evaluation_order 換順序也要 BLOCK', (t) => {
+  const fixture = makeFixture()
+  t.after(() => fs.rmSync(fixture.root, { recursive: true, force: true }))
+
+  const order = ['data_pending', 'threshold', 'invalidation', 'large_hit_upgrade']
+  for (const rel of ['ep44/forecast-contracts.json', 'ep46/forecast-contracts.json']) {
+    const doc = readJson(fixture.podcastDir, rel)
+    doc.evaluation_order = order
+    writeJson(fixture.podcastDir, rel, doc)
+  }
+  repinSourceContractFixture(fixture.podcastDir)
+
+  const run = runCompute(fixture.podcastDir)
+  assert.equal(run.status, 1, run.stdout)
+  assert.match(run.stderr, /evaluation_order 與 runner 實際執行的計畫不一致/)
+})
+
+test('evaluation_order 重複步驟也要 BLOCK', (t) => {
+  const fixture = makeFixture()
+  t.after(() => fs.rmSync(fixture.root, { recursive: true, force: true }))
+
+  const order = ['data_pending', 'invalidation', 'invalidation', 'threshold', 'large_hit_upgrade']
+  for (const rel of ['ep44/forecast-contracts.json', 'ep46/forecast-contracts.json']) {
+    const doc = readJson(fixture.podcastDir, rel)
+    doc.evaluation_order = order
+    writeJson(fixture.podcastDir, rel, doc)
+  }
+  repinSourceContractFixture(fixture.podcastDir)
+
+  const run = runCompute(fixture.podcastDir)
+  assert.equal(run.status, 1, run.stdout)
+  assert.match(run.stderr, /有重複步驟：invalidation/)
 })

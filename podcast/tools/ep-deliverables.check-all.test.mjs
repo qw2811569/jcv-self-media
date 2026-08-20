@@ -87,6 +87,7 @@ function createCase(name, {
   failingStubs = [],
   omitCapabilities = [],
   includeRevealScan = false,
+  includeRevealScanArtifact = true,
 }) {
   const podcastDir = path.join(scratch, name, 'podcast')
   const isolatedTools = path.join(podcastDir, 'tools')
@@ -95,8 +96,15 @@ function createCase(name, {
   mkdirSync(episodeDir, { recursive: true })
 
   if (includeRevealScan) {
-    // 開獎掃描：決定對外命中率的 published_return_pct 與 excess 都在這一份裡。
-    writeFileSync(path.join(episodeDir, 'reveal-scan-contract.json'), `${JSON.stringify({ rows: [] }, null, 2)}\n`)
+    // 「這一集要正式開獎」的權威是 definition-lock.scoring_population.source_episode，
+    // 不是 reveal-scan 檔在不在——否則把掃描檔刪掉就能讓 gate 變綠。
+    writeFileSync(
+      path.join(episodeDir, 'definition-lock.json'),
+      `${JSON.stringify({ scoring_population: { source_episode: 'EP37', codes: [] } }, null, 2)}\n`,
+    )
+    if (includeRevealScanArtifact) {
+      writeFileSync(path.join(episodeDir, 'reveal-scan-contract.json'), `${JSON.stringify({ rows: [] }, null, 2)}\n`)
+    }
   }
   writeFileSync(
     path.join(isolatedTools, 'ep-deliverables.check-all.mjs'),
@@ -550,12 +558,25 @@ test('有 reveal-scan 但 return-basis.config 沒指向它 → 多一關判紅�
   assert.match(withScan.all, /等於這關沒跑/)
   assert.doesNotMatch(withScan.all, /報酬口徑（不適用）/)
 
-  // 同一組 fixture 沒有 reveal-scan 時不得多這一關（避免無條件加紅）
+  // 同一組 fixture 契約沒宣告正式開獎時不得多這一關（避免無條件加紅）
   const without = runWedCase('reveal-scan-absent', {
     includeMarketPack: true,
     includeSectorBoard: true,
   })
   assert.doesNotMatch(without.all, /報酬口徑（開獎掃描/)
+})
+
+test('契約宣告正式開獎、卻把掃描檔刪掉 → 仍然紅（刪證據不得變綠）', () => {
+  const deleted = runWedCase('reveal-scan-deleted', {
+    includeMarketPack: true,
+    includeSectorBoard: true,
+    includeRevealScan: true,
+    includeRevealScanArtifact: false,
+  })
+  assert.equal(deleted.status, 1, deleted.all)
+  assert.match(deleted.all, /報酬口徑（開獎掃描 ep39\/reveal-scan-contract\.json 不存在）/)
+  assert.match(deleted.all, /必要交付物缺件，不是「不適用」/)
+  assert.doesNotMatch(deleted.all, /報酬口徑（不適用）/)
 })
 
 test('return-basis.config 有指向 reveal-scan 時不再多判一關', () => {

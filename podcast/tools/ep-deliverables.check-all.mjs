@@ -125,6 +125,31 @@ const checks = [
 // **缺 config 不准靜默跳過**——Qwen R26 B-1：「沒有任何文件說明哪些 checker 在 aggregate 內、
 // 哪些是孤兒；操作者跑完 7/7 會以為所有 gate 都過了」。不適用要明說不適用與理由。
 const rbConfigPath = path.join(podcastDir, epArg, 'return-basis.config.json')
+// 開獎掃描 `ep<N>/reveal-scan-contract.json` 裡是八檔的 published_return_pct 與
+// excess_pp_vs_taiex_total_return——決定對外命中率的那組數字。
+// 2026-08-21 之前這裡靠 slot 判斷，把週五集記成「不適用＝通過」，理由字串還寫
+// 「週五集無對帳單/族群榜 scan 輸出」——那是**錯的事實**。
+//
+// 適用與否由**契約**決定，不由檔案在不在決定：
+// 第一版改成「有 reveal-scan 就必跑」，Codex Round 2 實跑打穿——把 reveal-scan 藏起來，
+// 原本的紅燈變成 `✅ 不適用`，FAIL 從 11/23 掉到 10/23：**刪證據可以把 gate 變綠**。
+// 現在的判準是 `definition-lock.scoring_population.source_episode`：
+// 那是開工第一件事就鎖的東西，它在＝這一集要做正式開獎＝掃描檔是必要交付物。
+// （definition-lock 自己缺件由「定義鎖定」那一關擋，刪它一樣紅。）
+const revealScanRel = `${epArg}/reveal-scan-contract.json`
+const revealScanAbs = path.join(podcastDir, revealScanRel)
+const isFormalReveal = (() => {
+  const lockPath = path.join(podcastDir, epArg, 'definition-lock.json')
+  if (!fs.existsSync(lockPath)) return false
+  try {
+    return Boolean(JSON.parse(fs.readFileSync(lockPath, 'utf8'))?.scoring_population?.source_episode)
+  } catch { return false }
+})()
+const revealCovered = fs.existsSync(rbConfigPath) && (() => {
+  const cfg = JSON.parse(fs.readFileSync(rbConfigPath, 'utf8'))
+  const entries = Array.isArray(cfg.checks) ? cfg.checks : [cfg]
+  return entries.some((entry) => entry.scan === revealScanRel)
+})()
 if (fs.existsSync(rbConfigPath)) {
   const cfg = JSON.parse(fs.readFileSync(rbConfigPath, 'utf8'))
   const entries = Array.isArray(cfg.checks) ? cfg.checks : [cfg]
@@ -138,6 +163,8 @@ if (fs.existsSync(rbConfigPath)) {
       continue
     }
     const rbArgs = ['--scan', entry.scan, '--footer', entry.footer]
+    // 模式由 config 的 role 明寫，不讓被檢查的檔自己決定要不要被檢查（見 check-ep-return-basis 檔內註解）
+    if (entry.role === 'reveal_scan' || entry.scan === revealScanRel) rbArgs.push('--mode', 'reveal')
     if (entry.candidate_source) rbArgs.push('--candidate-source', entry.candidate_source)
     if (entry.twt48u) rbArgs.push('--twt48u', entry.twt48u)
     if (entry.capital_events) rbArgs.push('--capital-events', entry.capital_events)
@@ -146,27 +173,24 @@ if (fs.existsSync(rbConfigPath)) {
 } else if (slot === 'wed') {
   checks.push(['報酬口徑（除權息還原＋footer 實餵驗證）', '__missing_config__', []])
 }
-
-// 週五開獎集也有 scan 輸出：`ep<N>/reveal-scan-contract.json`，裡面正是八檔的
-// published_return_pct 與 excess_pp_vs_taiex_total_return——決定對外命中率的那組數字。
-// 2026-08-21 之前這裡靠 slot 判斷，把週五集記成「不適用＝通過」，理由字串還寫
-// 「週五集無對帳單/族群榜 scan 輸出」——那是**錯的事實**。
-// 於是對外命中率走的是全鏈唯一一條沒有 checker 的路。改成看產物在不在，不看星期幾。
-const revealScanRel = `${epArg}/reveal-scan-contract.json`
-const hasRevealScan = fs.existsSync(path.join(podcastDir, revealScanRel))
-const revealCovered = fs.existsSync(rbConfigPath) && (() => {
-  const cfg = JSON.parse(fs.readFileSync(rbConfigPath, 'utf8'))
-  const entries = Array.isArray(cfg.checks) ? cfg.checks : [cfg]
-  return entries.some((entry) => entry.scan === revealScanRel)
-})()
-if (hasRevealScan && !revealCovered) {
+if (isFormalReveal && !fs.existsSync(revealScanAbs)) {
+  checks.push([`報酬口徑（開獎掃描 ${revealScanRel} 不存在）`, '__missing_reveal_scan__', []])
+} else if (isFormalReveal && !revealCovered) {
   checks.push([`報酬口徑（開獎掃描 ${revealScanRel}）`, '__missing_reveal_config__', []])
 }
+
+
 
 const results = [...results0]
 for (const [label, script, args] of checks) {
   if (script === '__missing_config__') {
     results.push([label, false, `週三集必須有 ${epArg}/return-basis.config.json（每個 check 都要宣告 scan 與 footer）— 沒有或缺欄等於這關沒跑`])
+    continue
+  }
+  if (script === '__missing_reveal_scan__') {
+    results.push([label, false,
+      `${epArg}/definition-lock.json 宣告本集要做正式開獎（scoring_population.source_episode 有值），` +
+      `但 ${revealScanRel} 不存在 — 必要交付物缺件，不是「不適用」。`])
     continue
   }
   if (script === '__missing_reveal_config__') {
@@ -354,9 +378,20 @@ if (fs.existsSync(sectorPath)) {
   } else if (hasPop && hasScan) {
     const r = run('compute-verdicts.mjs', [epArg, '--verify'])
     results.push(['開獎判定機械對帳（verdict === computed）', r.ok, r.out])
+  } else if (isFormalReveal) {
+    // 契約已宣告本集要正式開獎（definition-lock.scoring_population.source_episode 有值），
+    // 那麼缺件就是缺件，不是「不適用」。
+    // 舊版寫成「尚未產出 → 不適用＝通過」，於是**把檔案刪掉可以讓這一關變綠**
+    // （Codex Round 2 實跑：藏掉 reveal-scan-contract.json，本關由 ❌ 變 ✅）。
+    const missing = [
+      hasPop ? null : `${epArg}/scoring-population.json`,
+      hasScan ? null : `${epArg}/reveal-scan-contract.json`,
+    ].filter(Boolean)
+    results.push(['開獎判定機械對帳（必要交付物缺件）', false,
+      `definition-lock 宣告本集要正式開獎，但缺：${missing.join('、')}`])
   } else {
     results.push(['開獎判定機械對帳（不適用）', true,
-      '尚未產出 scoring-population.json／reveal-scan-contract.json'])
+      `${epArg}/definition-lock.json 沒有宣告正式開獎（scoring_population.source_episode 缺）`])
   }
 }
 
@@ -445,8 +480,9 @@ if (hasAudio) {
 // 明報哪些 gate 不適用本集與理由（孤兒 checker 防線）
 // 「不適用」必須由**產物在不在**決定，不能由星期幾決定：這一集若有任何 scan 輸出，
 // 它就適用，缺 config 是 FAIL 不是 pass（上面 __missing_reveal_config__ 已擋）。
-if (!fs.existsSync(rbConfigPath) && slot !== 'wed' && !hasRevealScan) {
-  results.push(['報酬口徑（不適用）', true, `${epArg}/ 底下沒有任何 scan 輸出（無對帳單／族群榜／開獎掃描）可驗`])
+if (!fs.existsSync(rbConfigPath) && slot !== 'wed' && !isFormalReveal) {
+  results.push(['報酬口徑（不適用）', true,
+    `${epArg}/definition-lock.json 沒有宣告正式開獎，且非週三集——本集契約上沒有要驗的報酬口徑`])
 }
 
 // 發佈狀態（不是 FAIL 條件，但要明報）

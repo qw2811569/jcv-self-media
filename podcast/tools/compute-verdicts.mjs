@@ -19,6 +19,8 @@
 //   (2) 「從沒觸發過」是經驗觀察不是裁定，而且只涵蓋法人型；EP46 八顆 atom 全是價格型，
 //       實算之下 EP44-3017／EP44-3081 在 EP46 窗內都觸發了。
 //   結果：EP40 起四集的 evaluation_order 都宣告四步，runner 只做三步，沒有任何 gate 發現。
+//   ⚠ 範圍限定：這句講的是 **runner 少做一步**。各集實際公開的命中率是不是因此錯，
+//   要逐集另證——EP42 的公開值就不是這支 runner 產的（人工裁定＋卡面路徑）。
 //   現在 invalidation 已實作，且 evaluation_order 宣告了 runner 沒實作的步驟一律 BLOCK。
 //
 // 用法：
@@ -148,19 +150,28 @@ const assertEvaluationOrder = (contract, label) => {
     console.error(`❌ ${label}: 缺 evaluation_order——判定計畫沒宣告，runner 不得自己假設一套`)
     process.exit(1)
   }
-  const unknown = order.filter((step) => !IMPLEMENTED_STEPS.includes(step))
-  if (unknown.length) {
-    console.error(`❌ ${label}: evaluation_order 宣告了 runner 沒實作的步驟：${unknown.join('、')}`)
-    console.error(`   runner 已實作：${IMPLEMENTED_STEPS.join('、')}`)
-    console.error('   宣告了卻不執行＝對外命中率少做一步而沒人知道。不得靜默跳過。')
+  // **exact equality，不是子集也不是超集。**
+  // 2026-08-21 第一版只驗「有沒有沒實作的名字」＋頭尾兩步，Codex Round 2 用實跑打穿：
+  // 把 threshold 從 evaluation_order 刪掉、重釘 SHA → EXIT 0，trace 照樣印
+  // `baseline: threshold（outperform）→ 平手`，strip 60.0% 不變。
+  // 也就是那一版跟它要修的 bug 是同一個形狀：驗了宣告，沒有讓宣告決定執行。
+  // 現在 runner 只有一套可執行計畫，所以正確的規則是「契約宣告的必須**一字不差**等於它」——
+  // 少一步、多一步、換順序、重複，全部 BLOCK。哪天真的要支援多套計畫，
+  // 再把這裡換成 step dispatcher，而不是放寬這條。
+  const dup = order.filter((step, i) => order.indexOf(step) !== i)
+  if (dup.length) {
+    console.error(`❌ ${label}: evaluation_order 有重複步驟：${[...new Set(dup)].join('、')}`)
     process.exit(1)
   }
-  if (order[0] !== 'data_pending') {
-    console.error(`❌ ${label}: evaluation_order 第一步必須是 data_pending（資料不全不得進入判定）`)
-    process.exit(1)
-  }
-  if (order[order.length - 1] !== 'large_hit_upgrade') {
-    console.error(`❌ ${label}: evaluation_order 最後一步必須是 large_hit_upgrade（升等只作用在已定的 verdict 上）`)
+  if (order.join('>') !== IMPLEMENTED_STEPS.join('>')) {
+    console.error(`❌ ${label}: evaluation_order 與 runner 實際執行的計畫不一致`)
+    console.error(`   契約宣告：${order.join(' > ')}`)
+    console.error(`   runner 實跑：${IMPLEMENTED_STEPS.join(' > ')}`)
+    const missing = IMPLEMENTED_STEPS.filter((step) => !order.includes(step))
+    const extra = order.filter((step) => !IMPLEMENTED_STEPS.includes(step))
+    if (missing.length) console.error(`   契約少了：${missing.join('、')}（runner 還是會跑，等於契約在說謊）`)
+    if (extra.length) console.error(`   契約多了：${extra.join('、')}（runner 不會跑，等於少做一步沒人知道）`)
+    console.error('   兩個方向都不准：宣告與執行之間不容許任何落差。')
     process.exit(1)
   }
   return order
@@ -325,6 +336,11 @@ const evalInvalidationAtom = (atom, closes) => {
     return { state: 'unknown', why: `metric=${atom?.metric ?? '（缺）'} 在開獎產物裡沒有資料源（reveal-scan 不含法人欄）` }
   }
   if (!OPS[atom.op]) return { state: 'unknown', why: `未知 op=${atom.op}` }
+  // value 缺漏／非數不得靜默變成「沒觸發」——那等於把 kill-switch 關掉，方向永遠對主持人有利。
+  // Codex Round 2 實跑：給 EP44-9938 加一顆缺 value 的 atom，舊版回 not_fired，百和照樣拿「中」。
+  if (!Number.isFinite(Number(atom.value))) {
+    return { state: 'unknown', why: `atom.value=${JSON.stringify(atom.value)} 不是有限數（缺門檻的原子不得當成沒觸發）` }
+  }
   if (!Array.isArray(closes)) return { state: 'unknown', why: '缺窗內逐日收盤（reveal-daily.json 沒有這一檔）' }
   // 分母是官方交易日數，不因個股停牌縮小（與 stage_a.denominator 同一條紀律）。
   const missing = Math.max(0, (officialDays ?? closes.length) - closes.length)
@@ -364,12 +380,19 @@ const combineInvalidation = (connector, states) => {
   return states.every((s) => s === 'not_fired') ? 'not_fired' : 'unknown'
 }
 
-// 觸發後的 verdict：契約可用 verdict_if_fired 明寫；沒寫就是「論述失效＝失準」，
-// 依 2026-07-31 裁定一實際記錄的 effect（`ep42/scoring-population.json._rulings_2026_07_31.ruling_1.effect`
-// ＝「3231 緯創 平手→失準」「2317 鴻海 平手→失準」）。
+// 觸發後的 verdict **必須由契約明寫**，runner 不給預設值。
+// 第一版寫死預設「失準」，依據是 2026-07-31 裁定一對緯創／鴻海的兩筆實際 effect。
+// Codex Round 2 的反駁成立：兩筆歷史 effect 不能當成「未來所有漏欄」的預設——
+// 漏欄時 runner 會替一檔直接判失準（對主持人不利的方向也一樣是憑空發明）。
+// 缺欄是契約錯誤，BLOCK；要判什麼由寫契約的人負責寫下來。
 const invalidationVerdict = (inv, callId) => {
   const declared = inv.verdict_if_fired
-  if (declared === undefined) return '失準'
+  if (declared === undefined) {
+    console.error(`❌ ${callId}: invalidation 觸發了，但契約沒寫 verdict_if_fired`)
+    console.error('   runner 不替契約決定觸發後判什麼（舊版預設「失準」已移除）。')
+    console.error('   在該 call 的 overrides.invalidation 補 verdict_if_fired（四詞之一）。')
+    process.exit(1)
+  }
   if (!VERDICT_WORDS.includes(declared)) {
     console.error(`❌ ${callId}: invalidation.verdict_if_fired「${declared}」不是四詞之一`)
     process.exit(1)
@@ -651,15 +674,13 @@ for (const call of parent.calls || []) {
   let verdict = baselineVerdict
   if (ruling) {
     trace.push(`⚠ post-result owner ruling ${ruling.ruling_id}（${adjudication.decided_at}；非事前 issuance 尺）`)
-    // invalidation 是 issuance 端的事實（論述在窗內被證偽），不因為換一把 threshold 尺就消失。
-    // 只有 owner 明寫 fixed_verdict 的裁定才蓋得過它——那是人明文為這一檔下的判決，不是換尺。
-    if (inv.state === 'fired' && prof.direction !== 'fixed_verdict') {
-      verdict = inv.verdict
-      trace.push(`effective ${profileId}: invalidation 已觸發，非 fixed_verdict 的裁定尺蓋不過 → ${verdict}`)
-    } else {
-      verdict = evaluateProfile(prof, excess, call.call_id, trace, `effective ${profileId}`)
-      verdict = largeHitUpgrade(verdict, excess, trace, 'effective large_hit_upgrade')
-    }
+    // 優先序照契約字面：`post_result_adjudication.baseline_policy` 寫的是
+    // 「先用 source episode 每檔 contract_profile 算 baseline，再套本區 ruling」——
+    // 沒有替 invalidation 留例外。第一版我自己發明了「invalidation 觸發後非 fixed_verdict 蓋不過」，
+    // Codex Round 2 指出那條規則契約裡一個字都沒有，等於程式暗中否決合法的 owner ruling。
+    // 要讓 invalidation 優先，得先把 precedence 寫進 typed 契約並簽核；在那之前照契約走。
+    verdict = evaluateProfile(prof, excess, call.call_id, trace, `effective ${profileId}`)
+    verdict = largeHitUpgrade(verdict, excess, trace, 'effective large_hit_upgrade')
     const expected = expectedEffects.get(call.call_id)
     if (!expected) { console.error(`❌ ${call.call_id}: 有 post-result ruling 卻缺 expected_effects 稽核列`); process.exit(1) }
     if (expected.baseline_profile !== issuanceProfileId || expected.effective_profile !== profileId ||
@@ -697,8 +718,10 @@ const pending = results.filter((r) => r.verdict === 'data_pending').length
 // 命中率分母不含平手（契約既有口徑）
 const denom = strip['大中'] + strip['中'] + strip['失準']
 // 發布 kill-switch：只要還有 data_pending，就不產出命中率。
-// 半套母體算出來的百分比看起來一樣權威，但分母已經被缺料悄悄縮小——
-// 而縮分母的方向從來都是對主持人有利的（少一筆失準 vs 少一筆中，前者比較常發生）。
+// 半套母體算出來的百分比看起來一樣權威，但分母已經被缺料悄悄縮小。
+// **方向不是固定的**：少一筆失準會讓命中率上升，少一筆中會讓它下降
+// （calls-stats 的雙向實測：EP44 37.5% → 42.9% vs → 28.6%）。
+// 所以理由不是「一定灌高」，是「分子分母不再對得起來，而百分比照樣印得理直氣壯」。
 // 寧可印「無法計算」，也不印一個算得出來但不誠實的數字。
 const hitRate = pending > 0 || !denom
   ? null
@@ -777,8 +800,10 @@ if (doVerify) {
     const diffs = []
     // 舊版只單向掃 results ⊆ pop，而且只比 verdict。於是
     //   (a) pop 多出來的列沒人管，(b) excess_pp 可以跟 verdict 對不上，
-    //   (c) 對外真正印出去的 expected_strip / hit_rate_pct **完全沒有驗證者**
-    //       （實測把 hit_rate_pct 改成 99.9，這支與 check-scoring-population 都 PASS）。
+    //   (c) 對外真正印出去的 `hit_rate_pct` **完全沒有驗證者**
+    //       （實測改成 99.9，這支與 check-scoring-population 都 PASS）。
+    //       註：`expected_strip` 本來就有人驗——check-scoring-population 會比它與 items 計數；
+    //       零驗證的只有 hit_rate_pct 這一個欄位，別把兩者混講。
     for (const r of results) {
       const it = byCall.get(r.code)
       if (!it) { diffs.push(`${r.code} ${r.name}: 現有母體沒有這一檔`); continue }

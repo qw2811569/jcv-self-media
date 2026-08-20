@@ -260,13 +260,24 @@ if (!pop.expected_strip) {
     : Number((((counts['大中'] + counts['中']) / decided) * 100).toFixed(1))
   const BASIS = '（口徑：（大中＋中）÷（大中＋中＋失準）；平手不進分母）'
   if (!('hit_rate_pct' in pop)) {
-    // 欄位不存在＝舊格式（EP40/EP42 就是）。這裡只警告不擋，
-    // 因為「缺欄」那條牙齒長在 compute-verdicts --verify（它會把缺欄算成不一致）。
-    warnings.push(
-      `缺 hit_rate_pct 欄（舊格式）。由 items 重算是 ` +
-      `${recomputed === null ? '無法計算' : recomputed}${BASIS}。` +
-      '補欄前請先確認它與當集實際播報的數字一致——兩者不同就是出貨後被改過，要留更正紀錄。'
-    )
+    // 第一版把「缺欄」只當 warning，最後仍印 PASS、EXIT 0，理由是「牙齒長在 --verify」。
+    // Qwen Round 1 對 #14 的判語正好打中它：「FAIL 旗標實質裝飾品」——
+    // 公開命中率**根本不存在**時母 gate 還宣告成功，那是另一個假誠實訊號。
+    // 現在：缺欄一律 ERROR；真的是舊格式就必須明文宣告 legacy_as_published 並指到播出證據，
+    // 讓「這集的對外數字只有 as-published 記錄、不可由 runner 重現」變成寫下來的事實。
+    const legacy = pop.legacy_as_published
+    if (!legacy || !legacy.hit_rate_pct || !legacy.evidence) {
+      errors.push(
+        `缺 hit_rate_pct 欄。由 items 重算是 ${recomputed === null ? '無法計算' : recomputed}${BASIS}。` +
+        '舊格式請補 legacy_as_published: { hit_rate_pct, evidence }（evidence 指向當集播出成品：' +
+        '逐字稿／SRT／公開卡），並確認它與播出數字一致；不得只留空欄。'
+      )
+    } else if (recomputed !== null && legacy.hit_rate_pct !== recomputed) {
+      warnings.push(
+        `legacy_as_published.hit_rate_pct=${legacy.hit_rate_pct} 與 items 重算 ${recomputed}${BASIS} 不同。` +
+        `這是已知的 as-published vs 現存 items 落差，證據：${legacy.evidence}。不追改播出值。`
+      )
+    }
   } else if (pop.hit_rate_pct !== recomputed) {
     errors.push(
       `hit_rate_pct 宣告 ${pop.hit_rate_pct === null ? 'null' : pop.hit_rate_pct}，由 items 重算是 ` +

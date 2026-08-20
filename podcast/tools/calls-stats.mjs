@@ -53,6 +53,27 @@ for (const dir of fs.readdirSync(podcastDir).filter((d) => /^ep\d+$/.test(d)).so
 }
 
 const filtered = monthFilter ? rows.filter((r) => String(r.reveal_date).startsWith(monthFilter)) : rows
+
+// **在組表之前就驗**，不是印完才 exit。
+// 第一版把檢查放在 `console.log(out.join('\n'))` 之後：exit code 是 1 沒錯，
+// 但 stdout 已經吐出一份長得完全正常的 Markdown 報表——
+// `node tools/calls-stats.mjs > report.md` 會留下一份可以直接貼進 Notion 的錯表。
+// 非零退出擋不住已經寫出去的檔案（Codex Round 2 實跑：EXIT 1，stdout 仍有累計 67.9%）。
+{
+  const VERDICT_WORDS = ['大中', '中', '失準', '平手']
+  // 這裡刻意重寫一次 legacy alias 而不呼叫下面的 `norm`：
+  // `norm` 宣告在這一段之後，直接用會撞 TDZ（實跑過，ReferenceError）。
+  const normHere = (v) => (v === '未定' ? '平手' : v)
+  const bad = filtered.filter((r) => !VERDICT_WORDS.includes(normHere(r.verdict)))
+  if (bad.length) {
+    console.error(`❌ ${bad.length} 筆 verdict 不在四詞（大中／中／失準／平手）內：`)
+    for (const r of bad) console.error(`   ${r.reveal_ep ?? '?'} ${r.code ?? '?'} ${r.name ?? ''}：verdict=${JSON.stringify(r.verdict)}`)
+    console.error('   這些列不進四詞計數，但「點名」欄照算——命中率的分子分母會對不起來。')
+    console.error('   先把 verdict 補成四詞之一（或把該列移出計分母體），再產這份報表。')
+    console.error('   （本工具在組表之前就停，stdout 不會留下一份看起來正常的錯表。）')
+    process.exit(1)
+  }
+}
 if (!filtered.length) {
   console.error(monthFilter ? `找不到 ${monthFilter} 的開獎資料` : '找不到任何 ep*/scoring-population.json')
   process.exit(2)
@@ -185,14 +206,11 @@ if (!mdOnly) {
     `\n[基礎] 掃 ${byEp.size} 集 · ${filtered.length} 檔 · 已判定 ${all.decided} · 命中 ${all.hit} · 平手 ${all.平手} 不進分母`
   )
 }
-// 這支的輸出會被貼進 Notion 當對外命中率。有任何一筆 verdict 不在四詞裡，
-// 表上的「點名」欄與四詞加總就對不起來，而百分比照樣印得理直氣壯——
-// 所以不認識的 verdict 一律非零退出，不讓它變成一份看起來正常的報表。
+// 走到這裡代表前置驗證漏了東西（前面已經在組表之前擋過一次）。
+// 留著當 assertion：真的漏了就大聲，而不是靜靜印一份錯表。
 const uniqueUnknown = [...new Set(unknownVerdicts)]
 if (uniqueUnknown.length) {
-  console.error(`\n❌ ${uniqueUnknown.length} 筆 verdict 不在四詞（大中／中／失準／平手）內：`)
+  console.error(`\n❌ 前置驗證漏了 ${uniqueUnknown.length} 筆未知 verdict（這是 bug，不是資料問題）：`)
   for (const line of uniqueUnknown) console.error(`   ${line}`)
-  console.error('   這些列不進四詞計數，但「點名」欄照算——命中率的分子分母會對不起來。')
-  console.error('   先把 verdict 補成四詞之一（或把該列移出計分母體），再產這份報表。')
   process.exit(1)
 }

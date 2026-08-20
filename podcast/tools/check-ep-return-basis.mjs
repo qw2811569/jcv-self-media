@@ -121,11 +121,22 @@ else { console.error('--scan 內容不是陣列，也不是 {rows:[]}'); process
 const REQUIRED = ['published_return_pct', 'return_basis', 'return_status', 'source_trace', 'resolved_end', 'trading_days_used']
 
 // 開獎掃描（reveal-scan）多一個欄位：`excess_pp_vs_taiex_total_return`。
-// **每一個 verdict 都由它決定**，而 2026-08-21 之前 REQUIRED 不含它、全 repo 也沒有任何
+// 走 threshold 路徑的 verdict 靠它（invalidation 觸發與 fixed_verdict 裁定不經 threshold，
+// 那兩條路不讀 excess——別把「每一個 verdict 都由它決定」寫成通則）。
+// 2026-08-21 之前 REQUIRED 不含它、全 repo 也沒有任何
 // checker 讀它——只有消費者、沒有驗證者。基準若被換成價格指數而非報酬指數
 // （正是 EP40→EP42 修正過的那個錯），八檔會同向平移而全程沒有 gate 會亮。
-// 判定條件用「meta.benchmark 在不在」，不用集號、不用檔名——週三對帳單那份沒有這個欄位。
-const revealMode = Boolean(meta?.benchmark)
+//
+// **模式由呼叫端明寫 `--mode reveal`，不由輸入自己宣告。**
+// 第一版用 `Boolean(meta.benchmark)` 自動偵測，Codex Round 2 實跑打穿：
+// 掃描檔只要沒有 typed `meta.benchmark`（EP42 canonical 就是這樣），
+// 整組 reveal 檢查自己關掉、EXIT 0 PASS——被檢查的資料可以決定要不要被檢查。
+const modeArg = opt('--mode')
+if (modeArg && !['reveal', 'weekly'].includes(modeArg)) {
+  console.error(`--mode 只能是 reveal 或 weekly（收到 ${modeArg}）`)
+  process.exit(2)
+}
+const revealMode = modeArg === 'reveal'
 if (revealMode) REQUIRED.push('excess_pp_vs_taiex_total_return')
 const usedDatasets = new Set()
 
@@ -133,9 +144,15 @@ const usedDatasets = new Set()
 // meta.benchmark 是 typed 的（start_value / end_value / return_pct），所以這是純算術，不是抽驗。
 let benchmarkReturnPct = null
 if (revealMode) {
-  const b = meta.benchmark
-  for (const k of ['name', 'start_date', 'start_value', 'end_date', 'end_value', 'return_pct']) {
+  const b = meta.benchmark ?? {}
+  if (!meta.benchmark) B('--mode reveal 但掃描檔沒有 meta.benchmark（開獎的超額報酬全部靠它）')
+  for (const k of ['name', 'start_date', 'end_date']) {
     if (b[k] === undefined || b[k] === null || b[k] === '') B(`meta.benchmark 缺 ${k}（開獎的超額報酬全部靠它）`)
+  }
+  // 數值欄一律 strict finite：`"garbage"` 之類會讓下面的算術全變 NaN，
+  // 而 `Math.abs(NaN - x) > 0.001` 是 false——不驗型別的話 NaN 反而全部靜默過關。
+  for (const k of ['start_value', 'end_value', 'return_pct']) {
+    if (!Number.isFinite(Number(b[k]))) B(`meta.benchmark.${k}=${JSON.stringify(b[k])} 不是有限數`)
   }
   if (!/報酬指數/.test(String(b.name ?? ''))) {
     B(`meta.benchmark.name「${b.name}」不是報酬指數——EP40→EP42 修正過的錯就是拿價格指數當基準，除息週會差 1–2pp`)
@@ -219,6 +236,11 @@ for (const r of rows) {
 
   // (3b) 開獎模式：excess 必須等於 published_return_pct − benchmark.return_pct
   // 這是決定每一個 verdict 的那個數，在此之前沒有任何 checker 讀它。
+  if (revealMode) {
+    for (const k of ['published_return_pct', 'excess_pp_vs_taiex_total_return']) {
+      if (!Number.isFinite(Number(r[k]))) B(`【${tag}】${k}=${JSON.stringify(r[k])} 不是有限數（開獎模式下不接受非數）`)
+    }
+  }
   if (revealMode && benchmarkReturnPct !== null && Number.isFinite(Number(r.published_return_pct)) &&
       Number.isFinite(Number(r.excess_pp_vs_taiex_total_return))) {
     const expected = Number(r.published_return_pct) - benchmarkReturnPct
