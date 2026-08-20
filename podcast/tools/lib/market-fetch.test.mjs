@@ -52,7 +52,10 @@ test('forceRefresh 不把同日期舊 cache 當成最新官方 payload', async (
   let revision = 1
   globalThis.fetch = async () => ({
     ok: true,
-    json: async () => ({ date: '20991231', fixture_revision: revision }),
+    headers: { get: () => 'application/json' },
+    // fetchOfficial 走 text() 再自己 parse（半截 body 與非 JSON 回應要分得開），
+    // stub 必須跟著給 text，否則測試會撞 `res.text is not a function`。
+    text: async () => JSON.stringify({ date: '20991231', fixture_revision: revision }),
   })
   t.after(() => {
     globalThis.fetch = originalFetch
@@ -72,4 +75,71 @@ test('forceRefresh 不把同日期舊 cache 當成最新官方 payload', async (
   assert.equal(refreshed.json.fixture_revision, 2)
   assert.equal(refreshed.fromCache, false)
   assert.notEqual(refreshed.raw_sha256, first.raw_sha256)
+})
+
+test('連線層失敗會重試，永久性錯誤不重試', async (t) => {
+  const originalFetch = globalThis.fetch
+  t.after(() => { globalThis.fetch = originalFetch })
+
+  // 連線被重置：retriable，應該重試到成功
+  let connCalls = 0
+  globalThis.fetch = async () => {
+    connCalls += 1
+    if (connCalls < 3) throw new TypeError('fetch failed')
+    return {
+      ok: true,
+      headers: { get: () => 'application/json' },
+      text: async () => JSON.stringify({ ok: true }),
+    }
+  }
+  const cacheKey = `fixture_retry_${process.pid}`
+  const cachePath = path.join(podcastDir, '.cache/official', `${cacheKey}.json`)
+  const recovered = await fetchOfficial('https://fixture.invalid/x', cacheKey, { forceRefresh: true })
+  assert.equal(connCalls, 3)
+  assert.equal(recovered.json.ok, true)
+  fs.rmSync(cachePath, { force: true })
+  fs.rmSync(path.join(podcastDir, 'data/raw', `${recovered.raw_sha256}.json`), { force: true })
+
+  // 4xx：永久性，只能打一次
+  let clientCalls = 0
+  globalThis.fetch = async () => {
+    clientCalls += 1
+    return { ok: false, status: 404, headers: { get: () => 'text/html' } }
+  }
+  await assert.rejects(
+    () => fetchOfficial('https://fixture.invalid/y', `fixture_404_${process.pid}`, { forceRefresh: true }),
+    /HTTP 404/,
+  )
+  assert.equal(clientCalls, 1, '4xx 不得重試')
+
+  // stub 缺方法（程式錯誤）：opt-in 之下不得重試
+  let brokenCalls = 0
+  globalThis.fetch = async () => {
+    brokenCalls += 1
+    return { ok: true, headers: { get: () => 'application/json' } } // 故意沒有 text
+  }
+  await assert.rejects(
+    () => fetchOfficial('https://fixture.invalid/z', `fixture_broken_${process.pid}`, { forceRefresh: true }),
+  )
+  assert.equal(brokenCalls, 1, '程式錯誤不得換來三次真實網路重抓')
+})
+
+test('半截 body 的錯誤訊息要說得出 byte 數與 content-type', async (t) => {
+  const originalFetch = globalThis.fetch
+  t.after(() => { globalThis.fetch = originalFetch })
+  globalThis.fetch = async () => ({
+    ok: true,
+    headers: { get: () => 'text/html' },
+    text: async () => '<html>擋你的頁面',
+  })
+  await assert.rejects(
+    () => fetchOfficial('https://fixture.invalid/w', `fixture_trunc_${process.pid}`, { forceRefresh: true }),
+    (error) => {
+      assert.match(error.message, /不是完整 JSON/)
+      assert.match(error.message, /content-type text\/html/)
+      // 中文要用 byte 數，不是 UTF-16 code unit
+      assert.match(error.message, /\d+ bytes/)
+      return true
+    },
+  )
 })

@@ -1,0 +1,68 @@
+{
+  "schema_version": "production-run-receipt/v1",
+  "episode": "ep47",
+  "slot_type": "wed",
+  "started_at": "2026-08-19T07:38:20.987Z",
+  "completed_at": "2026-08-19T07:44:33.148Z",
+  "node": {
+    "exec_path": "/Users/chenkuichen/.nvm/versions/node/v24.13.1/bin/node",
+    "version": "v24.13.1"
+  },
+  "runner": {
+    "path": "tools/run-slot.mjs",
+    "sha256": "d8b9e0926d58d9a246d9088e929a3402baad514ea8f21124eab4cb22e4001392"
+  },
+  "contract": {
+    "episode_types_sha256": "737d3d90434335d30770d3a729550a46222422826cdb63d20b7cca43a425d6b5",
+    "episode_registry_sha256": "4962f88c601bdaa1e98c74fcaa8fb3bcad9b70e76857e30783bf288b251b7a87"
+  },
+  "disposition": "BLOCKED",
+  "ran": [
+    "collect-market-pack",
+    "collect-weekly-scorecard"
+  ],
+  "failures": [
+    {
+      "step": "collect-market-pack",
+      "gate": "check-market-pack",
+      "command": "collect-market-pack.mjs",
+      "exitCode": 1,
+      "error": null
+    },
+    {
+      "step": "collect-weekly-scorecard",
+      "gate": "verify-weekly-scorecard",
+      "command": "collect-weekly-scorecard.mjs",
+      "exitCode": 2,
+      "error": null
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "marketPack",
+      "state": "absent",
+      "patterns": [
+        "market-pack.json"
+      ],
+      "files": []
+    },
+    {
+      "id": "sectorBoard",
+      "state": "absent",
+      "patterns": [
+        "sector-board.json"
+      ],
+      "files": []
+    },
+    {
+      "id": "weeklyScorecard",
+      "state": "absent",
+      "patterns": [
+        "weekly-scorecard-*-data.json",
+        "EP{episode}-每週對帳單-*.html",
+        "EP{episode}-每週對帳單-*.jpg"
+      ],
+      "files": []
+    }
+  ]
+}

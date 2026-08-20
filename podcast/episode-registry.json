@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "active_episode": "ep46",
+  "active_episode": "ep47",
   "episodes": {
     "ep39": {
       "episode": 39,
@@ -82,14 +82,23 @@
     },
     "ep46": {
       "episode": 46,
-      "air_date": "2026-08-19",
-      "weekday": "wed",
+      "air_date": "2026-08-14",
+      "weekday": "fri",
       "slot_type": "fri",
       "previous_published_episode": "ep45",
       "status": "in_production",
+      "exception": null
+    },
+    "ep47": {
+      "episode": 47,
+      "air_date": "2026-08-19",
+      "weekday": "wed",
+      "slot_type": "wed",
+      "previous_published_episode": "ep45",
+      "status": "in_production",
       "exception": {
-        "reason": "8/14(fri) 排定時段未錄；順延至 8/19(wed) 錄製並發布，內容仍為週五型（EP44 八檔開獎）",
-        "original_slot": "fri",
+        "reason": "EP46 已錄音但尚未上架、未蓋章、未 append §3 Ledger（主持人 2026-08-19 指示「錄完先擱著，直接跳 EP47」），本集於同日 2026-08-19(三) 錄製。previous_published_episode 暫記 ep45，EP46 發布後須回填為 ep46 並補 Ledger。集型為週三型：EP46 frozen calls 觀察窗 2026-08-17→2026-08-21、reveal_episode=EP48，本集不得做正式開獎。資料窗依 PLAYBOOK §7.2 為上週五收盤→本集錄製日收盤，但錄製時點（17:00 前）早於 TWSE T86 個股法人定稿（約 18:00），當日 2026-08-19 法人資料不存在，故依盤後資料新鮮度契約 R1 退回上一完整交易日，窗 end＝2026-08-18(二)，稿與卡一律標「截至 8/18」。",
+        "original_slot": "wed",
         "replaces": "wed-2026-08-19",
         "counts_as_episode": true,
         "next_normal_slot": "fri-2026-08-21"

@@ -1,0 +1,43 @@
+{
+  "_purpose": "卡圖 ↔ 資料源的綁定。只 hash PNG／JPEG 檔案的話，用錯資料 render 的圖只要沒人動它就永遠通過。",
+  "_decoded_note": "output hash 用解碼後的像素，不是檔案 bytes——PNG 重壓縮或 JPEG metadata 改寫會換 bytes但畫面可能不變，用檔案 hash 會製造假警報。",
+  "episode": "EP47",
+  "recorded_at": "2026-08-19 16:30:17",
+  "source_hashes": {
+    "sector-board.json": "b9e40ff7e3f7c313a92c5fa9911b72c0d5d618211a2acce7b50ea552f6392892",
+    "market-pack.json": "394b993f0643d351e18fd48b96686c2693ca0336e48d1e5b11aa5199a02bf664",
+    "weekly-scorecard-2026-08-18-data.json": "3d3595a060edcc0cb7fcdf1bb4c21a9fbd565f44257043c0e5aeabb0e88dd1d0"
+  },
+  "template_hashes": {
+    "EP47-本週個股強弱榜-2026-08-18.html": "baf69af1ddd3c1725ece59a62d23de1eeb48b04303ffd947a66e5c6aad75fd5d",
+    "EP47-每週對帳單-2026-08-18.html": "075d5c2def453a288a7aee48d218a0e03e2baf168c322ed88292ddb72012ee7b"
+  },
+  "render_fingerprint": {
+    "shared": [
+      "tools/render-card.mjs:absent",
+      "tools/lib/card-render.mjs:absent",
+      "tools/lib/episode-artifacts.mjs:975e44cc478e88cd",
+      "tools/gen-weekly-scorecard.mjs:71c7aea9182f4d4f",
+      "tools/lib/scorecard-render.mjs:5fda67ab755d48ed",
+      "tools/lib/scorecard-sources.mjs:b02083792df6d43c",
+      "tools/lib/correction-display-decisions.mjs:94df0f65b30583b0",
+      "tools/gen-sector-card.mjs:146c88846c735587",
+      "tools/lib/sector-card-window.mjs:864f401ec0c08894"
+    ],
+    "episode_local": []
+  },
+  "cards": [
+    {
+      "rel": "EP47-本週個股強弱榜-2026-08-18.jpg",
+      "hash": "a1248b9c40c1e63c1614fcb184dada00611b1d30aabd309bd7e067f40f452fb1",
+      "size": "2160x2160",
+      "method": "rgba_pixels"
+    },
+    {
+      "rel": "EP47-每週對帳單-2026-08-18.jpg",
+      "hash": "17805f7b61f2a6f78f30a7a029b6235a277bd13520ad884591899fec601b06b0",
+      "size": "1080x1920",
+      "method": "rgba_pixels"
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "_purpose": "錄音 × 稿 × 卡 的三方指紋綁定。錄完立刻跑，之後任一邊改動 --verify 會指出是哪一邊漂了。",
+  "episode": "EP47",
+  "bound_at": "2026-08-20 01:02:08",
+  "audio": {
+    "rel": "ep47/20260819-EP47-MP3.mp3",
+    "sha256": "194f335295c795cbf2400f126d40b148c4c8cf4298ac32e4da3768edbd728a31",
+    "bytes": 15395938,
+    "duration_seconds": 1124,
+    "duration_source": "ffprobe"
+  },
+  "targets": [
+    {
+      "kind": "text",
+      "rel": "draft.md",
+      "sha256": "e10b24354d4d0fc6eae3f942da9da3621f43fdb39d01b3beaf32e20d8af5c5d5",
+      "bytes": 14913
+    },
+    {
+      "kind": "text",
+      "rel": "title-and-description.md",
+      "sha256": "66fba2f4277f2d925fa6bf52262b9987935a10db5cf43d87c8f45d5391df9029",
+      "bytes": 3372
+    },
+    {
+      "kind": "text",
+      "rel": "rundown.md",
+      "sha256": "fd7ead976c483a2b0ce3a957ab4a2b43cbd408bb5cc4f168fa07ddbb17172173",
+      "bytes": 16571
+    },
+    {
+      "kind": "text",
+      "rel": "research.md",
+      "sha256": "0049500cde7b44739565d237bd158b47c6f6f5d99711f4c860f3c165e73bc162",
+      "bytes": 16838
+    },
+    {
+      "kind": "card_html",
+      "rel": "EP47-本週個股強弱榜-2026-08-18.html",
+      "sha256": "baf69af1ddd3c1725ece59a62d23de1eeb48b04303ffd947a66e5c6aad75fd5d",
+      "bytes": 8609
+    },
+    {
+      "kind": "card_image",
+      "rel": "EP47-本週個股強弱榜-2026-08-18.jpg",
+      "sha256": "003d6722a900b0fed86d4ccbed47dbf7a79cd5d8ec4a857a19eba9d3c790cfaf",
+      "bytes": 419932
+    },
+    {
+      "kind": "card_html",
+      "rel": "EP47-每週對帳單-2026-08-18.html",
+      "sha256": "075d5c2def453a288a7aee48d218a0e03e2baf168c322ed88292ddb72012ee7b",
+      "bytes": 11404
+    },
+    {
+      "kind": "card_image",
+      "rel": "EP47-每週對帳單-2026-08-18.jpg",
+      "sha256": "fe15562adf0e608d2d16519792dd7576a38fe6cfa708632cd1b10014984501cc",
+      "bytes": 277412
+    }
+  ],
+  "out_of_scope": null,
+  "signed_off_by": "奎叔",
+  "signed_off_note": "主持人已聽過成品"
+}

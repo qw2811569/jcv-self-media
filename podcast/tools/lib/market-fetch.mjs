@@ -49,6 +49,62 @@ export function freezeRaw(payload) {
   return sha
 }
 
+// 官方站偶發在 HTTP 200 的情況下把 body 送到一半就斷（read ECONNRESET），
+// 或整條連線卡到逾時。舊版是裸 fetch 沒有重試，一次抓十幾個交易日只要中一次
+// 就整批判 INCOMPLETE；而且 `res.json()` 對半截 body 拋的是 SyntaxError，
+// 被上層歸因成「欄名找不到」——2026-08-19 盤後 producer 就是這樣誤診的。
+//
+// ⚠ timeout 這個值目前**沒有充分量測依據**：只有 n=1 的 40,014ms 觀測，
+// 而複審獨立量到成功完成時間可達 233,005ms（慢在 origin 的 TTFB，不在本機）。
+// 90 秒會砍掉一部分本來等得到的請求。要調整前請先補量測，不要把這行當成已驗結論。
+const FETCH_TIMEOUT_MS = 90_000
+const FETCH_ATTEMPTS = 3
+const BACKOFF_MS = [1_000, 3_000]
+
+// 4xx 是真的錯（日期沒資料、參數打錯），重試只是白跑並打擾官方站；
+// 5xx／408／425／429 與連線層錯誤才值得再試一次。
+const isRetriableStatus = (status) => status >= 500 || status === 408 || status === 425 || status === 429
+
+// **opt-in**：只有顯式標記 retriable === true 的錯誤才重試。
+// 舊版寫成 opt-out（`retriable === false` 才 break），結果任何沒標記的錯誤
+// ——程式 bug、EACCES、EISDIR、stub 缺方法——都會白白重抓三次網路。
+const isRetriable = (error) => error?.retriable === true
+
+async function fetchOfficialOnce(url, cacheKey) {
+  let res
+  try {
+    res = await fetch(url, { headers: UA, signal: AbortSignal.timeout(FETCH_TIMEOUT_MS) })
+  } catch (cause) {
+    // 連線層失敗：ECONNRESET／DNS／TLS／AbortSignal.timeout。這些才是重試有意義的情況。
+    const error = new Error(`${cacheKey} 連線失敗：${cause?.message ?? cause}`)
+    error.retriable = true
+    error.cause = cause
+    throw error
+  }
+  if (!res.ok) {
+    const error = new Error(`${cacheKey} HTTP ${res.status}`)
+    error.retriable = isRetriableStatus(res.status)
+    throw error
+  }
+  // 先收成 text 再自己 parse。用 res.json() 的話，半截 body 與「回了一份合法但
+  // 不是我們要的 JSON」會拋出同一種錯，診斷時分不出來。
+  const text = await res.text()
+  try {
+    return JSON.parse(text)
+  } catch (cause) {
+    // 官方站對壞參數／未知路徑會回 200＋text/html，長得跟真截斷一模一樣。
+    // 把 content-type 與開頭字元帶進訊息，讓兩者在 log 上分得開。
+    const contentType = res.headers?.get?.('content-type') ?? '未知'
+    const head = text.slice(0, 80).replace(/\s+/g, ' ')
+    const error = new Error(
+      `${cacheKey} 回應不是完整 JSON（${Buffer.byteLength(text)} bytes｜content-type ${contentType}｜開頭「${head}」）`,
+    )
+    error.retriable = true
+    error.cause = cause
+    throw error
+  }
+}
+
 /** 官方 GET。回傳 { json, fromCache }；forceRefresh 仍會把新版寫回 cache 並凍結 raw。 */
 export async function fetchOfficial(url, cacheKey, { maxAgeMs = 6 * 3600_000, forceRefresh = false } = {}) {
   fs.mkdirSync(HTTP_CACHE, { recursive: true })
@@ -65,9 +121,26 @@ export async function fetchOfficial(url, cacheKey, { maxAgeMs = 6 * 3600_000, fo
       } catch { /* 壞檔就重抓 */ }
     }
   }
-  const res = await fetch(url, { headers: UA })
-  if (!res.ok) throw new Error(`${cacheKey} HTTP ${res.status}`)
-  const json = await res.json()
+  let json
+  let lastError
+  let fetched = false
+  for (let attempt = 1; attempt <= FETCH_ATTEMPTS; attempt += 1) {
+    try {
+      json = await fetchOfficialOnce(url, cacheKey)
+      fetched = true
+      break
+    } catch (error) {
+      lastError = error
+      if (!isRetriable(error)) break
+      if (attempt < FETCH_ATTEMPTS) {
+        await new Promise((r) => setTimeout(r, BACKOFF_MS[attempt - 1] ?? 3_000))
+      }
+    }
+  }
+  if (!fetched) throw lastError
+
+  // 持久化留在 retry loop **外**。寫檔失敗（EACCES／ENOSPC／EISDIR）是本機問題，
+  // 網路那邊已經成功了，回頭重抓一次官方站毫無意義。
   fs.writeFileSync(cached, JSON.stringify(json))
   await new Promise((r) => setTimeout(r, 1200)) // 官方站禮貌間隔
   return { json, fromCache: false, raw_sha256: freezeRaw(json) }

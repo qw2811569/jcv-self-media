@@ -248,6 +248,22 @@ async function collectTwse(iso) {
     `t86_${ymd(iso)}`,
     iso,
   )
+  // MI_INDEX（收盤行情）15:00 就有，T86（個股法人）要晚得多。
+  // 舊版直接把空 fields 餵進 colIndex，錯誤變成「欄名找不到：外陸資買進股數(不含外資自營商)」，
+  // 上層再包成「TWSE 抓取失敗」——把「官方還沒發」講成「我抓不到」，診斷方向整個被帶偏。
+  //
+  // ⚠ 訊息只陳述**這段程式真的檢查過的東西**（stat 原文、fields 長度、是不是走 cache）。
+  //   「屬預期」這種對時點的斷言，只在確實是今天、且確實早於實測發布時點時才附加；
+  //   否則重建舊集或走 cache 時，真故障會被貼上「屬預期」的標籤。
+  if (t86.stat !== 'OK' || !(t86.fields ?? []).length) {
+    const observed = `官方回 stat「${t86.stat ?? '無 stat'}」、fields ${(t86.fields ?? []).length} 欄`
+    // 實測 2026-08-19：15:42 與 16:08 兩次抓當日 T86 皆未發布，17:00 後才取得 1,332 列。
+    // EPISODE-PLAYBOOK §7.1 寫「約 18:00 才定稿」，本檔不再自創「約 16:00」與它打架。
+    const expectedLate = iso === todayTaipei && hourTaipei < 18
+      ? `；${iso} 是今天且現在未滿 18:00，官方法人尚未定稿屬預期（見 EPISODE-PLAYBOOK §7.1）`
+      : ''
+    throw new Error(`TWSE T86 個股法人尚未發布（${observed}）${expectedLate}`)
+  }
   const ACTOR = [
     [/自營商.*自行/, 'dealer_proprietary'], [/自營商.*避險/, 'dealer_hedge'],
     [/投信/, 'investment_trust'],

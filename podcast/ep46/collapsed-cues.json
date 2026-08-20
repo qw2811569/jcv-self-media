@@ -1,0 +1,28 @@
+{
+  "episode": "ep46",
+  "_why": "被當成 ASR 重複吐句刪掉的行。刪錯了就把該筆抄進 keep-repeats.json。",
+  "collapsed": [
+    {
+      "at": "09:59",
+      "start": 599.11,
+      "text": "4"
+    },
+    {
+      "at": "17:26",
+      "start": 1046.67,
+      "text": "比這個勝率還高"
+    },
+    {
+      "at": "19:26",
+      "start": 1166.13,
+      "text": "你就"
+    },
+    {
+      "at": "19:26",
+      "start": 1166.15,
+      "text": "你就"
+    }
+  ],
+  "kept_by_keep_repeats": [],
+  "dropped_by_drop_cues": []
+}

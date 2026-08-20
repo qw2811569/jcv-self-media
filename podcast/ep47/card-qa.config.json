@@ -1,0 +1,74 @@
+{
+  "_comment": "EP47 依 deliverables.json 角色分開驗對帳單與族群榜。週三型兩張卡。",
+  "_status": "本集兩張卡各自獨立、無輪播，故列 standalone_html；無 rhythm_groups。",
+  "schema_version": 2,
+  "scopes": {
+    "weekly_scorecard": {
+      "allowed_canvas": [
+        [
+          1080,
+          1920
+        ]
+      ],
+      "required_full_names": [
+        "欣興",
+        "日月光投控",
+        "南電",
+        "景碩",
+        "緯創",
+        "緯穎",
+        "英業達",
+        "技嘉",
+        "宏捷科"
+      ],
+      "forbidden_words": [
+        "平均報酬",
+        "主攻",
+        "Watch",
+        "Radar",
+        "pp",
+        "十檔",
+        "建議買",
+        "可以買",
+        "跟著我",
+        "進場訊號",
+        "目標價"
+      ],
+      "required_phrases": [
+        "非投資建議"
+      ],
+      "check_balance": false
+    },
+    "sector_board": {
+      "allowed_canvas": [
+        [
+          1080,
+          1080
+        ]
+      ],
+      "required_full_names": [],
+      "forbidden_words": [
+        "pp",
+        "十檔",
+        "池子",
+        "名單外",
+        "建議買",
+        "可以買",
+        "跟著我",
+        "進場訊號",
+        "目標價"
+      ],
+      "required_phrases": [
+        "非投資建議"
+      ],
+      "trading_day_title": {
+        "scan": "sector-board.json"
+      },
+      "check_balance": false
+    }
+  },
+  "standalone_html": [
+    "EP47-每週對帳單-2026-08-18.html",
+    "EP47-本週個股強弱榜-2026-08-18.html"
+  ]
+}

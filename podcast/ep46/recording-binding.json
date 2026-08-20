@@ -1,0 +1,185 @@
+{
+  "_purpose": "錄音 × 稿 × 卡 的三方指紋綁定。錄完立刻跑，之後任一邊改動 --verify 會指出是哪一邊漂了。",
+  "episode": "EP46",
+  "bound_at": "2026-08-20 01:43:48",
+  "audio": {
+    "rel": "ep46/EP46-MP3.mp3",
+    "sha256": "226b6966f320c87713bb45c5f32b144abf41231d9d013f7210c0d5f388715e35",
+    "bytes": 20435632,
+    "duration_seconds": 1498,
+    "duration_source": "ffprobe"
+  },
+  "targets": [
+    {
+      "kind": "text",
+      "rel": "draft.md",
+      "sha256": "095b098ccb470fe54ac624e5454000fda1419e540777195aa443f6a69095ed85",
+      "bytes": 18067
+    },
+    {
+      "kind": "text",
+      "rel": "title-and-description.md",
+      "sha256": "2900c66f904b4e3206c401d729e76e164779a7b73eba16d7f3ac7bc77b3d83c3",
+      "bytes": 2058
+    },
+    {
+      "kind": "text",
+      "rel": "rundown.md",
+      "sha256": "b9a6579053d55bd88d98d922c260fedb2c92f8208526d9da10c4dbf7e7da2d9d",
+      "bytes": 9531
+    },
+    {
+      "kind": "text",
+      "rel": "research.md",
+      "sha256": "042b9fb33565afd9a741a483e44972dfcdd1bdf4c4ec9580659c51ac89a62995",
+      "bytes": 17794
+    },
+    {
+      "kind": "card_image",
+      "rel": "下週族群風向/EP46-下週族群風向-01-封面.png",
+      "sha256": "bddcb16cb19b0e7d451702d9eb0eb13797ec9981d7fc01a3a10410032a71d47e",
+      "bytes": 219219
+    },
+    {
+      "kind": "card_image",
+      "rel": "下週族群風向/EP46-下週族群風向-02-上週開獎.png",
+      "sha256": "b8343015c05b572a0954228ebabda3a4a680270dda3ac6ed1bf7c4ee9b4d7c42",
+      "bytes": 492386
+    },
+    {
+      "kind": "card_image",
+      "rel": "下週族群風向/EP46-下週族群風向-03-籌碼矩陣.png",
+      "sha256": "44fab3e35fb24390fd06af9e1c7b4ae89008510298fa06fddc03408f9bce649c",
+      "bytes": 320854
+    },
+    {
+      "kind": "card_image",
+      "rel": "下週族群風向/EP46-下週族群風向-04-排行.png",
+      "sha256": "312fb656fa4486af97717f05fc763e8646c9d81c76dc674e007433e576d036c1",
+      "bytes": 466755
+    },
+    {
+      "kind": "card_html",
+      "rel": "下週族群風向/EP46-下週族群風向.html",
+      "sha256": "a2d2ac586659428f0025a0a39c5b878ebdb1bf5e409b39cfde92c851cf401812",
+      "bytes": 22423
+    },
+    {
+      "kind": "card_image",
+      "rel": "每週台股大小事/EP46-每週台股大小事-01-cover.png",
+      "sha256": "6697aaabea10e68f33468c7669f167308fbffaac1210a7f2da860b7b10566677",
+      "bytes": 116940
+    },
+    {
+      "kind": "card_image",
+      "rel": "每週台股大小事/EP46-每週台股大小事-02-lead-event.png",
+      "sha256": "7e0d1bb64d6bd2b5b8dd9c112abd441b6548049fbab756a7042579e6a88e3871",
+      "bytes": 150683
+    },
+    {
+      "kind": "card_image",
+      "rel": "每週台股大小事/EP46-每週台股大小事-03-event-2.png",
+      "sha256": "0089dbb283bf9a256cf5971293ce058ed2b2d37a492a4d3d3bbd46618033e899",
+      "bytes": 164985
+    },
+    {
+      "kind": "card_image",
+      "rel": "每週台股大小事/EP46-每週台股大小事-04-event-3.png",
+      "sha256": "1b8253056fd2681f85df68d9f7a6ad586ae06a844c638de44e148e57f245d0fd",
+      "bytes": 155942
+    },
+    {
+      "kind": "card_image",
+      "rel": "每週台股大小事/EP46-每週台股大小事-05-event-4-close.png",
+      "sha256": "fbac6edc50312996990260f082f98ec737489a23f6cdcd5d743b1af3169fc244",
+      "bytes": 161311
+    },
+    {
+      "kind": "card_html",
+      "rel": "每週台股大小事/EP46-每週台股大小事.html",
+      "sha256": "25c057f7ab80639a88840bdb6a7b817cecc390ac5aa44f976ba165fd62a97143",
+      "bytes": 14667
+    },
+    {
+      "kind": "card_image",
+      "rel": "目標價/EP46-目標價-01-封面.png",
+      "sha256": "87bd2070e7e3bd8d0ff76e143ac01dff421633a8e671f242427efeca34ddc978",
+      "bytes": 272163
+    },
+    {
+      "kind": "card_image",
+      "rel": "目標價/EP46-目標價-02-國巨.png",
+      "sha256": "12b08c920de665ff0ad1629e62acdc87890c0ba8d12b06150d729d20bdfb1e41",
+      "bytes": 356899
+    },
+    {
+      "kind": "card_image",
+      "rel": "目標價/EP46-目標價-03-台積電.png",
+      "sha256": "e44316bc8ef9863e1a4525644731049b6ff13ddeb71f5ca7f1c7829add10952b",
+      "bytes": 335605
+    },
+    {
+      "kind": "card_image",
+      "rel": "目標價/EP46-目標價-04-四件事.png",
+      "sha256": "2794a859e833e3bc8472ef95d561bd260f38e5401202a559cd059feb865d5e61",
+      "bytes": 332328
+    },
+    {
+      "kind": "card_image",
+      "rel": "目標價/EP46-目標價-05-準確度.png",
+      "sha256": "31392627e31e775db6b2e4907c674c94bfc4f1106ba3f136363e66a47ddbfc6d",
+      "bytes": 294483
+    },
+    {
+      "kind": "card_image",
+      "rel": "目標價/EP46-目標價-06-收尾.png",
+      "sha256": "72a8a12bdbe6d68a648ba777990bd6253d5fb4632d2a0f6c09732d1f5ea46132",
+      "bytes": 265359
+    },
+    {
+      "kind": "card_html",
+      "rel": "目標價/EP46-目標價-2026-08-18.html",
+      "sha256": "61b921eff759cbded133d7d99c90358aeb1bca6383823ab351fa4b26f44a7eac",
+      "bytes": 22614
+    },
+    {
+      "kind": "card_image",
+      "rel": "目標價/thumb-EP46-目標價-01-封面.png",
+      "sha256": "caff448bf25f900c0bede4cc52404d1c472fcaa6dd3992eb72807fbcc101dafa",
+      "bytes": 23636
+    },
+    {
+      "kind": "card_image",
+      "rel": "目標價/thumb-EP46-目標價-02-國巨.png",
+      "sha256": "ae107426feca0e0f8e926968c0f19e1147d2e490b3c110795bf051678bcae4ee",
+      "bytes": 24121
+    },
+    {
+      "kind": "card_image",
+      "rel": "目標價/thumb-EP46-目標價-03-台積電.png",
+      "sha256": "ed402d13fe861e76fa5e117ed73da27d9de51489f65f17882ce1c39062474f80",
+      "bytes": 23138
+    },
+    {
+      "kind": "card_image",
+      "rel": "目標價/thumb-EP46-目標價-04-四件事.png",
+      "sha256": "f5d08fc39df68f4158fe82ad97b1e06c9a685f0fec7a97003d16192f326d7057",
+      "bytes": 22028
+    },
+    {
+      "kind": "card_image",
+      "rel": "目標價/thumb-EP46-目標價-05-準確度.png",
+      "sha256": "990db0dcfdc3c940f3a4a816f9d7186bbf657bde7867dc16ff4b35857c9c2b1c",
+      "bytes": 20143
+    },
+    {
+      "kind": "card_image",
+      "rel": "目標價/thumb-EP46-目標價-06-收尾.png",
+      "sha256": "1bc6755658b19da5324b7e60306c05498273cf195ed1ff2139bebb82624389aa",
+      "bytes": 17845
+    }
+  ],
+  "out_of_scope": null,
+  "signed_off_by": "奎叔",
+  "signed_off_note": "主持人已聽過成品"
+}

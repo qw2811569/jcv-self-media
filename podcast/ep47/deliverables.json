@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "episode": 47,
+  "slot": "wed",
+  "artifacts": {
+    "draft": "draft.md",
+    "title_and_description": "title-and-description.md",
+    "research": "research.md",
+    "rundown": "rundown.md",
+    "weekly_scorecard": "EP47-每週對帳單-2026-08-18.jpg",
+    "sector_board": "EP47-本週個股強弱榜-2026-08-18.jpg"
+  },
+  "segment_contract": [
+    {
+      "n": 1,
+      "must_include": [
+        "大盤週報"
+      ],
+      "note": "大盤週報（約 6 分鐘）"
+    },
+    {
+      "n": 2,
+      "must_include": [
+        "追蹤名單"
+      ],
+      "note": "追蹤名單深度追蹤＋專題（約 20 分鐘）"
+    },
+    {
+      "n": 3,
+      "must_include": [
+        "持倉"
+      ],
+      "note": "持倉概況＋本週動作（約 3-4 分鐘）"
+    }
+  ]
+}

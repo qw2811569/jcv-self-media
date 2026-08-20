@@ -97,6 +97,13 @@ function weekdayIndex(iso) {
 }
 
 const banned = loadBannedMetaphors().filter((e) => !allow.has(e.term));
+// data: URI 的 payload 不是文案，是圖檔／字型本身的位元組。
+// base64 字母表含大寫與數字，隨機出現 GLM／LLM／「8X」是機率問題不是作者寫的字。
+// 兩條掃「可見文字」的規則（LLM 痕跡、台灣人看不懂）都必須先挖掉 payload，
+// 所以抽成同一支——各寫各的正是漂移的來源。
+// 只挖 payload，data: 以外的可見文字照掃（兩條規則各有一支測試釘住這一半）。
+const stripDataUris = (t) => t.replace(/data:[^;,\s"']*(?:;[^,\s"']*)*,[^"'\s>)]*/g, 'data:…');
+
 const findings = [];
 let disclaimerTotal = 0;
 
@@ -129,7 +136,12 @@ for (const file of files) {
     // 1. LLM 痕跡（公開成品零容忍；內部底稿不該用本 linter）
     // 「第三方」是正常財經用詞（第三方報價／第三方數列），裸 /三方/ 會誤報。
     // 誤報跟漏報一樣會讓人學會忽略 gate（2026-07-30 EP42 圖卡踩到）。
-    const llm = line.match(/Codex|Qwen|GLM|LLM|(?<!第)三方|雙簽|sign-off|對抗審查/);
+    // data: URI 的 base64 payload 不是文案，是圖檔本身的位元組。
+    // base64 字母表含大寫，隨機出現 GLM／LLM 是機率問題不是署名——
+    // 誤報跟漏報一樣會讓人學會忽略 gate，所以掃之前先把 payload 挖掉。
+    // 只挖 payload，data: 以外的可見文字照掃（同檔另一支測試釘住這一半）。
+    const scanLine = stripDataUris(line);
+    const llm = scanLine.match(/Codex|Qwen|GLM|LLM|(?<!第)三方|雙簽|sign-off|對抗審查/);
     if (llm) at('LLM痕跡', llm[0]);
 
     // 2. 尺量詞禁令（「估值三把尺」IP 專名放行）
@@ -386,7 +398,7 @@ if (profile === 'card') {
 }
 
 for (const file of files) {
-  const text = readFileSync(file, 'utf8');
+  const text = stripDataUris(readFileSync(file, 'utf8'));
   for (const [re, why] of KNOWN_UNREADABLE) {
     const m = text.match(re);
     if (m) findings.push(`${file}: [看不懂] 「${m[0]}」 — ${why}`);

@@ -1,0 +1,91 @@
+{
+  "schema_version": "audience-brief/v1",
+  "episode": "EP47",
+  "audience_version": "1.4",
+  "canonical_refs": [
+    {
+      "rel": "audience-and-tone.md",
+      "sha256": "988285b8fb9fe1b4eed17a779f7c6a4c9892a8c2d75d787bfc37e12f847cb0e7"
+    },
+    {
+      "rel": "voice-profile-奎叔.md",
+      "sha256": "bdea0a51a2137eb5c7f7055dce037bbe2549d666e87be2d493f0c98dc3f1bb0e"
+    },
+    {
+      "rel": "card-format-system.md",
+      "sha256": "40d0675926e11078ad6f8a565718cc513951fc980ed39f413af23680a9e5f130"
+    }
+  ],
+  "primary_entry_state": "newcomer",
+  "secondary_entry_state": "loyal",
+  "planned_outputs": [
+    "podcast",
+    "carousel"
+  ],
+  "content_job_primary": "公開對帳",
+  "content_job_secondary": [
+    "交付判讀",
+    "定位"
+  ],
+  "named_subject": "2356 英業達（配 8086 宏捷科換股那一筆）",
+  "current_conflict": "追蹤名單上英業達的警語寫著「毛利率 5.1%／營益率 1.8% 是死穴，Q2 法說 confirm 才追」，EP45 又量到七月營收年增 65.73% 的同時毛利率從 5.08% 降到 4.23%；但我自己在 EP46 把宏捷科現股換成了英業達現股，而且那一集把日期、張數、成本、損益跟理由全部留白。名單上的警語跟我實際的動作對撞，帳還沒對。",
+  "one_sentence_answer": "我把宏捷科換成英業達，可是名單上那條警語一條都還沒解除：營收年增六成不等於這筆換股已經對，要等毛利率自己證明。",
+  "minimum_context_for_newcomer": "追蹤名單是我每週按原本寫好的條件回頭對帳的一份清單，不是我每一檔都有買；英業達是伺服器代工廠，做 AI 伺服器組裝，生意量在成長，但每做一百塊生意留下來的利潤很薄。",
+  "evidence": [
+    {
+      "claim": "英業達七月營收年增 65.73%，同期毛利率從 5.08% 降到 4.23%；Q2 財報在 EP45 資料窗的週二收盤後才公布",
+      "source": "ep47/research.md#英業達獲利品質（待 T 日產出）"
+    },
+    {
+      "claim": "追蹤名單對英業達的原始警語為「毛利率 5.1%／營益率 1.8% 是死穴；Q2 法說 confirm 才追」，status=Radar、標籤錯已 escalate，下一檢查點 2026-09-10",
+      "source": "docs/podcast/tracking-universe.md 追蹤名單第 7 列（check-tracking-universe PASS · content_hash c97189bd…）"
+    }
+  ],
+  "stock_or_financial_payoff": "把 EP46 留白的那筆換股攤開（日期、張數、成本、目前損益），並回答英業達現在這個價格是在等哪一個財報數字：營收已經交出來了，要看的是毛利率與營業利益有沒有跟上。判斷寫成「等財報證明」，不寫成便宜可買。",
+  "next_public_checkpoint": "英業達 2026-09-10 前公告的 8 月營收，以及下一份財報的毛利率是否止跌（追蹤名單 event_horizon 2026-09-10 滾動檢查點）",
+  "conditional_topics": {
+    "performance": {
+      "applies": true,
+      "not_applicable_reason": null,
+      "denominator": "追蹤名單 9 家（現讀 tracking-universe.md；營邦 3693 已於 2026-07-27 依原訂條件結算退出，歷史完整分母為 10 家）",
+      "basis": "自各自入選日起算的除權息還原總報酬（published_return_pct），非股價漲幅、非等權投組績效",
+      "tracking_vs_holdings_boundary": "追蹤名單≠持股。有實際交易者另標「已下車」「持倉」「權證已出清」；南電已下車僅留追蹤。禁寫「我賺了」「持股績效」「勝率」，禁算平均報酬。揭露折進第一次引數字處一句帶過，不開獨立交代段。"
+    },
+    "valuation": {
+      "applies": true,
+      "not_applicable_reason": null,
+      "as_of": "2026-08-21（星期五）",
+      "method_by_subject": "英業達獲利未穩、毛利率下行 → 以 P/S 與獲利品質（毛利率、營業利益率）為主，不單押 P/E；追蹤名單其餘各檔沿用名單原本登記的估值法，禁整份清單共用同一個本益比",
+      "financial_quality_check": "毛利率 5.08%→4.23%、營益率約 1.8% 屬惡化中 → 公開判斷寫「等財報證明」，不得翻成「便宜可買」；高估值亦不得直接寫成一定會跌",
+      "post_snapshot_evidence": "價格基準日之後才公告的財報一律標為新證據另行重算，不倒灌進舊收盤價的因果敘事"
+    }
+  },
+  "audience_evidence": {
+    "observed_facts": [
+      "EP46 draft 第三段逐字寫著「新的交易明細，我還沒重新核過。日期、張數、成本、損益跟交易理由，這一集都留白」＝對聽眾掛帳，本集是最近的還帳點。",
+      "EP46 draft 第三段記載「宏捷科 8086 的現股，我換成英業達 2356 的現股」。",
+      "EP45 draft 第二段記載英業達七月營收年增 65.73%、毛利率 5.08%→4.23%，且財報在該集資料窗的週二收盤後才公布。",
+      "tracking-universe.md 第 7 列英業達 status=Radar、警戒欄為「毛利率 5.1% / 營益率 1.8% 是死穴;Q2 法說 confirm 才追」。",
+      "奎叔 2026-08-19 裁定 EP46 錄完先擱著、直接做 EP47。"
+    ],
+    "inferences": [
+      "熟客記得 EP46 那句留白，因此本集若不補明細，掛帳會被看見（INFERRED，未量測）。",
+      "新觀眾對「追蹤名單」與「持股」的分界沒有前集背景，第一次引數字前需要一句最短交代（INFERRED）。"
+    ],
+    "unknowns": [
+      "奎叔換股當下的實際理由、日期、張數與成本（無機器來源，須依 PLAYBOOK §7.3 向本人取得）。",
+      "英業達下一份財報的毛利率方向。",
+      "新客與熟客比例、本集實際觸及與留存（無後台資料）。"
+    ],
+    "forbidden_inferences": [
+      "不得從「他換成英業達」推論「他看好英業達基本面」或「名單警語已解除」。",
+      "不得把追蹤名單的 status（主攻／Watch／Radar）當成對外買賣建議或呈現在卡面上。",
+      "不得把營收年增直接講成獲利改善，或把送測／訂單／營收混為一談。",
+      "不得替市場預設方向，或把「看到風險」講成「價格會跌」（EP46 自己認過的同一個錯）。"
+    ]
+  },
+  "measurement": {
+    "hypothesis": "H5：公開 callback 與對帳提示能提高熟客回訪——本集把 EP46 明文留白的那筆持倉補齊，屬於最直接的一次 callback 還帳。LOW CONFIDENCE，不當爆款公式。",
+    "primary_metric": "follower reach"
+  }
+}
