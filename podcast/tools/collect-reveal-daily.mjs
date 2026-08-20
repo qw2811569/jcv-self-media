@@ -6,6 +6,15 @@
 // 缺這份，`compute-verdicts.mjs` 對 ②格只能回 data_pending——契約 evaluation_order 第 0 步的
 // 正確行為，但等於開獎開不完。
 //
+// ⚠ 2026-08-21 修兩件事（同一個根因：這份逐日是 invalidation 的唯一輸入，vintage 不能漂）：
+//   1. cacheKey 原本寫成 `mi_${ymd}.json`，而 fetchOfficial 自己會接 `.json`，
+//      於是這支寫的是 `mi_20260814.json.json`，跟 collect-market-pack／collect-sector-board 的
+//      `mi_20260814.json` 是**兩套命名空間**（實查 .cache/official 有 28 份 `.json.json`）。
+//      配上 market-fetch 的「日期型 key 永不過期」，兩套 cache 可以永久停在同一交易日的兩個版本。
+//   2. 改用 forceRefresh：官方同一交易日盤後會修訂（market-fetch 檔頭自己講的），
+//      而 invalidation 是 kill-switch，讀到未定稿版就是拿錯的價格判「論述有沒有失效」。
+//      一集只跑一次、約 12 個請求，重抓的成本遠低於判錯一檔。
+//
 // 抓法：**逐日雙市場**（TWSE MI_INDEX ALLBUT0999 ＋ TPEx dailyQuotes），一天兩個請求
 // 就拿到全市場，再挑母體那幾檔——比逐檔逐月省一個數量級，也跟 `scan_biaotai.py` 同源。
 // 欄位一律**用欄名定位**（`market-fetch.mjs` 檔頭鐵則：EP36 事故就是 `row[2]` 位置取值）。
@@ -49,7 +58,7 @@ const findTable = (body, keyword) =>
 
 async function twseDay(iso) {
   const url = `https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?date=${ymd(iso)}&type=ALLBUT0999&response=json`
-  const { json } = await fetchOfficial(url, `mi_${ymd(iso)}.json`)
+  const { json } = await fetchOfficial(url, `mi_${ymd(iso)}`, { forceRefresh: true })
   const t = findTable(json, '每日收盤行情')
   if (!t) return null
   const iCode = colIndex(t.fields, '證券代號')
@@ -67,7 +76,7 @@ async function twseDay(iso) {
 
 async function tpexDay(iso) {
   const url = `https://www.tpex.org.tw/www/zh-tw/afterTrading/dailyQuotes?date=${encodeURIComponent(slash(iso))}&response=json`
-  const { json } = await fetchOfficial(url, `tpexq_${ymd(iso)}.json`)
+  const { json } = await fetchOfficial(url, `tpexq_${ymd(iso)}`, { forceRefresh: true })
   const t = findTable(json, '上櫃股票行情')
   if (!t) return null
   const iCode = colIndex(t.fields, '代號', '股票代號')
