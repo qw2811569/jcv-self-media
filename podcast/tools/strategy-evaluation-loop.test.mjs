@@ -67,7 +67,12 @@ function snapshotTree(root) {
   return rows
 }
 
-function makeLegacyFixture(t) {
+// 2026-08-21：`scan.metadata.selection_policy_path` 曾是 `.resolve()` 後的絕對路徑，
+// 於是 tracked artifact 只在產生它的那台機器上有效——這條線第一次跑 CI 就 7 支 ENOENT。
+// ep46/biaotai-scan.json 的 sha 被 7 個地方釘住（含公開卡 HTML），所以不能改它的 bytes；
+// 正解是 consumer 依 basename 解析（identity 本來就靠 selection_policy_hash，不靠路徑）。
+// `legacyAbsolutePolicyPath` 讓測試模擬「那台機器不存在」的情況。
+function makeLegacyFixture(t, { legacyAbsolutePolicyPath = false } = {}) {
   const root = mkdtempSync(join(tmpdir(), 'strategy-loop-'))
   t.after(() => rmSync(root, { recursive: true, force: true }))
   const podcastDir = join(root, 'docs', 'self-media', 'podcast')
@@ -86,11 +91,18 @@ function makeLegacyFixture(t) {
   copyFileSync(join(LIVE_PODCAST_DIR, 'ep46', 'selection-preflight.json'), receiptPath)
   const receipt = JSON.parse(readFileSync(receiptPath, 'utf8'))
   const scan = JSON.parse(readFileSync(join(LIVE_PODCAST_DIR, 'ep46', 'biaotai-scan.json'), 'utf8'))
-  const livePolicyPath = scan.metadata.selection_policy_path
-  const policyPath = join(podcastDir, 'data', livePolicyPath.split('/').at(-1))
+  // 舊版直接用 artifact 裡存的路徑 copy——而那是 `.resolve()` 後的絕對路徑
+  // （`/Users/<人名>/app/test/...`），所以這支在 CI（Linux runner）永遠 ENOENT。
+  // 這條線第一次跑 CI 就是掛在這裡，7 支測試一起紅，而且與被測邏輯無關。
+  // 改成從 live 樹的 podcast/data 依 basename 取；artifact 的 identity 靠 sha 不靠路徑。
+  const policyFileName = String(scan.metadata.selection_policy_path).split('/').at(-1)
+  const livePolicyPath = join(LIVE_PODCAST_DIR, 'data', policyFileName)
+  const policyPath = join(podcastDir, 'data', policyFileName)
   mkdirSync(dirname(policyPath), { recursive: true })
   copyFileSync(livePolicyPath, policyPath)
-  scan.metadata.selection_policy_path = policyPath
+  scan.metadata.selection_policy_path = legacyAbsolutePolicyPath
+    ? `/nonexistent-machine/home/someone/app/test/docs/self-media/podcast/data/${policyFileName}`
+    : policyFileName
   const scanPath = join(episodeDir, 'biaotai-scan.json')
   const scanSha = writeJson(scanPath, scan)
   const marker = JSON.parse(readFileSync(join(LIVE_PODCAST_DIR, 'ep46', 'selection-finalization.json'), 'utf8'))
@@ -1145,4 +1157,22 @@ test('prior failure chain is formally validated before a next attempt can write'
     assert.equal(existsSync(join(paths.sources, '2026-08-14-ep48-union-total-returns.json')), false)
     assert.equal(existsSync(join(paths.outcomes, '2026-08-14-ep48.json')), false)
   }
+})
+
+// ── 可攜性：artifact 裡存著別台機器的絕對路徑時，仍然要跑得動 ─────────────
+// 這是 CI（Linux runner）與 VM 的真實條件。identity 由 selection_policy_hash 保證，
+// 路徑只是指向哪一份，所以依 basename 解析既安全又可攜。
+test('selection_policy_path 是別台機器的絕對路徑時，仍以 basename 解析而不是 ENOENT', async (t) => {
+  const fixture = makeLegacyFixture(t, { legacyAbsolutePolicyPath: true })
+  const declared = JSON.parse(readFileSync(join(fixture.podcastDir, 'ep46/biaotai-scan.json'), 'utf8'))
+    .metadata.selection_policy_path
+  assert.match(declared, /^\/nonexistent-machine\//)
+
+  const result = await runAutomaticEvaluationLoop({
+    podcastDir: fixture.podcastDir,
+    asOfDate: '2026-08-16',
+    dryRun: true,
+  })
+  assert.equal(result.status, 'DRY_RUN')
+  assert.deepEqual(result.due, ['2026-08-14'])
 })

@@ -514,6 +514,20 @@ def load_policy(path: Path) -> tuple[dict[str, Any], str]:
     return policy, sha256_file(path)
 
 
+def _repo_relative_path(path: Path) -> str:
+    """把路徑寫成相對 podcast/ 的形式；落在 podcast/ 外就退回檔名。
+
+    2026-08-21：舊版寫 `str(path.resolve())`，於是 ep46/biaotai-scan.json 這種
+    tracked artifact 裡存著 `/Users/<人名>/app/test/...`，只在一台機器上有效。
+    """
+    podcast_root = Path(__file__).resolve().parent.parent
+    resolved = Path(path).resolve()
+    try:
+        return str(resolved.relative_to(podcast_root))
+    except ValueError:
+        return resolved.name
+
+
 def load_selection_policy(path: Path) -> tuple[dict[str, Any], str]:
     """Load the provisional A2 selection contract as a separately hash-bound policy."""
     if not path.exists():
@@ -4218,10 +4232,12 @@ def main() -> int:
             "corporate_action_coverage": action_coverage,
             "history_path": str(history_path),
             "history_previous_week_end": (previous_week or {}).get("week_end"),
-            "policy_path": str(policy_path),
+            # repo-relative：寫絕對路徑會讓這份 tracked artifact 只在產生它的那台機器上有效
+            # （CI 與 VM 都讀不到，而且沒有 gate 會發現）。身分靠下面的 sha256 保證，不靠路徑。
+            "policy_path": _repo_relative_path(policy_path),
             "policy_version": policy["policy_version"],
             "policy_sha256": policy_sha256,
-            "selection_policy_path": str(selection_policy_path),
+            "selection_policy_path": _repo_relative_path(selection_policy_path),
             "selection_policy_version": selection_policy["policy_version"],
             "selection_policy_sha256": selection_policy_sha256,
             "q2_entry_policy_version": Q2_ENTRY_POLICY_VERSION,

@@ -1454,3 +1454,34 @@ class QuadrantRankingAndCooldownTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+class RepoRelativePathTest(unittest.TestCase):
+    """artifact 裡的 path 欄位必須是 repo-relative。
+
+    2026-08-21：舊版寫 `str(path.resolve())`，於是 ep46/biaotai-scan.json 這種
+    tracked artifact 裡存著 `/Users/<人名>/app/test/...`，只在產生它的那台機器上有效——
+    CI（Linux runner）與 VM 都讀不到，7 支測試一起 ENOENT，而且沒有任何 gate 發現。
+    """
+
+    def test_inside_podcast_root_becomes_relative(self):
+        podcast_root = Path(SCAN.__file__).resolve().parent.parent
+        target = podcast_root / "data" / "biaotai-selection-policy-a2-r1-2026-08-15.json"
+        self.assertEqual(
+            SCAN._repo_relative_path(target),
+            "data/biaotai-selection-policy-a2-r1-2026-08-15.json",
+        )
+
+    def test_outside_podcast_root_falls_back_to_basename(self):
+        self.assertEqual(
+            SCAN._repo_relative_path(Path("/somewhere/else/policy.json")),
+            "policy.json",
+        )
+
+    def test_never_emits_an_absolute_home_path(self):
+        podcast_root = Path(SCAN.__file__).resolve().parent.parent
+        for candidate in (podcast_root / "data" / "x.json", Path("/Users/someone/x.json")):
+            emitted = SCAN._repo_relative_path(candidate)
+            self.assertFalse(emitted.startswith("/"), emitted)
+            self.assertNotIn("/Users/", emitted)
+            self.assertNotIn("/home/", emitted)
+

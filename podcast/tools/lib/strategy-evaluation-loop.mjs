@@ -13,7 +13,7 @@ import {
   unlinkSync,
   writeFileSync,
 } from 'node:fs'
-import { dirname, isAbsolute, relative, resolve } from 'node:path'
+import { basename, dirname, isAbsolute, relative, resolve } from 'node:path'
 
 import {
   EXPERIMENT_ID,
@@ -301,7 +301,15 @@ function legacyOwnerAuthority({ podcastDir, cachePath, episodeKey, selectionWeek
       fail('EP46 exclusion receipt owner authority snapshot 不一致')
     }
   }
-  const policyPath = resolve(String(scan.metadata?.selection_policy_path ?? ''))
+  // `selection_policy_path` 是 scan_biaotai.py 寫進 artifact 的，舊版寫的是 `.resolve()` 後的
+  // **絕對路徑**（ep46/biaotai-scan.json 裡就是 `/Users/<人名>/app/test/...`）。
+  // 那讓一份 tracked artifact 只在一台機器上有效：CI（Linux runner）與 VM 都讀不到，
+  // 而且沒有任何 gate 發現——這條線第一次跑 CI 就是掛在這裡（7 支測試 ENOENT）。
+  // 身分本來就不是靠路徑保證的：下面兩行已經要求它必須住在 podcastDir/data 底下、
+  // 而且 bytes 要命中 scan.selection_policy_hash。所以只取 basename 解析，identity 不變、可攜性回來。
+  const declaredPolicyPath = String(scan.metadata?.selection_policy_path ?? '')
+  if (!declaredPolicyPath) fail('EP46 exclusion scan 缺 metadata.selection_policy_path')
+  const policyPath = resolve(podcastDir, 'data', basename(declaredPolicyPath))
   assertRealFileContained(resolve(podcastDir, 'data'), policyPath, 'EP46 legacy selection policy')
   if (!existsSync(policyPath) || shaFile(policyPath) !== scan.selection_policy_hash) {
     fail('EP46 exclusion selection policy bytes/hash 不一致')
