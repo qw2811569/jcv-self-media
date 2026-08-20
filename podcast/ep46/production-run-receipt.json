@@ -2,8 +2,8 @@
   "schema_version": "production-run-receipt/v1",
   "episode": "ep46",
   "slot_type": "fri",
-  "started_at": "2026-08-18T07:01:01.697Z",
-  "completed_at": "2026-08-18T07:01:01.916Z",
+  "started_at": "2026-08-20T08:15:43.198Z",
+  "completed_at": "2026-08-20T08:15:43.246Z",
   "node": {
     "exec_path": "/Users/chenkuichen/.nvm/versions/node/v24.13.1/bin/node",
     "version": "v24.13.1"
@@ -14,20 +14,17 @@
   },
   "contract": {
     "episode_types_sha256": "737d3d90434335d30770d3a729550a46222422826cdb63d20b7cca43a425d6b5",
-    "episode_registry_sha256": "be077968d09e913270662e001b4fc66ef6a235d3b2fdd402dbbd541c1b38f4a3"
+    "episode_registry_sha256": "7dbec30b410fbdd9688b48c538f1a59933f4d4db14227eb79e26e11728bf79b0"
   },
   "disposition": "BLOCKED",
-  "ran": [
-    "check-scoring-population",
-    "scan-biaotai"
-  ],
+  "ran": [],
   "failures": [
     {
       "step": "scan-biaotai",
-      "gate": "scan-biaotai-first",
-      "command": "scan_biaotai.py",
-      "exitCode": 2,
-      "error": null
+      "gate": "scan-biaotai-registration",
+      "command": "selection-finalization.json",
+      "exitCode": null,
+      "error": "canonical issuance registration 缺 asOfDate"
     }
   ],
   "artifacts": [
@@ -59,7 +56,7 @@
     },
     {
       "id": "verdicts",
-      "state": "canonical",
+      "state": "draft",
       "patterns": [
         "verdicts.computed.json"
       ],
@@ -72,7 +69,7 @@
     },
     {
       "id": "biaotaiScan",
-      "state": "absent",
+      "state": "draft",
       "patterns": [
         "biaotai-scan.json",
         "selection-preflight.json",

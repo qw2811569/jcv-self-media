@@ -2,16 +2,20 @@
   "_purpose": "卡圖 ↔ 資料源的綁定。只 hash PNG／JPEG 檔案的話，用錯資料 render 的圖只要沒人動它就永遠通過。",
   "_decoded_note": "output hash 用解碼後的像素，不是檔案 bytes——PNG 重壓縮或 JPEG metadata 改寫會換 bytes但畫面可能不變，用檔案 hash 會製造假警報。",
   "episode": "EP46",
-  "recorded_at": "2026-08-15 07:18:21",
+  "recorded_at": "2026-08-20 15:59:20",
   "source_hashes": {
     "sector-board.json": "3a8ee0c0df2ea93dfcc5f2e994565368e386990fb6a0bcccb2df57cbde9c60ef",
     "market-pack.json": "420498ea226c800c672ee0962ed0b0da676e16399dbfeb68138f4a68c194f00e",
     "published-calls.json": "38661ae8123c75beb17d4457c8b50a2d579d42ac6d64f6581d4d9137186f9a62",
     "biaotai-scan.json": "42e0de0b7145276bbda8b9b577c329b916b0e3c5389429efbf389cea1ed6ff5a",
-    "下週族群風向/card-data.json": "30e7a9af20e79442d507f533df47c55351977d2ffa6c1d066f9ca5f20c564c9f"
+    "下週族群風向/card-data.json": "30e7a9af20e79442d507f533df47c55351977d2ffa6c1d066f9ca5f20c564c9f",
+    "每週台股大小事/card-data.json": "c46d26240fdad874cc430ed7bfddb52b70b488675f88a24a05a2e8b0ec613efb",
+    "目標價/card-data.json": "2d8488479b304a229281d6aaa407b548849434b109338c90a5aacb1cb081a043"
   },
   "template_hashes": {
-    "下週族群風向/EP46-下週族群風向.html": "a2d2ac586659428f0025a0a39c5b878ebdb1bf5e409b39cfde92c851cf401812"
+    "下週族群風向/EP46-下週族群風向.html": "a2d2ac586659428f0025a0a39c5b878ebdb1bf5e409b39cfde92c851cf401812",
+    "每週台股大小事/EP46-每週台股大小事.html": "25c057f7ab80639a88840bdb6a7b817cecc390ac5aa44f976ba165fd62a97143",
+    "目標價/EP46-目標價-2026-08-18.html": "61b921eff759cbded133d7d99c90358aeb1bca6383823ab351fa4b26f44a7eac"
   },
   "render_fingerprint": {
     "shared": [
@@ -26,7 +30,9 @@
       "tools/lib/sector-card-window.mjs:864f401ec0c08894"
     ],
     "episode_local": [
-      "下週族群風向/shot.mjs:77310dc4c22a92f4"
+      "下週族群風向/shot.mjs:77310dc4c22a92f4",
+      "每週台股大小事/shot.mjs:ac851563499ec946",
+      "目標價/render.mjs:cacce43da9c3bf17"
     ]
   },
   "cards": [
@@ -52,6 +58,108 @@
       "rel": "下週族群風向/EP46-下週族群風向-04-排行.png",
       "hash": "bd5ec42930644ab0ce101535970eb450b8649999770500b82e7025205115b419",
       "size": "2160x2160",
+      "method": "ffmpeg_rgba_pixels"
+    },
+    {
+      "rel": "每週台股大小事/EP46-每週台股大小事-01-cover.png",
+      "hash": "d705d3b7dd877e21aa17bff83f943cd4e74b75ba7ba1016c52072ef38a96017d",
+      "size": "1080x1080",
+      "method": "ffmpeg_rgba_pixels"
+    },
+    {
+      "rel": "每週台股大小事/EP46-每週台股大小事-02-lead-event.png",
+      "hash": "3f32e93a5ee4a855ffd834cee7752ecc7b130c65ec89b3877ea5010a04d05e2c",
+      "size": "1080x1080",
+      "method": "ffmpeg_rgba_pixels"
+    },
+    {
+      "rel": "每週台股大小事/EP46-每週台股大小事-03-event-2.png",
+      "hash": "22dcad7a701264f8e51beed13fac70e8500ea4499d78a7b2439bb2458b8bafae",
+      "size": "1080x1080",
+      "method": "ffmpeg_rgba_pixels"
+    },
+    {
+      "rel": "每週台股大小事/EP46-每週台股大小事-04-event-3.png",
+      "hash": "40601dd3f4b5d42c2fff8950e667bf528dc82fafc906c292f3836c2268599a0a",
+      "size": "1080x1080",
+      "method": "ffmpeg_rgba_pixels"
+    },
+    {
+      "rel": "每週台股大小事/EP46-每週台股大小事-05-event-4-close.png",
+      "hash": "7a157189168807589efad8ea48ac07bbe979e737562d423aa4c727877bc279b7",
+      "size": "1080x1080",
+      "method": "ffmpeg_rgba_pixels"
+    },
+    {
+      "rel": "目標價/EP46-目標價-01-封面.png",
+      "hash": "3f019e469c36f3294db81baaf201fa85d6cbe68e24a670a444c7c7d6028977ca",
+      "size": "2160x2160",
+      "method": "ffmpeg_rgba_pixels"
+    },
+    {
+      "rel": "目標價/EP46-目標價-02-國巨.png",
+      "hash": "a82b1ff38d8d362ab6f88029218d7fdfa18e9b16221d05cc5c6b86817f160373",
+      "size": "2160x2160",
+      "method": "ffmpeg_rgba_pixels"
+    },
+    {
+      "rel": "目標價/EP46-目標價-03-台積電.png",
+      "hash": "d883f06f1d027ce8c680ff0fb263a4a31643739f3da04b503b4232650504f96c",
+      "size": "2160x2160",
+      "method": "ffmpeg_rgba_pixels"
+    },
+    {
+      "rel": "目標價/EP46-目標價-04-四件事.png",
+      "hash": "d1723f00a2cfec4f4ea2c818a149169f41a72e5c3172bc6d3a0c84746dc4d5ac",
+      "size": "2160x2160",
+      "method": "ffmpeg_rgba_pixels"
+    },
+    {
+      "rel": "目標價/EP46-目標價-05-準確度.png",
+      "hash": "a2c41885a76f67233bc17a8c0688ff39e92454f0774305e58419292ab54b834b",
+      "size": "2160x2160",
+      "method": "ffmpeg_rgba_pixels"
+    },
+    {
+      "rel": "目標價/EP46-目標價-06-收尾.png",
+      "hash": "6a7a4ce13d243c227214d5f0b60df92d1782d6ee4d0217cb9f7ea5b768762e92",
+      "size": "2160x2160",
+      "method": "ffmpeg_rgba_pixels"
+    },
+    {
+      "rel": "目標價/thumb-EP46-目標價-01-封面.png",
+      "hash": "96d6fc8f105c6ae456b64c24ea2ae4f5ceb94226fce627f18f42f14cccf11862",
+      "size": "240x240",
+      "method": "ffmpeg_rgba_pixels"
+    },
+    {
+      "rel": "目標價/thumb-EP46-目標價-02-國巨.png",
+      "hash": "56d0f96879e31a5e2b48d969f579a176f27f75fb2792eec615767e3d1e88f853",
+      "size": "240x240",
+      "method": "ffmpeg_rgba_pixels"
+    },
+    {
+      "rel": "目標價/thumb-EP46-目標價-03-台積電.png",
+      "hash": "14f907258f6e28057df37310470a654541dcb46187ce5eac6028e41a93b140ed",
+      "size": "240x240",
+      "method": "ffmpeg_rgba_pixels"
+    },
+    {
+      "rel": "目標價/thumb-EP46-目標價-04-四件事.png",
+      "hash": "90fbb269a0766f4fbb8bc62ac8585644cfee74d5d93157ae84827ecfff3525bc",
+      "size": "240x240",
+      "method": "ffmpeg_rgba_pixels"
+    },
+    {
+      "rel": "目標價/thumb-EP46-目標價-05-準確度.png",
+      "hash": "e41ac56ed1cb863e346cf039d1dd9155dde367bfbe882f52bddf2773a40ef1aa",
+      "size": "240x240",
+      "method": "ffmpeg_rgba_pixels"
+    },
+    {
+      "rel": "目標價/thumb-EP46-目標價-06-收尾.png",
+      "hash": "fcbc5087b3b0dc38d58f4ff885e37def37e3d8e948db41d9ca30a5e55b5d1910",
+      "size": "240x240",
       "method": "ffmpeg_rgba_pixels"
     }
   ]

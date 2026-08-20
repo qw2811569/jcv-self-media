@@ -1,11 +1,11 @@
 {
   "schema_version": "audience-brief/v1",
   "episode": "EP46",
-  "audience_version": "1.3",
+  "audience_version": "1.4",
   "canonical_refs": [
     {
       "rel": "audience-and-tone.md",
-      "sha256": "9b8dfb6886b71eec2a2cebf98753320f40e282952f1dce0764f075a4a4351017"
+      "sha256": "988285b8fb9fe1b4eed17a779f7c6a4c9892a8c2d75d787bfc37e12f847cb0e7"
     },
     {
       "rel": "voice-profile-奎叔.md",
@@ -13,7 +13,7 @@
     },
     {
       "rel": "card-format-system.md",
-      "sha256": "dc8c30a615ed2e5cf5573b5f1a6a2ef0e36b1ad9704ed86cfd9fb4e9bf2df5c4"
+      "sha256": "40d0675926e11078ad6f8a565718cc513951fc980ed39f413af23680a9e5f130"
     }
   ],
   "primary_entry_state": "newcomer",

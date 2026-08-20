@@ -2,8 +2,8 @@
   "schema_version": "production-run-receipt/v1",
   "episode": "ep47",
   "slot_type": "wed",
-  "started_at": "2026-08-19T07:38:20.987Z",
-  "completed_at": "2026-08-19T07:44:33.148Z",
+  "started_at": "2026-08-20T07:01:05.245Z",
+  "completed_at": "2026-08-20T07:01:05.291Z",
   "node": {
     "exec_path": "/Users/chenkuichen/.nvm/versions/node/v24.13.1/bin/node",
     "version": "v24.13.1"
@@ -14,55 +14,62 @@
   },
   "contract": {
     "episode_types_sha256": "737d3d90434335d30770d3a729550a46222422826cdb63d20b7cca43a425d6b5",
-    "episode_registry_sha256": "4962f88c601bdaa1e98c74fcaa8fb3bcad9b70e76857e30783bf288b251b7a87"
+    "episode_registry_sha256": "7dbec30b410fbdd9688b48c538f1a59933f4d4db14227eb79e26e11728bf79b0"
   },
-  "disposition": "BLOCKED",
+  "disposition": "REVIEW_REQUIRED",
   "ran": [
-    "collect-market-pack",
-    "collect-weekly-scorecard"
+    "verify-weekly-scorecard"
   ],
-  "failures": [
-    {
-      "step": "collect-market-pack",
-      "gate": "check-market-pack",
-      "command": "collect-market-pack.mjs",
-      "exitCode": 1,
-      "error": null
-    },
-    {
-      "step": "collect-weekly-scorecard",
-      "gate": "verify-weekly-scorecard",
-      "command": "collect-weekly-scorecard.mjs",
-      "exitCode": 2,
-      "error": null
-    }
-  ],
+  "failures": [],
   "artifacts": [
     {
       "id": "marketPack",
-      "state": "absent",
+      "state": "canonical",
       "patterns": [
         "market-pack.json"
       ],
-      "files": []
+      "files": [
+        {
+          "path": "ep47/market-pack.json",
+          "sha256": "394b993f0643d351e18fd48b96686c2693ca0336e48d1e5b11aa5199a02bf664"
+        }
+      ]
     },
     {
       "id": "sectorBoard",
-      "state": "absent",
+      "state": "canonical",
       "patterns": [
         "sector-board.json"
       ],
-      "files": []
+      "files": [
+        {
+          "path": "ep47/sector-board.json",
+          "sha256": "b9e40ff7e3f7c313a92c5fa9911b72c0d5d618211a2acce7b50ea552f6392892"
+        }
+      ]
     },
     {
       "id": "weeklyScorecard",
-      "state": "absent",
+      "state": "canonical",
       "patterns": [
         "weekly-scorecard-*-data.json",
         "EP{episode}-每週對帳單-*.html",
         "EP{episode}-每週對帳單-*.jpg"
       ],
-      "files": []
+      "files": [
+        {
+          "path": "ep47/EP47-每週對帳單-2026-08-18.html",
+          "sha256": "075d5c2def453a288a7aee48d218a0e03e2baf168c322ed88292ddb72012ee7b"
+        },
+        {
+          "path": "ep47/EP47-每週對帳單-2026-08-18.jpg",
+          "sha256": "fe15562adf0e608d2d16519792dd7576a38fe6cfa708632cd1b10014984501cc"
+        },
+        {
+          "path": "ep47/weekly-scorecard-2026-08-18-data.json",
+          "sha256": "3d3595a060edcc0cb7fcdf1bb4c21a9fbd565f44257043c0e5aeabb0e88dd1d0"
+        }
+      ]
     }
   ]
 }

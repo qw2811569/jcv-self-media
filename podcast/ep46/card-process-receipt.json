@@ -25,7 +25,8 @@
         "CARD-ILLO-02": "n/a。本系列是 deterministic HTML/CSS editorial layout 與 Playwright 截圖，AI illustration lane 0 輪，沒有生圖候選或挑圖決策。",
         "CARD-PROC-01": "動手前與定版前實讀 audience-and-tone.md、voice-profile-奎叔.md、card-format-system.md、ep46/audience-brief.json、EP44 同系列 HTML；另以 three-way-review.md 收斂 A2／NO-CAP 規則，current hostile review 與視覺證據分別落在 card-review.md、final-visual-review.md。",
         "CARD-PROC-02": "Rawls 與 Godel 各自核對同一組 current HTML／PNG hashes、原圖與 fresh 240px；Godel 完整交叉閱讀 Rawls Round A，Rawls 再完整交叉閱讀 Godel Round B，於 card-review.md L552–564 留下 final mutual anchor。雙方 AGREE content／data／audience／visual 無未解 blocker；這不等同奎叔本人 visual signoff。",
-        "CARD-AUD-01": "PASS。primary entry state=newcomer。Card1 先說「本週回顧五檔／下週觀察八檔」；Card2 保留 EP44 的 0／3／2／3、60.0% 與兩筆事後有利裁定；Card3 明標 retrospective 且五檔 scored=false；Card4 才是八檔 forward 母體，四格各最多兩席、NO-CAP，Q3 改為「外資投信雙賣＋股價還撐著」。股票 payoff 是讀懂訊號與正式計分母體；next checkpoint 是 2026-08-21（星期五）以官方行情與公司行動逐檔開獎。卡面沒有宣稱 A2 或 NO-CAP 已被證明能提高命中率。"
+        "CARD-AUD-01": "PASS。primary entry state=newcomer。Card1 先說「本週回顧五檔／下週觀察八檔」；Card2 保留 EP44 的 0／3／2／3、60.0% 與兩筆事後有利裁定；Card3 明標 retrospective 且五檔 scored=false；Card4 才是八檔 forward 母體，四格各最多兩席、NO-CAP，Q3 改為「外資投信雙賣＋股價還撐著」。股票 payoff 是讀懂訊號與正式計分母體；next checkpoint 是 2026-08-21（星期五）以官方行情與公司行動逐檔開獎。卡面沒有宣稱 A2 或 NO-CAP 已被證明能提高命中率。",
+        "CARD-COVER-02": "主標：下週誰先表態？\n具體錨點：法人本週雙買 5 檔；副標分開「三檔價格沒動、兩檔已經發動」。\n觀眾問題：這五檔誰會先動、我下週要盯哪一格。\n淘汰平淡候選：兩名 reviewer 於 .tmp/ep46/card-review.md 給封面 role clarity 6.5/10 並 AGREE 第一金疑點——「法人本週雙買5檔」直接接「下週誰先表態？」會讓讀者把五檔全讀成下週 forward call；退掉把本週回顧與下週名單混在同一句的寫法，改成 Card1 明確分開本週回顧五檔與下週八檔。"
       },
       "cards": [
         {
@@ -34,8 +35,8 @@
         }
       ],
       "audience": {
-        "brief_sha256": "2277a0b7d6861d75c38b6ab5dc72a78ffc04031503ced47d7c110b546ade0137",
-        "audience_version": "1.3",
+        "brief_sha256": "160f665caff84cede2da5555b43fffd86b67787d3bd23310313158cbedb53232",
+        "audience_version": "1.4",
         "primary_entry_state": "newcomer",
         "named_subject": "國巨目標價、EP44 八檔開獎與 EP46 下週四象限",
         "current_conflict": "目標價常被當成法人交易暗號；同時 EP44 最終 60.0% 含兩筆看完結果後、且對主持人成績有利的裁定，下週卡又必須清楚分開本週回顧與真正計分名單。",
@@ -44,7 +45,7 @@
         "canonical_refs": [
           {
             "rel": "audience-and-tone.md",
-            "sha256": "9b8dfb6886b71eec2a2cebf98753320f40e282952f1dce0764f075a4a4351017"
+            "sha256": "988285b8fb9fe1b4eed17a779f7c6a4c9892a8c2d75d787bfc37e12f847cb0e7"
           },
           {
             "rel": "voice-profile-奎叔.md",
@@ -52,7 +53,116 @@
           },
           {
             "rel": "card-format-system.md",
-            "sha256": "dc8c30a615ed2e5cf5573b5f1a6a2ef0e36b1ad9704ed86cfd9fb4e9bf2df5c4"
+            "sha256": "40d0675926e11078ad6f8a565718cc513951fc980ed39f413af23680a9e5f130"
+          }
+        ]
+      }
+    },
+    {
+      "scope": "每週台股大小事",
+      "reviewed_at": "2026-08-19 12:10:00",
+      "reviewers": [
+        "奎叔（人審·封面版型與字級逐版退稿）",
+        "Claude Opus 5（generator／schema／版型實作）"
+      ],
+      "audited": [
+        "audience-and-tone.md",
+        "voice-profile-奎叔.md",
+        "card-format-system.md",
+        "ep46/audience-brief.json",
+        "tools/weekly-taiwan-watch.editorial.schema.json",
+        "tools/lib/weekly-taiwan-watch-visual-lock.mjs"
+      ],
+      "items": {
+        "CARD-COPY-04": "none。四張事件卡逐張讀過原圖與 240px 縮圖，沒有工整對仗、格言式收尾或自我宣告誠實。",
+        "CARD-COPY-05": "none。卡面沒有出現 scanner、rule id、資料抓取步驟或跨卡補充說明。",
+        "CARD-ILLO-02": "n/a。deterministic HTML/CSS 版型 + Playwright 截圖，AI 生圖 0 輪。",
+        "CARD-PROC-01": "audit 了 ep44/下週族群風向（同為帶狀系列的版型基準）與 card-format-system.md §G 封面文案規則，確認新系列沿用同一套 color rhythm 與末頁深色慣例。",
+        "CARD-PROC-02": "奎叔（定案封面版型：大標必須是系列名、字級要大、小字不放封面）＋ Claude（實作 generator 與 visual-lock）。",
+        "CARD-COVER-02": "主標：每週台股大小事\n具體錨點：四張內頁各掛一件有日期的公開事件（結算、除息、法說、官方數據發布）。\n觀眾問題：這禮拜有哪些日子我不能不知道。\n淘汰平淡候選：原版封面在大標下放了四事件格，奎叔實看後退稿——「下面這些應該放到別的頁面，不是放在封面，字那麼小，ig 的觀眾看不到」；四事件格移除、事件全部下放內頁，大標由 96px 提到 168px。schema 的 cover.headline 原本是 minLength:12，七個字的系列名過不了，改成 const 鎖死系列名。",
+        "CARD-AUD-01": "entry state（newcomer）：封面只給系列名與「這禮拜要看的日子」，不預設讀者知道任何前情。\n主角：公開行事曆事件本身，不是個股——本組不點名個股，data_subject 非 stocks。\n衝突：散戶通常事後才知道當天是結算日或除息日，價格已經反映完。\npayoff：四個有日期的檢查點，讀者可以事前把它們寫進自己的行事曆。\nnext checkpoint：下一個週期同系列出刊時，這四件事的結果可以回頭對。"
+      },
+      "cards": [
+        {
+          "rel": "每週台股大小事/EP46-每週台股大小事.html",
+          "sha256": "25c057f7ab80639a88840bdb6a7b817cecc390ac5aa44f976ba165fd62a97143"
+        }
+      ],
+      "audience": {
+        "brief_sha256": "160f665caff84cede2da5555b43fffd86b67787d3bd23310313158cbedb53232",
+        "audience_version": "1.4",
+        "primary_entry_state": "newcomer",
+        "named_subject": "國巨目標價、EP44 八檔開獎與 EP46 下週四象限",
+        "current_conflict": "目標價常被當成法人交易暗號；同時 EP44 最終 60.0% 含兩筆看完結果後、且對主持人成績有利的裁定，下週卡又必須清楚分開本週回顧與真正計分名單。",
+        "stock_or_financial_payoff": "觀眾能把券商目標價還原成假設，而不是跟單；也能看懂 EP44 哪兩檔失準、EP46 哪八檔才是下週正式觀察母體。",
+        "next_public_checkpoint": "2026-08-21（星期五）收盤後，以 2026-08-17（星期一）至 2026-08-21（星期五）的官方行情與公司行動，逐檔開獎 EP46 卡④八檔。",
+        "canonical_refs": [
+          {
+            "rel": "audience-and-tone.md",
+            "sha256": "988285b8fb9fe1b4eed17a779f7c6a4c9892a8c2d75d787bfc37e12f847cb0e7"
+          },
+          {
+            "rel": "voice-profile-奎叔.md",
+            "sha256": "bdea0a51a2137eb5c7f7055dce037bbe2549d666e87be2d493f0c98dc3f1bb0e"
+          },
+          {
+            "rel": "card-format-system.md",
+            "sha256": "40d0675926e11078ad6f8a565718cc513951fc980ed39f413af23680a9e5f130"
+          }
+        ]
+      }
+    },
+    {
+      "scope": "目標價",
+      "reviewed_at": "2026-08-19 12:10:00",
+      "reviewers": [
+        "奎叔（人審·封面與內頁文案連續退稿六版）",
+        "Claude Opus 5（查證／版型／文案實作）"
+      ],
+      "audited": [
+        "audience-and-tone.md",
+        "voice-profile-奎叔.md",
+        "card-format-system.md",
+        "ep46/audience-brief.json",
+        "ep46/research.md",
+        "ep46/目標價/card-data.json",
+        "ep46/draft.md"
+      ],
+      "items": {
+        "CARD-COPY-04": "發現兩處並已改。①「目標價有多準？數字自己講」——「數字自己講」是修辭花招，改成「方向對 54%，價位差 24.8%」，標題直接把數字講完。②「目標價有資訊，但不是密碼」——「密碼」是比喻式收尾，改成「升降箭頭，看不出誰在買」，浮水印同步由「密碼」改「箭頭」。",
+        "CARD-COPY-05": "none。卡面沒有解釋製作過程，也沒有「那一段在另一張卡」這類跨卡補充。",
+        "CARD-ILLO-02": "n/a。deterministic HTML/CSS + 本機字型，AI 生圖 0 輪。另移除原本的 Google Fonts @import 與 client-side 星期計算 script——前者讓 card-qa 在無網路時 page.goto timeout，後者讓 11 個日期戳無法在 build 時固定。",
+        "CARD-PROC-01": "audit 了 ep46/research.md §4（卡面數字的唯一取值來源）、ep46/draft.md 的目標價段、以及 card-format-system.md §G 封面文案規則與 §4.5 A–F。",
+        "CARD-PROC-02": "奎叔（定案：不要匿名、大標十字內、要具體與反差、砍掉 AI 味句）＋ Claude（查證券商出處、版型、文案）。",
+        "CARD-COVER-02": "主標：目標價有沒有參考價值\n具體錨點：摩根士丹利把國巨從 1,515 砍到 1,465，那天國巨收 696 元，目標價仍是股價 2.1 倍。\n觀眾問題：新聞說外資調降目標價，那我到底該不該信這個數字。\n淘汰平淡候選：連續退掉五版。①「台積電同一天／最高最低／差 1,310 元」——數字建立在查無出處的券商名（法巴 2,890），整組撤除。②「台積電／升的有名字／降的沒名字」——奎叔：「太讓人摸不著頭緒，到底在寫什麼」。③「台積電目標價／一家喊 4,200／一家喊 2,700」——仍留匿名主角，奎叔第三次要求換掉那一家。④「台積電升到 4,200／國巨砍到 1,465／兩則都叫買進」——21 字太長。⑤「國巨目標價／砍完還兩倍」——10 字達標，但主角是個股不是題目；奎叔指出這組卡的主角是「目標價怎麼讀」，個股只是舉例，故改用現行主標並宣告 data-subject=\"concept\"。",
+        "CARD-AUD-01": "entry state（newcomer）：封面 kicker 直接引新聞原話「外資調降國巨目標價」，不預設讀者看過原報告。\n主角：目標價這個數字本身怎麼讀；國巨（2327）與台積電（2330）是兩個舉例。\n衝突：新聞只給券商名、目標價與一個升降箭頭，讀者拿它當買賣訊號，但同一批報告對同一家公司的目標價可以差 1,100 元。\npayoff：四個可以自己問的問題（拿什麼獲利算／願意給幾倍／報告新不新／有沒有利害關係），加上兩個可查的準確度數字（方向 54%、平均絕對定價誤差 24.8%）。\nnext checkpoint：公司下次公布新財報時，回頭對報告當時的假設還剩多少站得住。"
+      },
+      "cards": [
+        {
+          "rel": "目標價/EP46-目標價-2026-08-18.html",
+          "sha256": "61b921eff759cbded133d7d99c90358aeb1bca6383823ab351fa4b26f44a7eac"
+        }
+      ],
+      "audience": {
+        "brief_sha256": "160f665caff84cede2da5555b43fffd86b67787d3bd23310313158cbedb53232",
+        "audience_version": "1.4",
+        "primary_entry_state": "newcomer",
+        "named_subject": "國巨目標價、EP44 八檔開獎與 EP46 下週四象限",
+        "current_conflict": "目標價常被當成法人交易暗號；同時 EP44 最終 60.0% 含兩筆看完結果後、且對主持人成績有利的裁定，下週卡又必須清楚分開本週回顧與真正計分名單。",
+        "stock_or_financial_payoff": "觀眾能把券商目標價還原成假設，而不是跟單；也能看懂 EP44 哪兩檔失準、EP46 哪八檔才是下週正式觀察母體。",
+        "next_public_checkpoint": "2026-08-21（星期五）收盤後，以 2026-08-17（星期一）至 2026-08-21（星期五）的官方行情與公司行動，逐檔開獎 EP46 卡④八檔。",
+        "canonical_refs": [
+          {
+            "rel": "audience-and-tone.md",
+            "sha256": "988285b8fb9fe1b4eed17a779f7c6a4c9892a8c2d75d787bfc37e12f847cb0e7"
+          },
+          {
+            "rel": "voice-profile-奎叔.md",
+            "sha256": "bdea0a51a2137eb5c7f7055dce037bbe2549d666e87be2d493f0c98dc3f1bb0e"
+          },
+          {
+            "rel": "card-format-system.md",
+            "sha256": "40d0675926e11078ad6f8a565718cc513951fc980ed39f413af23680a9e5f130"
           }
         ]
       }

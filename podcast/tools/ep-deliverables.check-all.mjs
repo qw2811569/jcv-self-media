@@ -325,10 +325,22 @@ if (fs.existsSync(sectorPath)) {
   } else if (!fs.existsSync(timingPath)) {
     results.push(['短影音挑段（不適用）', true,
       '尚未錄音／尚未轉逐字稿（無 transcript-timing.json）。錄完跑 tools/build-transcript.mjs。'])
+  } else if (fs.existsSync(path.join(podcastDir, epArg, 'shorts-skipped.json'))) {
+    // 「這集刻意不出短影音」跟「忘了挑」是兩件事，gate 原本只有後者，
+    // 於是主持人決定不出的集數也會判紅——紅燈說謊比沒有紅燈更糟。
+    // 要跳過必須留下具名決定與理由，不能用空 clips 的 shorts.json 混過去。
+    let skip = null
+    try { skip = JSON.parse(fs.readFileSync(path.join(podcastDir, epArg, 'shorts-skipped.json'), 'utf8')) } catch { /* 壞檔不豁免 */ }
+    const ok = Boolean(skip?.decided_by?.trim() && String(skip?.reason ?? '').trim().length >= 8)
+    results.push([ok ? '短影音挑段（本集不出·已具名決定）' : '短影音挑段',
+      ok,
+      ok ? `${skip.decided_by}：${skip.reason}`
+         : 'shorts-skipped.json 需要 decided_by 與 ≥8 字的 reason；欄位空白等於沒有決定。'])
   } else {
     // 有逐字稿卻沒挑段＝漏做，不是不適用。錄完必須挑 3-4 支（short-video-tagging.md）。
     results.push(['短影音挑段', false,
-      `已有 ${epArg}/transcript-timing.json 但缺 shorts.json。錄完要挑 3-4 支，見 short-video-tagging.md。`])
+      `已有 ${epArg}/transcript-timing.json 但缺 shorts.json。錄完要挑 3-4 支，見 short-video-tagging.md。`
+      + '本集若是刻意不出，放 shorts-skipped.json（decided_by＋reason）。'])
   }
 }
 

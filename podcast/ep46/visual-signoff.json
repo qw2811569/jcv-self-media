@@ -1,0 +1,121 @@
+{
+  "_purpose": "人眼看過的憑證。綁在當時那幾張 PNG 的 sha256 上——重 render 後這份自動失效，不是靠人記得重看。",
+  "_scope_rule": "一次簽一個系列。沒被任何 scope 涵蓋的卡圖＝沒人看過，一律 FAIL；不得用「簽了整集」代替「看了那個系列」。",
+  "_what_human_checks": [
+    "bar 寬度比例看起來對不對（機械只驗數值，驗不了視覺平衡）",
+    "kicker 文案像不像韭菜之聲會講的話",
+    "同系列卡滑過去敘事連不連貫",
+    "品牌感：#F4EEE1/#F0501C、數字是主角"
+  ],
+  "episode": "EP46",
+  "reviews": [
+    {
+      "scope": "下週族群風向",
+      "reviewed_by": "奎叔",
+      "reviewed_at": "2026-08-20 15:59:55",
+      "note": null,
+      "pngs": [
+        {
+          "rel": "下週族群風向/EP46-下週族群風向-01-封面.png",
+          "sha256": "bddcb16cb19b0e7d451702d9eb0eb13797ec9981d7fc01a3a10410032a71d47e"
+        },
+        {
+          "rel": "下週族群風向/EP46-下週族群風向-02-上週開獎.png",
+          "sha256": "b8343015c05b572a0954228ebabda3a4a680270dda3ac6ed1bf7c4ee9b4d7c42"
+        },
+        {
+          "rel": "下週族群風向/EP46-下週族群風向-03-籌碼矩陣.png",
+          "sha256": "44fab3e35fb24390fd06af9e1c7b4ae89008510298fa06fddc03408f9bce649c"
+        },
+        {
+          "rel": "下週族群風向/EP46-下週族群風向-04-排行.png",
+          "sha256": "312fb656fa4486af97717f05fc763e8646c9d81c76dc674e007433e576d036c1"
+        }
+      ]
+    },
+    {
+      "scope": "每週台股大小事",
+      "reviewed_by": "奎叔",
+      "reviewed_at": "2026-08-20 15:59:55",
+      "note": null,
+      "pngs": [
+        {
+          "rel": "每週台股大小事/EP46-每週台股大小事-01-cover.png",
+          "sha256": "6697aaabea10e68f33468c7669f167308fbffaac1210a7f2da860b7b10566677"
+        },
+        {
+          "rel": "每週台股大小事/EP46-每週台股大小事-02-lead-event.png",
+          "sha256": "7e0d1bb64d6bd2b5b8dd9c112abd441b6548049fbab756a7042579e6a88e3871"
+        },
+        {
+          "rel": "每週台股大小事/EP46-每週台股大小事-03-event-2.png",
+          "sha256": "0089dbb283bf9a256cf5971293ce058ed2b2d37a492a4d3d3bbd46618033e899"
+        },
+        {
+          "rel": "每週台股大小事/EP46-每週台股大小事-04-event-3.png",
+          "sha256": "1b8253056fd2681f85df68d9f7a6ad586ae06a844c638de44e148e57f245d0fd"
+        },
+        {
+          "rel": "每週台股大小事/EP46-每週台股大小事-05-event-4-close.png",
+          "sha256": "fbac6edc50312996990260f082f98ec737489a23f6cdcd5d743b1af3169fc244"
+        }
+      ]
+    },
+    {
+      "scope": "目標價",
+      "reviewed_by": "奎叔",
+      "reviewed_at": "2026-08-20 15:59:55",
+      "note": null,
+      "pngs": [
+        {
+          "rel": "目標價/EP46-目標價-01-封面.png",
+          "sha256": "87bd2070e7e3bd8d0ff76e143ac01dff421633a8e671f242427efeca34ddc978"
+        },
+        {
+          "rel": "目標價/EP46-目標價-02-國巨.png",
+          "sha256": "12b08c920de665ff0ad1629e62acdc87890c0ba8d12b06150d729d20bdfb1e41"
+        },
+        {
+          "rel": "目標價/EP46-目標價-03-台積電.png",
+          "sha256": "e44316bc8ef9863e1a4525644731049b6ff13ddeb71f5ca7f1c7829add10952b"
+        },
+        {
+          "rel": "目標價/EP46-目標價-04-四件事.png",
+          "sha256": "2794a859e833e3bc8472ef95d561bd260f38e5401202a559cd059feb865d5e61"
+        },
+        {
+          "rel": "目標價/EP46-目標價-05-準確度.png",
+          "sha256": "31392627e31e775db6b2e4907c674c94bfc4f1106ba3f136363e66a47ddbfc6d"
+        },
+        {
+          "rel": "目標價/EP46-目標價-06-收尾.png",
+          "sha256": "72a8a12bdbe6d68a648ba777990bd6253d5fb4632d2a0f6c09732d1f5ea46132"
+        },
+        {
+          "rel": "目標價/thumb-EP46-目標價-01-封面.png",
+          "sha256": "caff448bf25f900c0bede4cc52404d1c472fcaa6dd3992eb72807fbcc101dafa"
+        },
+        {
+          "rel": "目標價/thumb-EP46-目標價-02-國巨.png",
+          "sha256": "ae107426feca0e0f8e926968c0f19e1147d2e490b3c110795bf051678bcae4ee"
+        },
+        {
+          "rel": "目標價/thumb-EP46-目標價-03-台積電.png",
+          "sha256": "ed402d13fe861e76fa5e117ed73da27d9de51489f65f17882ce1c39062474f80"
+        },
+        {
+          "rel": "目標價/thumb-EP46-目標價-04-四件事.png",
+          "sha256": "f5d08fc39df68f4158fe82ad97b1e06c9a685f0fec7a97003d16192f326d7057"
+        },
+        {
+          "rel": "目標價/thumb-EP46-目標價-05-準確度.png",
+          "sha256": "990db0dcfdc3c940f3a4a816f9d7186bbf657bde7867dc16ff4b35857c9c2b1c"
+        },
+        {
+          "rel": "目標價/thumb-EP46-目標價-06-收尾.png",
+          "sha256": "1bc6755658b19da5324b7e60306c05498273cf195ed1ff2139bebb82624389aa"
+        }
+      ]
+    }
+  ]
+}
