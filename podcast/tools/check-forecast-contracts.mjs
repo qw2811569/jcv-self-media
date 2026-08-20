@@ -15,6 +15,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { parseCmp, atomProblems } from './lib/threshold-grammar.mjs'
+import { evaluationOrderProblems } from './lib/evaluation-plan.mjs'
 
 const epArg = process.argv[2]
 if (!epArg) {
@@ -124,6 +125,14 @@ for (const callId of new Set([...publishedByCall.keys(), ...frozenByCall.keys()]
 
 for (const field of ['window', 'benchmark', 'evaluation_order', 'profile_snapshots']) {
   if (!contract[field]) errors.push(`缺必填欄 ${field}`)
+}
+
+// evaluation_order 的內容也要驗，不是只驗 truthy。
+// 第一版把 exact-equality 只寫在開獎 runner 裡，發卡端只看有沒有這個欄位；
+// Qwen R3 V5 實跑：把 order 換序，發卡端 EXIT 0 PASS——回饋環又落回開獎時。
+// 兩端匯入同一份 lib/evaluation-plan.mjs，不可能漂。
+for (const problem of evaluationOrderProblems(contract.evaluation_order)) {
+  errors.push(`evaluation_order ${problem}`)
 }
 
 // ── 門檻文法（發卡端）─────────────────────────────────────

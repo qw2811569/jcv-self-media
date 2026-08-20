@@ -41,7 +41,20 @@ for (const [k, desc] of Object.entries(REQUIRED)) {
 }
 
 // 交叉驗：計分母體要能對到上集 snapshot
+//
+// `source_episode` 必填。舊版只有 `if (src)`——欄位一消失，底下整段交叉驗（snapshot 存在、
+// codes 逐檔相等、issuance sha pin）全部跳過，`check-definition-lock` 仍印 PASS、EXIT 0。
+// 而 `ep-deliverables.check-all` 在 2026-08-21 之後把「本集要不要開獎」掛在這個欄位上，
+// 於是刪掉它會讓「報酬口徑」與「開獎判定機械對帳」兩關一起變「不適用＝通過」
+// （Qwen R3 Q-R3-2 實跑：FAIL 13/23 → 12/23，定義鎖定自己還是綠的）。
+// 適用性改掛宣告之後，宣告本身就成了可刪的 surface——守宣告的 gate 必須驗它在不在。
 const src = lock.scoring_population?.source_episode
+if (!src) {
+  errors.push(
+    'scoring_population.source_episode 缺 — 這個欄位決定本集要不要正式開獎；' +
+    '缺它會讓計分母體交叉驗與開獎相關的關卡全部靜默跳過（不是「不適用」，是沒驗）'
+  )
+}
 if (src) {
   const snapPath = path.join(podcastDir, String(src).toLowerCase(), 'published-calls.json')
   if (!fs.existsSync(snapPath)) {

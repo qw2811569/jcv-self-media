@@ -135,7 +135,10 @@ const rbConfigPath = path.join(podcastDir, epArg, 'return-basis.config.json')
 // 原本的紅燈變成 `✅ 不適用`，FAIL 從 11/23 掉到 10/23：**刪證據可以把 gate 變綠**。
 // 現在的判準是 `definition-lock.scoring_population.source_episode`：
 // 那是開工第一件事就鎖的東西，它在＝這一集要做正式開獎＝掃描檔是必要交付物。
-// （definition-lock 自己缺件由「定義鎖定」那一關擋，刪它一樣紅。）
+// （2026-08-21 更正：這裡原本寫「definition-lock 自己缺件由『定義鎖定』那一關擋，刪它一樣紅」——
+//  **那句是我沒跑過就寫的 source assertion，Qwen R3 實跑證明它是假的**：只刪
+//  `scoring_population.source_episode`，check-definition-lock 仍 PASS、本關變「不適用」，
+//  FAIL 13/23 掉到 12/23。現在 check-definition-lock 已把該欄列為必填，刪它會紅在那一關。）
 const revealScanRel = `${epArg}/reveal-scan-contract.json`
 const revealScanAbs = path.join(podcastDir, revealScanRel)
 const isFormalReveal = (() => {

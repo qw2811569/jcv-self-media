@@ -15,6 +15,7 @@ const fixtureFiles = [
   // 門檻與原子文法的唯一定義；compute-verdicts 匯入它，fixture 少了它整支跑不起來
   'tools/lib/threshold-grammar.mjs',
   'tools/lib/strict-number.mjs',
+  'tools/lib/evaluation-plan.mjs',
   'ep44/forecast-contracts.json',
   'ep44/published-calls.json',
   'ep46/definition-lock.json',
@@ -313,7 +314,7 @@ test('evaluation_order 宣告 runner 沒實作的步驟 → BLOCK，不得靜默
 
   const run = runCompute(fixture.podcastDir)
   assert.equal(run.status, 1, run.stdout)
-  assert.match(run.stderr, /契約多了：chip_confirmation/)
+  assert.match(run.stderr, /契約多了 chip_confirmation/)
   assert.doesNotMatch(run.stdout, /strip:/)
 })
 
@@ -526,7 +527,7 @@ test('evaluation_order 少一步（threshold 被刪）也要 BLOCK，不得照�
 
   const run = runCompute(fixture.podcastDir)
   assert.equal(run.status, 1, run.stdout)
-  assert.match(run.stderr, /契約少了：threshold/)
+  assert.match(run.stderr, /契約少了 threshold/)
   assert.doesNotMatch(run.stdout, /strip:/)
 })
 
@@ -544,7 +545,7 @@ test('evaluation_order 換順序也要 BLOCK', (t) => {
 
   const run = runCompute(fixture.podcastDir)
   assert.equal(run.status, 1, run.stdout)
-  assert.match(run.stderr, /evaluation_order 與 runner 實際執行的計畫不一致/)
+  assert.match(run.stderr, /與 runner 實際執行的計畫不一致/)
 })
 
 test('evaluation_order 重複步驟也要 BLOCK', (t) => {

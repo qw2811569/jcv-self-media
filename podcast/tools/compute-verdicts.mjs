@@ -38,6 +38,7 @@ import { createHash } from 'node:crypto'
 import { fileURLToPath } from 'node:url'
 import { parseCmp, cmpHolds, VERDICT_WORDS, atomProblems } from './lib/threshold-grammar.mjs'
 import { strictPositiveInt, describeValue } from './lib/strict-number.mjs'
+import { IMPLEMENTED_STEPS, evaluationOrderProblems } from './lib/evaluation-plan.mjs'
 
 const podcastDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const argv = process.argv.slice(2)
@@ -147,38 +148,15 @@ if (targetEpisodeNumber >= 46) {
 // 而這支 runner 直到 2026-08-21 都沒有 invalidation 這一步——四集的對外命中率
 // 全部少做一個判定步驟，而且沒有任何 gate 會發現（宣告在契約、執行在程式，中間沒有對帳）。
 // 從此：契約宣告了 runner 沒實作的步驟 → BLOCK。宣告與執行之間不再容許靜默落差。
-const IMPLEMENTED_STEPS = ['data_pending', 'invalidation', 'threshold', 'large_hit_upgrade']
 const assertEvaluationOrder = (contract, label) => {
-  const order = contract?.evaluation_order
-  if (!Array.isArray(order) || order.length === 0) {
-    console.error(`❌ ${label}: 缺 evaluation_order——判定計畫沒宣告，runner 不得自己假設一套`)
+  const problems = evaluationOrderProblems(contract?.evaluation_order)
+  if (problems.length) {
+    console.error(`❌ ${label}: evaluation_order 不合格`)
+    for (const problem of problems) console.error(`   ${problem}`)
+    console.error('   宣告與執行之間不容許任何落差（兩端共用 lib/evaluation-plan.mjs）。')
     process.exit(1)
   }
-  // **exact equality，不是子集也不是超集。**
-  // 2026-08-21 第一版只驗「有沒有沒實作的名字」＋頭尾兩步，Codex Round 2 用實跑打穿：
-  // 把 threshold 從 evaluation_order 刪掉、重釘 SHA → EXIT 0，trace 照樣印
-  // `baseline: threshold（outperform）→ 平手`，strip 60.0% 不變。
-  // 也就是那一版跟它要修的 bug 是同一個形狀：驗了宣告，沒有讓宣告決定執行。
-  // 現在 runner 只有一套可執行計畫，所以正確的規則是「契約宣告的必須**一字不差**等於它」——
-  // 少一步、多一步、換順序、重複，全部 BLOCK。哪天真的要支援多套計畫，
-  // 再把這裡換成 step dispatcher，而不是放寬這條。
-  const dup = order.filter((step, i) => order.indexOf(step) !== i)
-  if (dup.length) {
-    console.error(`❌ ${label}: evaluation_order 有重複步驟：${[...new Set(dup)].join('、')}`)
-    process.exit(1)
-  }
-  if (order.join('>') !== IMPLEMENTED_STEPS.join('>')) {
-    console.error(`❌ ${label}: evaluation_order 與 runner 實際執行的計畫不一致`)
-    console.error(`   契約宣告：${order.join(' > ')}`)
-    console.error(`   runner 實跑：${IMPLEMENTED_STEPS.join(' > ')}`)
-    const missing = IMPLEMENTED_STEPS.filter((step) => !order.includes(step))
-    const extra = order.filter((step) => !IMPLEMENTED_STEPS.includes(step))
-    if (missing.length) console.error(`   契約少了：${missing.join('、')}（runner 還是會跑，等於契約在說謊）`)
-    if (extra.length) console.error(`   契約多了：${extra.join('、')}（runner 不會跑，等於少做一步沒人知道）`)
-    console.error('   兩個方向都不准：宣告與執行之間不容許任何落差。')
-    process.exit(1)
-  }
-  return order
+  return contract.evaluation_order
 }
 // 尺的權威是 issuance（source）契約；target 若也宣告就必須一字不差，否則同一次開獎有兩套判定計畫。
 const evaluationOrder = assertEvaluationOrder(sourceContracts, sourceContractRel)

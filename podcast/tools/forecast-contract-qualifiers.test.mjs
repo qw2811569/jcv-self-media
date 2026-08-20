@@ -16,7 +16,7 @@ function makeFixture() {
   fs.mkdirSync(path.join(podcastDir, 'ep99/下週族群風向'), { recursive: true })
   // 門檻／原子文法的唯一定義，check-forecast-contracts 匯入它——少了它整支跑不起來
   fs.mkdirSync(path.join(podcastDir, 'tools/lib'), { recursive: true })
-  for (const libFile of ['threshold-grammar.mjs', 'strict-number.mjs']) {
+  for (const libFile of ['threshold-grammar.mjs', 'strict-number.mjs', 'evaluation-plan.mjs']) {
     fs.copyFileSync(path.join(toolsDir, 'lib', libFile), path.join(podcastDir, 'tools/lib', libFile))
   }
   for (const script of ['freeze-published-calls.mjs', 'check-forecast-contracts.mjs']) {
@@ -62,7 +62,9 @@ test('freeze preserves decay status and checker blocks a pure q1 profile', (t) =
     parent_population: 'published-calls.json',
     window: { start: '2026-08-17', end: '2026-08-21' },
     benchmark: 'individual_total_return_minus_TAIEX_total_return_index_pp',
-    evaluation_order: ['data_pending', 'threshold', 'large_hit_upgrade'],
+    // 四步是 runner 實際執行的計畫（lib/evaluation-plan.mjs）；發卡端現在也驗這一串，
+    // 舊 fixture 的三步版會被正確擋下。
+    evaluation_order: ['data_pending', 'invalidation', 'threshold', 'large_hit_upgrade'],
     profile_snapshots: {
       'quadrants-v2.q1-latent@1': {
         direction: 'outperform',
@@ -253,4 +255,30 @@ test('發卡端擋下缺 value 的 invalidation 原子', (t) => {
   const result = run(fixture.podcastDir, 'check-forecast-contracts.mjs', ['ep99'])
   assert.notEqual(result.status, 0, result.stdout)
   assert.match(result.stderr, /invalidation\.atoms\[0\] value=.*不是有限數/)
+})
+
+test('發卡端也驗 evaluation_order 內容，不是只驗有沒有這個欄位', (t) => {
+  // Qwen R3 V5：第一版 exact-equality 只寫在開獎 runner 裡，發卡端只看 truthy，
+  // 換序照樣 EXIT 0 PASS——「宣告與執行兩套」在 issuer 側還活著，回饋環又落回開獎時。
+  const fixture = issuanceFixture(t)
+  const contractPath = path.join(fixture.podcastDir, 'ep99/forecast-contracts.json')
+  const contract = JSON.parse(fs.readFileSync(contractPath, 'utf8'))
+  contract.evaluation_order = ['data_pending', 'threshold', 'invalidation', 'large_hit_upgrade']
+  fs.writeFileSync(contractPath, `${JSON.stringify(contract, null, 2)}\n`)
+
+  const result = run(fixture.podcastDir, 'check-forecast-contracts.mjs', ['ep99'])
+  assert.notEqual(result.status, 0, result.stdout)
+  assert.match(result.stderr, /evaluation_order .*與 runner 實際執行的計畫不一致/)
+})
+
+test('發卡端擋下 evaluation_order 少一步', (t) => {
+  const fixture = issuanceFixture(t)
+  const contractPath = path.join(fixture.podcastDir, 'ep99/forecast-contracts.json')
+  const contract = JSON.parse(fs.readFileSync(contractPath, 'utf8'))
+  contract.evaluation_order = ['data_pending', 'invalidation', 'large_hit_upgrade']
+  fs.writeFileSync(contractPath, `${JSON.stringify(contract, null, 2)}\n`)
+
+  const result = run(fixture.podcastDir, 'check-forecast-contracts.mjs', ['ep99'])
+  assert.notEqual(result.status, 0, result.stdout)
+  assert.match(result.stderr, /契約少了 threshold/)
 })
