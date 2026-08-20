@@ -5,7 +5,7 @@
 // 沒串 verify-published-calls／契約 exact equality／禁詞 lint／卡面數字同步。
 // 結果是「有一堆檢查但沒人強制跑」——當時 hash gate 其實是 BLOCK，主 gate 卻放行。
 //
-// 用法：node tools/ep-deliverables.check-all.mjs ep40 [--assert-slot fri]
+// 用法：node tools/ep-deliverables.check-all.mjs ep40 [--slot fri] [--audience-phase brief|handoff]
 // 任一子 gate FAIL → 整體 FAIL，明列是哪一關。
 import { execFileSync } from 'node:child_process'
 import fs from 'node:fs'
@@ -15,9 +15,33 @@ import { fileURLToPath } from 'node:url'
 import { loadEpisodeContract } from './lib/episode-contract.mjs'
 import { verifyProductionReceipt } from './check-production-receipt.mjs'
 
-const epArg = process.argv[2]
-if (!epArg) {
-  console.error('用法：node tools/ep-deliverables.check-all.mjs ep40 [--assert-slot fri]')
+const args = process.argv.slice(2)
+const epArg = args.shift()
+// 註：CLI 的 --slot 只是**斷言**，權威 slot 一律從 episode-registry 取（見下方 assertedSlot／episodeContract）。
+// 這裡只驗旗標合法性，不另存一份 slot——存兩份就會有兩個真相。
+let audiencePhaseOverride = null
+let validArgs = Boolean(epArg && /^ep\d+$/iu.test(epArg))
+const seenArgs = new Set()
+for (let index = 0; index < args.length; index += 1) {
+  const flag = args[index]
+  if (seenArgs.has(flag)) {
+    validArgs = false
+    continue
+  }
+  seenArgs.add(flag)
+  if (flag === '--slot' && ['wed', 'fri'].includes(args[index + 1])) {
+    index += 1
+  } else if (flag === '--audience-phase' && ['brief', 'handoff'].includes(args[index + 1])) {
+    audiencePhaseOverride = args[++index]
+  } else if (flag === '--release-preflight') {
+    // 合併 VOICE-05 的新 arg parser 時漏掉這個既有旗標，release-preflight 整條變成「非法參數」。
+    // 值在下方以 process.argv.includes 讀，這裡只要承認它合法。
+  } else {
+    validArgs = false
+  }
+}
+if (!validArgs) {
+  console.error('用法：node tools/ep-deliverables.check-all.mjs ep40 [--slot wed|fri] [--audience-phase brief|handoff]')
   process.exit(2)
 }
 const releasePreflight = process.argv.includes('--release-preflight')
@@ -66,8 +90,12 @@ const run = (script, args) => {
 // 但**靜默跳過更糟**（操作者會以為全驗過了），所以不適用的關要明列理由。
 const FRI_ONLY = '週五集產物（預測卡／開獎母體）；週三集無此輸入'
 const ALL_SLOTS = null
+// Aggregate 維持既有安全預設 final handoff；錄音前只能由操作者明示
+// --audience-phase brief。不從可刪除的 binding 推導 stage，避免 current 目錄
+// 少一檔就靜默降級。
+const audiencePhase = audiencePhaseOverride ?? 'handoff'
 const checks = [
-  ['受眾／Tone handoff（brief＋成品 hash＋雙 reviewer）', 'check-audience-tone.mjs', [epArg, '--phase', 'handoff'], ALL_SLOTS],
+  ['Audience／Tone（' + (audiencePhase === 'brief' ? 'explicit pre-record brief' : 'final handoff') + '）', 'check-audience-tone.mjs', [epArg, '--phase', audiencePhase], ALL_SLOTS],
   ['定義鎖定', 'check-definition-lock.mjs', [epArg], 'fri', FRI_ONLY],
   // ⚠ 子工具只認 `--slot`。這裡原本寫死 '--assert-slot'（那是 check-all 自己的旗標名），
   // 子工具讀不到集型就印用法 exit 2 —— 這一關從來沒有真的驗過任何東西，

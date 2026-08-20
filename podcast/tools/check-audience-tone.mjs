@@ -6,10 +6,14 @@ import { fileURLToPath } from 'node:url'
 
 import {
   AUDIENCE_GATE_SINCE_EPISODE,
+  AudienceArtifactOperationalError,
+  VOICE_05_CANDIDATE_REL,
   currentCanonicalRefs,
   detectEpisodeOutputs,
   detectHandoffTopicSignals,
   expectedHandoffArtifacts,
+  findReviewDirectoryViolations,
+  isFinalTranscriptArtifact,
   readBriefFile,
   readCanonicalAudienceVersion,
   readSignoffFile,
@@ -19,6 +23,12 @@ import {
   validateAudienceBrief,
   validateAudienceSignoff,
 } from './lib/audience-tone-contract.mjs'
+import {
+  VOICE_05_SINCE_EPISODE,
+  Voice05OperationalError,
+  scanVoice05Candidates,
+  writeVoice05CandidateManifest,
+} from './lib/voice-05-contract.mjs'
 
 const args = process.argv.slice(2)
 const epArg = args.shift()
@@ -54,11 +64,78 @@ if (!fs.existsSync(podcastDir) || !fs.statSync(podcastDir).isDirectory()) {
   process.exit(2)
 }
 const realPodcastDir = fs.realpathSync(podcastDir)
-if (fs.existsSync(episodeDir)) {
+let episodeStat = null
+try {
+  episodeStat = fs.lstatSync(episodeDir)
+} catch (error) {
+  if (error?.code !== 'ENOENT') throw error
+}
+if (episodeStat) {
+  if (episodeStat.isSymbolicLink()) {
+    console.error(`REFUSE: ${epArg.toLowerCase()} episode root 不得是 symlink；不會 follow`)
+    process.exit(2)
+  }
   const realEpisodeDir = fs.realpathSync(episodeDir)
   if (!inside(realPodcastDir, realEpisodeDir) || !fs.statSync(realEpisodeDir).isDirectory()) {
     console.error(`REFUSE: ${epArg.toLowerCase()} 經 symlink 解析到 podcast/ 外或不是目錄`)
     process.exit(2)
+  }
+}
+
+function walkEpisodeEntries(dir, root = dir) {
+  const found = []
+  const entries = fs.readdirSync(dir, { withFileTypes: true })
+    .sort((a, b) => a.name.localeCompare(b.name))
+  for (const entry of entries) {
+    const full = path.join(dir, entry.name)
+    const rel = path.relative(root, full).split(path.sep).join('/')
+    const stat = fs.lstatSync(full)
+    found.push({ rel, isDirectory: stat.isDirectory() })
+    if (stat.isDirectory()) found.push(...walkEpisodeEntries(full, root))
+  }
+  return found
+}
+
+function isTranscriptLikeMarker(rel) {
+  const base = path.basename(rel)
+  return /(?:逐字稿|transcript|字幕).*(?:\.md|\.txt)$/iu.test(base) || /\.srt$/iu.test(base)
+}
+
+function postRecordMarkers() {
+  if (!fs.existsSync(episodeDir)) return []
+  const markers = []
+  const controlBasenames = new Set([
+    'recording-binding.json',
+    'audience-tone-signoff.json',
+    VOICE_05_CANDIDATE_REL,
+  ])
+  for (const entry of walkEpisodeEntries(episodeDir)) {
+    const base = path.posix.basename(entry.rel).normalize('NFKC').toLowerCase()
+    if (controlBasenames.has(base)) markers.push(entry.rel)
+    if (base === 'reviews') markers.push(entry.isDirectory ? `${entry.rel}/` : entry.rel)
+    if (isTranscriptLikeMarker(entry.rel)) markers.push(entry.rel)
+  }
+  return [...new Set(markers)].sort((a, b) => a.localeCompare(b))
+}
+
+function audienceArtifactDiscoveryForInit() {
+  try {
+    return {
+      artifacts: expectedHandoffArtifacts(episodeDir),
+      detectedOutputs: detectEpisodeOutputs(episodeDir),
+    }
+  } catch (error) {
+    if (!(error instanceof AudienceArtifactOperationalError)) throw error
+    console.error(`REFUSE: audience current artifact discovery 失敗：${error.message}`)
+    process.exit(1)
+  }
+}
+
+if (episode >= AUDIENCE_GATE_SINCE_EPISODE && phase === 'brief' && !initSignoff) {
+  const markers = postRecordMarkers()
+  if (markers.length) {
+    console.error(`REFUSE: --phase brief 只允許乾淨的錄音前階段；已發現 post-record marker：${markers.join('、')}。請改跑 --phase handoff；不得靠刪除單一 binding 降級。`)
+    process.exit(1)
   }
 }
 
@@ -104,8 +181,15 @@ if (initSignoff) {
     console.error(`REFUSE: ${path.relative(podcastDir, signoffPath)} 已存在；--init-signoff 不覆寫`)
     process.exit(1)
   }
-  const artifacts = expectedHandoffArtifacts(episodeDir)
-  const detectedOutputs = detectEpisodeOutputs(episodeDir)
+  const reviewDirectoryViolations = findReviewDirectoryViolations(episodeDir)
+  if (reviewDirectoryViolations.length) {
+    for (const violation of reviewDirectoryViolations) {
+      console.error(`✗ reviews/ 只允許 .md/.json review 證據，且不得藏 public artifact 或 symlink：${violation.rel}（${violation.reason}）`)
+    }
+    console.error('REFUSE: reviews/ 內含非 review extension、公開 artifact 或 symlink；未清除違規路徑前不建立 candidate manifest 或 signoff')
+    process.exit(1)
+  }
+  let { artifacts, detectedOutputs } = audienceArtifactDiscoveryForInit()
   const plannedOutputs = new Set(brief.planned_outputs)
   const undeclaredOutputs = detectedOutputs.filter((output) => !plannedOutputs.has(output))
   if (undeclaredOutputs.length) {
@@ -118,7 +202,7 @@ if (initSignoff) {
       process.exit(1)
     }
   }
-  if (!artifacts.some((artifact) => /逐字稿.*\.(?:md|txt)$/i.test(artifact.rel) || /\.srt$/i.test(artifact.rel))) {
+  if (!artifacts.some((artifact) => isFinalTranscriptArtifact(artifact.rel))) {
     console.error(`REFUSE: ${epArg.toLowerCase()} 缺最終逐字稿或 SRT，不能建立 handoff 簽核`)
     process.exit(1)
   }
@@ -136,6 +220,30 @@ if (initSignoff) {
   )
   template.episode = `EP${episode}`
   template.brief_sha256 = sha256File(briefPath)
+  template.voice_05 = null
+  let voice05CandidateCount = null
+  if (episode >= VOICE_05_SINCE_EPISODE) {
+    try {
+      const candidateManifest = scanVoice05Candidates({ episodeDir })
+      const candidatePath = writeVoice05CandidateManifest({
+        episodeDir,
+        manifest: candidateManifest,
+        targetRel: VOICE_05_CANDIDATE_REL,
+      })
+      voice05CandidateCount = candidateManifest.candidates.length
+      template.voice_05 = {
+        candidate_manifest: {
+          rel: VOICE_05_CANDIDATE_REL,
+          sha256: sha256File(candidatePath),
+        },
+        reviewer_receipts: [],
+      }
+      artifacts = audienceArtifactDiscoveryForInit().artifacts
+    } catch (error) {
+      console.error(`REFUSE: VOICE-05 current candidate manifest 建立失敗：${error.message}`)
+      process.exit(1)
+    }
+  }
   template.artifacts = artifacts
   const reviewIds = requiredReviewIds(brief, detectedOutputs, detectedTopics)
   template.review_subject_sha256 = reviewSubjectSha256({
@@ -151,15 +259,32 @@ if (initSignoff) {
   }))
   fs.writeFileSync(signoffPath, `${JSON.stringify(template, null, 2)}\n`)
   console.log(`INIT: ${path.relative(podcastDir, signoffPath)}（綁 ${artifacts.length} 份 current artifacts）`)
+  if (voice05CandidateCount !== null) {
+    console.log(`VOICE-05: candidates=${voice05CandidateCount}；兩名 reviewer 各自填 structured receipt，content hit 本身不是 machine FAIL`)
+  }
   console.log('REVIEW: initial 與 cross-review 原文格式見 tools/audience-tone-review.template.md')
   console.log(`NEXT: 兩名 reviewer 填完後跑 node tools/check-audience-tone.mjs ${epArg.toLowerCase()} --phase handoff`)
   process.exit(0)
 }
 
 if (phase === 'brief') {
-  console.log(`PASS: EP${episode} audience brief preflight`)
+  let voice05Summary = ''
+  if (episode >= VOICE_05_SINCE_EPISODE) {
+    try {
+      const manifest = scanVoice05Candidates({ episodeDir })
+      voice05Summary = ` · VOICE-05=REPORT candidates=${manifest.candidates.length} surfaces=${manifest.artifacts.length}`
+    } catch (error) {
+      if (error instanceof Voice05OperationalError && error.message === '找不到可掃描的公開文字 artifact') {
+        voice05Summary = ' · VOICE-05=DEFERRED(no-scannable-artifact)'
+      } else {
+        console.error(`VOICE-05 BRIEF SCAN ERROR: ${error.message}`)
+        process.exit(2)
+      }
+    }
+  }
+  console.log(`PASS: EP${episode} audience brief preflight${voice05Summary}`)
   console.log(`  brief_sha256=${sha256File(briefPath)}`)
-  console.log('  NOTE: 只證 schema／canonical 指紋／必填欄位完整，不是文案品質判定。')
+  console.log('  NOTE: VOICE-05 只回報 current candidate 數；命中不判紅，也不代表語意裁決。')
   process.exit(0)
 }
 
@@ -184,4 +309,7 @@ if (!handoff.ok) {
 
 console.log(`PASS: EP${episode} audience/tone receipt integrity`)
 console.log(`  outputs=${handoff.detectedOutputs.join(',')} · review_gates=${handoff.requiredIds.join(',')}`)
+if (handoff.voice05CandidateCount !== undefined) {
+  console.log(`  voice05_candidates=${handoff.voice05CandidateCount}`)
+}
 console.log('  NOTE: 此 PASS 證明 brief／成品 hash／雙 reviewer／逐項 anchor 完整；不代表機器判定文案自然。')

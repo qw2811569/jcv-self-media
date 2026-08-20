@@ -17,6 +17,8 @@ import { mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, writeFileSy
 import { tmpdir } from 'node:os'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { existsSync } from 'node:fs'
+import { createHash } from 'node:crypto'
 import { spawnSync } from 'node:child_process'
 import test, { after } from 'node:test'
 
@@ -80,13 +82,14 @@ function createCase(name, {
   includeSectorBoard,
   includeReturnBasisConfig = true,
   returnBasisConfig = { scan: 'stub.json', footer: 'stub' },
+  epArg = 'ep39',
   omitStubs = [],
   failingStubs = [],
   omitCapabilities = [],
 }) {
   const podcastDir = path.join(scratch, name, 'podcast')
   const isolatedTools = path.join(podcastDir, 'tools')
-  const episodeDir = path.join(podcastDir, 'ep39')
+  const episodeDir = path.join(podcastDir, epArg)
   mkdirSync(isolatedTools, { recursive: true })
   mkdirSync(episodeDir, { recursive: true })
 
@@ -113,9 +116,40 @@ function createCase(name, {
   )
   writeFileSync(
     path.join(podcastDir, 'episode-registry.json'),
-    readFileSync(path.join(toolsDir, '..', 'episode-registry.json'), 'utf8'),
+    // 合成 registry，**不複製真檔**。複製真檔會讓 fixture 綁在 live 狀態上：
+    // 2026-08-20 ep46 的 slot_type 從 wed 改回 fri（它本來就是週五集），
+    // 這支測試立刻紅——紅的理由跟它要驗的東西完全無關。
+    // runWedCase 固定用 --slot wed，所以測試用 registry 就宣告它是 wed。
+    JSON.stringify(
+      {
+        schema_version: 1,
+        active_episode: epArg,
+        episodes: {
+          [epArg]: {
+            episode: Number(epArg.replace(/\D/gu, '')),
+            air_date: '2026-01-07', // 2026-01-07 是週三，要跟 weekday 對得上（gate 會自己重算）
+            weekday: 'wed',
+            slot_type: 'wed',
+            previous_published_episode: `ep${Number(epArg.replace(/\D/gu, '')) - 1}`,
+            status: 'in_production',
+            exception: null,
+          },
+        },
+      },
+      null,
+      2,
+    ),
   )
-  for (const [script] of EXPECTED_WED_INVOCATIONS) {
+    const stubScripts = new Set(EXPECTED_WED_INVOCATIONS.map(([script]) => script))
+  if (Number(epArg.replace(/\D/gu, '')) >= 42) stubScripts.add('check-holdings-signoff.mjs')
+  // producer 收據要求 weeklyScorecard 的 .html 存在；.html 一存在，check-all 就認定這集有卡，
+  // 連帶把卡面三關拉進來。那三關不是這支測試要驗的東西，一併 stub。
+  if (Number(epArg.replace(/\D/gu, '')) >= 44) {
+    for (const script of ['check-card-qa.mjs', 'check-visual-signoff.mjs', 'check-card-process.mjs', 'check-card-source-alignment.mjs']) {
+      stubScripts.add(script)
+    }
+  }
+  for (const script of stubScripts) {
     if (omitStubs.includes(script)) continue
     writeFileSync(path.join(isolatedTools, script), stubSource(script, {
       fail: failingStubs.includes(script),
@@ -141,16 +175,77 @@ function createCase(name, {
   if (includeMarketPack) writeFileSync(path.join(episodeDir, 'market-pack.json'), '{}')
   if (includeSectorBoard) writeFileSync(path.join(episodeDir, 'sector-board.json'), '{}')
 
+  // EP44 起 check-all 會驗 producer 收據（check-all.mjs 的 receiptSince=44）。
+  // fixture 用 ep46／ep47 這種真集號時就會走進那一關，所以要備一份合成收據；
+  // 它綁 runner sha 與 contract sha，兩者都從 isolated tools 與合成 registry 現算。
+  if (Number(epArg.replace(/\D/gu, '')) >= 44) {
+    // 收據綁 runner sha，verifier 會去 isolated tools 下重算——所以 runner 本體要在那裡。
+    writeFileSync(
+      path.join(isolatedTools, 'run-slot.mjs'),
+      readFileSync(path.join(toolsDir, 'run-slot.mjs'), 'utf8'),
+    )
+    // receipt 宣告 canonical，verifier 會逐 pattern 找實檔並重算 sha——所以要真的放檔。
+    const producerArtifacts = JSON.parse(
+      readFileSync(path.join(isolatedTools, 'episode-types.json'), 'utf8'),
+    ).types.wed.producer_artifacts
+    const epNum = String(Number(epArg.replace(/\D/gu, '')))
+    for (const artifact of producerArtifacts) {
+      for (const pattern of artifact.canonical_files) {
+        const name = pattern.replaceAll('{episode}', epNum).replaceAll('*', 'fixture')
+        // 收據要求每個 canonical pattern 都有實檔（含 .jpg）。圖檔一存在，
+        // check-all 就認定這集有卡——上面已把卡面三關 stub 掉，這裡只要 bytes 存在即可。
+        const target = path.join(episodeDir, name)
+        if (!existsSync(target)) writeFileSync(target, name.endsWith('.json') ? '{}' : 'fixture\n')  // 圖檔內容不被讀，只驗存在與 sha
+      }
+    }
+    const shaOf = (f) => createHash('sha256').update(readFileSync(f)).digest('hex')
+    writeFileSync(
+      path.join(episodeDir, 'production-run-receipt.json'),
+      JSON.stringify(
+        {
+          schema_version: 'production-run-receipt/v1',
+          episode: epArg,
+          slot_type: 'wed',
+          started_at: '2026-01-07T00:00:00.000Z',
+          completed_at: '2026-01-07T00:00:01.000Z',
+          node: { exec_path: process.execPath, version: process.version },
+          runner: { path: 'tools/run-slot.mjs', sha256: shaOf(path.join(isolatedTools, 'run-slot.mjs')) },
+          contract: {
+            episode_types_sha256: shaOf(path.join(isolatedTools, 'episode-types.json')),
+            episode_registry_sha256: shaOf(path.join(podcastDir, 'episode-registry.json')),
+          },
+          disposition: 'REVIEW_REQUIRED',
+          ran: [],
+          failures: [],
+          // artifacts 的 id 與順序必須與 episode-types 的 wed producer_artifacts exact equality。
+          artifacts: JSON.parse(readFileSync(path.join(isolatedTools, 'episode-types.json'), 'utf8'))
+            .types.wed.producer_artifacts.map((a) => ({
+              id: a.id,
+              state: 'canonical',
+              patterns: a.canonical_files,
+              files: a.canonical_files
+                .map((pattern) => pattern.replaceAll('{episode}', epNum).replaceAll('*', 'fixture'))
+                .filter((name) => existsSync(path.join(episodeDir, name)))
+                .map((name) => ({ path: `${epArg}/${name}`, sha256: shaOf(path.join(episodeDir, name)) })),
+            })),
+        },
+        null,
+        2,
+      ),
+    )
+  }
+
+
   const callLog = path.join(scratch, name, 'calls.jsonl')
   writeFileSync(callLog, '')
-  return { podcastDir, isolatedTools, callLog }
+  return { podcastDir, isolatedTools, callLog, epArg }
 }
 
-function runWedCase(name, options) {
-  const { podcastDir, isolatedTools, callLog } = createCase(name, options)
+function runWedCase(name, options, extraArgs = []) {
+  const { podcastDir, isolatedTools, callLog, epArg } = createCase(name, options)
   const result = spawnSync(
     process.execPath,
-    [path.join(isolatedTools, 'ep-deliverables.check-all.mjs'), 'ep39', '--assert-slot', 'wed'],
+    [path.join(isolatedTools, 'ep-deliverables.check-all.mjs'), epArg, '--slot', 'wed', ...extraArgs],
     {
       // 刻意從 podcastDir **外面**啟動。從裡面啟動的話，child 就算沒被 chdir 也會
       // 剛好在對的地方，production 的 `cwd: podcastDir` 被拿掉時測試不會紅。
@@ -185,6 +280,50 @@ test('三個 artifact 都在時全過，且逐項呼叫的工具與 argv 都對'
   assert.deepEqual(result.calls, EXPECTED_WED_INVOCATIONS)
   // 每一支 child 都必須在 podcastDir 下跑。相對路徑 argv（ep39/draft.md）全靠這個。
   assert.deepEqual(result.cwds, ['<POD>'])
+})
+
+test('EP46 與 EP47 都預設 Audience/Tone final handoff；錄音前必須明示 brief', () => {
+  for (const epArg of ['ep46', 'ep47']) {
+    const final = runWedCase(`${epArg}-default-handoff`, {
+      includeMarketPack: true,
+      includeSectorBoard: true,
+      epArg,
+    })
+    assert.equal(final.status, 0, final.all)
+    assert.deepEqual(
+      final.calls.find(([script]) => script === 'check-audience-tone.mjs'),
+      ['check-audience-tone.mjs', epArg, '--phase', 'handoff'],
+    )
+  }
+
+  const preRecord = runWedCase('ep47-explicit-brief', {
+    includeMarketPack: true,
+    includeSectorBoard: true,
+    epArg: 'ep47',
+  }, ['--audience-phase', 'brief'])
+  assert.equal(preRecord.status, 0, preRecord.all)
+  assert.deepEqual(
+    preRecord.calls.find(([script]) => script === 'check-audience-tone.mjs'),
+    ['check-audience-tone.mjs', 'ep47', '--phase', 'brief'],
+  )
+})
+
+test('aggregate 拒絕未知、缺值或非法 audience phase 參數', () => {
+  const cases = [
+    ['unknown', ['--unknown']],
+    ['missing', ['--audience-phase']],
+    ['invalid', ['--audience-phase', 'auto']],
+  ]
+  for (const [name, extraArgs] of cases) {
+    const result = runWedCase('invalid-args-' + name, {
+      includeMarketPack: true,
+      includeSectorBoard: true,
+      epArg: 'ep47',
+    }, extraArgs)
+    assert.equal(result.status, 2, result.all)
+    assert.match(result.all, /用法：.*--audience-phase brief\|handoff/)
+    assert.deepEqual(result.calls, [])
+  }
 })
 
 test('child gate 存在但執行失敗時要判紅，並把它的輸出帶出來', () => {

@@ -65,6 +65,12 @@ const EXPECTED_DAG_PRODUCERS = [
   'promote-draft.mjs',
 ]
 
+// 人工執行的 report-only 診斷工具。它不是 aggregate child，不得混進上面的
+// spawn exact-equality；但缺檔會讓 playbook 宣告的錄前可見性無法使用。
+const EXPECTED_OPERATOR_TOOLS = [
+  'audit-script-progression.mjs',
+]
+
 // 三種依賴，缺了的後果完全不同——混成一組會讓訊息騙人。全部都要進版控，
 // 但只有第一組是「缺了 import 當場 throw」。
 const DEPENDENCY_TIERS = [
@@ -73,6 +79,7 @@ const DEPENDENCY_TIERS = [
     'data/stock-names.json',       // 同上，:21
     'data/ordinary-share-rule.json', // lib/ordinary-share.mjs 在 import 時讀
     'tools/lib/audience-tone-contract.mjs',
+    'tools/lib/voice-05-contract.mjs',
     'tools/lib/card-qa-base.mjs',
     'tools/lib/market-fetch.mjs',
     'tools/lib/ordinary-share.mjs',
@@ -151,12 +158,18 @@ function assertShipped(rel, why) {
   }
 }
 
-test('check-all 呼叫的 19 支 child tool 全部進版控', () => {
+test('check-all 呼叫的 23 支 child tool 全部進版控', () => {
   for (const gate of EXPECTED_CHILD_GATES) {
     assertShipped(`tools/${gate}`, 'check-all 會 spawn 它，缺了那一關就永遠是「工具不存在」')
   }
   for (const producer of EXPECTED_DAG_PRODUCERS) {
     assertShipped(`tools/${producer}`, 'run-slot DAG 會 spawn 它，缺了那條線起不來')
+  }
+})
+
+test('report-only operator tool 全部進版控', () => {
+  for (const tool of EXPECTED_OPERATOR_TOOLS) {
+    assertShipped(`tools/${tool}`, 'playbook 提供人工診斷入口，缺了就沒有錄前 candidate report')
   }
 })
 
@@ -189,7 +202,7 @@ for (const [tier, files] of DEPENDENCY_TIERS) {
   })
 }
 
-test('19 支 child tool 語法正確，且每一個 import 目標都解析得到', () => {
+test('23 支 child tool 語法正確，且每一個 import 目標都解析得到', () => {
   // **絕對不能 import 它們。** 這些是 CLI，top-level 就會動作——第一版用
   // `await import()` 去試「載不載得起來」，結果 import `backup-raw.mjs` 時
   // 因為沒有 `--check` 進了真備份模式，跑了 rclone、把 78 個檔 38 MB 傳上雲端、
