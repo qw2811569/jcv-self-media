@@ -19,6 +19,7 @@
 //   node tools/check-market-pack.mjs ep42
 //   node tools/check-market-pack.mjs --pack <path>
 import fs from 'node:fs'
+import { strictPositive, describeValue } from './lib/strict-number.mjs'
 import path from 'node:path'
 import crypto from 'node:crypto'
 import { createRequire } from 'node:module'
@@ -93,6 +94,18 @@ const pendingValidation = [
 if (pack.validation?.overall === 'PASS' && pendingValidation.length) {
   E(`validation.overall=PASS，但 ${pendingValidation.join('、')} 仍是 pending-checker — ` +
     'collector 不得替尚未執行的 checker 自簽 PASS')
+}
+// 反向也要擋：舊版只在 `overall === 'PASS'` 時檢查，**完全沒有拒絕 'FAIL' 的分支**。
+// 而 collector 對 `--provisional` 寫的正是 `'FAIL'`（collect-market-pack.mjs），
+// promote-draft 只看 checker 的 exit code，於是一份自稱 FAIL 的 pack 可以被升格成 canonical
+// （稽核 #14、Qwen R1 三連實測：checker EXIT 0 PASS、FAIL 提及 0 次、promote 後 canonical overall=FAIL）。
+// 「FAIL 旗標實質裝飾品」——那句判語成立，所以這裡要真的讀它。
+if (pack.validation?.overall === 'FAIL') {
+  E(`validation.overall=FAIL — 這份 pack 自己宣告不合格（provisional／盤中資料），不得定案或升格為 canonical。` +
+    `${(pack.validation.errors ?? []).length ? `理由：${pack.validation.errors.join('；')}` : ''}`)
+}
+if (!['PASS', 'PENDING_CHECKER', 'ADJUDICATED', 'FAIL'].includes(String(pack.validation?.overall ?? ''))) {
+  E(`validation.overall「${pack.validation?.overall}」不是已定義的狀態（PASS／PENDING_CHECKER／ADJUDICATED／FAIL）`)
 }
 
 // ---- 2. 日期覆蓋 -----------------------------------------------------------
@@ -362,6 +375,14 @@ for (const [i, r] of rows.entries()) {
   if (r.index_basis !== 'price_index') E(`${tag}：index_basis 必須 price_index（MI_INDEX 同時有報酬指數，混用會讓聽眾手機上的點位對不上）`)
   if (!['all_twse_securities', 'tpex_listed_stocks'].includes(r.turnover_scope)) E(`${tag}：turnover_scope「${r.turnover_scope}」不合法`)
   if (!Number.isSafeInteger(r.turnover_ntd)) E(`${tag}：turnover_ntd 必須是 raw NTD 整數（億／仟元混用會差 1,000 倍）`)
+  // 交易日的成交值不可能是 0。collector 抓不到就寫 0（`turnover === null ? 0`／`(turnoverM ?? 0)`），
+  // 而 schema 的 `minimum: 0` 讓 0 完全合法、checker 又只驗 isSafeInteger——
+  // 於是「沒抓到」與「真的沒成交」在資料裡長得一模一樣（稽核 #12）。
+  // 法人三腿有「全 0 且標 published」的偵測，成交值一條都沒有；補上。
+  if (strictPositive(r.turnover_ntd) === null) {
+    E(`${tag}：turnover_ntd=${describeValue(r.turnover_ntd)} — 交易日成交值不可能 <= 0；` +
+      'collector 抓不到時請 fail-closed，不要寫 0 冒充「真的沒成交」')
+  }
 
   // 3. 廣度逐桶對帳（exact，容忍 0 檔 — ±5% 已由 R29 撤除）
   const b = r.breadth
@@ -372,12 +393,46 @@ for (const [i, r] of rows.entries()) {
     E(`${tag}：五桶加總 ${sum} ≠ universe_count ${b.universe_count}（差 ${sum - b.universe_count}）— ` +
       `EP36 事故就是拿了含權證/ETF 的全證券欄，5,597 vs 實際普通股 1,065`)
   }
-  if (b.limit_up > b.advancing) E(`${tag}：limit_up ${b.limit_up} > advancing ${b.advancing}`)
-  if (b.limit_down > b.declining) E(`${tag}：limit_down ${b.limit_down} > declining ${b.declining}`)
-  const unmatched = (b.unmatched_master_codes ?? []).length
-  const masterSize = b.universe_count + unmatched
-  if (masterSize > 0 && unmatched / masterSize > 0.005) {
-    C(`${tag}：master 未命中 ${unmatched}/${masterSize}（${(unmatched / masterSize * 100).toFixed(2)}%）超過 0.5% 上限`)
+  // 漲跌停與五桶必須同一個母體，否則 `scope: 'ordinary_share'` 這個標籤在說謊（稽核 #15）。
+  // TPEx 的漲跌停取自 highlight 表（含換股權利證書，891），五桶是 dailyQuotes 逐檔重算（889）。
+  // 不強制它們同源（重算漲跌停需要個股漲跌幅上下限，dailyQuotes 沒給），但**必須把差異標出來**，
+  // 且不同源時 limit_up ≤ advancing 這種不等式本來就失去意義，改成只警示不當成對帳。
+  const LIMIT_SCOPES = ['same_as_breadth', 'tpex_highlight_includes_conversion_certificates']
+  if (!LIMIT_SCOPES.includes(b.limit_scope)) {
+    E(`${tag}：breadth.limit_scope「${b.limit_scope ?? '（缺）'}」必須是 ${LIMIT_SCOPES.join('／')} ` +
+      '之一——漲跌停家數與五桶若不同母體，不得共用一個 scope 標籤')
+  } else if (b.limit_scope === 'same_as_breadth') {
+    if (b.limit_up > b.advancing) E(`${tag}：limit_up ${b.limit_up} > advancing ${b.advancing}`)
+    if (b.limit_down > b.declining) E(`${tag}：limit_down ${b.limit_down} > declining ${b.declining}`)
+  } else {
+    notes.push(`${tag}：limit_up/limit_down 母體為 ${b.limit_scope}，與五桶（${b.scope}）不同源 — 兩者不做不等式對帳`)
+    if (b.limit_up > b.universe_count || b.limit_down > b.universe_count) {
+      E(`${tag}：limit_up/limit_down 大於 universe_count，即使跨母體也不可能`)
+    }
+  }
+  // 母體對帳：舊版直接信 producer 自報的 `unmatched_master_codes`，而 producer 兩處都寫死 `[]`
+  // （collect-market-pack.mjs 的 TWSE 與 TPEx 分支），於是分子恆為 0、0.5% 上限恆真。
+  // schema 對這欄的描述是「逐碼列證」——契約要求列證，實作交白卷（稽核 #13）。
+  // 空陣列有兩種完全不同的意思：「真的逐碼比對過且全中」與「根本沒比對」。
+  // 所以要求 producer 明寫用了哪種方法；沒宣告就不接受那個 0。
+  const RECONCILE_METHODS = ['per_code_diff', 'recomputed_from_quotes', 'not_available']
+  const method = b.master_reconciliation_method
+  if (!RECONCILE_METHODS.includes(method)) {
+    E(`${tag}：breadth.master_reconciliation_method「${method ?? '（缺）'}」必須是 ${RECONCILE_METHODS.join('／')} ` +
+      '之一——空的 unmatched_master_codes 不能同時代表「比對過全中」與「沒比對」')
+  } else if (method === 'not_available') {
+    // 誠實的「做不到」：TWSE 只有聚合表，本來就列舉不出未命中碼。
+    // 那就不准宣稱 0.5% 對帳成立，只能記成未驗。
+    notes.push(`${tag}：master 對帳 not_available（官方只給聚合表，無法逐碼列證）— 0.5% 上限本列未驗`)
+    if ((b.unmatched_master_codes ?? []).length) {
+      E(`${tag}：master_reconciliation_method=not_available 卻列了 unmatched_master_codes`)
+    }
+  } else {
+    const unmatched = (b.unmatched_master_codes ?? []).length
+    const masterSize = b.universe_count + unmatched
+    if (masterSize > 0 && unmatched / masterSize > 0.005) {
+      C(`${tag}：master 未命中 ${unmatched}/${masterSize}（${(unmatched / masterSize * 100).toFixed(2)}%）超過 0.5% 上限`)
+    }
   }
 
   // 4. 法人 raw identity（exact，1 NTD）

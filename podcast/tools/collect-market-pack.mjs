@@ -318,6 +318,12 @@ async function collectTwse(iso) {
       advancing: up.value, declining: down.value, unchanged: flat.value,
       no_comparison: noComp.value, not_traded: notTraded.value,
       limit_up: up.paren, limit_down: down.paren,
+      // TWSE 的漲跌停與五桶同源（都出自 MI_INDEX 的漲跌家數統計），母體一致。
+      limit_scope: 'same_as_breadth',
+      // TWSE 這邊拿的是**聚合表**（漲跌家數統計），官方根本不給逐碼清單，
+      // 所以列不出未命中碼。舊版寫死 `[]`，checker 就把它當「逐碼比對過且全中」，
+      // 0.5% 母體對帳於是恆真（稽核 #13）。做不到就誠實標做不到。
+      master_reconciliation_method: 'not_available',
       unmatched_master_codes: [],
     },
     institutional_flows: flows,
@@ -458,6 +464,18 @@ async function collectTpex(iso) {
       advancing: up, declining: down, unchanged: flat,
       no_comparison: noComp, not_traded: notTraded,
       limit_up: g('漲停家數'), limit_down: g('跌停家數'),
+      // ⚠ 母體不一致，實話寫在資料裡（稽核 #15）：
+      // 五桶（advancing/declining/…）是從 dailyQuotes **逐檔重算**的普通股母體（889），
+      // 而 `漲停家數`／`跌停家數` 取自 highlight 表——官方註記寫「標的物：等價與鉅額成交之股票、
+      // **換股權利證書**」，母體是 891。同一個 `scope: 'ordinary_share'` 標籤下裝了兩個母體。
+      // 這一段的註解（見上方 :339-345）自己就解釋過為什麼廣度要改用 dailyQuotes，
+      // 下一個 return 卻從含權利證書的表取漲跌停。重算漲跌停需要個股漲跌幅上下限，
+      // dailyQuotes 沒直接給，所以這裡不假裝算得出來——改成把真實母體標出來，
+      // 讓 checker 與下游知道這兩欄不是 ordinary_share。
+      limit_scope: 'tpex_highlight_includes_conversion_certificates',
+      // TPEx 五桶是逐檔重算，所以「未命中碼」有意義；但重算迴圈目前把被排除的代碼丟掉沒收集，
+      // 還無法逐碼列證 → 先誠實標重算法。
+      master_reconciliation_method: 'recomputed_from_quotes',
       unmatched_master_codes: [],
     },
     institutional_flows: flows,
