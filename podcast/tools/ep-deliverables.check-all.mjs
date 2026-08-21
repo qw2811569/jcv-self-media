@@ -496,6 +496,29 @@ if (fs.existsSync(snapPath)) {
   publishNote = snap.published_at
     ? `已蓋章 ${snap.published_at}（版本 ${snap.published_versions?.length ?? 1}）`
     : '⚠ 尚未蓋章：卡若已發佈，跑 tools/mark-published.mjs 啟動 append-only 保護'
+
+  // 「沒蓋章」≠「沒發布」。2026-08-21：Claude／Codex／Qwen 三方都拿
+  // published_at=null 與 published_urls=[] 當作「EP46 沒發布過」的證據，
+  // 據此推出「EP48 不是真的開獎」。實查 Apple：EP46 2026-08-14 就上架，早於觀察窗。
+  // 空欄位是沒回填，不是事實——跟拿空字串當 0 是同一個錯。
+  // 所以這裡主動去讀對外管道清單，把真相貼在旁邊，不讓下一個人再推論一次。
+  if (!snap.published_at) {
+    const channelsPath = path.join(podcastDir, 'publication-channels.json')
+    if (fs.existsSync(channelsPath)) {
+      try {
+        const channels = JSON.parse(fs.readFileSync(channelsPath, 'utf8'))
+        const ep = channels.episodes?.[epArg]
+        const urls = Object.values(ep?.cards ?? {}).map((c) => c.instagram_url).filter(Boolean)
+        const bits = []
+        if (ep?.podcast_released_at) bits.push(`節目已於 ${ep.podcast_released_at} 上架`)
+        if (urls.length) bits.push(`卡已貼出：${urls.join('、')}`)
+        if (bits.length) {
+          publishNote += `\n     ⚠ 但 publication-channels.json 記載：${bits.join('；')}` +
+            '\n       → 這是「沒回填」不是「沒發布」。不得拿空欄位當「沒公開過」的證據。'
+        }
+      } catch { /* 清單壞掉不擋總 gate，發佈狀態本來就不是 FAIL 條件 */ }
+    }
+  }
 }
 
 console.log(`\n=== ${epArg.toUpperCase()} 出卡總 gate（slot=${slot}）===\n`)
