@@ -99,13 +99,13 @@
       "sources": [
         {
           "dataset": "TWSE TWTAUU",
-          "url": "https://www.twse.com.tw/exchangeReport/TWTAUU?startDate=20260101&endDate=20260821&response=json",
-          "raw_sha256": "1769ce71c9aa2ad54230bd4f62fdaf496809d2c6c49713c54687e866a516749b"
+          "url": "https://www.twse.com.tw/exchangeReport/TWTAUU?startDate=20250821&endDate=20260821&response=json",
+          "raw_sha256": "305f2cc6a335aaffe99e7c7bee873f0d662e613ba27adb453de97b122e36c085"
         },
         {
           "dataset": "TWSE TWTB8U",
-          "url": "https://www.twse.com.tw/exchangeReport/TWTB8U?startDate=20260101&endDate=20260821&response=json",
-          "raw_sha256": "adc11dbed02755e54cb4f449e698611924bca4efe26c865095409d004c447e21"
+          "url": "https://www.twse.com.tw/exchangeReport/TWTB8U?startDate=20250821&endDate=20260821&response=json",
+          "raw_sha256": "cc71790a149e867a6fa4573ea9bd33f284c87abb8c5c21bcd6b955ba1952ef11"
         },
         {
           "dataset": "TPEx tpex_spendi_history",

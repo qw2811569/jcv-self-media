@@ -10,6 +10,7 @@ import {
   checkStoredRevealScan,
   collectCorporateActions,
   deriveWindowsFromPinnedCalendar,
+  exclusionCoverageWindow,
   fetchPinned,
   parseTpexDay,
   parseTwseDay,
@@ -142,11 +143,11 @@ function makeInputs() {
       tpex_target_suspension_rows: 0,
       sources: [{
         dataset: 'TWSE TWTAUU',
-        url: 'https://www.twse.com.tw/exchangeReport/TWTAUU?startDate=20260101&endDate=20260821&response=json',
+        url: 'https://www.twse.com.tw/exchangeReport/TWTAUU?startDate=20250821&endDate=20260821&response=json',
         raw_sha256: SHA.exclusion,
       }, {
         dataset: 'TWSE TWTB8U',
-        url: 'https://www.twse.com.tw/exchangeReport/TWTB8U?startDate=20260101&endDate=20260821&response=json',
+        url: 'https://www.twse.com.tw/exchangeReport/TWTB8U?startDate=20250821&endDate=20260821&response=json',
         raw_sha256: SHA.exclusion,
       }, {
         dataset: 'TPEx tpex_spendi_history',
@@ -224,6 +225,17 @@ test('previousTradingSession 必須與 definition-lock.price_window.start_expect
   assert.throws(
     () => deriveWindowsFromPinnedCalendar(lock, makeCalendar()),
     /previousTradingSession.*2026-08-14.*start_expected=2026-08-13/,
+  )
+})
+
+test('exclusion positive-control 用滾動 12 個月，跨年週與閏日都不丟 price window 前段', () => {
+  assert.deepEqual(
+    exclusionCoverageWindow({ start: '2025-12-26', end: '2026-01-02' }),
+    { start: '2025-01-02', end: '2026-01-02' },
+  )
+  assert.deepEqual(
+    exclusionCoverageWindow({ start: '2024-02-23', end: '2024-02-29' }),
+    { start: '2023-02-28', end: '2024-02-29' },
   )
 })
 
@@ -527,13 +539,13 @@ test('official status：未知錯誤不得冒充休市／0 事件；只接受已
   assert.deepEqual(
     twseEventRows({
       stat: 'OK',
-      title: '115年01月01日 至 115年08月21日 股票減資恢復買賣參考價格',
-      strDate: '20260101',
+      title: '114年08月21日 至 115年08月21日 股票減資恢復買賣參考價格',
+      strDate: '20250821',
       endDate: '20260821',
       fields: ['恢復買賣日期', '股票代號'],
       data: [['115年01月12日', '1414']],
     }, 'TWSE TWTAUU', CODES, { start: '2026-08-14', end: '2026-08-21' }, {
-      responseWindow: { start: '2026-01-01', end: '2026-08-21' },
+      responseWindow: { start: '2025-08-21', end: '2026-08-21' },
       requireData: true,
     }),
     [],
@@ -543,27 +555,27 @@ test('official status：未知錯誤不得冒充休市／0 事件；只接受已
     () => twseEventRows({ stat: '很抱歉，沒有符合條件的資料!' }, 'TWSE TWTB8U', CODES, {
       start: '2026-08-14', end: '2026-08-21',
     }, {
-      responseWindow: { start: '2026-01-01', end: '2026-08-21' },
+      responseWindow: { start: '2025-08-21', end: '2026-08-21' },
       requireData: true,
     }),
     /coverage probe 不得以 generic NO_DATA/,
     'TWTB8U 不得被跨請求共用的 generic body 頂掉',
   )
   const coverageOptions = {
-    responseWindow: { start: '2026-01-01', end: '2026-08-21' },
+    responseWindow: { start: '2025-08-21', end: '2026-08-21' },
     requireData: true,
   }
   const twseCoverageFixtures = [{
     dataset: 'TWSE TWTAUU',
     response: {
-      stat: 'OK', title: '股票減資恢復買賣參考價格', strDate: '20260101', endDate: '20260821',
+      stat: 'OK', title: '股票減資恢復買賣參考價格', strDate: '20250821', endDate: '20260821',
       fields: ['恢復買賣日期', '股票代號'],
     },
   }, {
     dataset: 'TWSE TWTB8U',
     response: {
       stat: 'OK', title: '變更股票面額恢復買賣參考價格',
-      params: { action: 'TWTB8U', startDate: '20260101', endDate: '20260821', response: 'json' },
+      params: { action: 'TWTB8U', startDate: '20250821', endDate: '20260821', response: 'json' },
       fields: ['恢復買賣日期', '股票代號'],
     },
   }]
@@ -571,7 +583,7 @@ test('official status：未知錯誤不得冒充休市／0 事件；只接受已
     { row: [], error: /欄數必須 exact/ },
     { row: [null, null], error: /股票代號不合法/ },
     { row: ['garbage', '9999'], error: /恢復買賣日期無法解析/ },
-    { row: ['114年12月31日', '1414'], error: /不在 coverage/ },
+    { row: ['114年08月20日', '1414'], error: /不在 coverage/ },
   ]
   for (const { dataset, response } of twseCoverageFixtures) {
     for (const { row, error } of malformedCoverageRows) {

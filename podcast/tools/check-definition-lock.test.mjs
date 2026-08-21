@@ -20,6 +20,15 @@ function fixture(ep = 'ep46', alsoCopy = ['ep44']) {
     path.join(toolsDir, 'check-definition-lock.mjs'),
     path.join(root, 'podcast/tools/check-definition-lock.mjs'),
   )
+  fs.mkdirSync(path.join(root, 'podcast/tools/lib'), { recursive: true })
+  fs.copyFileSync(
+    path.join(toolsDir, 'lib/episode-contract.mjs'),
+    path.join(root, 'podcast/tools/lib/episode-contract.mjs'),
+  )
+  fs.copyFileSync(
+    path.join(toolsDir, 'episode-types.json'),
+    path.join(root, 'podcast/tools/episode-types.json'),
+  )
   fs.copyFileSync(
     path.join(podcastDir, 'episode-registry.json'),
     path.join(root, 'podcast/episode-registry.json'),
@@ -95,5 +104,42 @@ test('EP48 Friday 的 price_window.start_expected 必須是真實西元日期', 
     assert.match(result.stderr, /start_expected 必須是有效 YYYY-MM-DD/)
   } finally {
     fs.rmSync(fx.root, { recursive: true, force: true })
+  }
+})
+
+test('EP48 price_window 與 registry authority 同時被刪／改也必須 fail-closed', () => {
+  const attacks = [{
+    name: 'slot_type 改成 wed',
+    mutateRegistry: (registry) => { registry.episodes.ep48.slot_type = 'wed' },
+  }, {
+    name: '刪 registry entry',
+    mutateRegistry: (registry) => { delete registry.episodes.ep48 },
+  }, {
+    name: '刪整份 registry',
+    removeRegistry: true,
+  }]
+  for (const attack of attacks) {
+    const fx = fixture('ep48', ['ep46'])
+    try {
+      const lockPath = path.join(fx.podcastDir, 'ep48/definition-lock.json')
+      const lock = JSON.parse(fs.readFileSync(lockPath, 'utf8'))
+      delete lock.price_window
+      fs.writeFileSync(lockPath, `${JSON.stringify(lock, null, 2)}\n`)
+
+      const registryPath = path.join(fx.podcastDir, 'episode-registry.json')
+      if (attack.removeRegistry) {
+        fs.unlinkSync(registryPath)
+      } else {
+        const registry = JSON.parse(fs.readFileSync(registryPath, 'utf8'))
+        attack.mutateRegistry(registry)
+        fs.writeFileSync(registryPath, `${JSON.stringify(registry, null, 2)}\n`)
+      }
+
+      const result = run(fx)
+      assert.equal(result.status, 1, `${attack.name}\n${result.stdout}\n${result.stderr}`)
+      assert.match(result.stderr, /episode registry contract 不合法/)
+    } finally {
+      fs.rmSync(fx.root, { recursive: true, force: true })
+    }
   }
 })

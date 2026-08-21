@@ -66,6 +66,23 @@ function addCalendarDays(value, delta) {
   return parsed.toISOString().slice(0, 10)
 }
 
+function previousCalendarYearDate(value) {
+  const parsed = parseIsoDate(value, '滾動年度日期')
+  const originalMonth = parsed.getUTCMonth()
+  parsed.setUTCFullYear(parsed.getUTCFullYear() - 1)
+  // 2/29 往前一年沒有同日；用該月最後一天（2/28），不讓 Date 自動滾到 3/1。
+  if (parsed.getUTCMonth() !== originalMonth) parsed.setUTCDate(0)
+  return parsed.toISOString().slice(0, 10)
+}
+
+export function exclusionCoverageWindow(priceWindow) {
+  parseIsoDate(priceWindow.start, '排除事件 price start')
+  parseIsoDate(priceWindow.end, '排除事件 price end')
+  const window = { start: previousCalendarYearDate(priceWindow.end), end: priceWindow.end }
+  if (window.start > priceWindow.start) fail('排除事件滾動年度窗未覆蓋 price_window.start')
+  return window
+}
+
 function dateLabel(value) {
   const parsed = parseIsoDate(value, '日期標籤')
   return `${value}(${WEEKDAYS[parsed.getUTCDay()]})`
@@ -743,10 +760,10 @@ export function tpexSuspensionRows(json, codes, priceWindow) {
 
 async function collectExclusionChecks({ priceWindow, codes, fetcher }) {
   // 窄窗無事件時 TWSE 只回通用 {stat}，body 本身無法綁定請求範圍。
-  // 因此減資／面額變更改抓當年 YTD positive-control window，要求官方
+  // 因此減資／面額變更改抓滾動 12 個月 positive-control window，要求官方
   // 回 OK+至少一列，再在本機只過濾 priceWindow 與目標 codes。
-  const coverageWindow = { start: `${priceWindow.end.slice(0, 4)}-01-01`, end: priceWindow.end }
-  parseIsoDate(coverageWindow.start, 'corporate action exclusion coverage start')
+  // 不用當年 YTD：年初在第一筆事件前本來就是 0 列，會把合法 Friday 產線鎖死。
+  const coverageWindow = exclusionCoverageWindow(priceWindow)
   const startYmd = ymd(coverageWindow.start)
   const endYmd = ymd(priceWindow.end)
   const descriptors = [
@@ -1023,7 +1040,7 @@ function actionsFromPinnedRaw(doc, codes, priceWindow, podcastDir) {
 
 function verifyExclusionRaw(doc, codes, priceWindow, podcastDir) {
   const sourceByDataset = new Map(doc.meta.corporate_action_exclusion_checks.sources.map((source) => [source.dataset, source]))
-  const coverageWindow = { start: `${priceWindow.end.slice(0, 4)}-01-01`, end: priceWindow.end }
+  const coverageWindow = exclusionCoverageWindow(priceWindow)
   const options = { responseWindow: coverageWindow, requireData: true }
   const reduction = twseEventRows(
     readPinnedRaw(podcastDir, sourceByDataset.get('TWSE TWTAUU').raw_sha256, 'TWSE TWTAUU'),
@@ -1530,7 +1547,7 @@ export function validateRevealScanContract(doc, lock, { podcastDir = null } = {}
     if (
       source.dataset.startsWith('TWSE ')
       && (
-        parsed.searchParams.get('startDate') !== ymd(`${priceWindow.end.slice(0, 4)}-01-01`)
+        parsed.searchParams.get('startDate') !== ymd(exclusionCoverageWindow(priceWindow).start)
         || parsed.searchParams.get('endDate') !== ymd(priceWindow.end)
         || parsed.searchParams.get('response') !== 'json'
       )

@@ -10,6 +10,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import crypto from 'node:crypto'
+import { loadEpisodeContract } from './lib/episode-contract.mjs'
 
 const epArg = process.argv[2]
 if (!epArg) {
@@ -31,10 +32,17 @@ const isIsoDate = (value) => {
   const parsed = new Date(`${value}T00:00:00Z`)
   return !Number.isNaN(parsed.valueOf()) && parsed.toISOString().slice(0, 10) === value
 }
-const registryPath = path.join(podcastDir, 'episode-registry.json')
-const registryEntry = fs.existsSync(registryPath)
-  ? JSON.parse(fs.readFileSync(registryPath, 'utf8')).episodes?.[epArg]
-  : null
+const WEEKDAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
+const dateLabel = (value) => {
+  const parsed = new Date(`${value}T00:00:00Z`)
+  return `${value}(${WEEKDAYS[parsed.getUTCDay()]})`
+}
+let episodeContract = null
+try {
+  episodeContract = loadEpisodeContract({ podcastDir, episodeArg: epArg })
+} catch (error) {
+  errors.push(`episode registry contract 不合法：${error.message}`)
+}
 
 const REQUIRED = {
   scoring_population: '本集計分母體是誰（要指到上集哪張卡的哪個 role）',
@@ -52,7 +60,7 @@ for (const [k, desc] of Object.entries(REQUIRED)) {
 // EP48 起的 Friday reveal producer 必須有 typed price window。適用性來自
 // canonical registry/slot，不能掛在 price_window 本身：否則刪掉宣告就會
 // 讓 scan/daily checker 靜默降級成 legacy。
-const requiresPriceWindow = registryEntry?.slot_type === 'fri' && Number(registryEntry.episode) >= 48
+const requiresPriceWindow = episodeContract?.slotType === 'fri' && episodeContract.episode >= 48
 if (requiresPriceWindow) {
   const price = lock.price_window
   if (!price || typeof price !== 'object' || Array.isArray(price)) {
@@ -130,7 +138,8 @@ if (src) {
 if (lock.evaluation_window) {
   const { start, end } = lock.evaluation_window
   if (!start || !end) errors.push('evaluation_window 需同時有 start 與 end')
-  else if (new Date(start) >= new Date(end)) errors.push(`evaluation_window 起訖顛倒：${start} → ${end}`)
+  else if (!isIsoDate(start) || !isIsoDate(end)) errors.push('evaluation_window start/end 必須是有效 YYYY-MM-DD')
+  else if (start >= end) errors.push(`evaluation_window 起訖顛倒：${start} → ${end}`)
 }
 
 if (errors.length) {
@@ -142,4 +151,4 @@ if (errors.length) {
 console.log(`PASS: ${epArg.toUpperCase()} 定義已鎖`)
 console.log(`  母體＝${lock.scoring_population.source_episode} ${lock.scoring_population.codes.length} 檔：${lock.scoring_population.codes.join('、')}`)
 console.log(`  口播加點：${lock.broadcast_addition_policy}｜卡③計分：${lock.card03_is_forecast_role}`)
-console.log(`  觀察窗：${lock.evaluation_window.start} → ${lock.evaluation_window.end}`)
+console.log(`  觀察窗：${dateLabel(lock.evaluation_window.start)} → ${dateLabel(lock.evaluation_window.end)}`)
