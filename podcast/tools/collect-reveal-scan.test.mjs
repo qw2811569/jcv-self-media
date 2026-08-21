@@ -237,6 +237,11 @@ test('exclusion positive-control 用滾動 12 個月，跨年週與閏日都不�
     exclusionCoverageWindow({ start: '2024-02-23', end: '2024-02-29' }),
     { start: '2023-02-28', end: '2024-02-29' },
   )
+  assert.throws(
+    () => exclusionCoverageWindow({ start: '2024-01-01', end: '2026-01-02' }),
+    /未覆蓋 price_window\.start/,
+    'price window 超過一年時不能默默丟掉前段',
+  )
 })
 
 test('previousTradingSession 有多個完整候選時必須取 observation start 前最後一個', () => {
@@ -546,7 +551,7 @@ test('official status：未知錯誤不得冒充休市／0 事件；只接受已
       data: [['115年01月12日', '1414']],
     }, 'TWSE TWTAUU', CODES, { start: '2026-08-14', end: '2026-08-21' }, {
       responseWindow: { start: '2025-08-21', end: '2026-08-21' },
-      requireData: true,
+      requireBindableBody: true,
     }),
     [],
     'TWTAUU 真官方 strDate/endDate shape 要能通過 positive-control 驗證',
@@ -556,14 +561,15 @@ test('official status：未知錯誤不得冒充休市／0 事件；只接受已
       start: '2026-08-14', end: '2026-08-21',
     }, {
       responseWindow: { start: '2025-08-21', end: '2026-08-21' },
-      requireData: true,
+      requireBindableBody: true,
     }),
     /coverage probe 不得以 generic NO_DATA/,
     'TWTB8U 不得被跨請求共用的 generic body 頂掉',
   )
   const coverageOptions = {
     responseWindow: { start: '2025-08-21', end: '2026-08-21' },
-    requireData: true,
+    requireBindableBody: true,
+    requireData: false,
   }
   const twseCoverageFixtures = [{
     dataset: 'TWSE TWTAUU',
@@ -581,6 +587,7 @@ test('official status：未知錯誤不得冒充休市／0 事件；只接受已
   }]
   const malformedCoverageRows = [
     { row: [], error: /欄數必須 exact/ },
+    { row: ['115年01月12日', '1414', '多餘欄'], error: /欄數必須 exact/ },
     { row: [null, null], error: /股票代號不合法/ },
     { row: ['garbage', '9999'], error: /恢復買賣日期無法解析/ },
     { row: ['114年08月20日', '1414'], error: /不在 coverage/ },
@@ -596,6 +603,19 @@ test('official status：未知錯誤不得冒充休市／0 事件；只接受已
       )
     }
   }
+  assert.deepEqual(
+    twseEventRows({
+      stat: 'OK', title: '變更股票面額恢復買賣參考價格',
+      params: { action: 'TWTB8U', startDate: '20230712', endDate: '20240712', response: 'json' },
+      fields: ['恢復買賣日期', '股票代號'], data: [],
+    }, 'TWSE TWTB8U', CODES, { start: '2024-07-11', end: '2024-07-12' }, {
+      responseWindow: { start: '2023-07-12', end: '2024-07-12' },
+      requireBindableBody: true,
+      requireData: false,
+    }),
+    [],
+    '官方可綁定的 TWTB8U 空表就是 0 事件，不得因稀疏資料鎖死 producer',
+  )
   assert.throws(
     () => tpexSuspensionRows([{
       ExRrightsExDividendDate: '1150812',

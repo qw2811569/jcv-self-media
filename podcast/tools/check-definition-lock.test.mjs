@@ -143,3 +143,31 @@ test('EP48 price_window 與 registry authority 同時被刪／改也必須 fail-
     }
   }
 })
+
+test('EP48 registry 改 slot 並補合法 exception 仍不能關掉 typed price_window', () => {
+  const fx = fixture('ep48', ['ep46'])
+  try {
+    const lockPath = path.join(fx.podcastDir, 'ep48/definition-lock.json')
+    const lock = JSON.parse(fs.readFileSync(lockPath, 'utf8'))
+    delete lock.price_window
+    fs.writeFileSync(lockPath, `${JSON.stringify(lock, null, 2)}\n`)
+
+    const registryPath = path.join(fx.podcastDir, 'episode-registry.json')
+    const registry = JSON.parse(fs.readFileSync(registryPath, 'utf8'))
+    registry.episodes.ep48.slot_type = 'wed'
+    registry.episodes.ep48.exception = {
+      reason: 'hostile fixture：驗證 slot 自述不能關掉 EP48 typed reveal hard wall',
+      original_slot: 'fri-2026-08-21',
+      replaces: 'wed-2026-08-21',
+      counts_as_episode: true,
+      next_normal_slot: 'fri-2026-08-28',
+    }
+    fs.writeFileSync(registryPath, `${JSON.stringify(registry, null, 2)}\n`)
+
+    const result = run(fx)
+    assert.equal(result.status, 1, result.stdout)
+    assert.match(result.stderr, /price_window 缺.*不得刪宣告降級/)
+  } finally {
+    fs.rmSync(fx.root, { recursive: true, force: true })
+  }
+})

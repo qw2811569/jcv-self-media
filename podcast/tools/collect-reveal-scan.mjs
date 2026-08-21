@@ -35,7 +35,7 @@ const PINNED_FETCH_ATTEMPTS = 3
 const PINNED_FETCH_BACKOFF_MS = [500, 1_500]
 const BENCHMARK_NAME = '發行量加權股價報酬指數'
 const TWSE_NO_DATA_STATUS = '很抱歉，沒有符合條件的資料!'
-const SOURCE_POLICY = '上市收盤走 TWSE MI_INDEX、上櫃走 TPEx dailyQuotes。除權息走 TWSE TWT49U/TWT49UDetail 與 TPEx tpex_exright_prepost；另以 TWSE TWTAUU/TWTB8U、TPEx tpex_spendi_history 擋未涵蓋的減資、面額變更與停復牌事件。全程官方源，沒有把 raw 冒充 total return。'
+const SOURCE_POLICY = '上市收盤走 TWSE MI_INDEX、上櫃走 TPEx dailyQuotes。除權息走 TWSE TWT49U/TWT49UDetail 與 TPEx tpex_exright_prepost；另以 TWSE TWTAUU/TWTB8U、TPEx tpex_spendi_history 的 force-refresh 可綁定回應逐列檢查母體窗內事件，不主張官方發布延遲不存在。全程官方源，沒有把 raw 冒充 total return。'
 
 export class RevealScanError extends Error {
   constructor(message) {
@@ -673,14 +673,15 @@ export function twseEventRows(
   dataset,
   codes,
   priceWindow,
-  { responseWindow = priceWindow, requireData = false } = {},
+  { responseWindow = priceWindow, requireBindableBody = false, requireData = false } = {},
 ) {
   const status = twseResponseStatus(json, dataset, { allowNoData: true })
   if (status === 'NO_DATA') {
     if (JSON.stringify(Object.keys(json).sort()) !== JSON.stringify(['stat'])) {
       fail(`${dataset} stat=NO_DATA body 不是官方 exact generic shape`)
     }
-    if (requireData) fail(`${dataset} coverage probe 不得以 generic NO_DATA 充當 0 事件`)
+    if (requireBindableBody) fail(`${dataset} coverage probe 不得以 generic NO_DATA 充當可綁定回應`)
+    if (requireData) fail(`${dataset} coverage probe 必須至少有一列官方事件`)
     return []
   }
   const action = dataset === 'TWSE TWTAUU' ? 'TWTAUU' : dataset === 'TWSE TWTB8U' ? 'TWTB8U' : null
@@ -761,7 +762,8 @@ export function tpexSuspensionRows(json, codes, priceWindow) {
 async function collectExclusionChecks({ priceWindow, codes, fetcher }) {
   // 窄窗無事件時 TWSE 只回通用 {stat}，body 本身無法綁定請求範圍。
   // 因此減資／面額變更改抓滾動 12 個月 positive-control window，要求官方
-  // 回 OK+至少一列，再在本機只過濾 priceWindow 與目標 codes。
+  // 回可綁定日期／action 的 OK body，再在本機只過濾 priceWindow 與目標 codes。
+  // 稀疏 endpoint 合法的空 data 仍代表這個已綁定範圍是 0 事件。
   // 不用當年 YTD：年初在第一筆事件前本來就是 0 列，會把合法 Friday 產線鎖死。
   const coverageWindow = exclusionCoverageWindow(priceWindow)
   const startYmd = ymd(coverageWindow.start)
@@ -790,7 +792,7 @@ async function collectExclusionChecks({ priceWindow, codes, fetcher }) {
     responses[descriptor.key] = response.json
     sources.push({ dataset: descriptor.dataset, url: descriptor.url, raw_sha256: response.raw_sha256 })
   }
-  const options = { responseWindow: coverageWindow, requireData: true }
+  const options = { responseWindow: coverageWindow, requireBindableBody: true, requireData: false }
   const reductionRows = twseEventRows(responses.twseReduction, 'TWSE TWTAUU', codes, priceWindow, options)
   const parRows = twseEventRows(responses.twsePar, 'TWSE TWTB8U', codes, priceWindow, options)
   const suspensionRows = tpexSuspensionRows(responses.tpexSuspension, codes, priceWindow)
@@ -1041,7 +1043,7 @@ function actionsFromPinnedRaw(doc, codes, priceWindow, podcastDir) {
 function verifyExclusionRaw(doc, codes, priceWindow, podcastDir) {
   const sourceByDataset = new Map(doc.meta.corporate_action_exclusion_checks.sources.map((source) => [source.dataset, source]))
   const coverageWindow = exclusionCoverageWindow(priceWindow)
-  const options = { responseWindow: coverageWindow, requireData: true }
+  const options = { responseWindow: coverageWindow, requireBindableBody: true, requireData: false }
   const reduction = twseEventRows(
     readPinnedRaw(podcastDir, sourceByDataset.get('TWSE TWTAUU').raw_sha256, 'TWSE TWTAUU'),
     'TWSE TWTAUU', codes, priceWindow, options,

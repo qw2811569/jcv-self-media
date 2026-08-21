@@ -60,7 +60,9 @@ for (const [k, desc] of Object.entries(REQUIRED)) {
 // EP48 起的 Friday reveal producer 必須有 typed price window。適用性來自
 // canonical registry/slot，不能掛在 price_window 本身：否則刪掉宣告就會
 // 讓 scan/daily checker 靜默降級成 legacy。
-const requiresPriceWindow = episodeContract?.slotType === 'fri' && episodeContract.episode >= 48
+// scan/daily hard wall 自 EP48 起也綁不可刪的 argv 集號；這裡保持同一適用性，
+// 不能靠改 registry slot 再補 exception 把 typed price_window 關掉。
+const requiresPriceWindow = episodeContract?.episode >= 48
 if (requiresPriceWindow) {
   const price = lock.price_window
   if (!price || typeof price !== 'object' || Array.isArray(price)) {
