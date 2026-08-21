@@ -348,9 +348,16 @@ const invalidationVerdict = (inv, callId) => {
 }
 
 // 回傳 { state, verdict, trace[] }。state==='unknown' 的呼叫端必須走 data_pending。
+
 const evaluateInvalidation = (sourceCall, code, callId) => {
   const inv = (sourceCall.overrides || {}).invalidation
   if (!inv) return { state: 'absent', trace: ['invalidation: 本檔契約沒有 invalidation 原子'] }
+  if (invalidationVoid && (voidedCalls.size === 0 || voidedCalls.has(callId))) {
+    return {
+      state: 'voided',
+      trace: [`invalidation: 已由 ${invalidationVoid.source_episode} 的 owner 裁定作廢（${invalidationVoid.decided_at}）——${invalidationVoid.reason}`],
+    }
+  }
   // 官方交易日數是 reducer 的分母，缺它就沒有「窗內少抓了幾天」這個概念。
   // 舊版 fallback 成實際抓到的天數 → 少抓＝沒少抓，kill-switch 靜默失效。
   if (strictPositiveInt(officialDays) === null) {
@@ -392,6 +399,30 @@ const sourceSnaps = sourceContracts.profile_snapshots || {}
 const targetSnaps = targetContracts.profile_snapshots || {}
 const adjudication = targetContracts.post_result_adjudication || null
 const adjudicationSnaps = adjudication?.profile_snapshots || {}
+
+// target 端可以明文作廢 source 的整批失效線。
+// 為什麼需要這條路：EP46 那八條線是 agent 依 checklist「必填 invalidation」自動編出來的，
+// 主持人本人的判斷基準是「跟大盤走勢對比」（＝threshold 的超額報酬），
+// 而且那八個數字**沒有任何一個出現在公開卡、口播稿、逐字稿或上架文案**（逐條 grep 全 0）。
+// 作廢不動到任何對外承諾，但**必須寫下來並揭露**，不能靜默不算。
+const invalidationVoid = adjudication?.invalidation_void || null
+if (invalidationVoid) {
+  for (const field of ['source_episode', 'decided_at', 'authority', 'reason']) {
+    if (!invalidationVoid[field]) {
+      console.error(`❌ post_result_adjudication.invalidation_void 缺 ${field}`)
+      process.exit(1)
+    }
+  }
+  if (invalidationVoid.authority !== 'owner') {
+    console.error('❌ invalidation_void.authority 必須是 owner——作廢整批失效線是主持人的裁決，不是 runner 的')
+    process.exit(1)
+  }
+  if (String(invalidationVoid.source_episode).toUpperCase() !== String(srcEp).toUpperCase()) {
+    console.error(`❌ invalidation_void.source_episode=${invalidationVoid.source_episode}，與 definition-lock 的 ${srcEp} 不符`)
+    process.exit(1)
+  }
+}
+const voidedCalls = new Set(invalidationVoid?.call_ids ?? [])
 
 if (adjudication && adjudication.source_episode !== String(srcEp).toUpperCase()) {
   console.error(`❌ post_result_adjudication.source_episode=${adjudication.source_episode}，與 definition-lock ${String(srcEp).toUpperCase()} 不符`)
@@ -620,6 +651,7 @@ for (const call of parent.calls || []) {
     ? evaluateInvalidation(sourceCall, code, call.call_id)
     : { state: 'skipped', trace: [`invalidation: ${sourceContractRel} 的 evaluation_order 沒有這一步`] }
   trace.push(...inv.trace)
+  if (inv.state === 'voided') trace.push('（本檔失效線已作廢，判定只走期末超額報酬）')
   if (inv.state === 'unknown') {
     // 「算不出來」不得當成「沒觸發」——那會讓 kill-switch 靜默失效。
     results.push({ call_id: call.call_id, code, name: call.name, quadrant: call.quadrant,

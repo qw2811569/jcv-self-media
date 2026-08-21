@@ -568,3 +568,43 @@ test('evaluation_order 重複步驟也要 BLOCK', (t) => {
   assert.equal(run.status, 1, run.stdout)
   assert.match(run.stderr, /有重複步驟：invalidation/)
 })
+
+test('target 明文作廢 source 的失效線 → 該檔只走期末超額，且作廢有留痕', (t) => {
+  // EP46 那八條線是 agent 依 checklist「必填 invalidation」自動編的，
+  // 主持人的判斷基準是跟大盤走勢對比（＝threshold），而那八個數字從未出現在任何公開物。
+  // 作廢不動到對外承諾，但必須寫下來——不能靜默不算。
+  const fixture = makeFixture()
+  t.after(() => fs.rmSync(fixture.root, { recursive: true, force: true }))
+
+  const target = readJson(fixture.podcastDir, 'ep46/forecast-contracts.json')
+  target.post_result_adjudication.invalidation_void = {
+    source_episode: 'EP44',
+    decided_at: '2026-08-21',
+    authority: 'owner',
+    reason: '這批失效線由 agent 依舊 checklist 自動產生，非主持人所定；判斷基準回歸期末超額報酬',
+  }
+  writeJson(fixture.podcastDir, 'ep46/forecast-contracts.json', target)
+
+  const run = runCompute(fixture.podcastDir)
+  assert.equal(run.status, 0, run.stderr)
+  assert.match(run.stdout, /已由 EP44 的 owner 裁定作廢（2026-08-21）/)
+  assert.match(run.stdout, /本檔失效線已作廢，判定只走期末超額報酬/)
+  assert.doesNotMatch(run.stdout, /invalidation 觸發/)
+  // 作廢後三檔 q2 回到 threshold，命中率與現行公開值一致
+  assert.match(run.stdout, /strip: 0 大中 \/ 3 中 \/ 2 失準 \/ 3 平手 ＝ 命中率 60\.0%/)
+})
+
+test('invalidation_void 缺 authority=owner → BLOCK（作廢不是 runner 能決定的）', (t) => {
+  const fixture = makeFixture()
+  t.after(() => fs.rmSync(fixture.root, { recursive: true, force: true }))
+
+  const target = readJson(fixture.podcastDir, 'ep46/forecast-contracts.json')
+  target.post_result_adjudication.invalidation_void = {
+    source_episode: 'EP44', decided_at: '2026-08-21', authority: 'agent', reason: 'x',
+  }
+  writeJson(fixture.podcastDir, 'ep46/forecast-contracts.json', target)
+
+  const run = runCompute(fixture.podcastDir)
+  assert.equal(run.status, 1, run.stdout)
+  assert.match(run.stderr, /authority 必須是 owner/)
+})
