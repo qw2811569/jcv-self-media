@@ -549,6 +549,41 @@ test('official status：未知錯誤不得冒充休市／0 事件；只接受已
     /coverage probe 不得以 generic NO_DATA/,
     'TWTB8U 不得被跨請求共用的 generic body 頂掉',
   )
+  const coverageOptions = {
+    responseWindow: { start: '2026-01-01', end: '2026-08-21' },
+    requireData: true,
+  }
+  const twseCoverageFixtures = [{
+    dataset: 'TWSE TWTAUU',
+    response: {
+      stat: 'OK', title: '股票減資恢復買賣參考價格', strDate: '20260101', endDate: '20260821',
+      fields: ['恢復買賣日期', '股票代號'],
+    },
+  }, {
+    dataset: 'TWSE TWTB8U',
+    response: {
+      stat: 'OK', title: '變更股票面額恢復買賣參考價格',
+      params: { action: 'TWTB8U', startDate: '20260101', endDate: '20260821', response: 'json' },
+      fields: ['恢復買賣日期', '股票代號'],
+    },
+  }]
+  const malformedCoverageRows = [
+    { row: [], error: /欄數必須 exact/ },
+    { row: [null, null], error: /股票代號不合法/ },
+    { row: ['garbage', '9999'], error: /恢復買賣日期無法解析/ },
+    { row: ['114年12月31日', '1414'], error: /不在 coverage/ },
+  ]
+  for (const { dataset, response } of twseCoverageFixtures) {
+    for (const { row, error } of malformedCoverageRows) {
+      assert.throws(
+        () => twseEventRows({ ...response, data: [row] }, dataset, CODES, {
+          start: '2026-08-14', end: '2026-08-21',
+        }, coverageOptions),
+        error,
+        `${dataset} 必須先逐列驗完整 positive-control schema，再過濾非目標 code`,
+      )
+    }
+  }
   assert.throws(
     () => tpexSuspensionRows([{
       ExRrightsExDividendDate: '1150812',

@@ -27,6 +27,7 @@ import { describeValue, strictFinite, strictPositive } from './lib/strict-number
 
 const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/
 const STOCK_ID = /^[1-9]\d{3}$/
+const TWSE_SECURITY_ID = /^(?=.{2,12}$)(?=.*\d)[0-9A-Z]+$/
 const HEX64 = /^[0-9a-f]{64}$/
 const WEEKDAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
 const CALENDAR_LOOKBACK_DAYS = 14
@@ -685,18 +686,37 @@ export function twseEventRows(
   const data = json?.data
   const fields = json?.fields
   if (!Array.isArray(data) || !Array.isArray(fields)) fail(`${dataset} fields/data 必須是 array`)
+  if (
+    fields.some((field) => typeof field !== 'string' || !field.trim())
+    || new Set(fields).size !== fields.length
+  ) fail(`${dataset} fields 必須是非空且不重複的字串`)
   if (requireData && data.length === 0) fail(`${dataset} coverage probe 必須至少有一列官方事件`)
   const dateIndex = colIndex(fields, '恢復買賣日期')
   const codeIndex = colIndex(fields, '股票代號')
   const codeSet = new Set(codes)
-  return data.filter((row) => {
+  parseIsoDate(responseWindow.start, `${dataset} coverage start`)
+  parseIsoDate(responseWindow.end, `${dataset} coverage end`)
+  if (responseWindow.start > responseWindow.end) fail(`${dataset} coverage window 起訖顛倒`)
+  const validatedRows = data.map((row, index) => {
+    if (!Array.isArray(row) || row.length !== fields.length) {
+      fail(`${dataset} data[${index}] 欄數必須 exact 等於 fields`)
+    }
     const code = String(row[codeIndex] ?? '').trim()
-    if (!codeSet.has(code)) return false
+    if (!TWSE_SECURITY_ID.test(code)) fail(`${dataset} data[${index}] 股票代號不合法：${code || '空白'}`)
     const date = officialRocDate(row[dateIndex])
-    if (!date) fail(`${dataset} ${code} 恢復買賣日期無法解析：${row[dateIndex]}`)
+    if (!date) fail(`${dataset} data[${index}] ${code} 恢復買賣日期無法解析：${row[dateIndex]}`)
     parseIsoDate(date, `${dataset} ${code} 恢復買賣日期`)
-    return date > priceWindow.start && date <= priceWindow.end
+    if (date < responseWindow.start || date > responseWindow.end) {
+      fail(
+        `${dataset} data[${index}] ${dateLabel(date)} 不在 coverage `
+        + `${dateLabel(responseWindow.start)}→${dateLabel(responseWindow.end)}`,
+      )
+    }
+    return { row, code, date }
   })
+  return validatedRows
+    .filter(({ code, date }) => codeSet.has(code) && date > priceWindow.start && date <= priceWindow.end)
+    .map(({ row }) => row)
 }
 
 export function tpexSuspensionRows(json, codes, priceWindow) {
