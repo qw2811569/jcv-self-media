@@ -63,8 +63,18 @@ function round(value, digits = 6) {
   return Math.round((value + Number.EPSILON) * scale) / scale
 }
 
+// `Number('')`／`Number(null)` 都是 0，而 0 是有限數——舊版於是把「空白」與「真的是 0」
+// 變成同一件事。稽核 #18 逐條列出被廢掉的守衛：
+//   :322-327 findExactPrice 的 `value == null` 守衛（空白收盤變成 0 元）
+//   :344     resolveOfficialDividend 的金額守衛
+//   :455-461 parseExitedRows（「已結算退出」表格最終報酬欄空白 → final_return_pct = 0，卡面印 0.00%）
+// 空白是「這格沒填」，不是「這格是零」。原字串留空／全空白一律回 null，讓上游的守衛真的擋得住。
 function number(value) {
-  const parsed = Number(String(value ?? '').replaceAll(',', '').trim())
+  if (value === null || value === undefined) return null
+  if (typeof value === 'number') return Number.isFinite(value) ? value : null
+  const raw = String(value).replaceAll(',', '').trim()
+  if (raw === '') return null
+  const parsed = Number(raw)
   return Number.isFinite(parsed) ? parsed : null
 }
 

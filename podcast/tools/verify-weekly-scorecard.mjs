@@ -260,17 +260,57 @@ for (const code of jsonCodes) {
   if (jsonRow.official_crosscheck?.status !== 'match') {
     throw new Error(`${code} 官方抽核不是 match`)
   }
-  if (!Array.isArray(jsonRow.weekly?.events)) throw new Error(`${code} weekly.events 缺 array`)
-  for (const event of jsonRow.weekly.events) {
-    if (event.date_label !== dateLabel(event.date)) throw new Error(`${code} 事件星期錯誤：${event.date_label}`)
-    if (!Number.isFinite(event.cash_dividend_per_share) || !String(event.amount_source ?? '').includes('官方')) {
-      throw new Error(`${code} ${event.date_label} 事件缺官方金額抽核`)
+  // 稽核 #17：舊版只迴圈 `weekly`，**cumulative 完全沒驗**——
+  // 而卡面主打的「自加入日以來 +X%」正是 cumulative，是全鏈唯一沒有還原正確性檢查的公開數字。
+  // Qwen 實測：把 ep47 的 3037 累計 12.45 改成 22.45（JSON／CSV／HTML 三處一致改），verify 照樣 PASS。
+  // 兩個視窗用同一組守衛，差別只在缺 events 時的處置（累計視窗可能真的沒有公司行動）。
+  for (const [window, required] of [['weekly', true], ['cumulative', false]]) {
+    const section = jsonRow[window]
+    if (!section) {
+      if (required) throw new Error(`${code} 缺 ${window} 區塊`)
+      continue
     }
-    if (
-      event.cash_dividend_per_share > 0 &&
-      jsonRow.weekly.published_return_pct === jsonRow.weekly.debug_raw_return_pct
-    ) {
-      throw new Error(`${code} 有現金股利，但 published return 與 raw 完全相同`)
+    if (!Array.isArray(section.events)) throw new Error(`${code} ${window}.events 缺 array`)
+    for (const event of section.events) {
+      if (event.date_label !== dateLabel(event.date)) throw new Error(`${code} ${window} 事件星期錯誤：${event.date_label}`)
+      if (!Number.isFinite(event.cash_dividend_per_share) || !String(event.amount_source ?? '').includes('官方')) {
+        throw new Error(`${code} ${window} ${event.date_label} 事件缺官方金額抽核`)
+      }
+      if (
+        event.cash_dividend_per_share > 0 &&
+        section.published_return_pct === section.debug_raw_return_pct
+      ) {
+        throw new Error(`${code} ${window} 有現金股利，但 published return 與 raw 完全相同`)
+      }
+    }
+    // 沒有公司行動時，還原值必須等於 raw；有事件時必須不等於——兩個方向都要驗，
+    // 否則「事件被吃掉」與「還原沒生效」兩種錯都看不出來。
+    const hasEvent = section.events.some((e) => Number(e.cash_dividend_per_share) > 0 || Number(e.stock_dividend_ratio) > 0)
+    if (!hasEvent && Number.isFinite(section.published_return_pct) && Number.isFinite(section.debug_raw_return_pct)
+        && section.published_return_pct !== section.debug_raw_return_pct) {
+      throw new Error(
+        `${code} ${window} 沒有公司行動，但 published ${section.published_return_pct} ≠ raw ${section.debug_raw_return_pct}`
+        + '——要嘛事件被吃掉了，要嘛還原算錯',
+      )
+    }
+    // **真正的還原正確性檢查：從端點與事件重算**。
+    // 上面那幾條都只在比欄位之間的關係，沒有一條回去算那個數字；
+    // Qwen 實測把 cumulative published +10（JSON/CSV/HTML 一致改）仍 PASS，就是因為沒人重算。
+    // 這裡用與 check-ep-return-basis §(3) 同一條公式：((P1×(1+配股) + 現金) / P0 − 1) × 100。
+    const p0 = Number(section.close_start)
+    const p1 = Number(section.close_end)
+    const cash = Number(section.cash_dividend_per_share) || 0
+    const stock = Number(section.stock_dividend_ratio) || 0
+    if (!(p0 > 0) || !Number.isFinite(p1)) {
+      throw new Error(`${code} ${window} close_start/close_end 不是有效價格（${section.close_start} → ${section.close_end}）`)
+    }
+    const expected = ((p1 * (1 + stock) + cash) / p0 - 1) * 100
+    if (Math.abs(expected - Number(section.published_return_pct)) > 0.01) {
+      throw new Error(
+        `${code} ${window} published_return_pct=${section.published_return_pct} 與端點重算 ${expected.toFixed(6)} 差 `
+        + `${Math.abs(expected - Number(section.published_return_pct)).toFixed(4)}pp`
+        + `（P0=${p0}／P1=${p1}／現金 ${cash}／配股 ${stock}）`,
+      )
     }
   }
 }
