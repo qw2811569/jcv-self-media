@@ -285,7 +285,10 @@ function legacyOwnerAuthority({ podcastDir, cachePath, episodeKey, selectionWeek
   const adoption = scan.selection_policy?.adoption
   if (
     Number(adoption?.owner_override_episode) !== 46
-    || adoption?.owner_override_stage !== 'pre_publication'
+    // 2026-08-21 更正：正確分類是 post-audio-publication / pre-card-publication / pre-observation-window。
+    // 舊值 `pre_publication` 是依「EP46 尚未首次發布」這個已知有誤的前提寫的，
+    // 兩者都收（歷史 artifact 不追改），但新產物一律用更正後的分類。
+    || !['pre_publication', 'post_audio_pre_card_pre_window'].includes(adoption?.owner_override_stage)
     || adoption?.owner_override_counts_toward_validation !== false
     || adoption?.paired_outcome_n_at_adoption !== 0
     || adoption?.superiority_claim !== false
@@ -314,14 +317,37 @@ function legacyOwnerAuthority({ podcastDir, cachePath, episodeKey, selectionWeek
   if (!existsSync(policyPath) || shaFile(policyPath) !== scan.selection_policy_hash) {
     fail('EP46 exclusion selection policy bytes/hash 不一致')
   }
-  const decisionPath = resolve(podcastDir, '../../decisions/2026-08-15-biaotai-selection-a2-provisional.md')
-  if (!existsSync(decisionPath)) fail('EP46 exclusion 缺 canonical owner decision')
+  // 舊版讀 `resolve(podcastDir, '../../decisions/…')`——**跳出這個 repo**，到隔壁主 repo 拿檔。
+  // 在巢狀佈局的機器上剛好拿得到，CI（standalone checkout）與 VM 都拿不到：
+  // jcv-self-media#45 第一次跑 CI 就 8 支 ENOENT。而那份檔當時**兩個 repo 都沒有 track**，
+  // 只存在一台筆電上——證明這次 override 有被授權的證據，沒有任何人能複驗。
+  //
+  // 決議層 canonical 一律住主 repo（CLAUDE.md 三層 authority；`2026-08-04` 那次搬的是研究 corpus，
+  // 決議層沒動）。這邊改讀 repo 內的**逐 byte 唯讀副本**，identity 仍靠 SHA 保證。
+  // 已知殘留：跨 repo 逐 byte 對帳需要主 repo 的 read-only deploy key，尚未配置；
+  // 在那之前這裡只能保證「原 bytes 滅失即紅」，對「主 repo 已更正、副本還是舊的」是瞎的。
+  const vendorDir = resolve(podcastDir, 'vendor/portfolio-dashboard/decisions')
+  const decisionPath = resolve(vendorDir, '2026-08-15-biaotai-selection-a2-provisional.md')
+  if (!existsSync(decisionPath)) fail('EP46 exclusion 缺 canonical owner decision 的 vendor 副本')
+  assertRealFileContained(vendorDir, decisionPath, 'EP46 owner decision vendor 副本')
   if (shaFile(decisionPath) !== LEGACY_EP46_OWNER_DECISION_SHA256) {
     fail('EP46 owner decision bytes 未命中已裁定 immutable SHA-256')
   }
   const decision = readFileSync(decisionPath, 'utf8')
   if (!/EP46/.test(decision) || !/week_void/.test(decision) || !/owner/i.test(decision)) {
     fail('EP46 owner decision 缺 episode/week_void/owner authority 語意')
+  }
+  // 更正鏈：8/15 那份的事實前提「EP46 尚未首次發布」在寫下當時已不成立
+  // （音檔 2026-08-14 22:39 就上架）。correction decision 必須同時在場，
+  // 否則就是拿一份已知有錯前提的裁定原樣生效。
+  const correctionPath = resolve(vendorDir, '2026-08-21-ep46-publication-timeline-correction.md')
+  if (!existsSync(correctionPath)) {
+    fail('EP46 exclusion 缺 2026-08-21 發布時間線更正——8/15 的 pre_publication 前提已知有誤，不得原樣生效')
+  }
+  assertRealFileContained(vendorDir, correctionPath, 'EP46 timeline correction vendor 副本')
+  const correction = readFileSync(correctionPath, 'utf8')
+  if (!/post-audio/.test(correction) || !/2026-08-14/.test(correction)) {
+    fail('EP46 timeline correction 缺 post-audio 分類或音檔上架日')
   }
   return {
     kind: 'legacy_ep46_prepublication_owner_override',

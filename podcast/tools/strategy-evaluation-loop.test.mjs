@@ -109,13 +109,17 @@ function makeLegacyFixture(t, { legacyAbsolutePolicyPath = false } = {}) {
   marker.scan_sha256 = scanSha
   marker.receipt_sha256 = H(readFileSync(receiptPath, 'utf8'))
   writeJson(join(episodeDir, 'selection-finalization.json'), marker)
-  const decisionPath = join(root, 'docs', 'decisions', '2026-08-15-biaotai-selection-a2-provisional.md')
-  mkdirSync(dirname(decisionPath), { recursive: true })
-  copyFileSync(
-    join(LIVE_PODCAST_DIR, '..', '..', 'decisions', '2026-08-15-biaotai-selection-a2-provisional.md'),
-    decisionPath,
-  )
-  return { podcastDir }
+  // 決議副本住 repo 內的 vendor 目錄，不再從隔壁主 repo 抓——
+  // 舊 fixture 走 `LIVE_PODCAST_DIR/../../decisions`，在 CI（standalone checkout）是 ENOENT。
+  const vendorDir = join(podcastDir, 'vendor', 'portfolio-dashboard', 'decisions')
+  mkdirSync(vendorDir, { recursive: true })
+  for (const name of [
+    '2026-08-15-biaotai-selection-a2-provisional.md',
+    '2026-08-21-ep46-publication-timeline-correction.md',
+  ]) {
+    copyFileSync(join(LIVE_PODCAST_DIR, 'vendor', 'portfolio-dashboard', 'decisions', name), join(vendorDir, name))
+  }
+  return { podcastDir, vendorDir }
 }
 
 function adaptedProspective() {
@@ -1175,4 +1179,28 @@ test('selection_policy_path 是別台機器的絕對路徑時，仍以 basename 
   })
   assert.equal(result.status, 'DRY_RUN')
   assert.deepEqual(result.due, ['2026-08-14'])
+})
+
+// ── 2026-08-21：決議副本住 repo 內，且更正鏈必須在場 ────────────────────
+// 舊版讀 `../../decisions/…` 跳出 repo，CI 與 VM 都拿不到（jcv-self-media#45 首跑 8 支 ENOENT），
+// 而那份檔當時兩個 repo 都沒 track——證明 override 被授權的證據沒有人能複驗。
+test('缺 2026-08-21 更正 → BLOCK（8/15 的 pre_publication 前提已知有誤，不得原樣生效）', async (t) => {
+  const fixture = makeLegacyFixture(t)
+  rmSync(join(fixture.vendorDir, '2026-08-21-ep46-publication-timeline-correction.md'))
+
+  await assert.rejects(
+    () => runAutomaticEvaluationLoop({ podcastDir: fixture.podcastDir, asOfDate: '2026-08-16', dryRun: true }),
+    /缺 2026-08-21 發布時間線更正/,
+  )
+})
+
+test('決議副本 bytes 被改 → BLOCK（identity 靠 SHA，不靠路徑）', async (t) => {
+  const fixture = makeLegacyFixture(t)
+  const p = join(fixture.vendorDir, '2026-08-15-biaotai-selection-a2-provisional.md')
+  writeFileSync(p, `${readFileSync(p, 'utf8')}\n（有人加了一行）\n`)
+
+  await assert.rejects(
+    () => runAutomaticEvaluationLoop({ podcastDir: fixture.podcastDir, asOfDate: '2026-08-16', dryRun: true }),
+    /未命中已裁定 immutable SHA-256/,
+  )
 })
