@@ -100,7 +100,16 @@ async function fetchOfficialOnce(url, cacheKey) {
   }
   // 先收成 text 再自己 parse。用 res.json() 的話，半截 body 與「回了一份合法但
   // 不是我們要的 JSON」會拋出同一種錯，診斷時分不出來。
-  const text = await res.text()
+  let text
+  try {
+    text = await res.text()
+  } catch (cause) {
+    const message = String(cause?.message ?? cause)
+    const error = new Error(`${cacheKey} 回應 body 讀取失敗：${message}`)
+    error.retriable = /terminated|ECONNRESET|ETIMEDOUT|fetch failed|timeout|aborted/i.test(message)
+    error.cause = cause
+    throw error
+  }
   try {
     return JSON.parse(text)
   } catch (cause) {

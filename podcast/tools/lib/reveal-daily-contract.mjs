@@ -60,7 +60,9 @@ export function validateRevealDailyContract({ lock, scan, daily, episodeArg, pod
     fail(`definition-lock.episode=${lock?.episode ?? '缺值'} 與 ${episodeArg} 不一致`)
   }
   const windows = resolveRevealScanWindows({ lock, scan })
-  const isV3 = Boolean(lock?.price_window)
+  const isV3 = Number(String(episodeArg).slice(2)) >= 48
+    || Boolean(lock?.price_window)
+    || scan?.meta?.contract_version === 'v3-typed-windows'
   if (isV3) validateRevealScanContract(scan, lock, { podcastDir })
   const codes = lock.scoring_population.codes.map(String)
 

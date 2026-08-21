@@ -26,6 +26,15 @@ if (!fs.existsSync(lockPath)) {
 const lock = JSON.parse(fs.readFileSync(lockPath, 'utf8'))
 const errors = []
 const sha256 = (file) => crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex')
+const isIsoDate = (value) => {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(String(value ?? ''))) return false
+  const parsed = new Date(`${value}T00:00:00Z`)
+  return !Number.isNaN(parsed.valueOf()) && parsed.toISOString().slice(0, 10) === value
+}
+const registryPath = path.join(podcastDir, 'episode-registry.json')
+const registryEntry = fs.existsSync(registryPath)
+  ? JSON.parse(fs.readFileSync(registryPath, 'utf8')).episodes?.[epArg]
+  : null
 
 const REQUIRED = {
   scoring_population: '本集計分母體是誰（要指到上集哪張卡的哪個 role）',
@@ -37,6 +46,23 @@ const REQUIRED = {
 for (const [k, desc] of Object.entries(REQUIRED)) {
   if (lock[k] === undefined || lock[k] === null || lock[k] === '') {
     errors.push(`缺 ${k} — ${desc}`)
+  }
+}
+
+// EP48 起的 Friday reveal producer 必須有 typed price window。適用性來自
+// canonical registry/slot，不能掛在 price_window 本身：否則刪掉宣告就會
+// 讓 scan/daily checker 靜默降級成 legacy。
+const requiresPriceWindow = registryEntry?.slot_type === 'fri' && Number(registryEntry.episode) >= 48
+if (requiresPriceWindow) {
+  const price = lock.price_window
+  if (!price || typeof price !== 'object' || Array.isArray(price)) {
+    errors.push('price_window 缺 — EP48+ Friday 不得刪宣告降級為 legacy')
+  } else {
+    if (price.start_rule !== 'previous_trading_session(evaluation_window.start)') {
+      errors.push('price_window.start_rule 必須是 previous_trading_session(evaluation_window.start)')
+    }
+    if (!isIsoDate(price.start_expected)) errors.push('price_window.start_expected 必須是有效 YYYY-MM-DD')
+    if (price.end !== lock.evaluation_window?.end) errors.push('price_window.end 必須等於 evaluation_window.end')
   }
 }
 

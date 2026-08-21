@@ -142,11 +142,11 @@ function makeInputs() {
       tpex_target_suspension_rows: 0,
       sources: [{
         dataset: 'TWSE TWTAUU',
-        url: 'https://www.twse.com.tw/exchangeReport/TWTAUU?startDate=20260814&endDate=20260821&response=json',
+        url: 'https://www.twse.com.tw/exchangeReport/TWTAUU?startDate=20260101&endDate=20260821&response=json',
         raw_sha256: SHA.exclusion,
       }, {
         dataset: 'TWSE TWTB8U',
-        url: 'https://www.twse.com.tw/exchangeReport/TWTB8U?startDate=20260814&endDate=20260821&response=json',
+        url: 'https://www.twse.com.tw/exchangeReport/TWTB8U?startDate=20260101&endDate=20260821&response=json',
         raw_sha256: SHA.exclusion,
       }, {
         dataset: 'TPEx tpex_spendi_history',
@@ -199,6 +199,16 @@ test('stored checker：既有 contract 必須重走 validator，不能靠檔案�
     /缺 content-addressed raw/,
     'stored checker 缺 raw 必須 fail-closed，不能把結構自洽當官方證據',
   )
+
+  const downgradedLock = structuredClone(inputs.lock)
+  delete downgradedLock.price_window
+  fs.writeFileSync(path.join(episodeDir, 'definition-lock.json'), JSON.stringify(downgradedLock))
+  assert.throws(
+    () => checkStoredRevealScan({ episodeArg: 'ep48', podcastDir }),
+    /price_window/,
+    'v3 適用性不得靠刪 lock.price_window 降級成 legacy',
+  )
+  fs.writeFileSync(path.join(episodeDir, 'definition-lock.json'), JSON.stringify(inputs.lock))
 
   doc.rows[0].market = null
   fs.writeFileSync(path.join(episodeDir, 'reveal-scan-contract.json'), JSON.stringify(doc))
@@ -514,6 +524,31 @@ test('official status：未知錯誤不得冒充休市／0 事件；只接受已
     /dataset fingerprint/,
     'TWTAUU/TWTB8U 真官方 raw 也不得互換',
   )
+  assert.deepEqual(
+    twseEventRows({
+      stat: 'OK',
+      title: '115年01月01日 至 115年08月21日 股票減資恢復買賣參考價格',
+      strDate: '20260101',
+      endDate: '20260821',
+      fields: ['恢復買賣日期', '股票代號'],
+      data: [['115年01月12日', '1414']],
+    }, 'TWSE TWTAUU', CODES, { start: '2026-08-14', end: '2026-08-21' }, {
+      responseWindow: { start: '2026-01-01', end: '2026-08-21' },
+      requireData: true,
+    }),
+    [],
+    'TWTAUU 真官方 strDate/endDate shape 要能通過 positive-control 驗證',
+  )
+  assert.throws(
+    () => twseEventRows({ stat: '很抱歉，沒有符合條件的資料!' }, 'TWSE TWTB8U', CODES, {
+      start: '2026-08-14', end: '2026-08-21',
+    }, {
+      responseWindow: { start: '2026-01-01', end: '2026-08-21' },
+      requireData: true,
+    }),
+    /coverage probe 不得以 generic NO_DATA/,
+    'TWTB8U 不得被跨請求共用的 generic body 頂掉',
+  )
   assert.throws(
     () => tpexSuspensionRows([{
       ExRrightsExDividendDate: '1150812',
@@ -638,6 +673,14 @@ test('reveal-daily v3：codes、pinned sessions、source SHA、open/close 都須
   assert.throws(
     () => validateRevealDailyContract({ lock: inputs.lock, scan, daily: wrongEpisode, episodeArg: 'ep49' }),
     /definition-lock\.episode=EP48.*ep49 不一致/,
+  )
+
+  const downgradedLock = structuredClone(inputs.lock)
+  delete downgradedLock.price_window
+  assert.throws(
+    () => validateRevealDailyContract({ lock: downgradedLock, scan, daily, episodeArg: 'ep48' }),
+    /price_window/,
+    'daily checker 不得因 lock.price_window 被刪而降級',
   )
 
   const missingDay = structuredClone(daily)

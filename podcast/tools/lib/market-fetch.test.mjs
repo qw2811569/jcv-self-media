@@ -111,6 +111,26 @@ test('連線層失敗會重試，永久性錯誤不重試', async (t) => {
   fs.rmSync(cachePath, { force: true })
   fs.rmSync(path.join(podcastDir, 'data/raw', `${recovered.raw_sha256}.json`), { force: true })
 
+  // HTTP 200 後讀 body 到一半 terminated 仍是連線層短暫錯誤，
+  // 不得因為發生在 res.text() 就失去 retriable 標記。
+  let bodyCalls = 0
+  globalThis.fetch = async () => ({
+    ok: true,
+    headers: { get: () => 'application/json' },
+    text: async () => {
+      bodyCalls += 1
+      if (bodyCalls < 3) throw new TypeError('terminated')
+      return JSON.stringify({ recovered: true })
+    },
+  })
+  const bodyKey = `fixture_body_retry_${process.pid}`
+  const bodyCachePath = path.join(podcastDir, '.cache/official', `${bodyKey}.json`)
+  const bodyRecovered = await fetchOfficial('https://fixture.invalid/body', bodyKey, { forceRefresh: true })
+  assert.equal(bodyCalls, 3)
+  assert.equal(bodyRecovered.json.recovered, true)
+  fs.rmSync(bodyCachePath, { force: true })
+  fs.rmSync(path.join(podcastDir, 'data/raw', `${bodyRecovered.raw_sha256}.json`), { force: true })
+
   // 4xx：永久性，只能打一次
   let clientCalls = 0
   globalThis.fetch = async () => {

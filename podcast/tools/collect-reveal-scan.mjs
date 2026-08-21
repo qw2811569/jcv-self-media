@@ -650,27 +650,42 @@ export async function collectCorporateActions({ priceWindow, codes, fetcher }) {
   return { actions, sources }
 }
 
-export function twseEventRows(json, dataset, codes, priceWindow) {
+export function twseEventRows(
+  json,
+  dataset,
+  codes,
+  priceWindow,
+  { responseWindow = priceWindow, requireData = false } = {},
+) {
   const status = twseResponseStatus(json, dataset, { allowNoData: true })
   if (status === 'NO_DATA') {
     if (JSON.stringify(Object.keys(json).sort()) !== JSON.stringify(['stat'])) {
       fail(`${dataset} stat=NO_DATA body 不是官方 exact generic shape`)
     }
+    if (requireData) fail(`${dataset} coverage probe 不得以 generic NO_DATA 充當 0 事件`)
     return []
   }
   const action = dataset === 'TWSE TWTAUU' ? 'TWTAUU' : dataset === 'TWSE TWTB8U' ? 'TWTB8U' : null
   const titleNeedle = action === 'TWTAUU' ? '減資' : action === 'TWTB8U' ? '變更股票面額' : null
-  if (!action || json?.params?.action !== action || !String(json?.title ?? '').includes(titleNeedle)) {
+  if (!action || !String(json?.title ?? '').includes(titleNeedle)) {
     fail(`${dataset} response dataset fingerprint 不一致`)
   }
-  if (
-    json.params.startDate !== ymd(priceWindow.start)
-    || json.params.endDate !== ymd(priceWindow.end)
+  const expectedStart = ymd(responseWindow.start)
+  const expectedEnd = ymd(responseWindow.end)
+  if (action === 'TWTAUU') {
+    if (String(json?.strDate ?? '') !== expectedStart || String(json?.endDate ?? '') !== expectedEnd) {
+      fail(`${dataset} response range 與 coverage window 不一致`)
+    }
+  } else if (
+    json?.params?.action !== action
+    || json.params.startDate !== expectedStart
+    || json.params.endDate !== expectedEnd
     || json.params.response !== 'json'
-  ) fail(`${dataset} response params 與 price_window 不一致`)
+  ) fail(`${dataset} response params 與 coverage window 不一致`)
   const data = json?.data
   const fields = json?.fields
   if (!Array.isArray(data) || !Array.isArray(fields)) fail(`${dataset} fields/data 必須是 array`)
+  if (requireData && data.length === 0) fail(`${dataset} coverage probe 必須至少有一列官方事件`)
   const dateIndex = colIndex(fields, '恢復買賣日期')
   const codeIndex = colIndex(fields, '股票代號')
   const codeSet = new Set(codes)
@@ -707,7 +722,12 @@ export function tpexSuspensionRows(json, codes, priceWindow) {
 }
 
 async function collectExclusionChecks({ priceWindow, codes, fetcher }) {
-  const startYmd = ymd(priceWindow.start)
+  // 窄窗無事件時 TWSE 只回通用 {stat}，body 本身無法綁定請求範圍。
+  // 因此減資／面額變更改抓當年 YTD positive-control window，要求官方
+  // 回 OK+至少一列，再在本機只過濾 priceWindow 與目標 codes。
+  const coverageWindow = { start: `${priceWindow.end.slice(0, 4)}-01-01`, end: priceWindow.end }
+  parseIsoDate(coverageWindow.start, 'corporate action exclusion coverage start')
+  const startYmd = ymd(coverageWindow.start)
   const endYmd = ymd(priceWindow.end)
   const descriptors = [
     {
@@ -733,8 +753,9 @@ async function collectExclusionChecks({ priceWindow, codes, fetcher }) {
     responses[descriptor.key] = response.json
     sources.push({ dataset: descriptor.dataset, url: descriptor.url, raw_sha256: response.raw_sha256 })
   }
-  const reductionRows = twseEventRows(responses.twseReduction, 'TWSE TWTAUU', codes, priceWindow)
-  const parRows = twseEventRows(responses.twsePar, 'TWSE TWTB8U', codes, priceWindow)
+  const options = { responseWindow: coverageWindow, requireData: true }
+  const reductionRows = twseEventRows(responses.twseReduction, 'TWSE TWTAUU', codes, priceWindow, options)
+  const parRows = twseEventRows(responses.twsePar, 'TWSE TWTB8U', codes, priceWindow, options)
   const suspensionRows = tpexSuspensionRows(responses.tpexSuspension, codes, priceWindow)
   const result = {
     twse_reduction_resume_rows: reductionRows.length,
@@ -982,13 +1003,15 @@ function actionsFromPinnedRaw(doc, codes, priceWindow, podcastDir) {
 
 function verifyExclusionRaw(doc, codes, priceWindow, podcastDir) {
   const sourceByDataset = new Map(doc.meta.corporate_action_exclusion_checks.sources.map((source) => [source.dataset, source]))
+  const coverageWindow = { start: `${priceWindow.end.slice(0, 4)}-01-01`, end: priceWindow.end }
+  const options = { responseWindow: coverageWindow, requireData: true }
   const reduction = twseEventRows(
     readPinnedRaw(podcastDir, sourceByDataset.get('TWSE TWTAUU').raw_sha256, 'TWSE TWTAUU'),
-    'TWSE TWTAUU', codes, priceWindow,
+    'TWSE TWTAUU', codes, priceWindow, options,
   )
   const par = twseEventRows(
     readPinnedRaw(podcastDir, sourceByDataset.get('TWSE TWTB8U').raw_sha256, 'TWSE TWTB8U'),
-    'TWSE TWTB8U', codes, priceWindow,
+    'TWSE TWTB8U', codes, priceWindow, options,
   )
   const suspension = tpexSuspensionRows(
     readPinnedRaw(podcastDir, sourceByDataset.get('TPEx tpex_spendi_history').raw_sha256, 'TPEx tpex_spendi_history'),
@@ -1487,7 +1510,7 @@ export function validateRevealScanContract(doc, lock, { podcastDir = null } = {}
     if (
       source.dataset.startsWith('TWSE ')
       && (
-        parsed.searchParams.get('startDate') !== ymd(priceWindow.start)
+        parsed.searchParams.get('startDate') !== ymd(`${priceWindow.end.slice(0, 4)}-01-01`)
         || parsed.searchParams.get('endDate') !== ymd(priceWindow.end)
         || parsed.searchParams.get('response') !== 'json'
       )
@@ -1573,9 +1596,12 @@ export function checkStoredRevealScan({
   validateEpisodeBinding(lock, episodeArg)
   // v2 歷史集沒有 price_window，且母體曾合法為 7／11 檔；不得用 EP48 的
   // v3 八檔契約倒打歷史 resume。歷史檔只重驗其既有相容 seam（母體 exact +
-  // scoring windows 一致）；只要 lock 已宣告 price_window，就一律走 v3 嚴格驗證，
-  // 因此刪 contract_version 也不能把新檔降級繞過 checker。
-  if (lock.price_window) validateRevealScanContract(doc, lock, { podcastDir })
+  // scoring windows 一致）。v3 適用性綁定集號與 contract，不能由「欄位有沒有」
+  // 決定；否則攻擊者刪 price_window 就能把整條 raw replay 降級成 legacy shape check。
+  const isV3 = Number(episodeArg.slice(2)) >= 48
+    || Boolean(lock.price_window)
+    || doc?.meta?.contract_version === 'v3-typed-windows'
+  if (isV3) validateRevealScanContract(doc, lock, { podcastDir })
   else resolveRevealScanWindows({ lock, scan: doc })
   return doc
 }

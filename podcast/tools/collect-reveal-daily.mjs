@@ -59,7 +59,9 @@ const atomicWriteJson = (file, value) => {
 const lock = readJson(`${ep}/definition-lock.json`)
 const scan = readJson(`${ep}/reveal-scan-contract.json`)
 const codes = (lock.scoring_population?.codes || []).map(String)
-const isV3 = Boolean(lock.price_window)
+const isV3 = Number(ep.slice(2)) >= 48
+  || Boolean(lock.price_window)
+  || scan?.meta?.contract_version === 'v3-typed-windows'
 let windows
 try {
   windows = resolveRevealScanWindows({ lock, scan })
