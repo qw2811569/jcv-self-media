@@ -153,7 +153,9 @@
         "not_traded",
         "limit_up",
         "limit_down",
-        "unmatched_master_codes"
+        "unmatched_master_codes",
+        "limit_scope",
+        "master_reconciliation_method"
       ],
       "description": "五桶逐桶與官方「股票」欄 exact equality，容忍 0 檔。EP36 事故就是拿了含權證/ETF 的全證券欄（5,597 vs 實際普通股 1,065，偏差 945%）。",
       "properties": {
@@ -202,6 +204,23 @@
             "type": "string"
           },
           "description": "在 master 但當日行情沒有（停牌等）。逐碼列證，且 unmatched/master ≤ 0.5%，不用模糊 ±N 吞掉。"
+        },
+        "limit_scope": {
+          "type": "string",
+          "enum": [
+            "same_as_breadth",
+            "tpex_highlight_includes_conversion_certificates"
+          ],
+          "description": "漲跌停家數的母體。TPEx 的漲跌停取自 highlight 表（官方註記含換股權利證書，891），五桶則是 dailyQuotes 逐檔重算（普通股 889）——兩者不同源時必須標出來，不得共用 breadth.scope 的標籤。"
+        },
+        "master_reconciliation_method": {
+          "type": "string",
+          "enum": [
+            "per_code_diff",
+            "recomputed_from_quotes",
+            "not_available"
+          ],
+          "description": "unmatched_master_codes 是怎麼得出來的。空陣列有兩種完全不同的意思：『逐碼比對過且全中』與『根本沒比對』。not_available（TWSE 只有聚合表、官方不給逐碼清單）時不得宣稱 0.5% 母體對帳成立。"
         }
       }
     },

@@ -179,21 +179,45 @@ const vwapLegWitness = ({
       dealer_proprietary: [14, 15],
       dealer_hedge: [17, 18],
     }
-    // 恆等式見證：官方自己在同一列給了各組 net 與總計，位置對不對它自己會說。
+    // 算術見證（**逐列，不准跳過任何一列**）：
+    //   每組 buy − sell = net                       ← 抓「同組 buy/sell 對調」
     //   外資合計(10) = 外資不含自營(4) + 外資自營(7)
     //   自營合計(22) = 自營自行(16) + 自營避險(19)
     //   三大法人合計(23) = 外資合計(10) + 投信(13) + 自營合計(22)
-    // 欄序被換 → 至少一條不成立 → 大聲。這是位置索引唯一能被信任的理由。
+    //
+    // ⚠ **已知未關的洞，寫在這裡不假裝已解**（Codex Round 4 反例，我實測確認）：
+    //   這組算術抓不到 **sibling 整組對調**——加法交換律讓
+    //   「外資不含自營 ↔ 外資自營」與「自營自行 ↔ 自營避險」整組互換後三式全部照樣成立。
+    //
+    //   試過但**行不通**的路（實測記錄，避免下一個人重走）：
+    //   拿欄名唯一的彙總表（tpex_insti「單位名稱」）比逐法人淨額符號——**無效**。
+    //   明細是「股數」、彙總是「金額」，兩者可以合法反號：
+    //     2026-08-18 投信       明細 +2,347,757 股  vs 彙總 −957,978,811 元
+    //     2026-08-18 自營商自行  明細 −1,012,531 股  vs 彙總 +592,460,272 元
+    //   買便宜的、賣貴的就會這樣。用符號當 gate 會對正確資料誤報，比沒有更糟。
+    //
+    //   真正的解是拿官方雙層表頭（rowspan/colspan）的 leaf path 還原法人別，
+    //   那要另一個端點（HTML／CSV 版），列為 follow-up。在那之前 sibling 身份**沒有見證**。
     {
       const cell = (row, i) => {
         const v = num(row[i])
         return Number.isFinite(v) ? v : null
       }
-      let checked = 0
+      const GROUPS = [[2, 3, 4], [5, 6, 7], [8, 9, 10], [11, 12, 13], [14, 15, 16], [17, 18, 19], [20, 21, 22]]
       for (const row of detailRows) {
-        const v = [4, 7, 10, 13, 16, 19, 22, 23].map((i) => cell(row, i))
-        if (v.some((x) => x === null)) continue
-        const [nFxD, nFD, nFAll, nIT, nDP, nDH, nDAll, nTotal] = v
+        const idx = [...GROUPS.flat(), 23]
+        const v = idx.map((i) => cell(row, i))
+        // 舊版對非數字列 `continue`，於是「915 列壞掉 ＋ 1 列好的」也能過。逐列硬驗。
+        if (v.some((x) => x === null)) {
+          throw new Error(`${iso} TPEx 三大法人明細有非數值欄（代號 ${row[0]}）——不得跳過，位置索引沒有見證就不能採用`)
+        }
+        for (const [bi, si, ni] of GROUPS) {
+          if (cell(row, bi) - cell(row, si) !== cell(row, ni)) {
+            throw new Error(`${iso} TPEx 明細 buy−sell≠net（代號 ${row[0]}，欄 ${bi}/${si}/${ni}）——同組買賣欄位可能被對調`)
+          }
+        }
+        const [nFxD, nFD, nFAll, nIT, nDP, nDH, nDAll, nTotal] =
+          [4, 7, 10, 13, 16, 19, 22, 23].map((i) => cell(row, i))
         if (nFAll !== nFxD + nFD || nDAll !== nDP + nDH || nTotal !== nFAll + nIT + nDAll) {
           throw new Error(
             `${iso} TPEx 三大法人明細加總恆等式不成立（代號 ${row[0]}）——欄位位置與實際法人別對不上。\n` +
@@ -202,10 +226,9 @@ const vwapLegWitness = ({
             `  三大法人 ${nTotal} vs ${nFAll} + 投信 ${nIT} + ${nDAll}`,
           )
         }
-        checked += 1
       }
-      if (checked === 0) {
-        throw new Error(`${iso} TPEx 三大法人明細沒有任何一列能跑加總恆等式——位置索引無見證，不得採用`)
+      if (!detailRows.length) {
+        throw new Error(`${iso} TPEx 三大法人明細零列——位置索引無見證，不得採用`)
       }
     }
   }
