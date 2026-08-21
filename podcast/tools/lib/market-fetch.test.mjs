@@ -4,7 +4,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import test from 'node:test'
 
-import { adjustedTotalReturnPct, fetchOfficial, podcastDir } from './market-fetch.mjs'
+import { adjustedTotalReturnPct, fetchOfficial, freezeRaw, podcastDir } from './market-fetch.mjs'
 
 test('純現金股利退化為 (P1 + cash) / P0 - 1', () => {
   const actual = adjustedTotalReturnPct(100, 98, [{
@@ -42,6 +42,17 @@ test('現增認購款列負現金流、認購股列期末持股', () => {
     subscription_price: 50,
   }])
   assert.ok(Math.abs(actual - 4) < 1e-12)
+})
+
+test('content-addressed raw 原子寫入，已存在的半截檔不得靠檔名被信任', (t) => {
+  const payload = { fixture: 'freezeRaw-repair', process: process.pid }
+  const hash = freezeRaw(payload)
+  const rawPath = path.join(podcastDir, 'data/raw', `${hash}.json`)
+  t.after(() => fs.rmSync(rawPath, { force: true }))
+
+  fs.writeFileSync(rawPath, '{"partial":')
+  assert.equal(freezeRaw(payload), hash)
+  assert.deepEqual(JSON.parse(fs.readFileSync(rawPath, 'utf8')), payload)
 })
 
 test('forceRefresh 不把同日期舊 cache 當成最新官方 payload', async (t) => {

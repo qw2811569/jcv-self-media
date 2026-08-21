@@ -44,13 +44,15 @@ const PRODUCE_CHAIN = {
   // reveal-scan 是 reveal-daily 的基準日／市場 authority；不得再由人手搓 JSON。
   revealScan: {
     collect: 'collect-reveal-scan',
-    check: null,                       // producer 寫前會完整 validate，失敗即 exit 1
+    // producer 寫前會 validate；獨立 checker 仍須重驗既有／resume artifact，
+    // 不能把「檔案存在」冒充 canonical。
+    check: 'check-reveal-scan',
     promote: null,
     needs: [],
   },
   revealDaily: {
     collect: 'collect-reveal-daily',
-    check: null,                       // 產物自帶完整性檢查（缺檔即 exit 1）
+    check: 'check-reveal-daily',
     promote: null,
     needs: ['revealScan'],
   },

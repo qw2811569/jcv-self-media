@@ -157,10 +157,11 @@
           ]
         },
         {
+          "source_id": "twse_corporate_actions",
           "dataset": "TWSE TWT49U/TWT49UDetail",
           "role": "公司行動查證（2026-08-17(Mon)→2026-08-21(Fri)，目標 0 列）",
           "url": "https://www.twse.com.tw/rwd/zh/exRight/TWT49U?startDate=20260814&endDate=20260821&response=json",
-          "raw_sha256": "ac9539c61dd1be0b49cfecbf2914a1758bc83658b32aca9f48c67a3aaebf87a3"
+          "raw_sha256": "f973bae1e65038ca0f5483e8f2653cba1b3901b880519c9b1b0abe5c892debb8"
         },
         {
           "dataset": "TWSE MI_INDEX",
@@ -217,10 +218,11 @@
           ]
         },
         {
+          "source_id": "twse_corporate_actions",
           "dataset": "TWSE TWT49U/TWT49UDetail",
           "role": "公司行動查證（2026-08-17(Mon)→2026-08-21(Fri)，目標 0 列）",
           "url": "https://www.twse.com.tw/rwd/zh/exRight/TWT49U?startDate=20260814&endDate=20260821&response=json",
-          "raw_sha256": "ac9539c61dd1be0b49cfecbf2914a1758bc83658b32aca9f48c67a3aaebf87a3"
+          "raw_sha256": "f973bae1e65038ca0f5483e8f2653cba1b3901b880519c9b1b0abe5c892debb8"
         },
         {
           "dataset": "TWSE MI_INDEX",
@@ -279,10 +281,11 @@
           ]
         },
         {
+          "source_id": "twse_corporate_actions",
           "dataset": "TWSE TWT49U/TWT49UDetail",
           "role": "公司行動查證（2026-08-17(Mon)→2026-08-21(Fri)，目標 1 列）",
           "url": "https://www.twse.com.tw/rwd/zh/exRight/TWT49U?startDate=20260814&endDate=20260821&response=json",
-          "raw_sha256": "ac9539c61dd1be0b49cfecbf2914a1758bc83658b32aca9f48c67a3aaebf87a3",
+          "raw_sha256": "f973bae1e65038ca0f5483e8f2653cba1b3901b880519c9b1b0abe5c892debb8",
           "event_sources": [
             "twse_corporate_actions"
           ]
@@ -358,10 +361,11 @@
           ]
         },
         {
+          "source_id": "twse_corporate_actions",
           "dataset": "TWSE TWT49U/TWT49UDetail",
           "role": "公司行動查證（2026-08-17(Mon)→2026-08-21(Fri)，目標 0 列）",
           "url": "https://www.twse.com.tw/rwd/zh/exRight/TWT49U?startDate=20260814&endDate=20260821&response=json",
-          "raw_sha256": "ac9539c61dd1be0b49cfecbf2914a1758bc83658b32aca9f48c67a3aaebf87a3"
+          "raw_sha256": "f973bae1e65038ca0f5483e8f2653cba1b3901b880519c9b1b0abe5c892debb8"
         },
         {
           "dataset": "TWSE MI_INDEX",
@@ -418,6 +422,7 @@
           ]
         },
         {
+          "source_id": "tpex_corporate_actions",
           "dataset": "TPEx tpex_exright_prepost",
           "role": "公司行動查證（2026-08-17(Mon)→2026-08-21(Fri)，目標 0 列）",
           "url": "https://www.tpex.org.tw/openapi/v1/tpex_exright_prepost",
@@ -480,10 +485,11 @@
           ]
         },
         {
+          "source_id": "twse_corporate_actions",
           "dataset": "TWSE TWT49U/TWT49UDetail",
           "role": "公司行動查證（2026-08-17(Mon)→2026-08-21(Fri)，目標 1 列）",
           "url": "https://www.twse.com.tw/rwd/zh/exRight/TWT49U?startDate=20260814&endDate=20260821&response=json",
-          "raw_sha256": "ac9539c61dd1be0b49cfecbf2914a1758bc83658b32aca9f48c67a3aaebf87a3",
+          "raw_sha256": "f973bae1e65038ca0f5483e8f2653cba1b3901b880519c9b1b0abe5c892debb8",
           "event_sources": [
             "twse_corporate_actions"
           ]
@@ -559,10 +565,11 @@
           ]
         },
         {
+          "source_id": "twse_corporate_actions",
           "dataset": "TWSE TWT49U/TWT49UDetail",
           "role": "公司行動查證（2026-08-17(Mon)→2026-08-21(Fri)，目標 0 列）",
           "url": "https://www.twse.com.tw/rwd/zh/exRight/TWT49U?startDate=20260814&endDate=20260821&response=json",
-          "raw_sha256": "ac9539c61dd1be0b49cfecbf2914a1758bc83658b32aca9f48c67a3aaebf87a3"
+          "raw_sha256": "f973bae1e65038ca0f5483e8f2653cba1b3901b880519c9b1b0abe5c892debb8"
         },
         {
           "dataset": "TWSE MI_INDEX",
@@ -619,10 +626,11 @@
           ]
         },
         {
+          "source_id": "twse_corporate_actions",
           "dataset": "TWSE TWT49U/TWT49UDetail",
           "role": "公司行動查證（2026-08-17(Mon)→2026-08-21(Fri)，目標 0 列）",
           "url": "https://www.twse.com.tw/rwd/zh/exRight/TWT49U?startDate=20260814&endDate=20260821&response=json",
-          "raw_sha256": "ac9539c61dd1be0b49cfecbf2914a1758bc83658b32aca9f48c67a3aaebf87a3"
+          "raw_sha256": "f973bae1e65038ca0f5483e8f2653cba1b3901b880519c9b1b0abe5c892debb8"
         },
         {
           "dataset": "TWSE MI_INDEX",

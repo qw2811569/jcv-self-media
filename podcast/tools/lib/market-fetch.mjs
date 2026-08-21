@@ -45,7 +45,19 @@ export function freezeRaw(payload) {
   const canonical = JSON.stringify(canonicalJsonValue(payload))
   const sha = sha256(canonical)
   const dest = path.join(RAW_DIR, `${sha}.json`)
-  if (!fs.existsSync(dest)) fs.writeFileSync(dest, canonical)
+  if (fs.existsSync(dest) && sha256(fs.readFileSync(dest)) === sha) return sha
+
+  // raw 是後續 checker 重播的 authority，不能在 ENOSPC／kill 時先把
+  // 最終檔 truncate 成半截。若同 hash 路徑已有損壞檔，用本次已重算出
+  // 同 SHA 的 canonical bytes 原子修復；不信任「檔名存在」。
+  const temporary = `${dest}.tmp-${process.pid}-${crypto.randomBytes(6).toString('hex')}`
+  try {
+    fs.writeFileSync(temporary, canonical, { flag: 'wx', mode: 0o600 })
+    fs.renameSync(temporary, dest)
+  } finally {
+    if (fs.existsSync(temporary)) fs.unlinkSync(temporary)
+  }
+  if (sha256(fs.readFileSync(dest)) !== sha) throw new Error(`raw freeze SHA 重驗失敗：${sha}`)
   return sha
 }
 

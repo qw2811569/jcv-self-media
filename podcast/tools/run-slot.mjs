@@ -240,8 +240,12 @@ export function readArtifactState(
     sectorBoard: draftOrCanonical(episodeDir, 'sector-board', episode),
     // 週五線（2026-08-01 補）。這四個沒有 draft/canonical 兩段式——
     // 產物本身就是最終型，過不過由各自的 checker 決定。
-    revealScan: has('reveal-scan-contract.json') ? 'canonical' : 'absent',
-    revealDaily: has('reveal-daily.json') ? 'canonical' : 'absent',
+    revealScan: !has('reveal-scan-contract.json')
+      ? 'absent'
+      : gateResults['check-reveal-scan'] === 'pass' ? 'canonical' : 'draft',
+    revealDaily: !has('reveal-daily.json')
+      ? 'absent'
+      : gateResults['check-reveal-daily'] === 'pass' ? 'canonical' : 'draft',
     verdicts: !has('verdicts.computed.json')
       ? 'absent'
       : gateResults['check-scoring-population'] === 'pass' ? 'canonical' : 'draft',
@@ -282,8 +286,12 @@ export function buildCommands(step, params) {
       ]
     case 'collect-reveal-scan':
       return [nodeCommand('collect-reveal-scan.mjs', episodeArg, '--write')]
+    case 'check-reveal-scan':
+      return [nodeCommand('collect-reveal-scan.mjs', episodeArg, '--check')]
     case 'collect-reveal-daily':
       return [nodeCommand('collect-reveal-daily.mjs', episodeArg, '--write')]
+    case 'check-reveal-daily':
+      return [nodeCommand('check-reveal-daily.mjs', episodeArg)]
     case 'compute-verdicts':
       return [nodeCommand('compute-verdicts.mjs', episodeArg, '--write')]
     case 'check-scoring-population':
@@ -376,6 +384,10 @@ const GATE_BY_STEP = {
   'check-sector-board': 'check-sector-board',
   'collect-weekly-scorecard': 'verify-weekly-scorecard',
   'verify-weekly-scorecard': 'verify-weekly-scorecard',
+  'collect-reveal-scan': 'check-reveal-scan',
+  'check-reveal-scan': 'check-reveal-scan',
+  'collect-reveal-daily': 'check-reveal-daily',
+  'check-reveal-daily': 'check-reveal-daily',
   'compute-verdicts': 'check-scoring-population',
   'check-scoring-population': 'check-scoring-population',
   'scan-biaotai': 'check-ma20-coverage',
@@ -389,8 +401,10 @@ const DRY_RUN_EFFECT = {
   'check-sector-board': ['sectorBoard', 'canonical'],
   'collect-weekly-scorecard': ['weeklyScorecard', 'draft'],
   'verify-weekly-scorecard': ['weeklyScorecard', 'canonical'],
-  'collect-reveal-scan': ['revealScan', 'canonical'],
-  'collect-reveal-daily': ['revealDaily', 'canonical'],
+  'collect-reveal-scan': ['revealScan', 'draft'],
+  'check-reveal-scan': ['revealScan', 'canonical'],
+  'collect-reveal-daily': ['revealDaily', 'draft'],
+  'check-reveal-daily': ['revealDaily', 'canonical'],
   'compute-verdicts': ['verdicts', 'draft'],
   'check-scoring-population': ['verdicts', 'canonical'],
   'scan-biaotai': ['biaotaiScan', 'draft'],

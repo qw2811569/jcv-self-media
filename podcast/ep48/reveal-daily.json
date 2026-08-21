@@ -13,6 +13,32 @@
     "end": "2026-08-21"
   },
   "official_trading_days": 5,
+  "official_source_sha256": {
+    "2026-08-14": {
+      "twse": "589c07d232ce939819870e408d7a3d53561539d9a865692b5c064d9aaae3e80e",
+      "tpex": "ab246fa229f29477444bd0322783003a080bc16390f9c1e6c2d6ac7013630245"
+    },
+    "2026-08-17": {
+      "twse": "4451f3b0f24caf48a91fb0f292d26130e016b4c8e0efe972b40a3690c0095d5c",
+      "tpex": "13e32532a97f010b1e9960aaf3a0ac4ee8f9d0a564886c482beafc3d9fada457"
+    },
+    "2026-08-18": {
+      "twse": "503939d2ccc9e9948f4e66ad497e7984468a6d9dd4b4bc7576efd77d36c62889",
+      "tpex": "51b4a8ecad7107655f71a62a1158179f905f8e81f1f1bb02640bda077084f539"
+    },
+    "2026-08-19": {
+      "twse": "cfb0c1392991b07345816759ee20ad887e1b97a959188f6d3a6139fa3223b74c",
+      "tpex": "48eec229d4f5ced88edf1fb6d93bf615421444a4b2f6fa2efa29b2520efcc8ee"
+    },
+    "2026-08-20": {
+      "twse": "6886b10312783b59d1df11f8ffb283b19e9f56d76fb7540b74c8a34ca06e2971",
+      "tpex": "f6f01be7020192b3ca6827cf98cb70d194a0fef955424b2a5301d74b730472ff"
+    },
+    "2026-08-21": {
+      "twse": "696a9c3777b6705d149f780f480f88c3d004dc854638aa0746039034eaaff2ee",
+      "tpex": "b4a39fa40771f5d53f77bb5c37150e51b710c38e4856f57a36c647a421080fd5"
+    }
+  },
   "series": {
     "2347": [
       {

@@ -205,6 +205,7 @@ function makeFakeFridayPodcast(t) {
   for (const name of [
     'collect-reveal-scan.mjs',
     'collect-reveal-daily.mjs',
+    'check-reveal-daily.mjs',
     'compute-verdicts.mjs',
     'check-scoring-population.mjs',
     'check-biaotai-scan-capability.mjs',
@@ -327,6 +328,15 @@ test('Slice 3：每個 logical step 建出 playbook 指令，集號一律 ep<N>'
   assert.deepEqual(buildCommands('verify-weekly-scorecard', params), [
     command('gen-weekly-scorecard.mjs', '--episode', 'ep41'),
     command('verify-weekly-scorecard.mjs', '--episode', 'ep41'),
+  ])
+  assert.deepEqual(buildCommands('collect-reveal-scan', params), [
+    command('collect-reveal-scan.mjs', 'ep41', '--write'),
+  ])
+  assert.deepEqual(buildCommands('check-reveal-scan', params), [
+    command('collect-reveal-scan.mjs', 'ep41', '--check'),
+  ])
+  assert.deepEqual(buildCommands('check-reveal-daily', params), [
+    command('check-reveal-daily.mjs', 'ep41'),
   ])
   assert.deepEqual(buildCommands('scan-biaotai', params), [
     {
@@ -815,6 +825,20 @@ test('開獎線：scan 到位才收日線，日線到位才准算 verdict', () =
   assert.ok(after.includes('compute-verdicts'), '日線 canonical 後才排 compute-verdicts')
 })
 
+test('開獎 collector/checker 非零後不得在同一輪無限重排', () => {
+  const state = {
+    requiredArtifactIds: ['revealScan', 'revealDaily', 'verdicts'],
+    revealScan: 'absent', revealDaily: 'absent', verdicts: 'absent',
+  }
+  assert.deepEqual(nextSteps(state, { 'check-reveal-scan': 'fail' }), [])
+
+  const scanDraft = { ...state, revealScan: 'draft' }
+  assert.deepEqual(nextSteps(scanDraft), ['check-reveal-scan'])
+
+  const afterScan = { ...state, revealScan: 'canonical' }
+  assert.deepEqual(nextSteps(afterScan, { 'check-reveal-daily': 'fail' }), [])
+})
+
 test('Friday --plan 從 registry/type 投影且列出 collect-market-pack', (t) => {
   const { podcastDir } = makeFakePodcast(t)
   const child = spawnSync(
@@ -833,12 +857,72 @@ test('Friday --plan 從 registry/type 投影且列出 collect-market-pack', (t) 
   assert.equal(child.status, 0, child.stderr)
   assert.match(child.stdout, /collect-market-pack\.mjs --episode ep44/)
   assert.match(child.stdout, /collect-reveal-scan\.mjs ep44 --write/)
+  assert.match(child.stdout, /collect-reveal-scan\.mjs ep44 --check/)
   assert.ok(
-    child.stdout.indexOf('collect-reveal-scan.mjs') < child.stdout.indexOf('collect-reveal-daily.mjs'),
-    'plan 必須先印 collect-reveal-scan，再印 collect-reveal-daily',
+    child.stdout.indexOf('collect-reveal-scan.mjs ep44 --check') < child.stdout.indexOf('collect-reveal-daily.mjs'),
+    'plan 必須先 collect/check reveal-scan，再 collect reveal-daily',
   )
   assert.doesNotMatch(child.stdout, /collect-sector-board|collect-weekly-scorecard/)
   assert.match(child.stdout, /slot=fri/)
+})
+
+test('Friday reveal-scan child 非零只跑一次，該線 fail-closed 而非撞 maxSteps', (t) => {
+  const { podcastDir } = makeFakeFridayPodcast(t)
+  fs.writeFileSync(
+    path.join(podcastDir, 'tools/collect-reveal-scan.mjs'),
+    [
+      "import fs from 'node:fs'",
+      "fs.appendFileSync('spawn.log', 'collect-reveal-scan.mjs\\n')",
+      'process.exit(9)',
+    ].join('\n'),
+  )
+  const result = runSlotShell({
+    podcastDir,
+    episodeArg: 'ep46',
+    week: '2026-08-10',
+    baseline: '2026-08-07',
+    end: '2026-08-14',
+    stdout: quietStream,
+    stderr: quietStream,
+  })
+  assert.equal(result.status, 'BLOCKED')
+  assert.equal(result.gateResults['check-reveal-scan'], 'fail')
+  assert.equal(result.state.revealScan, 'absent')
+  assert.equal(result.state.revealDaily, 'absent')
+  assert.equal(result.state.verdicts, 'absent')
+  const spawned = fs.readFileSync(path.join(podcastDir, 'spawn.log'), 'utf8')
+    .trim().split('\n')
+  assert.equal(spawned.filter((name) => name === 'collect-reveal-scan.mjs').length, 1)
+})
+
+test('Friday resume 既有 reveal-scan 仍須先過 checker；checker 紅不得跑 daily', (t) => {
+  const { podcastDir } = makeFakeFridayPodcast(t)
+  fs.writeFileSync(path.join(podcastDir, 'ep46/reveal-scan-contract.json'), '{}\n')
+  fs.writeFileSync(
+    path.join(podcastDir, 'tools/collect-reveal-scan.mjs'),
+    [
+      "import fs from 'node:fs'",
+      "fs.appendFileSync('spawn.log', `collect-reveal-scan.mjs ${process.argv.slice(2).join(' ')}\\n`)",
+      "if (process.argv.includes('--check')) process.exit(9)",
+      "fs.writeFileSync('ep46/reveal-scan-contract.json', '{}\\n')",
+    ].join('\n'),
+  )
+  const result = runSlotShell({
+    podcastDir,
+    episodeArg: 'ep46',
+    week: '2026-08-10',
+    baseline: '2026-08-07',
+    end: '2026-08-14',
+    stdout: quietStream,
+    stderr: quietStream,
+  })
+  assert.equal(result.status, 'BLOCKED')
+  assert.equal(result.gateResults['check-reveal-scan'], 'fail')
+  assert.equal(result.state.revealScan, 'draft')
+  assert.equal(result.state.revealDaily, 'absent')
+  const spawned = fs.readFileSync(path.join(podcastDir, 'spawn.log'), 'utf8')
+  assert.match(spawned, /collect-reveal-scan\.mjs ep46 --check/)
+  assert.doesNotMatch(spawned, /collect-reveal-daily\.mjs/)
 })
 
 test('negative：--status 有缺件必回 REVIEW_REQUIRED/exit 3，不得紅燈 exit 0', (t) => {
@@ -1006,7 +1090,7 @@ test('Friday resume 有 finalization 但 registration cache 缺失時，先 dete
   )
   const resumed = runSlotShell(options)
   assert.equal(resumed.status, 'REVIEW_REQUIRED')
-  assert.deepEqual(resumed.ran, ['check-scoring-population', 'check-ma20-coverage'])
+  assert.deepEqual(resumed.ran, ['check-reveal-scan', 'check-ma20-coverage', 'check-reveal-daily', 'check-scoring-population'])
   assert.equal(fs.existsSync(path.join(evaluationRoot, 'issuance-cache.json')), true)
   assert.equal(fs.existsSync(path.join(evaluationRoot, 'issuance-index.json')), true)
   const scanCalls = fs.readFileSync(path.join(podcastDir, 'scan-args.jsonl'), 'utf8')
@@ -1045,7 +1129,7 @@ test('Friday resume 未重帶日期時，registration 採 canonical operational 
   })
 
   assert.equal(resumed.status, 'REVIEW_REQUIRED')
-  assert.deepEqual(resumed.ran, ['check-scoring-population', 'check-ma20-coverage'])
+  assert.deepEqual(resumed.ran, ['check-reveal-scan', 'check-ma20-coverage', 'check-reveal-daily', 'check-scoring-population'])
   assert.equal(fs.existsSync(path.join(evaluationRoot, 'issuance-cache.json')), true)
   assert.equal(fs.existsSync(path.join(evaluationRoot, 'issuance-index.json')), true)
   assert.equal(

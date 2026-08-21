@@ -33,6 +33,7 @@ const CALENDAR_LOOKBACK_DAYS = 14
 const PINNED_FETCH_ATTEMPTS = 3
 const PINNED_FETCH_BACKOFF_MS = [500, 1_500]
 const BENCHMARK_NAME = '發行量加權股價報酬指數'
+const TWSE_NO_DATA_STATUS = '很抱歉，沒有符合條件的資料!'
 const SOURCE_POLICY = '上市收盤走 TWSE MI_INDEX、上櫃走 TPEx dailyQuotes。除權息走 TWSE TWT49U/TWT49UDetail 與 TPEx tpex_exright_prepost；另以 TWSE TWTAUU/TWTB8U、TPEx tpex_spendi_history 擋未涵蓋的減資、面額變更與停復牌事件。全程官方源，沒有把 raw 冒充 total return。'
 
 export class RevealScanError extends Error {
@@ -143,9 +144,13 @@ function exactCodeSet(actual, expected, label) {
 function validateLock(lock, { requirePrice = true } = {}) {
   if (!lock || typeof lock !== 'object' || Array.isArray(lock)) fail('definition-lock root 必須是 object')
   const codes = lock.scoring_population?.codes?.map(String)
-  if (!Array.isArray(codes) || codes.length !== 8) fail('definition-lock.scoring_population.codes 必須恰有八檔')
+  if (!Array.isArray(codes) || codes.length === 0 || (requirePrice && codes.length !== 8)) {
+    fail(requirePrice
+      ? 'definition-lock.scoring_population.codes 必須恰有八檔'
+      : 'definition-lock.scoring_population.codes 必須是非空陣列')
+  }
   if (new Set(codes).size !== codes.length || codes.some((code) => !STOCK_ID.test(code))) {
-    fail('definition-lock.scoring_population.codes 必須是八個不重複四碼股票代號')
+    fail('definition-lock.scoring_population.codes 必須是不重複四碼股票代號')
   }
   const observation = lock.evaluation_window
   if (!observation?.start || !observation?.end) fail('definition-lock.evaluation_window 缺 start/end')
@@ -162,6 +167,57 @@ function validateLock(lock, { requirePrice = true } = {}) {
   parseIsoDate(price.end, 'price_window.end')
   if (price.end !== observation.end) fail('definition-lock.price_window.end 必須等於 evaluation_window.end')
   return { codes, observation, price }
+}
+
+function validateEpisodeBinding(lock, episodeArg) {
+  const expected = String(episodeArg ?? '').toUpperCase()
+  if (!/^EP\d+$/.test(expected) || lock?.episode !== expected) {
+    fail(`definition-lock.episode=${lock?.episode ?? '缺值'} 與 argv ${expected || '缺值'} 不一致`)
+  }
+}
+
+function twseResponseStatus(json, dataset, { allowNoData = false } = {}) {
+  const status = String(json?.stat ?? '').trim()
+  if (status === 'OK') return 'OK'
+  if (allowNoData && status === TWSE_NO_DATA_STATUS) return 'NO_DATA'
+  fail(`${dataset} stat=${status || '缺值'} 不在允許狀態`)
+}
+
+function parseTwseCorporateActionDetail(json, expectedCode, label) {
+  const status = String(json?.stat ?? '').trim()
+  if (status !== 'ok') fail(`${label} stat=${status || '缺值'} 必須是官方成功狀態 ok`)
+  const fields = json?.fields
+  const data = json?.data
+  if (!Array.isArray(fields) || !Array.isArray(data) || data.length !== 1 || !Array.isArray(data[0])) {
+    fail(`${label} fields/data 必須是 exact 單列`)
+  }
+  const codeIndex = colIndex(fields, '股票代號')
+  const actualCode = String(data[0][codeIndex] ?? '').trim()
+  if (actualCode !== expectedCode) fail(`${label} 股票代號=${actualCode || '缺值'} 與 ${expectedCode} 不一致`)
+  return Object.fromEntries(fields.map((field, index) => [field, data[0][index]]))
+}
+
+function validateTpexCorporateActionCoverage(json, priceWindow, label = 'TPEx tpex_exright_prepost') {
+  if (!Array.isArray(json) || json.length === 0) fail(`${label} root 必須是非空 array`)
+  const dates = json.map((row, index) => {
+    const date = rocToIso(row?.ExRrightsExDividendDate)
+    if (!date) fail(`${label}[${index}] 日期無法解析：${row?.ExRrightsExDividendDate}`)
+    parseIsoDate(date, `${label}[${index}] 日期`)
+    return date
+  })
+  const earliest = [...dates].sort().at(0)
+  if (earliest > priceWindow.start) {
+    fail(`${label} 滾動快照最早只到 ${dateLabel(earliest)}，未覆蓋計價起點 ${dateLabel(priceWindow.start)}`)
+  }
+  return dates
+}
+
+function validateTwseCorporateActionRange(json, priceWindow, label = 'TWSE TWT49U') {
+  const expectedStart = ymd(priceWindow.start)
+  const expectedEnd = ymd(priceWindow.end)
+  if (String(json?.strDate ?? '') !== expectedStart || String(json?.endDate ?? '') !== expectedEnd) {
+    fail(`${label} response range=${json?.strDate ?? '缺值'}→${json?.endDate ?? '缺值'} 與 ${expectedStart}→${expectedEnd} 不一致`)
+  }
 }
 
 function calendarSnapshot(calendar) {
@@ -243,7 +299,7 @@ export function resolveRevealScanWindows({ lock, scan }) {
   const { codes, observation, price } = validateLock(lock, { requirePrice: false })
   if (!scan || !Array.isArray(scan.rows)) fail('reveal-scan 缺 rows[]')
   const scoreRows = scan.rows.filter((row) => codes.includes(String(row?.id ?? '')))
-  exactCodeSet(scoreRows.map((row) => row.id), codes, 'reveal-scan scoring rows')
+  exactCodeSet([...new Set(scoreRows.map((row) => String(row.id)))], codes, 'reveal-scan scoring ids')
 
   const typedPrice = scan.meta?.price_window
   const typedObservation = scan.meta?.observation_window
@@ -317,11 +373,20 @@ function findTable(json, titlePart) {
   return (json?.tables ?? []).find((table) => String(table?.title ?? '').includes(titlePart)) ?? null
 }
 
-function parseTwseDay(json, date) {
+export function parseTwseDay(json, date) {
+  const status = twseResponseStatus(json, `TWSE MI_INDEX ${date}`, { allowNoData: true })
+  if (status === 'NO_DATA') {
+    if (json?.date != null && String(json.date) !== ymd(date)) {
+      fail(`TWSE MI_INDEX 休市回傳日期 ${json.date} ≠ ${date}`)
+    }
+    if (Array.isArray(json?.tables) && json.tables.some((table) => (table?.data?.length ?? 0) > 0)) {
+      fail(`TWSE MI_INDEX ${date} stat=NO_DATA 卻有行情列`)
+    }
+    return { status: 'CLOSED', quotes: {} }
+  }
   if (String(json?.date ?? '') !== ymd(date)) fail(`TWSE MI_INDEX 回傳日期 ${json?.date} ≠ ${date}`)
   const table = findTable(json, '每日收盤行情')
   if (!table || !Array.isArray(table.data) || table.data.length === 0) {
-    if (String(json?.stat ?? '').toUpperCase() !== 'OK') return { status: 'CLOSED', quotes: {} }
     fail(`TWSE MI_INDEX ${date} stat=OK 但每日收盤行情缺表／空表`)
   }
   const codeIndex = colIndex(table.fields ?? [], '證券代號')
@@ -336,13 +401,12 @@ function parseTwseDay(json, date) {
   return { status: 'COMPLETE', quotes }
 }
 
-function parseTpexDay(json, date) {
+export function parseTpexDay(json, date) {
   if (String(json?.date ?? '') !== ymd(date)) fail(`TPEx dailyQuotes 回傳日期 ${json?.date} ≠ ${date}`)
+  if (String(json?.stat ?? '').trim() !== 'ok') fail(`TPEx dailyQuotes ${date} stat=${json?.stat ?? '缺值'} 不合法`)
   const table = findTable(json, '上櫃股票行情')
-  if (!table || !Array.isArray(table.data) || table.data.length === 0) {
-    if (String(json?.stat ?? '').toLowerCase() !== 'ok') return { status: 'CLOSED', quotes: {} }
-    fail(`TPEx dailyQuotes ${date} stat=ok 但上櫃股票行情缺表／空表`)
-  }
+  if (!table || !Array.isArray(table.data)) fail(`TPEx dailyQuotes ${date} stat=ok 但上櫃股票行情缺表／data`)
+  if (table.data.length === 0) return { status: 'CLOSED', quotes: {} }
   const codeIndex = colIndex(table.fields ?? [], '代號', '股票代號')
   const nameIndex = colIndex(table.fields ?? [], '名稱', '股票名稱')
   const closeIndex = colIndex(table.fields ?? [], '收盤')
@@ -418,6 +482,7 @@ async function collectPinnedCalendar(lock, fetcher) {
 }
 
 function parseBenchmark(json, date) {
+  twseResponseStatus(json, `TWSE benchmark ${date}`)
   if (String(json?.date ?? '') !== ymd(date)) fail(`TWSE benchmark 回傳日期 ${json?.date} ≠ ${date}`)
   const table = findTable(json, '報酬指數(臺灣證券交易所)')
   if (!table || !Array.isArray(table.data) || table.data.length === 0) fail(`TWSE benchmark ${date} 缺報酬指數表`)
@@ -483,7 +548,7 @@ function normalizeAction(action, label) {
   return normalized
 }
 
-async function collectCorporateActions({ priceWindow, codes, fetcher }) {
+export async function collectCorporateActions({ priceWindow, codes, fetcher }) {
   const codeSet = new Set(codes)
   const twseUrl = `https://www.twse.com.tw/rwd/zh/exRight/TWT49U?startDate=${ymd(priceWindow.start)}&endDate=${ymd(priceWindow.end)}&response=json`
   const tpexUrl = 'https://www.tpex.org.tw/openapi/v1/tpex_exright_prepost'
@@ -502,11 +567,12 @@ async function collectCorporateActions({ priceWindow, codes, fetcher }) {
     raw_sha256: tpex.raw_sha256,
   }]
 
+  const twseStatus = twseResponseStatus(twse.json, 'TWSE TWT49U', { allowNoData: true })
+  validateTwseCorporateActionRange(twse.json, priceWindow)
   const fields = twse.json?.fields ?? []
   const data = twse.json?.data ?? []
-  if (String(twse.json?.stat ?? '').toUpperCase() === 'OK' && (!Array.isArray(fields) || !Array.isArray(data))) {
-    fail('TWSE TWT49U stat=OK 但 fields/data 不合法')
-  }
+  if (twseStatus === 'OK' && (!Array.isArray(fields) || !Array.isArray(data))) fail('TWSE TWT49U stat=OK 但 fields/data 不合法')
+  if (twseStatus === 'NO_DATA' && (!Array.isArray(data) || data.length !== 0)) fail('TWSE TWT49U stat=NO_DATA 卻有 data')
   if (Array.isArray(data) && data.length) {
     const indexes = {
       date: colIndex(fields, '資料日期'),
@@ -517,8 +583,11 @@ async function collectCorporateActions({ priceWindow, codes, fetcher }) {
     }
     for (const row of data) {
       const code = String(row[indexes.code] ?? '').trim()
+      if (!codeSet.has(code)) continue
       const date = rocChineseDate(row[indexes.date])
-      if (!codeSet.has(code) || !date || date <= priceWindow.start || date > priceWindow.end) continue
+      if (!date) fail(`TWSE TWT49U ${code} 資料日期無法解析：${row[indexes.date]}`)
+      parseIsoDate(date, `TWSE TWT49U ${code} 資料日期`)
+      if (date <= priceWindow.start || date > priceWindow.end) continue
       const kind = String(row[indexes.kind] ?? '').trim()
       let cash = kind.includes('息') ? strictNonNegative(num(row[indexes.value]), `TWSE TWT49U ${code}:${date} 權值+息值`) : 0
       let stockRatio = 0
@@ -530,10 +599,11 @@ async function collectCorporateActions({ priceWindow, codes, fetcher }) {
         if (parts.length !== 2 || !parts[0] || !parts[1]) fail(`TWSE TWT49U ${code}:${date} 詳細資料 key 不合法`)
         const detailUrl = `https://www.twse.com.tw/rwd/zh/exRight/TWT49UDetail?STK_NO=${parts[0]}&T1=${parts[1]}&response=json`
         const detail = await fetchPinned(fetcher, detailUrl, `reveal_scan_twse_action_detail_${parts[0]}_${parts[1]}`)
-        const detailFields = detail.json?.fields ?? []
-        const detailRow = detail.json?.data?.[0]
-        if (!detailRow) fail(`TWSE TWT49UDetail ${code}:${date} 無資料`)
-        const detailMap = Object.fromEntries(detailFields.map((field, index) => [field, detailRow[index]]))
+        const detailMap = parseTwseCorporateActionDetail(
+          detail.json,
+          code,
+          `TWSE TWT49UDetail ${code}:${date}`,
+        )
         cash = firstOfficialNumber(detailMap['(每股配發現金股利)除息'], `${code}:${date} 每股現金股利`)
         stockRatio = firstOfficialNumber(detailMap['A. 按普通股股東持股比例每千股無償配股'], `${code}:${date} 每千股無償配股`) / 1000
         subscriptionRatio = firstOfficialNumber(detailMap['按股東持股比例每千股認購'], `${code}:${date} 每千股認購`) / 1000
@@ -558,11 +628,14 @@ async function collectCorporateActions({ priceWindow, codes, fetcher }) {
     }
   }
 
-  if (!Array.isArray(tpex.json)) fail('TPEx tpex_exright_prepost root 必須是 array')
+  validateTpexCorporateActionCoverage(tpex.json, priceWindow)
   for (const row of tpex.json) {
     const code = String(row?.SecuritiesCompanyCode ?? '').trim()
+    if (!codeSet.has(code)) continue
     const date = rocToIso(row?.ExRrightsExDividendDate)
-    if (!codeSet.has(code) || !date || date <= priceWindow.start || date > priceWindow.end) continue
+    if (!date) fail(`TPEx tpex_exright_prepost ${code} 日期無法解析：${row?.ExRrightsExDividendDate}`)
+    parseIsoDate(date, `TPEx tpex_exright_prepost ${code} 日期`)
+    if (date <= priceWindow.start || date > priceWindow.end) continue
     actions.push(normalizeAction({
       code,
       date,
@@ -577,18 +650,59 @@ async function collectCorporateActions({ priceWindow, codes, fetcher }) {
   return { actions, sources }
 }
 
-function twseEventRows(json, dataset, codes, priceWindow) {
-  const data = json?.data ?? []
-  if (!Array.isArray(data)) fail(`${dataset} data 必須是 array`)
-  if (data.length === 0) return []
-  const fields = json?.fields ?? []
+export function twseEventRows(json, dataset, codes, priceWindow) {
+  const status = twseResponseStatus(json, dataset, { allowNoData: true })
+  if (status === 'NO_DATA') {
+    if (JSON.stringify(Object.keys(json).sort()) !== JSON.stringify(['stat'])) {
+      fail(`${dataset} stat=NO_DATA body 不是官方 exact generic shape`)
+    }
+    return []
+  }
+  const action = dataset === 'TWSE TWTAUU' ? 'TWTAUU' : dataset === 'TWSE TWTB8U' ? 'TWTB8U' : null
+  const titleNeedle = action === 'TWTAUU' ? '減資' : action === 'TWTB8U' ? '變更股票面額' : null
+  if (!action || json?.params?.action !== action || !String(json?.title ?? '').includes(titleNeedle)) {
+    fail(`${dataset} response dataset fingerprint 不一致`)
+  }
+  if (
+    json.params.startDate !== ymd(priceWindow.start)
+    || json.params.endDate !== ymd(priceWindow.end)
+    || json.params.response !== 'json'
+  ) fail(`${dataset} response params 與 price_window 不一致`)
+  const data = json?.data
+  const fields = json?.fields
+  if (!Array.isArray(data) || !Array.isArray(fields)) fail(`${dataset} fields/data 必須是 array`)
   const dateIndex = colIndex(fields, '恢復買賣日期')
   const codeIndex = colIndex(fields, '股票代號')
   const codeSet = new Set(codes)
   return data.filter((row) => {
-    const date = officialRocDate(row[dateIndex])
     const code = String(row[codeIndex] ?? '').trim()
-    return codeSet.has(code) && date && date > priceWindow.start && date <= priceWindow.end
+    if (!codeSet.has(code)) return false
+    const date = officialRocDate(row[dateIndex])
+    if (!date) fail(`${dataset} ${code} 恢復買賣日期無法解析：${row[dateIndex]}`)
+    parseIsoDate(date, `${dataset} ${code} 恢復買賣日期`)
+    return date > priceWindow.start && date <= priceWindow.end
+  })
+}
+
+export function tpexSuspensionRows(json, codes, priceWindow) {
+  if (!Array.isArray(json) || json.length === 0) fail('TPEx tpex_spendi_history root 必須是非空 array')
+  const codeSet = new Set(codes)
+  return json.filter((row, index) => {
+    for (const key of ['SecuritiesCompanyCode', 'DateOfSuspendedTrading', 'DateOfResumedTrading']) {
+      if (!Object.hasOwn(row ?? {}, key)) fail(`TPEx tpex_spendi_history[${index}] 缺 dataset fingerprint 欄 ${key}`)
+    }
+    const code = String(row?.SecuritiesCompanyCode ?? '').trim()
+    if (!code) fail(`TPEx tpex_spendi_history[${index}] SecuritiesCompanyCode 空白`)
+    const suspended = rocToIso(row.DateOfSuspendedTrading)
+    const resumed = rocToIso(row.DateOfResumedTrading)
+    if (row.DateOfSuspendedTrading && !suspended) fail(`TPEx tpex_spendi_history ${code} 停牌日無法解析`)
+    if (suspended) parseIsoDate(suspended, `TPEx tpex_spendi_history ${code} 停牌日`)
+    if (row.DateOfResumedTrading && !resumed) fail(`TPEx tpex_spendi_history ${code} 復牌日無法解析`)
+    if (resumed) parseIsoDate(resumed, `TPEx tpex_spendi_history ${code} 復牌日`)
+    if (!suspended && !resumed) fail(`TPEx tpex_spendi_history ${code} 停／復牌日全空`)
+    return codeSet.has(code) && [suspended, resumed].some((date) => (
+      date && date > priceWindow.start && date <= priceWindow.end
+    ))
   })
 }
 
@@ -621,16 +735,7 @@ async function collectExclusionChecks({ priceWindow, codes, fetcher }) {
   }
   const reductionRows = twseEventRows(responses.twseReduction, 'TWSE TWTAUU', codes, priceWindow)
   const parRows = twseEventRows(responses.twsePar, 'TWSE TWTB8U', codes, priceWindow)
-  if (!Array.isArray(responses.tpexSuspension)) fail('TPEx tpex_spendi_history root 必須是 array')
-  const codeSet = new Set(codes)
-  const suspensionRows = responses.tpexSuspension.filter((row) => {
-    const code = String(row?.SecuritiesCompanyCode ?? '').trim()
-    if (!codeSet.has(code)) return false
-    const suspended = rocToIso(row.DateOfSuspendedTrading)
-    const resumed = rocToIso(row.DateOfResumedTrading)
-    if (!suspended) fail(`TPEx tpex_spendi_history ${code} 停牌日無法解析`)
-    return suspended <= priceWindow.end && (!resumed || resumed > priceWindow.start)
-  })
+  const suspensionRows = tpexSuspensionRows(responses.tpexSuspension, codes, priceWindow)
   const result = {
     twse_reduction_resume_rows: reductionRows.length,
     twse_par_value_resume_rows: parRows.length,
@@ -690,6 +795,273 @@ function sourceFor(sources, id) {
   return source
 }
 
+const SOURCE_ENDPOINTS = {
+  'TWSE MI_INDEX': ['www.twse.com.tw', '/rwd/zh/afterTrading/MI_INDEX'],
+  'TPEx dailyQuotes': ['www.tpex.org.tw', '/www/zh-tw/afterTrading/dailyQuotes'],
+  'TWSE TWT49U/TWT49UDetail': ['www.twse.com.tw', '/rwd/zh/exRight/TWT49U'],
+  'TWSE TWT49UDetail': ['www.twse.com.tw', '/rwd/zh/exRight/TWT49UDetail'],
+  'TPEx tpex_exright_prepost': ['www.tpex.org.tw', '/openapi/v1/tpex_exright_prepost'],
+  'TWSE TWTAUU': ['www.twse.com.tw', '/exchangeReport/TWTAUU'],
+  'TWSE TWTB8U': ['www.twse.com.tw', '/exchangeReport/TWTB8U'],
+  'TPEx tpex_spendi_history': ['www.tpex.org.tw', '/openapi/v1/tpex_spendi_history'],
+}
+
+function validateOfficialUrl(value, dataset, role, label) {
+  const endpoint = SOURCE_ENDPOINTS[dataset]
+  if (!endpoint) fail(`${label} dataset=${dataset} 不在官方 source allowlist`)
+  let parsed
+  try {
+    parsed = new URL(String(value ?? ''))
+  } catch {
+    fail(`${label} URL 不合法`)
+  }
+  const [hostname, pathname] = endpoint
+  if (
+    parsed.protocol !== 'https:'
+    || parsed.hostname !== hostname
+    || parsed.port
+    || parsed.username
+    || parsed.password
+    || parsed.pathname !== pathname
+  ) fail(`${label} 不是 ${dataset} 凍結的官方 endpoint`)
+  if (dataset === 'TWSE MI_INDEX') {
+    const expectedType = String(role ?? '').startsWith('基準：') ? 'IND' : 'ALLBUT0999'
+    if (parsed.searchParams.get('type') !== expectedType || parsed.searchParams.get('response') !== 'json') {
+      fail(`${label} TWSE MI_INDEX type/response 不符 role`)
+    }
+  }
+  if (dataset === 'TPEx dailyQuotes' && parsed.searchParams.get('response') !== 'json') {
+    fail(`${label} TPEx dailyQuotes response 不符`)
+  }
+  if (dataset.startsWith('TWSE TWT49U') && parsed.searchParams.get('response') !== 'json') {
+    fail(`${label} TWSE 除權息 response 不符`)
+  }
+  return parsed
+}
+
+function validateSourceTraceEntry(source, label) {
+  if (!source?.dataset || !source?.role) fail(`${label} 缺 dataset/role`)
+  const urls = source.urls ?? (source.url ? [source.url] : [])
+  const hashes = source.raw_sha256
+  const hashList = Array.isArray(hashes) ? hashes : [hashes]
+  if (!Array.isArray(urls) || urls.length === 0) fail(`${label} 缺官方 URL`)
+  if (urls.length !== hashList.length) fail(`${label} URL/raw SHA cardinality 不一致`)
+  for (const [index, url] of urls.entries()) validateOfficialUrl(url, source.dataset, source.role, `${label}.urls[${index}]`)
+  if (hashList.length === 0 || hashList.some((hash) => !HEX64.test(String(hash ?? '')))) {
+    fail(`${label} 缺 pinned raw SHA`)
+  }
+}
+
+function readPinnedRaw(podcastDir, hash, label) {
+  if (!HEX64.test(String(hash ?? ''))) fail(`${label} raw SHA 不合法`)
+  const file = path.join(podcastDir, 'data', 'raw', `${hash}.json`)
+  if (!fs.existsSync(file)) fail(`${label} 缺 content-addressed raw：data/raw/${hash}.json`)
+  if (sha256File(file) !== hash) fail(`${label} raw 檔內容 SHA 與檔名不一致`)
+  try {
+    return JSON.parse(fs.readFileSync(file, 'utf8'))
+  } catch {
+    fail(`${label} raw 檔不是合法 JSON`)
+  }
+}
+
+function evidenceRegistry(doc) {
+  const registry = new Map()
+  for (const row of doc.rows) {
+    for (const source of row.source_trace) {
+      if (!source.source_id) continue
+      const descriptor = {
+        source_id: source.source_id,
+        dataset: source.dataset,
+        url: source.url,
+        raw_sha256: source.raw_sha256,
+      }
+      const existing = registry.get(source.source_id)
+      if (existing && JSON.stringify(existing) !== JSON.stringify(descriptor)) {
+        fail(`source_id=${source.source_id} 在不同 rows 的 evidence descriptor 不一致`)
+      }
+      registry.set(source.source_id, descriptor)
+    }
+  }
+  return registry
+}
+
+function actionsFromPinnedRaw(doc, codes, priceWindow, podcastDir) {
+  const codeSet = new Set(codes)
+  const registry = evidenceRegistry(doc)
+  const actions = []
+  const twseSource = registry.get('twse_corporate_actions')
+  const tpexSource = registry.get('tpex_corporate_actions')
+  if (doc.rows.some((row) => row.market === '上市') && !twseSource) fail('raw replay 缺 TWSE primary corporate action evidence')
+  if (doc.rows.some((row) => row.market === '上櫃') && !tpexSource) fail('raw replay 缺 TPEx primary corporate action evidence')
+
+  if (twseSource) {
+    const twseJson = readPinnedRaw(podcastDir, twseSource.raw_sha256, 'TWSE corporate actions')
+  const twseStatus = twseResponseStatus(twseJson, 'TWSE TWT49U raw replay', { allowNoData: true })
+  validateTwseCorporateActionRange(twseJson, priceWindow, 'TWSE TWT49U raw replay')
+  const twseFields = twseJson?.fields ?? []
+  const twseData = twseJson?.data ?? []
+  if (!Array.isArray(twseData) || (twseStatus === 'OK' && !Array.isArray(twseFields))) {
+    fail('TWSE TWT49U raw replay fields/data 不合法')
+  }
+  if (twseStatus === 'NO_DATA' && twseData.length) fail('TWSE TWT49U raw replay NO_DATA 卻有 rows')
+  if (twseData.length) {
+    const indexes = {
+      date: colIndex(twseFields, '資料日期'),
+      code: colIndex(twseFields, '股票代號'),
+      value: colIndex(twseFields, '權值+息值'),
+      kind: colIndex(twseFields, '權/息'),
+      detail: colIndex(twseFields, '詳細資料'),
+    }
+    for (const row of twseData) {
+      const code = String(row[indexes.code] ?? '').trim()
+      if (!codeSet.has(code)) continue
+      const date = rocChineseDate(row[indexes.date])
+      if (!date) fail(`TWSE TWT49U raw replay ${code} 日期無法解析`)
+      parseIsoDate(date, `TWSE TWT49U raw replay ${code} 日期`)
+      if (date <= priceWindow.start || date > priceWindow.end) continue
+      const kind = String(row[indexes.kind] ?? '').trim()
+      let cash = kind.includes('息') ? strictNonNegative(num(row[indexes.value]), `${code}:${date} raw 權值+息值`) : 0
+      let stockRatio = 0
+      let subscriptionRatio = 0
+      let subscriptionPrice = 0
+      let sourceEvidenceId = 'twse_corporate_actions'
+      if (kind.includes('權')) {
+        const parts = String(row[indexes.detail] ?? '').replace(/[^\w,.-]/g, '').split(',')
+        if (parts.length !== 2 || !parts[0] || !parts[1]) fail(`TWSE TWT49U raw replay ${code}:${date} detail key 不合法`)
+        sourceEvidenceId = `twse_corporate_action_detail_${code}_${ymd(date)}`
+        const detailSource = registry.get(sourceEvidenceId)
+        if (!detailSource) fail(`raw replay 缺 ${sourceEvidenceId}`)
+        const detailUrl = new URL(detailSource.url)
+        if (detailUrl.searchParams.get('STK_NO') !== parts[0] || detailUrl.searchParams.get('T1') !== parts[1]) {
+          fail(`${sourceEvidenceId} URL key 與 TWT49U raw 不一致`)
+        }
+        const detailJson = readPinnedRaw(podcastDir, detailSource.raw_sha256, sourceEvidenceId)
+        const detailMap = parseTwseCorporateActionDetail(detailJson, code, sourceEvidenceId)
+        cash = firstOfficialNumber(detailMap['(每股配發現金股利)除息'], `${code}:${date} 每股現金股利`)
+        stockRatio = firstOfficialNumber(detailMap['A. 按普通股股東持股比例每千股無償配股'], `${code}:${date} 每千股無償配股`) / 1000
+        subscriptionRatio = firstOfficialNumber(detailMap['按股東持股比例每千股認購'], `${code}:${date} 每千股認購`) / 1000
+        subscriptionPrice = firstOfficialNumber(detailMap['每股認購金額'], `${code}:${date} 每股認購金額`)
+      }
+      actions.push(normalizeAction({
+        code,
+        date,
+        cash_dividend: cash,
+        stock_dividend_ratio: stockRatio,
+        subscription_ratio: subscriptionRatio,
+        subscription_price: subscriptionPrice,
+        source_evidence_id: sourceEvidenceId,
+      }, `TWSE raw action ${code}:${date}`))
+    }
+  }
+
+  }
+
+  if (tpexSource) {
+    const tpexJson = readPinnedRaw(podcastDir, tpexSource.raw_sha256, 'TPEx corporate actions')
+    validateTpexCorporateActionCoverage(tpexJson, priceWindow, 'TPEx corporate actions raw replay')
+    for (const row of tpexJson) {
+    const code = String(row?.SecuritiesCompanyCode ?? '').trim()
+    if (!codeSet.has(code)) continue
+    const date = rocToIso(row?.ExRrightsExDividendDate)
+    if (!date) fail(`TPEx corporate actions raw replay ${code} 日期無法解析`)
+    parseIsoDate(date, `TPEx corporate actions raw replay ${code} 日期`)
+    if (date <= priceWindow.start || date > priceWindow.end) continue
+      actions.push(normalizeAction({
+      code,
+      date,
+      cash_dividend: officialNonNegative(row.CashDividend, `TPEx raw ${code}:${date} CashDividend`),
+      stock_dividend_ratio: officialNonNegative(row.StockDividendRatio, `TPEx raw ${code}:${date} StockDividendRatio`),
+      subscription_ratio: officialNonNegative(row.SubscriptionRatioToNewSharesIssued, `TPEx raw ${code}:${date} SubscriptionRatioToNewSharesIssued`),
+      subscription_price: officialNonNegative(row.SubscriptionPricePerShare, `TPEx raw ${code}:${date} SubscriptionPricePerShare`),
+      source_evidence_id: 'tpex_corporate_actions',
+      }, `TPEx raw action ${code}:${date}`))
+    }
+  }
+  return actions.sort((left, right) => left.code.localeCompare(right.code) || left.date.localeCompare(right.date))
+}
+
+function verifyExclusionRaw(doc, codes, priceWindow, podcastDir) {
+  const sourceByDataset = new Map(doc.meta.corporate_action_exclusion_checks.sources.map((source) => [source.dataset, source]))
+  const reduction = twseEventRows(
+    readPinnedRaw(podcastDir, sourceByDataset.get('TWSE TWTAUU').raw_sha256, 'TWSE TWTAUU'),
+    'TWSE TWTAUU', codes, priceWindow,
+  )
+  const par = twseEventRows(
+    readPinnedRaw(podcastDir, sourceByDataset.get('TWSE TWTB8U').raw_sha256, 'TWSE TWTB8U'),
+    'TWSE TWTB8U', codes, priceWindow,
+  )
+  const suspension = tpexSuspensionRows(
+    readPinnedRaw(podcastDir, sourceByDataset.get('TPEx tpex_spendi_history').raw_sha256, 'TPEx tpex_spendi_history'),
+    codes, priceWindow,
+  )
+  const expected = doc.meta.corporate_action_exclusion_checks
+  if (
+    reduction.length !== expected.twse_reduction_resume_rows
+    || par.length !== expected.twse_par_value_resume_rows
+    || suspension.length !== expected.tpex_target_suspension_rows
+  ) fail('corporate action exclusion counts 與 pinned raw 不一致')
+}
+
+function verifyPinnedRawEvidence(doc, lock, podcastDir, windows) {
+  const calendarDays = new Map()
+  for (const entry of doc.meta.trading_calendar.observations) {
+    const twseRaw = readPinnedRaw(podcastDir, entry.twse_source_sha256, `calendar ${entry.date} TWSE`)
+    const tpexRaw = readPinnedRaw(podcastDir, entry.tpex_source_sha256, `calendar ${entry.date} TPEx`)
+    const twse = parseTwseDay(twseRaw, entry.date)
+    const tpex = parseTpexDay(tpexRaw, entry.date)
+    if (twse.status !== tpex.status || twse.status !== entry.status) {
+      fail(`calendar ${entry.date} raw status 與 snapshot 不一致`)
+    }
+    calendarDays.set(entry.date, { twse, tpex })
+  }
+
+  const requiredDates = [windows.priceWindow.start, ...windows.priceWindow.session_dates]
+  for (const row of doc.rows) {
+    for (const date of requiredDates) {
+      const day = calendarDays.get(date)
+      if (!day) fail(`${row.id} 缺 ${date} raw calendar day`)
+      const twseQuote = day.twse.quotes[row.id]
+      const tpexQuote = day.tpex.quotes[row.id]
+      if (Boolean(twseQuote) === Boolean(tpexQuote)) fail(`${row.id} ${date} raw 行情不是 exact 單一市場`)
+      const actualMarket = tpexQuote ? '上櫃' : '上市'
+      if (actualMarket !== row.market) fail(`${row.id} market=${row.market} 與 raw 行情市場 ${actualMarket} 不一致`)
+      if (date === windows.priceWindow.start && (tpexQuote ?? twseQuote).close !== row.close_start) {
+        fail(`${row.id} close_start 與 raw 行情不一致`)
+      }
+      if (date === windows.priceWindow.end && (tpexQuote ?? twseQuote).close !== row.close_end) {
+        fail(`${row.id} close_end 與 raw 行情不一致`)
+      }
+    }
+  }
+
+  const benchmark = doc.meta.benchmark
+  const benchmarkStartRaw = readPinnedRaw(podcastDir, benchmark.raw_sha256[0], 'benchmark start')
+  const benchmarkEndRaw = readPinnedRaw(podcastDir, benchmark.raw_sha256[1], 'benchmark end')
+  if (
+    parseBenchmark(benchmarkStartRaw, benchmark.start_date) !== benchmark.start_value
+    || parseBenchmark(benchmarkEndRaw, benchmark.end_date) !== benchmark.end_value
+  ) fail('benchmark value 與 pinned raw 不一致')
+
+  const rawActions = actionsFromPinnedRaw(doc, lock.scoring_population.codes.map(String), windows.priceWindow, podcastDir)
+  const storedActions = doc.rows
+    .flatMap((row) => row.corporate_actions ?? [])
+    .map((action, index) => normalizeAction(action, `stored raw comparison[${index}]`))
+    .sort((left, right) => left.code.localeCompare(right.code) || left.date.localeCompare(right.date))
+  if (JSON.stringify(rawActions) !== JSON.stringify(storedActions)) {
+    fail('corporate actions 與 pinned official raw 不是 exact equality')
+  }
+  verifyExclusionRaw(doc, lock.scoring_population.codes.map(String), windows.priceWindow, podcastDir)
+
+  const otherHashes = [
+    ...doc.rows.flatMap((row) => row.source_trace.flatMap((source) => (
+      Array.isArray(source.raw_sha256) ? source.raw_sha256 : [source.raw_sha256]
+    ))),
+    ...doc.meta.corporate_action_exclusion_checks.sources.map((source) => source.raw_sha256),
+  ]
+  for (const hash of new Set(otherHashes)) readPinnedRaw(podcastDir, hash, 'source trace')
+  return true
+}
+
 export function buildRevealScanContract({
   episodeArg,
   lock,
@@ -703,6 +1075,7 @@ export function buildRevealScanContract({
 }) {
   const { codes } = validateLock(lock)
   if (!/^ep\d+$/.test(String(episodeArg ?? ''))) fail('episodeArg 必須是 ep<N>')
+  validateEpisodeBinding(lock, episodeArg)
   if (!Array.isArray(sourceCalls)) fail('source published calls 必須是 array')
   const scoredCalls = sourceCalls.filter((call) => call.scored !== false)
   exactCodeSet(scoredCalls.map((call) => call.code), codes, 'source scored calls')
@@ -737,10 +1110,19 @@ export function buildRevealScanContract({
 
   if (!Array.isArray(corporateActions) || !Array.isArray(corporateActionSources)) fail('corporate action inputs 不合法')
   const normalizedActions = corporateActions.map((action, index) => normalizeAction(action, `corporateActions[${index}]`))
+  const actionKeys = new Set()
+  for (const action of normalizedActions) {
+    const key = `${action.code}:${action.date}`
+    if (actionKeys.has(key)) fail(`corporateActions 有重複 code/date：${key}`)
+    actionKeys.add(key)
+  }
+  const sourceIds = new Set()
   for (const [index, source] of corporateActionSources.entries()) {
     if (!source?.source_id || !source?.dataset || !source?.url || !HEX64.test(String(source?.raw_sha256 ?? ''))) {
       fail(`corporateActionSources[${index}] 缺 source_id/dataset/url/raw_sha256`)
     }
+    if (sourceIds.has(source.source_id)) fail(`corporateActionSources source_id 重複：${source.source_id}`)
+    sourceIds.add(source.source_id)
   }
   if (
     exclusionChecks?.twse_reduction_resume_rows !== 0
@@ -768,7 +1150,15 @@ export function buildRevealScanContract({
     const startClose = quoteRecords.find((quote) => quote.date === priceWindow.start)?.close
     const endClose = quoteRecords.find((quote) => quote.date === priceWindow.end)?.close
     const actions = normalizedActions.filter((action) => action.code === code && action.date > priceWindow.start && action.date <= priceWindow.end)
-    for (const action of actions) sourceFor(corporateActionSources, action.source_evidence_id)
+    for (const action of actions) {
+      const source = sourceFor(corporateActionSources, action.source_evidence_id)
+      const sourceMatchesMarket = marketKey === 'tpex'
+        ? source.dataset === 'TPEx tpex_exright_prepost'
+        : source.dataset.startsWith('TWSE TWT49U')
+      if (!sourceMatchesMarket) {
+        fail(`${code} ${action.date} 公司行動來源 ${source.dataset} 與行情市場 ${marketKey} 不一致`)
+      }
+    }
     const rawReturn = ((endClose / startClose) - 1) * 100
     const calculation = actionCalculation(startClose, endClose, actions)
     const market = marketKey === 'tpex' ? '上櫃' : '上市'
@@ -784,20 +1174,25 @@ export function buildRevealScanContract({
       urls: [quoteSource.url, endQuoteSource.url],
       raw_sha256: [quoteSource.raw_sha256, endQuoteSource.raw_sha256],
     }, {
+      source_id: primaryActionSource.source_id,
       dataset: actionDataset,
       role: `公司行動查證（${dateLabel(observationWindow.start)}→${dateLabel(observationWindow.end)}，目標 ${actions.length} 列）`,
       url: primaryActionSource.url,
       raw_sha256: primaryActionSource.raw_sha256,
-      ...(actions.length ? { event_sources: [...new Set(actions.map((action) => action.source_evidence_id))] } : {}),
+      ...(actions.some((action) => action.source_evidence_id === primaryActionSource.source_id)
+        ? { event_sources: [primaryActionSource.source_id] }
+        : {}),
     }, ...[...new Set(actions.map((action) => action.source_evidence_id))]
       .filter((sourceId) => sourceId !== primaryActionSource.source_id)
       .map((sourceId) => {
         const source = sourceFor(corporateActionSources, sourceId)
         return {
+          source_id: source.source_id,
           dataset: source.dataset,
           role: `公司行動逐事件明細（${sourceId}）`,
           url: source.url,
           raw_sha256: source.raw_sha256,
+          event_sources: [source.source_id],
         }
       }), {
       dataset: 'TWSE MI_INDEX',
@@ -865,12 +1260,21 @@ export function buildRevealScanContract({
   return doc
 }
 
-export function validateRevealScanContract(doc, lock) {
+export function validateRevealScanContract(doc, lock, { podcastDir = null } = {}) {
   const { codes } = validateLock(lock)
-  const { priceWindow, observationWindow } = resolveRevealScanWindows({ lock, scan: doc })
+  if (doc?.meta?.contract_version !== 'v3-typed-windows') fail('meta.contract_version 必須是 v3-typed-windows')
+  const resolved = resolveRevealScanWindows({ lock, scan: doc })
+  const derived = deriveWindowsFromPinnedCalendar(lock, doc.meta?.trading_calendar)
+  for (const key of ['priceWindow', 'observationWindow']) {
+    if (JSON.stringify(resolved[key]) !== JSON.stringify(derived[key])) {
+      fail(`meta.${key} 與 pinned official trading calendar 導出結果不一致`)
+    }
+  }
+  const { priceWindow, observationWindow } = derived
   if (doc.rows.length !== codes.length) fail(`reveal-scan rows 必須 exact ${codes.length} 列`)
   exactCodeSet(doc.rows.map((row) => row.id), codes, 'reveal-scan rows')
   for (const row of doc.rows) {
+    if (!String(row.name ?? '').trim()) fail(`${row.id}.name 不得空白`)
     if (!['上市', '上櫃'].includes(row.market)) fail(`${row.id} 缺 market 或 market 不合法`)
     if (typeof row.corporate_action_flag !== 'boolean') fail(`${row.id}.corporate_action_flag 必須是 boolean`)
     for (const key of [
@@ -887,6 +1291,66 @@ export function validateRevealScanContract(doc, lock) {
     if (row.return_basis !== 'total_return_adjusted' || row.return_status !== 'ok') fail(`${row.id} return basis/status 不合法`)
     if (!Array.isArray(row.corporate_action_types) || !Array.isArray(row.source_trace) || row.source_trace.length < 3) {
       fail(`${row.id} corporate_action_types/source_trace 不合法`)
+    }
+    for (const [index, source] of row.source_trace.entries()) {
+      validateSourceTraceEntry(source, `${row.id}.source_trace[${index}]`)
+    }
+    const expectedQuoteDataset = row.market === '上櫃' ? 'TPEx dailyQuotes' : 'TWSE MI_INDEX'
+    const expectedActionDataset = row.market === '上櫃' ? 'TPEx tpex_exright_prepost' : 'TWSE TWT49U/TWT49UDetail'
+    const datasets = new Set(row.source_trace.map((source) => source.dataset))
+    if (!datasets.has(expectedQuoteDataset) || !datasets.has(expectedActionDataset) || !datasets.has('TWSE MI_INDEX')) {
+      fail(`${row.id} source_trace 缺行情／公司行動／benchmark 官方 dataset`)
+    }
+    const quoteTrace = row.source_trace.find((source) => source.dataset === expectedQuoteDataset && String(source.role).includes('收盤價'))
+    const quoteUrls = quoteTrace?.urls ?? []
+    if (quoteUrls.length !== 2) fail(`${row.id} 行情 source trace 必須 exact 起訖兩個 URL`)
+    const quoteDates = quoteUrls.map((url) => {
+      const raw = new URL(url).searchParams.get('date') ?? ''
+      return raw.includes('/') ? raw.replaceAll('/', '-') : raw.replace(/^(\d{4})(\d{2})(\d{2})$/, '$1-$2-$3')
+    })
+    if (JSON.stringify(quoteDates) !== JSON.stringify([priceWindow.start, priceWindow.end])) {
+      fail(`${row.id} 行情 source trace 日期與 price_window 不一致`)
+    }
+    const calendarByDate = new Map(doc.meta.trading_calendar.observations.map((entry) => [entry.date, entry]))
+    const marketHashKey = row.market === '上櫃' ? 'tpex_source_sha256' : 'twse_source_sha256'
+    const expectedQuoteHashes = [priceWindow.start, priceWindow.end].map((date) => calendarByDate.get(date)?.[marketHashKey])
+    if (JSON.stringify(quoteTrace.raw_sha256) !== JSON.stringify(expectedQuoteHashes)) {
+      fail(`${row.id} 行情 source trace SHA 與 pinned calendar 不一致`)
+    }
+    const benchmarkTrace = row.source_trace.find((source) => source.dataset === 'TWSE MI_INDEX' && String(source.role).startsWith('基準：'))
+    if (
+      !benchmarkTrace
+      || JSON.stringify(benchmarkTrace.urls) !== JSON.stringify(doc.meta?.benchmark?.source_urls)
+      || JSON.stringify(benchmarkTrace.raw_sha256) !== JSON.stringify(doc.meta?.benchmark?.raw_sha256)
+    ) fail(`${row.id} benchmark source trace 未 exact 綁定 meta.benchmark`)
+    const primaryActionTrace = row.source_trace.find((source) => source.dataset === expectedActionDataset && String(source.role).startsWith('公司行動查證'))
+    if (!primaryActionTrace) fail(`${row.id} 缺 primary 公司行動 source trace`)
+    const primaryActionUrl = new URL(primaryActionTrace.url)
+    if (
+      row.market === '上市'
+      && (
+        primaryActionUrl.searchParams.get('startDate') !== ymd(priceWindow.start)
+        || primaryActionUrl.searchParams.get('endDate') !== ymd(priceWindow.end)
+      )
+    ) fail(`${row.id} 公司行動 source trace 日期與 price_window 不一致`)
+    const traceBySourceId = new Map()
+    for (const [index, source] of row.source_trace.entries()) {
+      if (!source.source_id) {
+        if (Array.isArray(source.event_sources) && source.event_sources.length) {
+          fail(`${row.id}.source_trace[${index}] 有 event_sources 卻缺 source_id`)
+        }
+        continue
+      }
+      if (traceBySourceId.has(source.source_id)) fail(`${row.id} source_trace source_id 重複：${source.source_id}`)
+      traceBySourceId.set(source.source_id, source)
+      if (
+        source.event_sources != null
+        && (
+          !Array.isArray(source.event_sources)
+          || source.event_sources.length !== 1
+          || source.event_sources[0] !== source.source_id
+        )
+      ) fail(`${row.id} source_trace event_sources 未 exact 綁定自己的 source_id`)
     }
     const rawExpected = ((row.close_end / row.close_start) - 1) * 100
     if (Math.abs(rawExpected - row.raw_pct) > 0.000001 || Math.abs(rawExpected - row.debug_raw_return_pct) > 0.000001) {
@@ -907,13 +1371,38 @@ export function validateRevealScanContract(doc, lock) {
       if (!Array.isArray(row.corporate_actions) || row.corporate_actions.length === 0) {
         fail(`${row.id} corporate_action_flag=true 但缺 corporate_actions[]`)
       }
+      const storedActionKeys = new Set()
       for (const [index, action] of row.corporate_actions.entries()) {
         if (String(action?.code ?? '') !== String(row.id)) fail(`${row.id}.corporate_actions[${index}].code 不一致`)
+        const storedKey = `${action.code}:${action.date}`
+        if (storedActionKeys.has(storedKey)) fail(`${row.id}.corporate_actions 有重複 code/date：${storedKey}`)
+        storedActionKeys.add(storedKey)
         if (action.date <= priceWindow.start || action.date > priceWindow.end) {
           fail(`${row.id}.corporate_actions[${index}].date 不在 price_window`)
         }
+        const evidence = traceBySourceId.get(action.source_evidence_id)
+        if (!evidence || !evidence.event_sources?.includes(action.source_evidence_id)) {
+          fail(`${row.id} 公司行動 ${action.source_evidence_id} 沒有對應的 evidence source trace`)
+        }
+        const evidenceMatchesMarket = row.market === '上櫃'
+          ? evidence.dataset === 'TPEx tpex_exright_prepost'
+          : evidence.dataset === 'TWSE TWT49U/TWT49UDetail' || evidence.dataset === 'TWSE TWT49UDetail'
+        if (!evidenceMatchesMarket) fail(`${row.id} 公司行動 evidence dataset 與 market 不一致`)
+        const expectedEvidenceId = evidence.dataset === 'TPEx tpex_exright_prepost'
+          ? 'tpex_corporate_actions'
+          : evidence.dataset === 'TWSE TWT49U/TWT49UDetail'
+            ? 'twse_corporate_actions'
+            : evidence.dataset === 'TWSE TWT49UDetail'
+              ? `twse_corporate_action_detail_${row.id}_${ymd(action.date)}`
+              : null
+        if (action.source_evidence_id !== expectedEvidenceId) {
+          fail(`${row.id} 公司行動 source_evidence_id 與官方 dataset/date 不一致`)
+        }
       }
       const calculation = actionCalculation(row.close_start, row.close_end, row.corporate_actions)
+      if (JSON.stringify(row.corporate_action_types) !== JSON.stringify(calculation.types)) {
+        fail(`${row.id} corporate_action_types 與逐事件重算不一致`)
+      }
       if (
         Math.abs(calculation.cashPerInitialShare - cash) > 0.00000001
         || Math.abs(calculation.stockSharesPerInitialShare - stock) > 0.00000001
@@ -936,6 +1425,10 @@ export function validateRevealScanContract(doc, lock) {
       }
       if (Math.abs(row.adj_pct - row.raw_pct) > 0.000001) fail(`${row.id} 無事件但 adj_pct ≠ raw_pct`)
     }
+    const expectedAdjustmentMethod = row.corporate_action_flag
+      ? 'official_event_total_return'
+      : 'none_required_no_action_in_window'
+    if (row.adjustment_method !== expectedAdjustmentMethod) fail(`${row.id}.adjustment_method 不符事件狀態`)
     if (Math.abs(round(row.adj_pct, 4) - row.published_return_pct) > 0.0001) fail(`${row.id} published_return_pct 重算不符`)
     const excessExpected = round(row.published_return_pct - doc.meta?.benchmark?.return_pct, 4)
     if (strictFinite(excessExpected) === null || Math.abs(excessExpected - row.excess_pp_vs_taiex_total_return) > 0.0001) {
@@ -947,6 +1440,21 @@ export function validateRevealScanContract(doc, lock) {
     fail('meta.benchmark 日期與 price_window 不一致')
   }
   if (doc.meta?.benchmark?.name !== BENCHMARK_NAME) fail(`meta.benchmark.name 必須是 ${BENCHMARK_NAME}`)
+  if (
+    !Array.isArray(doc.meta?.benchmark?.source_urls)
+    || doc.meta.benchmark.source_urls.length !== 2
+    || doc.meta.benchmark.source_urls.some((url) => !String(url ?? '').startsWith('https://'))
+    || !Array.isArray(doc.meta?.benchmark?.raw_sha256)
+    || doc.meta.benchmark.raw_sha256.length !== 2
+    || doc.meta.benchmark.raw_sha256.some((hash) => !HEX64.test(String(hash ?? '')))
+  ) fail('meta.benchmark 缺兩端官方 URL/raw SHA')
+  const benchmarkUrlDates = doc.meta.benchmark.source_urls.map((url, index) => {
+    const parsed = validateOfficialUrl(url, 'TWSE MI_INDEX', '基準：', `meta.benchmark.source_urls[${index}]`)
+    return parsed.searchParams.get('date')
+  })
+  if (JSON.stringify(benchmarkUrlDates) !== JSON.stringify([ymd(priceWindow.start), ymd(priceWindow.end)])) {
+    fail('meta.benchmark source URL 日期與 price_window 不一致')
+  }
   for (const key of ['start_value', 'end_value']) {
     if (strictPositive(doc.meta?.benchmark?.[key]) === null) fail(`meta.benchmark.${key} 不是正數`)
   }
@@ -961,8 +1469,51 @@ export function validateRevealScanContract(doc, lock) {
       fail(`meta.corporate_action_exclusion_checks.${key} 必須是 number 0`)
     }
   }
+  const exclusionSources = doc.meta?.corporate_action_exclusion_checks?.sources
+  const requiredExclusionDatasets = ['TWSE TWTAUU', 'TWSE TWTB8U', 'TPEx tpex_spendi_history']
+  if (!Array.isArray(exclusionSources) || exclusionSources.length !== requiredExclusionDatasets.length) {
+    fail('corporate_action_exclusion_checks.sources 必須 exact 三個官方 dataset')
+  }
+  const actualExclusionDatasets = exclusionSources.map((source, index) => {
+    if (!HEX64.test(String(source?.raw_sha256 ?? ''))) {
+      fail(`corporate_action_exclusion_checks.sources[${index}] 缺官方 URL/raw SHA`)
+    }
+    const parsed = validateOfficialUrl(
+      source.url,
+      source.dataset,
+      '排除事件',
+      `corporate_action_exclusion_checks.sources[${index}]`,
+    )
+    if (
+      source.dataset.startsWith('TWSE ')
+      && (
+        parsed.searchParams.get('startDate') !== ymd(priceWindow.start)
+        || parsed.searchParams.get('endDate') !== ymd(priceWindow.end)
+        || parsed.searchParams.get('response') !== 'json'
+      )
+    ) fail(`corporate_action_exclusion_checks.sources[${index}] 日期／response 與 price_window 不一致`)
+    return source.dataset
+  })
+  if (
+    new Set(actualExclusionDatasets).size !== actualExclusionDatasets.length
+    || JSON.stringify([...actualExclusionDatasets].sort()) !== JSON.stringify([...requiredExclusionDatasets].sort())
+  ) fail('corporate_action_exclusion_checks.sources dataset 集合不符')
   if (observationWindow.start !== lock.evaluation_window.start || observationWindow.end !== lock.evaluation_window.end) {
     fail('observation window 漂移')
+  }
+  if (podcastDir) {
+    const resolvedPodcastDir = path.resolve(podcastDir)
+    verifyPinnedRawEvidence(doc, lock, resolvedPodcastDir, { priceWindow, observationWindow })
+    const lockedCalls = readLockedSourceCalls({ podcastDir: resolvedPodcastDir, lock })
+      .filter((call) => call.scored !== false)
+    exactCodeSet(lockedCalls.map((call) => call.code), codes, 'source snapshot scored calls')
+    const lockedNameByCode = new Map(lockedCalls.map((call) => [String(call.code), String(call.name ?? '').trim()]))
+    for (const row of doc.rows) {
+      const lockedName = lockedNameByCode.get(row.id)
+      if (!lockedName || row.name !== lockedName) {
+        fail(`${row.id}.name=${row.name || '缺值'} 與 locked source snapshot name=${lockedName || '缺值'} 不一致`)
+      }
+    }
   }
   return true
 }
@@ -988,6 +1539,7 @@ export async function collectRevealScan({
   const lockPath = path.join(podcastDir, episodeArg, 'definition-lock.json')
   if (!fs.existsSync(lockPath)) fail(`缺 ${episodeArg}/definition-lock.json`)
   const lock = JSON.parse(fs.readFileSync(lockPath, 'utf8'))
+  validateEpisodeBinding(lock, episodeArg)
   const { codes } = validateLock(lock)
   const sourceCalls = readLockedSourceCalls({ podcastDir, lock })
   const { calendar, marketDays } = await collectPinnedCalendar(lock, fetcher)
@@ -1008,6 +1560,26 @@ export async function collectRevealScan({
   })
 }
 
+export function checkStoredRevealScan({
+  episodeArg,
+  podcastDir = defaultPodcastDir,
+}) {
+  const lockPath = path.join(podcastDir, episodeArg, 'definition-lock.json')
+  const contractPath = path.join(podcastDir, episodeArg, 'reveal-scan-contract.json')
+  if (!fs.existsSync(lockPath)) fail(`缺 ${episodeArg}/definition-lock.json`)
+  if (!fs.existsSync(contractPath)) fail(`缺 ${episodeArg}/reveal-scan-contract.json`)
+  const lock = JSON.parse(fs.readFileSync(lockPath, 'utf8'))
+  const doc = JSON.parse(fs.readFileSync(contractPath, 'utf8'))
+  validateEpisodeBinding(lock, episodeArg)
+  // v2 歷史集沒有 price_window，且母體曾合法為 7／11 檔；不得用 EP48 的
+  // v3 八檔契約倒打歷史 resume。歷史檔只重驗其既有相容 seam（母體 exact +
+  // scoring windows 一致）；只要 lock 已宣告 price_window，就一律走 v3 嚴格驗證，
+  // 因此刪 contract_version 也不能把新檔降級繞過 checker。
+  if (lock.price_window) validateRevealScanContract(doc, lock, { podcastDir })
+  else resolveRevealScanWindows({ lock, scan: doc })
+  return doc
+}
+
 function atomicWrite(file, value) {
   fs.mkdirSync(path.dirname(file), { recursive: true })
   const temporary = `${file}.tmp-${process.pid}`
@@ -1018,11 +1590,21 @@ function atomicWrite(file, value) {
 export async function main(argv = process.argv.slice(2)) {
   const episodeArg = argv.find((value) => /^ep\d+$/.test(value))
   const doWrite = argv.includes('--write')
-  if (!episodeArg || argv.some((value) => value !== episodeArg && value !== '--write')) {
-    console.error('用法：node tools/collect-reveal-scan.mjs ep48 [--write]')
+  const checkOnly = argv.includes('--check')
+  if (
+    !episodeArg
+    || (doWrite && checkOnly)
+    || argv.some((value) => value !== episodeArg && value !== '--write' && value !== '--check')
+  ) {
+    console.error('用法：node tools/collect-reveal-scan.mjs ep48 [--write | --check]')
     return 2
   }
   try {
+    if (checkOnly) {
+      const doc = checkStoredRevealScan({ episodeArg })
+      console.log(`REVEAL-SCAN CHECK PASS ${episodeArg.toUpperCase()} rows=${doc.rows.length}`)
+      return 0
+    }
     const doc = await collectRevealScan({ episodeArg })
     const price = doc.meta.price_window
     const observation = doc.meta.observation_window

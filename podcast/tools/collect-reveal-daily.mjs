@@ -25,7 +25,14 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { fetchOfficial, colIndex, num, podcastDir } from './lib/market-fetch.mjs'
-import { resolveRevealScanWindows } from './collect-reveal-scan.mjs'
+import {
+  parseTpexDay,
+  parseTwseDay,
+  resolveRevealScanWindows,
+  validateRevealScanContract,
+} from './collect-reveal-scan.mjs'
+import { strictPositive } from './lib/strict-number.mjs'
+import { validateRevealDailyContract } from './lib/reveal-daily-contract.mjs'
 
 const argv = process.argv.slice(2)
 const ep = argv.find((a) => /^ep\d+$/.test(a))
@@ -38,12 +45,25 @@ const readJson = (rel) => {
   return JSON.parse(fs.readFileSync(p, 'utf8'))
 }
 
+const atomicWriteJson = (file, value) => {
+  fs.mkdirSync(path.dirname(file), { recursive: true })
+  const temporary = `${file}.tmp-${process.pid}`
+  try {
+    fs.writeFileSync(temporary, `${JSON.stringify(value, null, 2)}\n`, { mode: 0o600 })
+    fs.renameSync(temporary, file)
+  } finally {
+    if (fs.existsSync(temporary)) fs.unlinkSync(temporary)
+  }
+}
+
 const lock = readJson(`${ep}/definition-lock.json`)
 const scan = readJson(`${ep}/reveal-scan-contract.json`)
 const codes = (lock.scoring_population?.codes || []).map(String)
+const isV3 = Boolean(lock.price_window)
 let windows
 try {
   windows = resolveRevealScanWindows({ lock, scan })
+  if (isV3) validateRevealScanContract(scan, lock, { podcastDir })
 } catch (error) {
   console.error(`❌ reveal-scan 雙窗契約 BLOCK：${error.message}`)
   process.exit(1)
@@ -59,49 +79,57 @@ const obsEnd = windows.observationWindow.end
 const marketOf = new Map(scan.rows.map((r) => [String(r.id), r.market]))
 const ymd = (iso) => iso.replace(/-/g, '')
 const slash = (iso) => iso.replace(/-/g, '/')
+const weekdays = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
+const dateLabel = (iso) => !iso ? '缺值' : `${iso}(${weekdays[new Date(`${iso}T00:00:00Z`).getUTCDay()]})`
 
 const findTable = (body, keyword) =>
   (body?.tables || []).find((t) => String(t?.title || '').includes(keyword)) || null
 
 async function twseDay(iso) {
   const url = `https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?date=${ymd(iso)}&type=ALLBUT0999&response=json`
-  const { json } = await fetchOfficial(url, `mi_${ymd(iso)}`, { forceRefresh: true })
+  const { json, raw_sha256 } = await fetchOfficial(url, `mi_${ymd(iso)}`, { forceRefresh: true })
+  const parsed = parseTwseDay(json, iso)
+  if (parsed.status === 'CLOSED') return { status: 'CLOSED', quotes: {}, raw_sha256 }
   const t = findTable(json, '每日收盤行情')
-  if (!t) return null
+  if (!t) throw new Error(`TWSE ${iso} COMPLETE 卻缺行情表`)
   const iCode = colIndex(t.fields, '證券代號')
   const iOpen = colIndex(t.fields, '開盤價')
   const iClose = colIndex(t.fields, '收盤價')
   const out = {}
   for (const row of t.data || []) {
     const code = String(row[iCode]).trim()
-    const close = num(row[iClose])
-    if (close === null) continue
-    out[code] = { open: num(row[iOpen]), close }
+    if (!Object.hasOwn(parsed.quotes, code)) continue
+    out[code] = { open: num(row[iOpen]), close: parsed.quotes[code].close }
   }
-  return out
+  return { status: 'COMPLETE', quotes: out, raw_sha256 }
 }
 
 async function tpexDay(iso) {
   const url = `https://www.tpex.org.tw/www/zh-tw/afterTrading/dailyQuotes?date=${encodeURIComponent(slash(iso))}&response=json`
-  const { json } = await fetchOfficial(url, `tpexq_${ymd(iso)}`, { forceRefresh: true })
+  const { json, raw_sha256 } = await fetchOfficial(url, `tpexq_${ymd(iso)}`, { forceRefresh: true })
+  const parsed = parseTpexDay(json, iso)
+  if (parsed.status === 'CLOSED') return { status: 'CLOSED', quotes: {}, raw_sha256 }
   const t = findTable(json, '上櫃股票行情')
-  if (!t) return null
+  if (!t) throw new Error(`TPEx ${iso} COMPLETE 卻缺行情表`)
   const iCode = colIndex(t.fields, '代號', '股票代號')
   const iOpen = colIndex(t.fields, '開盤')
   const iClose = colIndex(t.fields, '收盤')
   const out = {}
   for (const row of t.data || []) {
     const code = String(row[iCode]).trim()
-    const close = num(row[iClose])
-    if (close === null) continue
-    out[code] = { open: num(row[iOpen]), close }
+    if (!Object.hasOwn(parsed.quotes, code)) continue
+    out[code] = { open: num(row[iOpen]), close: parsed.quotes[code].close }
   }
-  return out
+  return { status: 'COMPLETE', quotes: out, raw_sha256 }
 }
 
 // 交易日 = 官方當天真的有收盤行情。用日曆掃過去，抓得到就算一天。
 const dayList = []
-{
+if (isV3) {
+  dayList.push(...scan.meta.trading_calendar.observations
+    .filter((row) => row.date >= baseDay && row.date <= obsEnd)
+    .map((row) => row.date))
+} else {
   const d = new Date(`${baseDay}T00:00:00Z`)
   const last = new Date(`${obsEnd}T00:00:00Z`)
   while (d <= last) {
@@ -115,13 +143,38 @@ const dayList = []
 const needTpex = codes.some((c) => marketOf.get(c) === '上櫃')
 const perDay = []
 const errors = []
+const calendarByDate = new Map((scan.meta?.trading_calendar?.observations ?? []).map((row) => [row.date, row]))
 
 for (const iso of dayList) {
   let tw = null; let tp = null
   try { tw = await twseDay(iso) } catch (e) { errors.push(`TWSE ${iso}: ${e.message}`) }
-  if (needTpex) { try { tp = await tpexDay(iso) } catch (e) { errors.push(`TPEx ${iso}: ${e.message}`) } }
-  if (!tw && !tp) continue          // 非交易日（休市）
-  perDay.push({ iso, tw: tw || {}, tp: tp || {} })
+  if (isV3 || needTpex) { try { tp = await tpexDay(iso) } catch (e) { errors.push(`TPEx ${iso}: ${e.message}`) } }
+  if (!tw || ((isV3 || needTpex) && !tp)) continue
+  if (isV3) {
+    const pinned = calendarByDate.get(iso)
+    if (!pinned) { errors.push(`${iso}: pinned calendar 缺列`); continue }
+    if (tw.status !== tp.status || tw.status !== pinned.status) {
+      errors.push(`${iso}: fresh status TWSE=${tw.status} TPEx=${tp.status} ≠ pinned ${pinned.status}`)
+      continue
+    }
+    if (tw.raw_sha256 !== pinned.twse_source_sha256 || tp.raw_sha256 !== pinned.tpex_source_sha256) {
+      errors.push(`${iso}: fresh raw SHA 與 reveal-scan pinned calendar 不一致；必須重跑 reveal-scan`)
+      continue
+    }
+    if (pinned.status === 'CLOSED') continue
+  } else {
+    if (needTpex && tw.status !== tp.status) {
+      errors.push(`${iso}: legacy 雙市場狀態分歧 TWSE=${tw.status} TPEx=${tp.status}`)
+      continue
+    }
+    if (tw.status === 'CLOSED') continue
+  }
+  perDay.push({
+    iso,
+    tw: tw.quotes,
+    tp: tp?.quotes ?? {},
+    source_sha256: { twse: tw.raw_sha256, tpex: tp?.raw_sha256 ?? null },
+  })
 }
 
 const series = {}
@@ -131,16 +184,32 @@ for (const code of codes) {
   for (const d of perDay) {
     const src = mk === '上櫃' ? d.tp : d.tw
     const q = src[code]
-    if (q && Number.isFinite(q.close)) rows.push({ date: d.iso, open: q.open, close: q.close })
+    if (!q) {
+      if (isV3) errors.push(`${code} ${d.iso}: pinned COMPLETE session 缺官方行情`)
+      continue
+    }
+    if (strictPositive(q.open) === null || strictPositive(q.close) === null) {
+      errors.push(`${code} ${d.iso}: open/close 有 null／非正數`)
+      continue
+    }
+    rows.push({ date: d.iso, open: q.open, close: q.close })
   }
   if (!rows.length) { errors.push(`${code}: 窗內抓不到任何收盤`); continue }
+  if (isV3) {
+    const expectedDates = [baseDay, ...windows.priceWindow.session_dates]
+    if (JSON.stringify(rows.map((row) => row.date)) !== JSON.stringify(expectedDates)) {
+      errors.push(`${code}: 日線日期與 pinned sessions 不一致`)
+    }
+  }
   series[code] = rows
   const obs = rows.filter((r) => r.date > baseDay)
-  console.log(`  ${code} ${String(mk).padEnd(3)} 基準 ${rows[0].date} ＋ 觀察 ${obs.length} 天（${obs[0]?.date} → ${obs[obs.length - 1]?.date}）`)
+  console.log(`  ${code} ${String(mk).padEnd(3)} 基準 ${dateLabel(rows[0].date)} ＋ 觀察 ${obs.length} 天（${dateLabel(obs[0]?.date)} → ${dateLabel(obs[obs.length - 1]?.date)}）`)
 }
 
 // 官方交易日數＝觀察窗內真的開市的天數（個股停牌不縮小分母，契約 stage_a.denominator）
-const officialDays = perDay.filter((d) => d.iso > baseDay).length
+const officialDays = isV3
+  ? windows.observationWindow.session_dates.length
+  : perDay.filter((d) => d.iso > baseDay).length
 for (const [code, s] of Object.entries(series)) {
   const obs = s.filter((r) => r.date > baseDay).length
   if (obs < officialDays) console.log(`  ⚠ ${code} 只有 ${obs}/${officialDays} 個觀察日（停牌或缺價）— 分母不縮小`)
@@ -155,7 +224,16 @@ const out = {
   price_window: { start: baseDay, end: windows.priceWindow.end },
   observation_window: { start: obsStart, end: obsEnd },
   official_trading_days: officialDays,
+  ...(isV3 ? {
+    official_source_sha256: Object.fromEntries(perDay.map((day) => [day.iso, day.source_sha256])),
+  } : {}),
   series,
+}
+
+try {
+  validateRevealDailyContract({ lock, scan, daily: out, episodeArg: ep, podcastDir })
+} catch (error) {
+  errors.push(`stored contract validation: ${error.message}`)
 }
 
 console.log(`\n${Object.keys(series).length}/${codes.length} 檔有日線 · 官方交易日數 ${officialDays}`)
@@ -164,7 +242,7 @@ if (errors.length) {
   errors.forEach((e) => console.error(`   ${e}`))
 }
 if (doWrite && Object.keys(series).length === codes.length && !errors.length) {
-  fs.writeFileSync(path.join(podcastDir, ep, 'reveal-daily.json'), `${JSON.stringify(out, null, 2)}\n`)
+  atomicWriteJson(path.join(podcastDir, ep, 'reveal-daily.json'), out)
   console.log(`寫出 ${ep}/reveal-daily.json`)
 }
 process.exit(errors.length ? 1 : 0)
