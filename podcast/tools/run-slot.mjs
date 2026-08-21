@@ -238,8 +238,9 @@ export function readArtifactState(
   return {
     marketPack: draftOrCanonical(episodeDir, 'market-pack', episode),
     sectorBoard: draftOrCanonical(episodeDir, 'sector-board', episode),
-    // 週五線（2026-08-01 補）。這三個沒有 draft/canonical 兩段式——
+    // 週五線（2026-08-01 補）。這四個沒有 draft/canonical 兩段式——
     // 產物本身就是最終型，過不過由各自的 checker 決定。
+    revealScan: has('reveal-scan-contract.json') ? 'canonical' : 'absent',
     revealDaily: has('reveal-daily.json') ? 'canonical' : 'absent',
     verdicts: !has('verdicts.computed.json')
       ? 'absent'
@@ -279,6 +280,8 @@ export function buildCommands(step, params) {
           '--week', requiredParam(params, 'week', step)
         ),
       ]
+    case 'collect-reveal-scan':
+      return [nodeCommand('collect-reveal-scan.mjs', episodeArg, '--write')]
     case 'collect-reveal-daily':
       return [nodeCommand('collect-reveal-daily.mjs', episodeArg, '--write')]
     case 'compute-verdicts':
@@ -386,6 +389,7 @@ const DRY_RUN_EFFECT = {
   'check-sector-board': ['sectorBoard', 'canonical'],
   'collect-weekly-scorecard': ['weeklyScorecard', 'draft'],
   'verify-weekly-scorecard': ['weeklyScorecard', 'canonical'],
+  'collect-reveal-scan': ['revealScan', 'canonical'],
   'collect-reveal-daily': ['revealDaily', 'canonical'],
   'compute-verdicts': ['verdicts', 'draft'],
   'check-scoring-population': ['verdicts', 'canonical'],

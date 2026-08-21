@@ -40,12 +40,19 @@ const PRODUCE_CHAIN = {
   // 但 DAG 裡一條都沒有，所以每集要人重讀散文圖自己決定下一步——
   // EP42 因此在 R1 交回後空轉 1h37m 才有人發 R2 brief。
   //
-  // 開獎線：逐日 OHLC ─► 機械判定。needs: [] ＝ 與新榜線並行。
+  // 開獎線：正式報酬 contract ─► 逐日 OHLC ─► 機械判定。
+  // reveal-scan 是 reveal-daily 的基準日／市場 authority；不得再由人手搓 JSON。
+  revealScan: {
+    collect: 'collect-reveal-scan',
+    check: null,                       // producer 寫前會完整 validate，失敗即 exit 1
+    promote: null,
+    needs: [],
+  },
   revealDaily: {
     collect: 'collect-reveal-daily',
     check: null,                       // 產物自帶完整性檢查（缺檔即 exit 1）
     promote: null,
-    needs: [],
+    needs: ['revealScan'],
   },
   verdicts: {
     collect: 'compute-verdicts',

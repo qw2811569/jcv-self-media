@@ -73,6 +73,7 @@
       "required_check_ids": ["definition_lock", "deliverables", "scoring_population", "issuance_snapshot", "forecast_contracts", "roster_coverage", "ma20_coverage", "draft_lint", "title_lint", "predicate_parity", "market_pack", "holdings_signoff", "raw_backup", "card_qa", "card_source_alignment", "verdict_parity", "shorts", "visual_signoff", "card_process", "recording_binding"],
       "producer_artifacts": [
         { "id": "marketPack", "canonical_files": ["market-pack.json"] },
+        { "id": "revealScan", "canonical_files": ["reveal-scan-contract.json"] },
         { "id": "revealDaily", "canonical_files": ["reveal-daily.json"] },
         { "id": "verdicts", "canonical_files": ["verdicts.computed.json"] },
         {

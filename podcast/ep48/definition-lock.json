@@ -1,0 +1,48 @@
+{
+  "_note": "EP48 開工前定義鎖；八檔母體由 EP46 canonical snapshot 機械交叉驗證。EP46 節目 2026-08-14 上架（Apple id1884511201 公開 API），卡④ 2026-08-16 貼出（IG DcGqeNGFOAy），兩者皆早於 2026-08-17 觀察窗起點；八檔在 EP46 音檔中 0 次提及，公開承諾只成立在卡④上（card-first 計分，見 ep-planning-checklist §268）。",
+  "episode": "EP48",
+  "scoring_population": {
+    "source_episode": "EP46",
+    "source_role": "quadrants（卡④四象限）",
+    "codes": [
+      "2347",
+      "6409",
+      "3017",
+      "3443",
+      "8299",
+      "2458",
+      "3583",
+      "6515"
+    ],
+    "source_contract_snapshot": {
+      "path": "ep46/forecast-contracts.json",
+      "sha256": "0b7d9c20ed83fc265b309e7c8e4421403efd6bfe83d508af5ab6d4db58c8821a"
+    },
+    "source_published_snapshot": {
+      "path": "ep46/published-calls.json",
+      "sha256": "38661ae8123c75beb17d4457c8b50a2d579d42ac6d64f6581d4d9137186f9a62"
+    },
+    "note": "母體由 EP46 published-calls.json 八筆 scored calls 機械交叉驗；卡③籌碼矩陣是回顧，不計分。"
+  },
+  "broadcast_addition_policy": "揭露不計分（口播加點放 broadcast_disclosure[]，結果照報）",
+  "card03_is_forecast_role": false,
+  "carryover_policy": "續用案必須同時在當集預測卡④佔一席，否則當集收案（不得只在開獎卡掛續用）",
+  "evaluation_window": {
+    "start": "2026-08-17",
+    "end": "2026-08-21",
+    "source": "EP46 published-calls.json window（卡④觀察週）"
+  },
+  "price_window": {
+    "_why": "觀察窗與計價窗不是同一件事。計價基準日＝觀察窗起日的前一個官方交易日（卡在前一個週五收盤公開，報酬從那一刻起算）。歷史上這個關係只活在 reveal-scan rows[*].window 的自由字串裡，沒有任何 gate 管；照 published-calls.window 字面抄會把基準日變成週一收盤，八檔數字全變而所有 gate 照樣綠。",
+    "start_rule": "previous_trading_session(evaluation_window.start)",
+    "start_expected": "2026-08-14",
+    "end": "2026-08-21",
+    "binding": "producer 必須從 pinned 官方交易日曆獨立導出 start，再與 start_expected 比對；不得手動減三天，不得取 reveal-scan rows[0]。不一致＝BLOCK。"
+  },
+  "benchmark": "個股除權息還原總報酬，扣同窗 TAIEX 發行量加權股價報酬指數（TWSE MI_INDEX type=IND）",
+  "locked_by": [
+    "Claude Round 5"
+  ],
+  "locked_at": "2026-08-21",
+  "_decision_record": ".tmp/podcast-pipeline-audit-2026-08-21/shared-round5.md"
+}

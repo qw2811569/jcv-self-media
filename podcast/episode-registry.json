@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "active_episode": "ep47",
+  "active_episode": "ep48",
   "episodes": {
     "ep39": {
       "episode": 39,
@@ -103,6 +103,15 @@
         "counts_as_episode": true,
         "next_normal_slot": "fri-2026-08-21"
       }
+    },
+    "ep48": {
+      "episode": 48,
+      "air_date": "2026-08-21",
+      "weekday": "fri",
+      "slot_type": "fri",
+      "previous_published_episode": "ep47",
+      "status": "in_production",
+      "exception": null
     }
   }
 }

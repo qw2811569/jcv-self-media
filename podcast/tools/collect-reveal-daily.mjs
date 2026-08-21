@@ -25,6 +25,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { fetchOfficial, colIndex, num, podcastDir } from './lib/market-fetch.mjs'
+import { resolveRevealScanWindows } from './collect-reveal-scan.mjs'
 
 const argv = process.argv.slice(2)
 const ep = argv.find((a) => /^ep\d+$/.test(a))
@@ -40,14 +41,20 @@ const readJson = (rel) => {
 const lock = readJson(`${ep}/definition-lock.json`)
 const scan = readJson(`${ep}/reveal-scan-contract.json`)
 const codes = (lock.scoring_population?.codes || []).map(String)
-const obsStart = lock.evaluation_window?.start
-const obsEnd = lock.evaluation_window?.end
-if (!obsStart || !obsEnd) { console.error('❌ definition-lock.evaluation_window 缺 start/end'); process.exit(1) }
+let windows
+try {
+  windows = resolveRevealScanWindows({ lock, scan })
+} catch (error) {
+  console.error(`❌ reveal-scan 雙窗契約 BLOCK：${error.message}`)
+  process.exit(1)
+}
+const baseDay = windows.priceWindow.start
+const obsStart = windows.observationWindow.start
+const obsEnd = windows.observationWindow.end
 
-// 報酬基準日（close_start 那天）在 reveal-scan 的 window 欄，格式 "2026-07-24→2026-07-31"。
-// stage_a 要算「對前日收漲」，第一個觀察日的前一日就是基準日，所以必須連它一起抓。
-const baseDay = String(scan.rows?.[0]?.window || '').split('→')[0]?.trim() || null
-if (!baseDay) { console.error('❌ reveal-scan 的 window 解析不出基準日'); process.exit(1) }
+// stage_a 要算「對前日收漲」，第一個觀察日的前一個官方交易日就是計價基準日，
+// 所以必須連它一起抓。新契約直接讀 typed price_window；歷史相容路徑也只從
+// definition-lock 母體八列的一致 window 導出，register 物種排第 1 列不再能漂移基準日。
 
 const marketOf = new Map(scan.rows.map((r) => [String(r.id), r.market]))
 const ymd = (iso) => iso.replace(/-/g, '')
@@ -145,6 +152,7 @@ const out = {
   _series_note: 'series[code][0] 是報酬基準日（close_start），stage_a 只算它之後的交易日；留著是為了算第一個觀察日的「對前日收漲」。',
   episode: ep,
   base_day: baseDay,
+  price_window: { start: baseDay, end: windows.priceWindow.end },
   observation_window: { start: obsStart, end: obsEnd },
   official_trading_days: officialDays,
   series,

@@ -158,7 +158,9 @@ const args = process.argv.slice(2)
 const episode = args.find((arg) => /^ep\d+$/.test(arg)) ?? 'ep46'
 fs.mkdirSync(episode, { recursive: true })
 fs.appendFileSync('spawn.log', tool + '\n')
-if (tool === 'collect-reveal-daily.mjs') {
+if (tool === 'collect-reveal-scan.mjs') {
+  fs.writeFileSync(path.join(episode, 'reveal-scan-contract.json'), '{}\n')
+} else if (tool === 'collect-reveal-daily.mjs') {
   fs.writeFileSync(path.join(episode, 'reveal-daily.json'), '{}\n')
 } else if (tool === 'compute-verdicts.mjs') {
   fs.writeFileSync(path.join(episode, 'verdicts.computed.json'), '{}\n')
@@ -201,6 +203,7 @@ function makeFakeFridayPodcast(t) {
   fs.writeFileSync(path.join(toolsDir, 'scan_biaotai.py'), FAKE_FRIDAY_SCAN_SOURCE)
   fs.writeFileSync(path.join(toolsDir, 'preflight-new-call.mjs'), FAKE_FRIDAY_PREFLIGHT_SOURCE)
   for (const name of [
+    'collect-reveal-scan.mjs',
     'collect-reveal-daily.mjs',
     'compute-verdicts.mjs',
     'check-scoring-population.mjs',
@@ -271,6 +274,7 @@ test('Slice 2：artifact 回讀以 draft 優先；scorecard 驗過前仍是 draf
     marketPack: 'draft',
     sectorBoard: 'canonical',
     weeklyScorecard: 'draft',
+    revealScan: 'absent',
     revealDaily: 'absent',
     verdicts: 'absent',
     biaotaiScan: 'absent',
@@ -550,6 +554,7 @@ test('Slice 4：真 spawn 後逐步回讀 artifact，跑完整條 §5.3 producer
     marketPack: 'canonical',
     sectorBoard: 'canonical',
     weeklyScorecard: 'canonical',
+    revealScan: 'absent',
     revealDaily: 'absent',
     verdicts: 'absent',
     biaotaiScan: 'absent',
@@ -612,6 +617,7 @@ test('Slice 5：子行程非零即 fail-closed 該線，獨立 scorecard 仍跑�
     marketPack: 'draft',
     sectorBoard: 'absent',
     weeklyScorecard: 'canonical',
+    revealScan: 'absent',
     revealDaily: 'absent',
     verdicts: 'absent',
     biaotaiScan: 'absent',
@@ -762,6 +768,7 @@ test('Slice 9：pipeline_dryrun／identity 漂移不得被存在性誤判 canoni
     sectorBoard: 'absent',
     weeklyScorecard: 'absent',
     // 週五線（2026-08-01 補進 DAG）
+    revealScan: 'absent',
     revealDaily: 'absent',
     verdicts: 'absent',
     biaotaiScan: 'absent',
@@ -770,32 +777,40 @@ test('Slice 9：pipeline_dryrun／identity 漂移不得被存在性誤判 canoni
 
 test('type profile 決定 producer artifacts；Friday 明確包含 market pack', () => {
   const friSteps = nextSteps({
-    requiredArtifactIds: ['marketPack', 'revealDaily', 'verdicts', 'biaotaiScan'],
+    requiredArtifactIds: ['marketPack', 'revealScan', 'revealDaily', 'verdicts', 'biaotaiScan'],
     marketPack: 'absent', sectorBoard: 'absent', weeklyScorecard: 'absent',
-    revealDaily: 'absent', verdicts: 'absent', biaotaiScan: 'absent',
+    revealScan: 'absent', revealDaily: 'absent', verdicts: 'absent', biaotaiScan: 'absent',
   })
-  assert.deepEqual(friSteps.sort(), ['collect-market-pack', 'collect-reveal-daily', 'scan-biaotai'].sort(),
-    '週五第一輪要含 market pack；verdicts 等 revealDaily canonical')
+  assert.deepEqual(friSteps.sort(), ['collect-market-pack', 'collect-reveal-scan', 'scan-biaotai'].sort(),
+    '週五第一輪要含 market pack 與 reveal-scan；reveal-daily 等 scan canonical')
 
   const wedSteps = nextSteps({
     requiredArtifactIds: ['marketPack', 'sectorBoard', 'weeklyScorecard'],
     marketPack: 'absent', sectorBoard: 'absent', weeklyScorecard: 'absent',
-    revealDaily: 'absent', verdicts: 'absent', biaotaiScan: 'absent',
+    revealScan: 'absent', revealDaily: 'absent', verdicts: 'absent', biaotaiScan: 'absent',
   })
   assert.ok(!wedSteps.includes('collect-reveal-daily'), '週三集不開獎')
   assert.ok(!wedSteps.includes('scan-biaotai'), '週三集不掃新榜')
 })
 
-test('開獎線：日線到位才准算 verdict', () => {
+test('開獎線：scan 到位才收日線，日線到位才准算 verdict', () => {
   const before = nextSteps({
-    requiredArtifactIds: ['revealDaily', 'verdicts', 'biaotaiScan'],
-    revealDaily: 'absent', verdicts: 'absent', biaotaiScan: 'canonical',
+    requiredArtifactIds: ['revealScan', 'revealDaily', 'verdicts', 'biaotaiScan'],
+    revealScan: 'absent', revealDaily: 'absent', verdicts: 'absent', biaotaiScan: 'canonical',
   })
+  assert.ok(before.includes('collect-reveal-scan'))
+  assert.ok(!before.includes('collect-reveal-daily'), 'revealScan 還沒好就不得收 revealDaily')
   assert.ok(!before.includes('compute-verdicts'), 'revealDaily 還沒好就不得算 verdict（②格 stage_a 會缺輸入）')
 
+  const daily = nextSteps({
+    requiredArtifactIds: ['revealScan', 'revealDaily', 'verdicts', 'biaotaiScan'],
+    revealScan: 'canonical', revealDaily: 'absent', verdicts: 'absent', biaotaiScan: 'canonical',
+  })
+  assert.ok(daily.includes('collect-reveal-daily'))
+
   const after = nextSteps({
-    requiredArtifactIds: ['revealDaily', 'verdicts', 'biaotaiScan'],
-    revealDaily: 'canonical', verdicts: 'absent', biaotaiScan: 'canonical',
+    requiredArtifactIds: ['revealScan', 'revealDaily', 'verdicts', 'biaotaiScan'],
+    revealScan: 'canonical', revealDaily: 'canonical', verdicts: 'absent', biaotaiScan: 'canonical',
   })
   assert.ok(after.includes('compute-verdicts'), '日線 canonical 後才排 compute-verdicts')
 })
@@ -817,6 +832,11 @@ test('Friday --plan 從 registry/type 投影且列出 collect-market-pack', (t) 
   )
   assert.equal(child.status, 0, child.stderr)
   assert.match(child.stdout, /collect-market-pack\.mjs --episode ep44/)
+  assert.match(child.stdout, /collect-reveal-scan\.mjs ep44 --write/)
+  assert.ok(
+    child.stdout.indexOf('collect-reveal-scan.mjs') < child.stdout.indexOf('collect-reveal-daily.mjs'),
+    'plan 必須先印 collect-reveal-scan，再印 collect-reveal-daily',
+  )
   assert.doesNotMatch(child.stdout, /collect-sector-board|collect-weekly-scorecard/)
   assert.match(child.stdout, /slot=fri/)
 })
@@ -1130,6 +1150,7 @@ test('Friday preflight FAIL 不得跑 second/checker 或寫 history/ledger，且
     'selected-prefix-preflight',
   ])
   assert.equal(result.state.marketPack, 'canonical')
+  assert.equal(result.state.revealScan, 'canonical')
   assert.equal(result.state.revealDaily, 'canonical')
   assert.equal(result.state.verdicts, 'canonical')
   assert.equal(result.state.biaotaiScan, 'absent')
