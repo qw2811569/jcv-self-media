@@ -11,6 +11,7 @@
 //      `"excess > +2 且 法人 confirmation 成立"` 會被咬成 `excess > +2`，修飾語靜默消失。
 //   2. **這裡是唯一定義**：發卡 gate 與開獎 runner 匯入同一支，兩邊不可能漂。
 
+import { createHash } from 'node:crypto'
 import { strictFinite, strictPositiveInt, describeValue } from './strict-number.mjs'
 
 const NUM = String.raw`[+-]?\d+(?:\.\d+)?`
@@ -112,10 +113,46 @@ export const invalidationAuthorityProblems = (inv) => {
       return problems
     }
     if (typeof sig.by !== 'string' || !sig.by.trim()) problems.push('owner_signoff.by 缺（誰簽的）')
-    if (!/^\d{4}-\d{2}-\d{2}/.test(String(sig.at ?? ''))) problems.push('owner_signoff.at 必須是 YYYY-MM-DD（何時簽的）')
+    problems.push(...isoDateProblems(sig.at, 'owner_signoff.at'))
     if (typeof sig.reviewed_text !== 'string' || !sig.reviewed_text.trim()) {
       problems.push('owner_signoff.reviewed_text 缺 — 要記下主持人簽的當下看到的是哪一句，否則措辭改了沒人發現')
     }
+    // 簽核必須綁住**當下的內容**，不然先簽一段舊文、再把 atom 的 value 或 verdict_if_fired 改掉，
+    // 檢查照樣過（Codex R4 §4.3 實測、Qwen R4 代碼層複核成立）。
+    const expected = invalidationPayloadSha256(inv)
+    if (typeof sig.signed_payload_sha256 !== 'string' || !/^[0-9a-f]{64}$/.test(sig.signed_payload_sha256)) {
+      problems.push(`owner_signoff.signed_payload_sha256 缺或格式錯 — 應為 ${expected}（connector＋atoms＋verdict_if_fired 的 canonical SHA-256）`)
+    } else if (sig.signed_payload_sha256 !== expected) {
+      problems.push(`owner_signoff.signed_payload_sha256 與現況內容不符：簽的是 ${sig.signed_payload_sha256}、現在是 ${expected} — 簽核之後有人改過 atom／verdict_if_fired`)
+    }
   }
   return problems
+}
+
+/** 嚴格 ISO 日期：`'not-a-date'`、`'2026-99-99garbage'`、未來日一律不接受。 */
+export const isoDateProblems = (value, label, { allowFuture = false, today = null } = {}) => {
+  const raw = String(value ?? '')
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(raw)) return [`${label}=${JSON.stringify(value)} 必須是 YYYY-MM-DD`]
+  const parsed = new Date(`${raw}T00:00:00Z`)
+  if (Number.isNaN(parsed.getTime()) || parsed.toISOString().slice(0, 10) !== raw) {
+    return [`${label}=${raw} 不是有效日期（例如 2026-99-99）`]
+  }
+  if (!allowFuture) {
+    const ref = today ?? new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Taipei' }).format(new Date())
+    if (raw > ref) return [`${label}=${raw} 是未來日期（今天 ${ref}）——裁決不能標在還沒到的日子`]
+  }
+  return []
+}
+
+/** invalidation 的 canonical payload SHA-256：只含會影響判定的三件事。 */
+export const invalidationPayloadSha256 = (inv) => {
+  const canonical = JSON.stringify({
+    connector: inv.connector ?? null,
+    verdict_if_fired: inv.verdict_if_fired ?? null,
+    atoms: (inv.atoms ?? []).map((a) => (typeof a === 'string' ? a : {
+      metric: a.metric ?? null, reducer: a.reducer ?? null, op: a.op ?? null,
+      value: a.value ?? null, min_days: a.min_days ?? null, direction: a.direction ?? null,
+    })),
+  })
+  return createHash('sha256').update(canonical).digest('hex')
 }

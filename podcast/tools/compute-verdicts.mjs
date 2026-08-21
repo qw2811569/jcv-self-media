@@ -36,7 +36,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { createHash } from 'node:crypto'
 import { fileURLToPath } from 'node:url'
-import { parseCmp, cmpHolds, VERDICT_WORDS, atomProblems, invalidationAuthorityProblems } from './lib/threshold-grammar.mjs'
+import { parseCmp, cmpHolds, VERDICT_WORDS, atomProblems, invalidationAuthorityProblems, isoDateProblems, invalidationPayloadSha256 } from './lib/threshold-grammar.mjs'
 import { strictPositiveInt, describeValue } from './lib/strict-number.mjs'
 import { IMPLEMENTED_STEPS, evaluationOrderProblems } from './lib/evaluation-plan.mjs'
 
@@ -352,10 +352,15 @@ const invalidationVerdict = (inv, callId) => {
 const evaluateInvalidation = (sourceCall, code, callId) => {
   const inv = (sourceCall.overrides || {}).invalidation
   if (!inv) return { state: 'absent', trace: ['invalidation: 本檔契約沒有 invalidation 原子'] }
-  if (invalidationVoid && (voidedCalls.size === 0 || voidedCalls.has(callId))) {
+  if (invalidationVoid && (voidAll || voidedCalls.has(callId))) {
     return {
       state: 'voided',
-      trace: [`invalidation: 已由 ${invalidationVoid.source_episode} 的 owner 裁定作廢（${invalidationVoid.decided_at}）——${invalidationVoid.reason}`],
+      trace: [
+        `invalidation: 已由 ${invalidationVoid.void_id} 作廢`
+        + `（${invalidationVoid.source_episode} owner 裁定 ${invalidationVoid.decided_at}，範圍 ${invalidationVoid.scope}）`,
+        `  原線指紋 ${invalidationPayloadSha256(inv)}——作廢的是這一份內容，之後被改就對不上`,
+        `  理由：${invalidationVoid.reason}`,
+      ],
     }
   }
   // 官方交易日數是 reducer 的分母，缺它就沒有「窗內少抓了幾天」這個概念。
@@ -406,23 +411,6 @@ const adjudicationSnaps = adjudication?.profile_snapshots || {}
 // 而且那八個數字**沒有任何一個出現在公開卡、口播稿、逐字稿或上架文案**（逐條 grep 全 0）。
 // 作廢不動到任何對外承諾，但**必須寫下來並揭露**，不能靜默不算。
 const invalidationVoid = adjudication?.invalidation_void || null
-if (invalidationVoid) {
-  for (const field of ['source_episode', 'decided_at', 'authority', 'reason']) {
-    if (!invalidationVoid[field]) {
-      console.error(`❌ post_result_adjudication.invalidation_void 缺 ${field}`)
-      process.exit(1)
-    }
-  }
-  if (invalidationVoid.authority !== 'owner') {
-    console.error('❌ invalidation_void.authority 必須是 owner——作廢整批失效線是主持人的裁決，不是 runner 的')
-    process.exit(1)
-  }
-  if (String(invalidationVoid.source_episode).toUpperCase() !== String(srcEp).toUpperCase()) {
-    console.error(`❌ invalidation_void.source_episode=${invalidationVoid.source_episode}，與 definition-lock 的 ${srcEp} 不符`)
-    process.exit(1)
-  }
-}
-const voidedCalls = new Set(invalidationVoid?.call_ids ?? [])
 
 if (adjudication && adjudication.source_episode !== String(srcEp).toUpperCase()) {
   console.error(`❌ post_result_adjudication.source_episode=${adjudication.source_episode}，與 definition-lock ${String(srcEp).toUpperCase()} 不符`)
@@ -451,6 +439,51 @@ for (const call of scoredParent) {
 for (const callId of sourceByCall.keys()) {
   if (!parentCallIds.has(callId)) { console.error(`❌ ${sourceContractRel}: 多出不在公開計分母體的 contract ${callId}`); process.exit(1) }
 }
+
+// closed schema：Codex R4 §3.3 與 Qwen R4 Q-R4-1 各自實測的四個 fail-open
+//   `call_ids: []` 被當成 VOID ALL（省略與顯式空陣列語意相同）
+//   `call_ids: "EP44-TYPO"` 字串被 Set 拆成字元集合，零命中且不報錯
+//   `call_ids: ["不存在的 id"]` 零命中，靜默什麼都沒作廢
+//   `decided_at: "not-a-date"`／未來日 `2030-01-01` 都通過
+// 作廢是破壞性裁決，範圍必須是明確且互斥的：要嘛明寫 all，要嘛列出實際存在的 call_id。
+const voidBlockers = []
+if (invalidationVoid) {
+  for (const field of ['source_episode', 'authority', 'reason', 'void_id']) {
+    if (!invalidationVoid[field]) voidBlockers.push(`缺 ${field}`)
+  }
+  voidBlockers.push(...isoDateProblems(invalidationVoid.decided_at, 'decided_at'))
+  if (invalidationVoid.authority !== 'owner') {
+    voidBlockers.push('authority 必須是 owner——作廢整批失效線是主持人的裁決，不是 runner 的')
+  }
+  if (String(invalidationVoid.source_episode).toUpperCase() !== String(srcEp).toUpperCase()) {
+    voidBlockers.push(`source_episode=${invalidationVoid.source_episode}，與 definition-lock 的 ${srcEp} 不符`)
+  }
+  const scope = invalidationVoid.scope
+  const ids = invalidationVoid.call_ids
+  if (scope === 'all_source_invalidations') {
+    if (ids !== undefined) voidBlockers.push('scope=all_source_invalidations 就不得同時列 call_ids（範圍要互斥）')
+  } else if (scope === 'listed_call_ids') {
+    if (!Array.isArray(ids) || ids.length === 0) {
+      voidBlockers.push('scope=listed_call_ids 必須列出非空的 call_ids[]（顯式空陣列不代表全部）')
+    } else if (new Set(ids).size !== ids.length) {
+      voidBlockers.push('call_ids 有重複')
+    } else {
+      const unknown = ids.filter((id) => !sourceByCall.has(id))
+      if (unknown.length) voidBlockers.push(`call_ids 有不存在於 source 契約的 id：${unknown.join('、')}`)
+      const noAtoms = ids.filter((id) => sourceByCall.has(id) && !(sourceByCall.get(id).overrides || {}).invalidation)
+      if (noAtoms.length) voidBlockers.push(`call_ids 指到本來就沒有 invalidation 的 call：${noAtoms.join('、')}（零命中的作廢＝範圍寫錯）`)
+    }
+  } else {
+    voidBlockers.push(`scope「${scope ?? '（缺）'}」必須是 all_source_invalidations 或 listed_call_ids`)
+  }
+  if (voidBlockers.length) {
+    console.error('❌ post_result_adjudication.invalidation_void 不合格（作廢是破壞性裁決，範圍與授權要明確）')
+    for (const problem of voidBlockers) console.error(`   ${problem}`)
+    process.exit(1)
+  }
+}
+const voidedCalls = new Set(invalidationVoid?.scope === 'listed_call_ids' ? invalidationVoid.call_ids : [])
+const voidAll = invalidationVoid?.scope === 'all_source_invalidations'
 
 const qualifiers = adjudication?.qualifiers || []
 const qualifierByCall = new Map()

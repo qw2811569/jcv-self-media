@@ -578,16 +578,19 @@ test('target 明文作廢 source 的失效線 → 該檔只走期末超額，且
 
   const target = readJson(fixture.podcastDir, 'ep46/forecast-contracts.json')
   target.post_result_adjudication.invalidation_void = {
+    void_id: 'EP46-VOID-AGENT-DRAFT-LINES-01',
     source_episode: 'EP44',
     decided_at: '2026-08-21',
     authority: 'owner',
+    scope: 'all_source_invalidations',
     reason: '這批失效線由 agent 依舊 checklist 自動產生，非主持人所定；判斷基準回歸期末超額報酬',
   }
   writeJson(fixture.podcastDir, 'ep46/forecast-contracts.json', target)
 
   const run = runCompute(fixture.podcastDir)
   assert.equal(run.status, 0, run.stderr)
-  assert.match(run.stdout, /已由 EP44 的 owner 裁定作廢（2026-08-21）/)
+  assert.match(run.stdout, /已由 EP46-VOID-AGENT-DRAFT-LINES-01 作廢/)
+  assert.match(run.stdout, /原線指紋 [0-9a-f]{64}/)
   assert.match(run.stdout, /本檔失效線已作廢，判定只走期末超額報酬/)
   assert.doesNotMatch(run.stdout, /invalidation 觸發/)
   // 作廢後三檔 q2 回到 threshold，命中率與現行公開值一致
@@ -600,11 +603,42 @@ test('invalidation_void 缺 authority=owner → BLOCK（作廢不是 runner 能�
 
   const target = readJson(fixture.podcastDir, 'ep46/forecast-contracts.json')
   target.post_result_adjudication.invalidation_void = {
-    source_episode: 'EP44', decided_at: '2026-08-21', authority: 'agent', reason: 'x',
+    void_id: 'V1', source_episode: 'EP44', decided_at: '2026-08-21',
+    authority: 'agent', scope: 'all_source_invalidations', reason: 'x',
   }
   writeJson(fixture.podcastDir, 'ep46/forecast-contracts.json', target)
 
   const run = runCompute(fixture.podcastDir)
   assert.equal(run.status, 1, run.stdout)
   assert.match(run.stderr, /authority 必須是 owner/)
+})
+
+test('invalidation_void 的範圍必須互斥且指到真的存在的 call', (t) => {
+  // Codex R4 §3.3 ＋ Qwen R4 Q-R4-1 各自實測的四個 fail-open：
+  // `[]`＝VOID ALL、字串被拆成字元、不存在的 id 零命中不報錯、壞日期／未來日照過。
+  const cases = [
+    [{ scope: 'listed_call_ids', call_ids: [] }, /必須列出非空的 call_ids/],
+    [{ scope: 'listed_call_ids', call_ids: 'EP44-TYPO' }, /必須列出非空的 call_ids/],
+    [{ scope: 'listed_call_ids', call_ids: ['EP44-9999'] }, /不存在於 source 契約的 id/],
+    [{ scope: 'all_source_invalidations', call_ids: ['EP44-3017'] }, /不得同時列 call_ids/],
+    [{ scope: 'all_source_invalidations', decided_at: 'not-a-date' }, /必須是 YYYY-MM-DD/],
+    [{ scope: 'all_source_invalidations', decided_at: '2030-01-01' }, /是未來日期/],
+    [{ scope: 'bogus_scope' }, /必須是 all_source_invalidations 或 listed_call_ids/],
+  ]
+  for (const [patch, expected] of cases) {
+    const fixture = makeFixture()
+    try {
+      const target = readJson(fixture.podcastDir, 'ep46/forecast-contracts.json')
+      target.post_result_adjudication.invalidation_void = {
+        void_id: 'V1', source_episode: 'EP44', decided_at: '2026-08-21',
+        authority: 'owner', reason: 'x', ...patch,
+      }
+      writeJson(fixture.podcastDir, 'ep46/forecast-contracts.json', target)
+      const run = runCompute(fixture.podcastDir)
+      assert.equal(run.status, 1, `${JSON.stringify(patch)} 應該 BLOCK\n${run.stdout}`)
+      assert.match(run.stderr, expected, JSON.stringify(patch))
+    } finally {
+      fs.rmSync(fixture.root, { recursive: true, force: true })
+    }
+  }
 })

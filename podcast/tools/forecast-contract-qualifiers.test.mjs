@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import { invalidationPayloadSha256 } from './lib/threshold-grammar.mjs'
 import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
@@ -326,6 +327,11 @@ test('agent 起草 ＋ 完整簽核 → 通過', (t) => {
         by: '主持人',
         at: '2026-08-21',
         reviewed_text: '觀察窗任一收盤跌破 90.065，埋伏論述失效',
+        signed_payload_sha256: invalidationPayloadSha256({
+          connector: 'AND',
+          verdict_if_fired: '失準',
+          atoms: [{ metric: 'close', reducer: 'any_window', op: '<', value: 90.065, direction: 'breakdown' }],
+        }),
       },
       verdict_if_fired: '失準',
       atoms: [{ metric: 'close', reducer: 'any_window', op: '<', value: 90.065, direction: 'breakdown' }],
@@ -348,4 +354,40 @@ test('簽核缺 reviewed_text → BLOCK（措辭改了要看得出來）', (t) =
   const result = run(fixture.podcastDir, 'check-forecast-contracts.mjs', ['ep99'])
   assert.notEqual(result.status, 0, result.stdout)
   assert.match(result.stderr, /reviewed_text 缺/)
+})
+
+test('簽核後改 atom 的 value → BLOCK（簽核要綁住當下的內容）', (t) => {
+  // Codex R4 §4.3 實測：reviewed_text 只驗非空，先簽舊文再改 atom 仍可 PASS。
+  const atoms = [{ metric: 'close', reducer: 'any_window', op: '<', value: 90.065, direction: 'breakdown' }]
+  const fixture = issuanceFixture(t, {
+    invalidation: {
+      connector: 'AND',
+      authored_by: 'agent_draft',
+      verdict_if_fired: '失準',
+      owner_signoff: {
+        by: '主持人', at: '2026-08-21', reviewed_text: '跌破 90.065 失效',
+        signed_payload_sha256: invalidationPayloadSha256({ connector: 'AND', verdict_if_fired: '失準', atoms }),
+      },
+      atoms: [{ ...atoms[0], value: 1 }],   // 簽完之後被改
+    },
+  })
+  const result = run(fixture.podcastDir, 'check-forecast-contracts.mjs', ['ep99'])
+  assert.notEqual(result.status, 0, result.stdout)
+  assert.match(result.stderr, /簽核之後有人改過 atom／verdict_if_fired/)
+})
+
+test('簽核日期是未來日 → BLOCK', (t) => {
+  const atoms = [{ metric: 'close', reducer: 'any_window', op: '<', value: 90.065, direction: 'breakdown' }]
+  const fixture = issuanceFixture(t, {
+    invalidation: {
+      connector: 'AND', authored_by: 'agent_draft', verdict_if_fired: '失準', atoms,
+      owner_signoff: {
+        by: '主持人', at: '2030-01-01', reviewed_text: 'x',
+        signed_payload_sha256: invalidationPayloadSha256({ connector: 'AND', verdict_if_fired: '失準', atoms }),
+      },
+    },
+  })
+  const result = run(fixture.podcastDir, 'check-forecast-contracts.mjs', ['ep99'])
+  assert.notEqual(result.status, 0, result.stdout)
+  assert.match(result.stderr, /是未來日期/)
 })

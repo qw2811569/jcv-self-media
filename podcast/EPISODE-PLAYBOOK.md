@@ -441,7 +441,7 @@ Preflight(P1-P6) ─► deliverables.json
 
 - **誰產**：Claude（register 是承諾層，裁決權在主持人側）；Codex 填量化欄位；Qwen 驗 invalidation 真值表可判定性。
 - **讀哪節**：`ep-planning-checklist.md §2.2.4`、`§2.2.5`（call 週 R0/R1）；範本 `tools/frozen-calls.template.json`。
-- **抓什麼資料**：來源＝`biaotai-scan.json` 的入榜檔；每個 call 必填九欄（call_id／group／unit／direction／window／threshold／benchmark／signals／invalidation），invalidation 必寫 connector（OR/AND）＋ atoms[]。新標的先跑：
+- **抓什麼資料**：來源＝`biaotai-scan.json` 的入榜檔；每個 call 必填八欄（call_id／group／unit／direction／window／threshold／benchmark／signals）。**`invalidation` 自 2026-08-21 起是選填**——主持人的判斷基準是「跟大盤走勢對比」，也就是 `threshold` 的期末超額報酬；舊版把它列必填，結果是 agent 每週替四格各編一條主持人沒寫過的個股價格線（EP46 八條即是）。要寫就必須帶 `authored_by`（owner／agent_draft），agent 起草的還要 `owner_signoff{by,at,reviewed_text}`，並寫 `verdict_if_fired`（四詞之一）與 connector（OR/AND）＋ atoms[]；缺任一項開獎時 BLOCK。新標的先跑：
   ```bash
   node tools/preflight-new-call.mjs <代號> [代號...]
   ```
