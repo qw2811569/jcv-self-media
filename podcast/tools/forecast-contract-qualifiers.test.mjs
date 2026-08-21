@@ -235,6 +235,7 @@ test('發卡端擋下缺 verdict_if_fired 的 invalidation', (t) => {
   const fixture = issuanceFixture(t, {
     invalidation: {
       connector: 'AND',
+      authored_by: 'owner',
       atoms: [{ metric: 'close', reducer: 'any_window', op: '<', value: 90.065, direction: 'breakdown' }],
     },
   })
@@ -248,6 +249,7 @@ test('發卡端擋下缺 value 的 invalidation 原子', (t) => {
   const fixture = issuanceFixture(t, {
     invalidation: {
       connector: 'AND',
+      authored_by: 'owner',
       verdict_if_fired: '失準',
       atoms: [{ metric: 'close', reducer: 'any_window', op: '<', direction: 'breakdown' }],
     },
@@ -281,4 +283,69 @@ test('發卡端擋下 evaluation_order 少一步', (t) => {
   const result = run(fixture.podcastDir, 'check-forecast-contracts.mjs', ['ep99'])
   assert.notEqual(result.status, 0, result.stdout)
   assert.match(result.stderr, /契約少了 threshold/)
+})
+
+// ── 2026-08-21：誰定的失效線？誰簽的？ ──────────────────────────────────
+// EPISODE-PLAYBOOK.md:442 明寫 invalidation 的「誰產：Claude⋯裁決權在主持人側」，
+// 但契約 schema 沒有任何一格記這件事，也沒有 gate 在驗。
+// 結果：EP46 八條失效線全是 agent 寫的措辭，而主持人本人說「我每檔沒有寫一條線」——
+// 一批他沒寫過的東西正在被當成他的公開承諾計分。
+test('agent 起草的失效線沒有主持人簽核 → BLOCK', (t) => {
+  const fixture = issuanceFixture(t, {
+    invalidation: {
+      connector: 'AND',
+      authored_by: 'agent_draft',
+      verdict_if_fired: '失準',
+      atoms: [{ metric: 'close', reducer: 'any_window', op: '<', value: 90.065, direction: 'breakdown' }],
+    },
+  })
+  const result = run(fixture.podcastDir, 'check-forecast-contracts.mjs', ['ep99'])
+  assert.notEqual(result.status, 0, result.stdout)
+  assert.match(result.stderr, /未經主持人簽核，不得當成公開承諾計分/)
+})
+
+test('沒寫 authored_by → BLOCK（契約要記得住這條線是誰定的）', (t) => {
+  const fixture = issuanceFixture(t, {
+    invalidation: {
+      connector: 'AND',
+      verdict_if_fired: '失準',
+      atoms: [{ metric: 'close', reducer: 'any_window', op: '<', value: 90.065, direction: 'breakdown' }],
+    },
+  })
+  const result = run(fixture.podcastDir, 'check-forecast-contracts.mjs', ['ep99'])
+  assert.notEqual(result.status, 0, result.stdout)
+  assert.match(result.stderr, /缺 authored_by/)
+})
+
+test('agent 起草 ＋ 完整簽核 → 通過', (t) => {
+  const fixture = issuanceFixture(t, {
+    invalidation: {
+      connector: 'AND',
+      authored_by: 'agent_draft',
+      owner_signoff: {
+        by: '主持人',
+        at: '2026-08-21',
+        reviewed_text: '觀察窗任一收盤跌破 90.065，埋伏論述失效',
+      },
+      verdict_if_fired: '失準',
+      atoms: [{ metric: 'close', reducer: 'any_window', op: '<', value: 90.065, direction: 'breakdown' }],
+    },
+  })
+  const result = run(fixture.podcastDir, 'check-forecast-contracts.mjs', ['ep99'])
+  assert.equal(result.status, 0, result.stderr || result.stdout)
+})
+
+test('簽核缺 reviewed_text → BLOCK（措辭改了要看得出來）', (t) => {
+  const fixture = issuanceFixture(t, {
+    invalidation: {
+      connector: 'AND',
+      authored_by: 'agent_draft',
+      owner_signoff: { by: '主持人', at: '2026-08-21' },
+      verdict_if_fired: '失準',
+      atoms: [{ metric: 'close', reducer: 'any_window', op: '<', value: 90.065, direction: 'breakdown' }],
+    },
+  })
+  const result = run(fixture.podcastDir, 'check-forecast-contracts.mjs', ['ep99'])
+  assert.notEqual(result.status, 0, result.stdout)
+  assert.match(result.stderr, /reviewed_text 缺/)
 })

@@ -40,15 +40,17 @@ function makeFixture({ declareVerdictIfFired = true } = {}) {
   // **沒有寫 verdict_if_fired**——runner 不替契約發明觸發後判什麼，所以 production 資料會 BLOCK。
   // 那是刻意的 fail-closed（由下面「production 契約缺 verdict_if_fired → BLOCK」那支測試守著）。
   // 其餘測試要量的是別的規則，所以 fixture 預設把這個欄位補齊，讓它們不會被這條先攔下來。
-  if (declareVerdictIfFired) {
+  {
+    // authored_by 一律補（授權欄與 verdict_if_fired 是兩條獨立的關；
+    // 只想量後者的測試不該被前者先擋下）。verdict_if_fired 才受 flag 控制。
     const rel = 'ep44/forecast-contracts.json'
     const source = readJson(fixturePodcastDir, rel)
     let touched = false
     for (const call of source.contracts ?? []) {
       const inv = call.overrides?.invalidation
-      if (!inv || inv.verdict_if_fired) continue
-      inv.verdict_if_fired = '失準'
-      touched = true
+      if (!inv) continue
+      if (!inv.authored_by) { inv.authored_by = 'owner'; touched = true }
+      if (declareVerdictIfFired && !inv.verdict_if_fired) { inv.verdict_if_fired = '失準'; touched = true }
     }
     if (touched) {
       writeJson(fixturePodcastDir, rel, source)
@@ -334,6 +336,7 @@ test('invalidation 觸發 → 該檔判失準，不再走 threshold', (t) => {
     ...(call.overrides ?? {}),
     invalidation: {
       connector: 'AND',
+      authored_by: 'owner',
       verdict_if_fired: '失準',
       atoms: [{ metric: 'close', reducer: 'any_window', op: '>', value: 0, direction: 'breakout' }],
     },
@@ -500,6 +503,7 @@ test('invalidation atom 缺 value → 不得當成沒觸發，該檔走 data_pen
     ...(call.overrides ?? {}),
     invalidation: {
       connector: 'AND',
+      authored_by: 'owner',
       verdict_if_fired: '失準',
       atoms: [{ metric: 'close', reducer: 'any_window', op: '>', direction: 'breakout' }],  // 故意缺 value
     },

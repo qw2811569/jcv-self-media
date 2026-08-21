@@ -36,7 +36,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { createHash } from 'node:crypto'
 import { fileURLToPath } from 'node:url'
-import { parseCmp, cmpHolds, VERDICT_WORDS, atomProblems } from './lib/threshold-grammar.mjs'
+import { parseCmp, cmpHolds, VERDICT_WORDS, atomProblems, invalidationAuthorityProblems } from './lib/threshold-grammar.mjs'
 import { strictPositiveInt, describeValue } from './lib/strict-number.mjs'
 import { IMPLEMENTED_STEPS, evaluationOrderProblems } from './lib/evaluation-plan.mjs'
 
@@ -360,6 +360,17 @@ const evaluateInvalidation = (sourceCall, code, callId) => {
   }
   if (!['AND', 'OR'].includes(inv.connector)) {
     console.error(`❌ ${callId}: invalidation.connector 必須明寫 AND 或 OR（部分命中不觸發·真值表紀律）`)
+    process.exit(1)
+  }
+  // 授權檢查放在這裡而不是靜默跳過：agent 起草、未經主持人簽核的失效線
+  // **不得**被當成他的公開承諾拿去計分，但也不能默默不算——那又是一次「宣告了沒接電」。
+  // 要嘛補簽核，要嘛在 target 的 post_result_adjudication 明文作廢並揭露。
+  const authorityProblems = invalidationAuthorityProblems(inv)
+  if (authorityProblems.length) {
+    console.error(`❌ ${callId}: invalidation 授權不完整，不得計分`)
+    for (const problem of authorityProblems) console.error(`   ${problem}`)
+    console.error('   兩條路：(a) 補 owner_signoff{by,at,reviewed_text}；')
+    console.error('           (b) 在 target 的 post_result_adjudication 明文作廢這批線並揭露。')
     process.exit(1)
   }
   const atoms = Array.isArray(inv.atoms) ? inv.atoms : []

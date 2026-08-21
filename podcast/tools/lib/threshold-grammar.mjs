@@ -84,3 +84,38 @@ export const atomProblems = (atom) => {
   if (!ATOM_DIRECTIONS.includes(atom.direction)) problems.push(`direction=${JSON.stringify(atom.direction)} 不是 ${ATOM_DIRECTIONS.join('／')}`)
   return problems
 }
+
+/**
+ * invalidation 區塊的授權檢查（不是 atom 層，是整個區塊）。
+ * 回傳問題字串陣列（空＝合格）。
+ *
+ * 為什麼要這個：`EPISODE-PLAYBOOK.md:442` 明寫 invalidation 的
+ * 「**誰產：Claude**（register 是承諾層，**裁決權在主持人側**）」——
+ * 也就是 agent 起草、主持人裁決。但契約 schema 裡**沒有任何一格記誰定的、誰簽的**，
+ * 也沒有任何 gate 在驗主持人那一側有沒有真的簽過。
+ * 於是 2026-08-21 出現：EP46 八條失效線全是 agent 寫的措辭，
+ * 而主持人本人說「我每檔沒有寫一條線」——一批他沒寫過的東西正在被當成他的公開承諾計分。
+ *
+ * 這跟本輪其餘缺陷同一族：宣告了誰有裁決權，但沒有人接電。
+ */
+export const invalidationAuthorityProblems = (inv) => {
+  if (!inv) return []
+  const problems = []
+  const AUTHORS = ['owner', 'agent_draft']
+  if (!AUTHORS.includes(inv.authored_by)) {
+    problems.push(`缺 authored_by（必須是 ${AUTHORS.join('／')}）— 契約要記得住這條線是誰定的`)
+  }
+  if (inv.authored_by === 'agent_draft') {
+    const sig = inv.owner_signoff
+    if (!sig || typeof sig !== 'object') {
+      problems.push('authored_by=agent_draft 但缺 owner_signoff — agent 起草的失效線未經主持人簽核，不得當成公開承諾計分')
+      return problems
+    }
+    if (typeof sig.by !== 'string' || !sig.by.trim()) problems.push('owner_signoff.by 缺（誰簽的）')
+    if (!/^\d{4}-\d{2}-\d{2}/.test(String(sig.at ?? ''))) problems.push('owner_signoff.at 必須是 YYYY-MM-DD（何時簽的）')
+    if (typeof sig.reviewed_text !== 'string' || !sig.reviewed_text.trim()) {
+      problems.push('owner_signoff.reviewed_text 缺 — 要記下主持人簽的當下看到的是哪一句，否則措辭改了沒人發現')
+    }
+  }
+  return problems
+}

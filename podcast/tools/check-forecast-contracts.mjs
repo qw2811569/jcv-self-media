@@ -14,7 +14,7 @@
 //   (e) window 與 published-calls 不一致
 import fs from 'node:fs'
 import path from 'node:path'
-import { parseCmp, atomProblems } from './lib/threshold-grammar.mjs'
+import { parseCmp, atomProblems, invalidationAuthorityProblems } from './lib/threshold-grammar.mjs'
 import { evaluationOrderProblems } from './lib/evaluation-plan.mjs'
 
 const epArg = process.argv[2]
@@ -184,6 +184,10 @@ for (const c of contract.contracts ?? []) {
     )
   } else if (!['大中', '中', '失準', '平手'].includes(inv.verdict_if_fired)) {
     errors.push(`${c.call_id}: invalidation.verdict_if_fired「${inv.verdict_if_fired}」不是四詞之一`)
+  }
+  // 誰定的、誰簽的（PLAYBOOK:442「誰產：Claude⋯裁決權在主持人側」）
+  for (const problem of invalidationAuthorityProblems(inv)) {
+    errors.push(`${c.call_id}: invalidation ${problem}`)
   }
   inv.atoms.forEach((atom, i) => {
     for (const problem of atomProblems(atom)) {
