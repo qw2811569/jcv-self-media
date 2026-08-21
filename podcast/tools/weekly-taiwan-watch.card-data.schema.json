@@ -1,0 +1,114 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "weekly-taiwan-watch-card-data/v3",
+  "title": "每週台股大小事已合併卡片資料",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "episode", "series", "window", "built_from", "cover", "cards"],
+  "properties": {
+    "schema_version": { "const": "weekly-taiwan-watch-card-data/v3" },
+    "episode": { "type": "string", "pattern": "^EP[1-9][0-9]*$" },
+    "series": { "const": "每週台股大小事" },
+    "window": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["start", "end", "timezone"],
+      "properties": {
+        "start": { "type": "string" },
+        "end": { "type": "string" },
+        "timezone": { "const": "Asia/Taipei" }
+      }
+    },
+    "built_from": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["feed_sha256", "calendar_sha256", "editorial_sha256"],
+      "properties": {
+        "feed_sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+        "calendar_sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+        "editorial_sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
+      }
+    },
+    "cover": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["index", "role", "kicker", "scope", "date_range", "headline", "box_label", "question", "footer_left", "footer_right", "events"],
+      "properties": {
+        "index": { "const": 1 },
+        "role": { "const": "cover" },
+        "kicker": { "type": "string" },
+        "scope": { "type": "string" },
+        "date_range": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}\\((?:Sun|Mon|Tue|Wed|Thu|Fri|Sat)\\) 至 [0-9]{4}-[0-9]{2}-[0-9]{2}\\((?:Sun|Mon|Tue|Wed|Thu|Fri|Sat)\\)$" },
+        "headline": { "type": "string" },
+        "box_label": { "type": "string", "minLength": 2, "maxLength": 16 },
+        "question": { "type": "string" },
+        "footer_left": { "type": "string", "minLength": 2 },
+        "footer_right": { "type": "string", "minLength": 2 },
+        "events": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 8,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["date_label", "market_label", "title", "lens_label", "lens_text"],
+            "properties": {
+              "date_label": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}\\((?:Sun|Mon|Tue|Wed|Thu|Fri|Sat)\\)(?: 至 [0-9]{4}-[0-9]{2}-[0-9]{2}\\((?:Sun|Mon|Tue|Wed|Thu|Fri|Sat)\\))?$" },
+              "market_label": { "enum": ["台灣", "全球"] },
+              "title": { "type": "string" },
+              "lens_label": { "type": "string", "minLength": 2 },
+              "lens_text": { "type": "string", "minLength": 4 }
+            }
+          }
+        }
+      }
+    },
+    "cards": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 8,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["index", "role", "event_id", "market", "section", "date_label", "time_label", "title", "fact", "box_label", "watch", "details", "uncertainty", "source_labels", "footer_note", "tone"],
+        "properties": {
+          "index": { "type": "integer", "minimum": 2, "maximum": 9 },
+          "role": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
+          "event_id": { "type": "string" },
+          "market": { "enum": ["taiwan", "global"] },
+          "section": { "enum": ["review", "preview"] },
+          "date_label": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}\\((?:Sun|Mon|Tue|Wed|Thu|Fri|Sat)\\)(?: 至 [0-9]{4}-[0-9]{2}-[0-9]{2}\\((?:Sun|Mon|Tue|Wed|Thu|Fri|Sat)\\))?$" },
+          "time_label": { "type": ["string", "null"], "minLength": 3 },
+          "title": { "type": "string" },
+          "fact": { "type": "string" },
+          "box_label": { "type": "string", "minLength": 2, "maxLength": 16 },
+          "watch": { "type": "string" },
+          "details": {
+            "type": "array",
+            "minItems": 3,
+            "maxItems": 3,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["label", "text"],
+              "properties": {
+                "label": { "type": "string" },
+                "text": { "type": "string" }
+              }
+            }
+          },
+          "uncertainty": { "type": ["string", "null"] },
+          "footer_note": { "type": ["string", "null"] },
+          "tone": { "enum": ["light", "dark"] },
+          "source_labels": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "uniqueItems": true,
+            "items": { "type": "string", "minLength": 2 }
+          }
+        }
+      }
+    }
+  }
+}

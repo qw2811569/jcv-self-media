@@ -1,0 +1,228 @@
+{
+  "schema_version": "weekly-taiwan-watch-editorial/v3",
+  "episode": "EP48",
+  "window": {
+    "start": "2026-08-19",
+    "end": "2026-08-29",
+    "timezone": "Asia/Taipei"
+  },
+  "calendar_sha256": "1de0cd1e20cc9cfb618d36e1e19c814e63c52c6eeefe49107cb898d4a0f7cdaa",
+  "authored_from": "ep48-逐字稿.md [17:26]–[19:51]；ep48/research.md；ep48/recording-corrections.md；ep48-we3.md",
+  "cover": {
+    "kicker": "四件開獎，四件留到下週回答",
+    "headline": "每週台股大小事",
+    "question": "除息日還原後上漲，財報過預期、訂單創新高；股價沒有一起買單。",
+    "scope": "回顧 4 件 · 前瞻 4 件",
+    "date_range": "2026-08-19(Wed) 至 2026-08-29(Sat)",
+    "box_label": "這週答案",
+    "footer_left": "台灣事件 × 3",
+    "footer_right": "全球事件 × 5｜資料截至 2026-08-22(Sat)"
+  },
+  "slots": [
+    {
+      "role": "review-1",
+      "event_id": "tw-settlement-avc-review",
+      "section": "review",
+      "box_label": "開獎結果",
+      "date_label": "2026-08-19(Wed)",
+      "time_label": null,
+      "tone": "light",
+      "watch": "除息日其實漲；全週還原 −10.79%，比加權報酬指數少 9.53 個百分點。",
+      "details": [
+        {
+          "label": "除息當天",
+          "text": "名目 +1.98%；加回股息後 +2.66%。"
+        },
+        {
+          "label": "真正回檔",
+          "text": "2026-08-20(Thu) −3.55%；2026-08-21(Fri) −4.02%。"
+        },
+        {
+          "label": "下次對帳",
+          "text": "再遇除息先加回股息；沒有除息、結算的日子，才直接看價格。"
+        }
+      ],
+      "footer_note": "大盤口徑：加權報酬指數 −1.26%"
+    },
+    {
+      "role": "review-2",
+      "event_id": "adi-fy26q3-review",
+      "section": "review",
+      "box_label": "開獎結果",
+      "date_label": "2026-08-19(Wed)",
+      "time_label": "台灣時間 19:00 財報｜22:00 法說",
+      "tone": "light",
+      "watch": "財報過預期，台股資料中心對照股沒有一起漲。",
+      "details": [
+        {
+          "label": "訊號鏈／連接器",
+          "text": "貿聯-KY +3.41%、眾達-KY +4.51%。"
+        },
+        {
+          "label": "散熱兩端",
+          "text": "健策 +11.12%、高力 −14.84%。"
+        },
+        {
+          "label": "下次對帳",
+          "text": "ADI Q4 營收指引中值 43 億美元，資料中心需求能不能續強。"
+        }
+      ],
+      "footer_note": null
+    },
+    {
+      "role": "review-3",
+      "event_id": "fed-july-minutes-review",
+      "section": "review",
+      "box_label": "開獎結果",
+      "date_label": "2026-08-20(Thu)",
+      "time_label": "台灣時間 02:00",
+      "tone": "light",
+      "watch": "同一週，電子跟航運走反方向；紀要沒有替每一檔股票寫答案。",
+      "details": [
+        {
+          "label": "電子兩檔",
+          "text": "力旺 −18.83%、信驊 −13.23%。"
+        },
+        {
+          "label": "航運兩檔",
+          "text": "萬海 +37.42%、陽明 +24.03%。"
+        },
+        {
+          "label": "下次對帳",
+          "text": "2026-08-26(Wed) PCE，先看通膨有沒有下降。"
+        }
+      ],
+      "footer_note": "個股為同週價差，不下單一因果"
+    },
+    {
+      "role": "review-4",
+      "event_id": "tw-july-export-orders-review",
+      "section": "review",
+      "box_label": "開獎結果",
+      "date_label": "2026-08-20(Thu)",
+      "time_label": null,
+      "tone": "light",
+      "watch": "訂單是實體需求，股價是預期；這一週兩邊分開。",
+      "details": [
+        {
+          "label": "接單主力",
+          "text": "資訊通信 +89.5%、電子產品 +71.7%。"
+        },
+        {
+          "label": "同週盤面",
+          "text": "加權指數 −1.28%、櫃買指數 −3.41%。"
+        },
+        {
+          "label": "下次對帳",
+          "text": "2026-09 月公布的 2026-08 接單，資訊通信、電子、機械能不能一起續強。"
+        }
+      ],
+      "footer_note": "指數口徑：價指數"
+    },
+    {
+      "role": "forward-1",
+      "event_id": "nvidia-fy27q2-preview",
+      "section": "preview",
+      "box_label": "我會看什麼",
+      "date_label": "2026-08-27(Thu)",
+      "time_label": "台灣時間約 04:20 財報｜05:00 法說",
+      "tone": "light",
+      "watch": "我不預測財報數字；先看下一季指引和毛利率，跟 ADI 的資料中心訊號對不對得上。",
+      "details": [
+        {
+          "label": "下一季指引",
+          "text": "資料中心需求延續到哪裡。"
+        },
+        {
+          "label": "毛利率",
+          "text": "新產品拉貨，毛利率有沒有守住。"
+        },
+        {
+          "label": "對接 ADI",
+          "text": "同一條線兩端對不上，就看哪一邊把需求講得太滿。"
+        }
+      ],
+      "footer_note": null
+    },
+    {
+      "role": "forward-2",
+      "event_id": "us-july-pce-q2-gdp-preview",
+      "section": "preview",
+      "box_label": "我會看什麼",
+      "date_label": "2026-08-26(Wed)",
+      "time_label": "台灣時間 20:30 同時發布",
+      "tone": "light",
+      "watch": "紀要說通膨沒有下來，緊縮可能是必要的；PCE 就是這個條件的答案，也要撐兩週預期。",
+      "details": [
+        {
+          "label": "先看 PCE",
+          "text": "通膨有沒有往下，先由官方物價資料回答。"
+        },
+        {
+          "label": "再看 GDP",
+          "text": "第二季成長有沒有被往上或往下修。"
+        },
+        {
+          "label": "要撐兩週",
+          "text": "下週沒有排定的 FOMC、沒有 CPI；下次會議是 2026-09-15(Tue) 至 2026-09-16(Wed)。"
+        }
+      ],
+      "footer_note": null
+    },
+    {
+      "role": "forward-3",
+      "event_id": "jackson-hole-2026-preview",
+      "section": "preview",
+      "box_label": "我會看什麼",
+      "date_label": "2026-08-27(Thu) 至 2026-08-29(Sat)",
+      "time_label": "Wyoming 當地會期｜時間表未公開",
+      "tone": "light",
+      "watch": "截至 2026-08-22(Sat)，個別講者時間表尚未公開；我會聽官員怎麼接七月紀要，不預告哪一場幾點。",
+      "details": [
+        {
+          "label": "金融創新",
+          "text": "支付變化會不會改變政策工具。"
+        },
+        {
+          "label": "通膨條件",
+          "text": "官員怎麼回答「通膨沒有下來」這個分支。"
+        },
+        {
+          "label": "下一次會議",
+          "text": "發言有沒有改變 2026-09-15(Tue) 至 2026-09-16(Wed) 的預期。"
+        }
+      ],
+      "footer_note": null
+    },
+    {
+      "role": "forward-4-close",
+      "event_id": "tw-ex-dividend-adjustment-preview",
+      "section": "preview",
+      "box_label": "我會看什麼",
+      "date_label": "2026-08-27(Thu) 至 2026-08-28(Fri)",
+      "time_label": null,
+      "tone": "dark",
+      "watch": "三家模型估加權合計扣 5.26–6.18 點；那不是跌，只是配息。先換回去，再判斷多空。",
+      "details": [
+        {
+          "label": "2026-08-27(Thu)",
+          "text": "大聯大約 1.95–2.11 點，川湖約 0.88–1.49 點。"
+        },
+        {
+          "label": "2026-08-28(Fri)",
+          "text": "台光電約 2.27–2.74 點。"
+        },
+        {
+          "label": "只校正加權",
+          "text": "這是指數機械扣點，不代表三檔股價下跌都能排除。"
+        }
+      ],
+      "footer_note": "三家模型區間，不取平均"
+    }
+  ],
+  "review": {
+    "status": "pending",
+    "reviewers": [],
+    "approved_at": null
+  }
+}
