@@ -1,0 +1,1213 @@
+{
+ "schema_version": "market-pack/v1",
+ "episode": 48,
+ "baseline_date": "2026-08-14",
+ "session_dates": [
+  "2026-08-17",
+  "2026-08-18",
+  "2026-08-19",
+  "2026-08-20",
+  "2026-08-21"
+ ],
+ "as_of": "2026-08-21",
+ "fetched_at": "2026-08-21 20:10:02",
+ "rows": [
+  {
+   "date": "2026-08-17",
+   "market": "twse",
+   "index_id": "TAIEX",
+   "index_basis": "price_index",
+   "index_close": 45857.27,
+   "index_change_pts": 46.26,
+   "turnover_ntd": 981055134845,
+   "turnover_scope": "all_twse_securities",
+   "breadth": {
+    "scope": "ordinary_share",
+    "universe_count": 1083,
+    "advancing": 541,
+    "declining": 452,
+    "unchanged": 82,
+    "no_comparison": 8,
+    "not_traded": 0,
+    "limit_up": 16,
+    "limit_down": 2,
+    "limit_scope": "same_as_breadth",
+    "master_reconciliation_method": "not_available",
+    "unmatched_master_codes": []
+   },
+   "institutional_flows": {
+    "dealer_proprietary": {
+     "buy_ntd": 11405300339,
+     "sell_ntd": 7865150499,
+     "net_ntd": 3540149840,
+     "data_status": "published"
+    },
+    "dealer_hedge": {
+     "buy_ntd": 35764664555,
+     "sell_ntd": 37899511479,
+     "net_ntd": -2134846924,
+     "data_status": "published"
+    },
+    "investment_trust": {
+     "buy_ntd": 26085051545,
+     "sell_ntd": 43861902730,
+     "net_ntd": -17776851185,
+     "data_status": "published"
+    },
+    "foreign_ex_dealer": {
+     "buy_ntd": 369663152041,
+     "sell_ntd": 324215867015,
+     "net_ntd": 45447285026,
+     "data_status": "published"
+    },
+    "foreign_dealer": {
+     "buy_ntd": 0,
+     "sell_ntd": 0,
+     "net_ntd": 0,
+     "data_status": "published"
+    },
+    "three_major_total": {
+     "buy_ntd": 442918168480,
+     "sell_ntd": 413842431723,
+     "net_ntd": 29075736757,
+     "data_status": "published"
+    }
+   }
+  },
+  {
+   "date": "2026-08-17",
+   "market": "tpex",
+   "index_id": "TPEX_WEIGHTED",
+   "index_basis": "price_index",
+   "index_close": 398.32,
+   "index_change_pts": -2.63,
+   "turnover_ntd": 173191000000,
+   "turnover_scope": "tpex_listed_stocks",
+   "breadth": {
+    "scope": "ordinary_share",
+    "universe_count": 889,
+    "advancing": 366,
+    "declining": 417,
+    "unchanged": 85,
+    "no_comparison": 0,
+    "not_traded": 21,
+    "limit_up": 16,
+    "limit_down": 3,
+    "limit_scope": "tpex_highlight_includes_conversion_certificates",
+    "master_reconciliation_method": "recomputed_from_quotes",
+    "unmatched_master_codes": []
+   },
+   "institutional_flows": {
+    "foreign_ex_dealer": {
+     "buy_ntd": 49780578913,
+     "sell_ntd": 54439527047,
+     "net_ntd": -4658948134,
+     "data_status": "published"
+    },
+    "foreign_dealer": {
+     "buy_ntd": 0,
+     "sell_ntd": 0,
+     "net_ntd": 0,
+     "data_status": "published"
+    },
+    "investment_trust": {
+     "buy_ntd": 3547718940,
+     "sell_ntd": 4857776799,
+     "net_ntd": -1310057859,
+     "data_status": "published"
+    },
+    "dealer_proprietary": {
+     "buy_ntd": 2693475106,
+     "sell_ntd": 2076530143,
+     "net_ntd": 616944963,
+     "data_status": "published"
+    },
+    "dealer_hedge": {
+     "buy_ntd": 3181986617,
+     "sell_ntd": 3704999851,
+     "net_ntd": -523013234,
+     "data_status": "published"
+    },
+    "three_major_total": {
+     "buy_ntd": 59203759576,
+     "sell_ntd": 65078833840,
+     "net_ntd": -5875074264,
+     "data_status": "published"
+    }
+   }
+  },
+  {
+   "date": "2026-08-18",
+   "market": "twse",
+   "index_id": "TAIEX",
+   "index_basis": "price_index",
+   "index_close": 45308.68,
+   "index_change_pts": -548.59,
+   "turnover_ntd": 1007881760816,
+   "turnover_scope": "all_twse_securities",
+   "breadth": {
+    "scope": "ordinary_share",
+    "universe_count": 1083,
+    "advancing": 219,
+    "declining": 798,
+    "unchanged": 60,
+    "no_comparison": 4,
+    "not_traded": 2,
+    "limit_up": 7,
+    "limit_down": 0,
+    "limit_scope": "same_as_breadth",
+    "master_reconciliation_method": "not_available",
+    "unmatched_master_codes": []
+   },
+   "institutional_flows": {
+    "dealer_proprietary": {
+     "buy_ntd": 8093888080,
+     "sell_ntd": 10266982257,
+     "net_ntd": -2173094177,
+     "data_status": "published"
+    },
+    "dealer_hedge": {
+     "buy_ntd": 25794569952,
+     "sell_ntd": 41228618276,
+     "net_ntd": -15434048324,
+     "data_status": "published"
+    },
+    "investment_trust": {
+     "buy_ntd": 41073706700,
+     "sell_ntd": 37246569093,
+     "net_ntd": 3827137607,
+     "data_status": "published"
+    },
+    "foreign_ex_dealer": {
+     "buy_ntd": 380715904831,
+     "sell_ntd": 392701716251,
+     "net_ntd": -11985811420,
+     "data_status": "published"
+    },
+    "foreign_dealer": {
+     "buy_ntd": 0,
+     "sell_ntd": 0,
+     "net_ntd": 0,
+     "data_status": "published"
+    },
+    "three_major_total": {
+     "buy_ntd": 455678069563,
+     "sell_ntd": 481443885877,
+     "net_ntd": -25765816314,
+     "data_status": "published"
+    }
+   }
+  },
+  {
+   "date": "2026-08-18",
+   "market": "tpex",
+   "index_id": "TPEX_WEIGHTED",
+   "index_basis": "price_index",
+   "index_close": 390.83,
+   "index_change_pts": -7.49,
+   "turnover_ntd": 238895000000,
+   "turnover_scope": "tpex_listed_stocks",
+   "breadth": {
+    "scope": "ordinary_share",
+    "universe_count": 888,
+    "advancing": 203,
+    "declining": 577,
+    "unchanged": 79,
+    "no_comparison": 0,
+    "not_traded": 29,
+    "limit_up": 10,
+    "limit_down": 4,
+    "limit_scope": "tpex_highlight_includes_conversion_certificates",
+    "master_reconciliation_method": "recomputed_from_quotes",
+    "unmatched_master_codes": []
+   },
+   "institutional_flows": {
+    "foreign_ex_dealer": {
+     "buy_ntd": 72200433078,
+     "sell_ntd": 80122857354,
+     "net_ntd": -7922424276,
+     "data_status": "published"
+    },
+    "foreign_dealer": {
+     "buy_ntd": 0,
+     "sell_ntd": 0,
+     "net_ntd": 0,
+     "data_status": "published"
+    },
+    "investment_trust": {
+     "buy_ntd": 6797391671,
+     "sell_ntd": 7755370482,
+     "net_ntd": -957978811,
+     "data_status": "published"
+    },
+    "dealer_proprietary": {
+     "buy_ntd": 3353756514,
+     "sell_ntd": 2761296242,
+     "net_ntd": 592460272,
+     "data_status": "published"
+    },
+    "dealer_hedge": {
+     "buy_ntd": 4150881993,
+     "sell_ntd": 4936191959,
+     "net_ntd": -785309966,
+     "data_status": "published"
+    },
+    "three_major_total": {
+     "buy_ntd": 86502463256,
+     "sell_ntd": 95575716037,
+     "net_ntd": -9073252781,
+     "data_status": "published"
+    }
+   }
+  },
+  {
+   "date": "2026-08-19",
+   "market": "twse",
+   "index_id": "TAIEX",
+   "index_basis": "price_index",
+   "index_close": 44719.35,
+   "index_change_pts": -589.33,
+   "turnover_ntd": 890269743542,
+   "turnover_scope": "all_twse_securities",
+   "breadth": {
+    "scope": "ordinary_share",
+    "universe_count": 1082,
+    "advancing": 372,
+    "declining": 598,
+    "unchanged": 101,
+    "no_comparison": 8,
+    "not_traded": 3,
+    "limit_up": 9,
+    "limit_down": 1,
+    "limit_scope": "same_as_breadth",
+    "master_reconciliation_method": "not_available",
+    "unmatched_master_codes": []
+   },
+   "institutional_flows": {
+    "dealer_proprietary": {
+     "buy_ntd": 10944626536,
+     "sell_ntd": 14906819592,
+     "net_ntd": -3962193056,
+     "data_status": "published"
+    },
+    "dealer_hedge": {
+     "buy_ntd": 26983704753,
+     "sell_ntd": 40139804199,
+     "net_ntd": -13156099446,
+     "data_status": "published"
+    },
+    "investment_trust": {
+     "buy_ntd": 20276229916,
+     "sell_ntd": 36877173315,
+     "net_ntd": -16600943399,
+     "data_status": "published"
+    },
+    "foreign_ex_dealer": {
+     "buy_ntd": 349684933557,
+     "sell_ntd": 391324377517,
+     "net_ntd": -41639443960,
+     "data_status": "published"
+    },
+    "foreign_dealer": {
+     "buy_ntd": 0,
+     "sell_ntd": 0,
+     "net_ntd": 0,
+     "data_status": "published"
+    },
+    "three_major_total": {
+     "buy_ntd": 407889494762,
+     "sell_ntd": 483248174623,
+     "net_ntd": -75358679861,
+     "data_status": "published"
+    }
+   }
+  },
+  {
+   "date": "2026-08-19",
+   "market": "tpex",
+   "index_id": "TPEX_WEIGHTED",
+   "index_basis": "price_index",
+   "index_close": 384.79,
+   "index_change_pts": -6.04,
+   "turnover_ntd": 179571000000,
+   "turnover_scope": "tpex_listed_stocks",
+   "breadth": {
+    "scope": "ordinary_share",
+    "universe_count": 888,
+    "advancing": 333,
+    "declining": 430,
+    "unchanged": 96,
+    "no_comparison": 0,
+    "not_traded": 29,
+    "limit_up": 8,
+    "limit_down": 2,
+    "limit_scope": "tpex_highlight_includes_conversion_certificates",
+    "master_reconciliation_method": "recomputed_from_quotes",
+    "unmatched_master_codes": []
+   },
+   "institutional_flows": {
+    "foreign_ex_dealer": {
+     "buy_ntd": 58709903010,
+     "sell_ntd": 68797469515,
+     "net_ntd": -10087566505,
+     "data_status": "published"
+    },
+    "foreign_dealer": {
+     "buy_ntd": 0,
+     "sell_ntd": 0,
+     "net_ntd": 0,
+     "data_status": "published"
+    },
+    "investment_trust": {
+     "buy_ntd": 2948021144,
+     "sell_ntd": 6607978607,
+     "net_ntd": -3659957463,
+     "data_status": "published"
+    },
+    "dealer_proprietary": {
+     "buy_ntd": 2359411862,
+     "sell_ntd": 4114476797,
+     "net_ntd": -1755064935,
+     "data_status": "published"
+    },
+    "dealer_hedge": {
+     "buy_ntd": 4755046020,
+     "sell_ntd": 4850253131,
+     "net_ntd": -95207111,
+     "data_status": "published"
+    },
+    "three_major_total": {
+     "buy_ntd": 68772382036,
+     "sell_ntd": 84370178050,
+     "net_ntd": -15597796014,
+     "data_status": "published"
+    }
+   }
+  },
+  {
+   "date": "2026-08-20",
+   "market": "twse",
+   "index_id": "TAIEX",
+   "index_basis": "price_index",
+   "index_close": 44933.74,
+   "index_change_pts": 214.39,
+   "turnover_ntd": 834412514041,
+   "turnover_scope": "all_twse_securities",
+   "breadth": {
+    "scope": "ordinary_share",
+    "universe_count": 1081,
+    "advancing": 778,
+    "declining": 228,
+    "unchanged": 59,
+    "no_comparison": 14,
+    "not_traded": 2,
+    "limit_up": 18,
+    "limit_down": 0,
+    "limit_scope": "same_as_breadth",
+    "master_reconciliation_method": "not_available",
+    "unmatched_master_codes": []
+   },
+   "institutional_flows": {
+    "dealer_proprietary": {
+     "buy_ntd": 6662488218,
+     "sell_ntd": 8854335152,
+     "net_ntd": -2191846934,
+     "data_status": "published"
+    },
+    "dealer_hedge": {
+     "buy_ntd": 24879955512,
+     "sell_ntd": 28796318875,
+     "net_ntd": -3916363363,
+     "data_status": "published"
+    },
+    "investment_trust": {
+     "buy_ntd": 24604807173,
+     "sell_ntd": 26652482750,
+     "net_ntd": -2047675577,
+     "data_status": "published"
+    },
+    "foreign_ex_dealer": {
+     "buy_ntd": 344698505243,
+     "sell_ntd": 337380870875,
+     "net_ntd": 7317634368,
+     "data_status": "published"
+    },
+    "foreign_dealer": {
+     "buy_ntd": 0,
+     "sell_ntd": 0,
+     "net_ntd": 0,
+     "data_status": "published"
+    },
+    "three_major_total": {
+     "buy_ntd": 400845756146,
+     "sell_ntd": 401684007652,
+     "net_ntd": -838251506,
+     "data_status": "published"
+    }
+   }
+  },
+  {
+   "date": "2026-08-20",
+   "market": "tpex",
+   "index_id": "TPEX_WEIGHTED",
+   "index_basis": "price_index",
+   "index_close": 389.96,
+   "index_change_pts": 5.17,
+   "turnover_ntd": 184302000000,
+   "turnover_scope": "tpex_listed_stocks",
+   "breadth": {
+    "scope": "ordinary_share",
+    "universe_count": 887,
+    "advancing": 483,
+    "declining": 291,
+    "unchanged": 89,
+    "no_comparison": 0,
+    "not_traded": 24,
+    "limit_up": 10,
+    "limit_down": 0,
+    "limit_scope": "tpex_highlight_includes_conversion_certificates",
+    "master_reconciliation_method": "recomputed_from_quotes",
+    "unmatched_master_codes": []
+   },
+   "institutional_flows": {
+    "foreign_ex_dealer": {
+     "buy_ntd": 57574298374,
+     "sell_ntd": 60194707404,
+     "net_ntd": -2620409030,
+     "data_status": "published"
+    },
+    "foreign_dealer": {
+     "buy_ntd": 0,
+     "sell_ntd": 0,
+     "net_ntd": 0,
+     "data_status": "published"
+    },
+    "investment_trust": {
+     "buy_ntd": 5081005925,
+     "sell_ntd": 5083511053,
+     "net_ntd": -2505128,
+     "data_status": "published"
+    },
+    "dealer_proprietary": {
+     "buy_ntd": 1809509277,
+     "sell_ntd": 3004344096,
+     "net_ntd": -1194834819,
+     "data_status": "published"
+    },
+    "dealer_hedge": {
+     "buy_ntd": 2594561344,
+     "sell_ntd": 2803181265,
+     "net_ntd": -208619921,
+     "data_status": "published"
+    },
+    "three_major_total": {
+     "buy_ntd": 67059374920,
+     "sell_ntd": 71085743818,
+     "net_ntd": -4026368898,
+     "data_status": "published"
+    }
+   }
+  },
+  {
+   "date": "2026-08-21",
+   "market": "twse",
+   "index_id": "TAIEX",
+   "index_basis": "price_index",
+   "index_close": 45224.29,
+   "index_change_pts": 290.55,
+   "turnover_ntd": 754905335886,
+   "turnover_scope": "all_twse_securities",
+   "breadth": {
+    "scope": "ordinary_share",
+    "universe_count": 1081,
+    "advancing": 589,
+    "declining": 381,
+    "unchanged": 104,
+    "no_comparison": 2,
+    "not_traded": 5,
+    "limit_up": 14,
+    "limit_down": 2,
+    "limit_scope": "same_as_breadth",
+    "master_reconciliation_method": "not_available",
+    "unmatched_master_codes": []
+   },
+   "institutional_flows": {
+    "dealer_proprietary": {
+     "buy_ntd": 9265393129,
+     "sell_ntd": 6355851715,
+     "net_ntd": 2909541414,
+     "data_status": "published"
+    },
+    "dealer_hedge": {
+     "buy_ntd": 23024504738,
+     "sell_ntd": 23011478501,
+     "net_ntd": 13026237,
+     "data_status": "published"
+    },
+    "investment_trust": {
+     "buy_ntd": 11657592981,
+     "sell_ntd": 9556129870,
+     "net_ntd": 2101463111,
+     "data_status": "published"
+    },
+    "foreign_ex_dealer": {
+     "buy_ntd": 318264155721,
+     "sell_ntd": 289958734736,
+     "net_ntd": 28305420985,
+     "data_status": "published"
+    },
+    "foreign_dealer": {
+     "buy_ntd": 0,
+     "sell_ntd": 0,
+     "net_ntd": 0,
+     "data_status": "published"
+    },
+    "three_major_total": {
+     "buy_ntd": 362211646569,
+     "sell_ntd": 328882194822,
+     "net_ntd": 33329451747,
+     "data_status": "published"
+    }
+   }
+  },
+  {
+   "date": "2026-08-21",
+   "market": "tpex",
+   "index_id": "TPEX_WEIGHTED",
+   "index_basis": "price_index",
+   "index_close": 387.27,
+   "index_change_pts": -2.69,
+   "turnover_ntd": 198449000000,
+   "turnover_scope": "tpex_listed_stocks",
+   "breadth": {
+    "scope": "ordinary_share",
+    "universe_count": 887,
+    "advancing": 414,
+    "declining": 367,
+    "unchanged": 93,
+    "no_comparison": 0,
+    "not_traded": 13,
+    "limit_up": 13,
+    "limit_down": 0,
+    "limit_scope": "tpex_highlight_includes_conversion_certificates",
+    "master_reconciliation_method": "recomputed_from_quotes",
+    "unmatched_master_codes": []
+   },
+   "institutional_flows": {
+    "foreign_ex_dealer": {
+     "buy_ntd": 65957033870,
+     "sell_ntd": 66657261236,
+     "net_ntd": -700227366,
+     "data_status": "published"
+    },
+    "foreign_dealer": {
+     "buy_ntd": 0,
+     "sell_ntd": 0,
+     "net_ntd": 0,
+     "data_status": "published"
+    },
+    "investment_trust": {
+     "buy_ntd": 5256205877,
+     "sell_ntd": 3929118761,
+     "net_ntd": 1327087116,
+     "data_status": "published"
+    },
+    "dealer_proprietary": {
+     "buy_ntd": 1469017976,
+     "sell_ntd": 2531175792,
+     "net_ntd": -1062157816,
+     "data_status": "published"
+    },
+    "dealer_hedge": {
+     "buy_ntd": 3561446987,
+     "sell_ntd": 3454641784,
+     "net_ntd": 106805203,
+     "data_status": "published"
+    },
+    "three_major_total": {
+     "buy_ntd": 76243704710,
+     "sell_ntd": 76572197573,
+     "net_ntd": -328492863,
+     "data_status": "published"
+    }
+   }
+  }
+ ],
+ "source_evidence": [
+  {
+   "source_id": "twse_index_2026-08-17",
+   "role": "index_primary",
+   "market": "twse",
+   "metric_paths": [
+    "rows[date=2026-08-17,market=twse].index_close",
+    "rows[date=2026-08-17,market=twse].breadth"
+   ],
+   "endpoint": "TWSE MI_INDEX 價格指數",
+   "returned_date": "2026-08-17",
+   "raw_sha256": "1ca72de2c314d6e04d8e1317612d701877c950374970edbfaec6c689003cc0b1",
+   "fetched_at": "2026-08-21 20:10:02"
+  },
+  {
+   "source_id": "twse_index_cross_2026-08-17",
+   "role": "index_cross",
+   "market": "twse",
+   "metric_paths": [
+    "rows[date=2026-08-17,market=twse].index_close",
+    "rows[date=2026-08-17,market=twse].turnover_ntd"
+   ],
+   "endpoint": "TWSE FMTQIK",
+   "returned_date": "2026-08-17",
+   "raw_sha256": "928ff75faf07d8af8d4057d8e286eec2d9042545b5aa37d12079258d5b4bed22",
+   "fetched_at": "2026-08-21 20:10:02"
+  },
+  {
+   "source_id": "twse_flow_2026-08-17",
+   "role": "flow_primary",
+   "market": "twse",
+   "metric_paths": [
+    "rows[date=2026-08-17,market=twse].institutional_flows"
+   ],
+   "endpoint": "TWSE BFI82U",
+   "returned_date": "2026-08-17",
+   "raw_sha256": "4fee78d031cd7547af3885dcdb0fe791b1a5c51cf41dbf41274a85351da0f0eb",
+   "fetched_at": "2026-08-21 20:10:02"
+  },
+  {
+   "source_id": "twse_flow_cross_2026-08-17",
+   "role": "flow_cross",
+   "market": "twse",
+   "metric_paths": [
+    "rows[date=2026-08-17,market=twse].institutional_flows"
+   ],
+   "endpoint": "derived: TWSE T86 shares × MI_INDEX security VWAP",
+   "returned_date": "2026-08-17",
+   "raw_sha256": "971ac1b4b95042c0be67f3630888b2fbb0ac5ce63179db78ae941b415b8f0c27",
+   "fetched_at": "2026-08-21 20:10:02",
+   "selector": {
+    "method": "detail_shares_x_daily_security_vwap",
+    "input_raw_sha256": {
+     "quotes": "1ca72de2c314d6e04d8e1317612d701877c950374970edbfaec6c689003cc0b1",
+     "institutional_detail": "27fe5927cf0153b71de17f36535841f9bddb02c852f7a98f5bd4ecf7c430be5c"
+    }
+   }
+  },
+  {
+   "source_id": "tpex_index_2026-08-17",
+   "role": "index_primary",
+   "market": "tpex",
+   "metric_paths": [
+    "rows[date=2026-08-17,market=tpex].index_close",
+    "rows[date=2026-08-17,market=tpex].turnover_ntd"
+   ],
+   "endpoint": "TPEx highlight",
+   "returned_date": "2026-08-17",
+   "raw_sha256": "eb0bafaae217a42bbc4c0e2d5a8be9d2614572bec0571b1cf0409fb2e0a9818f",
+   "fetched_at": "2026-08-21 20:10:02"
+  },
+  {
+   "source_id": "tpex_index_cross_2026-08-17",
+   "role": "index_cross",
+   "market": "tpex",
+   "metric_paths": [
+    "rows[date=2026-08-17,market=tpex].index_close"
+   ],
+   "endpoint": "TPEx tradingIndex",
+   "returned_date": "2026-08-17",
+   "raw_sha256": "f5f6a20d1b16658bdbcfbeafc668e4e05c7bc6eeb0d24dbe11bc5c450cb3736f",
+   "fetched_at": "2026-08-21 20:10:02"
+  },
+  {
+   "source_id": "tpex_flow_2026-08-17",
+   "role": "flow_primary",
+   "market": "tpex",
+   "metric_paths": [
+    "rows[date=2026-08-17,market=tpex].institutional_flows"
+   ],
+   "endpoint": "TPEx insti/summary",
+   "returned_date": "2026-08-17",
+   "raw_sha256": "2ad809fe8f7d6f350b0c74300fa65175ab0bba799579082190bac32c5e4f9358",
+   "fetched_at": "2026-08-21 20:10:02"
+  },
+  {
+   "source_id": "tpex_flow_cross_2026-08-17",
+   "role": "flow_cross",
+   "market": "tpex",
+   "metric_paths": [
+    "rows[date=2026-08-17,market=tpex].institutional_flows"
+   ],
+   "endpoint": "derived: TPEx insti/dailyTrade shares × dailyQuotes security VWAP",
+   "returned_date": "2026-08-17",
+   "raw_sha256": "44bd3813695c98a6a2d8218d4960dde1e454b34f2641abd66bb8aefa6b09689d",
+   "fetched_at": "2026-08-21 20:10:02",
+   "selector": {
+    "method": "detail_shares_x_daily_security_vwap",
+    "input_raw_sha256": {
+     "quotes": "13e32532a97f010b1e9960aaf3a0ac4ee8f9d0a564886c482beafc3d9fada457",
+     "institutional_detail": "21d27244e323026bd97b24aa842d4f8d45715f0ee72a3bbe976bdc7189959d60"
+    }
+   }
+  },
+  {
+   "source_id": "twse_index_2026-08-18",
+   "role": "index_primary",
+   "market": "twse",
+   "metric_paths": [
+    "rows[date=2026-08-18,market=twse].index_close",
+    "rows[date=2026-08-18,market=twse].breadth"
+   ],
+   "endpoint": "TWSE MI_INDEX 價格指數",
+   "returned_date": "2026-08-18",
+   "raw_sha256": "c576f6e130542d61b15c69817d51648551264e80b5af4aead862f839dbd444b5",
+   "fetched_at": "2026-08-21 20:10:02"
+  },
+  {
+   "source_id": "twse_index_cross_2026-08-18",
+   "role": "index_cross",
+   "market": "twse",
+   "metric_paths": [
+    "rows[date=2026-08-18,market=twse].index_close",
+    "rows[date=2026-08-18,market=twse].turnover_ntd"
+   ],
+   "endpoint": "TWSE FMTQIK",
+   "returned_date": "2026-08-18",
+   "raw_sha256": "41edb6d709b2e1d9e7f934df666ff61d9d52affb26a26e08f0349db06e39ed9a",
+   "fetched_at": "2026-08-21 20:10:02"
+  },
+  {
+   "source_id": "twse_flow_2026-08-18",
+   "role": "flow_primary",
+   "market": "twse",
+   "metric_paths": [
+    "rows[date=2026-08-18,market=twse].institutional_flows"
+   ],
+   "endpoint": "TWSE BFI82U",
+   "returned_date": "2026-08-18",
+   "raw_sha256": "72676b4134a445c4d6ee6c16e6edd35c9ad208d97372b4d89d39e25a74f22e74",
+   "fetched_at": "2026-08-21 20:10:02"
+  },
+  {
+   "source_id": "twse_flow_cross_2026-08-18",
+   "role": "flow_cross",
+   "market": "twse",
+   "metric_paths": [
+    "rows[date=2026-08-18,market=twse].institutional_flows"
+   ],
+   "endpoint": "derived: TWSE T86 shares × MI_INDEX security VWAP",
+   "returned_date": "2026-08-18",
+   "raw_sha256": "77deecf5169fc263744b373630aee02576595d9feeda65ef023a58515045d06f",
+   "fetched_at": "2026-08-21 20:10:02",
+   "selector": {
+    "method": "detail_shares_x_daily_security_vwap",
+    "input_raw_sha256": {
+     "quotes": "c576f6e130542d61b15c69817d51648551264e80b5af4aead862f839dbd444b5",
+     "institutional_detail": "868d66a008163c0a30b5d6b54724b37cac787cd61327e16a900ef01943516ab7"
+    }
+   }
+  },
+  {
+   "source_id": "tpex_index_2026-08-18",
+   "role": "index_primary",
+   "market": "tpex",
+   "metric_paths": [
+    "rows[date=2026-08-18,market=tpex].index_close",
+    "rows[date=2026-08-18,market=tpex].turnover_ntd"
+   ],
+   "endpoint": "TPEx highlight",
+   "returned_date": "2026-08-18",
+   "raw_sha256": "c4b4c807834122ced9a7d447b7a4cbbdec5713ede031f9e1e559398b7c6e138c",
+   "fetched_at": "2026-08-21 20:10:02"
+  },
+  {
+   "source_id": "tpex_index_cross_2026-08-18",
+   "role": "index_cross",
+   "market": "tpex",
+   "metric_paths": [
+    "rows[date=2026-08-18,market=tpex].index_close"
+   ],
+   "endpoint": "TPEx tradingIndex",
+   "returned_date": "2026-08-18",
+   "raw_sha256": "f5f6a20d1b16658bdbcfbeafc668e4e05c7bc6eeb0d24dbe11bc5c450cb3736f",
+   "fetched_at": "2026-08-21 20:10:02"
+  },
+  {
+   "source_id": "tpex_flow_2026-08-18",
+   "role": "flow_primary",
+   "market": "tpex",
+   "metric_paths": [
+    "rows[date=2026-08-18,market=tpex].institutional_flows"
+   ],
+   "endpoint": "TPEx insti/summary",
+   "returned_date": "2026-08-18",
+   "raw_sha256": "8b51a6b5aed3e8c4ac54205a0fd427196d8e8230e9427af84f27c5545ecf2417",
+   "fetched_at": "2026-08-21 20:10:02"
+  },
+  {
+   "source_id": "tpex_flow_cross_2026-08-18",
+   "role": "flow_cross",
+   "market": "tpex",
+   "metric_paths": [
+    "rows[date=2026-08-18,market=tpex].institutional_flows"
+   ],
+   "endpoint": "derived: TPEx insti/dailyTrade shares × dailyQuotes security VWAP",
+   "returned_date": "2026-08-18",
+   "raw_sha256": "8542447d0ea6b90bcd5f20fad0a1fa0b370138f05e3d506620c36d4db8cf3e94",
+   "fetched_at": "2026-08-21 20:10:02",
+   "selector": {
+    "method": "detail_shares_x_daily_security_vwap",
+    "input_raw_sha256": {
+     "quotes": "51b4a8ecad7107655f71a62a1158179f905f8e81f1f1bb02640bda077084f539",
+     "institutional_detail": "fde0feefcc8b164b67149fa7b43c59cf4d86bf56859a48707f735362831fe51c"
+    }
+   }
+  },
+  {
+   "source_id": "twse_index_2026-08-19",
+   "role": "index_primary",
+   "market": "twse",
+   "metric_paths": [
+    "rows[date=2026-08-19,market=twse].index_close",
+    "rows[date=2026-08-19,market=twse].breadth"
+   ],
+   "endpoint": "TWSE MI_INDEX 價格指數",
+   "returned_date": "2026-08-19",
+   "raw_sha256": "2a1bc44691e11832cbe1b13829de43f42ba5274628faed97dc55a9b528314514",
+   "fetched_at": "2026-08-21 20:10:02"
+  },
+  {
+   "source_id": "twse_index_cross_2026-08-19",
+   "role": "index_cross",
+   "market": "twse",
+   "metric_paths": [
+    "rows[date=2026-08-19,market=twse].index_close",
+    "rows[date=2026-08-19,market=twse].turnover_ntd"
+   ],
+   "endpoint": "TWSE FMTQIK",
+   "returned_date": "2026-08-19",
+   "raw_sha256": "550eb60e2146c9f06e084c1d9e250aee41743c45d687f046d16550abac8ac053",
+   "fetched_at": "2026-08-21 20:10:02"
+  },
+  {
+   "source_id": "twse_flow_2026-08-19",
+   "role": "flow_primary",
+   "market": "twse",
+   "metric_paths": [
+    "rows[date=2026-08-19,market=twse].institutional_flows"
+   ],
+   "endpoint": "TWSE BFI82U",
+   "returned_date": "2026-08-19",
+   "raw_sha256": "c0805f8ab38b113e1e26394a999811b4f98ba090a0313bd959e4fb6a8367cafa",
+   "fetched_at": "2026-08-21 20:10:02"
+  },
+  {
+   "source_id": "twse_flow_cross_2026-08-19",
+   "role": "flow_cross",
+   "market": "twse",
+   "metric_paths": [
+    "rows[date=2026-08-19,market=twse].institutional_flows"
+   ],
+   "endpoint": "derived: TWSE T86 shares × MI_INDEX security VWAP",
+   "returned_date": "2026-08-19",
+   "raw_sha256": "750eb8c319a9de7b55673616a8e59b0a8413aea846cb0966d6d0c8421518f837",
+   "fetched_at": "2026-08-21 20:10:02",
+   "selector": {
+    "method": "detail_shares_x_daily_security_vwap",
+    "input_raw_sha256": {
+     "quotes": "2a1bc44691e11832cbe1b13829de43f42ba5274628faed97dc55a9b528314514",
+     "institutional_detail": "7791368e95e29d5260dbd22cc7c59f583d99b05e8498159a7d427c76553dc08a"
+    }
+   }
+  },
+  {
+   "source_id": "tpex_index_2026-08-19",
+   "role": "index_primary",
+   "market": "tpex",
+   "metric_paths": [
+    "rows[date=2026-08-19,market=tpex].index_close",
+    "rows[date=2026-08-19,market=tpex].turnover_ntd"
+   ],
+   "endpoint": "TPEx highlight",
+   "returned_date": "2026-08-19",
+   "raw_sha256": "bbf5e1ba57d004ec16439b50d0e922a799013b0a02997027dd3e5970bcf036df",
+   "fetched_at": "2026-08-21 20:10:02"
+  },
+  {
+   "source_id": "tpex_index_cross_2026-08-19",
+   "role": "index_cross",
+   "market": "tpex",
+   "metric_paths": [
+    "rows[date=2026-08-19,market=tpex].index_close"
+   ],
+   "endpoint": "TPEx tradingIndex",
+   "returned_date": "2026-08-19",
+   "raw_sha256": "f5f6a20d1b16658bdbcfbeafc668e4e05c7bc6eeb0d24dbe11bc5c450cb3736f",
+   "fetched_at": "2026-08-21 20:10:02"
+  },
+  {
+   "source_id": "tpex_flow_2026-08-19",
+   "role": "flow_primary",
+   "market": "tpex",
+   "metric_paths": [
+    "rows[date=2026-08-19,market=tpex].institutional_flows"
+   ],
+   "endpoint": "TPEx insti/summary",
+   "returned_date": "2026-08-19",
+   "raw_sha256": "e0c08aed89aff9099e6b48baadff927c5fdbbb41c15fafdc566d23566a3b6872",
+   "fetched_at": "2026-08-21 20:10:02"
+  },
+  {
+   "source_id": "tpex_flow_cross_2026-08-19",
+   "role": "flow_cross",
+   "market": "tpex",
+   "metric_paths": [
+    "rows[date=2026-08-19,market=tpex].institutional_flows"
+   ],
+   "endpoint": "derived: TPEx insti/dailyTrade shares × dailyQuotes security VWAP",
+   "returned_date": "2026-08-19",
+   "raw_sha256": "ef3782f81948dc0e4b6c64b94979aba89d2c7c970a2837a9b8d971fa5c9ea7cb",
+   "fetched_at": "2026-08-21 20:10:02",
+   "selector": {
+    "method": "detail_shares_x_daily_security_vwap",
+    "input_raw_sha256": {
+     "quotes": "48eec229d4f5ced88edf1fb6d93bf615421444a4b2f6fa2efa29b2520efcc8ee",
+     "institutional_detail": "2a2a7f9330ad508f76076c3004d92e0b2f32641d6a862cfeace35e9839e58773"
+    }
+   }
+  },
+  {
+   "source_id": "twse_index_2026-08-20",
+   "role": "index_primary",
+   "market": "twse",
+   "metric_paths": [
+    "rows[date=2026-08-20,market=twse].index_close",
+    "rows[date=2026-08-20,market=twse].breadth"
+   ],
+   "endpoint": "TWSE MI_INDEX 價格指數",
+   "returned_date": "2026-08-20",
+   "raw_sha256": "9132b850b9b057a19437736cb8d0ba2b23acbdeec02076d5e5da844e5a71893b",
+   "fetched_at": "2026-08-21 20:10:02"
+  },
+  {
+   "source_id": "twse_index_cross_2026-08-20",
+   "role": "index_cross",
+   "market": "twse",
+   "metric_paths": [
+    "rows[date=2026-08-20,market=twse].index_close",
+    "rows[date=2026-08-20,market=twse].turnover_ntd"
+   ],
+   "endpoint": "TWSE FMTQIK",
+   "returned_date": "2026-08-20",
+   "raw_sha256": "ac897b4c759f6f3245a02d17f196a418c8393c6f5d80c6e922b0043da0a0c595",
+   "fetched_at": "2026-08-21 20:10:02"
+  },
+  {
+   "source_id": "twse_flow_2026-08-20",
+   "role": "flow_primary",
+   "market": "twse",
+   "metric_paths": [
+    "rows[date=2026-08-20,market=twse].institutional_flows"
+   ],
+   "endpoint": "TWSE BFI82U",
+   "returned_date": "2026-08-20",
+   "raw_sha256": "73879ff11bc2ad1dbbe6bc31ee695d10d4476bf38842c0a315b4e18c8aadf303",
+   "fetched_at": "2026-08-21 20:10:02"
+  },
+  {
+   "source_id": "twse_flow_cross_2026-08-20",
+   "role": "flow_cross",
+   "market": "twse",
+   "metric_paths": [
+    "rows[date=2026-08-20,market=twse].institutional_flows"
+   ],
+   "endpoint": "derived: TWSE T86 shares × MI_INDEX security VWAP",
+   "returned_date": "2026-08-20",
+   "raw_sha256": "4dd4875a1403d12a563cb62bd514ab5457cbf8338632c6f1f6464d1659a76e64",
+   "fetched_at": "2026-08-21 20:10:02",
+   "selector": {
+    "method": "detail_shares_x_daily_security_vwap",
+    "input_raw_sha256": {
+     "quotes": "9132b850b9b057a19437736cb8d0ba2b23acbdeec02076d5e5da844e5a71893b",
+     "institutional_detail": "31e0a3d16afe1834c6beb06d4182febfc16da709ea04b986b5becdbd24623b99"
+    }
+   }
+  },
+  {
+   "source_id": "tpex_index_2026-08-20",
+   "role": "index_primary",
+   "market": "tpex",
+   "metric_paths": [
+    "rows[date=2026-08-20,market=tpex].index_close",
+    "rows[date=2026-08-20,market=tpex].turnover_ntd"
+   ],
+   "endpoint": "TPEx highlight",
+   "returned_date": "2026-08-20",
+   "raw_sha256": "aa8655a0ca78ce306d3b0be13bca0f5784220c947ac7ced15bcda48155083c4c",
+   "fetched_at": "2026-08-21 20:10:02"
+  },
+  {
+   "source_id": "tpex_index_cross_2026-08-20",
+   "role": "index_cross",
+   "market": "tpex",
+   "metric_paths": [
+    "rows[date=2026-08-20,market=tpex].index_close"
+   ],
+   "endpoint": "TPEx tradingIndex",
+   "returned_date": "2026-08-20",
+   "raw_sha256": "f5f6a20d1b16658bdbcfbeafc668e4e05c7bc6eeb0d24dbe11bc5c450cb3736f",
+   "fetched_at": "2026-08-21 20:10:02"
+  },
+  {
+   "source_id": "tpex_flow_2026-08-20",
+   "role": "flow_primary",
+   "market": "tpex",
+   "metric_paths": [
+    "rows[date=2026-08-20,market=tpex].institutional_flows"
+   ],
+   "endpoint": "TPEx insti/summary",
+   "returned_date": "2026-08-20",
+   "raw_sha256": "30b372a323487116b883f256bb27a593efed135554de6dca6e67646958bd0a93",
+   "fetched_at": "2026-08-21 20:10:02"
+  },
+  {
+   "source_id": "tpex_flow_cross_2026-08-20",
+   "role": "flow_cross",
+   "market": "tpex",
+   "metric_paths": [
+    "rows[date=2026-08-20,market=tpex].institutional_flows"
+   ],
+   "endpoint": "derived: TPEx insti/dailyTrade shares × dailyQuotes security VWAP",
+   "returned_date": "2026-08-20",
+   "raw_sha256": "87bc30ec9be2f7415719ba9bf7ba0ed28067a7e7db68659f627e1ce4b2538a96",
+   "fetched_at": "2026-08-21 20:10:02",
+   "selector": {
+    "method": "detail_shares_x_daily_security_vwap",
+    "input_raw_sha256": {
+     "quotes": "f6f01be7020192b3ca6827cf98cb70d194a0fef955424b2a5301d74b730472ff",
+     "institutional_detail": "2de97fa40dfadd87720d39a52e3712556523f8b2994b9f671e2b62dca6b5faba"
+    }
+   }
+  },
+  {
+   "source_id": "twse_index_2026-08-21",
+   "role": "index_primary",
+   "market": "twse",
+   "metric_paths": [
+    "rows[date=2026-08-21,market=twse].index_close",
+    "rows[date=2026-08-21,market=twse].breadth"
+   ],
+   "endpoint": "TWSE MI_INDEX 價格指數",
+   "returned_date": "2026-08-21",
+   "raw_sha256": "ad4d900a6ead547b9fec6584a5b0982951a33811800299d6ad203711d0553d49",
+   "fetched_at": "2026-08-21 20:10:02"
+  },
+  {
+   "source_id": "twse_index_cross_2026-08-21",
+   "role": "index_cross",
+   "market": "twse",
+   "metric_paths": [
+    "rows[date=2026-08-21,market=twse].index_close",
+    "rows[date=2026-08-21,market=twse].turnover_ntd"
+   ],
+   "endpoint": "TWSE FMTQIK",
+   "returned_date": "2026-08-21",
+   "raw_sha256": "494778a41152aaf6c83cf639e41d7871b5534ce25f1ae74b1ac7524c16fc8f1a",
+   "fetched_at": "2026-08-21 20:10:02"
+  },
+  {
+   "source_id": "twse_flow_2026-08-21",
+   "role": "flow_primary",
+   "market": "twse",
+   "metric_paths": [
+    "rows[date=2026-08-21,market=twse].institutional_flows"
+   ],
+   "endpoint": "TWSE BFI82U",
+   "returned_date": "2026-08-21",
+   "raw_sha256": "8a184c7f47ff2aeaafcf7c1dd3f6d4efab73833faad1d82ae146f3442bfb8881",
+   "fetched_at": "2026-08-21 20:10:02"
+  },
+  {
+   "source_id": "twse_flow_cross_2026-08-21",
+   "role": "flow_cross",
+   "market": "twse",
+   "metric_paths": [
+    "rows[date=2026-08-21,market=twse].institutional_flows"
+   ],
+   "endpoint": "derived: TWSE T86 shares × MI_INDEX security VWAP",
+   "returned_date": "2026-08-21",
+   "raw_sha256": "0af9c13bee110c88a2394f1791510ba2900f8862e1eb9bdc7a9da7203c49d8e5",
+   "fetched_at": "2026-08-21 20:10:02",
+   "selector": {
+    "method": "detail_shares_x_daily_security_vwap",
+    "input_raw_sha256": {
+     "quotes": "ad4d900a6ead547b9fec6584a5b0982951a33811800299d6ad203711d0553d49",
+     "institutional_detail": "121f618e8710b46ebd42f5d1c3b8200da9e1f52f16451b3f2421ce69cf4e0067"
+    }
+   }
+  },
+  {
+   "source_id": "tpex_index_2026-08-21",
+   "role": "index_primary",
+   "market": "tpex",
+   "metric_paths": [
+    "rows[date=2026-08-21,market=tpex].index_close",
+    "rows[date=2026-08-21,market=tpex].turnover_ntd"
+   ],
+   "endpoint": "TPEx highlight",
+   "returned_date": "2026-08-21",
+   "raw_sha256": "d0a9cf234116a42bef84ce2f6dc3c981c0b4af878e22d93fa39228844a1bbd07",
+   "fetched_at": "2026-08-21 20:10:02"
+  },
+  {
+   "source_id": "tpex_index_cross_2026-08-21",
+   "role": "index_cross",
+   "market": "tpex",
+   "metric_paths": [
+    "rows[date=2026-08-21,market=tpex].index_close"
+   ],
+   "endpoint": "TPEx tradingIndex",
+   "returned_date": "2026-08-21",
+   "raw_sha256": "f5f6a20d1b16658bdbcfbeafc668e4e05c7bc6eeb0d24dbe11bc5c450cb3736f",
+   "fetched_at": "2026-08-21 20:10:02"
+  },
+  {
+   "source_id": "tpex_flow_2026-08-21",
+   "role": "flow_primary",
+   "market": "tpex",
+   "metric_paths": [
+    "rows[date=2026-08-21,market=tpex].institutional_flows"
+   ],
+   "endpoint": "TPEx insti/summary",
+   "returned_date": "2026-08-21",
+   "raw_sha256": "31301c93e7ef6221608fc5ebd271375173a7a4a31b039f0785160d6722748ec0",
+   "fetched_at": "2026-08-21 20:10:02"
+  },
+  {
+   "source_id": "tpex_flow_cross_2026-08-21",
+   "role": "flow_cross",
+   "market": "tpex",
+   "metric_paths": [
+    "rows[date=2026-08-21,market=tpex].institutional_flows"
+   ],
+   "endpoint": "derived: TPEx insti/dailyTrade shares × dailyQuotes security VWAP",
+   "returned_date": "2026-08-21",
+   "raw_sha256": "e3568860b99b667ec914401a075c957de268a62862c7abbb462b94ae158a8925",
+   "fetched_at": "2026-08-21 20:10:02",
+   "selector": {
+    "method": "detail_shares_x_daily_security_vwap",
+    "input_raw_sha256": {
+     "quotes": "b4a39fa40771f5d53f77bb5c37150e51b710c38e4856f57a36c647a421080fd5",
+     "institutional_detail": "314d993c7a9781e3f5e91a70b6d3476660333c6a225a47b6f125b4aa163fb319"
+    }
+   }
+  }
+ ],
+ "validation": {
+  "overall": "PENDING_CHECKER",
+  "date_coverage": "5 個交易日",
+  "index_crosscheck": "pending-checker",
+  "breadth_reconciliation": "pending-checker",
+  "flow_identities": "pending-checker",
+  "flow_crosscheck": "pending-checker",
+  "errors": []
+ },
+ "extensions": {}
+}

@@ -1,0 +1,117 @@
+{
+  "_purpose": "卡圖 ↔ 資料源的綁定。只 hash PNG／JPEG 檔案的話，用錯資料 render 的圖只要沒人動它就永遠通過。",
+  "_decoded_note": "output hash 用解碼後的像素，不是檔案 bytes——PNG 重壓縮或 JPEG metadata 改寫會換 bytes但畫面可能不變，用檔案 hash 會製造假警報。",
+  "episode": "EP48",
+  "recorded_at": "2026-08-24 23:14:44",
+  "source_hashes": {
+    "market-pack.json": "a95644fcc3d75ddb560dc4a982070f8d7e2730bfb37d15124135c125c2528f13",
+    "published-calls.json": "c5017bc19d9add48220bd9c6d93d7a253c4118056c7165fa24548f6b9300f72c",
+    "biaotai-scan.json": "4d3cc0b50f0de9d32672d0a4a85d6929de959d4239ab82986d676bb31962449e",
+    "上週大小事開獎/card-data.json": "4a27d56bad8af9dc6236d8351e55a01edfbc60597c38dc56d35edc077d634f77",
+    "下週族群風向/card-data.json": "f0966cf0bd6e2a0cbf2b29e0ebbe0ae969741cbe4818eb430b12087e2290ad43",
+    "每週台股大小事/card-data.json": "f91f74ad4d03815ff1b21a7ea7d5dd0ddef977ec59e4b359ce3561902fd32d94"
+  },
+  "template_hashes": {
+    "上週大小事開獎/EP48-上週大小事開獎.html": "d0a98a2bb46737cce05bc6da1732a416e0c46dc0d05adc66fb6b6915ea53fddc",
+    "下週族群風向/EP48-下週族群風向.html": "bfb6dd13ff654eee9cd291958de005c3e42bbce32743c43649b0201427b360e4",
+    "每週台股大小事/EP48-每週台股大小事.html": "3883cf2c22ca645ade49a63202a15f6c4d94133a3fd29ce84510ef29dadeacaa"
+  },
+  "render_fingerprint": {
+    "shared": [
+      "tools/render-card.mjs:absent",
+      "tools/lib/card-render.mjs:absent",
+      "tools/lib/episode-artifacts.mjs:975e44cc478e88cd",
+      "tools/lib/stock-display-name.mjs:dae4e5bd8f856740",
+      "tools/collect-weekly-taiwan-watch-calendar.mjs:0da287df512f5442",
+      "tools/build-weekly-taiwan-watch.mjs:a4f56224497f6890",
+      "tools/render-weekly-taiwan-watch.mjs:add1003a2f026e70",
+      "tools/lib/weekly-taiwan-watch.mjs:ad1f38c1ef75dcc4",
+      "tools/lib/weekly-taiwan-watch-render.mjs:9859ae9e4cf6ac7f"
+    ],
+    "episode_local": [
+      "上週大小事開獎/shot.mjs:913285f759d8652a",
+      "下週族群風向/shot.mjs:c78d4c5ae4b326c9",
+      "每週台股大小事/shot.mjs:509cad3ab38f642b"
+    ]
+  },
+  "cards": [
+    {
+      "rel": "上週大小事開獎/EP48-上週大小事開獎-01-cover.png",
+      "hash": "0310440f41d67a850721fd7db8e8cee26598c302f9d1ecc121bc4cf44ecd0484",
+      "size": "1080x1080",
+      "method": "ffmpeg_rgba_pixels"
+    },
+    {
+      "rel": "上週大小事開獎/EP48-上週大小事開獎-02-review-1.png",
+      "hash": "53f9321a45a17bc52938aaf3084478339431529ac493fb0747fe1bece1a50092",
+      "size": "1080x1080",
+      "method": "ffmpeg_rgba_pixels"
+    },
+    {
+      "rel": "上週大小事開獎/EP48-上週大小事開獎-03-review-2.png",
+      "hash": "8f89df0c8f5adce89d991b26715cfca453e12ea9314ee71320d537d7eab170c2",
+      "size": "1080x1080",
+      "method": "ffmpeg_rgba_pixels"
+    },
+    {
+      "rel": "上週大小事開獎/EP48-上週大小事開獎-04-review-3.png",
+      "hash": "55af374bca2d93d706ec270d31b9e997859f1a6685dbd5e950dfb005a3e5bceb",
+      "size": "1080x1080",
+      "method": "ffmpeg_rgba_pixels"
+    },
+    {
+      "rel": "上週大小事開獎/EP48-上週大小事開獎-05-review-4-close.png",
+      "hash": "4828f7d36f0d803d8d263154782e0eed93cefc692ceb2207e57f658fa61ba792",
+      "size": "1080x1080",
+      "method": "ffmpeg_rgba_pixels"
+    },
+    {
+      "rel": "下週族群風向/EP48-下週族群風向-01-封面.png",
+      "hash": "a9ee53dde90bb1667cf4d5a30f60b12f80cfc11b04d853373d9aac52fa173ed2",
+      "size": "2160x2160",
+      "method": "ffmpeg_rgba_pixels"
+    },
+    {
+      "rel": "下週族群風向/EP48-下週族群風向-02-上週開獎.png",
+      "hash": "7545f3a33627f1075b8915e3b091c0bafb65ab07d548265595f8ae4770a670e5",
+      "size": "2160x2160",
+      "method": "ffmpeg_rgba_pixels"
+    },
+    {
+      "rel": "下週族群風向/EP48-下週族群風向-03-籌碼矩陣.png",
+      "hash": "1ca03a318943ad7c407b18e5b95cc90907e7ac7248b3fe6b3f94fcf969283385",
+      "size": "2160x2160",
+      "method": "ffmpeg_rgba_pixels"
+    },
+    {
+      "rel": "下週族群風向/EP48-下週族群風向-04-排行.png",
+      "hash": "5abefa5baeb43fd8de49c8de4c95300b2c4b7791012be54b2375883db5c477f0",
+      "size": "2160x2160",
+      "method": "ffmpeg_rgba_pixels"
+    },
+    {
+      "rel": "每週台股大小事/EP48-每週台股大小事-01-cover.png",
+      "hash": "9d20dfca3d2a4c683468b4e056bb3973bc2d5325fc8c2c9f66a32f398297053d",
+      "size": "1080x1080",
+      "method": "ffmpeg_rgba_pixels"
+    },
+    {
+      "rel": "每週台股大小事/EP48-每週台股大小事-02-preview-1.png",
+      "hash": "8c42c933ceaca85bb484bca414f2ba2c18c7422134b609cc8670f0abf019df0c",
+      "size": "1080x1080",
+      "method": "ffmpeg_rgba_pixels"
+    },
+    {
+      "rel": "每週台股大小事/EP48-每週台股大小事-03-preview-2.png",
+      "hash": "d765356706eff400dee95742b4136095cd8e71bb210f50f417085f317e06ec98",
+      "size": "1080x1080",
+      "method": "ffmpeg_rgba_pixels"
+    },
+    {
+      "rel": "每週台股大小事/EP48-每週台股大小事-04-preview-3.png",
+      "hash": "4af6f3e8901ea0bdc527184c8b93d80f59b143e90afc027a43052f9d64fc6116",
+      "size": "1080x1080",
+      "method": "ffmpeg_rgba_pixels"
+    }
+  ]
+}

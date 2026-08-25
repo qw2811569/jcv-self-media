@@ -2,8 +2,10 @@
 // 共用 renderer：讀 canonical card-data，產單一 HTML 與 1080x1080 PNG。
 
 import assert from 'node:assert/strict'
+import { spawnSync } from 'node:child_process'
 import fs from 'node:fs'
 import path from 'node:path'
+import { fileURLToPath } from 'node:url'
 
 import { chromium } from 'playwright'
 
@@ -15,11 +17,16 @@ import {
   serializeJson,
   seriesCardFilename,
   seriesHtmlFilename,
+  seriesProfileFromName,
   seriesRolesFromCards,
   SERIES_DIR_NAME,
   assertWeeklyTaiwanWatchEpisode,
 } from './lib/weekly-taiwan-watch.mjs'
-import { renderWeeklyTaiwanWatchHtml } from './lib/weekly-taiwan-watch-render.mjs'
+import {
+  assertEventCardAccentTypography,
+  assertEventReviewDetailTypography,
+  renderWeeklyTaiwanWatchHtml,
+} from './lib/weekly-taiwan-watch-render.mjs'
 
 const usage = [
   '用法：node tools/render-weekly-taiwan-watch.mjs --episode ep46 --stage review|release',
@@ -48,6 +55,7 @@ try {
   const input = loadWeeklyTaiwanWatch(seriesDir)
   assertWeeklyTaiwanWatchEpisode(input, episode.label)
   const expected = buildWeeklyTaiwanWatch(input, { requireApproval: cli.stage === 'release' })
+  const profile = seriesProfileFromName(expected.series)
   if (!fs.existsSync(cardDataPath)) throw new Error(`缺 ${cardDataPath}，先跑 build-weekly-taiwan-watch.mjs`)
   const actualRaw = fs.readFileSync(cardDataPath, 'utf8')
   let actual
@@ -57,8 +65,17 @@ try {
 
   fs.mkdirSync(outDir, { recursive: true })
   const html = renderWeeklyTaiwanWatchHtml(expected, { reviewStatus: input.editorial.review.status })
-  const htmlPath = path.join(outDir, seriesHtmlFilename(episode.label))
+  const htmlPath = path.join(outDir, seriesHtmlFilename(episode.label, profile))
   fs.writeFileSync(htmlPath, html)
+  const humanizer = spawnSync(process.execPath, [
+    path.join(path.dirname(fileURLToPath(import.meta.url)), 'check-humanizer.mjs'),
+    htmlPath,
+    '--sync',
+  ], { cwd: path.dirname(fileURLToPath(import.meta.url)), encoding: 'utf8' })
+  if (humanizer.status !== 0) {
+    throw new Error(`humanizer gate 擋下可見文案：${`${humanizer.stdout}${humanizer.stderr}`.trim()}`)
+  }
+  console.log(`  ${humanizer.stdout.trim().split('\n').at(-1)}`)
   const seriesRoles = seriesRolesFromCards(expected.cards)
 
   const browser = await chromium.launch(playwrightLaunchOptions(chromium))
@@ -82,15 +99,53 @@ try {
         }
         const overflow = await locator.evaluate((element) => {
           const cardRect = element.getBoundingClientRect()
-          const selectors = ['.top', '.series-row', '.clock', 'h1', '.fact', '.watch-box', '.detail-grid', '.known', '.foot']
+          const selectors = ['.top', '.series-row', '.chapter', '.cover-scope', '.clock', 'h1', '.fact', '.watch-box', '.detail-grid', '.detail', '.detail-text', '.known', '.foot']
           return selectors.flatMap((selector) => [...element.querySelectorAll(selector)].flatMap((node) => {
               const rect = node.getBoundingClientRect()
               const outside = rect.left < cardRect.left - 1 || rect.right > cardRect.right + 1 || rect.top < cardRect.top - 1 || rect.bottom > cardRect.bottom + 1
-              return outside ? [`${selector}:${Math.round(rect.left - cardRect.left)},${Math.round(rect.top - cardRect.top)},${Math.round(rect.width)}x${Math.round(rect.height)}`] : []
+              const internal = node.matches('.detail, .watch-box') &&
+                (node.scrollWidth > node.clientWidth + 2 || node.scrollHeight > node.clientHeight + 2)
+              return outside || internal
+                ? [`${selector}:${Math.round(rect.left - cardRect.left)},${Math.round(rect.top - cardRect.top)},${Math.round(rect.width)}x${Math.round(rect.height)}${internal ? ':scroll-overflow' : ''}`]
+                : []
             }))
         })
         if (overflow.length) throw new Error(`card ${card.index} 文字或區塊溢出：${overflow.join('；')}`)
-        const out = path.join(outDir, seriesCardFilename(episode.label, card.index, card.role))
+        if (card.role !== 'cover') {
+          const accentTypography = await locator.evaluate((element) => {
+            const styleOf = (node) => {
+              const style = getComputedStyle(node)
+              return {
+                fontSize: style.fontSize,
+                fontWeight: style.fontWeight,
+              }
+            }
+            return {
+              watchLabels: [...element.querySelectorAll('.watch-label')].map(styleOf),
+              detailLabels: [...element.querySelectorAll('.detail-label')].map(styleOf),
+              times: [...element.querySelectorAll('.time')].map(styleOf),
+            }
+          })
+          assertEventCardAccentTypography(accentTypography, card.index)
+        }
+        if (profile.scopeId === 'weekly_event_review' && card.role !== 'cover') {
+          const typography = await locator.evaluate((element) => {
+            const styleOf = (node) => {
+              const style = getComputedStyle(node)
+              return {
+                fontSize: style.fontSize,
+                lineHeight: style.lineHeight,
+                fontWeight: style.fontWeight,
+              }
+            }
+            return {
+              texts: [...element.querySelectorAll('.detail-text')].map(styleOf),
+              labels: [...element.querySelectorAll('.detail-label')].map(styleOf),
+            }
+          })
+          assertEventReviewDetailTypography(typography, card.index)
+        }
+        const out = path.join(outDir, seriesCardFilename(episode.label, card.index, card.role, profile))
         await locator.screenshot({ path: out, animations: 'disabled' })
         const label = card.role === 'cover' ? `${card.date_range}｜${card.headline}` : `${card.date_label}｜${card.title}`
         console.log(`  ${card.index}/${seriesRoles.length} ${label}｜${path.basename(out)}`)

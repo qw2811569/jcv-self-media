@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "episode": 48,
+  "slot": "fri",
+  "artifacts": {
+    "draft": "draft.md",
+    "title_and_description": "title-and-description.md",
+    "research": "research.md",
+    "rundown": "rundown.md",
+    "biaotai_scan": "biaotai-scan.json",
+    "frozen_calls": "frozen-calls.json",
+    "shorts": {
+      "selection": "shorts.json",
+      "annotated_transcript": "ep48-逐字稿-標註版.md",
+      "render_receipt": "shorts-render-receipt.json",
+      "decision_history": "shorts-decision-history.json"
+    },
+    "friday_carousel": {
+      "source_html": "下週族群風向/EP48-下週族群風向.html",
+      "cover": "下週族群風向/EP48-下週族群風向-01-封面.png",
+      "reveal": "下週族群風向/EP48-下週族群風向-02-上週開獎.png",
+      "matrix": "下週族群風向/EP48-下週族群風向-03-籌碼矩陣.png",
+      "ranking": "下週族群風向/EP48-下週族群風向-04-排行.png"
+    },
+    "weekly_taiwan_watch": {
+      "feed": "每週台股大小事/calendar-feed.json",
+      "calendar": "每週台股大小事/calendar.json",
+      "editorial": "每週台股大小事/editorial.json",
+      "card_data": "每週台股大小事/card-data.json",
+      "html": "每週台股大小事/EP48-每週台股大小事.html",
+      "cards": {
+      "cover": "每週台股大小事/EP48-每週台股大小事-01-cover.png",
+      "preview-1": "每週台股大小事/EP48-每週台股大小事-02-preview-1.png",
+      "preview-2": "每週台股大小事/EP48-每週台股大小事-03-preview-2.png",
+      "preview-3": "每週台股大小事/EP48-每週台股大小事-04-preview-3.png"
+      }
+    },
+    "weekly_event_review": {
+      "feed": "上週大小事開獎/calendar-feed.json",
+      "calendar": "上週大小事開獎/calendar.json",
+      "editorial": "上週大小事開獎/editorial.json",
+      "card_data": "上週大小事開獎/card-data.json",
+      "html": "上週大小事開獎/EP48-上週大小事開獎.html",
+      "cards": {
+        "cover": "上週大小事開獎/EP48-上週大小事開獎-01-cover.png",
+        "review-1": "上週大小事開獎/EP48-上週大小事開獎-02-review-1.png",
+        "review-2": "上週大小事開獎/EP48-上週大小事開獎-03-review-2.png",
+        "review-3": "上週大小事開獎/EP48-上週大小事開獎-04-review-3.png",
+        "review-4-close": "上週大小事開獎/EP48-上週大小事開獎-05-review-4-close.png"
+      }
+    }
+  },
+  "contract_ref": {
+    "episode": "ep48",
+    "slot_type": "fri",
+    "type_sha256": "0cebcd3ca2a8a14cff3cbf1896c7d5dc22273b9d01dbe89eb964eac141c458d9",
+    "registry_sha256": "22e0ca68fa8a85b017997f0d4a42748015b68647b668f74cdb1e62ff0b7cc5ba"
+  },
+  "segment_contract": [
+    {
+      "n": 1,
+      "must_include": [
+        "大盤週報"
+      ],
+      "note": "大盤週報＋上週四件事後續＋下週雷達（約 8–10 分鐘）"
+    },
+    {
+      "n": 2,
+      "must_include": [
+        "開獎"
+      ],
+      "note": "EP46 卡④八檔逐檔開獎（約 10–12 分鐘）"
+    },
+    {
+      "n": 3,
+      "must_include": [
+        "持倉"
+      ],
+      "note": "持倉更新＋卡④與自身部位的重疊揭露（約 1–2 分鐘）"
+    }
+  ]
+}

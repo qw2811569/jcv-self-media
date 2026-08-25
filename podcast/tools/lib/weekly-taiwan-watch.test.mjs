@@ -3,15 +3,56 @@ import test from 'node:test'
 
 import {
   buildWeeklyTaiwanWatch,
-  EVENT_ROLES,
   generateWeeklyTaiwanWatchCalendar,
   hashText,
   serializeJson,
+  seriesCardFilename,
+  seriesHtmlFilename,
+  seriesProfile,
+  requiresDirectJudgmentCarouselCopy,
   validateWeeklyTaiwanWatchInputs,
 } from './weekly-taiwan-watch.mjs'
-import { renderWeeklyTaiwanWatchHtml } from './weekly-taiwan-watch-render.mjs'
+import {
+  assertEventCardAccentTypography,
+  assertEventReviewDetailTypography,
+  renderWeeklyTaiwanWatchHtml,
+} from './weekly-taiwan-watch-render.mjs'
 
-const ROLES = EVENT_ROLES
+const ROLES = ['lead-event', 'event-2', 'event-3', 'event-4-close']
+
+test('事件回顧 typography gate 以 computed style 擋下單列放大', () => {
+  const normalText = { fontSize: '28px', lineHeight: '35.84px', fontWeight: '900' }
+  const normalLabel = { fontSize: '24px', lineHeight: '28.8px', fontWeight: '700' }
+  assert.doesNotThrow(() => assertEventReviewDetailTypography({
+    texts: [normalText, normalText, normalText],
+    labels: [normalLabel, normalLabel, normalLabel],
+  }, 2))
+  assert.throws(() => assertEventReviewDetailTypography({
+    texts: [normalText, { ...normalText, fontSize: '34px' }, normalText],
+    labels: [normalLabel, normalLabel, normalLabel],
+  }, 2), /detail 2 fontSize 必須 28px/u)
+})
+
+test('週更事件卡橘色標籤 gate 擋下 IG 不可讀的小字', () => {
+  const normalWatchLabel = { fontSize: '22px', fontWeight: '700' }
+  const normalDetailLabel = { fontSize: '24px', fontWeight: '700' }
+  const normalTime = { fontSize: '21px', fontWeight: '700' }
+  assert.doesNotThrow(() => assertEventCardAccentTypography({
+    watchLabels: [normalWatchLabel],
+    detailLabels: [normalDetailLabel, normalDetailLabel, normalDetailLabel],
+    times: [normalTime],
+  }, 2))
+  assert.throws(() => assertEventCardAccentTypography({
+    watchLabels: [{ ...normalWatchLabel, fontSize: '18px' }],
+    detailLabels: [normalDetailLabel, normalDetailLabel, normalDetailLabel],
+    times: [normalTime],
+  }, 2), /watch label 1 fontSize 必須 22px/u)
+  assert.throws(() => assertEventCardAccentTypography({
+    watchLabels: [normalWatchLabel],
+    detailLabels: [{ ...normalDetailLabel, fontSize: '15px' }],
+    times: [normalTime],
+  }, 2), /detail label 1 fontSize 必須 24px/u)
+})
 
 function fixture() {
   const sources = [
@@ -38,7 +79,7 @@ function fixture() {
     {
       event_id: 'event-a', event_type: 'single', market: 'taiwan', category: 'market_mechanics',
       local_date: '2026-08-19', time_precision: 'date_only', milestones: [],
-      title: '台指期結算', fact: '台指期月契約進入結算日。', entity_names: ['台指期'], uncertainty: null,
+      title: '台指期結算，奇鋐同日除息', fact: '奇鋐 3017 每股除息 20.88 元，和台指期結算落在同一天。', entity_names: ['台指期', '奇鋐'], uncertainty: null,
       evidence_groups: [{ claim_id: 'settlement', source_ids: ['official-a', 'news-a'] }],
     },
     {
@@ -107,6 +148,21 @@ function fixture() {
   return { feed, feedRaw, calendar, calendarRaw, editorial, editorialRaw }
 }
 
+function threeGlobalEventFixture() {
+  const value = fixture()
+  value.feed.candidates[0].market = 'global'
+  value.feedRaw = serializeJson(value.feed)
+  value.calendar = generateWeeklyTaiwanWatchCalendar(value.feed, value.feedRaw)
+  value.calendarRaw = serializeJson(value.calendar)
+  value.editorial.calendar_sha256 = hashText(value.calendarRaw)
+  value.editorial.cover.footer_left = '台灣事件 × 0'
+  value.editorial.cover.footer_right = '全球事件 × 3'
+  value.editorial.slots = value.editorial.slots.slice(0, 3)
+  value.editorial.slots.at(-1).tone = 'dark'
+  value.editorialRaw = serializeJson(value.editorial)
+  return value
+}
+
 function nineCardFixture() {
   const value = fixture()
   const clones = value.feed.candidates.map((candidate, index) => ({
@@ -127,7 +183,7 @@ function nineCardFixture() {
     role,
     event_id: value.feed.candidates[index].event_id,
     section: index < 4 ? 'review' : 'preview',
-    box_label: index < 4 ? '開獎結果' : '我會看什麼',
+    box_label: index < 4 ? '消息之後' : '重點看什麼',
     watch: `第 ${index + 1} 件事件要看市場條件是否成立，不能只重述事件名稱。`,
     details: [
       { label: '觀察一', text: `第 ${index + 1} 件事的第一個條件是否成立。` },
@@ -146,6 +202,11 @@ test('合法 feed 產出一封面與固定四 event role，日期與台灣時間
   const data = buildWeeklyTaiwanWatch(f)
   assert.equal(data.cover.role, 'cover')
   assert.equal(data.cover.index, 1)
+  assert.deepEqual(data.window, {
+    start: '2026-08-19',
+    end: '2026-08-20',
+    timezone: 'Asia/Taipei',
+  })
   assert.equal(data.cover.date_range, '2026-08-19(Wed) 至 2026-08-20(Thu)')
   assert.equal(data.cover.events.length, 4)
   assert.equal(data.cover.events[0].lens_label, '觀察一')
@@ -156,6 +217,8 @@ test('合法 feed 產出一封面與固定四 event role，日期與台灣時間
   assert.equal(data.cards[1].time_label, '台灣時間 19:00 財報 · 22:00 法說')
   assert.equal(data.cards[2].time_label, '台灣時間 02:00 紀要')
   assert.equal(data.cards[3].time_label, null)
+  assert.equal(data.cards.some((card) => Object.hasOwn(card, 'supporting_event_ids')), false)
+  assert.deepEqual(data.cards[0].source_labels, ['官方：臺灣期貨交易所', '交叉：新聞 A'])
 })
 
 test('閉環 profile 可產出一封面、八事件、日期範圍與末頁唯一深底', () => {
@@ -176,6 +239,58 @@ test('閉環 profile 可產出一封面、八事件、日期範圍與末頁唯�
   assert.equal((html.match(/非投資建議/gu) ?? []).length, 1)
 })
 
+test('九卡呈現層支援段落 tag、display headline、章標、hero、第四列與術語白話', () => {
+  const f = nineCardFixture()
+  f.editorial.slots[3].headline = '訂單創高，台股反應分開走'
+  f.editorial.slots[3].details[0].hero = true
+  f.editorial.slots[4].chapter = '從這張開始：本週還沒發生'
+  f.editorial.slots.at(-1).details.push({
+    label: '第四列對帳',
+    text: '第四列補上事件範圍與回看時間。',
+  })
+  f.editorialRaw = serializeJson(f.editorial)
+  const data = buildWeeklyTaiwanWatch(f, { requireApproval: true })
+  assert.equal(data.cards[3].headline, '訂單創高，台股反應分開走')
+  assert.equal(data.cards[3].details[0].hero, true)
+  assert.equal(data.cards[4].chapter, '從這張開始：本週還沒發生')
+  assert.equal(data.cards.at(-1).details.length, 4)
+
+  const renderData = structuredClone(data)
+  renderData.cards[1].title = 'Analog Devices 財報'
+  renderData.cards[1].fact = '調整後 EPS 3.45 美元；optical、power 年增。'
+  renderData.cards[4].title = '輝達 FY27 Q2 財報'
+  renderData.cards[4].fact = '先公布 FY27 Q2 結果與 CFO 書面說明。'
+  renderData.cards[5].fact = '同時公布 PCE 與 GDP，沒有 FOMC 或 CPI。'
+  renderData.cards[6].time_label = 'Wyoming 當地會期｜時間表未公開'
+  renderData.cards[0].details[0].text = '落後 9.53 個百分點，漲跌仍分歧，條件是第二次確認；基期 2025-07。'
+  const html = renderWeeklyTaiwanWatchHtml(renderData, { reviewStatus: 'approved' })
+  for (const tag of ['本週回顧 1/4', '本週回顧 4/4', '本週焦點 1/4', '本週焦點 4/4']) {
+    assert.match(html, new RegExp(tag))
+  }
+  const visible = html.replace(/<[^>]+>/gu, '')
+  for (const copy of [
+    'Analog Devices（ADI）財報',
+    '每股盈餘（EPS）',
+    '光通訊與電源',
+    '2027 會計年度第二季',
+    '財務長',
+    'PCE 與 GDP',
+    '聯準會利率會議（FOMC）',
+    '消費者物價（CPI）',
+    '美國懷俄明州',
+  ]) assert.match(visible, new RegExp(copy.replace(/[()]/gu, '\\$&')))
+  const fiscalQuarterFact = visible.match(/先公布 2027 會計年度第二季[^。]+。/u)?.[0]
+  assert.ok(fiscalQuarterFact, 'FY27 Q2 與 CFO 白話轉換後的完整 fact 必須存在')
+  assert.doesNotMatch(fiscalQuarterFact, /[\p{Script=Han}] +[\p{Script=Han}]/u)
+  assert.match(fiscalQuarterFact, /第二季結果與財務長書面說明/u)
+  assert.doesNotMatch(visible, /[\p{Script=Han}）] +[\p{Script=Han}（]/u)
+  assert.match(html, /class="chapter">從這張開始：本週還沒發生/)
+  assert.match(html, /class="detail hero">/)
+  for (const copy of ['9.53 個百分點', '漲跌', '分歧', '條件是', '第二次', '2025-07', '3.45 美元']) {
+    assert.match(html, new RegExp(`<span class="nowrap">${copy.replace(/[.]/gu, '\\$&')}</span>`))
+  }
+})
+
 test('linked cluster 每個 claim 都要雙證，footer 必須保留全部 publisher', () => {
   const f = fixture()
   f.feed.candidates[0].event_type = 'linked_cluster'
@@ -189,6 +304,7 @@ test('linked cluster 每個 claim 都要雙證，footer 必須保留全部 publi
   f.editorial.calendar_sha256 = hashText(f.calendarRaw)
   f.editorialRaw = serializeJson(f.editorial)
   const data = buildWeeklyTaiwanWatch(f)
+  assert.equal(Object.hasOwn(data.cards[0], 'evidence_claim_ids'), false)
   assert.deepEqual(data.cards[0].source_labels, [
     '官方：臺灣期貨交易所／臺灣證券交易所',
     '交叉：新聞 A／新聞 B',
@@ -199,7 +315,143 @@ test('linked cluster 每個 claim 都要雙證，footer 必須保留全部 publi
   assert.throws(() => generateWeeklyTaiwanWatchCalendar(f.feed, f.feedRaw), /缺官方來源/)
 })
 
-test('renderer 固定五張、exact role，時間未公告與免責都只顯示一次', () => {
+test('evidence claim selector 可跨 primary 與 supporting event 精準合併來源', () => {
+  const f = fixture()
+  f.feed.candidates[0].event_type = 'linked_cluster'
+  f.feed.candidates[0].evidence_groups.push({
+    claim_id: 'corporate-action',
+    source_ids: ['official-extra', 'news-b'],
+  })
+  const supportingEvent = structuredClone(f.feed.candidates[1])
+  supportingEvent.event_id = 'event-e'
+  f.feed.candidates.push(supportingEvent)
+  f.feedRaw = serializeJson(f.feed)
+  f.calendar = generateWeeklyTaiwanWatchCalendar(f.feed, f.feedRaw)
+  f.calendarRaw = serializeJson(f.calendar)
+  f.editorial.calendar_sha256 = hashText(f.calendarRaw)
+  f.editorial.slots[0].supporting_event_ids = ['event-e']
+  f.editorial.slots[0].evidence_claim_ids = ['corporate-action', 'results']
+  f.editorialRaw = serializeJson(f.editorial)
+
+  const card = buildWeeklyTaiwanWatch(f).cards[0]
+  assert.deepEqual(card.evidence_claim_ids, ['corporate-action', 'results'])
+  assert.deepEqual(card.source_labels, [
+    '官方：臺灣證券交易所／Analog Devices',
+    '交叉：新聞 B',
+  ])
+})
+
+test('evidence_claim_ids 不接受未知 claim', () => {
+  const f = fixture()
+  f.editorial.slots[0].evidence_claim_ids = ['missing-claim']
+  f.editorialRaw = serializeJson(f.editorial)
+  assert.throws(
+    () => validateWeeklyTaiwanWatchInputs(f),
+    /evidence_claim_ids.*missing-claim.*不在 calendar/,
+  )
+})
+
+test('evidence_claim_ids 不接受只屬於未選 event 的 claim', () => {
+  const f = fixture()
+  f.editorial.slots[0].evidence_claim_ids = ['results']
+  f.editorialRaw = serializeJson(f.editorial)
+  assert.throws(
+    () => validateWeeklyTaiwanWatchInputs(f),
+    /evidence_claim_ids.*results.*不屬於本 slot 選用事件/,
+  )
+})
+
+test('evidence_claim_ids 同一 slot 內不得重複', () => {
+  const f = fixture()
+  f.editorial.slots[0].evidence_claim_ids = ['settlement', 'settlement']
+  f.editorialRaw = serializeJson(f.editorial)
+  assert.throws(
+    () => validateWeeklyTaiwanWatchInputs(f),
+    /editorial schema.*duplicate items/,
+  )
+})
+
+test('一張 primary event 卡可合併 supporting events，來源全留但封面件數只算 primary', () => {
+  const f = fixture()
+  const supportingEvent = structuredClone(f.feed.candidates[1])
+  supportingEvent.event_id = 'event-e'
+  f.feed.candidates.push(supportingEvent)
+  f.feedRaw = serializeJson(f.feed)
+  f.calendar = generateWeeklyTaiwanWatchCalendar(f.feed, f.feedRaw)
+  f.calendarRaw = serializeJson(f.calendar)
+  f.editorial.calendar_sha256 = hashText(f.calendarRaw)
+  f.editorial.slots[2].supporting_event_ids = ['event-e']
+  f.editorialRaw = serializeJson(f.editorial)
+
+  const data = buildWeeklyTaiwanWatch(f)
+  const card = data.cards.find((candidate) => candidate.event_id === 'event-c')
+  assert.deepEqual(card.supporting_event_ids, ['event-e'])
+  assert.deepEqual(card.source_labels, [
+    '官方：Federal Reserve／Analog Devices',
+    '交叉：新聞 C／新聞 B',
+  ])
+  assert.equal(data.cover.footer_right, '全球事件 × 2')
+})
+
+test('supporting event 不在 calendar 時 fail closed', () => {
+  const f = fixture()
+  f.editorial.slots[0].supporting_event_ids = ['event-missing']
+  f.editorialRaw = serializeJson(f.editorial)
+  assert.throws(
+    () => validateWeeklyTaiwanWatchInputs(f),
+    /supporting_event_ids.*event-missing.*不在 calendar/,
+  )
+})
+
+test('slot 不得把 primary event 同時列成 supporting event', () => {
+  const f = fixture()
+  f.editorial.slots[0].supporting_event_ids = ['event-a']
+  f.editorialRaw = serializeJson(f.editorial)
+  assert.throws(
+    () => validateWeeklyTaiwanWatchInputs(f),
+    /event event-a.*不得同時是 primary 與 supporting/,
+  )
+})
+
+test('supporting_event_ids 同一 slot 內不得重複', () => {
+  const f = fixture()
+  f.editorial.slots[0].supporting_event_ids = ['event-b', 'event-b']
+  f.editorialRaw = serializeJson(f.editorial)
+  assert.throws(
+    () => validateWeeklyTaiwanWatchInputs(f),
+    /editorial schema.*duplicate items/,
+  )
+})
+
+test('event 不得跨 slot 同時作為 primary 與 supporting', () => {
+  const f = fixture()
+  f.editorial.slots[0].supporting_event_ids = ['event-b']
+  f.editorialRaw = serializeJson(f.editorial)
+  assert.throws(
+    () => validateWeeklyTaiwanWatchInputs(f),
+    /event event-b.*跨 slot 重複使用/,
+  )
+})
+
+test('同一 supporting event 不得跨兩個 slot 重複使用', () => {
+  const f = fixture()
+  const supportingEvent = structuredClone(f.feed.candidates[0])
+  supportingEvent.event_id = 'event-e'
+  f.feed.candidates.push(supportingEvent)
+  f.feedRaw = serializeJson(f.feed)
+  f.calendar = generateWeeklyTaiwanWatchCalendar(f.feed, f.feedRaw)
+  f.calendarRaw = serializeJson(f.calendar)
+  f.editorial.calendar_sha256 = hashText(f.calendarRaw)
+  f.editorial.slots[0].supporting_event_ids = ['event-e']
+  f.editorial.slots[1].supporting_event_ids = ['event-e']
+  f.editorialRaw = serializeJson(f.editorial)
+  assert.throws(
+    () => validateWeeklyTaiwanWatchInputs(f),
+    /event event-e.*跨 slot 重複使用/,
+  )
+})
+
+test('renderer 依 current slots 產生 exact role，時間未公告與免責都只顯示一次', () => {
   const f = fixture()
   const html = renderWeeklyTaiwanWatchHtml(buildWeeklyTaiwanWatch(f), { reviewStatus: 'approved' })
   const roles = [...html.matchAll(/<section class="card[^"]*" data-role="([^"]+)"/gu)].map((match) => match[1])
@@ -211,7 +463,7 @@ test('renderer 固定五張、exact role，時間未公告與免責都只顯示�
   assert.doesNotMatch(html, />null</)
   assert.match(html, /<span class="latin-run">Analog Devices<\/span>/)
   assert.equal((html.match(/class="cover-watermark"/gu) ?? []).length, 1)
-  assert.match(html, /事件窗｜2026-08-17\(Mon\) 至 2026-08-21\(Fri\)/)
+  assert.match(html, /事件窗｜2026-08-19\(Wed\) 至 2026-08-20\(Thu\)/)
   assert.match(html, /<div class="watch-label">判讀主軸<\/div>/)
   assert.doesNotMatch(html, /下週｜|本週怎麼讀/)
   assert.match(html, /\.cover-watermark\{[^}]*letter-spacing:16px/)
@@ -219,6 +471,39 @@ test('renderer 固定五張、exact role，時間未公告與免責都只顯示�
   const style = html.match(/<style>([\s\S]*?)<\/style>/u)[1]
   const colors = [...new Set([...style.matchAll(/#[0-9A-Fa-f]{6}\b/gu)].map((match) => match[0].toUpperCase()))]
   assert.deepEqual(colors.sort(), ['#23201B', '#6F665B', '#A99A86', '#D8CDBA', '#F0501C', '#F4EEE1'].sort())
+})
+
+test('三個全 global 事件不硬補台灣事件，產出封面加三張且末頁唯一深底', () => {
+  const f = threeGlobalEventFixture()
+  const data = buildWeeklyTaiwanWatch(f)
+  const html = renderWeeklyTaiwanWatchHtml(data, { reviewStatus: 'approved' })
+  const roles = [...html.matchAll(/<section class="card[^"]*" data-role="([^"]+)"/gu)].map((match) => match[1])
+  assert.deepEqual(roles, ['cover', 'lead-event', 'event-2', 'event-3'])
+  assert.equal(data.cards.length, 3)
+  assert.equal(data.cover.events.length, 3)
+  assert.deepEqual(data.cards.map((card) => card.index), [2, 3, 4])
+  for (let index = 1; index <= 4; index += 1) assert.match(html, new RegExp(`${index}/4`))
+  assert.equal((html.match(/class="card event-card dark/gu) ?? []).length, 1)
+  assert.match(html, /class="card event-card dark[^>]*data-role="event-3"/u)
+  assert.equal((html.match(/非投資建議/gu) ?? []).length, 1)
+})
+
+test('事件輪播必須只有末頁一張深底', () => {
+  const none = threeGlobalEventFixture()
+  none.editorial.slots.at(-1).tone = 'light'
+  none.editorialRaw = serializeJson(none.editorial)
+  assert.throws(
+    () => validateWeeklyTaiwanWatchInputs(none),
+    /深底必須恰好一張.*最後一張事件卡/u,
+  )
+
+  const early = threeGlobalEventFixture()
+  early.editorial.slots[0].tone = 'dark'
+  early.editorialRaw = serializeJson(early.editorial)
+  assert.throws(
+    () => validateWeeklyTaiwanWatchInputs(early),
+    /深底必須恰好一張.*最後一張事件卡/u,
+  )
 })
 
 test('calendar 只能是 feed 經 collector 的 canonical exact 產物', () => {
@@ -286,7 +571,7 @@ test('人工面不得加入 fact 欄或 machine fact 重貼，日期時間必須
   assert.throws(() => validateWeeklyTaiwanWatchInputs(title), /不得重打 machine entity|不得重貼 machine fact/)
 
   const entity = fixture()
-  entity.editorial.slots[1].watch = '我會先看 Analog Devices 的盤後反應，再判斷需求是否擴散。'
+  entity.editorial.slots[1].watch = '先看 Analog Devices 的盤後反應，再判斷需求是否擴散。'
   assert.doesNotThrow(() => validateWeeklyTaiwanWatchInputs(entity))
 
   const emptyEntities = fixture()
@@ -319,7 +604,7 @@ test('detail 必須新增判讀，machine fact 不得拿資料流程狀態填格
   assert.throws(() => validateWeeklyTaiwanWatchInputs(repeated), /沒有新增判讀/)
 
   const semanticOverlap = fixture()
-  semanticOverlap.editorial.slots[2].watch = '我會看政策條件是否改變利率路徑'
+  semanticOverlap.editorial.slots[2].watch = '重點是政策條件是否改變利率路徑'
   semanticOverlap.editorial.slots[2].details[0].text = '政策條件是否改變：就業轉弱'
   assert.doesNotThrow(
     () => validateWeeklyTaiwanWatchInputs(semanticOverlap),
@@ -447,20 +732,337 @@ test('review 可用 partial feed，但 release 必須 configured 且雙 reviewer
   assert.throws(() => validateWeeklyTaiwanWatchInputs(partial, { requireApproval: true }), /coverage 必須 configured/)
 })
 
-// 封面大標是 LOCK 常數，不是自由欄位。
-// 用戶 2026-08-18：「每週台股大小事，大標就是這幾個字」。
-// 帶狀系列每週固定發，大標週週漂就認不出是同一個系列——所以 schema 用 const 釘死，
-// 本週在演什麼寫 kicker。這支測試防止有人把它改回自由文字。
-test('封面大標固定是系列名，改成別的字要擋', () => {
-  const ok = fixture()
-  assert.doesNotThrow(() => validateWeeklyTaiwanWatchInputs(ok, { requireApproval: false }))
-
-  const drifted = fixture()
-  drifted.editorial.cover.headline = '先拆結算雜訊，再看利率與需求方向'
-  drifted.editorialRaw = serializeJson(drifted.editorial)
+test('每週台股大小事封面大標仍由 scope profile 固定', () => {
+  const value = fixture()
+  value.editorial.cover.headline = '先拆結算雜訊，再看利率與需求方向'
+  value.editorialRaw = serializeJson(value.editorial)
   assert.throws(
-    () => validateWeeklyTaiwanWatchInputs(drifted, { requireApproval: false }),
-    /headline/,
-    '大標改成本週敘述應該被 schema 擋下',
+    () => validateWeeklyTaiwanWatchInputs(value, { requireApproval: false }),
+    /cover\.headline 必須固定/u,
+  )
+})
+
+test('每週台股大小事 preview label 直接寫「重點看什麼」', () => {
+  const value = fixture()
+  const data = buildWeeklyTaiwanWatch(value, { requireApproval: true })
+  assert.deepEqual(data.cards.map((card) => card.box_label), Array(4).fill('重點看什麼'))
+
+  const oldLabel = fixture()
+  oldLabel.editorial.slots[0].section = 'preview'
+  oldLabel.editorial.slots[0].box_label = '我會看什麼'
+  oldLabel.editorialRaw = serializeJson(oldLabel.editorial)
+  assert.throws(
+    () => validateWeeklyTaiwanWatchInputs(oldLabel, { requireApproval: false }),
+    /box_label 必須 重點看什麼/u,
+  )
+})
+
+test('每週台股大小事封面與 slot 公開欄位不得重複自稱', () => {
+  const mutations = [
+    ['cover.question', (value) => { value.editorial.cover.question = '我會先看這四件事的價格反應，再判斷哪一個條件改變下一段市場方向。' }],
+    ['cover.footer_right', (value) => { value.editorial.cover.footer_right = '全球事件 × 2｜我看公開資料' }],
+    ['slot.headline', (value) => { value.editorial.slots[0].headline = '我看這次的數字反應' }],
+    ['slot.chapter', (value) => { value.editorial.slots[0].chapter = '我們先看客觀數據' }],
+    ['slot.time_label', (value) => { value.editorial.slots[0].time_label = '我會在公布後更新' }],
+    ['slot.watch', (value) => { value.editorial.slots[0].watch = '我目前維持中性，先看公開數據。' }],
+    ['slot.footer_note', (value) => { value.editorial.slots[0].footer_note = '我會在公布後回看。' }],
+    ['slot.detail.label', (value) => { value.editorial.slots[0].details[0].label = '我的判斷' }],
+    ['slot.detail.text', (value) => { value.editorial.slots[0].details[0].text = '我會先看價格是否轉向。' }],
+  ]
+  for (const [label, mutate] of mutations) {
+    const value = fixture()
+    mutate(value)
+    value.editorialRaw = serializeJson(value.editorial)
+    assert.throws(
+      () => validateWeeklyTaiwanWatchInputs(value, { requireApproval: false }),
+      /不要重複自稱「我／我們」/u,
+      label,
+    )
+  }
+})
+
+test('每週台股大小事以週一發文日為視角，不得沿用週五錄音的「下週」', () => {
+  const current = fixture()
+  const data = buildWeeklyTaiwanWatch(current, { requireApproval: true })
+  const html = renderWeeklyTaiwanWatchHtml(data, { reviewStatus: 'approved' })
+  assert.match(html, /本週焦點 1\/4/u)
+  assert.doesNotMatch(html, /下週前瞻/u)
+
+  const cover = fixture()
+  cover.editorial.cover.question = '下週先看這四件事，再判斷利率、需求與價格條件有沒有改變。'
+  cover.editorialRaw = serializeJson(cover.editorial)
+  assert.throws(
+    () => validateWeeklyTaiwanWatchInputs(cover, { requireApproval: false }),
+    /週一發文日.*本週.*下週/u,
+  )
+
+  const slot = fixture()
+  slot.editorial.slots[0].watch = '下週先看價格與利率條件是否轉向，再決定後續判讀。'
+  slot.editorialRaw = serializeJson(slot.editorial)
+  assert.throws(
+    () => validateWeeklyTaiwanWatchInputs(slot, { requireApproval: false }),
+    /週一發文日.*下週/u,
+  )
+})
+
+test('去自稱 gate 只綁 weekly carousel scopes，不外溢到 Podcast', () => {
+  assert.equal(requiresDirectJudgmentCarouselCopy('weekly_taiwan_watch'), true)
+  assert.equal(requiresDirectJudgmentCarouselCopy('weekly_event_review'), true)
+  assert.equal(requiresDirectJudgmentCarouselCopy('podcast'), false)
+})
+
+test('事件後續 profile 拆開固定系列名與本期封面命題，舊 artifact slug 只留在檔名', () => {
+  const value = fixture()
+  value.editorial.scope_id = 'weekly_event_review'
+  value.editorial.cover.headline = '奇鋐除息日上漲，一週卻跌 10.79%'
+  value.editorial.cover.headline_subject = {
+    event_id: 'event-a',
+    stock_name: '奇鋐',
+    stock_code: '3017',
+    evidence_claim_ids: ['settlement'],
+  }
+  value.editorial.slots[0].evidence_claim_ids = ['settlement']
+  value.editorial.slots = value.editorial.slots.map((slot, slotIndex) => ({
+    ...slot,
+    section: 'review',
+    box_label: '消息之後',
+    details: slot.details.map((detail, detailIndex) => detailIndex === slot.details.length - 1
+      ? { ...detail, label: '目前判斷', text: `偏保守，先等第 ${slotIndex + 1} 個公開檢查點。` }
+      : detail),
+  }))
+  value.editorialRaw = serializeJson(value.editorial)
+
+  const data = buildWeeklyTaiwanWatch(value, { requireApproval: true })
+  const profile = seriesProfile('weekly_event_review')
+  assert.equal(data.series, '大小事後來呢')
+  assert.equal(data.cover.headline, '奇鋐除息日上漲，一週卻跌 10.79%')
+  assert.equal(seriesHtmlFilename('EP48', profile), 'EP48-上週大小事開獎.html')
+  assert.equal(
+    seriesCardFilename('EP48', 1, 'cover', profile),
+    'EP48-上週大小事開獎-01-cover.png',
+  )
+  const html = renderWeeklyTaiwanWatchHtml(data, { reviewStatus: 'approved' })
+  assert.match(html, /韭菜之聲 EP\.46<\/b> · 大小事後來呢/)
+  assert.match(html, /class="card cover-card dynamic-headline"/)
+  assert.match(html, /<h1 class="cover-title">奇鋐除息日上漲，一週卻跌 10\.79%<\/h1>/)
+  assert.match(html, /\.cover-card\.dynamic-headline h1\{font-size:100px;[^}]*word-break:keep-all;/)
+  assert.match(html, /後來呢 1\/4/)
+  // 3/5 是 renderer 產生的頁碼，不屬於 editorial 公開文案 gate 的輸入。
+  assert.match(html, /2026-08-19\(Wed\) 至 2026-08-20\(Thu\) · 3\/5/)
+  assert.match(html, /<div class="watch-label">消息之後<\/div>/)
+  assert.match(html, /class="detail stance"/)
+  assert.doesNotMatch(html, /\.detail\.stance[^{}]*\{[^{}]*(?:font-size|line-height)/)
+  assert.match(html, /html\[data-series="weekly-event-review"\] \.event-card \.detail-text\{font-size:28px;line-height:1\.28\}/)
+  assert.match(html, /html\[data-series="weekly-event-review"\] \.detail\.stance\{box-shadow:inset 8px 0 0 var\(--orange\)\}/)
+
+  const unnamedStock = structuredClone(value)
+  unnamedStock.editorial.cover.headline = '消息公布後，盤面反應值得追'
+  unnamedStock.editorialRaw = serializeJson(unnamedStock.editorial)
+  assert.throws(
+    () => validateWeeklyTaiwanWatchInputs(unnamedStock, { requireApproval: false }),
+    /cover\.headline 必須點名台股個股「奇鋐」/u,
+  )
+
+  const missingSubject = structuredClone(value)
+  delete missingSubject.editorial.cover.headline_subject
+  missingSubject.editorialRaw = serializeJson(missingSubject.editorial)
+  assert.throws(
+    () => validateWeeklyTaiwanWatchInputs(missingSubject, { requireApproval: false }),
+    /cover\.headline_subject 必填/u,
+  )
+
+  value.editorial.cover.headline = '大小事後來呢'
+  value.editorialRaw = serializeJson(value.editorial)
+  assert.throws(
+    () => validateWeeklyTaiwanWatchInputs(value, { requireApproval: false }),
+    /必須寫本期具體衝突/u,
+  )
+})
+
+test('事件後續每張都必須保留目前判斷與下一個公開檢查點', () => {
+  const eventReviewFixture = () => {
+    const value = fixture()
+    value.editorial.scope_id = 'weekly_event_review'
+    value.editorial.cover.headline = '奇鋐除息日上漲，一週卻跌 10.79%'
+    value.editorial.cover.headline_subject = {
+      event_id: 'event-a',
+      stock_name: '奇鋐',
+      stock_code: '3017',
+      evidence_claim_ids: ['settlement'],
+    }
+    value.editorial.slots[0].evidence_claim_ids = ['settlement']
+    value.editorial.slots = value.editorial.slots.map((slot, slotIndex) => ({
+      ...slot,
+      section: 'review',
+      box_label: '消息之後',
+      details: slot.details.map((detail, index) => index === slot.details.length - 1
+        ? { ...detail, label: '目前判斷', text: `第 ${slotIndex + 1} 件事偏保守，先等下一個公開檢查點。` }
+        : detail),
+    }))
+    value.editorialRaw = serializeJson(value.editorial)
+    return value
+  }
+
+  assert.doesNotThrow(
+    () => validateWeeklyTaiwanWatchInputs(eventReviewFixture(), { requireApproval: false }),
+    'current weekly_event_review baseline 應通過',
+  )
+
+  const missingStance = eventReviewFixture()
+  missingStance.editorial.slots[0].details.at(-1).label = '我現在怎麼看'
+  missingStance.editorialRaw = serializeJson(missingStance.editorial)
+  assert.throws(
+    () => validateWeeklyTaiwanWatchInputs(missingStance, { requireApproval: false }),
+    /必須恰有一列「目前判斷」/u,
+  )
+
+  const repeatedHeadline = eventReviewFixture()
+  repeatedHeadline.editorial.slots[0].headline = '訂單創高，隔天大小型股走兩邊'
+  repeatedHeadline.editorial.slots[0].watch = '訂單創高，隔天大小型股走兩邊。'
+  repeatedHeadline.editorialRaw = serializeJson(repeatedHeadline.editorial)
+  assert.throws(
+    () => validateWeeklyTaiwanWatchInputs(repeatedHeadline, { requireApproval: false }),
+    /watch 只是重述同卡 headline/u,
+  )
+
+  const redundantFirstPerson = eventReviewFixture()
+  redundantFirstPerson.editorial.slots[0].details.at(-1).text = '我偏保守，先等下一個公開檢查點。'
+  redundantFirstPerson.editorialRaw = serializeJson(redundantFirstPerson.editorial)
+  assert.throws(
+    () => validateWeeklyTaiwanWatchInputs(redundantFirstPerson, { requireApproval: false }),
+    /圖卡不要重複自稱「我／我們」/u,
+  )
+
+  const embeddedFirstPerson = eventReviewFixture()
+  embeddedFirstPerson.editorial.slots[0].details[0].text = '需求還在，這裡我看下一季營收。'
+  embeddedFirstPerson.editorialRaw = serializeJson(embeddedFirstPerson.editorial)
+  assert.throws(
+    () => validateWeeklyTaiwanWatchInputs(embeddedFirstPerson, { requireApproval: false }),
+    /圖卡不要重複自稱「我／我們」/u,
+  )
+
+  const footerFirstPerson = eventReviewFixture()
+  footerFirstPerson.editorial.slots[0].footer_note = '我會再看下一份數據。'
+  footerFirstPerson.editorialRaw = serializeJson(footerFirstPerson.editorial)
+  assert.throws(
+    () => validateWeeklyTaiwanWatchInputs(footerFirstPerson, { requireApproval: false }),
+    /圖卡不要重複自稱「我／我們」/u,
+  )
+
+  const coverFirstPerson = eventReviewFixture()
+  coverFirstPerson.editorial.cover.question = '我現在怎麼看這四件事公布後的股票與盤面反應？'
+  coverFirstPerson.editorialRaw = serializeJson(coverFirstPerson.editorial)
+  assert.throws(
+    () => validateWeeklyTaiwanWatchInputs(coverFirstPerson, { requireApproval: false }),
+    /圖卡封面要直接寫判斷/u,
+  )
+
+  for (const term of [
+    '開獎', '對答案', '命中', '失準', '勝率', '說對', '說錯', '猜對', '全中',
+    '戰績', '分數', '分母', '勝敗', '押對', '賭', '幾勝幾敗',
+    '3 中', '３ 中', '3/5', '３／５', '3 比 2', '３ 比 ２', '3比2',
+    '三比二', '九比三', '五分之三',
+  ]) {
+    const gamblingFrame = eventReviewFixture()
+    gamblingFrame.editorial.slots[0].footer_note = `本次${term}，下週再看公開資料。`
+    gamblingFrame.editorialRaw = serializeJson(gamblingFrame.editorial)
+    assert.throws(
+      () => validateWeeklyTaiwanWatchInputs(gamblingFrame, { requireApproval: false }),
+      /不得用開獎、命中、勝率或其他輸贏框架/u,
+      term,
+    )
+  }
+
+  for (const copy of [
+    '三家公司比去年多兩成，先看需求是否延續。',
+    '營收比去年增加 20%，先看毛利率是否跟上。',
+    '毛利率提高百分之三，先看需求能否延續。',
+    '第 3 頁／共 5 頁只描述版面，不是成績。',
+  ]) {
+    const nonScoreCopy = eventReviewFixture()
+    nonScoreCopy.editorial.slots[0].footer_note = copy
+    nonScoreCopy.editorialRaw = serializeJson(nonScoreCopy.editorial)
+    assert.doesNotThrow(
+      () => validateWeeklyTaiwanWatchInputs(nonScoreCopy, { requireApproval: false }),
+      copy,
+    )
+  }
+
+  const coverGamblingFrame = eventReviewFixture()
+  coverGamblingFrame.editorial.cover.question = '四件事開獎後，股票與整體市場接下來會怎麼反應？'
+  coverGamblingFrame.editorialRaw = serializeJson(coverGamblingFrame.editorial)
+  assert.throws(
+    () => validateWeeklyTaiwanWatchInputs(coverGamblingFrame, { requireApproval: false }),
+    /不得用開獎、命中、勝率或其他輸贏框架/u,
+  )
+
+  const missingReturnIndexClaim = eventReviewFixture()
+  missingReturnIndexClaim.editorial.slots[0].evidence_claim_ids = ['settlement']
+  missingReturnIndexClaim.editorial.slots[0].details[0].text = '一週比含息大盤少 9.53 個百分點。'
+  missingReturnIndexClaim.editorialRaw = serializeJson(missingReturnIndexClaim.editorial)
+  assert.throws(
+    () => validateWeeklyTaiwanWatchInputs(missingReturnIndexClaim, { requireApproval: false }),
+    /evidence_claim_ids 必須綁定對應的台股報酬指數來源/u,
+  )
+
+  const linkedReturnIndexClaim = eventReviewFixture()
+  linkedReturnIndexClaim.feed.sources.push({
+    source_id: 'finmind-index-taiex',
+    kind: 'secondary',
+    authority_id: null,
+    publisher: 'FinMind',
+    title: 'TAIEX 報酬指數 2026-08-14 至 2026-08-21',
+    url: 'https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockTotalReturnIndex',
+    published_or_updated_at: '2026-08-18',
+    retrieved_at: '2026-08-18T11:00:00+08:00',
+  })
+  linkedReturnIndexClaim.feed.candidates[0].evidence_groups[0].source_ids.push('finmind-index-taiex')
+  linkedReturnIndexClaim.feedRaw = serializeJson(linkedReturnIndexClaim.feed)
+  linkedReturnIndexClaim.calendar = generateWeeklyTaiwanWatchCalendar(
+    linkedReturnIndexClaim.feed,
+    linkedReturnIndexClaim.feedRaw,
+  )
+  linkedReturnIndexClaim.calendarRaw = serializeJson(linkedReturnIndexClaim.calendar)
+  linkedReturnIndexClaim.editorial.calendar_sha256 = hashText(linkedReturnIndexClaim.calendarRaw)
+  linkedReturnIndexClaim.editorial.slots[0].evidence_claim_ids = ['settlement']
+  linkedReturnIndexClaim.editorial.slots[0].details[0].text = '一週比含息大盤少 9.53 個百分點。'
+  linkedReturnIndexClaim.editorial.slots.forEach((slot, index) => {
+    slot.details.at(-1).text = `第 ${index + 1} 件事偏保守，先看下一個公開檢查點。`
+  })
+  linkedReturnIndexClaim.editorialRaw = serializeJson(linkedReturnIndexClaim.editorial)
+  assert.doesNotThrow(
+    () => validateWeeklyTaiwanWatchInputs(linkedReturnIndexClaim, { requireApproval: false }),
+  )
+
+  const bareRating = eventReviewFixture()
+  bareRating.editorial.slots[0].details.at(-1).text = '中性偏保守。'
+  bareRating.editorialRaw = serializeJson(bareRating.editorial)
+  assert.throws(
+    () => validateWeeklyTaiwanWatchInputs(bareRating, { requireApproval: false }),
+    /不得只寫多空評級/u,
+  )
+
+  const decoratedBareRating = eventReviewFixture()
+  decoratedBareRating.editorial.slots[0].details.at(-1).text = '整體偏多。'
+  decoratedBareRating.editorialRaw = serializeJson(decoratedBareRating.editorial)
+  assert.throws(
+    () => validateWeeklyTaiwanWatchInputs(decoratedBareRating, { requireApproval: false }),
+    /不得只寫多空評級/u,
+  )
+
+  const heroJudgment = eventReviewFixture()
+  heroJudgment.editorial.slots[0].details.at(-1).hero = true
+  heroJudgment.editorialRaw = serializeJson(heroJudgment.editorial)
+  assert.throws(
+    () => validateWeeklyTaiwanWatchInputs(heroJudgment, { requireApproval: false }),
+    /必須使用同一字級，不得單獨設 hero/u,
+  )
+
+  const missingCheckpoint = eventReviewFixture()
+  missingCheckpoint.editorial.slots[0].details.at(-1).text = '需求確實強，股價卻沒有反應。'
+  missingCheckpoint.editorialRaw = serializeJson(missingCheckpoint.editorial)
+  assert.throws(
+    () => validateWeeklyTaiwanWatchInputs(missingCheckpoint, { requireApproval: false }),
+    /必須有下一個公開檢查點/u,
   )
 })

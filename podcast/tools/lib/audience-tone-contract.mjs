@@ -7,11 +7,31 @@ import {
   isArtifactDiscoveryReservedNamespace,
   validateVoice05Handoff,
 } from './voice-05-contract.mjs'
+import {
+  RECORDING_ADAPTATION_CLAIM_MODE,
+  RECORDING_ADAPTATION_CHAIN_HEAD_ANCHOR_KEYS,
+  RECORDING_ADAPTATION_CHAIN_ROOT_ANCHOR_KEYS,
+  RECORDING_ADAPTATION_CHAIN_SCHEMA,
+  RECORDING_ADAPTATION_REVISION_KEYS,
+  RECORDING_ADAPTATION_ROOT_KEYS,
+  RECORDING_CARD_EXT,
+  recordingAdaptationReceiptSha256,
+  recordingCardKind,
+  recordingReviewEvidenceErrors,
+} from './recording-adaptation-chain.mjs'
 
 export const AUDIENCE_BRIEF_SCHEMA = 'audience-brief/v1'
 export const AUDIENCE_SIGNOFF_SCHEMA = 'audience-tone-signoff/v2'
 export const AUDIENCE_GATE_SINCE_EPISODE = 46
+export const CAROUSEL_SCOPE_BINDING_SINCE_EPISODE = 48
 export const VOICE_05_CANDIDATE_REL = 'voice05-candidates.json'
+export const CAROUSEL_AUDIENCE_FIELDS = Object.freeze([
+  'named_subject',
+  'current_conflict',
+  'stock_or_financial_payoff',
+  'next_public_checkpoint',
+])
+export const isCarouselArtifactRel = (rel) => /\.(?:html?|png|jpe?g|webp)$/i.test(String(rel))
 
 export class AudienceArtifactOperationalError extends Error {
   constructor(message) {
@@ -73,7 +93,7 @@ const FORBIDDEN_REVIEW_PUBLIC_BASENAMES = new Set([
 const PERFORMANCE_SIGNAL = /(?:累積)?(?:報酬|績效|勝率)|正報酬|負報酬|站上入選價|追蹤(?:清單)?.{0,12}(?:漲|跌|賺|賠)|(?:\d+|[一二三四五六七八九十]+)\s*(?:家|檔).{0,8}(?:在)?(?:賺|賠)|其餘.{0,6}(?:在)?(?:賺|賠)/i
 const VALUATION_SIGNAL = /估值|便宜|偏貴|昂貴|本益比|股價淨值比|股價營收比|P\s*\/\s*[ESB]|合理價|目標價|第\s*\d+\s*百分位|現在.{0,8}(?:買|追)|還能.{0,5}(?:買|追|上車)|漲.{0,10}(?:買|追|上車)|(?:價格|價位|位置).{0,6}合理/i
 
-const BRIEF_KEYS = [
+const BRIEF_REQUIRED_KEYS = [
   'schema_version',
   'episode',
   'audience_version',
@@ -94,6 +114,10 @@ const BRIEF_KEYS = [
   'audience_evidence',
   'measurement',
 ]
+const BRIEF_KEYS = [...BRIEF_REQUIRED_KEYS, 'carousel_scopes']
+const CAROUSEL_SCOPE_BASE_KEYS = ['scope', 'audience_binding']
+const CAROUSEL_SCOPE_OVERRIDE_KEYS = [...CAROUSEL_SCOPE_BASE_KEYS, ...CAROUSEL_AUDIENCE_FIELDS]
+const CAROUSEL_AUDIENCE_BINDINGS = new Set(['episode', 'override'])
 const SIGNOFF_KEYS = [
   'schema_version',
   'episode',
@@ -139,6 +163,98 @@ function exactKeys(value, expected, label, errors) {
     return false
   }
   return true
+}
+
+function materialTextIdentity(value) {
+  if (typeof value !== 'string') return ''
+  return value
+    .normalize('NFKC')
+    .replace(/\p{Default_Ignorable_Code_Point}/gu, '')
+    .toLocaleLowerCase('zh-TW')
+    .replace(/[\p{White_Space}\p{P}\p{S}]+/gu, '')
+}
+
+function validateCarouselScopes(brief, expectedEpisode, errors) {
+  const plannedCarousel = Array.isArray(brief.planned_outputs) && brief.planned_outputs.includes('carousel')
+  const hasDeclarations = Object.hasOwn(brief, 'carousel_scopes')
+  const declarationsRequired = expectedEpisode >= CAROUSEL_SCOPE_BINDING_SINCE_EPISODE && plannedCarousel
+
+  if (!hasDeclarations) {
+    if (declarationsRequired) {
+      errors.push(`EP${CAROUSEL_SCOPE_BINDING_SINCE_EPISODE} 起 planned_outputs 含 carousel 時必須填 carousel_scopes，逐系列明文宣告 episode 或 override`)
+    }
+    return
+  }
+  if (!Array.isArray(brief.carousel_scopes)) {
+    errors.push('carousel_scopes 必須是陣列')
+    return
+  }
+  if (!plannedCarousel && brief.carousel_scopes.length) {
+    errors.push('planned_outputs 未含 carousel 時 carousel_scopes 必須是空陣列')
+  }
+  if (declarationsRequired && !brief.carousel_scopes.length) {
+    errors.push('planned_outputs 含 carousel 時 carousel_scopes 不得為空；忘填與刻意沿用不能共用靜默 fallback')
+  }
+
+  const seenScopes = new Set()
+  brief.carousel_scopes.forEach((declaration, index) => {
+    const label = `carousel_scopes[${index}]`
+    if (!isObject(declaration)) {
+      errors.push(`${label} 必須是 object`)
+      return
+    }
+    const binding = declaration.audience_binding
+    const expectedKeys = binding === 'override'
+      ? CAROUSEL_SCOPE_OVERRIDE_KEYS
+      : CAROUSEL_SCOPE_BASE_KEYS
+    exactKeys(declaration, expectedKeys, label, errors)
+
+    if (!CAROUSEL_AUDIENCE_BINDINGS.has(binding)) {
+      errors.push(`${label}.audience_binding 只允許 episode／override`)
+    }
+
+    const scope = declaration.scope
+    if (typeof scope !== 'string' || !scope.trim() || PLACEHOLDER.test(scope)) {
+      errors.push(`${label}.scope 未完成或仍是 placeholder`)
+    } else {
+      if (scope !== scope.trim()) errors.push(`${label}.scope 前後不得有空白`)
+      if (scope === '.' || scope === '..' || /[\\/]/u.test(scope)) {
+        errors.push(`${label}.scope 必須是 ep<N>/ 直下一層系列目錄名，不得是路徑`)
+      }
+      if (/\p{Default_Ignorable_Code_Point}/u.test(scope)) {
+        errors.push(`${label}.scope 不得含不可見 Unicode 字元`)
+      }
+      const identity = scope.normalize('NFKC').replace(/\p{Default_Ignorable_Code_Point}/gu, '')
+      if (seenScopes.has(identity)) errors.push(`${label}.scope 重複：${scope}`)
+      seenScopes.add(identity)
+    }
+
+    if (binding !== 'override') return
+    for (const field of CAROUSEL_AUDIENCE_FIELDS) {
+      if (!textIsReady(declaration[field])) {
+        errors.push(`${label}.${field} 未完成或仍是 placeholder`)
+        continue
+      }
+      const overrideIdentity = materialTextIdentity(declaration[field])
+      if (!overrideIdentity) {
+        errors.push(`${label}.${field} 正規化後沒有實質文字`)
+      } else if (overrideIdentity === materialTextIdentity(brief[field])) {
+        errors.push(`${label}.${field} 與 episode 層只有空白／標點／符號差異；沒有 override 必要，請改用 audience_binding=episode 或重寫`)
+      }
+    }
+  })
+}
+
+export function carouselAudienceForScope(brief, scope) {
+  const declaration = Array.isArray(brief?.carousel_scopes)
+    ? brief.carousel_scopes.find((candidate) => candidate?.scope === scope)
+    : null
+  if (!declaration) return null
+  const values = Object.fromEntries(CAROUSEL_AUDIENCE_FIELDS.map((field) => [
+    field,
+    declaration.audience_binding === 'override' ? declaration[field] : brief[field],
+  ]))
+  return { audience_binding: declaration.audience_binding, ...values }
 }
 
 function episodeNumber(value) {
@@ -227,10 +343,16 @@ function walkFiles(dir, root = dir) {
   return files
 }
 
+export function discoverEpisodeArtifactRels(episodeDir) {
+  return walkFiles(episodeDir)
+    .map((file) => path.relative(episodeDir, file).split(path.sep).join('/'))
+    .sort()
+}
+
 function forbiddenReviewPublicArtifactReason(rel) {
   const base = path.basename(rel).normalize('NFKC').toLowerCase()
   if (FORBIDDEN_REVIEW_PUBLIC_BASENAMES.has(base)) return 'known-public-artifact'
-  if (/\.(?:html?|png|jpe?g)$/iu.test(base)) return 'public-output-extension'
+  if (/\.(?:html?|png|jpe?g|webp)$/iu.test(base)) return 'public-output-extension'
   if (
     (/(?:逐字稿|transcript|字幕)/iu.test(base) && /\.(?:md|txt)$/iu.test(base)) ||
     /\.srt$/iu.test(base)
@@ -307,9 +429,9 @@ export function findReviewDirectoryViolations(episodeDir) {
 }
 
 export function detectEpisodeOutputs(episodeDir) {
-  const files = walkFiles(episodeDir)
+  const files = discoverEpisodeArtifactRels(episodeDir)
   const outputs = new Set(['podcast'])
-  if (files.some((file) => /\.(?:html?|png|jpe?g)$/i.test(file))) outputs.add('carousel')
+  if (files.some(isCarouselArtifactRel)) outputs.add('carousel')
   if (files.some((file) => path.basename(file) === 'shorts.json')) outputs.add('shorts')
   return [...outputs].sort()
 }
@@ -344,6 +466,8 @@ function briefTopicText(brief) {
     brief.stock_or_financial_payoff,
     brief.next_public_checkpoint,
     ...(brief.evidence ?? []).flatMap((item) => [item?.claim]),
+    ...(brief.carousel_scopes ?? []).flatMap((scope) =>
+      CAROUSEL_AUDIENCE_FIELDS.map((field) => scope?.[field])),
   ].filter((value) => typeof value === 'string').join('\n')
 }
 
@@ -405,7 +529,10 @@ function validateTopic(topic, name, fields, errors) {
 
 export function validateAudienceBrief(brief, { expectedEpisode, podcastDir }) {
   const errors = []
-  if (!exactKeys(brief, BRIEF_KEYS, 'audience-brief.json', errors)) return { ok: false, errors }
+  const expectedBriefKeys = isObject(brief) && Object.hasOwn(brief, 'carousel_scopes')
+    ? BRIEF_KEYS
+    : BRIEF_REQUIRED_KEYS
+  if (!exactKeys(brief, expectedBriefKeys, 'audience-brief.json', errors)) return { ok: false, errors }
 
   if (brief.schema_version !== AUDIENCE_BRIEF_SCHEMA) {
     errors.push(`schema_version 必須是 ${AUDIENCE_BRIEF_SCHEMA}`)
@@ -459,6 +586,7 @@ export function validateAudienceBrief(brief, { expectedEpisode, podcastDir }) {
     }
     if (!unique.has('podcast')) errors.push('每集 planned_outputs 必須包含 podcast')
   }
+  validateCarouselScopes(brief, expectedEpisode, errors)
 
   if (!CONTENT_JOBS.has(brief.content_job_primary)) {
     errors.push(`content_job_primary 不在 canonical job 清單：${String(brief.content_job_primary)}`)
@@ -593,6 +721,483 @@ function resolveEpisodeFile(episodeDir, rel, errors, label) {
   return realTarget
 }
 
+function recordingTargetSignature(target) {
+  if (!isObject(target)) return `INVALID\u0000${String(target)}`
+  return `${target.kind}\u0000${target.rel}\u0000${target.sha256}\u0000${target.bytes}`
+}
+
+function recordingTargetSetMatches(left, right) {
+  const a = left.map(recordingTargetSignature).sort()
+  const b = right.map(recordingTargetSignature).sort()
+  return a.length === b.length && a.every((value, index) => value === b[index])
+}
+
+function recordingScopeCovers(scope, rel) {
+  return rel === scope || rel.startsWith(`${scope}/`)
+}
+
+function recordingScopesOverlap(left, right) {
+  return recordingScopeCovers(left, right) || recordingScopeCovers(right, left)
+}
+
+function resolveRecordingScopeDirectory(episodeDir, scope, errors, label) {
+  if (!textIsReady(scope) || path.isAbsolute(scope) || scope === '.' || scope === '..') {
+    errors.push(`${label} 必須是 episode 內相對目錄`)
+    return null
+  }
+  const target = path.resolve(episodeDir, scope)
+  if (!inside(episodeDir, target) || target === episodeDir) {
+    errors.push(`${label} 逃到 episode 目錄外：${scope}`)
+    return null
+  }
+  let cursor = episodeDir
+  for (const part of path.relative(episodeDir, target).split(path.sep).filter(Boolean)) {
+    cursor = path.join(cursor, part)
+    if (!fs.existsSync(cursor)) {
+      errors.push(`${label} 找不到：${scope}`)
+      return null
+    }
+    if (fs.lstatSync(cursor).isSymbolicLink()) {
+      errors.push(`${label} 不得經過 symlink：${scope}`)
+      return null
+    }
+  }
+  if (!fs.statSync(target).isDirectory()) {
+    errors.push(`${label} 不是目錄：${scope}`)
+    return null
+  }
+  const canonicalRel = path.relative(episodeDir, target).split(path.sep).join('/')
+  if (canonicalRel !== scope) {
+    errors.push(`${label} 必須是 canonical relative path：${scope}`)
+    return null
+  }
+  return target
+}
+
+function collectRecordingCards(scopeDir, episodeDir, errors, label) {
+  const cards = []
+  const walk = (dir) => {
+    const entries = fs.readdirSync(dir, { withFileTypes: true })
+      .sort((a, b) => a.name.localeCompare(b.name))
+    for (const entry of entries) {
+      const full = path.join(dir, entry.name)
+      const rel = path.relative(episodeDir, full).split(path.sep).join('/')
+      const stat = fs.lstatSync(full)
+      if (stat.isSymbolicLink()) {
+        errors.push(`${label} current scope 不得含 symlink：${rel}`)
+        continue
+      }
+      if (stat.isDirectory()) {
+        walk(full)
+        continue
+      }
+      if (!RECORDING_CARD_EXT.test(entry.name)) continue
+      if (!stat.isFile()) {
+        errors.push(`${label} card target 不是一般檔案：${rel}`)
+        continue
+      }
+      if (stat.nlink > 1) {
+        errors.push(`${label} card target 不接受 hardlink：${rel}`)
+        continue
+      }
+      cards.push({
+        kind: recordingCardKind(entry.name),
+        rel,
+        sha256: sha256File(full),
+        bytes: stat.size,
+      })
+    }
+  }
+  walk(scopeDir)
+  return cards
+}
+
+function validateRecordingReceiptFile({ receipt, episodeDir, label, errors, extensions, extraKeys = [] }) {
+  if (!isObject(receipt) || !textIsReady(receipt.rel)
+    || !/^[a-f0-9]{64}$/i.test(String(receipt.sha256 ?? ''))
+    || !Number.isInteger(receipt.bytes) || receipt.bytes < 0) {
+    errors.push(`${label} 必須含 rel/sha256/bytes`)
+    return null
+  }
+  exactKeys(receipt, ['rel', 'sha256', 'bytes', ...extraKeys], label, errors)
+  if (extensions && !extensions.some((extension) => receipt.rel.toLowerCase().endsWith(extension))) {
+    errors.push(`${label}.rel 副檔名不合法：${receipt.rel}`)
+    return null
+  }
+  const current = resolveEpisodeFile(episodeDir, receipt.rel, errors, label)
+  if (current && (sha256File(current) !== receipt.sha256 || fs.statSync(current).size !== receipt.bytes)) {
+    errors.push(`${label} 已漂移：${receipt.rel}`)
+  }
+  return current
+}
+
+function validateRecordingTargetList(targets, scope, label, errors) {
+  if (!Array.isArray(targets)) return
+  const seen = new Set()
+  for (const [index, target] of targets.entries()) {
+    const targetLabel = `${label}[${index}]`
+    if (!isObject(target)) {
+      errors.push(`${targetLabel} 必須是 object`)
+      continue
+    }
+    exactKeys(target, ['kind', 'rel', 'sha256', 'bytes'], targetLabel, errors)
+    if (!['card_html', 'card_image'].includes(target.kind)
+      || !textIsReady(target.rel) || !recordingScopeCovers(scope, target.rel)
+      || path.posix.isAbsolute(target.rel) || target.rel.includes('\\')
+      || path.posix.normalize(target.rel) !== target.rel
+      || !/^[a-f0-9]{64}$/i.test(String(target.sha256 ?? ''))
+      || !Number.isInteger(target.bytes) || target.bytes < 0) {
+      errors.push(`${targetLabel} 必須是 scope 內 card_html/card_image，並含 rel/sha256/bytes`)
+      continue
+    }
+    if (seen.has(target.rel)) errors.push(`${targetLabel}.rel 重複：${target.rel}`)
+    seen.add(target.rel)
+  }
+}
+
+function parseRecordingTimestamp(value) {
+  if (typeof value !== 'string') return null
+  const parts = value.replace(',', '.').split(':')
+  if ((parts.length !== 2 && parts.length !== 3)
+    || !parts.every((part) => /^\d+(?:\.\d+)?$/.test(part))) return null
+  const values = parts.map(Number)
+  if (values.at(-1) >= 60 || (parts.length === 3 && values[1] >= 60)) return null
+  return parts.length === 2
+    ? (values[0] * 60) + values[1]
+    : (values[0] * 3600) + (values[1] * 60) + values[2]
+}
+
+function validateRecordingTranscriptAnchors(transcript, transcriptFile, label, errors) {
+  if (!isObject(transcript) || !Array.isArray(transcript.anchors) || !transcript.anchors.length) {
+    errors.push(`${label}.anchors 至少一筆`)
+    return
+  }
+  const seen = new Set()
+  const parsedAnchors = []
+  for (const [index, anchor] of transcript.anchors.entries()) {
+    const anchorLabel = `${label}.anchors[${index}]`
+    if (!isObject(anchor) || typeof anchor.raw !== 'string'
+      || !Number.isFinite(anchor.start_seconds) || !Number.isFinite(anchor.end_seconds)) {
+      errors.push(`${anchorLabel} 必須含 raw/start_seconds/end_seconds`)
+      continue
+    }
+    exactKeys(anchor, ['raw', 'start_seconds', 'end_seconds'], anchorLabel, errors)
+    const match = anchor.raw.match(/^([^\s-]+)-([^\s-]+)$/)
+    const start = match ? parseRecordingTimestamp(match[1]) : null
+    const end = match ? parseRecordingTimestamp(match[2]) : null
+    if (start === null || end === null || start >= end) {
+      errors.push(`${anchorLabel}.raw 必須是有效 start-end 時間範圍`)
+      continue
+    }
+    if (anchor.start_seconds !== start || anchor.end_seconds !== end) {
+      errors.push(`${anchorLabel} raw 與秒數不一致`)
+    }
+    if (seen.has(anchor.raw)) errors.push(`${anchorLabel}.raw 重複：${anchor.raw}`)
+    seen.add(anchor.raw)
+    parsedAnchors.push({ ...anchor, parsedEnd: end })
+  }
+  if (!transcriptFile) return
+  const content = fs.readFileSync(transcriptFile, 'utf8')
+  const cueIntervals = [...content.matchAll(/((?:\d+:)?\d+:\d{2}(?:[,.]\d+)?)\s*-->\s*((?:\d+:)?\d+:\d{2}(?:[,.]\d+)?)/g)]
+    .map((match) => ({ start: parseRecordingTimestamp(match[1]), end: parseRecordingTimestamp(match[2]) }))
+    .filter((cue) => cue.start !== null && cue.end !== null && cue.start < cue.end)
+  const pointContent = content.replace(/^.*-->.*$/gm, '')
+  const pointTimestamps = [...pointContent.matchAll(/(?:^|[^\d])((?:\d+:)?\d+:\d{2}(?:[,.]\d+)?)(?!\d)/gm)]
+    .map((match) => parseRecordingTimestamp(match[1]))
+    .filter((value) => value !== null)
+  const timestamps = [
+    ...cueIntervals.flatMap((cue) => [cue.start, cue.end]),
+    ...pointTimestamps,
+  ]
+  if (!timestamps.length) {
+    errors.push(`${label} current transcript 沒有可核對的時間碼`)
+    return
+  }
+  const maxTimestamp = Math.max(...timestamps)
+  for (const anchor of parsedAnchors) {
+    if (anchor.parsedEnd > maxTimestamp + 0.001) {
+      errors.push(`${label}.anchors 超出 current transcript 時間碼：${anchor.raw}`)
+    }
+    const overlapsCue = cueIntervals.some((cue) => cue.start < anchor.end_seconds
+      && anchor.start_seconds < cue.end)
+    const containsPoint = pointTimestamps.some((timestamp) => timestamp >= anchor.start_seconds
+      && timestamp <= anchor.end_seconds)
+    if (!overlapsCue && !containsPoint) {
+      errors.push(`${label}.anchors 沒有碰到 current transcript 的實際 cue／口播時間點：${anchor.raw}`)
+    }
+  }
+}
+
+function validateRecordingAdaptations({ binding, episodeDir, podcastDir, errors }) {
+  if (binding.post_record_adaptations === undefined) return new Set()
+  if (!Array.isArray(binding.post_record_adaptations)) {
+    errors.push('recording-binding.json post_record_adaptations 必須是陣列')
+    return new Set()
+  }
+  const adaptedScopes = new Set()
+  const chains = new Map()
+  const invalidScopes = new Set()
+  for (const [index, adaptation] of binding.post_record_adaptations.entries()) {
+    const label = `recording-binding.post_record_adaptations[${index}]`
+    const localErrors = []
+    if (!isObject(adaptation)) {
+      errors.push(`${label} 必須是 object`)
+      continue
+    }
+    const scope = adaptation.scope
+    let scopeDir = null
+    if (!textIsReady(scope) || path.isAbsolute(scope) || scope === '.' || scope === '..') {
+      localErrors.push(`${label}.scope 必須是 episode 內相對目錄`)
+    } else {
+      scopeDir = resolveRecordingScopeDirectory(episodeDir, scope, localErrors, `${label}.scope`)
+      for (const otherScope of chains.keys()) {
+        if (otherScope !== scope && recordingScopesOverlap(otherScope, scope)) {
+          localErrors.push(`${label} duplicate/overlapping scope：${scope}`)
+          invalidScopes.add(scope)
+          invalidScopes.add(otherScope)
+        }
+      }
+    }
+    const chain = typeof scope === 'string' ? (chains.get(scope) ?? []) : []
+    const previous = chain.at(-1)
+    exactKeys(
+      adaptation,
+      previous ? RECORDING_ADAPTATION_REVISION_KEYS : RECORDING_ADAPTATION_ROOT_KEYS,
+      previous ? `${label} same-scope revision receipt` : `${label} root receipt`,
+      localErrors,
+    )
+    const revision = previous ? adaptation.revision : 1
+    if (previous) {
+      if (!Number.isInteger(adaptation.revision) || adaptation.revision !== previous.revision + 1) {
+        localErrors.push(`${label}.revision chain 版本必須是 ${previous.revision + 1}`)
+      }
+      const expectedLink = recordingAdaptationReceiptSha256(previous.entry)
+      if (adaptation.supersedes_receipt_sha256 !== expectedLink) {
+        localErrors.push(`${label}.supersedes_receipt_sha256 不一致，revision chain 斷裂`)
+      }
+    }
+    if (adaptation.claim_mode !== RECORDING_ADAPTATION_CLAIM_MODE) {
+      localErrors.push(`${label}.claim_mode 必須是 ${RECORDING_ADAPTATION_CLAIM_MODE}`)
+    }
+    for (const field of ['reason', 'accepted_at']) {
+      if (!textIsReady(adaptation[field])) localErrors.push(`${label}.${field} 未完成`)
+    }
+    if (!Array.isArray(adaptation.old_targets) || !Array.isArray(adaptation.current_targets)) {
+      localErrors.push(`${label} 必須含 old_targets/current_targets 陣列`)
+    } else if (typeof scope === 'string') {
+      validateRecordingTargetList(adaptation.old_targets, scope, `${label}.old_targets`, localErrors)
+      validateRecordingTargetList(adaptation.current_targets, scope, `${label}.current_targets`, localErrors)
+      const expectedOld = binding.targets
+        .filter((target) => isObject(target) && textIsReady(target.rel) && recordingScopeCovers(scope, target.rel))
+      if (!expectedOld.length || !recordingTargetSetMatches(adaptation.old_targets, expectedOld)) {
+        localErrors.push(`${label}.old_targets 必須精確等於錄音當時該 scope targets`)
+      }
+      if (!previous && recordingTargetSetMatches(adaptation.old_targets, adaptation.current_targets)) {
+        localErrors.push(`${label} old/current targets 沒有 card drift，不需要 adaptation receipt`)
+      }
+      if (previous
+        && recordingTargetSetMatches(previous.entry.current_targets, adaptation.current_targets)
+        && isObject(previous.entry.canonical_card_format)
+        && isObject(adaptation.canonical_card_format)
+        && previous.entry.canonical_card_format.sha256 === adaptation.canonical_card_format.sha256
+        && previous.entry.canonical_card_format.bytes === adaptation.canonical_card_format.bytes) {
+        localErrors.push(`${label} revision ${adaptation.revision} 沒有 current card 或 canonical 變更`)
+      }
+      const reviewEvidenceFile = validateRecordingReceiptFile({
+        receipt: adaptation.review_evidence,
+        episodeDir,
+        label: `${label}.review_evidence`,
+        errors: localErrors,
+        extensions: ['.md', '.json'],
+      })
+      if (chain.some(({ entry: prior }) => prior.review_evidence?.rel === adaptation.review_evidence?.rel
+        || prior.review_evidence?.sha256 === adaptation.review_evidence?.sha256)) {
+        localErrors.push(`${label}.review_evidence 必須在整條 chain 使用唯一 path 與 SHA，不得循環重用`)
+      }
+      const adaptationReviewers = adaptation.reviewers
+      if (!Array.isArray(adaptationReviewers)
+        || adaptationReviewers.some((reviewer) => !textIsReady(reviewer))
+        || new Set((adaptationReviewers ?? []).map(canonicalReviewerIdentity)).size < 2
+        || new Set((adaptationReviewers ?? []).map(canonicalReviewerIdentity)).size !== adaptationReviewers.length) {
+        localErrors.push(`${label}.reviewers 至少兩名不同 reviewer`)
+      } else if (reviewEvidenceFile) {
+        const reviewText = fs.readFileSync(reviewEvidenceFile, 'utf8')
+        for (const error of recordingReviewEvidenceErrors({
+          evidence: reviewText,
+          reviewers: adaptationReviewers,
+          scope,
+          revision,
+          currentTargets: adaptation.current_targets,
+          canonicalCardFormat: adaptation.canonical_card_format,
+          transcript: adaptation.transcript,
+          allowLegacyRoot: !previous,
+        })) localErrors.push(`${label}.review_evidence ${error}`)
+      }
+      const transcriptFile = validateRecordingReceiptFile({
+        receipt: adaptation.transcript,
+        episodeDir,
+        label: `${label}.transcript`,
+        errors: localErrors,
+        extensions: ['.srt', '.txt', '.md', '.json'],
+        extraKeys: ['anchors'],
+      })
+      validateRecordingTranscriptAnchors(adaptation.transcript, transcriptFile, `${label}.transcript`, localErrors)
+      const canonical = adaptation.canonical_card_format
+      const canonicalLabel = `${label}.canonical_card_format`
+      if (!isObject(canonical) || canonical.rel !== 'card-format-system.md'
+        || !/^[a-f0-9]{64}$/i.test(String(canonical.sha256 ?? ''))
+        || !Number.isInteger(canonical.bytes) || canonical.bytes < 0) {
+        localErrors.push(`${canonicalLabel} 必須綁定 card-format-system.md 的 rel/sha256/bytes`)
+      } else {
+        exactKeys(canonical, ['rel', 'sha256', 'bytes'], canonicalLabel, localErrors)
+      }
+    }
+    errors.push(...localErrors)
+    if (typeof scope === 'string') {
+      chain.push({ entry: adaptation, revision, index, label, scopeDir, valid: localErrors.length === 0 })
+      chains.set(scope, chain)
+    }
+  }
+
+  let chainLedgerValid = true
+  const chainSchema = binding.post_record_adaptation_chain_schema
+  const rootLedger = binding.post_record_adaptation_chain_roots
+  const headLedger = binding.post_record_adaptation_chain_heads
+  if (binding.post_record_adaptations.length && chainSchema !== RECORDING_ADAPTATION_CHAIN_SCHEMA) {
+    errors.push(`recording-binding.post_record_adaptation_chain_schema 必須是 ${RECORDING_ADAPTATION_CHAIN_SCHEMA}`)
+    chainLedgerValid = false
+  } else if (chainSchema !== undefined && chainSchema !== RECORDING_ADAPTATION_CHAIN_SCHEMA) {
+    errors.push(`recording-binding.post_record_adaptation_chain_schema 不支援：${chainSchema}`)
+    chainLedgerValid = false
+  }
+  if (binding.post_record_adaptations.length && !Array.isArray(rootLedger)) {
+    errors.push('recording-binding.post_record_adaptation_chain_roots root ledger 缺失；有 adaptation history 時不得降級成 legacy 無錨鏈')
+    chainLedgerValid = false
+  } else if (Array.isArray(rootLedger)) {
+    const ledgerByScope = new Map()
+    for (const [index, anchor] of rootLedger.entries()) {
+      const label = `recording-binding.post_record_adaptation_chain_roots[${index}]`
+      const localErrors = []
+      if (!isObject(anchor)) {
+        localErrors.push(`${label} 必須是 object`)
+      } else {
+        exactKeys(anchor, RECORDING_ADAPTATION_CHAIN_ROOT_ANCHOR_KEYS, label, localErrors)
+        if (!textIsReady(anchor.scope) || !/^[a-f0-9]{64}$/i.test(String(anchor.root_receipt_sha256 ?? ''))) {
+          localErrors.push(`${label} scope/root_receipt_sha256 不合法`)
+        } else if (ledgerByScope.has(anchor.scope)) {
+          localErrors.push(`${label}.scope 重複：${anchor.scope}`)
+        } else {
+          ledgerByScope.set(anchor.scope, anchor.root_receipt_sha256)
+        }
+      }
+      if (localErrors.length) chainLedgerValid = false
+      errors.push(...localErrors)
+    }
+    if (ledgerByScope.size !== chains.size) {
+      errors.push('recording-binding.post_record_adaptation_chain_roots 必須精確涵蓋所有 adaptation scope；root ledger 不得刪減歷史')
+      chainLedgerValid = false
+    }
+    for (const [scope, chain] of chains) {
+      if (ledgerByScope.get(scope) !== recordingAdaptationReceiptSha256(chain[0].entry)) {
+        errors.push(`recording-binding adaptation ${scope} chain root anchor 不一致；root receipt 可能遭刪除或竄改`)
+        chainLedgerValid = false
+      }
+    }
+  }
+
+  if (binding.post_record_adaptations.length && !Array.isArray(headLedger)) {
+    errors.push('recording-binding.post_record_adaptation_chain_heads head ledger 缺失；latest receipt 必須有獨立 anchor')
+    chainLedgerValid = false
+  } else if (Array.isArray(headLedger)) {
+    const headsByScope = new Map()
+    for (const [index, anchor] of headLedger.entries()) {
+      const label = `recording-binding.post_record_adaptation_chain_heads[${index}]`
+      const localErrors = []
+      if (!isObject(anchor)) {
+        localErrors.push(`${label} 必須是 object`)
+      } else {
+        exactKeys(anchor, RECORDING_ADAPTATION_CHAIN_HEAD_ANCHOR_KEYS, label, localErrors)
+        if (!textIsReady(anchor.scope) || !/^[a-f0-9]{64}$/i.test(String(anchor.head_receipt_sha256 ?? ''))) {
+          localErrors.push(`${label} scope/head_receipt_sha256 不合法`)
+        } else if (headsByScope.has(anchor.scope)) {
+          localErrors.push(`${label}.scope 重複：${anchor.scope}`)
+        } else {
+          headsByScope.set(anchor.scope, anchor.head_receipt_sha256)
+        }
+      }
+      if (localErrors.length) chainLedgerValid = false
+      errors.push(...localErrors)
+    }
+    if (headsByScope.size !== chains.size) {
+      errors.push('recording-binding.post_record_adaptation_chain_heads 必須精確涵蓋所有 adaptation scope；head ledger 不得刪減歷史')
+      chainLedgerValid = false
+    }
+    for (const [scope, chain] of chains) {
+      if (headsByScope.get(scope) !== recordingAdaptationReceiptSha256(chain.at(-1).entry)) {
+        errors.push(`recording-binding adaptation ${scope} chain head anchor 不一致；latest receipt 可能遭竄改`)
+        chainLedgerValid = false
+      }
+    }
+  }
+
+  for (const [scope, chain] of chains) {
+    const latest = chain.at(-1)
+    const localErrors = []
+    if (latest?.scopeDir && Array.isArray(latest.entry.current_targets)) {
+      const currentCards = collectRecordingCards(latest.scopeDir, episodeDir, localErrors, latest.label)
+      if (!currentCards.length || !recordingTargetSetMatches(latest.entry.current_targets, currentCards)) {
+        localErrors.push(`${latest.label}.current_targets 必須精確涵蓋 current scope cards`)
+      }
+      for (const [targetIndex, target] of latest.entry.current_targets.entries()) {
+        const targetLabel = `${latest.label}.current_targets[${targetIndex}]`
+        if (!isObject(target) || !['card_html', 'card_image'].includes(target.kind)
+          || !textIsReady(target.rel) || !recordingScopeCovers(scope, target.rel)
+          || !/^[a-f0-9]{64}$/i.test(String(target.sha256 ?? ''))
+          || !Number.isInteger(target.bytes) || target.bytes < 0) continue
+        const current = resolveEpisodeFile(episodeDir, target.rel, localErrors, targetLabel)
+        if (current && (sha256File(current) !== target.sha256 || fs.statSync(current).size !== target.bytes)) {
+          localErrors.push(`${targetLabel} current card 已漂移：${target.rel}`)
+        }
+      }
+    }
+    const canonical = latest?.entry.canonical_card_format
+    const canonicalLabel = `${latest?.label}.canonical_card_format`
+    const canonicalPath = path.join(podcastDir, 'card-format-system.md')
+    const canonicalStat = fs.existsSync(canonicalPath) ? fs.lstatSync(canonicalPath) : null
+    if (canonicalStat?.isSymbolicLink()) {
+      localErrors.push(`${canonicalLabel} current card-format-system.md 不得是 symlink`)
+    } else if (canonicalStat?.isFile() && canonicalStat.nlink > 1) {
+      localErrors.push(`${canonicalLabel} current card-format-system.md 不接受 hardlink`)
+    } else if (!canonicalStat || !canonicalStat.isFile()) {
+      localErrors.push(`${canonicalLabel} 找不到 current card-format-system.md`)
+    } else if (isObject(canonical)
+      && (sha256File(canonicalPath) !== canonical.sha256 || canonicalStat.size !== canonical.bytes)) {
+      localErrors.push(`${canonicalLabel} 已漂移：card-format-system.md`)
+    }
+    errors.push(...localErrors)
+    if (chainLedgerValid && chain.every((entry) => entry.valid) && !localErrors.length && !invalidScopes.has(scope)) {
+      adaptedScopes.add(scope)
+    }
+  }
+  return adaptedScopes
+}
+
+function collectCurrentRecordingTargets(episodeDir, errors) {
+  const targets = []
+  for (const rel of ['draft.md', 'title-and-description.md', 'rundown.md', 'research.md']) {
+    const file = path.join(episodeDir, rel)
+    if (!fs.existsSync(file)) continue
+    const stat = fs.lstatSync(file)
+    if (stat.isSymbolicLink() || !stat.isFile() || stat.nlink > 1) {
+      errors.push(`recording-binding current text target 不得是 symlink/hardlink 且必須是一般檔案：${rel}`)
+      continue
+    }
+    targets.push({ kind: 'text', rel, sha256: sha256File(file), bytes: stat.size })
+  }
+  targets.push(...collectRecordingCards(episodeDir, episodeDir, errors, 'recording-binding'))
+  return targets
+}
+
 function validateRecordingBinding({ episodeDir, podcastDir, expectedEpisode, errors }) {
   const bindingPath = path.join(episodeDir, 'recording-binding.json')
   if (!fs.existsSync(bindingPath)) return
@@ -643,20 +1248,50 @@ function validateRecordingBinding({ episodeDir, podcastDir, expectedEpisode, err
     errors.push('recording-binding.json targets 必須是陣列')
     return
   }
+  const adaptedScopes = validateRecordingAdaptations({ binding, episodeDir, podcastDir, errors })
   const targetRels = new Set()
   for (const [index, target] of binding.targets.entries()) {
     const label = `recording-binding.targets[${index}]`
-    if (!isObject(target) || !textIsReady(target.rel) || !/^[a-f0-9]{64}$/i.test(String(target.sha256 ?? ''))) {
-      errors.push(`${label} 必須含 rel 與 64 位 sha256`)
+    if (!isObject(target) || !['text', 'card_html', 'card_image'].includes(target.kind)
+      || !textIsReady(target.rel) || !/^[a-f0-9]{64}$/i.test(String(target.sha256 ?? ''))
+      || !Number.isInteger(target.bytes) || target.bytes < 0) {
+      errors.push(`${label} 必須含 kind/rel/64 位 sha256/非負整數 bytes`)
+      continue
+    }
+    exactKeys(target, ['kind', 'rel', 'sha256', 'bytes'], label, errors)
+    if (path.posix.isAbsolute(target.rel) || target.rel.includes('\\')
+      || path.posix.normalize(target.rel) !== target.rel || target.rel === '..') {
+      errors.push(`${label}.rel 必須是 canonical episode relative path：${target.rel}`)
       continue
     }
     if (targetRels.has(target.rel)) errors.push(`${label}.rel 重複：${target.rel}`)
     targetRels.add(target.rel)
+    if (adaptedScopes.size && [...adaptedScopes].some((scope) => recordingScopeCovers(scope, target.rel))) {
+      continue
+    }
     const current = resolveEpisodeFile(episodeDir, target.rel, errors, label)
-    if (current && sha256File(current) !== target.sha256) errors.push(`${label} 內容已漂移：${target.rel}`)
+    if (current && (sha256File(current) !== target.sha256 || fs.statSync(current).size !== target.bytes)) {
+      errors.push(`${label} 內容已漂移：${target.rel}`)
+    }
   }
   for (const required of ['draft.md', 'title-and-description.md']) {
     if (!targetRels.has(required)) errors.push(`recording-binding.targets 缺 ${required}`)
+  }
+  let excludedPaths = []
+  if (binding.out_of_scope !== null && binding.out_of_scope !== undefined) {
+    if (!isObject(binding.out_of_scope)
+      || !Array.isArray(binding.out_of_scope.paths)
+      || binding.out_of_scope.paths.some((rel) => !textIsReady(rel) || path.isAbsolute(rel))) {
+      errors.push('recording-binding.out_of_scope.paths 必須是 episode 內相對路徑陣列')
+    } else {
+      excludedPaths = binding.out_of_scope.paths
+    }
+  }
+  const excluded = (rel) => excludedPaths.some((scope) => recordingScopeCovers(scope, rel))
+  for (const target of collectCurrentRecordingTargets(episodeDir, errors)) {
+    if (excluded(target.rel) || targetRels.has(target.rel)) continue
+    if ([...adaptedScopes].some((scope) => recordingScopeCovers(scope, target.rel))) continue
+    errors.push(`recording-binding current target 綁定後新增、未列入 adaptation：${target.rel}`)
   }
 }
 

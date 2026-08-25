@@ -40,6 +40,8 @@ const base = renderWeeklyTaiwanWatchHtml({
 
 test('目前 renderer 符合獨立 visual LOCK', () => {
   assert.deepEqual(weeklyTaiwanWatchVisualLockErrors(base), [])
+  assert.doesNotMatch(base, /我(?:們)?/u)
+  assert.match(base, /重點看什麼/u)
 })
 
 test('封面字級漂移會失敗', () => {

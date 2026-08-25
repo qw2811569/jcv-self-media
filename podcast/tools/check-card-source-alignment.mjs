@@ -26,6 +26,8 @@ import path from 'node:path'
 import crypto from 'node:crypto'
 import { execFileSync } from 'node:child_process'
 
+import { inspectCardOutputApplicability } from './lib/card-output-applicability.mjs'
+
 const podcastDir = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..')
 const epArg = process.argv[2]
 if (!epArg) { console.error('用法：node tools/check-card-source-alignment.mjs ep42 [--record]'); process.exit(2) }
@@ -74,20 +76,24 @@ for (const s of SOURCES) {
   walk(epDir)
 }
 
+let population
+try {
+  population = inspectCardOutputApplicability(epDir, { receiptNames: ['card-render-receipt.json'] })
+} catch (error) {
+  console.error(`REFUSE: card artifact discovery 失敗：${error.message}`)
+  process.exit(2)
+}
+if (population.errors.length) {
+  for (const error of population.errors) console.error(`❌ ${error}`)
+  console.error('FAIL: 無法判定卡圖資料綁定是否適用')
+  process.exit(1)
+}
+
 // 卡 HTML 是 render 的輸入。只驗像素的話，改 HTML 沒重 render 時卡圖與原始檔不同步、gate 照樣過。
 // 舊 receipt 沒有這個欄位就跳過比對（新增鍵不該讓既有 receipt 失效 — ep40 的 shared 指紋
 // 從 2 項擴到 6 項就是這樣變成誤報的）。
 const collectTemplates = () => {
-  const out = {}
-  const walk = (d, prefix = '') => {
-    for (const e of fs.readdirSync(d, { withFileTypes: true }).sort((x, y) => x.name.localeCompare(y.name))) {
-      const rel = prefix ? `${prefix}/${e.name}` : e.name
-      if (e.isDirectory()) walk(path.join(d, e.name), rel)
-      else if (/\.html$/i.test(e.name)) out[rel] = sha(fs.readFileSync(path.join(d, e.name)))
-    }
-  }
-  walk(epDir)
-  return out
+  return Object.fromEntries(population.htmlFiles.map(({ rel, abs }) => [rel, sha(fs.readFileSync(abs))]))
 }
 
 // render fingerprint：同一份資料換 renderer／字型會出不同圖，那不是 drift 是版本
@@ -106,6 +112,14 @@ const rolesForCards = (cardRels) => {
   } catch { return [] }
 }
 
+const WEEKLY_TAIWAN_WATCH_RENDER_FILES = Object.freeze([
+  'tools/collect-weekly-taiwan-watch-calendar.mjs',
+  'tools/build-weekly-taiwan-watch.mjs',
+  'tools/render-weekly-taiwan-watch.mjs',
+  'tools/lib/weekly-taiwan-watch.mjs',
+  'tools/lib/weekly-taiwan-watch-render.mjs',
+])
+
 const renderFingerprint = (activeRoles = []) => {
   // **只收會影響 render 出來的畫面的東西。**
   // QA checker 不影響畫面——把它算進指紋的話，改檢查程式就會讓所有卡的綁定失效，
@@ -116,6 +130,13 @@ const renderFingerprint = (activeRoles = []) => {
     'tools/lib/episode-artifacts.mjs',
   ]
   const byRole = {
+    friday_carousel: [
+      // EP48 friday carousel 的主要 renderer 仍在 episode-local shot.mjs；
+      // displayStockName 會改公開股票名稱，必須跟著像素 provenance 綁定。
+      'tools/lib/stock-display-name.mjs',
+    ],
+    weekly_taiwan_watch: WEEKLY_TAIWAN_WATCH_RENDER_FILES,
+    weekly_event_review: WEEKLY_TAIWAN_WATCH_RENDER_FILES,
     weekly_scorecard: [
       'tools/gen-weekly-scorecard.mjs',
       'tools/lib/scorecard-render.mjs',
@@ -192,22 +213,17 @@ print(f'{im.size[0]}x{im.size[1]}')
   }
 }
 
-const collectCards = () => {
-  const out = []
-  const walk = (d, prefix = '') => {
-    for (const e of fs.readdirSync(d, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name))) {
-      const abs = path.join(d, e.name)
-      const rel = prefix ? `${prefix}/${e.name}` : e.name
-      if (e.isDirectory()) walk(abs, rel)
-      else if (/\.(?:png|jpe?g)$/i.test(e.name)) out.push({ rel, abs })
-    }
+const cards = population.imageFiles
+if (!cards.length) {
+  if (population.signals.length) {
+    console.error(`❌ ${epArg} 的 rendered card population 是 0，但獨立適用性證據非空：`)
+    for (const signal of population.signals) console.error(`   ${signal}`)
+    console.error('FAIL: 應存在的卡圖已缺失；空 image 集合不能自行證明「資料綁定不適用」')
+    process.exit(1)
   }
-  walk(epDir)
-  return out
+  console.log(`${epArg} 沒有卡圖 — 資料綁定不適用`)
+  process.exit(0)
 }
-
-const cards = collectCards()
-if (!cards.length) { console.log(`${epArg} 沒有卡圖 — 資料綁定不適用`); process.exit(0) }
 
 const nowStamp = () => new Intl.DateTimeFormat('sv-SE', {
   timeZone: 'Asia/Taipei',
@@ -356,8 +372,27 @@ if (!fs.existsSync(receiptPath)) {
   console.error(`   產生：node tools/check-card-source-alignment.mjs ${epArg} --record`)
   process.exit(1)
 }
-const r = JSON.parse(fs.readFileSync(receiptPath, 'utf8'))
+let r
+try {
+  r = JSON.parse(fs.readFileSync(receiptPath, 'utf8'))
+} catch (error) {
+  console.error(`❌ card-render-receipt.json 不是合法 JSON：${error.message}`)
+  process.exit(1)
+}
+if (!r || typeof r !== 'object' || Array.isArray(r)) {
+  console.error('❌ card-render-receipt.json 必須是 JSON object')
+  process.exit(1)
+}
 let fail = 0
+if (!Object.keys(sources).length) {
+  console.error(`❌ current 有 ${cards.length} 張卡，但可辨識資料源是 0 份`)
+  console.error('   非空 output 不能用空 source population 證明「已綁資料版本」。')
+  fail += 1
+}
+if (!r.source_hashes || typeof r.source_hashes !== 'object' || Array.isArray(r.source_hashes) || !Object.keys(r.source_hashes).length) {
+  console.error('❌ receipt.source_hashes 是空的或格式錯誤 — 這份收據沒有綁到任何資料版本')
+  fail += 1
+}
 const reconciliationMode = r.binding_mode === 'retrospective_public_artifact_reconciliation'
 if (r.binding_mode && !reconciliationMode) {
   console.error(`❌ 不認得 binding_mode=${r.binding_mode}`)

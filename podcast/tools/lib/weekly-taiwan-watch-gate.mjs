@@ -13,6 +13,8 @@ import {
   serializeJson,
   seriesCardFilename,
   seriesHtmlFilename,
+  seriesProfile,
+  seriesProfileFromEditorial,
   seriesRolesFromCards,
   SERIES_DIR_NAME,
   assertWeeklyTaiwanWatchEpisode,
@@ -61,21 +63,21 @@ function safeFile(epDir, rel, label, errors) {
   return abs
 }
 
-function expectedDescriptor(episodeLabel, roles) {
+function expectedDescriptor(episodeLabel, roles, profile = seriesProfile()) {
   return {
-    feed: `${SERIES_DIR_NAME}/${FEED_FILE}`,
-    calendar: `${SERIES_DIR_NAME}/${CALENDAR_FILE}`,
-    editorial: `${SERIES_DIR_NAME}/${EDITORIAL_FILE}`,
-    card_data: `${SERIES_DIR_NAME}/${CARD_DATA_FILE}`,
-    html: `${SERIES_DIR_NAME}/${seriesHtmlFilename(episodeLabel)}`,
+    feed: `${profile.seriesDirName}/${FEED_FILE}`,
+    calendar: `${profile.seriesDirName}/${CALENDAR_FILE}`,
+    editorial: `${profile.seriesDirName}/${EDITORIAL_FILE}`,
+    card_data: `${profile.seriesDirName}/${CARD_DATA_FILE}`,
+    html: `${profile.seriesDirName}/${seriesHtmlFilename(episodeLabel, profile)}`,
     cards: Object.fromEntries(roles.map((role, index) => [
       role,
-      `${SERIES_DIR_NAME}/${seriesCardFilename(episodeLabel, index + 1, role)}`,
+      `${profile.seriesDirName}/${seriesCardFilename(episodeLabel, index + 1, role, profile)}`,
     ])),
   }
 }
 
-export function checkWeeklyTaiwanWatch({ podcastDir, episodeArg, slot, runCardLint }) {
+function checkWeeklyTaiwanWatchProfile({ podcastDir, episodeArg, slot, runCardLint, requireApproval = true }, profile) {
   const match = String(episodeArg ?? '').match(/^ep([1-9]\d*)$/i)
   if (!match) return { applicable: true, errors: ['episode 必須是 ep<正整數>'], lines: [] }
   if (!['fri', 'wed'].includes(slot)) return { applicable: true, errors: ['slot 必須 fri 或 wed'], lines: [] }
@@ -83,7 +85,9 @@ export function checkWeeklyTaiwanWatch({ podcastDir, episodeArg, slot, runCardLi
   const episodeLabel = `EP${episode}`
   const epDir = path.join(podcastDir, `ep${episode}`)
   const manifestPath = path.join(epDir, 'deliverables.json')
-  const required = episode >= SINCE_EPISODE && slot === 'fri'
+  const roleName = profile.artifactRole
+  const requiredSince = profile.scopeId === 'weekly_event_review' ? 48 : SINCE_EPISODE
+  const required = episode >= requiredSince && slot === 'fri'
   const errors = []
   const lines = []
   let manifest = null
@@ -93,12 +97,12 @@ export function checkWeeklyTaiwanWatch({ podcastDir, episodeArg, slot, runCardLi
       return { applicable: true, errors: [`deliverables.json 不是合法 JSON：${error.message}`], lines }
     }
   }
-  const declared = Object.hasOwn(manifest?.artifacts ?? {}, ROLE_NAME)
+  const declared = Object.hasOwn(manifest?.artifacts ?? {}, roleName)
   if (!required && !declared) {
     return {
       applicable: false,
       errors: [],
-      lines: [`不適用：${episodeLabel} ${slot} 未要求且 manifest 未宣告 ${ROLE_NAME}`],
+      lines: [`不適用：${episodeLabel} ${slot} 未要求且 manifest 未宣告 ${roleName}`],
     }
   }
   if (!manifest) {
@@ -108,21 +112,21 @@ export function checkWeeklyTaiwanWatch({ podcastDir, episodeArg, slot, runCardLi
   if (manifest.episode !== episode) errors.push(`deliverables.json episode 必須是 ${episode}`)
   if (manifest.slot !== slot) errors.push(`deliverables.json slot 必須是 ${slot}`)
   if (!declared) {
-    errors.push(`${episodeLabel} 起週五集必須宣告 artifacts.${ROLE_NAME}，刪 role 不能跳過本關`)
+    errors.push(`${episodeLabel} 起週五集必須宣告 artifacts.${roleName}，刪 role 不能跳過本關`)
     return { applicable: true, errors, lines }
   }
 
-  const declaredDescriptor = manifest.artifacts[ROLE_NAME]
+  const declaredDescriptor = manifest.artifacts[roleName]
   let descriptor = declaredDescriptor
   let declaredRoles
   if (sameKeys(declaredDescriptor, ['feed', 'calendar', 'editorial', 'card_data', 'html', 'cards'])) {
     declaredRoles = Object.keys(declaredDescriptor.cards ?? {})
   } else if (
-    episodeLabel === 'EP46' &&
+    profile.scopeId === 'weekly_taiwan_watch' && episodeLabel === 'EP46' &&
     sameKeys(declaredDescriptor, ['cover', 'lead_event', 'event_2', 'event_3', 'event_4_close', 'source_html'])
   ) {
     declaredRoles = ['cover', 'lead-event', 'event-2', 'event-3', 'event-4-close']
-    const normalized = expectedDescriptor(episodeLabel, declaredRoles)
+    const normalized = expectedDescriptor(episodeLabel, declaredRoles, profile)
     const legacyExpected = {
       cover: normalized.cards.cover,
       lead_event: normalized.cards['lead-event'],
@@ -137,14 +141,14 @@ export function checkWeeklyTaiwanWatch({ podcastDir, episodeArg, slot, runCardLi
     if (errors.length) return { applicable: true, errors, lines }
     descriptor = normalized
   } else {
-    errors.push(`${ROLE_NAME} 只能有 feed/calendar/editorial/card_data/html/cards 六個欄位`)
+    errors.push(`${roleName} 只能有 feed/calendar/editorial/card_data/html/cards 六個欄位`)
     return { applicable: true, errors, lines }
   }
-  if (declaredRoles.length < 5 || declaredRoles.length > 9 || declaredRoles[0] !== 'cover') {
-    errors.push('cards role 必須以 cover 開頭，且總數介於 5 至 9')
+  if (declaredRoles.length < 4 || declaredRoles.length > 9 || declaredRoles[0] !== 'cover') {
+    errors.push('cards role 必須以 cover 開頭，且總數介於 4 至 9')
     return { applicable: true, errors, lines }
   }
-  const expected = expectedDescriptor(episodeLabel, declaredRoles)
+  const expected = expectedDescriptor(episodeLabel, declaredRoles, profile)
   for (const key of ['feed', 'calendar', 'editorial', 'card_data', 'html']) {
     if (descriptor[key] !== expected[key]) errors.push(`${key} 固定路徑必須是 ${expected[key]}`)
   }
@@ -184,7 +188,11 @@ export function checkWeeklyTaiwanWatch({ podcastDir, episodeArg, slot, runCardLi
   try {
     input = loadWeeklyTaiwanWatch(path.dirname(files.calendar))
     assertWeeklyTaiwanWatchEpisode(input, episodeLabel)
-    const rebuilt = buildWeeklyTaiwanWatch(input, { requireApproval: true })
+    const inputProfile = seriesProfileFromEditorial(input.editorial)
+    if (inputProfile.scopeId !== profile.scopeId) {
+      throw new Error(`editorial scope_id 必須 ${profile.scopeId}，目前 ${inputProfile.scopeId}`)
+    }
+    const rebuilt = buildWeeklyTaiwanWatch(input, { requireApproval })
     const rebuiltRoles = seriesRolesFromCards(rebuilt.cards)
     if (rebuiltRoles.join('|') !== declaredRoles.join('|')) {
       throw new Error(`manifest cards role 與 card-data 不一致：${rebuiltRoles.join('、')}`)
@@ -199,9 +207,9 @@ export function checkWeeklyTaiwanWatch({ podcastDir, episodeArg, slot, runCardLi
     if (watermarkCount !== 1) {
       throw new Error(`封面必須恰好一個 cover-watermark，目前 ${watermarkCount} 個`)
     }
-    const expectedHtml = renderWeeklyTaiwanWatchHtml(rebuilt, { reviewStatus: 'approved' })
+    const expectedHtml = renderWeeklyTaiwanWatchHtml(rebuilt, { reviewStatus: input.editorial.review.status })
     if (actualHtml !== expectedHtml) {
-      throw new Error('HTML 與已核准 card-data 重算不一致')
+      throw new Error('HTML 與 card-data 及目前 editorial review 狀態重算不一致')
     }
     assertWeeklyTaiwanWatchVisualLock(actualHtml)
   } catch (error) {
@@ -229,10 +237,22 @@ export function checkWeeklyTaiwanWatch({ podcastDir, episodeArg, slot, runCardLi
   const lint = runCardLint(files.html)
   if (!lint.ok) errors.push(`card profile lint 失敗：${lint.message}`)
   if (!errors.length) {
-    lines.push(`1/${declaredRoles.length} 封面｜${cardData.cover.date_range}｜${cardData.cover.headline}`)
+    lines.push(`${profile.seriesName}｜1/${declaredRoles.length} 封面｜${cardData.cover.date_range}｜${cardData.cover.headline}`)
     for (const card of cardData.cards) {
-      lines.push(`${card.index}/${declaredRoles.length} ${card.date_label}｜${card.time_label ?? card.uncertainty ?? '日期事件'}｜${card.title}`)
+      lines.push(`${profile.seriesName}｜${card.index}/${declaredRoles.length} ${card.date_label}｜${card.time_label ?? card.uncertainty ?? '日期事件'}｜${card.title}`)
     }
   }
   return { applicable: true, errors, lines }
+}
+
+export function checkWeeklyTaiwanWatch(args) {
+  const profiles = [seriesProfile('weekly_taiwan_watch'), seriesProfile('weekly_event_review')]
+  const results = profiles.map((profile) => checkWeeklyTaiwanWatchProfile(args, profile))
+  const applicable = results.filter((result) => result.applicable)
+  return {
+    applicable: applicable.length > 0,
+    seriesCount: applicable.length,
+    errors: applicable.flatMap((result) => result.errors),
+    lines: (applicable.length ? applicable : results).flatMap((result) => result.lines),
+  }
 }

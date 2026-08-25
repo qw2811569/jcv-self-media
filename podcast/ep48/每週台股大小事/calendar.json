@@ -11,11 +11,11 @@
     "adapter_id": "weekly-taiwan-watch-feed",
     "adapter_version": 1,
     "input_file": "calendar-feed.json",
-    "input_sha256": "6d21ece3ea841c4137cac5a8f8d842575c6b98621a635344dcb9c2a4d3807d7a",
-    "generated_at": "2026-08-22T04:33:33+08:00",
-    "coverage": "partial",
-    "candidate_count": 8,
-    "emitted_count": 8
+    "input_sha256": "22e6febe898fde09b45bb0f1d5c5388628277f9cb310b23e1dc7fb59ce33f323",
+    "generated_at": "2026-08-24T11:54:00+08:00",
+    "coverage": "configured",
+    "candidate_count": 4,
+    "emitted_count": 4
   },
   "sources": [
     {
@@ -285,20 +285,6 @@
       "retrieval_note": null
     },
     {
-      "source_id": "adi-fy26q3-release",
-      "kind": "official",
-      "authority_id": "analog-devices",
-      "publisher": "Analog Devices",
-      "citation_label": "Analog Devices IR",
-      "title": "Analog Devices Reports Record Fiscal Third Quarter 2026",
-      "url": "https://analogdevices.gcs-web.com/news-releases/news-release-details/analog-devices-reports-record-fiscal-third-quarter-2026",
-      "published_or_updated_at": "2026-08-19",
-      "retrieved_at": "2026-08-22T04:33:33+08:00",
-      "raw_sha256": null,
-      "retrieval_status": "fetch_failed",
-      "retrieval_note": "curl 連線逾時，未取得原始 bytes；網頁索引與研究稿可讀"
-    },
-    {
       "source_id": "reuters-adi-20260819",
       "kind": "news",
       "authority_id": null,
@@ -327,20 +313,6 @@
       "retrieval_note": null
     },
     {
-      "source_id": "reuters-fed-20260819",
-      "kind": "news",
-      "authority_id": null,
-      "publisher": "Reuters",
-      "citation_label": "Reuters",
-      "title": "Fed policymakers' inflation concerns increased at July meeting",
-      "url": "https://ae.marketscreener.com/news/fed-policymakers-inflation-concerns-increased-at-july-meeting-minutes-show-ce7859d2dc88f625",
-      "published_or_updated_at": "2026-08-19",
-      "retrieved_at": "2026-08-22T04:33:33+08:00",
-      "raw_sha256": null,
-      "retrieval_status": "fetch_failed",
-      "retrieval_note": "來源站回傳 HTTP 403，未取得原始 bytes"
-    },
-    {
       "source_id": "ap-fed-20260819",
       "kind": "news",
       "authority_id": null,
@@ -353,20 +325,6 @@
       "raw_sha256": "cd25155626abc0aa569bc30d3ef1e7079d2c9913b71ce62a2ad5a5090e9911ed",
       "retrieval_status": "fetched",
       "retrieval_note": null
-    },
-    {
-      "source_id": "moea-july-export-orders",
-      "kind": "official",
-      "authority_id": "moea-statistics",
-      "publisher": "經濟部統計處",
-      "citation_label": "經濟部統計處",
-      "title": "115 年 7 月份外銷訂單統計",
-      "url": "https://www.moea.gov.tw/Mns/DOS/Publish/wHandPublish_File.ashx?pub_id=3369",
-      "published_or_updated_at": "2026-08-20",
-      "retrieved_at": "2026-08-22T04:33:33+08:00",
-      "raw_sha256": null,
-      "retrieval_status": "fetch_failed",
-      "retrieval_note": "官方 PDF 回傳 HTTP 403，未取得原始 bytes"
     },
     {
       "source_id": "fountmedia-export-orders-20260820",
@@ -428,8 +386,8 @@
       "source_id": "ig-nvidia-preview-20260819",
       "kind": "news",
       "authority_id": null,
-      "publisher": "IG",
-      "citation_label": "IG",
+      "publisher": "IG Group",
+      "citation_label": "IG Group",
       "title": "Nvidia Q2 FY2027 Earnings Preview: What to Watch",
       "url": "https://www.ig.com/uk/news-and-trade-ideas/nvidia-q2-fy2027-earnings-preview--what-to-watch-260819?amp",
       "published_or_updated_at": "2026-08-19",
@@ -470,8 +428,8 @@
       "source_id": "ig-week-ahead-20260821",
       "kind": "news",
       "authority_id": null,
-      "publisher": "IG",
-      "citation_label": "IG",
+      "publisher": "IG Group",
+      "citation_label": "IG Group",
       "title": "Week ahead: 24 August 2026",
       "url": "https://www.ig.com/sg/news-and-trade-ideas/week-ahead--24-august-2026-260821",
       "published_or_updated_at": "2026-08-21",
@@ -495,20 +453,6 @@
       "retrieval_note": null
     },
     {
-      "source_id": "bls-august-2026-schedule",
-      "kind": "official",
-      "authority_id": "bls",
-      "publisher": "U.S. Bureau of Labor Statistics",
-      "citation_label": "BLS",
-      "title": "Schedule of Selected Releases for August 2026",
-      "url": "https://www.bls.gov/schedule/2026/08_sched.htm",
-      "published_or_updated_at": "2026-08-12",
-      "retrieved_at": "2026-08-22T04:33:33+08:00",
-      "raw_sha256": null,
-      "retrieval_status": "fetch_failed",
-      "retrieval_note": "來源站回傳 HTTP 403，未取得原始 bytes"
-    },
-    {
       "source_id": "kcfed-jackson-hole-2026",
       "kind": "official",
       "authority_id": "kansas-city-fed",
@@ -517,10 +461,10 @@
       "title": "Jackson Hole FAQs",
       "url": "https://www.kansascityfed.org/pdf/general/generalpage/15592/",
       "published_or_updated_at": null,
-      "retrieved_at": "2026-08-22T04:33:33+08:00",
-      "raw_sha256": null,
-      "retrieval_status": "fetch_failed",
-      "retrieval_note": "curl 連線逾時，未取得原始 bytes；官方網頁索引可讀"
+      "retrieved_at": "2026-08-24T11:53:31+08:00",
+      "raw_sha256": "03e297c1fa1c58b043eeec5b127a8cadef667e45619f80e4fad518d72a3b6a98",
+      "retrieval_status": "fetched",
+      "retrieval_note": null
     },
     {
       "source_id": "histock-ex-dividend-20260822",
@@ -566,169 +510,6 @@
     }
   ],
   "events": [
-    {
-      "event_id": "tw-settlement-avc-review",
-      "event_type": "linked_cluster",
-      "market": "taiwan",
-      "category": "market_mechanics",
-      "local_date": "2026-08-19",
-      "local_date_end": null,
-      "time_precision": "date_only",
-      "milestones": [],
-      "title": "台指期結算，奇鋐同日除息",
-      "fact": "奇鋐 3017 每股除息 20.881604 元，和台指期結算落在同一天。",
-      "entity_names": [
-        "台指期",
-        "奇鋐"
-      ],
-      "uncertainty": null,
-      "evidence_groups": [
-        {
-          "claim_id": "index-futures-settlement",
-          "source_ids": [
-            "taifex-2026-calendar",
-            "barits-2026-settlement"
-          ]
-        },
-        {
-          "claim_id": "avc-ex-dividend-and-return",
-          "source_ids": [
-            "twse-ex-dividend-20260822",
-            "twse-market-20260819",
-            "twse-market-20260820",
-            "twse-market-20260821",
-            "moneylink-avc-20260804",
-            "finmind-price-3017"
-          ]
-        }
-      ]
-    },
-    {
-      "event_id": "adi-fy26q3-review",
-      "event_type": "linked_cluster",
-      "market": "global",
-      "category": "earnings",
-      "local_date": "2026-08-19",
-      "local_date_end": null,
-      "time_precision": "exact",
-      "milestones": [
-        {
-          "label": "財報",
-          "starts_at": "2026-08-19T07:00:00-04:00"
-        },
-        {
-          "label": "法說",
-          "starts_at": "2026-08-19T10:00:00-04:00"
-        }
-      ],
-      "title": "Analog Devices 財報與法說",
-      "fact": "營收 40.2 億美元、調整後 EPS 3.45 美元；資料中心相關 optical、power 都年增逾一倍。",
-      "entity_names": [
-        "Analog Devices"
-      ],
-      "uncertainty": null,
-      "evidence_groups": [
-        {
-          "claim_id": "results-and-guidance",
-          "source_ids": [
-            "adi-fy26q3-release",
-            "reuters-adi-20260819"
-          ]
-        },
-        {
-          "claim_id": "taiwan-peer-window",
-          "source_ids": [
-            "twse-market-20260814",
-            "twse-market-20260821",
-            "finmind-price-3665",
-            "finmind-price-4977",
-            "finmind-price-3653",
-            "finmind-price-8996"
-          ]
-        }
-      ]
-    },
-    {
-      "event_id": "fed-july-minutes-review",
-      "event_type": "linked_cluster",
-      "market": "global",
-      "category": "policy",
-      "local_date": "2026-08-20",
-      "local_date_end": null,
-      "time_precision": "exact",
-      "milestones": [
-        {
-          "label": "紀要",
-          "starts_at": "2026-08-19T14:00:00-04:00"
-        }
-      ],
-      "title": "聯準會七月會議紀要",
-      "fact": "利率維持 3.50%–3.75%，投票 9:3；三位反對者都主張升息一碼。紀要留下的條件是：通膨若不下降，緊縮可能有必要。",
-      "entity_names": [
-        "聯準會"
-      ],
-      "uncertainty": null,
-      "evidence_groups": [
-        {
-          "claim_id": "minutes-and-vote",
-          "source_ids": [
-            "fed-july-minutes",
-            "reuters-fed-20260819",
-            "ap-fed-20260819"
-          ]
-        },
-        {
-          "claim_id": "taiwan-market-window",
-          "source_ids": [
-            "twse-market-20260814",
-            "twse-market-20260821",
-            "tpex-market-20260814",
-            "tpex-market-20260821",
-            "finmind-price-3529",
-            "finmind-price-5274",
-            "finmind-price-2615",
-            "finmind-price-2609"
-          ]
-        }
-      ]
-    },
-    {
-      "event_id": "tw-july-export-orders-review",
-      "event_type": "linked_cluster",
-      "market": "taiwan",
-      "category": "official_data",
-      "local_date": "2026-08-20",
-      "local_date_end": null,
-      "time_precision": "date_only",
-      "milestones": [],
-      "title": "台灣七月外銷訂單",
-      "fact": "979.4 億美元、年增 61.9%，創歷年單月新高，連 18 個月正成長；年增基期是 2025-07。",
-      "entity_names": [
-        "台灣",
-        "外銷訂單"
-      ],
-      "uncertainty": null,
-      "evidence_groups": [
-        {
-          "claim_id": "july-orders",
-          "source_ids": [
-            "moea-july-export-orders",
-            "fountmedia-export-orders-20260820"
-          ]
-        },
-        {
-          "claim_id": "market-index-window",
-          "source_ids": [
-            "twse-market-20260814",
-            "twse-market-20260821",
-            "tpex-market-20260814",
-            "tpex-market-20260821",
-            "finmind-index-taiex",
-            "finmind-index-tpex"
-          ]
-        }
-      ]
-    },
     {
       "event_id": "nvidia-fy27q2-preview",
       "event_type": "single",
@@ -803,13 +584,6 @@
             "fed-fomc-calendar-2026",
             "ig-week-ahead-20260821"
           ]
-        },
-        {
-          "claim_id": "no-cpi-next-week",
-          "source_ids": [
-            "bls-august-2026-schedule",
-            "ig-week-ahead-20260821"
-          ]
         }
       ]
     },
@@ -828,7 +602,7 @@
         "Kansas City Fed",
         "金融創新"
       ],
-      "uncertainty": "截至 2026-08-22(Sat)，個別講者時間表尚未公開",
+      "uncertainty": "截至 2026-08-24(Mon)，官方頁只公布日期與主題；個別講者時間表尚未公開",
       "evidence_groups": [
         {
           "claim_id": "dates-theme-and-schedule-status",

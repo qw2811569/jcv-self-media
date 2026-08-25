@@ -109,14 +109,22 @@
 - 族群榜標題若出現「這 N 天」，N 是資料事實：只由 `sector-board.json.window.session_dates` 推導並用中文數字（兩天／三天／五天），不得手填阿拉伯數字；`check-card-qa` 必須反查卡面與資料一致。
 - **下週預測榜封面**：同版型、語氣轉未來；`prediction_id`·`evaluation_window`·top3 預測+理由+觀察股；視覺加**虛線/問號**暗示「未發生」，與本週榜一眼區分。
 
-### 4.1 「下週族群風向」系列 LOCK（2026-07-03 用戶定案 · EP34 起）
+### 4.0 週更事件輪播的載體人稱通則（2026-08-24 用戶裁定）
 
-> 用戶：「封面標題跟 EP32 一樣，大家在 IG 看到馬上知道是下週族群預測」。三方（Claude/Codex/Qwen）合議 spec，紀錄 `.tmp/ep34-plan/cover-*.md`。權威範本＝`ep34/下週族群風向/下週族群風向.html`。
+> `CARD-CARRIER-01` · scope：`weekly_taiwan_watch`／`weekly_event_review` 未發布 carousel 公開文字 · owner：weekly carousel validator · status：**live BLOCK**。斷言與 Podcast boundary 見下，mutation witness 在 `tools/lib/weekly-taiwan-watch.test.mjs`。
+
+- `weekly_taiwan_watch`／`weekly_event_review` 未發布 carousel 的公開卡面（封面、欄位標籤、判讀、內文與 footer）直接寫事件、方向與條件，不用「我／我們」重複引介每一句判斷。例如寫「需求偏多，財報數字先不猜」，不寫「我看需求偏多」。
+- 這是 carousel 的載體壓縮規則，**不外溢到 Podcast 口播**。Podcast 仍依 `voice-profile-奎叔.md` 的 speech act 自然用「我」承擔判斷、成績與認錯，不把口語稿為了配合卡面改成無主詞。
+- 已發布的 EP48 `下週族群風向`（公開系列名「下週族群表態」）屬於 append-only 證據鏈，不回頭追改；這條只約束尚未發布或尚未 seal 的 current carousel。
+
+### 4.1 「下週族群表態」系列 LOCK（2026-07-03 用戶定案 · EP34 起）
+
+> 用戶：「封面標題跟 EP32 一樣，大家在 IG 看到馬上知道是下週族群預測」。三方（Claude/Codex/Qwen）合議 spec，紀錄 `.tmp/ep34-plan/cover-*.md`。公開系列名自 EP48 起統一為「下週族群表態」；歷史與內部 artifact slug 仍用 `下週族群風向`，不追改已發布證據鏈。權威範本＝`ep34/下週族群風向/下週族群風向.html`。
 
 **鎖死（每集不變）**：
 - 封面主標＝`下週<br>誰先表態？`（Noto Serif TC 900 / 140px / line-height 1.1 / letter-spacing 4px / 版位固定）。**不改字**（不換「誰接棒/誰延續」）。
-- 浮水印：封面`風向`·開獎`開獎`·矩陣`籌碼`·排行`表態`。封面 footer＝`觀念分享 · 非投資建議 · 看籌碼方向，不是買進排序`。
-- 色彩節奏：淺→淺→淺→深（排行頁獨占深色收尾）。top bar 格式`韭菜之聲 EP.NN · 下週族群風向`＋`截至 M/D · X/4`。
+- 浮水印：封面`表態`·開獎`開獎`·矩陣`籌碼`·排行`表態`。封面 footer＝`觀念分享 · 非投資建議 · 看籌碼方向，不是買進排序`。
+- 色彩節奏：淺→淺→淺→深（排行頁獨占深色收尾）。top bar 格式`韭菜之聲 EP.NN · 下週族群表態`＋`截至 M/D · X/4`。
 
 **每集變**：kicker、副標（兩行內、只橘一個關鍵短語）、EP 編號、日期。
 **kicker 半鎖公式**（Qwen）：`〔主導力量＋時間窗＋動作＋數字〕之後`（例「外資兩天倒 1,668 億之後」）。鎖：句尾`之後`＋必含一個數字＋≤14 字。不鎖主角句式（連 3 集同主角要換，防膩）。
@@ -145,7 +153,7 @@
 - ~~m-note 必帶誠實句~~（2026-07-24 用戶撤銷：自我表態句＝AI 文案病 §13.5F，誠實用開獎內容本身呈現，不用宣告）。
 - **週間下修規則**（2026-07-03 立 · 2026-07-25 依 card-first 收斂）：週三集公開改口**不覆寫原 call 的 verdict**（否則等於把週一到週三已看到的行情回灌原預測，破壞凍結）。原卡照原窗開獎，另在該列加 `下修` 註記（灰框 pill＋「週三喊 X」）呈現修正軌跡；若改口形成新方向，另開新 call、新窗口、下集起算。誠實更新照樣是內容，但不折抵原帳。
 - **排行頁組織原則**（2026-07-04 用戶定調）：排行卡回答「**下週籌碼在哪一種盤**」。用**法人買賣 × 價格 四象限**排序（軸＝外資＋投信在買/在賣 × 價漲了沒）。**不放「對上週變動」標記**（曾做 續/降層/反轉 chip 被用戶否決：meta 資訊不屬於答案欄）；跟上週的對照由開獎頁負責。
-  - **⚠️ 卡面與口播禁用「手」比喻（2026-07-18 用戶定案）**：不寫「手／手進／手退／兩隻手／法人手／先看手／手×價」，一律白話——「法人在買／在賣」「外資投信雙買／雙賣」「外資投信對做（背離）」。四象限格名＝`① 法人買＋價沒動`／`② 法人買＋價已噴`／`③ 外資投信雙賣＋股價還撐著`／`④ 外資投信對做／背離`。原因：「手」無定義會卡住聽眾（用戶原話「什麼叫先看手？手是什麼用語」）。shot.mjs 已加 `forbiddenMetaphor` gate（卡面掃到任何「手」即 render FAIL）。
+  - **⚠️ 卡面與口播禁用「手」比喻（2026-07-18 用戶定案）**：不寫「手／手進／手退／兩隻手／法人手／先看手／手×價」，一律白話——「法人在買／在賣」「外資投信雙買／雙賣」「外資投信對做（背離）」。四象限公開顯示名＝`① 法人買＋價沒動`／`② 法人買＋價已噴`／`③ 外資投信雙賣＋股價貼近大盤`／`④ 外資投信對做／背離`。原因：「手」無定義會卡住聽眾（用戶原話「什麼叫先看手？手是什麼用語」）。2026-08-23 對話稽核另確認，Q3 舊稱「股價還撐著」是 agent 提案、不是主持人逐字裁定；frozen source 可為維持 hash 留舊值，但公開卡不得再把它標成主持人原話。shot.mjs 已加 `forbiddenMetaphor` gate（卡面掃到任何「手」即 render FAIL）。
 - **⚠ 全市場籌碼掃描鐵律（2026-07-04 升級 · 因 EP32＋EP34 兩集都只掃上市、用戶抓「你們真的掃過上市上櫃所有個股嗎」）**：籌碼榜/矩陣/排行的資料底，**必須是全市場逐檔掃描，含上櫃**。
   1. **含上櫃**：TWSE **T86 只有上市**。必加 TPEx 上櫃三大法人（或 FinMind `TaiwanStockInstitutionalInvestorsBuySell` 一次涵蓋兩市場）。foot 註明「上市 N＋上櫃 N」。**只寫「T86 全市場」= 說謊，那只是全上市。**
   1A. **本週族群榜雙市場 coverage gate（2026-07-15 EP37 漏上櫃後升級）**：掃描輸出必帶 `twse_ordinary_count`／`tpex_ordinary_count`（或同義欄）、加權／櫃買同期漲跌、兩市場廣度、流動性 Top／Bottom 的 `exchange`。TPEx `dailyQuotes` raw rows 含 ETF／權證，必篩四碼普通股；10,000 多筆不是無效證據。若櫃買與加權差 ≥1pp、上櫃上漲占比 >60% 或 <40%，或上櫃股進全市場流動性 Top／Bottom 10，成品至少放一檔上櫃代表並標「櫃」。**footer 有 TPEx、候選層卻沒有上櫃檔數／代表／量化排除理由＝BLOCK。**EP37 第一版全是上市股卻掛 TPEx，正是本條反例。
@@ -159,9 +167,20 @@
 
 各格式建議左上角加一個系列 icon（放大鏡/帳本/長條圖）做一眼識別。完整 slot 表見 `.tmp/podcast-format-system/proposals.md`。
 
+### 4.2 「大小事後來呢」事件後續系列 LOCK（2026-08-24 用戶糾正）
+
+這一條承接《每週台股大小事》，工作是**事件公布後更新價格反應與主持人當下判斷**，不是預測帳，也不是把主持人放進輸贏。
+
+- 固定系列名＝`大小事後來呢`，只進 top bar／系列 pill；封面主標每期必須換成一個已驗證的具體衝突，禁止拿系列名或「事件回顧」充當大標。
+- 每頁順序＝已公布事實 → 股票或盤面實際反應 → 目前判斷 → 下一個公開檢查點。檢查點可獨立成列，也可在「目前判斷」句內直接說清楚，不硬湊第四列。公司事件優先給具名個股；總經事件若沒有可守的單一個股因果，就誠實給指數／盤面，不硬湊股票。
+- 公開用語禁 `開獎／對答案／命中／失準／勝率／說對／說錯`，也不放分數與分母。這些詞只保留給 §3／§4.1 已事前發布、已有固定評估窗與判準的 forecast loop。
+- 內頁 section tag＝`後來呢 N/M`；主判讀框 label＝`消息之後`；立場欄 label 固定為 `目前判斷`。圖卡已有品牌與作者語境，正文直接寫「需求偏多、價格分歧」這類判斷，不重複印「我現在怎麼看／我看」。這是 carousel 的呈現規則；Podcast 口播仍依 `voice-profile-奎叔.md` 自然使用「我」承擔判斷。
+- 同一張內頁的 detail 正文使用同一字級與行高；`目前判斷` 可用橘色左條標記角色，不得另外放大 label 或正文。
+- EP48 為相容既有 manifest／receipt，內部資料夾與輸出檔名暫留 legacy slug `上週大小事開獎`；這個 slug 不得出現在公開 HTML／PNG 文案，也不得被後續 agent 當成系列名稱。
+
 > ⚠️ **尺寸鐵則（不准再漏）**：**IG / 所有圖卡預設 = `1080×1080`（1:1）**。這是 canonical，技嘉/三集瑞既有卡都是 1:1。只有用戶**明確說**要 4:5 才出 `1080×1350`，長表才出 1080×1654。**做卡前先確認尺寸 = 1:1；render 後逐卡看圖確認內容沒超出卡邊界（1:1 比 4:5 矮 270px，4:5 能塞的內容 1:1 會爆版）。每卡單一概念、寧可多拆一張也不要塞爆。**（2026-06-21 教訓：做估值卡時用了 4:5 還爆版，違反此規範。）
 
-> ⚠️ **輸出歸檔鐵則（2026-06-26）**：一個圖卡**系列（carousel／多張一組）= 一個子資料夾**，放在該集 `ep<NN>/<系列名>/`（例：`ep31/主力做局/`、`ep31/投信買盤/`、`ep31/投資vs投機/`）。**不要把多系列的卡全平鋪在 `ep<NN>/` root**，否則資料夾打開超長、難找。**單張卡**（如週三族群榜）可留 root；HTML 原始檔與 md 也留 root。做完一系列就立刻歸夾。
+> ⚠️ **輸出歸檔鐵則（2026-06-26；EP48 scope ratchet 於 2026-08-22 補強）**：一個圖卡**系列（carousel／多張一組）= 一個子資料夾**，放在該集 `ep<NN>/<系列名>/`（例：`ep31/主力做局/`、`ep31/投信買盤/`、`ep31/投資vs投機/`）。**不要把多系列的卡全平鋪在 `ep<NN>/` root**，否則資料夾打開超長、難找。EP47 以前的單張卡可留 root；EP48 起任何 current 卡面 HTML／HTM／PNG／JPG 都必須進 `ep<NN>/<系列名>/`，讓 `carousel_scopes[].scope` 能具名綁定。非卡面支援文件可留 root。做完一系列就立刻歸夾。
 
 ## 4.5 設計系統契約（DESIGN LOCK · 2026-06-22 多輪確立）
 
@@ -407,7 +426,7 @@ Qwen / GLM 文案檢查：
 | ID | 規範 | 執行方式 | 等級 | 狀態 |
 |---|---|---|---|---|
 | `CARD-RHYTHM-01` | 多圖卡色彩節奏淺→…→深，前頁一律 cream、深色只准最後一張（§4.1） | EP46 起共用 `check-card-qa` 讀每張 `.card` 的 computed background 與可見四角；多張分檔時必在 `card-qa.config.json.rhythm_groups[]` 明列 `id`＋有序 `htmls[]`，真正單卡則列 `standalone_html[]`，禁止靠資料夾／檔名猜群組 | BLOCK | ✅ live · 合法／末頁同色／提早深色／跨目錄一頁一 HTML／partial group／未宣告單卡／div、pseudo、img 不透明覆蓋 mutation 驗過；真正單卡 N/A |
-| `CARD-COVER-01` | 封面大標必須點名個股（§G） | `lint-deliverable` 規則 11 · **fail-closed**：同目錄 `card-data.json` 有 `stocks[]` 就驗，除非明文 `data-subject="macro"` | BLOCK | ✅ live · mutation 驗過 |
+| `CARD-COVER-01` | 封面大標必須點名個股（§G）；`weekly_event_review` 即使是多事件卡，也必須點名一檔本期已選台股 | `lint-deliverable` 規則 11；事件後續另由 `editorial.cover.headline_subject` 綁定 selected 台灣 event、個股名／代號與 evidence claim，headline 未含該股名即 fail-closed | BLOCK | ✅ live · 合法／漏 subject／未點名個股 mutation 驗過 |
 | `CARD-COVER-02` | **封面停留命題不得只是題材分類**：current 主標、具體利害、觀眾問題與淘汰的平淡候選都要留證據（§G） | EP46 起 `check-card-process` 要求四行具名 finding；缺任一行即 FAIL。Reviewer 仍須實看 current 1080／240px，機器只驗收據完整，不假裝判斷「吸睛」 | MANUAL·收據 BLOCK | ✅ live · missing-field mutation |
 | `CARD-COPY-01` | 禁破折號 | `lint-deliverable` 規則 4 | BLOCK | ✅ live |
 | `CARD-COPY-02` | 已知「台灣人看不懂」句型（給錢看／N×／大盤自己跌…） | `lint-deliverable` 規則 10 · **白名單** | BLOCK | ✅ live · 每被抓一次加一條 |
@@ -415,13 +434,14 @@ Qwen / GLM 文案檢查：
 | `CARD-COPY-03` | AI 文案病 §13.5A 說教收束／B 框架開場／E 否定式開頭 | `lint-deliverable` 規則 10、14b、13.5E（E 用 class 錨定只驗區塊起手，句中對比否定不誤殺） | BLOCK | ✅ live · mutation 驗過 |
 | `CARD-COPY-04` | AI 文案病 §13.5C 疊格言／D 工整對仗、§13.5F 自我指涉 | **收據制**：`check-card-process` 逐項要填發現，空白 FAIL | MANUAL·收據 BLOCK | ✅ live |
 | `CARD-COPY-05` | 禁解釋製作過程（「那兩檔在另一份卡」） | **收據制**：同上 | MANUAL·收據 BLOCK | ✅ live |
+| `CARD-CARRIER-01` | 週更事件 carousel 公開卡面直接寫判斷，禁「我／我們」重複自稱；Podcast 口播不在 scope | `weekly-taiwan-watch.mjs` 依 `scope_id` 掃 cover／slot 公開欄位，profile 釘住 preview label；mutation 同時驗 weekly 兩 scope 與 Podcast 邊界 | BLOCK | ✅ live |
 | `CARD-ILLO-02` | 生歪就重生：一輪 4 張、最多 3 輪（§I 12） | **收據制**：要寫跑幾輪、留哪張，或 n/a | MANUAL·收據 BLOCK | ✅ live |
 | `CARD-PROC-01` | 動手前必 audit 既有成品，不得 invent | **收據制**：`audited[]` 必須列**真的存在的路徑**，只寫「有查」FAIL | MANUAL·收據 BLOCK | ✅ live |
 | `CARD-PROC-02` | 設計／文案定案不得 solo（鐵律 7） | **收據制**：`reviewers[]` < 2 個名字直接 FAIL | MANUAL·收據 BLOCK | ✅ live |
 | `CARD-DISCLOSURE-01` | ledger 的公開更正預設逐筆印出；卡面抑制必須具名、具日、具理由且不靜默 | `gen-weekly-scorecard`／`verify-weekly-scorecard` 讀 episode-local `correction-display-decisions.json`；無紀錄少印即 FAIL | BLOCK | ✅ live · mutation #37-#40 |
 | `CARD-COPY-06` | **卡面／字幕禁內部 token**：renderer、receipt、agent、round、程式檔名、QA 流程詞。需 token boundary 與 Unicode-aware 正規化（NFKC、去 Cf、lowercase），並掃 DOM／SVG／pseudo／alt／aria／title／caption／subtitle | 應接 `lint-deliverable` 具名清單（regression guard，非通用偵測器） | BLOCK | ⚠ **planned**（EP44 三處由人工抓到；`_v\d` 無 token 邊界會誤傷合法版本揭露，`\w` 抓不到 Unicode 變體，現行 checker 只掃 innerText） |
 | `CARD-CLAIM-01` | **卡面每個因果／結構性宣稱必須指名可驗的工具或欄位**；文字與 scanner／definition contract 不一致即 FAIL | 綁 artifact hash 的人審收據 | MANUAL·收據 | ⚠ **planned**（EP44 卡①「③④ 沒訊號就留白」是錯誤因果，regex 治不到，只能靠收據問驗證路徑） |
-| `CARD-AUD-01` | **卡組必須對得上 audience brief**：`audience_version`／`entry_state`／`named_subject`／`current_conflict`／`stock_or_financial_payoff`／`next_public_checkpoint` 六欄齊備且與卡面一致（欄位定義見 `audience-and-tone.md` §11） | EP46 起 `check-card-process` 綁 current `audience-brief.json` 與三份 canonical SHA-256；每個 scope 必 audit 四份原檔、填具體 finding，兩名 reviewer，brief 漂移即 FAIL | MANUAL·收據 BLOCK | ✅ live · positive／missing-audit／brief-drift／legacy fixture |
+| `CARD-AUD-01` | **每組卡必須對得上自己 resolved 的 audience brief**：episode 層 `audience_version`／`entry_state`，加該系列 `named_subject`／`current_conflict`／`stock_or_financial_payoff`／`next_public_checkpoint`，六欄齊備且與卡面一致（欄位定義見 `audience-and-tone.md` §11）。EP48 起每個 current 卡面系列都必須明文宣告 `audience_binding=episode|override`，不得靠漏 `planned_outputs` 或缺欄 fallback | `check-card-process` 對 declared scopes ↔ current HTML／HTM／PNG／JPG carousel 系列做 exact coverage，依 scope resolve 四欄，再綁 current `audience-brief.json` 與三份 canonical SHA-256；override 四欄逐欄非空且不得只是 episode 值的空白／標點／符號變體。每個 receipt scope 仍必 audit 四份原檔、填具體 finding並由兩名 reviewer 實審，brief 漂移即 FAIL | MANUAL·收據 BLOCK | ✅ live · positive／nonexistent-scope／missing-binding／mismatched-episode-blocked／PNG-only／normalized-copy／brief-drift／legacy fixture |
 | `CARD-STATE-01` | **發布狀態機** `DRAFT → SEALED → PUBLISHED(v1) → CORRECTED(v2…)`：DRAFT 可自由改；SEALED 發生 drift 即撤銷 seal 並要求重 render＋freeze；PUBLISHED 永久不可改，只能 append 完整 vN+1 | `verify-published-calls` 擋 frozen HTML identity 與各 PNG artifact SHA 不符；`mark-published` 蓋章前擋舊 snapshot | BLOCK（部分） | ✅ live 的是 **artifact identity**（非 source closure、非可重現性）／⚠ 實際 IG 上傳可能發生在 `mark-published` 之前，該缺口未擋 |
 | `CARD-SOURCE-01` | **source closure**：`card-data.json` 的 `generated_from` 遞迴解析到 immutable raw source，missing／stale／cycle 即 FAIL | 尚無 runner（現行 receipt 只鎖 `card-data.json` 自身） | ⚠ **planned** | EP44 實證 `card04-draft.md` 宣稱 `221b40…`、實算 `113baa…` |
 | `CARD-REPRO-01` | **deterministic rerender**：固定 Node／browser revision／字型 hash／locale／timezone、network-off，連續重畫兩次 canonical DOM 與 decoded RGBA 相同才算可重現 | 尚無 runner | ⚠ **planned**／WARN | raw PNG bytes 受壓縮與 metadata 影響，不可直接當比較基準 |
@@ -448,17 +468,26 @@ repo 已經有 §F 圖卡自檢，照樣漏。Qwen 的診斷：**checklist 在�
 
 ### Z.6 收據制：把「只能靠人」變成留得下證據的人審（2026-08-04）
 
-`tools/check-card-process.mjs`，每個系列一份收據，**綁卡 HTML 的 sha256**，HTML 一改就失效（跟 `check-visual-signoff` 同型）。
+`tools/check-card-process.mjs`，每個 artifact 資料夾一份收據；有 HTML／HTM 時綁 source SHA-256，
+PNG／JPG-only 時直接綁圖片，綁定檔一改就失效（跟 `check-visual-signoff` 同型）。
 
 **它問「做了什麼」，不問「有沒有做」**——Qwen 的診斷：checklist 在產出**之後**跑，作者已經做完所有決策，打勾只是回憶確認。
 
 反橡皮圖章三條，每條都有 mutation witness：
 - `audited[]` 必須列**真的存在的路徑**，至少一條。只寫「有查過既有 pipeline」→ FAIL
-- `reviewers[]` 至少兩個不同名字 → solo 直接 FAIL
+- `reviewers[]` 經 NFKC、去不可見字元、收斂空白與 lowercase 後至少兩個不同名字 → solo 直接 FAIL
 - 五個人審項每項都要填，**空字串 FAIL**；沒發現就明寫 `none`／`n/a`
 
-⚠ 收據**允許誠實地記錄自己沒做到**（EP42 財報開獎的 `CARD-PROC-01` 就寫著「本輪失敗過兩次」）。
-gate 驗的是「有沒有留下可查的紀錄」，不是「有沒有做得完美」——把失敗寫進去比留白有價值。
+`items[<id>]` 的新格式是 `{ "status": "pass|blocked|n_a", "note": "...", "blocker_ref"?: "..." }`。
+`pass`／`blocked`／`n_a` 都必須有非空 `note`，`blocked` 一律讓整份 receipt FAIL 並印出 note；
+`n_a` 只准用在明文允許 deterministic 圖卡不跑 AI 生圖的 `CARD-ILLO-02`，不能拿來自助豁免
+`CARD-AUD-01` 等每 scope 必審項。現存 EP42–EP47 字串型 item 維持可讀，但每個 scope 都印
+`WARN_CARD_PROCESS_LEGACY_STATUS` 與 count；總 gate 也必須保留這個 machine warning。EP48 起拒收字串，
+而 `--init` 從現在起只產 `{ "status": "blocked", "note": "" }` 的 safe-red placeholder，
+不再製造新的 legacy receipt。
+
+⚠ 收據**允許也要求誠實地記錄自己沒做到**；但未解決的失敗必須填 `status: "blocked"`，gate
+維持紅燈。`note` 留下可查紀錄，不能把「有寫失敗」誤填成 `pass`；修完並由 reviewer 重驗後才改綠。
 
 ### Z.7 已進 append-only 鎖的卡一律豁免 lint
 

@@ -1,0 +1,13 @@
+{
+  "contract_version": "selected-prefix-finalization-v1",
+  "episode": "ep48",
+  "week_start": "2026-08-17",
+  "selection_week_end": "2026-08-21",
+  "selection_slot_date": "2026-08-21",
+  "market_as_of_date": "2026-08-21",
+  "price_start": "2026-08-14",
+  "scan_sha256": "4d3cc0b50f0de9d32672d0a4a85d6929de959d4239ab82986d676bb31962449e",
+  "receipt_sha256": "4a3bf10b623c5c99485b1fa989184d057700ffcfdc92325aec5b89e90a55d58e",
+  "first_pass_sha256": "cb3a0879abd8b964d42cb4d67a0f2e8bec01e576ae7c9f9736b53a96aa6e938e",
+  "completed_at": "2026-08-23T11:01:05.094Z"
+}

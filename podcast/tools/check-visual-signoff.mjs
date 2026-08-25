@@ -20,6 +20,8 @@ import fs from 'node:fs'
 import path from 'node:path'
 import crypto from 'node:crypto'
 
+import { inspectCardOutputApplicability } from './lib/card-output-applicability.mjs'
+
 const podcastDir = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..')
 const epArg = process.argv[2]
 if (!epArg) { console.error('用法：node tools/check-visual-signoff.mjs ep42 [--sign <人>]'); process.exit(2) }
@@ -31,22 +33,26 @@ const scope = arg('--scope')
 const receiptPath = path.join(epDir, 'visual-signoff.json')
 
 const sha = (f) => crypto.createHash('sha256').update(fs.readFileSync(f)).digest('hex')
-const collectPngs = () => {
-  const out = []
-  const walk = (d, prefix) => {
-    for (const e of fs.readdirSync(d, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name))) {
-      const abs = path.join(d, e.name)
-      const rel = prefix ? `${prefix}/${e.name}` : e.name
-      if (e.isDirectory()) walk(abs, rel)
-      else if (/\.(png|jpe?g)$/i.test(e.name)) out.push({ rel, sha256: sha(abs) })
-    }
-  }
-  walk(epDir, '')
-  return out
+let population
+try {
+  population = inspectCardOutputApplicability(epDir, { receiptNames: ['visual-signoff.json'] })
+} catch (error) {
+  console.error(`REFUSE: card artifact discovery 失敗：${error.message}`)
+  process.exit(2)
 }
-
-const pngs = collectPngs()
+if (population.errors.length) {
+  for (const error of population.errors) console.error(`❌ ${error}`)
+  console.error('FAIL: 無法判定視覺簽核是否適用')
+  process.exit(1)
+}
+const pngs = population.imageFiles.map(({ rel, abs }) => ({ rel, sha256: sha(abs) }))
 if (!pngs.length) {
+  if (population.signals.length) {
+    console.error(`❌ ${epArg} 的 rendered card population 是 0，但獨立適用性證據非空：`)
+    for (const signal of population.signals) console.error(`   ${signal}`)
+    console.error('FAIL: 應存在的卡圖已缺失；空 image 集合不能自行證明「視覺簽核不適用」')
+    process.exit(1)
+  }
   console.log(`${epArg} 沒有卡圖 — 視覺簽核不適用`)
   process.exit(0)
 }
@@ -136,7 +142,11 @@ if (uncovered.length) {
   console.error(`   逐系列簽：node tools/check-visual-signoff.mjs ${epArg} --sign <你的名字> --scope <系列>`)
   fail += 1
 }
-if (removed.length) console.warn(`⚠ 簽核裡有 ${removed.length} 張圖已不存在`)
+if (removed.length) {
+  console.error(`❌ 簽核裡有 ${removed.length} 張圖已不存在：`)
+  for (const rel of removed) console.error(`   ${rel}`)
+  fail += 1
+}
 
 if (fail) { console.error(`\nFAIL: 視覺簽核不完整`); process.exit(1) }
 console.log(`✅ ${pngs.length} 張卡圖全部有具名簽核且未再變動`)

@@ -43,7 +43,7 @@ const findHtml = () => {
     for (const e of fs.readdirSync(d, { withFileTypes: true })) {
       const p = path.join(d, e.name)
       if (e.isDirectory()) walk(p)
-      else if (e.name.endsWith('.html')) out.push(p)
+      else if (/\.html?$/i.test(e.name)) out.push(p)
     }
   }
   walk(epDir)

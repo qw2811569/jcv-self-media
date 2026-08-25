@@ -1,0 +1,86 @@
+{
+  "_comment": "EP48 依 deliverables.json 角色分開驗下週族群風向、每週台股大小事與事件後續圖卡；每份都是單一 HTML 內含多卡。",
+  "schema_version": 2,
+  "scopes": {
+    "friday_carousel": {
+      "allowed_canvas": [
+        [
+          1080,
+          1080
+        ]
+      ],
+      "required_full_names": [
+        "豐泰",
+        "富喬",
+        "萬海",
+        "大聯大",
+        "強茂",
+        "楠梓電",
+        "興勤"
+      ],
+      "forbidden_words": [
+        "建議買",
+        "可以買",
+        "跟著我",
+        "進場訊號",
+        "目標價"
+      ],
+      "required_phrases": [
+        "非投資建議",
+        "下週族群表態"
+      ],
+      "check_balance": false
+    },
+    "weekly_taiwan_watch": {
+      "allowed_canvas": [
+        [
+          1080,
+          1080
+        ]
+      ],
+      "forbidden_words": [
+        "建議買",
+        "可以買",
+        "跟著我",
+        "進場訊號",
+        "目標價",
+        "明牌"
+      ],
+      "required_phrases": [
+        "每週台股大小事",
+        "非投資建議"
+      ],
+      "check_balance": false
+    },
+    "weekly_event_review": {
+      "allowed_canvas": [
+        [
+          1080,
+          1080
+        ]
+      ],
+      "forbidden_words": [
+        "建議買",
+        "可以買",
+        "跟著我",
+        "進場訊號",
+        "目標價",
+        "明牌",
+        "開獎",
+        "對答案",
+        "命中",
+        "失準",
+        "勝率",
+        "說對",
+        "說錯"
+      ],
+      "required_phrases": [
+        "大小事後來呢",
+        "非投資建議"
+      ],
+      "check_balance": false
+    }
+  },
+  "rhythm_groups": [],
+  "standalone_html": []
+}

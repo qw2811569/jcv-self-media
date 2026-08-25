@@ -43,6 +43,19 @@ function caseRoot(name, episode = 'ep46', { modernManifest = true } = {}) {
     })
   }
   mutateJson(path.join(seriesDir, 'editorial.json'), (editorial) => {
+    const directCarouselCopy = (copy) => String(copy)
+      .replaceAll('我會看', '重點看')
+      .replaceAll('我先看', '先看')
+      .replaceAll('我看的是', '重點是')
+      .replaceAll('，我才改判斷', '，才改判斷')
+    for (const slot of editorial.slots) {
+      slot.watch = directCarouselCopy(slot.watch)
+      if (slot.footer_note) slot.footer_note = directCarouselCopy(slot.footer_note)
+      for (const detail of slot.details) {
+        detail.label = directCarouselCopy(detail.label)
+        detail.text = directCarouselCopy(detail.text)
+      }
+    }
     editorial.review = {
       status: 'approved',
       reviewers: ['Reviewer A', 'Reviewer B'],
@@ -60,8 +73,8 @@ function caseRoot(name, episode = 'ep46', { modernManifest = true } = {}) {
 }
 
 const okLint = () => ({ ok: true, message: 'PASS' })
-const run = (root, episodeArg = 'ep46', slot = 'fri', lint = okLint) =>
-  checkWeeklyTaiwanWatch({ podcastDir: root, episodeArg, slot, runCardLint: lint })
+const run = (root, episodeArg = 'ep46', slot = 'fri', lint = okLint, requireApproval = true) =>
+  checkWeeklyTaiwanWatch({ podcastDir: root, episodeArg, slot, runCardLint: lint, requireApproval })
 
 function mutateJson(file, fn) {
   const value = JSON.parse(readFileSync(file, 'utf8'))
@@ -76,6 +89,32 @@ test('EP46 fri 合法一封面、四事件與四判讀 PASS', () => {
   assert.match(result.lines[0], /1\/5 封面.*2026-08-19\(Wed\) 至 2026-08-20\(Thu\)/)
   assert.match(result.lines[1], /2026-08-19\(Wed\)/)
   assert.match(result.lines[4], /2026-08-20\(Thu\).*精確時間未定/)
+})
+
+test('review gate 可驗 pending／partial 技術產物，release gate 仍擋簽核與覆蓋率', () => {
+  const root = caseRoot('review-stage')
+  const seriesDir = path.join(root, 'ep46', '每週台股大小事')
+  const feedPath = path.join(seriesDir, 'calendar-feed.json')
+  mutateJson(feedPath, (feed) => { feed.export.coverage = 'partial' })
+  const feedRaw = readFileSync(feedPath, 'utf8')
+  const feed = JSON.parse(feedRaw)
+  const calendarPath = path.join(seriesDir, 'calendar.json')
+  writeFileSync(calendarPath, serializeJson(generateWeeklyTaiwanWatchCalendar(feed, feedRaw)))
+  const calendarRaw = readFileSync(calendarPath, 'utf8')
+  mutateJson(path.join(seriesDir, 'editorial.json'), (editorial) => {
+    editorial.calendar_sha256 = hashText(calendarRaw)
+    editorial.review = { status: 'pending', reviewers: [], approved_at: null }
+  })
+  const input = loadWeeklyTaiwanWatch(seriesDir)
+  const data = buildWeeklyTaiwanWatch(input, { requireApproval: false })
+  writeFileSync(path.join(seriesDir, 'card-data.json'), serializeJson(data))
+  writeFileSync(
+    path.join(seriesDir, 'EP46-每週台股大小事.html'),
+    renderWeeklyTaiwanWatchHtml(data, { reviewStatus: 'pending' }),
+  )
+
+  assert.deepEqual(run(root, 'ep46', 'fri', okLint, false).errors, [])
+  assert.match(run(root).errors.join('\n'), /coverage 必須 configured/)
 })
 
 test('EP46 舊版 flat manifest 仍向下相容', () => {
@@ -114,8 +153,9 @@ test('wed 主動宣告壞 role 仍必須驗', () => {
   mutateJson(path.join(root, 'ep46', 'deliverables.json'), (manifest) => {
     manifest.slot = 'wed'
     delete manifest.artifacts.weekly_taiwan_watch.cards['event-3']
+    delete manifest.artifacts.weekly_taiwan_watch.cards['event-4-close']
   })
-  assert.match(run(root, 'ep46', 'wed').errors.join('\n'), /總數介於 5 至 9/)
+  assert.match(run(root, 'ep46', 'wed').errors.join('\n'), /總數介於 4 至 9/)
 })
 
 test('manifest 少 cover role 不能跳過封面', () => {

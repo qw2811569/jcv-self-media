@@ -1,0 +1,114 @@
+{
+  "schema_version": "audience-brief/v1",
+  "episode": "EP48",
+  "audience_version": "1.6",
+  "canonical_refs": [
+    {
+      "rel": "audience-and-tone.md",
+      "sha256": "20fd591598b442f78d9c61b3d0d9e031119dc8874e7c816ea496fd75434fa334"
+    },
+    {
+      "rel": "voice-profile-奎叔.md",
+      "sha256": "1bd989f778f3e5ce18c50003c9d8eb1a819d32d471921dc84d23608426194489"
+    },
+    {
+      "rel": "card-format-system.md",
+      "sha256": "6d78652816329ad1dc48fdb0d8567de388526dbe2732b12d1979cb2243548374"
+    }
+  ],
+  "primary_entry_state": "newcomer",
+  "secondary_entry_state": "loyal",
+  "planned_outputs": [
+    "podcast",
+    "shorts",
+    "carousel"
+  ],
+  "carousel_scopes": [
+    {
+      "scope": "下週族群風向",
+      "audience_binding": "override",
+      "named_subject": "下週正式 7 檔：豐泰、富喬、萬海、大聯大、強茂、楠梓電與興勤；四格分別表示籌碼已進、價格已發動、資金流出與外資投信分歧。",
+      "current_conflict": "法人在買不等於下週還能追；價格尚未反映、已大漲、資金流出與外資投信對做，是四種不同的風險狀態。",
+      "stock_or_financial_payoff": "讀者先看同一份 7 檔名單的籌碼與報酬證據，再看四格定位；區分「可繼續找機會」、「已發動別追」、「流出要避」與「分歧先看戲」，不把排名當買進順序。",
+      "next_public_checkpoint": "2026-08-28(Fri) 收盤回看這 7 檔相對大盤的價格反應；名單與評估窗不因結果回頭改寫。"
+    },
+    {
+      "scope": "每週台股大小事",
+      "audience_binding": "override",
+      "named_subject": "本週三件大事：美國七月 PCE 與第二季 GDP 二估、輝達財報法說，以及傑克森霍爾央行年會。",
+      "current_conflict": "通膨與成長同晚公布，隔天接輝達財報與央行年會；三件事分別檢查利率、AI 需求與高估值科技股。",
+      "stock_or_financial_payoff": "讀者拿到三件大事的公開時間、事前立場與價格檢查點；消息出來後，可分辨通膨、AI 需求與利率條件是否真的改變。",
+      "next_public_checkpoint": "2026-08-26(Wed) 20:30 先看 PCE 與 GDP 二估；輝達法說與央行年會原文公布後，再回看美債殖利率與高估值科技股。"
+    },
+    {
+      "scope": "上週大小事開獎",
+      "audience_binding": "override",
+      "named_subject": "奇鋐除息與後兩日走勢、奇鋐／健策／雙鴻／高力同週強弱、ADI 財報公布後股價，以及七月外銷訂單公布後的盤面分歧。",
+      "current_conflict": "奇鋐一週跌 10.79%，但同週健策漲 11.12%、雙鴻跌 4.06%、高力跌 14.84%；散熱股沒有一起漲跌。ADI 財報優於預期但股價收跌，外銷訂單創高後也不是全面買盤。",
+      "stock_or_financial_payoff": "每頁先給實際價格反應，再給可追蹤的主觀判斷；散熱頁把四檔同窗報酬放在一起，避免用奇鋐一檔代替整個族群。圖卡直接寫結論，不重複自稱「我」，也不以命中、分數或輸贏包裝。",
+      "next_public_checkpoint": "下一期接續前一週發布的《每週台股大小事》；個股續看健策能否續強，以及奇鋐與高力能否止跌。"
+    }
+  ],
+  "content_job_primary": "公開對帳",
+  "content_job_secondary": [
+    "交付判讀",
+    "留下下一步"
+  ],
+  "named_subject": "奇鋐 3017（②已發動·追高別上）與創意 3443（同格，結果相反）",
+  "current_conflict": "新觀眾看到「奇鋐一週跌 10.8%」直覺是這集看錯了；但奇鋐在卡上是被放進『追高別上』那格，跌就是警語說對。反過來創意漲 2.47%、贏大盤 3.73pp，在同一格裡是失準。命中與否跟漲跌無關，跟那一格的判準有關。",
+  "one_sentence_answer": "四象限有兩格是找機會、兩格是擋風險；擋風險那兩格的股票不漲才叫說對，所以看命中率之前要先看它被放在哪一格。",
+  "minimum_context_for_newcomer": "每週五那張四象限卡最多點名八檔，每格 0–2 檔、不補位：①每個交易日至少一方買、全週外資投信都買但價沒動（找埋伏）②法人買但價已噴（叫你別追）③法人在賣但價還撐（叫你避開）④外資投信對做（叫你看戲別下場）。點名當週五收盤是基準價，下週五收盤開獎，跟大盤報酬指數比。",
+  "evidence": [
+    {
+      "claim": "奇鋐 3017 在 2026-08-19 除息 20.88 元，還原後一週報酬 -10.79%，超額 -9.53pp；②格判準 excess <= 0 為命中",
+      "source": "ep48/research.md#奇鋐-除息還原與判定"
+    },
+    {
+      "claim": "創意 3443 一週 +2.47%、超額 +3.73pp；同為②格，判準 excess > 0 為失準",
+      "source": "ep48/research.md#創意-同格反向"
+    }
+  ],
+  "stock_or_financial_payoff": "聽眾可以拿走一個可複製的動作：看到「法人連買＋股價已經噴一段」的標的，先分清自己是要找埋伏還是在追高——這集用八個真實案例算出這個分辨值多少錢。",
+  "next_public_checkpoint": "2026-08-21(Fri) 當天依條件產生的新一批四象限，於 2026-08-28(Fri) 收盤逐檔開獎（EP50）；每格 0–2 檔，不為湊滿八檔補位。",
+  "conditional_topics": {
+    "performance": {
+      "applies": true,
+      "not_applicable_reason": null,
+      "denominator": "EP46 卡④ scored calls 共 8 檔，不排除任何一檔",
+      "basis": "個股除權息還原總報酬，扣同一期間 TAIEX 發行量加權股價報酬指數；基準日 2026-08-14(Fri) 收盤、期末 2026-08-21(Fri) 收盤",
+      "tracking_vs_holdings_boundary": "這八檔是節目點名的追蹤標的，不是主持人持倉；持倉揭露另走 holdings 線"
+    },
+    "valuation": {
+      "applies": true,
+      "not_applicable_reason": null,
+      "as_of": "2026-08-21（星期五）",
+      "method_by_subject": "大盤層採相對位置判讀：加權／櫃買一週報酬、成交值與法人流向；個股層不估目標價，只把尚未證實的降息假設視為估值倍數需打折的條件。",
+      "financial_quality_check": "不用單一「便宜／貴」結論推個股；ADI 部分另核對營收、EPS、營業利益率與次季財測，當作伺服器實體需求的品質證據。",
+      "post_snapshot_evidence": "2026-08-21（星期五）收盤後的新財報或 PCE／GDP 資料只列為下一個公開檢查點，不倒灌改寫本集截至收盤的判斷。"
+    }
+  },
+  "audience_evidence": {
+    "observed_facts": [
+      "EP46 於 2026-08-14 上架（Apple id1884511201 公開 API 回傳 releaseDate 2026-08-14）",
+      "EP46 卡④於 IG 貼出（https://www.instagram.com/p/DcGqeNGFOAy/），八檔的公開承諾只成立在卡上",
+      "八檔在 EP46 音檔逐字稿中 0 次提及（錄音當下判準未收斂，主持人略過未唸）"
+    ],
+    "inferences": [
+      "新觀眾預設「命中＝股價漲」，所以勸退格的命中會被誤讀成自我安慰",
+      "老觀眾會直接找命中率數字，需要在給數字前先給分母與判準"
+    ],
+    "unknowns": [
+      "聽眾對「超額報酬 vs 絕對報酬」的熟悉度未實測",
+      "八檔中兩檔窗內除息對聽眾理解的干擾程度未知"
+    ],
+    "forbidden_inferences": [
+      "不得說這八檔在 EP46 節目裡講過——音檔一次都沒唸",
+      "不得用命中率替判準品質背書；命中率高低不證明尺是對的",
+      "不得事後調整任一格判準來改善數字"
+    ]
+  },
+  "measurement": {
+    "hypothesis": "先解釋『勸退格』再報命中率，聽眾對 37.5% 這個數字的負面誤讀會下降",
+    "primary_metric": "留言／私訊中把『跌＝看錯』當前提的比例"
+  }
+}

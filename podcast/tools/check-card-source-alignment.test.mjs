@@ -9,17 +9,20 @@ import { spawnSync } from 'node:child_process'
 import test from 'node:test'
 
 const sourceTool = path.join(import.meta.dirname, 'check-card-source-alignment.mjs')
+const sourceHelper = path.join(import.meta.dirname, 'lib/card-output-applicability.mjs')
 const sha = (value) => createHash('sha256').update(value).digest('hex')
 
 function makeFixture(t, { badAsset = false } = {}) {
   const podcastDir = fs.mkdtempSync(path.join(os.tmpdir(), 'card-reconcile-'))
   t.after(() => fs.rmSync(podcastDir, { recursive: true, force: true }))
   const toolsDir = path.join(podcastDir, 'tools')
+  const libDir = path.join(toolsDir, 'lib')
   const epDir = path.join(podcastDir, 'ep44')
   const cardDir = path.join(epDir, 'cards')
-  fs.mkdirSync(toolsDir, { recursive: true })
+  fs.mkdirSync(libDir, { recursive: true })
   fs.mkdirSync(cardDir, { recursive: true })
   fs.copyFileSync(sourceTool, path.join(toolsDir, 'check-card-source-alignment.mjs'))
+  fs.copyFileSync(sourceHelper, path.join(libDir, 'card-output-applicability.mjs'))
 
   const html = Buffer.from('<!doctype html><html><body>published fixture</body></html>\n')
   const png = Buffer.from(
@@ -100,4 +103,63 @@ test('追認參數缺任一欄都 fail closed', (t) => {
   const result = fixture.run('--reconcile-published', '--url', 'https://example.invalid')
   assert.equal(result.status, 2, `${result.stdout}${result.stderr}`)
   assert.match(`${result.stdout}${result.stderr}`, /缺必要參數/)
+})
+
+test('正確 fixture：非空 source population record 後 verify 為綠', (t) => {
+  const fixture = makeFixture(t)
+  const recorded = fixture.run('--record')
+  assert.equal(recorded.status, 0, `${recorded.stdout}${recorded.stderr}`)
+  const verified = fixture.run()
+  assert.equal(verified.status, 0, `${verified.stdout}${verified.stderr}`)
+  assert.match(`${verified.stdout}${verified.stderr}`, /PASS: 卡圖綁定的資料源/)
+})
+
+for (const role of ['weekly_taiwan_watch', 'weekly_event_review']) {
+  test(`${role} 的 shared renderer 內容漂移必須讓 receipt 失效`, (t) => {
+    const fixture = makeFixture(t)
+    fs.writeFileSync(path.join(fixture.epDir, 'deliverables.json'), `${JSON.stringify({
+      artifacts: {
+        [role]: {
+          cards: { cover: 'cards/card.png' },
+        },
+      },
+    }, null, 2)}\n`)
+    const renderer = path.join(fixture.podcastDir, 'tools', 'lib', 'weekly-taiwan-watch-render.mjs')
+    fs.writeFileSync(renderer, 'export const rendererVersion = 1\n')
+    assert.equal(fixture.run('--record').status, 0)
+
+    fs.writeFileSync(renderer, 'export const rendererVersion = 2\n')
+    const verify = fixture.run()
+    const all = `${verify.stdout}${verify.stderr}`
+    assert.equal(verify.status, 1, all)
+    assert.match(all, /renderer 指紋變了/)
+  })
+}
+
+test('mutation：非空 cards + current/receipt source population 都是 0 時必紅', (t) => {
+  const fixture = makeFixture(t)
+  assert.equal(fixture.run('--record').status, 0)
+  const receiptPath = path.join(fixture.epDir, 'card-render-receipt.json')
+  const receipt = JSON.parse(fs.readFileSync(receiptPath, 'utf8'))
+  receipt.source_hashes = {}
+  fs.writeFileSync(receiptPath, `${JSON.stringify(receipt, null, 2)}\n`)
+  fs.unlinkSync(path.join(fixture.cardDir, 'card-data.json'))
+  fs.unlinkSync(path.join(fixture.epDir, 'published-calls.json'))
+
+  const result = fixture.run()
+  const all = `${result.stdout}${result.stderr}`
+  assert.equal(result.status, 1, all)
+  assert.match(all, /可辨識資料源是 0|source_hashes 是空/)
+})
+
+test('mutation：HTML/receipt 仍在但 rendered cards 全刪，不得退回 N/A', (t) => {
+  const fixture = makeFixture(t)
+  assert.equal(fixture.run('--record').status, 0)
+  fs.unlinkSync(path.join(fixture.cardDir, 'card.png'))
+
+  const result = fixture.run()
+  const all = `${result.stdout}${result.stderr}`
+  assert.equal(result.status, 1, all)
+  assert.match(all, /rendered card population 是 0|應存在的卡圖已缺失/)
+  assert.doesNotMatch(all, /沒有卡圖 — 資料綁定不適用/)
 })

@@ -1,0 +1,106 @@
+{
+  "schema_version": "weekly-taiwan-watch-editorial/v3",
+  "scope_id": "weekly_event_review",
+  "episode": "EP48",
+  "calendar_sha256": "26fce2d05ec8ce7229a74554f2cc7476c2dfd1975630262b37f2b1dd662b846b",
+  "authored_from": "EP46同格式；EP48逐字稿[12:01–14:17,16:03–17:23]；第4頁研究延伸：research.md:87＋calendar.json#thermal-company-classification；market-pack.json；audience-brief.json",
+  "cover": {
+    "kicker": "奇鋐、散熱四檔、ADI、外銷訂單",
+    "headline": "奇鋐除息日上漲，一週卻跌 10.79%",
+    "headline_subject": {
+      "event_id": "tw-settlement-avc-review",
+      "stock_name": "奇鋐",
+      "stock_code": "3017",
+      "evidence_claim_ids": [
+        "avc-ex-dividend-and-return"
+      ]
+    },
+    "question": "奇鋐除息日還原後 +2.66%，一週卻跌 10.79%。散熱同業走勢、ADI 財報與外銷訂單公布後，還有哪些價格反應值得追？",
+    "scope": "三件消息公布後，加看散熱同業四檔強弱",
+    "box_label": "消息後來呢",
+    "footer_left": "台灣事件 × 3",
+    "footer_right": "全球事件 × 1｜資料截至 2026-08-22(Sat)"
+  },
+  "slots": [
+    {
+      "role": "review-1",
+      "event_id": "tw-settlement-avc-review",
+      "evidence_claim_ids": ["index-futures-settlement", "avc-ex-dividend-and-return"],
+      "section": "review",
+      "box_label": "消息之後",
+      "date_label": "2026-08-19(Wed)",
+      "time_label": null,
+      "tone": "light",
+      "headline": "奇鋐除息當天是漲，跌在後兩天",
+      "watch": "奇鋐除息當天還原後 +2.66%；真正的跌勢出現在後兩天。",
+      "details": [
+        {"label": "判讀口徑", "text": "先還原股息，再排除結算與機械扣點。"},
+        {"label": "一週反應", "text": "2026-08-14(Fri) 至 2026-08-21(Fri) −10.79%，比含息大盤少 9.53 個百分點。"},
+        {"label": "目前判斷", "text": "除息不是主因，後續賣壓才值得注意。"},
+        {"label": "下一個檢查點", "text": "下週看賣壓是否延續。"}
+      ],
+      "footer_note": "大盤口徑：加權報酬指數 −1.26%"
+    },
+    {
+      "role": "review-2",
+      "event_id": "adi-fy26q3-review",
+      "evidence_claim_ids": ["results-and-guidance", "adi-price-window"],
+      "section": "review",
+      "box_label": "消息之後",
+      "date_label": "2026-08-19(Wed)",
+      "time_label": "台灣時間 19:00 財報｜22:00 法說",
+      "tone": "light",
+      "headline": "ADI 財報亮眼，股價卻收跌",
+      "watch": "財報與財測都優於預期，ADI 公布當天仍跌 0.89%。",
+      "details": [
+        {"label": "需求線索", "text": "資料中心需求年增逾一倍，這是財測之外要續追的訊號。"},
+        {"label": "隔日反應", "text": "2026-08-20(Thu) 再跌 0.81%。"},
+        {"label": "目前判斷", "text": "需求強，股價卻沒買單；先看下一季營收能不能跟上。"}
+      ]
+    },
+    {
+      "role": "review-3",
+      "event_id": "thermal-peers-window-review",
+      "evidence_claim_ids": ["thermal-peer-window-returns", "thermal-company-classification"],
+      "section": "review",
+      "box_label": "消息之後",
+      "date_label": "2026-08-21(Fri)",
+      "time_label": null,
+      "tone": "light",
+      "headline": "散熱股走兩邊：健策漲 11.12%、高力跌 14.84%",
+      "watch": "同一週，這四檔散熱股只有健策上漲；高力跌幅最大。",
+      "details": [
+        {"label": "其他兩檔", "text": "雙鴻 −4.06%、奇鋐 −10.79%。"},
+        {"label": "目前判斷", "text": "這四檔走勢已分化，不能用奇鋐一檔代表整個族群。"},
+        {"label": "下一個檢查點", "text": "看健策能否續強，奇鋐與高力能否止跌。"}
+      ],
+      "footer_note": "期間均為還原總報酬；上市、上櫃只比絕對報酬"
+    },
+    {
+      "role": "review-4-close",
+      "event_id": "tw-july-export-orders-review",
+      "evidence_claim_ids": ["july-orders", "market-index-window"],
+      "section": "review",
+      "box_label": "消息之後",
+      "date_label": "2026-08-20(Thu)",
+      "time_label": null,
+      "tone": "dark",
+      "headline": "訂單創高，別把 61.9% 外推",
+      "watch": "隔天大型股與中小型股走兩邊。",
+      "details": [
+        {"label": "盤面反應", "text": "2026-08-21(Fri) 加權 +0.65%、櫃買 −0.69%。"},
+        {"label": "產業拆解", "text": "資訊通信 +89.5%、電子產品 +71.7%、機械 +31.3%。"},
+        {"label": "目前判斷", "text": "需求強，買盤卻不夠全面；下一期續強，才算行情延續。"}
+      ],
+      "footer_note": "好消息已公布，下一題是市場是否提前反映"
+    }
+  ],
+  "review": {
+    "status": "approved",
+    "reviewers": [
+      "Claude CLI 2.1.241（R8.1 散熱證據／carrier／1080＋240px）",
+      "Codex（R8 受眾／來源綁定／current visual）"
+    ],
+    "approved_at": "2026-08-24T22:56:22+08:00"
+  }
+}

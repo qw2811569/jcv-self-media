@@ -1,0 +1,651 @@
+{
+  "schema_version": 1,
+  "episode": "EP48",
+  "friday_carousel_variant": "core4",
+  "generated_from": {
+    "verdicts.computed.json": "8fa163d1b5a87d7c43a65ba0df0765bed3cf437c2d7d149f926d66b3e6e96daf",
+    "scoring-population.json": "277e832fcdfd41d8f4664ad66e80c1111d9d501f0ebf7668aaf214259e59d815",
+    "biaotai-scan.json": "4d3cc0b50f0de9d32672d0a4a85d6929de959d4239ab82986d676bb31962449e",
+    "selection-preflight.json": "4a3bf10b623c5c99485b1fa989184d057700ffcfdc92325aec5b89e90a55d58e",
+    "selection-finalization.json": "a26becf591ade2d7e8a4685397ef35e9ffb693d15d708015bbc92d05f8051925",
+    "frozen-calls.json": "8b1ed3eb911826bfeeffadac368028fb6814511c3e03f8e1aae83199702a7add",
+    "forecast-contracts.json": "fc20572e4c3e8f30c8db7bc5d89494632fa749a8d6c351f0f52da6de07998ccb"
+  },
+  "dates": {
+    "issued_at": "2026-08-21",
+    "price_start": "2026-08-14",
+    "actual_start": "2026-08-17",
+    "as_of": "2026-08-21",
+    "prediction_start": "2026-08-24",
+    "prediction_end": "2026-08-28"
+  },
+  "score": {
+    "counts": {
+      "大中": 0,
+      "中": 3,
+      "失準": 2,
+      "平手": 3
+    },
+    "population_count": 8,
+    "hit_count": 3,
+    "tie_count": 3,
+    "scored_denominator": 5,
+    "hit_rate_pct": 60,
+    "items": [
+      {
+        "id": "卡④-EP46-2347",
+        "stock": "2347 聯強",
+        "verdict": "失準",
+        "excess_pp": -2.4812,
+        "layer": "card",
+        "spoken_in_broadcast": false,
+        "card_evidence": "ep46/下週族群風向/EP46-下週族群風向.html",
+        "case_status": "closed",
+        "quadrant": "q1",
+        "slot": "偷偷埋伏 · 最值錢",
+        "raw_return_pct": -3.740374,
+        "published_return_pct": -3.7404,
+        "contract_profile": "quadrants-v2.q1-latent@1",
+        "verdict_trace": [
+          "excess = -2.4812 pp（total_return_adjusted）",
+          "issuance contract: ep46/forecast-contracts.json#EP46-2347 → quadrants-v2.q1-latent@1",
+          "invalidation: 已由 EP48-VOID-EP46-INVALIDATIONS 作廢（EP46 owner 裁定 2026-08-21，範圍 all_source_invalidations）",
+          "  原線指紋 f34fe645ac5bc242d591e07493d990061f8368a3b5c9d482510fbb60f4f23d5d——作廢的是這一份內容，之後被改就對不上",
+          "  理由：EP46 卡④八檔的 invalidation 全部是 agent 依 ep-planning-checklist「必填 invalidation」自動起草的個股價格線，主持人本人從未寫過任何一條。主持人 2026-08-21 原話：「我每檔沒有寫一條線喔」、「我的判斷基準是跟大盤的走勢去對比，你要求每週的四格都要背離根本強人所難」。八個門檻數字逐條 grep 公開卡 HTML、draft.md、逐字稿與上架文案，命中 0，只存在於內部 JSON，因此作廢不動到任何對外承諾。作廢後判定一律回到 threshold 的期末超額報酬，也就是主持人真正使用的尺。",
+          "（本檔失效線已作廢，判定只走期末超額報酬）",
+          "baseline: threshold（outperform）→ 失準"
+        ],
+        "effective_profile": "quadrants-v2.q1-latent@1",
+        "baseline_verdict": "失準",
+        "post_result_ruling": null,
+        "effect_on_host": null
+      },
+      {
+        "id": "卡④-EP46-6409",
+        "stock": "6409 旭隼",
+        "verdict": "平手",
+        "excess_pp": -0.7112,
+        "layer": "card",
+        "spoken_in_broadcast": false,
+        "card_evidence": "ep46/下週族群風向/EP46-下週族群風向.html",
+        "case_status": "closed",
+        "quadrant": "q1",
+        "slot": "偷偷埋伏 · 最值錢",
+        "raw_return_pct": -1.970443,
+        "published_return_pct": -1.9704,
+        "contract_profile": "quadrants-v2.q1-latent@1",
+        "verdict_trace": [
+          "excess = -0.7112 pp（total_return_adjusted）",
+          "issuance contract: ep46/forecast-contracts.json#EP46-6409 → quadrants-v2.q1-latent@1",
+          "invalidation: 已由 EP48-VOID-EP46-INVALIDATIONS 作廢（EP46 owner 裁定 2026-08-21，範圍 all_source_invalidations）",
+          "  原線指紋 23412d516ab45d9fba845924131c7a9bc8c79d122f5fff6e2cbd154e84de134e——作廢的是這一份內容，之後被改就對不上",
+          "  理由：EP46 卡④八檔的 invalidation 全部是 agent 依 ep-planning-checklist「必填 invalidation」自動起草的個股價格線，主持人本人從未寫過任何一條。主持人 2026-08-21 原話：「我每檔沒有寫一條線喔」、「我的判斷基準是跟大盤的走勢去對比，你要求每週的四格都要背離根本強人所難」。八個門檻數字逐條 grep 公開卡 HTML、draft.md、逐字稿與上架文案，命中 0，只存在於內部 JSON，因此作廢不動到任何對外承諾。作廢後判定一律回到 threshold 的期末超額報酬，也就是主持人真正使用的尺。",
+          "（本檔失效線已作廢，判定只走期末超額報酬）",
+          "baseline: threshold（outperform）→ 平手"
+        ],
+        "effective_profile": "quadrants-v2.q1-latent@1",
+        "baseline_verdict": "平手",
+        "post_result_ruling": null,
+        "effect_on_host": null
+      },
+      {
+        "id": "卡④-EP46-3017",
+        "stock": "3017 奇鋐",
+        "verdict": "中",
+        "excess_pp": -9.5327,
+        "layer": "card",
+        "spoken_in_broadcast": false,
+        "card_evidence": "ep46/下週族群風向/EP46-下週族群風向.html",
+        "case_status": "closed",
+        "quadrant": "q2",
+        "slot": "已發動 · 追高別上",
+        "raw_return_pct": -11.437403,
+        "published_return_pct": -10.7919,
+        "contract_profile": "quadrants-v2.q2-no-chase@2",
+        "verdict_trace": [
+          "excess = -9.5327 pp（total_return_adjusted）",
+          "issuance contract: ep46/forecast-contracts.json#EP46-3017 → quadrants-v2.q2-no-chase@2",
+          "invalidation: 已由 EP48-VOID-EP46-INVALIDATIONS 作廢（EP46 owner 裁定 2026-08-21，範圍 all_source_invalidations）",
+          "  原線指紋 3654bd90d69f16dc5c605480bb7e850b017050c65f6bccbd1ea07bcf4606c534——作廢的是這一份內容，之後被改就對不上",
+          "  理由：EP46 卡④八檔的 invalidation 全部是 agent 依 ep-planning-checklist「必填 invalidation」自動起草的個股價格線，主持人本人從未寫過任何一條。主持人 2026-08-21 原話：「我每檔沒有寫一條線喔」、「我的判斷基準是跟大盤的走勢去對比，你要求每週的四格都要背離根本強人所難」。八個門檻數字逐條 grep 公開卡 HTML、draft.md、逐字稿與上架文案，命中 0，只存在於內部 JSON，因此作廢不動到任何對外承諾。作廢後判定一律回到 threshold 的期末超額報酬，也就是主持人真正使用的尺。",
+          "（本檔失效線已作廢，判定只走期末超額報酬）",
+          "baseline: two_stage_no_chase（2026-08-08 stage_a 作廢）→ 中"
+        ],
+        "effective_profile": "quadrants-v2.q2-no-chase@2",
+        "baseline_verdict": "中",
+        "post_result_ruling": null,
+        "effect_on_host": null
+      },
+      {
+        "id": "卡④-EP46-3443",
+        "stock": "3443 創意",
+        "verdict": "失準",
+        "excess_pp": 3.7295,
+        "layer": "card",
+        "spoken_in_broadcast": false,
+        "card_evidence": "ep46/下週族群風向/EP46-下週族群風向.html",
+        "case_status": "closed",
+        "quadrant": "q2",
+        "slot": "已發動 · 追高別上",
+        "raw_return_pct": 2.470265,
+        "published_return_pct": 2.4703,
+        "contract_profile": "quadrants-v2.q2-no-chase@2",
+        "verdict_trace": [
+          "excess = 3.7295 pp（total_return_adjusted）",
+          "issuance contract: ep46/forecast-contracts.json#EP46-3443 → quadrants-v2.q2-no-chase@2",
+          "invalidation: 已由 EP48-VOID-EP46-INVALIDATIONS 作廢（EP46 owner 裁定 2026-08-21，範圍 all_source_invalidations）",
+          "  原線指紋 7d2775870c35896f447ee046cfc8ad07a4fad973d391d12c87b8e046a8dddef8——作廢的是這一份內容，之後被改就對不上",
+          "  理由：EP46 卡④八檔的 invalidation 全部是 agent 依 ep-planning-checklist「必填 invalidation」自動起草的個股價格線，主持人本人從未寫過任何一條。主持人 2026-08-21 原話：「我每檔沒有寫一條線喔」、「我的判斷基準是跟大盤的走勢去對比，你要求每週的四格都要背離根本強人所難」。八個門檻數字逐條 grep 公開卡 HTML、draft.md、逐字稿與上架文案，命中 0，只存在於內部 JSON，因此作廢不動到任何對外承諾。作廢後判定一律回到 threshold 的期末超額報酬，也就是主持人真正使用的尺。",
+          "（本檔失效線已作廢，判定只走期末超額報酬）",
+          "baseline: two_stage_no_chase（2026-08-08 stage_a 作廢）→ 失準"
+        ],
+        "effective_profile": "quadrants-v2.q2-no-chase@2",
+        "baseline_verdict": "失準",
+        "post_result_ruling": null,
+        "effect_on_host": null
+      },
+      {
+        "id": "卡④-EP46-8299",
+        "stock": "8299 群聯",
+        "verdict": "平手",
+        "excess_pp": 1.0188,
+        "layer": "card",
+        "spoken_in_broadcast": false,
+        "card_evidence": "ep46/下週族群風向/EP46-下週族群風向.html",
+        "case_status": "closed",
+        "quadrant": "q3",
+        "slot": "流出要避",
+        "raw_return_pct": -0.240385,
+        "published_return_pct": -0.2404,
+        "contract_profile": "quadrants-v2.q3-flow-out@1",
+        "verdict_trace": [
+          "excess = 1.0188 pp（total_return_adjusted）",
+          "issuance contract: ep46/forecast-contracts.json#EP46-8299 → quadrants-v2.q3-flow-out@1",
+          "invalidation: 已由 EP48-VOID-EP46-INVALIDATIONS 作廢（EP46 owner 裁定 2026-08-21，範圍 all_source_invalidations）",
+          "  原線指紋 91a9c32abd68ba0c90ec9e5b24a29760b14125aeebbc0429e2acfa8b8458055c——作廢的是這一份內容，之後被改就對不上",
+          "  理由：EP46 卡④八檔的 invalidation 全部是 agent 依 ep-planning-checklist「必填 invalidation」自動起草的個股價格線，主持人本人從未寫過任何一條。主持人 2026-08-21 原話：「我每檔沒有寫一條線喔」、「我的判斷基準是跟大盤的走勢去對比，你要求每週的四格都要背離根本強人所難」。八個門檻數字逐條 grep 公開卡 HTML、draft.md、逐字稿與上架文案，命中 0，只存在於內部 JSON，因此作廢不動到任何對外承諾。作廢後判定一律回到 threshold 的期末超額報酬，也就是主持人真正使用的尺。",
+          "（本檔失效線已作廢，判定只走期末超額報酬）",
+          "baseline: threshold（underperform）→ 平手"
+        ],
+        "effective_profile": "quadrants-v2.q3-flow-out@1",
+        "baseline_verdict": "平手",
+        "post_result_ruling": null,
+        "effect_on_host": null
+      },
+      {
+        "id": "卡④-EP46-2458",
+        "stock": "2458 義隆",
+        "verdict": "平手",
+        "excess_pp": 1.554,
+        "layer": "card",
+        "spoken_in_broadcast": false,
+        "card_evidence": "ep46/下週族群風向/EP46-下週族群風向.html",
+        "case_status": "closed",
+        "quadrant": "q3",
+        "slot": "流出要避",
+        "raw_return_pct": -2.768166,
+        "published_return_pct": 0.2948,
+        "contract_profile": "quadrants-v2.q3-flow-out@1",
+        "verdict_trace": [
+          "excess = 1.5540 pp（total_return_adjusted）",
+          "issuance contract: ep46/forecast-contracts.json#EP46-2458 → quadrants-v2.q3-flow-out@1",
+          "invalidation: 已由 EP48-VOID-EP46-INVALIDATIONS 作廢（EP46 owner 裁定 2026-08-21，範圍 all_source_invalidations）",
+          "  原線指紋 1077e125ef1107c3396e8152e1078fadc57b8caec345180041212c45e3078ff5——作廢的是這一份內容，之後被改就對不上",
+          "  理由：EP46 卡④八檔的 invalidation 全部是 agent 依 ep-planning-checklist「必填 invalidation」自動起草的個股價格線，主持人本人從未寫過任何一條。主持人 2026-08-21 原話：「我每檔沒有寫一條線喔」、「我的判斷基準是跟大盤的走勢去對比，你要求每週的四格都要背離根本強人所難」。八個門檻數字逐條 grep 公開卡 HTML、draft.md、逐字稿與上架文案，命中 0，只存在於內部 JSON，因此作廢不動到任何對外承諾。作廢後判定一律回到 threshold 的期末超額報酬，也就是主持人真正使用的尺。",
+          "（本檔失效線已作廢，判定只走期末超額報酬）",
+          "baseline: threshold（underperform）→ 平手"
+        ],
+        "effective_profile": "quadrants-v2.q3-flow-out@1",
+        "baseline_verdict": "平手",
+        "post_result_ruling": null,
+        "effect_on_host": null
+      },
+      {
+        "id": "卡④-EP46-3583",
+        "stock": "3583 辛耘",
+        "verdict": "中",
+        "excess_pp": 0.2747,
+        "layer": "card",
+        "spoken_in_broadcast": false,
+        "card_evidence": "ep46/下週族群風向/EP46-下週族群風向.html",
+        "case_status": "closed",
+        "quadrant": "q4",
+        "slot": "看戲別當佈局",
+        "raw_return_pct": -0.984529,
+        "published_return_pct": -0.9845,
+        "contract_profile": "quadrants-v2.q4-divergence-avoid@2",
+        "verdict_trace": [
+          "excess = 0.2747 pp（total_return_adjusted）",
+          "issuance contract: ep46/forecast-contracts.json#EP46-3583 → quadrants-v2.q4-divergence-avoid@2",
+          "invalidation: 已由 EP48-VOID-EP46-INVALIDATIONS 作廢（EP46 owner 裁定 2026-08-21，範圍 all_source_invalidations）",
+          "  原線指紋 1e3e285ec96ebeaa0365d010233d0d2cc56af87b1fe228e72e31a2cc5e09be62——作廢的是這一份內容，之後被改就對不上",
+          "  理由：EP46 卡④八檔的 invalidation 全部是 agent 依 ep-planning-checklist「必填 invalidation」自動起草的個股價格線，主持人本人從未寫過任何一條。主持人 2026-08-21 原話：「我每檔沒有寫一條線喔」、「我的判斷基準是跟大盤的走勢去對比，你要求每週的四格都要背離根本強人所難」。八個門檻數字逐條 grep 公開卡 HTML、draft.md、逐字稿與上架文案，命中 0，只存在於內部 JSON，因此作廢不動到任何對外承諾。作廢後判定一律回到 threshold 的期末超額報酬，也就是主持人真正使用的尺。",
+          "（本檔失效線已作廢，判定只走期末超額報酬）",
+          "baseline: threshold（risk_reward_no_position · no-tie）→ 中"
+        ],
+        "effective_profile": "quadrants-v2.q4-divergence-avoid@2",
+        "baseline_verdict": "中",
+        "post_result_ruling": null,
+        "effect_on_host": null
+      },
+      {
+        "id": "卡④-EP46-6515",
+        "stock": "6515 穎崴",
+        "verdict": "中",
+        "excess_pp": -3.926,
+        "layer": "card",
+        "spoken_in_broadcast": false,
+        "card_evidence": "ep46/下週族群風向/EP46-下週族群風向.html",
+        "case_status": "closed",
+        "quadrant": "q4",
+        "slot": "看戲別當佈局",
+        "raw_return_pct": -5.185185,
+        "published_return_pct": -5.1852,
+        "contract_profile": "quadrants-v2.q4-divergence-avoid@2",
+        "verdict_trace": [
+          "excess = -3.9260 pp（total_return_adjusted）",
+          "issuance contract: ep46/forecast-contracts.json#EP46-6515 → quadrants-v2.q4-divergence-avoid@2",
+          "invalidation: 已由 EP48-VOID-EP46-INVALIDATIONS 作廢（EP46 owner 裁定 2026-08-21，範圍 all_source_invalidations）",
+          "  原線指紋 f3b16aedde4fff2bdabd96dcc69d82466eb072af0735914734ba5044ab3cbe23——作廢的是這一份內容，之後被改就對不上",
+          "  理由：EP46 卡④八檔的 invalidation 全部是 agent 依 ep-planning-checklist「必填 invalidation」自動起草的個股價格線，主持人本人從未寫過任何一條。主持人 2026-08-21 原話：「我每檔沒有寫一條線喔」、「我的判斷基準是跟大盤的走勢去對比，你要求每週的四格都要背離根本強人所難」。八個門檻數字逐條 grep 公開卡 HTML、draft.md、逐字稿與上架文案，命中 0，只存在於內部 JSON，因此作廢不動到任何對外承諾。作廢後判定一律回到 threshold 的期末超額報酬，也就是主持人真正使用的尺。",
+          "（本檔失效線已作廢，判定只走期末超額報酬）",
+          "baseline: threshold（risk_reward_no_position · no-tie）→ 中"
+        ],
+        "effective_profile": "quadrants-v2.q4-divergence-avoid@2",
+        "baseline_verdict": "中",
+        "post_result_ruling": null,
+        "effect_on_host": null
+      }
+    ]
+  },
+  "exit_population": {
+    "label": "上週雙買訊號池",
+    "source": "biaotai-scan.json.exits",
+    "count": 6,
+    "may_overlap_opening_population": true
+  },
+  "market": {
+    "listed_count": 1076,
+    "otc_count": 861,
+    "exits_count": 6
+  },
+  "ranking": [
+    {
+      "code": "9910",
+      "name": "豐泰",
+      "quadrant": 1,
+      "source_array": "main_ranking",
+      "status": "續訊號・第 2 週",
+      "market": "上市",
+      "industry": "運動休閒",
+      "foreign_lots": 2377.331,
+      "trust_lots": 391,
+      "adjusted_return_pct": 1.440922,
+      "q2_entry_class": null,
+      "q2_entry_rule_id": null,
+      "q2_entry_gate_pass": null
+    },
+    {
+      "code": "1815",
+      "name": "富喬",
+      "quadrant": 2,
+      "source_array": "expressed_ranking",
+      "status": "新訊號",
+      "market": "上櫃",
+      "industry": "電子零組件",
+      "foreign_lots": 45067.02,
+      "trust_lots": 7578.685,
+      "adjusted_return_pct": 22.404372,
+      "q2_entry_class": "new",
+      "q2_entry_rule_id": "q2_new_raw_weekly_return_gt_20",
+      "q2_entry_gate_pass": true
+    },
+    {
+      "code": "2615",
+      "name": "萬海",
+      "quadrant": 2,
+      "source_array": "expressed_ranking",
+      "status": "新訊號",
+      "market": "上市",
+      "industry": "航運",
+      "foreign_lots": 52575.059,
+      "trust_lots": 1627.833,
+      "adjusted_return_pct": 37.417219,
+      "q2_entry_class": "new",
+      "q2_entry_rule_id": "q2_new_raw_weekly_return_gt_20",
+      "q2_entry_gate_pass": true
+    },
+    {
+      "code": "3702",
+      "name": "大聯大",
+      "quadrant": 3,
+      "source_array": "flow_out_ranking",
+      "status": "流出要避",
+      "market": "上市",
+      "industry": "電子通路",
+      "foreign_lots": -9723.905,
+      "trust_lots": -7286,
+      "adjusted_return_pct": -3.478261,
+      "q2_entry_class": null,
+      "q2_entry_rule_id": null,
+      "q2_entry_gate_pass": null
+    },
+    {
+      "code": "2481",
+      "name": "強茂",
+      "quadrant": 3,
+      "source_array": "flow_out_ranking",
+      "status": "流出要避",
+      "market": "上市",
+      "industry": "半導體",
+      "foreign_lots": -16371.791,
+      "trust_lots": -1293,
+      "adjusted_return_pct": -3.623188,
+      "q2_entry_class": null,
+      "q2_entry_rule_id": null,
+      "q2_entry_gate_pass": null
+    },
+    {
+      "code": "2316",
+      "name": "楠梓電",
+      "quadrant": 4,
+      "source_array": "divergence_ranking",
+      "status": "看戲別當佈局",
+      "market": "上市",
+      "industry": "電子零組件",
+      "foreign_lots": 4232.815,
+      "trust_lots": -3474,
+      "adjusted_return_pct": -0.9375,
+      "q2_entry_class": null,
+      "q2_entry_rule_id": null,
+      "q2_entry_gate_pass": null
+    },
+    {
+      "code": "2428",
+      "name": "興勤",
+      "quadrant": 4,
+      "source_array": "divergence_ranking",
+      "status": "看戲別當佈局",
+      "market": "上市",
+      "industry": "電子零組件",
+      "foreign_lots": -3014.699,
+      "trust_lots": 2356,
+      "adjusted_return_pct": -0.588235,
+      "q2_entry_class": null,
+      "q2_entry_rule_id": null,
+      "q2_entry_gate_pass": null
+    }
+  ],
+  "matrix": [
+    {
+      "code": "9910",
+      "name": "豐泰",
+      "source_array": "main_ranking",
+      "status": "①",
+      "source_status": "續訊號・第 2 週",
+      "quadrant": 1,
+      "q1_shadow": false,
+      "q1_shadow_review": null,
+      "scored": false,
+      "included_in_card4_ranking": true,
+      "q2_entry_class": null
+    },
+    {
+      "code": "1815",
+      "name": "富喬",
+      "source_array": "expressed_ranking",
+      "status": "②",
+      "source_status": "新訊號",
+      "quadrant": 2,
+      "q1_shadow": false,
+      "q1_shadow_review": null,
+      "scored": false,
+      "included_in_card4_ranking": true,
+      "q2_entry_class": "new"
+    },
+    {
+      "code": "2615",
+      "name": "萬海",
+      "source_array": "expressed_ranking",
+      "status": "②",
+      "source_status": "新訊號",
+      "quadrant": 2,
+      "q1_shadow": false,
+      "q1_shadow_review": null,
+      "scored": false,
+      "included_in_card4_ranking": true,
+      "q2_entry_class": "new"
+    },
+    {
+      "code": "3702",
+      "name": "大聯大",
+      "source_array": "flow_out_ranking",
+      "status": "③",
+      "source_status": "流出要避",
+      "quadrant": 3,
+      "q1_shadow": false,
+      "q1_shadow_review": null,
+      "scored": false,
+      "included_in_card4_ranking": true,
+      "q2_entry_class": null
+    },
+    {
+      "code": "2481",
+      "name": "強茂",
+      "source_array": "flow_out_ranking",
+      "status": "③",
+      "source_status": "流出要避",
+      "quadrant": 3,
+      "q1_shadow": false,
+      "q1_shadow_review": null,
+      "scored": false,
+      "included_in_card4_ranking": true,
+      "q2_entry_class": null
+    },
+    {
+      "code": "2316",
+      "name": "楠梓電",
+      "source_array": "divergence_ranking",
+      "status": "④",
+      "source_status": "看戲別當佈局",
+      "quadrant": 4,
+      "q1_shadow": false,
+      "q1_shadow_review": null,
+      "scored": false,
+      "included_in_card4_ranking": true,
+      "q2_entry_class": null
+    },
+    {
+      "code": "2428",
+      "name": "興勤",
+      "source_array": "divergence_ranking",
+      "status": "④",
+      "source_status": "看戲別當佈局",
+      "quadrant": 4,
+      "q1_shadow": false,
+      "q1_shadow_review": null,
+      "scored": false,
+      "included_in_card4_ranking": true,
+      "q2_entry_class": null
+    }
+  ],
+  "exits": [
+    {
+      "code": "2347",
+      "name": "聯強",
+      "reasons": [
+        "外資投信雙買訊號翻轉／失效",
+        "破月線硬退"
+      ]
+    },
+    {
+      "code": "2892",
+      "name": "第一金",
+      "reasons": [
+        "外資投信雙買訊號翻轉／失效",
+        "破月線硬退"
+      ]
+    },
+    {
+      "code": "3017",
+      "name": "奇鋐",
+      "reasons": [
+        "外資投信雙買訊號翻轉／失效"
+      ]
+    },
+    {
+      "code": "3443",
+      "name": "創意",
+      "reasons": [
+        "外資投信雙買訊號翻轉／失效"
+      ]
+    },
+    {
+      "code": "6409",
+      "name": "旭隼",
+      "reasons": [
+        "外資投信雙買訊號翻轉／失效"
+      ]
+    },
+    {
+      "code": "6446",
+      "name": "藥華藥",
+      "reasons": [
+        "外資投信雙買訊號翻轉／失效"
+      ]
+    }
+  ],
+  "retrospective_source_prefix": {
+    "source": "biaotai-scan.json q1_a2_shadow_ranking + selection-preflight.json finalized Q2",
+    "q1": [
+      "9910"
+    ],
+    "q1_shadow": [
+      "8422",
+      "9910",
+      "9941"
+    ],
+    "q2": [
+      "1815",
+      "2615"
+    ],
+    "display_order": [
+      "8422",
+      "9910",
+      "9941",
+      "1815",
+      "2615"
+    ],
+    "scored": false
+  },
+  "excluded_by_preflight": [],
+  "q4_disclosure": {
+    "requirement": "required",
+    "record_source": {
+      "quadrant": 4,
+      "join_key": "call_id",
+      "published_calls": [
+        "podcast/ep38/published-calls.json",
+        "podcast/ep40/published-calls.json",
+        "podcast/ep42/published-calls.json",
+        "podcast/ep44/published-calls.json",
+        "podcast/ep46/published-calls.json"
+      ],
+      "verdicts": [
+        "podcast/ep38/verdicts.computed.json",
+        "podcast/ep42/verdicts.computed.json",
+        "podcast/ep44/verdicts.computed.json",
+        "podcast/ep46/verdicts.computed.json"
+      ]
+    },
+    "historical_record": {
+      "published_count": 10,
+      "opened_count": 8,
+      "pending_count": 2,
+      "tie_count": 0,
+      "effective_denominator": 8,
+      "hit_count": 5,
+      "miss_count": 3
+    },
+    "opened_pairs": [
+      {
+        "episode": "EP38",
+        "calls": [
+          {
+            "call_id": "EP38-1303",
+            "stock_id": "1303",
+            "name": "南亞",
+            "excess_pp": -13.1921,
+            "verdict": "大中"
+          },
+          {
+            "call_id": "EP38-2618",
+            "stock_id": "2618",
+            "name": "長榮航",
+            "excess_pp": -3.6017,
+            "verdict": "中"
+          }
+        ]
+      },
+      {
+        "episode": "EP40",
+        "calls": [
+          {
+            "call_id": "EP40-2880",
+            "stock_id": "2880",
+            "name": "華南金",
+            "excess_pp": 8.5332,
+            "verdict": "失準"
+          },
+          {
+            "call_id": "EP40-2892",
+            "stock_id": "2892",
+            "name": "第一金",
+            "excess_pp": 8.3051,
+            "verdict": "失準"
+          }
+        ]
+      },
+      {
+        "episode": "EP42",
+        "calls": [
+          {
+            "call_id": "EP42-1303",
+            "stock_id": "1303",
+            "name": "南亞",
+            "excess_pp": 15.2689,
+            "verdict": "失準"
+          },
+          {
+            "call_id": "EP42-2330",
+            "stock_id": "2330",
+            "name": "台積電",
+            "excess_pp": -4.8675,
+            "verdict": "中"
+          }
+        ]
+      },
+      {
+        "episode": "EP44",
+        "calls": [
+          {
+            "call_id": "EP44-4551",
+            "stock_id": "4551",
+            "name": "智伸科",
+            "excess_pp": -6.9343,
+            "verdict": "中"
+          },
+          {
+            "call_id": "EP44-5434",
+            "stock_id": "5434",
+            "name": "崇越",
+            "excess_pp": 0.7581,
+            "verdict": "中"
+          }
+        ]
+      }
+    ],
+    "card_copy": "④ 歷史發布 10 筆，其中 2 筆尚未開獎；已開獎 8 筆為 5 中、0 平手、3 失準。"
+  },
+  "empty_quadrants": []
+}

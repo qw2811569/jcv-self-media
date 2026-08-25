@@ -26,6 +26,12 @@ import {
   scanVoice05Candidates,
   voice05ReviewPayloadSha256,
 } from './lib/voice-05-contract.mjs'
+import {
+  RECORDING_ADAPTATION_CHAIN_SCHEMA,
+  recordingAdaptationReviewSubjectSha256,
+  recordingAdaptationReceiptSha256,
+  recordingTargetSetSha256,
+} from './lib/recording-adaptation-chain.mjs'
 
 const toolsDir = path.dirname(fileURLToPath(import.meta.url))
 const cli = path.join(toolsDir, 'check-audience-tone.mjs')
@@ -45,12 +51,13 @@ function fixture(t, episode = 46) {
   fs.writeFileSync(path.join(podcastDir, 'voice-profile-奎叔.md'), '# Voice\n')
   fs.writeFileSync(path.join(podcastDir, 'card-format-system.md'), '# Card\n')
   fs.writeFileSync(path.join(episodeDir, 'research.md'), '# fact\n緯創資料來源\n')
+  fs.writeFileSync(path.join(episodeDir, 'rundown.md'), '# rundown\n錄音流程\n')
   fs.writeFileSync(path.join(episodeDir, 'draft.md'), '緯創這一季毛利有沒有跟上？本集直接看財報。\n')
   fs.writeFileSync(path.join(episodeDir, 'title-and-description.md'), '緯創這一季留下多少獲利？\n')
   fs.writeFileSync(path.join(episodeDir, `${epName}-逐字稿.md`), '緯創這一季毛利有沒有跟上？本集直接看財報。\n')
   const audioPath = path.join(episodeDir, `${episodeName}-final.mp3`)
   fs.writeFileSync(audioPath, 'fixture audio bytes\n')
-  const targets = ['draft.md', 'title-and-description.md'].map((rel) => ({
+  const targets = ['draft.md', 'title-and-description.md', 'rundown.md', 'research.md'].map((rel) => ({
     kind: 'text',
     rel,
     sha256: sha256File(path.join(episodeDir, rel)),
@@ -116,6 +123,17 @@ function validBrief(podcastDir, episode = 46) {
       hypothesis: 'H2：先補最低背景可降低理解成本。',
       primary_metric: '每千 reach 的名單脈絡相關留言數。',
     },
+  }
+}
+
+function validCarouselOverride(scope = '每週台股大小事') {
+  return {
+    scope,
+    audience_binding: 'override',
+    named_subject: '上週四件已發生事件與對應個股',
+    current_conflict: '好消息陸續出現，相關個股卻沒有一起漲。',
+    stock_or_financial_payoff: '把事件逐一接回公司營收、獲利與實際價格反應。',
+    next_public_checkpoint: '2026-08-28(Fri) 收盤逐檔回看。',
   }
 }
 
@@ -208,6 +226,193 @@ function replaceBoundArtifact(episodeDir, rel, text) {
   fs.writeFileSync(bindingPath, `${JSON.stringify(binding, null, 2)}\n`)
 }
 
+function adaptedBindingFixture(t) {
+  const { podcastDir, episodeDir } = fixture(t, 46)
+  const scope = 'event-cards'
+  const scopeDir = path.join(episodeDir, scope)
+  fs.mkdirSync(scopeDir)
+  const htmlRel = `${scope}/cards.html`
+  const pngRel = `${scope}/card-01.png`
+  const unadaptedRel = 'unadapted-card.png'
+  fs.writeFileSync(path.join(episodeDir, htmlRel), '<main>錄音當時圖卡</main>\n')
+  fs.writeFileSync(path.join(episodeDir, pngRel), 'old png bytes\n')
+  fs.writeFileSync(path.join(episodeDir, unadaptedRel), 'unadapted png bytes\n')
+
+  const bindingPath = path.join(episodeDir, 'recording-binding.json')
+  const binding = JSON.parse(fs.readFileSync(bindingPath, 'utf8'))
+  const makeTarget = (rel, kind) => ({
+    kind,
+    rel,
+    sha256: sha256File(path.join(episodeDir, rel)),
+    bytes: fs.statSync(path.join(episodeDir, rel)).size,
+  })
+  binding.targets.push(
+    makeTarget(htmlRel, 'card_html'),
+    makeTarget(pngRel, 'card_image'),
+    makeTarget(unadaptedRel, 'card_image'),
+  )
+  const oldTargets = binding.targets
+    .filter((target) => target.rel.startsWith(`${scope}/`))
+    .map((target) => structuredClone(target))
+
+  fs.writeFileSync(path.join(episodeDir, htmlRel), '<main>錄後圖卡載體轉譯</main>\n')
+  fs.writeFileSync(
+    path.join(episodeDir, 'ep46-逐字稿.md'),
+    '[00:01] 緯創這一季毛利有沒有跟上？本集直接看財報。\n[00:04] 這是錄音原始口播。\n',
+  )
+  fs.writeFileSync(
+    path.join(episodeDir, 'adaptation-review.md'),
+    '# 錄後圖卡載體轉譯 review\nREVIEWER: Claude\nREVIEWER: Codex\nDECISION: PASS\n已核對 current cards、逐字稿與 canonical。\n',
+  )
+  const reviewPath = path.join(episodeDir, 'adaptation-review.md')
+  const transcriptPath = path.join(episodeDir, 'ep46-逐字稿.md')
+  const canonicalPath = path.join(podcastDir, 'card-format-system.md')
+  const rootAdaptation = {
+    scope,
+    accepted_at: '2026-08-24 12:00:00',
+    claim_mode: 'semantic_adaptation_not_verbatim',
+    reason: '錄後依圖卡載體重寫，保留錄音當時稿件與卡片歷史。',
+    old_targets: oldTargets,
+    current_targets: [
+      makeTarget(htmlRel, 'card_html'),
+      makeTarget(pngRel, 'card_image'),
+    ],
+    review_evidence: {
+      rel: 'adaptation-review.md',
+      sha256: sha256File(reviewPath),
+      bytes: fs.statSync(reviewPath).size,
+    },
+    transcript: {
+      rel: 'ep46-逐字稿.md',
+      sha256: sha256File(transcriptPath),
+      bytes: fs.statSync(transcriptPath).size,
+      anchors: [{ raw: '00:01-00:04', start_seconds: 1, end_seconds: 4 }],
+    },
+    canonical_card_format: {
+      rel: 'card-format-system.md',
+      sha256: sha256File(canonicalPath),
+      bytes: fs.statSync(canonicalPath).size,
+    },
+    reviewers: ['Claude', 'Codex'],
+  }
+  binding.post_record_adaptations = [rootAdaptation]
+  binding.post_record_adaptation_chain_schema = RECORDING_ADAPTATION_CHAIN_SCHEMA
+  binding.post_record_adaptation_chain_roots = [{
+    scope,
+    root_receipt_sha256: recordingAdaptationReceiptSha256(rootAdaptation),
+  }]
+  binding.post_record_adaptation_chain_heads = [{
+    scope,
+    head_receipt_sha256: recordingAdaptationReceiptSha256(rootAdaptation),
+  }]
+  fs.writeFileSync(bindingPath, `${JSON.stringify(binding, null, 2)}\n`)
+
+  const brief = validBrief(podcastDir, 46)
+  brief.planned_outputs.push('carousel')
+  fs.writeFileSync(path.join(episodeDir, 'audience-brief.json'), `${JSON.stringify(brief, null, 2)}\n`)
+  const signoff = validSignoff(brief, episodeDir)
+  for (const check of signoff.checks) {
+    if (check.id.startsWith('VIS-')) {
+      check.anchors = [{ rel: htmlRel, quote: '錄後圖卡載體轉譯' }]
+    }
+  }
+  const signoffPath = path.join(episodeDir, 'audience-tone-signoff.json')
+  fs.writeFileSync(signoffPath, `${JSON.stringify(signoff, null, 2)}\n`)
+  const run = () => spawnSync(
+    process.execPath,
+    [cli, 'ep46', '--phase', 'handoff', '--podcast-dir', podcastDir],
+    { encoding: 'utf8' },
+  )
+  return {
+    podcastDir,
+    episodeDir,
+    bindingPath,
+    signoffPath,
+    scope,
+    htmlRel,
+    pngRel,
+    unadaptedRel,
+    reviewPath,
+    transcriptPath,
+    canonicalPath,
+    run,
+  }
+}
+
+function appendAdaptationRevision(adapted) {
+  const reviewV2Path = path.join(adapted.episodeDir, 'adaptation-review-v2.md')
+  fs.writeFileSync(
+    path.join(adapted.episodeDir, adapted.htmlRel),
+    '<main>第二次錄後圖卡載體轉譯</main>\n',
+  )
+  const binding = JSON.parse(fs.readFileSync(adapted.bindingPath, 'utf8'))
+  const previous = binding.post_record_adaptations.at(-1)
+  const makeTarget = (rel, kind) => ({
+    kind,
+    rel,
+    sha256: sha256File(path.join(adapted.episodeDir, rel)),
+    bytes: fs.statSync(path.join(adapted.episodeDir, rel)).size,
+  })
+  const currentTargets = [
+    makeTarget(adapted.htmlRel, 'card_html'),
+    makeTarget(adapted.pngRel, 'card_image'),
+  ]
+  const reviewSubjectSha256 = recordingAdaptationReviewSubjectSha256({
+    scope: adapted.scope,
+    revision: 2,
+    currentTargets,
+    canonicalCardFormat: previous.canonical_card_format,
+    transcript: previous.transcript,
+  })
+  fs.writeFileSync(reviewV2Path, [
+    `ADAPTATION_SCOPE: ${adapted.scope}`,
+    'ADAPTATION_REVISION: 2',
+    `CURRENT_TARGETS_SHA256: ${recordingTargetSetSha256(currentTargets)}`,
+    `CANONICAL_CARD_FORMAT_SHA256: ${previous.canonical_card_format.sha256}`,
+    `TRANSCRIPT_SHA256: ${previous.transcript.sha256}`,
+    `REVIEW_SUBJECT_SHA256: ${reviewSubjectSha256}`,
+    'DECISION: PASS',
+    'REVIEWER: Claude',
+    'REVIEWER: Codex',
+    '兩名 reviewer 已核對 current cards、逐字稿與 canonical。',
+    '',
+  ].join('\n'))
+  const revision = {
+    scope: adapted.scope,
+    accepted_at: '2026-08-24 13:00:00',
+    claim_mode: 'semantic_adaptation_not_verbatim',
+    reason: '同一 scope 再依 current 圖卡載體更新，保留前一筆 receipt。',
+    old_targets: structuredClone(previous.old_targets),
+    current_targets: currentTargets,
+    review_evidence: {
+      rel: path.basename(reviewV2Path),
+      sha256: sha256File(reviewV2Path),
+      bytes: fs.statSync(reviewV2Path).size,
+    },
+    transcript: structuredClone(previous.transcript),
+    canonical_card_format: structuredClone(previous.canonical_card_format),
+    reviewers: ['Claude', 'Codex'],
+    revision: 2,
+    supersedes_receipt_sha256: recordingAdaptationReceiptSha256(previous),
+  }
+  binding.post_record_adaptations.push(revision)
+  binding.post_record_adaptation_chain_heads = [{
+    scope: adapted.scope,
+    head_receipt_sha256: recordingAdaptationReceiptSha256(revision),
+  }]
+  fs.writeFileSync(adapted.bindingPath, `${JSON.stringify(binding, null, 2)}\n`)
+
+  const brief = JSON.parse(fs.readFileSync(path.join(adapted.episodeDir, 'audience-brief.json'), 'utf8'))
+  const signoff = validSignoff(brief, adapted.episodeDir)
+  for (const check of signoff.checks) {
+    if (check.id.startsWith('VIS-')) {
+      check.anchors = [{ rel: adapted.htmlRel, quote: '第二次錄後圖卡載體轉譯' }]
+    }
+  }
+  fs.writeFileSync(adapted.signoffPath, `${JSON.stringify(signoff, null, 2)}\n`)
+  return { reviewV2Path }
+}
+
 function initVoice05Fixture(t, { draftText = null } = {}) {
   const { podcastDir, episodeDir } = fixture(t, 47)
   if (draftText !== null) replaceBoundArtifact(episodeDir, 'draft.md', draftText)
@@ -294,6 +499,67 @@ test('brief 正常通過；placeholder、unknown key 與 canonical drift 都會�
   assert.match(
     validateAudienceBrief(brief, { expectedEpisode: 46, podcastDir }).errors.join('\n'),
     /canonical_refs.*指紋不一致/,
+  )
+})
+
+test('EP48 carousel_scopes 是 closed discriminated union；每系列須明文 inherit 或真正 override', (t) => {
+  const { podcastDir } = fixture(t, 48)
+  const brief = validBrief(podcastDir, 48)
+  brief.planned_outputs.push('carousel')
+  brief.carousel_scopes = [
+    { scope: '下週族群風向', audience_binding: 'episode' },
+    validCarouselOverride(),
+  ]
+  assert.equal(validateAudienceBrief(brief, { expectedEpisode: 48, podcastDir }).ok, true)
+
+  const missing = structuredClone(brief)
+  delete missing.carousel_scopes
+  assert.match(
+    validateAudienceBrief(missing, { expectedEpisode: 48, podcastDir }).errors.join('\n'),
+    /planned_outputs 含 carousel 時必須填 carousel_scopes/,
+  )
+
+  const inheritWithEscapeHatch = structuredClone(brief)
+  inheritWithEscapeHatch.carousel_scopes[0].named_subject = '偷偷多塞欄位'
+  assert.match(
+    validateAudienceBrief(inheritWithEscapeHatch, { expectedEpisode: 48, podcastDir }).errors.join('\n'),
+    /carousel_scopes\[0\] 欄位必須精確等於 audience_binding\/scope/,
+  )
+
+  const overrideWithUnknownKey = structuredClone(brief)
+  overrideWithUnknownKey.carousel_scopes[1]._waive = true
+  assert.match(
+    validateAudienceBrief(overrideWithUnknownKey, { expectedEpisode: 48, podcastDir }).errors.join('\n'),
+    /carousel_scopes\[1\] 欄位必須精確等於/,
+  )
+
+  for (const field of [
+    'named_subject',
+    'current_conflict',
+    'stock_or_financial_payoff',
+    'next_public_checkpoint',
+  ]) {
+    const copied = structuredClone(brief)
+    copied.carousel_scopes[1][field] = `  ${brief[field]}！！ `
+    assert.match(
+      validateAudienceBrief(copied, { expectedEpisode: 48, podcastDir }).errors.join('\n'),
+      new RegExp(`carousel_scopes\\[1\\]\\.${field}.*沒有 override 必要`),
+      field,
+    )
+  }
+
+  const punctuationOnly = structuredClone(brief)
+  punctuationOnly.carousel_scopes[1].named_subject = '！！'
+  assert.match(
+    validateAudienceBrief(punctuationOnly, { expectedEpisode: 48, podcastDir }).errors.join('\n'),
+    /named_subject 正規化後沒有實質文字/,
+  )
+
+  const duplicate = structuredClone(brief)
+  duplicate.carousel_scopes[1].scope = '下週族群風向'
+  assert.match(
+    validateAudienceBrief(duplicate, { expectedEpisode: 48, podcastDir }).errors.join('\n'),
+    /scope 重複/,
   )
 })
 
@@ -518,6 +784,405 @@ test('recording binding 必須指向本集存在且 SHA 未漂移的音檔', (t)
   )
 })
 
+test('handoff 接受 bind-recording 已封存的 current card adaptation，不再拿 baseline card 誤判 drift', (t) => {
+  const adapted = adaptedBindingFixture(t)
+  const result = adapted.run()
+  const all = `${result.stdout}${result.stderr}`
+
+  assert.equal(result.status, 0, all)
+  assert.match(all, /PASS: EP46 audience\/tone receipt integrity/)
+  assert.doesNotMatch(all, /recording-binding\.targets\[\d+\] 內容已漂移/)
+})
+
+test('handoff 接受 same-scope append revision chain，只拿 latest 驗 current cards/canonical', (t) => {
+  const adapted = adaptedBindingFixture(t)
+  const before = JSON.parse(fs.readFileSync(adapted.bindingPath, 'utf8'))
+  const rootReceipt = structuredClone(before.post_record_adaptations[0])
+  appendAdaptationRevision(adapted)
+
+  const after = JSON.parse(fs.readFileSync(adapted.bindingPath, 'utf8'))
+  assert.deepEqual(after.post_record_adaptations[0], rootReceipt)
+  assert.equal(after.post_record_adaptations[1].revision, 2)
+  assert.equal(
+    after.post_record_adaptations[1].supersedes_receipt_sha256,
+    recordingAdaptationReceiptSha256(rootReceipt),
+  )
+  const result = adapted.run()
+  const all = `${result.stdout}${result.stderr}`
+  assert.equal(result.status, 0, all)
+  assert.doesNotMatch(all, /post_record_adaptations\[0\]\.current_targets.*漂移/)
+})
+
+test('handoff revision chain 對斷鏈、舊 receipt 竄改、latest card/canonical 漂移 fail closed', async (t) => {
+  await t.test('斷鏈', (t) => {
+    const adapted = adaptedBindingFixture(t)
+    appendAdaptationRevision(adapted)
+    const binding = JSON.parse(fs.readFileSync(adapted.bindingPath, 'utf8'))
+    binding.post_record_adaptations[1].supersedes_receipt_sha256 = '0'.repeat(64)
+    fs.writeFileSync(adapted.bindingPath, `${JSON.stringify(binding, null, 2)}\n`)
+    const result = adapted.run()
+    assert.equal(result.status, 1, `${result.stdout}${result.stderr}`)
+    assert.match(`${result.stdout}${result.stderr}`, /supersedes_receipt_sha256.*不一致|revision chain.*斷裂/)
+  })
+
+  await t.test('舊 receipt 竄改', (t) => {
+    const adapted = adaptedBindingFixture(t)
+    appendAdaptationRevision(adapted)
+    const binding = JSON.parse(fs.readFileSync(adapted.bindingPath, 'utf8'))
+    binding.post_record_adaptations[0].reason += ' tampered'
+    fs.writeFileSync(adapted.bindingPath, `${JSON.stringify(binding, null, 2)}\n`)
+    const result = adapted.run()
+    assert.equal(result.status, 1, `${result.stdout}${result.stderr}`)
+    assert.match(`${result.stdout}${result.stderr}`, /supersedes_receipt_sha256.*不一致|revision chain.*斷裂/)
+  })
+
+  await t.test('latest receipt 竄改由 chain head anchor 擋住', (t) => {
+    const adapted = adaptedBindingFixture(t)
+    appendAdaptationRevision(adapted)
+    const binding = JSON.parse(fs.readFileSync(adapted.bindingPath, 'utf8'))
+    binding.post_record_adaptations[1].reason += ' tampered latest receipt'
+    fs.writeFileSync(adapted.bindingPath, `${JSON.stringify(binding, null, 2)}\n`)
+    const result = adapted.run()
+    assert.equal(result.status, 1, `${result.stdout}${result.stderr}`)
+    assert.match(`${result.stdout}${result.stderr}`, /chain head|head.*anchor|head ledger/)
+  })
+
+  await t.test('chain schema 存在時刪 root ledger，不得降級成 legacy', (t) => {
+    const adapted = adaptedBindingFixture(t)
+    const binding = JSON.parse(fs.readFileSync(adapted.bindingPath, 'utf8'))
+    delete binding.post_record_adaptation_chain_roots
+    binding.post_record_adaptations[0].reason += ' tampered after root ledger deletion'
+    fs.writeFileSync(adapted.bindingPath, `${JSON.stringify(binding, null, 2)}\n`)
+    const result = adapted.run()
+    assert.equal(result.status, 1, `${result.stdout}${result.stderr}`)
+    assert.match(`${result.stdout}${result.stderr}`, /root ledger|chain schema/)
+  })
+
+  await t.test('latest current card 漂移', (t) => {
+    const adapted = adaptedBindingFixture(t)
+    appendAdaptationRevision(adapted)
+    fs.appendFileSync(path.join(adapted.episodeDir, adapted.htmlRel), '<!-- latest drift -->\n')
+    const result = adapted.run()
+    assert.equal(result.status, 1, `${result.stdout}${result.stderr}`)
+    assert.match(`${result.stdout}${result.stderr}`, /post_record_adaptations\[1\]\.current_targets.*漂移|精確涵蓋 current scope cards/s)
+  })
+
+  await t.test('latest canonical 漂移', (t) => {
+    const adapted = adaptedBindingFixture(t)
+    appendAdaptationRevision(adapted)
+    fs.appendFileSync(adapted.canonicalPath, 'latest policy drift\n')
+    const briefPath = path.join(adapted.episodeDir, 'audience-brief.json')
+    const brief = JSON.parse(fs.readFileSync(briefPath, 'utf8'))
+    brief.canonical_refs = currentCanonicalRefs(adapted.podcastDir)
+    fs.writeFileSync(briefPath, `${JSON.stringify(brief, null, 2)}\n`)
+    const signoff = validSignoff(brief, adapted.episodeDir)
+    for (const check of signoff.checks) {
+      if (check.id.startsWith('VIS-')) {
+        check.anchors = [{ rel: adapted.htmlRel, quote: '第二次錄後圖卡載體轉譯' }]
+      }
+    }
+    fs.writeFileSync(adapted.signoffPath, `${JSON.stringify(signoff, null, 2)}\n`)
+    const result = adapted.run()
+    assert.equal(result.status, 1, `${result.stdout}${result.stderr}`)
+    assert.match(`${result.stdout}${result.stderr}`, /post_record_adaptations\[1\]\.canonical_card_format.*漂移/)
+  })
+
+  await t.test('刪 r1 並把 r2 偽裝 root，root ledger 仍 fail closed', (t) => {
+    const adapted = adaptedBindingFixture(t)
+    appendAdaptationRevision(adapted)
+    const binding = JSON.parse(fs.readFileSync(adapted.bindingPath, 'utf8'))
+    const fakeRoot = structuredClone(binding.post_record_adaptations[1])
+    delete fakeRoot.revision
+    delete fakeRoot.supersedes_receipt_sha256
+    const fakeReviewPath = path.join(adapted.episodeDir, 'adaptation-review-fake-root.md')
+    const currentTargetsHash = recordingTargetSetSha256(fakeRoot.current_targets)
+    const reviewSubjectSha256 = recordingAdaptationReviewSubjectSha256({
+      scope: adapted.scope,
+      revision: 1,
+      currentTargets: fakeRoot.current_targets,
+      canonicalCardFormat: fakeRoot.canonical_card_format,
+      transcript: fakeRoot.transcript,
+    })
+    fs.writeFileSync(fakeReviewPath, [
+      `ADAPTATION_SCOPE: ${adapted.scope}`,
+      'ADAPTATION_REVISION: 1',
+      `CURRENT_TARGETS_SHA256: ${currentTargetsHash}`,
+      `CANONICAL_CARD_FORMAT_SHA256: ${fakeRoot.canonical_card_format.sha256}`,
+      `TRANSCRIPT_SHA256: ${fakeRoot.transcript.sha256}`,
+      `REVIEW_SUBJECT_SHA256: ${reviewSubjectSha256}`,
+      'DECISION: PASS',
+      'REVIEWER: Claude',
+      'REVIEWER: Codex',
+      '',
+    ].join('\n'))
+    fakeRoot.review_evidence = {
+      rel: path.basename(fakeReviewPath),
+      sha256: sha256File(fakeReviewPath),
+      bytes: fs.statSync(fakeReviewPath).size,
+    }
+    binding.post_record_adaptations = [fakeRoot]
+    fs.writeFileSync(adapted.bindingPath, `${JSON.stringify(binding, null, 2)}\n`)
+    const result = adapted.run()
+    assert.equal(result.status, 1, `${result.stdout}${result.stderr}`)
+    assert.match(`${result.stdout}${result.stderr}`, /chain root anchor 不一致|root ledger/)
+  })
+})
+
+test('handoff 的 recording adaptation review evidence 再漂移必須 fail closed', (t) => {
+  const adapted = adaptedBindingFixture(t)
+  fs.appendFileSync(adapted.reviewPath, 'tampered after receipt\n')
+
+  const result = adapted.run()
+  const all = `${result.stdout}${result.stderr}`
+  assert.equal(result.status, 1, all)
+  assert.match(all, /post_record_adaptations\[0\]\.review_evidence.*漂移/)
+})
+
+test('handoff 的 recording adaptation transcript 再漂移必須 fail closed', (t) => {
+  const adapted = adaptedBindingFixture(t)
+  fs.appendFileSync(adapted.transcriptPath, 'tampered transcript\n')
+
+  const result = adapted.run()
+  const all = `${result.stdout}${result.stderr}`
+  assert.equal(result.status, 1, all)
+  assert.match(all, /post_record_adaptations\[0\]\.transcript.*漂移/)
+})
+
+test('handoff 的 recording adaptation canonical card format 再漂移必須 fail closed', (t) => {
+  const adapted = adaptedBindingFixture(t)
+  const binding = JSON.parse(fs.readFileSync(adapted.bindingPath, 'utf8'))
+  binding.post_record_adaptations[0].canonical_card_format.sha256 = '0'.repeat(64)
+  fs.writeFileSync(adapted.bindingPath, `${JSON.stringify(binding, null, 2)}\n`)
+
+  const result = adapted.run()
+  const all = `${result.stdout}${result.stderr}`
+  assert.equal(result.status, 1, all)
+  assert.match(all, /post_record_adaptations\[0\]\.canonical_card_format.*漂移/)
+})
+
+test('handoff 的 recording adaptation current card 再漂移必須 fail closed', (t) => {
+  const adapted = adaptedBindingFixture(t)
+  fs.appendFileSync(path.join(adapted.episodeDir, adapted.htmlRel), '<!-- current drift -->\n')
+
+  const result = adapted.run()
+  const all = `${result.stdout}${result.stderr}`
+  assert.equal(result.status, 1, all)
+  assert.match(all, /post_record_adaptations\[0\]\.current_targets\[0\] current card 已漂移/)
+})
+
+test('handoff 的 recording adaptation scope 新增未列入 current_targets 的 card 必須紅', (t) => {
+  const adapted = adaptedBindingFixture(t)
+  fs.writeFileSync(path.join(adapted.episodeDir, adapted.scope, 'unbound-card.png'), 'unbound card\n')
+
+  const result = adapted.run()
+  const all = `${result.stdout}${result.stderr}`
+  assert.equal(result.status, 1, all)
+  assert.match(all, /post_record_adaptations\[0\]\.current_targets 必須精確涵蓋 current scope cards/)
+})
+
+test('recording adaptation 不得放行未適配 card 或 draft 漂移', async (t) => {
+  await t.test('未適配 card', (t) => {
+    const adapted = adaptedBindingFixture(t)
+    fs.appendFileSync(path.join(adapted.episodeDir, adapted.unadaptedRel), 'unadapted drift\n')
+    const result = adapted.run()
+    const all = `${result.stdout}${result.stderr}`
+    assert.equal(result.status, 1, all)
+    assert.match(all, /recording-binding\.targets\[6\] 內容已漂移：unadapted-card\.png/)
+  })
+
+  await t.test('draft', (t) => {
+    const adapted = adaptedBindingFixture(t)
+    fs.appendFileSync(path.join(adapted.episodeDir, 'draft.md'), 'draft drift\n')
+    const result = adapted.run()
+    const all = `${result.stdout}${result.stderr}`
+    assert.equal(result.status, 1, all)
+    assert.match(all, /recording-binding\.targets\[0\] 內容已漂移：draft\.md/)
+  })
+
+  await t.test('adaptation scope 外新增、未綁定的 card', (t) => {
+    const adapted = adaptedBindingFixture(t)
+    fs.writeFileSync(path.join(adapted.episodeDir, 'late-unadapted.webp'), 'late unadapted card\n')
+    const result = adapted.run()
+    const all = `${result.stdout}${result.stderr}`
+    assert.equal(result.status, 1, all)
+    assert.match(all, /綁定後新增.*late-unadapted\.webp|current target.*未綁定/s)
+  })
+
+  await t.test('從 binding.targets 偷刪 research 也會被 current target 全集抓到', (t) => {
+    const adapted = adaptedBindingFixture(t)
+    const binding = JSON.parse(fs.readFileSync(adapted.bindingPath, 'utf8'))
+    binding.targets = binding.targets.filter((target) => target.rel !== 'research.md')
+    fs.writeFileSync(adapted.bindingPath, `${JSON.stringify(binding, null, 2)}\n`)
+    const result = adapted.run()
+    const all = `${result.stdout}${result.stderr}`
+    assert.equal(result.status, 1, all)
+    assert.match(all, /綁定後新增.*research\.md/s)
+  })
+})
+
+test('recording adaptation transcript anchor 的 raw 與秒數必須一致且落在 current transcript', (t) => {
+  const adapted = adaptedBindingFixture(t)
+  const binding = JSON.parse(fs.readFileSync(adapted.bindingPath, 'utf8'))
+  binding.post_record_adaptations[0].transcript.anchors[0].start_seconds = 2
+  fs.writeFileSync(adapted.bindingPath, `${JSON.stringify(binding, null, 2)}\n`)
+
+  const result = adapted.run()
+  const all = `${result.stdout}${result.stderr}`
+  assert.equal(result.status, 1, all)
+  assert.match(all, /transcript\.anchors\[0\].*raw.*秒數不一致/)
+})
+
+test('recording adaptation 必須有兩名不同 reviewer，且 review evidence 要能對上名字', async (t) => {
+  await t.test('只有一名 reviewer', (t) => {
+    const adapted = adaptedBindingFixture(t)
+    const binding = JSON.parse(fs.readFileSync(adapted.bindingPath, 'utf8'))
+    binding.post_record_adaptations[0].reviewers = ['Codex']
+    fs.writeFileSync(adapted.bindingPath, `${JSON.stringify(binding, null, 2)}\n`)
+    const result = adapted.run()
+    assert.equal(result.status, 1, `${result.stdout}${result.stderr}`)
+    assert.match(`${result.stdout}${result.stderr}`, /reviewers 至少兩名不同 reviewer/)
+  })
+
+  await t.test('evidence 沒有 reviewer 名字', (t) => {
+    const adapted = adaptedBindingFixture(t)
+    fs.writeFileSync(adapted.reviewPath, '# review\n只有未具名結論。\n')
+    const binding = JSON.parse(fs.readFileSync(adapted.bindingPath, 'utf8'))
+    binding.post_record_adaptations[0].review_evidence.sha256 = sha256File(adapted.reviewPath)
+    binding.post_record_adaptations[0].review_evidence.bytes = fs.statSync(adapted.reviewPath).size
+    fs.writeFileSync(adapted.bindingPath, `${JSON.stringify(binding, null, 2)}\n`)
+    const result = adapted.run()
+    assert.equal(result.status, 1, `${result.stdout}${result.stderr}`)
+    assert.match(`${result.stdout}${result.stderr}`, /review_evidence.*未包含 exact reviewer identity/)
+  })
+
+  await t.test('reviewer 名字前綴不得共用同一次 evidence mention', (t) => {
+    const adapted = adaptedBindingFixture(t)
+    fs.writeFileSync(adapted.reviewPath, '# Codex Pro review\nPASS\n')
+    const binding = JSON.parse(fs.readFileSync(adapted.bindingPath, 'utf8'))
+    binding.post_record_adaptations[0].reviewers = ['Codex', 'Codex Pro']
+    binding.post_record_adaptations[0].review_evidence.sha256 = sha256File(adapted.reviewPath)
+    binding.post_record_adaptations[0].review_evidence.bytes = fs.statSync(adapted.reviewPath).size
+    fs.writeFileSync(adapted.bindingPath, `${JSON.stringify(binding, null, 2)}\n`)
+    const result = adapted.run()
+    assert.equal(result.status, 1, `${result.stdout}${result.stderr}`)
+    assert.match(`${result.stdout}${result.stderr}`, /review_evidence.*未包含 exact reviewer identity：Codex|REVIEWER markers.*精確等於/)
+  })
+
+  await t.test('同一個 Codex Pro 出現兩次仍不能冒充 Codex', (t) => {
+    const adapted = adaptedBindingFixture(t)
+    fs.writeFileSync(adapted.reviewPath, '# Codex Pro review\n## Codex Pro recheck\n')
+    const binding = JSON.parse(fs.readFileSync(adapted.bindingPath, 'utf8'))
+    const root = binding.post_record_adaptations[0]
+    root.reviewers = ['Codex', 'Codex Pro']
+    root.review_evidence.sha256 = sha256File(adapted.reviewPath)
+    root.review_evidence.bytes = fs.statSync(adapted.reviewPath).size
+    binding.post_record_adaptation_chain_roots[0].root_receipt_sha256 = recordingAdaptationReceiptSha256(root)
+    fs.writeFileSync(adapted.bindingPath, `${JSON.stringify(binding, null, 2)}\n`)
+    const result = adapted.run()
+    assert.equal(result.status, 1, `${result.stdout}${result.stderr}`)
+    assert.match(`${result.stdout}${result.stderr}`, /未包含 exact reviewer identity：Codex/)
+  })
+
+  await t.test('NFKC alias 不得算兩名 adaptation reviewer', (t) => {
+    const adapted = adaptedBindingFixture(t)
+    const binding = JSON.parse(fs.readFileSync(adapted.bindingPath, 'utf8'))
+    const root = binding.post_record_adaptations[0]
+    root.reviewers = ['Codex', 'Ｃｏｄｅｘ']
+    binding.post_record_adaptation_chain_roots[0].root_receipt_sha256 = recordingAdaptationReceiptSha256(root)
+    fs.writeFileSync(adapted.bindingPath, `${JSON.stringify(binding, null, 2)}\n`)
+    const result = adapted.run()
+    assert.equal(result.status, 1, `${result.stdout}${result.stderr}`)
+    assert.match(`${result.stdout}${result.stderr}`, /reviewers 至少兩名不同 reviewer/)
+  })
+})
+
+test('recording adaptation transcript anchor 必須與 current transcript 的實際 cue 相交', (t) => {
+  const adapted = adaptedBindingFixture(t)
+  fs.writeFileSync(
+    adapted.transcriptPath,
+    '[00:01] 開頭 cue\n[30:00] 結尾 cue\n',
+  )
+  const binding = JSON.parse(fs.readFileSync(adapted.bindingPath, 'utf8'))
+  binding.post_record_adaptations[0].transcript.sha256 = sha256File(adapted.transcriptPath)
+  binding.post_record_adaptations[0].transcript.bytes = fs.statSync(adapted.transcriptPath).size
+  binding.post_record_adaptations[0].transcript.anchors = [{
+    raw: '10:00-20:00',
+    start_seconds: 600,
+    end_seconds: 1200,
+  }]
+  fs.writeFileSync(adapted.bindingPath, `${JSON.stringify(binding, null, 2)}\n`)
+
+  const result = adapted.run()
+  const all = `${result.stdout}${result.stderr}`
+  assert.equal(result.status, 1, all)
+  assert.match(all, /transcript\.anchors.*沒有.*時間碼|沒有.*cue/i)
+})
+
+test('recording adaptation anchor 完全位於長 SRT cue 內仍是合法 overlap', (t) => {
+  const adapted = adaptedBindingFixture(t)
+  fs.writeFileSync(
+    adapted.transcriptPath,
+    '1\n00:00:01,000 --> 00:00:20,000\n緯創這一季毛利有沒有跟上？本集直接看財報。\n',
+  )
+  const binding = JSON.parse(fs.readFileSync(adapted.bindingPath, 'utf8'))
+  const root = binding.post_record_adaptations[0]
+  root.transcript.sha256 = sha256File(adapted.transcriptPath)
+  root.transcript.bytes = fs.statSync(adapted.transcriptPath).size
+  root.transcript.anchors = [{ raw: '00:05-00:10', start_seconds: 5, end_seconds: 10 }]
+  binding.post_record_adaptation_chain_roots[0].root_receipt_sha256 = recordingAdaptationReceiptSha256(root)
+  binding.post_record_adaptation_chain_heads[0].head_receipt_sha256 = recordingAdaptationReceiptSha256(root)
+  fs.writeFileSync(adapted.bindingPath, `${JSON.stringify(binding, null, 2)}\n`)
+  const brief = JSON.parse(fs.readFileSync(path.join(adapted.episodeDir, 'audience-brief.json'), 'utf8'))
+  const signoff = validSignoff(brief, adapted.episodeDir)
+  for (const check of signoff.checks) {
+    if (check.id.startsWith('VIS-')) {
+      check.anchors = [{ rel: adapted.htmlRel, quote: '錄後圖卡載體轉譯' }]
+    }
+  }
+  fs.writeFileSync(adapted.signoffPath, `${JSON.stringify(signoff, null, 2)}\n`)
+
+  const result = adapted.run()
+  assert.equal(result.status, 0, `${result.stdout}${result.stderr}`)
+})
+
+test('recording adaptation duplicate scope 必須 fail closed，不能用兩筆互相掩護', (t) => {
+  const adapted = adaptedBindingFixture(t)
+  const binding = JSON.parse(fs.readFileSync(adapted.bindingPath, 'utf8'))
+  binding.post_record_adaptations.push(structuredClone(binding.post_record_adaptations[0]))
+  fs.writeFileSync(adapted.bindingPath, `${JSON.stringify(binding, null, 2)}\n`)
+
+  const result = adapted.run()
+  const all = `${result.stdout}${result.stderr}`
+  assert.equal(result.status, 1, all)
+  assert.match(all, /same-scope revision receipt|revision chain/)
+})
+
+test('recording adaptation old_targets 必須精確保存 baseline，不能改寫錄音歷史', (t) => {
+  const adapted = adaptedBindingFixture(t)
+  const binding = JSON.parse(fs.readFileSync(adapted.bindingPath, 'utf8'))
+  binding.post_record_adaptations[0].old_targets[0].sha256 = '0'.repeat(64)
+  fs.writeFileSync(adapted.bindingPath, `${JSON.stringify(binding, null, 2)}\n`)
+
+  const result = adapted.run()
+  const all = `${result.stdout}${result.stderr}`
+  assert.equal(result.status, 1, all)
+  assert.match(all, /old_targets 必須精確等於錄音當時該 scope targets/)
+})
+
+test('recording adaptation receipt 缺 reason 或 accepted_at 不得成為有效 scope', async (t) => {
+  for (const field of ['reason', 'accepted_at']) {
+    await t.test(field, (t) => {
+      const adapted = adaptedBindingFixture(t)
+      const binding = JSON.parse(fs.readFileSync(adapted.bindingPath, 'utf8'))
+      delete binding.post_record_adaptations[0][field]
+      fs.writeFileSync(adapted.bindingPath, `${JSON.stringify(binding, null, 2)}\n`)
+      const result = adapted.run()
+      assert.equal(result.status, 1, `${result.stdout}${result.stderr}`)
+      assert.match(`${result.stdout}${result.stderr}`, new RegExp(`post_record_adaptations\\[0\\]\\.${field} 未完成`))
+    })
+  }
+})
+
 test('新增 carousel 後 brief 必宣告，signoff 必補 VIS gates 與 current HTML hash', (t) => {
   const { podcastDir, episodeDir } = fixture(t)
   const brief = validBrief(podcastDir)
@@ -714,6 +1379,7 @@ test('reviews guard 遞迴拒絕 public artifact 與 file\/dir symlink，仍允�
     'cover.png',
     'cover.jpg',
     'cover.jpeg',
+    'review.webp',
     'Shorts.JSON',
     'draft.md',
     'title-and-description.md',
@@ -727,7 +1393,7 @@ test('reviews guard 遞迴拒絕 public artifact 與 file\/dir symlink，仍允�
   ]) {
     fs.writeFileSync(path.join(nestedDir, rel), 'hidden output\n')
   }
-  for (const rel of ['review.csv', 'review.pdf', 'review.webp', 'review.mp3']) {
+  for (const rel of ['review.csv', 'review.pdf', 'review.mp3']) {
     fs.writeFileSync(path.join(nestedDir, rel), 'unsupported review file\n')
   }
   const outsideFile = path.join(podcastDir, 'outside-review.md')
@@ -745,6 +1411,7 @@ test('reviews guard 遞迴拒絕 public artifact 與 file\/dir symlink，仍允�
     'cover.png',
     'cover.jpg',
     'cover.jpeg',
+    'review.webp',
     'Shorts.JSON',
     'draft.md',
     'title-and-description.md',
@@ -758,7 +1425,7 @@ test('reviews guard 遞迴拒絕 public artifact 與 file\/dir symlink，仍允�
   ]) {
     assert.ok(byRel.has(`cards/reviews/nested/${rel}`), rel)
   }
-  for (const rel of ['review.csv', 'review.pdf', 'review.webp', 'review.mp3']) {
+  for (const rel of ['review.csv', 'review.pdf', 'review.mp3']) {
     assert.equal(byRel.get(`cards/reviews/nested/${rel}`), 'unsupported-review-extension', rel)
   }
   assert.equal(byRel.get('reviews/audience-tone/linked-review.md'), 'symlink')
@@ -825,6 +1492,10 @@ test('audience public discovery 與 VOICE 同收 .htm/大小寫 HTML，並拒絕
       .some((artifact) => artifact.rel === 'cards/card.HTM'),
     true,
   )
+
+  const webpOnly = fixture(t, 46)
+  fs.writeFileSync(path.join(webpOnly.episodeDir, 'card.webp'), 'webp bytes\n')
+  assert.deepEqual(detectEpisodeOutputs(webpOnly.episodeDir), ['carousel', 'podcast'])
 
   const nonCanonicalShorts = fixture(t, 46)
   fs.writeFileSync(path.join(nonCanonicalShorts.episodeDir, 'SHORTS.JSON'), '{"clips":[]}\n')

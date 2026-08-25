@@ -1,0 +1,310 @@
+{
+  "episode": "EP48",
+  "issued_at": "2026-08-21",
+  "card_source": "ep48/下週族群風向/EP48-下週族群風向.html",
+  "card_html_sha256": "bfb6dd13ff654eee9cd291958de005c3e42bbce32743c43649b0201427b360e4",
+  "forecast_role_policy": "quadrants-v2",
+  "scoring_basis": "計分母體＝四象限排行頁點名個股；evidence 頁只補同一母體的依據、不新增點名（§2.2.6 · 卡③籌碼矩陣＝回顧不計分）",
+  "benchmark": "個股除權息還原總報酬，扣同窗 TAIEX 發行量加權股價報酬指數（TWSE MI_INDEX type=IND）",
+  "window": {
+    "start": "2026-08-24",
+    "end": "2026-08-28",
+    "source": "卡④觀察週"
+  },
+  "reveal_episode": null,
+  "published_at": null,
+  "published_urls": [],
+  "published_versions": [],
+  "assets": [
+    {
+      "file": "EP48-下週族群風向-01-封面.png",
+      "sha256": "40651d8a732aa4b97770c6acf294eafce23c7f150b7d34ffcc8aa40baa3ad84d",
+      "bytes": 205461
+    },
+    {
+      "file": "EP48-下週族群風向-02-上週開獎.png",
+      "sha256": "9e0b89f9ae9e43f036681c182b87788a48603766cc30510c9537734fc7736992",
+      "bytes": 436326
+    },
+    {
+      "file": "EP48-下週族群風向-03-籌碼矩陣.png",
+      "sha256": "a580427601ddad106df2981313275e5039895dc3159e6010b3311dc04306a8e6",
+      "bytes": 292095
+    },
+    {
+      "file": "EP48-下週族群風向-04-排行.png",
+      "sha256": "adacb4dc62742f18608fb3d7bcda19cdc91613a33a445a7ee2e28cb8686680bd",
+      "bytes": 476397
+    }
+  ],
+  "calls": [
+    {
+      "call_id": "EP48-9910",
+      "code": "9910",
+      "name": "豐泰",
+      "card_role": "quadrants",
+      "quadrant": 1,
+      "slot": "偷偷埋伏 · 最值錢",
+      "price_at_issue": "+1.4%",
+      "signal": "外資 +2,377 張 、投信 +391 張",
+      "source_status": "續訊號・第 2 週",
+      "source_status_code": "continuation",
+      "issuance_qualifiers": [],
+      "scored": true,
+      "attribution": {
+        "q": 0.281014,
+        "foreign_lots": 2377.331,
+        "trust_lots": 391,
+        "recent2_foreign": 1180.48,
+        "recent2_trust": 7,
+        "price_state": "latent",
+        "raw_return_pct": 1.440922,
+        "excess_pct_points": 2.721662,
+        "avg_daily_volume_lots": 1391.389,
+        "industry": "運動休閒",
+        "q2_entry_class": null,
+        "q2_entry_rule_id": null,
+        "q2_entry_gate_pass": null
+      }
+    },
+    {
+      "call_id": "EP48-1815",
+      "code": "1815",
+      "name": "富喬",
+      "card_role": "quadrants",
+      "quadrant": 2,
+      "slot": "已發動 · 追高別上",
+      "price_at_issue": "+22.4%",
+      "signal": "外資 +45,067 張 、投信 +7,579 張",
+      "source_status": "新訊號",
+      "source_status_code": "new_signal",
+      "issuance_qualifiers": [],
+      "scored": true,
+      "attribution": {
+        "q": 0.099603,
+        "foreign_lots": 45067.02,
+        "trust_lots": 7578.685,
+        "recent2_foreign": 35638.03,
+        "recent2_trust": 7278,
+        "price_state": "expressed",
+        "raw_return_pct": 22.404372,
+        "excess_pct_points": 25.816268,
+        "avg_daily_volume_lots": 76088.863,
+        "industry": "電子零組件",
+        "q2_entry_class": "new",
+        "q2_entry_rule_id": "q2_new_raw_weekly_return_gt_20",
+        "q2_entry_gate_pass": true
+      }
+    },
+    {
+      "call_id": "EP48-2615",
+      "code": "2615",
+      "name": "萬海",
+      "card_role": "quadrants",
+      "quadrant": 2,
+      "slot": "已發動 · 追高別上",
+      "price_at_issue": "+37.4%",
+      "signal": "外資 +52,575 張 、投信 +1,628 張",
+      "source_status": "新訊號",
+      "source_status_code": "new_signal",
+      "issuance_qualifiers": [],
+      "scored": true,
+      "attribution": {
+        "q": 0.024522,
+        "foreign_lots": 52575.059,
+        "trust_lots": 1627.833,
+        "recent2_foreign": 33961.414,
+        "recent2_trust": 818,
+        "price_state": "expressed",
+        "raw_return_pct": 37.417219,
+        "excess_pct_points": 38.697959,
+        "avg_daily_volume_lots": 66381.372,
+        "industry": "航運",
+        "q2_entry_class": "new",
+        "q2_entry_rule_id": "q2_new_raw_weekly_return_gt_20",
+        "q2_entry_gate_pass": true
+      }
+    },
+    {
+      "call_id": "EP48-3702",
+      "code": "3702",
+      "name": "大聯大",
+      "card_role": "quadrants",
+      "quadrant": 3,
+      "slot": "雙賣，流出要避",
+      "price_at_issue": "−3.5%",
+      "signal": "外資 −9,724 張 、投信 −7,286 張",
+      "source_status": "流出要避",
+      "source_status_code": "flow_out_avoid",
+      "issuance_qualifiers": [],
+      "scored": true,
+      "attribution": {
+        "q": -0.71237,
+        "foreign_lots": -9723.905,
+        "trust_lots": -7286,
+        "recent2_foreign": -2589.31,
+        "recent2_trust": -1644,
+        "price_state": "building",
+        "raw_return_pct": -3.478261,
+        "excess_pct_points": -2.197521,
+        "avg_daily_volume_lots": 13650.073,
+        "industry": "電子通路",
+        "q2_entry_class": null,
+        "q2_entry_rule_id": null,
+        "q2_entry_gate_pass": null
+      }
+    },
+    {
+      "call_id": "EP48-2481",
+      "code": "2481",
+      "name": "強茂",
+      "card_role": "quadrants",
+      "quadrant": 3,
+      "slot": "雙賣，流出要避",
+      "price_at_issue": "−3.6%",
+      "signal": "外資 −16,372 張 、投信 −1,293 張",
+      "source_status": "流出要避",
+      "source_status_code": "flow_out_avoid",
+      "issuance_qualifiers": [],
+      "scored": true,
+      "attribution": {
+        "q": -0.51186,
+        "foreign_lots": -16371.791,
+        "trust_lots": -1293,
+        "recent2_foreign": -4707.759,
+        "recent2_trust": -1423,
+        "price_state": "building",
+        "raw_return_pct": -3.623188,
+        "excess_pct_points": -2.342448,
+        "avg_daily_volume_lots": 31984.87,
+        "industry": "半導體",
+        "q2_entry_class": null,
+        "q2_entry_rule_id": null,
+        "q2_entry_gate_pass": null
+      }
+    },
+    {
+      "call_id": "EP48-2316",
+      "code": "2316",
+      "name": "楠梓電",
+      "card_role": "quadrants",
+      "quadrant": 4,
+      "slot": "看戲別當佈局",
+      "price_at_issue": "−0.9%",
+      "signal": "外資 +4,233 張 、投信 −3,474 張",
+      "source_status": "看戲別當佈局",
+      "source_status_code": "divergence_watch_only",
+      "issuance_qualifiers": [],
+      "scored": true,
+      "attribution": {
+        "q": -1.220229,
+        "foreign_lots": 4232.815,
+        "trust_lots": -3474,
+        "recent2_foreign": 2038.595,
+        "recent2_trust": -1181,
+        "price_state": "latent",
+        "raw_return_pct": -0.9375,
+        "excess_pct_points": 0.34324,
+        "avg_daily_volume_lots": 2847.006,
+        "industry": "電子零組件",
+        "q2_entry_class": null,
+        "q2_entry_rule_id": null,
+        "q2_entry_gate_pass": null
+      }
+    },
+    {
+      "call_id": "EP48-2428",
+      "code": "2428",
+      "name": "興勤",
+      "card_role": "quadrants",
+      "quadrant": 4,
+      "slot": "看戲別當佈局",
+      "price_at_issue": "−0.6%",
+      "signal": "外資 −3,015 張 、投信 +2,356 張",
+      "source_status": "看戲別當佈局",
+      "source_status_code": "divergence_watch_only",
+      "issuance_qualifiers": [],
+      "scored": true,
+      "attribution": {
+        "q": -1.324716,
+        "foreign_lots": -3014.699,
+        "trust_lots": 2356,
+        "recent2_foreign": -2133.847,
+        "recent2_trust": 1904,
+        "price_state": "latent",
+        "raw_return_pct": -0.588235,
+        "excess_pct_points": 0.692505,
+        "avg_daily_volume_lots": 2275.733,
+        "industry": "電子零組件",
+        "q2_entry_class": null,
+        "q2_entry_rule_id": null,
+        "q2_entry_gate_pass": null
+      }
+    }
+  ],
+  "disclosure": [
+    {
+      "code": "9910",
+      "name": "豐泰",
+      "card_role": "matrix",
+      "layer": "retrospective",
+      "nature": "①",
+      "scored": false,
+      "note": "卡③籌碼矩陣＝回顧已發生法人籌碼，不是下週承諾（§2.2.6 R14）"
+    },
+    {
+      "code": "1815",
+      "name": "富喬",
+      "card_role": "matrix",
+      "layer": "retrospective",
+      "nature": "②",
+      "scored": false,
+      "note": "卡③籌碼矩陣＝回顧已發生法人籌碼，不是下週承諾（§2.2.6 R14）"
+    },
+    {
+      "code": "2615",
+      "name": "萬海",
+      "card_role": "matrix",
+      "layer": "retrospective",
+      "nature": "②",
+      "scored": false,
+      "note": "卡③籌碼矩陣＝回顧已發生法人籌碼，不是下週承諾（§2.2.6 R14）"
+    },
+    {
+      "code": "3702",
+      "name": "大聯大",
+      "card_role": "matrix",
+      "layer": "retrospective",
+      "nature": "③",
+      "scored": false,
+      "note": "卡③籌碼矩陣＝回顧已發生法人籌碼，不是下週承諾（§2.2.6 R14）"
+    },
+    {
+      "code": "2481",
+      "name": "強茂",
+      "card_role": "matrix",
+      "layer": "retrospective",
+      "nature": "③",
+      "scored": false,
+      "note": "卡③籌碼矩陣＝回顧已發生法人籌碼，不是下週承諾（§2.2.6 R14）"
+    },
+    {
+      "code": "2316",
+      "name": "楠梓電",
+      "card_role": "matrix",
+      "layer": "retrospective",
+      "nature": "④",
+      "scored": false,
+      "note": "卡③籌碼矩陣＝回顧已發生法人籌碼，不是下週承諾（§2.2.6 R14）"
+    },
+    {
+      "code": "2428",
+      "name": "興勤",
+      "card_role": "matrix",
+      "layer": "retrospective",
+      "nature": "④",
+      "scored": false,
+      "note": "卡③籌碼矩陣＝回顧已發生法人籌碼，不是下週承諾（§2.2.6 R14）"
+    }
+  ]
+}

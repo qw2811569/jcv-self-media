@@ -10,13 +10,13 @@ import { currentCanonicalRefs } from './lib/audience-tone-contract.mjs'
 
 const sourceTools = path.dirname(fileURLToPath(import.meta.url))
 
-function makeFixture(t) {
+function makeFixture(t, episode = 46) {
   const repo = fs.mkdtempSync(path.join(os.tmpdir(), 'card-audience-'))
   t.after(() => fs.rmSync(repo, { recursive: true, force: true }))
   const podcastDir = path.join(repo, 'podcast')
   const toolsDir = path.join(podcastDir, 'tools')
   const libDir = path.join(toolsDir, 'lib')
-  const epDir = path.join(podcastDir, 'ep46')
+  const epDir = path.join(podcastDir, `ep${episode}`)
   const cardDir = path.join(epDir, 'cards')
   fs.mkdirSync(libDir, { recursive: true })
   fs.mkdirSync(cardDir, { recursive: true })
@@ -29,6 +29,10 @@ function makeFixture(t) {
     path.join(sourceTools, 'lib', 'voice-05-contract.mjs'),
     path.join(libDir, 'voice-05-contract.mjs'),
   )
+  fs.copyFileSync(
+    path.join(sourceTools, 'lib', 'recording-adaptation-chain.mjs'),
+    path.join(libDir, 'recording-adaptation-chain.mjs'),
+  )
   fs.writeFileSync(path.join(podcastDir, 'audience-and-tone.md'), '> **CANONICAL · v1.3 · 2026-08-14**\n')
   fs.writeFileSync(path.join(podcastDir, 'voice-profile-奎叔.md'), '# Voice\n')
   fs.writeFileSync(path.join(podcastDir, 'card-format-system.md'), '# Card\n')
@@ -37,12 +41,15 @@ function makeFixture(t) {
 
   const brief = {
     schema_version: 'audience-brief/v1',
-    episode: 'EP46',
+    episode: `EP${episode}`,
     audience_version: '1.3',
     canonical_refs: currentCanonicalRefs(podcastDir),
     primary_entry_state: 'newcomer',
     secondary_entry_state: 'loyal',
     planned_outputs: ['podcast', 'carousel'],
+    ...(episode >= 48 ? {
+      carousel_scopes: [{ scope: 'cards', audience_binding: 'episode' }],
+    } : {}),
     content_job_primary: '交付判讀',
     content_job_secondary: ['定位'],
     named_subject: '緯創',
@@ -90,6 +97,73 @@ function run(toolsDir, args) {
   })
 }
 
+function fillStructuredReview(review, episode) {
+  review.reviewers = ['Claude copy reviewer', 'Codex visual reviewer']
+  review.audited = [
+    'audience-and-tone.md',
+    'voice-profile-奎叔.md',
+    'card-format-system.md',
+    `ep${episode}/audience-brief.json`,
+  ]
+  for (const id of Object.keys(review.items)) {
+    review.items[id] = { status: 'pass', note: `${id} current artifact finding: none unresolved` }
+  }
+  review.items['CARD-COVER-02'] = {
+    status: 'pass',
+    note: [
+      '主標：緯創漲過一輪，毛利接得住嗎？',
+      '具體錨點：目前股價與下一季毛利率',
+      '觀眾問題：漲過以後還值不值得等',
+      '淘汰平淡候選：緯創財報解析；只是內容分類，沒有利害或衝突',
+    ].join('\n'),
+  }
+}
+
+function fillLegacyReview(review, episode) {
+  fillStructuredReview(review, episode)
+  for (const [id, value] of Object.entries(review.items)) {
+    review.items[id] = value.note
+  }
+}
+
+const eventsOverride = {
+  scope: '每週台股大小事',
+  audience_binding: 'override',
+  named_subject: '上週四件已發生事件與對應個股',
+  current_conflict: '好消息陸續出現，相關個股卻沒有一起漲。',
+  stock_or_financial_payoff: '把事件逐一接回公司營收、獲利與實際價格反應。',
+  next_public_checkpoint: '2026-08-28(Fri) 收盤逐檔回看。',
+}
+
+function makeTwoScopeReceipt(t, eventsDeclaration = eventsOverride) {
+  const fixture = makeFixture(t, 48)
+  const { toolsDir, epDir } = fixture
+  const eventsDir = path.join(epDir, '每週台股大小事')
+  fs.mkdirSync(eventsDir)
+  fs.writeFileSync(
+    path.join(eventsDir, 'events.html'),
+    '<main><h1>上週四件已發生事件與對應個股</h1><p>好消息到齊，相關股卻沒有一起漲。</p></main>\n',
+  )
+
+  const briefPath = path.join(epDir, 'audience-brief.json')
+  const brief = JSON.parse(fs.readFileSync(briefPath, 'utf8'))
+  brief.carousel_scopes = [
+    { scope: 'cards', audience_binding: 'episode' },
+    structuredClone(eventsDeclaration),
+  ]
+  fs.writeFileSync(briefPath, `${JSON.stringify(brief, null, 2)}\n`)
+
+  for (const scope of ['cards', '每週台股大小事']) {
+    const init = run(toolsDir, ['ep48', '--scope', scope, '--init'])
+    assert.equal(init.status, 0, `${init.stdout}${init.stderr}`)
+  }
+  const receiptPath = path.join(epDir, 'card-process-receipt.json')
+  const receipt = JSON.parse(fs.readFileSync(receiptPath, 'utf8'))
+  for (const review of receipt.reviews) fillStructuredReview(review, 48)
+  fs.writeFileSync(receiptPath, `${JSON.stringify(receipt, null, 2)}\n`)
+  return { ...fixture, briefPath, receiptPath, brief, receipt }
+}
+
 test('EP46 卡收據必綁 audience snapshot、封面停留證據、四份必讀檔與 CARD-AUD-01', (t) => {
   const { podcastDir, toolsDir, epDir } = makeFixture(t)
   const init = run(toolsDir, ['ep46', '--scope', 'cards', '--init'])
@@ -98,6 +172,7 @@ test('EP46 卡收據必綁 audience snapshot、封面停留證據、四份必讀
   const receiptPath = path.join(epDir, 'card-process-receipt.json')
   const receipt = JSON.parse(fs.readFileSync(receiptPath, 'utf8'))
   const review = receipt.reviews[0]
+  assert.deepEqual(review.items['CARD-AUD-01'], { status: 'blocked', note: '' })
   review.reviewers = ['Claude copy reviewer', 'Codex visual reviewer']
   review.audited = ['card-format-system.md']
   for (const id of Object.keys(review.items)) review.items[id] = `${id} current artifact finding: none unresolved`
@@ -124,6 +199,15 @@ test('EP46 卡收據必綁 audience snapshot、封面停留證據、四份必讀
   assert.equal(pass.status, 0, `${pass.stdout}${pass.stderr}`)
   assert.match(pass.stdout, /PASS: 製程收據有效/)
 
+  const originalReviewers = review.reviewers
+  review.reviewers = ['Codex', 'Codex\u200b']
+  fs.writeFileSync(receiptPath, `${JSON.stringify(receipt, null, 2)}\n`)
+  const zeroWidthSolo = run(toolsDir, ['ep46'])
+  assert.equal(zeroWidthSolo.status, 1, `${zeroWidthSolo.stdout}${zeroWidthSolo.stderr}`)
+  assert.match(`${zeroWidthSolo.stdout}${zeroWidthSolo.stderr}`, /reviewers 正規化後只有 1 個/)
+  review.reviewers = originalReviewers
+  fs.writeFileSync(receiptPath, `${JSON.stringify(receipt, null, 2)}\n`)
+
   const coverFinding = review.items['CARD-COVER-02']
   review.items['CARD-COVER-02'] = coverFinding.replace(/^淘汰平淡候選：.*$/m, '')
   fs.writeFileSync(receiptPath, `${JSON.stringify(receipt, null, 2)}\n`)
@@ -140,6 +224,131 @@ test('EP46 卡收據必綁 audience snapshot、封面停留證據、四份必讀
   const drift = run(toolsDir, ['ep46'])
   assert.equal(drift.status, 1, `${drift.stdout}${drift.stderr}`)
   assert.match(`${drift.stdout}${drift.stderr}`, /audience snapshot 與 current brief/)
+})
+
+test('mutation witness (a)：carousel_scopes 指向不存在系列目錄必紅', (t) => {
+  const { toolsDir, briefPath, brief } = makeTwoScopeReceipt(t)
+  const nonexistent = structuredClone(brief)
+  nonexistent.carousel_scopes[1].scope = '不存在的系列'
+  fs.writeFileSync(briefPath, `${JSON.stringify(nonexistent, null, 2)}\n`)
+  const nonexistentResult = run(toolsDir, ['ep48'])
+  assert.equal(nonexistentResult.status, 1, `${nonexistentResult.stdout}${nonexistentResult.stderr}`)
+  assert.match(`${nonexistentResult.stdout}${nonexistentResult.stderr}`, /scope="不存在的系列" 不存在/)
+})
+
+test('EP48 current 系列漏明文 binding 必紅，不能把忘填當成 episode fallback', (t) => {
+  const { toolsDir, briefPath, brief } = makeTwoScopeReceipt(t)
+  const missing = structuredClone(brief)
+  missing.carousel_scopes = missing.carousel_scopes.filter((entry) => entry.scope !== '每週台股大小事')
+  fs.writeFileSync(briefPath, `${JSON.stringify(missing, null, 2)}\n`)
+  const missingResult = run(toolsDir, ['ep48'])
+  assert.equal(missingResult.status, 1, `${missingResult.stdout}${missingResult.stderr}`)
+  assert.match(`${missingResult.stdout}${missingResult.stderr}`, /scope="每週台股大小事" 未在 carousel_scopes 明文宣告/)
+})
+
+test('mutation witness (b)：兩組卡中一組明文 episode 但內容不符，CARD-AUD-01 blocked 必紅', (t) => {
+  const episodeDeclaration = { scope: '每週台股大小事', audience_binding: 'episode' }
+  const { toolsDir, epDir, receiptPath, receipt } = makeTwoScopeReceipt(t, episodeDeclaration)
+  const eventsHtml = fs.readFileSync(path.join(epDir, '每週台股大小事', 'events.html'), 'utf8')
+  assert.match(eventsHtml, /上週四件已發生事件與對應個股/)
+  assert.doesNotMatch(eventsHtml, /緯創/)
+
+  const eventsReview = receipt.reviews.find((review) => review.scope === '每週台股大小事')
+  eventsReview.items['CARD-AUD-01'] = {
+    status: 'blocked',
+    note: '卡面主角是上週四件事件與對應個股，與 episode 層主角「緯創」不符；需要 per-scope override。',
+    blocker_ref: 'audience-brief/v1 carousel_scopes',
+  }
+  fs.writeFileSync(receiptPath, `${JSON.stringify(receipt, null, 2)}\n`)
+  const blocked = run(toolsDir, ['ep48'])
+  assert.equal(blocked.status, 1, `${blocked.stdout}${blocked.stderr}`)
+  assert.match(`${blocked.stdout}${blocked.stderr}`, /CARD-AUD-01 status=blocked：卡面主角是上週四件事件/)
+})
+
+test('mutation witness (c)：兩組卡逐系列正確 episode／override binding 才綠', (t) => {
+  const { toolsDir, receipt } = makeTwoScopeReceipt(t)
+  const correct = run(toolsDir, ['ep48'])
+  assert.equal(correct.status, 0, `${correct.stdout}${correct.stderr}`)
+  assert.match(correct.stdout, /✅ cards/)
+  assert.match(correct.stdout, /✅ 每週台股大小事/)
+  assert.match(correct.stdout, /PASS: 製程收據有效/)
+
+  const byScope = new Map(receipt.reviews.map((review) => [review.scope, review]))
+  assert.equal(byScope.get('cards').audience.audience_binding, 'episode')
+  assert.equal(byScope.get('每週台股大小事').audience.audience_binding, 'override')
+  assert.equal(byScope.get('每週台股大小事').audience.named_subject, '上週四件已發生事件與對應個股')
+})
+
+test('EP48 實際有卡時，漏 planned_outputs=carousel 不得關掉 scope gate', (t) => {
+  const { toolsDir, briefPath, brief } = makeTwoScopeReceipt(t)
+  const undeclared = structuredClone(brief)
+  undeclared.planned_outputs = undeclared.planned_outputs.filter((output) => output !== 'carousel')
+  delete undeclared.carousel_scopes
+  fs.writeFileSync(briefPath, `${JSON.stringify(undeclared, null, 2)}\n`)
+
+  const result = run(toolsDir, ['ep48'])
+  assert.equal(result.status, 1, `${result.stdout}${result.stderr}`)
+  assert.match(`${result.stdout}${result.stderr}`, /current 已有卡面 artifact，但 planned_outputs 未宣告 carousel/)
+})
+
+test('EP48 PNG/JPG-only carousel 仍須 scope binding 並綁進 receipt', (t) => {
+  const { toolsDir, epDir } = makeFixture(t, 48)
+  const htmlPath = path.join(epDir, 'cards', 'card.html')
+  fs.rmSync(htmlPath)
+  fs.writeFileSync(path.join(epDir, 'cards', 'card.PNG'), 'png-fixture')
+
+  const init = run(toolsDir, ['ep48', '--scope', 'cards', '--init'])
+  assert.equal(init.status, 0, `${init.stdout}${init.stderr}`)
+  const receiptPath = path.join(epDir, 'card-process-receipt.json')
+  const receipt = JSON.parse(fs.readFileSync(receiptPath, 'utf8'))
+  assert.deepEqual(receipt.reviews[0].cards.map((card) => card.rel), ['cards/card.PNG'])
+  fillStructuredReview(receipt.reviews[0], 48)
+  fs.writeFileSync(receiptPath, `${JSON.stringify(receipt, null, 2)}\n`)
+
+  const pass = run(toolsDir, ['ep48'])
+  assert.equal(pass.status, 0, `${pass.stdout}${pass.stderr}`)
+  assert.match(pass.stdout, /✅ cards：1 份卡面 source/)
+})
+
+test('真實系列目錄可命名為根目錄卡，不與虛擬 root scope 混淆', (t) => {
+  const { toolsDir, epDir } = makeFixture(t, 48)
+  fs.renameSync(path.join(epDir, 'cards'), path.join(epDir, '根目錄卡'))
+  const briefPath = path.join(epDir, 'audience-brief.json')
+  const brief = JSON.parse(fs.readFileSync(briefPath, 'utf8'))
+  brief.carousel_scopes[0].scope = '根目錄卡'
+  fs.writeFileSync(briefPath, `${JSON.stringify(brief, null, 2)}\n`)
+
+  const init = run(toolsDir, ['ep48', '--scope', '根目錄卡', '--init'])
+  assert.equal(init.status, 0, `${init.stdout}${init.stderr}`)
+  const receiptPath = path.join(epDir, 'card-process-receipt.json')
+  const receipt = JSON.parse(fs.readFileSync(receiptPath, 'utf8'))
+  fillStructuredReview(receipt.reviews[0], 48)
+  fs.writeFileSync(receiptPath, `${JSON.stringify(receipt, null, 2)}\n`)
+  const pass = run(toolsDir, ['ep48'])
+  assert.equal(pass.status, 0, `${pass.stdout}${pass.stderr}`)
+})
+
+test('系列目錄名 __proto__ 不得污染 scope table 或繞成 N/A', (t) => {
+  const { toolsDir, epDir } = makeFixture(t, 48)
+  fs.renameSync(path.join(epDir, 'cards'), path.join(epDir, '__proto__'))
+  const briefPath = path.join(epDir, 'audience-brief.json')
+  const brief = JSON.parse(fs.readFileSync(briefPath, 'utf8'))
+  brief.carousel_scopes[0].scope = '__proto__'
+  fs.writeFileSync(briefPath, `${JSON.stringify(brief, null, 2)}\n`)
+
+  const missingReceipt = run(toolsDir, ['ep48'])
+  assert.equal(missingReceipt.status, 1, `${missingReceipt.stdout}${missingReceipt.stderr}`)
+  assert.match(`${missingReceipt.stdout}${missingReceipt.stderr}`, /沒有 card-process-receipt\.json — 1 個系列/)
+  assert.doesNotMatch(`${missingReceipt.stdout}${missingReceipt.stderr}`, /沒有卡面 artifact/)
+
+  const init = run(toolsDir, ['ep48', '--scope', '__proto__', '--init'])
+  assert.equal(init.status, 0, `${init.stdout}${init.stderr}`)
+  const receiptPath = path.join(epDir, 'card-process-receipt.json')
+  const receipt = JSON.parse(fs.readFileSync(receiptPath, 'utf8'))
+  fillStructuredReview(receipt.reviews[0], 48)
+  fs.writeFileSync(receiptPath, `${JSON.stringify(receipt, null, 2)}\n`)
+  const pass = run(toolsDir, ['ep48'])
+  assert.equal(pass.status, 0, `${pass.stdout}${pass.stderr}`)
 })
 
 test('EP45 保持 legacy 相容，不要求新增 audience 欄', (t) => {
@@ -165,11 +374,11 @@ test('EP45 保持 legacy 相容，不要求新增 audience 欄', (t) => {
   assert.ok(!Object.hasOwn(review.items, 'CARD-COVER-02'))
 })
 
-test('深兩層以上的 HTML 仍會形成 scope，不得用資料夾深度繞過', (t) => {
+test('深兩層以上與大小寫 .HTM 仍會形成 scope，不得用路徑或副檔名繞過', (t) => {
   const { toolsDir, epDir } = makeFixture(t)
   const deepDir = path.join(epDir, 'social', 'ig', 'topic')
   fs.mkdirSync(deepDir, { recursive: true })
-  fs.writeFileSync(path.join(deepDir, 'deep.html'), '<main>深層圖卡</main>\n')
+  fs.writeFileSync(path.join(deepDir, 'deep.HTM'), '<main>深層圖卡</main>\n')
 
   const init = run(toolsDir, ['ep46', '--scope', 'social/ig/topic', '--init'])
   assert.equal(init.status, 0, `${init.stdout}${init.stderr}`)
@@ -192,4 +401,130 @@ test('episode root symlink 與非 ep token 都不得觸發 --init 寫入', (t) =
   const traversal = run(toolsDir, ['../outside', '--scope', 'cards', '--init'])
   assert.equal(traversal.status, 2, `${traversal.stdout}${traversal.stderr}`)
   assert.match(`${traversal.stdout}${traversal.stderr}`, /用法/)
+})
+
+test('structured status mutation witness：blocked 必紅，僅改成 pass 後必綠', (t) => {
+  const { toolsDir, epDir } = makeFixture(t)
+  const init = run(toolsDir, ['ep46', '--scope', 'cards', '--init'])
+  assert.equal(init.status, 0, `${init.stdout}${init.stderr}`)
+
+  const receiptPath = path.join(epDir, 'card-process-receipt.json')
+  const receipt = JSON.parse(fs.readFileSync(receiptPath, 'utf8'))
+  const review = receipt.reviews[0]
+  fillLegacyReview(review, 46)
+  review.items['CARD-AUD-01'] = {
+    status: 'blocked',
+    note: 'scope binding 尚未補齊，本項不代簽',
+    blocker_ref: 'AUD-SCOPE-01',
+  }
+  fs.writeFileSync(receiptPath, `${JSON.stringify(receipt, null, 2)}\n`)
+
+  const blocked = run(toolsDir, ['ep46'])
+  assert.equal(blocked.status, 1, `${blocked.stdout}${blocked.stderr}`)
+  assert.match(
+    `${blocked.stdout}${blocked.stderr}`,
+    /CARD-AUD-01 status=blocked：scope binding 尚未補齊，本項不代簽/,
+  )
+  assert.match(`${blocked.stdout}${blocked.stderr}`, /FAIL: 製程收據不完整/)
+  assert.doesNotMatch(`${blocked.stdout}${blocked.stderr}`, /PASS: 製程收據有效/)
+
+  review.items['CARD-AUD-01'].status = 'pass'
+  fs.writeFileSync(receiptPath, `${JSON.stringify(receipt, null, 2)}\n`)
+  const pass = run(toolsDir, ['ep46'])
+  assert.equal(pass.status, 0, `${pass.stdout}${pass.stderr}`)
+  assert.match(pass.stdout, /PASS: 製程收據有效/)
+
+  fillStructuredReview(review, 46)
+  fs.writeFileSync(receiptPath, `${JSON.stringify(receipt, null, 2)}\n`)
+  const fullyStructured = run(toolsDir, ['ep46'])
+  assert.equal(fullyStructured.status, 0, `${fullyStructured.stdout}${fullyStructured.stderr}`)
+  assert.doesNotMatch(`${fullyStructured.stdout}${fullyStructured.stderr}`, /legacy 未宣告 status/)
+})
+
+test('structured item status 採 closed enum，n_a 必須留下 note', (t) => {
+  const { toolsDir, epDir } = makeFixture(t)
+  const init = run(toolsDir, ['ep46', '--scope', 'cards', '--init'])
+  assert.equal(init.status, 0, `${init.stdout}${init.stderr}`)
+
+  const receiptPath = path.join(epDir, 'card-process-receipt.json')
+  const receipt = JSON.parse(fs.readFileSync(receiptPath, 'utf8'))
+  const review = receipt.reviews[0]
+  fillLegacyReview(review, 46)
+
+  review.items['CARD-AUD-01'] = { note: '沒有 status 不得預設 pass' }
+  fs.writeFileSync(receiptPath, `${JSON.stringify(receipt, null, 2)}\n`)
+  const missing = run(toolsDir, ['ep46'])
+  assert.equal(missing.status, 1, `${missing.stdout}${missing.stderr}`)
+  assert.match(`${missing.stdout}${missing.stderr}`, /CARD-AUD-01 status 缺失或不合法/)
+
+  review.items['CARD-AUD-01'] = { status: 'approved', note: '非 canonical enum' }
+  fs.writeFileSync(receiptPath, `${JSON.stringify(receipt, null, 2)}\n`)
+  const unknown = run(toolsDir, ['ep46'])
+  assert.equal(unknown.status, 1, `${unknown.stdout}${unknown.stderr}`)
+  assert.match(`${unknown.stdout}${unknown.stderr}`, /CARD-AUD-01 status 缺失或不合法：approved/)
+
+  review.items['CARD-AUD-01'] = { status: 'pass', note: '   ' }
+  fs.writeFileSync(receiptPath, `${JSON.stringify(receipt, null, 2)}\n`)
+  const emptyPassNote = run(toolsDir, ['ep46'])
+  assert.equal(emptyPassNote.status, 1, `${emptyPassNote.stdout}${emptyPassNote.stderr}`)
+  assert.match(`${emptyPassNote.stdout}${emptyPassNote.stderr}`, /CARD-AUD-01 status=pass 必須填 note/)
+
+  review.items['CARD-AUD-01'] = { status: 'pass', note: '受眾契約已逐張核對', blocker_ref: {} }
+  fs.writeFileSync(receiptPath, `${JSON.stringify(receipt, null, 2)}\n`)
+  const invalidBlockerRef = run(toolsDir, ['ep46'])
+  assert.equal(invalidBlockerRef.status, 1, `${invalidBlockerRef.stdout}${invalidBlockerRef.stderr}`)
+  assert.match(`${invalidBlockerRef.stdout}${invalidBlockerRef.stderr}`, /blocker_ref 若提供，必須是非空字串/)
+
+  review.items['CARD-AUD-01'] = { status: 'pass', note: '受眾契約已逐張核對', statuss: 'blocked' }
+  fs.writeFileSync(receiptPath, `${JSON.stringify(receipt, null, 2)}\n`)
+  const unknownKey = run(toolsDir, ['ep46'])
+  assert.equal(unknownKey.status, 1, `${unknownKey.stdout}${unknownKey.stderr}`)
+  assert.match(`${unknownKey.stdout}${unknownKey.stderr}`, /CARD-AUD-01 有未知欄位：statuss/)
+
+  review.items['CARD-AUD-01'] = []
+  fs.writeFileSync(receiptPath, `${JSON.stringify(receipt, null, 2)}\n`)
+  const invalidType = run(toolsDir, ['ep46'])
+  assert.equal(invalidType.status, 1, `${invalidType.stdout}${invalidType.stderr}`)
+  assert.match(`${invalidType.stdout}${invalidType.stderr}`, /CARD-AUD-01 格式不合法/)
+
+  review.items['CARD-AUD-01'] = { status: 'pass', note: '受眾契約已逐張核對' }
+  review.items['CARD-ILLO-02'] = { status: 'n_a', note: '   ' }
+  fs.writeFileSync(receiptPath, `${JSON.stringify(receipt, null, 2)}\n`)
+  const emptyNote = run(toolsDir, ['ep46'])
+  assert.equal(emptyNote.status, 1, `${emptyNote.stdout}${emptyNote.stderr}`)
+  assert.match(`${emptyNote.stdout}${emptyNote.stderr}`, /CARD-ILLO-02 status=n_a 必須填 note/)
+
+  review.items['CARD-ILLO-02'] = { status: 'n_a', note: 'deterministic HTML/CSS，沒有 AI 生圖' }
+  review.items['CARD-AUD-01'] = { status: 'n_a', note: '這組卡不做受眾對齊' }
+  fs.writeFileSync(receiptPath, `${JSON.stringify(receipt, null, 2)}\n`)
+  const selfExemption = run(toolsDir, ['ep46'])
+  assert.equal(selfExemption.status, 1, `${selfExemption.stdout}${selfExemption.stderr}`)
+  assert.match(`${selfExemption.stdout}${selfExemption.stderr}`, /CARD-AUD-01 不允許 status=n_a/)
+})
+
+test('legacy 字串 EP47 前警告但可過，EP48 起拒收', (t) => {
+  for (const episode of [47, 48]) {
+    const { toolsDir, epDir } = makeFixture(t, episode)
+    const epArg = `ep${episode}`
+    const init = run(toolsDir, [epArg, '--scope', 'cards', '--init'])
+    assert.equal(init.status, 0, `${init.stdout}${init.stderr}`)
+
+    const receiptPath = path.join(epDir, 'card-process-receipt.json')
+    const receipt = JSON.parse(fs.readFileSync(receiptPath, 'utf8'))
+    const review = receipt.reviews[0]
+    fillLegacyReview(review, episode)
+    fs.writeFileSync(receiptPath, `${JSON.stringify(receipt, null, 2)}\n`)
+
+    const verified = run(toolsDir, [epArg])
+    assert.match(
+      `${verified.stdout}${verified.stderr}`,
+      /WARN_CARD_PROCESS_LEGACY_STATUS legacy 未宣告 status count=7 scope="cards" .* cutoff=EP48/,
+    )
+    if (episode === 47) {
+      assert.equal(verified.status, 0, `${verified.stdout}${verified.stderr}`)
+    } else {
+      assert.equal(verified.status, 1, `${verified.stdout}${verified.stderr}`)
+      assert.match(`${verified.stdout}${verified.stderr}`, /EP48 起拒收 legacy 字串/)
+    }
+  }
 })

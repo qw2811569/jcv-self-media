@@ -11,20 +11,76 @@ import { assertIsoDate, cardDateLabel } from './episode-artifacts.mjs'
 export const SERIES_NAME = '每週台股大小事'
 export const SERIES_DIR_NAME = '每週台股大小事'
 export const FAMILY_ID = 'weekly_taiwan_watch'
+export const DEFAULT_SCOPE_ID = 'weekly_taiwan_watch'
+export const SERIES_PROFILES = Object.freeze({
+  weekly_taiwan_watch: Object.freeze({
+    scopeId: 'weekly_taiwan_watch',
+    artifactRole: 'weekly_taiwan_watch',
+    seriesName: '每週台股大小事',
+    artifactName: '每週台股大小事',
+    seriesDirName: '每週台股大小事',
+    htmlDataSeries: 'weekly-taiwan-watch',
+    sectionLabel: '本週焦點',
+    coverHeadlineMode: 'series',
+    reviewBoxLabel: '消息之後',
+    previewBoxLabel: '重點看什麼',
+  }),
+  weekly_event_review: Object.freeze({
+    scopeId: 'weekly_event_review',
+    artifactRole: 'weekly_event_review',
+    seriesName: '大小事後來呢',
+    // 舊 artifact slug 只為維持 EP48 manifest／receipt 路徑；不得當公開文案。
+    artifactName: '上週大小事開獎',
+    seriesDirName: '上週大小事開獎',
+    htmlDataSeries: 'weekly-event-review',
+    sectionLabel: '後來呢',
+    coverHeadlineMode: 'episode',
+    reviewBoxLabel: '消息之後',
+    previewBoxLabel: '重點看什麼',
+  }),
+})
 export const COVER_ROLE = 'cover'
-export const EVENT_ROLES = ['lead-event', 'event-2', 'event-3', 'event-4-close']
-export const SERIES_ROLES = [COVER_ROLE, ...EVENT_ROLES]
+const EVENT_REVIEW_STANCE_LABEL = '目前判斷'
+const EVENT_REVIEW_CHECKPOINT_CUE = /(?:先等|先看|下週|下一期|再看|等到)/u
+const DIRECT_JUDGMENT_CAROUSEL_SCOPES = new Set(['weekly_taiwan_watch', 'weekly_event_review'])
+const CAROUSEL_SELF_REFERENCE = /我(?:們)?/u
+const WEEKLY_RECORDING_PERSPECTIVE = /下週/u
+const EVENT_REVIEW_SCORE_NUMBER = String.raw`(?:\d+|[零〇一二三四五六七八九十兩]+)`
+const EVENT_REVIEW_GAMBLING_FRAME = new RegExp(String.raw`(?:開獎|對答案|命中|失準|勝率|說對|說錯|猜對|全中|戰績|分數|分母|勝敗|押(?:中|對)?|賭|幾勝幾敗|${EVENT_REVIEW_SCORE_NUMBER}\s*(?:中|勝|敗)|${EVENT_REVIEW_SCORE_NUMBER}\s*(?:\/|比)\s*${EVENT_REVIEW_SCORE_NUMBER}|${EVENT_REVIEW_SCORE_NUMBER}\s*分\s*之\s*${EVENT_REVIEW_SCORE_NUMBER})`, 'u')
+const EVENT_REVIEW_RETURN_INDEX_CUE = /(?:加權(?:股價)?報酬指數|含息大盤|大盤[^\n。；]*(?:百分點|pp))/iu
+const TAIWAN_RETURN_INDEX_SOURCE_CUE = /(?:TaiwanStockTotalReturnIndex|TAIEX[^\n]*報酬指數|加權[^\n]*報酬指數)/iu
+const EVENT_REVIEW_BARE_RATING = /^(?:(?:整體|短線|中長線|目前|暫時)[：，、 ]*)?(?:偏多|偏空|中性|偏保守|中性偏保守)[。；]?$/u
 export const FEED_FILE = 'calendar-feed.json'
 export const CALENDAR_FILE = 'calendar.json'
 export const EDITORIAL_FILE = 'editorial.json'
 export const CARD_DATA_FILE = 'card-data.json'
 
-export function seriesHtmlFilename(episodeLabel) {
-  return `${episodeLabel}-${SERIES_NAME}.html`
+export function seriesProfile(scopeId = DEFAULT_SCOPE_ID) {
+  const profile = SERIES_PROFILES[scopeId]
+  if (!profile) throw new Error(`不支援的 weekly scope_id：${scopeId}`)
+  return profile
 }
 
-export function seriesCardFilename(episodeLabel, index, role) {
-  return `${episodeLabel}-${SERIES_NAME}-${String(index).padStart(2, '0')}-${role}.png`
+export function requiresDirectJudgmentCarouselCopy(scopeId) {
+  return DIRECT_JUDGMENT_CAROUSEL_SCOPES.has(scopeId)
+}
+
+export function seriesProfileFromEditorial(editorial) {
+  return seriesProfile(editorial?.scope_id ?? DEFAULT_SCOPE_ID)
+}
+
+export function seriesProfileFromName(seriesName = SERIES_NAME) {
+  const profile = Object.values(SERIES_PROFILES).find((candidate) => candidate.seriesName === seriesName)
+  if (!profile) throw new Error(`不支援的 weekly series：${seriesName}`)
+  return profile
+}
+
+export function seriesHtmlFilename(episodeLabel, profile = seriesProfile()) {
+  return `${episodeLabel}-${profile.artifactName}.html`
+}
+
+export function seriesCardFilename(episodeLabel, index, role, profile = seriesProfile()) {
+  return `${episodeLabel}-${profile.artifactName}-${String(index).padStart(2, '0')}-${role}.png`
 }
 
 const here = path.dirname(fileURLToPath(import.meta.url))
@@ -136,6 +192,10 @@ function normalizeCopy(value) {
 
 function normalizePolicyCopy(value) {
   return String(value).normalize('NFKC').replace(/\p{Cf}/gu, '')
+}
+
+function hasEventReviewGamblingFrame(value) {
+  return EVENT_REVIEW_GAMBLING_FRAME.test(normalizePolicyCopy(value))
 }
 
 function assertDetailAddsJudgment(detailText, normalizedWatch, label) {
@@ -420,7 +480,42 @@ function assertNotMachineFact(value, label, calendar) {
   }
 }
 
+function assertEventReviewHeadlineSubject(editorial, selectedIds, eventMap) {
+  const subject = editorial.cover.headline_subject
+  if (!subject) {
+    throw new Error('大小事後來呢 cover.headline_subject 必填，封面大標必須綁定本期已選台股個股')
+  }
+  if (!selectedIds.includes(subject.event_id)) {
+    throw new Error(`cover.headline_subject event_id=${subject.event_id} 必須是本期 selected event`)
+  }
+  const event = eventMap.get(subject.event_id)
+  if (!event || event.market !== 'taiwan') {
+    throw new Error(`cover.headline_subject event_id=${subject.event_id} 必須是台灣事件`)
+  }
+  if (!event.entity_names.includes(subject.stock_name)) {
+    throw new Error(`cover.headline_subject stock_name=${subject.stock_name} 不在 event.entity_names`)
+  }
+  const normalizedFact = normalizePolicyCopy(event.fact)
+  if (!normalizedFact.includes(normalizePolicyCopy(subject.stock_name)) || !normalizedFact.includes(subject.stock_code)) {
+    throw new Error(`cover.headline_subject ${subject.stock_name} ${subject.stock_code} 必須同時出現在 event fact`)
+  }
+  if (!normalizePolicyCopy(editorial.cover.headline).includes(normalizePolicyCopy(subject.stock_name))) {
+    throw new Error(`大小事後來呢 cover.headline 必須點名台股個股「${subject.stock_name}」`)
+  }
+  const eventClaimIds = new Set(event.evidence_groups.map((group) => group.claim_id))
+  const subjectSlot = editorial.slots.find((slot) => slot.event_id === subject.event_id)
+  for (const claimId of subject.evidence_claim_ids) {
+    if (!eventClaimIds.has(claimId)) {
+      throw new Error(`cover.headline_subject evidence claim ${claimId} 不屬於 event ${subject.event_id}`)
+    }
+    if (!subjectSlot?.evidence_claim_ids?.includes(claimId)) {
+      throw new Error(`cover.headline_subject evidence claim ${claimId} 未綁進對應 editorial slot`)
+    }
+  }
+}
+
 function semanticEditorial(calendar, calendarRaw, editorial, { requireApproval }) {
+  const profile = seriesProfileFromEditorial(editorial)
   if (calendar.episode !== editorial.episode) {
     throw new Error(`episode 不一致：calendar=${calendar.episode} editorial=${editorial.episode}`)
   }
@@ -445,6 +540,12 @@ function semanticEditorial(calendar, calendarRaw, editorial, { requireApproval }
     const copy = assertEditorialCopy(value, label)
     assertNotMachineFact(copy, label, calendar)
   }
+  if (profile.coverHeadlineMode === 'series' && editorial.cover.headline !== profile.seriesName) {
+    throw new Error(`scope_id=${profile.scopeId} 的 cover.headline 必須固定為「${profile.seriesName}」`)
+  }
+  if (profile.coverHeadlineMode === 'episode' && normalizeCopy(editorial.cover.headline) === normalizeCopy(profile.seriesName)) {
+    throw new Error(`scope_id=${profile.scopeId} 的 cover.headline 必須寫本期具體衝突，不能重複系列名「${profile.seriesName}」`)
+  }
   if (editorial.cover.date_range) {
     const expectedRange = `${cardDateLabel(calendar.window.start)} 至 ${cardDateLabel(calendar.window.end)}`
     if (editorial.cover.date_range !== expectedRange) {
@@ -459,20 +560,96 @@ function semanticEditorial(calendar, calendarRaw, editorial, { requireApproval }
   ]) {
     if (value !== undefined) assertEditorialCopy(value, label)
   }
+  if (requiresDirectJudgmentCarouselCopy(profile.scopeId)) {
+    const publicCoverCopy = [
+      editorial.cover.kicker,
+      editorial.cover.headline,
+      editorial.cover.question,
+      editorial.cover.scope,
+      editorial.cover.date_range,
+      editorial.cover.box_label,
+      editorial.cover.footer_left,
+      editorial.cover.footer_right,
+    ]
+    const selfReferentialCoverCopy = publicCoverCopy
+      .find((text) => CAROUSEL_SELF_REFERENCE.test(String(text ?? '')))
+    if (selfReferentialCoverCopy) {
+      throw new Error(`${profile.seriesName} carousel 圖卡封面要直接寫判斷，不要重複自稱「我／我們」`)
+    }
+    if (profile.scopeId === 'weekly_taiwan_watch' && publicCoverCopy
+      .some((text) => WEEKLY_RECORDING_PERSPECTIVE.test(String(text ?? '')))) {
+      throw new Error(`${profile.seriesName} 圖卡以週一發文日為時間視角，公開文案必須寫「本週」，不得沿用週五錄音的「下週」`)
+    }
+    if (profile.scopeId === 'weekly_event_review' && publicCoverCopy
+      .some((text) => hasEventReviewGamblingFrame(text ?? ''))) {
+      throw new Error(`${profile.seriesName} 公開圖卡不得用開獎、命中、勝率或其他輸贏框架`)
+    }
+  }
 
   const selectedIds = editorial.slots.map((slot) => slot.event_id)
   if (unique(selectedIds).length !== selectedIds.length) throw new Error('editorial event_id 重複')
   const eventMap = new Map(calendar.events.map((event) => [event.event_id, event]))
+  if (profile.scopeId === 'weekly_event_review') {
+    assertEventReviewHeadlineSubject(editorial, selectedIds, eventMap)
+  }
+  const sourceMap = new Map(calendar.sources.map((source) => [source.source_id, source]))
+  const claimOwnerIds = new Map()
+  for (const event of calendar.events) {
+    for (const group of event.evidence_groups) {
+      const owners = claimOwnerIds.get(group.claim_id) ?? []
+      owners.push(event.event_id)
+      claimOwnerIds.set(group.claim_id, owners)
+    }
+  }
+  const assignedSlotByEventId = new Map()
+  for (const [slotIndex, slot] of editorial.slots.entries()) {
+    for (const eventId of [slot.event_id, ...(slot.supporting_event_ids ?? [])]) {
+      const previousSlotIndex = assignedSlotByEventId.get(eventId)
+      if (previousSlotIndex !== undefined && previousSlotIndex !== slotIndex) {
+        throw new Error(`event ${eventId} 不得跨 slot 重複使用`)
+      }
+      assignedSlotByEventId.set(eventId, slotIndex)
+    }
+  }
   const normalizedWatches = []
   const normalizedDetails = []
-  const selected = editorial.slots.map((slot) => {
+  editorial.slots.forEach((slot) => {
     const event = eventMap.get(slot.event_id)
     if (!event) throw new Error(`editorial event_id ${slot.event_id} 不在 calendar`)
+    for (const supportingEventId of slot.supporting_event_ids ?? []) {
+      if (supportingEventId === slot.event_id) {
+        throw new Error(`event ${slot.event_id} 不得同時是 primary 與 supporting event`)
+      }
+      if (!eventMap.has(supportingEventId)) {
+        throw new Error(`event ${slot.event_id} supporting_event_ids ${supportingEventId} 不在 calendar`)
+      }
+    }
+    if (slot.evidence_claim_ids) {
+      const selectedEventIds = new Set([slot.event_id, ...(slot.supporting_event_ids ?? [])])
+      for (const claimId of slot.evidence_claim_ids) {
+        const ownerIds = claimOwnerIds.get(claimId)
+        if (!ownerIds) {
+          throw new Error(`event ${slot.event_id} evidence_claim_ids ${claimId} 不在 calendar 任一 evidence group`)
+        }
+        if (!ownerIds.some((eventId) => selectedEventIds.has(eventId))) {
+          throw new Error(`event ${slot.event_id} evidence_claim_ids ${claimId} 不屬於本 slot 選用事件`)
+        }
+      }
+    }
+    for (const [field, value] of [
+      ['headline', slot.headline],
+      ['chapter', slot.chapter],
+    ]) {
+      if (value === undefined) continue
+      const copy = assertEditorialCopy(value, `event ${slot.event_id} ${field}`)
+      assertNotMachineFact(copy, `event ${slot.event_id} ${field}`, calendar)
+    }
     const watch = assertEditorialCopy(slot.watch, `event ${slot.event_id} watch`)
     assertNotMachineFact(watch, `event ${slot.event_id} watch`, calendar)
     const normalizedWatch = normalizeCopy(watch)
     const normalizedTitle = normalizeCopy(event.title)
     const normalizedFact = normalizeCopy(event.fact)
+    const normalizedHeadline = slot.headline ? normalizeCopy(slot.headline) : null
     if (
       normalizedWatch === normalizedTitle ||
       normalizedWatch === normalizedFact ||
@@ -481,10 +658,17 @@ function semanticEditorial(calendar, calendarRaw, editorial, { requireApproval }
     ) {
       throw new Error(`event ${slot.event_id} watch 只是重述事件事實`)
     }
+    if (normalizedHeadline && (
+      normalizedWatch === normalizedHeadline ||
+      normalizedWatch.includes(normalizedHeadline) ||
+      normalizedHeadline.includes(normalizedWatch)
+    )) {
+      throw new Error(`event ${slot.event_id} watch 只是重述同卡 headline，沒有新增判讀`)
+    }
     const normalizedDetailLabels = []
     const normalizedSlotDetails = []
     if (slot.section && slot.box_label) {
-      const expectedBoxLabel = slot.section === 'review' ? '開獎結果' : '我會看什麼'
+      const expectedBoxLabel = slot.section === 'review' ? profile.reviewBoxLabel : profile.previewBoxLabel
       if (slot.box_label !== expectedBoxLabel) {
         throw new Error(`event ${slot.event_id} ${slot.section} 的 box_label 必須 ${expectedBoxLabel}`)
       }
@@ -501,6 +685,9 @@ function semanticEditorial(calendar, calendarRaw, editorial, { requireApproval }
       }
     }
     if (slot.time_label) assertEmbeddedDateLabels(slot.time_label, `event ${slot.event_id} time_label`)
+    if (slot.details.filter((detail) => detail.hero === true).length > 1) {
+      throw new Error(`event ${slot.event_id} 最多只能有一列 hero detail`)
+    }
     for (const [index, detail] of slot.details.entries()) {
       const label = assertEditorialCopy(detail.label, `event ${slot.event_id} details[${index}].label`)
       const text = assertEditorialCopy(detail.text, `event ${slot.event_id} details[${index}].text`)
@@ -516,9 +703,75 @@ function semanticEditorial(calendar, calendarRaw, editorial, { requireApproval }
     if (unique(normalizedSlotDetails).length !== normalizedSlotDetails.length) {
       throw new Error(`event ${slot.event_id} 同卡 detail text 不得重複`)
     }
+    if (profile.scopeId === 'weekly_event_review') {
+      if (slot.section !== 'review') {
+        throw new Error(`event ${slot.event_id} 的 weekly_event_review section 必須 review`)
+      }
+      if (slot.details.some((detail) => detail.hero === true)) {
+        throw new Error(`event ${slot.event_id} 的事件後續 detail 必須使用同一字級，不得單獨設 hero`)
+      }
+      const stanceIndexes = slot.details
+        .map((detail, index) => detail.label.trim() === EVENT_REVIEW_STANCE_LABEL ? index : -1)
+        .filter((index) => index !== -1)
+      if (stanceIndexes.length !== 1) {
+        throw new Error(`event ${slot.event_id} 必須恰有一列「${EVENT_REVIEW_STANCE_LABEL}」，避免主持人判斷從版面靜默消失`)
+      }
+      const stanceIndex = stanceIndexes[0]
+      const stanceText = slot.details[stanceIndex].text.trim()
+      if (EVENT_REVIEW_BARE_RATING.test(stanceText)) {
+        throw new Error(`event ${slot.event_id} 的「${EVENT_REVIEW_STANCE_LABEL}」不得只寫多空評級，必須交代對象與依據或條件`)
+      }
+      const hasFollowingCheckpoint = slot.details
+        .slice(stanceIndex + 1)
+        .some((detail) => detail.label.trim().startsWith('下一個'))
+      if (!hasFollowingCheckpoint && !EVENT_REVIEW_CHECKPOINT_CUE.test(stanceText)) {
+        throw new Error(`event ${slot.event_id} 的主持人判斷後必須有下一個公開檢查點`)
+      }
+    }
+    if (requiresDirectJudgmentCarouselCopy(profile.scopeId)) {
+      const publicSlotCopy = [
+        slot.box_label,
+        slot.headline,
+        slot.chapter,
+        slot.date_label,
+        slot.time_label,
+        slot.watch,
+        slot.footer_note,
+        ...slot.details.flatMap((detail) => [detail.label, detail.text]),
+      ]
+      const selfReferentialCopy = publicSlotCopy
+        .find((text) => CAROUSEL_SELF_REFERENCE.test(String(text ?? '')))
+      if (selfReferentialCopy) {
+        throw new Error(`event ${slot.event_id} 要直接寫判斷，${profile.seriesName} carousel 圖卡不要重複自稱「我／我們」`)
+      }
+      if (profile.scopeId === 'weekly_taiwan_watch' && publicSlotCopy
+        .some((text) => WEEKLY_RECORDING_PERSPECTIVE.test(String(text ?? '')))) {
+        throw new Error(`event ${slot.event_id} 的${profile.seriesName}圖卡以週一發文日為時間視角，不得沿用週五錄音的「下週」`)
+      }
+      if (profile.scopeId === 'weekly_event_review' && publicSlotCopy
+        .some((text) => hasEventReviewGamblingFrame(text ?? ''))) {
+        throw new Error(`event ${slot.event_id} 的${profile.seriesName}公開圖卡不得用開獎、命中、勝率或其他輸贏框架`)
+      }
+      if (profile.scopeId === 'weekly_event_review' && publicSlotCopy
+        .some((text) => EVENT_REVIEW_RETURN_INDEX_CUE.test(String(text ?? '')))) {
+        const selectedClaimIds = new Set(slot.evidence_claim_ids ?? [])
+        const selectedEvents = [event, ...(slot.supporting_event_ids ?? []).map((eventId) => eventMap.get(eventId))]
+        const selectedSources = selectedEvents.flatMap((selectedEvent) => selectedEvent.evidence_groups
+          .filter((group) => selectedClaimIds.has(group.claim_id))
+          .flatMap((group) => group.source_ids)
+          .map((sourceId) => sourceMap.get(sourceId)))
+        const hasTaiwanReturnIndexSource = selectedSources.some((source) => source && TAIWAN_RETURN_INDEX_SOURCE_CUE.test([
+          source.source_id,
+          source.title,
+          source.url,
+        ].join('\n')))
+        if (!selectedClaimIds.size || !hasTaiwanReturnIndexSource) {
+          throw new Error(`event ${slot.event_id} 公開文案引用含息大盤／報酬指數，evidence_claim_ids 必須綁定對應的台股報酬指數來源`)
+        }
+      }
+    }
     normalizedDetails.push(...normalizedSlotDetails.map((text) => ({ eventId: slot.event_id, text })))
     normalizedWatches.push(normalizedWatch)
-    return event
   })
   if (unique(normalizedWatches).length !== normalizedWatches.length) {
     throw new Error('事件 watch 不得重複同一句判讀')
@@ -532,21 +785,19 @@ function semanticEditorial(calendar, calendarRaw, editorial, { requireApproval }
       throw new Error(`event ${detail.eventId} detail text 不得複製任一張 watch`)
     }
   }
-  const markets = new Set(selected.map((event) => event.market))
-  if (!markets.has('taiwan') || !markets.has('global')) {
-    throw new Error('事件組必須同時含台灣事件與全球事件')
-  }
-  const taiwanCount = selected.filter((event) => event.market === 'taiwan').length
-  const globalCount = selected.length - taiwanCount
+  const primaryEvents = editorial.slots.map((slot) => eventMap.get(slot.event_id))
+  const taiwanCount = primaryEvents.filter((event) => event.market === 'taiwan').length
+  const globalCount = primaryEvents.length - taiwanCount
   if (editorial.cover.footer_left && editorial.cover.footer_left !== `台灣事件 × ${taiwanCount}`) {
     throw new Error(`cover.footer_left 事件數應為 台灣事件 × ${taiwanCount}`)
   }
   if (editorial.cover.footer_right && !editorial.cover.footer_right.startsWith(`全球事件 × ${globalCount}`)) {
     throw new Error(`cover.footer_right 事件數應以 全球事件 × ${globalCount} 開頭`)
   }
-  const darkSlots = editorial.slots.filter((slot) => slot.tone === 'dark')
-  if (darkSlots.length > 1 || (darkSlots.length === 1 && editorial.slots.at(-1)?.tone !== 'dark')) {
-    throw new Error('深底只能用在最後一張事件卡')
+  const effectiveTone = (slot) => slot.tone ?? (slot.role.endsWith('-close') ? 'dark' : 'light')
+  const darkSlots = editorial.slots.filter((slot) => effectiveTone(slot) === 'dark')
+  if (darkSlots.length !== 1 || effectiveTone(editorial.slots.at(-1)) !== 'dark') {
+    throw new Error('深底必須恰好一張，且只能用在最後一張事件卡')
   }
 
   const review = editorial.review
@@ -593,8 +844,13 @@ function timeLabel(event) {
   return `台灣時間 ${labels.join(' · ')}`
 }
 
-function sourceLabels(event, sourceMap) {
-  const sourceIds = unique(event.evidence_groups.flatMap((group) => group.source_ids))
+function sourceLabels(events, sourceMap, evidenceClaimIds) {
+  const selectedClaimIds = evidenceClaimIds ? new Set(evidenceClaimIds) : null
+  const sourceIds = unique(events.flatMap((event) => (
+    event.evidence_groups
+      .filter((group) => selectedClaimIds === null || selectedClaimIds.has(group.claim_id))
+      .flatMap((group) => group.source_ids)
+  )))
   const sources = sourceIds.map((id) => sourceMap.get(id))
   const label = (source) => source.citation_label ?? source.publisher
   const official = unique(sources.filter((source) => source.kind === 'official').map(label))
@@ -611,6 +867,7 @@ function eventDateLabel(event) {
 export function buildWeeklyTaiwanWatch(input, { requireApproval = false } = {}) {
   validateWeeklyTaiwanWatchInputs(input, { requireApproval })
   const { feedRaw, calendar, calendarRaw, editorial, editorialRaw } = input
+  const profile = seriesProfileFromEditorial(editorial)
   const eventMap = new Map(calendar.events.map((event) => [event.event_id, event]))
   const sourceMap = new Map(calendar.sources.map((source) => [source.source_id, source]))
   const selectedEvents = editorial.slots.map((slot) => eventMap.get(slot.event_id))
@@ -618,8 +875,12 @@ export function buildWeeklyTaiwanWatch(input, { requireApproval = false } = {}) 
   const data = {
     schema_version: 'weekly-taiwan-watch-card-data/v3',
     episode: calendar.episode,
-    series: SERIES_NAME,
-    window: { ...calendar.window },
+    series: profile.seriesName,
+    window: {
+      start: selectedDates[0],
+      end: selectedDates.at(-1),
+      timezone: calendar.window.timezone,
+    },
     built_from: {
       feed_sha256: hashText(feedRaw),
       calendar_sha256: hashText(calendarRaw),
@@ -649,24 +910,30 @@ export function buildWeeklyTaiwanWatch(input, { requireApproval = false } = {}) 
     },
     cards: editorial.slots.map((slot, index) => {
       const event = eventMap.get(slot.event_id)
+      const supportingEvents = (slot.supporting_event_ids ?? []).map((eventId) => eventMap.get(eventId))
       return {
         index: index + 2,
         role: slot.role,
         event_id: event.event_id,
+        ...(slot.supporting_event_ids ? { supporting_event_ids: [...slot.supporting_event_ids] } : {}),
+        ...(slot.evidence_claim_ids ? { evidence_claim_ids: [...slot.evidence_claim_ids] } : {}),
         market: event.market,
         section: slot.section ?? 'preview',
         date_label: slot.date_label?.trim() ?? eventDateLabel(event),
         time_label: Object.hasOwn(slot, 'time_label') ? slot.time_label?.trim() ?? null : timeLabel(event),
         title: event.title,
+        ...(slot.headline ? { headline: slot.headline.trim() } : {}),
+        ...(slot.chapter ? { chapter: slot.chapter.trim() } : {}),
         fact: event.fact,
-        box_label: slot.box_label?.trim() ?? '我會看什麼',
+        box_label: slot.box_label?.trim() ?? profile.previewBoxLabel,
         watch: slot.watch.trim(),
         details: slot.details.map((detail) => ({
           label: detail.label.trim(),
           text: detail.text.trim(),
+          ...(detail.hero === true ? { hero: true } : {}),
         })),
         uncertainty: event.uncertainty,
-        source_labels: sourceLabels(event, sourceMap),
+        source_labels: sourceLabels([event, ...supportingEvents], sourceMap, slot.evidence_claim_ids),
         footer_note: slot.footer_note?.trim() ?? null,
         tone: slot.tone ?? (slot.role.endsWith('-close') ? 'dark' : 'light'),
       }

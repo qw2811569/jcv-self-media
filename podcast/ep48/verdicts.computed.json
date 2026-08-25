@@ -1,0 +1,188 @@
+{
+  "_purpose": "機械算出的開獎結果。verdict 由契約 ＋ 報酬掃描決定，不經 LLM。",
+  "_ruling": "baseline 一律取 source episode 每檔 issuance contract/profile，不用象限猜。EP48 target 的 post-result adjudication 只從 ep48/forecast-contracts.json 讀取；owner rulings=無；invalidation_void=EP48-VOID-EP46-INVALIDATIONS。裁定效果由 baseline/effective verdict 機械重算並與 disclosure 對帳，不反寫 source 事前尺。",
+  "episode": "ep48",
+  "computed_at": null,
+  "parent_population": "ep46/published-calls.json",
+  "source_contracts": "ep46/forecast-contracts.json",
+  "target_contracts": "ep48/forecast-contracts.json",
+  "strip": {
+    "大中": 0,
+    "中": 3,
+    "失準": 2,
+    "平手": 3
+  },
+  "data_pending": 0,
+  "hit_rate_pct": 60,
+  "hit_rate_basis": "（大中＋中）÷（大中＋中＋失準）；平手不進分母",
+  "results": [
+    {
+      "call_id": "EP46-2347",
+      "code": "2347",
+      "name": "聯強",
+      "quadrant": 1,
+      "issuance_profile": "quadrants-v2.q1-latent@1",
+      "profile": "quadrants-v2.q1-latent@1",
+      "baseline_verdict": "失準",
+      "post_result_ruling": null,
+      "excess_pp": -2.4812,
+      "verdict": "失準",
+      "trace": [
+        "excess = -2.4812 pp（total_return_adjusted）",
+        "issuance contract: ep46/forecast-contracts.json#EP46-2347 → quadrants-v2.q1-latent@1",
+        "invalidation: 已由 EP48-VOID-EP46-INVALIDATIONS 作廢（EP46 owner 裁定 2026-08-21，範圍 all_source_invalidations）",
+        "  原線指紋 f34fe645ac5bc242d591e07493d990061f8368a3b5c9d482510fbb60f4f23d5d——作廢的是這一份內容，之後被改就對不上",
+        "  理由：EP46 卡④八檔的 invalidation 全部是 agent 依 ep-planning-checklist「必填 invalidation」自動起草的個股價格線，主持人本人從未寫過任何一條。主持人 2026-08-21 原話：「我每檔沒有寫一條線喔」、「我的判斷基準是跟大盤的走勢去對比，你要求每週的四格都要背離根本強人所難」。八個門檻數字逐條 grep 公開卡 HTML、draft.md、逐字稿與上架文案，命中 0，只存在於內部 JSON，因此作廢不動到任何對外承諾。作廢後判定一律回到 threshold 的期末超額報酬，也就是主持人真正使用的尺。",
+        "（本檔失效線已作廢，判定只走期末超額報酬）",
+        "baseline: threshold（outperform）→ 失準"
+      ]
+    },
+    {
+      "call_id": "EP46-6409",
+      "code": "6409",
+      "name": "旭隼",
+      "quadrant": 1,
+      "issuance_profile": "quadrants-v2.q1-latent@1",
+      "profile": "quadrants-v2.q1-latent@1",
+      "baseline_verdict": "平手",
+      "post_result_ruling": null,
+      "excess_pp": -0.7112,
+      "verdict": "平手",
+      "trace": [
+        "excess = -0.7112 pp（total_return_adjusted）",
+        "issuance contract: ep46/forecast-contracts.json#EP46-6409 → quadrants-v2.q1-latent@1",
+        "invalidation: 已由 EP48-VOID-EP46-INVALIDATIONS 作廢（EP46 owner 裁定 2026-08-21，範圍 all_source_invalidations）",
+        "  原線指紋 23412d516ab45d9fba845924131c7a9bc8c79d122f5fff6e2cbd154e84de134e——作廢的是這一份內容，之後被改就對不上",
+        "  理由：EP46 卡④八檔的 invalidation 全部是 agent 依 ep-planning-checklist「必填 invalidation」自動起草的個股價格線，主持人本人從未寫過任何一條。主持人 2026-08-21 原話：「我每檔沒有寫一條線喔」、「我的判斷基準是跟大盤的走勢去對比，你要求每週的四格都要背離根本強人所難」。八個門檻數字逐條 grep 公開卡 HTML、draft.md、逐字稿與上架文案，命中 0，只存在於內部 JSON，因此作廢不動到任何對外承諾。作廢後判定一律回到 threshold 的期末超額報酬，也就是主持人真正使用的尺。",
+        "（本檔失效線已作廢，判定只走期末超額報酬）",
+        "baseline: threshold（outperform）→ 平手"
+      ]
+    },
+    {
+      "call_id": "EP46-3017",
+      "code": "3017",
+      "name": "奇鋐",
+      "quadrant": 2,
+      "issuance_profile": "quadrants-v2.q2-no-chase@2",
+      "profile": "quadrants-v2.q2-no-chase@2",
+      "baseline_verdict": "中",
+      "post_result_ruling": null,
+      "excess_pp": -9.5327,
+      "verdict": "中",
+      "trace": [
+        "excess = -9.5327 pp（total_return_adjusted）",
+        "issuance contract: ep46/forecast-contracts.json#EP46-3017 → quadrants-v2.q2-no-chase@2",
+        "invalidation: 已由 EP48-VOID-EP46-INVALIDATIONS 作廢（EP46 owner 裁定 2026-08-21，範圍 all_source_invalidations）",
+        "  原線指紋 3654bd90d69f16dc5c605480bb7e850b017050c65f6bccbd1ea07bcf4606c534——作廢的是這一份內容，之後被改就對不上",
+        "  理由：EP46 卡④八檔的 invalidation 全部是 agent 依 ep-planning-checklist「必填 invalidation」自動起草的個股價格線，主持人本人從未寫過任何一條。主持人 2026-08-21 原話：「我每檔沒有寫一條線喔」、「我的判斷基準是跟大盤的走勢去對比，你要求每週的四格都要背離根本強人所難」。八個門檻數字逐條 grep 公開卡 HTML、draft.md、逐字稿與上架文案，命中 0，只存在於內部 JSON，因此作廢不動到任何對外承諾。作廢後判定一律回到 threshold 的期末超額報酬，也就是主持人真正使用的尺。",
+        "（本檔失效線已作廢，判定只走期末超額報酬）",
+        "baseline: two_stage_no_chase（2026-08-08 stage_a 作廢）→ 中"
+      ]
+    },
+    {
+      "call_id": "EP46-3443",
+      "code": "3443",
+      "name": "創意",
+      "quadrant": 2,
+      "issuance_profile": "quadrants-v2.q2-no-chase@2",
+      "profile": "quadrants-v2.q2-no-chase@2",
+      "baseline_verdict": "失準",
+      "post_result_ruling": null,
+      "excess_pp": 3.7295,
+      "verdict": "失準",
+      "trace": [
+        "excess = 3.7295 pp（total_return_adjusted）",
+        "issuance contract: ep46/forecast-contracts.json#EP46-3443 → quadrants-v2.q2-no-chase@2",
+        "invalidation: 已由 EP48-VOID-EP46-INVALIDATIONS 作廢（EP46 owner 裁定 2026-08-21，範圍 all_source_invalidations）",
+        "  原線指紋 7d2775870c35896f447ee046cfc8ad07a4fad973d391d12c87b8e046a8dddef8——作廢的是這一份內容，之後被改就對不上",
+        "  理由：EP46 卡④八檔的 invalidation 全部是 agent 依 ep-planning-checklist「必填 invalidation」自動起草的個股價格線，主持人本人從未寫過任何一條。主持人 2026-08-21 原話：「我每檔沒有寫一條線喔」、「我的判斷基準是跟大盤的走勢去對比，你要求每週的四格都要背離根本強人所難」。八個門檻數字逐條 grep 公開卡 HTML、draft.md、逐字稿與上架文案，命中 0，只存在於內部 JSON，因此作廢不動到任何對外承諾。作廢後判定一律回到 threshold 的期末超額報酬，也就是主持人真正使用的尺。",
+        "（本檔失效線已作廢，判定只走期末超額報酬）",
+        "baseline: two_stage_no_chase（2026-08-08 stage_a 作廢）→ 失準"
+      ]
+    },
+    {
+      "call_id": "EP46-8299",
+      "code": "8299",
+      "name": "群聯",
+      "quadrant": 3,
+      "issuance_profile": "quadrants-v2.q3-flow-out@1",
+      "profile": "quadrants-v2.q3-flow-out@1",
+      "baseline_verdict": "平手",
+      "post_result_ruling": null,
+      "excess_pp": 1.0188,
+      "verdict": "平手",
+      "trace": [
+        "excess = 1.0188 pp（total_return_adjusted）",
+        "issuance contract: ep46/forecast-contracts.json#EP46-8299 → quadrants-v2.q3-flow-out@1",
+        "invalidation: 已由 EP48-VOID-EP46-INVALIDATIONS 作廢（EP46 owner 裁定 2026-08-21，範圍 all_source_invalidations）",
+        "  原線指紋 91a9c32abd68ba0c90ec9e5b24a29760b14125aeebbc0429e2acfa8b8458055c——作廢的是這一份內容，之後被改就對不上",
+        "  理由：EP46 卡④八檔的 invalidation 全部是 agent 依 ep-planning-checklist「必填 invalidation」自動起草的個股價格線，主持人本人從未寫過任何一條。主持人 2026-08-21 原話：「我每檔沒有寫一條線喔」、「我的判斷基準是跟大盤的走勢去對比，你要求每週的四格都要背離根本強人所難」。八個門檻數字逐條 grep 公開卡 HTML、draft.md、逐字稿與上架文案，命中 0，只存在於內部 JSON，因此作廢不動到任何對外承諾。作廢後判定一律回到 threshold 的期末超額報酬，也就是主持人真正使用的尺。",
+        "（本檔失效線已作廢，判定只走期末超額報酬）",
+        "baseline: threshold（underperform）→ 平手"
+      ]
+    },
+    {
+      "call_id": "EP46-2458",
+      "code": "2458",
+      "name": "義隆",
+      "quadrant": 3,
+      "issuance_profile": "quadrants-v2.q3-flow-out@1",
+      "profile": "quadrants-v2.q3-flow-out@1",
+      "baseline_verdict": "平手",
+      "post_result_ruling": null,
+      "excess_pp": 1.554,
+      "verdict": "平手",
+      "trace": [
+        "excess = 1.5540 pp（total_return_adjusted）",
+        "issuance contract: ep46/forecast-contracts.json#EP46-2458 → quadrants-v2.q3-flow-out@1",
+        "invalidation: 已由 EP48-VOID-EP46-INVALIDATIONS 作廢（EP46 owner 裁定 2026-08-21，範圍 all_source_invalidations）",
+        "  原線指紋 1077e125ef1107c3396e8152e1078fadc57b8caec345180041212c45e3078ff5——作廢的是這一份內容，之後被改就對不上",
+        "  理由：EP46 卡④八檔的 invalidation 全部是 agent 依 ep-planning-checklist「必填 invalidation」自動起草的個股價格線，主持人本人從未寫過任何一條。主持人 2026-08-21 原話：「我每檔沒有寫一條線喔」、「我的判斷基準是跟大盤的走勢去對比，你要求每週的四格都要背離根本強人所難」。八個門檻數字逐條 grep 公開卡 HTML、draft.md、逐字稿與上架文案，命中 0，只存在於內部 JSON，因此作廢不動到任何對外承諾。作廢後判定一律回到 threshold 的期末超額報酬，也就是主持人真正使用的尺。",
+        "（本檔失效線已作廢，判定只走期末超額報酬）",
+        "baseline: threshold（underperform）→ 平手"
+      ]
+    },
+    {
+      "call_id": "EP46-3583",
+      "code": "3583",
+      "name": "辛耘",
+      "quadrant": 4,
+      "issuance_profile": "quadrants-v2.q4-divergence-avoid@2",
+      "profile": "quadrants-v2.q4-divergence-avoid@2",
+      "baseline_verdict": "中",
+      "post_result_ruling": null,
+      "excess_pp": 0.2747,
+      "verdict": "中",
+      "trace": [
+        "excess = 0.2747 pp（total_return_adjusted）",
+        "issuance contract: ep46/forecast-contracts.json#EP46-3583 → quadrants-v2.q4-divergence-avoid@2",
+        "invalidation: 已由 EP48-VOID-EP46-INVALIDATIONS 作廢（EP46 owner 裁定 2026-08-21，範圍 all_source_invalidations）",
+        "  原線指紋 1e3e285ec96ebeaa0365d010233d0d2cc56af87b1fe228e72e31a2cc5e09be62——作廢的是這一份內容，之後被改就對不上",
+        "  理由：EP46 卡④八檔的 invalidation 全部是 agent 依 ep-planning-checklist「必填 invalidation」自動起草的個股價格線，主持人本人從未寫過任何一條。主持人 2026-08-21 原話：「我每檔沒有寫一條線喔」、「我的判斷基準是跟大盤的走勢去對比，你要求每週的四格都要背離根本強人所難」。八個門檻數字逐條 grep 公開卡 HTML、draft.md、逐字稿與上架文案，命中 0，只存在於內部 JSON，因此作廢不動到任何對外承諾。作廢後判定一律回到 threshold 的期末超額報酬，也就是主持人真正使用的尺。",
+        "（本檔失效線已作廢，判定只走期末超額報酬）",
+        "baseline: threshold（risk_reward_no_position · no-tie）→ 中"
+      ]
+    },
+    {
+      "call_id": "EP46-6515",
+      "code": "6515",
+      "name": "穎崴",
+      "quadrant": 4,
+      "issuance_profile": "quadrants-v2.q4-divergence-avoid@2",
+      "profile": "quadrants-v2.q4-divergence-avoid@2",
+      "baseline_verdict": "中",
+      "post_result_ruling": null,
+      "excess_pp": -3.926,
+      "verdict": "中",
+      "trace": [
+        "excess = -3.9260 pp（total_return_adjusted）",
+        "issuance contract: ep46/forecast-contracts.json#EP46-6515 → quadrants-v2.q4-divergence-avoid@2",
+        "invalidation: 已由 EP48-VOID-EP46-INVALIDATIONS 作廢（EP46 owner 裁定 2026-08-21，範圍 all_source_invalidations）",
+        "  原線指紋 f3b16aedde4fff2bdabd96dcc69d82466eb072af0735914734ba5044ab3cbe23——作廢的是這一份內容，之後被改就對不上",
+        "  理由：EP46 卡④八檔的 invalidation 全部是 agent 依 ep-planning-checklist「必填 invalidation」自動起草的個股價格線，主持人本人從未寫過任何一條。主持人 2026-08-21 原話：「我每檔沒有寫一條線喔」、「我的判斷基準是跟大盤的走勢去對比，你要求每週的四格都要背離根本強人所難」。八個門檻數字逐條 grep 公開卡 HTML、draft.md、逐字稿與上架文案，命中 0，只存在於內部 JSON，因此作廢不動到任何對外承諾。作廢後判定一律回到 threshold 的期末超額報酬，也就是主持人真正使用的尺。",
+        "（本檔失效線已作廢，判定只走期末超額報酬）",
+        "baseline: threshold（risk_reward_no_position · no-tie）→ 中"
+      ]
+    }
+  ]
+}

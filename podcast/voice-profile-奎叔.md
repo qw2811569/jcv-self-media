@@ -178,6 +178,8 @@ AI 寫文案的慣性病,逐型全禁:
 > 這是單人口播節目,節目裡沒有第二個下判斷的人。
 > 自檢:那句話的主詞如果換成「我」還通順,就必須是「我」。
 
+> **2026-08-24 載體邊界補充（用戶裁定）：**上述「自己的判斷用我」適用於 Podcast 口播與 shorts 口語；對 `weekly_taiwan_watch`／`weekly_event_review` carousel 公開卡面，圖卡本身已有作者語境，依 `card-format-system.md` 的 `CARD-CARRIER-01` 直寫事件、方向與條件，不重複印「我／我們」。這個例外只管卡面密度，不能拿來刪改 Podcast 稿、逐字稿或音檔的第一人稱。其他圖卡仍按本節 speech act 裁定，不得自行類推。
+
 ## 15. 爆紅片段提取工法(2026-07-21 · 七支高流量 shorts 三方逐字稿分析定版 · 語料 .tmp/shorts-analysis/ · **shorts 與長篇稿都適用,用途=長篇寫稿參考**)
 
 **結構規則穩定 ID**(gate 引用用 ID,不複述句子,防兩檔漂移):STR-01 問答鏈骨架 · STR-02 段首命題句 · STR-03 數字後 verdict · STR-04 整集 callback · STR-05 標題主角 8-12 秒到場 · STR-06 禁開場辯護句

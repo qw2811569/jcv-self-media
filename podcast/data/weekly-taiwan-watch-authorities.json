@@ -22,6 +22,16 @@
       "hosts": ["investor.analog.com", "analogdevices.gcs-web.com"]
     },
     {
+      "authority_id": "sec",
+      "publisher": "U.S. Securities and Exchange Commission",
+      "hosts": ["www.sec.gov"]
+    },
+    {
+      "authority_id": "nasdaq",
+      "publisher": "Nasdaq",
+      "hosts": ["www.nasdaq.com", "api.nasdaq.com"]
+    },
+    {
       "authority_id": "federal-reserve",
       "publisher": "Federal Reserve",
       "hosts": ["www.federalreserve.gov"]
@@ -50,6 +60,16 @@
       "authority_id": "bls",
       "publisher": "U.S. Bureau of Labor Statistics",
       "hosts": ["www.bls.gov"]
+    },
+    {
+      "authority_id": "jentech",
+      "publisher": "健策精密工業股份有限公司",
+      "hosts": ["www.jentech.com.tw"]
+    },
+    {
+      "authority_id": "kaori",
+      "publisher": "高力熱處理工業股份有限公司",
+      "hosts": ["www.kaori.com.tw"]
     }
   ]
 }

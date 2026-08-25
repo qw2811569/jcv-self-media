@@ -46,6 +46,13 @@ const LOCKED_RULES = {
     'line-height': '1.42',
     'font-weight': '900',
   },
+  'html[data-series="weekly-event-review"] .event-card .detail-text': {
+    'font-size': '28px',
+    'line-height': '1.28',
+  },
+  'html[data-series="weekly-event-review"] .detail.stance': {
+    'box-shadow': 'inset 8px 0 0 var(--orange)',
+  },
   '.series-tag': {
     'font-size': '19px',
   },
@@ -95,8 +102,8 @@ export function weeklyTaiwanWatchVisualLockErrors(html) {
 
   const sections = [...String(html).matchAll(/<section class="([^"]*\bcard\b[^"]*)" data-role="([^"]+)"/gu)]
     .map((match) => ({ classes: match[1].split(/\s+/u), role: match[2] }))
-  if (sections.length < 5 || sections.length > 9) {
-    errors.push(`visual LOCK 卡數必須介於 5 至 9，現在 ${sections.length}`)
+  if (sections.length < 4 || sections.length > 9) {
+    errors.push(`visual LOCK 卡數必須介於 4 至 9，現在 ${sections.length}`)
   } else {
     if (sections[0].role !== 'cover') errors.push(`visual LOCK 第 1 張 role 必須 cover，目前 ${sections[0].role}`)
     if (new Set(sections.map((section) => section.role)).size !== sections.length) {

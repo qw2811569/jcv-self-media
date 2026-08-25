@@ -1,6 +1,6 @@
 # 《韭菜之聲》受眾輪廓與 Tone & Manner
 
-> **CANONICAL · v1.5 · 2026-08-17**
+> **CANONICAL · v1.6 · 2026-08-22**
 >
 > 本檔管受眾證據、進場狀態、內容任務、語氣常數、載體差異、生成前 gate 與量測假說。
 >
@@ -229,6 +229,26 @@ Brief 必須綁本檔、`voice-profile-奎叔.md`、`card-format-system.md` 的 
 - `OBSERVED`／`INFERRED`／`UNKNOWN`／禁止推論；
 - 一個待驗假說與單一 primary metric；
 - 績效、估值兩個條件區塊。適用就填完整口徑；不適用就寫理由，其他欄位保持 `null`。
+
+EP48 起，只要 `planned_outputs` 含 `carousel`，就必須填 `carousel_scopes[]`，而且每個 current
+carousel 最上層系列目錄都要恰好宣告一次；反過來，已出現 HTML／HTM／PNG／JPG 卡面 artifact
+卻漏宣告 `planned_outputs: carousel` 也直接 BLOCK。忘了填不能再靜默沿用 episode 層；每筆是 closed
+discriminated union：
+
+- `{ scope, audience_binding: "episode" }`：明文沿用 episode 層四欄。
+- `{ scope, audience_binding: "override", named_subject, current_conflict,
+  stock_or_financial_payoff, next_public_checkpoint }`：該系列改用自己的四欄。
+
+`scope` 必須等於 `ep<N>/` 直下的實際系列目錄名；深層卡面 artifact 仍以最上層系列目錄綁定。
+EP48 起 carousel 不得用 episode root 的虛擬 scope。scope inventory 與 audience output detection
+共用同一套 public artifact discovery，大小寫不拘地涵蓋 `.html`／`.htm`／`.png`／`.jpg`／`.jpeg`；
+有 HTML／HTM 時 receipt 鎖 source，PNG／JPG-only 時直接鎖圖片。
+`override` 四欄各自都要非空，且各自不能只是 episode 同名欄位的逐字、空白、標點或符號變體；
+若四欄本來就適用，應宣告 `episode`，不要複製一份假 override。`audience_version`、
+`primary_entry_state` 與 `canonical_refs` 永遠只存在 episode 層，series 不得覆寫。
+`check-card-process` 會對 declared scopes 與 current carousel 系列目錄做 exact coverage，再把 resolved
+四欄綁進各 scope receipt；語意是否真的對得上卡面仍由 `CARD-AUD-01` 兩名 reviewer 負責，machine
+PASS 不冒充內容判讀。
 
 公開稿與卡都定版後，以
 [`tools/audience-tone-signoff.template.json`](./tools/audience-tone-signoff.template.json)

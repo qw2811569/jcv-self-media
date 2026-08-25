@@ -1,0 +1,269 @@
+{
+  "episode": "EP48",
+  "reviews": [
+    {
+      "scope": "上週大小事開獎",
+      "reviewed_at": "2026-08-24 22:56:22",
+      "reviewers": [
+        "Claude CLI 2.1.241（R8／R8.1 散熱證據／carrier boundary／1080＋240px hostile review）",
+        "Codex（R8 audience／source binding／current visual review）"
+      ],
+      "audited": [
+        "audience-and-tone.md",
+        "voice-profile-奎叔.md",
+        "card-format-system.md",
+        "ep48/audience-brief.json",
+        "ep48/reviews/claude-codex-event-card-typography-r3-2026-08-24.md",
+        "ep48/reviews/claude-codex-current-gates-shorts-r5-2026-08-24.md",
+        "ep48/reviews/claude-codex-ig-labels-r6-2026-08-24.md",
+        "ep48/reviews/claude-codex-event-cover-named-stock-r7-2026-08-24.md",
+        "ep48/reviews/claude-codex-event-thermal-page-r8-2026-08-24.md",
+        "ep48/上週大小事開獎/EP48-上週大小事開獎-01-cover.png",
+        "ep48/上週大小事開獎/EP48-上週大小事開獎-02-review-1.png",
+        "ep48/上週大小事開獎/EP48-上週大小事開獎-03-review-2.png",
+        "ep48/上週大小事開獎/EP48-上週大小事開獎-04-review-3.png",
+        "ep48/上週大小事開獎/EP48-上週大小事開獎-05-review-4-close.png",
+        "data/raw/6620ada5618c9dba24382be089722b3d3801aca37374d853fa5962738b0f3f85.json",
+        "data/raw/14e2b5e37d54696542f8c1219eaecb5af0b107f0daa73549c52de00676a53edc.json",
+        "data/raw/589c07d232ce939819870e408d7a3d53561539d9a865692b5c064d9aaae3e80e.json",
+        "data/raw/696a9c3777b6705d149f780f480f88c3d004dc854638aa0746039034eaaff2ee.json",
+        "data/raw/ab246fa229f29477444bd0322783003a080bc16390f9c1e6c2d6ac7013630245.json",
+        "data/raw/b4a39fa40771f5d53f77bb5c37150e51b710c38e4856f57a36c647a421080fd5.json",
+        "data/raw/bd58423914dfaa9da68d0192db9da71ad3b238eb08121232e686d15e434fcdb1.json",
+        "data/raw/20c199c1c677a05dc61ac53b610fb15b7bc4b606a313d8b4c5649973661a7443.json",
+        "data/raw/939d97c78027f7de51e149d865971396633c9e40aa3f0d947e46bc8947b79071.json"
+      ],
+      "items": {
+        "CARD-COPY-04": {
+          "status": "pass",
+          "note": "none。五張 current PNG 逐張讀過；封面以奇鋐的除息日與整週反差進場。第 4 頁直接並列奇鋐、健策、雙鴻、高力的同窗還原報酬，並把判斷明限於這四檔；四張內頁都有價格反應、目前判斷與下一個公開檢查點，沒有『我／我們』或輸贏包裝。"
+        },
+        "CARD-COPY-05": {
+          "status": "pass",
+          "note": "none。封面與四張事件卡沒有 gate、receipt、schema、分工、資料流程或「另一份卡」等製作過程文字。"
+        },
+        "CARD-ILLO-02": {
+          "status": "n_a",
+          "note": "n/a。全系列為 deterministic HTML/CSS 加瀏覽器截圖，AI 生圖 0 輪。"
+        },
+        "CARD-PROC-01": {
+          "status": "pass",
+          "note": "動手前與修正時實讀 audience-and-tone.md、voice-profile-奎叔.md、card-format-system.md、ep48/audience-brief.json、current editorial／calendar／card-data、research.md 與 R8 Claude hostile review。第 4 頁只採已綁來源的同窗還原報酬；上市用 TWSE、上櫃用 TPEx，並用健策／高力官網與商業周刊交叉核對散熱供應鏈分類。"
+        },
+        "CARD-PROC-02": {
+          "status": "pass",
+          "note": "Codex 依主持人指示把第 4 頁從聯準會總經縮為四檔散熱股比較；Claude R8 指出產業級外推風險，Codex 將結論收斂為『這四檔走勢已分化』，Claude R8.1 再驗 1080／240px 後 PASS。本頁四檔比較未在 EP48 口播逐字出現，定位為使用者指示下的研究延伸，正式錄音綁定標記 semantic_adaptation_not_verbatim；不得宣稱 Podcast 說過四檔比較。"
+        },
+        "CARD-COVER-02": {
+          "status": "pass",
+          "note": "主標：奇鋐除息日上漲，一週卻跌 10.79%\n具體錨點：2026-08-19(Wed) 奇鋐除息日名目 +1.98%、還原後 +2.66%；2026-08-14(Fri) 至 2026-08-21(Fri) 還原後 −10.79%。\n觀眾問題：除息日上漲，為何整週仍跌逾一成；散熱同業同週是否同方向？\n淘汰平淡候選：聯準會紀要後台股分歧——太宏觀，且和持有散熱股的散戶距離太遠。\n副題範圍：奇鋐、健策、雙鴻與高力只比較同窗絕對還原報酬，不把一檔外推為整個族群。"
+        },
+        "CARD-AUD-01": {
+          "status": "pass",
+          "note": "primary entry state=newcomer。封面先用奇鋐交付直接利害：除息日上漲，但一週仍跌 10.79%。卡 2 到卡 5 依序交付奇鋐、ADI、四檔散熱股與外銷訂單的價格反應、目前判斷與下一個條件；第 4 頁直接比較四檔強弱並禁止由單一個股外推族群，不用第一人稱或輸贏框架。"
+        }
+      },
+      "cards": [
+        {
+          "rel": "上週大小事開獎/EP48-上週大小事開獎.html",
+          "sha256": "d0a98a2bb46737cce05bc6da1732a416e0c46dc0d05adc66fb6b6915ea53fddc"
+        }
+      ],
+      "audience": {
+        "brief_sha256": "79229691a96a1ffbf41ff7b61a1fa32186555257909933df33a6256db076ac09",
+        "audience_version": "1.6",
+        "primary_entry_state": "newcomer",
+        "scope": "上週大小事開獎",
+        "audience_binding": "override",
+        "named_subject": "奇鋐除息與後兩日走勢、奇鋐／健策／雙鴻／高力同週強弱、ADI 財報公布後股價，以及七月外銷訂單公布後的盤面分歧。",
+        "current_conflict": "奇鋐一週跌 10.79%，但同週健策漲 11.12%、雙鴻跌 4.06%、高力跌 14.84%；散熱股沒有一起漲跌。ADI 財報優於預期但股價收跌，外銷訂單創高後也不是全面買盤。",
+        "stock_or_financial_payoff": "每頁先給實際價格反應，再給可追蹤的主觀判斷；散熱頁把四檔同窗報酬放在一起，避免用奇鋐一檔代替整個族群。圖卡直接寫結論，不重複自稱「我」，也不以命中、分數或輸贏包裝。",
+        "next_public_checkpoint": "下一期接續前一週發布的《每週台股大小事》；個股續看健策能否續強，以及奇鋐與高力能否止跌。",
+        "canonical_refs": [
+          {
+            "rel": "audience-and-tone.md",
+            "sha256": "20fd591598b442f78d9c61b3d0d9e031119dc8874e7c816ea496fd75434fa334"
+          },
+          {
+            "rel": "voice-profile-奎叔.md",
+            "sha256": "1bd989f778f3e5ce18c50003c9d8eb1a819d32d471921dc84d23608426194489"
+          },
+          {
+            "rel": "card-format-system.md",
+            "sha256": "6d78652816329ad1dc48fdb0d8567de388526dbe2732b12d1979cb2243548374"
+          }
+        ]
+      }
+    },
+    {
+      "scope": "下週族群風向",
+      "reviewed_at": "2026-08-24 14:22:10",
+      "reviewers": [
+        "Claude CLI 2.1.241（R5 published-byte currentness recheck）",
+        "Codex（R5 published HTML／4 PNG hash recheck；未重產）"
+      ],
+      "audited": [
+        "audience-and-tone.md",
+        "voice-profile-奎叔.md",
+        "card-format-system.md",
+        "ep48/audience-brief.json",
+        "ep48/reviews/claude-next-week-visual-r1-r2-2026-08-23.md",
+        "ep48/reviews/claude-card-compression-and-roster-r3-r4-2026-08-23.md",
+        "ep48/reviews/claude-codex-current-gates-shorts-r5-2026-08-24.md",
+        "ep48/biaotai-scan.json",
+        "ep48/selection-preflight.json",
+        "ep48/下週族群風向/EP48-下週族群風向-01-封面.png",
+        "ep48/下週族群風向/EP48-下週族群風向-02-上週開獎.png",
+        "ep48/下週族群風向/EP48-下週族群風向-03-籌碼矩陣.png",
+        "ep48/下週族群風向/EP48-下週族群風向-04-排行.png"
+      ],
+      "items": {
+        "CARD-COPY-04": {
+          "status": "pass",
+          "note": "none。四張 current PNG 逐張讀過；卡 2 已刪除計算期間、計分方法與找機會／擋風險的重複解釋，直接交付 3／8、扣平手後 3／5 與逐檔結果。卡 3、卡 4 使用同一正式 7 檔，不再公開兩份名單。"
+        },
+        "CARD-COPY-05": {
+          "status": "pass",
+          "note": "none。公開頁沒有候選池、shadow、淘汰名單、scanner、policy、hash、receipt、gate 或分工說明；卡 3 只列正式名單的證據，卡 4 才做四象限判讀。"
+        },
+        "CARD-ILLO-02": {
+          "status": "n_a",
+          "note": "n/a。全系列為 deterministic HTML/CSS 加瀏覽器截圖，AI 生圖 0 輪。"
+        },
+        "CARD-PROC-01": {
+          "status": "pass",
+          "note": "實讀 audience-and-tone.md、voice-profile-奎叔.md、card-format-system.md、ep48/audience-brief.json、EP46 同格式、current A3 biaotai scan／selection preflight／finalization／forecast contract／frozen calls 與 R1／R2 補盲紀錄。出圖只讀 frozen hashes，沒有人工換股。"
+        },
+        "CARD-PROC-02": {
+          "status": "pass",
+          "note": "Claude R3 確認卡 2 刪除方法說明正確，但 BLOCK footer 漏掉「失準項目不回頭改寫」；Codex 補回。主持人再指出卡 3、卡 4 股票不同，Codex 將公開卡 3 改為與卡 4 完全相同的正式 7 檔與順序，並新增 fail-closed 代碼比對。Claude R4 重驗 1080／240px 後 PASS；兩方均未代替主持人 visual signoff。"
+        },
+        "CARD-COVER-02": {
+          "status": "pass",
+          "note": "主標：下週誰先表態？\n具體錨點：全市場掃出 7 檔之後；下週正式 7 檔，1／2／2／2。\n觀眾問題：下週哪一格會先表態？\n淘汰平淡候選：下週觀察八檔——硬湊八檔，而且只有名單數量，沒有判讀問題。"
+        },
+        "CARD-AUD-01": {
+          "status": "pass",
+          "note": "primary entry state=newcomer。卡 2 結果先行，用 EP46 四象限卡八檔開獎並明標兩檔含除息還原；卡 3 與卡 4 都只交付同一正式 7 檔，卡 3 給籌碼與報酬證據，卡 4 給 1／2／2／2 四象限判讀。新觀眾不必理解內部候選池即可讀懂；next checkpoint 為 2026-08-28(Fri) 收盤由 EP50 逐檔開獎。"
+        }
+      },
+      "cards": [
+        {
+          "rel": "下週族群風向/EP48-下週族群風向.html",
+          "sha256": "bfb6dd13ff654eee9cd291958de005c3e42bbce32743c43649b0201427b360e4"
+        }
+      ],
+      "audience": {
+        "brief_sha256": "79229691a96a1ffbf41ff7b61a1fa32186555257909933df33a6256db076ac09",
+        "audience_version": "1.6",
+        "primary_entry_state": "newcomer",
+        "scope": "下週族群風向",
+        "audience_binding": "override",
+        "named_subject": "下週正式 7 檔：豐泰、富喬、萬海、大聯大、強茂、楠梓電與興勤；四格分別表示籌碼已進、價格已發動、資金流出與外資投信分歧。",
+        "current_conflict": "法人在買不等於下週還能追；價格尚未反映、已大漲、資金流出與外資投信對做，是四種不同的風險狀態。",
+        "stock_or_financial_payoff": "讀者先看同一份 7 檔名單的籌碼與報酬證據，再看四格定位；區分「可繼續找機會」、「已發動別追」、「流出要避」與「分歧先看戲」，不把排名當買進順序。",
+        "next_public_checkpoint": "2026-08-28(Fri) 收盤回看這 7 檔相對大盤的價格反應；名單與評估窗不因結果回頭改寫。",
+        "canonical_refs": [
+          {
+            "rel": "audience-and-tone.md",
+            "sha256": "20fd591598b442f78d9c61b3d0d9e031119dc8874e7c816ea496fd75434fa334"
+          },
+          {
+            "rel": "voice-profile-奎叔.md",
+            "sha256": "1bd989f778f3e5ce18c50003c9d8eb1a819d32d471921dc84d23608426194489"
+          },
+          {
+            "rel": "card-format-system.md",
+            "sha256": "6d78652816329ad1dc48fdb0d8567de388526dbe2732b12d1979cb2243548374"
+          }
+        ]
+      }
+    },
+    {
+      "scope": "每週台股大小事",
+      "reviewed_at": "2026-08-24 15:58:00",
+      "reviewers": [
+        "Claude CLI 2.1.241（R7 current 4 cards／Monday-publish／1080／240px review）",
+        "Codex（R7 current 4 cards／Monday-publish／source／1080／240px review）"
+      ],
+      "audited": [
+        "audience-and-tone.md",
+        "voice-profile-奎叔.md",
+        "card-format-system.md",
+        "ep48/audience-brief.json",
+        "ep48/reviews/claude-codex-blindspot-review-2026-08-23.md",
+        "ep48/reviews/kcfed-jackson-hole-source-refresh-2026-08-24.md",
+        "ep48/reviews/claude-codex-weekly-carrier-source-r1-2026-08-24.md",
+        "ep48/reviews/claude-codex-current-gates-shorts-r5-2026-08-24.md",
+        "ep48/reviews/claude-codex-ig-labels-r6-2026-08-24.md",
+        "ep48/reviews/claude-codex-weekly-four-card-r7-2026-08-24.md",
+        "ep48/每週台股大小事/EP48-每週台股大小事-01-cover.png",
+        "ep48/每週台股大小事/EP48-每週台股大小事-02-preview-1.png",
+        "ep48/每週台股大小事/EP48-每週台股大小事-03-preview-2.png",
+        "ep48/每週台股大小事/EP48-每週台股大小事-04-preview-3.png"
+      ],
+      "items": {
+        "CARD-COPY-04": {
+          "status": "pass",
+          "note": "none。四張 current PNG 逐張讀過；封面與三張事件卡直接寫事件、事前立場與後續檢查點，不自稱『我／我們』。公開文案以 2026-08-24(Mon) 週一發文日為視角，使用『本週』而非沿用週五錄音的『下週』。"
+        },
+        "CARD-COPY-05": {
+          "status": "pass",
+          "note": "none。封面與三張內容卡沒有 gate、receipt、schema、分工、刪卡理由或其他製作過程文字。"
+        },
+        "CARD-ILLO-02": {
+          "status": "n_a",
+          "note": "n/a。全系列為 deterministic HTML/CSS 加瀏覽器截圖，AI 生圖 0 輪。"
+        },
+        "CARD-PROC-01": {
+          "status": "pass",
+          "note": "動手前與修正時實讀 audience-and-tone.md、voice-profile-奎叔.md、card-format-system.md、ep48/audience-brief.json、EP46 同類事件與 current calendar／editorial／card-data。PCE／GDP、輝達與 Jackson Hole 均維持 facts 與事前判讀分層；除息事實留在 research／feed／Podcast，不為湊頁數入選 current carousel。"
+        },
+        "CARD-PROC-02": {
+          "status": "pass",
+          "note": "Claude R7 唯讀實看 current 四張 1080／240px，複核四張 population、週一發文視角、唯一深底與無除息殘留；Codex 獨立複核並新增『本週／下週』視角 gate。targeted tests 42/42、release gate 兩組／九張與三個 scope card QA 全數 PASS。"
+        },
+        "CARD-COVER-02": {
+          "status": "pass",
+          "note": "主標：每週台股大小事\n具體錨點：本週三件大事；PCE／GDP、輝達財報與央行年會。\n觀眾問題：通膨、AI 需求與利率條件，哪一項先改變市場判讀？\n淘汰平淡候選：下週三件大事加一頁除息校正——沿用週五錄音視角，且對一般散戶的使用價值不足以佔用整頁。"
+        },
+        "CARD-AUD-01": {
+          "status": "pass",
+          "note": "primary entry state=newcomer。封面先交付本週三件大事與同一個判讀問題；卡 2 給 PCE／GDP 的數字方向與利率檢查；卡 3 給輝達需求、營收指引、毛利率與台股價格回看；卡 4 把 Jackson Hole 轉成發言原文、美債殖利率與高估值科技股檢查。payoff 是在本週消息公布前先有明確事前立場與公開檢查點。"
+        }
+      },
+      "cards": [
+        {
+          "rel": "每週台股大小事/EP48-每週台股大小事.html",
+          "sha256": "3883cf2c22ca645ade49a63202a15f6c4d94133a3fd29ce84510ef29dadeacaa"
+        }
+      ],
+      "audience": {
+        "brief_sha256": "79229691a96a1ffbf41ff7b61a1fa32186555257909933df33a6256db076ac09",
+        "audience_version": "1.6",
+        "primary_entry_state": "newcomer",
+        "scope": "每週台股大小事",
+        "audience_binding": "override",
+        "named_subject": "本週三件大事：美國七月 PCE 與第二季 GDP 二估、輝達財報法說，以及傑克森霍爾央行年會。",
+        "current_conflict": "通膨與成長同晚公布，隔天接輝達財報與央行年會；三件事分別檢查利率、AI 需求與高估值科技股。",
+        "stock_or_financial_payoff": "讀者拿到三件大事的公開時間、事前立場與價格檢查點；消息出來後，可分辨通膨、AI 需求與利率條件是否真的改變。",
+        "next_public_checkpoint": "2026-08-26(Wed) 20:30 先看 PCE 與 GDP 二估；輝達法說與央行年會原文公布後，再回看美債殖利率與高估值科技股。",
+        "canonical_refs": [
+          {
+            "rel": "audience-and-tone.md",
+            "sha256": "20fd591598b442f78d9c61b3d0d9e031119dc8874e7c816ea496fd75434fa334"
+          },
+          {
+            "rel": "voice-profile-奎叔.md",
+            "sha256": "1bd989f778f3e5ce18c50003c9d8eb1a819d32d471921dc84d23608426194489"
+          },
+          {
+            "rel": "card-format-system.md",
+            "sha256": "6d78652816329ad1dc48fdb0d8567de388526dbe2732b12d1979cb2243548374"
+          }
+        ]
+      }
+    }
+  ],
+  "_purpose": "§Z 矩陣「只能靠人」那幾條的收據。綁卡面 source 的 SHA-256，綁定檔一改就失效。"
+}

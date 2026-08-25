@@ -13,7 +13,9 @@
 // 反橡皮圖章：
 //   - audited 必須列出**真的存在的路徑**，且至少一條；只寫「有查」不算
 //   - reviewers 至少兩個不同名字（鐵律 7：設計／文案定案不得 solo）
-//   - 每一項的 finding 要嘛寫發現、要嘛明寫 none，空字串一律 FAIL
+//   - structured item 的 status 只接受 pass／blocked／n_a；blocked 一律讓整份收據 FAIL
+//   - 每一項的 note 要嘛寫發現、要嘛明寫 none；空 note 一律 FAIL
+//   - EP47 以前 legacy 字串只相容讀取並明印警告；EP48 起拒收
 //
 // 用法：
 //   node tools/check-card-process.mjs ep42                      # 驗
@@ -24,6 +26,10 @@ import crypto from 'node:crypto'
 
 import {
   AUDIENCE_GATE_SINCE_EPISODE,
+  CAROUSEL_SCOPE_BINDING_SINCE_EPISODE,
+  carouselAudienceForScope,
+  discoverEpisodeArtifactRels,
+  isCarouselArtifactRel,
   readBriefFile,
   validateAudienceBrief,
 } from './lib/audience-tone-contract.mjs'
@@ -50,26 +56,39 @@ const scope = arg('--scope')
 const receiptPath = path.join(epDir, 'card-process-receipt.json')
 const sha = (f) => crypto.createHash('sha256').update(fs.readFileSync(f)).digest('hex')
 
-// HTML 所在資料夾＝一個 scope；遞迴掃描，避免 social/ig/topic 這種深層卡繞過收據。
+// 卡面 artifact 所在資料夾＝一個 receipt scope；遞迴掃描，避免
+// social/ig/topic 這種深層卡或 PNG-only carousel 繞過收據。
+// 有 HTML/HTM 時以 source HTML 綁 receipt；PNG/JPG-only 時直接綁圖片。
 // 單張根目錄卡（每週對帳單）也必須進 gate。
-const scopes = {}
-const htmls = []
-const walkHtml = (dir) => {
-  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
-    const full = path.join(dir, entry.name)
-    if (entry.isDirectory()) walkHtml(full)
-    else if (entry.isFile() && entry.name.endsWith('.html')) {
-      htmls.push(path.relative(epDir, full).split(path.sep).join('/'))
-    }
-  }
+const ROOT_SCOPE_LABEL = '根目錄卡'
+const CARD_HTML = /\.html?$/i
+const scopes = Object.create(null)
+const scopeSeriesByName = new Map()
+let cardArtifacts
+try {
+  cardArtifacts = discoverEpisodeArtifactRels(epDir).filter(isCarouselArtifactRel)
+} catch (error) {
+  console.error(`REFUSE: card artifact discovery 失敗：${error.message}`)
+  process.exit(2)
 }
-walkHtml(epDir)
-for (const rel of htmls.sort()) {
+const artifactsByDirectory = new Map()
+for (const rel of cardArtifacts.sort()) {
   const dirname = path.posix.dirname(rel)
-  const scopeName = dirname === '.' ? '根目錄卡' : dirname
-  ;(scopes[scopeName] ??= []).push(rel)
+  if (!artifactsByDirectory.has(dirname)) artifactsByDirectory.set(dirname, [])
+  artifactsByDirectory.get(dirname).push(rel)
 }
-if (!Object.keys(scopes).length) { console.log(`${epArg} 沒有卡 HTML — 製程收據不適用`); process.exit(0) }
+for (const [dirname, artifacts] of artifactsByDirectory) {
+  const scopeName = dirname === '.' ? ROOT_SCOPE_LABEL : dirname
+  const seriesScope = dirname === '.' ? null : dirname.split('/')[0]
+  if (scopeSeriesByName.has(scopeName) && scopeSeriesByName.get(scopeName) !== seriesScope) {
+    console.error(`REFUSE: root receipt label ${JSON.stringify(ROOT_SCOPE_LABEL)} 與同名系列目錄衝突`)
+    process.exit(2)
+  }
+  scopeSeriesByName.set(scopeName, seriesScope)
+  const sourceHtml = artifacts.filter((rel) => CARD_HTML.test(rel))
+  scopes[scopeName] = sourceHtml.length ? sourceHtml : artifacts
+}
+if (!Object.keys(scopes).length) { console.log(`${epArg} 沒有卡面 artifact — 製程收據不適用`); process.exit(0) }
 
 const ITEMS = {
   'CARD-COPY-04': '工整對仗／自我指涉句：逐張讀過，發現什麼（沒有就寫 none）',
@@ -84,6 +103,64 @@ if (audienceGateApplies) {
 }
 
 const COVER_FINDING_FIELDS = ['主標', '具體錨點', '觀眾問題', '淘汰平淡候選']
+const ITEM_STATUSES = new Set(['pass', 'blocked', 'n_a'])
+const N_A_ALLOWED_ITEMS = new Set(['CARD-ILLO-02'])
+const ITEM_KEYS = new Set(['status', 'note', 'blocker_ref'])
+const LEGACY_ITEMS_ALLOWED_THROUGH_EPISODE = 47
+
+function validateReceiptItem(id, value) {
+  if (typeof value === 'string') {
+    const note = value.trim()
+    const errors = []
+    if (!note) errors.push(`${id} 沒填`)
+    if (episode > LEGACY_ITEMS_ALLOWED_THROUGH_EPISODE) {
+      errors.push(`${id} EP48 起拒收 legacy 字串，請改用 { status, note }`)
+    }
+    return { status: null, note, legacy: true, errors }
+  }
+
+  if (!value || typeof value !== 'object' || Array.isArray(value)) {
+    return {
+      status: null,
+      note: '',
+      legacy: false,
+      errors: [`${id} 格式不合法：只接受 legacy 字串或 { status, note, blocker_ref? }`],
+    }
+  }
+
+  const status = value.status
+  const unknownKeys = Object.keys(value).filter((key) => !ITEM_KEYS.has(key))
+  const shapeErrors = unknownKeys.length
+    ? [`${id} 有未知欄位：${unknownKeys.join('、')}`]
+    : []
+  if (!ITEM_STATUSES.has(status)) {
+    const shown = status === undefined ? '缺失' : String(status)
+    return {
+      status: null,
+      note: typeof value.note === 'string' ? value.note.trim() : '',
+      legacy: false,
+      errors: [...shapeErrors, `${id} status 缺失或不合法：${shown}`],
+    }
+  }
+
+  const note = typeof value.note === 'string' ? value.note.trim() : ''
+  const errors = [...shapeErrors]
+  if (!note) errors.push(`${id} status=${status} 必須填 note`)
+  if (status === 'n_a' && !N_A_ALLOWED_ITEMS.has(id)) {
+    errors.push(`${id} 不允許 status=n_a；此項每個 scope 都必須實審`)
+  }
+  if (Object.hasOwn(value, 'blocker_ref') &&
+      (typeof value.blocker_ref !== 'string' || !value.blocker_ref.trim())) {
+    errors.push(`${id} blocker_ref 若提供，必須是非空字串`)
+  }
+  if (status === 'blocked') {
+    const blockerRef = typeof value.blocker_ref === 'string' && value.blocker_ref.trim()
+      ? `（blocker_ref=${value.blocker_ref.trim()}）`
+      : ''
+    errors.push(`${id} status=blocked：${note || '(note 空白)'}${blockerRef}`)
+  }
+  return { status, note, legacy: false, errors }
+}
 
 function missingCoverFindingFields(value) {
   const text = String(value ?? '')
@@ -97,8 +174,55 @@ const requiredAudienceAudits = audienceGateApplies
   ? ['audience-and-tone.md', 'voice-profile-奎叔.md', 'card-format-system.md', `${epArg}/audience-brief.json`]
   : []
 
-function currentAudienceSnapshot() {
+let audienceBriefCache = null
+
+function carouselSeriesScope(scopeName) {
+  return scopeSeriesByName.get(scopeName) ?? null
+}
+
+function carouselScopeDirectoryErrors(brief) {
+  if (episode < CAROUSEL_SCOPE_BINDING_SINCE_EPISODE) return []
+
+  const errors = []
+  const plannedCarousel = brief.planned_outputs.includes('carousel')
+  const seriesScopes = [...scopeSeriesByName.values()]
+  const actualScopes = [...new Set(seriesScopes.filter(Boolean))]
+  const actualSet = new Set(actualScopes)
+  const declarations = brief.carousel_scopes ?? []
+  const declaredSet = new Set(declarations.map((entry) => entry.scope))
+
+  if (Object.keys(scopes).length && !plannedCarousel) {
+    errors.push('current 已有卡面 artifact，但 planned_outputs 未宣告 carousel；不得藉此關掉 per-scope binding')
+  }
+  if (seriesScopes.some((seriesScope) => seriesScope === null)) {
+    errors.push('EP48 起 carousel 卡面 artifact 必須放在 ep<N>/ 直下系列目錄，不能用 episode root 的虛擬 scope')
+  }
+
+  for (const declaration of declarations) {
+    const target = path.join(epDir, declaration.scope)
+    let stat = null
+    try {
+      stat = fs.lstatSync(target)
+    } catch (error) {
+      if (error?.code !== 'ENOENT') throw error
+    }
+    if (!stat || !stat.isDirectory() || stat.isSymbolicLink()) {
+      errors.push(`carousel_scopes scope=${JSON.stringify(declaration.scope)} 不存在、不是一般系列目錄或是 symlink`)
+    } else if (!actualSet.has(declaration.scope)) {
+      errors.push(`carousel_scopes scope=${JSON.stringify(declaration.scope)} 目前沒有該系列的 card HTML／HTM／PNG／JPG／JPEG artifact`)
+    }
+  }
+  for (const actualScope of actualScopes) {
+    if (!declaredSet.has(actualScope)) {
+      errors.push(`current carousel scope=${JSON.stringify(actualScope)} 未在 carousel_scopes 明文宣告 episode 或 override`)
+    }
+  }
+  return errors
+}
+
+function currentAudienceBrief() {
   if (!audienceGateApplies) return null
+  if (audienceBriefCache) return audienceBriefCache
   let brief
   try {
     brief = readBriefFile(epDir)
@@ -107,14 +231,40 @@ function currentAudienceSnapshot() {
   }
   const validated = validateAudienceBrief(brief, { expectedEpisode: episode, podcastDir })
   if (!validated.ok) throw new Error(`audience brief 未過：${validated.errors.join('；')}`)
-  return {
-    brief_sha256: sha(path.join(epDir, 'audience-brief.json')),
-    audience_version: brief.audience_version,
-    primary_entry_state: brief.primary_entry_state,
+  const scopeErrors = carouselScopeDirectoryErrors(brief)
+  if (scopeErrors.length) throw new Error(scopeErrors.join('；'))
+  audienceBriefCache = brief
+  return brief
+}
+
+function currentAudienceSnapshot(scopeName) {
+  if (!audienceGateApplies) return null
+  const brief = currentAudienceBrief()
+  const seriesScope = carouselSeriesScope(scopeName)
+  const scopedAudience = carouselAudienceForScope(brief, seriesScope)
+  const scopeBindingApplies = episode >= CAROUSEL_SCOPE_BINDING_SINCE_EPISODE && seriesScope !== null
+  if (scopeBindingApplies && !scopedAudience) {
+    throw new Error(`current carousel series scope=${JSON.stringify(seriesScope)} 缺 carousel_scopes binding`)
+  }
+  const audience = scopedAudience ?? {
+    audience_binding: 'episode',
     named_subject: brief.named_subject,
     current_conflict: brief.current_conflict,
     stock_or_financial_payoff: brief.stock_or_financial_payoff,
     next_public_checkpoint: brief.next_public_checkpoint,
+  }
+  const scopeFields = episode >= CAROUSEL_SCOPE_BINDING_SINCE_EPISODE
+    ? { scope: seriesScope ?? scopeName, audience_binding: audience.audience_binding }
+    : {}
+  return {
+    brief_sha256: sha(path.join(epDir, 'audience-brief.json')),
+    audience_version: brief.audience_version,
+    primary_entry_state: brief.primary_entry_state,
+    ...scopeFields,
+    named_subject: audience.named_subject,
+    current_conflict: audience.current_conflict,
+    stock_or_financial_payoff: audience.stock_or_financial_payoff,
+    next_public_checkpoint: audience.next_public_checkpoint,
     canonical_refs: brief.canonical_refs,
   }
 }
@@ -123,20 +273,20 @@ if (process.argv.includes('--init')) {
   if (!scope || !scopes[scope]) { console.error(`--init 需要 --scope，可選：${Object.keys(scopes).join('、')}`); process.exit(2) }
   let audience = null
   try {
-    audience = currentAudienceSnapshot()
+    audience = currentAudienceSnapshot(scope)
   } catch (error) {
     console.error(`REFUSE: ${error.message}`)
     process.exit(1)
   }
   const prior = fs.existsSync(receiptPath) ? JSON.parse(fs.readFileSync(receiptPath, 'utf8')) : { episode: epArg.toUpperCase(), reviews: [] }
   prior.reviews = (prior.reviews ?? []).filter((r) => r.scope !== scope)
-  prior._purpose = '§Z 矩陣「只能靠人」那幾條的收據。綁卡 HTML 的 sha256，HTML 一改就失效。'
+  prior._purpose = '§Z 矩陣「只能靠人」那幾條的收據。綁卡面 source 的 SHA-256，綁定檔一改就失效。'
   prior.reviews.push({
     scope,
     reviewed_at: new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Taipei', dateStyle: 'short', timeStyle: 'medium' }).format(new Date()),
     reviewers: [],
     audited: [],
-    items: Object.fromEntries(Object.keys(ITEMS).map((k) => [k, ''])),
+    items: Object.fromEntries(Object.keys(ITEMS).map((k) => [k, { status: 'blocked', note: '' }])),
     cards: scopes[scope].map((rel) => ({ rel, sha256: sha(path.join(epDir, rel)) })),
     ...(audience ? { audience } : {}),
   })
@@ -165,27 +315,48 @@ for (const [name, cards] of Object.entries(scopes)) {
     const rec = (rev.cards ?? []).find((c) => c.rel === rel)
     return !rec || rec.sha256 !== sha(path.join(epDir, rel))
   })
-  const empty = Object.keys(ITEMS).filter((k) => !String(rev.items?.[k] ?? '').trim())
+  const itemResults = Object.fromEntries(
+    Object.keys(ITEMS).map((id) => [id, validateReceiptItem(id, rev.items?.[id])]),
+  )
+  const legacyItems = Object.entries(itemResults)
+    .filter(([, result]) => result.legacy)
+    .map(([id]) => id)
   const audited = (rev.audited ?? []).filter((p) => fs.existsSync(path.join(podcastDir, p)) || fs.existsSync(p))
   const auditedRel = new Set(audited.map((p) => {
     const abs = path.isAbsolute(p) ? path.resolve(p) : path.resolve(podcastDir, p)
     return path.relative(podcastDir, abs).split(path.sep).join('/')
   }))
-  const reviewers = [...new Set((rev.reviewers ?? []).map((x) => String(x).trim()).filter(Boolean))]
+  const reviewers = (rev.reviewers ?? []).map((x) => String(x).trim()).filter(Boolean)
+  const reviewerIdentities = new Set(reviewers.map((value) => value
+    .normalize('NFKC')
+    .replace(/\p{Default_Ignorable_Code_Point}/gu, '')
+    .replace(/\s+/gu, ' ')
+    .trim()
+    .toLowerCase(),
+  ).filter(Boolean))
 
   const bad = []
   if (drift.length) bad.push(`${drift.length} 張卡在收據之後改過：${drift.join('、')}`)
-  if (empty.length) bad.push(`${empty.length} 項沒填：${empty.join('、')}`)
+  for (const result of Object.values(itemResults)) bad.push(...result.errors)
+  if (legacyItems.length) {
+    console.log(
+      `WARN_CARD_PROCESS_LEGACY_STATUS legacy 未宣告 status count=${legacyItems.length}` +
+      ` scope=${JSON.stringify(name)} items=${legacyItems.join(',')} cutoff=EP48`,
+    )
+  }
   if (!audited.length) bad.push('audited 沒有任何存在的路徑（只寫「有查」不算，要列真的查過的檔）')
   if (audienceGateApplies) {
-    const missingCoverFields = missingCoverFindingFields(rev.items?.['CARD-COVER-02'])
-    if (missingCoverFields.length) {
-      bad.push(`CARD-COVER-02 缺四行證據：${missingCoverFields.join('、')}`)
+    const cover = itemResults['CARD-COVER-02']
+    if (cover.legacy || cover.status === 'pass') {
+      const missingCoverFields = missingCoverFindingFields(cover.note)
+      if (missingCoverFields.length) {
+        bad.push(`CARD-COVER-02 缺四行證據：${missingCoverFields.join('、')}`)
+      }
     }
     const missingAudits = requiredAudienceAudits.filter((rel) => !auditedRel.has(rel))
     if (missingAudits.length) bad.push(`CARD-AUD-01 缺必讀原檔：${missingAudits.join('、')}`)
     try {
-      const current = currentAudienceSnapshot()
+      const current = currentAudienceSnapshot(name)
       if (JSON.stringify(rev.audience) !== JSON.stringify(current)) {
         bad.push('CARD-AUD-01 audience snapshot 與 current brief／canonical 指紋不一致')
       }
@@ -193,10 +364,10 @@ for (const [name, cards] of Object.entries(scopes)) {
       bad.push(`CARD-AUD-01 ${error.message}`)
     }
   }
-  if (reviewers.length < 2) bad.push(`reviewers 只有 ${reviewers.length} 個，設計／文案定案不得 solo（鐵律 7）`)
+  if (reviewerIdentities.size < 2) bad.push(`reviewers 正規化後只有 ${reviewerIdentities.size} 個，設計／文案定案不得 solo（鐵律 7）`)
 
   if (bad.length) { console.error(`❌ ${name}`); for (const b of bad) console.error(`   ${b}`); fail += 1 }
-  else console.log(`✅ ${name}：${cards.length} 份 HTML · ${reviewers.join('／')} · audited ${audited.length} 筆 · ${rev.reviewed_at}`)
+  else console.log(`✅ ${name}：${cards.length} 份卡面 source · ${reviewers.join('／')} · audited ${audited.length} 筆 · ${rev.reviewed_at}`)
 }
 
 if (fail) { console.error('\nFAIL: 製程收據不完整'); process.exit(1) }
