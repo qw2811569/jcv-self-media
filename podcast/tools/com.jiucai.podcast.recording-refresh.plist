@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  錄音 pack 第二次刷新。15:01 先允許 price/T86 分層 fallback；17:15 強制重抓
+  T86，成功通過 checker 才原子取代 recording-market-pack.json。
+
+  安裝與 launchctl reload 由人工操作；repo 只保存可稽核的 desired state。
+  launchd Weekday 以 0/7=Sunday，所以 3=Wednesday、5=Friday。
+-->
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.jiucai.podcast.recording-refresh</string>
+
+    <key>ProgramArguments</key>
+    <array>
+        <string>/Users/chenkuichen/.nvm/versions/node/v24.13.1/bin/node</string>
+        <string>/Users/chenkuichen/app/test/docs/self-media/podcast/tools/refresh-recording-market-pack.mjs</string>
+        <string>--episode</string>
+        <string>auto</string>
+    </array>
+
+    <key>WorkingDirectory</key>
+    <string>/Users/chenkuichen/app/test/docs/self-media/podcast</string>
+
+    <key>StartCalendarInterval</key>
+    <array>
+        <dict><key>Weekday</key><integer>3</integer><key>Hour</key><integer>17</integer><key>Minute</key><integer>15</integer></dict>
+        <dict><key>Weekday</key><integer>5</integer><key>Hour</key><integer>17</integer><key>Minute</key><integer>15</integer></dict>
+    </array>
+
+    <key>RunAtLoad</key>
+    <false/>
+
+    <key>StandardOutPath</key>
+    <string>/tmp/com.jiucai.podcast.recording-refresh.out.log</string>
+    <key>StandardErrorPath</key>
+    <string>/tmp/com.jiucai.podcast.recording-refresh.err.log</string>
+</dict>
+</plist>

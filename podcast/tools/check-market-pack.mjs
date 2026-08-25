@@ -27,10 +27,17 @@ import { colIndex, num, rocToIso } from './lib/market-fetch.mjs'
 
 const podcastDir = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..')
 const packIdx = process.argv.indexOf('--pack')
+const profileIdx = process.argv.indexOf('--profile')
+const profile = profileIdx !== -1 ? process.argv[profileIdx + 1] : null
+if (profile !== null && profile !== 'recording') {
+  console.error(`不支援的 --profile「${profile}」；目前只接受 recording`)
+  process.exit(2)
+}
+const recordingProfile = profile === 'recording'
 const epArg = process.argv[2] && !process.argv[2].startsWith('--') ? process.argv[2] : null
 const packPath = packIdx !== -1 ? process.argv[packIdx + 1] : (epArg ? path.join(podcastDir, epArg, 'market-pack.json') : null)
 if (!packPath) {
-  console.error('用法：node tools/check-market-pack.mjs ep42｜--pack <path>')
+  console.error('用法：node tools/check-market-pack.mjs ep42｜--pack <path> [--profile recording]')
   process.exit(2)
 }
 if (!fs.existsSync(packPath)) {
@@ -110,6 +117,8 @@ if (!['PASS', 'PENDING_CHECKER', 'ADJUDICATED', 'FAIL'].includes(String(pack.val
 
 // ---- 2. 日期覆蓋 -----------------------------------------------------------
 const sessions = pack.session_dates ?? []
+let recordingFreshness = null
+let recordingFallbackDate = null
 if (sessions.length) {
   const sorted = [...sessions].sort()
   if (JSON.stringify(sorted) !== JSON.stringify(sessions)) E('session_dates 未排序')
@@ -136,6 +145,75 @@ if (sessions.length) {
     }
   }
 }
+
+if (recordingProfile) {
+  const freshness = pack.extensions?.recording_freshness
+  if (!freshness || typeof freshness !== 'object' || Array.isArray(freshness)) {
+    E('recording profile 缺 extensions.recording_freshness')
+  } else {
+    recordingFreshness = freshness
+    const isoDate = /^\d{4}-\d{2}-\d{2}$/
+    const latestSession = sessions.at(-1)
+    if (!isoDate.test(String(freshness.price_as_of ?? ''))) E('recording_freshness.price_as_of 必須是 YYYY-MM-DD')
+    if (!isoDate.test(String(freshness.institutional_as_of ?? ''))) E('recording_freshness.institutional_as_of 必須是 YYYY-MM-DD')
+    if (typeof freshness.is_fallback !== 'boolean') E('recording_freshness.is_fallback 必須是 boolean')
+    if (freshness.price_as_of !== pack.as_of || freshness.price_as_of !== latestSession) {
+      E(`recording price_as_of「${freshness.price_as_of}」必須同時等於 root as_of 與最後真實交易日「${latestSession}」— 不得把尚無收盤 row 的星期五寫成 as_of`)
+    }
+
+    if (freshness.is_fallback === true) {
+      recordingFallbackDate = freshness.price_as_of
+      const priceIndex = sessions.indexOf(freshness.price_as_of)
+      const expectedInstitutional = priceIndex > 0 ? sessions[priceIndex - 1] : null
+      if (!expectedInstitutional || freshness.institutional_as_of !== expectedInstitutional) {
+        E(`recording fallback 的 institutional_as_of「${freshness.institutional_as_of}」必須是 price_as_of 前一個完整交易日「${expectedInstitutional ?? '不存在'}」— 不得把 price_as_of 偽裝成法人已發布`)
+      }
+      if (!String(freshness.fallback_reason ?? '').trim()) E('recording fallback 必須留下 fallback_reason')
+
+      const latestRows = rows.filter((row) => row.date === freshness.price_as_of)
+      for (const row of latestRows) {
+        for (const actor of ACTORS) {
+          const leg = row.institutional_flows?.[actor]
+          if (leg?.data_status !== 'not_published') {
+            E(`${row.date} ${row.market} ${actor}：錄音 fallback 最新 row 必須明示 data_status=not_published`)
+          }
+          if (leg?.buy_ntd !== 0 || leg?.sell_ntd !== 0 || leg?.net_ntd !== 0) {
+            E(`${row.date} ${row.market} ${actor}：not_published 不得貼前一日法人數字，三腿必須是 0/0/0`)
+          }
+        }
+      }
+      const latestFlowEvidence = (pack.source_evidence ?? []).filter((ev) =>
+        ev.returned_date === freshness.price_as_of && ['flow_primary', 'flow_cross'].includes(ev.role))
+      if (latestFlowEvidence.length) {
+        E(`recording fallback 的 ${freshness.price_as_of} 不得宣告 flow evidence；官方尚未發布就不能偽裝成當日法人層`)
+      }
+
+      for (const row of rows.filter((item) => item.date === freshness.institutional_as_of)) {
+        const incomplete = ACTORS.filter((actor) => row.institutional_flows?.[actor]?.data_status !== 'published')
+        if (incomplete.length) {
+          E(`${row.date} ${row.market}：institutional_as_of 必須是完整法人日，未 published：${incomplete.join('、')}`)
+        }
+      }
+    } else if (freshness.is_fallback === false) {
+      if (freshness.institutional_as_of !== freshness.price_as_of) {
+        E(`recording 非 fallback 時 institutional_as_of「${freshness.institutional_as_of}」必須等於 price_as_of「${freshness.price_as_of}」`)
+      }
+      if (freshness.fallback_reason !== null && String(freshness.fallback_reason ?? '').trim()) {
+        E('recording 非 fallback 時 fallback_reason 必須是 null 或空字串')
+      }
+      for (const row of rows.filter((item) => item.date === freshness.price_as_of)) {
+        const incomplete = ACTORS.filter((actor) => row.institutional_flows?.[actor]?.data_status !== 'published')
+        if (incomplete.length) E(`${row.date} ${row.market}：is_fallback=false 卻有未 published 法人：${incomplete.join('、')}`)
+      }
+    }
+  }
+} else if (pack.extensions?.recording_freshness?.is_fallback === true) {
+  E('這是錄音 fallback pack；非 recording profile 維持 all-or-nothing，不得放行價格／法人分層資料')
+}
+
+const isRecordingFallbackRow = (row) => recordingProfile
+  && recordingFallbackDate !== null
+  && row.date === recordingFallbackDate
 
 // ---- 3~5. 逐列 -------------------------------------------------------------
 const cal = (() => {
@@ -291,7 +369,10 @@ const indexCloseFromRaw = (raw, ev, iso) => {
 }
 const crosscheckOf = (r) => {
   const out = {}
-  const missing = REQUIRED_ROLES.filter((role) => !evidenceByRole.has(`${r.date}|${r.market}|${role}`))
+  const requiredRoles = isRecordingFallbackRow(r)
+    ? ['index_primary', 'index_cross']
+    : REQUIRED_ROLES
+  const missing = requiredRoles.filter((role) => !evidenceByRole.has(`${r.date}|${r.market}|${role}`))
   if (missing.length) {
     errors.push(`${r.date} ${r.market}：source_evidence 缺交叉驗來源 ${missing.join('、')} — ` +
       `沒有第二來源就不是交叉驗，不得當已驗（60 日校準會完全沒被使用）`)
@@ -307,6 +388,10 @@ const crosscheckOf = (r) => {
   const alt = cross && indexCloseFromRaw(cross, indexEv, r.date)
   if (Number.isFinite(alt)) out.index_close_alt = alt
   else errors.push(`${r.date} ${r.market}：index_cross raw 找不到目標日價指數 — 有 hash 不等於真的交叉驗`)
+
+  // 錄音 fallback 的最新 row 只宣告價格層。法人 endpoint 尚未發布時，
+  // 不拿前一日 flow raw 冒充本日，也不要求一份不存在的 flow evidence。
+  if (isRecordingFallbackRow(r)) return out
 
   const flowPrimaryEv = evidenceByRole.get(`${r.date}|${r.market}|flow_primary`)
   const flowPrimary = loadRaw(flowPrimaryEv)
@@ -476,8 +561,12 @@ for (const [i, r] of rows.entries()) {
   const allMembers = ['foreign_ex_dealer', 'investment_trust', 'dealer_proprietary', 'dealer_hedge']
   const unpublished = allMembers.filter((a) => (f[a]?.data_status ?? 'published') !== 'published')
   if (unpublished.length) {
-    C(`${tag}：${unpublished.join('、')} 未公告，three_major_total 不含它們的真實貢獻 — ` +
-      `合計只代表已公告部分，稿與卡不得稱「三大法人合計」`)
+    if (isRecordingFallbackRow(r)) {
+      notes.push(`${tag}：法人層 not_published；錄音只能引用 price_as_of 的價格／廣度，法人累計停在 institutional_as_of`)
+    } else {
+      C(`${tag}：${unpublished.join('、')} 未公告，three_major_total 不含它們的真實貢獻 — ` +
+        `合計只代表已公告部分，稿與卡不得稱「三大法人合計」`)
+    }
   }
   const members = allMembers.filter((a) => !unpublished.includes(a))
   for (const k of ['buy_ntd', 'sell_ntd', 'net_ntd']) {
@@ -525,7 +614,7 @@ for (const [i, r] of rows.entries()) {
 }
 
 // ---- 輸出 ------------------------------------------------------------------
-console.log(`=== 大盤 pack gate（${path.relative(podcastDir, packPath)}）===\n`)
+console.log(`=== 大盤 pack gate（${path.relative(podcastDir, packPath)}${recordingProfile ? '｜profile=recording' : ''}）===\n`)
 console.log(`EP${pack.episode}｜${pack.session_dates?.length ?? 0} 個交易日｜${rows.length} 列｜as_of ${pack.as_of}`)
 if (hasCal) {
   const fl = Object.entries(cal.per_actor_leg).map(([k, v]) => `${k.split('.')[0].slice(0, 12)}.${k.split('.')[1]} ${(v.floor / 1e8).toFixed(1)}億`)
@@ -577,3 +666,6 @@ console.log(conflicts.length
   : notes.some((note) => note.includes('TPEx flow 第二源'))
     ? '\nPASS（有限交叉驗）：契約、日期、廣度、法人 identity、指數雙源與 TWSE flow 成立；TPEx flow 金額容忍待專用校準'
     : '\nPASS: 契約、日期覆蓋、廣度對帳、法人 identity、交叉驗全部成立')
+if (recordingProfile && recordingFreshness?.is_fallback === true) {
+  console.log(`REVIEW_REQUIRED recording_freshness price_as_of=${recordingFreshness.price_as_of} institutional_as_of=${recordingFreshness.institutional_as_of}；稿內法人累計只能算到 institutional_as_of`)
+}

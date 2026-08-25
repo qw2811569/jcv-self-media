@@ -12,6 +12,14 @@
  *   'canonical' 已 promote，下游可以吃
  */
 const PRODUCE_CHAIN = {
+  // 錄音線只收「寫稿需要的收盤資料」。它有獨立檔名，避免 release market-pack
+  // 的完整性／圖卡需求失敗時，把已足以錄音的資料一起判死。
+  recordingMarketPack: {
+    collect: 'collect-recording-market-pack',
+    check: 'check-recording-market-pack',
+    promote: 'promote-draft recording-market-pack',
+    needs: [],
+  },
   marketPack: {
     collect: 'collect-market-pack',
     check: 'check-market-pack',

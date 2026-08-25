@@ -16,6 +16,8 @@
 5. 做短影音：讀 [`short-video-tagging.md`](./short-video-tagging.md)。
 6. 需要追蹤股池 / cron / signal_score 才回到 `docs/podcast/` 的 ENGINE spec。
 
+日常只需兩句：「現在開始做 Podcast」走錄前 lane，做到可直接錄音；「錄完了，該收尾」走錄後 lane，做到可簽核發佈。空格與標點不影響，使用者不用補 EP、星期別或模型名稱；完整邊界見 [`EPISODE-PLAYBOOK.md §1`](./EPISODE-PLAYBOOK.md#1-觸發詞)。
+
 > ⚠️ **Notion 直連 LOCK（2026-07-15）**：這台 Mac 是使用者遠端操作的主機，這是正常環境，不是 Notion 斷線證據。讀寫 Notion 集數一律用 Codex 已設定的 `notion` MCP（token-backed stdio）；不得繞道 Claude 消耗額度，不得把本機 `draft.md` 或 Notion SQLite 快取當成即時頁面。修改前先 fetch 核對頁名，修改後再 fetch 驗證區塊順序與數量；連線診斷見 [`docs/runbooks/notion-mcp-remote-host.md`](../../runbooks/notion-mcp-remote-host.md)。
 
 > ⚠️ **本週族群榜雙市場 BLOCK gate（2026-07-15）**：不論口播或圖卡，都必須先掃 TWSE 上市＋TPEx 上櫃四碼普通股，並在 research 留下兩邊候選檔數、指數／廣度與強弱代表股。TPEx `dailyQuotes` 的 10,000 多筆原始資料含 ETF／權證，不能因總筆數大就誤判無效。若櫃買與加權明顯分化、上櫃廣度偏單邊，或上櫃股進入全市場流動性 Top／Bottom 10，成品不得完全省略上櫃；詳見 [`production-guideline.md`](./production-guideline.md)「上市／上櫃雙市場 coverage LOCK」與 [`card-format-system.md`](./card-format-system.md)「全市場籌碼掃描鐵律」。

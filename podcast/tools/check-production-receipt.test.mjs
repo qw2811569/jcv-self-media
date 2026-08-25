@@ -41,6 +41,7 @@ function makeFixture(t) {
     path.join(podcastDir, 'episode-registry.json'),
   )
   const files = [
+    ['recording-market-pack.json', '{"recording":true}\n'],
     ['market-pack.json', '{"market":true}\n'],
     ['sector-board.json', '{"sector":true}\n'],
     ['weekly-scorecard-2026-07-29-data.json', '{"scorecard":true}\n'],
@@ -49,14 +50,15 @@ function makeFixture(t) {
   ]
   for (const [name, body] of files) fs.writeFileSync(path.join(episodeDir, name), body)
 
-  const evidence = (id, patterns, names) => ({
+  const evidence = (id, lane, patterns, names) => ({
     id,
+    lane,
     state: 'canonical',
     patterns,
     files: names.map((name) => ({ path: `ep41/${name}`, sha256: sha256(path.join(episodeDir, name)) })),
   })
   const receipt = {
-    schema_version: 'production-run-receipt/v1',
+    schema_version: 'production-run-receipt/v2',
     episode: 'ep41',
     slot_type: 'wed',
     started_at: '2026-08-08T01:00:00.000Z',
@@ -68,13 +70,18 @@ function makeFixture(t) {
       episode_registry_sha256: sha256(path.join(podcastDir, 'episode-registry.json')),
     },
     disposition: 'REVIEW_REQUIRED',
+    requested_lane: 'all',
+    recording_data_status: 'READY',
+    release_data_status: 'READY',
     ran: ['fixture-producer'],
     failures: [],
     artifacts: [
-      evidence('marketPack', ['market-pack.json'], ['market-pack.json']),
-      evidence('sectorBoard', ['sector-board.json'], ['sector-board.json']),
+      evidence('recordingMarketPack', 'recording', ['recording-market-pack.json'], ['recording-market-pack.json']),
+      evidence('marketPack', 'release', ['market-pack.json'], ['market-pack.json']),
+      evidence('sectorBoard', 'release', ['sector-board.json'], ['sector-board.json']),
       evidence(
         'weeklyScorecard',
+        'release',
         ['weekly-scorecard-*-data.json', 'EP{episode}-每週對帳單-*.html', 'EP{episode}-每週對帳單-*.jpg'],
         [
           'weekly-scorecard-2026-07-29-data.json',
@@ -99,6 +106,24 @@ test('canonical receipt 與 runner/contract/artifact exact equality 全部一致
   const child = fixture.run()
   assert.equal(child.status, 0, `${child.stdout}${child.stderr}`)
   assert.match(child.stdout, /PASS production receipt ep41 slot=wed/)
+})
+
+test('legacy v1 receipt 仍可驗；v1 不得偽造 v2 lane/status 欄位', (t) => {
+  const fixture = makeFixture(t)
+  fixture.receipt.schema_version = 'production-run-receipt/v1'
+  delete fixture.receipt.requested_lane
+  delete fixture.receipt.recording_data_status
+  delete fixture.receipt.release_data_status
+  for (const artifact of fixture.receipt.artifacts) delete artifact.lane
+  fs.writeFileSync(fixture.receiptPath, `${JSON.stringify(fixture.receipt, null, 2)}\n`)
+  let child = fixture.run()
+  assert.equal(child.status, 0, `${child.stdout}${child.stderr}`)
+
+  fixture.receipt.recording_data_status = 'READY'
+  fs.writeFileSync(fixture.receiptPath, `${JSON.stringify(fixture.receipt, null, 2)}\n`)
+  child = fixture.run()
+  assert.equal(child.status, 1)
+  assert.match(child.stderr, /schema 未宣告欄位：recording_data_status/)
 })
 
 test('negative：BLOCKED producer receipt 不得被 release gate 接受', (t) => {

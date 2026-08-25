@@ -2,7 +2,8 @@ import { createHash } from 'node:crypto'
 import fs from 'node:fs'
 import path from 'node:path'
 
-export const RECEIPT_SCHEMA_VERSION = 'production-run-receipt/v1'
+export const RECEIPT_SCHEMA_VERSION = 'production-run-receipt/v2'
+export const LEGACY_RECEIPT_SCHEMA_VERSION = 'production-run-receipt/v1'
 export const RECEIPT_FILE = 'production-run-receipt.json'
 
 export function sha256File(file) {
@@ -37,6 +38,7 @@ export function resolveArtifactFiles(podcastDir, contract, artifact) {
 export function collectArtifactEvidence(podcastDir, contract, state) {
   return contract.type.producer_artifacts.map((artifact) => ({
     id: artifact.id,
+    lane: artifact.lane,
     state: state[artifact.id] ?? 'absent',
     patterns: [...artifact.canonical_files],
     files: resolveArtifactFiles(podcastDir, contract, artifact),
@@ -76,6 +78,9 @@ export function writeProductionReceipt({
       episode_registry_sha256: contract.sources.episodeRegistry.sha256,
     },
     disposition: result.status,
+    requested_lane: result.lane,
+    recording_data_status: result.recording_data_status,
+    release_data_status: result.release_data_status,
     ran: [...result.ran],
     failures: result.failures.map((failure) => ({ ...failure })),
     artifacts: collectArtifactEvidence(podcastDir, contract, result.state),

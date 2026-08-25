@@ -31,8 +31,9 @@ fs.appendFileSync('spawn.log', tool + '\n')
 if (episodeArg?.startsWith('ep')) fs.mkdirSync(episodeArg, { recursive: true })
 
 if (tool === 'collect-market-pack.mjs') {
+  const recording = args.includes('--recording')
   fs.writeFileSync(
-    path.join(episodeArg, 'market-pack.draft.json'),
+    path.join(episodeArg, recording ? 'recording-market-pack.draft.json' : 'market-pack.draft.json'),
     JSON.stringify({
       schema_version: 'market-pack/v1',
       episode: Number(episodeArg.slice(2)),
@@ -272,6 +273,7 @@ test('Slice 2：artifact 回讀以 draft 優先；scorecard 驗過前仍是 draf
   )
 
   assert.deepEqual(readArtifactState(podcastDir, 'ep41'), {
+    recordingMarketPack: 'absent',
     marketPack: 'draft',
     sectorBoard: 'canonical',
     weeklyScorecard: 'draft',
@@ -561,6 +563,7 @@ test('Slice 4：真 spawn 後逐步回讀 artifact，跑完整條 §5.3 producer
   assert.equal(result.slotType, 'wed')
   assert.equal(result.status, 'REVIEW_REQUIRED')
   assert.deepEqual(result.state, {
+    recordingMarketPack: 'canonical',
     marketPack: 'canonical',
     sectorBoard: 'canonical',
     weeklyScorecard: 'canonical',
@@ -573,7 +576,10 @@ test('Slice 4：真 spawn 後逐步回讀 artifact，跑完整條 §5.3 producer
     fs.readFileSync(path.join(podcastDir, 'spawn.log'), 'utf8').trim().split('\n'),
     [
       'collect-market-pack.mjs',
+      'collect-market-pack.mjs',
       'collect-weekly-scorecard.mjs',
+      'check-market-pack.mjs',
+      'promote-draft.mjs',
       'check-market-pack.mjs',
       'promote-draft.mjs',
       'gen-weekly-scorecard.mjs',
@@ -586,15 +592,17 @@ test('Slice 4：真 spawn 後逐步回讀 artifact，跑完整條 §5.3 producer
   const receipt = JSON.parse(
     fs.readFileSync(path.join(podcastDir, 'ep41', 'production-run-receipt.json'), 'utf8'),
   )
-  assert.equal(receipt.schema_version, 'production-run-receipt/v1')
+  assert.equal(receipt.schema_version, 'production-run-receipt/v2', '新 producer 只能寫 v2 receipt')
   assert.equal(receipt.episode, 'ep41')
   assert.equal(receipt.slot_type, 'wed')
   assert.equal(receipt.disposition, 'REVIEW_REQUIRED')
   assert.equal(receipt.runner.path, 'tools/run-slot.mjs')
   assert.match(receipt.runner.sha256, /^[a-f0-9]{64}$/)
   assert.deepEqual(receipt.artifacts.map((artifact) => artifact.id), [
-    'marketPack', 'sectorBoard', 'weeklyScorecard',
+    'recordingMarketPack', 'marketPack', 'sectorBoard', 'weeklyScorecard',
   ])
+  assert.equal(receipt.recording_data_status, 'READY')
+  assert.equal(receipt.release_data_status, 'READY')
   assert.ok(receipt.artifacts.every((artifact) => artifact.state === 'canonical'))
 })
 
@@ -605,9 +613,11 @@ test('Slice 5：子行程非零即 fail-closed 該線，獨立 scorecard 仍跑�
   fs.writeFileSync(
     path.join(podcastDir, 'tools/check-market-pack.mjs'),
     [
+      "import process from 'node:process'",
       "import fs from 'node:fs'",
+      "const recording = process.argv.includes('--profile') && process.argv.includes('recording')",
       "fs.appendFileSync('spawn.log', 'check-market-pack.mjs\\n')",
-      'process.exit(9)',
+      'if (!recording) process.exit(9)',
     ].join('\n')
   )
 
@@ -623,7 +633,10 @@ test('Slice 5：子行程非零即 fail-closed 該線，獨立 scorecard 仍跑�
 
   assert.equal(result.status, 'BLOCKED')
   assert.equal(result.gateResults['check-market-pack'], 'fail')
+  assert.equal(result.recording_data_status, 'READY')
+  assert.equal(result.release_data_status, 'BLOCKED')
   assert.deepEqual(result.state, {
+    recordingMarketPack: 'canonical',
     marketPack: 'draft',
     sectorBoard: 'absent',
     weeklyScorecard: 'canonical',
@@ -636,7 +649,10 @@ test('Slice 5：子行程非零即 fail-closed 該線，獨立 scorecard 仍跑�
     fs.readFileSync(path.join(podcastDir, 'spawn.log'), 'utf8').trim().split('\n'),
     [
       'collect-market-pack.mjs',
+      'collect-market-pack.mjs',
       'collect-weekly-scorecard.mjs',
+      'check-market-pack.mjs',
+      'promote-draft.mjs',
       'check-market-pack.mjs',
       'gen-weekly-scorecard.mjs',
       'verify-weekly-scorecard.mjs',
@@ -671,8 +687,11 @@ test('Slice 6：--dry-run 列完整命令但零 spawn、零 artifact 寫入', (t
   assert.deepEqual(
     captured.read().trim().split('\n'),
     [
+      'DRY-RUN node tools/collect-market-pack.mjs --episode ep41 --week 2026-07-27 --recording',
       'DRY-RUN node tools/collect-market-pack.mjs --episode ep41 --week 2026-07-27',
       'DRY-RUN node tools/collect-weekly-scorecard.mjs --episode ep41',
+      'DRY-RUN node tools/check-market-pack.mjs --pack ep41/recording-market-pack.draft.json --profile recording',
+      'DRY-RUN node tools/promote-draft.mjs ep41 recording-market-pack',
       'DRY-RUN node tools/check-market-pack.mjs --pack ep41/market-pack.draft.json',
       'DRY-RUN node tools/promote-draft.mjs ep41 market-pack',
       'DRY-RUN node tools/gen-weekly-scorecard.mjs --episode ep41',
@@ -692,6 +711,11 @@ test('Slice 7：resume 只補 verify，終態由薄殼翻成 WAITING_FOR_INPUT',
   const episodeDir = path.join(podcastDir, 'ep41')
   fs.mkdirSync(episodeDir)
   for (const [name, body] of [
+    ['recording-market-pack.json', `${JSON.stringify({
+      schema_version: 'market-pack/v1',
+      episode: 41,
+      extensions: {},
+    })}\n`],
     ['market-pack.json', `${JSON.stringify({
       schema_version: 'market-pack/v1',
       episode: 41,
@@ -744,8 +768,31 @@ test('Slice 8：CLI 可直接執行，輸出 ep/slot/status 且 dry-run exit 0',
 
   assert.equal(child.status, 0, child.stderr)
   assert.match(child.stdout, /DRY-RUN node tools\/collect-market-pack\.mjs/)
-  assert.match(child.stdout, /RUN-SLOT ep41 slot=wed status=DRY_RUN/)
+  assert.match(child.stdout, /RUN-SLOT ep41 slot=wed lane=all status=DRY_RUN/)
   assert.equal(fs.existsSync(path.join(podcastDir, 'spawn.log')), false)
+})
+
+test('CLI --lane recording 只列 recording producer；未知 lane fail closed', (t) => {
+  const { podcastDir } = makeFakePodcast(t)
+  const base = [
+    path.join(import.meta.dirname, 'run-slot.mjs'),
+    '--episode', 'ep41',
+    '--podcast-dir', podcastDir,
+    '--week', '2026-07-27',
+    '--baseline', '2026-07-24',
+    '--end', '2026-07-29',
+  ]
+  let child = spawnSync(process.execPath, [...base, '--lane', 'recording', '--dry-run'], {
+    encoding: 'utf8',
+  })
+  assert.equal(child.status, 0, child.stderr)
+  assert.match(child.stdout, /--recording/)
+  assert.doesNotMatch(child.stdout, /scan_biaotai|collect-weekly-scorecard|sector-board/)
+  assert.match(child.stdout, /recording_data_status=READY release_data_status=INCOMPLETE/)
+
+  child = spawnSync(process.execPath, [...base, '--lane', 'cards', '--dry-run'], { encoding: 'utf8' })
+  assert.equal(child.status, 2)
+  assert.match(child.stderr, /--lane 只能是 recording、release 或 all/)
 })
 
 // EPISODE-PLAYBOOK §8.7 是 existence-only 的反例：ep41 的兩份試跑 canonical
@@ -774,6 +821,7 @@ test('Slice 9：pipeline_dryrun／identity 漂移不得被存在性誤判 canoni
   )
 
   assert.deepEqual(readArtifactState(podcastDir, 'ep41'), {
+    recordingMarketPack: 'absent',
     marketPack: 'absent',
     sectorBoard: 'absent',
     weeklyScorecard: 'absent',
@@ -801,6 +849,94 @@ test('type profile 決定 producer artifacts；Friday 明確包含 market pack',
   })
   assert.ok(!wedSteps.includes('collect-reveal-daily'), '週三集不開獎')
   assert.ok(!wedSteps.includes('scan-biaotai'), '週三集不掃新榜')
+})
+
+test('recording lane 只跑錄音資料；release 尚未完成不會改寫 recording READY', (t) => {
+  const { podcastDir } = makeFakePodcast(t)
+  const result = runSlotShell({
+    podcastDir,
+    episodeArg: 'ep41',
+    lane: 'recording',
+    week: '2026-07-27',
+    baseline: '2026-07-24',
+    end: '2026-07-29',
+    stdout: quietStream,
+    stderr: quietStream,
+  })
+
+  assert.equal(result.status, 'REVIEW_REQUIRED')
+  assert.equal(result.recording_data_status, 'READY')
+  assert.equal(result.release_data_status, 'INCOMPLETE')
+  assert.deepEqual(result.requiredArtifactIds, ['recordingMarketPack'])
+  assert.deepEqual(result.ran, ['collect-recording-market-pack', 'check-recording-market-pack'])
+  assert.deepEqual(
+    fs.readFileSync(path.join(podcastDir, 'spawn.log'), 'utf8').trim().split('\n'),
+    ['collect-market-pack.mjs', 'check-market-pack.mjs', 'promote-draft.mjs'],
+  )
+  const receipt = JSON.parse(fs.readFileSync(
+    path.join(podcastDir, 'ep41/production-run-receipt.json'),
+    'utf8',
+  ))
+  assert.equal(receipt.requested_lane, 'recording')
+  assert.equal(receipt.recording_data_status, 'READY')
+  assert.equal(receipt.release_data_status, 'INCOMPLETE')
+})
+
+test('all lane 的 biaotai producer 壞掉仍完成 recording lane，lane status 各自誠實', (t) => {
+  const { podcastDir } = makeFakeFridayPodcast(t)
+  fs.writeFileSync(
+    path.join(podcastDir, 'tools/scan_biaotai.py'),
+    "#!/usr/bin/env python3\nraise SystemExit(19)\n",
+  )
+  const result = runSlotShell({
+    podcastDir,
+    episodeArg: 'ep46',
+    week: '2026-08-10',
+    baseline: '2026-08-07',
+    end: '2026-08-14',
+    stdout: quietStream,
+    stderr: quietStream,
+  })
+
+  assert.equal(result.status, 'BLOCKED')
+  assert.equal(result.recording_data_status, 'READY')
+  assert.equal(result.release_data_status, 'BLOCKED')
+  assert.equal(result.state.recordingMarketPack, 'canonical')
+  assert.ok(result.ran.includes('collect-recording-market-pack'))
+  assert.ok(result.ran.includes('check-recording-market-pack'))
+  assert.equal(result.failures.find((failure) => failure.step === 'scan-biaotai')?.lane, 'release')
+})
+
+test('resume registration throw 只紅 release，絕不再用 ran:[] 餓死 recording', (t) => {
+  const { podcastDir } = makeFakeFridayPodcast(t)
+  const base = {
+    podcastDir,
+    episodeArg: 'ep46',
+    week: '2026-08-10',
+    baseline: '2026-08-07',
+    end: '2026-08-14',
+    stdout: quietStream,
+    stderr: quietStream,
+  }
+  const first = runSlotShell(base)
+  assert.equal(first.status, 'REVIEW_REQUIRED', JSON.stringify(first.failures))
+  fs.rmSync(path.join(podcastDir, 'ep46/recording-market-pack.json'))
+  fs.writeFileSync(path.join(podcastDir, 'spawn.log'), '')
+
+  const resumed = runSlotShell({
+    ...base,
+    registerIssuances() { throw new Error('fixture registration exploded') },
+  })
+
+  assert.equal(resumed.status, 'BLOCKED')
+  assert.equal(resumed.recording_data_status, 'READY')
+  assert.equal(resumed.release_data_status, 'BLOCKED')
+  assert.ok(resumed.ran.includes('collect-recording-market-pack'))
+  assert.ok(resumed.ran.includes('check-recording-market-pack'))
+  assert.match(
+    resumed.failures.find((failure) => failure.gate === 'scan-biaotai-registration')?.error ?? '',
+    /fixture registration exploded/,
+  )
 })
 
 test('開獎線：scan 到位才收日線，日線到位才准算 verdict', () => {

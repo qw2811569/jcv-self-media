@@ -86,8 +86,6 @@ if (ep === 'ep38') {
   }
 }
 
-const targetContracts = readJson(`${ep}/forecast-contracts.json`)
-const scan = readJson(`${ep}/reveal-scan-contract.json`)
 const lock = readJson(`${ep}/definition-lock.json`)
 
 // 母體來自 definition-lock 指名的來源集的 issuance snapshot。
@@ -97,6 +95,80 @@ const srcEp = lock?.scoring_population?.source_episode
 if (!srcEp) { console.error('❌ definition-lock.scoring_population.source_episode 缺——母體來源沒鎖'); process.exit(1) }
 const targetEpisodeNumber = Number(ep.slice(2))
 const sourceContractRel = `${String(srcEp).toLowerCase()}/forecast-contracts.json`
+
+// EP49 起，錄音開獎線與本集新 call 發行線分檔。
+// 舊集的 combined forecast-contracts 只是明示的 legacy adapter；新集就算有
+// forecast-contracts.json 也不得靜默 fallback，否則新 call 線仍會卡住錄音線。
+const revealAdjudicationRel = `${ep}/reveal-adjudication.json`
+const legacyCombinedRel = `${ep}/forecast-contracts.json`
+const separateRevealExists = fs.existsSync(path.join(podcastDir, revealAdjudicationRel))
+if (targetEpisodeNumber >= 49 && !separateRevealExists) {
+  console.error(`❌ ${ep.toUpperCase()} 缺 ${revealAdjudicationRel}`)
+  console.error(`   EP49+ 禁止 fallback ${legacyCombinedRel}；錄音開獎線與本集新 call 發行線必須分檔。`)
+  console.error(`   先跑：node tools/init-reveal-adjudication.mjs ${ep}`)
+  process.exit(1)
+}
+const revealAdjudicationSourceRel = separateRevealExists ? revealAdjudicationRel : legacyCombinedRel
+const revealAdjudicationMode = separateRevealExists ? 'separate' : 'legacy_combined'
+const revealAdjudication = readJson(revealAdjudicationSourceRel)
+
+if (revealAdjudicationMode === 'separate') {
+  const requiredFields = [
+    'schema_version',
+    'target_episode',
+    'source_episode',
+    'evaluation_order',
+    'reveal_profile_source',
+    'reveal_population_source',
+    'profile_snapshots',
+    'post_result_adjudication',
+  ]
+  const missing = requiredFields.filter((field) => !Object.hasOwn(revealAdjudication, field))
+  if (missing.length) {
+    console.error(`❌ ${revealAdjudicationRel} 缺必要欄位：${missing.join('、')}`)
+    process.exit(1)
+  }
+  if (revealAdjudication.schema_version !== 'reveal-adjudication-v1') {
+    console.error(`❌ ${revealAdjudicationRel} schema_version 必須是 reveal-adjudication-v1`)
+    process.exit(1)
+  }
+  if (String(revealAdjudication.target_episode).toUpperCase() !== ep.toUpperCase()) {
+    console.error(`❌ ${revealAdjudicationRel} target_episode=${revealAdjudication.target_episode}，與 ${ep.toUpperCase()} 不符`)
+    process.exit(1)
+  }
+  if (String(revealAdjudication.source_episode).toUpperCase() !== String(srcEp).toUpperCase()) {
+    console.error(`❌ ${revealAdjudicationRel} source_episode=${revealAdjudication.source_episode}，與 definition-lock ${String(srcEp).toUpperCase()} 不符`)
+    process.exit(1)
+  }
+  if (!revealAdjudication.profile_snapshots || Array.isArray(revealAdjudication.profile_snapshots) ||
+      typeof revealAdjudication.profile_snapshots !== 'object') {
+    console.error(`❌ ${revealAdjudicationRel} profile_snapshots 必須是 object（無事後新 profile 時用 {}）`)
+    process.exit(1)
+  }
+  const postResult = revealAdjudication.post_result_adjudication
+  if (postResult !== null && (Array.isArray(postResult) || typeof postResult !== 'object')) {
+    console.error(`❌ ${revealAdjudicationRel} post_result_adjudication 必須是 object 或 null`)
+    process.exit(1)
+  }
+  const forbiddenIssuanceFields = ['contracts', 'parent_population', 'window', 'benchmark', 'forecast_role_policy']
+    .filter((field) => Object.hasOwn(revealAdjudication, field))
+  if (forbiddenIssuanceFields.length) {
+    console.error(`❌ ${revealAdjudicationRel} 混入本集新 call 發行欄位：${forbiddenIssuanceFields.join('、')}`)
+    console.error('   reveal-adjudication.json 只屬錄音開獎線；新 call contracts 留在 forecast-contracts.json。')
+    process.exit(1)
+  }
+  const allowedFields = new Set(['_note', 'note', ...requiredFields])
+  const unexpectedFields = Object.keys(revealAdjudication)
+    .filter((field) => !allowedFields.has(field))
+  if (unexpectedFields.length) {
+    console.error(`❌ ${revealAdjudicationRel} 有 reveal-adjudication-v1 未定義欄位：${unexpectedFields.join('、')}`)
+    console.error('   本檔是 closed schema；開獎線外的資料請留在原本 artifact。')
+    process.exit(1)
+  }
+}
+
+const scan = readJson(`${ep}/reveal-scan-contract.json`)
+
 if (targetEpisodeNumber >= 46) {
   assertLockedSource(lock.scoring_population.source_contract_snapshot, sourceContractRel, 'source_contract_snapshot')
 }
@@ -107,25 +179,25 @@ if (targetEpisodeNumber >= 46) {
 }
 const parent = readJson(parentRel)
 
-// target 端可 pin source issuance snapshot；有 pin 就 fail-closed 驗路徑與 bytes。
+// reveal 端可 pin source issuance snapshot；有 pin 就 fail-closed 驗路徑與 bytes。
 // 這讓 post-result ruling 無法悄悄把 EP44 原始契約一起改掉，再假裝是事前規則。
-if (targetEpisodeNumber >= 46 && (!targetContracts.reveal_profile_source || !targetContracts.reveal_population_source)) {
-  console.error('❌ target forecast-contracts 缺 reveal_profile_source/reveal_population_source mirrors')
+if (targetEpisodeNumber >= 46 && (!revealAdjudication.reveal_profile_source || !revealAdjudication.reveal_population_source)) {
+  console.error(`❌ ${revealAdjudicationSourceRel} 缺 reveal_profile_source/reveal_population_source mirrors`)
   process.exit(1)
 }
 if (targetEpisodeNumber >= 46) {
-  const ref = targetContracts.reveal_profile_source
+  const ref = revealAdjudication.reveal_profile_source
   const lockedRef = lock.scoring_population.source_contract_snapshot
   if (ref.path !== lockedRef.path || ref.sha256 !== lockedRef.sha256) {
-    console.error('❌ reveal_profile_source 必須 exact mirror definition-lock source_contract_snapshot，target 不是 authority')
+    console.error('❌ reveal_profile_source 必須 exact mirror definition-lock source_contract_snapshot，reveal 端不是 issuance authority')
     process.exit(1)
   }
 }
 if (targetEpisodeNumber >= 46) {
-  const ref = targetContracts.reveal_population_source
+  const ref = revealAdjudication.reveal_population_source
   const lockedRef = lock.scoring_population.source_published_snapshot
   if (ref.path !== lockedRef.path || ref.sha256 !== lockedRef.sha256) {
-    console.error('❌ reveal_population_source 必須 exact mirror definition-lock source_published_snapshot，target 不是 authority')
+    console.error('❌ reveal_population_source 必須 exact mirror definition-lock source_published_snapshot，reveal 端不是 population authority')
     process.exit(1)
   }
 }
@@ -158,13 +230,16 @@ const assertEvaluationOrder = (contract, label) => {
   }
   return contract.evaluation_order
 }
-// 尺的權威是 issuance（source）契約；target 若也宣告就必須一字不差，否則同一次開獎有兩套判定計畫。
+// 尺的權威是 issuance（source）契約；reveal 線的執行次序必須一字不差。
 const evaluationOrder = assertEvaluationOrder(sourceContracts, sourceContractRel)
-if (Array.isArray(targetContracts.evaluation_order) &&
-    targetContracts.evaluation_order.join('>') !== evaluationOrder.join('>')) {
-  console.error('❌ target 與 source 的 evaluation_order 不一致——同一次開獎不得有兩套判定計畫')
+const revealEvaluationOrder = revealAdjudicationMode === 'separate'
+  ? assertEvaluationOrder(revealAdjudication, revealAdjudicationSourceRel)
+  : revealAdjudication.evaluation_order
+if (Array.isArray(revealEvaluationOrder) &&
+    revealEvaluationOrder.join('>') !== evaluationOrder.join('>')) {
+  console.error('❌ reveal 與 source 的 evaluation_order 不一致——同一次開獎不得有兩套判定計畫')
   console.error(`   source(${sourceContractRel}): ${evaluationOrder.join(' > ')}`)
-  console.error(`   target(${ep}/forecast-contracts.json): ${targetContracts.evaluation_order.join(' > ')}`)
+  console.error(`   reveal(${revealAdjudicationSourceRel}): ${revealEvaluationOrder.join(' > ')}`)
   process.exit(1)
 }
 
@@ -382,7 +457,7 @@ const evaluateInvalidation = (sourceCall, code, callId) => {
     console.error(`❌ ${callId}: invalidation 授權不完整，不得計分`)
     for (const problem of authorityProblems) console.error(`   ${problem}`)
     console.error('   兩條路：(a) 補 owner_signoff{by,at,reviewed_text}；')
-    console.error('           (b) 在 target 的 post_result_adjudication 明文作廢這批線並揭露。')
+    console.error('           (b) 在 reveal-adjudication 的 post_result_adjudication 明文作廢這批線並揭露。')
     process.exit(1)
   }
   const atoms = Array.isArray(inv.atoms) ? inv.atoms : []
@@ -401,11 +476,11 @@ const evaluateInvalidation = (sourceCall, code, callId) => {
 // ── 主計算 ─────────────────────────────────────────────────
 const byCode = new Map(scan.rows.map((r) => [String(r.id), r]))
 const sourceSnaps = sourceContracts.profile_snapshots || {}
-const targetSnaps = targetContracts.profile_snapshots || {}
-const adjudication = targetContracts.post_result_adjudication || null
+const revealSnaps = revealAdjudication.profile_snapshots || {}
+const adjudication = revealAdjudication.post_result_adjudication || null
 const adjudicationSnaps = adjudication?.profile_snapshots || {}
 
-// target 端可以明文作廢 source 的整批失效線。
+// reveal adjudication 可以明文作廢 source 的整批失效線。
 // 為什麼需要這條路：EP46 那八條線是 agent 依 checklist「必填 invalidation」自動編出來的，
 // 主持人本人的判斷基準是「跟大盤走勢對比」（＝threshold 的超額報酬），
 // 而且那八個數字**沒有任何一個出現在公開卡、口播稿、逐字稿或上架文案**（逐條 grep 全 0）。
@@ -414,6 +489,11 @@ const invalidationVoid = adjudication?.invalidation_void || null
 
 if (adjudication && adjudication.source_episode !== String(srcEp).toUpperCase()) {
   console.error(`❌ post_result_adjudication.source_episode=${adjudication.source_episode}，與 definition-lock ${String(srcEp).toUpperCase()} 不符`)
+  process.exit(1)
+}
+if (revealAdjudicationMode === 'separate' && adjudication &&
+    String(adjudication.target_episode).toUpperCase() !== ep.toUpperCase()) {
+  console.error(`❌ post_result_adjudication.target_episode=${adjudication.target_episode}，與 ${ep.toUpperCase()} 不符`)
   process.exit(1)
 }
 
@@ -545,8 +625,8 @@ for (const ruling of rulings) {
   }
   if (!ruling.effective_profile) { console.error(`❌ ${ruling.ruling_id}: 缺 effective_profile`); process.exit(1) }
   if (ruling.timing !== 'post_result') { console.error(`❌ ${ruling.ruling_id}: timing 必須是 post_result`); process.exit(1) }
-  if (!adjudicationSnaps[ruling.effective_profile] && !targetSnaps[ruling.effective_profile]) {
-    console.error(`❌ ${ruling.ruling_id}: effective_profile「${ruling.effective_profile}」沒有 target-side snapshot`)
+  if (!adjudicationSnaps[ruling.effective_profile] && !revealSnaps[ruling.effective_profile]) {
+    console.error(`❌ ${ruling.ruling_id}: effective_profile「${ruling.effective_profile}」沒有 reveal-side snapshot`)
     process.exit(1)
   }
 }
@@ -567,7 +647,7 @@ for (const q of qualifiers.filter((item) => item.type === 'buy_flow_decay_below_
     console.error(`❌ ${q.call_id}: 衰退 qualifier「${q.type}」必須有且僅有一個專用 post-result owner ruling`)
     process.exit(1)
   }
-  const prof = adjudicationSnaps[dedicated[0].effective_profile] || targetSnaps[dedicated[0].effective_profile]
+  const prof = adjudicationSnaps[dedicated[0].effective_profile] || revealSnaps[dedicated[0].effective_profile]
   if (!prof || prof.direction !== 'fixed_verdict') {
     console.error(`❌ ${q.call_id}: 衰退 qualifier 的專用裁定 profile 必須是 fixed_verdict`)
     process.exit(1)
@@ -662,7 +742,7 @@ for (const call of parent.calls || []) {
   }
   const ruling = matchingRulings[0] || null
   const profileId = ruling?.effective_profile || issuanceProfileId
-  const prof = ruling ? (adjudicationSnaps[profileId] || targetSnaps[profileId]) : issuanceProfile
+  const prof = ruling ? (adjudicationSnaps[profileId] || revealSnaps[profileId]) : issuanceProfile
 
   // 判定次序第 0 步：data_pending
   if (!row) {
@@ -769,14 +849,17 @@ if (unchanged.length) disclosureParts.push(`另有 ${unchanged.length} 筆不變
 const computedFavorableDisclosure = `${disclosureParts.join('；')}。不得把 ${hitRate === null ? '無法計算的' : `${hitRate.toFixed(1)}%`} 命中率寫成完全沿用事前尺的自然結果。`
 const out = {
   _purpose: '機械算出的開獎結果。verdict 由契約 ＋ 報酬掃描決定，不經 LLM。',
-  _ruling: 'baseline 一律取 source episode 每檔 issuance contract/profile，不用象限猜。EP46 target 另存 2026-08-14 post-result owner rulings：華航混合 call 失準→平手、EP44 全部 q4 改套 @2 no-tie（崇越平手→中、智伸科中→中）；兩筆對主持人有利，明文留痕，不反寫 EP44 事前尺。',
+  _ruling: adjudication
+    ? `baseline 一律取 source episode 每檔 issuance contract/profile，不用象限猜。${ep.toUpperCase()} 的 post-result adjudication 只從 ${revealAdjudicationSourceRel} 讀取（${revealAdjudicationMode}）；owner rulings=${rulings.map((ruling) => ruling.ruling_id).join('、') || '無'}；invalidation_void=${invalidationVoid?.void_id || '無'}。裁定效果由 baseline/effective verdict 機械重算並與 disclosure 對帳，不反寫 source 事前尺。`
+    : `baseline 一律取 source episode 每檔 issuance contract/profile，不用象限猜。${revealAdjudicationSourceRel}（${revealAdjudicationMode}）沒有 post-result adjudication。`,
   episode: ep,
-  // deterministic artifact：裁定時間在 target post_result_adjudication.decided_at，
+  // deterministic artifact：裁定時間在 reveal post_result_adjudication.decided_at，
   // 這裡不得塞 wall-clock，否則相同輸入每次 --write 都會產生不同 bytes/hash。
   computed_at: null,
   parent_population: parentRel,
   source_contracts: sourceContractRel,
-  target_contracts: `${ep}/forecast-contracts.json`,
+  reveal_adjudication: revealAdjudicationSourceRel,
+  reveal_adjudication_mode: revealAdjudicationMode,
   strip,
   data_pending: pending,
   hit_rate_pct: hitRate === null ? null : Number(hitRate.toFixed(1)),
@@ -900,18 +983,23 @@ if (doSyncScoringPopulation) {
     process.exit(1)
   }
   pop.verification_status = 'computed'
-  pop.note = 'items 由 tools/compute-verdicts.mjs --sync-scoring-population 對齊；verdict/excess/profile/trace 不得手改，改判定要回到 source issuance contract 與 target post-result adjudication。'
+  pop.note = 'items 由 tools/compute-verdicts.mjs --sync-scoring-population 對齊；verdict/excess/profile/trace 不得手改，改判定要回到 source issuance contract 與 reveal adjudication。'
   pop.expected_strip = strip
   pop.hit_rate_pct = out.hit_rate_pct
   pop.hit_rate_basis = out.hit_rate_basis
   pop.verdict_provenance = {
     source_contracts: sourceContractRel,
-    target_contracts: `${ep}/forecast-contracts.json`,
+    reveal_adjudication: revealAdjudicationSourceRel,
+    reveal_adjudication_mode: revealAdjudicationMode,
     post_result_adjudication: adjudication ? {
       schema_version: adjudication.schema_version,
+      source_episode: adjudication.source_episode,
+      target_episode: adjudication.target_episode,
       decided_at: adjudication.decided_at,
       authority: adjudication.authority,
       timing: adjudication.timing,
+      authority_provenance: adjudication.authority_provenance,
+      invalidation_void: invalidationVoid,
       favorable_effect_disclosure: computedFavorableDisclosure,
       effects: computedEffects,
     } : null,

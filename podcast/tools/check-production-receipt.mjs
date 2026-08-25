@@ -7,6 +7,7 @@ import { fileURLToPath } from 'node:url'
 import { loadEpisodeContract } from './lib/episode-contract.mjs'
 import {
   RECEIPT_FILE,
+  LEGACY_RECEIPT_SCHEMA_VERSION,
   RECEIPT_SCHEMA_VERSION,
   resolveArtifactFiles,
   sha256File,
@@ -35,16 +36,37 @@ function stringArray(value, label) {
 }
 
 function validateReceiptSchema(receipt) {
-  const rootFields = [
+  if (!receipt || typeof receipt !== 'object' || Array.isArray(receipt)) {
+    fail('production receipt 必須是 object')
+  }
+  const legacy = receipt.schema_version === LEGACY_RECEIPT_SCHEMA_VERSION
+  const current = receipt.schema_version === RECEIPT_SCHEMA_VERSION
+  if (!legacy && !current) {
+    fail(`schema_version 必須是 ${RECEIPT_SCHEMA_VERSION} 或 legacy ${LEGACY_RECEIPT_SCHEMA_VERSION}`)
+  }
+  const commonRootFields = [
     'schema_version', 'episode', 'slot_type', 'started_at', 'completed_at', 'node',
     'runner', 'contract', 'disposition', 'ran', 'failures', 'artifacts',
   ]
+  const rootFields = current
+    ? [...commonRootFields, 'requested_lane', 'recording_data_status', 'release_data_status']
+    : commonRootFields
   closedObject(receipt, 'production receipt', rootFields)
-  if (receipt.schema_version !== RECEIPT_SCHEMA_VERSION) {
-    fail(`schema_version 必須是 ${RECEIPT_SCHEMA_VERSION}`)
-  }
   for (const field of ['episode', 'slot_type', 'started_at', 'completed_at', 'disposition']) {
     string(receipt[field], `production receipt.${field}`)
+  }
+  if (current) {
+    for (const field of ['requested_lane', 'recording_data_status', 'release_data_status']) {
+      string(receipt[field], `production receipt.${field}`)
+    }
+    if (!['recording', 'release', 'all'].includes(receipt.requested_lane)) {
+      fail(`production receipt.requested_lane 不合法：${receipt.requested_lane}`)
+    }
+    for (const field of ['recording_data_status', 'release_data_status']) {
+      if (!['READY', 'BLOCKED', 'INCOMPLETE'].includes(receipt[field])) {
+        fail(`production receipt.${field} 不合法：${receipt[field]}`)
+      }
+    }
   }
   closedObject(receipt.node, 'production receipt.node', ['exec_path', 'version'])
   string(receipt.node.exec_path, 'production receipt.node.exec_path')
@@ -60,15 +82,25 @@ function validateReceiptSchema(receipt) {
   stringArray(receipt.ran, 'production receipt.ran')
   if (!Array.isArray(receipt.failures)) fail('production receipt.failures 必須是陣列')
   for (const [index, failure] of receipt.failures.entries()) {
-    closedObject(failure, `production receipt.failures[${index}]`, [
-      'step', 'gate', 'command', 'exitCode', 'error',
-    ])
+    const fields = current
+      ? ['step', 'lane', 'gate', 'command', 'exitCode', 'error']
+      : ['step', 'gate', 'command', 'exitCode', 'error']
+    closedObject(failure, `production receipt.failures[${index}]`, fields)
+    if (current && !['recording', 'release'].includes(failure.lane)) {
+      fail(`production receipt.failures[${index}].lane 不合法：${failure.lane}`)
+    }
   }
   if (!Array.isArray(receipt.artifacts)) fail('production receipt.artifacts 必須是陣列')
   for (const [index, artifact] of receipt.artifacts.entries()) {
     const label = `production receipt.artifacts[${index}]`
-    closedObject(artifact, label, ['id', 'state', 'patterns', 'files'])
+    const fields = current
+      ? ['id', 'lane', 'state', 'patterns', 'files']
+      : ['id', 'state', 'patterns', 'files']
+    closedObject(artifact, label, fields)
     string(artifact.id, `${label}.id`)
+    if (current && !['recording', 'release'].includes(artifact.lane)) {
+      fail(`${label}.lane 不合法：${artifact.lane}`)
+    }
     string(artifact.state, `${label}.state`)
     stringArray(artifact.patterns, `${label}.patterns`)
     if (!Array.isArray(artifact.files)) fail(`${label}.files 必須是陣列`)
@@ -126,6 +158,9 @@ export function verifyProductionReceipt({ podcastDir, episodeArg }) {
   }
   for (const artifact of expectedArtifacts) {
     const actual = receipt.artifacts.find((candidate) => candidate.id === artifact.id)
+    if (receipt.schema_version === RECEIPT_SCHEMA_VERSION && actual.lane !== artifact.lane) {
+      fail(`${artifact.id} lane 必須是 ${artifact.lane}，收到 ${actual.lane}`)
+    }
     if (actual.state !== 'canonical') fail(`${artifact.id} state 必須是 canonical，收到 ${actual.state}`)
     if (JSON.stringify(actual.patterns) !== JSON.stringify(artifact.canonical_files)) {
       fail(`${artifact.id} patterns 必須與 canonical episode type exact equality`)

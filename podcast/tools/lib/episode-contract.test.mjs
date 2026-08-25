@@ -41,7 +41,8 @@ function fixtureType(overrides = {}) {
     prohibited_artifact_roles: ['weekly_scorecard'],
     required_check_ids: ['deliverables', 'market_pack'],
     producer_artifacts: [
-      { id: 'marketPack', canonical_files: ['market-pack.json'] },
+      { id: 'recordingMarketPack', lane: 'recording', canonical_files: ['recording-market-pack.json'] },
+      { id: 'marketPack', lane: 'release', canonical_files: ['market-pack.json'] },
     ],
     manifest_artifacts: {
       draft: 'draft.md',
@@ -89,7 +90,7 @@ function makeRoot(t, { type = fixtureType(), registryEpisode = {} } = {}) {
   return podcastDir
 }
 
-test('auto 只讀 registry active_episode，Friday type 明列 marketPack producer', (t) => {
+test('auto 只讀 registry active_episode，producer 明列 recording/release lane', (t) => {
   const podcastDir = makeRoot(t)
   const contract = loadEpisodeContract({ podcastDir, episodeArg: 'auto' })
 
@@ -100,7 +101,26 @@ test('auto 只讀 registry active_episode，Friday type 明列 marketPack produc
     'reveal_and_outlook',
     'holdings',
   ])
-  assert.deepEqual(contract.type.producer_artifacts.map((artifact) => artifact.id), ['marketPack'])
+  assert.deepEqual(contract.type.producer_artifacts.map((artifact) => artifact.id), [
+    'recordingMarketPack',
+    'marketPack',
+  ])
+  assert.deepEqual(contract.type.producer_artifacts.map((artifact) => artifact.lane), [
+    'recording',
+    'release',
+  ])
+})
+
+test('negative：producer lane 缺漏或未知值都 fail closed', (t) => {
+  const missing = fixtureType()
+  delete missing.producer_artifacts[0].lane
+  let podcastDir = makeRoot(t, { type: missing })
+  assert.throws(() => loadEpisodeContract({ podcastDir, episodeArg: 'ep44' }), /缺必要欄位 lane/)
+
+  const invalid = fixtureType()
+  invalid.producer_artifacts[0].lane = 'cards'
+  podcastDir = makeRoot(t, { type: invalid })
+  assert.throws(() => loadEpisodeContract({ podcastDir, episodeArg: 'ep44' }), /lane 只能是 recording 或 release/)
 })
 
 test('release preflight exception 是 optional；合法 waiver 原樣投影', (t) => {

@@ -10,7 +10,7 @@
 
 **三層 authority**：本檔（工序＋分工＋相依）→ `audience-and-tone.md`／企劃／口播／voice／圖卡／短影音各自 canonical（規則全文）→ tools/ 各 gate（機械判準；規則與程式碼衝突時以程式碼行為為準，並回頭修文件）。
 
-最後更新：2026-08-17（星期一；VOICE-05 final seam）
+最後更新：2026-08-25（星期二；recording fast path＋insight spine）
 
 ---
 
@@ -57,6 +57,32 @@ EP40 實物就沒有這檔 = **現況已經在靜默降級**。該集特有的�
 - 「寫本週 podcast」／「整理成節目稿」（`production-guideline.md §觸發方式` 原有四句）
 - 「做週三集」／「做週五集」／「做族群榜」／「做誰先表態」
 
+### 日常雙模型口令（EP49 起；使用者只要兩句）
+
+- 「**現在開始做 Podcast**」（`現在開始做Podcast` 同義）＝收到的模型必須自行判定集號、日期與集型，自己做並透過 `dispatch-agents` 真的啟動另一模型；使用者不必補 `EP<N>`、「你們一起」或「錄音優先」，也不得以「我替對方想過了」充數。
+  1. 先讀 `episode-registry.json`。active 為 `in_production`，且該集沒有 `ep<N>/recording-binding.json` 或可唯一辨認的 current 錄音檔，才以 active 為 target。若已有 binding／錄音，先唯讀查 [Firstory 官方 RSS](https://open.firstory.me/rss/user/cmmlxzdca1gpj01y9fau407u4)：必須在**同一個 `<item>`**精確命中標題前綴 `EP.<N>｜`、非空 `guid`、`pubDate` 與 `enclosure`，才算該集已上架；不得用網頁的 episode count、RSS item 數量、最新日期或「大約是這集」推定。證據成立時，「現在開始做 Podcast」本身即授權**本機 bookkeeping**，只把該集 `status` 從 `in_production` 改為 `published`，其餘欄位逐字保留；修改前後各讀 current SHA 與 `active_episode`／`status`／`air_date`，任一 concurrent drift 就停止，readback 正確後才依 P1–P4 推導下一集並 dry-run→真 rollover。這不含任何對外發佈動作。RSS 未命中、身分對不上或仍未上架時，一律 `BLOCKED` 並只回「上一集尚未確認上架，先完成收尾或上架後再開下一集」，不得改 registry、draft 或 rundown，也不得用 `--exception-file` 代替公開證據。active 原已 `published` 則直接依 P1–P4 推導合法下一集。接著對撞 target 與 registry。active 已是 target：**T−1 只讀 registry 的 `active_episode`／`air_date`／`slot_type` 三欄，不跑 `check-active-episode-date.mjs`**；該 gate 只在 target air date 當天、錄音 lane 開場跑一次，也不得為了讓它綠而把 air date 冒充 `--today`。其他 mismatch（跳號、日期／slot 不明或 current artifacts 指向另一集）一律 `BLOCKED`，不得先建目錄。
+  2. 今天早於 target air date＝T−1 lane：完成 audience brief PASS、prior debt、research、2–3 個 thesis 候選；Friday 另完成 reveal adjudication 骨架。兩模型都在這一段讀前 1–2 集與上一個同型集原文。
+  3. 今天等於 target air date＝§4.1 錄音 lane：錄音前只以 recording lane 阻擋；release best effort，紅了不倒灌。內容 gate 通過就能錄，18:00 是最晚保證開錄，不是等待目標。
+  4. 互審依 §4 的錄音 seam 例外：另一模型在 `.tmp/ep<N>-spine/discussion.md` append 一個 strongest objection＋PASS／REVISE；20 分鐘逾時換手，不跑 final 10/10 全套。`insight-spine.review.strongest_objection` 必須逐字引用該原文，交付附 `grep -nF` 命中。
+- 「**錄完了，該收尾**」（`錄完了該收尾` 同義）＝自行用 registry 與 current recording artifact 鎖定本集。第一個 production check 先處理 recording binding：`ep<N>/recording-binding.json` 不存在時，才可跑 `bind-recording.mjs ep<N> --audio <current錄音> --by <模型>` 建立；已存在時**只准跑 `bind-recording.mjs ep<N> --verify`**，紅了就 `BLOCKED`，不得重綁、不得先改稿。接著透過 `dispatch-agents` 啟動另一模型，release lane 做到 §9 步驟 4 handoff-gate 全表：最終逐字稿、圖卡、shorts、雙 reviewer audience/tone 互審、visual signoff 與 final handoff。再補 §9 步驟 7 的 Ledger 與 §7.5 回寫，才算本地收尾。使用者不必補 `EP<N>`；只有多集錄音互相衝突或找不到實際錄音時才回 `BLOCKED`。貼 IG、改 Notion、`mark-published` 仍須使用者當次明示授權。本地收尾不會冒充已上架；現行 `mark-published.mjs` 只更新 `published-calls.json`。日後再收到第一句時，由第一句查公開證據並做受限的 status 對帳，不要求第三句口令，也不得無公開證據改狀態。
+- 空格、逗號與句號不影響上述兩句的意圖判定；舊的帶 EP 技術口令仍可辨識，但不再要求使用者記憶。
+- **不觸發**：沿用下列既有三項；只問單一數字、只改一張已出貨卡、只補逐字稿，不跑完整 preflight。
+
+**只准回三類狀態，不准寫「差不多完成」：**
+
+- `T−1 READY | BLOCKED`：附 brief gate stdout 與 prior-debt／research／thesis 實檔。
+- `RECORDING READY | REVIEW_REQUIRED | BLOCKED`：附下面整塊 stdout，以及 objection 的 `grep -nF` 命中行。
+- `FINAL PASS | BLOCKED`：附 audience/tone handoff、deliverables aggregate、數字／卡片／visual gate 的實際輸出。
+
+```bash
+date "+%Y-%m-%d(%a) %H:%M:%S %Z"
+node tools/check-recording-ready.mjs ep<N>
+printf 'exit=%s\n' "$?"
+shasum -a 256 ep<N>/insight-spine.json ep<N>/rundown.md ep<N>/draft.md
+```
+
+判斷收據是否過期時，讀的人要拿收據裡三行 SHA 對 current 檔重跑最後一行；任一不同就退回重跑，不得當 ready。Linux 沒有 `shasum` 時用 `sha256sum`。這是人工可核收據；現行 gate 自己沒有 hash／時間 binding。兩句口令也不能保證流量、預測正確或以程式證明文字由哪個模型輸入；它們能 fail closed 的是 target、current artifact、實際 gate 與可反查的雙模型原文。缺證據不得宣稱 ready／pass。
+
 **不觸發**：只問單一數字、只改一張已出貨的卡、只補逐字稿。那些走各自的工具，不必跑整條 preflight。
 
 ---
@@ -86,7 +112,22 @@ EP40 實物就沒有這檔 = **現況已經在靜默降級**。該集特有的�
 `target_episode` / `air_date=YYYY-MM-DD(週X)` / `slot_type` / `previous_published_episode`。
 星期一律用工具算：`date -j -f %Y-%m-%d <air_date> +%A`，**禁心算**（`§-1 前言`；EP39 事故連 reviewer 都算錯）。
 
-### P4 · 建目錄 + 立刻複製 manifest
+### P4 · rollover registry，再建目錄與 manifest
+
+`--episode auto` 只讀 `episode-registry.json.active_episode`；它不會從日期、目錄或 Ledger 猜下一集。T−1 先用四個已鎖定欄位完整 dry-run，確認 readback 後才真正 rollover：
+
+```bash
+node tools/rollover-episode-registry.mjs \
+  --target ep<N> --air-date YYYY-MM-DD --slot wed|fri \
+  --previous-published ep<M> --dry-run
+# dry-run 輸出完全正確後，原指令移除 --dry-run 再跑一次
+# 真 rollover 後唯讀核對 registry 的 active_episode／air_date／slot_type
+```
+
+T−1 不跑 `check-active-episode-date.mjs`，也不得把 air date 冒充 `--today`；該 gate 只在 target air date 當天由 15:01 scheduler／錄音 lane 執行。不得把「上一個有目錄／有錄音的 episode」猜成 `previous-published`；以 registry 的正式 `published` 狀態為準。若真有補播或尚未上架例外，先落一份具體 exception JSON，再明示 `--exception-file`。工具拒絕覆寫、跳號、重複日期與錯誤 slot，寫入後會用 canonical loader 重新 readback。
+
+確認 active episode 正確後才建立檔案：
+
 ```bash
 mkdir -p ep<N>
 cp tools/ep-deliverables.wed.template.json ep<N>/deliverables.json   # 或 .fri.
@@ -163,6 +204,37 @@ node tools/check-audience-tone.mjs ep<N> --phase brief
 
 **互評紀律**：三方各自真的做（CLAUDE.md 鐵律 7）；review 讀對方**原文**不讀轉述（鐵律 12）；三維度全 10.0 才 LGTM（鐵律 6）。GLM 只出文案候選、不改資料、不算 reviewer。
 
+**錄音 seam 的明示例外**：下面 §4.1 只用 author＋另一模型的一個 strongest objection、20 分鐘 SLA；它取代錄音前的三方 10.0／concede-refute 全套，但不取代錄後 final handoff 的完整互審。
+
+### 4.1 錄音前快速路徑（EP49 起）
+
+錄音前與 final handoff 是兩個 seam。前者只求「資料誠實、觀點夠深、稿能錄」；圖卡、shorts、逐字稿、音檔綁定與 final audience receipt 留到錄音後。不得為了追求整集全綠，把 release 工作倒灌回錄音關鍵路徑。
+
+```bash
+# 資料：只跑錄音 lane；排程也會在 Wed／Fri 15:01 先跑這條
+node tools/run-slot.mjs --episode auto --lane recording \
+  --week <本集交易週任一日> --baseline <上週五 ISO> --end <本集交易日 ISO>
+
+# audience brief 與 research 已齊後建立 spine；先填完並由另一模型 review
+node tools/check-insight-spine.mjs ep<N> --init
+# reviewer 寫 strongest objection＋PASS/REVISE；PASS 後才寫／重產 rundown、draft，must_say 必須入稿
+# 若 reviewer 在 draft 後改 spine，必須再產 draft R2，讓稿件 mtime 晚於 final spine
+node tools/check-insight-spine.mjs ep<N>
+
+# 唯一錄前出口：0=READY、3=REVIEW_REQUIRED、1=BLOCKED
+node tools/check-recording-ready.mjs ep<N>
+```
+
+這個唯一出口會連帶驗 `audience-brief` schema、`draft`／title lint、集型固定三段的 heading 順序、錄音 producer canonical 與各自 checker、分層 as-of 與 insight spine；不是只看檔案存在或非空。壞掉的圖卡、shorts 與 release lane artifact 不會倒灌成錄音 blocker。
+
+`insight-spine.json` 不是第二份 audience brief：衝突、答案、股票 payoff 與 checkpoint 只能用 JSON pointer 引用 current `audience-brief.json`；它只新增因果鏈、市場已反映什麼、最佳反方、falsifier 與 1–2 句 `must_say`。`authored_from` 與所有 evidence anchors 都不得指向本集逐字稿／SRT／音檔／錄後修正，mtime 必須早於 rundown／draft，author 與 reviewer 不得同人。錄前 gate 只證觀點已進稿；錄後再跑 `node tools/check-insight-spine.mjs ep<N> --transcript ep<N>/<final逐字稿>` 驗是否活進實際錄音。
+
+互審 SLA 是 20 分鐘；逾時直接換另一個模型，不等第三輪。正常順序是「spine R1 → strongest objection → spine lock → rundown／draft R1 → gate」；不得把 reviewer 排在 draft 後又沿用舊稿。錄音日禁止新增 runner、schema、migration 或重寫 producer；當日故障走上一個已驗證 fallback，技術債錄後再修。
+
+### 4.2 三帶編輯骨架（不等於固定頁數）
+
+節目與再製圖卡優先服務三件事：下一個完整交易週的大事、前次事件公布後對關鍵個股／族群的價格影響與主觀判斷、下一週族群方向與 checkpoint。三帶都要回到同一個可反駁主張；只是背景的項目標成 context，不擴寫成流水帳。`每週台股大小事` 等非 role-locked companion carousel 是 0–N 頁，沒有新見解就少做；Friday `core4`／Wednesday 固定角色仍照 manifest。Podcast 口語可用第一人稱；圖卡用品牌判斷語氣，不寫「我現在怎麼看」。
+
 **誰在什麼時候拿到什麼**（wed 為例，fri 見 §6.2）：
 1. Preflight 後 → Codex 拿 brief＋窗定義 → 交 canonical JSON 三份（對帳單 data／market-pack／sector-board）＋全市場 TOP N 名冊。
 2. JSON 齊 → Codex 續交 `research.md` 資料節；同時 Qwen 拿同一批 JSON 做 hostile 反查（上櫃有沒有漏、領軍斷言撐不撐得住）→ 交 research-depth-audit。
@@ -214,7 +286,11 @@ node tools/check-audience-tone.mjs ep<N> --phase brief
 - **讀哪節**：`ep-planning-checklist.md §2`、`§2.1`、`§2.2`、`§2.2.1`、`§2.2.2`、`§2.2.3`；`production-guideline.md §最低資料組合`、`§上市／上櫃雙市場 coverage LOCK`、`§數據日期防呆 gate`、`§Step 4 外部資料搜集`、`§自我評分規則`。
 - **抓什麼資料**：
   ```bash
-  # 大盤／廣度／法人 canonical
+  # 錄音用：價格與法人分層 as-of；T86 尚未發布時仍保留當日價格
+  node tools/collect-market-pack.mjs --recording --episode ep<N> --week <本集交易週任一日>
+  node tools/check-market-pack.mjs --pack ep<N>/recording-market-pack.draft.json --profile recording
+  node tools/promote-draft.mjs ep<N> recording-market-pack
+  # 發佈用：T86 齊後才產全日 canonical，供族群榜與圖卡
   node tools/collect-market-pack.mjs --episode ep<N> --week <本集交易週任一日>
   node tools/check-market-pack.mjs ep<N>
   node tools/promote-draft.mjs ep<N> market-pack
@@ -228,13 +304,13 @@ node tools/check-audience-tone.mjs ep<N> --phase brief
   #   四個參數全部 required（fetch-us-market.py:46-48）
   python3 tools/fetch-us-market.py --start <ISO> --end <ISO> --expect <目標交易日> --symbols <代碼清單>
   ```
-  全市場週漲幅掃描（TWSE MI_INDEX ＋ TPEx dailyQuotes 四碼普通股）為任何「領軍／最強」斷言的前提，TOP N 名冊＋族群歸類要留在 research 供反查。第三段持倉數字**沒有機器來源**，向奎叔要（見 §7.3）。
+  `recording-market-pack.json` 的 `price_as_of` 與 `institutional_as_of` 不同時，稿內法人累計只能算到後者，且 `check-recording-ready` 會回 `REVIEW_REQUIRED` 讓主持人確認。不得把上一日法人貼成當日資料。全市場週漲幅掃描（TWSE MI_INDEX ＋ TPEx dailyQuotes 四碼普通股）為任何「領軍／最強」斷言的前提，TOP N 名冊＋族群歸類要留在 research 供反查。第三段持倉數字**沒有機器來源**，向奎叔要（見 §7.3）。
 - **過哪個 gate**：
   ```bash
   node tools/ep-deliverables.check-all.mjs ep<N> --slot wed   # 看「大盤 pack」「族群榜」「普通股判定 parity」三關
   ```
   `check-ep-deliverables` 對 research 只驗 ≥100 字元＋含 `EP<N>` token，**結構零機器 gate**。人眼必驗：`§2.1` 五問表每列有證據不是空欄；`twse_ordinary_count` 與 `tpex_ordinary_count` 皆 >0；TOP N 名冊在檔內；每個數字有 source＋as-of。
-- **前置相依**：`market-pack.json` 與 `sector-board.json` 都已 promote 成 canonical；`check-tracking-universe.mjs` PASS。
+- **前置相依**：錄音版 research 只需 `recording-market-pack.json` canonical；release 的族群榜／圖卡才要求 `market-pack.json` 與 `sector-board.json` canonical。`check-tracking-universe.mjs` 仍須 PASS。
 
 ---
 
@@ -303,6 +379,7 @@ node tools/check-audience-tone.mjs ep<N> --phase brief
 | 檔 | 誰產 | 讀哪節 | 抓什麼 | 過哪個 gate | 前置 |
 | --- | --- | --- | --- | --- | --- |
 | `deliverables.json` | Claude | `§-1(e)` | 無（cp template） | `check-ep-deliverables --slot wed` | 無 |
+| `recording-market-pack.json` | Codex／機器 | `§2.1`、`§2.2` | `collect-market-pack.mjs --recording` | `check-market-pack --profile recording` → `promote-draft.mjs ep<N> recording-market-pack` | 無 |
 | `market-pack.json` | Codex | `§2.1`、`§2.2` | `collect-market-pack.mjs` | `check-market-pack.mjs` → `promote-draft.mjs ep<N> market-pack` | 無 |
 | `sector-board.json` | Codex | `§2.1`、`card-format §4.1` | `collect-sector-board.mjs` | `check-sector-board.mjs` → `promote-draft.mjs ep<N> sector-board` | market-pack |
 | `return-basis.config.json` | Codex | `§2.2.2`、`§2.2.3` | 無（同集只有一窗可沿用 legacy `scan/footer`；同時有對帳單窗與族群榜窗時用 `checks[]`，每項以 role 分開宣告 scan/footer） | 週三集缺檔、`checks[]` 空陣列或任一項缺 scan/footer，`check-all` 直接判 FAIL | 各窗 scan 輸出 |
@@ -315,13 +392,14 @@ node tools/check-audience-tone.mjs ep<N> --phase brief
 > **⚡ 資料層已經是一支指令，不要再照下面的圖一條一條打。**
 >
 > ```bash
-> node tools/run-slot.mjs --dry-run --week <本集交易週任一日> --baseline <上週五 ISO> --end <本集交易日 ISO>
-> node tools/run-slot.mjs           --week <…> --baseline <…> --end <…>   # 確認 dry-run 沒問題再真跑
+> node tools/run-slot.mjs --episode auto --lane recording --dry-run --week <本集交易週任一日> --baseline <上週五 ISO> --end <本集交易日 ISO>
+> node tools/run-slot.mjs --episode auto --lane recording           --week <…> --baseline <…> --end <…>   # 錄前
+> node tools/run-slot.mjs --episode auto --lane release             --week <…> --baseline <…> --end <…>   # 錄後／不擋錄音
 > ```
 >
-> 它自己從 `ep-planning-checklist.md §3 Ledger` 尾列推集號與集型（不可手填），
+> 它只從 `episode-registry.json.active_episode` 取得集號與集型；T−1 必須先完成本檔 P4 的 registry rollover 與 readback，Ledger 只用來驗算下一個集號。
 > 照下圖的相依順序 spawn，每步後重讀 artifact；某支 gate 紅就只卡那條線，獨立線繼續跑。
-> 三條 data lane 都 canonical 時回 `WAITING_FOR_INPUT`（等 research／稿）。
+> selected producer 齊後回 `REVIEW_REQUIRED`／exit 3（表示等 research／稿，不是 producer 失敗）；release lane 的紅不能覆蓋 recording lane 的狀態。
 >
 > **下面的圖留作對照與除錯用**——要知道它「為什麼跑這個順序」再讀，不是拿來手動執行。
 > 相依關係的 canonical 是 `tools/lib/slot-steps.mjs` 的 DAG，不是這張圖；兩者不一致以程式為準。
@@ -333,29 +411,18 @@ node tools/check-audience-tone.mjs ep<N> --phase brief
 ```
 Preflight(P1-P6) ─► deliverables.json
         │
-        ├─[A] check-tracking-universe ─► collect/gen/verify-weekly-scorecard ─► W5 對帳單卡
+        ├─[recording] collect recording-market-pack ─► check(profile=recording) ─► promote
+        │                    └─► W3 research ─► insight-spine ─► W4 rundown ─► W1 draft ─► W2 title
+        │                    └─► check-recording-ready ─► 錄音 ─► bind-recording
         │
-        └─[B] collect-market-pack ─► check ─► promote
-                    └─► collect-sector-board ─► check(--market-pack) ─► promote ─► gen-sector-card ─► W6 族群榜卡
-                    └─► 全市場週漲幅掃描（領軍斷言前提）
-                              │
-        [A]+[B] 齊 ──────────► W3 research.md ──► (Qwen) research-depth-audit
-                                     │
-                                     ├─► W4 rundown.md
-                                     └─► W1 draft.md ─► W2 title-and-description.md
-                                                   │
-                     卡 QA 鏈：check-card-qa ─► check-card-source-alignment --record ─► check-visual-signoff --sign
-                                                   │
-                             ─► node tools/ep-deliverables.check-all.mjs ep<N> --slot wed --audience-phase brief   （錄前總 gate；讀 VOICE-05 REPORT／DEFERRED）
-                                                   │
-                             ─► handoff-gate 錄前項回填 ─► 錄音 ─► bind-recording
-                                                   │
-                             ─► 最終逐字稿／SRT＋雙 reviewer receipt
-                             ─► check-all --audience-phase handoff ─► handoff-gate 收尾 ─► §3 Ledger append
+        └─[release·不擋錄音] check-tracking-universe ─► 每週對帳單卡
+                         └─► collect market-pack ─► sector-board ─► 全市場週漲幅掃描 ─► 族群榜卡
+                         └─► 卡 QA／visual signoff／最終逐字稿與雙 reviewer receipt
+                         └─► check-all --audience-phase handoff ─► handoff-gate ─► §3 Ledger append
 ```
 
-**可並行**：[A] 與 [B] 完全獨立；Qwen 的 audit 與 Claude 的 rundown 骨架可同時進行。
-**必須序列**：collect→check→promote（未過 checker 不得留下可被下游誤吃的 canonical）；research→rundown→draft→title；卡 render→receipt→signoff（重 render 會讓簽核自動失效）。
+**可並行**：recording 與 release producer 可並行，但 scheduler／人力都先保 recording；release 紅只留 release witness。
+**必須序列**：collect→check→promote；audience brief＋research→insight spine→rundown→draft→title→recording-ready；卡 render→receipt→signoff（重 render 會讓簽核自動失效）。
 
 ---
 
@@ -397,7 +464,7 @@ Preflight(P1-P6) ─► deliverables.json
 
 - **誰產**：Codex 主辦；Qwen 出 depth audit；Claude 定節序。
 - **讀哪節**：`ep-planning-checklist.md §2`、`§2.2`、`§2.2.1`、`§2.2.3`、`§2.2.4`；`production-guideline.md §Step 4 外部資料搜集`、`§自我評分規則`。
-- **抓什麼資料**：開獎那一週的全市場報酬還原資料（`reveal-scan-contract.json` 形態，每列含 `published_return_pct`／`return_basis`／`corporate_action_types`／`return_status`／`source_trace`／`requested_end`／`resolved_end`／`trading_days_used`）；下週行事曆前瞻（法說會、除權息、營收公告、國際大事）一律用 API 拉，禁憑記憶編日期；大盤數字目前**無 market-pack**（週五不產），見 §8.4。
+- **抓什麼資料**：開獎那一週的全市場報酬還原資料（`reveal-scan-contract.json` 形態，每列含 `published_return_pct`／`return_basis`／`corporate_action_types`／`return_status`／`source_trace`／`requested_end`／`resolved_end`／`trading_days_used`）；下週行事曆前瞻（法說會、除權息、營收公告、國際大事）一律用 API 拉，禁憑記憶編日期；大盤數字錄前讀 `recording-market-pack.json`，錄後圖卡讀完整 `market-pack.json`，見 §8.4。
 - **過哪個 gate**：`check-ep-deliverables`（≥100 字元＋EP token）＋
   ```bash
   node tools/check-ep-return-basis.mjs --scan <reveal-scan> --footer "<實餵來源>" \
@@ -489,8 +556,10 @@ manifest 一件。預設四個角色；若 ranking 的必要證據在 LOCK 下�
 | --- | --- | --- | --- | --- | --- |
 | `deliverables.json` | Claude | `§-1(e)` | cp `tools/ep-deliverables.fri.template.json` | `check-ep-deliverables --slot fri` | 無 |
 | `definition-lock.json` | Claude（三方具名 locked_by） | `§2.2.6`、SOP step 1 | cp `tools/definition-lock.template.json`；codes[] 逐檔列代號 | `node tools/check-definition-lock.mjs ep<N>` | Preflight 完成 |
+| `recording-market-pack.json` | Codex／機器 | `§2.1`、`§2.2` | `collect-market-pack.mjs --recording` | `check-market-pack --profile recording` → `promote-draft.mjs ep<N> recording-market-pack` | 無 |
 | `scoring-population.json` | Codex 填（逐檔 evidence）／Claude 裁 verdict | `§2.2.6` | `ep<N-2>/published-calls.json` ＋ N−2 逐字稿（ASR 原檔優先，諧音變體要人工通讀並記時間碼） | `node tools/check-scoring-population.mjs ep<N>/scoring-population.json` | definition-lock PASS |
-| `forecast-contracts.json` | Claude（判準）／Codex（欄位） | `§2.2.6` | 無新資料；profile 選 `q2-high-hold@1` / `q3-flow-out@1` / `q4-divergence-avoid@1` | `node tools/check-forecast-contracts.mjs ep<N>` | published-calls 已 freeze |
+| `reveal-adjudication.json` | Claude（owner ruling）／Codex（來源 hash） | `§2.2.6` | `node tools/init-reveal-adjudication.mjs ep<N>`；只裝前次開獎所需 profile、evaluation order 與事後裁決 | `node tools/compute-verdicts.mjs ep<N> --verify`；EP49 起缺檔即 BLOCK | definition-lock／source snapshots 齊 |
+| `forecast-contracts.json` | Claude（判準）／Codex（欄位） | `§2.2.6` | **只屬 release 的本集新 calls**；profile 選 `q2-high-hold@1` / `q3-flow-out@1` / `q4-divergence-avoid@1` | `node tools/check-forecast-contracts.mjs ep<N>` | published-calls 已 freeze |
 | `published-calls.json` | Codex 跑 freeze | `§2.2.6` | 卡 HTML/PNG | `node tools/freeze-published-calls.mjs ep<N>` → `node tools/verify-published-calls.mjs ep<N>` | 輪播卡 render 定版 |
 | `card-render-receipt.json` / `visual-signoff.json` | Codex / 奎叔 | `card-format §4.5 E`、`handoff-gate D` | 無 | `check-card-source-alignment --record` / `check-visual-signoff --sign` | 卡 PNG 已 render |
 | `review/error-ledger.jsonl` | 三方各記（非主持人單方） | `§2.2.5` | 失準／翻轉 call 的 primary_type | `node tools/review-error-ledger.mjs`（report-only、恆 exit 0） | 開獎判定完成 |
@@ -503,24 +572,27 @@ manifest 一件。預設四個角色；若 ranking 的必要證據在 LOCK 下�
 > 判定已機械化（`compute-verdicts.mjs`，實測 0.03s 且與三輪人工判定完全一致），
 > 週五線也進了 `run-slot` DAG（`lib/slot-steps.mjs`），15:01 由 launchd 自動觸發。
 >
-> **新榜線（`scan_biaotai.py`，EP42 實測 2h42m）不在關鍵路徑上**——
-> 裁定新榜不在節目講細節、只做圖卡導流 IG，所以它慢不擋錄音。
+> **新榜最終個股線（`scan_biaotai.py`，EP42 實測 2h42m）不在關鍵路徑上**。
+> 但「下週族群方向」必須進口播：錄前只鎖族群 thesis、原因、具名股票 payoff 與 checkpoint；
+> 18:00 後才 finalize 個股排行與卡片母體。口播若引用上一完整法人日，必須明示 as-of，且不得稱為最終 selection。
 
 ```
 T−1：Preflight ─► deliverables.json ─► definition-lock.json ─► check-definition-lock
+     ─► node tools/init-reveal-adjudication.mjs ep<N> ─► owner 補 post_result_adjudication
      ＋ 預寫不依賴收盤的段（持倉／下週行事曆／法說／聯準會／收尾＝約 44% 的稿）
 
-T 日 15:01 自動觸發 run-slot（兩線並行，needs 都是 []）
+T 日 15:01 自動觸發 run-slot（recording 先、release best effort）
         │
-        ├─[開獎線·關鍵路徑] collect-reveal-daily ─► compute-verdicts ─► check-scoring-population
+        ├─[recording] recording-market-pack（price／institutional 分層 as-of）
+        │        ─► collect-reveal-daily ─► reveal-adjudication ─► compute-verdicts ─► check-scoring-population
         │        （逐日 OHLC 是 ②格 stage_a 紅天數的唯一輸入；①③④ 只吃期末超額）
         │        ─► check-ep-return-basis(--frozen-calls --cards)
         │
-        └─[新榜線·不擋錄音] scan_biaotai.py ─► check-ma20-coverage ─► preflight-new-call
+        └─[release·不擋錄音] full market-pack ＋ scan_biaotai.py ─► check-ma20-coverage ─► preflight-new-call
                  ─► frozen-calls.json
         │
-        ─► research.md ─► rundown.md ─► draft.md ─► title ─► lint
-        ─► check-audience-tone.mjs ep<N> --phase brief（讀 VOICE-05 REPORT／DEFERRED）─► **可錄**
+        ─► research.md ─► insight-spine.json ─► rundown.md ─► draft.md ─► title ─► lint
+        ─► check-recording-ready.mjs ep<N> ─► **READY／REVIEW_REQUIRED 可見後再錄**
         │
         ─► 錄音 ─► bind-recording
         │
@@ -536,8 +608,8 @@ T 日 15:01 自動觸發 run-slot（兩線並行，needs 都是 []）
                 ─► §3 Ledger append
 ```
 
-**可並行**：開獎線與新榜線完全獨立（不同資料源、不同窗），是週五唯一真正的並行機會。
-**必須序列**：definition-lock → scoring-population（母體定義先於判定）；render → freeze → mark-published（蓋章後 append-only，連 `--force` 都不能覆寫）；freeze → forecast-contracts（契約要對母體做 exact equality）。
+**可並行**：recording 與 release producer 資料源／資料窗不同；release issuance registration 失敗只能紅 release witness，不得再把 recording steps 變成 `ran: []`。
+**必須序列**：definition-lock → reveal-adjudication → scoring-population／verdict；audience brief＋research → insight spine → rundown／draft；render → freeze → forecast-contracts → mark-published。EP49 起 `compute-verdicts` 不得讀本集 `forecast-contracts.json`。
 
 ### 6.4 四週「本週台股大事」pilot（獨立 companion，不改週五 core4）
 
@@ -570,29 +642,34 @@ Pilot 第 1 週尚無 history 時可省略 `--history`；第 2–4 週缺該參�
 
 ### 7.1 時間軸（【本檔新增】·錄音日 T 日）
 
-規範零時間表，導致「資料要等盤後官方檔」與「定稿時間」每集重談。以下為預設，可依當集調整但要寫進 rundown：
+以下是 EP49 起的錄音 SLA。它明文取代舊版 20:30 修正窗／21:00 錄音；例外要在 T−1 寫進 rundown，不能到錄音日才把 deadline 往後挪。
 
 > ⚠ **15:00 是硬地板，不是 14:30。** `collect-market-pack.mjs:454` code 硬擋：未到 15:00（Asia/Taipei）
 > 只能加 `--provisional`，而「provisional 不進 canonical」。本表原本寫 14:30 是過時的——
 > **規範與 code 打架時以 code 為準**（2026-08-01 修）。
 >
-> ⚠ **開獎最早 15:00，不是等 18:00。** 官方法人數字約 18:00 才定稿，但 2026-08-01 裁定
-> **開獎判定只吃價格**（①③④ 期末超額、② 窗內路徑），價格 13:30 就 FINAL。
-> 法人只在「下週新榜」用，而新榜不進節目、只做圖卡導流 IG，所以它慢不擋錄音。
+> ⚠ **價格與法人不是同一個 as-of。** 開獎判定只吃價格（①③④ 期末超額、② 窗內路徑），
+> 但 T86 可能到 17:00 後才發布。錄音包分開保存 `price_as_of` 與 `institutional_as_of`；
+> 17:15 仍缺 T86 時，當日價格照用、法人退上一完整交易日並回 `REVIEW_REQUIRED`。
+> 禁止等到晚上，也禁止把上一日法人偽裝成當日資料。
 
 | 時點 | 動作 | 卡在誰 |
 | --- | --- | --- |
-| T−1 日 21:00 | Preflight 全過、manifest 落地、brief 派出 | Claude |
-| T−1 日 22:30 | 對帳單 collect/gen/verify 完成（窗接前一份釘住 end） | Codex |
-| **T 日 15:01** | **自動觸發**（`tools/post-close-trigger.sh` ← launchd `com.jiucai.podcast.postclose`）→ `run-slot` 跑 producer 線 | 機器 |
-| T 日 16:00 | research.md 資料節齊、depth audit 出 PASS/PARTIAL | Codex＋Qwen |
-| T 日 17:00 | 稿定版（rundown→draft→title 全過 lint） | Claude |
-| T 日 18:30 | 卡 render＋QA＋receipt＋簽核完成 | Codex＋奎叔 |
-| T 日 20:30 | 修正窗關閉；錄前 Audience brief 明示跑過，其他當下可跑 gate 逐項回填 | 三方 |
-| T 日 21:00 | 錄音 → `bind-recording` → 最終逐字稿／SRT | Codex→Claude |
-| T 日 21:30 | 雙 reviewer receipt → final `check-all --audience-phase handoff` → handoff-gate 收尾 → Ledger append | 三方 |
+| T−1 | prior-debt、audience brief、行事曆、不依賴收盤段、2–3 個 thesis 候選完成 | Claude／Codex |
+| **T 日 15:01** | **Wed／Fri 自動觸發**：`run-slot --lane recording` 先跑，release best effort | 機器 |
+| T 日 15:20 | 當日 price／reveal 與不依賴 T86 的 research ready | Codex |
+| T 日 15:40 | `insight-spine.json` R1 | 稿件 author |
+| T 日 16:00 | 另一模型交一個 strongest objection；20 分鐘逾時換手 | reviewer |
+| T 日 16:10 | final spine lock | 稿件 author／reviewer |
+| T 日 16:40 | rundown／draft R1，逐字放入 `must_say` | 稿件 author |
+| T 日 17:15 | 第二次自動 refresh T86；仍缺就保留明示的分層 as-of fallback | 機器 |
+| T 日 17:30 | `check-recording-ready` 回 `READY`，或主持人看得到 fallback 的 `REVIEW_REQUIRED` | Claude／Codex |
+| **T 日 18:00** | **錄音** → `bind-recording` | 奎叔／Codex |
+| T 日 18:00 後 | release lane：當日 T86、最終個股 selection、圖卡、shorts、逐字稿與 final handoff | 三方 |
 
-**硬邊界**：口播錄完之後只准改圖卡論述與標題，不得回頭大改錄音稿（`production-guideline.md §Codex / Qwen 互評 gate`）。所以稿的實質 deadline 是**錄音前**，不是交付前。
+17:15 由 `com.jiucai.podcast.recording-refresh.plist` 直接呼叫 `refresh-recording-market-pack.mjs --episode auto`；它不吃 15:01 的 canonical skip。只有當日 price 與 T86 都通過 recording profile 才原子替換，失敗或仍 fallback 就保留原 pack 並寫 witness。repo 與 installed desired state 用 `node tools/check-recording-refresh-scheduler.mjs --installed ~/Library/LaunchAgents/com.jiucai.podcast.recording-refresh.plist` 核對。
+
+**硬邊界**：錄音日不做 runner／schema／migration。口播錄完之後只准依新資料更新 release artifact 並明示「盤後資料更新」，不得偷改已錄主張。稿的 deadline 是 17:30 recording seam，不是 final handoff。
 
 **VOICE-05 的兩階段 seam**：aggregate 不明示 Audience phase 時，一律安全預設 final
 `handoff`；錄音前只驗 brief 必須明示 `--audience-phase brief`，不得從可刪除的
@@ -657,8 +734,8 @@ anchor、anti-copy canary 與 reserved namespace 規則以 `audience-and-tone.md
 ### 8.3 週五輪播卡沒有通用 generator
 `gen-sector-card` / `gen-weekly-scorecard` 只服務週三。週五輪播 HTML 由 episode-local renderer 產，`check-card-source-alignment` 只綁 hash 不比對數值，**抄錯數字沒有任何 gate 會抓**。→ 逐格對數字是 F7 的明確工作項；`core4_plus_evidence` 另由 renderer 與 freeze gate 驗 evidence／ranking 代號 exact parity。
 
-### 8.4 週五不產 market-pack
-週五第一段大盤數字目前仍是人工抄進 `research.md`，`check-all` 會印「大盤 pack（尚未接上）✅」。→ 週五大盤數字由 Codex 附 source＋as-of 表，Qwen 交叉重算一次，兩人數字不一致就停。
+### 8.4 週五 market pack 已拆 recording／release
+EP49 起週五先產 `recording-market-pack.json`；T86 未發布時仍保留當日價格／廣度，當日法人欄明示 `not_published`，並以 `institutional_as_of` 指向上一完整日。`check-recording-ready` 因此回 `REVIEW_REQUIRED`，不是假綠。T86 齊後再由 release lane 產 `market-pack.json`，供最終個股 selection 與圖卡。任何舊輸出若仍印「週五不產／尚未接上」只能視為過時診斷，不得當 PASS。
 
 ### 8.5 `shot.mjs` 位置與 §0.5 紀律 1 打架
 `§0.5 紀律1` 說「看到 `ep<N>/*.mjs` 就是走錯路」，但 `shot.mjs` 實務上每個卡目錄各一份。→ **本檔裁定**：`<卡目錄>/shot.mjs` 是唯一例外（render 腳本綁版面），資料腳本（collect/gen/verify）一律不得進 `ep<N>/`。共用斷言走 `tools/lib/card-qa-base.mjs` 與 `ep<N>/card-qa.config.json`（資料不走程式碼）。
@@ -686,13 +763,14 @@ EP43 起 `card-qa.config.json` 可用 `scopes.<deliverable-role>` 逐 HTML 套�
 ## 9. 收尾（兩型共用）
 
 1. **Audience／Tone handoff**：公開稿、最終逐字稿／SRT 與卡都定版，且 `recording-binding.json` 已真正綁住本集現存音檔與 current draft／title 後，跑 `node tools/check-audience-tone.mjs ep<N> --init-signoff` 建 current review subject。兩名 reviewer 依 `tools/audience-tone-review.template.md` 各自留下帶同一 `REVIEW_SUBJECT_SHA256` 的 frozen initial 原文，再互讀對方原文、各寫實質 `Concede`／`Refute` 與具名 sign-off；EP47 起還要各自逐項覆蓋 current VOICE-05 candidate。最後跑 `node tools/check-audience-tone.mjs ep<N> --phase handoff`。只填兩個名字或沿用舊 review 不算「不要 solo」；任一 public artifact、final transcript 或音檔改動都要重建、重審。機器 PASS 只證 receipt integrity，不代替文案判斷。
-2. **錄前 visibility＋錄後總 gate**：錄前至少明示跑 `node tools/check-audience-tone.mjs ep<N> --phase brief`；若其餘 aggregate inputs 此時已齊（例如週三線），可跑 `node tools/ep-deliverables.check-all.mjs ep<N> --slot wed|fri --audience-phase brief`。週五的卡仍在錄後才完成時，不得把 aggregate 其他缺件誤稱全綠。錄後一律跑 `node tools/ep-deliverables.check-all.mjs ep<N> --slot wed|fri --audience-phase handoff`；省略 phase 的安全預設也是 handoff。宣稱 final handoff 前不得只拿錄前 brief exit 0 充數。
+2. **錄前 recording seam＋錄後總 gate**：錄前先跑 `node tools/check-audience-tone.mjs ep<N> --phase brief`，再跑 `node tools/check-insight-spine.mjs ep<N>` 與唯一出口 `node tools/check-recording-ready.mjs ep<N>`。只有 `READY` 可直接錄；`REVIEW_REQUIRED` 必須把分層 as-of 或 strongest objection 原文交主持人看過，不能口頭省略；`BLOCKED` 不錄。不要在這時跑 full aggregate 追圖卡全綠。錄後一律跑 `node tools/ep-deliverables.check-all.mjs ep<N> --slot wed|fri --audience-phase handoff`；省略 phase 的安全預設也是 handoff。宣稱 final handoff 前不得只拿 recording exit 0 充數。
    - 一集只有一種集型，**不要為了全綠同時跑兩型**。
    - 逐行讀輸出：印「（不適用）」的關**沒有驗過**（fri-only 五關對週三集、EP40 起才生效的卡 QA／綁定／簽核、EP42 起的持倉簽核、lint 規則 10–14 的 sinceEp=40）。
    - 「尚未接上＝綠」的兩個逃生口（market-pack、sector-board）＝檔案不存在，不是通過。
 3. **negative fixture**（新增或改動任何 gate 時必跑）：`node tools/run-negative-fixtures.mjs` — 全綠不是驗收標準，擋得住已知錯輸入才是。
 4. **handoff-gate 全表回填**：照 `handoff-gate.md` 的用法鐵律 — B 區貼實際 console（不是「應該過」）、C 區逐列寫結論（空勾＝沒做）、D 區每張圖實際 Read PNG 並寫一句、每段稿實際讀過。首次簽核回填每一列，之後可只複核 delta，但 B 區機器 gate 每輪重跑；集型／manifest／角色／引用的 canonical 規範有變＝視為新首次簽核，重跑全表。
 5. **錄音後**：`node tools/bind-recording.mjs ep<N> --audio <檔> --by <人>`；之後任一邊改動用 `--verify` 指出漂移。
+   - 最終逐字稿完成後必跑 `node tools/check-insight-spine.mjs ep<N> --transcript ep<N>/<final逐字稿>`；任一 `must_say` 只在 draft、沒活進 transcript＝final handoff BLOCK。
 6. **週五加跑**：卡貼上 IG 後 `node tools/mark-published.mjs ep<N> --url <貼文網址>`；開獎失準記帳 `review/error-ledger.jsonl` → `node tools/review-error-ledger.mjs`。
 7. **Ledger append**：`ep-planning-checklist.md §3` 補本集一行（EP／日期(星期)／已講主題＋下集鉤子）。**未補列不得交接下一集**——下一集的集號就是從這張表的尾列推的。
 8. **回寫**：本檔 §7.5（主比喻進 voice §8 禁用表、改稿回饋進 voice-feedback）。

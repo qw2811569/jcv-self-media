@@ -216,7 +216,7 @@ function createCase(name, {
       path.join(episodeDir, 'production-run-receipt.json'),
       JSON.stringify(
         {
-          schema_version: 'production-run-receipt/v1',
+          schema_version: 'production-run-receipt/v2',
           episode: epArg,
           slot_type: 'wed',
           started_at: '2026-01-07T00:00:00.000Z',
@@ -228,12 +228,16 @@ function createCase(name, {
             episode_registry_sha256: shaOf(path.join(podcastDir, 'episode-registry.json')),
           },
           disposition: 'REVIEW_REQUIRED',
+          requested_lane: 'all',
+          recording_data_status: 'READY',
+          release_data_status: 'READY',
           ran: [],
           failures: [],
           // artifacts 的 id 與順序必須與 episode-types 的 wed producer_artifacts exact equality。
           artifacts: JSON.parse(readFileSync(path.join(isolatedTools, 'episode-types.json'), 'utf8'))
             .types.wed.producer_artifacts.map((a) => ({
               id: a.id,
+              lane: a.lane,
               state: 'canonical',
               patterns: a.canonical_files,
               files: a.canonical_files

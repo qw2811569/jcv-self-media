@@ -118,16 +118,24 @@ function validateType(type, key) {
   if (!Array.isArray(type.producer_artifacts) || type.producer_artifacts.length === 0) {
     fail(`${label}.producer_artifacts 必須是非空陣列`)
   }
-  const producerFields = ['id', 'canonical_files']
+  const producerFields = ['id', 'lane', 'canonical_files']
   type.producer_artifacts.forEach((artifact, index) => {
     const artifactLabel = `${label}.producer_artifacts[${index}]`
     closedObject(artifact, artifactLabel, { required: producerFields, allowed: producerFields })
     nonEmptyString(artifact.id, `${artifactLabel}.id`)
+    if (!['recording', 'release'].includes(artifact.lane)) {
+      fail(`${artifactLabel}.lane 只能是 recording 或 release`)
+    }
     stringArray(artifact.canonical_files, `${artifactLabel}.canonical_files`, { nonEmpty: true })
   })
   const producerIds = type.producer_artifacts.map((artifact) => artifact.id)
   if (new Set(producerIds).size !== producerIds.length) {
     fail(`${label}.producer_artifacts id 不得重複`)
+  }
+  for (const lane of ['recording', 'release']) {
+    if (!type.producer_artifacts.some((artifact) => artifact.lane === lane)) {
+      fail(`${label}.producer_artifacts 必須至少有一個 ${lane} lane artifact`)
+    }
   }
   validateManifestArtifacts(type.manifest_artifacts, `${label}.manifest_artifacts`)
 }

@@ -71,6 +71,24 @@ const EXPECTED_OPERATOR_TOOLS = [
   'audit-script-progression.mjs',
 ]
 
+// EP49+ 錄音快速路徑不全由 aggregate spawn，但它們是 playbook／launchd／
+// recording-ready 明示的 production surface。漏進 commit 時，工作樹會綠、
+// clean clone 卻在錄音日才發現工具不存在，所以另外做 shipped inventory。
+const EXPECTED_RECORDING_WORKFLOW_FILES = [
+  'tools/check-active-episode-date.mjs',
+  'tools/check-insight-spine.mjs',
+  'tools/check-node-runtime-callsites.mjs',
+  'tools/check-post-close-scheduler.mjs',
+  'tools/check-recording-ready.mjs',
+  'tools/check-recording-refresh-scheduler.mjs',
+  'tools/com.jiucai.podcast.recording-refresh.plist',
+  'tools/init-reveal-adjudication.mjs',
+  'tools/insight-spine.template.json',
+  'tools/lib/recording-market-pack.mjs',
+  'tools/refresh-recording-market-pack.mjs',
+  'tools/rollover-episode-registry.mjs',
+]
+
 // 三種依賴，缺了的後果完全不同——混成一組會讓訊息騙人。全部都要進版控，
 // 但只有第一組是「缺了 import 當場 throw」。
 const DEPENDENCY_TIERS = [
@@ -170,6 +188,12 @@ test('check-all 呼叫的 23 支 child tool 全部進版控', () => {
 test('report-only operator tool 全部進版控', () => {
   for (const tool of EXPECTED_OPERATOR_TOOLS) {
     assertShipped(`tools/${tool}`, 'playbook 提供人工診斷入口，缺了就沒有錄前 candidate report')
+  }
+})
+
+test('EP49+ recording workflow production files 全部進版控', () => {
+  for (const rel of EXPECTED_RECORDING_WORKFLOW_FILES) {
+    assertShipped(rel, '錄音快速路徑或 scheduler 直接引用，漏檔會讓 clean clone 到錄音日才壞')
   }
 })
 

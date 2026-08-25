@@ -30,6 +30,10 @@ RUN_RECEIPT="$RUNS_DIR/$RUN_ID.json"
 LATEST_RECEIPT="$LOG_DIR/latest.json"
 NODE_BIN="${1:-/Users/chenkuichen/.nvm/versions/node/v24.13.1/bin/node}"
 NODE_VERSION="unavailable"
+RECORDING_RC=-1
+RELEASE_RC=-1
+EVALUATION_RC=-1
+RELEASE_SKIPPED_AFTER_DRY_RUN_RC=-2
 
 log_stamp() {
   date '+%Y-%m-%d(%a) %H:%M:%S %Z'
@@ -45,6 +49,9 @@ write_witness() {
   PODCAST_WITNESS_STARTED_AT="$STARTED_AT" \
   PODCAST_WITNESS_NODE_BIN="$NODE_BIN" \
   PODCAST_WITNESS_NODE_VERSION="$NODE_VERSION" \
+  PODCAST_WITNESS_RECORDING_EXIT="$RECORDING_RC" \
+  PODCAST_WITNESS_RELEASE_EXIT="$RELEASE_RC" \
+  PODCAST_WITNESS_EVALUATION_EXIT="$EVALUATION_RC" \
   PODCAST_WITNESS_LOG="$LOG" \
   /usr/bin/python3 - "$RUN_RECEIPT" "$LATEST_RECEIPT" "$ALERTS_DIR/$RUN_ID.json" <<'PY'
 import json
@@ -65,6 +72,9 @@ witness = {
     "episode": "auto",
     "node_path": os.environ["PODCAST_WITNESS_NODE_BIN"],
     "node_version": os.environ["PODCAST_WITNESS_NODE_VERSION"],
+    "recording_lane_exit_code": int(os.environ["PODCAST_WITNESS_RECORDING_EXIT"]),
+    "release_lane_exit_code": int(os.environ["PODCAST_WITNESS_RELEASE_EXIT"]),
+    "strategy_evaluation_exit_code": int(os.environ["PODCAST_WITNESS_EVALUATION_EXIT"]),
     "message": os.environ["PODCAST_WITNESS_MESSAGE"],
     "log_path": os.environ["PODCAST_WITNESS_LOG"],
 }
@@ -142,6 +152,19 @@ cd "$PODCAST_DIR" || block_run "working-directory" 1 "無法進入 $PODCAST_DIR"
 # 窗參數：本週一 → 今天；報酬基準是上週五。只交 YYYY-MM-DD 給 datetime 算，
 # 不手算 epoch，也不靠 BSD/GNU date 的相異語意。
 TODAY="${PODCAST_TEST_TODAY:-$(date +%Y-%m-%d)}"
+
+# `--episode auto` 只會照 episode-registry.active_episode 跑，並不會從日期或
+# Ledger 猜下一集。active 若忘了 rollover，最危險的不是明顯報錯，而是安靜地把
+# 舊集 producer 再跑一次；所以日期／slot contract 必須在任何 producer 前 fail closed。
+"$NODE_BIN" tools/check-active-episode-date.mjs --today "$TODAY" >> "$LOG" 2>&1
+ACTIVE_EPISODE_RC=$?
+if [ "$ACTIVE_EPISODE_RC" -ne 0 ]; then
+  block_run \
+    "episode-registry" \
+    "$ACTIVE_EPISODE_RC" \
+    "active episode 與 TODAY=${TODAY} 不一致；拒絕用 --episode auto 重跑舊集"
+fi
+
 WINDOWS="$(/usr/bin/python3 - "$TODAY" <<'PY'
 from datetime import date, timedelta
 import sys
@@ -159,29 +182,49 @@ fi
 MONDAY="${WINDOWS%% *}"
 LASTFRI="${WINDOWS##* }"
 
-# 先 dry-run 看完整 DAG，再真跑唯一 producer。兩次都明帶 episode=auto，
-# slot 由 episode-registry.json 決定，不由 launcher 猜。
-"$NODE_BIN" tools/run-slot.mjs --episode auto --dry-run --week "$MONDAY" --baseline "$LASTFRI" --end "$TODAY" >> "$LOG" 2>&1
+# 錄音線先跑；release 線的圖卡／排行／完整資料即使紅，也不能再延後錄音。
+# slot 只由 episode-registry.json 決定，不由 launcher 猜。
+"$NODE_BIN" tools/run-slot.mjs --episode auto --lane recording --dry-run --week "$MONDAY" --baseline "$LASTFRI" --end "$TODAY" >> "$LOG" 2>&1
 DRY=$?
 if [ "$DRY" -ne 0 ]; then
-  block_run "dry-run" "$DRY" "run-slot dry-run 失敗（exit ${DRY}）"
+  block_run "recording-dry-run" "$DRY" "run-slot recording dry-run 失敗（exit ${DRY}）"
 fi
 
-"$NODE_BIN" tools/run-slot.mjs --episode auto --week "$MONDAY" --baseline "$LASTFRI" --end "$TODAY" >> "$LOG" 2>&1
-RC=$?
-# run-slot 即使以 REVIEW_REQUIRED(3) 收尾，也可能已成功寫入 selection finalization；
-# 因此 evaluation 必須先獨立 discover canonical finalizations，不能被 producer review gate 吃掉。
+"$NODE_BIN" tools/run-slot.mjs --episode auto --lane recording --week "$MONDAY" --baseline "$LASTFRI" --end "$TODAY" >> "$LOG" 2>&1
+RECORDING_RC=$?
+
+# recording 真正 BLOCKED／CLI error 時立刻停止；不能先花時間跑 release 才告警。
+# REVIEW_REQUIRED=3 是既有「資料已產、等人審稿」語意，可以繼續 best-effort release。
+if [ "$RECORDING_RC" -ne 0 ] && [ "$RECORDING_RC" -ne 3 ]; then
+  block_run "recording-producer" "$RECORDING_RC" "run-slot recording lane 未完成（exit ${RECORDING_RC}）；release/evaluation 未執行"
+fi
+
+# Release 是 best-effort。plan/config/producer 紅只留 witness，不通知、不讓 launcher 非零。
+"$NODE_BIN" tools/run-slot.mjs --episode auto --lane release --dry-run --week "$MONDAY" --baseline "$LASTFRI" --end "$TODAY" >> "$LOG" 2>&1
+RELEASE_DRY_RC=$?
+if [ "$RELEASE_DRY_RC" -eq 0 ]; then
+  "$NODE_BIN" tools/run-slot.mjs --episode auto --lane release --week "$MONDAY" --baseline "$LASTFRI" --end "$TODAY" >> "$LOG" 2>&1
+  RELEASE_RC=$?
+else
+  RELEASE_RC=$RELEASE_SKIPPED_AFTER_DRY_RUN_RC
+  echo "$(log_stamp) release actual 已跳過：dry-run exit=${RELEASE_DRY_RC} sentinel=${RELEASE_RC}" >> "$LOG"
+fi
+
+# Evaluation 獨立 discover canonical finalizations，不能被任一 producer lane 吃掉。
 # 同一固定入口自動 discover→collect→settle→report→check。
 # 路徑全部由 tool 決定，scheduler 不接受人工 envelope 或任意 artifact path。
 "$NODE_BIN" tools/strategy-evaluation-loop.mjs --as-of "$TODAY" >> "$LOG" 2>&1
 EVALUATION_RC=$?
-if [ "$RC" -ne 0 ]; then
-  block_run "producer" "$RC" "run-slot producer 未完成（exit ${RC}）；strategy evaluation exit ${EVALUATION_RC}"
-fi
-if [ "$EVALUATION_RC" -ne 0 ]; then
-  block_run "strategy-evaluation" "$EVALUATION_RC" "strategy evaluation loop 未完成（exit ${EVALUATION_RC}）"
-fi
 
 echo "$(log_stamp) post-close trigger 結束 exit=0" >> "$LOG"
-write_witness "READY" "complete" 0 "run-slot producer＋strategy evaluation loop 完成" 0
+if [ "$RELEASE_DRY_RC" -ne 0 ] || { [ "$RELEASE_RC" -ne 0 ] && [ "$RELEASE_RC" -ne 3 ]; } || [ "$EVALUATION_RC" -ne 0 ]; then
+  write_witness \
+    "RECORDING_DATA_READY_RELEASE_BLOCKED" \
+    "release-best-effort" \
+    0 \
+    "錄音資料已就緒；release dry-run exit ${RELEASE_DRY_RC}、release actual exit ${RELEASE_RC}（${RELEASE_RC}=${RELEASE_SKIPPED_AFTER_DRY_RUN_RC} 時代表 dry-run 紅後未執行）、strategy evaluation exit ${EVALUATION_RC}" \
+    0
+else
+  write_witness "READY" "complete" 0 "錄音資料與 release producer 完成；strategy evaluation exit 0" 0
+fi
 exit 0

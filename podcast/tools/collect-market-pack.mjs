@@ -18,11 +18,18 @@
 // 用法：
 //   node tools/collect-market-pack.mjs --episode ep42 --sessions 2026-07-21,2026-07-22 --baseline 2026-07-18
 //   node tools/collect-market-pack.mjs --episode ep42 --week 2026-07-20   # 自動展開該週交易日
+//   node tools/collect-market-pack.mjs --episode ep42 --week 2026-07-20 --recording
+//     # 價格已收盤但最新 T86 未發布時，寫 recording-market-pack.draft.json，法人層停在前一完整日
 //   加 --out <dir> 指定輸出（預設 ep<N>/）
-import fs from 'node:fs'
 import path from 'node:path'
 import { podcastDir, fetchOfficial, freezeRaw, colIndex, num, rocToIso, ymd } from './lib/market-fetch.mjs'
 import { isOrdinaryShare } from './lib/ordinary-share.mjs'
+import {
+  buildRecordingFreshness,
+  t86PublicationState,
+  unpublishedInstitutionalFlows,
+  writeMarketPackDraft,
+} from './lib/recording-market-pack.mjs'
 import { parseEpisodeArg } from './lib/slot-params.mjs'
 
 // 上櫃 master：普通股判定的必要條件（廣度要重算就需要它）
@@ -58,6 +65,7 @@ else {
 
 const outDir = arg('--out', path.join(podcastDir, `ep${episode}`))
 const provisional = process.argv.includes('--provisional')
+const recording = process.argv.includes('--recording')
 
 // 盤後才算 final：13:30 收盤，官方全表約 14:30 後才齊。
 // R31 §B3 定案：provisional 不進 canonical，final 蓋過先跑的。
@@ -334,82 +342,90 @@ async function collectTwse(iso) {
   // ⚠ 訊息只陳述**這段程式真的檢查過的東西**（stat 原文、fields 長度、是不是走 cache）。
   //   「屬預期」這種對時點的斷言，只在確實是今天、且確實早於實測發布時點時才附加；
   //   否則重建舊集或走 cache 時，真故障會被貼上「屬預期」的標籤。
-  if (t86.stat !== 'OK' || !(t86.fields ?? []).length) {
-    const observed = `官方回 stat「${t86.stat ?? '無 stat'}」、fields ${(t86.fields ?? []).length} 欄`
-    // 實測 2026-08-19：15:42 與 16:08 兩次抓當日 T86 皆未發布，17:00 後才取得 1,332 列。
-    // EPISODE-PLAYBOOK §7.1 寫「約 18:00 才定稿」，本檔不再自創「約 16:00」與它打架。
-    const expectedLate = iso === todayTaipei && hourTaipei < 18
-      ? `；${iso} 是今天且現在未滿 18:00，官方法人尚未定稿屬預期（見 EPISODE-PLAYBOOK §7.1）`
-      : ''
-    throw new Error(`TWSE T86 個股法人尚未發布（${observed}）${expectedLate}`)
-  }
+  const observed = `官方回 stat「${t86.stat ?? '無 stat'}」、fields ${(t86.fields ?? []).length} 欄、data ${(t86.data ?? []).length} 列`
+  // 實測 2026-08-19：15:42 與 16:08 兩次抓當日 T86 皆未發布，17:00 後才取得 1,332 列。
+  // EPISODE-PLAYBOOK §7.1 寫「約 18:00 才定稿」，本檔不再自創「約 16:00」與它打架。
+  const expectedLate = iso === todayTaipei && hourTaipei < 18
+    ? `；${iso} 是今天且現在未滿 18:00，官方法人尚未定稿屬預期（見 EPISODE-PLAYBOOK §7.1）`
+    : ''
+  const t86State = t86PublicationState(t86, { recording, observed: `${observed}${expectedLate}` })
   const ACTOR = [
     [/自營商.*自行/, 'dealer_proprietary'], [/自營商.*避險/, 'dealer_hedge'],
     [/投信/, 'investment_trust'],
     [/外資及陸資.*不含外資自營商|外資及陸資\(不含/, 'foreign_ex_dealer'],
     [/外資自營商/, 'foreign_dealer'],
   ]
-  const flows = {}
-  for (const r of bfi.data ?? []) {
-    const a = ACTOR.find(([re]) => re.test(String(r[0])))?.[1]
-    if (!a) continue
-    const buy = num(r[1]) ?? 0, sell = num(r[2]) ?? 0
-    flows[a] = { buy_ntd: Math.round(buy), sell_ntd: Math.round(sell), net_ntd: Math.round(buy - sell), data_status: 'published' }
-  }
-  for (const a of ['dealer_proprietary', 'dealer_hedge', 'investment_trust', 'foreign_ex_dealer', 'foreign_dealer']) {
-    if (!flows[a]) flows[a] = { buy_ntd: 0, sell_ntd: 0, net_ntd: 0, data_status: 'not_published' }
-  }
-  // 合計由成員重算，未公告的排除（R31 Qwen §E1）
-  const members = ['foreign_ex_dealer', 'investment_trust', 'dealer_proprietary', 'dealer_hedge']
-    .filter((a) => flows[a].data_status === 'published')
-  flows.three_major_total = {
-    buy_ntd: members.reduce((s, a) => s + flows[a].buy_ntd, 0),
-    sell_ntd: members.reduce((s, a) => s + flows[a].sell_ntd, 0),
-    net_ntd: members.reduce((s, a) => s + flows[a].net_ntd, 0),
-    data_status: 'published',
-  }
+  let flows = unpublishedInstitutionalFlows()
+  let flowCross = null
+  if (t86State.published) {
+    flows = {}
+    for (const r of bfi.data ?? []) {
+      const a = ACTOR.find(([re]) => re.test(String(r[0])))?.[1]
+      if (!a) continue
+      const buy = num(r[1]) ?? 0, sell = num(r[2]) ?? 0
+      flows[a] = { buy_ntd: Math.round(buy), sell_ntd: Math.round(sell), net_ntd: Math.round(buy - sell), data_status: 'published' }
+    }
+    for (const a of ['dealer_proprietary', 'dealer_hedge', 'investment_trust', 'foreign_ex_dealer', 'foreign_dealer']) {
+      if (!flows[a]) flows[a] = { buy_ntd: 0, sell_ntd: 0, net_ntd: 0, data_status: 'not_published' }
+    }
+    // 合計由成員重算，未公告的排除（R31 Qwen §E1）
+    const members = ['foreign_ex_dealer', 'investment_trust', 'dealer_proprietary', 'dealer_hedge']
+      .filter((a) => flows[a].data_status === 'published')
+    flows.three_major_total = {
+      buy_ntd: members.reduce((s, a) => s + flows[a].buy_ntd, 0),
+      sell_ntd: members.reduce((s, a) => s + flows[a].sell_ntd, 0),
+      net_ntd: members.reduce((s, a) => s + flows[a].net_ntd, 0),
+      data_status: 'published',
+    }
 
-  const flowCross = vwapLegWitness({
-    iso,
-    market: 'twse',
-    quoteJson: json,
-    quoteRawSha256: miRawSha256,
-    detailJson: t86,
-    detailRawSha256: t86RawSha256,
-  })
+    flowCross = vwapLegWitness({
+      iso,
+      market: 'twse',
+      quoteJson: json,
+      quoteRawSha256: miRawSha256,
+      detailJson: t86,
+      detailRawSha256: t86RawSha256,
+    })
+  }
   addEvidence(`twse_index_${iso}`, 'index_primary', 'twse', 'TWSE MI_INDEX 價格指數',
     iso, miRawSha256, [`rows[date=${iso},market=twse].index_close`, `rows[date=${iso},market=twse].breadth`])
   addEvidence(`twse_index_cross_${iso}`, 'index_cross', 'twse', 'TWSE FMTQIK',
     iso, fmtRawSha256, [`rows[date=${iso},market=twse].index_close`, `rows[date=${iso},market=twse].turnover_ntd`])
-  addEvidence(`twse_flow_${iso}`, 'flow_primary', 'twse', 'TWSE BFI82U',
-    iso, bfiRawSha256, [`rows[date=${iso},market=twse].institutional_flows`])
-  addEvidence(`twse_flow_cross_${iso}`, 'flow_cross', 'twse', 'derived: TWSE T86 shares × MI_INDEX security VWAP',
-    iso, flowCross.raw_sha256, [`rows[date=${iso},market=twse].institutional_flows`],
-    { selector: { method: flowCross.witness.method, input_raw_sha256: flowCross.witness.input_raw_sha256 } })
+  if (t86State.published) {
+    addEvidence(`twse_flow_${iso}`, 'flow_primary', 'twse', 'TWSE BFI82U',
+      iso, bfiRawSha256, [`rows[date=${iso},market=twse].institutional_flows`])
+    addEvidence(`twse_flow_cross_${iso}`, 'flow_cross', 'twse', 'derived: TWSE T86 shares × MI_INDEX security VWAP',
+      iso, flowCross.raw_sha256, [`rows[date=${iso},market=twse].institutional_flows`],
+      { selector: { method: flowCross.witness.method, input_raw_sha256: flowCross.witness.input_raw_sha256 } })
+  }
 
   return {
-    date: iso, market: 'twse', index_id: 'TAIEX', index_basis: 'price_index',
-    index_close: close, index_change_pts: signed,
-    turnover_ntd: turnover === null ? 0 : Math.round(turnover),
-    turnover_scope: 'all_twse_securities',
-    breadth: {
-      scope: 'ordinary_share', universe_count: universe,
-      advancing: up.value, declining: down.value, unchanged: flat.value,
-      no_comparison: noComp.value, not_traded: notTraded.value,
-      limit_up: up.paren, limit_down: down.paren,
-      // TWSE 的漲跌停與五桶同源（都出自 MI_INDEX 的漲跌家數統計），母體一致。
-      limit_scope: 'same_as_breadth',
-      // TWSE 這邊拿的是**聚合表**（漲跌家數統計），官方根本不給逐碼清單，
-      // 所以列不出未命中碼。舊版寫死 `[]`，checker 就把它當「逐碼比對過且全中」，
-      // 0.5% 母體對帳於是恆真（稽核 #13）。做不到就誠實標做不到。
-      master_reconciliation_method: 'not_available',
-      unmatched_master_codes: [],
+    row: {
+      date: iso, market: 'twse', index_id: 'TAIEX', index_basis: 'price_index',
+      index_close: close, index_change_pts: signed,
+      turnover_ntd: turnover === null ? 0 : Math.round(turnover),
+      turnover_scope: 'all_twse_securities',
+      breadth: {
+        scope: 'ordinary_share', universe_count: universe,
+        advancing: up.value, declining: down.value, unchanged: flat.value,
+        no_comparison: noComp.value, not_traded: notTraded.value,
+        limit_up: up.paren, limit_down: down.paren,
+        // TWSE 的漲跌停與五桶同源（都出自 MI_INDEX 的漲跌家數統計），母體一致。
+        limit_scope: 'same_as_breadth',
+        // TWSE 這邊拿的是**聚合表**（漲跌家數統計），官方根本不給逐碼清單，
+        // 所以列不出未命中碼。舊版寫死 `[]`，checker 就把它當「逐碼比對過且全中」，
+        // 0.5% 母體對帳於是恆真（稽核 #13）。做不到就誠實標做不到。
+        master_reconciliation_method: 'not_available',
+        unmatched_master_codes: [],
+      },
+      institutional_flows: flows,
     },
-    institutional_flows: flows,
+    institutionalComplete: t86State.published,
+    fallbackReason: t86State.fallback_reason,
   }
 }
 
-async function collectTpex(iso) {
+async function collectTpex(iso, { includeInstitutional = true } = {}) {
   const roc = (() => { const [y, m, d] = iso.split('-'); return `${Number(y) - 1911}/${m}/${d}` })()
   const { json: hl, raw_sha256: hlRawSha256 } = await fetchSessionOfficial(
     `https://www.tpex.org.tw/www/zh-tw/afterTrading/highlight?date=${roc}&response=json`,
@@ -461,45 +477,58 @@ async function collectTpex(iso) {
     errors.push(`${iso} TPEx 普通股重算 ${listed} 檔 vs highlight 上櫃家數 ${listedRaw}，差 ${listed - listedRaw} 檔超過合理範圍（換股權利證書等應只差個位數）`)
   }
 
-  const { json: ins, raw_sha256: insRawSha256 } = await fetchSessionOfficial(
-    `https://www.tpex.org.tw/www/zh-tw/insti/summary?type=Daily&date=${roc}&response=json`,
-    `tpex_insti_${ymd(iso)}`,
-    iso,
-  )
   const { json: tradingIndex, raw_sha256: tradingIndexRawSha256 } = await fetchSessionOfficial(
     `https://www.tpex.org.tw/www/zh-tw/afterTrading/tradingIndex?date=${encodeURIComponent(roc)}&response=json`,
     `tpex_index_${ymd(iso)}`,
     iso,
   )
-  const { json: detail, raw_sha256: detailRawSha256 } = await fetchSessionOfficial(
-    `https://www.tpex.org.tw/www/zh-tw/insti/dailyTrade?date=${encodeURIComponent(roc)}&type=Daily&response=json`,
-    `tpex_detail_${ymd(iso)}`,
-    iso,
-  )
-  const it = ins.tables?.[0]
+  let ins = null
+  let insRawSha256 = null
+  let detail = null
+  let detailRawSha256 = null
+  if (includeInstitutional) {
+    const insResult = await fetchSessionOfficial(
+      `https://www.tpex.org.tw/www/zh-tw/insti/summary?type=Daily&date=${roc}&response=json`,
+      `tpex_insti_${ymd(iso)}`,
+      iso,
+    )
+    ins = insResult.json
+    insRawSha256 = insResult.raw_sha256
+    const detailResult = await fetchSessionOfficial(
+      `https://www.tpex.org.tw/www/zh-tw/insti/dailyTrade?date=${encodeURIComponent(roc)}&type=Daily&response=json`,
+      `tpex_detail_${ymd(iso)}`,
+      iso,
+    )
+    detail = detailResult.json
+    detailRawSha256 = detailResult.raw_sha256
+  }
+  const it = ins?.tables?.[0]
   const ACTOR_TP = [
     [/自營商\(自行買賣\)/, 'dealer_proprietary'], [/自營商\(避險\)/, 'dealer_hedge'],
     [/^　?投信$/, 'investment_trust'],
     [/外資及陸資\(不含自營商\)/, 'foreign_ex_dealer'], [/外資自營商/, 'foreign_dealer'],
   ]
-  const flows = {}
-  for (const r of it?.data ?? []) {
-    const name = String(r[0]).replace(/\s|　/g, '')
-    const a = ACTOR_TP.find(([re]) => re.test(name))?.[1]
-    if (!a) continue
-    const buy = num(r[1]) ?? 0, sell = num(r[2]) ?? 0
-    flows[a] = { buy_ntd: Math.round(buy), sell_ntd: Math.round(sell), net_ntd: Math.round(buy - sell), data_status: 'published' }
-  }
-  for (const a of ['dealer_proprietary', 'dealer_hedge', 'investment_trust', 'foreign_ex_dealer', 'foreign_dealer']) {
-    if (!flows[a]) flows[a] = { buy_ntd: 0, sell_ntd: 0, net_ntd: 0, data_status: 'not_published' }
-  }
-  const mem = ['foreign_ex_dealer', 'investment_trust', 'dealer_proprietary', 'dealer_hedge']
-    .filter((a) => flows[a].data_status === 'published')
-  flows.three_major_total = {
-    buy_ntd: mem.reduce((s, a) => s + flows[a].buy_ntd, 0),
-    sell_ntd: mem.reduce((s, a) => s + flows[a].sell_ntd, 0),
-    net_ntd: mem.reduce((s, a) => s + flows[a].net_ntd, 0),
-    data_status: 'published',
+  let flows = unpublishedInstitutionalFlows()
+  if (includeInstitutional) {
+    flows = {}
+    for (const r of it?.data ?? []) {
+      const name = String(r[0]).replace(/\s|　/g, '')
+      const a = ACTOR_TP.find(([re]) => re.test(name))?.[1]
+      if (!a) continue
+      const buy = num(r[1]) ?? 0, sell = num(r[2]) ?? 0
+      flows[a] = { buy_ntd: Math.round(buy), sell_ntd: Math.round(sell), net_ntd: Math.round(buy - sell), data_status: 'published' }
+    }
+    for (const a of ['dealer_proprietary', 'dealer_hedge', 'investment_trust', 'foreign_ex_dealer', 'foreign_dealer']) {
+      if (!flows[a]) flows[a] = { buy_ntd: 0, sell_ntd: 0, net_ntd: 0, data_status: 'not_published' }
+    }
+    const mem = ['foreign_ex_dealer', 'investment_trust', 'dealer_proprietary', 'dealer_hedge']
+      .filter((a) => flows[a].data_status === 'published')
+    flows.three_major_total = {
+      buy_ntd: mem.reduce((s, a) => s + flows[a].buy_ntd, 0),
+      sell_ntd: mem.reduce((s, a) => s + flows[a].sell_ntd, 0),
+      net_ntd: mem.reduce((s, a) => s + flows[a].net_ntd, 0),
+      data_status: 'published',
+    }
   }
 
   const close = g('收市指數'), chg = g('指數漲跌')
@@ -515,23 +544,25 @@ async function collectTpex(iso) {
   if (!Number.isFinite(tradingIndexClose) || Math.abs(tradingIndexClose - close) > 0.01) {
     throw new Error(`${iso} TPEx highlight ${close} 與 tradingIndex ${tradingIndexClose} 不一致`)
   }
-  const flowCross = vwapLegWitness({
+  const flowCross = includeInstitutional ? vwapLegWitness({
     iso,
     market: 'tpex',
     quoteJson: dq,
     quoteRawSha256: dqRawSha256,
     detailJson: detail,
     detailRawSha256,
-  })
+  }) : null
   addEvidence(`tpex_index_${iso}`, 'index_primary', 'tpex', 'TPEx highlight',
     iso, hlRawSha256, [`rows[date=${iso},market=tpex].index_close`, `rows[date=${iso},market=tpex].turnover_ntd`])
   addEvidence(`tpex_index_cross_${iso}`, 'index_cross', 'tpex', 'TPEx tradingIndex',
     iso, tradingIndexRawSha256, [`rows[date=${iso},market=tpex].index_close`])
-  addEvidence(`tpex_flow_${iso}`, 'flow_primary', 'tpex', 'TPEx insti/summary',
-    iso, insRawSha256, [`rows[date=${iso},market=tpex].institutional_flows`])
-  addEvidence(`tpex_flow_cross_${iso}`, 'flow_cross', 'tpex', 'derived: TPEx insti/dailyTrade shares × dailyQuotes security VWAP',
-    iso, flowCross.raw_sha256, [`rows[date=${iso},market=tpex].institutional_flows`],
-    { selector: { method: flowCross.witness.method, input_raw_sha256: flowCross.witness.input_raw_sha256 } })
+  if (includeInstitutional) {
+    addEvidence(`tpex_flow_${iso}`, 'flow_primary', 'tpex', 'TPEx insti/summary',
+      iso, insRawSha256, [`rows[date=${iso},market=tpex].institutional_flows`])
+    addEvidence(`tpex_flow_cross_${iso}`, 'flow_cross', 'tpex', 'derived: TPEx insti/dailyTrade shares × dailyQuotes security VWAP',
+      iso, flowCross.raw_sha256, [`rows[date=${iso},market=tpex].institutional_flows`],
+      { selector: { method: flowCross.witness.method, input_raw_sha256: flowCross.witness.input_raw_sha256 } })
+  }
 
   return {
     date: iso, market: 'tpex', index_id: 'TPEX_WEIGHTED', index_basis: 'price_index',
@@ -562,20 +593,33 @@ async function collectTpex(iso) {
 }
 
 const sessions = []
+const fallbackSessions = []
 for (const iso of candidateDates) {
   if (iso === todayTaipei && hourTaipei < 15 && !provisional) {
     errors.push(`${iso} 是今天且未到 15:00（Asia/Taipei）— 盤後全表未齊，加 --provisional 才產出，但 provisional 不進 canonical`)
     continue
   }
   try {
-    const tw = await collectTwse(iso)
-    if (!tw) continue          // 非交易日
-    const tp = await collectTpex(iso)
+    const twResult = await collectTwse(iso)
+    if (!twResult) continue          // 非交易日
+    const tp = await collectTpex(iso, { includeInstitutional: twResult.institutionalComplete })
     if (!tp) { errors.push(`${iso} 上市有資料但上櫃沒有 — 兩市必須成對，單市場 pack 不得當全市場錨`); continue }
-    rows.push(tw, tp)
+    rows.push(twResult.row, tp)
     sessions.push(iso)
+    if (!twResult.institutionalComplete) {
+      fallbackSessions.push({ date: iso, reason: twResult.fallbackReason })
+    }
   } catch (e) {
     errors.push(`${iso} TWSE 抓取失敗：${String(e.message).slice(0, 160)}`)
+  }
+}
+
+let recordingFreshness = null
+if (recording && rows.length) {
+  try {
+    recordingFreshness = buildRecordingFreshness(sessions, fallbackSessions)
+  } catch (e) {
+    errors.push(String(e.message))
   }
 }
 
@@ -609,13 +653,11 @@ const pack = {
     flow_crosscheck: 'pending-checker',
     errors: provisional ? ['provisional：盤中資料不得進 canonical'] : [],
   },
-  extensions: {},
+  extensions: recording ? { recording_freshness: recordingFreshness } : {},
 }
 
 // R31 §B1：先寫 draft，checker PASS 才升格。不留可被下游誤吃的 PASS artifact。
-fs.mkdirSync(outDir, { recursive: true })
-const draft = path.join(outDir, 'market-pack.draft.json')
-fs.writeFileSync(draft, `${JSON.stringify(pack, null, 1)}\n`)
+const draft = writeMarketPackDraft({ outDir, pack, recording })
 console.log(`草稿：${path.relative(podcastDir, draft)}`)
 console.log(`  ${sessions.length} 個交易日 ${sessions.join('、')}｜${rows.length} 列`)
 for (const r of rows) {
@@ -623,4 +665,6 @@ for (const r of rows) {
   console.log(`  ${r.date} ${r.market}：指數 ${r.index_close}（${r.index_change_pts > 0 ? '+' : ''}${r.index_change_pts}）` +
     `｜漲 ${b.advancing}(${b.limit_up}) 跌 ${b.declining}(${b.limit_down}) 平 ${b.unchanged} 無比價 ${b.no_comparison} 未成交 ${b.not_traded}＝${b.universe_count}`)
 }
-console.log('\n下一步：node tools/check-market-pack.mjs --pack <draft> 通過後才 rename 成 market-pack.json')
+console.log(recording
+  ? '\n下一步：node tools/check-market-pack.mjs --pack <draft> --profile recording 通過後，再 promote recording-market-pack'
+  : '\n下一步：node tools/check-market-pack.mjs --pack <draft> 通過後才 rename 成 market-pack.json')

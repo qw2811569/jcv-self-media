@@ -1,0 +1,82 @@
+{
+  "schema_version": "insight-spine/v2",
+  "episode": "EP<N>",
+  "author": "__FILL__",
+  "authored_at": "YYYY-MM-DDTHH:mm:ss+08:00",
+  "authored_from": [
+    {
+      "path": "ep<N>/audience-brief.json",
+      "sha256": "__FILL__"
+    },
+    {
+      "path": "ep<N>/research.md",
+      "sha256": "__FILL__"
+    }
+  ],
+  "review": {
+    "reviewer": "__FILL__",
+    "strongest_objection": "__FILL__",
+    "decision": "REVISE"
+  },
+  "featured_insights": [
+    {
+      "id": "INSIGHT-01",
+      "brief_refs": {
+        "conflict": "#/current_conflict",
+        "thesis": "#/one_sentence_answer",
+        "payoff": "#/stock_or_financial_payoff",
+        "checkpoint": "#/next_public_checkpoint"
+      },
+      "causal_chain": [
+        {
+          "type": "OBSERVED",
+          "claim": "__FILL__",
+          "anchors": [
+            {
+              "path": "ep<N>/research.md",
+              "quote": "__FILL__"
+            }
+          ]
+        },
+        {
+          "type": "INFERRED",
+          "claim": "__FILL__",
+          "anchors": [
+            {
+              "path": "ep<N>/research.md",
+              "quote": "__FILL__"
+            }
+          ]
+        }
+      ],
+      "market_expression": {
+        "claim": "__FILL__",
+        "anchors": [
+          {
+            "path": "ep<N>/research.md",
+            "quote": "__FILL__"
+          }
+        ]
+      },
+      "best_alternative": {
+        "claim": "__FILL__",
+        "anchors": [
+          {
+            "path": "ep<N>/research.md",
+            "quote": "__FILL__"
+          }
+        ]
+      },
+      "falsifier": {
+        "checkpoint_ref": "#/next_public_checkpoint",
+        "condition": "__FILL__",
+        "threshold": "__FILL__",
+        "direction": "revise"
+      },
+      "must_say": [
+        "__FILL__"
+      ],
+      "context_only": []
+    }
+  ]
+}

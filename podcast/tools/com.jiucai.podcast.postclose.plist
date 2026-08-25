@@ -8,7 +8,8 @@
     launchctl unload ~/Library/LaunchAgents/com.jiucai.podcast.postclose.plist
 
   15:01 是因為 collect-market-pack.mjs:454 硬擋 15:00 前只能產 provisional。
-  週一到週五各跑一次；週末由 trigger 自己再擋一層。
+  launchd Weekday 以 0/7=Sunday，所以 3=Wednesday、5=Friday。
+  週三／週五錄音日各跑一次；週末由 trigger 自己再擋一層。
 -->
 <plist version="1.0">
 <dict>
@@ -24,10 +25,7 @@
 
     <key>StartCalendarInterval</key>
     <array>
-        <dict><key>Weekday</key><integer>1</integer><key>Hour</key><integer>15</integer><key>Minute</key><integer>1</integer></dict>
-        <dict><key>Weekday</key><integer>2</integer><key>Hour</key><integer>15</integer><key>Minute</key><integer>1</integer></dict>
         <dict><key>Weekday</key><integer>3</integer><key>Hour</key><integer>15</integer><key>Minute</key><integer>1</integer></dict>
-        <dict><key>Weekday</key><integer>4</integer><key>Hour</key><integer>15</integer><key>Minute</key><integer>1</integer></dict>
         <dict><key>Weekday</key><integer>5</integer><key>Hour</key><integer>15</integer><key>Minute</key><integer>1</integer></dict>
     </array>
 

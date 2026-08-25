@@ -24,7 +24,7 @@ import path from 'node:path'
 
 const podcastDir = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..')
 const rows = JSON.parse(
-  execFileSync('node', [path.join(podcastDir, 'tools/sync-notion-calls-db.mjs'), '--json'], {
+  execFileSync(process.execPath, [path.join(podcastDir, 'tools/sync-notion-calls-db.mjs'), '--json'], {
     cwd: podcastDir, encoding: 'utf8', maxBuffer: 32 * 1024 * 1024,
   })
 )

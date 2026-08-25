@@ -12,6 +12,7 @@ const podcastDir = path.resolve(toolsDir, '..')
 
 const fixtureFiles = [
   'tools/compute-verdicts.mjs',
+  'tools/init-reveal-adjudication.mjs',
   // 門檻與原子文法的唯一定義；compute-verdicts 匯入它，fixture 少了它整支跑不起來
   'tools/lib/threshold-grammar.mjs',
   'tools/lib/strict-number.mjs',
@@ -93,11 +94,45 @@ function repinSourceContractFixture(podcastRoot) {
   repinPublishedFixture(podcastRoot)
 }
 
-function runCompute(podcastRoot, extraArgs = []) {
-  return spawnSync(process.execPath, [path.join(podcastRoot, 'tools/compute-verdicts.mjs'), 'ep46', ...extraArgs], {
+function runCompute(podcastRoot, extraArgs = [], episode = 'ep46') {
+  return spawnSync(process.execPath, [path.join(podcastRoot, 'tools/compute-verdicts.mjs'), episode, ...extraArgs], {
     cwd: podcastRoot,
     encoding: 'utf8',
   })
+}
+
+function runInitReveal(podcastRoot, episode = 'ep49') {
+  return spawnSync(process.execPath, [path.join(podcastRoot, 'tools/init-reveal-adjudication.mjs'), episode], {
+    cwd: podcastRoot,
+    encoding: 'utf8',
+  })
+}
+
+function materializeTargetEpisode(podcastRoot, episode, { legacyCombined = false } = {}) {
+  const episodeUpper = episode.toUpperCase()
+  const targetDir = path.join(podcastRoot, episode)
+  fs.mkdirSync(targetDir, { recursive: true })
+  for (const filename of ['definition-lock.json', 'reveal-scan-contract.json', 'reveal-daily.json']) {
+    fs.copyFileSync(
+      path.join(podcastRoot, 'ep46', filename),
+      path.join(targetDir, filename),
+    )
+  }
+  const lock = readJson(podcastRoot, `${episode}/definition-lock.json`)
+  lock.episode = episodeUpper
+  writeJson(podcastRoot, `${episode}/definition-lock.json`, lock)
+  const daily = readJson(podcastRoot, `${episode}/reveal-daily.json`)
+  daily.episode = episode
+  writeJson(podcastRoot, `${episode}/reveal-daily.json`, daily)
+
+  if (legacyCombined) {
+    const combined = readJson(podcastRoot, 'ep46/forecast-contracts.json')
+    combined.episode = episodeUpper
+    if (combined.post_result_adjudication?.target_episode) {
+      combined.post_result_adjudication.target_episode = episodeUpper
+    }
+    writeJson(podcastRoot, `${episode}/forecast-contracts.json`, combined)
+  }
 }
 
 test('EP46 uses source per-call issuance profiles, then auditable target rulings', (t) => {
@@ -144,6 +179,129 @@ test('EP38 missing contract triplet aborts explicitly instead of pretending a re
   assert.match(run.stderr, /forecast-contracts\.json/)
   assert.match(run.stderr, /reveal-scan-contract\.json/)
   assert.doesNotMatch(`${run.stdout}${run.stderr}`, /strip:/)
+})
+
+test('EP49+ missing reveal-adjudication blocks even when target forecast-contracts exists', (t) => {
+  const fixture = makeFixture()
+  t.after(() => fs.rmSync(fixture.root, { recursive: true, force: true }))
+  materializeTargetEpisode(fixture.podcastDir, 'ep49', { legacyCombined: true })
+
+  const run = runCompute(fixture.podcastDir, [], 'ep49')
+  assert.equal(run.status, 1, run.stdout)
+  assert.match(run.stderr, /EP49 缺 ep49\/reveal-adjudication\.json/)
+  assert.match(run.stderr, /EP49\+ 禁止 fallback ep49\/forecast-contracts\.json/)
+  assert.doesNotMatch(`${run.stdout}${run.stderr}`, /缺 ep49\/forecast-contracts\.json/)
+})
+
+test('EP49 valid reveal-adjudication computes without target forecast-contracts', (t) => {
+  const fixture = makeFixture()
+  t.after(() => fs.rmSync(fixture.root, { recursive: true, force: true }))
+  materializeTargetEpisode(fixture.podcastDir, 'ep49')
+
+  const initialized = runInitReveal(fixture.podcastDir)
+  assert.equal(initialized.status, 0, initialized.stderr || initialized.stdout)
+  assert.match(initialized.stdout, /adjudication=null（未假造 owner 裁定）/)
+  const revealPath = path.join(fixture.podcastDir, 'ep49/reveal-adjudication.json')
+  const reveal = JSON.parse(fs.readFileSync(revealPath, 'utf8'))
+  assert.equal(reveal.schema_version, 'reveal-adjudication-v1')
+  assert.equal(reveal.target_episode, 'EP49')
+  assert.equal(reveal.source_episode, 'EP44')
+  assert.deepEqual(reveal.profile_snapshots, {})
+  assert.equal(reveal.post_result_adjudication, null)
+  assert.equal(Object.hasOwn(reveal, 'contracts'), false)
+  assert.equal(fs.existsSync(path.join(fixture.podcastDir, 'ep49/forecast-contracts.json')), false)
+
+  const run = runCompute(fixture.podcastDir, [], 'ep49')
+  assert.equal(run.status, 0, run.stderr || run.stdout)
+  assert.match(run.stdout, /=== EP49 機械開獎/)
+  assert.match(run.stdout, /strip:/)
+
+  const before = fs.readFileSync(revealPath)
+  const refused = runInitReveal(fixture.podcastDir)
+  assert.equal(refused.status, 1, refused.stdout)
+  assert.match(refused.stderr, /REFUSE_OVERWRITE/)
+  assert.deepEqual(fs.readFileSync(revealPath), before)
+})
+
+test('EP49 reveal-adjudication rejects agent authority', (t) => {
+  const fixture = makeFixture()
+  t.after(() => fs.rmSync(fixture.root, { recursive: true, force: true }))
+  materializeTargetEpisode(fixture.podcastDir, 'ep49')
+  const initialized = runInitReveal(fixture.podcastDir)
+  assert.equal(initialized.status, 0, initialized.stderr || initialized.stdout)
+
+  const reveal = readJson(fixture.podcastDir, 'ep49/reveal-adjudication.json')
+  reveal.post_result_adjudication = {
+    schema_version: 'post-result-owner-rulings-v1',
+    source_episode: 'EP44',
+    target_episode: 'EP49',
+    authority: 'agent',
+    timing: 'post_result',
+    qualifiers: [],
+    rulings: [],
+    expected_effects: [],
+  }
+  writeJson(fixture.podcastDir, 'ep49/reveal-adjudication.json', reveal)
+
+  const run = runCompute(fixture.podcastDir, [], 'ep49')
+  assert.equal(run.status, 1, run.stdout)
+  assert.match(run.stderr, /post_result_adjudication 必須 authority=owner 且 timing=post_result/)
+})
+
+test('EP49 reads owner rulings and target-side profiles only from reveal-adjudication', (t) => {
+  const fixture = makeFixture()
+  t.after(() => fs.rmSync(fixture.root, { recursive: true, force: true }))
+  materializeTargetEpisode(fixture.podcastDir, 'ep49')
+  const initialized = runInitReveal(fixture.podcastDir)
+  assert.equal(initialized.status, 0, initialized.stderr || initialized.stdout)
+
+  const legacyCombined = readJson(fixture.podcastDir, 'ep46/forecast-contracts.json')
+  const reveal = readJson(fixture.podcastDir, 'ep49/reveal-adjudication.json')
+  reveal.profile_snapshots = legacyCombined.profile_snapshots
+  reveal.post_result_adjudication = legacyCombined.post_result_adjudication
+  reveal.post_result_adjudication.target_episode = 'EP49'
+  writeJson(fixture.podcastDir, 'ep49/reveal-adjudication.json', reveal)
+  assert.equal(fs.existsSync(path.join(fixture.podcastDir, 'ep49/forecast-contracts.json')), false)
+
+  const run = runCompute(fixture.podcastDir, ['--write'], 'ep49')
+  assert.equal(run.status, 0, run.stderr || run.stdout)
+  assert.match(run.stdout, /2610 華航\s+q1\s+平手/)
+  assert.match(run.stdout, /5434 崇越\s+q4\s+中/)
+  const output = readJson(fixture.podcastDir, 'ep49/verdicts.computed.json')
+  assert.equal(output.reveal_adjudication, 'ep49/reveal-adjudication.json')
+  assert.equal(output.reveal_adjudication_mode, 'separate')
+  assert.equal(Object.hasOwn(output, 'target_contracts'), false)
+  assert.match(output._ruling, /post-result adjudication 只從 ep49\/reveal-adjudication\.json 讀取（separate）/)
+})
+
+test('EP49 reveal-adjudication cannot carry current-episode call contracts', (t) => {
+  const fixture = makeFixture()
+  t.after(() => fs.rmSync(fixture.root, { recursive: true, force: true }))
+  materializeTargetEpisode(fixture.podcastDir, 'ep49')
+  const initialized = runInitReveal(fixture.podcastDir)
+  assert.equal(initialized.status, 0, initialized.stderr || initialized.stdout)
+
+  const reveal = readJson(fixture.podcastDir, 'ep49/reveal-adjudication.json')
+  reveal.contracts = [{ call_id: 'EP49-FORBIDDEN' }]
+  writeJson(fixture.podcastDir, 'ep49/reveal-adjudication.json', reveal)
+
+  const run = runCompute(fixture.podcastDir, [], 'ep49')
+  assert.equal(run.status, 1, run.stdout)
+  assert.match(run.stderr, /混入本集新 call 發行欄位：contracts/)
+})
+
+test('EP48 keeps explicit legacy combined compatibility', (t) => {
+  const fixture = makeFixture()
+  t.after(() => fs.rmSync(fixture.root, { recursive: true, force: true }))
+  materializeTargetEpisode(fixture.podcastDir, 'ep48', { legacyCombined: true })
+
+  const run = runCompute(fixture.podcastDir, ['--write'], 'ep48')
+  assert.equal(run.status, 0, run.stderr || run.stdout)
+  const output = readJson(fixture.podcastDir, 'ep48/verdicts.computed.json')
+  assert.equal(output.reveal_adjudication, 'ep48/forecast-contracts.json')
+  assert.equal(output.reveal_adjudication_mode, 'legacy_combined')
+  assert.equal(Object.hasOwn(output, 'target_contracts'), false)
+  assert.match(output._ruling, /ep48\/forecast-contracts\.json 讀取（legacy_combined）/)
 })
 
 test('quadrant display cannot select a scoring profile', (t) => {
@@ -235,7 +393,7 @@ test('decay qualifier without its dedicated profile fails closed', (t) => {
 
   const run = runCompute(fixture.podcastDir)
   assert.notEqual(run.status, 0)
-  assert.match(run.stderr, /EP46-OWNER-2610-MIXED-01: effective_profile「owner-rulings\.ep44\.q1-decay-mixed-tie@1」沒有 target-side snapshot/)
+  assert.match(run.stderr, /EP46-OWNER-2610-MIXED-01: effective_profile「owner-rulings\.ep44\.q1-decay-mixed-tie@1」沒有 reveal-side snapshot/)
 })
 
 test('effect_on_host 與 aggregate favorable disclosure 必須機械重算', (t) => {

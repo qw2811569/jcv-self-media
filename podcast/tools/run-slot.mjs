@@ -33,6 +33,7 @@ export function findLedgerTail(markdown) {
 }
 
 const ARTIFACT_SCHEMA = {
+  'recording-market-pack': 'market-pack/v1',
   'market-pack': 'market-pack/v1',
   'sector-board': 'sector-board/v1',
 }
@@ -236,6 +237,7 @@ export function readArtifactState(
     typeof expectedSelection === 'string' ? { end: expectedSelection } : expectedSelection,
   )
   return {
+    recordingMarketPack: draftOrCanonical(episodeDir, 'recording-market-pack', episode),
     marketPack: draftOrCanonical(episodeDir, 'market-pack', episode),
     sectorBoard: draftOrCanonical(episodeDir, 'sector-board', episode),
     // 週五線（2026-08-01 補）。這四個沒有 draft/canonical 兩段式——
@@ -276,6 +278,24 @@ export function buildCommands(step, params) {
   const episodeArg = `ep${parseEpisodeArg(params?.episodeArg)}`
 
   switch (step) {
+    case 'collect-recording-market-pack':
+      return [
+        nodeCommand(
+          'collect-market-pack.mjs',
+          '--episode', episodeArg,
+          '--week', requiredParam(params, 'week', step),
+          '--recording',
+        ),
+      ]
+    case 'check-recording-market-pack':
+      return [
+        nodeCommand(
+          'check-market-pack.mjs',
+          '--pack', `${episodeArg}/recording-market-pack.draft.json`,
+          '--profile', 'recording',
+        ),
+        nodeCommand('promote-draft.mjs', episodeArg, 'recording-market-pack'),
+      ]
     case 'collect-market-pack':
       return [
         nodeCommand(
@@ -378,6 +398,8 @@ function forward(stream, value) {
 }
 
 const GATE_BY_STEP = {
+  'collect-recording-market-pack': 'check-recording-market-pack',
+  'check-recording-market-pack': 'check-recording-market-pack',
   'collect-market-pack': 'check-market-pack',
   'check-market-pack': 'check-market-pack',
   'collect-sector-board': 'check-sector-board',
@@ -395,6 +417,8 @@ const GATE_BY_STEP = {
 }
 
 const DRY_RUN_EFFECT = {
+  'collect-recording-market-pack': ['recordingMarketPack', 'draft'],
+  'check-recording-market-pack': ['recordingMarketPack', 'canonical'],
   'collect-market-pack': ['marketPack', 'draft'],
   'check-market-pack': ['marketPack', 'canonical'],
   'collect-sector-board': ['sectorBoard', 'draft'],
@@ -437,20 +461,61 @@ function weeklyScorecardNeedsRender(podcastDir, episodeArg) {
     !fs.existsSync(path.join(episodeDir, `EP${episode}-每週對帳單-${end}.jpg`))
 }
 
+const RUN_LANES = new Set(['recording', 'release', 'all'])
+
+function selectedProducerArtifacts(contract, lane) {
+  if (!RUN_LANES.has(lane)) throw new Error(`--lane 只能是 recording、release 或 all，收到 ${lane}`)
+  return lane === 'all'
+    ? contract.type.producer_artifacts
+    : contract.type.producer_artifacts.filter((artifact) => artifact.lane === lane)
+}
+
+function laneDataStatus(contract, state, failures, lane) {
+  const artifacts = contract.type.producer_artifacts.filter((artifact) => artifact.lane === lane)
+  if (artifacts.every((artifact) => state[artifact.id] === 'canonical')) return 'READY'
+  if (failures.some((failure) => failure.lane === lane)) return 'BLOCKED'
+  return 'INCOMPLETE'
+}
+
+const ARTIFACT_ID_BY_STEP = {
+  'collect-recording-market-pack': 'recordingMarketPack',
+  'check-recording-market-pack': 'recordingMarketPack',
+  'collect-market-pack': 'marketPack',
+  'check-market-pack': 'marketPack',
+  'collect-sector-board': 'sectorBoard',
+  'check-sector-board': 'sectorBoard',
+  'collect-weekly-scorecard': 'weeklyScorecard',
+  'verify-weekly-scorecard': 'weeklyScorecard',
+  'collect-reveal-scan': 'revealScan',
+  'check-reveal-scan': 'revealScan',
+  'collect-reveal-daily': 'revealDaily',
+  'check-reveal-daily': 'revealDaily',
+  'compute-verdicts': 'verdicts',
+  'check-scoring-population': 'verdicts',
+  'scan-biaotai': 'biaotaiScan',
+  'check-ma20-coverage': 'biaotaiScan',
+}
+
 export function runSlotShell(options) {
   const startedAt = new Date().toISOString()
   const podcastDir = path.resolve(options?.podcastDir ?? path.join(import.meta.dirname, '..'))
   const stdout = options?.stdout ?? process.stdout
   const stderr = options?.stderr ?? process.stderr
+  const registerIssuances = options?.registerIssuances ?? registerCanonicalIssuances
   const contract = loadEpisodeContract({ podcastDir, episodeArg: options?.episodeArg })
   const { episode, episodeArg, slotType } = contract
+  const lane = options?.lane ?? 'all'
   if (options?.assertSlot && options.assertSlot !== slotType) {
     throw new Error(
       `${episodeArg} registry slot=${slotType}，但 --assert-slot=${options.assertSlot}；` +
         'assertion 不得覆蓋 canonical registry',
     )
   }
-  const requiredArtifactIds = contract.type.producer_artifacts.map((artifact) => artifact.id)
+  const selectedArtifacts = selectedProducerArtifacts(contract, lane)
+  const requiredArtifactIds = selectedArtifacts.map((artifact) => artifact.id)
+  const artifactLaneById = Object.fromEntries(
+    contract.type.producer_artifacts.map((artifact) => [artifact.id, artifact.lane]),
+  )
   const gateResults = {}
   const failures = []
   const initialState = {
@@ -469,12 +534,15 @@ export function runSlotShell(options) {
       episode,
       episodeArg,
       slotType,
+      lane,
       status: 'REVIEW_REQUIRED',
       ran: [],
       state,
       gateResults,
       failures,
       requiredArtifactIds,
+      recording_data_status: laneDataStatus(contract, state, failures, 'recording'),
+      release_data_status: laneDataStatus(contract, state, failures, 'release'),
       manifestCreated: false,
     }
   }
@@ -490,24 +558,24 @@ export function runSlotShell(options) {
     }
   }
 
-  let registrationBlocked = false
   if (
     !options?.dryRun
     && !options?.plan
     && slotType === 'fri'
+    && (lane === 'release' || lane === 'all')
     && initialState.biaotaiScan !== 'absent'
   ) {
     try {
       // Resume 可能已經有 exact finalization，但 cache/index 在先前 crash 中缺失。
       // checker 前必先從 immutable first-pass/finalization deterministic re-register。
-      registerCanonicalIssuances(podcastDir, {
+      registerIssuances(podcastDir, {
         ...options?.registrationOptions,
       })
     } catch (error) {
-      registrationBlocked = true
       gateResults['check-ma20-coverage'] = 'fail'
       failures.push({
         step: 'scan-biaotai',
+        lane: 'release',
         gate: 'scan-biaotai-registration',
         command: BIAOTAI_FINALIZATION_FILE,
         exitCode: null,
@@ -545,6 +613,7 @@ export function runSlotShell(options) {
         gateResults[umbrellaGate] = 'fail'
         failures.push({
           step,
+          lane: artifactLaneById[ARTIFACT_ID_BY_STEP[step]],
           gate: command.failureGate ?? umbrellaGate,
           command: path.basename(command.args[0]),
           exitCode: child.status,
@@ -582,7 +651,7 @@ export function runSlotShell(options) {
         })
         // Finalization 與 issuance registration 是同一個 production gate。
         // Registry/cache 路徑由 evaluator 決定，run-slot 不接受人工 index/envelope。
-        registerCanonicalIssuances(podcastDir, {
+        registerIssuances(podcastDir, {
           ...options?.registrationOptions,
           asOfDate: options?.end,
         })
@@ -591,6 +660,7 @@ export function runSlotShell(options) {
         gateResults['check-ma20-coverage'] = 'fail'
         failures.push({
           step,
+          lane: 'release',
           gate: 'scan-biaotai-finalization',
           command: BIAOTAI_FINALIZATION_FILE,
           exitCode: null,
@@ -608,9 +678,9 @@ export function runSlotShell(options) {
     }
   }
 
-  const coreResult = registrationBlocked
-    ? { ran: [], state: initialState }
-    : runSlot(initialState, { exec, gateResults })
+  // registration 是 release gate。就算它紅，也只讓 biaotai 那條線停下；
+  // recording lane 與其他互不相依 producer 仍必須跑，禁止再用 ran:[] 餓死。
+  const coreResult = runSlot(initialState, { exec, gateResults })
   const allDataReady = requiredArtifactIds.every((key) => coreResult.state[key] === 'canonical')
   const state = { ...coreResult.state }
   delete state.requiredArtifactIds
@@ -619,6 +689,7 @@ export function runSlotShell(options) {
     episode,
     episodeArg,
     slotType,
+    lane,
     status: options?.plan
       ? 'PLAN'
       : options?.dryRun
@@ -632,6 +703,8 @@ export function runSlotShell(options) {
     failures,
     requiredArtifactIds,
     allDataReady,
+    recording_data_status: laneDataStatus(contract, state, failures, 'recording'),
+    release_data_status: laneDataStatus(contract, state, failures, 'release'),
     manifestCreated,
   }
   if (!options?.plan && !options?.dryRun && !options?.status) {
@@ -649,6 +722,7 @@ export function runSlotShell(options) {
 
 const USAGE = [
   '用法：node tools/run-slot.mjs --episode ep<N>|auto [--plan|--dry-run|--status]',
+  '      [--lane recording|release|all]（預設 all）',
   '      [--assert-slot wed|fri]',
   '      [--week YYYY-MM-DD --baseline YYYY-MM-DD --end YYYY-MM-DD]',
   '      [--podcast-dir <path>]',
@@ -665,6 +739,7 @@ function cliOptions(argv) {
     '--baseline': 'baseline',
     '--end': 'end',
     '--podcast-dir': 'podcastDir',
+    '--lane': 'lane',
   }
   for (let index = 0; index < argv.length; index += 1) {
     const token = argv[index]
@@ -692,6 +767,9 @@ function cliOptions(argv) {
     index += 1
   }
   if (!options.help && !options.episodeArg) throw new Error('--episode 缺值（使用 ep<N> 或 auto）')
+  if (options.lane && !RUN_LANES.has(options.lane)) {
+    throw new Error(`--lane 只能是 recording、release 或 all，收到 ${options.lane}`)
+  }
   const modes = [options.plan, options.dryRun, options.status].filter(Boolean).length
   if (modes > 1) throw new Error('--plan、--dry-run、--status 只能擇一')
   return options
@@ -706,7 +784,11 @@ export function main(argv = process.argv.slice(2)) {
     }
     const result = runSlotShell(options)
     process.stdout.write(
-      `RUN-SLOT ${result.episodeArg} slot=${result.slotType} status=${result.status}\n`
+      `RUN-SLOT ${result.episodeArg} slot=${result.slotType} lane=${result.lane} status=${result.status}\n`
+    )
+    process.stdout.write(
+      `LANE-STATUS recording_data_status=${result.recording_data_status} ` +
+      `release_data_status=${result.release_data_status}\n`,
     )
     if (result.requiredArtifactIds.length) {
       process.stdout.write(

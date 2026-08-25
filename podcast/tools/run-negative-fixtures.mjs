@@ -44,7 +44,7 @@ const prepareAlignmentWitness = (name) => {
   fs.writeFileSync(image, ALIGNMENT_PNG)
   const rel = path.relative(podcastDir, dir)
   execFileSync(
-    'node',
+    process.execPath,
     [P('tools/check-card-source-alignment.mjs'), rel, '--record'],
     { cwd: podcastDir, stdio: 'ignore' },
   )
@@ -180,7 +180,7 @@ const prepareMarketPackWitness = (source, name = 'pack-good-runtime.json') => {
 // 跑 gate，回 {code, out}。gate 本來就該非零退出，所以不能讓 throw 中斷流程。
 const runGate = (script, args) => {
   try {
-    const out = execFileSync('node', [P('tools', script), ...args], {
+    const out = execFileSync(process.execPath, [P('tools', script), ...args], {
       cwd: podcastDir, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], maxBuffer: 32 * 1024 * 1024,
     })
     return { code: 0, out }
@@ -426,7 +426,7 @@ const FIXTURES = [
       const H = '- 環球晶 6488：**研究候選，未持有**'
       const draft = (h) => `# EP99\n\n<!-- holdings:start -->\n## 持倉\n${h}\n<!-- holdings:end -->\n`
       fs.writeFileSync(path.join(d, 'draft.md'), draft(H))
-      const probe = execFileSync('node', [P('tools/check-holdings-signoff.mjs'), '--dir', d, '--print-hash'], { encoding: 'utf8' })
+      const probe = execFileSync(process.execPath, [P('tools/check-holdings-signoff.mjs'), '--dir', d, '--print-hash'], { encoding: 'utf8' })
       const sha = (probe.match(/section_sha256=([0-9a-f]{64})/) ?? [])[1]
       fs.writeFileSync(path.join(d, 'holdings-signoff.json'), JSON.stringify({
         reviewed_at: '2026-07-26 22:00:00', reviewed_by: '奎叔', section_sha256: sha,
@@ -1004,7 +1004,7 @@ for (const fx of FIXTURES) {
         fs.mkdirSync(d, { recursive: true })
         const H = '- 環球晶 6488：**研究候選，未持有**'
         fs.writeFileSync(path.join(d, 'draft.md'), `# EP99\n\n<!-- holdings:start -->\n## 持倉\n${H}\n<!-- holdings:end -->\n`)
-        const probe = execFileSync('node', [P('tools/check-holdings-signoff.mjs'), '--dir', d, '--print-hash'], { encoding: 'utf8' })
+        const probe = execFileSync(process.execPath, [P('tools/check-holdings-signoff.mjs'), '--dir', d, '--print-hash'], { encoding: 'utf8' })
         fs.writeFileSync(path.join(d, 'holdings-signoff.json'), JSON.stringify({
           reviewed_at: '2026-07-26 22:00:00', reviewed_by: '奎叔',
           section_sha256: (probe.match(/section_sha256=([0-9a-f]{64})/) ?? [])[1],
