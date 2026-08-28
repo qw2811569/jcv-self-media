@@ -14,6 +14,10 @@ const PRIOR_IDS = [
   'tw-ex-dividend-adjustment-preview',
 ]
 
+const VIEWPOINT_FIELDS = [
+  'prior_view', 'observed_result', 'taiwan_market_implication', 'updated_view',
+]
+
 const LEGACY_EVENT_DATES = Object.freeze({
   'nvidia-fy27q2-preview': { local_date: '2026-08-27', local_date_end: null },
   'us-july-pce-q2-gdp-preview': { local_date: '2026-08-26', local_date_end: null },
@@ -38,17 +42,26 @@ function sources() {
 }
 
 function reviewEvent(eventId) {
+  const stance = eventId === 'jackson-hole-2026-preview' ? '待公布' : '維持'
   return {
     event_id: eventId,
     source_event_id: eventId,
     outcome: eventId === 'jackson-hole-2026-preview' ? '延後' : '兌現',
-    stance: eventId === 'jackson-hole-2026-preview' ? '待公布' : '維持',
+    stance,
     linked_call_id: null,
     date: LEGACY_EVENT_DATES[eventId].local_date,
+    prior_view: `${eventId} 原條件是營收年增超過兩成才維持原排序。`,
+    observed_result: `${eventId} 官方公布營收年增三成，已跨過原門檻。`,
+    taiwan_market_implication: `${eventId} 台股測試供應商單週上漲八趴，資金排序往前一位。`,
+    updated_view: `${stance}：${eventId} 下一關改看供應商下個月營收是否續增。`,
     source: sources(),
     checkpoint: eventId === 'jackson-hole-2026-preview' ? '2026-08-29' : '2026-08-28',
     broadcast: true,
   }
+}
+
+function viewpointCopy(event) {
+  return VIEWPOINT_FIELDS.map((field) => event[field]).join('\n')
 }
 
 function makeFixture(t) {
@@ -74,7 +87,7 @@ function makeFixture(t) {
   })
   const episodeDir = path.join(podcastDir, 'ep50')
   const review = {
-    schema_version: 'friday-event-review/v1',
+    schema_version: 'friday-event-review/v2',
     episode: 'ep50',
     air_date: '2026-08-28',
     status: 'recording_ready',
@@ -102,7 +115,9 @@ function makeFixture(t) {
   }
   writeJson(path.join(episodeDir, 'event-review-verdicts.json'), review)
   writeJson(path.join(episodeDir, 'event-forward-register.json'), forward)
-  const reviewCopy = PRIOR_IDS.map((id) => `<!-- event-review:${id} -->\n${id} 的結果、影響與目前立場已經在這裡交代清楚。`).join('\n')
+  const reviewCopy = review.events
+    .map((event) => `<!-- event-review:${event.event_id} -->\n${viewpointCopy(event)}`)
+    .join('\n')
   fs.writeFileSync(path.join(episodeDir, 'draft.md'), `# 第一段｜大盤週報\n市場劇本。\n# 第二段｜開獎\n${reviewCopy}\n<!-- event-forward:next-week-test-event -->\n下週事件的事前立場、驗證點與反證條件。\n# 第三段｜持倉\n持倉。\n`)
   return { podcastDir, episodeDir, priorFile, review, forward }
 }
@@ -153,7 +168,7 @@ function makeNextFridayFixture(t) {
     { kind: 'news', title: '第二源交叉核對', url: 'https://news.example/report', as_of: '2026-09-04' },
   ]
   writeJson(path.join(episodeDir, 'event-review-verdicts.json'), {
-    schema_version: 'friday-event-review/v1',
+    schema_version: 'friday-event-review/v2',
     episode: 'ep52',
     air_date: '2026-09-04',
     status: 'recording_ready',
@@ -165,6 +180,10 @@ function makeNextFridayFixture(t) {
       stance: '維持',
       linked_call_id: 'call-next-week-test',
       date: '2026-08-31',
+      prior_view: fx.forward.events[0].stance,
+      observed_result: '事件公布後，官方結果已經超過原先設定的市場門檻。',
+      taiwan_market_implication: '台股資金因此往下一層受惠者移動，主角排序已改變。',
+      updated_view: '維持：下一個驗證點是受惠公司的營收表現能否續增。',
       source: currentSources,
       checkpoint: '2026-09-04',
       broadcast: true,
@@ -177,7 +196,10 @@ function makeNextFridayFixture(t) {
     status: 'recording_ready',
     events: [],
   })
-  fs.writeFileSync(path.join(episodeDir, 'draft.md'), `# 第一段｜大盤週報\n市場劇本。\n# 第二段｜開獎\n<!-- event-review:${eventId} -->\n上一個禮拜的事件結果、傳導與立場在此完整交代。\n# 第三段｜持倉\n持倉。\n`)
+  const reviewEventCopy = JSON.parse(
+    fs.readFileSync(path.join(episodeDir, 'event-review-verdicts.json'), 'utf8'),
+  ).events[0]
+  fs.writeFileSync(path.join(episodeDir, 'draft.md'), `# 第一段｜大盤週報\n市場劇本。\n# 第二段｜開獎\n<!-- event-review:${eventId} -->\n${viewpointCopy(reviewEventCopy)}\n# 第三段｜持倉\n持倉。\n`)
   return { ...fx, episodeDir, sourceFile }
 }
 
@@ -270,12 +292,13 @@ test('EP48 legacy source schema／episode／air_date-window／非空 roster 全�
 test('marker 在 code fence、外層 HTML comment 或第三段都不能冒充第二段口播', (t) => {
   const eventId = PRIOR_IDS[0]
   const marker = `<!-- event-review:${eventId} -->`
+  const spoken = viewpointCopy(reviewEvent(eventId))
   const mutations = [
     ['code-fence', (draft) => draft.replace(marker, `\`\`\`md\n${marker}\n\`\`\``), /code fence/u],
     ['shorter-fence-cannot-close', (draft) => draft.replace(marker, `\`\`\`\`md\n\`\`\`\n${marker}\n\`\`\`\``), /code fence/u],
     ['html-comment', (draft) => draft.replace(marker, `<!-- hidden\n${marker}\n-->`), /HTML comment/u],
-    ['third-segment', (draft) => draft.replace(`${marker}\n${eventId} 的結果、影響與目前立場已經在這裡交代清楚。`, '')
-      .replace('# 第三段｜持倉', `# 第三段｜持倉\n${marker}\n${eventId} 的結果、影響與目前立場已經在這裡交代清楚。`), /必須位於 draft\.md 第二段/u],
+    ['third-segment', (draft) => draft.replace(`${marker}\n${spoken}`, '')
+      .replace('# 第三段｜持倉', `# 第三段｜持倉\n${marker}\n${spoken}`), /必須位於 draft\.md 第二段/u],
   ]
   for (const [label, mutate, expected] of mutations) {
     const fx = makeFixture(t)
@@ -290,11 +313,110 @@ test('marker 後只有子標題、URL 或 code 不算實質口播', (t) => {
   const fx = makeFixture(t)
   const eventId = PRIOR_IDS[0]
   rewriteDraft(fx, (draft) => draft.replace(
-    `${eventId} 的結果、影響與目前立場已經在這裡交代清楚。`,
+    viewpointCopy(fx.review.events[0]),
     '### 這只是子標題\nhttps://example.net/result\n`not-spoken-code`',
   ))
   const result = checkFridayEvents({ episodeArg: 'ep50', podcastDir: fx.podcastDir })
   assert.match(result.issues.join('\n'), /缺第二段可見的實質口播/u)
+})
+
+test('四個觀點欄缺漏、過短或重複句都必須 BLOCK', (t) => {
+  const mutations = [
+    ['missing', (event) => { delete event.prior_view }, /prior_view/u],
+    ['short', (event) => { event.observed_result = '有公布' }, /observed_result 必須是至少 12 字/u],
+    ['duplicate', (event) => {
+      event.observed_result = event.prior_view
+      event.taiwan_market_implication = event.prior_view
+      event.updated_view = `${event.stance}：${event.prior_view}`
+    }, /四個觀點欄不得拿同一句重複充數/u],
+  ]
+  for (const [label, mutate, expected] of mutations) {
+    const fx = makeFixture(t)
+    mutate(fx.review.events[0])
+    writeJson(path.join(fx.episodeDir, 'event-review-verdicts.json'), fx.review)
+    const result = checkFridayEvents({ episodeArg: 'ep50', podcastDir: fx.podcastDir })
+    assert.equal(result.status, 'BLOCKED', label)
+    assert.match(result.issues.join('\n'), expected, label)
+  }
+})
+
+test('觀點只填 JSON、移到別件或換成空泛總結都不能冒充口播', (t) => {
+  const mutations = [
+    ['json-only', (fx) => rewriteDraft(fx, (draft) => draft.replace(
+      fx.review.events[0].taiwan_market_implication,
+      '',
+    ))],
+    ['wrong-event', (fx) => rewriteDraft(fx, (draft) => draft
+      .replace(fx.review.events[0].updated_view, '')
+      .replace(fx.review.events[1].observed_result, `${fx.review.events[1].observed_result}\n${fx.review.events[0].updated_view}`))],
+    ['filler', (fx) => rewriteDraft(fx, (draft) => draft.replace(
+      viewpointCopy(fx.review.events[0]),
+      '這件事的結果、影響與目前立場都已經交代清楚。',
+    ))],
+  ]
+  for (const [label, mutate] of mutations) {
+    const fx = makeFixture(t)
+    mutate(fx)
+    const result = checkFridayEvents({ episodeArg: 'ep50', podcastDir: fx.podcastDir })
+    assert.equal(result.status, 'BLOCKED', label)
+    assert.match(result.issues.join('\n'), /口播缺 (?:taiwan_market_implication|updated_view|prior_view) 的 exact 內容/u, label)
+  }
+})
+
+test('四層口播必須依 prior → result → 台股含意 → updated 排序', (t) => {
+  const fx = makeFixture(t)
+  const event = fx.review.events[0]
+  rewriteDraft(fx, (draft) => draft.replace(
+    viewpointCopy(event),
+    [event.observed_result, event.prior_view, event.updated_view, event.taiwan_market_implication].join('\n'),
+  ))
+  const result = checkFridayEvents({ episodeArg: 'ep50', podcastDir: fx.podcastDir })
+  assert.equal(result.status, 'BLOCKED')
+  assert.match(result.issues.join('\n'), /口播順序錯誤/u)
+})
+
+test('JSON 與口播同步改成四句不同製程空話仍必須 BLOCK', (t) => {
+  const fx = makeFixture(t)
+  const event = fx.review.events[0]
+  const original = viewpointCopy(event)
+  event.prior_view = '上週公開的是一個可以事後驗收的具體條件。'
+  event.observed_result = '本週已用兩個獨立來源確認實際結果。'
+  event.taiwan_market_implication = '對台股的影響落在估值與資金排序。'
+  event.updated_view = '維持：下一個驗證點已經鎖定，之後再確認。'
+  writeJson(path.join(fx.episodeDir, 'event-review-verdicts.json'), fx.review)
+  rewriteDraft(fx, (draft) => draft.replace(original, viewpointCopy(event)))
+  const result = checkFridayEvents({ episodeArg: 'ep50', podcastDir: fx.podcastDir })
+  assert.equal(result.status, 'BLOCKED')
+  assert.match(result.issues.join('\n'), /製程式空話/u)
+})
+
+test('required copy 藏在 fence／comment／raw hidden HTML／inline image 都必須 BLOCK', (t) => {
+  const wrappers = [
+    ['fence', (copy) => `\`\`\`text\n${copy}\n\`\`\``],
+    ['comment', (copy) => `<!-- ${copy} -->`],
+    ['raw-hidden', (copy) => `<span hidden>${copy}</span>`],
+    ['inline-image', (copy) => `導讀 ![${copy}](poster.png)`],
+  ]
+  for (const [label, wrap] of wrappers) {
+    const fx = makeFixture(t)
+    const copy = fx.review.events[0].taiwan_market_implication
+    rewriteDraft(fx, (draft) => draft.replace(copy, wrap(copy)))
+    const result = checkFridayEvents({ episodeArg: 'ep50', podcastDir: fx.podcastDir })
+    assert.equal(result.status, 'BLOCKED', label)
+    assert.match(result.issues.join('\n'), /口播缺 taiwan_market_implication/u, label)
+  }
+})
+
+test('updated_view 句中提到 stance 或用否定句冒充都必須 BLOCK', (t) => {
+  const fx = makeFixture(t)
+  const event = fx.review.events[0]
+  const original = event.updated_view
+  event.updated_view = '我不維持原來判斷，現在完全撤回這個方向。'
+  writeJson(path.join(fx.episodeDir, 'event-review-verdicts.json'), fx.review)
+  rewriteDraft(fx, (draft) => draft.replace(original, event.updated_view))
+  const result = checkFridayEvents({ episodeArg: 'ep50', podcastDir: fx.podcastDir })
+  assert.equal(result.status, 'BLOCKED')
+  assert.match(result.issues.join('\n'), /必須以「維持：」直接開頭/u)
 })
 
 test('review date／source as_of 必須是真實日期且不晚於 air_date', (t) => {
@@ -402,8 +524,9 @@ test('EP52 會沿 previous_published chain 綁定上一個 Friday EP50 canonical
   assert.match(mutated.issues.join('\n'), /previous Friday source air_date 必須是 2026-08-28/u)
 })
 
-test('nonlegacy review 必須 exact carry source date／linked call，證據不得停在事件前', (t) => {
+test('nonlegacy review 必須 exact carry source stance／date／linked call，證據不得停在事件前', (t) => {
   const mutations = [
+    ['prior-view-drift', (review) => { review.events[0].prior_view = '事後換成另一套看法，沒有沿用上週公開立場。' }, /prior_view 必須 exact carry source event\.stance/u],
     ['date-drift', (review) => { review.events[0].date = '2026-09-01' }, /date 必須沿用 source event date 2026-08-31/u],
     ['linked-call-drift', (review) => { review.events[0].linked_call_id = null }, /linked_call_id 必須沿用 source event 的 call-next-week-test/u],
     ['stale-evidence', (review) => {

@@ -9,17 +9,28 @@ import { loadEpisodeContract } from './lib/episode-contract.mjs'
 
 const THIS_FILE = fileURLToPath(import.meta.url)
 const DEFAULT_PODCAST_DIR = path.resolve(path.dirname(THIS_FILE), '..')
-const REVIEW_SCHEMA = 'friday-event-review/v1'
+const REVIEW_SCHEMA = 'friday-event-review/v2'
 const FORWARD_SCHEMA = 'friday-event-forward/v1'
+const VIEWPOINT_FIELDS = Object.freeze([
+  'prior_view', 'observed_result', 'taiwan_market_implication', 'updated_view',
+])
 const REVIEW_KEYS = Object.freeze([
   'broadcast', 'checkpoint', 'date', 'event_id', 'linked_call_id',
-  'outcome', 'source', 'source_event_id', 'stance',
+  'observed_result', 'outcome', 'prior_view', 'source', 'source_event_id', 'stance',
+  'taiwan_market_implication', 'updated_view',
 ].sort())
 const FORWARD_KEYS = Object.freeze([
   'broadcast', 'checkpoint', 'date', 'event_id', 'linked_call_id', 'source', 'stance',
 ].sort())
 const OUTCOMES = new Set(['兌現', '未兌現', '延後', '不成案'])
 const REVIEW_STANCES = new Set(['維持', '修正', '撤回', '待公布'])
+const GENERIC_VIEWPOINT_PATTERNS = Object.freeze([
+  /(?:結果|影響|立場).*(?:已|都).*(?:交代|說明|寫清楚)/u,
+  /上週公開的(?:是|為).*可(?:以)?事後驗收的具體條件/u,
+  /本週已用.*(?:來源|資料).*確認實際結果/u,
+  /對台股的影響落在(?:估值|資金|排序)/u,
+  /下一個驗證點(?:也)?已(?:經)?鎖定/u,
+])
 const READY_STATUS = 'recording_ready'
 const LEGACY_EP48_PATH = 'ep48/每週台股大小事/calendar.json'
 const COMPOUND_PUBLIC_SUFFIXES = new Set([
@@ -264,11 +275,22 @@ function selectSegmentHeadings(headings, segments) {
   return []
 }
 
-function substantiveMarkdown(source) {
+function normalizedViewText(value) {
+  if (typeof value !== 'string') return ''
+  return value
+    .normalize('NFKC')
+    .replace(/[\s#>*_~`(){}|\\-]/gu, '')
+}
+
+function spokenMarkdown(source) {
   let fence = null
   let inComment = false
   const spoken = []
-  for (const rawLine of source.split('\n')) {
+  const withoutRawHtmlBlocks = source.replace(
+    /<([a-z][\w:-]*)(?:\s[^>]*)?>[\s\S]*?<\/\1\s*>/giu,
+    '',
+  )
+  for (const rawLine of withoutRawHtmlBlocks.split('\n')) {
     if (fence !== null) {
       if (closesFence(rawLine, fence)) fence = null
       continue
@@ -307,16 +329,19 @@ function substantiveMarkdown(source) {
     }
     if (/^\s*#{1,6}\s+/u.test(visible) || /^\s*!\[/u.test(visible)) continue
     line = visible
+      .replace(/!\[[^\]]*\](?:\([^)]*\)|\[[^\]]*\])/gu, '')
+      .replace(/!\[[^\]]*\]/gu, '')
+      .replace(/<[^>\n]+>/gu, '')
       .replace(/`[^`]*`/gu, '')
       .replace(/https?:\/\/\S+/gu, '')
       .replace(/\[([^\]]+)\]\([^)]*\)/gu, '$1')
       .replace(/[\s#>*_~`(){}|\\-]/gu, '')
     spoken.push(line)
   }
-  return Array.from(spoken.join('')).length
+  return normalizedViewText(spoken.join(''))
 }
 
-function inspectMarker(draft, contract, kind, eventId, issues) {
+function inspectMarker(draft, contract, kind, eventId, issues, requiredCopy = {}) {
   const marker = `<!-- event-${kind}:${eventId} -->`
   const rawOccurrences = draft.split(marker).length - 1
   const scan = markdownScan(draft)
@@ -339,8 +364,23 @@ function inspectMarker(draft, contract, kind, eventId, issues) {
   }
   const nextMarker = scan.markers.find((candidate) => candidate.offset > occurrence.offset && candidate.offset < segmentEnd)
   const end = nextMarker?.offset ?? segmentEnd
-  if (substantiveMarkdown(draft.slice(occurrence.end, end)) < 12) {
+  const markerBlock = draft.slice(occurrence.end, end)
+  const spoken = spokenMarkdown(markerBlock)
+  if (Array.from(spoken).length < 12) {
     issues.push(`${marker} 後缺第二段可見的實質口播（至少 12 字）`)
+  }
+  let orderedCursor = 0
+  for (const [field, value] of Object.entries(requiredCopy)) {
+    const expected = normalizedViewText(value)
+    if (Array.from(expected).length < 12) continue
+    const orderedIndex = spoken.indexOf(expected, orderedCursor)
+    if (orderedIndex >= 0) {
+      orderedCursor = orderedIndex + expected.length
+    } else if (spoken.includes(expected)) {
+      issues.push(`${marker} 的 ${field} 口播順序錯誤；必須依 prior_view → observed_result → taiwan_market_implication → updated_view`)
+    } else {
+      issues.push(`${marker} 口播缺 ${field} 的 exact 內容，不接受只填 JSON／別件事件／code fence／HTML comment`)
+    }
   }
 }
 
@@ -446,6 +486,7 @@ function sourceEventIdentity(sourceEvent, expectedSource, airDate, label, issues
       date,
       evidenceFloor: end > airDate ? airDate : end,
       linkedCallId: null,
+      priorView: null,
     }
   }
 
@@ -459,7 +500,12 @@ function sourceEventIdentity(sourceEvent, expectedSource, airDate, label, issues
     issues.push(`${label} source event.linked_call_id 必須是非空字串或 null`)
     return null
   }
-  return { date, evidenceFloor: date, linkedCallId }
+  const priorView = sourceEvent.stance
+  if (Array.from(normalizedViewText(priorView)).length < 10) {
+    issues.push(`${label} source event.stance 必須是至少 10 字的事前可反駁立場`)
+    return null
+  }
+  return { date, evidenceFloor: date, linkedCallId, priorView }
 }
 
 function inspectReview({ review, contract, podcastDir, draft, issues }) {
@@ -526,10 +572,33 @@ function inspectReview({ review, contract, podcastDir, draft, issues }) {
       issues.push(`${label} 必須是 object`)
       continue
     }
-    if (!exactKeys(event, REVIEW_KEYS)) issues.push(`${label} 必須固定九欄：${REVIEW_KEYS.join(',')}`)
+    if (!exactKeys(event, REVIEW_KEYS)) issues.push(`${label} 必須固定十三欄：${REVIEW_KEYS.join(',')}`)
     if (event.event_id !== event.source_event_id) issues.push(`${label}.event_id 必須沿用 source_event_id，不得另取 slug`)
     if (!OUTCOMES.has(event.outcome)) issues.push(`${label}.outcome 不合法`)
     if (!REVIEW_STANCES.has(event.stance)) issues.push(`${label}.stance 不合法`)
+    const validViewpoints = []
+    for (const field of VIEWPOINT_FIELDS) {
+      const normalized = normalizedViewText(event[field])
+      if (Array.from(normalized).length < 12) {
+        issues.push(`${label}.${field} 必須是至少 12 字的可口播觀點，不接受欄名式空話`)
+      } else {
+        validViewpoints.push([field, event[field], normalized])
+        if (GENERIC_VIEWPOINT_PATTERNS.some((pattern) => pattern.test(normalized))) {
+          issues.push(`${label}.${field} 是製程式空話，必須填具體條件、結果、台股傳導或更新判斷`)
+        }
+      }
+    }
+    if (validViewpoints.length === VIEWPOINT_FIELDS.length
+      && new Set(validViewpoints.map(([, , normalized]) => normalized)).size !== VIEWPOINT_FIELDS.length) {
+      issues.push(`${label} 四個觀點欄不得拿同一句重複充數`)
+    }
+    const updatedView = normalizedViewText(event.updated_view)
+    const stancePrefix = normalizedViewText(event.stance)
+    if (REVIEW_STANCES.has(event.stance)
+      && !updatedView.startsWith(`${stancePrefix}：`)
+      && !updatedView.startsWith(`${stancePrefix}:`)) {
+      issues.push(`${label}.updated_view 必須以「${event.stance}：」直接開頭，不接受否定句或只在句中提到 stance`)
+    }
     const sourceIdentity = sourceEventIdentity(
       sourceEventsById.get(event.source_event_id),
       expectedSource,
@@ -556,11 +625,23 @@ function inspectReview({ review, contract, podcastDir, draft, issues }) {
       const expectedLinked = sourceIdentity.linkedCallId === null ? 'null' : sourceIdentity.linkedCallId
       issues.push(`${label}.linked_call_id 必須沿用 source event 的 ${expectedLinked}`)
     }
+    if (sourceIdentity && sourceIdentity.priorView !== null && event.prior_view !== sourceIdentity.priorView) {
+      issues.push(`${label}.prior_view 必須 exact carry source event.stance`)
+    }
     if (event.broadcast !== true) issues.push(`${label}.broadcast 必須是 true`)
     inspectSources(event.source, label, contract.registry.air_date, issues, {
       minAsOf: sourceIdentity?.evidenceFloor ?? null,
     })
-    if (typeof event.event_id === 'string') inspectMarker(draft, contract, 'review', event.event_id, issues)
+    if (typeof event.event_id === 'string') {
+      inspectMarker(
+        draft,
+        contract,
+        'review',
+        event.event_id,
+        issues,
+        Object.fromEntries(validViewpoints.map(([field, value]) => [field, value])),
+      )
+    }
   }
 }
 

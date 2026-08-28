@@ -267,9 +267,150 @@ function numericDateSpeechForms(iso) {
   return [iso, `${month}月${day}日`, `${month}月${day}號`, `${month}/${day}`]
 }
 
-// frozen late-start 若只把 gap 藏在 JSON/comment，聽眾還是會把市場敘事
-// 理解成「截至今天收盤」。這裡只讀第一段可見口播，要求：
-// 1) exact frozen price as-of；2) 明說不含 air date。fence/comment 都不算。
+function compactSpeechLines(speech) {
+  return speech.split('\n').map((line) => line.replace(/\s/gu, ''))
+}
+
+function speechHasMarketAsOf(speech, iso) {
+  const escapeRegex = (value) => value.replace(/[.*+?^${}()|[\]\\]/gu, '\\$&')
+  const lines = compactSpeechLines(speech)
+  return numericDateSpeechForms(iso).some((form) => {
+    const exact = escapeRegex(form)
+    const pattern = new RegExp(`(?:截至|資料到|數據到|行情到|盤勢到)${exact}|${exact}(?:收盤)?為止`, 'u')
+    return lines.some((line) => pattern.test(line))
+  })
+}
+
+function speechExcludesMarketDate(speech, iso, { includeToday = false } = {}) {
+  const escapeRegex = (value) => value.replace(/[.*+?^${}()|[\]\\]/gu, '\\$&')
+  const forms = [
+    ...numericDateSpeechForms(iso),
+    ...(includeToday ? ['今天', '本集播出日'] : []),
+  ]
+  const lines = compactSpeechLines(speech)
+  const marketContext = '(?:市場|盤勢|行情|數據|資料|快照|大盤|廣度)'
+  return forms.some((form) => {
+    const target = escapeRegex(form)
+    const exclusion = `(?:不含|不包括|未含|未包含|排除)${target}`
+    const pattern = new RegExp(`${marketContext}.{0,24}${exclusion}|${exclusion}.{0,24}${marketContext}`, 'u')
+    return lines.some((line) => pattern.test(line))
+  })
+}
+
+const AIR_DATE_BREADTH_CONTEXT = /(?:廣度|漲跌家數|(?:上漲|收紅|紅盤)(?:的)?(?:家數|檔數|比例|普通股|股票)|(?:普通股|股票).{0,4}(?:上漲|收紅))/u
+
+function lineHasPositiveDateForm(line, form) {
+  const escaped = form.replace(/[.*+?^${}()|[\]\\]/gu, '\\$&')
+  const withoutExcludedMentions = line.replace(
+    new RegExp(`(?:不含|不包括|未含|未包含|排除)[^。！？；，,]{0,4}${escaped}`, 'gu'),
+    '',
+  )
+  return withoutExcludedMentions.includes(form)
+}
+
+function airDateBreadthMentionLines(speech, airDate) {
+  const exactForms = numericDateSpeechForms(airDate)
+  const temporalForms = [...exactForms, '今天', '本集播出日']
+  return compactSpeechLines(speech).filter((line) => (
+    AIR_DATE_BREADTH_CONTEXT.test(line)
+      && temporalForms.some((form) => lineHasPositiveDateForm(line, form))
+  ))
+}
+
+function airDateBreadthClaimLines(speech, airDate) {
+  const exactForms = numericDateSpeechForms(airDate)
+  return airDateBreadthMentionLines(speech, airDate).filter((line) => (
+    line.includes('收盤') && exactForms.some((form) => line.includes(form))
+  ))
+}
+
+function firstSegmentUsesAirDateBreadth(contract, episodeDir) {
+  const speech = firstSegmentVisibleText(contract, episodeDir)
+  return speech !== null
+    && airDateBreadthMentionLines(speech, contract.registry.air_date).length > 0
+}
+
+function breadthSpeechForms(percent) {
+  const roundedWhole = Math.round(percent)
+  const digits = '零一二三四五六七八九'
+  const tens = Math.floor(roundedWhole / 10)
+  const ones = roundedWhole % 10
+  const colloquial = tens > 0 && tens < 10
+    ? `${digits[tens]}成${ones === 0 ? '' : digits[ones]}`
+    : null
+  return [
+    `${percent.toFixed(1)}%`,
+    `${roundedWhole}%`,
+    colloquial,
+  ].filter(Boolean)
+}
+
+function inspectAirDateRecordingPack(contract, episodeDir, claimLines) {
+  const rel = 'recording-market-pack.json'
+  const file = path.join(episodeDir, rel)
+  if (!fs.existsSync(file)) {
+    return [`draft.md 第一段採 air-date 市場資料時必須有 ${rel} 並通過 market-pack checker`]
+  }
+  let pack
+  try {
+    pack = JSON.parse(fs.readFileSync(file, 'utf8'))
+  } catch (error) {
+    return [`${rel} JSON 解析失敗：${error.message}`]
+  }
+  const airDate = contract.registry.air_date
+  const issues = []
+  if (pack.episode !== contract.episode) {
+    issues.push(`${rel}.episode 必須是 ${contract.episode}，不可跨集借 pack`)
+  }
+  if (pack.as_of !== airDate) issues.push(`${rel}.as_of 必須是 air date ${airDate}`)
+  if (pack.extensions?.recording_freshness?.price_as_of !== airDate) {
+    issues.push(`${rel}.extensions.recording_freshness.price_as_of 必須是 air date ${airDate}`)
+  }
+  const rows = Array.isArray(pack.rows)
+    ? pack.rows.filter((row) => row?.date === airDate && ['twse', 'tpex'].includes(row?.market))
+    : []
+  const markets = [...new Set(rows.map((row) => row.market))].sort()
+  if (JSON.stringify(markets) !== JSON.stringify(['tpex', 'twse'])) {
+    issues.push(`${rel} 必須有 ${airDate} 的 TWSE＋TPEx breadth rows`)
+    return issues
+  }
+  const advancing = rows.reduce((sum, row) => sum + Number(row.breadth?.advancing ?? NaN), 0)
+  const universe = rows.reduce((sum, row) => sum + Number(row.breadth?.universe_count ?? NaN), 0)
+  if (!Number.isInteger(advancing) || !Number.isInteger(universe) || advancing < 0 || universe <= 0 || advancing > universe) {
+    issues.push(`${rel} 的 air-date breadth 不是可重算整數`)
+    return issues
+  }
+  const percent = (advancing / universe) * 100
+  const forms = breadthSpeechForms(percent)
+  const compact = claimLines.join('\n').normalize('NFKC').replace(/\s/gu, '')
+  if (!forms.some((form) => compact.includes(form.normalize('NFKC')))) {
+    issues.push(`draft.md 第一段同一句 air-date 廣度必須對上 ${advancing}/${universe}=${percent.toFixed(1)}%（可口播「${forms.at(-1)}」）`)
+  }
+  return issues
+}
+
+function inspectAirDateBreadthScope(speech, airDate, frozenDate) {
+  const lines = compactSpeechLines(speech)
+  const airForms = numericDateSpeechForms(airDate)
+  const frozenForms = numericDateSpeechForms(frozenDate)
+  const claimLines = airDateBreadthClaimLines(speech, airDate)
+  const explicitOptIn = claimLines.length > 0
+  const frozenScope = lines.some((line) => (
+    /(?:產業|族群|籃子).{0,16}(?:截至|算到|仍到|仍算到)/u.test(line)
+      && frozenForms.some((form) => line.includes(form))
+  ))
+  const broadClaim = lines.some((line) => (
+    /(?:(?:全部|所有|整集|本集|這段|整段).{0,12}(?:市場|行情|盤勢|資料|快照)|(?:市場資料|市場快照|整體市場|盤勢|行情)).{0,12}(?:截至|更新到|到)/u.test(line)
+      && airForms.some((form) => line.includes(form))
+  ))
+  return { explicitOptIn, frozenScope, broadClaim, claimLines }
+}
+
+// late-start 候選底永遠保留 frozen provenance；公開第一段可走兩條互斥投影：
+// 1) 沒補當日資料：exact frozen price as-of＋明說不含 air date。
+// 2) 收盤後只後補市場快照：第一段 exact 說 air date，且 recording-market-pack
+//    必須同日並另跑 full checker。這不會把 late-start 倒填成 preclose，也不會
+//    恢復已失去的候選事前性。
 function inspectLateStartVisibleAsOf(contract, episodeDir) {
   if (contract.episode < 50) return []
   const intakeFile = path.join(episodeDir, 'editorial-intake.late-start.json')
@@ -289,27 +430,33 @@ function inspectLateStartVisibleAsOf(contract, episodeDir) {
   if (!/^\d{4}-\d{2}-\d{2}$/u.test(priceAsOf)) return []
   const speech = firstSegmentVisibleText(contract, episodeDir)
   if (speech === null) return [] // heading/file gate 會回報。
+  const airDateBreadth = firstSegmentUsesAirDateBreadth(contract, episodeDir)
+  const excludesAirDate = speechExcludesMarketDate(speech, airDate, { includeToday: true })
+  if (airDateBreadth) {
+    const issues = []
+    const scope = inspectAirDateBreadthScope(speech, airDate, priceAsOf)
+    if (!scope.explicitOptIn) {
+      issues.push(`draft.md 第一段使用 air-date 廣度時，必須可見明說 ${airDate} 收盤的廣度`)
+    }
+    if (!scope.frozenScope) {
+      issues.push(`draft.md 第一段使用 air-date 廣度時，必須明說產業／族群籃子仍截至 frozen ${priceAsOf}`)
+    }
+    if (scope.broadClaim) {
+      issues.push(`draft.md 不得把 breadth-only 後補擴張成全部市場資料截至 ${airDate}`)
+    }
+    issues.push(...inspectAirDateRecordingPack(contract, episodeDir, scope.claimLines))
+    if (excludesAirDate) {
+      issues.push(`draft.md 第一段不可同時使用 ${airDate} 廣度又宣稱市場資料排除 ${airDate}`)
+    }
+    return issues
+  }
   const issues = []
-  const compactSpeechLines = speech.split('\n').map((line) => line.replace(/\s/gu, ''))
-  const escapeRegex = (value) => value.replace(/[.*+?^${}()|[\]\\]/gu, '\\$&')
   const asOfForms = numericDateSpeechForms(priceAsOf)
-  const hasMarketAsOf = asOfForms.some((form) => {
-    const exact = escapeRegex(form)
-    const pattern = new RegExp(`(?:截至|資料到|數據到|行情到|盤勢到)${exact}|${exact}(?:收盤)?為止`, 'u')
-    return compactSpeechLines.some((line) => pattern.test(line))
-  })
+  const hasMarketAsOf = speechHasMarketAsOf(speech, priceAsOf)
   if (!hasMarketAsOf) {
     issues.push(`draft.md 第一段必須可見口播 frozen market exact as-of ${priceAsOf}（可用 ${asOfForms[1]}）`)
   }
-  const airDateForms = [...numericDateSpeechForms(airDate), '今天', '本集播出日']
-  const marketContext = '(?:市場|盤勢|行情|數據|資料|快照|大盤)'
-  const excluded = airDateForms.some((form) => {
-    const target = escapeRegex(form)
-    const exclusion = `(?:不含|不包括|未含|未包含|排除)${target}`
-    const pattern = new RegExp(`${marketContext}.{0,24}${exclusion}|${exclusion}.{0,24}${marketContext}`, 'u')
-    return compactSpeechLines.some((line) => pattern.test(line))
-  })
-  if (!excluded) {
+  if (!excludesAirDate) {
     issues.push(`draft.md 第一段必須可見明說市場快照不含 air date ${airDate}（例：不含今天）`)
   }
   return issues
@@ -451,8 +598,16 @@ function commandsForAuthoring({ contract, episodeDir, podcastDir }) {
               : []),
           ]
         : []
+  const airDateMarketCommands = lateStart && firstSegmentUsesAirDateBreadth(contract, episodeDir)
+    ? [[
+        tool('check-market-pack.mjs'),
+        '--pack', path.join(episodeDir, 'recording-market-pack.json'),
+        '--profile', 'recording',
+      ]]
+    : []
   return [
     ...intakeCommands,
+    ...airDateMarketCommands,
     [tool('lint-deliverable.mjs'), path.join(episodeDir, 'draft.md')],
     ...(contract.episode >= 50 && contract.slotType === 'fri'
       ? [[tool('check-friday-events.mjs'), contract.episodeArg]]

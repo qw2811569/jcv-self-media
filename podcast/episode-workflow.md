@@ -54,7 +54,9 @@
 
 原則不是「永遠不用今天資料」，而是今天資料只有在會改變結論時才有資格拖動稿件。
 
-若開工時已錯過收盤前窗，不回填假 preclose。播出日 15:01 後改用 `editorial-intake.late-start.json`：它以錄音優先，不等當日 T86 或尚未同步的兩市收盤表；市場快照取本週最新已完整交易日，並固定明列「無 preclose→postclose 差分」、「選擇時點帶後見性」與 `air_date_market_session_intentionally_excluded`。稿件第一段必須可見口播快照的 exact as-of，並明說不含 air date；不能只把缺口藏在 JSON 或 comment。標準 preclose＋postclose 與 late-start 互斥，不得混用或用人工 waiver 洗成同一種 provenance；當日完整 pack 留給 release lane 後補。
+若開工時已錯過收盤前窗，不回填假 preclose。播出日 15:01 後改用 `editorial-intake.late-start.json`：候選底、產業籃子與事前主張仍取 air date 之前、本週最新已完整交易日，並固定明列「無 preclose→postclose 差分」、「選擇時點帶後見性」與 `air_date_market_session_intentionally_excluded`。標準 preclose＋postclose 與 late-start 互斥，不得混用或用人工 waiver 洗成同一種 provenance。
+
+當日收盤資料不是整包禁用。若 `recording-market-pack.json` 已通過 recording profile，第一段可只把大盤廣度更新到 air date 收盤；口播在同一句講 air-date 收盤與廣度比例，另交代產業／族群籃子仍停在哪個 frozen 日期，不講內部查詢流程。沒有 opt-in 時仍說 frozen exact as-of 與不含 air date；有 opt-in 時，pack 缺失、日期／集數不符、廣度比例不符或把口徑擴張成「所有市場資料到今天」都直接 BLOCKED。
 
 目前 15:01 LaunchAgent 只跑 `run-slot` 的 recording／release producer，不會偷建 editorial intake。preclose／late-start 先用明示集數 foreground 跑過真實單集；確認沒有把 `DRAFT READY` 拖晚後，才能再把 T−1 preclose 接入 timer。
 

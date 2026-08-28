@@ -1,5 +1,5 @@
 {
-  "schema_version": "friday-event-review/v1",
+  "schema_version": "friday-event-review/v2",
   "episode": "ep50",
   "air_date": "2026-08-28",
   "status": "recording_ready",
@@ -16,6 +16,10 @@
       "stance": "維持",
       "linked_call_id": null,
       "date": "2026-08-27",
+      "prior_view": "上週我看兩個問題：下一季營收指引有沒有續增，毛利率能不能守住。",
+      "observed_result": "現在兩關都過。毛利率守在七成五附近，下一季營收指引續增，資料中心營收比去年多一倍以上。",
+      "taiwan_market_implication": "因此這個價差不能只讀成輝達投票，還有高力自己的獲利，跟健策提早反映的時點。",
+      "updated_view": "維持：AI 需求還在，但排序要再加一關，看公司的營運有沒有一起跟上。",
       "source": [
         {
           "kind": "official",
@@ -28,6 +32,18 @@
           "title": "Nvidia forecasts quarterly revenue above estimates",
           "url": "https://www.reuters.com/business/media-telecom/nvidia-forecasts-quarterly-revenue-above-estimates-2026-08-26/",
           "as_of": "2026-08-27"
+        },
+        {
+          "kind": "official",
+          "title": "TWSE 2026-08-28 daily trading data",
+          "url": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?date=20260828&type=ALLBUT0999&response=json",
+          "as_of": "2026-08-28"
+        },
+        {
+          "kind": "secondary",
+          "title": "高力 2026 年 7 月自結獲利",
+          "url": "https://www.moneydj.com/KMDJ/news/newsviewer.aspx?a=bd98b127-b0dd-43f4-8565-9a96325f683d",
+          "as_of": "2026-08-28"
         }
       ],
       "checkpoint": "2026-09-03",
@@ -40,11 +56,15 @@
       "stance": "修正",
       "linked_call_id": null,
       "date": "2026-08-26",
+      "prior_view": "上週的條件是，通膨沒下來，緊縮壓力就留著。",
+      "observed_result": "七月 PCE 年增百分之三點七；第二季經濟成長標題只有百分之一點五，但更貼近民間內需的數字，反而上修到百分之四點二。",
+      "taiwan_market_implication": "台股高本益電子還得靠獲利消化估值，不能只等降息把本益比往上抬。",
+      "updated_view": "修正：九月 FOMC 前，先把長債壓力當成估值上限。",
       "source": [
         {
           "kind": "official",
-          "title": "GDP Second Estimate and Corporate Profits, 2nd Quarter 2026",
-          "url": "https://www.bea.gov/news/2026/gdp-second-estimate-and-corporate-profits-2nd-quarter-2026",
+          "title": "Personal Income and Outlays, July 2026",
+          "url": "https://www.bea.gov/news/2026/personal-income-and-outlays-july-2026",
           "as_of": "2026-08-26"
         },
         {
@@ -60,10 +80,14 @@
     {
       "event_id": "jackson-hole-2026-preview",
       "source_event_id": "jackson-hole-2026-preview",
-      "outcome": "延後",
+      "outcome": "兌現",
       "stance": "待公布",
       "linked_call_id": null,
       "date": "2026-08-27",
+      "prior_view": "上週公開卡的條件是：官員仍把通膨放前面，利率轉鬆就不成立。",
+      "observed_result": "年會如期進行，真正會動價格的是聯準會主席 Warsh 的主題演說，台北時間在今天晚上十點登場。",
+      "taiwan_market_implication": "今年主題是支付創新，對台股定價權重低。",
+      "updated_view": "待公布：今晚十點先看利率訊號，明天再核對長債反應。",
       "source": [
         {
           "kind": "official",
@@ -73,8 +97,8 @@
         },
         {
           "kind": "news",
-          "title": "Will Warsh's Jackson Hole speech be a course correction or detour?",
-          "url": "https://kelo.com/2026/08/28/will-warshs-jackson-hole-speech-be-a-course-correction-or-detour/",
+          "title": "Warsh faces Jackson Hole scrutiny over interest-rate path",
+          "url": "https://apnews.com/article/a8661a4be7fcf3076891382cf9df1a5e",
           "as_of": "2026-08-28"
         }
       ],
@@ -88,6 +112,10 @@
       "stance": "修正",
       "linked_call_id": null,
       "date": "2026-08-27",
+      "prior_view": "上週的原則是，先把五到六點的配息缺口還回去，再判斷大盤。",
+      "observed_result": "大聯大、川湖禮拜四除息，台光電禮拜五除息，三個日期都兌現；國泰期貨的事前模型合計大約扣六點二。",
+      "taiwan_market_implication": "六點只能校正指數，改不了兩市上漲家數。",
+      "updated_view": "修正：點數上緣改成六點二，先還原再判盤的原則維持。",
       "source": [
         {
           "kind": "official",

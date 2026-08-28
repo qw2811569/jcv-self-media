@@ -7,6 +7,7 @@ import test from 'node:test'
 
 const GATE = path.join(import.meta.dirname, 'check-recording-ready.mjs')
 const TYPE_SOURCE = path.join(import.meta.dirname, 'episode-types.json')
+const AIR_DATE_BREADTH_COPY = '2026年8月28日收盤，上市與櫃買指數都在漲，上漲的普通股只有三成六。產業籃子仍算到8月27日。'
 
 function writeJson(file, value) {
   fs.mkdirSync(path.dirname(file), { recursive: true })
@@ -77,7 +78,12 @@ function makeFixture(slotType, episodeOverride = null) {
   writeJson(path.join(episodeDir, 'recording-market-pack.json'), {
     schema_version: 'market-pack/v1',
     episode,
+    as_of: airDate,
     fetched_at: `${airDate} 16:00:00`,
+    rows: [
+      { date: airDate, market: 'twse', breadth: { advancing: 361, universe_count: 1081 } },
+      { date: airDate, market: 'tpex', breadth: { advancing: 350, universe_count: 887 } },
+    ],
     extensions: {
       recording_freshness: {
         price_as_of: airDate,
@@ -266,6 +272,157 @@ test('frozen as-of 日期只在 URL 或與市場無關句，不得假 READY', (t
   assert.equal(child.status, 1, child.stderr || child.stdout)
   assert.match(child.stdout, /frozen market exact as-of 2026-08-27/u)
   assert.match(child.stdout, /市場快照不含 air date 2026-08-28/u)
+})
+
+test('late-start 可用已驗 air-date recording pack 後補第一段當日市場廣度', (t) => {
+  const fixture = makeFixture('fri')
+  cleanup(t, fixture.root)
+  const file = path.join(fixture.episodeDir, 'draft.md')
+  const draft = fs.readFileSync(file, 'utf8').replace(
+    '這份盤勢截至 8月27日，不含今天這個播出日。',
+    AIR_DATE_BREADTH_COPY,
+  )
+  fs.writeFileSync(file, draft)
+  const child = runGate(fixture)
+  assert.equal(child.status, 0, child.stderr || child.stdout)
+  assert.match(child.stdout, /^READY EP101 slot=fri/m)
+})
+
+test('air-date 市場口播缺 pack、pack 日期錯或 checker 紅都必須 BLOCKED', (t) => {
+  const mutations = [
+    ['missing', (fixture) => fs.unlinkSync(path.join(fixture.episodeDir, 'recording-market-pack.json')), /必須有 recording-market-pack\.json/u],
+    ['stale', (fixture) => {
+      const file = path.join(fixture.episodeDir, 'recording-market-pack.json')
+      const pack = JSON.parse(fs.readFileSync(file, 'utf8'))
+      pack.as_of = '2026-08-27'
+      pack.extensions.recording_freshness.price_as_of = '2026-08-27'
+      writeJson(file, pack)
+    }, /recording-market-pack\.json\.as_of 必須是 air date 2026-08-28/u],
+    ['wrong-episode', (fixture) => {
+      const file = path.join(fixture.episodeDir, 'recording-market-pack.json')
+      const pack = JSON.parse(fs.readFileSync(file, 'utf8'))
+      pack.episode = 999
+      writeJson(file, pack)
+    }, /recording-market-pack\.json\.episode 必須是 101/u],
+    ['wrong-breadth-with-decoy', (fixture) => {
+      const file = path.join(fixture.episodeDir, 'draft.md')
+      fs.writeFileSync(file, fs.readFileSync(file, 'utf8').replace(
+        AIR_DATE_BREADTH_COPY,
+        `前一次測試是三成六。\n${AIR_DATE_BREADTH_COPY.replace('三成六', '九成九')}`,
+      ))
+    }, /同一句 air-date 廣度必須對上 711\/1968=36\.1%/u],
+    ['checker-red', (fixture) => writeTool(
+      path.join(fixture.root, 'tools', 'check-market-pack.mjs'),
+      "console.log('FAIL breadth reconciliation')\nprocess.exit(1)\n",
+    ), /check-market-pack\.mjs 未通過/u],
+  ]
+  for (const [label, mutate, expected] of mutations) {
+    const fixture = makeFixture('fri')
+    cleanup(t, fixture.root)
+    const file = path.join(fixture.episodeDir, 'draft.md')
+    fs.writeFileSync(file, fs.readFileSync(file, 'utf8').replace(
+      '這份盤勢截至 8月27日，不含今天這個播出日。',
+      AIR_DATE_BREADTH_COPY,
+    ))
+    mutate(fixture)
+    const child = runGate(fixture)
+    assert.equal(child.status, 1, label)
+    assert.match(child.stdout, expected, label)
+  }
+})
+
+test('第一段不可同時說 air-date 市場已納入又排除今天', (t) => {
+  const fixture = makeFixture('fri')
+  cleanup(t, fixture.root)
+  const file = path.join(fixture.episodeDir, 'draft.md')
+  fs.writeFileSync(file, fs.readFileSync(file, 'utf8').replace(
+    '這份盤勢截至 8月27日，不含今天這個播出日。',
+    `${AIR_DATE_BREADTH_COPY} 但市場資料不含今天。`,
+  ))
+  const child = runGate(fixture)
+  assert.equal(child.status, 1, child.stderr || child.stdout)
+  assert.match(child.stdout, /不可同時使用 2026-08-28 廣度又宣稱市場資料排除 2026-08-28/u)
+})
+
+test('未採 air-date 廣度時，recording pack 缺失或損壞不得污染 READY', (t) => {
+  const mutations = [
+    (fixture) => fs.unlinkSync(path.join(fixture.episodeDir, 'recording-market-pack.json')),
+    (fixture) => fs.writeFileSync(path.join(fixture.episodeDir, 'recording-market-pack.json'), '{broken\n'),
+  ]
+  for (const mutate of mutations) {
+    const fixture = makeFixture('fri')
+    cleanup(t, fixture.root)
+    mutate(fixture)
+    const child = runGate(fixture)
+    assert.equal(child.status, 0, child.stderr || child.stdout)
+    assert.match(child.stdout, /^READY EP101 slot=fri/m)
+  }
+})
+
+test('frozen 廣度明說不含今天時，不得誤觸損壞的 air-date pack', (t) => {
+  const fixture = makeFixture('fri')
+  cleanup(t, fixture.root)
+  fs.writeFileSync(path.join(fixture.episodeDir, 'recording-market-pack.json'), '{broken\n')
+  const file = path.join(fixture.episodeDir, 'draft.md')
+  fs.writeFileSync(file, fs.readFileSync(file, 'utf8').replace(
+    '這份盤勢截至 8月27日，不含今天這個播出日。',
+    '市場廣度截至 8月27日，不含今天這個播出日。',
+  ))
+  const child = runGate(fixture)
+  assert.equal(child.status, 0, child.stderr || child.stdout)
+  assert.match(child.stdout, /^READY EP101 slot=fri/m)
+})
+
+test('無關的事件個股日期不得誤觸 air-date breadth pack', (t) => {
+  const fixture = makeFixture('fri')
+  cleanup(t, fixture.root)
+  fs.writeFileSync(path.join(fixture.episodeDir, 'recording-market-pack.json'), '{broken\n')
+  const file = path.join(fixture.episodeDir, 'draft.md')
+  fs.writeFileSync(file, fs.readFileSync(file, 'utf8').replace(
+    '這份盤勢截至 8月27日，不含今天這個播出日。',
+    '這份盤勢截至 8月27日，不含今天這個播出日。第二段事件個股價格截至 8月28日。',
+  ))
+  const child = runGate(fixture)
+  assert.equal(child.status, 0, child.stderr || child.stdout)
+  assert.match(child.stdout, /^READY EP101 slot=fri/m)
+})
+
+test('提到今天廣度卻沒明講 breadth-only opt-in 與 frozen 產業窗必須 BLOCKED', (t) => {
+  for (const currentBreadth of [
+    '今天兩市上漲家數只剩三成六。',
+    '今天兩市收紅的股票只剩三成六。',
+  ]) {
+    const fixture = makeFixture('fri')
+    cleanup(t, fixture.root)
+    const file = path.join(fixture.episodeDir, 'draft.md')
+    fs.writeFileSync(file, fs.readFileSync(file, 'utf8').replace(
+      '這份盤勢截至 8月27日，不含今天這個播出日。',
+      `這份盤勢截至 8月27日，不含今天。${currentBreadth}`,
+    ))
+    const child = runGate(fixture)
+    assert.equal(child.status, 1, `${currentBreadth}\n${child.stderr || child.stdout}`)
+    assert.match(child.stdout, /必須可見明說 2026-08-28 收盤的廣度/u)
+    assert.match(child.stdout, /產業／族群籃子仍截至 frozen 2026-08-27/u)
+  }
+})
+
+test('不得把 breadth-only 後補擴張成整段或本集市場資料都到 air date', (t) => {
+  for (const broadCopy of [
+    '所有市場資料截至 8月28日收盤，兩市上漲家數約三成六。',
+    '本集市場資料截至 8月28日收盤，兩市上漲家數約三成六。產業籃子仍算到8月27日。',
+    '這段市場快照更新到 8月28日收盤，兩市上漲家數約三成六。產業籃子仍算到8月27日。',
+  ]) {
+    const fixture = makeFixture('fri')
+    cleanup(t, fixture.root)
+    const file = path.join(fixture.episodeDir, 'draft.md')
+    fs.writeFileSync(file, fs.readFileSync(file, 'utf8').replace(
+      '這份盤勢截至 8月27日，不含今天這個播出日。',
+      broadCopy,
+    ))
+    const child = runGate(fixture)
+    assert.equal(child.status, 1, child.stderr || child.stdout)
+    assert.match(child.stdout, /不得把 breadth-only 後補擴張成全部市場資料/u)
+  }
 })
 
 test('EP50+ 缺 preclose 與 late-start 候選底必須 BLOCKED', (t) => {

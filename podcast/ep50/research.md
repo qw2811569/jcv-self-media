@@ -2,7 +2,7 @@
 
 ## 1. 範圍、口徑與先講清楚的缺口
 
-- EP50 播出日為 2026-08-28(Fri)。為了不再讓第一段拖累整集，本集大盤與族群快照凍結在 2026-08-27(Thu)，明確不含 2026-08-28(Fri)。來源：`editorial-intake.late-start.json`、`editorial-intake-sources/late-start/market-pack.late-start.json`、`sector-board.late-start.json`。
+- EP50 播出日為 2026-08-28(Fri)。資料採分層口徑：`recording-market-pack.json` 只把第一段大盤廣度更新到 2026-08-28(Fri) 收盤；正式開獎與事件驗收的個股期末價也到同日；ABF、伺服器組裝與銅箔基板三個籃子的相對報酬仍凍結在 2026-08-27(Thu)。後補大盤 context 不回填成盤前候選底，也不證明 ABF 在星期五續強。來源：`editorial-intake.late-start.json`、`editorial-intake-sources/late-start/sector-board.late-start.json`、`recording-market-pack.json`、`verdicts.computed.json` 與 TWSE 當日行情。
 - 研究是在 2026-08-28(Fri) 收盤後啟動，沒有收盤前候選底，也沒有 preclose 到 postclose delta。稿內不得聲稱主線在收盤前選定。
 - EP48 七檔母體的公開發布證明缺席。能確認的是 frozen card bytes、issuance contract 與機械開獎，口播應說「EP48 卡上凍結的七檔」，不能說「上集口頭公開講過七檔」。來源：`scoring-population.json`。
 - 個股報酬是除權息還原總報酬，扣同窗 TAIEX 發行量加權股價報酬指數；觀察窗為 2026-08-21(Fri) 至 2026-08-28(Fri)。這是研究 call 成績，不是主持人持倉損益。
@@ -27,23 +27,27 @@
 
 ### 3.1 輝達 FY27 Q2：兌現，維持
 
-EP48 沒猜財報數字，事前只看下一季指引與毛利率能否守住。結果營收 962 億美元、資料中心 890 億美元，分別年增 106% 與 117%；本季毛利率 75%，下一季營收指引約 1,080 億美元、毛利率約 74%。需求與毛利兩個問題都給了正面答案，但這只證明 AI 建置需求，不能證明每家台廠都有訂單。下一個 checkpoint 是台北時間 2026-09-03(Thu) 清晨的 Broadcom 財報，續驗需求能否從 GPU 外溢到 ASIC 與 networking。[NVIDIA 官方結果](https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-second-quarter-fiscal-2027)、[Reuters 第二源](https://www.reuters.com/business/media-telecom/nvidia-forecasts-quarterly-revenue-above-estimates-2026-08-26/)。
+EP48 沒猜財報數字，事前只看下一季指引與毛利率能否守住。結果營收 962 億美元、資料中心 890 億美元，分別年增 106% 與 117%；本季毛利率 75%，下一季營收指引約 1,080 億美元、毛利率約 74%。需求與毛利兩個問題都給了正面答案，也讓 EP48 提到的 ADI 資料中心需求與 NVIDIA GPU 端互相印證：AI 基建需求不是單一公司自己唱。台股端仍要用個別營收與相對報酬驗證，下一個 checkpoint 是台北時間 2026-09-03(Thu) 清晨的 Broadcom 財報，續驗需求能否從 GPU 外溢到 ASIC 與 networking。[NVIDIA 官方結果](https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-second-quarter-fiscal-2027)、[Reuters 第二源](https://www.reuters.com/business/media-telecom/nvidia-forecasts-quarterly-revenue-above-estimates-2026-08-26/)。
+
+EP48 公開卡另留一題：「法說後再看健策與高力，哪一檔的價格先跟數字對上。」以 2026-08-26(Wed) 法說前收盤為基準，到 2026-08-28(Fri) 收盤，高力約漲 5.9%，健策約漲 1.0%；法說後第一個交易日則是高力 +9.6%、健策 −1.4%，價格投票先選高力。但高力同在 2026-08-26(Wed) 盤後公告七月自結獲利成長，這輪市場獎勵的是「NVIDIA 需求＋公司獲利」兩個訊號疊加，不是只買一則 NVIDIA 標題。健策在財報前一天已先漲停，代表部分期待提早反映。正式行情由 TWSE 端點逐日確認回傳日期與目標日一致，並以當日行情頁與新聞交叉。[TWSE 2026-08-26 行情](https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?date=20260826&type=ALLBUT0999&response=json)、[TWSE 2026-08-27 行情](https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?date=20260827&type=ALLBUT0999&response=json)、[TWSE 2026-08-28 行情](https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?date=20260828&type=ALLBUT0999&response=json)、[高力 7 月自結](https://www.moneydj.com/KMDJ/news/newsviewer.aspx?a=bd98b127-b0dd-43f4-8565-9a96325f683d)、[輝達財報後台股散熱反應](https://tw.stock.yahoo.com/news/%E8%BC%9D%E9%81%94%E8%B2%A1%E5%A0%B1%E4%BA%AE%E7%9C%BC-%E5%9B%9B%E6%97%8F%E7%BE%A4%E6%B2%BE%E5%85%89-222911700.html)。
 
 ### 3.2 美國七月 PCE 與第二季 GDP 二估：事件兌現，立場修正
 
-EP48 的話是「通膨沒下來，可能需要緊縮」的條件句，沒有給漲跌方向，所以不能事後包成命中。七月 PCE 月增 0.2%、年增 3.7%，核心年增 3.3%；第二季 GDP 二估維持年化 1.5%，但更貼近民間內需的私人國內最終銷售年化增速從 3.9% 上修到 4.2%，PCE 價格與核心 PCE 的季增年率也都往上修。結論不是「GDP 低所以聯準會轉鴿」，而是標題成長偏弱、民間需求仍強、通膨仍黏，長債壓力沒有被解除。下一個 checkpoint 是 2026-09-16(Wed) FOMC。[BEA PCE](https://www.bea.gov/news/2026/personal-income-and-outlays-july-2026)、[BEA GDP 二估](https://www.bea.gov/news/2026/gdp-second-estimate-and-corporate-profits-2nd-quarter-2026)、[Reuters 第二源](https://www.reuters.com/business/us-inflation-remains-sticky-july-2nd-quarter-gdp-unrevised-15-2026-08-26/)。
+EP48 的條件是「通膨沒下來，緊縮壓力就留著」。七月 PCE 月增 0.2%、年增 3.7%，核心年增 3.3%；第二季 GDP 二估維持年化 1.5%，但更貼近民間內需的私人國內最終銷售年化增速從 3.9% 上修到 4.2%，PCE 價格與核心 PCE 的季增年率也都往上修。標題成長偏弱、民間需求仍強、通膨仍黏，長債壓力沒有被解除。台股含意是：只靠降息想像擴張本益比的高估值股票，仍要靠獲利兌現消化估值；下一個 checkpoint 是 2026-09-16(Wed) FOMC。[BEA PCE](https://www.bea.gov/news/2026/personal-income-and-outlays-july-2026)、[BEA GDP 二估](https://www.bea.gov/news/2026/gdp-second-estimate-and-corporate-profits-2nd-quarter-2026)、[Reuters 第二源](https://www.reuters.com/business/us-inflation-remains-sticky-july-2nd-quarter-gdp-unrevised-15-2026-08-26/)。
 
-### 3.3 傑克森霍爾：延後，待公布
+### 3.3 傑克森霍爾：如期進行，待今晚開獎
 
-年會從 2026-08-27(Thu) 到 2026-08-29(Sat)，本集錄音時尚未結束。官方主題是金融創新對支付與政策的影響；不能在主席重點談話與完整議程走完前硬判多空。正式 checkpoint 留到 2026-08-29(Sat)。[Kansas City Fed 官方](https://www.kansascityfed.org/research/jackson-hole-economic-symposium/2026/)、[Reuters 轉載第二源](https://kelo.com/2026/08/28/will-warshs-jackson-hole-speech-be-a-course-correction-or-detour/)。
+EP48 公開卡原先的條件是：官員若仍把通膨擺前面，利率轉鬆就不成立。年會從 2026-08-27(Thu) 到 2026-08-29(Sat)，但對市場最有定價價值的是聯準會主席 Warsh 在台北時間 2026-08-28(Fri) 22:00 的 keynote。對台股真正有用的 checkpoint 不是支付創新的會議主題，而是 Warsh 有沒有改變通膨與利率路徑：仍把通膨放前面，PCE 留下的長債壓力延續；若立場明確轉鴿並帶動長債殖利率回落，才構成高本益電子的估值催化。正式 checkpoint 改鎖這場 keynote，不等整個年會結束。[Kansas City Fed 官方議程](https://www.kansascityfed.org/research/jackson-hole-economic-symposium/2026/)、[AP 會前焦點](https://apnews.com/article/a8661a4be7fcf3076891382cf9df1a5e)。
 
 ### 3.4 除息扣點校正：事件兌現，精確點數立場修正
 
-大聯大、川湖於 2026-08-27(Thu) 除息，台光電於 2026-08-28(Fri) 除息，日期與「先還原再判盤」的原則成立。國泰期貨事前逐檔估算的扣點分別為 1.95、1.49、2.74 點，合計 6.18 點；EP48 講的五到六點抓到量級，但上緣略低，所以判「兌現＋修正」，不包裝成精準命中。台光電在除息日完成填息，並不改變指數仍須先還原除息缺口再判強弱的原則。[TWSE 除權除息預告表](https://www.twse.com.tw/rwd/zh/exRight/TWT48U?response=json)、[國泰期貨除息影響點數](https://www.cathayfut.com.tw/include/ShowPDF.ashx?fid=QV9odHRwOi8vMTAuOTMuMTk1Ljg2L3VwbG9hZC9GUlIvcmVzZWFyY2hSZXBvcnQvNmI4ZTZlNzc1MDAwMDAwMGE0MjY5NTkwZDU4N2E3M2EucGRm)、[經濟日報台光電填息](https://money.udn.com/money/story/5710/9719393)。
+大聯大、川湖於 2026-08-27(Thu) 除息，台光電於 2026-08-28(Fri) 除息，日期與「先還原再判盤」的原則成立。國泰期貨事前逐檔估算的扣點分別為 1.95、1.49、2.74 點，合計 6.18 點；EP48 講的五到六點抓到量級，但上緣略低，所以判「兌現＋修正」。台光電在除息日完成填息，並不改變指數仍須先還原除息缺口再判強弱的原則。2026-08-28(Fri) 上市與櫃買指數都上漲，兩市普通股卻只有 711／1,968 檔上漲；6.18 點只能校正指數，不能解釋這個廣度落差。[TWSE 除權除息預告表](https://www.twse.com.tw/rwd/zh/exRight/TWT48U?response=json)、[國泰期貨除息影響點數](https://www.cathayfut.com.tw/include/ShowPDF.ashx?fid=QV9odHRwOi8vMTAuOTMuMTk1Ljg2L3VwbG9hZC9GUlIvcmVzZWFyY2hSZXBvcnQvNmI4ZTZlNzc1MDAwMDAwMGE0MjY5NTkwZDU4N2E3M2EucGRm)、[經濟日報台光電填息](https://money.udn.com/money/story/5710/9719393)、`recording-market-pack.json`。
+
+四件事合在一起的節目觀點：AI 基建需求延續，但降息帶來的估值順風尚未出現，總體與產業形成拉扯；除息也無法解釋廣度收縮。因此本集不喊整包 AI，只追相對報酬與營運證據同時靠前的 ABF 載板。
 
 ## 4. 本集市場答案：廣度縮回去，只留一條窄主線
 
-2026-08-26(Wed) 兩市普通股共有 1,397 檔上漲，約七成一；2026-08-27(Thu) 降為 927 檔，不到一半。後一天成交反而放大，代表指數仍紅但廣度已收縮，不能沿用 EP49 的「全面擴散」。第一段只需要告訴聽眾：盤重新集中，所以第二段不喊整包 AI。
+2026-08-26(Wed) 兩市普通股共有 1,397／1,969 檔上漲，約七成一；2026-08-27(Thu) 降為 927／1,969，不到一半；2026-08-28(Fri) 再降為 711／1,968，約 36.1%。星期五 TAIEX 上漲 356.23 點、TPEx 上漲 2.45 點，指數收紅與廣度再縮同時發生，不能沿用 EP49 的「全面擴散」。這筆星期五資料只支持市場更集中，不拿來證明 ABF 在星期五續強。來源：通過 `check-market-pack --profile recording` 的 `recording-market-pack.json`。
 
 從 2026-08-21(Fri) 收盤到 2026-08-27(Thu)：
 
@@ -99,7 +103,7 @@ EP48 的話是「通膨沒下來，可能需要緊縮」的條件句，沒有給
 
 ## 9. 禁止過度推論
 
-- 不含 2026-08-28(Fri) 大盤與族群盤勢，不描述今天市場廣度。
+- 2026-08-28(Fri) 只更新大盤廣度與正式開獎期末價；三個產業籃子的相對報酬仍截至 2026-08-27(Thu)，不得用星期五廣度替 ABF 續強背書。
 - 不宣稱三家已拿到 Broadcom 訂單，不把 NVIDIA 整體需求直接映射成個別台廠營收。
 - 不用 MSCI 被動買盤替 ABF 基本面背書。
 - 不宣稱南電最便宜；本集沒有估值比較。
