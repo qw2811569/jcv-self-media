@@ -373,6 +373,214 @@ export const FONT_SIZE_QA_FN = (policy = {}) => {
   return { bodyMin, annotationMin, configErrors, violations, locked }
 }
 
+/**
+ * 量實際 browser 換行，不改 HTML/CSS。
+ *
+ * 這不是中文斷詞器：只驗 episode config 明列的「不可拆短語」、數詞＋量詞，
+ * 以及整行只剩一個有意義字元的明顯孤兒。規則 opt-in，避免拿大字典回溯判紅舊卡。
+ */
+export const PROSE_LINE_BREAK_QA_FN = (policy = {}) => {
+  const configErrors = []
+  const violations = []
+  const allowedKeys = new Set([
+    'selectors',
+    'protected_phrases',
+    'quantity_units',
+    'check_single_glyph_lines',
+    'ignore_selectors',
+  ])
+  if (!policy || typeof policy !== 'object' || Array.isArray(policy)) {
+    return {
+      inspected: 0,
+      configErrors: ['prose_line_breaks 必須是 object'],
+      violations,
+    }
+  }
+  const unknownKeys = Object.keys(policy).filter((key) => !allowedKeys.has(key))
+  if (unknownKeys.length) configErrors.push(`prose_line_breaks 有未知欄位：${unknownKeys.join('、')}`)
+
+  const selectors = Array.isArray(policy.selectors) ? policy.selectors : []
+  const protectedPhrases = Array.isArray(policy.protected_phrases) ? policy.protected_phrases : []
+  const quantityUnits = Array.isArray(policy.quantity_units) ? policy.quantity_units : []
+  const ignoreSelectors = Array.isArray(policy.ignore_selectors) ? policy.ignore_selectors : []
+  const checkSingleGlyphLines = policy.check_single_glyph_lines === true
+  if (!Array.isArray(policy.selectors) || !selectors.length) {
+    configErrors.push('prose_line_breaks.selectors 必須是非空陣列')
+  }
+  for (const [field, values, minimumLength] of [
+    ['protected_phrases', protectedPhrases, 2],
+    ['quantity_units', quantityUnits, 1],
+    ['ignore_selectors', ignoreSelectors, 1],
+  ]) {
+    if (Object.hasOwn(policy, field) && !Array.isArray(policy[field])) {
+      configErrors.push(`prose_line_breaks.${field} 必須是陣列`)
+      continue
+    }
+    for (const value of values) {
+      if (typeof value !== 'string' || [...value.trim()].length < minimumLength) {
+        configErrors.push(`prose_line_breaks.${field} 含空白或過短項目：${String(value)}`)
+      }
+    }
+    if (new Set(values).size !== values.length) {
+      configErrors.push(`prose_line_breaks.${field} 不得重複`)
+    }
+  }
+  if (Object.hasOwn(policy, 'check_single_glyph_lines') && typeof policy.check_single_glyph_lines !== 'boolean') {
+    configErrors.push('prose_line_breaks.check_single_glyph_lines 必須是 boolean')
+  }
+  if (!protectedPhrases.length && !quantityUnits.length && !checkSingleGlyphLines) {
+    configErrors.push('prose_line_breaks 至少要啟用 protected_phrases、quantity_units 或 check_single_glyph_lines 一項')
+  }
+
+  const allSelectors = [...selectors, ...ignoreSelectors]
+  for (const selector of allSelectors) {
+    try {
+      if (typeof selector !== 'string' || !selector.trim()) throw new Error('空 selector')
+      document.querySelector(selector)
+    } catch (error) {
+      configErrors.push(`prose_line_breaks selector 無效：${String(selector)}（${error.message}）`)
+    }
+  }
+  if (configErrors.length) return { inspected: 0, configErrors, violations }
+
+  const elements = [...new Set(selectors.flatMap((selector) => [...document.querySelectorAll(selector)]))]
+  if (!elements.length) {
+    return {
+      inspected: 0,
+      configErrors: ['prose_line_breaks selectors 沒有命中任何元素'],
+      violations,
+    }
+  }
+  const ignored = (node) => ignoreSelectors.some((selector) => node.parentElement?.closest(selector))
+  const visible = (node) => {
+    const element = node.parentElement
+    if (!element) return false
+    const style = getComputedStyle(element)
+    return style.display !== 'none' && style.visibility !== 'hidden' && Number(style.opacity) !== 0
+  }
+  const sameLine = (left, right) => {
+    const overlap = Math.min(left.bottom, right.bottom) - Math.max(left.top, right.top)
+    return overlap > Math.min(left.height, right.height) * 0.3
+  }
+  const elementLabel = (element) => {
+    const classes = typeof element.className === 'string'
+      ? element.className.trim().split(/\s+/u).filter(Boolean).slice(0, 2)
+      : []
+    return `<${element.tagName.toLowerCase()}${classes.map((name) => `.${name}`).join('')}>`
+  }
+  const characters = (element) => {
+    const rows = []
+    const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT)
+    let node
+    while ((node = walker.nextNode())) {
+      if (ignored(node) || !visible(node)) continue
+      for (let offset = 0; offset < node.data.length;) {
+        const codePoint = node.data.codePointAt(offset)
+        const character = String.fromCodePoint(codePoint)
+        const width = character.length
+        if (!/\s/u.test(character)) {
+          const range = document.createRange()
+          range.setStart(node, offset)
+          range.setEnd(node, offset + width)
+          const rect = [...range.getClientRects()].find((candidate) => candidate.width > 0 && candidate.height > 0)
+          if (rect) {
+            rows.push({
+              character,
+              top: rect.top,
+              bottom: rect.bottom,
+              height: rect.height,
+            })
+          }
+        }
+        offset += width
+      }
+    }
+    return rows
+  }
+  const withBreakMarks = (rows) => rows.map((row, index) => (
+    `${index > 0 && !sameLine(rows[index - 1], row) ? '／' : ''}${row.character}`
+  )).join('')
+  const snippets = (text) => text.replace(/\s+/gu, '').slice(0, 72)
+  const pushViolation = ({ card, role, element, kind, token, rendered, text }) => {
+    const key = [card, role, element, kind, token, rendered].join('|')
+    if (violations.some((row) => row.key === key)) return
+    violations.push({ key, card, role, element, kind, token, rendered, text: snippets(text) })
+  }
+  const escapedUnits = quantityUnits
+    .map((unit) => unit.trim())
+    .filter(Boolean)
+    .sort((left, right) => [...right].length - [...left].length)
+    .map((unit) => unit.replace(/[.*+?^${}()|[\]\\]/gu, '\\$&'))
+  const quantityPattern = escapedUnits.length
+    ? new RegExp(`[0-9０-９〇零一二三四五六七八九十百千萬億兩幾]+(?:[.,，][0-9０-９]+)?(?:${escapedUnits.join('|')})`, 'gu')
+    : null
+
+  elements.forEach((element) => {
+    const card = element.closest('.card')
+    const cardIndex = card ? [...document.querySelectorAll('.card')].indexOf(card) + 1 : 0
+    const role = card?.dataset.role || `card-${cardIndex || '?'}`
+    const rows = characters(element)
+    if (!rows.length) return
+    const flat = rows.map((row) => row.character).join('')
+    const inspectToken = (token, kind) => {
+      let cursor = 0
+      while (cursor <= flat.length - token.length) {
+        const index = flat.indexOf(token, cursor)
+        if (index === -1) break
+        const start = [...flat.slice(0, index)].length
+        const length = [...token].length
+        const matchRows = rows.slice(start, start + length)
+        const rendered = withBreakMarks(matchRows)
+        if (rendered.includes('／')) {
+          pushViolation({
+            card: cardIndex,
+            role,
+            element: elementLabel(element),
+            kind,
+            token,
+            rendered,
+            text: flat,
+          })
+        }
+        cursor = index + token.length
+      }
+    }
+    for (const phrase of protectedPhrases) inspectToken(phrase.trim().replace(/\s+/gu, ''), 'protected_phrase')
+    if (quantityPattern) {
+      for (const match of flat.matchAll(quantityPattern)) inspectToken(match[0], 'quantity_unit')
+    }
+    if (checkSingleGlyphLines) {
+      const lines = []
+      for (const row of rows) {
+        const current = lines.at(-1)
+        if (!current || !sameLine(current.at(-1), row)) lines.push([row])
+        else current.push(row)
+      }
+      if (lines.length > 1) {
+        for (const line of lines) {
+          const meaningful = line.filter((row) => /[\p{L}\p{N}]/u.test(row.character))
+          if (meaningful.length !== 1) continue
+          pushViolation({
+            card: cardIndex,
+            role,
+            element: elementLabel(element),
+            kind: 'single_glyph_line',
+            token: meaningful[0].character,
+            rendered: line.map((row) => row.character).join(''),
+            text: flat,
+          })
+        }
+      }
+    }
+  })
+
+  return {
+    inspected: elements.length,
+    configErrors,
+    violations: violations.map(({ key, ...row }) => row),
+  }
+}
+
 export function evaluateColorRhythm(colors, cornerColors = []) {
   const errors = []
   const CREAM = 'rgb(244, 238, 225)'

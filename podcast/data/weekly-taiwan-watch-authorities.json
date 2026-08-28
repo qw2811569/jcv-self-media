@@ -62,6 +62,21 @@
       "hosts": ["www.bls.gov"]
     },
     {
+      "authority_id": "msci",
+      "publisher": "MSCI",
+      "hosts": ["app2.msci.com"]
+    },
+    {
+      "authority_id": "broadcom",
+      "publisher": "Broadcom",
+      "hosts": ["www.broadcom.com"]
+    },
+    {
+      "authority_id": "ism",
+      "publisher": "Institute for Supply Management",
+      "hosts": ["www.ismworld.org"]
+    },
+    {
       "authority_id": "jentech",
       "publisher": "健策精密工業股份有限公司",
       "hosts": ["www.jentech.com.tw"]

@@ -1,0 +1,82 @@
+{
+  "schema_version": "weekly-taiwan-watch-editorial/v3",
+  "scope_id": "weekly_taiwan_watch",
+  "episode": "EP50",
+  "window": {
+    "start": "2026-08-31",
+    "end": "2026-09-04",
+    "timezone": "Asia/Taipei"
+  },
+  "calendar_sha256": "ffae6eb9778e1827fd1ea464635e276594d23f775f978c955fc2084d2464fe0e",
+  "authored_from": "ep50/event-forward-register.json；ep50/research.md §7；ep50/draft.md 錄後凍結；audience-brief.json scope=每週台股大小事",
+  "cover": {
+    "kicker": "MSCI、Broadcom、美國就業",
+    "headline": "先拆尾盤量，再驗 AI 傳導",
+    "question": "先隔離 MSCI 尾盤量，再用 Broadcom 與就業數據驗高階載板能不能繼續贏。",
+    "scope": "三個事件，一條台股驗證線",
+    "box_label": "本週盯什麼",
+    "footer_left": "台灣事件 × 1",
+    "footer_right": "全球事件 × 2｜資料截至 2026-08-28(Fri)"
+  },
+  "slots": [
+    {
+      "role": "preview-1",
+      "event_id": "msci-august-review-effective-close",
+      "evidence_claim_ids": ["msci-effective-close"],
+      "section": "preview",
+      "box_label": "重點看什麼",
+      "date_label": "2026-08-31(Mon)",
+      "time_label": "台股收盤尾盤生效",
+      "tone": "light",
+      "headline": "MSCI 尾盤量，隔天才驗真偽",
+      "watch": "尾盤先當被動換股；隔日外資續買、量價守住，才算趨勢。",
+      "details": [
+        {"label": "先隔離", "text": "8 月 31 日尾盤爆量，不直接當成基本面買盤。"},
+        {"label": "真正確認", "text": "9 月 1 日被動買盤退場後，量價仍強才算方向延續。"},
+        {"label": "判斷期限", "text": "月底被動換股只看隔日是否續強，不把單日爆量當長線需求。"}
+      ],
+      "footer_note": "事件有截止日，判斷也要有期限"
+    },
+    {
+      "role": "preview-2",
+      "event_id": "broadcom-fy26q3-results",
+      "evidence_claim_ids": ["broadcom-results-date"],
+      "section": "preview",
+      "box_label": "重點看什麼",
+      "date_label": "2026-09-03(Thu)",
+      "time_label": "台灣時間清晨",
+      "tone": "light",
+      "headline": "Broadcom 驗 AI 需求，再看台股傳導",
+      "watch": "ABF 是 AI 晶片用的高階載板。南電、欣興、景碩要在 9 月 4 日贏過英業達、廣達、緯創與大盤，傳導才過關。",
+      "details": [
+        {"label": "需求門檻", "text": "這場法說要維持 FY27 AI 半導體營收逾一千億美元與高速網路展望。"},
+        {"label": "六檔對照", "text": "ABF 載板：南電、欣興、景碩；伺服器組裝：英業達、廣達、緯創。"},
+        {"label": "撤回條件", "text": "9 月 4 日載板三檔沒同時贏組裝三檔與大盤，台股傳導主張就撤回。"}
+      ],
+      "footer_note": "需求過關後，個股仍要看自己的價格與獲利"
+    },
+    {
+      "role": "preview-3",
+      "event_id": "us-august-employment-situation",
+      "evidence_claim_ids": ["jobs-report-time"],
+      "section": "preview",
+      "box_label": "重點看什麼",
+      "date_label": "2026-09-04(Fri)",
+      "time_label": "台灣時間 20:30｜台股收盤後公布",
+      "tone": "dark",
+      "headline": "就業若轉強，長債先壓估值",
+      "watch": "就業與薪資一起轉強，長債殖利率容易回升；高估值電子股得靠獲利扛住。",
+      "details": [
+        {"label": "時間邊界", "text": "數字晚於台股收盤，星期五白天行情不拿來倒推答案。"},
+        {"label": "第一反應", "text": "先看美國十年期公債殖利率，再看高估值電子股。"},
+        {"label": "台股檢查", "text": "9 月 7 日 ABF 載板三檔仍贏大盤，才算需求強到扛住利率壓力。"}
+      ],
+      "footer_note": "先分清公布時間，再談台股因果"
+    }
+  ],
+  "review": {
+    "status": "pending",
+    "reviewers": [],
+    "approved_at": null
+  }
+}

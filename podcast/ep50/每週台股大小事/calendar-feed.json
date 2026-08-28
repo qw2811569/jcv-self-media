@@ -1,0 +1,194 @@
+{
+  "schema_version": "weekly-taiwan-watch-feed/v1",
+  "episode": "EP50",
+  "series": "每週台股大小事",
+  "window": {
+    "start": "2026-08-31",
+    "end": "2026-09-04",
+    "timezone": "Asia/Taipei"
+  },
+  "export": {
+    "producer": "calendar-contract/v1",
+    "mode": "machine_generated",
+    "exported_at": "2026-08-28T20:22:00+08:00",
+    "coverage": "configured"
+  },
+  "sources": [
+    {
+      "source_id": "msci-august-2026-review",
+      "kind": "official",
+      "authority_id": "msci",
+      "publisher": "MSCI",
+      "citation_label": "MSCI",
+      "title": "MSCI Global Standard Indexes August 2026 Index Review",
+      "url": "https://app2.msci.com/webapp/index_ann/DocGet?format=html&lang=en&pub_key=vhApk7vS6TE%3D",
+      "published_or_updated_at": "2026-08-12",
+      "retrieved_at": "2026-08-28T20:22:00+08:00"
+    },
+    {
+      "source_id": "ettoday-msci-20260828",
+      "kind": "news",
+      "authority_id": null,
+      "publisher": "ETtoday財經雲",
+      "citation_label": "ETtoday",
+      "title": "記憶體雙雄卡位下周 MSCI 調整",
+      "url": "https://finance.ettoday.net/news/3227225",
+      "published_or_updated_at": "2026-08-28",
+      "retrieved_at": "2026-08-28T20:22:00+08:00"
+    },
+    {
+      "source_id": "cnyes-msci-smallcap-20260813",
+      "kind": "news",
+      "authority_id": null,
+      "publisher": "鉅亨網",
+      "citation_label": "鉅亨網",
+      "title": "金居及大量科技獲增列小型股成分股",
+      "url": "https://news.cnyes.com/news/id/6574837",
+      "published_or_updated_at": "2026-08-13",
+      "retrieved_at": "2026-08-28T20:22:00+08:00"
+    },
+    {
+      "source_id": "broadcom-fy26q3-announcement",
+      "kind": "official",
+      "authority_id": "broadcom",
+      "publisher": "Broadcom",
+      "citation_label": "Broadcom",
+      "title": "Broadcom to Announce Third Quarter Fiscal Year 2026 Financial Results",
+      "url": "https://www.broadcom.com/company/news/financial-releases/64621",
+      "published_or_updated_at": "2026-08-03",
+      "retrieved_at": "2026-08-28T20:22:00+08:00"
+    },
+    {
+      "source_id": "ig-broadcom-preview-20260825",
+      "kind": "news",
+      "authority_id": null,
+      "publisher": "IG Markets",
+      "citation_label": "IG Markets",
+      "title": "Broadcom Q3 earnings preview: AI demand faces a tougher test",
+      "url": "https://www.ig.com/uk/news-and-trade-ideas/broadcom-q3-earnings-preview--ai-demand-faces-a-tougher-test-260825",
+      "published_or_updated_at": "2026-08-25",
+      "retrieved_at": "2026-08-28T20:22:00+08:00"
+    },
+    {
+      "source_id": "bls-september-2026-schedule",
+      "kind": "official",
+      "authority_id": "bls",
+      "publisher": "U.S. Bureau of Labor Statistics",
+      "citation_label": "BLS",
+      "title": "Schedule of Selected Releases for September 2026",
+      "url": "https://www.bls.gov/schedule/2026/09_sched.htm",
+      "published_or_updated_at": null,
+      "retrieved_at": "2026-08-28T20:22:00+08:00"
+    },
+    {
+      "source_id": "schaeffers-week-ahead-20260827",
+      "kind": "news",
+      "authority_id": null,
+      "publisher": "Schaeffer's Investment Research",
+      "citation_label": "Schaeffer's",
+      "title": "The Week Ahead: August Jobs Report Takes Center Stage",
+      "url": "https://www.schaeffersresearch.com/content/news/2026/08/27/the-week-ahead-august-jobs-report-takes-center-stage",
+      "published_or_updated_at": "2026-08-27",
+      "retrieved_at": "2026-08-28T20:22:00+08:00"
+    },
+    {
+      "source_id": "ism-2026-release-calendar",
+      "kind": "official",
+      "authority_id": "ism",
+      "publisher": "Institute for Supply Management",
+      "citation_label": "ISM",
+      "title": "Report Release Date Calendar",
+      "url": "https://www.ismworld.org/supply-management-news-and-reports/reports/rob-report-calendar/",
+      "published_or_updated_at": null,
+      "retrieved_at": "2026-08-28T20:22:00+08:00"
+    }
+  ],
+  "candidates": [
+    {
+      "event_id": "msci-august-review-effective-close",
+      "event_type": "single",
+      "market": "taiwan",
+      "category": "market_mechanics",
+      "local_date": "2026-08-31",
+      "time_precision": "date_only",
+      "milestones": [],
+      "title": "MSCI 八月調整收盤生效",
+      "fact": "MSCI 八月季度調整在 2026-08-31(Mon) 收盤生效，被動資金集中在尾盤換股。",
+      "entity_names": ["MSCI"],
+      "uncertainty": null,
+      "evidence_groups": [
+        {
+          "claim_id": "msci-effective-close",
+          "source_ids": ["msci-august-2026-review", "ettoday-msci-20260828", "cnyes-msci-smallcap-20260813"]
+        }
+      ]
+    },
+    {
+      "event_id": "us-august-ism-manufacturing",
+      "event_type": "single",
+      "market": "global",
+      "category": "official_data",
+      "local_date": "2026-09-01",
+      "time_precision": "exact",
+      "milestones": [
+        {
+          "label": "ISM 製造業 PMI",
+          "starts_at": "2026-09-01T22:00:00+08:00"
+        }
+      ],
+      "title": "美國八月 ISM 製造業 PMI",
+      "fact": "美國八月 ISM 製造業 PMI 於台灣時間 2026-09-01(Tue) 22:00 公布。",
+      "entity_names": ["ISM"],
+      "uncertainty": null,
+      "evidence_groups": [
+        {
+          "claim_id": "ism-release-time",
+          "source_ids": ["ism-2026-release-calendar", "schaeffers-week-ahead-20260827"]
+        }
+      ]
+    },
+    {
+      "event_id": "broadcom-fy26q3-results",
+      "event_type": "single",
+      "market": "global",
+      "category": "earnings",
+      "local_date": "2026-09-03",
+      "time_precision": "unannounced",
+      "milestones": [],
+      "title": "Broadcom FY26 Q3 財報與展望",
+      "fact": "Broadcom 將在美國 2026-09-02(Wed) 盤後公布 FY26 Q3 財報，台灣時間落在 2026-09-03(Thu) 清晨。",
+      "entity_names": ["Broadcom"],
+      "uncertainty": "確切台灣公布時間以公司公告為準",
+      "evidence_groups": [
+        {
+          "claim_id": "broadcom-results-date",
+          "source_ids": ["broadcom-fy26q3-announcement", "ig-broadcom-preview-20260825"]
+        }
+      ]
+    },
+    {
+      "event_id": "us-august-employment-situation",
+      "event_type": "single",
+      "market": "global",
+      "category": "official_data",
+      "local_date": "2026-09-04",
+      "time_precision": "exact",
+      "milestones": [
+        {
+          "label": "美國八月就業報告",
+          "starts_at": "2026-09-04T20:30:00+08:00"
+        }
+      ],
+      "title": "美國八月就業報告",
+      "fact": "美國八月非農就業、失業率與薪資資料於台灣時間 2026-09-04(Fri) 20:30 公布。",
+      "entity_names": ["美國"],
+      "uncertainty": null,
+      "evidence_groups": [
+        {
+          "claim_id": "jobs-report-time",
+          "source_ids": ["bls-september-2026-schedule", "schaeffers-week-ahead-20260827"]
+        }
+      ]
+    }
+  ]
+}

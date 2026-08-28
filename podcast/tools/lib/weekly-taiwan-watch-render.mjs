@@ -78,21 +78,63 @@ function plainLanguageMachineCopy(value) {
     .replace(/\s*\bWyoming\b\s*/gu, '美國懷俄明州')
 }
 
+const PROTECTED_CJK_TERMS = Object.freeze([
+  '伺服器組裝',
+  '長債殖利率',
+  '台股傳導',
+  '高階載板',
+  '高估值',
+  '市場集中',
+  '市場廣度',
+  '下一步',
+  '被動換股',
+  '營收指引',
+  '公允價值',
+  'AI 傳導',
+  'ABF 載板',
+  '毛利率',
+  '基本面',
+  '需求',
+  '跟上',
+  '訂單',
+  '財測',
+  '消失',
+  '填息',
+  '除息',
+])
+
+function escapeRegExp(value) {
+  return value.replace(/[.*+?^${}()|[\]\\]/gu, '\\$&')
+}
+
+const PROTECTED_CJK_SOURCE = [...PROTECTED_CJK_TERMS]
+  .sort((left, right) => right.length - left.length)
+  .map(escapeRegExp)
+  .join('|')
+
+const PROTECTED_TITLE = new RegExp(
+  `(?:${PROTECTED_CJK_SOURCE}|[A-Za-z][A-Za-z]*(?:\\s+[A-Za-z][A-Za-z]*)*)`,
+  'gu',
+)
+
 function titleMarkup(value) {
   const source = String(value)
-  const pattern = /[A-Za-z][A-Za-z]*(?:\s+[A-Za-z][A-Za-z]*)*/gu
   let output = ''
   let cursor = 0
-  for (const match of source.matchAll(pattern)) {
+  for (const match of source.matchAll(PROTECTED_TITLE)) {
     output += escapeHtml(source.slice(cursor, match.index))
-    output += `<span class="latin-run">${escapeHtml(match[0])}</span>`
+    const className = /^[A-Za-z]/u.test(match[0]) ? 'latin-run' : 'nowrap'
+    output += `<span class="${className}">${escapeHtml(match[0])}</span>`
     cursor = match.index + match[0].length
   }
   output += escapeHtml(source.slice(cursor))
   return output
 }
 
-const PROTECTED_PROSE = /(?:\d{4}-\d{2}(?:-\d{2})?(?:\([A-Za-z]{3}\))?|[+−-]?\d+(?:,\d{3})*(?:\.\d+)?\s*(?:個百分點|億美元|億元|美元|%|％)|百分點|分歧|條件是|漲跌|第二次)/gu
+const PROTECTED_PROSE = new RegExp(
+  `(?:\\d{4}-\\d{2}(?:-\\d{2})?(?:\\([A-Za-z]{3}\\))?|[+−-]?\\d+(?:,\\d{3})*(?:\\.\\d+)?\\s*(?:個百分點|億美元|億元|美元|%|％)|百分點|分歧|條件是|漲跌|第二次|${PROTECTED_CJK_SOURCE})`,
+  'gu',
+)
 
 function proseMarkup(value) {
   const source = String(value)
@@ -125,7 +167,9 @@ function eventFooterCopy(card, position, totalEvents, episode) {
 function renderCover(data, windowLabel) {
   const total = data.cards.length + 1
   const profile = seriesProfileFromName(data.series)
-  const headlineClass = profile.coverHeadlineMode === 'episode' ? ' dynamic-headline' : ''
+  const dynamicHeadline = profile.coverHeadlineMode === 'episode'
+    || (profile.coverHeadlineMode === 'episode_from_ep50' && episodeNumber(data.episode) >= 50)
+  const headlineClass = dynamicHeadline ? ' dynamic-headline' : ''
   return `<section class="card cover-card${headlineClass}" data-role="cover">
   <header class="top">
     <span><b>韭菜之聲 EP.${episodeNumber(data.episode)}</b> · ${escapeHtml(profile.seriesName)}</span>

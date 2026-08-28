@@ -1,0 +1,108 @@
+{
+  "schema_version": "weekly-taiwan-watch-editorial/v3",
+  "scope_id": "weekly_event_review",
+  "episode": "EP50",
+  "window": {
+    "start": "2026-08-26",
+    "end": "2026-08-28",
+    "timezone": "Asia/Taipei"
+  },
+  "calendar_sha256": "bb3c4e321177325b58b8bd60d1a1596d032f6f2973b47f5a65a1c06e7d9394a6",
+  "authored_from": "ep50/event-review-verdicts.json；ep50/research.md §3；ep50/draft.md 錄後凍結；audience-brief.json scope=上週大小事開獎",
+  "cover": {
+    "kicker": "輝達、PCE、除息、Jackson Hole",
+    "headline": "台光電除息後漲回，廣度卻只剩三成六",
+    "headline_subject": {
+      "event_id": "tw-ex-dividend-adjustment-preview",
+      "stock_name": "台光電",
+      "stock_code": "2383",
+      "evidence_claim_ids": ["ex-dividend-schedule"]
+    },
+    "question": "輝達需求過關、台光電也漲回，利率和廣度卻沒跟上。真正留下哪條線？",
+    "scope": "四件消息之後，回看價格與下一關",
+    "box_label": "消息後來呢",
+    "footer_left": "台灣事件 × 1",
+    "footer_right": "全球事件 × 3｜資料截至 2026-08-28(Fri)"
+  },
+  "slots": [
+    {
+      "role": "review-1",
+      "event_id": "nvidia-fy27q2-preview",
+      "evidence_claim_ids": ["nvidia-results-and-taiwan-reaction"],
+      "section": "review",
+      "box_label": "消息之後",
+      "date_label": "2026-08-27(Thu)",
+      "time_label": null,
+      "tone": "light",
+      "headline": "輝達需求過關，高力仍要看自己",
+      "watch": "兩家都做 AI 伺服器散熱。高力 (8996) 價格先贏健策 (3653)，接著看獲利能不能證明差距。",
+      "details": [
+        {"label": "價差來源", "text": "高力同日多了七月自結獲利，健策則在財報前一天先漲停。"},
+        {"label": "台股反應", "text": "8 月 26 日到 28 日，高力約漲 6%，健策約漲 1%。"},
+        {"label": "目前判斷", "text": "價格先選高力；後續排序看兩家公司營收與獲利。"},
+        {"label": "下一個檢查點", "text": "2026-09-03(Thu) 再驗 ASIC 與高速網路需求。"}
+      ],
+      "footer_note": "需求過關後，供應鏈仍由個別獲利決定排序"
+    },
+    {
+      "role": "review-2",
+      "event_id": "us-july-pce-q2-gdp-preview",
+      "evidence_claim_ids": ["pce-result", "gdp-result"],
+      "section": "review",
+      "box_label": "消息之後",
+      "date_label": "2026-08-26(Wed)",
+      "time_label": null,
+      "tone": "light",
+      "headline": "內需上修，通膨還降不下來",
+      "watch": "GDP 標題偏弱，民間內需卻上修；高估值電子股仍要靠獲利消化估值。",
+      "details": [
+        {"label": "真正差異", "text": "整體 GDP 沒上修，民間內需卻更強，降息空間沒跟著變大。"},
+        {"label": "利率含意", "text": "需求沒有明顯轉弱，長債壓力也沒有因此解除。"},
+        {"label": "目前判斷", "text": "九月 FOMC 前，長債殖利率仍是高估值電子股的天花板。"},
+        {"label": "下一個檢查點", "text": "2026-09-16(Wed) 看聯準會有沒有真正改變利率路徑。"}
+      ],
+      "footer_note": "物價漲幅沒有明顯放緩，估值順風仍缺席"
+    },
+    {
+      "role": "review-3",
+      "event_id": "jackson-hole-2026-preview",
+      "evidence_claim_ids": ["jackson-hole-speech-time"],
+      "section": "review",
+      "box_label": "消息之後",
+      "date_label": "2026-08-28(Fri)",
+      "time_label": "台灣時間 22:00｜Warsh 主題演說",
+      "tone": "light",
+      "headline": "轉鴿要過兩關：講稿與長債",
+      "watch": "會議主題不是台股重點；通膨排序有沒有改、長債殖利率有沒有跟著動，才會改變估值。",
+      "details": [
+        {"label": "市場驗證", "text": "講稿轉鴿、長債殖利率卻不降，先不當估值利多。"},
+        {"label": "目前判斷", "text": "若仍把通膨放前面，長債壓力就延續；明確轉鴿才往下看。"},
+        {"label": "下一個檢查點", "text": "演說後先看十年期美債殖利率，再看高估值電子股。"}
+      ],
+      "footer_note": "文字與市場價格同方向，利率壓力才算鬆動"
+    },
+    {
+      "role": "review-4-close",
+      "event_id": "tw-ex-dividend-adjustment-preview",
+      "evidence_claim_ids": ["ex-dividend-schedule", "friday-market-breadth"],
+      "section": "review",
+      "box_label": "消息之後",
+      "date_label": "2026-08-27(Thu) 至 2026-08-28(Fri)",
+      "time_label": null,
+      "tone": "dark",
+      "headline": "除息只改指數，廣度還是很窄",
+      "watch": "大聯大、川湖、台光電的除息只能校正指數；兩市上漲家數縮到三成六，主因仍是市場集中。",
+      "details": [
+        {"label": "還原後檢查", "text": "六點分兩天扣；即使還原指數，8 月 28 日上漲家數仍不變。"},
+        {"label": "盤面反應", "text": "2026-08-28(Fri) 兩市 1,968 檔普通股，只有 711 檔上漲。"},
+        {"label": "目前判斷", "text": "除息還原後，市場仍集中；2026-08-31(Mon) 先剔除 MSCI 尾盤換股，再看廣度。"}
+      ],
+      "footer_note": "指數可校正，參與家數不能靠除息補回來"
+    }
+  ],
+  "review": {
+    "status": "pending",
+    "reviewers": [],
+    "approved_at": null
+  }
+}

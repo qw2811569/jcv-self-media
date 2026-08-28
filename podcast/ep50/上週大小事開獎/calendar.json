@@ -1,0 +1,256 @@
+{
+  "schema_version": "weekly-taiwan-watch-calendar/v2",
+  "episode": "EP50",
+  "series": "每週台股大小事",
+  "window": {
+    "start": "2026-08-26",
+    "end": "2026-08-28",
+    "timezone": "Asia/Taipei"
+  },
+  "generation": {
+    "adapter_id": "weekly-taiwan-watch-feed",
+    "adapter_version": 1,
+    "input_file": "calendar-feed.json",
+    "input_sha256": "8a0197250f663e370f93d20601c983ff056c0397b081e8e429639e34d49391af",
+    "generated_at": "2026-08-28T20:22:00+08:00",
+    "coverage": "configured",
+    "candidate_count": 4,
+    "emitted_count": 4
+  },
+  "sources": [
+    {
+      "source_id": "nvidia-fy27q2-results",
+      "kind": "official",
+      "authority_id": "nvidia",
+      "publisher": "NVIDIA",
+      "citation_label": "NVIDIA",
+      "title": "NVIDIA Announces Financial Results for Second Quarter Fiscal 2027",
+      "url": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-second-quarter-fiscal-2027",
+      "published_or_updated_at": "2026-08-26",
+      "retrieved_at": "2026-08-28T20:22:00+08:00"
+    },
+    {
+      "source_id": "reuters-nvidia-20260826",
+      "kind": "news",
+      "authority_id": null,
+      "publisher": "Reuters",
+      "citation_label": "Reuters",
+      "title": "Nvidia forecasts quarterly revenue above estimates",
+      "url": "https://www.reuters.com/business/media-telecom/nvidia-forecasts-quarterly-revenue-above-estimates-2026-08-26/",
+      "published_or_updated_at": "2026-08-26",
+      "retrieved_at": "2026-08-28T20:22:00+08:00"
+    },
+    {
+      "source_id": "twse-market-20260828",
+      "kind": "official",
+      "authority_id": "twse",
+      "publisher": "臺灣證券交易所",
+      "citation_label": "TWSE",
+      "title": "2026-08-28 上市行情",
+      "url": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?date=20260828&type=ALLBUT0999&response=json",
+      "published_or_updated_at": "2026-08-28",
+      "retrieved_at": "2026-08-28T20:22:00+08:00"
+    },
+    {
+      "source_id": "moneydj-kuenling-july-20260828",
+      "kind": "secondary",
+      "authority_id": null,
+      "publisher": "MoneyDJ理財網",
+      "citation_label": "MoneyDJ",
+      "title": "高力 2026 年 7 月自結獲利",
+      "url": "https://www.moneydj.com/KMDJ/news/newsviewer.aspx?a=bd98b127-b0dd-43f4-8565-9a96325f683d",
+      "published_or_updated_at": "2026-08-28",
+      "retrieved_at": "2026-08-28T20:22:00+08:00"
+    },
+    {
+      "source_id": "bea-july-2026-pce",
+      "kind": "official",
+      "authority_id": "bea",
+      "publisher": "U.S. Bureau of Economic Analysis",
+      "citation_label": "BEA",
+      "title": "Personal Income and Outlays, July 2026",
+      "url": "https://www.bea.gov/news/2026/personal-income-and-outlays-july-2026",
+      "published_or_updated_at": "2026-08-26",
+      "retrieved_at": "2026-08-28T20:22:00+08:00"
+    },
+    {
+      "source_id": "reuters-pce-gdp-20260826",
+      "kind": "news",
+      "authority_id": null,
+      "publisher": "Reuters",
+      "citation_label": "Reuters",
+      "title": "US inflation remains sticky in July; 2nd-quarter GDP unrevised at 1.5 percent",
+      "url": "https://www.reuters.com/business/us-inflation-remains-sticky-july-2nd-quarter-gdp-unrevised-15-2026-08-26/",
+      "published_or_updated_at": "2026-08-26",
+      "retrieved_at": "2026-08-28T20:22:00+08:00"
+    },
+    {
+      "source_id": "kansascityfed-jackson-hole-2026",
+      "kind": "official",
+      "authority_id": "kansas-city-fed",
+      "publisher": "Federal Reserve Bank of Kansas City",
+      "citation_label": "Kansas City Fed",
+      "title": "Jackson Hole Economic Policy Symposium 2026",
+      "url": "https://www.kansascityfed.org/research/jackson-hole-economic-symposium/2026/",
+      "published_or_updated_at": "2026-08-28",
+      "retrieved_at": "2026-08-28T20:22:00+08:00"
+    },
+    {
+      "source_id": "ap-warsh-jackson-hole-20260828",
+      "kind": "news",
+      "authority_id": null,
+      "publisher": "Associated Press",
+      "citation_label": "AP",
+      "title": "Warsh faces Jackson Hole scrutiny over interest-rate path",
+      "url": "https://apnews.com/article/a8661a4be7fcf3076891382cf9df1a5e",
+      "published_or_updated_at": "2026-08-28",
+      "retrieved_at": "2026-08-28T20:22:00+08:00"
+    },
+    {
+      "source_id": "twse-ex-dividend-20260828",
+      "kind": "official",
+      "authority_id": "twse",
+      "publisher": "臺灣證券交易所",
+      "citation_label": "TWSE",
+      "title": "除權除息預告表",
+      "url": "https://www.twse.com.tw/rwd/zh/exRight/TWT48U?response=json",
+      "published_or_updated_at": "2026-08-28",
+      "retrieved_at": "2026-08-28T20:22:00+08:00"
+    },
+    {
+      "source_id": "udn-elite-material-exdiv-20260828",
+      "kind": "news",
+      "authority_id": null,
+      "publisher": "經濟日報",
+      "citation_label": "經濟日報",
+      "title": "CCL 大廠台光電除息 25 元，上漲 140 元完成填息",
+      "url": "https://money.udn.com/money/story/5710/9719393",
+      "published_or_updated_at": "2026-08-28",
+      "retrieved_at": "2026-08-28T20:22:00+08:00"
+    }
+  ],
+  "events": [
+    {
+      "event_id": "nvidia-fy27q2-preview",
+      "event_type": "single",
+      "market": "global",
+      "category": "earnings",
+      "local_date": "2026-08-27",
+      "time_precision": "date_only",
+      "milestones": [],
+      "title": "輝達 FY27 Q2 財報公布",
+      "fact": "輝達下一季營收指引續增，毛利率守在七成五附近，資料中心營收年增超過一倍。",
+      "entity_names": [
+        "輝達"
+      ],
+      "uncertainty": null,
+      "evidence_groups": [
+        {
+          "claim_id": "nvidia-results-and-taiwan-reaction",
+          "source_ids": [
+            "nvidia-fy27q2-results",
+            "reuters-nvidia-20260826",
+            "twse-market-20260828",
+            "moneydj-kuenling-july-20260828"
+          ]
+        }
+      ]
+    },
+    {
+      "event_id": "us-july-pce-q2-gdp-preview",
+      "event_type": "linked_cluster",
+      "market": "global",
+      "category": "official_data",
+      "local_date": "2026-08-26",
+      "time_precision": "date_only",
+      "milestones": [],
+      "title": "美國七月 PCE 與第二季 GDP 二估",
+      "fact": "七月 PCE 年增 3.7%，第二季整體 GDP 維持 1.5%，民間內需年化季增上修到 4.2%。",
+      "entity_names": [
+        "PCE"
+      ],
+      "uncertainty": null,
+      "evidence_groups": [
+        {
+          "claim_id": "pce-result",
+          "source_ids": [
+            "bea-july-2026-pce",
+            "reuters-pce-gdp-20260826"
+          ]
+        },
+        {
+          "claim_id": "gdp-result",
+          "source_ids": [
+            "bea-july-2026-pce",
+            "reuters-pce-gdp-20260826"
+          ]
+        }
+      ]
+    },
+    {
+      "event_id": "jackson-hole-2026-preview",
+      "event_type": "single",
+      "market": "global",
+      "category": "policy",
+      "local_date": "2026-08-28",
+      "time_precision": "exact",
+      "milestones": [
+        {
+          "label": "Warsh 主題演說",
+          "starts_at": "2026-08-28T22:00:00+08:00"
+        }
+      ],
+      "title": "Jackson Hole 主席演說待公布",
+      "fact": "Jackson Hole 年會已開始，真正影響利率定價的是主席 Warsh 的主題演說。",
+      "entity_names": [
+        "Warsh",
+        "Jackson Hole"
+      ],
+      "uncertainty": null,
+      "evidence_groups": [
+        {
+          "claim_id": "jackson-hole-speech-time",
+          "source_ids": [
+            "kansascityfed-jackson-hole-2026",
+            "ap-warsh-jackson-hole-20260828"
+          ]
+        }
+      ]
+    },
+    {
+      "event_id": "tw-ex-dividend-adjustment-preview",
+      "event_type": "linked_cluster",
+      "market": "taiwan",
+      "category": "corporate_action",
+      "local_date": "2026-08-27",
+      "local_date_end": "2026-08-28",
+      "time_precision": "date_only",
+      "milestones": [],
+      "title": "三檔除息約扣六點",
+      "fact": "大聯大、川湖在 2026-08-27(Thu) 除息，台光電 (2383) 在 2026-08-28(Fri) 除息；三檔合計約扣加權指數六點。",
+      "entity_names": [
+        "大聯大",
+        "川湖",
+        "台光電",
+        "加權指數"
+      ],
+      "uncertainty": null,
+      "evidence_groups": [
+        {
+          "claim_id": "ex-dividend-schedule",
+          "source_ids": [
+            "twse-ex-dividend-20260828",
+            "udn-elite-material-exdiv-20260828"
+          ]
+        },
+        {
+          "claim_id": "friday-market-breadth",
+          "source_ids": [
+            "twse-market-20260828",
+            "udn-elite-material-exdiv-20260828"
+          ]
+        }
+      ]
+    }
+  ]
+}

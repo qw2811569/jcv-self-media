@@ -12,7 +12,13 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { chromium } from 'playwright'
-import { FONT_SIZE_QA_FN, GENERIC_QA_FN, evaluateColorRhythm, evaluateGeneric } from './lib/card-qa-base.mjs'
+import {
+  FONT_SIZE_QA_FN,
+  GENERIC_QA_FN,
+  PROSE_LINE_BREAK_QA_FN,
+  evaluateColorRhythm,
+  evaluateGeneric,
+} from './lib/card-qa-base.mjs'
 import { evaluateSectorCardDayTitle } from './lib/sector-card-window.mjs'
 
 const epArg = process.argv[2]
@@ -281,6 +287,26 @@ for (const html of htmls) {
         )
       }
     }
+    let proseLineBreakQa = null
+    if (fileCfg.prose_line_breaks !== undefined) {
+      if (episode < 50) {
+        errors.push('prose_line_breaks 只允許 EP50+ 明文 opt-in；舊集不得回溯套用')
+      } else {
+        proseLineBreakQa = await page.evaluate(PROSE_LINE_BREAK_QA_FN, fileCfg.prose_line_breaks)
+        errors.push(...proseLineBreakQa.configErrors.map((error) => `壞斷行 gate 設定：${error}`))
+        for (const row of proseLineBreakQa.violations) {
+          const label = row.kind === 'quantity_unit'
+            ? '數詞量詞拆行'
+            : row.kind === 'single_glyph_line'
+              ? '單字孤兒'
+              : '不可拆短語換行'
+          errors.push(
+            `${label}：card ${row.card} ${row.role} ${row.element}「${row.rendered}」` +
+            `（原詞「${row.token}」；段落「${row.text}」）`,
+          )
+        }
+      }
+    }
 
     // 該集特有：必列全名／禁詞／必含句
     const body = await page.evaluate(() => document.body.innerText)
@@ -323,6 +349,9 @@ for (const html of htmls) {
           `（${row.count} 處；${row.reason}）`
         )
       }
+    }
+    if (proseLineBreakQa) {
+      console.log(`   壞斷行 gate 實測 prose ${proseLineBreakQa.inspected} 塊`)
     }
     if (errors.length) {
       for (const e of errors) console.error(`   ❌ ${e}`)

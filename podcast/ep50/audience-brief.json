@@ -9,7 +9,7 @@
     },
     {
       "rel": "voice-profile-奎叔.md",
-      "sha256": "ec1af4aabdeace0dbc044e749394bce54e6f034dc75eefe98eaa3736ff794f46"
+      "sha256": "961a7e5f0f93574eebb0eca3cfb6c283a4a6d83d8f69e2a65267ad64b15ce265"
     },
     {
       "rel": "card-format-system.md",
@@ -19,9 +19,27 @@
   "primary_entry_state": "newcomer",
   "secondary_entry_state": "loyal",
   "planned_outputs": [
-    "podcast"
+    "podcast",
+    "carousel"
   ],
-  "carousel_scopes": [],
+  "carousel_scopes": [
+    {
+      "scope": "每週台股大小事",
+      "audience_binding": "override",
+      "named_subject": "2026-08-31(Mon) MSCI 尾盤換股、2026-09-03(Thu) Broadcom 財報，以及 2026-09-04(Fri) 美國八月就業報告。",
+      "current_conflict": "MSCI 會製造一次性成交量，Broadcom 驗 AI 需求能否傳到台股，就業與長債則會檢查利率敏感的電子股能不能承受壓力。",
+      "stock_or_financial_payoff": "Broadcom 頁具名對比 ABF 的南電、欣興、景碩，與伺服器組裝的英業達、廣達、緯創；讀者知道事件後要比什麼，不只看漲跌。",
+      "next_public_checkpoint": "2026-09-01(Tue) 先驗 MSCI 被動買盤退場後的量價；2026-09-04(Fri) 比較 ABF、伺服器組裝與大盤；2026-09-07(Mon) 再驗利率壓力。"
+    },
+    {
+      "scope": "上週大小事開獎",
+      "audience_binding": "override",
+      "named_subject": "輝達財報、美國 PCE 與 GDP、Jackson Hole 演說，以及大聯大、川湖、台光電除息後的市場廣度。",
+      "current_conflict": "AI 需求過關、台光電除息後漲回，都偏多，但兩市上漲家數只剩約三成六；事件利多不等於多數股票都有行情。",
+      "stock_or_financial_payoff": "每頁先給已發生的價格反應，再給一個可被推翻的判斷與下一個檢查點；不用「命中」或「勝率」把事件回顧包裝成點數。",
+      "next_public_checkpoint": "Jackson Hole 頁在 2026-08-28(Fri) 22:00 演說前保持事前條件；演說後先看美國十年期公債殖利率，2026-08-31(Mon) 再剔除 MSCI 尾盤後重看廣度。"
+    }
+  ],
   "content_job_primary": "公開對帳",
   "content_job_secondary": [
     "壓縮衝突",

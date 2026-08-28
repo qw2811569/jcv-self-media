@@ -1,0 +1,87 @@
+{
+  "_purpose": "卡圖 ↔ 資料源的綁定。只 hash PNG／JPEG 檔案的話，用錯資料 render 的圖只要沒人動它就永遠通過。",
+  "_decoded_note": "output hash 用解碼後的像素，不是檔案 bytes——PNG 重壓縮或 JPEG metadata 改寫會換 bytes但畫面可能不變，用檔案 hash 會製造假警報。",
+  "episode": "EP50",
+  "recorded_at": "2026-08-28 22:20:47",
+  "source_hashes": {
+    "market-pack.json": "cd5692658740f7ece05d5052f0a02276038bd1f606ad22a6d8a9715899a4582b",
+    "上週大小事開獎/card-data.json": "33156db18ea5b78d46ced4c7ac932922bd7430039e060525c7f2d0b1582871af",
+    "每週台股大小事/card-data.json": "4ccb5e4011f19f50d07c8c3c1023581e4298026a899257cd4c7f4b15a34e8fd3"
+  },
+  "template_hashes": {
+    "上週大小事開獎/EP50-上週大小事開獎.html": "daecf3813acda8671a58028e0c2058a6945e6389f3f7662f78c4fc1a0bc5dbc6",
+    "每週台股大小事/EP50-每週台股大小事.html": "a7ac6714f33a1bdf7ba4e041b5864e0cb107da19e6154f72b65f0a6aa9239884"
+  },
+  "render_fingerprint": {
+    "shared": [
+      "tools/render-card.mjs:absent",
+      "tools/lib/card-render.mjs:absent",
+      "tools/lib/episode-artifacts.mjs:975e44cc478e88cd",
+      "tools/collect-weekly-taiwan-watch-calendar.mjs:0da287df512f5442",
+      "tools/build-weekly-taiwan-watch.mjs:a4f56224497f6890",
+      "tools/render-weekly-taiwan-watch.mjs:add1003a2f026e70",
+      "tools/lib/weekly-taiwan-watch.mjs:240609941ed473c6",
+      "tools/lib/weekly-taiwan-watch-render.mjs:41d236ac23153e6a"
+    ],
+    "episode_local": [
+      "上週大小事開獎/shot.mjs:fb8aa2ed82905cfd",
+      "每週台股大小事/shot.mjs:9529af1daa36cac7"
+    ]
+  },
+  "cards": [
+    {
+      "rel": "上週大小事開獎/EP50-上週大小事開獎-01-cover.png",
+      "hash": "7206b8917ab907ca25acf18e2bf11a71532b0afdd7482f3140ff6d1f43244055",
+      "size": "1080x1080",
+      "method": "ffmpeg_rgba_pixels"
+    },
+    {
+      "rel": "上週大小事開獎/EP50-上週大小事開獎-02-review-1.png",
+      "hash": "0621cb56bf4509cf0ad9bcbacb7ede37fee5ca45454e1de9f9bc88348dc07e91",
+      "size": "1080x1080",
+      "method": "ffmpeg_rgba_pixels"
+    },
+    {
+      "rel": "上週大小事開獎/EP50-上週大小事開獎-03-review-2.png",
+      "hash": "e0c99bb359eae5050d9b2273e739f75d32680f7e41123f3fbda963730feac571",
+      "size": "1080x1080",
+      "method": "ffmpeg_rgba_pixels"
+    },
+    {
+      "rel": "上週大小事開獎/EP50-上週大小事開獎-04-review-3.png",
+      "hash": "f9c85c28bfcce770829a61837ef9a7a0fd446b10e9bc523c64b0d4fc60ecec46",
+      "size": "1080x1080",
+      "method": "ffmpeg_rgba_pixels"
+    },
+    {
+      "rel": "上週大小事開獎/EP50-上週大小事開獎-05-review-4-close.png",
+      "hash": "043109b6aa3a1398ebd5e5a73d5fe66339d5f7abeb17658cdfdf68d0334160e4",
+      "size": "1080x1080",
+      "method": "ffmpeg_rgba_pixels"
+    },
+    {
+      "rel": "每週台股大小事/EP50-每週台股大小事-01-cover.png",
+      "hash": "e40ad2d0ffeb3f1540a303ca852889dcc00a23fb5b6edcc98422f2018ccc2aa7",
+      "size": "1080x1080",
+      "method": "ffmpeg_rgba_pixels"
+    },
+    {
+      "rel": "每週台股大小事/EP50-每週台股大小事-02-preview-1.png",
+      "hash": "88aca49048b5d6db5522d4733cd318491b00efa13729086312301d0717a48fef",
+      "size": "1080x1080",
+      "method": "ffmpeg_rgba_pixels"
+    },
+    {
+      "rel": "每週台股大小事/EP50-每週台股大小事-03-preview-2.png",
+      "hash": "798841747eb464f2aae2fff1fa617583b7b4b57f1bca60eadecf76759ad8f40d",
+      "size": "1080x1080",
+      "method": "ffmpeg_rgba_pixels"
+    },
+    {
+      "rel": "每週台股大小事/EP50-每週台股大小事-04-preview-3.png",
+      "hash": "1a93d4caf21d272e4d96d2996fbba3df91f30415692bd561bf564b20c63c1d9e",
+      "size": "1080x1080",
+      "method": "ffmpeg_rgba_pixels"
+    }
+  ]
+}

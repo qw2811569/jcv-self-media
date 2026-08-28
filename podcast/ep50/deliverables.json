@@ -17,14 +17,31 @@
     },
     "market_pack": "market-pack.json",
     "weekly_taiwan_watch": {
-      "status": "planned",
-      "scope_id": "weekly_taiwan_watch",
-      "since_episode": 46
+      "feed": "每週台股大小事/calendar-feed.json",
+      "calendar": "每週台股大小事/calendar.json",
+      "editorial": "每週台股大小事/editorial.json",
+      "card_data": "每週台股大小事/card-data.json",
+      "html": "每週台股大小事/EP50-每週台股大小事.html",
+      "cards": {
+        "cover": "每週台股大小事/EP50-每週台股大小事-01-cover.png",
+        "preview-1": "每週台股大小事/EP50-每週台股大小事-02-preview-1.png",
+        "preview-2": "每週台股大小事/EP50-每週台股大小事-03-preview-2.png",
+        "preview-3": "每週台股大小事/EP50-每週台股大小事-04-preview-3.png"
+      }
     },
     "weekly_event_review": {
-      "status": "planned",
-      "scope_id": "weekly_event_review",
-      "since_episode": 48
+      "feed": "上週大小事開獎/calendar-feed.json",
+      "calendar": "上週大小事開獎/calendar.json",
+      "editorial": "上週大小事開獎/editorial.json",
+      "card_data": "上週大小事開獎/card-data.json",
+      "html": "上週大小事開獎/EP50-上週大小事開獎.html",
+      "cards": {
+        "cover": "上週大小事開獎/EP50-上週大小事開獎-01-cover.png",
+        "review-1": "上週大小事開獎/EP50-上週大小事開獎-02-review-1.png",
+        "review-2": "上週大小事開獎/EP50-上週大小事開獎-03-review-2.png",
+        "review-3": "上週大小事開獎/EP50-上週大小事開獎-04-review-3.png",
+        "review-4-close": "上週大小事開獎/EP50-上週大小事開獎-05-review-4-close.png"
+      }
     }
   },
   "contract_ref": {

@@ -31,7 +31,15 @@ export const CAROUSEL_AUDIENCE_FIELDS = Object.freeze([
   'stock_or_financial_payoff',
   'next_public_checkpoint',
 ])
-export const isCarouselArtifactRel = (rel) => /\.(?:html?|png|jpe?g|webp)$/i.test(String(rel))
+const NON_CAROUSEL_SOURCE_ROOTS = new Set([
+  '.editorial-intake-staging',
+  'editorial-intake-sources',
+])
+export const isCarouselArtifactRel = (rel) => {
+  const normalized = String(rel).replaceAll('\\', '/').replace(/^\.\//, '')
+  const [root] = normalized.split('/')
+  return !NON_CAROUSEL_SOURCE_ROOTS.has(root) && /\.(?:html?|png|jpe?g|webp)$/i.test(normalized)
+}
 
 export class AudienceArtifactOperationalError extends Error {
   constructor(message) {

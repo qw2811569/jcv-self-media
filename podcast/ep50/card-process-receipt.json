@@ -1,0 +1,174 @@
+{
+  "episode": "EP50",
+  "reviews": [
+    {
+      "scope": "上週大小事開獎",
+      "reviewed_at": "2026-08-28 22:29:51",
+      "reviewers": [
+        "Codex（current 9 張 1080／240px、來源與文案復核）",
+        "Claude CLI（R6 單句 delta＋R4 current 9 張敵意復核）"
+      ],
+      "audited": [
+        "audience-and-tone.md",
+        "voice-profile-奎叔.md",
+        "card-format-system.md",
+        "ep50/audience-brief.json",
+        "ep50/event-review-verdicts.json",
+        "ep50/card-qa.config.json",
+        "ep50/上週大小事開獎/editorial.json",
+        "ep50/上週大小事開獎/EP50-上週大小事開獎.html",
+        "ep50/上週大小事開獎/EP50-上週大小事開獎-01-cover.png",
+        "ep50/上週大小事開獎/EP50-上週大小事開獎-02-review-1.png",
+        "ep50/上週大小事開獎/EP50-上週大小事開獎-03-review-2.png",
+        "ep50/上週大小事開獎/EP50-上週大小事開獎-04-review-3.png",
+        "ep50/上週大小事開獎/EP50-上週大小事開獎-05-review-4-close.png",
+        "ep48/上週大小事開獎/EP48-上週大小事開獎.html"
+      ],
+      "items": {
+        "CARD-COPY-04": {
+          "status": "pass",
+          "note": "none。五張 current PNG 已逐張看過；封面用台光電除息後漲回與市場廣度三成六的衝突進場，四張內頁各自交付價格反應、目前判斷與下一個檢查點。公開文案沒有第一人稱、工整口號或輸贏包裝。"
+        },
+        "CARD-COPY-05": {
+          "status": "pass",
+          "note": "none。卡面沒有 renderer、receipt、agent、round、QA、分工、資料管線或另一份卡等製作過程文字。"
+        },
+        "CARD-ILLO-02": {
+          "status": "n_a",
+          "note": "n/a。全系列為 deterministic HTML/CSS 加瀏覽器截圖，AI 生圖 0 輪。"
+        },
+        "CARD-PROC-01": {
+          "status": "pass",
+          "note": "動手前與修正時實讀 audience-and-tone.md、voice-profile-奎叔.md、card-format-system.md、ep50/audience-brief.json、event-review-verdicts.json、current editorial／HTML／五張 PNG、EP48 同系列 HTML；另以 current 240px contact sheet 檢查封面掃讀。"
+        },
+        "CARD-PROC-02": {
+          "status": "pass",
+          "note": "Codex 逐張檢查 current 1080／240px、來源與用詞；Claude 多輪敵意復核先後攔下未發生事件寫成結果、日期錯綁、未定義術語、需求升級成訂單與壞斷行。Codex 修正後，Claude R6 對 final 單句 delta APPROVE。核准只涵蓋 2026-08-28(Fri) 22:00 前 snapshot，不是事件後發布核准。"
+        },
+        "CARD-COVER-02": {
+          "status": "pass",
+          "note": "主標：台光電除息後漲回，廣度卻只剩三成六\n具體錨點：台光電 (2383)、2026-08-28(Fri)、711／1,968 與三成六\n觀眾問題：AI 需求與台光電漲回偏多，為何利率與市場廣度都沒跟上\n淘汰平淡候選：上週四件大事回顧，因沒有價格衝突與下一關而退稿"
+        },
+        "CARD-AUD-01": {
+          "status": "pass",
+          "note": "primary entry state=newcomer。封面先交付台光電漲回但廣度只有三成六；卡 2 補高力 (8996)／健策 (3653) 與 AI 伺服器散熱關係，卡 3 寫清民間內需年化季增口徑，卡 4 維持 Jackson Hole 事前條件，卡 5 分開兩個除息日並給 711／1,968。每頁都有可推翻判斷與 next checkpoint。"
+        }
+      },
+      "cards": [
+        {
+          "rel": "上週大小事開獎/EP50-上週大小事開獎.html",
+          "sha256": "daecf3813acda8671a58028e0c2058a6945e6389f3f7662f78c4fc1a0bc5dbc6"
+        }
+      ],
+      "audience": {
+        "brief_sha256": "87e123914b48bc1e284241c808233ed0ff6817a894972559d1dfa32cdc4b7e47",
+        "audience_version": "1.6",
+        "primary_entry_state": "newcomer",
+        "scope": "上週大小事開獎",
+        "audience_binding": "override",
+        "named_subject": "輝達財報、美國 PCE 與 GDP、Jackson Hole 演說，以及大聯大、川湖、台光電除息後的市場廣度。",
+        "current_conflict": "AI 需求過關、台光電除息後漲回，都偏多，但兩市上漲家數只剩約三成六；事件利多不等於多數股票都有行情。",
+        "stock_or_financial_payoff": "每頁先給已發生的價格反應，再給一個可被推翻的判斷與下一個檢查點；不用「命中」或「勝率」把事件回顧包裝成點數。",
+        "next_public_checkpoint": "Jackson Hole 頁在 2026-08-28(Fri) 22:00 演說前保持事前條件；演說後先看美國十年期公債殖利率，2026-08-31(Mon) 再剔除 MSCI 尾盤後重看廣度。",
+        "canonical_refs": [
+          {
+            "rel": "audience-and-tone.md",
+            "sha256": "57228af78decec2c3fed687abca1a4389a0aa96c63ecfb824c83a9f63771946d"
+          },
+          {
+            "rel": "voice-profile-奎叔.md",
+            "sha256": "961a7e5f0f93574eebb0eca3cfb6c283a4a6d83d8f69e2a65267ad64b15ce265"
+          },
+          {
+            "rel": "card-format-system.md",
+            "sha256": "6d78652816329ad1dc48fdb0d8567de388526dbe2732b12d1979cb2243548374"
+          }
+        ]
+      }
+    },
+    {
+      "scope": "每週台股大小事",
+      "reviewed_at": "2026-08-28 22:29:51",
+      "reviewers": [
+        "Codex（current 9 張 1080／240px、來源與文案復核）",
+        "Claude CLI（R4 current 9 張＋R6 unchanged-byte 復核）"
+      ],
+      "audited": [
+        "audience-and-tone.md",
+        "voice-profile-奎叔.md",
+        "card-format-system.md",
+        "ep50/audience-brief.json",
+        "ep50/card-qa.config.json",
+        "ep50/每週台股大小事/editorial.json",
+        "ep50/每週台股大小事/EP50-每週台股大小事.html",
+        "ep50/每週台股大小事/EP50-每週台股大小事-01-cover.png",
+        "ep50/每週台股大小事/EP50-每週台股大小事-02-preview-1.png",
+        "ep50/每週台股大小事/EP50-每週台股大小事-03-preview-2.png",
+        "ep50/每週台股大小事/EP50-每週台股大小事-04-preview-3.png",
+        "ep48/每週台股大小事/EP48-每週台股大小事.html"
+      ],
+      "items": {
+        "CARD-COPY-04": {
+          "status": "pass",
+          "note": "none。四張 current PNG 已逐張看過；封面先給尾盤量與 AI 傳導的衝突，三張事件卡分別交付 MSCI、Broadcom 與美國就業的判斷期限。沒有第一人稱、自我指涉或重複 Broadcom 同一結論。"
+        },
+        "CARD-COPY-05": {
+          "status": "pass",
+          "note": "none。卡面沒有 renderer、receipt、agent、round、QA、分工、資料管線或另一份卡等製作過程文字。"
+        },
+        "CARD-ILLO-02": {
+          "status": "n_a",
+          "note": "n/a。全系列為 deterministic HTML/CSS 加瀏覽器截圖，AI 生圖 0 輪。"
+        },
+        "CARD-PROC-01": {
+          "status": "pass",
+          "note": "動手前與修正時實讀 audience-and-tone.md、voice-profile-奎叔.md、card-format-system.md、ep50/audience-brief.json、current editorial／HTML／四張 PNG、EP48 同系列 HTML；另以 current 240px contact sheet 檢查封面與核心 payoff。"
+        },
+        "CARD-PROC-02": {
+          "status": "pass",
+          "note": "Codex 逐張檢查 current 1080／240px、來源與用詞；Claude 多輪敵意復核攔下封面空泛、ABF 未翻白話、伺服器三檔未清楚交付、需求誤寫成訂單與 CJK 斷詞。final forward 四張在 R4 APPROVE，後續 R5／R6 以 byte comparison 確認完全未變。"
+        },
+        "CARD-COVER-02": {
+          "status": "pass",
+          "note": "主標：先拆尾盤量，再驗 AI 傳導\n具體錨點：MSCI、Broadcom、美國就業與 2026-08-31(Mon) 至 2026-09-04(Fri)\n觀眾問題：剔除被動尾盤量後，高階載板能否贏過伺服器組裝與大盤\n淘汰平淡候選：每週台股大小事，因只有系列名、沒有本期衝突而退稿"
+        },
+        "CARD-AUD-01": {
+          "status": "pass",
+          "note": "primary entry state=newcomer。封面先交付三個事件的一條驗證線；MSCI 卡說明被動量隔日才驗，Broadcom 卡先用白話定義 ABF，再完整列南電、欣興、景碩與英業達、廣達、緯創，就業卡交付長債與高估值電子股的撤回條件。三張都有何時驗證與何時推翻。"
+        }
+      },
+      "cards": [
+        {
+          "rel": "每週台股大小事/EP50-每週台股大小事.html",
+          "sha256": "a7ac6714f33a1bdf7ba4e041b5864e0cb107da19e6154f72b65f0a6aa9239884"
+        }
+      ],
+      "audience": {
+        "brief_sha256": "87e123914b48bc1e284241c808233ed0ff6817a894972559d1dfa32cdc4b7e47",
+        "audience_version": "1.6",
+        "primary_entry_state": "newcomer",
+        "scope": "每週台股大小事",
+        "audience_binding": "override",
+        "named_subject": "2026-08-31(Mon) MSCI 尾盤換股、2026-09-03(Thu) Broadcom 財報，以及 2026-09-04(Fri) 美國八月就業報告。",
+        "current_conflict": "MSCI 會製造一次性成交量，Broadcom 驗 AI 需求能否傳到台股，就業與長債則會檢查利率敏感的電子股能不能承受壓力。",
+        "stock_or_financial_payoff": "Broadcom 頁具名對比 ABF 的南電、欣興、景碩，與伺服器組裝的英業達、廣達、緯創；讀者知道事件後要比什麼，不只看漲跌。",
+        "next_public_checkpoint": "2026-09-01(Tue) 先驗 MSCI 被動買盤退場後的量價；2026-09-04(Fri) 比較 ABF、伺服器組裝與大盤；2026-09-07(Mon) 再驗利率壓力。",
+        "canonical_refs": [
+          {
+            "rel": "audience-and-tone.md",
+            "sha256": "57228af78decec2c3fed687abca1a4389a0aa96c63ecfb824c83a9f63771946d"
+          },
+          {
+            "rel": "voice-profile-奎叔.md",
+            "sha256": "961a7e5f0f93574eebb0eca3cfb6c283a4a6d83d8f69e2a65267ad64b15ce265"
+          },
+          {
+            "rel": "card-format-system.md",
+            "sha256": "6d78652816329ad1dc48fdb0d8567de388526dbe2732b12d1979cb2243548374"
+          }
+        ]
+      }
+    }
+  ],
+  "_purpose": "§Z 矩陣「只能靠人」那幾條的收據。綁卡面 source 的 SHA-256，綁定檔一改就失效。"
+}

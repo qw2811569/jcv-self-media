@@ -92,6 +92,51 @@ test('EP46 fri 合法一封面、四事件與四判讀 PASS', () => {
   assert.match(result.lines[4], /2026-08-20\(Thu\).*精確時間未定/)
 })
 
+test('EP50 起前瞻封面必須寫本期衝突，不得只印系列名', () => {
+  const root = caseRoot('episode-specific-cover')
+  const seriesDir = path.join(root, 'ep46', '每週台股大小事')
+  const feedPath = path.join(seriesDir, 'calendar-feed.json')
+  mutateJson(feedPath, (feed) => { feed.episode = 'EP50' })
+  const feedRaw = readFileSync(feedPath, 'utf8')
+  const feed = JSON.parse(feedRaw)
+  const calendarPath = path.join(seriesDir, 'calendar.json')
+  writeFileSync(calendarPath, serializeJson(generateWeeklyTaiwanWatchCalendar(feed, feedRaw)))
+  const calendarRaw = readFileSync(calendarPath, 'utf8')
+  const editorialPath = path.join(seriesDir, 'editorial.json')
+  mutateJson(editorialPath, (editorial) => {
+    editorial.episode = 'EP50'
+    editorial.calendar_sha256 = hashText(calendarRaw)
+    editorial.cover.headline = '每週台股大小事'
+  })
+  assert.throws(
+    () => buildWeeklyTaiwanWatch(loadWeeklyTaiwanWatch(seriesDir), { requireApproval: true }),
+    /本期具體衝突/u,
+  )
+  mutateJson(editorialPath, (editorial) => {
+    editorial.cover.headline = '先拆尾盤量，再驗 AI 傳導'
+  })
+  const data = buildWeeklyTaiwanWatch(loadWeeklyTaiwanWatch(seriesDir), { requireApproval: true })
+  assert.match(renderWeeklyTaiwanWatchHtml(data, { reviewStatus: 'approved' }), /cover-card dynamic-headline/u)
+})
+
+test('常見 CJK 財經詞在標題與正文都用 nowrap 保護，避免修稿後拆字', () => {
+  const root = caseRoot('cjk-nowrap')
+  const data = buildWeeklyTaiwanWatch(
+    loadWeeklyTaiwanWatch(path.join(root, 'ep46', '每週台股大小事')),
+    { requireApproval: true },
+  )
+  data.cover.question = '利率壓力沒有消失，先看市場廣度。'
+  data.cards[0].headline = 'Broadcom 先驗需求與訂單，再驗台股傳導'
+  data.cards[0].watch = '高估值電子股要靠獲利扛住。'
+  const html = renderWeeklyTaiwanWatchHtml(data, { reviewStatus: 'approved' })
+  assert.match(html, /先驗<span class="nowrap">需求<\/span>/u)
+  assert.match(html, /<span class="nowrap">訂單<\/span>/u)
+  assert.match(html, /<span class="nowrap">台股傳導<\/span>/u)
+  assert.match(html, /沒有<span class="nowrap">消失<\/span>/u)
+  assert.match(html, /<span class="nowrap">市場廣度<\/span>/u)
+  assert.match(html, /<span class="nowrap">高估值<\/span>電子股/u)
+})
+
 test('review gate 可驗 pending／partial 技術產物，release gate 仍擋簽核與覆蓋率', () => {
   const root = caseRoot('review-stage')
   const seriesDir = path.join(root, 'ep46', '每週台股大小事')

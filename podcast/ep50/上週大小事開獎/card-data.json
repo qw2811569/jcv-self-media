@@ -1,0 +1,221 @@
+{
+  "schema_version": "weekly-taiwan-watch-card-data/v3",
+  "episode": "EP50",
+  "series": "大小事後來呢",
+  "window": {
+    "start": "2026-08-26",
+    "end": "2026-08-28",
+    "timezone": "Asia/Taipei"
+  },
+  "built_from": {
+    "feed_sha256": "8a0197250f663e370f93d20601c983ff056c0397b081e8e429639e34d49391af",
+    "calendar_sha256": "bb3c4e321177325b58b8bd60d1a1596d032f6f2973b47f5a65a1c06e7d9394a6",
+    "editorial_sha256": "2869fa1fbe5b62e4392dc8f82f66585f5a698b68fc4736906431338a8ef5d1ac"
+  },
+  "cover": {
+    "index": 1,
+    "role": "cover",
+    "kicker": "輝達、PCE、除息、Jackson Hole",
+    "scope": "四件消息之後，回看價格與下一關",
+    "date_range": "2026-08-26(Wed) 至 2026-08-28(Fri)",
+    "headline": "台光電除息後漲回，廣度卻只剩三成六",
+    "box_label": "消息後來呢",
+    "question": "輝達需求過關、台光電也漲回，利率和廣度卻沒跟上。真正留下哪條線？",
+    "footer_left": "台灣事件 × 1",
+    "footer_right": "全球事件 × 3｜資料截至 2026-08-28(Fri)",
+    "events": [
+      {
+        "date_label": "2026-08-27(Thu)",
+        "market_label": "全球",
+        "title": "輝達 FY27 Q2 財報公布",
+        "lens_label": "價差來源",
+        "lens_text": "高力同日多了七月自結獲利，健策則在財報前一天先漲停。"
+      },
+      {
+        "date_label": "2026-08-26(Wed)",
+        "market_label": "全球",
+        "title": "美國七月 PCE 與第二季 GDP 二估",
+        "lens_label": "真正差異",
+        "lens_text": "整體 GDP 沒上修，民間內需卻更強，降息空間沒跟著變大。"
+      },
+      {
+        "date_label": "2026-08-28(Fri)",
+        "market_label": "全球",
+        "title": "Jackson Hole 主席演說待公布",
+        "lens_label": "市場驗證",
+        "lens_text": "講稿轉鴿、長債殖利率卻不降，先不當估值利多。"
+      },
+      {
+        "date_label": "2026-08-27(Thu) 至 2026-08-28(Fri)",
+        "market_label": "台灣",
+        "title": "三檔除息約扣六點",
+        "lens_label": "還原後檢查",
+        "lens_text": "六點分兩天扣；即使還原指數，8 月 28 日上漲家數仍不變。"
+      }
+    ]
+  },
+  "cards": [
+    {
+      "index": 2,
+      "role": "review-1",
+      "event_id": "nvidia-fy27q2-preview",
+      "evidence_claim_ids": [
+        "nvidia-results-and-taiwan-reaction"
+      ],
+      "market": "global",
+      "section": "review",
+      "date_label": "2026-08-27(Thu)",
+      "time_label": null,
+      "title": "輝達 FY27 Q2 財報公布",
+      "headline": "輝達需求過關，高力仍要看自己",
+      "fact": "輝達下一季營收指引續增，毛利率守在七成五附近，資料中心營收年增超過一倍。",
+      "box_label": "消息之後",
+      "watch": "兩家都做 AI 伺服器散熱。高力 (8996) 價格先贏健策 (3653)，接著看獲利能不能證明差距。",
+      "details": [
+        {
+          "label": "價差來源",
+          "text": "高力同日多了七月自結獲利，健策則在財報前一天先漲停。"
+        },
+        {
+          "label": "台股反應",
+          "text": "8 月 26 日到 28 日，高力約漲 6%，健策約漲 1%。"
+        },
+        {
+          "label": "目前判斷",
+          "text": "價格先選高力；後續排序看兩家公司營收與獲利。"
+        },
+        {
+          "label": "下一個檢查點",
+          "text": "2026-09-03(Thu) 再驗 ASIC 與高速網路需求。"
+        }
+      ],
+      "uncertainty": null,
+      "source_labels": [
+        "官方：NVIDIA／TWSE",
+        "交叉：Reuters／MoneyDJ"
+      ],
+      "footer_note": "需求過關後，供應鏈仍由個別獲利決定排序",
+      "tone": "light"
+    },
+    {
+      "index": 3,
+      "role": "review-2",
+      "event_id": "us-july-pce-q2-gdp-preview",
+      "evidence_claim_ids": [
+        "pce-result",
+        "gdp-result"
+      ],
+      "market": "global",
+      "section": "review",
+      "date_label": "2026-08-26(Wed)",
+      "time_label": null,
+      "title": "美國七月 PCE 與第二季 GDP 二估",
+      "headline": "內需上修，通膨還降不下來",
+      "fact": "七月 PCE 年增 3.7%，第二季整體 GDP 維持 1.5%，民間內需年化季增上修到 4.2%。",
+      "box_label": "消息之後",
+      "watch": "GDP 標題偏弱，民間內需卻上修；高估值電子股仍要靠獲利消化估值。",
+      "details": [
+        {
+          "label": "真正差異",
+          "text": "整體 GDP 沒上修，民間內需卻更強，降息空間沒跟著變大。"
+        },
+        {
+          "label": "利率含意",
+          "text": "需求沒有明顯轉弱，長債壓力也沒有因此解除。"
+        },
+        {
+          "label": "目前判斷",
+          "text": "九月 FOMC 前，長債殖利率仍是高估值電子股的天花板。"
+        },
+        {
+          "label": "下一個檢查點",
+          "text": "2026-09-16(Wed) 看聯準會有沒有真正改變利率路徑。"
+        }
+      ],
+      "uncertainty": null,
+      "source_labels": [
+        "官方：BEA",
+        "交叉：Reuters"
+      ],
+      "footer_note": "物價漲幅沒有明顯放緩，估值順風仍缺席",
+      "tone": "light"
+    },
+    {
+      "index": 4,
+      "role": "review-3",
+      "event_id": "jackson-hole-2026-preview",
+      "evidence_claim_ids": [
+        "jackson-hole-speech-time"
+      ],
+      "market": "global",
+      "section": "review",
+      "date_label": "2026-08-28(Fri)",
+      "time_label": "台灣時間 22:00｜Warsh 主題演說",
+      "title": "Jackson Hole 主席演說待公布",
+      "headline": "轉鴿要過兩關：講稿與長債",
+      "fact": "Jackson Hole 年會已開始，真正影響利率定價的是主席 Warsh 的主題演說。",
+      "box_label": "消息之後",
+      "watch": "會議主題不是台股重點；通膨排序有沒有改、長債殖利率有沒有跟著動，才會改變估值。",
+      "details": [
+        {
+          "label": "市場驗證",
+          "text": "講稿轉鴿、長債殖利率卻不降，先不當估值利多。"
+        },
+        {
+          "label": "目前判斷",
+          "text": "若仍把通膨放前面，長債壓力就延續；明確轉鴿才往下看。"
+        },
+        {
+          "label": "下一個檢查點",
+          "text": "演說後先看十年期美債殖利率，再看高估值電子股。"
+        }
+      ],
+      "uncertainty": null,
+      "source_labels": [
+        "官方：Kansas City Fed",
+        "交叉：AP"
+      ],
+      "footer_note": "文字與市場價格同方向，利率壓力才算鬆動",
+      "tone": "light"
+    },
+    {
+      "index": 5,
+      "role": "review-4-close",
+      "event_id": "tw-ex-dividend-adjustment-preview",
+      "evidence_claim_ids": [
+        "ex-dividend-schedule",
+        "friday-market-breadth"
+      ],
+      "market": "taiwan",
+      "section": "review",
+      "date_label": "2026-08-27(Thu) 至 2026-08-28(Fri)",
+      "time_label": null,
+      "title": "三檔除息約扣六點",
+      "headline": "除息只改指數，廣度還是很窄",
+      "fact": "大聯大、川湖在 2026-08-27(Thu) 除息，台光電 (2383) 在 2026-08-28(Fri) 除息；三檔合計約扣加權指數六點。",
+      "box_label": "消息之後",
+      "watch": "大聯大、川湖、台光電的除息只能校正指數；兩市上漲家數縮到三成六，主因仍是市場集中。",
+      "details": [
+        {
+          "label": "還原後檢查",
+          "text": "六點分兩天扣；即使還原指數，8 月 28 日上漲家數仍不變。"
+        },
+        {
+          "label": "盤面反應",
+          "text": "2026-08-28(Fri) 兩市 1,968 檔普通股，只有 711 檔上漲。"
+        },
+        {
+          "label": "目前判斷",
+          "text": "除息還原後，市場仍集中；2026-08-31(Mon) 先剔除 MSCI 尾盤換股，再看廣度。"
+        }
+      ],
+      "uncertainty": null,
+      "source_labels": [
+        "官方：TWSE",
+        "交叉：經濟日報"
+      ],
+      "footer_note": "指數可校正，參與家數不能靠除息補回來",
+      "tone": "dark"
+    }
+  ]
+}

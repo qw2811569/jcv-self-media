@@ -3,6 +3,13 @@ import path from 'node:path'
 
 const CARD_IMAGE = /\.(?:png|jpe?g)$/iu
 const CARD_HTML = /\.html?$/iu
+const NON_CARD_SOURCE_ROOTS = new Set(['.editorial-intake-staging', 'editorial-intake-sources'])
+
+const isRenderedCardArtifactRel = (rel) => {
+  const normalized = String(rel).replaceAll('\\', '/').replace(/^\.\//, '')
+  const [root] = normalized.split('/')
+  return !NON_CARD_SOURCE_ROOTS.has(root)
+}
 
 const toPosix = (value) => value.split(path.sep).join('/')
 
@@ -46,8 +53,8 @@ function readJson(file, label, errors) {
 export function inspectCardOutputApplicability(episodeDir, { receiptNames = [] } = {}) {
   const errors = []
   const files = walkFiles(episodeDir)
-  const imageFiles = files.filter((file) => CARD_IMAGE.test(file.rel))
-  const htmlFiles = files.filter((file) => CARD_HTML.test(file.rel))
+  const imageFiles = files.filter((file) => isRenderedCardArtifactRel(file.rel) && CARD_IMAGE.test(file.rel))
+  const htmlFiles = files.filter((file) => isRenderedCardArtifactRel(file.rel) && CARD_HTML.test(file.rel))
   const signals = []
 
   if (htmlFiles.length) signals.push(`current HTML/HTM ${htmlFiles.length} 份`)
@@ -91,5 +98,5 @@ export function inspectCardOutputApplicability(episodeDir, { receiptNames = [] }
   }
 }
 
-export const isCardImageRel = (rel) => CARD_IMAGE.test(String(rel))
-export const isCardHtmlRel = (rel) => CARD_HTML.test(String(rel))
+export const isCardImageRel = (rel) => isRenderedCardArtifactRel(rel) && CARD_IMAGE.test(String(rel))
+export const isCardHtmlRel = (rel) => isRenderedCardArtifactRel(rel) && CARD_HTML.test(String(rel))
