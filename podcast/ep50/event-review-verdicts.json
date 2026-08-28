@@ -2,7 +2,7 @@
   "schema_version": "friday-event-review/v1",
   "episode": "ep50",
   "air_date": "2026-08-28",
-  "status": "authoring",
+  "status": "recording_ready",
   "legacy_stance_basis": "reconstructed_from_published_episode",
   "source_register": {
     "path": "ep48/每週台股大小事/calendar.json",
@@ -12,46 +12,104 @@
     {
       "event_id": "nvidia-fy27q2-preview",
       "source_event_id": "nvidia-fy27q2-preview",
-      "outcome": "待研究",
-      "stance": "待研究",
+      "outcome": "兌現",
+      "stance": "維持",
       "linked_call_id": null,
       "date": "2026-08-27",
-      "source": [],
-      "checkpoint": "2026-08-28",
-      "broadcast": false
+      "source": [
+        {
+          "kind": "official",
+          "title": "NVIDIA Announces Financial Results for Second Quarter Fiscal 2027",
+          "url": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-second-quarter-fiscal-2027",
+          "as_of": "2026-08-27"
+        },
+        {
+          "kind": "news",
+          "title": "Nvidia forecasts quarterly revenue above estimates",
+          "url": "https://www.reuters.com/business/media-telecom/nvidia-forecasts-quarterly-revenue-above-estimates-2026-08-26/",
+          "as_of": "2026-08-27"
+        }
+      ],
+      "checkpoint": "2026-09-03",
+      "broadcast": true
     },
     {
       "event_id": "us-july-pce-q2-gdp-preview",
       "source_event_id": "us-july-pce-q2-gdp-preview",
-      "outcome": "待研究",
-      "stance": "待研究",
+      "outcome": "兌現",
+      "stance": "修正",
       "linked_call_id": null,
       "date": "2026-08-26",
-      "source": [],
-      "checkpoint": "2026-08-28",
-      "broadcast": false
+      "source": [
+        {
+          "kind": "official",
+          "title": "GDP Second Estimate and Corporate Profits, 2nd Quarter 2026",
+          "url": "https://www.bea.gov/news/2026/gdp-second-estimate-and-corporate-profits-2nd-quarter-2026",
+          "as_of": "2026-08-26"
+        },
+        {
+          "kind": "news",
+          "title": "US inflation remains sticky in July; 2nd-quarter GDP unrevised at 1.5 percent",
+          "url": "https://www.reuters.com/business/us-inflation-remains-sticky-july-2nd-quarter-gdp-unrevised-15-2026-08-26/",
+          "as_of": "2026-08-26"
+        }
+      ],
+      "checkpoint": "2026-09-16",
+      "broadcast": true
     },
     {
       "event_id": "jackson-hole-2026-preview",
       "source_event_id": "jackson-hole-2026-preview",
-      "outcome": "待研究",
-      "stance": "待研究",
+      "outcome": "延後",
+      "stance": "待公布",
       "linked_call_id": null,
       "date": "2026-08-27",
-      "source": [],
+      "source": [
+        {
+          "kind": "official",
+          "title": "Jackson Hole Economic Policy Symposium 2026",
+          "url": "https://www.kansascityfed.org/research/jackson-hole-economic-symposium/2026/",
+          "as_of": "2026-08-28"
+        },
+        {
+          "kind": "news",
+          "title": "Will Warsh's Jackson Hole speech be a course correction or detour?",
+          "url": "https://kelo.com/2026/08/28/will-warshs-jackson-hole-speech-be-a-course-correction-or-detour/",
+          "as_of": "2026-08-28"
+        }
+      ],
       "checkpoint": "2026-08-29",
-      "broadcast": false
+      "broadcast": true
     },
     {
       "event_id": "tw-ex-dividend-adjustment-preview",
       "source_event_id": "tw-ex-dividend-adjustment-preview",
-      "outcome": "待研究",
-      "stance": "待研究",
+      "outcome": "兌現",
+      "stance": "修正",
       "linked_call_id": null,
       "date": "2026-08-27",
-      "source": [],
+      "source": [
+        {
+          "kind": "official",
+          "title": "除權除息預告表",
+          "url": "https://www.twse.com.tw/rwd/zh/exRight/TWT48U?response=json",
+          "as_of": "2026-08-28"
+        },
+        {
+          "kind": "secondary",
+          "title": "2026 年除息影響點數",
+          "url": "https://www.cathayfut.com.tw/include/ShowPDF.ashx?fid=QV9odHRwOi8vMTAuOTMuMTk1Ljg2L3VwbG9hZC9GUlIvcmVzZWFyY2hSZXBvcnQvNmI4ZTZlNzc1MDAwMDAwMGE0MjY5NTkwZDU4N2E3M2EucGRm",
+          "as_of": "2026-08-28"
+        },
+        {
+          "kind": "news",
+          "title": "CCL 大廠台光電除息 25 元，上漲 140 元完成填息",
+          "url": "https://money.udn.com/money/story/5710/9719393",
+          "as_of": "2026-08-28"
+        }
+      ],
       "checkpoint": "2026-08-28",
-      "broadcast": false
+      "broadcast": true
     }
   ]
 }

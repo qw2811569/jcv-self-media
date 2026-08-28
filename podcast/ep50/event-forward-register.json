@@ -2,6 +2,79 @@
   "schema_version": "friday-event-forward/v1",
   "episode": "ep50",
   "air_date": "2026-08-28",
-  "status": "authoring",
-  "events": []
+  "status": "recording_ready",
+  "events": [
+    {
+      "event_id": "msci-august-review-effective-close",
+      "stance": "八月三十一號尾盤先視為被動換股，不追納入股；九月一號在被動買盤消失後仍守住量價，才算趨勢。若隔日外資續買且放量上攻，撤回利多出盡的防守。",
+      "linked_call_id": null,
+      "date": "2026-08-31",
+      "source": [
+        {
+          "kind": "official",
+          "title": "MSCI Global Standard Indexes August 2026 Index Review",
+          "url": "https://app2.msci.com/webapp/index_ann/DocGet?format=html&lang=en&pub_key=vhApk7vS6TE%3D",
+          "as_of": "2026-08-12"
+        },
+        {
+          "kind": "news",
+          "title": "記憶體雙雄卡位下周 MSCI 調整",
+          "url": "https://finance.ettoday.net/news/3227225",
+          "as_of": "2026-08-28"
+        },
+        {
+          "kind": "news",
+          "title": "金居及大量科技獲增列小型股成分股",
+          "url": "https://news.cnyes.com/news/id/6574837",
+          "as_of": "2026-08-13"
+        }
+      ],
+      "checkpoint": "2026-09-01",
+      "broadcast": true
+    },
+    {
+      "event_id": "broadcom-fy26q3-results",
+      "stance": "第一關看 Broadcom 是否至少維持 FY27 AI 半導體營收超過一千億美元與高速網路展望，下修就撤回需求外溢前提；只維持不保證股價上漲。第二關看九月四號 ABF 等權組合能否同時跑贏組裝與加權，否則撤回台股傳導主張。",
+      "linked_call_id": null,
+      "date": "2026-09-03",
+      "source": [
+        {
+          "kind": "official",
+          "title": "Broadcom to Announce Third Quarter Fiscal Year 2026 Financial Results",
+          "url": "https://www.broadcom.com/company/news/financial-releases/64621",
+          "as_of": "2026-08-03"
+        },
+        {
+          "kind": "news",
+          "title": "Broadcom Q3 earnings preview: AI demand faces a tougher test",
+          "url": "https://www.ig.com/uk/news-and-trade-ideas/broadcom-q3-earnings-preview--ai-demand-faces-a-tougher-test-260825",
+          "as_of": "2026-08-25"
+        }
+      ],
+      "checkpoint": "2026-09-04",
+      "broadcast": true
+    },
+    {
+      "event_id": "us-august-employment-situation",
+      "stance": "若就業轉強並推升長債殖利率，九月七號 ABF 仍須跑贏大盤，否則宏觀壓力優先解釋。",
+      "linked_call_id": null,
+      "date": "2026-09-04",
+      "source": [
+        {
+          "kind": "official",
+          "title": "Schedule of Selected Releases for September 2026",
+          "url": "https://www.bls.gov/schedule/2026/09_sched.htm",
+          "as_of": "2026-08-28"
+        },
+        {
+          "kind": "news",
+          "title": "The Week Ahead: August Jobs Report Takes Center Stage",
+          "url": "https://www.schaeffersresearch.com/content/news/2026/08/27/the-week-ahead-august-jobs-report-takes-center-stage",
+          "as_of": "2026-08-27"
+        }
+      ],
+      "checkpoint": "2026-09-07",
+      "broadcast": true
+    }
+  ]
 }

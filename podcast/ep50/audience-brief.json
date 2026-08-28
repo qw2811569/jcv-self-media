@@ -1,0 +1,81 @@
+{
+  "schema_version": "audience-brief/v1",
+  "episode": "EP50",
+  "audience_version": "1.6",
+  "canonical_refs": [
+    {
+      "rel": "audience-and-tone.md",
+      "sha256": "57228af78decec2c3fed687abca1a4389a0aa96c63ecfb824c83a9f63771946d"
+    },
+    {
+      "rel": "voice-profile-奎叔.md",
+      "sha256": "ec1af4aabdeace0dbc044e749394bce54e6f034dc75eefe98eaa3736ff794f46"
+    },
+    {
+      "rel": "card-format-system.md",
+      "sha256": "6d78652816329ad1dc48fdb0d8567de388526dbe2732b12d1979cb2243548374"
+    }
+  ],
+  "primary_entry_state": "newcomer",
+  "secondary_entry_state": "loyal",
+  "planned_outputs": [
+    "podcast"
+  ],
+  "carousel_scopes": [],
+  "content_job_primary": "公開對帳",
+  "content_job_secondary": [
+    "壓縮衝突",
+    "留下下一步"
+  ],
+  "named_subject": "EP48 七檔正式開獎與南電、欣興、景碩的 ABF 載板排序",
+  "current_conflict": "輝達證明 AI 建置需求還在，但 ABF 載板目前的相對強勢究竟只是跌深反彈，還是已經有營運證據可以支撐到下一週？",
+  "one_sentence_answer": "EP48 七檔只中三檔，這次我不靠漲幅補故事，研究首選是獲利已落地的南電，再看規模較完整的欣興；景碩有高彈性也有高資本支出風險，並分開用 Broadcom 的產業指引與台股相對報酬裁決。",
+  "minimum_context_for_newcomer": "EP48 曾把七檔股票依事前條件凍結，本集先完整揭露結果，再提出一條可在下週被推翻的新主張。",
+  "evidence": [
+    {
+      "claim": "EP48 七檔的機械開獎結果為一檔大中、兩檔中、四檔失準，沒有平手。",
+      "source": "ep50/research.md#2-ep48-七檔正式開獎"
+    },
+    {
+      "claim": "截至 2026-08-27(Thu)，ABF 三檔等權表現明顯領先 CCL 與 AI 伺服器組裝，且南電、景碩官方簡報已有獲利與產能證據。",
+      "source": "ep50/research.md#4-本集主張abf-載板不是整包-pcb"
+    }
+  ],
+  "stock_or_financial_payoff": "把南電、欣興、景碩分成確定性、規模與彈性三種角色，交代為何研究先排南電，也提醒 2026-08-31(Mon) 的 MSCI 尾盤量不能當成基本面確認。",
+  "next_public_checkpoint": "2026-08-31(Mon) 先隔離 MSCI 尾盤換股噪音；台北時間 2026-09-03(Thu) 清晨先檢查 Broadcom 是否至少維持 FY27 AI 半導體營收超過一千億美元與高速網路展望，2026-09-04(Fri) 收盤再檢查 ABF 等權組合相對 AI 伺服器組裝等權組合與加權指數是否續強。",
+  "conditional_topics": {
+    "performance": {
+      "applies": true,
+      "not_applicable_reason": null,
+      "denominator": "EP48 凍結的七筆股票 call，全數揭露，不刪失準項。",
+      "basis": "2026-08-21(Fri) 至 2026-08-28(Fri) 個股除權息還原總報酬，扣同窗 TAIEX 發行量加權股價報酬指數；判定沿原 issuance contract。",
+      "tracking_vs_holdings_boundary": "七檔結果是事前研究 call 的成績，不是主持人持股損益；金居等真實交易另放第三段。"
+    },
+    "valuation": {
+      "applies": false,
+      "not_applicable_reason": "本集回答正式開獎與下週產業傳導，不主張目前股價便宜、偏貴或可以追，也不做估值比較。",
+      "as_of": null,
+      "method_by_subject": null,
+      "financial_quality_check": null,
+      "post_snapshot_evidence": null
+    }
+  },
+  "audience_evidence": {
+    "observed_facts": [
+      "使用者已直接要求節目完整揭露錯誤、深入產業鏈與同業比較，並用下週可驗條件取代數據流水帳。"
+    ],
+    "inferences": [
+      "新觀眾需要先知道七檔從哪裡來；熟客最在意上次條件是否兌現，以及這次新主張何時開獎。"
+    ],
+    "unknowns": [
+      "新客與熟客比例、聽眾持倉、風險承受度，以及 ABF 題材的實際熟悉程度都未知。"
+    ],
+    "forbidden_inferences": [
+      "不得假設聽眾持有任何股票、看過 EP48 或 EP49，也不得把研究 call、盤中漲停與主持人實現獲利混成同一種成績。"
+    ]
+  },
+  "measurement": {
+    "hypothesis": "完整認錯後立即給具名排序與確切驗收日，比逐檔念完報酬更能讓聽眾留下來聽完核心段。",
+    "primary_metric": "Podcast 完成率"
+  }
+}

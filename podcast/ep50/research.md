@@ -1,0 +1,107 @@
+# EP50 研究底稿
+
+## 1. 範圍、口徑與先講清楚的缺口
+
+- EP50 播出日為 2026-08-28(Fri)。為了不再讓第一段拖累整集，本集大盤與族群快照凍結在 2026-08-27(Thu)，明確不含 2026-08-28(Fri)。來源：`editorial-intake.late-start.json`、`editorial-intake-sources/late-start/market-pack.late-start.json`、`sector-board.late-start.json`。
+- 研究是在 2026-08-28(Fri) 收盤後啟動，沒有收盤前候選底，也沒有 preclose 到 postclose delta。稿內不得聲稱主線在收盤前選定。
+- EP48 七檔母體的公開發布證明缺席。能確認的是 frozen card bytes、issuance contract 與機械開獎，口播應說「EP48 卡上凍結的七檔」，不能說「上集口頭公開講過七檔」。來源：`scoring-population.json`。
+- 個股報酬是除權息還原總報酬，扣同窗 TAIEX 發行量加權股價報酬指數；觀察窗為 2026-08-21(Fri) 至 2026-08-28(Fri)。這是研究 call 成績，不是主持人持倉損益。
+
+## 2. EP48 七檔正式開獎
+
+機械結果為一檔大中、兩檔中、四檔失準，命中率 42.9%。七檔全列，不刪失準項。來源：`verdicts.computed.json`、`scoring-population.json`。
+
+| 股票 | EP48 凍結角色 | 結果 | 相對大盤 | 編輯解讀 |
+|---|---|---:|---:|---|
+| 豐泰 | 法人買、價格未動，找埋伏 | 失準 | -5.6 個百分點 | 想找補漲，結果反而落後；這是方向錯。 |
+| 富喬 | 已發動、追高別上 | 失準 | +9.6 個百分點 | 沒追避開風險的說法沒有兌現，股價繼續跑。 |
+| 萬海 | 已發動、追高別上 | 大中 | -12.9 個百分點 | 七檔最明確的一筆，追高風險真的發生。 |
+| 大聯大 | 外資投信雙賣，流出要避 | 中 | -9.1 個百分點 | 籌碼警告兌現。 |
+| 強茂 | 外資投信雙賣，流出要避 | 失準 | +13.3 個百分點 | 七檔最大反向，不能再把雙賣直接當方向。 |
+| 楠梓電 | 看戲別當佈局 | 中 | +1.0 個百分點 | 依 frozen no-tie 契約判中，但優勢很薄，口播不誇大。 |
+| 興勤 | 看戲別當佈局 | 失準 | +3.2 個百分點 | 觀望判斷沒有替聽眾擋到機會成本。 |
+
+真正要回收的不是 42.9% 這個單週小樣本，而是兩個錯誤：第一，法人買但價格不動不必然是埋伏；第二，雙賣也不能不看價格與產業催化就直接判弱。萬海與大聯大說明風險格有用，強茂則把這套捷徑的弱點攤開。
+
+## 3. EP48 四件事件驗收
+
+### 3.1 輝達 FY27 Q2：兌現，維持
+
+EP48 沒猜財報數字，事前只看下一季指引與毛利率能否守住。結果營收 962 億美元、資料中心 890 億美元，分別年增 106% 與 117%；本季毛利率 75%，下一季營收指引約 1,080 億美元、毛利率約 74%。需求與毛利兩個問題都給了正面答案，但這只證明 AI 建置需求，不能證明每家台廠都有訂單。下一個 checkpoint 是台北時間 2026-09-03(Thu) 清晨的 Broadcom 財報，續驗需求能否從 GPU 外溢到 ASIC 與 networking。[NVIDIA 官方結果](https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-second-quarter-fiscal-2027)、[Reuters 第二源](https://www.reuters.com/business/media-telecom/nvidia-forecasts-quarterly-revenue-above-estimates-2026-08-26/)。
+
+### 3.2 美國七月 PCE 與第二季 GDP 二估：事件兌現，立場修正
+
+EP48 的話是「通膨沒下來，可能需要緊縮」的條件句，沒有給漲跌方向，所以不能事後包成命中。七月 PCE 月增 0.2%、年增 3.7%，核心年增 3.3%；第二季 GDP 二估維持年化 1.5%，但更貼近民間內需的私人國內最終銷售年化增速從 3.9% 上修到 4.2%，PCE 價格與核心 PCE 的季增年率也都往上修。結論不是「GDP 低所以聯準會轉鴿」，而是標題成長偏弱、民間需求仍強、通膨仍黏，長債壓力沒有被解除。下一個 checkpoint 是 2026-09-16(Wed) FOMC。[BEA PCE](https://www.bea.gov/news/2026/personal-income-and-outlays-july-2026)、[BEA GDP 二估](https://www.bea.gov/news/2026/gdp-second-estimate-and-corporate-profits-2nd-quarter-2026)、[Reuters 第二源](https://www.reuters.com/business/us-inflation-remains-sticky-july-2nd-quarter-gdp-unrevised-15-2026-08-26/)。
+
+### 3.3 傑克森霍爾：延後，待公布
+
+年會從 2026-08-27(Thu) 到 2026-08-29(Sat)，本集錄音時尚未結束。官方主題是金融創新對支付與政策的影響；不能在主席重點談話與完整議程走完前硬判多空。正式 checkpoint 留到 2026-08-29(Sat)。[Kansas City Fed 官方](https://www.kansascityfed.org/research/jackson-hole-economic-symposium/2026/)、[Reuters 轉載第二源](https://kelo.com/2026/08/28/will-warshs-jackson-hole-speech-be-a-course-correction-or-detour/)。
+
+### 3.4 除息扣點校正：事件兌現，精確點數立場修正
+
+大聯大、川湖於 2026-08-27(Thu) 除息，台光電於 2026-08-28(Fri) 除息，日期與「先還原再判盤」的原則成立。國泰期貨事前逐檔估算的扣點分別為 1.95、1.49、2.74 點，合計 6.18 點；EP48 講的五到六點抓到量級，但上緣略低，所以判「兌現＋修正」，不包裝成精準命中。台光電在除息日完成填息，並不改變指數仍須先還原除息缺口再判強弱的原則。[TWSE 除權除息預告表](https://www.twse.com.tw/rwd/zh/exRight/TWT48U?response=json)、[國泰期貨除息影響點數](https://www.cathayfut.com.tw/include/ShowPDF.ashx?fid=QV9odHRwOi8vMTAuOTMuMTk1Ljg2L3VwbG9hZC9GUlIvcmVzZWFyY2hSZXBvcnQvNmI4ZTZlNzc1MDAwMDAwMGE0MjY5NTkwZDU4N2E3M2EucGRm)、[經濟日報台光電填息](https://money.udn.com/money/story/5710/9719393)。
+
+## 4. 本集市場答案：廣度縮回去，只留一條窄主線
+
+2026-08-26(Wed) 兩市普通股共有 1,397 檔上漲，約七成一；2026-08-27(Thu) 降為 927 檔，不到一半。後一天成交反而放大，代表指數仍紅但廣度已收縮，不能沿用 EP49 的「全面擴散」。第一段只需要告訴聽眾：盤重新集中，所以第二段不喊整包 AI。
+
+從 2026-08-21(Fri) 收盤到 2026-08-27(Thu)：
+
+- ABF 載板：南電 +14.1%、欣興 +8.8%、景碩 +12.7%，等權約 +11.9%。
+- CCL：台光電 -3.2%、聯茂 +9.8%、台燿 -3.3%，等權約 +1.1%。
+- AI 伺服器組裝：英業達 -0.2%、廣達 +3.7%、緯創 +2.3%，等權約 +2.0%。
+
+這只能說 ABF 相對報酬暫時領先，不能說錢已經從組裝「流進」載板。報酬來源：`sector-board.late-start.json`；三個籃子都採簡單等權，沒有持倉意涵。
+
+## 5. 為什麼排序是南電、欣興、景碩
+
+### 南電：確定性
+
+2026-08-27(Thu) 使用的官方簡報顯示，2026H1 營收年增 37.2%，2026Q2 營收季增 21.5%，1.6T 交換器載板已量產，第二季營業利益率 21.4%。這是需求已穿過營收、毛利並進到營業利益的證據，所以研究排序第一；不是因為它本週漲最多，也沒有足夠估值證據說它最便宜。[南電 MOPS 簡報](https://mopsov.twse.com.tw/nas/STR/804620260826M001.pdf)。
+
+### 欣興：規模與分散
+
+2026Q2 營收約 429 億元，季增 15%、年增 32%；ABF 約占營收 52%，AI Data Center 約占 61%。GPU、ASIC 與 networking 都能接，規模與產品面比單一題材完整。不過第二季還有約 89 億元業外收益，研究品質要看 15.5% 的營業利益率，不拿 EPS 當本業全貌。[欣興 MOPS 簡報](https://mopsov.twse.com.tw/nas/STR/303720260730M001.pdf)。
+
+### 景碩：上行彈性與執行風險
+
+載板事業第二季營收約 104 億元，毛利率從第一季約 14.6% 升到 20.6%；但公司規劃 2026 年資本支出約 140 億元、2027 年約 160 億元，並預估 2027 年六廠 ABF 月產能從一千萬顆增到兩千萬顆。需求兌現時彈性最大，需求延後時折舊與執行壓力也最大，所以排第三，不把高 capex 自動翻譯成高獲利。[景碩 MOPS 簡報](https://mopsov.twse.com.tw/nas/STR/318920260824M002.pdf)。
+
+[DIGITIMES 產業交叉資料](https://www.digitimes.com/news/a20260814VL223/taiwan-monthly-tracker-ai-server-ccl-growth-revenue.html)也顯示三家七月營收同向成長，但只作第二源，不取代公司簡報。
+
+## 6. MSCI 不是 ABF 主張的證據
+
+市場早期新聞曾寫南電、景碩、台燿會升進 MSCI 標準指數；MSCI 後續官方公告則明確列出三檔因處置股規則，本次不新增或從小型股移往標準指數。因此不能拿「8 月 31 日被動買盤」解釋南電、景碩的相對強勢。[MSCI 處置股公告](https://app2.msci.com/webapp/index_ann/DocGet?format=html&lang=en&pub_key=tutHikkpAec%3D)、[元大證券轉載時報的交叉說明](https://www.yuanta.com.tw/eYuanta/Securities/News/GetAPItem?Type=StockTodayNews&id=202608130140320)。
+
+整體 August review 仍於 2026-08-31(Mon) 收盤實施，尾盤被動換股可能扭曲量價。節目立場是：8 月 31 日尾盤先當噪音，2026-09-01(Tue) 能延續才列入方向。[MSCI August review 官方](https://app2.msci.com/webapp/index_ann/DocGet?format=html&lang=en&pub_key=vhApk7vS6TE%3D)。
+
+## 7. 下週三個事件與可推翻條件
+
+1. **2026-08-31(Mon) MSCI 收盤生效**：隔離尾盤被動流量，2026-09-01(Tue) 再看 ABF 相對強勢是否延續。
+2. **台北時間 2026-09-03(Thu) 清晨 Broadcom FY26 Q3 財報與展望**：美國公告時間是 2026-09-02(Wed) 盤後。第一關是公司是否至少維持 FY27 AI 半導體營收超過一千億美元與高速網路展望；下修就撤回需求外溢前提，只維持也不等於股價必漲。第二關是 2026-09-04(Fri) 收盤，ABF 等權籃子是否同時跑贏組裝等權籃子與 TAIEX；沒有就撤回台股傳導主張，即使 Broadcom 數字強也不護航。這是 AI ASIC 與高速網路需求的間接壓力測試，不代表南電、欣興、景碩是 Broadcom 供應商。[Broadcom 官方](https://www.broadcom.com/company/news/financial-releases/64621)、[IG 預覽](https://www.ig.com/uk/news-and-trade-ideas/broadcom-q3-earnings-preview--ai-demand-faces-a-tougher-test-260825)。
+3. **2026-09-04(Fri) 美國八月就業報告**：美東上午八點半公布，晚於台股收盤，台股 checkpoint 是 2026-09-07(Mon)。若就業轉強並推升長債殖利率，ABF 仍須跑贏大盤才算產業主線夠強；否則宏觀估值壓力優先解釋。[BLS 官方日程](https://www.bls.gov/cps/publications/release-calendar.htm)、[Kiplinger 第二源](https://www.kiplinger.com/investing/when-is-the-next-jobs-report)。
+
+替代路徑是光通訊上游率先接棒；若發生，下一集另立新主張，不重播 EP49 的五檔名單。
+
+## 8. 第三段只採用主持人確認的交易事實
+
+以下皆由主持人於 2026-08-28(Fri) 確認，不用市場報酬代替帳戶事實：
+
+- 金居已於今天賣出，實現獲利約 20%。主持人確認這筆之所以做短線，是因為下週進入月底並碰上 MSCI 調整；不再延伸公司多空立場。
+- 技嘉與啓碁的權證已賣出。損益與理由未提供，口播只更新狀態。
+- 博智仍持有。
+- 長廣早已買回；沒有確切日期，不補日期。
+- 台達電本次只確認尚未加碼；不得由「未加碼」反推目前底倉狀態，也不補新交易理由。
+- 競國沒有買，2026-08-28(Fri) 盤中觸及漲停價；正式行情可見 [TWSE 2026-08-28 日行情](https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?date=20260828&type=ALLBUT0999&response=json)。股價先動不代表第三季本業已開獎，驗收條件維持第三季營業利益跨過零、營業現金流明顯收斂。
+- 景碩尚未買，是研究排序，不是持倉。
+
+第三段固定順序：已成交、仍持有、尚未執行、只有研究。不可把競國盤中漲停算成主持人績效，也不可把景碩排進研究前三就講成已買。
+
+## 9. 禁止過度推論
+
+- 不含 2026-08-28(Fri) 大盤與族群盤勢，不描述今天市場廣度。
+- 不宣稱三家已拿到 Broadcom 訂單，不把 NVIDIA 整體需求直接映射成個別台廠營收。
+- 不用 MSCI 被動買盤替 ABF 基本面背書。
+- 不宣稱南電最便宜；本集沒有估值比較。
+- 不替技嘉、啓碁權證補損益或賣出理由，不替長廣補買回日期。
+- 不把使用者的真實交易、研究 call 開獎與盤中漲停混成同一張績效表。
