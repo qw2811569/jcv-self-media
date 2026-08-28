@@ -101,6 +101,7 @@
 from __future__ import annotations
 
 import argparse
+import csv
 from enum import Enum
 import hashlib
 import json
@@ -248,6 +249,10 @@ class Q2EntryGate(NamedTuple):
 
 class DataAbort(RuntimeError):
     """官方資料日期、內容或覆蓋不符合規則時立即中止。"""
+
+
+class CompanyProfileAsOfMismatch(DataAbort):
+    """公司基本資料格式正確，但內嵌日期落後於 selection as-of。"""
 
 
 def parse_iso_date(value: str) -> date:
@@ -1448,6 +1453,11 @@ class OfficialFetcher:
                         validator(body)
                     atomic_write_json(cache_path, body)
                     break
+                except CompanyProfileAsOfMismatch:
+                    # The official JSON mirror can lag its CSV sibling.  This is
+                    # the only condition fetch_company_maps may route to CSV;
+                    # transport, parsing and other schema failures stay fatal.
+                    raise
                 except Exception as exc:  # urllib has several disjoint error classes
                     last_error = exc
                     if attempt == 4:
@@ -1462,6 +1472,82 @@ class OfficialFetcher:
             "cache": str(cache_path),
             "cache_hit": cache_hit,
             "transport": transport,
+            "sha256": sha256_file(cache_path),
+        }
+        return body
+
+    def csv_json(
+        self,
+        source: str,
+        url: str,
+        cache_name: str,
+        validator: Callable[[Any], None] | None = None,
+        fallback_from: str | None = None,
+    ) -> list[dict[str, str]]:
+        """Fetch an official UTF-8 CSV mirror and cache normalized JSON rows.
+
+        This transport is only used after the corresponding official JSON mirror
+        fails its as-of validator.  The same validator runs before the normalized
+        rows can replace the canonical cache, so a stale CSV still fails closed.
+        """
+        cache_path = self.cache_dir / cache_name
+        last_error: Exception | None = None
+        transport = "urllib_csv"
+        for attempt in range(1, 5):
+            try:
+                request = urllib.request.Request(url, headers=USER_AGENT)
+                try:
+                    with urllib.request.urlopen(request, timeout=90) as response:
+                        raw = response.read()
+                    transport = "urllib_csv"
+                except Exception as exc:
+                    if not certificate_verification_failed(exc):
+                        raise
+                    completed = subprocess.run(
+                        [
+                            "curl",
+                            "--fail",
+                            "--location",
+                            "--silent",
+                            "--show-error",
+                            "--max-time",
+                            "90",
+                            "--header",
+                            f"User-Agent: {USER_AGENT['User-Agent']}",
+                            url,
+                        ],
+                        check=True,
+                        stdout=subprocess.PIPE,
+                        stderr=subprocess.PIPE,
+                    )
+                    raw = completed.stdout
+                    transport = "curl_tls_verified_csv"
+                text = raw.decode("utf-8-sig")
+                reader = csv.DictReader(text.splitlines())
+                body = [dict(row) for row in reader]
+                if not reader.fieldnames or not body:
+                    raise DataAbort(f"{source} CSV 為空或缺 header")
+                if validator:
+                    validator(body)
+                atomic_write_json(cache_path, body)
+                break
+            except CompanyProfileAsOfMismatch:
+                raise
+            except Exception as exc:
+                last_error = exc
+                if attempt == 4:
+                    raise DataAbort(f"{source} 抓取／驗證失敗：{exc}") from exc
+                time.sleep(attempt * 1.5)
+        else:  # pragma: no cover - defensive; loop either breaks or raises
+            raise DataAbort(f"{source} 抓取失敗：{last_error}")
+
+        self.sources[cache_name] = {
+            "source": source,
+            "url": url,
+            "cache": str(cache_path),
+            "cache_hit": False,
+            "transport": transport,
+            "fallback_from": fallback_from,
             "sha256": sha256_file(cache_path),
         }
         return body
@@ -1727,6 +1813,13 @@ def validate_company_profile_as_of(
     """Require every company-profile row to be the frozen selection as-of date."""
     if not isinstance(rows, list) or not rows:
         raise DataAbort(f"{source} 公司基本資料為空或不是 array")
+    if any(
+        not isinstance(row, dict)
+        or date_field not in row
+        or not str(row.get(date_field, "")).strip()
+        for row in rows
+    ):
+        raise DataAbort(f"{source} 公司基本資料缺少必要日期欄 {date_field}")
     expected_roc = f"{expected.year - 1911:03d}{expected.month:02d}{expected.day:02d}"
     actual = {
         str(row.get(date_field, "")).strip()
@@ -1735,7 +1828,7 @@ def validate_company_profile_as_of(
     }
     if actual != {expected_roc} or len(actual) != 1:
         shown = ", ".join(sorted(value or "missing" for value in actual))
-        raise DataAbort(
+        raise CompanyProfileAsOfMismatch(
             f"{source} {date_field} 不符 selection as-of {date_label(expected)}："
             f"期待 {expected_roc}，實為 {shown or 'missing'}"
         )
@@ -1745,20 +1838,31 @@ def fetch_company_maps(
     fetcher: OfficialFetcher, as_of: date
 ) -> dict[str, dict[str, dict[str, Any]]]:
     twse_url = "https://openapi.twse.com.tw/v1/opendata/t187ap03_L"
+    twse_csv_url = "https://mopsfin.twse.com.tw/opendata/t187ap03_L.csv"
     tpex_url = "https://www.tpex.org.tw/openapi/v1/mopsfin_t187ap03_O"
     recent_url = "https://www.twse.com.tw/rwd/zh/company/newlisting?response=json"
-    twse = fetcher.json(
-        "TWSE company profile",
-        twse_url,
-        "twse_ind.json",
-        validator=lambda body: validate_company_profile_as_of(
-            body,
-            expected=as_of,
-            date_field="出表日期",
-            source="TWSE company profile",
-        ),
-        frozen_as_of_cache=True,
+    twse_validator = lambda body: validate_company_profile_as_of(
+        body,
+        expected=as_of,
+        date_field="出表日期",
+        source="TWSE company profile",
     )
+    try:
+        twse = fetcher.json(
+            "TWSE company profile",
+            twse_url,
+            "twse_ind.json",
+            validator=twse_validator,
+            frozen_as_of_cache=True,
+        )
+    except CompanyProfileAsOfMismatch as json_error:
+        twse = fetcher.csv_json(
+            "TWSE company profile CSV fallback",
+            twse_csv_url,
+            "twse_ind.json",
+            validator=twse_validator,
+            fallback_from=str(json_error),
+        )
     tpex = fetcher.json(
         "TPEx company profile",
         tpex_url,

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from datetime import date
 import importlib.util
+import hashlib
 import io
 import json
 import os
@@ -121,6 +122,58 @@ class OfficialFetcherTransportTests(unittest.TestCase):
             self.assertFalse((cache / "fixture.json").exists())
             self.assertNotIn("fixture.json", fetcher.sources)
 
+    def test_csv_certificate_failure_uses_verified_curl_and_same_validator(self) -> None:
+        certificate_error = ssl.SSLCertVerificationError(
+            1, "certificate verify failed: Missing Subject Key Identifier"
+        )
+        completed = subprocess.CompletedProcess(
+            args=[],
+            returncode=0,
+            stdout=(
+                "\ufeff出表日期,公司代號,公司簡稱,產業別,已發行普通股數或TDR原股發行股數\n"
+                "1150814,1101,台泥,01,1000000\n"
+            ).encode(),
+            stderr=b"",
+        )
+        with tempfile.TemporaryDirectory() as temporary:
+            cache = Path(temporary)
+            fetcher = SCAN.OfficialFetcher(cache)
+            validator = lambda body: SCAN.validate_company_profile_as_of(
+                body,
+                expected=date(2026, 8, 14),
+                date_field="出表日期",
+                source="TWSE company profile",
+            )
+            with (
+                mock.patch.object(
+                    SCAN.urllib.request,
+                    "urlopen",
+                    side_effect=urllib.error.URLError(certificate_error),
+                ),
+                mock.patch.object(
+                    SCAN.subprocess, "run", return_value=completed
+                ) as curl_run,
+            ):
+                body = fetcher.csv_json(
+                    "TWSE company profile CSV fallback",
+                    "https://example.test/t187ap03_L.csv",
+                    "twse_ind.json",
+                    validator=validator,
+                )
+
+            self.assertEqual(body[0]["出表日期"], "1150814")
+            self.assertEqual(curl_run.call_count, 1)
+            self.assertNotIn("-k", curl_run.call_args.args[0])
+            self.assertNotIn("--insecure", curl_run.call_args.args[0])
+            self.assertEqual(
+                fetcher.sources["twse_ind.json"]["transport"],
+                "curl_tls_verified_csv",
+            )
+            self.assertEqual(
+                fetcher.sources["twse_ind.json"]["sha256"],
+                hashlib.sha256((cache / "twse_ind.json").read_bytes()).hexdigest(),
+            )
+
 
 class CompanyProfileAsOfTests(unittest.TestCase):
     @staticmethod
@@ -196,11 +249,19 @@ class CompanyProfileAsOfTests(unittest.TestCase):
                 "已發行普通股數或TDR原股發行股數": "1000000",
             }]).encode()
             original_cache = (cache / "twse_ind.json").read_bytes()
+            wrong_csv_payload = (
+                "\ufeff出表日期,公司代號,公司簡稱,產業別,已發行普通股數或TDR原股發行股數\n"
+                "1150815,1101,台泥,01,1000000\n"
+            ).encode()
             with (
                 mock.patch.object(
                     SCAN.urllib.request,
                     "urlopen",
-                    side_effect=lambda *_args, **_kwargs: io.BytesIO(wrong_live_payload),
+                    side_effect=lambda request, **_kwargs: io.BytesIO(
+                        wrong_csv_payload
+                        if str(request.full_url).endswith(".csv")
+                        else wrong_live_payload
+                    ),
                 ) as urlopen,
                 mock.patch.object(SCAN.time, "sleep"),
             ):
@@ -208,8 +269,126 @@ class CompanyProfileAsOfTests(unittest.TestCase):
                     SCAN.DataAbort, r"不符 selection as-of 2026-08-14\(Fri\)"
                 ):
                     SCAN.fetch_company_maps(fetcher, date(2026, 8, 14))
-            self.assertEqual(urlopen.call_count, 4)
+            self.assertEqual(urlopen.call_count, 2)
             self.assertEqual((cache / "twse_ind.json").read_bytes(), original_cache)
+
+    def test_stale_twse_json_uses_exact_official_csv_fallback(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            cache = Path(temporary)
+            self.write_company_caches(
+                cache, twse_date="1150807", tpex_date="1150814"
+            )
+            fetcher = SCAN.OfficialFetcher(cache)
+            wrong_json_payload = json.dumps([{
+                "出表日期": "1150813",
+                "公司代號": "1101",
+                "公司簡稱": "台泥",
+                "產業別": "01",
+                "已發行普通股數或TDR原股發行股數": "1000000",
+            }]).encode()
+            exact_csv_payload = (
+                "\ufeff出表日期,公司代號,公司簡稱,產業別,已發行普通股數或TDR原股發行股數\n"
+                "1150814,1101,台泥,01,1100000\n"
+            ).encode()
+
+            def response_for(request, **_kwargs):
+                return io.BytesIO(
+                    exact_csv_payload
+                    if str(request.full_url).endswith(".csv")
+                    else wrong_json_payload
+                )
+
+            with (
+                mock.patch.object(
+                    SCAN.urllib.request, "urlopen", side_effect=response_for
+                ) as urlopen,
+                mock.patch.object(SCAN.time, "sleep"),
+            ):
+                companies = SCAN.fetch_company_maps(fetcher, date(2026, 8, 14))
+
+            self.assertEqual(urlopen.call_count, 2)
+            self.assertEqual(companies["上市"]["1101"]["issued_common_shares"], 1100000)
+            self.assertEqual(
+                fetcher.sources["twse_ind.json"]["url"],
+                "https://mopsfin.twse.com.tw/opendata/t187ap03_L.csv",
+            )
+            self.assertEqual(
+                fetcher.sources["twse_ind.json"]["transport"], "urllib_csv"
+            )
+            self.assertIn(
+                "不符 selection as-of 2026-08-14(Fri)",
+                fetcher.sources["twse_ind.json"]["fallback_from"],
+            )
+            self.assertEqual(
+                json.loads((cache / "twse_ind.json").read_text(encoding="utf-8"))[0]["出表日期"],
+                "1150814",
+            )
+            self.assertEqual(
+                fetcher.sources["twse_ind.json"]["sha256"],
+                hashlib.sha256((cache / "twse_ind.json").read_bytes()).hexdigest(),
+            )
+
+    def test_twse_transport_timeout_never_routes_to_csv(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            fetcher = SCAN.OfficialFetcher(Path(temporary))
+            with (
+                mock.patch.object(
+                    SCAN.urllib.request, "urlopen", side_effect=TimeoutError("slow")
+                ) as urlopen,
+                mock.patch.object(SCAN.time, "sleep"),
+            ):
+                with self.assertRaisesRegex(SCAN.DataAbort, "抓取／驗證失敗"):
+                    SCAN.fetch_company_maps(fetcher, date(2026, 8, 14))
+            self.assertEqual(urlopen.call_count, 4)
+            self.assertTrue(
+                all(
+                    not str(call.args[0].full_url).endswith(".csv")
+                    for call in urlopen.call_args_list
+                )
+            )
+
+    def test_twse_malformed_json_never_routes_to_csv(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            fetcher = SCAN.OfficialFetcher(Path(temporary))
+            with (
+                mock.patch.object(
+                    SCAN.urllib.request,
+                    "urlopen",
+                    side_effect=lambda *_args, **_kwargs: io.BytesIO(b"not-json"),
+                ) as urlopen,
+                mock.patch.object(SCAN.time, "sleep"),
+            ):
+                with self.assertRaisesRegex(SCAN.DataAbort, "抓取／驗證失敗"):
+                    SCAN.fetch_company_maps(fetcher, date(2026, 8, 14))
+            self.assertEqual(urlopen.call_count, 4)
+            self.assertTrue(
+                all(
+                    not str(call.args[0].full_url).endswith(".csv")
+                    for call in urlopen.call_args_list
+                )
+            )
+
+    def test_twse_non_date_schema_failure_never_routes_to_csv(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            fetcher = SCAN.OfficialFetcher(Path(temporary))
+            malformed_schema = json.dumps({"出表日期": "1150813"}).encode()
+            with (
+                mock.patch.object(
+                    SCAN.urllib.request,
+                    "urlopen",
+                    side_effect=lambda *_args, **_kwargs: io.BytesIO(malformed_schema),
+                ) as urlopen,
+                mock.patch.object(SCAN.time, "sleep"),
+            ):
+                with self.assertRaisesRegex(SCAN.DataAbort, "公司基本資料為空或不是 array"):
+                    SCAN.fetch_company_maps(fetcher, date(2026, 8, 14))
+            self.assertEqual(urlopen.call_count, 4)
+            self.assertTrue(
+                all(
+                    not str(call.args[0].full_url).endswith(".csv")
+                    for call in urlopen.call_args_list
+                )
+            )
 
     def test_wrong_date_company_caches_are_replaced_only_by_exact_live_date(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
