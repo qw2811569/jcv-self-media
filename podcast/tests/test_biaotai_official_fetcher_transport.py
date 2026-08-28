@@ -181,19 +181,77 @@ class CompanyProfileAsOfTests(unittest.TestCase):
             self.assertEqual(fetcher.sources["twse_ind.json"]["transport"], "cache")
             self.assertEqual(fetcher.sources["tpex_ind.json"]["transport"], "cache")
 
-    def test_fresh_wrong_date_company_cache_fails_closed(self) -> None:
+    def test_fresh_wrong_date_company_cache_refetches_and_still_fails_closed(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
             cache = Path(temporary)
             self.write_company_caches(
                 cache, twse_date="1150815", tpex_date="1150814"
             )
             fetcher = SCAN.OfficialFetcher(cache)
-            with mock.patch.object(SCAN.urllib.request, "urlopen") as urlopen:
+            wrong_live_payload = json.dumps([{
+                "出表日期": "1150815",
+                "公司代號": "1101",
+                "公司簡稱": "台泥",
+                "產業別": "01",
+                "已發行普通股數或TDR原股發行股數": "1000000",
+            }]).encode()
+            original_cache = (cache / "twse_ind.json").read_bytes()
+            with (
+                mock.patch.object(
+                    SCAN.urllib.request,
+                    "urlopen",
+                    side_effect=lambda *_args, **_kwargs: io.BytesIO(wrong_live_payload),
+                ) as urlopen,
+                mock.patch.object(SCAN.time, "sleep"),
+            ):
                 with self.assertRaisesRegex(
                     SCAN.DataAbort, r"不符 selection as-of 2026-08-14\(Fri\)"
                 ):
                     SCAN.fetch_company_maps(fetcher, date(2026, 8, 14))
-            urlopen.assert_not_called()
+            self.assertEqual(urlopen.call_count, 4)
+            self.assertEqual((cache / "twse_ind.json").read_bytes(), original_cache)
+
+    def test_wrong_date_company_caches_are_replaced_only_by_exact_live_date(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            cache = Path(temporary)
+            self.write_company_caches(
+                cache, twse_date="1150807", tpex_date="1150807"
+            )
+            fetcher = SCAN.OfficialFetcher(cache)
+            twse_live = json.dumps([{
+                "出表日期": "1150814",
+                "公司代號": "1101",
+                "公司簡稱": "台泥",
+                "產業別": "01",
+                "已發行普通股數或TDR原股發行股數": "1000000",
+            }]).encode()
+            tpex_live = json.dumps([{
+                "Date": "1150814",
+                "SecuritiesCompanyCode": "1240",
+                "CompanyAbbreviation": "茂生農經",
+                "SecuritiesIndustryCode": "33",
+                "IssueShares": "2000000",
+            }]).encode()
+            with mock.patch.object(
+                SCAN.urllib.request,
+                "urlopen",
+                side_effect=[io.BytesIO(twse_live), io.BytesIO(tpex_live)],
+            ) as urlopen:
+                companies = SCAN.fetch_company_maps(fetcher, date(2026, 8, 14))
+
+            self.assertEqual(urlopen.call_count, 2)
+            self.assertIn("1101", companies["上市"])
+            self.assertIn("1240", companies["上櫃"])
+            self.assertEqual(
+                json.loads((cache / "twse_ind.json").read_text(encoding="utf-8"))[0]["出表日期"],
+                "1150814",
+            )
+            self.assertEqual(
+                json.loads((cache / "tpex_ind.json").read_text(encoding="utf-8"))[0]["Date"],
+                "1150814",
+            )
+            self.assertEqual(fetcher.sources["twse_ind.json"]["transport"], "urllib")
+            self.assertEqual(fetcher.sources["tpex_ind.json"]["transport"], "urllib")
 
 
 if __name__ == "__main__":

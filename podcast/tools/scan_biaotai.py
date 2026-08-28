@@ -1399,8 +1399,21 @@ class OfficialFetcher:
             with cache_path.open(encoding="utf-8") as handle:
                 body = json.load(handle)
             if validator:
-                validator(body)
-        else:
+                try:
+                    validator(body)
+                except DataAbort:
+                    # Company-profile snapshots are intentionally reusable when
+                    # their embedded date matches the requested selection date.
+                    # A snapshot for a different week is not a usable cache hit:
+                    # retry the official endpoint, then apply the same validator
+                    # before replacing the cache.  This keeps historical exact
+                    # snapshots reproducible without pinning every later Friday
+                    # run to the first generic twse_ind/tpex_ind file on disk.
+                    if not frozen_as_of_cache:
+                        raise
+                    cache_hit = False
+                    transport = "urllib"
+        if not cache_hit:
             last_error: Exception | None = None
             for attempt in range(1, 5):
                 try:
