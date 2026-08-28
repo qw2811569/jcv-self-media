@@ -1,0 +1,223 @@
+{
+  "episode": "EP50",
+  "call_episode": "EP48",
+  "reveal_date": "2026-08-28",
+  "forecast_role_policy": "quadrants-v2",
+  "_forecast_role_note": "卡④四象限為計分角色；卡③籌碼具名不計分。",
+  "scoring_basis": "total_return_adjusted vs TAIEX 發行量加權股價報酬指數（TWSE MI_INDEX type=IND）",
+  "verification_status": "computed",
+  "publication_proof_level": "absent",
+  "publication_proof_note": "EP48 published-calls.json 沒有發布版本；母體與卡 bytes 可驗，但不得宣稱已公開。",
+  "note": "本檔由 tools/compute-verdicts.mjs --write 從 frozen published-calls、reveal scan、source issuance contract 與 reveal adjudication 建立；不得手改派生欄。",
+  "expected_strip": {
+    "大中": 1,
+    "中": 2,
+    "失準": 4,
+    "平手": 0
+  },
+  "hit_rate_pct": 42.9,
+  "hit_rate_basis": "（大中＋中）÷（大中＋中＋失準）；平手不進分母",
+  "items": [
+    {
+      "id": "卡④-EP48-9910",
+      "stock": "9910 豐泰",
+      "verdict": "失準",
+      "excess_pp": -5.6003,
+      "layer": "card",
+      "spoken_in_broadcast": false,
+      "card_evidence": "ep48/下週族群風向/EP48-下週族群風向.html",
+      "case_status": "closed",
+      "quadrant": "q1",
+      "slot": "偷偷埋伏 · 最值錢",
+      "raw_return_pct": -3.125,
+      "published_return_pct": -3.125,
+      "contract_profile": "quadrants-v2.q1-latent@1",
+      "verdict_trace": [
+        "excess = -5.6003 pp（total_return_adjusted）",
+        "issuance contract: ep48/forecast-contracts.json#EP48-9910 → quadrants-v2.q1-latent@1",
+        "invalidation: 本檔契約沒有 invalidation 原子",
+        "baseline: threshold（outperform）→ 失準"
+      ],
+      "effective_profile": "quadrants-v2.q1-latent@1",
+      "baseline_verdict": "失準",
+      "post_result_ruling": null,
+      "effect_on_host": null
+    },
+    {
+      "id": "卡④-EP48-1815",
+      "stock": "1815 富喬",
+      "verdict": "失準",
+      "excess_pp": 9.5783,
+      "layer": "card",
+      "spoken_in_broadcast": false,
+      "card_evidence": "ep48/下週族群風向/EP48-下週族群風向.html",
+      "case_status": "closed",
+      "quadrant": "q2",
+      "slot": "已發動 · 追高別上",
+      "raw_return_pct": 12.053571,
+      "published_return_pct": 12.0536,
+      "contract_profile": "quadrants-v2.q2-no-chase@2",
+      "verdict_trace": [
+        "excess = 9.5783 pp（total_return_adjusted）",
+        "issuance contract: ep48/forecast-contracts.json#EP48-1815 → quadrants-v2.q2-no-chase@2",
+        "invalidation: 本檔契約沒有 invalidation 原子",
+        "baseline: two_stage_no_chase（2026-08-08 stage_a 作廢）→ 失準"
+      ],
+      "effective_profile": "quadrants-v2.q2-no-chase@2",
+      "baseline_verdict": "失準",
+      "post_result_ruling": null,
+      "effect_on_host": null
+    },
+    {
+      "id": "卡④-EP48-2615",
+      "stock": "2615 萬海",
+      "verdict": "大中",
+      "excess_pp": -12.9171,
+      "layer": "card",
+      "spoken_in_broadcast": false,
+      "card_evidence": "ep48/下週族群風向/EP48-下週族群風向.html",
+      "case_status": "closed",
+      "quadrant": "q2",
+      "slot": "已發動 · 追高別上",
+      "raw_return_pct": -10.441767,
+      "published_return_pct": -10.4418,
+      "contract_profile": "quadrants-v2.q2-no-chase@2",
+      "verdict_trace": [
+        "excess = -12.9171 pp（total_return_adjusted）",
+        "issuance contract: ep48/forecast-contracts.json#EP48-2615 → quadrants-v2.q2-no-chase@2",
+        "invalidation: 本檔契約沒有 invalidation 原子",
+        "baseline: two_stage_no_chase（2026-08-08 stage_a 作廢）→ 中",
+        "baseline large_hit_upgrade: |excess| 12.92 >= 10pp → 大中"
+      ],
+      "effective_profile": "quadrants-v2.q2-no-chase@2",
+      "baseline_verdict": "大中",
+      "post_result_ruling": null,
+      "effect_on_host": null
+    },
+    {
+      "id": "卡④-EP48-3702",
+      "stock": "3702 大聯大",
+      "verdict": "中",
+      "excess_pp": -9.103,
+      "layer": "card",
+      "spoken_in_broadcast": false,
+      "card_evidence": "ep48/下週族群風向/EP48-下週族群風向.html",
+      "case_status": "closed",
+      "quadrant": "q3",
+      "slot": "雙賣，流出要避",
+      "raw_return_pct": -9.90991,
+      "published_return_pct": -6.6277,
+      "contract_profile": "quadrants-v2.q3-flow-out@1",
+      "verdict_trace": [
+        "excess = -9.1030 pp（total_return_adjusted）",
+        "issuance contract: ep48/forecast-contracts.json#EP48-3702 → quadrants-v2.q3-flow-out@1",
+        "invalidation: 本檔契約沒有 invalidation 原子",
+        "baseline: threshold（underperform）→ 中"
+      ],
+      "effective_profile": "quadrants-v2.q3-flow-out@1",
+      "baseline_verdict": "中",
+      "post_result_ruling": null,
+      "effect_on_host": null
+    },
+    {
+      "id": "卡④-EP48-2481",
+      "stock": "2481 強茂",
+      "verdict": "失準",
+      "excess_pp": 13.3142,
+      "layer": "card",
+      "spoken_in_broadcast": false,
+      "card_evidence": "ep48/下週族群風向/EP48-下週族群風向.html",
+      "case_status": "closed",
+      "quadrant": "q3",
+      "slot": "雙賣，流出要避",
+      "raw_return_pct": 15.789474,
+      "published_return_pct": 15.7895,
+      "contract_profile": "quadrants-v2.q3-flow-out@1",
+      "verdict_trace": [
+        "excess = 13.3142 pp（total_return_adjusted）",
+        "issuance contract: ep48/forecast-contracts.json#EP48-2481 → quadrants-v2.q3-flow-out@1",
+        "invalidation: 本檔契約沒有 invalidation 原子",
+        "baseline: threshold（underperform）→ 失準"
+      ],
+      "effective_profile": "quadrants-v2.q3-flow-out@1",
+      "baseline_verdict": "失準",
+      "post_result_ruling": null,
+      "effect_on_host": null
+    },
+    {
+      "id": "卡④-EP48-2316",
+      "stock": "2316 楠梓電",
+      "verdict": "中",
+      "excess_pp": 0.9947,
+      "layer": "card",
+      "spoken_in_broadcast": false,
+      "card_evidence": "ep48/下週族群風向/EP48-下週族群風向.html",
+      "case_status": "closed",
+      "quadrant": "q4",
+      "slot": "看戲別當佈局",
+      "raw_return_pct": 3.470032,
+      "published_return_pct": 3.47,
+      "contract_profile": "quadrants-v2.q4-divergence-avoid@2",
+      "verdict_trace": [
+        "excess = 0.9947 pp（total_return_adjusted）",
+        "issuance contract: ep48/forecast-contracts.json#EP48-2316 → quadrants-v2.q4-divergence-avoid@2",
+        "invalidation: 本檔契約沒有 invalidation 原子",
+        "baseline: threshold（risk_reward_no_position · no-tie）→ 中"
+      ],
+      "effective_profile": "quadrants-v2.q4-divergence-avoid@2",
+      "baseline_verdict": "中",
+      "post_result_ruling": null,
+      "effect_on_host": null
+    },
+    {
+      "id": "卡④-EP48-2428",
+      "stock": "2428 興勤",
+      "verdict": "失準",
+      "excess_pp": 3.2052,
+      "layer": "card",
+      "spoken_in_broadcast": false,
+      "card_evidence": "ep48/下週族群風向/EP48-下週族群風向.html",
+      "case_status": "closed",
+      "quadrant": "q4",
+      "slot": "看戲別當佈局",
+      "raw_return_pct": 3.353057,
+      "published_return_pct": 5.6805,
+      "contract_profile": "quadrants-v2.q4-divergence-avoid@2",
+      "verdict_trace": [
+        "excess = 3.2052 pp（total_return_adjusted）",
+        "issuance contract: ep48/forecast-contracts.json#EP48-2428 → quadrants-v2.q4-divergence-avoid@2",
+        "invalidation: 本檔契約沒有 invalidation 原子",
+        "baseline: threshold（risk_reward_no_position · no-tie）→ 失準"
+      ],
+      "effective_profile": "quadrants-v2.q4-divergence-avoid@2",
+      "baseline_verdict": "失準",
+      "post_result_ruling": null,
+      "effect_on_host": null
+    }
+  ],
+  "withdrawn": [],
+  "broadcast_disclosure": [],
+  "legacy_closure": [],
+  "observation_only": [],
+  "_verdict_vocab": [
+    "大中",
+    "中",
+    "失準",
+    "平手"
+  ],
+  "_ruleset": {
+    "benchmark": "TWSE MI_INDEX（type=IND）表內「發行量加權股價報酬指數」：2026-08-21(Fri) 104381.91 → 2026-08-28(Fri) 106965.69 ＝ 2.475314%。",
+    "evaluation_order": [
+      "data_pending",
+      "invalidation",
+      "threshold",
+      "large_hit_upgrade"
+    ]
+  },
+  "verdict_provenance": {
+    "source_contracts": "ep48/forecast-contracts.json",
+    "reveal_adjudication": "ep50/reveal-adjudication.json",
+    "reveal_adjudication_mode": "separate",
+    "post_result_adjudication": null
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "_note": "EP50 開工前定義鎖；七檔母體由 EP48 canonical published-calls snapshot 機械交叉驗證。觀察窗直接沿用 EP48 published-calls.json 的 2026-08-24(Mon) 至 2026-08-28(Fri)，計價基準日由 producer 依官方交易日曆獨立驗證。",
+  "episode": "EP50",
+  "scoring_population": {
+    "source_episode": "EP48",
+    "source_role": "quadrants（卡④四象限）",
+    "codes": [
+      "9910",
+      "1815",
+      "2615",
+      "3702",
+      "2481",
+      "2316",
+      "2428"
+    ],
+    "source_contract_snapshot": {
+      "path": "ep48/forecast-contracts.json",
+      "sha256": "fc20572e4c3e8f30c8db7bc5d89494632fa749a8d6c351f0f52da6de07998ccb"
+    },
+    "source_published_snapshot": {
+      "path": "ep48/published-calls.json",
+      "sha256": "c5017bc19d9add48220bd9c6d93d7a253c4118056c7165fa24548f6b9300f72c"
+    },
+    "note": "母體由 EP48 published-calls.json 七筆 scored calls 機械交叉驗；卡③籌碼矩陣是回顧，不計分。"
+  },
+  "broadcast_addition_policy": "揭露不計分（口播加點放 broadcast_disclosure[]，結果照報）",
+  "card03_is_forecast_role": false,
+  "carryover_policy": "續用案必須同時在當集預測卡④佔一席，否則當集收案（不得只在開獎卡掛續用）",
+  "evaluation_window": {
+    "start": "2026-08-24",
+    "end": "2026-08-28",
+    "source": "EP48 published-calls.json window（卡④觀察週）"
+  },
+  "price_window": {
+    "_why": "觀察窗與計價窗不同；計價基準日是觀察窗起日前一個官方交易日。",
+    "start_rule": "previous_trading_session(evaluation_window.start)",
+    "start_expected": "2026-08-21",
+    "end": "2026-08-28",
+    "binding": "producer 必須從 pinned 官方交易日曆獨立導出 start，再與 start_expected 比對；不一致即 BLOCK。"
+  },
+  "benchmark": "個股除權息還原總報酬，扣同窗 TAIEX 發行量加權股價報酬指數（TWSE MI_INDEX type=IND）",
+  "locked_by": [
+    "Codex EP50 preflight"
+  ],
+  "locked_at": "2026-08-28"
+}

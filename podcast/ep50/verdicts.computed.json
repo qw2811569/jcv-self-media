@@ -1,0 +1,148 @@
+{
+  "_purpose": "機械算出的開獎結果。verdict 由契約 ＋ 報酬掃描決定，不經 LLM。",
+  "_ruling": "baseline 一律取 source episode 每檔 issuance contract/profile，不用象限猜。ep50/reveal-adjudication.json（separate）沒有 post-result adjudication。",
+  "episode": "ep50",
+  "computed_at": null,
+  "parent_population": "ep48/published-calls.json",
+  "source_contracts": "ep48/forecast-contracts.json",
+  "reveal_adjudication": "ep50/reveal-adjudication.json",
+  "reveal_adjudication_mode": "separate",
+  "strip": {
+    "大中": 1,
+    "中": 2,
+    "失準": 4,
+    "平手": 0
+  },
+  "data_pending": 0,
+  "hit_rate_pct": 42.9,
+  "hit_rate_basis": "（大中＋中）÷（大中＋中＋失準）；平手不進分母",
+  "results": [
+    {
+      "call_id": "EP48-9910",
+      "code": "9910",
+      "name": "豐泰",
+      "quadrant": 1,
+      "issuance_profile": "quadrants-v2.q1-latent@1",
+      "profile": "quadrants-v2.q1-latent@1",
+      "baseline_verdict": "失準",
+      "post_result_ruling": null,
+      "excess_pp": -5.6003,
+      "verdict": "失準",
+      "trace": [
+        "excess = -5.6003 pp（total_return_adjusted）",
+        "issuance contract: ep48/forecast-contracts.json#EP48-9910 → quadrants-v2.q1-latent@1",
+        "invalidation: 本檔契約沒有 invalidation 原子",
+        "baseline: threshold（outperform）→ 失準"
+      ]
+    },
+    {
+      "call_id": "EP48-1815",
+      "code": "1815",
+      "name": "富喬",
+      "quadrant": 2,
+      "issuance_profile": "quadrants-v2.q2-no-chase@2",
+      "profile": "quadrants-v2.q2-no-chase@2",
+      "baseline_verdict": "失準",
+      "post_result_ruling": null,
+      "excess_pp": 9.5783,
+      "verdict": "失準",
+      "trace": [
+        "excess = 9.5783 pp（total_return_adjusted）",
+        "issuance contract: ep48/forecast-contracts.json#EP48-1815 → quadrants-v2.q2-no-chase@2",
+        "invalidation: 本檔契約沒有 invalidation 原子",
+        "baseline: two_stage_no_chase（2026-08-08 stage_a 作廢）→ 失準"
+      ]
+    },
+    {
+      "call_id": "EP48-2615",
+      "code": "2615",
+      "name": "萬海",
+      "quadrant": 2,
+      "issuance_profile": "quadrants-v2.q2-no-chase@2",
+      "profile": "quadrants-v2.q2-no-chase@2",
+      "baseline_verdict": "大中",
+      "post_result_ruling": null,
+      "excess_pp": -12.9171,
+      "verdict": "大中",
+      "trace": [
+        "excess = -12.9171 pp（total_return_adjusted）",
+        "issuance contract: ep48/forecast-contracts.json#EP48-2615 → quadrants-v2.q2-no-chase@2",
+        "invalidation: 本檔契約沒有 invalidation 原子",
+        "baseline: two_stage_no_chase（2026-08-08 stage_a 作廢）→ 中",
+        "baseline large_hit_upgrade: |excess| 12.92 >= 10pp → 大中"
+      ]
+    },
+    {
+      "call_id": "EP48-3702",
+      "code": "3702",
+      "name": "大聯大",
+      "quadrant": 3,
+      "issuance_profile": "quadrants-v2.q3-flow-out@1",
+      "profile": "quadrants-v2.q3-flow-out@1",
+      "baseline_verdict": "中",
+      "post_result_ruling": null,
+      "excess_pp": -9.103,
+      "verdict": "中",
+      "trace": [
+        "excess = -9.1030 pp（total_return_adjusted）",
+        "issuance contract: ep48/forecast-contracts.json#EP48-3702 → quadrants-v2.q3-flow-out@1",
+        "invalidation: 本檔契約沒有 invalidation 原子",
+        "baseline: threshold（underperform）→ 中"
+      ]
+    },
+    {
+      "call_id": "EP48-2481",
+      "code": "2481",
+      "name": "強茂",
+      "quadrant": 3,
+      "issuance_profile": "quadrants-v2.q3-flow-out@1",
+      "profile": "quadrants-v2.q3-flow-out@1",
+      "baseline_verdict": "失準",
+      "post_result_ruling": null,
+      "excess_pp": 13.3142,
+      "verdict": "失準",
+      "trace": [
+        "excess = 13.3142 pp（total_return_adjusted）",
+        "issuance contract: ep48/forecast-contracts.json#EP48-2481 → quadrants-v2.q3-flow-out@1",
+        "invalidation: 本檔契約沒有 invalidation 原子",
+        "baseline: threshold（underperform）→ 失準"
+      ]
+    },
+    {
+      "call_id": "EP48-2316",
+      "code": "2316",
+      "name": "楠梓電",
+      "quadrant": 4,
+      "issuance_profile": "quadrants-v2.q4-divergence-avoid@2",
+      "profile": "quadrants-v2.q4-divergence-avoid@2",
+      "baseline_verdict": "中",
+      "post_result_ruling": null,
+      "excess_pp": 0.9947,
+      "verdict": "中",
+      "trace": [
+        "excess = 0.9947 pp（total_return_adjusted）",
+        "issuance contract: ep48/forecast-contracts.json#EP48-2316 → quadrants-v2.q4-divergence-avoid@2",
+        "invalidation: 本檔契約沒有 invalidation 原子",
+        "baseline: threshold（risk_reward_no_position · no-tie）→ 中"
+      ]
+    },
+    {
+      "call_id": "EP48-2428",
+      "code": "2428",
+      "name": "興勤",
+      "quadrant": 4,
+      "issuance_profile": "quadrants-v2.q4-divergence-avoid@2",
+      "profile": "quadrants-v2.q4-divergence-avoid@2",
+      "baseline_verdict": "失準",
+      "post_result_ruling": null,
+      "excess_pp": 3.2052,
+      "verdict": "失準",
+      "trace": [
+        "excess = 3.2052 pp（total_return_adjusted）",
+        "issuance contract: ep48/forecast-contracts.json#EP48-2428 → quadrants-v2.q4-divergence-avoid@2",
+        "invalidation: 本檔契約沒有 invalidation 原子",
+        "baseline: threshold（risk_reward_no_position · no-tie）→ 失準"
+      ]
+    }
+  ]
+}

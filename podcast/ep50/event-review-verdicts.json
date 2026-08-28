@@ -1,0 +1,57 @@
+{
+  "schema_version": "friday-event-review/v1",
+  "episode": "ep50",
+  "air_date": "2026-08-28",
+  "status": "authoring",
+  "legacy_stance_basis": "reconstructed_from_published_episode",
+  "source_register": {
+    "path": "ep48/每週台股大小事/calendar.json",
+    "sha256": "0880963c31000b423b728abbc1a272557d1b7ef08c3129474c005f5d2cb58e51"
+  },
+  "events": [
+    {
+      "event_id": "nvidia-fy27q2-preview",
+      "source_event_id": "nvidia-fy27q2-preview",
+      "outcome": "待研究",
+      "stance": "待研究",
+      "linked_call_id": null,
+      "date": "2026-08-27",
+      "source": [],
+      "checkpoint": "2026-08-28",
+      "broadcast": false
+    },
+    {
+      "event_id": "us-july-pce-q2-gdp-preview",
+      "source_event_id": "us-july-pce-q2-gdp-preview",
+      "outcome": "待研究",
+      "stance": "待研究",
+      "linked_call_id": null,
+      "date": "2026-08-26",
+      "source": [],
+      "checkpoint": "2026-08-28",
+      "broadcast": false
+    },
+    {
+      "event_id": "jackson-hole-2026-preview",
+      "source_event_id": "jackson-hole-2026-preview",
+      "outcome": "待研究",
+      "stance": "待研究",
+      "linked_call_id": null,
+      "date": "2026-08-27",
+      "source": [],
+      "checkpoint": "2026-08-29",
+      "broadcast": false
+    },
+    {
+      "event_id": "tw-ex-dividend-adjustment-preview",
+      "source_event_id": "tw-ex-dividend-adjustment-preview",
+      "outcome": "待研究",
+      "stance": "待研究",
+      "linked_call_id": null,
+      "date": "2026-08-27",
+      "source": [],
+      "checkpoint": "2026-08-28",
+      "broadcast": false
+    }
+  ]
+}

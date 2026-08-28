@@ -1,0 +1,5786 @@
+{
+  "schema_version": "editorial-intake/late-start-v2",
+  "episode": "EP50",
+  "phase": "late_start",
+  "air_date": "2026-08-28(Fri)",
+  "slot_type": "fri",
+  "captured_at": "2026-08-28T15:33:57+08:00",
+  "preclose_window_missed": true,
+  "preclose_window_close": "2026-08-28T13:30:00+08:00",
+  "late_start_opens_at": "2026-08-28T15:01:00+08:00",
+  "lost_capability": "preclose_to_postclose_delta",
+  "gap_labels": [
+    {
+      "id": "preclose_window_missed",
+      "statement": "錯過 2026-08-28T13:30:00+08:00 前的候選底建立窗；本集沒有任何盤前候選母體。"
+    },
+    {
+      "id": "no_preclose_to_postclose_delta",
+      "statement": "沒有 preclose 基準，因此永遠不會有 preclose→postclose delta；不得產生或引用任何假 delta。"
+    },
+    {
+      "id": "hindsight_contaminated_selection",
+      "statement": "研究在 2026-08-28 收盤後才開始；即使市場快照凍結在 2026-08-27，選擇時點仍不是盤前，不得宣稱「收盤前就選定」。"
+    },
+    {
+      "id": "same_day_deck_timing_unknown",
+      "statement": "無法分辨 2026-08-28 的法說簡報是收盤前或收盤後公告；不得把當日新增簡報講成盤中已知資訊。"
+    },
+    {
+      "id": "air_date_market_session_intentionally_excluded",
+      "statement": "為優先完成錄音，市場 pack 明示排除 2026-08-28 session；價格與市場結構 as-of 只到 2026-08-27，口播必須同時說出 as-of 與「不含 2026-08-28」。"
+    }
+  ],
+  "data_cutoff": {
+    "market_as_of": "2026-08-27(Thu)",
+    "completed_sessions": [
+      "2026-08-24(Mon)",
+      "2026-08-25(Tue)",
+      "2026-08-26(Wed)",
+      "2026-08-27(Thu)"
+    ],
+    "price_as_of": "2026-08-27(Thu)",
+    "institutional_as_of": "2026-08-27(Thu)",
+    "unavailable_preclose_fields": [
+      "2026-08-28 pre-close candidate ranking",
+      "evidence that the editorial thesis predated the 2026-08-28 close",
+      "preclose-to-postclose movement of the selected candidates on 2026-08-28",
+      "publication time of 2026-08-28 presentation files relative to the close"
+    ]
+  },
+  "source_receipts": [
+    {
+      "id": "late_start_market_pack",
+      "role": "market_context",
+      "path": "ep50/editorial-intake-sources/late-start/market-pack.late-start.json",
+      "sha256": "50ef247047d52be470d778b8634b7fbbd76aca595f37d7bc376cef2c43c561c4",
+      "validation": "REVIEW_REQUIRED_FROZEN_AS_OF"
+    },
+    {
+      "id": "late_start_sector_board",
+      "role": "full_market_candidate_scan",
+      "path": "ep50/editorial-intake-sources/late-start/sector-board.late-start.json",
+      "sha256": "1dd2928bf3f89e73e0df48af7f5269d2752121fda5b3b696ae16e6465b624f90",
+      "validation": "PASS_FULL_MARKET"
+    },
+    {
+      "id": "mops_conferences_1",
+      "role": "investor_conference_roster_and_decks",
+      "path": "ep50/editorial-intake-sources/late-start/mops-conferences-sii-202608.json",
+      "sha256": "7d3dc2d2710d9ef3efee0e6170c88827ceb7ff87b8e61ebebe3557ce8baf7c40",
+      "market": "sii",
+      "year_month": "2026-08"
+    },
+    {
+      "id": "mops_conferences_2",
+      "role": "investor_conference_roster_and_decks",
+      "path": "ep50/editorial-intake-sources/late-start/mops-conferences-otc-202608.json",
+      "sha256": "537755a0465395a51d88c1f46870c7ae19f7f83ec77ca44cbccf92b21103a209",
+      "market": "otc",
+      "year_month": "2026-08"
+    },
+    {
+      "id": "tracking_universe",
+      "role": "standing_watchlist",
+      "path": "ep50/editorial-intake-sources/late-start/tracking-universe.snapshot.md",
+      "sha256": "e6f37c02c996d436d236916cf5bc324984cb37114cb7075a9d95645d0c90cc7b",
+      "canonical_source": "../../podcast/tracking-universe.md"
+    }
+  ],
+  "prior_context": [
+    {
+      "role": "previous_episode",
+      "episode": "EP49",
+      "path": "ep49/ep49-逐字稿.md",
+      "sha256": "d2dbd7906077086cfc163021ddf97f3e212f93ba271b6f2f20116e5282fdaab2"
+    },
+    {
+      "role": "previous_episode",
+      "episode": "EP48",
+      "path": "ep48/ep48-逐字稿-標註版.md",
+      "sha256": "af038f5021b0a15978fd176744d1d2c3660173611133b83883e5828f098f9d1e"
+    }
+  ],
+  "market_candidates": {
+    "top": [
+      {
+        "stock_id": "5314",
+        "name": "世紀*",
+        "market": "tpex",
+        "return_pct": 46.15,
+        "turnover_ntd": 118354686,
+        "product_hint": "其他",
+        "official_industry": "其他"
+      },
+      {
+        "stock_id": "6226",
+        "name": "光鼎",
+        "market": "twse",
+        "return_pct": 45.99,
+        "turnover_ntd": 833784759,
+        "product_hint": "光電",
+        "official_industry": "光電"
+      },
+      {
+        "stock_id": "2491",
+        "name": "吉祥全",
+        "market": "twse",
+        "return_pct": 31.54,
+        "turnover_ntd": 251545508,
+        "product_hint": "光電",
+        "official_industry": "光電"
+      },
+      {
+        "stock_id": "2351",
+        "name": "順德",
+        "market": "twse",
+        "return_pct": 31.15,
+        "turnover_ntd": 4372305535,
+        "product_hint": "半導體",
+        "official_industry": "半導體"
+      },
+      {
+        "stock_id": "4939",
+        "name": "亞電",
+        "market": "tpex",
+        "return_pct": 30.23,
+        "turnover_ntd": 1685682696,
+        "product_hint": "電子零組件",
+        "official_industry": "電子零組件"
+      },
+      {
+        "stock_id": "2221",
+        "name": "大甲",
+        "market": "tpex",
+        "return_pct": 29.51,
+        "turnover_ntd": 142755757,
+        "product_hint": "其他",
+        "official_industry": "其他"
+      },
+      {
+        "stock_id": "3441",
+        "name": "聯一光",
+        "market": "tpex",
+        "return_pct": 28.5,
+        "turnover_ntd": 4297422895,
+        "product_hint": "光電",
+        "official_industry": "光電"
+      },
+      {
+        "stock_id": "3406",
+        "name": "玉晶光",
+        "market": "twse",
+        "return_pct": 27.91,
+        "turnover_ntd": 7101430064,
+        "product_hint": "光電",
+        "official_industry": "光電"
+      },
+      {
+        "stock_id": "4908",
+        "name": "前鼎",
+        "market": "tpex",
+        "return_pct": 27.78,
+        "turnover_ntd": 2120161889,
+        "product_hint": "通信網路",
+        "official_industry": "通信網路"
+      },
+      {
+        "stock_id": "6933",
+        "name": "AMAX-KY",
+        "market": "twse",
+        "return_pct": 27.49,
+        "turnover_ntd": 130254229,
+        "product_hint": "電腦及週邊設備",
+        "official_industry": "電腦及週邊設備"
+      },
+      {
+        "stock_id": "6805",
+        "name": "富世達",
+        "market": "twse",
+        "return_pct": 26.06,
+        "turnover_ntd": 9584139845,
+        "product_hint": "電子零組件",
+        "official_industry": "電子零組件"
+      },
+      {
+        "stock_id": "3234",
+        "name": "光環",
+        "market": "tpex",
+        "return_pct": 25.44,
+        "turnover_ntd": 550285516,
+        "product_hint": "通信網路",
+        "official_industry": "通信網路"
+      },
+      {
+        "stock_id": "8039",
+        "name": "台虹",
+        "market": "twse",
+        "return_pct": 25,
+        "turnover_ntd": 7830752312,
+        "product_hint": "電子零組件",
+        "official_industry": "電子零組件"
+      },
+      {
+        "stock_id": "3008",
+        "name": "大立光",
+        "market": "twse",
+        "return_pct": 23.26,
+        "turnover_ntd": 19799559575,
+        "product_hint": "光電",
+        "official_industry": "光電"
+      },
+      {
+        "stock_id": "3529",
+        "name": "力旺",
+        "market": "tpex",
+        "return_pct": 22.97,
+        "turnover_ntd": 1438655700,
+        "product_hint": "半導體",
+        "official_industry": "半導體"
+      },
+      {
+        "stock_id": "4927",
+        "name": "泰鼎-KY",
+        "market": "twse",
+        "return_pct": 22.39,
+        "turnover_ntd": 480317409,
+        "product_hint": "電子零組件",
+        "official_industry": "電子零組件"
+      },
+      {
+        "stock_id": "8103",
+        "name": "瀚荃",
+        "market": "twse",
+        "return_pct": 21.28,
+        "turnover_ntd": 1204087449,
+        "product_hint": "電子零組件",
+        "official_industry": "電子零組件"
+      },
+      {
+        "stock_id": "6141",
+        "name": "柏承",
+        "market": "twse",
+        "return_pct": 20.93,
+        "turnover_ntd": 411926234,
+        "product_hint": "電子零組件",
+        "official_industry": "電子零組件"
+      },
+      {
+        "stock_id": "6782",
+        "name": "視陽",
+        "market": "twse",
+        "return_pct": 20.54,
+        "turnover_ntd": 218827854,
+        "product_hint": "生技醫療",
+        "official_industry": "生技醫療"
+      },
+      {
+        "stock_id": "8996",
+        "name": "高力",
+        "market": "twse",
+        "return_pct": 20.18,
+        "turnover_ntd": 7852269480,
+        "product_hint": "電機機械",
+        "official_industry": "電機機械"
+      }
+    ],
+    "bottom": [
+      {
+        "stock_id": "6715",
+        "name": "嘉基",
+        "market": "twse",
+        "return_pct": -21.54,
+        "turnover_ntd": 296874661,
+        "product_hint": "電子零組件",
+        "official_industry": "電子零組件"
+      },
+      {
+        "stock_id": "3229",
+        "name": "晟鈦",
+        "market": "twse",
+        "return_pct": -10.84,
+        "turnover_ntd": 117498829,
+        "product_hint": "電子零組件",
+        "official_industry": "電子零組件"
+      },
+      {
+        "stock_id": "5608",
+        "name": "四維航",
+        "market": "twse",
+        "return_pct": -9.87,
+        "turnover_ntd": 196775021,
+        "product_hint": "航運",
+        "official_industry": "航運"
+      },
+      {
+        "stock_id": "3665",
+        "name": "貿聯-KY",
+        "market": "twse",
+        "return_pct": -9.67,
+        "turnover_ntd": 5939432122,
+        "product_hint": "其他電子",
+        "official_industry": "其他電子"
+      },
+      {
+        "stock_id": "2609",
+        "name": "陽明",
+        "market": "twse",
+        "return_pct": -9.53,
+        "turnover_ntd": 3483557585,
+        "product_hint": "航運",
+        "official_industry": "航運"
+      },
+      {
+        "stock_id": "6919",
+        "name": "康霈*",
+        "market": "twse",
+        "return_pct": -9.25,
+        "turnover_ntd": 610821741,
+        "product_hint": "生技醫療",
+        "official_industry": "生技醫療"
+      },
+      {
+        "stock_id": "2605",
+        "name": "新興",
+        "market": "twse",
+        "return_pct": -8.99,
+        "turnover_ntd": 337336820,
+        "product_hint": "航運",
+        "official_industry": "航運"
+      },
+      {
+        "stock_id": "2615",
+        "name": "萬海",
+        "market": "twse",
+        "return_pct": -8.84,
+        "turnover_ntd": 5147021969,
+        "product_hint": "航運",
+        "official_industry": "航運"
+      },
+      {
+        "stock_id": "6108",
+        "name": "競國",
+        "market": "twse",
+        "return_pct": -8.29,
+        "turnover_ntd": 101179571,
+        "product_hint": "電子零組件",
+        "official_industry": "電子零組件"
+      },
+      {
+        "stock_id": "4763",
+        "name": "材料*-KY",
+        "market": "twse",
+        "return_pct": -7.75,
+        "turnover_ntd": 245639642,
+        "product_hint": "化學",
+        "official_industry": "化學"
+      },
+      {
+        "stock_id": "2603",
+        "name": "長榮",
+        "market": "twse",
+        "return_pct": -7.55,
+        "turnover_ntd": 4806151164,
+        "product_hint": "航運",
+        "official_industry": "航運"
+      },
+      {
+        "stock_id": "2637",
+        "name": "慧洋-KY",
+        "market": "twse",
+        "return_pct": -7.25,
+        "turnover_ntd": 647202056,
+        "product_hint": "航運",
+        "official_industry": "航運"
+      },
+      {
+        "stock_id": "9958",
+        "name": "世紀鋼",
+        "market": "twse",
+        "return_pct": -7.08,
+        "turnover_ntd": 194947786,
+        "product_hint": "鋼鐵",
+        "official_industry": "鋼鐵"
+      },
+      {
+        "stock_id": "6223",
+        "name": "旺矽",
+        "market": "tpex",
+        "return_pct": -6.86,
+        "turnover_ntd": 13203178100,
+        "product_hint": "半導體",
+        "official_industry": "半導體"
+      },
+      {
+        "stock_id": "4129",
+        "name": "聯合",
+        "market": "tpex",
+        "return_pct": -6.58,
+        "turnover_ntd": 124098829,
+        "product_hint": "生技醫療",
+        "official_industry": "生技醫療"
+      },
+      {
+        "stock_id": "5607",
+        "name": "遠雄港",
+        "market": "twse",
+        "return_pct": -6.44,
+        "turnover_ntd": 66099555,
+        "product_hint": "航運",
+        "official_industry": "航運"
+      },
+      {
+        "stock_id": "1402",
+        "name": "遠東新",
+        "market": "twse",
+        "return_pct": -6.43,
+        "turnover_ntd": 360170472,
+        "product_hint": "傳產景氣",
+        "official_industry": "紡織纖維"
+      },
+      {
+        "stock_id": "3036",
+        "name": "文曄",
+        "market": "twse",
+        "return_pct": -6.31,
+        "turnover_ntd": 1502530500,
+        "product_hint": "電子通路",
+        "official_industry": "電子通路"
+      },
+      {
+        "stock_id": "6125",
+        "name": "廣運",
+        "market": "tpex",
+        "return_pct": -6.22,
+        "turnover_ntd": 64179893,
+        "product_hint": "電機機械",
+        "official_industry": "電機機械"
+      },
+      {
+        "stock_id": "4743",
+        "name": "合一",
+        "market": "tpex",
+        "return_pct": -5.7,
+        "turnover_ntd": 61173866,
+        "product_hint": "生技醫療",
+        "official_industry": "生技醫療"
+      }
+    ],
+    "eligible_count": 619
+  },
+  "investor_conferences": [
+    {
+      "market": "sii",
+      "stock_id": "1563",
+      "name": "巧新",
+      "start_date": "2026-08-24",
+      "end_date": "2026-08-25",
+      "time": "09:00",
+      "location": "新加坡",
+      "summary": "本公司受邀參加IR Trust舉辦之新加坡NDR行程，向投資人說明本公司產業狀況及發展趨勢。",
+      "presentation_files_zh": [
+        "156320260811M001.pdf"
+      ],
+      "presentation_files_en": [
+        "156320260811E001.pdf"
+      ],
+      "company_ir_url": "https://www.superalloy.tw/news/",
+      "event_id": "sii:1563:2026-08-24:4a95ae883dbe"
+    },
+    {
+      "market": "sii",
+      "stock_id": "2317",
+      "name": "鴻海",
+      "start_date": "2026-08-24",
+      "end_date": "2026-08-26",
+      "time": "09:00",
+      "location": "新加坡、馬來西亞",
+      "summary": "115年8月24-26日受國泰邀請參加投資人會議，說明本公司營運概況。",
+      "presentation_files_zh": [
+        "231720260812M001.pdf"
+      ],
+      "presentation_files_en": [
+        "231720260812E001.pdf"
+      ],
+      "company_ir_url": null,
+      "event_id": "sii:2317:2026-08-24:c873eadd151b"
+    },
+    {
+      "market": "sii",
+      "stock_id": "2330",
+      "name": "台積電",
+      "start_date": "2026-08-24",
+      "end_date": "2026-08-27",
+      "time": "21:30",
+      "location": "Four Seasons Hotel Chicago",
+      "summary": "本公司受邀參加傑富瑞(Jefferies)舉辦之『Jefferies 2026 Semiconductor, IT Hardware & Communications Technology Conference』，會中就本公司7/16法說會已公開之財務數字、經營績效等相關資訊進行說明。",
+      "presentation_files_zh": [
+        "233020260716M001.pdf"
+      ],
+      "presentation_files_en": [
+        "233020260716E001.pdf"
+      ],
+      "company_ir_url": "https://investor.tsmc.com/chinese/quarterly-results/",
+      "event_id": "sii:2330:2026-08-24:e7968bdcf540"
+    },
+    {
+      "market": "sii",
+      "stock_id": "2881",
+      "name": "富邦金",
+      "start_date": "2026-08-24",
+      "end_date": "2026-08-24",
+      "time": "15:30",
+      "location": "富邦國際會議中心B2-台北市敦化南路一段108號",
+      "summary": "說明富邦金控115年上半年營運概況",
+      "presentation_files_zh": [
+        "288120260824M001.pdf"
+      ],
+      "presentation_files_en": [
+        "288120260824E001.pdf"
+      ],
+      "company_ir_url": "https://fubon.irpro.co/tw/event.php",
+      "event_id": "sii:2881:2026-08-24:78da507652b4"
+    },
+    {
+      "market": "sii",
+      "stock_id": "3029",
+      "name": "零壹",
+      "start_date": "2026-08-24",
+      "end_date": "2026-08-24",
+      "time": "14:30",
+      "location": "元大金融廣場 3樓A廳 (台北市仁愛路三段157號)",
+      "summary": "本公司受邀參加元大證券舉辦法人說明會，向投資人說明公司營運概況。",
+      "presentation_files_zh": [
+        "302920260824M001.pptx"
+      ],
+      "presentation_files_en": [
+        "302920260824E001.pptx"
+      ],
+      "company_ir_url": "https://www.zerone.com.tw/investor/financials/investor-meetings",
+      "event_id": "sii:3029:2026-08-24:3fd14abd0898"
+    },
+    {
+      "market": "sii",
+      "stock_id": "3530",
+      "name": "晶相光",
+      "start_date": "2026-08-24",
+      "end_date": "2026-08-24",
+      "time": "14:30",
+      "location": "線上法說會",
+      "summary": "本公司受邀參加永豐金證券舉辦之線上法人說明會，說明本公司之營運概況。",
+      "presentation_files_zh": [
+        "353020260824M001.pdf"
+      ],
+      "presentation_files_en": [
+        "353020260824E001.pdf"
+      ],
+      "company_ir_url": "https://www.soinc.com.tw/investors/finance/legal",
+      "event_id": "sii:3530:2026-08-24:779b5da0509c"
+    },
+    {
+      "market": "sii",
+      "stock_id": "6689",
+      "name": "伊雲谷",
+      "start_date": "2026-08-24",
+      "end_date": "2026-08-24",
+      "time": "14:30",
+      "location": "台北市中山區南京東路三段219號2樓",
+      "summary": "本公司受邀參加由元大證券舉辦之法人說明會，說明本公司之營運概況、財務及業務相關資訊。",
+      "presentation_files_zh": [
+        "668920260824M001.pdf"
+      ],
+      "presentation_files_en": [
+        "668920260824E001.pdf"
+      ],
+      "company_ir_url": "https://www.ecloudvalley.com/tw/p/investors-shareholder-services#",
+      "event_id": "sii:6689:2026-08-24:7dff25c66108"
+    },
+    {
+      "market": "sii",
+      "stock_id": "7750",
+      "name": "新代",
+      "start_date": "2026-08-24",
+      "end_date": "2026-08-24",
+      "time": "14:30",
+      "location": "凱基證券總部大樓12F宴會廳(台北市中山區明水路700號)",
+      "summary": "本公司受邀參加凱基證券舉辦之法人說明會，說明本公司營運概況。",
+      "presentation_files_zh": [
+        "775020260824M001.pdf"
+      ],
+      "presentation_files_en": [
+        "775020260824E001.pdf"
+      ],
+      "company_ir_url": "https://www.syntecclub.com/news.aspx#TopNews",
+      "event_id": "sii:7750:2026-08-24:88a8e6b8385e"
+    },
+    {
+      "market": "sii",
+      "stock_id": "9911",
+      "name": "櫻花",
+      "start_date": "2026-08-24",
+      "end_date": "2026-08-24",
+      "time": "14:30",
+      "location": "SAKURA Group 台北品牌館 (台北市內湖區新湖一路303號)",
+      "summary": "本公司受邀參加元大證券辦理第二季法人說明會，說明本公司經營績效與營運展望。",
+      "presentation_files_zh": [
+        "991120260821M001.pdf"
+      ],
+      "presentation_files_en": [
+        "991120260821E001.pdf"
+      ],
+      "company_ir_url": "https://www.sakura.com.tw/FinancialInformation",
+      "event_id": "sii:9911:2026-08-24:8e905ffa3518"
+    },
+    {
+      "market": "sii",
+      "stock_id": "1303",
+      "name": "南亞",
+      "start_date": "2026-08-25",
+      "end_date": "2026-08-25",
+      "time": "14:35",
+      "location": "台北君悅酒店",
+      "summary": "本公司受邀參加國泰證券舉辦之法人說明會，說明本公司之營運概況",
+      "presentation_files_zh": [
+        "130320260820M001.pdf"
+      ],
+      "presentation_files_en": [
+        "130320260820E001.pdf"
+      ],
+      "company_ir_url": "http://www.npc.com.tw",
+      "event_id": "sii:1303:2026-08-25:3fd1ed8c6303"
+    },
+    {
+      "market": "sii",
+      "stock_id": "1402",
+      "name": "遠東新",
+      "start_date": "2026-08-25",
+      "end_date": "2026-08-25",
+      "time": "15:40",
+      "location": "台北君悅酒店",
+      "summary": "本公司受邀參加由國泰證券於2026/8/25在台北君悅酒店\n所舉辦之第三季產業論壇，說明2026年度第二季營運與財務概況",
+      "presentation_files_zh": [
+        "140220260824M001.pdf"
+      ],
+      "presentation_files_en": [
+        "140220260824E001.pdf"
+      ],
+      "company_ir_url": "http://www.fenc.com/",
+      "event_id": "sii:1402:2026-08-25:e02d687270fd"
+    },
+    {
+      "market": "sii",
+      "stock_id": "1723",
+      "name": "中碳",
+      "start_date": "2026-08-25",
+      "end_date": "2026-08-25",
+      "time": "14:00",
+      "location": "線上法人說明會",
+      "summary": "主要向投資人說明本公司營運概況、財務及業務狀況",
+      "presentation_files_zh": [
+        "172320260825M001.pdf"
+      ],
+      "presentation_files_en": [
+        "172320260825E001.pdf"
+      ],
+      "company_ir_url": "https://www.cscc.com.tw/fin_brief.htm",
+      "event_id": "sii:1723:2026-08-25:835a5a9d1751"
+    },
+    {
+      "market": "sii",
+      "stock_id": "2030",
+      "name": "彰源",
+      "start_date": "2026-08-25",
+      "end_date": "2026-08-25",
+      "time": "14:00",
+      "location": "線上法人說明會",
+      "summary": "說明公司簡介與營運狀況說明。\n請於115/08/25下午13：55準時入場\n當日Google Meet會議連線代碼oxk-ppce-wrx\n會議連結https://meet.google.com/oxk-ppce-wrx",
+      "presentation_files_zh": [
+        "203020260821M001.pdf"
+      ],
+      "presentation_files_en": [
+        "203020260821E001.pdf"
+      ],
+      "company_ir_url": "http://www.froch.com.tw/TCHI/Investor_Service.php",
+      "event_id": "sii:2030:2026-08-25:3e312334c45b"
+    },
+    {
+      "market": "sii",
+      "stock_id": "2105",
+      "name": "正新",
+      "start_date": "2026-08-25",
+      "end_date": "2026-08-25",
+      "time": "14:00",
+      "location": "台北市松山區南京東路五段188號15樓",
+      "summary": "本公司受邀參加國票綜合證券(股)公司舉辦之法人說明會，說明公司近期營運概況。\n報名活動內容詢問：國票綜合證券游小姐\nEmail：a205090@ibfs.com.tw",
+      "presentation_files_zh": [
+        "210520260824M002.pdf"
+      ],
+      "presentation_files_en": [
+        "210520260824E002.pdf"
+      ],
+      "company_ir_url": "https://www.cst.com.tw/shareholder_8.php",
+      "event_id": "sii:2105:2026-08-25:a71fbc207bd8"
+    },
+    {
+      "market": "sii",
+      "stock_id": "2351",
+      "name": "順德",
+      "start_date": "2026-08-25",
+      "end_date": "2026-08-25",
+      "time": "13:30",
+      "location": "台北君悅酒店",
+      "summary": "本公司受邀參加國泰證券舉辦之投資人說明會",
+      "presentation_files_zh": [
+        "235120260820M002.pdf"
+      ],
+      "presentation_files_en": [
+        "235120260820E002.pdf"
+      ],
+      "company_ir_url": "http://www.sdi.com.tw",
+      "event_id": "sii:2351:2026-08-25:4aa656b5fb72"
+    },
+    {
+      "market": "sii",
+      "stock_id": "2356",
+      "name": "英業達",
+      "start_date": "2026-08-25",
+      "end_date": "2026-08-27",
+      "time": "10:00",
+      "location": "倫敦、德國",
+      "summary": "本公司受邀參加Goldman Sachs EMEA NDR，說明本公司營運概況",
+      "presentation_files_zh": [
+        "235620260819M005.pdf"
+      ],
+      "presentation_files_en": [
+        "235620260819E005.pdf"
+      ],
+      "company_ir_url": "https://www.inventec.com",
+      "event_id": "sii:2356:2026-08-25:aac1df173801"
+    },
+    {
+      "market": "sii",
+      "stock_id": "2360",
+      "name": "致茂",
+      "start_date": "2026-08-25",
+      "end_date": "2026-09-08",
+      "time": "09:00",
+      "location": "(1)Tokyo:8/25~8/26\n(2)New York+London:9/2~9/8",
+      "summary": "本公司受邀參加(1).麥格里證券於8/25 ~ 8/26舉辦之Macquarie Japan Tokyo NDR (2).永豐金證券於9/2 ~ 9/8舉辦之2026紐約&倫敦Corporate Access Day，向投資人說明本公司2026年第2季之營運概況。",
+      "presentation_files_zh": [
+        "236020260730M001.pdf"
+      ],
+      "presentation_files_en": [
+        "236020260730E001.pdf"
+      ],
+      "company_ir_url": "http://www.chromaate.com",
+      "event_id": "sii:2360:2026-08-25:da145608a32a"
+    },
+    {
+      "market": "sii",
+      "stock_id": "2383",
+      "name": "台光電",
+      "start_date": "2026-08-25",
+      "end_date": "2026-08-25",
+      "time": "15:30",
+      "location": "台北",
+      "summary": "本公司受邀參加國泰證券舉辦之法人說明會，說明本公司之營運概況。",
+      "presentation_files_zh": [
+        "238320260729M001.pdf"
+      ],
+      "presentation_files_en": [
+        "238320260729E001.pdf"
+      ],
+      "company_ir_url": "http://www.emctw.com",
+      "event_id": "sii:2383:2026-08-25:7c2b3687a3b4"
+    },
+    {
+      "market": "sii",
+      "stock_id": "2436",
+      "name": "偉詮電",
+      "start_date": "2026-08-25",
+      "end_date": "2026-08-25",
+      "time": "14:00",
+      "location": "台北市中山區南京東路三段219號4樓",
+      "summary": "報告115年第二季財報與業務營運相關資訊報告。簡報資料請參閱公開資訊觀測站。",
+      "presentation_files_zh": [
+        "243620260825M002.pdf"
+      ],
+      "presentation_files_en": [
+        "243620260825E002.pdf"
+      ],
+      "company_ir_url": "http://www.weltrend.com.tw",
+      "event_id": "sii:2436:2026-08-25:ac02ea6d8932"
+    },
+    {
+      "market": "sii",
+      "stock_id": "2467",
+      "name": "志聖",
+      "start_date": "2026-08-25",
+      "end_date": "2026-08-26",
+      "time": "23:45",
+      "location": "Four Seasons Hotel Chicago",
+      "summary": "本公司受邀參加傑富瑞(Jefferies)主辦之「Jefferies 2026 Semiconductor, IT Hardware & Communications Technology Conference」，會中就本公司115年第2季之財務報告相關資訊暨營運概況進行說明。",
+      "presentation_files_zh": [
+        "246720260825M001.pdf"
+      ],
+      "presentation_files_en": [
+        "246720260825E001.pdf"
+      ],
+      "company_ir_url": "https://www.csun.com.tw/",
+      "event_id": "sii:2467:2026-08-25:05e7f3998b86"
+    },
+    {
+      "market": "sii",
+      "stock_id": "2801",
+      "name": "彰銀",
+      "start_date": "2026-08-25",
+      "end_date": "2026-08-25",
+      "time": "14:30",
+      "location": "本次為中文線上法說會，連結網址請至本公司網頁或至公開資訊觀測站查詢。",
+      "summary": "報告本行2026年第2季財務資訊及經營成果",
+      "presentation_files_zh": [
+        "280120260825M001.pdf"
+      ],
+      "presentation_files_en": [
+        "280120260825E001.pdf"
+      ],
+      "company_ir_url": "https://www.bankchb.com/frontend/earningsCall.jsp",
+      "event_id": "sii:2801:2026-08-25:aa1f3bd76c28"
+    },
+    {
+      "market": "sii",
+      "stock_id": "2890",
+      "name": "永豐金",
+      "start_date": "2026-08-25",
+      "end_date": "2026-08-25",
+      "time": "14:30",
+      "location": "線上",
+      "summary": "說明115年第二季營運概況",
+      "presentation_files_zh": [
+        "289020260825M001.pdf"
+      ],
+      "presentation_files_en": [
+        "289020260825E001.pdf"
+      ],
+      "company_ir_url": "https://www.sinopac.com/irCalendar/list.html",
+      "event_id": "sii:2890:2026-08-25:fa2518e0eb81"
+    },
+    {
+      "market": "sii",
+      "stock_id": "2906",
+      "name": "高林",
+      "start_date": "2026-08-25",
+      "end_date": "2026-08-25",
+      "time": "14:00",
+      "location": "高林實業股份有限公司(新北市汐止區新台五路一段95號21樓之8)",
+      "summary": "公司業務及營運概況說明",
+      "presentation_files_zh": [
+        "290620260825M001.pdf"
+      ],
+      "presentation_files_en": [
+        "290620260825E001.pdf"
+      ],
+      "company_ir_url": "https://www.collins.com.tw",
+      "event_id": "sii:2906:2026-08-25:b55a521a5093"
+    },
+    {
+      "market": "sii",
+      "stock_id": "3168",
+      "name": "眾福科",
+      "start_date": "2026-08-25",
+      "end_date": "2026-08-25",
+      "time": "14:00",
+      "location": "線上法人說明會",
+      "summary": "本公司受邀參加福邦證券舉辦之線上法人說明會，說明本公司財務及業務狀況。",
+      "presentation_files_zh": [
+        "316820260825M002.pdf"
+      ],
+      "presentation_files_en": [
+        "316820260825E002.pdf"
+      ],
+      "company_ir_url": "https://www.dataimagecorp.com/tw/legal",
+      "event_id": "sii:3168:2026-08-25:f2ed4d57312f"
+    },
+    {
+      "market": "sii",
+      "stock_id": "3189",
+      "name": "景碩",
+      "start_date": "2026-08-25",
+      "end_date": "2026-08-25",
+      "time": "13:30",
+      "location": "台北君悅飯店",
+      "summary": "向法人說明產業狀況與本公司經營績效",
+      "presentation_files_zh": [
+        "318920260824M002.pdf"
+      ],
+      "presentation_files_en": [
+        "318920260824E002.pdf"
+      ],
+      "company_ir_url": null,
+      "event_id": "sii:3189:2026-08-25:e19fb22b077f"
+    },
+    {
+      "market": "sii",
+      "stock_id": "3443",
+      "name": "創意",
+      "start_date": "2026-08-25",
+      "end_date": "2026-08-25",
+      "time": "14:30",
+      "location": "台北君悅酒店",
+      "summary": "本公司受邀參加國泰證券投資論壇，說明本公司營運概況。",
+      "presentation_files_zh": [
+        "344320260730M001.pdf"
+      ],
+      "presentation_files_en": [
+        "344320260730E001.pdf"
+      ],
+      "company_ir_url": "https://www.guc-asic.com/tw/investor/financial?financial-tab=option3",
+      "event_id": "sii:3443:2026-08-25:7390c3c5b7a5"
+    },
+    {
+      "market": "sii",
+      "stock_id": "5871",
+      "name": "中租-KY",
+      "start_date": "2026-08-25",
+      "end_date": "2026-08-25",
+      "time": "14:30",
+      "location": "台北",
+      "summary": "報告公司財務業務狀況及經營績效",
+      "presentation_files_zh": [
+        "587120260825M001.pdf"
+      ],
+      "presentation_files_en": [
+        "587120260825E001.pdf"
+      ],
+      "company_ir_url": "https://www.chaileaseholding.com/en/InvestorRelations/InvestorArea#secondTab",
+      "event_id": "sii:5871:2026-08-25:6f993f7b064b"
+    },
+    {
+      "market": "sii",
+      "stock_id": "5871",
+      "name": "中租-KY",
+      "start_date": "2026-08-25",
+      "end_date": "2026-08-25",
+      "time": "17:30",
+      "location": "線上",
+      "summary": "報告公司財務業務狀況及經營績效",
+      "presentation_files_zh": [
+        "587120260825M002.pdf"
+      ],
+      "presentation_files_en": [
+        "587120260825E002.pdf"
+      ],
+      "company_ir_url": "https://www.chaileaseholding.com/en/InvestorRelations/InvestorArea#secondTab",
+      "event_id": "sii:5871:2026-08-25:704e8b639f0c"
+    },
+    {
+      "market": "sii",
+      "stock_id": "6108",
+      "name": "競國",
+      "start_date": "2026-08-25",
+      "end_date": "2026-08-25",
+      "time": "16:00",
+      "location": "臺灣證券交易所一樓資訊展示中心(台北市信義路5段7號)",
+      "summary": "本公司近期營運概況之說明。",
+      "presentation_files_zh": [
+        "610820260825M001.pdf"
+      ],
+      "presentation_files_en": [
+        "610820260825E001.pdf"
+      ],
+      "company_ir_url": "http://www.apcb.com.tw/Services.aspx?pid=6#XingCheng",
+      "event_id": "sii:6108:2026-08-25:159ee6552374"
+    },
+    {
+      "market": "sii",
+      "stock_id": "6213",
+      "name": "聯茂",
+      "start_date": "2026-08-25",
+      "end_date": "2026-08-25",
+      "time": "15:40",
+      "location": "台北君悅酒店(台北市信義區松壽路2號)",
+      "summary": "本公司將於2026/08/25參加國泰證券舉辦之\"2026第三季產業論壇\"，就本公司已公布之經營績效等相關資訊做說明。",
+      "presentation_files_zh": [
+        "621320260813M002.pdf"
+      ],
+      "presentation_files_en": [
+        "621320260813E002.pdf"
+      ],
+      "company_ir_url": "https://www.iteqcorp.com",
+      "event_id": "sii:6213:2026-08-25:08ca28a387a0"
+    },
+    {
+      "market": "sii",
+      "stock_id": "6224",
+      "name": "聚鼎",
+      "start_date": "2026-08-25",
+      "end_date": "2026-08-25",
+      "time": "14:00",
+      "location": "線上法說會",
+      "summary": "公告本公司受邀參加凱基證券舉辦之線上法人說明會",
+      "presentation_files_zh": [
+        "622420260825M002.pdf"
+      ],
+      "presentation_files_en": [
+        "622420260825E002.pdf"
+      ],
+      "company_ir_url": "https://www.pttc.com.tw/zh-TW/investor-ii-conference",
+      "event_id": "sii:6224:2026-08-25:a907c6637ada"
+    },
+    {
+      "market": "sii",
+      "stock_id": "6446",
+      "name": "藥華藥",
+      "start_date": "2026-08-25",
+      "end_date": "2026-08-25",
+      "time": "15:45",
+      "location": "台北市松山區復興北路99號2樓",
+      "summary": "本公司受邀參加寬量國際舉辦之法說會「Healthcare Corporate Day」，說明本公司之營運概況。",
+      "presentation_files_zh": [
+        "644620260825M001.pdf"
+      ],
+      "presentation_files_en": [
+        "644620260825E001.pdf"
+      ],
+      "company_ir_url": null,
+      "event_id": "sii:6446:2026-08-25:542ac6e0d554"
+    },
+    {
+      "market": "sii",
+      "stock_id": "6449",
+      "name": "鈺邦",
+      "start_date": "2026-08-25",
+      "end_date": "2026-08-25",
+      "time": "14:30",
+      "location": "福邦證券總公司(台北市忠孝西路一段6號7樓)",
+      "summary": "受邀參加福邦證券舉辦之法人說明會，就本公司已公開之財務業務資訊作說明。",
+      "presentation_files_zh": [
+        "644920260825M001.pdf"
+      ],
+      "presentation_files_en": [
+        "644920260825E001.pdf"
+      ],
+      "company_ir_url": "https://www.apaq.com.tw/zh-TW/financials/index.html",
+      "event_id": "sii:6449:2026-08-25:f39804ec6b82"
+    },
+    {
+      "market": "sii",
+      "stock_id": "6918",
+      "name": "愛派司",
+      "start_date": "2026-08-25",
+      "end_date": "2026-08-25",
+      "time": "14:30",
+      "location": "玉山金控第二總部１７０１會議室（台北市松山區敦化北路３１５號１７樓）",
+      "summary": "本公司受邀參加玉山證券舉辦之法人說明會，會中說明本公司營運成果及未來展望",
+      "presentation_files_zh": [
+        "691820260825M001.pdf"
+      ],
+      "presentation_files_en": [
+        "691820260825E001.pdf"
+      ],
+      "company_ir_url": "https://www.aplusbio.com/tw/investor/shareholder/pressConference",
+      "event_id": "sii:6918:2026-08-25:9866beb65b78"
+    },
+    {
+      "market": "sii",
+      "stock_id": "6936",
+      "name": "永鴻生技",
+      "start_date": "2026-08-25",
+      "end_date": "2026-08-25",
+      "time": "14:30",
+      "location": "台北市大安區仁愛路三段157號3樓B廳",
+      "summary": "本公司受邀參加元大證券舉辦之法人說明會，說明本公司之營運概況。",
+      "presentation_files_zh": [
+        "693620260825M002.pdf"
+      ],
+      "presentation_files_en": [
+        "693620260825E002.pdf"
+      ],
+      "company_ir_url": "https://www.vetnostrum.com/tw/activity/conference-call",
+      "event_id": "sii:6936:2026-08-25:0e8b5da0ff32"
+    },
+    {
+      "market": "sii",
+      "stock_id": "7769",
+      "name": "鴻勁",
+      "start_date": "2026-08-25",
+      "end_date": "2026-08-25",
+      "time": "14:35",
+      "location": "君悅酒店",
+      "summary": "本公司受邀參加國泰證券主辦之2026年第三季產業論壇，說明本公司營運概況。",
+      "presentation_files_zh": [
+        "776920260730M001.pdf"
+      ],
+      "presentation_files_en": [
+        "776920260730E001.pdf"
+      ],
+      "company_ir_url": "https://www.honprec.com/stock/#conference",
+      "event_id": "sii:7769:2026-08-25:df9c67c1d179"
+    },
+    {
+      "market": "sii",
+      "stock_id": "1210",
+      "name": "大成",
+      "start_date": "2026-08-26",
+      "end_date": "2026-08-26",
+      "time": "14:00",
+      "location": "線上法說會",
+      "summary": "115Q2財報說明。",
+      "presentation_files_zh": [
+        "121020260826M001.pdf"
+      ],
+      "presentation_files_en": [
+        "121020260826E001.pdf"
+      ],
+      "company_ir_url": "https://www.dachan.com/conference",
+      "event_id": "sii:1210:2026-08-26:273aa52eab86"
+    },
+    {
+      "market": "sii",
+      "stock_id": "1305",
+      "name": "華夏",
+      "start_date": "2026-08-26",
+      "end_date": "2026-08-26",
+      "time": "14:30",
+      "location": "台北市信義區信義路五段7號1樓(臺灣證券交易所資訊展示中心)",
+      "summary": "(1)2026年Q2回顧及Q3展望 (2)公司2026年上半年財務資訊",
+      "presentation_files_zh": [
+        "130520260826M001.pdf"
+      ],
+      "presentation_files_en": [
+        "130520260826E001.pdf"
+      ],
+      "company_ir_url": "https://www.cgpc.com.tw/zh-tw/dirServices/frmServices8.aspx",
+      "event_id": "sii:1305:2026-08-26:ab2fce6c71a6"
+    },
+    {
+      "market": "sii",
+      "stock_id": "1515",
+      "name": "力山",
+      "start_date": "2026-08-26",
+      "end_date": "2026-08-26",
+      "time": "14:30",
+      "location": "本公司受邀參加大和國泰證券舉辦線上法說會，報告本公司營運狀況。",
+      "summary": "公司介紹、經營成果及未來展望",
+      "presentation_files_zh": [
+        "151520260825M001.pdf"
+      ],
+      "presentation_files_en": [
+        "151520260825E001.pdf"
+      ],
+      "company_ir_url": "https://www.rexon.net/stakeholder-call.php#invest",
+      "event_id": "sii:1515:2026-08-26:020118567c3d"
+    },
+    {
+      "market": "sii",
+      "stock_id": "1609",
+      "name": "大亞",
+      "start_date": "2026-08-26",
+      "end_date": "2026-08-26",
+      "time": "14:00",
+      "location": "線上法人說明會",
+      "summary": "本公司受邀參加元大證券於115年8月26日舉辦之線上法人說明會，說明本公司營運概況。",
+      "presentation_files_zh": [
+        "160920260826M001.pdf"
+      ],
+      "presentation_files_en": [
+        "160920260826E001.pdf"
+      ],
+      "company_ir_url": "https://www.taya.com.tw/investor-conference-archive-list",
+      "event_id": "sii:1609:2026-08-26:e5ac7f41483d"
+    },
+    {
+      "market": "sii",
+      "stock_id": "1717",
+      "name": "長興",
+      "start_date": "2026-08-26",
+      "end_date": "2026-08-26",
+      "time": "14:00",
+      "location": "台北晶華酒店4樓",
+      "summary": "受邀參加台新證券舉辦之2026年第三季全球投資論壇",
+      "presentation_files_zh": [
+        "171720260826M001.pdf"
+      ],
+      "presentation_files_en": [
+        "171720260826E001.pdf"
+      ],
+      "company_ir_url": "https://www.eternal-group.com/Investor_Conference",
+      "event_id": "sii:1717:2026-08-26:d96690543349"
+    },
+    {
+      "market": "sii",
+      "stock_id": "2069",
+      "name": "運錩",
+      "start_date": "2026-08-26",
+      "end_date": "2026-08-26",
+      "time": "14:00",
+      "location": "高雄市前鎮區中山二路2號9樓之1(大眾財經大樓)",
+      "summary": "本公司受邀參加台新證券舉辦之法人說明會，說明營運概況。",
+      "presentation_files_zh": [
+        "206920260825M001.pdf"
+      ],
+      "presentation_files_en": [
+        "206920260825E001.pdf"
+      ],
+      "company_ir_url": "http://www.yuenchang.com.tw/zh-TW/roadshow",
+      "event_id": "sii:2069:2026-08-26:3bd5d2eaa35f"
+    },
+    {
+      "market": "sii",
+      "stock_id": "2201",
+      "name": "裕隆",
+      "start_date": "2026-08-26",
+      "end_date": "2026-08-26",
+      "time": "13:30",
+      "location": "線上法說會",
+      "summary": "本公司受邀參加富邦證券舉辦之線上法說會，會中介紹本公司2026年度第二季營運成果報告",
+      "presentation_files_zh": [
+        "220120260826M001.pdf"
+      ],
+      "presentation_files_en": [
+        "220120260826E001.pdf"
+      ],
+      "company_ir_url": "https://www.yulon-motor.com.tw/investors_operational.aspx",
+      "event_id": "sii:2201:2026-08-26:85308009da1d"
+    },
+    {
+      "market": "sii",
+      "stock_id": "2204",
+      "name": "中華",
+      "start_date": "2026-08-26",
+      "end_date": "2026-08-26",
+      "time": "14:20",
+      "location": "線上法人說明會",
+      "summary": "(1)中華汽車2026年Q2經營成果\n(2)中華汽車2026年Q3年營運展望",
+      "presentation_files_zh": [
+        "220420260826M001.pdf"
+      ],
+      "presentation_files_en": [
+        "220420260826E001.pdf"
+      ],
+      "company_ir_url": "https://www.china-motor.com.tw/opetation.php",
+      "event_id": "sii:2204:2026-08-26:f66388e51d9a"
+    },
+    {
+      "market": "sii",
+      "stock_id": "2462",
+      "name": "良得電",
+      "start_date": "2026-08-26",
+      "end_date": "2026-08-26",
+      "time": "14:30",
+      "location": "線上法說會",
+      "summary": "國票證券舉辦線上法人說明會，說明本公司財務及營運概況",
+      "presentation_files_zh": [
+        "246220260826M001.pdf"
+      ],
+      "presentation_files_en": [
+        "246220260826E001.pdf"
+      ],
+      "company_ir_url": "https://www.linetek.com.tw/zh-TW",
+      "event_id": "sii:2462:2026-08-26:93d745aa7e46"
+    },
+    {
+      "market": "sii",
+      "stock_id": "2474",
+      "name": "可成",
+      "start_date": "2026-08-26",
+      "end_date": "2026-08-26",
+      "time": "14:00",
+      "location": "線上法說會",
+      "summary": "本公司將受邀參加由玉山證券舉辦之投資⼈會議。",
+      "presentation_files_zh": [
+        "247420260810M003.pdf"
+      ],
+      "presentation_files_en": [
+        "247420260810E003.pdf"
+      ],
+      "company_ir_url": null,
+      "event_id": "sii:2474:2026-08-26:7ddf79728579"
+    },
+    {
+      "market": "sii",
+      "stock_id": "2855",
+      "name": "統一證",
+      "start_date": "2026-08-26",
+      "end_date": "2026-08-26",
+      "time": "14:00",
+      "location": "本次為中文線上法說會",
+      "summary": "說明本公司115年度Q2財務暨營運報告",
+      "presentation_files_zh": [
+        "285520260826M001.pdf"
+      ],
+      "presentation_files_en": [
+        "285520260826E001.pdf"
+      ],
+      "company_ir_url": "https://www.pscnet.com.tw/",
+      "event_id": "sii:2855:2026-08-26:6f11e0e5bd8d"
+    },
+    {
+      "market": "sii",
+      "stock_id": "2908",
+      "name": "特力",
+      "start_date": "2026-08-26",
+      "end_date": "2026-08-26",
+      "time": "14:00",
+      "location": "線上法說會",
+      "summary": "本公司受邀參加元大證券舉辦之產業座談會，報告本公司營運狀況",
+      "presentation_files_zh": [
+        "290820260826M001.pdf"
+      ],
+      "presentation_files_en": [
+        "290820260826E001.pdf"
+      ],
+      "company_ir_url": "http://www.testritegroup.com",
+      "event_id": "sii:2908:2026-08-26:cff6acac1e7b"
+    },
+    {
+      "market": "sii",
+      "stock_id": "3043",
+      "name": "科風",
+      "start_date": "2026-08-26",
+      "end_date": "2026-08-26",
+      "time": "16:00",
+      "location": "臺灣證券交易所1樓資訊展示中心(台北市信義區信義路五段7號1樓)",
+      "summary": "公司簡介及營運報告",
+      "presentation_files_zh": [
+        "304320260825M001.pdf"
+      ],
+      "presentation_files_en": [
+        "304320260825E001.pdf"
+      ],
+      "company_ir_url": "https://www.upspowercom.com/TW/Us-Meet.jsp",
+      "event_id": "sii:3043:2026-08-26:313305306e2d"
+    },
+    {
+      "market": "sii",
+      "stock_id": "3044",
+      "name": "健鼎",
+      "start_date": "2026-08-26",
+      "end_date": "2026-08-26",
+      "time": "14:00",
+      "location": "台北市中山區長安東路一段35號2樓 第一金證券",
+      "summary": "本公司於115年08月26日受邀參加第一金證券主辦之法人說明會",
+      "presentation_files_zh": [
+        "304420260825M001.pdf"
+      ],
+      "presentation_files_en": [
+        "304420260825E001.pdf"
+      ],
+      "company_ir_url": "https://www.tripod-tech.com/second/14",
+      "event_id": "sii:3044:2026-08-26:58cf735cf55c"
+    },
+    {
+      "market": "sii",
+      "stock_id": "4720",
+      "name": "德淵",
+      "start_date": "2026-08-26",
+      "end_date": "2026-08-26",
+      "time": "14:30",
+      "location": "台北市中正區忠孝東路二段95號13樓(1302會議室)",
+      "summary": "本公司受邀參加兆豐證券舉辦之法人說明會，說明本公司營運概況及未來展望。",
+      "presentation_files_zh": [
+        "472020260826M001.pdf"
+      ],
+      "presentation_files_en": [
+        "472020260826E001.pdf"
+      ],
+      "company_ir_url": "https://www.texyear.com/zh-tw/investor_news_4.php",
+      "event_id": "sii:4720:2026-08-26:6188019749b1"
+    },
+    {
+      "market": "sii",
+      "stock_id": "6426",
+      "name": "統新",
+      "start_date": "2026-08-26",
+      "end_date": "2026-08-26",
+      "time": "14:00",
+      "location": "高雄市前鎮區中山二路2號9樓之1(大眾財經大樓)",
+      "summary": "本公司受邀參加台新證券舉辦之法人說明會，說明本公司營運狀況。",
+      "presentation_files_zh": [
+        "642620260819M001.pdf"
+      ],
+      "presentation_files_en": [
+        "642620260819E001.pdf"
+      ],
+      "company_ir_url": "http://nextapogee.com.tw/ch/news_detail.php?Sn=97",
+      "event_id": "sii:6426:2026-08-26:12364167b4db"
+    },
+    {
+      "market": "sii",
+      "stock_id": "6670",
+      "name": "復盛應用",
+      "start_date": "2026-08-26",
+      "end_date": "2026-08-26",
+      "time": "15:15",
+      "location": "台北市中山北路二段39巷3號4樓(晶華酒店4F)",
+      "summary": "受邀參加台新證券舉辦之第三季投資論壇，說明本公司營運狀況。",
+      "presentation_files_zh": [
+        "667020260826M001.pdf"
+      ],
+      "presentation_files_en": [
+        "667020260826E001.pdf"
+      ],
+      "company_ir_url": "https://www.fusheng-precision.com/major-shareholders/",
+      "event_id": "sii:6670:2026-08-26:9cfa22c65ae0"
+    },
+    {
+      "market": "sii",
+      "stock_id": "6830",
+      "name": "汎銓",
+      "start_date": "2026-08-26",
+      "end_date": "2026-08-26",
+      "time": "14:00",
+      "location": "台北晶華酒店（台北市中山區中山北路二段39巷3號）",
+      "summary": "本公司受邀參加台新證券2026年第三季投資論壇。",
+      "presentation_files_zh": [
+        "683020260820M001.pdf"
+      ],
+      "presentation_files_en": [
+        "683020260820E001.pdf"
+      ],
+      "company_ir_url": "https://www.msscorps.com/ec99/rwd1520/category.asp?category_id=70",
+      "event_id": "sii:6830:2026-08-26:7b03e8adf3ac"
+    },
+    {
+      "market": "sii",
+      "stock_id": "7795",
+      "name": "長廣",
+      "start_date": "2026-08-26",
+      "end_date": "2026-08-26",
+      "time": "15:15",
+      "location": "台北晶華酒店4樓",
+      "summary": "受邀參加台新證券舉辦之2026年第三季全球投資論壇",
+      "presentation_files_zh": [
+        "779520260826M001.pdf"
+      ],
+      "presentation_files_en": [
+        "779520260826E001.pdf"
+      ],
+      "company_ir_url": "https://www.eternal-epm.com/%e6%b3%95%e4%ba%ba%e8%aa%aa%e6%98%8e%e6%9c%83/",
+      "event_id": "sii:7795:2026-08-26:ae83c21bfd34"
+    },
+    {
+      "market": "sii",
+      "stock_id": "9927",
+      "name": "泰銘",
+      "start_date": "2026-08-26",
+      "end_date": "2026-08-26",
+      "time": "14:00",
+      "location": "大眾財經大樓(高雄市前鎮區中山二路2號九樓之一)",
+      "summary": "台新綜合證券股份有限公司舉辦之「台新證券法人說明會」",
+      "presentation_files_zh": [
+        "992720260826M001.pdf"
+      ],
+      "presentation_files_en": [
+        "992720260826E001.pdf"
+      ],
+      "company_ir_url": "http://www.tmicl.com.tw/inside-c-11.html",
+      "event_id": "sii:9927:2026-08-26:379970b30e13"
+    },
+    {
+      "market": "sii",
+      "stock_id": "9937",
+      "name": "全國",
+      "start_date": "2026-08-26",
+      "end_date": "2026-08-26",
+      "time": "16:00",
+      "location": "線上法說會",
+      "summary": "本公司受邀參加元大證券舉辦之線上法說會，報告本公司營運狀況。",
+      "presentation_files_zh": [
+        "993720260826M001.pdf"
+      ],
+      "presentation_files_en": [
+        "993720260826E001.pdf"
+      ],
+      "company_ir_url": "https://inv.npcgas.com.tw/html/investors/15.aspx",
+      "event_id": "sii:9937:2026-08-26:ed112f87fa2b"
+    },
+    {
+      "market": "sii",
+      "stock_id": "9941",
+      "name": "裕融",
+      "start_date": "2026-08-26",
+      "end_date": "2026-08-26",
+      "time": "15:10",
+      "location": "線上法人說明會",
+      "summary": "本公司受邀參加富邦證券於2026年8月26日舉辦之上市公司財務業務概況座談會，會中將說明本公司2026年第二季營運概況。 線上報名網址\nhttps://fubonseca.webex.com/weblink/register/r11e7003d85e2bfe6c5b208c1d9673c2c",
+      "presentation_files_zh": [
+        "994120260826M001.pdf"
+      ],
+      "presentation_files_en": [
+        "994120260826E001.pdf"
+      ],
+      "company_ir_url": "https://www.tac.com.tw/",
+      "event_id": "sii:9941:2026-08-26:e76c5dc16f72"
+    },
+    {
+      "market": "sii",
+      "stock_id": "1304",
+      "name": "台聚",
+      "start_date": "2026-08-27",
+      "end_date": "2026-08-27",
+      "time": "14:00",
+      "location": "實體暨線上法說會：台北市民生東路三段156號15F會議室",
+      "summary": "本公司受邀參加群益金鼎證券舉辦之法人說明會：\n(1)115年第2季主要產品市場回顧及展望\n(2)115年第2季公司財務資訊",
+      "presentation_files_zh": [
+        "130420260827M001.pdf"
+      ],
+      "presentation_files_en": [
+        "130420260827E001.pdf"
+      ],
+      "company_ir_url": "https://www.usife.com.tw/zh-tw/dirInvestor/frmInvestor7",
+      "event_id": "sii:1304:2026-08-27:564bfc1c884b"
+    },
+    {
+      "market": "sii",
+      "stock_id": "1308",
+      "name": "亞聚",
+      "start_date": "2026-08-27",
+      "end_date": "2026-08-27",
+      "time": "14:00",
+      "location": "實體暨線上法說會:台北市民生東路三段156號15樓會議室",
+      "summary": "本公司受邀參加群益金鼎證券舉辦之法人說明會。法說會內容:(1)公司簡介及產品介紹(2)115年第2季營運概況及展望(3)115年第2季財務資訊",
+      "presentation_files_zh": [
+        "130820260827M001.pdf"
+      ],
+      "presentation_files_en": [
+        "130820260827E001.pdf"
+      ],
+      "company_ir_url": "https://www.apc.com.tw/zh-tw/dirServices/frmServices8.aspx",
+      "event_id": "sii:1308:2026-08-27:83abef381489"
+    },
+    {
+      "market": "sii",
+      "stock_id": "1309",
+      "name": "台達化",
+      "start_date": "2026-08-27",
+      "end_date": "2026-08-27",
+      "time": "15:30",
+      "location": "台北市民生東路三段156號15樓會議室",
+      "summary": "本公司受邀參加群益金鼎證券舉辦之法人說明會： (1)115年第2季主要產品市場回顧及展望 (2)115年第2季公司財務資訊",
+      "presentation_files_zh": [
+        "130920260827M001.pptx"
+      ],
+      "presentation_files_en": [
+        "130920260827E001.pptx"
+      ],
+      "company_ir_url": "https://www.ttc.com.tw/zh-tw/dirServices/frmServices8.aspx",
+      "event_id": "sii:1309:2026-08-27:9166a56c673d"
+    },
+    {
+      "market": "sii",
+      "stock_id": "1313",
+      "name": "聯成",
+      "start_date": "2026-08-27",
+      "end_date": "2026-08-27",
+      "time": "14:30",
+      "location": "Webex 線上會議",
+      "summary": "本公司受邀參加元大證券舉辦之法人說明會，說明公司產業概況及營運成果。",
+      "presentation_files_zh": [
+        "131320260827M001.pdf"
+      ],
+      "presentation_files_en": [
+        "131320260827E001.pdf"
+      ],
+      "company_ir_url": "https://www.upc.com.tw/zh-TW/Html/ir_information/Index/ir_Conference",
+      "event_id": "sii:1313:2026-08-27:6e7e6e80f9a9"
+    },
+    {
+      "market": "sii",
+      "stock_id": "1326",
+      "name": "台化",
+      "start_date": "2026-08-27",
+      "end_date": "2026-08-27",
+      "time": "14:00",
+      "location": "華南永昌綜合證券(台北市民生東路四段54號4樓)",
+      "summary": "本公司受邀參加華南永昌證券舉辦之法人說明會，說明本公司115年上半年之營運概況及產業展望",
+      "presentation_files_zh": [
+        "132620260826M001.pdf"
+      ],
+      "presentation_files_en": [
+        "132620260826E001.pdf"
+      ],
+      "company_ir_url": "https://www.fcfc.com.tw/corporate-information-session",
+      "event_id": "sii:1326:2026-08-27:74093dd50408"
+    },
+    {
+      "market": "sii",
+      "stock_id": "1409",
+      "name": "新纖",
+      "start_date": "2026-08-27",
+      "end_date": "2026-08-27",
+      "time": "16:00",
+      "location": "證交所101辦公大樓1樓資訊展示中心(15時45分~16時00分報到、16時00分~17時00分說明會)",
+      "summary": "115年上半年度營運狀況及未來展望說明會",
+      "presentation_files_zh": [
+        "140920260827M001.pdf"
+      ],
+      "presentation_files_en": [
+        "140920260827E001.pdf"
+      ],
+      "company_ir_url": null,
+      "event_id": "sii:1409:2026-08-27:a0175c3557b7"
+    },
+    {
+      "market": "sii",
+      "stock_id": "1514",
+      "name": "亞力",
+      "start_date": "2026-08-27",
+      "end_date": "2026-08-27",
+      "time": "14:00",
+      "location": "台北晶華酒店",
+      "summary": "台新證券2026年第三季全球投資論壇",
+      "presentation_files_zh": [
+        "151420260826M001.pdf"
+      ],
+      "presentation_files_en": [
+        "151420260826E001.pdf"
+      ],
+      "company_ir_url": "https://www.allis.com.tw/zh-tw/",
+      "event_id": "sii:1514:2026-08-27:542618a4de8b"
+    },
+    {
+      "market": "sii",
+      "stock_id": "2034",
+      "name": "允強",
+      "start_date": "2026-08-27",
+      "end_date": "2026-08-27",
+      "time": "14:00",
+      "location": "線上法說會",
+      "summary": "本公司受邀參加永豐金證券舉辦之線上法人說明會，說明本公司之營運概況。",
+      "presentation_files_zh": [
+        "203420260827M001.pdf"
+      ],
+      "presentation_files_en": [
+        "203420260827E001.pdf"
+      ],
+      "company_ir_url": "https://www.ycinox.com/tw/ir/ir-233-2026-2026",
+      "event_id": "sii:2034:2026-08-27:34a6192899ae"
+    },
+    {
+      "market": "sii",
+      "stock_id": "2375",
+      "name": "凱美",
+      "start_date": "2026-08-27",
+      "end_date": "2026-08-27",
+      "time": "14:30",
+      "location": "Webex",
+      "summary": "本公司受邀參加凱基證券舉辦之線上法人說明會,為各位先進說明公司2026年第二季營運成果及展望",
+      "presentation_files_zh": [
+        "237520260827M001.pdf"
+      ],
+      "presentation_files_en": [
+        "237520260827E001.pdf"
+      ],
+      "company_ir_url": null,
+      "event_id": "sii:2375:2026-08-27:f8db37bc149b"
+    },
+    {
+      "market": "sii",
+      "stock_id": "2383",
+      "name": "台光電",
+      "start_date": "2026-08-27",
+      "end_date": "2026-08-27",
+      "time": "15:15",
+      "location": "台北",
+      "summary": "本公司受邀參加台新證券舉辦之「台新2026年第三季全球投資論壇」，說明本公司之營運概況。",
+      "presentation_files_zh": [
+        "238320260729M001.pdf"
+      ],
+      "presentation_files_en": [
+        "238320260729E001.pdf"
+      ],
+      "company_ir_url": "http://www.emctw.com",
+      "event_id": "sii:2383:2026-08-27:d47a90edf547"
+    },
+    {
+      "market": "sii",
+      "stock_id": "2417",
+      "name": "圓剛",
+      "start_date": "2026-08-27",
+      "end_date": "2026-08-27",
+      "time": "14:30",
+      "location": "宏遠證券總公司(台北市大安區信義路四段236號7樓)",
+      "summary": "本公司受邀參加宏遠證券舉辦之法人說明會，說明公司營運概況及未來展望。",
+      "presentation_files_zh": [
+        "241720260827M002.pdf"
+      ],
+      "presentation_files_en": [
+        "241720260827E002.pdf"
+      ],
+      "company_ir_url": "http://ir.avermedia.com/irwebsite_c/#events_presentations",
+      "event_id": "sii:2417:2026-08-27:ed1a6ecbe767"
+    },
+    {
+      "market": "sii",
+      "stock_id": "2880",
+      "name": "華南金",
+      "start_date": "2026-08-27",
+      "end_date": "2026-08-27",
+      "time": "15:00",
+      "location": "本次為中文線上法說會，連結網址詳如本公司投資人關係專區或如後說明",
+      "summary": "公告本公司召開2026年第2季中文法人說明會，公布2026年上半年營運概況。",
+      "presentation_files_zh": [
+        "288020260827M001.pdf"
+      ],
+      "presentation_files_en": [
+        "288020260827E001.pdf"
+      ],
+      "company_ir_url": "https://www.hnfhc.com.tw/HNFHC/ir/p.do",
+      "event_id": "sii:2880:2026-08-27:c168f4818db7"
+    },
+    {
+      "market": "sii",
+      "stock_id": "2886",
+      "name": "兆豐金",
+      "start_date": "2026-08-27",
+      "end_date": "2026-08-27",
+      "time": "14:30",
+      "location": "線上",
+      "summary": "揭露本公司2026年第2季營運概況",
+      "presentation_files_zh": [
+        "288620260827M001.pdf"
+      ],
+      "presentation_files_en": [
+        "288620260827E001.pdf"
+      ],
+      "company_ir_url": "https://www.megaholdings.com.tw/",
+      "event_id": "sii:2886:2026-08-27:f2ffb5640b1d"
+    },
+    {
+      "market": "sii",
+      "stock_id": "2892",
+      "name": "第一金",
+      "start_date": "2026-08-27",
+      "end_date": "2026-08-27",
+      "time": "16:30",
+      "location": "網路",
+      "summary": "召開第一金控2026年第二季法人說明會",
+      "presentation_files_zh": [
+        "289220260827M001.pdf"
+      ],
+      "presentation_files_en": [
+        "289220260827E001.pdf"
+      ],
+      "company_ir_url": "https://ir.firstholding.com.tw/c/index.php",
+      "event_id": "sii:2892:2026-08-27:e9ed3d19773f"
+    },
+    {
+      "market": "sii",
+      "stock_id": "2897",
+      "name": "王道銀行",
+      "start_date": "2026-08-27",
+      "end_date": "2026-08-27",
+      "time": "14:30",
+      "location": "線上法說會。",
+      "summary": "公布本公司2026年第二季營運概況。",
+      "presentation_files_zh": [
+        "289720260827M001.pdf"
+      ],
+      "presentation_files_en": [
+        "289720260827E001.pdf"
+      ],
+      "company_ir_url": "https://www.o-bank.com/about/investor/IR-Events/Investor-Conferences",
+      "event_id": "sii:2897:2026-08-27:64da791cd530"
+    },
+    {
+      "market": "sii",
+      "stock_id": "3528",
+      "name": "安馳",
+      "start_date": "2026-08-27",
+      "end_date": "2026-08-27",
+      "time": "15:45",
+      "location": "台北市松山區東興路8號13樓(統一證券大樓)",
+      "summary": "統一綜合證券舉辦之115年第二季財報法人說明會",
+      "presentation_files_zh": [
+        "352820260827M001.pdf"
+      ],
+      "presentation_files_en": [
+        "352820260827E001.pdf"
+      ],
+      "company_ir_url": "https://www.macnica.com/apac/anstek/zh_tw/investors/corporate-governance/shareholder-column/",
+      "event_id": "sii:3528:2026-08-27:759eda392fc5"
+    },
+    {
+      "market": "sii",
+      "stock_id": "3583",
+      "name": "辛耘",
+      "start_date": "2026-08-27",
+      "end_date": "2026-08-27",
+      "time": "15:15",
+      "location": "晶華飯店（台北市中山區中山北路二段39巷3號）",
+      "summary": "本公司受邀參加由台新證券舉辦之第三季論壇，說明2026/H1財務報告資訊",
+      "presentation_files_zh": [
+        "358320260827M001.pdf"
+      ],
+      "presentation_files_en": [
+        "358320260827E001.pdf"
+      ],
+      "company_ir_url": "https://www.scientech.com.tw/zh-hant/Investor/Shareholder/InvestorConference",
+      "event_id": "sii:3583:2026-08-27:1f2e2b2a9455"
+    },
+    {
+      "market": "sii",
+      "stock_id": "3679",
+      "name": "新至陞",
+      "start_date": "2026-08-27",
+      "end_date": "2026-08-27",
+      "time": "14:30",
+      "location": "線上法說會",
+      "summary": "本公司受邀參加永豐金證券舉辦之法人說明會",
+      "presentation_files_zh": [
+        "367920260826M001.pdf"
+      ],
+      "presentation_files_en": [
+        "367920260826E001.pdf"
+      ],
+      "company_ir_url": "https://www.nishoku.com.tw/zh-TW/Investor/Catalog?guid=18110215404026",
+      "event_id": "sii:3679:2026-08-27:4ca8d62fc397"
+    },
+    {
+      "market": "sii",
+      "stock_id": "8046",
+      "name": "南電",
+      "start_date": "2026-08-27",
+      "end_date": "2026-08-27",
+      "time": "14:00",
+      "location": "台北晶華酒店4樓（台北市中山區中山北路二段39巷3號）",
+      "summary": "本公司受邀參加台新證券2026年第三季投資論壇，說明本公司之營運概況",
+      "presentation_files_zh": [
+        "804620260826M001.pdf"
+      ],
+      "presentation_files_en": [
+        "804620260826E001.pdf"
+      ],
+      "company_ir_url": "https://www.nanyapcb.com.tw/nypcb/chinese/InvestorRelations/FinancialReports",
+      "event_id": "sii:8046:2026-08-27:61caf76e70f2"
+    },
+    {
+      "market": "sii",
+      "stock_id": "8271",
+      "name": "宇瞻",
+      "start_date": "2026-08-27",
+      "end_date": "2026-08-27",
+      "time": "14:00",
+      "location": "晶華酒店 四樓\n(台北市中山區中山北路二段39巷3號)",
+      "summary": "台新證券舉辦之2026年第三季全球投資論壇",
+      "presentation_files_zh": [
+        "827120260826M001.pdf"
+      ],
+      "presentation_files_en": [
+        "827120260826E001.pdf"
+      ],
+      "company_ir_url": "https://www.apacer.com/zh-tw/normaldownload/investor-conference",
+      "event_id": "sii:8271:2026-08-27:d5edf744cd56"
+    },
+    {
+      "market": "sii",
+      "stock_id": "1529",
+      "name": "樂事綠能",
+      "start_date": "2026-08-28",
+      "end_date": "2026-08-28",
+      "time": "15:00",
+      "location": "統一證券國際法人部線上法人說明會",
+      "summary": "本公司受邀參加統一證券國際法人部舉辦之線上法人說明會",
+      "presentation_files_zh": [],
+      "presentation_files_en": [],
+      "company_ir_url": "https://www.luxe.com.tw/tw/investors/4/2",
+      "event_id": "sii:1529:2026-08-28:1abd2507f62e"
+    },
+    {
+      "market": "sii",
+      "stock_id": "1590",
+      "name": "亞德客-KY",
+      "start_date": "2026-08-28",
+      "end_date": "2026-08-28",
+      "time": "13:30",
+      "location": "台北君悅酒店",
+      "summary": "本公司受邀參加富邦證券舉辦之法人說明會「2026年第三季富邦企業日」，說明本公司2026年第2季營運狀況。",
+      "presentation_files_zh": [
+        "159020260819M001.pdf"
+      ],
+      "presentation_files_en": [
+        "159020260819E001.pdf"
+      ],
+      "company_ir_url": "https://as-tw.airtac.com/about.aspx?c_kind=5&c_kind2=134&c_kind3=311",
+      "event_id": "sii:1590:2026-08-28:a73007f73a7b"
+    },
+    {
+      "market": "sii",
+      "stock_id": "1737",
+      "name": "臺鹽",
+      "start_date": "2026-08-28",
+      "end_date": "2026-08-28",
+      "time": "14:30",
+      "location": "臺灣證券交易所1F資訊展示中心(台北市信義路五段7號1樓)",
+      "summary": "本公司營運及財務相關概況",
+      "presentation_files_zh": [
+        "173720260827M001.pdf"
+      ],
+      "presentation_files_en": [
+        "173720260827E001.pdf"
+      ],
+      "company_ir_url": "https://www.tybio.com.tw/taiyen/tw/about",
+      "event_id": "sii:1737:2026-08-28:7116d17ba66a"
+    },
+    {
+      "market": "sii",
+      "stock_id": "2015",
+      "name": "豐興",
+      "start_date": "2026-08-28",
+      "end_date": "2026-08-28",
+      "time": "14:00",
+      "location": "線上法人說明會",
+      "summary": "本公司受邀參加國票綜合證券法人說明會-115年第二季營運狀況報告",
+      "presentation_files_zh": [
+        "201520260827M001.pdf"
+      ],
+      "presentation_files_en": [
+        "201520260827E001.pdf"
+      ],
+      "company_ir_url": "https://www.fenghsin.com.tw",
+      "event_id": "sii:2015:2026-08-28:022e715e0a01"
+    },
+    {
+      "market": "sii",
+      "stock_id": "2017",
+      "name": "官田鋼",
+      "start_date": "2026-08-28",
+      "end_date": "2026-08-28",
+      "time": "14:30",
+      "location": "線上會議",
+      "summary": "本公司受邀參加統一證券聯合法人說明會，會中就公司業務狀況說明。",
+      "presentation_files_zh": [
+        "201720260827M001.pptx"
+      ],
+      "presentation_files_en": [
+        "201720260827E001.pptx"
+      ],
+      "company_ir_url": null,
+      "event_id": "sii:2017:2026-08-28:49c8d6c58550"
+    },
+    {
+      "market": "sii",
+      "stock_id": "2317",
+      "name": "鴻海",
+      "start_date": "2026-08-28",
+      "end_date": "2026-09-03",
+      "time": "15:30",
+      "location": "台北市內湖區基湖路32號、台北君悅酒店",
+      "summary": "115年8月28日受富邦證券邀請參加投資人會議，說明本公司營運概況。\n115年9月1日受RBC邀請參加投資人會議，說明本公司營運概況。\n115年9月3日受UOB邀請參加投資人會議，說明本公司營運概況。",
+      "presentation_files_zh": [
+        "231720260812M001.pdf"
+      ],
+      "presentation_files_en": [
+        "231720260812E001.pdf"
+      ],
+      "company_ir_url": null,
+      "event_id": "sii:2317:2026-08-28:4fcc7c7c695c"
+    },
+    {
+      "market": "sii",
+      "stock_id": "2368",
+      "name": "金像電",
+      "start_date": "2026-08-28",
+      "end_date": "2026-08-28",
+      "time": "14:30",
+      "location": "台北君悅酒店",
+      "summary": "本公司受邀參加富邦證舉辦之法人說明會",
+      "presentation_files_zh": [
+        "236820260819M001.pdf"
+      ],
+      "presentation_files_en": [
+        "236820260819E001.pdf"
+      ],
+      "company_ir_url": "https://www.gce.com.tw/legal.html",
+      "event_id": "sii:2368:2026-08-28:65cfe0cdbcc8"
+    },
+    {
+      "market": "sii",
+      "stock_id": "2449",
+      "name": "京元電子",
+      "start_date": "2026-08-28",
+      "end_date": "2026-08-28",
+      "time": "15:30",
+      "location": "台北君悅酒店(Grand Hyatt Taipei)",
+      "summary": "本公司115年8月28日受邀參加2026年第3季富邦企業日，簡報資料請參閱公開資訊觀測站。",
+      "presentation_files_zh": [
+        "244920260820M001.pdf"
+      ],
+      "presentation_files_en": [
+        "244920260820E001.pdf"
+      ],
+      "company_ir_url": "https://www.kyec.com.tw/zh-tw/Ir/EarningsCall",
+      "event_id": "sii:2449:2026-08-28:e1dfda58c6bc"
+    },
+    {
+      "market": "sii",
+      "stock_id": "2530",
+      "name": "華建",
+      "start_date": "2026-08-28",
+      "end_date": "2026-08-28",
+      "time": "16:00",
+      "location": "線上法說會",
+      "summary": "(1)公司簡介及營運狀況等說明。\n(2)召開法人說明會當日若受颱風影響而宣布停止上班，\n則該法人說明會將停止召開，並順延至次一營業日下午4:00召開；\n如未有因颱風停止上班之公告，則將依原定日期及時間（115年8月28日下午4:00）照常召開法人說明會。",
+      "presentation_files_zh": [],
+      "presentation_files_en": [],
+      "company_ir_url": null,
+      "event_id": "sii:2530:2026-08-28:4eb15dd1db7c"
+    },
+    {
+      "market": "sii",
+      "stock_id": "2722",
+      "name": "夏都",
+      "start_date": "2026-08-28",
+      "end_date": "2026-08-28",
+      "time": "14:00",
+      "location": "線上會議",
+      "summary": "本公司受邀參加統一證券國際法人部舉辦之線上法人說明會。",
+      "presentation_files_zh": [
+        "272220260828M001.pdf"
+      ],
+      "presentation_files_en": [
+        "272220260828E001.pdf"
+      ],
+      "company_ir_url": "https://www.chateau-hotels.com.tw/investors/calendar.php",
+      "event_id": "sii:2722:2026-08-28:f660a086e497"
+    },
+    {
+      "market": "sii",
+      "stock_id": "2723",
+      "name": "美食-KY",
+      "start_date": "2026-08-28",
+      "end_date": "2026-08-28",
+      "time": "14:00",
+      "location": "台北市南京東路三段219號11樓",
+      "summary": "本公司受邀參加元大證券舉辦之法人說明會",
+      "presentation_files_zh": [
+        "272320260827M001.pdf"
+      ],
+      "presentation_files_en": [
+        "272320260827E001.pdf"
+      ],
+      "company_ir_url": null,
+      "event_id": "sii:2723:2026-08-28:9fd92883d472"
+    },
+    {
+      "market": "sii",
+      "stock_id": "2882",
+      "name": "國泰金",
+      "start_date": "2026-08-28",
+      "end_date": "2026-08-28",
+      "time": "14:00",
+      "location": "中文場與英文場皆採電話會議暨網路直播方式進行。",
+      "summary": "公佈115年度第二季營運概況。中文場14:00-15:00；英文場17:00-18:00。",
+      "presentation_files_zh": [
+        "288220260828M001.pdf"
+      ],
+      "presentation_files_en": [
+        "288220260828E001.pdf"
+      ],
+      "company_ir_url": "https://www.cathayholdings.com/holdings/ir/events_and_announcements/events",
+      "event_id": "sii:2882:2026-08-28:bf291ff191cd"
+    },
+    {
+      "market": "sii",
+      "stock_id": "2882",
+      "name": "國泰金",
+      "start_date": "2026-08-28",
+      "end_date": "2026-08-28",
+      "time": "14:00",
+      "location": "中文場會議地點為國泰金融會議廳A廳(台北市松仁路9號1樓)；英文場採電話會議。",
+      "summary": "公佈115年度第二季營運概況。中文場14:00-15:00；英文場17:00-18:00。",
+      "presentation_files_zh": [],
+      "presentation_files_en": [],
+      "company_ir_url": "https://www.cathayholdings.com/holdings/ir/events_and_announcements/events",
+      "event_id": "sii:2882:2026-08-28:bf291ff191cd"
+    },
+    {
+      "market": "sii",
+      "stock_id": "3576",
+      "name": "聯合再生",
+      "start_date": "2026-08-28",
+      "end_date": "2026-08-28",
+      "time": "14:00",
+      "location": "台北市忠孝西路一段6號4樓\n(中信證券忠孝分公司)",
+      "summary": "說明公司營運概況及未來展望",
+      "presentation_files_zh": [
+        "357620260825M001.pdf"
+      ],
+      "presentation_files_en": [
+        "357620260825E001.pdf"
+      ],
+      "company_ir_url": null,
+      "event_id": "sii:3576:2026-08-28:8b85ff830f3d"
+    },
+    {
+      "market": "sii",
+      "stock_id": "3596",
+      "name": "智易",
+      "start_date": "2026-08-28",
+      "end_date": "2026-08-28",
+      "time": "15:30",
+      "location": "台北君悅酒店(台北市松壽路2號)",
+      "summary": "本公司受邀參加由富邦證券所舉辦之「2026Q3富邦企業日」，說明本公司營運及財務概況。",
+      "presentation_files_zh": [
+        "359620260827M001.pdf"
+      ],
+      "presentation_files_en": [
+        "359620260827E001.pdf"
+      ],
+      "company_ir_url": "https://www.arcadyan.com/zh-hant/",
+      "event_id": "sii:3596:2026-08-28:5c7ae58eeadc"
+    },
+    {
+      "market": "sii",
+      "stock_id": "3715",
+      "name": "定穎投控",
+      "start_date": "2026-08-28",
+      "end_date": "2026-08-28",
+      "time": "14:30",
+      "location": "台北君悅酒店",
+      "summary": "本公司受邀參加富邦證券舉辦之「2026年富邦企業日」",
+      "presentation_files_zh": [
+        "371520260810M001.pdf"
+      ],
+      "presentation_files_en": [
+        "371520260810E001.pdf"
+      ],
+      "company_ir_url": "https://www.dynaholding.com/investment/index.html#s2",
+      "event_id": "sii:3715:2026-08-28:090162b6d5a8"
+    },
+    {
+      "market": "sii",
+      "stock_id": "4938",
+      "name": "和碩",
+      "start_date": "2026-08-28",
+      "end_date": "2026-08-28",
+      "time": "15:30",
+      "location": "台北君悅酒店",
+      "summary": "本公司受邀參加富邦證券舉辦之2026第三季富邦企業日活動，說明本公司營運概況。",
+      "presentation_files_zh": [
+        "493820260812M001.pdf"
+      ],
+      "presentation_files_en": [
+        "493820260812E001.pdf"
+      ],
+      "company_ir_url": "https://www.pegatroncorp.com/",
+      "event_id": "sii:4938:2026-08-28:f10410a762b2"
+    },
+    {
+      "market": "sii",
+      "stock_id": "6192",
+      "name": "巨路",
+      "start_date": "2026-08-28",
+      "end_date": "2026-08-28",
+      "time": "14:00",
+      "location": "線上會議",
+      "summary": "本公司受邀參加凱基證券舉辦之線上法人座談會，說明公司營運與財務概況",
+      "presentation_files_zh": [
+        "619220260820M001.pdf"
+      ],
+      "presentation_files_en": [
+        "619220260820E001.pdf"
+      ],
+      "company_ir_url": null,
+      "event_id": "sii:6192:2026-08-28:2fc5883f2ee8"
+    },
+    {
+      "market": "sii",
+      "stock_id": "6213",
+      "name": "聯茂",
+      "start_date": "2026-08-28",
+      "end_date": "2026-08-28",
+      "time": "13:30",
+      "location": "台北君悅酒店(台北市信義區松壽路2號)",
+      "summary": "本公司將於2026/08/28參加富邦證券舉辦之\"2026第三季企業日\"，就本公司已公布之經營績效等相關資訊做說明。",
+      "presentation_files_zh": [
+        "621320260813M002.pdf"
+      ],
+      "presentation_files_en": [
+        "621320260813E002.pdf"
+      ],
+      "company_ir_url": "https://www.iteqcorp.com",
+      "event_id": "sii:6213:2026-08-28:50c3a3266263"
+    },
+    {
+      "market": "sii",
+      "stock_id": "6230",
+      "name": "尼得科超眾",
+      "start_date": "2026-08-28",
+      "end_date": "2026-08-28",
+      "time": "14:00",
+      "location": "線上法說會",
+      "summary": "受邀參加:\n本公司受邀參加由元大證券股份有限公司舉辦之線上法說會，說明本公司之營運概況、財務及業務相關資訊。",
+      "presentation_files_zh": [],
+      "presentation_files_en": [],
+      "company_ir_url": "https://www.ccic.com.tw/autopage/2/155",
+      "event_id": "sii:6230:2026-08-28:8bc953f13355"
+    },
+    {
+      "market": "sii",
+      "stock_id": "6415",
+      "name": "矽力*-KY",
+      "start_date": "2026-08-28",
+      "end_date": "2026-08-28",
+      "time": "21:00",
+      "location": "線上法說會",
+      "summary": "本公司受邀參加JP Morgan所舉辦之線上法說會，說明2026年第二季營運及業務狀況。",
+      "presentation_files_zh": [
+        "641520260828M002.pdf"
+      ],
+      "presentation_files_en": [
+        "641520260828E002.pdf"
+      ],
+      "company_ir_url": "https://www.silergy.com/zh/news/investors",
+      "event_id": "sii:6415:2026-08-28:7ce02791068d"
+    },
+    {
+      "market": "sii",
+      "stock_id": "6415",
+      "name": "矽力*-KY",
+      "start_date": "2026-08-28",
+      "end_date": "2026-08-28",
+      "time": "14:00",
+      "location": "電話會議。",
+      "summary": "本公司受邀參加UBS所舉辦之線上法說會，說明2026年第二季營運及業務狀況。 投資人或分析師可透過以下連結參加：https://openexc.zoom.us/webinar/register/WN_1y6DnA0_Q1aV9vm1FYRqEQ#/registration",
+      "presentation_files_zh": [
+        "641520260828M001.pdf"
+      ],
+      "presentation_files_en": [
+        "641520260828E001.pdf"
+      ],
+      "company_ir_url": "https://www.silergy.com/zh/news/investors",
+      "event_id": "sii:6415:2026-08-28:a78e895d57b5"
+    },
+    {
+      "market": "sii",
+      "stock_id": "6944",
+      "name": "兆聯實業",
+      "start_date": "2026-08-28",
+      "end_date": "2026-08-28",
+      "time": "14:30",
+      "location": "台北市信義區松壽路2號3樓(台北君悅酒店)",
+      "summary": "本公司受邀參加富邦證券舉辦之法人說明會",
+      "presentation_files_zh": [],
+      "presentation_files_en": [],
+      "company_ir_url": "https://www.megaunion-tw.com/tw/investor/announcement?meeting",
+      "event_id": "sii:6944:2026-08-28:a5142b06284e"
+    },
+    {
+      "market": "sii",
+      "stock_id": "7749",
+      "name": "意騰-KY",
+      "start_date": "2026-08-28",
+      "end_date": "2026-08-28",
+      "time": "14:30",
+      "location": "線上法說會。",
+      "summary": "本公司受邀參加由元大證券舉辦之線上法說會，說明本公司之營運概況及財務相關資訊。",
+      "presentation_files_zh": [
+        "774920260827M001.pdf"
+      ],
+      "presentation_files_en": [
+        "774920260827E001.pdf"
+      ],
+      "company_ir_url": "https://www.intelli-go.com/zh-tw/investor-area/investor-60",
+      "event_id": "sii:7749:2026-08-28:7d7eae119616"
+    },
+    {
+      "market": "sii",
+      "stock_id": "8438",
+      "name": "昶昕",
+      "start_date": "2026-08-28",
+      "end_date": "2026-08-28",
+      "time": "14:30",
+      "location": "台北市中山區建國北路一段96號(台証金融大樓)B1樓福爾摩沙廰會議室",
+      "summary": "本公司受台新證券邀請，參加其舉辦之法人說明會，報告公司簡介與營運現況。",
+      "presentation_files_zh": [
+        "843820260824M003.pdf"
+      ],
+      "presentation_files_en": [
+        "843820260824E003.pdf"
+      ],
+      "company_ir_url": "https://www.persee.com.tw/法人說明會-1/",
+      "event_id": "sii:8438:2026-08-28:c998e7f7425d"
+    },
+    {
+      "market": "sii",
+      "stock_id": "9918",
+      "name": "欣天然",
+      "start_date": "2026-08-28",
+      "end_date": "2026-08-28",
+      "time": "14:00",
+      "location": "新北市中和區新民街29號8樓",
+      "summary": "說明本公司營運狀況及業務展望。",
+      "presentation_files_zh": [
+        "991820260828M001.pdf"
+      ],
+      "presentation_files_en": [
+        "991820260828E001.pdf"
+      ],
+      "company_ir_url": "https://www.shinshingas.com.tw/Investors/info_34/Investor_Conference/",
+      "event_id": "sii:9918:2026-08-28:f15db73dce9e"
+    },
+    {
+      "market": "otc",
+      "stock_id": "5536",
+      "name": "聖暉*",
+      "start_date": "2026-08-17",
+      "end_date": "2026-09-15",
+      "time": "14:30",
+      "location": "8/17國票金控大樓8/18台北101 9/1台北寒舍艾美酒店9/9台北晶華酒店9/14~9/15W Taipei",
+      "summary": "8/17:本公司受邀參加國票綜合證券舉辦之法人說明會\n8/18:本公司受邀參加BofA Securities舉辦之2026 BofA Taiwan Tech Forum\n9/1:本公司受邀參加櫃買中心與永豐金證券舉辦之2026年半導體展高峰論壇\n9/9:本公司及子公司朋億(股)公司與銳澤實業(股)公司受邀參加元大證券舉辦之2026元大證券第三季投資論壇\n9/14~9/15:本公司受邀參加UBS舉辦之UBS Taiwan Summit 2026，於會議中說明本公司2026年第二季營運狀況",
+      "presentation_files_zh": [
+        "553620260817M001.pdf"
+      ],
+      "presentation_files_en": [
+        "553620260817E001.pdf"
+      ],
+      "company_ir_url": "https://www.acter.com.tw/investors/conference",
+      "event_id": "otc:5536:2026-08-17:6c4c0add572e"
+    },
+    {
+      "market": "otc",
+      "stock_id": "3085",
+      "name": "新零售",
+      "start_date": "2026-08-24",
+      "end_date": "2026-08-24",
+      "time": "16:00",
+      "location": "台北市內湖區新湖⼀路128巷15號6樓",
+      "summary": "公司概況及財務等相關資訊",
+      "presentation_files_zh": [
+        "308520260824M001.pdf"
+      ],
+      "presentation_files_en": [
+        "308520260824E001.pdf"
+      ],
+      "company_ir_url": "https://www.newretail.com.tw/",
+      "event_id": "otc:3085:2026-08-24:e2aca597f89d"
+    },
+    {
+      "market": "otc",
+      "stock_id": "3085",
+      "name": "新零售",
+      "start_date": "2026-08-24",
+      "end_date": "2026-08-24",
+      "time": "16:00",
+      "location": "台北市內湖區新湖⼀路128巷15號6樓",
+      "summary": "公司概況及財務等相關資訊",
+      "presentation_files_zh": [
+        "308520260820M001.pdf"
+      ],
+      "presentation_files_en": [
+        "308520260820E001.pdf"
+      ],
+      "company_ir_url": "https://www.newretail.com.tw/",
+      "event_id": "otc:3085:2026-08-24:e2aca597f89d"
+    },
+    {
+      "market": "otc",
+      "stock_id": "5202",
+      "name": "力新",
+      "start_date": "2026-08-24",
+      "end_date": "2026-08-24",
+      "time": "14:00",
+      "location": "台北市內湖區新湖一路128巷15號6樓(本公司會議室)",
+      "summary": "公司概況及財務等相關資訊",
+      "presentation_files_zh": [
+        "520220260824M001.pdf"
+      ],
+      "presentation_files_en": [
+        "520220260824E001.pdf"
+      ],
+      "company_ir_url": "https://www.newsoft.com.tw",
+      "event_id": "otc:5202:2026-08-24:3e09a86936da"
+    },
+    {
+      "market": "otc",
+      "stock_id": "6697",
+      "name": "東捷資訊",
+      "start_date": "2026-08-24",
+      "end_date": "2026-08-24",
+      "time": "14:00",
+      "location": "線上法⼈說明會",
+      "summary": "本公司受邀參加統⼀證券舉辦之線上法⼈說明會，說明本公司\n2026年第二季財務及業務相關訊息。",
+      "presentation_files_zh": [
+        "669720260824M001.pptx"
+      ],
+      "presentation_files_en": [
+        "669720260824E001.pptx"
+      ],
+      "company_ir_url": "https://www.itts.com.tw/zh-tw/announcement/stock-conference",
+      "event_id": "otc:6697:2026-08-24:5dc41a6e4a3d"
+    },
+    {
+      "market": "otc",
+      "stock_id": "1294",
+      "name": "漢田生技",
+      "start_date": "2026-08-25",
+      "end_date": "2026-08-25",
+      "time": "14:00",
+      "location": "櫃買中心11樓多功能資訊媒體區(地址:台北市中正區羅斯福路二段100號11樓)",
+      "summary": "本公司受邀參加櫃檯買賣中心舉辦之「櫃買市場業績發表會」",
+      "presentation_files_zh": [
+        "129420260820M001.pdf"
+      ],
+      "presentation_files_en": [
+        "129420260820E001.pdf"
+      ],
+      "company_ir_url": "https://www.htbios.com/",
+      "event_id": "otc:1294:2026-08-25:f521ee464e54"
+    },
+    {
+      "market": "otc",
+      "stock_id": "3131",
+      "name": "弘塑",
+      "start_date": "2026-08-25",
+      "end_date": "2026-08-25",
+      "time": "13:30",
+      "location": "台北君悅酒店三樓會議廳(台北市信義區松壽路2號)",
+      "summary": "國泰證券2026第三季產業論壇",
+      "presentation_files_zh": [
+        "313120260821M001.pdf"
+      ],
+      "presentation_files_en": [
+        "313120260821E001.pdf"
+      ],
+      "company_ir_url": null,
+      "event_id": "otc:3131:2026-08-25:84d72d603aad"
+    },
+    {
+      "market": "otc",
+      "stock_id": "3529",
+      "name": "力旺",
+      "start_date": "2026-08-25",
+      "end_date": "2026-08-25",
+      "time": "14:00",
+      "location": "櫃買中心11樓多功能資訊媒體區(地址:台北市中正區羅斯福路二段100號11樓)",
+      "summary": "本公司受邀參加櫃買中心舉辦之115年第3次（115Q2財報）法說會說明本公司財務及業務相關資訊。",
+      "presentation_files_zh": [
+        "352920260819M001.pdf"
+      ],
+      "presentation_files_en": [
+        "352920260819E001.pdf"
+      ],
+      "company_ir_url": null,
+      "event_id": "otc:3529:2026-08-25:4ce7468eff39"
+    },
+    {
+      "market": "otc",
+      "stock_id": "4107",
+      "name": "邦特",
+      "start_date": "2026-08-25",
+      "end_date": "2026-08-25",
+      "time": "14:00",
+      "location": "線上法說會",
+      "summary": "公告本公司受邀參加永豐金證券舉辦之法說會議",
+      "presentation_files_zh": [
+        "410720260824M001.pptx"
+      ],
+      "presentation_files_en": [
+        "410720260824E001.pptx"
+      ],
+      "company_ir_url": null,
+      "event_id": "otc:4107:2026-08-25:3188bf817383"
+    },
+    {
+      "market": "otc",
+      "stock_id": "4767",
+      "name": "誠泰科技",
+      "start_date": "2026-08-25",
+      "end_date": "2026-08-25",
+      "time": "14:30",
+      "location": "線上法說會",
+      "summary": "本公司受邀凱基證券舉辦線上法人說明會",
+      "presentation_files_zh": [
+        "476720260825M001.pdf"
+      ],
+      "presentation_files_en": [
+        "476720260825E001.pdf"
+      ],
+      "company_ir_url": "https://www.chetay.com.tw/index.php?option=module&lang=cht&task=showlist&id=473&index=2",
+      "event_id": "otc:4767:2026-08-25:1c5a5a568372"
+    },
+    {
+      "market": "otc",
+      "stock_id": "5904",
+      "name": "寶雅*",
+      "start_date": "2026-08-25",
+      "end_date": "2026-08-25",
+      "time": "14:00",
+      "location": "線上會議",
+      "summary": "公告本公司受邀參加台新證券舉辦之「寶雅線上法說會」，說明本公司之2026Q2營運概況",
+      "presentation_files_zh": [
+        "590420260821M002.pdf"
+      ],
+      "presentation_files_en": [
+        "590420260821E002.pdf"
+      ],
+      "company_ir_url": null,
+      "event_id": "otc:5904:2026-08-25:8828cf6a0615"
+    },
+    {
+      "market": "otc",
+      "stock_id": "6101",
+      "name": "寬魚國際",
+      "start_date": "2026-08-25",
+      "end_date": "2026-08-25",
+      "time": "14:30",
+      "location": "台北市大安區復興南路二段268號12樓",
+      "summary": "受邀參加富邦綜合證券主辦之法人說明會",
+      "presentation_files_zh": [
+        "610120260825M001.pdf"
+      ],
+      "presentation_files_en": [
+        "610120260825E001.pdf"
+      ],
+      "company_ir_url": "https://www.kwans.com.tw",
+      "event_id": "otc:6101:2026-08-25:e53eab76d3e9"
+    },
+    {
+      "market": "otc",
+      "stock_id": "6510",
+      "name": "精測",
+      "start_date": "2026-08-25",
+      "end_date": "2026-08-25",
+      "time": "14:35",
+      "location": "台北君悅酒店",
+      "summary": "本公司受邀參加國泰證券舉辦之「第三季產業論壇」，會中就本公司7/29法說會已公開之財務數字、經營績效等相關資訊進行說明。",
+      "presentation_files_zh": [
+        "651020260817M001.pdf"
+      ],
+      "presentation_files_en": [
+        "651020260817E001.pdf"
+      ],
+      "company_ir_url": null,
+      "event_id": "otc:6510:2026-08-25:5ac923cc2a98"
+    },
+    {
+      "market": "otc",
+      "stock_id": "6547",
+      "name": "高端疫苗",
+      "start_date": "2026-08-25",
+      "end_date": "2026-08-25",
+      "time": "14:30",
+      "location": "台開大樓19樓 1901會議室（台北市重慶南路一段2號）",
+      "summary": "本公司受邀參加永豐金證券舉辦之法人說明會，說明公司營運概況及未來展望",
+      "presentation_files_zh": [
+        "654720260825M001.pdf"
+      ],
+      "presentation_files_en": [
+        "654720260825E001.pdf"
+      ],
+      "company_ir_url": "https://www.medigenvac.com/shareholder_info.php",
+      "event_id": "otc:6547:2026-08-25:058308ebc225"
+    },
+    {
+      "market": "otc",
+      "stock_id": "6584",
+      "name": "南俊國際",
+      "start_date": "2026-08-25",
+      "end_date": "2026-08-25",
+      "time": "15:40",
+      "location": "台北君悅酒店3樓(台北市信義區松壽路2號)",
+      "summary": "公告本公司受邀參加由國泰證券主辦之2026第三季產業論壇，說明本公司財務及業務相關資訊。",
+      "presentation_files_zh": [
+        "658420260819M001.pptx"
+      ],
+      "presentation_files_en": [
+        "658420260819E001.pptx"
+      ],
+      "company_ir_url": "https://www.repongroup.com/tw/legal",
+      "event_id": "otc:6584:2026-08-25:c443aa227222"
+    },
+    {
+      "market": "otc",
+      "stock_id": "6643",
+      "name": "M31",
+      "start_date": "2026-08-25",
+      "end_date": "2026-08-25",
+      "time": "13:30",
+      "location": "台北君悅酒店",
+      "summary": "本公司受邀參加國泰證券舉辦之「第三季產業論壇」，會中說明本公司概況。",
+      "presentation_files_zh": [
+        "664320260819M001.pdf"
+      ],
+      "presentation_files_en": [
+        "664320260819E001.pdf"
+      ],
+      "company_ir_url": "https://www.m31tech.com/zh-hant/investors/financials-04/",
+      "event_id": "otc:6643:2026-08-25:035cbd792aac"
+    },
+    {
+      "market": "otc",
+      "stock_id": "6841",
+      "name": "長佳智能",
+      "start_date": "2026-08-25",
+      "end_date": "2026-08-25",
+      "time": "14:15",
+      "location": "犇亞會議中心201會議室",
+      "summary": "本公司受邀參加寬量國際舉辦之法說會「Healthcare Corporate Day」，說明本公司之營運概況及經營策略等相關資訊",
+      "presentation_files_zh": [
+        "684120260825M001.pdf"
+      ],
+      "presentation_files_en": [
+        "684120260825E001.pdf"
+      ],
+      "company_ir_url": "https://www.everfortuneai.com.tw/investors/conference",
+      "event_id": "otc:6841:2026-08-25:06671190365d"
+    },
+    {
+      "market": "otc",
+      "stock_id": "7734",
+      "name": "印能科技",
+      "start_date": "2026-08-25",
+      "end_date": "2026-08-25",
+      "time": "14:35",
+      "location": "台北君悅酒店(台北市信義區松壽路2號3樓)",
+      "summary": "國泰證券2026第三季產業論壇",
+      "presentation_files_zh": [
+        "773420260824M001.pdf"
+      ],
+      "presentation_files_en": [
+        "773420260824E001.pdf"
+      ],
+      "company_ir_url": null,
+      "event_id": "otc:7734:2026-08-25:99025c00c4a1"
+    },
+    {
+      "market": "otc",
+      "stock_id": "8284",
+      "name": "三竹",
+      "start_date": "2026-08-25",
+      "end_date": "2026-08-25",
+      "time": "15:40",
+      "location": "櫃買中心11樓多功能資訊媒體區(地址:台北市中正區羅斯福路二段100號11樓)",
+      "summary": "本公司受邀參加櫃買中心舉辦之「櫃買市場業績發表會」",
+      "presentation_files_zh": [
+        "828420260825M001.pdf"
+      ],
+      "presentation_files_en": [
+        "828420260825E001.pdf"
+      ],
+      "company_ir_url": "https://www.mitake.com.tw/investors-Shareholders-ii-conference.html",
+      "event_id": "otc:8284:2026-08-25:e38bc12af45c"
+    },
+    {
+      "market": "otc",
+      "stock_id": "8299",
+      "name": "群聯",
+      "start_date": "2026-08-25",
+      "end_date": "2026-08-25",
+      "time": "13:30",
+      "location": "國泰證券安排之實體會議",
+      "summary": "本公司受邀參加國泰證券舉辦之投資論壇，說明營運績效等。",
+      "presentation_files_zh": [
+        "829920260813M001.pdf"
+      ],
+      "presentation_files_en": [
+        "829920260813E001.pdf"
+      ],
+      "company_ir_url": "https://www.phison.com/investor-relations",
+      "event_id": "otc:8299:2026-08-25:86208fcfeb23"
+    },
+    {
+      "market": "otc",
+      "stock_id": "2755",
+      "name": "揚秦",
+      "start_date": "2026-08-26",
+      "end_date": "2026-08-26",
+      "time": "14:30",
+      "location": "富邦金融中心大樓（台北市大安區仁愛路四段169號15樓）",
+      "summary": "本公司受邀參加富邦證券舉辦之法人說明會，說明本公司之營運狀況和未來展望。",
+      "presentation_files_zh": [
+        "275520260826M001.pdf"
+      ],
+      "presentation_files_en": [
+        "275520260826E001.pdf"
+      ],
+      "company_ir_url": "https://www.youngqin.com.tw//index.php?code=list&flag=detail&ids=879&article_id=6844",
+      "event_id": "otc:2755:2026-08-26:55bbfd552166"
+    },
+    {
+      "market": "otc",
+      "stock_id": "5212",
+      "name": "凌網",
+      "start_date": "2026-08-26",
+      "end_date": "2026-08-26",
+      "time": "14:00",
+      "location": "線上法人說明會",
+      "summary": "本公司受邀參加統一證券舉辦之線上法人說明會，說明產業發展及公司經營現況。",
+      "presentation_files_zh": [
+        "521220260826M001.pdf"
+      ],
+      "presentation_files_en": [
+        "521220260826E001.pdf"
+      ],
+      "company_ir_url": "https://www.hyweb.com.tw/investor/investor-conference",
+      "event_id": "otc:5212:2026-08-26:1f2a544aaf89"
+    },
+    {
+      "market": "otc",
+      "stock_id": "5291",
+      "name": "邑昇",
+      "start_date": "2026-08-26",
+      "end_date": "2026-08-26",
+      "time": "14:30",
+      "location": "統一證券總公司B202會議室\n(台北市松山區東興路8號B2)",
+      "summary": "本公司受邀參加統一證券國際法人部舉辦之法人說明會",
+      "presentation_files_zh": [
+        "529120260826M001.pdf"
+      ],
+      "presentation_files_en": [
+        "529120260826E001.pdf"
+      ],
+      "company_ir_url": "https://eiso.com.tw/",
+      "event_id": "otc:5291:2026-08-26:374c90e94430"
+    },
+    {
+      "market": "otc",
+      "stock_id": "6829",
+      "name": "千附精密",
+      "start_date": "2026-08-26",
+      "end_date": "2026-08-26",
+      "time": "14:50",
+      "location": "櫃買中心11樓多功能資訊媒體區",
+      "summary": "本公司受邀參加櫃買中心舉辦之「櫃買市場業績發表會」",
+      "presentation_files_zh": [
+        "682920260826M002.pdf"
+      ],
+      "presentation_files_en": [
+        "682920260826E002.pdf"
+      ],
+      "company_ir_url": "https://www.cfprec.com.tw/Investors/investors003",
+      "event_id": "otc:6829:2026-08-26:c07ee6445824"
+    },
+    {
+      "market": "otc",
+      "stock_id": "6844",
+      "name": "諾貝兒",
+      "start_date": "2026-08-26",
+      "end_date": "2026-08-26",
+      "time": "14:00",
+      "location": "高雄大眾財經大樓(高雄市前鎮區中山二路2號九樓之一)",
+      "summary": "本公司受邀參加台新證券舉辦之法人說明會，說明本公司之營運概況及未來展望。",
+      "presentation_files_zh": [
+        "684420260826M001.pdf"
+      ],
+      "presentation_files_en": [
+        "684420260826E001.pdf"
+      ],
+      "company_ir_url": "https://www.norbelbaby.com.tw/InvestorZone/shareHolder.jsp#info",
+      "event_id": "otc:6844:2026-08-26:de99d4a494d7"
+    },
+    {
+      "market": "otc",
+      "stock_id": "7777",
+      "name": "能率亞洲",
+      "start_date": "2026-08-26",
+      "end_date": "2026-08-26",
+      "time": "15:40",
+      "location": "櫃買中心11樓多功能資訊媒體區(地址:台北市中正區羅斯福路二段100號11樓)",
+      "summary": "本公司受邀參加櫃買中心舉辦之「櫃買市場業績發表會」",
+      "presentation_files_zh": [
+        "777720260826M001.pdf"
+      ],
+      "presentation_files_en": [
+        "777720260826E001.pdf"
+      ],
+      "company_ir_url": "https://www.abicoasia.com.tw/",
+      "event_id": "otc:7777:2026-08-26:c5424bb32d90"
+    },
+    {
+      "market": "otc",
+      "stock_id": "8109",
+      "name": "博大",
+      "start_date": "2026-08-26",
+      "end_date": "2026-08-26",
+      "time": "14:30",
+      "location": "KGI凱基證券總部大樓(台北市明水路700號12樓)",
+      "summary": "本公司受邀參加凱基證券舉辦之法說會",
+      "presentation_files_zh": [
+        "810920260825M001.pptx"
+      ],
+      "presentation_files_en": [
+        "810920260825E001.pptx"
+      ],
+      "company_ir_url": null,
+      "event_id": "otc:8109:2026-08-26:7ada13ded91e"
+    },
+    {
+      "market": "otc",
+      "stock_id": "8342",
+      "name": "益張",
+      "start_date": "2026-08-26",
+      "end_date": "2026-08-26",
+      "time": "14:30",
+      "location": "Webex 線上會議",
+      "summary": "受邀參加台新證券舉辦之線上法人說明會",
+      "presentation_files_zh": [
+        "834220260826M001.pdf"
+      ],
+      "presentation_files_en": [
+        "834220260826E001.pdf"
+      ],
+      "company_ir_url": "https://www.ijang.com.tw/msg/message-%E9%87%8D%E5%A4%A7%E8%A8%8A%E6%81%AF%E5%85%AC%E5%91%8A-172.html",
+      "event_id": "otc:8342:2026-08-26:c764cbde8812"
+    },
+    {
+      "market": "otc",
+      "stock_id": "8383",
+      "name": "千附",
+      "start_date": "2026-08-26",
+      "end_date": "2026-08-26",
+      "time": "14:00",
+      "location": "櫃買中心11樓多功能資訊媒體區",
+      "summary": "本公司受邀參加櫃買中心舉辦之「櫃買市場業績發表會」",
+      "presentation_files_zh": [
+        "838320260826M001.pdf"
+      ],
+      "presentation_files_en": [
+        "838320260826E001.pdf"
+      ],
+      "company_ir_url": "https://www.chenfull.com.tw/Chenfull/esg106",
+      "event_id": "otc:8383:2026-08-26:fee9b301c0a1"
+    },
+    {
+      "market": "otc",
+      "stock_id": "8426",
+      "name": "紅木-KY",
+      "start_date": "2026-08-26",
+      "end_date": "2026-08-26",
+      "time": "14:30",
+      "location": "https://kgitw.webex.com/kgitw-tc/j.php?MTID=me1ffb5a3ab9a3b4297bd42a7a31d25bc",
+      "summary": "本公司受邀參加凱基證券舉辦之線上法人說明會，會中就本公司已公開發布之財務數字、經營績效等相關資訊說明。",
+      "presentation_files_zh": [
+        "842620260826M001.pdf"
+      ],
+      "presentation_files_en": [
+        "842620260826E001.pdf"
+      ],
+      "company_ir_url": "https://www.redwoodgroup.co/nc/18/122/",
+      "event_id": "otc:8426:2026-08-26:2d01281c5427"
+    },
+    {
+      "market": "otc",
+      "stock_id": "8932",
+      "name": "智通*",
+      "start_date": "2026-08-26",
+      "end_date": "2026-08-26",
+      "time": "15:00",
+      "location": "福邦證券總公司(台北市忠孝西路一段6號7樓)",
+      "summary": "受邀參加福邦證券舉辦之法人說明會，說明本公司之營運概況、財務及業務相關資訊。",
+      "presentation_files_zh": [
+        "893220260826M001.pdf"
+      ],
+      "presentation_files_en": [
+        "893220260826E001.pdf"
+      ],
+      "company_ir_url": null,
+      "event_id": "otc:8932:2026-08-26:5217af6566e7"
+    },
+    {
+      "market": "otc",
+      "stock_id": "2063",
+      "name": "世鎧精密",
+      "start_date": "2026-08-27",
+      "end_date": "2026-08-27",
+      "time": "14:00",
+      "location": "線上法說會",
+      "summary": "本公司受邀參加富邦證券舉辦線上法人說明會",
+      "presentation_files_zh": [],
+      "presentation_files_en": [],
+      "company_ir_url": "https://www.shehkai.com.tw/list/cate-60157.htm",
+      "event_id": "otc:2063:2026-08-27:a3e3eb6b60b9"
+    },
+    {
+      "market": "otc",
+      "stock_id": "2719",
+      "name": "燦星旅",
+      "start_date": "2026-08-27",
+      "end_date": "2026-08-27",
+      "time": "15:00",
+      "location": "Webex線上會議",
+      "summary": "本公司受邀參加康和證券所舉辦之法說會。",
+      "presentation_files_zh": [
+        "271920260827M001.pdf"
+      ],
+      "presentation_files_en": [
+        "271920260827E001.pdf"
+      ],
+      "company_ir_url": "www.startravel.com.tw",
+      "event_id": "otc:2719:2026-08-27:7c1539eb87b6"
+    },
+    {
+      "market": "otc",
+      "stock_id": "2947",
+      "name": "振宇五金",
+      "start_date": "2026-08-27",
+      "end_date": "2026-08-27",
+      "time": "14:00",
+      "location": "線上會議",
+      "summary": "本公司受邀參加第一金證券舉辦之法人座談會議，說明本公司財務及業務相關資訊。",
+      "presentation_files_zh": [
+        "294720260827M001.pdf"
+      ],
+      "presentation_files_en": [
+        "294720260827E001.pdf"
+      ],
+      "company_ir_url": "https://www.ald.com.tw/investors-inner/legal-person-briefing/",
+      "event_id": "otc:2947:2026-08-27:9fd7b6545330"
+    },
+    {
+      "market": "otc",
+      "stock_id": "3219",
+      "name": "倚強科",
+      "start_date": "2026-08-27",
+      "end_date": "2026-08-27",
+      "time": "14:00",
+      "location": "台北萬豪酒店(台北市中山區樂群二路199號) 5樓",
+      "summary": "本公司受邀參加由群益金鼎證券舉辦之法人說明會。",
+      "presentation_files_zh": [
+        "321920260827M001.pdf"
+      ],
+      "presentation_files_en": [
+        "321920260827E001.pdf"
+      ],
+      "company_ir_url": null,
+      "event_id": "otc:3219:2026-08-27:d369815795b2"
+    },
+    {
+      "market": "otc",
+      "stock_id": "3527",
+      "name": "聚積",
+      "start_date": "2026-08-27",
+      "end_date": "2026-08-27",
+      "time": "14:00",
+      "location": "104台北市中山區長安東路一段35號2樓 第一金證券",
+      "summary": "本公司受邀參加第一金證券主辦之法說會，說明115年第二季營運報告及未來展望",
+      "presentation_files_zh": [
+        "352720260827M001.pdf"
+      ],
+      "presentation_files_en": [
+        "352720260827E001.pdf"
+      ],
+      "company_ir_url": "https://www.mblock.com.tw/zh-tw/investordetail/4/1",
+      "event_id": "otc:3527:2026-08-27:8e604be994a9"
+    },
+    {
+      "market": "otc",
+      "stock_id": "3680",
+      "name": "家登",
+      "start_date": "2026-08-27",
+      "end_date": "2026-08-27",
+      "time": "15:40",
+      "location": "台北花園大酒店國際廳(地址:台北市中正區中華路二段1號2樓)",
+      "summary": "本公司受邀參加證券櫃檯買賣中心所舉辦之業績發表會，說明公司營運成果及未來展望。",
+      "presentation_files_zh": [
+        "368020260826M001.pdf"
+      ],
+      "presentation_files_en": [
+        "368020260826E001.pdf"
+      ],
+      "company_ir_url": "https://www.gudeng.com.tw/Page?itemid=46&mid=88",
+      "event_id": "otc:3680:2026-08-27:ebfbb72c89fc"
+    },
+    {
+      "market": "otc",
+      "stock_id": "4128",
+      "name": "中天",
+      "start_date": "2026-08-27",
+      "end_date": "2026-08-27",
+      "time": "15:00",
+      "location": "線上法說會",
+      "summary": "說明本公司重要新藥研發進度與營運現況。\n連結網址https://reurl.cc/4YWlD3",
+      "presentation_files_zh": [
+        "412820260827M001.pdf"
+      ],
+      "presentation_files_en": [
+        "412820260827E001.pdf"
+      ],
+      "company_ir_url": "https://www.twmicrobio.com/",
+      "event_id": "otc:4128:2026-08-27:722b1dd7a621"
+    },
+    {
+      "market": "otc",
+      "stock_id": "4706",
+      "name": "大恭",
+      "start_date": "2026-08-27",
+      "end_date": "2026-08-27",
+      "time": "14:00",
+      "location": "Webex視訊會議",
+      "summary": "中國信託綜合證券法人部主辦之線上法說會",
+      "presentation_files_zh": [
+        "470620260824M001.pdf"
+      ],
+      "presentation_files_en": [
+        "470620260824E001.pdf"
+      ],
+      "company_ir_url": "http://www.tkc.com.tw/Upload/investor/investor_202608070934067351.pdf",
+      "event_id": "otc:4706:2026-08-27:9c7cf2e3bb50"
+    },
+    {
+      "market": "otc",
+      "stock_id": "4971",
+      "name": "IET-KY",
+      "start_date": "2026-08-27",
+      "end_date": "2026-08-27",
+      "time": "14:30",
+      "location": "實體：台北市大安區忠孝東路四段219號5樓\n線上：請洽國泰證券報名索取連結",
+      "summary": "報名請洽國泰法人部-\nbelinda@cathaysec.com.tw",
+      "presentation_files_zh": [
+        "497120260827M001.pdf"
+      ],
+      "presentation_files_en": [
+        "497120260827E001.pdf"
+      ],
+      "company_ir_url": "https://www.intelliepi.com/tw/",
+      "event_id": "otc:4971:2026-08-27:87a8dee5541f"
+    },
+    {
+      "market": "otc",
+      "stock_id": "5289",
+      "name": "宜鼎",
+      "start_date": "2026-08-27",
+      "end_date": "2026-08-27",
+      "time": "16:30",
+      "location": "台北花園大酒店國際廳(地址：台北市中華路二段1號2樓)",
+      "summary": "受邀參加證券櫃檯買賣中心舉辦之櫃買市場業績發表會，說明公司產業概況及經營績效",
+      "presentation_files_zh": [
+        "528920260827M001.pdf"
+      ],
+      "presentation_files_en": [
+        "528920260827E001.pdf"
+      ],
+      "company_ir_url": "https://www.innodisk.com/cht/investor",
+      "event_id": "otc:5289:2026-08-27:5ff78708b1d4"
+    },
+    {
+      "market": "otc",
+      "stock_id": "6187",
+      "name": "萬潤",
+      "start_date": "2026-08-27",
+      "end_date": "2026-08-27",
+      "time": "14:00",
+      "location": "台北花園大酒店國際廳(台北市中華路二段1號2樓)",
+      "summary": "本公司受邀參加由證券櫃檯買賣中心舉辦之業績發表會，說明本公司財務及業務相關資訊。",
+      "presentation_files_zh": [
+        "618720260826M003.pdf"
+      ],
+      "presentation_files_en": [
+        "618720260826E003.pdf"
+      ],
+      "company_ir_url": "https://www.allring-tech.com.tw/index.php?option=module&lang=cht&task=showlist&id=23&index=3",
+      "event_id": "otc:6187:2026-08-27:a945ae4f2b16"
+    },
+    {
+      "market": "otc",
+      "stock_id": "6227",
+      "name": "茂綸",
+      "start_date": "2026-08-27",
+      "end_date": "2026-08-27",
+      "time": "14:30",
+      "location": "統一綜合證券總公司13樓會議廳 台北市松山區東興路8號13F",
+      "summary": "統一證券舉辦之115年第二季財報法人說明會",
+      "presentation_files_zh": [
+        "622720260827M001.pdf"
+      ],
+      "presentation_files_en": [
+        "622720260827E001.pdf"
+      ],
+      "company_ir_url": "https://www.macnica.com/apac/galaxy/zh_tw/investors/corporate-governance/board-membership/",
+      "event_id": "otc:6227:2026-08-27:f5c5358e0c04"
+    },
+    {
+      "market": "otc",
+      "stock_id": "6499",
+      "name": "益安",
+      "start_date": "2026-08-27",
+      "end_date": "2026-08-27",
+      "time": "14:30",
+      "location": "台北市敦化南路二段97號11樓(敦南摩天大廈11樓教育訓練室)",
+      "summary": "本公司受邀參加台新證券舉辦之法人說明會，說明本公司現階段的經營概況及未來的發展計畫。",
+      "presentation_files_zh": [
+        "649920260827M001.pdf"
+      ],
+      "presentation_files_en": [
+        "649920260827E001.pdf"
+      ],
+      "company_ir_url": "https://www.medeonbiodesign.com/investors-news-and-events/?annual=2026&lang=zh",
+      "event_id": "otc:6499:2026-08-27:8082c5f662e2"
+    },
+    {
+      "market": "otc",
+      "stock_id": "6584",
+      "name": "南俊國際",
+      "start_date": "2026-08-27",
+      "end_date": "2026-08-27",
+      "time": "14:50",
+      "location": "台北花園大酒店國際廳(台北市中華路二段1號2樓)",
+      "summary": "公告本公司受邀參加由證券櫃檯買賣中心舉辦之業績發表會，說明本公司財務及業務相關資訊。",
+      "presentation_files_zh": [
+        "658420260819M002.pptx"
+      ],
+      "presentation_files_en": [
+        "658420260819E002.pptx"
+      ],
+      "company_ir_url": null,
+      "event_id": "otc:6584:2026-08-27:a8b87e82f54f"
+    },
+    {
+      "market": "otc",
+      "stock_id": "7734",
+      "name": "印能科技",
+      "start_date": "2026-08-27",
+      "end_date": "2026-08-27",
+      "time": "14:00",
+      "location": "台北晶華酒店(台北市中山北路二段39巷3號4樓貴賓廳)",
+      "summary": "台新證券2026年第三季全球投資論壇",
+      "presentation_files_zh": [
+        "773420260824M002.pdf"
+      ],
+      "presentation_files_en": [
+        "773420260824E002.pdf"
+      ],
+      "company_ir_url": "https://www.ableprint.com.tw/zh-tw/a2-9803/%E8%82%A1%E6%9D%B1%E5%B0%88%E6%AC%84.html",
+      "event_id": "otc:7734:2026-08-27:542618a4de8b"
+    },
+    {
+      "market": "otc",
+      "stock_id": "8432",
+      "name": "東生華",
+      "start_date": "2026-08-27",
+      "end_date": "2026-08-27",
+      "time": "14:30",
+      "location": "線上法人說明會",
+      "summary": "本公司受邀參加康和證券所舉辦之線上法人說明會，\n於會議中說明近期營運狀況。",
+      "presentation_files_zh": [
+        "843220260827M001.pdf"
+      ],
+      "presentation_files_en": [
+        "843220260827E001.pdf"
+      ],
+      "company_ir_url": "https://www.tshbiopharm.com/",
+      "event_id": "otc:8432:2026-08-27:49bfb5abb486"
+    },
+    {
+      "market": "otc",
+      "stock_id": "3093",
+      "name": "港建*",
+      "start_date": "2026-08-28",
+      "end_date": "2026-08-28",
+      "time": "14:00",
+      "location": "線上法人說明會",
+      "summary": "本公司受邀參加永豐金證券舉辦之法人說明會",
+      "presentation_files_zh": [
+        "309320260828M002.pdf"
+      ],
+      "presentation_files_en": [
+        "309320260828E002.pdf"
+      ],
+      "company_ir_url": "https://www.tkk.com.tw",
+      "event_id": "otc:3093:2026-08-28:b79fdc89c5bd"
+    },
+    {
+      "market": "otc",
+      "stock_id": "3357",
+      "name": "臺慶科",
+      "start_date": "2026-08-28",
+      "end_date": "2026-08-28",
+      "time": "13:30",
+      "location": "台北君悅酒店 (台北市信義區松壽路2號3樓)",
+      "summary": "本公司將於2026/08/28參加富邦證券產業論壇，就本公司已公布之經營績效等相關資訊做說明。",
+      "presentation_files_zh": [
+        "335720260827M001.pdf"
+      ],
+      "presentation_files_en": [
+        "335720260827E001.pdf"
+      ],
+      "company_ir_url": "https://www.tai-tech.com.tw/data-113855",
+      "event_id": "otc:3357:2026-08-28:b2d895f7d5e9"
+    },
+    {
+      "market": "otc",
+      "stock_id": "3491",
+      "name": "昇達科",
+      "start_date": "2026-08-28",
+      "end_date": "2026-08-28",
+      "time": "13:30",
+      "location": "台北君悅飯店(台北市信義區松壽路2號)",
+      "summary": "本公司受邀參加富邦證券舉辦之「2026年富邦企業日」",
+      "presentation_files_zh": [],
+      "presentation_files_en": [],
+      "company_ir_url": "https://www.umt-tw.com/",
+      "event_id": "otc:3491:2026-08-28:5d6782c5df2b"
+    },
+    {
+      "market": "otc",
+      "stock_id": "4714",
+      "name": "永捷",
+      "start_date": "2026-08-28",
+      "end_date": "2026-08-28",
+      "time": "14:00",
+      "location": "Webex視訊會議",
+      "summary": "本公司受邀凱基證券舉辦之線上法人說明會",
+      "presentation_files_zh": [],
+      "presentation_files_en": [],
+      "company_ir_url": "https://www.u-best-inno.com/gov_info",
+      "event_id": "otc:4714:2026-08-28:5de95ac0f93b"
+    },
+    {
+      "market": "otc",
+      "stock_id": "4979",
+      "name": "華星光",
+      "start_date": "2026-08-28",
+      "end_date": "2026-08-28",
+      "time": "14:00",
+      "location": "線上法說會",
+      "summary": "本公司受邀參加中信證券舉辦之線上法人說明會",
+      "presentation_files_zh": [
+        "497920260828M001.pdf"
+      ],
+      "presentation_files_en": [
+        "497920260828E001.pdf"
+      ],
+      "company_ir_url": "https://www.luxnetcorp.com.tw/",
+      "event_id": "otc:4979:2026-08-28:89959891d954"
+    },
+    {
+      "market": "otc",
+      "stock_id": "8034",
+      "name": "榮群",
+      "start_date": "2026-08-28",
+      "end_date": "2026-08-28",
+      "time": "14:00",
+      "location": "新竹科學園區工業東九路五號3樓(榮群電訊)",
+      "summary": "本公司會中將就本公司已公開發佈之財務業務等相關訊息作說明",
+      "presentation_files_zh": [],
+      "presentation_files_en": [],
+      "company_ir_url": "https://www.opnet.com.tw/zh-tw/a3-2463/%E5%85%AC%E5%8F%B8%E5%9F%BA%E6%9C%AC%E8%B3%87%E6%96%99.html",
+      "event_id": "otc:8034:2026-08-28:74ad9583fd57"
+    },
+    {
+      "market": "otc",
+      "stock_id": "8121",
+      "name": "越峰",
+      "start_date": "2026-08-28",
+      "end_date": "2026-08-28",
+      "time": "14:00",
+      "location": "線上法說會",
+      "summary": "本公司受邀參加群益金鼎證券舉辦之線上法說會，說明公司營運及財務概況。報名網址：請填寫報名表單\nhttps://www.surveycake.com/s/qo8BP\n活動內容詢問電話：(02)2650-3337分機6810王協理",
+      "presentation_files_zh": [
+        "812120260828M001.pdf"
+      ],
+      "presentation_files_en": [
+        "812120260828E001.pdf"
+      ],
+      "company_ir_url": "https://www.acme-ferrite.com.tw/Offical_Zone/CorporateGovernance_Seven",
+      "event_id": "otc:8121:2026-08-28:6a5cbfc128c8"
+    },
+    {
+      "market": "otc",
+      "stock_id": "8255",
+      "name": "朋程",
+      "start_date": "2026-08-28",
+      "end_date": "2026-08-28",
+      "time": "14:00",
+      "location": "線上法說會",
+      "summary": "說明公司營運狀況",
+      "presentation_files_zh": [],
+      "presentation_files_en": [],
+      "company_ir_url": "https://www.actron.com.tw",
+      "event_id": "otc:8255:2026-08-28:5e5048a85e7d"
+    },
+    {
+      "market": "otc",
+      "stock_id": "8299",
+      "name": "群聯",
+      "start_date": "2026-08-28",
+      "end_date": "2026-08-28",
+      "time": "13:30",
+      "location": "Fubon證券安排之實體會議",
+      "summary": "本公司受邀參加Fubon證券舉辦之投資論壇，說明營運績效等。",
+      "presentation_files_zh": [
+        "829920260813M001.pdf"
+      ],
+      "presentation_files_en": [
+        "829920260813E001.pdf"
+      ],
+      "company_ir_url": "https://www.phison.com/investor-relations",
+      "event_id": "otc:8299:2026-08-28:a73b7c8f9236"
+    }
+  ],
+  "tracking_universe": [
+    {
+      "stock_id": "3037",
+      "name": "欣興"
+    },
+    {
+      "stock_id": "3711",
+      "name": "日月光投控"
+    },
+    {
+      "stock_id": "8046",
+      "name": "南電"
+    },
+    {
+      "stock_id": "3189",
+      "name": "景碩"
+    },
+    {
+      "stock_id": "3231",
+      "name": "緯創"
+    },
+    {
+      "stock_id": "6669",
+      "name": "緯穎"
+    },
+    {
+      "stock_id": "2356",
+      "name": "英業達"
+    },
+    {
+      "stock_id": "2376",
+      "name": "技嘉"
+    },
+    {
+      "stock_id": "8086",
+      "name": "宏捷科"
+    }
+  ],
+  "candidate_union": [
+    {
+      "stock_id": "1210",
+      "name": "大成",
+      "market": "sii",
+      "origins": [
+        "investor_conference"
+      ],
+      "snapshot": {
+        "conference_event_ids": [
+          "sii:1210:2026-08-26:273aa52eab86"
+        ]
+      }
+    },
+    {
+      "stock_id": "1294",
+      "name": "漢田生技",
+      "market": "otc",
+      "origins": [
+        "investor_conference"
+      ],
+      "snapshot": {
+        "conference_event_ids": [
+          "otc:1294:2026-08-25:f521ee464e54"
+        ]
+      }
+    },
+    {
+      "stock_id": "1303",
+      "name": "南亞",
+      "market": "sii",
+      "origins": [
+        "investor_conference"
+      ],
+      "snapshot": {
+        "conference_event_ids": [
+          "sii:1303:2026-08-25:3fd1ed8c6303"
+        ]
+      }
+    },
+    {
+      "stock_id": "1304",
+      "name": "台聚",
+      "market": "sii",
+      "origins": [
+        "investor_conference"
+      ],
+      "snapshot": {
+        "conference_event_ids": [
+          "sii:1304:2026-08-27:564bfc1c884b"
+        ]
+      }
+    },
+    {
+      "stock_id": "1305",
+      "name": "華夏",
+      "market": "sii",
+      "origins": [
+        "investor_conference"
+      ],
+      "snapshot": {
+        "conference_event_ids": [
+          "sii:1305:2026-08-26:ab2fce6c71a6"
+        ]
+      }
+    },
+    {
+      "stock_id": "1308",
+      "name": "亞聚",
+      "market": "sii",
+      "origins": [
+        "investor_conference"
+      ],
+      "snapshot": {
+        "conference_event_ids": [
+          "sii:1308:2026-08-27:83abef381489"
+        ]
+      }
+    },
+    {
+      "stock_id": "1309",
+      "name": "台達化",
+      "market": "sii",
+      "origins": [
+        "investor_conference"
+      ],
+      "snapshot": {
+        "conference_event_ids": [
+          "sii:1309:2026-08-27:9166a56c673d"
+        ]
+      }
+    },
+    {
+      "stock_id": "1313",
+      "name": "聯成",
+      "market": "sii",
+      "origins": [
+        "investor_conference"
+      ],
+      "snapshot": {
+        "conference_event_ids": [
+          "sii:1313:2026-08-27:6e7e6e80f9a9"
+        ]
+      }
+    },
+    {
+      "stock_id": "1326",
+      "name": "台化",
+      "market": "sii",
+      "origins": [
+        "investor_conference"
+      ],
+      "snapshot": {
+        "conference_event_ids": [
+          "sii:1326:2026-08-27:74093dd50408"
+        ]
+      }
+    },
+    {
+      "stock_id": "1402",
+      "name": "遠東新",
+      "market": "twse",
+      "origins": [
+        "bottom_mover",
+        "investor_conference"
+      ],
+      "snapshot": {
+        "frozen_as_of_return_pct": -6.43,
+        "conference_event_ids": [
+          "sii:1402:2026-08-25:e02d687270fd"
+        ]
+      }
+    },
+    {
+      "stock_id": "1409",
+      "name": "新纖",
+      "market": "sii",
+      "origins": [
+        "investor_conference"
+      ],
+      "snapshot": {
+        "conference_event_ids": [
+          "sii:1409:2026-08-27:a0175c3557b7"
+        ]
+      }
+    },
+    {
+      "stock_id": "1514",
+      "name": "亞力",
+      "market": "sii",
+      "origins": [
+        "investor_conference"
+      ],
+      "snapshot": {
+        "conference_event_ids": [
+          "sii:1514:2026-08-27:542618a4de8b"
+        ]
+      }
+    },
+    {
+      "stock_id": "1515",
+      "name": "力山",
+      "market": "sii",
+      "origins": [
+        "investor_conference"
+      ],
+      "snapshot": {
+        "conference_event_ids": [
+          "sii:1515:2026-08-26:020118567c3d"
+        ]
+      }
+    },
+    {
+      "stock_id": "1529",
+      "name": "樂事綠能",
+      "market": "sii",
+      "origins": [
+        "investor_conference"
+      ],
+      "snapshot": {
+        "conference_event_ids": [
+          "sii:1529:2026-08-28:1abd2507f62e"
+        ]
+      }
+    },
+    {
+      "stock_id": "1563",
+      "name": "巧新",
+      "market": "sii",
+      "origins": [
+        "investor_conference"
+      ],
+      "snapshot": {
+        "conference_event_ids": [
+          "sii:1563:2026-08-24:4a95ae883dbe"
+        ]
+      }
+    },
+    {
+      "stock_id": "1590",
+      "name": "亞德客-KY",
+      "market": "sii",
+      "origins": [
+        "investor_conference"
+      ],
+      "snapshot": {
+        "conference_event_ids": [
+          "sii:1590:2026-08-28:a73007f73a7b"
+        ]
+      }
+    },
+    {
+      "stock_id": "1609",
+      "name": "大亞",
+      "market": "sii",
+      "origins": [
+        "investor_conference"
+      ],
+      "snapshot": {
+        "conference_event_ids": [
+          "sii:1609:2026-08-26:e5ac7f41483d"
+        ]
+      }
+    },
+    {
+      "stock_id": "1717",
+      "name": "長興",
+      "market": "sii",
+      "origins": [
+        "investor_conference"
+      ],
+      "snapshot": {
+        "conference_event_ids": [
+          "sii:1717:2026-08-26:d96690543349"
+        ]
+      }
+    },
+    {
+      "stock_id": "1723",
+      "name": "中碳",
+      "market": "sii",
+      "origins": [
+        "investor_conference"
+      ],
+      "snapshot": {
+        "conference_event_ids": [
+          "sii:1723:2026-08-25:835a5a9d1751"
+        ]
+      }
+    },
+    {
+      "stock_id": "1737",
+      "name": "臺鹽",
+      "market": "sii",
+      "origins": [
+        "investor_conference"
+      ],
+      "snapshot": {
+        "conference_event_ids": [
+          "sii:1737:2026-08-28:7116d17ba66a"
+        ]
+      }
+    },
+    {
+      "stock_id": "2015",
+      "name": "豐興",
+      "market": "sii",
+      "origins": [
+        "investor_conference"
+      ],
+      "snapshot": {
+        "conference_event_ids": [
+          "sii:2015:2026-08-28:022e715e0a01"
+        ]
+      }
+    },
+    {
+      "stock_id": "2017",
+      "name": "官田鋼",
+      "market": "sii",
+      "origins": [
+        "investor_conference"
+      ],
+      "snapshot": {
+        "conference_event_ids": [
+          "sii:2017:2026-08-28:49c8d6c58550"
+        ]
+      }
+    },
+    {
+      "stock_id": "2030",
+      "name": "彰源",
+      "market": "sii",
+      "origins": [
+        "investor_conference"
+      ],
+      "snapshot": {
+        "conference_event_ids": [
+          "sii:2030:2026-08-25:3e312334c45b"
+        ]
+      }
+    },
+    {
+      "stock_id": "2034",
+      "name": "允強",
+      "market": "sii",
+      "origins": [
+        "investor_conference"
+      ],
+      "snapshot": {
+        "conference_event_ids": [
+          "sii:2034:2026-08-27:34a6192899ae"
+        ]
+      }
+    },
+    {
+      "stock_id": "2063",
+      "name": "世鎧精密",
+      "market": "otc",
+      "origins": [
+        "investor_conference"
+      ],
+      "snapshot": {
+        "conference_event_ids": [
+          "otc:2063:2026-08-27:a3e3eb6b60b9"
+        ]
+      }
+    },
+    {
+      "stock_id": "2069",
+      "name": "運錩",
+      "market": "sii",
+      "origins": [
+        "investor_conference"
+      ],
+      "snapshot": {
+        "conference_event_ids": [
+          "sii:2069:2026-08-26:3bd5d2eaa35f"
+        ]
+      }
+    },
+    {
+      "stock_id": "2105",
+      "name": "正新",
+      "market": "sii",
+      "origins": [
+        "investor_conference"
+      ],
+      "snapshot": {
+        "conference_event_ids": [
+          "sii:2105:2026-08-25:a71fbc207bd8"
+        ]
+      }
+    },
+    {
+      "stock_id": "2201",
+      "name": "裕隆",
+      "market": "sii",
+      "origins": [
+        "investor_conference"
+      ],
+      "snapshot": {
+        "conference_event_ids": [
+          "sii:2201:2026-08-26:85308009da1d"
+        ]
+      }
+    },
+    {
+      "stock_id": "2204",
+      "name": "中華",
+      "market": "sii",
+      "origins": [
+        "investor_conference"
+      ],
+      "snapshot": {
+        "conference_event_ids": [
+          "sii:2204:2026-08-26:f66388e51d9a"
+        ]
+      }
+    },
+    {
+      "stock_id": "2221",
+      "name": "大甲",
+      "market": "tpex",
+      "origins": [
+        "top_mover"
+      ],
+      "snapshot": {
+        "frozen_as_of_return_pct": 29.51
+      }
+    },
+    {
+      "stock_id": "2317",
+      "name": "鴻海",
+      "market": "sii",
+      "origins": [
+        "investor_conference"
+      ],
+      "snapshot": {
+        "conference_event_ids": [
+          "sii:2317:2026-08-24:c873eadd151b",
+          "sii:2317:2026-08-28:4fcc7c7c695c"
+        ]
+      }
+    },
+    {
+      "stock_id": "2330",
+      "name": "台積電",
+      "market": "sii",
+      "origins": [
+        "investor_conference"
+      ],
+      "snapshot": {
+        "conference_event_ids": [
+          "sii:2330:2026-08-24:e7968bdcf540"
+        ]
+      }
+    },
+    {
+      "stock_id": "2351",
+      "name": "順德",
+      "market": "twse",
+      "origins": [
+        "investor_conference",
+        "top_mover"
+      ],
+      "snapshot": {
+        "frozen_as_of_return_pct": 31.15,
+        "conference_event_ids": [
+          "sii:2351:2026-08-25:4aa656b5fb72"
+        ]
+      }
+    },
+    {
+      "stock_id": "2356",
+      "name": "英業達",
+      "market": "sii",
+      "origins": [
+        "investor_conference",
+        "tracking_universe"
+      ],
+      "snapshot": {
+        "conference_event_ids": [
+          "sii:2356:2026-08-25:aac1df173801"
+        ]
+      }
+    },
+    {
+      "stock_id": "2360",
+      "name": "致茂",
+      "market": "sii",
+      "origins": [
+        "investor_conference"
+      ],
+      "snapshot": {
+        "conference_event_ids": [
+          "sii:2360:2026-08-25:da145608a32a"
+        ]
+      }
+    },
+    {
+      "stock_id": "2368",
+      "name": "金像電",
+      "market": "sii",
+      "origins": [
+        "investor_conference"
+      ],
+      "snapshot": {
+        "conference_event_ids": [
+          "sii:2368:2026-08-28:65cfe0cdbcc8"
+        ]
+      }
+    },
+    {
+      "stock_id": "2375",
+      "name": "凱美",
+      "market": "sii",
+      "origins": [
+        "investor_conference"
+      ],
+      "snapshot": {
+        "conference_event_ids": [
+          "sii:2375:2026-08-27:f8db37bc149b"
+        ]
+      }
+    },
+    {
+      "stock_id": "2376",
+      "name": "技嘉",
+      "market": null,
+      "origins": [
+        "tracking_universe"
+      ],
+      "snapshot": {}
+    },
+    {
+      "stock_id": "2383",
+      "name": "台光電",
+      "market": "sii",
+      "origins": [
+        "investor_conference"
+      ],
+      "snapshot": {
+        "conference_event_ids": [
+          "sii:2383:2026-08-25:7c2b3687a3b4",
+          "sii:2383:2026-08-27:d47a90edf547"
+        ]
+      }
+    },
+    {
+      "stock_id": "2417",
+      "name": "圓剛",
+      "market": "sii",
+      "origins": [
+        "investor_conference"
+      ],
+      "snapshot": {
+        "conference_event_ids": [
+          "sii:2417:2026-08-27:ed1a6ecbe767"
+        ]
+      }
+    },
+    {
+      "stock_id": "2436",
+      "name": "偉詮電",
+      "market": "sii",
+      "origins": [
+        "investor_conference"
+      ],
+      "snapshot": {
+        "conference_event_ids": [
+          "sii:2436:2026-08-25:ac02ea6d8932"
+        ]
+      }
+    },
+    {
+      "stock_id": "2449",
+      "name": "京元電子",
+      "market": "sii",
+      "origins": [
+        "investor_conference"
+      ],
+      "snapshot": {
+        "conference_event_ids": [
+          "sii:2449:2026-08-28:e1dfda58c6bc"
+        ]
+      }
+    },
+    {
+      "stock_id": "2462",
+      "name": "良得電",
+      "market": "sii",
+      "origins": [
+        "investor_conference"
+      ],
+      "snapshot": {
+        "conference_event_ids": [
+          "sii:2462:2026-08-26:93d745aa7e46"
+        ]
+      }
+    },
+    {
+      "stock_id": "2467",
+      "name": "志聖",
+      "market": "sii",
+      "origins": [
+        "investor_conference"
+      ],
+      "snapshot": {
+        "conference_event_ids": [
+          "sii:2467:2026-08-25:05e7f3998b86"
+        ]
+      }
+    },
+    {
+      "stock_id": "2474",
+      "name": "可成",
+      "market": "sii",
+      "origins": [
+        "investor_conference"
+      ],
+      "snapshot": {
+        "conference_event_ids": [
+          "sii:2474:2026-08-26:7ddf79728579"
+        ]
+      }
+    },
+    {
+      "stock_id": "2491",
+      "name": "吉祥全",
+      "market": "twse",
+      "origins": [
+        "top_mover"
+      ],
+      "snapshot": {
+        "frozen_as_of_return_pct": 31.54
+      }
+    },
+    {
+      "stock_id": "2530",
+      "name": "華建",
+      "market": "sii",
+      "origins": [
+        "investor_conference"
+      ],
+      "snapshot": {
+        "conference_event_ids": [
+          "sii:2530:2026-08-28:4eb15dd1db7c"
+        ]
+      }
+    },
+    {
+      "stock_id": "2603",
+      "name": "長榮",
+      "market": "twse",
+      "origins": [
+        "bottom_mover"
+      ],
+      "snapshot": {
+        "frozen_as_of_return_pct": -7.55
+      }
+    },
+    {
+      "stock_id": "2605",
+      "name": "新興",
+      "market": "twse",
+      "origins": [
+        "bottom_mover"
+      ],
+      "snapshot": {
+        "frozen_as_of_return_pct": -8.99
+      }
+    },
+    {
+      "stock_id": "2609",
+      "name": "陽明",
+      "market": "twse",
+      "origins": [
+        "bottom_mover"
+      ],
+      "snapshot": {
+        "frozen_as_of_return_pct": -9.53
+      }
+    },
+    {
+      "stock_id": "2615",
+      "name": "萬海",
+      "market": "twse",
+      "origins": [
+        "bottom_mover"
+      ],
+      "snapshot": {
+        "frozen_as_of_return_pct": -8.84
+      }
+    },
+    {
+      "stock_id": "2637",
+      "name": "慧洋-KY",
+      "market": "twse",
+      "origins": [
+        "bottom_mover"
+      ],
+      "snapshot": {
+        "frozen_as_of_return_pct": -7.25
+      }
+    },
+    {
+      "stock_id": "2719",
+      "name": "燦星旅",
+      "market": "otc",
+      "origins": [
+        "investor_conference"
+      ],
+      "snapshot": {
+        "conference_event_ids": [
+          "otc:2719:2026-08-27:7c1539eb87b6"
+        ]
+      }
+    },
+    {
+      "stock_id": "2722",
+      "name": "夏都",
+      "market": "sii",
+      "origins": [
+        "investor_conference"
+      ],
+      "snapshot": {
+        "conference_event_ids": [
+          "sii:2722:2026-08-28:f660a086e497"
+        ]
+      }
+    },
+    {
+      "stock_id": "2723",
+      "name": "美食-KY",
+      "market": "sii",
+      "origins": [
+        "investor_conference"
+      ],
+      "snapshot": {
+        "conference_event_ids": [
+          "sii:2723:2026-08-28:9fd92883d472"
+        ]
+      }
+    },
+    {
+      "stock_id": "2755",
+      "name": "揚秦",
+      "market": "otc",
+      "origins": [
+        "investor_conference"
+      ],
+      "snapshot": {
+        "conference_event_ids": [
+          "otc:2755:2026-08-26:55bbfd552166"
+        ]
+      }
+    },
+    {
+      "stock_id": "2801",
+      "name": "彰銀",
+      "market": "sii",
+      "origins": [
+        "investor_conference"
+      ],
+      "snapshot": {
+        "conference_event_ids": [
+          "sii:2801:2026-08-25:aa1f3bd76c28"
+        ]
+      }
+    },
+    {
+      "stock_id": "2855",
+      "name": "統一證",
+      "market": "sii",
+      "origins": [
+        "investor_conference"
+      ],
+      "snapshot": {
+        "conference_event_ids": [
+          "sii:2855:2026-08-26:6f11e0e5bd8d"
+        ]
+      }
+    },
+    {
+      "stock_id": "2880",
+      "name": "華南金",
+      "market": "sii",
+      "origins": [
+        "investor_conference"
+      ],
+      "snapshot": {
+        "conference_event_ids": [
+          "sii:2880:2026-08-27:c168f4818db7"
+        ]
+      }
+    },
+    {
+      "stock_id": "2881",
+      "name": "富邦金",
+      "market": "sii",
+      "origins": [
+        "investor_conference"
+      ],
+      "snapshot": {
+        "conference_event_ids": [
+          "sii:2881:2026-08-24:78da507652b4"
+        ]
+      }
+    },
+    {
+      "stock_id": "2882",
+      "name": "國泰金",
+      "market": "sii",
+      "origins": [
+        "investor_conference"
+      ],
+      "snapshot": {
+        "conference_event_ids": [
+          "sii:2882:2026-08-28:bf291ff191cd"
+        ]
+      }
+    },
+    {
+      "stock_id": "2886",
+      "name": "兆豐金",
+      "market": "sii",
+      "origins": [
+        "investor_conference"
+      ],
+      "snapshot": {
+        "conference_event_ids": [
+          "sii:2886:2026-08-27:f2ffb5640b1d"
+        ]
+      }
+    },
+    {
+      "stock_id": "2890",
+      "name": "永豐金",
+      "market": "sii",
+      "origins": [
+        "investor_conference"
+      ],
+      "snapshot": {
+        "conference_event_ids": [
+          "sii:2890:2026-08-25:fa2518e0eb81"
+        ]
+      }
+    },
+    {
+      "stock_id": "2892",
+      "name": "第一金",
+      "market": "sii",
+      "origins": [
+        "investor_conference"
+      ],
+      "snapshot": {
+        "conference_event_ids": [
+          "sii:2892:2026-08-27:e9ed3d19773f"
+        ]
+      }
+    },
+    {
+      "stock_id": "2897",
+      "name": "王道銀行",
+      "market": "sii",
+      "origins": [
+        "investor_conference"
+      ],
+      "snapshot": {
+        "conference_event_ids": [
+          "sii:2897:2026-08-27:64da791cd530"
+        ]
+      }
+    },
+    {
+      "stock_id": "2906",
+      "name": "高林",
+      "market": "sii",
+      "origins": [
+        "investor_conference"
+      ],
+      "snapshot": {
+        "conference_event_ids": [
+          "sii:2906:2026-08-25:b55a521a5093"
+        ]
+      }
+    },
+    {
+      "stock_id": "2908",
+      "name": "特力",
+      "market": "sii",
+      "origins": [
+        "investor_conference"
+      ],
+      "snapshot": {
+        "conference_event_ids": [
+          "sii:2908:2026-08-26:cff6acac1e7b"
+        ]
+      }
+    },
+    {
+      "stock_id": "2947",
+      "name": "振宇五金",
+      "market": "otc",
+      "origins": [
+        "investor_conference"
+      ],
+      "snapshot": {
+        "conference_event_ids": [
+          "otc:2947:2026-08-27:9fd7b6545330"
+        ]
+      }
+    },
+    {
+      "stock_id": "3008",
+      "name": "大立光",
+      "market": "twse",
+      "origins": [
+        "top_mover"
+      ],
+      "snapshot": {
+        "frozen_as_of_return_pct": 23.26
+      }
+    },
+    {
+      "stock_id": "3029",
+      "name": "零壹",
+      "market": "sii",
+      "origins": [
+        "investor_conference"
+      ],
+      "snapshot": {
+        "conference_event_ids": [
+          "sii:3029:2026-08-24:3fd14abd0898"
+        ]
+      }
+    },
+    {
+      "stock_id": "3036",
+      "name": "文曄",
+      "market": "twse",
+      "origins": [
+        "bottom_mover"
+      ],
+      "snapshot": {
+        "frozen_as_of_return_pct": -6.31
+      }
+    },
+    {
+      "stock_id": "3037",
+      "name": "欣興",
+      "market": null,
+      "origins": [
+        "tracking_universe"
+      ],
+      "snapshot": {}
+    },
+    {
+      "stock_id": "3043",
+      "name": "科風",
+      "market": "sii",
+      "origins": [
+        "investor_conference"
+      ],
+      "snapshot": {
+        "conference_event_ids": [
+          "sii:3043:2026-08-26:313305306e2d"
+        ]
+      }
+    },
+    {
+      "stock_id": "3044",
+      "name": "健鼎",
+      "market": "sii",
+      "origins": [
+        "investor_conference"
+      ],
+      "snapshot": {
+        "conference_event_ids": [
+          "sii:3044:2026-08-26:58cf735cf55c"
+        ]
+      }
+    },
+    {
+      "stock_id": "3085",
+      "name": "新零售",
+      "market": "otc",
+      "origins": [
+        "investor_conference"
+      ],
+      "snapshot": {
+        "conference_event_ids": [
+          "otc:3085:2026-08-24:e2aca597f89d"
+        ]
+      }
+    },
+    {
+      "stock_id": "3093",
+      "name": "港建*",
+      "market": "otc",
+      "origins": [
+        "investor_conference"
+      ],
+      "snapshot": {
+        "conference_event_ids": [
+          "otc:3093:2026-08-28:b79fdc89c5bd"
+        ]
+      }
+    },
+    {
+      "stock_id": "3131",
+      "name": "弘塑",
+      "market": "otc",
+      "origins": [
+        "investor_conference"
+      ],
+      "snapshot": {
+        "conference_event_ids": [
+          "otc:3131:2026-08-25:84d72d603aad"
+        ]
+      }
+    },
+    {
+      "stock_id": "3168",
+      "name": "眾福科",
+      "market": "sii",
+      "origins": [
+        "investor_conference"
+      ],
+      "snapshot": {
+        "conference_event_ids": [
+          "sii:3168:2026-08-25:f2ed4d57312f"
+        ]
+      }
+    },
+    {
+      "stock_id": "3189",
+      "name": "景碩",
+      "market": "sii",
+      "origins": [
+        "investor_conference",
+        "tracking_universe"
+      ],
+      "snapshot": {
+        "conference_event_ids": [
+          "sii:3189:2026-08-25:e19fb22b077f"
+        ]
+      }
+    },
+    {
+      "stock_id": "3219",
+      "name": "倚強科",
+      "market": "otc",
+      "origins": [
+        "investor_conference"
+      ],
+      "snapshot": {
+        "conference_event_ids": [
+          "otc:3219:2026-08-27:d369815795b2"
+        ]
+      }
+    },
+    {
+      "stock_id": "3229",
+      "name": "晟鈦",
+      "market": "twse",
+      "origins": [
+        "bottom_mover"
+      ],
+      "snapshot": {
+        "frozen_as_of_return_pct": -10.84
+      }
+    },
+    {
+      "stock_id": "3231",
+      "name": "緯創",
+      "market": null,
+      "origins": [
+        "tracking_universe"
+      ],
+      "snapshot": {}
+    },
+    {
+      "stock_id": "3234",
+      "name": "光環",
+      "market": "tpex",
+      "origins": [
+        "top_mover"
+      ],
+      "snapshot": {
+        "frozen_as_of_return_pct": 25.44
+      }
+    },
+    {
+      "stock_id": "3357",
+      "name": "臺慶科",
+      "market": "otc",
+      "origins": [
+        "investor_conference"
+      ],
+      "snapshot": {
+        "conference_event_ids": [
+          "otc:3357:2026-08-28:b2d895f7d5e9"
+        ]
+      }
+    },
+    {
+      "stock_id": "3406",
+      "name": "玉晶光",
+      "market": "twse",
+      "origins": [
+        "top_mover"
+      ],
+      "snapshot": {
+        "frozen_as_of_return_pct": 27.91
+      }
+    },
+    {
+      "stock_id": "3441",
+      "name": "聯一光",
+      "market": "tpex",
+      "origins": [
+        "top_mover"
+      ],
+      "snapshot": {
+        "frozen_as_of_return_pct": 28.5
+      }
+    },
+    {
+      "stock_id": "3443",
+      "name": "創意",
+      "market": "sii",
+      "origins": [
+        "investor_conference"
+      ],
+      "snapshot": {
+        "conference_event_ids": [
+          "sii:3443:2026-08-25:7390c3c5b7a5"
+        ]
+      }
+    },
+    {
+      "stock_id": "3491",
+      "name": "昇達科",
+      "market": "otc",
+      "origins": [
+        "investor_conference"
+      ],
+      "snapshot": {
+        "conference_event_ids": [
+          "otc:3491:2026-08-28:5d6782c5df2b"
+        ]
+      }
+    },
+    {
+      "stock_id": "3527",
+      "name": "聚積",
+      "market": "otc",
+      "origins": [
+        "investor_conference"
+      ],
+      "snapshot": {
+        "conference_event_ids": [
+          "otc:3527:2026-08-27:8e604be994a9"
+        ]
+      }
+    },
+    {
+      "stock_id": "3528",
+      "name": "安馳",
+      "market": "sii",
+      "origins": [
+        "investor_conference"
+      ],
+      "snapshot": {
+        "conference_event_ids": [
+          "sii:3528:2026-08-27:759eda392fc5"
+        ]
+      }
+    },
+    {
+      "stock_id": "3529",
+      "name": "力旺",
+      "market": "tpex",
+      "origins": [
+        "investor_conference",
+        "top_mover"
+      ],
+      "snapshot": {
+        "frozen_as_of_return_pct": 22.97,
+        "conference_event_ids": [
+          "otc:3529:2026-08-25:4ce7468eff39"
+        ]
+      }
+    },
+    {
+      "stock_id": "3530",
+      "name": "晶相光",
+      "market": "sii",
+      "origins": [
+        "investor_conference"
+      ],
+      "snapshot": {
+        "conference_event_ids": [
+          "sii:3530:2026-08-24:779b5da0509c"
+        ]
+      }
+    },
+    {
+      "stock_id": "3576",
+      "name": "聯合再生",
+      "market": "sii",
+      "origins": [
+        "investor_conference"
+      ],
+      "snapshot": {
+        "conference_event_ids": [
+          "sii:3576:2026-08-28:8b85ff830f3d"
+        ]
+      }
+    },
+    {
+      "stock_id": "3583",
+      "name": "辛耘",
+      "market": "sii",
+      "origins": [
+        "investor_conference"
+      ],
+      "snapshot": {
+        "conference_event_ids": [
+          "sii:3583:2026-08-27:1f2e2b2a9455"
+        ]
+      }
+    },
+    {
+      "stock_id": "3596",
+      "name": "智易",
+      "market": "sii",
+      "origins": [
+        "investor_conference"
+      ],
+      "snapshot": {
+        "conference_event_ids": [
+          "sii:3596:2026-08-28:5c7ae58eeadc"
+        ]
+      }
+    },
+    {
+      "stock_id": "3665",
+      "name": "貿聯-KY",
+      "market": "twse",
+      "origins": [
+        "bottom_mover"
+      ],
+      "snapshot": {
+        "frozen_as_of_return_pct": -9.67
+      }
+    },
+    {
+      "stock_id": "3679",
+      "name": "新至陞",
+      "market": "sii",
+      "origins": [
+        "investor_conference"
+      ],
+      "snapshot": {
+        "conference_event_ids": [
+          "sii:3679:2026-08-27:4ca8d62fc397"
+        ]
+      }
+    },
+    {
+      "stock_id": "3680",
+      "name": "家登",
+      "market": "otc",
+      "origins": [
+        "investor_conference"
+      ],
+      "snapshot": {
+        "conference_event_ids": [
+          "otc:3680:2026-08-27:ebfbb72c89fc"
+        ]
+      }
+    },
+    {
+      "stock_id": "3711",
+      "name": "日月光投控",
+      "market": null,
+      "origins": [
+        "tracking_universe"
+      ],
+      "snapshot": {}
+    },
+    {
+      "stock_id": "3715",
+      "name": "定穎投控",
+      "market": "sii",
+      "origins": [
+        "investor_conference"
+      ],
+      "snapshot": {
+        "conference_event_ids": [
+          "sii:3715:2026-08-28:090162b6d5a8"
+        ]
+      }
+    },
+    {
+      "stock_id": "4107",
+      "name": "邦特",
+      "market": "otc",
+      "origins": [
+        "investor_conference"
+      ],
+      "snapshot": {
+        "conference_event_ids": [
+          "otc:4107:2026-08-25:3188bf817383"
+        ]
+      }
+    },
+    {
+      "stock_id": "4128",
+      "name": "中天",
+      "market": "otc",
+      "origins": [
+        "investor_conference"
+      ],
+      "snapshot": {
+        "conference_event_ids": [
+          "otc:4128:2026-08-27:722b1dd7a621"
+        ]
+      }
+    },
+    {
+      "stock_id": "4129",
+      "name": "聯合",
+      "market": "tpex",
+      "origins": [
+        "bottom_mover"
+      ],
+      "snapshot": {
+        "frozen_as_of_return_pct": -6.58
+      }
+    },
+    {
+      "stock_id": "4706",
+      "name": "大恭",
+      "market": "otc",
+      "origins": [
+        "investor_conference"
+      ],
+      "snapshot": {
+        "conference_event_ids": [
+          "otc:4706:2026-08-27:9c7cf2e3bb50"
+        ]
+      }
+    },
+    {
+      "stock_id": "4714",
+      "name": "永捷",
+      "market": "otc",
+      "origins": [
+        "investor_conference"
+      ],
+      "snapshot": {
+        "conference_event_ids": [
+          "otc:4714:2026-08-28:5de95ac0f93b"
+        ]
+      }
+    },
+    {
+      "stock_id": "4720",
+      "name": "德淵",
+      "market": "sii",
+      "origins": [
+        "investor_conference"
+      ],
+      "snapshot": {
+        "conference_event_ids": [
+          "sii:4720:2026-08-26:6188019749b1"
+        ]
+      }
+    },
+    {
+      "stock_id": "4743",
+      "name": "合一",
+      "market": "tpex",
+      "origins": [
+        "bottom_mover"
+      ],
+      "snapshot": {
+        "frozen_as_of_return_pct": -5.7
+      }
+    },
+    {
+      "stock_id": "4763",
+      "name": "材料*-KY",
+      "market": "twse",
+      "origins": [
+        "bottom_mover"
+      ],
+      "snapshot": {
+        "frozen_as_of_return_pct": -7.75
+      }
+    },
+    {
+      "stock_id": "4767",
+      "name": "誠泰科技",
+      "market": "otc",
+      "origins": [
+        "investor_conference"
+      ],
+      "snapshot": {
+        "conference_event_ids": [
+          "otc:4767:2026-08-25:1c5a5a568372"
+        ]
+      }
+    },
+    {
+      "stock_id": "4908",
+      "name": "前鼎",
+      "market": "tpex",
+      "origins": [
+        "top_mover"
+      ],
+      "snapshot": {
+        "frozen_as_of_return_pct": 27.78
+      }
+    },
+    {
+      "stock_id": "4927",
+      "name": "泰鼎-KY",
+      "market": "twse",
+      "origins": [
+        "top_mover"
+      ],
+      "snapshot": {
+        "frozen_as_of_return_pct": 22.39
+      }
+    },
+    {
+      "stock_id": "4938",
+      "name": "和碩",
+      "market": "sii",
+      "origins": [
+        "investor_conference"
+      ],
+      "snapshot": {
+        "conference_event_ids": [
+          "sii:4938:2026-08-28:f10410a762b2"
+        ]
+      }
+    },
+    {
+      "stock_id": "4939",
+      "name": "亞電",
+      "market": "tpex",
+      "origins": [
+        "top_mover"
+      ],
+      "snapshot": {
+        "frozen_as_of_return_pct": 30.23
+      }
+    },
+    {
+      "stock_id": "4971",
+      "name": "IET-KY",
+      "market": "otc",
+      "origins": [
+        "investor_conference"
+      ],
+      "snapshot": {
+        "conference_event_ids": [
+          "otc:4971:2026-08-27:87a8dee5541f"
+        ]
+      }
+    },
+    {
+      "stock_id": "4979",
+      "name": "華星光",
+      "market": "otc",
+      "origins": [
+        "investor_conference"
+      ],
+      "snapshot": {
+        "conference_event_ids": [
+          "otc:4979:2026-08-28:89959891d954"
+        ]
+      }
+    },
+    {
+      "stock_id": "5202",
+      "name": "力新",
+      "market": "otc",
+      "origins": [
+        "investor_conference"
+      ],
+      "snapshot": {
+        "conference_event_ids": [
+          "otc:5202:2026-08-24:3e09a86936da"
+        ]
+      }
+    },
+    {
+      "stock_id": "5212",
+      "name": "凌網",
+      "market": "otc",
+      "origins": [
+        "investor_conference"
+      ],
+      "snapshot": {
+        "conference_event_ids": [
+          "otc:5212:2026-08-26:1f2a544aaf89"
+        ]
+      }
+    },
+    {
+      "stock_id": "5289",
+      "name": "宜鼎",
+      "market": "otc",
+      "origins": [
+        "investor_conference"
+      ],
+      "snapshot": {
+        "conference_event_ids": [
+          "otc:5289:2026-08-27:5ff78708b1d4"
+        ]
+      }
+    },
+    {
+      "stock_id": "5291",
+      "name": "邑昇",
+      "market": "otc",
+      "origins": [
+        "investor_conference"
+      ],
+      "snapshot": {
+        "conference_event_ids": [
+          "otc:5291:2026-08-26:374c90e94430"
+        ]
+      }
+    },
+    {
+      "stock_id": "5314",
+      "name": "世紀*",
+      "market": "tpex",
+      "origins": [
+        "top_mover"
+      ],
+      "snapshot": {
+        "frozen_as_of_return_pct": 46.15
+      }
+    },
+    {
+      "stock_id": "5536",
+      "name": "聖暉*",
+      "market": "otc",
+      "origins": [
+        "investor_conference"
+      ],
+      "snapshot": {
+        "conference_event_ids": [
+          "otc:5536:2026-08-17:6c4c0add572e"
+        ]
+      }
+    },
+    {
+      "stock_id": "5607",
+      "name": "遠雄港",
+      "market": "twse",
+      "origins": [
+        "bottom_mover"
+      ],
+      "snapshot": {
+        "frozen_as_of_return_pct": -6.44
+      }
+    },
+    {
+      "stock_id": "5608",
+      "name": "四維航",
+      "market": "twse",
+      "origins": [
+        "bottom_mover"
+      ],
+      "snapshot": {
+        "frozen_as_of_return_pct": -9.87
+      }
+    },
+    {
+      "stock_id": "5871",
+      "name": "中租-KY",
+      "market": "sii",
+      "origins": [
+        "investor_conference"
+      ],
+      "snapshot": {
+        "conference_event_ids": [
+          "sii:5871:2026-08-25:6f993f7b064b",
+          "sii:5871:2026-08-25:704e8b639f0c"
+        ]
+      }
+    },
+    {
+      "stock_id": "5904",
+      "name": "寶雅*",
+      "market": "otc",
+      "origins": [
+        "investor_conference"
+      ],
+      "snapshot": {
+        "conference_event_ids": [
+          "otc:5904:2026-08-25:8828cf6a0615"
+        ]
+      }
+    },
+    {
+      "stock_id": "6101",
+      "name": "寬魚國際",
+      "market": "otc",
+      "origins": [
+        "investor_conference"
+      ],
+      "snapshot": {
+        "conference_event_ids": [
+          "otc:6101:2026-08-25:e53eab76d3e9"
+        ]
+      }
+    },
+    {
+      "stock_id": "6108",
+      "name": "競國",
+      "market": "twse",
+      "origins": [
+        "bottom_mover",
+        "investor_conference"
+      ],
+      "snapshot": {
+        "frozen_as_of_return_pct": -8.29,
+        "conference_event_ids": [
+          "sii:6108:2026-08-25:159ee6552374"
+        ]
+      }
+    },
+    {
+      "stock_id": "6125",
+      "name": "廣運",
+      "market": "tpex",
+      "origins": [
+        "bottom_mover"
+      ],
+      "snapshot": {
+        "frozen_as_of_return_pct": -6.22
+      }
+    },
+    {
+      "stock_id": "6141",
+      "name": "柏承",
+      "market": "twse",
+      "origins": [
+        "top_mover"
+      ],
+      "snapshot": {
+        "frozen_as_of_return_pct": 20.93
+      }
+    },
+    {
+      "stock_id": "6187",
+      "name": "萬潤",
+      "market": "otc",
+      "origins": [
+        "investor_conference"
+      ],
+      "snapshot": {
+        "conference_event_ids": [
+          "otc:6187:2026-08-27:a945ae4f2b16"
+        ]
+      }
+    },
+    {
+      "stock_id": "6192",
+      "name": "巨路",
+      "market": "sii",
+      "origins": [
+        "investor_conference"
+      ],
+      "snapshot": {
+        "conference_event_ids": [
+          "sii:6192:2026-08-28:2fc5883f2ee8"
+        ]
+      }
+    },
+    {
+      "stock_id": "6213",
+      "name": "聯茂",
+      "market": "sii",
+      "origins": [
+        "investor_conference"
+      ],
+      "snapshot": {
+        "conference_event_ids": [
+          "sii:6213:2026-08-25:08ca28a387a0",
+          "sii:6213:2026-08-28:50c3a3266263"
+        ]
+      }
+    },
+    {
+      "stock_id": "6223",
+      "name": "旺矽",
+      "market": "tpex",
+      "origins": [
+        "bottom_mover"
+      ],
+      "snapshot": {
+        "frozen_as_of_return_pct": -6.86
+      }
+    },
+    {
+      "stock_id": "6224",
+      "name": "聚鼎",
+      "market": "sii",
+      "origins": [
+        "investor_conference"
+      ],
+      "snapshot": {
+        "conference_event_ids": [
+          "sii:6224:2026-08-25:a907c6637ada"
+        ]
+      }
+    },
+    {
+      "stock_id": "6226",
+      "name": "光鼎",
+      "market": "twse",
+      "origins": [
+        "top_mover"
+      ],
+      "snapshot": {
+        "frozen_as_of_return_pct": 45.99
+      }
+    },
+    {
+      "stock_id": "6227",
+      "name": "茂綸",
+      "market": "otc",
+      "origins": [
+        "investor_conference"
+      ],
+      "snapshot": {
+        "conference_event_ids": [
+          "otc:6227:2026-08-27:f5c5358e0c04"
+        ]
+      }
+    },
+    {
+      "stock_id": "6230",
+      "name": "尼得科超眾",
+      "market": "sii",
+      "origins": [
+        "investor_conference"
+      ],
+      "snapshot": {
+        "conference_event_ids": [
+          "sii:6230:2026-08-28:8bc953f13355"
+        ]
+      }
+    },
+    {
+      "stock_id": "6415",
+      "name": "矽力*-KY",
+      "market": "sii",
+      "origins": [
+        "investor_conference"
+      ],
+      "snapshot": {
+        "conference_event_ids": [
+          "sii:6415:2026-08-28:7ce02791068d",
+          "sii:6415:2026-08-28:a78e895d57b5"
+        ]
+      }
+    },
+    {
+      "stock_id": "6426",
+      "name": "統新",
+      "market": "sii",
+      "origins": [
+        "investor_conference"
+      ],
+      "snapshot": {
+        "conference_event_ids": [
+          "sii:6426:2026-08-26:12364167b4db"
+        ]
+      }
+    },
+    {
+      "stock_id": "6446",
+      "name": "藥華藥",
+      "market": "sii",
+      "origins": [
+        "investor_conference"
+      ],
+      "snapshot": {
+        "conference_event_ids": [
+          "sii:6446:2026-08-25:542ac6e0d554"
+        ]
+      }
+    },
+    {
+      "stock_id": "6449",
+      "name": "鈺邦",
+      "market": "sii",
+      "origins": [
+        "investor_conference"
+      ],
+      "snapshot": {
+        "conference_event_ids": [
+          "sii:6449:2026-08-25:f39804ec6b82"
+        ]
+      }
+    },
+    {
+      "stock_id": "6499",
+      "name": "益安",
+      "market": "otc",
+      "origins": [
+        "investor_conference"
+      ],
+      "snapshot": {
+        "conference_event_ids": [
+          "otc:6499:2026-08-27:8082c5f662e2"
+        ]
+      }
+    },
+    {
+      "stock_id": "6510",
+      "name": "精測",
+      "market": "otc",
+      "origins": [
+        "investor_conference"
+      ],
+      "snapshot": {
+        "conference_event_ids": [
+          "otc:6510:2026-08-25:5ac923cc2a98"
+        ]
+      }
+    },
+    {
+      "stock_id": "6547",
+      "name": "高端疫苗",
+      "market": "otc",
+      "origins": [
+        "investor_conference"
+      ],
+      "snapshot": {
+        "conference_event_ids": [
+          "otc:6547:2026-08-25:058308ebc225"
+        ]
+      }
+    },
+    {
+      "stock_id": "6584",
+      "name": "南俊國際",
+      "market": "otc",
+      "origins": [
+        "investor_conference"
+      ],
+      "snapshot": {
+        "conference_event_ids": [
+          "otc:6584:2026-08-25:c443aa227222",
+          "otc:6584:2026-08-27:a8b87e82f54f"
+        ]
+      }
+    },
+    {
+      "stock_id": "6643",
+      "name": "M31",
+      "market": "otc",
+      "origins": [
+        "investor_conference"
+      ],
+      "snapshot": {
+        "conference_event_ids": [
+          "otc:6643:2026-08-25:035cbd792aac"
+        ]
+      }
+    },
+    {
+      "stock_id": "6669",
+      "name": "緯穎",
+      "market": null,
+      "origins": [
+        "tracking_universe"
+      ],
+      "snapshot": {}
+    },
+    {
+      "stock_id": "6670",
+      "name": "復盛應用",
+      "market": "sii",
+      "origins": [
+        "investor_conference"
+      ],
+      "snapshot": {
+        "conference_event_ids": [
+          "sii:6670:2026-08-26:9cfa22c65ae0"
+        ]
+      }
+    },
+    {
+      "stock_id": "6689",
+      "name": "伊雲谷",
+      "market": "sii",
+      "origins": [
+        "investor_conference"
+      ],
+      "snapshot": {
+        "conference_event_ids": [
+          "sii:6689:2026-08-24:7dff25c66108"
+        ]
+      }
+    },
+    {
+      "stock_id": "6697",
+      "name": "東捷資訊",
+      "market": "otc",
+      "origins": [
+        "investor_conference"
+      ],
+      "snapshot": {
+        "conference_event_ids": [
+          "otc:6697:2026-08-24:5dc41a6e4a3d"
+        ]
+      }
+    },
+    {
+      "stock_id": "6715",
+      "name": "嘉基",
+      "market": "twse",
+      "origins": [
+        "bottom_mover"
+      ],
+      "snapshot": {
+        "frozen_as_of_return_pct": -21.54
+      }
+    },
+    {
+      "stock_id": "6782",
+      "name": "視陽",
+      "market": "twse",
+      "origins": [
+        "top_mover"
+      ],
+      "snapshot": {
+        "frozen_as_of_return_pct": 20.54
+      }
+    },
+    {
+      "stock_id": "6805",
+      "name": "富世達",
+      "market": "twse",
+      "origins": [
+        "top_mover"
+      ],
+      "snapshot": {
+        "frozen_as_of_return_pct": 26.06
+      }
+    },
+    {
+      "stock_id": "6829",
+      "name": "千附精密",
+      "market": "otc",
+      "origins": [
+        "investor_conference"
+      ],
+      "snapshot": {
+        "conference_event_ids": [
+          "otc:6829:2026-08-26:c07ee6445824"
+        ]
+      }
+    },
+    {
+      "stock_id": "6830",
+      "name": "汎銓",
+      "market": "sii",
+      "origins": [
+        "investor_conference"
+      ],
+      "snapshot": {
+        "conference_event_ids": [
+          "sii:6830:2026-08-26:7b03e8adf3ac"
+        ]
+      }
+    },
+    {
+      "stock_id": "6841",
+      "name": "長佳智能",
+      "market": "otc",
+      "origins": [
+        "investor_conference"
+      ],
+      "snapshot": {
+        "conference_event_ids": [
+          "otc:6841:2026-08-25:06671190365d"
+        ]
+      }
+    },
+    {
+      "stock_id": "6844",
+      "name": "諾貝兒",
+      "market": "otc",
+      "origins": [
+        "investor_conference"
+      ],
+      "snapshot": {
+        "conference_event_ids": [
+          "otc:6844:2026-08-26:de99d4a494d7"
+        ]
+      }
+    },
+    {
+      "stock_id": "6918",
+      "name": "愛派司",
+      "market": "sii",
+      "origins": [
+        "investor_conference"
+      ],
+      "snapshot": {
+        "conference_event_ids": [
+          "sii:6918:2026-08-25:9866beb65b78"
+        ]
+      }
+    },
+    {
+      "stock_id": "6919",
+      "name": "康霈*",
+      "market": "twse",
+      "origins": [
+        "bottom_mover"
+      ],
+      "snapshot": {
+        "frozen_as_of_return_pct": -9.25
+      }
+    },
+    {
+      "stock_id": "6933",
+      "name": "AMAX-KY",
+      "market": "twse",
+      "origins": [
+        "top_mover"
+      ],
+      "snapshot": {
+        "frozen_as_of_return_pct": 27.49
+      }
+    },
+    {
+      "stock_id": "6936",
+      "name": "永鴻生技",
+      "market": "sii",
+      "origins": [
+        "investor_conference"
+      ],
+      "snapshot": {
+        "conference_event_ids": [
+          "sii:6936:2026-08-25:0e8b5da0ff32"
+        ]
+      }
+    },
+    {
+      "stock_id": "6944",
+      "name": "兆聯實業",
+      "market": "sii",
+      "origins": [
+        "investor_conference"
+      ],
+      "snapshot": {
+        "conference_event_ids": [
+          "sii:6944:2026-08-28:a5142b06284e"
+        ]
+      }
+    },
+    {
+      "stock_id": "7734",
+      "name": "印能科技",
+      "market": "otc",
+      "origins": [
+        "investor_conference"
+      ],
+      "snapshot": {
+        "conference_event_ids": [
+          "otc:7734:2026-08-25:99025c00c4a1",
+          "otc:7734:2026-08-27:542618a4de8b"
+        ]
+      }
+    },
+    {
+      "stock_id": "7749",
+      "name": "意騰-KY",
+      "market": "sii",
+      "origins": [
+        "investor_conference"
+      ],
+      "snapshot": {
+        "conference_event_ids": [
+          "sii:7749:2026-08-28:7d7eae119616"
+        ]
+      }
+    },
+    {
+      "stock_id": "7750",
+      "name": "新代",
+      "market": "sii",
+      "origins": [
+        "investor_conference"
+      ],
+      "snapshot": {
+        "conference_event_ids": [
+          "sii:7750:2026-08-24:88a8e6b8385e"
+        ]
+      }
+    },
+    {
+      "stock_id": "7769",
+      "name": "鴻勁",
+      "market": "sii",
+      "origins": [
+        "investor_conference"
+      ],
+      "snapshot": {
+        "conference_event_ids": [
+          "sii:7769:2026-08-25:df9c67c1d179"
+        ]
+      }
+    },
+    {
+      "stock_id": "7777",
+      "name": "能率亞洲",
+      "market": "otc",
+      "origins": [
+        "investor_conference"
+      ],
+      "snapshot": {
+        "conference_event_ids": [
+          "otc:7777:2026-08-26:c5424bb32d90"
+        ]
+      }
+    },
+    {
+      "stock_id": "7795",
+      "name": "長廣",
+      "market": "sii",
+      "origins": [
+        "investor_conference"
+      ],
+      "snapshot": {
+        "conference_event_ids": [
+          "sii:7795:2026-08-26:ae83c21bfd34"
+        ]
+      }
+    },
+    {
+      "stock_id": "8034",
+      "name": "榮群",
+      "market": "otc",
+      "origins": [
+        "investor_conference"
+      ],
+      "snapshot": {
+        "conference_event_ids": [
+          "otc:8034:2026-08-28:74ad9583fd57"
+        ]
+      }
+    },
+    {
+      "stock_id": "8039",
+      "name": "台虹",
+      "market": "twse",
+      "origins": [
+        "top_mover"
+      ],
+      "snapshot": {
+        "frozen_as_of_return_pct": 25
+      }
+    },
+    {
+      "stock_id": "8046",
+      "name": "南電",
+      "market": "sii",
+      "origins": [
+        "investor_conference",
+        "tracking_universe"
+      ],
+      "snapshot": {
+        "conference_event_ids": [
+          "sii:8046:2026-08-27:61caf76e70f2"
+        ]
+      }
+    },
+    {
+      "stock_id": "8086",
+      "name": "宏捷科",
+      "market": null,
+      "origins": [
+        "tracking_universe"
+      ],
+      "snapshot": {}
+    },
+    {
+      "stock_id": "8103",
+      "name": "瀚荃",
+      "market": "twse",
+      "origins": [
+        "top_mover"
+      ],
+      "snapshot": {
+        "frozen_as_of_return_pct": 21.28
+      }
+    },
+    {
+      "stock_id": "8109",
+      "name": "博大",
+      "market": "otc",
+      "origins": [
+        "investor_conference"
+      ],
+      "snapshot": {
+        "conference_event_ids": [
+          "otc:8109:2026-08-26:7ada13ded91e"
+        ]
+      }
+    },
+    {
+      "stock_id": "8121",
+      "name": "越峰",
+      "market": "otc",
+      "origins": [
+        "investor_conference"
+      ],
+      "snapshot": {
+        "conference_event_ids": [
+          "otc:8121:2026-08-28:6a5cbfc128c8"
+        ]
+      }
+    },
+    {
+      "stock_id": "8255",
+      "name": "朋程",
+      "market": "otc",
+      "origins": [
+        "investor_conference"
+      ],
+      "snapshot": {
+        "conference_event_ids": [
+          "otc:8255:2026-08-28:5e5048a85e7d"
+        ]
+      }
+    },
+    {
+      "stock_id": "8271",
+      "name": "宇瞻",
+      "market": "sii",
+      "origins": [
+        "investor_conference"
+      ],
+      "snapshot": {
+        "conference_event_ids": [
+          "sii:8271:2026-08-27:d5edf744cd56"
+        ]
+      }
+    },
+    {
+      "stock_id": "8284",
+      "name": "三竹",
+      "market": "otc",
+      "origins": [
+        "investor_conference"
+      ],
+      "snapshot": {
+        "conference_event_ids": [
+          "otc:8284:2026-08-25:e38bc12af45c"
+        ]
+      }
+    },
+    {
+      "stock_id": "8299",
+      "name": "群聯",
+      "market": "otc",
+      "origins": [
+        "investor_conference"
+      ],
+      "snapshot": {
+        "conference_event_ids": [
+          "otc:8299:2026-08-25:86208fcfeb23",
+          "otc:8299:2026-08-28:a73b7c8f9236"
+        ]
+      }
+    },
+    {
+      "stock_id": "8342",
+      "name": "益張",
+      "market": "otc",
+      "origins": [
+        "investor_conference"
+      ],
+      "snapshot": {
+        "conference_event_ids": [
+          "otc:8342:2026-08-26:c764cbde8812"
+        ]
+      }
+    },
+    {
+      "stock_id": "8383",
+      "name": "千附",
+      "market": "otc",
+      "origins": [
+        "investor_conference"
+      ],
+      "snapshot": {
+        "conference_event_ids": [
+          "otc:8383:2026-08-26:fee9b301c0a1"
+        ]
+      }
+    },
+    {
+      "stock_id": "8426",
+      "name": "紅木-KY",
+      "market": "otc",
+      "origins": [
+        "investor_conference"
+      ],
+      "snapshot": {
+        "conference_event_ids": [
+          "otc:8426:2026-08-26:2d01281c5427"
+        ]
+      }
+    },
+    {
+      "stock_id": "8432",
+      "name": "東生華",
+      "market": "otc",
+      "origins": [
+        "investor_conference"
+      ],
+      "snapshot": {
+        "conference_event_ids": [
+          "otc:8432:2026-08-27:49bfb5abb486"
+        ]
+      }
+    },
+    {
+      "stock_id": "8438",
+      "name": "昶昕",
+      "market": "sii",
+      "origins": [
+        "investor_conference"
+      ],
+      "snapshot": {
+        "conference_event_ids": [
+          "sii:8438:2026-08-28:c998e7f7425d"
+        ]
+      }
+    },
+    {
+      "stock_id": "8932",
+      "name": "智通*",
+      "market": "otc",
+      "origins": [
+        "investor_conference"
+      ],
+      "snapshot": {
+        "conference_event_ids": [
+          "otc:8932:2026-08-26:5217af6566e7"
+        ]
+      }
+    },
+    {
+      "stock_id": "8996",
+      "name": "高力",
+      "market": "twse",
+      "origins": [
+        "top_mover"
+      ],
+      "snapshot": {
+        "frozen_as_of_return_pct": 20.18
+      }
+    },
+    {
+      "stock_id": "9911",
+      "name": "櫻花",
+      "market": "sii",
+      "origins": [
+        "investor_conference"
+      ],
+      "snapshot": {
+        "conference_event_ids": [
+          "sii:9911:2026-08-24:8e905ffa3518"
+        ]
+      }
+    },
+    {
+      "stock_id": "9918",
+      "name": "欣天然",
+      "market": "sii",
+      "origins": [
+        "investor_conference"
+      ],
+      "snapshot": {
+        "conference_event_ids": [
+          "sii:9918:2026-08-28:f15db73dce9e"
+        ]
+      }
+    },
+    {
+      "stock_id": "9927",
+      "name": "泰銘",
+      "market": "sii",
+      "origins": [
+        "investor_conference"
+      ],
+      "snapshot": {
+        "conference_event_ids": [
+          "sii:9927:2026-08-26:379970b30e13"
+        ]
+      }
+    },
+    {
+      "stock_id": "9937",
+      "name": "全國",
+      "market": "sii",
+      "origins": [
+        "investor_conference"
+      ],
+      "snapshot": {
+        "conference_event_ids": [
+          "sii:9937:2026-08-26:ed112f87fa2b"
+        ]
+      }
+    },
+    {
+      "stock_id": "9941",
+      "name": "裕融",
+      "market": "sii",
+      "origins": [
+        "investor_conference"
+      ],
+      "snapshot": {
+        "conference_event_ids": [
+          "sii:9941:2026-08-26:e76c5dc16f72"
+        ]
+      }
+    },
+    {
+      "stock_id": "9958",
+      "name": "世紀鋼",
+      "market": "twse",
+      "origins": [
+        "bottom_mover"
+      ],
+      "snapshot": {
+        "frozen_as_of_return_pct": -7.08
+      }
+    }
+  ],
+  "coverage": {
+    "twse_ordinary_count": 1081,
+    "tpex_ordinary_count": 887,
+    "eligible_market_candidates": 619,
+    "ranked_top_count": 20,
+    "ranked_bottom_count": 20,
+    "investor_conference_count": 160,
+    "tracking_stock_count": 9,
+    "candidate_union_count": 192,
+    "mops_markets": [
+      "otc",
+      "sii"
+    ]
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "episode": 50,
+  "slot": "fri",
+  "artifacts": {
+    "draft": "draft.md",
+    "title_and_description": "title-and-description.md",
+    "research": "research.md",
+    "rundown": "rundown.md",
+    "biaotai_scan": "biaotai-scan.json",
+    "frozen_calls": "frozen-calls.json",
+    "friday_carousel": {
+      "cover": "下週族群風向/EP50-下週族群風向-01-封面.png",
+      "reveal": "下週族群風向/EP50-下週族群風向-02-上週開獎.png",
+      "matrix": "下週族群風向/EP50-下週族群風向-03-籌碼矩陣.png",
+      "ranking": "下週族群風向/EP50-下週族群風向-04-排行.png"
+    },
+    "market_pack": "market-pack.json",
+    "weekly_taiwan_watch": {
+      "status": "planned",
+      "scope_id": "weekly_taiwan_watch",
+      "since_episode": 46
+    },
+    "weekly_event_review": {
+      "status": "planned",
+      "scope_id": "weekly_event_review",
+      "since_episode": 48
+    }
+  },
+  "contract_ref": {
+    "episode": "ep50",
+    "slot_type": "fri",
+    "type_sha256": "0c9f43e4d341668f019b4bf9507acce7312b3a19c2a5dcbd518a699f74d49479",
+    "registry_sha256": "58912e3379815bb1b52cfc9837f70d480df01a60bd4e01f8a6abce410d7d9ab3"
+  }
+}
