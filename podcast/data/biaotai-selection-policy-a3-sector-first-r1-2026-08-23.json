@@ -1,0 +1,186 @@
+{
+  "schema_version": 1,
+  "policy_version": "a3-sector-first-r1-2026-08-23",
+  "rule_version": "v5.2-a3-sector-first-r1-2026-08-23",
+  "status": "prospective_candidate",
+  "supersedes_for_q1_selection_only": "a2-provisional-r1-2026-08-15",
+  "known_limitations": {
+    "curated_groups_total": 12,
+    "curated_groups_structurally_unconfirmable_under_min_3_peers": 6,
+    "structural_reason": "group_size_below_4_before_candidate_and_benchmark_exclusions",
+    "expected_confirmation_basis": "mostly_official_industry_fallback",
+    "interpretation": "prospective_structure_not_superiority_evidence"
+  },
+  "public_capacity": {
+    "q1": 2,
+    "q2": 2,
+    "q3": 2,
+    "q4": 2
+  },
+  "q1_price_stage": {
+    "rule": "abs(event_aware_return_pct) <= 3.0",
+    "lower_bound_pct": -3.0,
+    "upper_bound_pct": 3.0,
+    "corporate_action_present_basis": "adjusted_return_pct",
+    "corporate_action_absent_basis": "raw_return_pct",
+    "unverified_action_status": "UNKNOWN"
+  },
+  "q1_daily_accumulation": {
+    "contract_version": "q1-daily-one-side-buy-v1",
+    "selection_gate": true,
+    "scope": "q1_only",
+    "rule": "foreign_lots > 0 or trust_lots > 0 on every actual trading day",
+    "weekly_dual_buy_prerequisite": "inherited_from_a2_q1_eligibility",
+    "trading_day_basis": "scanner_verified_actual_trading_days",
+    "zero_lots": "not_positive_for_that_side; the other side must be > 0",
+    "daily_buy_cap_lots": null,
+    "quantity_interpretation": "continuity_only; small-buy size is not mechanically defined"
+  },
+  "q1_ranking": [
+    "weak_share_ratio_desc",
+    "q_weaker_side_over_adv_desc",
+    "weak_ntd_desc",
+    "persistence_desc",
+    "stock_id_asc"
+  ],
+  "q1_sector_confirmation": {
+    "contract_version": "q1-sector-confirmation-v1",
+    "mode": "leave_candidate_out_peer_price_confirmation_before_a2_rank",
+    "universe_source": "full_frozen_evidence",
+    "taxonomy": {
+      "path": "data/sector-taxonomy.json",
+      "version": "2026-07-29",
+      "sha256": "f4297b2bbf852290aa6f580b262b9b5ae82d729ceadd2bd40129cfae2b274a43",
+      "membership_precedence": [
+        "curated_topic_taxonomy",
+        "official_industry_fallback",
+        "catch_all"
+      ],
+      "official_industry_id_prefix": "industry:",
+      "catch_all_fail_closed": {
+        "group_ids": [
+          "其他",
+          "未分類",
+          "industry:20",
+          "industry:31",
+          "industry:19"
+        ],
+        "group_labels": [
+          "其他",
+          "未分類",
+          "其他電子",
+          "綜合"
+        ]
+      },
+      "curated_group_structure": {
+        "stock_membership_cardinality": "zero_or_one",
+        "stock_id_pattern": "^[1-9][0-9]{3}$",
+        "empty_groups": "fail_closed",
+        "duplicate_stock_ids_within_group": "fail_closed",
+        "duplicate_stock_ids_across_groups": "fail_closed",
+        "official_industry_prefix_reserved": true,
+        "catch_all_id_or_label": "fail_closed",
+        "benchmark_partition_stage": "after_taxonomy_membership"
+      }
+    },
+    "peer_universe": {
+      "ordinary_share_source": "scanner_evidence_already_filtered_to_ordinary",
+      "common_base_gates": [
+        "liquidity_at_least_50m",
+        "close_at_least_5",
+        "corporate_action_verified"
+      ],
+      "benchmark_partition": {
+        "match_fields": [
+          "identity",
+          "name"
+        ],
+        "candidate_market_benchmarks": {
+          "上市": {
+            "identity": "twse_fmtqik",
+            "name": "加權價指數 FMTQIK"
+          },
+          "上櫃": {
+            "identity": "tpex_trading_index",
+            "name": "櫃買價指數 tradingIndex"
+          }
+        },
+        "mixed_benchmark_group_behavior": "partition_per_candidate_not_group_abort"
+      }
+    },
+    "peer_confirmation": {
+      "candidate_exclusion_key": "stock_id",
+      "candidate_exclusion_scope": "all_q1_latent_candidates_in_same_group",
+      "excluded_co_candidate_field": "excluded_co_candidate_stock_ids",
+      "eligible_peers_min": 3,
+      "metric_source": "excess_pct_points",
+      "fixed_point": {
+        "scale_micro_pp_per_pp": 1000000,
+        "evidence_field": "excess_micro_pp",
+        "quantization": "round_half_away_from_zero",
+        "negative_zero": "normalize_to_zero",
+        "peer_median_field": "peer_median_micro_pp_x2",
+        "median_including_candidate_field": "median_including_candidate_micro_pp_x2",
+        "lco_delta_field": "lco_delta_micro_pp_x2",
+        "lco_delta_definition": "peer_median_minus_median_including_candidate"
+      },
+      "aggregation": "median",
+      "even_count_rule": "sum_two_middle_in_micro_pp_x2",
+      "operator": ">",
+      "threshold_micro_pp_x2": 0
+    },
+    "institutional_sync": {
+      "selection_gate": false,
+      "mode": "disclosure_only",
+      "fields": [
+        "weekly_dual_buy",
+        "recent2_both_positive"
+      ]
+    },
+    "selection_effect": {
+      "q1_candidate_intersection_required": true,
+      "post_intersection_ranking": "q1_ranking",
+      "public_seats_min": 0,
+      "public_seats_max": 2,
+      "padding": "forbidden",
+      "same_sector_multiple_seats": true
+    }
+  },
+  "q1_shadow": {
+    "policy_version": "a2-provisional-r1-2026-08-15",
+    "mode": "stock_first_without_sector_confirmation",
+    "ranking": [
+      "weak_share_ratio_desc",
+      "q_weaker_side_over_adv_desc",
+      "weak_ntd_desc",
+      "persistence_desc",
+      "stock_id_asc"
+    ]
+  },
+  "q3_semantics": {
+    "machine_key": "foreign_trust_dual_sell_price_not_materially_lagging_market",
+    "public_label": "③ 外資投信雙賣＋股價還撐著",
+    "source_definition": "外資與投信週賣超、近2日仍同向賣超，且相對對應市場基準報酬差絕對值不超過5個百分點",
+    "max_abs_excess_pct_points": 5.0
+  },
+  "selected_prefix_preflight": {
+    "contract_version": "selected-prefix-preflight-v1",
+    "statuses": [
+      "PASS",
+      "HARD_BLOCK",
+      "UNKNOWN"
+    ],
+    "unknown_policy": "fail_closed",
+    "as_of": "selection_week_end",
+    "end_date_exclusive": "selection_week_end_plus_1_day",
+    "requires_source_hashes": true,
+    "tail_policy": "not_evaluated_after_capacity_filled"
+  },
+  "adoption": {
+    "owner_override_episode": 48,
+    "owner_override_stage": "pre_publication",
+    "owner_override_counts_toward_validation": false,
+    "paired_outcome_n_at_adoption": 0,
+    "superiority_claim": false
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "schema_version": "q1-strategy-governance-freeze/v1",
+  "effective_episode": "ep50",
+  "effective_slot": "2026-08-28(Fri)",
+  "minimum_frozen_friday_runs": 4,
+  "live_policy": {
+    "path": "data/biaotai-selection-policy-a3-sector-first-r1-2026-08-23.json",
+    "version": "a3-sector-first-r1-2026-08-23",
+    "sha256": "06d1f33bd761c854af6c5febac93d8a9b881f6bf9744ddbd05e2a39528f38e83"
+  },
+  "shadow_policy": {
+    "path": "data/biaotai-selection-policy-a2-r1-2026-08-15.json",
+    "version": "a2-provisional-r1-2026-08-15",
+    "sha256": "3bfec947e182e656def68193ec906bcd58964d749677b552d6a77512c1d35b3d"
+  },
+  "promotion": {
+    "automatic_adoption": false,
+    "minimum_informative_divergence_cohorts": 8,
+    "owner_threshold_status": "ABSENT"
+  },
+  "current_episode_state": {
+    "episode": "ep50",
+    "selection_slot_date": "2026-08-28",
+    "selection_slot_label": "2026-08-28(Fri)",
+    "status": "blocked_by_source",
+    "gate_outcome": "BLOCKED_BY_SOURCE",
+    "status_reason": "issuance_not_finalized",
+    "required_sources": {
+      "biaotai_scan": "ep50/biaotai-scan.json",
+      "selection_first_pass": "ep50/selection-first-pass.json",
+      "selection_preflight": "ep50/selection-preflight.json",
+      "selection_finalization": "ep50/selection-finalization.json",
+      "published_calls": "ep50/published-calls.json",
+      "forecast_contracts": "ep50/forecast-contracts.json"
+    },
+    "blocked_by_source": [
+      "ep50/biaotai-scan.json",
+      "ep50/selection-first-pass.json",
+      "ep50/selection-preflight.json",
+      "ep50/selection-finalization.json",
+      "ep50/published-calls.json",
+      "ep50/forecast-contracts.json"
+    ],
+    "publication_eligibility": "shadow_only",
+    "formal_scoring_eligible": false,
+    "paired_strategy_evaluable": false,
+    "q1_kpi_status": "not_computable"
+  }
+}
