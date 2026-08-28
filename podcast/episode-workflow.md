@@ -141,11 +141,13 @@ rundown.md
 draft.md
 ```
 
+EP51 起再加 `script-focus-contract.json`：每個「N 檔」數字集合必須綁定成員，第一次口播就在同一語意段展開；每個核心主題的每種角色最多一段，且要有專屬新資訊錨點。contract 必須綁 current `draft.md` SHA，改稿後未重審就不得錄音。
+
 週五另需正式開獎的 `reveal-scan-contract.json`、`reveal-daily.json`、`verdicts.computed.json`，以及事件生命週期的 `event-review-verdicts.json`／`event-forward-register.json`。週三沒有盤後 producer 前置。
 
 EP50 起兩型都必須有一個 current intake 候選底：正常路徑用 preclose；週五若用 preclose，錄前再必須有 postclose delta。錯過窗的週三／週五可用 late-start 取代整組，由 `check-recording-ready` 根據實際 artifact 自動選 checker，不需要主持人手動選 gate。
 
-`check-recording-ready` 只能證明檔案存在、mtime 順序、memo 最低／最高篇幅、稿件 lint 與第一段字數等機械條件；它不能證明兩份研究真的獨立，也不能判斷傳導、同業比較或預判是否有洞察。這些仍須由兩模型的實際分開派工、互審與主寫者拍板負責。
+`check-recording-ready` 只能證明檔案存在、mtime 順序、memo 最低／最高篇幅、稿件 lint、第一段字數、數字集合具名與主題角色不重複等機械條件；它不能證明兩份研究真的獨立，也不能判斷傳導、同業比較或預判是否有洞察。這些仍須由兩模型的實際分開派工、互審與主寫者拍板負責。
 
 ### 錄後才必須
 

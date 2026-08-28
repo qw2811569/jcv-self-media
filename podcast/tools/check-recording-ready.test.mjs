@@ -5,6 +5,8 @@ import path from 'node:path'
 import { spawnSync } from 'node:child_process'
 import test from 'node:test'
 
+import { currentDraftSha256 } from './lib/script-focus.mjs'
+
 const GATE = path.join(import.meta.dirname, 'check-recording-ready.mjs')
 const TYPE_SOURCE = path.join(import.meta.dirname, 'episode-types.json')
 const AIR_DATE_BREADTH_COPY = '2026年8月28日收盤，上市與櫃買指數都在漲，上漲的普通股只有三成六。產業籃子仍算到8月27日。'
@@ -70,10 +72,40 @@ function makeFixture(slotType, episodeOverride = null) {
   const headings = slotType === 'wed'
     ? ['第一段 · 大盤週報', '第二段 · 追蹤名單', '第三段 · 持倉']
     : ['第一段 · 大盤週報', '第二段 · 開獎', '第三段 · 持倉']
+  const draftFile = path.join(episodeDir, 'draft.md')
   fs.writeFileSync(
-    path.join(episodeDir, 'draft.md'),
-    `# EP${episode} 口播稿\n\n${headings.map((heading, index) => `## ${heading}\n\n${index === 0 ? `這份盤勢截至 ${slotType === 'wed' ? '8月25日' : '8月27日'}，不含今天這個播出日。` : '內容'}\n`).join('\n')}`,
+    draftFile,
+    `# EP${episode} 口播稿\n\n${headings.map((heading, index) => {
+      const content = index === 0
+        ? `這份盤勢截至 ${slotType === 'wed' ? '8月25日' : '8月27日'}，不含今天這個播出日。`
+        : index === 1 && episode >= 51
+          ? '<!-- script-focus:topic=episode-focus role=main-thesis -->\n內容焦點要先講出下一個驗證點。'
+          : '內容'
+      return `## ${heading}\n\n${content}\n`
+    }).join('\n')}`,
   )
+  if (episode >= 51) {
+    writeJson(path.join(episodeDir, 'script-focus-contract.json'), {
+      schema_version: 'script-focus/v1',
+      episode: episodeArg,
+      draft_sha256: currentDraftSha256(episodeDir),
+      counted_sets: [],
+      counted_set_exemptions: [],
+      topics: [
+        {
+          id: 'episode-focus',
+          labels: ['內容焦點'],
+          roles: [
+            {
+              id: 'main-thesis',
+              required: true,
+              new_information_any_of: ['下一個驗證點'],
+            },
+          ],
+        },
+      ],
+    })
+  }
   fs.writeFileSync(path.join(episodeDir, 'title-and-description.md'), `EP${episode} title fixture\n`)
   writeJson(path.join(episodeDir, 'recording-market-pack.json'), {
     schema_version: 'market-pack/v1',
@@ -179,7 +211,17 @@ console.log('PASS lint ' + target)
   return { root, episodeArg, episodeDir }
 }
 
-function runGate(fixture) {
+function resealScriptFocus(fixture) {
+  const draftFile = path.join(fixture.episodeDir, 'draft.md')
+  const contractFile = path.join(fixture.episodeDir, 'script-focus-contract.json')
+  if (!fs.existsSync(draftFile) || !fs.existsSync(contractFile)) return
+  const contract = JSON.parse(fs.readFileSync(contractFile, 'utf8'))
+  contract.draft_sha256 = currentDraftSha256(fixture.episodeDir)
+  writeJson(contractFile, contract)
+}
+
+function runGate(fixture, { resealFocus = true } = {}) {
+  if (resealFocus) resealScriptFocus(fixture)
   return spawnSync(process.execPath, [
     GATE,
     fixture.episodeArg,
@@ -203,6 +245,33 @@ test('缺圖卡、shorts 與錄後檔案仍可 READY', (t) => {
   const child = runGate(fixture)
   assert.equal(child.status, 0, child.stderr || child.stdout)
   assert.match(child.stdout, /^READY EP100 slot=wed/m)
+})
+
+test('EP51 起 script focus contract 已接進唯一錄音出口；EP50 不倒打', (t) => {
+  const missingContract = makeFixture('wed')
+  cleanup(t, missingContract.root)
+  fs.unlinkSync(path.join(missingContract.episodeDir, 'script-focus-contract.json'))
+  let child = runGate(missingContract)
+  assert.equal(child.status, 1, child.stderr || child.stdout)
+  assert.match(child.stdout, /^BLOCKED EP100 slot=wed/m)
+  assert.match(child.stdout, /EP51 起錄音前必填/u)
+
+  const repeatedWithoutRole = makeFixture('wed')
+  cleanup(t, repeatedWithoutRole.root)
+  const draftFile = path.join(repeatedWithoutRole.episodeDir, 'draft.md')
+  fs.writeFileSync(
+    draftFile,
+    `${fs.readFileSync(draftFile, 'utf8')}\n內容焦點又講一次，但這段沒有新角色。\n`,
+  )
+  child = runGate(repeatedWithoutRole)
+  assert.equal(child.status, 1, child.stderr || child.stdout)
+  assert.match(child.stdout, /第 2 個口播段沒有角色標記/u)
+
+  const legacy = makeFixture('wed', 50)
+  cleanup(t, legacy.root)
+  child = runGate(legacy)
+  assert.equal(child.status, 0, child.stderr || child.stdout)
+  assert.match(child.stdout, /^READY EP50 slot=wed/m)
 })
 
 test('壞圖卡、selection、shorts 與 visual signoff 也不得污染錄音 gate', (t) => {
@@ -804,7 +873,7 @@ test('第一段字數只算可見口播，不把 HTML 註解與 fenced notes 算
   cleanup(t, fixture.root)
   fs.writeFileSync(
     path.join(fixture.episodeDir, 'draft.md'),
-    `# EP100 口播稿\n\n## 第一段 · 大盤週報\n這份盤勢截至 8月25日，不含今天這個播出日。市場答案與驗證點。\n<!-- ${'內部來源註解'.repeat(200)} -->\n\`\`\`json\n${'內部資料'.repeat(300)}\n\`\`\`\n\n## 第二段 · 追蹤清單\n內容\n\n## 第三段 · 持倉\n內容\n`,
+    `# EP100 口播稿\n\n## 第一段 · 大盤週報\n這份盤勢截至 8月25日，不含今天這個播出日。市場答案與驗證點。\n<!-- ${'內部來源註解'.repeat(200)} -->\n\`\`\`json\n${'內部資料'.repeat(300)}\n\`\`\`\n\n## 第二段 · 追蹤清單\n<!-- script-focus:topic=episode-focus role=main-thesis -->\n內容焦點要先講出下一個驗證點。\n\n## 第三段 · 持倉\n內容\n`,
   )
 
   const child = runGate(fixture)

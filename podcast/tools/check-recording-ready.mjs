@@ -6,6 +6,7 @@ import { spawnSync } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
 
 import { loadEpisodeContract } from './lib/episode-contract.mjs'
+import { inspectScriptFocus } from './lib/script-focus.mjs'
 
 const THIS_FILE = fileURLToPath(import.meta.url)
 const DEFAULT_PODCAST_DIR = path.resolve(path.dirname(THIS_FILE), '..')
@@ -709,6 +710,10 @@ export function checkRecordingReady({ episodeArg, podcastDir = DEFAULT_PODCAST_D
   issues.push(...inspectLateStartVisibleAsOf(contract, episodeDir))
   issues.push(...inspectEditorialOrder(contract, episodeDir))
   issues.push(...inspectEditorialIntakePresence(contract, episodeDir))
+  issues.push(...inspectScriptFocus({
+    episodeDir,
+    episodeArg: contract.episodeArg,
+  }))
 
   for (const command of commandsForAuthoring({
     contract,

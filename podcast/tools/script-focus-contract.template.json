@@ -1,0 +1,49 @@
+{
+  "schema_version": "script-focus/v1",
+  "episode": "ep<N>",
+  "draft_sha256": "REPLACE_WITH_CURRENT_DRAFT_SHA256",
+  "counted_sets": [
+    {
+      "id": "server-assemblers",
+      "triggers": [
+        "伺服器三檔",
+        "AI伺服器三檔",
+        "這三檔"
+      ],
+      "expected_count": 3,
+      "members": [
+        "英業達",
+        "廣達",
+        "緯創"
+      ]
+    }
+  ],
+  "counted_set_exemptions": [],
+  "topics": [
+    {
+      "id": "broadcom",
+      "labels": [
+        "Broadcom",
+        "博通"
+      ],
+      "roles": [
+        {
+          "id": "main-thesis",
+          "required": true,
+          "new_information_any_of": [
+            "客製 ASIC",
+            "交換器"
+          ]
+        },
+        {
+          "id": "event-checkpoint",
+          "required": false,
+          "new_information_any_of": [
+            "財測",
+            "9月4日"
+          ]
+        }
+      ]
+    }
+  ]
+}
