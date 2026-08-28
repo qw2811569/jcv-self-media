@@ -142,3 +142,51 @@ test('data:image 外面的可見 GLM 仍要擋', () => {
   assert.notEqual(r.status, 0, r.out)
   assert.match(r.out, /\[LLM痕跡\] GLM/, r.out)
 })
+
+const SELF_DEFENSE_CASES = [
+  '買盤從哪裡搬過來，公開資料沒有答案。',
+  '現場問答沒有公開資料可以核對，我就只按查得到的內容選。',
+  '目前資料不足以說它最便宜。',
+  '我只能按查得到的內容選。',
+  '我不知道實際下單的是誰。',
+  '我不敢下結論。',
+  '我不能排除有人在倒貨。',
+  '這不是叫你追。',
+  '我只能說它是反彈。',
+  '這場沒有新的公開資料。',
+  '公開資料仍不足。',
+  '我手上沒有資料支持這種固定排行榜。',
+]
+
+for (const [index, copy] of SELF_DEFENSE_CASES.entries()) {
+  test(`§13B 自保話術必擋 ${index + 1}`, () => {
+    const r = lint(`ep50-self-defense-${index + 1}.md`, copy, 'podcast')
+    assert.notEqual(r.status, 0, r.out)
+    assert.match(r.out, /\[自保話術\]/, r.out)
+  })
+}
+
+const ALLOWED_DATA_BOUNDARIES = [
+  '市場資料截至公司公告日。',
+  '這則消息仍是媒體報導未證實。',
+  '公司未揭露客戶名單。',
+  '如果 Broadcom 下修原本的 AI 營收展望，這個產業假設失效。',
+]
+
+for (const [index, copy] of ALLOWED_DATA_BOUNDARIES.entries()) {
+  test(`§13B 必要資料邊界放行 ${index + 1}`, () => {
+    const r = lint(`ep50-allowed-boundary-${index + 1}.md`, copy, 'podcast')
+    assert.equal(r.status, 0, r.out)
+    assert.doesNotMatch(r.out, /\[自保話術\]/, r.out)
+  })
+}
+
+test('§13B 內部 HTML 註解不算公開自保話術', () => {
+  const r = lint(
+    'ep50-comment.md',
+    '<!-- 公開資料沒有答案，留在 research 追查 -->\n正文直接給判斷。',
+    'podcast',
+  )
+  assert.equal(r.status, 0, r.out)
+  assert.doesNotMatch(r.out, /\[自保話術\]/, r.out)
+})
