@@ -772,7 +772,7 @@ test('Slice 8：CLI 可直接執行，輸出 ep/slot/status 且 dry-run exit 0',
   assert.equal(fs.existsSync(path.join(podcastDir, 'spawn.log')), false)
 })
 
-test('CLI --lane recording 只列 recording producer；未知 lane fail closed', (t) => {
+test('週三 CLI --lane recording 可為空且不碰 release producer；未知 lane fail closed', (t) => {
   const { podcastDir } = makeFakePodcast(t)
   const base = [
     path.join(import.meta.dirname, 'run-slot.mjs'),
@@ -786,8 +786,7 @@ test('CLI --lane recording 只列 recording producer；未知 lane fail closed',
     encoding: 'utf8',
   })
   assert.equal(child.status, 0, child.stderr)
-  assert.match(child.stdout, /--recording/)
-  assert.doesNotMatch(child.stdout, /scan_biaotai|collect-weekly-scorecard|sector-board/)
+  assert.doesNotMatch(child.stdout, /DRY-RUN node tools\//)
   assert.match(child.stdout, /recording_data_status=READY release_data_status=INCOMPLETE/)
 
   child = spawnSync(process.execPath, [...base, '--lane', 'cards', '--dry-run'], { encoding: 'utf8' })
@@ -851,7 +850,7 @@ test('type profile 決定 producer artifacts；Friday 明確包含 market pack',
   assert.ok(!wedSteps.includes('scan-biaotai'), '週三集不掃新榜')
 })
 
-test('recording lane 只跑錄音資料；release 尚未完成不會改寫 recording READY', (t) => {
+test('週三 recording lane 無 producer 也 READY；release 尚未完成不會倒灌', (t) => {
   const { podcastDir } = makeFakePodcast(t)
   const result = runSlotShell({
     podcastDir,
@@ -867,12 +866,9 @@ test('recording lane 只跑錄音資料；release 尚未完成不會改寫 recor
   assert.equal(result.status, 'REVIEW_REQUIRED')
   assert.equal(result.recording_data_status, 'READY')
   assert.equal(result.release_data_status, 'INCOMPLETE')
-  assert.deepEqual(result.requiredArtifactIds, ['recordingMarketPack'])
-  assert.deepEqual(result.ran, ['collect-recording-market-pack', 'check-recording-market-pack'])
-  assert.deepEqual(
-    fs.readFileSync(path.join(podcastDir, 'spawn.log'), 'utf8').trim().split('\n'),
-    ['collect-market-pack.mjs', 'check-market-pack.mjs', 'promote-draft.mjs'],
-  )
+  assert.deepEqual(result.requiredArtifactIds, [])
+  assert.deepEqual(result.ran, [])
+  assert.equal(fs.existsSync(path.join(podcastDir, 'spawn.log')), false)
   const receipt = JSON.parse(fs.readFileSync(
     path.join(podcastDir, 'ep41/production-run-receipt.json'),
     'utf8',
@@ -1094,6 +1090,58 @@ test('actual producer 缺 manifest 時由 canonical type 生成，且沒有 segm
   const manifest = JSON.parse(fs.readFileSync(path.join(podcastDir, 'ep41', 'deliverables.json')))
   assert.equal(manifest.slot, 'wed')
   assert.equal(Object.hasOwn(manifest, 'segment_contract'), false)
+})
+
+test('EP50+ runner 對既有 stale manifest fail closed，status 也不能略過', (t) => {
+  const { podcastDir } = makeFakePodcast(t)
+  const initial = runSlotShell({
+    podcastDir,
+    episodeArg: 'ep50',
+    status: true,
+    stdout: quietStream,
+    stderr: quietStream,
+  })
+  const manifest = structuredClone(initial.manifestPlan)
+  manifest.contract_ref.registry_sha256 = '0'.repeat(64)
+  fs.mkdirSync(path.join(podcastDir, 'ep50'), { recursive: true })
+  fs.writeFileSync(
+    path.join(podcastDir, 'ep50', 'deliverables.json'),
+    `${JSON.stringify(manifest, null, 2)}\n`,
+  )
+
+  assert.throws(
+    () => runSlotShell({
+      podcastDir,
+      episodeArg: 'ep50',
+      status: true,
+      stdout: quietStream,
+      stderr: quietStream,
+    }),
+    /contract_ref\.registry_sha256.*漂移/,
+  )
+})
+
+test('Friday --plan 曝光 type 實際產生的 manifest roles 與 dynamic planned placeholders', (t) => {
+  const { podcastDir } = makeFakeFridayPodcast(t)
+  const result = runSlotShell({
+    podcastDir,
+    episodeArg: 'ep46',
+    lane: 'recording',
+    plan: true,
+    week: '2026-08-10',
+    baseline: '2026-08-07',
+    end: '2026-08-14',
+    stdout: quietStream,
+    stderr: quietStream,
+  })
+  assert.equal(result.status, 'PLAN')
+  assert.equal(result.manifestPlan.artifacts.market_pack, 'market-pack.json')
+  assert.deepEqual(result.manifestPlan.artifacts.weekly_taiwan_watch, {
+    status: 'planned',
+    scope_id: 'weekly_taiwan_watch',
+    since_episode: 46,
+  })
+  assert.equal(Object.hasOwn(result.manifestPlan.artifacts, 'weekly_event_review'), false)
 })
 
 test('repo 只能有 run-slot 這一支 producer；package entry 也指向同一實作', () => {

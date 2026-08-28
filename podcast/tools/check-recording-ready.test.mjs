@@ -17,9 +17,15 @@ function writeTool(file, source = "console.log('PASS stub')\n") {
   fs.writeFileSync(file, source)
 }
 
-function makeFixture(slotType) {
+function substantiveText(label) {
+  return `${label}\n${'事件不是結論，必須追到產業傳導、同層比較、資金替代、反證條件與下一個可驗證時間點。'.repeat(18)}\n`
+}
+
+function makeFixture(slotType, episodeOverride = null) {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'recording-ready-'))
-  const episodeArg = slotType === 'wed' ? 'ep100' : 'ep101'
+  const episodeArg = episodeOverride === null
+    ? (slotType === 'wed' ? 'ep100' : 'ep101')
+    : `ep${episodeOverride}`
   const episode = Number(episodeArg.slice(2))
   const airDate = slotType === 'wed' ? '2026-08-26' : '2026-08-28'
   const toolsDir = path.join(root, 'tools')
@@ -43,12 +49,30 @@ function makeFixture(slotType) {
     },
   })
 
+  if (episode >= 50) {
+    const frozenDate = slotType === 'wed' ? '2026-08-25' : '2026-08-27'
+    writeJson(path.join(episodeDir, 'editorial-intake.late-start.json'), {
+      schema_version: 'editorial-intake/late-start-v2',
+      phase: 'late_start',
+      gap_labels: [{ id: 'air_date_market_session_intentionally_excluded', statement: '錄音優先 frozen as-of。' }],
+      data_cutoff: { price_as_of: `${frozenDate}(${slotType === 'wed' ? 'Tue' : 'Thu'})` },
+    })
+  }
+
+  fs.writeFileSync(path.join(episodeDir, 'research-codex.md'), substantiveText(`EP${episode} Codex memo fixture`))
+  fs.writeFileSync(path.join(episodeDir, 'research-claude.md'), substantiveText(`EP${episode} Claude memo fixture`))
+  fs.writeFileSync(path.join(episodeDir, 'editorial-debate.md'), substantiveText(`EP${episode} concede and refute fixture`))
+  fs.writeFileSync(path.join(episodeDir, 'editorial-thesis.md'), substantiveText(`EP${episode} editorial thesis fixture`))
   writeJson(path.join(episodeDir, 'audience-brief.json'), { episode: episodeArg })
-  writeJson(path.join(episodeDir, 'insight-spine.json'), { episode: episodeArg })
   fs.writeFileSync(path.join(episodeDir, 'research.md'), `EP${episode} research fixture\n`)
   fs.writeFileSync(path.join(episodeDir, 'rundown.md'), `EP${episode} rundown fixture\n`)
-  const headings = slotType === 'wed' ? ['大盤週報', '追蹤名單', '持倉'] : ['大盤週報', '開獎', '持倉']
-  fs.writeFileSync(path.join(episodeDir, 'draft.md'), `EP${episode}\n${headings.join('\n內容\n')}\n`)
+  const headings = slotType === 'wed'
+    ? ['第一段 · 大盤週報', '第二段 · 追蹤名單', '第三段 · 持倉']
+    : ['第一段 · 大盤週報', '第二段 · 開獎', '第三段 · 持倉']
+  fs.writeFileSync(
+    path.join(episodeDir, 'draft.md'),
+    `# EP${episode} 口播稿\n\n${headings.map((heading, index) => `## ${heading}\n\n${index === 0 ? `這份盤勢截至 ${slotType === 'wed' ? '8月25日' : '8月27日'}，不含今天這個播出日。` : '內容'}\n`).join('\n')}`,
+  )
   fs.writeFileSync(path.join(episodeDir, 'title-and-description.md'), `EP${episode} title fixture\n`)
   writeJson(path.join(episodeDir, 'recording-market-pack.json'), {
     schema_version: 'market-pack/v1',
@@ -67,6 +91,8 @@ function makeFixture(slotType) {
     writeJson(path.join(episodeDir, 'reveal-scan-contract.json'), { meta: {}, rows: [] })
     writeJson(path.join(episodeDir, 'reveal-daily.json'), { episode: episodeArg })
     writeJson(path.join(episodeDir, 'verdicts.computed.json'), { episode: episodeArg })
+    writeJson(path.join(episodeDir, 'event-review-verdicts.json'), { episode: episodeArg })
+    writeJson(path.join(episodeDir, 'event-forward-register.json'), { episode: episodeArg })
   }
 
   writeTool(path.join(toolsDir, 'check-market-pack.mjs'), `
@@ -83,6 +109,41 @@ console.log('PASS recording pack stub')
     'compute-verdicts.mjs',
     'check-scoring-population.mjs',
   ]) writeTool(path.join(toolsDir, name))
+
+  writeTool(path.join(toolsDir, 'check-friday-events.mjs'), `
+import fs from 'node:fs'
+import path from 'node:path'
+if (fs.existsSync(path.join(process.cwd(), '.friday-events-block'))) {
+  console.log('BLOCK prior event roster mismatch')
+  process.exit(1)
+}
+console.log('PASS Friday events stub')
+`)
+
+  writeTool(path.join(toolsDir, 'check-editorial-intake.mjs'), `
+import fs from 'node:fs'
+import path from 'node:path'
+const episode = process.argv.find((value) => /^ep\\d+$/u.test(value))
+const phaseAt = process.argv.indexOf('--phase')
+const phase = phaseAt === -1 ? null : process.argv[phaseAt + 1]
+const dir = path.join(process.cwd(), episode ?? '')
+const names = {
+  preclose: 'editorial-intake.preclose.json',
+  postclose: 'editorial-intake.postclose-delta.json',
+  'late-start': 'editorial-intake.late-start.json',
+}
+if (!episode || !names[phase]) process.exit(8)
+if (fs.existsSync(path.join(dir, 'editorial-intake.preclose.json'))
+  && fs.existsSync(path.join(dir, 'editorial-intake.late-start.json'))) {
+  console.log('BLOCK intake provenance 互斥')
+  process.exit(1)
+}
+if (!fs.existsSync(path.join(dir, names[phase]))) {
+  console.log('BLOCK 缺 ' + names[phase])
+  process.exit(1)
+}
+console.log('PASS intake ' + phase)
+`)
 
   writeTool(path.join(toolsDir, 'check-audience-tone.mjs'), `
 import fs from 'node:fs'
@@ -107,23 +168,6 @@ if (fs.existsSync(path.join(process.cwd(), '.lint-block-' + target))) {
   process.exit(1)
 }
 console.log('PASS lint ' + target)
-`)
-
-  writeTool(path.join(toolsDir, 'check-insight-spine.mjs'), `
-import fs from 'node:fs'
-import path from 'node:path'
-const at = process.argv.indexOf('--podcast-dir')
-const root = path.resolve(process.argv[at + 1])
-if (fs.existsSync(path.join(root, '.insight-revise'))) {
-  console.log('REVISE: reviewer requested one more pass')
-  process.exit(3)
-}
-if (fs.existsSync(path.join(root, '.insight-block'))) {
-  const code = Number(fs.readFileSync(path.join(root, '.insight-block'), 'utf8').trim())
-  console.log('BLOCK: malformed insight')
-  process.exit(code)
-}
-console.log('PASS: insight spine')
 `)
 
   return { root, episodeArg, episodeDir }
@@ -182,6 +226,96 @@ test('缺 draft.md 必須 BLOCKED', (t) => {
   assert.match(child.stdout, /缺 draft\.md/)
 })
 
+test('frozen late-start 第一段必須可見說 exact as-of 與不含 air date', (t) => {
+  const fixture = makeFixture('fri')
+  cleanup(t, fixture.root)
+  const draft = fs.readFileSync(path.join(fixture.episodeDir, 'draft.md'), 'utf8')
+    .replace('這份盤勢截至 8月27日，不含今天這個播出日。', '今天來看大盤。')
+  fs.writeFileSync(path.join(fixture.episodeDir, 'draft.md'), draft)
+  const child = runGate(fixture)
+  assert.equal(child.status, 1, child.stderr || child.stdout)
+  assert.match(child.stdout, /frozen market exact as-of 2026-08-27/u)
+  assert.match(child.stdout, /市場快照不含 air date 2026-08-28/u)
+})
+
+test('frozen late-start as-of 藏在 comment／code fence 都不算可見口播', (t) => {
+  const fixture = makeFixture('fri')
+  cleanup(t, fixture.root)
+  const file = path.join(fixture.episodeDir, 'draft.md')
+  const draft = fs.readFileSync(file, 'utf8').replace(
+    '這份盤勢截至 8月27日，不含今天這個播出日。',
+    '<!-- 截至 8月27日，不含今天 -->\n```text\n截至 2026-08-27，不含 2026-08-28\n```\n今天來看大盤。',
+  )
+  fs.writeFileSync(file, draft)
+  const child = runGate(fixture)
+  assert.equal(child.status, 1, child.stderr || child.stdout)
+  assert.match(child.stdout, /frozen market exact as-of 2026-08-27/u)
+  assert.match(child.stdout, /市場快照不含 air date 2026-08-28/u)
+})
+
+test('frozen as-of 日期只在 URL 或與市場無關句，不得假 READY', (t) => {
+  const fixture = makeFixture('fri')
+  cleanup(t, fixture.root)
+  const file = path.join(fixture.episodeDir, 'draft.md')
+  const draft = fs.readFileSync(file, 'utf8').replace(
+    '這份盤勢截至 8月27日，不含今天這個播出日。',
+    '來源放在 [官方網站](https://example.test/2026-08-27)。這份法說整理不含今天。',
+  )
+  fs.writeFileSync(file, draft)
+  const child = runGate(fixture)
+  assert.equal(child.status, 1, child.stderr || child.stdout)
+  assert.match(child.stdout, /frozen market exact as-of 2026-08-27/u)
+  assert.match(child.stdout, /市場快照不含 air date 2026-08-28/u)
+})
+
+test('EP50+ 缺 preclose 與 late-start 候選底必須 BLOCKED', (t) => {
+  const fixture = makeFixture('wed')
+  cleanup(t, fixture.root)
+  fs.unlinkSync(path.join(fixture.episodeDir, 'editorial-intake.late-start.json'))
+
+  const child = runGate(fixture)
+  assert.equal(child.status, 1, child.stderr || child.stdout)
+  assert.match(child.stdout, /缺 editorial intake 候選底/)
+})
+
+test('Friday 有 preclose 時必須再驗 postclose delta；late-start 不可與 preclose 並存', (t) => {
+  const missingDelta = makeFixture('fri')
+  cleanup(t, missingDelta.root)
+  fs.unlinkSync(path.join(missingDelta.episodeDir, 'editorial-intake.late-start.json'))
+  writeJson(path.join(missingDelta.episodeDir, 'editorial-intake.preclose.json'), { phase: 'preclose' })
+  let child = runGate(missingDelta)
+  assert.equal(child.status, 1, child.stderr || child.stdout)
+  assert.match(child.stdout, /缺 editorial-intake\.postclose-delta\.json/)
+
+  const complete = makeFixture('fri')
+  cleanup(t, complete.root)
+  fs.unlinkSync(path.join(complete.episodeDir, 'editorial-intake.late-start.json'))
+  const completePreclose = path.join(complete.episodeDir, 'editorial-intake.preclose.json')
+  writeJson(completePreclose, { phase: 'preclose' })
+  const beforeMemos = new Date(Date.now() - 120_000)
+  fs.utimesSync(completePreclose, beforeMemos, beforeMemos)
+  writeJson(path.join(complete.episodeDir, 'editorial-intake.postclose-delta.json'), { phase: 'postclose' })
+  child = runGate(complete)
+  assert.equal(child.status, 0, child.stderr || child.stdout)
+
+  const conflicting = makeFixture('fri')
+  cleanup(t, conflicting.root)
+  writeJson(path.join(conflicting.episodeDir, 'editorial-intake.preclose.json'), { phase: 'preclose' })
+  child = runGate(conflicting)
+  assert.equal(child.status, 1, child.stderr || child.stdout)
+  assert.match(child.stdout, /intake provenance 互斥/)
+})
+
+test('缺 title-and-description.md 仍可錄音，標題敘述留到錄後', (t) => {
+  const fixture = makeFixture('wed')
+  cleanup(t, fixture.root)
+  fs.unlinkSync(path.join(fixture.episodeDir, 'title-and-description.md'))
+
+  const child = runGate(fixture)
+  assert.equal(child.status, 0, child.stderr || child.stdout)
+  assert.match(child.stdout, /^READY EP100 slot=wed/m)
+})
+
 test('Friday 缺 biaotai scan／卡片仍不擋錄音', (t) => {
   const fixture = makeFixture('fri')
   cleanup(t, fixture.root)
@@ -192,31 +326,148 @@ test('Friday 缺 biaotai scan／卡片仍不擋錄音', (t) => {
   assert.match(child.stdout, /^READY EP101 slot=fri/m)
 })
 
-test('insight reviewer=REVISE 回 REVIEW_REQUIRED／exit 3', (t) => {
+test('Friday prior event roster／forward register gate 紅必須 BLOCKED', (t) => {
   const fixture = makeFixture('fri')
   cleanup(t, fixture.root)
-  fs.writeFileSync(path.join(fixture.root, '.insight-revise'), '1\n')
+  fs.writeFileSync(path.join(fixture.root, '.friday-events-block'), '1\n')
 
   const child = runGate(fixture)
-  assert.equal(child.status, 3, child.stderr || child.stdout)
-  assert.match(child.stdout, /^REVIEW_REQUIRED EP101 slot=fri/m)
-  assert.match(child.stdout, /reviewer requested one more pass/)
+  assert.equal(child.status, 1, child.stderr || child.stdout)
+  assert.match(child.stdout, /^BLOCKED EP101 slot=fri/m)
+  assert.match(child.stdout, /prior event roster mismatch/u)
 })
 
-for (const code of [1, 2]) {
-  test(`insight checker exit ${code} 必須回 BLOCKED`, (t) => {
-    const fixture = makeFixture('wed')
-    cleanup(t, fixture.root)
-    fs.writeFileSync(path.join(fixture.root, '.insight-block'), `${code}\n`)
+test('缺 editorial-thesis.md 必須 BLOCKED', (t) => {
+  const fixture = makeFixture('fri')
+  cleanup(t, fixture.root)
+  fs.unlinkSync(path.join(fixture.episodeDir, 'editorial-thesis.md'))
 
-    const child = runGate(fixture)
-    assert.equal(child.status, 1, child.stderr || child.stdout)
-    assert.match(child.stdout, /^BLOCKED EP100 slot=wed/m)
-    assert.match(child.stdout, /malformed insight/)
+  const child = runGate(fixture)
+  assert.equal(child.status, 1, child.stderr || child.stdout)
+  assert.match(child.stdout, /缺 editorial-thesis\.md/)
+})
+
+test('缺任一獨立研究 memo 必須 BLOCKED', (t) => {
+  const fixture = makeFixture('wed')
+  cleanup(t, fixture.root)
+  fs.unlinkSync(path.join(fixture.episodeDir, 'research-claude.md'))
+
+  const child = runGate(fixture)
+  assert.equal(child.status, 1, child.stderr || child.stdout)
+  assert.match(child.stdout, /缺 research-claude\.md/)
+})
+
+test('一行敷衍的研究 memo 必須 BLOCKED', (t) => {
+  const fixture = makeFixture('wed')
+  cleanup(t, fixture.root)
+  fs.writeFileSync(path.join(fixture.episodeDir, 'research-codex.md'), '看多。\n')
+
+  const child = runGate(fixture)
+  assert.equal(child.status, 1, child.stderr || child.stdout)
+  assert.match(child.stdout, /research-codex\.md 實質內容不足/)
+})
+
+test('研究 memo 的 599／600 字邊界與文件一致', (t) => {
+  const tooShort = makeFixture('wed')
+  cleanup(t, tooShort.root)
+  fs.writeFileSync(path.join(tooShort.episodeDir, 'research-codex.md'), '研'.repeat(599))
+  let child = runGate(tooShort)
+  assert.equal(child.status, 1, child.stderr || child.stdout)
+  assert.match(child.stdout, /research-codex\.md 實質內容不足：599 字，至少 600 字/)
+
+  const exact = makeFixture('wed')
+  cleanup(t, exact.root)
+  const memo = path.join(exact.episodeDir, 'research-codex.md')
+  fs.writeFileSync(memo, '研'.repeat(600))
+  const beforeMemos = new Date(Date.now() - 120_000)
+  fs.utimesSync(path.join(exact.episodeDir, 'editorial-intake.late-start.json'), beforeMemos, beforeMemos)
+  const beforeDebate = new Date(Date.now() - 60_000)
+  fs.utimesSync(memo, beforeDebate, beforeDebate)
+  child = runGate(exact)
+  assert.equal(child.status, 0, child.stderr || child.stdout)
+  assert.match(child.stdout, /^READY EP100 slot=wed/m)
+})
+
+test('把資料倉庫塞進研究 memo 必須 BLOCKED', (t) => {
+  const fixture = makeFixture('wed')
+  cleanup(t, fixture.root)
+  fs.writeFileSync(path.join(fixture.episodeDir, 'research-codex.md'), `${'原始資料'.repeat(500)}\n`)
+
+  const child = runGate(fixture)
+  assert.equal(child.status, 1, child.stderr || child.stdout)
+  assert.match(child.stdout, /research-codex\.md 過長/)
+  assert.match(child.stdout, /最多 1800 字/)
+})
+
+test('editorial thesis 不得在 audience brief 與稿件之後才補', (t) => {
+  const fixture = makeFixture('wed')
+  cleanup(t, fixture.root)
+  const future = new Date(Date.now() + 60_000)
+  fs.utimesSync(path.join(fixture.episodeDir, 'editorial-thesis.md'), future, future)
+
+  const child = runGate(fixture)
+  assert.equal(child.status, 1, child.stderr || child.stdout)
+  assert.match(child.stdout, /editorial-thesis\.md 必須在 audience-brief\.json 前選定/)
+  assert.match(child.stdout, /editorial-thesis\.md 必須在 research\.md 前選定/)
+})
+
+test('任一 memo 在辯論後改動，必須重新辯論', (t) => {
+  const fixture = makeFixture('wed')
+  cleanup(t, fixture.root)
+  const future = new Date(Date.now() + 60_000)
+  fs.utimesSync(path.join(fixture.episodeDir, 'research-codex.md'), future, future)
+
+  const child = runGate(fixture)
+  assert.equal(child.status, 1, child.stderr || child.stdout)
+  assert.match(child.stdout, /research-codex\.md 必須在 editorial-debate\.md 前獨立完成/)
+})
+
+test('current intake 候選底比 memo 新時，必須重做兩份獨立研究', (t) => {
+  const fixture = makeFixture('fri')
+  cleanup(t, fixture.root)
+  const future = new Date(Date.now() + 60_000)
+  fs.utimesSync(path.join(fixture.episodeDir, 'editorial-intake.late-start.json'), future, future)
+
+  const child = runGate(fixture)
+  assert.equal(child.status, 1, child.stderr || child.stdout)
+  assert.match(child.stdout, /research-codex\.md 必須在 editorial-intake\.late-start\.json 後重新研究/)
+  assert.match(child.stdout, /research-claude\.md 必須在 editorial-intake\.late-start\.json 後重新研究/)
+})
+
+test('Friday postclose 若改變候選成員或法說母體，舊 thesis 不得假 READY', (t) => {
+  const fixture = makeFixture('fri')
+  cleanup(t, fixture.root)
+  fs.unlinkSync(path.join(fixture.episodeDir, 'editorial-intake.late-start.json'))
+  const old = new Date(Date.now() - 120_000)
+  const preclose = path.join(fixture.episodeDir, 'editorial-intake.preclose.json')
+  writeJson(preclose, { phase: 'preclose' })
+  fs.utimesSync(preclose, old, old)
+  const postclose = path.join(fixture.episodeDir, 'editorial-intake.postclose-delta.json')
+  writeJson(postclose, {
+    phase: 'postclose_delta',
+    candidate_delta: { top_entered: ['9999'], top_exited: [], bottom_entered: [], bottom_exited: [] },
+    conference_delta: { added_events: [], removed_events: [], presentation_added: [] },
   })
-}
+  const future = new Date(Date.now() + 60_000)
+  fs.utimesSync(postclose, future, future)
 
-test('recording market pack 法人 fallback 回 REVIEW_REQUIRED／exit 3', (t) => {
+  const child = runGate(fixture)
+  assert.equal(child.status, 1, child.stderr || child.stdout)
+  assert.match(child.stdout, /postclose delta 改變候選成員／法說母體/)
+})
+
+test('辯論在 thesis 後改動，必須重新選 thesis', (t) => {
+  const fixture = makeFixture('fri')
+  cleanup(t, fixture.root)
+  const future = new Date(Date.now() + 60_000)
+  fs.utimesSync(path.join(fixture.episodeDir, 'editorial-debate.md'), future, future)
+
+  const child = runGate(fixture)
+  assert.equal(child.status, 1, child.stderr || child.stdout)
+  assert.match(child.stdout, /editorial-debate\.md 必須在 editorial-thesis\.md 前完成/)
+})
+
+test('recording market pack 法人 fallback 誠實分層後不延後錄音', (t) => {
   const fixture = makeFixture('fri')
   cleanup(t, fixture.root)
   const file = path.join(fixture.episodeDir, 'recording-market-pack.json')
@@ -230,37 +481,71 @@ test('recording market pack 法人 fallback 回 REVIEW_REQUIRED／exit 3', (t) =
   writeJson(file, pack)
 
   const child = runGate(fixture)
-  assert.equal(child.status, 3, child.stderr || child.stdout)
-  assert.match(child.stdout, /^REVIEW_REQUIRED EP101 slot=fri/m)
-  assert.match(child.stdout, /price_as_of=2026-08-28/)
-  assert.match(child.stdout, /institutional_as_of=2026-08-27/)
+  assert.equal(child.status, 0, child.stderr || child.stdout)
+  assert.match(child.stdout, /^READY EP101 slot=fri/m)
 })
 
-test('recording draft 尚未 promote 必須 BLOCKED', (t) => {
+test('recording market pack draft 不是錄音 blocker', (t) => {
   const fixture = makeFixture('wed')
   cleanup(t, fixture.root)
   writeJson(path.join(fixture.episodeDir, 'recording-market-pack.draft.json'), { episode: 100 })
 
   const child = runGate(fixture)
-  assert.equal(child.status, 1, child.stderr || child.stdout)
-  assert.match(child.stdout, /recording-market-pack\.draft\.json 仍存在/)
+  assert.equal(child.status, 0, child.stderr || child.stdout)
+  assert.match(child.stdout, /^READY EP100 slot=wed/m)
 })
 
-test('episode-types 把 recording artifact 漂到 release lane 必須 BLOCKED', (t) => {
+test('episode-types 把 release producer 漂入 Wed recording lane 必須 BLOCKED', (t) => {
   const fixture = makeFixture('wed')
   cleanup(t, fixture.root)
   const file = path.join(fixture.root, 'tools', 'episode-types.json')
   const types = JSON.parse(fs.readFileSync(file, 'utf8'))
-  types.types.wed.producer_artifacts.find((item) => item.id === 'recordingMarketPack').lane = 'release'
   types.types.wed.producer_artifacts.find((item) => item.id === 'sectorBoard').lane = 'recording'
   writeJson(file, types)
 
   const child = runGate(fixture)
   assert.equal(child.status, 1, child.stderr || child.stdout)
-  assert.match(child.stdout, /recordingMarketPack\.lane 必須是 recording/)
+  assert.match(child.stdout, /^BLOCKED EP100 slot=wed/m)
+  assert.match(child.stdout, /recording producer ids 必須與 checker mapping exact equality/)
+  assert.match(child.stdout, /未接 checker：sectorBoard/)
 })
 
-test('episode-types 把 recording canonical 改回舊 market-pack 必須 BLOCKED', (t) => {
+test('hostile mutation：Fri type 新增 recording producer，direct gate 必須 fail closed', (t) => {
+  const fixture = makeFixture('fri')
+  cleanup(t, fixture.root)
+  const file = path.join(fixture.root, 'tools', 'episode-types.json')
+  const types = JSON.parse(fs.readFileSync(file, 'utf8'))
+  types.types.fri.producer_artifacts.push({
+    id: 'futureRecordingProducer',
+    lane: 'recording',
+    canonical_files: ['future-recording.json'],
+  })
+  writeJson(file, types)
+  writeJson(path.join(fixture.episodeDir, 'future-recording.json'), { episode: fixture.episodeArg })
+
+  const child = runGate(fixture)
+  assert.equal(child.status, 1, child.stderr || child.stdout)
+  assert.match(child.stdout, /^BLOCKED EP101 slot=fri/m)
+  assert.match(child.stdout, /recording producer ids 必須與 checker mapping exact equality/)
+  assert.match(child.stdout, /未接 checker：futureRecordingProducer/)
+})
+
+test('hostile mutation：Fri 既有 producer 漂出 recording lane 也必須 fail closed', (t) => {
+  const fixture = makeFixture('fri')
+  cleanup(t, fixture.root)
+  const file = path.join(fixture.root, 'tools', 'episode-types.json')
+  const types = JSON.parse(fs.readFileSync(file, 'utf8'))
+  types.types.fri.producer_artifacts.find((item) => item.id === 'revealDaily').lane = 'release'
+  writeJson(file, types)
+
+  const child = runGate(fixture)
+  assert.equal(child.status, 1, child.stderr || child.stdout)
+  assert.match(child.stdout, /^BLOCKED EP101 slot=fri/m)
+  assert.match(child.stdout, /recording producer ids 必須與 checker mapping exact equality/)
+  assert.match(child.stdout, /checker mapping 無對應 recording producer：revealDaily/)
+})
+
+test('recording market pack canonical 不得影響錄音判定', (t) => {
   const fixture = makeFixture('wed')
   cleanup(t, fixture.root)
   const file = path.join(fixture.root, 'tools', 'episode-types.json')
@@ -270,11 +555,11 @@ test('episode-types 把 recording canonical 改回舊 market-pack 必須 BLOCKED
   writeJson(path.join(fixture.episodeDir, 'market-pack.json'), { episode: 100 })
 
   const child = runGate(fixture)
-  assert.equal(child.status, 1, child.stderr || child.stdout)
-  assert.match(child.stdout, /recordingMarketPack\.canonical_files 必須 exact/)
+  assert.equal(child.status, 0, child.stderr || child.stdout)
+  assert.match(child.stdout, /^READY EP100 slot=wed/m)
 })
 
-test('同集較早產出的 internally-valid recording pack 不得 READY', (t) => {
+test('較早的 recording pack 可留作資料，不延後錄音', (t) => {
   const fixture = makeFixture('fri')
   cleanup(t, fixture.root)
   const file = path.join(fixture.episodeDir, 'recording-market-pack.json')
@@ -285,9 +570,8 @@ test('同集較早產出的 internally-valid recording pack 不得 READY', (t) =
   writeJson(file, pack)
 
   const child = runGate(fixture)
-  assert.equal(child.status, 1, child.stderr || child.stdout)
-  assert.match(child.stdout, /fetched_at 必須屬於本集錄音日 2026-08-28/)
-  assert.match(child.stdout, /禁止沿用同集較早 pack/)
+  assert.equal(child.status, 0, child.stderr || child.stdout)
+  assert.match(child.stdout, /^READY EP101 slot=fri/m)
 })
 
 test('壞掉的必要 JSON 必須 BLOCKED', (t) => {
@@ -300,18 +584,17 @@ test('壞掉的必要 JSON 必須 BLOCKED', (t) => {
   assert.match(child.stdout, /audience-brief\.json JSON 解析失敗/)
 })
 
-test('audience brief phase gate 紅必須 BLOCKED', (t) => {
+test('release audience checker 紅不得污染錄音 gate', (t) => {
   const fixture = makeFixture('wed')
   cleanup(t, fixture.root)
   fs.writeFileSync(path.join(fixture.root, '.audience-block'), '1\n')
 
   const child = runGate(fixture)
-  assert.equal(child.status, 1, child.stderr || child.stdout)
-  assert.match(child.stdout, /check-audience-tone\.mjs 未通過/)
-  assert.match(child.stdout, /audience brief schema/)
+  assert.equal(child.status, 0, child.stderr || child.stdout)
+  assert.match(child.stdout, /^READY EP100 slot=wed/m)
 })
 
-test('draft 或 title lint 紅必須 BLOCKED', (t) => {
+test('draft lint 紅必須 BLOCKED', (t) => {
   const fixture = makeFixture('fri')
   cleanup(t, fixture.root)
   fs.writeFileSync(path.join(fixture.root, '.lint-block-draft.md'), '1\n')
@@ -325,9 +608,218 @@ test('draft 或 title lint 紅必須 BLOCKED', (t) => {
 test('draft 三段 heading 缺漏或順序錯必須 BLOCKED', (t) => {
   const fixture = makeFixture('fri')
   cleanup(t, fixture.root)
-  fs.writeFileSync(path.join(fixture.episodeDir, 'draft.md'), 'EP101\n開獎\n持倉\n')
+  fs.writeFileSync(
+    path.join(fixture.episodeDir, 'draft.md'),
+    '# EP101 口播稿\n\n## 第二段 · 開獎\n\n內容\n\n## 第三段 · 持倉\n\n內容\n',
+  )
 
   const child = runGate(fixture)
   assert.equal(child.status, 1, child.stderr || child.stdout)
   assert.match(child.stdout, /draft\.md 第1段缺 canonical heading token：大盤週報/)
+})
+
+test('週三第二段接受「追蹤清單」heading alias', (t) => {
+  const fixture = makeFixture('wed')
+  cleanup(t, fixture.root)
+  const draft = path.join(fixture.episodeDir, 'draft.md')
+  fs.writeFileSync(draft, fs.readFileSync(draft, 'utf8').replace('追蹤名單', '追蹤清單'))
+
+  const child = runGate(fixture)
+  assert.equal(child.status, 0, child.stderr || child.stdout)
+  assert.match(child.stdout, /^READY EP100 slot=wed/m)
+})
+
+test('第一段超過 900 字必須 BLOCKED', (t) => {
+  const fixture = makeFixture('wed')
+  cleanup(t, fixture.root)
+  fs.writeFileSync(
+    path.join(fixture.episodeDir, 'draft.md'),
+    `# EP100 口播稿\n\n## 第一段 · 大盤週報\n${'市場劇本不是數據流水帳。'.repeat(100)}\n\n## 第二段 · 追蹤名單\n內容\n\n## 第三段 · 持倉\n內容\n`,
+  )
+
+  const child = runGate(fixture)
+  assert.equal(child.status, 1, child.stderr || child.stdout)
+  assert.match(child.stdout, /draft\.md 第一段約 .*超過錄音上限 900 字/)
+})
+
+test('第一段字數只算可見口播，不把 HTML 註解與 fenced notes 算進去', (t) => {
+  const fixture = makeFixture('wed')
+  cleanup(t, fixture.root)
+  fs.writeFileSync(
+    path.join(fixture.episodeDir, 'draft.md'),
+    `# EP100 口播稿\n\n## 第一段 · 大盤週報\n這份盤勢截至 8月25日，不含今天這個播出日。市場答案與驗證點。\n<!-- ${'內部來源註解'.repeat(200)} -->\n\`\`\`json\n${'內部資料'.repeat(300)}\n\`\`\`\n\n## 第二段 · 追蹤清單\n內容\n\n## 第三段 · 持倉\n內容\n`,
+  )
+
+  const child = runGate(fixture)
+  assert.equal(child.status, 0, child.stderr || child.stdout)
+  assert.match(child.stdout, /^READY EP100 slot=wed/m)
+})
+
+test('第一段 900 字上限從 EP50 生效，不回溯阻擋已錄舊集', (t) => {
+  const fixture = makeFixture('wed', 49)
+  cleanup(t, fixture.root)
+  fs.writeFileSync(
+    path.join(fixture.episodeDir, 'draft.md'),
+    `# EP49 口播稿\n\n## 第一段 · 大盤週報\n${'市場劇本不是數據流水帳。'.repeat(100)}\n\n## 第二段 · 追蹤清單\n內容\n\n## 第三段 · 持倉\n內容\n`,
+  )
+
+  const child = runGate(fixture)
+  assert.equal(child.status, 0, child.stderr || child.stdout)
+  assert.match(child.stdout, /^READY EP49 slot=wed/m)
+})
+
+// 以下四支是 heading 假綠的 regression。舊版 draft.indexOf(token) 讓正文、
+// 第一段自己的標題、子標題與註解掉的標題都能當段落切點，第一段字數上限形同虛設。
+test('正文先提到後段 token，不得被當成段落切點', (t) => {
+  const fixture = makeFixture('wed')
+  cleanup(t, fixture.root)
+  fs.writeFileSync(
+    path.join(fixture.episodeDir, 'draft.md'),
+    '# EP100 口播稿\n\n## 第一段 · 大盤週報\n\n追蹤名單那段等一下講，持倉放到最後。\n'
+      + `${'市場劇本不是數據流水帳。'.repeat(100)}\n\n## 第二段 · 追蹤名單\n內容\n\n## 第三段 · 持倉\n內容\n`,
+  )
+
+  const child = runGate(fixture)
+  assert.equal(child.status, 1, child.stderr || child.stdout)
+  assert.match(child.stdout, /draft\.md 第一段約 \d+ 字，超過錄音上限 900 字/)
+})
+
+test('第一個 heading 自己含後段 token，第一段不得被切成 0 字（EP48 形態）', (t) => {
+  const fixture = makeFixture('fri')
+  cleanup(t, fixture.root)
+  fs.writeFileSync(
+    path.join(fixture.episodeDir, 'draft.md'),
+    '# EP101 口播稿\n\n## 第一段 · 大盤週報＋上週四件事開獎＋下週雷達\n\n'
+      + `${'市場劇本不是數據流水帳。'.repeat(100)}\n\n## 第二段 · 開獎\n內容\n\n## 第三段 · 持倉\n內容\n`,
+  )
+
+  const child = runGate(fixture)
+  assert.equal(child.status, 1, child.stderr || child.stdout)
+  assert.match(child.stdout, /draft\.md 第一段約 \d+ 字，超過錄音上限 900 字/)
+})
+
+test('第一段底下的子標題含後段 token，不得結束母段', (t) => {
+  const fixture = makeFixture('fri')
+  cleanup(t, fixture.root)
+  fs.writeFileSync(
+    path.join(fixture.episodeDir, 'draft.md'),
+    '# EP101 口播稿\n\n## 第一段 · 大盤週報\n\n'
+      + `${'市場劇本不是數據流水帳。'.repeat(50)}\n\n### 上禮拜我盯的四件事，開獎\n\n`
+      + `${'市場劇本不是數據流水帳。'.repeat(50)}\n\n## 第二段 · 開獎\n內容\n\n## 第三段 · 持倉\n內容\n`,
+  )
+
+  const child = runGate(fixture)
+  assert.equal(child.status, 1, child.stderr || child.stdout)
+  assert.match(child.stdout, /draft\.md 第一段約 \d+ 字，超過錄音上限 900 字/)
+})
+
+test('三段 token 只出現在正文，不算 canonical heading', (t) => {
+  const fixture = makeFixture('fri')
+  cleanup(t, fixture.root)
+  fs.writeFileSync(
+    path.join(fixture.episodeDir, 'draft.md'),
+    '# EP101 口播稿\n\n這集先講大盤週報，再講開獎，最後講持倉。\n',
+  )
+
+  const child = runGate(fixture)
+  assert.equal(child.status, 1, child.stderr || child.stdout)
+  assert.match(child.stdout, /draft\.md 第1段缺 canonical heading token：大盤週報/)
+})
+
+test('註解掉與 fenced 的 heading 不是段落切點', (t) => {
+  const fixture = makeFixture('wed')
+  cleanup(t, fixture.root)
+  fs.writeFileSync(
+    path.join(fixture.episodeDir, 'draft.md'),
+    '# EP100 口播稿\n\n## 第一段 · 大盤週報\n\n<!-- ## 第二段 · 追蹤名單 -->\n'
+      + '```markdown\n## 第二段 · 追蹤清單\n```\n'
+      + `${'市場劇本不是數據流水帳。'.repeat(100)}\n\n## 第二段 · 追蹤名單\n內容\n\n## 第三段 · 持倉\n內容\n`,
+  )
+
+  const child = runGate(fixture)
+  assert.equal(child.status, 1, child.stderr || child.stdout)
+  assert.match(child.stdout, /draft\.md 第一段約 \d+ 字，超過錄音上限 900 字/)
+})
+
+test('4-backtick fence 不得被較短 triple backtick 關閉而讓假 heading READY', (t) => {
+  const fixture = makeFixture('wed')
+  cleanup(t, fixture.root)
+  fs.writeFileSync(
+    path.join(fixture.episodeDir, 'draft.md'),
+    [
+      '# EP100 口播稿',
+      '',
+      '## 第一段 · 大盤週報',
+      '',
+      '````markdown',
+      '```',
+      '## 第二段 · 追蹤清單',
+      '## 第三段 · 持倉',
+      '````',
+      '',
+      '內容',
+      '',
+    ].join('\n'),
+  )
+
+  const child = runGate(fixture)
+  assert.equal(child.status, 1, child.stderr || child.stdout)
+  assert.match(child.stdout, /draft\.md 第2段缺 canonical heading token：追蹤名單／追蹤清單/)
+})
+
+test('5-backtick fence 不得被較短 4-backtick 關閉而用假 heading 繞過 900 字', (t) => {
+  const fixture = makeFixture('wed')
+  cleanup(t, fixture.root)
+  fs.writeFileSync(
+    path.join(fixture.episodeDir, 'draft.md'),
+    [
+      '# EP100 口播稿',
+      '',
+      '## 第一段 · 大盤週報',
+      '',
+      '`````markdown',
+      '````',
+      '## 第二段 · 追蹤清單',
+      '## 第三段 · 持倉',
+      '`````',
+      `${'市場劇本不是數據流水帳。'.repeat(100)}`,
+      '',
+      '## 第二段 · 追蹤名單',
+      '內容',
+      '',
+      '## 第三段 · 持倉',
+      '內容',
+      '',
+    ].join('\n'),
+  )
+
+  const child = runGate(fixture)
+  assert.equal(child.status, 1, child.stderr || child.stdout)
+  assert.match(child.stdout, /draft\.md 第一段約 \d+ 字，超過錄音上限 900 字/)
+})
+
+test('tilde fence 不得被較短 tilde fence 關閉而讓假 heading READY', (t) => {
+  const fixture = makeFixture('fri')
+  cleanup(t, fixture.root)
+  fs.writeFileSync(
+    path.join(fixture.episodeDir, 'draft.md'),
+    [
+      '# EP101 口播稿',
+      '',
+      '## 第一段 · 大盤週報',
+      '',
+      '~~~~~markdown',
+      '~~~~',
+      '## 第二段 · 開獎',
+      '## 第三段 · 持倉',
+      '~~~~~',
+      '',
+      '內容',
+      '',
+    ].join('\n'),
+  )
+
+  const child = runGate(fixture)
+  assert.equal(child.status, 1, child.stderr || child.stdout)
+  assert.match(child.stdout, /draft\.md 第2段缺 canonical heading token：開獎/)
 })

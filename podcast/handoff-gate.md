@@ -2,7 +2,7 @@
 
 > **為什麼有這檔**：規範很完整卻散在各檔（`ep-planning-checklist` / `card-format-system §F/§H/§I` / `voice-profile §9.1/§13` / `production-guideline §2.2`），且**沒有一關是「把成品交給奎叔之前，一次跑完 + 把結果貼給他」**。結果奎叔被迫當整合 QA，同一集連抓 7 個錯（星期、台積電全名、Notion 對齊 EP37、圖卡拆法、只講現象沒講原因、AI 腔、封面沒放關鍵字）。
 >
-> **核心行為改變**：任何 EP 交付物（口播稿 / 圖卡 / 對帳單 / Notion 貼文）在說「好了」之前，**逐項填這張表並把填好的表貼給奎叔**。奎叔看到的是「gate 通過的證據」，不是原始成品。這是結構性 gate，不是「下次更小心」——紀律靠人專注一定會漂（見 design-fidelity gate 教訓）。
+> **核心行為改變**：這張表只管錄後 `HANDOFF READY`／發布成品。錄前口播稿以 `check-recording-ready.mjs` 的 `DRAFT READY` 交奎叔錄音，不必先等圖卡、標題、逐字稿或本表全綠；錄後任何完整 EP 交付（音檔／逐字稿／標題敘述／圖卡／對帳單／Notion 最終頁面）在說「好了」之前，才逐項填本表並貼證據。這是結構性 gate，不是「下次更小心」——紀律靠人專注一定會漂（見 design-fidelity gate 教訓）。
 
 ## 用法鐵律
 
@@ -15,7 +15,7 @@
 
 ## A. 讀過參考才動手（防「憑記憶做上一頁的樣子」）
 
-- [ ] **本集 audience brief 已過 preflight**：讀 `audience-and-tone.md`、`voice-profile-奎叔.md` 與 `ep<N>/audience-brief.json` 原文，貼 `node tools/check-audience-tone.mjs ep<N> --phase brief` 輸出；quote 主角、衝突、一句答案、股票／財務 payoff 與 next checkpoint
+- [ ] **本集 audience brief 已建立且沿用到成品**：讀 `audience-and-tone.md`、`voice-profile-奎叔.md` 與 `ep<N>/audience-brief.json` 原文；quote 主角、衝突、一句答案、股票／財務 payoff 與 next checkpoint。錄前有效 object／順序由 `check-recording-ready.mjs` 驗，完整公開 surface 與 reviewer 綁定統一在 B 區 `--phase handoff` 驗，不另跑會被錄後圖卡污染的 brief phase。
 - [ ] **集數驗算過 `ep-planning-checklist §-1`**（尾列＋1、slot_type、配件綁定、工作歸屬四項，貼驗算輸出；發布後已 append §3 Ledger 本集列——未補列不得交接下一集）
 - [ ] 讀了**上一集同型**逐字稿 / 圖卡，quote 出我要對齊的那句或那個版型（貼原文，不 paraphrase）
 - [ ] 讀了對應 **LOCK / spec 段落**並 quote（`card-format §G/§H/§I`、`voice §9.1/§13`、`§2.2` 數據口徑）
@@ -53,6 +53,6 @@
 
 - `card-format-system.md §F` 末、`ep-planning-checklist.md §2` 末各加一行「交付前必跑 handoff-gate.md」指標。
 - `INDEX.md` 收本檔。
-- 跨 LLM：派 Codex / Qwen 出圖或寫稿的 brief，交付段一律要求「回填 handoff-gate.md 的 B/C/D 並貼結果」，不收「done」不附表。
-- **複驗 brief 反窄化條款（2026-07-23 立·EP39 教訓）**：任何簽核/複驗輪 brief 必含一行「先跑 `check-ep-deliverables` ＋對照該集型規範全表（checklist §1 集型表＋§1.5＋voice §8/§15＋card-format 對應 LOCK）掃缺漏，再進指定 diff」。只驗「這幾項修了沒」的窄 brief＝rubber stamp，缺件會連過 N 輪 10/10。
+- 跨 LLM：派 Codex / Qwen 做錄後圖卡、逐字稿或 final 文案的 brief，final 交付段一律要求「回填 handoff-gate.md 的 B/C/D 並貼結果」，不收「done」不附表；錄前研究／口播稿走 recording-ready，不套本表。
+- **複驗 brief 反窄化條款（2026-07-23 立·EP39 教訓）**：錄後 final 簽核／複驗輪 brief 必含一行「先跑 `check-ep-deliverables` ＋對照該集型規範全表（checklist §1 集型表＋§1.5＋voice §8/§15＋card-format 對應 LOCK）掃缺漏，再進指定 diff」。只驗「這幾項修了沒」的窄 brief＝rubber stamp，缺件會連過 N 輪 10/10。
 - **全表／delta 邊界**：首次簽核必回填本檔 B／C／D **每一列** `PASS/FAIL/N/A＋證據`，且 B 區貼實際 console；任一 FAIL 立即 block，不得先簽 diff。首次完整 PASS 後，後續輪可只人工複核 delta，但 B 區機器 gate 每輪重跑；若集型、manifest、稿／卡角色或引用的 canonical 規範有變，視為新首次簽核，重跑全表。

@@ -19,7 +19,7 @@ d. **逐項做工作歸屬對撞。** 每項工作先標 `midweek_update` 或 `f
 
 e. **EP40 起開工即建交付 manifest，不等收尾才想起 gate。** `ep<N>/` 建立後，依 `slot_type` 複製 `tools/ep-deliverables.fri.template.json` 或 `tools/ep-deliverables.wed.template.json` 為固定檔名 `ep<N>/deliverables.json`，同步填 `episode`／`slot`／各角色路徑。若集型偏離正常奇偶節奏，manifest 另填 `exception.reason`／`original_slot`／`replaces`／`counts_as_episode`／`next_normal_slot`；只改 `--slot` 或 manifest `slot` 不能降級另一集型的 gate。交付前仍須依 handoff-gate 貼 checker 實際輸出；manifest 只解決「檔名／角色／觸發點」，不取代語意、數據與視覺驗收。
 
-f. **EP46 起先鎖受眾與 Tone，再產內容。** 建目錄後跑 `node tools/check-audience-tone.mjs ep<N> --init-brief`；依 `audience-and-tone.md §11` 填完 `ep<N>/audience-brief.json`，`--phase brief` PASS 才能寫稿、出卡、挑短影音或派 reviewer。交付前另跑 `--phase handoff` 綁 current 公開稿與兩名 reviewer 收據；缺一律 BLOCK。
+f. **EP50 起先研究、再鎖受眾與 Tone。** 建目錄後先完成兩份互不抄答案的 `research-codex.md`、`research-claude.md`，再以 `editorial-debate.md` 各做一次 concede／refute，選定 `editorial-thesis.md`。只有主張選完後才跑 `node tools/check-audience-tone.mjs ep<N> --init-brief`；依 `audience-and-tone.md §11` 填完 `ep<N>/audience-brief.json`。錄前 `check-recording-ready.mjs` 只驗它是有效 object 且在 thesis 之後；會掃圖卡／shorts 的完整 audience checker 留到交付前，以 `--phase handoff` 綁 current 公開稿與兩名 reviewer 收據。EP46–49 的「開工先建 brief」只保留為歷史產物，不得沿用。
 
 ## 0.5 工具指令（2026-07-27 收斂 · **不要複製上一集的腳本**）
 
@@ -79,39 +79,39 @@ node tools/ep-deliverables.check-all.mjs $EP --slot wed   # 或 --slot fri
 
 ## 0. 開工前必讀（缺一不可，brief 裡要貼路徑）
 
-1. **受眾與 Tone**：`audience-and-tone.md`＋`voice-profile-奎叔.md`＋本集 `ep<N>/audience-brief.json`——quote entry state、主角、衝突、答案、payoff 與 checkpoint
-2. **上一集逐字稿全文**（`ep<N-1>/` 的逐字稿或 draft）——列出它已講過的主題與留下的鉤子
+1. **編輯研究**：`editorial-method.md`＋本集事前資料；Codex 與 Claude 先各自交獨立 memo，選完 `ep<N>/editorial-thesis.md` 才建 audience brief
+2. **上一集逐字稿全文**（`ep<N-1>/` 的逐字稿或 draft）——列出它已講過的主題、留下的鉤子與必須開獎的公開主張
 3. **上一個「同星期別」集的第二段**（做週五集→讀上個週五集；做週三集→讀上個週三集）——同型集的格式與預測要接力
 4. **上一個「同星期別」集的第一段 / 圖卡**（做週三集→讀 EP31 / EP33 這類週三族群榜；做週五集→讀上個週五預測 / 開獎）——格式和深度要接上
-5. `production-guideline.md` §週三大盤 gate ＋ `card-format-system.md` §2 每週節奏 ＋ 本檔 §1 集型
+5. 主張選完後才讀 `audience-and-tone.md`、`voice-profile-奎叔.md`與本集 `audience-brief.json`，把主張翻成聽眾能跟上的口播；圖卡再讀 `card-format-system.md`
 6. 本檔 §3 主題 Ledger——**前兩集講過的主題不得重講**，只能一句話開獎/更新
 
 ## 1. 集型（第二段格式鎖定）
 
 | 集 | 第一段 | 第二段（主軸） | 第三段 |
 |---|---|---|---|
-| **週三** | 大盤週報（情緒、不預測、鋪二段） | 10 檔追蹤股池深度追蹤 15-22min（guideline R1）／十檔對戰揭曉 | 持倉概況＋本週動作 3-4min |
-| **週五** | 大盤週報＋回收上集鉤子＋**下週行事曆前瞻**（產業大新聞/法說會/除權息/營收公告＋我們的看法觀點，2026-07-03 用戶新增） | **上週趨勢報告一一驗證（逐條開獎、誠實計分）＋ 下週趨勢報告**（EP32 2026-06-26 起固定） | 持倉概況＋本週動作 |
+| **週三** | 大盤週報｜市場劇本，預設 30–45 秒、硬上限 3 分鐘 | 追蹤清單對帳＋本集主張；只挑 2–3 個案例講深 | 無交易 ≤15 秒；只有買進 ≤60 秒；有賣出 3–4 分鐘 |
+| **週五** | 大盤週報｜市場劇本＋與主張相關的下週事件 | **上週公開主張逐條開獎＋下週可反駁預判** | 無交易 ≤15 秒；只有買進 ≤60 秒；有賣出 3–4 分鐘 |
 
-- **週三第一段鐵則（EP35 2026-07-08 補）**：本週族群榜要有 EP31 / EP33 那種細膩度。不能只有類股漲跌排行；必須講「哪些代表股噴上來 / 對應哪條線 / 為什麼 / 後續有沒有力道」，並補法人、櫃買與期貨證據。**順序要先代表股、再收斂族群**，禁止只寫「生技、金融、零組件」這種大類股答案。
+- **週三第一段鐵則**：全市場、法人、櫃買與期貨都可在 research 廣搜，但口播只留會改變本集主張的結構。沒有相關結構變化時只講一句市場答案＋驗證點；需要市場結構證成 thesis 時，才點 2–4 檔代表股與具體子產業角色，再收斂族群。禁止只寫「生技、金融、零組件」，也禁止把完整排行與每檔漲幅搬上嘴。
 - **族群榜是市場獨立段落，禁池子框架（2026-07-22 EP39 用戶抓三次後立）**：族群榜講全市場，**與十檔名單本來就無關**——禁止「不在我們池子裡」「名單外」這種以名單為座標的敘事（卡標題同罪）。名單歸 §2 池子段講。**也禁止對榜上族群預告「禮拜五再看它」**：週五榜單由籌碼掃描（scan_biaotai）產出，**入榜就提、不入不提**，口播不替某條線預留週五席位。
-- **週三第二段鐵則**：追蹤清單是追蹤名單，不是持股績效。不要算平均報酬，不要暗示每檔都有買。若時間不夠，挑 2-3 個代表案例講深，不要逐檔流水帳。**檔數現讀 `docs/podcast/tracking-universe.md`，本檔不寫死數字。**
+- **週三第二段鐵則**：追蹤清單是舊主張的問責池，不是持股績效，也不是每週新機會的母體。不算平均報酬、不暗示每檔都買；只更新本週必回收舊 call 的進度，不正式計分或結清，再挑 2–3 個案例服務本集主張。正式開獎與收案只在週五。新機會必須另做全市場與事件研究。**檔數現讀 `docs/podcast/tracking-universe.md`，本檔不寫死數字。**
 - **⛔ 禁設兩個開場交代段（2026-07-29 用戶定）**：第二段**不得**出現「這份名單是什麼」「對帳單這張卡先講它算到哪一天」這類**獨立段落**。用戶原話：「這個不用講，我覺得沒什麼意義」。理由：每週講一次同樣的定義，聽眾早就知道了，開頭放兩段自我說明會把最強的數字往後推。
-  - 但兩項揭露本身**仍是硬要求**（追蹤名單≠持股：`production-guideline` §10 檔追蹤清單不是持股績效；對帳單窗≠交易週子窗：PLAYBOOK §7.2）。作法＝**折進第一次引到數字的地方一句帶過**，講完不再重複。EP41 實作：「進名單之前先把兩件事講在數字前面，講完就不再重複。名單是追蹤名單，我沒有每一檔都買。還有，對帳單那張卡算到七月二十八號，今天這根黑棒沒進去。」
+  - 但兩項揭露本身**仍是硬要求**（追蹤名單≠持股：`production-guideline` §追蹤清單不是持股績效或新機會池；對帳單窗≠交易週子窗：PLAYBOOK §7.2）。作法＝**折進第一次引到數字的地方一句帶過**，講完不再重複。EP41 實作：「進名單之前先把兩件事講在數字前面，講完就不再重複。名單是追蹤名單，我沒有每一檔都買。還有，對帳單那張卡算到七月二十八號，今天這根黑棒沒進去。」
   - 第二段開頭改成**直接回答第一段丟出的問題**（EP41：「多出來的那兩個百分點，在這裡」）。
 - **週五「誰先表態」榜單鐵則（2026-07-21 v2 · 用戶拍板）**：榜單一律由 `tools/scan_biaotai.py` 產出（規則即代碼，v2 全規則在腳本 docstring：純訊號入榜不因已點名排除／埋伏vs已發動雙格／新·續N≤3·衰退標籤／退場四條含破月線硬退／同產業席次上限2）。**手動增刪任何一檔需在 rundown 寫書面理由並標「人工覆寫」**；brief 必附 `ep<N>/biaotai-scan.json` 路徑。歷史榜自動記 `tools/biaotai-history.json`，續週標籤不靠記憶。起源：EP38 排除台塑化被粉絲抱怨→三方合議（trio-review.md）。
 - 週五驗證段鐵則：**上個週五講的每一條 call 都要開獎**，命中講、失準更要講（失準的教學價值最高）。禁止只挑命中的講。
-- **第一段一律「累計／總結口徑」，禁逐日唸每天**（用戶多次糾正：2026-07-03、**2026-07-10 EP36 又犯**）：**法人金額、漲跌家數、指數漲跌點數，第一段都只講本週累計或整體結論，不准一天一天報**——
+- **第一段一律「累計／總結口徑」，禁逐日唸每天**（用戶多次糾正：2026-07-03、**2026-07-10 EP36 又犯**）：口播最多三個必要數字；最新完整交易日即可，明說 as-of，不等當日 T86。若使用未滿一週的窗，只說完整日期範圍，不冒稱「本週」。**法人金額、漲跌家數、指數漲跌點數只講累計或整體結論，不准一天一天報**——
   - 法人金額＝「上集收盤→本集收盤」或本週累計變化（不逐日唸每天幾億）。
   - 漲跌家數＝總結句「四天有三天下跌家數過半、廣度偏空、沒有轉正」＋最多點名一天當代表（如指數紅但家數跌的背離日），**禁一天一天報幾漲幾跌**。
   - 指數點數＝週漲跌 %，單一崩盤日可提一次當定調，**不逐日**。
   - 日別明細只允許出現在第二段、且是開獎需要趨勢證據時（例：作帳縮手 21萬→10萬→1.2萬張）。
   - **細講每天＝沒重點、聽眾無感，是重犯錯。寫稿與派 GLM 前，第一段的來源（rundown §1）本身就要寫成累計/總結，別列日別數字餵給寫手。**
-- **「本週」口徑鐵律**（2026-07-03 用戶罵過「本週怎麼會是 7/1-3」）：**本週＝完整交易週（上週五收盤 → 本週五收盤）**。T86 週籌碼掃描**必掃整週全部交易日**，價格週漲跌以上週五收盤為基準。子窗（「七月以來」「翻紅後三天」）可以用，但**必須明確標日期範圍，禁止標成「本週」**。教訓：EP34 曾用 7/1–7/3 三日冒充本週，漏掉 6/29–6/30 後「中小電子價格參差」「記憶體外資停賣」全是三日窗假象（週窗下中小電子全漲 3~10%、記憶體外資也在倒）——**窗選錯，結論就反**。
+- **「本週」口徑鐵律**（2026-07-03 立；2026-08-27 補週三邊界）：完整「本週」只指上週五收盤 → 本週五收盤。週三尚未走完整週，系列名可以保留「本週族群榜」，但卡面與口播必寫實際日期範圍，不能聲稱完整週；若要完整週 T86 掃描，放到週五 release 資料，不得要求週三錄音等待尚未發生的資料。任何子窗都必須明確標日期；窗選錯可能讓結論反轉。
 - **週五第一段行事曆前瞻**：企劃時必先研究下週 5 個交易日的（1）法說會（TWSE/TPEx openapi）（2）除權息大戶（權值除息扣指數點）（3）營收/財報公告日（4）國際大事（FOMC/CPI/大廠財報）。每個事件配「為什麼留意＋我們的觀點」一句，不是報流水帳。用專案能力（event-calendar/FinMind/TWSE openapi）拉真資料，禁止憑記憶編日期。
-- 下週趨勢的最終 call 是奎叔的判斷；企劃只給數據候選。
+- 下週趨勢的公開最終 call 由奎叔拍板；Codex 與 Claude 不得因此只給數據候選，必須先各自給出方向、具名標的、資金替代與失效條件，再供主持人裁定。
 
-> 🚦 **任何成品（口播稿／圖卡／對帳單／Notion）交付奎叔前必跑 [`handoff-gate.md`](./handoff-gate.md)**（2026-07-18 立）——本檔管「企劃階段讀對參考、不重講」，handoff-gate 管「交付前一次跑完所有散落檢查＋貼結果給奎叔」，兩者接力。
+> 🚦 **兩條交付線不可混用**：口播稿交奎叔錄音前跑 `node tools/check-recording-ready.mjs ep<N>`；它只機械驗四份研究／辯論／主張檔的存在與篇幅、檔案先後、audience object、稿件結構／lint，以及週五必要開獎資料，不證明語意洞察。圖卡、對帳單、逐字稿、Notion、shorts 與發布成品在宣稱「可交付／可發布」前才跑完整 [`handoff-gate.md`](./handoff-gate.md)。release gate 失敗不得倒灌成「不能錄」。
 
 ## 1.5 稿件結構 gate（2026-07-21 立 · 引 voice-profile §15/§15B 爆紅提取工法）
 
@@ -121,7 +121,7 @@ node tools/ep-deliverables.check-all.mjs $EP --slot wed   # 或 --slot fri
 - ☐ 第二段選題有沒有「身分轉變敘事」候選（市場正在重新認識它是誰）
 - ☐ 第三段：只買未賣一句帶過；有賣出才多描繪（理由→結果→規則）
 - ☐ 禁句掃描：「N 把尺」條列量詞（估值三把尺專名除外）／「拆成一張X地圖」說教收束／「一項一項X給你看」／破折號／開場辯護句
-- ☐ **上架文案的節目描述是鉤子不是摘要**（2026-07-29 用戶退過一次）：4-6 行、每個 bullet 給問題不給結論、數字只留鉤得住人的一兩個。全文 `voice-profile-奎叔.md §14.5`。逐條數字放檔尾「（內部）逐條數字備查」區塊，不上架。
+- ☐ **錄後 release 才做：上架文案的節目描述是鉤子不是摘要**（2026-07-29 用戶退過一次）：4-6 行、每個 bullet 給問題不給結論、數字只留鉤得住人的一兩個。全文 `voice-profile-奎叔.md §14.5`。逐條數字放檔尾「（內部）逐條數字備查」區塊，不上架；本項不得擋錄音稿。
 
 ## 1.6 「本週台股大事」四週 pilot preflight（2026-08-14 三方共識）
 
@@ -139,38 +139,39 @@ node tools/ep-deliverables.check-all.mjs $EP --slot wed   # 或 --slot fri
 ## 2. 企劃產出物
 
 - `ep<N>/rundown.md`：三段骨架＋驗證表＋數據附錄（數字全部標來源與 as-of）
-- `ep<N>/research-depth-audit-YYYY-MM-DD.md` 或同等段落：列出本集研究 PASS / PARTIAL / FAIL、Qwen / Codex 分工、哪些結論可講滿、哪些要收斂
+- `ep<N>/research-codex.md`＋`research-claude.md`：兩份互不抄答案的研究 memo，各自提出主張、具名資金替代與反證
+- `ep<N>/editorial-debate.md`＋`editorial-thesis.md`：一輪 concede／refute，以及最後選定的 5–10 句主張
 - 極端數據（如單日外資 ±500 億以上）標「上嘴前看盤軟體再對一眼」
 - 派工 brief 必含：本檔路徑、上一集逐字稿路徑、上個同型集逐字稿路徑
 
-## 2.1 週三大盤資料完成門檻
+## 2.1 週三背景研究 coverage 與口播選擇
 
-週三第一段完成前，rundown / research 內必須能回答：
+背景程式與 research 應盡量回答下列問題；它們用來避免漏市、漏上櫃或把單一股誤講成族群，不是要逐欄搬上嘴：
 
 | 問題 | 最低證據 |
 |---|---|
-| 大盤跌勢 / 漲勢原因是什麼 | 加權、櫃買、漲跌家數、外資現貨、外資期貨、匯率 |
+| 大盤跌勢 / 漲勢原因是什麼 | 從加權、櫃買、廣度、法人、期貨、匯率中挑真正有解釋力的證據 |
 | 本週為何是這些族群榜 | 代表股個股榜 + 類股漲跌 + 法人方向；先講股票名，再收斂族群 |
-| 後續怎麼判斷有沒有力道 | 每個族群至少一個驗證點；例如外資連買、投信延續、停止破低、類股週線翻正 |
+| 後續怎麼判斷有沒有力道 | 只替口播點名的主線留 1–2 個會推翻判斷的驗證點 |
 | 哪些不能講太滿 | 生技 / 內需 / 塑膠急彈這類若法人或成分股不一致，要標 PARTIAL |
 | 有沒有漏掉上櫃 | TWSE／TPEx 候選檔數 + 加權／櫃買同期漲跌 + 兩市場廣度 + 上櫃強弱代表股；不能只看 footer 有沒有寫 TPEx |
 
-**雙市場完成定義（2026-07-15 EP37 教訓）**：
+**雙市場完整性（供全市場最高級斷言與圖卡；2026-07-15 EP37 教訓）**：
 
 - rundown / research 必填 `twse_ordinary_count`、`tpex_ordinary_count` 或等價的明確檔數；任一為 0／PENDING，族群榜不得標「全市場」。
 - TPEx `dailyQuotes` raw rows 含 ETF／權證；必先篩四碼普通股，再判斷有效。EP37 曾把 10,064 筆 raw rows 當異常，實際可比價普通股 860 檔，導致中美晶／光頡／台半整批漏掉。
-- 若櫃買與加權差距 ≥1pp、上櫃上漲占比 >60% 或 <40%，或任一上櫃股進全市場流動性 Top／Bottom 10，`draft` 與族群榜圖卡都要點名上櫃代表；若沒有，狀態只能是 `FAIL`，不能 `PASS`。
+- 若櫃買與加權差距 ≥1pp、上櫃上漲占比 >60% 或 <40%，或任一上櫃股進全市場流動性 Top／Bottom 10，研究與族群榜圖卡必須反映上櫃；只有這個差異會改變本集 thesis 時才進 `draft`。
 - 圖卡 footer 寫 `TPEx` 不是完成證明。必須能從卡上代表股或 research 的量化排除理由，反查 TPEx 確實進過候選與判斷流程。
-- **領軍／最強／排行類斷言必以全市場掃描為底（2026-07-22 EP39 教訓）**：口播或圖卡出現「領軍」「最強」「這週就是 X」等最高級斷言時，資料底必須是**兩市四碼普通股全市場週漲幅掃描**（TWSE MI_INDEX＋TPEx dailyQuotes），不能只拿追蹤池／已知名單相對比較。不用「全市場」三個字≠豁免——聽眾聽到「領軍」預設就是全市場口徑。EP39 池內比出「兩個頭：載板＋組裝」，全市場補掃後多出第三個頭工業電腦（樺漢 +24.1% 全場第 2、整排 8 檔進 TOP 40）＝池外漏抓。掃描腳本樣板：`.tmp/ep39-overnight-dump/fullmarket-weekly-scan.mjs`。research 必附 TOP N 名冊＋族群歸類，供反查。
+- **領軍／最強／排行類斷言必以全市場掃描為底（2026-07-22 EP39 教訓）**：口播或圖卡出現最高級斷言時，資料底必須是兩市四碼普通股全市場掃描，不能只拿追蹤池或已知名單比較。完整名冊留在資料產物供反查；口播只點 2–4 檔具名代表股，不念 TOP N。
 
-EP35 的可複用標準：
+EP35 的可複用資料判讀提醒（只有與 thesis 有關才進口播）：
 
 - 指數紅但下跌家數多，要優先講，不要藏在註解。
 - 外資現貨賣超縮小，不等於外資回來；要看台指期淨空是否收斂。
 - 匯率不要單一畫線；要搭配外資現貨與期貨。
-- 「止血」至少看**四個止血條件**：匯率、外資現貨、外資期貨、市場內部。（原「四把尺」措辭依 voice-profile §8 尺量詞禁令改；EP35 ledger 歷史行保留原文）
-- Qwen 最終若判 `PARTIAL`，可以口播，但要把修正條件寫進 research；不能把 PARTIAL 包裝成 PASS。
-- 週三圖卡 / 口播必須互相校正：圖卡若沒有具體個股 bars，口播通常也會變空；先修圖卡資料結構，再寫稿。
+- 「止血」不固定塞四項；從匯率、外資現貨、期貨與市場內部挑真的能反駁當集判斷者。
+- 任一 reviewer 判 `PARTIAL` 時可以口播，但要把修正條件寫進 research；不能把 PARTIAL 包裝成 PASS。
+- 週三 research 必須先拿具體個股與子產業證據支撐主張；口播稿先依 research 完成，錄後圖卡再與已錄主張及相同來源交叉校正，不得要求先修卡才准寫稿。
 
 ## 2.2 數據考核鐵律（2026-07-10 用戶「所有數據都要嚴格考核過」· EP36 抓到 2 個真錯後立）
 
@@ -206,7 +207,7 @@ EP35 的可複用標準：
 
 > footer / 口徑這種「不遵守不會痛、遵守也沒人注意」的規則，沒有會擋人的 check 長期一定漂（Qwen hostile QA 結論）。
 
-- **`docs/self-media/podcast/tools/check-ep-return-basis.mjs`**（吃掃描輸出 JSON ＋ 該集所有卡 footer 字串）BLOCK 條件：① 缺任一 REQUIRED 欄（`published_return_pct`/`return_basis`/`return_status`/`source_trace`/`resolved_end`/`trading_days_used`）；② 有 corporate action 但 basis≠還原總報酬 或 `adjustment_method=none` 或 published==raw；③ **除息列公式重算抽驗**（單一純現金/含配股事件用 `((P1*(1+stock))+cash)/P0−1` 重算，差 >0.5pp → BLOCK，防「≠raw 但算錯」）；④ **price-jump sanity gate**：沒標 action 但 |週報酬|>35%（`--sanity-pct`）→ BLOCK 疑漏標減資/現增/分割；⑤ footer 出現的源不在任何 `source_trace`，或 FinMind 沒標角色降級；⑥ **候選/篩選源**（`--candidate-source`／`meta.candidate_source`）出現 FinMind 等不可靠源，**或全市場籌碼榜卡（footer 有 T86／TPEX insti／dailyTrade）根本沒宣告候選源**；⑦ `requested_end≠resolved_end` 卻沒標 as-of；⑧ **開獎完整性**（`--frozen-calls` ＋ `--cards`）：上集 frozen-call 族群沒在本集開獎卡逐一出現（漏族群，見 §2.2.4）。**check 不過 → 開獎/點名清單不得定案、不得錄。**
+- **`docs/self-media/podcast/tools/check-ep-return-basis.mjs`**（吃掃描輸出 JSON ＋ 該集所有卡 footer 字串）BLOCK 條件：① 缺任一 REQUIRED 欄（`published_return_pct`/`return_basis`/`return_status`/`source_trace`/`resolved_end`/`trading_days_used`）；② 有 corporate action 但 basis≠還原總報酬 或 `adjustment_method=none` 或 published==raw；③ **除息列公式重算抽驗**（單一純現金/含配股事件用 `((P1*(1+stock))+cash)/P0−1` 重算，差 >0.5pp → BLOCK，防「≠raw 但算錯」）；④ **price-jump sanity gate**：沒標 action 但 |週報酬|>35%（`--sanity-pct`）→ BLOCK 疑漏標減資/現增/分割；⑤ footer 出現的源不在任何 `source_trace`，或 FinMind 沒標角色降級；⑥ **候選/篩選源**（`--candidate-source`／`meta.candidate_source`）出現 FinMind 等不可靠源，**或全市場籌碼榜卡（footer 有 T86／TPEX insti／dailyTrade）根本沒宣告候選源**；⑦ `requested_end≠resolved_end` 卻沒標 as-of；⑧ **開獎完整性**（`--frozen-calls` ＋ `--cards`）：上集 frozen-call 族群沒在本集開獎卡逐一出現（漏族群，見 §2.2.4）。進入口播的報酬與週五正式判定，其價格／還原口徑必須在錄前通過；**只因卡片尚未生成、footer 或 candidate source 未齊而失敗，阻止的是卡片與發布，不得倒灌成錄音 blocker。**
 - **fidelity 反向驗**：每週用 TWSE `TWT48U`（除權息股清單，`--twt48u`）反查這些股**必 `corporate_action_flag=true`＋`return_basis=total_return_adjusted`＋`published≠raw`**（只驗 ≠raw 會被漏標 flag=false 穿透）；減資/現增/分割用 `--capital-events`（TWSE `TWT38U` 減資 等）反查這些股 `corporate_action_flag=true` 或 `blocked`，不得 `raw_no_action` 穿透。（代碼清單 parser **fail-closed**：官方 JSON 大寫欄位 `Code`/`SecuritiesCode` 等解析得出才反查，解析不出代碼即 BLOCK，不靜默略過——否則欄位名不合會讓 fidelity 假性通過。）
 - 掃描輸出 schema 硬欄位：`published_return_pct`／`return_basis`／`corporate_action_types`／`return_status`／`source_trace[]`／`requested_end`／`resolved_end`／`trading_days_used`；法人單位明名 **`foreign_lots`／`trust_lots`**（÷1000 由股轉張，保留 raw shares 於 source_trace）；所有跨期 %都帶 `basis`。跨集比較前先確認兩集窗長相同（休市會讓「本週」4 天 vs 5 天不可直接比）。
 
@@ -308,6 +309,10 @@ EP35 的可複用標準：
 | EP43 | 8/5(三) | **訪談集（來賓 Brian·大四生·做隔日沖）**——`slot_type=wed` 但大盤週報暫停（[00:25]「大盤週報這邊呢，我今天會稍微做暫停」），改成幾個關鍵指標＋專訪。開場：昇達科／南電的持倉看板價量分析截圖、隔日沖判別法（量縮鎖停·隔天開盤前 1-5 分鐘看有沒有漲 5 趴到 3 趴，沒有就出手）·指標：美債 30 年期 5.2→5.16（門檻講 5.1）／布蘭特原油 80／美伊戰爭「暫時停擺不等於停戰」／重申 6-9 月是台股回檔期·持倉：自美債殖利率那集起陸續減碼，不偏多也不偏空，保留現金部位·**來賓 Brian**：上半年做被動元件（先漲國巨→股本大難鎖→轉二三線華新科／信昌電）、現股鎖不住怕處置改用期貨、翻最扯快 20 倍、回檔吐錢後仍剩 10-15 倍、只做最強龍頭不做落後補漲（二三線跟跌不跟漲、期望值難看）、隔日沖勝率與期望值在他策略裡最漂亮·下半年看法：保守＝半導體設備（艾斯摩爾／LRCX／台積電）、激進＝光（華星光／聯亞／環宇這波殺盤沒破底、聯亞連四根漲停）＋PCB 下半年漲價循環·預告週五暫停改週六錄（線下見面會在台北）·⚠ **逐字稿走三方核對**（Codex 無 prompt 全稿重轉錄＋14 個爭議短窗隔離解碼／Qwen 敵意審查＋26 窗二轉／Claude 語意通讀＋跨集查證）：`asr-fixes.json` 的 ep43 區 77 條，其中 **16 處三方都解不出、由奎叔本人聽辨裁定**；來賓名字被同集稍早的「布蘭特原油」帶偏寫成布蘭特，已正名 Brian·⚠ **績效數字**：來賓朋友「10 萬→5000 萬」四趟解碼一致（EP42 講的是 2000 萬，以本集為準），**未經帳務查證，不得當已驗事實引用**·⚠ **同一輪翻出 global 修正表三條錯 mapping**（維星→緯創應為微星／音樂達→日月光應為英業達／簡達→輝達應為簡大），已回頭修 ep42、ep39、ep33 的成稿與 Notion·⚠ **gate 缺口**：`draft.md`／`title-and-description.md` 未產（訪談集無口播稿）、`shorts.json` 未挑段、原始證據備份 44 份未備份 → `check-all --slot wed` 目前 18/23 |
 | EP44 | 8/8(六) | 週五型改期集（台北線下見面會後週六錄）·大盤反彈非反轉·投信帶頭、外資 903 億集中單日·EP42 八檔正式開獎 3 中 5 失準·記憶體跌深反彈與價格位置判讀·下週族群風向四張圖已由奎叔確認以目前 PNG 為已發布最終版·三支短影音定案 55／66／27 秒，情緒段導流持倉看板 |
 | EP45 | 8/12(三) | 三日反彈（加權 +2.92%／櫃買 +4.64%，現貨買盤延續但期貨淨空只縮 1,278 口、台幣仍在 32 以上、量價未同步放大）·九檔追蹤清單七月營收全數年增但股價五漲四跌，載板與先進封裝強、伺服器 ODM 分化·三集瑞-KY／臺慶科 TLVR 供電白話與財報估值門檻，送測不等於認證、認證不等於訂單·補回群聯認購權證持倉與流動性揭露·收尾預告星期五見 |
+| EP46 | 8/14(五) | 目標價不是一個答案（國巨降評但仍高於現價一倍／台積電目標價差距來自 EPS×本益比）·研究部觀點與基金部部位可能不同調·營收轉弱時宏捷科下車、英業達換倉·外資集中買權值、投信承接上櫃的分裂盤·群聯現金部位更新 |
+| EP47 | 8/19(三) | 美債殖利率與油價同升推高折現率·道瓊小跌但費半重挫，非全面恐慌而是高估值先被請出場·記憶體最弱、航運最強的同一變數因果鏈·同股週報酬差異源自基準與窗口口徑，禁止混尺 |
+| EP48 | 8/21(五) | 成交值一週掉三分之一但指數收紅，量縮紅不當轉強·外銷訂單創高但加權／櫃買走弱，基本面與資金面分歧·FOMC 紀要仍保留緊縮風險，降息不得當前提·ADI 資料中心成長對照輝達財報 checkpoint·外資買超 283 億仍不直接判翻多 |
+| EP49 | 8/26(三) | 週一全面跌、週二指數先回、週三個股與量能擴散·官方產業分類不能代替產品鏈（世紀／光鼎／沛爾／光環／大甲／視陽／鼎元逐檔拆）·光收發走強但高速線材與板件仍弱，不得偷換成銅轉光·競國「營收回來、獲利未同步」轉機論，Q3 營業利益跨零與現金流才是驗收點·九檔不是伺服器接棒，而是載板回撤製造價差·actual 揭露買／加碼金居、博智，觀察競國、景碩；舊稿「零交易」作廢 |
 
 ## 4. 違規案例（為什麼會漂，引以為戒）
 
@@ -318,25 +323,25 @@ EP35 的可複用標準：
 
 ---
 
-## 4. 週五型集 SOP（2026-07-26 立 · EP40 母體四輪爭議＋MA20 bug 後三方合議）
+## 4. 週五型集 SOP（2026-07-26 立；2026-08-27 分離錄音與發布）
 
 > 起源：EP40 開獎母體被用戶連抓四輪、卡面防衛文案立規則隔天復發、MA20 未還原除息誤殺埋伏股。retro 見 `.tmp/ep40-role-boundary/reviews.md` R22–R23。
 > **每步的「完成」定義＝gate 輸出 PASS 且我讀了輸出確認，不是「我做了這個動作」。**
 
-| # | 步驟 | Gate | Fail 處置 |
-|---|---|---|---|
-| 0 | 集數／集型驗算（§-1 四項） | 四項全過 | 停，先補正 Ledger |
-| 1 | **定義鎖定**（開工第一件事） | `node tools/check-definition-lock.mjs ep<N>` PASS | BLOCK → 三方對齊定義後重填，**不准先動手再說** |
-| 2 | 讀上集 snapshot 取母體 | `ep<N-2>/published-calls.json` 的 `calls[]` | 缺檔 → 回上集重跑 freeze |
-| 3 | 開獎判定（逐檔對 contract profile） | `check-scoring-population.mjs` PASS（含反向集合驗） | BLOCK → 修到 PASS 才准出開獎卡 |
-| 4 | 出下週預測卡（scan → pre-flight → 人工裁決） | 卡③ v2 禁詞 gate PASS；卡④ 與 snapshot 集合相等 | 禁詞命中 → 清；集合不等 → 對齊 |
-| 5 | 凍結 issuance snapshot | `freeze-published-calls.mjs` ＋ `verify-published-calls.mjs` PASS | hash 不符 → 重 freeze |
-| 6 | 契約補齊（每檔都要事前判定尺） | `check-forecast-contracts.mjs` exact equality | 缺檔 → 補契約 |
-| 7 | **文字收尾驗證** | 改字後 `grep -c "舊字串"` = 0；`lint-deliverable.mjs` PASS；`shot.mjs` 重出 | 殘留 → 重做（**不准拿行數差當驗證**） |
-| 8 | 總 gate | `node tools/ep-deliverables.check-all.mjs ep<N> --slot fri` **7/7 全過** | 任一關 FAIL → 修到全綠 |
-| 9 | 發佈蓋章 | 卡貼上 IG 後 `mark-published.mjs ep<N> --url <網址>` | 未蓋章＝append-only 保護未啟動 |
-| 10 | 回收改稿回饋 | 用戶每改一處 `voice-feedback.mjs --add ...` | 未回收＝下集同型重犯 |
-| 11 | Ledger append | §3 補一行 | 未完成不得交接下一集 |
+| 階段 | # | 步驟 | Gate | Fail 處置 |
+|---|---:|---|---|---|
+| 錄前 | 0 | 集數／集型驗算（§-1 四項） | 四項全過 | 停，先補正 Ledger |
+| 錄前 | 1 | 定義鎖定、讀 `ep<N-2>/published-calls.json` 與原始 contract | `check-definition-lock.mjs` PASS，母體完整 | BLOCK → 對齊定義與母體，不准略過失準標的 |
+| 錄前 | 2 | 收盤後只補正式開獎必要的期末價格／OHLC，逐檔計算 verdict | `compute-verdicts --verify`＋`check-scoring-population.mjs` PASS | BLOCK → 修正開獎口徑；**不等 T86、卡片或完整排行榜** |
+| 錄前 | 3 | `research-codex.md`＋`research-claude.md` → `editorial-debate.md` → `editorial-thesis.md` | `check-recording-ready.mjs` 驗順序與缺件 | 任一模型沒提出主張、資金替代與反證 → 不准用單方流水帳代替 |
+| 錄前 | 4 | thesis 後才建 audience brief、rundown、draft | audience brief＋draft lint PASS | 修口播稿；不得回頭用 brief 預選研究答案 |
+| 錄前 | 5 | 錄音 | `check-recording-ready.mjs ep<N>` READY | 只修錄音 critical path；release 紅燈留在 release lane |
+| 錄後 | 6 | 綁定音檔、校正逐字稿、補標題敘述；依已錄主張出開獎卡與下週預測卡 | 音檔 binding、文案 lint、卡片資料／視覺 gate | 錄後成品不過只擋發布，不得宣稱錄音未完成 |
+| 錄後 | 7 | 凍結 issuance snapshot，補齊每檔事前契約 | `freeze-published-calls`＋`verify-published-calls`＋`check-forecast-contracts` | 缺檔 → 補齊後才可發布預測卡 |
+| 錄後 | 8 | 文字、卡面、shorts 與完整交付總驗證 | `lint-deliverable`＋`ep-deliverables.check-all --slot fri` | 任一關 FAIL → 修到全綠才交付／發布 |
+| 發布後 | 9 | 發布蓋章、回收改稿回饋、Ledger append | `mark-published`＋receipt＋Ledger | 未完成不得冒充已發布，也不得交接下一集 |
+
+錄前只有兩類資料必須等：上一輪公開主張的正式母體／判定尺，以及觀察窗結束後的期末價格或必要 OHLC。T86、完整族群榜、卡片、freeze、contracts、shorts、逐字稿與 final handoff 都不是錄音前置。
 
 ### 4.1 寫稿前 checklist（三分鐘跑完 · 14 項）
 
@@ -353,11 +358,13 @@ EP35 的可複用標準：
 - ☐ 段首命題句、數字後接 verdict（§15 STR-02／03）
 - ☐ 誠實用內容呈現，不用宣告（§13.5F）
 
-**交稿前**
+**錄音稿交付前**
 - ☐ `node tools/lint-deliverable.mjs ep<N>/draft.md` PASS
 - ☐ 免責只出現一次（收尾）
-- ☐ 卡面數字與稿件數字交叉對（strip 計分數、SIGNALS／EXITS 檔數）
 - ☐ 改過的字串 `grep -c` 確認舊版歸零
+
+**錄後 release 交付前**
+- ☐ 卡面數字與稿件／錄音主張交叉對（strip 計分數、SIGNALS／EXITS 檔數）
 - ☐ 卡改完重跑 `shot.mjs` 並**用眼睛看圖**
 
 ### 4.2 已知 gate 覆蓋率（誠實標示，別假裝規則都有牙齒）

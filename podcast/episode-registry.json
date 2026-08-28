@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "active_episode": "ep49",
+  "active_episode": "ep50",
   "episodes": {
     "ep39": {
       "episode": 39,
@@ -119,6 +119,15 @@
       "weekday": "wed",
       "slot_type": "wed",
       "previous_published_episode": "ep48",
+      "status": "published",
+      "exception": null
+    },
+    "ep50": {
+      "episode": 50,
+      "air_date": "2026-08-28",
+      "weekday": "fri",
+      "slot_type": "fri",
+      "previous_published_episode": "ep49",
       "status": "in_production",
       "exception": null
     }

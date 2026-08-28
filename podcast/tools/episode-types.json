@@ -9,28 +9,25 @@
           "n": 1,
           "role_id": "market_weekly",
           "heading_lint_any_of": ["大盤週報"],
-          "note": "大盤週報（約 6 分鐘）"
+          "note": "大盤週報｜市場劇本（預設 30–45 秒，硬上限 3 分鐘）"
         },
         {
           "n": 2,
           "role_id": "tracking_deep_dive",
-          "heading_lint_any_of": ["追蹤名單"],
-          "note": "追蹤名單深度追蹤＋專題（約 20 分鐘）"
+          "heading_lint_any_of": ["追蹤名單", "追蹤清單"],
+          "note": "追蹤清單中場問責＋本集可反駁主張（12–18 分鐘，硬上限 20 分鐘）"
         },
         {
           "n": 3,
           "role_id": "holdings",
           "heading_lint_any_of": ["持倉"],
-          "note": "持倉概況＋本週動作（約 4 分鐘）"
+          "note": "持倉動作（無交易 ≤15 秒；只有買進 ≤60 秒；有賣出 3–4 分鐘）"
         }
       ],
-      "allowed_work_kinds": ["midweek_update", "market_weekly", "holdings_update"],
-      "prohibited_work_kinds": ["formal_reveal"],
       "required_artifact_roles": ["draft", "title_and_description", "research", "rundown", "weekly_scorecard", "sector_board", "market_pack"],
       "prohibited_artifact_roles": ["scoring_population", "verdict_set", "friday_carousel"],
-      "required_check_ids": ["deliverables", "roster_coverage", "draft_lint", "title_lint", "return_basis", "predicate_parity", "market_pack", "holdings_signoff", "tracking_universe", "raw_backup", "sector_board", "card_qa", "card_source_alignment", "visual_signoff", "card_process", "recording_binding"],
       "producer_artifacts": [
-        { "id": "recordingMarketPack", "lane": "recording", "canonical_files": ["recording-market-pack.json"] },
+        { "id": "recordingMarketPack", "lane": "release", "canonical_files": ["recording-market-pack.json"] },
         { "id": "marketPack", "lane": "release", "canonical_files": ["market-pack.json"] },
         { "id": "sectorBoard", "lane": "release", "canonical_files": ["sector-board.json"] },
         { "id": "weeklyScorecard", "lane": "release", "canonical_files": ["weekly-scorecard-*-data.json", "EP{episode}-每週對帳單-*.html", "EP{episode}-每週對帳單-*.jpg"] }
@@ -41,8 +38,10 @@
         "research": "research.md",
         "rundown": "rundown.md",
         "weekly_scorecard": "EP{episode}-每週對帳單-{air_date}.jpg",
-        "sector_board": "EP{episode}-本週族群榜-{air_date}.jpg"
-      }
+        "sector_board": "EP{episode}-本週族群榜-{air_date}.jpg",
+        "market_pack": "market-pack.json"
+      },
+      "dynamic_manifest_artifacts": {}
     },
     "fri": {
       "id": "fri",
@@ -52,28 +51,25 @@
           "n": 1,
           "role_id": "market_weekly",
           "heading_lint_any_of": ["大盤週報"],
-          "note": "大盤週報＋下週行事曆（約 4-5 分鐘）"
+          "note": "大盤週報｜市場劇本＋必要行事曆（預設 30–45 秒，硬上限 3 分鐘）"
         },
         {
           "n": 2,
           "role_id": "reveal_and_outlook",
           "heading_lint_any_of": ["開獎"],
-          "note": "上週開獎＋下週趨勢（約 15-17 分鐘）"
+          "note": "上週開獎＋下週可反駁預判（12–18 分鐘，硬上限 20 分鐘）"
         },
         {
           "n": 3,
           "role_id": "holdings",
           "heading_lint_any_of": ["持倉"],
-          "note": "持倉（約 6-7 分鐘）"
+          "note": "持倉動作（無交易 ≤15 秒；只有買進 ≤60 秒；有賣出 3–4 分鐘）"
         }
       ],
-      "allowed_work_kinds": ["market_weekly", "formal_reveal", "new_outlook", "holdings_update"],
-      "prohibited_work_kinds": ["midweek_update"],
-      "required_artifact_roles": ["draft", "title_and_description", "research", "rundown", "biaotai_scan", "frozen_calls", "friday_carousel", "market_pack"],
+      "required_artifact_roles": ["draft", "title_and_description", "research", "rundown", "biaotai_scan", "frozen_calls", "friday_carousel", "market_pack", "weekly_taiwan_watch", "weekly_event_review"],
       "prohibited_artifact_roles": ["weekly_scorecard", "sector_board"],
-      "required_check_ids": ["definition_lock", "deliverables", "scoring_population", "issuance_snapshot", "forecast_contracts", "roster_coverage", "ma20_coverage", "draft_lint", "title_lint", "predicate_parity", "market_pack", "holdings_signoff", "raw_backup", "card_qa", "card_source_alignment", "verdict_parity", "shorts", "visual_signoff", "card_process", "recording_binding"],
       "producer_artifacts": [
-        { "id": "recordingMarketPack", "lane": "recording", "canonical_files": ["recording-market-pack.json"] },
+        { "id": "recordingMarketPack", "lane": "release", "canonical_files": ["recording-market-pack.json"] },
         { "id": "revealScan", "lane": "recording", "canonical_files": ["reveal-scan-contract.json"] },
         { "id": "revealDaily", "lane": "recording", "canonical_files": ["reveal-daily.json"] },
         { "id": "verdicts", "lane": "recording", "canonical_files": ["verdicts.computed.json"] },
@@ -100,7 +96,12 @@
           "reveal": "下週族群風向/EP{episode}-下週族群風向-02-上週開獎.png",
           "matrix": "下週族群風向/EP{episode}-下週族群風向-03-籌碼矩陣.png",
           "ranking": "下週族群風向/EP{episode}-下週族群風向-04-排行.png"
-        }
+        },
+        "market_pack": "market-pack.json"
+      },
+      "dynamic_manifest_artifacts": {
+        "weekly_taiwan_watch": { "since_episode": 46 },
+        "weekly_event_review": { "since_episode": 48 }
       }
     }
   }

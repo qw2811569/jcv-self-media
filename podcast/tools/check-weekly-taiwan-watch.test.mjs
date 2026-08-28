@@ -23,6 +23,7 @@ after(() => rmSync(scratch, { recursive: true, force: true }))
 function caseRoot(name, episode = 'ep46', { modernManifest = true } = {}) {
   const root = path.join(scratch, name)
   cpSync(path.join(podcastDir, episode), path.join(root, episode), { recursive: true })
+  cpSync(path.join(podcastDir, 'tools', 'episode-types.json'), path.join(root, 'tools', 'episode-types.json'))
   const seriesDir = path.join(root, episode, '每週台股大小事')
   if (modernManifest) {
     mutateJson(path.join(root, episode, 'deliverables.json'), (manifest) => {
@@ -141,11 +142,28 @@ test('episode 內容不能整套搬進錯誤的 episode 目錄', () => {
 
 test('舊集或 wed 沒宣告 role 時明確 N/A', () => {
   const root = path.join(scratch, 'not-applicable')
+  cpSync(path.join(podcastDir, 'tools', 'episode-types.json'), path.join(root, 'tools', 'episode-types.json'))
   const old = run(root, 'ep45', 'fri')
   const wed = run(root, 'ep47', 'wed')
   assert.equal(old.applicable, false)
   assert.equal(wed.applicable, false)
   assert.match(old.lines[0], /不適用/)
+})
+
+test('dynamic planned placeholder 錄前合法、final release 必須 BLOCK', () => {
+  const root = caseRoot('planned-placeholder')
+  mutateJson(path.join(root, 'ep46', 'deliverables.json'), (manifest) => {
+    manifest.artifacts.weekly_taiwan_watch = {
+      status: 'planned',
+      scope_id: 'weekly_taiwan_watch',
+      since_episode: 46,
+    }
+  })
+
+  const recording = run(root, 'ep46', 'fri', okLint, false)
+  assert.deepEqual(recording.errors, [])
+  assert.match(recording.lines.join('\n'), /planned.*錄前合法/u)
+  assert.match(run(root).errors.join('\n'), /planned.*final release/u)
 })
 
 test('wed 主動宣告壞 role 仍必須驗', () => {

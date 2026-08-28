@@ -7,14 +7,16 @@
 
 ## AI 讀檔優先序（避免讀錯規範）
 
-> 🚦 **所有交付物（口播稿／圖卡／對帳單／Notion）在說「好了」之前，必跑 [`handoff-gate.md`](./handoff-gate.md) 並把填好的表貼給奎叔**（2026-07-18 立 · 「每一步都要我告訴你哪邊不對，不是都有規範了？」）。gate 把散落檢查收成一關，奎叔看到的是「通過證據」不是等他抓錯的成品。
+> 🚦 **錄音與發布分兩條完成線**：口播稿說「可錄」前跑 `check-recording-ready.mjs`；圖卡、對帳單、Notion 最終頁面、逐字稿與發布成品說「可交付」前才跑 [`handoff-gate.md`](./handoff-gate.md)。release 紅燈不得倒灌成錄音 blocker。總覽見 [`episode-workflow.md`](./episode-workflow.md)。
 
-1. 任何公開內容先讀 [`audience-and-tone.md`](./audience-and-tone.md)，選定 entry state、主角、衝突與下一個驗證點。
-2. 做新 EP 企劃：先進 [`EPISODE-PLAYBOOK.md`](./EPISODE-PLAYBOOK.md)，EP46 起建立並通過 `ep<N>/audience-brief.json`，再依 [`ep-planning-checklist.md`](./ep-planning-checklist.md) 讀上集與上個同星期別集。
-3. 寫逐字稿 / podcast copy：讀 [`production-guideline.md`](./production-guideline.md) + [`voice-profile-奎叔.md`](./voice-profile-奎叔.md)。
-4. 做 IG 圖卡：讀 [`card-format-system.md`](./card-format-system.md)，再看同系列最近兩張成品。
-5. 做短影音：讀 [`short-video-tagging.md`](./short-video-tagging.md)。
-6. 需要追蹤股池 / cron / signal_score 才回到 `docs/podcast/` 的 ENGINE spec。
+1. 做完整單集先看 [`episode-workflow.md`](./episode-workflow.md)，確認共同流程、週三／週五差異與真正需要等收盤的項目。
+2. 新 EP 的選題與研究讀 [`editorial-method.md`](./editorial-method.md)；先獨立研究、選主張，不用 audience form 預先限定答案。
+3. 主張選完後，公開內容才讀 [`audience-and-tone.md`](./audience-and-tone.md)，建 `ep<N>/audience-brief.json`，處理 entry state、主角、衝突與下一個驗證點。
+4. 執行完整單集再讀 [`EPISODE-PLAYBOOK.md`](./EPISODE-PLAYBOOK.md) 與 [`ep-planning-checklist.md`](./ep-planning-checklist.md)，對帳上集與上個同型集。
+5. 寫逐字稿 / podcast copy：讀 [`production-guideline.md`](./production-guideline.md) + [`voice-profile-奎叔.md`](./voice-profile-奎叔.md)。
+6. 做 IG 圖卡：讀 [`card-format-system.md`](./card-format-system.md)，再看同系列最近兩張成品。
+7. 做短影音：讀 [`short-video-tagging.md`](./short-video-tagging.md)。
+8. 需要追蹤股池 / cron / signal_score 才回到 `docs/podcast/` 的 ENGINE spec。
 
 日常只需兩句：「現在開始做 Podcast」走錄前 lane，做到可直接錄音；「錄完了，該收尾」走錄後 lane，做到可簽核發佈。空格與標點不影響，使用者不用補 EP、星期別或模型名稱；完整邊界見 [`EPISODE-PLAYBOOK.md §1`](./EPISODE-PLAYBOOK.md#1-觸發詞)。
 
@@ -32,6 +34,8 @@
 
 | 文件 | 管什麼 | 觸發 |
 |---|---|---|
+| [`episode-workflow.md`](./episode-workflow.md)（local-only · 2026-08-27 立） | **單集總流程 canonical**：共同 critical path、真正收盤等待、週三／週五分流、錄前／錄後完成線 | 開任何新 EP、判斷何時可錄或何時可 final handoff |
+| [`editorial-method.md`](./editorial-method.md)（local-only · 2026-08-27 立） | **節目價值與研究 canonical**：獨立研究、上下游傳導、同層比較、資金替代、可反駁預判、第一段市場劇本 | 新 EP 選題、研究、寫稿前的編輯收旂 |
 | [`audience-and-tone.md`](./audience-and-tone.md)（local-only · 2026-08-14 立） | **受眾與內容適配 canonical**：證據等級、新客／熟客 entry state、內容任務、Tone & Manner、生成 gate、量測假說；EP46 起以 `audience-brief.json`＋`audience-tone-signoff.json` 綁到每集 | 任何公開文案、圖卡、Podcast 或短影音開工前 |
 | [`production-guideline.md`](./production-guideline.md)（local-only · 2026-07-04 搬入） | **節目逐字稿/音檔**製作規範：固定三段（①大盤週報 ②追蹤池深度 ③持倉動作；檔數現讀 `tracking-universe.md`）、tone、工作流、去 AI 規則 | 說「做最新一集 podcast / 寫本週 podcast」 |
 | [`tracking-universe.md`](../../podcast/tracking-universe.md) | **唯一權威追蹤池**（label/估值法/status/下車訊號；**檔數現讀該檔，不在任何規範寫死**）。cron/dashboard/對帳單圖卡全讀此檔。**改動須 PR** | 增減追蹤股、做對帳單 |

@@ -162,10 +162,8 @@ function exactCodeSet(actual, expected, label) {
 function validateLock(lock, { requirePrice = true } = {}) {
   if (!lock || typeof lock !== 'object' || Array.isArray(lock)) fail('definition-lock root 必須是 object')
   const codes = lock.scoring_population?.codes?.map(String)
-  if (!Array.isArray(codes) || codes.length === 0 || (requirePrice && codes.length !== 8)) {
-    fail(requirePrice
-      ? 'definition-lock.scoring_population.codes 必須恰有八檔'
-      : 'definition-lock.scoring_population.codes 必須是非空陣列')
+  if (!Array.isArray(codes) || codes.length === 0) {
+    fail('definition-lock.scoring_population.codes 必須是非空陣列')
   }
   if (new Set(codes).size !== codes.length || codes.some((code) => !STOCK_ID.test(code))) {
     fail('definition-lock.scoring_population.codes 必須是不重複四碼股票代號')
@@ -1633,8 +1631,8 @@ export function checkStoredRevealScan({
   const lock = JSON.parse(fs.readFileSync(lockPath, 'utf8'))
   const doc = JSON.parse(fs.readFileSync(contractPath, 'utf8'))
   validateEpisodeBinding(lock, episodeArg)
-  // v2 歷史集沒有 price_window，且母體曾合法為 7／11 檔；不得用 EP48 的
-  // v3 八檔契約倒打歷史 resume。歷史檔只重驗其既有相容 seam（母體 exact +
+  // v2 歷史集沒有 price_window；不得用 EP48 起的 typed-window 契約倒打歷史
+  // resume。歷史檔只重驗其既有相容 seam（母體 exact +
   // scoring windows 一致）。v3 適用性綁定集號與 contract，不能由「欄位有沒有」
   // 決定；否則攻擊者刪 price_window 就能把整條 raw replay 降級成 legacy shape check。
   const isV3 = Number(episodeArg.slice(2)) >= 48

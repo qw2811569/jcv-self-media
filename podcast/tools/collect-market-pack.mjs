@@ -20,6 +20,9 @@
 //   node tools/collect-market-pack.mjs --episode ep42 --week 2026-07-20   # 自動展開該週交易日
 //   node tools/collect-market-pack.mjs --episode ep42 --week 2026-07-20 --recording
 //     # 價格已收盤但最新 T86 未發布時，寫 recording-market-pack.draft.json，法人層停在前一完整日
+//   node tools/collect-market-pack.mjs --episode ep42 --week 2026-07-20 --recording \
+//     --recording-institutional-fallback-date 2026-07-22
+//     # 錄音優先：指定日只抓價格／廣度，不請求尚未定稿的 T86／TPEx 法人端點
 //   加 --out <dir> 指定輸出（預設 ep<N>/）
 import path from 'node:path'
 import { podcastDir, fetchOfficial, freezeRaw, colIndex, num, rocToIso, ymd } from './lib/market-fetch.mjs'
@@ -66,6 +69,26 @@ else {
 const outDir = arg('--out', path.join(podcastDir, `ep${episode}`))
 const provisional = process.argv.includes('--provisional')
 const recording = process.argv.includes('--recording')
+const recordingInstitutionalFallbackDate = arg('--recording-institutional-fallback-date')
+if (recordingInstitutionalFallbackDate !== null) {
+  if (!recording) {
+    console.error('--recording-institutional-fallback-date 只能與 --recording 併用；full release pack 不得放寬法人資料')
+    process.exit(2)
+  }
+  if (!/^\d{4}-\d{2}-\d{2}$/u.test(recordingInstitutionalFallbackDate)) {
+    console.error('--recording-institutional-fallback-date 必須是 YYYY-MM-DD')
+    process.exit(2)
+  }
+  const parsed = new Date(`${recordingInstitutionalFallbackDate}T00:00:00Z`)
+  if (Number.isNaN(parsed.getTime()) || parsed.toISOString().slice(0, 10) !== recordingInstitutionalFallbackDate) {
+    console.error(`--recording-institutional-fallback-date 不是有效日期：${recordingInstitutionalFallbackDate}`)
+    process.exit(2)
+  }
+  if (!candidateDates.includes(recordingInstitutionalFallbackDate)) {
+    console.error(`--recording-institutional-fallback-date ${recordingInstitutionalFallbackDate} 不在本次請求日期內`)
+    process.exit(2)
+  }
+}
 
 // 盤後才算 final：13:30 收盤，官方全表約 14:30 後才齊。
 // R31 §B3 定案：provisional 不進 canonical，final 蓋過先跑的。
@@ -324,17 +347,31 @@ async function collectTwse(iso) {
     throw new Error(`${iso} TWSE MI_INDEX ${close} 與 FMTQIK ${fmtClose} 不一致`)
   }
 
-  // 法人三腿
-  const { json: bfi, raw_sha256: bfiRawSha256 } = await fetchSessionOfficial(
-    `https://www.twse.com.tw/rwd/zh/fund/BFI82U?dayDate=${ymd(iso)}&type=day&response=json`,
-    `bfi_${ymd(iso)}`,
-    iso,
-  )
-  const { json: t86, raw_sha256: t86RawSha256 } = await fetchSessionOfficial(
-    `https://www.twse.com.tw/rwd/zh/fund/T86?date=${ymd(iso)}&selectType=ALLBUT0999&response=json`,
-    `t86_${ymd(iso)}`,
-    iso,
-  )
+  // 法人三腿。late-start 的優先順序是「當日價格／廣度先給研究，
+  // 法人停在最新完整日」；指定 fallback date 時根本不請求 T86／BFI82U，
+  // TPEx 法人端點也會因 institutionalComplete=false 不請求。這不是把前日數字
+  // 貼成當日：當日 row 仍是 not_published，recording_freshness 會分別寫兩個 as-of。
+  const forceRecordingFallback = recordingInstitutionalFallbackDate === iso
+  let bfi = null
+  let bfiRawSha256 = null
+  let t86 = null
+  let t86RawSha256 = null
+  if (!forceRecordingFallback) {
+    const bfiResult = await fetchSessionOfficial(
+      `https://www.twse.com.tw/rwd/zh/fund/BFI82U?dayDate=${ymd(iso)}&type=day&response=json`,
+      `bfi_${ymd(iso)}`,
+      iso,
+    )
+    bfi = bfiResult.json
+    bfiRawSha256 = bfiResult.raw_sha256
+    const t86Result = await fetchSessionOfficial(
+      `https://www.twse.com.tw/rwd/zh/fund/T86?date=${ymd(iso)}&selectType=ALLBUT0999&response=json`,
+      `t86_${ymd(iso)}`,
+      iso,
+    )
+    t86 = t86Result.json
+    t86RawSha256 = t86Result.raw_sha256
+  }
   // MI_INDEX（收盤行情）15:00 就有，T86（個股法人）要晚得多。
   // 舊版直接把空 fields 餵進 colIndex，錯誤變成「欄名找不到：外陸資買進股數(不含外資自營商)」，
   // 上層再包成「TWSE 抓取失敗」——把「官方還沒發」講成「我抓不到」，診斷方向整個被帶偏。
@@ -342,13 +379,20 @@ async function collectTwse(iso) {
   // ⚠ 訊息只陳述**這段程式真的檢查過的東西**（stat 原文、fields 長度、是不是走 cache）。
   //   「屬預期」這種對時點的斷言，只在確實是今天、且確實早於實測發布時點時才附加；
   //   否則重建舊集或走 cache 時，真故障會被貼上「屬預期」的標籤。
-  const observed = `官方回 stat「${t86.stat ?? '無 stat'}」、fields ${(t86.fields ?? []).length} 欄、data ${(t86.data ?? []).length} 列`
+  const observed = forceRecordingFallback
+    ? `${iso} 為錄音優先 fallback date；未請求當日 TWSE T86／BFI82U 與 TPEx 法人端點`
+    : `官方回 stat「${t86?.stat ?? '無 stat'}」、fields ${(t86?.fields ?? []).length} 欄、data ${(t86?.data ?? []).length} 列`
   // 實測 2026-08-19：15:42 與 16:08 兩次抓當日 T86 皆未發布，17:00 後才取得 1,332 列。
   // EPISODE-PLAYBOOK §7.1 寫「約 18:00 才定稿」，本檔不再自創「約 16:00」與它打架。
   const expectedLate = iso === todayTaipei && hourTaipei < 18
     ? `；${iso} 是今天且現在未滿 18:00，官方法人尚未定稿屬預期（見 EPISODE-PLAYBOOK §7.1）`
     : ''
-  const t86State = t86PublicationState(t86, { recording, observed: `${observed}${expectedLate}` })
+  const t86State = forceRecordingFallback
+    ? {
+        published: false,
+        fallback_reason: `${observed}；價格層保留，法人層停在最新完整交易日`,
+      }
+    : t86PublicationState(t86, { recording, observed: `${observed}${expectedLate}` })
   const ACTOR = [
     [/自營商.*自行/, 'dealer_proprietary'], [/自營商.*避險/, 'dealer_hedge'],
     [/投信/, 'investment_trust'],

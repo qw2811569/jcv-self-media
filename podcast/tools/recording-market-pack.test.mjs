@@ -427,6 +427,78 @@ test('collect-market-pack CLI：最新 T86 缺時 recording 仍落 price-ready d
   assert.equal(fs.existsSync(path.join(standardOut, 'market-pack.draft.json')), false)
 })
 
+test('late-start 錄音優先指定 fallback date：即使 T86 已有 cache 也不吃當日法人，標準 recording 仍可讀完整日', (t) => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'recording-pack-priority-'))
+  cleanupDir(t, root)
+  const fixture = installCollectorFixture(root)
+  const cacheDir = path.join(fixture.podcastDir, '.cache', 'official')
+  // 把最新日改成「已發布」：若 collector 有讀 T86，就會變成非 fallback，
+  // 因此這是 no-request 的程式外 witness，不是只 grep source。
+  fs.copyFileSync(
+    path.join(cacheDir, 't86_20260814.json'),
+    path.join(cacheDir, 't86_20260817.json'),
+  )
+
+  const common = [
+    fixture.collector,
+    '--episode', 'ep99',
+    '--sessions', '2026-08-14,2026-08-17',
+    '--recording',
+  ]
+  const priorityOut = path.join(root, 'priority-out')
+  const priority = spawnSync(process.execPath, [
+    ...common,
+    '--recording-institutional-fallback-date', '2026-08-17',
+    '--out', priorityOut,
+  ], { cwd: fixture.podcastDir, encoding: 'utf8' })
+  assert.equal(priority.status, 0, priority.stderr || priority.stdout)
+  const priorityPack = JSON.parse(fs.readFileSync(
+    path.join(priorityOut, 'recording-market-pack.draft.json'),
+    'utf8',
+  ))
+  assert.deepEqual(priorityPack.extensions.recording_freshness, {
+    price_as_of: '2026-08-17',
+    institutional_as_of: '2026-08-14',
+    is_fallback: true,
+    fallback_reason: priorityPack.extensions.recording_freshness.fallback_reason,
+  })
+  assert.match(priorityPack.extensions.recording_freshness.fallback_reason, /未請求當日 TWSE T86／BFI82U 與 TPEx 法人端點/u)
+  assert.equal(priorityPack.source_evidence.some((item) => (
+    item.returned_date === '2026-08-17' && ['flow_primary', 'flow_cross'].includes(item.role)
+  )), false)
+
+  const standardOut = path.join(root, 'standard-recording-out')
+  const standard = spawnSync(process.execPath, [...common, '--out', standardOut], {
+    cwd: fixture.podcastDir,
+    encoding: 'utf8',
+  })
+  assert.equal(standard.status, 0, standard.stderr || standard.stdout)
+  const standardPack = JSON.parse(fs.readFileSync(
+    path.join(standardOut, 'recording-market-pack.draft.json'),
+    'utf8',
+  ))
+  assert.equal(standardPack.extensions.recording_freshness.is_fallback, false)
+  assert.equal(standardPack.extensions.recording_freshness.institutional_as_of, '2026-08-17')
+  assert.equal(standardPack.source_evidence.some((item) => (
+    item.returned_date === '2026-08-17' && item.role === 'flow_primary'
+  )), true)
+})
+
+test('full release pack 不得傳 recording institutional fallback date', (t) => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'recording-pack-full-reject-'))
+  cleanupDir(t, root)
+  const fixture = installCollectorFixture(root)
+  const child = spawnSync(process.execPath, [
+    fixture.collector,
+    '--episode', 'ep99',
+    '--sessions', '2026-08-14,2026-08-17',
+    '--recording-institutional-fallback-date', '2026-08-17',
+    '--out', path.join(root, 'out'),
+  ], { cwd: fixture.podcastDir, encoding: 'utf8' })
+  assert.equal(child.status, 2, child.stderr || child.stdout)
+  assert.match(`${child.stdout}${child.stderr}`, /full release pack 不得放寬法人資料/u)
+})
+
 test('recording checker 對價格新鮮、法人落後一天回 PASS 並印 REVIEW_REQUIRED', (t) => {
   const pack = makeRecordingPack(t)
   const child = runChecker(pack)

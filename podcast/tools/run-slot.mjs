@@ -6,7 +6,11 @@ import { spawnSync } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
 import { isDeepStrictEqual } from 'node:util'
 
-import { buildManifest, loadEpisodeContract } from './lib/episode-contract.mjs'
+import {
+  assertManifestMatchesContract,
+  buildManifest,
+  loadEpisodeContract,
+} from './lib/episode-contract.mjs'
 import { sha256File, writeProductionReceipt } from './lib/production-receipt.mjs'
 import { addCalendarDays } from './preflight-new-call.mjs'
 import { registerCanonicalIssuances } from './lib/strategy-evaluation-loop.mjs'
@@ -503,7 +507,19 @@ export function runSlotShell(options) {
   const stderr = options?.stderr ?? process.stderr
   const registerIssuances = options?.registerIssuances ?? registerCanonicalIssuances
   const contract = loadEpisodeContract({ podcastDir, episodeArg: options?.episodeArg })
+  const manifestPlan = buildManifest(contract)
   const { episode, episodeArg, slotType } = contract
+  const episodeDir = path.join(podcastDir, episodeArg)
+  const manifestPath = path.join(episodeDir, 'deliverables.json')
+  if (episode >= 50 && fs.existsSync(manifestPath)) {
+    let manifest
+    try {
+      manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'))
+    } catch (error) {
+      throw new Error(`${episodeArg}/deliverables.json 無法解析：${error.message}`)
+    }
+    assertManifestMatchesContract(manifest, contract)
+  }
   const lane = options?.lane ?? 'all'
   if (options?.assertSlot && options.assertSlot !== slotType) {
     throw new Error(
@@ -544,16 +560,15 @@ export function runSlotShell(options) {
       recording_data_status: laneDataStatus(contract, state, failures, 'recording'),
       release_data_status: laneDataStatus(contract, state, failures, 'release'),
       manifestCreated: false,
+      manifestPlan,
     }
   }
 
   let manifestCreated = false
   if (!options?.dryRun && !options?.plan) {
-    const episodeDir = path.join(podcastDir, episodeArg)
-    const manifestPath = path.join(episodeDir, 'deliverables.json')
     if (!fs.existsSync(manifestPath)) {
       fs.mkdirSync(episodeDir, { recursive: true })
-      fs.writeFileSync(manifestPath, `${JSON.stringify(buildManifest(contract), null, 2)}\n`)
+      fs.writeFileSync(manifestPath, `${JSON.stringify(manifestPlan, null, 2)}\n`)
       manifestCreated = true
     }
   }
@@ -706,6 +721,7 @@ export function runSlotShell(options) {
     recording_data_status: laneDataStatus(contract, state, failures, 'recording'),
     release_data_status: laneDataStatus(contract, state, failures, 'release'),
     manifestCreated,
+    manifestPlan,
   }
   if (!options?.plan && !options?.dryRun && !options?.status) {
     const witness = writeProductionReceipt({
@@ -796,6 +812,13 @@ export function main(argv = process.argv.slice(2)) {
       )
     }
     if (result.ran.length) process.stdout.write(`RAN ${result.ran.join(' → ')}\n`)
+    if (result.status === 'PLAN') {
+      const roles = Object.keys(result.manifestPlan.artifacts).sort()
+      const planned = roles.filter(
+        (role) => result.manifestPlan.artifacts[role]?.status === 'planned',
+      )
+      process.stdout.write(`MANIFEST-PLAN roles=${roles.join(',')} planned=${planned.join(',') || 'none'}\n`)
+    }
     for (const failure of result.failures) {
       process.stderr.write(
         `BLOCKED ${failure.gate}: ${failure.command} ${formatFailureCause(failure)}\n`

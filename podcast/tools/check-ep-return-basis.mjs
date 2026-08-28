@@ -119,6 +119,11 @@ if (parsed?.schema_version === 'sector-board/v1') {
 else if (parsed && Array.isArray(parsed.rows)) { rows = parsed.rows; meta = parsed.meta || {} }
 else { console.error('--scan 內容不是陣列，也不是 {rows:[]}'); process.exit(2) }
 
+if (!rows.length) {
+  const sourceRows = Array.isArray(parsed) ? parsed.length : (Array.isArray(parsed?.rows) ? parsed.rows.length : 0)
+  B(`--scan 有 ${sourceRows} 筆 source rows，但解析後待驗 population 是 0；空集合不能自行證明報酬口徑已驗過`)
+}
+
 // as-of 整合的必要欄位（發布列一律要能追溯到解析後的交易日窗）
 const REQUIRED = ['published_return_pct', 'return_basis', 'return_status', 'source_trace', 'resolved_end', 'trading_days_used']
 
@@ -409,14 +414,14 @@ function readCodes(v, warn, label) {
   } catch (e) { warn(`${label} 讀取失敗，略過：${e.message}`); return [] }
 }
 function collectHtml(g) {
-  try { const st = statSync(g); return st.isDirectory() ? readdirSync(g).filter(f => f.endsWith('.html')).map(f => join(g, f)) : [g] }
+  try { const st = statSync(g); return st.isDirectory() ? readdirSync(g).filter(f => /\.html?$/i.test(f)).map(f => join(g, f)) : [g] }
   catch { return [] }
 }
 
 // ---- 報告 ----
 if (warns.length) { console.log('— 提醒（非 BLOCK）—'); for (const w of warns) console.log('  · ' + w) }
 if (blocks.length) {
-  console.log(`\n❌ BLOCK（${blocks.length} 條）— 開獎/點名清單不得定案、不得錄：`)
+  console.log(`\n❌ BLOCK（${blocks.length} 條）— 這份開獎／點名資料或卡片不得定案：`)
   for (const b of blocks) console.log('  ✗ ' + b)
   process.exit(2)
 }

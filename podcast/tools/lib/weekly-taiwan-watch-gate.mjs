@@ -23,7 +23,17 @@ import { renderWeeklyTaiwanWatchHtml } from './weekly-taiwan-watch-render.mjs'
 import { assertWeeklyTaiwanWatchVisualLock } from './weekly-taiwan-watch-visual-lock.mjs'
 
 const ROLE_NAME = 'weekly_taiwan_watch'
-const SINCE_EPISODE = 46
+
+function dynamicManifestConfig(podcastDir, slot, roleName) {
+  const file = path.join(podcastDir, 'tools', 'episode-types.json')
+  let types
+  try {
+    types = JSON.parse(fs.readFileSync(file, 'utf8'))
+  } catch (error) {
+    throw new Error(`無法讀取 dynamic manifest config：${error.message}`)
+  }
+  return types?.types?.[slot]?.dynamic_manifest_artifacts?.[roleName] ?? null
+}
 
 function sha256(buffer) {
   return crypto.createHash('sha256').update(buffer).digest('hex')
@@ -86,7 +96,16 @@ function checkWeeklyTaiwanWatchProfile({ podcastDir, episodeArg, slot, runCardLi
   const epDir = path.join(podcastDir, `ep${episode}`)
   const manifestPath = path.join(epDir, 'deliverables.json')
   const roleName = profile.artifactRole
-  const requiredSince = profile.scopeId === 'weekly_event_review' ? 48 : SINCE_EPISODE
+  let roleConfig
+  try {
+    roleConfig = dynamicManifestConfig(podcastDir, slot, roleName)
+  } catch (error) {
+    return { applicable: true, errors: [error.message], lines: [] }
+  }
+  if (slot === 'fri' && !roleConfig) {
+    return { applicable: true, errors: [`episode-types fri 缺 dynamic_manifest_artifacts.${roleName}`], lines: [] }
+  }
+  const requiredSince = roleConfig?.since_episode ?? Number.POSITIVE_INFINITY
   const required = episode >= requiredSince && slot === 'fri'
   const errors = []
   const lines = []
@@ -106,7 +125,7 @@ function checkWeeklyTaiwanWatchProfile({ podcastDir, episodeArg, slot, runCardLi
     }
   }
   if (!manifest) {
-    return { applicable: true, errors: [`${episodeLabel} ${slot} 缺 deliverables.json，無法宣告 ${ROLE_NAME}`], lines }
+    return { applicable: true, errors: [`${episodeLabel} ${slot} 缺 deliverables.json，無法宣告 ${roleName}`], lines }
   }
   if (manifest.schema_version !== 1) errors.push('deliverables.json schema_version 必須是 1')
   if (manifest.episode !== episode) errors.push(`deliverables.json episode 必須是 ${episode}`)
@@ -117,6 +136,23 @@ function checkWeeklyTaiwanWatchProfile({ podcastDir, episodeArg, slot, runCardLi
   }
 
   const declaredDescriptor = manifest.artifacts[roleName]
+  if (declaredDescriptor?.status === 'planned') {
+    const expectedPlanned = {
+      status: 'planned',
+      scope_id: roleName,
+      since_episode: requiredSince,
+    }
+    if (JSON.stringify(declaredDescriptor) !== JSON.stringify(expectedPlanned)) {
+      errors.push(`${roleName} planned placeholder 必須 exact ${JSON.stringify(expectedPlanned)}`)
+      return { applicable: true, errors, lines }
+    }
+    if (requireApproval) {
+      errors.push(`${roleName} 仍是 planned；錄前合法，但 final release 必須換成完整 descriptor`)
+    } else {
+      lines.push(`${roleName} planned：錄前合法，release 尚未完成`)
+    }
+    return { applicable: true, errors, lines }
+  }
   let descriptor = declaredDescriptor
   let declaredRoles
   if (sameKeys(declaredDescriptor, ['feed', 'calendar', 'editorial', 'card_data', 'html', 'cards'])) {

@@ -153,7 +153,11 @@ if (initBrief) {
   fs.mkdirSync(episodeDir, { recursive: true })
   fs.writeFileSync(briefPath, `${JSON.stringify(template, null, 2)}\n`)
   console.log(`INIT: ${path.relative(podcastDir, briefPath)}（不覆寫模式）`)
-  console.log(`NEXT: 填完後跑 node tools/check-audience-tone.mjs ${epArg.toLowerCase()} --phase brief`)
+  if (episode >= 50) {
+    console.log(`NEXT: 填完後依 thesis 寫 research／rundown／draft，再跑 node tools/check-recording-ready.mjs ${epArg.toLowerCase()}`)
+  } else {
+    console.log(`NEXT: 填完後跑 node tools/check-audience-tone.mjs ${epArg.toLowerCase()} --phase brief（legacy）`)
+  }
   process.exit(0)
 }
 

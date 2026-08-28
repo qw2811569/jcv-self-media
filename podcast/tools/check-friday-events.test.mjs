@@ -1,0 +1,441 @@
+import assert from 'node:assert/strict'
+import crypto from 'node:crypto'
+import fs from 'node:fs'
+import os from 'node:os'
+import path from 'node:path'
+import test from 'node:test'
+
+import { checkFridayEvents } from './check-friday-events.mjs'
+
+const PRIOR_IDS = [
+  'nvidia-fy27q2-preview',
+  'us-july-pce-q2-gdp-preview',
+  'jackson-hole-2026-preview',
+  'tw-ex-dividend-adjustment-preview',
+]
+
+const LEGACY_EVENT_DATES = Object.freeze({
+  'nvidia-fy27q2-preview': { local_date: '2026-08-27', local_date_end: null },
+  'us-july-pce-q2-gdp-preview': { local_date: '2026-08-26', local_date_end: null },
+  'jackson-hole-2026-preview': { local_date: '2026-08-27', local_date_end: '2026-08-29' },
+  'tw-ex-dividend-adjustment-preview': { local_date: '2026-08-27', local_date_end: '2026-08-28' },
+})
+
+function writeJson(file, value) {
+  fs.mkdirSync(path.dirname(file), { recursive: true })
+  fs.writeFileSync(file, `${JSON.stringify(value, null, 2)}\n`)
+}
+
+function sha(file) {
+  return crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex')
+}
+
+function sources() {
+  return [
+    { kind: 'official', title: '官方結果', url: 'https://official.example/result', as_of: '2026-08-28' },
+    { kind: 'news', title: '第二源交叉核對', url: 'https://news.example/report', as_of: '2026-08-28' },
+  ]
+}
+
+function reviewEvent(eventId) {
+  return {
+    event_id: eventId,
+    source_event_id: eventId,
+    outcome: eventId === 'jackson-hole-2026-preview' ? '延後' : '兌現',
+    stance: eventId === 'jackson-hole-2026-preview' ? '待公布' : '維持',
+    linked_call_id: null,
+    date: LEGACY_EVENT_DATES[eventId].local_date,
+    source: sources(),
+    checkpoint: eventId === 'jackson-hole-2026-preview' ? '2026-08-29' : '2026-08-28',
+    broadcast: true,
+  }
+}
+
+function makeFixture(t) {
+  const podcastDir = fs.mkdtempSync(path.join(os.tmpdir(), 'friday-events-'))
+  t.after(() => fs.rmSync(podcastDir, { recursive: true, force: true }))
+  fs.mkdirSync(path.join(podcastDir, 'tools'))
+  fs.copyFileSync(path.join(import.meta.dirname, 'episode-types.json'), path.join(podcastDir, 'tools', 'episode-types.json'))
+  writeJson(path.join(podcastDir, 'episode-registry.json'), {
+    schema_version: 1,
+    active_episode: 'ep50',
+    episodes: {
+      ep48: { episode: 48, air_date: '2026-08-21', weekday: 'fri', slot_type: 'fri', previous_published_episode: 'ep47', status: 'published', exception: null },
+      ep49: { episode: 49, air_date: '2026-08-26', weekday: 'wed', slot_type: 'wed', previous_published_episode: 'ep48', status: 'published', exception: null },
+      ep50: { episode: 50, air_date: '2026-08-28', weekday: 'fri', slot_type: 'fri', previous_published_episode: 'ep49', status: 'in_production', exception: null },
+    },
+  })
+  const priorFile = path.join(podcastDir, 'ep48', '每週台股大小事', 'calendar.json')
+  writeJson(priorFile, {
+    schema_version: 'weekly-taiwan-watch-calendar/v2',
+    episode: 'EP48',
+    window: { start: '2026-08-19', end: '2026-08-29' },
+    events: PRIOR_IDS.map((eventId) => ({ event_id: eventId, ...LEGACY_EVENT_DATES[eventId] })),
+  })
+  const episodeDir = path.join(podcastDir, 'ep50')
+  const review = {
+    schema_version: 'friday-event-review/v1',
+    episode: 'ep50',
+    air_date: '2026-08-28',
+    status: 'recording_ready',
+    legacy_stance_basis: 'reconstructed_from_published_episode',
+    source_register: {
+      path: 'ep48/每週台股大小事/calendar.json',
+      sha256: sha(priorFile),
+    },
+    events: PRIOR_IDS.map(reviewEvent),
+  }
+  const forward = {
+    schema_version: 'friday-event-forward/v1',
+    episode: 'ep50',
+    air_date: '2026-08-28',
+    status: 'recording_ready',
+    events: [{
+      event_id: 'next-week-test-event',
+      stance: '這件事若超過市場預期，資金才會往下一層受惠者移動。',
+      linked_call_id: 'call-next-week-test',
+      date: '2026-08-31',
+      source: sources(),
+      checkpoint: '2026-08-31',
+      broadcast: true,
+    }],
+  }
+  writeJson(path.join(episodeDir, 'event-review-verdicts.json'), review)
+  writeJson(path.join(episodeDir, 'event-forward-register.json'), forward)
+  const reviewCopy = PRIOR_IDS.map((id) => `<!-- event-review:${id} -->\n${id} 的結果、影響與目前立場已經在這裡交代清楚。`).join('\n')
+  fs.writeFileSync(path.join(episodeDir, 'draft.md'), `# 第一段｜大盤週報\n市場劇本。\n# 第二段｜開獎\n${reviewCopy}\n<!-- event-forward:next-week-test-event -->\n下週事件的事前立場、驗證點與反證條件。\n# 第三段｜持倉\n持倉。\n`)
+  return { podcastDir, episodeDir, priorFile, review, forward }
+}
+
+function rewritePrior(fx, mutate) {
+  const prior = JSON.parse(fs.readFileSync(fx.priorFile, 'utf8'))
+  mutate(prior)
+  writeJson(fx.priorFile, prior)
+  fx.review.source_register.sha256 = sha(fx.priorFile)
+  writeJson(path.join(fx.episodeDir, 'event-review-verdicts.json'), fx.review)
+}
+
+function rewriteDraft(fx, mutate) {
+  const draftFile = path.join(fx.episodeDir, 'draft.md')
+  fs.writeFileSync(draftFile, mutate(fs.readFileSync(draftFile, 'utf8')))
+}
+
+function makeNextFridayFixture(t) {
+  const fx = makeFixture(t)
+  const registryFile = path.join(fx.podcastDir, 'episode-registry.json')
+  const registry = JSON.parse(fs.readFileSync(registryFile, 'utf8'))
+  registry.active_episode = 'ep52'
+  registry.episodes.ep50.status = 'published'
+  registry.episodes.ep51 = {
+    episode: 51,
+    air_date: '2026-09-02',
+    weekday: 'wed',
+    slot_type: 'wed',
+    previous_published_episode: 'ep50',
+    status: 'published',
+    exception: null,
+  }
+  registry.episodes.ep52 = {
+    episode: 52,
+    air_date: '2026-09-04',
+    weekday: 'fri',
+    slot_type: 'fri',
+    previous_published_episode: 'ep51',
+    status: 'in_production',
+    exception: null,
+  }
+  writeJson(registryFile, registry)
+  const sourceFile = path.join(fx.episodeDir, 'event-forward-register.json')
+  const episodeDir = path.join(fx.podcastDir, 'ep52')
+  const eventId = fx.forward.events[0].event_id
+  const currentSources = [
+    { kind: 'official', title: '官方結果', url: 'https://official.example/result', as_of: '2026-09-04' },
+    { kind: 'news', title: '第二源交叉核對', url: 'https://news.example/report', as_of: '2026-09-04' },
+  ]
+  writeJson(path.join(episodeDir, 'event-review-verdicts.json'), {
+    schema_version: 'friday-event-review/v1',
+    episode: 'ep52',
+    air_date: '2026-09-04',
+    status: 'recording_ready',
+    source_register: { path: 'ep50/event-forward-register.json', sha256: sha(sourceFile) },
+    events: [{
+      event_id: eventId,
+      source_event_id: eventId,
+      outcome: '兌現',
+      stance: '維持',
+      linked_call_id: 'call-next-week-test',
+      date: '2026-08-31',
+      source: currentSources,
+      checkpoint: '2026-09-04',
+      broadcast: true,
+    }],
+  })
+  writeJson(path.join(episodeDir, 'event-forward-register.json'), {
+    schema_version: 'friday-event-forward/v1',
+    episode: 'ep52',
+    air_date: '2026-09-04',
+    status: 'recording_ready',
+    events: [],
+  })
+  fs.writeFileSync(path.join(episodeDir, 'draft.md'), `# 第一段｜大盤週報\n市場劇本。\n# 第二段｜開獎\n<!-- event-review:${eventId} -->\n上一個禮拜的事件結果、傳導與立場在此完整交代。\n# 第三段｜持倉\n持倉。\n`)
+  return { ...fx, episodeDir, sourceFile }
+}
+
+test('valid：EP50 exact 結算 EP48 四事件並凍結 0–3 件 forward', (t) => {
+  const fx = makeFixture(t)
+  const result = checkFridayEvents({ episodeArg: 'ep50', podcastDir: fx.podcastDir })
+  assert.equal(result.status, 'PASS', result.issues.join('\n'))
+})
+
+test('刪掉圖卡漏掉的第四事件必須 BLOCK', (t) => {
+  const fx = makeFixture(t)
+  fx.review.events = fx.review.events.slice(0, 3)
+  writeJson(path.join(fx.episodeDir, 'event-review-verdicts.json'), fx.review)
+  const result = checkFridayEvents({ episodeArg: 'ep50', podcastDir: fx.podcastDir })
+  assert.equal(result.status, 'BLOCKED')
+  assert.match(result.issues.join('\n'), /prior event roster 不相等/u)
+  assert.match(result.issues.join('\n'), /tw-ex-dividend-adjustment-preview/u)
+})
+
+test('把 prior event 另取 review slug 必須 BLOCK', (t) => {
+  const fx = makeFixture(t)
+  fx.review.events[0].event_id = 'nvidia-review-result'
+  writeJson(path.join(fx.episodeDir, 'event-review-verdicts.json'), fx.review)
+  const result = checkFridayEvents({ episodeArg: 'ep50', podcastDir: fx.podcastDir })
+  assert.match(result.issues.join('\n'), /不得另取 slug/u)
+})
+
+test('延後或待公布卻沒有 future checkpoint 必須 BLOCK', (t) => {
+  const fx = makeFixture(t)
+  fx.review.events[2].checkpoint = '2026-08-28'
+  writeJson(path.join(fx.episodeDir, 'event-review-verdicts.json'), fx.review)
+  const result = checkFridayEvents({ episodeArg: 'ep50', podcastDir: fx.podcastDir })
+  assert.match(result.issues.join('\n'), /checkpoint 必須晚於/u)
+})
+
+test('draft 缺任一 review broadcast marker 必須 BLOCK', (t) => {
+  const fx = makeFixture(t)
+  const draftFile = path.join(fx.episodeDir, 'draft.md')
+  fs.writeFileSync(draftFile, fs.readFileSync(draftFile, 'utf8').replace('<!-- event-review:tw-ex-dividend-adjustment-preview -->', ''))
+  const result = checkFridayEvents({ episodeArg: 'ep50', podcastDir: fx.podcastDir })
+  assert.match(result.issues.join('\n'), /event-review:tw-ex-dividend-adjustment-preview/u)
+})
+
+test('forward register 超過三件必須 BLOCK', (t) => {
+  const fx = makeFixture(t)
+  fx.forward.events = [0, 1, 2, 3].map((index) => ({
+    ...fx.forward.events[0],
+    event_id: `next-week-test-event-${index}`,
+  }))
+  writeJson(path.join(fx.episodeDir, 'event-forward-register.json'), fx.forward)
+  const result = checkFridayEvents({ episodeArg: 'ep50', podcastDir: fx.podcastDir })
+  assert.match(result.issues.join('\n'), /最多 3 件/u)
+})
+
+test('source register hash drift 必須 BLOCK', (t) => {
+  const fx = makeFixture(t)
+  fs.appendFileSync(fx.priorFile, '\n')
+  const result = checkFridayEvents({ episodeArg: 'ep50', podcastDir: fx.podcastDir })
+  assert.match(result.issues.join('\n'), /source_register\.sha256 drift/u)
+})
+
+test('source_register 不能換成任意 repo 內 path，即使 bytes 與 SHA 相同', (t) => {
+  const fx = makeFixture(t)
+  const decoy = path.join(fx.podcastDir, 'decoy', 'calendar.json')
+  fs.mkdirSync(path.dirname(decoy), { recursive: true })
+  fs.copyFileSync(fx.priorFile, decoy)
+  fx.review.source_register = { path: 'decoy/calendar.json', sha256: sha(decoy) }
+  writeJson(path.join(fx.episodeDir, 'event-review-verdicts.json'), fx.review)
+  const result = checkFridayEvents({ episodeArg: 'ep50', podcastDir: fx.podcastDir })
+  assert.match(result.issues.join('\n'), /上一個 Friday canonical register：ep48\/每週台股大小事\/calendar\.json/u)
+})
+
+test('EP48 legacy source schema／episode／air_date-window／非空 roster 全部綁死', (t) => {
+  const mutations = [
+    ['schema', (prior) => { prior.schema_version = 'weekly-taiwan-watch-calendar/v999' }, /schema_version/u],
+    ['episode', (prior) => { prior.episode = 'EP47' }, /source episode 必須是 EP48/u],
+    ['air-date-window', (prior) => { prior.window = { start: '2026-08-22', end: '2026-08-29' } }, /air_date／window/u],
+    ['empty-events', (prior) => { prior.events = [] }, /register\.events 必須非空/u],
+    ['missing-event-id', (prior) => { prior.events[0] = {} }, /每筆 event_id 都必須是非空 kebab-case/u],
+  ]
+  for (const [label, mutate, expected] of mutations) {
+    const fx = makeFixture(t)
+    rewritePrior(fx, mutate)
+    const result = checkFridayEvents({ episodeArg: 'ep50', podcastDir: fx.podcastDir })
+    assert.equal(result.status, 'BLOCKED', label)
+    assert.match(result.issues.join('\n'), expected, label)
+  }
+})
+
+test('marker 在 code fence、外層 HTML comment 或第三段都不能冒充第二段口播', (t) => {
+  const eventId = PRIOR_IDS[0]
+  const marker = `<!-- event-review:${eventId} -->`
+  const mutations = [
+    ['code-fence', (draft) => draft.replace(marker, `\`\`\`md\n${marker}\n\`\`\``), /code fence/u],
+    ['shorter-fence-cannot-close', (draft) => draft.replace(marker, `\`\`\`\`md\n\`\`\`\n${marker}\n\`\`\`\``), /code fence/u],
+    ['html-comment', (draft) => draft.replace(marker, `<!-- hidden\n${marker}\n-->`), /HTML comment/u],
+    ['third-segment', (draft) => draft.replace(`${marker}\n${eventId} 的結果、影響與目前立場已經在這裡交代清楚。`, '')
+      .replace('# 第三段｜持倉', `# 第三段｜持倉\n${marker}\n${eventId} 的結果、影響與目前立場已經在這裡交代清楚。`), /必須位於 draft\.md 第二段/u],
+  ]
+  for (const [label, mutate, expected] of mutations) {
+    const fx = makeFixture(t)
+    rewriteDraft(fx, mutate)
+    const result = checkFridayEvents({ episodeArg: 'ep50', podcastDir: fx.podcastDir })
+    assert.equal(result.status, 'BLOCKED', label)
+    assert.match(result.issues.join('\n'), expected, label)
+  }
+})
+
+test('marker 後只有子標題、URL 或 code 不算實質口播', (t) => {
+  const fx = makeFixture(t)
+  const eventId = PRIOR_IDS[0]
+  rewriteDraft(fx, (draft) => draft.replace(
+    `${eventId} 的結果、影響與目前立場已經在這裡交代清楚。`,
+    '### 這只是子標題\nhttps://example.net/result\n`not-spoken-code`',
+  ))
+  const result = checkFridayEvents({ episodeArg: 'ep50', podcastDir: fx.podcastDir })
+  assert.match(result.issues.join('\n'), /缺第二段可見的實質口播/u)
+})
+
+test('review date／source as_of 必須是真實日期且不晚於 air_date', (t) => {
+  const mutations = [
+    ['invalid-review-date', (fx) => { fx.review.events[0].date = '2026-02-30' }, /真實完整日期/u],
+    ['future-review-date', (fx) => { fx.review.events[0].date = '2026-08-29' }, /<= 2026-08-28/u],
+    ['invalid-as-of', (fx) => { fx.review.events[0].source[0].as_of = '2026-02-30' }, /as_of/u],
+    ['future-as-of', (fx) => { fx.review.events[0].source[0].as_of = '2026-08-29' }, /as_of/u],
+  ]
+  for (const [label, mutate, expected] of mutations) {
+    const fx = makeFixture(t)
+    mutate(fx)
+    writeJson(path.join(fx.episodeDir, 'event-review-verdicts.json'), fx.review)
+    const result = checkFridayEvents({ episodeArg: 'ep50', podcastDir: fx.podcastDir })
+    assert.equal(result.status, 'BLOCKED', label)
+    assert.match(result.issues.join('\n'), expected, label)
+  }
+})
+
+test('EP48 legacy review 必須沿用 source date／null linkage，結果證據不得早於事件有效日', (t) => {
+  const mutations = [
+    ['date-drift', (fx) => { fx.review.events[0].date = '2026-08-28' }, /date 必須沿用 source event date 2026-08-27/u],
+    ['legacy-linked-call', (fx) => { fx.review.events[0].linked_call_id = 'retroactive-call' }, /linked_call_id 必須沿用 source event 的 null/u],
+    ['stale-before-start', (fx) => {
+      fx.review.events[0].source.forEach((source) => { source.as_of = '2026-08-26' })
+    }, /evidence floor 2026-08-27/u],
+    ['stale-before-end', (fx) => {
+      fx.review.events[3].source.forEach((source) => { source.as_of = '2026-08-27' })
+    }, /evidence floor 2026-08-28/u],
+  ]
+  for (const [label, mutate, expected] of mutations) {
+    const fx = makeFixture(t)
+    mutate(fx)
+    writeJson(path.join(fx.episodeDir, 'event-review-verdicts.json'), fx.review)
+    const result = checkFridayEvents({ episodeArg: 'ep50', podcastDir: fx.podcastDir })
+    assert.equal(result.status, 'BLOCKED', label)
+    assert.match(result.issues.join('\n'), expected, label)
+  }
+})
+
+test('forward date／checkpoint 必須是真實 calendar date', (t) => {
+  const mutations = [
+    ['invalid-event-date', (fx) => { fx.forward.events[0].date = '2026-09-31' }, /date 必須晚於/u],
+    ['invalid-checkpoint', (fx) => { fx.forward.events[0].checkpoint = '2026-09-31' }, /checkpoint 不得早於/u],
+  ]
+  for (const [label, mutate, expected] of mutations) {
+    const fx = makeFixture(t)
+    mutate(fx)
+    writeJson(path.join(fx.episodeDir, 'event-forward-register.json'), fx.forward)
+    const result = checkFridayEvents({ episodeArg: 'ep50', podcastDir: fx.podcastDir })
+    assert.equal(result.status, 'BLOCKED', label)
+    assert.match(result.issues.join('\n'), expected, label)
+  }
+})
+
+test('雙證必須 official＋secondary/news 且 registrable domain 不同', (t) => {
+  const fx = makeFixture(t)
+  fx.review.events[0].source = [
+    { kind: 'official', title: '官方結果', url: 'https://ir.example.com/result', as_of: '2026-08-28' },
+    { kind: 'news', title: '新聞交叉核對', url: 'https://news.example.com/report', as_of: '2026-08-28' },
+  ]
+  writeJson(path.join(fx.episodeDir, 'event-review-verdicts.json'), fx.review)
+  const result = checkFridayEvents({ episodeArg: 'ep50', podcastDir: fx.podcastDir })
+  assert.match(result.issues.join('\n'), /同 registrable domain（example\.com）/u)
+})
+
+test('雙證 URL 必須是含 host 的 http(s)，kind 不能兩筆都 official', (t) => {
+  const fx = makeFixture(t)
+  fx.review.events[0].source = [
+    { kind: 'official', title: '官方結果', url: 'file:///tmp/result', as_of: '2026-08-28' },
+    { kind: 'official', title: '另一官方', url: 'https://other.example/result', as_of: '2026-08-28' },
+  ]
+  writeJson(path.join(fx.episodeDir, 'event-review-verdicts.json'), fx.review)
+  const result = checkFridayEvents({ episodeArg: 'ep50', podcastDir: fx.podcastDir })
+  assert.match(result.issues.join('\n'), /含 host 的 http\(s\) URL/u)
+  assert.match(result.issues.join('\n'), /official 與 secondary\/news/u)
+})
+
+test('authoring status 永遠 BLOCK；review 與 forward 都必須 recording_ready', (t) => {
+  const fx = makeFixture(t)
+  fx.review.status = 'authoring'
+  fx.forward.status = 'authoring'
+  writeJson(path.join(fx.episodeDir, 'event-review-verdicts.json'), fx.review)
+  writeJson(path.join(fx.episodeDir, 'event-forward-register.json'), fx.forward)
+  const result = checkFridayEvents({ episodeArg: 'ep50', podcastDir: fx.podcastDir })
+  assert.equal(result.status, 'BLOCKED')
+  assert.match(result.issues.join('\n'), /event-review-verdicts\.json\.status 必須是 recording_ready/u)
+  assert.match(result.issues.join('\n'), /event-forward-register\.json\.status 必須是 recording_ready/u)
+})
+
+test('EP52 會沿 previous_published chain 綁定上一個 Friday EP50 canonical forward register', (t) => {
+  const fx = makeNextFridayFixture(t)
+  const result = checkFridayEvents({ episodeArg: 'ep52', podcastDir: fx.podcastDir })
+  assert.equal(result.status, 'PASS', result.issues.join('\n'))
+
+  const source = JSON.parse(fs.readFileSync(fx.sourceFile, 'utf8'))
+  source.air_date = '2026-08-27'
+  writeJson(fx.sourceFile, source)
+  const reviewFile = path.join(fx.episodeDir, 'event-review-verdicts.json')
+  const review = JSON.parse(fs.readFileSync(reviewFile, 'utf8'))
+  review.source_register.sha256 = sha(fx.sourceFile)
+  writeJson(reviewFile, review)
+  const mutated = checkFridayEvents({ episodeArg: 'ep52', podcastDir: fx.podcastDir })
+  assert.equal(mutated.status, 'BLOCKED')
+  assert.match(mutated.issues.join('\n'), /previous Friday source air_date 必須是 2026-08-28/u)
+})
+
+test('nonlegacy review 必須 exact carry source date／linked call，證據不得停在事件前', (t) => {
+  const mutations = [
+    ['date-drift', (review) => { review.events[0].date = '2026-09-01' }, /date 必須沿用 source event date 2026-08-31/u],
+    ['linked-call-drift', (review) => { review.events[0].linked_call_id = null }, /linked_call_id 必須沿用 source event 的 call-next-week-test/u],
+    ['stale-evidence', (review) => {
+      review.events[0].source.forEach((source) => { source.as_of = '2026-08-30' })
+    }, /evidence floor 2026-08-31/u],
+  ]
+  for (const [label, mutate, expected] of mutations) {
+    const fx = makeNextFridayFixture(t)
+    const reviewFile = path.join(fx.episodeDir, 'event-review-verdicts.json')
+    const review = JSON.parse(fs.readFileSync(reviewFile, 'utf8'))
+    mutate(review)
+    writeJson(reviewFile, review)
+    const result = checkFridayEvents({ episodeArg: 'ep52', podcastDir: fx.podcastDir })
+    assert.equal(result.status, 'BLOCKED', label)
+    assert.match(result.issues.join('\n'), expected, label)
+  }
+})
+
+test('上一個 Friday 合法凍結 0 件 forward 時，下一個 Friday 必須允許 0 件 review', (t) => {
+  const fx = makeNextFridayFixture(t)
+  const source = JSON.parse(fs.readFileSync(fx.sourceFile, 'utf8'))
+  source.events = []
+  writeJson(fx.sourceFile, source)
+  const reviewFile = path.join(fx.episodeDir, 'event-review-verdicts.json')
+  const review = JSON.parse(fs.readFileSync(reviewFile, 'utf8'))
+  review.source_register.sha256 = sha(fx.sourceFile)
+  review.events = []
+  writeJson(reviewFile, review)
+  fs.writeFileSync(
+    path.join(fx.episodeDir, 'draft.md'),
+    '# 第一段｜大盤週報\n市場劇本。\n# 第二段｜開獎\n上週沒有凍結待驗事件。\n# 第三段｜持倉\n持倉。\n',
+  )
+  const result = checkFridayEvents({ episodeArg: 'ep52', podcastDir: fx.podcastDir })
+  assert.equal(result.status, 'PASS', result.issues.join('\n'))
+})

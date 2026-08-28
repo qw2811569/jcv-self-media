@@ -6,6 +6,17 @@
 import { existsSync, readFileSync, readdirSync, realpathSync, statSync } from 'node:fs'
 import { createHash } from 'node:crypto'
 import path from 'node:path'
+import { fileURLToPath } from 'node:url'
+
+import {
+  assertLegacySegmentProjection,
+  assertManifestMatchesContract,
+  legacySegmentProjectionForType,
+  loadEpisodeContract,
+} from './lib/episode-contract.mjs'
+
+const TOOLS_DIR = path.dirname(fileURLToPath(import.meta.url))
+const PODCAST_DIR = path.dirname(TOOLS_DIR)
 
 const args = process.argv.slice(2)
 const epDirArg = args[0]
@@ -276,9 +287,9 @@ function validateDraft(text) {
   } else ok('draft 固定三段 heading 齊且有序')
 
   // 三個標題存在＋有序，不代表那一段裝的是對的東西。EP44 把第一段寫成開獎、
-  // 大盤週報整段漏掉，這關照樣綠——因為主題契約以前只活在上一集的稿裡，
-  // 每開一集就要有人翻舊檔還原。契約現在寫在 manifest 的 segment_contract。
-  const segContract = manifest?.segment_contract
+  // 大盤週報整段漏掉，這關照樣綠。EP50+ 直接讀 canonical type；舊集才讀
+  // manifest 的 legacy projection，避免新 manifest 再維護 shadow contract。
+  const segContract = episode >= 50 ? canonicalSegmentContract : manifest?.segment_contract
   let segViolations = 0
   if (Array.isArray(segContract) && segContract.length && segmentsValid) {
     for (const rule of segContract) {
@@ -421,6 +432,7 @@ function findLegacyImage(keyword) {
 let manifest = null
 let artifacts = null
 let mode = 'legacy'
+let canonicalSegmentContract = null
 if (manifestRequired) {
   mode = 'manifest-v1'
   const manifestRecord = resolveArtifact('deliverables.json', 'deliverables.json', {
@@ -457,6 +469,30 @@ if (manifestRequired) {
         } else {
           ok(`集號奇偶與 slot 不符，但 manifest exception 完整（${expectedSlot}→${slot}）`)
         }
+      }
+      try {
+        if (episode >= 50) {
+          const contract = loadEpisodeContract({
+            podcastDir: PODCAST_DIR,
+            episodeArg: path.basename(epDir).toLowerCase(),
+          })
+          assertManifestMatchesContract(manifest, contract)
+          assertLegacySegmentProjection(manifest, contract)
+          canonicalSegmentContract = contract.legacySegmentProjection
+        } else {
+          const episodeTypes = JSON.parse(
+            readFileSync(path.join(TOOLS_DIR, 'episode-types.json'), 'utf8')
+          )
+          assertLegacySegmentProjection(manifest, {
+            legacySegmentProjection: legacySegmentProjectionForType(episodeTypes.types?.[slot]),
+          })
+        }
+      } catch (error) {
+        bad(
+          episode >= 50
+            ? `deliverables.json 與 canonical episode contract 漂移：${error.message}`
+            : `deliverables.json segment_contract 與 canonical episode type 漂移：${error.message}`
+        )
       }
       if (
         !manifest.artifacts ||
@@ -560,7 +596,7 @@ if (artifacts) {
 if (fails.length) {
   console.error(fails.map((failure) => `  ✗ ${failure}`).join('\n'))
   console.error(
-    `\nFAIL：缺件/硬結構違規 ${fails.length} 項（${episodeLabel}·slot=${slot}·mode=${mode}）——補齊前不得交錄`
+    `\nFAIL：缺件/硬結構違規 ${fails.length} 項（${episodeLabel}·slot=${slot}·mode=${mode}）——補齊前不得宣稱 final handoff 或發布成品`
   )
   process.exit(1)
 }

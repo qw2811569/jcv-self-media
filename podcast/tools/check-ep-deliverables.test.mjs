@@ -7,6 +7,8 @@ import { fileURLToPath } from 'node:url'
 import { spawnSync } from 'node:child_process'
 import test, { after } from 'node:test'
 
+import { buildManifest, loadEpisodeContract } from './lib/episode-contract.mjs'
+
 const toolsDir = path.dirname(fileURLToPath(import.meta.url))
 const checker = path.join(toolsDir, 'check-ep-deliverables.mjs')
 const podcastDir = path.dirname(toolsDir)
@@ -373,4 +375,47 @@ test('semantic trash remains outside this structure gate and PASS says so explic
 test('EP41 wed manifest uses role paths and does not require friday-only data', () => {
   const { epDir } = createEpisode(41, 'wed')
   expectPass(run(epDir, 'wed'))
+})
+
+test('EP41 wed release gate 接受 canonical「追蹤清單」heading alias', () => {
+  const { epDir, manifest } = createEpisode(41, 'wed')
+  write(epDir, manifest.artifacts.draft, draftFor(41, 'wed').replace('追蹤名單', '追蹤清單'))
+  expectPass(run(epDir, 'wed'))
+})
+
+test('legacy segment_contract 漂離 canonical episode type 必須 fail closed', () => {
+  const { epDir, manifest } = createEpisode(41, 'wed')
+  manifest.segment_contract[1].must_include = ['追蹤名單']
+  saveManifest(epDir, manifest)
+  expectFail(run(epDir, 'wed'), /segment_contract.*canonical episode type 漂移/su)
+})
+
+test('EP50+ deliverables checker 實際消費 current manifest contract', () => {
+  const { epDir } = createEpisode(50, 'fri')
+  const contract = loadEpisodeContract({ podcastDir, episodeArg: 'ep50' })
+  const manifest = buildManifest(contract)
+
+  write(epDir, manifest.artifacts.draft, draftFor(50, 'fri'))
+  write(epDir, manifest.artifacts.title_and_description, titleFor(50))
+  write(epDir, manifest.artifacts.research, `# EP50 research\n\n${'研究證據與來源內容。'.repeat(20)}\n`)
+  write(epDir, manifest.artifacts.rundown, `# EP50 rundown\n\n${'段落流程與時間配置。'.repeat(20)}\n`)
+  write(
+    epDir,
+    manifest.artifacts.biaotai_scan,
+    `${JSON.stringify({ metadata: { episode: 50 }, main_ranking: [{ stock_id: '2330' }] }, null, 2)}\n`,
+  )
+  write(
+    epDir,
+    manifest.artifacts.frozen_calls,
+    `${JSON.stringify({ episode: 'EP50', groups: ['測試族群'], calls: [{ group: '測試族群' }] }, null, 2)}\n`,
+  )
+  Object.values(manifest.artifacts.friday_carousel).forEach((file) => {
+    write(epDir, file, cardPng(file))
+  })
+  saveManifest(epDir, manifest)
+  expectPass(run(epDir, 'fri'))
+
+  manifest.contract_ref.type_sha256 = '0'.repeat(64)
+  saveManifest(epDir, manifest)
+  expectFail(run(epDir, 'fri'), /contract_ref\.type_sha256.*漂移/)
 })

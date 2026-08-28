@@ -1,6 +1,7 @@
 import { createHash } from 'node:crypto'
 import fs from 'node:fs'
 import path from 'node:path'
+import { isDeepStrictEqual } from 'node:util'
 
 export class EpisodeContractError extends Error {
   constructor(message) {
@@ -70,19 +71,33 @@ function validateManifestArtifacts(value, label) {
   }
 }
 
+function validateDynamicManifestArtifacts(value, label) {
+  if (!value || typeof value !== 'object' || Array.isArray(value)) {
+    fail(`${label} 必須是 object`)
+  }
+  for (const [role, config] of Object.entries(value)) {
+    nonEmptyString(role, `${label} role`)
+    closedObject(config, `${label}.${role}`, {
+      required: ['since_episode'],
+      allowed: ['since_episode'],
+    })
+    if (!Number.isInteger(config.since_episode) || config.since_episode < 1) {
+      fail(`${label}.${role}.since_episode 必須是正整數`)
+    }
+  }
+}
+
 function validateType(type, key) {
   const label = `episode-types.types.${key}`
   const fields = [
     'id',
     'expected_weekday',
     'segment_roles',
-    'allowed_work_kinds',
-    'prohibited_work_kinds',
     'required_artifact_roles',
     'prohibited_artifact_roles',
-    'required_check_ids',
     'producer_artifacts',
     'manifest_artifacts',
+    'dynamic_manifest_artifacts',
   ]
   closedObject(type, label, { required: fields, allowed: fields })
   nonEmptyString(type.id, `${label}.id`)
@@ -90,11 +105,8 @@ function validateType(type, key) {
   if (!['wed', 'fri'].includes(type.expected_weekday)) {
     fail(`${label}.expected_weekday 只能是 wed 或 fri`)
   }
-  stringArray(type.allowed_work_kinds, `${label}.allowed_work_kinds`)
-  stringArray(type.prohibited_work_kinds, `${label}.prohibited_work_kinds`)
   stringArray(type.required_artifact_roles, `${label}.required_artifact_roles`, { nonEmpty: true })
   stringArray(type.prohibited_artifact_roles, `${label}.prohibited_artifact_roles`)
-  stringArray(type.required_check_ids, `${label}.required_check_ids`, { nonEmpty: true })
 
   if (!Array.isArray(type.segment_roles) || type.segment_roles.length !== 3) {
     fail(`${label}.segment_roles 必須恰有 3 段`)
@@ -132,12 +144,25 @@ function validateType(type, key) {
   if (new Set(producerIds).size !== producerIds.length) {
     fail(`${label}.producer_artifacts id 不得重複`)
   }
-  for (const lane of ['recording', 'release']) {
-    if (!type.producer_artifacts.some((artifact) => artifact.lane === lane)) {
-      fail(`${label}.producer_artifacts 必須至少有一個 ${lane} lane artifact`)
-    }
+  // recording lane 可以為空：例如週三錄音不必等任何盤後 producer。
+  // release lane 仍須非空，否則完整交付沒有可追蹤的資料產物。
+  if (!type.producer_artifacts.some((artifact) => artifact.lane === 'release')) {
+    fail(`${label}.producer_artifacts 必須至少有一個 release lane artifact`)
   }
   validateManifestArtifacts(type.manifest_artifacts, `${label}.manifest_artifacts`)
+  validateDynamicManifestArtifacts(type.dynamic_manifest_artifacts, `${label}.dynamic_manifest_artifacts`)
+  const manifestRoles = [
+    ...Object.keys(type.manifest_artifacts),
+    ...Object.keys(type.dynamic_manifest_artifacts),
+  ].sort()
+  const requiredRoles = [...type.required_artifact_roles].sort()
+  if (JSON.stringify(manifestRoles) !== JSON.stringify(requiredRoles)) {
+    fail(`${label}.required_artifact_roles 必須與 static＋dynamic manifest roles exact equality`)
+  }
+  const prohibitedOverlap = type.prohibited_artifact_roles.filter((role) => manifestRoles.includes(role))
+  if (prohibitedOverlap.length) {
+    fail(`${label}.prohibited_artifact_roles 與 manifest roles 衝突：${prohibitedOverlap.join('、')}`)
+  }
 }
 
 const WEEKDAY = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat']
@@ -256,15 +281,35 @@ export function assertLegacySegmentProjection(manifest, contract) {
   }
 }
 
+export function legacySegmentProjectionForType(type) {
+  if (!type || !Array.isArray(type.segment_roles)) {
+    fail('canonical episode type 缺 segment_roles')
+  }
+  return type.segment_roles.map((segment) => ({
+    n: segment.n,
+    must_include: [...segment.heading_lint_any_of],
+    note: segment.note,
+  }))
+}
+
 export function buildManifest(contract) {
+  const artifacts = renderValue(contract.type.manifest_artifacts, {
+    episode: String(contract.episode),
+    airDate: contract.registry.air_date,
+  })
+  for (const [role, config] of Object.entries(contract.type.dynamic_manifest_artifacts)) {
+    if (contract.episode < config.since_episode) continue
+    artifacts[role] = {
+      status: 'planned',
+      scope_id: role,
+      since_episode: config.since_episode,
+    }
+  }
   return {
     schema_version: 1,
     episode: contract.episode,
     slot: contract.slotType,
-    artifacts: renderValue(contract.type.manifest_artifacts, {
-      episode: String(contract.episode),
-      airDate: contract.registry.air_date,
-    }),
+    artifacts,
     contract_ref: {
       episode: contract.episodeArg,
       slot_type: contract.slotType,
@@ -272,6 +317,66 @@ export function buildManifest(contract) {
       registry_sha256: contract.sources.episodeRegistry.sha256,
     },
   }
+}
+
+export function assertManifestMatchesContract(manifest, contract) {
+  if (!manifest || typeof manifest !== 'object' || Array.isArray(manifest)) {
+    fail('manifest 根節點必須是 object')
+  }
+
+  const expected = buildManifest(contract)
+  for (const field of ['schema_version', 'episode', 'slot']) {
+    if (!isDeepStrictEqual(manifest[field], expected[field])) {
+      fail(
+        `manifest.${field} 與 canonical contract 漂移：` +
+          `expected=${JSON.stringify(expected[field])} actual=${JSON.stringify(manifest[field])}`,
+      )
+    }
+  }
+
+  closedObject(manifest.contract_ref, 'manifest.contract_ref', {
+    required: Object.keys(expected.contract_ref),
+    allowed: Object.keys(expected.contract_ref),
+  })
+  for (const field of Object.keys(expected.contract_ref)) {
+    if (manifest.contract_ref[field] !== expected.contract_ref[field]) {
+      fail(
+        `manifest.contract_ref.${field} 與 canonical contract 漂移：` +
+          `expected=${expected.contract_ref[field]} actual=${String(manifest.contract_ref[field])}`,
+      )
+    }
+  }
+
+  if (!manifest.artifacts || typeof manifest.artifacts !== 'object' || Array.isArray(manifest.artifacts)) {
+    fail('manifest.artifacts 必須是 object')
+  }
+  const actualRoles = Object.keys(manifest.artifacts).sort()
+  const expectedRoles = Object.keys(expected.artifacts).sort()
+  if (!isDeepStrictEqual(actualRoles, expectedRoles)) {
+    fail(
+      'manifest.artifacts role keys 必須與 canonical contract exact equality：' +
+        `expected=${expectedRoles.join(',')} actual=${actualRoles.join(',')}`,
+    )
+  }
+
+  for (const role of Object.keys(contract.type.manifest_artifacts)) {
+    if (!isDeepStrictEqual(manifest.artifacts[role], expected.artifacts[role])) {
+      fail(`manifest.artifacts.${role} 與 canonical static descriptor 漂移`)
+    }
+  }
+
+  for (const [role, config] of Object.entries(contract.type.dynamic_manifest_artifacts)) {
+    if (contract.episode < config.since_episode) continue
+    const actual = manifest.artifacts[role]
+    if (!actual || typeof actual !== 'object' || Array.isArray(actual)) {
+      fail(`manifest.artifacts.${role} 必須是 planned placeholder 或 materialized object`)
+    }
+    if (actual.status === 'planned' && !isDeepStrictEqual(actual, expected.artifacts[role])) {
+      fail(`manifest.artifacts.${role} planned placeholder 與 canonical contract 漂移`)
+    }
+  }
+
+  return true
 }
 
 export function loadEpisodeContract({
@@ -337,10 +442,6 @@ export function loadEpisodeContract({
       episodeRegistry: { path: episodeRegistryPath, sha256: episodeRegistry.sha256 },
     },
   }
-  contract.legacySegmentProjection = type.segment_roles.map((segment) => ({
-    n: segment.n,
-    must_include: [...segment.heading_lint_any_of],
-    note: segment.note,
-  }))
+  contract.legacySegmentProjection = legacySegmentProjectionForType(type)
   return contract
 }

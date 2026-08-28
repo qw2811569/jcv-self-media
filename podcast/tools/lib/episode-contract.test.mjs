@@ -7,6 +7,7 @@ import test from 'node:test'
 
 import {
   assertLegacySegmentProjection,
+  assertManifestMatchesContract,
   buildManifest,
   loadEpisodeContract,
 } from './episode-contract.mjs'
@@ -35,11 +36,8 @@ function fixtureType(overrides = {}) {
         note: '持倉',
       },
     ],
-    allowed_work_kinds: ['formal_reveal'],
-    prohibited_work_kinds: ['midweek_update'],
-    required_artifact_roles: ['draft', 'market_pack'],
+    required_artifact_roles: ['draft', 'title_and_description', 'research', 'rundown'],
     prohibited_artifact_roles: ['weekly_scorecard'],
-    required_check_ids: ['deliverables', 'market_pack'],
     producer_artifacts: [
       { id: 'recordingMarketPack', lane: 'recording', canonical_files: ['recording-market-pack.json'] },
       { id: 'marketPack', lane: 'release', canonical_files: ['market-pack.json'] },
@@ -50,6 +48,7 @@ function fixtureType(overrides = {}) {
       research: 'research.md',
       rundown: 'rundown.md',
     },
+    dynamic_manifest_artifacts: {},
     ...overrides,
   }
 }
@@ -111,6 +110,17 @@ test('auto 只讀 registry active_episode，producer 明列 recording/release la
   ])
 })
 
+test('無 consumer 的 work/check 政策欄位不得回塞成假 authority', (t) => {
+  for (const field of ['allowed_work_kinds', 'prohibited_work_kinds', 'required_check_ids']) {
+    const type = fixtureType({ [field]: ['looks-required-but-is-not-wired'] })
+    const podcastDir = makeRoot(t, { type })
+    assert.throws(
+      () => loadEpisodeContract({ podcastDir, episodeArg: 'ep44' }),
+      new RegExp(`schema 未宣告欄位：${field}`),
+    )
+  }
+})
+
 test('negative：producer lane 缺漏或未知值都 fail closed', (t) => {
   const missing = fixtureType()
   delete missing.producer_artifacts[0].lane
@@ -121,6 +131,21 @@ test('negative：producer lane 缺漏或未知值都 fail closed', (t) => {
   invalid.producer_artifacts[0].lane = 'cards'
   podcastDir = makeRoot(t, { type: invalid })
   assert.throws(() => loadEpisodeContract({ podcastDir, episodeArg: 'ep44' }), /lane 只能是 recording 或 release/)
+})
+
+test('recording lane 可為空，release lane 仍為必要', (t) => {
+  const noRecording = fixtureType()
+  noRecording.producer_artifacts[0].lane = 'release'
+  let podcastDir = makeRoot(t, { type: noRecording })
+  assert.doesNotThrow(() => loadEpisodeContract({ podcastDir, episodeArg: 'ep44' }))
+
+  const noRelease = fixtureType()
+  noRelease.producer_artifacts[1].lane = 'recording'
+  podcastDir = makeRoot(t, { type: noRelease })
+  assert.throws(
+    () => loadEpisodeContract({ podcastDir, episodeArg: 'ep44' }),
+    /必須至少有一個 release lane artifact/,
+  )
 })
 
 test('release preflight exception 是 optional；合法 waiver 原樣投影', (t) => {
@@ -224,4 +249,102 @@ test('新 manifest 由 type 產生且不再複製 segment_contract', (t) => {
   assert.equal(Object.hasOwn(manifest, 'segment_contract'), false)
   assert.equal(manifest.contract_ref.episode, 'ep44')
   assert.match(manifest.contract_ref.type_sha256, /^[a-f0-9]{64}$/)
+})
+
+test('dynamic manifest role 到 since_episode 必須產 planned placeholder', (t) => {
+  const type = fixtureType({
+    required_artifact_roles: [
+      'draft', 'title_and_description', 'research', 'rundown', 'weekly_taiwan_watch',
+    ],
+    dynamic_manifest_artifacts: {
+      weekly_taiwan_watch: { since_episode: 44 },
+    },
+  })
+  const podcastDir = makeRoot(t, { type })
+  const manifest = buildManifest(loadEpisodeContract({ podcastDir, episodeArg: 'ep44' }))
+
+  assert.deepEqual(manifest.artifacts.weekly_taiwan_watch, {
+    status: 'planned',
+    scope_id: 'weekly_taiwan_watch',
+    since_episode: 44,
+  })
+})
+
+test('required_artifact_roles 不得再與 static＋dynamic manifest consumer 漂移', (t) => {
+  const type = fixtureType({
+    required_artifact_roles: ['draft'],
+  })
+  const podcastDir = makeRoot(t, { type })
+  assert.throws(
+    () => loadEpisodeContract({ podcastDir, episodeArg: 'ep44' }),
+    /static＋dynamic manifest roles exact equality/u,
+  )
+})
+
+test('manifest contract_ref 的 type／registry SHA 漂移都 fail closed', (t) => {
+  const podcastDir = makeRoot(t)
+  const contract = loadEpisodeContract({ podcastDir, episodeArg: 'ep44' })
+
+  for (const field of ['type_sha256', 'registry_sha256']) {
+    const manifest = buildManifest(contract)
+    manifest.contract_ref[field] = '0'.repeat(64)
+    assert.throws(
+      () => assertManifestMatchesContract(manifest, contract),
+      new RegExp(`contract_ref\\.${field}.*漂移`),
+    )
+  }
+})
+
+test('manifest role 不得缺少、多出或漂移 static descriptor', (t) => {
+  const podcastDir = makeRoot(t)
+  const contract = loadEpisodeContract({ podcastDir, episodeArg: 'ep44' })
+
+  const missing = buildManifest(contract)
+  delete missing.artifacts.research
+  assert.throws(
+    () => assertManifestMatchesContract(missing, contract),
+    /role keys.*exact equality/,
+  )
+
+  const extra = buildManifest(contract)
+  extra.artifacts.shadow_role = 'shadow.md'
+  assert.throws(
+    () => assertManifestMatchesContract(extra, contract),
+    /role keys.*exact equality/,
+  )
+
+  const drifted = buildManifest(contract)
+  drifted.artifacts.draft = 'copy/draft.md'
+  assert.throws(
+    () => assertManifestMatchesContract(drifted, contract),
+    /artifacts\.draft.*static descriptor 漂移/,
+  )
+})
+
+test('dynamic planned placeholder 必須 exact；materialized object 留給 downstream gate', (t) => {
+  const type = fixtureType({
+    required_artifact_roles: [
+      'draft', 'title_and_description', 'research', 'rundown', 'weekly_taiwan_watch',
+    ],
+    dynamic_manifest_artifacts: {
+      weekly_taiwan_watch: { since_episode: 44 },
+    },
+  })
+  const podcastDir = makeRoot(t, { type })
+  const contract = loadEpisodeContract({ podcastDir, episodeArg: 'ep44' })
+
+  const driftedPlanned = buildManifest(contract)
+  driftedPlanned.artifacts.weekly_taiwan_watch.since_episode = 45
+  assert.throws(
+    () => assertManifestMatchesContract(driftedPlanned, contract),
+    /weekly_taiwan_watch planned placeholder.*漂移/,
+  )
+
+  const materialized = buildManifest(contract)
+  materialized.artifacts.weekly_taiwan_watch = {
+    status: 'ready',
+    scope_id: 'weekly_taiwan_watch',
+    cards: { cover: 'cards/cover.png' },
+  }
+  assert.doesNotThrow(() => assertManifestMatchesContract(materialized, contract))
 })

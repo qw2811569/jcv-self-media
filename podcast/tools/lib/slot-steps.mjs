@@ -12,8 +12,8 @@
  *   'canonical' 已 promote，下游可以吃
  */
 const PRODUCE_CHAIN = {
-  // 錄音線只收「寫稿需要的收盤資料」。它有獨立檔名，避免 release market-pack
-  // 的完整性／圖卡需求失敗時，把已足以錄音的資料一起判死。
+  // 快速市場 pack 保留為 release／背景資料。錄音 Gate 不依賴它；週三 recording
+  // lane 可以完全沒有 producer，週五則只保留正式開獎所需的 reveal chain。
   recordingMarketPack: {
     collect: 'collect-recording-market-pack',
     check: 'check-recording-market-pack',
@@ -89,9 +89,10 @@ const PRODUCE_CHAIN = {
  * 但只卡那條線，其他獨立支線照常。
  */
 export function nextSteps(state, gateResults = {}) {
-  if (!Array.isArray(state.requiredArtifactIds) || !state.requiredArtifactIds.length) {
+  if (!Array.isArray(state.requiredArtifactIds)) {
     throw new Error('nextSteps 需要 canonical requiredArtifactIds')
   }
+  if (state.requiredArtifactIds.length === 0) return []
   const required = new Set(state.requiredArtifactIds)
   for (const id of required) {
     if (!Object.hasOwn(PRODUCE_CHAIN, id)) throw new Error(`未知 producer artifact：${id}`)

@@ -212,14 +212,16 @@ EP46 起，每集在寫公開稿、出卡或挑短影音前，先建立 episode-
 ```bash
 node tools/check-audience-tone.mjs ep<N> --init-brief
 # 填完 brief
-node tools/check-audience-tone.mjs ep<N> --phase brief
+# EP50 起接著寫 research／rundown／draft，錄前唯一出口是：
+node tools/check-recording-ready.mjs ep<N>
 ```
 
-Aggregate 對所有生效集數維持安全預設 final handoff；錄音前總 gate 必須明示
-`node tools/ep-deliverables.check-all.mjs ep<N> --slot wed|fri --audience-phase brief`。
-Audience checker 一旦在 current episode dir 看到 recording binding、signoff、candidate manifest、
-`reviews/` 或任何逐字稿／SRT（含「標註版」），就拒絕 brief。這是 current-state fail-closed，
-不宣稱能證明過去從未刪檔或形成 append-only 歷史。
+EP50 起錄前不跑 full aggregate，也不跑會掃圖卡／shorts 的 audience brief child。
+`check-recording-ready.mjs` 只驗 brief 是有效 object 且檔案順序正確；完整 audience surface、
+VOICE-05 與雙 reviewer 綁定統一留到 `--phase handoff`。`--phase brief` 只保留給 EP46–49
+legacy 診斷，不是新集錄音 Gate。Audience checker 一旦在 current episode dir 看到 recording
+binding、signoff、candidate manifest、`reviews/` 或任何逐字稿／SRT（含「標註版」），仍拒絕
+legacy brief；這是 current-state fail-closed，不宣稱能證明過去從未刪檔或形成 append-only 歷史。
 
 Brief 必須綁本檔、`voice-profile-奎叔.md`、`card-format-system.md` 的 current SHA-256，並填：
 
@@ -305,16 +307,17 @@ VOICE-05 scan universe 之外；它們只算 brief 期 post-record marker。這�
 node tools/audit-script-progression.mjs ep<N>
 ```
 
-`audit-script-progression.mjs` 是**手動診斷 CLI**，沒有 aggregate／CI 自動 caller；錄前例行可見性
-由 `check-audience-tone.mjs --phase brief` 這個 aggregate child 承擔，不得把 inventory 有列檔案
-誤寫成 audit CLI 會自動執行。
+`audit-script-progression.mjs` 是**手動診斷 CLI**，沒有 aggregate／CI 自動 caller。EP50 起錄前
+不自動掃公開 surface；final handoff 才由 audience checker 重掃 current 成品。不得把 inventory
+有列檔案誤寫成 audit CLI 會自動執行。
 
 scanner 只列出收窄的反差 thesis 與 `NO-DIRECTIVE` (b)(c) 候選；有候選仍 exit 0，只有 CLI／I/O／surface 解析失敗才 exit 2。Visible-text normalization 會移除 Unicode `Default_Ignorable_Code_Point`；Markdown／HTML／SRT rendered entity、inline styling tag 與 comment 不得把肉眼連續字拆開，HTML 相鄰 block、SRT cue 與純文字逐字稿相鄰實體行也保留中文跨行 discovery。`lint-ignore` comment 不能壓掉 VOICE-05 candidate；「標註版」也照掃。`--init-signoff` 會把 current candidate manifest 綁進 review subject；handoff 則獨立重掃，要求兩名 reviewer **各自**精確覆蓋全部 candidate、引用 current quote，並互相引用對方 structured receipt SHA。少一項、多一項、舊 hash、quote 漂移、兩人裁決不一致或任何 `rewrite` 都 BLOCK。
 
-EP47 起跑 `--phase brief` 時，Audience child 本身也會掃 current surface：首行有 surface 就印
+EP47–49 legacy 跑 `--phase brief` 時，Audience child 本身也會掃 current surface：首行有 surface就印
 `VOICE-05=REPORT candidates=<n> surfaces=<n>`，無可掃 surface 則印
-`VOICE-05=DEFERRED(no-scannable-artifact)`。`REPORT` 即使命中仍 exit 0；它是錄前可見性，不是語意
-PASS。`DEFERRED` 也不是「零 candidate」，只代表目前還沒有可掃的公開文字 artifact。
+`VOICE-05=DEFERRED(no-scannable-artifact)`。`REPORT` 即使命中仍 exit 0；它不是語意 PASS。
+`DEFERRED` 也不是「零 candidate」，只代表目前還沒有可掃的公開文字 artifact。EP50 起不把這條
+legacy surface scan 接回錄音關鍵路徑。
 
 `callback`／`recap`／`transition`／`listener_orientation` 不能只填 enum：前兩者要指回 current artifact 的另一行／段落，`listener_orientation` 要有不同於 candidate 本身的 target anchor；`transition_from`／`transition_to` 必須在 candidate 的同一 representation 前後，兩側各距 1–2 units。純文字逐字稿以非空 physical line 作 review unit，candidate location 使用 scan-time provenance，不靠 receipt 再搜尋 occurrence；單一 typed anchor 若橫跨多個 unit（尤其同時吃到 candidate）直接不成立。Supported contrast 的 `contrast_x`／`contrast_y` 必須解析到不同 current location，且至少一側落在 candidate current unit；`first_person_self_strategy` 必須另附 candidate 外的 `self_strategy_context` 與第一人稱策略 marker。Reviewer model 必須能唯一解析到已知 provider family；unknown 或同時命中多 family 的含糊字串直接 BLOCK。
 

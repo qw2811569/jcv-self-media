@@ -187,6 +187,15 @@ test('baseline：官方日曆導出 2026-08-14(Fri)，雙窗分欄且八列 exac
   assert.equal(doc.rows.find((row) => row.id === '8299').market, '上櫃')
 })
 
+test('v3 母體數量由 frozen source 決定，不把八檔寫死', () => {
+  const inputs = makeInputs()
+  inputs.lock.scoring_population.codes = inputs.lock.scoring_population.codes.slice(0, 7)
+  inputs.sourceCalls = inputs.sourceCalls.slice(0, 7)
+  const doc = buildRevealScanContract(inputs)
+  assert.equal(validateRevealScanContract(doc, inputs.lock), true)
+  assert.deepEqual(doc.rows.map((row) => row.id), inputs.lock.scoring_population.codes)
+})
+
 test('stored checker：既有 contract 必須重走 validator，不能靠檔案存在冒充 canonical', (t) => {
   const podcastDir = fs.mkdtempSync(path.join(os.tmpdir(), 'reveal-scan-check-'))
   t.after(() => fs.rmSync(podcastDir, { recursive: true, force: true }))

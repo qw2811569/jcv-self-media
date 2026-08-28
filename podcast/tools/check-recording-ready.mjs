@@ -15,20 +15,33 @@ const REQUIRED_AUTHORING_FILES = Object.freeze([
   { rel: 'research.md', kind: 'text' },
   { rel: 'rundown.md', kind: 'text' },
   { rel: 'draft.md', kind: 'text' },
-  { rel: 'title-and-description.md', kind: 'text' },
-  { rel: 'insight-spine.json', kind: 'json' },
 ])
 
-const RECORDING_PRODUCERS = Object.freeze({
-  wed: Object.freeze(['recordingMarketPack']),
-  fri: Object.freeze(['recordingMarketPack', 'revealScan', 'revealDaily', 'verdicts']),
-})
+const EDITORIAL_RESEARCH_FILES = Object.freeze([
+  { rel: 'research-codex.md', kind: 'text', minChars: 600, maxChars: 1800 },
+  { rel: 'research-claude.md', kind: 'text', minChars: 600, maxChars: 1800 },
+  { rel: 'editorial-debate.md', kind: 'text', minChars: 200 },
+  { rel: 'editorial-thesis.md', kind: 'text', minChars: 150 },
+])
 
-const RECORDING_CANONICAL_FILES = Object.freeze({
-  recordingMarketPack: Object.freeze(['recording-market-pack.json']),
-  revealScan: Object.freeze(['reveal-scan-contract.json']),
-  revealDaily: Object.freeze(['reveal-daily.json']),
-  verdicts: Object.freeze(['verdicts.computed.json']),
+const FRIDAY_EVENT_FILES = Object.freeze([
+  { rel: 'event-review-verdicts.json', kind: 'json' },
+  { rel: 'event-forward-register.json', kind: 'json' },
+])
+
+const MAX_FIRST_SEGMENT_CHARS = 900
+const SINCE_FIRST_SEGMENT_CAP = 50
+
+// 這張表是 recording gate 真正有 checker 的 producer mapping。錄音 lane 的
+// producer 名單仍以 episode type 為 authority；兩邊必須 exact equality，否則
+// 新 producer 會在補上 checker 前 fail closed，不能被既有迴圈靜默忽略。
+const RECORDING_PRODUCER_CHECKERS = Object.freeze({
+  wed: Object.freeze({}),
+  fri: Object.freeze({
+    revealScan: Object.freeze(['reveal-scan-contract.json']),
+    revealDaily: Object.freeze(['reveal-daily.json']),
+    verdicts: Object.freeze(['verdicts.computed.json']),
+  }),
 })
 
 function usage() {
@@ -64,7 +77,11 @@ function isPlainObject(value) {
   return value !== null && typeof value === 'object' && !Array.isArray(value)
 }
 
-function inspectRequiredFile(file, { rel, kind }) {
+function countSubstantiveCharacters(source) {
+  return Array.from(source.replace(/\s/gu, '')).length
+}
+
+function inspectRequiredFile(file, { rel, kind, minChars = 0, maxChars = 0 }) {
   if (!fs.existsSync(file)) return `缺 ${rel}`
   let stat
   try {
@@ -80,7 +97,16 @@ function inspectRequiredFile(file, { rel, kind }) {
     return `${rel} 無法讀取：${error.message}`
   }
   if (!source.trim()) return `${rel} 是空檔`
-  if (kind !== 'json') return null
+  if (kind !== 'json') {
+    const count = countSubstantiveCharacters(source)
+    if (minChars > 0 && count < minChars) {
+      return `${rel} 實質內容不足：${count} 字，至少 ${minChars} 字`
+    }
+    if (maxChars > 0 && count > maxChars) {
+      return `${rel} 過長：${count} 字，最多 ${maxChars} 字；原始表格與長引用請留在 intake／source notes`
+    }
+    return null
+  }
   try {
     if (!isPlainObject(JSON.parse(source))) return `${rel} 根節點必須是 object`
   } catch (error) {
@@ -89,28 +115,296 @@ function inspectRequiredFile(file, { rel, kind }) {
   return null
 }
 
-function inspectDraftSegments(contract, episodeDir) {
-  let draft
+// draft 的段落切點只能由 Markdown heading line 決定。舊版用 draft.indexOf(token)
+// 搜裸 token，正文一提到「開獎」「持倉」就被當成下一段起點；EP48 更極端——第一個
+// heading 自己就叫「## 第一段 · 大盤週報＋上週四件事開獎＋下週雷達」，第二段的切點
+// 落在第一段自己的標題裡，第一段字數量到個位數，900 字上限等於沒有。
+// fenced code、HTML 註解與 heading 之外的行都不是段落邊界。
+function visibleLines(source) {
+  const lines = []
+  let offset = 0
+  let fence = null
+  let comment = false
+  for (const rawLine of source.split('\n')) {
+    const line = rawLine.endsWith('\r') ? rawLine.slice(0, -1) : rawLine
+    let text = line
+    if (comment) {
+      const end = text.indexOf('-->')
+      if (end === -1) text = ''
+      else {
+        text = text.slice(end + 3)
+        comment = false
+      }
+    }
+    text = text.replace(/<!--[\s\S]*?-->/gu, '')
+    const open = text.indexOf('<!--')
+    if (open !== -1) {
+      text = text.slice(0, open)
+      comment = true
+    }
+    const marker = text.match(/^\s*(`{3,}|~{3,})/u)?.[1] ?? null
+    if (fence === null && marker) {
+      fence = { character: marker[0], length: marker.length }
+    } else if (fence !== null) {
+      const closing = text.match(/^\s*(`{3,}|~{3,})\s*$/u)?.[1] ?? null
+      if (
+        closing
+        && closing[0] === fence.character
+        && closing.length >= fence.length
+      ) fence = null
+    } else {
+      lines.push({ text, offset })
+    }
+    offset += rawLine.length + 1
+  }
+  return lines
+}
+
+function parseDraftHeadings(source) {
+  const headings = []
+  for (const line of visibleLines(source)) {
+    const match = line.text.match(/^(#{1,6})\s+(.*\S)\s*$/u)
+    if (match) headings.push({ level: match[1].length, text: match[2], offset: line.offset })
+  }
+  return headings
+}
+
+function matchSegmentsAtLevel(headings, segments, level) {
+  const candidates = headings.filter((heading) => heading.level === level)
+  const picked = []
+  let cursor = 0
+  for (const segment of segments) {
+    const index = candidates.findIndex(
+      (heading, position) => position >= cursor
+        && segment.heading_lint_any_of.some((token) => heading.text.includes(token)),
+    )
+    if (index === -1) return picked
+    picked.push(candidates[index])
+    cursor = index + 1
+  }
+  return picked
+}
+
+// 三段 heading 必須落在同一個 heading 層級：子標題不能結束它自己的母段。
+// EP48 第一段底下就有「### 上禮拜我盯的四件事，開獎」，只 anchor `^#{1,6}` 仍會在那裡切。
+function selectSegmentHeadings(headings, segments) {
+  const levels = [...new Set(headings.map((heading) => heading.level))].sort((a, b) => a - b)
+  let best = []
+  for (const level of levels) {
+    const picked = matchSegmentsAtLevel(headings, segments, level)
+    if (picked.length === segments.length) return picked
+    if (picked.length > best.length) best = picked
+  }
+  return best
+}
+
+function sortedSegments(contract) {
+  return [...contract.type.segment_roles].sort((a, b) => a.n - b.n)
+}
+
+function readDraft(episodeDir) {
   try {
-    draft = fs.readFileSync(path.join(episodeDir, 'draft.md'), 'utf8')
+    return fs.readFileSync(path.join(episodeDir, 'draft.md'), 'utf8')
+  } catch {
+    return null
+  }
+}
+
+function inspectDraftSegments(contract, episodeDir) {
+  const draft = readDraft(episodeDir)
+  if (draft === null) return []
+  const segments = sortedSegments(contract)
+  const headings = parseDraftHeadings(draft)
+  const picked = selectSegmentHeadings(headings, segments)
+  if (picked.length === segments.length) return []
+  const missing = segments[picked.length]
+  const tokens = missing.heading_lint_any_of
+  const seenInHeading = headings.some((heading) => tokens.some((token) => heading.text.includes(token)))
+  const hint = seenInHeading
+    ? '（token 有出現在 heading，但不符「同層級且依序」的段落切分；正文裸字不算 heading）'
+    : ''
+  return [`draft.md 第${missing.n}段缺 canonical heading token：${tokens.join('／')}${hint}`]
+}
+
+function spokenCharacterCount(source) {
+  const withoutLinkTargets = visibleLines(source)
+    .map((line) => line.text)
+    .join('\n')
+    .replace(/\[([^\]]+)\]\([^)]+\)/gu, '$1')
+  return Array.from(withoutLinkTargets.replace(/[\s#>*_~`(){}|\\-]/gu, '')).length
+}
+
+function inspectFirstSegmentLength(contract, episodeDir) {
+  if (contract.episode < SINCE_FIRST_SEGMENT_CAP) return []
+  const draft = readDraft(episodeDir)
+  if (draft === null) return []
+  const segments = sortedSegments(contract)
+  if (segments.length < 2) return []
+  const picked = selectSegmentHeadings(parseDraftHeadings(draft), segments)
+  if (picked.length < 2) return []
+  const count = spokenCharacterCount(draft.slice(picked[0].offset, picked[1].offset))
+  if (count <= MAX_FIRST_SEGMENT_CHARS) return []
+  return [
+    `draft.md 第一段約 ${count} 字，超過錄音上限 ${MAX_FIRST_SEGMENT_CHARS} 字（預設 30–45 秒，硬上限 3 分鐘）`,
+  ]
+}
+
+function firstSegmentVisibleText(contract, episodeDir) {
+  const draft = readDraft(episodeDir)
+  if (draft === null) return null
+  const segments = sortedSegments(contract)
+  if (segments.length < 2) return null
+  const picked = selectSegmentHeadings(parseDraftHeadings(draft), segments)
+  if (picked.length < 2) return null
+  return visibleLines(draft.slice(picked[0].offset, picked[1].offset))
+    .map((line) => line.text)
+    .join('\n')
+    .replace(/\[([^\]]+)\]\([^)]+\)/gu, '$1')
+}
+
+function numericDateSpeechForms(iso) {
+  const [, month, day] = iso.split('-').map(Number)
+  return [iso, `${month}月${day}日`, `${month}月${day}號`, `${month}/${day}`]
+}
+
+// frozen late-start 若只把 gap 藏在 JSON/comment，聽眾還是會把市場敘事
+// 理解成「截至今天收盤」。這裡只讀第一段可見口播，要求：
+// 1) exact frozen price as-of；2) 明說不含 air date。fence/comment 都不算。
+function inspectLateStartVisibleAsOf(contract, episodeDir) {
+  if (contract.episode < 50) return []
+  const intakeFile = path.join(episodeDir, 'editorial-intake.late-start.json')
+  if (!fs.existsSync(intakeFile)) return []
+  let intake
+  try {
+    intake = JSON.parse(fs.readFileSync(intakeFile, 'utf8'))
+  } catch {
+    return [] // intake checker 會回報 JSON 錯誤。
+  }
+  if (!Array.isArray(intake.gap_labels)
+    || !intake.gap_labels.some((label) => label?.id === 'air_date_market_session_intentionally_excluded')) {
+    return [] // intake checker 會回報 gap 缺失；這裡只驗口播投影。
+  }
+  const priceAsOf = String(intake.data_cutoff?.price_as_of ?? '').slice(0, 10)
+  const airDate = contract.registry.air_date
+  if (!/^\d{4}-\d{2}-\d{2}$/u.test(priceAsOf)) return []
+  const speech = firstSegmentVisibleText(contract, episodeDir)
+  if (speech === null) return [] // heading/file gate 會回報。
+  const issues = []
+  const compactSpeechLines = speech.split('\n').map((line) => line.replace(/\s/gu, ''))
+  const escapeRegex = (value) => value.replace(/[.*+?^${}()|[\]\\]/gu, '\\$&')
+  const asOfForms = numericDateSpeechForms(priceAsOf)
+  const hasMarketAsOf = asOfForms.some((form) => {
+    const exact = escapeRegex(form)
+    const pattern = new RegExp(`(?:截至|資料到|數據到|行情到|盤勢到)${exact}|${exact}(?:收盤)?為止`, 'u')
+    return compactSpeechLines.some((line) => pattern.test(line))
+  })
+  if (!hasMarketAsOf) {
+    issues.push(`draft.md 第一段必須可見口播 frozen market exact as-of ${priceAsOf}（可用 ${asOfForms[1]}）`)
+  }
+  const airDateForms = [...numericDateSpeechForms(airDate), '今天', '本集播出日']
+  const marketContext = '(?:市場|盤勢|行情|數據|資料|快照|大盤)'
+  const excluded = airDateForms.some((form) => {
+    const target = escapeRegex(form)
+    const exclusion = `(?:不含|不包括|未含|未包含|排除)${target}`
+    const pattern = new RegExp(`${marketContext}.{0,24}${exclusion}|${exclusion}.{0,24}${marketContext}`, 'u')
+    return compactSpeechLines.some((line) => pattern.test(line))
+  })
+  if (!excluded) {
+    issues.push(`draft.md 第一段必須可見明說市場快照不含 air date ${airDate}（例：不含今天）`)
+  }
+  return issues
+}
+
+function authoringFilesFor(contract) {
+  return [
+    ...REQUIRED_AUTHORING_FILES,
+    ...(contract.episode >= 50 ? EDITORIAL_RESEARCH_FILES : []),
+    ...(contract.episode >= 50 && contract.slotType === 'fri' ? FRIDAY_EVENT_FILES : []),
+  ]
+}
+
+function inspectEditorialOrder(contract, episodeDir) {
+  if (contract.episode < 50) return []
+  const thesis = path.join(episodeDir, 'editorial-thesis.md')
+  if (!fs.existsSync(thesis)) return []
+  let thesisMtime
+  try {
+    thesisMtime = fs.statSync(thesis).mtimeMs
   } catch {
     return []
   }
   const issues = []
-  let cursor = 0
-  for (const segment of [...contract.type.segment_roles].sort((a, b) => a.n - b.n)) {
-    const offsets = segment.heading_lint_any_of
-      .map((token) => draft.indexOf(token, cursor))
-      .filter((offset) => offset >= 0)
-    if (offsets.length === 0) {
-      issues.push(
-        `draft.md 第${segment.n}段缺 canonical heading token：${segment.heading_lint_any_of.join('／')}`,
-      )
-      continue
+  const baseIntake = fs.existsSync(path.join(episodeDir, 'editorial-intake.late-start.json'))
+    ? path.join(episodeDir, 'editorial-intake.late-start.json')
+    : path.join(episodeDir, 'editorial-intake.preclose.json')
+  if (fs.existsSync(baseIntake)) {
+    try {
+      const intakeMtime = fs.statSync(baseIntake).mtimeMs
+      for (const rel of ['research-codex.md', 'research-claude.md']) {
+        const memo = path.join(episodeDir, rel)
+        if (fs.existsSync(memo) && fs.statSync(memo).mtimeMs < intakeMtime) {
+          issues.push(`${rel} 必須在 ${path.basename(baseIntake)} 後重新研究；目前 memo 比 current 候選底舊`)
+        }
+      }
+    } catch {
+      // intake checker 會回報不可讀；這裡不重複。
     }
-    cursor = Math.min(...offsets) + 1
+  }
+  const postclose = path.join(episodeDir, 'editorial-intake.postclose-delta.json')
+  if (contract.slotType === 'fri' && fs.existsSync(postclose)) {
+    try {
+      const delta = JSON.parse(fs.readFileSync(postclose, 'utf8'))
+      const candidateMembershipChanged = [
+        'top_entered', 'top_exited', 'bottom_entered', 'bottom_exited',
+      ].some((key) => Array.isArray(delta.candidate_delta?.[key]) && delta.candidate_delta[key].length > 0)
+      const conferenceSetChanged = [
+        'added_events', 'removed_events', 'presentation_added',
+      ].some((key) => Array.isArray(delta.conference_delta?.[key]) && delta.conference_delta[key].length > 0)
+      if ((candidateMembershipChanged || conferenceSetChanged)
+        && thesisMtime < fs.statSync(postclose).mtimeMs) {
+        issues.push('postclose delta 改變候選成員／法說母體；editorial-thesis.md 必須在 delta 後重審（mtime 只證明重審時序，維持／修正／撤回仍由人審）')
+      }
+    } catch {
+      // editorial intake checker 會回報 JSON／hash 問題；這裡只做編輯新鮮度投影。
+    }
+  }
+  const debate = path.join(episodeDir, 'editorial-debate.md')
+  if (fs.existsSync(debate)) {
+    try {
+      const debateMtime = fs.statSync(debate).mtimeMs
+      for (const rel of ['research-codex.md', 'research-claude.md']) {
+        const memo = path.join(episodeDir, rel)
+        if (fs.existsSync(memo) && fs.statSync(memo).mtimeMs > debateMtime) {
+          issues.push(`${rel} 必須在 editorial-debate.md 前獨立完成；目前 memo 比 debate 新`)
+        }
+      }
+      if (debateMtime > thesisMtime) {
+        issues.push('editorial-debate.md 必須在 editorial-thesis.md 前完成；目前 debate 比 thesis 新')
+      }
+    } catch {
+      // inspectRequiredFile 會回報無法讀取；這裡不重複。
+    }
+  }
+  for (const rel of ['audience-brief.json', 'research.md', 'rundown.md', 'draft.md']) {
+    const target = path.join(episodeDir, rel)
+    if (!fs.existsSync(target)) continue
+    try {
+      if (fs.statSync(target).mtimeMs < thesisMtime) {
+        issues.push(`editorial-thesis.md 必須在 ${rel} 前選定；目前 thesis 比 ${rel} 新`)
+      }
+    } catch {
+      // inspectRequiredFile 會回報無法讀取；這裡不重複。
+    }
   }
   return issues
+}
+
+function inspectEditorialIntakePresence(contract, episodeDir) {
+  if (contract.episode < 50) return []
+  const preclose = fs.existsSync(path.join(episodeDir, 'editorial-intake.preclose.json'))
+  const lateStart = fs.existsSync(path.join(episodeDir, 'editorial-intake.late-start.json'))
+  if (preclose || lateStart) return []
+  return ['缺 editorial intake 候選底：需 editorial-intake.preclose.json 或 editorial-intake.late-start.json']
 }
 
 function safeArtifactPath(episodeDir, rel) {
@@ -127,14 +421,6 @@ function safeArtifactPath(episodeDir, rel) {
 function commandForProducer(id, { episodeArg, episodeDir, podcastDir }) {
   const tool = (name) => path.join(podcastDir, 'tools', name)
   switch (id) {
-    case 'recordingMarketPack':
-      return [[
-        tool('check-market-pack.mjs'),
-        '--pack',
-        path.join(episodeDir, 'recording-market-pack.json'),
-        '--profile',
-        'recording',
-      ]]
     case 'revealScan':
       return [[tool('collect-reveal-scan.mjs'), episodeArg, '--check']]
     case 'revealDaily':
@@ -149,12 +435,28 @@ function commandForProducer(id, { episodeArg, episodeDir, podcastDir }) {
   }
 }
 
-function commandsForAuthoring({ episodeArg, episodeDir, podcastDir }) {
+function commandsForAuthoring({ contract, episodeDir, podcastDir }) {
   const tool = (name) => path.join(podcastDir, 'tools', name)
+  const preclose = fs.existsSync(path.join(episodeDir, 'editorial-intake.preclose.json'))
+  const lateStart = fs.existsSync(path.join(episodeDir, 'editorial-intake.late-start.json'))
+  const intakeCommands = contract.episode < 50
+    ? []
+    : lateStart
+      ? [[tool('check-editorial-intake.mjs'), contract.episodeArg, '--phase', 'late-start']]
+      : preclose
+        ? [
+            [tool('check-editorial-intake.mjs'), contract.episodeArg, '--phase', 'preclose'],
+            ...(contract.slotType === 'fri'
+              ? [[tool('check-editorial-intake.mjs'), contract.episodeArg, '--phase', 'postclose']]
+              : []),
+          ]
+        : []
   return [
-    [tool('check-audience-tone.mjs'), episodeArg, '--phase', 'brief'],
+    ...intakeCommands,
     [tool('lint-deliverable.mjs'), path.join(episodeDir, 'draft.md')],
-    [tool('lint-deliverable.mjs'), path.join(episodeDir, 'title-and-description.md')],
+    ...(contract.episode >= 50 && contract.slotType === 'fri'
+      ? [[tool('check-friday-events.mjs'), contract.episodeArg]]
+      : []),
   ]
 }
 
@@ -192,9 +494,6 @@ function inspectProducerJson(file, id, episodeArg, episodeNumber) {
   const baseProblem = inspectRequiredFile(file, { rel, kind: 'json' })
   if (baseProblem) return `${id}: ${baseProblem}`
   const value = JSON.parse(fs.readFileSync(file, 'utf8'))
-  if (id === 'recordingMarketPack' && value.episode !== episodeNumber) {
-    return `${id}: ${rel}.episode=${String(value.episode)}，應為 ${episodeNumber}`
-  }
   if (['revealDaily', 'verdicts'].includes(id) && value.episode !== episodeArg) {
     return `${id}: ${rel}.episode=${String(value.episode)}，應為 ${episodeArg}`
   }
@@ -215,9 +514,6 @@ function inspectProducer({ definition, id, episodeArg, episodeDir, episodeNumber
     if (problem) issues.push(problem)
   }
 
-  if (id === 'recordingMarketPack' && fs.existsSync(path.join(episodeDir, 'recording-market-pack.draft.json'))) {
-    issues.push('recordingMarketPack: recording-market-pack.draft.json 仍存在，current producer state 不是 canonical')
-  }
   if (issues.length) return issues
 
   for (const command of commandForProducer(id, { episodeArg, episodeDir, podcastDir })) {
@@ -228,60 +524,6 @@ function inspectProducer({ definition, id, episodeArg, episodeDir, episodeNumber
     }
   }
   return issues
-}
-
-function recordingFreshnessContract(file, contract) {
-  try {
-    const pack = JSON.parse(fs.readFileSync(file, 'utf8'))
-    const freshness = pack.extensions?.recording_freshness
-    const fetchedDate = String(pack.fetched_at ?? '').slice(0, 10)
-    if (fetchedDate !== contract.registry.air_date) {
-      return {
-        issue: `recordingMarketPack: fetched_at 必須屬於本集錄音日 ${contract.registry.air_date}，收到 ${String(pack.fetched_at ?? '缺')}；禁止沿用同集較早 pack`,
-        review: null,
-      }
-    }
-    const priceAsOf = String(freshness?.price_as_of ?? '')
-    if (contract.registry.exception === null && priceAsOf !== contract.registry.air_date) {
-      return {
-        issue: `recordingMarketPack: 無 exception 時 price_as_of 必須等於 air_date ${contract.registry.air_date}，收到 ${priceAsOf || '缺'}`,
-        review: null,
-      }
-    }
-    if (contract.registry.exception !== null) {
-      const airMs = Date.parse(`${contract.registry.air_date}T00:00:00Z`)
-      const priceMs = Date.parse(`${priceAsOf}T00:00:00Z`)
-      const lagDays = (airMs - priceMs) / 86_400_000
-      if (!Number.isInteger(lagDays) || lagDays < 0 || lagDays > 3) {
-        return {
-          issue: `recordingMarketPack: exception 集的 price_as_of 必須在 air_date 前 0–3 日，收到 ${priceAsOf || '缺'}（air_date=${contract.registry.air_date}）`,
-          review: null,
-        }
-      }
-    }
-    if (freshness?.is_fallback !== true) return { issue: null, review: null }
-    return { issue: null, review: [
-      'recordingMarketPack: 法人資料尚未發布，錄音前須由主持人確認分層 as-of',
-      `price_as_of=${String(freshness.price_as_of ?? '缺')}`,
-      `institutional_as_of=${String(freshness.institutional_as_of ?? '缺')}`,
-      `reason=${String(freshness.fallback_reason ?? '缺')}`,
-    ].join('；') }
-  } catch {
-    return { issue: null, review: null }
-  }
-}
-
-function checkInsight({ episodeArg, podcastDir }) {
-  const command = [
-    path.join(podcastDir, 'tools', 'check-insight-spine.mjs'),
-    episodeArg,
-    '--podcast-dir',
-    podcastDir,
-  ]
-  const result = runNodeTool(command, { podcastDir })
-  if (result.exitCode === 0) return { status: 'PASS', diagnostic: result.diagnostic }
-  if (result.exitCode === 3) return { status: 'REVISE', diagnostic: result.diagnostic }
-  return { status: 'BLOCKED', diagnostic: result.diagnostic }
 }
 
 export function checkRecordingReady({ episodeArg, podcastDir = DEFAULT_PODCAST_DIR }) {
@@ -303,14 +545,18 @@ export function checkRecordingReady({ episodeArg, podcastDir = DEFAULT_PODCAST_D
   const episodeDir = path.join(root, contract.episodeArg)
   const issues = []
   const reviewReasons = []
-  for (const descriptor of REQUIRED_AUTHORING_FILES) {
+  for (const descriptor of authoringFilesFor(contract)) {
     const problem = inspectRequiredFile(path.join(episodeDir, descriptor.rel), descriptor)
     if (problem) issues.push(problem)
   }
   issues.push(...inspectDraftSegments(contract, episodeDir))
+  issues.push(...inspectFirstSegmentLength(contract, episodeDir))
+  issues.push(...inspectLateStartVisibleAsOf(contract, episodeDir))
+  issues.push(...inspectEditorialOrder(contract, episodeDir))
+  issues.push(...inspectEditorialIntakePresence(contract, episodeDir))
 
   for (const command of commandsForAuthoring({
-    episodeArg: contract.episodeArg,
+    contract,
     episodeDir,
     podcastDir: root,
   })) {
@@ -322,52 +568,44 @@ export function checkRecordingReady({ episodeArg, podcastDir = DEFAULT_PODCAST_D
     }
   }
 
-  const producerIds = RECORDING_PRODUCERS[contract.slotType]
-  if (!producerIds) {
+  const checkerMapping = RECORDING_PRODUCER_CHECKERS[contract.slotType]
+  if (!checkerMapping) {
     issues.push(`未知錄音集型：${contract.slotType}`)
   } else {
-    const definitions = new Map(contract.type.producer_artifacts.map((item) => [item.id, item]))
-    for (const id of producerIds) {
-      const definition = definitions.get(id)
-      if (!definition) {
-        issues.push(`episode-types ${contract.slotType} 缺 recording producer ${id}`)
-        continue
-      }
-      if (definition.lane !== 'recording') {
-        issues.push(`episode-types ${contract.slotType}.${id}.lane 必須是 recording，收到 ${String(definition.lane)}`)
-        continue
-      }
-      const expectedFiles = RECORDING_CANONICAL_FILES[id]
-      if (!expectedFiles || JSON.stringify(definition.canonical_files) !== JSON.stringify(expectedFiles)) {
-        issues.push(
-          `episode-types ${contract.slotType}.${id}.canonical_files 必須 exact ${JSON.stringify(expectedFiles ?? [])}，收到 ${JSON.stringify(definition.canonical_files)}`,
-        )
-        continue
-      }
-      const producerIssues = inspectProducer({
-        definition,
-        id,
-        episodeArg: contract.episodeArg,
-        episodeDir,
-        episodeNumber: contract.episode,
-        podcastDir: root,
-      })
-      issues.push(...producerIssues)
-      if (id === 'recordingMarketPack' && producerIssues.length === 0) {
-        const freshness = recordingFreshnessContract(
-          path.join(episodeDir, 'recording-market-pack.json'),
-          contract,
-        )
-        if (freshness.issue) issues.push(freshness.issue)
-        if (freshness.review) reviewReasons.push(freshness.review)
+    const definitions = contract.type.producer_artifacts.filter((item) => item.lane === 'recording')
+    const typeIds = definitions.map((item) => item.id).sort()
+    const checkerIds = Object.keys(checkerMapping).sort()
+    if (JSON.stringify(typeIds) !== JSON.stringify(checkerIds)) {
+      const withoutChecker = typeIds.filter((id) => !checkerIds.includes(id))
+      const withoutType = checkerIds.filter((id) => !typeIds.includes(id))
+      const details = [
+        withoutChecker.length ? `未接 checker：${withoutChecker.join('、')}` : null,
+        withoutType.length ? `checker mapping 無對應 recording producer：${withoutType.join('、')}` : null,
+      ].filter(Boolean).join('；')
+      issues.push(
+        `episode-types ${contract.slotType} 的 recording producer ids 必須與 checker mapping exact equality（${details}）`,
+      )
+    } else {
+      for (const definition of definitions) {
+        const id = definition.id
+        const expectedFiles = checkerMapping[id]
+        if (JSON.stringify(definition.canonical_files) !== JSON.stringify(expectedFiles)) {
+          issues.push(
+            `episode-types ${contract.slotType}.${id}.canonical_files 必須 exact ${JSON.stringify(expectedFiles)}，收到 ${JSON.stringify(definition.canonical_files)}`,
+          )
+          continue
+        }
+        const producerIssues = inspectProducer({
+          definition,
+          id,
+          episodeArg: contract.episodeArg,
+          episodeDir,
+          episodeNumber: contract.episode,
+          podcastDir: root,
+        })
+        issues.push(...producerIssues)
       }
     }
-  }
-
-  if (!issues.some((issue) => issue.startsWith('缺 insight-spine.json') || issue.includes('insight-spine.json JSON'))) {
-    const insight = checkInsight({ episodeArg: contract.episodeArg, podcastDir: root })
-    if (insight.status === 'BLOCKED') issues.push(`insightSpine: ${insight.diagnostic}`)
-    if (insight.status === 'REVISE') reviewReasons.push(`insightSpine: ${insight.diagnostic}`)
   }
 
   const status = issues.length ? 'BLOCKED' : reviewReasons.length ? 'REVIEW_REQUIRED' : 'READY'

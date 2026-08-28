@@ -1249,6 +1249,17 @@ test('CLI 對 EP45 明印 legacy N/A；--init-brief 不覆寫既有檔', (t) => 
   assert.match(second.stderr, /不覆寫/)
 })
 
+test('EP50 --init-brief 下一步指向 recording-ready，不再引導 brief phase', (t) => {
+  const { podcastDir, episodeDir } = fixture(t, 50)
+  clearPostRecordMarkers(episodeDir, 50)
+  const child = spawnSync(process.execPath, [cli, 'ep50', '--init-brief', '--podcast-dir', podcastDir], {
+    encoding: 'utf8',
+  })
+  assert.equal(child.status, 0, `${child.stdout}${child.stderr}`)
+  assert.match(child.stdout, /check-recording-ready\.mjs ep50/)
+  assert.doesNotMatch(child.stdout, /--phase brief/)
+})
+
 test('EP47 brief 只允許明示且 current episode dir 尚無 post-record marker', (t) => {
   const { podcastDir, episodeDir } = fixture(t, 47)
   const brief = validBrief(podcastDir, 47)

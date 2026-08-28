@@ -26,14 +26,14 @@ test('Claude 與 Codex 都能 discovery podcast-episode，Codex adapter 只指 c
   assert.doesNotMatch(agents, /## 每次都先做|## Final exit/)
 })
 
-test('Podcast skill 的第一條線包含 audience brief、card canonical 與 handoff receipt', () => {
+test('Podcast skill 分開錄前 READY 與錄後 audience/card handoff', () => {
   const skill = read('.claude/skills/podcast-episode/SKILL.md')
   for (const required of [
     'podcast/INDEX.md',
     'audience-and-tone.md',
     'voice-profile-奎叔.md',
     'card-format-system.md',
-    'check-audience-tone.mjs ep<N> --phase brief',
+    'check-recording-ready.mjs ep<N>',
     'check-audience-tone.mjs ep<N> --phase handoff',
     'CARD-AUD-01',
     'CARD-COVER-02',
@@ -49,10 +49,12 @@ test('INDEX、PLAYBOOK、handoff 與 aggregate 都接到同一支 audience/tone 
   const aggregate = read('podcast/tools/ep-deliverables.check-all.mjs')
   const cardProcess = read('podcast/tools/check-card-process.mjs')
 
-  assert.match(index, /任何公開內容先讀 \[`audience-and-tone\.md`]/)
-  assert.match(index, /EP46 起建立並通過 `ep<N>\/audience-brief\.json`/)
+  assert.match(index, /先獨立研究、選主張，不用 audience form 預先限定答案/)
+  assert.match(index, /主張選完後，公開內容才讀 \[`audience-and-tone\.md`]/)
+  assert.match(index, /建 `ep<N>\/audience-brief\.json`/)
   assert.match(playbook, /--init-brief/)
-  assert.match(playbook, /--phase brief/)
+  assert.match(playbook, /check-recording-ready\.mjs ep<N>/)
+  assert.doesNotMatch(playbook, /check-audience-tone\.mjs ep<N> --phase brief/)
   assert.match(playbook, /--init-signoff/)
   assert.match(playbook, /--phase handoff/)
   assert.match(handoff, /Audience／Tone receipt `node tools\/check-audience-tone\.mjs ep<N> --phase handoff` PASS/)
