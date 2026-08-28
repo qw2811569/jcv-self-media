@@ -10,6 +10,7 @@
     "biaotai_scan": "biaotai-scan.json",
     "frozen_calls": "frozen-calls.json",
     "friday_carousel": {
+      "source_html": "下週族群風向/EP50-下週族群風向.html",
       "cover": "下週族群風向/EP50-下週族群風向-01-封面.png",
       "reveal": "下週族群風向/EP50-下週族群風向-02-上週開獎.png",
       "matrix": "下週族群風向/EP50-下週族群風向-03-籌碼矩陣.png",
@@ -47,7 +48,7 @@
   "contract_ref": {
     "episode": "ep50",
     "slot_type": "fri",
-    "type_sha256": "0c9f43e4d341668f019b4bf9507acce7312b3a19c2a5dcbd518a699f74d49479",
+    "type_sha256": "7c0e19bf85131a187e8870a21b678f95536941b4e7860716e15ced60a79a23a2",
     "registry_sha256": "58912e3379815bb1b52cfc9837f70d480df01a60bd4e01f8a6abce410d7d9ab3"
   }
 }

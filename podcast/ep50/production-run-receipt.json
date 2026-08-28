@@ -2,37 +2,31 @@
   "schema_version": "production-run-receipt/v2",
   "episode": "ep50",
   "slot_type": "fri",
-  "started_at": "2026-08-28T13:15:06.009Z",
-  "completed_at": "2026-08-28T13:15:07.147Z",
+  "started_at": "2026-08-28T16:17:53.833Z",
+  "completed_at": "2026-08-28T16:17:55.400Z",
   "node": {
     "exec_path": "/Users/chenkuichen/.nvm/versions/node/v24.13.1/bin/node",
     "version": "v24.13.1"
   },
   "runner": {
     "path": "tools/run-slot.mjs",
-    "sha256": "b17b38c492b16b37d3d3d8e252c66df9f1623af861fbbad66a67f53a229c0240"
+    "sha256": "11a84d2fb8efac562cc67dc8535d5c73d41e3e2073888cf9e52484c83a800dc8"
   },
   "contract": {
-    "episode_types_sha256": "0c9f43e4d341668f019b4bf9507acce7312b3a19c2a5dcbd518a699f74d49479",
+    "episode_types_sha256": "7c0e19bf85131a187e8870a21b678f95536941b4e7860716e15ced60a79a23a2",
     "episode_registry_sha256": "58912e3379815bb1b52cfc9837f70d480df01a60bd4e01f8a6abce410d7d9ab3"
   },
-  "disposition": "BLOCKED",
-  "requested_lane": "release",
-  "recording_data_status": "INCOMPLETE",
-  "release_data_status": "BLOCKED",
+  "disposition": "REVIEW_REQUIRED",
+  "requested_lane": "all",
+  "recording_data_status": "READY",
+  "release_data_status": "READY",
   "ran": [
-    "scan-biaotai"
+    "check-reveal-scan",
+    "check-ma20-coverage",
+    "check-reveal-daily",
+    "check-scoring-population"
   ],
-  "failures": [
-    {
-      "step": "scan-biaotai",
-      "lane": "release",
-      "gate": "scan-biaotai-first",
-      "command": "scan_biaotai.py",
-      "exitCode": 2,
-      "error": null
-    }
-  ],
+  "failures": [],
   "artifacts": [
     {
       "id": "recordingMarketPack",
@@ -51,7 +45,7 @@
     {
       "id": "revealScan",
       "lane": "recording",
-      "state": "draft",
+      "state": "canonical",
       "patterns": [
         "reveal-scan-contract.json"
       ],
@@ -65,7 +59,7 @@
     {
       "id": "revealDaily",
       "lane": "recording",
-      "state": "draft",
+      "state": "canonical",
       "patterns": [
         "reveal-daily.json"
       ],
@@ -79,7 +73,7 @@
     {
       "id": "verdicts",
       "lane": "recording",
-      "state": "draft",
+      "state": "canonical",
       "patterns": [
         "verdicts.computed.json"
       ],
@@ -107,13 +101,26 @@
     {
       "id": "biaotaiScan",
       "lane": "release",
-      "state": "absent",
+      "state": "canonical",
       "patterns": [
         "biaotai-scan.json",
         "selection-preflight.json",
         "selection-finalization.json"
       ],
-      "files": []
+      "files": [
+        {
+          "path": "ep50/biaotai-scan.json",
+          "sha256": "29db988c7d87b39fdbfe941234c75761308cd56bbcee3962e80457cbe5626574"
+        },
+        {
+          "path": "ep50/selection-finalization.json",
+          "sha256": "1cc56d912e37c9baea10f5000b08b4b18f0e99f2793d3e9e28ada1b0606858a5"
+        },
+        {
+          "path": "ep50/selection-preflight.json",
+          "sha256": "fe75efab76bc4884af517b30a1f81251bf1e29bbc9a642fe5fb68daa1939c40b"
+        }
+      ]
     }
   ]
 }

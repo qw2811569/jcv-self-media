@@ -4,7 +4,21 @@
   "scopes": {
     "friday_carousel": {
       "allowed_canvas": [[1080, 1080]],
-      "required_full_names": ["豐泰", "富喬", "萬海", "大聯大", "強茂", "楠梓電", "興勤"],
+      "required_full_names": [
+        "豐泰",
+        "富喬",
+        "萬海",
+        "大聯大",
+        "強茂",
+        "楠梓電",
+        "興勤",
+        "精材",
+        "玉晶光",
+        "大中",
+        "沛亨",
+        "穎崴",
+        "信驊"
+      ],
       "forbidden_words": ["建議買", "可以買", "跟著我", "進場訊號", "目標價"],
       "required_phrases": ["非投資建議", "下週族群表態"],
       "check_balance": false

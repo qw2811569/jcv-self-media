@@ -24,6 +24,14 @@
   ],
   "carousel_scopes": [
     {
+      "scope": "下週族群風向",
+      "audience_binding": "override",
+      "named_subject": "EP48 七檔正式開獎，以及 EP50 新一輪的精材、玉晶光、大中、沛亨、穎崴、信驊六檔。",
+      "current_conflict": "新一輪沒有任何股票通過埋伏格；兩檔已經發動，另外四檔分別落在流出與分歧，六檔不能被當成同一張推薦名單。",
+      "stock_or_financial_payoff": "先揭露上週一檔大中、兩檔中、四檔失準，再把新六檔拆成已發動、流出要避與看戲別當佈局，讓讀者知道每一格是在追、避，還是等。",
+      "next_public_checkpoint": "2026-09-04(Fri) 收盤後按各格事前 profile 開獎；中途不因新聞或主觀印象換股。"
+    },
+    {
       "scope": "每週台股大小事",
       "audience_binding": "override",
       "named_subject": "2026-08-31(Mon) MSCI 尾盤換股、2026-09-03(Thu) Broadcom 財報，以及 2026-09-04(Fri) 美國八月就業報告。",

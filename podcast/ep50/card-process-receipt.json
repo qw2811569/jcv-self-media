@@ -61,7 +61,7 @@
         }
       ],
       "audience": {
-        "brief_sha256": "87e123914b48bc1e284241c808233ed0ff6817a894972559d1dfa32cdc4b7e47",
+        "brief_sha256": "74d79fec1d8a7017578f0a79ce665a54f9a16cfe20f7710a70856635e810fc1e",
         "audience_version": "1.6",
         "primary_entry_state": "newcomer",
         "scope": "上週大小事開獎",
@@ -144,7 +144,7 @@
         }
       ],
       "audience": {
-        "brief_sha256": "87e123914b48bc1e284241c808233ed0ff6817a894972559d1dfa32cdc4b7e47",
+        "brief_sha256": "74d79fec1d8a7017578f0a79ce665a54f9a16cfe20f7710a70856635e810fc1e",
         "audience_version": "1.6",
         "primary_entry_state": "newcomer",
         "scope": "每週台股大小事",
@@ -153,6 +153,95 @@
         "current_conflict": "MSCI 會製造一次性成交量，Broadcom 驗 AI 需求能否傳到台股，就業與長債則會檢查利率敏感的電子股能不能承受壓力。",
         "stock_or_financial_payoff": "Broadcom 頁具名對比 ABF 的南電、欣興、景碩，與伺服器組裝的英業達、廣達、緯創；讀者知道事件後要比什麼，不只看漲跌。",
         "next_public_checkpoint": "2026-09-01(Tue) 先驗 MSCI 被動買盤退場後的量價；2026-09-04(Fri) 比較 ABF、伺服器組裝與大盤；2026-09-07(Mon) 再驗利率壓力。",
+        "canonical_refs": [
+          {
+            "rel": "audience-and-tone.md",
+            "sha256": "57228af78decec2c3fed687abca1a4389a0aa96c63ecfb824c83a9f63771946d"
+          },
+          {
+            "rel": "voice-profile-奎叔.md",
+            "sha256": "961a7e5f0f93574eebb0eca3cfb6c283a4a6d83d8f69e2a65267ad64b15ce265"
+          },
+          {
+            "rel": "card-format-system.md",
+            "sha256": "6d78652816329ad1dc48fdb0d8567de388526dbe2732b12d1979cb2243548374"
+          }
+        ]
+      }
+    },
+    {
+      "scope": "下週族群風向",
+      "reviewed_at": "2026-08-29 00:37:11",
+      "reviewers": [
+        "Codex（current 4 張 1080／240px、權威統計、來源鏈與公開文案復核）",
+        "Claude CLI（final current-byte artifact recheck 10／10／10；NOT_PUBLISHED）"
+      ],
+      "audited": [
+        "audience-and-tone.md",
+        "voice-profile-奎叔.md",
+        "card-format-system.md",
+        "ep50/audience-brief.json",
+        "ep50/biaotai-scan.json",
+        "ep50/selection-first-pass.json",
+        "ep50/selection-preflight.json",
+        "ep50/selection-finalization.json",
+        "ep50/frozen-calls.json",
+        "ep50/forecast-contracts.json",
+        "ep50/下週族群風向/card-data.json",
+        "ep50/下週族群風向/EP50-下週族群風向.html",
+        "ep50/下週族群風向/EP50-下週族群風向-01-封面.png",
+        "ep50/下週族群風向/EP50-下週族群風向-02-上週開獎.png",
+        "ep50/下週族群風向/EP50-下週族群風向-03-籌碼矩陣.png",
+        "ep50/下週族群風向/EP50-下週族群風向-04-排行.png",
+        "ep48/下週族群風向/EP48-下週族群風向.html",
+        "ep50/reviews/claude-final-card-delta-2026-08-29.md"
+      ],
+      "items": {
+        "CARD-COPY-04": {
+          "status": "pass",
+          "note": "none。四張 current PNG 已逐張看過；先交付上週 3／7 開獎，再把本週六檔拆為已發動、流出風險與分歧看戲。公開數字只留一位小數，超額報酬改寫為領先／落後大盤。"
+        },
+        "CARD-COPY-05": {
+          "status": "pass",
+          "note": "none。卡面沒有 scanner、preflight、hash、receipt、agent、round、QA 或資料管線等製作過程文字；也沒有把不知道的事情說給觀眾聽。"
+        },
+        "CARD-ILLO-02": {
+          "status": "n_a",
+          "note": "n/a。全系列為 deterministic HTML/CSS 加瀏覽器截圖，AI 生圖 0 輪。"
+        },
+        "CARD-PROC-01": {
+          "status": "pass",
+          "note": "實讀 audience-and-tone.md、voice-profile-奎叔.md、card-format-system.md、current audience brief、A3 scan／first pass／preflight／finalization／frozen calls／forecast contracts、EP48 同系列 HTML與 current 四張 PNG。"
+        },
+        "CARD-PROC-02": {
+          "status": "pass",
+          "note": "Codex 逐張檢查 current 1080／240px、來源鏈與用詞；獨立 Codex reviewer 先攔下 stale ④ 歷史統計，刷新為發布 12、已開 12、8 中、4 失準並全量重產。Claude CLI 實讀 current HTML 與 PNG 後攔下舊 HTML 收據綁定；修正後再獨立重算來源與 gate，artifact correctness／source integrity／audience visual 均 10/10。此核准不冒充正式發布或使用者 visual signoff。"
+        },
+        "CARD-COVER-02": {
+          "status": "pass",
+          "note": "主標：下週誰先表態？\n具體錨點：埋伏榜掛零；下週正式 6 檔，①0／②2／③2／④2\n觀眾問題：沒有埋伏格時，哪兩檔已發動、哪四檔只該避或看戲\n淘汰平淡候選：下週六檔觀察，因容易被誤讀為六檔推薦而退稿"
+        },
+        "CARD-AUD-01": {
+          "status": "pass",
+          "note": "primary entry state=newcomer。卡 2 先用 EP48 七檔交付 1 大中／2 中／4 失準；卡 3 與卡 4 固定同一份精材、玉晶光、大中、沛亨、穎崴、信驊六檔與順序，並清楚寫出 ① 空榜、② 已發動、③ 流出要避、④ 看戲別當佈局。"
+        }
+      },
+      "cards": [
+        {
+          "rel": "下週族群風向/EP50-下週族群風向.html",
+          "sha256": "ca02ad65e25d02094b05ebbc51328b1d8de49b5061e22bf323041fd479001a81"
+        }
+      ],
+      "audience": {
+        "brief_sha256": "74d79fec1d8a7017578f0a79ce665a54f9a16cfe20f7710a70856635e810fc1e",
+        "audience_version": "1.6",
+        "primary_entry_state": "newcomer",
+        "scope": "下週族群風向",
+        "audience_binding": "override",
+        "named_subject": "EP48 七檔正式開獎，以及 EP50 新一輪的精材、玉晶光、大中、沛亨、穎崴、信驊六檔。",
+        "current_conflict": "新一輪沒有任何股票通過埋伏格；兩檔已經發動，另外四檔分別落在流出與分歧，六檔不能被當成同一張推薦名單。",
+        "stock_or_financial_payoff": "先揭露上週一檔大中、兩檔中、四檔失準，再把新六檔拆成已發動、流出要避與看戲別當佈局，讓讀者知道每一格是在追、避，還是等。",
+        "next_public_checkpoint": "2026-09-04(Fri) 收盤後按各格事前 profile 開獎；中途不因新聞或主觀印象換股。",
         "canonical_refs": [
           {
             "rel": "audience-and-tone.md",

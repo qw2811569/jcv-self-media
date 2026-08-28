@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "rule_version": "v5.1-a2-provisional-r1-2026-08-15",
+  "rule_version": "v5.2-a3-sector-first-r1-2026-08-23",
   "called_in": {
     "1216": [
       {
@@ -4409,6 +4409,939 @@
         }
       ],
       "output_json": "/Users/chenkuichen/app/test/docs/self-media/podcast/ep46/biaotai-scan.json"
+    },
+    {
+      "episode": 48,
+      "rule_version": "v5.2-a3-sector-first-r1-2026-08-23",
+      "q2_entry_policy": {
+        "policy_version": "q2-entry-r1-2026-08-14",
+        "entry_class_source": "latest_prior_published_episode_public_q2_seats",
+        "new": {
+          "rule_id": "q2_new_raw_weekly_return_gt_20",
+          "raw_return_operator": ">",
+          "raw_return_threshold_pct": 20.0,
+          "replaces_foreign_and_trust_each_500_lots": true
+        },
+        "continuation": {
+          "rule_id": "q2_continuation_foreign_and_trust_each_at_least_500_lots",
+          "foreign_min_lots": 500.0,
+          "trust_min_lots": 500.0
+        },
+        "shared_gates": [
+          "weekly_dual_buy",
+          "q_at_least_0_02",
+          "recent2_both_positive",
+          "common_pass",
+          "regime_price_gate"
+        ],
+        "adoption": {
+          "owner_override_episode": 46,
+          "prospective_review_starts_after_episode": 46,
+          "prospective_review_episode_type": "fri_even_episode",
+          "owner_override_counts_toward_prospective_review": false
+        }
+      },
+      "q2_entry_baseline": {
+        "source_episode": "EP44",
+        "source_selection_week_end": "2026-08-07",
+        "source_selection_week_end_label": "2026-08-07(Fri)",
+        "source_published_calls_path": "podcast/ep44/published-calls.json",
+        "source_published_calls_sha256": "354395eaedc58ca3d48972f4a66260f261686ea261e31a51de3d6eaaa67a75c2",
+        "source_scan_path": "podcast/ep44/biaotai-scan.json",
+        "source_scan_sha256": "ea4eaccd398f817e28c376e7cdf3864d0d3433fb50cdd39e1a20b8c90dc16fe9",
+        "source_published_at": "2026-08-14 05:31:31",
+        "public_q2_stock_ids": [
+          "3017",
+          "3081"
+        ]
+      },
+      "q2_entry_review_eligible": true,
+      "policy_version": "q34-r6-2026-08-09",
+      "policy_sha256": "24a1c4b08bce0dc5cb1ad9fbdb1f28ca5cab4ac84dfda6ce54182db02a414128",
+      "week_start": "2026-08-17",
+      "week_start_label": "2026-08-17(Mon)",
+      "week_end": "2026-08-21",
+      "week_end_label": "2026-08-21(Fri)",
+      "price_start": "2026-08-14",
+      "price_start_label": "2026-08-14(Fri)",
+      "generated_at_asia_taipei": "2026-08-23T19:00:57+08:00",
+      "main_ranking": [
+        "9910"
+      ],
+      "expressed_ranking": [
+        "1815",
+        "2615"
+      ],
+      "flow_out_ranking": [
+        "3702",
+        "2481"
+      ],
+      "divergence_ranking": [
+        "2316",
+        "2428"
+      ],
+      "divergence_shadow_ranking": [
+        "2316",
+        "2428"
+      ],
+      "quadrant_34_raw_rankings": {
+        "flow_out": [
+          "3702",
+          "2481",
+          "6138",
+          "6257",
+          "6139",
+          "3022"
+        ],
+        "divergence": [
+          "2316",
+          "2428",
+          "6805",
+          "4966",
+          "2476",
+          "2458",
+          "2344",
+          "2884",
+          "3293",
+          "3227",
+          "8081",
+          "5434",
+          "4915",
+          "6442",
+          "2855",
+          "3706",
+          "6491",
+          "6409",
+          "2474",
+          "3035",
+          "2379",
+          "8299"
+        ]
+      },
+      "same_quadrant_cooldown": [
+        {
+          "stock_id": "5434",
+          "quadrant": 4,
+          "original_rank": 12,
+          "previous_published_call": {
+            "stock_id": "5434",
+            "quadrant": 4,
+            "selection_week_end": "2026-08-07",
+            "selection_week_end_label": "2026-08-07(Fri)",
+            "call_id": "EP44-5434",
+            "episode": "EP44",
+            "published_at": "2026-08-14 05:31:31",
+            "formally_published": true,
+            "publication_evidence": "published_at",
+            "verdict": "中",
+            "ledger_path": "podcast/ep44/published-calls.json",
+            "ledger_sha256": "354395eaedc58ca3d48972f4a66260f261686ea261e31a51de3d6eaaa67a75c2",
+            "source_scan_path": "podcast/ep44/biaotai-scan.json",
+            "source_scan_sha256": "ea4eaccd398f817e28c376e7cdf3864d0d3433fb50cdd39e1a20b8c90dc16fe9",
+            "complete_weeks_ago": 2
+          }
+        }
+      ],
+      "overflow": [
+        "5434",
+        "8422",
+        "9941",
+        "6138",
+        "6257",
+        "6139",
+        "3022",
+        "6805",
+        "4966",
+        "2476",
+        "2458",
+        "2344",
+        "2884",
+        "3293",
+        "3227",
+        "8081",
+        "4915",
+        "6442",
+        "2855",
+        "3706",
+        "6491",
+        "6409",
+        "2474",
+        "3035",
+        "2379",
+        "8299"
+      ],
+      "signals": [
+        {
+          "stock_id": "2347",
+          "name": "聯強",
+          "market": "上市",
+          "industry_code": "29",
+          "entry_class": "new",
+          "trigger": false,
+          "exited": true,
+          "exit_reasons": [
+            {
+              "rule": "exit_1_signal_reversed_or_failed",
+              "label": "外資投信雙買訊號翻轉／失效"
+            },
+            {
+              "rule": "exit_4_below_ma20",
+              "label": "破月線硬退"
+            }
+          ],
+          "foreign_lots": -2376.354,
+          "trust_lots": 2109.0,
+          "total_buy_lots": -267.354,
+          "adjusted_return_pct": -3.740374,
+          "excess_pct_points": -2.459634,
+          "price_state": "building",
+          "display_bucket": "expressed",
+          "raw_lane_score": 0.0,
+          "display_score": 0.0,
+          "status_label": "退場",
+          "trigger_streak_weeks": 0,
+          "week_high": 91.3,
+          "end_close": 87.5,
+          "ma20": 90.15,
+          "called_in_status": null,
+          "called_in_label": null
+        },
+        {
+          "stock_id": "2615",
+          "name": "萬海",
+          "market": "上市",
+          "industry_code": "15",
+          "entry_class": "new",
+          "trigger": true,
+          "exited": false,
+          "exit_reasons": [],
+          "foreign_lots": 52575.059,
+          "trust_lots": 1627.833,
+          "total_buy_lots": 54202.892,
+          "adjusted_return_pct": 37.417219,
+          "excess_pct_points": 38.697959,
+          "price_state": "expressed",
+          "display_bucket": "expressed",
+          "raw_lane_score": 9.809,
+          "display_score": 9.809,
+          "status_label": "新訊號",
+          "trigger_streak_weeks": 1,
+          "week_high": 124.5,
+          "end_close": 124.5,
+          "ma20": 91.87,
+          "called_in_status": null,
+          "called_in_label": null
+        },
+        {
+          "stock_id": "2892",
+          "name": "第一金",
+          "market": "上市",
+          "industry_code": "17",
+          "entry_class": "new",
+          "trigger": false,
+          "exited": true,
+          "exit_reasons": [
+            {
+              "rule": "exit_1_signal_reversed_or_failed",
+              "label": "外資投信雙買訊號翻轉／失效"
+            },
+            {
+              "rule": "exit_4_below_ma20",
+              "label": "破月線硬退"
+            }
+          ],
+          "foreign_lots": 37003.379,
+          "trust_lots": 26118.052,
+          "total_buy_lots": 63121.431,
+          "adjusted_return_pct": 0.89955,
+          "excess_pct_points": 2.18029,
+          "price_state": "latent",
+          "display_bucket": "latent",
+          "raw_lane_score": 2.0002,
+          "display_score": 1.7002,
+          "status_label": "退場",
+          "trigger_streak_weeks": 0,
+          "week_high": 34.25,
+          "end_close": 33.65,
+          "ma20": 33.775,
+          "called_in_status": null,
+          "called_in_label": null
+        },
+        {
+          "stock_id": "3017",
+          "name": "奇鋐",
+          "market": "上市",
+          "industry_code": "25",
+          "entry_class": "continuation",
+          "trigger": false,
+          "exited": true,
+          "exit_reasons": [
+            {
+              "rule": "exit_1_signal_reversed_or_failed",
+              "label": "外資投信雙買訊號翻轉／失效"
+            }
+          ],
+          "foreign_lots": 796.466,
+          "trust_lots": -429.561,
+          "total_buy_lots": 366.905,
+          "adjusted_return_pct": -10.791913,
+          "excess_pct_points": -9.511173,
+          "price_state": "building",
+          "display_bucket": "expressed",
+          "raw_lane_score": 0.0,
+          "display_score": 0.0,
+          "status_label": "退場",
+          "trigger_streak_weeks": 0,
+          "week_high": 3230.0,
+          "end_close": 2865.0,
+          "ma20": 2720.7506,
+          "called_in_status": null,
+          "called_in_label": null
+        },
+        {
+          "stock_id": "3443",
+          "name": "創意",
+          "market": "上市",
+          "industry_code": "24",
+          "entry_class": "new",
+          "trigger": false,
+          "exited": true,
+          "exit_reasons": [
+            {
+              "rule": "exit_1_signal_reversed_or_failed",
+              "label": "外資投信雙買訊號翻轉／失效"
+            }
+          ],
+          "foreign_lots": 881.189,
+          "trust_lots": 243.011,
+          "total_buy_lots": 1124.2,
+          "adjusted_return_pct": 2.470265,
+          "excess_pct_points": 3.751005,
+          "price_state": "latent",
+          "display_bucket": "latent",
+          "raw_lane_score": 5.2558,
+          "display_score": 4.4674,
+          "status_label": "退場",
+          "trigger_streak_weeks": 0,
+          "week_high": 5990.0,
+          "end_close": 5600.0,
+          "ma20": 4677.25,
+          "called_in_status": null,
+          "called_in_label": null
+        },
+        {
+          "stock_id": "6409",
+          "name": "旭隼",
+          "market": "上市",
+          "industry_code": "31",
+          "entry_class": "new",
+          "trigger": false,
+          "exited": true,
+          "exit_reasons": [
+            {
+              "rule": "exit_1_signal_reversed_or_failed",
+              "label": "外資投信雙買訊號翻轉／失效"
+            }
+          ],
+          "foreign_lots": -144.732,
+          "trust_lots": 127.776,
+          "total_buy_lots": -16.956,
+          "adjusted_return_pct": -1.970443,
+          "excess_pct_points": -0.689703,
+          "price_state": "latent",
+          "display_bucket": "latent",
+          "raw_lane_score": 0.0,
+          "display_score": 0.0,
+          "status_label": "退場",
+          "trigger_streak_weeks": 0,
+          "week_high": 1080.0,
+          "end_close": 995.0,
+          "ma20": 985.3,
+          "called_in_status": null,
+          "called_in_label": null
+        },
+        {
+          "stock_id": "6446",
+          "name": "藥華藥",
+          "market": "上市",
+          "industry_code": "22",
+          "entry_class": "new",
+          "trigger": false,
+          "exited": true,
+          "exit_reasons": [
+            {
+              "rule": "exit_1_signal_reversed_or_failed",
+              "label": "外資投信雙買訊號翻轉／失效"
+            }
+          ],
+          "foreign_lots": -1196.45,
+          "trust_lots": 200.498,
+          "total_buy_lots": -995.952,
+          "adjusted_return_pct": -6.666667,
+          "excess_pct_points": -5.385927,
+          "price_state": "building",
+          "display_bucket": "expressed",
+          "raw_lane_score": 0.0,
+          "display_score": 0.0,
+          "status_label": "退場",
+          "trigger_streak_weeks": 0,
+          "week_high": 1545.0,
+          "end_close": 1400.0,
+          "ma20": 1294.0,
+          "called_in_status": null,
+          "called_in_label": null
+        },
+        {
+          "stock_id": "8422",
+          "name": "可寧衛*",
+          "market": "上市",
+          "industry_code": "35",
+          "entry_class": "new",
+          "trigger": true,
+          "exited": false,
+          "exit_reasons": [],
+          "foreign_lots": 3215.352,
+          "trust_lots": 3681.0,
+          "total_buy_lots": 6896.352,
+          "adjusted_return_pct": 1.704545,
+          "excess_pct_points": 2.985286,
+          "price_state": "latent",
+          "display_bucket": "latent",
+          "raw_lane_score": 9.6919,
+          "display_score": 9.6919,
+          "status_label": "新訊號",
+          "trigger_streak_weeks": 1,
+          "week_high": 27.4,
+          "end_close": 26.85,
+          "ma20": 26.1725,
+          "called_in_status": null,
+          "called_in_label": null
+        },
+        {
+          "stock_id": "9910",
+          "name": "豐泰",
+          "market": "上市",
+          "industry_code": "37",
+          "entry_class": "new",
+          "trigger": true,
+          "exited": false,
+          "exit_reasons": [],
+          "foreign_lots": 2377.331,
+          "trust_lots": 391.0,
+          "total_buy_lots": 2768.331,
+          "adjusted_return_pct": 1.440922,
+          "excess_pct_points": 2.721662,
+          "price_state": "latent",
+          "display_bucket": "latent",
+          "raw_lane_score": 7.396,
+          "display_score": 6.2866,
+          "status_label": "續訊號・第 2 週",
+          "trigger_streak_weeks": 2,
+          "week_high": 70.8,
+          "end_close": 70.4,
+          "ma20": 69.49,
+          "called_in_status": null,
+          "called_in_label": null
+        },
+        {
+          "stock_id": "9941",
+          "name": "裕融",
+          "market": "上市",
+          "industry_code": "20",
+          "entry_class": "new",
+          "trigger": true,
+          "exited": false,
+          "exit_reasons": [],
+          "foreign_lots": 817.457,
+          "trust_lots": 148.0,
+          "total_buy_lots": 965.457,
+          "adjusted_return_pct": 1.184834,
+          "excess_pct_points": 2.465574,
+          "price_state": "latent",
+          "display_bucket": "latent",
+          "raw_lane_score": 3.7371,
+          "display_score": 3.7371,
+          "status_label": "新訊號",
+          "trigger_streak_weeks": 1,
+          "week_high": 86.2,
+          "end_close": 85.4,
+          "ma20": 83.62,
+          "called_in_status": null,
+          "called_in_label": null
+        },
+        {
+          "stock_id": "1815",
+          "name": "富喬",
+          "market": "上櫃",
+          "industry_code": "28",
+          "entry_class": "new",
+          "trigger": true,
+          "exited": false,
+          "exit_reasons": [],
+          "foreign_lots": 45067.02,
+          "trust_lots": 7578.685,
+          "total_buy_lots": 52645.705,
+          "adjusted_return_pct": 22.404372,
+          "excess_pct_points": 25.816268,
+          "price_state": "expressed",
+          "display_bucket": "expressed",
+          "raw_lane_score": 39.8412,
+          "display_score": 39.8412,
+          "status_label": "新訊號",
+          "trigger_streak_weeks": 1,
+          "week_high": 112.5,
+          "end_close": 112.0,
+          "ma20": 85.0,
+          "called_in_status": null,
+          "called_in_label": null
+        }
+      ],
+      "output_json": "/Users/chenkuichen/app/test/docs/self-media/podcast/ep48/biaotai-scan.json"
+    },
+    {
+      "episode": 50,
+      "rule_version": "v5.2-a3-sector-first-r1-2026-08-23",
+      "q2_entry_policy": {
+        "policy_version": "q2-entry-r1-2026-08-14",
+        "entry_class_source": "latest_prior_published_episode_public_q2_seats",
+        "new": {
+          "rule_id": "q2_new_raw_weekly_return_gt_20",
+          "raw_return_operator": ">",
+          "raw_return_threshold_pct": 20.0,
+          "replaces_foreign_and_trust_each_500_lots": true
+        },
+        "continuation": {
+          "rule_id": "q2_continuation_foreign_and_trust_each_at_least_500_lots",
+          "foreign_min_lots": 500.0,
+          "trust_min_lots": 500.0
+        },
+        "shared_gates": [
+          "weekly_dual_buy",
+          "q_at_least_0_02",
+          "recent2_both_positive",
+          "common_pass",
+          "regime_price_gate"
+        ],
+        "adoption": {
+          "owner_override_episode": 46,
+          "prospective_review_starts_after_episode": 46,
+          "prospective_review_episode_type": "fri_even_episode",
+          "owner_override_counts_toward_prospective_review": false
+        }
+      },
+      "q2_entry_baseline": {
+        "source_episode": "EP44",
+        "source_selection_week_end": "2026-08-07",
+        "source_selection_week_end_label": "2026-08-07(Fri)",
+        "source_published_calls_path": "podcast/ep44/published-calls.json",
+        "source_published_calls_sha256": "354395eaedc58ca3d48972f4a66260f261686ea261e31a51de3d6eaaa67a75c2",
+        "source_scan_path": "podcast/ep44/biaotai-scan.json",
+        "source_scan_sha256": "ea4eaccd398f817e28c376e7cdf3864d0d3433fb50cdd39e1a20b8c90dc16fe9",
+        "source_published_at": "2026-08-14 05:31:31",
+        "public_q2_stock_ids": [
+          "3017",
+          "3081"
+        ]
+      },
+      "q2_entry_review_eligible": true,
+      "policy_version": "q34-r6-2026-08-09",
+      "policy_sha256": "cceaa5a8588a8efcc8a2436f948cae22f3afbe0c46401b63b163f63400860d15",
+      "week_start": "2026-08-24",
+      "week_start_label": "2026-08-24(Mon)",
+      "week_end": "2026-08-28",
+      "week_end_label": "2026-08-28(Fri)",
+      "price_start": "2026-08-21",
+      "price_start_label": "2026-08-21(Fri)",
+      "generated_at_asia_taipei": "2026-08-28T23:58:17+08:00",
+      "main_ranking": [],
+      "expressed_ranking": [
+        "3374",
+        "3406"
+      ],
+      "flow_out_ranking": [
+        "6435",
+        "6291"
+      ],
+      "divergence_ranking": [
+        "6515",
+        "5274"
+      ],
+      "divergence_shadow_ranking": [
+        "6515",
+        "5274"
+      ],
+      "quadrant_34_raw_rankings": {
+        "flow_out": [
+          "6435",
+          "6291",
+          "6139",
+          "2472"
+        ],
+        "divergence": [
+          "6515",
+          "5274",
+          "8436",
+          "4551",
+          "2376",
+          "7769",
+          "9941"
+        ]
+      },
+      "same_quadrant_cooldown": [
+        {
+          "stock_id": "4551",
+          "quadrant": 4,
+          "original_rank": 4,
+          "previous_published_call": {
+            "stock_id": "4551",
+            "quadrant": 4,
+            "selection_week_end": "2026-08-07",
+            "selection_week_end_label": "2026-08-07(Fri)",
+            "call_id": "EP44-4551",
+            "episode": "EP44",
+            "published_at": "2026-08-14 05:31:31",
+            "formally_published": true,
+            "publication_evidence": "published_at",
+            "verdict": "中",
+            "ledger_path": "podcast/ep44/published-calls.json",
+            "ledger_sha256": "354395eaedc58ca3d48972f4a66260f261686ea261e31a51de3d6eaaa67a75c2",
+            "source_scan_path": "podcast/ep44/biaotai-scan.json",
+            "source_scan_sha256": "ea4eaccd398f817e28c376e7cdf3864d0d3433fb50cdd39e1a20b8c90dc16fe9",
+            "complete_weeks_ago": 3
+          }
+        }
+      ],
+      "overflow": [
+        "4551",
+        "6670",
+        "2301",
+        "6727",
+        "2351",
+        "6139",
+        "2472",
+        "8436",
+        "2376",
+        "7769",
+        "9941"
+      ],
+      "signals": [
+        {
+          "stock_id": "2301",
+          "name": "光寶科",
+          "market": "上市",
+          "industry_code": "25",
+          "entry_class": "new",
+          "trigger": true,
+          "exited": false,
+          "exit_reasons": [],
+          "foreign_lots": 7069.404,
+          "trust_lots": 7641.315,
+          "total_buy_lots": 14710.719,
+          "adjusted_return_pct": 21.64751,
+          "excess_pct_points": 19.199356,
+          "price_state": "expressed",
+          "display_bucket": "expressed",
+          "raw_lane_score": 57.481,
+          "display_score": 57.481,
+          "status_label": "新訊號",
+          "trigger_streak_weeks": 1,
+          "week_high": 322.0,
+          "end_close": 317.5,
+          "ma20": 269.15,
+          "called_in_status": null,
+          "called_in_label": null
+        },
+        {
+          "stock_id": "2351",
+          "name": "順德",
+          "market": "上市",
+          "industry_code": "24",
+          "entry_class": "new",
+          "trigger": true,
+          "exited": false,
+          "exit_reasons": [],
+          "foreign_lots": 6129.823,
+          "trust_lots": 323.0,
+          "total_buy_lots": 6452.823,
+          "adjusted_return_pct": 30.874317,
+          "excess_pct_points": 28.426164,
+          "price_state": "expressed",
+          "display_bucket": "expressed",
+          "raw_lane_score": 14.1565,
+          "display_score": 14.1565,
+          "status_label": "新訊號",
+          "trigger_streak_weeks": 1,
+          "week_high": 247.0,
+          "end_close": 239.5,
+          "ma20": 184.0736,
+          "called_in_status": null,
+          "called_in_label": null
+        },
+        {
+          "stock_id": "2615",
+          "name": "萬海",
+          "market": "上市",
+          "industry_code": "15",
+          "entry_class": "new",
+          "trigger": false,
+          "exited": true,
+          "exit_reasons": [
+            {
+              "rule": "exit_1_signal_reversed_or_failed",
+              "label": "外資投信雙買訊號翻轉／失效"
+            }
+          ],
+          "foreign_lots": 21839.187,
+          "trust_lots": -78.833,
+          "total_buy_lots": 21760.354,
+          "adjusted_return_pct": -10.441767,
+          "excess_pct_points": -12.88992,
+          "price_state": "building",
+          "display_bucket": "expressed",
+          "raw_lane_score": 0.0,
+          "display_score": 0.0,
+          "status_label": "退場",
+          "trigger_streak_weeks": 0,
+          "week_high": 134.5,
+          "end_close": 111.5,
+          "ma20": 100.335,
+          "called_in_status": null,
+          "called_in_label": null
+        },
+        {
+          "stock_id": "3406",
+          "name": "玉晶光",
+          "market": "上市",
+          "industry_code": "26",
+          "entry_class": "new",
+          "trigger": true,
+          "exited": false,
+          "exit_reasons": [],
+          "foreign_lots": 2663.343,
+          "trust_lots": 1442.0,
+          "total_buy_lots": 4105.343,
+          "adjusted_return_pct": 40.644172,
+          "excess_pct_points": 38.196018,
+          "price_state": "expressed",
+          "display_bucket": "expressed",
+          "raw_lane_score": 74.109,
+          "display_score": 74.109,
+          "status_label": "新訊號",
+          "trigger_streak_weeks": 1,
+          "week_high": 917.0,
+          "end_close": 917.0,
+          "ma20": 634.95,
+          "called_in_status": null,
+          "called_in_label": null
+        },
+        {
+          "stock_id": "6670",
+          "name": "復盛應用",
+          "market": "上市",
+          "industry_code": "37",
+          "entry_class": "new",
+          "trigger": true,
+          "exited": false,
+          "exit_reasons": [],
+          "foreign_lots": 267.325,
+          "trust_lots": 56.393,
+          "total_buy_lots": 323.718,
+          "adjusted_return_pct": 1.489758,
+          "excess_pct_points": -0.958396,
+          "price_state": "latent",
+          "display_bucket": "latent",
+          "raw_lane_score": 0.0,
+          "display_score": 0.0,
+          "status_label": "新訊號",
+          "trigger_streak_weeks": 1,
+          "week_high": 279.5,
+          "end_close": 272.5,
+          "ma20": 265.175,
+          "called_in_status": null,
+          "called_in_label": null
+        },
+        {
+          "stock_id": "8422",
+          "name": "可寧衛*",
+          "market": "上市",
+          "industry_code": "35",
+          "entry_class": "new",
+          "trigger": false,
+          "exited": true,
+          "exit_reasons": [
+            {
+              "rule": "exit_1_signal_reversed_or_failed",
+              "label": "外資投信雙買訊號翻轉／失效"
+            }
+          ],
+          "foreign_lots": 5903.359,
+          "trust_lots": 1.0,
+          "total_buy_lots": 5904.359,
+          "adjusted_return_pct": 0.931099,
+          "excess_pct_points": -1.517055,
+          "price_state": "latent",
+          "display_bucket": "latent",
+          "raw_lane_score": 0.0,
+          "display_score": 0.0,
+          "status_label": "退場",
+          "trigger_streak_weeks": 0,
+          "week_high": 27.6,
+          "end_close": 27.1,
+          "ma20": 26.7325,
+          "called_in_status": null,
+          "called_in_label": null
+        },
+        {
+          "stock_id": "9910",
+          "name": "豐泰",
+          "market": "上市",
+          "industry_code": "37",
+          "entry_class": "new",
+          "trigger": false,
+          "exited": true,
+          "exit_reasons": [
+            {
+              "rule": "exit_1_signal_reversed_or_failed",
+              "label": "外資投信雙買訊號翻轉／失效"
+            },
+            {
+              "rule": "exit_4_below_ma20",
+              "label": "破月線硬退"
+            }
+          ],
+          "foreign_lots": -1105.103,
+          "trust_lots": 52.0,
+          "total_buy_lots": -1053.103,
+          "adjusted_return_pct": -3.125,
+          "excess_pct_points": -5.573153,
+          "price_state": "building",
+          "display_bucket": "expressed",
+          "raw_lane_score": 0.0,
+          "display_score": 0.0,
+          "status_label": "退場",
+          "trigger_streak_weeks": 0,
+          "week_high": 71.4,
+          "end_close": 68.2,
+          "ma20": 69.365,
+          "called_in_status": null,
+          "called_in_label": null
+        },
+        {
+          "stock_id": "9941",
+          "name": "裕融",
+          "market": "上市",
+          "industry_code": "20",
+          "entry_class": "new",
+          "trigger": false,
+          "exited": true,
+          "exit_reasons": [
+            {
+              "rule": "exit_1_signal_reversed_or_failed",
+              "label": "外資投信雙買訊號翻轉／失效"
+            }
+          ],
+          "foreign_lots": -858.408,
+          "trust_lots": 630.872,
+          "total_buy_lots": -227.536,
+          "adjusted_return_pct": 1.405152,
+          "excess_pct_points": -1.043001,
+          "price_state": "latent",
+          "display_bucket": "latent",
+          "raw_lane_score": 0.0,
+          "display_score": 0.0,
+          "status_label": "退場",
+          "trigger_streak_weeks": 0,
+          "week_high": 87.7,
+          "end_close": 86.6,
+          "ma20": 84.73,
+          "called_in_status": null,
+          "called_in_label": null
+        },
+        {
+          "stock_id": "1815",
+          "name": "富喬",
+          "market": "上櫃",
+          "industry_code": "28",
+          "entry_class": "new",
+          "trigger": false,
+          "exited": true,
+          "exit_reasons": [
+            {
+              "rule": "exit_1_signal_reversed_or_failed",
+              "label": "外資投信雙買訊號翻轉／失效"
+            }
+          ],
+          "foreign_lots": 45896.314,
+          "trust_lots": 13559.0,
+          "total_buy_lots": 59455.314,
+          "adjusted_return_pct": 12.053571,
+          "excess_pct_points": 8.035703,
+          "price_state": "expressed",
+          "display_bucket": "expressed",
+          "raw_lane_score": 49.1232,
+          "display_score": 41.7547,
+          "status_label": "退場",
+          "trigger_streak_weeks": 0,
+          "week_high": 128.0,
+          "end_close": 125.5,
+          "ma20": 97.205,
+          "called_in_status": null,
+          "called_in_label": null
+        },
+        {
+          "stock_id": "3374",
+          "name": "精材",
+          "market": "上櫃",
+          "industry_code": "24",
+          "entry_class": "new",
+          "trigger": true,
+          "exited": false,
+          "exit_reasons": [],
+          "foreign_lots": 8694.488,
+          "trust_lots": 3334.8,
+          "total_buy_lots": 12029.288,
+          "adjusted_return_pct": 25.93801,
+          "excess_pct_points": 21.920141,
+          "price_state": "expressed",
+          "display_bucket": "expressed",
+          "raw_lane_score": 76.4707,
+          "display_score": 76.4707,
+          "status_label": "新訊號",
+          "trigger_streak_weeks": 1,
+          "week_high": 386.0,
+          "end_close": 386.0,
+          "ma20": 319.625,
+          "called_in_status": null,
+          "called_in_label": null
+        },
+        {
+          "stock_id": "6727",
+          "name": "亞泰金屬",
+          "market": "上櫃",
+          "industry_code": "28",
+          "entry_class": "new",
+          "trigger": true,
+          "exited": false,
+          "exit_reasons": [],
+          "foreign_lots": 87.304,
+          "trust_lots": 383.0,
+          "total_buy_lots": 470.304,
+          "adjusted_return_pct": 21.218962,
+          "excess_pct_points": 17.201093,
+          "price_state": "expressed",
+          "display_bucket": "expressed",
+          "raw_lane_score": 17.8852,
+          "display_score": 17.8852,
+          "status_label": "新訊號",
+          "trigger_streak_weeks": 1,
+          "week_high": 551.0,
+          "end_close": 537.0,
+          "ma20": 430.675,
+          "called_in_status": null,
+          "called_in_label": null
+        }
+      ],
+      "output_json": "/Users/chenkuichen/app/test/docs/self-media/podcast/ep50/biaotai-scan.json"
     }
   ],
   "q2_entry_policy": {
@@ -4438,5 +5371,11 @@
       "prospective_review_episode_type": "fri_even_episode",
       "owner_override_counts_toward_prospective_review": false
     }
-  }
+  },
+  "rule_versions": [
+    "v2-2026-07-21",
+    "v2-2026-07-29",
+    "v5.1-a2-provisional-r1-2026-08-15",
+    "v5.2-a3-sector-first-r1-2026-08-23"
+  ]
 }

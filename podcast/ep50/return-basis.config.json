@@ -1,0 +1,14 @@
+{
+  "schema_version": 2,
+  "_purpose": "EP50 開獎卡綁定 EP48 七檔的實際計價窗、官方來源與還原總報酬口徑。",
+  "checks": [
+    {
+      "role": "reveal_scan",
+      "scan": "ep50/reveal-scan-contract.json",
+      "footer": "TWSE MI_INDEX,TWSE TWT49U/TWT49UDetail,TPEx dailyQuotes,TPEx tpex_exright_prepost",
+      "candidate_source": "official_full_market",
+      "_footer_note": "四個來源是 rows[].source_trace[].dataset 的實際聯集；卡 02 footer 對外寫『還原總報酬扣加權報酬指數』。",
+      "_window_note": "計價窗 2026-08-21(Fri) 收盤至 2026-08-28(Fri) 收盤；觀察窗 2026-08-24(Mon) 至 2026-08-28(Fri)，依 ep50/definition-lock.json。"
+    }
+  ]
+}
