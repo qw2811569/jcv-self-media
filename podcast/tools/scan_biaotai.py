@@ -57,6 +57,14 @@
      由 hash-bound policy 控制，預設 public=2、shadow=2；④ 只有在 policy 宣告
      `q4_disclosure=required` 且歷史紀錄 payload 完整時才可發布。另輸出卡面小字
      overflow_display，最多 3 檔且只含代號、status pill 與「席次讓位」。
+   - A3 sector-first 是非預設 prospective candidate，只有明確傳入 A3 policy 才啟用。
+     它保留 A2 Q1 base trigger 與完整 stock-first shadow，但公開 Q1 先要求實際交易週
+     每一天外資、投信皆嚴格正買，再逐候選剔除同 group 全部 A2 Q1 latent
+     co-candidates，只收同 benchmark 且通過 common base gates 的至少 3 檔 peers，
+     以 micro-pp 定點數要求 leave-candidate-out excess 中位數 >0，最後交回原 A2
+     lexicographic rank。任一日 0／賣超、catch-all id／label 任一命中都 fail-closed；
+     peers 的法人同步仍只揭露、不當門檻。交集後可留 0–2 席、不補位，同 sector
+     仍可占兩席；舊 A2／歷史 episode 不回算。
    - 公開 roster 必須通過 selected-prefix preflight；第一輪只產 PENDING，第二輪
      以 `--selection-preflight <receipt.json>` 機械套用 PASS/HARD_BLOCK prefix。
 
@@ -102,6 +110,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+from decimal import Decimal, InvalidOperation, ROUND_HALF_UP
 from enum import Enum
 import hashlib
 import json
@@ -123,6 +132,10 @@ from zoneinfo import ZoneInfo
 
 
 RULE_VERSION = "v5.1-a2-provisional-r1-2026-08-15"
+A3_RULE_VERSION = "v5.2-a3-sector-first-r1-2026-08-23"
+A2_SELECTION_POLICY_VERSION = "a2-provisional-r1-2026-08-15"
+A3_SELECTION_POLICY_VERSION = "a3-sector-first-r1-2026-08-23"
+MICRO_PP_SCALE = 1_000_000
 SELECTION_EXPERIMENT_CONTRACT_VERSION = "selected-prefix-union-preflight-v1"
 SELECTION_EXPERIMENT_ID = "q1-a2-live-vs-a1-shadow"
 EPISODE_CONTRACT_VERSION = "episode-slot-contract-v1"
@@ -217,9 +230,11 @@ REQUIRED_POLICY_FIELDS = {
     "shares_source",
 }
 try:
-    with _TAXONOMY_PATH.open(encoding="utf-8") as _taxonomy_handle:
-        INDUSTRY_NAMES = json.load(_taxonomy_handle)["official_industry_fallback"]["names"]
-except (FileNotFoundError, KeyError) as _taxonomy_error:
+    _TAXONOMY_BYTES = _TAXONOMY_PATH.read_bytes()
+    SECTOR_TAXONOMY = json.loads(_TAXONOMY_BYTES)
+    INDUSTRY_NAMES = SECTOR_TAXONOMY["official_industry_fallback"]["names"]
+    SECTOR_TAXONOMY_SHA256 = hashlib.sha256(_TAXONOMY_BYTES).hexdigest()
+except (FileNotFoundError, KeyError, json.JSONDecodeError) as _taxonomy_error:
     raise SystemExit(
         f"找不到官方產業 fallback {_TAXONOMY_PATH}；不得讓 JS/Python 各自維護一份 map"
     ) from _taxonomy_error
@@ -533,18 +548,62 @@ def _repo_relative_path(path: Path) -> str:
         return resolved.name
 
 
+def validate_curated_taxonomy_structure(
+    taxonomy: dict[str, Any], taxonomy_contract: dict[str, Any]
+) -> None:
+    """Enforce the A3 policy's structural limits on human-curated groups."""
+    groups = taxonomy.get("groups")
+    if not isinstance(groups, dict):
+        raise DataAbort("A3 sector taxonomy groups 必須是 object")
+    structure = taxonomy_contract["curated_group_structure"]
+    code_pattern = re.compile(structure["stock_id_pattern"])
+    reserved_prefix = taxonomy_contract["official_industry_id_prefix"]
+    catch_all = taxonomy_contract["catch_all_fail_closed"]
+    forbidden_group_ids = {
+        *(str(value) for value in catch_all["group_ids"]),
+        *(str(value) for value in catch_all["group_labels"]),
+    }
+    owner_by_stock_id: dict[str, str] = {}
+    for group_id, raw_stock_ids in groups.items():
+        if (
+            not isinstance(group_id, str)
+            or not group_id
+            or group_id.startswith(reserved_prefix)
+            or group_id in forbidden_group_ids
+        ):
+            raise DataAbort(f"A3 curated group id 不合法／保留：{group_id}")
+        if not isinstance(raw_stock_ids, list) or not raw_stock_ids:
+            raise DataAbort(f"A3 curated group {group_id} 不得為空")
+        stock_ids = [str(value) for value in raw_stock_ids]
+        if any(not code_pattern.fullmatch(stock_id) for stock_id in stock_ids):
+            raise DataAbort(f"A3 curated group {group_id} 含非四碼普通股代號")
+        if len(stock_ids) != len(set(stock_ids)):
+            raise DataAbort(f"A3 curated group {group_id} 內 stock_id 重複")
+        for stock_id in stock_ids:
+            previous = owner_by_stock_id.get(stock_id)
+            if previous is not None:
+                raise DataAbort(
+                    f"A3 curated stock {stock_id} 同時屬於 {previous}／{group_id}"
+                )
+            owner_by_stock_id[stock_id] = group_id
+
+
 def load_selection_policy(path: Path) -> tuple[dict[str, Any], str]:
-    """Load the provisional A2 selection contract as a separately hash-bound policy."""
+    """Load a supported, separately hash-bound Q1 selection contract."""
     if not path.exists():
-        raise DataAbort(f"找不到 A2 selection policy：{path}")
+        raise DataAbort(f"找不到 selection policy：{path}")
     try:
         policy = json.loads(path.read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError) as exc:
-        raise DataAbort(f"A2 selection policy 無法解析：{path}：{exc}") from exc
+        raise DataAbort(f"selection policy 無法解析：{path}：{exc}") from exc
     if not isinstance(policy, dict) or policy.get("schema_version") != 1:
-        raise DataAbort("A2 selection policy 必須是 schema_version=1 的 JSON object")
-    if policy.get("policy_version") != "a2-provisional-r1-2026-08-15":
-        raise DataAbort("A2 selection policy_version 不符")
+        raise DataAbort("selection policy 必須是 schema_version=1 的 JSON object")
+    policy_version = policy.get("policy_version")
+    if policy_version not in {
+        A2_SELECTION_POLICY_VERSION,
+        A3_SELECTION_POLICY_VERSION,
+    }:
+        raise DataAbort("selection policy_version 不支援")
     if policy.get("q1_ranking") != [
         "weak_share_ratio_desc",
         "q_weaker_side_over_adv_desc",
@@ -552,13 +611,186 @@ def load_selection_policy(path: Path) -> tuple[dict[str, Any], str]:
         "persistence_desc",
         "stock_id_asc",
     ]:
-        raise DataAbort("A2 Q1 ranking 必須是 weak_share→q→weak_ntd→persistence→stock_id")
-    if policy.get("sector_concentration") != {
-        "selection_gate": False,
-        "mode": "disclosure_only",
-        "capacity_effect": "none",
-    }:
-        raise DataAbort("A2 產業集中只能揭露，不得影響選股")
+        raise DataAbort("Q1 ranking 必須是 weak_share→q→weak_ntd→persistence→stock_id")
+    if policy_version == A2_SELECTION_POLICY_VERSION:
+        if policy.get("sector_concentration") != {
+            "selection_gate": False,
+            "mode": "disclosure_only",
+            "capacity_effect": "none",
+        }:
+            raise DataAbort("A2 產業集中只能揭露，不得影響選股")
+    else:
+        expected_price_stage = {
+            "rule": "abs(event_aware_return_pct) <= 3.0",
+            "lower_bound_pct": -3.0,
+            "upper_bound_pct": 3.0,
+            "corporate_action_present_basis": "adjusted_return_pct",
+            "corporate_action_absent_basis": "raw_return_pct",
+            "unverified_action_status": "UNKNOWN",
+        }
+        if policy.get("q1_price_stage") != expected_price_stage:
+            raise DataAbort("A3 不得改動 A2 Q1 event-aware price eligibility")
+        if policy.get("q1_daily_accumulation") != {
+            "contract_version": "q1-daily-one-side-buy-v1",
+            "selection_gate": True,
+            "scope": "q1_only",
+            "rule": (
+                "foreign_lots > 0 or trust_lots > 0 on every actual trading day"
+            ),
+            "weekly_dual_buy_prerequisite": "inherited_from_a2_q1_eligibility",
+            "trading_day_basis": "scanner_verified_actual_trading_days",
+            "zero_lots": (
+                "not_positive_for_that_side; the other side must be > 0"
+            ),
+            "daily_buy_cap_lots": None,
+            "quantity_interpretation": (
+                "continuity_only; small-buy size is not mechanically defined"
+            ),
+        }:
+            raise DataAbort(
+                "A3 Q1 必須逐交易日至少一方正買；既有 A2 週雙買條件不變"
+            )
+        sector = policy.get("q1_sector_confirmation")
+        expected_sector = {
+            "contract_version": "q1-sector-confirmation-v1",
+            "mode": "leave_candidate_out_peer_price_confirmation_before_a2_rank",
+            "universe_source": "full_frozen_evidence",
+            "taxonomy": {
+                "path": "data/sector-taxonomy.json",
+                "version": "2026-07-29",
+                "sha256": (
+                    "f4297b2bbf852290aa6f580b262b9b5a"
+                    "e82d729ceadd2bd40129cfae2b274a43"
+                ),
+                "membership_precedence": [
+                    "curated_topic_taxonomy",
+                    "official_industry_fallback",
+                    "catch_all",
+                ],
+                "official_industry_id_prefix": "industry:",
+                "catch_all_fail_closed": {
+                    "group_ids": [
+                        "其他",
+                        "未分類",
+                        "industry:20",
+                        "industry:31",
+                        "industry:19",
+                    ],
+                    "group_labels": [
+                        "其他",
+                        "未分類",
+                        "其他電子",
+                        "綜合",
+                    ],
+                },
+                "curated_group_structure": {
+                    "stock_membership_cardinality": "zero_or_one",
+                    "stock_id_pattern": r"^[1-9][0-9]{3}$",
+                    "empty_groups": "fail_closed",
+                    "duplicate_stock_ids_within_group": "fail_closed",
+                    "duplicate_stock_ids_across_groups": "fail_closed",
+                    "official_industry_prefix_reserved": True,
+                    "catch_all_id_or_label": "fail_closed",
+                    "benchmark_partition_stage": "after_taxonomy_membership",
+                },
+            },
+            "peer_universe": {
+                "ordinary_share_source": (
+                    "scanner_evidence_already_filtered_to_ordinary"
+                ),
+                "common_base_gates": [
+                    "liquidity_at_least_50m",
+                    "close_at_least_5",
+                    "corporate_action_verified",
+                ],
+                "benchmark_partition": {
+                    "match_fields": ["identity", "name"],
+                    "candidate_market_benchmarks": {
+                        "上市": {
+                            "identity": "twse_fmtqik",
+                            "name": "加權價指數 FMTQIK",
+                        },
+                        "上櫃": {
+                            "identity": "tpex_trading_index",
+                            "name": "櫃買價指數 tradingIndex",
+                        },
+                    },
+                    "mixed_benchmark_group_behavior": (
+                        "partition_per_candidate_not_group_abort"
+                    ),
+                },
+            },
+            "peer_confirmation": {
+                "candidate_exclusion_key": "stock_id",
+                "candidate_exclusion_scope": (
+                    "all_q1_latent_candidates_in_same_group"
+                ),
+                "excluded_co_candidate_field": (
+                    "excluded_co_candidate_stock_ids"
+                ),
+                "eligible_peers_min": 3,
+                "metric_source": "excess_pct_points",
+                "fixed_point": {
+                    "scale_micro_pp_per_pp": 1_000_000,
+                    "evidence_field": "excess_micro_pp",
+                    "quantization": "round_half_away_from_zero",
+                    "negative_zero": "normalize_to_zero",
+                    "peer_median_field": "peer_median_micro_pp_x2",
+                    "median_including_candidate_field": (
+                        "median_including_candidate_micro_pp_x2"
+                    ),
+                    "lco_delta_field": "lco_delta_micro_pp_x2",
+                    "lco_delta_definition": (
+                        "peer_median_minus_median_including_candidate"
+                    ),
+                },
+                "aggregation": "median",
+                "even_count_rule": "sum_two_middle_in_micro_pp_x2",
+                "operator": ">",
+                "threshold_micro_pp_x2": 0,
+            },
+            "institutional_sync": {
+                "selection_gate": False,
+                "mode": "disclosure_only",
+                "fields": [
+                    "weekly_dual_buy",
+                    "recent2_both_positive",
+                ],
+            },
+            "selection_effect": {
+                "q1_candidate_intersection_required": True,
+                "post_intersection_ranking": "q1_ranking",
+                "public_seats_min": 0,
+                "public_seats_max": 2,
+                "padding": "forbidden",
+                "same_sector_multiple_seats": True,
+            },
+        }
+        if sector != expected_sector:
+            raise DataAbort("A3 sector confirmation contract 不符")
+        if policy.get("q1_shadow") != {
+            "policy_version": A2_SELECTION_POLICY_VERSION,
+            "mode": "stock_first_without_sector_confirmation",
+            "ranking": policy["q1_ranking"],
+        }:
+            raise DataAbort("A3 shadow 必須是 A2 stock-first ranking")
+        if policy.get("status") != "prospective_candidate":
+            raise DataAbort("A3 尚未驗證優於 A2，只能是 prospective_candidate")
+        if policy.get("known_limitations") != {
+            "curated_groups_total": 12,
+            "curated_groups_structurally_unconfirmable_under_min_3_peers": 6,
+            "structural_reason": (
+                "group_size_below_4_before_candidate_and_benchmark_exclusions"
+            ),
+            "expected_confirmation_basis": "mostly_official_industry_fallback",
+            "interpretation": "prospective_structure_not_superiority_evidence",
+        }:
+            raise DataAbort("A3 known limitations 必須明列 curated taxonomy 結構限制")
+        if policy.get("rule_version") != A3_RULE_VERSION:
+            raise DataAbort("A3 rule_version 不符")
+        if SECTOR_TAXONOMY_SHA256 != sector["taxonomy"]["sha256"]:
+            raise DataAbort("A3 policy pin 的 sector taxonomy raw sha256 不符")
+        validate_curated_taxonomy_structure(SECTOR_TAXONOMY, sector["taxonomy"])
     if policy.get("q3_semantics", {}).get("machine_key") != (
         "foreign_trust_dual_sell_price_not_materially_lagging_market"
     ):
@@ -649,6 +881,7 @@ def materialize_selected_prefix_receipt(
     selection_slot_date: date,
     market_as_of_date: date,
     selection_policy_sha256: str,
+    selection_policy_version: str = A2_SELECTION_POLICY_VERSION,
     episode_contract_snapshot_sha256: str | None = None,
     market_calendar_snapshot_sha256: str | None = None,
     owner_override_exclusion: dict[str, Any] | None = None,
@@ -656,6 +889,8 @@ def materialize_selected_prefix_receipt(
     experiment_required: bool = False,
     experiment_snapshot_sha256: str | None = None,
     experiment_issuance_contract: dict[str, Any] | None = None,
+    taxonomy_sha256: str | None = None,
+    sector_context_sha256: str | None = None,
 ) -> tuple[dict[str, Any], dict[str, list[dict[str, Any]]]]:
     """Fail closed while materializing a runner receipt into the canonical scan."""
     try:
@@ -684,12 +919,16 @@ def materialize_selected_prefix_receipt(
         quadrant: [str(row["stock_id"]) for row in rows]
         for quadrant, rows in ranked_rows.items()
     }
-    expected_selection_snapshot = canonical_payload_sha256({
-        "selection_slot_date": expected_slot,
-        "market_as_of_date": expected_as_of,
-        "selection_policy_sha256": selection_policy_sha256,
-        "provisional_rankings": ranked_ids_by_quadrant,
-    })
+    expected_selection_snapshot = canonical_payload_sha256(
+        selection_snapshot_payload(
+            selection_slot_date=expected_slot,
+            market_as_of_date=expected_as_of,
+            selection_policy_sha256=selection_policy_sha256,
+            provisional_rankings=ranked_ids_by_quadrant,
+            taxonomy_sha256=taxonomy_sha256,
+            sector_context_sha256=sector_context_sha256,
+        )
+    )
     if (
         receipt.get("selection_slot_date") != expected_slot
         or receipt.get("market_as_of_date") != expected_as_of
@@ -711,19 +950,38 @@ def materialize_selected_prefix_receipt(
     if (
         not isinstance(expected_exclusion, dict)
         or receipt.get("owner_override_exclusion") != expected_exclusion
-        or receipt.get("ep46_excluded_from_validation")
-        is not expected_exclusion.get("excluded")
     ):
         raise DataAbort("selected-prefix receipt owner override exclusion 不一致")
+    if selection_policy_version == "a2-provisional-r1-2026-08-15":
+        if (
+            receipt.get("ep46_excluded_from_validation")
+            is not expected_exclusion.get("excluded")
+        ):
+            raise DataAbort(
+                "A2 selected-prefix receipt legacy EP46 exclusion projection 不一致"
+            )
+    elif selection_policy_version == "a3-sector-first-r1-2026-08-23":
+        if "ep46_excluded_from_validation" in receipt:
+            raise DataAbort(
+                "A3 selected-prefix receipt 不得夾帶 legacy EP46 exclusion projection"
+            )
+    else:
+        raise DataAbort("selected-prefix receipt selection policy_version 不支援")
 
-    if experiment_required:
+    needs_immutable_first_pass = (
+        experiment_required
+        or selection_policy_version == "a3-sector-first-r1-2026-08-23"
+    )
+    if needs_immutable_first_pass:
         snapshot_name = receipt.get("first_pass_snapshot_path")
         if (
             not isinstance(snapshot_name, str)
             or not snapshot_name
             or Path(snapshot_name).name != snapshot_name
         ):
-            raise DataAbort("prospective receipt 缺安全 first-pass snapshot path")
+            raise DataAbort(
+                "A2 prospective／A3 receipt 缺安全 first-pass snapshot path"
+            )
         first_pass_candidate = episode_root / snapshot_name
         try:
             first_pass_path = first_pass_candidate.resolve(strict=True)
@@ -1633,6 +1891,32 @@ def parse_tpex_flows(body: dict[str, Any]) -> dict[str, dict[str, Any]]:
     return result
 
 
+def institutional_flow_observation(
+    *,
+    day: date,
+    market: str,
+    stock_id: str,
+    market_rows: dict[str, dict[str, Any]],
+) -> dict[str, Any]:
+    """Preserve whether the official daily source actually contained the stock.
+
+    Legacy aggregate calculations treat an absent T86 row as zero. A3 must be
+    able to distinguish that compatibility fallback from a real zero-lot row,
+    otherwise missing source data silently becomes a negative selection signal.
+    """
+    flow_row = market_rows.get(stock_id)
+    source_row_present = isinstance(flow_row, dict)
+    if not source_row_present:
+        flow_row = {}
+    return {
+        "date": date_label(day),
+        "market": market,
+        "official_source_row_present": source_row_present,
+        "foreign_lots": rounded(float(flow_row.get("foreign_lots", 0.0)), 3),
+        "trust_lots": rounded(float(flow_row.get("trust_lots", 0.0)), 3),
+    }
+
+
 def fetch_price_day(fetcher: OfficialFetcher, day: date) -> dict[str, dict[str, dict[str, Any]]] | None:
     compact_day = compact(day)
     twse_url = (
@@ -2100,11 +2384,14 @@ def fetch_corporate_actions(
     return dict(listed_events), dict(tpex_events), coverage
 
 
-def load_history(path: Path) -> dict[str, Any]:
+def load_history(
+    path: Path, *, rule_version: str = RULE_VERSION
+) -> dict[str, Any]:
     if not path.exists():
         return {
             "schema_version": 1,
-            "rule_version": RULE_VERSION,
+            "rule_version": rule_version,
+            "rule_versions": [rule_version],
             "called_in": {},
             "weeks": [],
         }
@@ -2112,6 +2399,15 @@ def load_history(path: Path) -> dict[str, Any]:
         history = json.load(handle)
     if not isinstance(history.get("called_in", {}), dict) or not isinstance(history.get("weeks", []), list):
         raise DataAbort(f"history schema 不合法：{path}")
+    observed_versions = {
+        str(week["rule_version"])
+        for week in history["weeks"]
+        if isinstance(week.get("rule_version"), str)
+        and week["rule_version"]
+    }
+    if not observed_versions and isinstance(history.get("rule_version"), str):
+        observed_versions.add(history["rule_version"])
+    history["rule_versions"] = sorted(observed_versions)
     return history
 
 
@@ -2380,6 +2676,10 @@ def owner_override_exclusion_snapshot(
 def selection_experiment_required(
     *, episode: int, episode_contract: dict[str, Any], selection_policy: dict[str, Any]
 ) -> bool:
+    # The existing experiment contract is specifically A2-live vs A1-shadow.
+    # A3 is explicit/prospective and must never be serialized under those roster names.
+    if selection_policy.get("policy_version") != A2_SELECTION_POLICY_VERSION:
+        return False
     owner_episode = int(selection_policy.get("adoption", {}).get("owner_override_episode"))
     return episode > owner_episode and episode_contract.get("slot_type") == "fri"
 
@@ -2500,6 +2800,570 @@ def md_signed(value: float | None, digits: int = 1, suffix: str = "") -> str:
     return f"{sign}{abs(value):,.{digits}f}{suffix}"
 
 
+def is_a3_sector_first_policy(selection_policy: dict[str, Any] | None) -> bool:
+    return bool(
+        selection_policy
+        and selection_policy.get("policy_version")
+        == A3_SELECTION_POLICY_VERSION
+    )
+
+
+def selection_rule_version(selection_policy: dict[str, Any]) -> str:
+    policy_version = selection_policy.get("policy_version")
+    if policy_version == A2_SELECTION_POLICY_VERSION:
+        return RULE_VERSION
+    if policy_version == A3_SELECTION_POLICY_VERSION:
+        if selection_policy.get("rule_version") != A3_RULE_VERSION:
+            raise DataAbort("A3 selection policy 與 rule_version 不一致")
+        return A3_RULE_VERSION
+    raise DataAbort(f"無法解析 selection policy rule_version：{policy_version}")
+
+
+def a2_q1_sort_key(row: dict[str, Any]) -> tuple[Any, ...]:
+    """The A2 stock-first lexicographic ranking, reused unchanged by A3."""
+    return (
+        -float(row["metrics"]["weak_share_ratio"]),
+        -float(row["metrics"]["q_weaker_side_over_adv"]),
+        -float(row["metrics"]["weak_ntd"]),
+        -float(row["metrics"]["persistence"]),
+        row["stock_id"],
+    )
+
+
+def excess_pct_points_to_micro_pp(value: Any) -> int:
+    """Quantize percentage points to an exact integer, half away from zero."""
+    if isinstance(value, bool) or not isinstance(value, (int, float, str, Decimal)):
+        raise DataAbort("A3 excess_pct_points 必須是有限數字")
+    try:
+        decimal_value = Decimal(str(value))
+    except InvalidOperation as exc:
+        raise DataAbort("A3 excess_pct_points 必須是有限數字") from exc
+    if not decimal_value.is_finite():
+        raise DataAbort("A3 excess_pct_points 必須是有限數字")
+    quantized = (decimal_value * MICRO_PP_SCALE).quantize(
+        Decimal("1"), rounding=ROUND_HALF_UP
+    )
+    # int(Decimal("-0")) is canonical zero, so negative zero cannot leak into JSON.
+    return int(quantized)
+
+
+def median_micro_pp_x2(values: list[int]) -> int:
+    """Return two times the exact median; even medians retain half-micro-pp."""
+    if not values or any(
+        isinstance(value, bool) or not isinstance(value, int)
+        for value in values
+    ):
+        raise DataAbort("A3 median 需要至少一個 micro-pp integer")
+    ordered = sorted(values)
+    midpoint = len(ordered) // 2
+    if len(ordered) % 2:
+        return 2 * ordered[midpoint]
+    return ordered[midpoint - 1] + ordered[midpoint]
+
+
+def micro_pp_x2_to_pct_points(value: int | None) -> float | None:
+    """Convert an exact twice-micro-pp integer for display only."""
+    if value is None:
+        return None
+    if isinstance(value, bool) or not isinstance(value, int):
+        raise DataAbort("A3 display median 必須是 micro-pp x2 integer")
+    if value == 0:
+        return 0.0
+    return value / (2 * MICRO_PP_SCALE)
+
+
+def micro_pp_x2_to_display_pct_points(value: int | None) -> float | None:
+    """Render x2 fixed point at six decimals with deterministic half-even ties."""
+    if value is None:
+        return None
+    if isinstance(value, bool) or not isinstance(value, int):
+        raise DataAbort("A3 display median 必須是 micro-pp x2 integer")
+    sign = -1 if value < 0 else 1
+    magnitude = abs(value)
+    rounded_micro_pp, half_micro_remainder = divmod(magnitude, 2)
+    if half_micro_remainder and rounded_micro_pp % 2:
+        rounded_micro_pp += 1
+    result = sign * rounded_micro_pp / MICRO_PP_SCALE
+    return 0.0 if result == 0 else result
+
+
+def evidence_benchmark(
+    evidence: dict[str, Any], selection_policy: dict[str, Any]
+) -> dict[str, str]:
+    """Resolve the canonical benchmark identity/name used by one frozen row."""
+    market = str(evidence.get("market") or "")
+    benchmark_partition = selection_policy["q1_sector_confirmation"][
+        "peer_universe"
+    ]["benchmark_partition"]
+    expected = benchmark_partition["candidate_market_benchmarks"].get(market)
+    benchmark = evidence.get("benchmark")
+    if not isinstance(expected, dict) or not isinstance(benchmark, dict):
+        raise DataAbort(
+            f"A3 {evidence.get('stock_id', '')} 缺 canonical market benchmark"
+        )
+    identity = benchmark.get("identity", expected.get("identity"))
+    name = benchmark.get("name")
+    if (
+        not isinstance(identity, str)
+        or not identity
+        or not isinstance(name, str)
+        or not name
+        or identity != expected.get("identity")
+        or name != expected.get("name")
+    ):
+        raise DataAbort(
+            f"A3 {evidence.get('stock_id', '')} benchmark 與 {market} contract 不符"
+        )
+    return {"identity": identity, "name": name, "market": market}
+
+
+def sector_membership(
+    evidence: dict[str, Any], selection_policy: dict[str, Any]
+) -> dict[str, Any]:
+    """Classify one frozen row with the sector-board taxonomy precedence."""
+    contract = selection_policy["q1_sector_confirmation"]
+    taxonomy_contract = contract["taxonomy"]
+    if SECTOR_TAXONOMY.get("version") != taxonomy_contract["version"]:
+        raise DataAbort(
+            "A3 taxonomy version 與 data/sector-taxonomy.json 不一致；"
+            "必須發新 policy revision"
+        )
+
+    stock_id = str(evidence.get("stock_id") or "")
+    curated_matches = [
+        group_id
+        for group_id, stock_ids in SECTOR_TAXONOMY.get("groups", {}).items()
+        if stock_id in {str(value) for value in stock_ids}
+    ]
+    if len(curated_matches) > 1:
+        raise DataAbort(
+            f"sector taxonomy 對 {stock_id} 有多個人工主題：{curated_matches}"
+        )
+    if curated_matches:
+        group_id = curated_matches[0]
+        group_label = group_id
+        basis = "curated_topic_taxonomy"
+    else:
+        industry_code = str(evidence.get("industry_code") or "")
+        fallback = SECTOR_TAXONOMY.get("official_industry_fallback", {})
+        industry_name = (
+            fallback.get("names", {}).get(industry_code)
+            if fallback.get("enabled") is True
+            else None
+        )
+        if industry_name:
+            group_id = (
+                f"{taxonomy_contract['official_industry_id_prefix']}"
+                f"{industry_code}"
+            )
+            group_label = str(industry_name)
+            basis = "official_industry_fallback"
+        else:
+            group_id = str(
+                (SECTOR_TAXONOMY.get("catch_all_group_ids") or ["其他"])[0]
+            )
+            group_label = group_id
+            basis = "catch_all"
+
+    configured = taxonomy_contract["catch_all_fail_closed"]
+    catch_all_ids = {
+        *(str(value) for value in SECTOR_TAXONOMY.get("catch_all_group_ids", [])),
+        *(str(value) for value in configured["group_ids"]),
+    }
+    catch_all_labels = {
+        *(str(value) for value in SECTOR_TAXONOMY.get("catch_all_group_ids", [])),
+        *(str(value) for value in configured["group_labels"]),
+    }
+    id_match = group_id in catch_all_ids
+    label_match = group_label in catch_all_labels
+    return {
+        "group_id": group_id,
+        "group_label": group_label,
+        "basis": basis,
+        "taxonomy_version": str(SECTOR_TAXONOMY["version"]),
+        "taxonomy_sha256": SECTOR_TAXONOMY_SHA256,
+        "catch_all_id_match": id_match,
+        "catch_all_label_match": label_match,
+        "is_catch_all": id_match or label_match,
+    }
+
+
+def validate_q1_trading_day_labels(
+    values: Any, *, label: str
+) -> list[str]:
+    """Return canonical full-year weekday labels or abort on coverage drift."""
+    if not isinstance(values, list) or not values:
+        raise DataAbort(f"{label} 實際交易日不得為空")
+    labels: list[str] = []
+    for value in values:
+        if not isinstance(value, str):
+            raise DataAbort(f"{label} 實際交易日必須是 canonical date label")
+        try:
+            parsed = date.fromisoformat(value[:10])
+        except ValueError as exc:
+            raise DataAbort(f"{label} 實際交易日格式不合法：{value}") from exc
+        if value != date_label(parsed):
+            raise DataAbort(f"{label} 實際交易日格式不合法：{value}")
+        labels.append(value)
+    if len(labels) != len(set(labels)) or labels != sorted(labels):
+        raise DataAbort(f"{label} 實際交易日重複或未排序")
+    return labels
+
+
+def evaluate_q1_daily_accumulation(
+    *,
+    stock_id: str,
+    daily_rows: Any,
+    expected_trading_days: list[str],
+) -> dict[str, Any]:
+    """Prove at least one institution bought on every actual session."""
+    if not isinstance(daily_rows, list) or not daily_rows:
+        raise DataAbort(f"A3 Q1 {stock_id} 缺完整逐交易日法人資料")
+    observed_dates: list[str] = []
+    failing_trading_days: list[str] = []
+    for daily_row in daily_rows:
+        if not isinstance(daily_row, dict):
+            raise DataAbort(f"A3 Q1 {stock_id} 逐日法人列不是 object")
+        day = daily_row.get("date")
+        if daily_row.get("official_source_row_present") is not True:
+            raise DataAbort(
+                f"A3 Q1 {stock_id} {day or '日期不明'} "
+                "法人官方來源缺個股列，資料狀態 UNKNOWN"
+            )
+        foreign = daily_row.get("foreign_lots")
+        trust = daily_row.get("trust_lots")
+        if (
+            not isinstance(day, str)
+            or isinstance(foreign, bool)
+            or not isinstance(foreign, (int, float))
+            or not math.isfinite(float(foreign))
+            or isinstance(trust, bool)
+            or not isinstance(trust, (int, float))
+            or not math.isfinite(float(trust))
+        ):
+            raise DataAbort(f"A3 Q1 {stock_id} 逐日法人日期／張數不合法")
+        observed_dates.append(day)
+        if not (float(foreign) > 0 or float(trust) > 0):
+            failing_trading_days.append(day)
+    if (
+        len(observed_dates) != len(set(observed_dates))
+        or observed_dates != sorted(observed_dates)
+    ):
+        raise DataAbort(f"A3 Q1 {stock_id} 逐日法人日期重複或未排序")
+    if observed_dates != expected_trading_days:
+        raise DataAbort(
+            f"A3 Q1 {stock_id} 逐日法人日期與 scanner 實際交易日不一致"
+        )
+    return {
+        "expected_trading_days": expected_trading_days,
+        "every_trading_day_at_least_one_side_positive": (
+            not failing_trading_days
+        ),
+        "failing_trading_days": failing_trading_days,
+    }
+
+
+def build_q1_sector_context(
+    evidence: list[dict[str, Any]],
+    selection_policy: dict[str, Any],
+    *,
+    expected_trading_days: list[str] | None = None,
+) -> dict[str, Any]:
+    """Build candidate-independent peer evidence, then evaluate each Q1 candidate."""
+    if not is_a3_sector_first_policy(selection_policy):
+        raise DataAbort("sector context 只適用 A3 sector-first policy")
+    if not evidence:
+        raise DataAbort("A3 full frozen evidence 不得為空")
+    contract = selection_policy["q1_sector_confirmation"]
+    peer_universe = contract["peer_universe"]
+    confirmation = contract["peer_confirmation"]
+    daily_contract = selection_policy["q1_daily_accumulation"]
+    base_gate_keys = [str(value) for value in peer_universe["common_base_gates"]]
+
+    rows: list[dict[str, Any]] = []
+    seen_stock_ids: set[str] = set()
+    for frozen_index, row in enumerate(evidence):
+        stock_id = str(row.get("stock_id") or "")
+        if not stock_id or stock_id in seen_stock_ids:
+            raise DataAbort(f"A3 full frozen evidence stock_id 缺失或重複：{stock_id}")
+        seen_stock_ids.add(stock_id)
+        try:
+            excess_micro_pp = excess_pct_points_to_micro_pp(
+                row.get("metrics", {}).get("excess_pct_points")
+            )
+        except DataAbort as exc:
+            raise DataAbort(f"A3 {stock_id} 缺有效 excess_pct_points") from exc
+        gates = row.get("gates")
+        if not isinstance(gates, dict) or any(
+            not isinstance(gates.get(key), bool) for key in base_gate_keys
+        ):
+            raise DataAbort(f"A3 {stock_id} 缺完整 common base gates")
+        quadrant_12 = gates.get("quadrant_1_2")
+        weekly_dual_buy = (
+            quadrant_12.get("weekly_dual_buy")
+            if isinstance(quadrant_12, dict)
+            else None
+        )
+        recent2_both_positive = (
+            quadrant_12.get("recent2_both_positive")
+            if isinstance(quadrant_12, dict)
+            else None
+        )
+        rows.append({
+            "frozen_index": frozen_index,
+            "stock_id": stock_id,
+            "excess_micro_pp": excess_micro_pp,
+            "common_base_gate_pass": all(gates[key] for key in base_gate_keys),
+            "common_base_gates": {key: gates[key] for key in base_gate_keys},
+            "institutional_sync_disclosure": {
+                "weekly_dual_buy": weekly_dual_buy,
+                "recent2_both_positive": recent2_both_positive,
+            },
+            "benchmark": evidence_benchmark(row, selection_policy),
+            "membership": sector_membership(row, selection_policy),
+        })
+
+    groups_by_id: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    for row in rows:
+        groups_by_id[row["membership"]["group_id"]].append(row)
+
+    groups: list[dict[str, Any]] = []
+    for group_id in sorted(groups_by_id):
+        members = groups_by_id[group_id]
+        labels = {row["membership"]["group_label"] for row in members}
+        bases = {row["membership"]["basis"] for row in members}
+        if len(labels) != 1 or len(bases) != 1:
+            raise DataAbort(f"A3 sector group {group_id} label/basis 不一致")
+        is_catch_all = any(
+            row["membership"]["is_catch_all"] for row in members
+        )
+        groups.append({
+            "group_id": group_id,
+            "group_label": next(iter(labels)),
+            "basis": next(iter(bases)),
+            "is_catch_all": is_catch_all,
+            "members": [
+                {
+                    "stock_id": row["stock_id"],
+                    "frozen_index": row["frozen_index"],
+                    "excess_micro_pp": row["excess_micro_pp"],
+                    "common_base_gate_pass": row["common_base_gate_pass"],
+                    "common_base_gates": row["common_base_gates"],
+                    "benchmark": row["benchmark"],
+                    "institutional_sync_disclosure": row[
+                        "institutional_sync_disclosure"
+                    ],
+                }
+                for row in members
+            ],
+        })
+
+    group_by_id = {group["group_id"]: group for group in groups}
+    q1_candidates = [
+        row
+        for row in evidence
+        if row.get("status", {}).get("trigger") is True
+        and row.get("metrics", {}).get("display_bucket") == "latent"
+    ]
+    q1_candidate_stock_ids = {
+        str(row["stock_id"]) for row in q1_candidates
+    }
+    if expected_trading_days is None:
+        inferred_rows = evidence[0].get("daily_institutional")
+        inferred_dates = (
+            [row.get("date") for row in inferred_rows]
+            if isinstance(inferred_rows, list)
+            and all(isinstance(row, dict) for row in inferred_rows)
+            else None
+        )
+        required_trading_days = validate_q1_trading_day_labels(
+            inferred_dates,
+            label="A3 inferred",
+        )
+    else:
+        required_trading_days = validate_q1_trading_day_labels(
+            expected_trading_days,
+            label="A3 scanner",
+        )
+    candidate_evaluations: list[dict[str, Any]] = []
+    candidate_display: list[dict[str, Any]] = []
+    for candidate in sorted(q1_candidates, key=a2_q1_sort_key):
+        stock_id = str(candidate["stock_id"])
+        daily_accumulation = evaluate_q1_daily_accumulation(
+            stock_id=stock_id,
+            daily_rows=candidate.get("daily_institutional"),
+            expected_trading_days=required_trading_days,
+        )
+        membership = sector_membership(candidate, selection_policy)
+        group = group_by_id[membership["group_id"]]
+        candidate_benchmark = evidence_benchmark(candidate, selection_policy)
+        co_candidate_ids = sorted(
+            row["stock_id"]
+            for row in group["members"]
+            if row["stock_id"] != stock_id
+            and row["stock_id"] in q1_candidate_stock_ids
+        )
+        benchmark_mismatch_ids = sorted(
+            row["stock_id"]
+            for row in group["members"]
+            if row["stock_id"] not in q1_candidate_stock_ids
+            and row["common_base_gate_pass"]
+            and (
+                row["benchmark"]["identity"] != candidate_benchmark["identity"]
+                or row["benchmark"]["name"] != candidate_benchmark["name"]
+            )
+        )
+        peers = [
+            row
+            for row in group["members"]
+            if row["stock_id"] not in q1_candidate_stock_ids
+            and row["common_base_gate_pass"]
+            and row["benchmark"]["identity"] == candidate_benchmark["identity"]
+            and row["benchmark"]["name"] == candidate_benchmark["name"]
+        ]
+        peer_values = sorted(int(row["excess_micro_pp"]) for row in peers)
+        candidate_micro_pp = excess_pct_points_to_micro_pp(
+            candidate["metrics"]["excess_pct_points"]
+        )
+        median_including_candidate_micro_pp_x2 = median_micro_pp_x2(
+            [*peer_values, candidate_micro_pp]
+        )
+        if not peer_values:
+            peer_median_micro_pp_x2: int | None = None
+            lco_delta_micro_pp_x2: int | None = None
+        else:
+            peer_median_micro_pp_x2 = median_micro_pp_x2(peer_values)
+            lco_delta_micro_pp_x2 = (
+                peer_median_micro_pp_x2
+                - median_including_candidate_micro_pp_x2
+            )
+        failures: list[str] = []
+        if not daily_accumulation[
+            "every_trading_day_at_least_one_side_positive"
+        ]:
+            failures.append(
+                "daily_accumulation_no_positive_side_on_some_trading_days"
+            )
+        if membership["is_catch_all"]:
+            failures.append("catch_all_fail_closed")
+        if len(peers) < int(confirmation["eligible_peers_min"]):
+            failures.append("eligible_peers_below_3")
+        if peer_median_micro_pp_x2 is None or not (
+            peer_median_micro_pp_x2
+            > int(confirmation["threshold_micro_pp_x2"])
+        ):
+            failures.append("peer_median_excess_not_positive")
+        candidate_evaluations.append({
+            "stock_id": stock_id,
+            "daily_accumulation": daily_accumulation,
+            "membership": membership,
+            "benchmark": candidate_benchmark,
+            "excluded_candidate_stock_id": stock_id,
+            "excluded_co_candidate_stock_ids": co_candidate_ids,
+            "excluded_benchmark_mismatch_stock_ids": benchmark_mismatch_ids,
+            "eligible_peer_stock_ids": [row["stock_id"] for row in peers],
+            "eligible_peer_count": len(peers),
+            "peer_excess_micro_pp_sorted": peer_values,
+            "peer_median_micro_pp_x2": peer_median_micro_pp_x2,
+            "median_including_candidate_micro_pp_x2": (
+                median_including_candidate_micro_pp_x2
+            ),
+            "lco_delta_micro_pp_x2": lco_delta_micro_pp_x2,
+            "institutional_sync_disclosure": {
+                "weekly_dual_buy_peer_stock_ids": [
+                    row["stock_id"] for row in peers
+                    if row["institutional_sync_disclosure"]["weekly_dual_buy"]
+                    is True
+                ],
+                "recent2_both_positive_peer_stock_ids": [
+                    row["stock_id"] for row in peers
+                    if row["institutional_sync_disclosure"][
+                        "recent2_both_positive"
+                    ] is True
+                ],
+                "selection_gate": False,
+            },
+            "confirmed": not failures,
+            "failure_reasons": failures,
+        })
+        candidate_display.append({
+            "stock_id": stock_id,
+            "peer_excess_pct_points_sorted": [
+                value / MICRO_PP_SCALE for value in peer_values
+            ],
+            "peer_median_excess_pct_points": (
+                micro_pp_x2_to_display_pct_points(
+                    peer_median_micro_pp_x2
+                )
+            ),
+            "median_including_candidate_excess_pct_points": (
+                micro_pp_x2_to_display_pct_points(
+                    median_including_candidate_micro_pp_x2
+                )
+            ),
+            "lco_delta_excess_pct_points": (
+                micro_pp_x2_to_display_pct_points(lco_delta_micro_pp_x2)
+            ),
+        })
+
+    payload = {
+        "contract_version": contract["contract_version"],
+        "policy_version": selection_policy["policy_version"],
+        "universe_source": contract["universe_source"],
+        "taxonomy": {
+            "path": contract["taxonomy"]["path"],
+            "version": SECTOR_TAXONOMY["version"],
+            "sha256": SECTOR_TAXONOMY_SHA256,
+            "membership_precedence": contract["taxonomy"][
+                "membership_precedence"
+            ],
+            "catch_all_fail_closed": contract["taxonomy"][
+                "catch_all_fail_closed"
+            ],
+        },
+        "peer_universe": peer_universe,
+        "peer_confirmation": confirmation,
+        "q1_daily_accumulation": daily_contract,
+        "institutional_sync": contract["institutional_sync"],
+        "frozen_evidence_count": len(rows),
+        "groups": groups,
+        "candidate_evaluations": candidate_evaluations,
+        "confirmed_candidate_stock_ids": [
+            row["stock_id"] for row in candidate_evaluations
+            if row["confirmed"]
+        ],
+        "context_hash_excludes": ["context_sha256", "display"],
+    }
+    return {
+        **payload,
+        "display": {"candidate_evaluations": candidate_display},
+        "context_sha256": canonical_payload_sha256(payload),
+    }
+
+
+def q1_sector_candidate_view(
+    evidence: dict[str, Any],
+    sector_context: dict[str, Any],
+    selection_policy: dict[str, Any],
+) -> dict[str, Any]:
+    membership = sector_membership(evidence, selection_policy)
+    candidate = next(
+        item
+        for item in sector_context["candidate_evaluations"]
+        if item["stock_id"] == str(evidence["stock_id"])
+    )
+    display_candidate = next(
+        item
+        for item in sector_context["display"]["candidate_evaluations"]
+        if item["stock_id"] == str(evidence["stock_id"])
+    )
+    return {
+        **ranking_view(evidence),
+        "sector_membership": membership,
+        "sector_confirmation": {**candidate, **display_candidate},
+    }
+
+
 def ranking_view(evidence: dict[str, Any]) -> dict[str, Any]:
     metrics = evidence["metrics"]
     status = evidence["status"]
@@ -2592,13 +3456,15 @@ def select_quadrants_1_2(
     evidence: list[dict[str, Any]],
     *,
     selection_policy: dict[str, Any] | None = None,
+    expected_trading_days: list[str] | None = None,
 ) -> tuple[
     dict[str, list[dict[str, Any]]],
     list[dict[str, Any]],
-    dict[str, int],
+    dict[str, Any],
 ]:
-    """Rank ①/②; A2 is max-two per lane with no sector selection cap."""
+    """Rank ①/②; A3 intersects daily dual-buy, sector proof, then A2 rank."""
     candidates = [row for row in evidence if row["status"]["trigger"]]
+    a3_sector_first = is_a3_sector_first_policy(selection_policy)
     if selection_policy is None:
         latent_sort_key: Callable[[dict[str, Any]], tuple[Any, ...]] = lambda row: (
             -row["metrics"]["display_score"],
@@ -2607,32 +3473,50 @@ def select_quadrants_1_2(
         )
         latent_capacity = 3
     else:
-        latent_sort_key = lambda row: (
-            -float(row["metrics"]["weak_share_ratio"]),
-            -float(row["metrics"]["q_weaker_side_over_adv"]),
-            -float(row["metrics"]["weak_ntd"]),
-            -float(row["metrics"]["persistence"]),
-            row["stock_id"],
-        )
+        latent_sort_key = a2_q1_sort_key
         latent_capacity = int(selection_policy["public_capacity"]["q1"])
-    latent_candidates = sorted(
+    stock_first_latent_candidates = sorted(
         (row for row in candidates if row["metrics"]["display_bucket"] == "latent"),
         key=latent_sort_key,
     )
-    q1_shadow_candidates = (
-        sorted(
-            latent_candidates,
-            key=lambda row: (
-                -float(row["metrics"]["q_weaker_side_over_adv"]),
-                -float(row["metrics"]["weak_share_ratio"]),
-                -float(row["metrics"]["weak_ntd"]),
-                -float(row["metrics"]["persistence"]),
-                row["stock_id"],
-            ),
+    sector_context = (
+        build_q1_sector_context(
+            evidence,
+            selection_policy,
+            expected_trading_days=expected_trading_days,
         )
-        if selection_policy is not None
-        else []
+        if a3_sector_first and selection_policy is not None
+        else None
     )
+    if sector_context is not None and selection_policy is not None:
+        confirmed_ids = set(sector_context["confirmed_candidate_stock_ids"])
+        latent_candidates = [
+            row for row in stock_first_latent_candidates
+            if str(row["stock_id"]) in confirmed_ids
+        ]
+        q1_shadow_candidates = stock_first_latent_candidates
+        q1_shadow_policy_version = "a2-provisional-r1-2026-08-15"
+    else:
+        latent_candidates = stock_first_latent_candidates
+        q1_shadow_candidates = (
+            sorted(
+                latent_candidates,
+                key=lambda row: (
+                    -float(row["metrics"]["q_weaker_side_over_adv"]),
+                    -float(row["metrics"]["weak_share_ratio"]),
+                    -float(row["metrics"]["weak_ntd"]),
+                    -float(row["metrics"]["persistence"]),
+                    row["stock_id"],
+                ),
+            )
+            if selection_policy is not None
+            else []
+        )
+        q1_shadow_policy_version = (
+            "a1-q-first-shadow"
+            if selection_policy is not None
+            else None
+        )
     expressed_candidates = sorted(
         (
             row for row in candidates
@@ -2650,12 +3534,43 @@ def select_quadrants_1_2(
         "expressed": [],
     }
     overflow: list[dict[str, Any]] = []
+    if sector_context is not None and selection_policy is not None:
+        live_ids = {str(row["stock_id"]) for row in latent_candidates}
+        evaluation_by_stock_id = {
+            str(row["stock_id"]): row
+            for row in sector_context["candidate_evaluations"]
+        }
+        for row in stock_first_latent_candidates:
+            stock_id = str(row["stock_id"])
+            if stock_id in live_ids:
+                continue
+            projection = q1_sector_candidate_view(
+                row, sector_context, selection_policy
+            )
+            failures = evaluation_by_stock_id[stock_id]["failure_reasons"]
+            projection["overflow_reason"] = (
+                "daily_accumulation_not_confirmed"
+                if (
+                    "daily_accumulation_no_positive_side_on_some_trading_days"
+                    in failures
+                )
+                else "sector_not_confirmed"
+            )
+            overflow.append(projection)
     for bucket, rows, capacity in (
         ("latent", latent_candidates, latent_capacity),
         ("expressed", expressed_candidates, 2),
     ):
         for row in rows:
-            projection = ranking_view(row)
+            projection = (
+                q1_sector_candidate_view(row, sector_context, selection_policy)
+                if (
+                    bucket == "latent"
+                    and sector_context is not None
+                    and selection_policy is not None
+                )
+                else ranking_view(row)
+            )
             sector_key = row["industry_code"]
             if selection_policy is None and sector_counts[sector_key] >= 2:
                 projection["overflow_reason"] = "same_industry_cap"
@@ -2668,16 +3583,49 @@ def select_quadrants_1_2(
                 selected[bucket].append(projection)
     audit = {
         "ranked_candidates": {
-            "q1": [ranking_view(row) for row in latent_candidates],
+            "q1": [
+                q1_sector_candidate_view(row, sector_context, selection_policy)
+                if sector_context is not None and selection_policy is not None
+                else ranking_view(row)
+                for row in latent_candidates
+            ],
             "q2": [ranking_view(row) for row in expressed_candidates],
         },
         "q1_shadow_ranked_candidates": [
-            {**ranking_view(row), "shadow_rank": rank}
+            {
+                **(
+                    q1_sector_candidate_view(row, sector_context, selection_policy)
+                    if sector_context is not None and selection_policy is not None
+                    else ranking_view(row)
+                ),
+                "shadow_rank": rank,
+            }
             for rank, row in enumerate(q1_shadow_candidates, 1)
         ],
         "sector_concentration": dict(sector_counts),
-        "sector_selection_gate": selection_policy is None,
+        # Legacy no-selection-policy mode has always enforced its same-industry cap.
+        # A2 is disclosure-only; explicit A3 enforces the sector-confirmation gate.
+        "sector_selection_gate": selection_policy is None or a3_sector_first,
     }
+    if a3_sector_first:
+        sector_evaluations = (
+            sector_context["candidate_evaluations"]
+            if isinstance(sector_context, dict)
+            else []
+        )
+        audit.update({
+            "q1_shadow_policy_version": q1_shadow_policy_version,
+            "q1_stock_first_candidate_count": len(
+                stock_first_latent_candidates
+            ),
+            "q1_daily_accumulation_candidate_count": sum(
+                "daily_accumulation_no_positive_side_on_some_trading_days"
+                not in row["failure_reasons"]
+                for row in sector_evaluations
+            ),
+            "q1_confirmed_sector_candidate_count": len(latent_candidates),
+            "sector_context": sector_context,
+        })
     return selected, overflow, audit
 
 
@@ -2801,6 +3749,34 @@ def canonical_payload_sha256(payload: Any) -> str:
     return hashlib.sha256(encoded).hexdigest()
 
 
+def selection_snapshot_payload(
+    *,
+    selection_slot_date: str,
+    market_as_of_date: str,
+    selection_policy_sha256: str,
+    provisional_rankings: dict[str, list[str]],
+    taxonomy_sha256: str | None = None,
+    sector_context_sha256: str | None = None,
+) -> dict[str, Any]:
+    payload: dict[str, Any] = {
+        "selection_slot_date": selection_slot_date,
+        "market_as_of_date": market_as_of_date,
+        "selection_policy_sha256": selection_policy_sha256,
+        "provisional_rankings": provisional_rankings,
+    }
+    if taxonomy_sha256 is not None or sector_context_sha256 is not None:
+        if not (
+            re.fullmatch(r"[0-9a-f]{64}", str(taxonomy_sha256 or ""))
+            and re.fullmatch(r"[0-9a-f]{64}", str(sector_context_sha256 or ""))
+        ):
+            raise DataAbort("A3 selection snapshot 缺 taxonomy/sector context hash")
+        payload.update({
+            "taxonomy_sha256": taxonomy_sha256,
+            "sector_context_sha256": sector_context_sha256,
+        })
+    return payload
+
+
 def validate_policy_week_record(record: dict[str, Any]) -> None:
     required = {
         "schema_version",
@@ -2828,11 +3804,20 @@ def validate_policy_week_record(record: dict[str, Any]) -> None:
     missing = sorted(required - set(record))
     if missing:
         raise DataAbort(f"policy week record 缺欄位：{', '.join(missing)}")
+    if type(record["schema_version"]) is not int or record["schema_version"] != 1:
+        raise DataAbort("policy week record schema_version 必須是整數 1")
     if record["data_gate"] != "PASS":
         raise DataAbort("資料 gate 非 PASS 的週不得 append policy ledger")
-    if record["rule_version"] != RULE_VERSION:
+    record_selection_policy = record.get("selection_policy")
+    expected_rule_version = (
+        selection_rule_version(record_selection_policy)
+        if isinstance(record_selection_policy, dict)
+        else RULE_VERSION
+    )
+    if record["rule_version"] != expected_rule_version:
         raise DataAbort(
-            f"policy week record rule_version 必須是 {RULE_VERSION}"
+            "policy week record rule_version 必須與 selection policy 一致："
+            f"{expected_rule_version}"
         )
     if record["q2_entry_policy"] != Q2_ENTRY_POLICY:
         raise DataAbort("policy week record q2_entry_policy 未綁定 current policy")
@@ -3078,6 +4063,48 @@ def validate_policy_week_record(record: dict[str, Any]) -> None:
             raise DataAbort(f"policy week record {key} 各格必須是 list")
     if not isinstance(record["shadow_ranks"].get("q4"), list):
         raise DataAbort("policy week record shadow_ranks.q4 必須是 list")
+    finalization_identity = record.get("selection_finalization_identity")
+    if int(record["episode"]) > Q2_ENTRY_POLICY_OWNER_OVERRIDE_EPISODE:
+        if not isinstance(finalization_identity, dict):
+            raise DataAbort(
+                "prospective policy week record 缺 selection finalization identity"
+            )
+        selected = finalization_identity.get("selected_stock_ids")
+        if (
+            finalization_identity.get("contract_version")
+            != "selected-prefix-finalization-identity-v1"
+            or not re.fullmatch(
+                r"[0-9a-f]{64}",
+                str(finalization_identity.get("selection_snapshot_sha256") or ""),
+            )
+            or finalization_identity.get("preflight_contract_version")
+            != "selected-prefix-preflight-v1"
+            or finalization_identity.get("preflight_gate") != "PASS"
+            or not isinstance(selected, dict)
+            or set(selected) != {"q1", "q2", "q3", "q4"}
+        ):
+            raise DataAbort("selection finalization identity 結構或 gate 不合法")
+        for quadrant in ("q1", "q2", "q3", "q4"):
+            stock_ids = selected[quadrant]
+            if (
+                not isinstance(stock_ids, list)
+                or len(stock_ids) != len(set(map(str, stock_ids)))
+                or any(
+                    not re.fullmatch(r"[1-9][0-9]{3}", str(stock_id))
+                    for stock_id in stock_ids
+                )
+            ):
+                raise DataAbort(
+                    f"selection finalization identity {quadrant} 席位不合法"
+                )
+        if any(
+            list(map(str, selected[quadrant]))
+            != list(map(str, record["public_ranks"].get(quadrant, [])))
+            for quadrant in ("q3", "q4")
+        ):
+            raise DataAbort(
+                "selection finalization identity Q3/Q4 與 public_ranks 不一致"
+            )
 
 
 def load_policy_week_records(path: Path) -> list[dict[str, Any]]:
@@ -3108,6 +4135,8 @@ def valid_policy_week_records(
 
     EP46 is an owner override and older rule versions are not observations of the
     adopted policy, even when their generic append-only revision is otherwise valid.
+    A3 only supersedes Q1 selection, so its weeks remain observations of the same
+    Q2 entry policy and must not silently disappear from the review sample.
     """
     latest: dict[str, dict[str, Any]] = {}
     for row in load_policy_week_records(path):
@@ -3115,26 +4144,159 @@ def valid_policy_week_records(
         if not selection_week_end:
             raise DataAbort(f"policy ledger record 缺 selection_week_end：{path}")
         latest[selection_week_end] = row
+    expected_policy_projection = None
+    if policy_sha256 is not None:
+        current_policy, current_policy_sha256 = load_policy(DEFAULT_POLICY_PATH)
+        if current_policy_sha256 == policy_sha256:
+            expected_policy_projection = policy_selection_projection(current_policy)
     return [
         latest[week]
         for week in sorted(latest)
         if latest[week].get("valid_for_review") is True
-        and latest[week].get("rule_version") == RULE_VERSION
+        and latest[week].get("rule_version") in {RULE_VERSION, A3_RULE_VERSION}
         and latest[week].get("q2_entry_policy") == Q2_ENTRY_POLICY
         and latest[week].get("q2_entry_review_eligible") is True
         and (
             policy_sha256 is None
             or latest[week].get("policy_sha256") == policy_sha256
+            or (
+                expected_policy_projection is not None
+                and policy_selection_projection(latest[week].get("policy"))
+                == expected_policy_projection
+            )
         )
     ]
+
+
+def materialize_preflight_overflow(
+    *,
+    initial_overflow: list[dict[str, Any]],
+    cooldown_exclusions: list[dict[str, Any]],
+    ranked_rows_by_quadrant: dict[str, list[dict[str, Any]]],
+    selected_ids: set[str],
+    status_by_id: dict[str, str],
+) -> list[dict[str, Any]]:
+    """Rebuild overflow after selected-prefix resolution without losing A3 rejects.
+
+    Preflight can replace every public lane, so lane-capacity and hard-block rows
+    must be recomputed. A3 daily/sector rejects are intentionally absent from the
+    live Q1 ranking, though, and therefore have to survive from the stock-first audit.
+    """
+    materialized = list(cooldown_exclusions)
+    materialized.extend(
+        row
+        for row in initial_overflow
+        if row.get("overflow_reason") in {
+            "daily_accumulation_not_confirmed",
+            "sector_not_confirmed",
+        }
+    )
+    for rows in ranked_rows_by_quadrant.values():
+        for row in rows:
+            stock_id = str(row["stock_id"])
+            if stock_id in selected_ids:
+                continue
+            materialized.append({
+                **row,
+                "overflow_reason": (
+                    "new_call_hard_block"
+                    if status_by_id.get(stock_id) == "HARD_BLOCK"
+                    else "lane_capacity"
+                ),
+            })
+    return materialized
+
+
+POLICY_LEDGER_MANAGED_FIELDS = {
+    "content_sha256",
+    "invalid_reason",
+    "revision",
+    "revision_kind",
+    "run_id",
+    "selection_critical_base_sha256",
+    "selection_critical_fingerprint",
+    "selection_finalization_identity_sha256",
+    "supersedes_run_id",
+    "valid_for_review",
+}
+
+
+def policy_selection_projection(policy: Any) -> Any:
+    """Return policy bytes that can change eligibility or rank."""
+    if not isinstance(policy, dict):
+        return policy
+    return {
+        key: value
+        for key, value in policy.items()
+        if key != "q4_disclosure_payload"
+    }
+
+
+def episode_selection_projection(contract: Any) -> Any:
+    """Keep episode/slot identity without deliverable-only type paths."""
+    if not isinstance(contract, dict):
+        return contract
+    registry = contract.get("registry_entry")
+    registry_identity = None
+    if isinstance(registry, dict):
+        registry_identity = {
+            key: registry.get(key)
+            for key in ("episode", "air_date", "weekday", "slot_type")
+        }
+    return {
+        "contract_version": contract.get("contract_version"),
+        "episode": contract.get("episode"),
+        "slot_type": contract.get("slot_type"),
+        "registry_identity": registry_identity,
+    }
+
+
+def policy_week_selection_critical_payload(record: dict[str, Any]) -> dict[str, Any]:
+    """Project a ledger row to facts that could change the public roster."""
+    projected = {
+        key: value
+        for key, value in record.items()
+        if key not in POLICY_LEDGER_MANAGED_FIELDS
+        and key not in {
+            "episode_contract",
+            "policy",
+            "policy_sha256",
+            "selection_finalization_identity",
+        }
+    }
+    projected["episode_contract"] = episode_selection_projection(
+        record.get("episode_contract")
+    )
+    projected["policy"] = policy_selection_projection(record.get("policy"))
+    return projected
+
+
+def policy_week_finalization_identity(record: dict[str, Any]) -> dict[str, Any] | None:
+    identity = record.get("selection_finalization_identity")
+    return identity if isinstance(identity, dict) else None
+
+
+def legacy_finalization_matches(
+    legacy: dict[str, Any], current: dict[str, Any]
+) -> bool:
+    """Allow one append-only migration from the old Q3/Q4-only ledger shape."""
+    selected = current.get("selected_stock_ids")
+    public = legacy.get("public_ranks")
+    if not isinstance(selected, dict) or not isinstance(public, dict):
+        return False
+    return all(
+        list(map(str, selected.get(quadrant, [])))
+        == list(map(str, public.get(quadrant, [])))
+        for quadrant in ("q3", "q4")
+    )
 
 
 def append_policy_week_record(path: Path, record: dict[str, Any]) -> str:
     """Append one preregistration record; exact reruns are idempotent.
 
-    A changed rerun cannot silently replace the record that existed before outcomes:
-    it appends a superseding invalid revision, so that week does not count toward the
-    eight valid complete weeks.
+    A changed rerun never replaces prior bytes. Selection-critical changes append a
+    week_void revision; disclosure or deliverable-only changes append an explicit,
+    still-valid non_selection_revision.
     """
     validate_policy_week_record(record)
     existing = load_policy_week_records(path)
@@ -3145,27 +4307,104 @@ def append_policy_week_record(path: Path, record: dict[str, Any]) -> str:
     ]
     comparable = {
         key: value for key, value in record.items()
-        if key not in {
-            "run_id",
-            "revision",
-            "supersedes_run_id",
-            "valid_for_review",
-            "invalid_reason",
-        }
+        if key not in POLICY_LEDGER_MANAGED_FIELDS
     }
     content_sha = canonical_payload_sha256(comparable)
     if prior and prior[-1].get("content_sha256") == content_sha:
         return "already_recorded"
 
+    critical_base = policy_week_selection_critical_payload(record)
+    critical_base_sha = canonical_payload_sha256(critical_base)
+    finalization_identity = policy_week_finalization_identity(record)
+    finalization_sha = (
+        canonical_payload_sha256(finalization_identity)
+        if finalization_identity is not None
+        else None
+    )
+    critical_fingerprint = canonical_payload_sha256({
+        "critical_base_sha256": critical_base_sha,
+        "selection_finalization_identity_sha256": finalization_sha,
+    })
+
+    selection_changed = False
+    if prior:
+        typed_prior = [
+            row for row in prior
+            if row.get("revision_kind") in {
+                "preregistration",
+                "non_selection_revision",
+                "selection_material_revision",
+            }
+        ]
+        typed_with_identity = [
+            row for row in typed_prior
+            if policy_week_finalization_identity(row) is not None
+        ]
+        if typed_prior:
+            # Once a typed identity exists it is the permanent baseline. A later
+            # record cannot fall back to the pre-migration legacy rev1 shape.
+            if len(typed_with_identity) != len(typed_prior):
+                selection_changed = True
+            else:
+                anchor = typed_with_identity[0]
+                anchor_base_sha = canonical_payload_sha256(
+                    policy_week_selection_critical_payload(anchor)
+                )
+                selection_changed = (
+                    anchor_base_sha != critical_base_sha
+                    or policy_week_finalization_identity(anchor)
+                    != finalization_identity
+                )
+        else:
+            # Historical rows predate typed identities. Permit exactly one
+            # migration only when every legacy revision has the same projected
+            # selection facts and the signed current Q3/Q4 roster still matches.
+            sealed = prior[0]
+            sealed_base_sha = canonical_payload_sha256(
+                policy_week_selection_critical_payload(sealed)
+            )
+            legacy_bases_match = all(
+                canonical_payload_sha256(
+                    policy_week_selection_critical_payload(row)
+                ) == sealed_base_sha
+                for row in prior
+            )
+            selection_changed = (
+                not legacy_bases_match
+                or sealed_base_sha != critical_base_sha
+                or finalization_identity is None
+                or not legacy_finalization_matches(sealed, finalization_identity)
+            )
+        if any(
+            row.get("revision_kind") == "selection_material_revision"
+            for row in prior
+        ):
+            selection_changed = True
+
     revision = len(prior) + 1
+    revision_kind = (
+        "preregistration"
+        if not prior
+        else (
+            "selection_material_revision"
+            if selection_changed
+            else "non_selection_revision"
+        )
+    )
+    valid_for_review = not selection_changed
     appended = {
         **record,
         "revision": revision,
+        "revision_kind": revision_kind,
         "content_sha256": content_sha,
-        "valid_for_review": not prior,
+        "selection_critical_base_sha256": critical_base_sha,
+        "selection_finalization_identity_sha256": finalization_sha,
+        "selection_critical_fingerprint": critical_fingerprint,
+        "valid_for_review": valid_for_review,
         "invalid_reason": (
-            None if not prior
-            else "input_or_rank_changed_after_preregistration; week_void"
+            "input_or_rank_changed_after_preregistration; week_void"
+            if selection_changed
+            else None
         ),
         "supersedes_run_id": prior[-1].get("run_id") if prior else None,
     }
@@ -3176,7 +4415,57 @@ def append_policy_week_record(path: Path, record: dict[str, Any]) -> str:
         handle.write("\n")
         handle.flush()
         os.fsync(handle.fileno())
+    if revision_kind == "non_selection_revision":
+        return "appended_non_selection_revision"
     return "appended_valid" if appended["valid_for_review"] else "appended_week_void"
+
+
+def a3_markdown_policy_disclosure(result: dict[str, Any]) -> list[str]:
+    """Disclose A3's provisional identity without changing the legacy A2 markdown."""
+    metadata = result["metadata"]
+    if metadata.get("selection_policy_version") != (
+        "a3-sector-first-r1-2026-08-23"
+    ):
+        return []
+    policy = result.get("selection_policy")
+    policy_hash = str(metadata.get("selection_policy_sha256") or "")
+    if (
+        not isinstance(policy, dict)
+        or policy.get("status") != "prospective_candidate"
+        or not re.fullmatch(r"[0-9a-f]{64}", policy_hash)
+    ):
+        raise DataAbort("A3 markdown 缺 selection policy hash/status disclosure")
+    return [
+        f"> Selection policy：{metadata['selection_policy_version']} · "
+        f"sha256 `{policy_hash}` · status `prospective candidate`。"
+    ]
+
+
+def overflow_markdown_reason(row: dict[str, Any]) -> str:
+    reasons = {
+        "daily_accumulation_not_confirmed": "逐日買盤不連續",
+        "sector_not_confirmed": "族群未確認",
+    }
+    return reasons.get(
+        str(row.get("overflow_reason") or ""),
+        str(row.get("overflow_reason") or ""),
+    )
+
+
+def build_overflow_display(
+    overflow: list[dict[str, Any]], *, limit: int = 3
+) -> list[dict[str, Any]]:
+    return [
+        {
+            "stock_id": row["stock_id"],
+            "status_pill": row["status"],
+            "reason": {
+                "daily_accumulation_not_confirmed": "逐日買盤不連續",
+                "sector_not_confirmed": "族群未確認",
+            }.get(row.get("overflow_reason"), "席次讓位"),
+        }
+        for row in overflow[:limit]
+    ]
 
 
 def build_markdown(result: dict[str, Any]) -> str:
@@ -3188,12 +4477,15 @@ def build_markdown(result: dict[str, Any]) -> str:
         f"價格窗：{metadata['price_start_zh']}→{metadata['week_end_zh']}。",
         f"> 規則唯一權威：`{metadata['rule_source']}` docstring（{metadata['rule_version']}）。",
         f"> Policy：{metadata['policy_version']} · sha256 `{metadata['policy_sha256']}`。",
+    ]
+    lines.extend(a3_markdown_policy_disclosure(result))
+    lines.extend([
         "",
         "## 市場 regime",
         "",
         "| 市場 | 基準報酬 | regime | 普通股 evidence | ①②觸發數 |",
         "|---|---:|---|---:|---:|",
-    ]
+    ])
     for market in ("上市", "上櫃"):
         market_result = result["market_summary"][market]
         lines.append(
@@ -3269,7 +4561,7 @@ def build_markdown(result: dict[str, Any]) -> str:
         for row in result["overflow"]:
             lines.append(
                 f"| {row['name']} {row['stock_id']} | {row['display_bucket']} | "
-                f"{row['overflow_reason']} | {row['display_score']:.2f} |"
+                f"{overflow_markdown_reason(row)} | {row['display_score']:.2f} |"
             )
     else:
         lines.append("| — | — | 無 | — |")
@@ -3384,6 +4676,7 @@ def main() -> int:
     selection_policy, selection_policy_sha256 = load_selection_policy(
         selection_policy_path
     )
+    effective_rule_version = selection_rule_version(selection_policy)
     episode_contract = load_episode_contract_snapshot(
         episode=args.episode,
         selection_slot_date=args.week_end,
@@ -3415,7 +4708,7 @@ def main() -> int:
     q2_review_eligible = q2_entry_policy_review_eligible(args.episode)
     fetcher = OfficialFetcher(args.cache_dir.resolve(), refresh=args.refresh)
     history_path = args.history.resolve()
-    history = load_history(history_path)
+    history = load_history(history_path, rule_version=effective_rule_version)
 
     required_price_dates = {args.price_start}
     price_history, market_calendar = fetch_price_history(
@@ -3522,16 +4815,17 @@ def main() -> int:
             week_price_rows = []
             for day in trading_days:
                 price_row = price_history[day][market].get(stock_id)
-                flow_row = flow_by_day[day][market].get(stock_id, {})
-                foreign = float(flow_row.get("foreign_lots", 0.0))
-                trust = float(flow_row.get("trust_lots", 0.0))
+                daily_flow = institutional_flow_observation(
+                    day=day,
+                    market=market,
+                    stock_id=stock_id,
+                    market_rows=flow_by_day[day][market],
+                )
+                foreign = float(daily_flow["foreign_lots"])
+                trust = float(daily_flow["trust_lots"])
                 foreign_values.append(foreign)
                 trust_values.append(trust)
-                daily_flows.append({
-                    "date": date_label(day),
-                    "foreign_lots": rounded(foreign, 3),
-                    "trust_lots": rounded(trust, 3),
-                })
+                daily_flows.append(daily_flow)
                 if price_row:
                     week_price_rows.append((day, price_row))
 
@@ -3938,7 +5232,9 @@ def main() -> int:
                 market_summary[market]["trigger_count"] += 1
 
     selected, overflow, quadrant_12_audit = select_quadrants_1_2(
-        evidence, selection_policy=selection_policy
+        evidence,
+        selection_policy=selection_policy,
+        expected_trading_days=[date_label(day) for day in trading_days],
     )
 
     quadrant_34_selected, quadrant_34_overflow, quadrant_34_audit = (
@@ -3965,12 +5261,28 @@ def main() -> int:
     shadow_ranked_stock_ids = [
         str(row["stock_id"]) for row in shadow_ranked_rows
     ]
-    selection_snapshot_sha256 = canonical_payload_sha256({
-        "selection_slot_date": args.week_end.isoformat(),
-        "market_as_of_date": market_as_of_date.isoformat(),
-        "selection_policy_sha256": selection_policy_sha256,
-        "provisional_rankings": provisional_rankings,
-    })
+    sector_context = quadrant_12_audit.get("sector_context")
+    taxonomy_sha256 = (
+        str(sector_context["taxonomy"]["sha256"])
+        if isinstance(sector_context, dict)
+        else None
+    )
+    sector_context_sha256 = (
+        str(sector_context["context_sha256"])
+        if isinstance(sector_context, dict)
+        else None
+    )
+    selection_snapshot_components = selection_snapshot_payload(
+        selection_slot_date=args.week_end.isoformat(),
+        market_as_of_date=market_as_of_date.isoformat(),
+        selection_policy_sha256=selection_policy_sha256,
+        provisional_rankings=provisional_rankings,
+        taxonomy_sha256=taxonomy_sha256,
+        sector_context_sha256=sector_context_sha256,
+    )
+    selection_snapshot_sha256 = canonical_payload_sha256(
+        selection_snapshot_components
+    )
     experiment_issuance_contract = selection_experiment_issuance_contract(
         episode=args.episode,
         selection_slot_date=args.week_end,
@@ -4002,6 +5314,7 @@ def main() -> int:
                 selection_slot_date=args.week_end,
                 market_as_of_date=market_as_of_date,
                 selection_policy_sha256=selection_policy_sha256,
+                selection_policy_version=str(selection_policy["policy_version"]),
                 episode_contract_snapshot_sha256=episode_contract["snapshot_sha256"],
                 market_calendar_snapshot_sha256=market_calendar["snapshot_sha256"],
                 owner_override_exclusion=validation_exclusion,
@@ -4009,6 +5322,8 @@ def main() -> int:
                 experiment_required=experiment_required,
                 experiment_snapshot_sha256=experiment_snapshot_sha256,
                 experiment_issuance_contract=experiment_issuance_contract,
+                taxonomy_sha256=taxonomy_sha256,
+                sector_context_sha256=sector_context_sha256,
             )
         )
         selected = {
@@ -4029,20 +5344,13 @@ def main() -> int:
             for lane in materialized_preflight["quadrants"].values()
             for item in lane["resolved_prefix"]
         }
-        overflow = list(quadrant_34_audit["cooldown_exclusions"])
-        for rows in ranked_rows_by_quadrant.values():
-            for row in rows:
-                stock_id = str(row["stock_id"])
-                if stock_id in selected_ids:
-                    continue
-                overflow.append({
-                    **row,
-                    "overflow_reason": (
-                        "new_call_hard_block"
-                        if status_by_id.get(stock_id) == "HARD_BLOCK"
-                        else "lane_capacity"
-                    ),
-                })
+        overflow = materialize_preflight_overflow(
+            initial_overflow=overflow,
+            cooldown_exclusions=quadrant_34_audit["cooldown_exclusions"],
+            ranked_rows_by_quadrant=ranked_rows_by_quadrant,
+            selected_ids=selected_ids,
+            status_by_id=status_by_id,
+        )
 
     materialized_experiment = (
         materialized_preflight.get("selection_experiment")
@@ -4075,14 +5383,7 @@ def main() -> int:
             "exit_reasons": row["status"]["exit_reasons"],
         })
 
-    overflow_display = [
-        {
-            "stock_id": row["stock_id"],
-            "status_pill": row["status"],
-            "reason": "席次讓位",
-        }
-        for row in overflow[:3]
-    ]
+    overflow_display = build_overflow_display(overflow)
 
     generated_at = datetime.now(ZoneInfo("Asia/Taipei")).isoformat(timespec="seconds")
     regression_checks: list[dict[str, Any]] = []
@@ -4181,6 +5482,11 @@ def main() -> int:
         "episode_contract": episode_contract["snapshot_sha256"],
         "market_calendar": market_calendar["snapshot_sha256"],
     }
+    if taxonomy_sha256 is not None and sector_context_sha256 is not None:
+        pending_source_hashes.update({
+            "sector_taxonomy": taxonomy_sha256,
+            "sector_context": sector_context_sha256,
+        })
     if experiment_required:
         pending_source_hashes.update({
             "experiment_snapshot": experiment_snapshot_sha256,
@@ -4233,7 +5539,7 @@ def main() -> int:
         "price_start": args.price_start.isoformat(),
         "price_start_label": date_label(args.price_start),
         "episode": args.episode,
-        "rule_version": RULE_VERSION,
+        "rule_version": effective_rule_version,
         "q2_entry_policy": Q2_ENTRY_POLICY,
         "q2_entry_baseline": q2_entry_baseline,
         "q2_entry_review_eligible": q2_review_eligible,
@@ -4276,7 +5582,11 @@ def main() -> int:
             for row in quadrant_34_audit["cooldown_exclusions"]
         ],
         "shadow_ranks": {
-            "q1_a1_q_first": [
+            (
+                "q1_a2_stock_first"
+                if is_a3_sector_first_policy(selection_policy)
+                else "q1_a1_q_first"
+            ): [
                 {
                     "rank": row["shadow_rank"],
                     "stock_id": row["stock_id"],
@@ -4297,8 +5607,26 @@ def main() -> int:
             "q3": [row["stock_id"] for row in quadrant_34_selected["flow_out"]],
             "q4": [row["stock_id"] for row in quadrant_34_selected["divergence"]],
         },
+        "selection_finalization_identity": {
+            "contract_version": "selected-prefix-finalization-identity-v1",
+            "selection_snapshot_sha256": selection_snapshot_sha256,
+            "preflight_contract_version": selection_preflight.get(
+                "contract_version"
+            ),
+            "preflight_gate": selection_preflight.get("gate"),
+            "selected_stock_ids": {
+                quadrant: list(
+                    selection_preflight.get("quadrants", {})
+                    .get(quadrant, {})
+                    .get("selected_stock_ids", [])
+                )
+                for quadrant in ("q1", "q2", "q3", "q4")
+            },
+        },
         "data_gate": "PASS",
     }
+    if sector_context is not None:
+        policy_week_record["sector_context"] = sector_context
     if selection_experiment is not None:
         policy_week_record["selection_experiment"] = selection_experiment
     policy_ledger_operation = (
@@ -4326,7 +5654,7 @@ def main() -> int:
         "q2_entry_baseline": q2_entry_baseline,
         "metadata": {
             "episode": args.episode,
-            "rule_version": RULE_VERSION,
+            "rule_version": effective_rule_version,
             "rule_source": "docs/self-media/podcast/tools/scan_biaotai.py",
             "generated_at_asia_taipei": generated_at,
             "week_start": date_label(args.week_start),
@@ -4415,6 +5743,21 @@ def main() -> int:
             "regression_checks": regression_checks,
         },
     }
+    if sector_context is not None:
+        result.update({
+            "selection_snapshot_components": selection_snapshot_components,
+            "sector_context": sector_context,
+            "q1_shadow_policy_version": quadrant_12_audit[
+                "q1_shadow_policy_version"
+            ],
+            "q1_shadow_ranking": quadrant_12_audit[
+                "q1_shadow_ranked_candidates"
+            ],
+            "q1_a1_shadow_ranking": [],
+            "q1_a2_shadow_ranking": quadrant_12_audit[
+                "q1_shadow_ranked_candidates"
+            ],
+        })
 
     output_json = output_dir.resolve() / "biaotai-scan.json"
     output_markdown = output_dir.resolve() / "biaotai-scan.md"
@@ -4454,7 +5797,7 @@ def main() -> int:
             })
         week_record = {
             "episode": args.episode,
-            "rule_version": RULE_VERSION,
+            "rule_version": effective_rule_version,
             "q2_entry_policy": Q2_ENTRY_POLICY,
             "q2_entry_baseline": q2_entry_baseline,
             "q2_entry_review_eligible": q2_review_eligible,
@@ -4497,7 +5840,9 @@ def main() -> int:
             "output_json": str(output_json),
         }
         history["schema_version"] = 1
-        history["rule_version"] = RULE_VERSION
+        # Legacy singular field describes the run that last materialized this
+        # file. The aggregate is the truthful authority for mixed A2/A3 history.
+        history["rule_version"] = effective_rule_version
         history["q2_entry_policy"] = Q2_ENTRY_POLICY
         history.setdefault("called_in", {})
         weeks = [
@@ -4510,9 +5855,16 @@ def main() -> int:
         ]
         weeks.append(week_record)
         history["weeks"] = sorted(weeks, key=lambda week: (week.get("week_end", ""), week.get("episode", 0)))
+        history["rule_versions"] = sorted({
+            str(week["rule_version"])
+            for week in history["weeks"]
+            if isinstance(week.get("rule_version"), str)
+            and week["rule_version"]
+        })
         atomic_write_json(history_path, history)
 
-    print(f"[PASS] {RULE_VERSION} {date_label(args.week_start)}..{date_label(args.week_end)}")
+    pass_version = effective_rule_version
+    print(f"[PASS] {pass_version} {date_label(args.week_start)}..{date_label(args.week_end)}")
     print(f"[saved] {output_json}")
     print(f"[saved] {output_markdown}")
     if not args.no_history_write:

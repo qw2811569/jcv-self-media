@@ -132,6 +132,18 @@ def record() -> dict:
             ]
         },
         "public_ranks": {"q3": ["9938"], "q4": ["5434", "4551"]},
+        "selection_finalization_identity": {
+            "contract_version": "selected-prefix-finalization-identity-v1",
+            "selection_snapshot_sha256": "f" * 64,
+            "preflight_contract_version": "selected-prefix-preflight-v1",
+            "preflight_gate": "PASS",
+            "selected_stock_ids": {
+                "q1": ["2603", "2610"],
+                "q2": [],
+                "q3": ["9938"],
+                "q4": ["5434", "4551"],
+            },
+        },
         "selection_experiment": {
             "contract_version": SCAN.SELECTION_EXPERIMENT_CONTRACT_VERSION,
             "experiment_id": SCAN.SELECTION_EXPERIMENT_ID,
@@ -203,13 +215,13 @@ class PolicyLedgerTests(unittest.TestCase):
         self.assertEqual(
             current_disclosure["historical_record"],
             {
-                "published_count": 10,
-                "opened_count": 8,
-                "pending_count": 2,
+                "published_count": 12,
+                "opened_count": 12,
+                "pending_count": 0,
                 "tie_count": 0,
-                "effective_denominator": 8,
-                "hit_count": 5,
-                "miss_count": 3,
+                "effective_denominator": 12,
+                "hit_count": 8,
+                "miss_count": 4,
             },
         )
         self.assertEqual(
@@ -313,9 +325,18 @@ class PolicyLedgerTests(unittest.TestCase):
         )
         self.assertFalse(a2_override["q2_entry_review_eligible"])
         self.assertEqual(a2_override["supersedes_run_id"], override["run_id"])
+        # EP46 的三筆歷史列仍全部排除；EP48 後來切到 A3，latest revision
+        # 已是 material week_void，不能拿較早的 A2 rev1 復活。EP50 的
+        # selection-critical facts 沒變，typed rev4 應成為唯一有效樣本。
+        valid_rows = SCAN.valid_policy_week_records(
+            TRACKED_LEDGER_PATH, POLICY_SHA256
+        )
         self.assertEqual(
-            SCAN.valid_policy_week_records(TRACKED_LEDGER_PATH, POLICY_SHA256),
-            [],
+            [
+                (row["episode"], row["revision"], row.get("revision_kind"))
+                for row in valid_rows
+            ],
+            [(50, 4, "non_selection_revision")],
         )
 
     def test_exact_rerun_is_idempotent_and_changed_rerun_voids_week(self) -> None:
@@ -350,6 +371,211 @@ class PolicyLedgerTests(unittest.TestCase):
             )
             self.assertEqual(rows[1]["supersedes_run_id"], rows[0]["run_id"])
             self.assertEqual(SCAN.valid_policy_week_records(path), [])
+
+    def test_source_html_and_q4_disclosure_refresh_are_non_selection_revisions(self) -> None:
+        with tempfile.TemporaryDirectory(prefix="biaotai-policy-ledger-") as raw:
+            path = Path(raw) / "ledger.jsonl"
+            first = record()
+            self.assertEqual(
+                SCAN.append_policy_week_record(path, first), "appended_valid"
+            )
+
+            source_html = copy.deepcopy(first)
+            source_html["episode_contract"] = {
+                **source_html["episode_contract"],
+                "source_hashes": {"episode_types": "2" * 64},
+                "type_snapshot": {
+                    "manifest_artifacts": {
+                        "friday_carousel": {"source_html": "ep/card.html"}
+                    }
+                },
+            }
+            self.assertEqual(
+                SCAN.append_policy_week_record(path, source_html),
+                "appended_non_selection_revision",
+            )
+
+            disclosure = copy.deepcopy(source_html)
+            disclosure["policy"] = copy.deepcopy(disclosure["policy"])
+            disclosure["policy"]["q4_disclosure_payload"] = {
+                "requirement": "required",
+                "record_source": {
+                    "quadrant": 4,
+                    "join_key": "call_id",
+                    "published_calls": [],
+                    "verdicts": [],
+                },
+                "historical_record": {
+                    "published_count": 0,
+                    "opened_count": 0,
+                    "pending_count": 0,
+                    "tie_count": 0,
+                    "effective_denominator": 0,
+                    "hit_count": 0,
+                    "miss_count": 0,
+                },
+                "opened_pairs": [],
+                "card_copy": "④ 歷史發布 0 筆，其中 0 筆尚未開獎；已開獎 0 筆為 0 中、0 平手、0 失準。",
+            }
+            disclosure["policy_sha256"] = "3" * 64
+            self.assertEqual(
+                SCAN.append_policy_week_record(path, disclosure),
+                "appended_non_selection_revision",
+            )
+            rows = SCAN.load_policy_week_records(path)
+            self.assertEqual(
+                [row["revision_kind"] for row in rows],
+                ["preregistration", "non_selection_revision", "non_selection_revision"],
+            )
+            self.assertTrue(rows[-1]["valid_for_review"])
+            self.assertIsNone(rows[-1]["invalid_reason"])
+            self.assertEqual(len(SCAN.valid_policy_week_records(path)), 1)
+
+    def test_typed_identity_is_permanent_after_legacy_migration(self) -> None:
+        with tempfile.TemporaryDirectory(prefix="biaotai-policy-ledger-") as raw:
+            path = Path(raw) / "ledger.jsonl"
+            current = record()
+            legacy = copy.deepcopy(current)
+            legacy.pop("selection_finalization_identity")
+            comparable = {
+                key: value for key, value in legacy.items()
+                if key not in SCAN.POLICY_LEDGER_MANAGED_FIELDS
+            }
+            legacy.update({
+                "revision": 1,
+                "content_sha256": SCAN.canonical_payload_sha256(comparable),
+                "valid_for_review": True,
+                "invalid_reason": None,
+                "supersedes_run_id": None,
+            })
+            legacy["run_id"] = SCAN.canonical_payload_sha256(legacy)
+            path.write_text(
+                json.dumps(legacy, ensure_ascii=False, sort_keys=True) + "\n",
+                encoding="utf-8",
+            )
+
+            self.assertEqual(
+                SCAN.append_policy_week_record(path, current),
+                "appended_non_selection_revision",
+            )
+
+            changed = copy.deepcopy(current)
+            changed["selection_finalization_identity"]["selected_stock_ids"][
+                "q1"
+            ] = ["9999"]
+            changed["selection_finalization_identity"][
+                "selection_snapshot_sha256"
+            ] = "9" * 64
+            self.assertEqual(
+                SCAN.append_policy_week_record(path, changed),
+                "appended_week_void",
+            )
+            self.assertFalse(
+                SCAN.load_policy_week_records(path)[-1]["valid_for_review"]
+            )
+
+            missing_identity = copy.deepcopy(current)
+            missing_identity.pop("selection_finalization_identity")
+            with self.assertRaisesRegex(
+                SCAN.DataAbort, "缺 selection finalization identity"
+            ):
+                SCAN.append_policy_week_record(path, missing_identity)
+
+    def test_legacy_material_revision_cannot_be_reclassified_as_non_selection(self) -> None:
+        with tempfile.TemporaryDirectory(prefix="biaotai-policy-ledger-") as raw:
+            path = Path(raw) / "ledger.jsonl"
+            first = record()
+            first.pop("selection_finalization_identity")
+            second = copy.deepcopy(first)
+            second["input_hashes"]["fixture"] = "9" * 64
+
+            rows = []
+            for revision, payload in enumerate((first, second), 1):
+                comparable = {
+                    key: value for key, value in payload.items()
+                    if key not in SCAN.POLICY_LEDGER_MANAGED_FIELDS
+                }
+                row = {
+                    **payload,
+                    "revision": revision,
+                    "content_sha256": SCAN.canonical_payload_sha256(comparable),
+                    "valid_for_review": revision == 1,
+                    "invalid_reason": (
+                        None if revision == 1
+                        else "input_or_rank_changed_after_preregistration; week_void"
+                    ),
+                    "supersedes_run_id": (
+                        rows[-1]["run_id"] if rows else None
+                    ),
+                }
+                row["run_id"] = SCAN.canonical_payload_sha256(row)
+                rows.append(row)
+            path.write_text(
+                "\n".join(
+                    json.dumps(row, ensure_ascii=False, sort_keys=True)
+                    for row in rows
+                ) + "\n",
+                encoding="utf-8",
+            )
+
+            self.assertEqual(
+                SCAN.append_policy_week_record(path, record()),
+                "appended_week_void",
+            )
+            latest = SCAN.load_policy_week_records(path)[-1]
+            self.assertEqual(
+                latest["revision_kind"], "selection_material_revision"
+            )
+            self.assertFalse(latest["valid_for_review"])
+
+    def test_finalization_q3_q4_must_match_public_ranks(self) -> None:
+        bad = record()
+        bad["selection_finalization_identity"]["selected_stock_ids"]["q4"] = [
+            "4551",
+            "5434",
+        ]
+        with self.assertRaisesRegex(
+            SCAN.DataAbort, "Q3/Q4 與 public_ranks 不一致"
+        ):
+            SCAN.append_policy_week_record(Path("unused.jsonl"), bad)
+
+    def test_schema_version_must_be_exact_supported_integer(self) -> None:
+        for bad_version in (0, "1", 2, None, True):
+            with self.subTest(schema_version=bad_version), tempfile.TemporaryDirectory(
+                prefix="biaotai-policy-ledger-"
+            ) as raw:
+                bad = record()
+                bad["schema_version"] = bad_version
+                with self.assertRaisesRegex(
+                    SCAN.DataAbort, "schema_version 必須是整數 1"
+                ):
+                    SCAN.append_policy_week_record(Path(raw) / "ledger.jsonl", bad)
+
+    def test_rank_or_input_change_remains_week_void(self) -> None:
+        for mutation in ("rank", "input"):
+            with self.subTest(mutation=mutation), tempfile.TemporaryDirectory(
+                prefix="biaotai-policy-ledger-"
+            ) as raw:
+                path = Path(raw) / "ledger.jsonl"
+                first = record()
+                self.assertEqual(
+                    SCAN.append_policy_week_record(path, first), "appended_valid"
+                )
+                changed = copy.deepcopy(first)
+                if mutation == "rank":
+                    changed["public_ranks"]["q4"] = ["4551", "5434"]
+                    changed["selection_finalization_identity"][
+                        "selected_stock_ids"
+                    ]["q4"] = ["4551", "5434"]
+                else:
+                    changed["input_hashes"]["fixture"] = "9" * 64
+                self.assertEqual(
+                    SCAN.append_policy_week_record(path, changed),
+                    "appended_week_void",
+                )
+                row = SCAN.load_policy_week_records(path)[-1]
+                self.assertEqual(row["revision_kind"], "selection_material_revision")
+                self.assertFalse(row["valid_for_review"])
 
     def test_abort_week_and_bad_date_label_do_not_append(self) -> None:
         with tempfile.TemporaryDirectory(prefix="biaotai-policy-ledger-") as raw:

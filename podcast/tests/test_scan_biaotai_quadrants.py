@@ -4,9 +4,11 @@ from __future__ import annotations
 
 import copy
 from datetime import date, datetime
+import hashlib
 import importlib.util
 import json
 from pathlib import Path
+import subprocess
 import tempfile
 import unittest
 from unittest import mock
@@ -31,6 +33,21 @@ SELECTION_POLICY_PATH = (
 SELECTION_POLICY, SELECTION_POLICY_SHA256 = SCAN.load_selection_policy(
     SELECTION_POLICY_PATH
 )
+A3_SELECTION_POLICY_PATH = (
+    Path(__file__).resolve().parents[1]
+    / "data"
+    / "biaotai-selection-policy-a3-sector-first-r1-2026-08-23.json"
+)
+A3_SELECTION_POLICY, A3_SELECTION_POLICY_SHA256 = SCAN.load_selection_policy(
+    A3_SELECTION_POLICY_PATH
+)
+A3_TRADING_DAYS = [
+    "2026-08-17(Mon)",
+    "2026-08-18(Tue)",
+    "2026-08-19(Wed)",
+    "2026-08-20(Thu)",
+    "2026-08-21(Fri)",
+]
 
 
 def evidence_row(
@@ -113,13 +130,13 @@ class PolicyAndSharesTests(unittest.TestCase):
         self.assertEqual(
             POLICY["q4_disclosure_payload"]["historical_record"],
             {
-                "published_count": 10,
-                "opened_count": 8,
-                "pending_count": 2,
+                "published_count": 12,
+                "opened_count": 12,
+                "pending_count": 0,
                 "tie_count": 0,
-                "effective_denominator": 8,
-                "hit_count": 5,
-                "miss_count": 3,
+                "effective_denominator": 12,
+                "hit_count": 8,
+                "miss_count": 4,
             },
         )
         self.assertEqual(
@@ -132,6 +149,8 @@ class PolicyAndSharesTests(unittest.TestCase):
                 ["2880", "2892"],
                 ["1303", "2330"],
                 ["4551", "5434"],
+                ["3583", "6515"],
+                ["2316", "2428"],
             ],
         )
         self.assertNotIn("selection_limit_evidence", POLICY["q4_disclosure_payload"])
@@ -375,6 +394,13 @@ def a2_q1_selection_row(
     weak_ntd: float,
     persistence: float,
     industry_code: str = "24",
+    excess_pct_points: float = 5.0,
+    common_base_gate_pass: bool = True,
+    weekly_dual_buy: bool | None = None,
+    recent2_both_positive: bool | None = None,
+    market: str = "上市",
+    benchmark_name: str | None = None,
+    daily_institutional: list[dict] | None = None,
 ) -> dict:
     issued_shares = 100_000_000.0
     evaluation = evaluate_12(
@@ -387,12 +413,34 @@ def a2_q1_selection_row(
         selection_policy=SELECTION_POLICY,
     )
     weak_share = min(foreign_lots, trust_lots) * 1000 / issued_shares
+    expected_benchmark_name = (
+        "加權價指數 FMTQIK"
+        if market == "上市"
+        else "櫃買價指數 tradingIndex"
+    )
     return {
         "stock_id": stock_id,
         "name": f"fixture-{stock_id}",
-        "market": "上市",
+        "market": market,
         "industry_code": industry_code,
         "industry": f"industry-{industry_code}",
+        "benchmark": {
+            "name": benchmark_name or expected_benchmark_name,
+        },
+        "daily_institutional": copy.deepcopy(
+            daily_institutional
+            if daily_institutional is not None
+            else [
+                {
+                    "date": day,
+                    "market": market,
+                    "official_source_row_present": True,
+                    "foreign_lots": 1.0,
+                    "trust_lots": 1.0,
+                }
+                for day in A3_TRADING_DAYS
+            ]
+        ),
         "metrics": {
             "display_bucket": "latent",
             "price_state": "latent",
@@ -405,9 +453,26 @@ def a2_q1_selection_row(
             "q_weaker_side_over_adv": q,
             "persistence": persistence,
             "adjusted_return_pct": 2.0,
-            "excess_pct_points": 5.0,
+            "excess_pct_points": excess_pct_points,
         },
-        "gates": {"quadrant_1_2": evaluation},
+        "gates": {
+            "liquidity_at_least_50m": common_base_gate_pass,
+            "close_at_least_5": common_base_gate_pass,
+            "corporate_action_verified": common_base_gate_pass,
+            "quadrant_1_2": {
+                **evaluation,
+                "weekly_dual_buy": (
+                    evaluation["weekly_dual_buy"]
+                    if weekly_dual_buy is None
+                    else weekly_dual_buy
+                ),
+                "recent2_both_positive": (
+                    evaluation["recent2_both_positive"]
+                    if recent2_both_positive is None
+                    else recent2_both_positive
+                ),
+            },
+        },
         "status": {
             "trigger": evaluation["trigger"],
             "label": "fixture",
@@ -418,6 +483,37 @@ def a2_q1_selection_row(
             "last_day_fading": False,
         },
     }
+
+
+def a3_peer_row(
+    stock_id: str,
+    *,
+    industry_code: str,
+    excess_pct_points: float,
+    common_base_gate_pass: bool = True,
+    weekly_dual_buy: bool = False,
+    recent2_both_positive: bool = False,
+    market: str = "上市",
+    benchmark_name: str | None = None,
+) -> dict:
+    row = a2_q1_selection_row(
+        stock_id,
+        foreign_lots=100,
+        trust_lots=100,
+        q=0.03,
+        weak_ntd=20_000_000,
+        persistence=0.5,
+        industry_code=industry_code,
+        excess_pct_points=excess_pct_points,
+        common_base_gate_pass=common_base_gate_pass,
+        weekly_dual_buy=weekly_dual_buy,
+        recent2_both_positive=recent2_both_positive,
+        market=market,
+        benchmark_name=benchmark_name,
+    )
+    row["status"]["trigger"] = False
+    row["status"]["label"] = "peer-only"
+    return row
 
 
 class A2ProvisionalSelectionTests(unittest.TestCase):
@@ -704,6 +800,40 @@ class A2ProvisionalSelectionTests(unittest.TestCase):
         self.assertEqual(
             [row["stock_id"] for row in audit["q1_shadow_ranked_candidates"]],
             ["1003", "1001", "1002"],
+        )
+
+    def test_legacy_sector_selection_gate_remains_true(self) -> None:
+        rows = [
+            a2_q1_selection_row(
+                "1001", foreign_lots=200, trust_lots=200, q=0.03,
+                weak_ntd=20_000_000, persistence=0.5,
+            )
+        ]
+        _, _, audit = SCAN.select_quadrants_1_2(rows)
+        self.assertTrue(audit["sector_selection_gate"])
+
+    def test_daily_accumulation_owner_gate_does_not_rewrite_a2(self) -> None:
+        row = a2_q1_selection_row(
+            "1001",
+            foreign_lots=200,
+            trust_lots=200,
+            q=0.03,
+            weak_ntd=20_000_000,
+            persistence=0.5,
+            daily_institutional=[
+                {
+                    "date": day,
+                    "foreign_lots": 1.0,
+                    "trust_lots": -1.0 if index == 2 else 1.0,
+                }
+                for index, day in enumerate(A3_TRADING_DAYS)
+            ],
+        )
+        selected, _, _ = SCAN.select_quadrants_1_2(
+            [row], selection_policy=SELECTION_POLICY
+        )
+        self.assertEqual(
+            [item["stock_id"] for item in selected["latent"]], ["1001"]
         )
 
     def test_selected_prefix_receipt_materializes_deeper_pass_after_hard_block(self) -> None:
@@ -1452,6 +1582,1042 @@ class QuadrantRankingAndCooldownTests(unittest.TestCase):
         self.assertEqual(audit["cooldown_exclusions"], [])
 
 
+class A3SectorFirstCandidateTests(unittest.TestCase):
+    def markdown_result(
+        self,
+        *,
+        selection_policy: dict,
+        selection_policy_hash: str,
+        overflow_reason: str,
+    ) -> dict:
+        overflow = [{
+            "stock_id": "9941",
+            "name": "裕融",
+            "status": "新訊號",
+            "display_bucket": "latent",
+            "display_score": 1.0,
+            "overflow_reason": overflow_reason,
+        }]
+        return {
+            "metadata": {
+                "episode": 48,
+                "week_start_zh": "2026-08-17（週一）",
+                "week_end_zh": "2026-08-21（週五）",
+                "price_start_zh": "2026-08-14（週五）",
+                "rule_source": "docs/self-media/podcast/tools/scan_biaotai.py",
+                "rule_version": SCAN.selection_rule_version(selection_policy),
+                "policy_version": POLICY["policy_version"],
+                "policy_sha256": POLICY_SHA256,
+                "selection_policy_version": selection_policy["policy_version"],
+                "selection_policy_sha256": selection_policy_hash,
+            },
+            "selection_policy": selection_policy,
+            "market_summary": {
+                market: {
+                    "benchmark_return_pct": 0.0,
+                    "regime": "正常週",
+                    "evidence_count": 1,
+                    "trigger_count": 0,
+                }
+                for market in ("上市", "上櫃")
+            },
+            "main_ranking": [],
+            "expressed_ranking": [],
+            "flow_out_ranking": [],
+            "divergence_ranking": [],
+            "divergence_shadow_ranking": [],
+            "quadrant_34_candidate_counts": {"flow_out": 0, "divergence": 0},
+            "same_quadrant_cooldown": [],
+            "overflow_display": SCAN.build_overflow_display(overflow),
+            "overflow": overflow,
+            "exits": [],
+        }
+
+    def candidate(
+        self,
+        stock_id: str,
+        *,
+        industry_code: str,
+        foreign_lots: float,
+        excess_pct_points: float = 0.0,
+        daily_institutional: list[dict] | None = None,
+    ) -> dict:
+        return a2_q1_selection_row(
+            stock_id,
+            foreign_lots=foreign_lots,
+            trust_lots=foreign_lots,
+            q=0.03,
+            weak_ntd=foreign_lots * 200_000,
+            persistence=0.5,
+            industry_code=industry_code,
+            excess_pct_points=excess_pct_points,
+            daily_institutional=daily_institutional,
+        )
+
+    def daily_rows(
+        self,
+        pairs: list[tuple[float, float]],
+        *,
+        days: list[str] | None = None,
+    ) -> list[dict]:
+        trading_days = days or A3_TRADING_DAYS
+        self.assertEqual(len(pairs), len(trading_days))
+        return [
+            {
+                "date": day,
+                "market": "上市",
+                "official_source_row_present": True,
+                "foreign_lots": foreign,
+                "trust_lots": trust,
+            }
+            for day, (foreign, trust) in zip(trading_days, pairs, strict=True)
+        ]
+
+    def context_candidate(self, audit: dict, stock_id: str) -> dict:
+        context = audit["sector_context"]
+        fixed = next(
+            row for row in context["candidate_evaluations"]
+            if row["stock_id"] == stock_id
+        )
+        display = next(
+            row for row in context["display"]["candidate_evaluations"]
+            if row["stock_id"] == stock_id
+        )
+        return {**fixed, **display}
+
+    def test_a3_is_explicit_non_default_and_does_not_impersonate_a2_a1_experiment(self) -> None:
+        self.assertEqual(
+            SCAN.DEFAULT_SELECTION_POLICY_PATH.name,
+            "biaotai-selection-policy-a2-r1-2026-08-15.json",
+        )
+        self.assertEqual(
+            A3_SELECTION_POLICY["status"], "prospective_candidate"
+        )
+        self.assertRegex(A3_SELECTION_POLICY_SHA256, r"^[0-9a-f]{64}$")
+        self.assertEqual(
+            A3_SELECTION_POLICY["rule_version"], SCAN.A3_RULE_VERSION
+        )
+        self.assertEqual(
+            A3_SELECTION_POLICY["q1_daily_accumulation"],
+            {
+                "contract_version": "q1-daily-one-side-buy-v1",
+                "selection_gate": True,
+                "scope": "q1_only",
+                "rule": (
+                    "foreign_lots > 0 or trust_lots > 0 on every actual trading day"
+                ),
+                "weekly_dual_buy_prerequisite": (
+                    "inherited_from_a2_q1_eligibility"
+                ),
+                "trading_day_basis": "scanner_verified_actual_trading_days",
+                "zero_lots": (
+                    "not_positive_for_that_side; the other side must be > 0"
+                ),
+                "daily_buy_cap_lots": None,
+                "quantity_interpretation": (
+                    "continuity_only; small-buy size is not mechanically defined"
+                ),
+            },
+        )
+        self.assertEqual(
+            A3_SELECTION_POLICY["q1_sector_confirmation"]["taxonomy"][
+                "sha256"
+            ],
+            "f4297b2bbf852290aa6f580b262b9b5a"
+            "e82d729ceadd2bd40129cfae2b274a43",
+        )
+        self.assertFalse(SCAN.selection_experiment_required(
+            episode=50,
+            episode_contract={"slot_type": "fri"},
+            selection_policy=A3_SELECTION_POLICY,
+        ))
+
+    def test_taxonomy_prefers_curated_topic_and_catch_all_fails_by_id_or_label(self) -> None:
+        curated = self.candidate(
+            "2886", industry_code="17", foreign_lots=200
+        )
+        membership = SCAN.sector_membership(curated, A3_SELECTION_POLICY)
+        self.assertEqual(membership["group_id"], "金控")
+        self.assertEqual(membership["basis"], "curated_topic_taxonomy")
+
+        with mock.patch.dict(
+            SCAN.SECTOR_TAXONOMY["official_industry_fallback"]["names"],
+            {"20": "非其他", "99": "其他"},
+        ):
+            id_only = SCAN.sector_membership(
+                self.candidate("8501", industry_code="20", foreign_lots=200),
+                A3_SELECTION_POLICY,
+            )
+            label_only = SCAN.sector_membership(
+                self.candidate("8502", industry_code="99", foreign_lots=200),
+                A3_SELECTION_POLICY,
+            )
+        self.assertTrue(id_only["catch_all_id_match"])
+        self.assertFalse(id_only["catch_all_label_match"])
+        self.assertTrue(id_only["is_catch_all"])
+        self.assertFalse(label_only["catch_all_id_match"])
+        self.assertTrue(label_only["catch_all_label_match"])
+        self.assertTrue(label_only["is_catch_all"])
+
+        for industry_code, label in (("31", "其他電子"), ("19", "綜合")):
+            with self.subTest(industry_code=industry_code):
+                catch_all = SCAN.sector_membership(
+                    self.candidate(
+                        f"88{industry_code}",
+                        industry_code=industry_code,
+                        foreign_lots=200,
+                    ),
+                    A3_SELECTION_POLICY,
+                )
+                self.assertEqual(catch_all["group_label"], label)
+                self.assertTrue(catch_all["catch_all_id_match"])
+                self.assertTrue(catch_all["catch_all_label_match"])
+                self.assertTrue(catch_all["is_catch_all"])
+
+    def test_synthetic_sector_shape_keeps_8422_and_9910_when_daily_gate_passes(self) -> None:
+        candidates = [
+            self.candidate("8422", industry_code="35", foreign_lots=300),
+            self.candidate("9910", industry_code="37", foreign_lots=200),
+            self.candidate("9941", industry_code="20", foreign_lots=100),
+        ]
+        candidates[2]["name"] = "裕融"
+        peers = [
+            a3_peer_row("8501", industry_code="35", excess_pct_points=-1.0),
+            a3_peer_row("8502", industry_code="35", excess_pct_points=1.0),
+            a3_peer_row("8503", industry_code="35", excess_pct_points=2.0),
+            a3_peer_row("8601", industry_code="37", excess_pct_points=0.1),
+            a3_peer_row("8602", industry_code="37", excess_pct_points=0.2),
+            a3_peer_row("8603", industry_code="37", excess_pct_points=0.3),
+            a3_peer_row("8701", industry_code="20", excess_pct_points=5.0),
+            a3_peer_row("8702", industry_code="20", excess_pct_points=6.0),
+            a3_peer_row("8703", industry_code="20", excess_pct_points=7.0),
+        ]
+        selected, overflow, audit = SCAN.select_quadrants_1_2(
+            candidates + peers,
+            selection_policy=A3_SELECTION_POLICY,
+        )
+        self.assertEqual(
+            [row["stock_id"] for row in selected["latent"]],
+            ["8422", "9910"],
+        )
+        self.assertEqual(
+            [row["stock_id"] for row in audit["q1_shadow_ranked_candidates"]],
+            ["8422", "9910", "9941"],
+        )
+        self.assertEqual(
+            audit["q1_shadow_policy_version"],
+            "a2-provisional-r1-2026-08-15",
+        )
+        rejected = next(row for row in overflow if row["stock_id"] == "9941")
+        self.assertEqual(rejected["overflow_reason"], "sector_not_confirmed")
+        self.assertIn(
+            "catch_all_fail_closed",
+            rejected["sector_confirmation"]["failure_reasons"],
+        )
+        context = audit["sector_context"]
+        self.assertEqual(
+            context["confirmed_candidate_stock_ids"], ["8422", "9910"]
+        )
+        self.assertRegex(context["context_sha256"], r"^[0-9a-f]{64}$")
+        snapshot = SCAN.selection_snapshot_payload(
+            selection_slot_date="2026-08-21",
+            market_as_of_date="2026-08-21",
+            selection_policy_sha256=A3_SELECTION_POLICY_SHA256,
+            provisional_rankings={"q1": ["8422", "9910"], "q2": [], "q3": [], "q4": []},
+            taxonomy_sha256=context["taxonomy"]["sha256"],
+            sector_context_sha256=context["context_sha256"],
+        )
+        self.assertEqual(
+            snapshot["taxonomy_sha256"], SCAN.SECTOR_TAXONOMY_SHA256
+        )
+        self.assertEqual(
+            snapshot["sector_context_sha256"], context["context_sha256"]
+        )
+
+    def test_ep48_actual_daily_flows_keep_only_continuous_sector_confirmed_q1(self) -> None:
+        candidates = [
+            self.candidate(
+                "8422",
+                industry_code="35",
+                foreign_lots=300,
+                daily_institutional=self.daily_rows([
+                    (435, 413),
+                    (3009.503, 718),
+                    (-583.844, -9),
+                    (-283.434, 2559),
+                    (638.127, 0),
+                ]),
+            ),
+            self.candidate(
+                "9910",
+                industry_code="37",
+                foreign_lots=200,
+                daily_institutional=self.daily_rows([
+                    (476.33, 269),
+                    (-262.851, 99),
+                    (983.372, 16),
+                    (885.29, 0),
+                    (295.19, 7),
+                ]),
+            ),
+            self.candidate(
+                "9941",
+                industry_code="20",
+                foreign_lots=100,
+                daily_institutional=self.daily_rows([
+                    (49.02, 0),
+                    (159.148, -7),
+                    (375.904, 0),
+                    (112.09, 82),
+                    (121.295, 73),
+                ]),
+            ),
+        ]
+        peers = [
+            a3_peer_row("8501", industry_code="35", excess_pct_points=1.0),
+            a3_peer_row("8502", industry_code="35", excess_pct_points=2.0),
+            a3_peer_row("8503", industry_code="35", excess_pct_points=3.0),
+            a3_peer_row("8601", industry_code="37", excess_pct_points=1.0),
+            a3_peer_row("8602", industry_code="37", excess_pct_points=2.0),
+            a3_peer_row("8603", industry_code="37", excess_pct_points=3.0),
+            a3_peer_row("8701", industry_code="20", excess_pct_points=5.0),
+            a3_peer_row("8702", industry_code="20", excess_pct_points=6.0),
+            a3_peer_row("8703", industry_code="20", excess_pct_points=7.0),
+        ]
+        selected, overflow, audit = SCAN.select_quadrants_1_2(
+            candidates + peers,
+            selection_policy=A3_SELECTION_POLICY,
+            expected_trading_days=A3_TRADING_DAYS,
+        )
+        self.assertEqual(
+            [row["stock_id"] for row in selected["latent"]], ["9910"]
+        )
+        self.assertEqual(
+            [row["stock_id"] for row in audit["q1_shadow_ranked_candidates"]],
+            ["8422", "9910", "9941"],
+        )
+        self.assertEqual(
+            {
+                row["stock_id"]: row["overflow_reason"]
+                for row in overflow
+            },
+            {
+                "8422": "daily_accumulation_not_confirmed",
+                "9941": "sector_not_confirmed",
+            },
+        )
+        evaluations = {
+            row["stock_id"]: row
+            for row in audit["sector_context"]["candidate_evaluations"]
+        }
+        self.assertEqual(
+            {
+                stock_id: 5 - len(row["daily_accumulation"]["failing_trading_days"])
+                for stock_id, row in evaluations.items()
+            },
+            {"8422": 4, "9910": 5, "9941": 5},
+        )
+        self.assertIn(
+            "daily_accumulation_no_positive_side_on_some_trading_days",
+            evaluations["8422"]["failure_reasons"],
+        )
+        self.assertEqual(evaluations["9910"]["failure_reasons"], [])
+        self.assertNotIn(
+            "daily_accumulation_no_positive_side_on_some_trading_days",
+            evaluations["9941"]["failure_reasons"],
+        )
+        materialized = SCAN.materialize_preflight_overflow(
+            initial_overflow=overflow,
+            cooldown_exclusions=[],
+            ranked_rows_by_quadrant={
+                "q1": [], "q2": [], "q3": [], "q4": [],
+            },
+            selected_ids=set(),
+            status_by_id={},
+        )
+        self.assertEqual(len(materialized), 2)
+        self.assertEqual(
+            SCAN.build_overflow_display(materialized)[0]["reason"],
+            "逐日買盤不連續",
+        )
+
+    def test_daily_gate_uses_actual_four_day_week_and_has_no_buy_cap(self) -> None:
+        holiday_week = [
+            "2026-09-21(Mon)",
+            "2026-09-23(Wed)",
+            "2026-09-24(Thu)",
+            "2026-09-25(Fri)",
+        ]
+        candidate = self.candidate(
+            "9910",
+            industry_code="37",
+            foreign_lots=300,
+            daily_institutional=self.daily_rows(
+                [(0.001, 0.001), (1, 1), (2, 3), (9_999_999, 8_888_888)],
+                days=holiday_week,
+            ),
+        )
+        peers = [
+            a3_peer_row("8601", industry_code="37", excess_pct_points=1.0),
+            a3_peer_row("8602", industry_code="37", excess_pct_points=2.0),
+            a3_peer_row("8603", industry_code="37", excess_pct_points=3.0),
+        ]
+        selected, _, audit = SCAN.select_quadrants_1_2(
+            [candidate, *peers],
+            selection_policy=A3_SELECTION_POLICY,
+            expected_trading_days=holiday_week,
+        )
+        self.assertEqual(
+            [row["stock_id"] for row in selected["latent"]], ["9910"]
+        )
+        daily = self.context_candidate(audit, "9910")["daily_accumulation"]
+        self.assertEqual(daily["expected_trading_days"], holiday_week)
+        self.assertTrue(
+            daily["every_trading_day_at_least_one_side_positive"]
+        )
+        self.assertEqual(daily["failing_trading_days"], [])
+
+    def test_daily_gate_needs_one_positive_side_and_structural_mutations_fail_closed(self) -> None:
+        for value in (0.0, -0.0, -1.0):
+            with self.subTest(value=value):
+                rows = self.daily_rows([(1, 1)] * 5)
+                rows[2]["trust_lots"] = value
+                evaluated = SCAN.evaluate_q1_daily_accumulation(
+                    stock_id="9910",
+                    daily_rows=rows,
+                    expected_trading_days=A3_TRADING_DAYS,
+                )
+                self.assertTrue(
+                    evaluated[
+                        "every_trading_day_at_least_one_side_positive"
+                    ]
+                )
+                self.assertEqual(evaluated["failing_trading_days"], [])
+
+        for pair in ((0.0, 0.0), (-0.0, -0.0), (-1.0, -2.0)):
+            with self.subTest(pair=pair):
+                rows = self.daily_rows([(1, 1)] * 5)
+                rows[2]["foreign_lots"], rows[2]["trust_lots"] = pair
+                evaluated = SCAN.evaluate_q1_daily_accumulation(
+                    stock_id="9910",
+                    daily_rows=rows,
+                    expected_trading_days=A3_TRADING_DAYS,
+                )
+                self.assertFalse(
+                    evaluated[
+                        "every_trading_day_at_least_one_side_positive"
+                    ]
+                )
+                self.assertEqual(
+                    evaluated["failing_trading_days"],
+                    ["2026-08-19(Wed)"],
+                )
+
+        valid = self.daily_rows([(1, 1)] * 5)
+        mutations = [
+            (valid[:-1], "實際交易日不一致"),
+            ([valid[0], valid[0], *valid[2:]], "重複或未排序"),
+            ([valid[1], valid[0], *valid[2:]], "重複或未排序"),
+        ]
+        for rows, message in mutations:
+            with self.subTest(message=message):
+                with self.assertRaisesRegex(SCAN.DataAbort, message):
+                    SCAN.evaluate_q1_daily_accumulation(
+                        stock_id="9910",
+                        daily_rows=rows,
+                        expected_trading_days=A3_TRADING_DAYS,
+                    )
+
+        malformed = self.daily_rows([(1, 1)] * 5)
+        malformed[0]["foreign_lots"] = "1"
+        with self.assertRaisesRegex(SCAN.DataAbort, "日期／張數不合法"):
+            SCAN.evaluate_q1_daily_accumulation(
+                stock_id="9910",
+                daily_rows=malformed,
+                expected_trading_days=A3_TRADING_DAYS,
+            )
+
+    def test_missing_official_stock_row_is_unknown_not_zero_or_rejection(self) -> None:
+        missing = SCAN.institutional_flow_observation(
+            day=date(2026, 8, 19),
+            market="上市",
+            stock_id="9910",
+            market_rows={
+                "8422": {
+                    "foreign_lots": 10.0,
+                    "trust_lots": 20.0,
+                },
+            },
+        )
+        self.assertEqual(missing["foreign_lots"], 0.0)
+        self.assertEqual(missing["trust_lots"], 0.0)
+        self.assertFalse(missing["official_source_row_present"])
+
+        real_zero = SCAN.institutional_flow_observation(
+            day=date(2026, 8, 19),
+            market="上市",
+            stock_id="9910",
+            market_rows={
+                "9910": {
+                    "foreign_lots": 0.0,
+                    "trust_lots": 0.0,
+                },
+            },
+        )
+        self.assertTrue(real_zero["official_source_row_present"])
+        real_zero_rows = self.daily_rows([(1, 1)] * 5)
+        real_zero_rows[2] = real_zero
+        evaluated = SCAN.evaluate_q1_daily_accumulation(
+            stock_id="9910",
+            daily_rows=real_zero_rows,
+            expected_trading_days=A3_TRADING_DAYS,
+        )
+        self.assertEqual(
+            evaluated["failing_trading_days"],
+            ["2026-08-19(Wed)"],
+        )
+
+        rows = self.daily_rows([(1, 1)] * 5)
+        rows[2] = missing
+        with self.assertRaisesRegex(
+            SCAN.DataAbort,
+            r"A3 Q1 9910 2026-08-19\(Wed\).*UNKNOWN",
+        ):
+            SCAN.evaluate_q1_daily_accumulation(
+                stock_id="9910",
+                daily_rows=rows,
+                expected_trading_days=A3_TRADING_DAYS,
+            )
+
+    def test_daily_gate_requires_explicit_official_row_provenance(self) -> None:
+        rows = self.daily_rows([(1, 1)] * 5)
+        del rows[2]["official_source_row_present"]
+        with self.assertRaisesRegex(SCAN.DataAbort, "資料狀態 UNKNOWN"):
+            SCAN.evaluate_q1_daily_accumulation(
+                stock_id="9910",
+                daily_rows=rows,
+                expected_trading_days=A3_TRADING_DAYS,
+            )
+
+    def test_sector_rejection_survives_materialized_second_pass_and_markdown(self) -> None:
+        candidates = [
+            self.candidate("8422", industry_code="35", foreign_lots=300),
+            self.candidate("9910", industry_code="37", foreign_lots=200),
+            self.candidate("9941", industry_code="20", foreign_lots=100),
+        ]
+        candidates[2]["name"] = "裕融"
+        peers = [
+            a3_peer_row("8501", industry_code="35", excess_pct_points=1.0),
+            a3_peer_row("8502", industry_code="35", excess_pct_points=2.0),
+            a3_peer_row("8503", industry_code="35", excess_pct_points=3.0),
+            a3_peer_row("8601", industry_code="37", excess_pct_points=1.0),
+            a3_peer_row("8602", industry_code="37", excess_pct_points=2.0),
+            a3_peer_row("8603", industry_code="37", excess_pct_points=3.0),
+            a3_peer_row("8701", industry_code="20", excess_pct_points=5.0),
+            a3_peer_row("8702", industry_code="20", excess_pct_points=6.0),
+            a3_peer_row("8703", industry_code="20", excess_pct_points=7.0),
+        ]
+        selected, first_pass_overflow, audit = SCAN.select_quadrants_1_2(
+            candidates + peers,
+            selection_policy=A3_SELECTION_POLICY,
+        )
+        ranked = {
+            "q1": audit["ranked_candidates"]["q1"],
+            "q2": audit["ranked_candidates"]["q2"],
+            "q3": [],
+            "q4": [],
+        }
+        selected_ids = {
+            str(row["stock_id"])
+            for rows in selected.values()
+            for row in rows
+        }
+        materialized = SCAN.materialize_preflight_overflow(
+            initial_overflow=first_pass_overflow,
+            cooldown_exclusions=[],
+            ranked_rows_by_quadrant=ranked,
+            selected_ids=selected_ids,
+            status_by_id={stock_id: "PASS" for stock_id in selected_ids},
+        )
+        rejected = next(row for row in materialized if row["stock_id"] == "9941")
+        self.assertEqual(rejected["overflow_reason"], "sector_not_confirmed")
+
+        result = self.markdown_result(
+            selection_policy=A3_SELECTION_POLICY,
+            selection_policy_hash=A3_SELECTION_POLICY_SHA256,
+            overflow_reason="lane_capacity",
+        )
+        result["overflow"] = materialized
+        result["overflow_display"] = SCAN.build_overflow_display(materialized)
+        markdown = SCAN.build_markdown(result)
+        self.assertIn("裕融 9941", markdown)
+        self.assertIn("族群未確認", markdown)
+
+    def test_candidate_cannot_confirm_itself_and_institutional_sync_is_disclosure_only(self) -> None:
+        candidate = self.candidate(
+            "8422",
+            industry_code="35",
+            foreign_lots=300,
+            excess_pct_points=100.0,
+        )
+        negative_peers = [
+            a3_peer_row(
+                f"88{index:02d}",
+                industry_code="35",
+                excess_pct_points=value,
+                weekly_dual_buy=False,
+                recent2_both_positive=False,
+            )
+            for index, value in enumerate((-3.0, -2.0, -1.0), 1)
+        ]
+        selected, _, audit = SCAN.select_quadrants_1_2(
+            [candidate, *negative_peers],
+            selection_policy=A3_SELECTION_POLICY,
+        )
+        self.assertEqual(selected["latent"], [])
+        evaluation = self.context_candidate(audit, "8422")
+        self.assertNotIn("8422", evaluation["eligible_peer_stock_ids"])
+        self.assertEqual(evaluation["peer_median_excess_pct_points"], -2.0)
+        self.assertEqual(evaluation["peer_median_micro_pp_x2"], -4_000_000)
+        self.assertEqual(evaluation["excluded_candidate_stock_id"], "8422")
+        self.assertNotIn("candidate_excluded_from_peers", evaluation)
+        self.assertFalse(evaluation["confirmed"])
+
+        positive_peers = [
+            a3_peer_row(
+                f"89{index:02d}",
+                industry_code="35",
+                excess_pct_points=value,
+                weekly_dual_buy=False,
+                recent2_both_positive=False,
+            )
+            for index, value in enumerate((1.0, 2.0, 3.0), 1)
+        ]
+        selected, _, audit = SCAN.select_quadrants_1_2(
+            [candidate, *positive_peers],
+            selection_policy=A3_SELECTION_POLICY,
+        )
+        self.assertEqual(
+            [row["stock_id"] for row in selected["latent"]], ["8422"]
+        )
+        disclosure = self.context_candidate(audit, "8422")[
+            "institutional_sync_disclosure"
+        ]
+        self.assertFalse(disclosure["selection_gate"])
+        self.assertEqual(disclosure["weekly_dual_buy_peer_stock_ids"], [])
+
+    def test_common_base_gate_filters_peers_and_same_sector_can_fill_two_seats(self) -> None:
+        candidates = [
+            self.candidate("9910", industry_code="37", foreign_lots=300),
+            self.candidate("9911", industry_code="37", foreign_lots=200),
+        ]
+        peers = [
+            a3_peer_row("8601", industry_code="37", excess_pct_points=1.0),
+            a3_peer_row("8602", industry_code="37", excess_pct_points=2.0),
+            a3_peer_row("8603", industry_code="37", excess_pct_points=3.0),
+        ]
+        selected, _, audit = SCAN.select_quadrants_1_2(
+            candidates + peers,
+            selection_policy=A3_SELECTION_POLICY,
+        )
+        self.assertEqual(
+            [row["stock_id"] for row in selected["latent"]],
+            ["9910", "9911"],
+        )
+        for stock_id, co_candidate in (("9910", "9911"), ("9911", "9910")):
+            evaluation = self.context_candidate(audit, stock_id)
+            self.assertEqual(
+                evaluation["excluded_co_candidate_stock_ids"], [co_candidate]
+            )
+            self.assertNotIn(co_candidate, evaluation["eligible_peer_stock_ids"])
+            self.assertEqual(evaluation["eligible_peer_count"], 3)
+
+        peers[-1]["gates"]["liquidity_at_least_50m"] = False
+        one_candidate = [candidates[0], *peers]
+        selected, _, audit = SCAN.select_quadrants_1_2(
+            one_candidate,
+            selection_policy=A3_SELECTION_POLICY,
+        )
+        self.assertEqual(selected["latent"], [])
+        evaluation = self.context_candidate(audit, "9910")
+        self.assertEqual(evaluation["eligible_peer_count"], 2)
+        self.assertIn("eligible_peers_below_3", evaluation["failure_reasons"])
+
+    def test_mixed_market_group_partitions_peers_per_candidate_without_group_abort(self) -> None:
+        listed_candidate = self.candidate(
+            "2002", industry_code="10", foreign_lots=300
+        )
+        listed_peers = [
+            a3_peer_row(
+                stock_id,
+                industry_code="10",
+                excess_pct_points=value,
+                market="上市",
+            )
+            for stock_id, value in (("1101", 1.0), ("1301", 2.0), ("1802", 3.0))
+        ]
+        otc_peers = [
+            a3_peer_row(
+                stock_id,
+                industry_code="10",
+                excess_pct_points=99.0,
+                market="上櫃",
+            )
+            for stock_id in ("1605", "1402")
+        ]
+        selected, _, audit = SCAN.select_quadrants_1_2(
+            [listed_candidate, *listed_peers, *otc_peers],
+            selection_policy=A3_SELECTION_POLICY,
+        )
+        self.assertEqual(
+            [row["stock_id"] for row in selected["latent"]], ["2002"]
+        )
+        evaluation = self.context_candidate(audit, "2002")
+        self.assertEqual(
+            evaluation["benchmark"],
+            {
+                "identity": "twse_fmtqik",
+                "name": "加權價指數 FMTQIK",
+                "market": "上市",
+            },
+        )
+        self.assertEqual(
+            evaluation["eligible_peer_stock_ids"], ["1101", "1301", "1802"]
+        )
+        self.assertEqual(
+            evaluation["excluded_benchmark_mismatch_stock_ids"],
+            ["1402", "1605"],
+        )
+
+    def test_fixed_point_rounding_median_and_python_js_parity(self) -> None:
+        values = [1, 1.2345675, -1.2345675, 5e-7, -5e-7, -0.0]
+        python_micro = [
+            SCAN.excess_pct_points_to_micro_pp(value) for value in values
+        ]
+        self.assertEqual(
+            python_micro,
+            [1_000_000, 1_234_568, -1_234_568, 1, -1, 0],
+        )
+        medians = {
+            "odd": SCAN.median_micro_pp_x2([1, 2, 3]),
+            "even": SCAN.median_micro_pp_x2([1, 2, 3, 4]),
+            "negative_even": SCAN.median_micro_pp_x2([-4, -3, -2, -1]),
+        }
+        self.assertEqual(
+            medians, {"odd": 4, "even": 5, "negative_even": -5}
+        )
+        displays = [
+            SCAN.micro_pp_x2_to_display_pct_points(value)
+            for value in (1, 3, -1, -3, 0, 3_527_381)
+        ]
+        self.assertEqual(
+            displays,
+            [0.0, 0.000002, 0.0, -0.000002, 0.0, 1.76369],
+        )
+
+        js_module = (
+            Path(__file__).resolve().parents[1]
+            / "tools"
+            / "lib"
+            / "q1-sector-confirmation.mjs"
+        )
+        script = f"""
+import {{
+  canonicalSha256,
+  excessPctPointsToMicroPp,
+  medianMicroPpX2,
+  microPpX2ToDisplayPctPoints,
+}} from {json.dumps(js_module.as_uri())}
+const fixture = JSON.parse(process.argv[1])
+console.log(JSON.stringify({{
+  micro: fixture.values.map(excessPctPointsToMicroPp),
+  medians: Object.fromEntries(Object.entries(fixture.medians).map(
+    ([key, value]) => [key, medianMicroPpX2(value)],
+  )),
+  displays: fixture.displays.map(microPpX2ToDisplayPctPoints),
+  hash: canonicalSha256(fixture.payload),
+}}))
+"""
+        payload = {
+            "中文": [1, -1, 0, None, True, "micro-pp"],
+            "nested": {"peer_median_micro_pp_x2": 5},
+        }
+        completed = subprocess.run(
+            [
+                "node",
+                "--input-type=module",
+                "-e",
+                script,
+                json.dumps({
+                    "values": values,
+                    "medians": {
+                        "odd": [1, 2, 3],
+                        "even": [1, 2, 3, 4],
+                        "negative_even": [-4, -3, -2, -1],
+                    },
+                    "displays": [1, 3, -1, -3, 0, 3_527_381],
+                    "payload": payload,
+                }),
+            ],
+            check=True,
+            capture_output=True,
+            text=True,
+        )
+        javascript = json.loads(completed.stdout)
+        self.assertEqual(javascript["micro"], python_micro)
+        self.assertEqual(javascript["medians"], medians)
+        self.assertEqual(javascript["displays"], displays)
+        self.assertEqual(
+            javascript["hash"], SCAN.canonical_payload_sha256(payload)
+        )
+
+    def test_sector_context_hash_payload_uses_only_fixed_point_and_matches_js(self) -> None:
+        evidence = [
+            self.candidate(
+                "9910", industry_code="37", foreign_lots=300,
+                excess_pct_points=1.2345675,
+            ),
+            a3_peer_row("8601", industry_code="37", excess_pct_points=1.0),
+            a3_peer_row("8602", industry_code="37", excess_pct_points=2.0),
+            a3_peer_row("8603", industry_code="37", excess_pct_points=3.0),
+        ]
+        context = SCAN.build_q1_sector_context(
+            evidence, A3_SELECTION_POLICY
+        )
+        payload = {
+            key: value
+            for key, value in context.items()
+            if key not in {"context_sha256", "display"}
+        }
+
+        def assert_no_float(value: object) -> None:
+            if isinstance(value, dict):
+                for nested in value.values():
+                    assert_no_float(nested)
+            elif isinstance(value, list):
+                for nested in value:
+                    assert_no_float(nested)
+            else:
+                self.assertNotIsInstance(value, float)
+
+        assert_no_float(payload)
+        self.assertEqual(
+            context["context_sha256"], SCAN.canonical_payload_sha256(payload)
+        )
+        fixed = context["candidate_evaluations"][0]
+        self.assertEqual(fixed["peer_median_micro_pp_x2"], 4_000_000)
+        self.assertEqual(
+            fixed["median_including_candidate_micro_pp_x2"], 3_234_568
+        )
+        self.assertEqual(fixed["lco_delta_micro_pp_x2"], 765_432)
+
+        js_module = (
+            Path(__file__).resolve().parents[1]
+            / "tools"
+            / "lib"
+            / "q1-sector-confirmation.mjs"
+        )
+        taxonomy_path = (
+            Path(__file__).resolve().parents[1] / "data" / "sector-taxonomy.json"
+        )
+        script = f"""
+import fs from 'node:fs'
+import {{ rebuildA3Q1SectorConfirmation }} from {json.dumps(js_module.as_uri())}
+const fixture = JSON.parse(process.argv[1])
+const rebuilt = rebuildA3Q1SectorConfirmation({{
+  evidence: fixture.evidence,
+  selectionPolicy: fixture.selectionPolicy,
+  taxonomyRaw: fs.readFileSync(fixture.taxonomyPath),
+  expectedTradingDays: fixture.expectedTradingDays,
+}})
+console.log(JSON.stringify(rebuilt.sectorContext))
+"""
+        completed = subprocess.run(
+            [
+                "node",
+                "--input-type=module",
+                "-e",
+                script,
+                json.dumps({
+                    "evidence": evidence,
+                    "selectionPolicy": A3_SELECTION_POLICY,
+                    "taxonomyPath": str(taxonomy_path),
+                    "expectedTradingDays": A3_TRADING_DAYS,
+                }),
+            ],
+            check=True,
+            capture_output=True,
+            text=True,
+        )
+        self.assertEqual(json.loads(completed.stdout), context)
+
+    def test_taxonomy_structure_and_raw_hash_are_fail_closed(self) -> None:
+        tampered_policy = copy.deepcopy(A3_SELECTION_POLICY)
+        tampered_policy["q1_sector_confirmation"]["taxonomy"]["sha256"] = "0" * 64
+        with tempfile.TemporaryDirectory(prefix="a3-policy-pin-") as raw:
+            path = Path(raw) / "policy.json"
+            path.write_text(
+                json.dumps(tampered_policy, ensure_ascii=False),
+                encoding="utf-8",
+            )
+            with self.assertRaisesRegex(SCAN.DataAbort, "contract|raw sha256"):
+                SCAN.load_selection_policy(path)
+
+        taxonomy = copy.deepcopy(SCAN.SECTOR_TAXONOMY)
+        taxonomy["groups"]["空群"] = []
+        with mock.patch.object(SCAN, "SECTOR_TAXONOMY", taxonomy):
+            with self.assertRaisesRegex(SCAN.DataAbort, "不得為空"):
+                SCAN.load_selection_policy(A3_SELECTION_POLICY_PATH)
+
+        taxonomy = copy.deepcopy(SCAN.SECTOR_TAXONOMY)
+        taxonomy["groups"]["重複群"] = ["2886"]
+        with mock.patch.object(SCAN, "SECTOR_TAXONOMY", taxonomy):
+            with self.assertRaisesRegex(SCAN.DataAbort, "同時屬於"):
+                SCAN.load_selection_policy(A3_SELECTION_POLICY_PATH)
+
+    def test_a3_rule_version_is_bound_in_history_and_policy_record_validation(self) -> None:
+        with tempfile.TemporaryDirectory(prefix="a3-history-") as raw:
+            history = SCAN.load_history(
+                Path(raw) / "missing.json",
+                rule_version=SCAN.A3_RULE_VERSION,
+            )
+        self.assertEqual(history["rule_version"], SCAN.A3_RULE_VERSION)
+        self.assertEqual(history["rule_versions"], [SCAN.A3_RULE_VERSION])
+
+        with tempfile.TemporaryDirectory(prefix="mixed-history-") as raw:
+            history_path = Path(raw) / "history.json"
+            history_path.write_text(json.dumps({
+                "schema_version": 1,
+                "rule_version": "stale-or-forged-top-level-version",
+                "called_in": {},
+                "weeks": [
+                    {"rule_version": SCAN.RULE_VERSION},
+                    {"rule_version": SCAN.A3_RULE_VERSION},
+                ],
+            }), encoding="utf-8")
+            mixed = SCAN.load_history(history_path)
+        self.assertEqual(
+            mixed["rule_versions"],
+            sorted([SCAN.RULE_VERSION, SCAN.A3_RULE_VERSION]),
+        )
+
+        empty_baseline = {
+            "source_episode": None,
+            "source_selection_week_end": None,
+            "source_selection_week_end_label": None,
+            "source_published_calls_path": None,
+            "source_published_calls_sha256": None,
+            "source_scan_path": None,
+            "source_scan_sha256": None,
+            "source_published_at": None,
+            "public_q2_stock_ids": [],
+        }
+        record = {
+            "schema_version": 1,
+            "selection_week_start": "2026-08-17",
+            "selection_week_start_label": "2026-08-17(Mon)",
+            "selection_week_end": "2026-08-21",
+            "selection_week_end_label": "2026-08-21(Fri)",
+            "price_start": "2026-08-14",
+            "price_start_label": "2026-08-14(Fri)",
+            "episode": 48,
+            "episode_contract": {"slot_type": "fri"},
+            "rule_version": SCAN.A3_RULE_VERSION,
+            "q2_entry_policy": SCAN.Q2_ENTRY_POLICY,
+            "q2_entry_baseline": empty_baseline,
+            "q2_entry_review_eligible": True,
+            "policy_version": POLICY["policy_version"],
+            "policy_sha256": POLICY_SHA256,
+            "policy": POLICY,
+            "selection_policy_version": A3_SELECTION_POLICY["policy_version"],
+            "selection_policy_sha256": A3_SELECTION_POLICY_SHA256,
+            "selection_policy": A3_SELECTION_POLICY,
+            "input_hashes": {"fixture": "a" * 64},
+            "raw_pool": {key: [] for key in ("q1", "q2", "q3", "q4")},
+            "dedup_after_pool": {
+                key: [] for key in ("q1", "q2", "q3", "q4")
+            },
+            "shadow_ranks": {"q1_a2_stock_first": [], "q4": []},
+            "public_ranks": {"q3": [], "q4": []},
+            "selection_finalization_identity": {
+                "contract_version": "selected-prefix-finalization-identity-v1",
+                "selection_snapshot_sha256": "f" * 64,
+                "preflight_contract_version": "selected-prefix-preflight-v1",
+                "preflight_gate": "PASS",
+                "selected_stock_ids": {
+                    key: [] for key in ("q1", "q2", "q3", "q4")
+                },
+            },
+            "data_gate": "PASS",
+        }
+        SCAN.validate_policy_week_record(record)
+        record["rule_version"] = SCAN.RULE_VERSION
+        with self.assertRaisesRegex(SCAN.DataAbort, "selection policy 一致"):
+            SCAN.validate_policy_week_record(record)
+
+    def test_q2_review_sample_accepts_a2_and_a3_but_rejects_old_versions(self) -> None:
+        def row(week_end: str, rule_version: str) -> dict:
+            return {
+                "selection_week_end": week_end,
+                "valid_for_review": True,
+                "rule_version": rule_version,
+                "q2_entry_policy": SCAN.Q2_ENTRY_POLICY,
+                "q2_entry_review_eligible": True,
+                "policy_sha256": POLICY_SHA256,
+            }
+
+        rows = [
+            row("2026-08-07", SCAN.RULE_VERSION),
+            row("2026-08-14", SCAN.A3_RULE_VERSION),
+            row("2026-08-21", "v4-legacy"),
+            row("2026-08-28", "v99-unknown"),
+        ]
+        with tempfile.TemporaryDirectory(prefix="a2-a3-q2-sample-") as raw:
+            ledger = Path(raw) / "policy.jsonl"
+            ledger.write_text(
+                "\n".join(json.dumps(item) for item in rows) + "\n",
+                encoding="utf-8",
+            )
+            accepted = SCAN.valid_policy_week_records(ledger)
+        self.assertEqual(
+            [item["selection_week_end"] for item in accepted],
+            ["2026-08-07", "2026-08-14"],
+        )
+
+    def test_a3_markdown_discloses_prospective_policy_and_sector_rejection(self) -> None:
+        result = self.markdown_result(
+            selection_policy=A3_SELECTION_POLICY,
+            selection_policy_hash=A3_SELECTION_POLICY_SHA256,
+            overflow_reason="sector_not_confirmed",
+        )
+        markdown = SCAN.build_markdown(result)
+        self.assertIn(
+            f"> Selection policy：{A3_SELECTION_POLICY['policy_version']} · "
+            f"sha256 `{A3_SELECTION_POLICY_SHA256}` · "
+            "status `prospective candidate`。",
+            markdown,
+        )
+        self.assertEqual(
+            result["overflow_display"],
+            [{"stock_id": "9941", "status_pill": "新訊號", "reason": "族群未確認"}],
+        )
+        self.assertIn("| 裕融 9941 | latent | 族群未確認 |", markdown)
+        self.assertNotIn("| 9941 | 新訊號 | 席次讓位 |", markdown)
+
+    def test_a2_markdown_and_lane_capacity_display_remain_legacy(self) -> None:
+        result = self.markdown_result(
+            selection_policy=SELECTION_POLICY,
+            selection_policy_hash=SELECTION_POLICY_SHA256,
+            overflow_reason="lane_capacity",
+        )
+        markdown = SCAN.build_markdown(result)
+        self.assertNotIn("Selection policy：", markdown)
+        self.assertEqual(
+            result["overflow_display"],
+            [{"stock_id": "9941", "status_pill": "新訊號", "reason": "席次讓位"}],
+        )
+
+
 if __name__ == "__main__":
     unittest.main()
 
@@ -1485,3 +2651,125 @@ class RepoRelativePathTest(unittest.TestCase):
             self.assertNotIn("/Users/", emitted)
             self.assertNotIn("/home/", emitted)
 
+
+class A3SelectedPrefixMaterializationTests(unittest.TestCase):
+    def test_a3_uses_generic_owner_and_replays_immutable_first_pass(self) -> None:
+        selection_slot_date = date(2026, 8, 21)
+        market_as_of_date = date(2026, 8, 21)
+        taxonomy_sha256 = "b" * 64
+        sector_context_sha256 = "c" * 64
+        ranked = {
+            "q1": [{"stock_id": "9910"}],
+            "q2": [],
+            "q3": [],
+            "q4": [],
+        }
+        rankings = {
+            key: [row["stock_id"] for row in rows]
+            for key, rows in ranked.items()
+        }
+        selection_snapshot_sha256 = SCAN.canonical_payload_sha256(
+            SCAN.selection_snapshot_payload(
+                selection_slot_date=selection_slot_date.isoformat(),
+                market_as_of_date=market_as_of_date.isoformat(),
+                selection_policy_sha256=A3_SELECTION_POLICY_SHA256,
+                provisional_rankings=rankings,
+                taxonomy_sha256=taxonomy_sha256,
+                sector_context_sha256=sector_context_sha256,
+            )
+        )
+        owner_override_exclusion = {
+            "episode": "EP48",
+            "owner_override_episode": "EP48",
+            "owner_override_counts_toward_validation": False,
+            "excluded": True,
+        }
+        first_pass_raw = b'{"contract":"a3-first-pass-fixture"}\n'
+        first_pass_sha256 = hashlib.sha256(first_pass_raw).hexdigest()
+        receipt = {
+            "contract_version": "selected-prefix-preflight-v1",
+            "gate": "PASS",
+            "selection_slot_date": selection_slot_date.isoformat(),
+            "market_as_of_date": market_as_of_date.isoformat(),
+            "as_of_date": market_as_of_date.isoformat(),
+            "end_date_exclusive": "2026-08-22",
+            "scan_sha256": first_pass_sha256,
+            "first_pass_snapshot_path": "selection-first-pass.json",
+            "source_hashes": {
+                "selection_policy": A3_SELECTION_POLICY_SHA256,
+                "selection_snapshot": selection_snapshot_sha256,
+                "sector_taxonomy": taxonomy_sha256,
+                "sector_context": sector_context_sha256,
+                "first_pass_scan": first_pass_sha256,
+            },
+            "quadrants": {
+                "q1": {
+                    "capacity": 2,
+                    "resolved_prefix": [
+                        {"stock_id": "9910", "status": "PASS"}
+                    ],
+                    "selected_stock_ids": ["9910"],
+                },
+                **{
+                    key: {
+                        "capacity": 2,
+                        "resolved_prefix": [],
+                        "selected_stock_ids": [],
+                    }
+                    for key in ("q2", "q3", "q4")
+                },
+            },
+            "owner_override_exclusion": owner_override_exclusion,
+        }
+
+        with tempfile.TemporaryDirectory() as temporary:
+            episode_root = Path(temporary)
+            first_pass_path = episode_root / "selection-first-pass.json"
+            receipt_path = episode_root / "selection-preflight.json"
+            first_pass_path.write_bytes(first_pass_raw)
+            receipt_path.write_text(json.dumps(receipt), encoding="utf-8")
+            verifier_ok = mock.Mock(returncode=0, stdout="PASS", stderr="")
+            with mock.patch.object(
+                SCAN.subprocess, "run", return_value=verifier_ok
+            ) as verifier:
+                loaded, selected = SCAN.materialize_selected_prefix_receipt(
+                    receipt_path,
+                    ranked_rows=ranked,
+                    selection_slot_date=selection_slot_date,
+                    market_as_of_date=market_as_of_date,
+                    selection_policy_sha256=A3_SELECTION_POLICY_SHA256,
+                    selection_policy_version=SCAN.A3_SELECTION_POLICY_VERSION,
+                    owner_override_exclusion=owner_override_exclusion,
+                    taxonomy_sha256=taxonomy_sha256,
+                    sector_context_sha256=sector_context_sha256,
+                )
+
+            self.assertNotIn("ep46_excluded_from_validation", loaded)
+            self.assertEqual(
+                [row["stock_id"] for row in selected["q1"]], ["9910"]
+            )
+            verifier.assert_called_once()
+            command = verifier.call_args.args[0]
+            self.assertEqual(command[0], "node")
+            self.assertEqual(
+                command[2:4], ["--scan", str(first_pass_path.resolve())]
+            )
+            self.assertEqual(command[4:6], ["--verify-receipt", str(receipt_path)])
+
+            receipt["ep46_excluded_from_validation"] = True
+            receipt_path.write_text(json.dumps(receipt), encoding="utf-8")
+            with self.assertRaisesRegex(
+                SCAN.DataAbort,
+                "A3 selected-prefix receipt 不得夾帶 legacy EP46",
+            ):
+                SCAN.materialize_selected_prefix_receipt(
+                    receipt_path,
+                    ranked_rows=ranked,
+                    selection_slot_date=selection_slot_date,
+                    market_as_of_date=market_as_of_date,
+                    selection_policy_sha256=A3_SELECTION_POLICY_SHA256,
+                    selection_policy_version=SCAN.A3_SELECTION_POLICY_VERSION,
+                    owner_override_exclusion=owner_override_exclusion,
+                    taxonomy_sha256=taxonomy_sha256,
+                    sector_context_sha256=sector_context_sha256,
+                )
