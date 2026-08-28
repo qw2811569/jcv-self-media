@@ -63,9 +63,18 @@ export class EvaluationRetryPendingError extends EvaluationContractError {}
 
 const HEX64 = /^[0-9a-f]{64}$/
 const EPISODE = /^ep([1-9]\d*)$/
+const A2_SELECTION_POLICY_VERSION = 'a2-provisional-r1-2026-08-15'
 const LEGACY_EP46_SELECTION_WEEK_END = '2026-08-14'
 const LEGACY_EP46_RECEIPT_SHA256 = 'b53f05c7bafa736af2cd4d78c35164d80e7b992b4bb729bf93273295ce0611aa'
 const LEGACY_EP46_OWNER_DECISION_SHA256 = '2c876948dc89389f6b639f6358690b367e80da39a99166b30adec2f98fb70c01'
+const LEGACY_EP46_OWNER_DECISION_REF = Object.freeze({
+  path: '../../../../decisions/2026-08-15-biaotai-selection-a2-provisional.md',
+  sha256: LEGACY_EP46_OWNER_DECISION_SHA256,
+})
+const VENDORED_EP46_OWNER_DECISION_REF = Object.freeze({
+  path: '../../vendor/portfolio-dashboard/decisions/2026-08-15-biaotai-selection-a2-provisional.md',
+  sha256: LEGACY_EP46_OWNER_DECISION_SHA256,
+})
 
 function fail(message) {
   throw new EvaluationContractError(message)
@@ -112,8 +121,63 @@ function weekdayLabel(date) {
   return `${date}(${weekday})`
 }
 
+export function selectionExperimentRegistrationDisposition({
+  episode,
+  slotType,
+  selectionPolicy,
+}) {
+  const episodeMatch = String(episode ?? '').match(/^(?:ep)?([1-9]\d*)$/i)
+  const ownerMatch = String(
+    selectionPolicy?.adoption?.owner_override_episode ?? '',
+  ).match(/^(?:ep)?([1-9]\d*)$/i)
+  if (!episodeMatch || !ownerMatch) {
+    fail('selection experiment registration 缺合法 episode/owner override episode')
+  }
+  const episodeNumber = Number(episodeMatch[1])
+  const ownerOverrideEpisode = Number(ownerMatch[1])
+  const ownerOverrideExcluded = episodeNumber === ownerOverrideEpisode
+    && selectionPolicy?.adoption?.owner_override_counts_toward_validation === false
+  return {
+    required: selectionPolicy?.policy_version === A2_SELECTION_POLICY_VERSION
+      && episodeNumber > ownerOverrideEpisode
+      && slotType === 'fri',
+    owner_override_excluded: ownerOverrideExcluded,
+  }
+}
+
 function refFrom(cachePath, path) {
   return { path: relative(dirname(cachePath), path), sha256: shaFile(path) }
+}
+
+function isLegacyEp46OwnerExclusion(entry) {
+  const owner = entry?.owner_exclusion
+  return entry?.episode === 'ep46'
+    && entry?.selection_week_end === LEGACY_EP46_SELECTION_WEEK_END
+    && owner?.kind === 'legacy_ep46_prepublication_owner_override'
+    && owner?.episode === 'ep46'
+    && owner?.selection_week_end === LEGACY_EP46_SELECTION_WEEK_END
+    && owner?.receipt_sha256 === LEGACY_EP46_RECEIPT_SHA256
+}
+
+// 46f7792 relocated one already-registered authority file without migrating the
+// append-once refs produced by the old locator. This is deliberately not a
+// generic "same hash means any path may move" rule: only the one reviewed
+// EP46 old-ref -> vendored-ref tuple is normalized, including the exact SHA.
+function normalizeKnownImmutableRefMigration(entry) {
+  if (!isLegacyEp46OwnerExclusion(entry)) return entry?.owner_exclusion
+  const owner = entry.owner_exclusion
+  if (stableJson(owner.decision) !== stableJson(LEGACY_EP46_OWNER_DECISION_REF)) return owner
+  return { ...owner, decision: { ...VENDORED_EP46_OWNER_DECISION_REF } }
+}
+
+function cacheForDiscoveryComparison(cache) {
+  return {
+    ...cache,
+    entries: cache.entries.map((entry) => ({
+      ...entry,
+      owner_exclusion: normalizeKnownImmutableRefMigration(entry),
+    })),
+  }
 }
 
 function assertRealFileContained(root, path, label) {
@@ -165,6 +229,90 @@ function expectedEpisodeContractDeclaration(contract) {
   return { ...payload, snapshot_sha256: canonicalSha256(payload) }
 }
 
+function assertFrozenEpisodeContractLifecycle({
+  episodeKey,
+  frozenContract,
+  currentContract,
+  receipt,
+}) {
+  assertExactKeys(frozenContract, [
+    'contract_version',
+    'episode',
+    'slot_type',
+    'registry_entry',
+    'type_snapshot',
+    'source_hashes',
+    'snapshot_sha256',
+  ], `${episodeKey} frozen episode contract`)
+  assertExactKeys(frozenContract.source_hashes, [
+    'episode_registry',
+    'episode_types',
+  ], `${episodeKey} frozen episode contract source_hashes`)
+  if (
+    frozenContract.contract_version !== 'episode-slot-contract-v1'
+    || !HEX64.test(frozenContract.source_hashes.episode_registry ?? '')
+    || !HEX64.test(frozenContract.source_hashes.episode_types ?? '')
+    || !HEX64.test(frozenContract.snapshot_sha256 ?? '')
+  ) fail(`${episodeKey} frozen episode contract schema/hash 不合法`)
+
+  const { snapshot_sha256: frozenSnapshotSha256, ...frozenPayload } = frozenContract
+  if (frozenSnapshotSha256 !== canonicalSha256(frozenPayload)) {
+    fail(`${episodeKey} frozen episode contract snapshot hash 未綁自身 canonical bytes`)
+  }
+  if (receipt.source_hashes?.episode_contract !== frozenSnapshotSha256) {
+    fail(`${episodeKey} receipt 未精確綁定 frozen episode contract snapshot hash`)
+  }
+
+  if (
+    !frozenContract.registry_entry
+    || typeof frozenContract.registry_entry !== 'object'
+    || Array.isArray(frozenContract.registry_entry)
+  ) fail(`${episodeKey} frozen episode contract registry_entry 必須是 object`)
+  const {
+    status: frozenStatus,
+    ...frozenStableRegistry
+  } = frozenContract.registry_entry
+  const {
+    status: currentStatus,
+    ...currentStableRegistry
+  } = currentContract.registry_entry
+  // The type snapshot is historical issuance evidence, not current workflow
+  // configuration. Its integrity is enforced by the frozen self-hash plus the
+  // receipt/first-pass chain below; comparing it to today's type would revoke
+  // every valid issuance whenever the production schema evolves.
+  const frozenStable = {
+    contract_version: frozenContract.contract_version,
+    episode: frozenContract.episode,
+    slot_type: frozenContract.slot_type,
+    registry_entry: frozenStableRegistry,
+  }
+  const currentStable = {
+    contract_version: currentContract.contract_version,
+    episode: currentContract.episode,
+    slot_type: currentContract.slot_type,
+    registry_entry: currentStableRegistry,
+  }
+  if (stableJson(frozenStable) !== stableJson(currentStable)) {
+    fail(`${episodeKey} canonical episode contract stable fields drift between frozen and current`)
+  }
+  const unchanged = frozenStatus === currentStatus
+  const publishedForward = frozenStatus === 'in_production' && currentStatus === 'published'
+  if (!unchanged && !publishedForward) {
+    fail(`${episodeKey} registry.status lifecycle 只允許不變或 in_production -> published`)
+  }
+}
+
+export function selectionFinalizationGeneration({
+  episodeKey,
+  metadataEpisode,
+  selectionWeekEnd,
+}) {
+  const pinnedLegacy = episodeKey === 'ep46'
+    && Number(metadataEpisode) === 46
+    && selectionWeekEnd === LEGACY_EP46_SELECTION_WEEK_END
+  return pinnedLegacy ? 'legacy' : 'modern'
+}
+
 function canonicalSelectionSlotDate(contract) {
   if (contract.slotType !== 'fri') fail(`${contract.episodeArg} 不是 canonical Friday slot`)
   const originalSlot = contract.registry.exception?.original_slot
@@ -193,12 +341,15 @@ function assertFinalization({
   const scan = readJson(scanPath, `${episodeKey} scan`)
   const receipt = readJson(receiptPath, `${episodeKey} receipt`)
   const episodeNumber = Number(episodeKey.match(EPISODE)?.[1])
-  const modern = Object.hasOwn(receipt, 'selection_slot_date')
-  const modernMarker = modern
-    || Object.hasOwn(marker, 'first_pass_sha256')
-    || Object.hasOwn(marker, 'selection_slot_date')
-    || Object.hasOwn(marker, 'market_as_of_date')
-  assertExactKeys(marker, modernMarker
+  const modern = selectionFinalizationGeneration({
+    episodeKey,
+    metadataEpisode: scan.metadata?.episode,
+    selectionWeekEnd: scan.metadata?.selection_week_end,
+  }) === 'modern'
+  if (modern && !Object.hasOwn(receipt, 'selection_slot_date')) {
+    fail(`${episodeKey} modern receipt 缺 selection_slot_date；不得降級 legacy`)
+  }
+  assertExactKeys(marker, modern
     ? [
         'contract_version', 'episode', 'week_start', 'selection_week_end',
         'selection_slot_date', 'market_as_of_date', 'price_start', 'scan_sha256',
@@ -208,13 +359,21 @@ function assertFinalization({
         'contract_version', 'episode', 'week_start', 'selection_week_end',
         'price_start', 'scan_sha256', 'receipt_sha256', 'completed_at',
       ], `${episodeKey} finalization marker`)
-  const firstPassPath = modern
-    ? resolve(episodeDir, String(receipt.first_pass_snapshot_path ?? ''))
+  const firstPassPath = modern && typeof receipt.first_pass_snapshot_path === 'string'
+    ? resolve(episodeDir, receipt.first_pass_snapshot_path)
     : null
   const canonicalSlotDate = canonicalSelectionSlotDate(contract)
   const expectedEpisodeContract = modern
     ? expectedEpisodeContractDeclaration(contract)
     : null
+  if (modern) {
+    assertFrozenEpisodeContractLifecycle({
+      episodeKey,
+      frozenContract: scan.episode_contract,
+      currentContract: expectedEpisodeContract,
+      receipt,
+    })
+  }
   if (
     marker.contract_version !== 'selected-prefix-finalization-v1'
     || marker.episode !== episodeKey
@@ -240,8 +399,6 @@ function assertFinalization({
           || marker.first_pass_sha256 !== shaFile(firstPassPath)
           || receipt.scan_sha256 !== shaFile(firstPassPath)
           || receipt.source_hashes?.first_pass_scan !== shaFile(firstPassPath)
-          || stableJson(scan.episode_contract) !== stableJson(expectedEpisodeContract)
-          || receipt.source_hashes?.episode_contract !== expectedEpisodeContract.snapshot_sha256
           || stableJson(scan.selection_experiment ?? null) !== stableJson(receipt.selection_experiment ?? null)
         )
       : (
@@ -261,8 +418,8 @@ function assertFinalization({
     } catch (error) {
       fail(`${episodeKey} immutable first-pass 無法解析：${error.message}`)
     }
-    if (stableJson(firstPass.episode_contract) !== stableJson(expectedEpisodeContract)) {
-      fail(`${episodeKey} immutable first-pass 未綁 canonical episode contract bytes`)
+    if (stableJson(firstPass.episode_contract) !== stableJson(scan.episode_contract)) {
+      fail(`${episodeKey} immutable first-pass 未精確綁定 frozen episode contract bytes`)
     }
     try {
       verifySelectionPreflightReceipt({ scan: firstPass, scanRaw: firstPassRaw, receipt })
@@ -414,6 +571,11 @@ export function discoverCanonicalIssuances(podcastDir) {
       episodeKey, contract, episodeDir, scanPath, receiptPath, finalizationPath,
     })
     const experiment = receipt.selection_experiment
+    const experimentDisposition = selectionExperimentRegistrationDisposition({
+      episode: episodeKey,
+      slotType: contract.slotType,
+      selectionPolicy: scan.selection_policy,
+    })
     const ownerExclusion = legacyOwnerAuthority({
       podcastDir,
       cachePath: paths.cache,
@@ -423,9 +585,20 @@ export function discoverCanonicalIssuances(podcastDir) {
       receipt,
       receiptSha256: marker.receipt_sha256,
     })
-    if (!experiment && !ownerExclusion) {
-      if (Number(match[1]) > 46) fail(`${episodeKey} successful finalization 缺 prospective selection_experiment`)
+    if (experimentDisposition.owner_override_excluded && !ownerExclusion) {
+      if (experiment) {
+        fail(`${episodeKey} owner override exclusion 不得註冊 prospective validation`)
+      }
       continue
+    }
+    if (!experiment && !ownerExclusion) {
+      if (experimentDisposition.required) {
+        fail(`${episodeKey} successful finalization 缺適用 policy 的 prospective selection_experiment`)
+      }
+      continue
+    }
+    if (experiment && !experimentDisposition.required) {
+      fail(`${episodeKey} 非 A2 prospective issuance 不得註冊 A2-live vs A1-shadow selection_experiment`)
     }
     if (experiment && (
       experiment.experiment_id !== EXPERIMENT_ID
@@ -494,7 +667,7 @@ export function assertCacheMatchesDiscovery(podcastDir) {
   const discovered = discoverCanonicalIssuances(podcastDir)
   if (!existsSync(paths.cache)) fail('canonical issuance cache 缺失；空手填不得 PASS')
   const cache = readJson(paths.cache, 'canonical issuance cache')
-  if (stableJson(cache) !== stableJson(discovered)) {
+  if (stableJson(cacheForDiscoveryComparison(cache)) !== stableJson(cacheForDiscoveryComparison(discovered))) {
     fail('issuance cache 與 episode registry/finalizations independent discovery 不一致')
   }
   return { paths, cache, cacheRaw: readFileSync(paths.cache, 'utf8'), discovered }
@@ -629,18 +802,19 @@ function immutableIssuanceProjection(entry) {
     scan: entry.scan,
     receipt: entry.receipt,
     first_pass: entry.first_pass,
-    owner_exclusion: entry.owner_exclusion,
+    owner_exclusion: normalizeKnownImmutableRefMigration(entry),
   }
 }
 
 function assertRegisteredIssuancesAppendOnly(paths, discovered) {
   const discoveredByWeek = new Map(discovered.entries.map((entry) => [entry.selection_week_end, entry]))
+  let registeredCache = null
   if (existsSync(paths.cache)) {
-    const cache = readJson(paths.cache, 'existing canonical issuance cache')
-    if (cache.contract_version !== CACHE_VERSION || !Array.isArray(cache.entries)) {
+    registeredCache = readJson(paths.cache, 'existing canonical issuance cache')
+    if (registeredCache.contract_version !== CACHE_VERSION || !Array.isArray(registeredCache.entries)) {
       fail('existing canonical issuance cache contract 不合法')
     }
-    for (const existing of cache.entries) {
+    for (const existing of registeredCache.entries) {
       const next = discoveredByWeek.get(existing.selection_week_end)
       if (!next) fail(`已註冊 issuance 不得消失：${existing.selection_week_end}`)
       if (stableJson(immutableIssuanceProjection(existing)) !== stableJson(immutableIssuanceProjection(next))) {
@@ -651,9 +825,17 @@ function assertRegisteredIssuancesAppendOnly(paths, discovered) {
       }
     }
   }
+  const registeredByWeek = new Map((registeredCache?.entries ?? []).map((entry) => [entry.selection_week_end, entry]))
+  const materialized = {
+    ...discovered,
+    entries: discovered.entries.map((next) => {
+      const existing = registeredByWeek.get(next.selection_week_end)
+      return existing ? { ...existing, outcome: next.outcome } : next
+    }),
+  }
   if (existsSync(paths.index)) {
     const current = loadAuthority(paths.index).index
-    const projected = projectEvaluationIndex(discovered)
+    const projected = projectEvaluationIndex(materialized)
     const projectedByWeek = new Map(projected.entries.map((entry) => [entry.selection_week_end, entry]))
     for (const existing of current.entries) {
       const next = projectedByWeek.get(existing.selection_week_end)
@@ -667,15 +849,16 @@ function assertRegisteredIssuancesAppendOnly(paths, discovered) {
       }
     }
   }
+  return materialized
 }
 
 function writeDiscoveryBundle(paths, discovered, options = {}) {
   const cacheBefore = existsSync(paths.cache) ? readFileSync(paths.cache, 'utf8') : null
   const indexBefore = existsSync(paths.index) ? readFileSync(paths.index, 'utf8') : null
-  assertRegisteredIssuancesAppendOnly(paths, discovered)
+  const materialized = assertRegisteredIssuancesAppendOnly(paths, discovered)
   return transactionalCasBundle([
-    { path: paths.index, value: projectEvaluationIndex(discovered), expectedRaw: indexBefore },
-    { path: paths.cache, value: discovered, expectedRaw: cacheBefore },
+    { path: paths.index, value: projectEvaluationIndex(materialized), expectedRaw: indexBefore },
+    { path: paths.cache, value: materialized, expectedRaw: cacheBefore },
   ], options)
 }
 
@@ -1151,26 +1334,41 @@ function appendMissingRows(paths, asOfDate) {
   return ledger
 }
 
-export function checkCanonicalEvaluationState(podcastDir, asOfDate) {
+export function checkCanonicalIssuanceRegistrationState(podcastDir, asOfDate) {
+  assertIsoDate(asOfDate, 'canonical issuance check as-of')
   const { paths, cache, cacheRaw } = assertCacheMatchesDiscovery(podcastDir)
   if (!existsSync(paths.index)) fail('canonical projected issuance index 缺失')
   const expectedIndexRaw = `${stableJson(projectEvaluationIndex(cache))}\n`
   if (readFileSync(paths.index, 'utf8') !== expectedIndexRaw) fail('issuance index cache 與 independent discovery projection 不一致')
-  if (!existsSync(paths.report)) fail('canonical strategy evaluation report 缺失；report 不得 optional')
   const verified = verifyLedgerAgainstAuthority({ indexPath: paths.index, ledgerPath: paths.ledger, asOfDate })
-  const expectedReport = buildReport({
+  if (readFileSync(paths.cache, 'utf8') !== cacheRaw) fail('checker 執行期間 issuance cache snapshot 漂移')
+  const after = discoverCanonicalIssuances(podcastDir)
+  if (stableJson(cacheForDiscoveryComparison(after)) !== stableJson(cacheForDiscoveryComparison(cache))) {
+    fail('checker 執行期間 canonical finalizations snapshot 漂移')
+  }
+  return {
+    paths,
+    cache,
     rows: verified.ledger.rows,
+    ledgerRaw: verified.ledger.raw,
+    expectedIndexRaw,
+  }
+}
+
+export function checkCanonicalEvaluationState(podcastDir, asOfDate) {
+  const registered = checkCanonicalIssuanceRegistrationState(podcastDir, asOfDate)
+  const { paths, cache, rows, ledgerRaw, expectedIndexRaw } = registered
+  if (!existsSync(paths.report)) fail('canonical strategy evaluation report 缺失；report 不得 optional')
+  const expectedReport = buildReport({
+    rows,
     asOfDate,
     indexPath: paths.index,
     indexSha256: sha256Text(expectedIndexRaw),
     ledgerPath: paths.ledger,
-    ledgerRaw: verified.ledger.raw,
+    ledgerRaw,
   })
   validateReport(readJson(paths.report, 'canonical strategy evaluation report'), expectedReport)
-  if (readFileSync(paths.cache, 'utf8') !== cacheRaw) fail('checker 執行期間 issuance cache snapshot 漂移')
-  const after = discoverCanonicalIssuances(podcastDir)
-  if (stableJson(after) !== stableJson(cache)) fail('checker 執行期間 canonical finalizations snapshot 漂移')
-  return { paths, cache, rows: verified.ledger.rows, report: expectedReport }
+  return { paths, cache, rows, report: expectedReport }
 }
 
 export function taipeiToday(now = new Date()) {

@@ -13,7 +13,11 @@ import {
 } from './lib/episode-contract.mjs'
 import { sha256File, writeProductionReceipt } from './lib/production-receipt.mjs'
 import { addCalendarDays } from './preflight-new-call.mjs'
-import { registerCanonicalIssuances } from './lib/strategy-evaluation-loop.mjs'
+import {
+  registerCanonicalIssuances,
+  selectionFinalizationGeneration,
+  selectionExperimentRegistrationDisposition,
+} from './lib/strategy-evaluation-loop.mjs'
 import { parseEpisodeArg } from './lib/slot-params.mjs'
 import { runSlot } from './lib/slot-runner.mjs'
 
@@ -63,6 +67,44 @@ function draftOrCanonical(episodeDir, kind, episode) {
 }
 
 const BIAOTAI_FINALIZATION_FILE = 'selection-finalization.json'
+const ALLOWED_BIAOTAI_SELECTION_POLICY_BASENAMES = new Set([
+  'biaotai-selection-policy-a2-r1-2026-08-15.json',
+  'biaotai-selection-policy-a3-sector-first-r1-2026-08-23.json',
+])
+
+function canonicalBiaotaiSelectionPolicy(podcastDir, declared) {
+  if (declared == null) return null
+  if (typeof declared !== 'string' || !declared) {
+    throw new Error('--biaotai-selection-policy 必須是 canonical repo-relative string')
+  }
+  if (path.isAbsolute(declared) || path.win32.isAbsolute(declared)) {
+    throw new Error('--biaotai-selection-policy 不得是 absolute path')
+  }
+  if (declared.split(/[\\/]/).includes('..')) {
+    throw new Error('--biaotai-selection-policy 不得含 .. traversal')
+  }
+  const requestedBasename = path.posix.basename(declared)
+  if (!ALLOWED_BIAOTAI_SELECTION_POLICY_BASENAMES.has(requestedBasename)) {
+    throw new Error(
+      `--biaotai-selection-policy basename 不在 A2/A3 allowlist：${requestedBasename}`,
+    )
+  }
+  if (declared !== `data/${requestedBasename}`) {
+    throw new Error(
+      '--biaotai-selection-policy 必須是 canonical repo-relative data/<allowlisted basename>',
+    )
+  }
+  const dataDir = path.join(podcastDir, 'data')
+  const canonicalDataDir = fs.realpathSync(dataDir)
+  const canonicalCandidate = fs.realpathSync(path.join(podcastDir, declared))
+  if (path.dirname(canonicalCandidate) !== canonicalDataDir) {
+    throw new Error('--biaotai-selection-policy realpath 逃出 canonical podcast/data')
+  }
+  if (path.basename(canonicalCandidate) !== requestedBasename) {
+    throw new Error('--biaotai-selection-policy symlink target basename 與 allowlist 宣告不一致')
+  }
+  return declared
+}
 
 function restoreExactFileSnapshot(file, raw) {
   if (raw === null) {
@@ -85,14 +127,15 @@ function isoPrefix(value) {
 }
 
 function requiresProspectiveSelectionExperiment(scan) {
-  const episodeRaw = String(scan?.metadata?.episode ?? '').replace(/^ep/i, '')
-  const ownerOverrideRaw = String(
-    scan?.selection_policy?.adoption?.owner_override_episode ?? '',
-  ).replace(/^ep/i, '')
-  const episode = /^\d+$/.test(episodeRaw) ? Number(episodeRaw) : null
-  const ownerOverride = /^\d+$/.test(ownerOverrideRaw) ? Number(ownerOverrideRaw) : null
-  return Number.isInteger(episode) && Number.isInteger(ownerOverride) &&
-    episode > ownerOverride && scan?.episode_contract?.slot_type === 'fri'
+  // Legacy finalized scans predate policy-versioned experiment registration.
+  // Current policies must delegate to the evaluator's single authority so A3
+  // cannot be mistaken for the retired A2-vs-A1 paired experiment.
+  if (scan?.selection_policy?.policy_version == null) return false
+  return selectionExperimentRegistrationDisposition({
+    episode: scan?.metadata?.episode,
+    slotType: scan?.episode_contract?.slot_type,
+    selectionPolicy: scan?.selection_policy,
+  }).required
 }
 
 function hasFrozenSelectionExperiment(scan, receipt) {
@@ -136,21 +179,33 @@ export function writeBiaotaiFinalizationMarker({
     throw new Error('scan-biaotai finalization 缺 scan／selection receipt')
   }
   const scan = JSON.parse(fs.readFileSync(scanPath, 'utf8'))
-  const prospective = requiresProspectiveSelectionExperiment(scan)
-  if (prospective && !fs.existsSync(firstPassPath)) {
-    throw new Error('prospective scan-biaotai finalization 缺 first-pass snapshot')
+  const receipt = JSON.parse(fs.readFileSync(receiptPath, 'utf8'))
+  const modern = selectionFinalizationGeneration({
+    episodeKey: `ep${episode}`,
+    metadataEpisode: scan.metadata?.episode,
+    selectionWeekEnd: scan.metadata?.selection_week_end,
+  }) === 'modern'
+  if (modern && !Object.hasOwn(receipt, 'selection_slot_date')) {
+    throw new Error('modern receipt 缺 selection_slot_date；不得降級 legacy')
+  }
+  if (modern && !fs.existsSync(firstPassPath)) {
+    throw new Error('modern scan-biaotai finalization 缺 first-pass snapshot')
   }
   const marker = {
     contract_version: 'selected-prefix-finalization-v1',
     episode: `ep${episode}`,
     week_start: weekStart,
     selection_week_end: selectionWeekEnd,
-    selection_slot_date: scan.metadata?.selection_slot_date ?? selectionWeekEnd,
-    market_as_of_date: scan.metadata?.market_as_of_date ?? selectionWeekEnd,
+    ...(modern
+      ? {
+          selection_slot_date: scan.metadata?.selection_slot_date ?? selectionWeekEnd,
+          market_as_of_date: scan.metadata?.market_as_of_date ?? selectionWeekEnd,
+        }
+      : {}),
     price_start: priceStart,
     scan_sha256: sha256File(scanPath),
     receipt_sha256: sha256File(receiptPath),
-    ...(fs.existsSync(firstPassPath)
+    ...(modern && fs.existsSync(firstPassPath)
       ? { first_pass_sha256: sha256File(firstPassPath) }
       : {}),
     completed_at: new Date().toISOString(),
@@ -174,7 +229,12 @@ function hasResolvedBiaotaiReceipt(episodeDir, episode, expectedSelection = {}) 
     const scan = JSON.parse(fs.readFileSync(scanPath, 'utf8'))
     const receipt = JSON.parse(fs.readFileSync(receiptPath, 'utf8'))
     const marker = JSON.parse(fs.readFileSync(markerPath, 'utf8'))
-    const prospective = requiresProspectiveSelectionExperiment(scan)
+    const modern = selectionFinalizationGeneration({
+      episodeKey: `ep${episode}`,
+      metadataEpisode: scan.metadata?.episode,
+      selectionWeekEnd: scan.metadata?.selection_week_end,
+    }) === 'modern'
+    if (modern && !Object.hasOwn(receipt, 'selection_slot_date')) return false
     const embedded = scan.selection_preflight
     const metadataEpisode = String(scan.metadata?.episode ?? '').replace(/^ep/i, '')
     const selectionWeekEnd = scan.metadata?.selection_week_end
@@ -188,7 +248,7 @@ function hasResolvedBiaotaiReceipt(episodeDir, episode, expectedSelection = {}) 
       && isDeepStrictEqual(embedded, receipt)
       && hasFrozenSelectionExperiment(scan, receipt)
       && metadataEpisode === String(episode)
-      && (prospective
+      && (modern
         ? (
             receipt.selection_slot_date === selectionSlotDate
             && receipt.market_as_of_date === marketAsOfDate
@@ -203,12 +263,12 @@ function hasResolvedBiaotaiReceipt(episodeDir, episode, expectedSelection = {}) 
       && marker.episode === `ep${episode}`
       && marker.week_start === weekStart
       && marker.selection_week_end === selectionWeekEnd
-      && (!prospective || marker.selection_slot_date === selectionSlotDate)
-      && (!prospective || marker.market_as_of_date === marketAsOfDate)
+      && (!modern || marker.selection_slot_date === selectionSlotDate)
+      && (!modern || marker.market_as_of_date === marketAsOfDate)
       && marker.price_start === priceStart
       && marker.scan_sha256 === sha256File(scanPath)
       && marker.receipt_sha256 === sha256File(receiptPath)
-      && (!prospective || (
+      && (!modern || (
         fs.existsSync(firstPassPath)
         && marker.first_pass_sha256 === sha256File(firstPassPath)
       ))
@@ -324,13 +384,41 @@ export function buildCommands(step, params) {
       {
         const asOfDate = requiredParam(params, 'end', step)
         const receiptPath = `${episodeArg}/selection-preflight.json`
+        const firstPassPath = `${episodeArg}/selection-first-pass.json`
+        const selectionPolicy = canonicalBiaotaiSelectionPolicy(
+          path.resolve(params?.podcastDir ?? path.join(import.meta.dirname, '..')),
+          params?.biaotaiSelectionPolicy,
+        )
         const scanArgs = [
           'tools/scan_biaotai.py',
           '--episode', episodeArg,
           '--week-start', requiredParam(params, 'week', step),
           '--week-end', asOfDate,
           '--price-start', requiredParam(params, 'baseline', step),
+          ...(selectionPolicy ? ['--selection-policy', selectionPolicy] : []),
         ]
+        if (params.selectionFirstPassExists) {
+          const preflight = params.selectionReceiptExists
+            ? nodeCommand(
+                'preflight-new-call.mjs',
+                '--scan', firstPassPath,
+                '--verify-receipt', receiptPath,
+              )
+            : nodeCommand(
+                'preflight-new-call.mjs',
+                '--scan', firstPassPath,
+                '--output', receiptPath,
+                '--selection-slot-date', asOfDate,
+              )
+          return [
+            { ...preflight, failureGate: 'selected-prefix-preflight' },
+            {
+              file: 'python3',
+              args: [...scanArgs, '--selection-preflight', receiptPath],
+              failureGate: 'scan-biaotai-final',
+            },
+          ]
+        }
         return [
           {
             file: 'python3',
@@ -503,6 +591,10 @@ const ARTIFACT_ID_BY_STEP = {
 export function runSlotShell(options) {
   const startedAt = new Date().toISOString()
   const podcastDir = path.resolve(options?.podcastDir ?? path.join(import.meta.dirname, '..'))
+  const biaotaiSelectionPolicy = canonicalBiaotaiSelectionPolicy(
+    podcastDir,
+    options?.biaotaiSelectionPolicy,
+  )
   const stdout = options?.stdout ?? process.stdout
   const stderr = options?.stderr ?? process.stderr
   const registerIssuances = options?.registerIssuances ?? registerCanonicalIssuances
@@ -606,6 +698,14 @@ export function runSlotShell(options) {
       baseline: options?.baseline,
       end: options?.end,
       renderWeeklyScorecard: weeklyScorecardNeedsRender(podcastDir, episodeArg),
+      selectionFirstPassExists: fs.existsSync(path.join(
+        podcastDir, episodeArg, 'selection-first-pass.json',
+      )),
+      selectionReceiptExists: fs.existsSync(path.join(
+        podcastDir, episodeArg, 'selection-preflight.json',
+      )),
+      podcastDir,
+      biaotaiSelectionPolicy,
     })
     if (options?.dryRun || options?.plan) {
       for (const command of commands) {
@@ -741,6 +841,7 @@ const USAGE = [
   '      [--lane recording|release|all]（預設 all）',
   '      [--assert-slot wed|fri]',
   '      [--week YYYY-MM-DD --baseline YYYY-MM-DD --end YYYY-MM-DD]',
+  '      [--biaotai-selection-policy data/<allowlisted A2/A3 policy.json>]',
   '      [--podcast-dir <path>]',
   '',
   '集型只由 episode-registry.json → episode-types.json 決定；--assert-slot 不參與決策。',
@@ -755,6 +856,7 @@ function cliOptions(argv) {
     '--baseline': 'baseline',
     '--end': 'end',
     '--podcast-dir': 'podcastDir',
+    '--biaotai-selection-policy': 'biaotaiSelectionPolicy',
     '--lane': 'lane',
   }
   for (let index = 0; index < argv.length; index += 1) {

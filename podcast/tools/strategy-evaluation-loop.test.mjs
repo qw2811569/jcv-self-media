@@ -19,12 +19,15 @@ import test from 'node:test'
 import {
   canonicalEvaluationPaths,
   checkCanonicalEvaluationState,
+  checkCanonicalIssuanceRegistrationState,
   discoverCanonicalIssuances,
   assertOperationalAsOf,
+  projectEvaluationIndex,
   produceCanonicalOutcome,
   registerCanonicalIssuances,
   resolveCanonicalOperationalAsOf,
   runAutomaticEvaluationLoop,
+  selectionExperimentRegistrationDisposition,
   taipeiToday,
 } from './lib/strategy-evaluation-loop.mjs'
 import {
@@ -675,6 +678,110 @@ function registerFixture(fixture, options = {}) {
   })
 }
 
+function rewriteRegisteredOwnerDecisionRef(fixture, decision) {
+  const paths = canonicalEvaluationPaths(fixture.podcastDir)
+  const cache = JSON.parse(readFileSync(paths.cache, 'utf8'))
+  assert.equal(cache.entries.length, 1)
+  cache.entries[0].owner_exclusion.decision = decision
+  writeJson(paths.cache, cache)
+  writeJson(paths.index, projectEvaluationIndex(cache))
+  return paths
+}
+
+test('registration derives experiment requirement from the applicable policy contract', () => {
+  const a3OwnerOverride = {
+    policy_version: 'a3-sector-first-r1-2026-08-23',
+    status: 'prospective_candidate',
+    adoption: {
+      owner_override_episode: 48,
+      owner_override_counts_toward_validation: false,
+      paired_outcome_n_at_adoption: 0,
+      superiority_claim: false,
+    },
+  }
+  assert.deepEqual(selectionExperimentRegistrationDisposition({
+    episode: 'ep48',
+    slotType: 'fri',
+    selectionPolicy: a3OwnerOverride,
+  }), {
+    required: false,
+    owner_override_excluded: true,
+  })
+  assert.deepEqual(selectionExperimentRegistrationDisposition({
+    episode: 'EP50',
+    slotType: 'fri',
+    selectionPolicy: a3OwnerOverride,
+  }), {
+    required: false,
+    owner_override_excluded: false,
+  })
+
+  const a2Policy = {
+    policy_version: 'a2-provisional-r1-2026-08-15',
+    adoption: {
+      owner_override_episode: 'EP46',
+      owner_override_counts_toward_validation: false,
+    },
+  }
+  assert.deepEqual(selectionExperimentRegistrationDisposition({
+    episode: 'ep48',
+    slotType: 'fri',
+    selectionPolicy: a2Policy,
+  }), {
+    required: true,
+    owner_override_excluded: false,
+  })
+  assert.deepEqual(selectionExperimentRegistrationDisposition({
+    episode: 'ep46',
+    slotType: 'fri',
+    selectionPolicy: a2Policy,
+  }), {
+    required: false,
+    owner_override_excluded: true,
+  })
+  assert.equal(selectionExperimentRegistrationDisposition({
+    episode: 'ep48',
+    slotType: 'wed',
+    selectionPolicy: a2Policy,
+  }).required, false)
+})
+
+test('registration owner override exclusion is exact and malformed authority fails closed', () => {
+  for (const counts of [undefined, true, 'false', 0, null]) {
+    const disposition = selectionExperimentRegistrationDisposition({
+      episode: 48,
+      slotType: 'fri',
+      selectionPolicy: {
+        policy_version: 'a3-sector-first-r1-2026-08-23',
+        adoption: {
+          owner_override_episode: 48,
+          ...(counts === undefined
+            ? {}
+            : { owner_override_counts_toward_validation: counts }),
+        },
+      },
+    })
+    assert.equal(disposition.owner_override_excluded, false)
+    assert.equal(disposition.required, false)
+  }
+  assert.throws(
+    () => selectionExperimentRegistrationDisposition({
+      episode: 'ep48',
+      slotType: 'fri',
+      selectionPolicy: { policy_version: 'a3-sector-first-r1-2026-08-23', adoption: {} },
+    }),
+    /缺合法 episode\/owner override episode/,
+  )
+  assert.throws(
+    () => selectionExperimentRegistrationDisposition({
+      episode: '48x',
+      slotType: 'fri',
+      selectionPolicy: { adoption: { owner_override_episode: 48 } },
+    }),
+    /缺合法 episode\/owner override episode/,
+  )
+})
+
 test('dry-run independently discovers EP46 but performs exactly zero canonical writes', async (t) => {
   const fixture = makeLegacyFixture(t)
   const result = await runAutomaticEvaluationLoop({
@@ -733,6 +840,90 @@ test('modern prospective finalization registers only when first-pass bytes and u
   writeFileSync(fixture.firstPassPath, '{"tampered":true}\n')
   assert.throws(() => registerFixture(fixture), /successful exact finalization/)
   assert.deepEqual(readFileSync(canonicalEvaluationPaths(fixture.podcastDir).cache), before)
+})
+
+test('frozen finalization remains valid after registry publishes and workflow type evolves', async (t) => {
+  const fixture = await makeModernFinalizationFixture(t)
+  const registryPath = join(fixture.podcastDir, 'episode-registry.json')
+  const registry = JSON.parse(readFileSync(registryPath, 'utf8'))
+  registry.episodes[fixture.episodeKey].status = 'published'
+  writeJson(registryPath, registry)
+  const typesPath = join(fixture.podcastDir, 'tools', 'episode-types.json')
+  const types = JSON.parse(readFileSync(typesPath, 'utf8'))
+  types.types.fri.segment_roles[0].note = 'current workflow schema evolved after issuance freeze'
+  writeJson(typesPath, types)
+
+  const discovered = discoverCanonicalIssuances(fixture.podcastDir)
+  assert.deepEqual(discovered.entries.map((entry) => entry.episode), [fixture.episodeKey])
+})
+
+test('registry lifecycle compatibility rejects stable episode field drift', async (t) => {
+  const fixture = await makeModernFinalizationFixture(t)
+  const registryPath = join(fixture.podcastDir, 'episode-registry.json')
+  const registry = JSON.parse(readFileSync(registryPath, 'utf8'))
+  registry.episodes[fixture.episodeKey].status = 'published'
+  registry.episodes[fixture.episodeKey].previous_published_episode = 'ep46'
+  writeJson(registryPath, registry)
+
+  assert.throws(
+    () => discoverCanonicalIssuances(fixture.podcastDir),
+    /canonical episode contract stable fields drift/,
+  )
+})
+
+test('single-file frozen type snapshot resign cannot escape receipt binding', async (t) => {
+  const fixture = await makeModernFinalizationFixture(t)
+  const scan = JSON.parse(readFileSync(fixture.scanPath, 'utf8'))
+  scan.episode_contract.type_snapshot.segment_roles[0].note = 'forged after finalization'
+  const forgedPayload = { ...scan.episode_contract }
+  delete forgedPayload.snapshot_sha256
+  scan.episode_contract.snapshot_sha256 = sha256Object(forgedPayload)
+  writeJson(fixture.scanPath, scan)
+
+  assert.throws(
+    () => discoverCanonicalIssuances(fixture.podcastDir),
+    /receipt 未精確綁定 frozen episode contract snapshot hash/,
+  )
+})
+
+test('EP50 coordinated deletion and hash resign cannot downgrade modern finalization', async (t) => {
+  const fixture = await makeModernFinalizationFixture(t, {
+    episode: 50,
+    selectionSlotDate: '2026-08-28',
+    marketAsOfDate: '2026-08-28',
+    airDate: '2026-08-28',
+  })
+  const receipt = JSON.parse(readFileSync(fixture.receiptPath, 'utf8'))
+  for (const key of ['selection_slot_date', 'market_as_of_date', 'first_pass_snapshot_path']) {
+    delete receipt[key]
+  }
+  delete receipt.selection_experiment
+  const receiptSha = writeJson(fixture.receiptPath, receipt)
+  const scan = JSON.parse(readFileSync(fixture.scanPath, 'utf8'))
+  scan.selection_policy = {
+    policy_version: 'a3-sector-first-r1-2026-08-23',
+    adoption: {
+      owner_override_episode: 48,
+      owner_override_counts_toward_validation: false,
+    },
+  }
+  delete scan.selection_policy.policy_version
+  delete scan.episode_contract
+  delete scan.selection_experiment
+  scan.selection_preflight = receipt
+  const scanSha = writeJson(fixture.scanPath, scan)
+  const marker = JSON.parse(readFileSync(fixture.finalizationPath, 'utf8'))
+  for (const key of ['selection_slot_date', 'market_as_of_date', 'first_pass_sha256']) {
+    delete marker[key]
+  }
+  marker.scan_sha256 = scanSha
+  marker.receipt_sha256 = receiptSha
+  writeJson(fixture.finalizationPath, marker)
+
+  assert.throws(
+    () => discoverCanonicalIssuances(fixture.podcastDir),
+    /modern receipt 缺 selection_slot_date；不得降級 legacy/,
+  )
 })
 
 test('receipt root and finalization marker are closed schemas', async (t) => {
@@ -869,6 +1060,79 @@ test('append-once registration rejects coordinated replayable receipt/final scan
   )
   assert.deepEqual(readFileSync(paths.index), beforeIndex)
   assert.deepEqual(readFileSync(paths.cache), beforeCache)
+})
+
+test('EP46 exact locator alias preserves registered cache/index/ledger/report bytes', async (t) => {
+  const fixture = makeLegacyFixture(t)
+  registerFixture(fixture)
+  const decisionSha = JSON.parse(readFileSync(canonicalEvaluationPaths(fixture.podcastDir).cache, 'utf8'))
+    .entries[0].owner_exclusion.decision.sha256
+  const paths = rewriteRegisteredOwnerDecisionRef(fixture, {
+    path: '../../../../decisions/2026-08-15-biaotai-selection-a2-provisional.md',
+    sha256: decisionSha,
+  })
+  const beforeRegistration = {
+    cache: readFileSync(paths.cache),
+    index: readFileSync(paths.index),
+  }
+  const registeredAuthoritySha = JSON.parse(beforeRegistration.index.toString('utf8'))
+    .entries[0].canonical_authority_sha256
+
+  await runAutomaticEvaluationLoop({
+    podcastDir: fixture.podcastDir,
+    asOfDate: '2026-08-16',
+    todayDate: '2026-08-30',
+  })
+
+  assert.deepEqual(readFileSync(paths.cache), beforeRegistration.cache)
+  assert.deepEqual(readFileSync(paths.index), beforeRegistration.index)
+  assert.equal(
+    JSON.parse(readFileSync(paths.cache, 'utf8')).entries[0].owner_exclusion.decision.path,
+    '../../../../decisions/2026-08-15-biaotai-selection-a2-provisional.md',
+  )
+  assert.equal(
+    JSON.parse(readFileSync(paths.index, 'utf8')).entries[0].canonical_authority_sha256,
+    registeredAuthoritySha,
+  )
+  assert.equal(checkCanonicalIssuanceRegistrationState(fixture.podcastDir, '2026-08-16').rows.length, 1)
+
+  const settled = Object.fromEntries(
+    ['cache', 'index', 'ledger', 'report'].map((key) => [key, readFileSync(paths[key])]),
+  )
+  registerFixture(fixture, { asOfDate: '2026-08-16' })
+  for (const [key, bytes] of Object.entries(settled)) {
+    assert.deepEqual(readFileSync(paths[key]), bytes, `${key} must remain byte-exact`)
+  }
+})
+
+test('EP46 locator alias rejects exact old path when decision SHA differs', (t) => {
+  const fixture = makeLegacyFixture(t)
+  registerFixture(fixture)
+  const paths = rewriteRegisteredOwnerDecisionRef(fixture, {
+    path: '../../../../decisions/2026-08-15-biaotai-selection-a2-provisional.md',
+    sha256: `0${'2c876948dc89389f6b639f6358690b367e80da39a99166b30adec2f98fb70c01'.slice(1)}`,
+  })
+  const beforeCache = readFileSync(paths.cache)
+  const beforeIndex = readFileSync(paths.index)
+  assert.throws(() => registerFixture(fixture), /append-once 拒絕重簽/)
+  assert.deepEqual(readFileSync(paths.cache), beforeCache)
+  assert.deepEqual(readFileSync(paths.index), beforeIndex)
+})
+
+test('EP46 locator alias rejects arbitrary path even when decision SHA is identical', (t) => {
+  const fixture = makeLegacyFixture(t)
+  registerFixture(fixture)
+  const decisionSha = JSON.parse(readFileSync(canonicalEvaluationPaths(fixture.podcastDir).cache, 'utf8'))
+    .entries[0].owner_exclusion.decision.sha256
+  const paths = rewriteRegisteredOwnerDecisionRef(fixture, {
+    path: '../../vendor/portfolio-dashboard/decisions/./2026-08-15-biaotai-selection-a2-provisional.md',
+    sha256: decisionSha,
+  })
+  const beforeCache = readFileSync(paths.cache)
+  const beforeIndex = readFileSync(paths.index)
+  assert.throws(() => registerFixture(fixture), /append-once 拒絕重簽/)
+  assert.deepEqual(readFileSync(paths.cache), beforeCache)
+  assert.deepEqual(readFileSync(paths.index), beforeIndex)
 })
 
 test('registration rejects episode artifact symlinks whose realpath escapes canonical episode root', async (t) => {
