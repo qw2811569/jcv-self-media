@@ -2,8 +2,10 @@
 // 卡面 consumer gate：新 scanner 的 ④ 有公開入席時，手工 HTML 必須含推導後的揭露句。
 import fs from 'node:fs'
 import path from 'node:path'
+import { isDeepStrictEqual } from 'node:util'
 import { fileURLToPath } from 'node:url'
 import {
+  deriveQ4Disclosure,
   findEpisodeHtmlFiles,
   htmlDisclosureText,
   q4DisclosureCoverageError,
@@ -33,6 +35,17 @@ try {
   if (!q4HasPublicSeats(scan)) {
     console.log(`PASS（不適用）: ${epArg} 的 ④ 沒有公開入席`)
     process.exit(0)
+  }
+
+  const asOf = scan?.metadata?.selection_week_end
+  const authoritative = deriveQ4Disclosure(podcastDir, { asOf })
+  if (!isDeepStrictEqual(scan.q4_disclosure, authoritative)) {
+    const actual = scan?.q4_disclosure?.historical_record ?? null
+    const expected = authoritative.historical_record
+    throw new Error(
+      `④ disclosure snapshot 已過期（as_of=${asOf}）：` +
+      `scan=${JSON.stringify(actual)}；ledger=${JSON.stringify(expected)}`,
+    )
   }
 
   const htmlFiles = fs.existsSync(epDir) ? findEpisodeHtmlFiles(epDir) : []

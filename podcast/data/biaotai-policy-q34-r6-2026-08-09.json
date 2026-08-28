@@ -20,23 +20,26 @@
         "podcast/ep40/published-calls.json",
         "podcast/ep42/published-calls.json",
         "podcast/ep44/published-calls.json",
-        "podcast/ep46/published-calls.json"
+        "podcast/ep46/published-calls.json",
+        "podcast/ep48/published-calls.json"
       ],
       "verdicts": [
         "podcast/ep38/verdicts.computed.json",
         "podcast/ep42/verdicts.computed.json",
         "podcast/ep44/verdicts.computed.json",
-        "podcast/ep46/verdicts.computed.json"
+        "podcast/ep46/verdicts.computed.json",
+        "podcast/ep48/verdicts.computed.json",
+        "podcast/ep50/verdicts.computed.json"
       ]
     },
     "historical_record": {
-      "published_count": 10,
-      "opened_count": 8,
-      "pending_count": 2,
+      "published_count": 12,
+      "opened_count": 12,
+      "pending_count": 0,
       "tie_count": 0,
-      "effective_denominator": 8,
-      "hit_count": 5,
-      "miss_count": 3
+      "effective_denominator": 12,
+      "hit_count": 8,
+      "miss_count": 4
     },
     "opened_pairs": [
       {
@@ -114,9 +117,47 @@
             "verdict": "中"
           }
         ]
+      },
+      {
+        "episode": "EP46",
+        "calls": [
+          {
+            "call_id": "EP46-3583",
+            "stock_id": "3583",
+            "name": "辛耘",
+            "excess_pp": 0.2747,
+            "verdict": "中"
+          },
+          {
+            "call_id": "EP46-6515",
+            "stock_id": "6515",
+            "name": "穎崴",
+            "excess_pp": -3.926,
+            "verdict": "中"
+          }
+        ]
+      },
+      {
+        "episode": "EP48",
+        "calls": [
+          {
+            "call_id": "EP48-2316",
+            "stock_id": "2316",
+            "name": "楠梓電",
+            "excess_pp": 0.9947,
+            "verdict": "中"
+          },
+          {
+            "call_id": "EP48-2428",
+            "stock_id": "2428",
+            "name": "興勤",
+            "excess_pp": 3.2052,
+            "verdict": "失準"
+          }
+        ]
       }
     ],
-    "card_copy": "④ 歷史發布 10 筆，其中 2 筆尚未開獎；已開獎 8 筆為 5 中、0 平手、3 失準。"
+    "card_copy": "④ 歷史發布 12 筆，其中 0 筆尚未開獎；已開獎 12 筆為 8 中、0 平手、4 失準。"
   },
   "same_quadrant_cooldown_complete_weeks": 8,
   "review_after_valid_complete_weeks": 8,
