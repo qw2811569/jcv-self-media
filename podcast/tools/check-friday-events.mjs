@@ -9,7 +9,7 @@ import { loadEpisodeContract } from './lib/episode-contract.mjs'
 
 const THIS_FILE = fileURLToPath(import.meta.url)
 const DEFAULT_PODCAST_DIR = path.resolve(path.dirname(THIS_FILE), '..')
-const REVIEW_SCHEMA = 'friday-event-review/v2'
+const REVIEW_SCHEMA = 'friday-event-review/v3'
 const FORWARD_SCHEMA = 'friday-event-forward/v1'
 const VIEWPOINT_FIELDS = Object.freeze([
   'prior_view', 'observed_result', 'taiwan_market_implication', 'updated_view',
@@ -24,6 +24,7 @@ const FORWARD_KEYS = Object.freeze([
 ].sort())
 const OUTCOMES = new Set(['兌現', '未兌現', '延後', '不成案'])
 const REVIEW_STANCES = new Set(['維持', '修正', '撤回', '待公布'])
+const PUBLIC_STANCE_LABEL = /^(?:維持|修正|撤回|待公布)\s*[:：]/u
 const GENERIC_VIEWPOINT_PATTERNS = Object.freeze([
   /(?:結果|影響|立場).*(?:已|都).*(?:交代|說明|寫清楚)/u,
   /上週公開的(?:是|為).*可(?:以)?事後驗收的具體條件/u,
@@ -592,12 +593,8 @@ function inspectReview({ review, contract, podcastDir, draft, issues }) {
       && new Set(validViewpoints.map(([, , normalized]) => normalized)).size !== VIEWPOINT_FIELDS.length) {
       issues.push(`${label} 四個觀點欄不得拿同一句重複充數`)
     }
-    const updatedView = normalizedViewText(event.updated_view)
-    const stancePrefix = normalizedViewText(event.stance)
-    if (REVIEW_STANCES.has(event.stance)
-      && !updatedView.startsWith(`${stancePrefix}：`)
-      && !updatedView.startsWith(`${stancePrefix}:`)) {
-      issues.push(`${label}.updated_view 必須以「${event.stance}：」直接開頭，不接受否定句或只在句中提到 stance`)
+    if (PUBLIC_STANCE_LABEL.test(String(event.updated_view ?? '').trim())) {
+      issues.push(`${label}.updated_view 不得用「維持：／修正：／撤回：／待公布：」審核標籤開頭；stance 留在 JSON，口播改成自然句`)
     }
     const sourceIdentity = sourceEventIdentity(
       sourceEventsById.get(event.source_event_id),

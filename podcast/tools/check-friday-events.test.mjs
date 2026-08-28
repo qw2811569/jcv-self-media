@@ -53,7 +53,9 @@ function reviewEvent(eventId) {
     prior_view: `${eventId} 原條件是營收年增超過兩成才維持原排序。`,
     observed_result: `${eventId} 官方公布營收年增三成，已跨過原門檻。`,
     taiwan_market_implication: `${eventId} 台股測試供應商單週上漲八趴，資金排序往前一位。`,
-    updated_view: `${stance}：${eventId} 下一關改看供應商下個月營收是否續增。`,
+    updated_view: stance === '待公布'
+      ? `${eventId} 這題還沒開完，下一關等正式結果公布再判斷。`
+      : `${eventId} 這題先不改答案，下一關看供應商下個月營收是否續增。`,
     source: sources(),
     checkpoint: eventId === 'jackson-hole-2026-preview' ? '2026-08-29' : '2026-08-28',
     broadcast: true,
@@ -87,7 +89,7 @@ function makeFixture(t) {
   })
   const episodeDir = path.join(podcastDir, 'ep50')
   const review = {
-    schema_version: 'friday-event-review/v2',
+    schema_version: 'friday-event-review/v3',
     episode: 'ep50',
     air_date: '2026-08-28',
     status: 'recording_ready',
@@ -168,7 +170,7 @@ function makeNextFridayFixture(t) {
     { kind: 'news', title: '第二源交叉核對', url: 'https://news.example/report', as_of: '2026-09-04' },
   ]
   writeJson(path.join(episodeDir, 'event-review-verdicts.json'), {
-    schema_version: 'friday-event-review/v2',
+    schema_version: 'friday-event-review/v3',
     episode: 'ep52',
     air_date: '2026-09-04',
     status: 'recording_ready',
@@ -183,7 +185,7 @@ function makeNextFridayFixture(t) {
       prior_view: fx.forward.events[0].stance,
       observed_result: '事件公布後，官方結果已經超過原先設定的市場門檻。',
       taiwan_market_implication: '台股資金因此往下一層受惠者移動，主角排序已改變。',
-      updated_view: '維持：下一個驗證點是受惠公司的營收表現能否續增。',
+      updated_view: '這題先不改答案，下一個驗證點是受惠公司的營收表現能否續增。',
       source: currentSources,
       checkpoint: '2026-09-04',
       broadcast: true,
@@ -327,7 +329,7 @@ test('四個觀點欄缺漏、過短或重複句都必須 BLOCK', (t) => {
     ['duplicate', (event) => {
       event.observed_result = event.prior_view
       event.taiwan_market_implication = event.prior_view
-      event.updated_view = `${event.stance}：${event.prior_view}`
+      event.updated_view = `這題先不改答案，${event.prior_view}`
     }, /四個觀點欄不得拿同一句重複充數/u],
   ]
   for (const [label, mutate, expected] of mutations) {
@@ -382,7 +384,7 @@ test('JSON 與口播同步改成四句不同製程空話仍必須 BLOCK', (t) =>
   event.prior_view = '上週公開的是一個可以事後驗收的具體條件。'
   event.observed_result = '本週已用兩個獨立來源確認實際結果。'
   event.taiwan_market_implication = '對台股的影響落在估值與資金排序。'
-  event.updated_view = '維持：下一個驗證點已經鎖定，之後再確認。'
+  event.updated_view = '這題先不改答案，下一個驗證點已經鎖定，之後再確認。'
   writeJson(path.join(fx.episodeDir, 'event-review-verdicts.json'), fx.review)
   rewriteDraft(fx, (draft) => draft.replace(original, viewpointCopy(event)))
   const result = checkFridayEvents({ episodeArg: 'ep50', podcastDir: fx.podcastDir })
@@ -407,16 +409,16 @@ test('required copy 藏在 fence／comment／raw hidden HTML／inline image 都�
   }
 })
 
-test('updated_view 句中提到 stance 或用否定句冒充都必須 BLOCK', (t) => {
+test('updated_view 不得把 JSON stance 寫成公開審核標籤', (t) => {
   const fx = makeFixture(t)
   const event = fx.review.events[0]
   const original = event.updated_view
-  event.updated_view = '我不維持原來判斷，現在完全撤回這個方向。'
+  event.updated_view = '維持：下一個驗證點是供應商下個月營收是否續增。'
   writeJson(path.join(fx.episodeDir, 'event-review-verdicts.json'), fx.review)
   rewriteDraft(fx, (draft) => draft.replace(original, event.updated_view))
   const result = checkFridayEvents({ episodeArg: 'ep50', podcastDir: fx.podcastDir })
   assert.equal(result.status, 'BLOCKED')
-  assert.match(result.issues.join('\n'), /必須以「維持：」直接開頭/u)
+  assert.match(result.issues.join('\n'), /不得用「維持：／修正：／撤回：／待公布：」審核標籤開頭/u)
 })
 
 test('review date／source as_of 必須是真實日期且不晚於 air_date', (t) => {
