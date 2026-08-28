@@ -84,6 +84,28 @@ test('mutation：大寫 HTML 非空但沒有 .card 時必紅，不得變成空�
   assert.doesNotMatch(all, /視覺 QA 不適用/)
 })
 
+test('editorial intake 原始 HTML 不得混進卡面 QA 母體', (t) => {
+  const podcastDir = fs.mkdtempSync(path.join(os.tmpdir(), 'card-qa-source-exclusion-'))
+  t.after(() => fs.rmSync(podcastDir, { recursive: true, force: true }))
+  const epDir = path.join(podcastDir, 'ep45')
+  fs.mkdirSync(path.join(epDir, 'editorial-intake-sources', 'late-start'), { recursive: true })
+  fs.writeFileSync(path.join(epDir, 'card.html'), GOOD_HTML)
+  fs.writeFileSync(
+    path.join(epDir, 'editorial-intake-sources', 'late-start', 'mops.html'),
+    '<!doctype html><p>官方原始頁面，不是卡片</p>\n',
+  )
+
+  const result = spawnSync(process.execPath, [gate, 'ep45', '--podcast-dir', podcastDir], {
+    cwd: path.dirname(podcastDir),
+    encoding: 'utf8',
+    timeout: 30_000,
+  })
+  const all = `${result.stdout}${result.stderr}`
+  assert.equal(result.status, 0, all)
+  assert.match(all, /卡 HTML 1 份/)
+  assert.doesNotMatch(all, /mops\.html/)
+})
+
 test('EP50 opt-in browser gate：不可拆短語與數詞量詞跨實際行框時 FAIL，正常同列 PASS', (t) => {
   const { writeAndRun } = makeProseLineBreakFixture(t)
 

@@ -20,6 +20,7 @@ import {
   evaluateGeneric,
 } from './lib/card-qa-base.mjs'
 import { evaluateSectorCardDayTitle } from './lib/sector-card-window.mjs'
+import { isCarouselArtifactRel } from './lib/audience-tone-contract.mjs'
 
 const epArg = process.argv[2]
 const readArg = (name) => {
@@ -49,7 +50,10 @@ const findHtml = () => {
     for (const e of fs.readdirSync(d, { withFileTypes: true })) {
       const p = path.join(d, e.name)
       if (e.isDirectory()) walk(p)
-      else if (/\.html?$/i.test(e.name)) out.push(p)
+      else if (
+        /\.html?$/i.test(e.name)
+        && isCarouselArtifactRel(path.relative(epDir, p))
+      ) out.push(p)
     }
   }
   walk(epDir)

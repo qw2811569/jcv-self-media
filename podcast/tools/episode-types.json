@@ -92,6 +92,7 @@
         "biaotai_scan": "biaotai-scan.json",
         "frozen_calls": "frozen-calls.json",
         "friday_carousel": {
+          "source_html": "下週族群風向/EP{episode}-下週族群風向.html",
           "cover": "下週族群風向/EP{episode}-下週族群風向-01-封面.png",
           "reveal": "下週族群風向/EP{episode}-下週族群風向-02-上週開獎.png",
           "matrix": "下週族群風向/EP{episode}-下週族群風向-03-籌碼矩陣.png",
