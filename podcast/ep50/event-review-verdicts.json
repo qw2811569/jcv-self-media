@@ -57,9 +57,9 @@
       "linked_call_id": null,
       "date": "2026-08-26",
       "prior_view": "上週的條件是，通膨沒下來，緊縮壓力就留著。",
-      "observed_result": "七月 PCE 年增百分之三點七；第二季經濟成長標題只有百分之一點五，但更貼近民間內需的數字，反而上修到百分之四點二。",
-      "taiwan_market_implication": "台股高本益電子還得靠獲利消化估值，不能只等降息把本益比往上抬。",
-      "updated_view": "所以九月 FOMC 前，我先把長債壓力當成高本益股的估值天花板。",
+      "observed_result": "七月 PCE 年增百分之三點七，通膨還是黏著；第二季整體 GDP 沒有被上修，但更貼近民間內需的數字，反而上修到百分之四點二。",
+      "taiwan_market_implication": "本益比高的電子股還得靠獲利消化估值，不能只等降息把本益比往上抬。",
+      "updated_view": "所以九月 FOMC 前，我先把長債壓力當成高估值股票的天花板。",
       "source": [
         {
           "kind": "official",
@@ -85,9 +85,9 @@
       "linked_call_id": null,
       "date": "2026-08-27",
       "prior_view": "上週公開卡的條件是：官員仍把通膨放前面，利率轉鬆就不成立。",
-      "observed_result": "年會如期進行，市場真正要看的是聯準會主席 Warsh 的主題演說，台北時間在今天晚上十點登場。",
-      "taiwan_market_implication": "今年主題是支付創新，對台股定價權重低。",
-      "updated_view": "今晚十點才是關鍵，先看 Warsh 怎麼談通膨，再看長債有沒有轉向。",
+      "observed_result": "年會已經開始，真正會定價的是聯準會主席 Warsh 的主題演說，台北時間八月二十八號禮拜五晚上十點登場。",
+      "taiwan_market_implication": "今年會議主題是支付創新，對台股影響不大。",
+      "updated_view": "Warsh 如果仍把通膨放前面，長債壓力就延續；如果明確轉鴿，還要看長債殖利率有沒有跟著往下。",
       "source": [
         {
           "kind": "official",
@@ -113,9 +113,9 @@
       "linked_call_id": null,
       "date": "2026-08-27",
       "prior_view": "上週的原則是，先把五到六點的配息缺口還回去，再判斷大盤。",
-      "observed_result": "大聯大、川湖禮拜四除息，台光電禮拜五除息，三個日期都兌現；國泰期貨的事前模型合計大約扣六點二。",
+      "observed_result": "大聯大、川湖、台光電都照預定日期除息，三檔合計大約扣六點。",
       "taiwan_market_implication": "六點只能校正指數，改不了兩市上漲家數。",
-      "updated_view": "我把估計上緣拉到六點二；先還原再判盤的原則不變。",
+      "updated_view": "除息只能還原指數，解釋不了上漲家數兩天砍半；市場集中才是答案。",
       "source": [
         {
           "kind": "official",
