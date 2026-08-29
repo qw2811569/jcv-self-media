@@ -1,0 +1,59 @@
+{
+  "schema_version": "shorts-render-receipt/v3",
+  "episode": "ep50",
+  "inputs": {
+    "transcript_timing_sha256": "81826203fed15937801eb8cebae620e7f3968d7b9a46df93235b002f7d08cc2d",
+    "shorts_sha256": "8a24a7333e8f10d60f95c7d0a65a981c148868905ffe37bca7ec9f0d28554545",
+    "shorts_policy_sha256": "f9f57ad5af110ea5e0fed8daa551bb71b2f0c9856861446656ea8f8ca6cf64c8",
+    "audio_edit_receipt_sha256": "e156b19013f8a16d1f2f36bc7f9277caf972f9f85f5358fa1a06ec3ebb2ed2f0",
+    "filter_script_sha256": "71066e39d71d7f8c3169091c3be6bdc535311ae829562bf272da0c133a988115",
+    "source_audio_sha256": "1e90da354438c7fe2867c7b0916f91d6a81d8308ca17d9e2173714dad951a036",
+    "output_audio_sha256": "1e90da354438c7fe2867c7b0916f91d6a81d8308ca17d9e2173714dad951a036"
+  },
+  "audio": {
+    "rel": "ep50/EP50.mp3",
+    "sha256": "1e90da354438c7fe2867c7b0916f91d6a81d8308ca17d9e2173714dad951a036",
+    "duration_seconds": 1362.651429,
+    "container_start_seconds": 0.025057
+  },
+  "output": {
+    "path": "ep50/ep50-逐字稿-標註版.md",
+    "sha256": "0b7cf0b44ac6c1589f28d1c1aa12f85e9a30b96a1f4d5e1b6c53c11e4fbe0032",
+    "bytes": 28872
+  },
+  "markers": {
+    "start_count": 2,
+    "end_count": 2
+  },
+  "clips": [
+    {
+      "id": 1,
+      "from_cue": 99,
+      "to_cue": 129,
+      "audio_window": {
+        "from_seconds": 456.66,
+        "to_seconds": 529.66,
+        "raw_seconds": 73,
+        "cut_seconds": 4,
+        "final_seconds": 69,
+        "start_quote": "我上禮拜五其實不是有開七檔嗎?",
+        "end_quote": "我完全就是看錯了這樣。"
+      }
+    },
+    {
+      "id": 2,
+      "from_cue": 301,
+      "to_cue": 334,
+      "audio_window": {
+        "from_seconds": 934.66,
+        "to_seconds": 997.66,
+        "raw_seconds": 63,
+        "cut_seconds": 1,
+        "final_seconds": 62,
+        "start_quote": "南電呢。",
+        "end_quote": "其實要看下一季的財報去驗嘛。"
+      }
+    }
+  ],
+  "generated_at": "2026-08-29T03:16:29.601Z"
+}

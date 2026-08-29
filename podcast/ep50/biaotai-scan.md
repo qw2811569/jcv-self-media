@@ -1,22 +1,22 @@
 # EP50 誰先表態 v5 四格掃描
 
 > 法人窗：2026-08-24（星期一）–2026-08-28（星期五）；價格窗：2026-08-21（星期五）→2026-08-28（星期五）。
-> 規則唯一權威：`docs/self-media/podcast/tools/scan_biaotai.py` docstring（v5.2-a3-sector-first-r1-2026-08-23）。
+> 規則唯一權威：`docs/self-media/podcast/tools/scan_biaotai.py` docstring（v5.1-a2-provisional-r1-2026-08-15）。
 > Policy：q34-r6-2026-08-09 · sha256 `cceaa5a8588a8efcc8a2436f948cae22f3afbe0c46401b63b163f63400860d15`。
-> Selection policy：a3-sector-first-r1-2026-08-23 · sha256 `06d1f33bd761c854af6c5febac93d8a9b881f6bf9744ddbd05e2a39528f38e83` · status `prospective candidate`。
 
 ## 市場 regime
 
 | 市場 | 基準報酬 | regime | 普通股 evidence | ①②觸發數 |
 |---|---:|---|---:|---:|
-| 上市 | +2.45% | 正常週 | 1073 | 4 |
+| 上市 | +2.45% | 正常週 | 1073 | 5 |
 | 上櫃 | +4.02% | 正常週 | 865 | 2 |
 
 ## 埋伏主榜
 
 | 股 | 標籤 | 外資／投信（張） | R／excess | 分數 | 開獎連結 |
 |---|---|---:|---:|---:|---|
-| — | 本格無合格股 | — | — | — | — |
+| 神達 3706 | 新訊號 | +2,764／+2,129 | +2.33%／−0.11pp | 0.00 | — |
+| 復盛應用 6670 | 新訊號 | +267／+56 | +1.49%／−0.96pp | 0.00 | — |
 
 ## 已發動榜
 
@@ -59,15 +59,14 @@
 | 代號 | status pill | 原因 |
 |---|---|---|
 | 4551 | 看戲別當佈局 | 席次讓位 |
-| 6670 | 新訊號 | 逐日買盤不連續 |
 | 2301 | 新訊號 | 席次讓位 |
+| 6727 | 新訊號 | 席次讓位 |
 
 ## Overflow 完整明細
 
 | 股 | 原格 | 原因 | display score |
 |---|---|---|---:|
 | 智伸科 4551 | divergence | same_quadrant_cooldown | 0.00 |
-| 復盛應用 6670 | latent | 逐日買盤不連續 | 0.00 |
 | 光寶科 2301 | expressed | lane_capacity | 57.48 |
 | 亞泰金屬 6727 | expressed | lane_capacity | 17.89 |
 | 順德 2351 | expressed | lane_capacity | 14.16 |

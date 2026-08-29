@@ -27,6 +27,8 @@ const REVEAL_ADJUDICATION_PATH = join(EP_DIR, 'reveal-adjudication.json')
 const SELECTION_FIRST_PASS_PATH = join(EP_DIR, 'selection-first-pass.json')
 const SELECTION_PREFLIGHT_PATH = join(EP_DIR, 'selection-preflight.json')
 const SELECTION_FINALIZATION_PATH = join(EP_DIR, 'selection-finalization.json')
+const EDITORIAL_OVERRIDE_PATH = join(EP_DIR, 'biaotai-editorial-override.json')
+const TDCC_EVIDENCE_PATH = join(EP_DIR, 'tdcc-large-holder-evidence.json')
 const EP48_CONTRACTS_PATH = join(PODCAST_DIR, 'ep48', 'forecast-contracts.json')
 const EP48_PUBLISHED_PATH = join(PODCAST_DIR, 'ep48', 'published-calls.json')
 
@@ -318,6 +320,8 @@ const revealAdjudication = readJson(REVEAL_ADJUDICATION_PATH)
 const selectionFirstPass = readJson(SELECTION_FIRST_PASS_PATH)
 const selectionPreflight = readJson(SELECTION_PREFLIGHT_PATH)
 const selectionFinalization = readJson(SELECTION_FINALIZATION_PATH)
+const editorialOverride = readJson(EDITORIAL_OVERRIDE_PATH)
+const tdccEvidence = readJson(TDCC_EVIDENCE_PATH)
 const profileSourceContracts = readJson(EP48_CONTRACTS_PATH)
 // Card② 是 EP48 開獎，不是四象限的「第二格」。四份 authority 必須與
 // 本次已完成的 verdict pipeline 完全一致，renderer 不自行重算數字。
@@ -333,10 +337,37 @@ ensure(scan.validation?.official_date_gate === 'PASS', 'biaotai-scan official_da
 ensure(scan.validation?.dual_market_price === 'PASS', 'biaotai-scan dual_market_price 非 PASS')
 ensure(scan.validation?.dual_market_institutional === 'PASS', 'biaotai-scan dual_market_institutional 非 PASS')
 
-const q1 = scan.main_ranking ?? []
+const scannerQ1 = scan.main_ranking ?? []
 const q2 = scan.expressed_ranking ?? []
 const q3 = scan.flow_out_ranking ?? []
 const q4 = scan.divergence_ranking ?? []
+ensure(editorialOverride.schema_version === 'biaotai-editorial-override-v1', '人工覆寫 schema 不符')
+ensure(editorialOverride.episode === 'EP50' && editorialOverride.stage === 'pre_publication', '人工覆寫 episode/stage 不符')
+ensure(editorialOverride.owner_signoff === null, '不得把模型裁決冒充主持人簽核')
+ensure(editorialOverride.source_scan_policy === scan.selection_policy?.policy_version, '人工覆寫與 current scan policy 不同')
+ensure(tdccEvidence.schema_version === 'tdcc-large-holder-evidence-v1' && tdccEvidence.episode === 'EP50', 'TDCC evidence schema/episode 不符')
+const tdccLargeHolderPct = (stockId, date) => {
+  const stock = (tdccEvidence.stocks ?? []).find((item) => item.stock_id === stockId)
+  const observation = (stock?.observations ?? []).find((item) => item.date === date)
+  ensure(observation, `TDCC evidence 缺 ${stockId} ${date}`)
+  const levels = ['12', '13', '14', '15'].map((level) => Number(observation.level_pct?.[level]))
+  ensure(levels.every(Number.isFinite), `TDCC evidence ${stockId} ${date} 級距 12–15 不完整`)
+  const recomputed = Number(levels.reduce((sum, value) => sum + value, 0).toFixed(2))
+  ensure(Math.abs(recomputed - Number(observation.computed_large_holder_pct)) < 0.001, `TDCC evidence ${stockId} ${date} 加總不符`)
+  return recomputed
+}
+const publicQ1Codes = editorialOverride.public_q1_stock_ids ?? []
+ensure(Array.isArray(publicQ1Codes) && publicQ1Codes.length >= 1 && publicQ1Codes.length <= 2, '人工覆寫 Q1 必須是 1–2 檔')
+ensure(new Set(publicQ1Codes).size === publicQ1Codes.length, '人工覆寫 Q1 代號重複')
+const q1 = publicQ1Codes.map((code) => {
+  const row = scannerQ1.find((item) => item.stock_id === code)
+  ensure(row, `人工覆寫 Q1 ${code} 不在 scanner main_ranking`)
+  return row
+})
+const editorialExcludedQ1 = scannerQ1.filter((item) => !publicQ1Codes.includes(item.stock_id))
+const editorialExclusions = (editorialOverride.excluded_or_downgraded ?? []).filter((row) => row.disposition === 'exclude_from_public_q1')
+const q1NonPromotionEvidence = (editorialOverride.excluded_or_downgraded ?? []).filter((row) => row.disposition !== 'exclude_from_public_q1')
+ensure(editorialExcludedQ1.every((item) => editorialExclusions.some((row) => row.stock_id === item.stock_id)), 'scanner Q1 剔除項目缺書面理由')
 for (const [quadrant, rows] of Object.entries({ q1, q2, q3, q4 })) {
   ensure(Array.isArray(rows) && rows.length <= 2, `${quadrant} finalized ranking 必須是 0–2 席`)
 }
@@ -381,11 +412,8 @@ ensure(selectionPreflight.as_of_date === selectionFinalization.selection_week_en
 ensure(selectionPreflight.source_hashes?.selection_policy === scan.selection_policy_hash, 'selection preflight 沒綁 current selection policy')
 ensure(selectionPreflight.source_hashes?.selection_snapshot === scan.selection_snapshot_sha256, 'selection preflight 沒綁 current selection snapshot')
 ensure(scan.selection_policy && typeof scan.selection_policy === 'object', 'biaotai-scan 缺 selection_policy snapshot')
-const q1DailyPolicy = scan.selection_policy.q1_daily_accumulation
-ensure(q1DailyPolicy?.contract_version === 'q1-daily-one-side-buy-v1', 'Q1 不是每日至少一方買超 contract')
-ensure(q1DailyPolicy.selection_gate === true && q1DailyPolicy.rule === 'foreign_lots > 0 or trust_lots > 0 on every actual trading day', 'Q1 daily continuity gate 漂移')
-ensure(q1DailyPolicy.weekly_dual_buy_prerequisite === 'inherited_from_a2_q1_eligibility', 'Q1 缺全週外資投信雙買前提')
-ensure(q1DailyPolicy.daily_buy_cap_lots === null && q1DailyPolicy.quantity_interpretation === 'continuity_only; small-buy size is not mechanically defined', 'Q1 不得偽稱小買量已定義')
+ensure(scan.selection_policy.policy_version === 'a2-provisional-r1-2026-08-15', 'EP50 人工覆寫只能以 current provisional_live A2 重跑結果為底')
+ensure(scan.selection_policy.status === 'provisional_live', 'EP50 不得拿 prospective shadow policy 當正式 Q1 母體')
 
 const q3Semantics = scan.quadrant_semantics?.q3
 ensure(q3Semantics && sameJson(q3Semantics, scan.selection_policy?.q3_semantics), 'Q3 source definition 與 selection policy 不同')
@@ -395,9 +423,9 @@ ensure(q3Semantics && sameJson(q3Semantics, scan.selection_policy?.q3_semantics)
 ensure(q3Semantics.public_label === '③ 外資投信雙賣＋股價還撐著', 'Q3 frozen source label 漂移')
 ensure(q3Semantics.machine_key === 'foreign_trust_dual_sell_price_not_materially_lagging_market', 'Q3 machine key 漂移')
 ensure(Number(q3Semantics.max_abs_excess_pct_points) === 5, 'Q3 frozen 相對市場界線不是 ±5 個百分點')
-const Q3_PUBLIC_CARD_LABEL = '③ 外資投信雙賣＋股價貼近大盤'
+const Q3_PUBLIC_CARD_LABEL = '③ 外資投信雙賣＋股價貼近所屬市場'
 
-const rankedByQuadrant = { q1, q2, q3, q4 }
+const rankedByQuadrant = { q1: scannerQ1, q2, q3, q4 }
 for (const [quadrant, rows] of Object.entries(rankedByQuadrant)) {
   const receipt = selectionPreflight.quadrants?.[quadrant]
   const rankedCodes = rows.map((item) => item.stock_id)
@@ -427,10 +455,15 @@ ensure(new Set(rankingCodes).size === rankingCodes.length, 'ranking 出現重複
 
 const evidenceByCode = new Map((scan.evidence ?? []).map((item) => [item.stock_id, item]))
 for (const stock of q1) {
-  ensure(Number(stock.foreign_lots) > 0 && Number(stock.trust_lots) > 0, `Q1 ${stock.stock_id} 不是全週外資投信都買`)
+  ensure(Number(stock.foreign_lots) >= 500 && Number(stock.trust_lots) >= 500, `Q1 ${stock.stock_id} 未通過外資／投信各 500 張公開門檻`)
   ensure(Math.abs(Number(stock.adjusted_return_pct)) <= 3, `Q1 ${stock.stock_id} 週漲跌超過 ±3%`)
-  ensure(stock.sector_confirmation?.daily_accumulation?.every_trading_day_at_least_one_side_positive === true, `Q1 ${stock.stock_id} 未通過每個交易日至少一方買超`)
-  ensure(stock.sector_confirmation?.confirmed === true, `Q1 ${stock.stock_id} 產業確認未通過`)
+  const tdcc = (editorialOverride.selected_evidence ?? []).find((item) => item.stock_id === stock.stock_id)?.tdcc_large_holder_pct
+  const tdccStartDate = dateOnly(scan.metadata.price_start)
+  const tdccEndDate = dateOnly(scan.metadata.week_end)
+  const tdccStart = tdccLargeHolderPct(stock.stock_id, tdccStartDate)
+  const tdccEnd = tdccLargeHolderPct(stock.stock_id, tdccEndDate)
+  ensure(tdcc && Math.abs(Number(tdcc[tdccStartDate]) - tdccStart) < 0.001 && Math.abs(Number(tdcc[tdccEndDate]) - tdccEnd) < 0.001, `Q1 ${stock.stock_id} override 與 TDCC raw evidence 不符`)
+  ensure(tdccEnd >= tdccStart, `Q1 ${stock.stock_id} 未通過 TDCC 大戶未下降驗證`)
 }
 for (const stock of q3) {
   const evidence = evidenceByCode.get(stock.stock_id)
@@ -459,7 +492,7 @@ const hydrate = (item) => {
   return { ...item, evidence, q2Gate }
 }
 const selected = ranking.map(hydrate)
-const q1RetrospectiveCodes = selectionPreflight.quadrants.q1.resolved_prefix.filter((item) => item.status === 'PASS').map((item) => item.stock_id)
+const q1RetrospectiveCodes = q1.map((item) => item.stock_id)
 const q2RetrospectiveCodes = selectionPreflight.quadrants.q2.resolved_prefix.filter((item) => item.status === 'PASS').map((item) => item.stock_id)
 const q1Selected = selected.filter((item) => item.quadrant === 1)
 const q2Selected = selected.filter((item) => item.quadrant === 2)
@@ -604,7 +637,7 @@ const forecastContracts = {
   issued_at: issuedAt,
   parent_population: 'published-calls.json',
   _note: `contracts[]／profile_snapshots 是 EP50 卡④新發行 ${selected.length} 檔；reveal_* 只 pin 住 EP48→EP50 開獎母體。本輪 post_result_adjudication 必須為 null，兩條責任不得混用。`,
-  note: `EP50 卡④新發行 ${selected.length} 檔採 ${quadrantCountCopy} finalized ranking，各格 0–2 席且禁止補位；逐檔只按 quadrants-v2 profile threshold 開獎。EP48→EP50 的開獎 baseline 另回讀 ep48/forecast-contracts.json。`,
+  note: `EP50 卡④新發行 ${selected.length} 檔採 ${quadrantCountCopy} 公開母體；Q1 依 pre-publication 書面覆寫回到主持人已定的各 500 張、週漲幅不超過 3% 與 TDCC 大戶未下降規則。逐檔只按 quadrants-v2 profile threshold 開獎。EP48→EP50 的開獎 baseline 另回讀 ep48/forecast-contracts.json。`,
   reveal_profile_source: revealProfileSource,
   reveal_population_source: revealPopulationSource,
   window: { start: predictionStart, end: predictionEnd },
@@ -625,6 +658,16 @@ const forecastContracts = {
       path: 'ep50/selection-finalization.json',
       sha256: sha256(SELECTION_FINALIZATION_PATH),
     },
+    editorial_override: {
+      path: 'ep50/biaotai-editorial-override.json',
+      sha256: sha256(EDITORIAL_OVERRIDE_PATH),
+      public_q1_stock_ids: publicQ1Codes,
+      excluded_scanner_q1_stock_ids: editorialExcludedQ1.map((item) => item.stock_id),
+    },
+    tdcc_large_holder_evidence: {
+      path: 'ep50/tdcc-large-holder-evidence.json',
+      sha256: sha256(TDCC_EVIDENCE_PATH),
+    },
     q2_entry_policy: scan.q2_entry_policy,
     q2_entry_baseline: scan.q2_entry_baseline,
     q2_entry_review_eligible: scan.metadata.q2_entry_review_eligible,
@@ -641,8 +684,8 @@ const benchmark = 'TAIEX 發行量加權股價報酬指數（TWSE MI_INDEX type=
 const frozenCalls = {
   episode: `EP${episode}`,
   issued: issuedAt,
-  status: `FROZEN — scanner 四格 finalized ranking 零人工換股；finalized ${selected.length} 檔均為 PASS${excludedByPreflight.length ? `，prefix 另有 ${excludedByPreflight.length} 檔 HARD_BLOCK` : ''}。尚未對外發布。`,
-  note: `卡④唯一計分母體：①②③④依序 ${quadrantCountCopy} 檔，共 ${selected.length} 檔，各格 0–2 席且禁止補位。卡③與卡④顯示同一批 ${matrixSelected.length} 檔；卡③只呈現籌碼證據且全部 data-scored=false。逐檔未另設 invalidation，開獎回到 profile threshold。`,
+  status: `FROZEN — 尚未對外發布。Q1 在 pre-publication 依書面人工覆寫留神達、剔除不符公開 500 張門檻的復盛應用；其餘三格沿 scanner finalized ranking。公開母體共 ${selected.length} 檔。`,
+  note: `卡④唯一計分母體：①②③④依序 ${quadrantCountCopy} 檔，共 ${selected.length} 檔。卡③與卡④顯示同一批 ${matrixSelected.length} 檔；卡③只呈現籌碼證據且全部 data-scored=false。人工覆寫只收窄 Q1，不新增 scanner 母體外個股。逐檔未另設 invalidation，開獎回到 profile threshold。`,
   roster_source: {
     path: 'ep50/biaotai-scan.json',
     sha256: sha256(SCAN_PATH),
@@ -656,6 +699,16 @@ const frozenCalls = {
     q2_entry_baseline: scan.q2_entry_baseline,
     q2_entry_review_eligible: scan.metadata.q2_entry_review_eligible,
     selection_policy: scan.selection_policy,
+    editorial_override: {
+      path: 'ep50/biaotai-editorial-override.json',
+      sha256: sha256(EDITORIAL_OVERRIDE_PATH),
+      public_q1_stock_ids: publicQ1Codes,
+    },
+    tdcc_large_holder_evidence: {
+      path: 'ep50/tdcc-large-holder-evidence.json',
+      sha256: sha256(TDCC_EVIDENCE_PATH),
+      threshold: tdccEvidence.threshold,
+    },
     quadrant_semantics: scan.quadrant_semantics,
   },
   preflight_evidence: {
@@ -671,12 +724,14 @@ const frozenCalls = {
     finalization_sha256: sha256(SELECTION_FINALIZATION_PATH),
     evaluated_on: selectionPreflight.as_of_date,
     end_date_exclusive: selectionPreflight.end_date_exclusive,
-    included_result: `PASS — 四格 selected prefix 全部決議，finalized ${selected.length} 檔均為 PASS`,
+    included_result: `PASS — scanner 四格 selected prefix 全部決議；公開 Q1 再按書面人工覆寫收窄，卡④共 ${selected.length} 檔`,
     exclusion_result: excludedByPreflight.length
       ? `${excludedByPreflight.length} 檔 HARD_BLOCK；不得進入 finalized ranking，容量由後續 PASS 依序補足`
       : '無；未通過者不得進入 finalized ranking，空格不補位',
   },
   excluded_by_preflight: excludedByPreflight,
+  excluded_by_editorial_override: editorialExclusions,
+  q1_non_promotion_evidence: q1NonPromotionEvidence,
   price_anchor_date: asOf,
   reveal_episode: `EP${nextRevealEpisode}`,
   groups: selected.map((stock) => stock.name),
@@ -709,6 +764,11 @@ const frozenCalls = {
         { family: '投信', stance: `${stock.trust_lots} 張（五日加總）`, source: '同上' },
         { family: '價格', stance: `${stock.evidence.price.start_close} → ${stock.evidence.price.end_close}；週高 ${stock.evidence.price.week_high}；MA20 ${stock.evidence.price.ma20}`, source: 'biaotai-scan.json evidence.price' },
         { family: 'preflight', stance: 'selected-prefix receipt PASS', source: 'selection-preflight.json ＋ selection-finalization.json' },
+        ...(stock.quadrant === 1 ? [{
+          family: 'TDCC大戶',
+          stance: '2026-08-21 至 2026-08-28 逾 400 張大戶比未下降',
+          source: 'biaotai-editorial-override.json selected_evidence',
+        }] : []),
         ...(stock.quadrant === 2 ? [{
           family: 'q2_entry_gate',
           stance: `${stock.q2Gate.entry_class} · ${stock.q2Gate.q2_entry_gate.rule_id} · PASS`,
@@ -825,7 +885,12 @@ const matrixStatusText = (stock) => {
   if (!review) return statusText(stock)
   return `${review.supportDays}/${review.totalDays} 天 · 產業${review.sectorPass ? '過' : '未過'}`
 }
-const matrixQuadrantText = (stock) => circledQuadrant[stock.quadrant - 1]
+const matrixQuadrantText = (stock) => ({
+  1: '可埋伏',
+  2: '已發動',
+  3: '雙賣風險',
+  4: '法人分歧',
+})[stock.quadrant]
 const matrixRows = matrixSelected.map((stock) => `<tr data-stock-code="${stock.stock_id}" data-scored="false" data-q1-shadow="false"><td>${escapeHtml(displayStockName(stock.name))} ${stock.stock_id}<span class="sub">${escapeHtml(stock.industry)}・${escapeHtml(stock.market)}</span></td><td class="${stock.foreign_lots >= 0 ? 'up' : 'down'}">${fmtLots(stock.foreign_lots)}</td><td class="${stock.trust_lots >= 0 ? 'up' : 'down'}">${fmtLots(stock.trust_lots)}</td><td class="${stock.adjusted_return_pct >= 0 ? 'up' : 'down'}">${fmtSigned(stock.adjusted_return_pct, 1)}%</td><td class="nature">${escapeHtml(matrixQuadrantText(stock))}</td></tr>`).join('\n')
 
 const stockSummary = (stock) => `<div class="q-stock" data-stock-code="${stock.stock_id}" data-source-status="${statusText(stock)}"><div class="q-head"><span><span class="q-name">${escapeHtml(displayStockName(stock.name))}</span> <span class="q-code">${stock.stock_id}</span><span class="q-tag">${statusText(stock)}</span></span><span class="q-price ${stock.adjusted_return_pct >= 0 ? 'up' : 'down'}">${fmtSigned(stock.adjusted_return_pct, 1)}%</span></div><div class="q-sig">外資 <b>${fmtLots(stock.foreign_lots)} 張</b>、投信 <b>${fmtLots(stock.trust_lots)} 張</b></div></div>`
@@ -848,6 +913,8 @@ const cardData = {
     'selection-first-pass.json': sha256(SELECTION_FIRST_PASS_PATH),
     'selection-preflight.json': sha256(SELECTION_PREFLIGHT_PATH),
     'selection-finalization.json': sha256(SELECTION_FINALIZATION_PATH),
+    'biaotai-editorial-override.json': sha256(EDITORIAL_OVERRIDE_PATH),
+    'tdcc-large-holder-evidence.json': sha256(TDCC_EVIDENCE_PATH),
     'frozen-calls.json': sha256(stagedFrozenPath),
     'forecast-contracts.json': sha256(stagedContractsPath),
   },
@@ -924,18 +991,17 @@ const cardData = {
     scored: false,
   },
   excluded_by_preflight: frozenCalls.excluded_by_preflight,
+  excluded_by_editorial_override: frozenCalls.excluded_by_editorial_override,
+  q1_non_promotion_evidence: frozenCalls.q1_non_promotion_evidence,
   q4_disclosure: scan.q4_disclosure,
   empty_quadrants: emptyQuadrants,
 }
 const stagedCardDataPath = stagedPath(CARD_DATA)
 writeJson(stagedCardDataPath, cardData)
 
-const emptyQuadrantCopy = emptyQuadrants.length
-  ? `${emptyQuadrants.map((quadrant) => circledQuadrant[quadrant - 1]).join('、')}空榜；`
-  : ''
-const quadrantTakeCopy = `${emptyQuadrantCopy}下週共 ${selected.length} 檔。①②找機會，③④擋風險。`
-const coverKickerCopy = '埋伏榜掛零，法人只留下已發動與風險訊號'
-const coverSubCopy = `下週 ${selected.length} 檔，①${quadrantCounts[0]}、②${quadrantCounts[1]}、③${quadrantCounts[2]}、④${quadrantCounts[3]}。`
+const quadrantTakeCopy = '埋伏只留神達；精材、玉晶光已噴不追；另外四檔只看風險。'
+const coverKickerCopy = '1,938 檔掃完之後'
+const coverSubCopy = '埋伏先看神達。精材、玉晶光已噴，另外四檔只看風險。'
 
 const html = `<!doctype html>
 <html lang="zh-Hant" data-carousel-variant="core4" data-issued-at="${issuedAt}" data-expected-hit-rate="${fmtNumber(verdicts.hit_rate_pct, 1)}%" data-source-verdicts="${cardData.generated_from['verdicts.computed.json']}" data-source-scoring="${cardData.generated_from['scoring-population.json']}" data-source-scan="${cardData.generated_from['biaotai-scan.json']}">
@@ -978,7 +1044,7 @@ body{font-family:"Noto Sans TC",sans-serif;padding:40px;display:flex;flex-wrap:w
         <div class="cover-kicker">${coverKickerCopy}</div>
         <h1 class="cover-title">下週<br>誰先表態？</h1>
         <div class="cover-week">下週＝<span class="range" data-period-start="${predictionStart}" data-period-end="${predictionEnd}"></span></div>
-        <p class="cover-sub"><span class="o">下週 ${selected.length} 檔，</span><br>①${quadrantCounts[0]}、②${quadrantCounts[1]}、③${quadrantCounts[2]}、④${quadrantCounts[3]}。</p>
+        <p class="cover-sub"><span class="o">埋伏先看神達。</span><br>精材、玉晶光已噴，<br>另外四檔只看風險。</p>
       </div>
       <div class="wm">表態</div>
       <div class="foot"><span>觀念分享 · 非投資建議</span><span>看籌碼方向，不是買進排序</span></div>
@@ -1009,27 +1075,27 @@ body{font-family:"Noto Sans TC",sans-serif;padding:40px;display:flex;flex-wrap:w
   <section class="card cream" data-role="matrix" aria-label="籌碼矩陣" data-retrospective="true">
     <div class="layer">
       <div class="top"><span class="brand">韭菜之聲 EP.${episode} · ${PUBLIC_SERIES_LABEL}</span><span class="pg">截至 <span data-date="${asOf}"></span> · 3/4</span></div>
-      <h2 class="inner-title">下週正式 <span class="o">${matrixSelected.length} 檔</span></h2>
-      <p class="inner-note">觀察週 <span data-period-start="${predictionStart}" data-period-end="${predictionEnd}"></span>｜①${quadrantCounts[0]} 檔 · ②${quadrantCounts[1]} 檔 · ③${quadrantCounts[2]} 檔 · ④${quadrantCounts[3]} 檔</p>
-      <table class="matrix" aria-label="下週正式 ${matrixSelected.length} 檔籌碼總覽">
+      <h2 class="inner-title"><span class="o">1 檔可埋伏</span>，2 檔已噴</h2>
+      <p class="inner-note">另外 4 檔是雙賣或法人分歧｜觀察週 <span data-period-start="${predictionStart}" data-period-end="${predictionEnd}"></span></p>
+      <table class="matrix" aria-label="下週一檔埋伏、兩檔已發動、四檔風險籌碼總覽">
         <colgroup><col><col><col><col><col></colgroup>
-        <thead><tr><th>代表股</th><th>外資</th><th>投信</th><th>週報酬</th><th>四象限</th></tr></thead>
+        <thead><tr><th>代表股</th><th>外資</th><th>投信</th><th>週報酬</th><th>訊號角色</th></tr></thead>
         <tbody>${matrixRows}</tbody>
       </table>
       <div class="wm">籌碼</div>
-      <div class="foot"><span>全市場實掃 · 上市 ${fmtInt(marketTwse.evidence_count)}＋上櫃 ${fmtInt(marketTpex.evidence_count)}</span><span>正式名單 ①${quadrantCounts[0]} · ②${quadrantCounts[1]} · ③${quadrantCounts[2]} · ④${quadrantCounts[3]}</span></div>
+      <div class="foot"><span>全市場實掃 · 上市 ${fmtInt(marketTwse.evidence_count)}＋上櫃 ${fmtInt(marketTpex.evidence_count)}</span><span>埋伏 1 · 已發動 2 · 風險 4</span></div>
     </div>
   </section>
 
   <section class="card dark" data-role="quadrants" aria-label="法人買賣與價格四象限">
     <div class="layer">
       <div class="top"><span class="brand">韭菜之聲 EP.${episode} · ${PUBLIC_SERIES_LABEL}</span><span class="pg">截至 <span data-date="${asOf}"></span> · 4/4</span></div>
-      <h2 class="inner-title">下週看哪一格，<span class="o">不是哪一檔</span></h2>
+      <h2 class="inner-title">神達可埋伏，<span class="o">另外六檔不追</span></h2>
       <p class="inner-note">觀察週 <span data-date="${predictionStart}"></span>–<span data-date="${predictionEnd}"></span>。上市＋上櫃全掃。</p>
       <p class="register-note"><span data-date="${predictionEnd}"></span>（EP${nextRevealEpisode}）逐檔開獎。</p>
       <div class="quad-list" id="quadrant-ranking">
         <article class="quad" data-quadrant="1">
-          <div class="quad-label"><span class="dot"></span>① 法人買＋價沒動</div><h3>偷偷埋伏 · 最值錢</h3><div class="rule">每個交易日至少一方買超 · 全週外資投信都買 · 週漲跌在 ±3% 內 · 產業確認</div>
+          <div class="quad-label"><span class="dot"></span>① 法人買＋價沒動</div><h3>雙買未反映 · 大戶續增</h3><div class="rule">外資、投信各買超 500 張 · 週漲幅不超過 3% · 大戶比未下降</div>
 ${q1Stocks}
         </article>
         <article class="quad gold" data-quadrant="2">
@@ -1037,7 +1103,7 @@ ${q1Stocks}
 ${q2Stocks}
         </article>
         <article class="quad grey" data-quadrant="3">
-          <div class="quad-label"><span class="dot"></span>${escapeHtml(Q3_PUBLIC_CARD_LABEL)}</div><h3>雙賣，流出要避</h3><div class="rule">相對大盤差在 ±5 個百分點內</div>
+          <div class="quad-label"><span class="dot"></span>${escapeHtml(Q3_PUBLIC_CARD_LABEL)}</div><h3>雙賣，流出要避</h3><div class="rule">相對所屬市場指數差在 ±5 個百分點內</div>
 ${q3Stocks}
         </article>
         <article class="quad brown" data-quadrant="4">
@@ -1176,7 +1242,7 @@ if (customQa.coverTitle !== '下週誰先表態？') customErrors.push(`cover ti
 if (customQa.kicker !== coverKickerCopy) customErrors.push(`kicker=${customQa.kicker}`)
 if (customQa.coverSub !== coverSubCopy.replace(/\s+/g, '')) customErrors.push(`cover sub=${customQa.coverSub}`)
 if (customQa.q3Label !== Q3_PUBLIC_CARD_LABEL) customErrors.push(`Q3 label=${customQa.q3Label}`)
-if (customQa.q1Rule !== '每個交易日至少一方買超 · 全週外資投信都買 · 週漲跌在 ±3% 內 · 產業確認') customErrors.push(`Q1 rule=${customQa.q1Rule}`)
+if (customQa.q1Rule !== '外資、投信各買超 500 張 · 週漲幅不超過 3% · 大戶比未下降') customErrors.push(`Q1 rule=${customQa.q1Rule}`)
 if (customQa.forbiddenQ1Claims.length) customErrors.push(`Q1 出現未定義文案：${customQa.forbiddenQ1Claims.join('、')}`)
 if (customQa.legacyQ3) customErrors.push('卡面仍有舊 Q3「法人賣＋價跌」')
 for (const phrase of [
@@ -1191,9 +1257,9 @@ for (const phrase of ['本週實際窗', '失準項目不回頭改寫', '還原�
 if (customQa.footerOpening.includes('平手不進分母')) customErrors.push('開獎 footer 重複分母規則')
 if (customQa.footerOpening.includes('baseline 留痕')) customErrors.push('開獎 footer 仍有 baseline 留痕')
 for (const phrase of [
-  `下週正式 ${matrixSelected.length} 檔`,
-  `①${quadrantCounts[0]} 檔 · ②${quadrantCounts[1]} 檔 · ③${quadrantCounts[2]} 檔 · ④${quadrantCounts[3]} 檔`,
-  '四象限',
+  '1 檔可埋伏，2 檔已噴',
+  '另外 4 檔是雙賣或法人分歧',
+  '埋伏 1 · 已發動 2 · 風險 4',
 ]) if (!customQa.matrixText.includes(phrase)) customErrors.push(`卡③缺 ${phrase}`)
 for (const phrase of ['本週法人雙買', '上週雙買訊號池', '來源名單不同', '退場']) {
   if (customQa.matrixText.includes(phrase)) customErrors.push(`卡③禁用 ${phrase}`)

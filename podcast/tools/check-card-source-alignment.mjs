@@ -53,6 +53,7 @@ const SOURCES = [
   'market-pack.json',
   'published-calls.json',
   'biaotai-scan.json',
+  'tdcc-large-holder-evidence.json',
   'correction-display-decisions.json',
   ...fs.readdirSync(epDir).filter((name) => /^weekly-scorecard-\d{4}-\d{2}-\d{2}-data\.json$/.test(name)),
 ]

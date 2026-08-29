@@ -1,0 +1,49 @@
+{
+  "schema_version": "audio-edit-receipt/v2",
+  "episode": "ep50",
+  "_purpose": "EP50 上傳 MP3 就是正式錄音，沒有另做母帶刪剪；以 identity keep map 把 transcript source time 綁到同一正式 MP3。",
+  "source_timeline": {
+    "rel": "ep50/transcript-timing.json",
+    "sha256": "81826203fed15937801eb8cebae620e7f3968d7b9a46df93235b002f7d08cc2d",
+    "bytes": 89452
+  },
+  "source_srt": {
+    "rel": "ep50/EP50.srt",
+    "sha256": "2fa175ae6c890ff624c6bdb6175c40fcc9256eea2ef864b332b0a8cc7ebdc6bf",
+    "bytes": 40597
+  },
+  "source": {
+    "rel": "ep50/EP50.mp3",
+    "sha256": "1e90da354438c7fe2867c7b0916f91d6a81d8308ca17d9e2173714dad951a036",
+    "bytes": 18152077,
+    "duration_seconds": 1362.651429
+  },
+  "output": {
+    "rel": "ep50/EP50.mp3",
+    "sha256": "1e90da354438c7fe2867c7b0916f91d6a81d8308ca17d9e2173714dad951a036",
+    "bytes": 18152077,
+    "duration_seconds": 1362.651429,
+    "container_start_seconds": 0.025057
+  },
+  "filter_script": {
+    "rel": "ep50/audio-edit-filter.txt",
+    "sha256": "71066e39d71d7f8c3169091c3be6bdc535311ae829562bf272da0c133a988115",
+    "bytes": 86
+  },
+  "keep_segments": [
+    [0, 1362.651429]
+  ],
+  "kept_duration_seconds": 1362.651429,
+  "filter_chain": "anull",
+  "encoder": {
+    "codec": "source_mp3_identity",
+    "mode": "no_reencode",
+    "sample_rate_hz": 44100,
+    "ffmpeg_version": "8.1.1"
+  },
+  "provenance": {
+    "verified_at": "2026-08-29 Asia/Taipei",
+    "method": "ffprobe duration/start_time + SHA-256 + ffmpeg -xerror full decode",
+    "note": "source 與 output 刻意是同一個已上傳正式 MP3；filter file 只作 deterministic identity timeline authority，不宣稱另有音訊處理。"
+  }
+}

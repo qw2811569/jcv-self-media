@@ -1346,6 +1346,27 @@ def clamp(value: float, low: float = 0.0, high: float = 1.0) -> float:
     return max(low, min(high, value))
 
 
+def normal_week_price_gate(
+    *,
+    raw_return_pct: float,
+    adjusted_return_pct: float,
+    corporate_action_present: bool,
+    excess_pct_points: float,
+) -> tuple[bool, str]:
+    """Keep the normal-week regime gate aligned with Q1's public +3% ceiling.
+
+    The former +2% pre-gate silently rejected stocks that still satisfied the
+    canonical Q1 price stage (<= +3%).  Corporate-action weeks use adjusted
+    return, matching the event-aware Q1 eligibility evaluated downstream.
+    """
+    event_aware_return = (
+        adjusted_return_pct if corporate_action_present else raw_return_pct
+    )
+    passed = event_aware_return <= 3.0 or excess_pct_points > 5.0
+    basis = "adjusted" if corporate_action_present else "raw"
+    return passed, f"{basis} event-aware R<=+3% or excess>+5pp"
+
+
 def weak_share_ratio(
     foreign_lots: float, trust_lots: float, issued_shares: float
 ) -> float:
@@ -4877,8 +4898,12 @@ def main() -> int:
                 price_gate_pass = alpha > threshold
                 price_gate_detail = f"excess>{threshold:+.0f}pp"
             else:
-                price_gate_pass = raw_return <= 2.0 or alpha > 5.0
-                price_gate_detail = "raw R<=+2% or excess>+5pp"
+                price_gate_pass, price_gate_detail = normal_week_price_gate(
+                    raw_return_pct=raw_return,
+                    adjusted_return_pct=adjusted_return,
+                    corporate_action_present=bool(corporate_actions),
+                    excess_pct_points=alpha,
+                )
 
             entry_class = (
                 SignalEntryClass.CONTINUATION

@@ -5,12 +5,14 @@
   "generated_from": {
     "verdicts.computed.json": "f3c0402a3e583a2686bf9eb0fb984633a516fbd371adc8660c1ff22e52acb9a1",
     "scoring-population.json": "53d09df9eacbc70a5cfc4f39a3b3b2fa813ce1b30d2dcbd341a4410dfd50b83a",
-    "biaotai-scan.json": "29db988c7d87b39fdbfe941234c75761308cd56bbcee3962e80457cbe5626574",
-    "selection-first-pass.json": "95307223ce73a6d5ac13950dbd253cb0cdaf5829b80725e76c00ba2237b3e9d1",
-    "selection-preflight.json": "fe75efab76bc4884af517b30a1f81251bf1e29bbc9a642fe5fb68daa1939c40b",
-    "selection-finalization.json": "1cc56d912e37c9baea10f5000b08b4b18f0e99f2793d3e9e28ada1b0606858a5",
-    "frozen-calls.json": "9314b5f645c3f34a44c2f8842407480dc2ad70ea52486bf7709b7b08cf182f05",
-    "forecast-contracts.json": "13020658592ede909adb50b8b9c114e8736bd58dd6b08c7dd5b08a21f73938d4"
+    "biaotai-scan.json": "5bded0e6044ea4a2a26af1984420e82a511e98da3d556b0181e12bc659b9169e",
+    "selection-first-pass.json": "ca32195e56e4f1d8b242e15b51ac80006a6a26e6450b457ac0ec83e3b7ff8d89",
+    "selection-preflight.json": "2163d54206fc6badc6a7a1926604625e1bab898f43a41c496262db3b8de4ab73",
+    "selection-finalization.json": "2ac0dc9c4cec2b67566aa00c0bde16b28c3511bfbf4a07e57e7714a26c265202",
+    "biaotai-editorial-override.json": "5047e7924ccabc26c128a0bdcef5d0db539de30d5057722e22683133fb9cf143",
+    "tdcc-large-holder-evidence.json": "8f48b44d257b04ae18d43da27a1082698c8dce860d83abbe92bcb3e23290d467",
+    "frozen-calls.json": "5b90dfec656627081bf50b312dc7ddac75384d33a260b7c8b2f8bc8a9137c032",
+    "forecast-contracts.json": "44ecb22b72bbd7ffdbf220ce9c3b0f81317c8d6c3792a7c71d75bd4f903bec80"
   },
   "dates": {
     "issued_at": "2026-08-28",
@@ -224,6 +226,21 @@
   },
   "ranking": [
     {
+      "code": "3706",
+      "name": "神達",
+      "quadrant": 1,
+      "source_array": "main_ranking",
+      "status": "新訊號",
+      "market": "上市",
+      "industry": "電腦及週邊設備",
+      "foreign_lots": 2763.564,
+      "trust_lots": 2129,
+      "adjusted_return_pct": 2.333333,
+      "q2_entry_class": null,
+      "q2_entry_rule_id": null,
+      "q2_entry_gate_pass": null
+    },
+    {
       "code": "3374",
       "name": "精材",
       "quadrant": 2,
@@ -316,10 +333,23 @@
   ],
   "matrix": [
     {
+      "code": "3706",
+      "name": "神達",
+      "source_array": "main_ranking",
+      "status": "可埋伏",
+      "source_status": "新訊號",
+      "quadrant": 1,
+      "q1_shadow": false,
+      "q1_shadow_review": null,
+      "scored": false,
+      "included_in_card4_ranking": true,
+      "q2_entry_class": null
+    },
+    {
       "code": "3374",
       "name": "精材",
       "source_array": "expressed_ranking",
-      "status": "②",
+      "status": "已發動",
       "source_status": "新訊號",
       "quadrant": 2,
       "q1_shadow": false,
@@ -332,7 +362,7 @@
       "code": "3406",
       "name": "玉晶光",
       "source_array": "expressed_ranking",
-      "status": "②",
+      "status": "已發動",
       "source_status": "新訊號",
       "quadrant": 2,
       "q1_shadow": false,
@@ -345,7 +375,7 @@
       "code": "6435",
       "name": "大中",
       "source_array": "flow_out_ranking",
-      "status": "③",
+      "status": "雙賣風險",
       "source_status": "流出要避",
       "quadrant": 3,
       "q1_shadow": false,
@@ -358,7 +388,7 @@
       "code": "6291",
       "name": "沛亨",
       "source_array": "flow_out_ranking",
-      "status": "③",
+      "status": "雙賣風險",
       "source_status": "流出要避",
       "quadrant": 3,
       "q1_shadow": false,
@@ -371,7 +401,7 @@
       "code": "6515",
       "name": "穎崴",
       "source_array": "divergence_ranking",
-      "status": "④",
+      "status": "法人分歧",
       "source_status": "看戲別當佈局",
       "quadrant": 4,
       "q1_shadow": false,
@@ -384,7 +414,7 @@
       "code": "5274",
       "name": "信驊",
       "source_array": "divergence_ranking",
-      "status": "④",
+      "status": "法人分歧",
       "source_status": "看戲別當佈局",
       "quadrant": 4,
       "q1_shadow": false,
@@ -433,23 +463,39 @@
     }
   ],
   "retrospective_source_prefix": {
-    "source": "biaotai-scan.json q1_a2_shadow_ranking + selection-preflight.json finalized Q2",
-    "q1": [],
-    "q1_shadow": [
-      "6670"
+    "source": "selection-preflight.json",
+    "q1": [
+      "3706"
     ],
+    "q1_shadow": [],
     "q2": [
       "3374",
       "3406"
     ],
     "display_order": [
-      "6670",
+      "3706",
       "3374",
       "3406"
     ],
     "scored": false
   },
   "excluded_by_preflight": [],
+  "excluded_by_editorial_override": [
+    {
+      "stock_id": "6670",
+      "name": "復盛應用",
+      "disposition": "exclude_from_public_q1",
+      "reason": "scanner A2 雖入榜，但外資 267.325 張、投信 56.393 張，兩邊都未達公開規則各 500 張。"
+    }
+  ],
+  "q1_non_promotion_evidence": [
+    {
+      "stock_id": "5347",
+      "name": "世界",
+      "disposition": "machine_excluded_then_tdcc_confirmed",
+      "reason": "世界從未進入 scanner Q1：近兩日投信合計賣超 2,638.901 張，先被機器 gate 擋下；2026-08-21 至 2026-08-28 逾 400 張大戶比又由 83.50% 降至 83.29%，第二層也不支持人工升級，因此不列埋伏股。"
+    }
+  ],
   "q4_disclosure": {
     "requirement": "required",
     "record_source": {
@@ -599,7 +645,5 @@
     ],
     "card_copy": "④ 歷史發布 12 筆，其中 0 筆尚未開獎；已開獎 12 筆為 8 中、0 平手、4 失準。"
   },
-  "empty_quadrants": [
-    1
-  ]
+  "empty_quadrants": []
 }

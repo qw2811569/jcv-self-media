@@ -1,0 +1,52 @@
+{
+  "schema_version": "ep-asr-correction-receipt/v1",
+  "episode": "ep50",
+  "source": {
+    "rel": "EP50.raw.srt",
+    "sha256": "2795ae4640de939c8203a5c0563774de29c2e98361682d5414247c9b0778aa63",
+    "cue_count": 530
+  },
+  "corrections": {
+    "rel": "asr-corrections.local.json",
+    "sha256": "ad826e1f02804ed111bc366064ac92e155c2e6f9db590b09758558aac01b4eff",
+    "override_count": 179,
+    "unresolved_cues": [
+      27,
+      37,
+      84,
+      203,
+      305,
+      443
+    ]
+  },
+  "structural_normalizations": [
+    {
+      "raw_cues": [
+        54,
+        55,
+        56
+      ],
+      "action": "merge_exact_duplicate_run",
+      "output_cue": 54,
+      "from": "00:04:21,660",
+      "to": "00:04:29,740",
+      "reason": "三模型與隔離回聽確認原音只說一次；raw cue 55 是 80ms segmentation duplicate，54–56 合併後保留完整時間窗。"
+    }
+  ],
+  "corrected_cue_count": 528,
+  "outputs": [
+    {
+      "rel": "EP50.srt",
+      "sha256": "2fa175ae6c890ff624c6bdb6175c40fcc9256eea2ef864b332b0a8cc7ebdc6bf"
+    },
+    {
+      "rel": "EP50.txt",
+      "sha256": "153343e117a6b8d85039792fd77f1c11277e175c835cbd5cc12459bd7a3abe36"
+    },
+    {
+      "rel": "EP50.逐字稿.txt",
+      "sha256": "2f42608500b4b564379ed5614528c6e0deb2bddf813281a994c83929fbe9c282"
+    }
+  ],
+  "invariant": "raw ASR files remain byte-identical; episode-local overrides are applied by raw cue before the audited 54-56 duplicate merge; tools/asr-fixes.json is not modified"
+}

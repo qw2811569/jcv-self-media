@@ -1,0 +1,82 @@
+{
+  "episode": "ep50",
+  "contract_version": "shorts-selection/v3",
+  "transcript_timing_sha256": "81826203fed15937801eb8cebae620e7f3968d7b9a46df93235b002f7d08cc2d",
+  "audio_edit_receipt": {
+    "rel": "ep50/audio-edit-receipt.json",
+    "sha256": "e156b19013f8a16d1f2f36bc7f9277caf972f9f85f5358fa1a06ec3ebb2ed2f0"
+  },
+  "_source": "2026-08-29 依使用者指定優先複核 raw SRT 102–132 與 304–337，按 current transcript-timing.i 重定位為兩支具名可剪段落。#1 整句刪除錄音口誤 cue108；#2 整句刪除 ASR 未解 cue302，並保留南電單一訊息不能算兩票與族群兩關的完整判準。這是 agent 編輯裁定，未填主持人 sign-off。",
+  "clips": [
+    {
+      "n": 1,
+      "title": "七檔成績有夠爛",
+      "type": "認錯",
+      "from_cue": 99,
+      "to_cue": 129,
+      "subject_cue": 99,
+      "answer_cue": 101,
+      "closing_cue": 129,
+      "opening_card": "EP48 七檔開獎｜1 大中 2 中 4 失準",
+      "cuts": [
+        {
+          "cue": 108,
+          "whole": true
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "prior_condition",
+          "cue": 99,
+          "quote": "上禮拜五其實不是有開七檔嗎"
+        },
+        {
+          "kind": "fund_flow",
+          "cue": 122,
+          "quote": "強茂明明就是外資在賣"
+        },
+        {
+          "kind": "price",
+          "cue": 127,
+          "quote": "它居然跑贏大盤"
+        }
+      ],
+      "final_seconds": 69
+    },
+    {
+      "n": 2,
+      "title": "南電先交一份答案",
+      "type": "判準反差",
+      "from_cue": 301,
+      "to_cue": 334,
+      "subject_cue": 301,
+      "answer_cue": 303,
+      "closing_cue": 334,
+      "opening_card": "1.6T 載板量產｜營益率逾 20%",
+      "cuts": [
+        {
+          "cue": 302,
+          "whole": true
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "financial",
+          "cue": 306,
+          "quote": "營業利益率也回到兩成以上"
+        },
+        {
+          "kind": "mechanism",
+          "cue": 317,
+          "quote": "這兩個是來自同一份訊息"
+        },
+        {
+          "kind": "prior_condition",
+          "cue": 322,
+          "quote": "還要過兩關"
+        }
+      ],
+      "final_seconds": 62
+    }
+  ]
+}

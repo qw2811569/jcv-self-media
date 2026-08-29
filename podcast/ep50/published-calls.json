@@ -1,0 +1,310 @@
+{
+  "episode": "EP50",
+  "issued_at": "2026-08-28",
+  "card_source": "ep50/下週族群風向/EP50-下週族群風向.html",
+  "card_html_sha256": "e2ea0cda038d8eb2a927d9230b4ae6a398af90378149cb69b381c1d5ee89c07a",
+  "forecast_role_policy": "quadrants-v2",
+  "scoring_basis": "計分母體＝四象限排行頁點名個股；evidence 頁只補同一母體的依據、不新增點名（§2.2.6 · 卡③籌碼矩陣＝回顧不計分）",
+  "benchmark": "個股除權息還原總報酬，扣同窗 TAIEX 發行量加權股價報酬指數（TWSE MI_INDEX type=IND）",
+  "window": {
+    "start": "2026-08-31",
+    "end": "2026-09-04",
+    "source": "卡④觀察週"
+  },
+  "reveal_episode": null,
+  "published_at": null,
+  "published_urls": [],
+  "published_versions": [],
+  "assets": [
+    {
+      "file": "EP50-下週族群風向-01-封面.png",
+      "sha256": "7d7d76e178b0495521a045c90abe0bf30c54725cd3a9f4e7f27e94158cd524b7",
+      "bytes": 236823
+    },
+    {
+      "file": "EP50-下週族群風向-02-上週開獎.png",
+      "sha256": "435a78e42729a8bd8094d5527e8ee199bb9f25e73bd9463f0b08ea41c032b40e",
+      "bytes": 394038
+    },
+    {
+      "file": "EP50-下週族群風向-03-籌碼矩陣.png",
+      "sha256": "266f9ca2532f1aa50762b9ea42eea8798af85ac22da327aa55326a8eef0a6434",
+      "bytes": 302499
+    },
+    {
+      "file": "EP50-下週族群風向-04-排行.png",
+      "sha256": "886e79ddea08a51c2cae037add8684072fd52ab5a6c5adbd2aa8a0a23a4f0049",
+      "bytes": 464877
+    }
+  ],
+  "calls": [
+    {
+      "call_id": "EP50-3706",
+      "code": "3706",
+      "name": "神達",
+      "card_role": "quadrants",
+      "quadrant": 1,
+      "slot": "雙買未反映 · 大戶續增",
+      "price_at_issue": "+2.3%",
+      "signal": "外資 +2,764 張 、投信 +2,129 張",
+      "source_status": "新訊號",
+      "source_status_code": "new_signal",
+      "issuance_qualifiers": [],
+      "scored": true,
+      "attribution": {
+        "q": 0.31534,
+        "foreign_lots": 2763.564,
+        "trust_lots": 2129,
+        "recent2_foreign": 2766.609,
+        "recent2_trust": 947,
+        "price_state": "latent",
+        "raw_return_pct": 2.333333,
+        "excess_pct_points": -0.11482,
+        "avg_daily_volume_lots": 6751.434,
+        "industry": "電腦及週邊設備",
+        "q2_entry_class": null,
+        "q2_entry_rule_id": null,
+        "q2_entry_gate_pass": null
+      }
+    },
+    {
+      "call_id": "EP50-3374",
+      "code": "3374",
+      "name": "精材",
+      "card_role": "quadrants",
+      "quadrant": 2,
+      "slot": "已發動 · 追高別上",
+      "price_at_issue": "+25.9%",
+      "signal": "外資 +8,694 張 、投信 +3,335 張",
+      "source_status": "新訊號",
+      "source_status_code": "new_signal",
+      "issuance_qualifiers": [],
+      "scored": true,
+      "attribution": {
+        "q": 0.191177,
+        "foreign_lots": 8694.488,
+        "trust_lots": 3334.8,
+        "recent2_foreign": 5283.52,
+        "recent2_trust": 3334.8,
+        "price_state": "expressed",
+        "raw_return_pct": 25.93801,
+        "excess_pct_points": 21.920141,
+        "avg_daily_volume_lots": 17443.537,
+        "industry": "半導體",
+        "q2_entry_class": "new",
+        "q2_entry_rule_id": "q2_new_raw_weekly_return_gt_20",
+        "q2_entry_gate_pass": true
+      }
+    },
+    {
+      "call_id": "EP50-3406",
+      "code": "3406",
+      "name": "玉晶光",
+      "card_role": "quadrants",
+      "quadrant": 2,
+      "slot": "已發動 · 追高別上",
+      "price_at_issue": "+40.6%",
+      "signal": "外資 +2,663 張 、投信 +1,442 張",
+      "source_status": "新訊號",
+      "source_status_code": "new_signal",
+      "issuance_qualifiers": [],
+      "scored": true,
+      "attribution": {
+        "q": 0.185272,
+        "foreign_lots": 2663.343,
+        "trust_lots": 1442,
+        "recent2_foreign": 2842.275,
+        "recent2_trust": 1321,
+        "price_state": "expressed",
+        "raw_return_pct": 40.644172,
+        "excess_pct_points": 38.196018,
+        "avg_daily_volume_lots": 7783.133,
+        "industry": "光電",
+        "q2_entry_class": "new",
+        "q2_entry_rule_id": "q2_new_raw_weekly_return_gt_20",
+        "q2_entry_gate_pass": true
+      }
+    },
+    {
+      "call_id": "EP50-6435",
+      "code": "6435",
+      "name": "大中",
+      "card_role": "quadrants",
+      "quadrant": 3,
+      "slot": "雙賣，流出要避",
+      "price_at_issue": "+3.6%",
+      "signal": "外資 −224 張 、投信 −307 張",
+      "source_status": "流出要避",
+      "source_status_code": "flow_out_avoid",
+      "issuance_qualifiers": [],
+      "scored": true,
+      "attribution": {
+        "q": -0.372973,
+        "foreign_lots": -223.974,
+        "trust_lots": -307,
+        "recent2_foreign": -263.4,
+        "recent2_trust": -130,
+        "price_state": "building",
+        "raw_return_pct": 3.585657,
+        "excess_pct_points": -0.432211,
+        "avg_daily_volume_lots": 823.115,
+        "industry": "半導體",
+        "q2_entry_class": "new",
+        "q2_entry_rule_id": "q2_new_raw_weekly_return_gt_20",
+        "q2_entry_gate_pass": false
+      }
+    },
+    {
+      "call_id": "EP50-6291",
+      "code": "6291",
+      "name": "沛亨",
+      "card_role": "quadrants",
+      "quadrant": 3,
+      "slot": "雙賣，流出要避",
+      "price_at_issue": "+3.1%",
+      "signal": "外資 −341 張 、投信 −80 張",
+      "source_status": "流出要避",
+      "source_status_code": "flow_out_avoid",
+      "issuance_qualifiers": [],
+      "scored": true,
+      "attribution": {
+        "q": -0.362285,
+        "foreign_lots": -340.715,
+        "trust_lots": -80,
+        "recent2_foreign": -330.304,
+        "recent2_trust": -79,
+        "price_state": "building",
+        "raw_return_pct": 3.088803,
+        "excess_pct_points": -0.929066,
+        "avg_daily_volume_lots": 940.46,
+        "industry": "半導體",
+        "q2_entry_class": "new",
+        "q2_entry_rule_id": "q2_new_raw_weekly_return_gt_20",
+        "q2_entry_gate_pass": false
+      }
+    },
+    {
+      "call_id": "EP50-6515",
+      "code": "6515",
+      "name": "穎崴",
+      "card_role": "quadrants",
+      "quadrant": 4,
+      "slot": "看戲別當佈局",
+      "price_at_issue": "−2.3%",
+      "signal": "外資 +280 張 、投信 −216 張",
+      "source_status": "看戲別當佈局",
+      "source_status_code": "divergence_watch_only",
+      "issuance_qualifiers": [],
+      "scored": true,
+      "attribution": {
+        "q": -0.644451,
+        "foreign_lots": 280.227,
+        "trust_lots": -216.105,
+        "recent2_foreign": 192.285,
+        "recent2_trust": -190.599,
+        "price_state": "latent",
+        "raw_return_pct": -2.34375,
+        "excess_pct_points": -4.791903,
+        "avg_daily_volume_lots": 335.332,
+        "industry": "半導體",
+        "q2_entry_class": null,
+        "q2_entry_rule_id": null,
+        "q2_entry_gate_pass": null
+      }
+    },
+    {
+      "call_id": "EP50-5274",
+      "code": "5274",
+      "name": "信驊",
+      "card_role": "quadrants",
+      "quadrant": 4,
+      "slot": "看戲別當佈局",
+      "price_at_issue": "+1.8%",
+      "signal": "外資 +203 張 、投信 −185 張",
+      "source_status": "看戲別當佈局",
+      "source_status_code": "divergence_watch_only",
+      "issuance_qualifiers": [],
+      "scored": true,
+      "attribution": {
+        "q": -0.639623,
+        "foreign_lots": 203.29,
+        "trust_lots": -185.3,
+        "recent2_foreign": 88.106,
+        "recent2_trust": -188.285,
+        "price_state": "latent",
+        "raw_return_pct": 1.824104,
+        "excess_pct_points": -2.193764,
+        "avg_daily_volume_lots": 289.702,
+        "industry": "半導體",
+        "q2_entry_class": null,
+        "q2_entry_rule_id": null,
+        "q2_entry_gate_pass": null
+      }
+    }
+  ],
+  "disclosure": [
+    {
+      "code": "3706",
+      "name": "神達",
+      "card_role": "matrix",
+      "layer": "retrospective",
+      "nature": "可埋伏",
+      "scored": false,
+      "note": "卡③籌碼矩陣＝回顧已發生法人籌碼，不是下週承諾（§2.2.6 R14）"
+    },
+    {
+      "code": "3374",
+      "name": "精材",
+      "card_role": "matrix",
+      "layer": "retrospective",
+      "nature": "已發動",
+      "scored": false,
+      "note": "卡③籌碼矩陣＝回顧已發生法人籌碼，不是下週承諾（§2.2.6 R14）"
+    },
+    {
+      "code": "3406",
+      "name": "玉晶光",
+      "card_role": "matrix",
+      "layer": "retrospective",
+      "nature": "已發動",
+      "scored": false,
+      "note": "卡③籌碼矩陣＝回顧已發生法人籌碼，不是下週承諾（§2.2.6 R14）"
+    },
+    {
+      "code": "6435",
+      "name": "大中",
+      "card_role": "matrix",
+      "layer": "retrospective",
+      "nature": "雙賣風險",
+      "scored": false,
+      "note": "卡③籌碼矩陣＝回顧已發生法人籌碼，不是下週承諾（§2.2.6 R14）"
+    },
+    {
+      "code": "6291",
+      "name": "沛亨",
+      "card_role": "matrix",
+      "layer": "retrospective",
+      "nature": "雙賣風險",
+      "scored": false,
+      "note": "卡③籌碼矩陣＝回顧已發生法人籌碼，不是下週承諾（§2.2.6 R14）"
+    },
+    {
+      "code": "6515",
+      "name": "穎崴",
+      "card_role": "matrix",
+      "layer": "retrospective",
+      "nature": "法人分歧",
+      "scored": false,
+      "note": "卡③籌碼矩陣＝回顧已發生法人籌碼，不是下週承諾（§2.2.6 R14）"
+    },
+    {
+      "code": "5274",
+      "name": "信驊",
+      "card_role": "matrix",
+      "layer": "retrospective",
+      "nature": "法人分歧",
+      "scored": false,
+      "note": "卡③籌碼矩陣＝回顧已發生法人籌碼，不是下週承諾（§2.2.6 R14）"
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "schema_version": "shorts-candidates/v1",
+  "rule_version": "short-video-tagging@2026-08-23",
+  "_purpose": "短影音候選窗（機械掃描產物）。不是定案，不等於本機標註版或 Notion 已同步。",
+  "_rules": "窗 60-90s、鉤子落在前 8s、證據 >= 2 句、排除 recording-corrections 標 ⚠ 的 cue",
+  "episode": "ep50",
+  "transcript_timing_sha256": "81826203fed15937801eb8cebae620e7f3968d7b9a46df93235b002f7d08cc2d",
+  "recording_corrections_sha256": "dd61adbfed827e809687f3053f45a72111b83d2244eb0a354d09a01b92e74a26",
+  "transcript_cue_count": 528,
+  "excluded_bad_number_cues": [
+    108,
+    187
+  ],
+  "qualified_window_count": 354,
+  "candidates": [
+    {
+      "rank": 1,
+      "from_cue": 150,
+      "to_cue": 168,
+      "hook_cue": 150,
+      "raw": 60,
+      "evidence": 3,
+      "bad": 0,
+      "words": 329,
+      "evidence_per_min": 3,
+      "chars_per_sec": 5.48,
+      "score": 11.48,
+      "hook_text": "那現在這兩關呢其實都過了。",
+      "preview": "那現在這兩關呢其實都過了。因為毛利率雖然有降。但它其實維持在七成五附近。然後下一季的營收指引它有續增。而且資料中心的營收比去年多了一倍以上。上禮拜其實ADI也有講過資料中心的需求。"
+    },
+    {
+      "rank": 2,
+      "from_cue": 236,
+      "to_cue": 270,
+      "hook_cue": 236,
+      "raw": 60,
+      "evidence": 2,
+      "bad": 0,
+      "words": 345,
+      "evidence_per_min": 2,
+      "chars_per_sec": 5.75,
+      "score": 9.75,
+      "hook_text": "但是如果大家足夠收窄。",
+      "preview": "但是如果大家足夠收窄。就是說自己的選股的話。不然就是說。常常有聽節目的朋友。我相信都會比較有方向。而且我覺得最重要的是。大家可以開始關注就是。相對報酬跟營運都已經有明顯證據的。就是"
+    }
+  ]
+}

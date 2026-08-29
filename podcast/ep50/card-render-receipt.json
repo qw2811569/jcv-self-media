@@ -2,17 +2,19 @@
   "_purpose": "卡圖 ↔ 資料源的綁定。只 hash PNG／JPEG 檔案的話，用錯資料 render 的圖只要沒人動它就永遠通過。",
   "_decoded_note": "output hash 用解碼後的像素，不是檔案 bytes——PNG 重壓縮或 JPEG metadata 改寫會換 bytes但畫面可能不變，用檔案 hash 會製造假警報。",
   "episode": "EP50",
-  "recorded_at": "2026-08-29 00:34:38",
+  "recorded_at": "2026-08-29 10:39:57",
   "source_hashes": {
     "market-pack.json": "cd5692658740f7ece05d5052f0a02276038bd1f606ad22a6d8a9715899a4582b",
-    "biaotai-scan.json": "29db988c7d87b39fdbfe941234c75761308cd56bbcee3962e80457cbe5626574",
+    "published-calls.json": "25d608d37710311c521abc60c0bf1e681cc407cc69c43ae1b997496ef1406a6a",
+    "biaotai-scan.json": "5bded0e6044ea4a2a26af1984420e82a511e98da3d556b0181e12bc659b9169e",
+    "tdcc-large-holder-evidence.json": "8f48b44d257b04ae18d43da27a1082698c8dce860d83abbe92bcb3e23290d467",
     "上週大小事開獎/card-data.json": "33156db18ea5b78d46ced4c7ac932922bd7430039e060525c7f2d0b1582871af",
-    "下週族群風向/card-data.json": "7f1f7146ec0c45a6df6208046191ecab8b530fa1df877e0627f8bbf7e1ab6c22",
+    "下週族群風向/card-data.json": "d8ab3a3986dacdde574930c6e7ac7079b05485ae27b4dc29749c0e259025b84c",
     "每週台股大小事/card-data.json": "4ccb5e4011f19f50d07c8c3c1023581e4298026a899257cd4c7f4b15a34e8fd3"
   },
   "template_hashes": {
     "上週大小事開獎/EP50-上週大小事開獎.html": "daecf3813acda8671a58028e0c2058a6945e6389f3f7662f78c4fc1a0bc5dbc6",
-    "下週族群風向/EP50-下週族群風向.html": "ca02ad65e25d02094b05ebbc51328b1d8de49b5061e22bf323041fd479001a81",
+    "下週族群風向/EP50-下週族群風向.html": "e2ea0cda038d8eb2a927d9230b4ae6a398af90378149cb69b381c1d5ee89c07a",
     "每週台股大小事/EP50-每週台股大小事.html": "a7ac6714f33a1bdf7ba4e041b5864e0cb107da19e6154f72b65f0a6aa9239884"
   },
   "render_fingerprint": {
@@ -29,7 +31,7 @@
     ],
     "episode_local": [
       "上週大小事開獎/shot.mjs:fb8aa2ed82905cfd",
-      "下週族群風向/shot.mjs:771d614966fb2015",
+      "下週族群風向/shot.mjs:5028d66a45154c4b",
       "每週台股大小事/shot.mjs:9529af1daa36cac7"
     ]
   },
@@ -66,7 +68,7 @@
     },
     {
       "rel": "下週族群風向/EP50-下週族群風向-01-封面.png",
-      "hash": "8d9b07d2d2b2e2fcf133d3f575c53642b33c0edc8060e827bff8cad1c78c2c3f",
+      "hash": "0c3cd3e087f5b1f330ee0ddc17fd051950f22faa7c681b7d60455e37839c4b82",
       "size": "2160x2160",
       "method": "ffmpeg_rgba_pixels"
     },
@@ -78,13 +80,13 @@
     },
     {
       "rel": "下週族群風向/EP50-下週族群風向-03-籌碼矩陣.png",
-      "hash": "162173c575512b6d765a14a79961c0dd0e3440edddae99b703016dd47c8fcc0c",
+      "hash": "1427b000131740ee802645b577377a13084174b3be273645f3488bfa1e61cc32",
       "size": "2160x2160",
       "method": "ffmpeg_rgba_pixels"
     },
     {
       "rel": "下週族群風向/EP50-下週族群風向-04-排行.png",
-      "hash": "163f1c9f8b74d10b42af976ebb89d80a91ece051279dea368f27ea9b9b41faf0",
+      "hash": "4663b6c58cd2f13c261e6e6fc3cc06ad86149a977530fb6b7b205fd816a18631",
       "size": "2160x2160",
       "method": "ffmpeg_rgba_pixels"
     },

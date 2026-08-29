@@ -1,0 +1,61 @@
+{
+  "schema_version": "tdcc-large-holder-evidence-v1",
+  "episode": "EP50",
+  "threshold": "持股分級 12–15（逾 400 張）比例加總",
+  "retrieved_at": "2026-08-29",
+  "sources": {
+    "latest_official_csv": {
+      "url": "https://opendata.tdcc.com.tw/getOD.ashx?id=1-5",
+      "data_date": "2026-08-28(Fri)",
+      "response_sha256": "95960f0f828ade074a2e817ce42202488fd3e53522e07b8b8656ff0f469b3dd1",
+      "response_bytes": 2359165
+    },
+    "historical_official_query": {
+      "url": "https://www.tdcc.com.tw/portal/zh/smWeb/qryStock",
+      "data_date": "2026-08-21(Fri)"
+    },
+    "historical_crosscheck": {
+      "url_template": "https://www.twsthr.info/StockHolders.aspx?STOCK={stock_id}",
+      "data_date": "2026-08-21(Fri)",
+      "note": "第三方頁面會把彙總比例再四捨五入；本檔依持股分級 12–15 的原始比例逐級加總。"
+    }
+  },
+  "stocks": [
+    {
+      "stock_id": "3706",
+      "name": "神達",
+      "observations": [
+        {
+          "date": "2026-08-21",
+          "source": "historical_official_query+historical_crosscheck",
+          "level_pct": { "12": 1.24, "13": 0.71, "14": 1.22, "15": 53.74 },
+          "computed_large_holder_pct": 56.91
+        },
+        {
+          "date": "2026-08-28",
+          "source": "latest_official_csv",
+          "level_pct": { "12": 1.13, "13": 0.98, "14": 1.01, "15": 53.88 },
+          "computed_large_holder_pct": 57.0
+        }
+      ]
+    },
+    {
+      "stock_id": "5347",
+      "name": "世界",
+      "observations": [
+        {
+          "date": "2026-08-21",
+          "source": "historical_official_query+historical_crosscheck",
+          "level_pct": { "12": 1.49, "13": 1.2, "14": 0.98, "15": 79.83 },
+          "computed_large_holder_pct": 83.5
+        },
+        {
+          "date": "2026-08-28",
+          "source": "latest_official_csv",
+          "level_pct": { "12": 1.5, "13": 1.13, "14": 0.97, "15": 79.69 },
+          "computed_large_holder_pct": 83.29
+        }
+      ]
+    }
+  ]
+}

@@ -184,6 +184,35 @@ class PolicyAndSharesTests(unittest.TestCase):
 
 
 class QuadrantOneTwoTests(unittest.TestCase):
+    def test_normal_week_regime_gate_matches_q1_plus_three_ceiling(self) -> None:
+        for value in (2.333333, 3.0):
+            passed, detail = SCAN.normal_week_price_gate(
+                raw_return_pct=value,
+                adjusted_return_pct=value,
+                corporate_action_present=False,
+                excess_pct_points=-0.1,
+            )
+            self.assertTrue(passed)
+            self.assertIn("raw event-aware R<=+3%", detail)
+
+        above, _ = SCAN.normal_week_price_gate(
+            raw_return_pct=3.000001,
+            adjusted_return_pct=3.000001,
+            corporate_action_present=False,
+            excess_pct_points=5.0,
+        )
+        self.assertFalse(above)
+
+    def test_normal_week_regime_gate_uses_adjusted_return_for_corporate_action(self) -> None:
+        passed, detail = SCAN.normal_week_price_gate(
+            raw_return_pct=5.0,
+            adjusted_return_pct=2.5,
+            corporate_action_present=True,
+            excess_pct_points=-1.0,
+        )
+        self.assertTrue(passed)
+        self.assertIn("adjusted event-aware R<=+3%", detail)
+
     def test_q1_replaces_500_lots_with_share_and_ntd_floors(self) -> None:
         result = evaluate_12()
         self.assertEqual(result["raw_price_stage"], "q1")

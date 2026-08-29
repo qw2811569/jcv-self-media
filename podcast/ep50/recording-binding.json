@@ -1,0 +1,128 @@
+{
+  "_purpose": "錄音 × 稿 × 卡 的三方指紋綁定。錄完立刻跑，之後任一邊改動 --verify 會指出是哪一邊漂了。",
+  "episode": "EP50",
+  "bound_at": "2026-08-29 10:05:14",
+  "audio": {
+    "rel": "ep50/EP50.mp3",
+    "sha256": "1e90da354438c7fe2867c7b0916f91d6a81d8308ca17d9e2173714dad951a036",
+    "bytes": 18152077,
+    "duration_seconds": 1363,
+    "duration_source": "ffprobe"
+  },
+  "targets": [
+    {
+      "kind": "text",
+      "rel": "draft.md",
+      "sha256": "46464d8a57f4e1cd098f072153e2592ba34a8a3ddb7b08902a6e44e44cd59026",
+      "bytes": 12754
+    },
+    {
+      "kind": "text",
+      "rel": "title-and-description.md",
+      "sha256": "27237dd53a3ec9f2505fa999545cbfe809065001a4f7b702c922edf3843a5773",
+      "bytes": 1809
+    },
+    {
+      "kind": "text",
+      "rel": "rundown.md",
+      "sha256": "f6f1b71c1a3177b2b1cd083c95c281a852c39626f4a6533810e357e0f51f4035",
+      "bytes": 8098
+    },
+    {
+      "kind": "text",
+      "rel": "research.md",
+      "sha256": "e8ef730ca1ea42cf81327165750f245456fa0b81794a56b317618311eeeb3e1e",
+      "bytes": 16959
+    },
+    {
+      "kind": "card_html",
+      "rel": "editorial-intake-sources/late-start/mops-conferences-otc-202608.html",
+      "sha256": "7258484ce85eefb5a2b2859634765ddc2f6ad0bd9aa6d4d03dcf1c205815236e",
+      "bytes": 255679
+    },
+    {
+      "kind": "card_html",
+      "rel": "editorial-intake-sources/late-start/mops-conferences-sii-202608.html",
+      "sha256": "9565afa52bd16e93407a3c2cf96b541de5bbc8d5af5aea59141ac8691b215c8e",
+      "bytes": 528992
+    },
+    {
+      "kind": "card_image",
+      "rel": "上週大小事開獎/EP50-上週大小事開獎-01-cover.png",
+      "sha256": "aff5f7aa342a102d5e74352067b4826bd0a08f592209f877bf86b20c747f686b",
+      "bytes": 150566
+    },
+    {
+      "kind": "card_image",
+      "rel": "上週大小事開獎/EP50-上週大小事開獎-02-review-1.png",
+      "sha256": "d73af574d751314a5882c35fd7f630e897b865ec07f7c2b23a135f7d8d6787e0",
+      "bytes": 203154
+    },
+    {
+      "kind": "card_image",
+      "rel": "上週大小事開獎/EP50-上週大小事開獎-03-review-2.png",
+      "sha256": "b8a58fab092a9f532ad6b2276ebb2424232d2c299391c955a1792c59ae6f11fb",
+      "bytes": 192122
+    },
+    {
+      "kind": "card_image",
+      "rel": "上週大小事開獎/EP50-上週大小事開獎-04-review-3.png",
+      "sha256": "a7a385b0b534004e91780bde4edc83d2209c3c78c9dcf4ec17ab710b185dfbe7",
+      "bytes": 188655
+    },
+    {
+      "kind": "card_image",
+      "rel": "上週大小事開獎/EP50-上週大小事開獎-05-review-4-close.png",
+      "sha256": "c9150f692ebf0c3c0f09f1a832fa068116b3a653ea4b51da4a169b314bf2fbb1",
+      "bytes": 205681
+    },
+    {
+      "kind": "card_html",
+      "rel": "上週大小事開獎/EP50-上週大小事開獎.html",
+      "sha256": "daecf3813acda8671a58028e0c2058a6945e6389f3f7662f78c4fc1a0bc5dbc6",
+      "bytes": 18603
+    },
+    {
+      "kind": "card_image",
+      "rel": "每週台股大小事/EP50-每週台股大小事-01-cover.png",
+      "sha256": "263fa644036ec15975ef766a270b32064d7bddebf1ddc3000c70f474d05d3249",
+      "bytes": 135802
+    },
+    {
+      "kind": "card_image",
+      "rel": "每週台股大小事/EP50-每週台股大小事-02-preview-1.png",
+      "sha256": "9191291400420cdfb3dd52d3f8794fe23deb3e4b31634b9fd0a5862babd60bce",
+      "bytes": 163431
+    },
+    {
+      "kind": "card_image",
+      "rel": "每週台股大小事/EP50-每週台股大小事-03-preview-2.png",
+      "sha256": "e8dc1fff2bbcc424649730ee745ffc6de44eb46c4d38b7383f0212bbd0195206",
+      "bytes": 207861
+    },
+    {
+      "kind": "card_image",
+      "rel": "每週台股大小事/EP50-每週台股大小事-04-preview-3.png",
+      "sha256": "88240b0253032ad238af7012f082de4cd5f83aae7889afde307fc31493cb916c",
+      "bytes": 174801
+    },
+    {
+      "kind": "card_html",
+      "rel": "每週台股大小事/EP50-每週台股大小事.html",
+      "sha256": "a7ac6714f33a1bdf7ba4e041b5864e0cb107da19e6154f72b65f0a6aa9239884",
+      "bytes": 16493
+    }
+  ],
+  "out_of_scope": {
+    "paths": [
+      "下週族群風向"
+    ],
+    "reason": "錄後追加素材，音檔未逐檔背書；本輪正依主持人指示重選與重做"
+  },
+  "post_record_adaptations": [],
+  "post_record_adaptation_chain_schema": "recording-card-adaptation-chain/v1",
+  "post_record_adaptation_chain_roots": [],
+  "post_record_adaptation_chain_heads": [],
+  "signed_off_by": null,
+  "signed_off_note": null
+}
