@@ -28,12 +28,32 @@ import {
   validateScanContract,
   verifySelectionPreflightReceipt,
 } from './preflight-new-call.mjs'
+import { rebuildA3Q1SectorConfirmation } from './lib/q1-sector-confirmation.mjs'
 
 const HASH = 'a'.repeat(64)
 const LIVE_SELECTION_POLICY_PATH = new URL(
   '../data/biaotai-selection-policy-a2-r1-2026-08-15.json',
   import.meta.url,
 )
+const A3_SELECTION_POLICY_RAW = readFileSync(new URL(
+  '../data/biaotai-selection-policy-a3-sector-first-r1-2026-08-23.json',
+  import.meta.url,
+))
+const A3_SELECTION_POLICY = JSON.parse(A3_SELECTION_POLICY_RAW.toString('utf8'))
+const A3_SELECTION_POLICY_HASH = createHash('sha256')
+  .update(A3_SELECTION_POLICY_RAW)
+  .digest('hex')
+const SECTOR_TAXONOMY_RAW = readFileSync(new URL(
+  '../data/sector-taxonomy.json',
+  import.meta.url,
+))
+const A3_TRADING_DAYS = Object.freeze([
+  '2026-08-17(Mon)',
+  '2026-08-18(Tue)',
+  '2026-08-19(Wed)',
+  '2026-08-20(Thu)',
+  '2026-08-21(Fri)',
+])
 
 function canonicalJson(value) {
   if (Array.isArray(value)) return `[${value.map(canonicalJson).join(',')}]`
@@ -217,6 +237,134 @@ function scanFixture(rankings = {}, {
   return scan
 }
 
+function a3DailyInstitutional() {
+  return A3_TRADING_DAYS.map((date) => ({
+    date,
+    official_source_row_present: true,
+    foreign_lots: 1,
+    trust_lots: 1,
+  }))
+}
+
+function a3EvidenceRow(stockId, excessPctPoints, { candidate = false } = {}) {
+  return {
+    stock_id: stockId,
+    market: '上市',
+    benchmark: {
+      identity: 'twse_fmtqik',
+      name: '加權價指數 FMTQIK',
+    },
+    industry_code: '37',
+    ...(candidate ? { daily_institutional: a3DailyInstitutional() } : {}),
+    price: { corporate_actions: [] },
+    metrics: {
+      display_bucket: candidate ? 'latent' : null,
+      raw_return_pct: candidate ? -1 : 4,
+      adjusted_return_pct: candidate ? -1 : 4,
+      excess_pct_points: excessPctPoints,
+      weak_share_ratio: candidate ? 0.2 : 0,
+      q_weaker_side_over_adv: candidate ? 0.03 : 0,
+      weak_ntd: candidate ? 20_000_000 : 0,
+      persistence: candidate ? 0.6 : 0,
+    },
+    gates: {
+      liquidity_at_least_50m: true,
+      close_at_least_5: true,
+      corporate_action_verified: true,
+      quadrant_1_2: {
+        trigger: candidate,
+        raw_price_stage: candidate ? 'q1' : null,
+        price_stage: candidate ? 'q1' : null,
+        price_stage_basis: candidate ? 'raw_return_pct' : null,
+        price_stage_return_pct: candidate ? -1 : null,
+        q1_price_band_pass: candidate,
+        weekly_dual_buy: candidate,
+        recent2_both_positive: candidate,
+      },
+    },
+    status: { trigger: candidate },
+  }
+}
+
+function a3ScanFixture(rankings = { q1: ['9910'] }) {
+  const scan = scanFixture(rankings, {
+    episode: 48,
+    slotType: 'fri',
+    selectionSlotDate: '2026-08-21',
+    marketAsOfDate: '2026-08-21',
+  })
+  scan.metadata.week_start = A3_TRADING_DAYS[0]
+  scan.metadata.trading_days = [...A3_TRADING_DAYS]
+  const marketCalendarPayload = {
+    contract_version: 'dual-market-session-calendar-v1',
+    selection_slot_date: '2026-08-21',
+    market_as_of_date: '2026-08-21',
+    observations: A3_TRADING_DAYS.map((date, index) => ({
+      date: date.slice(0, 10),
+      status: 'COMPLETE',
+      twse_source_sha256: (index + 1).toString(16).repeat(64),
+      tpex_source_sha256: (index + 6).toString(16).repeat(64),
+    })),
+  }
+  scan.market_calendar = {
+    ...marketCalendarPayload,
+    snapshot_sha256: createHash('sha256')
+      .update(canonicalJson(marketCalendarPayload))
+      .digest('hex'),
+  }
+  scan.selection_preflight.source_hashes.market_calendar =
+    scan.market_calendar.snapshot_sha256
+  scan.selection_policy = A3_SELECTION_POLICY
+  scan.selection_policy_hash = A3_SELECTION_POLICY_HASH
+  scan.owner_override_exclusion = {
+    episode: 'EP48',
+    owner_override_episode: 'EP48',
+    owner_override_counts_toward_validation: false,
+    excluded: true,
+  }
+  delete scan.selection_experiment
+  delete scan.selection_preflight.source_hashes.experiment_snapshot
+  delete scan.selection_preflight.source_hashes.experiment_issuance_contract
+  scan.evidence = [
+    a3EvidenceRow('9910', -2, { candidate: true }),
+    a3EvidenceRow('3701', 1),
+    a3EvidenceRow('3702', 2),
+    a3EvidenceRow('3703', 3),
+  ]
+  const rebuilt = rebuildA3Q1SectorConfirmation({
+    evidence: scan.evidence,
+    selectionPolicy: A3_SELECTION_POLICY,
+    taxonomyRaw: SECTOR_TAXONOMY_RAW,
+    expectedTradingDays: A3_TRADING_DAYS,
+  })
+  assert.deepEqual(rebuilt.confirmedCandidateStockIds, ['9910'])
+  scan.sector_context = rebuilt.sectorContext
+  scan.q1_shadow_policy_version = 'a2-provisional-r1-2026-08-15'
+  scan.q1_shadow_ranking = [{ stock_id: '9910' }]
+  scan.q1_a2_shadow_ranking = [{ stock_id: '9910' }]
+  scan.q1_a1_shadow_ranking = []
+  scan.provisional_rankings.q1 = [...rebuilt.confirmedCandidateStockIds]
+  scan.selection_preflight.source_hashes.selection_policy = A3_SELECTION_POLICY_HASH
+  const snapshotComponents = {
+    selection_slot_date: '2026-08-21',
+    market_as_of_date: '2026-08-21',
+    selection_policy_sha256: A3_SELECTION_POLICY_HASH,
+    provisional_rankings: scan.provisional_rankings,
+    taxonomy_sha256: rebuilt.taxonomySha256,
+    sector_context_sha256: rebuilt.sectorContext.context_sha256,
+  }
+  scan.selection_snapshot_components = snapshotComponents
+  scan.selection_snapshot_sha256 = createHash('sha256')
+    .update(canonicalJson(snapshotComponents))
+    .digest('hex')
+  scan.selection_preflight.source_hashes.selection_snapshot =
+    scan.selection_snapshot_sha256
+  scan.selection_preflight.source_hashes.sector_taxonomy = rebuilt.taxonomySha256
+  scan.selection_preflight.source_hashes.sector_context =
+    rebuilt.sectorContext.context_sha256
+  return scan
+}
+
 function replayableEvaluator(statuses = {}, queried = [], {
   asOfDate = '2026-08-14',
   endDateExclusive = addCalendarDays(asOfDate, 1),
@@ -301,6 +449,158 @@ test('first-pass snapshot 不得跨週或跨 ranking 套用', () => {
     () => validateScanContract(sourceMutation),
     /selection_snapshot source hash/,
   )
+})
+
+test('A3 first-pass 可走 runner；receipt 只以 generic owner exclusion 為權威', async () => {
+  const scan = a3ScanFixture({ q1: ['9910'] })
+  assert.deepEqual(validateScanContract(scan).q1, ['9910'])
+  const scanRaw = JSON.stringify(scan)
+  await assert.rejects(
+    buildSelectionPreflightReceipt({
+      scan,
+      scanRaw,
+      asOfDate: '2026-08-21',
+      endDateExclusive: '2026-08-22',
+      evaluateStock: async (stockId) => ({ stock_id: stockId, status: 'PASS' }),
+    }),
+    /A2 prospective／A3 receipt 必須綁安全 first-pass snapshot basename/,
+  )
+  const replay = replayableEvaluator({}, [], {
+    asOfDate: '2026-08-21',
+    endDateExclusive: '2026-08-22',
+  })
+  const receipt = await buildSelectionPreflightReceipt({
+    scan,
+    scanRaw,
+    asOfDate: '2026-08-21',
+    endDateExclusive: '2026-08-22',
+    evaluateStock: replay.evaluator,
+    sourceHashes: replay.sourceHashes,
+    requestHashes: replay.requestHashes,
+    sourceEvidence: replay.sourceEvidence,
+    firstPassSnapshotPath: 'selection-first-pass.json',
+    generatedAt: '2026-08-23T00:00:00.000Z',
+  })
+  assert.equal(receipt.gate, 'PASS')
+  assert.deepEqual(receipt.owner_override_exclusion, scan.owner_override_exclusion)
+  assert.equal(Object.hasOwn(receipt, 'ep46_excluded_from_validation'), false)
+  assert.equal(verifySelectionPreflightReceipt({ scan, scanRaw, receipt }), true)
+
+  const legacyLeak = structuredClone(receipt)
+  legacyLeak.ep46_excluded_from_validation = true
+  assert.throws(
+    () => verifySelectionPreflightReceipt({ scan, scanRaw, receipt: legacyLeak }),
+    /A3 receipt 不得夾帶 legacy EP46 exclusion projection/,
+  )
+  const genericMissing = structuredClone(receipt)
+  delete genericMissing.owner_override_exclusion
+  assert.throws(
+    () => verifySelectionPreflightReceipt({ scan, scanRaw, receipt: genericMissing }),
+    /owner override exclusion/,
+  )
+})
+
+test('A3 status／roster／context 全偽造為 PASS，逐日兩側 0 在外部 evaluator 前 fail-closed', async () => {
+  const scan = a3ScanFixture({ q1: ['9910'] })
+  const candidate = scan.evidence.find((row) => row.stock_id === '9910')
+  candidate.daily_institutional[2].foreign_lots = 0
+  candidate.daily_institutional[2].trust_lots = 0
+  candidate.status.trigger = true
+  candidate.gates.quadrant_1_2.trigger = true
+  scan.provisional_rankings.q1 = ['9910']
+  const queried = []
+
+  await assert.rejects(
+    buildSelectionPreflightReceipt({
+      scan,
+      scanRaw: JSON.stringify(scan),
+      asOfDate: '2026-08-21',
+      endDateExclusive: '2026-08-22',
+      evaluateStock: async (stockId) => {
+        queried.push(stockId)
+        return { stock_id: stockId, status: 'PASS' }
+      },
+      firstPassSnapshotPath: 'selection-first-pass.json',
+    }),
+    /A3 Q1 primitive audit FAIL：.*sector_context.*A3 provisional Q1/,
+  )
+  assert.deepEqual(queried, [])
+})
+
+test('A3 builder 必須用 immutable source evidence 自驗，不接受 evaluator 假 PASS', async () => {
+  const scan = a3ScanFixture({ q1: ['9910'] })
+  const scanRaw = JSON.stringify(scan)
+  const replay = replayableEvaluator({ 9910: 'HARD_BLOCK' }, [], {
+    asOfDate: '2026-08-21',
+    endDateExclusive: '2026-08-22',
+  })
+  const hardBlock = await replay.evaluator('9910')
+  const forgedEvaluator = async (stockId) => ({
+    ...hardBlock,
+    stock_id: stockId,
+    status: 'PASS',
+  })
+  await assert.rejects(
+    buildSelectionPreflightReceipt({
+      scan,
+      scanRaw,
+      asOfDate: '2026-08-21',
+      endDateExclusive: '2026-08-22',
+      evaluateStock: forgedEvaluator,
+      sourceHashes: replay.sourceHashes,
+      requestHashes: replay.requestHashes,
+      sourceEvidence: replay.sourceEvidence,
+      firstPassSnapshotPath: 'selection-first-pass.json',
+      generatedAt: '2026-08-23T00:00:00.000Z',
+    }),
+    /receipt\.evaluations 不是由 immutable source\/evaluations 重算所得/,
+  )
+})
+
+test('A3 taxonomy/context snapshot 任一 binding 漂移即 fail-closed', () => {
+  const sourceDrift = a3ScanFixture({ q1: ['9910'] })
+  sourceDrift.selection_preflight.source_hashes.sector_context = '9'.repeat(64)
+  assert.throws(
+    () => validateScanContract(sourceDrift),
+    /source hashes 未綁 taxonomy／sector context/,
+  )
+
+  const componentDrift = a3ScanFixture({ q1: ['9910'] })
+  componentDrift.selection_snapshot_components.taxonomy_sha256 = '9'.repeat(64)
+  assert.throws(
+    () => validateScanContract(componentDrift),
+    /selection_snapshot_components 未綁/,
+  )
+})
+
+test('A3 刪 peer 並聯合重簽 derived hashes，仍在外部 evaluator 前被獨立重算擋下', async () => {
+  const forged = a3ScanFixture({ q1: ['9910'] })
+  forged.evidence = forged.evidence.filter((row) => row.stock_id !== '3701')
+  forged.sector_context.context_sha256 = '9'.repeat(64)
+  forged.selection_snapshot_components.sector_context_sha256 = '9'.repeat(64)
+  forged.selection_snapshot_sha256 = createHash('sha256')
+    .update(canonicalJson(forged.selection_snapshot_components))
+    .digest('hex')
+  forged.selection_preflight.source_hashes.sector_context = '9'.repeat(64)
+  forged.selection_preflight.source_hashes.selection_snapshot =
+    forged.selection_snapshot_sha256
+  const forgedRaw = JSON.stringify(forged)
+  const queried = []
+  await assert.rejects(
+    buildSelectionPreflightReceipt({
+      scan: forged,
+      scanRaw: forgedRaw,
+      asOfDate: '2026-08-21',
+      endDateExclusive: '2026-08-22',
+      evaluateStock: async (stockId) => {
+        queried.push(stockId)
+        return { stock_id: stockId, status: 'PASS' }
+      },
+      firstPassSnapshotPath: 'selection-first-pass.json',
+    }),
+    /A3 Q1 primitive audit FAIL：.*sector_context/,
+  )
+  assert.deepEqual(queried, [])
 })
 
 test('兩個 PASS 後停止，不讀 tail', async () => {

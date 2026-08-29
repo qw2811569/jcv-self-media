@@ -17,6 +17,9 @@ import {
   SELECTION_EXPERIMENT_CONTRACT_VERSION,
   SELECTION_EXPERIMENT_ID,
 } from './preflight-new-call.mjs'
+import {
+  rebuildA3Q1SectorConfirmation,
+} from './lib/q1-sector-confirmation.mjs'
 
 const checker = path.join(import.meta.dirname, 'check-biaotai-scan-capability.mjs')
 const canonicalPolicy = path.join(
@@ -37,8 +40,38 @@ const sha256File = (file) => crypto
   .createHash('sha256')
   .update(fs.readFileSync(file))
   .digest('hex')
+const canonicalA3SelectionPolicy = path.join(
+  import.meta.dirname,
+  '..',
+  'data',
+  'biaotai-selection-policy-a3-sector-first-r1-2026-08-23.json',
+)
+const a3SelectionPolicy = JSON.parse(fs.readFileSync(canonicalA3SelectionPolicy, 'utf8'))
+const a3SelectionPolicyHash = sha256File(canonicalA3SelectionPolicy)
+const canonicalSectorTaxonomy = path.join(
+  import.meta.dirname,
+  '..',
+  'data',
+  'sector-taxonomy.json',
+)
+const sectorTaxonomyRaw = fs.readFileSync(canonicalSectorTaxonomy)
+const A3_TRADING_DAYS = Object.freeze([
+  '2026-08-17(Mon)',
+  '2026-08-18(Tue)',
+  '2026-08-19(Wed)',
+  '2026-08-20(Thu)',
+  '2026-08-21(Fri)',
+])
+const A3_SELECTION_SLOT_DATE = '2026-08-21'
+const A3_MARKET_AS_OF_DATE = '2026-08-21'
+const A3_EPISODE = 'ep48'
 const policyHash = sha256File(canonicalPolicy)
 const selectionPolicyHash = sha256File(canonicalSelectionPolicy)
+const canonicalEpisodeRegistry = path.join(
+  import.meta.dirname,
+  '..',
+  'episode-registry.json',
+)
 const canonicalEpisodeTypes = path.join(import.meta.dirname, 'episode-types.json')
 const canonicalJson = (value) => {
   if (Array.isArray(value)) return `[${value.map(canonicalJson).join(',')}]`
@@ -279,6 +312,7 @@ function run(t, payload, episode = 'ep46', {
   firstPassSymlinkEscape = false,
   legacyFinalizationMarker = null,
   legacyFinalizationSymlinkEscape = false,
+  selectionPolicyPath = canonicalSelectionPolicy,
 } = {}) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'biaotai-capability-'))
   t.after(() => fs.rmSync(dir, { recursive: true, force: true }))
@@ -324,6 +358,9 @@ function run(t, payload, episode = 'ep46', {
       fs.writeFileSync(snapshotPath, firstPassRaw)
     }
   }
+  const selectionPolicyArgs = selectionPolicyPath == null
+    ? []
+    : ['--selection-policy', selectionPolicyPath]
   return spawnSync(
     process.execPath,
     [
@@ -333,8 +370,7 @@ function run(t, payload, episode = 'ep46', {
       scan,
       '--policy',
       canonicalPolicy,
-      '--selection-policy',
-      canonicalSelectionPolicy,
+      ...selectionPolicyArgs,
       ...extraArgs,
     ],
     { encoding: 'utf8' },
@@ -406,6 +442,295 @@ function q1CanonicalPrecisionFixture() {
   return payload
 }
 
+function a3PeerRow(stockId, excessPctPoints) {
+  return {
+    stock_id: stockId,
+    market: '上市',
+    benchmark: {
+      identity: 'twse_fmtqik',
+      name: '加權價指數 FMTQIK',
+    },
+    industry_code: '37',
+    price: { corporate_actions: [] },
+    metrics: {
+      display_bucket: null,
+      excess_pct_points: excessPctPoints,
+      weak_share_ratio: 0,
+      q_weaker_side_over_adv: 0,
+      weak_ntd: 0,
+      persistence: 0,
+    },
+    gates: {
+      liquidity_at_least_50m: true,
+      close_at_least_5: true,
+      corporate_action_verified: true,
+      quadrant_1_2: {
+        weekly_dual_buy: false,
+        recent2_both_positive: false,
+      },
+    },
+    status: { trigger: false },
+  }
+}
+
+function a3DailyInstitutional() {
+  return A3_TRADING_DAYS.map((date) => ({
+    date,
+    official_source_row_present: true,
+    foreign_lots: 1,
+    trust_lots: 1,
+  }))
+}
+
+function a3EpisodeContract() {
+  const registry = JSON.parse(fs.readFileSync(canonicalEpisodeRegistry, 'utf8'))
+  const episodeTypes = JSON.parse(fs.readFileSync(canonicalEpisodeTypes, 'utf8'))
+  const contractPayload = {
+    contract_version: 'episode-slot-contract-v1',
+    episode: A3_EPISODE,
+    slot_type: 'fri',
+    registry_entry: registry.episodes[A3_EPISODE],
+    type_snapshot: episodeTypes.types.fri,
+    source_hashes: {
+      episode_registry: sha256File(canonicalEpisodeRegistry),
+      episode_types: sha256File(canonicalEpisodeTypes),
+    },
+  }
+  return {
+    ...contractPayload,
+    snapshot_sha256: canonicalSha256(contractPayload),
+  }
+}
+
+function a3MarketCalendar() {
+  const observations = A3_TRADING_DAYS.map((dateLabel) => {
+    const date = dateLabel.slice(0, 10)
+    return {
+      date,
+      status: 'COMPLETE',
+      twse_source_sha256: crypto.createHash('sha256')
+        .update(`a3-fixture-twse:${date}`).digest('hex'),
+      tpex_source_sha256: crypto.createHash('sha256')
+        .update(`a3-fixture-tpex:${date}`).digest('hex'),
+    }
+  })
+  const payload = {
+    contract_version: 'dual-market-session-calendar-v1',
+    selection_slot_date: A3_SELECTION_SLOT_DATE,
+    market_as_of_date: A3_MARKET_AS_OF_DATE,
+    observations,
+  }
+  return {
+    ...payload,
+    snapshot_sha256: canonicalSha256(payload),
+  }
+}
+
+function a3CapabilityFixture() {
+  const payload = fixture()
+  payload.metadata.episode = 48
+  payload.metadata.rule_version = 'v5.2-a3-sector-first-r1-2026-08-23'
+  payload.metadata.week_start = A3_TRADING_DAYS[0]
+  payload.metadata.selection_week_end = A3_SELECTION_SLOT_DATE
+  payload.metadata.selection_slot_date = A3_SELECTION_SLOT_DATE
+  payload.metadata.market_as_of_date = A3_MARKET_AS_OF_DATE
+  payload.metadata.trading_days = [...A3_TRADING_DAYS]
+  payload.metadata.selection_policy_version = a3SelectionPolicy.policy_version
+  payload.metadata.selection_policy_sha256 = a3SelectionPolicyHash
+  payload.metadata.selection_policy_path = `data/${path.basename(canonicalA3SelectionPolicy)}`
+  payload.selection_policy = a3SelectionPolicy
+  payload.selection_policy_hash = a3SelectionPolicyHash
+  payload.episode_contract = a3EpisodeContract()
+  payload.market_calendar = a3MarketCalendar()
+  payload.evidence[0].market = '上市'
+  payload.evidence[0].benchmark = {
+    identity: 'twse_fmtqik',
+    name: '加權價指數 FMTQIK',
+  }
+  payload.evidence[0].industry_code = '24'
+  payload.evidence[0].metrics.display_bucket = 'expressed'
+  payload.evidence[0].metrics.excess_pct_points = 4
+  payload.evidence[0].gates.liquidity_at_least_50m = true
+  payload.evidence[0].gates.close_at_least_5 = true
+  payload.evidence[0].gates.corporate_action_verified = true
+  const q1Candidate = {
+    stock_id: '9910',
+    market: '上市',
+    benchmark: {
+      identity: 'twse_fmtqik',
+      name: '加權價指數 FMTQIK',
+    },
+    industry_code: '37',
+    daily_institutional: a3DailyInstitutional(),
+    price: { corporate_actions: [] },
+    metrics: {
+      display_bucket: 'latent',
+      raw_return_pct: -1,
+      adjusted_return_pct: -1,
+      excess_pct_points: -2,
+      weak_share_ratio: 0.2,
+      q_weaker_side_over_adv: 0.03,
+      weak_ntd: 20_000_000,
+      persistence: 0.6,
+    },
+    gates: {
+      liquidity_at_least_50m: true,
+      close_at_least_5: true,
+      corporate_action_verified: true,
+      quadrant_1_2: {
+        trigger: true,
+        raw_price_stage: 'q1',
+        price_stage: 'q1',
+        price_stage_basis: 'raw_return_pct',
+        price_stage_return_pct: -1,
+        q1_price_band_pass: true,
+        weekly_dual_buy: true,
+        recent2_both_positive: true,
+      },
+    },
+    status: { trigger: true },
+  }
+  payload.evidence.push(
+    q1Candidate,
+    a3PeerRow('3701', 1),
+    a3PeerRow('3702', 2),
+    a3PeerRow('3703', 3),
+  )
+  const rebuilt = rebuildA3Q1SectorConfirmation({
+    evidence: payload.evidence,
+    selectionPolicy: a3SelectionPolicy,
+    taxonomyRaw: sectorTaxonomyRaw,
+    expectedTradingDays: A3_TRADING_DAYS,
+  })
+  assert.deepEqual(rebuilt.confirmedCandidateStockIds, ['9910'])
+  const a2Shadow = [{ stock_id: '9910' }]
+  payload.sector_context = rebuilt.sectorContext
+  payload.q1_shadow_policy_version = selectionPolicy.policy_version
+  payload.q1_shadow_ranking = a2Shadow
+  payload.q1_a1_shadow_ranking = []
+  payload.q1_a1_shadow_selected = []
+  payload.q1_a2_shadow_ranking = a2Shadow
+  payload.main_ranking = [{ stock_id: '9910' }]
+  payload.provisional_rankings.q1 = ['9910']
+  payload.selection_preflight.quadrants.q1 = {
+    capacity: 2,
+    resolved_prefix: [{ stock_id: '9910', status: 'PASS' }],
+    selected_stock_ids: ['9910'],
+  }
+  delete payload.selection_preflight.ep46_excluded_from_validation
+  payload.selection_preflight.owner_override_exclusion = {
+    episode: 'EP48',
+    owner_override_episode: 'EP48',
+    owner_override_counts_toward_validation: false,
+    excluded: true,
+  }
+  payload.owner_override_exclusion = structuredClone(
+    payload.selection_preflight.owner_override_exclusion,
+  )
+  payload.selection_preflight.selection_slot_date = A3_SELECTION_SLOT_DATE
+  payload.selection_preflight.market_as_of_date = A3_MARKET_AS_OF_DATE
+  payload.selection_preflight.as_of_date = A3_MARKET_AS_OF_DATE
+  payload.selection_preflight.end_date_exclusive = '2026-08-22'
+  payload.selection_preflight.source_hashes.selection_policy = a3SelectionPolicyHash
+  payload.selection_preflight.source_hashes.episode_contract =
+    payload.episode_contract.snapshot_sha256
+  payload.selection_preflight.source_hashes.market_calendar =
+    payload.market_calendar.snapshot_sha256
+  payload.selection_preflight.source_hashes.sector_taxonomy = rebuilt.taxonomySha256
+  payload.selection_preflight.source_hashes.sector_context =
+    rebuilt.sectorContext.context_sha256
+  payload.selection_experiment = null
+  const snapshotComponents = {
+    selection_slot_date: A3_SELECTION_SLOT_DATE,
+    market_as_of_date: A3_MARKET_AS_OF_DATE,
+    selection_policy_sha256: a3SelectionPolicyHash,
+    provisional_rankings: payload.provisional_rankings,
+    taxonomy_sha256: rebuilt.taxonomySha256,
+    sector_context_sha256: rebuilt.sectorContext.context_sha256,
+  }
+  payload.selection_snapshot_components = snapshotComponents
+  payload.selection_snapshot_sha256 = crypto.createHash('sha256')
+    .update(canonicalJson(snapshotComponents))
+    .digest('hex')
+  payload.selection_preflight.source_hashes.selection_snapshot =
+    payload.selection_snapshot_sha256
+  return payload
+}
+
+async function materializeA3FirstPass(firstPass) {
+  const firstPassRaw = JSON.stringify(firstPass)
+  const sourceHashes = {}
+  const requestHashes = {}
+  const sourceEvidence = {
+    contract_version: 'selected-prefix-source-evidence-v1',
+    external_keys: [],
+    request_descriptors: {},
+    response_records: {},
+  }
+  const evaluator = createFinMindEvaluator({
+    token: 'fixture-token',
+    asOfDate: A3_MARKET_AS_OF_DATE,
+    endDateExclusive: '2026-08-22',
+    sourceHashes,
+    requestHashes,
+    sourceEvidence,
+    fetchImpl: async (url) => {
+      const stockId = new URL(url).searchParams.get('data_id')
+      return {
+        ok: true,
+        status: 200,
+        text: async () => JSON.stringify({
+          data: prospectivePriceRows(
+            stockId,
+            stockId === '0050' ? 0.006 : 0.03,
+            A3_MARKET_AS_OF_DATE,
+          ),
+        }),
+      }
+    },
+  })
+  const receipt = await buildSelectionPreflightReceipt({
+    scan: firstPass,
+    scanRaw: firstPassRaw,
+    asOfDate: A3_MARKET_AS_OF_DATE,
+    endDateExclusive: '2026-08-22',
+    evaluateStock: evaluator,
+    sourceHashes,
+    requestHashes,
+    sourceEvidence,
+    firstPassSnapshotPath: 'selection-first-pass.json',
+    generatedAt: '2026-08-23T00:00:00.000Z',
+  })
+  return { receipt, firstPassRaw }
+}
+
+async function a3ImmutableCapabilityFixture() {
+  const firstPass = a3CapabilityFixture()
+  firstPass.selection_preflight = {
+    contract_version: 'selected-prefix-preflight-v1',
+    gate: 'PENDING',
+    selection_slot_date: A3_SELECTION_SLOT_DATE,
+    market_as_of_date: A3_MARKET_AS_OF_DATE,
+    as_of_date: A3_MARKET_AS_OF_DATE,
+    end_date_exclusive: '2026-08-22',
+    receipt_path: 'selection-preflight.json',
+    source_hashes: {
+      selection_policy: a3SelectionPolicyHash,
+      selection_snapshot: firstPass.selection_snapshot_sha256,
+      episode_contract: firstPass.episode_contract.snapshot_sha256,
+      market_calendar: firstPass.market_calendar.snapshot_sha256,
+      sector_taxonomy: firstPass.sector_context.taxonomy.sha256,
+      sector_context: firstPass.sector_context.context_sha256,
+    },
+  }
+  firstPass.validation.selected_prefix_preflight_gate = 'PENDING'
+  const { receipt, firstPassRaw } = await materializeA3FirstPass(firstPass)
+  const payload = structuredClone(firstPass)
+  payload.selection_preflight = receipt
+  payload.validation.selected_prefix_preflight_gate = 'PASS'
+  return { payload, firstPassRaw }
+}
+
 function prospectiveEpisodeRegistryFixture() {
   const value = {
     schema_version: 1,
@@ -425,10 +750,10 @@ function prospectiveEpisodeRegistryFixture() {
   return { value, bytes: `${JSON.stringify(value, null, 2)}\n` }
 }
 
-function prospectivePriceRows(stockId, dailyReturn) {
+function prospectivePriceRows(stockId, dailyReturn, endDate = '2026-08-14') {
   const rows = []
   let close = 100
-  const end = new Date('2026-08-14T00:00:00Z')
+  const end = new Date(`${endDate}T00:00:00Z`)
   for (let index = 39; index >= 0; index -= 1) {
     const current = new Date(end)
     current.setUTCDate(current.getUTCDate() - index)
@@ -615,6 +940,198 @@ test('Q1 price_stage 偷渡 full precision、metrics 為 rounded6 時 fail-close
   const child = run(t, payload)
   assert.equal(child.status, 1)
   assert.match(child.stderr, /Q1 event-aware abs<=3 price_stage 不一致：2347/)
+})
+
+test('A3 capability 由 evidence＋canonical taxonomy 獨立重算；人工換股 fail-closed', async (t) => {
+  const validFixture = await a3ImmutableCapabilityFixture()
+  const valid = run(t, validFixture.payload, A3_EPISODE, {
+    selectionPolicyPath: canonicalA3SelectionPolicy,
+    firstPassRaw: validFixture.firstPassRaw,
+  })
+  assert.equal(valid.status, 0, valid.stderr)
+
+  const swappedFixture = await a3ImmutableCapabilityFixture()
+  swappedFixture.payload.provisional_rankings.q1 = ['3701']
+  const snapshotComponents = {
+    ...swappedFixture.payload.selection_snapshot_components,
+    provisional_rankings: swappedFixture.payload.provisional_rankings,
+  }
+  swappedFixture.payload.selection_snapshot_components = snapshotComponents
+  swappedFixture.payload.selection_snapshot_sha256 = crypto.createHash('sha256')
+    .update(canonicalJson(snapshotComponents))
+    .digest('hex')
+  swappedFixture.payload.selection_preflight.source_hashes.selection_snapshot =
+    swappedFixture.payload.selection_snapshot_sha256
+  const child = run(t, swappedFixture.payload, A3_EPISODE, {
+    selectionPolicyPath: canonicalA3SelectionPolicy,
+    firstPassRaw: swappedFixture.firstPassRaw,
+  })
+  assert.equal(child.status, 1)
+  assert.match(child.stderr, /A3 provisional Q1 不是 sector-confirmed intersection/)
+})
+
+test('正式 invocation 無 --selection-policy 時，A3 依 metadata canonical path PASS', async (t) => {
+  const validFixture = await a3ImmutableCapabilityFixture()
+  const child = run(t, validFixture.payload, A3_EPISODE, {
+    selectionPolicyPath: null,
+    firstPassRaw: validFixture.firstPassRaw,
+  })
+  assert.equal(child.status, 0, child.stderr)
+  assert.match(child.stdout, /v5\.2-a3-sector-first-r1-2026-08-23/)
+})
+
+test('A2 metadata canonical path 與缺 path 的 legacy default 都不漂移', (t) => {
+  const declared = fixture()
+  declared.metadata.selection_policy_path =
+    `data/${path.basename(canonicalSelectionPolicy)}`
+  const declaredChild = run(t, declared, 'ep46', { selectionPolicyPath: null })
+  assert.equal(declaredChild.status, 0, declaredChild.stderr)
+  assert.match(declaredChild.stdout, /v5\.1-a2-provisional-r1-2026-08-15/)
+
+  const legacyChild = run(t, fixture(), 'ep46', { selectionPolicyPath: null })
+  assert.equal(legacyChild.status, 0, legacyChild.stderr)
+  assert.match(legacyChild.stdout, /v5\.1-a2-provisional-r1-2026-08-15/)
+})
+
+test('metadata selection policy traversal／absolute／unknown 全部 fail-closed', (t) => {
+  const traversal = a3CapabilityFixture()
+  traversal.metadata.selection_policy_path =
+    `data/../data/${path.basename(canonicalA3SelectionPolicy)}`
+  const traversalChild = run(t, traversal, A3_EPISODE, { selectionPolicyPath: null })
+  assert.equal(traversalChild.status, 1)
+  assert.match(traversalChild.stderr, /metadata\.selection_policy_path 不得含 \.\. traversal/)
+
+  const absolute = a3CapabilityFixture()
+  absolute.metadata.selection_policy_path = canonicalA3SelectionPolicy
+  const absoluteChild = run(t, absolute, A3_EPISODE, { selectionPolicyPath: null })
+  assert.equal(absoluteChild.status, 1)
+  assert.match(absoluteChild.stderr, /metadata\.selection_policy_path 不得是 absolute path/)
+
+  const unknown = a3CapabilityFixture()
+  unknown.metadata.selection_policy_path = 'data/not-allowlisted.json'
+  const unknownChild = run(t, unknown, A3_EPISODE, { selectionPolicyPath: null })
+  assert.equal(unknownChild.status, 1)
+  assert.match(unknownChild.stderr, /basename 不在 A2\/A3 allowlist/)
+})
+
+test('顯式 --selection-policy symlink realpath 逃出 podcast/data 時 fail-closed', (t) => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'biaotai-policy-escape-'))
+  t.after(() => fs.rmSync(dir, { recursive: true, force: true }))
+  const outside = path.join(dir, 'outside.json')
+  const symlink = path.join(dir, path.basename(canonicalA3SelectionPolicy))
+  fs.writeFileSync(outside, fs.readFileSync(canonicalA3SelectionPolicy))
+  fs.symlinkSync(outside, symlink)
+
+  const child = run(t, a3CapabilityFixture(), A3_EPISODE, {
+    selectionPolicyPath: symlink,
+  })
+  assert.equal(child.status, 1)
+  assert.match(child.stderr, /--selection-policy realpath 逃出 canonical podcast\/data/)
+})
+
+test('A3 status／roster／context 全偽造為 PASS，逐日兩側 0 仍由 primitive 重算擋下', (t) => {
+  const payload = a3CapabilityFixture()
+  const candidate = payload.evidence.find((row) => row.stock_id === '9910')
+  candidate.daily_institutional[2].foreign_lots = 0
+  candidate.daily_institutional[2].trust_lots = 0
+  candidate.status.trigger = true
+  candidate.gates.quadrant_1_2.trigger = true
+  payload.provisional_rankings.q1 = ['9910']
+
+  const child = run(t, payload, A3_EPISODE, {
+    selectionPolicyPath: canonicalA3SelectionPolicy,
+  })
+  assert.equal(child.status, 1)
+  assert.match(
+    child.stderr,
+    /scan\.sector_context 與 evidence＋canonical taxonomy 獨立重算不一致/,
+  )
+  assert.match(
+    child.stderr,
+    /A3 provisional Q1 不是 sector-confirmed intersection 的 A2 排序/,
+  )
+})
+
+test('A3 first-pass PENDING 不得誤報 EP46 legacy owner projection', (t) => {
+  const payload = a3CapabilityFixture()
+  payload.selection_preflight.gate = 'PENDING'
+  payload.validation.selected_prefix_preflight_gate = 'PENDING'
+  delete payload.selection_preflight.owner_override_exclusion
+  const child = run(t, payload, A3_EPISODE, {
+    selectionPolicyPath: canonicalA3SelectionPolicy,
+  })
+  assert.equal(child.status, 1)
+  assert.match(child.stderr, /selected-prefix preflight 缺失或未 PASS/)
+  assert.match(child.stderr, /validation\.selected_prefix_preflight_gate 不是 PASS/)
+  assert.doesNotMatch(child.stderr, /owner override legacy exclusion projection/)
+  assert.doesNotMatch(child.stderr, /owner_override_exclusion 與 canonical/)
+})
+
+test('A3 PASS receipt 只接受 generic owner authority，拒絕 legacy EP46 欄', async (t) => {
+  const missingFixture = await a3ImmutableCapabilityFixture()
+  delete missingFixture.payload.selection_preflight.owner_override_exclusion
+  const missingChild = run(t, missingFixture.payload, A3_EPISODE, {
+    selectionPolicyPath: canonicalA3SelectionPolicy,
+    firstPassRaw: missingFixture.firstPassRaw,
+  })
+  assert.equal(missingChild.status, 1)
+  assert.match(missingChild.stderr, /A3 PASS receipt 缺 canonical owner_override_exclusion/)
+
+  const legacyFixture = await a3ImmutableCapabilityFixture()
+  legacyFixture.payload.selection_preflight.ep46_excluded_from_validation = false
+  const legacyChild = run(t, legacyFixture.payload, A3_EPISODE, {
+    selectionPolicyPath: canonicalA3SelectionPolicy,
+    firstPassRaw: legacyFixture.firstPassRaw,
+  })
+  assert.equal(legacyChild.status, 1)
+  assert.match(legacyChild.stderr, /A3 receipt 不得夾帶 legacy EP46 exclusion projection/)
+})
+
+test('A3 final scan 刪 peer 並聯合重簽，仍被 immutable first-pass raw hash 擋下', async (t) => {
+  const original = await a3ImmutableCapabilityFixture()
+  const forgedFirstPass = JSON.parse(original.firstPassRaw)
+  forgedFirstPass.evidence = forgedFirstPass.evidence.filter(
+    (row) => row.stock_id !== '3703',
+  )
+  const rebuilt = rebuildA3Q1SectorConfirmation({
+    evidence: forgedFirstPass.evidence,
+    selectionPolicy: a3SelectionPolicy,
+    taxonomyRaw: sectorTaxonomyRaw,
+    expectedTradingDays: A3_TRADING_DAYS,
+  })
+  assert.deepEqual(rebuilt.confirmedCandidateStockIds, [])
+  forgedFirstPass.sector_context = rebuilt.sectorContext
+  forgedFirstPass.main_ranking = []
+  forgedFirstPass.provisional_rankings.q1 = []
+  forgedFirstPass.selection_preflight.source_hashes.sector_taxonomy =
+    rebuilt.taxonomySha256
+  forgedFirstPass.selection_preflight.source_hashes.sector_context =
+    rebuilt.sectorContext.context_sha256
+  forgedFirstPass.selection_snapshot_components = {
+    ...forgedFirstPass.selection_snapshot_components,
+    provisional_rankings: forgedFirstPass.provisional_rankings,
+    taxonomy_sha256: rebuilt.taxonomySha256,
+    sector_context_sha256: rebuilt.sectorContext.context_sha256,
+  }
+  forgedFirstPass.selection_snapshot_sha256 = crypto.createHash('sha256')
+    .update(canonicalJson(forgedFirstPass.selection_snapshot_components))
+    .digest('hex')
+  forgedFirstPass.selection_preflight.source_hashes.selection_snapshot =
+    forgedFirstPass.selection_snapshot_sha256
+
+  const { receipt } = await materializeA3FirstPass(forgedFirstPass)
+  const forgedFinal = structuredClone(forgedFirstPass)
+  forgedFinal.selection_preflight = receipt
+  forgedFinal.validation.selected_prefix_preflight_gate = 'PASS'
+  const child = run(t, forgedFinal, A3_EPISODE, {
+    selectionPolicyPath: canonicalA3SelectionPolicy,
+    firstPassRaw: original.firstPassRaw,
+  })
+  assert.equal(child.status, 1)
+  assert.match(
+    child.stderr,
+    /A3 immutable source replay FAIL：receipt\.scan_sha256\/first_pass_scan 未綁定 first-pass raw bytes/,
+  )
 })
 
 test('prospective union issuance freeze 通過；shadow actual roster/hash 漂移 fail-closed', async (t) => {

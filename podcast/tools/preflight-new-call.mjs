@@ -6,10 +6,13 @@
 // end-exclusive，避免日後重跑讀到選股日以後的資料。
 
 import { createHash } from 'node:crypto'
+import { readFileSync } from 'node:fs'
 import { readFile, realpath, rename, writeFile } from 'node:fs/promises'
 import { basename, dirname, isAbsolute, relative, resolve, sep } from 'node:path'
 import { isDeepStrictEqual } from 'node:util'
 import { fileURLToPath, pathToFileURL } from 'node:url'
+
+import { auditA3Q1SectorConfirmation } from './lib/q1-sector-confirmation.mjs'
 
 export const CONTRACT_VERSION = 'selected-prefix-preflight-v1'
 export const SELECTION_EXPERIMENT_CONTRACT_VERSION = 'selected-prefix-union-preflight-v1'
@@ -35,6 +38,8 @@ export const CAPACITY = 2
 export const VOLATILITY_HARD_FLOOR_PCT = 20
 export const LOW_BETA_REVIEW_FLOOR = 0.3
 
+const A2_SELECTION_POLICY_VERSION = 'a2-provisional-r1-2026-08-15'
+const A3_SELECTION_POLICY_VERSION = 'a3-sector-first-r1-2026-08-23'
 const HEX64 = /^[0-9a-f]{64}$/
 const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/
 const STOCK_ID = /^\d{4}$/
@@ -62,6 +67,14 @@ export function stableJson(value) {
 
 export function canonicalSha256(value) {
   return sha256(stableJson(value))
+}
+
+function isA3SelectionPolicy(scan) {
+  return scan?.selection_policy?.policy_version === A3_SELECTION_POLICY_VERSION
+}
+
+function usesLegacyEp46ExclusionProjection(scan) {
+  return scan?.selection_policy?.policy_version === A2_SELECTION_POLICY_VERSION
 }
 
 export function parseIsoDate(value, label) {
@@ -320,6 +333,23 @@ export function validateScanContract(scan) {
   if (scan.selection_preflight.source_hashes.selection_snapshot !== scan.selection_snapshot_sha256) {
     throw new ContractError('first-pass selection_snapshot source hash 與 scan.selection_snapshot_sha256 不一致')
   }
+  let a3SectorAudit = null
+  if (isA3SelectionPolicy(scan)) {
+    let taxonomyRaw
+    try {
+      taxonomyRaw = readFileSync(new URL('../data/sector-taxonomy.json', import.meta.url))
+    } catch (error) {
+      throw new ContractError(`A3 canonical sector taxonomy 無法讀取：${error.message}`)
+    }
+    a3SectorAudit = auditA3Q1SectorConfirmation({
+      scan,
+      selectionPolicy: scan.selection_policy,
+      taxonomyRaw,
+    })
+    if (a3SectorAudit.errors.length) {
+      throw new ContractError(`A3 Q1 primitive audit FAIL：${a3SectorAudit.errors.join('；')}`)
+    }
+  }
   if (!scan.provisional_rankings || typeof scan.provisional_rankings !== 'object') {
     throw new ContractError('scan.provisional_rankings 缺值')
   }
@@ -338,7 +368,24 @@ export function validateScanContract(scan) {
   const dates = selectionDates(scan)
   const explicitDateContract = Object.hasOwn(scan?.metadata ?? {}, 'selection_slot_date')
     || Object.hasOwn(scan?.metadata ?? {}, 'market_as_of_date')
-  const expectedSnapshot = sha256(stableJson({
+  let a3SnapshotBindings = {}
+  if (isA3SelectionPolicy(scan)) {
+    const taxonomySha256 = a3SectorAudit?.rebuilt?.taxonomySha256
+    const sectorContextSha256 = a3SectorAudit?.rebuilt?.sectorContext?.context_sha256
+    if (!HEX64.test(String(taxonomySha256 ?? '')) ||
+        !HEX64.test(String(sectorContextSha256 ?? ''))) {
+      throw new ContractError('A3 scan 缺 canonical taxonomy／sector context hash')
+    }
+    if (scan.selection_preflight.source_hashes.sector_taxonomy !== taxonomySha256 ||
+        scan.selection_preflight.source_hashes.sector_context !== sectorContextSha256) {
+      throw new ContractError('A3 first-pass source hashes 未綁 taxonomy／sector context')
+    }
+    a3SnapshotBindings = {
+      taxonomy_sha256: taxonomySha256,
+      sector_context_sha256: sectorContextSha256,
+    }
+  }
+  const expectedSnapshotPayload = {
     ...(explicitDateContract ? {
       selection_slot_date: dates.selectionSlotDate,
       market_as_of_date: dates.marketAsOfDate,
@@ -347,7 +394,15 @@ export function validateScanContract(scan) {
     }),
     selection_policy_sha256: scan.selection_policy_hash,
     provisional_rankings: rankings,
-  }))
+    ...a3SnapshotBindings,
+  }
+  if (isA3SelectionPolicy(scan) && !isDeepStrictEqual(
+    scan.selection_snapshot_components,
+    expectedSnapshotPayload,
+  )) {
+    throw new ContractError('A3 selection_snapshot_components 未綁 taxonomy／sector context')
+  }
+  const expectedSnapshot = sha256(stableJson(expectedSnapshotPayload))
   if (scan.selection_snapshot_sha256 !== expectedSnapshot) {
     throw new ContractError('scan.selection_snapshot_sha256 未綁定本週 policy/rankings')
   }
@@ -378,6 +433,7 @@ export function validateScanContract(scan) {
 }
 
 function prospectiveSelectionExperimentRequired(scan) {
+  if (!usesLegacyEp46ExclusionProjection(scan)) return false
   const episode = episodeNumber(scan?.metadata?.episode)
   const ownerOverrideEpisode = episodeNumber(
     scan?.selection_policy?.adoption?.owner_override_episode,
@@ -457,6 +513,9 @@ function expectedSelectionExperimentSnapshot(
 function validateSelectionExperimentDeclaration(scan, rankings) {
   const required = prospectiveSelectionExperimentRequired(scan)
   const declaration = scan.selection_experiment
+  if (!usesLegacyEp46ExclusionProjection(scan) && declaration) {
+    throw new ContractError('A3 不得夾帶既有 A2-live vs A1-shadow experiment')
+  }
   if (!declaration) {
     if (required) {
       throw new ContractError('prospective issuance 缺 scan.selection_experiment；不得錯過 A1/A2 freeze')
@@ -707,6 +766,14 @@ export async function buildSelectionPreflightReceipt({
 }) {
   const rankings = validateScanContract(scan)
   const experimentDeclaration = validateSelectionExperimentDeclaration(scan, rankings)
+  const needsImmutableFirstPass = Boolean(experimentDeclaration) || isA3SelectionPolicy(scan)
+  if (needsImmutableFirstPass && (
+    typeof firstPassSnapshotPath !== 'string' ||
+    !firstPassSnapshotPath ||
+    basename(firstPassSnapshotPath) !== firstPassSnapshotPath
+  )) {
+    throw new ContractError('A2 prospective／A3 receipt 必須綁安全 first-pass snapshot basename')
+  }
   validateDateContract(scan, asOfDate, endDateExclusive)
   const { selectionSlotDate, marketAsOfDate } = selectionDates(scan)
   if (typeof evaluateStock !== 'function') throw new ContractError('evaluateStock 必須是 function')
@@ -824,8 +891,8 @@ export async function buildSelectionPreflightReceipt({
   }
 
   const capturedSourceEvidence = sourceEvidence ?? evaluateStock.sourceEvidence ?? null
-  if (experimentDeclaration && !capturedSourceEvidence) {
-    throw new ContractError('prospective union freeze 缺 immutable raw source_evidence')
+  if (needsImmutableFirstPass && !capturedSourceEvidence) {
+    throw new ContractError('A2 prospective／A3 receipt 缺 immutable raw source_evidence')
   }
   if (capturedSourceEvidence) {
     capturedSourceEvidence.external_keys = Object.keys(
@@ -871,10 +938,12 @@ export async function buildSelectionPreflightReceipt({
     evaluations,
     failed_quadrants: failedQuadrants,
     owner_override_exclusion: validationExclusion,
-    ep46_excluded_from_validation: validationExclusion.excluded,
+    ...(usesLegacyEp46ExclusionProjection(scan)
+      ? { ep46_excluded_from_validation: validationExclusion.excluded }
+      : {}),
     ...(selectionExperiment ? { selection_experiment: selectionExperiment } : {}),
   }
-  if (selectionExperiment) verifySelectionPreflightReceipt({ scan, scanRaw, receipt })
+  if (needsImmutableFirstPass) verifySelectionPreflightReceipt({ scan, scanRaw, receipt })
   return receipt
 }
 
@@ -916,13 +985,14 @@ export function verifySelectionPreflightReceipt({ scan, scanRaw, receipt }) {
   }
 
   const experimentRequired = prospectiveSelectionExperimentRequired(scan)
-  if (experimentRequired) {
+  const needsImmutableFirstPass = experimentRequired || isA3SelectionPolicy(scan)
+  if (needsImmutableFirstPass) {
     if (
       typeof receipt.first_pass_snapshot_path !== 'string'
       || !receipt.first_pass_snapshot_path
       || basename(receipt.first_pass_snapshot_path) !== receipt.first_pass_snapshot_path
     ) {
-      throw new ContractError('prospective receipt first_pass_snapshot_path 必須是安全 basename')
+      throw new ContractError('A2 prospective／A3 receipt first_pass_snapshot_path 必須是安全 basename')
     }
   }
   const sourceEvidence = receipt.source_evidence
@@ -1018,8 +1088,12 @@ export function verifySelectionPreflightReceipt({ scan, scanRaw, receipt }) {
   }
   const validationExclusion = ownerOverrideExclusionSnapshot(scan)
   contractEqual(receipt.owner_override_exclusion, validationExclusion, 'owner override exclusion')
-  if (receipt.ep46_excluded_from_validation !== validationExclusion.excluded) {
-    throw new ContractError('legacy EP46 exclusion projection 不一致')
+  if (usesLegacyEp46ExclusionProjection(scan)) {
+    if (receipt.ep46_excluded_from_validation !== validationExclusion.excluded) {
+      throw new ContractError('legacy EP46 exclusion projection 不一致')
+    }
+  } else if (Object.hasOwn(receipt, 'ep46_excluded_from_validation')) {
+    throw new ContractError('A3 receipt 不得夾帶 legacy EP46 exclusion projection')
   }
 
   if (experimentDeclaration) {

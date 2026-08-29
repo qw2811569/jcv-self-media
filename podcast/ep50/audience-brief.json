@@ -13,7 +13,7 @@
     },
     {
       "rel": "card-format-system.md",
-      "sha256": "10da38876033cc8b0cf87edb27619709e5aaceca41a440ad3fca340155ef3289"
+      "sha256": "5260f45df672db14741387b61ad53f18ce305d7883c6a5a033331fa53a27c793"
     }
   ],
   "primary_entry_state": "newcomer",
@@ -27,10 +27,10 @@
     {
       "scope": "下週族群風向",
       "audience_binding": "override",
-      "named_subject": "EP48 七檔正式開獎，以及 ABF 主線中的欣興、南電、景碩與聯亞四種研究角色。",
-      "current_conflict": "南電與景碩已反映需求與彈性，欣興收盤只漲 2.3% 卻曾在週中上漲 13.4%；接棒機會與沖高回落風險同時存在。",
-      "stock_or_financial_payoff": "正式預判只留欣興；南電驗需求、景碩驗彈性、聯亞驗替代路徑，三檔都明標比較尺且不進命中率。",
-      "next_public_checkpoint": "2026-09-03(Thu) 清晨先驗 Broadcom 的需求前提；2026-09-04(Fri) 收盤同時驗欣興能否跑贏大盤，以及 ABF 是否跑贏伺服器組裝與 TAIEX。"
+      "named_subject": "EP48 七檔完整開獎，以及 EP50 正式六檔：精材、玉晶光、大中、沛亨、穎崴與信驊。",
+      "current_conflict": "本週正式掃描沒有任何第一象限埋伏股；精材、玉晶光已經發動，另外四檔落在資金流出或法人分歧的風險格。",
+      "stock_or_financial_payoff": "讀者一眼知道這週沒有可埋伏標的：第二象限不追，第三、第四象限只拿來避風險；卡③與卡④使用完全相同的六檔正式名單。",
+      "next_public_checkpoint": "2026-09-04(Fri) 收盤逐檔回看這六檔相對所屬市場的價格反應；正式名單與四象限歸屬不因結果回頭改寫。"
     },
     {
       "scope": "每週台股大小事",
@@ -54,10 +54,10 @@
     "壓縮衝突",
     "留下下一步"
   ],
-  "named_subject": "EP48 七檔正式開獎，以及欣興、南電、景碩、聯亞的 ABF 接棒判斷",
-  "current_conflict": "ABF 的需求證據已先出現在南電，價格彈性也先反映在景碩；欣興收盤漲幅較低，但週中沖高回落與投信力道不足又是硬反證。",
-  "one_sentence_answer": "EP48 七檔只中三檔；新一輪不再把掃描器輸出念成榜單，而是只承擔欣興一筆接棒預判，再用南電、景碩與聯亞分別驗需求、彈性與替代路徑。",
-  "minimum_context_for_newcomer": "EP48 曾把七檔股票依事前條件凍結，本集先完整揭露結果，再提出一條可在下週被推翻的新主張。",
+  "named_subject": "EP48 七檔正式開獎、節目中的 ABF 接棒研究，以及 EP50 六檔正式四象限名單",
+  "current_conflict": "節目主張 ABF 比矽光子更值得先講，但正式週榜不能把產業研究角色冒充四象限名單；本週第一象限確實沒有任何埋伏股。",
+  "one_sentence_answer": "EP48 七檔為一大中、兩中、三失準、一平手；節目用 ABF 講產業接棒，正式週榜則照事前凍結規則列六檔，沒有埋伏股就誠實留空。",
+  "minimum_context_for_newcomer": "EP48 曾把七檔股票依事前條件凍結，本集完整揭露結果；產業研究觀點與下週四象限正式名單是兩件事，不互相代替。",
   "evidence": [
     {
       "claim": "EP48 七檔的 effective 開獎結果為一檔大中、兩檔中、一檔平手、三檔失準；興勤保留原尺失準 baseline，依 2026-08-29 主持人錄後 Q4 通則改判平手。",
@@ -72,12 +72,12 @@
       "source": "ep50/research.md#4-本集市場答案廣度縮回去只留一條窄主線"
     },
     {
-      "claim": "2026-08-21(Fri) 至 2026-08-28(Fri)，欣興收盤報酬 2.304147%、週中高點報酬 13.364055%，外資買超 10,386.457 張；TDCC 逾 400 張大戶比 77.48% 升至 77.63%。",
-      "source": "ep50/public-issuance.json ＋ ep50/tdcc-large-holder-evidence.json"
+      "claim": "2026-08-21(Fri) 至 2026-08-28(Fri)，欣興收盤報酬 2.304147%、週中高點報酬 13.364055%，外資買超 10,386.457 張；這些是 ABF 段落的研究證據，不是四象限正式名單的選股權威。",
+      "source": "ep50/research.md ＋ ep50/tdcc-large-holder-evidence.json"
     }
   ],
-  "stock_or_financial_payoff": "把正式預判與比較尺拆開：欣興承擔開獎；南電、景碩、聯亞只負責驗證，避免四檔出現在同一張卡就被誤讀成四檔推薦。",
-  "next_public_checkpoint": "2026-08-31(Mon) 先隔離 MSCI 尾盤換股噪音；台北時間 2026-09-03(Thu) 清晨先檢查 Broadcom 是否至少維持 FY27 AI 半導體營收超過一千億美元與高速網路展望，2026-09-04(Fri) 收盤再檢查 ABF 等權組合相對 AI 伺服器組裝等權組合與加權指數是否續強。",
+  "stock_or_financial_payoff": "節目提供 ABF 產業傳導框架；正式圖卡則給一份可逐檔開獎的六檔名單，清楚區分已發動與兩種風險格，不把比較股偷算成推薦。",
+  "next_public_checkpoint": "2026-08-31(Mon) 先隔離 MSCI 尾盤換股噪音；2026-09-03(Thu) 清晨檢查 Broadcom 的需求前提，2026-09-04(Fri) 收盤再分別驗 ABF 產業主張與正式六檔四象限結果。",
   "conditional_topics": {
     "performance": {
       "applies": true,

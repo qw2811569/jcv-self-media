@@ -5,37 +5,15 @@
   "generated_from": {
     "verdicts.computed.json": "1fb7c9dcf56a21f0c56c5b0071607456da2e1442f1175e82fce1406a8ffaad82",
     "scoring-population.json": "fbc884be92765ec42c74d6d52be4e2285eb7a95c86b922e54137db29017b3ec5",
-    "biaotai-scan.json": "5bded0e6044ea4a2a26af1984420e82a511e98da3d556b0181e12bc659b9169e",
-    "selection-first-pass.json": "ca32195e56e4f1d8b242e15b51ac80006a6a26e6450b457ac0ec83e3b7ff8d89",
-    "selection-preflight.json": "2163d54206fc6badc6a7a1926604625e1bab898f43a41c496262db3b8de4ab73",
-    "selection-finalization.json": "2ac0dc9c4cec2b67566aa00c0bde16b28c3511bfbf4a07e57e7714a26c265202",
-    "public-issuance.json": "eb412353c2d02607e75aea4ee9bc217cc81a4de0bdf280455afa0ebf931fd3ee",
-    "public-issuance-finalization.json": "cc7cfb1a4c9c9e7e6264c6147a23081ce10d6b6d279a3adb42cd9806e8b6429f",
-    "tdcc-large-holder-evidence.json": "b1224d87c0892c93da1420550d3eb71acb8c0d31235b05414ef558bb2745eb16",
-    "frozen-calls.json": "c5a2676716924c19f26220811b9baa62ba50508361aac9a24ab94985aa95ac0e",
-    "forecast-contracts.json": "386986f40f32c9d02431b27a7e6029de7c6042b717fc6c5ccfbab64ae172b155"
+    "biaotai-scan.json": "29db988c7d87b39fdbfe941234c75761308cd56bbcee3962e80457cbe5626574",
+    "selection-first-pass.json": "95307223ce73a6d5ac13950dbd253cb0cdaf5829b80725e76c00ba2237b3e9d1",
+    "selection-preflight.json": "fe75efab76bc4884af517b30a1f81251bf1e29bbc9a642fe5fb68daa1939c40b",
+    "selection-finalization.json": "1cc56d912e37c9baea10f5000b08b4b18f0e99f2793d3e9e28ada1b0606858a5",
+    "frozen-calls.json": "e23af377ca824cd5036b14c79bc02e31f8889e140cae93127e4947e878d28bb3",
+    "forecast-contracts.json": "b54f9a083655e458572d7adb4ad0e99eb9626368d6149dee8838674640a58ce3"
   },
-  "public_issuance_sha256": "eb412353c2d02607e75aea4ee9bc217cc81a4de0bdf280455afa0ebf931fd3ee",
-  "public_issuance_projection": [
-    {
-      "kind": "ambush",
-      "id": "EP50-3037"
-    },
-    {
-      "kind": "comparison",
-      "id": "8046"
-    },
-    {
-      "kind": "comparison",
-      "id": "3189"
-    },
-    {
-      "kind": "comparison",
-      "id": "3081"
-    }
-  ],
   "dates": {
-    "issued_at": "2026-08-29",
+    "issued_at": "2026-08-28",
     "price_start": "2026-08-21",
     "actual_start": "2026-08-24",
     "as_of": "2026-08-28",
@@ -289,110 +267,174 @@
   },
   "ranking": [
     {
-      "code": "3037",
-      "name": "欣興",
-      "quadrant": 1,
-      "source_array": "public-issuance.json roles.ambush_candidates",
-      "status": "正式預測",
-      "public_role": "接棒候選",
-      "scored": true,
-      "is_recommendation": true,
-      "market": "上市",
-      "industry": "電子零組件",
-      "foreign_lots": 10386.457,
-      "trust_lots": 390.247,
-      "adjusted_return_pct": 2.304147
-    },
-    {
-      "code": "8046",
-      "name": "南電",
+      "code": "3374",
+      "name": "精材",
       "quadrant": 2,
-      "source_array": "public-issuance.json roles.comparisons",
-      "status": "比較尺",
-      "public_role": "產業錨點",
-      "scored": false,
-      "is_recommendation": false,
-      "market": "上市",
-      "industry": "電子零組件",
-      "foreign_lots": -4180.335,
-      "trust_lots": 2056.745,
-      "adjusted_return_pct": 9.251101
+      "source_array": "expressed_ranking",
+      "status": "新訊號",
+      "market": "上櫃",
+      "industry": "半導體",
+      "foreign_lots": 8694.488,
+      "trust_lots": 3334.8,
+      "adjusted_return_pct": 25.93801,
+      "q2_entry_class": "new",
+      "q2_entry_rule_id": "q2_new_raw_weekly_return_gt_20",
+      "q2_entry_gate_pass": true
     },
     {
-      "code": "3189",
-      "name": "景碩",
+      "code": "3406",
+      "name": "玉晶光",
+      "quadrant": 2,
+      "source_array": "expressed_ranking",
+      "status": "新訊號",
+      "market": "上市",
+      "industry": "光電",
+      "foreign_lots": 2663.343,
+      "trust_lots": 1442,
+      "adjusted_return_pct": 40.644172,
+      "q2_entry_class": "new",
+      "q2_entry_rule_id": "q2_new_raw_weekly_return_gt_20",
+      "q2_entry_gate_pass": true
+    },
+    {
+      "code": "6435",
+      "name": "大中",
       "quadrant": 3,
-      "source_array": "public-issuance.json roles.comparisons",
-      "status": "比較尺",
-      "public_role": "高彈性",
-      "scored": false,
-      "is_recommendation": false,
+      "source_array": "flow_out_ranking",
+      "status": "流出要避",
+      "market": "上櫃",
+      "industry": "半導體",
+      "foreign_lots": -223.974,
+      "trust_lots": -307,
+      "adjusted_return_pct": 3.585657,
+      "q2_entry_class": null,
+      "q2_entry_rule_id": null,
+      "q2_entry_gate_pass": null
+    },
+    {
+      "code": "6291",
+      "name": "沛亨",
+      "quadrant": 3,
+      "source_array": "flow_out_ranking",
+      "status": "流出要避",
+      "market": "上櫃",
+      "industry": "半導體",
+      "foreign_lots": -340.715,
+      "trust_lots": -80,
+      "adjusted_return_pct": 3.088803,
+      "q2_entry_class": null,
+      "q2_entry_rule_id": null,
+      "q2_entry_gate_pass": null
+    },
+    {
+      "code": "6515",
+      "name": "穎崴",
+      "quadrant": 4,
+      "source_array": "divergence_ranking",
+      "status": "看戲別當佈局",
       "market": "上市",
       "industry": "半導體",
-      "foreign_lots": -1265.738,
-      "trust_lots": 2278,
-      "adjusted_return_pct": 10.850801
+      "foreign_lots": 280.227,
+      "trust_lots": -216.105,
+      "adjusted_return_pct": -2.34375,
+      "q2_entry_class": null,
+      "q2_entry_rule_id": null,
+      "q2_entry_gate_pass": null
     },
     {
-      "code": "3081",
-      "name": "聯亞",
+      "code": "5274",
+      "name": "信驊",
       "quadrant": 4,
-      "source_array": "public-issuance.json roles.comparisons",
-      "status": "比較尺",
-      "public_role": "替代路徑",
-      "scored": false,
-      "is_recommendation": false,
+      "source_array": "divergence_ranking",
+      "status": "看戲別當佈局",
       "market": "上櫃",
-      "industry": "通信網路",
-      "foreign_lots": -230.043,
-      "trust_lots": 1873.647,
-      "adjusted_return_pct": 13.184932
+      "industry": "半導體",
+      "foreign_lots": 203.29,
+      "trust_lots": -185.3,
+      "adjusted_return_pct": 1.824104,
+      "q2_entry_class": null,
+      "q2_entry_rule_id": null,
+      "q2_entry_gate_pass": null
     }
   ],
   "matrix": [
     {
-      "code": "3037",
-      "name": "欣興",
-      "source_array": "public-issuance.json roles.ambush_candidates",
-      "status": "接棒候選",
-      "source_status": "未觸發",
-      "quadrant": 1,
-      "scored": false,
-      "included_in_card4_ranking": true,
-      "is_recommendation": false
-    },
-    {
-      "code": "8046",
-      "name": "南電",
-      "source_array": "public-issuance.json roles.comparisons",
-      "status": "產業錨點",
-      "source_status": "未觸發",
+      "code": "3374",
+      "name": "精材",
+      "source_array": "expressed_ranking",
+      "status": "已發動",
+      "source_status": "新訊號",
       "quadrant": 2,
+      "q1_shadow": false,
+      "q1_shadow_review": null,
       "scored": false,
       "included_in_card4_ranking": true,
-      "is_recommendation": false
+      "q2_entry_class": "new"
     },
     {
-      "code": "3189",
-      "name": "景碩",
-      "source_array": "public-issuance.json roles.comparisons",
-      "status": "高彈性",
-      "source_status": "未觸發",
+      "code": "3406",
+      "name": "玉晶光",
+      "source_array": "expressed_ranking",
+      "status": "已發動",
+      "source_status": "新訊號",
+      "quadrant": 2,
+      "q1_shadow": false,
+      "q1_shadow_review": null,
+      "scored": false,
+      "included_in_card4_ranking": true,
+      "q2_entry_class": "new"
+    },
+    {
+      "code": "6435",
+      "name": "大中",
+      "source_array": "flow_out_ranking",
+      "status": "雙賣風險",
+      "source_status": "流出要避",
       "quadrant": 3,
+      "q1_shadow": false,
+      "q1_shadow_review": null,
       "scored": false,
       "included_in_card4_ranking": true,
-      "is_recommendation": false
+      "q2_entry_class": null
     },
     {
-      "code": "3081",
-      "name": "聯亞",
-      "source_array": "public-issuance.json roles.comparisons",
-      "status": "替代路徑",
-      "source_status": "未觸發",
-      "quadrant": 4,
+      "code": "6291",
+      "name": "沛亨",
+      "source_array": "flow_out_ranking",
+      "status": "雙賣風險",
+      "source_status": "流出要避",
+      "quadrant": 3,
+      "q1_shadow": false,
+      "q1_shadow_review": null,
       "scored": false,
       "included_in_card4_ranking": true,
-      "is_recommendation": false
+      "q2_entry_class": null
+    },
+    {
+      "code": "6515",
+      "name": "穎崴",
+      "source_array": "divergence_ranking",
+      "status": "法人分歧",
+      "source_status": "看戲別當佈局",
+      "quadrant": 4,
+      "q1_shadow": false,
+      "q1_shadow_review": null,
+      "scored": false,
+      "included_in_card4_ranking": true,
+      "q2_entry_class": null
+    },
+    {
+      "code": "5274",
+      "name": "信驊",
+      "source_array": "divergence_ranking",
+      "status": "法人分歧",
+      "source_status": "看戲別當佈局",
+      "quadrant": 4,
+      "q1_shadow": false,
+      "q1_shadow_review": null,
+      "scored": false,
+      "included_in_card4_ranking": true,
+      "q2_entry_class": null
     }
   ],
   "exits": [
@@ -433,29 +475,174 @@
       ]
     }
   ],
-  "formal_model_snapshot": {
-    "source": "biaotai-scan.json + selection-finalization.json",
-    "stock_ids_by_quadrant": {
-      "q1": [
-        "3706",
-        "6670"
-      ],
-      "q2": [
-        "3374",
-        "3406"
-      ],
-      "q3": [
-        "6435",
-        "6291"
-      ],
-      "q4": [
-        "6515",
-        "5274"
-      ]
-    },
-    "contributes_to_public_model_alpha": false
+  "retrospective_source_prefix": {
+    "source": "selection-preflight.json finalized Q1 + Q2",
+    "q1": [],
+    "q1_shadow": [],
+    "q2": [
+      "3374",
+      "3406"
+    ],
+    "display_order": [
+      "3374",
+      "3406"
+    ],
+    "scored": false
   },
   "excluded_by_preflight": [],
+  "q4_disclosure": {
+    "requirement": "required",
+    "record_source": {
+      "quadrant": 4,
+      "join_key": "call_id",
+      "published_calls": [
+        "podcast/ep38/published-calls.json",
+        "podcast/ep40/published-calls.json",
+        "podcast/ep42/published-calls.json",
+        "podcast/ep44/published-calls.json",
+        "podcast/ep46/published-calls.json",
+        "podcast/ep48/published-calls.json"
+      ],
+      "verdicts": [
+        "podcast/ep38/verdicts.computed.json",
+        "podcast/ep42/verdicts.computed.json",
+        "podcast/ep44/verdicts.computed.json",
+        "podcast/ep46/verdicts.computed.json",
+        "podcast/ep48/verdicts.computed.json",
+        "podcast/ep50/verdicts.computed.json"
+      ],
+      "as_of": "2026-08-28",
+      "before_episode": "EP50"
+    },
+    "historical_record": {
+      "published_count": 12,
+      "opened_count": 12,
+      "pending_count": 0,
+      "tie_count": 1,
+      "effective_denominator": 11,
+      "hit_count": 8,
+      "miss_count": 3
+    },
+    "opened_pairs": [
+      {
+        "episode": "EP38",
+        "calls": [
+          {
+            "call_id": "EP38-1303",
+            "stock_id": "1303",
+            "name": "南亞",
+            "excess_pp": -13.1921,
+            "verdict": "大中"
+          },
+          {
+            "call_id": "EP38-2618",
+            "stock_id": "2618",
+            "name": "長榮航",
+            "excess_pp": -3.6017,
+            "verdict": "中"
+          }
+        ]
+      },
+      {
+        "episode": "EP40",
+        "calls": [
+          {
+            "call_id": "EP40-2880",
+            "stock_id": "2880",
+            "name": "華南金",
+            "excess_pp": 8.5332,
+            "verdict": "失準"
+          },
+          {
+            "call_id": "EP40-2892",
+            "stock_id": "2892",
+            "name": "第一金",
+            "excess_pp": 8.3051,
+            "verdict": "失準"
+          }
+        ]
+      },
+      {
+        "episode": "EP42",
+        "calls": [
+          {
+            "call_id": "EP42-1303",
+            "stock_id": "1303",
+            "name": "南亞",
+            "excess_pp": 15.2689,
+            "verdict": "失準"
+          },
+          {
+            "call_id": "EP42-2330",
+            "stock_id": "2330",
+            "name": "台積電",
+            "excess_pp": -4.8675,
+            "verdict": "中"
+          }
+        ]
+      },
+      {
+        "episode": "EP44",
+        "calls": [
+          {
+            "call_id": "EP44-4551",
+            "stock_id": "4551",
+            "name": "智伸科",
+            "excess_pp": -6.9343,
+            "verdict": "中"
+          },
+          {
+            "call_id": "EP44-5434",
+            "stock_id": "5434",
+            "name": "崇越",
+            "excess_pp": 0.7581,
+            "verdict": "中"
+          }
+        ]
+      },
+      {
+        "episode": "EP46",
+        "calls": [
+          {
+            "call_id": "EP46-3583",
+            "stock_id": "3583",
+            "name": "辛耘",
+            "excess_pp": 0.2747,
+            "verdict": "中"
+          },
+          {
+            "call_id": "EP46-6515",
+            "stock_id": "6515",
+            "name": "穎崴",
+            "excess_pp": -3.926,
+            "verdict": "中"
+          }
+        ]
+      },
+      {
+        "episode": "EP48",
+        "calls": [
+          {
+            "call_id": "EP48-2316",
+            "stock_id": "2316",
+            "name": "楠梓電",
+            "excess_pp": 0.9947,
+            "verdict": "中"
+          },
+          {
+            "call_id": "EP48-2428",
+            "stock_id": "2428",
+            "name": "興勤",
+            "excess_pp": 3.2052,
+            "verdict": "平手"
+          }
+        ]
+      }
+    ],
+    "card_copy": "④ 歷史發布 12 筆，其中 0 筆尚未開獎；已開獎 12 筆為 8 中、1 平手、3 失準。"
+  },
   "post_result_ruling_disclosure": "錄後改尺（對主持人有利）｜原尺：贏大盤逾 2 個百分點＝失準；新尺：個股總報酬 5%–10%＝平手。興勤失準→平手，命中率 42.9%→50.0%。",
-  "empty_quadrants": []
+  "empty_quadrants": [
+    1
+  ]
 }

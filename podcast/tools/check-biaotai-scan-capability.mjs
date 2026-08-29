@@ -12,13 +12,28 @@ import {
   verifySelectionPreflightReceipt,
 } from './preflight-new-call.mjs'
 import { loadEpisodeContract } from './lib/episode-contract.mjs'
+import {
+  A2_SELECTION_POLICY_VERSION,
+  A3_SELECTION_POLICY_VERSION,
+  auditA3Q1SectorConfirmation,
+} from './lib/q1-sector-confirmation.mjs'
 
 const EXPECTED_RULE_VERSION = 'v5.1-a2-provisional-r1-2026-08-15'
+const EXPECTED_A3_RULE_VERSION = 'v5.2-a3-sector-first-r1-2026-08-23'
 const EXPECTED_Q2_POLICY_VERSION = 'q2-entry-r1-2026-08-14'
 const EXPECTED_POLICY_VERSION = 'q34-r6-2026-08-09'
-const EXPECTED_SELECTION_POLICY_VERSION = 'a2-provisional-r1-2026-08-15'
 const toolsDir = path.dirname(new URL(import.meta.url).pathname)
 const podcastDir = path.resolve(toolsDir, '..')
+const podcastDataDir = path.join(podcastDir, 'data')
+const sectorTaxonomyPath = path.join(podcastDir, 'data', 'sector-taxonomy.json')
+const A2_SELECTION_POLICY_BASENAME =
+  'biaotai-selection-policy-a2-r1-2026-08-15.json'
+const A3_SELECTION_POLICY_BASENAME =
+  'biaotai-selection-policy-a3-sector-first-r1-2026-08-23.json'
+const ALLOWED_SELECTION_POLICY_BASENAMES = new Set([
+  A2_SELECTION_POLICY_BASENAME,
+  A3_SELECTION_POLICY_BASENAME,
+])
 const args = process.argv.slice(2)
 const epArg = args[0]
 const scanIndex = args.indexOf('--scan')
@@ -51,15 +66,6 @@ const policyPath = path.resolve(
   policyIndex === -1
     ? path.join(podcastDir, 'data', 'biaotai-policy-q34-r6-2026-08-09.json')
     : args[policyIndex + 1],
-)
-const selectionPolicyPath = path.resolve(
-  selectionPolicyIndex === -1
-    ? path.join(
-      podcastDir,
-      'data',
-      'biaotai-selection-policy-a2-r1-2026-08-15.json',
-    )
-    : args[selectionPolicyIndex + 1],
 )
 const episodeRegistryPath = path.resolve(
   episodeRegistryIndex === -1
@@ -111,6 +117,68 @@ function canonicalRawPath(candidate, root, label) {
     throw new Error(`${label} realpath 逃出 episode canonical raw root`)
   }
   return canonicalCandidate
+}
+
+function canonicalSelectionPolicyPath(candidate, label) {
+  const requestedBasename = path.basename(candidate)
+  if (!ALLOWED_SELECTION_POLICY_BASENAMES.has(requestedBasename)) {
+    throw new Error(`${label} basename 不在 A2/A3 allowlist：${requestedBasename}`)
+  }
+  const canonicalDataRoot = fs.realpathSync(podcastDataDir)
+  const canonicalCandidate = fs.realpathSync(candidate)
+  if (path.dirname(canonicalCandidate) !== canonicalDataRoot) {
+    throw new Error(`${label} realpath 逃出 canonical podcast/data`)
+  }
+  if (path.basename(canonicalCandidate) !== requestedBasename) {
+    throw new Error(`${label} symlink target basename 與 allowlist 宣告不一致`)
+  }
+  return canonicalCandidate
+}
+
+function resolveSelectionPolicyPath(scan) {
+  if (selectionPolicyIndex !== -1) {
+    const declared = args[selectionPolicyIndex + 1]
+    if (!path.isAbsolute(declared) && declared.split(/[\\/]/).includes('..')) {
+      throw new Error('--selection-policy 不得含 .. traversal')
+    }
+    return canonicalSelectionPolicyPath(
+      path.resolve(declared),
+      '--selection-policy',
+    )
+  }
+
+  const metadata = scan?.metadata
+  if (!Object.hasOwn(metadata ?? {}, 'selection_policy_path')) {
+    return canonicalSelectionPolicyPath(
+      path.join(podcastDataDir, A2_SELECTION_POLICY_BASENAME),
+      'default A2 selection policy',
+    )
+  }
+  const declared = metadata.selection_policy_path
+  if (typeof declared !== 'string' || !declared) {
+    throw new Error('metadata.selection_policy_path 必須是 canonical repo-relative string')
+  }
+  if (path.isAbsolute(declared) || path.win32.isAbsolute(declared)) {
+    throw new Error('metadata.selection_policy_path 不得是 absolute path')
+  }
+  if (declared.split(/[\\/]/).includes('..')) {
+    throw new Error('metadata.selection_policy_path 不得含 .. traversal')
+  }
+  const requestedBasename = path.posix.basename(declared)
+  if (!ALLOWED_SELECTION_POLICY_BASENAMES.has(requestedBasename)) {
+    throw new Error(
+      `metadata.selection_policy_path basename 不在 A2/A3 allowlist：${requestedBasename}`,
+    )
+  }
+  if (declared !== `data/${requestedBasename}`) {
+    throw new Error(
+      'metadata.selection_policy_path 必須是 canonical repo-relative data/<allowlisted basename>',
+    )
+  }
+  return canonicalSelectionPolicyPath(
+    path.join(podcastDir, declared),
+    'metadata.selection_policy_path',
+  )
 }
 
 function oneYearBefore(value) {
@@ -404,8 +472,10 @@ function verifyBaselineSourceHash(relativePath, expectedHash, label, errors) {
 let scan
 let policy
 let selectionPolicy
+let selectionPolicyPath
 let episodeContract
 let canonicalScanPath
+let sectorTaxonomyRaw = null
 try {
   const requestedEpisodeRoot = fs.realpathSync(path.dirname(scanPath))
   canonicalScanPath = canonicalRawPath(
@@ -417,8 +487,15 @@ try {
     throw new Error('biaotai scan 必須直屬 episode canonical raw root')
   }
   scan = readJson(canonicalScanPath, 'biaotai scan')
+  selectionPolicyPath = resolveSelectionPolicyPath(scan)
   policy = readJson(policyPath, 'Round 6 policy')
-  selectionPolicy = readJson(selectionPolicyPath, 'A2 selection policy')
+  selectionPolicy = readJson(selectionPolicyPath, 'selection policy')
+  if (selectionPolicy?.policy_version === A3_SELECTION_POLICY_VERSION) {
+    if (!fs.existsSync(sectorTaxonomyPath)) {
+      throw new Error(`canonical sector taxonomy 不存在：${sectorTaxonomyPath}`)
+    }
+    sectorTaxonomyRaw = fs.readFileSync(sectorTaxonomyPath)
+  }
   const expectedEpisodeBeforeContractLoad = Number(epArg.slice(2))
   if (scan.metadata?.episode !== expectedEpisodeBeforeContractLoad) {
     throw new Error(
@@ -483,9 +560,12 @@ for (const key of [
   'same_quadrant_cooldown',
 ]) requireArray(key)
 
-if (scan.metadata?.rule_version !== EXPECTED_RULE_VERSION) {
+const expectedRuleVersion = selectionPolicy?.policy_version === A3_SELECTION_POLICY_VERSION
+  ? EXPECTED_A3_RULE_VERSION
+  : EXPECTED_RULE_VERSION
+if (scan.metadata?.rule_version !== expectedRuleVersion) {
   errors.push(
-    `metadata.rule_version 必須是 ${EXPECTED_RULE_VERSION}，實為 ${String(scan.metadata?.rule_version)}`,
+    `metadata.rule_version 必須是 ${expectedRuleVersion}，實為 ${String(scan.metadata?.rule_version)}`,
   )
 }
 const q2Policy = scan.q2_entry_policy
@@ -570,32 +650,47 @@ if (scan.validation?.issued_common_shares_gate !== 'PASS') {
   errors.push('validation.issued_common_shares_gate 不是 PASS')
 }
 
-if (selectionPolicy?.policy_version !== EXPECTED_SELECTION_POLICY_VERSION ||
-    selectionPolicy?.status !== 'provisional_live' ||
-    !isDeepStrictEqual(selectionPolicy?.public_capacity, {
-      q1: 2, q2: 2, q3: 2, q4: 2,
-    }) ||
-    !isDeepStrictEqual(selectionPolicy?.q1_ranking, [
-      'weak_share_ratio_desc',
-      'q_weaker_side_over_adv_desc',
-      'weak_ntd_desc',
-      'persistence_desc',
-      'stock_id_asc',
-    ]) ||
-    selectionPolicy?.sector_concentration?.selection_gate !== false ||
-    selectionPolicy?.sector_concentration?.mode !== 'disclosure_only' ||
-    selectionPolicy?.q3_semantics?.machine_key !==
-      'foreign_trust_dual_sell_price_not_materially_lagging_market' ||
-    selectionPolicy?.q3_semantics?.public_label !==
-      '③ 外資投信雙賣＋股價還撐著' ||
-    selectionPolicy?.adoption?.owner_override_episode !== 46 ||
-    selectionPolicy?.adoption?.owner_override_counts_toward_validation !== false ||
-    selectionPolicy?.adoption?.paired_outcome_n_at_adoption !== 0 ||
-    selectionPolicy?.adoption?.superiority_claim !== false) {
-  errors.push('canonical A2 policy 未鎖定 price/rank/max2/NO-CAP/Q3 semantics')
+const isA2SelectionPolicy =
+  selectionPolicy?.policy_version === A2_SELECTION_POLICY_VERSION
+const isA3SelectionPolicy =
+  selectionPolicy?.policy_version === A3_SELECTION_POLICY_VERSION
+let a3SectorAudit = null
+if (isA2SelectionPolicy) {
+  if (selectionPolicy?.status !== 'provisional_live' ||
+      !isDeepStrictEqual(selectionPolicy?.public_capacity, {
+        q1: 2, q2: 2, q3: 2, q4: 2,
+      }) ||
+      !isDeepStrictEqual(selectionPolicy?.q1_ranking, [
+        'weak_share_ratio_desc',
+        'q_weaker_side_over_adv_desc',
+        'weak_ntd_desc',
+        'persistence_desc',
+        'stock_id_asc',
+      ]) ||
+      selectionPolicy?.sector_concentration?.selection_gate !== false ||
+      selectionPolicy?.sector_concentration?.mode !== 'disclosure_only' ||
+      selectionPolicy?.q3_semantics?.machine_key !==
+        'foreign_trust_dual_sell_price_not_materially_lagging_market' ||
+      selectionPolicy?.q3_semantics?.public_label !==
+        '③ 外資投信雙賣＋股價還撐著' ||
+      selectionPolicy?.adoption?.owner_override_episode !== 46 ||
+      selectionPolicy?.adoption?.owner_override_counts_toward_validation !== false ||
+      selectionPolicy?.adoption?.paired_outcome_n_at_adoption !== 0 ||
+      selectionPolicy?.adoption?.superiority_claim !== false) {
+    errors.push('canonical A2 policy 未鎖定 price/rank/max2/NO-CAP/Q3 semantics')
+  }
+} else if (isA3SelectionPolicy) {
+  a3SectorAudit = auditA3Q1SectorConfirmation({
+    scan,
+    selectionPolicy,
+    taxonomyRaw: sectorTaxonomyRaw,
+  })
+  errors.push(...a3SectorAudit.errors)
+} else {
+  errors.push(`selection policy_version 不支援：${String(selectionPolicy?.policy_version)}`)
 }
 if (!isDeepStrictEqual(scan.selection_policy, selectionPolicy)) {
-  errors.push('scan.selection_policy 與 canonical A2 selection policy 不一致')
+  errors.push('scan.selection_policy 與 canonical selection policy 不一致')
 }
 const expectedSelectionPolicyHash = crypto
   .createHash('sha256')
@@ -603,8 +698,8 @@ const expectedSelectionPolicyHash = crypto
   .digest('hex')
 if (scan.selection_policy_hash !== expectedSelectionPolicyHash ||
     scan.metadata?.selection_policy_sha256 !== expectedSelectionPolicyHash ||
-    scan.metadata?.selection_policy_version !== EXPECTED_SELECTION_POLICY_VERSION) {
-  errors.push('scan 未以 canonical hash/version 綁定 A2 selection policy')
+    scan.metadata?.selection_policy_version !== selectionPolicy?.policy_version) {
+  errors.push('scan 未以 canonical hash/version 綁定 selection policy')
 }
 if (scan.validation?.selection_policy_hash_gate !== 'PASS') {
   errors.push('validation.selection_policy_hash_gate 不是 PASS')
@@ -622,18 +717,31 @@ if (!scan.provisional_rankings || rankingKeys.some(
 )) {
   errors.push('provisional_rankings 必須完整包含 q1..q4 arrays')
 }
+const expectedSelectionSnapshotComponents = {
+  ...(scan.metadata?.selection_slot_date || scan.metadata?.market_as_of_date
+    ? {
+        selection_slot_date: scan.metadata?.selection_slot_date,
+        market_as_of_date: scan.metadata?.market_as_of_date,
+      }
+    : { selection_week_end: scan.metadata?.selection_week_end }),
+  selection_policy_sha256: expectedSelectionPolicyHash,
+  provisional_rankings: scan.provisional_rankings,
+  ...(isA3SelectionPolicy && a3SectorAudit?.rebuilt
+    ? {
+        taxonomy_sha256: a3SectorAudit.rebuilt.taxonomySha256,
+        sector_context_sha256: a3SectorAudit.rebuilt.sectorContext.context_sha256,
+      }
+    : {}),
+}
+if (isA3SelectionPolicy && !isDeepStrictEqual(
+  scan.selection_snapshot_components,
+  expectedSelectionSnapshotComponents,
+)) {
+  errors.push('A3 selection_snapshot_components 未綁 canonical taxonomy／獨立 sector context')
+}
 const expectedSelectionSnapshotHash = crypto
   .createHash('sha256')
-  .update(canonicalJson({
-    ...(scan.metadata?.selection_slot_date || scan.metadata?.market_as_of_date
-      ? {
-          selection_slot_date: scan.metadata?.selection_slot_date,
-          market_as_of_date: scan.metadata?.market_as_of_date,
-        }
-      : { selection_week_end: scan.metadata?.selection_week_end }),
-    selection_policy_sha256: expectedSelectionPolicyHash,
-    provisional_rankings: scan.provisional_rankings,
-  }))
+  .update(canonicalJson(expectedSelectionSnapshotComponents))
   .digest('hex')
 if (scan.selection_snapshot_sha256 !== expectedSelectionSnapshotHash) {
   errors.push('selection_snapshot_sha256 未綁定本週 policy/rankings')
@@ -668,6 +776,11 @@ if (receipt?.contract_version !== 'selected-prefix-preflight-v1' ||
     errors.push('selected-prefix preflight selection_policy source hash 不一致')
   } else if (hashes.selection_snapshot !== expectedSelectionSnapshotHash) {
     errors.push('selected-prefix preflight selection_snapshot source hash 不一致')
+  }
+  if (isA3SelectionPolicy && a3SectorAudit?.rebuilt && hashes &&
+      (hashes.sector_taxonomy !== a3SectorAudit.rebuilt.taxonomySha256 ||
+       hashes.sector_context !== a3SectorAudit.rebuilt.sectorContext.context_sha256)) {
+    errors.push('A3 selected-prefix preflight 未綁 canonical taxonomy／獨立 sector context hash')
   }
   const publicKeys = {
     q1: 'main_ranking',
@@ -739,17 +852,26 @@ const expectedExclusion = {
   owner_override_counts_toward_validation: ownerOverrideCounts,
   excluded: scan.metadata?.episode === experimentOwnerEpisode && !ownerOverrideCounts,
 }
-const experimentRequired = Number.isInteger(scan.metadata?.episode) &&
+const experimentRequired = isA2SelectionPolicy &&
+  Number.isInteger(scan.metadata?.episode) &&
   Number.isInteger(experimentOwnerEpisode) &&
   scan.metadata.episode > experimentOwnerEpisode &&
   episodeContract.slotType === 'fri'
 
-if (receipt?.ep46_excluded_from_validation !== expectedExclusion.excluded) {
+if (isA2SelectionPolicy &&
+    receipt?.ep46_excluded_from_validation !== expectedExclusion.excluded) {
   errors.push('owner override legacy exclusion projection 與 policy/episode 不一致')
 }
-if (receipt?.owner_override_exclusion != null &&
-    !isDeepStrictEqual(receipt.owner_override_exclusion, expectedExclusion)) {
+if (isA3SelectionPolicy && receipt?.gate === 'PASS' &&
+    !isDeepStrictEqual(receipt?.owner_override_exclusion, expectedExclusion)) {
+  errors.push('A3 PASS receipt 缺 canonical owner_override_exclusion')
+} else if (receipt?.owner_override_exclusion != null &&
+           !isDeepStrictEqual(receipt.owner_override_exclusion, expectedExclusion)) {
   errors.push('owner_override_exclusion 與 canonical policy/episode 不一致')
+}
+if (isA3SelectionPolicy &&
+    Object.hasOwn(receipt ?? {}, 'ep46_excluded_from_validation')) {
+  errors.push('A3 receipt 不得夾帶 legacy EP46 exclusion projection')
 }
 if (scan.owner_override_exclusion != null &&
     !isDeepStrictEqual(scan.owner_override_exclusion, expectedExclusion)) {
@@ -798,9 +920,44 @@ if (experimentRequired) {
   )) {
     errors.push('A1 shadow actual roster 與 frozen receipt 不一致')
   }
-} else if (scan.metadata?.episode > experimentOwnerEpisode &&
+} else if (isA2SelectionPolicy &&
+           scan.metadata?.episode > experimentOwnerEpisode &&
            episodeContract.slotType !== 'fri' && receipt?.selection_experiment) {
   errors.push('canonical 非 fri slot 不得用 parity 夾帶 selection_experiment')
+}
+if (isA3SelectionPolicy &&
+    (scan.selection_experiment != null ||
+     receipt?.selection_experiment != null ||
+     (scan.q1_a1_shadow_selected?.length ?? 0) !== 0 ||
+     scan.validation?.selection_experiment_gate_a2 != null ||
+     scan.validation?.selection_experiment_gate_a1 != null)) {
+  errors.push('A3 不得包進既有 A2-live vs A1-shadow experiment')
+}
+if (isA3SelectionPolicy && receipt?.gate === 'PASS') {
+  const snapshotName = receipt.first_pass_snapshot_path
+  let snapshotPath = null
+  if (typeof snapshotName === 'string' && path.basename(snapshotName) === snapshotName) {
+    try {
+      snapshotPath = canonicalRawPath(
+        path.join(path.dirname(scanPath), snapshotName),
+        path.dirname(scanPath),
+        'A3 first-pass snapshot',
+      )
+    } catch (error) {
+      errors.push(error.message)
+    }
+  }
+  if (!snapshotPath || !fs.existsSync(snapshotPath)) {
+    errors.push('A3 PASS receipt 缺 immutable first-pass snapshot bytes')
+  } else {
+    const firstPassRaw = fs.readFileSync(snapshotPath, 'utf8')
+    try {
+      const firstPassScan = JSON.parse(firstPassRaw)
+      verifySelectionPreflightReceipt({ scan: firstPassScan, scanRaw: firstPassRaw, receipt })
+    } catch (error) {
+      errors.push(`A3 immutable source replay FAIL：${error.message}`)
+    }
+  }
 }
 
 const raw = scan.quadrant_34_raw_rankings
@@ -936,32 +1093,34 @@ if (Array.isArray(scan.evidence) && Array.isArray(scan.provisional_rankings?.q1)
       }
     }
   }
-  const expectedQ1 = q1Rows.sort((left, right) => {
-    const lm = left.metrics
-    const rm = right.metrics
-    return (Number(rm.weak_share_ratio) - Number(lm.weak_share_ratio)) ||
-      (Number(rm.q_weaker_side_over_adv) - Number(lm.q_weaker_side_over_adv)) ||
-      (Number(rm.weak_ntd) - Number(lm.weak_ntd)) ||
-      (Number(rm.persistence) - Number(lm.persistence)) ||
-      String(left.stock_id).localeCompare(String(right.stock_id))
-  }).map((row) => String(row.stock_id))
-  if (!isDeepStrictEqual(scan.provisional_rankings.q1.map(String), expectedQ1)) {
-    errors.push('provisional Q1 未依 weak_share→q→weak_ntd→persistence→stock_id 排序')
-  }
-  const expectedShadowQ1 = [...q1Rows].sort((left, right) => {
-    const lm = left.metrics
-    const rm = right.metrics
-    return (Number(rm.q_weaker_side_over_adv) - Number(lm.q_weaker_side_over_adv)) ||
-      (Number(rm.weak_share_ratio) - Number(lm.weak_share_ratio)) ||
-      (Number(rm.weak_ntd) - Number(lm.weak_ntd)) ||
-      (Number(rm.persistence) - Number(lm.persistence)) ||
-      String(left.stock_id).localeCompare(String(right.stock_id))
-  }).map((row) => String(row.stock_id))
-  if (!isDeepStrictEqual(
-    scan.q1_a1_shadow_ranking.map((row) => String(row?.stock_id)),
-    expectedShadowQ1,
-  )) {
-    errors.push('Q1 A1 q-first shadow ranking 缺失或排序錯誤')
+  if (isA2SelectionPolicy) {
+    const expectedQ1 = q1Rows.sort((left, right) => {
+      const lm = left.metrics
+      const rm = right.metrics
+      return (Number(rm.weak_share_ratio) - Number(lm.weak_share_ratio)) ||
+        (Number(rm.q_weaker_side_over_adv) - Number(lm.q_weaker_side_over_adv)) ||
+        (Number(rm.weak_ntd) - Number(lm.weak_ntd)) ||
+        (Number(rm.persistence) - Number(lm.persistence)) ||
+        String(left.stock_id).localeCompare(String(right.stock_id))
+    }).map((row) => String(row.stock_id))
+    if (!isDeepStrictEqual(scan.provisional_rankings.q1.map(String), expectedQ1)) {
+      errors.push('provisional Q1 未依 weak_share→q→weak_ntd→persistence→stock_id 排序')
+    }
+    const expectedShadowQ1 = [...q1Rows].sort((left, right) => {
+      const lm = left.metrics
+      const rm = right.metrics
+      return (Number(rm.q_weaker_side_over_adv) - Number(lm.q_weaker_side_over_adv)) ||
+        (Number(rm.weak_share_ratio) - Number(lm.weak_share_ratio)) ||
+        (Number(rm.weak_ntd) - Number(lm.weak_ntd)) ||
+        (Number(rm.persistence) - Number(lm.persistence)) ||
+        String(left.stock_id).localeCompare(String(right.stock_id))
+    }).map((row) => String(row.stock_id))
+    if (!isDeepStrictEqual(
+      scan.q1_a1_shadow_ranking.map((row) => String(row?.stock_id)),
+      expectedShadowQ1,
+    )) {
+      errors.push('Q1 A1 q-first shadow ranking 缺失或排序錯誤')
+    }
   }
 }
 
@@ -1025,7 +1184,7 @@ if (errors.length) {
 }
 
 console.log(
-  `PASS: ${epArg.toUpperCase()} biaotai scan = ${EXPECTED_RULE_VERSION}；` +
+  `PASS: ${epArg.toUpperCase()} biaotai scan = ${expectedRuleVersion}；` +
   `① ${scan.main_ranking.length}／② ${scan.expressed_ranking.length}／` +
   `③ ${scan.flow_out_ranking.length}／④ ${scan.divergence_ranking.length}；` +
   `③④全市場候選 ${counts.flow_out}／${counts.divergence}`,

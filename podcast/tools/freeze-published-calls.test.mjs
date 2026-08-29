@@ -208,6 +208,21 @@ test('卡目錄只有一份 html → 照常凍結', () => {
   }
 })
 
+test('formal card 不得因同集殘留 public-issuance 研究檔而被切到 editorial lane', () => {
+  const root = fixture()
+  try {
+    writeJson(path.join(root, 'ep46/public-issuance.json'), { research_only: true })
+    writeJson(path.join(root, 'ep46/public-issuance-finalization.json'), { research_only: true })
+    const result = run(root, ['--force'])
+    assert.equal(result.status, 0, result.stderr || result.stdout)
+    const published = JSON.parse(fs.readFileSync(path.join(root, 'ep46/published-calls.json'), 'utf8'))
+    assert.equal(published.forecast_role_policy, 'quadrants-v2')
+    assert.equal(Object.hasOwn(published, 'public_issuance'), false)
+  } finally {
+    fs.rmSync(root, { recursive: true, force: true })
+  }
+})
+
 test('同一個卡目錄有兩份候選 → BLOCK，不得靠檔名排序決定凍誰', () => {
   const root = fixture()
   try {
@@ -346,5 +361,5 @@ test('thesis-led finalized 0-call 合法，舊 policy 的空母體仍 BLOCK', (t
   fs.rmSync(path.join(fixture.episodeDir, 'public-issuance-finalization.json'))
   const legacyEmpty = runEpisode(fixture.root, 'ep99', ['--force'])
   assert.notEqual(legacyEmpty.status, 0)
-  assert.match(legacyEmpty.stderr, /forecast role 抽不到任何個股/)
+  assert.match(legacyEmpty.stderr, /thesis-led card／policy 需要 public-issuance\.json 與 finalization/)
 })

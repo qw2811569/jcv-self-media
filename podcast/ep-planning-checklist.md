@@ -100,7 +100,6 @@ node tools/ep-deliverables.check-all.mjs $EP --slot wed   # 或 --slot fri
   - 但兩項揭露本身**仍是硬要求**（追蹤名單≠持股：`production-guideline` §追蹤清單不是持股績效或新機會池；對帳單窗≠交易週子窗：PLAYBOOK §7.2）。作法＝**折進第一次引到數字的地方一句帶過**，講完不再重複。EP41 實作：「進名單之前先把兩件事講在數字前面，講完就不再重複。名單是追蹤名單，我沒有每一檔都買。還有，對帳單那張卡算到七月二十八號，今天這根黑棒沒進去。」
   - 第二段開頭改成**直接回答第一段丟出的問題**（EP41：「多出來的那兩個百分點，在這裡」）。
 - **週五「誰先表態」榜單鐵則（2026-07-21 v2 · 用戶拍板）**：榜單一律由 `tools/scan_biaotai.py` 產出（規則即代碼，v2 全規則在腳本 docstring：純訊號入榜不因已點名排除／埋伏vs已發動雙格／新·續N≤3·衰退標籤／退場四條含破月線硬退／同產業席次上限2）。**手動增刪任何一檔需在 rundown 寫書面理由並標「人工覆寫」**；brief 必附 `ep<N>/biaotai-scan.json` 路徑。歷史榜自動記 `tools/biaotai-history.json`，續週標籤不靠記憶。起源：EP38 排除台塑化被粉絲抱怨→三方合議（trio-review.md）。
-- **週五榜單雙 lane（2026-08-29 起）**：上條只適用 provenance 完整的 `formal_scanner` lane；scan／policy／code hash／finalization／ledger 任一未閉合，就只能當 evidence，不能冒充正式模型名單。研究團隊若要把程式收集轉成產業因果與具名預判，必須另走 `thesis_led_editorial`：先凍結完整 peer set，再以 `public-issuance.json` 寫 why-now／why-this／catalyst／invalidation／counter-evidence；正式 call 允許 0–2 檔，comparison 不計分；`public-issuance-finalization.json` 鎖名單與順序，renderer 只能投影。流程與版面權威見 `card-format-system.md §4.1`，不得再用 renderer override 或 rundown 一句「人工覆寫」取代發行契約。
 - 週五驗證段鐵則：**上個週五講的每一條 call 都要開獎**，命中講、失準更要講（失準的教學價值最高）。禁止只挑命中的講。
 - **第一段一律「累計／總結口徑」，禁逐日唸每天**（用戶多次糾正：2026-07-03、**2026-07-10 EP36 又犯**）：口播最多三個必要數字；最新完整交易日即可，明說 as-of，不等當日 T86。若使用未滿一週的窗，只說完整日期範圍，不冒稱「本週」。**法人金額、漲跌家數、指數漲跌點數只講累計或整體結論，不准一天一天報**——
   - 法人金額＝「上集收盤→本集收盤」或本週累計變化（不逐日唸每天幾億）。
@@ -338,8 +337,8 @@ EP35 的可複用資料判讀提醒（只有與 thesis 有關才進口播）：
 | 錄前 | 3 | `research-codex.md`＋`research-claude.md` → `editorial-debate.md` → `editorial-thesis.md` | `check-recording-ready.mjs` 驗順序與缺件 | 任一模型沒提出主張、資金替代與反證 → 不准用單方流水帳代替 |
 | 錄前 | 4 | thesis 後才建 audience brief、rundown、draft | audience brief＋draft lint PASS | 修口播稿；不得回頭用 brief 預選研究答案 |
 | 錄前 | 5 | 錄音 | `check-recording-ready.mjs ep<N>` READY | 只修錄音 critical path；release 紅燈留在 release lane |
-| 錄後 | 6 | 綁定音檔、校正逐字稿、補標題敘述；依已錄主張出開獎卡與下週預測卡 | 音檔 binding、文案 lint、卡片資料／視覺 gate；editorial lane 先跑完整 peer 的 `collect-tdcc-large-holders` | 錄後成品不過只擋發布，不得宣稱錄音未完成 |
-| 錄後 | 7 | 凍結 public issuance、renderer projection、公開母體與每檔事前契約 | `check-biaotai-public-issuance`＋`freeze-published-calls --policy thesis-led-public-issuance-v1`＋`verify-published-calls`＋`check-forecast-contracts` | 任一名單增刪／換序、comparison 偷計分、來源 hash 漂移或缺契約 → 補齊後才可發布預測卡 |
+| 錄後 | 6 | 綁定音檔、校正逐字稿、補標題敘述；依已錄主張出開獎卡與下週預測卡 | 音檔 binding、文案 lint、卡片資料／視覺 gate | 錄後成品不過只擋發布，不得宣稱錄音未完成 |
+| 錄後 | 7 | 凍結 issuance snapshot，補齊每檔事前契約 | `freeze-published-calls`＋`verify-published-calls`＋`check-forecast-contracts` | 缺檔 → 補齊後才可發布預測卡 |
 | 錄後 | 8 | 文字、卡面、shorts 與完整交付總驗證 | `lint-deliverable`＋`ep-deliverables.check-all --slot fri` | 任一關 FAIL → 修到全綠才交付／發布 |
 | 發布後 | 9 | 發布蓋章、回收改稿回饋、Ledger append | `mark-published`＋receipt＋Ledger | 未完成不得冒充已發布，也不得交接下一集 |
 

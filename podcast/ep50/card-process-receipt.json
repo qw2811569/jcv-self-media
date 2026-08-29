@@ -61,7 +61,7 @@
         }
       ],
       "audience": {
-        "brief_sha256": "23c81b3bc0fee7756706b1fe542ce2847e80a51e8508c4aecff9864140585f63",
+        "brief_sha256": "b510c6328dcde451416e09c01c1ecc7326ec5ce44660fa6f4043fc79af014e4c",
         "audience_version": "1.6",
         "primary_entry_state": "newcomer",
         "scope": "上週大小事開獎",
@@ -81,27 +81,33 @@
           },
           {
             "rel": "card-format-system.md",
-            "sha256": "10da38876033cc8b0cf87edb27619709e5aaceca41a440ad3fca340155ef3289"
+            "sha256": "5260f45df672db14741387b61ad53f18ce305d7883c6a5a033331fa53a27c793"
           }
         ]
       }
     },
     {
       "scope": "下週族群風向",
-      "reviewed_at": "2026-08-29 15:28:46",
+      "reviewed_at": "2026-08-29 20:41:11",
       "reviewers": [
-        "Codex（current 4 張 1080／240px、公開名單、TDCC 與來源鏈復核）",
-        "Claude CLI（R1 BLOCK、R4 PASS、R5 BLOCK、R6 delta PASS）"
+        "Codex（R5 current 4 張原圖／240px、A3 六檔、跨集 fail-closed 與 mutation 複核 10/10/10）",
+        "Claude CLI（R5 current bytes hostile review 10/10/10 APPROVE）"
       ],
       "audited": [
         "audience-and-tone.md",
         "voice-profile-奎叔.md",
         "card-format-system.md",
         "ep50/audience-brief.json",
+        "ep50/card-qa.config.json",
         "ep50/editorial-thesis.md",
         "ep50/public-issuance.json",
         "ep50/public-issuance-finalization.json",
         "ep50/tdcc-large-holder-evidence.json",
+        "ep50/biaotai-scan.json",
+        "ep50/biaotai-scan.md",
+        "ep50/selection-first-pass.json",
+        "ep50/selection-preflight.json",
+        "ep50/selection-finalization.json",
         "ep50/forecast-contracts.json",
         "ep50/frozen-calls.json",
         "ep50/published-calls.json",
@@ -112,16 +118,18 @@
         "ep50/下週族群風向/EP50-下週族群風向-03-籌碼矩陣.png",
         "ep50/下週族群風向/EP50-下週族群風向-04-排行.png",
         "ep50/reviews/claude-selection-evolution-r6-2026-08-29.md",
+        "ep50/reviews/claude-ep50-biaotai-recovery-r2-2026-08-29.md",
+        "ep50/reviews/codex-ep50-biaotai-recovery-r5-2026-08-29.md",
         "ep48/下週族群風向/EP48-下週族群風向.html"
       ],
       "items": {
         "CARD-COPY-04": {
           "status": "pass",
-          "note": "none。四張 current PNG 已逐張看過；封面先給 ABF 重排後只留欣興，卡③④把欣興、南電、景碩、聯亞分成正式候選、產業錨點、高彈性、替代路徑。週中曾漲 13.4% 與投信僅買 390 張都保留，沒有把沖高回落護航成洗盤。"
+          "note": "none。四張 current PNG 已逐張看過；封面直接回答本週沒有埋伏股，卡③與卡④均列同一批正式六檔，①空、②兩檔已發動、③④四檔只看風險。沒有工整口號、自我表態或把空榜包裝成機會。"
         },
         "CARD-COPY-05": {
           "status": "pass",
-          "note": "none。卡面沒有 scanner、policy、ledger、renderer、receipt、agent、round、QA、hash 或資料管線等製作過程文字；也沒有用查不到、公開資料沒有答案之類自保話術。"
+          "note": "none。卡面沒有 scanner、policy、ledger、renderer、receipt、agent、round、QA、hash、查詢過程或資料不足等自保話術；來源鏈只留在內部 artifact。"
         },
         "CARD-ILLO-02": {
           "status": "n_a",
@@ -129,37 +137,37 @@
         },
         "CARD-PROC-01": {
           "status": "pass",
-          "note": "動手前與重選時實讀 audience-and-tone.md、voice-profile-奎叔.md、card-format-system.md、EP50 audience brief、editorial thesis、formal scan／ledger 缺口、public issuance／finalization、TDCC 四檔兩期、forecast／frozen／published、EP48 同系列 HTML 與 current 四張 PNG。"
+          "note": "動手前與每輪修正均實讀 audience-and-tone.md、voice-profile-奎叔.md、card-format-system.md、EP46／EP48 同系列 HTML 與 PNG、EP50 A3 scan／first-pass／preflight／finalization／policy ledger、forecast／frozen／published、current HTML 與四張 PNG；Claude R1 至 R5 的 blocker 與歸因 mutation 全部逐條回收。"
         },
         "CARD-PROC-02": {
           "status": "pass",
-          "note": "Codex 負責重建雙 lane、名單、renderer、卡面與 1080／240px 復核；Claude R1 攔下事後改門檻與 ledger 缺口，R4 對 current 卡與全鏈 PASS，R5 再攔下 card_signal 自由文字數字缺 gate，R6 以同一 mutation 由綠轉紅確認修復後 PASS。"
+          "note": "Codex 撤回研究角色四象限，恢復 A3 正式六檔並重畫四頁；Claude R1 至 R4 依序攔下 A3→A2 回退、殘留 override 第二權威、檔案存在即跳 gate、缺 md 可刪檔繞過與單集列舉。修正後 Claude R5 從 current bytes 重跑 52／244／40／133 tests、live gates、跨集 mutation 與四張像素指紋，三項皆 10.0/10 APPROVE。"
         },
         "CARD-COVER-02": {
           "status": "pass",
-          "note": "主標：下週誰先表態？\n具體錨點：ABF 三檔重排後，正式預判只留欣興 3037；南電、景碩、聯亞各自是比較角色\n觀眾問題：需求已經發動後，下一棒該看誰，哪些只是用來驗證而不是一起買\n淘汰平淡候選：下週 6 檔、①0／②2／③2／④2，因只報內部分桶、沒有產業因果與可行結論而退稿"
+          "note": "主標：下週誰先表態？\n具體錨點：全市場掃出 6 檔；第一象限 0 檔、第二象限 2 檔、第三與第四象限共 4 檔\n觀眾問題：這週到底有沒有能提前埋伏的標的，哪些已經發動、哪些只該避風險\n淘汰平淡候選：ABF 接棒只留欣興，因它把產業研究比較股冒充固定四象限正式名單而退稿"
         },
         "CARD-AUD-01": {
           "status": "pass",
-          "note": "primary entry state=newcomer。卡①先交付接棒只看欣興；卡②誠實開獎 1 大中／2 中／3 失準／1 平手並揭露錄後改尺；卡③用同窗數字分開正式預測與三種比較尺；卡④再給週中高點反證、四檔角色、2026-09-03(Thu) 需求檢查點與 2026-09-04(Fri) 撤回條件。"
+          "note": "primary entry state=newcomer。卡①兩行白話交付下週 6 檔與沒有埋伏股；卡②完整開獎 1 大中／2 中／3 失準／1 平手，逐列標示對大盤尺或個股報酬尺並揭露錄後改尺；卡③列正式六檔及外資、投信、週報酬與象限；卡④用同一六檔回答②不追、③④避風險，並註明終身戰績含本集錄後改尺。"
         }
       },
       "cards": [
         {
           "rel": "下週族群風向/EP50-下週族群風向.html",
-          "sha256": "a2bc459733b935de8a65ca429500943f2b102176c6051ae419d7db46efe2ce21"
+          "sha256": "fae0f9a2d7482bec785c481f0905d7d3ee7dbd3b1cdb9c0254ad010c19f8aaeb"
         }
       ],
       "audience": {
-        "brief_sha256": "23c81b3bc0fee7756706b1fe542ce2847e80a51e8508c4aecff9864140585f63",
+        "brief_sha256": "b510c6328dcde451416e09c01c1ecc7326ec5ce44660fa6f4043fc79af014e4c",
         "audience_version": "1.6",
         "primary_entry_state": "newcomer",
         "scope": "下週族群風向",
         "audience_binding": "override",
-        "named_subject": "EP48 七檔正式開獎，以及 ABF 主線中的欣興、南電、景碩與聯亞四種研究角色。",
-        "current_conflict": "南電與景碩已反映需求與彈性，欣興收盤只漲 2.3% 卻曾在週中上漲 13.4%；接棒機會與沖高回落風險同時存在。",
-        "stock_or_financial_payoff": "正式預判只留欣興；南電驗需求、景碩驗彈性、聯亞驗替代路徑，三檔都明標比較尺且不進命中率。",
-        "next_public_checkpoint": "2026-09-03(Thu) 清晨先驗 Broadcom 的需求前提；2026-09-04(Fri) 收盤同時驗欣興能否跑贏大盤，以及 ABF 是否跑贏伺服器組裝與 TAIEX。",
+        "named_subject": "EP48 七檔完整開獎，以及 EP50 正式六檔：精材、玉晶光、大中、沛亨、穎崴與信驊。",
+        "current_conflict": "本週正式掃描沒有任何第一象限埋伏股；精材、玉晶光已經發動，另外四檔落在資金流出或法人分歧的風險格。",
+        "stock_or_financial_payoff": "讀者一眼知道這週沒有可埋伏標的：第二象限不追，第三、第四象限只拿來避風險；卡③與卡④使用完全相同的六檔正式名單。",
+        "next_public_checkpoint": "2026-09-04(Fri) 收盤逐檔回看這六檔相對所屬市場的價格反應；正式名單與四象限歸屬不因結果回頭改寫。",
         "canonical_refs": [
           {
             "rel": "audience-and-tone.md",
@@ -171,7 +179,7 @@
           },
           {
             "rel": "card-format-system.md",
-            "sha256": "10da38876033cc8b0cf87edb27619709e5aaceca41a440ad3fca340155ef3289"
+            "sha256": "5260f45df672db14741387b61ad53f18ce305d7883c6a5a033331fa53a27c793"
           }
         ]
       }
@@ -234,7 +242,7 @@
         }
       ],
       "audience": {
-        "brief_sha256": "23c81b3bc0fee7756706b1fe542ce2847e80a51e8508c4aecff9864140585f63",
+        "brief_sha256": "b510c6328dcde451416e09c01c1ecc7326ec5ce44660fa6f4043fc79af014e4c",
         "audience_version": "1.6",
         "primary_entry_state": "newcomer",
         "scope": "每週台股大小事",
@@ -254,7 +262,7 @@
           },
           {
             "rel": "card-format-system.md",
-            "sha256": "10da38876033cc8b0cf87edb27619709e5aaceca41a440ad3fca340155ef3289"
+            "sha256": "5260f45df672db14741387b61ad53f18ce305d7883c6a5a033331fa53a27c793"
           }
         ]
       }

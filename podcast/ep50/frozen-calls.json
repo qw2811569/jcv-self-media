@@ -1,134 +1,571 @@
 {
   "episode": "EP50",
-  "issued": "2026-08-29",
-  "status": "FROZEN — 尚未對外發布。thesis-led public issuance 正式個股 call 共 1 檔；formal scanner 與比較標的都不灌進計分母體。",
-  "note": "公開預測＝欣興 1 檔；卡③與卡④另顯示南電、景碩、聯亞三個比較角色，但不算推薦。名單與順序由 public-issuance-finalization exact binding，renderer 不得再篩選。",
+  "issued": "2026-08-28",
+  "status": "FROZEN — 尚未對外發布。A3 formal scanner finalized roster 為① 0／② 2／③ 2／④ 2，公開母體共 6 檔。",
+  "note": "卡④唯一計分母體：①②③④依序 0／2／2／2 檔，共 6 檔。卡③與卡④顯示同一批 6 檔；卡③只呈現籌碼證據且全部 data-scored=false。Q1 空榜不補股，逐檔未另設 invalidation，開獎回到 profile threshold。",
   "roster_source": {
-    "path": "ep50/public-issuance.json",
-    "sha256": "eb412353c2d02607e75aea4ee9bc217cc81a4de0bdf280455afa0ebf931fd3ee",
-    "finalization_path": "ep50/public-issuance-finalization.json",
-    "finalization_sha256": "cc7cfb1a4c9c9e7e6264c6147a23081ce10d6b6d279a3adb42cd9806e8b6429f",
-    "exact_projection_order": [
-      {
-        "kind": "ambush",
-        "id": "EP50-3037"
+    "path": "ep50/biaotai-scan.json",
+    "sha256": "29db988c7d87b39fdbfe941234c75761308cd56bbcee3962e80457cbe5626574",
+    "mapping": {
+      "main_ranking": "q1",
+      "expressed_ranking": "q2",
+      "flow_out_ranking": "q3",
+      "divergence_ranking": "q4"
+    },
+    "q2_entry_policy": {
+      "policy_version": "q2-entry-r1-2026-08-14",
+      "entry_class_source": "latest_prior_published_episode_public_q2_seats",
+      "new": {
+        "rule_id": "q2_new_raw_weekly_return_gt_20",
+        "raw_return_operator": ">",
+        "raw_return_threshold_pct": 20,
+        "replaces_foreign_and_trust_each_500_lots": true
       },
-      {
-        "kind": "comparison",
-        "id": "8046"
+      "continuation": {
+        "rule_id": "q2_continuation_foreign_and_trust_each_at_least_500_lots",
+        "foreign_min_lots": 500,
+        "trust_min_lots": 500
       },
-      {
-        "kind": "comparison",
-        "id": "3189"
-      },
-      {
-        "kind": "comparison",
-        "id": "3081"
+      "shared_gates": [
+        "weekly_dual_buy",
+        "q_at_least_0_02",
+        "recent2_both_positive",
+        "common_pass",
+        "regime_price_gate"
+      ],
+      "adoption": {
+        "owner_override_episode": 46,
+        "prospective_review_starts_after_episode": 46,
+        "prospective_review_episode_type": "fri_even_episode",
+        "owner_override_counts_toward_prospective_review": false
       }
-    ],
-    "formal_model_source": {
-      "path": "ep50/biaotai-scan.json",
-      "sha256": "5bded0e6044ea4a2a26af1984420e82a511e98da3d556b0181e12bc659b9169e",
-      "contributes_to_public_model_alpha": false
+    },
+    "q2_entry_baseline": {
+      "source_episode": "EP44",
+      "source_selection_week_end": "2026-08-07",
+      "source_selection_week_end_label": "2026-08-07(Fri)",
+      "source_published_calls_path": "podcast/ep44/published-calls.json",
+      "source_published_calls_sha256": "354395eaedc58ca3d48972f4a66260f261686ea261e31a51de3d6eaaa67a75c2",
+      "source_scan_path": "podcast/ep44/biaotai-scan.json",
+      "source_scan_sha256": "ea4eaccd398f817e28c376e7cdf3864d0d3433fb50cdd39e1a20b8c90dc16fe9",
+      "source_published_at": "2026-08-14 05:31:31",
+      "public_q2_stock_ids": [
+        "3017",
+        "3081"
+      ]
+    },
+    "q2_entry_review_eligible": true,
+    "selection_policy": {
+      "schema_version": 1,
+      "policy_version": "a3-sector-first-r1-2026-08-23",
+      "rule_version": "v5.2-a3-sector-first-r1-2026-08-23",
+      "status": "prospective_candidate",
+      "supersedes_for_q1_selection_only": "a2-provisional-r1-2026-08-15",
+      "known_limitations": {
+        "curated_groups_total": 12,
+        "curated_groups_structurally_unconfirmable_under_min_3_peers": 6,
+        "structural_reason": "group_size_below_4_before_candidate_and_benchmark_exclusions",
+        "expected_confirmation_basis": "mostly_official_industry_fallback",
+        "interpretation": "prospective_structure_not_superiority_evidence"
+      },
+      "public_capacity": {
+        "q1": 2,
+        "q2": 2,
+        "q3": 2,
+        "q4": 2
+      },
+      "q1_price_stage": {
+        "rule": "abs(event_aware_return_pct) <= 3.0",
+        "lower_bound_pct": -3,
+        "upper_bound_pct": 3,
+        "corporate_action_present_basis": "adjusted_return_pct",
+        "corporate_action_absent_basis": "raw_return_pct",
+        "unverified_action_status": "UNKNOWN"
+      },
+      "q1_daily_accumulation": {
+        "contract_version": "q1-daily-one-side-buy-v1",
+        "selection_gate": true,
+        "scope": "q1_only",
+        "rule": "foreign_lots > 0 or trust_lots > 0 on every actual trading day",
+        "weekly_dual_buy_prerequisite": "inherited_from_a2_q1_eligibility",
+        "trading_day_basis": "scanner_verified_actual_trading_days",
+        "zero_lots": "not_positive_for_that_side; the other side must be > 0",
+        "daily_buy_cap_lots": null,
+        "quantity_interpretation": "continuity_only; small-buy size is not mechanically defined"
+      },
+      "q1_ranking": [
+        "weak_share_ratio_desc",
+        "q_weaker_side_over_adv_desc",
+        "weak_ntd_desc",
+        "persistence_desc",
+        "stock_id_asc"
+      ],
+      "q1_sector_confirmation": {
+        "contract_version": "q1-sector-confirmation-v1",
+        "mode": "leave_candidate_out_peer_price_confirmation_before_a2_rank",
+        "universe_source": "full_frozen_evidence",
+        "taxonomy": {
+          "path": "data/sector-taxonomy.json",
+          "version": "2026-07-29",
+          "sha256": "f4297b2bbf852290aa6f580b262b9b5ae82d729ceadd2bd40129cfae2b274a43",
+          "membership_precedence": [
+            "curated_topic_taxonomy",
+            "official_industry_fallback",
+            "catch_all"
+          ],
+          "official_industry_id_prefix": "industry:",
+          "catch_all_fail_closed": {
+            "group_ids": [
+              "其他",
+              "未分類",
+              "industry:20",
+              "industry:31",
+              "industry:19"
+            ],
+            "group_labels": [
+              "其他",
+              "未分類",
+              "其他電子",
+              "綜合"
+            ]
+          },
+          "curated_group_structure": {
+            "stock_membership_cardinality": "zero_or_one",
+            "stock_id_pattern": "^[1-9][0-9]{3}$",
+            "empty_groups": "fail_closed",
+            "duplicate_stock_ids_within_group": "fail_closed",
+            "duplicate_stock_ids_across_groups": "fail_closed",
+            "official_industry_prefix_reserved": true,
+            "catch_all_id_or_label": "fail_closed",
+            "benchmark_partition_stage": "after_taxonomy_membership"
+          }
+        },
+        "peer_universe": {
+          "ordinary_share_source": "scanner_evidence_already_filtered_to_ordinary",
+          "common_base_gates": [
+            "liquidity_at_least_50m",
+            "close_at_least_5",
+            "corporate_action_verified"
+          ],
+          "benchmark_partition": {
+            "match_fields": [
+              "identity",
+              "name"
+            ],
+            "candidate_market_benchmarks": {
+              "上市": {
+                "identity": "twse_fmtqik",
+                "name": "加權價指數 FMTQIK"
+              },
+              "上櫃": {
+                "identity": "tpex_trading_index",
+                "name": "櫃買價指數 tradingIndex"
+              }
+            },
+            "mixed_benchmark_group_behavior": "partition_per_candidate_not_group_abort"
+          }
+        },
+        "peer_confirmation": {
+          "candidate_exclusion_key": "stock_id",
+          "candidate_exclusion_scope": "all_q1_latent_candidates_in_same_group",
+          "excluded_co_candidate_field": "excluded_co_candidate_stock_ids",
+          "eligible_peers_min": 3,
+          "metric_source": "excess_pct_points",
+          "fixed_point": {
+            "scale_micro_pp_per_pp": 1000000,
+            "evidence_field": "excess_micro_pp",
+            "quantization": "round_half_away_from_zero",
+            "negative_zero": "normalize_to_zero",
+            "peer_median_field": "peer_median_micro_pp_x2",
+            "median_including_candidate_field": "median_including_candidate_micro_pp_x2",
+            "lco_delta_field": "lco_delta_micro_pp_x2",
+            "lco_delta_definition": "peer_median_minus_median_including_candidate"
+          },
+          "aggregation": "median",
+          "even_count_rule": "sum_two_middle_in_micro_pp_x2",
+          "operator": ">",
+          "threshold_micro_pp_x2": 0
+        },
+        "institutional_sync": {
+          "selection_gate": false,
+          "mode": "disclosure_only",
+          "fields": [
+            "weekly_dual_buy",
+            "recent2_both_positive"
+          ]
+        },
+        "selection_effect": {
+          "q1_candidate_intersection_required": true,
+          "post_intersection_ranking": "q1_ranking",
+          "public_seats_min": 0,
+          "public_seats_max": 2,
+          "padding": "forbidden",
+          "same_sector_multiple_seats": true
+        }
+      },
+      "q1_shadow": {
+        "policy_version": "a2-provisional-r1-2026-08-15",
+        "mode": "stock_first_without_sector_confirmation",
+        "ranking": [
+          "weak_share_ratio_desc",
+          "q_weaker_side_over_adv_desc",
+          "weak_ntd_desc",
+          "persistence_desc",
+          "stock_id_asc"
+        ]
+      },
+      "q3_semantics": {
+        "machine_key": "foreign_trust_dual_sell_price_not_materially_lagging_market",
+        "public_label": "③ 外資投信雙賣＋股價還撐著",
+        "source_definition": "外資與投信週賣超、近2日仍同向賣超，且相對對應市場基準報酬差絕對值不超過5個百分點",
+        "max_abs_excess_pct_points": 5
+      },
+      "selected_prefix_preflight": {
+        "contract_version": "selected-prefix-preflight-v1",
+        "statuses": [
+          "PASS",
+          "HARD_BLOCK",
+          "UNKNOWN"
+        ],
+        "unknown_policy": "fail_closed",
+        "as_of": "selection_week_end",
+        "end_date_exclusive": "selection_week_end_plus_1_day",
+        "requires_source_hashes": true,
+        "tail_policy": "not_evaluated_after_capacity_filled"
+      },
+      "adoption": {
+        "owner_override_episode": 48,
+        "owner_override_stage": "pre_publication",
+        "owner_override_counts_toward_validation": false,
+        "paired_outcome_n_at_adoption": 0,
+        "superiority_claim": false
+      }
+    },
+    "quadrant_semantics": {
+      "q3": {
+        "machine_key": "foreign_trust_dual_sell_price_not_materially_lagging_market",
+        "public_label": "③ 外資投信雙賣＋股價還撐著",
+        "source_definition": "外資與投信週賣超、近2日仍同向賣超，且相對對應市場基準報酬差絕對值不超過5個百分點",
+        "max_abs_excess_pct_points": 5
+      }
     }
   },
   "preflight_evidence": {
     "contract_version": "selected-prefix-preflight-v1",
     "embedded_external_exact_match": true,
     "external_path": "ep50/selection-preflight.json",
-    "external_sha256": "2163d54206fc6badc6a7a1926604625e1bab898f43a41c496262db3b8de4ab73",
+    "external_sha256": "fe75efab76bc4884af517b30a1f81251bf1e29bbc9a642fe5fb68daa1939c40b",
     "first_pass_path": "ep50/selection-first-pass.json",
-    "first_pass_sha256": "ca32195e56e4f1d8b242e15b51ac80006a6a26e6450b457ac0ec83e3b7ff8d89",
+    "first_pass_sha256": "95307223ce73a6d5ac13950dbd253cb0cdaf5829b80725e76c00ba2237b3e9d1",
     "episode_contract_snapshot_sha256": "0a56d9fdd0c30fc6bb6c002e8e2f76de46ed4e91920070d89f0d5738233b981a",
     "episode_contract_lifecycle": "unchanged_exact_current",
     "finalization_path": "ep50/selection-finalization.json",
-    "finalization_sha256": "2ac0dc9c4cec2b67566aa00c0bde16b28c3511bfbf4a07e57e7714a26c265202",
+    "finalization_sha256": "1cc56d912e37c9baea10f5000b08b4b18f0e99f2793d3e9e28ada1b0606858a5",
     "evaluated_on": "2026-08-28",
     "end_date_exclusive": "2026-08-29",
-    "included_result": "PASS — formal scanner 四格獨立凍結；public issuance 另由 thesis gate 定稿 1 筆正式 call",
+    "included_result": "PASS — A3 scanner 四格 selected prefix 全部決議；Q1 空榜不補股，卡④共 6 檔",
     "exclusion_result": "無；未通過者不得進入 finalized ranking，空格不補位"
   },
   "excluded_by_preflight": [],
-  "public_comparisons": [
-    {
-      "stock_id": "8046",
-      "name": "南電",
-      "public_role": "產業錨點",
-      "scored": false,
-      "is_recommendation": false
-    },
-    {
-      "stock_id": "3189",
-      "name": "景碩",
-      "public_role": "高彈性",
-      "scored": false,
-      "is_recommendation": false
-    },
-    {
-      "stock_id": "3081",
-      "name": "聯亞",
-      "public_role": "替代路徑",
-      "scored": false,
-      "is_recommendation": false
-    }
-  ],
   "price_anchor_date": "2026-08-28",
   "reveal_episode": "EP52",
   "groups": [
-    "欣興"
+    "精材",
+    "玉晶光",
+    "大中",
+    "沛亨",
+    "穎崴",
+    "信驊"
   ],
   "calls": [
     {
-      "call_id": "EP50-3037",
-      "group": "欣興",
+      "call_id": "EP50-3374",
+      "group": "精材",
       "unit": "stock",
       "named_constituents": [
-        "3037 欣興"
+        "3374 精材"
       ],
-      "direction": "ABF 接棒候選：欣興在觀察窗應跑贏加權報酬指數。",
+      "direction": "② 法人買＋價已動：週報酬 +25.94%，觀察窗若跑贏加權報酬指數，勸退語判失準。",
       "window": {
         "start": "2026-08-31",
         "end": "2026-09-04"
       },
-      "contract_profile": "thesis-led.stock-outperform@1",
-      "source_status": "未觸發",
-      "source_status_code": "not_triggered",
-      "issuance_qualifiers": [
-        "thesis_led_editorial_call",
-        "excluded_from_formal_model_alpha"
-      ],
+      "contract_profile": "quadrants-v2.q2-no-chase@2",
+      "source_status": "新訊號",
+      "source_status_code": "new_signal",
+      "issuance_qualifiers": [],
       "threshold": {
-        "profile_ref": "forecast-contracts.json profile_snapshots[thesis-led.stock-outperform@1]"
+        "profile_ref": "forecast-contracts.json profile_snapshots[quadrants-v2.q2-no-chase@2]"
       },
       "benchmark": "TAIEX 發行量加權股價報酬指數（TWSE MI_INDEX type=IND）",
       "signals": [
         {
           "family": "外資",
-          "stance": "10386.457 張（五日加總）",
-          "source": "biaotai-scan.json evidence.metrics"
+          "stance": "8694.488 張（五日加總）",
+          "source": "biaotai-scan.json expressed_ranking"
         },
         {
           "family": "投信",
-          "stance": "390.247 張（五日加總）",
+          "stance": "3334.8 張（五日加總）",
           "source": "同上"
         },
         {
           "family": "價格",
-          "stance": "1085 → 1110；週高 1230；MA20 1046.5",
+          "stance": "306.5 → 386；週高 386；MA20 319.625",
           "source": "biaotai-scan.json evidence.price"
         },
         {
-          "family": "TDCC大戶",
-          "stance": "77.48% → 77.63%",
-          "source": "tdcc-large-holder-evidence.json；同層四檔同尺"
+          "family": "preflight",
+          "stance": "selected-prefix receipt PASS",
+          "source": "selection-preflight.json ＋ selection-finalization.json"
         },
         {
-          "family": "產業主張",
-          "stance": "AI需求若由GPU延伸到客製ASIC與高速交換器，ABF下週應續強；先驗Broadcom需求前提，再驗ABF能否同時跑贏伺服器組裝與TAIEX。",
-          "source": "editorial-thesis.md＋research.md"
+          "family": "q2_entry_gate",
+          "stance": "new · q2_new_raw_weekly_return_gt_20 · PASS",
+          "source": "biaotai-scan.json evidence.gates.quadrant_1_2"
         }
       ],
-      "invalidation_policy": "Broadcom下修FY27 AI半導體營收或高速網路展望，撤回需求外溢前提。；2026-09-04(Fri)收盤，欣興未跑贏加權報酬指數超過2個百分點，個股預判不算命中。；2026-09-04(Fri)收盤，ABF等權組合未同時跑贏伺服器組裝與TAIEX，撤回族群傳導主張。",
+      "invalidation_policy": "未另列 call-level invalidation；只按 contract_profile 的期末超額報酬 threshold 判定。",
+      "spoken_evidence": "ep50/下週族群風向/EP50-下週族群風向.html#quadrant-ranking"
+    },
+    {
+      "call_id": "EP50-3406",
+      "group": "玉晶光",
+      "unit": "stock",
+      "named_constituents": [
+        "3406 玉晶光"
+      ],
+      "direction": "② 法人買＋價已動：週報酬 +40.64%，觀察窗若跑贏加權報酬指數，勸退語判失準。",
+      "window": {
+        "start": "2026-08-31",
+        "end": "2026-09-04"
+      },
+      "contract_profile": "quadrants-v2.q2-no-chase@2",
+      "source_status": "新訊號",
+      "source_status_code": "new_signal",
+      "issuance_qualifiers": [],
+      "threshold": {
+        "profile_ref": "forecast-contracts.json profile_snapshots[quadrants-v2.q2-no-chase@2]"
+      },
+      "benchmark": "TAIEX 發行量加權股價報酬指數（TWSE MI_INDEX type=IND）",
+      "signals": [
+        {
+          "family": "外資",
+          "stance": "2663.343 張（五日加總）",
+          "source": "biaotai-scan.json expressed_ranking"
+        },
+        {
+          "family": "投信",
+          "stance": "1442 張（五日加總）",
+          "source": "同上"
+        },
+        {
+          "family": "價格",
+          "stance": "652 → 917；週高 917；MA20 634.95",
+          "source": "biaotai-scan.json evidence.price"
+        },
+        {
+          "family": "preflight",
+          "stance": "selected-prefix receipt PASS",
+          "source": "selection-preflight.json ＋ selection-finalization.json"
+        },
+        {
+          "family": "q2_entry_gate",
+          "stance": "new · q2_new_raw_weekly_return_gt_20 · PASS",
+          "source": "biaotai-scan.json evidence.gates.quadrant_1_2"
+        }
+      ],
+      "invalidation_policy": "未另列 call-level invalidation；只按 contract_profile 的期末超額報酬 threshold 判定。",
+      "spoken_evidence": "ep50/下週族群風向/EP50-下週族群風向.html#quadrant-ranking"
+    },
+    {
+      "call_id": "EP50-6435",
+      "group": "大中",
+      "unit": "stock",
+      "named_constituents": [
+        "6435 大中"
+      ],
+      "direction": "③ 外資投信雙賣＋股價還撐著：週報酬 +3.59%，流出要避；期末超額低於 −2 個百分點算中。",
+      "window": {
+        "start": "2026-08-31",
+        "end": "2026-09-04"
+      },
+      "contract_profile": "quadrants-v2.q3-flow-out@1",
+      "source_status": "流出要避",
+      "source_status_code": "flow_out_avoid",
+      "issuance_qualifiers": [],
+      "threshold": {
+        "profile_ref": "forecast-contracts.json profile_snapshots[quadrants-v2.q3-flow-out@1]"
+      },
+      "benchmark": "TAIEX 發行量加權股價報酬指數（TWSE MI_INDEX type=IND）",
+      "signals": [
+        {
+          "family": "外資",
+          "stance": "-223.974 張（五日加總）",
+          "source": "biaotai-scan.json flow_out_ranking"
+        },
+        {
+          "family": "投信",
+          "stance": "-307 張（五日加總）",
+          "source": "同上"
+        },
+        {
+          "family": "價格",
+          "stance": "251 → 260；週高 281.5；MA20 257.8",
+          "source": "biaotai-scan.json evidence.price"
+        },
+        {
+          "family": "preflight",
+          "stance": "selected-prefix receipt PASS",
+          "source": "selection-preflight.json ＋ selection-finalization.json"
+        },
+        {
+          "family": "q3_source_definition",
+          "stance": "外資與投信週賣超、近2日仍同向賣超，且相對對應市場基準報酬差絕對值不超過5個百分點",
+          "source": "biaotai-scan.json quadrant_semantics.q3"
+        }
+      ],
+      "invalidation_policy": "未另列 call-level invalidation；只按 contract_profile 的期末超額報酬 threshold 判定。",
+      "spoken_evidence": "ep50/下週族群風向/EP50-下週族群風向.html#quadrant-ranking"
+    },
+    {
+      "call_id": "EP50-6291",
+      "group": "沛亨",
+      "unit": "stock",
+      "named_constituents": [
+        "6291 沛亨"
+      ],
+      "direction": "③ 外資投信雙賣＋股價還撐著：週報酬 +3.09%，流出要避；期末超額低於 −2 個百分點算中。",
+      "window": {
+        "start": "2026-08-31",
+        "end": "2026-09-04"
+      },
+      "contract_profile": "quadrants-v2.q3-flow-out@1",
+      "source_status": "流出要避",
+      "source_status_code": "flow_out_avoid",
+      "issuance_qualifiers": [],
+      "threshold": {
+        "profile_ref": "forecast-contracts.json profile_snapshots[quadrants-v2.q3-flow-out@1]"
+      },
+      "benchmark": "TAIEX 發行量加權股價報酬指數（TWSE MI_INDEX type=IND）",
+      "signals": [
+        {
+          "family": "外資",
+          "stance": "-340.715 張（五日加總）",
+          "source": "biaotai-scan.json flow_out_ranking"
+        },
+        {
+          "family": "投信",
+          "stance": "-80 張（五日加總）",
+          "source": "同上"
+        },
+        {
+          "family": "價格",
+          "stance": "388.5 → 400.5；週高 437；MA20 381.875",
+          "source": "biaotai-scan.json evidence.price"
+        },
+        {
+          "family": "preflight",
+          "stance": "selected-prefix receipt PASS",
+          "source": "selection-preflight.json ＋ selection-finalization.json"
+        },
+        {
+          "family": "q3_source_definition",
+          "stance": "外資與投信週賣超、近2日仍同向賣超，且相對對應市場基準報酬差絕對值不超過5個百分點",
+          "source": "biaotai-scan.json quadrant_semantics.q3"
+        }
+      ],
+      "invalidation_policy": "未另列 call-level invalidation；只按 contract_profile 的期末超額報酬 threshold 判定。",
+      "spoken_evidence": "ep50/下週族群風向/EP50-下週族群風向.html#quadrant-ranking"
+    },
+    {
+      "call_id": "EP50-6515",
+      "group": "穎崴",
+      "unit": "stock",
+      "named_constituents": [
+        "6515 穎崴"
+      ],
+      "direction": "④ 外資投信對做／背離：週報酬 −2.34%，「看戲別當佈局」採 @3 入場誘因尺；還原總報酬低於 5% 算中、5% 至 10% 算平手、超過 10% 算失準。",
+      "window": {
+        "start": "2026-08-31",
+        "end": "2026-09-04"
+      },
+      "contract_profile": "quadrants-v2.q4-divergence-avoid@3",
+      "source_status": "看戲別當佈局",
+      "source_status_code": "divergence_watch_only",
+      "issuance_qualifiers": [],
+      "threshold": {
+        "profile_ref": "forecast-contracts.json profile_snapshots[quadrants-v2.q4-divergence-avoid@3]"
+      },
+      "benchmark": "TAIEX 發行量加權股價報酬指數（TWSE MI_INDEX type=IND）",
+      "signals": [
+        {
+          "family": "外資",
+          "stance": "280.227 張（五日加總）",
+          "source": "biaotai-scan.json divergence_ranking"
+        },
+        {
+          "family": "投信",
+          "stance": "-216.105 張（五日加總）",
+          "source": "同上"
+        },
+        {
+          "family": "價格",
+          "stance": "6400 → 6250；週高 6550；MA20 6525.75",
+          "source": "biaotai-scan.json evidence.price"
+        },
+        {
+          "family": "preflight",
+          "stance": "selected-prefix receipt PASS",
+          "source": "selection-preflight.json ＋ selection-finalization.json"
+        }
+      ],
+      "invalidation_policy": "未另列 call-level invalidation；只按 contract_profile 的個股還原總報酬 threshold 判定。",
+      "spoken_evidence": "ep50/下週族群風向/EP50-下週族群風向.html#quadrant-ranking"
+    },
+    {
+      "call_id": "EP50-5274",
+      "group": "信驊",
+      "unit": "stock",
+      "named_constituents": [
+        "5274 信驊"
+      ],
+      "direction": "④ 外資投信對做／背離：週報酬 +1.82%，「看戲別當佈局」採 @3 入場誘因尺；還原總報酬低於 5% 算中、5% 至 10% 算平手、超過 10% 算失準。",
+      "window": {
+        "start": "2026-08-31",
+        "end": "2026-09-04"
+      },
+      "contract_profile": "quadrants-v2.q4-divergence-avoid@3",
+      "source_status": "看戲別當佈局",
+      "source_status_code": "divergence_watch_only",
+      "issuance_qualifiers": [],
+      "threshold": {
+        "profile_ref": "forecast-contracts.json profile_snapshots[quadrants-v2.q4-divergence-avoid@3]"
+      },
+      "benchmark": "TAIEX 發行量加權股價報酬指數（TWSE MI_INDEX type=IND）",
+      "signals": [
+        {
+          "family": "外資",
+          "stance": "203.29 張（五日加總）",
+          "source": "biaotai-scan.json divergence_ranking"
+        },
+        {
+          "family": "投信",
+          "stance": "-185.3 張（五日加總）",
+          "source": "同上"
+        },
+        {
+          "family": "價格",
+          "stance": "15350 → 15630；週高 16125；MA20 16213.25",
+          "source": "biaotai-scan.json evidence.price"
+        },
+        {
+          "family": "preflight",
+          "stance": "selected-prefix receipt PASS",
+          "source": "selection-preflight.json ＋ selection-finalization.json"
+        }
+      ],
+      "invalidation_policy": "未另列 call-level invalidation；只按 contract_profile 的個股還原總報酬 threshold 判定。",
       "spoken_evidence": "ep50/下週族群風向/EP50-下週族群風向.html#quadrant-ranking"
     }
   ]

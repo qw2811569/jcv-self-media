@@ -272,28 +272,35 @@ if (contract.window && pop.window) {
   }
 }
 
-// ── thesis-led public issuance（optional-if-present，兩檔成對）────────────
-// 舊集沒有這條 lane，不能因新 gate 全部補歷史檔；但只要 issuance/finalization
-// 任一出現，就代表本集啟用編輯選股，兩檔必須成對且通過同一支 reusable validator。
-// card-data 已產生時一併 exact bind，防止 renderer 在 finalization 後增刪或換序。
+// ── thesis-led public issuance（由 current card／snapshot 明確宣告）──────
+// 研究檔可以與 formal 四象限卡共存；不能只因目錄存在 public-issuance.json
+// 就把正式榜單切到另一條 lane。真正的 thesis-led 卡必須由 card-data projection
+// 或 published snapshot policy 明確宣告，然後兩份 issuance artifact 成對閉合。
 const episodeDir = path.join(podcastDir, epArg)
 const publicIssuancePath = path.join(episodeDir, 'public-issuance.json')
 const publicFinalizationPath = path.join(episodeDir, 'public-issuance-finalization.json')
 const publicCardDataPath = path.join(episodeDir, '下週族群風向', 'card-data.json')
 const hasPublicIssuance = fs.existsSync(publicIssuancePath)
 const hasPublicFinalization = fs.existsSync(publicFinalizationPath)
-if (hasPublicIssuance !== hasPublicFinalization) {
+let publicCardData
+try {
+  publicCardData = fs.existsSync(publicCardDataPath)
+    ? JSON.parse(fs.readFileSync(publicCardDataPath, 'utf8'))
+    : undefined
+} catch (error) {
+  errors.push(`下週族群風向 card-data 無法讀取/解析：${error.message}`)
+}
+const declaresPublicIssuance = Object.hasOwn(publicCardData ?? {}, 'public_issuance_projection')
+  || pop.forecast_role_policy === 'thesis-led-public-issuance-v1'
+if (declaresPublicIssuance && hasPublicIssuance !== hasPublicFinalization) {
   errors.push(
     'thesis-led public issuance 必須成對：public-issuance.json 與 '
     + 'public-issuance-finalization.json 不得只存在其中一份',
   )
-} else if (hasPublicIssuance) {
+} else if (declaresPublicIssuance && hasPublicIssuance) {
   try {
     const publicIssuance = JSON.parse(fs.readFileSync(publicIssuancePath, 'utf8'))
     const publicFinalization = JSON.parse(fs.readFileSync(publicFinalizationPath, 'utf8'))
-    const publicCardData = fs.existsSync(publicCardDataPath)
-      ? JSON.parse(fs.readFileSync(publicCardDataPath, 'utf8'))
-      : undefined
     const publicResult = validatePublicIssuance({
       episodeDir,
       issuance: publicIssuance,
@@ -330,6 +337,8 @@ if (hasPublicIssuance !== hasPublicFinalization) {
   } catch (error) {
     errors.push(`public issuance artifact 無法讀取/解析：${error.message}`)
   }
+} else if (declaresPublicIssuance) {
+  errors.push('thesis-led card／snapshot 缺 public-issuance.json 與 public-issuance-finalization.json')
 }
 
 if (errors.length) {

@@ -6,8 +6,8 @@
   "selection_slot_date": "2026-08-28",
   "market_as_of_date": "2026-08-28",
   "price_start": "2026-08-21",
-  "scan_sha256": "5bded0e6044ea4a2a26af1984420e82a511e98da3d556b0181e12bc659b9169e",
-  "receipt_sha256": "2163d54206fc6badc6a7a1926604625e1bab898f43a41c496262db3b8de4ab73",
-  "first_pass_sha256": "ca32195e56e4f1d8b242e15b51ac80006a6a26e6450b457ac0ec83e3b7ff8d89",
-  "completed_at": "2026-08-29T02:12:11.596Z"
+  "scan_sha256": "29db988c7d87b39fdbfe941234c75761308cd56bbcee3962e80457cbe5626574",
+  "receipt_sha256": "fe75efab76bc4884af517b30a1f81251bf1e29bbc9a642fe5fb68daa1939c40b",
+  "first_pass_sha256": "95307223ce73a6d5ac13950dbd253cb0cdaf5829b80725e76c00ba2237b3e9d1",
+  "completed_at": "2026-08-28T15:58:18.184Z"
 }

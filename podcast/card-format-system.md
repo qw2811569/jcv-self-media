@@ -131,16 +131,6 @@
 
 **榜單來源 v2（2026-07-21 用戶拍板 · 機制純化）**：觀察排行與矩陣的入選名單一律取 `tools/scan_biaotai.py` 輸出的 `biaotai-scan.json`（規則以腳本 docstring 為準：純訊號入榜、埋伏/已發動雙格、新·續N≤3·衰退標籤、退場四條、同產業席次上限 2）。卡面標籤 pill 直接用 json 的 status 欄；**已點名股標開獎連結**（如「EP36 點名·本週 +38%」）放已發動格，不混入埋伏主榜。手動覆寫需 rundown 書面理由。
 
-**未發布榜單的雙 lane 更正（2026-08-29 · EP50 起）**：上段 v2 仍是 `formal_scanner` lane 的規則，但不再把程式輸出當成唯一可公開觀點。主持人已明確要求程式負責廣泛收集，研究團隊再做產業因果、同業比較與可被推翻的預判；因此新增 `thesis_led_editorial` lane，並以 `public-issuance.json` → `public-issuance-finalization.json` → `card-data.json` 為唯一公開名單鏈。兩條 lane 不得混寫：
-
-- `formal_scanner` 要公開，scan、policy version、scanner code hash、selection finalization 與 policy ledger 必須同一輪閉合；任何 provenance 缺口都只能當 evidence，不能在卡面冒充模型選股，也不計 formal-model alpha。
-- `thesis_led_editorial` 可從全市場 evidence 研究，但正式 call 只能 0–2 檔；0 檔合法，不為填版補股。每筆必填 why-now、why-this、catalyst、invalidation、counter-evidence，並凍結完整 peer set、同窗 TDCC、research／scan／TDCC hashes 與未來評估窗。正式 call 必須明寫 `formal_model_eligible=false` 與 `contributes_to_formal_model_alpha=false`。
-- 同層股可放 `comparison`，但必須 `scored=false`、`is_recommendation=false`。比較股只負責驗需求、彈性或替代路徑，不得因為出現在卡③④就偷進公開命中率。
-- renderer 只能照 finalized `card_projection` 原樣投影，禁止增刪、換序或臨時選股；publication freeze 必須逐值比對 exact call IDs。selection、finalization、renderer、freeze 四層任一不同即 BLOCK。
-- 2×2 等高四格、頁序、色彩與版面 geometry 仍照本節 LOCK；但 `thesis_led_editorial` 卡④的四格可改呈「正式候選／產業錨點／高彈性／替代路徑」等研究角色，不再冒充法人買賣四象限。此時只有帶 `q-stock` 的正式候選計分，`q-peer` 一律不計分；卡③是同窗比較頁，不再宣稱由全市場 scanner 直接選出。
-
-這項更正只約束尚未發布的 current／future artifact；歷史已發布卡與其 append-only 開獎母體不回頭改寫。
-
 **卡④四象限排版 LOCK（2026-07-25 用戶裁定 · 不准動）**：2×2 等高四格結構、格內元素順序（quad-label → h3 → rule → q-stock／q-empty）、字級與間距一律**維持現狀**。**空格就讓它空**——不加大數字、不加虛線框、不垂直置中、不改不等高讓別格吃空間、不改 2-1-2 非對稱。理由：四格等大才讀得出「這是分類矩陣不是排行榜」，動了就跟「下週看哪一格，不是哪一檔」的母題矛盾；而且空格的視覺尷尬本身就是誠實的一部分，修飾它等於在替「本週沒訊號」化妝。（R18 Qwen 提的 Gloock「0」方案雖有道理，用戶裁定不採。）
 
 **頁序固定＝封面 → 上週開獎 → 籌碼矩陣 → 觀察排行**（proof-before-promise：IG 第 2 張是留存決定點，先對答案再開新預測是本系列 vs 喊盤帳號的護城河）。

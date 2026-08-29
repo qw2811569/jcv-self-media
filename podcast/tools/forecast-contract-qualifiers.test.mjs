@@ -321,6 +321,14 @@ test('發卡端 baseline：合法契約通過', (t) => {
   assert.equal(result.status, 0, result.stderr || result.stdout)
 })
 
+test('formal 契約不因同集殘留成對 public-issuance 研究檔而改 lane', (t) => {
+  const fixture = issuanceFixture(t)
+  fs.writeFileSync(path.join(fixture.podcastDir, 'ep99/public-issuance.json'), '{"research_only":true}\n')
+  fs.writeFileSync(path.join(fixture.podcastDir, 'ep99/public-issuance-finalization.json'), '{"research_only":true}\n')
+  const result = run(fixture.podcastDir, 'check-forecast-contracts.mjs', ['ep99'])
+  assert.equal(result.status, 0, result.stderr || result.stdout)
+})
+
 test('forecast gate：public issuance optional-if-present，card-data 必須 exact bind', (t) => {
   const fixture = issuanceFixture(t)
   const { cardDataPath } = attachPublicIssuance(fixture)
@@ -364,6 +372,11 @@ test('forecast gate：契約綁到舊 issuance hash 即 BLOCK', (t) => {
 
 test('forecast gate：public issuance/finalization 只出現一份即 BLOCK', (t) => {
   const fixture = issuanceFixture(t)
+  const cardDataPath = path.join(fixture.podcastDir, 'ep99/下週族群風向/card-data.json')
+  fs.writeFileSync(cardDataPath, `${JSON.stringify({
+    episode: 'EP99',
+    public_issuance_projection: [],
+  }, null, 2)}\n`)
   fs.writeFileSync(path.join(fixture.podcastDir, 'ep99/public-issuance.json'), '{}\n')
   const blocked = run(fixture.podcastDir, 'check-forecast-contracts.mjs', ['ep99'])
   assert.notEqual(blocked.status, 0, blocked.stdout)

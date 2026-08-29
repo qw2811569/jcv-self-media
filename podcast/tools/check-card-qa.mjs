@@ -198,6 +198,71 @@ const scopeForHtml = (html) => {
   }
 }
 
+// 「下週族群表態」不是任意內容都能套用的四頁 skin。EP48 起的固定語法是：
+// 卡③列出完整 formal roster 與四象限歸屬，卡④再把同一批股票放進固定的
+// 法人買賣 × 價格四象限。研究用 comparison 另開 evidence 卡，不能塞進四格。
+const FRIDAY_QUADRANT_LABELS = [
+  '① 法人買＋價沒動',
+  '② 法人買＋價已噴',
+  '③ 外資投信雙賣＋股價貼近大盤',
+  '④ 外資投信對做／背離',
+]
+const FRIDAY_Q1_RULE = '每個交易日至少一方買超 · 全週外資投信都買 · 週漲跌在 ±3% 內 · 產業確認'
+const normalizeInlineText = (value) => String(value ?? '').replace(/\s+/gu, ' ').trim()
+const stockCodesFromFrozenCalls = (frozen) => {
+  const codes = []
+  for (const [index, call] of (frozen?.calls ?? []).entries()) {
+    const constituents = Array.isArray(call?.named_constituents) ? call.named_constituents : []
+    const constituentCodes = constituents
+      .map((value) => String(value).match(/^(\d{4,6}[A-Z]?)\b/u)?.[1] ?? null)
+      .filter(Boolean)
+    const directCode = String(call?.code ?? '').match(/^(\d{4,6}[A-Z]?)$/u)?.[1] ?? null
+    const callIdCode = String(call?.call_id ?? '').match(/-(\d{4,6}[A-Z]?)$/u)?.[1] ?? null
+    const resolved = constituentCodes.length ? constituentCodes : [directCode ?? callIdCode].filter(Boolean)
+    if (resolved.length !== 1) {
+      throw new Error(`frozen-calls.calls[${index}] 必須解析成一檔正式個股，實際 ${resolved.join(',') || '(none)'}`)
+    }
+    codes.push(resolved[0])
+  }
+  return codes
+}
+const duplicateValues = (values) => [...new Set(values.filter((value, index) => values.indexOf(value) !== index))]
+const exactArray = (left, right) => JSON.stringify(left) === JSON.stringify(right)
+const evaluateFridayCarouselContract = ({ structure, frozenCodes }) => {
+  const errors = []
+  const { matrixCodes, quadrantStockCodes, quadrantPeerCount, quadrantLabels, quadrantCounts, q1Rule, coverText } = structure
+  for (const [label, values] of [['卡③', matrixCodes], ['卡④ q-stock', quadrantStockCodes], ['frozen formal calls', frozenCodes]]) {
+    const duplicates = duplicateValues(values)
+    if (duplicates.length) errors.push(`固定系列 ${label} 有重複代號：${duplicates.join(',')}`)
+  }
+  if (!exactArray(matrixCodes, quadrantStockCodes)) {
+    errors.push(`固定系列卡③ codes 必須 exact 等於卡④ q-stock codes：卡③=${matrixCodes.join(',') || '(empty)'}；卡④=${quadrantStockCodes.join(',') || '(empty)'}`)
+  }
+  if (!exactArray(quadrantStockCodes, frozenCodes)) {
+    errors.push(`固定系列卡④ q-stock codes 必須 exact 等於 frozen formal calls：卡④=${quadrantStockCodes.join(',') || '(empty)'}；frozen=${frozenCodes.join(',') || '(empty)'}`)
+  }
+  if (quadrantPeerCount !== 0) {
+    errors.push(`固定系列卡④ q-peer 必須為 0，實際 ${quadrantPeerCount}；comparison 不得填四象限`)
+  }
+  if (!exactArray(quadrantLabels, FRIDAY_QUADRANT_LABELS)) {
+    errors.push(`固定系列四象限標籤漂移：實際=${quadrantLabels.join('｜') || '(empty)'}；預期=${FRIDAY_QUADRANT_LABELS.join('｜')}`)
+  }
+  if (q1Rule !== FRIDAY_Q1_RULE) {
+    errors.push(`固定系列第一象限規則漂移：實際=${q1Rule || '(empty)'}；預期=${FRIDAY_Q1_RULE}`)
+  }
+  if (quadrantCounts.length !== 4) {
+    errors.push(`固定系列卡④必須有四格，實際 ${quadrantCounts.length}`)
+  }
+  const quadrantTotal = quadrantCounts.reduce((sum, value) => sum + value, 0)
+  const coverTotalMatch = normalizeInlineText(coverText).match(/下週\s*(\d+)\s*檔/u)
+  if (!coverTotalMatch) {
+    errors.push('固定系列封面必須明寫「下週 N 檔」，不得只列題材或 comparison')
+  } else if (Number(coverTotalMatch[1]) !== quadrantTotal) {
+    errors.push(`固定系列封面檔數 ${coverTotalMatch[1]} 與四格 q-stock 總數 ${quadrantTotal} 不一致`)
+  }
+  return errors
+}
+
 console.log(`=== 卡面視覺 QA（${epArg.toUpperCase()}）===\n`)
 const configLabel = !fs.existsSync(cfgPath)
   ? '無該集 config（只跑通用斷言）'
@@ -323,6 +388,34 @@ for (const html of htmls) {
     }
     for (const phrase of fileCfg.required_phrases ?? []) {
       if (!body.includes(phrase)) errors.push(`必含句缺「${phrase}」`)
+    }
+    if (episode >= 48 && scoped.role === 'friday_carousel') {
+      const frozenPath = path.join(epDir, 'frozen-calls.json')
+      try {
+        const frozen = JSON.parse(fs.readFileSync(frozenPath, 'utf8'))
+        const frozenCodes = stockCodesFromFrozenCalls(frozen)
+        const structure = await page.evaluate(() => {
+          const normalize = (value) => String(value ?? '').replace(/\s+/gu, ' ').trim()
+          const matrix = document.querySelector('[data-role="matrix"]')
+          const quadrants = document.querySelector('[data-role="quadrants"]')
+          const articles = [...(quadrants?.querySelectorAll('[data-quadrant]') ?? [])]
+          return {
+            coverText: document.querySelector('[data-role="cover"]')?.innerText ?? '',
+            matrixCodes: [...(matrix?.querySelectorAll('[data-stock-code]') ?? [])]
+              .map((node) => node.getAttribute('data-stock-code')),
+            quadrantStockCodes: [...(quadrants?.querySelectorAll('.q-stock[data-stock-code]') ?? [])]
+              .map((node) => node.getAttribute('data-stock-code')),
+            quadrantPeerCount: quadrants?.querySelectorAll('.q-peer').length ?? 0,
+            quadrantLabels: articles.map((article) => normalize(article.querySelector('.quad-label')?.innerText)),
+            quadrantCounts: articles.map((article) => article.querySelectorAll('.q-stock[data-stock-code]').length),
+            q1Rule: normalize(articles.find((article) => article.getAttribute('data-quadrant') === '1')
+              ?.querySelector('.rule')?.innerText),
+          }
+        })
+        errors.push(...evaluateFridayCarouselContract({ structure, frozenCodes }))
+      } catch (error) {
+        errors.push(`固定系列 formal roster gate 跑不起來：${error.message}`)
+      }
     }
     if (fileCfg.trading_day_title) {
       const source = typeof fileCfg.trading_day_title === 'string'

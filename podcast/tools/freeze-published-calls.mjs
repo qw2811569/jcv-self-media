@@ -86,27 +86,38 @@ const cardDir = picked.dir
 const htmlFile = picked.file
 const html = fs.readFileSync(path.join(cardDir, htmlFile), 'utf8')
 
-// EP50 起的 thesis-led lane 有一條單一權威鏈：
-// public-issuance -> finalization -> card-data -> HTML。renderer 只能投影，不能再選一次股。
-// 只要 issuance/finalization 任一存在，就禁止用預設 quadrants-v2 偽裝成舊 lane。
+// thesis-led lane 必須由 current card-data 明確宣告 public_issuance_projection；
+// 不能只因 episode 目錄裡留有研究用 public-issuance.json，就把 formal 四象限卡
+// 誤判成 editorial lane。CLI 明寫 thesis-led 時也必須走完整權威鏈。
 const publicIssuancePath = path.join(epDir, 'public-issuance.json')
 const publicFinalizationPath = path.join(epDir, 'public-issuance-finalization.json')
 const hasPublicIssuance = fs.existsSync(publicIssuancePath)
 const hasPublicFinalization = fs.existsSync(publicFinalizationPath)
+const publicCardDataPath = path.join(cardDir, 'card-data.json')
+let cardDeclaresEditorialLane = false
+if (fs.existsSync(publicCardDataPath)) {
+  try {
+    const candidateCardData = JSON.parse(fs.readFileSync(publicCardDataPath, 'utf8'))
+    cardDeclaresEditorialLane = Object.hasOwn(candidateCardData ?? {}, 'public_issuance_projection')
+  } catch (error) {
+    console.error(`BLOCK: card-data.json 無法解析：${error.message}`)
+    process.exit(1)
+  }
+}
+const usePublicIssuance = cardDeclaresEditorialLane || policyArg === THESIS_LED_POLICY
 let publicIssuanceContext = null
 
-if (hasPublicIssuance !== hasPublicFinalization) {
+if (usePublicIssuance && hasPublicIssuance !== hasPublicFinalization) {
   console.error('BLOCK: public-issuance.json 與 public-issuance-finalization.json 必須成對，不得只有一份')
   process.exit(1)
 }
 
-if (hasPublicIssuance) {
+if (usePublicIssuance && hasPublicIssuance) {
   if (!policyOption.explicit || policyArg !== THESIS_LED_POLICY) {
     console.error(`BLOCK: 本集已啟用 public issuance，凍結時必須明寫 --policy ${THESIS_LED_POLICY}`)
     process.exit(1)
   }
 
-  const publicCardDataPath = path.join(cardDir, 'card-data.json')
   if (!fs.existsSync(publicCardDataPath)) {
     console.error('BLOCK: thesis-led public issuance 缺 card-data.json，無法驗證 finalization 是否被 renderer 原樣投影')
     process.exit(1)
@@ -153,8 +164,8 @@ if (hasPublicIssuance) {
     console.error(`BLOCK: thesis-led public issuance artifact 無法讀取／解析：${error.message}`)
     process.exit(1)
   }
-} else if (policyArg === THESIS_LED_POLICY) {
-  console.error(`BLOCK: --policy ${THESIS_LED_POLICY} 需要 public-issuance.json 與 finalization，不得只靠 CLI 文字冒充`)
+} else if (usePublicIssuance) {
+  console.error(`BLOCK: thesis-led card／policy 需要 public-issuance.json 與 finalization，不得只靠 projection 或 CLI 文字冒充`)
   process.exit(1)
 }
 

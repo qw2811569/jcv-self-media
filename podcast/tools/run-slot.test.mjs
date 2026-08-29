@@ -235,6 +235,22 @@ function makeFakeFridayPodcast(t) {
   return fixture
 }
 
+function installLiveStrategyFreezeFixture(podcastDir) {
+  const sourcePodcastDir = path.resolve(import.meta.dirname, '..')
+  const policyDir = path.join(podcastDir, 'data')
+  const freezeDir = path.join(policyDir, 'strategy-evaluation')
+  fs.mkdirSync(freezeDir, { recursive: true })
+  for (const relative of [
+    'data/biaotai-selection-policy-a2-r1-2026-08-15.json',
+    'data/biaotai-selection-policy-a3-sector-first-r1-2026-08-23.json',
+    'data/strategy-evaluation/q1-live-strategy-freeze.json',
+  ]) {
+    const destination = path.join(podcastDir, relative)
+    fs.mkdirSync(path.dirname(destination), { recursive: true })
+    fs.copyFileSync(path.join(sourcePodcastDir, relative), destination)
+  }
+}
+
 const quietStream = { write() {} }
 const A2_SELECTION_POLICY =
   'data/biaotai-selection-policy-a2-r1-2026-08-15.json'
@@ -450,7 +466,7 @@ test('A2/A3 selection policy 以同一 canonical repo-relative path 傳給 first
   }
 })
 
-test('省略 biaotai selection policy 時不加 flag，維持 scanner A2 預設', () => {
+test('buildCommands 不自行猜 live policy；Friday runner 必須先解析 governance freeze', () => {
   const commands = buildCommands('scan-biaotai', {
     episodeArg: 'ep48',
     week: '2026-08-17',
@@ -1081,6 +1097,106 @@ test('CLI --biaotai-selection-policy 在 Friday dry-run 的兩輪 scanner 都傳
   for (const line of scannerLines) {
     assert.match(line, new RegExp(`--selection-policy ${A3_SELECTION_POLICY}`))
   }
+})
+
+test('EP50+ Friday runner 不帶旗標時仍從 live strategy freeze 顯式傳 A3', (t) => {
+  const { podcastDir } = makeFakeFridayPodcast(t)
+  installLiveStrategyFreezeFixture(podcastDir)
+  const child = spawnSync(
+    process.execPath,
+    [
+      path.join(import.meta.dirname, 'run-slot.mjs'),
+      '--episode', 'ep50',
+      '--podcast-dir', podcastDir,
+      '--lane', 'release',
+      '--week', '2026-08-24',
+      '--baseline', '2026-08-21',
+      '--end', '2026-08-28',
+      '--dry-run',
+    ],
+    { encoding: 'utf8' },
+  )
+
+  assert.equal(child.status, 0, child.stderr)
+  const scannerLines = child.stdout.split('\n')
+    .filter((line) => line.includes('tools/scan_biaotai.py'))
+  assert.equal(scannerLines.length, 2)
+  for (const line of scannerLines) {
+    assert.match(line, new RegExp(`--selection-policy ${A3_SELECTION_POLICY}`))
+  }
+})
+
+test('mutation：EP50+ frozen live policy bytes 漂移時 runner 在 spawn 前 fail-closed', (t) => {
+  const { podcastDir } = makeFakeFridayPodcast(t)
+  installLiveStrategyFreezeFixture(podcastDir)
+  fs.appendFileSync(path.join(podcastDir, A3_SELECTION_POLICY), '\n')
+  const child = spawnSync(
+    process.execPath,
+    [
+      path.join(import.meta.dirname, 'run-slot.mjs'),
+      '--episode', 'ep50',
+      '--podcast-dir', podcastDir,
+      '--lane', 'release',
+      '--week', '2026-08-24',
+      '--baseline', '2026-08-21',
+      '--end', '2026-08-28',
+      '--dry-run',
+    ],
+    { encoding: 'utf8' },
+  )
+
+  assert.equal(child.status, 2, `${child.stdout}${child.stderr}`)
+  assert.match(child.stderr, /live_policy path\/version\/sha256 與 frozen bytes 不一致/)
+  assert.doesNotMatch(child.stdout, /tools\/scan_biaotai\.py/)
+})
+
+test('EP50+ 顯式 A2 也不得覆蓋 frozen live A3', (t) => {
+  const { podcastDir } = makeFakeFridayPodcast(t)
+  installLiveStrategyFreezeFixture(podcastDir)
+  const child = spawnSync(
+    process.execPath,
+    [
+      path.join(import.meta.dirname, 'run-slot.mjs'),
+      '--episode', 'ep50',
+      '--podcast-dir', podcastDir,
+      '--lane', 'release',
+      '--week', '2026-08-24',
+      '--baseline', '2026-08-21',
+      '--end', '2026-08-28',
+      '--biaotai-selection-policy', A2_SELECTION_POLICY,
+      '--dry-run',
+    ],
+    { encoding: 'utf8' },
+  )
+
+  assert.equal(child.status, 2, `${child.stdout}${child.stderr}`)
+  assert.match(child.stderr, /必須等於 frozen live_policy/)
+  assert.doesNotMatch(child.stdout, /tools\/scan_biaotai\.py/)
+})
+
+test('EP50+ freeze 缺失只擋 Friday release，不倒灌 recording lane', (t) => {
+  const { podcastDir } = makeFakeFridayPodcast(t)
+  const base = [
+    path.join(import.meta.dirname, 'run-slot.mjs'),
+    '--episode', 'ep50',
+    '--podcast-dir', podcastDir,
+    '--week', '2026-08-24',
+    '--baseline', '2026-08-21',
+    '--end', '2026-08-28',
+    '--dry-run',
+  ]
+  const release = spawnSync(process.execPath, [...base, '--lane', 'release'], {
+    encoding: 'utf8',
+  })
+  assert.equal(release.status, 2, `${release.stdout}${release.stderr}`)
+  assert.match(release.stderr, /缺 data\/strategy-evaluation\/q1-live-strategy-freeze\.json/)
+  assert.doesNotMatch(release.stdout, /tools\/scan_biaotai\.py/)
+
+  const recording = spawnSync(process.execPath, [...base, '--lane', 'recording'], {
+    encoding: 'utf8',
+  })
+  assert.equal(recording.status, 0, recording.stderr)
+  assert.doesNotMatch(recording.stdout, /tools\/scan_biaotai\.py/)
 })
 
 // EPISODE-PLAYBOOK §8.7 是 existence-only 的反例：ep41 的兩份試跑 canonical

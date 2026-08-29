@@ -18,6 +18,10 @@ import {
   selectionFinalizationGeneration,
   selectionExperimentRegistrationDisposition,
 } from './lib/strategy-evaluation-loop.mjs'
+import {
+  validateFreezeConfig,
+  validatePolicyPins,
+} from './lib/strategy-governance.mjs'
 import { parseEpisodeArg } from './lib/slot-params.mjs'
 import { runSlot } from './lib/slot-runner.mjs'
 
@@ -67,6 +71,9 @@ function draftOrCanonical(episodeDir, kind, episode) {
 }
 
 const BIAOTAI_FINALIZATION_FILE = 'selection-finalization.json'
+const BIAOTAI_LIVE_STRATEGY_FREEZE =
+  'data/strategy-evaluation/q1-live-strategy-freeze.json'
+const BIAOTAI_LIVE_STRATEGY_EFFECTIVE_EPISODE = 50
 const ALLOWED_BIAOTAI_SELECTION_POLICY_BASENAMES = new Set([
   'biaotai-selection-policy-a2-r1-2026-08-15.json',
   'biaotai-selection-policy-a3-sector-first-r1-2026-08-23.json',
@@ -104,6 +111,72 @@ function canonicalBiaotaiSelectionPolicy(podcastDir, declared) {
     throw new Error('--biaotai-selection-policy symlink target basename 與 allowlist 宣告不一致')
   }
   return declared
+}
+
+function readJsonFile(file, label) {
+  try {
+    return JSON.parse(fs.readFileSync(file, 'utf8'))
+  } catch (error) {
+    throw new Error(`${label} 無法讀取：${error.message}`)
+  }
+}
+
+function actualBiaotaiPolicyPin(podcastDir, declared, label) {
+  const relative = canonicalBiaotaiSelectionPolicy(podcastDir, declared)
+  const file = path.join(podcastDir, relative)
+  const policy = readJsonFile(file, label)
+  return {
+    path: relative,
+    version: policy?.policy_version,
+    sha256: sha256File(file),
+  }
+}
+
+function resolveBiaotaiSelectionPolicy({
+  podcastDir,
+  declared,
+  episode,
+  slotType,
+  lane,
+  status,
+}) {
+  const explicit = canonicalBiaotaiSelectionPolicy(podcastDir, declared)
+  const runsFridayRelease = !status
+    && slotType === 'fri'
+    && (lane === 'release' || lane === 'all')
+  if (!runsFridayRelease || episode < BIAOTAI_LIVE_STRATEGY_EFFECTIVE_EPISODE) {
+    return explicit
+  }
+
+  const freezePath = path.join(podcastDir, BIAOTAI_LIVE_STRATEGY_FREEZE)
+  if (!fs.existsSync(freezePath)) {
+    throw new Error(
+      `EP${BIAOTAI_LIVE_STRATEGY_EFFECTIVE_EPISODE}+ Friday release 缺 ` +
+        `${BIAOTAI_LIVE_STRATEGY_FREEZE}；不得退回 scanner 預設 policy`,
+    )
+  }
+  const freeze = readJsonFile(freezePath, 'biaotai live strategy freeze')
+  validateFreezeConfig(freeze)
+  const effectiveEpisode = parseEpisodeArg(freeze.effective_episode)
+  if (effectiveEpisode !== BIAOTAI_LIVE_STRATEGY_EFFECTIVE_EPISODE) {
+    throw new Error(
+      `biaotai live strategy freeze effective_episode 必須維持 ` +
+        `ep${BIAOTAI_LIVE_STRATEGY_EFFECTIVE_EPISODE}，目前=${freeze.effective_episode}`,
+    )
+  }
+  const livePolicy = canonicalBiaotaiSelectionPolicy(podcastDir, freeze.live_policy.path)
+  const shadowPolicy = canonicalBiaotaiSelectionPolicy(podcastDir, freeze.shadow_policy.path)
+  validatePolicyPins(freeze, {
+    live_policy: actualBiaotaiPolicyPin(podcastDir, livePolicy, 'frozen live policy'),
+    shadow_policy: actualBiaotaiPolicyPin(podcastDir, shadowPolicy, 'frozen shadow policy'),
+  })
+  if (explicit && explicit !== livePolicy) {
+    throw new Error(
+      `EP${BIAOTAI_LIVE_STRATEGY_EFFECTIVE_EPISODE}+ Friday release ` +
+        `--biaotai-selection-policy 必須等於 frozen live_policy ${livePolicy}`,
+    )
+  }
+  return livePolicy
 }
 
 function restoreExactFileSnapshot(file, raw) {
@@ -591,16 +664,21 @@ const ARTIFACT_ID_BY_STEP = {
 export function runSlotShell(options) {
   const startedAt = new Date().toISOString()
   const podcastDir = path.resolve(options?.podcastDir ?? path.join(import.meta.dirname, '..'))
-  const biaotaiSelectionPolicy = canonicalBiaotaiSelectionPolicy(
-    podcastDir,
-    options?.biaotaiSelectionPolicy,
-  )
   const stdout = options?.stdout ?? process.stdout
   const stderr = options?.stderr ?? process.stderr
   const registerIssuances = options?.registerIssuances ?? registerCanonicalIssuances
   const contract = loadEpisodeContract({ podcastDir, episodeArg: options?.episodeArg })
   const manifestPlan = buildManifest(contract)
   const { episode, episodeArg, slotType } = contract
+  const lane = options?.lane ?? 'all'
+  const biaotaiSelectionPolicy = resolveBiaotaiSelectionPolicy({
+    podcastDir,
+    declared: options?.biaotaiSelectionPolicy,
+    episode,
+    slotType,
+    lane,
+    status: options?.status,
+  })
   const episodeDir = path.join(podcastDir, episodeArg)
   const manifestPath = path.join(episodeDir, 'deliverables.json')
   if (episode >= 50 && fs.existsSync(manifestPath)) {
@@ -612,7 +690,6 @@ export function runSlotShell(options) {
     }
     assertManifestMatchesContract(manifest, contract)
   }
-  const lane = options?.lane ?? 'all'
   if (options?.assertSlot && options.assertSlot !== slotType) {
     throw new Error(
       `${episodeArg} registry slot=${slotType}，但 --assert-slot=${options.assertSlot}；` +
@@ -845,6 +922,7 @@ const USAGE = [
   '      [--podcast-dir <path>]',
   '',
   '集型只由 episode-registry.json → episode-types.json 決定；--assert-slot 不參與決策。',
+  'EP50+ Friday release 未帶 selection policy 時，必從 q1-live-strategy-freeze 解析並驗 hash。',
 ].join('\n')
 
 function cliOptions(argv) {
