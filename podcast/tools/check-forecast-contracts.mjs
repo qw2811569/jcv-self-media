@@ -17,6 +17,7 @@ import path from 'node:path'
 import { parseCmp, atomProblems, invalidationAuthorityProblems } from './lib/threshold-grammar.mjs'
 import { evaluationOrderProblems } from './lib/evaluation-plan.mjs'
 import { q4ReturnBandProblems, Q4_RETURN_BAND_DIRECTION } from './lib/q4-return-band.mjs'
+import { sha256File, validatePublicIssuance } from './lib/biaotai-public-issuance.mjs'
 
 const epArg = process.argv[2]
 if (!epArg) {
@@ -268,6 +269,66 @@ if (contract.window && pop.window) {
     if (contract.window[k] !== pop.window[k]) {
       errors.push(`window.${k} 不一致：契約=${contract.window[k]}、published=${pop.window[k]}`)
     }
+  }
+}
+
+// ── thesis-led public issuance（optional-if-present，兩檔成對）────────────
+// 舊集沒有這條 lane，不能因新 gate 全部補歷史檔；但只要 issuance/finalization
+// 任一出現，就代表本集啟用編輯選股，兩檔必須成對且通過同一支 reusable validator。
+// card-data 已產生時一併 exact bind，防止 renderer 在 finalization 後增刪或換序。
+const episodeDir = path.join(podcastDir, epArg)
+const publicIssuancePath = path.join(episodeDir, 'public-issuance.json')
+const publicFinalizationPath = path.join(episodeDir, 'public-issuance-finalization.json')
+const publicCardDataPath = path.join(episodeDir, '下週族群風向', 'card-data.json')
+const hasPublicIssuance = fs.existsSync(publicIssuancePath)
+const hasPublicFinalization = fs.existsSync(publicFinalizationPath)
+if (hasPublicIssuance !== hasPublicFinalization) {
+  errors.push(
+    'thesis-led public issuance 必須成對：public-issuance.json 與 '
+    + 'public-issuance-finalization.json 不得只存在其中一份',
+  )
+} else if (hasPublicIssuance) {
+  try {
+    const publicIssuance = JSON.parse(fs.readFileSync(publicIssuancePath, 'utf8'))
+    const publicFinalization = JSON.parse(fs.readFileSync(publicFinalizationPath, 'utf8'))
+    const publicCardData = fs.existsSync(publicCardDataPath)
+      ? JSON.parse(fs.readFileSync(publicCardDataPath, 'utf8'))
+      : undefined
+    const publicResult = validatePublicIssuance({
+      episodeDir,
+      issuance: publicIssuance,
+      finalization: publicFinalization,
+      cardData: publicCardData,
+    })
+    for (const problem of publicResult.errors) errors.push(`public issuance: ${problem}`)
+
+    // forecast-contracts 不能自己另創第三種 lane 名稱，也不能指向另一版
+    // issuance。否則 public issuance 雖然通過，開獎契約仍可能悄悄漂到不同權威鏈。
+    const selectionPolicy = contract.selection_policy
+    if (selectionPolicy?.lane !== publicIssuance.policy?.lane) {
+      errors.push(
+        `forecast selection_policy.lane 必須 exact 等於 public issuance lane：`
+        + `契約=${selectionPolicy?.lane ?? '缺失'}、issuance=${publicIssuance.policy?.lane ?? '缺失'}`,
+      )
+    }
+    for (const [field, expectedPath, absolutePath] of [
+      ['public_issuance', `${epArg}/public-issuance.json`, publicIssuancePath],
+      ['public_issuance_finalization', `${epArg}/public-issuance-finalization.json`, publicFinalizationPath],
+    ]) {
+      const ref = selectionPolicy?.[field]
+      if (ref?.path !== expectedPath) {
+        errors.push(`forecast selection_policy.${field}.path 必須是 ${expectedPath}，目前=${ref?.path ?? '缺失'}`)
+      }
+      const currentSha = sha256File(absolutePath)
+      if (ref?.sha256 !== currentSha) {
+        errors.push(
+          `forecast selection_policy.${field}.sha256 漂移：`
+          + `契約=${ref?.sha256 ?? '缺失'}、current=${currentSha}`,
+        )
+      }
+    }
+  } catch (error) {
+    errors.push(`public issuance artifact 無法讀取/解析：${error.message}`)
   }
 }
 

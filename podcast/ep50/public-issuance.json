@@ -1,0 +1,192 @@
+{
+  "episode": "EP50",
+  "status": "finalized",
+  "issued_at": "2026-08-29",
+  "evidence_as_of": "2026-08-28",
+  "window": {
+    "evidence_start": "2026-08-21",
+    "evidence_end": "2026-08-28",
+    "entry_date": "2026-08-28",
+    "evaluation_start": "2026-08-31",
+    "evaluation_end": "2026-09-04",
+    "timezone": "Asia/Taipei"
+  },
+  "policy": {
+    "id": "thesis-led-public-issuance",
+    "version": "v1-2026-08-29",
+    "frozen_at": "2026-08-29",
+    "lane": "thesis_led_editorial",
+    "formal_scanner_role": "evidence_only",
+    "formal_scanner_alpha_included": false,
+    "peer_set": [
+      "3037",
+      "8046",
+      "3189",
+      "3081"
+    ]
+  },
+  "source_hashes": {
+    "research": {
+      "path": "editorial-thesis.md",
+      "sha256": "a95e8e8a6298082bb9b31f8bacbbf6ca24986e03ebb522a94f5fae66c56b2f20"
+    },
+    "scan": {
+      "path": "biaotai-scan.json",
+      "sha256": "5bded0e6044ea4a2a26af1984420e82a511e98da3d556b0181e12bc659b9169e"
+    },
+    "tdcc": {
+      "path": "tdcc-large-holder-evidence.json",
+      "sha256": "b1224d87c0892c93da1420550d3eb71acb8c0d31235b05414ef558bb2745eb16"
+    }
+  },
+  "thesis": {
+    "id": "EP50-ABF-01",
+    "sector": "ABF載板",
+    "claim": "AI需求若由GPU延伸到客製ASIC與高速交換器，ABF下週應續強；先驗Broadcom需求前提，再驗ABF能否同時跑贏伺服器組裝與TAIEX。"
+  },
+  "roles": {
+    "ambush_candidates": [
+      {
+        "call_id": "EP50-3037",
+        "stock_id": "3037",
+        "name": "欣興",
+        "selection_lane": "thesis_led_editorial",
+        "scored": true,
+        "is_recommendation": true,
+        "display_quadrant": 1,
+        "public_role": "接棒候選",
+        "public_status": "正式預測",
+        "card_signal": "外資買超逾萬張 · 大戶 77.48%→77.63%",
+        "model_eligibility": {
+          "formal_model_eligible": false,
+          "contributes_to_formal_model_alpha": false,
+          "exclusion_reason": "A2 弱側法人買超／日均量 0.019163 低於 0.02，舊 500 張尺的投信買超 390.247 張也未過；本筆只屬事前凍結的 thesis-led editorial lane。"
+        },
+        "why_now": "ABF同時承接GPU、客製ASIC與高速交換器的高階載板需求；2026-09-03(Thu)清晨Broadcom財報提供最近的公開驗證點。",
+        "why_this": "同層四檔裡，南電與景碩收盤已分別上漲9.25%與10.85%，聯亞也上漲13.18%；欣興收盤只漲2.30%，但外資五日買超逾一萬張、TDCC大戶比未下降，接棒的不對稱性較高。",
+        "catalyst": [
+          {
+            "date": "2026-09-03",
+            "event": "台北時間清晨Broadcom FY26 Q3財報與展望，先驗AI半導體與高速網路需求前提。"
+          },
+          {
+            "date": "2026-09-04",
+            "event": "收盤比較ABF等權組合、伺服器組裝等權組合與TAIEX。"
+          }
+        ],
+        "invalidation": [
+          "Broadcom下修FY27 AI半導體營收或高速網路展望，撤回需求外溢前提。",
+          "2026-09-04(Fri)收盤，欣興未跑贏加權報酬指數超過2個百分點，個股預判不算命中。",
+          "2026-09-04(Fri)收盤，ABF等權組合未同時跑贏伺服器組裝與TAIEX，撤回族群傳導主張。"
+        ],
+        "counter_evidence": [
+          "週中高點1,230元，相對1,085元起點一度上漲13.36%，不能寫成整週完全沒發動。",
+          "投信五日只淨買390.247張，且2026-08-28(Fri)轉賣，不能寫法人持續買。",
+          "欣興沒有通過current formal scanner eligibility；本筆不計入formal-model alpha。"
+        ],
+        "evidence": {
+          "start_close": 1085,
+          "end_close": 1110,
+          "week_high": 1230,
+          "weekly_return_pct": 2.304147,
+          "week_high_return_pct": 13.364055299539167,
+          "high_to_close_pullback_pct": -9.756097560975608,
+          "foreign_lots": 10386.457,
+          "trust_lots": 390.247,
+          "tdcc_start_pct": 77.48,
+          "tdcc_end_pct": 77.63,
+          "card_signal_number_fields": [
+            "tdcc_start_pct",
+            "tdcc_end_pct"
+          ]
+        }
+      }
+    ],
+    "comparisons": [
+      {
+        "stock_id": "8046",
+        "name": "南電",
+        "scored": false,
+        "is_recommendation": false,
+        "display_quadrant": 2,
+        "public_role": "產業錨點",
+        "public_status": "比較尺",
+        "card_signal": "1.6T交換器載板已量產 · 本週 +9.3%",
+        "role": "以量產與本業獲利驗證ABF需求，但收盤漲幅已高於欣興，不列埋伏。",
+        "evidence": {
+          "weekly_return_pct": 9.251101,
+          "week_high_return_pct": 15.41850220264318,
+          "foreign_lots": -4180.335,
+          "trust_lots": 2056.745,
+          "tdcc_start_pct": 85.37,
+          "tdcc_end_pct": 85.37,
+          "card_signal_number_fields": [
+            "weekly_return_pct"
+          ]
+        }
+      },
+      {
+        "stock_id": "3189",
+        "name": "景碩",
+        "scored": false,
+        "is_recommendation": false,
+        "display_quadrant": 3,
+        "public_role": "高彈性",
+        "public_status": "比較尺",
+        "card_signal": "高資本支出換彈性 · 本週 +10.9%",
+        "role": "需求兌現時產能彈性最大，但折舊與執行風險也最高，只作上行彈性比較。",
+        "evidence": {
+          "weekly_return_pct": 10.850801,
+          "week_high_return_pct": 18.372379778051794,
+          "foreign_lots": -1265.738,
+          "trust_lots": 2278,
+          "tdcc_start_pct": 73.44,
+          "tdcc_end_pct": 73.93,
+          "card_signal_number_fields": [
+            "weekly_return_pct"
+          ]
+        }
+      },
+      {
+        "stock_id": "3081",
+        "name": "聯亞",
+        "scored": false,
+        "is_recommendation": false,
+        "display_quadrant": 4,
+        "public_role": "替代路徑",
+        "public_status": "比較尺",
+        "card_signal": "光通訊上游替代路徑 · 本週 +13.2%",
+        "role": "若光通訊上游率先接棒，ABF的下週優先順序就要重做；只作替代路徑比較。",
+        "evidence": {
+          "weekly_return_pct": 13.184932,
+          "week_high_return_pct": 20.205479452054796,
+          "foreign_lots": -230.043,
+          "trust_lots": 1873.647,
+          "tdcc_start_pct": 47.48,
+          "tdcc_end_pct": 47.95,
+          "card_signal_number_fields": [
+            "weekly_return_pct"
+          ]
+        }
+      }
+    ]
+  },
+  "card_projection": [
+    {
+      "kind": "ambush",
+      "id": "EP50-3037"
+    },
+    {
+      "kind": "comparison",
+      "id": "8046"
+    },
+    {
+      "kind": "comparison",
+      "id": "3189"
+    },
+    {
+      "kind": "comparison",
+      "id": "3081"
+    }
+  ]
+}

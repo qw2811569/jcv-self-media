@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
 import { invalidationPayloadSha256 } from './lib/threshold-grammar.mjs'
+import { sha256File } from './lib/biaotai-public-issuance.mjs'
 import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
@@ -17,7 +18,13 @@ function makeFixture() {
   fs.mkdirSync(path.join(podcastDir, 'ep99/下週族群風向'), { recursive: true })
   // 門檻／原子文法的唯一定義，check-forecast-contracts 匯入它——少了它整支跑不起來
   fs.mkdirSync(path.join(podcastDir, 'tools/lib'), { recursive: true })
-  for (const libFile of ['threshold-grammar.mjs', 'strict-number.mjs', 'evaluation-plan.mjs']) {
+  for (const libFile of [
+    'threshold-grammar.mjs',
+    'strict-number.mjs',
+    'evaluation-plan.mjs',
+    'q4-return-band.mjs',
+    'biaotai-public-issuance.mjs',
+  ]) {
     fs.copyFileSync(path.join(toolsDir, 'lib', libFile), path.join(podcastDir, 'tools/lib', libFile))
   }
   for (const script of ['freeze-published-calls.mjs', 'check-forecast-contracts.mjs']) {
@@ -204,10 +211,163 @@ function issuanceFixture(t, { threshold, invalidation } = {}) {
   return fixture
 }
 
+function attachPublicIssuance(fixture) {
+  const episodeDir = path.join(fixture.podcastDir, 'ep99')
+  const cardDir = path.join(episodeDir, '下週族群風向')
+  fs.writeFileSync(path.join(episodeDir, 'editorial-thesis.md'), '# fixture thesis\n')
+  fs.writeFileSync(path.join(episodeDir, 'biaotai-scan.json'), `${JSON.stringify({ evidence: [] })}\n`)
+  fs.writeFileSync(path.join(episodeDir, 'tdcc-large-holder-evidence.json'), `${JSON.stringify({
+    episode: 'EP99',
+    stocks: [{
+      stock_id: '2347',
+      observations: [
+        { date: '2026-08-07', computed_large_holder_pct: 50 },
+        { date: '2026-08-14', computed_large_holder_pct: 51 },
+      ],
+    }],
+  }, null, 2)}\n`)
+  const source = (rel) => ({ path: rel, sha256: sha256File(path.join(episodeDir, rel)) })
+  const projection = [{ kind: 'comparison', id: '2347' }]
+  const issuance = {
+    episode: 'EP99',
+    status: 'finalized',
+    issued_at: '2026-08-14',
+    evidence_as_of: '2026-08-14',
+    window: {
+      evidence_start: '2026-08-07',
+      evidence_end: '2026-08-14',
+      entry_date: '2026-08-14',
+      evaluation_start: '2026-08-17',
+      evaluation_end: '2026-08-21',
+      timezone: 'Asia/Taipei',
+    },
+    policy: {
+      id: 'thesis-led-public-issuance',
+      version: 'v1',
+      frozen_at: '2026-08-14',
+      peer_set: ['2347'],
+      lane: 'thesis_led_editorial',
+      formal_scanner_role: 'evidence_only',
+      formal_scanner_alpha_included: false,
+    },
+    source_hashes: {
+      research: source('editorial-thesis.md'),
+      scan: source('biaotai-scan.json'),
+      tdcc: source('tdcc-large-holder-evidence.json'),
+    },
+    thesis: { id: 'ep99-fixture', sector: 'fixture', claim: '驗證 optional integration' },
+    roles: {
+      ambush_candidates: [],
+      comparisons: [{
+        stock_id: '2347',
+        name: '聯強',
+        scored: false,
+        is_recommendation: false,
+        public_role: 'formal_scanner_comparison',
+        public_status: '只作比較',
+        card_signal: '不計分、不推薦',
+        display_quadrant: 2,
+        evidence: {
+          weekly_return_pct: 0.4,
+          week_high_return_pct: 2.1,
+          tdcc_start_pct: 50,
+          tdcc_end_pct: 51,
+          card_signal_number_fields: [],
+        },
+      }],
+    },
+    card_projection: projection,
+  }
+  const issuancePath = path.join(episodeDir, 'public-issuance.json')
+  fs.writeFileSync(issuancePath, `${JSON.stringify(issuance, null, 2)}\n`)
+  const finalization = {
+    episode: 'EP99',
+    issuance_sha256: sha256File(issuancePath),
+    source_hashes: issuance.source_hashes,
+    exact_call_ids: [],
+    exact_comparison_stock_ids: ['2347'],
+    exact_projection_order: projection,
+  }
+  fs.writeFileSync(
+    path.join(episodeDir, 'public-issuance-finalization.json'),
+    `${JSON.stringify(finalization, null, 2)}\n`,
+  )
+  const contractPath = path.join(episodeDir, 'forecast-contracts.json')
+  const contract = JSON.parse(fs.readFileSync(contractPath, 'utf8'))
+  contract.selection_policy = {
+    lane: 'thesis_led_editorial',
+    public_issuance: {
+      path: 'ep99/public-issuance.json',
+      sha256: sha256File(issuancePath),
+    },
+    public_issuance_finalization: {
+      path: 'ep99/public-issuance-finalization.json',
+      sha256: sha256File(path.join(episodeDir, 'public-issuance-finalization.json')),
+    },
+  }
+  fs.writeFileSync(contractPath, `${JSON.stringify(contract, null, 2)}\n`)
+  const cardDataPath = path.join(cardDir, 'card-data.json')
+  fs.writeFileSync(cardDataPath, `${JSON.stringify({
+    episode: 'EP99',
+    public_issuance_sha256: finalization.issuance_sha256,
+    public_issuance_projection: projection,
+  }, null, 2)}\n`)
+  return { cardDataPath }
+}
+
 test('發卡端 baseline：合法契約通過', (t) => {
   const fixture = issuanceFixture(t)
   const result = run(fixture.podcastDir, 'check-forecast-contracts.mjs', ['ep99'])
   assert.equal(result.status, 0, result.stderr || result.stdout)
+})
+
+test('forecast gate：public issuance optional-if-present，card-data 必須 exact bind', (t) => {
+  const fixture = issuanceFixture(t)
+  const { cardDataPath } = attachPublicIssuance(fixture)
+
+  const accepted = run(fixture.podcastDir, 'check-forecast-contracts.mjs', ['ep99'])
+  assert.equal(accepted.status, 0, accepted.stderr || accepted.stdout)
+
+  const cardData = JSON.parse(fs.readFileSync(cardDataPath, 'utf8'))
+  cardData.public_issuance_projection = []
+  fs.writeFileSync(cardDataPath, `${JSON.stringify(cardData, null, 2)}\n`)
+  const blocked = run(fixture.podcastDir, 'check-forecast-contracts.mjs', ['ep99'])
+  assert.notEqual(blocked.status, 0, blocked.stdout)
+  assert.match(blocked.stderr, /public issuance: renderer\/card-data projection 有增刪或換序/)
+})
+
+test('forecast gate：契約 lane 與 issuance lane 不一致即 BLOCK', (t) => {
+  const fixture = issuanceFixture(t)
+  attachPublicIssuance(fixture)
+  const contractPath = path.join(fixture.podcastDir, 'ep99/forecast-contracts.json')
+  const contract = JSON.parse(fs.readFileSync(contractPath, 'utf8'))
+  contract.selection_policy.lane = 'thesis_led_public_issuance'
+  fs.writeFileSync(contractPath, `${JSON.stringify(contract, null, 2)}\n`)
+
+  const blocked = run(fixture.podcastDir, 'check-forecast-contracts.mjs', ['ep99'])
+  assert.notEqual(blocked.status, 0, blocked.stdout)
+  assert.match(blocked.stderr, /selection_policy\.lane 必須 exact 等於 public issuance lane/)
+})
+
+test('forecast gate：契約綁到舊 issuance hash 即 BLOCK', (t) => {
+  const fixture = issuanceFixture(t)
+  attachPublicIssuance(fixture)
+  const contractPath = path.join(fixture.podcastDir, 'ep99/forecast-contracts.json')
+  const contract = JSON.parse(fs.readFileSync(contractPath, 'utf8'))
+  contract.selection_policy.public_issuance.sha256 = '0'.repeat(64)
+  fs.writeFileSync(contractPath, `${JSON.stringify(contract, null, 2)}\n`)
+
+  const blocked = run(fixture.podcastDir, 'check-forecast-contracts.mjs', ['ep99'])
+  assert.notEqual(blocked.status, 0, blocked.stdout)
+  assert.match(blocked.stderr, /selection_policy\.public_issuance\.sha256 漂移/)
+})
+
+test('forecast gate：public issuance/finalization 只出現一份即 BLOCK', (t) => {
+  const fixture = issuanceFixture(t)
+  fs.writeFileSync(path.join(fixture.podcastDir, 'ep99/public-issuance.json'), '{}\n')
+  const blocked = run(fixture.podcastDir, 'check-forecast-contracts.mjs', ['ep99'])
+  assert.notEqual(blocked.status, 0, blocked.stdout)
+  assert.match(blocked.stderr, /public-issuance\.json 與 public-issuance-finalization\.json 不得只存在其中一份/)
 })
 
 test('發卡端擋下 runner 解析不了的門檻字串', (t) => {

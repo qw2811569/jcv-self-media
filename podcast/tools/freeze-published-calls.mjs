@@ -4,24 +4,34 @@
 // 為什麼要這支：開獎母體如果每次回頭 grep 可編輯的 HTML，就會每次結果不同（EP40 一晚吵四次的根因）。
 // 出卡當下抽一次、連同 PNG 指紋一起凍結；下一集開獎只讀這份 json，永不再碰 HTML。
 //
-// 用法：node tools/freeze-published-calls.mjs ep40 [--force]
+// 用法：node tools/freeze-published-calls.mjs ep40 [--force] [--policy <policy>]
 // 產出：ep<N>/published-calls.json
 //
 // 母體邊界（§2.2.6 · 2026-07-25 R14 收窄）：
-//   計分母體＝卡④四象限（data-role="quadrants"／"ranking"）點名的個股。
-//   卡③籌碼矩陣＝回顧已發生籌碼，寫進 disclosure[] 不計分。
+//   舊 lane：計分母體＝卡④四象限（data-role="quadrants"／"ranking"）點名的個股。
+//   thesis-led lane：計分母體＝public finalization.exact_call_ids；比較股只進 disclosure[]。
 import fs from 'node:fs'
 import path from 'node:path'
 import crypto from 'node:crypto'
+import { validatePublicIssuance } from './lib/biaotai-public-issuance.mjs'
 
 const epArg = process.argv[2]
 const force = process.argv.includes('--force')
-const policyArg = (() => {
+const policyOption = (() => {
   const i = process.argv.indexOf('--policy')
-  return i !== -1 ? process.argv[i + 1] : 'quadrants-v2'
+  return {
+    explicit: i !== -1,
+    value: i !== -1 ? process.argv[i + 1] : 'quadrants-v2',
+  }
 })()
+const policyArg = policyOption.value
+const THESIS_LED_POLICY = 'thesis-led-public-issuance-v1'
 if (!epArg) {
-  console.error('用法：node tools/freeze-published-calls.mjs ep40 [--force]')
+  console.error('用法：node tools/freeze-published-calls.mjs ep40 [--force] [--policy <policy>]')
+  process.exit(2)
+}
+if (!policyArg || policyArg.startsWith('--')) {
+  console.error('BLOCK: --policy 必須帶明確值')
   process.exit(2)
 }
 const podcastDir = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..')
@@ -75,6 +85,78 @@ if (cardArg) {
 const cardDir = picked.dir
 const htmlFile = picked.file
 const html = fs.readFileSync(path.join(cardDir, htmlFile), 'utf8')
+
+// EP50 起的 thesis-led lane 有一條單一權威鏈：
+// public-issuance -> finalization -> card-data -> HTML。renderer 只能投影，不能再選一次股。
+// 只要 issuance/finalization 任一存在，就禁止用預設 quadrants-v2 偽裝成舊 lane。
+const publicIssuancePath = path.join(epDir, 'public-issuance.json')
+const publicFinalizationPath = path.join(epDir, 'public-issuance-finalization.json')
+const hasPublicIssuance = fs.existsSync(publicIssuancePath)
+const hasPublicFinalization = fs.existsSync(publicFinalizationPath)
+let publicIssuanceContext = null
+
+if (hasPublicIssuance !== hasPublicFinalization) {
+  console.error('BLOCK: public-issuance.json 與 public-issuance-finalization.json 必須成對，不得只有一份')
+  process.exit(1)
+}
+
+if (hasPublicIssuance) {
+  if (!policyOption.explicit || policyArg !== THESIS_LED_POLICY) {
+    console.error(`BLOCK: 本集已啟用 public issuance，凍結時必須明寫 --policy ${THESIS_LED_POLICY}`)
+    process.exit(1)
+  }
+
+  const publicCardDataPath = path.join(cardDir, 'card-data.json')
+  if (!fs.existsSync(publicCardDataPath)) {
+    console.error('BLOCK: thesis-led public issuance 缺 card-data.json，無法驗證 finalization 是否被 renderer 原樣投影')
+    process.exit(1)
+  }
+
+  try {
+    const issuance = JSON.parse(fs.readFileSync(publicIssuancePath, 'utf8'))
+    const finalization = JSON.parse(fs.readFileSync(publicFinalizationPath, 'utf8'))
+    const cardData = JSON.parse(fs.readFileSync(publicCardDataPath, 'utf8'))
+    const validation = validatePublicIssuance({
+      episodeDir: epDir,
+      issuance,
+      finalization,
+      cardData,
+    })
+    if (!validation.ok) {
+      console.error(`BLOCK: thesis-led public issuance 權威鏈有 ${validation.errors.length} 項問題`)
+      for (const problem of validation.errors) console.error(`  - ${problem}`)
+      process.exit(1)
+    }
+    if (
+      issuance.policy?.id !== 'thesis-led-public-issuance'
+      || !/^v1(?:-|$)/.test(String(issuance.policy?.version ?? ''))
+      || issuance.policy?.lane !== 'thesis_led_editorial'
+    ) {
+      console.error(
+        'BLOCK: --policy thesis-led-public-issuance-v1 只能綁定 '
+        + 'policy.id=thesis-led-public-issuance、version=v1*、lane=thesis_led_editorial，不得冒用名稱',
+      )
+      process.exit(1)
+    }
+    publicIssuanceContext = {
+      issuance,
+      finalization,
+      cardData,
+      validation,
+      issuance_sha256: validation.summary.issuance_sha256,
+      finalization_sha256: crypto
+        .createHash('sha256')
+        .update(fs.readFileSync(publicFinalizationPath))
+        .digest('hex'),
+    }
+  } catch (error) {
+    console.error(`BLOCK: thesis-led public issuance artifact 無法讀取／解析：${error.message}`)
+    process.exit(1)
+  }
+} else if (policyArg === THESIS_LED_POLICY) {
+  console.error(`BLOCK: --policy ${THESIS_LED_POLICY} 需要 public-issuance.json 與 finalization，不得只靠 CLI 文字冒充`)
+  process.exit(1)
+}
 
 function section(role) {
   const i = html.indexOf(`data-role="${role}"`)
@@ -192,6 +274,44 @@ if (evidenceSection) {
   }
 }
 
+let thesisLedFrozenQualifiers = new Map()
+if (publicIssuanceContext) {
+  const frozenCallsPath = path.join(epDir, 'frozen-calls.json')
+  const expectedFrozenIds = publicIssuanceContext.finalization.exact_call_ids
+  if (!fs.existsSync(frozenCallsPath) && expectedFrozenIds.length > 0) {
+    console.error('BLOCK: thesis-led 正式 call 缺 frozen-calls.json，無法保留 issuance_qualifiers')
+    process.exit(1)
+  }
+  if (fs.existsSync(frozenCallsPath)) {
+    try {
+      const frozen = JSON.parse(fs.readFileSync(frozenCallsPath, 'utf8'))
+      const frozenRows = Array.isArray(frozen.calls) ? frozen.calls : []
+      const frozenIds = frozenRows.map((row) => row?.call_id)
+      if (JSON.stringify(frozenIds) !== JSON.stringify(expectedFrozenIds)) {
+        console.error(
+          'BLOCK: frozen-calls 與 public finalization 的正式 call 不是同一母體同一順序'
+          + `（frozen=${JSON.stringify(frozenIds)}；finalized=${JSON.stringify(expectedFrozenIds)}）`,
+        )
+        process.exit(1)
+      }
+      thesisLedFrozenQualifiers = new Map(frozenRows.map((row) => {
+        const qualifiers = row.issuance_qualifiers ?? []
+        if (
+          !Array.isArray(qualifiers)
+          || qualifiers.some((value) => typeof value !== 'string' || value.trim() === '')
+          || new Set(qualifiers).size !== qualifiers.length
+        ) {
+          throw new Error(`${row.call_id} issuance_qualifiers 必須是不重複的非空字串 array`)
+        }
+        return [row.call_id, [...qualifiers]]
+      }))
+    } catch (error) {
+      console.error(`BLOCK: frozen-calls.json 無法作為 qualifier snapshot：${error.message}`)
+      process.exit(1)
+    }
+  }
+}
+
 // ---- 卡④：計分母體 -------------------------------------------------------
 const calls = []
 const SCORED_ROLES = policyArg === 'legacy-card03-card04' ? ['quadrants', 'ranking', 'matrix'] : ['quadrants', 'ranking']
@@ -244,7 +364,9 @@ for (const role of SCORED_ROLES) {
         // 否則 forecast checker 只看見 q1/q2，會把混合 call 靜默當成純方向 call。
         source_status: sourceStatus,
         source_status_code: sourceStatusCode,
-        issuance_qualifiers: issuanceQualifiersForStatusCode(sourceStatusCode),
+        issuance_qualifiers: publicIssuanceContext
+          ? [...(thesisLedFrozenQualifiers.get(`${epArg.toUpperCase()}-${code[1]}`) ?? [])]
+          : issuanceQualifiersForStatusCode(sourceStatusCode),
         scored: true,
         // 歸因快照（R24 A 裁決）：月底要回答「什麼特徵的 call 比較準」，
         // 這些值在開獎時 scan 已被覆蓋，必須在發卡當下凍住。
@@ -299,7 +421,45 @@ if (SCORED_ROLES.includes('matrix')) {
   }
 }
 
-// ---- 卡③：回顧層，不計分 ------------------------------------------------
+if (publicIssuanceContext) {
+  const expectedCallIds = publicIssuanceContext.finalization.exact_call_ids
+  const actualCallIds = calls.map((call) => call.call_id)
+  if (JSON.stringify(actualCallIds) !== JSON.stringify(expectedCallIds)) {
+    console.error(
+      'BLOCK: HTML q-stock 必須 exact 等於 finalization.exact_call_ids，不得增刪、換序或把比較股偷進 calls'
+      + `（html=${JSON.stringify(actualCallIds)}；finalized=${JSON.stringify(expectedCallIds)}）`,
+    )
+    process.exit(1)
+  }
+
+  const quadrantSection = section('quadrants') || section('ranking')
+  const htmlComparisonIds = [...quadrantSection.matchAll(
+    /<div\b(?=[^>]*\bclass="[^"]*\bq-peer\b[^"]*")(?=[^>]*\bdata-stock-code="(\d{4,6}[A-Z]?)")[^>]*>/g,
+  )].map((match) => match[1])
+  const expectedComparisonIds = publicIssuanceContext.finalization.exact_comparison_stock_ids.map(String)
+  if (JSON.stringify(htmlComparisonIds) !== JSON.stringify(expectedComparisonIds)) {
+    console.error(
+      'BLOCK: HTML q-peer 必須 exact 等於 finalization 的 comparison 順序'
+      + `（html=${JSON.stringify(htmlComparisonIds)}；finalized=${JSON.stringify(expectedComparisonIds)}）`,
+    )
+    process.exit(1)
+  }
+
+  const matrixCodes = [...section('matrix').matchAll(/<tr\b[^>]*\bdata-stock-code="(\d{4,6}[A-Z]?)"[^>]*>/g)]
+    .map((match) => match[1])
+  const expectedProjectionCodes = publicIssuanceContext.finalization.exact_projection_order.map((item) => (
+    item.kind === 'ambush' ? String(item.id).match(/(\d{4,6}[A-Z]?)$/)?.[1] : String(item.id)
+  ))
+  if (JSON.stringify(matrixCodes) !== JSON.stringify(expectedProjectionCodes)) {
+    console.error(
+      'BLOCK: 卡③ comparison context 與 finalized projection 不是同一順序'
+      + `（matrix=${JSON.stringify(matrixCodes)}；finalized=${JSON.stringify(expectedProjectionCodes)}）`,
+    )
+    process.exit(1)
+  }
+}
+
+// ---- 卡③：非計分說明層 ----------------------------------------------------
 const disclosure = []
 const matrix = SCORED_ROLES.includes('matrix') ? '' : section('matrix')
 if (matrix) {
@@ -313,14 +473,23 @@ if (matrix) {
     const codes = [...rowText.matchAll(/(\d{4})\b/g)].map((m) => m[1]).filter((c) => c !== '2026')
     for (const code of new Set(codes)) {
       const nameMatch = rowText.match(new RegExp(`([\\u4e00-\\u9fa5]{2,8}(?:-KY)?)[*＊†\\s]*${code}`))
+      const thesisRole = publicIssuanceContext
+        ? [
+            ...publicIssuanceContext.issuance.roles.ambush_candidates,
+            ...publicIssuanceContext.issuance.roles.comparisons,
+          ].find((row) => String(row.stock_id) === code)
+        : null
       disclosure.push({
         code,
-        name: nameMatch ? nameMatch[1] : null,
+        name: thesisRole?.name ?? (nameMatch ? nameMatch[1] : null),
         card_role: 'matrix',
-        layer: 'retrospective',
-        nature: cells[cells.length - 1] ?? '',
+        layer: publicIssuanceContext ? 'comparison_context' : 'retrospective',
+        nature: thesisRole?.card_signal ?? cells[cells.length - 1] ?? '',
         scored: false,
-        note: '卡③籌碼矩陣＝回顧已發生法人籌碼，不是下週承諾（§2.2.6 R14）',
+        is_recommendation: thesisRole?.is_recommendation ?? false,
+        note: publicIssuanceContext
+          ? '卡③是同一 thesis 的比較脈絡；只有 finalization.exact_call_ids 才是正式預判，這列本身不重複計分。'
+          : '卡③籌碼矩陣＝回顧已發生法人籌碼，不是下週承諾（§2.2.6 R14）',
       })
     }
   }
@@ -340,13 +509,34 @@ const assets = fs
 
 let priorVersions = []
 const asOf = (html.match(/data-date="(\d{4}-\d{2}-\d{2})"/) ?? [])[1] ?? null
-const issuedAt = (html.match(/data-issued-at="(\d{4}-\d{2}-\d{2})"/) ?? [])[1] ?? asOf
+const htmlIssuedAt = (html.match(/data-issued-at="(\d{4}-\d{2}-\d{2})"/) ?? [])[1] ?? asOf
 // 評估窗＝卡④「觀察週 <start>–<end>」，不是卡頭的截至日（Codex R16 P0：window 分叉）
 const quadSec = section('quadrants') || section('ranking')
 const windowDates = [...quadSec.matchAll(/觀察週[^<]*<span data-date="(\d{4}-\d{2}-\d{2})"><\/span>[^<]*<span data-date="(\d{4}-\d{2}-\d{2})"><\/span>/g)][0]
-const evalWindow = windowDates
+let issuedAt = htmlIssuedAt
+let evalWindow = windowDates
   ? { start: windowDates[1], end: windowDates[2], source: '卡④觀察週' }
   : { start: null, end: null, source: 'PARSE_FAILED' }
+if (publicIssuanceContext) {
+  const expectedIssuedAt = publicIssuanceContext.issuance.issued_at
+  const expectedWindow = {
+    start: publicIssuanceContext.issuance.window.evaluation_start,
+    end: publicIssuanceContext.issuance.window.evaluation_end,
+  }
+  if (htmlIssuedAt !== expectedIssuedAt) {
+    console.error(`BLOCK: HTML data-issued-at=${htmlIssuedAt} 與 public issuance issued_at=${expectedIssuedAt} 不一致`)
+    process.exit(1)
+  }
+  if (evalWindow.start !== expectedWindow.start || evalWindow.end !== expectedWindow.end) {
+    console.error(
+      `BLOCK: HTML 觀察週 ${evalWindow.start}→${evalWindow.end} 與 public issuance `
+      + `${expectedWindow.start}→${expectedWindow.end} 不一致`,
+    )
+    process.exit(1)
+  }
+  issuedAt = expectedIssuedAt
+  evalWindow = { ...expectedWindow, source: 'public-issuance.window／卡④觀察週 exact bind' }
+}
 const outPath = path.join(epDir, 'published-calls.json')
 if (fs.existsSync(outPath)) {
   const prev = JSON.parse(fs.readFileSync(outPath, 'utf8'))
@@ -369,8 +559,11 @@ const snapshot = {
   card_source: path.relative(podcastDir, path.join(cardDir, htmlFile)),
   card_html_sha256: cardHtmlSha,
   forecast_role_policy: policyArg,
-  scoring_basis:
-    '計分母體＝四象限排行頁點名個股；evidence 頁只補同一母體的依據、不新增點名（§2.2.6 · 卡③籌碼矩陣＝回顧不計分）',
+  scoring_basis: publicIssuanceContext
+    ? '計分只算 public finalization 明列的正式預判；卡上的比較尺與脈絡只幫助判斷，不算推薦、也不進命中率。'
+    : policyArg === 'legacy-card03-card04'
+      ? '這是 legacy 口徑：卡③與卡④點名的股票都算公開預測。'
+      : '計分只算卡④點名的正式預測；證據頁只補理由，卡③只回顧已發生的籌碼，都不會多算一檔。',
   benchmark: '個股除權息還原總報酬，扣同窗 TAIEX 發行量加權股價報酬指數（TWSE MI_INDEX type=IND）',
   window: evalWindow,
   reveal_episode: null,
@@ -382,6 +575,21 @@ const snapshot = {
   assets,
   calls,
   disclosure,
+  ...(publicIssuanceContext ? {
+    public_issuance: {
+      issuance_sha256: publicIssuanceContext.issuance_sha256,
+      finalization_sha256: publicIssuanceContext.finalization_sha256,
+      policy: {
+        cli: THESIS_LED_POLICY,
+        id: publicIssuanceContext.issuance.policy.id,
+        version: publicIssuanceContext.issuance.policy.version,
+        lane: publicIssuanceContext.issuance.policy.lane,
+      },
+      exact_call_ids: [...publicIssuanceContext.finalization.exact_call_ids],
+      exact_comparison_stock_ids: [...publicIssuanceContext.finalization.exact_comparison_stock_ids],
+      exact_projection: structuredClone(publicIssuanceContext.finalization.exact_projection_order),
+    },
+  } : {}),
 }
 // v2 生效前提：本集卡③必須是純回顧，不得有個股級前瞻／行動詞
 if (policyArg === 'quadrants-v2') {
@@ -401,7 +609,11 @@ if (policyArg === 'quadrants-v2') {
   }
 }
 
-if (!calls.length) {
+const finalizedNoCall = Boolean(
+  publicIssuanceContext
+  && publicIssuanceContext.finalization.exact_call_ids.length === 0,
+)
+if (!calls.length && !finalizedNoCall) {
   console.error('BLOCK: forecast role 抽不到任何個股 — DOM 結構可能已變，不寫出空 snapshot（fail-closed）')
   process.exit(1)
 }
@@ -411,6 +623,8 @@ if (evalWindow.source === 'PARSE_FAILED') {
 }
 fs.writeFileSync(outPath, `${JSON.stringify(snapshot, null, 2)}\n`)
 console.log(`FROZEN: ${path.relative(podcastDir, outPath)}`)
-console.log(`  計分母體 ${calls.length} 檔：${calls.map((c) => `${c.name} ${c.code}`).join('、')}`)
-console.log(`  回顧層 ${disclosure.length} 筆（不計分）· PNG ${assets.length} 張已存指紋`)
+console.log(`  計分母體 ${calls.length} 檔${calls.length ? `：${calls.map((c) => `${c.name} ${c.code}`).join('、')}` : '（finalized no-call）'}`)
+console.log(
+  `  ${publicIssuanceContext ? '比較脈絡' : '回顧層'} ${disclosure.length} 筆（不重複計分）· PNG ${assets.length} 張已存指紋`,
+)
 console.log('  ⚠ 卡實際發佈後，回填 published_at／published_urls 才算 freeze 完成')

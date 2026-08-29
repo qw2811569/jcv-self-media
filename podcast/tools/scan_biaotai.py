@@ -5483,6 +5483,10 @@ def main() -> int:
             for name, digest in sorted(published_call_input_hashes.items())
         },
         "history:prior_semantic_payload": canonical_payload_sha256(history_input),
+        # Formal card provenance must bind the producer implementation, not only
+        # the policy bytes. Otherwise unchanged policy/version plus changed
+        # scanner code can silently publish a different roster.
+        "producer:scan_biaotai.py": sha256_file(Path(__file__).resolve()),
     }
     pending_experiment = (
         {

@@ -12,6 +12,10 @@ import {
   q4DisclosureCoverageError,
   q4HasPublicSeats,
 } from './lib/biaotai-disclosure.mjs'
+import {
+  findBiaotaiSelectionCardDataFiles,
+  validateFormalScannerProvenance,
+} from './lib/biaotai-formal-provenance.mjs'
 
 const epArg = process.argv[2]
 if (!epArg) {
@@ -55,8 +59,31 @@ try {
     console.log(`PASS（不適用）: ${epArg} 是 Round 6 前的 scan，沒有 divergence_ranking`)
     process.exit(0)
   }
+  const selectionCardDataFiles = findBiaotaiSelectionCardDataFiles(epDir)
+  if (selectionCardDataFiles.length > 1) {
+    throw new Error(
+      `selection card-data carrier 必須唯一：${JSON.stringify(
+        selectionCardDataFiles.map((file) => path.relative(epDir, file).split(path.sep).join('/')),
+      )}`,
+    )
+  }
+  const formalProvenance = validateFormalScannerProvenance({
+    episodeDir: epDir,
+    cardDataPath: selectionCardDataFiles[0],
+  })
+  if (formalProvenance.lane === 'thesis_led_editorial') {
+    console.log(
+      `PASS（不適用）: ${epArg} 走 thesis_led_editorial；` +
+      '卡④是 research-role comparison，不套 formal scanner 的 Q4 歷史揭露；' +
+      `provenance lane=${formalProvenance.lane}`,
+    )
+    process.exit(0)
+  }
   if (!q4HasPublicSeats(scan)) {
-    console.log(`PASS（不適用）: ${epArg} 的 ④ 沒有公開入席`)
+    console.log(
+      `PASS（不適用）: ${epArg} 的 ④ 沒有公開入席；` +
+      `provenance lane=${formalProvenance.lane}`,
+    )
     process.exit(0)
   }
 
@@ -124,7 +151,10 @@ try {
   const texts = htmlFiles.map((file) => htmlDisclosureText(fs.readFileSync(file, 'utf8')))
   const error = q4DisclosureCoverageError({ ...scan, q4_disclosure: disclosureCarrier }, texts)
   if (error) throw new Error(error)
-  console.log(`PASS: ④ 有入席，${disclosureCarrierLabel} 與 canonical HTML disclosure 都符合 prior-ledger authority`)
+  console.log(
+    `PASS: ④ 有入席，${disclosureCarrierLabel} 與 canonical HTML disclosure 都符合 prior-ledger authority；` +
+    `provenance lane=${formalProvenance.lane}`,
+  )
 } catch (error) {
   console.error(`FAIL: ${error.message}`)
   process.exit(1)

@@ -1,0 +1,44 @@
+{
+  "episode": "EP50",
+  "issuance_sha256": "eb412353c2d02607e75aea4ee9bc217cc81a4de0bdf280455afa0ebf931fd3ee",
+  "source_hashes": {
+    "research": {
+      "path": "editorial-thesis.md",
+      "sha256": "a95e8e8a6298082bb9b31f8bacbbf6ca24986e03ebb522a94f5fae66c56b2f20"
+    },
+    "scan": {
+      "path": "biaotai-scan.json",
+      "sha256": "5bded0e6044ea4a2a26af1984420e82a511e98da3d556b0181e12bc659b9169e"
+    },
+    "tdcc": {
+      "path": "tdcc-large-holder-evidence.json",
+      "sha256": "b1224d87c0892c93da1420550d3eb71acb8c0d31235b05414ef558bb2745eb16"
+    }
+  },
+  "exact_call_ids": [
+    "EP50-3037"
+  ],
+  "exact_comparison_stock_ids": [
+    "8046",
+    "3189",
+    "3081"
+  ],
+  "exact_projection_order": [
+    {
+      "kind": "ambush",
+      "id": "EP50-3037"
+    },
+    {
+      "kind": "comparison",
+      "id": "8046"
+    },
+    {
+      "kind": "comparison",
+      "id": "3189"
+    },
+    {
+      "kind": "comparison",
+      "id": "3081"
+    }
+  ]
+}

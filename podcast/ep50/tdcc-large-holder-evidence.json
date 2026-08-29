@@ -1,59 +1,227 @@
 {
-  "schema_version": "tdcc-large-holder-evidence-v1",
+  "schema_version": "tdcc-large-holder-evidence-v2",
   "episode": "EP50",
-  "threshold": "持股分級 12–15（逾 400 張）比例加總",
-  "retrieved_at": "2026-08-29",
+  "threshold": "持股分級 12–15（逾 400 張）比例逐級加總",
+  "retrieved_at": "2026-08-29T14:34:19+08:00",
+  "window": {
+    "start": "2026-08-21(Fri)",
+    "end": "2026-08-28(Fri)"
+  },
+  "peer_set_coverage": {
+    "rule": "輸入的同層 peer 每檔都必須有 start/end 兩期 TDCC 官方查詢；禁止只查入選股",
+    "requested_stock_ids": [
+      "3037",
+      "8046",
+      "3189",
+      "3081"
+    ],
+    "completed_stock_ids": [
+      "3037",
+      "8046",
+      "3189",
+      "3081"
+    ],
+    "requested_count": 4,
+    "completed_count": 4,
+    "observation_count": 8,
+    "status": "PASS"
+  },
   "sources": {
-    "latest_official_csv": {
-      "url": "https://opendata.tdcc.com.tw/getOD.ashx?id=1-5",
-      "data_date": "2026-08-28(Fri)",
-      "response_sha256": "95960f0f828ade074a2e817ce42202488fd3e53522e07b8b8656ff0f469b3dd1",
-      "response_bytes": 2359165
-    },
-    "historical_official_query": {
+    "official_query": {
       "url": "https://www.tdcc.com.tw/portal/zh/smWeb/qryStock",
-      "data_date": "2026-08-21(Fri)"
-    },
-    "historical_crosscheck": {
-      "url_template": "https://www.twsthr.info/StockHolders.aspx?STOCK={stock_id}",
-      "data_date": "2026-08-21(Fri)",
-      "note": "第三方頁面會把彙總比例再四捨五入；本檔依持股分級 12–15 的原始比例逐級加總。"
+      "role": "primary"
     }
   },
   "stocks": [
     {
-      "stock_id": "3706",
-      "name": "神達",
+      "stock_id": "3037",
+      "name": "欣興",
       "observations": [
         {
           "date": "2026-08-21",
-          "source": "historical_official_query+historical_crosscheck",
-          "level_pct": { "12": 1.24, "13": 0.71, "14": 1.22, "15": 53.74 },
-          "computed_large_holder_pct": 56.91
+          "date_label": "2026-08-21(Fri)",
+          "source": "TDCC_official_query",
+          "level_pct": {
+            "12": 2.93,
+            "13": 2.54,
+            "14": 2.44,
+            "15": 69.57
+          },
+          "computed_large_holder_pct": 77.48,
+          "official_query": {
+            "url": "https://www.tdcc.com.tw/portal/zh/smWeb/qryStock",
+            "method": "POST",
+            "requested_date": "2026-08-21(Fri)",
+            "response_sha256": "41ff2ababcfae5fe571ce30ba5595e6b65d29cf099a55ab82f876da4357404b3",
+            "response_bytes": 76901,
+            "bootstrap_response_sha256": "431c30c2b03496237783105fec77c01dea28a5f5cc140afc117a25f64d10704b",
+            "bootstrap_response_bytes": 69468
+          }
         },
         {
           "date": "2026-08-28",
-          "source": "latest_official_csv",
-          "level_pct": { "12": 1.13, "13": 0.98, "14": 1.01, "15": 53.88 },
-          "computed_large_holder_pct": 57.0
+          "date_label": "2026-08-28(Fri)",
+          "source": "TDCC_official_query",
+          "level_pct": {
+            "12": 3.19,
+            "13": 2.53,
+            "14": 2.43,
+            "15": 69.48
+          },
+          "computed_large_holder_pct": 77.63,
+          "official_query": {
+            "url": "https://www.tdcc.com.tw/portal/zh/smWeb/qryStock",
+            "method": "POST",
+            "requested_date": "2026-08-28(Fri)",
+            "response_sha256": "d5abbf617f5d2c3c49568936ae5bed13214c24ce1d7c2b02feeec0f11f0afeec",
+            "response_bytes": 76902,
+            "bootstrap_response_sha256": "1f1286a08a2aa96ad19b585ee07b1b5b0f71c2cc8c2926d96628e1632f916dc5",
+            "bootstrap_response_bytes": 69472
+          }
         }
       ]
     },
     {
-      "stock_id": "5347",
-      "name": "世界",
+      "stock_id": "8046",
+      "name": "南電",
       "observations": [
         {
           "date": "2026-08-21",
-          "source": "historical_official_query+historical_crosscheck",
-          "level_pct": { "12": 1.49, "13": 1.2, "14": 0.98, "15": 79.83 },
-          "computed_large_holder_pct": 83.5
+          "date_label": "2026-08-21(Fri)",
+          "source": "TDCC_official_query",
+          "level_pct": {
+            "12": 2.1,
+            "13": 1.63,
+            "14": 1.1,
+            "15": 80.54
+          },
+          "computed_large_holder_pct": 85.37,
+          "official_query": {
+            "url": "https://www.tdcc.com.tw/portal/zh/smWeb/qryStock",
+            "method": "POST",
+            "requested_date": "2026-08-21(Fri)",
+            "response_sha256": "55cee554a7efc719900dcb109e57ce454f6e7a5e9225966d7aa901a8271c8943",
+            "response_bytes": 76877,
+            "bootstrap_response_sha256": "ff77b5612f6cada6c2e789dc2f2a0448cdaec7b21ba732e69de1389a31b401a6",
+            "bootstrap_response_bytes": 69472
+          }
         },
         {
           "date": "2026-08-28",
-          "source": "latest_official_csv",
-          "level_pct": { "12": 1.5, "13": 1.13, "14": 0.97, "15": 79.69 },
-          "computed_large_holder_pct": 83.29
+          "date_label": "2026-08-28(Fri)",
+          "source": "TDCC_official_query",
+          "level_pct": {
+            "12": 2.16,
+            "13": 1.27,
+            "14": 1.5,
+            "15": 80.44
+          },
+          "computed_large_holder_pct": 85.37,
+          "official_query": {
+            "url": "https://www.tdcc.com.tw/portal/zh/smWeb/qryStock",
+            "method": "POST",
+            "requested_date": "2026-08-28(Fri)",
+            "response_sha256": "483417d4beb1d8f7707b8271544311ee7e35f130c18816706695a03580d8923d",
+            "response_bytes": 77532,
+            "bootstrap_response_sha256": "00d188d95fe05665c589e10a2fecb126699c48061ec8edda69648914eee3b6ec",
+            "bootstrap_response_bytes": 69472
+          }
+        }
+      ]
+    },
+    {
+      "stock_id": "3189",
+      "name": "景碩",
+      "observations": [
+        {
+          "date": "2026-08-21",
+          "date_label": "2026-08-21(Fri)",
+          "source": "TDCC_official_query",
+          "level_pct": {
+            "12": 2.61,
+            "13": 1.71,
+            "14": 0.95,
+            "15": 68.17
+          },
+          "computed_large_holder_pct": 73.44,
+          "official_query": {
+            "url": "https://www.tdcc.com.tw/portal/zh/smWeb/qryStock",
+            "method": "POST",
+            "requested_date": "2026-08-21(Fri)",
+            "response_sha256": "252c8da7c29c16bf4941182f8629c4af813ea7c4cb15c140505b63d8f611b627",
+            "response_bytes": 77537,
+            "bootstrap_response_sha256": "20373c4ddf294f72cb45fff432831fe39bdd4029bb4ee4f77152e767bcac6785",
+            "bootstrap_response_bytes": 69472
+          }
+        },
+        {
+          "date": "2026-08-28",
+          "date_label": "2026-08-28(Fri)",
+          "source": "TDCC_official_query",
+          "level_pct": {
+            "12": 2.53,
+            "13": 1.68,
+            "14": 1.11,
+            "15": 68.61
+          },
+          "computed_large_holder_pct": 73.93,
+          "official_query": {
+            "url": "https://www.tdcc.com.tw/portal/zh/smWeb/qryStock",
+            "method": "POST",
+            "requested_date": "2026-08-28(Fri)",
+            "response_sha256": "01753f595842c8d94979727157c8650ad925e9ab4991d0ec9d3290dfc3c41db4",
+            "response_bytes": 76882,
+            "bootstrap_response_sha256": "99191409cc9a2589dd38cbdb2951af48af40dfb9cf19a3108ad70d5a829a98c9",
+            "bootstrap_response_bytes": 69472
+          }
+        }
+      ]
+    },
+    {
+      "stock_id": "3081",
+      "name": "聯亞",
+      "observations": [
+        {
+          "date": "2026-08-21",
+          "date_label": "2026-08-21(Fri)",
+          "source": "TDCC_official_query",
+          "level_pct": {
+            "12": 3.05,
+            "13": 4.68,
+            "14": 6.22,
+            "15": 33.53
+          },
+          "computed_large_holder_pct": 47.48,
+          "official_query": {
+            "url": "https://www.tdcc.com.tw/portal/zh/smWeb/qryStock",
+            "method": "POST",
+            "requested_date": "2026-08-21(Fri)",
+            "response_sha256": "5315210efa7b55820e96a53283cc3c935f203862aff41b211be6f36ecde44f3c",
+            "response_bytes": 76870,
+            "bootstrap_response_sha256": "768c4c80f19c0bfd0ea0403264abbbecf80653081321ff734dffa89ec1c83bda",
+            "bootstrap_response_bytes": 69472
+          }
+        },
+        {
+          "date": "2026-08-28",
+          "date_label": "2026-08-28(Fri)",
+          "source": "TDCC_official_query",
+          "level_pct": {
+            "12": 3.71,
+            "13": 5.47,
+            "14": 4.24,
+            "15": 34.53
+          },
+          "computed_large_holder_pct": 47.95,
+          "official_query": {
+            "url": "https://www.tdcc.com.tw/portal/zh/smWeb/qryStock",
+            "method": "POST",
+            "requested_date": "2026-08-28(Fri)",
+            "response_sha256": "afcca2530dfa6caf0d7670888b3475309529f22ef5d89e40f31102677adcbcbd",
+            "response_bytes": 76865,
+            "bootstrap_response_sha256": "e6e842be49f0e8b89b76b98d089d2e5369813c5138c5235f07d6c9a82828be42",
+            "bootstrap_response_bytes": 69472
+          }
         }
       ]
     }
