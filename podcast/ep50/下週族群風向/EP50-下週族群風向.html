@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-Hant" data-carousel-variant="core4" data-issued-at="2026-08-28" data-expected-hit-rate="42.9%" data-source-verdicts="f3c0402a3e583a2686bf9eb0fb984633a516fbd371adc8660c1ff22e52acb9a1" data-source-scoring="53d09df9eacbc70a5cfc4f39a3b3b2fa813ce1b30d2dcbd341a4410dfd50b83a" data-source-scan="5bded0e6044ea4a2a26af1984420e82a511e98da3d556b0181e12bc659b9169e">
+<html lang="zh-Hant" data-carousel-variant="core4" data-issued-at="2026-08-28" data-expected-hit-rate="50.0%" data-source-verdicts="1fb7c9dcf56a21f0c56c5b0071607456da2e1442f1175e82fce1406a8ffaad82" data-source-scoring="fbc884be92765ec42c74d6d52be4e2285eb7a95c86b922e54137db29017b3ec5" data-source-scan="5bded0e6044ea4a2a26af1984420e82a511e98da3d556b0181e12bc659b9169e">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -22,6 +22,7 @@ body{font-family:"Noto Sans TC",sans-serif;padding:40px;display:flex;flex-wrap:w
 .inner-title{position:relative;z-index:2;margin-top:18px;font-family:"Noto Serif TC","Songti TC",serif;font-size:48px;font-weight:900;line-height:1.22;letter-spacing:8px;color:var(--ink)}.inner-title .o{color:var(--orange)}.inner-note{position:relative;z-index:2;margin-top:10px;font-size:20px;font-weight:500;line-height:1.45;color:var(--gloss)}.inner-note b{font-weight:900;color:var(--ink)}
 .score{position:relative;z-index:2;display:flex;gap:24px;align-items:baseline;margin-top:12px}.score-item{display:flex;gap:7px;align-items:baseline;white-space:nowrap;flex:none}.score-item .n{font-family:'Gloock',serif;font-size:48px;line-height:1;color:var(--ink)}.score-item .n.big{color:var(--orange)}.score-item .n.miss{color:var(--grey)}.score-item .t{font-size:20px;font-weight:900;color:var(--gloss)}.score .strip-note{font-size:20px;font-weight:700;line-height:1.4;color:var(--gloss);margin-left:2px;max-width:270px}.score .strip-note b{font-family:'Gloock',serif;font-size:27px;color:var(--orange);font-weight:400}
 .open-table{position:relative;z-index:2;width:100%;border-collapse:collapse;margin-top:9px;table-layout:fixed}.open-table col:nth-child(1){width:38%}.open-table col:nth-child(2){width:48%}.open-table col:nth-child(3){width:14%}.open-table th{padding:0 5px 9px;border-bottom:2px solid var(--line);font-size:20px;font-weight:700;color:var(--gloss);text-align:left}.open-table th:last-child{text-align:right}.open-table td{padding:5px;border-bottom:1px solid var(--line);vertical-align:middle;font-size:23px;font-weight:700;line-height:1.2;color:var(--ink)}.open-table td.actual{font-weight:900}.open-table td.verdict{text-align:right}.mini{display:block;margin-top:1px;font-size:20px;font-weight:500;color:var(--gloss)}.mini.adjustment{font-size:15px;font-weight:700;color:var(--orange)}.pill{display:inline-block;min-width:76px;padding:5px 10px;border-radius:18px;text-align:center;font-size:22px;font-weight:900;letter-spacing:.5px}.p-big{background:var(--orange);color:var(--cream)}.p-hit{border:2px solid var(--orange);color:var(--orange)}.p-miss{background:var(--grey);color:var(--cream)}.p-keep{border:2px solid var(--line);color:var(--gloss)}
+.ruling-disclosure{position:relative;z-index:2;margin-top:13px;padding:8px 13px;border-left:4px solid var(--orange);font-size:16px;font-weight:700;line-height:1.42;color:var(--gloss)}.ruling-disclosure b{color:var(--orange);font-weight:900}.ruling-disclosure .nowrap{white-space:nowrap}
 .market-score{position:relative;z-index:2;display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-top:17px}.market-stat{padding:14px 16px;border-top:3px solid var(--orange);background:rgba(216,205,186,.23)}.market-stat .k{font-family:'PlexMonoB',monospace;font-size:18px;color:var(--gloss);letter-spacing:.7px}.market-stat .v{margin-top:4px;font-family:'Gloock',serif;font-size:31px;color:var(--ink);line-height:1}.market-stat .s{margin-top:4px;font-size:19px;font-weight:700;color:var(--gloss)}
 .matrix{position:relative;z-index:2;width:100%;border-collapse:collapse;margin-top:16px;table-layout:fixed}.matrix col:nth-child(1){width:28%}.matrix col:nth-child(2){width:17%}.matrix col:nth-child(3){width:17%}.matrix col:nth-child(4){width:16%}.matrix col:nth-child(5){width:22%}.matrix th{padding:0 4px 10px;border-bottom:2px solid var(--line);font-size:20px;font-weight:700;color:var(--gloss);text-align:right}.matrix th:first-child{text-align:left}.matrix td{padding:10px 4px;border-bottom:1px solid var(--line);font-size:23px;font-weight:900;text-align:right;vertical-align:middle;color:var(--ink)}.matrix td:first-child{text-align:left}.matrix .sub{display:block;margin-top:2px;font-size:18px;font-weight:500;color:var(--gloss)}.matrix .nature{font-size:18px;line-height:1.28}
 .exit-list{position:relative;z-index:2;margin-top:17px;padding:13px 17px;border-left:4px solid var(--orange);font-size:20px;font-weight:700;line-height:1.42;color:var(--gloss)}.exit-list b{font-weight:900;color:var(--ink)}
@@ -53,9 +54,9 @@ body{font-family:"Noto Sans TC",sans-serif;padding:40px;display:flex;flex-wrap:w
       <div class="score" aria-label="開獎計分">
         <div class="score-item"><span class="n big" data-score="big">1</span><span class="t">大中</span></div>
         <div class="score-item"><span class="n" data-score="hit">2</span><span class="t">中</span></div>
-        <div class="score-item"><span class="n miss" data-score="miss">4</span><span class="t">失準</span></div>
-        <div class="score-item"><span class="n" data-score="tbd">0</span><span class="t">平手</span></div>
-        <div class="strip-note"><b>3 中／7 檔</b><br>扣 0 平手後 3／7</div>
+        <div class="score-item"><span class="n miss" data-score="miss">3</span><span class="t">失準</span></div>
+        <div class="score-item"><span class="n" data-score="tbd">1</span><span class="t">平手</span></div>
+        <div class="strip-note"><b>3 中／7 檔</b><br>扣 1 平手後 3／6</div>
       </div>
       <table class="open-table" aria-label="EP48 卡④點名 7 檔逐檔驗證">
         <colgroup><col><col><col></colgroup>
@@ -65,11 +66,12 @@ body{font-family:"Noto Sans TC",sans-serif;padding:40px;display:flex;flex-wrap:w
 <tr data-call-count="1" data-verdict="big"><td>萬海 2615<span class="mini">已發動 · 追高別上</span></td><td class="actual down">跌 10.4%<span class="mini">落後大盤 12.9 個百分點</span></td><td class="verdict"><span class="pill p-big">大中</span></td></tr>
 <tr data-call-count="1" data-verdict="hit"><td>大聯大 3702<span class="mini">雙賣，流出要避</span></td><td class="actual down">跌 6.6%<span class="mini">落後大盤 9.1 個百分點</span><span class="mini adjustment">含除息還原（盤面原始跌 9.9%）</span></td><td class="verdict"><span class="pill p-hit">中</span></td></tr>
 <tr data-call-count="1" data-verdict="miss"><td>強茂 2481<span class="mini">雙賣，流出要避</span></td><td class="actual up">漲 15.8%<span class="mini">領先大盤 13.3 個百分點</span></td><td class="verdict"><span class="pill p-miss">失準</span></td></tr>
-<tr data-call-count="1" data-verdict="hit"><td>楠梓電 2316<span class="mini">看戲別當佈局</span></td><td class="actual up">漲 3.5%<span class="mini">領先大盤 1.0 個百分點</span></td><td class="verdict"><span class="pill p-hit">中</span></td></tr>
-<tr data-call-count="1" data-verdict="miss"><td>興勤 2428<span class="mini">看戲別當佈局</span></td><td class="actual up">漲 5.7%<span class="mini">領先大盤 3.2 個百分點</span><span class="mini adjustment">含除息還原（盤面原始漲 3.4%）</span></td><td class="verdict"><span class="pill p-miss">失準</span></td></tr></tbody>
+<tr data-call-count="1" data-verdict="hit"><td>楠梓電 2316<span class="mini">看戲別當佈局</span></td><td class="actual up">漲 3.5%<span class="mini">錄後新尺：低於 5%，算中</span></td><td class="verdict"><span class="pill p-hit">中</span></td></tr>
+<tr data-call-count="1" data-verdict="tbd"><td>興勤 2428<span class="mini">看戲別當佈局</span></td><td class="actual up">漲 5.7%<span class="mini">錄後新尺：5%–10%，算平手</span><span class="mini adjustment">含除息還原（盤面原始漲 3.4%）</span></td><td class="verdict"><span class="pill p-keep">平手</span></td></tr></tbody>
       </table>
+      <div class="ruling-disclosure">錄後改尺（對主持人有利）｜原尺：贏大盤逾 2 個百分點＝失準；新尺：個股總報酬 5%–10%＝平手。興勤失準→平手，<span class="nowrap">命中率 42.9%→50.0%。</span></div>
       <div class="wm">開獎</div>
-      <div class="foot"><span>本週實際窗 <span data-date="2026-08-24"></span>→<span data-date="2026-08-28"></span> · 失準項目不回頭改寫</span><span>還原總報酬扣加權報酬指數</span></div>
+      <div class="foot"><span>本週實際窗 <span data-date="2026-08-24"></span>→<span data-date="2026-08-28"></span></span><span>公司行動採還原總報酬</span></div>
     </div>
   </section>
 
@@ -116,10 +118,10 @@ body{font-family:"Noto Sans TC",sans-serif;padding:40px;display:flex;flex-wrap:w
 <div class="q-stock" data-stock-code="6291" data-source-status="流出要避"><div class="q-head"><span><span class="q-name">沛亨</span> <span class="q-code">6291</span><span class="q-tag">流出要避</span></span><span class="q-price up">+3.1%</span></div><div class="q-sig">外資 <b>−341 張</b>、投信 <b>−80 張</b></div></div>
         </article>
         <article class="quad brown" data-quadrant="4">
-          <div class="quad-label"><span class="dot"></span>④ 外資投信對做／背離</div><h3>看戲別當佈局</h3><div class="rule">贏大盤超過 2 個百分點＝失準</div>
+          <div class="quad-label"><span class="dot"></span>④ 外資投信對做／背離</div><h3>看戲別當佈局</h3><div class="rule">總報酬低於 5%＝中 · 5%–10%＝平手 · 超過 10%＝失準</div>
 <div class="q-stock" data-stock-code="6515" data-source-status="看戲別當佈局"><div class="q-head"><span><span class="q-name">穎崴</span> <span class="q-code">6515</span><span class="q-tag">看戲別當佈局</span></span><span class="q-price down">−2.3%</span></div><div class="q-sig">外資 <b>+280 張</b>、投信 <b>−216 張</b></div></div>
 <div class="q-stock" data-stock-code="5274" data-source-status="看戲別當佈局"><div class="q-head"><span><span class="q-name">信驊</span> <span class="q-code">5274</span><span class="q-tag">看戲別當佈局</span></span><span class="q-price up">+1.8%</span></div><div class="q-sig">外資 <b>+203 張</b>、投信 <b>−185 張</b></div></div>
-<div class="q-disclosure">④ 歷史發布 12 筆，其中 0 筆尚未開獎；已開獎 12 筆為 8 中、0 平手、4 失準。</div>
+<div class="q-disclosure">④ 歷史發布 12 筆，其中 0 筆尚未開獎；已開獎 12 筆為 8 中、1 平手、3 失準。</div>
         </article>
       </div>
       <div class="quad-take"><strong>埋伏只留神達；精材、玉晶光已噴不追；另外四檔只看風險。</strong></div>

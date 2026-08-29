@@ -2,8 +2,8 @@
   "schema_version": "production-run-receipt/v2",
   "episode": "ep50",
   "slot_type": "fri",
-  "started_at": "2026-08-28T16:17:53.833Z",
-  "completed_at": "2026-08-28T16:17:55.400Z",
+  "started_at": "2026-08-29T04:55:21.314Z",
+  "completed_at": "2026-08-29T04:55:22.665Z",
   "node": {
     "exec_path": "/Users/chenkuichen/.nvm/versions/node/v24.13.1/bin/node",
     "version": "v24.13.1"
@@ -80,7 +80,7 @@
       "files": [
         {
           "path": "ep50/verdicts.computed.json",
-          "sha256": "f3c0402a3e583a2686bf9eb0fb984633a516fbd371adc8660c1ff22e52acb9a1"
+          "sha256": "1fb7c9dcf56a21f0c56c5b0071607456da2e1442f1175e82fce1406a8ffaad82"
         }
       ]
     },
@@ -110,15 +110,15 @@
       "files": [
         {
           "path": "ep50/biaotai-scan.json",
-          "sha256": "29db988c7d87b39fdbfe941234c75761308cd56bbcee3962e80457cbe5626574"
+          "sha256": "5bded0e6044ea4a2a26af1984420e82a511e98da3d556b0181e12bc659b9169e"
         },
         {
           "path": "ep50/selection-finalization.json",
-          "sha256": "1cc56d912e37c9baea10f5000b08b4b18f0e99f2793d3e9e28ada1b0606858a5"
+          "sha256": "2ac0dc9c4cec2b67566aa00c0bde16b28c3511bfbf4a07e57e7714a26c265202"
         },
         {
           "path": "ep50/selection-preflight.json",
-          "sha256": "fe75efab76bc4884af517b30a1f81251bf1e29bbc9a642fe5fb68daa1939c40b"
+          "sha256": "2163d54206fc6badc6a7a1926604625e1bab898f43a41c496262db3b8de4ab73"
         }
       ]
     }

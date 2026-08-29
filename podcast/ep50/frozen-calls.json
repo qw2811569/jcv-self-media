@@ -442,17 +442,17 @@
       "named_constituents": [
         "6515 穎崴"
       ],
-      "direction": "④ 外資投信對做／背離：週報酬 −2.34%，「看戲別當佈局」採 @2 no-tie；期末超額不高於 +2 個百分點算中。",
+      "direction": "④ 外資投信對做／背離：週報酬 −2.34%，「看戲別當佈局」採 @3 入場誘因尺；還原總報酬低於 5% 算中、5% 至 10% 算平手、超過 10% 算失準。",
       "window": {
         "start": "2026-08-31",
         "end": "2026-09-04"
       },
-      "contract_profile": "quadrants-v2.q4-divergence-avoid@2",
+      "contract_profile": "quadrants-v2.q4-divergence-avoid@3",
       "source_status": "看戲別當佈局",
       "source_status_code": "divergence_watch_only",
       "issuance_qualifiers": [],
       "threshold": {
-        "profile_ref": "forecast-contracts.json profile_snapshots[quadrants-v2.q4-divergence-avoid@2]"
+        "profile_ref": "forecast-contracts.json profile_snapshots[quadrants-v2.q4-divergence-avoid@3]"
       },
       "benchmark": "TAIEX 發行量加權股價報酬指數（TWSE MI_INDEX type=IND）",
       "signals": [
@@ -477,7 +477,7 @@
           "source": "selection-preflight.json ＋ selection-finalization.json"
         }
       ],
-      "invalidation_policy": "未另列 call-level invalidation；只按 contract_profile 的期末超額報酬 threshold 判定。",
+      "invalidation_policy": "未另列 call-level invalidation；只按 contract_profile 的個股還原總報酬 threshold 判定。",
       "spoken_evidence": "ep50/下週族群風向/EP50-下週族群風向.html#quadrant-ranking"
     },
     {
@@ -487,17 +487,17 @@
       "named_constituents": [
         "5274 信驊"
       ],
-      "direction": "④ 外資投信對做／背離：週報酬 +1.82%，「看戲別當佈局」採 @2 no-tie；期末超額不高於 +2 個百分點算中。",
+      "direction": "④ 外資投信對做／背離：週報酬 +1.82%，「看戲別當佈局」採 @3 入場誘因尺；還原總報酬低於 5% 算中、5% 至 10% 算平手、超過 10% 算失準。",
       "window": {
         "start": "2026-08-31",
         "end": "2026-09-04"
       },
-      "contract_profile": "quadrants-v2.q4-divergence-avoid@2",
+      "contract_profile": "quadrants-v2.q4-divergence-avoid@3",
       "source_status": "看戲別當佈局",
       "source_status_code": "divergence_watch_only",
       "issuance_qualifiers": [],
       "threshold": {
-        "profile_ref": "forecast-contracts.json profile_snapshots[quadrants-v2.q4-divergence-avoid@2]"
+        "profile_ref": "forecast-contracts.json profile_snapshots[quadrants-v2.q4-divergence-avoid@3]"
       },
       "benchmark": "TAIEX 發行量加權股價報酬指數（TWSE MI_INDEX type=IND）",
       "signals": [
@@ -522,7 +522,7 @@
           "source": "selection-preflight.json ＋ selection-finalization.json"
         }
       ],
-      "invalidation_policy": "未另列 call-level invalidation；只按 contract_profile 的期末超額報酬 threshold 判定。",
+      "invalidation_policy": "未另列 call-level invalidation；只按 contract_profile 的個股還原總報酬 threshold 判定。",
       "spoken_evidence": "ep50/下週族群風向/EP50-下週族群風向.html#quadrant-ranking"
     }
   ]

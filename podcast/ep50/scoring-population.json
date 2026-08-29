@@ -8,14 +8,14 @@
   "verification_status": "computed",
   "publication_proof_level": "absent",
   "publication_proof_note": "EP48 published-calls.json 沒有發布版本；母體與卡 bytes 可驗，但不得宣稱已公開。",
-  "note": "本檔由 tools/compute-verdicts.mjs --write 從 frozen published-calls、reveal scan、source issuance contract 與 reveal adjudication 建立；不得手改派生欄。",
+  "note": "items 由 tools/compute-verdicts.mjs --sync-scoring-population 對齊；verdict/excess/profile/trace 不得手改，改判定要回到 source issuance contract 與 reveal adjudication。",
   "expected_strip": {
     "大中": 1,
     "中": 2,
-    "失準": 4,
-    "平手": 0
+    "失準": 3,
+    "平手": 1
   },
-  "hit_rate_pct": 42.9,
+  "hit_rate_pct": 50,
   "hit_rate_basis": "（大中＋中）÷（大中＋中＋失準）；平手不進分母",
   "items": [
     {
@@ -41,7 +41,11 @@
       "effective_profile": "quadrants-v2.q1-latent@1",
       "baseline_verdict": "失準",
       "post_result_ruling": null,
-      "effect_on_host": null
+      "effect_on_host": null,
+      "metric_values": {
+        "excess_return_vs_taiex_total_return_pp": -5.6003,
+        "individual_total_return_adjusted_pct": -3.125
+      }
     },
     {
       "id": "卡④-EP48-1815",
@@ -66,7 +70,11 @@
       "effective_profile": "quadrants-v2.q2-no-chase@2",
       "baseline_verdict": "失準",
       "post_result_ruling": null,
-      "effect_on_host": null
+      "effect_on_host": null,
+      "metric_values": {
+        "excess_return_vs_taiex_total_return_pp": 9.5783,
+        "individual_total_return_adjusted_pct": 12.053571
+      }
     },
     {
       "id": "卡④-EP48-2615",
@@ -92,7 +100,11 @@
       "effective_profile": "quadrants-v2.q2-no-chase@2",
       "baseline_verdict": "大中",
       "post_result_ruling": null,
-      "effect_on_host": null
+      "effect_on_host": null,
+      "metric_values": {
+        "excess_return_vs_taiex_total_return_pp": -12.9171,
+        "individual_total_return_adjusted_pct": -10.441767
+      }
     },
     {
       "id": "卡④-EP48-3702",
@@ -117,7 +129,11 @@
       "effective_profile": "quadrants-v2.q3-flow-out@1",
       "baseline_verdict": "中",
       "post_result_ruling": null,
-      "effect_on_host": null
+      "effect_on_host": null,
+      "metric_values": {
+        "excess_return_vs_taiex_total_return_pp": -9.103,
+        "individual_total_return_adjusted_pct": -6.627715
+      }
     },
     {
       "id": "卡④-EP48-2481",
@@ -142,7 +158,11 @@
       "effective_profile": "quadrants-v2.q3-flow-out@1",
       "baseline_verdict": "失準",
       "post_result_ruling": null,
-      "effect_on_host": null
+      "effect_on_host": null,
+      "metric_values": {
+        "excess_return_vs_taiex_total_return_pp": 13.3142,
+        "individual_total_return_adjusted_pct": 15.789474
+      }
     },
     {
       "id": "卡④-EP48-2316",
@@ -162,17 +182,25 @@
         "excess = 0.9947 pp（total_return_adjusted）",
         "issuance contract: ep48/forecast-contracts.json#EP48-2316 → quadrants-v2.q4-divergence-avoid@2",
         "invalidation: 本檔契約沒有 invalidation 原子",
-        "baseline: threshold（risk_reward_no_position · no-tie）→ 中"
+        "baseline: threshold（risk_reward_no_position · no-tie）→ 中",
+        "⚠ post-result owner ruling EP50-OWNER-EP48-Q4-RETURN-BAND-01（2026-08-29；非事前 issuance 尺）",
+        "effective quadrants-v2.q4-divergence-avoid@3: individual_total_return_adjusted_pct=3.470032% → 中",
+        "effective large_hit_upgrade: profile.large_hit_policy=none，不套用超額報酬大中升級",
+        "effect disclosure: 中 → 中（unchanged）"
       ],
-      "effective_profile": "quadrants-v2.q4-divergence-avoid@2",
+      "effective_profile": "quadrants-v2.q4-divergence-avoid@3",
       "baseline_verdict": "中",
-      "post_result_ruling": null,
-      "effect_on_host": null
+      "post_result_ruling": "EP50-OWNER-EP48-Q4-RETURN-BAND-01",
+      "effect_on_host": "unchanged",
+      "metric_values": {
+        "excess_return_vs_taiex_total_return_pp": 0.9947,
+        "individual_total_return_adjusted_pct": 3.470032
+      }
     },
     {
       "id": "卡④-EP48-2428",
       "stock": "2428 興勤",
-      "verdict": "失準",
+      "verdict": "平手",
       "excess_pp": 3.2052,
       "layer": "card",
       "spoken_in_broadcast": false,
@@ -187,12 +215,20 @@
         "excess = 3.2052 pp（total_return_adjusted）",
         "issuance contract: ep48/forecast-contracts.json#EP48-2428 → quadrants-v2.q4-divergence-avoid@2",
         "invalidation: 本檔契約沒有 invalidation 原子",
-        "baseline: threshold（risk_reward_no_position · no-tie）→ 失準"
+        "baseline: threshold（risk_reward_no_position · no-tie）→ 失準",
+        "⚠ post-result owner ruling EP50-OWNER-EP48-Q4-RETURN-BAND-01（2026-08-29；非事前 issuance 尺）",
+        "effective quadrants-v2.q4-divergence-avoid@3: individual_total_return_adjusted_pct=5.680473% → 平手",
+        "effective large_hit_upgrade: profile.large_hit_policy=none，不套用超額報酬大中升級",
+        "effect disclosure: 失準 → 平手（favorable）"
       ],
-      "effective_profile": "quadrants-v2.q4-divergence-avoid@2",
+      "effective_profile": "quadrants-v2.q4-divergence-avoid@3",
       "baseline_verdict": "失準",
-      "post_result_ruling": null,
-      "effect_on_host": null
+      "post_result_ruling": "EP50-OWNER-EP48-Q4-RETURN-BAND-01",
+      "effect_on_host": "favorable",
+      "metric_values": {
+        "excess_return_vs_taiex_total_return_pp": 3.2052,
+        "individual_total_return_adjusted_pct": 5.680473
+      }
     }
   ],
   "withdrawn": [],
@@ -218,6 +254,32 @@
     "source_contracts": "ep48/forecast-contracts.json",
     "reveal_adjudication": "ep50/reveal-adjudication.json",
     "reveal_adjudication_mode": "separate",
-    "post_result_adjudication": null
+    "post_result_adjudication": {
+      "schema_version": "post-result-owner-rulings-v1",
+      "source_episode": "EP48",
+      "target_episode": "EP50",
+      "decided_at": "2026-08-29",
+      "authority": "owner",
+      "timing": "post_result",
+      "authority_provenance": "主持人 2026-08-29 原話：『如果沒漲超過十趴，我覺得正常人都不會想進場，十趴以內，五趴以上這種歸類為平手。』",
+      "invalidation_void": null,
+      "favorable_effect_disclosure": "本次事後裁定有 1 筆朝主持人有利方向移動：興勤 失準→平手；另有 1 筆不變：楠梓電 中→中。不得把 50.0% 命中率寫成完全沿用事前尺的自然結果。",
+      "effects": [
+        {
+          "call_id": "EP48-2316",
+          "name": "楠梓電",
+          "baseline_verdict": "中",
+          "effective_verdict": "中",
+          "effect_on_host": "unchanged"
+        },
+        {
+          "call_id": "EP48-2428",
+          "name": "興勤",
+          "baseline_verdict": "失準",
+          "effective_verdict": "平手",
+          "effect_on_host": "favorable"
+        }
+      ]
+    }
   }
 }

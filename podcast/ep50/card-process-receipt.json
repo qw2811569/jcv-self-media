@@ -61,7 +61,7 @@
         }
       ],
       "audience": {
-        "brief_sha256": "1a9d7b741fd78b3654b4bcf89c9c9cb9f255a9a938ec3fe6a58de95516d091c5",
+        "brief_sha256": "fbbf5349ffb82de7285de6642e10f946f75f3856fe0c419416f818aa2eb4ae03",
         "audience_version": "1.6",
         "primary_entry_state": "newcomer",
         "scope": "上週大小事開獎",
@@ -81,7 +81,7 @@
           },
           {
             "rel": "card-format-system.md",
-            "sha256": "6d78652816329ad1dc48fdb0d8567de388526dbe2732b12d1979cb2243548374"
+            "sha256": "5260f45df672db14741387b61ad53f18ce305d7883c6a5a033331fa53a27c793"
           }
         ]
       }
@@ -144,7 +144,7 @@
         }
       ],
       "audience": {
-        "brief_sha256": "1a9d7b741fd78b3654b4bcf89c9c9cb9f255a9a938ec3fe6a58de95516d091c5",
+        "brief_sha256": "fbbf5349ffb82de7285de6642e10f946f75f3856fe0c419416f818aa2eb4ae03",
         "audience_version": "1.6",
         "primary_entry_state": "newcomer",
         "scope": "每週台股大小事",
@@ -164,17 +164,17 @@
           },
           {
             "rel": "card-format-system.md",
-            "sha256": "6d78652816329ad1dc48fdb0d8567de388526dbe2732b12d1979cb2243548374"
+            "sha256": "5260f45df672db14741387b61ad53f18ce305d7883c6a5a033331fa53a27c793"
           }
         ]
       }
     },
     {
       "scope": "下週族群風向",
-      "reviewed_at": "2026-08-29 10:50:00",
+      "reviewed_at": "2026-08-29 12:54:41",
       "reviewers": [
         "Codex（神達版 current 4 張 1080／240px、原始證據、來源鏈與公開文案復核）",
-        "Claude CLI（R1 BLOCK 後修正；R2 只擋 published-calls 未入版控，已納入同次提交；等同 PASS_LOCAL_NOT_PUBLISHED）"
+        "Claude CLI（Q4 5%／10% R1 BLOCK 後修正；R2 current-byte 敵意複核）"
       ],
       "audited": [
         "audience-and-tone.md",
@@ -199,12 +199,13 @@
         "ep48/下週族群風向/EP48-下週族群風向.html",
         "ep50/reviews/claude-final-card-delta-2026-08-29.md",
         "ep50/reviews/claude-ambush-card-r1-2026-08-29.md",
-        "ep50/reviews/claude-ambush-card-r2-2026-08-29.md"
+        "ep50/reviews/claude-ambush-card-r2-2026-08-29.md",
+        "ep50/reviews/claude-q4-return-band-r2-2026-08-29.md"
       ],
       "items": {
         "CARD-COPY-04": {
           "status": "pass",
-          "note": "none。四張 current PNG 已逐張看過；封面先交付神達可埋伏、精材與玉晶光已發動、另外四檔只看風險。卡③④固定七檔同序，卡④改成『神達可埋伏，另外六檔不追』，不再用 ①0／②2 這種內部分桶代替答案。"
+          "note": "none。四張 current PNG 已逐張看過；封面先交付神達可埋伏、精材與玉晶光已發動、另外四檔只看風險。卡②明列原尺、新尺、興勤失準→平手、命中率 42.9%→50.0%，並標示這是對主持人有利的錄後改判；卡③④固定七檔同序。"
         },
         "CARD-COPY-05": {
           "status": "pass",
@@ -220,7 +221,7 @@
         },
         "CARD-PROC-02": {
           "status": "pass",
-          "note": "Codex 逐張檢查 current 1080／240px、來源鏈與用詞；兩名獨立 Codex reviewer 重建候選與規則漂移。Claude R1 攔下 stale receipt、『低檔雙買』無證據、世界排除理由寫錯與 TDCC 手填 gate；修正後 Claude R2 重跑四支 gate、TDCC levels 12–15、mutation 與 current-byte 重生，只剩 published-calls.json 未入版控而 BLOCK；該檔已納入本次提交，依 R2 裁決即等同 PASS_LOCAL_NOT_PUBLISHED。仍為 NOT_PUBLISHED，owner visual signoff 未冒充完成。"
+          "note": "Codex 逐張檢查 current 1080／240px、來源鏈與用詞；兩名獨立 Codex reviewer 重建 Q4 邊界、prior-history cutoff 與 publication 語意。Claude Q4 R1 攔下事後改尺揭露不足、reveal-side large_hit_policy gate 缺口、舊 live 文件與 short 邏輯殘留；R2 結論 PASS，其 P1／P2 建議已以機械推導原尺命中率與卡面壞斷行 gate 關閉。重生後 current bytes 再通過規則、卡面、短影音、source alignment 與 disclosure gates。EP50 仍是 local seal／NOT_PUBLISHED，沒有冒充外部已發布。"
         },
         "CARD-COVER-02": {
           "status": "pass",
@@ -228,24 +229,24 @@
         },
         "CARD-AUD-01": {
           "status": "pass",
-          "note": "primary entry state=newcomer。卡 2 先用 EP48 七檔交付 1 大中／2 中／4 失準；卡 3 與卡 4 固定同一份神達、精材、玉晶光、大中、沛亨、穎崴、信驊七檔與順序。封面先給神達可埋伏，兩檔已發動不追，四檔只看風險；每一格都有角色，不把七檔包成推薦名單。"
+          "note": "primary entry state=newcomer。卡 2 先用 EP48 七檔交付 1 大中／2 中／1 平手／3 失準，並把對主持人有利的錄後改尺完整攤開；卡 3 與卡 4 固定同一份神達、精材、玉晶光、大中、沛亨、穎崴、信驊七檔與順序。封面先給神達可埋伏，兩檔已發動不追，四檔只看風險。"
         }
       },
       "cards": [
         {
           "rel": "下週族群風向/EP50-下週族群風向.html",
-          "sha256": "e2ea0cda038d8eb2a927d9230b4ae6a398af90378149cb69b381c1d5ee89c07a"
+          "sha256": "324c9af2038174d57fe2df20a1b2cade84ceeac89887fba199ef5a4349d3c5ac"
         }
       ],
       "audience": {
-        "brief_sha256": "1a9d7b741fd78b3654b4bcf89c9c9cb9f255a9a938ec3fe6a58de95516d091c5",
+        "brief_sha256": "fbbf5349ffb82de7285de6642e10f946f75f3856fe0c419416f818aa2eb4ae03",
         "audience_version": "1.6",
         "primary_entry_state": "newcomer",
         "scope": "下週族群風向",
         "audience_binding": "override",
         "named_subject": "EP48 七檔正式開獎，以及 EP50 新一輪的神達、精材、玉晶光、大中、沛亨、穎崴、信驊七檔。",
         "current_conflict": "神達的法人買盤已進、股價只小漲且集保大戶比續升；精材與玉晶光已經發動，另外四檔是雙賣或法人分歧，七檔不是同一張推薦名單。",
-        "stock_or_financial_payoff": "先揭露上週一檔大中、兩檔中、四檔失準，再明講本週只有神達屬於可埋伏；精材、玉晶光不追高，另外四檔只看風險。",
+        "stock_or_financial_payoff": "先揭露上週一檔大中、兩檔中、一檔平手、三檔失準，再明講本週只有神達屬於可埋伏；精材、玉晶光不追高，另外四檔只看風險。",
         "next_public_checkpoint": "2026-09-04(Fri) 收盤後按各格事前 profile 開獎；中途不因新聞或主觀印象換股。",
         "canonical_refs": [
           {
@@ -258,7 +259,7 @@
           },
           {
             "rel": "card-format-system.md",
-            "sha256": "6d78652816329ad1dc48fdb0d8567de388526dbe2732b12d1979cb2243548374"
+            "sha256": "5260f45df672db14741387b61ad53f18ce305d7883c6a5a033331fa53a27c793"
           }
         ]
       }

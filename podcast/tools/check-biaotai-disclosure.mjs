@@ -23,12 +23,23 @@ const policyPath = option(
   '--policy',
   path.join(podcastDir, 'data', 'biaotai-policy-q34-r6-2026-08-09.json'),
 )
-const asOf = rawOption('--as-of', undefined)
 const write = process.argv.includes('--write')
 
 try {
-  const expected = deriveQ4Disclosure(podcastDir, { asOf })
   const policy = JSON.parse(fs.readFileSync(policyPath, 'utf8'))
+  const pinnedScope = policy?.q4_disclosure_payload?.record_source ?? {}
+  const asOf = rawOption('--as-of', pinnedScope.as_of)
+  const beforeEpisode = rawOption('--before-episode', pinnedScope.before_episode)
+  if (write && (!process.argv.includes('--as-of') || !process.argv.includes('--before-episode'))) {
+    throw new Error('--write 必須顯式提供 --as-of YYYY-MM-DD 與 --before-episode EP<正整數>')
+  }
+  const publishedCallScope = write ? null : pinnedScope.published_calls
+  const expected = deriveQ4Disclosure(podcastDir, {
+    asOf,
+    beforeEpisode,
+    publishedCallScope,
+    verdictBasis: 'baseline',
+  })
   if (write) {
     policy.q4_disclosure_payload = expected
     fs.writeFileSync(policyPath, `${JSON.stringify(policy, null, 2)}\n`)

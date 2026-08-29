@@ -16,6 +16,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { parseCmp, atomProblems, invalidationAuthorityProblems } from './lib/threshold-grammar.mjs'
 import { evaluationOrderProblems } from './lib/evaluation-plan.mjs'
+import { q4ReturnBandProblems, Q4_RETURN_BAND_DIRECTION } from './lib/q4-return-band.mjs'
 
 const epArg = process.argv[2]
 if (!epArg) {
@@ -53,6 +54,7 @@ const EXPECT_DIR = {
   underperform: ['breakout', 'recover'],
   two_stage_no_chase: ['breakout'],
   risk_reward_no_position: ['breakout'],
+  [Q4_RETURN_BAND_DIRECTION]: ['breakout'],
 }
 function checkAtomDirection(pack, push) {
   const snaps = pack.profile_snapshots ?? {}
@@ -142,6 +144,15 @@ for (const problem of evaluationOrderProblems(contract.evaluation_order)) {
 // 現在發卡端與開獎端匯入同一支 lib/threshold-grammar.mjs，兩邊不可能漂。
 for (const [profileId, prof] of Object.entries(contract.profile_snapshots ?? {})) {
   if (prof?.direction === 'fixed_verdict') continue   // 明文判決，沒有門檻可解析
+  if (prof?.direction === Q4_RETURN_BAND_DIRECTION) {
+    for (const problem of q4ReturnBandProblems(prof)) {
+      errors.push(`profile「${profileId}」的 Q4 入場誘因尺不合格：${problem}`)
+    }
+    if (prof.large_hit_policy !== 'none') {
+      errors.push(`profile「${profileId}」必須明寫 large_hit_policy=none；絕對報酬入場尺不得再被 |excess| 升級覆寫`)
+    }
+    continue
+  }
   const t = prof?.threshold ?? prof?.stage_b_threshold
   if (!t) { errors.push(`profile「${profileId}」缺 threshold／stage_b_threshold`); continue }
   const slots = [['hit', t.hit], ['miss', t.miss]]

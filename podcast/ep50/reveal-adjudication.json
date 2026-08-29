@@ -18,5 +18,63 @@
     "sha256": "c5017bc19d9add48220bd9c6d93d7a253c4118056c7165fa24548f6b9300f72c"
   },
   "profile_snapshots": {},
-  "post_result_adjudication": null
+  "post_result_adjudication": {
+    "schema_version": "post-result-owner-rulings-v1",
+    "source_episode": "EP48",
+    "target_episode": "EP50",
+    "decided_at": "2026-08-29",
+    "authority": "owner",
+    "timing": "post_result",
+    "baseline_policy": "先用 EP48 每檔原始 contract_profile 算 baseline，再套本區 owner ruling；不得回寫 EP48 issuance snapshot。",
+    "authority_provenance": "主持人 2026-08-29 原話：『如果沒漲超過十趴，我覺得正常人都不會想進場，十趴以內，五趴以上這種歸類為平手。』",
+    "profile_snapshots": {
+      "quadrants-v2.q4-divergence-avoid@3": {
+        "direction": "risk_reward_no_position_return_band",
+        "supersedes": "quadrants-v2.q4-divergence-avoid@2",
+        "issued_for_new_calls_from": "EP50",
+        "note": "④看戲別當佈局改按聽眾是否錯過值得進場的個股總報酬評分；公司行動一律採官方事件還原後、保留小數六位的 adj_pct，卡面 published_return_pct／raw return 只作顯示與附註。",
+        "tie_policy": "published_total_return_band",
+        "large_hit_policy": "none",
+        "threshold": {
+          "metric": "individual_total_return_adjusted_pct",
+          "hit_lt": 5,
+          "tie_gte": 5,
+          "tie_lte": 10,
+          "miss_gt": 10
+        },
+        "falsifiability_guard": "用 reveal row 保留小數六位的 adj_pct 判定：個股還原總報酬低於 5% 算中；5% 至 10%（含兩端）算平手；超過 10% 必須判失準。不得改用卡面四位或一位顯示值，也不得再用超額報酬升級大中。"
+      }
+    },
+    "rulings": [
+      {
+        "ruling_id": "EP50-OWNER-EP48-Q4-RETURN-BAND-01",
+        "timing": "post_result",
+        "applies_to": {
+          "source_contract_profile": "quadrants-v2.q4-divergence-avoid@2",
+          "coverage": "all_source_calls"
+        },
+        "effective_profile": "quadrants-v2.q4-divergence-avoid@3",
+        "reason": "主持人明定『看戲別當佈局』要按一般聽眾會不會錯過值得進場的絕對漲幅評分，而不是只因跑贏大盤 2 個百分點就判失準；此 ruling 套用 EP48 全部 Q4 calls，避免只挑興勤單檔改判。"
+      }
+    ],
+    "expected_effects": [
+      {
+        "call_id": "EP48-2316",
+        "baseline_profile": "quadrants-v2.q4-divergence-avoid@2",
+        "effective_profile": "quadrants-v2.q4-divergence-avoid@3",
+        "baseline_verdict": "中",
+        "effective_verdict": "中",
+        "effect_on_host": "unchanged"
+      },
+      {
+        "call_id": "EP48-2428",
+        "baseline_profile": "quadrants-v2.q4-divergence-avoid@2",
+        "effective_profile": "quadrants-v2.q4-divergence-avoid@3",
+        "baseline_verdict": "失準",
+        "effective_verdict": "平手",
+        "effect_on_host": "favorable"
+      }
+    ],
+    "_favorable_effect_disclosure": "本次事後裁定有 1 筆朝主持人有利方向移動：興勤 失準→平手；另有 1 筆不變：楠梓電 中→中。不得把 50.0% 命中率寫成完全沿用事前尺的自然結果。"
+  }
 }

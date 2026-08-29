@@ -255,6 +255,7 @@ EP35 的可複用資料判讀提醒（只有與 thesis 有關才進口播）：
 >
 > - **EP44 華航 2610**：公開 call 同時是 Q1「偷偷埋伏」，又明列買盤 `123,516 → 42,066`（只剩 34.1%）的衰退 qualifier；owner 在看完結果後裁定 **失準→平手**。這不是 Q1 通則，必須在 EP46 target 端有逐檔 typed qualifier＋專用 `fixed_verdict` ruling/profile；缺 qualifier、缺 ruling 或缺 profile 任一項都 **fail-closed**，不得退回純 Q1 尺。
 > - **Q4 @2（EP46 新 call 起事前生效）**：`quadrants-v2.q4-divergence-avoid@2` 把「看戲別當佈局」定義為 risk/reward no-position 警語，`excess <= +2`＝中、`excess > +2`＝失準、**無平手帶**。EP44 原始 @1 不改；owner 另以 EP46 target 的 `timing=post_result` profile-scope ruling 套到 **EP44 全部 @1 Q4 calls**，因此崇越 5434 **平手→中**、智伸科 4551 **中→中**。前兩項改判（華航、崇越）都對主持人有利，artifact 必須明文揭露，不得寫成完全沿用事前尺的自然結果。
+> - **Q4 @3（2026-08-29 owner final；EP50 新 call 起事前生效）**：`quadrants-v2.q4-divergence-avoid@3` 改問「聽眾是否錯過值得進場的漲幅」，只用 reveal row 保留小數六位的個股除權息還原總報酬：`return < 5%`＝中、`5% <= return <= 10%`＝平手、`return > 10%`＝失準；5% 與 10% 都在平手帶，不得改用卡面四位或一位顯示值。`large_hit_policy=none`，不得再被 `|excess|` 升大中。這套尺**只限 Q4**，不得外推 Q1／Q2／Q3，也不得回寫 EP48 的 @2 issuance。EP50 開 EP48 獎時，target-side profile-scope ruling 另留 baseline：楠梓電中→中、興勤失準→平手；EP50 尚未首次公開的新 Q4 calls 則事前採 @3，`forecast-contracts.json.post_result_adjudication` 仍為 `null`。
 >
 > **平手不掛續案（2026-07-31 用戶裁定，取代 Codex R16 Q1 的結案期限機制）**：`verdict=平手` 必填 `case_status="closed"`，**不得**帶 `pending_since`／`resolve_by`／`pending_reason`／`resolved_*`。平手的語意是「這一週分不出勝負」，那本身就是結果；掛著等下集再驗＝同一筆 call 跨兩個窗被算兩次、開獎日還不確定。`calls-stats.mjs` 的「逾 4 週自動計失準」老化邏輯同步廢除。checker 已驗，帶 pending/resolved 欄 BLOCK。
 >
@@ -276,7 +277,7 @@ EP35 的可複用資料判讀提醒（只有與 thesis 有關才進口播）：
 - **開獎數字勘誤不受「不回頭改寫」限制**：footer 的「失準不改寫」管的是**預測 frozen**（不准回頭改當初的 call），不是開獎事實。開獎報酬／pp 算錯＝事實錯誤，必修：重算 strip、重發卡、口播一句交代，`scoring-population.json` 加 `correction_note`。
 - **續用案必上預測卡（2026-07-25 用戶裁定·EP40 微星孤兒案教訓）**：⚠ 2026-07-31 起平手不再掛續案（見上），本條只剩「續用」情形適用：開獎卡上判「續用、下集再驗」的 call，**必須同時在同集預測卡（③④）對應格佔一席**，才算延續公開追蹤；只在開獎卡掛「續用」pill＝下集開獎時沒有母體位置、變孤兒帳。不想再追＝當集明講收案，不准掛著。EP38 微星案例：卡②掛續用但卡③④沒放 → EP40 開獎時無處安放，最後以揭露層收案（落空）不計分。
 - **撤帳條款**：發現私帳已混入公帳（前集已誤計）→ 當集口播**公開撤帳**並講明原因，不默默消失。撤帳本身是內容。
-- **判定詞彙唯一四詞**：`中`／`大中`／`失準`／`平手`（2026-07-31 起第四詞由「未定」改「平手」；歷史卡已公開不追改，統計層以 alias 收）。禁自造判定詞（「兌現」等）。尺：帶內 ±2pp＝平手；說對＝中；說對且 |excess|≥10pp（雙位數）＝大中；說錯＝失準。**事件未到（除權息/法說在窗外）不是四詞之一，走判定次序第 0 步 `data_pending`**（2026-07-31 修：舊寫法把它併進「未定」，會讓「還不能判」跟「判完差距太小」共用一個詞，聽眾與統計都分不出）。**防禦股定位型 call 照定位判**（價貼大盤＝防禦本色如預期＝中），不機械套帶內平手——但此裁定要在口播講明理由。
+- **判定詞彙唯一四詞**：`中`／`大中`／`失準`／`平手`（2026-07-31 起第四詞由「未定」改「平手」；歷史卡已公開不追改，統計層以 alias 收）。禁自造判定詞（「兌現」等）。**實際判定尺以每檔凍結的 versioned contract profile 為準**；一般超額報酬 profile 才用帶內 ±2 個百分點＝平手、說對且 `|excess|>=10` 個百分點＝大中。Q4 @3 改用個股還原總報酬的 5%／10% 入場誘因尺，且不設大中升級。**事件未到（除權息/法說在窗外）不是四詞之一，走判定次序第 0 步 `data_pending`**（2026-07-31 修：舊寫法把它併進「未定」，會讓「還不能判」跟「判完差距太小」共用一個詞，聽眾與統計都分不出）。**防禦股定位型 call 照定位判**（價貼大盤＝防禦本色如預期＝中），不機械套帶內平手——但此裁定要在口播講明理由。
 - **機械 gate（定案前必跑 · EP40 起 live · 雙源版）**：建 `ep<N>/scoring-population.json`——每條需 `broadcast_location`（口播出處 `路徑:L行號`，checker grep 股名）**或** `card_evidence`（上集卡 HTML 路徑，checker grep 股名）至少一項＋`layer`＋`verdict`＋`raw_audio_note`（時間碼＋ASR 變體）＋`expected_strip` 加總宣告。跑 `node tools/check-scoring-population.mjs ep<N>/scoring-population.json`——**BLOCK 條件**：雙源皆無／出處 grep 不到股名／verdict 不在四詞／strip 加總不符。exit 0 才准出開獎卡與計分句。register/掃描條目放 `withdrawn[]` 揭露，不入 `items[]`。範本＝`ep40/scoring-population.json`（18 條雙源）。
 - **卡面同步**：開獎卡 strip 總數＝逐檔計分總檔數；footer **禁**出現「登記日／register 窗」字樣（shot.mjs 已加反洩斷言）；卡面用「個百分點」不用「pp」。
 

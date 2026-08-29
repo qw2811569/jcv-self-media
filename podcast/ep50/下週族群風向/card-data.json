@@ -3,16 +3,16 @@
   "episode": "EP50",
   "friday_carousel_variant": "core4",
   "generated_from": {
-    "verdicts.computed.json": "f3c0402a3e583a2686bf9eb0fb984633a516fbd371adc8660c1ff22e52acb9a1",
-    "scoring-population.json": "53d09df9eacbc70a5cfc4f39a3b3b2fa813ce1b30d2dcbd341a4410dfd50b83a",
+    "verdicts.computed.json": "1fb7c9dcf56a21f0c56c5b0071607456da2e1442f1175e82fce1406a8ffaad82",
+    "scoring-population.json": "fbc884be92765ec42c74d6d52be4e2285eb7a95c86b922e54137db29017b3ec5",
     "biaotai-scan.json": "5bded0e6044ea4a2a26af1984420e82a511e98da3d556b0181e12bc659b9169e",
     "selection-first-pass.json": "ca32195e56e4f1d8b242e15b51ac80006a6a26e6450b457ac0ec83e3b7ff8d89",
     "selection-preflight.json": "2163d54206fc6badc6a7a1926604625e1bab898f43a41c496262db3b8de4ab73",
     "selection-finalization.json": "2ac0dc9c4cec2b67566aa00c0bde16b28c3511bfbf4a07e57e7714a26c265202",
     "biaotai-editorial-override.json": "5047e7924ccabc26c128a0bdcef5d0db539de30d5057722e22683133fb9cf143",
     "tdcc-large-holder-evidence.json": "8f48b44d257b04ae18d43da27a1082698c8dce860d83abbe92bcb3e23290d467",
-    "frozen-calls.json": "5b90dfec656627081bf50b312dc7ddac75384d33a260b7c8b2f8bc8a9137c032",
-    "forecast-contracts.json": "44ecb22b72bbd7ffdbf220ce9c3b0f81317c8d6c3792a7c71d75bd4f903bec80"
+    "frozen-calls.json": "f363fbefa9ab096dfcfa73d8c1a67fbff8e5e5d4a4ae9839493504b723509d76",
+    "forecast-contracts.json": "381b53f4fb43180f5998e5b2d28a34d43b113f438aa93633347c2931cdee1e3b"
   },
   "dates": {
     "issued_at": "2026-08-28",
@@ -26,14 +26,21 @@
     "counts": {
       "大中": 1,
       "中": 2,
+      "失準": 3,
+      "平手": 1
+    },
+    "baseline_counts": {
+      "大中": 1,
+      "中": 2,
       "失準": 4,
       "平手": 0
     },
     "population_count": 7,
     "hit_count": 3,
-    "tie_count": 0,
-    "scored_denominator": 7,
-    "hit_rate_pct": 42.9,
+    "tie_count": 1,
+    "scored_denominator": 6,
+    "hit_rate_pct": 50,
+    "baseline_hit_rate_pct": 42.9,
     "items": [
       {
         "id": "卡④-EP48-9910",
@@ -58,7 +65,11 @@
         "effective_profile": "quadrants-v2.q1-latent@1",
         "baseline_verdict": "失準",
         "post_result_ruling": null,
-        "effect_on_host": null
+        "effect_on_host": null,
+        "metric_values": {
+          "excess_return_vs_taiex_total_return_pp": -5.6003,
+          "individual_total_return_adjusted_pct": -3.125
+        }
       },
       {
         "id": "卡④-EP48-1815",
@@ -83,7 +94,11 @@
         "effective_profile": "quadrants-v2.q2-no-chase@2",
         "baseline_verdict": "失準",
         "post_result_ruling": null,
-        "effect_on_host": null
+        "effect_on_host": null,
+        "metric_values": {
+          "excess_return_vs_taiex_total_return_pp": 9.5783,
+          "individual_total_return_adjusted_pct": 12.053571
+        }
       },
       {
         "id": "卡④-EP48-2615",
@@ -109,7 +124,11 @@
         "effective_profile": "quadrants-v2.q2-no-chase@2",
         "baseline_verdict": "大中",
         "post_result_ruling": null,
-        "effect_on_host": null
+        "effect_on_host": null,
+        "metric_values": {
+          "excess_return_vs_taiex_total_return_pp": -12.9171,
+          "individual_total_return_adjusted_pct": -10.441767
+        }
       },
       {
         "id": "卡④-EP48-3702",
@@ -134,7 +153,11 @@
         "effective_profile": "quadrants-v2.q3-flow-out@1",
         "baseline_verdict": "中",
         "post_result_ruling": null,
-        "effect_on_host": null
+        "effect_on_host": null,
+        "metric_values": {
+          "excess_return_vs_taiex_total_return_pp": -9.103,
+          "individual_total_return_adjusted_pct": -6.627715
+        }
       },
       {
         "id": "卡④-EP48-2481",
@@ -159,7 +182,11 @@
         "effective_profile": "quadrants-v2.q3-flow-out@1",
         "baseline_verdict": "失準",
         "post_result_ruling": null,
-        "effect_on_host": null
+        "effect_on_host": null,
+        "metric_values": {
+          "excess_return_vs_taiex_total_return_pp": 13.3142,
+          "individual_total_return_adjusted_pct": 15.789474
+        }
       },
       {
         "id": "卡④-EP48-2316",
@@ -179,17 +206,25 @@
           "excess = 0.9947 pp（total_return_adjusted）",
           "issuance contract: ep48/forecast-contracts.json#EP48-2316 → quadrants-v2.q4-divergence-avoid@2",
           "invalidation: 本檔契約沒有 invalidation 原子",
-          "baseline: threshold（risk_reward_no_position · no-tie）→ 中"
+          "baseline: threshold（risk_reward_no_position · no-tie）→ 中",
+          "⚠ post-result owner ruling EP50-OWNER-EP48-Q4-RETURN-BAND-01（2026-08-29；非事前 issuance 尺）",
+          "effective quadrants-v2.q4-divergence-avoid@3: individual_total_return_adjusted_pct=3.470032% → 中",
+          "effective large_hit_upgrade: profile.large_hit_policy=none，不套用超額報酬大中升級",
+          "effect disclosure: 中 → 中（unchanged）"
         ],
-        "effective_profile": "quadrants-v2.q4-divergence-avoid@2",
+        "effective_profile": "quadrants-v2.q4-divergence-avoid@3",
         "baseline_verdict": "中",
-        "post_result_ruling": null,
-        "effect_on_host": null
+        "post_result_ruling": "EP50-OWNER-EP48-Q4-RETURN-BAND-01",
+        "effect_on_host": "unchanged",
+        "metric_values": {
+          "excess_return_vs_taiex_total_return_pp": 0.9947,
+          "individual_total_return_adjusted_pct": 3.470032
+        }
       },
       {
         "id": "卡④-EP48-2428",
         "stock": "2428 興勤",
-        "verdict": "失準",
+        "verdict": "平手",
         "excess_pp": 3.2052,
         "layer": "card",
         "spoken_in_broadcast": false,
@@ -204,12 +239,20 @@
           "excess = 3.2052 pp（total_return_adjusted）",
           "issuance contract: ep48/forecast-contracts.json#EP48-2428 → quadrants-v2.q4-divergence-avoid@2",
           "invalidation: 本檔契約沒有 invalidation 原子",
-          "baseline: threshold（risk_reward_no_position · no-tie）→ 失準"
+          "baseline: threshold（risk_reward_no_position · no-tie）→ 失準",
+          "⚠ post-result owner ruling EP50-OWNER-EP48-Q4-RETURN-BAND-01（2026-08-29；非事前 issuance 尺）",
+          "effective quadrants-v2.q4-divergence-avoid@3: individual_total_return_adjusted_pct=5.680473% → 平手",
+          "effective large_hit_upgrade: profile.large_hit_policy=none，不套用超額報酬大中升級",
+          "effect disclosure: 失準 → 平手（favorable）"
         ],
-        "effective_profile": "quadrants-v2.q4-divergence-avoid@2",
+        "effective_profile": "quadrants-v2.q4-divergence-avoid@3",
         "baseline_verdict": "失準",
-        "post_result_ruling": null,
-        "effect_on_host": null
+        "post_result_ruling": "EP50-OWNER-EP48-Q4-RETURN-BAND-01",
+        "effect_on_host": "favorable",
+        "metric_values": {
+          "excess_return_vs_taiex_total_return_pp": 3.2052,
+          "individual_total_return_adjusted_pct": 5.680473
+        }
       }
     ]
   },
@@ -516,16 +559,18 @@
         "podcast/ep46/verdicts.computed.json",
         "podcast/ep48/verdicts.computed.json",
         "podcast/ep50/verdicts.computed.json"
-      ]
+      ],
+      "as_of": "2026-08-28",
+      "before_episode": "EP50"
     },
     "historical_record": {
       "published_count": 12,
       "opened_count": 12,
       "pending_count": 0,
-      "tie_count": 0,
-      "effective_denominator": 12,
+      "tie_count": 1,
+      "effective_denominator": 11,
       "hit_count": 8,
-      "miss_count": 4
+      "miss_count": 3
     },
     "opened_pairs": [
       {
@@ -638,12 +683,13 @@
             "stock_id": "2428",
             "name": "興勤",
             "excess_pp": 3.2052,
-            "verdict": "失準"
+            "verdict": "平手"
           }
         ]
       }
     ],
-    "card_copy": "④ 歷史發布 12 筆，其中 0 筆尚未開獎；已開獎 12 筆為 8 中、0 平手、4 失準。"
+    "card_copy": "④ 歷史發布 12 筆，其中 0 筆尚未開獎；已開獎 12 筆為 8 中、1 平手、3 失準。"
   },
+  "post_result_ruling_disclosure": "錄後改尺（對主持人有利）｜原尺：贏大盤逾 2 個百分點＝失準；新尺：個股總報酬 5%–10%＝平手。興勤失準→平手，命中率 42.9%→50.0%。",
   "empty_quadrants": []
 }

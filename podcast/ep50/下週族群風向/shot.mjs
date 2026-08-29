@@ -325,10 +325,10 @@ const tdccEvidence = readJson(TDCC_EVIDENCE_PATH)
 const profileSourceContracts = readJson(EP48_CONTRACTS_PATH)
 // Card② 是 EP48 開獎，不是四象限的「第二格」。四份 authority 必須與
 // 本次已完成的 verdict pipeline 完全一致，renderer 不自行重算數字。
-ensure(sha256(VERDICTS_PATH) === 'f3c0402a3e583a2686bf9eb0fb984633a516fbd371adc8660c1ff22e52acb9a1', 'Card② verdicts authority 漂移；禁止繼續出圖')
-ensure(sha256(SCORING_PATH) === '53d09df9eacbc70a5cfc4f39a3b3b2fa813ce1b30d2dcbd341a4410dfd50b83a', 'Card② scoring authority 漂移；禁止繼續出圖')
+ensure(sha256(VERDICTS_PATH) === '1fb7c9dcf56a21f0c56c5b0071607456da2e1442f1175e82fce1406a8ffaad82', 'Card② verdicts authority 漂移；禁止繼續出圖')
+ensure(sha256(SCORING_PATH) === 'fbc884be92765ec42c74d6d52be4e2285eb7a95c86b922e54137db29017b3ec5', 'Card② scoring authority 漂移；禁止繼續出圖')
 ensure(sha256(DEFINITION_LOCK_PATH) === '9e221d547b8bb7abe0f09bd4be1d08edb08d6966cca16437c676beff7083d3c8', 'Card② definition lock 漂移；禁止繼續出圖')
-ensure(sha256(REVEAL_ADJUDICATION_PATH) === '2cea60dfe88a9b6a1050474f6104a5f48d380177256c55c75f62f013bca291d4', 'Card② reveal adjudication authority 漂移；禁止繼續出圖')
+ensure(sha256(REVEAL_ADJUDICATION_PATH) === '0157bad940a1b82b3ed33b24047f1b14bf2292722d5ffbfc99b5d3be1cae0e7c', 'Card② reveal adjudication authority 漂移；禁止繼續出圖')
 const episode = Number(scan.metadata?.episode)
 ensure(episode === 50, `biaotai-scan episode 應為 50，實際 ${scan.metadata?.episode}`)
 ensure(verdicts.episode === 'ep50', `verdicts episode 應為 ep50，實際 ${verdicts.episode}`)
@@ -565,11 +565,18 @@ const exitNames = exits.map((item) => displayStockName(item.name))
 ensure(exitNames.length === exits.length && exitNames.every(Boolean), '退場名單缺公開股名')
 const displayRuleVersion = String(scan.metadata.rule_version).replace(/-\d{4}-\d{2}-\d{2}$/, '')
 
+const prospectiveQ4ProfileId = 'quadrants-v2.q4-divergence-avoid@3'
+const ownerAdjudication = revealAdjudication.post_result_adjudication
+ensure(ownerAdjudication?.authority === 'owner' && ownerAdjudication?.timing === 'post_result', 'EP48→EP50 owner adjudication 缺失或授權不符')
+ensure(ownerAdjudication.source_episode === 'EP48' && ownerAdjudication.target_episode === 'EP50', 'EP48→EP50 owner adjudication 集數指向漂移')
+const prospectiveQ4Profile = ownerAdjudication.profile_snapshots?.[prospectiveQ4ProfileId]
+ensure(prospectiveQ4Profile, `owner adjudication 缺 ${prospectiveQ4ProfileId}`)
+
 const profileByQuadrant = {
   1: 'quadrants-v2.q1-latent@1',
   2: 'quadrants-v2.q2-no-chase@2',
   3: 'quadrants-v2.q3-flow-out@1',
-  4: 'quadrants-v2.q4-divergence-avoid@2',
+  4: prospectiveQ4ProfileId,
 }
 const stanceByQuadrant = {
   1: '法人買＋價沒動',
@@ -587,8 +594,10 @@ const statusCodeForStock = (stock) => {
 }
 const requiredProfiles = Object.values(profileByQuadrant)
 const profileSnapshots = Object.fromEntries(requiredProfiles.map((profile) => {
-  const snapshot = profileSourceContracts.profile_snapshots?.[profile]
-  ensure(snapshot, `EP48 forecast-contracts 缺人工定案 profile snapshot：${profile}`)
+  const snapshot = profile === prospectiveQ4ProfileId
+    ? prospectiveQ4Profile
+    : profileSourceContracts.profile_snapshots?.[profile]
+  ensure(snapshot, `找不到人工定案 profile snapshot：${profile}`)
   if (profile === 'quadrants-v2.q3-flow-out@1') {
     ensure(snapshot.direction === 'underperform', 'Q3 @1 必須是 underperform contract')
     ensure(snapshot.threshold?.metric === 'excess_return_vs_taiex_total_return_pp', 'Q3 @1 metric 漂移')
@@ -597,9 +606,11 @@ const profileSnapshots = Object.fromEntries(requiredProfiles.map((profile) => {
   }
   return [profile, snapshot]
 }))
-ensure(profileSnapshots['quadrants-v2.q4-divergence-avoid@2']?.tie_policy === 'none', 'EP50 新發行 Q4 必須使用 @2 no-tie')
-const q4MissThreshold = profileSnapshots['quadrants-v2.q4-divergence-avoid@2']?.threshold?.miss
-ensure(q4MissThreshold === 'excess > +2', 'Q4 可否證界線漂移；不得把「看戲」寫成永遠不會錯')
+const q4Prospective = profileSnapshots[prospectiveQ4ProfileId]
+ensure(q4Prospective.direction === 'risk_reward_no_position_return_band', 'EP50 新發行 Q4 必須使用 @3 絕對報酬入場尺')
+ensure(q4Prospective.threshold?.metric === 'individual_total_return_adjusted_pct', 'Q4 @3 必須使用未四捨五入的還原總報酬')
+ensure(q4Prospective.threshold?.hit_lt === 5 && q4Prospective.threshold?.tie_gte === 5 && q4Prospective.threshold?.tie_lte === 10 && q4Prospective.threshold?.miss_gt === 10, 'Q4 @3 的 5%／10% 邊界漂移')
+ensure(q4Prospective.large_hit_policy === 'none', 'Q4 @3 不得被超額報酬大中升級覆寫')
 const revealProfileSource = definitionLock.scoring_population?.source_contract_snapshot
 const revealPopulationSource = definitionLock.scoring_population?.source_published_snapshot
 ensure(revealProfileSource?.path === 'ep48/forecast-contracts.json' && revealProfileSource.sha256 === sha256(EP48_CONTRACTS_PATH), 'definition-lock source contract mirror 漂移')
@@ -607,7 +618,7 @@ ensure(revealPopulationSource?.path === 'ep48/published-calls.json' && revealPop
 ensure(revealAdjudication.target_episode === 'EP50' && revealAdjudication.source_episode === 'EP48', 'reveal-adjudication 集數指向漂移')
 ensure(sameJson(revealAdjudication.reveal_profile_source, revealProfileSource), 'reveal-adjudication contract source 與 definition-lock 不同')
 ensure(sameJson(revealAdjudication.reveal_population_source, revealPopulationSource), 'reveal-adjudication population source 與 definition-lock 不同')
-ensure(revealAdjudication.post_result_adjudication === null, 'EP48→EP50 不得帶入舊集 post-result adjudication')
+ensure(ownerAdjudication.rulings?.some((ruling) => ruling.effective_profile === prospectiveQ4ProfileId), 'EP48→EP50 owner adjudication 沒有套用 Q4 @3')
 
 const contracts = selected.map((stock) => ({
   call_id: `EP${episode}-${stock.stock_id}`,
@@ -636,8 +647,8 @@ const forecastContracts = {
   episode: `EP${episode}`,
   issued_at: issuedAt,
   parent_population: 'published-calls.json',
-  _note: `contracts[]／profile_snapshots 是 EP50 卡④新發行 ${selected.length} 檔；reveal_* 只 pin 住 EP48→EP50 開獎母體。本輪 post_result_adjudication 必須為 null，兩條責任不得混用。`,
-  note: `EP50 卡④新發行 ${selected.length} 檔採 ${quadrantCountCopy} 公開母體；Q1 依 pre-publication 書面覆寫回到主持人已定的各 500 張、週漲幅不超過 3% 與 TDCC 大戶未下降規則。逐檔只按 quadrants-v2 profile threshold 開獎。EP48→EP50 的開獎 baseline 另回讀 ep48/forecast-contracts.json。`,
+  _note: `contracts[]／profile_snapshots 是 EP50 卡④新發行 ${selected.length} 檔；reveal_* 只 pin 住 EP48→EP50 開獎母體。EP48 的錄後裁定只留在 reveal-adjudication.json，不得倒灌本集新 call 線。`,
+  note: `EP50 卡④新發行 ${selected.length} 檔採 ${quadrantCountCopy} 公開母體；Q1 依 pre-publication 書面覆寫回到主持人已定的各 500 張、週漲幅不超過 3% 與 TDCC 大戶未下降規則。Q4 從本集起事前採 @3：還原總報酬低於 5% 算中、5% 至 10% 算平手、超過 10% 算失準。EP48→EP50 的 baseline 與錄後裁定另由 reveal-adjudication.json 留痕。`,
   reveal_profile_source: revealProfileSource,
   reveal_population_source: revealPopulationSource,
   window: { start: predictionStart, end: predictionEnd },
@@ -672,7 +683,7 @@ const forecastContracts = {
     q2_entry_baseline: scan.q2_entry_baseline,
     q2_entry_review_eligible: scan.metadata.q2_entry_review_eligible,
   },
-  post_result_adjudication: revealAdjudication.post_result_adjudication,
+  post_result_adjudication: null,
   contracts,
   reveal_episode: `EP${nextRevealEpisode}`,
   _call_id_convention: 'call_id 一律 EP<N>-<四碼代號>；人口由 published-calls.json 管。',
@@ -743,7 +754,7 @@ const frozenCalls = {
         ? `② 法人買＋價已動：週報酬 ${fmtSigned(stock.adjusted_return_pct, 2)}%，觀察窗若跑贏加權報酬指數，勸退語判失準。`
         : stock.quadrant === 3
           ? `${q3Semantics.public_label}：週報酬 ${fmtSigned(stock.adjusted_return_pct, 2)}%，流出要避；期末超額低於 −2 個百分點算中。`
-          : `④ 外資投信對做／背離：週報酬 ${fmtSigned(stock.adjusted_return_pct, 2)}%，「看戲別當佈局」採 @2 no-tie；期末超額不高於 +2 個百分點算中。`
+          : `④ 外資投信對做／背離：週報酬 ${fmtSigned(stock.adjusted_return_pct, 2)}%，「看戲別當佈局」採 @3 入場誘因尺；還原總報酬低於 5% 算中、5% 至 10% 算平手、超過 10% 算失準。`
     return {
       call_id: `EP${episode}-${stock.stock_id}`,
       group: stock.name,
@@ -780,7 +791,9 @@ const frozenCalls = {
           source: 'biaotai-scan.json quadrant_semantics.q3',
         }] : []),
       ],
-      invalidation_policy: '未另列 call-level invalidation；只按 contract_profile 的期末超額報酬 threshold 判定。',
+      invalidation_policy: stock.quadrant === 4
+        ? '未另列 call-level invalidation；只按 contract_profile 的個股還原總報酬 threshold 判定。'
+        : '未另列 call-level invalidation；只按 contract_profile 的期末超額報酬 threshold 判定。',
       spoken_evidence: 'ep50/下週族群風向/EP50-下週族群風向.html#quadrant-ranking',
     }
   }),
@@ -795,7 +808,7 @@ const expectedOpeningRoster = [
   { code: '3702', name: '大聯大', verdict: '中' },
   { code: '2481', name: '強茂', verdict: '失準' },
   { code: '2316', name: '楠梓電', verdict: '中' },
-  { code: '2428', name: '興勤', verdict: '失準' },
+  { code: '2428', name: '興勤', verdict: '平手' },
 ]
 ensure(sameJson(
   (verdicts.results ?? []).map(({ code, name, verdict }) => ({ code: String(code), name, verdict })),
@@ -806,11 +819,18 @@ const scoreCounts = (verdicts.results ?? []).reduce((out, item) => {
   out[item.verdict] = (out[item.verdict] ?? 0) + 1
   return out
 }, { 大中: 0, 中: 0, 失準: 0, 平手: 0 })
+const baselineScoreCounts = (verdicts.results ?? []).reduce((out, item) => {
+  const baseline = item.baseline_verdict ?? item.verdict
+  out[baseline] = (out[baseline] ?? 0) + 1
+  return out
+}, { 大中: 0, 中: 0, 失準: 0, 平手: 0 })
 for (const verdict of ['大中', '中', '失準', '平手']) {
   ensure(scoreCounts[verdict] === verdicts.strip?.[verdict], `${verdict} 計數與 verdicts.strip 不同`)
   ensure(scoreCounts[verdict] === scoring.expected_strip?.[verdict], `${verdict} 計數與 scoring.expected_strip 不同`)
+  ensure(baselineScoreCounts[verdict] === verdicts.baseline_strip?.[verdict], `${verdict} 原尺計數與 verdicts.baseline_strip 不同`)
 }
-ensure(sameJson(scoreCounts, { 大中: 1, 中: 2, 失準: 4, 平手: 0 }), 'Card② 計分條不是 1／2／4／0')
+ensure(sameJson(scoreCounts, { 大中: 1, 中: 2, 失準: 3, 平手: 1 }), 'Card② 計分條不是 1／2／3／1')
+ensure(sameJson(baselineScoreCounts, { 大中: 1, 中: 2, 失準: 4, 平手: 0 }), 'Card② 原尺計分條不是 1／2／4／0')
 const hitCount = scoreCounts.大中 + scoreCounts.中
 const decidedCount = hitCount + scoreCounts.失準
 const denominator = scoreCounts.大中 + scoreCounts.中 + scoreCounts.失準
@@ -818,14 +838,59 @@ ensure(decidedCount === denominator, '已決檔數與命中率分母不同')
 const hitRate = hitCount / denominator * 100
 ensure(Math.round(hitRate * 10) / 10 === verdicts.hit_rate_pct, '命中率無法由 strip 反算')
 ensure(verdicts.hit_rate_pct === scoring.hit_rate_pct, 'verdicts 與 scoring 命中率不同')
+const baselineHitCount = baselineScoreCounts.大中 + baselineScoreCounts.中
+const baselineDenominator = baselineHitCount + baselineScoreCounts.失準
+const baselineHitRate = baselineHitCount / baselineDenominator * 100
+ensure(Math.round(baselineHitRate * 10) / 10 === verdicts.baseline_hit_rate_pct, '原尺命中率無法由 baseline_strip 反算')
 
 const scoringByCode = new Map(scoring.items.map((item) => [parseStock(item.stock).code, item]))
+const ownerEffects = ownerAdjudication.expected_effects ?? []
+const ownerEffectsByCall = new Map(ownerEffects.map((effect) => [effect.call_id, effect]))
+ensure(ownerEffectsByCall.size === ownerEffects.length, 'owner adjudication expected_effects call_id 重複')
+const ownerRulings = ownerAdjudication.rulings ?? []
+const ownerRulingsById = new Map(ownerRulings.map((ruling) => [ruling.ruling_id, ruling]))
+ensure(ownerRulingsById.size === ownerRulings.length, 'owner adjudication ruling_id 重複')
+const hostVerdictRank = new Map([['失準', 0], ['平手', 1], ['中', 2], ['大中', 3]])
+const deriveHostEffect = (baseline, effective) => {
+  ensure(hostVerdictRank.has(baseline) && hostVerdictRank.has(effective), `無法推導 effect_on_host：${baseline}→${effective}`)
+  const delta = hostVerdictRank.get(effective) - hostVerdictRank.get(baseline)
+  return delta > 0 ? 'favorable' : delta < 0 ? 'unfavorable' : 'unchanged'
+}
 const openingItems = verdicts.results.map((result) => {
   const item = scoringByCode.get(String(result.code))
   ensure(item, `scoring 找不到 ${result.code}`)
   ensure(item.verdict === result.verdict, `${result.code} verdict drift`)
   ensure(Math.abs(Number(item.excess_pp) - Number(result.excess_pp)) < 0.0001, `${result.code} excess drift`)
-  return { ...item, verdict: result.verdict, excess_pp: result.excess_pp }
+  ensure(item.contract_profile === result.issuance_profile, `${result.code} issuance profile drift`)
+  ensure(item.effective_profile === result.profile, `${result.code} effective profile drift`)
+  ensure(item.baseline_verdict === result.baseline_verdict, `${result.code} baseline verdict drift`)
+  ensure(item.post_result_ruling === result.post_result_ruling, `${result.code} post-result ruling drift`)
+  ensure(sameJson(item.metric_values, result.metric_values), `${result.code} metric values drift`)
+
+  const expectedEffect = ownerEffectsByCall.get(result.call_id) ?? null
+  let derivedEffect = null
+  if (result.post_result_ruling) {
+    const ruling = ownerRulingsById.get(result.post_result_ruling)
+    ensure(ruling, `${result.code} owner adjudication 找不到 ruling ${result.post_result_ruling}`)
+    ensure(expectedEffect, `${result.code} 錄後改判缺 expected_effects`)
+    ensure(ruling.effective_profile === result.profile, `${result.code} ruling effective profile drift`)
+    ensure(expectedEffect.baseline_profile === result.issuance_profile, `${result.code} expected baseline profile drift`)
+    ensure(expectedEffect.effective_profile === result.profile, `${result.code} expected effective profile drift`)
+    ensure(expectedEffect.baseline_verdict === result.baseline_verdict, `${result.code} expected baseline verdict drift`)
+    ensure(expectedEffect.effective_verdict === result.verdict, `${result.code} expected effective verdict drift`)
+    derivedEffect = deriveHostEffect(result.baseline_verdict, result.verdict)
+    ensure(expectedEffect.effect_on_host === derivedEffect, `${result.code} owner effect_on_host 無法由 verdict 推導`)
+    ensure(item.effect_on_host === derivedEffect, `${result.code} scoring effect_on_host drift`)
+  } else {
+    ensure(!expectedEffect, `${result.code} 有 expected_effects 卻沒有錄後 ruling`)
+    ensure(item.effect_on_host == null, `${result.code} 沒有錄後 ruling 卻帶 effect_on_host`)
+  }
+  return {
+    ...item,
+    verdict: result.verdict,
+    excess_pp: result.excess_pp,
+    effect_on_host: derivedEffect,
+  }
 })
 const adjustedOpeningItems = openingItems.filter((item) => {
   const raw = Number(item.raw_return_pct)
@@ -852,6 +917,16 @@ const openingRows = openingItems.map((item) => {
   const excessWord = item.excess_pp >= 0
     ? `領先大盤 ${fmtNumber(Math.abs(item.excess_pp), 1)} 個百分點`
     : `落後大盤 ${fmtNumber(Math.abs(item.excess_pp), 1)} 個百分點`
+  const isReturnBandRuling = item.effective_profile === prospectiveQ4ProfileId
+  const exactAdjustedReturn = Number(item.metric_values?.individual_total_return_adjusted_pct)
+  if (isReturnBandRuling) ensure(Number.isFinite(exactAdjustedReturn), `${stock.code} Q4 錄後新尺缺未四捨五入還原總報酬`)
+  const decisiveMetricWord = isReturnBandRuling
+    ? exactAdjustedReturn < q4Prospective.threshold.hit_lt
+      ? '錄後新尺：低於 5%，算中'
+      : exactAdjustedReturn <= q4Prospective.threshold.tie_lte
+        ? '錄後新尺：5%–10%，算平手'
+        : '錄後新尺：超過 10%，算失準'
+    : excessWord
   const rawReturn = Number(item.raw_return_pct)
   const adjusted = Math.abs(rawReturn - publishedReturn) > 0.05
   const rawReturnWord = rawReturn >= 0
@@ -860,7 +935,7 @@ const openingRows = openingItems.map((item) => {
   const adjustmentNote = adjusted
     ? `<span class="mini adjustment">含除息還原（盤面原始${rawReturnWord}）</span>`
     : ''
-  return `<tr data-call-count="1" data-verdict="${verdict.key}"><td>${escapeHtml(displayStockName(stock.name))} ${stock.code}<span class="mini">${escapeHtml(item.slot)}</span></td><td class="actual ${publishedReturn >= 0 ? 'up' : 'down'}">${returnWord}<span class="mini">${excessWord}</span>${adjustmentNote}</td><td class="verdict"><span class="pill ${verdict.pill}">${item.verdict}</span></td></tr>`
+  return `<tr data-call-count="1" data-verdict="${verdict.key}"><td>${escapeHtml(displayStockName(stock.name))} ${stock.code}<span class="mini">${escapeHtml(item.slot)}</span></td><td class="actual ${publishedReturn >= 0 ? 'up' : 'down'}">${returnWord}<span class="mini">${decisiveMetricWord}</span>${adjustmentNote}</td><td class="verdict"><span class="pill ${verdict.pill}">${item.verdict}</span></td></tr>`
 }).join('\n')
 
 const statusText = (stock) => escapeHtml(stock.status)
@@ -898,7 +973,60 @@ const q1Stocks = q1Selected.map(stockSummary).join('\n')
 const q2Stocks = q2Selected.map(stockSummary).join('\n')
 const q3Stocks = q3Selected.map(stockSummary).join('\n')
 const q4Stocks = q4Selected.map(stockSummary).join('\n')
-const q4DisclosureCopy = String(scan.q4_disclosure?.card_copy ?? '')
+const effectiveQ4Disclosure = structuredClone(scan.q4_disclosure)
+effectiveQ4Disclosure.record_source = {
+  ...effectiveQ4Disclosure.record_source,
+  as_of: dateOnly(scan.metadata.selection_week_end),
+  before_episode: `EP${episode}`,
+}
+const currentQ4Verdicts = new Map((verdicts.results ?? [])
+  .filter((result) => result.quadrant === 4)
+  .map((result) => [result.call_id, result]))
+for (const pair of effectiveQ4Disclosure?.opened_pairs ?? []) {
+  for (const call of pair.calls ?? []) {
+    const current = currentQ4Verdicts.get(call.call_id)
+    if (!current) continue
+    call.verdict = current.verdict
+    call.excess_pp = current.excess_pp
+  }
+}
+const openedQ4Calls = (effectiveQ4Disclosure?.opened_pairs ?? []).flatMap((pair) => pair.calls ?? [])
+const q4HitCount = openedQ4Calls.filter((call) => call.verdict === '中' || call.verdict === '大中').length
+const q4TieCount = openedQ4Calls.filter((call) => call.verdict === '平手').length
+const q4MissCount = openedQ4Calls.filter((call) => call.verdict === '失準').length
+ensure(q4HitCount + q4TieCount + q4MissCount === openedQ4Calls.length, 'Q4 歷史揭露含未知 verdict')
+effectiveQ4Disclosure.historical_record = {
+  ...effectiveQ4Disclosure.historical_record,
+  opened_count: openedQ4Calls.length,
+  pending_count: effectiveQ4Disclosure.historical_record.published_count - openedQ4Calls.length,
+  tie_count: q4TieCount,
+  effective_denominator: q4HitCount + q4MissCount,
+  hit_count: q4HitCount,
+  miss_count: q4MissCount,
+}
+effectiveQ4Disclosure.card_copy = `④ 歷史發布 ${effectiveQ4Disclosure.historical_record.published_count} 筆，其中 ${effectiveQ4Disclosure.historical_record.pending_count} 筆尚未開獎；已開獎 ${effectiveQ4Disclosure.historical_record.opened_count} 筆為 ${q4HitCount} 中、${q4TieCount} 平手、${q4MissCount} 失準。`
+const q4DisclosureCopy = String(effectiveQ4Disclosure.card_copy ?? '')
+const rulingChanges = openingItems.filter((item) => item.baseline_verdict !== item.verdict)
+ensure(rulingChanges.length === 1, `卡②應有且只有 1 筆錄後改判，實際 ${rulingChanges.length}`)
+const rulingChange = rulingChanges[0]
+ensure(rulingChange.effect_on_host === 'favorable', `${rulingChange.stock} 錄後改判未標 favorable`)
+const sourceQ4Profile = profileSourceContracts.profile_snapshots?.[rulingChange.contract_profile]
+ensure(sourceQ4Profile?.direction === 'risk_reward_no_position', `${rulingChange.stock} 原尺不是 Q4 risk_reward_no_position`)
+const sourceMissMatch = String(sourceQ4Profile.threshold?.miss ?? '').match(/^excess > \+?(\d+(?:\.\d+)?)$/)
+ensure(sourceMissMatch, `${rulingChange.stock} 原尺 miss threshold 無法公開轉譯`)
+const sourceMissPp = Number(sourceMissMatch[1])
+const rulingStock = parseStock(rulingChange.stock)
+const rulingDisclosureClaims = [
+  '對主持人有利',
+  `原尺：贏大盤逾 ${fmtNumber(sourceMissPp, 0)} 個百分點＝失準`,
+  `新尺：個股總報酬 ${fmtNumber(q4Prospective.threshold.tie_gte, 0)}%–${fmtNumber(q4Prospective.threshold.tie_lte, 0)}%＝平手`,
+  `${rulingStock.name}${rulingChange.baseline_verdict}→${rulingChange.verdict}`,
+  `命中率 ${fmtNumber(verdicts.baseline_hit_rate_pct, 1)}%→${fmtNumber(verdicts.hit_rate_pct, 1)}%`,
+]
+const rulingDisclosureLead = `錄後改尺（${rulingDisclosureClaims[0]}）｜${rulingDisclosureClaims[1]}；${rulingDisclosureClaims[2]}。${rulingDisclosureClaims[3]}，`
+const rulingDisclosureRate = `${rulingDisclosureClaims[4]}。`
+const postResultRulingDisclosureCopy = `${rulingDisclosureLead}${rulingDisclosureRate}`
+const postResultRulingDisclosureHtml = `${escapeHtml(rulingDisclosureLead)}<span class="nowrap">${escapeHtml(rulingDisclosureRate)}</span>`
 if (q4Selected.length > 0) ensure(q4DisclosureCopy.length > 0, 'Q4 有公開席次但 scan.q4_disclosure.card_copy 缺失')
 const q4Disclosure = q4Selected.length > 0 ? `<div class="q-disclosure">${escapeHtml(q4DisclosureCopy)}</div>` : ''
 
@@ -928,11 +1056,13 @@ const cardData = {
   },
   score: {
     counts: scoreCounts,
+    baseline_counts: baselineScoreCounts,
     population_count: openingItems.length,
     hit_count: hitCount,
     tie_count: scoreCounts.平手,
     scored_denominator: denominator,
     hit_rate_pct: verdicts.hit_rate_pct,
+    baseline_hit_rate_pct: verdicts.baseline_hit_rate_pct,
     items: openingItems,
   },
   exit_population: {
@@ -993,7 +1123,8 @@ const cardData = {
   excluded_by_preflight: frozenCalls.excluded_by_preflight,
   excluded_by_editorial_override: frozenCalls.excluded_by_editorial_override,
   q1_non_promotion_evidence: frozenCalls.q1_non_promotion_evidence,
-  q4_disclosure: scan.q4_disclosure,
+  q4_disclosure: effectiveQ4Disclosure,
+  post_result_ruling_disclosure: postResultRulingDisclosureCopy,
   empty_quadrants: emptyQuadrants,
 }
 const stagedCardDataPath = stagedPath(CARD_DATA)
@@ -1027,6 +1158,7 @@ body{font-family:"Noto Sans TC",sans-serif;padding:40px;display:flex;flex-wrap:w
 .inner-title{position:relative;z-index:2;margin-top:18px;font-family:"Noto Serif TC","Songti TC",serif;font-size:48px;font-weight:900;line-height:1.22;letter-spacing:8px;color:var(--ink)}.inner-title .o{color:var(--orange)}.inner-note{position:relative;z-index:2;margin-top:10px;font-size:20px;font-weight:500;line-height:1.45;color:var(--gloss)}.inner-note b{font-weight:900;color:var(--ink)}
 .score{position:relative;z-index:2;display:flex;gap:24px;align-items:baseline;margin-top:12px}.score-item{display:flex;gap:7px;align-items:baseline;white-space:nowrap;flex:none}.score-item .n{font-family:'Gloock',serif;font-size:48px;line-height:1;color:var(--ink)}.score-item .n.big{color:var(--orange)}.score-item .n.miss{color:var(--grey)}.score-item .t{font-size:20px;font-weight:900;color:var(--gloss)}.score .strip-note{font-size:20px;font-weight:700;line-height:1.4;color:var(--gloss);margin-left:2px;max-width:270px}.score .strip-note b{font-family:'Gloock',serif;font-size:27px;color:var(--orange);font-weight:400}
 .open-table{position:relative;z-index:2;width:100%;border-collapse:collapse;margin-top:9px;table-layout:fixed}.open-table col:nth-child(1){width:38%}.open-table col:nth-child(2){width:48%}.open-table col:nth-child(3){width:14%}.open-table th{padding:0 5px 9px;border-bottom:2px solid var(--line);font-size:20px;font-weight:700;color:var(--gloss);text-align:left}.open-table th:last-child{text-align:right}.open-table td{padding:5px;border-bottom:1px solid var(--line);vertical-align:middle;font-size:23px;font-weight:700;line-height:1.2;color:var(--ink)}.open-table td.actual{font-weight:900}.open-table td.verdict{text-align:right}.mini{display:block;margin-top:1px;font-size:20px;font-weight:500;color:var(--gloss)}.mini.adjustment{font-size:15px;font-weight:700;color:var(--orange)}.pill{display:inline-block;min-width:76px;padding:5px 10px;border-radius:18px;text-align:center;font-size:22px;font-weight:900;letter-spacing:.5px}.p-big{background:var(--orange);color:var(--cream)}.p-hit{border:2px solid var(--orange);color:var(--orange)}.p-miss{background:var(--grey);color:var(--cream)}.p-keep{border:2px solid var(--line);color:var(--gloss)}
+.ruling-disclosure{position:relative;z-index:2;margin-top:13px;padding:8px 13px;border-left:4px solid var(--orange);font-size:16px;font-weight:700;line-height:1.42;color:var(--gloss)}.ruling-disclosure b{color:var(--orange);font-weight:900}.ruling-disclosure .nowrap{white-space:nowrap}
 .market-score{position:relative;z-index:2;display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-top:17px}.market-stat{padding:14px 16px;border-top:3px solid var(--orange);background:rgba(216,205,186,.23)}.market-stat .k{font-family:'PlexMonoB',monospace;font-size:18px;color:var(--gloss);letter-spacing:.7px}.market-stat .v{margin-top:4px;font-family:'Gloock',serif;font-size:31px;color:var(--ink);line-height:1}.market-stat .s{margin-top:4px;font-size:19px;font-weight:700;color:var(--gloss)}
 .matrix{position:relative;z-index:2;width:100%;border-collapse:collapse;margin-top:16px;table-layout:fixed}.matrix col:nth-child(1){width:28%}.matrix col:nth-child(2){width:17%}.matrix col:nth-child(3){width:17%}.matrix col:nth-child(4){width:16%}.matrix col:nth-child(5){width:22%}.matrix th{padding:0 4px 10px;border-bottom:2px solid var(--line);font-size:20px;font-weight:700;color:var(--gloss);text-align:right}.matrix th:first-child{text-align:left}.matrix td{padding:10px 4px;border-bottom:1px solid var(--line);font-size:23px;font-weight:900;text-align:right;vertical-align:middle;color:var(--ink)}.matrix td:first-child{text-align:left}.matrix .sub{display:block;margin-top:2px;font-size:18px;font-weight:500;color:var(--gloss)}.matrix .nature{font-size:18px;line-height:1.28}
 .exit-list{position:relative;z-index:2;margin-top:17px;padding:13px 17px;border-left:4px solid var(--orange);font-size:20px;font-weight:700;line-height:1.42;color:var(--gloss)}.exit-list b{font-weight:900;color:var(--ink)}
@@ -1067,8 +1199,9 @@ body{font-family:"Noto Sans TC",sans-serif;padding:40px;display:flex;flex-wrap:w
         <thead><tr><th>上週 call</th><th>本週實際</th><th>判定</th></tr></thead>
         <tbody>${openingRows}</tbody>
       </table>
+      <div class="ruling-disclosure">${postResultRulingDisclosureHtml}</div>
       <div class="wm">開獎</div>
-      <div class="foot"><span>本週實際窗 <span data-date="${actualStart}"></span>→<span data-date="${asOf}"></span> · 失準項目不回頭改寫</span><span>還原總報酬扣加權報酬指數</span></div>
+      <div class="foot"><span>本週實際窗 <span data-date="${actualStart}"></span>→<span data-date="${asOf}"></span></span><span>公司行動採還原總報酬</span></div>
     </div>
   </section>
 
@@ -1107,7 +1240,7 @@ ${q2Stocks}
 ${q3Stocks}
         </article>
         <article class="quad brown" data-quadrant="4">
-          <div class="quad-label"><span class="dot"></span>④ 外資投信對做／背離</div><h3>看戲別當佈局</h3><div class="rule">贏大盤超過 2 個百分點＝失準</div>
+          <div class="quad-label"><span class="dot"></span>④ 外資投信對做／背離</div><h3>看戲別當佈局</h3><div class="rule">總報酬低於 5%＝中 · 5%–10%＝平手 · 超過 10%＝失準</div>
 ${q4Stocks}
 ${q4Disclosure}
         </article>
@@ -1206,6 +1339,7 @@ const customQa = await page.evaluate(() => {
     matrixText,
     quadrantsText: quadrants.innerText,
     footerOpening: document.querySelector('[data-role="opening"] .foot')?.innerText ?? '',
+    rulingDisclosure: document.querySelector('[data-role="opening"] .ruling-disclosure')?.innerText ?? '',
     q3Label: quadrants.querySelector('[data-quadrant="3"] .quad-label')?.innerText.trim() ?? '',
     q1Rule: quadrants.querySelector('[data-quadrant="1"] .rule')?.innerText.trim() ?? '',
     legacyQ3: bodyText.includes('法人賣＋價跌'),
@@ -1253,7 +1387,8 @@ for (const phrase of [
 for (const phrase of ['發的表', '母體＝', '計算期間', '兩格找機會', '兩格擋風險', '其餘照各格']) {
   if (customQa.openingText.includes(phrase)) customErrors.push(`卡②禁用 ${phrase}`)
 }
-for (const phrase of ['本週實際窗', '失準項目不回頭改寫', '還原總報酬扣加權報酬指數']) if (!customQa.footerOpening.includes(phrase)) customErrors.push(`開獎 footer 缺 ${phrase}`)
+for (const phrase of ['本週實際窗', '公司行動採還原總報酬']) if (!customQa.footerOpening.includes(phrase)) customErrors.push(`開獎 footer 缺 ${phrase}`)
+for (const phrase of rulingDisclosureClaims) if (!customQa.rulingDisclosure.includes(phrase)) customErrors.push(`卡②事後改尺揭露缺 ${phrase}`)
 if (customQa.footerOpening.includes('平手不進分母')) customErrors.push('開獎 footer 重複分母規則')
 if (customQa.footerOpening.includes('baseline 留痕')) customErrors.push('開獎 footer 仍有 baseline 留痕')
 for (const phrase of [

@@ -17,6 +17,7 @@ const fixtureFiles = [
   'tools/lib/threshold-grammar.mjs',
   'tools/lib/strict-number.mjs',
   'tools/lib/evaluation-plan.mjs',
+  'tools/lib/q4-return-band.mjs',
   'ep44/forecast-contracts.json',
   'ep44/published-calls.json',
   'ep46/definition-lock.json',
@@ -27,6 +28,16 @@ const fixtureFiles = [
   // 少了這一份，fixture 會全數落到 data_pending——那正是 runner 現在該有的行為
   // （2026-08-21 前它是靜默跳過），所以 fixture 必須把契約宣告要的資料備齊。
   'ep46/reveal-daily.json',
+]
+
+const q4ReturnBandRunnerFixtureFiles = [
+  'ep48/forecast-contracts.json',
+  'ep48/published-calls.json',
+  'ep50/definition-lock.json',
+  'ep50/reveal-adjudication.json',
+  'ep50/reveal-scan-contract.json',
+  'ep50/reveal-daily.json',
+  'ep50/scoring-population.json',
 ]
 
 function makeFixture({ declareVerdictIfFired = true } = {}) {
@@ -151,6 +162,31 @@ test('EP46 uses source per-call issuance profiles, then auditable target rulings
   assert.match(run.stdout, /effect disclosure: 失準 → 平手（favorable）/)
   assert.match(run.stdout, /effect disclosure: 平手 → 中（favorable）/)
   assert.match(run.stdout, /strip: 0 大中 \/ 3 中 \/ 2 失準 \/ 3 平手 ＝ 命中率 60\.0%/)
+})
+
+test('Q4 return-band profile is wired through the runner and disables large-hit upgrade', (t) => {
+  const fixture = makeFixture()
+  t.after(() => fs.rmSync(fixture.root, { recursive: true, force: true }))
+  for (const rel of q4ReturnBandRunnerFixtureFiles) {
+    const dest = path.join(fixture.podcastDir, rel)
+    fs.mkdirSync(path.dirname(dest), { recursive: true })
+    fs.copyFileSync(path.join(podcastDir, rel), dest)
+  }
+
+  const run = runCompute(fixture.podcastDir, ['--write'], 'ep50')
+  assert.equal(run.status, 0, run.stderr || run.stdout)
+  const output = readJson(fixture.podcastDir, 'ep50/verdicts.computed.json')
+  const q4Results = new Map(output.results
+    .filter((result) => result.quadrant === 4)
+    .map((result) => [result.code, result]))
+
+  assert.deepEqual(output.baseline_strip, { 大中: 1, 中: 2, 失準: 4, 平手: 0 })
+  assert.equal(output.baseline_hit_rate_pct, 42.9)
+  assert.equal(q4Results.get('2316').verdict, '中')
+  assert.equal(q4Results.get('2428').verdict, '平手')
+  assert.equal(q4Results.get('2428').metric_values.individual_total_return_adjusted_pct, 5.680473)
+  assert.match(q4Results.get('2428').trace.join('\n'), /individual_total_return_adjusted_pct=5\.680473% → 平手/)
+  assert.match(q4Results.get('2428').trace.join('\n'), /large_hit_policy=none，不套用超額報酬大中升級/)
 })
 
 test('EP38 legacy post-hoc snapshot matches the origin/main authority bytes and strip', () => {

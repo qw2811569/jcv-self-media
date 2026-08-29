@@ -2,7 +2,7 @@
   "episode": "EP50",
   "issued_at": "2026-08-28",
   "card_source": "ep50/下週族群風向/EP50-下週族群風向.html",
-  "card_html_sha256": "e2ea0cda038d8eb2a927d9230b4ae6a398af90378149cb69b381c1d5ee89c07a",
+  "card_html_sha256": "324c9af2038174d57fe2df20a1b2cade84ceeac89887fba199ef5a4349d3c5ac",
   "forecast_role_policy": "quadrants-v2",
   "scoring_basis": "計分母體＝四象限排行頁點名個股；evidence 頁只補同一母體的依據、不新增點名（§2.2.6 · 卡③籌碼矩陣＝回顧不計分）",
   "benchmark": "個股除權息還原總報酬，扣同窗 TAIEX 發行量加權股價報酬指數（TWSE MI_INDEX type=IND）",
@@ -23,8 +23,8 @@
     },
     {
       "file": "EP50-下週族群風向-02-上週開獎.png",
-      "sha256": "435a78e42729a8bd8094d5527e8ee199bb9f25e73bd9463f0b08ea41c032b40e",
-      "bytes": 394038
+      "sha256": "fb53773bf37146a59569092cb3d87adfdb76da761c748155c8a907e940303c37",
+      "bytes": 435922
     },
     {
       "file": "EP50-下週族群風向-03-籌碼矩陣.png",
@@ -33,8 +33,8 @@
     },
     {
       "file": "EP50-下週族群風向-04-排行.png",
-      "sha256": "886e79ddea08a51c2cae037add8684072fd52ab5a6c5adbd2aa8a0a23a4f0049",
-      "bytes": 464877
+      "sha256": "a71b5c6e2d19939121b3c60e0bf801e997e1c9ecdca5f94fb0e839ad0f414f70",
+      "bytes": 469571
     }
   ],
   "calls": [

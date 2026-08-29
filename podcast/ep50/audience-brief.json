@@ -13,7 +13,7 @@
     },
     {
       "rel": "card-format-system.md",
-      "sha256": "6d78652816329ad1dc48fdb0d8567de388526dbe2732b12d1979cb2243548374"
+      "sha256": "5260f45df672db14741387b61ad53f18ce305d7883c6a5a033331fa53a27c793"
     }
   ],
   "primary_entry_state": "newcomer",
@@ -29,7 +29,7 @@
       "audience_binding": "override",
       "named_subject": "EP48 七檔正式開獎，以及 EP50 新一輪的神達、精材、玉晶光、大中、沛亨、穎崴、信驊七檔。",
       "current_conflict": "神達的法人買盤已進、股價只小漲且集保大戶比續升；精材與玉晶光已經發動，另外四檔是雙賣或法人分歧，七檔不是同一張推薦名單。",
-      "stock_or_financial_payoff": "先揭露上週一檔大中、兩檔中、四檔失準，再明講本週只有神達屬於可埋伏；精材、玉晶光不追高，另外四檔只看風險。",
+      "stock_or_financial_payoff": "先揭露上週一檔大中、兩檔中、一檔平手、三檔失準，再明講本週只有神達屬於可埋伏；精材、玉晶光不追高，另外四檔只看風險。",
       "next_public_checkpoint": "2026-09-04(Fri) 收盤後按各格事前 profile 開獎；中途不因新聞或主觀印象換股。"
     },
     {
@@ -60,8 +60,8 @@
   "minimum_context_for_newcomer": "EP48 曾把七檔股票依事前條件凍結，本集先完整揭露結果，再提出一條可在下週被推翻的新主張。",
   "evidence": [
     {
-      "claim": "EP48 七檔的機械開獎結果為一檔大中、兩檔中、四檔失準，沒有平手。",
-      "source": "ep50/research.md#2-ep48-七檔正式開獎"
+      "claim": "EP48 七檔的 effective 開獎結果為一檔大中、兩檔中、一檔平手、三檔失準；興勤保留原尺失準 baseline，依 2026-08-29 主持人錄後 Q4 通則改判平手。",
+      "source": "ep50/reveal-adjudication.json ＋ ep50/verdicts.computed.json"
     },
     {
       "claim": "截至 2026-08-27(Thu)，ABF 三檔等權表現明顯領先 CCL 與 AI 伺服器組裝，且南電、景碩官方簡報已有獲利與產能證據。",
@@ -79,7 +79,7 @@
       "applies": true,
       "not_applicable_reason": null,
       "denominator": "EP48 凍結的七筆股票 call，全數揭露，不刪失準項。",
-      "basis": "2026-08-21(Fri) 至 2026-08-28(Fri) 個股除權息還原總報酬，扣同窗 TAIEX 發行量加權股價報酬指數；判定沿原 issuance contract。",
+      "basis": "2026-08-21(Fri) 至 2026-08-28(Fri) 個股除權息還原總報酬。Q1–Q3 沿原 issuance contract；Q4 保留原尺 baseline，再套 2026-08-29 主持人錄後裁定：低於 5% 中、5%–10% 平手、超過 10% 失準。",
       "tracking_vs_holdings_boundary": "七檔結果是事前研究 call 的成績，不是主持人持股損益；金居等真實交易另放第三段。"
     },
     "valuation": {

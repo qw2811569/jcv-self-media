@@ -1,20 +1,29 @@
 {
   "_purpose": "機械算出的開獎結果。verdict 由契約 ＋ 報酬掃描決定，不經 LLM。",
-  "_ruling": "baseline 一律取 source episode 每檔 issuance contract/profile，不用象限猜。ep50/reveal-adjudication.json（separate）沒有 post-result adjudication。",
+  "_ruling": "baseline 一律取 source episode 每檔 issuance contract/profile，不用象限猜。EP50 的 post-result adjudication 只從 ep50/reveal-adjudication.json 讀取（separate）；owner rulings=EP50-OWNER-EP48-Q4-RETURN-BAND-01；invalidation_void=無。裁定效果由 baseline/effective verdict 機械重算並與 disclosure 對帳，不反寫 source 事前尺。",
   "episode": "ep50",
   "computed_at": null,
   "parent_population": "ep48/published-calls.json",
   "source_contracts": "ep48/forecast-contracts.json",
   "reveal_adjudication": "ep50/reveal-adjudication.json",
   "reveal_adjudication_mode": "separate",
-  "strip": {
+  "baseline_strip": {
     "大中": 1,
     "中": 2,
     "失準": 4,
     "平手": 0
   },
+  "baseline_data_pending": 0,
+  "baseline_hit_rate_pct": 42.9,
+  "baseline_hit_rate_basis": "原尺（大中＋中）÷（大中＋中＋失準）；平手不進分母",
+  "strip": {
+    "大中": 1,
+    "中": 2,
+    "失準": 3,
+    "平手": 1
+  },
   "data_pending": 0,
-  "hit_rate_pct": 42.9,
+  "hit_rate_pct": 50,
   "hit_rate_basis": "（大中＋中）÷（大中＋中＋失準）；平手不進分母",
   "results": [
     {
@@ -27,6 +36,10 @@
       "baseline_verdict": "失準",
       "post_result_ruling": null,
       "excess_pp": -5.6003,
+      "metric_values": {
+        "excess_return_vs_taiex_total_return_pp": -5.6003,
+        "individual_total_return_adjusted_pct": -3.125
+      },
       "verdict": "失準",
       "trace": [
         "excess = -5.6003 pp（total_return_adjusted）",
@@ -45,6 +58,10 @@
       "baseline_verdict": "失準",
       "post_result_ruling": null,
       "excess_pp": 9.5783,
+      "metric_values": {
+        "excess_return_vs_taiex_total_return_pp": 9.5783,
+        "individual_total_return_adjusted_pct": 12.053571
+      },
       "verdict": "失準",
       "trace": [
         "excess = 9.5783 pp（total_return_adjusted）",
@@ -63,6 +80,10 @@
       "baseline_verdict": "大中",
       "post_result_ruling": null,
       "excess_pp": -12.9171,
+      "metric_values": {
+        "excess_return_vs_taiex_total_return_pp": -12.9171,
+        "individual_total_return_adjusted_pct": -10.441767
+      },
       "verdict": "大中",
       "trace": [
         "excess = -12.9171 pp（total_return_adjusted）",
@@ -82,6 +103,10 @@
       "baseline_verdict": "中",
       "post_result_ruling": null,
       "excess_pp": -9.103,
+      "metric_values": {
+        "excess_return_vs_taiex_total_return_pp": -9.103,
+        "individual_total_return_adjusted_pct": -6.627715
+      },
       "verdict": "中",
       "trace": [
         "excess = -9.1030 pp（total_return_adjusted）",
@@ -100,6 +125,10 @@
       "baseline_verdict": "失準",
       "post_result_ruling": null,
       "excess_pp": 13.3142,
+      "metric_values": {
+        "excess_return_vs_taiex_total_return_pp": 13.3142,
+        "individual_total_return_adjusted_pct": 15.789474
+      },
       "verdict": "失準",
       "trace": [
         "excess = 13.3142 pp（total_return_adjusted）",
@@ -114,16 +143,24 @@
       "name": "楠梓電",
       "quadrant": 4,
       "issuance_profile": "quadrants-v2.q4-divergence-avoid@2",
-      "profile": "quadrants-v2.q4-divergence-avoid@2",
+      "profile": "quadrants-v2.q4-divergence-avoid@3",
       "baseline_verdict": "中",
-      "post_result_ruling": null,
+      "post_result_ruling": "EP50-OWNER-EP48-Q4-RETURN-BAND-01",
       "excess_pp": 0.9947,
+      "metric_values": {
+        "excess_return_vs_taiex_total_return_pp": 0.9947,
+        "individual_total_return_adjusted_pct": 3.470032
+      },
       "verdict": "中",
       "trace": [
         "excess = 0.9947 pp（total_return_adjusted）",
         "issuance contract: ep48/forecast-contracts.json#EP48-2316 → quadrants-v2.q4-divergence-avoid@2",
         "invalidation: 本檔契約沒有 invalidation 原子",
-        "baseline: threshold（risk_reward_no_position · no-tie）→ 中"
+        "baseline: threshold（risk_reward_no_position · no-tie）→ 中",
+        "⚠ post-result owner ruling EP50-OWNER-EP48-Q4-RETURN-BAND-01（2026-08-29；非事前 issuance 尺）",
+        "effective quadrants-v2.q4-divergence-avoid@3: individual_total_return_adjusted_pct=3.470032% → 中",
+        "effective large_hit_upgrade: profile.large_hit_policy=none，不套用超額報酬大中升級",
+        "effect disclosure: 中 → 中（unchanged）"
       ]
     },
     {
@@ -132,16 +169,24 @@
       "name": "興勤",
       "quadrant": 4,
       "issuance_profile": "quadrants-v2.q4-divergence-avoid@2",
-      "profile": "quadrants-v2.q4-divergence-avoid@2",
+      "profile": "quadrants-v2.q4-divergence-avoid@3",
       "baseline_verdict": "失準",
-      "post_result_ruling": null,
+      "post_result_ruling": "EP50-OWNER-EP48-Q4-RETURN-BAND-01",
       "excess_pp": 3.2052,
-      "verdict": "失準",
+      "metric_values": {
+        "excess_return_vs_taiex_total_return_pp": 3.2052,
+        "individual_total_return_adjusted_pct": 5.680473
+      },
+      "verdict": "平手",
       "trace": [
         "excess = 3.2052 pp（total_return_adjusted）",
         "issuance contract: ep48/forecast-contracts.json#EP48-2428 → quadrants-v2.q4-divergence-avoid@2",
         "invalidation: 本檔契約沒有 invalidation 原子",
-        "baseline: threshold（risk_reward_no_position · no-tie）→ 失準"
+        "baseline: threshold（risk_reward_no_position · no-tie）→ 失準",
+        "⚠ post-result owner ruling EP50-OWNER-EP48-Q4-RETURN-BAND-01（2026-08-29；非事前 issuance 尺）",
+        "effective quadrants-v2.q4-divergence-avoid@3: individual_total_return_adjusted_pct=5.680473% → 平手",
+        "effective large_hit_upgrade: profile.large_hit_policy=none，不套用超額報酬大中升級",
+        "effect disclosure: 失準 → 平手（favorable）"
       ]
     }
   ]

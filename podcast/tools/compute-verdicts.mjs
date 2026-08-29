@@ -39,6 +39,7 @@ import { fileURLToPath } from 'node:url'
 import { parseCmp, cmpHolds, VERDICT_WORDS, atomProblems, invalidationAuthorityProblems, isoDateProblems, invalidationPayloadSha256 } from './lib/threshold-grammar.mjs'
 import { strictPositiveInt, describeValue } from './lib/strict-number.mjs'
 import { IMPLEMENTED_STEPS, evaluationOrderProblems } from './lib/evaluation-plan.mjs'
+import { evaluateQ4ReturnBand, Q4_RETURN_BAND_DIRECTION } from './lib/q4-return-band.mjs'
 
 const podcastDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const argv = process.argv.slice(2)
@@ -661,7 +662,7 @@ for (const ruling of rulings.filter((r) => r.requires_qualifier)) {
   }
 }
 
-const evaluateProfile = (prof, excess, callId, trace, label) => {
+const evaluateProfile = (prof, excess, callId, trace, label, row) => {
   if (prof.direction === 'fixed_verdict') {
     if (!['大中', '中', '失準', '平手'].includes(prof.verdict)) {
       console.error(`❌ ${callId}: fixed_verdict profile 的 verdict 非法（${prof.verdict}）`)
@@ -688,6 +689,18 @@ const evaluateProfile = (prof, excess, callId, trace, label) => {
     return verdict
   }
 
+  if (prof.direction === Q4_RETURN_BAND_DIRECTION) {
+    let verdict
+    try {
+      verdict = evaluateQ4ReturnBand(prof, row?.adj_pct)
+    } catch (error) {
+      console.error(`❌ ${callId}: Q4 入場誘因尺不合格：${error.message}`)
+      process.exit(1)
+    }
+    trace.push(`${label}: ${prof.threshold.metric}=${Number(row.adj_pct).toFixed(6)}% → ${verdict}`)
+    return verdict
+  }
+
   const t = prof.threshold
   const hit = parseCmp(t?.hit)
   const miss = parseCmp(t?.miss)
@@ -708,7 +721,11 @@ const evaluateProfile = (prof, excess, callId, trace, label) => {
   return verdict
 }
 
-const largeHitUpgrade = (verdict, excess, trace, label) => {
+const largeHitUpgrade = (verdict, excess, trace, label, profile) => {
+  if (profile?.large_hit_policy === 'none') {
+    trace.push(`${label}: profile.large_hit_policy=none，不套用超額報酬大中升級`)
+    return verdict
+  }
   if (verdict !== '中' || Math.abs(excess) < LARGE_HIT_PP) return verdict
   trace.push(`${label}: |excess| ${Math.abs(excess).toFixed(2)} >= ${LARGE_HIT_PP}pp → 大中`)
   return '大中'
@@ -777,8 +794,8 @@ for (const call of parent.calls || []) {
     baselineTrace.push(`baseline: invalidation 觸發 → ${inv.verdict}（不進 threshold）`)
   }
   let baselineVerdict = inv.state === 'fired' ? inv.verdict
-    : evaluateProfile(issuanceProfile, excess, call.call_id, baselineTrace, 'baseline')
-  baselineVerdict = largeHitUpgrade(baselineVerdict, excess, baselineTrace, 'baseline large_hit_upgrade')
+    : evaluateProfile(issuanceProfile, excess, call.call_id, baselineTrace, 'baseline', row)
+  baselineVerdict = largeHitUpgrade(baselineVerdict, excess, baselineTrace, 'baseline large_hit_upgrade', issuanceProfile)
   trace.push(...baselineTrace)
 
   let verdict = baselineVerdict
@@ -789,8 +806,8 @@ for (const call of parent.calls || []) {
     // 沒有替 invalidation 留例外。第一版我自己發明了「invalidation 觸發後非 fixed_verdict 蓋不過」，
     // Codex Round 2 指出那條規則契約裡一個字都沒有，等於程式暗中否決合法的 owner ruling。
     // 要讓 invalidation 優先，得先把 precedence 寫進 typed 契約並簽核；在那之前照契約走。
-    verdict = evaluateProfile(prof, excess, call.call_id, trace, `effective ${profileId}`)
-    verdict = largeHitUpgrade(verdict, excess, trace, 'effective large_hit_upgrade')
+    verdict = evaluateProfile(prof, excess, call.call_id, trace, `effective ${profileId}`, row)
+    verdict = largeHitUpgrade(verdict, excess, trace, 'effective large_hit_upgrade', prof)
     const expected = expectedEffects.get(call.call_id)
     if (!expected) { console.error(`❌ ${call.call_id}: 有 post-result ruling 卻缺 expected_effects 稽核列`); process.exit(1) }
     if (expected.baseline_profile !== issuanceProfileId || expected.effective_profile !== profileId ||
@@ -811,7 +828,12 @@ for (const call of parent.calls || []) {
   results.push({ call_id: call.call_id, code, name: call.name, quadrant: call.quadrant,
     issuance_profile: issuanceProfileId, profile: profileId, baseline_verdict: baselineVerdict,
     post_result_ruling: ruling?.ruling_id || null,
-    excess_pp: Number(excess.toFixed(4)), verdict, trace })
+    excess_pp: Number(excess.toFixed(4)),
+    metric_values: {
+      excess_return_vs_taiex_total_return_pp: Number(excess.toFixed(4)),
+      individual_total_return_adjusted_pct: Number(row.adj_pct),
+    },
+    verdict, trace })
 }
 
 for (const callId of expectedEffects.keys()) {
@@ -825,8 +847,15 @@ for (const callId of expectedEffects.keys()) {
 const VERDICTS = ['大中', '中', '失準', '平手']
 const strip = Object.fromEntries(VERDICTS.map((v) => [v, results.filter((r) => r.verdict === v).length]))
 const pending = results.filter((r) => r.verdict === 'data_pending').length
+const baselineVerdict = (result) => result.baseline_verdict ?? result.verdict
+const baselineStrip = Object.fromEntries(VERDICTS.map((v) => [
+  v,
+  results.filter((result) => baselineVerdict(result) === v).length,
+]))
+const baselinePending = results.filter((result) => baselineVerdict(result) === 'data_pending').length
 // 命中率分母不含平手（契約既有口徑）
 const denom = strip['大中'] + strip['中'] + strip['失準']
+const baselineDenom = baselineStrip['大中'] + baselineStrip['中'] + baselineStrip['失準']
 // 發布 kill-switch：只要還有 data_pending，就不產出命中率。
 // 半套母體算出來的百分比看起來一樣權威，但分母已經被缺料悄悄縮小。
 // **方向不是固定的**：少一筆失準會讓命中率上升，少一筆中會讓它下降
@@ -836,6 +865,9 @@ const denom = strip['大中'] + strip['中'] + strip['失準']
 const hitRate = pending > 0 || !denom
   ? null
   : ((strip['大中'] + strip['中']) / denom) * 100
+const baselineHitRate = baselinePending > 0 || !baselineDenom
+  ? null
+  : ((baselineStrip['大中'] + baselineStrip['中']) / baselineDenom) * 100
 const favorable = computedEffects.filter((effect) => effect.effect_on_host === 'favorable')
 const unchanged = computedEffects.filter((effect) => effect.effect_on_host === 'unchanged')
 const unfavorable = computedEffects.filter((effect) => effect.effect_on_host === 'unfavorable')
@@ -860,6 +892,12 @@ const out = {
   source_contracts: sourceContractRel,
   reveal_adjudication: revealAdjudicationSourceRel,
   reveal_adjudication_mode: revealAdjudicationMode,
+  baseline_strip: baselineStrip,
+  baseline_data_pending: baselinePending,
+  baseline_hit_rate_pct: baselineHitRate === null ? null : Number(baselineHitRate.toFixed(1)),
+  baseline_hit_rate_basis: baselinePending > 0
+    ? `不計算：原尺仍有 ${baselinePending} 筆 data_pending，母體不完整`
+    : '原尺（大中＋中）÷（大中＋中＋失準）；平手不進分母',
   strip,
   data_pending: pending,
   hit_rate_pct: hitRate === null ? null : Number(hitRate.toFixed(1)),
@@ -1011,6 +1049,7 @@ if (doSyncScoringPopulation) {
       ...item,
       verdict: result.verdict,
       excess_pp: result.excess_pp,
+      metric_values: result.metric_values,
       contract_profile: result.issuance_profile,
       effective_profile: result.profile,
       baseline_verdict: result.baseline_verdict,

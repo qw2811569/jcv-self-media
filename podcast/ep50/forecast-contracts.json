@@ -3,8 +3,8 @@
   "episode": "EP50",
   "issued_at": "2026-08-28",
   "parent_population": "published-calls.json",
-  "_note": "contracts[]／profile_snapshots 是 EP50 卡④新發行 7 檔；reveal_* 只 pin 住 EP48→EP50 開獎母體。本輪 post_result_adjudication 必須為 null，兩條責任不得混用。",
-  "note": "EP50 卡④新發行 7 檔採 1／2／2／2 公開母體；Q1 依 pre-publication 書面覆寫回到主持人已定的各 500 張、週漲幅不超過 3% 與 TDCC 大戶未下降規則。逐檔只按 quadrants-v2 profile threshold 開獎。EP48→EP50 的開獎 baseline 另回讀 ep48/forecast-contracts.json。",
+  "_note": "contracts[]／profile_snapshots 是 EP50 卡④新發行 7 檔；reveal_* 只 pin 住 EP48→EP50 開獎母體。EP48 的錄後裁定只留在 reveal-adjudication.json，不得倒灌本集新 call 線。",
+  "note": "EP50 卡④新發行 7 檔採 1／2／2／2 公開母體；Q1 依 pre-publication 書面覆寫回到主持人已定的各 500 張、週漲幅不超過 3% 與 TDCC 大戶未下降規則。Q4 從本集起事前採 @3：還原總報酬低於 5% 算中、5% 至 10% 算平手、超過 10% 算失準。EP48→EP50 的 baseline 與錄後裁定另由 reveal-adjudication.json 留痕。",
   "reveal_profile_source": {
     "path": "ep48/forecast-contracts.json",
     "sha256": "fc20572e4c3e8f30c8db7bc5d89494632fa749a8d6c351f0f52da6de07998ccb"
@@ -56,18 +56,21 @@
         "miss": "excess > +2"
       }
     },
-    "quadrants-v2.q4-divergence-avoid@2": {
-      "direction": "risk_reward_no_position",
-      "supersedes": "quadrants-v2.q4-divergence-avoid@1",
-      "issued_for_new_calls_from": "EP46",
-      "note": "④外資投信對做：『看戲別當佈局』是風險報酬警語；沒有明顯跑贏大盤（excess <= +2）算中，只有 excess > +2 才算失準。",
-      "tie_policy": "none",
+    "quadrants-v2.q4-divergence-avoid@3": {
+      "direction": "risk_reward_no_position_return_band",
+      "supersedes": "quadrants-v2.q4-divergence-avoid@2",
+      "issued_for_new_calls_from": "EP50",
+      "note": "④看戲別當佈局改按聽眾是否錯過值得進場的個股總報酬評分；公司行動一律採官方事件還原後、保留小數六位的 adj_pct，卡面 published_return_pct／raw return 只作顯示與附註。",
+      "tie_policy": "published_total_return_band",
+      "large_hit_policy": "none",
       "threshold": {
-        "metric": "excess_return_vs_taiex_total_return_pp",
-        "hit": "excess <= +2",
-        "miss": "excess > +2"
+        "metric": "individual_total_return_adjusted_pct",
+        "hit_lt": 5,
+        "tie_gte": 5,
+        "tie_lte": 10,
+        "miss_gt": 10
       },
-      "falsifiability_guard": "觀察窗期末 excess > +2 必須判失準；不得用『看戲本來就沒下單』改口成中。"
+      "falsifiability_guard": "用 reveal row 保留小數六位的 adj_pct 判定：個股還原總報酬低於 5% 算中；5% 至 10%（含兩端）算平手；超過 10% 必須判失準。不得改用卡面四位或一位顯示值，也不得再用超額報酬升級大中。"
     }
   },
   "selection_policy": {
@@ -260,13 +263,13 @@
     },
     {
       "call_id": "EP50-6515",
-      "contract_profile": "quadrants-v2.q4-divergence-avoid@2",
+      "contract_profile": "quadrants-v2.q4-divergence-avoid@3",
       "stance": "看戲別當佈局",
       "selection_snapshot": null
     },
     {
       "call_id": "EP50-5274",
-      "contract_profile": "quadrants-v2.q4-divergence-avoid@2",
+      "contract_profile": "quadrants-v2.q4-divergence-avoid@3",
       "stance": "看戲別當佈局",
       "selection_snapshot": null
     }

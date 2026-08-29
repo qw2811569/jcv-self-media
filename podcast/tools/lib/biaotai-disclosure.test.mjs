@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
 import { execFileSync } from 'node:child_process'
+import { createHash } from 'node:crypto'
 import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
@@ -15,6 +16,79 @@ const podcastDir = path.resolve(toolsDir, '..')
 const policyPath = path.join(podcastDir, 'data', 'biaotai-policy-q34-r6-2026-08-09.json')
 
 const writeJson = (file, value) => fs.writeFileSync(file, `${JSON.stringify(value, null, 2)}\n`)
+const sha256 = (file) => createHash('sha256').update(fs.readFileSync(file)).digest('hex')
+
+test('global frozen policy 用 prior published scope 與 baseline verdict 驗證，且不改寫 policy', () => {
+  const policyBefore = sha256(policyPath)
+  const policy = JSON.parse(fs.readFileSync(policyPath, 'utf8'))
+  const publishedCallScope = policy.q4_disclosure_payload.record_source.published_calls
+
+  const effective = deriveQ4Disclosure(podcastDir, { publishedCallScope })
+  assert.equal(effective.historical_record.tie_count, 1)
+  assert.equal(effective.historical_record.miss_count, 3)
+
+  const frozen = deriveQ4Disclosure(podcastDir, {
+    publishedCallScope,
+    verdictBasis: 'baseline',
+  })
+  assert.deepEqual(frozen, policy.q4_disclosure_payload)
+  assert.throws(
+    () => deriveQ4Disclosure(podcastDir, {
+      publishedCallScope: publishedCallScope.filter((_, index) => index !== 1),
+      verdictBasis: 'baseline',
+    }),
+    /完整前綴/,
+  )
+
+  const output = execFileSync(process.execPath, [
+    path.join(toolsDir, 'check-biaotai-disclosure.mjs'),
+    '--podcast-dir', podcastDir,
+    '--policy', policyPath,
+  ], { encoding: 'utf8' })
+  assert.match(output, /PASS: ④ 發布 12｜已開獎 12｜未開獎 0｜中 8｜平手 0｜失準 4/)
+  assert.equal(sha256(policyPath), policyBefore)
+})
+
+test('frozen scope 遇到事後裁定卻缺 baseline_verdict 時 fail closed', () => {
+  const tempPodcast = fs.mkdtempSync(path.join(os.tmpdir(), 'biaotai-missing-baseline-'))
+  const ep48Dir = path.join(tempPodcast, 'ep48')
+  const ep50Dir = path.join(tempPodcast, 'ep50')
+  fs.mkdirSync(ep48Dir)
+  fs.mkdirSync(ep50Dir)
+  writeJson(path.join(ep48Dir, 'published-calls.json'), {
+    episode: 'EP48', issued_at: '2026-08-21',
+    window: { start: '2026-08-24', end: '2026-08-28' },
+    calls: [{ call_id: 'EP48-2428', code: '2428', name: '興勤', quadrant: 4, scored: true }],
+  })
+  writeJson(path.join(ep50Dir, 'published-calls.json'), {
+    episode: 'EP50', issued_at: '2026-08-28',
+    window: { start: '2026-08-31', end: '2026-09-04' },
+    calls: [{ call_id: 'EP50-6515', code: '6515', name: '穎崴', quadrant: 4, scored: true }],
+  })
+  writeJson(path.join(ep50Dir, 'verdicts.computed.json'), {
+    episode: 'EP50',
+    results: [{
+      call_id: 'EP48-2428', code: '2428', name: '興勤', quadrant: 4,
+      verdict: '平手', post_result_ruling: 'OWNER-RULING-01', excess_pp: 3.2052,
+    }],
+  })
+
+  try {
+    const priorScope = path.relative(
+      path.dirname(tempPodcast),
+      path.join(ep48Dir, 'published-calls.json'),
+    ).split(path.sep).join('/')
+    assert.throws(
+      () => deriveQ4Disclosure(tempPodcast, {
+        publishedCallScope: [priorScope],
+        verdictBasis: 'baseline',
+      }),
+      /post_result_ruling 但缺合法 baseline_verdict/,
+    )
+  } finally {
+    fs.rmSync(tempPodcast, { recursive: true, force: true })
+  }
+})
 
 test('第一手發布帳推導出 ④ 的 10 發布／8 開獎／2 pending 與四集 opened pairs', () => {
   const payload = deriveQ4Disclosure(podcastDir, { asOf: '2026-08-14' })
@@ -121,8 +195,8 @@ test('卡面即使與 stale scan 一致，consumer gate 仍須對第一手發布
     }],
   })
 
-  const stale = deriveQ4Disclosure(tempPodcast, { asOf: '2026-08-21' })
-  const current = deriveQ4Disclosure(tempPodcast, { asOf: '2026-08-28' })
+  const stale = deriveQ4Disclosure(tempPodcast, { asOf: '2026-08-21', beforeEpisode: 'EP50' })
+  const current = deriveQ4Disclosure(tempPodcast, { asOf: '2026-08-28', beforeEpisode: 'EP50' })
   const scanPath = path.join(ep50Dir, 'biaotai-scan.json')
   const htmlPath = path.join(cardsDir, 'card.html')
   writeJson(scanPath, {
@@ -301,6 +375,162 @@ test('asOf 納入 cutoff 當日 ledger，排除 cutoff 後 ledger 與尚不可�
   }
 })
 
+test('beforeEpisode 排除本集與未來 issuance，但保留本集替前集開出的 verdict', () => {
+  const tempPodcast = fs.mkdtempSync(path.join(os.tmpdir(), 'biaotai-before-episode-'))
+  const ep48Dir = path.join(tempPodcast, 'ep48')
+  const ep50Dir = path.join(tempPodcast, 'ep50')
+  const ep52Dir = path.join(tempPodcast, 'ep52')
+  fs.mkdirSync(ep48Dir)
+  fs.mkdirSync(ep50Dir)
+  fs.mkdirSync(ep52Dir)
+  writeJson(path.join(ep48Dir, 'published-calls.json'), {
+    episode: 'EP48', issued_at: '2026-08-21',
+    window: { start: '2026-08-24', end: '2026-08-28' },
+    calls: [{ call_id: 'EP48-2428', code: '2428', name: '興勤', quadrant: 4, scored: true }],
+  })
+  writeJson(path.join(ep50Dir, 'published-calls.json'), {
+    episode: 'EP50', issued_at: '2026-08-28',
+    window: { start: '2026-08-31', end: '2026-09-04' },
+    calls: [{ call_id: 'EP50-6515', code: '6515', name: '穎崴', quadrant: 4, scored: true }],
+  })
+  writeJson(path.join(ep50Dir, 'verdicts.computed.json'), {
+    episode: 'ep50',
+    results: [{
+      call_id: 'EP48-2428', code: '2428', name: '興勤', quadrant: 4,
+      verdict: '平手', excess_pp: 3.2052,
+    }],
+  })
+  writeJson(path.join(ep52Dir, 'published-calls.json'), {
+    episode: 'EP52', issued_at: '2026-09-04',
+    window: { start: '2026-09-07', end: '2026-09-11' },
+    calls: [{ call_id: 'EP52-5274', code: '5274', name: '信驊', quadrant: 4, scored: true }],
+  })
+  // 未來 episode 即使誤帶同一 call_id，也不得污染 EP50 的 current reveal。
+  writeJson(path.join(ep52Dir, 'verdicts.computed.json'), {
+    episode: 'ep52',
+    results: [{
+      call_id: 'EP48-2428', code: '2428', name: '興勤', quadrant: 4,
+      verdict: '失準', excess_pp: 99,
+    }],
+  })
+
+  try {
+    const payload = deriveQ4Disclosure(tempPodcast, { asOf: '2026-08-28', beforeEpisode: 'EP50' })
+    assert.deepEqual(payload.historical_record, {
+      published_count: 1,
+      opened_count: 1,
+      pending_count: 0,
+      tie_count: 1,
+      effective_denominator: 0,
+      hit_count: 0,
+      miss_count: 0,
+    })
+    assert.equal(payload.record_source.quadrant, 4)
+    assert.equal(payload.record_source.join_key, 'call_id')
+    assert.equal(payload.record_source.as_of, '2026-08-28')
+    assert.equal(payload.record_source.before_episode, 'EP50')
+    assert.equal(payload.record_source.published_calls.length, 1)
+    assert.match(payload.record_source.published_calls[0], /ep48\/published-calls\.json$/)
+    assert.equal(payload.record_source.verdicts.length, 1)
+    assert.match(payload.record_source.verdicts[0], /ep50\/verdicts\.computed\.json$/)
+    assert.equal(payload.opened_pairs[0].calls[0].verdict, '平手')
+    assert.throws(
+      () => deriveQ4Disclosure(tempPodcast, { asOf: '2026-08-28', beforeEpisode: 'episode-50' }),
+      /beforeEpisode 不是 EP<正整數>/,
+    )
+
+    const currentLedgerPath = path.join(ep50Dir, 'published-calls.json')
+    const mislabeled = JSON.parse(fs.readFileSync(currentLedgerPath, 'utf8'))
+    mislabeled.episode = 'EP48'
+    writeJson(currentLedgerPath, mislabeled)
+    assert.throws(
+      () => deriveQ4Disclosure(tempPodcast, { asOf: '2026-08-28', beforeEpisode: 'EP50' }),
+      /episode 與目錄不符/,
+    )
+  } finally {
+    fs.rmSync(tempPodcast, { recursive: true, force: true })
+  }
+})
+
+test('canonical card-data 可承接 current ruling，但必須唯一並 pin current scan', () => {
+  const tempPodcast = fs.mkdtempSync(path.join(os.tmpdir(), 'biaotai-current-carrier-'))
+  const ep48Dir = path.join(tempPodcast, 'ep48')
+  const ep50Dir = path.join(tempPodcast, 'ep50')
+  const cardsDir = path.join(ep50Dir, 'cards')
+  fs.mkdirSync(ep48Dir)
+  fs.mkdirSync(cardsDir, { recursive: true })
+  writeJson(path.join(ep48Dir, 'published-calls.json'), {
+    episode: 'EP48', issued_at: '2026-08-21',
+    window: { start: '2026-08-24', end: '2026-08-28' },
+    calls: [{ call_id: 'EP48-2428', code: '2428', name: '興勤', quadrant: 4, scored: true }],
+  })
+  writeJson(path.join(ep50Dir, 'published-calls.json'), {
+    episode: 'EP50', issued_at: '2026-08-28', published_at: null,
+    card_source: 'ep50/cards/card.html',
+    window: { start: '2026-08-31', end: '2026-09-04' },
+    calls: [{ call_id: 'EP50-6515', code: '6515', name: '穎崴', quadrant: 4, scored: true }],
+  })
+  writeJson(path.join(ep50Dir, 'verdicts.computed.json'), {
+    episode: 'ep50',
+    results: [{
+      call_id: 'EP48-2428', code: '2428', name: '興勤', quadrant: 4,
+      verdict: '平手', excess_pp: 3.2052,
+    }],
+  })
+  const stale = deriveQ4Disclosure(tempPodcast, { asOf: '2026-08-21', beforeEpisode: 'EP50' })
+  const current = deriveQ4Disclosure(tempPodcast, { asOf: '2026-08-28', beforeEpisode: 'EP50' })
+  const scanPath = path.join(ep50Dir, 'biaotai-scan.json')
+  writeJson(scanPath, {
+    metadata: { selection_week_end: '2026-08-28' },
+    divergence_ranking: [{ stock_id: '6515' }],
+    q4_disclosure: stale,
+  })
+  const cardDataPath = path.join(cardsDir, 'card-data.json')
+  writeJson(cardDataPath, {
+    episode: 'EP50',
+    generated_from: { 'biaotai-scan.json': sha256(scanPath) },
+    q4_disclosure: current,
+  })
+  fs.writeFileSync(path.join(cardsDir, 'card.html'), `<main>${current.card_copy}</main>\n`)
+  const command = [
+    path.join(toolsDir, 'check-biaotai-card-disclosure.mjs'),
+    'ep50', '--podcast-dir', tempPodcast,
+  ]
+
+  try {
+    const pass = execFileSync(process.execPath, command, { encoding: 'utf8' })
+    assert.match(pass, /canonical HTML disclosure 都符合/)
+
+    const wrongHash = JSON.parse(fs.readFileSync(cardDataPath, 'utf8'))
+    wrongHash.generated_from['biaotai-scan.json'] = '0'.repeat(64)
+    writeJson(cardDataPath, wrongHash)
+    assert.throws(
+      () => execFileSync(process.execPath, command, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }),
+      (error) => {
+        assert.match(`${error.stdout ?? ''}${error.stderr ?? ''}`, /沒有 pin current biaotai-scan/)
+        return true
+      },
+    )
+
+    writeJson(cardDataPath, {
+      episode: 'EP50',
+      generated_from: { 'biaotai-scan.json': sha256(scanPath) },
+      q4_disclosure: current,
+    })
+    fs.mkdirSync(path.join(ep50Dir, 'duplicate'))
+    writeJson(path.join(ep50Dir, 'duplicate', 'card-data.json'), { episode: 'EP50', q4_disclosure: current })
+    assert.throws(
+      () => execFileSync(process.execPath, command, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }),
+      (error) => {
+        assert.match(`${error.stdout ?? ''}${error.stderr ?? ''}`, /carrier 必須唯一/)
+        return true
+      },
+    )
+  } finally {
+    fs.rmSync(tempPodcast, { recursive: true, force: true })
+  }
+})
+
 test('④ 有入席但卡面缺 disclosure 會紅，放入同一句才綠', () => {
   const payload = deriveQ4Disclosure(podcastDir, { asOf: '2026-08-10' })
   const scan = { divergence_ranking: [{ stock_id: '5434' }], q4_disclosure: payload }
@@ -311,21 +541,23 @@ test('④ 有入席但卡面缺 disclosure 會紅，放入同一句才綠', () =
 
 test('卡面 consumer CLI 對缺句 RED、補句 GREEN', () => {
   const tempPodcast = fs.mkdtempSync(path.join(os.tmpdir(), 'biaotai-card-disclosure-'))
+  const priorDir = path.join(tempPodcast, 'ep42')
   const epDir = path.join(tempPodcast, 'ep44')
+  fs.mkdirSync(priorDir)
   fs.mkdirSync(epDir)
-  writeJson(path.join(epDir, 'published-calls.json'), {
-    episode: 'EP44',
-    issued_at: '2026-08-08',
+  writeJson(path.join(priorDir, 'published-calls.json'), {
+    episode: 'EP42',
+    issued_at: '2026-08-01',
     window: { start: '2026-08-10', end: '2026-08-10' },
-    calls: [{ call_id: 'EP44-5434', code: '5434', name: '崇越', quadrant: 4, scored: true }],
+    calls: [{ call_id: 'EP42-5434', code: '5434', name: '崇越', quadrant: 4, scored: true }],
   })
-  writeJson(path.join(epDir, 'verdicts.computed.json'), {
+  writeJson(path.join(priorDir, 'verdicts.computed.json'), {
     results: [{
-      call_id: 'EP44-5434', code: '5434', name: '崇越', quadrant: 4,
+      call_id: 'EP42-5434', code: '5434', name: '崇越', quadrant: 4,
       verdict: '中', excess_pp: 0.75,
     }],
   })
-  const payload = deriveQ4Disclosure(tempPodcast, { asOf: '2026-08-10' })
+  const payload = deriveQ4Disclosure(tempPodcast, { asOf: '2026-08-10', beforeEpisode: 'EP44' })
   fs.writeFileSync(path.join(epDir, 'biaotai-scan.json'), JSON.stringify({
     metadata: { selection_week_end: '2026-08-10' },
     divergence_ranking: [{ stock_id: '5434' }],

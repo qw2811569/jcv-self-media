@@ -13,14 +13,38 @@
       "title": "七檔成績有夠爛",
       "type": "認錯",
       "from_cue": 99,
-      "to_cue": 129,
+      "to_cue": 131,
       "subject_cue": 99,
       "answer_cue": 101,
-      "closing_cue": 129,
-      "opening_card": "EP48 七檔開獎｜1 大中 2 中 4 失準",
+      "closing_cue": 131,
+      "opening_card": "EP48 七檔開獎｜1 大中 2 中 1 平手 3 失準",
       "cuts": [
         {
           "cue": 108,
+          "whole": true
+        },
+        {
+          "cue": 104,
+          "whole": true
+        },
+        {
+          "cue": 114,
+          "whole": true
+        },
+        {
+          "cue": 119,
+          "whole": true
+        },
+        {
+          "cue": 120,
+          "whole": true
+        },
+        {
+          "cue": 111,
+          "whole": true
+        },
+        {
+          "cue": 112,
           "whole": true
         }
       ],
@@ -41,7 +65,7 @@
           "quote": "它居然跑贏大盤"
         }
       ],
-      "final_seconds": 69
+      "final_seconds": 62
     },
     {
       "n": 2,

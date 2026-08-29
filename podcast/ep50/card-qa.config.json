@@ -21,6 +21,12 @@
       ],
       "forbidden_words": ["建議買", "可以買", "跟著我", "進場訊號", "目標價"],
       "required_phrases": ["非投資建議", "下週族群表態"],
+      "prose_line_breaks": {
+        "selectors": [".ruling-disclosure"],
+        "protected_phrases": ["命中率"],
+        "quantity_units": ["檔"],
+        "check_single_glyph_lines": true
+      },
       "check_balance": false
     },
     "weekly_taiwan_watch": {

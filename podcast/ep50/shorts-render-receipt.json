@@ -3,7 +3,7 @@
   "episode": "ep50",
   "inputs": {
     "transcript_timing_sha256": "81826203fed15937801eb8cebae620e7f3968d7b9a46df93235b002f7d08cc2d",
-    "shorts_sha256": "8a24a7333e8f10d60f95c7d0a65a981c148868905ffe37bca7ec9f0d28554545",
+    "shorts_sha256": "d025ba92056fefe38896876c35cb006db5c5ff79d255854a11cdf487816daa08",
     "shorts_policy_sha256": "f9f57ad5af110ea5e0fed8daa551bb71b2f0c9856861446656ea8f8ca6cf64c8",
     "audio_edit_receipt_sha256": "e156b19013f8a16d1f2f36bc7f9277caf972f9f85f5358fa1a06ec3ebb2ed2f0",
     "filter_script_sha256": "71066e39d71d7f8c3169091c3be6bdc535311ae829562bf272da0c133a988115",
@@ -18,8 +18,8 @@
   },
   "output": {
     "path": "ep50/ep50-逐字稿-標註版.md",
-    "sha256": "0b7cf0b44ac6c1589f28d1c1aa12f85e9a30b96a1f4d5e1b6c53c11e4fbe0032",
-    "bytes": 28872
+    "sha256": "2bb4a631a41b289b4fa1a2843e099bfc84a8547bbdda2f210be77c2a931dc8d2",
+    "bytes": 28905
   },
   "markers": {
     "start_count": 2,
@@ -29,15 +29,15 @@
     {
       "id": 1,
       "from_cue": 99,
-      "to_cue": 129,
+      "to_cue": 131,
       "audio_window": {
         "from_seconds": 456.66,
-        "to_seconds": 529.66,
-        "raw_seconds": 73,
-        "cut_seconds": 4,
-        "final_seconds": 69,
+        "to_seconds": 535.66,
+        "raw_seconds": 79,
+        "cut_seconds": 17,
+        "final_seconds": 62,
         "start_quote": "我上禮拜五其實不是有開七檔嗎?",
-        "end_quote": "我完全就是看錯了這樣。"
+        "end_quote": "萬海、大聯大還是證明這個還是有用。"
       }
     },
     {
@@ -55,5 +55,5 @@
       }
     }
   ],
-  "generated_at": "2026-08-29T03:16:29.601Z"
+  "generated_at": "2026-08-29T04:12:24.843Z"
 }
