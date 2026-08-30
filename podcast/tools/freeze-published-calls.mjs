@@ -13,9 +13,18 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import crypto from 'node:crypto'
+import { pathToFileURL } from 'node:url'
 import { validatePublicIssuance } from './lib/biaotai-public-issuance.mjs'
+import { validateHybridQuadrantSelection } from './lib/hybrid-quadrant-selection.mjs'
+import { extractForecastRoleStockCodes } from './lib/forecast-role-stock-codes.mjs'
+import {
+  installForecastRoleAsyncTracker,
+  readForecastRoleRenderedText,
+  waitForForecastRoleReady,
+} from './lib/forecast-role-rendered-text.mjs'
 
 const epArg = process.argv[2]
+const episodeNumber = Number(String(epArg ?? '').replace(/\D/g, '')) || 0
 const force = process.argv.includes('--force')
 const policyOption = (() => {
   const i = process.argv.indexOf('--policy')
@@ -95,10 +104,11 @@ const hasPublicIssuance = fs.existsSync(publicIssuancePath)
 const hasPublicFinalization = fs.existsSync(publicFinalizationPath)
 const publicCardDataPath = path.join(cardDir, 'card-data.json')
 let cardDeclaresEditorialLane = false
+let publicCardData = null
 if (fs.existsSync(publicCardDataPath)) {
   try {
-    const candidateCardData = JSON.parse(fs.readFileSync(publicCardDataPath, 'utf8'))
-    cardDeclaresEditorialLane = Object.hasOwn(candidateCardData ?? {}, 'public_issuance_projection')
+    publicCardData = JSON.parse(fs.readFileSync(publicCardDataPath, 'utf8'))
+    cardDeclaresEditorialLane = Object.hasOwn(publicCardData ?? {}, 'public_issuance_projection')
   } catch (error) {
     console.error(`BLOCK: card-data.json 無法解析：${error.message}`)
     process.exit(1)
@@ -180,10 +190,11 @@ function section(role) {
 // 從同集 biaotai-scan.json 撈發卡當下的量化特徵（找不到就留 null，不編造）
 let scanEvidence = null
 let scanRankingStatus = null
+let scan = null
 try {
   const sp = path.join(epDir, 'biaotai-scan.json')
   if (fs.existsSync(sp)) {
-    const scan = JSON.parse(fs.readFileSync(sp, 'utf8'))
+    scan = JSON.parse(fs.readFileSync(sp, 'utf8'))
     scanEvidence = Object.fromEntries((scan.evidence ?? []).map((e) => [e.stock_id, e]))
     scanRankingStatus = new Map()
     for (const key of ['main_ranking', 'expressed_ranking', 'flow_out_ranking', 'divergence_ranking']) {
@@ -199,6 +210,23 @@ try {
     }
   }
 } catch { scanEvidence = null }
+
+let hybridSelectionContext = null
+if (publicCardData?.hybrid_selection_authority) {
+  try {
+    const finalization = JSON.parse(fs.readFileSync(path.join(epDir, 'selection-finalization.json'), 'utf8'))
+    hybridSelectionContext = validateHybridQuadrantSelection({
+      podcastDir,
+      episodeDir: epDir,
+      cardData: publicCardData,
+      scan,
+      finalization,
+    })
+  } catch (error) {
+    console.error(`BLOCK: hybrid Q1/Q2–Q4 權威鏈無法驗證：${error.message}`)
+    process.exit(1)
+  }
+}
 
 function attributionOf(code) {
   const e = scanEvidence?.[code]
@@ -233,10 +261,52 @@ function stripTags(s) {
     .trim()
 }
 
+async function renderedForecastRoleText(sourcePath) {
+  let chromium
+  try {
+    ;({ chromium } = await import('playwright'))
+  } catch (error) {
+    throw new Error(`無法載入 playwright：${error.message}`)
+  }
+
+  const attempts = [{}, { channel: 'chromium' }, { channel: 'chrome' }]
+  const launchErrors = []
+  let browser = null
+  for (const option of attempts) {
+    try {
+      browser = await chromium.launch(option)
+      break
+    } catch (error) {
+      launchErrors.push(`${JSON.stringify(option)}: ${String(error.message).split('\n')[0]}`)
+    }
+  }
+  if (!browser) {
+    throw new Error(`找不到可用瀏覽器（${launchErrors.join('；')}）`)
+  }
+
+  try {
+    // Card HTML may build visible copy in an inline script. Keep JavaScript on
+    // so the freeze sees what readers see, but block outbound HTTP(S) requests:
+    // a local snapshot audit must not depend on or contact the network.
+    const context = await browser.newContext({ serviceWorkers: 'block' })
+    const page = await context.newPage()
+    await installForecastRoleAsyncTracker(page)
+    await page.route(/^https?:\/\//u, (route) => route.abort())
+    // Load the real file instead of setContent so relative stylesheets affect
+    // innerText layout exactly as they do for the rendered card.
+    await page.goto(pathToFileURL(sourcePath).href, { waitUntil: 'domcontentloaded' })
+    await waitForForecastRoleReady(page)
+    return await readForecastRoleRenderedText(page)
+  } finally {
+    await browser.close()
+  }
+}
+
 const DECAY_QUALIFIER = 'buy_flow_decay_below_50pct'
 
 function statusCodeForLabel(sourceStatus) {
   const value = String(sourceStatus ?? '')
+  if (value.includes('研究埋伏') || value === '埋伏') return 'research_mainline_ambush'
   if (value.includes('衰退')) return 'continuation_decay'
   if (value.includes('流出要避')) return 'flow_out_avoid'
   if (value.includes('看戲別當佈局')) return 'divergence_watch_only'
@@ -252,6 +322,7 @@ function issuanceQualifiersForStatusCode(statusCode) {
 }
 
 function scanStatusForCode(code, quadrant) {
+  if (quadrant === 1 && hybridSelectionContext?.q1_stock_ids.includes(String(code))) return null
   const ranked = scanRankingStatus?.get(code) ?? null
   const evidenceStatus = scanEvidence?.[code]?.status
   const evidenceLabel = typeof evidenceStatus === 'string' ? evidenceStatus : evidenceStatus?.label ?? null
@@ -375,6 +446,9 @@ for (const role of SCORED_ROLES) {
         // 否則 forecast checker 只看見 q1/q2，會把混合 call 靜默當成純方向 call。
         source_status: sourceStatus,
         source_status_code: sourceStatusCode,
+        evaluation_basis: quadrant === 1 && hybridSelectionContext?.q1_stock_ids.includes(code[1])
+          ? 'research_mainline_settlement: Monday open → Friday close absolute total return band'
+          : 'quadrants-v2 profile-specific benchmark/return band',
         issuance_qualifiers: publicIssuanceContext
           ? [...(thesisLedFrozenQualifiers.get(`${epArg.toUpperCase()}-${code[1]}`) ?? [])]
           : issuanceQualifiersForStatusCode(sourceStatusCode),
@@ -384,6 +458,27 @@ for (const role of SCORED_ROLES) {
         attribution: attributionOf(code[1]),
       })
     }
+  }
+}
+
+if (hybridSelectionContext) {
+  const actualByQuadrant = Object.fromEntries([1, 2, 3, 4].map((quadrant) => [
+    `q${quadrant}`,
+    calls.filter((call) => call.quadrant === quadrant).map((call) => String(call.code)),
+  ]))
+  if (JSON.stringify(actualByQuadrant) !== JSON.stringify(hybridSelectionContext.roster)) {
+    console.error(
+      'BLOCK: HTML 四格不是 hybrid 權威 exact roster'
+      + `（html=${JSON.stringify(actualByQuadrant)}；authority=${JSON.stringify(hybridSelectionContext.roster)}）`,
+    )
+    process.exit(1)
+  }
+  const wrongResearchStatus = calls
+    .filter((call) => call.quadrant === 1)
+    .filter((call) => call.source_status_code !== 'research_mainline_ambush')
+  if (wrongResearchStatus.length) {
+    console.error(`BLOCK: hybrid Q1 必須全部是 typed research_mainline_ambush：${wrongResearchStatus.map((call) => call.call_id).join(',')}`)
+    process.exit(1)
   }
 }
 
@@ -506,6 +601,36 @@ if (matrix) {
   }
 }
 
+// A visible ticker in a forecast-role section is a public call even when it is
+// hidden from the structured q-stock/table parsers. Block before snapshot write.
+if (episodeNumber >= 48) {
+  let forecastRoleText
+  try {
+    // Freeze must inspect the same rendered text readers see. Raw tag stripping
+    // inserts spaces between adjacent inline spans and lets a visible ticker
+    // such as `<span>66</span><span>70</span>` escape the snapshot boundary.
+    forecastRoleText = await renderedForecastRoleText(path.join(cardDir, htmlFile))
+  } catch (error) {
+    console.error(`BLOCK: freeze 前無法讀取 forecast role 的 rendered text：${error.message}`)
+    process.exit(1)
+  }
+  const allowedForecastRoleCodes = new Set(calls.map((call) => String(call.code)))
+  if (publicIssuanceContext) {
+    for (const code of publicIssuanceContext.finalization.exact_comparison_stock_ids) {
+      allowedForecastRoleCodes.add(String(code))
+    }
+  }
+  const undeclaredForecastRoleCodes = extractForecastRoleStockCodes(forecastRoleText)
+    .filter((code) => !allowedForecastRoleCodes.has(code))
+  if (undeclaredForecastRoleCodes.length) {
+    console.error(
+      'BLOCK: forecast role 出現未列入正式 calls／明列 comparison 的可見四碼代號：'
+      + undeclaredForecastRoleCodes.join(','),
+    )
+    process.exit(1)
+  }
+}
+
 // ---- publication proof：PNG 指紋 ----------------------------------------
 const cardHtmlSha = crypto.createHash('sha256').update(fs.readFileSync(path.join(cardDir, htmlFile))).digest('hex')
 const assets = fs
@@ -575,7 +700,9 @@ const snapshot = {
     : policyArg === 'legacy-card03-card04'
       ? '這是 legacy 口徑：卡③與卡④點名的股票都算公開預測。'
       : '計分只算卡④點名的正式預測；證據頁只補理由，卡③只回顧已發生的籌碼，都不會多算一檔。',
-  benchmark: '個股除權息還原總報酬，扣同窗 TAIEX 發行量加權股價報酬指數（TWSE MI_INDEX type=IND）',
+  benchmark: hybridSelectionContext
+    ? 'profile-specific：①研究主線採週一開盤→週五收盤絕對總報酬；②③④依各自 contract profile'
+    : '個股除權息還原總報酬，扣同窗 TAIEX 發行量加權股價報酬指數（TWSE MI_INDEX type=IND）',
   window: evalWindow,
   reveal_episode: null,
   published_at: null,

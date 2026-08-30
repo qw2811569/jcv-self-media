@@ -1,13 +1,68 @@
 {
   "episode": "EP50",
   "issued": "2026-08-28",
-  "status": "FROZEN — 尚未對外發布。A3 formal scanner finalized roster 為① 0／② 2／③ 2／④ 2，公開母體共 6 檔。",
-  "note": "卡④唯一計分母體：①②③④依序 0／2／2／2 檔，共 6 檔。卡③與卡④顯示同一批 6 檔；卡③只呈現籌碼證據且全部 data-scored=false。Q1 空榜不補股，逐檔未另設 invalidation，開獎回到 profile threshold。",
+  "status": "FROZEN — 尚未對外發布。Hybrid roster 為① 1／② 2／③ 2／④ 2，公開母體共 7 檔。",
+  "note": "卡④唯一計分母體：①②③④依序 1／2／2／2 檔，共 7 檔。① exact bind research-mainline issuance，第二席留現金；②③④ exact bind formal scanner。卡③與卡④顯示同一批 7 檔，卡③只攤開籌碼風險。",
+  "hybrid_selection_authority": {
+    "contract_version": "research-q1-scanner-q234-v2",
+    "copy_bindings": {
+      "cover_kicker": {
+        "metric": "candidate_universe_deep_dive_count",
+        "value": 4
+      },
+      "cover_non_q1_count": {
+        "metric": "hybrid_roster_non_q1_count",
+        "value": 6
+      },
+      "cover_q1_count": {
+        "metric": "hybrid_roster_q1_count",
+        "value": 1
+      }
+    },
+    "q1": {
+      "lane": "research_mainline",
+      "capacity": 2,
+      "stock_ids": [
+        "6223"
+      ],
+      "cash_slots": 1,
+      "issuance_ref": {
+        "path": "ep50/research-mainline-shadow-issuance.json",
+        "sha256": "dbc18e87ee8c3f70da9dfa75d04cb349ea81b8658a1f9f53ec3063917fba1db8"
+      },
+      "policy_ref": {
+        "path": "data/strategy-evaluation/research-mainline-shadow-policy-v1.json",
+        "version": "research-mainline-shadow-v1",
+        "sha256": "43f188b3947675874fe4c286285675228f42fa2b7d345efe8eebd2e0530b5307"
+      }
+    },
+    "q2_q4": {
+      "lane": "formal_scanner",
+      "stock_ids_by_quadrant": {
+        "q2": [
+          "3374",
+          "3406"
+        ],
+        "q3": [
+          "6435",
+          "6291"
+        ],
+        "q4": [
+          "6515",
+          "5274"
+        ]
+      },
+      "finalization_ref": {
+        "path": "ep50/selection-finalization.json",
+        "sha256": "1cc56d912e37c9baea10f5000b08b4b18f0e99f2793d3e9e28ada1b0606858a5"
+      }
+    }
+  },
   "roster_source": {
     "path": "ep50/biaotai-scan.json",
     "sha256": "29db988c7d87b39fdbfe941234c75761308cd56bbcee3962e80457cbe5626574",
     "mapping": {
-      "main_ranking": "q1",
+      "main_ranking": "legacy_q1_not_public",
       "expressed_ranking": "q2",
       "flow_out_ranking": "q3",
       "divergence_ranking": "q4"
@@ -263,13 +318,14 @@
     "finalization_sha256": "1cc56d912e37c9baea10f5000b08b4b18f0e99f2793d3e9e28ada1b0606858a5",
     "evaluated_on": "2026-08-28",
     "end_date_exclusive": "2026-08-29",
-    "included_result": "PASS — A3 scanner 四格 selected prefix 全部決議；Q1 空榜不補股，卡④共 6 檔",
+    "included_result": "PASS — scanner ②③④ selected prefix 全部決議；①改由 research-mainline issuance exact 供給，卡④共 7 檔",
     "exclusion_result": "無；未通過者不得進入 finalized ranking，空格不補位"
   },
   "excluded_by_preflight": [],
   "price_anchor_date": "2026-08-28",
   "reveal_episode": "EP52",
   "groups": [
+    "旺矽",
     "精材",
     "玉晶光",
     "大中",
@@ -278,6 +334,61 @@
     "信驊"
   ],
   "calls": [
+    {
+      "call_id": "EP50-6223",
+      "group": "旺矽",
+      "unit": "stock",
+      "named_constituents": [
+        "6223 旺矽"
+      ],
+      "direction": "① 研究主線埋伏：前週 −7.96%；週一開盤至週五收盤 <5% 失準、5%–10% 平手、>10%且<20% 中、≥20% 大中。",
+      "window": {
+        "start": "2026-08-31",
+        "end": "2026-09-04"
+      },
+      "contract_profile": "research-mainline-shadow-v1.ambush@1",
+      "source_status": "埋伏",
+      "source_status_code": "research_mainline_ambush",
+      "issuance_qualifiers": [],
+      "threshold": {
+        "profile_ref": "forecast-contracts.json profile_snapshots[research-mainline-shadow-v1.ambush@1]"
+      },
+      "benchmark": "不扣大盤；research-mainline settlement 以週一開盤至週五收盤個股絕對總報酬開獎",
+      "signals": [
+        {
+          "family": "research_mainline",
+          "stance": "事實是 2026-H1 營收、營業利益與兩項利潤率同步改善，2026-07 營收仍年增 66.50%，股價前週卻跌 7.96%、落後櫃買約 11.98 個百分點，而同層沒有同步轉弱。推論是市場可能把只有二手來源的 2026-H2 保守解讀一次壓得太重；2026-09-01(Tue) 公司窗口負責驗證，不把推論寫成已證成因果。",
+          "source": "research-mainline-shadow-issuance.json calls"
+        },
+        {
+          "family": "next_week_catalyst",
+          "stance": "2026-09-01(Tue) 10:40 半導體展高峰論壇是主要驗收窗口；2026-09-03(Thu) 起的美英法人活動只列第二窗口。兩場都不預設正面內容，只有出現可與既有簡報對照的 H2 接單、交期、產能、產品組合或毛利量化增量，才算正面催化。",
+          "source": "同上"
+        },
+        {
+          "family": "外資",
+          "stance": "197.757 張（五日加總）",
+          "source": "biaotai-scan.json evidence"
+        },
+        {
+          "family": "投信",
+          "stance": "-1649.165 張（五日加總）",
+          "source": "同上"
+        },
+        {
+          "family": "價格",
+          "stance": "5465 → 5030；週高 5675；MA20 5809.5",
+          "source": "biaotai-scan.json evidence.price"
+        },
+        {
+          "family": "preflight",
+          "stance": "selected-prefix receipt PASS",
+          "source": "selection-preflight.json ＋ selection-finalization.json"
+        }
+      ],
+      "invalidation_policy": "事件 checkpoint 只追蹤 thesis 路徑；正式開獎只讀 research-mainline settlement 的週一開盤至週五收盤報酬帶。",
+      "spoken_evidence": "ep50/下週族群風向/EP50-下週族群風向.html#quadrant-ranking"
+    },
     {
       "call_id": "EP50-3374",
       "group": "精材",
@@ -302,7 +413,7 @@
         {
           "family": "外資",
           "stance": "8694.488 張（五日加總）",
-          "source": "biaotai-scan.json expressed_ranking"
+          "source": "biaotai-scan.json evidence"
         },
         {
           "family": "投信",
@@ -352,7 +463,7 @@
         {
           "family": "外資",
           "stance": "2663.343 張（五日加總）",
-          "source": "biaotai-scan.json expressed_ranking"
+          "source": "biaotai-scan.json evidence"
         },
         {
           "family": "投信",
@@ -402,7 +513,7 @@
         {
           "family": "外資",
           "stance": "-223.974 張（五日加總）",
-          "source": "biaotai-scan.json flow_out_ranking"
+          "source": "biaotai-scan.json evidence"
         },
         {
           "family": "投信",
@@ -452,7 +563,7 @@
         {
           "family": "外資",
           "stance": "-340.715 張（五日加總）",
-          "source": "biaotai-scan.json flow_out_ranking"
+          "source": "biaotai-scan.json evidence"
         },
         {
           "family": "投信",
@@ -502,7 +613,7 @@
         {
           "family": "外資",
           "stance": "280.227 張（五日加總）",
-          "source": "biaotai-scan.json divergence_ranking"
+          "source": "biaotai-scan.json evidence"
         },
         {
           "family": "投信",
@@ -547,7 +658,7 @@
         {
           "family": "外資",
           "stance": "203.29 張（五日加總）",
-          "source": "biaotai-scan.json divergence_ranking"
+          "source": "biaotai-scan.json evidence"
         },
         {
           "family": "投信",

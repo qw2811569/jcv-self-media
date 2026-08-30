@@ -40,6 +40,17 @@ import { parseCmp, cmpHolds, VERDICT_WORDS, atomProblems, invalidationAuthorityP
 import { strictPositiveInt, describeValue } from './lib/strict-number.mjs'
 import { IMPLEMENTED_STEPS, evaluationOrderProblems } from './lib/evaluation-plan.mjs'
 import { evaluateQ4ReturnBand, Q4_RETURN_BAND_DIRECTION } from './lib/q4-return-band.mjs'
+import {
+  validateResearchMainlineIssuance,
+  validateResearchMainlinePolicy,
+  validateResearchMainlineSettlement,
+} from './lib/research-mainline-strategy.mjs'
+import { loadResearchMainlinePriceEvidenceResolver } from './lib/research-mainline-price-evidence.mjs'
+import {
+  RESEARCH_MAINLINE_SETTLEMENT_DIRECTION,
+  evaluateResearchMainlineSettlementProfile,
+  researchMainlineSettlementProfileProblems,
+} from './lib/research-mainline-settlement-profile.mjs'
 
 const podcastDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const argv = process.argv.slice(2)
@@ -521,6 +532,82 @@ for (const callId of sourceByCall.keys()) {
   if (!parentCallIds.has(callId)) { console.error(`❌ ${sourceContractRel}: 多出不在公開計分母體的 contract ${callId}`); process.exit(1) }
 }
 
+// 研究主線埋伏股的計分起點是週一開盤，不是舊四象限的前週五收盤。
+// reveal-scan 仍為全母體提供統一的收盤價與公司行動背景，但這個 typed
+// profile 的 verdict 只讀 research-mainline settlement，禁止拿 adj_pct 假裝 Monday open。
+const researchSettlementByCallId = new Map()
+const researchProfiles = Object.entries(sourceSnaps)
+  .filter(([, profile]) => profile?.direction === RESEARCH_MAINLINE_SETTLEMENT_DIRECTION)
+if (researchProfiles.length) {
+  const firstProfile = researchProfiles[0][1]
+  for (const [profileId, profile] of researchProfiles) {
+    const problems = researchMainlineSettlementProfileProblems(profile)
+    if (problems.length) {
+      console.error(`❌ ${sourceContractRel} profile ${profileId} 研究主線開獎尺不合格`)
+      for (const problem of problems) console.error(`   ${problem}`)
+      process.exit(1)
+    }
+    if (JSON.stringify(profile.policy_ref) !== JSON.stringify(firstProfile.policy_ref)
+        || JSON.stringify(profile.issuance_ref) !== JSON.stringify(firstProfile.issuance_ref)) {
+      console.error('❌ 同一 source episode 的 research-mainline profiles 不得指向不同 policy／issuance')
+      process.exit(1)
+    }
+  }
+  assertLockedSource(firstProfile.policy_ref, firstProfile.policy_ref.path, 'research_mainline_policy_ref')
+  assertLockedSource(firstProfile.issuance_ref, firstProfile.issuance_ref.path, 'research_mainline_issuance_ref')
+  const researchPolicy = validateResearchMainlinePolicy(readJson(firstProfile.policy_ref.path))
+  const researchIssuance = validateResearchMainlineIssuance(readJson(firstProfile.issuance_ref.path), {
+    policy: researchPolicy,
+  })
+  if (JSON.stringify(researchIssuance.policy_ref) !== JSON.stringify(firstProfile.policy_ref)) {
+    console.error('❌ research-mainline issuance.policy_ref 與 forecast profile 不一致')
+    process.exit(1)
+  }
+  const settlementRel = `${String(srcEp).toLowerCase()}/research-mainline-shadow-settlement.json`
+  const settlementInput = readJson(settlementRel)
+  let priceEvidence = null
+  if (settlementInput?.status === 'CLOSED_POSITIONS') {
+    try {
+      priceEvidence = loadResearchMainlinePriceEvidenceResolver({
+        podcastDir,
+        artifactRef: settlementInput.price_evidence_ref,
+      })
+    } catch (error) {
+      console.error(`❌ ${settlementRel} 官方價格證據未通過回讀：${error.message}`)
+      process.exit(1)
+    }
+  }
+  const settlement = validateResearchMainlineSettlement(settlementInput, {
+    issuance: researchIssuance,
+    priceEvidence,
+  })
+  if (settlement.status !== 'CLOSED_POSITIONS') {
+    console.error(`❌ ${settlementRel} status=${settlement.status}，研究主線個股 call 尚未關閉`)
+    process.exit(1)
+  }
+  if (JSON.stringify(settlement.issuance_ref) !== JSON.stringify(firstProfile.issuance_ref)) {
+    console.error(`❌ ${settlementRel}.issuance_ref 沒有 exact bind forecast profile`)
+    process.exit(1)
+  }
+  const settlementByCode = new Map(settlement.results.map((result) => [String(result.stock_id), result]))
+  const researchCallIds = [...sourceByCall.values()]
+    .filter((sourceCall) => sourceSnaps[sourceCall.contract_profile]?.direction === RESEARCH_MAINLINE_SETTLEMENT_DIRECTION)
+    .map((sourceCall) => sourceCall.call_id)
+  const issuanceCallIds = researchIssuance.calls
+    .filter((call) => call.kind === 'STOCK')
+    .map((call) => `${String(srcEp).toUpperCase()}-${call.stock_id}`)
+  if (JSON.stringify(researchCallIds) !== JSON.stringify(issuanceCallIds)) {
+    console.error(`❌ research profile calls 不是 issuance exact roster：contract=${researchCallIds.join(',')} issuance=${issuanceCallIds.join(',')}`)
+    process.exit(1)
+  }
+  for (const callId of researchCallIds) {
+    const code = callId.match(/(\d{4,6}[A-Z]?)$/u)?.[1]
+    const result = settlementByCode.get(code)
+    if (!result) { console.error(`❌ ${callId}: settlement 缺這檔`); process.exit(1) }
+    researchSettlementByCallId.set(callId, result)
+  }
+}
+
 // closed schema：Codex R4 §3.3 與 Qwen R4 Q-R4-1 各自實測的四個 fail-open
 //   `call_ids: []` 被當成 VOID ALL（省略與顯式空陣列語意相同）
 //   `call_ids: "EP44-TYPO"` 字串被 Set 拆成字元集合，零命中且不報錯
@@ -701,6 +788,23 @@ const evaluateProfile = (prof, excess, callId, trace, label, row) => {
     return verdict
   }
 
+  if (prof.direction === RESEARCH_MAINLINE_SETTLEMENT_DIRECTION) {
+    const settlementResult = researchSettlementByCallId.get(callId)
+    if (!settlementResult) {
+      console.error(`❌ ${callId}: 研究主線 profile 找不到 CLOSED_POSITIONS settlement`)
+      process.exit(1)
+    }
+    let verdict
+    try {
+      verdict = evaluateResearchMainlineSettlementProfile(prof, settlementResult)
+    } catch (error) {
+      console.error(`❌ ${callId}: 研究主線 settlement 不合格：${error.message}`)
+      process.exit(1)
+    }
+    trace.push(`${label}: ${prof.threshold.metric}=${Number(settlementResult.return_pct).toFixed(6)}% → ${verdict}`)
+    return verdict
+  }
+
   const t = prof.threshold
   const hit = parseCmp(t?.hit)
   const miss = parseCmp(t?.miss)
@@ -825,6 +929,8 @@ for (const call of parent.calls || []) {
     trace.push(`effect disclosure: ${baselineVerdict} → ${verdict}（${computedEffect}）`)
   }
 
+  const researchSettlementResult = researchSettlementByCallId.get(call.call_id) ?? null
+  const individualReturnPct = researchSettlementResult?.return_pct ?? Number(row.adj_pct)
   results.push({ call_id: call.call_id, code, name: call.name, quadrant: call.quadrant,
     issuance_profile: issuanceProfileId, profile: profileId, baseline_verdict: baselineVerdict,
     post_result_ruling: ruling?.ruling_id || null,
@@ -832,7 +938,10 @@ for (const call of parent.calls || []) {
     metric_values: {
       excess_return_vs_taiex_total_return_pp: Number(excess.toFixed(4)),
       individual_total_return_adjusted_pct: Number(row.adj_pct),
+      monday_open_to_friday_close_return_pct: researchSettlementResult?.return_pct ?? null,
     },
+    individual_return_pct: Number(individualReturnPct),
+    return_basis: researchSettlementResult ? 'monday_open_to_friday_close_total_return' : 'previous_close_to_friday_close_total_return',
     verdict, trace })
 }
 

@@ -3,8 +3,8 @@
   "episode": "EP50",
   "issued_at": "2026-08-28",
   "parent_population": "published-calls.json",
-  "_note": "contracts[]／profile_snapshots 是 EP50 卡④新發行 6 檔；reveal_* 只 pin 住 EP48→EP50 開獎母體。EP48 的錄後裁定只留在 reveal-adjudication.json，不得倒灌本集新 call 線。",
-  "note": "EP50 卡④新發行 6 檔採 0／2／2／2 公開母體；完全投影事前凍結的 A3 formal roster，Q1 空榜不補股。Q4 從本集起事前採 @3：還原總報酬低於 5% 算中、5% 至 10% 算平手、超過 10% 算失準。EP48→EP50 的 baseline 與錄後裁定另由 reveal-adjudication.json 留痕。",
+  "_note": "contracts[]／profile_snapshots 是 EP50 卡④新發行 7 檔；① exact bind research-mainline issuance，②③④ exact bind formal scanner。reveal_* 只 pin 住 EP48→EP50 開獎母體。",
+  "note": "EP50 新發行 7 檔採 1／2／2／2 公開母體。①旺矽使用研究主線尺：週一開盤至週五收盤，<5% 失準、5%–10% 平手、>10%且<20% 中、≥20% 大中。②③④保留 scanner 原尺。",
   "reveal_profile_source": {
     "path": "ep48/forecast-contracts.json",
     "sha256": "fc20572e4c3e8f30c8db7bc5d89494632fa749a8d6c351f0f52da6de07998ccb"
@@ -17,7 +17,7 @@
     "start": "2026-08-31",
     "end": "2026-09-04"
   },
-  "benchmark": "individual_total_return_minus_TAIEX_total_return_index_pp",
+  "benchmark": "profile_specific: research Q1 absolute return band; Q2-Q4 use declared profile metric",
   "evaluation_order": [
     "data_pending",
     "invalidation",
@@ -26,14 +26,27 @@
   ],
   "large_hit_rule": "hit 且 |excess| >= 10pp → 公開 verdict 由「中」升「大中」",
   "profile_snapshots": {
-    "quadrants-v2.q1-latent@1": {
-      "direction": "outperform",
-      "note": "①法人買＋價沒動：驗證法人同向買是否把價格推出去。",
+    "research-mainline-shadow-v1.ambush@1": {
+      "direction": "research_mainline_settlement",
+      "tie_policy": "research_mainline_policy",
+      "large_hit_policy": "none",
       "threshold": {
-        "metric": "excess_return_vs_taiex_total_return_pp",
-        "hit": "excess > +2",
-        "partial": "-2 <= excess <= +2",
-        "miss": "excess < -2"
+        "metric": "monday_open_to_friday_close_return_pct",
+        "large_hit_min_inclusive": 20,
+        "hit_min_exclusive": 10,
+        "hit_max_exclusive": 20,
+        "tie_min_inclusive": 5,
+        "tie_max_inclusive": 10,
+        "miss_max_exclusive": 5
+      },
+      "policy_ref": {
+        "path": "data/strategy-evaluation/research-mainline-shadow-policy-v1.json",
+        "version": "research-mainline-shadow-v1",
+        "sha256": "43f188b3947675874fe4c286285675228f42fa2b7d345efe8eebd2e0530b5307"
+      },
+      "issuance_ref": {
+        "path": "ep50/research-mainline-shadow-issuance.json",
+        "sha256": "dbc18e87ee8c3f70da9dfa75d04cb349ea81b8658a1f9f53ec3063917fba1db8"
       }
     },
     "quadrants-v2.q2-no-chase@2": {
@@ -74,6 +87,62 @@
     }
   },
   "selection_policy": {
+    "lane": "hybrid_research_q1_scanner_q234",
+    "hybrid_selection_authority": {
+      "contract_version": "research-q1-scanner-q234-v2",
+      "copy_bindings": {
+        "cover_kicker": {
+          "metric": "candidate_universe_deep_dive_count",
+          "value": 4
+        },
+        "cover_non_q1_count": {
+          "metric": "hybrid_roster_non_q1_count",
+          "value": 6
+        },
+        "cover_q1_count": {
+          "metric": "hybrid_roster_q1_count",
+          "value": 1
+        }
+      },
+      "q1": {
+        "lane": "research_mainline",
+        "capacity": 2,
+        "stock_ids": [
+          "6223"
+        ],
+        "cash_slots": 1,
+        "issuance_ref": {
+          "path": "ep50/research-mainline-shadow-issuance.json",
+          "sha256": "dbc18e87ee8c3f70da9dfa75d04cb349ea81b8658a1f9f53ec3063917fba1db8"
+        },
+        "policy_ref": {
+          "path": "data/strategy-evaluation/research-mainline-shadow-policy-v1.json",
+          "version": "research-mainline-shadow-v1",
+          "sha256": "43f188b3947675874fe4c286285675228f42fa2b7d345efe8eebd2e0530b5307"
+        }
+      },
+      "q2_q4": {
+        "lane": "formal_scanner",
+        "stock_ids_by_quadrant": {
+          "q2": [
+            "3374",
+            "3406"
+          ],
+          "q3": [
+            "6435",
+            "6291"
+          ],
+          "q4": [
+            "6515",
+            "5274"
+          ]
+        },
+        "finalization_ref": {
+          "path": "ep50/selection-finalization.json",
+          "sha256": "1cc56d912e37c9baea10f5000b08b4b18f0e99f2793d3e9e28ada1b0606858a5"
+        }
+      }
+    },
     "policy_snapshot": {
       "schema_version": 1,
       "policy_version": "a3-sector-first-r1-2026-08-23",
@@ -317,6 +386,18 @@
   },
   "post_result_adjudication": null,
   "contracts": [
+    {
+      "call_id": "EP50-6223",
+      "contract_profile": "research-mainline-shadow-v1.ambush@1",
+      "stance": "下週有催化＋股價未反映",
+      "selection_snapshot": {
+        "nomination_source": "research_mainline",
+        "price_lane": "REVERSAL",
+        "prior_week_return_pct": -7.959744,
+        "chips_role": "risk_only",
+        "chips_nomination_authority": false
+      }
+    },
     {
       "call_id": "EP50-3374",
       "contract_profile": "quadrants-v2.q2-no-chase@2",

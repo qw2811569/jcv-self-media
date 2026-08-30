@@ -851,7 +851,10 @@ function validateSettlementWindow(value, label) {
   if (value.exit_price_basis !== 'CLOSE') fail(`${label}.exit_price_basis 必須是 CLOSE`)
 }
 
-export function validateResearchMainlineSettlement(settlement, { issuance = null } = {}) {
+export function validateResearchMainlineSettlement(settlement, {
+  issuance = null,
+  priceEvidence = null,
+} = {}) {
   exactKeys(settlement, [
     'contract_version',
     'strategy_id',
@@ -860,6 +863,7 @@ export function validateResearchMainlineSettlement(settlement, { issuance = null
     'sequence',
     'settled_at',
     'issuance_ref',
+    'price_evidence_ref',
     'status',
     'window',
     'results',
@@ -889,6 +893,7 @@ export function validateResearchMainlineSettlement(settlement, { issuance = null
     fail('MISSED_ISSUANCE.issuance_ref 必須是 null')
   }
   if (noIssuanceProcessStatus) {
+    if (settlement.price_evidence_ref !== null) fail(`${settlement.status}.price_evidence_ref 必須是 null`)
     if (settlement.window !== null) fail(`${settlement.status}.window 必須是 null`)
     if (settlement.results.length) fail(`${settlement.status}.results 必須為空`)
     nonEmptyString(settlement.reason, 'settlement.reason')
@@ -913,17 +918,66 @@ export function validateResearchMainlineSettlement(settlement, { issuance = null
   }
 
   if (settlement.status === 'CLOSED_POSITIONS') {
+    if (settlement.price_evidence_ref === null) fail('CLOSED_POSITIONS.price_evidence_ref 不得是 null')
+    validateArtifactRef(settlement.price_evidence_ref, 'settlement.price_evidence_ref')
     if (settlement.reason !== null) fail('CLOSED_POSITIONS.reason 必須是 null')
     if (!settlement.results.length) fail('CLOSED_POSITIONS.results 不得為空')
     const seen = new Set()
     for (const [index, result] of settlement.results.entries()) {
       const label = `settlement.results[${index}]`
-      exactKeys(result, ['stock_id', 'entry_price', 'exit_price', 'adjustment', 'return_pct', 'verdict'], label)
+      exactKeys(result, [
+        'stock_id',
+        'entry_price',
+        'entry_price_source',
+        'exit_price',
+        'exit_price_source',
+        'adjustment',
+        'return_pct',
+        'verdict',
+      ], label)
       if (!/^\d{4,6}[A-Z]?$/u.test(String(result.stock_id ?? ''))) fail(`${label}.stock_id 不合法`)
       if (seen.has(String(result.stock_id))) fail(`settlement.results 重複 stock_id：${result.stock_id}`)
       seen.add(String(result.stock_id))
       if (finiteNumber(result.entry_price, `${label}.entry_price`) <= 0) fail(`${label}.entry_price 必須 > 0`)
       if (finiteNumber(result.exit_price, `${label}.exit_price`) <= 0) fail(`${label}.exit_price 必須 > 0`)
+      exactKeys(result.entry_price_source, ['date', 'field'], `${label}.entry_price_source`)
+      exactKeys(result.exit_price_source, ['date', 'field'], `${label}.exit_price_source`)
+      if (
+        result.entry_price_source.date !== settlement.window.entry_date
+        || result.entry_price_source.field !== 'open'
+      ) fail(`${label}.entry_price_source 必須 exact 綁定 window Monday open`)
+      if (
+        result.exit_price_source.date !== settlement.window.exit_date
+        || result.exit_price_source.field !== 'close'
+      ) fail(`${label}.exit_price_source 必須 exact 綁定 window Friday close`)
+      if (priceEvidence !== null) {
+        if (
+          typeof priceEvidence.resolve !== 'function'
+          || !isDeepStrictEqual(priceEvidence.artifact_ref, settlement.price_evidence_ref)
+        ) fail('priceEvidence 必須是 settlement.price_evidence_ref 已驗 bytes 的 resolver')
+        const officialEntry = finiteNumber(
+          priceEvidence.resolve({
+            stock_id: String(result.stock_id),
+            date: result.entry_price_source.date,
+            field: result.entry_price_source.field,
+          }),
+          `${label}.entry_price_source official value`,
+        )
+        const officialExit = finiteNumber(
+          priceEvidence.resolve({
+            stock_id: String(result.stock_id),
+            date: result.exit_price_source.date,
+            field: result.exit_price_source.field,
+          }),
+          `${label}.exit_price_source official value`,
+        )
+        if (Math.abs(officialEntry - result.entry_price) > 1e-6) {
+          fail(`${label}.entry_price 與已驗官方 Monday open 不一致`)
+        }
+        if (Math.abs(officialExit - result.exit_price) > 1e-6) {
+          fail(`${label}.exit_price 與已驗官方 Friday close 不一致`)
+        }
+      }
       exactKeys(result.adjustment, [
         'cash_distribution_per_entry_share',
         'exit_share_factor',
@@ -957,6 +1011,7 @@ export function validateResearchMainlineSettlement(settlement, { issuance = null
       if (!isDeepStrictEqual(actualIds, expectedIds)) fail('CLOSED_POSITIONS.results 必須精確覆蓋 issuance STOCK roster')
     }
   } else {
+    if (settlement.price_evidence_ref !== null) fail(`${settlement.status}.price_evidence_ref 必須是 null`)
     if (settlement.results.length) fail(`${settlement.status}.results 必須為空`)
     nonEmptyString(settlement.reason, 'settlement.reason')
   }
@@ -974,6 +1029,13 @@ export function validateResearchMainlineSettlement(settlement, { issuance = null
   validateSourceRefs(settlement.source_refs, 'settlement.source_refs', {
     requiredRoles: settlement.status === 'CLOSED_POSITIONS' ? ['MARKET'] : [],
   })
+  if (settlement.status === 'CLOSED_POSITIONS') {
+    const marketRefs = settlement.source_refs.filter((ref) => ref.role === 'MARKET')
+    if (marketRefs.length !== 1 || !isDeepStrictEqual(
+      { path: marketRefs[0].path, sha256: marketRefs[0].sha256 },
+      settlement.price_evidence_ref,
+    )) fail('CLOSED_POSITIONS MARKET source_ref 必須 exact 等於 price_evidence_ref')
+  }
   assertNoResearchMainlineAuthorityLeak(settlement, 'settlement')
   return settlement
 }
@@ -1106,6 +1168,7 @@ export function validateResearchMainlineSignoff(signoff, { review = null } = {})
 export function validateResearchMainlineReview(review, {
   entries = [],
   settlementsByPath = new Map(),
+  priceEvidenceBySettlementPath = null,
   issuancesByPath = new Map(),
   policiesByPath = new Map(),
 } = {}) {
@@ -1174,6 +1237,8 @@ export function validateResearchMainlineReview(review, {
     'hits',
     'ties',
     'misses',
+    'win_rate_pct',
+    'win_rate_basis',
     'summary',
   ], 'review.metrics')
   for (const field of [
@@ -1205,6 +1270,15 @@ export function validateResearchMainlineReview(review, {
     + review.metrics.misses
     !== review.metrics.stock_calls
   ) fail('review.metrics 四種 verdict 合計必須等於 stock_calls')
+  const expectedWinRate = review.metrics.stock_calls === 0
+    ? null
+    : Number((((review.metrics.large_hits + review.metrics.hits) / review.metrics.stock_calls) * 100).toFixed(1))
+  if (review.metrics.win_rate_pct !== expectedWinRate) {
+    fail(`review.metrics.win_rate_pct 必須是 (large_hits + hits) / all stock_calls：${expectedWinRate}`)
+  }
+  if (review.metrics.win_rate_basis !== 'all_stock_calls_in_denominator_including_ties') {
+    fail('review.metrics.win_rate_basis 必須明載 ties 留在所有股票 call 分母')
+  }
   nonEmptyString(review.metrics.summary, 'review.metrics.summary')
 
   exactKeys(review.decision, [
@@ -1247,7 +1321,15 @@ export function validateResearchMainlineReview(review, {
       const settlement = settlementsByPath.get(entry.settlement_ref.path)
       if (!settlement) fail(`review 缺 settlement artifact：${entry.settlement_ref.path}`)
       const issuance = entry.issuance_ref ? issuancesByPath.get(entry.issuance_ref.path) ?? null : null
-      validateResearchMainlineSettlement(settlement, { issuance })
+      const priceEvidence = priceEvidenceBySettlementPath === null
+        ? null
+        : priceEvidenceBySettlementPath.get(entry.settlement_ref.path) ?? null
+      if (priceEvidenceBySettlementPath !== null
+          && settlement.status === 'CLOSED_POSITIONS'
+          && priceEvidence === null) {
+        fail(`review 缺已驗官方價格 resolver：${entry.settlement_ref.path}`)
+      }
+      validateResearchMainlineSettlement(settlement, { issuance, priceEvidence })
       if (issuance !== null) issuedPolicyRefs.push(issuance.policy_ref)
       statuses.push(settlement.status)
       if (latestSettlementAt === null || Date.parse(settlement.settled_at) > Date.parse(latestSettlementAt)) {
@@ -1269,6 +1351,10 @@ export function validateResearchMainlineReview(review, {
       hits: verdictCounts['中'],
       ties: verdictCounts['平手'],
       misses: verdictCounts['失準'],
+      win_rate_pct: stockCalls === 0
+        ? null
+        : Number((((verdictCounts['大中'] + verdictCounts['中']) / stockCalls) * 100).toFixed(1)),
+      win_rate_basis: 'all_stock_calls_in_denominator_including_ties',
     }
     for (const [key, expected] of Object.entries(expectedMetrics)) {
       if (review.metrics[key] !== expected) fail(`review.metrics.${key} 應為 ${expected}`)

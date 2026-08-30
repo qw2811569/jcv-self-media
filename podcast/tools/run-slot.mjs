@@ -588,7 +588,17 @@ export function buildCommands(step, params) {
     case 'check-reveal-daily':
       return [nodeCommand('check-reveal-daily.mjs', episodeArg)]
     case 'compute-verdicts':
-      return [nodeCommand('compute-verdicts.mjs', episodeArg, '--write')]
+      return [
+        {
+          ...nodeCommand('settle-research-mainline.mjs', episodeArg, '--write'),
+          failureGate: 'research-mainline-settlement',
+        },
+        {
+          ...nodeCommand('check-research-mainline-strategy.mjs', '--all'),
+          failureGate: 'research-mainline-strategy',
+        },
+        nodeCommand('compute-verdicts.mjs', episodeArg, '--write'),
+      ]
     case 'check-scoring-population':
       return [nodeCommand('check-scoring-population.mjs', `${episodeArg}/scoring-population.json`)]
     case 'scan-biaotai':

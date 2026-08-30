@@ -112,6 +112,16 @@ const checks = [
       ]
     : []),
   ['MA20 除權息還原 runtime 對帳', 'check-ma20-coverage.mjs', [epArg], 'fri', '週五集才跑全市場籌碼掃描'],
+  ...((episodeContract.episode >= 52
+    || fs.existsSync(path.join(podcastDir, epArg, 'research-mainline-shadow-issuance.json')))
+    ? [[
+        '研究主線埋伏股（研究三證／最多兩檔／四週 review）',
+        'check-research-mainline-strategy.mjs',
+        [epArg],
+        'fri',
+        '週五研究主線 shadow；EP50 只在 pilot issuance 存在時驗',
+      ]]
+    : []),
   ['口播稿 lint', 'lint-deliverable.mjs', [`${epArg}/draft.md`], ALL_SLOTS],
   ['上架文案 lint', 'lint-deliverable.mjs', [`${epArg}/title-and-description.md`], ALL_SLOTS],
 ].filter(([label, , , onlySlot, reason]) => {

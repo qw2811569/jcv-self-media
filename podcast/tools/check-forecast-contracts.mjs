@@ -14,10 +14,16 @@
 //   (e) window 與 published-calls 不一致
 import fs from 'node:fs'
 import path from 'node:path'
+import { isDeepStrictEqual } from 'node:util'
 import { parseCmp, atomProblems, invalidationAuthorityProblems } from './lib/threshold-grammar.mjs'
 import { evaluationOrderProblems } from './lib/evaluation-plan.mjs'
 import { q4ReturnBandProblems, Q4_RETURN_BAND_DIRECTION } from './lib/q4-return-band.mjs'
 import { sha256File, validatePublicIssuance } from './lib/biaotai-public-issuance.mjs'
+import { validateHybridQuadrantSelection } from './lib/hybrid-quadrant-selection.mjs'
+import {
+  RESEARCH_MAINLINE_SETTLEMENT_DIRECTION,
+  researchMainlineSettlementProfileProblems,
+} from './lib/research-mainline-settlement-profile.mjs'
 
 const epArg = process.argv[2]
 if (!epArg) {
@@ -145,6 +151,12 @@ for (const problem of evaluationOrderProblems(contract.evaluation_order)) {
 // 現在發卡端與開獎端匯入同一支 lib/threshold-grammar.mjs，兩邊不可能漂。
 for (const [profileId, prof] of Object.entries(contract.profile_snapshots ?? {})) {
   if (prof?.direction === 'fixed_verdict') continue   // 明文判決，沒有門檻可解析
+  if (prof?.direction === RESEARCH_MAINLINE_SETTLEMENT_DIRECTION) {
+    for (const problem of researchMainlineSettlementProfileProblems(prof)) {
+      errors.push(`profile「${profileId}」的研究主線開獎尺不合格：${problem}`)
+    }
+    continue
+  }
   if (prof?.direction === Q4_RETURN_BAND_DIRECTION) {
     for (const problem of q4ReturnBandProblems(prof)) {
       errors.push(`profile「${profileId}」的 Q4 入場誘因尺不合格：${problem}`)
@@ -208,14 +220,22 @@ for (const c of contract.contracts ?? []) {
   })
 }
 
-// (a) exact equality
-const expected = new Set((pop.calls ?? []).filter((c) => c.scored !== false).map((c) => `${pop.episode}-${c.code}`))
-const actual = new Set((contract.contracts ?? []).map((c) => c.call_id))
-for (const id of expected) {
-  if (!actual.has(id)) errors.push(`契約缺檔：${id} 在公開卡計分母體內卻沒有事前判定契約（＝開獎才臨場定尺）`)
+// (a) 同序 exact equality。Set 會吞掉重複、換序與來路錯誤，不足以保護開獎母體。
+const publishedIds = (pop.calls ?? []).filter((c) => c.scored !== false).map((c) => c.call_id)
+for (const [index, call] of (pop.calls ?? []).filter((c) => c.scored !== false).entries()) {
+  const rebuilt = `${pop.episode}-${call.code}`
+  if (call.call_id !== rebuilt) errors.push(`published calls[${index}].call_id=${call.call_id} 與 episode+code=${rebuilt} 不一致`)
 }
-for (const id of actual) {
-  if (!expected.has(id)) errors.push(`契約多檔：${id} 不在公開卡計分母體內（契約不得新增人口）`)
+const frozenIds = (frozen?.calls ?? []).map((c) => c.call_id)
+const contractIds = (contract.contracts ?? []).map((c) => c.call_id)
+for (const [label, ids] of [['published', publishedIds], ['frozen', frozenIds], ['contracts', contractIds]]) {
+  if (new Set(ids).size !== ids.length) errors.push(`${label} call_id 有重複：${ids.join(',')}`)
+}
+if (!isDeepStrictEqual(frozenIds, publishedIds)) {
+  errors.push(`frozen calls 與 published calls 不同序 exact：frozen=${frozenIds.join(',')} published=${publishedIds.join(',')}`)
+}
+if (!isDeepStrictEqual(contractIds, publishedIds)) {
+  errors.push(`forecast contracts 與 published calls 不同序 exact：contracts=${contractIds.join(',')} published=${publishedIds.join(',')}`)
 }
 
 // (b) 不得複製人口
@@ -290,6 +310,54 @@ try {
 } catch (error) {
   errors.push(`下週族群風向 card-data 無法讀取/解析：${error.message}`)
 }
+const researchMainlineIssuancePath = path.join(episodeDir, 'research-mainline-shadow-issuance.json')
+if (fs.existsSync(researchMainlineIssuancePath) && !publicCardData?.hybrid_selection_authority) {
+  errors.push('episode 已有 research-mainline issuance，card-data 卻漏了 hybrid_selection_authority；禁止研究選股與公開卡斷線')
+}
+if (publicCardData?.hybrid_selection_authority) {
+  try {
+    const finalizationPath = path.join(episodeDir, 'selection-finalization.json')
+    const finalization = JSON.parse(fs.readFileSync(finalizationPath, 'utf8'))
+    const hybrid = validateHybridQuadrantSelection({
+      podcastDir,
+      episodeDir,
+      cardData: publicCardData,
+      scan,
+      finalization,
+    })
+    if (!isDeepStrictEqual(contract.selection_policy?.hybrid_selection_authority, publicCardData.hybrid_selection_authority)) {
+      errors.push('forecast selection_policy.hybrid_selection_authority 必須 exact mirror card-data 權威')
+    }
+    const researchProfileIds = new Set(Object.entries(contract.profile_snapshots ?? {})
+      .filter(([, profile]) => profile?.direction === RESEARCH_MAINLINE_SETTLEMENT_DIRECTION)
+      .map(([profileId]) => profileId))
+    const researchCallIds = (contract.contracts ?? [])
+      .filter((row) => researchProfileIds.has(row.contract_profile))
+      .map((row) => row.call_id)
+    const expectedResearchCallIds = hybrid.q1_stock_ids.map((code) => `${String(contract.episode).toUpperCase()}-${code}`)
+    if (!isDeepStrictEqual(researchCallIds, expectedResearchCallIds)) {
+      errors.push(`研究主線 profile calls 必須 exact 等於 hybrid Q1：actual=${researchCallIds.join(',')} expected=${expectedResearchCallIds.join(',')}`)
+    }
+    const cardRankingIds = (publicCardData.ranking ?? []).map((row) => `${String(contract.episode).toUpperCase()}-${row.code}`)
+    if (!isDeepStrictEqual(cardRankingIds, frozenIds)
+        || !isDeepStrictEqual(cardRankingIds, publishedIds)
+        || !isDeepStrictEqual(cardRankingIds, contractIds)) {
+      errors.push(
+        `card ranking／frozen／published／contracts 必須四條同序 exact：`
+        + `card=${cardRankingIds.join(',')} frozen=${frozenIds.join(',')} published=${publishedIds.join(',')} contracts=${contractIds.join(',')}`,
+      )
+    }
+    for (const profileId of researchProfileIds) {
+      const profile = contract.profile_snapshots[profileId]
+      if (!isDeepStrictEqual(profile.policy_ref, publicCardData.hybrid_selection_authority.q1.policy_ref)
+          || !isDeepStrictEqual(profile.issuance_ref, publicCardData.hybrid_selection_authority.q1.issuance_ref)) {
+        errors.push(`profile「${profileId}」沒有 exact bind hybrid Q1 policy／issuance refs`)
+      }
+    }
+  } catch (error) {
+    errors.push(`hybrid Q1/Q2–Q4 權威鏈無法驗證：${error.message}`)
+  }
+}
 const declaresPublicIssuance = Object.hasOwn(publicCardData ?? {}, 'public_issuance_projection')
   || pop.forecast_role_policy === 'thesis-led-public-issuance-v1'
 if (declaresPublicIssuance && hasPublicIssuance !== hasPublicFinalization) {
@@ -348,6 +416,6 @@ if (errors.length) {
 }
 const byProfile = {}
 for (const c of contract.contracts) byProfile[c.contract_profile] = (byProfile[c.contract_profile] ?? 0) + 1
-console.log(`PASS: ${epArg.toUpperCase()} 契約覆蓋完整（${actual.size} 檔 === 計分母體 ${expected.size} 檔）`)
+console.log(`PASS: ${epArg.toUpperCase()} 契約覆蓋完整（${contractIds.length} 檔 === 計分母體 ${publishedIds.length} 檔）`)
 for (const [p, n] of Object.entries(byProfile)) console.log(`  ${p}：${n} 檔`)
 console.log(`  窗口 ${contract.window.start} → ${contract.window.end}｜${contract.benchmark}`)

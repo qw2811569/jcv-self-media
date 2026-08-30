@@ -10,12 +10,14 @@
 ## 與舊策略的邊界
 
 - experiment identity 固定為 `research-mainline-shadow-v1`。
-- 它不屬於 A3、A2、Q1 或 Q4，不讀任何既有四象限 ranking 當 nomination authority，也不回填其 index、settlement 或勝率。
+- 它不屬於 A3、A2、legacy Q1 或 Q4 的 nomination/index/settlement/勝率，不讀任何既有四象限 ranking 當 nomination authority。通過驗證的 STOCK call 可投影到公開 Q1，但仍只讀自己的 settlement 與四週回顧，不回填舊策略勝率。
 - `biaotai-scan.json` 可以提供凍結行情、法人與公司行動；這些只是 shared market evidence。
 - EP50 是 `PILOT`、sequence `0`，凍結於 2026-08-30(Sun)，執行窗從 2026-08-31(Mon) 開始。它不計入標準週五四週時鐘。
 - 正式 `WEEKLY` cohort 從 EP52 起，sequence 自 `1` 連續增加。
 
 ## 每週決策 gate
+
+唯一優化目標是提高下一週個股報酬超過 10% 的事前命中率；四象限只負責把結果呈現給觀眾，不能反過來替 Q1 提名。這不是要求研究者憑感覺填一個勝率百分比，而是每個候選都要交代「為何它比同業與現金更可能跨過 10%」的可驗路徑，證據不足就少選或留現金。
 
 每個候選都必須有：
 
@@ -34,8 +36,9 @@
 ## 執行與開獎
 
 - 凍結後不得把週一看到的行情倒灌進選股理由。
-- 進場基準為 2026-08-31(Mon) 起的開盤價或第一筆可執行成交；正式週依各自下一個 Monday。不能用前一個 Friday close 冒充可成交價。
+- 進場基準固定為 2026-08-31(Mon) 官方開盤價；正式週依各自下一個 Monday official open。不能用前一個 Friday close、盤中價或人工填值冒充。
 - 觀察窗終點為同週 Friday close；遇休市或公司行動由已驗日曆與事件資料決定，不手算日期或時間戳。
+- `CLOSED_POSITIONS` settlement 必須以 SHA exact 綁定開獎集 `reveal-daily.json`，並由 checker 重播 content-addressed 官方 raw 後核對每檔 Monday `open`／Friday `close`；找不到原始 bytes、日期、股票或欄位時只能 fail closed 為 `VOID_SOURCE`／`VOID_CALENDAR`，不得另找未釘選來源補值。
 - 兩檔等權；若一檔不可成交，該席保留現金，不把權重補給另一檔。
 - 結果看個股還原總報酬：entry／exit price 加上每股現金分配與股數調整因子後由 checker 重算，禁止手填互相矛盾的報酬；`<5%` 失準、`5%–10%` 含端點為平手、`>10% 且 <20%` 為中、`>=20%` 為大中。
 - settlement 狀態必須區分持股結算、空手結算、漏發、日曆作廢與來源作廢，不能把流程錯誤藏成零報酬。
@@ -44,6 +47,7 @@
 
 - 四週時鐘只看 `WEEKLY` sequence，不看 EP50 pilot。
 - 每四個連續且已結算的正式 cohort 形成固定區塊：1–4、5–8、9–12；不做滑動選樣，也不能跳過失準、空手或漏發週。
+- 四週勝率固定為 `(大中 + 中) / 所有股票 call`；平手與失準都留在分母，另完整列出四種 verdict 與五種 terminal status。禁止刪掉 5%–10% 平手來抬高勝率，也禁止拿現金週冒充零報酬。
 - 第四個 cohort settled 後，第五週發行前必須有 review receipt。receipt 要綁 ordered cohort IDs、當時 policy SHA、每筆 settlement SHA、Codex 與 Claude 兩份 memo、互審與機器可驗的雙方 correctness／regression-safety／coverage 全 10/10 signoff；四種 evidence path 與 SHA 都不得共用。
 - review 決策只能是 `KEEP` 或 `REVISE`。`REVISE` 必須建立新版本、新 path 與新 SHA，生效 sequence 嚴格晚於已結算區塊；歷史 cohort 永遠保留原 policy pin。
 - 四週 review 是流程節奏，不是策略勝率已證成。是否升為公開 live 策略，仍需至少八個 informative divergence cohort 與主持人裁決。
@@ -57,6 +61,9 @@ ep<N>/research-mainline-mutual-review[-rN]-<YYYY-MM-DD>.md
 ep<N>/research-mainline-candidate-universe-<YYYY-MM-DD>.json
 ep<N>/research-mainline-thesis-<YYYY-MM-DD>.md
 ep<N>/research-mainline-shadow-issuance.json
+ep<N>/research-mainline-shadow-settlement.json
 ```
+
+週五開獎批次先跑 `node podcast/tools/settle-research-mainline.mjs <reveal-episode> --write`：程式由開獎集的 definition lock 找回來源 issuance，用同集已驗官方 raw 產生 settlement 並更新 canonical index；來源未登錄才可 `SKIP`，已登錄卻缺資料必須 BLOCK。接著 checker 才准計算 verdict。
 
 機器 checker 負責候選池 closed schema、日期、來源指紋、最多兩檔、四週 receipt 與政策不可回溯；每次 issuance 必須精確釘住一份候選池，入選股票也必須先存在於其 `deep_dive_stock_ids`，並分別釘住 Codex memo、Claude memo 與 mutual review，三者不得共用同一檔案。研究內容是否真的有洞察，仍由 Codex／Claude 先獨立研究、再互相 concede／refute，最後共同簽核。

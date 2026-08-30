@@ -295,6 +295,52 @@ test('empty formal Q1 roster is legal and does not borrow hits from Q2-Q4', () =
   assert.equal(projection.ignored_non_q1_result_count, 1)
 })
 
+test('research_mainline_ambush Q1 不得進入舊 scanner Q1 KPI', () => {
+  const projection = computeQ1Kpi({
+    publishedCalls: {
+      calls: [
+        { call_id: 'LEGACY-Q1', code: '1111', name: '舊策略', quadrant: 1, scored: true },
+        {
+          call_id: 'RESEARCH-Q1',
+          code: '6223',
+          name: '旺矽',
+          quadrant: 1,
+          scored: true,
+          source_status_code: 'research_mainline_ambush',
+        },
+      ],
+    },
+    verdicts: {
+      results: [
+        {
+          call_id: 'LEGACY-Q1',
+          code: '1111',
+          name: '舊策略',
+          quadrant: 1,
+          baseline_verdict: '中',
+          excess_pp: 4,
+        },
+        {
+          call_id: 'RESEARCH-Q1',
+          code: '6223',
+          name: '旺矽',
+          quadrant: 1,
+          baseline_verdict: '大中',
+          // 研究主線按 Monday open → Friday close 結算，不應被舊 KPI 要求 excess_pp。
+          excess_pp: null,
+        },
+      ],
+    },
+  })
+  assert.equal(projection.issued_q1_count, 1)
+  assert.equal(projection.hit_count, 1)
+  assert.equal(projection.tie_count, 0)
+  assert.equal(projection.miss_count, 0)
+  assert.equal(projection.positive_success_rate_all_issued_pct, 100)
+  assert.equal(projection.mean_excess_pp, 4)
+  assert.equal(projection.median_excess_pp, 4)
+})
+
 test('Q1 join fails closed on missing result, missing baseline, or duplicate Q1 result', () => {
   const base = {
     publishedCalls: { calls: [{ call_id: 'Q1', code: '1111', name: '甲', quadrant: 1, scored: true }] },

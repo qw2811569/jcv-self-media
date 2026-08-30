@@ -13,7 +13,7 @@
     },
     {
       "rel": "card-format-system.md",
-      "sha256": "5260f45df672db14741387b61ad53f18ce305d7883c6a5a033331fa53a27c793"
+      "sha256": "759c89cd3c4a057ea2109825a2a9e48eb348331d19dc2c6666b9e22cc3f9ad3f"
     }
   ],
   "primary_entry_state": "newcomer",
@@ -27,10 +27,10 @@
     {
       "scope": "下週族群風向",
       "audience_binding": "override",
-      "named_subject": "EP48 七檔完整開獎，以及 EP50 正式六檔：精材、玉晶光、大中、沛亨、穎崴與信驊。",
-      "current_conflict": "本週正式掃描沒有任何第一象限埋伏股；精材、玉晶光已經發動，另外四檔落在資金流出或法人分歧的風險格。",
-      "stock_or_financial_payoff": "讀者一眼知道這週沒有可埋伏標的：第二象限不追，第三、第四象限只拿來避風險；卡③與卡④使用完全相同的六檔正式名單。",
-      "next_public_checkpoint": "2026-09-04(Fri) 收盤逐檔回看這六檔相對所屬市場的價格反應；正式名單與四象限歸屬不因結果回頭改寫。"
+      "named_subject": "EP48 七檔完整開獎，以及 EP50 七檔：Q1 旺矽，Q2 精材、玉晶光，Q3 大中、沛亨，Q4 穎崴、信驊。",
+      "current_conflict": "新埋伏策略看中旺矽的獲利品質、股價落後與下週公司窗口，但估值高且投信週賣 1,649 張；所以只發一席、第二席留現金。Q2–Q4 仍只回答發動與風險。",
+      "stock_or_financial_payoff": "讀者一眼看到新策略真正要埋伏的旺矽，也同時看到為何不選滿兩檔；卡③與卡④使用完全相同的七檔名單。",
+      "next_public_checkpoint": "2026-09-01(Tue) 先驗旺矽公司窗口有沒有量化增量；2026-09-04(Fri) 再用週一開盤到週五收盤的個股報酬對旺矽開獎，其餘六檔照各自四象限契約驗收。"
     },
     {
       "scope": "每週台股大小事",
@@ -54,11 +54,15 @@
     "壓縮衝突",
     "留下下一步"
   ],
-  "named_subject": "EP48 七檔正式開獎、節目中的 ABF 接棒研究，以及 EP50 六檔正式四象限名單",
-  "current_conflict": "節目主張 ABF 比矽光子更值得先講，但正式週榜不能把產業研究角色冒充四象限名單；本週第一象限確實沒有任何埋伏股。",
-  "one_sentence_answer": "EP48 七檔為一大中、兩中、三失準、一平手；節目用 ABF 講產業接棒，正式週榜則照事前凍結規則列六檔，沒有埋伏股就誠實留空。",
+  "named_subject": "EP48 七檔正式開獎、節目中的 ABF 接棒研究，以及 EP50 新策略埋伏旺矽與其餘六檔風險分類",
+  "current_conflict": "ABF 是節目的產業主張，不是下週族群榜的提名來源；榜單 Q1 改由新埋伏策略給出旺矽，同時把投信持續賣與高估值當成降低席次的風險。",
+  "one_sentence_answer": "EP48 七檔為一大中、兩中、三失準、一平手；EP50 新策略只埋伏旺矽一席、第二席留現金，再用另外三格告訴觀眾哪些已發動、哪些只看風險。",
   "minimum_context_for_newcomer": "EP48 曾把七檔股票依事前條件凍結，本集完整揭露結果；產業研究觀點與下週四象限正式名單是兩件事，不互相代替。",
   "evidence": [
+    {
+      "claim": "旺矽被凍結為 EP50 新埋伏策略唯一 STOCK call：2026-H1 營業利益年增約 60%，前週股價跌約 8%，2026-09-01(Tue) 有公司驗收窗口；投信週賣 1,649 張是降低到一席的主風險。",
+      "source": "ep50/research-mainline-shadow-issuance.json ＋ ep50/biaotai-scan.json"
+    },
     {
       "claim": "EP48 七檔的 effective 開獎結果為一檔大中、兩檔中、一檔平手、三檔失準；興勤保留原尺失準 baseline，依 2026-08-29 主持人錄後 Q4 通則改判平手。",
       "source": "ep50/reveal-adjudication.json ＋ ep50/verdicts.computed.json"
@@ -76,8 +80,8 @@
       "source": "ep50/research.md ＋ ep50/tdcc-large-holder-evidence.json"
     }
   ],
-  "stock_or_financial_payoff": "節目提供 ABF 產業傳導框架；正式圖卡則給一份可逐檔開獎的六檔名單，清楚區分已發動與兩種風險格，不把比較股偷算成推薦。",
-  "next_public_checkpoint": "2026-08-31(Mon) 先隔離 MSCI 尾盤換股噪音；2026-09-03(Thu) 清晨檢查 Broadcom 的需求前提，2026-09-04(Fri) 收盤再分別驗 ABF 產業主張與正式六檔四象限結果。",
+  "stock_or_financial_payoff": "節目提供 ABF 產業傳導框架；圖卡則給一份可逐檔開獎的七檔名單，只把旺矽放在「找機會」的埋伏格，並把沒有足夠信心的第二席直接留現金。",
+  "next_public_checkpoint": "2026-08-31(Mon) 固定旺矽週一開盤進場基準；2026-09-01(Tue) 驗公司窗口；2026-09-04(Fri) 收盤分別驗旺矽的新策略絕對報酬與其餘六檔四象限結果。",
   "conditional_topics": {
     "performance": {
       "applies": true,
@@ -87,12 +91,12 @@
       "tracking_vs_holdings_boundary": "七檔結果是事前研究 call 的成績，不是主持人持股損益；金居等真實交易另放第三段。"
     },
     "valuation": {
-      "applies": false,
-      "not_applicable_reason": "本集回答正式開獎與下週產業傳導，不主張目前股價便宜、偏貴或可以追，也不做估值比較。",
-      "as_of": null,
-      "method_by_subject": null,
-      "financial_quality_check": null,
-      "post_snapshot_evidence": null
+      "applies": true,
+      "not_applicable_reason": null,
+      "as_of": "2026-08-28(週五)",
+      "method_by_subject": "只處理旺矽：本益比與股價淨值比不是提名理由，只作為風險上限；因此研究主線最多兩席，本週只發旺矽一席、另一席留現金。",
+      "financial_quality_check": "估值風險要和 2026-H1 營收、營業利益、毛利率與營益率的同期改善一起看；獲利品質通過不等於價格便宜，也不支持選滿第二席。",
+      "post_snapshot_evidence": "2026-08-30(Sun) 凍結後的新價格、籌碼與公司說法只用於 2026-09-04(Fri) 開獎，不得回填改寫旺矽的事前入選理由。"
     }
   },
   "audience_evidence": {

@@ -174,7 +174,9 @@ const args = process.argv.slice(2)
 const episode = args.find((arg) => /^ep\d+$/.test(arg)) ?? 'ep46'
 fs.mkdirSync(episode, { recursive: true })
 fs.appendFileSync('spawn.log', tool + '\n')
-if (tool === 'collect-reveal-scan.mjs') {
+if (tool === 'settle-research-mainline.mjs') {
+  console.log('SKIP source=ep44 reveal=ep46 reason=SOURCE_EPISODE_NOT_INDEXED')
+} else if (tool === 'collect-reveal-scan.mjs') {
   fs.writeFileSync(path.join(episode, 'reveal-scan-contract.json'), '{}\n')
 } else if (tool === 'collect-reveal-daily.mjs') {
   fs.writeFileSync(path.join(episode, 'reveal-daily.json'), '{}\n')
@@ -222,6 +224,8 @@ function makeFakeFridayPodcast(t) {
     'collect-reveal-scan.mjs',
     'collect-reveal-daily.mjs',
     'check-reveal-daily.mjs',
+    'settle-research-mainline.mjs',
+    'check-research-mainline-strategy.mjs',
     'compute-verdicts.mjs',
     'check-scoring-population.mjs',
     'check-biaotai-scan-capability.mjs',
@@ -374,6 +378,17 @@ test('Slice 3：每個 logical step 建出 playbook 指令，集號一律 ep<N>'
   ])
   assert.deepEqual(buildCommands('check-reveal-daily', params), [
     command('check-reveal-daily.mjs', 'ep41'),
+  ])
+  assert.deepEqual(buildCommands('compute-verdicts', params), [
+    {
+      ...command('settle-research-mainline.mjs', 'ep41', '--write'),
+      failureGate: 'research-mainline-settlement',
+    },
+    {
+      ...command('check-research-mainline-strategy.mjs', '--all'),
+      failureGate: 'research-mainline-strategy',
+    },
+    command('compute-verdicts.mjs', 'ep41', '--write'),
   ])
   assert.deepEqual(buildCommands('scan-biaotai', params), [
     {
@@ -1463,6 +1478,69 @@ test('Friday reveal-scan child 非零只跑一次，該線 fail-closed 而非撞
   const spawned = fs.readFileSync(path.join(podcastDir, 'spawn.log'), 'utf8')
     .trim().split('\n')
   assert.equal(spawned.filter((name) => name === 'collect-reveal-scan.mjs').length, 1)
+})
+
+test('Friday compute-verdicts：未 indexed source 的 settlement SKIP 後仍依序 checker 再 compute', (t) => {
+  const { podcastDir } = makeFakeFridayPodcast(t)
+  const stdout = captureStream()
+  const result = runSlotShell({
+    podcastDir,
+    episodeArg: 'ep46',
+    week: '2026-08-10',
+    baseline: '2026-08-07',
+    end: '2026-08-14',
+    stdout: stdout.stream,
+    stderr: quietStream,
+  })
+
+  assert.equal(result.state.verdicts, 'canonical')
+  assert.match(stdout.read(), /SKIP source=ep44 reveal=ep46 reason=SOURCE_EPISODE_NOT_INDEXED/)
+  const spawned = fs.readFileSync(path.join(podcastDir, 'spawn.log'), 'utf8')
+    .trim().split('\n')
+    .filter((name) => [
+      'settle-research-mainline.mjs',
+      'check-research-mainline-strategy.mjs',
+      'compute-verdicts.mjs',
+    ].includes(name))
+  assert.deepEqual(spawned, [
+    'settle-research-mainline.mjs',
+    'check-research-mainline-strategy.mjs',
+    'compute-verdicts.mjs',
+  ])
+})
+
+test('Friday compute-verdicts：indexed evidence 缺失時 settlement fail closed，後續 checker/compute 不執行', (t) => {
+  const { podcastDir } = makeFakeFridayPodcast(t)
+  fs.writeFileSync(
+    path.join(podcastDir, 'tools/settle-research-mainline.mjs'),
+    [
+      "import fs from 'node:fs'",
+      "fs.appendFileSync('spawn.log', 'settle-research-mainline.mjs\\n')",
+      "console.error('BLOCK: indexed source 缺 price evidence')",
+      'process.exit(9)',
+    ].join('\n'),
+  )
+  const result = runSlotShell({
+    podcastDir,
+    episodeArg: 'ep46',
+    week: '2026-08-10',
+    baseline: '2026-08-07',
+    end: '2026-08-14',
+    stdout: quietStream,
+    stderr: quietStream,
+  })
+
+  assert.equal(result.status, 'BLOCKED')
+  assert.equal(result.gateResults['check-scoring-population'], 'fail')
+  assert.equal(result.state.verdicts, 'absent')
+  assert.equal(
+    result.failures.find((failure) => failure.step === 'compute-verdicts')?.gate,
+    'research-mainline-settlement',
+  )
+  const spawned = fs.readFileSync(path.join(podcastDir, 'spawn.log'), 'utf8')
+  assert.match(spawned, /settle-research-mainline\.mjs/)
+  assert.doesNotMatch(spawned, /check-research-mainline-strategy\.mjs/)
+  assert.doesNotMatch(spawned, /compute-verdicts\.mjs/)
 })
 
 test('Friday resume 既有 reveal-scan 仍須先過 checker；checker 紅不得跑 daily', (t) => {

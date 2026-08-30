@@ -275,6 +275,7 @@ function settlementFixture(issuance, issuanceRef, {
   returnPct = 12,
   settlementPath = `${issuance.episode}/research-mainline-shadow-settlement.json`,
 } = {}) {
+  const priceEvidenceRef = artifactRef(`${issuance.episode}/reveal-daily.json`, 'market')
   return {
     path: settlementPath,
     value: {
@@ -285,6 +286,7 @@ function settlementFixture(issuance, issuanceRef, {
       sequence: issuance.sequence,
       settled_at: `${addDays(issuance.selection_date, 7)}T18:00:00+08:00`,
       issuance_ref: issuanceRef,
+      price_evidence_ref: priceEvidenceRef,
       status: 'CLOSED_POSITIONS',
       window: {
         entry_date: issuance.execution.entry_date,
@@ -295,7 +297,15 @@ function settlementFixture(issuance, issuanceRef, {
       results: [{
         stock_id: issuance.calls[0].stock_id,
         entry_price: 100,
+        entry_price_source: {
+          date: issuance.execution.entry_date,
+          field: 'open',
+        },
         exit_price: 100 + returnPct,
+        exit_price_source: {
+          date: addDays(issuance.selection_date, 7),
+          field: 'close',
+        },
         adjustment: {
           cash_distribution_per_entry_share: 0,
           exit_share_factor: 1,
@@ -305,7 +315,7 @@ function settlementFixture(issuance, issuanceRef, {
         verdict: deriveResearchMainlineVerdict(returnPct),
       }],
       reason: null,
-      source_refs: [{ role: 'MARKET', path: 'evidence/market.json', sha256: H('market') }],
+      source_refs: [{ role: 'MARKET', ...priceEvidenceRef }],
     },
   }
 }
@@ -566,6 +576,7 @@ test('settlement keeps CLOSED_CASH and MISSED_ISSUANCE as distinct states', () =
     sequence: 1,
     settled_at: '2026-09-11T18:00:00+08:00',
     issuance_ref: issuanceRef,
+    price_evidence_ref: null,
     status: 'CLOSED_CASH',
     window: {
       entry_date: '2026-09-07',
@@ -606,7 +617,16 @@ test('settlement derives the same-week Friday return from prices and explicit ad
   const issuance = issuanceFixture()
   const issuanceRef = artifactRef('ep52/research-mainline-shadow-issuance.json', 'issuance')
   const settlement = settlementFixture(issuance, issuanceRef, { returnPct: 12 }).value
-  assert.equal(validateResearchMainlineSettlement(settlement, { issuance }), settlement)
+  const priceEvidence = {
+    artifact_ref: settlement.price_evidence_ref,
+    resolve: ({ stock_id: stockId, date, field }) => {
+      assert.equal(stockId, settlement.results[0].stock_id)
+      if (date === settlement.window.entry_date && field === 'open') return 100
+      if (date === settlement.window.exit_date && field === 'close') return 112
+      throw new Error(`unexpected price locator ${date}/${field}`)
+    },
+  }
+  assert.equal(validateResearchMainlineSettlement(settlement, { issuance, priceEvidence }), settlement)
 
   const fakeReturn = clone(settlement)
   fakeReturn.results[0].return_pct = 20
@@ -616,6 +636,54 @@ test('settlement derives the same-week Friday return from prices and explicit ad
   const lateFriday = clone(settlement)
   lateFriday.window.exit_date = '2026-09-18'
   assert.throws(() => validateResearchMainlineSettlement(lateFriday, { issuance }), /同週 Friday/u)
+
+  const fridayCloseMasqueradingAsMondayOpen = clone(settlement)
+  fridayCloseMasqueradingAsMondayOpen.results[0].entry_price = 90
+  fridayCloseMasqueradingAsMondayOpen.results[0].exit_price = 100.8
+  fridayCloseMasqueradingAsMondayOpen.results[0].return_pct = 12
+  fridayCloseMasqueradingAsMondayOpen.results[0].verdict = '中'
+  assert.throws(
+    () => validateResearchMainlineSettlement(fridayCloseMasqueradingAsMondayOpen, { issuance, priceEvidence }),
+    /與已驗官方 Monday open 不一致/u,
+  )
+
+  const swappedLocator = clone(settlement)
+  swappedLocator.results[0].entry_price_source.field = 'close'
+  assert.throws(
+    () => validateResearchMainlineSettlement(swappedLocator, { issuance, priceEvidence }),
+    /Monday open/u,
+  )
+
+  for (const field of ['price_evidence_ref']) {
+    const missing = clone(settlement)
+    delete missing[field]
+    assert.throws(
+      () => validateResearchMainlineSettlement(missing, { issuance, priceEvidence }),
+      /closed schema/u,
+    )
+  }
+  for (const field of ['entry_price_source', 'exit_price_source']) {
+    const missing = clone(settlement)
+    delete missing.results[0][field]
+    assert.throws(
+      () => validateResearchMainlineSettlement(missing, { issuance, priceEvidence }),
+      /closed schema/u,
+    )
+  }
+
+  const wrongFridayLocator = clone(settlement)
+  wrongFridayLocator.results[0].exit_price_source.date = settlement.window.entry_date
+  assert.throws(
+    () => validateResearchMainlineSettlement(wrongFridayLocator, { issuance, priceEvidence }),
+    /Friday close/u,
+  )
+
+  const mismatchedMarketRef = clone(settlement)
+  mismatchedMarketRef.source_refs[0].sha256 = H('different-market-artifact')
+  assert.throws(
+    () => validateResearchMainlineSettlement(mismatchedMarketRef, { issuance, priceEvidence }),
+    /MARKET source_ref.*price_evidence_ref/u,
+  )
 
   const adjusted = clone(settlement)
   adjusted.results[0].entry_price = 100
@@ -675,6 +743,8 @@ function reviewFixture(entries) {
       hits: 1,
       ties: 1,
       misses: 1,
+      win_rate_pct: 50,
+      win_rate_basis: 'all_stock_calls_in_denominator_including_ties',
       summary: '四週固定樣本完成；只依預先凍結規則檢視，不倒改舊 cohort。',
     },
     decision: {
@@ -750,6 +820,27 @@ test('the fifth freeze fails until sequences 1-4 have an indexed valid review', 
     settlementsByPath: fixture.settlementsByPath,
     issuancesByPath: fixture.issuancesByPath,
   }), review)
+
+  assert.throws(
+    () => validateResearchMainlineReview(review, {
+      entries: fixture.entries,
+      settlementsByPath: fixture.settlementsByPath,
+      priceEvidenceBySettlementPath: new Map(),
+      issuancesByPath: fixture.issuancesByPath,
+    }),
+    /缺已驗官方價格 resolver/u,
+  )
+
+  const inflatedByDroppingTie = clone(review)
+  inflatedByDroppingTie.metrics.win_rate_pct = 66.7
+  assert.throws(
+    () => validateResearchMainlineReview(inflatedByDroppingTie, {
+      entries: fixture.entries,
+      settlementsByPath: fixture.settlementsByPath,
+      issuancesByPath: fixture.issuancesByPath,
+    }),
+    /all stock_calls/u,
+  )
   const result = enforceResearchMainlineFourWeekReview({
     index: reviewedIndex,
     issuancesByPath: fixture.issuancesByPath,
@@ -778,6 +869,7 @@ test('fixed four-week blocks include MISSED_ISSUANCE instead of skipping the fai
   missedEntry.issuance_ref = null
   const missed = fixture.settlementsByPath.get(missedEntry.settlement_ref.path)
   missed.issuance_ref = null
+  missed.price_evidence_ref = null
   missed.status = 'MISSED_ISSUANCE'
   missed.window = null
   missed.results = []
@@ -799,6 +891,7 @@ test('fixed four-week blocks include MISSED_ISSUANCE instead of skipping the fai
   review.metrics.cohorts_missed_issuance = 1
   review.metrics.stock_calls = 3
   review.metrics.hits = 0
+  review.metrics.win_rate_pct = 33.3
   assert.equal(validateResearchMainlineReview(review, {
     entries: fixture.entries,
     settlementsByPath: fixture.settlementsByPath,
@@ -918,6 +1011,7 @@ test('CLI accepts terminal MISSED_ISSUANCE and VOID rows without issuance while 
       sequence: 1,
       settled_at: '2026-09-11T18:00:00+08:00',
       issuance_ref: null,
+      price_evidence_ref: null,
       status,
       window: null,
       results: [],
@@ -1043,6 +1137,27 @@ test('CLI verifies the canonical policy/index/episode issuance and every source 
   const restoredIssuanceSha = writeJson(join(fixture.podcastDir, issuanceRel), issuance)
   index.entries[0].issuance_ref.sha256 = restoredIssuanceSha
   writeJson(join(fixture.podcastDir, CANONICAL_RESEARCH_MAINLINE_INDEX), index)
+
+  const settlementRow = settlementFixture(issuance, {
+    path: issuanceRel,
+    sha256: restoredIssuanceSha,
+  })
+  const settlementSha = writeJson(
+    join(fixture.podcastDir, settlementRow.path),
+    settlementRow.value,
+  )
+  index.entries[0].settlement_ref = {
+    path: settlementRow.path,
+    sha256: settlementSha,
+  }
+  writeJson(join(fixture.podcastDir, CANONICAL_RESEARCH_MAINLINE_INDEX), index)
+  const missingOfficialPriceErr = capture()
+  assert.equal(checkMain(['ep52'], {
+    podcastDir: fixture.podcastDir,
+    stdout: capture().stream,
+    stderr: missingOfficialPriceErr.stream,
+  }), 1)
+  assert.match(missingOfficialPriceErr.get(), /官方價格證據未通過回讀/u)
 
   writeFileSync(sourcePath, 'drifted evidence\n')
   assert.equal(checkMain(['ep52'], {

@@ -429,8 +429,13 @@ export function computeQ1Kpi({ publishedCalls, verdicts }) {
   if (!isObject(verdicts) || !Array.isArray(verdicts.results)) {
     fail('verdicts.results 必須是 array')
   }
+  // 2026-08-30 起四象限 Q1 只是研究主線的呈現位置。舊 A3/A2 Q1 KPI
+  // 只能吃自己發行的籌碼型 call，不得因為新策略也放在 quadrant=1
+  // 就偷把新策略的成績算進舊實驗。
   const q1Calls = publishedCalls.calls.filter(
-    (call) => call?.scored !== false && quadrant(call?.quadrant) === 1,
+    (call) => call?.scored !== false
+      && quadrant(call?.quadrant) === 1
+      && call?.source_status_code !== 'research_mainline_ambush',
   )
   const issuedIds = new Set()
   for (const [index, call] of q1Calls.entries()) {

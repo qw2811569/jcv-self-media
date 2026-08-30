@@ -9,6 +9,11 @@ import { fileURLToPath } from 'node:url'
 
 const toolsDir = path.dirname(fileURLToPath(import.meta.url))
 const podcastDir = path.resolve(toolsDir, '..')
+const workspaceNodeModules = path.resolve(podcastDir, '..', 'node_modules')
+
+function linkWorkspaceNodeModules(root) {
+  fs.symlinkSync(workspaceNodeModules, path.join(root, 'node_modules'), 'dir')
+}
 
 // 凍結是不可逆的：published_at 一回填就啟動 append-only 鎖。
 // 2026-08-21 之前來源是 `readdirSync(cardDir).find(f => f.endsWith('.html'))`，
@@ -16,6 +21,7 @@ const podcastDir = path.resolve(toolsDir, '..')
 // 連 card_html_sha256 一起錯，而且錯得不可逆。
 function fixture() {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'freeze-calls-'))
+  linkWorkspaceNodeModules(root)
   fs.mkdirSync(path.join(root, 'tools'), { recursive: true })
   fs.mkdirSync(path.join(root, 'tools/lib'), { recursive: true })
   for (const f of ['freeze-published-calls.mjs']) {
@@ -24,6 +30,22 @@ function fixture() {
   fs.copyFileSync(
     path.join(toolsDir, 'lib/biaotai-public-issuance.mjs'),
     path.join(root, 'tools/lib/biaotai-public-issuance.mjs'),
+  )
+  fs.copyFileSync(
+    path.join(toolsDir, 'lib/forecast-role-stock-codes.mjs'),
+    path.join(root, 'tools/lib/forecast-role-stock-codes.mjs'),
+  )
+  fs.copyFileSync(
+    path.join(toolsDir, 'lib/forecast-role-rendered-text.mjs'),
+    path.join(root, 'tools/lib/forecast-role-rendered-text.mjs'),
+  )
+  fs.copyFileSync(
+    path.join(toolsDir, 'lib/hybrid-quadrant-selection.mjs'),
+    path.join(root, 'tools/lib/hybrid-quadrant-selection.mjs'),
+  )
+  fs.copyFileSync(
+    path.join(toolsDir, 'lib/research-mainline-strategy.mjs'),
+    path.join(root, 'tools/lib/research-mainline-strategy.mjs'),
   )
   fs.cpSync(path.join(podcastDir, 'ep46'), path.join(root, 'ep46'), { recursive: true })
   return root
@@ -46,6 +68,7 @@ function sha256(file) {
 function publicFixture(t, { zeroCall = false } = {}) {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'freeze-public-issuance-'))
   t.after(() => fs.rmSync(root, { recursive: true, force: true }))
+  linkWorkspaceNodeModules(root)
   const tools = path.join(root, 'tools')
   const episodeDir = path.join(root, 'ep99')
   const cardDir = path.join(episodeDir, '下週族群風向')
@@ -55,6 +78,22 @@ function publicFixture(t, { zeroCall = false } = {}) {
   fs.copyFileSync(
     path.join(toolsDir, 'lib/biaotai-public-issuance.mjs'),
     path.join(tools, 'lib/biaotai-public-issuance.mjs'),
+  )
+  fs.copyFileSync(
+    path.join(toolsDir, 'lib/forecast-role-stock-codes.mjs'),
+    path.join(tools, 'lib/forecast-role-stock-codes.mjs'),
+  )
+  fs.copyFileSync(
+    path.join(toolsDir, 'lib/forecast-role-rendered-text.mjs'),
+    path.join(tools, 'lib/forecast-role-rendered-text.mjs'),
+  )
+  fs.copyFileSync(
+    path.join(toolsDir, 'lib/hybrid-quadrant-selection.mjs'),
+    path.join(tools, 'lib/hybrid-quadrant-selection.mjs'),
+  )
+  fs.copyFileSync(
+    path.join(toolsDir, 'lib/research-mainline-strategy.mjs'),
+    path.join(tools, 'lib/research-mainline-strategy.mjs'),
   )
 
   fs.writeFileSync(path.join(episodeDir, 'editorial-thesis.md'), '# ABF thesis\n')
@@ -181,6 +220,7 @@ function publicFixture(t, { zeroCall = false } = {}) {
   const matrixFormal = zeroCall ? '' : '<tr data-stock-code="3037"><td>欣興 3037</td><td>接棒候選</td></tr>'
   const htmlPath = path.join(cardDir, 'EP99-下週族群風向.html')
   fs.writeFileSync(htmlPath, `<!doctype html><html data-issued-at="2026-08-29"><body>
+<section data-role="cover"><p class="cover-sub">下週候選</p></section>
 <section data-role="matrix"><table>${matrixFormal}<tr data-stock-code="8046"><td>南電 8046</td><td>產業錨點</td></tr></table></section>
 <section data-role="quadrants"><p>觀察週 <span data-date="2026-08-31"></span>–<span data-date="2026-09-04"></span></p>
 <article class="quad" data-quadrant="1"><h3>接棒候選</h3>${formalHtml}</article>
@@ -346,6 +386,270 @@ test('HTML q-stock 對 finalized calls 的增刪與 comparison 偷進 calls 全�
     assert.notEqual(result.status, 0)
     assert.match(result.stderr, /HTML q-stock 必須 exact 等於 finalization\.exact_call_ids/)
   })
+})
+
+test('forecast role 的未宣告可見四碼代號必須在凍結前 BLOCK', async (t) => {
+  await t.test('quadrants m-note 偷塞未宣告股票', (st) => {
+    const fixture = publicFixture(st)
+    const html = fs.readFileSync(fixture.htmlPath, 'utf8').replace(
+      '</article>\n<article class="quad" data-quadrant="2">',
+      '<p class="m-note">神達 3706｜未進榜觀察</p></article>\n<article class="quad" data-quadrant="2">',
+    )
+    fs.writeFileSync(fixture.htmlPath, html)
+    const result = runEpisode(fixture.root, 'ep99', ['--policy', 'thesis-led-public-issuance-v1'])
+    assert.notEqual(result.status, 0)
+    assert.match(result.stderr, /forecast role.*3706/u)
+  })
+
+  await t.test('finalization 明列的 comparison 仍可出現在 forecast role', (st) => {
+    const fixture = publicFixture(st)
+    const result = runEpisode(fixture.root, 'ep99', ['--policy', 'thesis-led-public-issuance-v1'])
+    assert.equal(result.status, 0, result.stderr || result.stdout)
+  })
+
+  await t.test('日期、千分位與帶單位數字不得誤判成股票代號', (st) => {
+    const fixture = publicFixture(st)
+    const html = fs.readFileSync(fixture.htmlPath, 'utf8').replace(
+      '<section data-role="quadrants">',
+      '<section data-role="quadrants"><p><span data-date>2026-08-31(Fri)</span>｜全市場 1,938 檔｜外資 +8,694 張｜樣本 3000 張</p>',
+    )
+    fs.writeFileSync(fixture.htmlPath, html)
+    const result = runEpisode(fixture.root, 'ep99', ['--policy', 'thesis-led-public-issuance-v1'])
+    assert.equal(result.status, 0, result.stderr || result.stdout)
+  })
+
+  await t.test('封面偷塞未宣告股票也必須 BLOCK', (st) => {
+    const fixture = publicFixture(st)
+    const html = fs.readFileSync(fixture.htmlPath, 'utf8').replace(
+      '<p class="cover-sub">下週候選</p>',
+      '<p class="cover-sub"><span class="o">下週候選，</span><br>6670 只看風險</p>',
+    )
+    fs.writeFileSync(fixture.htmlPath, html)
+    const result = runEpisode(fixture.root, 'ep99', ['--policy', 'thesis-led-public-issuance-v1'])
+    assert.notEqual(result.status, 0)
+    assert.match(result.stderr, /forecast role.*6670/u)
+  })
+
+  await t.test('相鄰 inline 標籤拆開代號也必須 BLOCK', (st) => {
+    const fixture = publicFixture(st)
+    const html = fs.readFileSync(fixture.htmlPath, 'utf8').replace(
+      '<section data-role="quadrants">',
+      '<section data-role="quadrants"><p>參考 <span>66</span><span>70</span></p>',
+    )
+    fs.writeFileSync(fixture.htmlPath, html)
+    const result = runEpisode(fixture.root, 'ep99', ['--policy', 'thesis-led-public-issuance-v1'])
+    assert.notEqual(result.status, 0)
+    assert.match(result.stderr, /forecast role.*6670/u)
+  })
+
+  await t.test('延遲 inline script 動態加入封面代號也必須 BLOCK', (st) => {
+    const fixture = publicFixture(st)
+    const html = fs.readFileSync(fixture.htmlPath, 'utf8').replace(
+      '</body>',
+      `<script>
+setTimeout(() => document.querySelector('[data-role="cover"] .cover-sub').append(document.createTextNode(' 6670')), 250)
+</script></body>`,
+    )
+    fs.writeFileSync(fixture.htmlPath, html)
+    const result = runEpisode(fixture.root, 'ep99', ['--policy', 'thesis-led-public-issuance-v1'])
+    assert.notEqual(result.status, 0)
+    assert.match(result.stderr, /forecast role.*6670/u)
+  })
+
+  await t.test('超過 settle deadline 的 pending timer 必須 fail-closed', (st) => {
+    const fixture = publicFixture(st)
+    const html = fs.readFileSync(fixture.htmlPath, 'utf8').replace(
+      '</body>',
+      `<script>
+setTimeout(() => document.querySelector('[data-role="cover"] .cover-sub').append(' 6670'), 5000)
+</script></body>`,
+    )
+    fs.writeFileSync(fixture.htmlPath, html)
+    const result = runEpisode(fixture.root, 'ep99', ['--policy', 'thesis-led-public-issuance-v1'])
+    assert.notEqual(result.status, 0)
+    assert.match(result.stderr, /freeze 前無法讀取 forecast role.*async state 未在 2000ms 內收斂/u)
+  })
+
+  await t.test('CSS pseudo-content 的可見代號也必須 BLOCK', (st) => {
+    const fixture = publicFixture(st)
+    const html = fs.readFileSync(fixture.htmlPath, 'utf8')
+      .replace('<body>', '<body><style>.css-code::after { content: "6670"; }</style>')
+      .replace('下週候選</p>', '下週候選<span class="css-code"></span></p>')
+    fs.writeFileSync(fixture.htmlPath, html)
+    const result = runEpisode(fixture.root, 'ep99', ['--policy', 'thesis-led-public-issuance-v1'])
+    assert.notEqual(result.status, 0)
+    assert.match(result.stderr, /forecast role.*6670/u)
+  })
+
+  for (const [label, css, markup] of [
+    ['CSS marker', '.marker-code::marker { content: "6670 "; }', '<ul><li class="marker-code">風險</li></ul>'],
+    ['CSS counter', '.counter-code { counter-reset: stock 6670; } .counter-code::after { content: counter(stock); }', '<span class="counter-code"></span>'],
+  ]) {
+    await t.test(`${label} 產生的可見代號也必須 BLOCK`, (st) => {
+      const fixture = publicFixture(st)
+      const html = fs.readFileSync(fixture.htmlPath, 'utf8')
+        .replace('<body>', `<body><style>${css}</style>`)
+        .replace('下週候選</p>', `下週候選${markup}</p>`)
+      fs.writeFileSync(fixture.htmlPath, html)
+      const result = runEpisode(fixture.root, 'ep99', ['--policy', 'thesis-led-public-issuance-v1'])
+      assert.notEqual(result.status, 0)
+      assert.match(result.stderr, /forecast role.*6670/u)
+    })
+  }
+
+  await t.test('CSS 延遲動畫顯示代號時必須等完成再 BLOCK', (st) => {
+    const fixture = publicFixture(st)
+    const html = fs.readFileSync(fixture.htmlPath, 'utf8')
+      .replace(
+        '<body>',
+        '<body><style>@keyframes show-code { to { opacity: 1; } } .animated-code { opacity: 0; animation: show-code .1s .5s forwards; }</style>',
+      )
+      .replace('下週候選</p>', '下週候選<span class="animated-code">6670</span></p>')
+    fs.writeFileSync(fixture.htmlPath, html)
+    const result = runEpisode(fixture.root, 'ep99', ['--policy', 'thesis-led-public-issuance-v1'])
+    assert.notEqual(result.status, 0)
+    assert.match(result.stderr, /forecast role.*6670/u)
+  })
+
+  await t.test('scheduler.postTask 延遲加入代號也必須 BLOCK', (st) => {
+    const fixture = publicFixture(st)
+    const html = fs.readFileSync(fixture.htmlPath, 'utf8').replace(
+      '</body>',
+      `<script>
+scheduler.postTask(() => document.querySelector('[data-role="cover"] .cover-sub').append(' 6670'), { delay: 350 })
+</script></body>`,
+    )
+    fs.writeFileSync(fixture.htmlPath, html)
+    const result = runEpisode(fixture.root, 'ep99', ['--policy', 'thesis-led-public-issuance-v1'])
+    assert.notEqual(result.status, 0)
+    assert.match(result.stderr, /forecast role.*6670/u)
+  })
+
+  for (const [label, copy, expected] of [
+    ['逗號串列', '參考 3706,6670', '3706,6670'],
+    ['檔量詞', '參考 6670 檔', '6670'],
+    ['年報語境', '參考 6670 年報', '6670'],
+    ['全形代號', '參考 ３７０６', '3706'],
+    ['零寬字元', '參考 66\u200B70', '6670'],
+    ['variation selector', '參考 66\uFE0F70', '6670'],
+    ['點號串兩碼', '參考 3706.6670', '3706,6670'],
+  ]) {
+    await t.test(`${label} 也不得逃過 freeze`, (st) => {
+      const fixture = publicFixture(st)
+      const html = fs.readFileSync(fixture.htmlPath, 'utf8').replace(
+        '</article>\n<article class="quad" data-quadrant="2">',
+        `<p class="m-note">${copy}</p></article>\n<article class="quad" data-quadrant="2">`,
+      )
+      fs.writeFileSync(fixture.htmlPath, html)
+      const result = runEpisode(fixture.root, 'ep99', ['--policy', 'thesis-led-public-issuance-v1'])
+      assert.notEqual(result.status, 0)
+      assert.match(result.stderr, new RegExp(`forecast role.*${expected}`, 'u'))
+    })
+  }
+
+  await t.test('裸年份語境不得假紅', (st) => {
+    const fixture = publicFixture(st)
+    const html = fs.readFileSync(fixture.htmlPath, 'utf8').replace(
+      '<section data-role="quadrants">',
+      '<section data-role="quadrants"><p>2026 上半年產能滿載｜2026 Q3 展望</p>',
+    )
+    fs.writeFileSync(fixture.htmlPath, html)
+    const result = runEpisode(fixture.root, 'ep99', ['--policy', 'thesis-led-public-issuance-v1'])
+    assert.equal(result.status, 0, result.stderr || result.stdout)
+  })
+
+  await t.test('連續四象限圈號不得被 NFKC 造出股票代號', (st) => {
+    const fixture = publicFixture(st)
+    const html = fs.readFileSync(fixture.htmlPath, 'utf8').replace(
+      '<section data-role="quadrants">',
+      '<section data-role="quadrants"><p>①②③④ 四格分類</p>',
+    )
+    fs.writeFileSync(fixture.htmlPath, html)
+    const result = runEpisode(fixture.root, 'ep99', ['--policy', 'thesis-led-public-issuance-v1'])
+    assert.equal(result.status, 0, result.stderr || result.stdout)
+    assert.match(result.stdout, /FROZEN/u)
+  })
+
+  await t.test('opacity 0 的不可見代號不得假紅', (st) => {
+    const fixture = publicFixture(st)
+    const html = fs.readFileSync(fixture.htmlPath, 'utf8').replace(
+      '<p class="cover-sub">下週候選</p>',
+      '<p class="cover-sub">下週候選<span style="opacity:0">6670</span></p>',
+    )
+    fs.writeFileSync(fixture.htmlPath, html)
+    const result = runEpisode(fixture.root, 'ep99', ['--policy', 'thesis-led-public-issuance-v1'])
+    assert.equal(result.status, 0, result.stderr || result.stdout)
+    assert.match(result.stdout, /FROZEN/u)
+  })
+
+  await t.test('隱藏祖先底下的 pseudo-content 不得假紅', (st) => {
+    const fixture = publicFixture(st)
+    const html = fs.readFileSync(fixture.htmlPath, 'utf8')
+      .replace('<body>', '<body><style>.hidden-host { opacity: 0; } .hidden-pseudo::after { content: "6670"; }</style>')
+      .replace('下週候選</p>', '下週候選<span class="hidden-host"><span class="hidden-pseudo"></span></span></p>')
+    fs.writeFileSync(fixture.htmlPath, html)
+    const result = runEpisode(fixture.root, 'ep99', ['--policy', 'thesis-led-public-issuance-v1'])
+    assert.equal(result.status, 0, result.stderr || result.stdout)
+    assert.match(result.stdout, /FROZEN/u)
+  })
+
+  await t.test('cross-clear timer ID 必須同步清掉 tracker state', (st) => {
+    const fixture = publicFixture(st)
+    const html = fs.readFileSync(fixture.htmlPath, 'utf8').replace(
+      '</body>',
+      `<script>
+const intervalId = setInterval(() => {}, 5000)
+clearTimeout(intervalId)
+const timeoutId = setTimeout(() => {}, 5000)
+clearInterval(timeoutId)
+</script></body>`,
+    )
+    fs.writeFileSync(fixture.htmlPath, html)
+    const result = runEpisode(fixture.root, 'ep99', ['--policy', 'thesis-led-public-issuance-v1'])
+    assert.equal(result.status, 0, result.stderr || result.stdout)
+    assert.match(result.stdout, /FROZEN/u)
+  })
+
+  await t.test('短整數部位的小數不得假紅', (st) => {
+    const fixture = publicFixture(st)
+    const html = fs.readFileSync(fixture.htmlPath, 'utf8').replace(
+      '<section data-role="quadrants">',
+      '<section data-role="quadrants"><p>誤差 0.1234%</p>',
+    )
+    fs.writeFileSync(fixture.htmlPath, html)
+    const result = runEpisode(fixture.root, 'ep99', ['--policy', 'thesis-led-public-issuance-v1'])
+    assert.equal(result.status, 0, result.stderr || result.stdout)
+    assert.match(result.stdout, /FROZEN/u)
+  })
+
+  await t.test('四位整數部位但帶百分號的小數不得假紅', (st) => {
+    const fixture = publicFixture(st)
+    const html = fs.readFileSync(fixture.htmlPath, 'utf8').replace(
+      '<section data-role="quadrants">',
+      '<section data-role="quadrants"><p>誤差 1234.56%</p>',
+    )
+    fs.writeFileSync(fixture.htmlPath, html)
+    const result = runEpisode(fixture.root, 'ep99', ['--policy', 'thesis-led-public-issuance-v1'])
+    assert.equal(result.status, 0, result.stderr || result.stdout)
+    assert.match(result.stdout, /FROZEN/u)
+  })
+
+  for (const [label, copy, expected] of [
+    ['年份加年報', '2026 年報', '2026'],
+    ['整數加股', '買超 1000 股', '1000'],
+  ]) {
+    await t.test(`${label} 維持刻意 fail-closed`, (st) => {
+      const fixture = publicFixture(st)
+      const html = fs.readFileSync(fixture.htmlPath, 'utf8').replace(
+        '<section data-role="quadrants">',
+        `<section data-role="quadrants"><p>${copy}</p>`,
+      )
+      fs.writeFileSync(fixture.htmlPath, html)
+      const result = runEpisode(fixture.root, 'ep99', ['--policy', 'thesis-led-public-issuance-v1'])
+      assert.notEqual(result.status, 0)
+      assert.match(result.stderr, new RegExp(`forecast role.*${expected}`, 'u'))
+    })
+  }
 })
 
 test('thesis-led finalized 0-call 合法，舊 policy 的空母體仍 BLOCK', (t) => {

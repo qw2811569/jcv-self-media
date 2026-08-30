@@ -4,6 +4,8 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { isDeepStrictEqual } from 'node:util'
 
+import { validateHybridQuadrantSelection } from './hybrid-quadrant-selection.mjs'
+
 export const FORMAL_SCANNER_INPUT_HASH_KEY = 'producer:scan_biaotai.py'
 export const EP50_FORMAL_TRANSITION_CONTRACT_VERSION = 'ep50-formal-provenance-transition-v1'
 export const EP50_FORMAL_TRANSITION_DECISION_BASENAME =
@@ -859,15 +861,25 @@ export function validateFormalScannerProvenance({
       throw new Error(`formal card-data.generated_from 沒有 pin current ${name}`)
     }
   }
+  const hybridSelection = Object.hasOwn(cardData, 'hybrid_selection_authority')
+    ? validateHybridQuadrantSelection({
+        podcastDir: path.dirname(episodeDir),
+        episodeDir,
+        cardData,
+        scan,
+        finalization,
+      })
+    : null
+  const effectiveRoster = hybridSelection?.roster ?? finalizedRoster
   const projectedRoster = cardRoster(cardData)
-  if (!isDeepStrictEqual(projectedRoster, finalizedRoster)) {
+  if (!isDeepStrictEqual(projectedRoster, effectiveRoster)) {
     throw new Error(
-      `formal card-data ranking 不是 finalized roster exact projection：` +
-      `card=${JSON.stringify(projectedRoster)} finalized=${JSON.stringify(finalizedRoster)}`,
+      `formal card-data ranking 不是 ${hybridSelection ? 'hybrid' : 'finalized'} roster exact projection：` +
+      `card=${JSON.stringify(projectedRoster)} expected=${JSON.stringify(effectiveRoster)}`,
     )
   }
   const expectedEmpty = QUADRANTS
-    .filter((quadrant) => finalizedRoster[quadrant].length === 0)
+    .filter((quadrant) => effectiveRoster[quadrant].length === 0)
     .map((quadrant) => Number(quadrant.slice(1)))
   if (!isDeepStrictEqual(cardEmptyQuadrants(cardData), expectedEmpty)) {
     throw new Error(
@@ -878,12 +890,19 @@ export function validateFormalScannerProvenance({
 
   return {
     applicable: true,
-    lane: 'formal_scanner',
+    lane: hybridSelection ? 'hybrid_research_q1_scanner_q234' : 'formal_scanner',
     episode: expectedEpisode,
     selection_policy_version: scanPolicyVersion,
     selection_policy_sha256: scanPolicyHash,
     scanner_sha256: scannerSha,
-    finalized_roster: finalizedRoster,
+    finalized_roster: effectiveRoster,
+    ...(hybridSelection == null
+      ? {}
+      : {
+          scanner_finalized_roster: finalizedRoster,
+          hybrid_selection_contract: hybridSelection.contract_version,
+          q1_cash_slots: hybridSelection.q1_cash_slots,
+        }),
     ...(provenanceTransition == null
       ? {}
       : {

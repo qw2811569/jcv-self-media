@@ -61,7 +61,7 @@
         }
       ],
       "audience": {
-        "brief_sha256": "b510c6328dcde451416e09c01c1ecc7326ec5ce44660fa6f4043fc79af014e4c",
+        "brief_sha256": "9f34df6be72faa36564ba8d0c8c43c1e9e27f4c9a6e0d7916e757de084270eaf",
         "audience_version": "1.6",
         "primary_entry_state": "newcomer",
         "scope": "上週大小事開獎",
@@ -81,25 +81,32 @@
           },
           {
             "rel": "card-format-system.md",
-            "sha256": "5260f45df672db14741387b61ad53f18ce305d7883c6a5a033331fa53a27c793"
+            "sha256": "759c89cd3c4a057ea2109825a2a9e48eb348331d19dc2c6666b9e22cc3f9ad3f"
           }
         ]
       }
     },
     {
       "scope": "下週族群風向",
-      "reviewed_at": "2026-08-29 20:41:11",
+      "reviewed_at": "2026-08-30 20:01:33",
       "reviewers": [
-        "Codex（R5 current 4 張原圖／240px、A3 六檔、跨集 fail-closed 與 mutation 複核 10/10/10）",
-        "Claude CLI（R5 current bytes hostile review 10/10/10 APPROVE）"
+        "Codex（current 四張原圖逐張複核、新埋伏策略、normalize gate 與 180+15 tests）",
+        "Claude CLI（R8 current bytes hostile review；數字帶、產品接線、fresh-index 依賴三項 10/10/10 APPROVE）"
       ],
       "audited": [
         "audience-and-tone.md",
         "voice-profile-奎叔.md",
         "card-format-system.md",
+        "data/strategy-evaluation/research-mainline-shadow-v1.md",
         "ep50/audience-brief.json",
         "ep50/card-qa.config.json",
         "ep50/editorial-thesis.md",
+        "ep50/pre-spike-chip-study-2026-08-30.md",
+        "ep50/research-mainline-candidate-universe-2026-08-30.json",
+        "ep50/research-mainline-shadow-issuance.json",
+        "ep50/research-mainline-mutual-review-r3-2026-08-30.md",
+        "ep50/decision-2026-08-30-q1-empty-state-and-deferred-copy.md",
+        "ep50/decision-2026-08-30-q1-research-mainline-projection-supersedes-empty-state.md",
         "ep50/public-issuance.json",
         "ep50/public-issuance-finalization.json",
         "ep50/tdcc-large-holder-evidence.json",
@@ -120,16 +127,19 @@
         "ep50/reviews/claude-selection-evolution-r6-2026-08-29.md",
         "ep50/reviews/claude-ep50-biaotai-recovery-r2-2026-08-29.md",
         "ep50/reviews/codex-ep50-biaotai-recovery-r5-2026-08-29.md",
+        "tools/lib/hybrid-quadrant-selection.mjs",
+        "tools/check-card-qa.mjs",
+        "tools/check-card-qa-population.test.mjs",
         "ep48/下週族群風向/EP48-下週族群風向.html"
       ],
       "items": {
         "CARD-COPY-04": {
           "status": "pass",
-          "note": "none。四張 current PNG 已逐張看過；封面直接回答本週沒有埋伏股，卡③與卡④均列同一批正式六檔，①空、②兩檔已發動、③④四檔只看風險。沒有工整口號、自我表態或把空榜包裝成機會。"
+          "note": "none。四張 current PNG 已逐張看過；封面先交代下週七檔、埋伏一檔，卡③與卡④均列同一批七檔。Q1 只發旺矽一席並明寫第二席留現金；Q2–Q4 只交代已發動或風險，沒有工整口號或把籌碼排行冒充買進排序。"
         },
         "CARD-COPY-05": {
           "status": "pass",
-          "note": "none。卡面沒有 scanner、policy、ledger、renderer、receipt、agent、round、QA、hash、查詢過程或資料不足等自保話術；來源鏈只留在內部 artifact。"
+          "note": "none。卡面沒有 scanner、policy、ledger、renderer、receipt、agent、round、QA、hash、查詢過程或「不知道／查不到」等自保話術；來源鏈只留在內部 artifact。"
         },
         "CARD-ILLO-02": {
           "status": "n_a",
@@ -137,37 +147,37 @@
         },
         "CARD-PROC-01": {
           "status": "pass",
-          "note": "動手前與每輪修正均實讀 audience-and-tone.md、voice-profile-奎叔.md、card-format-system.md、EP46／EP48 同系列 HTML 與 PNG、EP50 A3 scan／first-pass／preflight／finalization／policy ledger、forecast／frozen／published、current HTML 與四張 PNG；Claude R1 至 R5 的 blocker 與歸因 mutation 全部逐條回收。"
+          "note": "動手前與每輪修正實讀 audience-and-tone.md、voice-profile-奎叔.md、card-format-system.md、新策略規範、候選池、issuance、Codex／Claude／mutual review、A3 finalized Q2–Q4、forecast／frozen／published、current HTML 與四張 PNG；並對於 EP48 同系列成品。"
         },
         "CARD-PROC-02": {
           "status": "pass",
-          "note": "Codex 撤回研究角色四象限，恢復 A3 正式六檔並重畫四頁；Claude R1 至 R4 依序攔下 A3→A2 回退、殘留 override 第二權威、檔案存在即跳 gate、缺 md 可刪檔繞過與單集列舉。修正後 Claude R5 從 current bytes 重跑 52／244／40／133 tests、live gates、跨集 mutation 與四張像素指紋，三項皆 10.0/10 APPROVE。"
+          "note": "Codex 與 Claude 先將舊 Q1 籌碼策略退出提名權，改由研究主線挑 Q1、A3 只供 Q2–Q4。Claude R3b 至 R8 逐輪攔下未綁定的深挖數、非 Q1 檔數、卡③／卡④單格數、頁腳形狀逃脫與 untracked 依賴。最終 R8 從 current bytes 實改三組逃脫、切斷 DOM 接線與 helper arm 校準，correctness、regression-safety、coverage 三項均 10.0/10 APPROVE。"
         },
         "CARD-COVER-02": {
           "status": "pass",
-          "note": "主標：下週誰先表態？\n具體錨點：全市場掃出 6 檔；第一象限 0 檔、第二象限 2 檔、第三與第四象限共 4 檔\n觀眾問題：這週到底有沒有能提前埋伏的標的，哪些已經發動、哪些只該避風險\n淘汰平淡候選：ABF 接棒只留欣興，因它把產業研究比較股冒充固定四象限正式名單而退稿"
+          "note": "主標：下週誰先表態？\n具體錨點：下週七檔；Q1 旺矽一檔加第二席現金，Q2–Q4 各兩檔，候選池完整深挖四檔\n觀眾問題：哪一檔真有跨過下週百分之十的事前路徑，哪些只是已發動或風險\n淘汰平淡候選：舊版「Q1 空、A3 六檔」，因舊埋伏策略已失效，只會重述籌碼分類而退稿"
         },
         "CARD-AUD-01": {
           "status": "pass",
-          "note": "primary entry state=newcomer。卡①兩行白話交付下週 6 檔與沒有埋伏股；卡②完整開獎 1 大中／2 中／3 失準／1 平手，逐列標示對大盤尺或個股報酬尺並揭露錄後改尺；卡③列正式六檔及外資、投信、週報酬與象限；卡④用同一六檔回答②不追、③④避風險，並註明終身戰績含本集錄後改尺。"
+          "note": "primary entry state=newcomer。卡①先交付下週七檔、埋伏一檔與其餘六檔的分工；卡②完整開獎 1 大中／2 中／3 失準／1 平手；卡③列旺矽等七檔的外資、投信、週報酬與象限；卡④明確告訴讀者只埋伏旺矽一席、第二席留現金，並給出 2026-09-01(Tue) 公司窗口與 2026-09-04(Fri) 收盤兩個驗收點。"
         }
       },
       "cards": [
         {
           "rel": "下週族群風向/EP50-下週族群風向.html",
-          "sha256": "fae0f9a2d7482bec785c481f0905d7d3ee7dbd3b1cdb9c0254ad010c19f8aaeb"
+          "sha256": "4c5e105ae88a98b72f8e3ae5a2de9191b2e8bf2b5525a69134b3c11809577318"
         }
       ],
       "audience": {
-        "brief_sha256": "b510c6328dcde451416e09c01c1ecc7326ec5ce44660fa6f4043fc79af014e4c",
+        "brief_sha256": "9f34df6be72faa36564ba8d0c8c43c1e9e27f4c9a6e0d7916e757de084270eaf",
         "audience_version": "1.6",
         "primary_entry_state": "newcomer",
         "scope": "下週族群風向",
         "audience_binding": "override",
-        "named_subject": "EP48 七檔完整開獎，以及 EP50 正式六檔：精材、玉晶光、大中、沛亨、穎崴與信驊。",
-        "current_conflict": "本週正式掃描沒有任何第一象限埋伏股；精材、玉晶光已經發動，另外四檔落在資金流出或法人分歧的風險格。",
-        "stock_or_financial_payoff": "讀者一眼知道這週沒有可埋伏標的：第二象限不追，第三、第四象限只拿來避風險；卡③與卡④使用完全相同的六檔正式名單。",
-        "next_public_checkpoint": "2026-09-04(Fri) 收盤逐檔回看這六檔相對所屬市場的價格反應；正式名單與四象限歸屬不因結果回頭改寫。",
+        "named_subject": "EP48 七檔完整開獎，以及 EP50 七檔：Q1 旺矽，Q2 精材、玉晶光，Q3 大中、沛亨，Q4 穎崴、信驊。",
+        "current_conflict": "新埋伏策略看中旺矽的獲利品質、股價落後與下週公司窗口，但估值高且投信週賣 1,649 張；所以只發一席、第二席留現金。Q2–Q4 仍只回答發動與風險。",
+        "stock_or_financial_payoff": "讀者一眼看到新策略真正要埋伏的旺矽，也同時看到為何不選滿兩檔；卡③與卡④使用完全相同的七檔名單。",
+        "next_public_checkpoint": "2026-09-01(Tue) 先驗旺矽公司窗口有沒有量化增量；2026-09-04(Fri) 再用週一開盤到週五收盤的個股報酬對旺矽開獎，其餘六檔照各自四象限契約驗收。",
         "canonical_refs": [
           {
             "rel": "audience-and-tone.md",
@@ -179,7 +189,7 @@
           },
           {
             "rel": "card-format-system.md",
-            "sha256": "5260f45df672db14741387b61ad53f18ce305d7883c6a5a033331fa53a27c793"
+            "sha256": "759c89cd3c4a057ea2109825a2a9e48eb348331d19dc2c6666b9e22cc3f9ad3f"
           }
         ]
       }
@@ -242,7 +252,7 @@
         }
       ],
       "audience": {
-        "brief_sha256": "b510c6328dcde451416e09c01c1ecc7326ec5ce44660fa6f4043fc79af014e4c",
+        "brief_sha256": "9f34df6be72faa36564ba8d0c8c43c1e9e27f4c9a6e0d7916e757de084270eaf",
         "audience_version": "1.6",
         "primary_entry_state": "newcomer",
         "scope": "每週台股大小事",
@@ -262,7 +272,7 @@
           },
           {
             "rel": "card-format-system.md",
-            "sha256": "5260f45df672db14741387b61ad53f18ce305d7883c6a5a033331fa53a27c793"
+            "sha256": "759c89cd3c4a057ea2109825a2a9e48eb348331d19dc2c6666b9e22cc3f9ad3f"
           }
         ]
       }

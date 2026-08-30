@@ -2,10 +2,10 @@
   "episode": "EP50",
   "issued_at": "2026-08-28",
   "card_source": "ep50/下週族群風向/EP50-下週族群風向.html",
-  "card_html_sha256": "fae0f9a2d7482bec785c481f0905d7d3ee7dbd3b1cdb9c0254ad010c19f8aaeb",
+  "card_html_sha256": "4c5e105ae88a98b72f8e3ae5a2de9191b2e8bf2b5525a69134b3c11809577318",
   "forecast_role_policy": "quadrants-v2",
   "scoring_basis": "計分只算卡④點名的正式預測；證據頁只補理由，卡③只回顧已發生的籌碼，都不會多算一檔。",
-  "benchmark": "個股除權息還原總報酬，扣同窗 TAIEX 發行量加權股價報酬指數（TWSE MI_INDEX type=IND）",
+  "benchmark": "profile-specific：①研究主線採週一開盤→週五收盤絕對總報酬；②③④依各自 contract profile",
   "window": {
     "start": "2026-08-31",
     "end": "2026-09-04",
@@ -18,8 +18,8 @@
   "assets": [
     {
       "file": "EP50-下週族群風向-01-封面.png",
-      "sha256": "05d3161e8d1ec8ed25739fbbc48a5a86bb4a6a4129d58055c6abfc46c8cd5397",
-      "bytes": 252696
+      "sha256": "321bb258c271b1389913906e2290352517a2bb5be1f6c7f89f0483dea7ec6c32",
+      "bytes": 246233
     },
     {
       "file": "EP50-下週族群風向-02-上週開獎.png",
@@ -28,16 +28,46 @@
     },
     {
       "file": "EP50-下週族群風向-03-籌碼矩陣.png",
-      "sha256": "7ff533542ca4d92e0132cb21f354427e0ef68f57e6ed49ac17f04cffdb21bf68",
-      "bytes": 268020
+      "sha256": "fd3fb3e442e96d07bbb459928591b2c0fd3230f43558f95c36aa2e064bc2b490",
+      "bytes": 310567
     },
     {
       "file": "EP50-下週族群風向-04-排行.png",
-      "sha256": "65696891f8d1b640f00aaa381c0ab6afd965814000f520ab7b605cb3948c6db7",
-      "bytes": 476129
+      "sha256": "f4b8cd6d726dd9421a23633b95ec15ed63aef6b90b44375449c769cf349d81f6",
+      "bytes": 551672
     }
   ],
   "calls": [
+    {
+      "call_id": "EP50-6223",
+      "code": "6223",
+      "name": "旺矽",
+      "card_role": "quadrants",
+      "quadrant": 1,
+      "slot": "值得埋伏 · 最多兩檔",
+      "price_at_issue": "−8.0%",
+      "signal": "半年營益年增約六成 · 9/1 公司窗口 風險：投信週賣 1,649 張、近兩日賣 1,324 張；外資近兩日買 496 張",
+      "source_status": "埋伏",
+      "source_status_code": "research_mainline_ambush",
+      "evaluation_basis": "research_mainline_settlement: Monday open → Friday close absolute total return band",
+      "issuance_qualifiers": [],
+      "scored": true,
+      "attribution": {
+        "q": -1.11929,
+        "foreign_lots": 197.757,
+        "trust_lots": -1649.165,
+        "recent2_foreign": 496.358,
+        "recent2_trust": -1324.283,
+        "price_state": "building",
+        "raw_return_pct": -7.959744,
+        "excess_pct_points": -11.977612,
+        "avg_daily_volume_lots": 1473.403,
+        "industry": "半導體",
+        "q2_entry_class": null,
+        "q2_entry_rule_id": null,
+        "q2_entry_gate_pass": null
+      }
+    },
     {
       "call_id": "EP50-3374",
       "code": "3374",
@@ -49,6 +79,7 @@
       "signal": "外資 +8,694 張 、投信 +3,335 張",
       "source_status": "新訊號",
       "source_status_code": "new_signal",
+      "evaluation_basis": "quadrants-v2 profile-specific benchmark/return band",
       "issuance_qualifiers": [],
       "scored": true,
       "attribution": {
@@ -78,6 +109,7 @@
       "signal": "外資 +2,663 張 、投信 +1,442 張",
       "source_status": "新訊號",
       "source_status_code": "new_signal",
+      "evaluation_basis": "quadrants-v2 profile-specific benchmark/return band",
       "issuance_qualifiers": [],
       "scored": true,
       "attribution": {
@@ -107,6 +139,7 @@
       "signal": "外資 −224 張 、投信 −307 張",
       "source_status": "流出要避",
       "source_status_code": "flow_out_avoid",
+      "evaluation_basis": "quadrants-v2 profile-specific benchmark/return band",
       "issuance_qualifiers": [],
       "scored": true,
       "attribution": {
@@ -136,6 +169,7 @@
       "signal": "外資 −341 張 、投信 −80 張",
       "source_status": "流出要避",
       "source_status_code": "flow_out_avoid",
+      "evaluation_basis": "quadrants-v2 profile-specific benchmark/return band",
       "issuance_qualifiers": [],
       "scored": true,
       "attribution": {
@@ -165,6 +199,7 @@
       "signal": "外資 +280 張 、投信 −216 張",
       "source_status": "看戲別當佈局",
       "source_status_code": "divergence_watch_only",
+      "evaluation_basis": "quadrants-v2 profile-specific benchmark/return band",
       "issuance_qualifiers": [],
       "scored": true,
       "attribution": {
@@ -194,6 +229,7 @@
       "signal": "外資 +203 張 、投信 −185 張",
       "source_status": "看戲別當佈局",
       "source_status_code": "divergence_watch_only",
+      "evaluation_basis": "quadrants-v2 profile-specific benchmark/return band",
       "issuance_qualifiers": [],
       "scored": true,
       "attribution": {
@@ -214,6 +250,16 @@
     }
   ],
   "disclosure": [
+    {
+      "code": "6223",
+      "name": "旺矽",
+      "card_role": "matrix",
+      "layer": "retrospective",
+      "nature": "埋伏 · 籌碼有風險",
+      "scored": false,
+      "is_recommendation": false,
+      "note": "卡③籌碼矩陣＝回顧已發生法人籌碼，不是下週承諾（§2.2.6 R14）"
+    },
     {
       "code": "3374",
       "name": "精材",

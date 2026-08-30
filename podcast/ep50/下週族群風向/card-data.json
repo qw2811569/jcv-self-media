@@ -9,8 +9,65 @@
     "selection-first-pass.json": "95307223ce73a6d5ac13950dbd253cb0cdaf5829b80725e76c00ba2237b3e9d1",
     "selection-preflight.json": "fe75efab76bc4884af517b30a1f81251bf1e29bbc9a642fe5fb68daa1939c40b",
     "selection-finalization.json": "1cc56d912e37c9baea10f5000b08b4b18f0e99f2793d3e9e28ada1b0606858a5",
-    "frozen-calls.json": "e23af377ca824cd5036b14c79bc02e31f8889e140cae93127e4947e878d28bb3",
-    "forecast-contracts.json": "b54f9a083655e458572d7adb4ad0e99eb9626368d6149dee8838674640a58ce3"
+    "research-mainline-shadow-issuance.json": "dbc18e87ee8c3f70da9dfa75d04cb349ea81b8658a1f9f53ec3063917fba1db8",
+    "research-mainline-shadow-policy-v1.json": "43f188b3947675874fe4c286285675228f42fa2b7d345efe8eebd2e0530b5307",
+    "frozen-calls.json": "9bb442d7c8f4ddf8b5d779138680783fd4eeefe0fb670e981732d56177e0c1ec",
+    "forecast-contracts.json": "bb7a18bae33f996388f1c81d23bc73a5c77182b067614c6829c009e739d46263"
+  },
+  "hybrid_selection_authority": {
+    "contract_version": "research-q1-scanner-q234-v2",
+    "copy_bindings": {
+      "cover_kicker": {
+        "metric": "candidate_universe_deep_dive_count",
+        "value": 4
+      },
+      "cover_non_q1_count": {
+        "metric": "hybrid_roster_non_q1_count",
+        "value": 6
+      },
+      "cover_q1_count": {
+        "metric": "hybrid_roster_q1_count",
+        "value": 1
+      }
+    },
+    "q1": {
+      "lane": "research_mainline",
+      "capacity": 2,
+      "stock_ids": [
+        "6223"
+      ],
+      "cash_slots": 1,
+      "issuance_ref": {
+        "path": "ep50/research-mainline-shadow-issuance.json",
+        "sha256": "dbc18e87ee8c3f70da9dfa75d04cb349ea81b8658a1f9f53ec3063917fba1db8"
+      },
+      "policy_ref": {
+        "path": "data/strategy-evaluation/research-mainline-shadow-policy-v1.json",
+        "version": "research-mainline-shadow-v1",
+        "sha256": "43f188b3947675874fe4c286285675228f42fa2b7d345efe8eebd2e0530b5307"
+      }
+    },
+    "q2_q4": {
+      "lane": "formal_scanner",
+      "stock_ids_by_quadrant": {
+        "q2": [
+          "3374",
+          "3406"
+        ],
+        "q3": [
+          "6435",
+          "6291"
+        ],
+        "q4": [
+          "6515",
+          "5274"
+        ]
+      },
+      "finalization_ref": {
+        "path": "ep50/selection-finalization.json",
+        "sha256": "1cc56d912e37c9baea10f5000b08b4b18f0e99f2793d3e9e28ada1b0606858a5"
+      }
+    }
   },
   "dates": {
     "issued_at": "2026-08-28",
@@ -267,6 +324,21 @@
   },
   "ranking": [
     {
+      "code": "6223",
+      "name": "旺矽",
+      "quadrant": 1,
+      "source_array": "research-mainline-shadow-issuance.calls",
+      "status": "埋伏",
+      "market": "上櫃",
+      "industry": "半導體",
+      "foreign_lots": 197.757,
+      "trust_lots": -1649.165,
+      "adjusted_return_pct": -7.959744,
+      "q2_entry_class": null,
+      "q2_entry_rule_id": null,
+      "q2_entry_gate_pass": null
+    },
+    {
       "code": "3374",
       "name": "精材",
       "quadrant": 2,
@@ -358,6 +430,19 @@
     }
   ],
   "matrix": [
+    {
+      "code": "6223",
+      "name": "旺矽",
+      "source_array": "research-mainline-shadow-issuance.calls",
+      "status": "埋伏 · 籌碼有風險",
+      "source_status": "埋伏",
+      "quadrant": 1,
+      "q1_shadow": false,
+      "q1_shadow_review": null,
+      "scored": false,
+      "included_in_card4_ranking": true,
+      "q2_entry_class": null
+    },
     {
       "code": "3374",
       "name": "精材",
@@ -484,6 +569,7 @@
       "3406"
     ],
     "display_order": [
+      "6223",
       "3374",
       "3406"
     ],
@@ -642,7 +728,5 @@
     "card_copy": "④ 歷史發布 12 筆，其中 0 筆尚未開獎；已開獎 12 筆為 8 中、1 平手、3 失準。"
   },
   "post_result_ruling_disclosure": "錄後改尺（對主持人有利）｜原尺：贏大盤逾 2 個百分點＝失準；新尺：個股總報酬 5%–10%＝平手。興勤失準→平手，命中率 42.9%→50.0%。",
-  "empty_quadrants": [
-    1
-  ]
+  "empty_quadrants": []
 }

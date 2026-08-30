@@ -29,6 +29,7 @@ import {
   validateResearchMainlineSignoff,
   validateResearchMainlineSettlement,
 } from './lib/research-mainline-strategy.mjs'
+import { loadResearchMainlinePriceEvidenceResolver } from './lib/research-mainline-price-evidence.mjs'
 
 const USAGE = `Usage:
   node podcast/tools/check-research-mainline-strategy.mjs <episode>
@@ -208,6 +209,7 @@ export function checkResearchMainlineStrategyState(podcastDir, episodeInput) {
 
   const issuancesByPath = new Map()
   const settlementsByPath = new Map()
+  const priceEvidenceBySettlementPath = new Map()
   const reviewsByPath = new Map()
   for (const entry of index.entries) {
     let issuance = null
@@ -237,7 +239,21 @@ export function checkResearchMainlineStrategyState(podcastDir, episodeInput) {
     }
     if (entry.settlement_ref !== null) {
       const loaded = verifiedRef(podcastDir, entry.settlement_ref, `${entry.episode} settlement_ref`)
-      const settlement = validateResearchMainlineSettlement(loaded.value, { issuance })
+      let priceEvidence = null
+      if (loaded.value?.status === 'CLOSED_POSITIONS') {
+        try {
+          priceEvidence = loadResearchMainlinePriceEvidenceResolver({
+            podcastDir,
+            artifactRef: loaded.value.price_evidence_ref,
+          })
+        } catch (error) {
+          fail(`${entry.episode} settlement 官方價格證據未通過回讀：${error.message}`)
+        }
+      }
+      const settlement = validateResearchMainlineSettlement(loaded.value, {
+        issuance,
+        priceEvidence,
+      })
       if (
         settlement.episode !== entry.episode
         || settlement.cohort_kind !== entry.cohort_kind
@@ -254,6 +270,9 @@ export function checkResearchMainlineStrategyState(podcastDir, episodeInput) {
       }
       validateSourceRefBytes(podcastDir, settlement.source_refs, `${entry.episode}.settlement.source_refs`)
       settlementsByPath.set(entry.settlement_ref.path, settlement)
+      if (priceEvidence !== null) {
+        priceEvidenceBySettlementPath.set(entry.settlement_ref.path, priceEvidence)
+      }
     }
   }
 
@@ -266,6 +285,7 @@ export function checkResearchMainlineStrategyState(podcastDir, episodeInput) {
     validateResearchMainlineReview(review, {
       entries: index.entries,
       settlementsByPath,
+      priceEvidenceBySettlementPath,
       issuancesByPath,
       policiesByPath,
     })

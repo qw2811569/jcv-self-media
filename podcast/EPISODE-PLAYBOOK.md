@@ -532,6 +532,7 @@ manifest 一件。預設四個角色；若 ranking 的必要證據在 LOCK 下�
 
 - **誰產**：release 生產者改 HTML、render 並跑斷言；另一模型 hostile review 卡面文案與縮圖可讀性；兩位研究模型交叉核對四象限歸格，奎叔做最終視覺／公開 call 簽核。角色可輪替。`core4_plus_evidence` 仍只由 ranking 形成 forecast register；evidence 不得擴張母體。
 - **讀哪節**：`card-format-system.md §4.1`（整節必讀：鎖死項／每集變／kicker 公式／卡④四象限 LOCK／開獎頁 LOCK／排行頁組織原則／絕對日期規則）、`§4.5 A–G`、`§H`；`ep-planning-checklist.md §2.2.6`（卡③④分工、v2 禁詞、pp 禁令、footer 反洩）。
+- **EP50 待還文案債**：下次改動四象限版型或判定詞前，先讀 `ep50/decision-2026-08-30-q1-research-mainline-projection-supersedes-empty-state.md`；N6 仍為未還系列債，N7 已因 Q1 語意取代而過時。
 - **抓什麼資料**：`biaotai-scan.json`（榜單與 pill status）＋ `verdicts.computed.json`（開獎 verdict／strip）＋ `scoring-population.json`（其餘開獎 metadata）。卡面數字必由 `shot.mjs` 從 canonical artifact 生成，不得手抄；evidence 與 ranking summary 必共用同一份 source array。
 - **過哪個 gate**：
   ```bash
