@@ -115,12 +115,18 @@ test('strategy issuance live-state gate 有接進 CI，且沒被條件降級', (
   )
 })
 
-test('research-mainline tracked-state gate 有接進 CI，且沒被條件降級', () => {
+test('research-mainline tracked-state gate 有接進 CI、先於 npm test，且沒被條件降級', () => {
   const src = readWorkflow()
   assert.match(
     src,
     /run: npm run check:research-mainline-strategy/,
     'CI 沒有讀 research-mainline tracked canonical state',
+  )
+  const researchMainlineIndex = src.indexOf('run: npm run check:research-mainline-strategy')
+  const npmTestIndex = src.indexOf('run: npm test')
+  assert.ok(
+    researchMainlineIndex < npmTestIndex,
+    'research-mainline gate 必須排在 npm test 前，否則既有紅燈會讓新 gate 根本沒有執行',
   )
   const lines = src.split('\n')
   const idx = lines.findIndex((line) => line.includes('npm run check:research-mainline-strategy'))
