@@ -14,6 +14,7 @@
     "check:biaotai-issued-shares": "python3 podcast/tools/check_biaotai_issued_shares.py",
     "check:biaotai-disclosure": "node podcast/tools/check-biaotai-disclosure.mjs",
     "check:biaotai-round6": "python3 podcast/tools/backtest_biaotai_q34.py && npm run check:biaotai-issued-shares && npm run check:biaotai-disclosure",
+    "check:strategy-issuance-registration": "node podcast/tools/check-strategy-issuance-registration.mjs",
     "check:post-close-scheduler": "node podcast/tools/check-post-close-scheduler.mjs",
     "check:recording-refresh-scheduler": "node podcast/tools/check-recording-refresh-scheduler.mjs",
     "check:node-runtime-callsites": "node podcast/tools/check-node-runtime-callsites.mjs podcast/tools",

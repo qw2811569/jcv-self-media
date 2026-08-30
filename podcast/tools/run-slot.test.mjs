@@ -817,6 +817,39 @@ test('A3 finalized receipt resumes as draft/canonical and nextSteps never rescan
   )
 })
 
+test('EP52 A3 receipt 缺 A3-live/A2-shadow cohort 時不得寫 finalization marker', (t) => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'ep52-cohort-finalization-'))
+  t.after(() => fs.rmSync(root, { recursive: true, force: true }))
+  const podcastDir = path.join(root, 'podcast')
+  const episodeDir = path.join(podcastDir, 'ep52')
+  fs.mkdirSync(episodeDir, { recursive: true })
+  const receipt = {
+    contract_version: 'selected-prefix-preflight-v1',
+    gate: 'PASS',
+    selection_slot_date: '2026-08-28',
+  }
+  const scan = {
+    metadata: { episode: 52, selection_week_end: '2026-08-28' },
+    episode_contract: { slot_type: 'fri' },
+    selection_policy: { policy_version: 'a3-sector-first-r1-2026-08-23' },
+    selection_preflight: receipt,
+  }
+  fs.writeFileSync(path.join(episodeDir, 'biaotai-scan.json'), `${JSON.stringify(scan)}\n`)
+  fs.writeFileSync(path.join(episodeDir, 'selection-preflight.json'), `${JSON.stringify(receipt)}\n`)
+  fs.writeFileSync(path.join(episodeDir, 'selection-first-pass.json'), '{}\n')
+  assert.throws(
+    () => writeBiaotaiFinalizationMarker({
+      podcastDir,
+      episodeArg: 'ep52',
+      weekStart: '2026-08-24',
+      selectionWeekEnd: '2026-08-28',
+      priceStart: '2026-08-21',
+    }),
+    /A3-live\/A2-shadow strategy cohort/,
+  )
+  assert.equal(fs.existsSync(path.join(episodeDir, 'selection-finalization.json')), false)
+})
+
 // 這片測的是薄殼的 public seam，不 mock child_process：同名假工具真的由 OS spawn，
 // 但只在 mkdtemp 內寫 fixture artifact，完全不碰 collect 的外部資料源。
 test('Slice 4：真 spawn 後逐步回讀 artifact，跑完整條 §5.3 producer DAG', (t) => {

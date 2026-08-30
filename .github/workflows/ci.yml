@@ -62,6 +62,11 @@ jobs:
       - name: 'npm test (node --test + Python unittest)'
         run: npm test
 
+      # 讀 tracked canonical cache/index/ledger，而不是只在 temp root 用當前 producer
+      # 現做現驗。這會擋住「producer 改了、append-once registry 沿用舊 bytes」的升級漂移。
+      - name: 'check:strategy-issuance-registration (live append-once state)'
+        run: npm run check:strategy-issuance-registration
+
       # 誰先表態 Round 6 的 disclosure 是 user-facing 數字，不能只靠 unit test。
       # 這支 chain 會從 published-calls × verdicts 重算 payload；手填舊回測帳會直接紅。
       - name: 'check:biaotai-round6 (backtest + issued shares + disclosure grounding)'

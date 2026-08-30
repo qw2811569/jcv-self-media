@@ -93,6 +93,28 @@ test('research corpus gate 有接進 CI，且沒被 if: 關掉', () => {
   assert.doesNotMatch(block, /continue-on-error/, 'verify:research 帶了 continue-on-error')
 })
 
+test('strategy issuance live-state gate 有接進 CI，且沒被條件降級', () => {
+  const src = readWorkflow()
+  assert.match(
+    src,
+    /run: npm run check:strategy-issuance-registration/,
+    'CI 沒有讀 tracked canonical issuance state',
+  )
+  const lines = src.split('\n')
+  const idx = lines.findIndex((line) => line.includes('npm run check:strategy-issuance-registration'))
+  let start = idx
+  while (start > 0 && !/^\s*- name:/.test(lines[start])) start -= 1
+  const block = lines.slice(start, idx + 1).join('\n')
+  assert.doesNotMatch(block, /^\s*if:/m, 'strategy issuance gate 帶了 if:')
+  assert.doesNotMatch(block, /continue-on-error/, 'strategy issuance gate 帶了 continue-on-error')
+
+  const pkg = JSON.parse(readFileSync(path.join(repoRoot, 'package.json'), 'utf8'))
+  assert.equal(
+    pkg.scripts['check:strategy-issuance-registration'],
+    'node podcast/tools/check-strategy-issuance-registration.mjs',
+  )
+})
+
 test('package.json 的 verify:research 涵蓋五支 gate', () => {
   // 只斷言 workflow 有呼叫 verify:research 不夠——把其中一支從那條 chain 拿掉，
   // workflow 仍會綠。所以另外釘住它實際跑什麼。

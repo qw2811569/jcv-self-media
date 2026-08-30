@@ -12,11 +12,20 @@ import {
   loadEpisodeContract,
 } from './lib/episode-contract.mjs'
 import { sha256File, writeProductionReceipt } from './lib/production-receipt.mjs'
-import { addCalendarDays } from './preflight-new-call.mjs'
+import {
+  addCalendarDays,
+  STRATEGY_COHORT_CONTRACT_VERSION,
+  STRATEGY_COHORT_EFFECTIVE_EPISODE,
+  STRATEGY_COHORT_EXPERIMENT_ID,
+  strategyGovernanceAuthoritySha256,
+  strategyPolicyPinsFromFreeze,
+  verifySelectionPreflightReceipt,
+} from './preflight-new-call.mjs'
 import {
   registerCanonicalIssuances,
   selectionFinalizationGeneration,
   selectionExperimentRegistrationDisposition,
+  strategyCohortRegistrationDisposition,
 } from './lib/strategy-evaluation-loop.mjs'
 import {
   validateFreezeConfig,
@@ -236,6 +245,123 @@ function hasFrozenSelectionExperiment(scan, receipt) {
   )
 }
 
+function hasFrozenStrategyCohort(scan, receipt) {
+  if (scan?.selection_policy?.policy_version == null) return true
+  const required = strategyCohortRegistrationDisposition({
+    episode: scan?.metadata?.episode,
+    slotType: scan?.episode_contract?.slot_type,
+    selectionPolicy: scan?.selection_policy,
+  }).required
+  if (!required) return receipt?.strategy_cohort == null
+  const cohort = receipt?.strategy_cohort
+  const live = cohort?.rosters?.a3_live
+  const shadow = cohort?.rosters?.a2_shadow
+  const proof = cohort?.shared_source_proof_sha256
+  const expectedPairedAdmissible = cohort?.gate_a3 === 'PASS'
+    && cohort?.gate_a2 === 'PASS'
+    && Array.isArray(live?.actual_selected_stock_ids)
+    && live.actual_selected_stock_ids.length > 0
+    && Array.isArray(shadow?.actual_selected_stock_ids)
+    && shadow.actual_selected_stock_ids.length > 0
+    && receipt?.owner_override_exclusion?.excluded !== true
+  return (
+    cohort?.contract_version === STRATEGY_COHORT_CONTRACT_VERSION
+    && cohort.experiment_id === STRATEGY_COHORT_EXPERIMENT_ID
+    && cohort.phase === 'FROZEN'
+    && cohort.prospective_pairing_intent === true
+    && /^[0-9a-f]{64}$/.test(cohort.cohort_snapshot_sha256 ?? '')
+    && /^[0-9a-f]{64}$/.test(cohort.issuance_contract_sha256 ?? '')
+    && /^[0-9a-f]{64}$/.test(proof ?? '')
+    && cohort.gate_a3 === 'PASS'
+    && ['PASS', 'FAIL'].includes(cohort.gate_a2)
+    && cohort.paired_admissible === expectedPairedAdmissible
+    && live?.source_proof_sha256 === proof
+    && shadow?.source_proof_sha256 === proof
+    && Array.isArray(live?.actual_selected_stock_ids)
+    && Array.isArray(shadow?.actual_selected_stock_ids)
+    && isDeepStrictEqual(scan.selection_preflight?.strategy_cohort, cohort)
+  )
+}
+
+function assertStrategyCohortFinalizationAuthority({
+  podcastDir,
+  scan,
+  receipt,
+  firstPassPath,
+}) {
+  const declaredEpisode = String(scan?.metadata?.episode ?? '')
+  const normalizedEpisode = declaredEpisode.toLowerCase()
+  const episode = parseEpisodeArg(
+    normalizedEpisode.startsWith('ep')
+      ? normalizedEpisode
+      : `ep${normalizedEpisode}`,
+  )
+  const episodeKey = `ep${episode}`
+  let canonicalContract = null
+  if (episode >= STRATEGY_COHORT_EFFECTIVE_EPISODE) {
+    try {
+      canonicalContract = loadEpisodeContract({ podcastDir, episodeArg: episodeKey })
+    } catch (error) {
+      throw new Error(`EP52+ strategy cohort 缺 canonical episode contract：${error.message}`)
+    }
+    if (scan?.episode_contract?.slot_type !== canonicalContract.slotType) {
+      throw new Error('EP52+ strategy cohort scan slot_type 與 canonical episode contract 不一致')
+    }
+  }
+  const required = strategyCohortRegistrationDisposition({
+    episode,
+    slotType: canonicalContract?.slotType ?? scan?.episode_contract?.slot_type,
+    selectionPolicy: scan?.selection_policy,
+  }).required
+  if (
+    episode >= STRATEGY_COHORT_EFFECTIVE_EPISODE
+    && canonicalContract?.slotType === 'fri'
+    && scan?.selection_policy?.policy_version !== 'a3-sector-first-r1-2026-08-23'
+  ) throw new Error('EP52+ Friday finalization 必須使用 frozen A3 live policy')
+  if (!required) return
+
+  let firstPassRaw
+  let firstPass
+  try {
+    firstPassRaw = fs.readFileSync(firstPassPath, 'utf8')
+    firstPass = JSON.parse(firstPassRaw)
+  } catch (error) {
+    throw new Error(`EP52+ A3 immutable first-pass 無法 replay：${error.message}`)
+  }
+  const cohort = receipt.strategy_cohort
+  const freezePin = cohort.policy_pins?.governance_freeze
+  if (freezePin?.path !== BIAOTAI_LIVE_STRATEGY_FREEZE) {
+    throw new Error('EP52+ A3 strategy cohort governance freeze path 非 canonical')
+  }
+  const freezePath = path.join(podcastDir, BIAOTAI_LIVE_STRATEGY_FREEZE)
+  if (!fs.existsSync(freezePath)) throw new Error('EP52+ A3 strategy cohort governance freeze 不存在')
+  const freeze = readJsonFile(freezePath, 'biaotai live strategy freeze')
+  validateFreezeConfig(freeze)
+  const canonicalPins = strategyPolicyPinsFromFreeze(freeze, BIAOTAI_LIVE_STRATEGY_FREEZE)
+  if (
+    freeze.schema_version !== freezePin.version
+    || strategyGovernanceAuthoritySha256(freeze) !== freezePin.sha256
+    || !isDeepStrictEqual(freeze.live_policy, cohort.policy_pins?.live_policy)
+    || !isDeepStrictEqual(freeze.shadow_policy, cohort.policy_pins?.shadow_policy)
+  ) {
+    throw new Error('EP52+ A3 strategy cohort policy pins 與 governance freeze 不一致')
+  }
+  validatePolicyPins(freeze, {
+    live_policy: actualBiaotaiPolicyPin(podcastDir, freeze.live_policy.path, 'frozen live policy'),
+    shadow_policy: actualBiaotaiPolicyPin(podcastDir, freeze.shadow_policy.path, 'frozen shadow policy'),
+  })
+  try {
+    verifySelectionPreflightReceipt({
+      scan: firstPass,
+      scanRaw: firstPassRaw,
+      receipt,
+      strategyPolicyPins: canonicalPins,
+    })
+  } catch (error) {
+    throw new Error(`EP52+ A3 strategy cohort first-pass replay FAIL：${error.message}`)
+  }
+}
+
 export function writeBiaotaiFinalizationMarker({
   podcastDir,
   episodeArg,
@@ -253,6 +379,9 @@ export function writeBiaotaiFinalizationMarker({
   }
   const scan = JSON.parse(fs.readFileSync(scanPath, 'utf8'))
   const receipt = JSON.parse(fs.readFileSync(receiptPath, 'utf8'))
+  if (!hasFrozenStrategyCohort(scan, receipt)) {
+    throw new Error('EP52+ A3 finalization 缺同源凍結的 A3-live/A2-shadow strategy cohort')
+  }
   const modern = selectionFinalizationGeneration({
     episodeKey: `ep${episode}`,
     metadataEpisode: scan.metadata?.episode,
@@ -263,6 +392,14 @@ export function writeBiaotaiFinalizationMarker({
   }
   if (modern && !fs.existsSync(firstPassPath)) {
     throw new Error('modern scan-biaotai finalization 缺 first-pass snapshot')
+  }
+  if (modern) {
+    assertStrategyCohortFinalizationAuthority({
+      podcastDir,
+      scan,
+      receipt,
+      firstPassPath,
+    })
   }
   const marker = {
     contract_version: 'selected-prefix-finalization-v1',
@@ -320,6 +457,7 @@ function hasResolvedBiaotaiReceipt(episodeDir, episode, expectedSelection = {}) 
       && embedded.gate === 'PASS'
       && isDeepStrictEqual(embedded, receipt)
       && hasFrozenSelectionExperiment(scan, receipt)
+      && hasFrozenStrategyCohort(scan, receipt)
       && metadataEpisode === String(episode)
       && (modern
         ? (

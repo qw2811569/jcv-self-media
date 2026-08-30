@@ -24,6 +24,10 @@ import {
   runCli,
   SELECTION_EXPERIMENT_CONTRACT_VERSION,
   SELECTION_EXPERIMENT_ID,
+  STRATEGY_COHORT_CONTRACT_VERSION,
+  STRATEGY_COHORT_EXPERIMENT_ID,
+  strategyCohortPairingDisposition,
+  strategyGovernanceAuthoritySha256,
   validateDateContract,
   validateScanContract,
   verifySelectionPreflightReceipt,
@@ -43,6 +47,20 @@ const A3_SELECTION_POLICY = JSON.parse(A3_SELECTION_POLICY_RAW.toString('utf8'))
 const A3_SELECTION_POLICY_HASH = createHash('sha256')
   .update(A3_SELECTION_POLICY_RAW)
   .digest('hex')
+const A2_SELECTION_POLICY_RAW = readFileSync(new URL(
+  '../data/biaotai-selection-policy-a2-r1-2026-08-15.json',
+  import.meta.url,
+))
+const A2_SELECTION_POLICY_HASH = createHash('sha256')
+  .update(A2_SELECTION_POLICY_RAW)
+  .digest('hex')
+const STRATEGY_FREEZE_RAW = readFileSync(new URL(
+  '../data/strategy-evaluation/q1-live-strategy-freeze.json',
+  import.meta.url,
+))
+const STRATEGY_FREEZE_HASH = strategyGovernanceAuthoritySha256(
+  JSON.parse(STRATEGY_FREEZE_RAW.toString('utf8')),
+)
 const SECTOR_TAXONOMY_RAW = readFileSync(new URL(
   '../data/sector-taxonomy.json',
   import.meta.url,
@@ -286,9 +304,32 @@ function a3EvidenceRow(stockId, excessPctPoints, { candidate = false } = {}) {
   }
 }
 
-function a3ScanFixture(rankings = { q1: ['9910'] }) {
+function strategyPolicyPins() {
+  return {
+    governance_freeze: {
+      path: 'data/strategy-evaluation/q1-live-strategy-freeze.json',
+      version: 'q1-strategy-governance-freeze/v1',
+      sha256: STRATEGY_FREEZE_HASH,
+    },
+    live_policy: {
+      path: 'data/biaotai-selection-policy-a3-sector-first-r1-2026-08-23.json',
+      version: 'a3-sector-first-r1-2026-08-23',
+      sha256: A3_SELECTION_POLICY_HASH,
+    },
+    shadow_policy: {
+      path: 'data/biaotai-selection-policy-a2-r1-2026-08-15.json',
+      version: 'a2-provisional-r1-2026-08-15',
+      sha256: A2_SELECTION_POLICY_HASH,
+    },
+  }
+}
+
+function a3ScanFixture(
+  rankings = { q1: ['9910'] },
+  { episode = 48, divergentA2Shadow = false } = {},
+) {
   const scan = scanFixture(rankings, {
-    episode: 48,
+    episode,
     slotType: 'fri',
     selectionSlotDate: '2026-08-21',
     marketAsOfDate: '2026-08-21',
@@ -317,19 +358,27 @@ function a3ScanFixture(rankings = { q1: ['9910'] }) {
   scan.selection_policy = A3_SELECTION_POLICY
   scan.selection_policy_hash = A3_SELECTION_POLICY_HASH
   scan.owner_override_exclusion = {
-    episode: 'EP48',
+    episode: `EP${episode}`,
     owner_override_episode: 'EP48',
     owner_override_counts_toward_validation: false,
-    excluded: true,
+    excluded: episode === 48,
   }
   delete scan.selection_experiment
   delete scan.selection_preflight.source_hashes.experiment_snapshot
   delete scan.selection_preflight.source_hashes.experiment_issuance_contract
+  const shadowOnlyCandidate = a3EvidenceRow('3701', 1, {
+    candidate: divergentA2Shadow,
+  })
+  if (divergentA2Shadow) {
+    shadowOnlyCandidate.daily_institutional[0].foreign_lots = -1
+    shadowOnlyCandidate.daily_institutional[0].trust_lots = -1
+  }
   scan.evidence = [
     a3EvidenceRow('9910', -2, { candidate: true }),
-    a3EvidenceRow('3701', 1),
+    shadowOnlyCandidate,
     a3EvidenceRow('3702', 2),
     a3EvidenceRow('3703', 3),
+    ...(divergentA2Shadow ? [a3EvidenceRow('3704', 4)] : []),
   ]
   const rebuilt = rebuildA3Q1SectorConfirmation({
     evidence: scan.evidence,
@@ -340,8 +389,8 @@ function a3ScanFixture(rankings = { q1: ['9910'] }) {
   assert.deepEqual(rebuilt.confirmedCandidateStockIds, ['9910'])
   scan.sector_context = rebuilt.sectorContext
   scan.q1_shadow_policy_version = 'a2-provisional-r1-2026-08-15'
-  scan.q1_shadow_ranking = [{ stock_id: '9910' }]
-  scan.q1_a2_shadow_ranking = [{ stock_id: '9910' }]
+  scan.q1_shadow_ranking = rebuilt.stockFirstCandidateStockIds.map((stock_id) => ({ stock_id }))
+  scan.q1_a2_shadow_ranking = rebuilt.stockFirstCandidateStockIds.map((stock_id) => ({ stock_id }))
   scan.q1_a1_shadow_ranking = []
   scan.provisional_rankings.q1 = [...rebuilt.confirmedCandidateStockIds]
   scan.selection_preflight.source_hashes.selection_policy = A3_SELECTION_POLICY_HASH
@@ -484,7 +533,12 @@ test('A3 first-pass 可走 runner；receipt 只以 generic owner exclusion 為�
   assert.equal(receipt.gate, 'PASS')
   assert.deepEqual(receipt.owner_override_exclusion, scan.owner_override_exclusion)
   assert.equal(Object.hasOwn(receipt, 'ep46_excluded_from_validation'), false)
-  assert.equal(verifySelectionPreflightReceipt({ scan, scanRaw, receipt }), true)
+  assert.equal(verifySelectionPreflightReceipt({
+    scan,
+    scanRaw,
+    receipt,
+    strategyPolicyPins: strategyPolicyPins(),
+  }), true)
 
   const legacyLeak = structuredClone(receipt)
   legacyLeak.ep46_excluded_from_validation = true
@@ -497,6 +551,161 @@ test('A3 first-pass 可走 runner；receipt 只以 generic owner exclusion 為�
   assert.throws(
     () => verifySelectionPreflightReceipt({ scan, scanRaw, receipt: genericMissing }),
     /owner override exclusion/,
+  )
+})
+
+test('EP52 起 A3/A2 cohort 必須在同一 first-pass source proof 事前凍結', async () => {
+  const scan = a3ScanFixture(
+    { q1: ['9910'] },
+    { episode: 52, divergentA2Shadow: true },
+  )
+  const scanRaw = JSON.stringify(scan)
+  const queried = []
+  const replay = replayableEvaluator({}, queried, {
+    asOfDate: '2026-08-21',
+    endDateExclusive: '2026-08-22',
+  })
+  const receipt = await buildSelectionPreflightReceipt({
+    scan,
+    scanRaw,
+    asOfDate: '2026-08-21',
+    endDateExclusive: '2026-08-22',
+    evaluateStock: replay.evaluator,
+    sourceHashes: replay.sourceHashes,
+    requestHashes: replay.requestHashes,
+    sourceEvidence: replay.sourceEvidence,
+    firstPassSnapshotPath: 'selection-first-pass.json',
+    strategyPolicyPins: strategyPolicyPins(),
+    generatedAt: '2026-08-23T00:00:00.000Z',
+  })
+  assert.equal(receipt.strategy_cohort.contract_version, STRATEGY_COHORT_CONTRACT_VERSION)
+  assert.equal(receipt.strategy_cohort.experiment_id, STRATEGY_COHORT_EXPERIMENT_ID)
+  assert.deepEqual(receipt.strategy_cohort.rosters.a3_live.actual_selected_stock_ids, ['9910'])
+  assert.deepEqual(receipt.strategy_cohort.rosters.a2_shadow.actual_selected_stock_ids, ['3701', '9910'])
+  assert.equal(
+    receipt.strategy_cohort.rosters.a3_live.source_proof_sha256,
+    receipt.strategy_cohort.rosters.a2_shadow.source_proof_sha256,
+  )
+  assert.deepEqual(queried, ['9910', '3701'])
+  assert.equal(verifySelectionPreflightReceipt({
+    scan,
+    scanRaw,
+    receipt,
+    strategyPolicyPins: strategyPolicyPins(),
+  }), true)
+
+  const missing = structuredClone(receipt)
+  delete missing.strategy_cohort
+  assert.throws(
+    () => verifySelectionPreflightReceipt({
+      scan,
+      scanRaw,
+      receipt: missing,
+      strategyPolicyPins: strategyPolicyPins(),
+    }),
+    /strategy cohort canonical policy pins/,
+  )
+  const forgedPins = strategyPolicyPins()
+  forgedPins.shadow_policy.sha256 = 'f'.repeat(64)
+  const forgedReplay = replayableEvaluator({}, [], {
+    asOfDate: '2026-08-21',
+    endDateExclusive: '2026-08-22',
+  })
+  const coherentlyForgedReceipt = await buildSelectionPreflightReceipt({
+    scan,
+    scanRaw,
+    asOfDate: '2026-08-21',
+    endDateExclusive: '2026-08-22',
+    evaluateStock: forgedReplay.evaluator,
+    sourceHashes: forgedReplay.sourceHashes,
+    requestHashes: forgedReplay.requestHashes,
+    sourceEvidence: forgedReplay.sourceEvidence,
+    firstPassSnapshotPath: 'selection-first-pass.json',
+    strategyPolicyPins: forgedPins,
+    generatedAt: '2026-08-23T00:00:00.000Z',
+  })
+  assert.throws(
+    () => verifySelectionPreflightReceipt({
+      scan,
+      scanRaw,
+      receipt: coherentlyForgedReceipt,
+      strategyPolicyPins: strategyPolicyPins(),
+    }),
+    /strategy cohort canonical policy pins/,
+  )
+})
+
+test('strategy cohort pairing disposition 分清五種不可配對原因', () => {
+  const disposition = ({
+    gateA3 = 'PASS',
+    gateA2 = 'PASS',
+    a3 = ['9910'],
+    a2 = ['9910'],
+    excluded = false,
+  } = {}) => strategyCohortPairingDisposition({
+    gateA3,
+    gateA2,
+    a3SelectedStockIds: a3,
+    a2SelectedStockIds: a2,
+    ownerOverrideExcluded: excluded,
+  })
+
+  assert.deepEqual(disposition(), {
+    paired_admissible: true,
+    paired_inadmissible_reason: null,
+  })
+  assert.equal(disposition({ excluded: true }).paired_inadmissible_reason, 'owner_override_excluded')
+  assert.equal(disposition({ gateA3: 'FAIL' }).paired_inadmissible_reason, 'a3_prefix_incomplete')
+  assert.equal(disposition({ gateA2: 'FAIL' }).paired_inadmissible_reason, 'a2_prefix_incomplete')
+  assert.equal(disposition({ a3: [] }).paired_inadmissible_reason, 'a3_no_position')
+  assert.equal(disposition({ a2: [] }).paired_inadmissible_reason, 'a2_no_position')
+})
+
+test('A2 shadow prefix incomplete 必須記 gate_a2=FAIL，verifier 不接受 receipt 自證 PASS', async () => {
+  const scan = a3ScanFixture(
+    { q1: ['9910'] },
+    { episode: 52, divergentA2Shadow: true },
+  )
+  const scanRaw = JSON.stringify(scan)
+  const replay = replayableEvaluator({ 3701: 'UNKNOWN' }, [], {
+    asOfDate: '2026-08-21',
+    endDateExclusive: '2026-08-22',
+  })
+  const receipt = await buildSelectionPreflightReceipt({
+    scan,
+    scanRaw,
+    asOfDate: '2026-08-21',
+    endDateExclusive: '2026-08-22',
+    evaluateStock: replay.evaluator,
+    sourceHashes: replay.sourceHashes,
+    requestHashes: replay.requestHashes,
+    sourceEvidence: replay.sourceEvidence,
+    firstPassSnapshotPath: 'selection-first-pass.json',
+    strategyPolicyPins: strategyPolicyPins(),
+    generatedAt: '2026-08-23T00:00:00.000Z',
+  })
+
+  assert.equal(receipt.strategy_cohort.gate_a3, 'PASS')
+  assert.equal(receipt.strategy_cohort.gate_a2, 'FAIL')
+  assert.equal(receipt.strategy_cohort.paired_admissible, false)
+  assert.equal(receipt.strategy_cohort.paired_inadmissible_reason, 'a2_prefix_incomplete')
+  assert.equal(verifySelectionPreflightReceipt({
+    scan,
+    scanRaw,
+    receipt,
+    strategyPolicyPins: strategyPolicyPins(),
+  }), true)
+
+  const selfAttestedGate = structuredClone(receipt)
+  selfAttestedGate.strategy_cohort.gate_a2 = 'PASS'
+  assert.throws(
+    () => verifySelectionPreflightReceipt({
+      scan,
+      scanRaw,
+      receipt: selfAttestedGate,
+      strategyPolicyPins: strategyPolicyPins(),
+    }),
+    /strategy_cohort 不是由 immutable source\/evaluations 重算所得/,
   )
 })
 

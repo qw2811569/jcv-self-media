@@ -21,6 +21,7 @@ import {
   checkCanonicalEvaluationState,
   checkCanonicalIssuanceRegistrationState,
   discoverCanonicalIssuances,
+  discoverCanonicalStrategyCohorts,
   assertOperationalAsOf,
   projectEvaluationIndex,
   produceCanonicalOutcome,
@@ -28,6 +29,8 @@ import {
   resolveCanonicalOperationalAsOf,
   runAutomaticEvaluationLoop,
   selectionExperimentRegistrationDisposition,
+  strategyCohortRegistrationDisposition,
+  strategyCohortRegistrationDispositionFromAuthorities,
   taipeiToday,
 } from './lib/strategy-evaluation-loop.mjs'
 import {
@@ -42,7 +45,9 @@ import {
   addCalendarDays,
   buildSelectionPreflightReceipt,
   createFinMindEvaluator,
+  strategyGovernanceAuthoritySha256,
 } from './preflight-new-call.mjs'
+import { writeBiaotaiFinalizationMarker } from './run-slot.mjs'
 
 const H = (seed) => sha256Text(seed)
 const LOOP_CLI = join(import.meta.dirname, 'strategy-evaluation-loop.mjs')
@@ -620,6 +625,284 @@ async function makeModernFinalizationFixture(t, {
   }
 }
 
+async function makeA3CohortFixture(t, { removeCohort = false } = {}) {
+  const root = mkdtempSync(join(tmpdir(), 'strategy-a3-a2-cohort-'))
+  t.after(() => rmSync(root, { recursive: true, force: true }))
+  const podcastDir = join(root, 'podcast')
+  const episodeDir = join(podcastDir, 'ep52')
+  mkdirSync(episodeDir, { recursive: true })
+  mkdirSync(join(podcastDir, 'tools'), { recursive: true })
+  copyFileSync(
+    join(LIVE_PODCAST_DIR, 'tools', 'episode-types.json'),
+    join(podcastDir, 'tools', 'episode-types.json'),
+  )
+  const registry = {
+    schema_version: 1,
+    active_episode: 'ep52',
+    episodes: {
+      ep52: {
+        episode: 52,
+        air_date: '2026-08-28',
+        weekday: 'fri',
+        slot_type: 'fri',
+        previous_published_episode: 'ep51',
+        status: 'in_production',
+        exception: null,
+      },
+    },
+  }
+  const registryPath = join(podcastDir, 'episode-registry.json')
+  writeJson(registryPath, registry)
+  const registryRaw = readFileSync(registryPath, 'utf8')
+  const typesPath = join(podcastDir, 'tools', 'episode-types.json')
+  const typesRaw = readFileSync(typesPath, 'utf8')
+  const typeSnapshot = JSON.parse(typesRaw).types.fri
+  const episodeContractPayload = {
+    contract_version: 'episode-slot-contract-v1',
+    episode: 'ep52',
+    slot_type: 'fri',
+    registry_entry: registry.episodes.ep52,
+    type_snapshot: typeSnapshot,
+    source_hashes: {
+      episode_registry: H(registryRaw),
+      episode_types: H(typesRaw),
+    },
+  }
+  const episodeContract = {
+    ...episodeContractPayload,
+    snapshot_sha256: sha256Object(episodeContractPayload),
+  }
+  const firstPass = JSON.parse(readFileSync(
+    join(LIVE_PODCAST_DIR, 'ep50', 'selection-first-pass.json'),
+    'utf8',
+  ))
+  firstPass.metadata.episode = 52
+  firstPass.episode_contract = episodeContract
+  firstPass.owner_override_exclusion = {
+    episode: 'EP52',
+    owner_override_episode: 'EP48',
+    owner_override_counts_toward_validation: false,
+    excluded: false,
+  }
+  firstPass.selection_preflight.source_hashes.episode_contract =
+    episodeContract.snapshot_sha256
+  const firstPassPath = join(episodeDir, 'selection-first-pass.json')
+  const firstPassRaw = `${stableJson(firstPass)}\n`
+  writeFileSync(firstPassPath, firstPassRaw)
+
+  const dataDir = join(podcastDir, 'data')
+  const strategyDir = join(dataDir, 'strategy-evaluation')
+  mkdirSync(strategyDir, { recursive: true })
+  for (const rel of [
+    'data/biaotai-selection-policy-a3-sector-first-r1-2026-08-23.json',
+    'data/biaotai-selection-policy-a2-r1-2026-08-15.json',
+    'data/strategy-evaluation/q1-live-strategy-freeze.json',
+  ]) {
+    const target = join(podcastDir, rel)
+    mkdirSync(dirname(target), { recursive: true })
+    copyFileSync(join(LIVE_PODCAST_DIR, rel), target)
+  }
+  const freezeRel = 'data/strategy-evaluation/q1-live-strategy-freeze.json'
+  const freezeRaw = readFileSync(join(podcastDir, freezeRel), 'utf8')
+  const freeze = JSON.parse(freezeRaw)
+  const strategyPolicyPins = {
+    governance_freeze: {
+      path: freezeRel,
+      version: freeze.schema_version,
+      sha256: strategyGovernanceAuthoritySha256(freeze),
+    },
+    live_policy: freeze.live_policy,
+    shadow_policy: freeze.shadow_policy,
+  }
+  const sourceHashes = {}
+  const requestHashes = {}
+  const sourceEvidence = {
+    contract_version: 'selected-prefix-source-evidence-v1',
+    external_keys: [],
+    request_descriptors: {},
+    response_records: {},
+  }
+  const evaluator = createFinMindEvaluator({
+    token: 'fixture-token',
+    asOfDate: '2026-08-28',
+    endDateExclusive: '2026-08-29',
+    sourceHashes,
+    requestHashes,
+    sourceEvidence,
+    fetchImpl: async (url) => {
+      const stockId = new URL(url).searchParams.get('data_id')
+      return {
+        ok: true,
+        status: 200,
+        text: async () => JSON.stringify({
+          data: priceRows(stockId, stockId === '0050' ? 0.006 : 0.03, 40, '2026-08-28'),
+        }),
+      }
+    },
+  })
+  const receipt = await buildSelectionPreflightReceipt({
+    scan: firstPass,
+    scanRaw: firstPassRaw,
+    asOfDate: '2026-08-28',
+    endDateExclusive: '2026-08-29',
+    evaluateStock: evaluator,
+    sourceHashes,
+    requestHashes,
+    sourceEvidence,
+    firstPassSnapshotPath: 'selection-first-pass.json',
+    strategyPolicyPins,
+    generatedAt: '2026-08-29T00:00:00.000Z',
+  })
+  if (removeCohort) delete receipt.strategy_cohort
+  const receiptPath = join(episodeDir, 'selection-preflight.json')
+  const receiptSha = writeJson(receiptPath, receipt)
+  const scan = {
+    ...firstPass,
+    selection_preflight: receipt,
+    selection_experiment: null,
+  }
+  const scanPath = join(episodeDir, 'biaotai-scan.json')
+  const scanSha = writeJson(scanPath, scan)
+  const finalizationPath = join(episodeDir, 'selection-finalization.json')
+  if (removeCohort) {
+    writeJson(finalizationPath, {
+      contract_version: 'selected-prefix-finalization-v1',
+      episode: 'ep52',
+      week_start: '2026-08-24',
+      selection_week_end: '2026-08-28',
+      selection_slot_date: '2026-08-28',
+      market_as_of_date: '2026-08-28',
+      price_start: '2026-08-21',
+      scan_sha256: scanSha,
+      receipt_sha256: receiptSha,
+      first_pass_sha256: H(firstPassRaw),
+      completed_at: '2026-08-29T00:00:00.000Z',
+    })
+  } else {
+    writeBiaotaiFinalizationMarker({
+      podcastDir,
+      episodeArg: 'ep52',
+      weekStart: '2026-08-24',
+      selectionWeekEnd: '2026-08-28',
+      priceStart: '2026-08-21',
+    })
+  }
+  return { podcastDir, receiptPath, scanPath, finalizationPath }
+}
+
+async function appendA3CohortFixtureEpisode(podcastDir, { episode, registryRecord }) {
+  const episodeKey = `ep${episode}`
+  const episodeDir = join(podcastDir, episodeKey)
+  mkdirSync(episodeDir, { recursive: true })
+  const registryPath = join(podcastDir, 'episode-registry.json')
+  const registry = JSON.parse(readFileSync(registryPath, 'utf8'))
+  registry.active_episode = episodeKey
+  registry.episodes[episodeKey] = registryRecord
+  writeJson(registryPath, registry)
+  const registryRaw = readFileSync(registryPath, 'utf8')
+  const typesPath = join(podcastDir, 'tools', 'episode-types.json')
+  const typesRaw = readFileSync(typesPath, 'utf8')
+  const typeSnapshot = JSON.parse(typesRaw).types[registryRecord.slot_type]
+  const episodeContractPayload = {
+    contract_version: 'episode-slot-contract-v1',
+    episode: episodeKey,
+    slot_type: registryRecord.slot_type,
+    registry_entry: registryRecord,
+    type_snapshot: typeSnapshot,
+    source_hashes: {
+      episode_registry: H(registryRaw),
+      episode_types: H(typesRaw),
+    },
+  }
+  const episodeContract = {
+    ...episodeContractPayload,
+    snapshot_sha256: sha256Object(episodeContractPayload),
+  }
+  const firstPass = JSON.parse(readFileSync(
+    join(LIVE_PODCAST_DIR, 'ep50', 'selection-first-pass.json'),
+    'utf8',
+  ))
+  firstPass.metadata.episode = episode
+  firstPass.episode_contract = episodeContract
+  firstPass.owner_override_exclusion = {
+    episode: `EP${episode}`,
+    owner_override_episode: 'EP48',
+    owner_override_counts_toward_validation: false,
+    excluded: false,
+  }
+  firstPass.selection_preflight.source_hashes.episode_contract =
+    episodeContract.snapshot_sha256
+  const firstPassPath = join(episodeDir, 'selection-first-pass.json')
+  writeJson(firstPassPath, firstPass)
+  const firstPassRaw = readFileSync(firstPassPath, 'utf8')
+
+  const freezeRel = 'data/strategy-evaluation/q1-live-strategy-freeze.json'
+  const freeze = JSON.parse(readFileSync(join(podcastDir, freezeRel), 'utf8'))
+  const strategyPolicyPins = {
+    governance_freeze: {
+      path: freezeRel,
+      version: freeze.schema_version,
+      sha256: strategyGovernanceAuthoritySha256(freeze),
+    },
+    live_policy: freeze.live_policy,
+    shadow_policy: freeze.shadow_policy,
+  }
+  const sourceHashes = {}
+  const requestHashes = {}
+  const sourceEvidence = {
+    contract_version: 'selected-prefix-source-evidence-v1',
+    external_keys: [],
+    request_descriptors: {},
+    response_records: {},
+  }
+  const evaluator = createFinMindEvaluator({
+    token: 'fixture-token',
+    asOfDate: '2026-08-28',
+    endDateExclusive: '2026-08-29',
+    sourceHashes,
+    requestHashes,
+    sourceEvidence,
+    fetchImpl: async (url) => {
+      const stockId = new URL(url).searchParams.get('data_id')
+      return {
+        ok: true,
+        status: 200,
+        text: async () => JSON.stringify({
+          data: priceRows(stockId, stockId === '0050' ? 0.006 : 0.03, 40, '2026-08-28'),
+        }),
+      }
+    },
+  })
+  const receipt = await buildSelectionPreflightReceipt({
+    scan: firstPass,
+    scanRaw: firstPassRaw,
+    asOfDate: '2026-08-28',
+    endDateExclusive: '2026-08-29',
+    evaluateStock: evaluator,
+    sourceHashes,
+    requestHashes,
+    sourceEvidence,
+    firstPassSnapshotPath: 'selection-first-pass.json',
+    strategyPolicyPins,
+    generatedAt: '2026-08-29T00:00:00.000Z',
+  })
+  const receiptPath = join(episodeDir, 'selection-preflight.json')
+  writeJson(receiptPath, receipt)
+  const scanPath = join(episodeDir, 'biaotai-scan.json')
+  writeJson(scanPath, {
+    ...firstPass,
+    selection_preflight: receipt,
+    selection_experiment: null,
+  })
+  writeBiaotaiFinalizationMarker({
+    podcastDir,
+    episodeArg: episodeKey,
+    weekStart: '2026-08-24',
+    selectionWeekEnd: '2026-08-28',
+    priceStart: '2026-08-21',
+  })
+}
+
 function fakeOfficialFetcher(podcastDir) {
   return async (url) => {
     let payload
@@ -744,6 +1027,343 @@ test('registration derives experiment requirement from the applicable policy con
     slotType: 'wed',
     selectionPolicy: a2Policy,
   }).required, false)
+})
+
+test('A3/A2 cohort registration 只從 EP52 Friday 生效，EP50 不回填', () => {
+  const policy = { policy_version: 'a3-sector-first-r1-2026-08-23' }
+  assert.deepEqual(strategyCohortRegistrationDisposition({
+    episode: 'ep50', slotType: 'fri', selectionPolicy: policy,
+  }), {
+    required: false,
+    experiment_id: 'q1-a3-live-vs-a2-shadow',
+  })
+  assert.deepEqual(strategyCohortRegistrationDisposition({
+    episode: 'ep52', slotType: 'fri', selectionPolicy: policy,
+  }), {
+    required: true,
+    experiment_id: 'q1-a3-live-vs-a2-shadow',
+  })
+  assert.equal(strategyCohortRegistrationDisposition({
+    episode: 'ep52', slotType: 'wed', selectionPolicy: policy,
+  }).required, false)
+  assert.equal(strategyCohortRegistrationDisposition({
+    episode: 'ep52', slotType: 'fri',
+    selectionPolicy: { policy_version: 'a2-provisional-r1-2026-08-15' },
+  }).required, false)
+})
+
+test('A3/A2 cohort registration 只接受 canonical registry 與 frozen scan 一致的 slot', () => {
+  const selectionPolicy = { policy_version: 'a3-sector-first-r1-2026-08-23' }
+  assert.deepEqual(strategyCohortRegistrationDispositionFromAuthorities({
+    episode: 'ep52',
+    canonicalSlotType: 'fri',
+    frozenSlotType: 'fri',
+    selectionPolicy,
+  }), {
+    required: true,
+    experiment_id: 'q1-a3-live-vs-a2-shadow',
+  })
+  assert.throws(
+    () => strategyCohortRegistrationDispositionFromAuthorities({
+      episode: 'ep52',
+      canonicalSlotType: 'fri',
+      frozenSlotType: 'wed',
+      selectionPolicy,
+    }),
+    /frozen scan slot_type wed 與 canonical registry fri 不一致/,
+  )
+})
+
+test('EP52 wed scan 與 receipt 即使 coherent 重簽，仍不得凌駕 canonical Friday registry', async (t) => {
+  const fixture = await makeA3CohortFixture(t)
+  rmSync(fixture.finalizationPath)
+  const receipt = JSON.parse(readFileSync(fixture.receiptPath, 'utf8'))
+  const firstPass = JSON.parse(readFileSync(
+    join(fixture.podcastDir, 'ep52', 'selection-first-pass.json'),
+    'utf8',
+  ))
+  const registry = JSON.parse(readFileSync(
+    join(fixture.podcastDir, 'episode-registry.json'),
+    'utf8',
+  ))
+  const forgedRegistry = structuredClone(registry)
+  forgedRegistry.episodes.ep52 = {
+    ...forgedRegistry.episodes.ep52,
+    air_date: '2026-08-26',
+    weekday: 'wed',
+    slot_type: 'wed',
+  }
+  const episodeTypesRaw = readFileSync(
+    join(fixture.podcastDir, 'tools', 'episode-types.json'),
+    'utf8',
+  )
+  const forgedContractPayload = {
+    contract_version: 'episode-slot-contract-v1',
+    episode: 'ep52',
+    slot_type: 'wed',
+    registry_entry: forgedRegistry.episodes.ep52,
+    type_snapshot: JSON.parse(episodeTypesRaw).types.wed,
+    source_hashes: {
+      episode_registry: H(`${stableJson(forgedRegistry)}\n`),
+      episode_types: H(episodeTypesRaw),
+    },
+  }
+  firstPass.episode_contract = {
+    ...forgedContractPayload,
+    snapshot_sha256: sha256Object(forgedContractPayload),
+  }
+  firstPass.selection_preflight.source_hashes.episode_contract =
+    firstPass.episode_contract.snapshot_sha256
+  const firstPassPath = join(fixture.podcastDir, 'ep52', 'selection-first-pass.json')
+  writeJson(firstPassPath, firstPass)
+  const firstPassRaw = readFileSync(firstPassPath, 'utf8')
+  receipt.scan_sha256 = H(firstPassRaw)
+  receipt.source_hashes.first_pass_scan = receipt.scan_sha256
+  receipt.source_hashes.episode_contract = firstPass.episode_contract.snapshot_sha256
+  delete receipt.source_hashes.strategy_governance_freeze
+  delete receipt.source_hashes.strategy_shadow_policy
+  delete receipt.source_hashes.strategy_cohort_snapshot
+  delete receipt.strategy_cohort
+  const receiptSha = writeJson(fixture.receiptPath, receipt)
+  const scanSha = writeJson(fixture.scanPath, {
+    ...firstPass,
+    selection_preflight: receipt,
+    selection_experiment: null,
+  })
+  writeJson(fixture.finalizationPath, {
+    contract_version: 'selected-prefix-finalization-v1',
+    episode: 'ep52',
+    week_start: '2026-08-24',
+    selection_week_end: '2026-08-28',
+    selection_slot_date: '2026-08-28',
+    market_as_of_date: '2026-08-28',
+    price_start: '2026-08-21',
+    scan_sha256: scanSha,
+    receipt_sha256: receiptSha,
+    first_pass_sha256: H(firstPassRaw),
+    completed_at: '2026-08-29T00:00:00.000Z',
+  })
+
+  assert.throws(
+    () => discoverCanonicalStrategyCohorts(fixture.podcastDir),
+    /canonical episode contract stable fields drift between frozen and current/,
+  )
+})
+
+test('EP52 A3/A2 cohort 以獨立 append-only index 註冊，不改寫 legacy A2/A1 ledger', async (t) => {
+  const fixture = await makeA3CohortFixture(t)
+  const discovered = discoverCanonicalStrategyCohorts(fixture.podcastDir)
+  assert.equal(discovered.entries.length, 1)
+  assert.equal(discovered.entries[0].episode, 'ep52')
+  assert.deepEqual(Object.keys(discovered.entries[0].rosters).sort(), ['a2_shadow', 'a3_live'])
+  assert.deepEqual(discovered.entries[0].rosters.a3_live.actual_selected_stock_ids, [])
+  assert.deepEqual(discovered.entries[0].rosters.a2_shadow.actual_selected_stock_ids, ['6670'])
+  assert.equal(discovered.entries[0].paired_admissible, false)
+  assert.equal(discovered.entries[0].paired_inadmissible_reason, 'a3_no_position')
+  assert.equal(discovered.entries[0].settlement, null)
+  const registryPath = join(fixture.podcastDir, 'episode-registry.json')
+  const registry = JSON.parse(readFileSync(registryPath, 'utf8'))
+  registry.episodes.ep53 = {
+    episode: 53,
+    air_date: '2026-09-02',
+    weekday: 'wed',
+    slot_type: 'wed',
+    previous_published_episode: 'ep52',
+    status: 'in_production',
+    exception: null,
+  }
+  writeJson(registryPath, registry)
+  assert.equal(
+    stableJson(discoverCanonicalStrategyCohorts(fixture.podcastDir)),
+    stableJson(discovered),
+    '新增未 finalization episode 不得改寫既有 A3/A2 cohort authority',
+  )
+  const paths = canonicalEvaluationPaths(fixture.podcastDir)
+  registerCanonicalIssuances(fixture.podcastDir, {
+    asOfDate: '2026-08-28',
+    todayDate: '2026-08-30',
+  })
+  const cohortIndex = JSON.parse(readFileSync(paths.cohortIndex, 'utf8'))
+  assert.equal(cohortIndex.experiment_id, 'q1-a3-live-vs-a2-shadow')
+  assert.equal(cohortIndex.entries.length, 1)
+  assert.equal(cohortIndex.entries[0].paired_admissible, false)
+  assert.equal(cohortIndex.entries[0].paired_inadmissible_reason, 'a3_no_position')
+  assert.equal(cohortIndex.entries[0].settlement, null)
+  assert.equal(existsSync(paths.ledger), false, 'A3/A2 issuance 不得寫入 legacy A2/A1 ledger')
+  assert.equal(
+    JSON.parse(readFileSync(paths.index, 'utf8')).experiment_id,
+    'q1-a2-live-vs-a1-shadow',
+  )
+  assert.deepEqual(JSON.parse(readFileSync(paths.index, 'utf8')).entries, [])
+})
+
+test('兩個 A3/A2 finalization 不得共用 selection_week_end 覆蓋 append-only identity', async (t) => {
+  const fixture = await makeA3CohortFixture(t)
+  await appendA3CohortFixtureEpisode(fixture.podcastDir, {
+    episode: 54,
+    registryRecord: {
+      episode: 54,
+      air_date: '2026-09-12',
+      weekday: 'sat',
+      slot_type: 'fri',
+      previous_published_episode: 'ep53',
+      status: 'in_production',
+      exception: {
+        reason: 'duplicate-week fail-closed fixture',
+        original_slot: '2026-08-28',
+        replaces: '2026-08-28 Friday slot',
+        counts_as_episode: true,
+        next_normal_slot: '2026-09-16(Wed)',
+      },
+    },
+  })
+  assert.throws(
+    () => discoverCanonicalStrategyCohorts(fixture.podcastDir),
+    /strategy cohort selection_week_end 重複/,
+  )
+})
+
+test('EP52 successful finalization 缺 A3/A2 cohort 必須 fail closed', async (t) => {
+  const fixture = await makeA3CohortFixture(t, { removeCohort: true })
+  assert.throws(
+    () => discoverCanonicalStrategyCohorts(fixture.podcastDir),
+    /strategy cohort canonical policy pins|strategy_cohort/,
+  )
+})
+
+test('EP52 finalization marker 寫入前 replay source proof 並重驗 frozen policy bytes', async (t) => {
+  const proofFixture = await makeA3CohortFixture(t)
+  rmSync(proofFixture.finalizationPath)
+  const receipt = JSON.parse(readFileSync(proofFixture.receiptPath, 'utf8'))
+  const forgedProof = 'f'.repeat(64)
+  receipt.strategy_cohort.shared_source_proof_sha256 = forgedProof
+  receipt.strategy_cohort.rosters.a3_live.source_proof_sha256 = forgedProof
+  receipt.strategy_cohort.rosters.a2_shadow.source_proof_sha256 = forgedProof
+  writeJson(proofFixture.receiptPath, receipt)
+  const scan = JSON.parse(readFileSync(proofFixture.scanPath, 'utf8'))
+  scan.selection_preflight = receipt
+  writeJson(proofFixture.scanPath, scan)
+  assert.throws(
+    () => writeBiaotaiFinalizationMarker({
+      podcastDir: proofFixture.podcastDir,
+      episodeArg: 'ep52',
+      weekStart: '2026-08-24',
+      selectionWeekEnd: '2026-08-28',
+      priceStart: '2026-08-21',
+    }),
+    /strategy cohort first-pass replay FAIL/,
+  )
+  assert.equal(existsSync(proofFixture.finalizationPath), false)
+
+  const policyFixture = await makeA3CohortFixture(t)
+  rmSync(policyFixture.finalizationPath)
+  const shadowPolicyPath = join(
+    policyFixture.podcastDir,
+    'data/biaotai-selection-policy-a2-r1-2026-08-15.json',
+  )
+  writeFileSync(shadowPolicyPath, `${readFileSync(shadowPolicyPath, 'utf8').trimEnd()} \n`)
+  assert.throws(
+    () => writeBiaotaiFinalizationMarker({
+      podcastDir: policyFixture.podcastDir,
+      episodeArg: 'ep52',
+      weekStart: '2026-08-24',
+      selectionWeekEnd: '2026-08-28',
+      priceStart: '2026-08-21',
+    }),
+    /shadow_policy path\/version\/sha256 與 frozen bytes 不一致/,
+  )
+  assert.equal(existsSync(policyFixture.finalizationPath), false)
+
+  const slotFixture = await makeA3CohortFixture(t)
+  rmSync(slotFixture.finalizationPath)
+  const slotReceipt = JSON.parse(readFileSync(slotFixture.receiptPath, 'utf8'))
+  delete slotReceipt.strategy_cohort
+  writeJson(slotFixture.receiptPath, slotReceipt)
+  const slotScan = JSON.parse(readFileSync(slotFixture.scanPath, 'utf8'))
+  slotScan.episode_contract.slot_type = 'wed'
+  slotScan.selection_preflight = slotReceipt
+  writeJson(slotFixture.scanPath, slotScan)
+  assert.throws(
+    () => writeBiaotaiFinalizationMarker({
+      podcastDir: slotFixture.podcastDir,
+      episodeArg: 'ep52',
+      weekStart: '2026-08-24',
+      selectionWeekEnd: '2026-08-28',
+      priceStart: '2026-08-21',
+    }),
+    /scan slot_type 與 canonical episode contract 不一致/,
+  )
+  assert.equal(existsSync(slotFixture.finalizationPath), false)
+})
+
+test('A3/A2 cohort policy bytes 或已註冊 cache 漂移都 fail closed', async (t) => {
+  const fixture = await makeA3CohortFixture(t)
+  const paths = canonicalEvaluationPaths(fixture.podcastDir)
+  registerCanonicalIssuances(fixture.podcastDir, {
+    asOfDate: '2026-08-28',
+    todayDate: '2026-08-30',
+  })
+  const freezePath = join(
+    fixture.podcastDir,
+    'data/strategy-evaluation/q1-live-strategy-freeze.json',
+  )
+  const freeze = JSON.parse(readFileSync(freezePath, 'utf8'))
+  freeze.current_episode_state.status_reason = 'publication_contract_missing'
+  writeJson(freezePath, freeze)
+  assert.equal(discoverCanonicalStrategyCohorts(fixture.podcastDir).entries.length, 1)
+
+  const governanceDrift = structuredClone(freeze)
+  governanceDrift.minimum_frozen_friday_runs += 1
+  writeJson(freezePath, governanceDrift)
+  assert.throws(
+    () => discoverCanonicalStrategyCohorts(fixture.podcastDir),
+    /strategy cohort canonical policy pins|strategy governance freeze current authority/,
+  )
+  writeJson(freezePath, freeze)
+
+  const shadowPolicyPath = join(
+    fixture.podcastDir,
+    'data/biaotai-selection-policy-a2-r1-2026-08-15.json',
+  )
+  const shadowPolicyRaw = readFileSync(shadowPolicyPath, 'utf8')
+  writeFileSync(shadowPolicyPath, `${shadowPolicyRaw.trimEnd()} \n`)
+  assert.throws(
+    () => discoverCanonicalStrategyCohorts(fixture.podcastDir),
+    /current bytes 與 issuance pin 不一致/,
+  )
+  writeFileSync(shadowPolicyPath, shadowPolicyRaw)
+
+  const cache = JSON.parse(readFileSync(paths.cohortCache, 'utf8'))
+  cache.entries[0].paired_admissible = !cache.entries[0].paired_admissible
+  writeJson(paths.cohortCache, cache)
+  assert.throws(
+    () => registerCanonicalIssuances(fixture.podcastDir, {
+      asOfDate: '2026-08-28',
+      todayDate: '2026-08-30',
+    }),
+    /已註冊 A3\/A2 cohort drift/,
+  )
+})
+
+test('已註冊 A3/A2 cohort index 漂移不得被下一次 registration 靜默洗回', async (t) => {
+  const fixture = await makeA3CohortFixture(t)
+  const paths = canonicalEvaluationPaths(fixture.podcastDir)
+  registerCanonicalIssuances(fixture.podcastDir, {
+    asOfDate: '2026-08-28',
+    todayDate: '2026-08-30',
+  })
+  const index = JSON.parse(readFileSync(paths.cohortIndex, 'utf8'))
+  assert.equal(index.entries.length, 1)
+  index.entries[0].paired_admissible = !index.entries[0].paired_admissible
+  writeJson(paths.cohortIndex, index)
+
+  assert.throws(
+    () => registerCanonicalIssuances(fixture.podcastDir, {
+      asOfDate: '2026-08-28',
+      todayDate: '2026-08-30',
+    }),
+    /已註冊 A3\/A2 cohort index drift/,
+  )
 })
 
 test('registration owner override exclusion is exact and malformed authority fails closed', () => {
@@ -1038,7 +1658,14 @@ test('production entry post-discovery monotonic gate rolls registration bundle b
   })
   assert.equal(child.status, 1)
   assert.match(child.stderr, /canonical index as-of 2026-08-21.*禁止時間倒退/)
-  for (const path of [paths.index, paths.cache, paths.ledger, paths.report]) {
+  for (const path of [
+    paths.index,
+    paths.cache,
+    paths.cohortIndex,
+    paths.cohortCache,
+    paths.ledger,
+    paths.report,
+  ]) {
     assert.equal(existsSync(path), false, `${path} must remain absent`)
   }
   assert.deepEqual(readFileSync(fixture.finalizationPath), markerBefore)

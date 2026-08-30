@@ -13,10 +13,14 @@ import { isDeepStrictEqual } from 'node:util'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 
 import { auditA3Q1SectorConfirmation } from './lib/q1-sector-confirmation.mjs'
+import { validateFreezeConfig } from './lib/strategy-governance.mjs'
 
 export const CONTRACT_VERSION = 'selected-prefix-preflight-v1'
 export const SELECTION_EXPERIMENT_CONTRACT_VERSION = 'selected-prefix-union-preflight-v1'
 export const SELECTION_EXPERIMENT_ID = 'q1-a2-live-vs-a1-shadow'
+export const STRATEGY_COHORT_CONTRACT_VERSION = 'q1-strategy-cohort-preflight-v1'
+export const STRATEGY_COHORT_EXPERIMENT_ID = 'q1-a3-live-vs-a2-shadow'
+export const STRATEGY_COHORT_EFFECTIVE_EPISODE = 52
 export const SOURCE_EVIDENCE_CONTRACT_VERSION = 'selected-prefix-source-evidence-v1'
 export const EPISODE_CONTRACT_VERSION = 'episode-slot-contract-v1'
 export const MARKET_CALENDAR_CONTRACT_VERSION = 'dual-market-session-calendar-v1'
@@ -69,8 +73,146 @@ export function canonicalSha256(value) {
   return sha256(stableJson(value))
 }
 
+export function strategyGovernanceAuthorityProjection(freeze) {
+  validateFreezeConfig(freeze)
+  return {
+    schema_version: freeze.schema_version,
+    effective_episode: freeze.effective_episode,
+    effective_slot: freeze.effective_slot,
+    minimum_frozen_friday_runs: freeze.minimum_frozen_friday_runs,
+    live_policy: freeze.live_policy,
+    shadow_policy: freeze.shadow_policy,
+    promotion: freeze.promotion,
+  }
+}
+
+export function strategyGovernanceAuthoritySha256(freeze) {
+  return canonicalSha256(strategyGovernanceAuthorityProjection(freeze))
+}
+
+export function strategyPolicyPinsFromFreeze(
+  freeze,
+  freezePath = 'data/strategy-evaluation/q1-live-strategy-freeze.json',
+) {
+  return {
+    governance_freeze: {
+      path: freezePath,
+      version: freeze.schema_version,
+      sha256: strategyGovernanceAuthoritySha256(freeze),
+    },
+    live_policy: { ...freeze.live_policy },
+    shadow_policy: { ...freeze.shadow_policy },
+  }
+}
+
 function isA3SelectionPolicy(scan) {
   return scan?.selection_policy?.policy_version === A3_SELECTION_POLICY_VERSION
+}
+
+function strategyCohortRequired(scan) {
+  if (!isA3SelectionPolicy(scan)) return false
+  const episode = episodeNumber(scan?.metadata?.episode)
+  if (episode === null || episode < STRATEGY_COHORT_EFFECTIVE_EPISODE) return false
+  const episodeContract = validateEpisodeContractDeclaration(scan, { required: true })
+  return episodeContract.slot_type === 'fri'
+}
+
+export function strategyCohortPairingDisposition({
+  gateA3,
+  gateA2,
+  a3SelectedStockIds,
+  a2SelectedStockIds,
+  ownerOverrideExcluded,
+}) {
+  if (!['PASS', 'FAIL'].includes(gateA3) || !['PASS', 'FAIL'].includes(gateA2)) {
+    throw new ContractError('strategy cohort pairing gates 必須是 PASS 或 FAIL')
+  }
+  if (!Array.isArray(a3SelectedStockIds) || !Array.isArray(a2SelectedStockIds)) {
+    throw new ContractError('strategy cohort pairing selected rosters 必須是 arrays')
+  }
+  if (typeof ownerOverrideExcluded !== 'boolean') {
+    throw new ContractError('strategy cohort pairing owner override 必須是 boolean')
+  }
+  const pairedAdmissible = gateA3 === 'PASS'
+    && gateA2 === 'PASS'
+    && a3SelectedStockIds.length > 0
+    && a2SelectedStockIds.length > 0
+    && !ownerOverrideExcluded
+  return {
+    paired_admissible: pairedAdmissible,
+    paired_inadmissible_reason: pairedAdmissible
+      ? null
+      : ownerOverrideExcluded
+        ? 'owner_override_excluded'
+        : gateA3 !== 'PASS'
+          ? 'a3_prefix_incomplete'
+          : gateA2 !== 'PASS'
+            ? 'a2_prefix_incomplete'
+            : a3SelectedStockIds.length === 0
+              ? 'a3_no_position'
+              : 'a2_no_position',
+  }
+}
+
+function policyPin(pin, label) {
+  if (!pin || typeof pin !== 'object' || Array.isArray(pin)) {
+    throw new ContractError(`${label} 必須是 object`)
+  }
+  const keys = Object.keys(pin).sort()
+  if (!isDeepStrictEqual(keys, ['path', 'sha256', 'version'])) {
+    throw new ContractError(`${label} 必須 exact path/version/sha256`)
+  }
+  if (
+    typeof pin.path !== 'string'
+    || !pin.path
+    || pin.path.startsWith('/')
+    || pin.path.includes('\\')
+    || pin.path.split('/').includes('..')
+  ) throw new ContractError(`${label}.path 必須是無 traversal 的 repo-relative POSIX path`)
+  if (typeof pin.version !== 'string' || !pin.version) {
+    throw new ContractError(`${label}.version 必須是非空字串`)
+  }
+  if (!HEX64.test(pin.sha256 ?? '')) throw new ContractError(`${label}.sha256 不合法`)
+  return pin
+}
+
+function validateStrategyPolicyPins(scan, pins) {
+  if (!pins || typeof pins !== 'object' || Array.isArray(pins)) {
+    throw new ContractError('A3/A2 strategy cohort 缺 policy pins')
+  }
+  const keys = Object.keys(pins).sort()
+  if (!isDeepStrictEqual(keys, ['governance_freeze', 'live_policy', 'shadow_policy'])) {
+    throw new ContractError('strategy cohort policy pins 必須 exact governance/live/shadow')
+  }
+  const governance = policyPin(pins.governance_freeze, 'strategy cohort governance_freeze')
+  const live = policyPin(pins.live_policy, 'strategy cohort live_policy')
+  const shadow = policyPin(pins.shadow_policy, 'strategy cohort shadow_policy')
+  if (governance.version !== 'q1-strategy-governance-freeze/v1') {
+    throw new ContractError('strategy cohort governance freeze version 不符')
+  }
+  if (
+    live.version !== A3_SELECTION_POLICY_VERSION
+    || live.sha256 !== scan.selection_policy_hash
+    || live.version !== scan.selection_policy?.policy_version
+  ) throw new ContractError('strategy cohort A3 live policy pin 與 first-pass scan 不一致')
+  if (
+    shadow.version !== A2_SELECTION_POLICY_VERSION
+    || shadow.version !== scan.selection_policy?.q1_shadow?.policy_version
+  ) throw new ContractError('strategy cohort A2 shadow policy pin 與 A3 q1_shadow 不一致')
+  return { governance_freeze: governance, live_policy: live, shadow_policy: shadow }
+}
+
+function strategyShadowRanking(scan, liveRanking) {
+  const rows = scan.q1_a2_shadow_ranking
+  if (!Array.isArray(rows)) throw new ContractError('A3 prospective scan 缺 q1_a2_shadow_ranking')
+  const shadow = rows.map((row, index) => stockIdOf(row, 'q1_a2_shadow', index))
+  if (new Set(shadow).size !== shadow.length) {
+    throw new ContractError('A3 prospective q1_a2_shadow_ranking 有重複代號')
+  }
+  if (!liveRanking.every((stockId) => shadow.includes(stockId))) {
+    throw new ContractError('A3 live ranking 必須是 A2 stock-first shadow ranking 的子集')
+  }
+  return shadow
 }
 
 function usesLegacyEp46ExclusionProjection(scan) {
@@ -458,11 +600,11 @@ function expectedExperimentIssuanceContract(scan) {
   const episode = episodeNumber(scan?.metadata?.episode)
   if (episode === null) throw new ContractError('metadata.episode 不合法')
   if (parseIsoDate(selectionSlotDate, 'metadata.selection_slot_date').getUTCDay() !== 5) {
-    throw new ContractError('A1/A2 prospective selection_slot_date 必須是 calendar Friday')
+    throw new ContractError('prospective strategy issuance selection_slot_date 必須是 calendar Friday')
   }
   const episodeContract = validateEpisodeContractDeclaration(scan, { required: true })
   if (episodeContract.slot_type !== 'fri') {
-    throw new ContractError('A1/A2 experiment 只適用 canonical slot_type=fri')
+    throw new ContractError('prospective strategy issuance 只適用 canonical slot_type=fri')
   }
   const marketCalendar = validateMarketCalendarDeclaration(scan, { required: true })
   const validationExclusion = ownerOverrideExclusionSnapshot(scan)
@@ -508,6 +650,62 @@ function expectedSelectionExperimentSnapshot(
     },
     issuance_contract: issuanceContract,
   }))
+}
+
+function expectedStrategyCohortSnapshot({
+  scan,
+  scanRaw,
+  liveRanking,
+  shadowRanking,
+  policyPins,
+  issuanceContract,
+}) {
+  const { selectionSlotDate, marketAsOfDate } = selectionDates(scan)
+  const episodeContract = validateEpisodeContractDeclaration(scan, { required: true })
+  const marketCalendar = validateMarketCalendarDeclaration(scan, { required: true })
+  return sha256(stableJson({
+    contract_version: STRATEGY_COHORT_CONTRACT_VERSION,
+    experiment_id: STRATEGY_COHORT_EXPERIMENT_ID,
+    effective_episode: `ep${STRATEGY_COHORT_EFFECTIVE_EPISODE}`,
+    selection_slot_date: selectionSlotDate,
+    market_as_of_date: marketAsOfDate,
+    first_pass_scan_sha256: sha256(scanRaw),
+    episode_contract_snapshot_sha256: episodeContract.snapshot_sha256,
+    market_calendar_snapshot_sha256: marketCalendar.snapshot_sha256,
+    owner_override_exclusion: ownerOverrideExclusionSnapshot(scan),
+    policy_pins: policyPins,
+    rosters: {
+      a3_live: liveRanking,
+      a2_shadow: shadowRanking,
+    },
+    issuance_contract: issuanceContract,
+  }))
+}
+
+function strategyCohortDeclaration(scan, scanRaw, rankings, strategyPolicyPins) {
+  if (!strategyCohortRequired(scan)) return null
+  const policyPins = validateStrategyPolicyPins(scan, strategyPolicyPins)
+  const shadowRanking = strategyShadowRanking(scan, rankings.q1)
+  const issuanceContract = expectedExperimentIssuanceContract(scan)
+  const issuanceContractSha256 = sha256(stableJson(issuanceContract))
+  const cohortSnapshotSha256 = expectedStrategyCohortSnapshot({
+    scan,
+    scanRaw,
+    liveRanking: rankings.q1,
+    shadowRanking,
+    policyPins,
+    issuanceContract,
+  })
+  return {
+    policy_pins: policyPins,
+    roster_rankings: {
+      a3_live: rankings.q1,
+      a2_shadow: shadowRanking,
+    },
+    issuance_contract: issuanceContract,
+    issuance_contract_sha256: issuanceContractSha256,
+    cohort_snapshot_sha256: cohortSnapshotSha256,
+  }
 }
 
 function validateSelectionExperimentDeclaration(scan, rankings) {
@@ -762,10 +960,17 @@ export async function buildSelectionPreflightReceipt({
   requestHashes = {},
   sourceEvidence,
   firstPassSnapshotPath = null,
+  strategyPolicyPins = null,
   generatedAt = new Date().toISOString(),
 }) {
   const rankings = validateScanContract(scan)
   const experimentDeclaration = validateSelectionExperimentDeclaration(scan, rankings)
+  const cohortDeclaration = strategyCohortDeclaration(
+    scan,
+    scanRaw,
+    rankings,
+    strategyPolicyPins,
+  )
   const needsImmutableFirstPass = Boolean(experimentDeclaration) || isA3SelectionPolicy(scan)
   if (needsImmutableFirstPass && (
     typeof firstPassSnapshotPath !== 'string' ||
@@ -792,6 +997,16 @@ export async function buildSelectionPreflightReceipt({
     throw new ContractError('source_hashes.first_pass_scan 與實際 scan bytes 不一致')
   }
   sourceHashes.first_pass_scan = firstPassScanHash
+  if (cohortDeclaration) {
+    sourceHashes.strategy_governance_freeze =
+      cohortDeclaration.policy_pins.governance_freeze.sha256
+    sourceHashes.strategy_shadow_policy =
+      cohortDeclaration.policy_pins.shadow_policy.sha256
+    sourceHashes.strategy_cohort_snapshot =
+      cohortDeclaration.cohort_snapshot_sha256
+    sourceHashes.strategy_cohort_issuance_contract =
+      cohortDeclaration.issuance_contract_sha256
+  }
   requestHashes.runner = sha256(stableJson({
     contract_version: CONTRACT_VERSION,
     selection_slot_date: selectionSlotDate,
@@ -805,6 +1020,12 @@ export async function buildSelectionPreflightReceipt({
       experimentDeclaration?.experiment_snapshot_sha256 ?? null,
     selection_experiment_roster_rankings:
       experimentDeclaration?.roster_rankings ?? null,
+    ...(cohortDeclaration ? {
+      strategy_cohort_snapshot_sha256:
+        cohortDeclaration.cohort_snapshot_sha256,
+      strategy_cohort_roster_rankings:
+        cohortDeclaration.roster_rankings,
+    } : {}),
     episode_contract_snapshot_sha256:
       scan.episode_contract?.snapshot_sha256 ?? null,
     market_calendar_snapshot_sha256:
@@ -890,6 +1111,62 @@ export async function buildSelectionPreflightReceipt({
     }
   }
 
+  let strategyCohort = null
+  if (cohortDeclaration) {
+    const a3Resolution = quadrants.q1
+    const a2Resolution = await resolveSelectedPrefix(
+      cohortDeclaration.roster_rankings.a2_shadow,
+      cachedEvaluator,
+      CAPACITY,
+    )
+    const unionRankedStockIds = [...new Set([
+      ...cohortDeclaration.roster_rankings.a3_live,
+      ...cohortDeclaration.roster_rankings.a2_shadow,
+    ])]
+    const unionResolvedStockIds = [...new Set([
+      ...a3Resolution.resolved_prefix.map((row) => row.stock_id),
+      ...a2Resolution.resolved_prefix.map((row) => row.stock_id),
+    ])]
+    const gateA3 = a3Resolution.gate
+    const gateA2 = a2Resolution.gate
+    const excluded = ownerOverrideExcludedFromValidation(scan)
+    const pairingDisposition = strategyCohortPairingDisposition({
+      gateA3,
+      gateA2,
+      a3SelectedStockIds: a3Resolution.selected_stock_ids,
+      a2SelectedStockIds: a2Resolution.selected_stock_ids,
+      ownerOverrideExcluded: excluded,
+    })
+    strategyCohort = {
+      contract_version: STRATEGY_COHORT_CONTRACT_VERSION,
+      experiment_id: STRATEGY_COHORT_EXPERIMENT_ID,
+      effective_episode: `ep${STRATEGY_COHORT_EFFECTIVE_EPISODE}`,
+      phase: 'FROZEN',
+      prospective_pairing_intent: true,
+      policy_pins: cohortDeclaration.policy_pins,
+      cohort_snapshot_sha256: cohortDeclaration.cohort_snapshot_sha256,
+      issuance_contract: cohortDeclaration.issuance_contract,
+      issuance_contract_sha256: cohortDeclaration.issuance_contract_sha256,
+      gate_a3: gateA3,
+      gate_a2: gateA2,
+      ...pairingDisposition,
+      union_ranked_stock_ids: unionRankedStockIds,
+      union_resolved_stock_ids: unionResolvedStockIds,
+      rosters: {
+        a3_live: {
+          ranked_stock_ids: cohortDeclaration.roster_rankings.a3_live,
+          actual_selected_stock_ids: a3Resolution.selected_stock_ids,
+          resolution: a3Resolution,
+        },
+        a2_shadow: {
+          ranked_stock_ids: cohortDeclaration.roster_rankings.a2_shadow,
+          actual_selected_stock_ids: a2Resolution.selected_stock_ids,
+          resolution: a2Resolution,
+        },
+      },
+    }
+  }
+
   const capturedSourceEvidence = sourceEvidence ?? evaluateStock.sourceEvidence ?? null
   if (needsImmutableFirstPass && !capturedSourceEvidence) {
     throw new ContractError('A2 prospective／A3 receipt 缺 immutable raw source_evidence')
@@ -918,6 +1195,22 @@ export async function buildSelectionPreflightReceipt({
     selectionExperiment.rosters.a2_live.source_proof_sha256 = sharedSourceProof
     selectionExperiment.rosters.a1_shadow.source_proof_sha256 = sharedSourceProof
   }
+  if (strategyCohort) {
+    const sharedSourceProof = sha256(stableJson({
+      scan_sha256: firstPassScanHash,
+      selection_slot_date: selectionSlotDate,
+      market_as_of_date: marketAsOfDate,
+      end_date_exclusive: endDateExclusive,
+      union_resolved_stock_ids: strategyCohort.union_resolved_stock_ids,
+      source_hashes: Object.fromEntries(Object.entries(sourceHashes).sort()),
+      request_hashes: Object.fromEntries(Object.entries(requestHashes).sort()),
+      source_evidence: capturedSourceEvidence,
+      evaluations,
+    }))
+    strategyCohort.shared_source_proof_sha256 = sharedSourceProof
+    strategyCohort.rosters.a3_live.source_proof_sha256 = sharedSourceProof
+    strategyCohort.rosters.a2_shadow.source_proof_sha256 = sharedSourceProof
+  }
   const failedQuadrants = QUADRANTS.filter((quadrant) => quadrants[quadrant].gate === 'FAIL')
   const validationExclusion = ownerOverrideExclusionSnapshot(scan)
   const receipt = {
@@ -942,8 +1235,11 @@ export async function buildSelectionPreflightReceipt({
       ? { ep46_excluded_from_validation: validationExclusion.excluded }
       : {}),
     ...(selectionExperiment ? { selection_experiment: selectionExperiment } : {}),
+    ...(strategyCohort ? { strategy_cohort: strategyCohort } : {}),
   }
-  if (needsImmutableFirstPass) verifySelectionPreflightReceipt({ scan, scanRaw, receipt })
+  if (needsImmutableFirstPass) {
+    verifySelectionPreflightReceipt({ scan, scanRaw, receipt, strategyPolicyPins })
+  }
   return receipt
 }
 
@@ -953,7 +1249,12 @@ function contractEqual(actual, expected, label) {
   }
 }
 
-export function verifySelectionPreflightReceipt({ scan, scanRaw, receipt }) {
+export function verifySelectionPreflightReceipt({
+  scan,
+  scanRaw,
+  receipt,
+  strategyPolicyPins = null,
+}) {
   const rankings = validateScanContract(scan)
   let rawScan
   try {
@@ -1011,6 +1312,34 @@ export function verifySelectionPreflightReceipt({ scan, scanRaw, receipt }) {
     ...expectedExternalSourceHashes,
   }
   const experimentDeclaration = validateSelectionExperimentDeclaration(scan, rankings)
+  const canonicalStrategyPins = strategyCohortRequired(scan)
+    ? validateStrategyPolicyPins(scan, strategyPolicyPins)
+    : null
+  if (canonicalStrategyPins) {
+    contractEqual(
+      receipt.strategy_cohort?.policy_pins,
+      canonicalStrategyPins,
+      'strategy cohort canonical policy pins',
+    )
+  }
+  const cohortDeclaration = strategyCohortDeclaration(
+    scan,
+    scanRaw,
+    rankings,
+    canonicalStrategyPins,
+  )
+  if (cohortDeclaration) {
+    Object.assign(expectedSourceHashes, {
+      strategy_governance_freeze:
+        cohortDeclaration.policy_pins.governance_freeze.sha256,
+      strategy_shadow_policy:
+        cohortDeclaration.policy_pins.shadow_policy.sha256,
+      strategy_cohort_snapshot:
+        cohortDeclaration.cohort_snapshot_sha256,
+      strategy_cohort_issuance_contract:
+        cohortDeclaration.issuance_contract_sha256,
+    })
+  }
   const expectedRunnerHash = canonicalSha256({
     contract_version: CONTRACT_VERSION,
     selection_slot_date: selectionSlotDate,
@@ -1024,6 +1353,12 @@ export function verifySelectionPreflightReceipt({ scan, scanRaw, receipt }) {
       experimentDeclaration?.experiment_snapshot_sha256 ?? null,
     selection_experiment_roster_rankings:
       experimentDeclaration?.roster_rankings ?? null,
+    ...(cohortDeclaration ? {
+      strategy_cohort_snapshot_sha256:
+        cohortDeclaration.cohort_snapshot_sha256,
+      strategy_cohort_roster_rankings:
+        cohortDeclaration.roster_rankings,
+    } : {}),
     episode_contract_snapshot_sha256:
       scan.episode_contract?.snapshot_sha256 ?? null,
     market_calendar_snapshot_sha256:
@@ -1067,11 +1402,19 @@ export function verifySelectionPreflightReceipt({ scan, scanRaw, receipt }) {
       recomputedEvaluations,
     )
   }
+  let a2ShadowResolution = null
+  if (cohortDeclaration) {
+    a2ShadowResolution = resolvePrefixFromEvaluationMap(
+      cohortDeclaration.roster_rankings.a2_shadow,
+      recomputedEvaluations,
+    )
+  }
   const neededStockIds = [...new Set([
     ...QUADRANTS.flatMap((quadrant) => (
       quadrants[quadrant].resolved_prefix.map((row) => row.stock_id)
     )),
     ...(a1Resolution?.resolved_prefix ?? []).map((row) => row.stock_id),
+    ...(a2ShadowResolution?.resolved_prefix ?? []).map((row) => row.stock_id),
   ])].sort()
   if (!isDeepStrictEqual([...stockIdsFromEvidence].sort(), neededStockIds)) {
     throw new ContractError('source_evidence/evaluations 不是 exact selected-prefix union keyset')
@@ -1163,6 +1506,71 @@ export function verifySelectionPreflightReceipt({ scan, scanRaw, receipt }) {
     contractEqual(receipt.selection_experiment, expectedExperiment, 'selection_experiment')
   } else if (receipt.selection_experiment) {
     throw new ContractError('非 experiment issuance 不得夾帶 selection_experiment')
+  }
+  if (cohortDeclaration) {
+    const a3Resolution = quadrants.q1
+    const unionRankedStockIds = [...new Set([
+      ...cohortDeclaration.roster_rankings.a3_live,
+      ...cohortDeclaration.roster_rankings.a2_shadow,
+    ])]
+    const unionResolvedStockIds = [...new Set([
+      ...a3Resolution.resolved_prefix.map((row) => row.stock_id),
+      ...a2ShadowResolution.resolved_prefix.map((row) => row.stock_id),
+    ])]
+    const gateA3 = a3Resolution.gate
+    const gateA2 = a2ShadowResolution.gate
+    const pairingDisposition = strategyCohortPairingDisposition({
+      gateA3,
+      gateA2,
+      a3SelectedStockIds: a3Resolution.selected_stock_ids,
+      a2SelectedStockIds: a2ShadowResolution.selected_stock_ids,
+      ownerOverrideExcluded: validationExclusion.excluded,
+    })
+    const proof = canonicalSha256({
+      scan_sha256: scanHash,
+      selection_slot_date: selectionSlotDate,
+      market_as_of_date: marketAsOfDate,
+      end_date_exclusive: endDateExclusive,
+      union_resolved_stock_ids: unionResolvedStockIds,
+      source_hashes: receipt.source_hashes,
+      request_hashes: receipt.request_hashes,
+      source_evidence: sourceEvidence,
+      evaluations: exactEvaluations,
+    })
+    const expectedCohort = {
+      contract_version: STRATEGY_COHORT_CONTRACT_VERSION,
+      experiment_id: STRATEGY_COHORT_EXPERIMENT_ID,
+      effective_episode: `ep${STRATEGY_COHORT_EFFECTIVE_EPISODE}`,
+      phase: 'FROZEN',
+      prospective_pairing_intent: true,
+      policy_pins: cohortDeclaration.policy_pins,
+      cohort_snapshot_sha256: cohortDeclaration.cohort_snapshot_sha256,
+      issuance_contract: cohortDeclaration.issuance_contract,
+      issuance_contract_sha256: cohortDeclaration.issuance_contract_sha256,
+      gate_a3: gateA3,
+      gate_a2: gateA2,
+      ...pairingDisposition,
+      union_ranked_stock_ids: unionRankedStockIds,
+      union_resolved_stock_ids: unionResolvedStockIds,
+      rosters: {
+        a3_live: {
+          ranked_stock_ids: cohortDeclaration.roster_rankings.a3_live,
+          actual_selected_stock_ids: a3Resolution.selected_stock_ids,
+          resolution: a3Resolution,
+          source_proof_sha256: proof,
+        },
+        a2_shadow: {
+          ranked_stock_ids: cohortDeclaration.roster_rankings.a2_shadow,
+          actual_selected_stock_ids: a2ShadowResolution.selected_stock_ids,
+          resolution: a2ShadowResolution,
+          source_proof_sha256: proof,
+        },
+      },
+      shared_source_proof_sha256: proof,
+    }
+    contractEqual(receipt.strategy_cohort, expectedCohort, 'strategy_cohort')
+  } else if (receipt.strategy_cohort) {
+    throw new ContractError(`strategy_cohort 只能從 ep${STRATEGY_COHORT_EFFECTIVE_EPISODE} A3 Friday 發行`)
   }
   return true
 }
@@ -1438,6 +1846,42 @@ async function loadFinMindToken() {
   throw new ContractError('找不到 FINMIND token；環境變數與 .env.local 都沒有')
 }
 
+async function loadStrategyPolicyPins(scan, scanPath) {
+  if (!strategyCohortRequired(scan)) return null
+  const podcastDir = dirname(dirname(resolve(scanPath)))
+  const freezeRel = 'data/strategy-evaluation/q1-live-strategy-freeze.json'
+  const freezePath = resolve(podcastDir, freezeRel)
+  let freezeRaw
+  let freeze
+  try {
+    freezeRaw = await readFile(freezePath, 'utf8')
+    freeze = JSON.parse(freezeRaw)
+  } catch (error) {
+    throw new ContractError(`strategy cohort governance freeze 無法讀取：${error.message}`)
+  }
+  if (
+    freeze?.schema_version !== 'q1-strategy-governance-freeze/v1'
+    || freeze?.live_policy?.version !== A3_SELECTION_POLICY_VERSION
+    || freeze?.shadow_policy?.version !== A2_SELECTION_POLICY_VERSION
+  ) throw new ContractError('strategy cohort governance freeze 未宣告 A3 live/A2 shadow')
+  const pins = strategyPolicyPinsFromFreeze(freeze, freezeRel)
+  for (const key of ['live_policy', 'shadow_policy']) {
+    const pin = policyPin(pins[key], `strategy cohort ${key}`)
+    const policyPath = resolve(podcastDir, pin.path)
+    const policyRaw = await readFile(policyPath, 'utf8').catch((error) => {
+      throw new ContractError(`strategy cohort ${key} 無法讀取：${error.message}`)
+    })
+    let policy
+    try { policy = JSON.parse(policyRaw) } catch (error) {
+      throw new ContractError(`strategy cohort ${key} 不是合法 JSON：${error.message}`)
+    }
+    if (sha256(policyRaw) !== pin.sha256 || policy.policy_version !== pin.version) {
+      throw new ContractError(`strategy cohort ${key} bytes/version 與 governance freeze 不一致`)
+    }
+  }
+  return validateStrategyPolicyPins(scan, pins)
+}
+
 function pathIsContained(root, candidate) {
   const rel = relative(root, candidate)
   return rel === '' || (!isAbsolute(rel) && rel !== '..' && !rel.startsWith(`..${sep}`))
@@ -1518,7 +1962,15 @@ export async function runCli(argv = process.argv.slice(2)) {
   }
   if (args.verifyReceiptPath) {
     const receipt = JSON.parse(await readFile(args.verifyReceiptPath, 'utf8'))
-    verifySelectionPreflightReceipt({ scan, scanRaw, receipt })
+    const strategyPolicyPins = await loadStrategyPolicyPins(scan, args.scanPath)
+    if (strategyPolicyPins) {
+      contractEqual(
+        receipt.strategy_cohort?.policy_pins,
+        strategyPolicyPins,
+        'strategy cohort canonical policy pins',
+      )
+    }
+    verifySelectionPreflightReceipt({ scan, scanRaw, receipt, strategyPolicyPins })
     console.log(`PASS ${CONTRACT_VERSION} verified → ${args.verifyReceiptPath}`)
     return 0
   }
@@ -1578,6 +2030,7 @@ export async function runCli(argv = process.argv.slice(2)) {
     requestHashes,
     sourceEvidence,
     firstPassSnapshotPath: basename(firstPassSnapshotPath),
+    strategyPolicyPins: await loadStrategyPolicyPins(scan, args.scanPath),
   })
   if (receipt.gate === 'PASS') {
     await freezeFirstPassSnapshot(firstPassSnapshotPath, scanRaw, episodeRoot)

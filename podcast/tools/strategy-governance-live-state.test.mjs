@@ -39,7 +39,7 @@ function actualPolicy(pin) {
   }
 }
 
-test('EP50 live strategy state is frozen and honestly blocked by missing issuance sources', () => {
+test('EP50 source-ready shadow state 必須等於實況，且不得事後補成 A3/A2 cohort', () => {
   const freeze = readJson(freezePath)
   validateFreezeConfig(freeze)
   validatePolicyPins(freeze, {
@@ -71,19 +71,28 @@ test('EP50 live strategy state is frozen and honestly blocked by missing issuanc
     requiredSources,
     sourceExists,
   })
-  assert.deepEqual(
-    actualState,
-    freeze.current_episode_state,
-    'EP50 source state 漂移：正式 issuance 出現後必須重新驗證，不能沿用 blocked 或假裝 formal',
-  )
-
-  assert.equal(actualState.status, 'blocked_by_source')
-  assert.equal(actualState.gate_outcome, 'BLOCKED_BY_SOURCE')
-  assert.equal(actualState.status_reason, 'issuance_not_finalized')
+  assert.deepEqual(actualState, freeze.current_episode_state)
+  assert.equal(actualState.status, 'source_ready')
+  assert.equal(actualState.gate_outcome, 'SHADOW_ONLY')
+  assert.equal(actualState.status_reason, 'publication_not_verified')
   assert.equal(actualState.publication_eligibility, 'shadow_only')
   assert.equal(actualState.formal_scoring_eligible, false)
   assert.equal(actualState.paired_strategy_evaluable, false)
-  assert.equal(actualState.q1_kpi_status, 'not_computable')
+  assert.equal(actualState.q1_kpi_status, 'shadow_only')
+
+  const ep50Receipt = readJson(path.join(podcastDir, requiredSources.selection_preflight))
+  assert.equal(ep50Receipt.selection_experiment ?? null, null)
+  assert.equal(ep50Receipt.strategy_cohort ?? null, null)
+  const a3A2Index = readJson(path.join(
+    podcastDir,
+    'data/strategy-evaluation/a3-a2-issuance-index.json',
+  ))
+  assert.equal(a3A2Index.experiment_id, 'q1-a3-live-vs-a2-shadow')
+  assert.equal(
+    a3A2Index.entries.some((entry) => entry.selection_week_end === registryEntry.air_date),
+    false,
+    'EP50 不得事後回填進 EP52+ A3/A2 prospective cohort',
+  )
 
   const issuanceKeys = [
     'biaotai_scan',

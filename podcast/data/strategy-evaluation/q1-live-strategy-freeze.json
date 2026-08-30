@@ -22,9 +22,9 @@
     "episode": "ep50",
     "selection_slot_date": "2026-08-28",
     "selection_slot_label": "2026-08-28(Fri)",
-    "status": "blocked_by_source",
-    "gate_outcome": "BLOCKED_BY_SOURCE",
-    "status_reason": "issuance_not_finalized",
+    "status": "source_ready",
+    "gate_outcome": "SHADOW_ONLY",
+    "status_reason": "publication_not_verified",
     "required_sources": {
       "biaotai_scan": "ep50/biaotai-scan.json",
       "selection_first_pass": "ep50/selection-first-pass.json",
@@ -33,17 +33,10 @@
       "published_calls": "ep50/published-calls.json",
       "forecast_contracts": "ep50/forecast-contracts.json"
     },
-    "blocked_by_source": [
-      "ep50/biaotai-scan.json",
-      "ep50/selection-first-pass.json",
-      "ep50/selection-preflight.json",
-      "ep50/selection-finalization.json",
-      "ep50/published-calls.json",
-      "ep50/forecast-contracts.json"
-    ],
+    "blocked_by_source": [],
     "publication_eligibility": "shadow_only",
     "formal_scoring_eligible": false,
     "paired_strategy_evaluable": false,
-    "q1_kpi_status": "not_computable"
+    "q1_kpi_status": "shadow_only"
   }
 }

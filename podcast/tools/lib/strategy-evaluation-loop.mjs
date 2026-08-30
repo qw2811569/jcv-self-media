@@ -41,6 +41,11 @@ import { fetchOfficial } from './market-fetch.mjs'
 import { loadEpisodeContract } from './episode-contract.mjs'
 import {
   canonicalSha256,
+  STRATEGY_COHORT_CONTRACT_VERSION,
+  STRATEGY_COHORT_EFFECTIVE_EPISODE,
+  STRATEGY_COHORT_EXPERIMENT_ID,
+  strategyGovernanceAuthoritySha256,
+  strategyPolicyPinsFromFreeze,
   verifySelectionPreflightReceipt,
 } from '../preflight-new-call.mjs'
 
@@ -64,6 +69,10 @@ export class EvaluationRetryPendingError extends EvaluationContractError {}
 const HEX64 = /^[0-9a-f]{64}$/
 const EPISODE = /^ep([1-9]\d*)$/
 const A2_SELECTION_POLICY_VERSION = 'a2-provisional-r1-2026-08-15'
+const A3_SELECTION_POLICY_VERSION = 'a3-sector-first-r1-2026-08-23'
+const STRATEGY_GOVERNANCE_FREEZE_PATH = 'data/strategy-evaluation/q1-live-strategy-freeze.json'
+export const STRATEGY_COHORT_CACHE_VERSION = 'strategy-prospective-cohort-cache-v1'
+export const STRATEGY_COHORT_INDEX_VERSION = 'strategy-prospective-cohort-index-v1'
 const LEGACY_EP46_SELECTION_WEEK_END = '2026-08-14'
 const LEGACY_EP46_RECEIPT_SHA256 = 'b53f05c7bafa736af2cd4d78c35164d80e7b992b4bb729bf93273295ce0611aa'
 const LEGACY_EP46_OWNER_DECISION_SHA256 = '2c876948dc89389f6b639f6358690b367e80da39a99166b30adec2f98fb70c01'
@@ -89,6 +98,12 @@ function assertExactKeys(value, expected, label) {
     const missing = wanted.filter((key) => !actual.includes(key))
     fail(`${label} 必須 closed schema：extras=${extras.join(',') || 'none'} missing=${missing.join(',') || 'none'}`)
   }
+}
+
+function loadCanonicalStrategyPolicyPins(podcastDir) {
+  const freezePath = resolve(podcastDir, STRATEGY_GOVERNANCE_FREEZE_PATH)
+  const freeze = readJson(freezePath, 'strategy governance freeze')
+  return strategyPolicyPinsFromFreeze(freeze, STRATEGY_GOVERNANCE_FREEZE_PATH)
 }
 
 function readJson(path, label) {
@@ -145,8 +160,66 @@ export function selectionExperimentRegistrationDisposition({
   }
 }
 
+export function strategyCohortRegistrationDisposition({
+  episode,
+  slotType,
+  selectionPolicy,
+}) {
+  const match = String(episode ?? '').match(/^(?:ep)?([1-9]\d*)$/i)
+  if (!match) fail('strategy cohort registration 缺合法 episode')
+  const episodeNumber = Number(match[1])
+  return {
+    required: selectionPolicy?.policy_version === A3_SELECTION_POLICY_VERSION
+      && episodeNumber >= STRATEGY_COHORT_EFFECTIVE_EPISODE
+      && slotType === 'fri',
+    experiment_id: STRATEGY_COHORT_EXPERIMENT_ID,
+  }
+}
+
+export function strategyCohortRegistrationDispositionFromAuthorities({
+  episode,
+  canonicalSlotType,
+  frozenSlotType,
+  selectionPolicy,
+}) {
+  if (typeof canonicalSlotType !== 'string') {
+    fail('A3/A2 cohort registration 缺 canonical slot_type authority')
+  }
+  const disposition = strategyCohortRegistrationDisposition({
+    episode,
+    slotType: canonicalSlotType,
+    selectionPolicy,
+  })
+  if (!disposition.required) return disposition
+  if (typeof frozenSlotType !== 'string') {
+    fail('A3/A2 cohort registration 缺 frozen slot_type authority')
+  }
+  if (frozenSlotType !== canonicalSlotType) {
+    fail(
+      `A3/A2 cohort frozen scan slot_type ${frozenSlotType} `
+      + `與 canonical registry ${canonicalSlotType} 不一致`,
+    )
+  }
+  return disposition
+}
+
 function refFrom(cachePath, path) {
   return { path: relative(dirname(cachePath), path), sha256: shaFile(path) }
+}
+
+function finalizedCohortRegistryProjectionRef(cachePath, registryPath, registry, entries) {
+  const episodes = Object.fromEntries(entries.map((entry) => [
+    entry.episode,
+    registry.episodes[entry.episode],
+  ]))
+  return {
+    path: relative(dirname(cachePath), registryPath),
+    sha256: sha256Object({
+      contract_version: 'finalized-cohort-registry-projection-v1',
+      schema_version: registry.schema_version,
+      episodes,
+    }),
+  }
 }
 
 function isLegacyEp46OwnerExclusion(entry) {
@@ -422,7 +495,19 @@ function assertFinalization({
       fail(`${episodeKey} immutable first-pass 未精確綁定 frozen episode contract bytes`)
     }
     try {
-      verifySelectionPreflightReceipt({ scan: firstPass, scanRaw: firstPassRaw, receipt })
+      const cohortDisposition = strategyCohortRegistrationDisposition({
+        episode: episodeKey,
+        slotType: contract.slotType,
+        selectionPolicy: firstPass.selection_policy,
+      })
+      verifySelectionPreflightReceipt({
+        scan: firstPass,
+        scanRaw: firstPassRaw,
+        receipt,
+        strategyPolicyPins: cohortDisposition.required
+          ? loadCanonicalStrategyPolicyPins(dirname(episodeDir))
+          : null,
+      })
     } catch (error) {
       fail(`${episodeKey} immutable first-pass/raw replay FAIL：${error.message}`)
     }
@@ -522,6 +607,8 @@ export function canonicalEvaluationPaths(podcastDir) {
     root,
     cache: resolve(root, 'issuance-cache.json'),
     index: resolve(root, 'issuance-index.json'),
+    cohortCache: resolve(root, 'a3-a2-issuance-cache.json'),
+    cohortIndex: resolve(root, 'a3-a2-issuance-index.json'),
     ledger: resolve(root, 'strategy-evaluation-ledger.jsonl'),
     report: resolve(root, 'strategy-evaluation-report.json'),
     outcomes: resolve(root, 'outcomes'),
@@ -634,6 +721,206 @@ export function discoverCanonicalIssuances(podcastDir) {
       generated_at: null,
     },
     entries,
+  }
+}
+
+function validateStrategyCohortAuthority({ podcastDir, scan, receipt }) {
+  const cohort = receipt.strategy_cohort
+  if (!cohort || typeof cohort !== 'object' || Array.isArray(cohort)) {
+    fail(`ep${scan?.metadata?.episode ?? '?'} A3 prospective finalization 缺 strategy_cohort`)
+  }
+  if (
+    cohort.contract_version !== STRATEGY_COHORT_CONTRACT_VERSION
+    || cohort.experiment_id !== STRATEGY_COHORT_EXPERIMENT_ID
+    || cohort.effective_episode !== `ep${STRATEGY_COHORT_EFFECTIVE_EPISODE}`
+    || cohort.phase !== 'FROZEN'
+    || cohort.prospective_pairing_intent !== true
+  ) fail('A3/A2 strategy cohort contract/id/effective episode 不符')
+  const pins = cohort.policy_pins
+  assertExactKeys(pins, ['governance_freeze', 'live_policy', 'shadow_policy'], 'strategy cohort policy pins')
+  const validatePinnedFile = (pin, label, { governanceProjection = false } = {}) => {
+    assertExactKeys(pin, ['path', 'version', 'sha256'], label)
+    if (
+      typeof pin.path !== 'string'
+      || pin.path.startsWith('/')
+      || pin.path.includes('\\')
+      || pin.path.split('/').includes('..')
+      || !HEX64.test(pin.sha256 ?? '')
+    ) fail(`${label} path/sha256 不合法`)
+    const root = resolve(podcastDir)
+    const file = resolve(root, pin.path)
+    assertRealFileContained(root, file, label)
+    const raw = readFileSync(file, 'utf8')
+    const value = readJson(file, label)
+    const actualSha256 = governanceProjection
+      ? strategyGovernanceAuthoritySha256(value)
+      : sha256Text(raw)
+    if (actualSha256 !== pin.sha256) {
+      fail(`${label} ${governanceProjection ? 'current authority' : 'current bytes'} 與 issuance pin 不一致`)
+    }
+    return { raw, value }
+  }
+  const governance = validatePinnedFile(
+    pins.governance_freeze,
+    'strategy governance freeze',
+    { governanceProjection: true },
+  )
+  const live = validatePinnedFile(pins.live_policy, 'strategy A3 live policy')
+  const shadow = validatePinnedFile(pins.shadow_policy, 'strategy A2 shadow policy')
+  if (
+    governance.value.schema_version !== pins.governance_freeze.version
+    || stableJson(governance.value.live_policy) !== stableJson(pins.live_policy)
+    || stableJson(governance.value.shadow_policy) !== stableJson(pins.shadow_policy)
+  ) fail('strategy cohort pins 與 q1-live-strategy-freeze 宣告不一致')
+  if (
+    live.value.policy_version !== pins.live_policy.version
+    || shadow.value.policy_version !== pins.shadow_policy.version
+    || scan.selection_policy_hash !== pins.live_policy.sha256
+    || scan.selection_policy?.policy_version !== pins.live_policy.version
+    || scan.selection_policy?.q1_shadow?.policy_version !== pins.shadow_policy.version
+  ) fail('strategy cohort A3/A2 policy identity 與 scan/frozen bytes 不一致')
+  if (
+    receipt.source_hashes?.strategy_governance_freeze !== pins.governance_freeze.sha256
+    || receipt.source_hashes?.strategy_shadow_policy !== pins.shadow_policy.sha256
+    || receipt.source_hashes?.strategy_cohort_snapshot !== cohort.cohort_snapshot_sha256
+    || receipt.source_hashes?.strategy_cohort_issuance_contract
+      !== cohort.issuance_contract_sha256
+  ) fail('strategy cohort source hashes 未綁定 governance/policies/cohort')
+  return cohort
+}
+
+export function discoverCanonicalStrategyCohorts(podcastDir) {
+  const paths = canonicalEvaluationPaths(podcastDir)
+  const registryPath = resolve(podcastDir, 'episode-registry.json')
+  const registry = readJson(registryPath, 'episode registry')
+  if (registry.schema_version !== 1 || !registry.episodes || typeof registry.episodes !== 'object') {
+    fail('episode registry schema 不合法')
+  }
+  const entries = []
+  for (const [episodeKey, record] of Object.entries(registry.episodes)) {
+    const match = episodeKey.match(EPISODE)
+    if (!match || record.slot_type !== 'fri') continue
+    const episodeDir = resolve(podcastDir, episodeKey)
+    const finalizationPath = resolve(episodeDir, 'selection-finalization.json')
+    if (!existsSync(finalizationPath)) continue
+    const scanPath = resolve(episodeDir, 'biaotai-scan.json')
+    const receiptPath = resolve(episodeDir, 'selection-preflight.json')
+    if (!existsSync(scanPath) || !existsSync(receiptPath)) {
+      fail(`${episodeKey} canonical finalization 已存在但 scan/receipt 不完整`)
+    }
+    let contract
+    try {
+      contract = loadEpisodeContract({ podcastDir, episodeArg: episodeKey })
+    } catch (error) {
+      fail(`${episodeKey} canonical episode contract 無法驗證：${error.message}`)
+    }
+    const finalized = assertFinalization({
+      episodeKey,
+      contract,
+      episodeDir,
+      scanPath,
+      receiptPath,
+      finalizationPath,
+    })
+    const disposition = strategyCohortRegistrationDispositionFromAuthorities({
+      episode: episodeKey,
+      canonicalSlotType: contract.slotType,
+      frozenSlotType: finalized.scan.episode_contract?.slot_type,
+      selectionPolicy: finalized.scan.selection_policy,
+    })
+    if (!disposition.required) {
+      if (finalized.receipt.strategy_cohort) {
+        fail(`${episodeKey} 非 EP52+ A3 Friday 不得夾帶 strategy_cohort`)
+      }
+      continue
+    }
+    const cohort = validateStrategyCohortAuthority({
+      podcastDir,
+      scan: finalized.scan,
+      receipt: finalized.receipt,
+    })
+    entries.push({
+      episode: episodeKey,
+      selection_week_end: finalized.marker.selection_week_end,
+      selection_week_end_label: weekdayLabel(finalized.marker.selection_week_end),
+      evaluation_window: cohort.issuance_contract.evaluation_window,
+      finalization: refFrom(paths.cohortCache, finalizationPath),
+      scan: refFrom(paths.cohortCache, scanPath),
+      receipt: refFrom(paths.cohortCache, receiptPath),
+      first_pass: refFrom(paths.cohortCache, finalized.firstPassPath),
+      cohort_snapshot_sha256: cohort.cohort_snapshot_sha256,
+      issuance_contract_sha256: cohort.issuance_contract_sha256,
+      policy_pins: cohort.policy_pins,
+      paired_admissible: cohort.paired_admissible,
+      paired_inadmissible_reason: cohort.paired_inadmissible_reason,
+      settlement: null,
+      rosters: Object.fromEntries(['a3_live', 'a2_shadow'].map((arm) => [arm, {
+        ranked_stock_ids: cohort.rosters[arm].ranked_stock_ids,
+        actual_selected_stock_ids: cohort.rosters[arm].actual_selected_stock_ids,
+        roster_sha256: sha256Object(cohort.rosters[arm].actual_selected_stock_ids),
+      }])),
+    })
+  }
+  entries.sort((left, right) => left.selection_week_end.localeCompare(right.selection_week_end))
+  if (new Set(entries.map((entry) => entry.selection_week_end)).size !== entries.length) {
+    fail('A3/A2 strategy cohort selection_week_end 重複；不得覆蓋 append-only identity')
+  }
+  return {
+    contract_version: STRATEGY_COHORT_CACHE_VERSION,
+    experiment_id: STRATEGY_COHORT_EXPERIMENT_ID,
+    effective_episode: `ep${STRATEGY_COHORT_EFFECTIVE_EPISODE}`,
+    discovery: {
+      contract_version: DISCOVERY_VERSION,
+      episode_registry_projection: finalizedCohortRegistryProjectionRef(
+        paths.cohortCache,
+        registryPath,
+        registry,
+        entries,
+      ),
+      generated_at: null,
+    },
+    entries,
+  }
+}
+
+export function projectStrategyCohortIndex(cache) {
+  if (
+    cache?.contract_version !== STRATEGY_COHORT_CACHE_VERSION
+    || cache.experiment_id !== STRATEGY_COHORT_EXPERIMENT_ID
+    || cache.effective_episode !== `ep${STRATEGY_COHORT_EFFECTIVE_EPISODE}`
+    || !Array.isArray(cache.entries)
+  ) fail('A3/A2 strategy cohort cache contract 不合法')
+  return {
+    contract_version: STRATEGY_COHORT_INDEX_VERSION,
+    experiment_id: STRATEGY_COHORT_EXPERIMENT_ID,
+    effective_episode: cache.effective_episode,
+    entries: cache.entries.map((entry) => ({
+      selection_week_end: entry.selection_week_end,
+      selection_week_end_label: entry.selection_week_end_label,
+      canonical_authority_sha256: sha256Object({
+        episode: entry.episode,
+        selection_week_end: entry.selection_week_end,
+        finalization: entry.finalization,
+        scan: entry.scan,
+        receipt: entry.receipt,
+        first_pass: entry.first_pass,
+        cohort_snapshot_sha256: entry.cohort_snapshot_sha256,
+        issuance_contract_sha256: entry.issuance_contract_sha256,
+        policy_pins: entry.policy_pins,
+        paired_admissible: entry.paired_admissible,
+        paired_inadmissible_reason: entry.paired_inadmissible_reason,
+        settlement: entry.settlement,
+        rosters: entry.rosters,
+      }),
+      receipt: entry.receipt,
+      cohort_snapshot_sha256: entry.cohort_snapshot_sha256,
+      issuance_contract_sha256: entry.issuance_contract_sha256,
+      policy_pins: entry.policy_pins,
+      paired_admissible: entry.paired_admissible,
+      paired_inadmissible_reason: entry.paired_inadmissible_reason,
+      settlement: entry.settlement,
+      rosters: entry.rosters,
+    })),
   }
 }
 
@@ -852,26 +1139,82 @@ function assertRegisteredIssuancesAppendOnly(paths, discovered) {
   return materialized
 }
 
-function writeDiscoveryBundle(paths, discovered, options = {}) {
+function assertRegisteredStrategyCohortsAppendOnly(paths, discovered) {
+  let registered = null
+  if (existsSync(paths.cohortCache)) {
+    registered = readJson(paths.cohortCache, 'existing A3/A2 cohort cache')
+    if (
+      registered.contract_version !== STRATEGY_COHORT_CACHE_VERSION
+      || registered.experiment_id !== STRATEGY_COHORT_EXPERIMENT_ID
+      || !Array.isArray(registered.entries)
+    ) fail('existing A3/A2 cohort cache contract 不合法')
+    const discoveredByWeek = new Map(
+      discovered.entries.map((entry) => [entry.selection_week_end, entry]),
+    )
+    for (const existing of registered.entries) {
+      const next = discoveredByWeek.get(existing.selection_week_end)
+      if (!next) fail(`已註冊 A3/A2 cohort 不得消失：${existing.selection_week_end}`)
+      if (stableJson(existing) !== stableJson(next)) {
+        fail(`已註冊 A3/A2 cohort drift；append-once 拒絕重簽：${existing.selection_week_end}`)
+      }
+    }
+  }
+  if (existsSync(paths.cohortIndex)) {
+    const current = readJson(paths.cohortIndex, 'existing A3/A2 cohort index')
+    const projected = projectStrategyCohortIndex(discovered)
+    const projectedByWeek = new Map(
+      projected.entries.map((entry) => [entry.selection_week_end, entry]),
+    )
+    for (const existing of current.entries ?? []) {
+      const next = projectedByWeek.get(existing.selection_week_end)
+      if (!next || stableJson(existing) !== stableJson(next)) {
+        fail(`已註冊 A3/A2 cohort index drift：${existing.selection_week_end}`)
+      }
+    }
+  }
+  return discovered
+}
+
+function writeCombinedDiscoveryBundle(paths, discovered, cohorts, options = {}) {
   const cacheBefore = existsSync(paths.cache) ? readFileSync(paths.cache, 'utf8') : null
   const indexBefore = existsSync(paths.index) ? readFileSync(paths.index, 'utf8') : null
+  const cohortCacheBefore = existsSync(paths.cohortCache)
+    ? readFileSync(paths.cohortCache, 'utf8')
+    : null
+  const cohortIndexBefore = existsSync(paths.cohortIndex)
+    ? readFileSync(paths.cohortIndex, 'utf8')
+    : null
   const materialized = assertRegisteredIssuancesAppendOnly(paths, discovered)
+  const materializedCohorts = assertRegisteredStrategyCohortsAppendOnly(paths, cohorts)
   return transactionalCasBundle([
     { path: paths.index, value: projectEvaluationIndex(materialized), expectedRaw: indexBefore },
     { path: paths.cache, value: materialized, expectedRaw: cacheBefore },
+    {
+      path: paths.cohortIndex,
+      value: projectStrategyCohortIndex(materializedCohorts),
+      expectedRaw: cohortIndexBefore,
+    },
+    { path: paths.cohortCache, value: materializedCohorts, expectedRaw: cohortCacheBefore },
   ], options)
 }
 
 function writeDiscoveryBundleWithAsOf({
   paths,
   discovered,
+  cohorts,
   asOfDate,
   todayDate,
   bundleOptions = {},
 }) {
   const indexBefore = existsSync(paths.index) ? readFileSync(paths.index, 'utf8') : null
   const cacheBefore = existsSync(paths.cache) ? readFileSync(paths.cache, 'utf8') : null
-  writeDiscoveryBundle(paths, discovered, bundleOptions)
+  const cohortIndexBefore = existsSync(paths.cohortIndex)
+    ? readFileSync(paths.cohortIndex, 'utf8')
+    : null
+  const cohortCacheBefore = existsSync(paths.cohortCache)
+    ? readFileSync(paths.cohortCache, 'utf8')
+    : null
+  writeCombinedDiscoveryBundle(paths, discovered, cohorts, bundleOptions)
   try {
     // This second gate intentionally reads the newly registered index/cache.
     // A marker-only crash recovery therefore cannot bypass a newer selection.
@@ -879,7 +1222,12 @@ function writeDiscoveryBundleWithAsOf({
     return discovered
   } catch (error) {
     let rollbackError = null
-    for (const [path, raw] of [[paths.cache, cacheBefore], [paths.index, indexBefore]]) {
+    for (const [path, raw] of [
+      [paths.cohortCache, cohortCacheBefore],
+      [paths.cohortIndex, cohortIndexBefore],
+      [paths.cache, cacheBefore],
+      [paths.index, indexBefore],
+    ]) {
       try {
         restoreRawSnapshot(path, raw)
       } catch (cause) {
@@ -898,12 +1246,18 @@ export function registerCanonicalIssuances(podcastDir, options = {}) {
   return withLoopLock(paths, () => {
     const { asOfDate, todayDate = taipeiToday(), ...bundleOptions } = options
     const discovered = discoverCanonicalIssuances(podcastDir)
+    const cohorts = discoverCanonicalStrategyCohorts(podcastDir)
     const operationalAsOfDate = asOfDate ?? resolveCanonicalOperationalAsOf(
       paths,
-      discovered.entries,
+      [...discovered.entries, ...cohorts.entries],
     )
     return writeDiscoveryBundleWithAsOf({
-      paths, discovered, asOfDate: operationalAsOfDate, todayDate, bundleOptions,
+      paths,
+      discovered,
+      cohorts,
+      asOfDate: operationalAsOfDate,
+      todayDate,
+      bundleOptions,
     })
   })
 }
@@ -1315,8 +1669,8 @@ async function produceAllDue({ podcastDir, paths, cache, asOfDate, fetcher }) {
   return pending
 }
 
-function writeDiscoveryCaches(paths, discovered) {
-  writeDiscoveryBundle(paths, discovered)
+function writeDiscoveryCaches(paths, discovered, cohorts) {
+  writeCombinedDiscoveryBundle(paths, discovered, cohorts)
 }
 
 function appendMissingRows(paths, asOfDate) {
@@ -1341,10 +1695,26 @@ export function checkCanonicalIssuanceRegistrationState(podcastDir, asOfDate) {
   const expectedIndexRaw = `${stableJson(projectEvaluationIndex(cache))}\n`
   if (readFileSync(paths.index, 'utf8') !== expectedIndexRaw) fail('issuance index cache 與 independent discovery projection 不一致')
   const verified = verifyLedgerAgainstAuthority({ indexPath: paths.index, ledgerPath: paths.ledger, asOfDate })
+  const discoveredCohorts = discoverCanonicalStrategyCohorts(podcastDir)
+  if (!existsSync(paths.cohortCache) || !existsSync(paths.cohortIndex)) {
+    fail('A3/A2 prospective cohort cache/index 缺失')
+  }
+  const cohortCacheRaw = readFileSync(paths.cohortCache, 'utf8')
+  const cohortIndexRaw = readFileSync(paths.cohortIndex, 'utf8')
+  if (cohortCacheRaw !== `${stableJson(discoveredCohorts)}\n`) {
+    fail('A3/A2 cohort cache 與 independent finalization discovery 不一致')
+  }
+  if (cohortIndexRaw !== `${stableJson(projectStrategyCohortIndex(discoveredCohorts))}\n`) {
+    fail('A3/A2 cohort index 與 independent discovery projection 不一致')
+  }
   if (readFileSync(paths.cache, 'utf8') !== cacheRaw) fail('checker 執行期間 issuance cache snapshot 漂移')
   const after = discoverCanonicalIssuances(podcastDir)
   if (stableJson(cacheForDiscoveryComparison(after)) !== stableJson(cacheForDiscoveryComparison(cache))) {
     fail('checker 執行期間 canonical finalizations snapshot 漂移')
+  }
+  const cohortsAfter = discoverCanonicalStrategyCohorts(podcastDir)
+  if (stableJson(cohortsAfter) !== stableJson(discoveredCohorts)) {
+    fail('checker 執行期間 A3/A2 cohort finalizations snapshot 漂移')
   }
   return {
     paths,
@@ -1352,6 +1722,7 @@ export function checkCanonicalIssuanceRegistrationState(podcastDir, asOfDate) {
     rows: verified.ledger.rows,
     ledgerRaw: verified.ledger.raw,
     expectedIndexRaw,
+    cohorts: discoveredCohorts,
   }
 }
 
@@ -1406,6 +1777,20 @@ function canonicalOperationalAnchors(paths, discoveredEntries = []) {
       anchors.push({ source: 'issuance-cache', date: entry.selection_week_end })
     }
   }
+  if (existsSync(paths.cohortIndex)) {
+    const index = readJson(paths.cohortIndex, 'A3/A2 cohort index')
+    for (const entry of index.entries ?? []) {
+      assertIsoDate(entry.selection_week_end, 'A3/A2 cohort index selection_week_end')
+      anchors.push({ source: 'a3-a2-cohort-index', date: entry.selection_week_end })
+    }
+  }
+  if (existsSync(paths.cohortCache)) {
+    const cache = readJson(paths.cohortCache, 'A3/A2 cohort cache')
+    for (const entry of cache.entries ?? []) {
+      assertIsoDate(entry.selection_week_end, 'A3/A2 cohort cache selection_week_end')
+      anchors.push({ source: 'a3-a2-cohort-cache', date: entry.selection_week_end })
+    }
+  }
   if (existsSync(paths.failures)) {
     for (const name of readdirSync(paths.failures).sort()) {
       if (!/^\d{4}-\d{2}-\d{2}-ep[1-9]\d*-attempt-[1-3]\.json$/.test(name)) continue
@@ -1456,25 +1841,35 @@ export async function runAutomaticEvaluationLoop({
   const paths = canonicalEvaluationPaths(podcastDir)
   assertOperationalAsOf(paths, asOfDate, todayDate)
   const initial = discoverCanonicalIssuances(podcastDir)
+  const initialCohorts = discoverCanonicalStrategyCohorts(podcastDir)
   if (dryRun) {
     const due = initial.entries.filter((entry) => {
       if (!entry.evaluation_window) return entry.selection_week_end <= asOfDate
       return entry.evaluation_window.end <= asOfDate
     })
-    return { status: 'DRY_RUN', discovered: initial.entries.length, due: due.map((entry) => entry.selection_week_end), writes: 0 }
+    return {
+      status: 'DRY_RUN',
+      discovered: initial.entries.length,
+      prospective_cohorts: initialCohorts.entries.length,
+      due: due.map((entry) => entry.selection_week_end),
+      writes: 0,
+    }
   }
   return withLoopLockAsync(paths, async () => {
     assertOperationalAsOf(paths, asOfDate, todayDate)
     const lockedInitial = discoverCanonicalIssuances(podcastDir)
+    const lockedCohorts = discoverCanonicalStrategyCohorts(podcastDir)
     writeDiscoveryBundleWithAsOf({
       paths,
       discovered: lockedInitial,
+      cohorts: lockedCohorts,
       asOfDate,
       todayDate,
     })
     const pending = await produceAllDue({ podcastDir, paths, cache: lockedInitial, asOfDate, fetcher })
     const refreshed = discoverCanonicalIssuances(podcastDir)
-    writeDiscoveryCaches(paths, refreshed)
+    const refreshedCohorts = discoverCanonicalStrategyCohorts(podcastDir)
+    writeDiscoveryCaches(paths, refreshed, refreshedCohorts)
     if (pending.length) throw new EvaluationRetryPendingError(`official coverage retry pending: ${stableJson(pending)}`)
     const ledger = appendMissingRows(paths, asOfDate)
     const indexRaw = readFileSync(paths.index, 'utf8')
@@ -1494,6 +1889,7 @@ export async function runAutomaticEvaluationLoop({
       discovered: refreshed.entries.length,
       settled: checked.rows.length,
       informative: checked.report.n_informative,
+      prospective_cohorts: refreshedCohorts.entries.length,
     }
   })
 }
