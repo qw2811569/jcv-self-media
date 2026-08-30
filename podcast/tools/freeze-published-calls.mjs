@@ -18,6 +18,11 @@ import { validatePublicIssuance } from './lib/biaotai-public-issuance.mjs'
 import { validateHybridQuadrantSelection } from './lib/hybrid-quadrant-selection.mjs'
 import { extractForecastRoleStockCodes } from './lib/forecast-role-stock-codes.mjs'
 import {
+  installCardFontResourceTracker,
+  readCardFontIntegrity,
+  validateCardFontIntegrity,
+} from './lib/card-font-integrity.mjs'
+import {
   installForecastRoleAsyncTracker,
   readForecastRoleRenderedText,
   waitForForecastRoleReady,
@@ -284,20 +289,71 @@ async function renderedForecastRoleText(sourcePath) {
     throw new Error(`找不到可用瀏覽器（${launchErrors.join('；')}）`)
   }
 
+  let context = null
+  let page = null
+  let fontResourceTracker = null
+  let disposeAsyncTracker = null
   try {
     // Card HTML may build visible copy in an inline script. Keep JavaScript on
     // so the freeze sees what readers see, but block outbound HTTP(S) requests:
     // a local snapshot audit must not depend on or contact the network.
-    const context = await browser.newContext({ serviceWorkers: 'block' })
-    const page = await context.newPage()
-    await installForecastRoleAsyncTracker(page)
+    context = await browser.newContext({ serviceWorkers: 'block' })
+    page = await context.newPage()
+    fontResourceTracker = await installCardFontResourceTracker(page)
+    disposeAsyncTracker = await installForecastRoleAsyncTracker(page)
     await page.route(/^https?:\/\//u, (route) => route.abort())
     // Load the real file instead of setContent so relative stylesheets affect
     // innerText layout exactly as they do for the rendered card.
     await page.goto(pathToFileURL(sourcePath).href, { waitUntil: 'domcontentloaded' })
     await waitForForecastRoleReady(page)
+    const fontIntegrity = await readCardFontIntegrity(page, fontResourceTracker)
+    const dynamicFontErrors = validateCardFontIntegrity(fontIntegrity, {
+      declarations: fontIntegrity.hashes.declarations,
+      localFonts: fontIntegrity.hashes.localFonts,
+    }, {
+      requireRemoteResources: false,
+      requirePlatformFonts: false,
+    }).filter((error) => error.startsWith('動態 FontFace API 不允許'))
+    if (dynamicFontErrors.length) throw new Error(dynamicFontErrors.join('；'))
+
+    const qaConfigPath = path.join(epDir, 'card-qa.config.json')
+    let fontPolicy = null
+    if (fs.existsSync(qaConfigPath)) {
+      let qaConfig
+      try {
+        qaConfig = JSON.parse(fs.readFileSync(qaConfigPath, 'utf8'))
+      } catch (error) {
+        throw new Error(`card-qa.config.json 無法解析：${error.message}`)
+      }
+      fontPolicy = qaConfig.scopes?.friday_carousel?.font_integrity
+    }
+    if (episodeNumber >= 50) {
+      if (!fs.existsSync(qaConfigPath)) throw new Error('EP50+ 缺 card-qa.config.json')
+      if (!fontPolicy || typeof fontPolicy !== 'object' || Array.isArray(fontPolicy)) {
+        throw new Error('EP50+ 缺 scopes.friday_carousel.font_integrity object')
+      }
+      const hashKeys = ['declarations', 'localFonts', 'platformFonts', 'remoteResources']
+      const invalidKeys = hashKeys.filter((key) => !/^[a-f0-9]{64}$/u.test(String(fontPolicy[key] ?? '')))
+      if (invalidKeys.length || !Array.isArray(fontPolicy.systemFontFiles)) {
+        throw new Error(`EP50+ font_integrity 不完整或格式錯誤：${[
+          ...invalidKeys,
+          ...(!Array.isArray(fontPolicy.systemFontFiles) ? ['systemFontFiles'] : []),
+        ].join(',')}`)
+      }
+    }
+    if (fontPolicy) {
+      const fontErrors = validateCardFontIntegrity(fontIntegrity, fontPolicy, {
+        requireRemoteResources: false,
+        requirePlatformFonts: false,
+      })
+      if (fontErrors.length) throw new Error(fontErrors.join('；'))
+    }
     return await readForecastRoleRenderedText(page)
   } finally {
+    fontResourceTracker?.dispose?.()
+    disposeAsyncTracker?.()
+    if (page) await page.close().catch(() => {})
+    if (context) await context.close().catch(() => {})
     await browser.close()
   }
 }

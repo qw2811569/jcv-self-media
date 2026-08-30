@@ -2,7 +2,7 @@
   "episode": "EP50",
   "issued_at": "2026-08-28",
   "card_source": "ep50/下週族群風向/EP50-下週族群風向.html",
-  "card_html_sha256": "4c5e105ae88a98b72f8e3ae5a2de9191b2e8bf2b5525a69134b3c11809577318",
+  "card_html_sha256": "b7f550735c2dec8c7b05d1085652762ebb3fe47dbbdeb0dbdf74368cbd34fa2b",
   "forecast_role_policy": "quadrants-v2",
   "scoring_basis": "計分只算卡④點名的正式預測；證據頁只補理由，卡③只回顧已發生的籌碼，都不會多算一檔。",
   "benchmark": "profile-specific：①研究主線採週一開盤→週五收盤絕對總報酬；②③④依各自 contract profile",
@@ -18,23 +18,23 @@
   "assets": [
     {
       "file": "EP50-下週族群風向-01-封面.png",
-      "sha256": "321bb258c271b1389913906e2290352517a2bb5be1f6c7f89f0483dea7ec6c32",
-      "bytes": 246233
+      "sha256": "09ce0113f2e61d1a68ebdbab40d0710d8dee803e588bd7a9e84cb924a5fc9ab6",
+      "bytes": 238485
     },
     {
       "file": "EP50-下週族群風向-02-上週開獎.png",
-      "sha256": "af169b87b9991c3391de3506039399bcbfe09292f738d99aa861f54beeee569a",
-      "bytes": 455567
+      "sha256": "31da39623d10b997a68058a9ccf2866b116b97a7e804867413bb4efd8ba53bf7",
+      "bytes": 380120
     },
     {
       "file": "EP50-下週族群風向-03-籌碼矩陣.png",
-      "sha256": "fd3fb3e442e96d07bbb459928591b2c0fd3230f43558f95c36aa2e064bc2b490",
-      "bytes": 310567
+      "sha256": "2f134f89028801df8b6dcb3b475b8abfcc7dd70d19c7d6e0c5534d749898a999",
+      "bytes": 299352
     },
     {
       "file": "EP50-下週族群風向-04-排行.png",
-      "sha256": "f4b8cd6d726dd9421a23633b95ec15ed63aef6b90b44375449c769cf349d81f6",
-      "bytes": 551672
+      "sha256": "cb1b6cd5b5b05d322a1f5ad2408c81838f882ef0ae866c8d87c44a93b9011538",
+      "bytes": 286564
     }
   ],
   "calls": [
@@ -44,9 +44,9 @@
       "name": "旺矽",
       "card_role": "quadrants",
       "quadrant": 1,
-      "slot": "值得埋伏 · 最多兩檔",
+      "slot": "值得埋伏",
       "price_at_issue": "−8.0%",
-      "signal": "半年營益年增約六成 · 9/1 公司窗口 風險：投信週賣 1,649 張、近兩日賣 1,324 張；外資近兩日買 496 張",
+      "signal": "",
       "source_status": "埋伏",
       "source_status_code": "research_mainline_ambush",
       "evaluation_basis": "research_mainline_settlement: Monday open → Friday close absolute total return band",
@@ -76,7 +76,7 @@
       "quadrant": 2,
       "slot": "已發動 · 追高別上",
       "price_at_issue": "+25.9%",
-      "signal": "外資 +8,694 張 、投信 +3,335 張",
+      "signal": "",
       "source_status": "新訊號",
       "source_status_code": "new_signal",
       "evaluation_basis": "quadrants-v2 profile-specific benchmark/return band",
@@ -106,7 +106,7 @@
       "quadrant": 2,
       "slot": "已發動 · 追高別上",
       "price_at_issue": "+40.6%",
-      "signal": "外資 +2,663 張 、投信 +1,442 張",
+      "signal": "",
       "source_status": "新訊號",
       "source_status_code": "new_signal",
       "evaluation_basis": "quadrants-v2 profile-specific benchmark/return band",
@@ -136,7 +136,7 @@
       "quadrant": 3,
       "slot": "雙賣，流出要避",
       "price_at_issue": "+3.6%",
-      "signal": "外資 −224 張 、投信 −307 張",
+      "signal": "",
       "source_status": "流出要避",
       "source_status_code": "flow_out_avoid",
       "evaluation_basis": "quadrants-v2 profile-specific benchmark/return band",
@@ -166,7 +166,7 @@
       "quadrant": 3,
       "slot": "雙賣，流出要避",
       "price_at_issue": "+3.1%",
-      "signal": "外資 −341 張 、投信 −80 張",
+      "signal": "",
       "source_status": "流出要避",
       "source_status_code": "flow_out_avoid",
       "evaluation_basis": "quadrants-v2 profile-specific benchmark/return band",
@@ -196,7 +196,7 @@
       "quadrant": 4,
       "slot": "看戲別當佈局",
       "price_at_issue": "−2.3%",
-      "signal": "外資 +280 張 、投信 −216 張",
+      "signal": "",
       "source_status": "看戲別當佈局",
       "source_status_code": "divergence_watch_only",
       "evaluation_basis": "quadrants-v2 profile-specific benchmark/return band",
@@ -226,7 +226,7 @@
       "quadrant": 4,
       "slot": "看戲別當佈局",
       "price_at_issue": "+1.8%",
-      "signal": "外資 +203 張 、投信 −185 張",
+      "signal": "",
       "source_status": "看戲別當佈局",
       "source_status_code": "divergence_watch_only",
       "evaluation_basis": "quadrants-v2 profile-specific benchmark/return band",
@@ -255,7 +255,7 @@
       "name": "旺矽",
       "card_role": "matrix",
       "layer": "retrospective",
-      "nature": "埋伏 · 籌碼有風險",
+      "nature": "① 埋伏股",
       "scored": false,
       "is_recommendation": false,
       "note": "卡③籌碼矩陣＝回顧已發生法人籌碼，不是下週承諾（§2.2.6 R14）"
@@ -265,7 +265,7 @@
       "name": "精材",
       "card_role": "matrix",
       "layer": "retrospective",
-      "nature": "已發動",
+      "nature": "② 已發動",
       "scored": false,
       "is_recommendation": false,
       "note": "卡③籌碼矩陣＝回顧已發生法人籌碼，不是下週承諾（§2.2.6 R14）"
@@ -275,7 +275,7 @@
       "name": "玉晶光",
       "card_role": "matrix",
       "layer": "retrospective",
-      "nature": "已發動",
+      "nature": "② 已發動",
       "scored": false,
       "is_recommendation": false,
       "note": "卡③籌碼矩陣＝回顧已發生法人籌碼，不是下週承諾（§2.2.6 R14）"
@@ -285,7 +285,7 @@
       "name": "大中",
       "card_role": "matrix",
       "layer": "retrospective",
-      "nature": "雙賣風險",
+      "nature": "③ 雙賣風險",
       "scored": false,
       "is_recommendation": false,
       "note": "卡③籌碼矩陣＝回顧已發生法人籌碼，不是下週承諾（§2.2.6 R14）"
@@ -295,7 +295,7 @@
       "name": "沛亨",
       "card_role": "matrix",
       "layer": "retrospective",
-      "nature": "雙賣風險",
+      "nature": "③ 雙賣風險",
       "scored": false,
       "is_recommendation": false,
       "note": "卡③籌碼矩陣＝回顧已發生法人籌碼，不是下週承諾（§2.2.6 R14）"
@@ -305,7 +305,7 @@
       "name": "穎崴",
       "card_role": "matrix",
       "layer": "retrospective",
-      "nature": "法人分歧",
+      "nature": "④ 法人分歧",
       "scored": false,
       "is_recommendation": false,
       "note": "卡③籌碼矩陣＝回顧已發生法人籌碼，不是下週承諾（§2.2.6 R14）"
@@ -315,7 +315,7 @@
       "name": "信驊",
       "card_role": "matrix",
       "layer": "retrospective",
-      "nature": "法人分歧",
+      "nature": "④ 法人分歧",
       "scored": false,
       "is_recommendation": false,
       "note": "卡③籌碼矩陣＝回顧已發生法人籌碼，不是下週承諾（§2.2.6 R14）"

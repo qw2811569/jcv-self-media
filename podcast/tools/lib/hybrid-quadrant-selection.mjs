@@ -45,6 +45,43 @@ const containedRef = (podcastDir, ref, label, { version = false } = {}) => {
   return { path: target, value: JSON.parse(fs.readFileSync(target, 'utf8')) }
 }
 
+export function bothMarketsAdvancingSharePct(marketPack, { episode, asOf }) {
+  if (marketPack?.schema_version !== 'market-pack/v1') {
+    fail(`market-pack schema_version=${marketPack?.schema_version ?? '(missing)'} 不是 market-pack/v1`)
+  }
+  if (Number(marketPack?.episode) !== Number(episode)) {
+    fail(`market-pack episode=${marketPack?.episode ?? '(missing)'} 不是 ${episode}`)
+  }
+  if (String(marketPack?.as_of ?? '') !== String(asOf)) {
+    fail(`market-pack as_of=${marketPack?.as_of ?? '(missing)'} 不是 ${asOf}`)
+  }
+  const sessionDates = marketPack?.session_dates
+  if (!Array.isArray(sessionDates) || sessionDates.length === 0
+      || sessionDates.at(-1) !== asOf || new Set(sessionDates).size !== sessionDates.length) {
+    fail(`market-pack session_dates 必須唯一且尾日為 ${asOf}`)
+  }
+  const rows = (marketPack?.rows ?? []).filter((row) => String(row?.date) === String(asOf))
+  const byMarket = new Map(rows.map((row) => [String(row?.market), row]))
+  if (rows.length !== 2 || byMarket.size !== 2 || !byMarket.has('twse') || !byMarket.has('tpex')) {
+    fail(`market-pack ${asOf} 必須精確有 twse／tpex 兩列`)
+  }
+  let advancing = 0
+  let universe = 0
+  for (const market of ['twse', 'tpex']) {
+    const breadth = byMarket.get(market)?.breadth
+    if (breadth?.scope !== 'ordinary_share') fail(`market-pack ${asOf} ${market} breadth.scope 不是 ordinary_share`)
+    const rowAdvancing = breadth?.advancing
+    const rowUniverse = breadth?.universe_count
+    if (!Number.isInteger(rowAdvancing) || !Number.isInteger(rowUniverse)
+        || rowAdvancing < 0 || rowUniverse <= 0 || rowAdvancing > rowUniverse) {
+      fail(`market-pack ${asOf} ${market} 廣度數字不合法`)
+    }
+    advancing += rowAdvancing
+    universe += rowUniverse
+  }
+  return Math.round((advancing / universe) * 1000) / 10
+}
+
 export function loadPinnedResearchMainlineCandidateUniverse({ podcastDir, issuance }) {
   const universeRefs = (issuance?.source_refs ?? []).filter((ref) => ref?.role === 'UNIVERSE')
   if (universeRefs.length !== 1) fail(`issuance source_refs 必須精確有 1 份 UNIVERSE，實際 ${universeRefs.length}`)
@@ -116,10 +153,10 @@ export function evaluateHybridCarouselCopy({
   copyBindings,
 }) {
   const errors = []
-  const kickerNumbers = [...String(coverKicker ?? '').matchAll(/\d+/gu)].map((match) => Number(match[0]))
-  const expectedKicker = copyBindings?.cover_kicker?.value
-  if (kickerNumbers.length !== 1 || kickerNumbers[0] !== expectedKicker) {
-    errors.push(`hybrid 封面 kicker 數字必須 exact 綁定 deep-dive 數 ${expectedKicker}：實際=${coverKicker || '(empty)'}`)
+  const kickerMatch = normalizeCopy(coverKicker).match(/兩市僅\s*(\d+(?:\.\d+)?)%\s*上漲/u)
+  const expectedKickerPct = Math.round(Number(copyBindings?.cover_kicker?.value))
+  if (!kickerMatch || Number(kickerMatch[1]) !== expectedKickerPct) {
+    errors.push(`hybrid 封面「兩市僅 N% 上漲」必須 exact 綁定兩市廣度四捨五入值 ${expectedKickerPct}%：實際=${coverKicker || '(empty)'}`)
   }
   const remainingMatch = String(coverSub ?? '').replace(/\s+/gu, ' ').match(/其餘\s*(\d+)\s*檔/u)
   const expectedRemaining = copyBindings?.cover_non_q1_count?.value
@@ -131,9 +168,9 @@ export function evaluateHybridCarouselCopy({
   if (!q1Match || Number(q1Match[1]) !== expectedQ1) {
     errors.push(`hybrid 封面副標「埋伏 N 檔」必須 exact 綁定 Q1 roster 數 ${expectedQ1}：實際=${coverSub || '(empty)'}`)
   }
-  const matrixQ1Match = String(matrixNote ?? '').replace(/\s+/gu, ' ').match(/①\s*新埋伏策略\s*(\d+)\s*檔/u)
+  const matrixQ1Match = String(matrixNote ?? '').replace(/\s+/gu, ' ').match(/①\s*(\d+)\s*檔/u)
   if (!matrixQ1Match || Number(matrixQ1Match[1]) !== expectedQ1) {
-    errors.push(`hybrid 卡③「①新埋伏策略 N 檔」必須 exact 綁定 Q1 roster 數 ${expectedQ1}：實際=${matrixNote || '(empty)'}`)
+    errors.push(`hybrid 卡③「① N 檔」必須 exact 綁定 Q1 roster 數 ${expectedQ1}：實際=${matrixNote || '(empty)'}`)
   }
   const rankingQ1Match = String(rankingTitle ?? '').replace(/\s+/gu, ' ').match(/埋伏格\s*(\d+)\s*檔/u)
   if (!rankingQ1Match || Number(rankingQ1Match[1]) !== expectedQ1) {
@@ -186,6 +223,7 @@ export function validateHybridQuadrantSelection({ podcastDir, episodeDir, cardDa
   }
   const episode = path.basename(path.resolve(episodeDir)).toLowerCase()
   if (!/^ep\d+$/u.test(episode)) fail('episodeDir 無法推導 ep<N>')
+  const episodeNumber = Number(episode.slice(2))
 
   exactKeys(authority.q1, [
     'lane', 'capacity', 'stock_ids', 'cash_slots', 'issuance_ref', 'policy_ref',
@@ -230,10 +268,30 @@ export function validateHybridQuadrantSelection({ podcastDir, episodeDir, cardDa
     'cover_non_q1_count',
     'cover_q1_count',
   ], 'authority.copy_bindings')
+  const marketPackPath = path.join(episodeDir, 'market-pack.json')
+  if (!fs.existsSync(marketPackPath) || !fs.statSync(marketPackPath).isFile()) fail('缺少 current market-pack.json')
+  const marketPack = JSON.parse(fs.readFileSync(marketPackPath, 'utf8'))
+  const marketPackSha = sha256(marketPackPath)
+  const marketWeekEndLabel = String(scan?.metadata?.week_end ?? '')
+  const marketWeekEndMatch = marketWeekEndLabel.match(/^(\d{4}-\d{2}-\d{2})\((Mon|Tue|Wed|Thu|Fri|Sat|Sun)\)$/u)
+  if (!marketWeekEndMatch) fail('scan.metadata.week_end 不是完整 YYYY-MM-DD(ddd)')
+  const marketAsOf = marketWeekEndMatch[1]
+  const marketAsOfDate = new Date(`${marketAsOf}T00:00:00Z`)
+  const actualIso = Number.isNaN(marketAsOfDate.getTime()) ? '' : marketAsOfDate.toISOString().slice(0, 10)
+  const actualWeekday = Number.isNaN(marketAsOfDate.getTime())
+    ? ''
+    : new Intl.DateTimeFormat('en-US', { weekday: 'short', timeZone: 'UTC' }).format(marketAsOfDate)
+  if (actualIso !== marketAsOf || actualWeekday !== marketWeekEndMatch[2]) {
+    fail(`scan.metadata.week_end 日期／星期不一致：${marketWeekEndLabel}`)
+  }
+  const advancingSharePct = bothMarketsAdvancingSharePct(marketPack, {
+    episode: episodeNumber,
+    asOf: marketAsOf,
+  })
   const expectedCopyBindings = {
     cover_kicker: {
-      metric: 'candidate_universe_deep_dive_count',
-      value: candidateUniverse.deep_dive_count,
+      metric: 'both_markets_advancing_share_pct',
+      value: advancingSharePct,
     },
     cover_non_q1_count: {
       metric: 'hybrid_roster_non_q1_count',
@@ -268,6 +326,7 @@ export function validateHybridQuadrantSelection({ podcastDir, episodeDir, cardDa
 
   const generated = cardData.generated_from ?? {}
   for (const [key, expected] of [
+    ['market-pack.json', marketPackSha],
     ['research-mainline-shadow-issuance.json', authority.q1.issuance_ref.sha256],
     ['research-mainline-shadow-policy-v1.json', authority.q1.policy_ref.sha256],
     ['selection-finalization.json', authority.q2_q4.finalization_ref.sha256],

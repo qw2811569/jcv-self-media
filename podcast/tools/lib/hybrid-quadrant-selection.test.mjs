@@ -13,6 +13,7 @@ import { fileURLToPath } from 'node:url'
 import test from 'node:test'
 
 import {
+  bothMarketsAdvancingSharePct,
   evaluateHybridCarouselCopy,
   HYBRID_QUADRANT_SELECTION_CONTRACT,
   validateHybridQuadrantSelection,
@@ -59,7 +60,18 @@ function fixture() {
     selection_slot_date: '2026-08-28',
   }
   const finalizationSha = writeJson(join(episodeDir, 'selection-finalization.json'), finalization)
+  const marketPackSha = writeJson(join(episodeDir, 'market-pack.json'), {
+    schema_version: 'market-pack/v1',
+    episode: 50,
+    as_of: '2026-08-28',
+    session_dates: ['2026-08-24', '2026-08-25', '2026-08-26', '2026-08-27', '2026-08-28'],
+    rows: [
+      { date: '2026-08-28', market: 'twse', breadth: { scope: 'ordinary_share', advancing: 361, universe_count: 1081 } },
+      { date: '2026-08-28', market: 'tpex', breadth: { scope: 'ordinary_share', advancing: 350, universe_count: 887 } },
+    ],
+  })
   const scan = {
+    metadata: { week_end: '2026-08-28(Fri)' },
     // 舊 scanner Q1 即使有名字，也不是新 Q1 的 nomination authority。
     main_ranking: [{ stock_id: '9999' }],
     expressed_ranking: [{ stock_id: '3374' }, { stock_id: '3406' }],
@@ -79,8 +91,8 @@ function fixture() {
     contract_version: HYBRID_QUADRANT_SELECTION_CONTRACT,
     copy_bindings: {
       cover_kicker: {
-        metric: 'candidate_universe_deep_dive_count',
-        value: 4,
+        metric: 'both_markets_advancing_share_pct',
+        value: 36.1,
       },
       cover_non_q1_count: {
         metric: 'hybrid_roster_non_q1_count',
@@ -125,6 +137,7 @@ function fixture() {
     matrix: ranking.map(({ code }) => ({ code })),
     empty_quadrants: [],
     generated_from: {
+      'market-pack.json': marketPackSha,
       'research-mainline-shadow-issuance.json': authority.q1.issuance_ref.sha256,
       'research-mainline-shadow-policy-v1.json': authority.q1.policy_ref.sha256,
       'selection-finalization.json': authority.q2_q4.finalization_ref.sha256,
@@ -201,13 +214,13 @@ test('cash_slots 沒精確表示 Q1 未用席次會 fail closed', (t) => {
   assert.throws(() => validate(value), /cash_slots 沒有精確表示未用席次/u)
 })
 
-test('封面 numeric binding 不能把 deep-dive 4 或非 Q1 六檔改成自洽假數字', (t) => {
+test('封面 numeric binding 不能把兩市廣度或 roster 數改成自洽假數字', (t) => {
   const value = fixture()
   t.after(value.cleanup)
   value.cardData.hybrid_selection_authority.copy_bindings.cover_kicker.value = 9
   assert.throws(() => validate(value), /cover_kicker 數字 binding 不是 current source exact projection/u)
 
-  value.cardData.hybrid_selection_authority.copy_bindings.cover_kicker.value = 4
+  value.cardData.hybrid_selection_authority.copy_bindings.cover_kicker.value = 36.1
   value.cardData.hybrid_selection_authority.copy_bindings.cover_non_q1_count.value = 9
   assert.throws(() => validate(value), /cover_non_q1_count 數字 binding 不是 current source exact projection/u)
 
@@ -216,21 +229,67 @@ test('封面 numeric binding 不能把 deep-dive 4 或非 Q1 六檔改成自洽�
   assert.throws(() => validate(value), /cover_q1_count 數字 binding 不是 current source exact projection/u)
 })
 
-test('封面可見數字必須等於已驗 source binding，改 kicker 或副標都會紅', () => {
+test('兩市廣度只接受 canonical market-pack 日期、母體與數字型別', () => {
+  const base = {
+    schema_version: 'market-pack/v1',
+    episode: 50,
+    as_of: '2026-08-28',
+    session_dates: ['2026-08-28'],
+    rows: [
+      { date: '2026-08-28', market: 'twse', breadth: { scope: 'ordinary_share', advancing: 361, universe_count: 1081 } },
+      { date: '2026-08-28', market: 'tpex', breadth: { scope: 'ordinary_share', advancing: 350, universe_count: 887 } },
+    ],
+  }
+  assert.equal(bothMarketsAdvancingSharePct(base, { episode: 50, asOf: '2026-08-28' }), 36.1)
+  for (const [label, mutate, pattern] of [
+    ['schema', (value) => { value.schema_version = 'wrong' }, /schema_version/u],
+    ['episode', (value) => { value.episode = 49 }, /episode=49/u],
+    ['as_of', (value) => { value.as_of = '2026-08-27' }, /as_of=2026-08-27/u],
+    ['session tail', (value) => { value.session_dates = ['2026-08-27'] }, /session_dates/u],
+    ['duplicate row', (value) => { value.rows.push(structuredClone(value.rows[0])) }, /精確有 twse／tpex 兩列/u],
+    ['string advancing', (value) => { value.rows[0].breadth.advancing = '361' }, /廣度數字不合法/u],
+    ['invalid universe', (value) => { value.rows[1].breadth.universe_count = 0 }, /廣度數字不合法/u],
+  ]) {
+    const value = structuredClone(base)
+    mutate(value)
+    assert.throws(
+      () => bothMarketsAdvancingSharePct(value, { episode: 50, asOf: '2026-08-28' }),
+      pattern,
+      label,
+    )
+  }
+})
+
+test('validator 拒絕錯星期與被改過但未重綁 hash 的 market-pack', (t) => {
+  const wrongWeekday = fixture()
+  t.after(wrongWeekday.cleanup)
+  wrongWeekday.scan.metadata.week_end = '2026-08-28(Thu)'
+  assert.throws(() => validate(wrongWeekday), /日期／星期不一致/u)
+
+  const drifted = fixture()
+  t.after(drifted.cleanup)
+  const packPath = join(drifted.episodeDir, 'market-pack.json')
+  const pack = JSON.parse(readFileSync(packPath, 'utf8'))
+  pack.rows[0].breadth.unchanged = 1
+  writeJson(packPath, pack)
+  assert.throws(() => validate(drifted), /generated_from 沒有 pin current market-pack\.json/u)
+})
+
+test('封面與四格的公開 roster 數必須等於已驗 source binding', () => {
   const copyBindings = {
-    cover_kicker: { metric: 'candidate_universe_deep_dive_count', value: 4 },
+    cover_kicker: { metric: 'both_markets_advancing_share_pct', value: 36.1 },
     cover_non_q1_count: { metric: 'hybrid_roster_non_q1_count', value: 6 },
     cover_q1_count: { metric: 'hybrid_roster_q1_count', value: 1 },
   }
   const currentCopy = {
-    coverKicker: '深挖 4 檔之後',
+    coverKicker: '兩市僅 36% 上漲之後',
     coverSub: '下週 7 檔，埋伏 1 檔；其餘 6 檔看發動與風險。',
     matrixTitle: '下週 7 檔籌碼',
-    matrixNote: '①新埋伏策略 1 檔・② 2 檔・③ 2 檔・④ 2 檔',
+    matrixNote: '① 1 檔・② 2 檔・③ 2 檔・④ 2 檔',
     matrixFootCountsText: '① 1 · ② 2 · ③ 2 · ④ 2',
-    matrixVisibleText: '下週 7 檔籌碼 ①新埋伏策略 1 檔・② 2 檔・③ 2 檔・④ 2 檔 ① 1 · ② 2 · ③ 2 · ④ 2',
+    matrixVisibleText: '下週 7 檔籌碼 ① 1 檔・② 2 檔・③ 2 檔・④ 2 檔 ① 1 · ② 2 · ③ 2 · ④ 2',
     rankingTitle: '埋伏格 1 檔',
-    rankingVisibleText: '埋伏格 1 檔 ① 下週有催化＋股價未反映 ② 法人買＋價已噴 ③ 雙賣 ④ 對做 觀察名單 ① 1 檔・② 2 檔・③ 2 檔・④ 2 檔',
+    rankingVisibleText: '埋伏格 1 檔 ① 埋伏股 ② 法人買＋價已噴 ③ 雙賣 ④ 對做 觀察名單 ① 1 檔・② 2 檔・③ 2 檔・④ 2 檔',
     quadrantCounts: [1, 2, 2, 2],
     quadrantTotal: 7,
     copyBindings,
@@ -240,8 +299,8 @@ test('封面可見數字必須等於已驗 source binding，改 kicker 或副標
   }), [])
   assert.match(evaluateHybridCarouselCopy({
     ...currentCopy,
-    coverKicker: '深挖 9 檔之後',
-  }).join('\n'), /kicker 數字必須 exact 綁定 deep-dive 數 4/u)
+    coverKicker: '兩市僅 35% 上漲之後',
+  }).join('\n'), /兩市廣度四捨五入值 36%/u)
   assert.match(evaluateHybridCarouselCopy({
     ...currentCopy,
     coverSub: '下週 7 檔，埋伏 1 檔；其餘 9 檔看發動與風險。',
@@ -252,8 +311,8 @@ test('封面可見數字必須等於已驗 source binding，改 kicker 或副標
   }).join('\n'), /埋伏 N 檔.*Q1 roster 數 1/u)
   assert.match(evaluateHybridCarouselCopy({
     ...currentCopy,
-    matrixNote: '①新埋伏策略 9 檔・② 2 檔・③ 2 檔・④ 2 檔',
-  }).join('\n'), /卡③.*新埋伏策略 N 檔.*Q1 roster 數 1/u)
+    matrixNote: '① 9 檔・② 2 檔・③ 2 檔・④ 2 檔',
+  }).join('\n'), /卡③.*① N 檔.*Q1 roster 數 1/u)
   assert.match(evaluateHybridCarouselCopy({
     ...currentCopy,
     rankingTitle: '埋伏格 9 檔',

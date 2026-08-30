@@ -92,8 +92,8 @@
       "contract_version": "research-q1-scanner-q234-v2",
       "copy_bindings": {
         "cover_kicker": {
-          "metric": "candidate_universe_deep_dive_count",
-          "value": 4
+          "metric": "both_markets_advancing_share_pct",
+          "value": 36.1
         },
         "cover_non_q1_count": {
           "metric": "hybrid_roster_non_q1_count",

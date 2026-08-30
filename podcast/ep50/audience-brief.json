@@ -13,7 +13,7 @@
     },
     {
       "rel": "card-format-system.md",
-      "sha256": "759c89cd3c4a057ea2109825a2a9e48eb348331d19dc2c6666b9e22cc3f9ad3f"
+      "sha256": "95db3c11883bcf810572cc4716bdf5c9f6cb243d913a5b6dc9165071def99bf4"
     }
   ],
   "primary_entry_state": "newcomer",
@@ -28,9 +28,9 @@
       "scope": "下週族群風向",
       "audience_binding": "override",
       "named_subject": "EP48 七檔完整開獎，以及 EP50 七檔：Q1 旺矽，Q2 精材、玉晶光，Q3 大中、沛亨，Q4 穎崴、信驊。",
-      "current_conflict": "新埋伏策略看中旺矽的獲利品質、股價落後與下週公司窗口，但估值高且投信週賣 1,649 張；所以只發一席、第二席留現金。Q2–Q4 仍只回答發動與風險。",
-      "stock_or_financial_payoff": "讀者一眼看到新策略真正要埋伏的旺矽，也同時看到為何不選滿兩檔；卡③與卡④使用完全相同的七檔名單。",
-      "next_public_checkpoint": "2026-09-01(Tue) 先驗旺矽公司窗口有沒有量化增量；2026-09-04(Fri) 再用週一開盤到週五收盤的個股報酬對旺矽開獎，其餘六檔照各自四象限契約驗收。"
+      "current_conflict": "旺矽放進埋伏股；其餘六檔不是同一種機會，Q2–Q4 只回答已發動、流出與法人分歧。",
+      "stock_or_financial_payoff": "讀者一眼看到旺矽在埋伏股，並用其餘三格區分發動與風險；卡③與卡④使用完全相同的七檔名單。",
+      "next_public_checkpoint": "2026-09-01(Tue) 先看旺矽公司更新；2026-09-04(Fri) 收盤後對七檔逐檔開獎。"
     },
     {
       "scope": "每週台股大小事",
@@ -55,8 +55,8 @@
     "留下下一步"
   ],
   "named_subject": "EP48 七檔正式開獎、節目中的 ABF 接棒研究，以及 EP50 新策略埋伏旺矽與其餘六檔風險分類",
-  "current_conflict": "ABF 是節目的產業主張，不是下週族群榜的提名來源；榜單 Q1 改由新埋伏策略給出旺矽，同時把投信持續賣與高估值當成降低席次的風險。",
-  "one_sentence_answer": "EP48 七檔為一大中、兩中、三失準、一平手；EP50 新策略只埋伏旺矽一席、第二席留現金，再用另外三格告訴觀眾哪些已發動、哪些只看風險。",
+  "current_conflict": "ABF 是節目的產業主張，不是下週族群榜的提名來源；下週榜單把旺矽放在埋伏股，其餘六檔分開回答發動、流出與法人分歧。",
+  "one_sentence_answer": "EP48 七檔為一大中、兩中、三失準、一平手；EP50 把旺矽放在埋伏股，再用另外三格告訴觀眾哪些已發動、哪些只看風險。",
   "minimum_context_for_newcomer": "EP48 曾把七檔股票依事前條件凍結，本集完整揭露結果；產業研究觀點與下週四象限正式名單是兩件事，不互相代替。",
   "evidence": [
     {
@@ -80,8 +80,8 @@
       "source": "ep50/research.md ＋ ep50/tdcc-large-holder-evidence.json"
     }
   ],
-  "stock_or_financial_payoff": "節目提供 ABF 產業傳導框架；圖卡則給一份可逐檔開獎的七檔名單，只把旺矽放在「找機會」的埋伏格，並把沒有足夠信心的第二席直接留現金。",
-  "next_public_checkpoint": "2026-08-31(Mon) 固定旺矽週一開盤進場基準；2026-09-01(Tue) 驗公司窗口；2026-09-04(Fri) 收盤分別驗旺矽的新策略絕對報酬與其餘六檔四象限結果。",
+  "stock_or_financial_payoff": "節目提供 ABF 產業傳導框架；圖卡則給一份可逐檔開獎的七檔名單，把旺矽放在埋伏股，其餘六檔分開呈現發動與風險。",
+  "next_public_checkpoint": "2026-09-01(Tue) 看旺矽公司更新；2026-09-04(Fri) 收盤後對七檔逐檔開獎。",
   "conditional_topics": {
     "performance": {
       "applies": true,

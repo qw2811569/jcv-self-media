@@ -12,16 +12,14 @@ import {
   validateResearchMainlinePolicy,
 } from '../../tools/lib/research-mainline-strategy.mjs'
 import {
+  bothMarketsAdvancingSharePct,
   HYBRID_QUADRANT_SELECTION_CONTRACT,
   loadPinnedResearchMainlineCandidateUniverse,
   validateHybridQuadrantSelection,
 } from '../../tools/lib/hybrid-quadrant-selection.mjs'
 import {
-  RESEARCH_MAINLINE_SELECTION_RULE_COPY,
   RESEARCH_MAINLINE_SETTLEMENT_DIRECTION,
   RESEARCH_MAINLINE_SETTLEMENT_THRESHOLD,
-  researchMainlineQ1RuleCopy,
-  researchMainlineSettlementRuleCopy,
 } from '../../tools/lib/research-mainline-settlement-profile.mjs'
 
 const SCRIPT_DIR = dirname(fileURLToPath(import.meta.url))
@@ -47,6 +45,7 @@ const EP48_CONTRACTS_PATH = join(PODCAST_DIR, 'ep48', 'forecast-contracts.json')
 const EP48_PUBLISHED_PATH = join(PODCAST_DIR, 'ep48', 'published-calls.json')
 const RESEARCH_MAINLINE_ISSUANCE_PATH = join(EP_DIR, 'research-mainline-shadow-issuance.json')
 const RESEARCH_MAINLINE_POLICY_PATH = join(PODCAST_DIR, 'data', 'strategy-evaluation', 'research-mainline-shadow-policy-v1.json')
+const MARKET_PACK_PATH = join(EP_DIR, 'market-pack.json')
 
 const names = [
   'EP50-下週族群風向-01-封面.png',
@@ -329,6 +328,7 @@ if (episodeContractProbeMode) {
 }
 
 const scan = readJson(SCAN_PATH)
+const marketPack = readJson(MARKET_PACK_PATH)
 const verdicts = readJson(VERDICTS_PATH)
 const scoring = readJson(SCORING_PATH)
 const definitionLock = readJson(DEFINITION_LOCK_PATH)
@@ -556,6 +556,7 @@ const nextRevealEpisode = episode + 2
 const marketTwse = scan.market_summary?.['上市']
 const marketTpex = scan.market_summary?.['上櫃']
 ensure(marketTwse && marketTpex, 'biaotai-scan 缺上市／上櫃 market_summary')
+const advancingSharePct = bothMarketsAdvancingSharePct(marketPack, { episode, asOf })
 const exits = scan.exits ?? []
 const exitNames = exits.map((item) => displayStockName(item.name))
 ensure(exitNames.length === exits.length && exitNames.every(Boolean), '退場名單缺公開股名')
@@ -575,8 +576,8 @@ const hybridSelectionAuthority = {
   contract_version: HYBRID_QUADRANT_SELECTION_CONTRACT,
   copy_bindings: {
     cover_kicker: {
-      metric: 'candidate_universe_deep_dive_count',
-      value: researchMainlineUniverse.deep_dive_count,
+      metric: 'both_markets_advancing_share_pct',
+      value: advancingSharePct,
     },
     cover_non_q1_count: {
       metric: 'hybrid_roster_non_q1_count',
@@ -968,16 +969,6 @@ const openingRows = openingItems.map((item) => {
   const excessWord = item.excess_pp >= 0
     ? `領先大盤 ${fmtNumber(Math.abs(item.excess_pp), 1)} 個百分點`
     : `落後大盤 ${fmtNumber(Math.abs(item.excess_pp), 1)} 個百分點`
-  const isReturnBandRuling = item.effective_profile === prospectiveQ4ProfileId
-  const exactAdjustedReturn = Number(item.metric_values?.individual_total_return_adjusted_pct)
-  if (isReturnBandRuling) ensure(Number.isFinite(exactAdjustedReturn), `${stock.code} Q4 錄後新尺缺未四捨五入還原總報酬`)
-  const decisiveMetricWord = isReturnBandRuling
-    ? exactAdjustedReturn < q4Prospective.threshold.hit_lt
-      ? '個股報酬尺｜錄後新尺：低於 5%，算中'
-      : exactAdjustedReturn <= q4Prospective.threshold.tie_lte
-        ? '個股報酬尺｜錄後新尺：5%–10%，算平手'
-        : '個股報酬尺｜錄後新尺：超過 10%，算失準'
-    : `對大盤尺｜${excessWord}`
   const rawReturn = Number(item.raw_return_pct)
   const adjusted = Math.abs(rawReturn - publishedReturn) > 0.05
   const rawReturnWord = rawReturn >= 0
@@ -986,7 +977,7 @@ const openingRows = openingItems.map((item) => {
   const adjustmentNote = adjusted
     ? `<span class="mini adjustment">含除息還原（盤面原始${rawReturnWord}）</span>`
     : ''
-  return `<tr data-call-count="1" data-verdict="${verdict.key}"><td>${escapeHtml(displayStockName(stock.name))} ${stock.code}<span class="mini">${escapeHtml(item.slot)}</span></td><td class="actual ${publishedReturn >= 0 ? 'up' : 'down'}">${returnWord}<span class="mini">${decisiveMetricWord}</span>${adjustmentNote}</td><td class="verdict"><span class="pill ${verdict.pill}">${item.verdict}</span></td></tr>`
+  return `<tr data-call-count="1" data-verdict="${verdict.key}"><td>${escapeHtml(displayStockName(stock.name))} ${stock.code}<span class="mini">${escapeHtml(item.slot)}</span></td><td class="actual ${publishedReturn >= 0 ? 'up' : 'down'}">${returnWord}<span class="mini">${excessWord}</span>${adjustmentNote}</td><td class="verdict"><span class="pill ${verdict.pill}">${item.verdict}</span></td></tr>`
 }).join('\n')
 
 const statusText = (stock) => escapeHtml(stock.status)
@@ -1012,22 +1003,15 @@ const matrixStatusText = (stock) => {
   return `${review.supportDays}/${review.totalDays} 天 · 產業${review.sectorPass ? '過' : '未過'}`
 }
 const matrixQuadrantText = (stock) => ({
-  1: '埋伏 · 籌碼有風險',
-  2: '已發動',
-  3: '雙賣風險',
-  4: '法人分歧',
+  1: '① 埋伏股',
+  2: '② 已發動',
+  3: '③ 雙賣風險',
+  4: '④ 法人分歧',
 })[stock.quadrant]
 const matrixRows = matrixSelected.map((stock) => `<tr data-stock-code="${stock.stock_id}" data-scored="false" data-q1-shadow="false"><td>${escapeHtml(displayStockName(stock.name))} ${stock.stock_id}<span class="sub">${escapeHtml(stock.industry)}・${escapeHtml(stock.market)}</span></td><td class="${stock.foreign_lots >= 0 ? 'up' : 'down'}">${fmtLots(stock.foreign_lots)}</td><td class="${stock.trust_lots >= 0 ? 'up' : 'down'}">${fmtLots(stock.trust_lots)}</td><td class="${stock.adjusted_return_pct >= 0 ? 'up' : 'down'}">${fmtSigned(stock.adjusted_return_pct, 1)}%</td><td class="nature">${escapeHtml(matrixQuadrantText(stock))}</td></tr>`).join('\n')
 
-const stockSummary = (stock) => stock.quadrant === 1
-  ? `<div class="q-stock" data-stock-code="${stock.stock_id}" data-source-status="${statusText(stock)}"><div class="q-head"><span><span class="q-name">${escapeHtml(displayStockName(stock.name))}</span> <span class="q-code">${stock.stock_id}</span><span class="q-tag">${statusText(stock)}</span></span><span class="q-price ${stock.adjusted_return_pct >= 0 ? 'up' : 'down'}">${fmtSigned(stock.adjusted_return_pct, 1)}%</span></div><div class="q-sig">半年營益年增約六成 · 9/1 公司窗口<br><b>風險：投信週賣 ${fmtInt(Math.abs(stock.trust_lots))} 張、近兩日賣 ${fmtInt(Math.abs(stock.evidence.metrics.recent2_trust_lots))} 張；外資近兩日買 ${fmtInt(stock.evidence.metrics.recent2_foreign_lots)} 張</b></div></div>`
-  : `<div class="q-stock" data-stock-code="${stock.stock_id}" data-source-status="${statusText(stock)}"><div class="q-head"><span><span class="q-name">${escapeHtml(displayStockName(stock.name))}</span> <span class="q-code">${stock.stock_id}</span><span class="q-tag">${statusText(stock)}</span></span><span class="q-price ${stock.adjusted_return_pct >= 0 ? 'up' : 'down'}">${fmtSigned(stock.adjusted_return_pct, 1)}%</span></div><div class="q-sig">外資 <b>${fmtLots(stock.foreign_lots)} 張</b>、投信 <b>${fmtLots(stock.trust_lots)} 張</b></div></div>`
+const stockSummary = (stock) => `<div class="q-stock" data-stock-code="${stock.stock_id}" data-source-status="${statusText(stock)}"><div class="q-head"><span><span class="q-name">${escapeHtml(displayStockName(stock.name))}</span> <span class="q-code">${stock.stock_id}</span><span class="q-tag">${statusText(stock)}</span></span><span class="q-price ${stock.adjusted_return_pct >= 0 ? 'up' : 'down'}">${fmtSigned(stock.adjusted_return_pct, 1)}%</span></div></div>`
 const q1Stocks = q1Selected.map(stockSummary).join('\n')
-const q1Cash = hybridSelectionAuthority.q1.cash_slots > 0
-  ? `<div class="q-cash">${hybridSelectionAuthority.q1.cash_slots === 1 ? '第二席留現金' : '本週兩席都留現金'}</div>`
-  : ''
-const q1RuleCopy = researchMainlineQ1RuleCopy()
-const q1RuleHtml = `${escapeHtml(RESEARCH_MAINLINE_SELECTION_RULE_COPY)}<br>${escapeHtml(researchMainlineSettlementRuleCopy())}`
 const q2Stocks = q2Selected.map(stockSummary).join('\n')
 const q3Stocks = q3Selected.map(stockSummary).join('\n')
 const q4Stocks = q4Selected.map(stockSummary).join('\n')
@@ -1062,7 +1046,7 @@ effectiveQ4Disclosure.historical_record = {
   hit_count: q4HitCount,
   miss_count: q4MissCount,
 }
-effectiveQ4Disclosure.card_copy = `④ 歷史發布 ${effectiveQ4Disclosure.historical_record.published_count} 筆，其中 ${effectiveQ4Disclosure.historical_record.pending_count} 筆尚未開獎；已開獎 ${effectiveQ4Disclosure.historical_record.opened_count} 筆為 ${q4HitCount} 中、${q4TieCount} 平手、${q4MissCount} 失準。`
+effectiveQ4Disclosure.card_copy = `④ 歷史 ${effectiveQ4Disclosure.historical_record.opened_count} 筆：${q4HitCount} 中、${q4TieCount} 平手、${q4MissCount} 失準。`
 const q4DisclosureCopy = String(effectiveQ4Disclosure.card_copy ?? '')
 const rulingChanges = openingItems.filter((item) => item.baseline_verdict !== item.verdict)
 ensure(rulingChanges.length === 1, `卡②應有且只有 1 筆錄後改判，實際 ${rulingChanges.length}`)
@@ -1084,10 +1068,9 @@ const rulingDisclosureClaims = [
 const rulingDisclosureLead = `錄後改尺（${rulingDisclosureClaims[0]}）｜${rulingDisclosureClaims[1]}；${rulingDisclosureClaims[2]}。${rulingDisclosureClaims[3]}，`
 const rulingDisclosureRate = `${rulingDisclosureClaims[4]}。`
 const postResultRulingDisclosureCopy = `${rulingDisclosureLead}${rulingDisclosureRate}`
-const postResultRulingDisclosureHtml = `${escapeHtml(rulingDisclosureLead)}<span class="nowrap">${escapeHtml(rulingDisclosureRate)}</span>`
 if (q4Selected.length > 0) ensure(q4DisclosureCopy.length > 0, 'Q4 有公開席次但 scan.q4_disclosure.card_copy 缺失')
 const q4Disclosure = q4Selected.length > 0
-  ? `<div class="q-disclosure">${escapeHtml(q4DisclosureCopy)} <b>含本集錄後改尺。</b></div>`
+  ? `<div class="q-disclosure">${escapeHtml(q4DisclosureCopy)}</div>`
   : ''
 
 const cardData = {
@@ -1095,6 +1078,7 @@ const cardData = {
   episode: `EP${episode}`,
   friday_carousel_variant: 'core4',
   generated_from: {
+    'market-pack.json': sha256(MARKET_PACK_PATH),
     'verdicts.computed.json': sha256(VERDICTS_PATH),
     'scoring-population.json': sha256(SCORING_PATH),
     'biaotai-scan.json': sha256(SCAN_PATH),
@@ -1196,12 +1180,10 @@ validateHybridQuadrantSelection({
   finalization: selectionFinalization,
 })
 
-const marketEvidenceCount = marketTwse.evidence_count + marketTpex.evidence_count
-const quadrantTakeCopy = '旺矽只發一席：獲利轉強、股價先跌、下週有公司窗口；但估值高、投信持續賣，第二席留現金。'
 const nonQ1Count = hybridSelectionAuthority.copy_bindings.cover_non_q1_count.value
 const q1CoverCount = hybridSelectionAuthority.copy_bindings.cover_q1_count.value
-const coverKickerCopy = `深挖 ${researchMainlineUniverse.deep_dive_count} 檔之後`
-const coverSubCopy = `下週 ${selected.length} 檔，埋伏 ${q1CoverCount} 檔。旺矽只留一席；其餘 ${nonQ1Count} 檔看發動與風險。`
+const coverKickerCopy = `兩市僅 ${Math.round(hybridSelectionAuthority.copy_bindings.cover_kicker.value)}% 上漲之後`
+const coverSubCopy = `下週 ${selected.length} 檔，埋伏 ${q1CoverCount} 檔；其餘 ${nonQ1Count} 檔看發動與風險。`
 
 const html = `<!doctype html>
 <html lang="zh-Hant" data-carousel-variant="core4" data-issued-at="${issuedAt}" data-expected-hit-rate="${fmtNumber(verdicts.hit_rate_pct, 1)}%" data-source-verdicts="${cardData.generated_from['verdicts.computed.json']}" data-source-scoring="${cardData.generated_from['scoring-population.json']}" data-source-scan="${cardData.generated_from['biaotai-scan.json']}">
@@ -1227,14 +1209,12 @@ body{font-family:"Noto Sans TC",sans-serif;padding:40px;display:flex;flex-wrap:w
 .inner-title{position:relative;z-index:2;margin-top:18px;font-family:"Noto Serif TC","Songti TC",serif;font-size:48px;font-weight:900;line-height:1.22;letter-spacing:8px;color:var(--ink)}.inner-title .o{color:var(--orange)}.inner-note{position:relative;z-index:2;margin-top:10px;font-size:20px;font-weight:500;line-height:1.45;color:var(--gloss)}.inner-note b{font-weight:900;color:var(--ink)}
 .score{position:relative;z-index:2;display:flex;gap:24px;align-items:baseline;margin-top:12px}.score-item{display:flex;gap:7px;align-items:baseline;white-space:nowrap;flex:none}.score-item .n{font-family:'Gloock',serif;font-size:48px;line-height:1;color:var(--ink)}.score-item .n.big{color:var(--orange)}.score-item .n.miss{color:var(--grey)}.score-item .t{font-size:20px;font-weight:900;color:var(--gloss)}.score .strip-note{font-size:20px;font-weight:700;line-height:1.4;color:var(--gloss);margin-left:2px;max-width:270px}.score .strip-note b{font-family:'Gloock',serif;font-size:27px;color:var(--orange);font-weight:400}
 .open-table{position:relative;z-index:2;width:100%;border-collapse:collapse;margin-top:9px;table-layout:fixed}.open-table col:nth-child(1){width:38%}.open-table col:nth-child(2){width:48%}.open-table col:nth-child(3){width:14%}.open-table th{padding:0 5px 9px;border-bottom:2px solid var(--line);font-size:20px;font-weight:700;color:var(--gloss);text-align:left}.open-table th:last-child{text-align:right}.open-table td{padding:5px;border-bottom:1px solid var(--line);vertical-align:middle;font-size:23px;font-weight:700;line-height:1.2;color:var(--ink)}.open-table td.actual{font-weight:900}.open-table td.verdict{text-align:right}.mini{display:block;margin-top:1px;font-size:20px;font-weight:500;color:var(--gloss)}.mini.adjustment{font-size:15px;font-weight:700;color:var(--orange)}.pill{display:inline-block;min-width:76px;padding:5px 10px;border-radius:18px;text-align:center;font-size:22px;font-weight:900;letter-spacing:.5px}.p-big{background:var(--orange);color:var(--cream)}.p-hit{border:2px solid var(--orange);color:var(--orange)}.p-miss{background:var(--grey);color:var(--cream)}.p-keep{border:2px solid var(--line);color:var(--gloss)}
-.ruling-disclosure{position:relative;z-index:2;margin-top:13px;padding:8px 13px;border-left:4px solid var(--orange);font-size:16px;font-weight:700;line-height:1.42;color:var(--gloss)}.ruling-disclosure b{color:var(--orange);font-weight:900}.ruling-disclosure .nowrap{white-space:nowrap}
 .market-score{position:relative;z-index:2;display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-top:17px}.market-stat{padding:14px 16px;border-top:3px solid var(--orange);background:rgba(216,205,186,.23)}.market-stat .k{font-family:'PlexMonoB',monospace;font-size:18px;color:var(--gloss);letter-spacing:.7px}.market-stat .v{margin-top:4px;font-family:'Gloock',serif;font-size:31px;color:var(--ink);line-height:1}.market-stat .s{margin-top:4px;font-size:19px;font-weight:700;color:var(--gloss)}
 .matrix{position:relative;z-index:2;width:100%;border-collapse:collapse;margin-top:16px;table-layout:fixed}.matrix col:nth-child(1){width:28%}.matrix col:nth-child(2){width:17%}.matrix col:nth-child(3){width:17%}.matrix col:nth-child(4){width:16%}.matrix col:nth-child(5){width:22%}.matrix th{padding:0 4px 10px;border-bottom:2px solid var(--line);font-size:20px;font-weight:700;color:var(--gloss);text-align:right}.matrix th:first-child{text-align:left}.matrix td{padding:10px 4px;border-bottom:1px solid var(--line);font-size:23px;font-weight:900;text-align:right;vertical-align:middle;color:var(--ink)}.matrix td:first-child{text-align:left}.matrix .sub{display:block;margin-top:2px;font-size:18px;font-weight:500;color:var(--gloss)}.matrix .nature{font-size:18px;line-height:1.28}
 .exit-list{position:relative;z-index:2;margin-top:17px;padding:13px 17px;border-left:4px solid var(--orange);font-size:20px;font-weight:700;line-height:1.42;color:var(--gloss)}.exit-list b{font-weight:900;color:var(--ink)}
 .dark .inner-title{color:var(--cream);font-size:46px;letter-spacing:7px}.dark .inner-note{color:#B0A794}.register-note{position:relative;z-index:2;margin-top:7px;font-family:'PlexMono',monospace;font-size:20px;line-height:1.35;color:#8C8273}
-.quad-list{position:relative;z-index:2;margin-top:13px;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:300px 300px;gap:16px 28px}.quad{height:300px;padding-left:18px;border-left:4px solid var(--orange)}.quad.gold{border-left-color:var(--gold)}.quad.grey{border-left-color:#B7AE9F}.quad.brown{border-left-color:var(--brown)}.quad-label{display:flex;align-items:center;gap:9px;font-family:'PlexMonoB',monospace;font-size:15px;color:#B9AE9C;letter-spacing:.55px}.dot{width:13px;height:13px;border-radius:3px;background:var(--orange)}.gold .dot{background:var(--gold)}.grey .dot{background:#B7AE9F}.brown .dot{background:var(--brown)}.quad h3{margin-top:8px;font-family:"Noto Serif TC","Songti TC",serif;font-size:27px;font-weight:900;line-height:1.25;letter-spacing:3px;color:var(--cream)}.quad .rule{margin-top:5px;font-family:'PlexMono',monospace;font-size:13px;color:#8C8273;letter-spacing:.3px}
-	.q-stock{padding:7px 0 6px;border-bottom:1px solid rgba(216,205,186,.2)}.q-stock:last-of-type{border-bottom:0}.q-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px}.q-name{font-family:"Noto Serif TC","Songti TC",serif;font-size:21px;font-weight:900;letter-spacing:1.2px;color:var(--cream);white-space:nowrap}.q-code{font-family:'PlexMono',monospace;font-size:13px;color:#8C8273}.q-price{font-family:'Gloock',serif;font-size:27px;white-space:nowrap}.q-sig{margin-top:3px;font-size:16px;font-weight:500;line-height:1.28;color:#CDC4B2}.q-sig b{font-weight:900;color:var(--cream)}.q-tag{display:inline-block;margin-left:6px;padding:2px 7px;border:1.5px solid var(--gold);border-radius:12px;font-size:12px;font-weight:900;color:var(--gold);vertical-align:2px;white-space:nowrap}.q-disclosure{margin-top:6px;font-size:15px;font-weight:700;line-height:1.32;color:#B9AE9C}.q-cash{margin-top:7px;padding-top:7px;border-top:1px solid rgba(216,205,186,.2);font-size:15px;font-weight:900;color:#B9AE9C;letter-spacing:1px}
-.quad-take{position:relative;z-index:2;margin-top:10px;padding:8px 17px;border-left:4px solid var(--orange);font-family:"Noto Serif TC","Songti TC",serif;font-size:24px;font-weight:700;line-height:1.38;letter-spacing:1.7px;color:#CDC4B2}.quad-take strong{font-weight:900;color:var(--cream)}.quad-take .o{color:var(--orange)}
+.quad-list{position:relative;z-index:2;margin-top:13px;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:300px 300px;gap:16px 28px}.quad{height:300px;padding-left:18px;border-left:4px solid var(--orange)}.quad.gold{border-left-color:var(--gold)}.quad.grey{border-left-color:#B7AE9F}.quad.brown{border-left-color:var(--brown)}.quad-label{display:flex;align-items:center;gap:9px;font-family:'PlexMonoB',monospace;font-size:15px;color:#B9AE9C;letter-spacing:.55px}.dot{width:13px;height:13px;border-radius:3px;background:var(--orange)}.gold .dot{background:var(--gold)}.grey .dot{background:#B7AE9F}.brown .dot{background:var(--brown)}.quad h3{margin-top:8px;font-family:"Noto Serif TC","Songti TC",serif;font-size:27px;font-weight:900;line-height:1.25;letter-spacing:3px;color:var(--cream)}
+	.q-stock{padding:12px 0 9px;border-bottom:1px solid rgba(216,205,186,.2)}.q-stock:last-of-type{border-bottom:0}.q-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px}.q-name{font-family:"Noto Serif TC","Songti TC",serif;font-size:21px;font-weight:900;letter-spacing:1.2px;color:var(--cream);white-space:nowrap}.q-code{font-family:'PlexMono',monospace;font-size:13px;color:#8C8273}.q-price{font-family:'Gloock',serif;font-size:27px;white-space:nowrap}.q-sig{margin-top:3px;font-size:16px;font-weight:500;line-height:1.28;color:#CDC4B2}.q-sig b{font-weight:900;color:var(--cream)}.q-tag{display:inline-block;margin-left:6px;padding:2px 7px;border:1.5px solid var(--gold);border-radius:12px;font-size:12px;font-weight:900;color:var(--gold);vertical-align:2px;white-space:nowrap}.q-disclosure{margin-top:6px;font-size:15px;font-weight:700;line-height:1.32;color:#B9AE9C}
   </style>
 </head>
 <body data-subject="macro">
@@ -1245,7 +1225,7 @@ body{font-family:"Noto Sans TC",sans-serif;padding:40px;display:flex;flex-wrap:w
         <div class="cover-kicker">${coverKickerCopy}</div>
         <h1 class="cover-title">下週<br>誰先表態？</h1>
         <div class="cover-week">下週＝<span class="range" data-period-start="${predictionStart}" data-period-end="${predictionEnd}"></span></div>
-        <p class="cover-sub">下週 ${selected.length} 檔，埋伏 ${q1CoverCount} 檔。<br><span class="o">旺矽只留一席</span>；其餘 ${nonQ1Count} 檔看發動與風險。</p>
+        <p class="cover-sub">下週 ${selected.length} 檔，<span class="o">埋伏 ${q1CoverCount} 檔</span>；<br>其餘 ${nonQ1Count} 檔看發動與風險。</p>
       </div>
       <div class="wm">表態</div>
       <div class="foot"><span>觀念分享 · 非投資建議</span><span>看籌碼方向，不是買進排序</span></div>
@@ -1261,16 +1241,15 @@ body{font-family:"Noto Sans TC",sans-serif;padding:40px;display:flex;flex-wrap:w
         <div class="score-item"><span class="n" data-score="hit">${scoreCounts.中}</span><span class="t">中</span></div>
         <div class="score-item"><span class="n miss" data-score="miss">${scoreCounts.失準}</span><span class="t">失準</span></div>
         <div class="score-item"><span class="n" data-score="tbd">${scoreCounts.平手}</span><span class="t">平手</span></div>
-        <div class="strip-note"><b>${hitCount} 中／${openingItems.length} 檔</b><br>扣 ${scoreCounts.平手} 平手後 ${hitCount}／${denominator}</div>
+        <div class="strip-note"><b>${hitCount} 中／${openingItems.length} 檔</b></div>
       </div>
       <table class="open-table" aria-label="${escapeHtml(scoring.call_episode)} 卡④點名 ${openingItems.length} 檔逐檔驗證">
         <colgroup><col><col><col></colgroup>
         <thead><tr><th>上週 call</th><th>本週實際</th><th>判定</th></tr></thead>
         <tbody>${openingRows}</tbody>
       </table>
-      <div class="ruling-disclosure">${postResultRulingDisclosureHtml}</div>
       <div class="wm">開獎</div>
-      <div class="foot"><span>本週實際窗 <span data-date="${actualStart}"></span>→<span data-date="${asOf}"></span></span><span>公司行動採還原總報酬</span></div>
+      <div class="foot"><span>本週實際窗 <span data-date="${actualStart}"></span>→<span data-date="${asOf}"></span></span><span>漲跌幅已納入除權息</span></div>
     </div>
   </section>
 
@@ -1278,14 +1257,14 @@ body{font-family:"Noto Sans TC",sans-serif;padding:40px;display:flex;flex-wrap:w
     <div class="layer">
       <div class="top"><span class="brand">韭菜之聲 EP.${episode} · ${PUBLIC_SERIES_LABEL}</span><span class="pg">截至 <span data-date="${asOf}"></span> · 3/4</span></div>
       <h2 class="inner-title">下週 <span class="o">${selected.length} 檔</span>籌碼</h2>
-      <p class="inner-note">①新埋伏策略 ${q1CoverCount} 檔・② ${q2Selected.length} 檔・③ ${q3Selected.length} 檔・④ ${q4Selected.length} 檔｜觀察週 <span data-period-start="${predictionStart}" data-period-end="${predictionEnd}"></span></p>
+      <p class="inner-note">① ${q1CoverCount} 檔・② ${q2Selected.length} 檔・③ ${q3Selected.length} 檔・④ ${q4Selected.length} 檔｜觀察週 <span data-period-start="${predictionStart}" data-period-end="${predictionEnd}"></span></p>
       <table class="matrix" aria-label="下週 ${selected.length} 檔四象限籌碼總覽">
         <colgroup><col><col><col><col><col></colgroup>
-        <thead><tr><th>代表股</th><th>外資</th><th>投信</th><th>週報酬</th><th>四象限</th></tr></thead>
+        <thead><tr><th>代表股</th><th>外資</th><th>投信</th><th>週報酬</th><th>位置</th></tr></thead>
         <tbody>${matrixRows}</tbody>
       </table>
       <div class="wm">籌碼</div>
-      <div class="foot"><span>①以研究選股，籌碼只揭露風險 · ②③④實掃 ${fmtInt(marketEvidenceCount)} 檔</span><span>① ${q1CoverCount} · ② ${q2Selected.length} · ③ ${q3Selected.length} · ④ ${q4Selected.length}</span></div>
+      <div class="foot"><span>上市／上櫃普通股 · 單位：張</span><span>① ${q1CoverCount} · ② ${q2Selected.length} · ③ ${q3Selected.length} · ④ ${q4Selected.length}</span></div>
     </div>
   </section>
 
@@ -1293,31 +1272,28 @@ body{font-family:"Noto Sans TC",sans-serif;padding:40px;display:flex;flex-wrap:w
     <div class="layer">
       <div class="top"><span class="brand">韭菜之聲 EP.${episode} · ${PUBLIC_SERIES_LABEL}</span><span class="pg">截至 <span data-date="${asOf}"></span> · 4/4</span></div>
       <h2 class="inner-title">埋伏格 <span class="o">${q1CoverCount} 檔</span></h2>
-      <p class="inner-note">①先找預期差與下週催化；籌碼只能扣分或否決，不能提名。</p>
       <p class="register-note">觀察週 <span data-date="${predictionStart}"></span>–<span data-date="${predictionEnd}"></span>｜EP${nextRevealEpisode} 逐檔開獎。</p>
       <div class="quad-list" id="quadrant-ranking">
         <article class="quad" data-quadrant="1">
-          <div class="quad-label"><span class="dot"></span>① 下週有催化＋股價未反映</div><h3>值得埋伏 · 最多兩檔</h3><div class="rule">${q1RuleHtml}</div>
+          <div class="quad-label"><span class="dot"></span>① 埋伏股</div><h3>值得埋伏</h3>
 ${q1Stocks}
-${q1Cash}
         </article>
         <article class="quad gold" data-quadrant="2">
-          <div class="quad-label"><span class="dot"></span>② 法人買＋價已噴</div><h3>已發動 · 追高別上</h3><div class="rule">新進要週漲逾 20% · 續留要外資投信各買超 500 張</div>
+          <div class="quad-label"><span class="dot"></span>② 法人買＋價已噴</div><h3>已發動 · 追高別上</h3>
 ${q2Stocks}
         </article>
         <article class="quad grey" data-quadrant="3">
-          <div class="quad-label"><span class="dot"></span>${escapeHtml(Q3_PUBLIC_CARD_LABEL)}</div><h3>雙賣，流出要避</h3><div class="rule">相對所屬市場指數差在 ±5 個百分點內</div>
+          <div class="quad-label"><span class="dot"></span>${escapeHtml(Q3_PUBLIC_CARD_LABEL)}</div><h3>雙賣，流出要避</h3>
 ${q3Stocks}
         </article>
         <article class="quad brown" data-quadrant="4">
-          <div class="quad-label"><span class="dot"></span>④ 外資投信對做／背離</div><h3>看戲別當佈局</h3><div class="rule">總報酬低於 5%＝中 · 5%–10%＝平手 · 超過 10%＝失準</div>
+          <div class="quad-label"><span class="dot"></span>④ 外資投信對做／背離</div><h3>看戲別當佈局</h3>
 ${q4Stocks}
 ${q4Disclosure}
         </article>
       </div>
-      <div class="quad-take"><strong>${quadrantTakeCopy}</strong></div>
       <div class="wm">表態</div>
-      <div class="foot"><span>①新埋伏策略 · ②③④籌碼分類 · 四格呈現</span><span>觀念分享 · 非投資建議</span></div>
+      <div class="foot"><span>下週 ${selected.length} 檔 · 四象限觀察</span><span>觀念分享 · 非投資建議</span></div>
     </div>
   </section>
 
@@ -1385,6 +1361,13 @@ const customQa = await page.evaluate(() => {
   const quadrantTextById = Object.fromEntries([...quadrants.querySelectorAll('[data-quadrant]')].map((quad) => [quad.dataset.quadrant, quad.innerText]))
   const matrixText = matrix.innerText
   const processLeakPatterns = [/候選池/, /shadow/i, /不記分/, /不是預測題/, /來源名單不同/, /退場/]
+  const strategyLeakPhrases = [
+    '最多兩檔', '第二席留現金', '本週兩席都留現金', '只留一席', '只發一席',
+    '新埋伏策略', '研究選股', '供應鏈位置', '獲利品質', '預期差', '下週催化', '同層比較',
+    '籌碼只能扣分或否決', '不能提名', '週一開盤→週五收盤', '深挖 4 檔之後',
+  ]
+  const openingProcessPhrases = ['對大盤尺', '個股報酬尺', '錄後新尺', '錄後改尺', '原尺：', '新尺：', '對主持人有利']
+  const quadrantArticles = [...quadrants.querySelectorAll('[data-quadrant]')]
   return {
     roles: cards.map((card) => card.dataset.role),
     backgrounds: cards.map((card) => getComputedStyle(card).backgroundColor),
@@ -1400,6 +1383,13 @@ const customQa = await page.evaluate(() => {
     quadrantTextById,
     emptySignals: [...quadrants.querySelectorAll('.q-empty')].length + (quadrants.innerText.match(/NO SIGNAL/g) ?? []).length,
     matrixProcessLeaks: processLeakPatterns.filter((pattern) => pattern.test(matrixText)).map((pattern) => pattern.source),
+    publicStrategyLeaks: strategyLeakPhrases.filter((phrase) => bodyText.includes(phrase)),
+    openingProcessLeaks: openingProcessPhrases.filter((phrase) => openingText.includes(phrase)),
+    quadrantRuleCount: quadrantArticles.reduce((sum, article) => sum + article.querySelectorAll('.rule').length, 0),
+    quadrantSignalCount: quadrants.querySelectorAll('.q-sig').length,
+    cashCount: quadrants.querySelectorAll('.q-cash').length,
+    takeCount: quadrants.querySelectorAll('.quad-take').length,
+    rulingDisclosureCount: document.querySelectorAll('[data-role="opening"] .ruling-disclosure').length,
     forbiddenMetaphor: (bodyText.match(/(?<!平)手/g) ?? []).length,
     lowercasePp: (document.documentElement.outerHTML.match(/pp/g) ?? []).length,
     coverTitle: document.querySelector('.cover-title')?.innerText.replace(/\s+/g, ''),
@@ -1409,9 +1399,8 @@ const customQa = await page.evaluate(() => {
     matrixText,
     quadrantsText: quadrants.innerText,
     footerOpening: document.querySelector('[data-role="opening"] .foot')?.innerText ?? '',
-    rulingDisclosure: document.querySelector('[data-role="opening"] .ruling-disclosure')?.innerText ?? '',
     q3Label: quadrants.querySelector('[data-quadrant="3"] .quad-label')?.innerText.trim() ?? '',
-    q1Rule: quadrants.querySelector('[data-quadrant="1"] .rule')?.innerText.trim() ?? '',
+    q1Label: quadrants.querySelector('[data-quadrant="1"] .quad-label')?.innerText.trim() ?? '',
     legacyQ3: bodyText.includes('法人賣＋價跌'),
     forbiddenQ1Claims: ['資金偏多', '小買'].filter((phrase) => bodyText.includes(phrase)),
   }
@@ -1440,30 +1429,35 @@ for (const quadrant of emptyQuadrants) {
   if (/(?:NO SIGNAL|空榜|暫無|無訊號|0\s*檔)/.test(customQa.quadrantTextById[String(quadrant)] ?? '')) customErrors.push(`Q${quadrant} 空格 quadrant 內出現 placeholder`)
 }
 if (customQa.matrixProcessLeaks.length) customErrors.push(`卡③出現內部過程語 ${customQa.matrixProcessLeaks.join('、')}`)
+if (customQa.publicStrategyLeaks.length) customErrors.push(`公開卡洩漏策略資產：${customQa.publicStrategyLeaks.join('、')}`)
+if (customQa.openingProcessLeaks.length) customErrors.push(`卡②出現內部判定用語：${customQa.openingProcessLeaks.join('、')}`)
+if (customQa.quadrantRuleCount) customErrors.push(`hybrid 卡④不得公開四格門檻，實際 ${customQa.quadrantRuleCount} 段`)
+if (customQa.quadrantSignalCount) customErrors.push(`卡④只呈現分格結果，不得重複卡③籌碼，實際 ${customQa.quadrantSignalCount} 段`)
+if (customQa.cashCount) customErrors.push(`公開卡不得揭露未用席次，實際 ${customQa.cashCount} 段`)
+if (customQa.takeCount) customErrors.push(`公開卡不得附加策略理由小作文，實際 ${customQa.takeCount} 段`)
+if (customQa.rulingDisclosureCount) customErrors.push(`卡②不得公開錄後改尺製程，實際 ${customQa.rulingDisclosureCount} 段`)
 if (customQa.forbiddenMetaphor) customErrors.push(`卡面出現 ${customQa.forbiddenMetaphor} 個非「平手」的手字`)
 if (customQa.lowercasePp) customErrors.push(`HTML 出現 ${customQa.lowercasePp} 個 pp`)
 if (customQa.coverTitle !== '下週誰先表態？') customErrors.push(`cover title=${customQa.coverTitle}`)
 if (customQa.kicker !== coverKickerCopy) customErrors.push(`kicker=${customQa.kicker}`)
 if (customQa.coverSub !== coverSubCopy.replace(/\s+/g, '')) customErrors.push(`cover sub=${customQa.coverSub}`)
 if (customQa.q3Label !== Q3_PUBLIC_CARD_LABEL) customErrors.push(`Q3 label=${customQa.q3Label}`)
-if (customQa.q1Rule.replace(/\s+/gu, ' ') !== q1RuleCopy) customErrors.push(`Q1 rule=${customQa.q1Rule}`)
+if (customQa.q1Label !== '① 埋伏股') customErrors.push(`Q1 label=${customQa.q1Label}`)
 if (customQa.forbiddenQ1Claims.length) customErrors.push(`Q1 出現未定義文案：${customQa.forbiddenQ1Claims.join('、')}`)
 if (customQa.legacyQ3) customErrors.push('卡面仍有舊 Q3「法人賣＋價跌」')
 for (const phrase of [
   `EP48 四象限卡 · ${openingItems.length}檔開獎`,
   `${hitCount} 中／${openingItems.length} 檔`,
-  `扣 ${scoreCounts.平手} 平手後 ${hitCount}／${denominator}`,
 ]) if (!customQa.openingText.includes(phrase)) customErrors.push(`卡②缺 ${phrase}`)
-for (const phrase of ['發的表', '母體＝', '計算期間', '兩格找機會', '兩格擋風險', '其餘照各格']) {
+for (const phrase of ['發的表', '母體＝', '計算期間', '兩格找機會', '兩格擋風險', '其餘照各格', '扣 1 平手後']) {
   if (customQa.openingText.includes(phrase)) customErrors.push(`卡②禁用 ${phrase}`)
 }
-for (const phrase of ['本週實際窗', '公司行動採還原總報酬']) if (!customQa.footerOpening.includes(phrase)) customErrors.push(`開獎 footer 缺 ${phrase}`)
-for (const phrase of rulingDisclosureClaims) if (!customQa.rulingDisclosure.includes(phrase)) customErrors.push(`卡②事後改尺揭露缺 ${phrase}`)
+for (const phrase of ['本週實際窗', '漲跌幅已納入除權息']) if (!customQa.footerOpening.includes(phrase)) customErrors.push(`開獎 footer 缺 ${phrase}`)
 if (customQa.footerOpening.includes('平手不進分母')) customErrors.push('開獎 footer 重複分母規則')
 if (customQa.footerOpening.includes('baseline 留痕')) customErrors.push('開獎 footer 仍有 baseline 留痕')
 for (const phrase of [
   `下週 ${selected.length} 檔籌碼`,
-  `①新埋伏策略 ${q1CoverCount} 檔・② ${q2Selected.length} 檔・③ ${q3Selected.length} 檔・④ ${q4Selected.length} 檔`,
+  `① ${q1CoverCount} 檔・② ${q2Selected.length} 檔・③ ${q3Selected.length} 檔・④ ${q4Selected.length} 檔`,
   `① ${q1CoverCount} · ② ${q2Selected.length} · ③ ${q3Selected.length} · ④ ${q4Selected.length}`,
 ]) if (!customQa.matrixText.includes(phrase)) customErrors.push(`卡③缺 ${phrase}`)
 for (const phrase of ['本週法人雙買', '上週雙買訊號池', '來源名單不同', '退場']) {

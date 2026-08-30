@@ -25,23 +25,72 @@ import fs from 'node:fs'
 import path from 'node:path'
 import crypto from 'node:crypto'
 import { execFileSync } from 'node:child_process'
+import { fileURLToPath } from 'node:url'
 
 import { inspectCardOutputApplicability } from './lib/card-output-applicability.mjs'
 
 const podcastDir = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..')
 const epArg = process.argv[2]
 if (!epArg) { console.error('用法：node tools/check-card-source-alignment.mjs ep42 [--record]'); process.exit(2) }
+if (!/^ep[1-9]\d*$/u.test(epArg)) {
+  console.error('episode 必須是 canonical lowercase basename（例如 ep50）；拒絕路徑、uppercase、leading zero 與 dot alias')
+  process.exit(2)
+}
+const episodeNumber = Number.parseInt(epArg.slice(2), 10)
+const strictReceiptSchema = Number.isInteger(episodeNumber) && episodeNumber >= 50
 const epDir = path.join(podcastDir, epArg)
 if (!fs.existsSync(epDir)) { console.error(`找不到 ${epArg}/`); process.exit(2) }
+const canonicalPodcastDir = fs.realpathSync(podcastDir)
+const canonicalEpDir = fs.realpathSync(epDir)
+if (path.dirname(canonicalEpDir) !== canonicalPodcastDir || path.basename(canonicalEpDir) !== epArg) {
+  console.error('episode 目錄必須是 podcastDir 的 direct canonical child，拒絕 symlink／alias')
+  process.exit(2)
+}
 const record = process.argv.includes('--record')
 const reconcilePublished = process.argv.includes('--reconcile-published')
 const arg = (name) => {
   const index = process.argv.indexOf(name)
-  return index === -1 ? null : process.argv[index + 1]
+  const value = index === -1 ? null : process.argv[index + 1]
+  return value && !value.startsWith('--') ? value : null
+}
+const fontRebaseline = process.argv.includes('--font-rebaseline')
+if (process.argv.includes('--recover-legacy-font-bootstrap')) {
+  console.error('❌ --recover-legacy-font-bootstrap 已永久停用；不得繞過 malformed receipt guard')
+  process.exit(2)
 }
 if (record && reconcilePublished) {
   console.error('❌ --record 與 --reconcile-published 不得同時使用')
   process.exit(2)
+}
+if (fontRebaseline && !record && !reconcilePublished) {
+  console.error('❌ --font-rebaseline 只能搭配 --record 或 --reconcile-published 使用')
+  process.exit(2)
+}
+// Audit 欄位要能被人眼辨識。Unicode White_Space、format/control characters 都不能
+// 單獨冒充 reason／reviewer；寫入前也用同一 canonical form，避免 receipt 留下隱形身份。
+const canonicalVisibleAuditText = (value) => String(value ?? '')
+  .normalize('NFKC')
+  .replace(/\p{Default_Ignorable_Code_Point}/gu, '')
+  .replace(/[\p{Cf}\p{Cc}\u115F\u1160\u3164\uFFA0]/gu, '')
+  .replace(/\p{White_Space}+/gu, ' ')
+  .trim()
+const hasVisibleAuditIdentity = (value) => /[\p{L}\p{N}]/u.test(canonicalVisibleAuditText(value))
+const isCanonicalVisibleAuditText = (value) => (
+  typeof value === 'string' &&
+  value === canonicalVisibleAuditText(value) &&
+  hasVisibleAuditIdentity(value)
+)
+const fontRebaselineReason = canonicalVisibleAuditText(arg('--reason'))
+const fontRebaselineReviewer = canonicalVisibleAuditText(arg('--reviewed-by'))
+if (fontRebaseline) {
+  const missing = [
+    ['--reason', fontRebaselineReason],
+    ['--reviewed-by', fontRebaselineReviewer],
+  ].filter(([, value]) => !hasVisibleAuditIdentity(value)).map(([flag]) => flag)
+  if (missing.length) {
+    console.error(`❌ --font-rebaseline 缺必要參數：${missing.join('、')}`)
+    process.exit(2)
+  }
 }
 const receiptPath = path.join(epDir, 'card-render-receipt.json')
 
@@ -49,6 +98,7 @@ const sha = (buf) => crypto.createHash('sha256').update(buf).digest('hex')
 
 // 資料源：這集有哪些 canonical artifact
 const SOURCES = [
+  'deliverables.json',
   'sector-board.json',
   'market-pack.json',
   'published-calls.json',
@@ -113,6 +163,35 @@ const rolesForCards = (cardRels) => {
   } catch { return [] }
 }
 
+const cardRoleProjection = (cardRels) => {
+  const wanted = new Set(cardRels)
+  const assignments = new Map(cardRels.map((rel) => [rel, new Set()]))
+  const errors = []
+  let manifest
+  try {
+    manifest = JSON.parse(fs.readFileSync(path.join(epDir, 'deliverables.json'), 'utf8'))
+  } catch (error) {
+    return { mapping: {}, errors: [`deliverables.json 無法建立 card→role mapping：${error.message}`] }
+  }
+  for (const [role, value] of Object.entries(manifest.artifacts ?? {})) {
+    for (const rel of artifactPaths(value)) {
+      if (wanted.has(rel)) assignments.get(rel).add(role)
+    }
+  }
+  const mapping = {}
+  for (const rel of [...assignments.keys()].sort()) {
+    const roles = [...assignments.get(rel)].sort()
+    if (roles.length !== 1) {
+      errors.push(`${rel} 必須恰好對應一個 deliverables role，實際 ${roles.length} 個${roles.length ? `：${roles.join('、')}` : ''}`)
+    } else mapping[rel] = roles[0]
+  }
+  return { mapping, errors }
+}
+
+const sharedDependencyPaths = (fingerprint) => [...new Set(
+  (fingerprint?.shared ?? []).map((item) => String(item).split(':')[0]),
+)].sort()
+
 const WEEKLY_TAIWAN_WATCH_RENDER_FILES = Object.freeze([
   'tools/collect-weekly-taiwan-watch-calendar.mjs',
   'tools/build-weekly-taiwan-watch.mjs',
@@ -120,6 +199,56 @@ const WEEKLY_TAIWAN_WATCH_RENDER_FILES = Object.freeze([
   'tools/lib/weekly-taiwan-watch.mjs',
   'tools/lib/weekly-taiwan-watch-render.mjs',
 ])
+
+const cssUnescape = (value) => value.replace(/\\(?:([0-9a-f]{1,6})[\t\n\f\r ]?|([^\n\r\f0-9a-f]))/giu, (_, hex, escaped) => (
+  hex ? String.fromCodePoint(Number.parseInt(hex, 16)) : escaped
+))
+
+const collectLocalFontFiles = () => {
+  const fontFiles = new Map()
+  const stylePattern = /<style\b[^>]*>([\s\S]*?)<\/style\s*>/giu
+  const fontFacePattern = /@font-face\s*\{([\s\S]*?)\}/giu
+  const urlPattern = /url\(\s*(?:"((?:\\.|[^"\\])*)"|'((?:\\.|[^'\\])*)'|([^)]*?))\s*\)/giu
+
+  for (const { rel, abs } of population.htmlFiles) {
+    const html = fs.readFileSync(abs, 'utf8')
+    for (const styleMatch of html.matchAll(stylePattern)) {
+      // CSS comments are not declarations. Remove them before looking for @font-face,
+      // otherwise a commented-out local font would become a fake render dependency.
+      const css = styleMatch[1].replace(/\/\*[\s\S]*?\*\//gu, '')
+      for (const faceMatch of css.matchAll(fontFacePattern)) {
+        for (const urlMatch of faceMatch[1].matchAll(urlPattern)) {
+          const raw = cssUnescape(String(urlMatch[1] ?? urlMatch[2] ?? urlMatch[3] ?? '').trim())
+          if (!/^file:/iu.test(raw)) continue
+          let url
+          let fontPath
+          try {
+            url = new URL(raw).href
+            fontPath = path.resolve(fileURLToPath(url))
+            try { fontPath = fs.realpathSync(fontPath) } catch { /* resolved path remains fail-closed below */ }
+          } catch (error) {
+            throw new Error(`${rel} 的 @font-face file URL 無法解析：${raw}（${error.message}）`)
+          }
+          if (!fs.existsSync(fontPath) || !fs.statSync(fontPath).isFile()) {
+            throw new Error(`${rel} 的 @font-face 字型檔不存在或不是檔案：${fontPath}`)
+          }
+          const prior = fontFiles.get(url) ?? {
+            url,
+            path: fontPath,
+            sha256: sha(fs.readFileSync(fontPath)),
+            declared_in: [],
+          }
+          prior.declared_in.push(rel)
+          fontFiles.set(url, prior)
+        }
+      }
+    }
+  }
+
+  return [...fontFiles.values()]
+    .map((entry) => ({ ...entry, declared_in: [...new Set(entry.declared_in)].sort() }))
+    .sort((a, b) => a.url.localeCompare(b.url))
+}
 
 const renderFingerprint = (activeRoles = []) => {
   // **只收會影響 render 出來的畫面的東西。**
@@ -169,7 +298,7 @@ const renderFingerprint = (activeRoles = []) => {
     }
   }
   walk(epDir)
-  return { shared: parts, episode_local: local.sort() }
+  return { shared: parts, episode_local: local.sort(), font_files: collectLocalFontFiles() }
 }
 
 // decoded 像素 hash：解到 **RGBA 原始位元組**再 hash。
@@ -232,6 +361,252 @@ const nowStamp = () => new Intl.DateTimeFormat('sv-SE', {
   timeStyle: 'medium',
 }).format(new Date())
 
+// `--record` 是把同一批 source／renderer／pixels 寫成 receipt，不是把新的字型集合
+// 重新宣布成可信。既有 receipt 之後，path／SHA／URL／宣告來源任一改變都必須留下
+// rebaseline audit；只有真正首次 record 沒有 before baseline，才可直接建立。
+const canonicalFontPath = (fontPath) => {
+  const resolved = path.resolve(String(fontPath ?? ''))
+  try { return fs.realpathSync(resolved) } catch { return resolved }
+}
+
+const canonicalFontFileSet = (fontFiles) => (Array.isArray(fontFiles) ? fontFiles : [])
+  .map((entry) => ({
+    url: String(entry?.url ?? ''),
+    path: canonicalFontPath(entry?.path),
+    sha256: String(entry?.sha256 ?? ''),
+    declared_in: Array.isArray(entry?.declared_in)
+      ? [...new Set(entry.declared_in.map((value) => String(value)))].sort()
+      : [],
+  }))
+  .sort((a, b) => JSON.stringify(a).localeCompare(JSON.stringify(b)))
+
+const canonicalFontSetChanged = (priorReceipt, after) => {
+  if (!priorReceipt) return false
+  const before = priorReceipt.render_fingerprint?.font_files ?? []
+  return JSON.stringify(canonicalFontFileSet(before)) !== JSON.stringify(canonicalFontFileSet(after))
+}
+
+const sameCanonicalFonts = (left, right) => (
+  JSON.stringify(canonicalFontFileSet(left)) === JSON.stringify(canonicalFontFileSet(right))
+)
+
+const canonicalFontArrayErrors = (value, label) => {
+  if (!Array.isArray(value)) return [`${label} 必須是 array`]
+  const errors = []
+  for (const [index, entry] of value.entries()) {
+    if (!entry || typeof entry !== 'object' || Array.isArray(entry)) {
+      errors.push(`${label}[${index}] 必須是 object`)
+      continue
+    }
+    const keys = Object.keys(entry).sort()
+    const expectedKeys = ['declared_in', 'path', 'sha256', 'url']
+    if (JSON.stringify(keys) !== JSON.stringify(expectedKeys)) errors.push(`${label}[${index}] 欄位不是 closed schema`)
+    if (!/^file:/u.test(String(entry.url ?? ''))) errors.push(`${label}[${index}].url 必須是 file URL`)
+    if (!path.isAbsolute(String(entry.path ?? ''))) errors.push(`${label}[${index}].path 必須是 absolute canonical path`)
+    if (!/^[a-f0-9]{64}$/u.test(String(entry.sha256 ?? ''))) errors.push(`${label}[${index}].sha256 格式錯誤`)
+    if (!Array.isArray(entry.declared_in) || !entry.declared_in.length) errors.push(`${label}[${index}].declared_in 必須非空`)
+  }
+  if (!errors.length && JSON.stringify(value) !== JSON.stringify(canonicalFontFileSet(value))) {
+    errors.push(`${label} 必須使用 canonical path／排序／宣告來源`)
+  }
+  return errors
+}
+
+const auditHistoryErrors = (receipt, { required = false } = {}) => {
+  if (!Object.hasOwn(receipt ?? {}, 'audit_history')) {
+    return required ? ['receipt 缺明列 audit_history'] : []
+  }
+  const history = receipt.audit_history
+  if (!Array.isArray(history)) return ['audit_history 必須是 array']
+  const errors = []
+  let previousAfter = null
+  for (const [index, entry] of history.entries()) {
+    const label = `audit_history[${index}]`
+    if (!entry || typeof entry !== 'object' || Array.isArray(entry)) {
+      errors.push(`${label} 必須是 object`)
+      continue
+    }
+    const keys = Object.keys(entry).sort()
+    const expectedKeys = ['action', 'after', 'before', 'reason', 'recorded_at', 'reviewed_by']
+    if (JSON.stringify(keys) !== JSON.stringify(expectedKeys)) errors.push(`${label} 欄位不是 closed schema`)
+    if (entry.action !== 'font_files_rebaseline') errors.push(`${label}.action 必須是 font_files_rebaseline`)
+    if (!/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$/u.test(String(entry.recorded_at ?? ''))) errors.push(`${label}.recorded_at 格式錯誤`)
+    if (!isCanonicalVisibleAuditText(entry.reason)) errors.push(`${label}.reason 必須是 canonical visible Letter/Number text`)
+    if (!isCanonicalVisibleAuditText(entry.reviewed_by)) errors.push(`${label}.reviewed_by 必須是 canonical visible Letter/Number text`)
+    errors.push(...canonicalFontArrayErrors(entry.before, `${label}.before`))
+    errors.push(...canonicalFontArrayErrors(entry.after, `${label}.after`))
+    if (Array.isArray(entry.before) && Array.isArray(entry.after) && sameCanonicalFonts(entry.before, entry.after)) {
+      errors.push(`${label} before/after 不得相等`)
+    }
+    if (previousAfter && Array.isArray(entry.before) && !sameCanonicalFonts(previousAfter, entry.before)) {
+      errors.push(`${label}.before 沒接上前一筆 after`)
+    }
+    if (Array.isArray(entry.after)) previousAfter = entry.after
+  }
+  const currentFonts = receipt?.render_fingerprint?.font_files ?? []
+  errors.push(...canonicalFontArrayErrors(currentFonts, 'render_fingerprint.font_files'))
+  if (history.length && Array.isArray(history.at(-1)?.after) && !sameCanonicalFonts(history.at(-1).after, currentFonts)) {
+    errors.push('audit_history 最後一筆 after 沒接到 current font_files')
+  }
+  return errors
+}
+
+const historyTransitionErrors = (receipt, prior, label) => {
+  if (!prior) return []
+  const errors = []
+  const currentHistory = Array.isArray(receipt?.audit_history) ? receipt.audit_history : []
+  const priorHistory = Array.isArray(prior?.audit_history) ? prior.audit_history : []
+  if (currentHistory.length < priorHistory.length ||
+      JSON.stringify(currentHistory.slice(0, priorHistory.length)) !== JSON.stringify(priorHistory)) {
+    errors.push(`${label} audit_history 不是 prior history 的完整 prefix 延伸`)
+    return errors
+  }
+  const priorFonts = prior?.render_fingerprint?.font_files ?? []
+  const currentFonts = receipt?.render_fingerprint?.font_files ?? []
+  if (currentHistory.length === priorHistory.length) {
+    if (!sameCanonicalFonts(priorFonts, currentFonts)) errors.push(`${label} font set 改變但沒有 append audit`)
+  } else if (!sameCanonicalFonts(currentHistory[priorHistory.length]?.before, priorFonts)) {
+    errors.push(`${label} 第一筆新增 audit.before 沒接到 prior font_files`)
+  }
+  return errors
+}
+
+const sharedFingerprintErrors = (storedFingerprint, currentFingerprint, label = 'render_fingerprint') => {
+  const errors = []
+  const stored = storedFingerprint?.shared
+  const current = currentFingerprint?.shared
+  if (!Array.isArray(stored)) return [`${label}.shared 必須是 array`]
+  if (!Array.isArray(current)) return [`${label} current shared 必須是 array`]
+  const toMap = (entries, side) => {
+    const map = new Map()
+    for (const item of entries) {
+      const text = String(item)
+      const split = text.lastIndexOf(':')
+      const dependencyPath = split > 0 ? text.slice(0, split) : ''
+      if (!dependencyPath || map.has(dependencyPath)) errors.push(`${label}.${side} shared dependency path 不得缺漏或重複：${dependencyPath || text}`)
+      map.set(dependencyPath, text)
+    }
+    return map
+  }
+  const storedMap = toMap(stored, 'stored')
+  const currentMap = toMap(current, 'current')
+  const derivedPaths = [...storedMap.keys()].sort()
+  if (JSON.stringify(storedFingerprint?.shared_dependency_paths) !== JSON.stringify(derivedPaths)) {
+    errors.push(`${label}.shared 衍生 paths 必須 exact 等於 stored shared_dependency_paths`)
+  }
+  if (storedMap.size !== currentMap.size ||
+      [...storedMap].some(([key, value]) => currentMap.get(key) !== value)) {
+    errors.push(`${label}.shared expected/current map size、key、hash 必須 exact 相等`)
+  }
+  return errors
+}
+
+const strictReceiptErrors = (receipt, currentCardRels, currentFingerprint, { headPrior = null } = {}) => {
+  const errors = []
+  if (receipt?.schema_version !== 2) errors.push('EP50+ receipt.schema_version 必須是 2')
+  errors.push(...auditHistoryErrors(receipt, { required: true }))
+  const receiptCardRels = Array.isArray(receipt?.cards) ? receipt.cards.map((card) => card?.rel) : []
+  if (new Set(receiptCardRels).size !== receiptCardRels.length ||
+      JSON.stringify([...receiptCardRels].sort()) !== JSON.stringify([...currentCardRels].sort())) {
+    errors.push('receipt cards 必須與 rendered card population exact 一對一且不得重複')
+  }
+  const projection = cardRoleProjection(currentCardRels)
+  errors.push(...projection.errors)
+  if (JSON.stringify(receipt?.card_roles) !== JSON.stringify(projection.mapping)) {
+    errors.push('receipt.card_roles 與 current deliverables 的 card→role exact mapping 不一致')
+  }
+  const expectedPaths = sharedDependencyPaths(currentFingerprint)
+  if (JSON.stringify(receipt?.render_fingerprint?.shared_dependency_paths) !== JSON.stringify(expectedPaths)) {
+    errors.push('render_fingerprint.shared_dependency_paths 與 current exact shared dependency path set 不一致')
+  }
+  errors.push(...sharedFingerprintErrors(receipt?.render_fingerprint, currentFingerprint))
+  if (headPrior && headPrior !== receipt) errors.push(...historyTransitionErrors(receipt, headPrior, 'git HEAD→working'))
+  if (receipt?.binding_mode === 'retrospective_public_artifact_reconciliation') {
+    if (!Array.isArray(receipt.superseded_receipts)) errors.push('retrospective receipt.superseded_receipts 必須是 array')
+    else if (receipt.superseded_receipts.length) {
+      const immediate = receipt.superseded_receipts.at(-1)?.receipt
+      if (!immediate || typeof immediate !== 'object') errors.push('retrospective receipt 缺 immediate superseded prior receipt')
+      else errors.push(...historyTransitionErrors(receipt, immediate, 'superseded immediate prior→current'))
+    }
+  }
+  return errors
+}
+
+const strictReceiptFields = (fingerprint, cardRels) => {
+  const projection = cardRoleProjection(cardRels)
+  if (projection.errors.length) throw new Error(projection.errors.join('；'))
+  return {
+    schema_version: 2,
+    card_roles: projection.mapping,
+    render_fingerprint: {
+      ...fingerprint,
+      shared_dependency_paths: sharedDependencyPaths(fingerprint),
+    },
+  }
+}
+
+const strictPriorControlPlaneErrors = (prior, fingerprint, cardRels) => {
+  if (prior?.schema_version !== 2) return []
+  const errors = []
+  const projection = cardRoleProjection(cardRels)
+  errors.push(...projection.errors)
+  if (JSON.stringify(prior.card_roles) !== JSON.stringify(projection.mapping)) {
+    errors.push('prior card_roles 與 current card→role exact mapping 不一致；不得用 writer 洗掉 role remap')
+  }
+  const currentPaths = sharedDependencyPaths(fingerprint)
+  if (JSON.stringify(prior.render_fingerprint?.shared_dependency_paths) !== JSON.stringify(currentPaths)) {
+    errors.push('prior shared_dependency_paths 與 current exact path set 不一致；不得用 writer 洗掉 dependency drift')
+  }
+  errors.push(...sharedFingerprintErrors(prior.render_fingerprint, fingerprint, 'prior render_fingerprint'))
+  return errors
+}
+
+const parseReceiptText = (text, label) => {
+  try {
+    const receipt = JSON.parse(text)
+    if (!receipt || typeof receipt !== 'object' || Array.isArray(receipt)) throw new Error('必須是 JSON object')
+    return receipt
+  } catch (error) {
+    throw new Error(`${label} 無法讀取（${error.message}）`)
+  }
+}
+
+const readHeadReceipt = () => {
+  let gitRoot
+  try {
+    gitRoot = execFileSync('git', ['rev-parse', '--show-toplevel'], {
+      cwd: podcastDir,
+      encoding: 'utf8',
+      stdio: ['ignore', 'pipe', 'ignore'],
+    }).trim()
+  } catch { return null }
+  const rel = path.relative(gitRoot, receiptPath).split(path.sep).join('/')
+  if (!rel || rel.startsWith('../')) return null
+  let text
+  try {
+    text = execFileSync('git', ['show', `HEAD:${rel}`], {
+      cwd: gitRoot,
+      encoding: 'utf8',
+      stdio: ['ignore', 'pipe', 'ignore'],
+    })
+  } catch { return null }
+  return parseReceiptText(text, `git HEAD:${rel}`)
+}
+
+const readReceiptState = (operation) => {
+  try {
+    const working = fs.existsSync(receiptPath)
+      ? parseReceiptText(fs.readFileSync(receiptPath, 'utf8'), 'working card-render-receipt.json')
+      : null
+    const head = readHeadReceipt()
+    return { working, head, current: working ?? head }
+  } catch (error) {
+    console.error(`${operation} 中止：${error.message}`)
+    console.error('  不得覆寫 malformed prior receipt 或用工作樹刪檔洗掉 git HEAD provenance。')
+    process.exit(1)
+  }
+}
+
 // 已公開後才發現 source／receipt 落差時，禁止用普通 --record 冒充「這些 source 曾產生 PNG」。
 // 這條路只證明：current HTML／PNG 與 issuance snapshot exact 相符，並把 current source state
 // 記成後續 drift baseline；它明文不提供 source→PNG render provenance。
@@ -270,16 +645,18 @@ const verifyPublishedArtifactIdentity = () => {
 }
 
 if (reconcilePublished) {
-  const url = arg('--url')
-  const reviewedBy = arg('--reviewed-by')
-  const confirmedBy = arg('--confirmed-by')
-  const reason = arg('--reason')
+  const url = String(arg('--url') ?? '').trim()
+  const reviewedBy = canonicalVisibleAuditText(arg('--reviewed-by'))
+  const confirmedBy = canonicalVisibleAuditText(arg('--confirmed-by'))
+  const reason = canonicalVisibleAuditText(arg('--reason'))
   const missing = [
-    ['--url', url],
-    ['--reviewed-by', reviewedBy],
-    ['--confirmed-by', confirmedBy],
-    ['--reason', reason],
-  ].filter(([, value]) => !String(value ?? '').trim()).map(([flag]) => flag)
+    ['--url', url, false],
+    ['--reviewed-by', reviewedBy, true],
+    ['--confirmed-by', confirmedBy, true],
+    ['--reason', reason, true],
+  ].filter(([, value, needsIdentity]) => (
+    needsIdentity ? !/[\p{L}\p{N}]/u.test(value) : !value
+  )).map(([flag]) => flag)
   if (missing.length) {
     console.error(`❌ --reconcile-published 缺必要參數：${missing.join('、')}`)
     process.exit(2)
@@ -294,14 +671,81 @@ if (reconcilePublished) {
     process.exit(1)
   }
 
-  const prior = fs.existsSync(receiptPath) ? JSON.parse(fs.readFileSync(receiptPath, 'utf8')) : null
+  const receiptState = readReceiptState('RECONCILE')
+  if (strictReceiptSchema && receiptState.head?.schema_version === 2 && receiptState.working && receiptState.working.schema_version !== 2) {
+    console.error('RECONCILE 中止：git HEAD 是 schema2，但 working receipt 被降級；不得覆寫 provenance。')
+    process.exit(1)
+  }
+  const prior = receiptState.current
+  const priorAuditErrors = prior ? auditHistoryErrors(prior, { required: strictReceiptSchema && prior.schema_version === 2 }) : []
+  if (strictReceiptSchema && receiptState.working?.schema_version === 2 && receiptState.head) {
+    priorAuditErrors.push(...historyTransitionErrors(receiptState.working, receiptState.head, 'git HEAD→working prior'))
+  }
+  if (strictReceiptSchema && prior?.binding_mode === 'retrospective_public_artifact_reconciliation') {
+    const immediate = Array.isArray(prior.superseded_receipts) ? prior.superseded_receipts.at(-1)?.receipt : null
+    if (immediate) priorAuditErrors.push(...historyTransitionErrors(prior, immediate, 'superseded immediate prior→working prior'))
+  }
+  if (priorAuditErrors.length) {
+    for (const error of priorAuditErrors) console.error(`❌ ${error}`)
+    console.error('RECONCILE 中止：malformed prior receipt 不得被追認覆寫。')
+    process.exit(1)
+  }
+  const fontPrior = strictReceiptSchema && receiptState.working?.schema_version !== 2 && receiptState.head
+    ? receiptState.head
+    : prior
+  const fp = renderFingerprint(rolesForCards(cards.map((card) => card.rel)))
+  const effectivePriorErrors = strictReceiptSchema && prior?.schema_version === 2
+    ? strictReceiptErrors(prior, cards.map((card) => card.rel), fp, {
+        headPrior: receiptState.working === prior ? receiptState.head : null,
+      })
+    : []
+  if (effectivePriorErrors.length) {
+    for (const error of effectivePriorErrors) console.error(`❌ ${error}`)
+    console.error('RECONCILE 中止：effective prior 未通過完整 schema2 validation。')
+    process.exit(1)
+  }
+  const priorControlErrors = strictReceiptSchema ? strictPriorControlPlaneErrors(prior, fp, cards.map((card) => card.rel)) : []
+  if (priorControlErrors.length) {
+    for (const error of priorControlErrors) console.error(`❌ ${error}`)
+    console.error('RECONCILE 中止：prior control-plane drift 不得被新 receipt 覆寫。')
+    process.exit(1)
+  }
+  const fontSetChanged = canonicalFontSetChanged(fontPrior, fp.font_files)
+  if (fontSetChanged && !fontRebaseline) {
+    console.error('RECONCILE 中止：既有 receipt 的 canonical @font-face file set 已改變。')
+    console.error('  追認不能繞過 font provenance；複核後請加 --font-rebaseline 與具名 reason／reviewer。')
+    process.exit(1)
+  }
+  if (fontRebaseline && !fontSetChanged) {
+    console.error('RECONCILE 中止：canonical @font-face file set 沒有變更，無項目可供 font rebaseline。')
+    process.exit(2)
+  }
   const priorHistory = prior?.superseded_receipts ?? []
   const priorBody = prior ? Object.fromEntries(Object.entries(prior).filter(([key]) => key !== 'superseded_receipts')) : null
   const recordedAt = nowStamp()
-  const fp = renderFingerprint(rolesForCards(cards.map((card) => card.rel)))
+  const auditHistory = Array.isArray(fontPrior?.audit_history) ? [...fontPrior.audit_history] : []
+  if (fontSetChanged) {
+    auditHistory.push({
+      action: 'font_files_rebaseline',
+      recorded_at: recordedAt,
+      reason,
+      reviewed_by: reviewedBy,
+      before: fontPrior?.render_fingerprint?.font_files ?? [],
+      after: fp.font_files,
+    })
+  }
+  let strictFields = {}
+  if (strictReceiptSchema) {
+    try { strictFields = strictReceiptFields(fp, cards.map((card) => card.rel)) }
+    catch (error) {
+      console.error(`RECONCILE 中止：${error.message}`)
+      process.exit(1)
+    }
+  }
   const receipt = {
     _purpose: '已公開 artifact 的追認綁定：以 issuance snapshot exact 綁 current HTML／PNG，再記錄 current source state 供後續 drift 檢查；不冒充 source→PNG 出圖 provenance。',
     _decoded_note: 'output hash 用解碼後的像素，不是檔案 bytes；另以 published-calls.assets 的檔案 sha256／bytes 鎖定公開 artifact identity。',
+    ...strictFields,
     binding_mode: 'retrospective_public_artifact_reconciliation',
     episode: epArg.toUpperCase(),
     recorded_at: recordedAt,
@@ -317,8 +761,9 @@ if (reconcilePublished) {
     },
     source_hashes: sources,
     template_hashes: collectTemplates(),
-    render_fingerprint: fp,
+    render_fingerprint: strictFields.render_fingerprint ?? fp,
     cards: cards.map((card) => ({ rel: card.rel, ...decodedHash(card.abs) })),
+    ...(strictReceiptSchema || auditHistory.length ? { audit_history: auditHistory } : {}),
     superseded_receipts: [
       ...priorHistory,
       ...(priorBody ? [{
@@ -338,16 +783,6 @@ if (reconcilePublished) {
 
 if (record) {
   const fp = renderFingerprint(rolesForCards(cards.map((card) => card.rel)))
-  const receipt = {
-    _purpose: '卡圖 ↔ 資料源的綁定。只 hash PNG／JPEG 檔案的話，用錯資料 render 的圖只要沒人動它就永遠通過。',
-    _decoded_note: 'output hash 用解碼後的像素，不是檔案 bytes——PNG 重壓縮或 JPEG metadata 改寫會換 bytes但畫面可能不變，用檔案 hash 會製造假警報。',
-    episode: epArg.toUpperCase(),
-    recorded_at: nowStamp(),
-    source_hashes: sources,
-    template_hashes: collectTemplates(),
-    render_fingerprint: fp,
-    cards: cards.map((c) => ({ rel: c.rel, ...decodedHash(c.abs) })),
-  }
   // 零資料源不得留下 receipt。
   // 舊版是先寫檔、印 warning、再 exit 0——那份 receipt 只綁 renderer 與像素，
   // 綁不回任何資料版本，但它一旦落在磁碟上，後面的 verify 路徑就會把它當成
@@ -359,6 +794,95 @@ if (record) {
     console.error('  寫下去等於發一張假的綁定證明。系列型卡請在該系列子夾放 card-data.json。')
     process.exit(1)
   }
+
+  const receiptState = readReceiptState('RECORD')
+  if (strictReceiptSchema && receiptState.head?.schema_version === 2 && receiptState.working && receiptState.working.schema_version !== 2) {
+    console.error('RECORD 中止：git HEAD 是 schema2，但 working receipt 被降級；不得覆寫 provenance。')
+    process.exit(1)
+  }
+  if ([receiptState.working, receiptState.head].some((receipt) => receipt?.binding_mode === 'retrospective_public_artifact_reconciliation')) {
+    console.error('RECORD 中止：既有 receipt 是 retrospective reconciliation；不得用普通 --record 降級 provenance。')
+    console.error('  請沿用 --reconcile-published 路徑。')
+    process.exit(1)
+  }
+  const currentPriorAuditErrors = receiptState.current
+    ? auditHistoryErrors(receiptState.current, { required: strictReceiptSchema && receiptState.current.schema_version === 2 })
+    : []
+  if (strictReceiptSchema && receiptState.working?.schema_version === 2 && receiptState.head) {
+    currentPriorAuditErrors.push(...historyTransitionErrors(receiptState.working, receiptState.head, 'git HEAD→working prior'))
+  }
+  if (currentPriorAuditErrors.length) {
+    for (const error of currentPriorAuditErrors) console.error(`❌ ${error}`)
+    console.error('RECORD 中止：malformed prior receipt 不得被普通 record 覆寫。')
+    process.exit(1)
+  }
+  const prior = strictReceiptSchema && receiptState.working?.schema_version !== 2 && receiptState.head
+    ? receiptState.head
+    : receiptState.current
+  const effectivePriorErrors = strictReceiptSchema && prior?.schema_version === 2
+    ? strictReceiptErrors(prior, cards.map((card) => card.rel), fp, {
+        headPrior: receiptState.working === prior ? receiptState.head : null,
+      })
+    : []
+  if (effectivePriorErrors.length) {
+    for (const error of effectivePriorErrors) console.error(`❌ ${error}`)
+    console.error('RECORD 中止：effective prior 未通過完整 schema2 validation。')
+    process.exit(1)
+  }
+  const priorControlErrors = strictReceiptSchema
+    ? strictPriorControlPlaneErrors(receiptState.current, fp, cards.map((card) => card.rel))
+    : []
+  if (priorControlErrors.length) {
+    for (const error of priorControlErrors) console.error(`❌ ${error}`)
+    console.error('RECORD 中止：prior control-plane drift 不得被普通 record 覆寫。')
+    process.exit(1)
+  }
+  const priorFontFiles = prior?.render_fingerprint?.font_files
+  const fontSetChanged = canonicalFontSetChanged(prior, fp.font_files)
+  if (fontSetChanged && !fontRebaseline) {
+    console.error('RECORD 中止：既有 receipt 的 canonical @font-face file set 已改變。')
+    console.error('  普通 --record 不得把新增、移除、換路徑、換 URL、換宣告來源或 SHA 漂移洗成新基準。')
+    console.error(`  複核後請用：--record --font-rebaseline --reason <原因> --reviewed-by <複核者>`)
+    process.exit(1)
+  }
+  if (fontRebaseline && !fontSetChanged) {
+    console.error('RECORD 中止：canonical @font-face file set 沒有變更，無項目可供 font rebaseline。')
+    console.error('  首次 record 或相同基準請直接使用 --record，不要留下假的 rebaseline audit。')
+    process.exit(2)
+  }
+
+  const recordedAt = nowStamp()
+  const auditHistory = Array.isArray(prior?.audit_history) ? [...prior.audit_history] : []
+  if (fontSetChanged) {
+    auditHistory.push({
+      action: 'font_files_rebaseline',
+      recorded_at: recordedAt,
+      reason: fontRebaselineReason,
+      reviewed_by: fontRebaselineReviewer,
+      before: priorFontFiles ?? [],
+      after: fp.font_files,
+    })
+  }
+  let strictFields = {}
+  if (strictReceiptSchema) {
+    try { strictFields = strictReceiptFields(fp, cards.map((card) => card.rel)) }
+    catch (error) {
+      console.error(`RECORD 中止：${error.message}`)
+      process.exit(1)
+    }
+  }
+  const receipt = {
+    _purpose: '卡圖 ↔ 資料源的綁定。只 hash PNG／JPEG 檔案的話，用錯資料 render 的圖只要沒人動它就永遠通過。',
+    _decoded_note: 'output hash 用解碼後的像素，不是檔案 bytes——PNG 重壓縮或 JPEG metadata 改寫會換 bytes但畫面可能不變，用檔案 hash 會製造假警報。',
+    ...strictFields,
+    episode: epArg.toUpperCase(),
+    recorded_at: recordedAt,
+    source_hashes: sources,
+    template_hashes: collectTemplates(),
+    render_fingerprint: strictFields.render_fingerprint ?? fp,
+    cards: cards.map((c) => ({ rel: c.rel, ...decodedHash(c.abs) })),
+    ...(strictReceiptSchema || auditHistory.length ? { audit_history: auditHistory } : {}),
+  }
   fs.writeFileSync(receiptPath, `${JSON.stringify(receipt, null, 2)}\n`)
   console.log(`RECORDED: ${epArg.toUpperCase()} ${cards.length} 張卡`)
   console.log(`  資料源 ${Object.keys(sources).length} 份：${Object.keys(sources).join('、')}`)
@@ -367,24 +891,21 @@ if (record) {
 }
 
 console.log(`=== 卡圖 ↔ 資料源綁定（${epArg.toUpperCase()}）===\n`)
-if (!fs.existsSync(receiptPath)) {
+const verificationReceiptState = readReceiptState('VERIFY')
+if (!verificationReceiptState.current) {
   console.error(`❌ 沒有 card-render-receipt.json — ${cards.length} 張卡圖沒有綁到任何資料版本`)
   console.error('   這正是 Codex R25 點名的真 P0：未綁資料版本的公開 PNG 仍可 release。')
   console.error(`   產生：node tools/check-card-source-alignment.mjs ${epArg} --record`)
   process.exit(1)
 }
-let r
-try {
-  r = JSON.parse(fs.readFileSync(receiptPath, 'utf8'))
-} catch (error) {
-  console.error(`❌ card-render-receipt.json 不是合法 JSON：${error.message}`)
-  process.exit(1)
-}
-if (!r || typeof r !== 'object' || Array.isArray(r)) {
-  console.error('❌ card-render-receipt.json 必須是 JSON object')
-  process.exit(1)
-}
+const r = verificationReceiptState.current
 let fail = 0
+if (verificationReceiptState.working &&
+    verificationReceiptState.head?.binding_mode === 'retrospective_public_artifact_reconciliation' &&
+    verificationReceiptState.working.binding_mode !== 'retrospective_public_artifact_reconciliation') {
+  console.error('❌ provenance downgrade：git HEAD 是 retrospective reconciliation，但 working receipt 已降級成 plain receipt')
+  fail += 1
+}
 if (!Object.keys(sources).length) {
   console.error(`❌ current 有 ${cards.length} 張卡，但可辨識資料源是 0 份`)
   console.error('   非空 output 不能用空 source population 證明「已綁資料版本」。')
@@ -403,8 +924,8 @@ if (reconciliationMode) {
   const meta = r.reconciliation ?? {}
   const expectedClaim = 'current sources and renderer are a post-publication drift baseline; this receipt does not claim they produced the published PNGs'
   if (meta.no_rerender !== true || meta.provenance_claim !== expectedClaim ||
-      !String(meta.publication_url ?? '').trim() || !String(meta.confirmed_by ?? '').trim() ||
-      !String(meta.reviewed_by ?? '').trim() || !String(meta.reason ?? '').trim()) {
+      !String(meta.publication_url ?? '').trim() || !isCanonicalVisibleAuditText(meta.confirmed_by) ||
+      !isCanonicalVisibleAuditText(meta.reviewed_by) || !isCanonicalVisibleAuditText(meta.reason)) {
     console.error('❌ retrospective reconciliation metadata 不完整或 provenance claim 被改寫')
     fail += 1
   }
@@ -425,6 +946,10 @@ const driftInstruction = reconciliationMode
 // 1. 資料源有沒有變（卡是不是用舊資料做的）
 const srcChanged = Object.entries(sources).filter(([f, h]) => r.source_hashes?.[f] && r.source_hashes[f] !== h)
 const srcAdded = Object.keys(sources).filter((f) => !(f in (r.source_hashes ?? {})))
+const legacyGateOwnedGaps = r.schema_version !== 2
+  ? srcAdded.filter((f) => f === 'deliverables.json')
+  : []
+const fatalSrcAdded = srcAdded.filter((f) => !legacyGateOwnedGaps.includes(f))
 // receipt 記過的資料源被刪掉 ＝ 卡圖再也對不回任何版本，比「內容變了」更嚴重，不能只 warn
 const srcGone = Object.keys(r.source_hashes ?? {}).filter((f) => !(f in sources))
 console.log(`資料源 ${Object.keys(sources).length} 份`)
@@ -438,8 +963,11 @@ if (srcGone.length) {
   console.error('   卡圖對不回任何資料版本了。')
   fail += 1
 }
-if (srcAdded.length) {
-  console.error(`❌ 新增了 ${srcAdded.join('、')}，沒被這份 receipt 涵蓋`)
+if (legacyGateOwnedGaps.length) {
+  console.log('   ℹ legacy receipt 早於 deliverables.json source gate；此 gate-owned 欄位缺口不倒打舊卡')
+}
+if (fatalSrcAdded.length) {
+  console.error(`❌ 新增了 ${fatalSrcAdded.join('、')}，沒被這份 receipt 涵蓋`)
   console.error(`   ${driftInstruction}`)
   fail += 1
 }
@@ -465,13 +993,32 @@ if (r.template_hashes) {
 const receiptCardRels = (r.cards ?? []).map((card) => card.rel)
 const fpNow = renderFingerprint(rolesForCards(receiptCardRels))
 const expectedShared = new Map((r.render_fingerprint?.shared ?? []).map((item) => [item.split(':')[0], item]))
-const sharedDrift = fpNow.shared.some((item) => expectedShared.get(item.split(':')[0]) !== item)
+const currentShared = new Map(fpNow.shared.map((item) => [item.split(':')[0], item]))
+// Receipt 已記錄的 renderer dependency 必須每一項仍存在且 hash 相等；current 多出新 dependency
+// 可由後續 record 納入，但 recorded expected set 少任何一項都不能被 current.some 漏掉。
+const sharedDrift = [...expectedShared].some(([key, expected]) => currentShared.get(key) !== expected)
 const localDrift = JSON.stringify(fpNow.episode_local) !== JSON.stringify(r.render_fingerprint?.episode_local ?? [])
-if (sharedDrift || localDrift) {
-  console.error('❌ renderer 指紋變了（共用 renderer 或 episode-local shot.mjs 被改過）')
+// 舊 receipt 沒有 font_files 時維持既有相容性；新 --record 一律會寫入，之後
+// 同一個 file:// 路徑只要 binary bytes 被替換，就不能靠 HTML/renderer hash 照舊而通過。
+const recordedFontFiles = r.render_fingerprint?.font_files
+const fontDrift = Array.isArray(recordedFontFiles) && JSON.stringify(fpNow.font_files) !== JSON.stringify(recordedFontFiles)
+if (strictReceiptSchema) {
+  const strictErrors = strictReceiptErrors(r, cards.map((card) => card.rel), fpNow, {
+    headPrior: verificationReceiptState.working ? verificationReceiptState.head : null,
+  })
+  if (strictErrors.length) {
+    for (const error of strictErrors) console.error(`❌ receipt schema：${error}`)
+    fail += strictErrors.length
+  }
+}
+if (sharedDrift || localDrift || fontDrift) {
+  console.error('❌ renderer 指紋變了（共用 renderer、episode-local shot.mjs 或 @font-face file:// binary 被改過）')
   console.error(`   ${driftInstruction}`)
   fail += 1
 } else console.log('renderer 指紋：✅ 未變')
+if (!Array.isArray(recordedFontFiles)) {
+  console.log('字型 binary：舊 receipt 沒有 font_files，跳過（重跑 --record 後就會納入）')
+}
 
 // 3. 像素有沒有變
 const now = new Map(cards.map((c) => [c.rel, decodedHash(c.abs)]))

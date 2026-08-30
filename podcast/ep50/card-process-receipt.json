@@ -61,7 +61,7 @@
         }
       ],
       "audience": {
-        "brief_sha256": "9f34df6be72faa36564ba8d0c8c43c1e9e27f4c9a6e0d7916e757de084270eaf",
+        "brief_sha256": "310e91dabf9650151038302e6fdb4e7f383a6631f9c24682d87344269f51d31d",
         "audience_version": "1.6",
         "primary_entry_state": "newcomer",
         "scope": "上週大小事開獎",
@@ -81,17 +81,17 @@
           },
           {
             "rel": "card-format-system.md",
-            "sha256": "759c89cd3c4a057ea2109825a2a9e48eb348331d19dc2c6666b9e22cc3f9ad3f"
+            "sha256": "95db3c11883bcf810572cc4716bdf5c9f6cb243d913a5b6dc9165071def99bf4"
           }
         ]
       }
     },
     {
       "scope": "下週族群風向",
-      "reviewed_at": "2026-08-30 20:01:33",
+      "reviewed_at": "2026-08-31 06:07:01",
       "reviewers": [
-        "Codex（current 四張原圖逐張複核、新埋伏策略、normalize gate 與 180+15 tests）",
-        "Claude CLI（R8 current bytes hostile review；數字帶、產品接線、fresh-index 依賴三項 10/10/10 APPROVE）"
+        "Codex（current 四張公開 bytes、來源／renderer／像素綁定與 170 項分層 hostile tests 複核）",
+        "Claude CLI（R14 final APPROVE；R9–R13 逐輪攔下 renderer、FontFace、audit、role、path alias、provenance 與 legacy compatibility 缺口）"
       ],
       "audited": [
         "audience-and-tone.md",
@@ -118,6 +118,7 @@
         "ep50/forecast-contracts.json",
         "ep50/frozen-calls.json",
         "ep50/published-calls.json",
+        "ep50/card-render-receipt.json",
         "ep50/下週族群風向/card-data.json",
         "ep50/下週族群風向/EP50-下週族群風向.html",
         "ep50/下週族群風向/EP50-下週族群風向-01-封面.png",
@@ -127,15 +128,24 @@
         "ep50/reviews/claude-selection-evolution-r6-2026-08-29.md",
         "ep50/reviews/claude-ep50-biaotai-recovery-r2-2026-08-29.md",
         "ep50/reviews/codex-ep50-biaotai-recovery-r5-2026-08-29.md",
+        "ep50/reviews/claude-codex-ep50-strategy-private-r14-2026-08-31.md",
+        "tools/lib/card-font-integrity.mjs",
+        "tools/card-font-integrity.test.mjs",
         "tools/lib/hybrid-quadrant-selection.mjs",
+        "tools/lib/hybrid-quadrant-selection.test.mjs",
+        "tools/lib/forecast-role-rendered-text.mjs",
         "tools/check-card-qa.mjs",
         "tools/check-card-qa-population.test.mjs",
+        "tools/check-card-source-alignment.mjs",
+        "tools/check-card-source-alignment.test.mjs",
+        "tools/freeze-published-calls.mjs",
+        "tools/freeze-published-calls.test.mjs",
         "ep48/下週族群風向/EP48-下週族群風向.html"
       ],
       "items": {
         "CARD-COPY-04": {
           "status": "pass",
-          "note": "none。四張 current PNG 已逐張看過；封面先交代下週七檔、埋伏一檔，卡③與卡④均列同一批七檔。Q1 只發旺矽一席並明寫第二席留現金；Q2–Q4 只交代已發動或風險，沒有工整口號或把籌碼排行冒充買進排序。"
+          "note": "none。四張 current PNG 已以 1080px 與 240px 逐張看過；封面先交代兩市僅 36% 上漲與下週七檔。卡③只列七檔籌碼快照與明確位置；卡④只放埋伏、已發動、雙賣風險與法人分歧的結果，沒有重複籌碼或內部策略說明。"
         },
         "CARD-COPY-05": {
           "status": "pass",
@@ -147,37 +157,37 @@
         },
         "CARD-PROC-01": {
           "status": "pass",
-          "note": "動手前與每輪修正實讀 audience-and-tone.md、voice-profile-奎叔.md、card-format-system.md、新策略規範、候選池、issuance、Codex／Claude／mutual review、A3 finalized Q2–Q4、forecast／frozen／published、current HTML 與四張 PNG；並對於 EP48 同系列成品。"
+          "note": "動手前與每輪修正實讀 audience-and-tone.md、voice-profile-奎叔.md、card-format-system.md、新策略規範、候選池、issuance、Codex／Claude／mutual review、A3 finalized Q2–Q4、forecast／frozen／published、current HTML 與四張 PNG；另對照 EP48 同系列成品，並實跑 CSS pseudo-content 與非 Q1 q-sig mutation。"
         },
         "CARD-PROC-02": {
           "status": "pass",
-          "note": "Codex 與 Claude 先將舊 Q1 籌碼策略退出提名權，改由研究主線挑 Q1、A3 只供 Q2–Q4。Claude R3b 至 R8 逐輪攔下未綁定的深挖數、非 Q1 檔數、卡③／卡④單格數、頁腳形狀逃脫與 untracked 依賴。最終 R8 從 current bytes 實改三組逃脫、切斷 DOM 接線與 helper arm 校準，correctness、regression-safety、coverage 三項均 10.0/10 APPROVE。"
+          "note": "Codex 與 Claude 共同複核 current bytes 與 future gates。R9–R13 以可重現 mutation 攔下 renderer 指紋縮水、動態 FontFace、隱形 audit、role／shared set 漂移、episode path alias、provenance 降級與 legacy 假紅；R14 在真 git HEAD oracle 下確認誤報與漏報兩側都有牙後 APPROVE。Final：source 59／59、freeze 64／64、font 8／8、hybrid 9／9、population 30／30；3 scopes、8 sources、13 PNG pixels、7 檔契約與 snapshot 全部通過，公開七個 hash 未變。"
         },
         "CARD-COVER-02": {
           "status": "pass",
-          "note": "主標：下週誰先表態？\n具體錨點：下週七檔；Q1 旺矽一檔加第二席現金，Q2–Q4 各兩檔，候選池完整深挖四檔\n觀眾問題：哪一檔真有跨過下週百分之十的事前路徑，哪些只是已發動或風險\n淘汰平淡候選：舊版「Q1 空、A3 六檔」，因舊埋伏策略已失效，只會重述籌碼分類而退稿"
+          "note": "主標：下週誰先表態？\n具體錨點：2026-08-28(Fri) 兩市 711／1,968 檔上漲；下週七檔，旺矽位於埋伏股\n觀眾問題：廣度只剩 36% 之後，七檔各自位於埋伏、已發動或風險的哪一格\n淘汰平淡候選：舊版只列 ①②③④ 檔數，沒有具名個股與位置，觀眾看完仍不知道要看誰"
         },
         "CARD-AUD-01": {
           "status": "pass",
-          "note": "primary entry state=newcomer。卡①先交付下週七檔、埋伏一檔與其餘六檔的分工；卡②完整開獎 1 大中／2 中／3 失準／1 平手；卡③列旺矽等七檔的外資、投信、週報酬與象限；卡④明確告訴讀者只埋伏旺矽一席、第二席留現金，並給出 2026-09-01(Tue) 公司窗口與 2026-09-04(Fri) 收盤兩個驗收點。"
+          "note": "primary entry state=newcomer。卡①先交付兩市 36% 廣度與下週七檔；卡②完整開獎 1 大中／2 中／3 失準／1 平手；卡③把外資、投信、週報酬與四格位置排在同一列；卡④直接顯示旺矽在埋伏股，其餘六檔分屬已發動、雙賣風險與法人分歧。"
         }
       },
       "cards": [
         {
           "rel": "下週族群風向/EP50-下週族群風向.html",
-          "sha256": "4c5e105ae88a98b72f8e3ae5a2de9191b2e8bf2b5525a69134b3c11809577318"
+          "sha256": "b7f550735c2dec8c7b05d1085652762ebb3fe47dbbdeb0dbdf74368cbd34fa2b"
         }
       ],
       "audience": {
-        "brief_sha256": "9f34df6be72faa36564ba8d0c8c43c1e9e27f4c9a6e0d7916e757de084270eaf",
+        "brief_sha256": "310e91dabf9650151038302e6fdb4e7f383a6631f9c24682d87344269f51d31d",
         "audience_version": "1.6",
         "primary_entry_state": "newcomer",
         "scope": "下週族群風向",
         "audience_binding": "override",
         "named_subject": "EP48 七檔完整開獎，以及 EP50 七檔：Q1 旺矽，Q2 精材、玉晶光，Q3 大中、沛亨，Q4 穎崴、信驊。",
-        "current_conflict": "新埋伏策略看中旺矽的獲利品質、股價落後與下週公司窗口，但估值高且投信週賣 1,649 張；所以只發一席、第二席留現金。Q2–Q4 仍只回答發動與風險。",
-        "stock_or_financial_payoff": "讀者一眼看到新策略真正要埋伏的旺矽，也同時看到為何不選滿兩檔；卡③與卡④使用完全相同的七檔名單。",
-        "next_public_checkpoint": "2026-09-01(Tue) 先驗旺矽公司窗口有沒有量化增量；2026-09-04(Fri) 再用週一開盤到週五收盤的個股報酬對旺矽開獎，其餘六檔照各自四象限契約驗收。",
+        "current_conflict": "旺矽放進埋伏股；其餘六檔不是同一種機會，Q2–Q4 只回答已發動、流出與法人分歧。",
+        "stock_or_financial_payoff": "讀者一眼看到旺矽在埋伏股，並用其餘三格區分發動與風險；卡③與卡④使用完全相同的七檔名單。",
+        "next_public_checkpoint": "2026-09-01(Tue) 先看旺矽公司更新；2026-09-04(Fri) 收盤後對七檔逐檔開獎。",
         "canonical_refs": [
           {
             "rel": "audience-and-tone.md",
@@ -189,7 +199,7 @@
           },
           {
             "rel": "card-format-system.md",
-            "sha256": "759c89cd3c4a057ea2109825a2a9e48eb348331d19dc2c6666b9e22cc3f9ad3f"
+            "sha256": "95db3c11883bcf810572cc4716bdf5c9f6cb243d913a5b6dc9165071def99bf4"
           }
         ]
       }
@@ -252,7 +262,7 @@
         }
       ],
       "audience": {
-        "brief_sha256": "9f34df6be72faa36564ba8d0c8c43c1e9e27f4c9a6e0d7916e757de084270eaf",
+        "brief_sha256": "310e91dabf9650151038302e6fdb4e7f383a6631f9c24682d87344269f51d31d",
         "audience_version": "1.6",
         "primary_entry_state": "newcomer",
         "scope": "每週台股大小事",
@@ -272,7 +282,7 @@
           },
           {
             "rel": "card-format-system.md",
-            "sha256": "759c89cd3c4a057ea2109825a2a9e48eb348331d19dc2c6666b9e22cc3f9ad3f"
+            "sha256": "95db3c11883bcf810572cc4716bdf5c9f6cb243d913a5b6dc9165071def99bf4"
           }
         ]
       }

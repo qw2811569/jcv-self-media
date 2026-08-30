@@ -3,6 +3,7 @@
   "episode": "EP50",
   "friday_carousel_variant": "core4",
   "generated_from": {
+    "market-pack.json": "cd5692658740f7ece05d5052f0a02276038bd1f606ad22a6d8a9715899a4582b",
     "verdicts.computed.json": "1fb7c9dcf56a21f0c56c5b0071607456da2e1442f1175e82fce1406a8ffaad82",
     "scoring-population.json": "fbc884be92765ec42c74d6d52be4e2285eb7a95c86b922e54137db29017b3ec5",
     "biaotai-scan.json": "29db988c7d87b39fdbfe941234c75761308cd56bbcee3962e80457cbe5626574",
@@ -11,15 +12,15 @@
     "selection-finalization.json": "1cc56d912e37c9baea10f5000b08b4b18f0e99f2793d3e9e28ada1b0606858a5",
     "research-mainline-shadow-issuance.json": "dbc18e87ee8c3f70da9dfa75d04cb349ea81b8658a1f9f53ec3063917fba1db8",
     "research-mainline-shadow-policy-v1.json": "43f188b3947675874fe4c286285675228f42fa2b7d345efe8eebd2e0530b5307",
-    "frozen-calls.json": "9bb442d7c8f4ddf8b5d779138680783fd4eeefe0fb670e981732d56177e0c1ec",
-    "forecast-contracts.json": "bb7a18bae33f996388f1c81d23bc73a5c77182b067614c6829c009e739d46263"
+    "frozen-calls.json": "be7a98389a3ac18c3057ceab03df3b72a54547e37ee808cf4010275880adf683",
+    "forecast-contracts.json": "26c27ce5996b199c4d6191c14459113c42ac26f930200c8d3fbbbe9f57b75385"
   },
   "hybrid_selection_authority": {
     "contract_version": "research-q1-scanner-q234-v2",
     "copy_bindings": {
       "cover_kicker": {
-        "metric": "candidate_universe_deep_dive_count",
-        "value": 4
+        "metric": "both_markets_advancing_share_pct",
+        "value": 36.1
       },
       "cover_non_q1_count": {
         "metric": "hybrid_roster_non_q1_count",
@@ -434,7 +435,7 @@
       "code": "6223",
       "name": "旺矽",
       "source_array": "research-mainline-shadow-issuance.calls",
-      "status": "埋伏 · 籌碼有風險",
+      "status": "① 埋伏股",
       "source_status": "埋伏",
       "quadrant": 1,
       "q1_shadow": false,
@@ -447,7 +448,7 @@
       "code": "3374",
       "name": "精材",
       "source_array": "expressed_ranking",
-      "status": "已發動",
+      "status": "② 已發動",
       "source_status": "新訊號",
       "quadrant": 2,
       "q1_shadow": false,
@@ -460,7 +461,7 @@
       "code": "3406",
       "name": "玉晶光",
       "source_array": "expressed_ranking",
-      "status": "已發動",
+      "status": "② 已發動",
       "source_status": "新訊號",
       "quadrant": 2,
       "q1_shadow": false,
@@ -473,7 +474,7 @@
       "code": "6435",
       "name": "大中",
       "source_array": "flow_out_ranking",
-      "status": "雙賣風險",
+      "status": "③ 雙賣風險",
       "source_status": "流出要避",
       "quadrant": 3,
       "q1_shadow": false,
@@ -486,7 +487,7 @@
       "code": "6291",
       "name": "沛亨",
       "source_array": "flow_out_ranking",
-      "status": "雙賣風險",
+      "status": "③ 雙賣風險",
       "source_status": "流出要避",
       "quadrant": 3,
       "q1_shadow": false,
@@ -499,7 +500,7 @@
       "code": "6515",
       "name": "穎崴",
       "source_array": "divergence_ranking",
-      "status": "法人分歧",
+      "status": "④ 法人分歧",
       "source_status": "看戲別當佈局",
       "quadrant": 4,
       "q1_shadow": false,
@@ -512,7 +513,7 @@
       "code": "5274",
       "name": "信驊",
       "source_array": "divergence_ranking",
-      "status": "法人分歧",
+      "status": "④ 法人分歧",
       "source_status": "看戲別當佈局",
       "quadrant": 4,
       "q1_shadow": false,
@@ -725,7 +726,7 @@
         ]
       }
     ],
-    "card_copy": "④ 歷史發布 12 筆，其中 0 筆尚未開獎；已開獎 12 筆為 8 中、1 平手、3 失準。"
+    "card_copy": "④ 歷史 12 筆：8 中、1 平手、3 失準。"
   },
   "post_result_ruling_disclosure": "錄後改尺（對主持人有利）｜原尺：贏大盤逾 2 個百分點＝失準；新尺：個股總報酬 5%–10%＝平手。興勤失準→平手，命中率 42.9%→50.0%。",
   "empty_quadrants": []

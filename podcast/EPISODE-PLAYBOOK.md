@@ -369,7 +369,7 @@ node tools/check-recording-ready.mjs ep<N>
 | `market-pack.json` | release 資料 owner | `§2.1`、`§2.2` | `collect-market-pack.mjs` | `check-market-pack.mjs` → `promote-draft.mjs ep<N> market-pack` | 無 |
 | `sector-board.json` | release 資料 owner＋另一模型複核 | `§2.1`、`card-format §4.1` | `collect-sector-board.mjs` | `check-sector-board.mjs` → `promote-draft.mjs ep<N> sector-board` | market-pack |
 | `return-basis.config.json` | release 資料 owner＋另一模型複核 | `§2.2.2`、`§2.2.3` | 無（同集只有一窗可沿用 legacy `scan/footer`；同時有對帳單窗與族群榜窗時用 `checks[]`，每項以 role 分開宣告 scan/footer） | 週三集缺檔、`checks[]` 空陣列或任一項缺 scan/footer，`check-all` 直接判 FAIL | 各窗 scan 輸出 |
-| `card-render-receipt.json` | release 生產者 | `card-format §4.5 E` | 無 | `check-card-source-alignment.mjs ep<N> --record` 產、不帶 `--record` 驗 | 卡 PNG/JPG 已 render |
+| `card-render-receipt.json` | release 生產者 | `card-format §4.5 E` | 無 | `check-card-source-alignment.mjs ep<N> --record` 產、不帶 `--record` 驗；驗證前先確認 `command -v ffmpeg`，Homebrew Mac 缺 PATH 時用 `PATH="/opt/homebrew/bin:$PATH"` 重驗，禁止拿 `--record` 洗掉解碼方式不一致的假紅 | 卡 PNG/JPG 已 render |
 | `visual-signoff.json` | 指定視覺 reviewer／奎叔 | `handoff-gate.md D 區` | 無 | `check-visual-signoff.mjs ep<N> --sign <人>` | receipt 已產（重 render 會失效要重簽） |
 | `recording-binding.json` | 錄後生產者 | 無 | 音檔 | `node tools/bind-recording.mjs ep<N> --audio <mp3> --by <人>`，之後 `--verify` | 錄音完成 |
 

@@ -40,6 +40,10 @@ function fixture() {
     path.join(root, 'tools/lib/forecast-role-rendered-text.mjs'),
   )
   fs.copyFileSync(
+    path.join(toolsDir, 'lib/card-font-integrity.mjs'),
+    path.join(root, 'tools/lib/card-font-integrity.mjs'),
+  )
+  fs.copyFileSync(
     path.join(toolsDir, 'lib/hybrid-quadrant-selection.mjs'),
     path.join(root, 'tools/lib/hybrid-quadrant-selection.mjs'),
   )
@@ -86,6 +90,10 @@ function publicFixture(t, { zeroCall = false } = {}) {
   fs.copyFileSync(
     path.join(toolsDir, 'lib/forecast-role-rendered-text.mjs'),
     path.join(tools, 'lib/forecast-role-rendered-text.mjs'),
+  )
+  fs.copyFileSync(
+    path.join(toolsDir, 'lib/card-font-integrity.mjs'),
+    path.join(tools, 'lib/card-font-integrity.mjs'),
   )
   fs.copyFileSync(
     path.join(toolsDir, 'lib/hybrid-quadrant-selection.mjs'),
@@ -226,6 +234,20 @@ function publicFixture(t, { zeroCall = false } = {}) {
 <article class="quad" data-quadrant="1"><h3>接棒候選</h3>${formalHtml}</article>
 <article class="quad" data-quadrant="2"><h3>產業錨點</h3><div class="q-peer" data-stock-code="8046"><div class="q-head"><span><span class="q-name">南電</span> <span class="q-code">8046</span></span></div></div></article>
 </section></body></html>`)
+  writeJson(path.join(episodeDir, 'card-qa.config.json'), {
+    schema_version: 2,
+    scopes: {
+      friday_carousel: {
+        font_integrity: {
+          declarations: '68e66afdecfc8b2168773767036c3cccec67ffb2ada09544def3e5d48984ea7f',
+          localFonts: '4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945',
+          platformFonts: '0000000000000000000000000000000000000000000000000000000000000000',
+          remoteResources: '4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945',
+          systemFontFiles: [],
+        },
+      },
+    },
+  })
   writeJson(path.join(episodeDir, 'frozen-calls.json'), {
     episode: 'EP99',
     calls: ambush.map((row) => ({
@@ -236,6 +258,107 @@ function publicFixture(t, { zeroCall = false } = {}) {
   seal()
   return { root, episodeDir, cardDir, htmlPath, issuance, finalization, seal }
 }
+
+test('freeze 字型 gate：navigation 前攔截動態 FontFace 且不得寫 issuance snapshot', async (t) => {
+  const writeFontPolicy = (fixture) => writeJson(path.join(fixture.episodeDir, 'card-qa.config.json'), {
+    schema_version: 2,
+    scopes: {
+      friday_carousel: {
+        font_integrity: {
+          declarations: '68e66afdecfc8b2168773767036c3cccec67ffb2ada09544def3e5d48984ea7f',
+          localFonts: '4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945',
+          platformFonts: '0000000000000000000000000000000000000000000000000000000000000000',
+          remoteResources: '4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945',
+          systemFontFiles: [],
+        },
+      },
+    },
+  })
+
+  await t.test('baseline control 可凍結', (st) => {
+    const fixture = publicFixture(st)
+    writeFontPolicy(fixture)
+    const result = runEpisode(fixture.root, 'ep99', ['--policy', 'thesis-led-public-issuance-v1'])
+    assert.equal(result.status, 0, result.stderr || result.stdout)
+    assert.match(result.stdout, /FROZEN/u)
+    assert.equal(fs.existsSync(path.join(fixture.episodeDir, 'published-calls.json')), true)
+  })
+
+  await t.test('new FontFace／document.fonts.add mutation 精確 BLOCK', (st) => {
+    const fixture = publicFixture(st)
+    writeFontPolicy(fixture)
+    const before = fs.readFileSync(fixture.htmlPath, 'utf8')
+    const mutated = before.replace('</body>', `<script>
+{
+  const injected = new FontFace('InjectedFreezeFont', 'local("Arial")')
+  document.fonts.add(injected)
+}
+</script></body>`)
+    assert.notEqual(mutated, before, 'FontFace mutation 不得是 no-op')
+    fs.writeFileSync(fixture.htmlPath, mutated)
+    const result = runEpisode(fixture.root, 'ep99', ['--policy', 'thesis-led-public-issuance-v1'])
+    assert.notEqual(result.status, 0, result.stdout)
+    assert.match(result.stderr, /BLOCK: freeze 前無法讀取 forecast role.*動態 FontFace API 不允許：new FontFace:InjectedFreezeFont,document\.fonts\.add:InjectedFreezeFont/u)
+    assert.equal(fs.existsSync(path.join(fixture.episodeDir, 'published-calls.json')), false)
+  })
+})
+
+test('freeze 字型 policy：EP50+ fail-closed，EP48–49 保留 legacy baseline', async (t) => {
+  await t.test('EP99 no-config dynamic 仍由 tracker BLOCK 且不落 snapshot', (st) => {
+    const fixture = publicFixture(st)
+    fs.rmSync(path.join(fixture.episodeDir, 'card-qa.config.json'))
+    const before = fs.readFileSync(fixture.htmlPath, 'utf8')
+    const mutated = before.replace('</body>', `<script>
+document.fonts.add(new FontFace('NoConfigDynamic', 'local("Arial")'))
+</script></body>`)
+    assert.notEqual(mutated, before, 'no-config FontFace mutation 不得是 no-op')
+    fs.writeFileSync(fixture.htmlPath, mutated)
+    const result = runEpisode(fixture.root, 'ep99', ['--policy', 'thesis-led-public-issuance-v1'])
+    assert.notEqual(result.status, 0)
+    assert.match(result.stderr, /動態 FontFace API 不允許/u)
+    assert.equal(fs.existsSync(path.join(fixture.episodeDir, 'published-calls.json')), false)
+  })
+
+  await t.test('EP99 缺 card-qa.config 必須在 snapshot 前 BLOCK', (st) => {
+    const fixture = publicFixture(st)
+    fs.rmSync(path.join(fixture.episodeDir, 'card-qa.config.json'))
+    const result = runEpisode(fixture.root, 'ep99', ['--policy', 'thesis-led-public-issuance-v1'])
+    assert.notEqual(result.status, 0)
+    assert.match(result.stderr, /EP50\+ 缺 card-qa\.config\.json/u)
+    assert.equal(fs.existsSync(path.join(fixture.episodeDir, 'published-calls.json')), false)
+  })
+
+  for (const [label, mutateConfig, expected] of [
+    ['missing friday scope', (config) => { delete config.scopes.friday_carousel }, /缺 scopes\.friday_carousel\.font_integrity object/u],
+    ['incomplete font policy', (config) => { delete config.scopes.friday_carousel.font_integrity.remoteResources }, /font_integrity 不完整或格式錯誤：remoteResources/u],
+  ]) {
+    await t.test(`EP99 ${label} 必須在 snapshot 前 BLOCK`, (st) => {
+      const fixture = publicFixture(st)
+      const configPath = path.join(fixture.episodeDir, 'card-qa.config.json')
+      const config = JSON.parse(fs.readFileSync(configPath, 'utf8'))
+      mutateConfig(config)
+      writeJson(configPath, config)
+      const result = runEpisode(fixture.root, 'ep99', ['--policy', 'thesis-led-public-issuance-v1'])
+      assert.notEqual(result.status, 0)
+      assert.match(result.stderr, expected)
+      assert.equal(fs.existsSync(path.join(fixture.episodeDir, 'published-calls.json')), false)
+    })
+  }
+
+  await t.test('EP49 no-policy legacy baseline 可凍結', (st) => {
+    const root = fixture()
+    st.after(() => fs.rmSync(root, { recursive: true, force: true }))
+    fs.renameSync(path.join(root, 'ep46'), path.join(root, 'ep49'))
+    const htmlPath = path.join(root, 'ep49/下週族群風向/EP46-下週族群風向.html')
+    const before = fs.readFileSync(htmlPath, 'utf8')
+    const cleaned = before.replace(/<tr data-stock-code="2892"[^>]*>.*?<\/tr>\n?/u, '')
+    assert.notEqual(cleaned, before, 'EP49 legacy fixture orphan control 不得是 no-op')
+    fs.writeFileSync(htmlPath, cleaned)
+    const result = runEpisode(root, 'ep49', ['--force'])
+    assert.equal(result.status, 0, result.stderr || result.stdout)
+    assert.match(result.stdout, /FROZEN/u)
+  })
+})
 
 test('卡目錄只有一份 html → 照常凍結', () => {
   const root = fixture()
@@ -430,6 +553,162 @@ test('forecast role 的未宣告可見四碼代號必須在凍結前 BLOCK', asy
     assert.match(result.stderr, /forecast role.*6670/u)
   })
 
+  await t.test('role 外的可見代號也必須 BLOCK', (st) => {
+    const fixture = publicFixture(st)
+    const html = fs.readFileSync(fixture.htmlPath, 'utf8')
+      .replace('<body>', '<body><div style="position:absolute;top:4px;left:20px">6670</div>')
+    fs.writeFileSync(fixture.htmlPath, html)
+    const result = runEpisode(fixture.root, 'ep99', ['--policy', 'thesis-led-public-issuance-v1'])
+    assert.notEqual(result.status, 0)
+    assert.match(result.stderr, /forecast role.*6670/u)
+  })
+
+  await t.test('opening 回顧卡代號不得被誤算成下週 forecast', (st) => {
+    const fixture = publicFixture(st)
+    const html = fs.readFileSync(fixture.htmlPath, 'utf8')
+      .replace('<body>', '<body><section data-role="opening"><p>上週回顧 6670</p></section>')
+    fs.writeFileSync(fixture.htmlPath, html)
+    const result = runEpisode(fixture.root, 'ep99', ['--policy', 'thesis-led-public-issuance-v1'])
+    assert.equal(result.status, 0, result.stderr || result.stdout)
+    assert.match(result.stdout, /FROZEN/u)
+  })
+
+  await t.test('opening pseudo 的回顧代號也不得被誤算成下週 forecast', (st) => {
+    const fixture = publicFixture(st)
+    const html = fs.readFileSync(fixture.htmlPath, 'utf8')
+      .replace(
+        '<body>',
+        '<body><style>[data-role="opening"]::after{content:"6670";display:block}</style><section data-role="opening">上週回顧</section>',
+      )
+    fs.writeFileSync(fixture.htmlPath, html)
+    const result = runEpisode(fixture.root, 'ep99', ['--policy', 'thesis-led-public-issuance-v1'])
+    assert.equal(result.status, 0, result.stderr || result.stdout)
+    assert.match(result.stdout, /FROZEN/u)
+  })
+
+  await t.test('opening pseudo 的 quoted paint-like 文字不得誤報成繪圖表面', (st) => {
+    const fixture = publicFixture(st)
+    const html = fs.readFileSync(fixture.htmlPath, 'utf8')
+      .replace(
+        '<body>',
+        '<body><style>[data-role="opening"]::after{content:"url(fake)";display:block}</style><section data-role="opening">上週回顧</section>',
+      )
+    fs.writeFileSync(fixture.htmlPath, html)
+    const result = runEpisode(fixture.root, 'ep99', ['--policy', 'thesis-led-public-issuance-v1'])
+    assert.equal(result.status, 0, result.stderr || result.stdout)
+    assert.match(result.stdout, /FROZEN/u)
+  })
+
+  await t.test('DOMSnapshot layout.text 遺漏的 direct glyph 與新 pseudo 必須 fail-closed', (st) => {
+    const fixture = publicFixture(st)
+    const before = fs.readFileSync(fixture.htmlPath, 'utf8')
+    const html = before
+      .replace(
+        '<body>',
+        `<body><style>
+.direct-emphasis{text-emphasis-style:"★"}
+.direct-hyphen{display:block;width:210px;font-size:40px;hyphens:manual;hyphenate-character:"6670"}
+.future-scroll{display:flex;overflow-x:auto;width:160px;scroll-marker-group:after}
+.future-scroll>span{display:block;flex:0 0 400px;scroll-snap-align:start}
+.future-scroll>span::scroll-marker{content:"6670"}
+.future-scroll::scroll-button(right){content:"6670"}
+</style>`,
+      )
+      .replace(
+        '<p class="cover-sub">下週候選</p>',
+        '<p class="cover-sub">下週候選<span class="direct-emphasis">ABCD</span><span class="direct-hyphen">ABCDEF&shy;GHIJKL</span><span class="future-scroll"><span>WIDE</span></span></p>',
+      )
+    assert.notEqual(html, before, 'painted-string mutation 不得是 no-op')
+    fs.writeFileSync(fixture.htmlPath, html)
+    const result = runEpisode(fixture.root, 'ep99', ['--policy', 'thesis-led-public-issuance-v1'])
+    assert.notEqual(result.status, 0)
+    for (const token of [
+      'text-emphasis-style',
+      'hyphenate-character',
+      '::scroll-marker:content-without-layout-text',
+      '::scroll-button',
+    ]) {
+      assert.ok(result.stderr.includes(token), `${token}\n${result.stderr}`)
+    }
+  })
+
+  await t.test('role 外 body pseudo 的未宣告代號仍必須 BLOCK', (st) => {
+    const fixture = publicFixture(st)
+    const html = fs.readFileSync(fixture.htmlPath, 'utf8')
+      .replace('<body>', '<body><style>body::after{content:"6670";display:block}</style>')
+    fs.writeFileSync(fixture.htmlPath, html)
+    const result = runEpisode(fixture.root, 'ep99', ['--policy', 'thesis-led-public-issuance-v1'])
+    assert.notEqual(result.status, 0)
+    assert.match(result.stderr, /forecast role.*6670/u)
+  })
+
+  for (const mode of ['open', 'closed']) {
+    await t.test(`${mode} Shadow DOM 的可見表面必須 fail-closed`, (st) => {
+      const fixture = publicFixture(st)
+      const html = fs.readFileSync(fixture.htmlPath, 'utf8')
+        .replace('<section data-role="cover">', '<section data-role="cover"><div id="shadow-host"></div>')
+        .replace(
+          '</body>',
+          `<script>document.querySelector('#shadow-host').attachShadow({mode:'${mode}'}).textContent='SHADOW_TEXT'</script></body>`,
+        )
+      fs.writeFileSync(fixture.htmlPath, html)
+      const result = runEpisode(fixture.root, 'ep99', ['--policy', 'thesis-led-public-issuance-v1'])
+      assert.notEqual(result.status, 0)
+      assert.match(result.stderr, new RegExp(`shadow-root:${mode}`, 'u'))
+    })
+  }
+
+  await t.test('hidden host 下翻回 visible 的 URL pseudo 必須 BLOCK', (st) => {
+    const fixture = publicFixture(st)
+    const html = fs.readFileSync(fixture.htmlPath, 'utf8').replace(
+      '<body>',
+      '<body><style>.url-host{visibility:hidden}.url-host::after{content:"";visibility:visible;display:block;width:20px;height:20px;background-image:url("data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==")}</style><div class="url-host"></div>',
+    )
+    fs.writeFileSync(fixture.htmlPath, html)
+    const result = runEpisode(fixture.root, 'ep99', ['--policy', 'thesis-led-public-issuance-v1'])
+    assert.notEqual(result.status, 0)
+    assert.match(result.stderr, /::after:background-image/u)
+  })
+
+  await t.test('display none 的 URL pseudo 不得假紅', (st) => {
+    const fixture = publicFixture(st)
+    const html = fs.readFileSync(fixture.htmlPath, 'utf8').replace(
+      '<body>',
+      '<body><style>.hidden-url::after{content:url("data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==");display:none}</style><div class="hidden-url"></div>',
+    )
+    fs.writeFileSync(fixture.htmlPath, html)
+    const result = runEpisode(fixture.root, 'ep99', ['--policy', 'thesis-led-public-issuance-v1'])
+    assert.equal(result.status, 0, result.stderr || result.stdout)
+    assert.match(result.stdout, /FROZEN/u)
+  })
+
+  await t.test('filter URL paint 不得繞過 forecast freeze', (st) => {
+    const fixture = publicFixture(st)
+    const imageUrl = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw=='
+    const html = fs.readFileSync(fixture.htmlPath, 'utf8')
+      .replace(
+        '<body>',
+        `<body><style>.filter-paint{width:20px;height:20px;filter:url(#filter-leak)}</style><svg style="display:none"><filter id="filter-leak"><feImage href="${imageUrl}"/></filter></svg><div class="filter-paint"></div>`,
+      )
+    assert.notEqual(html, fs.readFileSync(fixture.htmlPath, 'utf8'), 'filter URL paint mutation 不得是 no-op')
+    fs.writeFileSync(fixture.htmlPath, html)
+    const result = runEpisode(fixture.root, 'ep99', ['--policy', 'thesis-led-public-issuance-v1'])
+    assert.notEqual(result.status, 0)
+    assert.match(result.stderr, /div:filter/u)
+  })
+
+  await t.test('表單或圖片等無法文字稽核的繪製表面必須 BLOCK', (st) => {
+    const fixture = publicFixture(st)
+    const html = fs.readFileSync(fixture.htmlPath, 'utf8').replace(
+      '下週候選</p>',
+      '下週候選<input value="6670" placeholder="6670"></p>',
+    )
+    fs.writeFileSync(fixture.htmlPath, html)
+    const result = runEpisode(fixture.root, 'ep99', ['--policy', 'thesis-led-public-issuance-v1'])
+    assert.notEqual(result.status, 0)
+    assert.match(result.stderr, /無法文字稽核的繪製元素：input/u)
+  })
+
   await t.test('相鄰 inline 標籤拆開代號也必須 BLOCK', (st) => {
     const fixture = publicFixture(st)
     const html = fs.readFileSync(fixture.htmlPath, 'utf8').replace(
@@ -525,13 +804,13 @@ scheduler.postTask(() => document.querySelector('[data-role="cover"] .cover-sub'
     assert.match(result.stderr, /forecast role.*6670/u)
   })
 
-  for (const [label, copy, expected] of [
+  for (const [label, copy, expected, errorPattern] of [
     ['逗號串列', '參考 3706,6670', '3706,6670'],
     ['檔量詞', '參考 6670 檔', '6670'],
     ['年報語境', '參考 6670 年報', '6670'],
     ['全形代號', '參考 ３７０６', '3706'],
-    ['零寬字元', '參考 66\u200B70', '6670'],
-    ['variation selector', '參考 66\uFE0F70', '6670'],
+    ['零寬字元', '參考 66\u200B70', '6670', /default-ignorable:U\+200B/u],
+    ['variation selector', '參考 66\uFE0F70', '6670', /default-ignorable:U\+FE0F/u],
     ['點號串兩碼', '參考 3706.6670', '3706,6670'],
   ]) {
     await t.test(`${label} 也不得逃過 freeze`, (st) => {
@@ -543,7 +822,7 @@ scheduler.postTask(() => document.querySelector('[data-role="cover"] .cover-sub'
       fs.writeFileSync(fixture.htmlPath, html)
       const result = runEpisode(fixture.root, 'ep99', ['--policy', 'thesis-led-public-issuance-v1'])
       assert.notEqual(result.status, 0)
-      assert.match(result.stderr, new RegExp(`forecast role.*${expected}`, 'u'))
+      assert.match(result.stderr, errorPattern ?? new RegExp(`forecast role.*${expected}`, 'u'))
     })
   }
 
@@ -650,6 +929,81 @@ clearInterval(timeoutId)
       assert.match(result.stderr, new RegExp(`forecast role.*${expected}`, 'u'))
     })
   }
+})
+
+test('freeze 前四碼代號須有正向字元排列與正面 quad 幾何見證', (t) => {
+  for (const { label, css, extraMarkup, expected } of [
+    {
+      label: 'unicode bidi override 反排代號',
+      css: '.q-code{unicode-bidi:bidi-override;direction:rtl}',
+      expected: /four-digit-geometry:3037:non-forward-character-rects/u,
+    },
+    {
+      label: 'RLO/PDF 控制碼改寫肉眼代號',
+      css: '',
+      extraMarkup: '<p class="geometry-code">3\u202E037\u202C</p>',
+      expected: [
+        /bidi-control:U\+202E:RLO/u,
+        /bidi-control:U\+202C:PDF/u,
+      ],
+    },
+    {
+      label: '只旋轉代號其中一碼 180 度',
+      css: '.rotated-code-digit{display:inline-block;transform:rotate(180deg)}',
+      extraMarkup: '<p class="geometry-code"><span class="rotated-code-digit">3</span>037</p>',
+      expected: /four-digit-geometry:3037:non-front-facing-quad/u,
+    },
+    {
+      label: '單碼 font-size 0 與 scale 0',
+      css: '.zero-font-digit{font-size:0}.zero-scale-digit{display:inline-block;transform:scale(0)}',
+      extraMarkup: '<p><span class="zero-font-digit">3</span>037</p><p><span class="zero-scale-digit">8</span>046</p>',
+      expected: [
+        /four-digit-geometry:3037:missing-character-rect/u,
+        /four-digit-geometry:8046:missing-character-rect/u,
+      ],
+    },
+    {
+      label: '單碼透明字與 clip-path',
+      css: '.zero-color-digit{color:transparent}.zero-fill-digit{-webkit-text-fill-color:transparent}.clipped-digit{display:inline-block;clip-path:inset(100%)}',
+      extraMarkup: '<p><span class="zero-color-digit">3</span>037</p><p><span class="zero-fill-digit">8</span>046</p><p><span class="clipped-digit">3</span>037</p>',
+      expected: [
+        /four-digit-geometry:3037:non-painted-character:color-alpha-zero/u,
+        /four-digit-geometry:8046:non-painted-character:webkit-text-fill-alpha-zero/u,
+        /four-digit-geometry:3037:non-painted-character:clip-path/u,
+      ],
+    },
+  ]) {
+    const fixture = publicFixture(t)
+    const before = fs.readFileSync(fixture.htmlPath, 'utf8')
+    let html = before.replace('<body>', `<body><style>${css}</style>`)
+    if (extraMarkup) {
+      html = html.replace(
+        '<section data-role="quadrants">',
+        `<section data-role="quadrants">${extraMarkup}`,
+      )
+    }
+    assert.notEqual(html, before, `${label} mutation 不得是 no-op`)
+    fs.writeFileSync(fixture.htmlPath, html)
+    const result = runEpisode(fixture.root, 'ep99', ['--policy', 'thesis-led-public-issuance-v1'])
+    assert.notEqual(result.status, 0, `${label}\n${result.stdout}${result.stderr}`)
+    for (const pattern of Array.isArray(expected) ? expected : [expected]) {
+      assert.match(result.stderr, pattern, `${label}\n${result.stderr}`)
+    }
+  }
+
+  const fixture = publicFixture(t)
+  const before = fs.readFileSync(fixture.htmlPath, 'utf8')
+  const hidden = before
+    .replace(
+      '<body>',
+      '<body><style>.hidden-geometry-code{position:absolute;opacity:0;display:inline-block;unicode-bidi:bidi-override;direction:rtl;transform:rotate(180deg)}</style>',
+    )
+    .replace('下週候選</p>', '下週候選<span class="hidden-geometry-code">中文 3\u202E037\u202C</span></p>')
+  assert.notEqual(hidden, before, 'hidden geometry control 不得是 no-op')
+  fs.writeFileSync(fixture.htmlPath, hidden)
+  const control = runEpisode(fixture.root, 'ep99', ['--policy', 'thesis-led-public-issuance-v1'])
+  assert.equal(control.status, 0, control.stderr || control.stdout)
+  assert.match(control.stdout, /FROZEN/u)
 })
 
 test('thesis-led finalized 0-call 合法，舊 policy 的空母體仍 BLOCK', (t) => {

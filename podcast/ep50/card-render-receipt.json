@@ -1,21 +1,21 @@
 {
   "_purpose": "卡圖 ↔ 資料源的綁定。只 hash PNG／JPEG 檔案的話，用錯資料 render 的圖只要沒人動它就永遠通過。",
   "_decoded_note": "output hash 用解碼後的像素，不是檔案 bytes——PNG 重壓縮或 JPEG metadata 改寫會換 bytes但畫面可能不變，用檔案 hash 會製造假警報。",
-  "episode": "EP50",
-  "recorded_at": "2026-08-30 19:11:45",
-  "source_hashes": {
-    "market-pack.json": "cd5692658740f7ece05d5052f0a02276038bd1f606ad22a6d8a9715899a4582b",
-    "published-calls.json": "eb803edf647ae343c6a2a6b62177027b4084b60815f8b1b335e321afb0e5d118",
-    "biaotai-scan.json": "29db988c7d87b39fdbfe941234c75761308cd56bbcee3962e80457cbe5626574",
-    "tdcc-large-holder-evidence.json": "b1224d87c0892c93da1420550d3eb71acb8c0d31235b05414ef558bb2745eb16",
-    "上週大小事開獎/card-data.json": "33156db18ea5b78d46ced4c7ac932922bd7430039e060525c7f2d0b1582871af",
-    "下週族群風向/card-data.json": "2029aa847c32ab1972b025df7eba0fd1e5cca02462d90cf7a7fcbee4c0f011f0",
-    "每週台股大小事/card-data.json": "4ccb5e4011f19f50d07c8c3c1023581e4298026a899257cd4c7f4b15a34e8fd3"
-  },
-  "template_hashes": {
-    "上週大小事開獎/EP50-上週大小事開獎.html": "daecf3813acda8671a58028e0c2058a6945e6389f3f7662f78c4fc1a0bc5dbc6",
-    "下週族群風向/EP50-下週族群風向.html": "4c5e105ae88a98b72f8e3ae5a2de9191b2e8bf2b5525a69134b3c11809577318",
-    "每週台股大小事/EP50-每週台股大小事.html": "a7ac6714f33a1bdf7ba4e041b5864e0cb107da19e6154f72b65f0a6aa9239884"
+  "schema_version": 2,
+  "card_roles": {
+    "上週大小事開獎/EP50-上週大小事開獎-01-cover.png": "weekly_event_review",
+    "上週大小事開獎/EP50-上週大小事開獎-02-review-1.png": "weekly_event_review",
+    "上週大小事開獎/EP50-上週大小事開獎-03-review-2.png": "weekly_event_review",
+    "上週大小事開獎/EP50-上週大小事開獎-04-review-3.png": "weekly_event_review",
+    "上週大小事開獎/EP50-上週大小事開獎-05-review-4-close.png": "weekly_event_review",
+    "下週族群風向/EP50-下週族群風向-01-封面.png": "friday_carousel",
+    "下週族群風向/EP50-下週族群風向-02-上週開獎.png": "friday_carousel",
+    "下週族群風向/EP50-下週族群風向-03-籌碼矩陣.png": "friday_carousel",
+    "下週族群風向/EP50-下週族群風向-04-排行.png": "friday_carousel",
+    "每週台股大小事/EP50-每週台股大小事-01-cover.png": "weekly_taiwan_watch",
+    "每週台股大小事/EP50-每週台股大小事-02-preview-1.png": "weekly_taiwan_watch",
+    "每週台股大小事/EP50-每週台股大小事-03-preview-2.png": "weekly_taiwan_watch",
+    "每週台股大小事/EP50-每週台股大小事-04-preview-3.png": "weekly_taiwan_watch"
   },
   "render_fingerprint": {
     "shared": [
@@ -31,9 +31,78 @@
     ],
     "episode_local": [
       "上週大小事開獎/shot.mjs:fb8aa2ed82905cfd",
-      "下週族群風向/shot.mjs:29b2c839769db34b",
+      "下週族群風向/shot.mjs:e9dfaf498609c615",
       "每週台股大小事/shot.mjs:9529af1daa36cac7"
+    ],
+    "font_files": [
+      {
+        "url": "file:///Users/chenkuichen/.claude/skills/canvas-design/canvas-fonts/Gloock-Regular.ttf",
+        "path": "/Users/chenkuichen/.claude/skills/canvas-design/canvas-fonts/Gloock-Regular.ttf",
+        "sha256": "e86b4ce66dbd3f1f83eee8db99ec96e0da1128c3f53df0e9b3b7472025dfe960",
+        "declared_in": [
+          "上週大小事開獎/EP50-上週大小事開獎.html",
+          "下週族群風向/EP50-下週族群風向.html",
+          "每週台股大小事/EP50-每週台股大小事.html"
+        ]
+      },
+      {
+        "url": "file:///Users/chenkuichen/.claude/skills/canvas-design/canvas-fonts/IBMPlexMono-Bold.ttf",
+        "path": "/Users/chenkuichen/.claude/skills/canvas-design/canvas-fonts/IBMPlexMono-Bold.ttf",
+        "sha256": "dbd2a2fb024579438d6400a84e57579bfd2dbe67c306c8fd9fde92a61e4f2eea",
+        "declared_in": [
+          "上週大小事開獎/EP50-上週大小事開獎.html",
+          "下週族群風向/EP50-下週族群風向.html",
+          "每週台股大小事/EP50-每週台股大小事.html"
+        ]
+      },
+      {
+        "url": "file:///Users/chenkuichen/.claude/skills/canvas-design/canvas-fonts/IBMPlexMono-Regular.ttf",
+        "path": "/Users/chenkuichen/.claude/skills/canvas-design/canvas-fonts/IBMPlexMono-Regular.ttf",
+        "sha256": "ab08018ccd276b79fb2c636bb95b9c543598f9d50505fe92506fcb4dae7810cd",
+        "declared_in": [
+          "上週大小事開獎/EP50-上週大小事開獎.html",
+          "下週族群風向/EP50-下週族群風向.html",
+          "每週台股大小事/EP50-每週台股大小事.html"
+        ]
+      },
+      {
+        "url": "file:///Users/chenkuichen/Library/Fonts/NotoSansTC-VariableFont_wght.ttf",
+        "path": "/Users/chenkuichen/Library/Fonts/NotoSansTC-VariableFont_wght.ttf",
+        "sha256": "6ce0f80c4d3e5b8ff32174239fc4c7efc1fdc3251b21f45702e206b59ee45ac6",
+        "declared_in": [
+          "上週大小事開獎/EP50-上週大小事開獎.html",
+          "每週台股大小事/EP50-每週台股大小事.html"
+        ]
+      }
+    ],
+    "shared_dependency_paths": [
+      "tools/build-weekly-taiwan-watch.mjs",
+      "tools/collect-weekly-taiwan-watch-calendar.mjs",
+      "tools/lib/card-render.mjs",
+      "tools/lib/episode-artifacts.mjs",
+      "tools/lib/stock-display-name.mjs",
+      "tools/lib/weekly-taiwan-watch-render.mjs",
+      "tools/lib/weekly-taiwan-watch.mjs",
+      "tools/render-card.mjs",
+      "tools/render-weekly-taiwan-watch.mjs"
     ]
+  },
+  "episode": "EP50",
+  "recorded_at": "2026-08-31 05:16:39",
+  "source_hashes": {
+    "deliverables.json": "c587d78c0e4d35f955b72974463ec6db40d0f9c93a5859ef9ef2f4c752d141cc",
+    "market-pack.json": "cd5692658740f7ece05d5052f0a02276038bd1f606ad22a6d8a9715899a4582b",
+    "published-calls.json": "2039acebc633a01165f6189b3b30abc06d7bac129e8d73aa16b2d5dcffacd960",
+    "biaotai-scan.json": "29db988c7d87b39fdbfe941234c75761308cd56bbcee3962e80457cbe5626574",
+    "tdcc-large-holder-evidence.json": "b1224d87c0892c93da1420550d3eb71acb8c0d31235b05414ef558bb2745eb16",
+    "上週大小事開獎/card-data.json": "33156db18ea5b78d46ced4c7ac932922bd7430039e060525c7f2d0b1582871af",
+    "下週族群風向/card-data.json": "5079bb423ff054ebb1dca5474465c9bc92339b009b37a8c4d3bb90c4866b8ae5",
+    "每週台股大小事/card-data.json": "4ccb5e4011f19f50d07c8c3c1023581e4298026a899257cd4c7f4b15a34e8fd3"
+  },
+  "template_hashes": {
+    "上週大小事開獎/EP50-上週大小事開獎.html": "daecf3813acda8671a58028e0c2058a6945e6389f3f7662f78c4fc1a0bc5dbc6",
+    "下週族群風向/EP50-下週族群風向.html": "b7f550735c2dec8c7b05d1085652762ebb3fe47dbbdeb0dbdf74368cbd34fa2b",
+    "每週台股大小事/EP50-每週台股大小事.html": "a7ac6714f33a1bdf7ba4e041b5864e0cb107da19e6154f72b65f0a6aa9239884"
   },
   "cards": [
     {
@@ -68,25 +137,25 @@
     },
     {
       "rel": "下週族群風向/EP50-下週族群風向-01-封面.png",
-      "hash": "bd4e10f22579720421ebe8269d141f46529fa3752201f3fdf095c4c50c94bd6c",
+      "hash": "433af817fce7e9eaba2ded854cd231523108b08e494b6650a5d29901319e1f3c",
       "size": "2160x2160",
       "method": "ffmpeg_rgba_pixels"
     },
     {
       "rel": "下週族群風向/EP50-下週族群風向-02-上週開獎.png",
-      "hash": "a3a65fe68a6f5761a6eae58ac34ecd0d4e140197adf0c2dd6e8db39782670e64",
+      "hash": "0510079cd77112dccdaac69781148a76f664aa155e1c1162d922cdda97371b1d",
       "size": "2160x2160",
       "method": "ffmpeg_rgba_pixels"
     },
     {
       "rel": "下週族群風向/EP50-下週族群風向-03-籌碼矩陣.png",
-      "hash": "daf36867201e5b220b43df86b3de8ff0d743fc040c2b4de79c64508a9caa6e9e",
+      "hash": "eae065022ebc6d8ac9dc792b05dc6c255ed12e38a50e903c918440a430cd194a",
       "size": "2160x2160",
       "method": "ffmpeg_rgba_pixels"
     },
     {
       "rel": "下週族群風向/EP50-下週族群風向-04-排行.png",
-      "hash": "4bcef7c0b1857f2c38f40aa0d8b469f8319c5219f2db202b516714ce06761263",
+      "hash": "c61592e57d2512f6b01e917c05814231deae5a85b72733ed71534c2ed870ebcc",
       "size": "2160x2160",
       "method": "ffmpeg_rgba_pixels"
     },
@@ -113,6 +182,56 @@
       "hash": "1a93d4caf21d272e4d96d2996fbba3df91f30415692bd561bf564b20c63c1d9e",
       "size": "1080x1080",
       "method": "ffmpeg_rgba_pixels"
+    }
+  ],
+  "audit_history": [
+    {
+      "action": "font_files_rebaseline",
+      "recorded_at": "2026-08-31 05:16:39",
+      "reason": "R10 bootstrap recovery:先前 writer 遺漏 legacy before array;依 git HEAD 空 font set 重新建立可稽核鏈。",
+      "reviewed_by": "Codex;Claude R10(缺口證據)",
+      "before": [],
+      "after": [
+        {
+          "url": "file:///Users/chenkuichen/.claude/skills/canvas-design/canvas-fonts/Gloock-Regular.ttf",
+          "path": "/Users/chenkuichen/.claude/skills/canvas-design/canvas-fonts/Gloock-Regular.ttf",
+          "sha256": "e86b4ce66dbd3f1f83eee8db99ec96e0da1128c3f53df0e9b3b7472025dfe960",
+          "declared_in": [
+            "上週大小事開獎/EP50-上週大小事開獎.html",
+            "下週族群風向/EP50-下週族群風向.html",
+            "每週台股大小事/EP50-每週台股大小事.html"
+          ]
+        },
+        {
+          "url": "file:///Users/chenkuichen/.claude/skills/canvas-design/canvas-fonts/IBMPlexMono-Bold.ttf",
+          "path": "/Users/chenkuichen/.claude/skills/canvas-design/canvas-fonts/IBMPlexMono-Bold.ttf",
+          "sha256": "dbd2a2fb024579438d6400a84e57579bfd2dbe67c306c8fd9fde92a61e4f2eea",
+          "declared_in": [
+            "上週大小事開獎/EP50-上週大小事開獎.html",
+            "下週族群風向/EP50-下週族群風向.html",
+            "每週台股大小事/EP50-每週台股大小事.html"
+          ]
+        },
+        {
+          "url": "file:///Users/chenkuichen/.claude/skills/canvas-design/canvas-fonts/IBMPlexMono-Regular.ttf",
+          "path": "/Users/chenkuichen/.claude/skills/canvas-design/canvas-fonts/IBMPlexMono-Regular.ttf",
+          "sha256": "ab08018ccd276b79fb2c636bb95b9c543598f9d50505fe92506fcb4dae7810cd",
+          "declared_in": [
+            "上週大小事開獎/EP50-上週大小事開獎.html",
+            "下週族群風向/EP50-下週族群風向.html",
+            "每週台股大小事/EP50-每週台股大小事.html"
+          ]
+        },
+        {
+          "url": "file:///Users/chenkuichen/Library/Fonts/NotoSansTC-VariableFont_wght.ttf",
+          "path": "/Users/chenkuichen/Library/Fonts/NotoSansTC-VariableFont_wght.ttf",
+          "sha256": "6ce0f80c4d3e5b8ff32174239fc4c7efc1fdc3251b21f45702e206b59ee45ac6",
+          "declared_in": [
+            "上週大小事開獎/EP50-上週大小事開獎.html",
+            "每週台股大小事/EP50-每週台股大小事.html"
+          ]
+        }
+      ]
     }
   ]
 }

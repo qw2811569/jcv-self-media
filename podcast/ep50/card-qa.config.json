@@ -20,13 +20,31 @@
         "穎崴",
         "信驊"
       ],
-      "forbidden_words": ["建議買", "可以買", "跟著我", "進場訊號", "目標價", "接棒候選", "產業錨點", "高彈性", "替代路徑", "沒有埋伏股", "神達", "復盛應用", "未進榜觀察", "觀察候選", "差一關", "最接近", "不列入下週開獎"],
-      "required_phrases": ["非投資建議", "下週族群表態", "下週 7 檔籌碼", "深挖 4 檔之後", "埋伏格 1 檔", "①先找預期差與下週催化；籌碼只能扣分或否決，不能提名", "下週 7 檔，埋伏 1 檔", "旺矽只留一席", "旺矽只發一席", "① 下週有催化＋股價未反映", "供應鏈位置 · 獲利品質 · 預期差 · 下週催化 · 同層比較", "週一開盤→週五收盤：低於 5% 失準", "投信週賣 1,649 張、近兩日賣 1,324 張；外資近兩日買 496 張", "第二席留現金", "對大盤尺", "個股報酬尺", "含本集錄後改尺"],
+      "forbidden_words": ["建議買", "可以買", "跟著我", "進場訊號", "目標價", "接棒候選", "產業錨點", "高彈性", "替代路徑", "沒有埋伏股", "神達", "復盛應用", "未進榜觀察", "觀察候選", "差一關", "最接近", "不列入下週開獎", "最多兩檔", "第二席留現金", "本週兩席都留現金", "只留一席", "只發一席", "新埋伏策略", "研究選股", "供應鏈位置", "獲利品質", "預期差", "下週催化", "同層比較", "籌碼只能扣分或否決", "不能提名", "週一開盤→週五收盤", "深挖 4 檔之後", "對大盤尺", "個股報酬尺", "錄後新尺", "錄後改尺", "原尺：", "新尺：", "對主持人有利"],
+      "required_phrases": ["非投資建議", "下週族群表態", "下週 7 檔籌碼", "位置", "兩市僅 36% 上漲之後", "埋伏格 1 檔", "下週 7 檔，埋伏 1 檔", "① 埋伏股", "② 已發動", "③ 雙賣風險", "④ 法人分歧", "值得埋伏", "旺矽", "上市／上櫃普通股 · 單位：張", "本週實際窗", "漲跌幅已納入除權息", "領先大盤", "落後大盤", "下週 7 檔 · 四象限觀察"],
       "prose_line_breaks": {
-        "selectors": [".ruling-disclosure", ".cover-sub"],
-        "protected_phrases": ["命中率", "旺矽只留一席", "發動與風險"],
+        "selectors": [".cover-sub"],
+        "protected_phrases": ["埋伏 1 檔", "發動與風險"],
         "quantity_units": ["檔"],
         "check_single_glyph_lines": true
+      },
+      "font_integrity": {
+        "declarations": "40ed1b10be4b5552f51c7783d51e63226c0420f2657c4eb0b570ef9c7e1deccd",
+        "localFonts": "44966d4104894ea8749888d3ba84b9f1270d1a9fb5e571fc3f348414ce60244e",
+        "platformFonts": "5d413b52c1f0351714157d1d71429d04013b0c9996fa485e253fac9d2de24edd",
+        "remoteResources": "98f620641e26c68caa40f3e38d3f8da27259f049e784bbdabe998223fab311a9",
+        "systemFontFiles": [
+          {
+            "postScriptNames": ["PingFangTC-Regular", "PingFangTC-Semibold"],
+            "path": "/System/Library/AssetsV2/com_apple_MobileAsset_Font8/86ba2c91f017a3749571a82f2c6d890ac7ffb2fb.asset/AssetData/PingFang.ttc",
+            "sha256": "9ff3ce9439fe285cdabb46f9ceb46b1ac58f1ca07e6f4a764e8286db621a0af9"
+          },
+          {
+            "postScriptNames": ["STSongti-TC-Regular"],
+            "path": "/System/Library/Fonts/Supplemental/Songti.ttc",
+            "sha256": "6873ac2ccab5c2e74d87d6b690f3773098dd6a6238805363a3b3567f2caf6f47"
+          }
+        ]
       },
       "check_balance": false
     },
@@ -41,6 +59,24 @@
         "quantity_units": ["件", "檔", "家", "張"],
         "check_single_glyph_lines": true
       },
+      "font_integrity": {
+        "declarations": "ca9f42c0240abdd853a213e1c1d7de8458f455fad83e749e8503e6fd2adba1ce",
+        "localFonts": "27f3d16553b160c0d5d3d4b6d16ce8715e0082f445cf5be95b22898ad1386402",
+        "platformFonts": "9aac6d3323613bafcaced6504151c8d62ba13dfd62a9865d9be56ec0a49c2a9a",
+        "remoteResources": "f547eb046a9006527c9783950bb3b6d84724b593a6debbc038861209086770dc",
+        "systemFontFiles": [
+          {
+            "postScriptNames": ["PingFangTC-Regular", "PingFangTC-Semibold"],
+            "path": "/System/Library/AssetsV2/com_apple_MobileAsset_Font8/86ba2c91f017a3749571a82f2c6d890ac7ffb2fb.asset/AssetData/PingFang.ttc",
+            "sha256": "9ff3ce9439fe285cdabb46f9ceb46b1ac58f1ca07e6f4a764e8286db621a0af9"
+          },
+          {
+            "postScriptNames": ["STSongti-TC-Regular"],
+            "path": "/System/Library/Fonts/Supplemental/Songti.ttc",
+            "sha256": "6873ac2ccab5c2e74d87d6b690f3773098dd6a6238805363a3b3567f2caf6f47"
+          }
+        ]
+      },
       "check_balance": false
     },
     "weekly_event_review": {
@@ -52,6 +88,24 @@
         "protected_phrases": ["哪條線", "仍在"],
         "quantity_units": ["件", "檔", "家", "張"],
         "check_single_glyph_lines": true
+      },
+      "font_integrity": {
+        "declarations": "ca9f42c0240abdd853a213e1c1d7de8458f455fad83e749e8503e6fd2adba1ce",
+        "localFonts": "27f3d16553b160c0d5d3d4b6d16ce8715e0082f445cf5be95b22898ad1386402",
+        "platformFonts": "cb7da0ada5bf819369bba0b8f446379f503202dd27e23a98467e27463f8c697d",
+        "remoteResources": "e5ae3804f0cc7aa9365fb87bacf33d1484e874902a343410192be077e9a72438",
+        "systemFontFiles": [
+          {
+            "postScriptNames": ["PingFangTC-Regular", "PingFangTC-Semibold"],
+            "path": "/System/Library/AssetsV2/com_apple_MobileAsset_Font8/86ba2c91f017a3749571a82f2c6d890ac7ffb2fb.asset/AssetData/PingFang.ttc",
+            "sha256": "9ff3ce9439fe285cdabb46f9ceb46b1ac58f1ca07e6f4a764e8286db621a0af9"
+          },
+          {
+            "postScriptNames": ["STSongti-TC-Regular"],
+            "path": "/System/Library/Fonts/Supplemental/Songti.ttc",
+            "sha256": "6873ac2ccab5c2e74d87d6b690f3773098dd6a6238805363a3b3567f2caf6f47"
+          }
+        ]
       },
       "check_balance": false
     }

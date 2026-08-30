@@ -23,13 +23,19 @@ import { evaluateSectorCardDayTitle } from './lib/sector-card-window.mjs'
 import { isCarouselArtifactRel } from './lib/audience-tone-contract.mjs'
 import { extractForecastRoleStockCodes } from './lib/forecast-role-stock-codes.mjs'
 import {
+  installCardFontResourceTracker,
+  readCardFontIntegrity,
+  validateCardFontIntegrity,
+} from './lib/card-font-integrity.mjs'
+import {
   evaluateHybridCarouselCopy,
   HYBRID_QUADRANT_SELECTION_CONTRACT,
   validateHybridQuadrantSelection,
 } from './lib/hybrid-quadrant-selection.mjs'
-import { researchMainlineQ1RuleCopy } from './lib/research-mainline-settlement-profile.mjs'
 import {
   installForecastRoleAsyncTracker,
+  readCardRoleRenderedText,
+  readCardRoleRenderedTextDetails,
   readForecastRoleRenderedText,
   waitForForecastRoleReady,
 } from './lib/forecast-role-rendered-text.mjs'
@@ -171,10 +177,10 @@ const artifactHtmlPaths = (value) => {
 
 let deliverableArtifacts = {}
 let scopeSetupError = null
+const deliverablesPath = path.join(epDir, 'deliverables.json')
 if (scopedMode) {
-  const manifestPath = path.join(epDir, 'deliverables.json')
   try {
-    const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'))
+    const manifest = JSON.parse(fs.readFileSync(deliverablesPath, 'utf8'))
     deliverableArtifacts = manifest.artifacts ?? {}
   } catch (error) {
     scopeSetupError = `scopes 模式讀不了 deliverables.json：${error.message}`
@@ -221,11 +227,45 @@ const FRIDAY_LEGACY_QUADRANT_LABELS = [
 ]
 const FRIDAY_LEGACY_Q1_RULE = '每個交易日至少一方買超 · 全週外資投信都買 · 週漲跌在 ±3% 內 · 產業確認'
 const FRIDAY_HYBRID_QUADRANT_LABELS = [
-  '① 下週有催化＋股價未反映',
+  '① 埋伏股',
   ...FRIDAY_LEGACY_QUADRANT_LABELS.slice(1),
 ]
-const FRIDAY_HYBRID_Q1_RULE = researchMainlineQ1RuleCopy()
+const FRIDAY_HYBRID_PUBLIC_FORBIDDEN_PHRASES = [
+  '最多兩檔',
+  '第二席留現金',
+  '本週兩席都留現金',
+  '只留一席',
+  '只發一席',
+  '新埋伏策略',
+  '研究選股',
+  '供應鏈位置',
+  '獲利品質',
+  '預期差',
+  '下週催化',
+  '同層比較',
+  '籌碼只能扣分或否決',
+  '不能提名',
+  '週一開盤→週五收盤',
+  '對大盤尺',
+  '個股報酬尺',
+  '錄後新尺',
+  '錄後改尺',
+  '原尺',
+  '新尺',
+  '對主持人有利',
+  '深挖',
+]
+const FRIDAY_HYBRID_QUADRANT_FORBIDDEN_PHRASES = [
+  '新進要週漲逾 20%',
+  '外資投信各買超 500 張',
+  '±5 個百分點內',
+  '總報酬低於 5%',
+]
 const normalizeInlineText = (value) => String(value ?? '').replace(/\s+/gu, ' ').trim()
+const fmtSignedLots = (value) => `${Number(value) >= 0 ? '+' : '−'}${Math.round(Math.abs(Number(value))).toLocaleString('en-US')}`
+const fmtSignedPct = (value) => `${Number(value) >= 0 ? '+' : '−'}${Math.abs(Number(value)).toFixed(1)}%`
+const fmtReturnPct = (value) => `${Number(value) >= 0 ? '漲' : '跌'} ${Math.abs(Number(value)).toFixed(1)}%`
+const fmtExcess = (value) => `${Number(value) >= 0 ? '領先' : '落後'}大盤 ${Math.abs(Number(value)).toFixed(1)} 個百分點`
 const stockCodesFromFrozenCalls = (frozen) => {
   const codes = []
   for (const [index, call] of (frozen?.calls ?? []).entries()) {
@@ -254,6 +294,11 @@ const evaluateFridayCarouselContract = ({ structure, frozenCodes, hybridSelectio
     quadrantLabels,
     quadrantCounts,
     q1Rule,
+    quadrantRuleCount,
+    q1CashCount,
+    quadrantSignalCount,
+    quadrantTakeCount,
+    openingRulingDisclosureCount,
     coverText,
     coverKicker,
     coverSub,
@@ -263,6 +308,16 @@ const evaluateFridayCarouselContract = ({ structure, frozenCodes, hybridSelectio
     matrixVisibleText,
     rankingTitle,
     rankingVisibleText,
+    hybridPublicRenderedText,
+    hybridQuadrantRenderedText,
+    hybridGeneratedText,
+    hybridOutOfRoleText,
+    hybridUnsupportedPaintSurfaces = [],
+    unexpectedPublicCopyTextNodes,
+    matrixRows,
+    matrixExpectedRows,
+    openingRows,
+    openingExpectedRows,
     coverWeek,
     coverSubHighlightTexts,
     forecastRoleFourDigitTokens,
@@ -281,12 +336,11 @@ const evaluateFridayCarouselContract = ({ structure, frozenCodes, hybridSelectio
     errors.push(`固定系列卡④ q-peer 必須為 0，實際 ${quadrantPeerCount}；comparison 不得填四象限`)
   }
   const expectedLabels = hybridSelection ? FRIDAY_HYBRID_QUADRANT_LABELS : FRIDAY_LEGACY_QUADRANT_LABELS
-  const expectedQ1Rule = hybridSelection ? FRIDAY_HYBRID_Q1_RULE : FRIDAY_LEGACY_Q1_RULE
   if (!exactArray(quadrantLabels, expectedLabels)) {
     errors.push(`固定系列四象限標籤漂移：實際=${quadrantLabels.join('｜') || '(empty)'}；預期=${expectedLabels.join('｜')}`)
   }
-  if (q1Rule !== expectedQ1Rule) {
-    errors.push(`固定系列第一象限規則漂移：實際=${q1Rule || '(empty)'}；預期=${expectedQ1Rule}`)
+  if (!hybridSelection && q1Rule !== FRIDAY_LEGACY_Q1_RULE) {
+    errors.push(`固定系列第一象限規則漂移：實際=${q1Rule || '(empty)'}；預期=${FRIDAY_LEGACY_Q1_RULE}`)
   }
   const orphanForecastCodes = forecastRoleFourDigitTokens.filter((code) => !frozenCodes.includes(code))
   if (orphanForecastCodes.length) {
@@ -307,6 +361,49 @@ const evaluateFridayCarouselContract = ({ structure, frozenCodes, hybridSelectio
     errors.push(`固定系列 kicker 必須句尾「之後」＋含數字＋不超過 14 字：實際=${coverKicker || '(empty)'}`)
   }
   if (hybridSelection) {
+    if (normalizeInlineText(hybridGeneratedText)) {
+      errors.push(`hybrid 公開卡不得用 CSS generated text 承載文案：${normalizeInlineText(hybridGeneratedText)}`)
+    }
+    if (normalizeInlineText(hybridOutOfRoleText)) {
+      errors.push(`hybrid 公開卡不得從 data-role 卡片外疊入可見 DOM 文案：${normalizeInlineText(hybridOutOfRoleText)}`)
+    }
+    if (hybridUnsupportedPaintSurfaces.length) {
+      errors.push(`hybrid 公開卡不得使用無法文字稽核的繪製表面：${hybridUnsupportedPaintSurfaces.join(',')}`)
+    }
+    if (unexpectedPublicCopyTextNodes.length) {
+      errors.push(`hybrid 公開卡出現未授權文案容器：${unexpectedPublicCopyTextNodes.map((item) => `${item.role}:${item.parent}=${item.text}`).join('｜')}`)
+    }
+    if (!exactArray(matrixRows, matrixExpectedRows)) {
+      errors.push(`hybrid 卡③可見位置／籌碼必須 exact 投影 current scan：actual=${JSON.stringify(matrixRows)} expected=${JSON.stringify(matrixExpectedRows)}`)
+    }
+    if (!exactArray(openingRows, openingExpectedRows)) {
+      errors.push(`hybrid 卡②可見逐檔結果必須 exact 投影 card-data.score.items：actual=${JSON.stringify(openingRows)} expected=${JSON.stringify(openingExpectedRows)}`)
+    }
+    if (quadrantRuleCount !== 0) {
+      errors.push(`hybrid 卡④四格 .rule 必須全數移除，實際 ${quadrantRuleCount} 處`)
+    }
+    if (q1CashCount !== 0) {
+      errors.push(`hybrid 卡④ Q1 .q-cash 必須移除，實際 ${q1CashCount} 處`)
+    }
+    if (quadrantSignalCount !== 0) {
+      errors.push(`hybrid 卡④全部 .q-sig 必須移除，實際 ${quadrantSignalCount} 處`)
+    }
+    if (quadrantTakeCount !== 0) {
+      errors.push(`hybrid 卡④ .quad-take 必須移除，實際 ${quadrantTakeCount} 處`)
+    }
+    if (openingRulingDisclosureCount !== 0) {
+      errors.push(`hybrid 卡② .ruling-disclosure 必須移除，實際 ${openingRulingDisclosureCount} 處`)
+    }
+    const publicSurfaces = normalizeInlineText(hybridPublicRenderedText)
+    if (!publicSurfaces) errors.push('hybrid 公開卡 rendered text 讀取為空')
+    for (const phrase of FRIDAY_HYBRID_PUBLIC_FORBIDDEN_PHRASES) {
+      if (publicSurfaces.includes(phrase)) errors.push(`hybrid 公開卡洩漏策略資產：「${phrase}」`)
+    }
+    const normalizedRanking = normalizeInlineText(hybridQuadrantRenderedText)
+    if (!normalizedRanking) errors.push('hybrid 卡④ rendered text 讀取為空')
+    for (const phrase of FRIDAY_HYBRID_QUADRANT_FORBIDDEN_PHRASES) {
+      if (normalizedRanking.includes(phrase)) errors.push(`hybrid 卡④洩漏四格精確門檻：「${phrase}」`)
+    }
     errors.push(...evaluateHybridCarouselCopy({
       coverKicker,
       coverSub,
@@ -372,10 +469,22 @@ const aggregateFontRows = (rows) => {
   }
   return [...grouped.values()]
 }
+try {
 for (const html of htmls) {
   const rel = path.relative(podcastDir, html)
   const scoped = scopeForHtml(html)
   const fileCfg = scoped.config
+  if (episode >= 50 && !scopedMode) {
+    scoped.errors.push('EP50+ 只要有公開卡 HTML 就必須使用 scopes 綁定唯一角色，不得降級成 legacy episode-wide config')
+  }
+  const fontIntegrityConfigured = (
+    fileCfg.font_integrity
+    && typeof fileCfg.font_integrity === 'object'
+    && !Array.isArray(fileCfg.font_integrity)
+  )
+  if (episode >= 50 && scopedMode && scoped.role && !fontIntegrityConfigured) {
+    scoped.errors.push(`EP50+ 公開 card scope「${scoped.role}」必須明列 font_integrity`)
+  }
   const sourceText = fs.readFileSync(html, 'utf8')
   const forecastRoleCandidate = episode >= 48 && (
     scoped.role === 'friday_carousel'
@@ -387,13 +496,20 @@ for (const html of htmls) {
       && /data-role=["'](?:quadrants|ranking)["']/u.test(sourceText)
     )
   )
-  const page = await browser.newPage({ viewport: { width: 1200, height: 1400 }, deviceScaleFactor: 1 })
+  let page = null
+  let fontResourceTracker = null
+  let disposeAsyncSurfaceTracker = null
+  const asyncSurfaceTrackerRequired = forecastRoleCandidate || (episode >= 50 && fontIntegrityConfigured)
   try {
-    if (forecastRoleCandidate) await installForecastRoleAsyncTracker(page)
+    page = await browser.newPage({ viewport: { width: 1200, height: 1400 }, deviceScaleFactor: 1 })
+    fontResourceTracker = fontIntegrityConfigured
+      ? await installCardFontResourceTracker(page)
+      : null
+    if (asyncSurfaceTrackerRequired) disposeAsyncSurfaceTracker = await installForecastRoleAsyncTracker(page)
     await page.goto(`file://${html}`, { waitUntil: 'networkidle' })
     // 字型沒載完就量測會得到 fallback 字的尺寸，溢出判定全錯
     await page.evaluate(() => document.fonts?.ready)
-    if (forecastRoleCandidate) await waitForForecastRoleReady(page)
+    if (asyncSurfaceTrackerRequired) await waitForForecastRoleReady(page)
     const qa = await page.evaluate(GENERIC_QA_FN)
     if (episode >= 46 && qa.cardCount === 1) {
       const singletonRel = toPosix(path.relative(epDir, html))
@@ -430,6 +546,14 @@ for (const html of htmls) {
       // EP46 起共用 gate 接手 §4.1；不再依賴每集自己記得寫 assertColorRhythm。
       checkColorRhythm: episode >= 46,
     })]
+    if (fontIntegrityConfigured) {
+      try {
+        const fontIntegrity = await readCardFontIntegrity(page, fontResourceTracker)
+        errors.push(...validateCardFontIntegrity(fontIntegrity, fileCfg.font_integrity))
+      } catch (error) {
+        errors.push(`字型完整性 gate 跑不起來：${error.message}`)
+      }
+    }
     let fontQa = null
     if (fileCfg.font_size) {
       fontQa = await page.evaluate(FONT_SIZE_QA_FN, fileCfg.font_size)
@@ -465,6 +589,48 @@ for (const html of htmls) {
 
     // 該集特有：必列全名／禁詞／必含句
     const body = await page.evaluate(() => document.body.innerText)
+    if (episode >= 50 && scopedMode && scoped.role) {
+      const forbiddenActiveSurfaces = await page.evaluate(() => (
+        [...document.querySelectorAll('iframe,frame')].map((node) => node.tagName.toLowerCase())
+      ))
+      if (forbiddenActiveSurfaces.length) {
+        errors.push(`EP50+ 公開 card scope 禁止 iframe／frame：${forbiddenActiveSurfaces.join(',')}`)
+      }
+      const publicRoleNames = await page.evaluate(() => (
+        [...new Set([...document.querySelectorAll('[data-role]')]
+          .map((node) => node.getAttribute('data-role')).filter(Boolean))]
+      ))
+      const publicRendered = await readCardRoleRenderedTextDetails(page, publicRoleNames, {
+        documentSurface: true,
+        surfaceRoles: publicRoleNames,
+      })
+      if (publicRendered.unsupportedPaintSurfaces.length) {
+        errors.push(`EP50+ 公開 card scope 不得含不透明繪製表面：${publicRendered.unsupportedPaintSurfaces.join(',')}`)
+      }
+      if (normalizeInlineText(publicRendered.generatedText)) {
+        errors.push(`EP50+ 公開 card scope 不得用 CSS generated text 承載文案：${normalizeInlineText(publicRendered.generatedText)}`)
+      }
+      if (normalizeInlineText(publicRendered.outOfRoleText)) {
+        errors.push(`EP50+ 公開 card scope 不得從 data-role 卡片外疊入可見 DOM 文案：${normalizeInlineText(publicRendered.outOfRoleText)}`)
+      }
+      const adoptedStyleSheets = await page.evaluate(() => {
+        const adoptedStyleSheets = []
+        if (document.adoptedStyleSheets?.length) {
+          adoptedStyleSheets.push(`document:${document.adoptedStyleSheets.length}`)
+        }
+        for (const node of document.querySelectorAll('*')) {
+          if (!node.shadowRoot) continue
+          const role = node.closest('[data-role]')?.getAttribute('data-role') ?? '(outside-role)'
+          if (node.shadowRoot.adoptedStyleSheets?.length) {
+            adoptedStyleSheets.push(`${role}:shadow-root:${node.shadowRoot.adoptedStyleSheets.length}`)
+          }
+        }
+        return adoptedStyleSheets
+      })
+      if (adoptedStyleSheets.length) {
+        errors.push(`EP50+ 公開 card scope 不得使用 adoptedStyleSheets：${adoptedStyleSheets.join(',')}`)
+      }
+    }
     for (const name of fileCfg.required_full_names ?? []) {
       if (!body.includes(name)) errors.push(`必列全名缺「${name}」`)
     }
@@ -500,6 +666,7 @@ for (const html of htmls) {
           entry?.episode === epArg.toLowerCase() && entry?.issuance_ref !== null
         )) ?? null
         let hybridSelection = null
+        let hybridExpectedMatrixRows = []
         if (activeResearchEntry) {
           if (cardData?.hybrid_selection_authority?.contract_version !== HYBRID_QUADRANT_SELECTION_CONTRACT) {
             throw new Error(`${epArg} 已登記 research-mainline issuance，card-data 卻沒有對應 hybrid authority`)
@@ -510,6 +677,30 @@ for (const html of htmls) {
           const scan = JSON.parse(fs.readFileSync(path.join(epDir, 'biaotai-scan.json'), 'utf8'))
           const finalization = JSON.parse(fs.readFileSync(path.join(epDir, 'selection-finalization.json'), 'utf8'))
           hybridSelection = validateHybridQuadrantSelection({ podcastDir, episodeDir: epDir, cardData, scan, finalization })
+          const evidenceByCode = new Map((scan.evidence ?? []).map((row) => [String(row.stock_id), row]))
+          const quadrantByCode = new Map(Object.entries(hybridSelection.roster).flatMap(([quadrant, codes]) => (
+            codes.map((code) => [String(code), Number(quadrant.slice(1))])
+          )))
+          const positionByQuadrant = {
+            1: '① 埋伏股',
+            2: '② 已發動',
+            3: '③ 雙賣風險',
+            4: '④ 法人分歧',
+          }
+          hybridExpectedMatrixRows = hybridSelection.ranking_codes.map((code) => {
+            const evidence = evidenceByCode.get(String(code))
+            if (!evidence) throw new Error(`scan.evidence 缺 ${code}`)
+            const metrics = evidence.metrics ?? {}
+            return {
+              code: String(code),
+              stock: `${evidence.name} ${code}`,
+              context: `${evidence.industry}・${evidence.market}`,
+              foreign: fmtSignedLots(metrics.foreign_lots),
+              trust: fmtSignedLots(metrics.trust_lots),
+              returnPct: fmtSignedPct(metrics.adjusted_return_pct),
+              position: positionByQuadrant[quadrantByCode.get(String(code))],
+            }
+          })
         } else if (cardData?.hybrid_selection_authority) {
           throw new Error(`${epArg} 沒有 active research-mainline issuance，card-data 不得自行宣告 hybrid authority`)
         }
@@ -529,21 +720,109 @@ for (const html of htmls) {
             matrixVisibleText: matrix?.innerText ?? '',
             rankingTitle: document.querySelector('[data-role="quadrants"] .inner-title')?.innerText.trim() ?? '',
             rankingVisibleText: quadrants?.innerText ?? '',
+            openingRulingDisclosureCount: document.querySelectorAll('[data-role="opening"] .ruling-disclosure').length,
             coverWeek: document.querySelector('[data-role="cover"] .cover-week')?.innerText.trim() ?? '',
             coverSubHighlightTexts: [...document.querySelectorAll('[data-role="cover"] .cover-sub .o')]
               .map((node) => node.innerText.trim()),
             matrixCodes: [...(matrix?.querySelectorAll('[data-stock-code]') ?? [])]
               .map((node) => node.getAttribute('data-stock-code')),
+            matrixRows: [...(matrix?.querySelectorAll('tbody tr[data-stock-code]') ?? [])].map((row) => {
+              const cells = [...row.querySelectorAll(':scope > td')]
+              const stockLines = String(cells[0]?.innerText ?? '').split(/\n/u).map(normalize).filter(Boolean)
+              return {
+                code: row.getAttribute('data-stock-code'),
+                stock: stockLines[0] ?? '',
+                context: stockLines[1] ?? '',
+                foreign: normalize(cells[1]?.innerText),
+                trust: normalize(cells[2]?.innerText),
+                returnPct: normalize(cells[3]?.innerText),
+                position: normalize(cells[4]?.innerText),
+              }
+            }),
+            openingRows: [...document.querySelectorAll('[data-role="opening"] tbody tr[data-call-count]')].map((row) => {
+              const cells = [...row.querySelectorAll(':scope > td')]
+              const stockText = normalize(cells[0]?.childNodes[0]?.textContent)
+              const code = stockText.match(/\b(\d{4,6}[A-Z]?)\b/u)?.[1] ?? ''
+              const actualLines = String(cells[1]?.innerText ?? '').split(/\n/u).map(normalize).filter(Boolean)
+              return {
+                code,
+                slot: normalize(cells[0]?.querySelector('.mini')?.innerText),
+                returnPct: actualLines[0] ?? '',
+                excess: actualLines[1] ?? '',
+                verdict: normalize(cells[2]?.querySelector('.pill')?.innerText),
+                verdictKey: row.getAttribute('data-verdict') ?? '',
+              }
+            }),
             quadrantStockCodes: [...(quadrants?.querySelectorAll('.q-stock[data-stock-code]') ?? [])]
               .map((node) => node.getAttribute('data-stock-code')),
             quadrantPeerCount: quadrants?.querySelectorAll('.q-peer').length ?? 0,
             quadrantLabels: articles.map((article) => normalize(article.querySelector('.quad-label')?.innerText)),
             quadrantCounts: articles.map((article) => article.querySelectorAll('.q-stock[data-stock-code]').length),
+            quadrantRuleCount: quadrants?.querySelectorAll('[data-quadrant] .rule').length ?? 0,
+            q1CashCount: articles.find((article) => article.getAttribute('data-quadrant') === '1')
+              ?.querySelectorAll('.q-cash').length ?? 0,
+            quadrantSignalCount: quadrants?.querySelectorAll('.q-sig').length ?? 0,
+            quadrantTakeCount: quadrants?.querySelectorAll('.quad-take').length ?? 0,
             q1Rule: normalize(articles.find((article) => article.getAttribute('data-quadrant') === '1')
               ?.querySelector('.rule')?.innerText),
+            unexpectedPublicCopyTextNodes: (() => {
+              const allowed = {
+                cover: ['.top', '.cover-kicker', '.cover-title', '.cover-week', '.cover-sub', '.wm', '.foot'],
+                opening: ['.top', '.inner-title', '.score-item', '.strip-note', '.open-table', '.wm', '.foot'],
+                matrix: ['.top', '.inner-title', '.inner-note', '.matrix', '.wm', '.foot'],
+                quadrants: ['.top', '.inner-title', '.register-note', '.quad-label', 'h3', '.q-head', '.q-disclosure', '.wm', '.foot'],
+              }
+              const unexpected = []
+              for (const [role, selectors] of Object.entries(allowed)) {
+                const root = document.querySelector(`[data-role="${role}"]`)
+                if (!root) continue
+                const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT)
+                while (walker.nextNode()) {
+                  const text = normalize(walker.currentNode.textContent)
+                  if (!text) continue
+                  const parent = walker.currentNode.parentElement
+                  const container = parent?.closest(selectors.join(','))
+                  if (!container || !root.contains(container)) {
+                    unexpected.push({ role, parent: parent?.tagName?.toLowerCase() ?? '(none)', text })
+                  }
+                }
+              }
+              return unexpected
+            })(),
           }
         })
-        structure.forecastRoleVisibleText = await readForecastRoleRenderedText(page)
+        structure.matrixExpectedRows = hybridExpectedMatrixRows
+        const verdictKeyByLabel = { 大中: 'big', 中: 'hit', 失準: 'miss', 平手: 'tbd' }
+        structure.openingExpectedRows = (cardData?.score?.items ?? []).map((item) => {
+          const stock = String(item.stock ?? '')
+          const code = stock.match(/^(\d{4,6}[A-Z]?)\b/u)?.[1] ?? ''
+          return {
+            code,
+            slot: String(item.slot ?? ''),
+            returnPct: fmtReturnPct(item.published_return_pct),
+            excess: fmtExcess(item.excess_pp),
+            verdict: String(item.verdict ?? ''),
+            verdictKey: verdictKeyByLabel[item.verdict] ?? '',
+          }
+        })
+        if (hybridSelection) {
+          const publicRendered = await readCardRoleRenderedTextDetails(page, [
+            'opening', 'cover', 'matrix', 'quadrants', 'ranking',
+          ], { documentSurface: true })
+          structure.hybridPublicRenderedText = publicRendered.renderedText
+          structure.hybridGeneratedText = publicRendered.generatedText
+          structure.hybridOutOfRoleText = publicRendered.outOfRoleText
+          structure.hybridUnsupportedPaintSurfaces = publicRendered.unsupportedPaintSurfaces
+          structure.hybridQuadrantRenderedText = await readCardRoleRenderedText(page, ['quadrants', 'ranking'])
+          structure.forecastRoleVisibleText = (await readCardRoleRenderedTextDetails(page, [
+            'cover', 'matrix', 'quadrants', 'ranking',
+          ], {
+            documentSurface: true,
+            surfaceRoles: ['opening', 'cover', 'matrix', 'quadrants', 'ranking'],
+          })).renderedText
+        } else {
+          structure.forecastRoleVisibleText = await readForecastRoleRenderedText(page)
+        }
         structure.forecastRoleFourDigitTokens = extractForecastRoleStockCodes(structure.forecastRoleVisibleText)
         errors.push(...evaluateFridayCarouselContract({ structure, frozenCodes, hybridSelection }))
       } catch (error) {
@@ -592,10 +871,13 @@ for (const html of htmls) {
     console.error(`\n${rel}\n   ❌ 跑不起來：${String(e.message).slice(0, 160)}`)
     fail += 1
   } finally {
-    await page.close()
+    disposeAsyncSurfaceTracker?.()
+    if (page) await page.close()
   }
 }
-await browser.close()
+} finally {
+  await browser.close()
+}
 
 for (const [id, expected] of rhythmGroups) {
   const actual = (singletonRhythmGroups.get(id) ?? []).map((entry) => entry.rel)
