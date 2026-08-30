@@ -1,0 +1,149 @@
+{
+  "contract_version": "research-mainline-candidate-universe-v1",
+  "strategy_id": "research-mainline-shadow-v1",
+  "episode": "ep50",
+  "selection_date": "2026-08-30",
+  "evidence_as_of": "2026-08-30",
+  "discovery_window": {
+    "start_date": "2026-08-31",
+    "end_date": "2026-09-04"
+  },
+  "coverage": {
+    "channels": [
+      "MOPS_WINDOW",
+      "SUPPLY_CHAIN_PEERS",
+      "SECTOR_EVENT",
+      "COMPANY_IR"
+    ],
+    "markets": [
+      "TWSE",
+      "TPEx"
+    ],
+    "full_market_exhaustiveness_claimed": false,
+    "statement": "EP50 是主持人指出舊流程沒有個股後才補建的 pilot 候選池，不冒充乾淨的 discovery-first 樣本；本檔完整重建 2026-08-31(Mon) 至 2026-09-04(Fri) 上市櫃 MOPS 公司場次，再由事件公司沿供應鏈補入測試介面同層 peer。EP52 起固定先凍結候選池再研究；全程不虛稱已窮盡全市場。"
+  },
+  "candidates": [
+    {
+      "stock_id": "4770",
+      "name": "上品",
+      "market": "TWSE",
+      "origins": [
+        "MOPS_WINDOW",
+        "SECTOR_EVENT"
+      ],
+      "event_dates": [
+        "2026-09-03(Thu)"
+      ],
+      "supply_chain_role": "半導體與高階化學製程用氟素材料設備及管路系統",
+      "disposition": "DEEP_DIVE",
+      "reason": "公司專屬 SEMICON 場次落在計分窗內，因此進入財報、現金流、合約負債與同業完整研究。"
+    },
+    {
+      "stock_id": "5536",
+      "name": "聖暉*",
+      "market": "TPEx",
+      "origins": [
+        "MOPS_WINDOW"
+      ],
+      "event_dates": [
+        "2026-09-01(Tue)"
+      ],
+      "supply_chain_role": "高科技廠務與無塵室工程整合",
+      "disposition": "SCREENED_OUT",
+      "reason": "MOPS 明載使用既有 2026-Q2 營運簡報，凍結時沒有可辨識的新資訊差，不進入最終深挖。"
+    },
+    {
+      "stock_id": "3680",
+      "name": "家登",
+      "market": "TPEx",
+      "origins": [
+        "MOPS_WINDOW"
+      ],
+      "event_dates": [
+        "2026-09-01(Tue)"
+      ],
+      "supply_chain_role": "先進製程與 EUV 光罩傳載解決方案",
+      "disposition": "SCREENED_OUT",
+      "reason": "活動簡報已於 2026-08-28(Fri) 公開，凍結資料未顯示計分窗內另有可驗證增量。"
+    },
+    {
+      "stock_id": "6223",
+      "name": "旺矽",
+      "market": "TPEx",
+      "origins": [
+        "MOPS_WINDOW",
+        "SUPPLY_CHAIN_PEER",
+        "COMPANY_IR"
+      ],
+      "event_dates": [
+        "2026-09-01(Tue)",
+        "2026-09-03(Thu)"
+      ],
+      "supply_chain_role": "晶圓切割封裝前的探針卡測試介面與測試設備",
+      "disposition": "DEEP_DIVE",
+      "reason": "官方獲利品質改善、前週個股級落後與計分窗前段公司窗口同時存在；前三場簡報重播風險一併納入反證。"
+    },
+    {
+      "stock_id": "6510",
+      "name": "精測",
+      "market": "TPEx",
+      "origins": [
+        "MOPS_WINDOW",
+        "SUPPLY_CHAIN_PEER"
+      ],
+      "event_dates": [
+        "2026-09-01(Tue)"
+      ],
+      "supply_chain_role": "晶圓與成品測試介面、探針卡及測試板",
+      "disposition": "SCREENED_OUT",
+      "reason": "MOPS 明載重述 2026-07-29(Wed) 已公開財務數字，計分窗內的公司資訊差已被歸零。"
+    },
+    {
+      "stock_id": "6664",
+      "name": "群翊",
+      "market": "TPEx",
+      "origins": [
+        "MOPS_WINDOW"
+      ],
+      "event_dates": [
+        "2026-09-01(Tue)"
+      ],
+      "supply_chain_role": "PCB 與半導體製程設備",
+      "disposition": "DEEP_DIVE",
+      "reason": "有窗內公司場次而進入官方同期財務比較；因毛利率與營益率雙降、簡報已公開，最終不發行。"
+    },
+    {
+      "stock_id": "6515",
+      "name": "穎崴",
+      "market": "TWSE",
+      "origins": [
+        "SUPPLY_CHAIN_PEER",
+        "SECTOR_EVENT"
+      ],
+      "event_dates": [
+        "2026-09-03(Thu)"
+      ],
+      "supply_chain_role": "高階測試座與 MEMS 探針卡測試介面",
+      "disposition": "DEEP_DIVE",
+      "reason": "是旺矽最直覺的同層比較，並受 Broadcom 財報外部需求驗收；因利潤率下滑且缺公司專屬窗口而未入選。"
+    },
+    {
+      "stock_id": "6683",
+      "name": "雍智科技",
+      "market": "TPEx",
+      "origins": [
+        "SUPPLY_CHAIN_PEER"
+      ],
+      "event_dates": [],
+      "supply_chain_role": "半導體測試載板與測試介面",
+      "disposition": "PEER_COMPARISON",
+      "reason": "作為同層價格反證；前週已漲 12.15%，屬 MOMENTUM，只能比較、不得冒充埋伏股。"
+    }
+  ],
+  "deep_dive_stock_ids": [
+    "4770",
+    "6223",
+    "6515",
+    "6664"
+  ]
+}

@@ -113,6 +113,12 @@
 
 週五唯一正常等待的是「正式開獎觀察窗是否已結束」。15:01 後補必要價格與路徑資料、重算 verdict；通過後即可錄。完整 T86、下週榜卡、forecast contracts 與發布 receipts 在錄後完成。
 
+### 研究主線埋伏股（EP52 起）
+
+埋伏股是獨立的 `research-mainline-shadow-v1`，不是誰先表態 Q1／Q4，也不從 A3／A2 或任何既有四象限排行補人。每個週五批次先建立候選池：掃次週上市櫃 MOPS 場次，再沿供應鏈補同層 peer；候選池至少兩檔、至少一檔完整深挖，且不能虛稱已窮盡全市場。接著凍結 Codex、Claude 兩份獨立研究再互審；issuance 必須以 SHA 分別釘住候選池與三份審查檔，入選股也必須已列在候選池的 `deep_dive_stock_ids`。候選必須同時通過供應鏈位置、預期差、下週催化與同層比較。籌碼只作否決與風險揭露，單週最多兩檔、可以正式空手，前週漲逾 3% 的動能股不得進埋伏股 issuance。
+
+正式週以次週一開盤或第一筆可執行成交作進場基準、同週五收盤開獎；不能用前週五收盤回填。每四個連續 `WEEKLY` sequence 固定回顧一次，漏發、休市或來源作廢也要進流程檢討，不能跳過輸家湊漂亮樣本。第 5 週發行前若缺前四週 review receipt，release 必須 BLOCK；修規則只能建立新版本並向後生效。EP50 僅是 2026-08-30(Sun) 凍結的 weekend pilot，不計正式四週時鐘。
+
 ## 人與程式的分界
 
 | 角色 | 責任 | 不得做 |
@@ -144,6 +150,8 @@ draft.md
 EP51 起再加 `script-focus-contract.json`：每個「N 檔」數字集合必須綁定成員，第一次口播就在同一語意段展開；每個核心主題的每種角色最多一段，且要有專屬新資訊錨點。contract 必須綁 current `draft.md` SHA，改稿後未重審就不得錄音。
 
 週五另需正式開獎的 `reveal-scan-contract.json`、`reveal-daily.json`、`verdicts.computed.json`，以及事件生命週期的 `event-review-verdicts.json`／`event-forward-register.json`。週三沒有盤後 producer 前置。
+
+EP52 起，週五 release 另需 `research-mainline-shadow-issuance.json`，並通過獨立 research-mainline checker；缺檔不是「本週無推薦」，而是漏發。空手必須以合格的 `CASH` decision 留下淘汰理由。
 
 EP50 起兩型都必須有一個 current intake 候選底：正常路徑用 preclose；週五若用 preclose，錄前再必須有 postclose delta。錯過窗的週三／週五可用 late-start 取代整組，由 `check-recording-ready` 根據實際 artifact 自動選 checker，不需要主持人手動選 gate。
 

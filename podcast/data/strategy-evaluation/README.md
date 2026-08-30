@@ -48,3 +48,26 @@ receipt calls this only `prospective_pairing_intent`, and each index entry keeps
 The A3/A2 files are issuance evidence, not a performance claim. Outcome
 collection and an A3/A2 report must be added under the same experiment identity
 before anyone reports superiority or changes the live policy automatically.
+
+## Research-mainline buried-stock experiment
+
+`research-mainline-shadow-v1` is a third, independent experiment. It must not
+borrow the A3/A2 or historical Q1 identity, ranking, settlement, or score. Its
+canonical policy and index are:
+
+- `research-mainline-shadow-policy-v1.json`
+- `research-mainline-shadow-index.json`
+
+Each episode freezes `ep<N>/research-mainline-shadow-issuance.json`. EP50 is an
+optional weekend `PILOT` with sequence 0 and does not count toward cadence;
+EP52+ Friday episodes are mandatory `WEEKLY` sequences. The selection method,
+Monday-open execution, user verdict boundaries, CASH/MISSED distinction, and
+fixed four-sequence review rule are documented in
+`research-mainline-shadow-v1.md` and enforced by
+`tools/check-research-mainline-strategy.mjs`.
+
+Every issuance also pins exactly one
+`ep<N>/research-mainline-candidate-universe-<YYYY-MM-DD>.json`. The universe
+must record both the next-week MOPS window and supply-chain peer expansion;
+selected stocks must already be marked for deep dive. This makes discovery
+auditable without making the false claim that the scan exhausts every stock.

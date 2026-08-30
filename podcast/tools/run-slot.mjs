@@ -656,6 +656,12 @@ export function buildCommands(step, params) {
       return [
         nodeCommand('check-biaotai-scan-capability.mjs', episodeArg),
         nodeCommand('check-ma20-coverage.mjs', episodeArg),
+        ...(parseEpisodeArg(episodeArg) >= 52
+          ? [{
+              ...nodeCommand('check-research-mainline-strategy.mjs', episodeArg),
+              failureGate: 'research-mainline-strategy',
+            }]
+          : []),
       ]
     case 'check-market-pack':
       return [

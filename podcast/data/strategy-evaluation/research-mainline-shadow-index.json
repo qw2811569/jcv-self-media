@@ -1,0 +1,23 @@
+{
+  "contract_version": "research-mainline-shadow-index-v1",
+  "strategy_id": "research-mainline-shadow-v1",
+  "active_policy_ref": {
+    "path": "data/strategy-evaluation/research-mainline-shadow-policy-v1.json",
+    "version": "research-mainline-shadow-v1",
+    "sha256": "43f188b3947675874fe4c286285675228f42fa2b7d345efe8eebd2e0530b5307"
+  },
+  "entries": [
+    {
+      "episode": "ep50",
+      "cohort_kind": "PILOT",
+      "sequence": 0,
+      "selection_date": "2026-08-30",
+      "issuance_ref": {
+        "path": "ep50/research-mainline-shadow-issuance.json",
+        "sha256": "dbc18e87ee8c3f70da9dfa75d04cb349ea81b8658a1f9f53ec3063917fba1db8"
+      },
+      "settlement_ref": null
+    }
+  ],
+  "reviews": []
+}

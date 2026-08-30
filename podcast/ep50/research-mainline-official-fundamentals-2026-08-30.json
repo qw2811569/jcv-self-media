@@ -1,0 +1,303 @@
+{
+  "schema_version": 2,
+  "fetched_at": "2026-08-30T13:51:59+08:00",
+  "supplemented_at": "2026-08-30T14:51:43+08:00",
+  "unit": "NTD_thousands_except_eps_and_percent",
+  "sources": [
+    {
+      "id": "twse_monthly",
+      "url": "https://openapi.twse.com.tw/v1/opendata/t187ap05_L",
+      "raw_sha256": "56076345ef920828d7e2cca0a1488833e5bebf5cac12f0a8809a47d8f6c2e36e"
+    },
+    {
+      "id": "twse_h1",
+      "url": "https://openapi.twse.com.tw/v1/opendata/t187ap06_L_ci",
+      "raw_sha256": "ea3220f1039135c7401106841c5d9c978fbb2c5f394d8b23197a81ba840cb112"
+    },
+    {
+      "id": "tpex_monthly",
+      "url": "https://www.tpex.org.tw/openapi/v1/mopsfin_t187ap05_O",
+      "raw_sha256": "0a620391c30e6e90362a81dfd6b3a443d53beca440c62488aa382da1369ff5a6"
+    },
+    {
+      "id": "tpex_h1",
+      "url": "https://www.tpex.org.tw/openapi/v1/mopsfin_t187ap06_O_ci",
+      "raw_sha256": "c8e2754bad4887a0aa187eec89ce3b18ce640f933081655e8ba990857b3a660a"
+    },
+    {
+      "id": "twse_valuation_2026_08_28",
+      "url": "https://openapi.twse.com.tw/v1/exchangeReport/BWIBBU_ALL",
+      "raw_sha256": "940374b96da9ec603fdf7b6e3fa1bdfa05f747308aaaf7f1447ca48d3b27e9ea"
+    },
+    {
+      "id": "tpex_valuation_2026_08_28",
+      "url": "https://www.tpex.org.tw/openapi/v1/tpex_mainboard_peratio_analysis",
+      "raw_sha256": "1e68d79f5a1c4e3b6a0413a8702e3b02e5f48d46a6eee41c79b54c7b89c763d8"
+    },
+    {
+      "id": "winway_2025_q2_results",
+      "url": "https://www.winwayglobal.com/zh-TW/news-detail/F3v6vVyHjfCEJvER",
+      "raw_sha256": "b7b9914107a29567882dc0cbedf2b5d19d5b913aafbfc7012314cfa585496951"
+    },
+    {
+      "id": "gpline_2025_h1_financial_report",
+      "url": "https://gp-line.com/wp-content/uploads/2025/10/202502_6664_AI1_20251106_120128.pdf",
+      "raw_sha256": "cc9594b84197fa2575078d6bf9b4e8e616d9471916313c445744ef05447136dd"
+    },
+    {
+      "id": "allied_supreme_2025_h1_financial_report",
+      "url": "https://www.alliedsupreme.com/images/investor/finreport/2025_2_FinReport_TW.pdf",
+      "raw_sha256": "91f424a64c400502868b1e19359baa1e7dc29ec6e14cd8314d5006a2d4aba2e9"
+    },
+    {
+      "id": "allied_supreme_2026_q1_financial_report",
+      "url": "https://www.alliedsupreme.com/images/investor/finreport/2026_1_FinReport_TW.pdf",
+      "raw_sha256": "9ddb232fa89eea053c9e6f4013ed7a3cdc6f1fd2782537535f7393a788665f4f"
+    },
+    {
+      "id": "mops_4770_2026_q2_balance_sheet",
+      "url": "https://mopsov.twse.com.tw/mops/web/t164sb03?encodeURIComponent=1&step=1&firstin=1&off=1&isnew=true&co_id=4770&year=115&season=2",
+      "raw_sha256": "a2b38c92b668c3de1818d0a62fa132ebc0fbfd35098ca92e51198d2f101160e3"
+    },
+    {
+      "id": "mops_4770_2026_q2_cash_flow",
+      "url": "https://mopsov.twse.com.tw/mops/web/t164sb05?encodeURIComponent=1&step=1&firstin=1&off=1&isnew=true&co_id=4770&year=115&season=2",
+      "raw_sha256": "bc2cdeab81a5ada7236bfa035e91dddbf22dabe6643cdd141e025eeaa1a53fe5"
+    },
+    {
+      "id": "mops_6223_2026_h1_income_statement",
+      "url": "https://mopsov.twse.com.tw/mops/web/t164sb04?encodeURIComponent=1&step=1&firstin=1&off=1&isnew=true&co_id=6223&year=115&season=2",
+      "raw_sha256": "406389d3c38764d39f1584054bdc315f8cc0ce042a2bf9a41b9eb64e4d7a81f4"
+    }
+  ],
+  "records": [
+    {
+      "stock_id": "4770",
+      "name": "上品",
+      "market": "TWSE",
+      "monthly_report": {
+        "report_date": "2026-08-17(Mon)",
+        "period": "2026-07",
+        "revenue": 526548,
+        "month_over_month_pct": 11.975739738087846,
+        "year_over_year_pct": 47.72043125383996,
+        "year_to_date_revenue": 2889693,
+        "year_to_date_yoy_pct": 9.681336174470305,
+        "company_note": "-"
+      },
+      "valuation_snapshot": {
+        "date": "2026-08-28(Fri)",
+        "price_earnings_ratio": 20.52,
+        "price_book_ratio": 2.05,
+        "source_id": "twse_valuation_2026_08_28"
+      },
+      "h1_report": {
+        "readback_date": "2026-08-30(Sun)",
+        "period": "2026-H1",
+        "revenue": 2363145,
+        "gross_profit": 834650,
+        "gross_margin_pct": 35.3195,
+        "operating_income": 510074,
+        "operating_margin_pct": 21.5845,
+        "net_income_attributable_to_parent": 450511,
+        "eps": 5.63,
+        "prior_period": {
+          "period": "2025-H1",
+          "revenue": 2278177,
+          "gross_profit": 842293,
+          "gross_margin_pct": 36.9722,
+          "operating_income": 583590,
+          "operating_margin_pct": 25.6165,
+          "source_id": "allied_supreme_2025_h1_financial_report"
+        },
+        "year_over_year": {
+          "revenue_pct": 3.7296,
+          "gross_profit_pct": -0.9074,
+          "operating_income_pct": -12.5972,
+          "gross_margin_change_pp": -1.6528,
+          "operating_margin_change_pp": -4.032
+        },
+        "sequential_context": {
+          "basis": "Derived as official 2026-H1 values minus the official 2026-Q1 filing; not company guidance.",
+          "source_ids": [
+            "twse_h1",
+            "allied_supreme_2026_q1_financial_report",
+            "allied_supreme_2025_h1_financial_report"
+          ],
+          "q1_2026": {
+            "revenue": 1058605,
+            "gross_profit": 369927,
+            "gross_margin_pct": 34.9448,
+            "operating_income": 210485,
+            "operating_margin_pct": 19.8832
+          },
+          "q2_2026_derived": {
+            "revenue": 1304540,
+            "revenue_qoq_pct": 23.232,
+            "revenue_yoy_pct": -0.5934,
+            "gross_profit": 464723,
+            "gross_margin_pct": 35.6235,
+            "operating_income": 299589,
+            "operating_income_qoq_pct": 42.3327,
+            "operating_income_yoy_pct": -15.0468,
+            "operating_margin_pct": 22.9651
+          }
+        },
+        "balance_sheet_cash_flow_context": {
+          "period": "2026-H1",
+          "prior_period": "2025-H1",
+          "contract_liabilities": 411553,
+          "prior_contract_liabilities": 497036,
+          "contract_liabilities_yoy_pct": -17.1986,
+          "inventory": 2052140,
+          "prior_inventory": 1788491,
+          "inventory_yoy_pct": 14.7414,
+          "operating_cash_flow": 440872,
+          "prior_operating_cash_flow": 867960,
+          "operating_cash_flow_yoy_pct": -49.206,
+          "source_ids": [
+            "mops_4770_2026_q2_balance_sheet",
+            "mops_4770_2026_q2_cash_flow"
+          ]
+        }
+      }
+    },
+    {
+      "stock_id": "6515",
+      "name": "穎崴",
+      "market": "TWSE",
+      "monthly_report": {
+        "report_date": "2026-08-17(Mon)",
+        "period": "2026-07",
+        "revenue": 1600351,
+        "month_over_month_pct": 9.596567640492529,
+        "year_over_year_pct": 155.5707799746721,
+        "year_to_date_revenue": 8104001,
+        "year_to_date_yoy_pct": 82.2851227781473,
+        "company_note": "受惠於全球AI及HPC客戶需求持續強勁，高階測試座Coaxial Socket及MEMS探針卡持續拉貨，本月營收變動達50%以上。"
+      },
+      "valuation_snapshot": {
+        "date": "2026-08-28(Fri)",
+        "price_earnings_ratio": 102.32,
+        "price_book_ratio": 26.42,
+        "source_id": "twse_valuation_2026_08_28"
+      },
+      "h1_report": {
+        "readback_date": "2026-08-30(Sun)",
+        "period": "2026-H1",
+        "revenue": 6503650,
+        "gross_profit": 2632186,
+        "gross_margin_pct": 40.4724,
+        "operating_income": 1601853,
+        "operating_margin_pct": 24.6301,
+        "net_income_attributable_to_parent": 1370770,
+        "eps": 38.24,
+        "prior_period": {
+          "period": "2025-H1",
+          "revenue": 3819000,
+          "gross_margin_pct": 49,
+          "operating_income": 1188000,
+          "operating_margin_pct": 31.1076,
+          "basis": "Company 2025Q1 and 2025Q2 tables; values are rounded to NTD millions and gross margin to whole percent.",
+          "source_id": "winway_2025_q2_results"
+        },
+        "year_over_year": {
+          "revenue_pct": 70.2972,
+          "operating_income_pct": 34.8361,
+          "gross_margin_change_pp": -8.5276,
+          "operating_margin_change_pp": -6.4775
+        }
+      }
+    },
+    {
+      "stock_id": "6223",
+      "name": "旺矽",
+      "market": "TPEx",
+      "monthly_report": {
+        "report_date": "2026-08-17(Mon)",
+        "period": "2026-07",
+        "revenue": 1805362,
+        "month_over_month_pct": -1.5032,
+        "year_over_year_pct": 66.4955,
+        "year_to_date_revenue": 10971816,
+        "year_to_date_yoy_pct": 52.2634,
+        "company_note": "本月合併營收較去年同期大幅成長，主要受惠客戶 AI 及高效能運算晶片相關測試需求持續強勁，帶動公司出貨動能提升。"
+      },
+      "valuation_snapshot": {
+        "date": "2026-08-28(Fri)",
+        "price_earnings_ratio": 107.71,
+        "price_book_ratio": 30.99,
+        "source_id": "tpex_valuation_2026_08_28"
+      },
+      "h1_report": {
+        "readback_date": "2026-08-30(Sun)",
+        "period": "2026-H1",
+        "revenue": 9166454,
+        "gross_profit": 5392930,
+        "gross_margin_pct": 58.8333,
+        "operating_income": 3074861,
+        "operating_margin_pct": 33.5447,
+        "net_income_attributable_to_parent": 2751299,
+        "eps": 28.08,
+        "prior_period": {
+          "period": "2025-H1",
+          "revenue": 6121483,
+          "gross_profit": 3542604,
+          "gross_margin_pct": 57.8717,
+          "operating_income": 1919406,
+          "operating_margin_pct": 31.3552,
+          "source_id": "mops_6223_2026_h1_income_statement"
+        },
+        "year_over_year": {
+          "revenue_pct": 49.7424,
+          "gross_profit_pct": 52.2307,
+          "operating_income_pct": 60.1986,
+          "gross_margin_change_pp": 0.9617,
+          "operating_margin_change_pp": 2.1895
+        }
+      }
+    },
+    {
+      "stock_id": "6664",
+      "name": "群翊",
+      "market": "TPEx",
+      "monthly_report": {
+        "report_date": "2026-08-17(Mon)",
+        "period": "2026-07",
+        "revenue": 274733,
+        "month_over_month_pct": 10.037569290909673,
+        "year_over_year_pct": 30.20583035938559,
+        "year_to_date_revenue": 1655490,
+        "year_to_date_yoy_pct": 16.749224958180182,
+        "company_note": "-"
+      },
+      "h1_report": {
+        "readback_date": "2026-08-29(Sat)",
+        "period": "2026-H1",
+        "revenue": 1380757,
+        "gross_profit": 673367,
+        "gross_margin_pct": 48.768,
+        "operating_income": 469786,
+        "operating_margin_pct": 34.0238,
+        "net_income_attributable_to_parent": 444138,
+        "eps": 7.29,
+        "prior_period": {
+          "period": "2025-H1",
+          "revenue": 1206989,
+          "gross_profit": 777996,
+          "gross_margin_pct": 64.4576,
+          "operating_income": 561175,
+          "operating_margin_pct": 46.4938,
+          "source_id": "gpline_2025_h1_financial_report"
+        },
+        "year_over_year": {
+          "revenue_pct": 14.3968,
+          "gross_profit_pct": -13.4485,
+          "operating_income_pct": -16.2853,
+          "gross_margin_change_pp": -15.6896,
+          "operating_margin_change_pp": -12.47
+        }
+      }
+    }
+  ]
+}

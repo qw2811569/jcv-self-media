@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "frozen_at": "2026-08-30T14:54:49+08:00",
+  "purpose": "Compact market and chip-risk receipt for research-mainline review. It has no nomination authority.",
+  "source_refs": [
+    {
+      "path": "ep50/biaotai-scan.json",
+      "sha256": "29db988c7d87b39fdbfe941234c75761308cd56bbcee3962e80457cbe5626574",
+      "validation_gate": "PASS"
+    },
+    {
+      "path": "ep50/selection-first-pass.json",
+      "sha256": "95307223ce73a6d5ac13950dbd253cb0cdaf5829b80725e76c00ba2237b3e9d1",
+      "validation_gate": "PENDING_NOT_AUTHORITY"
+    }
+  ],
+  "source_dates": {
+    "price_start": "2026-08-21(Fri)",
+    "week_start": "2026-08-24(Mon)",
+    "week_end": "2026-08-28(Fri)",
+    "market_as_of_date": "2026-08-28(Fri)"
+  },
+  "nomination_authority": false,
+  "records": [
+    {
+      "stock_id": "4770",
+      "name": "上品",
+      "market": "TWSE",
+      "price": {
+        "start_close": 212,
+        "end_close": 215,
+        "prior_week_return_pct": 1.415094,
+        "price_lane": "QUIET",
+        "ma20": 214.55,
+        "below_ma20": false,
+        "corporate_actions": [],
+        "corporate_action_verified": true
+      },
+      "risk_metrics": {
+        "foreign_lots": -169.289,
+        "trust_lots": 0,
+        "recent2_foreign_lots": -8.92,
+        "recent2_trust_lots": 0,
+        "avg_daily_turnover_ntd": 90079285,
+        "issued_common_shares": 79976000
+      }
+    },
+    {
+      "stock_id": "6223",
+      "name": "旺矽",
+      "market": "TPEx",
+      "price": {
+        "start_close": 5465,
+        "end_close": 5030,
+        "prior_week_return_pct": -7.959744,
+        "price_lane": "REVERSAL",
+        "ma20": 5809.5,
+        "below_ma20": true,
+        "corporate_actions": [],
+        "corporate_action_verified": true
+      },
+      "risk_metrics": {
+        "foreign_lots": 197.757,
+        "trust_lots": -1649.165,
+        "recent2_foreign_lots": 496.358,
+        "recent2_trust_lots": -1324.283,
+        "avg_daily_turnover_ntd": 7501716683,
+        "issued_common_shares": 97981309
+      }
+    },
+    {
+      "stock_id": "6515",
+      "name": "穎崴",
+      "market": "TWSE",
+      "price": {
+        "start_close": 6400,
+        "end_close": 6250,
+        "prior_week_return_pct": -2.34375,
+        "price_lane": "QUIET",
+        "ma20": 6525.75,
+        "below_ma20": true,
+        "corporate_actions": [],
+        "corporate_action_verified": true
+      },
+      "risk_metrics": {
+        "foreign_lots": 280.227,
+        "trust_lots": -216.105,
+        "recent2_foreign_lots": 192.285,
+        "recent2_trust_lots": -190.599,
+        "avg_daily_turnover_ntd": 2044377841,
+        "issued_common_shares": 36038042
+      }
+    }
+  ]
+}

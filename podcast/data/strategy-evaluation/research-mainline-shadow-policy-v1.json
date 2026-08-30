@@ -1,0 +1,47 @@
+{
+  "contract_version": "research-mainline-shadow-policy-v1",
+  "strategy_id": "research-mainline-shadow-v1",
+  "policy_version": "research-mainline-shadow-v1",
+  "effective_from": {
+    "episode": "ep52",
+    "selection_date": "2026-09-04"
+  },
+  "cadence": {
+    "slot_type": "fri",
+    "max_stock_calls": 2,
+    "cash_allowed": true,
+    "execution_timing": "MONDAY_OPEN",
+    "friday_close_entry_allowed": false,
+    "review_every_weekly_sequences": 4
+  },
+  "selection_contract": {
+    "lane": "research_first",
+    "nomination_basis": [
+      "supply_chain_role",
+      "expectation_gap",
+      "fundamental_comparison",
+      "next_week_catalyst",
+      "peer_comparison"
+    ],
+    "chips_role": "risk_only",
+    "chips_nomination_authority": false,
+    "legacy_strategy_nomination_authority": false,
+    "ambush_momentum_ceiling_pct": 3,
+    "momentum_may_be_labeled_ambush": false
+  },
+  "verdict_contract": {
+    "metric": "monday_open_to_friday_close_return_pct",
+    "large_hit_min_inclusive": 20,
+    "hit_min_exclusive": 10,
+    "hit_max_exclusive": 20,
+    "tie_min_inclusive": 5,
+    "tie_max_inclusive": 10,
+    "miss_max_exclusive": 5
+  },
+  "revision": {
+    "kind": "BASE",
+    "parent_policy_ref": null,
+    "reviewed_range": null,
+    "retroactive": false
+  }
+}

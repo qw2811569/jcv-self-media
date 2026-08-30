@@ -1,0 +1,105 @@
+{
+  "schema_version": 2,
+  "frozen_at": "2026-08-30T14:43:57+08:00",
+  "timezone": "Asia/Taipei",
+  "events": [
+    {
+      "event_id": "broadcom-fy2026-q3-results",
+      "company": "Broadcom Inc.",
+      "event_local": "2026-09-02(Wed) after U.S. market close",
+      "conference_local": "2026-09-02(Wed) 14:00 PT",
+      "taiwan_market_checkpoint": "2026-09-03(Thu)",
+      "why_it_matters": "Broadcom's custom AI accelerator and networking outlook is the external demand checkpoint for Taiwan ASIC testing-interface suppliers; it is not evidence that any Taiwan supplier has received a specific order.",
+      "source_url": "https://investors.broadcom.com/news-releases/news-release-details/broadcom-inc-announce-third-quarter-fiscal-year-2026-financial",
+      "source_type": "company_investor_relations"
+    },
+    {
+      "event_id": "semicon-taiwan-2026",
+      "event": "SEMICON Taiwan 2026",
+      "forum_window": "2026-08-31(Mon) to 2026-09-04(Fri)",
+      "exhibition_window": "2026-09-02(Wed) to 2026-09-04(Fri)",
+      "why_it_matters": "The official program concentrates next week's advanced-packaging and 3DIC discussion, but an exhibition appearance alone does not prove customer certification, orders, or shipment timing.",
+      "source_urls": [
+        "https://www.semicontaiwan.org/zh/programs/program-at-a-glance",
+        "https://www.semicontaiwan.org/zh/3DIC_2026"
+      ],
+      "source_type": "official_event_program"
+    },
+    {
+      "event_id": "allied-supreme-semicon-corporate-day-2026",
+      "company": "上品（4770）",
+      "scheduled_at": "2026-09-03(Thu) 11:20-11:50",
+      "location": "SEMICON Taiwan，南港展覽館一館 506 會議室",
+      "scope": "公司於 2026-H1 財報與 2026-07 月營收公布後，說明最新營運成果與展望。",
+      "why_it_matters": "這是公司專屬資訊窗口；可驗收七月營收來源、區域專案、產品組合與毛利路徑，但事件本身不等於訂單或正面指引。",
+      "source_urls": [
+        "https://mopsov.twse.com.tw/mops/web/ajax_t100sb02_1",
+        "https://investoredu.twse.com.tw/FileSystem/FileUpload/05a891ee-505d-431b-bd5e-c86d7bc53d96.pdf",
+        "https://www.semicontaiwan.org/zh/special-features/schedule-at-a-glance"
+      ],
+      "source_type": "mops_and_twse_official_event"
+    },
+    {
+      "event_id": "mpi-semiconductor-summit-forum-2026",
+      "company": "旺矽（6223）",
+      "scheduled_at": "2026-09-01(Tue) 10:40",
+      "scope": "受邀參加 2026 年半導體展高峰論壇，說明公司簡介與營運概況；MOPS 截至 cutoff 未附活動簡報。",
+      "why_it_matters": "場次位在計分窗前段，可驗收 2026-H2 營收、產能與產品組合說法；但公司在 2026-08-14(Fri)、2026-08-17(Mon)、2026-08-19(Wed) 已三度對法人說明且均有簡報，若只是第四次重播就不構成新催化。",
+      "prior_public_exposures": [
+        {
+          "date": "2026-08-14(Fri)",
+          "event": "永豐金證券法人說明會",
+          "presentation_status": "published_before_cutoff",
+          "presentation_files_zh": [
+            "622320260814M001.pdf"
+          ]
+        },
+        {
+          "date": "2026-08-17(Mon)",
+          "event": "BofA 2026 Taiwan Tech Forum",
+          "presentation_status": "published_before_cutoff",
+          "presentation_files_zh": [
+            "622320260814M002.pdf"
+          ]
+        },
+        {
+          "date": "2026-08-19(Wed)",
+          "event": "Nomura Asia Tech Tour 2026",
+          "presentation_status": "published_before_cutoff",
+          "presentation_files_zh": [
+            "622320260818M001.pdf"
+          ]
+        }
+      ],
+      "expectation_reset": {
+        "status": "secondary_report_open_question",
+        "reported_claim": "凍結前媒體轉述公司 2026-Q3 營收僅季增 0% 至 5%、2026-Q4 季增 5% 至 10%的保守解讀。",
+        "primary_source_limit": "官方 2026-Q2 與 2026-08-17(Mon) 簡報沒有可核對的 H2 量化指引，不能把媒體轉述寫成公司已確認事實。",
+        "research_question": "2026-09-01(Tue) 管理層是否給出可核對的 H2 接單、交期、產能、產品組合或毛利路徑，推翻或確認市場的保守解讀。",
+        "secondary_sources": [
+          "https://news.nextapple.com/finance/20260817/484AB4C7EED47871CCDDD2C6B41D8D9A",
+          "https://news.ustv.com.tw/newsdetail/20260818A001015?pagefrom=companynews"
+        ]
+      },
+      "source_urls": [
+        "https://mopsov.twse.com.tw/mops/web/ajax_t100sb02_1",
+        "https://www.mpi.com.tw/ir/2026-semiconductor-summit-forum/",
+        "https://www.mpi.com.tw/investors-relationship/investor-news/"
+      ],
+      "source_type": "mops_and_company_investor_relations"
+    },
+    {
+      "event_id": "mpi-us-uk-corporate-access-day-2026",
+      "company": "旺矽（6223）",
+      "scheduled_at": "2026-09-03(Thu) 09:00 to 2026-09-08(Tue)",
+      "location": "紐約及倫敦",
+      "scope": "受邀參加 2026 紐約與倫敦 Corporate Access Day，說明公司簡介與營運概況；官方公告未承諾新簡報或新指引。",
+      "why_it_matters": "計分窗內只把 2026-09-03(Thu) 視為第二個管理層窗口；它不取代 2026-09-01(Tue) checkpoint，也不預設會有新資料。",
+      "source_urls": [
+        "https://mopsov.twse.com.tw/mops/web/ajax_t100sb02_1",
+        "https://www.mpi.com.tw/ir/2026-us-uk-taiwan-corporate-access-day/"
+      ],
+      "source_type": "mops_and_company_investor_relations"
+    }
+  ]
+}

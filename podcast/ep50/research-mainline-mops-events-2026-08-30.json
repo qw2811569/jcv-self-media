@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "source": "MOPS t100sb02_1",
+  "endpoint": "https://mopsov.twse.com.tw/mops/web/ajax_t100sb02_1",
+  "fetched_at": "2026-08-30T13:41:32+08:00",
+  "query": {
+    "year": 2026,
+    "month": 9,
+    "markets": [
+      "sii",
+      "otc"
+    ]
+  },
+  "source_receipts": [
+    {
+      "market": "sii",
+      "raw_html_sha256": "73979d1790e99ca7ad81229f78bc87c70f5239f5a106cd375e4b80c725fa0c7a"
+    },
+    {
+      "market": "otc",
+      "raw_html_sha256": "302a83e29ec582d065696649deb4c01e25ca2c518e7edbf0dcef617cd7961076"
+    }
+  ],
+  "observation_window": {
+    "start": "2026-08-31(Mon)",
+    "end": "2026-09-04(Fri)"
+  },
+  "events": [
+    {
+      "market": "sii",
+      "stock_id": "4770",
+      "name": "上品",
+      "start_date": "2026-09-03(Thu)",
+      "time": "11:20",
+      "summary": "受邀參加 SEMICON Taiwan Corporate Day，說明財務及業務相關資訊。",
+      "presentation_files_zh": [],
+      "company_ir_url": "https://www.alliedsupreme.com/tw/investor/investor-2/investor-9",
+      "event_id": "sii:4770:2026-09-03:efa3900609a6"
+    },
+    {
+      "market": "otc",
+      "stock_id": "5536",
+      "name": "聖暉*",
+      "start_date": "2026-09-01(Tue)",
+      "time": "14:30",
+      "summary": "受邀參加櫃買中心與永豐金證券舉辦之 2026 年半導體展高峰論壇，使用既有 2026/Q2 營運簡報。",
+      "presentation_files_zh": [
+        "553620260817M001.pdf"
+      ],
+      "company_ir_url": "https://www.acter.com.tw/investors/conference",
+      "event_id": "otc:5536:2026-08-17:6c4c0add572e"
+    },
+    {
+      "market": "otc",
+      "stock_id": "3680",
+      "name": "家登",
+      "start_date": "2026-09-01(Tue)",
+      "time": "13:30",
+      "summary": "受邀參加 TPEx & SinoPac Pre-Semicon Taiwan Summit Forum，說明營運概況。",
+      "presentation_files_zh": [
+        "368020260828M001.pdf"
+      ],
+      "company_ir_url": "https://www.gudeng.com.tw/Page?itemid=46&mid=88",
+      "event_id": "otc:3680:2026-09-01:83b5c7aec11f"
+    },
+    {
+      "market": "otc",
+      "stock_id": "6223",
+      "name": "旺矽",
+      "start_date": "2026-09-01(Tue)",
+      "time": "10:40",
+      "summary": "受邀參加 2026 年半導體展高峰論壇，說明公司簡介與營運概況。",
+      "presentation_files_zh": [],
+      "company_ir_url": "http://www.mpi.com.tw",
+      "event_id": "otc:6223:2026-09-01:249e9c53fdc2"
+    },
+    {
+      "market": "otc",
+      "stock_id": "6510",
+      "name": "精測",
+      "start_date": "2026-09-01(Tue)",
+      "time": "09:30",
+      "summary": "就 2026-07-29(Wed) 法說會已公開之財務數字、經營績效進行說明。",
+      "presentation_files_zh": [
+        "651020260817M001.pdf"
+      ],
+      "company_ir_url": null,
+      "event_id": "otc:6510:2026-09-01:43aef57cb4c0"
+    },
+    {
+      "market": "otc",
+      "stock_id": "6664",
+      "name": "群翊",
+      "start_date": "2026-09-01(Tue)",
+      "time": "10:40",
+      "summary": "受邀參加 2026 年半導體展高峰論壇，說明公司產業概況及經營績效。",
+      "presentation_files_zh": [
+        "666420260828M001.pdf"
+      ],
+      "company_ir_url": "https://gp-line.com/invest",
+      "event_id": "otc:6664:2026-09-01:0c9a221659c9"
+    }
+  ]
+}

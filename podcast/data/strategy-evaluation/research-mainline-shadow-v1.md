@@ -1,0 +1,62 @@
+# 研究主線埋伏股 shadow v1
+
+## 四句規則
+
+1. 先從下週事件與產業鏈找「誰真的會開始忙」，不讓排行榜直接提名股票。
+2. 候選必須同時講清楚供應鏈位置、尚未反映的預期差、下週可驗催化，並和最直覺的同業或龍頭比較。
+3. 籌碼只負責否決、揭露風險與排先後；它不能把一檔沒有研究主線的股票硬選進來。
+4. 每週最多兩檔、可以空手；週一用第一筆可成交價進場、週五開獎，每四個已結算正式週先檢討再發第五週。
+
+## 與舊策略的邊界
+
+- experiment identity 固定為 `research-mainline-shadow-v1`。
+- 它不屬於 A3、A2、Q1 或 Q4，不讀任何既有四象限 ranking 當 nomination authority，也不回填其 index、settlement 或勝率。
+- `biaotai-scan.json` 可以提供凍結行情、法人與公司行動；這些只是 shared market evidence。
+- EP50 是 `PILOT`、sequence `0`，凍結於 2026-08-30(Sun)，執行窗從 2026-08-31(Mon) 開始。它不計入標準週五四週時鐘。
+- 正式 `WEEKLY` cohort 從 EP52 起，sequence 自 `1` 連續增加。
+
+## 每週決策 gate
+
+每個候選都必須有：
+
+- `research-mainline-candidate-universe-<YYYY-MM-DD>.json`：先掃次週上市櫃 MOPS 場次，再沿供應鏈補同層 peer；至少兩檔、至少一檔完整深挖，且不得虛稱窮盡全市場；
+- 股票代號、名稱、市場與供應鏈的具體製程／產品位置；
+- 至少一項市場尚未完全反映的預期差，並分開標示事實與推論；
+- 當期與去年同一期間、相差一年的營收、毛利／毛利率、營業利益／營益率；`2026-H1` 對 `2025-Q3` 這種錯期比較不合格；
+- 落在 entry Monday 到同週 Friday 內、寫成 `YYYY-MM-DD(Day)` 的催化；
+- 最直覺同層競爭者或上下游比較，以及獨立必填的 `cash_comparison`，明講為何選它、不選龍頭或全部空手；
+- 反轉、安靜或動能 lane；動能高於 3% 只能留在研究比較裡叫趨勢股，禁止進埋伏股 issuance；
+- 結構化 nomination provenance 必須固定為 research mainline 五項研究 basis；chips 與 Q1／Q4／A2／A3 legacy strategy 的 nomination authority 都必須為 false；
+- checkpoint 與 invalidation。
+
+單週最多兩檔，零檔是合法 `CASH` 決策，但必須留下空手理由與被淘汰候選。三檔、重複代號、缺欄、未來資料、來源晚於 cutoff、政策或來源 SHA 漂移一律 BLOCK。`CASH` 是主動決策；忘記發行是 `MISSED_ISSUANCE`，兩者不得混用。
+
+## 執行與開獎
+
+- 凍結後不得把週一看到的行情倒灌進選股理由。
+- 進場基準為 2026-08-31(Mon) 起的開盤價或第一筆可執行成交；正式週依各自下一個 Monday。不能用前一個 Friday close 冒充可成交價。
+- 觀察窗終點為同週 Friday close；遇休市或公司行動由已驗日曆與事件資料決定，不手算日期或時間戳。
+- 兩檔等權；若一檔不可成交，該席保留現金，不把權重補給另一檔。
+- 結果看個股還原總報酬：entry／exit price 加上每股現金分配與股數調整因子後由 checker 重算，禁止手填互相矛盾的報酬；`<5%` 失準、`5%–10%` 含端點為平手、`>10% 且 <20%` 為中、`>=20%` 為大中。
+- settlement 狀態必須區分持股結算、空手結算、漏發、日曆作廢與來源作廢，不能把流程錯誤藏成零報酬。
+
+## 四週定期回顧
+
+- 四週時鐘只看 `WEEKLY` sequence，不看 EP50 pilot。
+- 每四個連續且已結算的正式 cohort 形成固定區塊：1–4、5–8、9–12；不做滑動選樣，也不能跳過失準、空手或漏發週。
+- 第四個 cohort settled 後，第五週發行前必須有 review receipt。receipt 要綁 ordered cohort IDs、當時 policy SHA、每筆 settlement SHA、Codex 與 Claude 兩份 memo、互審與機器可驗的雙方 correctness／regression-safety／coverage 全 10/10 signoff；四種 evidence path 與 SHA 都不得共用。
+- review 決策只能是 `KEEP` 或 `REVISE`。`REVISE` 必須建立新版本、新 path 與新 SHA，生效 sequence 嚴格晚於已結算區塊；歷史 cohort 永遠保留原 policy pin。
+- 四週 review 是流程節奏，不是策略勝率已證成。是否升為公開 live 策略，仍需至少八個 informative divergence cohort 與主持人裁決。
+
+## 每週固定產物
+
+```text
+ep<N>/research-mainline-codex[-rN]-<YYYY-MM-DD>.md
+ep<N>/research-mainline-claude[-rN]-<YYYY-MM-DD>.md
+ep<N>/research-mainline-mutual-review[-rN]-<YYYY-MM-DD>.md
+ep<N>/research-mainline-candidate-universe-<YYYY-MM-DD>.json
+ep<N>/research-mainline-thesis-<YYYY-MM-DD>.md
+ep<N>/research-mainline-shadow-issuance.json
+```
+
+機器 checker 負責候選池 closed schema、日期、來源指紋、最多兩檔、四週 receipt 與政策不可回溯；每次 issuance 必須精確釘住一份候選池，入選股票也必須先存在於其 `deep_dive_stock_ids`，並分別釘住 Codex memo、Claude memo 與 mutual review，三者不得共用同一檔案。研究內容是否真的有洞察，仍由 Codex／Claude 先獨立研究、再互相 concede／refute，最後共同簽核。

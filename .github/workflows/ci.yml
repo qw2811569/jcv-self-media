@@ -67,6 +67,11 @@ jobs:
       - name: 'check:strategy-issuance-registration (live append-once state)'
         run: npm run check:strategy-issuance-registration
 
+      # 研究主線埋伏股是獨立 shadow：CI 必須讀 tracked policy/index/issuance，
+      # 並擋住來源 SHA 漂移、漏發與四週 review 缺件，不能只跑 temp fixture。
+      - name: 'check:research-mainline-strategy (tracked weekly state)'
+        run: npm run check:research-mainline-strategy
+
       # 誰先表態 Round 6 的 disclosure 是 user-facing 數字，不能只靠 unit test。
       # 這支 chain 會從 published-calls × verdicts 重算 payload；手填舊回測帳會直接紅。
       - name: 'check:biaotai-round6 (backtest + issued shares + disclosure grounding)'

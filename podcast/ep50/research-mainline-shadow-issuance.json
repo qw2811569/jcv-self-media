@@ -1,0 +1,139 @@
+{
+  "contract_version": "research-mainline-shadow-issuance-v1",
+  "strategy_id": "research-mainline-shadow-v1",
+  "episode": "ep50",
+  "cohort_kind": "PILOT",
+  "sequence": 0,
+  "status": "FROZEN",
+  "selection_date": "2026-08-30",
+  "issued_at": "2026-08-30T15:23:17+08:00",
+  "evidence_as_of": "2026-08-30",
+  "policy_ref": {
+    "path": "data/strategy-evaluation/research-mainline-shadow-policy-v1.json",
+    "version": "research-mainline-shadow-v1",
+    "sha256": "43f188b3947675874fe4c286285675228f42fa2b7d345efe8eebd2e0530b5307"
+  },
+  "execution": {
+    "entry_date": "2026-08-31",
+    "entry_timing": "MONDAY_OPEN",
+    "friday_close_entry_allowed": false
+  },
+  "calls": [
+    {
+      "kind": "STOCK",
+      "stock_id": "6223",
+      "name": "旺矽",
+      "market": "TPEx",
+      "editorial_label": "AMBUSH",
+      "prior_week_return_pct": -7.959744,
+      "price_lane": "REVERSAL",
+      "supply_chain_role": "晶圓切割封裝前的探針卡測試介面與測試設備；AI／HPC 提高針數、功耗、速度與細間距，直接增加此層測試難度與價值量。",
+      "expectation_gap": "事實是 2026-H1 營收、營業利益與兩項利潤率同步改善，2026-07 營收仍年增 66.50%，股價前週卻跌 7.96%、落後櫃買約 11.98 個百分點，而同層沒有同步轉弱。推論是市場可能把只有二手來源的 2026-H2 保守解讀一次壓得太重；2026-09-01(Tue) 公司窗口負責驗證，不把推論寫成已證成因果。",
+      "nomination_provenance": {
+        "source": "RESEARCH_MAINLINE",
+        "basis": [
+          "supply_chain_role",
+          "expectation_gap",
+          "fundamental_comparison",
+          "next_week_catalyst",
+          "peer_comparison"
+        ],
+        "chips_nomination_authority": false,
+        "legacy_strategy_nomination_authority": false
+      },
+      "fundamental_comparison": {
+        "period": "2026-H1",
+        "prior_period": "2025-H1",
+        "revenue_yoy_pct": 49.7424,
+        "gross_margin_change_pp": 0.9617,
+        "operating_income_yoy_pct": 60.1986,
+        "operating_margin_change_pp": 2.1895,
+        "evidence": "官方同期損益：2026-H1 營收 9,166,454 千元、營業利益 3,074,861 千元；2025-H1 分別為 6,121,483 與 1,919,406 千元。毛利率由 57.8717% 升至 58.8333%，營益率由 31.3552% 升至 33.5447%。"
+      },
+      "next_week_catalyst": "2026-09-01(Tue) 10:40 半導體展高峰論壇是主要驗收窗口；2026-09-03(Thu) 起的美英法人活動只列第二窗口。兩場都不預設正面內容，只有出現可與既有簡報對照的 H2 接單、交期、產能、產品組合或毛利量化增量，才算正面催化。",
+      "peer_comparison": [
+        {
+          "stock_id": "6515",
+          "name": "穎崴",
+          "why_candidate_is_better": "穎崴營收成長更快，但營業利益沒有跟上營收、利潤率明顯下滑，而且計分窗內缺少公司專屬資訊窗口；旺矽的獲利品質與可驗公司窗口較完整。"
+        },
+        {
+          "stock_id": "6510",
+          "name": "精測",
+          "why_candidate_is_better": "精測同場活動明載重述 2026-07-29(Wed) 已公開數字，凍結時已沒有同等資訊差；旺矽仍有待驗窗口，但重播風險列入 invalidation。"
+        },
+        {
+          "stock_id": "6683",
+          "name": "雍智科技",
+          "why_candidate_is_better": "雍智前週已漲 12.15%，屬 MOMENTUM，只能作同層反證，依規則不得冒充埋伏股。"
+        }
+      ],
+      "cash_comparison": "全數留現金的理由是旺矽本益比 107.71 倍、股價淨值比 30.99 倍，且投信賣壓沉重；仍發一席的理由是它同時通過供應鏈位置、官方同期獲利品質、個股級落後、同層比較與週二可驗公司窗口。這些條件足以做一筆可證偽 pilot，但不足以選滿第二席。",
+      "chip_risk": {
+        "role": "risk_only",
+        "nomination_authority": false,
+        "verdict": "WATCH",
+        "evidence": "2026-08-24(Mon) 至 2026-08-28(Fri) 投信賣超 1,649.165 張，最後兩日賣超 1,324.283 張；外資最後兩日買超 496.358 張。籌碼降低信念與席次，不參與提名，也不以凍結後流向改寫事前理由。"
+      },
+      "checkpoint": "2026-09-01(Tue) 管理層至少提出一項可與既有簡報對照的 H2 接單、交期、產能、產品組合或毛利量化增量；同日收盤觀察能否收復 2026-08-21(Fri) 的 5,465 元。5,465 元只判路徑，不是 >10% 命中門檻。",
+      "invalidation": "若 2026-09-01(Tue) 只重播 2026-08-14(Fri)、2026-08-17(Mon)、2026-08-19(Wed) 已公開內容且沒有量化增量，公司事件腿失效；若同日收盤又低於 2026-08-28(Fri) 的 5,030 元，整體反轉 thesis 失效。正式 pilot 仍固定持有到 2026-09-04(Fri) 收盤，禁止事後換 entry、提早退出或改理由。"
+    }
+  ],
+  "source_refs": [
+    {
+      "role": "MAINLINE",
+      "path": "ep50/research-mainline-thesis-2026-08-30.md",
+      "sha256": "45053e9c6251b9fe7828190e6d84dc303fe6e57b7850f43cc8dabf6b26e7eba8"
+    },
+    {
+      "role": "UNIVERSE",
+      "path": "ep50/research-mainline-candidate-universe-2026-08-30.json",
+      "sha256": "ceb76f1971df6b2b0e278e49bbd724650d54468ca86742c43fdb1c5886f90a22"
+    },
+    {
+      "role": "CATALYST",
+      "path": "ep50/research-mainline-catalysts-2026-08-30.json",
+      "sha256": "2ab005714c1329808ae6aa452059a8b6138b2fc56c07596a3ef526ed34fa552f"
+    },
+    {
+      "role": "CATALYST",
+      "path": "ep50/research-mainline-mops-events-2026-08-30.json",
+      "sha256": "0fe02358fe59efed3e81383a3c11a9c3f9b607342f0fe3f6cec836a86dcc85bb"
+    },
+    {
+      "role": "PEER",
+      "path": "ep50/research-mainline-official-fundamentals-2026-08-30.json",
+      "sha256": "0880f3c86d84bb584b1c144b7c89dcddb41dbac34ba9bdfd5ef6a61ef01719ca"
+    },
+    {
+      "role": "PEER",
+      "path": "ep50/research-mainline-official-company-sources-2026-08-30.json",
+      "sha256": "d224aede6ce67c1575ecbc35f2d78a497b58afe2706f2ab3c248ddec9398d8f0"
+    },
+    {
+      "role": "MARKET",
+      "path": "ep50/research-mainline-market-risk-2026-08-30.json",
+      "sha256": "dbfcc45ddef6cb06256819dfd9b3ef3fb40b9731cfc8137951878fb4d36aec17"
+    },
+    {
+      "role": "MARKET",
+      "path": "ep50/biaotai-scan.json",
+      "sha256": "29db988c7d87b39fdbfe941234c75761308cd56bbcee3962e80457cbe5626574"
+    },
+    {
+      "role": "CODEX_MEMO",
+      "path": "ep50/research-mainline-codex-r3-2026-08-30.md",
+      "sha256": "997f8655e3021f2ef4ec26b0697dd906e144ae52759fc6712dff6d56fcb7152b"
+    },
+    {
+      "role": "CLAUDE_MEMO",
+      "path": "ep50/research-mainline-claude-r3-2026-08-30.md",
+      "sha256": "a23e7ec5c5477e36a7dcb0da32a927c187c5b192ca0d0df42da6b279e056ef94"
+    },
+    {
+      "role": "MUTUAL_REVIEW",
+      "path": "ep50/research-mainline-mutual-review-r3-2026-08-30.md",
+      "sha256": "8fb657a2b00240e593a018aa1a522656686210705b8802cb5403e2f028cab970"
+    }
+  ]
+}

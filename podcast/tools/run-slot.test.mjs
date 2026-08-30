@@ -1614,6 +1614,20 @@ test('Friday scan 成為 canonical 前先驗 v5 四象限 capability，再驗 MA
   assert.deepEqual(commands.map((command) => command.args.slice(1)), [['ep46'], ['ep46']])
 })
 
+test('EP52 起 Friday release 在 scan canonical 前另驗研究主線埋伏股', () => {
+  const commands = buildCommands('check-ma20-coverage', { episodeArg: 'ep52' })
+  assert.deepEqual(
+    commands.map((command) => path.basename(command.args[0])),
+    [
+      'check-biaotai-scan-capability.mjs',
+      'check-ma20-coverage.mjs',
+      'check-research-mainline-strategy.mjs',
+    ],
+  )
+  assert.equal(commands.at(-1).failureGate, 'research-mainline-strategy')
+  assert.deepEqual(commands.at(-1).args.slice(1), ['ep52'])
+})
+
 test('Friday actual runner 以 first→receipt→second 產生 PASS scan，只有 final pass 寫 history/ledger', (t) => {
   const { podcastDir } = makeFakeFridayPodcast(t)
   const result = runSlotShell({

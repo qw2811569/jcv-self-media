@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "frozen_at": "2026-08-30T14:37:24+08:00",
+  "sources": [
+    {
+      "stock_id": "4770",
+      "name": "上品",
+      "readback_date": "2026-08-30(Sun)",
+      "source_url": "https://www.alliedsupreme.com/tw/investor/investor-1/investor-4",
+      "source_type": "company_investor_relations",
+      "supported_facts": [
+        "2026-07 revenue was NTD 526.548 million, up 11.98% month over month and 47.72% year over year; 2026-01 through 2026-07 revenue was up 9.68% year over year.",
+        "July was the company's highest monthly revenue in 2026 through the cutoff, following uneven monthly growth earlier in the year.",
+        "Revenue acceleration alone does not prove that margin pressure has ended."
+      ]
+    },
+    {
+      "stock_id": "4770",
+      "name": "上品",
+      "published_date": "2026-01-13(Tue)",
+      "source_url": "https://www.alliedsupreme.com/images/investor/CorporateInfor/2026/20260113_YuanTa_TW.pdf",
+      "source_type": "company_investor_presentation",
+      "source_sha256": "41c25fbc2d5b488379dba2b8fd392fa8af5406afad8d56c2ee6ee4ec0d106d5d",
+      "supported_facts": [
+        "The company supplies fluoropolymer-lined tanks, piping and systems used to produce, purify, transport and deliver high-purity electronic chemicals in semiconductor processes.",
+        "Its prior presentation identified price competition and a higher mix of lower-margin U.S. engineering revenue as margin headwinds.",
+        "The public presentation predates the 2026-H1 filing and cannot establish what the company will say at the 2026-09-03(Thu) Corporate Day."
+      ]
+    },
+    {
+      "stock_id": "6515",
+      "name": "穎崴",
+      "published_date": "2026-08-06(Thu)",
+      "source_url": "https://www.winwayglobal.com/zh-TW/news-detail/XBCBLi9bjnihLx0S",
+      "source_type": "company_newsroom",
+      "supported_facts": [
+        "2026-07 revenue was NTD 1.600351 billion, up 9.60% month over month and 155.57% year over year.",
+        "The company attributes demand to AI and HPC customers and identifies Coaxial Socket and MEMS probe cards as high-end products being pulled.",
+        "Its testing interfaces cover wafer, system-level, final, and burn-in testing; the public source does not identify a specific Broadcom customer program."
+      ]
+    },
+    {
+      "stock_id": "6515",
+      "name": "穎崴",
+      "published_date": "2026-05-26(Tue)",
+      "source_url": "https://www.winwayglobal.com/zh-TW/news-detail/w1i15W0qjqCHkJCW",
+      "source_type": "company_investor_relations",
+      "supported_facts": [
+        "The company describes AI, HPC and ASIC applications as demand drivers for advanced testing interfaces.",
+        "MEMS probe-card shipments were growing quarter by quarter and the company was expanding capacity.",
+        "This is evidence of an established product and demand path, not proof of next week's stock-price reaction."
+      ]
+    },
+    {
+      "stock_id": "6223",
+      "name": "旺矽",
+      "published_date": "2026-08-17(Mon)",
+      "source_url": "https://www.mpi.com.tw/investors-relationship/monthly-revenue/",
+      "source_type": "company_investor_relations",
+      "supported_facts": [
+        "2026-07 revenue was NTD 1.805362 billion, down 1.50% month over month and up 66.50% year over year; 2026-01 through 2026-07 revenue was up 52.26% year over year.",
+        "The company attributes the year-over-year increase to continued AI and high-performance-computing chip testing demand.",
+        "The monthly report establishes demand and shipment growth, not the content of the 2026-09-01(Tue) conference."
+      ]
+    },
+    {
+      "stock_id": "6223",
+      "name": "旺矽",
+      "published_date": "2026-08-17(Mon)",
+      "source_url": "https://www.mpi.com.tw/wp-content/uploads/2026/08/MPI_2026-Q2-Results_CH_2pages.pdf",
+      "source_type": "company_investor_presentation",
+      "source_sha256": "50c12170a7785746b0ec9d811a12b79e22c9bb2446f94826b3a9934986d84579",
+      "supported_facts": [
+        "2026-H1 revenue grew 49.7%, gross profit 52.2%, operating income 60.2%, and EPS rose from NTD 14.35 to NTD 28.08 year over year.",
+        "Probe cards represented 74.7% of 2026-Q2 revenue and equipment represented 23.3%.",
+        "The deck contains the completed 2026-Q2 results; it does not itself promise a new order or upward guidance at the next conference."
+      ]
+    },
+    {
+      "stock_id": "6223",
+      "name": "旺矽",
+      "published_date": "2026-08-17(Mon)",
+      "source_url": "https://www.mpi.com.tw/wp-content/uploads/2026/08/MPI_2026_Aug-17_-BofA_2pages_CH.pdf",
+      "source_type": "company_investor_presentation",
+      "source_sha256": "5d0319e8baf21b8f7d4ee2fb9b0b11677ee857dbecdcdb16dd53211411448ce7",
+      "supported_facts": [
+        "The company supplies complete wafer-sort probe-card solutions, including vertical, MEMS, fine-pitch, high-pin-count and high-speed products for AI and HPC applications.",
+        "The deck ranks MPI fourth in the global probe-card market and third among non-memory probe-card suppliers based on its cited 2025 market data.",
+        "The same current deck was already public before the 2026-08-21(Fri) to 2026-08-28(Fri) price window, so its existing slides cannot be treated as a new next-week catalyst."
+      ]
+    },
+    {
+      "stock_id": "6664",
+      "name": "群翊",
+      "published_date": "2026-08-28(Fri)",
+      "source_url": "https://mopsov.twse.com.tw/nas/STR/666420260828M001.pdf",
+      "source_type": "mops_investor_presentation",
+      "source_sha256": "5c477b8bbf8e0c0e1a21e6d72683f3df037e434ef0710e7e4f341be11642d5e1",
+      "supported_facts": [
+        "The presentation maps coating, drying, lamination and RDL-related equipment into Glass Core, Substrate and Interposer processes.",
+        "Its strongest commercialization wording is Tier 1 customer attention; it does not disclose certification, an order, shipment timing or revenue contribution."
+      ]
+    }
+  ]
+}

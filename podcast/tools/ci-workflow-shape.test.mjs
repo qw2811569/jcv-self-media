@@ -115,6 +115,28 @@ test('strategy issuance live-state gate 有接進 CI，且沒被條件降級', (
   )
 })
 
+test('research-mainline tracked-state gate 有接進 CI，且沒被條件降級', () => {
+  const src = readWorkflow()
+  assert.match(
+    src,
+    /run: npm run check:research-mainline-strategy/,
+    'CI 沒有讀 research-mainline tracked canonical state',
+  )
+  const lines = src.split('\n')
+  const idx = lines.findIndex((line) => line.includes('npm run check:research-mainline-strategy'))
+  let start = idx
+  while (start > 0 && !/^\s*- name:/.test(lines[start])) start -= 1
+  const block = lines.slice(start, idx + 1).join('\n')
+  assert.doesNotMatch(block, /^\s*if:/m, 'research-mainline gate 帶了 if:')
+  assert.doesNotMatch(block, /continue-on-error/, 'research-mainline gate 帶了 continue-on-error')
+
+  const pkg = JSON.parse(readFileSync(path.join(repoRoot, 'package.json'), 'utf8'))
+  assert.equal(
+    pkg.scripts['check:research-mainline-strategy'],
+    'node podcast/tools/check-research-mainline-strategy.mjs --all',
+  )
+})
+
 test('package.json 的 verify:research 涵蓋五支 gate', () => {
   // 只斷言 workflow 有呼叫 verify:research 不夠——把其中一支從那條 chain 拿掉，
   // workflow 仍會綠。所以另外釘住它實際跑什麼。
