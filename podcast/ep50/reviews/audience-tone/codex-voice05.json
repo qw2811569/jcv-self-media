@@ -1,0 +1,89 @@
+{
+  "schema_version": "voice05-review/v1",
+  "reviewer": {
+    "name": "Codex",
+    "model": "gpt-5.6-sol"
+  },
+  "review_subject_sha256": "bd6ea9b7ba793431697d32a8381a7ee87b1228b66b8efca13485df8381258065",
+  "candidate_set_sha256": "6c9d2dd52599ed31dcede07260cd2917512c621c173faeb2bfafe4fee00cd65e",
+  "peer_initial_reviews": [
+    {
+      "name": "Claude",
+      "sha256": "348098aa9380823d7a74eb8f09ac2206aea9ae7554c5150d25d91a4c174320e2"
+    }
+  ],
+  "judgments": [
+    {
+      "candidate_id": "VOICE05-06a361ced679ab65ed961992",
+      "quote": "雖然我覺得今天就是,欸,盤面啊,其實都是有上漲的嘛,但是上漲家數比較少。",
+      "disposition": "supported_contrast_thesis",
+      "decision": "retain",
+      "function": "new_judgment",
+      "reason": "SRT 開場已把盤面收紅與參與家數偏少放在同一句，後段再用三成六量化，這是有證據承接的市場廣度判斷。",
+      "contrast": {
+        "x_anchor": {
+          "role": "contrast_x",
+          "rel": "EP50.srt",
+          "quote": "雖然我覺得今天就是,欸,盤面啊,其實都是有上漲的嘛,但是上漲家數比較少。",
+          "occurrence": 1
+        },
+        "y_anchor": {
+          "role": "contrast_y",
+          "rel": "EP50.srt",
+          "quote": "但是上漲家數其實,普通股其實只有占三成六。",
+          "occurrence": 1
+        },
+        "relation": "前句先給指數表面偏多、個股參與偏少的衝突，後句以普通股上漲占比三成六補上可驗數字。"
+      },
+      "structural_anchors": []
+    },
+    {
+      "candidate_id": "VOICE05-ad1da75de8aaff00031a60ab",
+      "quote": "[00:21.66] 雖然我覺得今天就是,欸,盤面啊,其實都是有上漲的嘛,但是上漲家數比較少。",
+      "disposition": "supported_contrast_thesis",
+      "decision": "retain",
+      "function": "new_judgment",
+      "reason": "標註版把這句定位在零分二十一秒，六分零八秒的三成六是同一反差的正式答案；命題成立，但不能抵銷過長暖場。",
+      "contrast": {
+        "x_anchor": {
+          "role": "contrast_x",
+          "rel": "ep50-逐字稿-標註版.md",
+          "quote": "[00:21.66] 雖然我覺得今天就是,欸,盤面啊,其實都是有上漲的嘛,但是上漲家數比較少。",
+          "occurrence": 1
+        },
+        "y_anchor": {
+          "role": "contrast_y",
+          "rel": "ep50-逐字稿-標註版.md",
+          "quote": "[06:08.66] 但是上漲家數其實,普通股其實只有占三成六。",
+          "occurrence": 1
+        },
+        "relation": "零分二十一秒提出盤面與廣度的落差，六分零八秒才補出三成六；語意有支持，時間距離則另由載體 gate 阻擋。"
+      },
+      "structural_anchors": []
+    },
+    {
+      "candidate_id": "VOICE05-274f7a7e2300b1ff1ef9c2ed",
+      "quote": "[00:21] 雖然我覺得今天就是,欸,盤面啊,其實都是有上漲的嘛,但是上漲家數比較少。",
+      "disposition": "supported_contrast_thesis",
+      "decision": "retain",
+      "function": "new_judgment",
+      "reason": "閱讀版將這句當開場伏筆，市場段落再用三成六和不是全面擴散完成判讀，因此不是只有但是句型的裝飾性反差。",
+      "contrast": {
+        "x_anchor": {
+          "role": "contrast_x",
+          "rel": "ep50-逐字稿.md",
+          "quote": "[00:21] 雖然我覺得今天就是,欸,盤面啊,其實都是有上漲的嘛,但是上漲家數比較少。",
+          "occurrence": 1
+        },
+        "y_anchor": {
+          "role": "contrast_y",
+          "rel": "ep50-逐字稿.md",
+          "quote": "[06:08] 但是上漲家數其實,普通股其實只有占三成六。",
+          "occurrence": 1
+        },
+        "relation": "閱讀版先提出表面上漲與家數偏少的矛盾，後段用三成六並接續不是全面擴散，完成同一個市場集中結論。"
+      },
+      "structural_anchors": []
+    }
+  ]
+}

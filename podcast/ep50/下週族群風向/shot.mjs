@@ -1228,7 +1228,7 @@ body{font-family:"Noto Sans TC",sans-serif;padding:40px;display:flex;flex-wrap:w
         <p class="cover-sub">下週 ${selected.length} 檔，<span class="o">埋伏 ${q1CoverCount} 檔</span>；<br>其餘 ${nonQ1Count} 檔看發動與風險。</p>
       </div>
       <div class="wm">表態</div>
-      <div class="foot"><span>觀念分享 · 非投資建議</span><span>看籌碼方向，不是買進排序</span></div>
+      <div class="foot"><span>觀念分享 · 非投資建議</span><span>四象限看位置，不是買進排序</span></div>
     </div>
   </section>
 

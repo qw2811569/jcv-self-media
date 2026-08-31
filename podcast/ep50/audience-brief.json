@@ -9,7 +9,7 @@
     },
     {
       "rel": "voice-profile-奎叔.md",
-      "sha256": "961a7e5f0f93574eebb0eca3cfb6c283a4a6d83d8f69e2a65267ad64b15ce265"
+      "sha256": "84b7bc04f08bdd28615a5672c03d6e4a306a4fcc7aa76e1054671804af0b4e8a"
     },
     {
       "rel": "card-format-system.md",
@@ -61,11 +61,11 @@
   "evidence": [
     {
       "claim": "旺矽被凍結為 EP50 新埋伏策略唯一 STOCK call：2026-H1 營業利益年增約 60%，前週股價跌約 8%，2026-09-01(Tue) 有公司驗收窗口；投信週賣 1,649 張是降低到一席的主風險。",
-      "source": "ep50/research-mainline-shadow-issuance.json ＋ ep50/biaotai-scan.json"
+      "source": "ep50/research-mainline-shadow-issuance.json"
     },
     {
       "claim": "EP48 七檔的 effective 開獎結果為一檔大中、兩檔中、一檔平手、三檔失準；興勤保留原尺失準 baseline，依 2026-08-29 主持人錄後 Q4 通則改判平手。",
-      "source": "ep50/reveal-adjudication.json ＋ ep50/verdicts.computed.json"
+      "source": "ep50/reveal-adjudication.json"
     },
     {
       "claim": "截至 2026-08-27(Thu)，ABF 三檔等權表現明顯領先 CCL 與 AI 伺服器組裝，且南電、景碩官方簡報已有獲利與產能證據。",
@@ -77,7 +77,7 @@
     },
     {
       "claim": "2026-08-21(Fri) 至 2026-08-28(Fri)，欣興收盤報酬 2.304147%、週中高點報酬 13.364055%，外資買超 10,386.457 張；這些是 ABF 段落的研究證據，不是四象限正式名單的選股權威。",
-      "source": "ep50/research.md ＋ ep50/tdcc-large-holder-evidence.json"
+      "source": "ep50/research.md#欣興規模與分散"
     }
   ],
   "stock_or_financial_payoff": "節目提供 ABF 產業傳導框架；圖卡則給一份可逐檔開獎的七檔名單，把旺矽放在埋伏股，其餘六檔分開呈現發動與風險。",

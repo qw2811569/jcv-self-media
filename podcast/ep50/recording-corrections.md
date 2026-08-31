@@ -38,3 +38,12 @@
 ## §3 Episode-local ASR 修正
 
 完整 cue override、模型與 raw source SHA 見 `asr-corrections.local.json`；套用結果與輸出 SHA 見 `asr-correction-receipt.json`。修正只處理可確認的 ASR 辨識錯字，沒有覆寫 `tools/asr-fixes.json`，也沒有把錄後新增內容回填逐字稿。
+
+## §4 錄後公開文字更正（不回填原音）
+
+本次以同一個 current-state receipt 留下兩項錄後補正，原錄音、逐字稿與 `recording-binding.json` 內的 baseline targets 均不改寫：
+
+- `title-and-description.md`、`rundown.md`、`research.md` 明列主持人 2026-08-29(Sat) 的 Q4 事後裁定：個股還原總報酬 5%–10% 判平手；興勤由失準改判平手，命中率由 42.9% 變 50.0%，且這是對主持人有利的改判。裁定權威為 `reveal-adjudication.json`，結果為 `verdicts.computed.json`。
+- `rundown.md` 另於 2026-08-31(Mon) 補釘固定驗收窗：從 2026-08-31(Mon) 開盤到 2026-09-04(Fri) 收盤，比較南電、欣興、景碩等權總報酬，對英業達、廣達、緯創等權總報酬與加權指數（TAIEX）。這是錄後方法補正，不宣稱原音說過，也不由 Q4 裁定替它背書。
+
+這份 receipt 只裁上述三份 current text 是否忠實揭露錄後補正；不代簽整體 audience/tone review，也不把其他 BLOCK 改成 PASS。

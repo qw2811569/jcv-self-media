@@ -10,19 +10,19 @@
   "built_from": {
     "feed_sha256": "8a0197250f663e370f93d20601c983ff056c0397b081e8e429639e34d49391af",
     "calendar_sha256": "bb3c4e321177325b58b8bd60d1a1596d032f6f2973b47f5a65a1c06e7d9394a6",
-    "editorial_sha256": "2869fa1fbe5b62e4392dc8f82f66585f5a698b68fc4736906431338a8ef5d1ac"
+    "editorial_sha256": "0ebfe8b09b0b209fefd5760cefc1af6b341408ffdb7b0ccf68c20b5cf140b282"
   },
   "cover": {
     "index": 1,
     "role": "cover",
     "kicker": "輝達、PCE、除息、Jackson Hole",
-    "scope": "四件消息之後，回看價格與下一關",
+    "scope": "三件消息已發生，一件今晚待驗收",
     "date_range": "2026-08-26(Wed) 至 2026-08-28(Fri)",
     "headline": "台光電除息後漲回，廣度卻只剩三成六",
-    "box_label": "消息後來呢",
+    "box_label": "三件回顧＋一件待驗",
     "question": "輝達需求過關、台光電也漲回，利率和廣度卻沒跟上。真正留下哪條線？",
     "footer_left": "台灣事件 × 1",
-    "footer_right": "全球事件 × 3｜資料截至 2026-08-28(Fri)",
+    "footer_right": "全球事件 × 3｜其中待驗收 × 1",
     "events": [
       {
         "date_label": "2026-08-27(Thu)",
@@ -42,7 +42,7 @@
         "date_label": "2026-08-28(Fri)",
         "market_label": "全球",
         "title": "Jackson Hole 主席演說待公布",
-        "lens_label": "市場驗證",
+        "lens_label": "驗收條件",
         "lens_text": "講稿轉鴿、長債殖利率卻不降，先不當估值利多。"
       },
       {
@@ -148,17 +148,17 @@
         "jackson-hole-speech-time"
       ],
       "market": "global",
-      "section": "review",
+      "section": "preview",
       "date_label": "2026-08-28(Fri)",
       "time_label": "台灣時間 22:00｜Warsh 主題演說",
       "title": "Jackson Hole 主席演說待公布",
       "headline": "轉鴿要過兩關：講稿與長債",
       "fact": "Jackson Hole 年會已開始，真正影響利率定價的是主席 Warsh 的主題演說。",
-      "box_label": "消息之後",
+      "box_label": "待驗收",
       "watch": "會議主題不是台股重點；通膨排序有沒有改、長債殖利率有沒有跟著動，才會改變估值。",
       "details": [
         {
-          "label": "市場驗證",
+          "label": "驗收條件",
           "text": "講稿轉鴿、長債殖利率卻不降，先不當估值利多。"
         },
         {

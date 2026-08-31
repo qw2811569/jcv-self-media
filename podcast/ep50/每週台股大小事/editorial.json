@@ -75,8 +75,11 @@
     }
   ],
   "review": {
-    "status": "pending",
-    "reviewers": [],
-    "approved_at": null
+    "status": "approved",
+    "reviewers": [
+      "Claude CLI Sonnet（current release 文案／1080＋240px）",
+      "Codex（事件驗收線／來源對齊／current visual）"
+    ],
+    "approved_at": "2026-08-31T18:44:31+08:00"
   }
 }

@@ -10,14 +10,42 @@
   "episode": "EP50",
   "reviews": [
     {
+      "scope": "上週大小事開獎",
+      "reviewed_by": "Codex + Claude R4/final",
+      "reviewed_at": "2026-08-31 18:54:50",
+      "note": "Current release 五張逐張實看；三件已發生、一件待驗收，無裁字跑版；pending 雙向 fail-closed 已複核。",
+      "pngs": [
+        {
+          "rel": "上週大小事開獎/EP50-上週大小事開獎-01-cover.png",
+          "sha256": "f7b9aea3168bb274d43fc0ea8e7b6a4f2a6e20f8a49add46fdb7e7e5f9616ed8"
+        },
+        {
+          "rel": "上週大小事開獎/EP50-上週大小事開獎-02-review-1.png",
+          "sha256": "a456dd1eed6a1bb054a91d681cd8534e0fae2806cc296cec002059c2dd785569"
+        },
+        {
+          "rel": "上週大小事開獎/EP50-上週大小事開獎-03-review-2.png",
+          "sha256": "72f181df5e7ba950dfc08830c6ffc2973052d6648ce4498dda57ab599782935b"
+        },
+        {
+          "rel": "上週大小事開獎/EP50-上週大小事開獎-04-review-3.png",
+          "sha256": "51c1e98007efacdd5ba363e98bfe2db102bf8d7256a4d2efd96dca1b2adf8590"
+        },
+        {
+          "rel": "上週大小事開獎/EP50-上週大小事開獎-05-review-4-close.png",
+          "sha256": "a224438f431e51e7c4736008db2a93e5496c0d353476390b4af9479f1716f2ca"
+        }
+      ]
+    },
+    {
       "scope": "下週族群風向",
-      "reviewed_by": "Codex + Claude R14",
-      "reviewed_at": "2026-08-31 06:08:02",
-      "note": "公開四張已逐張查看；R14 final APPROVE，公開七個 hash exact，無內部策略資產，59/64/8/9/30 分層 gate 全綠。",
+      "reviewed_by": "Codex + Claude R3",
+      "reviewed_at": "2026-08-31 18:54:50",
+      "note": "Current 四張與 caption 實看；footer 不再誤導籌碼為提名依據，七檔、日期與 ABF 拆帳 exact。",
       "pngs": [
         {
           "rel": "下週族群風向/EP50-下週族群風向-01-封面.png",
-          "sha256": "09ce0113f2e61d1a68ebdbab40d0710d8dee803e588bd7a9e84cb924a5fc9ab6"
+          "sha256": "8566fbd7e2ea8329bd321b625c8f207be693f92b983ade18176810eda773eeea"
         },
         {
           "rel": "下週族群風向/EP50-下週族群風向-02-上週開獎.png",
@@ -30,6 +58,30 @@
         {
           "rel": "下週族群風向/EP50-下週族群風向-04-排行.png",
           "sha256": "cb1b6cd5b5b05d322a1f5ad2408c81838f882ef0ae866c8d87c44a93b9011538"
+        }
+      ]
+    },
+    {
+      "scope": "每週台股大小事",
+      "reviewed_by": "Codex + Claude R7",
+      "reviewed_at": "2026-08-31 18:54:51",
+      "note": "Current approved release 四張逐張實看；MSCI、Broadcom、就業的時間邊界與具名六檔完整，PNG bytes 與前輪不變。",
+      "pngs": [
+        {
+          "rel": "每週台股大小事/EP50-每週台股大小事-01-cover.png",
+          "sha256": "263fa644036ec15975ef766a270b32064d7bddebf1ddc3000c70f474d05d3249"
+        },
+        {
+          "rel": "每週台股大小事/EP50-每週台股大小事-02-preview-1.png",
+          "sha256": "9191291400420cdfb3dd52d3f8794fe23deb3e4b31634b9fd0a5862babd60bce"
+        },
+        {
+          "rel": "每週台股大小事/EP50-每週台股大小事-03-preview-2.png",
+          "sha256": "e8dc1fff2bbcc424649730ee745ffc6de44eb46c4d38b7383f0212bbd0195206"
+        },
+        {
+          "rel": "每週台股大小事/EP50-每週台股大小事-04-preview-3.png",
+          "sha256": "88240b0253032ad238af7012f082de4cd5f83aae7889afde307fc31493cb916c"
         }
       ]
     }

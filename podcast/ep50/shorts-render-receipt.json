@@ -3,7 +3,7 @@
   "episode": "ep50",
   "inputs": {
     "transcript_timing_sha256": "81826203fed15937801eb8cebae620e7f3968d7b9a46df93235b002f7d08cc2d",
-    "shorts_sha256": "d025ba92056fefe38896876c35cb006db5c5ff79d255854a11cdf487816daa08",
+    "shorts_sha256": "2306cecdda70dafcb2ce831ccb913a7ca9101ec4e598ab13987a1de0e52dd769",
     "shorts_policy_sha256": "f9f57ad5af110ea5e0fed8daa551bb71b2f0c9856861446656ea8f8ca6cf64c8",
     "audio_edit_receipt_sha256": "e156b19013f8a16d1f2f36bc7f9277caf972f9f85f5358fa1a06ec3ebb2ed2f0",
     "filter_script_sha256": "71066e39d71d7f8c3169091c3be6bdc535311ae829562bf272da0c133a988115",
@@ -18,8 +18,8 @@
   },
   "output": {
     "path": "ep50/ep50-逐字稿-標註版.md",
-    "sha256": "2bb4a631a41b289b4fa1a2843e099bfc84a8547bbdda2f210be77c2a931dc8d2",
-    "bytes": 28905
+    "sha256": "18f621a9a2bab2050f511a6f2df885a317edd1a2c5f49738d2a9556ac3f7fbb8",
+    "bytes": 28864
   },
   "markers": {
     "start_count": 2,
@@ -55,5 +55,5 @@
       }
     }
   ],
-  "generated_at": "2026-08-29T04:12:24.843Z"
+  "generated_at": "2026-08-31T08:31:56.470Z"
 }

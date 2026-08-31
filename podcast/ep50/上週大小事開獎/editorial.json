@@ -19,10 +19,10 @@
       "evidence_claim_ids": ["ex-dividend-schedule"]
     },
     "question": "輝達需求過關、台光電也漲回，利率和廣度卻沒跟上。真正留下哪條線？",
-    "scope": "四件消息之後，回看價格與下一關",
-    "box_label": "消息後來呢",
+    "scope": "三件消息已發生，一件今晚待驗收",
+    "box_label": "三件回顧＋一件待驗",
     "footer_left": "台灣事件 × 1",
-    "footer_right": "全球事件 × 3｜資料截至 2026-08-28(Fri)"
+    "footer_right": "全球事件 × 3｜其中待驗收 × 1"
   },
   "slots": [
     {
@@ -67,15 +67,15 @@
       "role": "review-3",
       "event_id": "jackson-hole-2026-preview",
       "evidence_claim_ids": ["jackson-hole-speech-time"],
-      "section": "review",
-      "box_label": "消息之後",
+      "section": "preview",
+      "box_label": "待驗收",
       "date_label": "2026-08-28(Fri)",
       "time_label": "台灣時間 22:00｜Warsh 主題演說",
       "tone": "light",
       "headline": "轉鴿要過兩關：講稿與長債",
       "watch": "會議主題不是台股重點；通膨排序有沒有改、長債殖利率有沒有跟著動，才會改變估值。",
       "details": [
-        {"label": "市場驗證", "text": "講稿轉鴿、長債殖利率卻不降，先不當估值利多。"},
+        {"label": "驗收條件", "text": "講稿轉鴿、長債殖利率卻不降，先不當估值利多。"},
         {"label": "目前判斷", "text": "若仍把通膨放前面，長債壓力就延續；明確轉鴿才往下看。"},
         {"label": "下一個檢查點", "text": "演說後先看十年期美債殖利率，再看高估值電子股。"}
       ],
@@ -101,8 +101,11 @@
     }
   ],
   "review": {
-    "status": "pending",
-    "reviewers": [],
-    "approved_at": null
+    "status": "approved",
+    "reviewers": [
+      "Claude CLI Sonnet（R4 待驗收分類／fail-closed／1080＋240px）",
+      "Codex（事件分組／来源對齊／current visual）"
+    ],
+    "approved_at": "2026-08-31T18:23:20+08:00"
   }
 }
