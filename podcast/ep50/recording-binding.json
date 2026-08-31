@@ -323,6 +323,214 @@
         "Codex",
         "Claude"
       ]
+    },
+    {
+      "scope": "上週大小事開獎",
+      "accepted_at": "2026-08-31 22:51:36",
+      "claim_mode": "semantic_adaptation_not_verbatim",
+      "reason": "canonical 新增每週台股大小事固定封面規則；本 scope current 六 targets 不變並確認不受跨 scope 規則影響",
+      "old_targets": [
+        {
+          "kind": "card_image",
+          "rel": "上週大小事開獎/EP50-上週大小事開獎-01-cover.png",
+          "sha256": "aff5f7aa342a102d5e74352067b4826bd0a08f592209f877bf86b20c747f686b",
+          "bytes": 150566
+        },
+        {
+          "kind": "card_image",
+          "rel": "上週大小事開獎/EP50-上週大小事開獎-02-review-1.png",
+          "sha256": "d73af574d751314a5882c35fd7f630e897b865ec07f7c2b23a135f7d8d6787e0",
+          "bytes": 203154
+        },
+        {
+          "kind": "card_image",
+          "rel": "上週大小事開獎/EP50-上週大小事開獎-03-review-2.png",
+          "sha256": "b8a58fab092a9f532ad6b2276ebb2424232d2c299391c955a1792c59ae6f11fb",
+          "bytes": 192122
+        },
+        {
+          "kind": "card_image",
+          "rel": "上週大小事開獎/EP50-上週大小事開獎-04-review-3.png",
+          "sha256": "a7a385b0b534004e91780bde4edc83d2209c3c78c9dcf4ec17ab710b185dfbe7",
+          "bytes": 188655
+        },
+        {
+          "kind": "card_image",
+          "rel": "上週大小事開獎/EP50-上週大小事開獎-05-review-4-close.png",
+          "sha256": "c9150f692ebf0c3c0f09f1a832fa068116b3a653ea4b51da4a169b314bf2fbb1",
+          "bytes": 205681
+        },
+        {
+          "kind": "card_html",
+          "rel": "上週大小事開獎/EP50-上週大小事開獎.html",
+          "sha256": "daecf3813acda8671a58028e0c2058a6945e6389f3f7662f78c4fc1a0bc5dbc6",
+          "bytes": 18603
+        }
+      ],
+      "current_targets": [
+        {
+          "kind": "card_image",
+          "rel": "上週大小事開獎/EP50-上週大小事開獎-01-cover.png",
+          "sha256": "f7b9aea3168bb274d43fc0ea8e7b6a4f2a6e20f8a49add46fdb7e7e5f9616ed8",
+          "bytes": 149488
+        },
+        {
+          "kind": "card_image",
+          "rel": "上週大小事開獎/EP50-上週大小事開獎-02-review-1.png",
+          "sha256": "a456dd1eed6a1bb054a91d681cd8534e0fae2806cc296cec002059c2dd785569",
+          "bytes": 202872
+        },
+        {
+          "kind": "card_image",
+          "rel": "上週大小事開獎/EP50-上週大小事開獎-03-review-2.png",
+          "sha256": "72f181df5e7ba950dfc08830c6ffc2973052d6648ce4498dda57ab599782935b",
+          "bytes": 191871
+        },
+        {
+          "kind": "card_image",
+          "rel": "上週大小事開獎/EP50-上週大小事開獎-04-review-3.png",
+          "sha256": "51c1e98007efacdd5ba363e98bfe2db102bf8d7256a4d2efd96dca1b2adf8590",
+          "bytes": 187996
+        },
+        {
+          "kind": "card_image",
+          "rel": "上週大小事開獎/EP50-上週大小事開獎-05-review-4-close.png",
+          "sha256": "a224438f431e51e7c4736008db2a93e5496c0d353476390b4af9479f1716f2ca",
+          "bytes": 205441
+        },
+        {
+          "kind": "card_html",
+          "rel": "上週大小事開獎/EP50-上週大小事開獎.html",
+          "sha256": "0ccc60d289a6f3329fbcef0e5a31e13f027bbf5e3ecf67088c6add3d3c4e2e20",
+          "bytes": 18605
+        }
+      ],
+      "review_evidence": {
+        "rel": "reviews/claude-codex-event-review-canonical-adaptation-r2-2026-08-31.md",
+        "sha256": "8288d615a00a43053b0f9d492f6f421fed4d3fd0d4f607130e24f9f3da447aa7",
+        "bytes": 1312
+      },
+      "transcript": {
+        "rel": "ep50-逐字稿.md",
+        "sha256": "4360923473269b91cac5faef5a6601a77641f93bf07dd1d1db439f9054f6ba93",
+        "bytes": 26955,
+        "anchors": [
+          {
+            "raw": "09:15-12:00",
+            "start_seconds": 555,
+            "end_seconds": 720
+          }
+        ]
+      },
+      "canonical_card_format": {
+        "rel": "card-format-system.md",
+        "sha256": "f1a91c537018c4aa8242c6b3295465fa2b7c4d6096e643ecb7a57e653c623a3c",
+        "bytes": 77386
+      },
+      "reviewers": [
+        "Codex",
+        "Claude"
+      ],
+      "revision": 2,
+      "supersedes_receipt_sha256": "72e5512b329766164782a6c828d1b2fc2aa1b995b2d1deba0ffb4e7d363cd0b6"
+    },
+    {
+      "scope": "每週台股大小事",
+      "accepted_at": "2026-08-31 22:51:47",
+      "claim_mode": "semantic_adaptation_not_verbatim",
+      "reason": "錄後更正固定系列封面主標並把 CARD-WEEKLY-H1-01 寫入 canonical；保留內頁三事件與原音",
+      "old_targets": [
+        {
+          "kind": "card_image",
+          "rel": "每週台股大小事/EP50-每週台股大小事-01-cover.png",
+          "sha256": "263fa644036ec15975ef766a270b32064d7bddebf1ddc3000c70f474d05d3249",
+          "bytes": 135802
+        },
+        {
+          "kind": "card_image",
+          "rel": "每週台股大小事/EP50-每週台股大小事-02-preview-1.png",
+          "sha256": "9191291400420cdfb3dd52d3f8794fe23deb3e4b31634b9fd0a5862babd60bce",
+          "bytes": 163431
+        },
+        {
+          "kind": "card_image",
+          "rel": "每週台股大小事/EP50-每週台股大小事-03-preview-2.png",
+          "sha256": "e8dc1fff2bbcc424649730ee745ffc6de44eb46c4d38b7383f0212bbd0195206",
+          "bytes": 207861
+        },
+        {
+          "kind": "card_image",
+          "rel": "每週台股大小事/EP50-每週台股大小事-04-preview-3.png",
+          "sha256": "88240b0253032ad238af7012f082de4cd5f83aae7889afde307fc31493cb916c",
+          "bytes": 174801
+        },
+        {
+          "kind": "card_html",
+          "rel": "每週台股大小事/EP50-每週台股大小事.html",
+          "sha256": "a7ac6714f33a1bdf7ba4e041b5864e0cb107da19e6154f72b65f0a6aa9239884",
+          "bytes": 16493
+        }
+      ],
+      "current_targets": [
+        {
+          "kind": "card_image",
+          "rel": "每週台股大小事/EP50-每週台股大小事-01-cover.png",
+          "sha256": "4400bf4e0e2eeb5b1d90a07c6cb06f39e41ac711c5fb38f8ae4610c8ed62d2f5",
+          "bytes": 138074
+        },
+        {
+          "kind": "card_image",
+          "rel": "每週台股大小事/EP50-每週台股大小事-02-preview-1.png",
+          "sha256": "9191291400420cdfb3dd52d3f8794fe23deb3e4b31634b9fd0a5862babd60bce",
+          "bytes": 163431
+        },
+        {
+          "kind": "card_image",
+          "rel": "每週台股大小事/EP50-每週台股大小事-03-preview-2.png",
+          "sha256": "e8dc1fff2bbcc424649730ee745ffc6de44eb46c4d38b7383f0212bbd0195206",
+          "bytes": 207861
+        },
+        {
+          "kind": "card_image",
+          "rel": "每週台股大小事/EP50-每週台股大小事-04-preview-3.png",
+          "sha256": "88240b0253032ad238af7012f082de4cd5f83aae7889afde307fc31493cb916c",
+          "bytes": 174801
+        },
+        {
+          "kind": "card_html",
+          "rel": "每週台股大小事/EP50-每週台股大小事.html",
+          "sha256": "a4ec9d8caf62936bf2a29938ca919e90b74cf27a889b2981c0a184d269664423",
+          "bytes": 16319
+        }
+      ],
+      "review_evidence": {
+        "rel": "reviews/claude-codex-weekly-fixed-title-adaptation-r2-2026-08-31.md",
+        "sha256": "aa6e672dea84c8d2d295ad84eff02efb43e40be32b1add5b6d041ea2cd350f82",
+        "bytes": 1372
+      },
+      "transcript": {
+        "rel": "ep50-逐字稿.md",
+        "sha256": "4360923473269b91cac5faef5a6601a77641f93bf07dd1d1db439f9054f6ba93",
+        "bytes": 26955,
+        "anchors": [
+          {
+            "raw": "18:43-20:38",
+            "start_seconds": 1123,
+            "end_seconds": 1238
+          }
+        ]
+      },
+      "canonical_card_format": {
+        "rel": "card-format-system.md",
+        "sha256": "f1a91c537018c4aa8242c6b3295465fa2b7c4d6096e643ecb7a57e653c623a3c",
+        "bytes": 77386
+      },
+      "reviewers": [
+        "Codex",
+        "Claude"
+      ],
+      "revision": 2,
+      "supersedes_receipt_sha256": "42b4d9728959622023a95a285897d39ea27d87198a2929f29050675f0367b450"
     }
   ],
   "post_record_adaptation_chain_schema": "recording-card-adaptation-chain/v1",
@@ -339,11 +547,11 @@
   "post_record_adaptation_chain_heads": [
     {
       "scope": "上週大小事開獎",
-      "head_receipt_sha256": "72e5512b329766164782a6c828d1b2fc2aa1b995b2d1deba0ffb4e7d363cd0b6"
+      "head_receipt_sha256": "88ab74928f873ddd156c5f6cf43a087f2897013bf371310dc19460c814eecaf6"
     },
     {
       "scope": "每週台股大小事",
-      "head_receipt_sha256": "42b4d9728959622023a95a285897d39ea27d87198a2929f29050675f0367b450"
+      "head_receipt_sha256": "7c88704292573f7b46b680a0ca034b28c46dfd671e19eb4a086a859d58ec547b"
     }
   ],
   "signed_off_by": null,

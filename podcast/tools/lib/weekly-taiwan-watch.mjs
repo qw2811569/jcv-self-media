@@ -21,7 +21,7 @@ export const SERIES_PROFILES = Object.freeze({
     seriesDirName: '每週台股大小事',
     htmlDataSeries: 'weekly-taiwan-watch',
     sectionLabel: '本週焦點',
-    coverHeadlineMode: 'episode_from_ep50',
+    coverHeadlineMode: 'series',
     reviewBoxLabel: '消息之後',
     previewBoxLabel: '重點看什麼',
   }),
@@ -541,23 +541,8 @@ function semanticEditorial(calendar, calendarRaw, editorial, { requireApproval }
     const copy = assertEditorialCopy(value, label)
     assertNotMachineFact(copy, label, calendar)
   }
-  const episodeNumber = Number(String(calendar.episode).replace(/^EP/iu, ''))
   if (profile.coverHeadlineMode === 'series' && editorial.cover.headline !== profile.seriesName) {
     throw new Error(`scope_id=${profile.scopeId} 的 cover.headline 必須固定為「${profile.seriesName}」`)
-  }
-  if (
-    profile.coverHeadlineMode === 'episode_from_ep50'
-    && episodeNumber < 50
-    && editorial.cover.headline !== profile.seriesName
-  ) {
-    throw new Error(`scope_id=${profile.scopeId} 的 EP49 以前 cover.headline 必須固定為「${profile.seriesName}」`)
-  }
-  if (
-    profile.coverHeadlineMode === 'episode_from_ep50'
-    && episodeNumber >= 50
-    && normalizeCopy(editorial.cover.headline) === normalizeCopy(profile.seriesName)
-  ) {
-    throw new Error(`scope_id=${profile.scopeId} 的 EP50 起 cover.headline 必須寫本期具體衝突，不能重複系列名「${profile.seriesName}」`)
   }
   if (profile.coverHeadlineMode === 'episode' && normalizeCopy(editorial.cover.headline) === normalizeCopy(profile.seriesName)) {
     throw new Error(`scope_id=${profile.scopeId} 的 cover.headline 必須寫本期具體衝突，不能重複系列名「${profile.seriesName}」`)

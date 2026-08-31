@@ -33,6 +33,11 @@ import {
   readBriefFile,
   validateAudienceBrief,
 } from './lib/audience-tone-contract.mjs'
+import {
+  artifactPaths,
+  cardRoleProjectionFromArtifacts,
+  normalizeArtifactRel,
+} from './lib/card-role-projection.mjs'
 
 const podcastDir = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..')
 const epArg = process.argv[2]
@@ -90,6 +95,83 @@ for (const [dirname, artifacts] of artifactsByDirectory) {
 }
 if (!Object.keys(scopes).length) { console.log(`${epArg} 沒有卡面 artifact — 製程收據不適用`); process.exit(0) }
 
+const ROLE_BASED_COVER_EXCEPTION_SINCE_EPISODE = 50
+const FIXED_SERIES_COVER_ROLE = 'weekly_taiwan_watch'
+let deliverableRoleCache = null
+
+function roleForScope(scopeName) {
+  // 固定主標規則適用所有集數；EP50 cutover 只代表 card-process receipt 從這集
+  // 才有 role-aware n_a。舊集 receipt 已封存，不追改其 status 表示法。
+  if (episode < ROLE_BASED_COVER_EXCEPTION_SINCE_EPISODE) return { role: null, errors: [] }
+
+  const sourceHtmlRels = (scopes[scopeName] ?? []).filter((rel) => CARD_HTML.test(rel))
+  const weeklyWatchHtmlRels = []
+  for (const rel of sourceHtmlRels) {
+    let html
+    try {
+      html = fs.readFileSync(path.join(epDir, rel), 'utf8')
+    } catch (error) {
+      return { role: null, errors: [`${rel} 無法讀取 weekly series marker：${error.message}`] }
+    }
+    const document = html.replace(/<!--[\s\S]*?-->/gu, '')
+    const htmlTag = document.match(/<html\b([^>]*)>/iu)?.[1] ?? ''
+    const isWeeklyWatch = /(?:^|\s)data-series\s*=\s*(["'])weekly-taiwan-watch\1(?:\s|$)/iu.test(htmlTag)
+    if (!isWeeklyWatch) continue
+    const coverTitle = document.match(/<h1\b[^>]*\bclass\s*=\s*(["'])[^"']*\bcover-title\b[^"']*\1[^>]*>([^<]*)<\/h1>/iu)?.[2]?.trim()
+    if (coverTitle !== '每週台股大小事') {
+      return { role: null, errors: [`${rel} 宣告 weekly-taiwan-watch，但 cover-title h1 不是逐字「每週台股大小事」`] }
+    }
+    weeklyWatchHtmlRels.push(rel)
+  }
+  if (!weeklyWatchHtmlRels.length) return { role: null, errors: [] }
+  if (sourceHtmlRels.length !== 1 || weeklyWatchHtmlRels.length !== 1) {
+    return {
+      role: null,
+      errors: [`scope=${JSON.stringify(scopeName)} 宣告 weekly-taiwan-watch 時必須恰有一份 source HTML，實際 ${sourceHtmlRels.length}`],
+    }
+  }
+
+  if (!deliverableRoleCache) {
+    try {
+      const manifest = JSON.parse(fs.readFileSync(path.join(epDir, 'deliverables.json'), 'utf8'))
+      deliverableRoleCache = { artifacts: manifest.artifacts ?? {}, error: null }
+    } catch (error) {
+      deliverableRoleCache = { artifacts: {}, error: `deliverables.json 無法建立 card scope→role mapping：${error.message}` }
+    }
+  }
+  if (deliverableRoleCache.error) return { role: null, errors: [deliverableRoleCache.error] }
+
+  const rawRolePaths = artifactPaths(deliverableRoleCache.artifacts[FIXED_SERIES_COVER_ROLE])
+  const invalidRolePaths = rawRolePaths.filter((rel) => !normalizeArtifactRel(rel))
+  if (invalidRolePaths.length) {
+    return {
+      role: null,
+      errors: [`deliverables.${FIXED_SERIES_COVER_ROLE} 含不合法 artifact path：${invalidRolePaths.map((rel) => JSON.stringify(rel)).join('、')}`],
+    }
+  }
+  const roleHtmlRels = rawRolePaths
+    .map(normalizeArtifactRel)
+    .filter((rel) => CARD_HTML.test(rel))
+  const normalizedWeeklyHtml = normalizeArtifactRel(weeklyWatchHtmlRels[0])
+  if (roleHtmlRels.length !== 1 || roleHtmlRels[0] !== normalizedWeeklyHtml) {
+    return {
+      role: null,
+      errors: [`deliverables.${FIXED_SERIES_COVER_ROLE} 必須只綁 current 一份 weekly source HTML；實際 ${roleHtmlRels.length} 份：${roleHtmlRels.join('、') || '無'}`],
+    }
+  }
+
+  const projection = cardRoleProjectionFromArtifacts(weeklyWatchHtmlRels, deliverableRoleCache.artifacts)
+  if (projection.errors.length) return { role: null, errors: projection.errors }
+  const role = projection.mapping[weeklyWatchHtmlRels[0]]
+  if (role !== FIXED_SERIES_COVER_ROLE) {
+    return {
+      role: null,
+      errors: [`${weeklyWatchHtmlRels[0]} 宣告 weekly-taiwan-watch，但 deliverables role=${role ?? '缺失'}，必須是 ${FIXED_SERIES_COVER_ROLE}`],
+    }
+  }
+  return { role, errors: [] }
+}
+
 const ITEMS = {
   'CARD-COPY-04': '工整對仗／自我指涉句：逐張讀過，發現什麼（沒有就寫 none）',
   'CARD-COPY-05': '禁解釋製作過程：有沒有「那兩檔在另一份卡」這類話（沒有就寫 none）',
@@ -108,7 +190,12 @@ const N_A_ALLOWED_ITEMS = new Set(['CARD-ILLO-02'])
 const ITEM_KEYS = new Set(['status', 'note', 'blocker_ref'])
 const LEGACY_ITEMS_ALLOWED_THROUGH_EPISODE = 47
 
-function validateReceiptItem(id, value) {
+function itemAllowsNA(id, role) {
+  return N_A_ALLOWED_ITEMS.has(id)
+    || (id === 'CARD-COVER-02' && role === FIXED_SERIES_COVER_ROLE)
+}
+
+function validateReceiptItem(id, value, role) {
   if (typeof value === 'string') {
     const note = value.trim()
     const errors = []
@@ -146,8 +233,11 @@ function validateReceiptItem(id, value) {
   const note = typeof value.note === 'string' ? value.note.trim() : ''
   const errors = [...shapeErrors]
   if (!note) errors.push(`${id} status=${status} 必須填 note`)
-  if (status === 'n_a' && !N_A_ALLOWED_ITEMS.has(id)) {
+  if (status === 'n_a' && !itemAllowsNA(id, role)) {
     errors.push(`${id} 不允許 status=n_a；此項每個 scope 都必須實審`)
+  }
+  if (id === 'CARD-COVER-02' && role === FIXED_SERIES_COVER_ROLE && status !== 'n_a') {
+    errors.push(`${id} role=${FIXED_SERIES_COVER_ROLE} 必須 status=n_a；固定系列 h1 依 CARD-WEEKLY-H1-01 驗，不得假填動態封面命題`)
   }
   if (Object.hasOwn(value, 'blocker_ref') &&
       (typeof value.blocker_ref !== 'string' || !value.blocker_ref.trim())) {
@@ -271,6 +361,11 @@ function currentAudienceSnapshot(scopeName) {
 
 if (process.argv.includes('--init')) {
   if (!scope || !scopes[scope]) { console.error(`--init 需要 --scope，可選：${Object.keys(scopes).join('、')}`); process.exit(2) }
+  const scopeRole = roleForScope(scope)
+  if (scopeRole.errors.length) {
+    for (const error of scopeRole.errors) console.error(`REFUSE: ${error}`)
+    process.exit(1)
+  }
   let audience = null
   try {
     audience = currentAudienceSnapshot(scope)
@@ -286,7 +381,11 @@ if (process.argv.includes('--init')) {
     reviewed_at: new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Taipei', dateStyle: 'short', timeStyle: 'medium' }).format(new Date()),
     reviewers: [],
     audited: [],
-    items: Object.fromEntries(Object.keys(ITEMS).map((k) => [k, { status: 'blocked', note: '' }])),
+    items: Object.fromEntries(Object.keys(ITEMS).map((k) => [k,
+      k === 'CARD-COVER-02' && scopeRole.role === FIXED_SERIES_COVER_ROLE
+        ? { status: 'n_a', note: '固定系列 h1 依 CARD-WEEKLY-H1-01 驗；本 scope 不另造動態封面命題。' }
+        : { status: 'blocked', note: '' },
+    ])),
     cards: scopes[scope].map((rel) => ({ rel, sha256: sha(path.join(epDir, rel)) })),
     ...(audience ? { audience } : {}),
   })
@@ -311,12 +410,14 @@ for (const [name, cards] of Object.entries(scopes)) {
   const rev = byScope.get(name)
   if (!rev) { console.error(`❌ ${name}：沒有製程收據`); fail += 1; continue }
 
+  const scopeRole = roleForScope(name)
+
   const drift = cards.filter((rel) => {
     const rec = (rev.cards ?? []).find((c) => c.rel === rel)
     return !rec || rec.sha256 !== sha(path.join(epDir, rel))
   })
   const itemResults = Object.fromEntries(
-    Object.keys(ITEMS).map((id) => [id, validateReceiptItem(id, rev.items?.[id])]),
+    Object.keys(ITEMS).map((id) => [id, validateReceiptItem(id, rev.items?.[id], scopeRole.role)]),
   )
   const legacyItems = Object.entries(itemResults)
     .filter(([, result]) => result.legacy)
@@ -336,6 +437,7 @@ for (const [name, cards] of Object.entries(scopes)) {
   ).filter(Boolean))
 
   const bad = []
+  bad.push(...scopeRole.errors)
   if (drift.length) bad.push(`${drift.length} 張卡在收據之後改過：${drift.join('、')}`)
   for (const result of Object.values(itemResults)) bad.push(...result.errors)
   if (legacyItems.length) {

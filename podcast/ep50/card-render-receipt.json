@@ -26,8 +26,8 @@
       "tools/collect-weekly-taiwan-watch-calendar.mjs:0da287df512f5442",
       "tools/build-weekly-taiwan-watch.mjs:a4f56224497f6890",
       "tools/render-weekly-taiwan-watch.mjs:add1003a2f026e70",
-      "tools/lib/weekly-taiwan-watch.mjs:4e86cfc1315e1c61",
-      "tools/lib/weekly-taiwan-watch-render.mjs:bc0065379f367fd3"
+      "tools/lib/weekly-taiwan-watch.mjs:c9e17ab046fa188d",
+      "tools/lib/weekly-taiwan-watch-render.mjs:015239cf9996a52d"
     ],
     "episode_local": [
       "上週大小事開獎/shot.mjs:fb8aa2ed82905cfd",
@@ -88,7 +88,7 @@
     ]
   },
   "episode": "EP50",
-  "recorded_at": "2026-08-31 20:00:02",
+  "recorded_at": "2026-08-31 22:24:50",
   "source_hashes": {
     "deliverables.json": "c587d78c0e4d35f955b72974463ec6db40d0f9c93a5859ef9ef2f4c752d141cc",
     "market-pack.json": "cd5692658740f7ece05d5052f0a02276038bd1f606ad22a6d8a9715899a4582b",
@@ -97,12 +97,12 @@
     "tdcc-large-holder-evidence.json": "b1224d87c0892c93da1420550d3eb71acb8c0d31235b05414ef558bb2745eb16",
     "上週大小事開獎/card-data.json": "c1d9bd9bbd80ae92a85eeb1704f4d228d054eb04168c97469d6c8c2571f05699",
     "下週族群風向/card-data.json": "5079bb423ff054ebb1dca5474465c9bc92339b009b37a8c4d3bb90c4866b8ae5",
-    "每週台股大小事/card-data.json": "c1cb1232a4dc4ba37cc5f6edc6586a335af01c374e9df7a8b23b654574c08e05"
+    "每週台股大小事/card-data.json": "20afac55b65c64b91439f117410e92545955dab41d851e04d31664ebbe078f74"
   },
   "template_hashes": {
     "上週大小事開獎/EP50-上週大小事開獎.html": "0ccc60d289a6f3329fbcef0e5a31e13f027bbf5e3ecf67088c6add3d3c4e2e20",
     "下週族群風向/EP50-下週族群風向.html": "bc235df2c9524087c7f5c36a58803968bd8bc644e514dfa6efef02789468c48f",
-    "每週台股大小事/EP50-每週台股大小事.html": "6b64ef2b1135857d177468d1f6f76623d62d7f4e93f7172c59d15b672ed98199"
+    "每週台股大小事/EP50-每週台股大小事.html": "a4ec9d8caf62936bf2a29938ca919e90b74cf27a889b2981c0a184d269664423"
   },
   "cards": [
     {
@@ -161,7 +161,7 @@
     },
     {
       "rel": "每週台股大小事/EP50-每週台股大小事-01-cover.png",
-      "hash": "e40ad2d0ffeb3f1540a303ca852889dcc00a23fb5b6edcc98422f2018ccc2aa7",
+      "hash": "e318f69d8d17251d25ff76874189444cc43ba959055f01facf47173bee791601",
       "size": "1080x1080",
       "method": "ffmpeg_rgba_pixels"
     },
@@ -303,6 +303,80 @@
         {
           "rel": "reviews/codex-renderer-rebaseline-subject-2026-08-31.md",
           "sha256": "142f154f468915c880aebf2578a321db67732302d161580ed63dcb484c73b311",
+          "reviewer": "Codex",
+          "family": "openai/codex"
+        }
+      ]
+    },
+    {
+      "action": "renderer_fingerprint_rebaseline",
+      "recorded_at": "2026-08-31 22:24:50",
+      "reason": "固定每週台股大小事封面主標並封住 shared weekly renderer selector 旁路",
+      "subject": {
+        "schema": "renderer-rebaseline-subject/v1",
+        "episode": "EP50",
+        "before": {
+          "shared": [
+            "tools/build-weekly-taiwan-watch.mjs:a4f56224497f6890",
+            "tools/collect-weekly-taiwan-watch-calendar.mjs:0da287df512f5442",
+            "tools/lib/card-render.mjs:absent",
+            "tools/lib/episode-artifacts.mjs:975e44cc478e88cd",
+            "tools/lib/stock-display-name.mjs:dae4e5bd8f856740",
+            "tools/lib/weekly-taiwan-watch-render.mjs:bc0065379f367fd3",
+            "tools/lib/weekly-taiwan-watch.mjs:4e86cfc1315e1c61",
+            "tools/render-card.mjs:absent",
+            "tools/render-weekly-taiwan-watch.mjs:add1003a2f026e70"
+          ],
+          "episode_local": [
+            "上週大小事開獎/shot.mjs:fb8aa2ed82905cfd",
+            "下週族群風向/shot.mjs:34274f9df68908c3",
+            "每週台股大小事/shot.mjs:9529af1daa36cac7"
+          ]
+        },
+        "after": {
+          "shared": [
+            "tools/build-weekly-taiwan-watch.mjs:a4f56224497f6890",
+            "tools/collect-weekly-taiwan-watch-calendar.mjs:0da287df512f5442",
+            "tools/lib/card-render.mjs:absent",
+            "tools/lib/episode-artifacts.mjs:975e44cc478e88cd",
+            "tools/lib/stock-display-name.mjs:dae4e5bd8f856740",
+            "tools/lib/weekly-taiwan-watch-render.mjs:015239cf9996a52d",
+            "tools/lib/weekly-taiwan-watch.mjs:c9e17ab046fa188d",
+            "tools/render-card.mjs:absent",
+            "tools/render-weekly-taiwan-watch.mjs:add1003a2f026e70"
+          ],
+          "episode_local": [
+            "上週大小事開獎/shot.mjs:fb8aa2ed82905cfd",
+            "下週族群風向/shot.mjs:34274f9df68908c3",
+            "每週台股大小事/shot.mjs:9529af1daa36cac7"
+          ]
+        },
+        "affected_roles": [
+          "weekly_event_review",
+          "weekly_taiwan_watch"
+        ],
+        "current_state": {
+          "source_hashes_sha256": "966aac1724fe7c2fc8dfb4e9cb1af97d633ae0231f0285386bf008e5d908a925",
+          "template_hashes_sha256": "26687449c21ba823bab33c21f5eac3c692a2592ef9b885b7fc5e0e0324964adf",
+          "cards_sha256": "c994236fb09b8e34ec1c7c04cb73d2dda983408ce2a47ae4458b1aceb93b0871",
+          "card_roles_sha256": "66b86be109075f3186d903dd807a02225723a7922c933d56cfdab4955b85a11c"
+        },
+        "gate_receipts": {
+          "visual_signoff_sha256": "1d420672746fb261462acb30ba4fd3856a495a0a02e6d6e680a599208f44e6cb",
+          "card_process_receipt_sha256": "7119024202f4a98d81b16357f6baba850895af242f8b3107f8b84d586cd041e5"
+        }
+      },
+      "subject_sha256": "6b67d0c00f39926361f1063b89f7e2bf180ba5d1083b7c4ca2640747a8eefd48",
+      "review_evidence": [
+        {
+          "rel": "reviews/claude-renderer-rebaseline-weekly-r2-2026-08-31.md",
+          "sha256": "07f932f9932facefbd99ec7c121c47015c2575892d5a6de98faa509c5bff576b",
+          "reviewer": "Claude",
+          "family": "anthropic/claude"
+        },
+        {
+          "rel": "reviews/codex-renderer-rebaseline-weekly-r2-2026-08-31.md",
+          "sha256": "b2de6241f42dce66357c88c3549f5fa5d4fd5b4cead379bf825e068aaf87cef3",
           "reviewer": "Codex",
           "family": "openai/codex"
         }

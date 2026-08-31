@@ -83,6 +83,23 @@ function mutateJson(file, fn) {
   writeFileSync(file, `${JSON.stringify(value, null, 2)}\n`)
 }
 
+function rebindFixtureEpisode(root, episode, headline) {
+  const seriesDir = path.join(root, 'ep46', '每週台股大小事')
+  const feedPath = path.join(seriesDir, 'calendar-feed.json')
+  mutateJson(feedPath, (feed) => { feed.episode = episode })
+  const feedRaw = readFileSync(feedPath, 'utf8')
+  const feed = JSON.parse(feedRaw)
+  const calendarPath = path.join(seriesDir, 'calendar.json')
+  writeFileSync(calendarPath, serializeJson(generateWeeklyTaiwanWatchCalendar(feed, feedRaw)))
+  const calendarRaw = readFileSync(calendarPath, 'utf8')
+  mutateJson(path.join(seriesDir, 'editorial.json'), (editorial) => {
+    editorial.episode = episode
+    editorial.calendar_sha256 = hashText(calendarRaw)
+    editorial.cover.headline = headline
+  })
+  return seriesDir
+}
+
 test('EP46 fri 合法一封面、四事件與四判讀 PASS', () => {
   const result = run(caseRoot('valid'))
   assert.deepEqual(result.errors, [], result.errors.join('\n'))
@@ -92,32 +109,26 @@ test('EP46 fri 合法一封面、四事件與四判讀 PASS', () => {
   assert.match(result.lines[4], /2026-08-20\(Thu\).*精確時間未定/)
 })
 
-test('EP50 起前瞻封面必須寫本期衝突，不得只印系列名', () => {
-  const root = caseRoot('episode-specific-cover')
-  const seriesDir = path.join(root, 'ep46', '每週台股大小事')
-  const feedPath = path.join(seriesDir, 'calendar-feed.json')
-  mutateJson(feedPath, (feed) => { feed.episode = 'EP50' })
-  const feedRaw = readFileSync(feedPath, 'utf8')
-  const feed = JSON.parse(feedRaw)
-  const calendarPath = path.join(seriesDir, 'calendar.json')
-  writeFileSync(calendarPath, serializeJson(generateWeeklyTaiwanWatchCalendar(feed, feedRaw)))
-  const calendarRaw = readFileSync(calendarPath, 'utf8')
-  const editorialPath = path.join(seriesDir, 'editorial.json')
-  mutateJson(editorialPath, (editorial) => {
-    editorial.episode = 'EP50'
-    editorial.calendar_sha256 = hashText(calendarRaw)
-    editorial.cover.headline = '每週台股大小事'
+for (const episode of ['EP50', 'EP999']) {
+  test(`${episode} 每週台股大小事整合流程保留固定 h1`, () => {
+    const root = caseRoot(`fixed-cover-${episode.toLowerCase()}`)
+    const seriesDir = rebindFixtureEpisode(root, episode, '每週台股大小事')
+    const data = buildWeeklyTaiwanWatch(loadWeeklyTaiwanWatch(seriesDir), { requireApproval: true })
+    const html = renderWeeklyTaiwanWatchHtml(data, { reviewStatus: 'approved' })
+    assert.match(html, /<section class="card cover-card" data-role="cover">/u)
+    assert.match(html, /<h1 class="cover-title">每週台股大小事<\/h1>/u)
+    assert.doesNotMatch(html, /<section class="[^"]*\bdynamic-headline\b[^"]*" data-role="cover">/u)
   })
-  assert.throws(
-    () => buildWeeklyTaiwanWatch(loadWeeklyTaiwanWatch(seriesDir), { requireApproval: true }),
-    /本期具體衝突/u,
-  )
-  mutateJson(editorialPath, (editorial) => {
-    editorial.cover.headline = '先拆尾盤量，再驗 AI 傳導'
+
+  test(`${episode} 每週台股大小事整合流程拒絕動態主標`, () => {
+    const root = caseRoot(`dynamic-cover-${episode.toLowerCase()}`)
+    const seriesDir = rebindFixtureEpisode(root, episode, '先拆尾盤量，再驗 AI 傳導')
+    assert.throws(
+      () => buildWeeklyTaiwanWatch(loadWeeklyTaiwanWatch(seriesDir), { requireApproval: true }),
+      /cover\.headline 必須固定為「每週台股大小事」/u,
+    )
   })
-  const data = buildWeeklyTaiwanWatch(loadWeeklyTaiwanWatch(seriesDir), { requireApproval: true })
-  assert.match(renderWeeklyTaiwanWatchHtml(data, { reviewStatus: 'approved' }), /cover-card dynamic-headline/u)
-})
+}
 
 test('常見 CJK 財經詞在標題與正文都用 nowrap 保護，避免修稿後拆字', () => {
   const root = caseRoot('cjk-nowrap')

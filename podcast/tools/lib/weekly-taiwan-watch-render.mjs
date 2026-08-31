@@ -168,7 +168,6 @@ function renderCover(data, windowLabel) {
   const total = data.cards.length + 1
   const profile = seriesProfileFromName(data.series)
   const dynamicHeadline = profile.coverHeadlineMode === 'episode'
-    || (profile.coverHeadlineMode === 'episode_from_ep50' && episodeNumber(data.episode) >= 50)
   const headlineClass = dynamicHeadline ? ' dynamic-headline' : ''
   return `<section class="card cover-card${headlineClass}" data-role="cover">
   <header class="top">
@@ -246,6 +245,9 @@ function renderEventCard(card, position, data, windowLabel) {
 
 export function renderWeeklyTaiwanWatchHtml(data, { reviewStatus = 'pending' } = {}) {
   const profile = seriesProfileFromName(data.series)
+  const dynamicCoverHeadingStyle = profile.coverHeadlineMode === 'episode'
+    ? `\n    .cover-card.dynamic-headline h1{font-size:100px;line-height:1.08;letter-spacing:4px;text-wrap:wrap;word-break:keep-all;overflow-wrap:normal}`
+    : ''
   const windowLabel = data.cover.date_range
   const cards = [
     renderCover(data, windowLabel),
@@ -321,8 +323,7 @@ export function renderWeeklyTaiwanWatchHtml(data, { reviewStatus = 'pending' } =
     .cover-kicker{position:relative;z-index:2;margin-top:16px;font-family:'Noto Serif TC','Songti TC',serif;font-size:27px;line-height:1.3;font-weight:900;letter-spacing:1px;color:var(--orange)}
     .cover-scope{position:relative;z-index:2;margin-top:8px;font-family:'Noto Serif TC','Songti TC',serif;font-size:34px;line-height:1.2;font-weight:900;color:var(--ink)}
     .cover-range{position:relative;z-index:2;margin-top:4px;font-family:'Gloock',serif;font-size:24px;color:var(--gloss)}
-    .cover-card h1{position:relative;z-index:2;flex:1 1 auto;display:flex;align-items:center;margin-top:13px;font-family:'Noto Serif TC','Songti TC',serif;font-size:168px;line-height:1.02;letter-spacing:8px;font-weight:900;max-width:940px}
-    .cover-card.dynamic-headline h1{font-size:100px;line-height:1.08;letter-spacing:4px;text-wrap:wrap;word-break:keep-all;overflow-wrap:normal}
+    .cover-card h1{position:relative;z-index:2;flex:1 1 auto;display:flex;align-items:center;margin-top:13px;font-family:'Noto Serif TC','Songti TC',serif;font-size:168px;line-height:1.02;letter-spacing:8px;font-weight:900;max-width:940px}${dynamicCoverHeadingStyle}
     .cover-question{position:relative;z-index:2;margin-top:26px;border-left:10px solid var(--orange);padding:18px 24px 20px;background:var(--line)}
     .cover-question p{margin-top:6px;font-family:'Noto Serif TC','Songti TC',serif;font-size:31px;line-height:1.34;font-weight:900}
     .cover-events{position:relative;z-index:2;margin-top:11px;margin-bottom:4px;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:7px 13px;min-height:240px;flex:none}

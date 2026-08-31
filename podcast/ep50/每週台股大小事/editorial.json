@@ -11,7 +11,7 @@
   "authored_from": "ep50/event-forward-register.json；ep50/research.md §7；ep50/draft.md 錄後凍結；audience-brief.json scope=每週台股大小事",
   "cover": {
     "kicker": "MSCI、Broadcom、美國就業",
-    "headline": "先拆尾盤量，再驗 AI 傳導",
+    "headline": "每週台股大小事",
     "question": "先隔離 MSCI 尾盤量，再用 Broadcom 與就業數據驗高階載板能不能繼續贏。",
     "scope": "三個事件，一條台股驗證線",
     "box_label": "本週盯什麼",
@@ -77,9 +77,9 @@
   "review": {
     "status": "approved",
     "reviewers": [
-      "Claude CLI Sonnet（current release 文案／1080＋240px）",
-      "Codex（事件驗收線／來源對齊／current visual）"
+      "Claude CLI（R8 fixed-title current 1080／240px）",
+      "Codex（R8 fixed-title contract／visual lock／current 1080／240px）"
     ],
-    "approved_at": "2026-08-31T18:44:31+08:00"
+    "approved_at": "2026-08-31T22:04:12+08:00"
   }
 }

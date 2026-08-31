@@ -11,6 +11,7 @@ import { pathToFileURL } from 'node:url'
 
 const sourceTool = path.join(import.meta.dirname, 'check-card-source-alignment.mjs')
 const sourceHelper = path.join(import.meta.dirname, 'lib/card-output-applicability.mjs')
+const sourceRoleHelper = path.join(import.meta.dirname, 'lib/card-role-projection.mjs')
 const sha = (value) => createHash('sha256').update(value).digest('hex')
 
 function makeFixture(t, { badAsset = false, episode = 'ep44' } = {}) {
@@ -24,6 +25,7 @@ function makeFixture(t, { badAsset = false, episode = 'ep44' } = {}) {
   fs.mkdirSync(cardDir, { recursive: true })
   fs.copyFileSync(sourceTool, path.join(toolsDir, 'check-card-source-alignment.mjs'))
   fs.copyFileSync(sourceHelper, path.join(libDir, 'card-output-applicability.mjs'))
+  fs.copyFileSync(sourceRoleHelper, path.join(libDir, 'card-role-projection.mjs'))
 
   const html = Buffer.from('<!doctype html><html><body>published fixture</body></html>\n')
   const png = Buffer.from(

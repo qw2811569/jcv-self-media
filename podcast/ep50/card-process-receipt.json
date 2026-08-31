@@ -3,10 +3,10 @@
   "reviews": [
     {
       "scope": "上週大小事開獎",
-      "reviewed_at": "2026-08-31 18:42:00",
+      "reviewed_at": "2026-08-31 22:52:00",
       "reviewers": [
-        "Codex（current release 五張 1080／240px、事件分類與來源復核）",
-        "Claude CLI（R4 pending fail-closed／final adaptation current visual）"
+        "Codex（current release 五張與 R2 canonical scope delta）",
+        "Claude CLI（current 六 targets 與 R2 canonical delta）"
       ],
       "audited": [
         "audience-and-tone.md",
@@ -24,7 +24,8 @@
         "ep50/上週大小事開獎/EP50-上週大小事開獎-05-review-4-close.png",
         "ep48/上週大小事開獎/EP48-上週大小事開獎.html",
         "ep50/reviews/claude-event-pending-review-r4-2026-08-31.md",
-        "ep50/reviews/claude-codex-card-adaptation-final-2026-08-31.md"
+        "ep50/reviews/claude-codex-card-adaptation-final-2026-08-31.md",
+        "ep50/reviews/claude-codex-event-review-canonical-adaptation-r2-2026-08-31.md"
       ],
       "items": {
         "CARD-COPY-04": {
@@ -45,7 +46,7 @@
         },
         "CARD-PROC-02": {
           "status": "pass",
-          "note": "Codex 逐張檢查 current 1080／240px、來源與用詞；Claude R4 複算兩個反向 fail-closed，final adaptation review 再確認 release rebuild 後三件已發生、Jackson Hole 一件待驗收，五張無裁字跑版。核准只涵蓋錄音 cutoff 的事件 snapshot，不代簽整集 audience/tone。"
+          "note": "Codex 與 Claude 保留 R4 current visual 結論，另逐檔確認六 targets 未變；R2 canonical delta 只新增 weekly_taiwan_watch 固定 h1，明文不外溢到本 scope。核准只涵蓋錄音 cutoff 的事件 snapshot，不代簽整集 audience/tone。"
         },
         "CARD-COVER-02": {
           "status": "pass",
@@ -63,7 +64,7 @@
         }
       ],
       "audience": {
-        "brief_sha256": "5ea9967365595c43710dd7c805c0d33cd39f23e3a89905549c19e5161bb9ef18",
+        "brief_sha256": "14cae02cb4e0ba031fd4a4e0047d179253fcaf6f968e8eb63d0432bc4d4b712d",
         "audience_version": "1.6",
         "primary_entry_state": "newcomer",
         "scope": "上週大小事開獎",
@@ -83,17 +84,17 @@
           },
           {
             "rel": "card-format-system.md",
-            "sha256": "95db3c11883bcf810572cc4716bdf5c9f6cb243d913a5b6dc9165071def99bf4"
+            "sha256": "f1a91c537018c4aa8242c6b3295465fa2b7c4d6096e643ecb7a57e653c623a3c"
           }
         ]
       }
     },
     {
       "scope": "下週族群風向",
-      "reviewed_at": "2026-08-31 18:15:00",
+      "reviewed_at": "2026-08-31 22:52:00",
       "reviewers": [
-        "Codex（current 四張 1080／240px、footer／caption 與來源對齊）",
-        "Claude CLI（R3 final footer／caption current visual；R14 provenance gates）"
+        "Codex（current 四張、footer／caption 與 R2 canonical scope delta）",
+        "Claude CLI（R3／R14 current visual 與 R2 canonical delta）"
       ],
       "audited": [
         "audience-and-tone.md",
@@ -144,7 +145,8 @@
         "tools/freeze-published-calls.test.mjs",
         "ep48/下週族群風向/EP48-下週族群風向.html",
         "ep50/下週族群風向/caption.md",
-        "ep50/reviews/claude-quadrants-footer-caption-r3-2026-08-31.md"
+        "ep50/reviews/claude-quadrants-footer-caption-r3-2026-08-31.md",
+        "ep50/reviews/claude-codex-weekly-fixed-title-adaptation-r2-2026-08-31.md"
       ],
       "items": {
         "CARD-COPY-04": {
@@ -165,7 +167,7 @@
         },
         "CARD-PROC-02": {
           "status": "pass",
-          "note": "Codex 與 Claude 共同複核 current bytes 與 future gates。R14 確認 provenance gates 誤報與漏報兩側都有牙；R3 再看 current 封面與 contact sheet，確認 footer「四象限看位置，不是買進排序」不再暗示籌碼是提名依據，caption 七檔、日期與 ABF 拆帳 exact。"
+          "note": "Codex 與 Claude 保留 R3／R14 current visual 與 provenance 結論；另確認 R2 canonical delta 只新增 weekly_taiwan_watch 固定 h1，沒有改動 friday_carousel 規則或 current bytes。"
         },
         "CARD-COVER-02": {
           "status": "pass",
@@ -183,7 +185,7 @@
         }
       ],
       "audience": {
-        "brief_sha256": "5ea9967365595c43710dd7c805c0d33cd39f23e3a89905549c19e5161bb9ef18",
+        "brief_sha256": "14cae02cb4e0ba031fd4a4e0047d179253fcaf6f968e8eb63d0432bc4d4b712d",
         "audience_version": "1.6",
         "primary_entry_state": "newcomer",
         "scope": "下週族群風向",
@@ -203,17 +205,17 @@
           },
           {
             "rel": "card-format-system.md",
-            "sha256": "95db3c11883bcf810572cc4716bdf5c9f6cb243d913a5b6dc9165071def99bf4"
+            "sha256": "f1a91c537018c4aa8242c6b3295465fa2b7c4d6096e643ecb7a57e653c623a3c"
           }
         ]
       }
     },
     {
       "scope": "每週台股大小事",
-      "reviewed_at": "2026-08-31 18:48:00",
+      "reviewed_at": "2026-08-31 22:52:00",
       "reviewers": [
-        "Codex（current release 四張 1080／240px、來源與時間邊界復核）",
-        "Claude CLI（R7 current release 文案／像素實看）"
+        "Codex（R8 fixed-title current 四張、canonical 與 role mutation）",
+        "Claude CLI（current 五 targets、逐字稿與 R2 canonical delta）"
       ],
       "audited": [
         "audience-and-tone.md",
@@ -222,52 +224,63 @@
         "ep50/audience-brief.json",
         "ep50/card-qa.config.json",
         "ep50/每週台股大小事/editorial.json",
+        "ep50/每週台股大小事/card-data.json",
         "ep50/每週台股大小事/EP50-每週台股大小事.html",
         "ep50/每週台股大小事/EP50-每週台股大小事-01-cover.png",
         "ep50/每週台股大小事/EP50-每週台股大小事-02-preview-1.png",
         "ep50/每週台股大小事/EP50-每週台股大小事-03-preview-2.png",
         "ep50/每週台股大小事/EP50-每週台股大小事-04-preview-3.png",
+        "ep46/每週台股大小事/EP46-每週台股大小事.html",
         "ep48/每週台股大小事/EP48-每週台股大小事.html",
-        "ep50/reviews/claude-weekly-watch-release-r7-2026-08-31.md"
+        "ep50/reviews/codex-weekly-fixed-title-r8-2026-08-31.md",
+        "ep50/reviews/claude-weekly-fixed-title-r8-2026-08-31.md",
+        "tools/lib/weekly-taiwan-watch.mjs",
+        "tools/lib/weekly-taiwan-watch-render.mjs",
+        "tools/lib/weekly-taiwan-watch-visual-lock.mjs",
+        "tools/lib/weekly-taiwan-watch.test.mjs",
+        "tools/lib/weekly-taiwan-watch-visual-lock.test.mjs",
+        "tools/check-weekly-taiwan-watch.test.mjs",
+        "tools/check-card-process-audience.test.mjs",
+        "ep50/reviews/claude-codex-weekly-fixed-title-adaptation-r2-2026-08-31.md"
       ],
       "items": {
         "CARD-COPY-04": {
           "status": "pass",
-          "note": "none。四張 current PNG 已逐張看過；封面先給尾盤量與 AI 傳導的衝突，三張事件卡分別交付 MSCI、Broadcom 與美國就業的判斷期限。沒有第一人稱、自我指涉或重複 Broadcom 同一結論。"
+          "note": "none。四張 current PNG 已逐張以 1080px 與 240px 實看；固定主標只負責系列辨識，本期 payoff 留在 kicker、scope 與 question。三張內頁分別交付 MSCI、Broadcom、就業事件的判斷期限，沒有第一人稱、工整口號或重複同一結論。"
         },
         "CARD-COPY-05": {
           "status": "pass",
-          "note": "none。卡面沒有 renderer、receipt、agent、round、QA、分工、資料管線或另一份卡等製作過程文字。"
+          "note": "none。公開卡面沒有 renderer、receipt、agent、round、QA、分工、查詢過程或『不知道／查不到』等製作與自保話術。"
         },
         "CARD-ILLO-02": {
           "status": "n_a",
-          "note": "n/a。全系列為 deterministic HTML/CSS 加瀏覽器截圖，AI 生圖 0 輪。"
+          "note": "n/a。全系列為 deterministic HTML/CSS 加 Playwright 截圖，AI 生圖 0 輪。"
         },
         "CARD-PROC-01": {
           "status": "pass",
-          "note": "動手前與修正時實讀 audience-and-tone.md、voice-profile-奎叔.md、card-format-system.md、ep50/audience-brief.json、current editorial／HTML／四張 PNG、EP48 同系列 HTML；另以 current 240px contact sheet 檢查封面與核心 payoff。"
+          "note": "動手前先比對 EP46、EP48 同系列 HTML 與 EP50 pre-fix current，查出第一個錯誤 commit ecec25c；再實讀 audience-and-tone、voice profile、card format、audience brief、current editorial/card-data/HTML/四張 PNG、weekly profile/renderer/visual lock 與三支回歸測試。"
         },
         "CARD-PROC-02": {
           "status": "pass",
-          "note": "Codex 逐張檢查 current 1080／240px、來源與用詞；Claude R7 實看 approved release 四張，確認 MSCI、Broadcom、美國就業日期與時間邊界，Broadcom 頁白話定義 ABF 並完整具名六檔；四張 PNG 與前輪受審 bytes exact 不變。"
+          "note": "Codex 與 Claude 實看 current 四張並核對五 targets、逐字稿與 R2 canonical delta；另補 deliverables role-based CARD-COVER-02 豁免、EP50／EP999、cross-scope 與 selector mutation，避免靠資料夾名或假填動態封面命題繞過。"
         },
         "CARD-COVER-02": {
-          "status": "pass",
-          "note": "主標：先拆尾盤量，再驗 AI 傳導\n具體錨點：MSCI、Broadcom、美國就業與 2026-08-31(Mon) 至 2026-09-04(Fri)\n觀眾問題：剔除被動尾盤量後，高階載板能否贏過伺服器組裝與大盤\n淘汰平淡候選：每週台股大小事，因只有系列名、沒有本期衝突而退稿"
+          "status": "n_a",
+          "note": "固定系列 h1 依 CARD-WEEKLY-H1-01 驗；本 scope 不另造動態封面命題。"
         },
         "CARD-AUD-01": {
           "status": "pass",
-          "note": "primary entry state=newcomer。封面先交付三個事件的一條驗證線；MSCI 卡說明被動量隔日才驗，Broadcom 卡先用白話定義 ABF，再完整列南電、欣興、景碩與英業達、廣達、緯創，就業卡交付長債與高估值電子股的撤回條件。三張都有何時驗證與何時推翻。"
+          "note": "primary entry state=newcomer。封面用固定系列名建立辨識，再以 kicker 與 question 交付三個事件的一條驗證線；MSCI 卡說明被動量隔日才驗，Broadcom 卡白話定義 ABF 並列南電、欣興、景碩與英業達、廣達、緯創，就業卡交付長債與高估值電子股的下一個檢查點。"
         }
       },
       "cards": [
         {
           "rel": "每週台股大小事/EP50-每週台股大小事.html",
-          "sha256": "6b64ef2b1135857d177468d1f6f76623d62d7f4e93f7172c59d15b672ed98199"
+          "sha256": "a4ec9d8caf62936bf2a29938ca919e90b74cf27a889b2981c0a184d269664423"
         }
       ],
       "audience": {
-        "brief_sha256": "5ea9967365595c43710dd7c805c0d33cd39f23e3a89905549c19e5161bb9ef18",
+        "brief_sha256": "14cae02cb4e0ba031fd4a4e0047d179253fcaf6f968e8eb63d0432bc4d4b712d",
         "audience_version": "1.6",
         "primary_entry_state": "newcomer",
         "scope": "每週台股大小事",
@@ -287,7 +300,7 @@
           },
           {
             "rel": "card-format-system.md",
-            "sha256": "95db3c11883bcf810572cc4716bdf5c9f6cb243d913a5b6dc9165071def99bf4"
+            "sha256": "f1a91c537018c4aa8242c6b3295465fa2b7c4d6096e643ecb7a57e653c623a3c"
           }
         ]
       }

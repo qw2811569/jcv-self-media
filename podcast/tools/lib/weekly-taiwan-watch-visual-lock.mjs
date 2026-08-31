@@ -72,6 +72,15 @@ const LOCKED_RULES = {
   },
 }
 
+const EVENT_REVIEW_COVER_OVERRIDE = Object.freeze({
+  'font-size': '100px',
+  'line-height': '1.08',
+  'letter-spacing': '4px',
+  'text-wrap': 'wrap',
+  'word-break': 'keep-all',
+  'overflow-wrap': 'normal',
+})
+
 function declarations(body) {
   return Object.fromEntries(body
     .split(';')
@@ -93,14 +102,39 @@ function cssRules(style) {
   return rules
 }
 
+function selectorList(selector) {
+  return selector.split(',').map((entry) => entry.trim()).filter(Boolean)
+}
+
+function targetsCoverHeading(selector) {
+  const targetsHeading = /\bh1\b/u.test(selector) || /\.cover-title(?![-_a-zA-Z0-9])/u.test(selector)
+  if (!targetsHeading) return false
+  if (/\[data-role\s*=\s*(?:"cover"|'cover'|cover)\s*\]/u.test(selector)) return true
+  let coverIndex = selector.indexOf('.cover-card')
+  while (coverIndex !== -1) {
+    const before = selector[coverIndex - 1]
+    const after = selector[coverIndex + '.cover-card'.length]
+    const validBefore = coverIndex === 0 || /[\s>+~]/u.test(before)
+    const validAfter = after === undefined || /[\s>+~.#:[\]]/u.test(after)
+    const target = selector.slice(coverIndex + '.cover-card'.length)
+    const targetsHeadingElement = /\bh1\b/u.test(target)
+    const targetsHeadingClass = /\.cover-title(?![-_a-zA-Z0-9])/u.test(target)
+    if (validBefore && validAfter && (targetsHeadingElement || targetsHeadingClass)) return true
+    coverIndex = selector.indexOf('.cover-card', coverIndex + 1)
+  }
+  return false
+}
+
 export function weeklyTaiwanWatchVisualLockErrors(html) {
   const errors = []
-  const styleMatch = String(html).match(/<style>([\s\S]*?)<\/style>/u)
+  const document = String(html)
+  const styleMatch = document.match(/<style>([\s\S]*?)<\/style>/u)
   if (!styleMatch) return ['缺少唯一 inline style，無法驗 visual LOCK']
   const style = styleMatch[1]
   const rules = cssRules(style)
+  const series = document.match(/<html\b[^>]*\bdata-series="([^"]+)"/u)?.[1]
 
-  const sections = [...String(html).matchAll(/<section class="([^"]*\bcard\b[^"]*)" data-role="([^"]+)"/gu)]
+  const sections = [...document.matchAll(/<section class="([^"]*\bcard\b[^"]*)" data-role="([^"]+)"/gu)]
     .map((match) => ({ classes: match[1].split(/\s+/u), role: match[2] }))
   if (sections.length < 4 || sections.length > 9) {
     errors.push(`visual LOCK 卡數必須介於 4 至 9，現在 ${sections.length}`)
@@ -157,6 +191,42 @@ export function weeklyTaiwanWatchVisualLockErrors(html) {
       const actual = exact[0].declarations[property]
       if (actual !== expected) {
         errors.push(`visual LOCK ${selector} ${property} 必須 ${expected}，目前 ${actual ?? '缺少'}`)
+      }
+    }
+  }
+
+  const coverSelector = '.cover-card h1'
+  const eventReviewOverrideSelector = '.cover-card.dynamic-headline h1'
+  const eventReviewOverrides = rules.filter((rule) => rule.selector === eventReviewOverrideSelector)
+  if (series === 'weekly-event-review') {
+    if (eventReviewOverrides.length !== 1) {
+      errors.push(`visual LOCK ${eventReviewOverrideSelector} 必須恰好宣告一次`)
+    } else {
+      const actualKeys = Object.keys(eventReviewOverrides[0].declarations).sort()
+      const expectedKeys = Object.keys(EVENT_REVIEW_COVER_OVERRIDE).sort()
+      if (actualKeys.join('|') !== expectedKeys.join('|')) {
+        errors.push(`visual LOCK ${eventReviewOverrideSelector} declarations 必須 exact equality`)
+      }
+      for (const [property, expected] of Object.entries(EVENT_REVIEW_COVER_OVERRIDE)) {
+        const actual = eventReviewOverrides[0].declarations[property]
+        if (actual !== expected) {
+          errors.push(`visual LOCK ${eventReviewOverrideSelector} ${property} 必須 ${expected}，目前 ${actual ?? '缺少'}`)
+        }
+      }
+    }
+  } else if (eventReviewOverrides.length) {
+    errors.push(`visual LOCK ${series ?? 'unknown series'} 不得帶 ${eventReviewOverrideSelector}`)
+  }
+
+  const lockedProperties = Object.keys(LOCKED_RULES[coverSelector])
+  for (const rule of rules) {
+    for (const selector of selectorList(rule.selector)) {
+      const sanctionedEventReviewOverride = series === 'weekly-event-review' && selector === eventReviewOverrideSelector
+      if (!targetsCoverHeading(selector) || selector === coverSelector || sanctionedEventReviewOverride) continue
+      for (const property of lockedProperties) {
+        if (Object.hasOwn(rule.declarations, property)) {
+          errors.push(`visual LOCK selector ${selector} 不得覆寫 ${coverSelector} ${property}`)
+        }
       }
     }
   }

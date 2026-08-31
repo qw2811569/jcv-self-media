@@ -28,6 +28,10 @@ import { execFileSync } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
 
 import { inspectCardOutputApplicability } from './lib/card-output-applicability.mjs'
+import {
+  artifactPaths,
+  cardRoleProjectionFromArtifacts,
+} from './lib/card-role-projection.mjs'
 
 const podcastDir = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..')
 const epArg = process.argv[2]
@@ -177,11 +181,6 @@ const collectTemplates = () => {
 }
 
 // render fingerprint：同一份資料換 renderer／字型會出不同圖，那不是 drift 是版本
-const artifactPaths = (value) => {
-  if (typeof value === 'string') return [value]
-  if (value && typeof value === 'object') return Object.values(value).flatMap(artifactPaths)
-  return []
-}
 const rolesForCards = (cardRels) => {
   try {
     const manifest = JSON.parse(fs.readFileSync(path.join(epDir, 'deliverables.json'), 'utf8'))
@@ -193,28 +192,13 @@ const rolesForCards = (cardRels) => {
 }
 
 const cardRoleProjection = (cardRels) => {
-  const wanted = new Set(cardRels)
-  const assignments = new Map(cardRels.map((rel) => [rel, new Set()]))
-  const errors = []
   let manifest
   try {
     manifest = JSON.parse(fs.readFileSync(path.join(epDir, 'deliverables.json'), 'utf8'))
   } catch (error) {
     return { mapping: {}, errors: [`deliverables.json 無法建立 card→role mapping：${error.message}`] }
   }
-  for (const [role, value] of Object.entries(manifest.artifacts ?? {})) {
-    for (const rel of artifactPaths(value)) {
-      if (wanted.has(rel)) assignments.get(rel).add(role)
-    }
-  }
-  const mapping = {}
-  for (const rel of [...assignments.keys()].sort()) {
-    const roles = [...assignments.get(rel)].sort()
-    if (roles.length !== 1) {
-      errors.push(`${rel} 必須恰好對應一個 deliverables role，實際 ${roles.length} 個${roles.length ? `：${roles.join('、')}` : ''}`)
-    } else mapping[rel] = roles[0]
-  }
-  return { mapping, errors }
+  return cardRoleProjectionFromArtifacts(cardRels, manifest.artifacts)
 }
 
 const sharedDependencyPaths = (fingerprint) => [...new Set(

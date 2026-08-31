@@ -148,6 +148,41 @@ function fixture() {
   return { feed, feedRaw, calendar, calendarRaw, editorial, editorialRaw }
 }
 
+function fixtureForEpisode(episode) {
+  const value = fixture()
+  value.feed.episode = episode
+  value.feedRaw = serializeJson(value.feed)
+  value.calendar = generateWeeklyTaiwanWatchCalendar(value.feed, value.feedRaw)
+  value.calendarRaw = serializeJson(value.calendar)
+  value.editorial.episode = episode
+  value.editorial.calendar_sha256 = hashText(value.calendarRaw)
+  value.editorialRaw = serializeJson(value.editorial)
+  return value
+}
+
+function eventReviewFixture(episode) {
+  const value = fixtureForEpisode(episode)
+  value.editorial.scope_id = 'weekly_event_review'
+  value.editorial.cover.headline = '奇鋐除息日上漲，一週卻跌 10.79%'
+  value.editorial.cover.headline_subject = {
+    event_id: 'event-a',
+    stock_name: '奇鋐',
+    stock_code: '3017',
+    evidence_claim_ids: ['settlement'],
+  }
+  value.editorial.slots[0].evidence_claim_ids = ['settlement']
+  value.editorial.slots = value.editorial.slots.map((slot, slotIndex) => ({
+    ...slot,
+    section: 'review',
+    box_label: '消息之後',
+    details: slot.details.map((detail, detailIndex) => detailIndex === slot.details.length - 1
+      ? { ...detail, label: '目前判斷', text: `偏保守，先等第 ${slotIndex + 1} 個公開檢查點。` }
+      : detail),
+  }))
+  value.editorialRaw = serializeJson(value.editorial)
+  return value
+}
+
 function threeGlobalEventFixture() {
   const value = fixture()
   value.feed.candidates[0].market = 'global'
@@ -741,6 +776,44 @@ test('每週台股大小事封面大標仍由 scope profile 固定', () => {
     /cover\.headline 必須固定/u,
   )
 })
+
+for (const episode of ['EP50', 'EP999']) {
+  test(`${episode} 每週台股大小事只接受逐字固定主標`, () => {
+    const value = fixtureForEpisode(episode)
+    assert.doesNotThrow(
+      () => validateWeeklyTaiwanWatchInputs(value, { requireApproval: false }),
+    )
+  })
+
+  test(`${episode} 每週台股大小事拒絕本期動態主標`, () => {
+    const value = fixtureForEpisode(episode)
+    value.editorial.cover.headline = '先拆結算雜訊，再看利率與需求方向'
+    value.editorialRaw = serializeJson(value.editorial)
+    assert.throws(
+      () => validateWeeklyTaiwanWatchInputs(value, { requireApproval: false }),
+      /cover\.headline 必須固定為「每週台股大小事」/u,
+    )
+  })
+
+  test(`${episode} 每週台股大小事 renderer 保留 exact h1 且不用 dynamic-headline`, () => {
+    const data = buildWeeklyTaiwanWatch(fixture(), { requireApproval: true })
+    data.episode = episode
+    data.cover.headline = '每週台股大小事'
+    const html = renderWeeklyTaiwanWatchHtml(data, { reviewStatus: 'approved' })
+    assert.match(html, /<section class="card cover-card" data-role="cover">/u)
+    assert.match(html, /<h1 class="cover-title">每週台股大小事<\/h1>/u)
+    assert.doesNotMatch(html, /<section class="[^"]*\bdynamic-headline\b[^"]*" data-role="cover">/u)
+  })
+
+  test(`${episode} weekly_event_review 仍接受本期動態主標`, () => {
+    const value = eventReviewFixture(episode)
+    const data = buildWeeklyTaiwanWatch(value, { requireApproval: true })
+    const html = renderWeeklyTaiwanWatchHtml(data, { reviewStatus: 'approved' })
+    assert.equal(data.cover.headline, '奇鋐除息日上漲，一週卻跌 10.79%')
+    assert.match(html, /class="card cover-card dynamic-headline"/u)
+    assert.match(html, /<h1 class="cover-title">奇鋐除息日上漲，一週卻跌 10\.79%<\/h1>/u)
+  })
+}
 
 test('每週台股大小事 preview label 直接寫「重點看什麼」', () => {
   const value = fixture()

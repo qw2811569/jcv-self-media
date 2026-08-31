@@ -180,6 +180,13 @@
 - 同一張內頁的 detail 正文使用同一字級與行高；`目前判斷` 可用橘色左條標記角色，不得另外放大 label 或正文。
 - EP48 為相容既有 manifest／receipt，內部資料夾與輸出檔名暫留 legacy slug `上週大小事開獎`；這個 slug 不得出現在公開 HTML／PNG 文案，也不得被後續 agent 當成系列名稱。
 
+### 4.3 「每週台股大小事」系列 LOCK（2026-08-31 用戶再次定案）
+
+- 公開系列名與封面 `<h1>` 永遠逐字固定為 `每週台股大小事`，不得依集數、事件或單集命題改字；EP50、EP999 等未來集數都適用。
+- 這是週更事件預告／索引系列，明文豁免 §G 與 `CARD-COVER-01`、`CARD-COVER-02` 的敘事封面通則：封面不必點名個股，也不另造動態停留命題；本期事件、股票利害與驗證條件放在內頁。
+- 《大小事後來呢》是另一個事件後續系列，仍依 §4.2 使用每期動態主標；兩個 scope 不得共用封面主標模式。
+- 機器契約由 `weekly_taiwan_watch.coverHeadlineMode=series`、exact h1 validator、EP50／EP999 regression 與跨 scope mutation 共同鎖定。任何把固定模式改成 episode cutover 的修訂都必須先取得使用者新裁定，不得在單集出圖 commit 裡順帶改全域規則。
+
 > ⚠️ **尺寸鐵則（不准再漏）**：**IG / 所有圖卡預設 = `1080×1080`（1:1）**。這是 canonical，技嘉/三集瑞既有卡都是 1:1。只有用戶**明確說**要 4:5 才出 `1080×1350`，長表才出 1080×1654。**做卡前先確認尺寸 = 1:1；render 後逐卡看圖確認內容沒超出卡邊界（1:1 比 4:5 矮 270px，4:5 能塞的內容 1:1 會爆版）。每卡單一概念、寧可多拆一張也不要塞爆。**（2026-06-21 教訓：做估值卡時用了 4:5 還爆版，違反此規範。）
 
 > ⚠️ **輸出歸檔鐵則（2026-06-26；EP48 scope ratchet 於 2026-08-22 補強）**：一個圖卡**系列（carousel／多張一組）= 一個子資料夾**，放在該集 `ep<NN>/<系列名>/`（例：`ep31/主力做局/`、`ep31/投信買盤/`、`ep31/投資vs投機/`）。**不要把多系列的卡全平鋪在 `ep<NN>/` root**，否則資料夾打開超長、難找。EP47 以前的單張卡可留 root；EP48 起任何 current 卡面 HTML／HTM／PNG／JPG 都必須進 `ep<NN>/<系列名>/`，讓 `carousel_scopes[].scope` 能具名綁定。非卡面支援文件可留 root。做完一系列就立刻歸夾。
@@ -430,6 +437,7 @@ Qwen / GLM 文案檢查：
 | `CARD-RHYTHM-01` | 多圖卡色彩節奏淺→…→深，前頁一律 cream、深色只准最後一張（§4.1） | EP46 起共用 `check-card-qa` 讀每張 `.card` 的 computed background 與可見四角；多張分檔時必在 `card-qa.config.json.rhythm_groups[]` 明列 `id`＋有序 `htmls[]`，真正單卡則列 `standalone_html[]`，禁止靠資料夾／檔名猜群組 | BLOCK | ✅ live · 合法／末頁同色／提早深色／跨目錄一頁一 HTML／partial group／未宣告單卡／div、pseudo、img 不透明覆蓋 mutation 驗過；真正單卡 N/A |
 | `CARD-COVER-01` | 封面大標必須點名個股（§G）；`weekly_event_review` 即使是多事件卡，也必須點名一檔本期已選台股 | `lint-deliverable` 規則 11；事件後續另由 `editorial.cover.headline_subject` 綁定 selected 台灣 event、個股名／代號與 evidence claim，headline 未含該股名即 fail-closed | BLOCK | ✅ live · 合法／漏 subject／未點名個股 mutation 驗過 |
 | `CARD-COVER-02` | **封面停留命題不得只是題材分類**：current 主標、具體利害、觀眾問題與淘汰的平淡候選都要留證據（§G） | EP46 起 `check-card-process` 要求四行具名 finding；缺任一行即 FAIL。Reviewer 仍須實看 current 1080／240px，機器只驗收據完整，不假裝判斷「吸睛」 | MANUAL·收據 BLOCK | ✅ live · missing-field mutation |
+| `CARD-WEEKLY-H1-01` | `weekly_taiwan_watch` 封面 h1 固定逐字為「每週台股大小事」，明文豁免 `CARD-COVER-01/02`；`weekly_event_review` 仍用本期動態主標（§4.3） | scope profile 固定 `coverHeadlineMode=series`；validator exact equality；EP50／EP999 與兩 scope regression；visual lock 阻擋 dynamic class／override 與 specificity selector 旁路 | BLOCK | ✅ live · 固定主標、動態主標拒絕、未來集數、跨 scope 與 selector mutation |
 | `CARD-COPY-01` | 禁破折號 | `lint-deliverable` 規則 4 | BLOCK | ✅ live |
 | `CARD-COPY-02` | 已知「台灣人看不懂」句型（給錢看／N×／大盤自己跌…） | `lint-deliverable` 規則 10 · **白名單** | BLOCK | ✅ live · 每被抓一次加一條 |
 | `CARD-ILLO-01` | 插畫線寬階梯、≥2 標籤、無未標記文字、單一橘色錨點 | `ep<N>/*/shot.mjs` | BLOCK | ✅ live |

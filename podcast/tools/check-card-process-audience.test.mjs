@@ -33,6 +33,14 @@ function makeFixture(t, episode = 46) {
     path.join(sourceTools, 'lib', 'recording-adaptation-chain.mjs'),
     path.join(libDir, 'recording-adaptation-chain.mjs'),
   )
+  fs.copyFileSync(
+    path.join(sourceTools, 'lib', 'recording-text-correction-chain.mjs'),
+    path.join(libDir, 'recording-text-correction-chain.mjs'),
+  )
+  fs.copyFileSync(
+    path.join(sourceTools, 'lib', 'card-role-projection.mjs'),
+    path.join(libDir, 'card-role-projection.mjs'),
+  )
   fs.writeFileSync(path.join(podcastDir, 'audience-and-tone.md'), '> **CANONICAL · v1.3 · 2026-08-14**\n')
   fs.writeFileSync(path.join(podcastDir, 'voice-profile-奎叔.md'), '# Voice\n')
   fs.writeFileSync(path.join(podcastDir, 'card-format-system.md'), '# Card\n')
@@ -108,15 +116,20 @@ function fillStructuredReview(review, episode) {
   for (const id of Object.keys(review.items)) {
     review.items[id] = { status: 'pass', note: `${id} current artifact finding: none unresolved` }
   }
-  review.items['CARD-COVER-02'] = {
-    status: 'pass',
-    note: [
-      '主標：緯創漲過一輪，毛利接得住嗎？',
-      '具體錨點：目前股價與下一季毛利率',
-      '觀眾問題：漲過以後還值不值得等',
-      '淘汰平淡候選：緯創財報解析；只是內容分類，沒有利害或衝突',
-    ].join('\n'),
-  }
+  review.items['CARD-COVER-02'] = episode >= 50 && review.scope === '每週台股大小事'
+    ? {
+        status: 'n_a',
+        note: '固定系列 h1 依 CARD-WEEKLY-H1-01 驗；本 scope 不另造動態封面命題。',
+      }
+    : {
+        status: 'pass',
+        note: [
+          '主標：緯創漲過一輪，毛利接得住嗎？',
+          '具體錨點：目前股價與下一季毛利率',
+          '觀眾問題：漲過以後還值不值得等',
+          '淘汰平淡候選：緯創財報解析；只是內容分類，沒有利害或衝突',
+        ].join('\n'),
+      }
 }
 
 function fillLegacyReview(review, episode) {
@@ -135,14 +148,14 @@ const eventsOverride = {
   next_public_checkpoint: '2026-08-28(Fri) 收盤逐檔回看。',
 }
 
-function makeTwoScopeReceipt(t, eventsDeclaration = eventsOverride) {
-  const fixture = makeFixture(t, 48)
+function makeTwoScopeReceipt(t, eventsDeclaration = eventsOverride, episode = 48) {
+  const fixture = makeFixture(t, episode)
   const { toolsDir, epDir } = fixture
   const eventsDir = path.join(epDir, '每週台股大小事')
   fs.mkdirSync(eventsDir)
   fs.writeFileSync(
     path.join(eventsDir, 'events.html'),
-    '<main><h1>上週四件已發生事件與對應個股</h1><p>好消息到齊，相關股卻沒有一起漲。</p></main>\n',
+    '<html data-series="weekly-taiwan-watch"><main><h1 class="cover-title">每週台股大小事</h1><p>上週四件已發生事件與對應個股：好消息到齊，相關股卻沒有一起漲。</p></main></html>\n',
   )
 
   const briefPath = path.join(epDir, 'audience-brief.json')
@@ -153,16 +166,168 @@ function makeTwoScopeReceipt(t, eventsDeclaration = eventsOverride) {
   ]
   fs.writeFileSync(briefPath, `${JSON.stringify(brief, null, 2)}\n`)
 
+  if (episode >= 50) {
+    fs.writeFileSync(path.join(epDir, 'cards', 'card.png'), 'fixture-png')
+    fs.writeFileSync(path.join(eventsDir, 'events-cover.png'), 'fixture-png')
+    fs.writeFileSync(path.join(epDir, 'deliverables.json'), `${JSON.stringify({
+      artifacts: {
+        friday_carousel: { html: 'cards/card.html', cover: 'cards/card.png' },
+        weekly_taiwan_watch: {
+          html: './每週台股大小事/events.html',
+          cards: { cover: '每週台股大小事/events-cover.png' },
+        },
+      },
+    }, null, 2)}\n`)
+  }
+
   for (const scope of ['cards', '每週台股大小事']) {
-    const init = run(toolsDir, ['ep48', '--scope', scope, '--init'])
+    const init = run(toolsDir, [`ep${episode}`, '--scope', scope, '--init'])
     assert.equal(init.status, 0, `${init.stdout}${init.stderr}`)
   }
   const receiptPath = path.join(epDir, 'card-process-receipt.json')
   const receipt = JSON.parse(fs.readFileSync(receiptPath, 'utf8'))
-  for (const review of receipt.reviews) fillStructuredReview(review, 48)
+  for (const review of receipt.reviews) fillStructuredReview(review, episode)
   fs.writeFileSync(receiptPath, `${JSON.stringify(receipt, null, 2)}\n`)
   return { ...fixture, briefPath, receiptPath, brief, receipt }
 }
+
+test('每週台股大小事豁免只認 exact HTML marker＋h1＋唯一 deliverables role，資料夾名與註解都不能冒用', (t) => {
+  const { toolsDir, epDir, receiptPath, receipt } = makeTwoScopeReceipt(t, eventsOverride, 50)
+  const weekly = receipt.reviews.find((review) => review.scope === '每週台股大小事')
+  const other = receipt.reviews.find((review) => review.scope === 'cards')
+  assert.equal(weekly.items['CARD-COVER-02'].status, 'n_a')
+  const baseline = run(toolsDir, ['ep50'])
+  assert.equal(baseline.status, 0, `${baseline.stdout}${baseline.stderr}`)
+
+  weekly.items['CARD-COVER-02'] = {
+    status: 'pass',
+    note: [
+      '主標：每週台股大小事',
+      '具體錨點：固定系列名',
+      '觀眾問題：本週事件有哪些',
+      '淘汰平淡候選：無；固定系列名不做動態候選',
+    ].join('\n'),
+  }
+  fs.writeFileSync(receiptPath, `${JSON.stringify(receipt, null, 2)}\n`)
+  const fakeDynamicReview = run(toolsDir, ['ep50'])
+  assert.equal(fakeDynamicReview.status, 1, `${fakeDynamicReview.stdout}${fakeDynamicReview.stderr}`)
+  assert.match(`${fakeDynamicReview.stdout}${fakeDynamicReview.stderr}`, /必須 status=n_a/u)
+
+  weekly.items['CARD-COVER-02'] = {
+    status: 'n_a',
+    note: '固定系列 h1 依 CARD-WEEKLY-H1-01 驗；本 scope 不另造動態封面命題。',
+  }
+  other.items['CARD-COVER-02'] = { status: 'n_a', note: '誤用固定系列豁免。' }
+  fs.writeFileSync(receiptPath, `${JSON.stringify(receipt, null, 2)}\n`)
+  const leakedExemption = run(toolsDir, ['ep50'])
+  assert.equal(leakedExemption.status, 1, `${leakedExemption.stdout}${leakedExemption.stderr}`)
+  assert.match(`${leakedExemption.stdout}${leakedExemption.stderr}`, /CARD-COVER-02 不允許 status=n_a/u)
+
+  other.items['CARD-COVER-02'] = {
+    status: 'pass',
+    note: [
+      '主標：緯創漲過一輪，毛利接得住嗎？',
+      '具體錨點：目前股價與下一季毛利率',
+      '觀眾問題：漲過以後還值不值得等',
+      '淘汰平淡候選：緯創財報解析；只是內容分類，沒有利害或衝突',
+    ].join('\n'),
+  }
+  const deliverablesPath = path.join(epDir, 'deliverables.json')
+  const baselineDeliverables = JSON.parse(fs.readFileSync(deliverablesPath, 'utf8'))
+
+  const wrongRole = structuredClone(baselineDeliverables)
+  wrongRole.artifacts.weekly_event_review = wrongRole.artifacts.weekly_taiwan_watch
+  delete wrongRole.artifacts.weekly_taiwan_watch
+  fs.writeFileSync(deliverablesPath, `${JSON.stringify(wrongRole, null, 2)}\n`)
+  const folderNameCannotGrant = run(toolsDir, ['ep50'])
+  assert.equal(folderNameCannotGrant.status, 1, `${folderNameCannotGrant.stdout}${folderNameCannotGrant.stderr}`)
+  assert.match(`${folderNameCannotGrant.stdout}${folderNameCannotGrant.stderr}`, /deliverables\.weekly_taiwan_watch 必須只綁 current 一份 weekly source HTML/u)
+
+  const missingRole = structuredClone(baselineDeliverables)
+  delete missingRole.artifacts.weekly_taiwan_watch
+  fs.writeFileSync(deliverablesPath, `${JSON.stringify(missingRole, null, 2)}\n`)
+  const missing = run(toolsDir, ['ep50'])
+  assert.equal(missing.status, 1, `${missing.stdout}${missing.stderr}`)
+  assert.match(`${missing.stdout}${missing.stderr}`, /實際 0 份：無/u)
+  const missingInit = run(toolsDir, ['ep50', '--scope', '每週台股大小事', '--init'])
+  assert.equal(missingInit.status, 1, `${missingInit.stdout}${missingInit.stderr}`)
+  assert.match(`${missingInit.stdout}${missingInit.stderr}`, /REFUSE:.*實際 0 份：無/u)
+
+  const duplicateRole = structuredClone(baselineDeliverables)
+  duplicateRole.artifacts.weekly_event_review = duplicateRole.artifacts.weekly_taiwan_watch
+  fs.writeFileSync(deliverablesPath, `${JSON.stringify(duplicateRole, null, 2)}\n`)
+  const duplicated = run(toolsDir, ['ep50'])
+  assert.equal(duplicated.status, 1, `${duplicated.stdout}${duplicated.stderr}`)
+  assert.match(`${duplicated.stdout}${duplicated.stderr}`, /必須恰好對應一個 deliverables role，實際 2 個/u)
+
+  const invalidRolePath = structuredClone(baselineDeliverables)
+  invalidRolePath.artifacts.weekly_taiwan_watch.html = {
+    primary: './每週台股大小事/events.html',
+    escaped: '/tmp/not-an-episode-artifact.html',
+  }
+  fs.writeFileSync(deliverablesPath, `${JSON.stringify(invalidRolePath, null, 2)}\n`)
+  const invalidPath = run(toolsDir, ['ep50'])
+  assert.equal(invalidPath.status, 1, `${invalidPath.stdout}${invalidPath.stderr}`)
+  assert.match(`${invalidPath.stdout}${invalidPath.stderr}`, /含不合法 artifact path/u)
+
+  const invalidOtherRolePath = structuredClone(baselineDeliverables)
+  invalidOtherRolePath.artifacts.weekly_event_review = '/tmp/not-an-episode-artifact.html'
+  fs.writeFileSync(deliverablesPath, `${JSON.stringify(invalidOtherRolePath, null, 2)}\n`)
+  const invalidOtherPath = run(toolsDir, ['ep50'])
+  assert.equal(invalidOtherPath.status, 1, `${invalidOtherPath.stdout}${invalidOtherPath.stderr}`)
+  assert.match(
+    `${invalidOtherPath.stdout}${invalidOtherPath.stderr}`,
+    /deliverables\.weekly_event_review 含不合法 artifact path/u,
+  )
+
+  const nonPathOtherRole = structuredClone(baselineDeliverables)
+  nonPathOtherRole.artifacts.weekly_event_review = 123
+  fs.writeFileSync(deliverablesPath, `${JSON.stringify(nonPathOtherRole, null, 2)}\n`)
+  const nonPathValue = run(toolsDir, ['ep50'])
+  assert.equal(nonPathValue.status, 1, `${nonPathValue.stdout}${nonPathValue.stderr}`)
+  assert.match(
+    `${nonPathValue.stdout}${nonPathValue.stderr}`,
+    /deliverables\.weekly_event_review 含非路徑 artifact value：123/u,
+  )
+
+  fs.writeFileSync(deliverablesPath, `${JSON.stringify(baselineDeliverables, null, 2)}\n`)
+  const weeklyHtmlPath = path.join(epDir, '每週台股大小事', 'events.html')
+  const weeklyHtml = fs.readFileSync(weeklyHtmlPath, 'utf8')
+  fs.writeFileSync(weeklyHtmlPath, weeklyHtml.replace('data-series=', 'x-data-series='))
+  const prefixedAttribute = run(toolsDir, ['ep50'])
+  assert.equal(prefixedAttribute.status, 1, `${prefixedAttribute.stdout}${prefixedAttribute.stderr}`)
+  assert.match(`${prefixedAttribute.stdout}${prefixedAttribute.stderr}`, /CARD-COVER-02 不允許 status=n_a/u)
+
+  fs.writeFileSync(weeklyHtmlPath, weeklyHtml.replace(
+    '<html data-series="weekly-taiwan-watch">',
+    '<!-- <html data-series="weekly-taiwan-watch"> --><html>',
+  ))
+  const commentMarker = run(toolsDir, ['ep50'])
+  assert.equal(commentMarker.status, 1, `${commentMarker.stdout}${commentMarker.stderr}`)
+  assert.match(`${commentMarker.stdout}${commentMarker.stderr}`, /CARD-COVER-02 不允許 status=n_a/u)
+
+  fs.writeFileSync(weeklyHtmlPath, weeklyHtml.replace('>每週台股大小事</h1>', '>動態主標</h1>'))
+  const wrongTitle = run(toolsDir, ['ep50'])
+  assert.equal(wrongTitle.status, 1, `${wrongTitle.stdout}${wrongTitle.stderr}`)
+  assert.match(`${wrongTitle.stdout}${wrongTitle.stderr}`, /cover-title h1 不是逐字「每週台股大小事」/u)
+  fs.writeFileSync(weeklyHtmlPath, weeklyHtml)
+
+  const secondDir = path.join(epDir, '另一組')
+  fs.mkdirSync(secondDir)
+  fs.writeFileSync(
+    path.join(secondDir, 'other.html'),
+    '<html data-series="weekly-taiwan-watch"><h1 class="cover-title">每週台股大小事</h1></html>\n',
+  )
+  const twoWeeklyHtml = structuredClone(baselineDeliverables)
+  twoWeeklyHtml.artifacts.weekly_taiwan_watch.html = {
+    primary: './每週台股大小事/events.html',
+    duplicate: '另一組/other.html',
+  }
+  fs.writeFileSync(deliverablesPath, `${JSON.stringify(twoWeeklyHtml, null, 2)}\n`)
+  const roleReused = run(toolsDir, ['ep50', '--scope', '另一組', '--init'])
+  assert.equal(roleReused.status, 1, `${roleReused.stdout}${roleReused.stderr}`)
+  assert.match(`${roleReused.stdout}${roleReused.stderr}`, /實際 2 份/u)
+})
 
 test('EP46 卡收據必綁 audience snapshot、封面停留證據、四份必讀檔與 CARD-AUD-01', (t) => {
   const { podcastDir, toolsDir, epDir } = makeFixture(t)

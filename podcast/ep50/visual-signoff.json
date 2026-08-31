@@ -63,13 +63,13 @@
     },
     {
       "scope": "每週台股大小事",
-      "reviewed_by": "Codex + Claude R7",
-      "reviewed_at": "2026-08-31 18:54:51",
-      "note": "Current approved release 四張逐張實看；MSCI、Broadcom、就業的時間邊界與具名六檔完整，PNG bytes 與前輪不變。",
+      "reviewed_by": "Codex + Claude R8",
+      "reviewed_at": "2026-08-31 22:06:47",
+      "note": "兩方實看 current 四張 1080／240px：固定主標逐字正確、封面兩行可讀、無裁切／overflow；三張內頁未漂移",
       "pngs": [
         {
           "rel": "每週台股大小事/EP50-每週台股大小事-01-cover.png",
-          "sha256": "263fa644036ec15975ef766a270b32064d7bddebf1ddc3000c70f474d05d3249"
+          "sha256": "4400bf4e0e2eeb5b1d90a07c6cb06f39e41ac711c5fb38f8ae4610c8ed62d2f5"
         },
         {
           "rel": "每週台股大小事/EP50-每週台股大小事-02-preview-1.png",

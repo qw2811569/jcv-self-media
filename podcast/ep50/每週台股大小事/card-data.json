@@ -10,7 +10,7 @@
   "built_from": {
     "feed_sha256": "56c86e9931a2e04ce4d5793329601da6cdc630515d3dce670cb6cf5ad615ffd5",
     "calendar_sha256": "ffae6eb9778e1827fd1ea464635e276594d23f775f978c955fc2084d2464fe0e",
-    "editorial_sha256": "5266c63b708b24386a55bbb5366ec54ab295cd0e9f0dcc7817614e81749a6fc5"
+    "editorial_sha256": "04e7d41394da57cf7afab35833381af4aa6f42e3cba94f4ead58b976fd01662e"
   },
   "cover": {
     "index": 1,
@@ -18,7 +18,7 @@
     "kicker": "MSCI、Broadcom、美國就業",
     "scope": "三個事件，一條台股驗證線",
     "date_range": "2026-08-31(Mon) 至 2026-09-04(Fri)",
-    "headline": "先拆尾盤量，再驗 AI 傳導",
+    "headline": "每週台股大小事",
     "box_label": "本週盯什麼",
     "question": "先隔離 MSCI 尾盤量，再用 Broadcom 與就業數據驗高階載板能不能繼續贏。",
     "footer_left": "台灣事件 × 1",
