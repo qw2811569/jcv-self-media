@@ -53,13 +53,27 @@ const arg = (name) => {
   const value = index === -1 ? null : process.argv[index + 1]
   return value && !value.startsWith('--') ? value : null
 }
+const args = (name) => process.argv.flatMap((value, index, values) => (
+  value === name && values[index + 1] && !values[index + 1].startsWith('--')
+    ? [values[index + 1]]
+    : []
+))
 const fontRebaseline = process.argv.includes('--font-rebaseline')
+const rendererRebaseline = process.argv.includes('--renderer-rebaseline')
 if (process.argv.includes('--recover-legacy-font-bootstrap')) {
   console.error('❌ --recover-legacy-font-bootstrap 已永久停用；不得繞過 malformed receipt guard')
   process.exit(2)
 }
 if (record && reconcilePublished) {
   console.error('❌ --record 與 --reconcile-published 不得同時使用')
+  process.exit(2)
+}
+if (rendererRebaseline && (!record || reconcilePublished)) {
+  console.error('❌ --renderer-rebaseline 只能搭配 --record 使用；不得用於 retrospective reconciliation')
+  process.exit(2)
+}
+if (args('--review-evidence').length && !rendererRebaseline) {
+  console.error('❌ --review-evidence 只能搭配 --record --renderer-rebaseline 使用')
   process.exit(2)
 }
 if (fontRebaseline && !record && !reconcilePublished) {
@@ -82,6 +96,8 @@ const isCanonicalVisibleAuditText = (value) => (
 )
 const fontRebaselineReason = canonicalVisibleAuditText(arg('--reason'))
 const fontRebaselineReviewer = canonicalVisibleAuditText(arg('--reviewed-by'))
+const rendererRebaselineReason = canonicalVisibleAuditText(arg('--reason'))
+const rendererReviewEvidenceRels = args('--review-evidence')
 if (fontRebaseline) {
   const missing = [
     ['--reason', fontRebaselineReason],
@@ -92,9 +108,22 @@ if (fontRebaseline) {
     process.exit(2)
   }
 }
+if (rendererRebaseline && !hasVisibleAuditIdentity(rendererRebaselineReason)) {
+  console.error('❌ --renderer-rebaseline 缺必要參數：--reason')
+  process.exit(2)
+}
 const receiptPath = path.join(epDir, 'card-render-receipt.json')
 
 const sha = (buf) => crypto.createHash('sha256').update(buf).digest('hex')
+const canonicalJsonValue = (value) => {
+  if (Array.isArray(value)) return value.map(canonicalJsonValue)
+  if (value && typeof value === 'object') {
+    return Object.fromEntries(Object.keys(value).sort().map((key) => [key, canonicalJsonValue(value[key])]))
+  }
+  return value
+}
+const canonicalJson = (value) => JSON.stringify(canonicalJsonValue(value))
+const canonicalValueSha = (value) => sha(Buffer.from(canonicalJson(value)))
 
 // 資料源：這集有哪些 canonical artifact
 const SOURCES = [
@@ -199,6 +228,30 @@ const WEEKLY_TAIWAN_WATCH_RENDER_FILES = Object.freeze([
   'tools/lib/weekly-taiwan-watch.mjs',
   'tools/lib/weekly-taiwan-watch-render.mjs',
 ])
+const COMMON_RENDER_FILES = Object.freeze([
+  'tools/render-card.mjs',
+  'tools/lib/card-render.mjs',
+  'tools/lib/episode-artifacts.mjs',
+])
+const RENDER_FILES_BY_ROLE = Object.freeze({
+  friday_carousel: Object.freeze([
+    // EP48 friday carousel 的主要 renderer 仍在 episode-local shot.mjs；
+    // displayStockName 會改公開股票名稱，必須跟著像素 provenance 綁定。
+    'tools/lib/stock-display-name.mjs',
+  ]),
+  weekly_taiwan_watch: WEEKLY_TAIWAN_WATCH_RENDER_FILES,
+  weekly_event_review: WEEKLY_TAIWAN_WATCH_RENDER_FILES,
+  weekly_scorecard: Object.freeze([
+    'tools/gen-weekly-scorecard.mjs',
+    'tools/lib/scorecard-render.mjs',
+    'tools/lib/scorecard-sources.mjs',
+    'tools/lib/correction-display-decisions.mjs',
+  ]),
+  sector_board: Object.freeze([
+    'tools/gen-sector-card.mjs',
+    'tools/lib/sector-card-window.mjs',
+  ]),
+})
 
 const cssUnescape = (value) => value.replace(/\\(?:([0-9a-f]{1,6})[\t\n\f\r ]?|([^\n\r\f0-9a-f]))/giu, (_, hex, escaped) => (
   hex ? String.fromCodePoint(Number.parseInt(hex, 16)) : escaped
@@ -254,36 +307,12 @@ const renderFingerprint = (activeRoles = []) => {
   // **只收會影響 render 出來的畫面的東西。**
   // QA checker 不影響畫面——把它算進指紋的話，改檢查程式就會讓所有卡的綁定失效，
   // 那是誤報（實測踩過：新增 card-qa-base.mjs 後 EP40 的 receipt 立刻失效）。
-  const common = [
-    'tools/render-card.mjs',
-    'tools/lib/card-render.mjs',
-    'tools/lib/episode-artifacts.mjs',
-  ]
-  const byRole = {
-    friday_carousel: [
-      // EP48 friday carousel 的主要 renderer 仍在 episode-local shot.mjs；
-      // displayStockName 會改公開股票名稱，必須跟著像素 provenance 綁定。
-      'tools/lib/stock-display-name.mjs',
-    ],
-    weekly_taiwan_watch: WEEKLY_TAIWAN_WATCH_RENDER_FILES,
-    weekly_event_review: WEEKLY_TAIWAN_WATCH_RENDER_FILES,
-    weekly_scorecard: [
-      'tools/gen-weekly-scorecard.mjs',
-      'tools/lib/scorecard-render.mjs',
-      'tools/lib/scorecard-sources.mjs',
-      'tools/lib/correction-display-decisions.mjs',
-    ],
-    sector_board: [
-      'tools/gen-sector-card.mjs',
-      'tools/lib/sector-card-window.mjs',
-    ],
-  }
   // 沒有 manifest／角色對不上時 fail-safe：維持舊版把所有共用 renderer 都綁住。
   const roleFiles = activeRoles.length
-    ? activeRoles.flatMap((role) => byRole[role] ?? Object.values(byRole).flat())
-    : Object.values(byRole).flat()
+    ? activeRoles.flatMap((role) => RENDER_FILES_BY_ROLE[role] ?? Object.values(RENDER_FILES_BY_ROLE).flat())
+    : Object.values(RENDER_FILES_BY_ROLE).flat()
   const parts = []
-  for (const f of [...new Set([...common, ...roleFiles])]) {
+  for (const f of [...new Set([...COMMON_RENDER_FILES, ...roleFiles])]) {
     const p = path.join(podcastDir, f)
     parts.push(`${f}:${fs.existsSync(p) ? sha(fs.readFileSync(p)).slice(0, 16) : 'absent'}`)
   }
@@ -299,6 +328,145 @@ const renderFingerprint = (activeRoles = []) => {
   }
   walk(epDir)
   return { shared: parts, episode_local: local.sort(), font_files: collectLocalFontFiles() }
+}
+
+const fingerprintEntryMap = (entries) => new Map((Array.isArray(entries) ? entries : []).map((entry) => {
+  const text = String(entry)
+  const split = text.lastIndexOf(':')
+  return [split > 0 ? text.slice(0, split) : '', text]
+}))
+const canonicalRendererProjection = (fingerprint) => ({
+  shared: [...(fingerprint?.shared ?? [])].map(String).sort(),
+  episode_local: [...(fingerprint?.episode_local ?? [])].map(String).sort(),
+})
+const sameRendererProjection = (left, right) => (
+  canonicalJson(canonicalRendererProjection(left)) === canonicalJson(canonicalRendererProjection(right))
+)
+const rendererPathSetsEqual = (before, after) => {
+  for (const key of ['shared', 'episode_local']) {
+    const beforeMap = fingerprintEntryMap(before?.[key])
+    const afterMap = fingerprintEntryMap(after?.[key])
+    const beforePaths = [...beforeMap.keys()].sort()
+    const afterPaths = [...afterMap.keys()].sort()
+    if (canonicalJson(beforePaths) !== canonicalJson(afterPaths)) return false
+    if (beforePaths.some((dependencyPath) => (
+      beforeMap.get(dependencyPath)?.endsWith(':absent') !== afterMap.get(dependencyPath)?.endsWith(':absent')
+    ))) return false
+  }
+  return true
+}
+const rendererProjectionErrors = (projection, label) => {
+  const errors = []
+  const expectedKeys = ['episode_local', 'shared']
+  if (!projection || typeof projection !== 'object' || Array.isArray(projection)) return [`${label} 必須是 object`]
+  if (canonicalJson(Object.keys(projection).sort()) !== canonicalJson(expectedKeys)) {
+    errors.push(`${label} 欄位不是 closed schema`)
+  }
+  for (const key of expectedKeys) {
+    const entries = projection[key]
+    if (!Array.isArray(entries)) {
+      errors.push(`${label}.${key} 必須是 array`)
+      continue
+    }
+    const paths = new Set()
+    for (const [index, entry] of entries.entries()) {
+      const match = String(entry).match(/^(.+):(?:[a-f0-9]{16}|absent)$/u)
+      if (!match) {
+        errors.push(`${label}.${key}[${index}] 必須是 path:16hex 或 path:absent`)
+        continue
+      }
+      if (paths.has(match[1])) errors.push(`${label}.${key} dependency path 不得重複：${match[1]}`)
+      paths.add(match[1])
+    }
+    if (canonicalJson(entries) !== canonicalJson([...entries].sort())) errors.push(`${label}.${key} 必須 canonical sort`)
+  }
+  return errors
+}
+const changedRendererPaths = (beforeEntries, afterEntries) => {
+  const before = fingerprintEntryMap(beforeEntries)
+  const after = fingerprintEntryMap(afterEntries)
+  return [...new Set([...before.keys(), ...after.keys()])]
+    .filter((dependencyPath) => before.get(dependencyPath) !== after.get(dependencyPath))
+    .sort()
+}
+const affectedRendererRoles = (before, after, cardRoles) => {
+  const activeRoles = [...new Set(Object.values(cardRoles))].sort()
+  const affected = new Set()
+  const errors = []
+  for (const dependencyPath of changedRendererPaths(before.shared, after.shared)) {
+    const roles = COMMON_RENDER_FILES.includes(dependencyPath)
+      ? activeRoles
+      : activeRoles.filter((role) => (RENDER_FILES_BY_ROLE[role] ?? []).includes(dependencyPath))
+    if (!roles.length) errors.push(`shared renderer ${dependencyPath} 無法 exact 對應 affected role`)
+    for (const role of roles) affected.add(role)
+  }
+  for (const dependencyPath of changedRendererPaths(before.episode_local, after.episode_local)) {
+    const scopeDir = path.posix.dirname(dependencyPath)
+    const roles = [...new Set(Object.entries(cardRoles)
+      .filter(([cardRel]) => path.posix.dirname(cardRel) === scopeDir)
+      .map(([, role]) => role))]
+    if (!roles.length) errors.push(`episode-local renderer ${dependencyPath} 無法 exact 對應 affected role`)
+    for (const role of roles) affected.add(role)
+  }
+  return { affectedRoles: [...affected].sort(), errors }
+}
+
+const insidePath = (root, target) => {
+  const rel = path.relative(root, target)
+  return rel === '' || (!rel.startsWith(`..${path.sep}`) && rel !== '..' && !path.isAbsolute(rel))
+}
+const exactKeys = (value, keys) => (
+  value && typeof value === 'object' && !Array.isArray(value) &&
+  canonicalJson(Object.keys(value).sort()) === canonicalJson([...keys].sort())
+)
+const rendererReviewerFamily = (reviewer) => {
+  const normalized = canonicalVisibleAuditText(reviewer).toLowerCase()
+  const hits = [
+    ['openai/codex', /(?:^|[^a-z0-9])codex(?:$|[^a-z0-9])/u],
+    ['anthropic/claude', /(?:^|[^a-z0-9])claude(?:$|[^a-z0-9])/u],
+  ].filter(([, pattern]) => pattern.test(normalized))
+  return hits.length === 1 ? hits[0][0] : null
+}
+const rendererReviewMarkers = (text, label) => {
+  const marker = (name) => {
+    const matches = [...String(text).matchAll(new RegExp(`^${name}:\\s*(.+?)\\s*$`, 'gmu'))]
+    if (matches.length !== 1) throw new Error(`${label} 的 ${name} 必須恰好一筆`)
+    return matches[0][1]
+  }
+  const schema = marker('RENDERER_REBASELINE_REVIEW')
+  const reviewer = canonicalVisibleAuditText(marker('REVIEWER'))
+  const subjectSha256 = marker('REVIEW_SUBJECT_SHA256')
+  const decision = marker('DECISION')
+  if (schema !== 'v1') throw new Error(`${label} review schema 必須是 v1`)
+  if (!isCanonicalVisibleAuditText(reviewer)) throw new Error(`${label} REVIEWER 必須是 canonical visible identity`)
+  const family = rendererReviewerFamily(reviewer)
+  if (!family) throw new Error(`${label} REVIEWER 必須唯一對應 Codex 或 Claude provider family`)
+  if (!/^[a-f0-9]{64}$/u.test(subjectSha256)) throw new Error(`${label} REVIEW_SUBJECT_SHA256 格式錯誤`)
+  if (decision !== 'PASS') throw new Error(`${label} DECISION 必須是 PASS`)
+  return { reviewer, family, subjectSha256 }
+}
+const rendererReviewEvidence = (rel, expectedSubjectSha256, label = '--review-evidence') => {
+  if (typeof rel !== 'string' || !/^reviews\/[A-Za-z0-9._-]+\.md$/u.test(rel) || path.posix.normalize(rel) !== rel) {
+    throw new Error(`${label} 必須是 episode-local reviews/<file>.md canonical path`)
+  }
+  const abs = path.join(epDir, ...rel.split('/'))
+  const stat = fs.lstatSync(abs)
+  if (!stat.isFile() || stat.isSymbolicLink()) throw new Error(`${label} 不得是 symlink 或非一般檔案：${rel}`)
+  if (stat.nlink !== 1) throw new Error(`${label} 不得是 hardlink：${rel}`)
+  const real = fs.realpathSync(abs)
+  if (!insidePath(canonicalEpDir, real)) throw new Error(`${label} 不得逃出 episode 目錄：${rel}`)
+  const bytes = fs.readFileSync(real)
+  const markers = rendererReviewMarkers(bytes.toString('utf8'), label)
+  if (markers.subjectSha256 !== expectedSubjectSha256) {
+    throw new Error(`${label} REVIEW_SUBJECT_SHA256 沒有 exact bind current renderer subject`)
+  }
+  return {
+    rel,
+    sha256: sha(bytes),
+    reviewer: markers.reviewer,
+    family: markers.family,
+    _inode: `${stat.dev}:${stat.ino}`,
+  }
 }
 
 // decoded 像素 hash：解到 **RGBA 原始位元組**再 hash。
@@ -412,6 +580,70 @@ const canonicalFontArrayErrors = (value, label) => {
   return errors
 }
 
+const rendererAuditSubjectErrors = (entry, label) => {
+  const errors = []
+  const subject = entry?.subject
+  const subjectKeys = ['affected_roles', 'after', 'before', 'current_state', 'episode', 'gate_receipts', 'schema']
+  if (!exactKeys(subject, subjectKeys)) return [`${label}.subject 欄位不是 closed schema`]
+  if (subject.schema !== 'renderer-rebaseline-subject/v1') errors.push(`${label}.subject.schema 錯誤`)
+  if (subject.episode !== epArg.toUpperCase()) errors.push(`${label}.subject.episode 必須是 ${epArg.toUpperCase()}`)
+  errors.push(...rendererProjectionErrors(subject.before, `${label}.subject.before`))
+  errors.push(...rendererProjectionErrors(subject.after, `${label}.subject.after`))
+  if (sameRendererProjection(subject.before, subject.after)) errors.push(`${label}.subject before/after 不得相等`)
+  if (!rendererPathSetsEqual(subject.before, subject.after)) {
+    errors.push(`${label}.subject renderer dependency path add/remove/rename 不得用 hash rebaseline 豁免`)
+  }
+  if (!Array.isArray(subject.affected_roles) || !subject.affected_roles.length ||
+      canonicalJson(subject.affected_roles) !== canonicalJson([...new Set(subject.affected_roles)].sort()) ||
+      subject.affected_roles.some((role) => typeof role !== 'string' || !role)) {
+    errors.push(`${label}.subject.affected_roles 必須非空、唯一且 canonical sort`)
+  }
+  const stateKeys = ['card_roles_sha256', 'cards_sha256', 'source_hashes_sha256', 'template_hashes_sha256']
+  if (!exactKeys(subject.current_state, stateKeys)) errors.push(`${label}.subject.current_state 欄位不是 closed schema`)
+  else for (const key of stateKeys) {
+    if (!/^[a-f0-9]{64}$/u.test(String(subject.current_state[key] ?? ''))) errors.push(`${label}.subject.current_state.${key} 格式錯誤`)
+  }
+  const gateKeys = ['card_process_receipt_sha256', 'visual_signoff_sha256']
+  if (!exactKeys(subject.gate_receipts, gateKeys)) errors.push(`${label}.subject.gate_receipts 欄位不是 closed schema`)
+  else for (const key of gateKeys) {
+    if (!/^[a-f0-9]{64}$/u.test(String(subject.gate_receipts[key] ?? ''))) errors.push(`${label}.subject.gate_receipts.${key} 格式錯誤`)
+  }
+  const expectedSubjectSha = canonicalValueSha(subject)
+  if (entry.subject_sha256 !== expectedSubjectSha) errors.push(`${label}.subject_sha256 沒有 exact bind subject`)
+  if (!Array.isArray(entry.review_evidence) || entry.review_evidence.length !== 2) {
+    errors.push(`${label}.review_evidence 必須恰好兩份`)
+  } else {
+    const validated = []
+    for (const [index, evidence] of entry.review_evidence.entries()) {
+      const evidenceLabel = `${label}.review_evidence[${index}]`
+      if (!exactKeys(evidence, ['family', 'rel', 'reviewer', 'sha256'])) {
+        errors.push(`${evidenceLabel} 欄位不是 closed schema`)
+        continue
+      }
+      try {
+        const current = rendererReviewEvidence(evidence.rel, expectedSubjectSha, evidenceLabel)
+        const { _inode, ...descriptor } = current
+        if (canonicalJson(evidence) !== canonicalJson(descriptor)) errors.push(`${evidenceLabel} 沒有 exact bind current review file`)
+        validated.push({ ...descriptor, _inode })
+      } catch (error) {
+        errors.push(error.message)
+      }
+    }
+    if (validated.length === 2) {
+      if (new Set(validated.map((item) => item.rel)).size !== 2 ||
+          new Set(validated.map((item) => item.sha256)).size !== 2 ||
+          new Set(validated.map((item) => item._inode)).size !== 2) {
+        errors.push(`${label}.review_evidence 必須是兩份不同檔案、inode 與內容`)
+      }
+      const families = validated.map((item) => item.family).sort()
+      if (canonicalJson(families) !== canonicalJson(['anthropic/claude', 'openai/codex'])) {
+        errors.push(`${label}.review_evidence 必須由 Codex 與 Claude 兩個 provider family 各一份`)
+      }
+    }
+  }
+  return errors
+}
+
 const auditHistoryErrors = (receipt, { required = false } = {}) => {
   if (!Object.hasOwn(receipt ?? {}, 'audit_history')) {
     return required ? ['receipt 缺明列 audit_history'] : []
@@ -419,34 +651,49 @@ const auditHistoryErrors = (receipt, { required = false } = {}) => {
   const history = receipt.audit_history
   if (!Array.isArray(history)) return ['audit_history 必須是 array']
   const errors = []
-  let previousAfter = null
+  let previousFontAfter = null
+  let previousRendererAfter = null
   for (const [index, entry] of history.entries()) {
     const label = `audit_history[${index}]`
     if (!entry || typeof entry !== 'object' || Array.isArray(entry)) {
       errors.push(`${label} 必須是 object`)
       continue
     }
-    const keys = Object.keys(entry).sort()
-    const expectedKeys = ['action', 'after', 'before', 'reason', 'recorded_at', 'reviewed_by']
-    if (JSON.stringify(keys) !== JSON.stringify(expectedKeys)) errors.push(`${label} 欄位不是 closed schema`)
-    if (entry.action !== 'font_files_rebaseline') errors.push(`${label}.action 必須是 font_files_rebaseline`)
     if (!/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$/u.test(String(entry.recorded_at ?? ''))) errors.push(`${label}.recorded_at 格式錯誤`)
     if (!isCanonicalVisibleAuditText(entry.reason)) errors.push(`${label}.reason 必須是 canonical visible Letter/Number text`)
-    if (!isCanonicalVisibleAuditText(entry.reviewed_by)) errors.push(`${label}.reviewed_by 必須是 canonical visible Letter/Number text`)
-    errors.push(...canonicalFontArrayErrors(entry.before, `${label}.before`))
-    errors.push(...canonicalFontArrayErrors(entry.after, `${label}.after`))
-    if (Array.isArray(entry.before) && Array.isArray(entry.after) && sameCanonicalFonts(entry.before, entry.after)) {
-      errors.push(`${label} before/after 不得相等`)
+    if (entry.action === 'font_files_rebaseline') {
+      const expectedKeys = ['action', 'after', 'before', 'reason', 'recorded_at', 'reviewed_by']
+      if (canonicalJson(Object.keys(entry).sort()) !== canonicalJson(expectedKeys)) errors.push(`${label} 欄位不是 closed schema`)
+      if (!isCanonicalVisibleAuditText(entry.reviewed_by)) errors.push(`${label}.reviewed_by 必須是 canonical visible Letter/Number text`)
+      errors.push(...canonicalFontArrayErrors(entry.before, `${label}.before`))
+      errors.push(...canonicalFontArrayErrors(entry.after, `${label}.after`))
+      if (Array.isArray(entry.before) && Array.isArray(entry.after) && sameCanonicalFonts(entry.before, entry.after)) {
+        errors.push(`${label} before/after 不得相等`)
+      }
+      if (previousFontAfter && Array.isArray(entry.before) && !sameCanonicalFonts(previousFontAfter, entry.before)) {
+        errors.push(`${label}.before 沒接上前一筆 after（font）`)
+      }
+      if (Array.isArray(entry.after)) previousFontAfter = entry.after
+    } else if (entry.action === 'renderer_fingerprint_rebaseline') {
+      const expectedKeys = ['action', 'reason', 'recorded_at', 'review_evidence', 'subject', 'subject_sha256']
+      if (canonicalJson(Object.keys(entry).sort()) !== canonicalJson(expectedKeys)) errors.push(`${label} 欄位不是 closed schema`)
+      errors.push(...rendererAuditSubjectErrors(entry, label))
+      if (previousRendererAfter && !sameRendererProjection(previousRendererAfter, entry.subject?.before)) {
+        errors.push(`${label}.subject.before 沒接上前一筆 renderer after`)
+      }
+      if (entry.subject?.after) previousRendererAfter = entry.subject.after
+    } else {
+      errors.push(`${label}.action 不支援：${String(entry.action)}`)
     }
-    if (previousAfter && Array.isArray(entry.before) && !sameCanonicalFonts(previousAfter, entry.before)) {
-      errors.push(`${label}.before 沒接上前一筆 after`)
-    }
-    if (Array.isArray(entry.after)) previousAfter = entry.after
   }
   const currentFonts = receipt?.render_fingerprint?.font_files ?? []
   errors.push(...canonicalFontArrayErrors(currentFonts, 'render_fingerprint.font_files'))
-  if (history.length && Array.isArray(history.at(-1)?.after) && !sameCanonicalFonts(history.at(-1).after, currentFonts)) {
-    errors.push('audit_history 最後一筆 after 沒接到 current font_files')
+  if (previousFontAfter && !sameCanonicalFonts(previousFontAfter, currentFonts)) {
+    errors.push('audit_history 最後一筆 font after 沒接到 current font_files')
+  }
+  const currentRenderer = canonicalRendererProjection(receipt?.render_fingerprint)
+  if (previousRendererAfter && !sameRendererProjection(previousRendererAfter, currentRenderer)) {
+    errors.push('audit_history 最後一筆 renderer after 沒接到 current render_fingerprint')
   }
   return errors
 }
@@ -457,21 +704,43 @@ const historyTransitionErrors = (receipt, prior, label) => {
   const currentHistory = Array.isArray(receipt?.audit_history) ? receipt.audit_history : []
   const priorHistory = Array.isArray(prior?.audit_history) ? prior.audit_history : []
   if (currentHistory.length < priorHistory.length ||
-      JSON.stringify(currentHistory.slice(0, priorHistory.length)) !== JSON.stringify(priorHistory)) {
+      canonicalJson(currentHistory.slice(0, priorHistory.length)) !== canonicalJson(priorHistory)) {
     errors.push(`${label} audit_history 不是 prior history 的完整 prefix 延伸`)
     return errors
   }
+  const appended = currentHistory.slice(priorHistory.length)
   const priorFonts = prior?.render_fingerprint?.font_files ?? []
   const currentFonts = receipt?.render_fingerprint?.font_files ?? []
-  if (currentHistory.length === priorHistory.length) {
-    if (!sameCanonicalFonts(priorFonts, currentFonts)) errors.push(`${label} font set 改變但沒有 append audit`)
-  } else if (!sameCanonicalFonts(currentHistory[priorHistory.length]?.before, priorFonts)) {
-    errors.push(`${label} 第一筆新增 audit.before 沒接到 prior font_files`)
+  const appendedFont = appended.filter((entry) => entry?.action === 'font_files_rebaseline')
+  if (!sameCanonicalFonts(priorFonts, currentFonts)) {
+    if (!appendedFont.length) errors.push(`${label} font set 改變但沒有 append font audit`)
+    else {
+      if (!sameCanonicalFonts(appendedFont[0].before, priorFonts)) errors.push(`${label} 第一筆新增 font audit.before 沒接到 prior font_files`)
+      if (!sameCanonicalFonts(appendedFont.at(-1).after, currentFonts)) errors.push(`${label} 最後一筆新增 font audit.after 沒接到 current font_files`)
+    }
+  } else if (appendedFont.length) {
+    errors.push(`${label} font set 未改變但 append 了 font audit`)
+  }
+  const priorRenderer = canonicalRendererProjection(prior?.render_fingerprint)
+  const currentRenderer = canonicalRendererProjection(receipt?.render_fingerprint)
+  const appendedRenderer = appended.filter((entry) => entry?.action === 'renderer_fingerprint_rebaseline')
+  if (!sameRendererProjection(priorRenderer, currentRenderer)) {
+    if (!appendedRenderer.length) errors.push(`${label} renderer fingerprint 改變但沒有 append renderer audit`)
+    else {
+      if (!sameRendererProjection(appendedRenderer[0].subject?.before, priorRenderer)) {
+        errors.push(`${label} 第一筆新增 renderer audit.before 沒接到 prior render_fingerprint`)
+      }
+      if (!sameRendererProjection(appendedRenderer.at(-1).subject?.after, currentRenderer)) {
+        errors.push(`${label} 最後一筆新增 renderer audit.after 沒接到 current render_fingerprint`)
+      }
+    }
+  } else if (appendedRenderer.length) {
+    errors.push(`${label} renderer fingerprint 未改變但 append 了 renderer audit`)
   }
   return errors
 }
 
-const sharedFingerprintErrors = (storedFingerprint, currentFingerprint, label = 'render_fingerprint') => {
+const sharedFingerprintErrors = (storedFingerprint, currentFingerprint, label = 'render_fingerprint', { allowHashDrift = false } = {}) => {
   const errors = []
   const stored = storedFingerprint?.shared
   const current = currentFingerprint?.shared
@@ -494,14 +763,51 @@ const sharedFingerprintErrors = (storedFingerprint, currentFingerprint, label = 
   if (JSON.stringify(storedFingerprint?.shared_dependency_paths) !== JSON.stringify(derivedPaths)) {
     errors.push(`${label}.shared 衍生 paths 必須 exact 等於 stored shared_dependency_paths`)
   }
-  if (storedMap.size !== currentMap.size ||
-      [...storedMap].some(([key, value]) => currentMap.get(key) !== value)) {
-    errors.push(`${label}.shared expected/current map size、key、hash 必須 exact 相等`)
+  const pathSetChanged = storedMap.size !== currentMap.size || [...storedMap.keys()].some((key) => !currentMap.has(key))
+  const hashChanged = [...storedMap].some(([key, value]) => currentMap.get(key) !== value)
+  const presenceChanged = [...storedMap].some(([key, value]) => (
+    value.endsWith(':absent') !== currentMap.get(key)?.endsWith(':absent')
+  ))
+  if (pathSetChanged || presenceChanged || (!allowHashDrift && hashChanged)) {
+    errors.push(`${label}.shared expected/current map ${allowHashDrift ? 'size、key' : 'size、key、hash'} 必須 exact 相等`)
+    if (presenceChanged) errors.push(`${label}.shared renderer 檔案不得在 rebaseline 中新增或刪除（present↔absent）`)
   }
   return errors
 }
 
-const strictReceiptErrors = (receipt, currentCardRels, currentFingerprint, { headPrior = null } = {}) => {
+const episodeLocalFingerprintErrors = (storedFingerprint, currentFingerprint, label = 'render_fingerprint', { allowHashDrift = false } = {}) => {
+  const errors = []
+  const stored = storedFingerprint?.episode_local
+  const current = currentFingerprint?.episode_local
+  if (!Array.isArray(stored)) return [`${label}.episode_local 必須是 array`]
+  if (!Array.isArray(current)) return [`${label} current episode_local 必須是 array`]
+  const toMap = (entries, side) => {
+    const map = new Map()
+    for (const item of entries) {
+      const text = String(item)
+      const split = text.lastIndexOf(':')
+      const dependencyPath = split > 0 ? text.slice(0, split) : ''
+      if (!dependencyPath || map.has(dependencyPath)) {
+        errors.push(`${label}.${side} episode_local dependency path 不得缺漏或重複：${dependencyPath || text}`)
+      }
+      map.set(dependencyPath, text)
+    }
+    return map
+  }
+  const storedMap = toMap(stored, 'stored')
+  const currentMap = toMap(current, 'current')
+  const pathSetChanged = storedMap.size !== currentMap.size || [...storedMap.keys()].some((key) => !currentMap.has(key))
+  const hashChanged = [...storedMap].some(([key, value]) => currentMap.get(key) !== value)
+  if (pathSetChanged || (!allowHashDrift && hashChanged)) {
+    errors.push(`${label}.episode_local expected/current map ${allowHashDrift ? 'size、key' : 'size、key、hash'} 必須 exact 相等`)
+  }
+  return errors
+}
+
+const strictReceiptErrors = (receipt, currentCardRels, currentFingerprint, {
+  headPrior = null,
+  allowRendererHashDrift = false,
+} = {}) => {
   const errors = []
   if (receipt?.schema_version !== 2) errors.push('EP50+ receipt.schema_version 必須是 2')
   errors.push(...auditHistoryErrors(receipt, { required: true }))
@@ -519,7 +825,12 @@ const strictReceiptErrors = (receipt, currentCardRels, currentFingerprint, { hea
   if (JSON.stringify(receipt?.render_fingerprint?.shared_dependency_paths) !== JSON.stringify(expectedPaths)) {
     errors.push('render_fingerprint.shared_dependency_paths 與 current exact shared dependency path set 不一致')
   }
-  errors.push(...sharedFingerprintErrors(receipt?.render_fingerprint, currentFingerprint))
+  errors.push(...sharedFingerprintErrors(receipt?.render_fingerprint, currentFingerprint, 'render_fingerprint', {
+    allowHashDrift: allowRendererHashDrift,
+  }))
+  errors.push(...episodeLocalFingerprintErrors(receipt?.render_fingerprint, currentFingerprint, 'render_fingerprint', {
+    allowHashDrift: allowRendererHashDrift,
+  }))
   if (headPrior && headPrior !== receipt) errors.push(...historyTransitionErrors(receipt, headPrior, 'git HEAD→working'))
   if (receipt?.binding_mode === 'retrospective_public_artifact_reconciliation') {
     if (!Array.isArray(receipt.superseded_receipts)) errors.push('retrospective receipt.superseded_receipts 必須是 array')
@@ -545,7 +856,7 @@ const strictReceiptFields = (fingerprint, cardRels) => {
   }
 }
 
-const strictPriorControlPlaneErrors = (prior, fingerprint, cardRels) => {
+const strictPriorControlPlaneErrors = (prior, fingerprint, cardRels, { allowRendererHashDrift = false } = {}) => {
   if (prior?.schema_version !== 2) return []
   const errors = []
   const projection = cardRoleProjection(cardRels)
@@ -557,7 +868,12 @@ const strictPriorControlPlaneErrors = (prior, fingerprint, cardRels) => {
   if (JSON.stringify(prior.render_fingerprint?.shared_dependency_paths) !== JSON.stringify(currentPaths)) {
     errors.push('prior shared_dependency_paths 與 current exact path set 不一致；不得用 writer 洗掉 dependency drift')
   }
-  errors.push(...sharedFingerprintErrors(prior.render_fingerprint, fingerprint, 'prior render_fingerprint'))
+  errors.push(...sharedFingerprintErrors(prior.render_fingerprint, fingerprint, 'prior render_fingerprint', {
+    allowHashDrift: allowRendererHashDrift,
+  }))
+  errors.push(...episodeLocalFingerprintErrors(prior.render_fingerprint, fingerprint, 'prior render_fingerprint', {
+    allowHashDrift: allowRendererHashDrift,
+  }))
   return errors
 }
 
@@ -606,6 +922,55 @@ const readReceiptState = (operation) => {
     process.exit(1)
   }
 }
+
+const rendererGateReceipt = (filename, label) => {
+  const abs = path.join(epDir, filename)
+  let stat
+  try { stat = fs.lstatSync(abs) } catch { throw new Error(`${label} 缺 ${filename}`) }
+  if (!stat.isFile() || stat.isSymbolicLink()) throw new Error(`${label} 的 ${filename} 必須是 episode-local 一般檔案`)
+  const real = fs.realpathSync(abs)
+  if (!insidePath(canonicalEpDir, real)) throw new Error(`${label} 的 ${filename} 不得逃出 episode 目錄`)
+  return sha(fs.readFileSync(real))
+}
+
+const runRendererEvidenceGate = (scriptName, label) => {
+  const script = path.join(podcastDir, 'tools', scriptName)
+  if (!fs.existsSync(script)) throw new Error(`缺 ${scriptName}，無法證明 current ${label} PASS`)
+  const result = execFileSync(process.execPath, [script, epArg], {
+    cwd: podcastDir,
+    encoding: 'utf8',
+    stdio: ['ignore', 'pipe', 'pipe'],
+  })
+  return result
+}
+
+const buildRendererRebaselineSubject = ({
+  before,
+  after,
+  affectedRoles,
+  currentSources,
+  currentTemplates,
+  currentCards,
+  currentCardRoles,
+  visualSignoffSha256,
+  cardProcessReceiptSha256,
+}) => ({
+  schema: 'renderer-rebaseline-subject/v1',
+  episode: epArg.toUpperCase(),
+  before,
+  after,
+  affected_roles: affectedRoles,
+  current_state: {
+    source_hashes_sha256: canonicalValueSha(currentSources),
+    template_hashes_sha256: canonicalValueSha(currentTemplates),
+    cards_sha256: canonicalValueSha(currentCards),
+    card_roles_sha256: canonicalValueSha(currentCardRoles),
+  },
+  gate_receipts: {
+    visual_signoff_sha256: visualSignoffSha256,
+    card_process_receipt_sha256: cardProcessReceiptSha256,
+  },
+})
 
 // 已公開後才發現 source／receipt 落差時，禁止用普通 --record 冒充「這些 source 曾產生 PNG」。
 // 這條路只證明：current HTML／PNG 與 issuance snapshot exact 相符，並把 current source state
@@ -819,9 +1184,14 @@ if (record) {
   const prior = strictReceiptSchema && receiptState.working?.schema_version !== 2 && receiptState.head
     ? receiptState.head
     : receiptState.current
+  if (rendererRebaseline && (!strictReceiptSchema || prior?.schema_version !== 2)) {
+    console.error('RECORD 中止：--renderer-rebaseline 只接受 EP50+ 且必須已有 schema2 prior baseline。')
+    process.exit(2)
+  }
   const effectivePriorErrors = strictReceiptSchema && prior?.schema_version === 2
     ? strictReceiptErrors(prior, cards.map((card) => card.rel), fp, {
         headPrior: receiptState.working === prior ? receiptState.head : null,
+        allowRendererHashDrift: rendererRebaseline,
       })
     : []
   if (effectivePriorErrors.length) {
@@ -830,12 +1200,21 @@ if (record) {
     process.exit(1)
   }
   const priorControlErrors = strictReceiptSchema
-    ? strictPriorControlPlaneErrors(receiptState.current, fp, cards.map((card) => card.rel))
+    ? strictPriorControlPlaneErrors(receiptState.current, fp, cards.map((card) => card.rel), {
+        allowRendererHashDrift: rendererRebaseline,
+      })
     : []
   if (priorControlErrors.length) {
     for (const error of priorControlErrors) console.error(`❌ ${error}`)
     console.error('RECORD 中止：prior control-plane drift 不得被普通 record 覆寫。')
     process.exit(1)
+  }
+  const rendererBefore = canonicalRendererProjection(prior?.render_fingerprint)
+  const rendererAfter = canonicalRendererProjection(fp)
+  const rendererChanged = !sameRendererProjection(rendererBefore, rendererAfter)
+  if (rendererRebaseline && !rendererChanged) {
+    console.error('RECORD 中止：renderer fingerprint 沒有變更，無項目可供 renderer rebaseline。')
+    process.exit(2)
   }
   const priorFontFiles = prior?.render_fingerprint?.font_files
   const fontSetChanged = canonicalFontSetChanged(prior, fp.font_files)
@@ -851,6 +1230,86 @@ if (record) {
     process.exit(2)
   }
 
+  const currentTemplates = collectTemplates()
+  const currentCards = cards.map((card) => ({ rel: card.rel, ...decodedHash(card.abs) }))
+  const currentRoleProjection = strictReceiptSchema
+    ? cardRoleProjection(cards.map((card) => card.rel))
+    : { mapping: {}, errors: [] }
+  if (strictReceiptSchema && currentRoleProjection.errors.length) {
+    for (const error of currentRoleProjection.errors) console.error(`❌ ${error}`)
+    console.error('RECORD 中止：無法建立 exact current card_roles。')
+    process.exit(1)
+  }
+  let rendererAudit = null
+  if (rendererRebaseline) {
+    const affected = affectedRendererRoles(rendererBefore, rendererAfter, currentRoleProjection.mapping)
+    if (affected.errors.length || !affected.affectedRoles.length) {
+      for (const error of affected.errors) console.error(`❌ ${error}`)
+      console.error('RECORD 中止：renderer drift 無法 exact 對應受影響角色。')
+      process.exit(1)
+    }
+    try {
+      runRendererEvidenceGate('check-visual-signoff.mjs', 'visual signoff')
+      runRendererEvidenceGate('check-card-process.mjs', 'card process')
+    } catch (error) {
+      const detail = String(error?.stderr ?? error?.message ?? error).trim()
+      console.error(`RECORD 中止：current visual-signoff/card-process 未同時 PASS。${detail ? `\n${detail}` : ''}`)
+      process.exit(1)
+    }
+    let visualSignoffSha256
+    let cardProcessReceiptSha256
+    try {
+      visualSignoffSha256 = rendererGateReceipt('visual-signoff.json', 'renderer rebaseline')
+      cardProcessReceiptSha256 = rendererGateReceipt('card-process-receipt.json', 'renderer rebaseline')
+    } catch (error) {
+      console.error(`RECORD 中止：${error.message}`)
+      process.exit(1)
+    }
+    const subject = buildRendererRebaselineSubject({
+      before: rendererBefore,
+      after: rendererAfter,
+      affectedRoles: affected.affectedRoles,
+      currentSources: sources,
+      currentTemplates,
+      currentCards,
+      currentCardRoles: currentRoleProjection.mapping,
+      visualSignoffSha256,
+      cardProcessReceiptSha256,
+    })
+    const subjectSha256 = canonicalValueSha(subject)
+    console.log(`RENDERER_REBASELINE_SUBJECT_SHA256=${subjectSha256}`)
+    if (rendererReviewEvidenceRels.length !== 2) {
+      console.error('RECORD 中止：--renderer-rebaseline 必須提供恰好兩份 --review-evidence（Codex 與 Claude 各一份）。')
+      process.exit(2)
+    }
+    try {
+      const reviewEvidence = rendererReviewEvidenceRels.map((rel, index) => (
+        rendererReviewEvidence(rel, subjectSha256, `--review-evidence[${index}]`)
+      ))
+      if (new Set(reviewEvidence.map((item) => item.rel)).size !== 2 ||
+          new Set(reviewEvidence.map((item) => item.sha256)).size !== 2 ||
+          new Set(reviewEvidence.map((item) => item._inode)).size !== 2) {
+        throw new Error('兩份 --review-evidence 必須是不同檔案、inode 與內容')
+      }
+      const families = reviewEvidence.map((item) => item.family).sort()
+      if (canonicalJson(families) !== canonicalJson(['anthropic/claude', 'openai/codex'])) {
+        throw new Error('兩份 --review-evidence 必須由 Codex 與 Claude provider family 各一份')
+      }
+      rendererAudit = {
+        action: 'renderer_fingerprint_rebaseline',
+        recorded_at: nowStamp(),
+        reason: rendererRebaselineReason,
+        subject,
+        subject_sha256: subjectSha256,
+        review_evidence: reviewEvidence.map(({ _inode, ...descriptor }) => descriptor)
+          .sort((left, right) => left.family.localeCompare(right.family)),
+      }
+    } catch (error) {
+      console.error(`RECORD 中止：renderer review evidence 無效：${error.message}`)
+      process.exit(1)
+    }
+  }
+
   const recordedAt = nowStamp()
   const auditHistory = Array.isArray(prior?.audit_history) ? [...prior.audit_history] : []
   if (fontSetChanged) {
@@ -863,6 +1322,7 @@ if (record) {
       after: fp.font_files,
     })
   }
+  if (rendererAudit) auditHistory.push({ ...rendererAudit, recorded_at: recordedAt })
   let strictFields = {}
   if (strictReceiptSchema) {
     try { strictFields = strictReceiptFields(fp, cards.map((card) => card.rel)) }
@@ -878,9 +1338,9 @@ if (record) {
     episode: epArg.toUpperCase(),
     recorded_at: recordedAt,
     source_hashes: sources,
-    template_hashes: collectTemplates(),
+    template_hashes: currentTemplates,
     render_fingerprint: strictFields.render_fingerprint ?? fp,
-    cards: cards.map((c) => ({ rel: c.rel, ...decodedHash(c.abs) })),
+    cards: currentCards,
     ...(strictReceiptSchema || auditHistory.length ? { audit_history: auditHistory } : {}),
   }
   fs.writeFileSync(receiptPath, `${JSON.stringify(receipt, null, 2)}\n`)

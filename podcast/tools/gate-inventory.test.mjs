@@ -39,6 +39,7 @@ const EXPECTED_CHILD_GATES = [
   'check-ep-return-basis.mjs',
   'check-forecast-contracts.mjs',
   'check-holdings-signoff.mjs',
+  'check-humanizer.mjs',
   'check-ma20-coverage.mjs',
   'check-market-pack.mjs',
   'check-predicate-parity.mjs',
@@ -49,8 +50,10 @@ const EXPECTED_CHILD_GATES = [
   'check-shorts.mjs',
   'check-tracking-universe.mjs',
   'check-visual-signoff.mjs',
+  'check-weekly-taiwan-watch.mjs',
   'compute-verdicts.mjs',
   'lint-deliverable.mjs',
+  'render-shorts.mjs',
   'verify-published-calls.mjs',
 ]
 
@@ -77,12 +80,15 @@ const EXPECTED_OPERATOR_TOOLS = [
 // clean clone 卻在錄音日才發現工具不存在，所以另外做 shipped inventory。
 const EXPECTED_RECORDING_WORKFLOW_FILES = [
   'tools/check-active-episode-date.mjs',
+  'tools/check-editorial-intake.mjs',
+  'tools/check-friday-events.mjs',
   'tools/check-insight-spine.mjs',
   'tools/check-node-runtime-callsites.mjs',
   'tools/check-post-close-scheduler.mjs',
   'tools/check-recording-ready.mjs',
   'tools/check-recording-refresh-scheduler.mjs',
   'tools/com.jiucai.podcast.recording-refresh.plist',
+  'tools/collect-editorial-intake.mjs',
   'tools/init-reveal-adjudication.mjs',
   'tools/insight-spine.template.json',
   'tools/lib/recording-market-pack.mjs',
@@ -102,11 +108,16 @@ const DEPENDENCY_TIERS = [
     'tools/lib/card-qa-base.mjs',
     'tools/lib/market-fetch.mjs',
     'tools/lib/ordinary-share.mjs',
+    'tools/lib/q1-sector-confirmation.mjs',
+    'tools/lib/shorts-audio-timeline.mjs',
+    'tools/lib/shorts-candidates.mjs',
   ]],
   ['runtime 必需（載得起來，但那一關跑不完）', [
     'tools/market-pack.schema.json',  // check-market-pack 驗契約要用
     'tools/audience-brief.template.json',
     'tools/audience-tone-signoff.template.json',
+    'tools/shorts-policy.json',           // check-shorts 與 render-shorts 的 typed mechanics source
+    'data/biaotai-selection-policy-a3-sector-first-r1-2026-08-23.json',
     'data/strategy-evaluation/research-mainline-shadow-policy-v1.json',
     'data/strategy-evaluation/research-mainline-shadow-index.json',
     'data/sector-taxonomy.json',      // collect-sector-board.mjs:155
@@ -179,7 +190,7 @@ function assertShipped(rel, why) {
   }
 }
 
-test('check-all 呼叫的 26 支 child tool 全部進版控', () => {
+test('check-all 呼叫的 29 支 child tool 全部進版控', () => {
   for (const gate of EXPECTED_CHILD_GATES) {
     assertShipped(`tools/${gate}`, 'check-all 會 spawn 它，缺了那一關就永遠是「工具不存在」')
   }
@@ -229,7 +240,7 @@ for (const [tier, files] of DEPENDENCY_TIERS) {
   })
 }
 
-test('26 支 child tool 語法正確，且每一個 import 目標都解析得到', () => {
+test('29 支 child tool 語法正確，且每一個 import 目標都解析得到', () => {
   // **絕對不能 import 它們。** 這些是 CLI，top-level 就會動作——第一版用
   // `await import()` 去試「載不載得起來」，結果 import `backup-raw.mjs` 時
   // 因為沒有 `--check` 進了真備份模式，跑了 rclone、把 78 個檔 38 MB 傳上雲端、

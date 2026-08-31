@@ -501,6 +501,16 @@ test('canonical card-data 可承接 current ruling，但必須唯一並 pin curr
     const pass = execFileSync(process.execPath, command, { encoding: 'utf8' })
     assert.match(pass, /canonical HTML disclosure 都符合/)
 
+    const concise = `④ 歷史 ${current.historical_record.opened_count} 筆：` +
+      `${current.historical_record.hit_count} 中、${current.historical_record.tie_count} 平手、` +
+      `${current.historical_record.miss_count} 失準。`
+    const conciseCardData = JSON.parse(fs.readFileSync(cardDataPath, 'utf8'))
+    conciseCardData.q4_disclosure.card_copy = concise
+    writeJson(cardDataPath, conciseCardData)
+    fs.writeFileSync(path.join(cardsDir, 'card.html'), `<main>${concise}</main>\n`)
+    const concisePass = execFileSync(process.execPath, command, { encoding: 'utf8' })
+    assert.match(concisePass, /canonical HTML disclosure 都符合/)
+
     const wrongHash = JSON.parse(fs.readFileSync(cardDataPath, 'utf8'))
     wrongHash.generated_from['biaotai-scan.json'] = '0'.repeat(64)
     writeJson(cardDataPath, wrongHash)

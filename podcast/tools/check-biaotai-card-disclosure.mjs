@@ -52,6 +52,22 @@ const q4CardDataFiles = (root) => {
   return matches
 }
 
+// 公開卡只需要讓聽眾看懂歷史成績，不必把帳本的 pending/opened 欄位逐字搬上去。
+// 但精簡版仍由同一份 historical_record 機械生成；任何數字或其他 provenance 漂移照樣 fail closed。
+const conciseQ4CardCopy = (historical) =>
+  `④ 歷史 ${historical.opened_count} 筆：${historical.hit_count} 中、` +
+  `${historical.tie_count} 平手、${historical.miss_count} 失準。`
+
+const matchesAuthoritativeDisclosure = (actual, authoritative) => {
+  if (!actual || typeof actual !== 'object' || Array.isArray(actual)) return false
+  const acceptedCopies = new Set([
+    authoritative.card_copy,
+    conciseQ4CardCopy(authoritative.historical_record),
+  ])
+  if (!acceptedCopies.has(actual.card_copy)) return false
+  return isDeepStrictEqual({ ...actual, card_copy: authoritative.card_copy }, authoritative)
+}
+
 try {
   if (!fs.existsSync(scanPath)) throw new Error(`找不到 ${epArg}/biaotai-scan.json`)
   const scan = JSON.parse(fs.readFileSync(scanPath, 'utf8'))
@@ -137,7 +153,7 @@ try {
     }
   }
 
-  if (!isDeepStrictEqual(disclosureCarrier, authoritative)) {
+  if (!matchesAuthoritativeDisclosure(disclosureCarrier, authoritative)) {
     const actual = disclosureCarrier?.historical_record ?? null
     const expected = authoritative.historical_record
     throw new Error(

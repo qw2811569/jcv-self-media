@@ -196,8 +196,11 @@ function renderEventCard(card, position, data, windowLabel) {
   const market = card.market === 'taiwan' ? '台灣事件' : '全球事件'
   const sectionCards = data.cards.filter((item) => item.section === card.section)
   const sectionKinds = new Set(data.cards.map((item) => item.section))
+  const mixedSectionLabel = profile.scopeId === 'weekly_event_review'
+    ? (card.section === 'review' ? '已發生' : '待驗收')
+    : (card.section === 'review' ? '本週回顧' : '本週焦點')
   const sectionLabel = sectionKinds.size > 1
-    ? (card.section === 'review' ? '本週回顧' : '本週焦點')
+    ? mixedSectionLabel
     : profile.sectionLabel
   const sectionTag = `${sectionLabel} ${sectionCards.findIndex((item) => item.role === card.role) + 1}/${sectionCards.length}`
   const uncertainty = card.uncertainty && !/時間表(?:尚)?未公開/u.test(card.time_label ?? '')

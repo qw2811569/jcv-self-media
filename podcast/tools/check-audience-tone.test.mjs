@@ -32,6 +32,13 @@ import {
   recordingAdaptationReceiptSha256,
   recordingTargetSetSha256,
 } from './lib/recording-adaptation-chain.mjs'
+import {
+  RECORDING_TEXT_CORRECTION_CHAIN_SCHEMA,
+  RECORDING_TEXT_CORRECTION_CLAIM_MODE,
+  recordingTextCorrectionAuthoritySetSha256,
+  recordingTextCorrectionReceiptSha256,
+  recordingTextCorrectionReviewSubjectSha256,
+} from './lib/recording-text-correction-chain.mjs'
 
 const toolsDir = path.dirname(fileURLToPath(import.meta.url))
 const cli = path.join(toolsDir, 'check-audience-tone.mjs')
@@ -413,6 +420,116 @@ function appendAdaptationRevision(adapted) {
   return { reviewV2Path }
 }
 
+function textCorrectedBindingFixture(t) {
+  const { podcastDir, episodeDir } = fixture(t, 46)
+  const bindingPath = path.join(episodeDir, 'recording-binding.json')
+  const transcriptPath = path.join(episodeDir, 'ep46-逐字稿.md')
+  fs.writeFileSync(
+    transcriptPath,
+    '[00:01] 緯創這一季毛利有沒有跟上？本集直接看財報。錄音當時說四檔失準。\n[00:04] 錄後依 owner ruling 更正公開文字。\n',
+  )
+  fs.writeFileSync(path.join(episodeDir, 'title-and-description.md'), '錄後公開揭露：對主持人有利的事後改判。\n')
+  fs.writeFileSync(path.join(episodeDir, 'rundown.md'), '錄後流程更正與固定驗收窗。\n')
+  fs.writeFileSync(path.join(episodeDir, 'research.md'), '錄後研究保留 baseline 與 effective。\n')
+  fs.writeFileSync(path.join(episodeDir, 'recording-corrections.md'), '# 錄後文字更正\n\n原音保留；Q4 改尺與固定驗收窗只寫入 current text。\n')
+  fs.writeFileSync(path.join(episodeDir, 'reveal-adjudication.json'), '{"authority":"owner","timing":"post_result"}\n')
+  fs.writeFileSync(path.join(episodeDir, 'verdicts.computed.json'), '{"baseline_hit_rate_pct":42.9,"hit_rate_pct":50}\n')
+  const binding = JSON.parse(fs.readFileSync(bindingPath, 'utf8'))
+  const targetRels = ['title-and-description.md', 'rundown.md', 'research.md']
+  const receiptFor = (rel) => ({
+    rel,
+    sha256: sha256File(path.join(episodeDir, rel)),
+    bytes: fs.statSync(path.join(episodeDir, rel)).size,
+  })
+  const oldTargets = binding.targets.filter((target) => targetRels.includes(target.rel))
+  const currentTargets = targetRels.map((rel) => ({ kind: 'text', ...receiptFor(rel) }))
+  const correctionNote = receiptFor('recording-corrections.md')
+  const authorityArtifacts = ['reveal-adjudication.json', 'verdicts.computed.json'].map(receiptFor)
+  const transcript = {
+    ...receiptFor('ep46-逐字稿.md'),
+    anchors: [{ raw: '00:01-00:04', start_seconds: 1, end_seconds: 4 }],
+  }
+  const correctionId = 'EP46-POST-RECORD-TEXT-01'
+  const reason = '錄後更正 Q4 公開口徑與固定驗收窗，保留原音與 baseline。'
+  const reviewDir = path.join(episodeDir, 'reviews')
+  fs.mkdirSync(reviewDir, { recursive: true })
+  const reviewPath = path.join(reviewDir, 'recording-text-correction.md')
+  fs.writeFileSync(reviewPath, [
+    `TEXT_CORRECTION_ID: ${correctionId}`,
+    'TEXT_CORRECTION_REVISION: 1',
+    `OLD_TARGETS_SHA256: ${recordingTargetSetSha256(oldTargets)}`,
+    `CURRENT_TARGETS_SHA256: ${recordingTargetSetSha256(currentTargets)}`,
+    `CORRECTION_NOTE_SHA256: ${correctionNote.sha256}`,
+    `AUTHORITY_ARTIFACTS_SHA256: ${recordingTextCorrectionAuthoritySetSha256(authorityArtifacts)}`,
+    `TRANSCRIPT_SHA256: ${transcript.sha256}`,
+    `REVIEW_SUBJECT_SHA256: ${recordingTextCorrectionReviewSubjectSha256({
+      correctionId,
+      revision: 1,
+      claimMode: RECORDING_TEXT_CORRECTION_CLAIM_MODE,
+      reason,
+      oldTargets,
+      currentTargets,
+      correctionNote,
+      authorityArtifacts,
+      transcript,
+    })}`,
+    'DECISION: PASS',
+    'REVIEWER: Codex',
+    'REVIEWER: Claude CLI',
+    '只裁三份 current text，不代簽整體 audience review。',
+    '',
+  ].join('\n'))
+  const root = {
+    correction_id: correctionId,
+    accepted_at: '2026-08-31 18:00:00',
+    claim_mode: RECORDING_TEXT_CORRECTION_CLAIM_MODE,
+    reason,
+    old_targets: oldTargets,
+    current_targets: currentTargets,
+    correction_note: correctionNote,
+    authority_artifacts: authorityArtifacts,
+    transcript,
+    review_evidence: {
+      rel: 'reviews/recording-text-correction.md',
+      sha256: sha256File(reviewPath),
+      bytes: fs.statSync(reviewPath).size,
+    },
+    reviewers: ['Codex', 'Claude CLI'],
+  }
+  binding.post_record_text_corrections = [root]
+  binding.post_record_text_correction_chain_schema = RECORDING_TEXT_CORRECTION_CHAIN_SCHEMA
+  binding.post_record_text_correction_chain_roots = [{
+    correction_id: correctionId,
+    root_receipt_sha256: recordingTextCorrectionReceiptSha256(root),
+  }]
+  binding.post_record_text_correction_chain_heads = [{
+    correction_id: correctionId,
+    head_receipt_sha256: recordingTextCorrectionReceiptSha256(root),
+  }]
+  fs.writeFileSync(bindingPath, `${JSON.stringify(binding, null, 2)}\n`)
+
+  const brief = validBrief(podcastDir, 46)
+  fs.writeFileSync(path.join(episodeDir, 'audience-brief.json'), `${JSON.stringify(brief, null, 2)}\n`)
+  const signoff = validSignoff(brief, episodeDir)
+  const signoffPath = path.join(episodeDir, 'audience-tone-signoff.json')
+  fs.writeFileSync(signoffPath, `${JSON.stringify(signoff, null, 2)}\n`)
+  const run = () => spawnSync(
+    process.execPath,
+    [cli, 'ep46', '--phase', 'handoff', '--podcast-dir', podcastDir],
+    { encoding: 'utf8' },
+  )
+  return {
+    podcastDir,
+    episodeDir,
+    bindingPath,
+    reviewPath,
+    transcriptPath,
+    signoffPath,
+    correctionId,
+    run,
+  }
+}
+
 function initVoice05Fixture(t, { draftText = null } = {}) {
   const { podcastDir, episodeDir } = fixture(t, 47)
   if (draftText !== null) replaceBoundArtifact(episodeDir, 'draft.md', draftText)
@@ -782,6 +899,118 @@ test('recording binding 必須指向本集存在且 SHA 未漂移的音檔', (t)
     validateAudienceSignoff(signoff, { brief, expectedEpisode: 46, episodeDir, podcastDir }).errors.join('\n'),
     /recording-binding 音檔被換過/,
   )
+})
+
+test('handoff 接受具 exact markers 的 current text correction，不回寫錄音 baseline', (t) => {
+  const corrected = textCorrectedBindingFixture(t)
+  const result = corrected.run()
+  const all = `${result.stdout}${result.stderr}`
+
+  assert.equal(result.status, 0, all)
+  assert.match(all, /PASS: EP46 audience\/tone receipt integrity/)
+  assert.doesNotMatch(all, /recording-binding\.targets\[\d+\] 內容已漂移/)
+})
+
+test('handoff 對 text correction 的未列漂移、控制證據與 append-only anchors fail closed', async (t) => {
+  const cases = [
+    {
+      name: 'current text 漂移',
+      mutate: ({ episodeDir }) => fs.appendFileSync(path.join(episodeDir, 'title-and-description.md'), '再改一次\n'),
+      pattern: /current text 已漂移/,
+    },
+    {
+      name: 'audio 漂移',
+      mutate: ({ episodeDir }) => fs.appendFileSync(path.join(episodeDir, 'EP46-final.mp3'), 'changed\n'),
+      pattern: /recording-binding 音檔(?:被換過| bytes 不一致)/,
+    },
+    {
+      name: 'correction note 漂移',
+      mutate: ({ episodeDir }) => fs.appendFileSync(path.join(episodeDir, 'recording-corrections.md'), 'changed\n'),
+      pattern: /correction_note 已漂移/,
+    },
+    {
+      name: 'authority 漂移',
+      mutate: ({ episodeDir }) => fs.appendFileSync(path.join(episodeDir, 'reveal-adjudication.json'), 'changed\n'),
+      pattern: /authority_artifacts\[0\] 已漂移/,
+    },
+    {
+      name: 'review evidence 漂移',
+      mutate: ({ reviewPath }) => fs.appendFileSync(reviewPath, 'changed\n'),
+      pattern: /review_evidence 已漂移/,
+    },
+    {
+      name: 'transcript 漂移',
+      mutate: ({ transcriptPath }) => fs.appendFileSync(transcriptPath, 'changed\n'),
+      pattern: /transcript 已漂移/,
+    },
+    {
+      name: 'head anchor 竄改',
+      mutate: ({ bindingPath }) => {
+        const binding = JSON.parse(fs.readFileSync(bindingPath, 'utf8'))
+        binding.post_record_text_correction_chain_heads[0].head_receipt_sha256 = '0'.repeat(64)
+        fs.writeFileSync(bindingPath, `${JSON.stringify(binding, null, 2)}\n`)
+      },
+      pattern: /chain head anchor 不一致/,
+    },
+    {
+      name: 'root ledger 被刪',
+      mutate: ({ bindingPath }) => {
+        const binding = JSON.parse(fs.readFileSync(bindingPath, 'utf8'))
+        binding.post_record_text_correction_chain_roots = []
+        fs.writeFileSync(bindingPath, `${JSON.stringify(binding, null, 2)}\n`)
+      },
+      pattern: /root ledger 必須精確涵蓋所有 chain/,
+    },
+  ]
+  for (const fixtureCase of cases) {
+    await t.test(fixtureCase.name, (t) => {
+      const corrected = textCorrectedBindingFixture(t)
+      fixtureCase.mutate(corrected)
+      const result = corrected.run()
+      const all = `${result.stdout}${result.stderr}`
+      assert.notEqual(result.status, 0, all)
+      assert.match(all, fixtureCase.pattern)
+    })
+  }
+})
+
+test('handoff 的 text correction artifact 不接受 path escape、hardlink 或 symlink', async (t) => {
+  await t.test('correction note path escape', (t) => {
+    const corrected = textCorrectedBindingFixture(t)
+    const binding = JSON.parse(fs.readFileSync(corrected.bindingPath, 'utf8'))
+    binding.post_record_text_corrections[0].correction_note.rel = '../outside.md'
+    fs.writeFileSync(path.join(corrected.podcastDir, 'outside.md'), 'outside\n')
+    fs.writeFileSync(corrected.bindingPath, `${JSON.stringify(binding, null, 2)}\n`)
+    const result = corrected.run()
+    const all = `${result.stdout}${result.stderr}`
+    assert.notEqual(result.status, 0, all)
+    assert.match(all, /correction_note 逃到 episode 目錄外/)
+  })
+
+  await t.test('transcript hardlink', (t) => {
+    const corrected = textCorrectedBindingFixture(t)
+    const copyPath = path.join(corrected.episodeDir, 'transcript-copy.bin')
+    fs.copyFileSync(corrected.transcriptPath, copyPath)
+    fs.unlinkSync(corrected.transcriptPath)
+    fs.linkSync(copyPath, corrected.transcriptPath)
+    const result = corrected.run()
+    const all = `${result.stdout}${result.stderr}`
+    assert.notEqual(result.status, 0, all)
+    assert.match(all, /(?:transcript|artifact discovery) 不接受 hardlink/)
+  })
+
+  await t.test('correction note symlink', (t) => {
+    const corrected = textCorrectedBindingFixture(t)
+    const notePath = path.join(corrected.episodeDir, 'recording-corrections.md')
+    const copyPath = path.join(corrected.episodeDir, 'correction-note-copy.bin')
+    fs.copyFileSync(notePath, copyPath)
+    fs.unlinkSync(notePath)
+    fs.symlinkSync(path.basename(copyPath), notePath)
+    const result = corrected.run()
+    const all = `${result.stdout}${result.stderr}`
+    assert.notEqual(result.status, 0, all)
+    assert.match(all, /(?:correction_note 不得經過|artifact discovery 不得靜默忽略) symlink/)
+  })
 })
 
 test('handoff 接受 bind-recording 已封存的 current card adaptation，不再拿 baseline card 誤判 drift', (t) => {

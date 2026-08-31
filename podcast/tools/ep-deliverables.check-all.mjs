@@ -74,7 +74,9 @@ const run = (script, args) => {
       encoding: 'utf8',
       stdio: ['ignore', 'pipe', 'pipe'],
     })
-    return { ok: true, out: out.trim().split('\n')[0] }
+    const lines = out.trim().split('\n').filter(Boolean)
+    const machineWarnings = lines.slice(1).filter((line) => /^WARN_[A-Z0-9_]+(?:\s|$)/u.test(line))
+    return { ok: true, out: [lines[0] ?? '', ...machineWarnings].join(' | ') }
   } catch (e) {
     const msg = `${e.stdout ?? ''}${e.stderr ?? ''}`.trim().split('\n').slice(0, 3).join('\n      ')
     return { ok: false, out: msg || String(e.message).slice(0, 200) }
@@ -221,6 +223,18 @@ for (const [label, script, args] of checks) {
   results.push([label, r.ok, r.out])
 }
 
+// Friday aggregate 必須把 weekly gate 納入同一個 exit code；review 只做技術檢查，
+// release-preflight 則要求資料覆蓋與人工簽核都完成。
+if (slot === 'fri') {
+  const weeklyStage = releasePreflight ? 'release' : 'review'
+  const r = run('check-weekly-taiwan-watch.mjs', [
+    epArg,
+    '--slot', slot,
+    '--stage', weeklyStage,
+  ])
+  results.push(['每週事件圖卡雙系列（資料覆蓋／人工簽核）', r.ok, r.out])
+}
+
 // EP44 起 producer 執行本身也要有 witness。這不是 artifact checker 的替代品：
 // receipt 綁 runner、contract 與產物 sha；下方各 gate 繼續驗 artifact 語意。
 const receiptSince = 44
@@ -340,13 +354,22 @@ if (fs.existsSync(sectorPath)) {
 {
   const hasHtml = fs.existsSync(path.join(podcastDir, epArg)) && (() => {
     const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).some((e) =>
-      e.isDirectory() ? walk(path.join(d, e.name)) : e.name.endsWith('.html'))
+      e.isDirectory() ? walk(path.join(d, e.name)) : /\.html?$/i.test(e.name))
     return walk(path.join(podcastDir, epArg))
   })()
   const epNo0 = Number(String(epArg).replace(/\D/g, '')) || 0
   if (hasHtml && epNo0 >= 40) {
     const r = run('check-card-qa.mjs', [epArg])
     results.push(['卡面視覺 QA（尺寸／溢出／裁字／安全區／星期／字型）', r.ok, r.out])
+    const htmls = []
+    const collectHtml = (dir) => fs.readdirSync(dir, { withFileTypes: true }).forEach((entry) => {
+      const full = path.join(dir, entry.name)
+      if (entry.isDirectory()) collectHtml(full)
+      else if (/\.html?$/iu.test(entry.name)) htmls.push(path.relative(podcastDir, full))
+    })
+    collectHtml(path.join(podcastDir, epArg))
+    const humanizer = run('check-humanizer.mjs', [...htmls, '--sync'])
+    results.push(['卡面 humanizer（已知翻案腔／路標／黑話／抒情詞）', humanizer.ok, humanizer.out])
   } else if (hasHtml) {
     results.push(['卡面視覺 QA（不適用）', true,
       `EP${epNo0} 早於機制生效集數 EP40（R33 建立）。實跑會抓到真缺陷（破折號、字型未載入、日期沒配星期），但那些是機制前的舊卡，回溯判紅只會讓人忽略 gate。`])
@@ -365,7 +388,9 @@ if (fs.existsSync(sectorPath)) {
   // 操作者就學會忽略它——跟 lint 規則加 since_episode 同一個道理。
   const epNo = Number(String(epArg).replace(/\D/g, '')) || 0
   const SINCE_CARD_BINDING = 40
-  if (hasPng && epNo >= SINCE_CARD_BINDING) {
+  // 生效後一律呼叫，由 child gate 的獨立 applicability oracle 決定 N/A。
+  // 若 aggregate 先用 current PNG 判斷，刪光 PNG 就會連 child gate 都繞過。
+  if (epNo >= SINCE_CARD_BINDING) {
     const r = run('check-card-source-alignment.mjs', [epArg])
     results.push(['卡圖 ↔ 資料源綁定（資料版本／renderer／像素）', r.ok, r.out])
   } else if (hasPng) {
@@ -413,19 +438,33 @@ if (fs.existsSync(sectorPath)) {
 // 有規格沒量測等於沒規格（同 SCRIPT-LEN 的教訓）。
 {
   const shortsPath = path.join(podcastDir, epArg, 'shorts.json')
+  const skippedPath = path.join(podcastDir, epArg, 'shorts-skipped.json')
   const timingPath = path.join(podcastDir, epArg, 'transcript-timing.json')
+  const hasShorts = fs.existsSync(shortsPath)
+  const hasSkipped = fs.existsSync(skippedPath)
+  const hasTiming = fs.existsSync(timingPath)
   const epNoS = Number(String(epArg).replace(/\D/g, '')) || 0
   const SINCE_SHORTS = 42
-  if (fs.existsSync(shortsPath) && fs.existsSync(timingPath)) {
+  if (hasShorts && hasSkipped) {
+    // 互斥必須在 child gate 之前驗：否則 shorts.json 一存在就會進第一個分支，
+    // shorts-skipped 分支內的同檔檢查永遠不可達，會把矛盾狀態判綠。
+    results.push(['短影音挑段', false,
+      `同時存在 shorts.json 與 shorts-skipped.json：「已挑片段」與「本集不出」是互斥決定`])
+  } else if (epNoS >= SINCE_SHORTS && !hasTiming && (hasShorts || hasSkipped)) {
+    results.push(['短影音挑段', false,
+      `有 ${hasShorts ? 'shorts.json' : 'shorts-skipped.json'} 卻缺 transcript-timing.json：無法驗證該決定綁定哪份逐字稿`])
+  } else if (hasShorts && hasTiming) {
     const r = run('check-shorts.mjs', [epArg])
     results.push(['短影音挑段（60-90s 預算／鉤子／兩層證據／錯誤數字）', r.ok, r.out])
+    const rendered = run('render-shorts.mjs', [epArg, '--check'])
+    results.push(['短影音本機標註版（exact render／receipt current）', rendered.ok, rendered.out])
   } else if (epNoS < SINCE_SHORTS) {
     results.push(['短影音挑段（不適用）', true,
       `EP${epNoS} 早於工具化集數 EP${SINCE_SHORTS}。當時是手標 Notion 逐字稿，沒有 transcript-timing.json 可對。`])
-  } else if (!fs.existsSync(timingPath)) {
+  } else if (!hasTiming) {
     results.push(['短影音挑段（不適用）', true,
       '尚未錄音／尚未轉逐字稿（無 transcript-timing.json）。錄完跑 tools/build-transcript.mjs。'])
-  } else if (fs.existsSync(path.join(podcastDir, epArg, 'shorts-skipped.json'))) {
+  } else if (hasSkipped) {
     // 「這集刻意不出短影音」跟「忘了挑」是兩件事，gate 原本只有後者，
     // 於是主持人決定不出的集數也會判紅——紅燈說謊比沒有紅燈更糟。
     // 要跳過必須留下具名決定與理由，不能用空 clips 的 shorts.json 混過去。
@@ -433,7 +472,7 @@ if (fs.existsSync(sectorPath)) {
     // 複製舊集的檔、或重轉逐字稿之後，這一關仍會假綠。決定是綁在
     // 「某一份逐字稿」上的，逐字稿換了就不是同一個決定。
     let skip = null
-    try { skip = JSON.parse(fs.readFileSync(path.join(podcastDir, epArg, 'shorts-skipped.json'), 'utf8')) } catch { /* 壞檔不豁免 */ }
+    try { skip = JSON.parse(fs.readFileSync(skippedPath, 'utf8')) } catch { /* 壞檔不豁免 */ }
     const timingSha = crypto.createHash('sha256').update(fs.readFileSync(timingPath)).digest('hex')
     const problems = []
     if (skip?.episode !== epArg) problems.push(`episode 必須是 ${epArg}（防止整份複製舊集）`)
@@ -443,16 +482,15 @@ if (fs.existsSync(sectorPath)) {
     if (skip?.transcript_timing_sha256 !== timingSha) {
       problems.push('transcript_timing_sha256 與 current transcript-timing.json 不符——逐字稿換過就不是同一個決定')
     }
-    if (fs.existsSync(shortsPath)) problems.push('同時存在 shorts.json 與 shorts-skipped.json：不出跟挑了是互斥的')
     const ok = problems.length === 0
     results.push([ok ? '短影音挑段（本集不出·已具名決定）' : '短影音挑段',
       ok,
       ok ? `${skip.decided_by}（${skip.decided_at}）：${skip.reason}`
          : `shorts-skipped.json 不合格：${problems.join('；')}`])
   } else {
-    // 有逐字稿卻沒挑段＝漏做，不是不適用。錄完必須挑 3-4 支（short-video-tagging.md）。
+    // 有逐字稿卻沒挑段＝漏做，不是不適用。錄完挑 2-4 支（shorts-policy.json）；不湊數。
     results.push(['短影音挑段', false,
-      `已有 ${epArg}/transcript-timing.json 但缺 shorts.json。錄完要挑 3-4 支，見 short-video-tagging.md。`
+      `已有 ${epArg}/transcript-timing.json 但缺 shorts.json。錄完要挑 2-4 支，見 shorts-policy.json 與 short-video-tagging.md。`
       + '本集若是刻意不出，放 shorts-skipped.json（decided_by＋reason）。'])
   }
 }
@@ -466,7 +504,9 @@ if (fs.existsSync(sectorPath)) {
     return walk(path.join(podcastDir, epArg))
   })()
   const epNo2 = Number(String(epArg).replace(/\D/g, '')) || 0
-  if (hasCards && epNo2 >= 40) {
+  // 生效後一律呼叫：HTML／manifest／planned carousel 都可能證明卡圖本應存在，
+  // aggregate 不得用「現在還剩幾張 image」替 child gate 判不適用。
+  if (epNo2 >= 40) {
     const r = run('check-visual-signoff.mjs', [epArg])
     results.push(['視覺簽核（人眼 receipt 綁 PNG 指紋）', r.ok, r.out])
     // 卡面製程收據（§Z 矩陣「只能靠人」那幾條 · 2026-08-04 接上）

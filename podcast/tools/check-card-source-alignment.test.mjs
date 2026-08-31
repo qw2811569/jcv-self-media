@@ -84,6 +84,62 @@ function writeStrictDeliverables(fixture, artifacts = {
   }, null, 2)}\n`)
 }
 
+function installRendererApprovalGates(fixture, { visualStatus = 0, processStatus = 0 } = {}) {
+  const toolsDir = path.join(fixture.podcastDir, 'tools')
+  fs.writeFileSync(
+    path.join(toolsDir, 'check-visual-signoff.mjs'),
+    `process.exit(${visualStatus})\n`,
+  )
+  fs.writeFileSync(
+    path.join(toolsDir, 'check-card-process.mjs'),
+    `process.exit(${processStatus})\n`,
+  )
+  fs.writeFileSync(path.join(fixture.epDir, 'visual-signoff.json'), '{"episode":"EP50","status":"PASS"}\n')
+  fs.writeFileSync(path.join(fixture.epDir, 'card-process-receipt.json'), '{"episode":"EP50","status":"PASS"}\n')
+}
+
+function rendererSubjectSha(result) {
+  const all = `${result.stdout}${result.stderr}`
+  return all.match(/RENDERER_REBASELINE_SUBJECT_SHA256=([a-f0-9]{64})/u)?.[1] ?? null
+}
+
+function writeRendererReview(fixture, filename, { reviewer, subjectSha, decision = 'PASS' }) {
+  const reviewsDir = path.join(fixture.epDir, 'reviews')
+  fs.mkdirSync(reviewsDir, { recursive: true })
+  const rel = `reviews/${filename}`
+  fs.writeFileSync(path.join(fixture.epDir, rel), [
+    'RENDERER_REBASELINE_REVIEW: v1',
+    `REVIEWER: ${reviewer}`,
+    `REVIEW_SUBJECT_SHA256: ${subjectSha}`,
+    `DECISION: ${decision}`,
+    '',
+  ].join('\n'))
+  return rel
+}
+
+function makeRendererDriftFixture(t, { visualStatus = 0, processStatus = 0, withFont = false } = {}) {
+  const fixture = makeFixture(t, { episode: 'ep50' })
+  writeStrictDeliverables(fixture)
+  const renderer = path.join(fixture.cardDir, 'shot.mjs')
+  fs.writeFileSync(renderer, 'export const rendererVersion = 1\n')
+  const font = withFont ? installLocalFontFixture(fixture, 'font-v1') : null
+  assert.equal(fixture.run('--record').status, 0)
+  fs.writeFileSync(renderer, 'export const rendererVersion = 2\n')
+  installRendererApprovalGates(fixture, { visualStatus, processStatus })
+  const receiptPath = path.join(fixture.epDir, 'card-render-receipt.json')
+  return { fixture, renderer, font, receiptPath, beforeReceipt: fs.readFileSync(receiptPath) }
+}
+
+function probeRendererReviewSubject(fixture, receiptPath, reason = 'approved renderer correction') {
+  const before = fs.readFileSync(receiptPath)
+  const probe = fixture.run('--record', '--renderer-rebaseline', '--reason', reason)
+  const subjectSha = rendererSubjectSha(probe)
+  assert.equal(probe.status, 2, `${probe.stdout}${probe.stderr}`)
+  assert.ok(subjectSha, `${probe.stdout}${probe.stderr}`)
+  assert.deepEqual(fs.readFileSync(receiptPath), before)
+  return subjectSha
+}
+
 function commitReceiptOracle(fixture) {
   for (const args of [
     ['init', '-q'],
@@ -758,9 +814,9 @@ test('EP50 current 新增 shared dependency path 也必須紅', (t) => {
   assert.equal(fixture.run('--record').status, 0)
   const fixtureTool = path.join(fixture.podcastDir, 'tools', 'check-card-source-alignment.mjs')
   const beforeTool = fs.readFileSync(fixtureTool, 'utf8')
-  const anchor = '  const common = [\n'
+  const anchor = 'const COMMON_RENDER_FILES = Object.freeze([\n'
   assert.ok(beforeTool.includes(anchor))
-  fs.writeFileSync(fixtureTool, beforeTool.replace(anchor, `${anchor}    'tools/new-shared-renderer.mjs',\n`))
+  fs.writeFileSync(fixtureTool, beforeTool.replace(anchor, `${anchor}  'tools/new-shared-renderer.mjs',\n`))
   const verify = fixture.run()
   const all = `${verify.stdout}${verify.stderr}`
   assert.equal(verify.status, 1, all)
@@ -1067,6 +1123,262 @@ for (const role of ['weekly_taiwan_watch', 'weekly_event_review']) {
     assert.match(all, /renderer 指紋變了/)
   })
 }
+
+test('EP50 普通 record 不得洗掉 episode-local renderer 漂移', (t) => {
+  const fixture = makeFixture(t, { episode: 'ep50' })
+  writeStrictDeliverables(fixture)
+  const renderer = path.join(fixture.cardDir, 'shot.mjs')
+  fs.writeFileSync(renderer, 'export const rendererVersion = 1\n')
+  assert.equal(fixture.run('--record').status, 0)
+  const receiptPath = path.join(fixture.epDir, 'card-render-receipt.json')
+  const beforeReceipt = fs.readFileSync(receiptPath)
+
+  fs.writeFileSync(renderer, 'export const rendererVersion = 2\n')
+  const rerecord = fixture.run('--record')
+  const all = `${rerecord.stdout}${rerecord.stderr}`
+  assert.equal(rerecord.status, 1, all)
+  assert.match(all, /episode_local|renderer.*drift|renderer.*漂移/i)
+  assert.deepEqual(fs.readFileSync(receiptPath), beforeReceipt)
+})
+
+test('EP50 顯式 renderer rebaseline 以兩份 review 與 current gates append audit 後 verify 通過', (t) => {
+  const fixture = makeFixture(t, { episode: 'ep50' })
+  writeStrictDeliverables(fixture)
+  const renderer = path.join(fixture.cardDir, 'shot.mjs')
+  fs.writeFileSync(renderer, 'export const rendererVersion = 1\n')
+  assert.equal(fixture.run('--record').status, 0)
+  fs.writeFileSync(renderer, 'export const rendererVersion = 2\n')
+  installRendererApprovalGates(fixture)
+
+  const probe = fixture.run(
+    '--record', '--renderer-rebaseline', '--reason', 'approved renderer correction',
+  )
+  const subjectSha = rendererSubjectSha(probe)
+  assert.equal(probe.status, 2, `${probe.stdout}${probe.stderr}`)
+  assert.ok(subjectSha, `${probe.stdout}${probe.stderr}`)
+  const codexReview = writeRendererReview(fixture, 'codex-renderer.md', {
+    reviewer: 'Codex', subjectSha,
+  })
+  const claudeReview = writeRendererReview(fixture, 'claude-renderer.md', {
+    reviewer: 'Claude CLI', subjectSha,
+  })
+
+  const accepted = fixture.run(
+    '--record', '--renderer-rebaseline', '--reason', 'approved renderer correction',
+    '--review-evidence', codexReview, '--review-evidence', claudeReview,
+  )
+  assert.equal(accepted.status, 0, `${accepted.stdout}${accepted.stderr}`)
+  assert.equal(rendererSubjectSha(accepted), subjectSha)
+  const receipt = JSON.parse(fs.readFileSync(path.join(fixture.epDir, 'card-render-receipt.json'), 'utf8'))
+  assert.equal(receipt.audit_history.length, 1)
+  const audit = receipt.audit_history[0]
+  assert.equal(audit.action, 'renderer_fingerprint_rebaseline')
+  assert.equal(audit.reason, 'approved renderer correction')
+  assert.equal(audit.subject_sha256, subjectSha)
+  assert.notDeepEqual(audit.subject.before, audit.subject.after)
+  assert.deepEqual(audit.subject.affected_roles, ['friday_carousel'])
+  assert.deepEqual(audit.review_evidence.map((entry) => entry.family).sort(), [
+    'anthropic/claude',
+    'openai/codex',
+  ])
+
+  const verify = fixture.run()
+  assert.equal(verify.status, 0, `${verify.stdout}${verify.stderr}`)
+})
+
+test('EP50 合法 renderer audit 的 subject 或 subject_sha256 被手改後 verify 必紅', (t) => {
+  const { fixture, receiptPath } = makeRendererDriftFixture(t)
+  const reason = 'approved renderer correction'
+  const subjectSha = probeRendererReviewSubject(fixture, receiptPath, reason)
+  const codexReview = writeRendererReview(fixture, 'codex-audit-tamper.md', {
+    reviewer: 'Codex', subjectSha,
+  })
+  const claudeReview = writeRendererReview(fixture, 'claude-audit-tamper.md', {
+    reviewer: 'Claude CLI', subjectSha,
+  })
+  const accepted = fixture.run(
+    '--record', '--renderer-rebaseline', '--reason', reason,
+    '--review-evidence', codexReview, '--review-evidence', claudeReview,
+  )
+  assert.equal(accepted.status, 0, `${accepted.stdout}${accepted.stderr}`)
+  const acceptedBytes = fs.readFileSync(receiptPath)
+
+  for (const [label, mutate] of [
+    ['direct subject SHA mismatch', (audit) => { audit.subject_sha256 = '0'.repeat(64) }],
+    ['subject.after transition tamper', (audit) => {
+      audit.subject.after.episode_local[0] = audit.subject.after.episode_local[0]
+        .replace(/:[a-f0-9]{16}$/u, ':ffffffffffffffff')
+    }],
+  ]) {
+    const receipt = JSON.parse(acceptedBytes.toString('utf8'))
+    mutate(receipt.audit_history.at(-1))
+    fs.writeFileSync(receiptPath, `${JSON.stringify(receipt, null, 2)}\n`)
+    const tamperedBytes = fs.readFileSync(receiptPath)
+    const verify = fixture.run()
+    const all = `${verify.stdout}${verify.stderr}`
+    assert.equal(verify.status, 1, `${label}: ${all}`)
+    assert.match(all, /subject_sha256 沒有 exact bind subject/)
+    assert.deepEqual(fs.readFileSync(receiptPath), tamperedBytes, `${label}: verify 不得改寫 receipt`)
+  }
+  fs.writeFileSync(receiptPath, acceptedBytes)
+})
+
+test('EP50 renderer rebaseline 不得把 shared renderer 檔案刪除洗成 absent baseline', (t) => {
+  const fixture = makeFixture(t, { episode: 'ep50' })
+  writeStrictDeliverables(fixture)
+  const renderer = path.join(fixture.podcastDir, 'tools', 'lib', 'episode-artifacts.mjs')
+  fs.writeFileSync(renderer, 'export const rendererVersion = 1\n')
+  assert.equal(fixture.run('--record').status, 0)
+  const receiptPath = path.join(fixture.epDir, 'card-render-receipt.json')
+  const before = fs.readFileSync(receiptPath)
+  fs.unlinkSync(renderer)
+  installRendererApprovalGates(fixture)
+
+  const rejected = fixture.run(
+    '--record', '--renderer-rebaseline', '--reason', 'must not accept deleted renderer',
+  )
+  const all = `${rejected.stdout}${rejected.stderr}`
+  assert.equal(rejected.status, 1, all)
+  assert.match(all, /absent|renderer.*(?:新增|刪除|path)/iu)
+  assert.deepEqual(fs.readFileSync(receiptPath), before)
+})
+
+test('EP50 renderer rebaseline no-op 必須拒絕且 receipt bytes 不變', (t) => {
+  const fixture = makeFixture(t, { episode: 'ep50' })
+  writeStrictDeliverables(fixture)
+  fs.writeFileSync(path.join(fixture.cardDir, 'shot.mjs'), 'export const rendererVersion = 1\n')
+  assert.equal(fixture.run('--record').status, 0)
+  installRendererApprovalGates(fixture)
+  const receiptPath = path.join(fixture.epDir, 'card-render-receipt.json')
+  const before = fs.readFileSync(receiptPath)
+
+  const rejected = fixture.run('--record', '--renderer-rebaseline', '--reason', 'nothing changed')
+  assert.equal(rejected.status, 2, `${rejected.stdout}${rejected.stderr}`)
+  assert.match(`${rejected.stdout}${rejected.stderr}`, /沒有變更|no.?op/iu)
+  assert.deepEqual(fs.readFileSync(receiptPath), before)
+})
+
+test('EP50 renderer rebaseline 缺 reason 必須拒絕且 receipt bytes 不變', (t) => {
+  const { fixture, receiptPath, beforeReceipt } = makeRendererDriftFixture(t)
+  const rejected = fixture.run('--record', '--renderer-rebaseline')
+  assert.equal(rejected.status, 2, `${rejected.stdout}${rejected.stderr}`)
+  assert.match(`${rejected.stdout}${rejected.stderr}`, /缺必要參數.*--reason/)
+  assert.deepEqual(fs.readFileSync(receiptPath), beforeReceipt)
+})
+
+test('EP50 renderer rebaseline 只有一份 evidence 必須拒絕且 receipt bytes 不變', (t) => {
+  const { fixture, receiptPath, beforeReceipt } = makeRendererDriftFixture(t)
+  const subjectSha = probeRendererReviewSubject(fixture, receiptPath)
+  const codexReview = writeRendererReview(fixture, 'codex-only.md', { reviewer: 'Codex', subjectSha })
+  const rejected = fixture.run(
+    '--record', '--renderer-rebaseline', '--reason', 'approved renderer correction',
+    '--review-evidence', codexReview,
+  )
+  assert.equal(rejected.status, 2, `${rejected.stdout}${rejected.stderr}`)
+  assert.match(`${rejected.stdout}${rejected.stderr}`, /恰好兩份/)
+  assert.deepEqual(fs.readFileSync(receiptPath), beforeReceipt)
+})
+
+for (const [label, makeEvidence, expected] of [
+  ['兩份同 family', (fixture, subjectSha) => [
+    writeRendererReview(fixture, 'codex-a.md', { reviewer: 'Codex', subjectSha }),
+    writeRendererReview(fixture, 'codex-b.md', { reviewer: 'Codex Agent', subjectSha }),
+  ], /Codex 與 Claude provider family 各一份/],
+  ['同檔重複', (fixture, subjectSha) => {
+    const rel = writeRendererReview(fixture, 'codex-duplicate.md', { reviewer: 'Codex', subjectSha })
+    return [rel, rel]
+  }, /不同檔案|provider family/],
+  ['subject SHA 竄改', (fixture, subjectSha) => [
+    writeRendererReview(fixture, 'codex-stale-subject.md', { reviewer: 'Codex', subjectSha: '0'.repeat(64) }),
+    writeRendererReview(fixture, 'claude-current-subject.md', { reviewer: 'Claude CLI', subjectSha }),
+  ], /REVIEW_SUBJECT_SHA256 沒有 exact bind/],
+  ['DECISION BLOCK', (fixture, subjectSha) => [
+    writeRendererReview(fixture, 'codex-block.md', { reviewer: 'Codex', subjectSha, decision: 'BLOCK' }),
+    writeRendererReview(fixture, 'claude-pass.md', { reviewer: 'Claude CLI', subjectSha }),
+  ], /DECISION 必須是 PASS/],
+]) {
+  test(`EP50 renderer rebaseline ${label} 必須拒絕且 receipt bytes 不變`, (t) => {
+    const { fixture, receiptPath, beforeReceipt } = makeRendererDriftFixture(t)
+    const subjectSha = probeRendererReviewSubject(fixture, receiptPath)
+    const evidence = makeEvidence(fixture, subjectSha)
+    const rejected = fixture.run(
+      '--record', '--renderer-rebaseline', '--reason', 'approved renderer correction',
+      ...evidence.flatMap((rel) => ['--review-evidence', rel]),
+    )
+    assert.equal(rejected.status, 1, `${rejected.stdout}${rejected.stderr}`)
+    assert.match(`${rejected.stdout}${rejected.stderr}`, expected)
+    assert.deepEqual(fs.readFileSync(receiptPath), beforeReceipt)
+  })
+}
+
+for (const [label, gateStatuses] of [
+  ['visual-signoff gate exit 1', { visualStatus: 1, processStatus: 0 }],
+  ['card-process gate exit 1', { visualStatus: 0, processStatus: 1 }],
+]) {
+  test(`EP50 renderer rebaseline ${label} 必須拒絕且 receipt bytes 不變`, (t) => {
+    const { fixture, receiptPath, beforeReceipt } = makeRendererDriftFixture(t, gateStatuses)
+    const rejected = fixture.run(
+      '--record', '--renderer-rebaseline', '--reason', 'approved renderer correction',
+    )
+    assert.equal(rejected.status, 1, `${rejected.stdout}${rejected.stderr}`)
+    assert.match(`${rejected.stdout}${rejected.stderr}`, /visual-signoff\/card-process 未同時 PASS/)
+    assert.deepEqual(fs.readFileSync(receiptPath), beforeReceipt)
+  })
+}
+
+test('EP50 renderer rebaseline 同時新增 shared dependency path 必須拒絕且 receipt bytes 不變', (t) => {
+  const { fixture, receiptPath, beforeReceipt } = makeRendererDriftFixture(t)
+  const fixtureTool = path.join(fixture.podcastDir, 'tools', 'check-card-source-alignment.mjs')
+  const beforeTool = fs.readFileSync(fixtureTool, 'utf8')
+  const anchor = 'const COMMON_RENDER_FILES = Object.freeze([\n'
+  assert.ok(beforeTool.includes(anchor))
+  fs.writeFileSync(fixtureTool, beforeTool.replace(anchor, `${anchor}  'tools/new-shared-renderer.mjs',\n`))
+
+  const rejected = fixture.run(
+    '--record', '--renderer-rebaseline', '--reason', 'must not accept dependency addition',
+  )
+  assert.equal(rejected.status, 1, `${rejected.stdout}${rejected.stderr}`)
+  assert.match(`${rejected.stdout}${rejected.stderr}`, /shared_dependency_paths|map size、key/)
+  assert.deepEqual(fs.readFileSync(receiptPath), beforeReceipt)
+})
+
+test('EP50 renderer rebaseline 不得豁免 role remap', (t) => {
+  const { fixture, receiptPath, beforeReceipt } = makeRendererDriftFixture(t)
+  writeStrictDeliverables(fixture, { weekly_taiwan_watch: { cover: 'cards/card.png' } })
+  const rejected = fixture.run(
+    '--record', '--renderer-rebaseline', '--reason', 'must not accept role remap',
+  )
+  assert.equal(rejected.status, 1, `${rejected.stdout}${rejected.stderr}`)
+  assert.match(`${rejected.stdout}${rejected.stderr}`, /card→role exact mapping|role remap/)
+  assert.deepEqual(fs.readFileSync(receiptPath), beforeReceipt)
+})
+
+test('EP50 renderer review subject 後發生 unrelated source drift 必須拒絕且 receipt bytes 不變', (t) => {
+  const { fixture, receiptPath, beforeReceipt } = makeRendererDriftFixture(t)
+  const subjectSha = probeRendererReviewSubject(fixture, receiptPath)
+  const codexReview = writeRendererReview(fixture, 'codex-before-source-drift.md', { reviewer: 'Codex', subjectSha })
+  const claudeReview = writeRendererReview(fixture, 'claude-before-source-drift.md', { reviewer: 'Claude CLI', subjectSha })
+  fs.writeFileSync(path.join(fixture.cardDir, 'card-data.json'), '{"version":2}\n')
+
+  const rejected = fixture.run(
+    '--record', '--renderer-rebaseline', '--reason', 'approved renderer correction',
+    '--review-evidence', codexReview, '--review-evidence', claudeReview,
+  )
+  assert.equal(rejected.status, 1, `${rejected.stdout}${rejected.stderr}`)
+  assert.match(`${rejected.stdout}${rejected.stderr}`, /REVIEW_SUBJECT_SHA256 沒有 exact bind/)
+  assert.deepEqual(fs.readFileSync(receiptPath), beforeReceipt)
+})
+
+test('EP50 renderer rebaseline 不得豁免 font drift', (t) => {
+  const { fixture, font, receiptPath, beforeReceipt } = makeRendererDriftFixture(t, { withFont: true })
+  fs.writeFileSync(font.fontPath, Buffer.from('font-v2'))
+  const rejected = fixture.run(
+    '--record', '--renderer-rebaseline', '--reason', 'must not accept font drift',
+  )
+  assert.equal(rejected.status, 1, `${rejected.stdout}${rejected.stderr}`)
+  assert.match(`${rejected.stdout}${rejected.stderr}`, /font-rebaseline|font set 已改變/)
+  assert.deepEqual(fs.readFileSync(receiptPath), beforeReceipt)
+})
 
 test('mutation：非空 cards + current/receipt source population 都是 0 時必紅', (t) => {
   const fixture = makeFixture(t)

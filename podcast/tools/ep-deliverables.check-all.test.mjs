@@ -65,7 +65,7 @@ const WED_GATE_COUNT = 20
 
 const CALL_LOG_ENV = 'CHECK_ALL_TEST_CALL_LOG'
 
-function stubSource(name, { fail = false } = {}) {
+function stubSource(name, { fail = false, warning = false } = {}) {
   // stub 記下 argv 與 cwd。argv 驗 aggregate 怎麼呼叫它；cwd 驗 aggregate 有沒有把
   // child 放在 podcastDir 下跑——拿掉 production 的 `cwd: podcastDir` 而測試不紅，
   // 就是漏掉的牙齒。
@@ -74,7 +74,8 @@ function stubSource(name, { fail = false } = {}) {
     `{ script: '${name}', args: process.argv.slice(2), cwd: process.cwd() }) + '\\n')\n` +
     (fail
       ? `console.error('STUB FAIL ${name}')\nprocess.exit(1)\n`
-      : `console.log('STUB PASS ${name}')\n`)
+      : `console.log('STUB PASS ${name}')\n` +
+        (warning ? `console.log('WARN_CARD_PROCESS_LEGACY_STATUS legacy 未宣告 status count=7')\n` : ''))
 }
 
 function createCase(name, {
@@ -85,9 +86,14 @@ function createCase(name, {
   epArg = 'ep39',
   omitStubs = [],
   failingStubs = [],
+  warningStubs = [],
   omitCapabilities = [],
   includeRevealScan = false,
   includeRevealScanArtifact = true,
+  includeConflictingShortsDecision = false,
+  omitTimingForConflictingShortsDecision = false,
+  includeShortsWithoutTiming = false,
+  includeValidShortsDecision = false,
 }) {
   const podcastDir = path.join(scratch, name, 'podcast')
   const isolatedTools = path.join(podcastDir, 'tools')
@@ -155,10 +161,14 @@ function createCase(name, {
   )
     const stubScripts = new Set(EXPECTED_WED_INVOCATIONS.map(([script]) => script))
   if (Number(epArg.replace(/\D/gu, '')) >= 42) stubScripts.add('check-holdings-signoff.mjs')
+  if (includeValidShortsDecision) {
+    stubScripts.add('check-shorts.mjs')
+    stubScripts.add('render-shorts.mjs')
+  }
   // producer 收據要求 weeklyScorecard 的 .html 存在；.html 一存在，check-all 就認定這集有卡，
   // 連帶把卡面三關拉進來。那三關不是這支測試要驗的東西，一併 stub。
   if (Number(epArg.replace(/\D/gu, '')) >= 44) {
-    for (const script of ['check-card-qa.mjs', 'check-visual-signoff.mjs', 'check-card-process.mjs', 'check-card-source-alignment.mjs']) {
+    for (const script of ['check-card-qa.mjs', 'check-humanizer.mjs', 'check-visual-signoff.mjs', 'check-card-process.mjs', 'check-card-source-alignment.mjs']) {
       stubScripts.add(script)
     }
   }
@@ -166,6 +176,7 @@ function createCase(name, {
     if (omitStubs.includes(script)) continue
     writeFileSync(path.join(isolatedTools, script), stubSource(script, {
       fail: failingStubs.includes(script),
+      warning: warningStubs.includes(script),
     }))
   }
   for (const capability of ['collect-market-pack.mjs', 'collect-sector-board.mjs']) {
@@ -187,6 +198,30 @@ function createCase(name, {
   }
   if (includeMarketPack) writeFileSync(path.join(episodeDir, 'market-pack.json'), '{}')
   if (includeSectorBoard) writeFileSync(path.join(episodeDir, 'sector-board.json'), '{}')
+  if (includeConflictingShortsDecision) {
+    if (!omitTimingForConflictingShortsDecision) {
+      writeFileSync(path.join(episodeDir, 'transcript-timing.json'), JSON.stringify({ cues: [] }))
+    }
+    writeFileSync(path.join(episodeDir, 'shorts.json'), JSON.stringify({ episode: epArg, clips: [] }))
+    writeFileSync(path.join(episodeDir, 'shorts-skipped.json'), JSON.stringify({
+      episode: epArg,
+      decided_by: '測試者',
+      decided_at: '2026-01-07',
+      reason: '合成測試的具名跳過理由',
+      transcript_timing_sha256: omitTimingForConflictingShortsDecision
+        ? '0'.repeat(64)
+        : createHash('sha256')
+          .update(readFileSync(path.join(episodeDir, 'transcript-timing.json')))
+          .digest('hex'),
+    }))
+  }
+  if (includeShortsWithoutTiming) {
+    writeFileSync(path.join(episodeDir, 'shorts.json'), JSON.stringify({ episode: epArg, clips: [] }))
+  }
+  if (includeValidShortsDecision) {
+    writeFileSync(path.join(episodeDir, 'transcript-timing.json'), JSON.stringify({ cues: [] }))
+    writeFileSync(path.join(episodeDir, 'shorts.json'), JSON.stringify({ episode: epArg, clips: [] }))
+  }
 
   // EP44 起 check-all 會驗 producer 收據（check-all.mjs 的 receiptSince=44）。
   // fixture 用 ep46／ep47 這種真集號時就會走進那一關，所以要備一份合成收據；
@@ -360,6 +395,18 @@ test('child gate 存在但執行失敗時要判紅，並把它的輸出帶出來
   )
   // 一支 gate 紅不該讓後面的 gate 不跑
   assert.deepEqual(result.calls, EXPECTED_WED_INVOCATIONS)
+})
+
+test('成功 child 的 machine warning 仍要穿過 aggregate，不能只留 stdout 第一行', () => {
+  const result = runWedCase('child-warning-visible', {
+    includeMarketPack: true,
+    includeSectorBoard: true,
+    epArg: 'ep48',
+    warningStubs: ['check-card-process.mjs'],
+  })
+
+  assert.equal(result.status, 0, result.all)
+  assert.match(result.all, /WARN_CARD_PROCESS_LEGACY_STATUS legacy 未宣告 status count=7/)
 })
 
 test('缺 return-basis.config.json 時報酬口徑要判紅，不是靜默跳過', () => {
@@ -543,6 +590,56 @@ test('shorts-skipped 要綁集號、日期與那一份逐字稿，且與 shorts.
   ]) {
     assert.ok(block.includes(needle), `shorts-skipped 檢查缺「${needle}」：${why}`)
   }
+})
+
+test('runtime：shorts.json 與 shorts-skipped.json 同在時不得先跑 child gate 繞過互斥', () => {
+  const result = runWedCase('shorts-mutual-exclusion', {
+    includeMarketPack: true,
+    includeSectorBoard: true,
+    epArg: 'ep47',
+    includeConflictingShortsDecision: true,
+  })
+
+  assert.equal(result.status, 1, result.all)
+  assert.match(result.all, /同時存在 shorts\.json 與 shorts-skipped\.json/)
+  assert.ok(!result.calls.some(([script]) => script === 'check-shorts.mjs'), result.all)
+})
+
+test('runtime：互斥狀態就算連 timing 也沒有，仍要先判紅而非 N/A', () => {
+  const result = runWedCase('shorts-mutual-exclusion-without-timing', {
+    includeMarketPack: true,
+    includeSectorBoard: true,
+    epArg: 'ep47',
+    includeConflictingShortsDecision: true,
+    omitTimingForConflictingShortsDecision: true,
+  })
+  assert.equal(result.status, 1, result.all)
+  assert.match(result.all, /同時存在 shorts\.json 與 shorts-skipped\.json/)
+  assert.doesNotMatch(result.all, /尚未錄音／尚未轉逐字稿/)
+})
+
+test('runtime：有 shorts.json 卻沒有 timing 是壞狀態，不得說尚未開始', () => {
+  const result = runWedCase('shorts-without-timing', {
+    includeMarketPack: true,
+    includeSectorBoard: true,
+    epArg: 'ep47',
+    includeShortsWithoutTiming: true,
+  })
+  assert.equal(result.status, 1, result.all)
+  assert.match(result.all, /有 shorts\.json 卻缺 transcript-timing\.json/)
+  assert.doesNotMatch(result.all, /尚未錄音／尚未轉逐字稿/)
+})
+
+test('runtime：shorts 定案後同時驗 mechanics 與本機 render receipt', () => {
+  const result = runWedCase('shorts-check-and-render', {
+    includeMarketPack: true,
+    includeSectorBoard: true,
+    epArg: 'ep47',
+    includeValidShortsDecision: true,
+  })
+  assert.equal(result.status, 0, result.all)
+  assert.ok(result.calls.some((call) => call[0] === 'check-shorts.mjs' && call[1] === 'ep47'), result.all)
+  assert.ok(result.calls.some((call) => call[0] === 'render-shorts.mjs' && call[1] === 'ep47' && call[2] === '--check'), result.all)
 })
 
 

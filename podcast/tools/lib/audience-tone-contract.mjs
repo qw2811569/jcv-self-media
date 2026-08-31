@@ -19,6 +19,16 @@ import {
   recordingCardKind,
   recordingReviewEvidenceErrors,
 } from './recording-adaptation-chain.mjs'
+import {
+  RECORDING_TEXT_CORRECTION_CLAIM_MODE,
+  RECORDING_TEXT_CORRECTION_CHAIN_HEAD_ANCHOR_KEYS,
+  RECORDING_TEXT_CORRECTION_CHAIN_ROOT_ANCHOR_KEYS,
+  RECORDING_TEXT_CORRECTION_CHAIN_SCHEMA,
+  RECORDING_TEXT_CORRECTION_REVISION_KEYS,
+  RECORDING_TEXT_CORRECTION_ROOT_KEYS,
+  recordingTextCorrectionReceiptSha256,
+  recordingTextCorrectionReviewEvidenceErrors,
+} from './recording-text-correction-chain.mjs'
 
 export const AUDIENCE_BRIEF_SCHEMA = 'audience-brief/v1'
 export const AUDIENCE_SIGNOFF_SCHEMA = 'audience-tone-signoff/v2'
@@ -1190,6 +1200,289 @@ function validateRecordingAdaptations({ binding, episodeDir, podcastDir, errors 
   return adaptedScopes
 }
 
+function validateRecordingTextTargetList(targets, label, errors) {
+  if (!Array.isArray(targets) || !targets.length) {
+    errors.push(`${label} 必須是非空 array`)
+    return
+  }
+  const seen = new Set()
+  for (const [index, target] of targets.entries()) {
+    const targetLabel = `${label}[${index}]`
+    if (!isObject(target)) {
+      errors.push(`${targetLabel} 必須是 object`)
+      continue
+    }
+    exactKeys(target, ['kind', 'rel', 'sha256', 'bytes'], targetLabel, errors)
+    if (target.kind !== 'text'
+      || !textIsReady(target.rel)
+      || path.posix.isAbsolute(target.rel) || target.rel.includes('\\')
+      || path.posix.normalize(target.rel) !== target.rel || target.rel === '..'
+      || !/^[a-f0-9]{64}$/i.test(String(target.sha256 ?? ''))
+      || !Number.isInteger(target.bytes) || target.bytes < 0) {
+      errors.push(`${targetLabel} 必須是含合法指紋的 canonical text target`)
+      continue
+    }
+    if (seen.has(target.rel)) errors.push(`${targetLabel}.rel 重複：${target.rel}`)
+    seen.add(target.rel)
+  }
+}
+
+function recordingSameRelSet(left, right) {
+  if (!Array.isArray(left) || !Array.isArray(right)) return false
+  const a = left.map((target) => target?.rel).sort()
+  const b = right.map((target) => target?.rel).sort()
+  return a.length === b.length && a.every((rel, index) => rel === b[index])
+}
+
+function validateRecordingTextCorrections({ binding, episodeDir, errors }) {
+  if (binding.post_record_text_corrections === undefined) return new Set()
+  if (!Array.isArray(binding.post_record_text_corrections)) {
+    errors.push('recording-binding.json post_record_text_corrections 必須是陣列')
+    return new Set()
+  }
+  const chains = new Map()
+  const targetOwners = new Map()
+  for (const [index, correction] of binding.post_record_text_corrections.entries()) {
+    const label = `recording-binding.post_record_text_corrections[${index}]`
+    const localErrors = []
+    if (!isObject(correction)) {
+      errors.push(`${label} 必須是 object`)
+      continue
+    }
+    const correctionId = correction.correction_id
+    if (typeof correctionId !== 'string' || !/^[A-Za-z0-9][A-Za-z0-9._-]{2,127}$/.test(correctionId)) {
+      localErrors.push(`${label}.correction_id 不合法`)
+    }
+    const chain = typeof correctionId === 'string' ? (chains.get(correctionId) ?? []) : []
+    const previous = chain.at(-1)
+    exactKeys(
+      correction,
+      previous ? RECORDING_TEXT_CORRECTION_REVISION_KEYS : RECORDING_TEXT_CORRECTION_ROOT_KEYS,
+      previous ? `${label} revision receipt` : `${label} root receipt`,
+      localErrors,
+    )
+    const revision = previous ? correction.revision : 1
+    if (previous) {
+      if (!Number.isInteger(correction.revision) || correction.revision !== previous.revision + 1) {
+        localErrors.push(`${label}.revision chain 版本必須是 ${previous.revision + 1}`)
+      }
+      if (correction.supersedes_receipt_sha256 !== recordingTextCorrectionReceiptSha256(previous.entry)) {
+        localErrors.push(`${label}.supersedes_receipt_sha256 不一致，text correction revision chain 斷裂`)
+      }
+    }
+    if (correction.claim_mode !== RECORDING_TEXT_CORRECTION_CLAIM_MODE) {
+      localErrors.push(`${label}.claim_mode 必須是 ${RECORDING_TEXT_CORRECTION_CLAIM_MODE}`)
+    }
+    for (const field of ['reason', 'accepted_at']) {
+      if (!textIsReady(correction[field])) localErrors.push(`${label}.${field} 未完成`)
+    }
+    validateRecordingTextTargetList(correction.old_targets, `${label}.old_targets`, localErrors)
+    validateRecordingTextTargetList(correction.current_targets, `${label}.current_targets`, localErrors)
+    if (Array.isArray(correction.old_targets) && Array.isArray(correction.current_targets)) {
+      if (!recordingSameRelSet(correction.old_targets, correction.current_targets)) {
+        localErrors.push(`${label} old/current target rels 必須完全相同`)
+      }
+      const rels = new Set(correction.old_targets.map((target) => target?.rel).filter(Boolean))
+      const expectedOld = binding.targets.filter((target) => isObject(target)
+        && target.kind === 'text' && rels.has(target.rel))
+      if (!expectedOld.length || expectedOld.length !== rels.size
+        || !recordingTargetSetMatches(correction.old_targets, expectedOld)) {
+        localErrors.push(`${label}.old_targets 必須精確等於原錄音 binding baseline`)
+      }
+      if (!previous && recordingTargetSetMatches(correction.old_targets, correction.current_targets)) {
+        localErrors.push(`${label} 沒有真實 text drift，不需要 receipt`)
+      }
+      if (!previous) {
+        for (const rel of rels) {
+          const owner = targetOwners.get(rel)
+          if (owner) localErrors.push(`${label} target 重疊：${rel} 已屬於 ${owner}`)
+          else targetOwners.set(rel, correctionId)
+        }
+      } else {
+        if (!recordingSameRelSet(previous.entry.current_targets, correction.current_targets)) {
+          localErrors.push(`${label} revision 不得擴張或縮減 target set`)
+        }
+        if (recordingTargetSetMatches(previous.entry.current_targets, correction.current_targets)) {
+          localErrors.push(`${label} revision ${revision} 沒有 current text 變更`)
+        }
+      }
+    }
+
+    validateRecordingReceiptFile({
+      receipt: correction.correction_note,
+      episodeDir,
+      label: `${label}.correction_note`,
+      errors: localErrors,
+      extensions: ['.md', '.json'],
+    })
+    if (!Array.isArray(correction.authority_artifacts) || !correction.authority_artifacts.length) {
+      localErrors.push(`${label}.authority_artifacts 至少一筆`)
+    } else {
+      const authorityRels = new Set()
+      for (const [authorityIndex, authority] of correction.authority_artifacts.entries()) {
+        const authorityLabel = `${label}.authority_artifacts[${authorityIndex}]`
+        validateRecordingReceiptFile({
+          receipt: authority,
+          episodeDir,
+          label: authorityLabel,
+          errors: localErrors,
+          extensions: ['.md', '.json'],
+        })
+        if (isObject(authority) && authorityRels.has(authority.rel)) {
+          localErrors.push(`${authorityLabel}.rel 重複：${authority.rel}`)
+        }
+        if (isObject(authority)) authorityRels.add(authority.rel)
+      }
+    }
+    const reviewEvidenceFile = validateRecordingReceiptFile({
+      receipt: correction.review_evidence,
+      episodeDir,
+      label: `${label}.review_evidence`,
+      errors: localErrors,
+      extensions: ['.md', '.json'],
+    })
+    if (chain.some(({ entry: prior }) => prior.review_evidence?.rel === correction.review_evidence?.rel
+      || prior.review_evidence?.sha256 === correction.review_evidence?.sha256)) {
+      localErrors.push(`${label}.review_evidence 必須在整條 chain 使用唯一 path 與 SHA`)
+    }
+    const transcriptFile = validateRecordingReceiptFile({
+      receipt: correction.transcript,
+      episodeDir,
+      label: `${label}.transcript`,
+      errors: localErrors,
+      extensions: ['.srt', '.txt', '.md', '.json'],
+      extraKeys: ['anchors'],
+    })
+    validateRecordingTranscriptAnchors(correction.transcript, transcriptFile, `${label}.transcript`, localErrors)
+    const correctionReviewers = correction.reviewers
+    if (!Array.isArray(correctionReviewers)
+      || correctionReviewers.some((reviewer) => !textIsReady(reviewer))
+      || new Set((correctionReviewers ?? []).map(canonicalReviewerIdentity)).size < 2
+      || new Set((correctionReviewers ?? []).map(canonicalReviewerIdentity)).size !== correctionReviewers.length) {
+      localErrors.push(`${label}.reviewers 至少兩名不同 reviewer`)
+    } else if (reviewEvidenceFile) {
+      for (const error of recordingTextCorrectionReviewEvidenceErrors({
+        evidence: fs.readFileSync(reviewEvidenceFile, 'utf8'),
+        reviewers: correctionReviewers,
+        correctionId,
+        revision,
+        claimMode: correction.claim_mode,
+        reason: correction.reason,
+        oldTargets: correction.old_targets,
+        currentTargets: correction.current_targets,
+        correctionNote: correction.correction_note,
+        authorityArtifacts: correction.authority_artifacts,
+        transcript: correction.transcript,
+      })) localErrors.push(`${label}.review_evidence ${error}`)
+    }
+    const controlRels = [
+      correction.correction_note?.rel,
+      ...(correction.authority_artifacts ?? []).map((artifact) => artifact?.rel),
+      correction.review_evidence?.rel,
+      correction.transcript?.rel,
+    ].filter(Boolean)
+    if (new Set(controlRels).size !== controlRels.length) {
+      localErrors.push(`${label} correction note/authority/review evidence/transcript 必須是不同檔案`)
+    }
+    errors.push(...localErrors)
+    if (typeof correctionId === 'string') {
+      chain.push({ entry: correction, revision, index, label, valid: localErrors.length === 0 })
+      chains.set(correctionId, chain)
+    }
+  }
+
+  let chainLedgerValid = true
+  const schema = binding.post_record_text_correction_chain_schema
+  const roots = binding.post_record_text_correction_chain_roots
+  const heads = binding.post_record_text_correction_chain_heads
+  if (binding.post_record_text_corrections.length && schema !== RECORDING_TEXT_CORRECTION_CHAIN_SCHEMA) {
+    errors.push(`recording-binding.post_record_text_correction_chain_schema 必須是 ${RECORDING_TEXT_CORRECTION_CHAIN_SCHEMA}`)
+    chainLedgerValid = false
+  } else if (schema !== undefined && schema !== RECORDING_TEXT_CORRECTION_CHAIN_SCHEMA) {
+    errors.push(`recording-binding.post_record_text_correction_chain_schema 不支援：${schema}`)
+    chainLedgerValid = false
+  }
+  if (!Array.isArray(roots)) {
+    errors.push('recording-binding.post_record_text_correction_chain_roots root ledger 缺失')
+    chainLedgerValid = false
+  } else {
+    const rootsById = new Map()
+    for (const [index, anchor] of roots.entries()) {
+      const label = `recording-binding.post_record_text_correction_chain_roots[${index}]`
+      if (!isObject(anchor)) {
+        errors.push(`${label} 必須是 object`)
+        chainLedgerValid = false
+        continue
+      }
+      exactKeys(anchor, RECORDING_TEXT_CORRECTION_CHAIN_ROOT_ANCHOR_KEYS, label, errors)
+      if (!textIsReady(anchor.correction_id) || !/^[a-f0-9]{64}$/i.test(String(anchor.root_receipt_sha256 ?? ''))
+        || rootsById.has(anchor.correction_id)) {
+        errors.push(`${label} correction_id/root_receipt_sha256 不合法或重複`)
+        chainLedgerValid = false
+      } else rootsById.set(anchor.correction_id, anchor.root_receipt_sha256)
+    }
+    if (rootsById.size !== chains.size) {
+      errors.push('recording-binding text correction root ledger 必須精確涵蓋所有 chain')
+      chainLedgerValid = false
+    }
+    for (const [correctionId, chain] of chains) {
+      if (rootsById.get(correctionId) !== recordingTextCorrectionReceiptSha256(chain[0].entry)) {
+        errors.push(`recording-binding text correction ${correctionId} chain root anchor 不一致`)
+        chainLedgerValid = false
+      }
+    }
+  }
+  if (!Array.isArray(heads)) {
+    errors.push('recording-binding.post_record_text_correction_chain_heads head ledger 缺失')
+    chainLedgerValid = false
+  } else {
+    const headsById = new Map()
+    for (const [index, anchor] of heads.entries()) {
+      const label = `recording-binding.post_record_text_correction_chain_heads[${index}]`
+      if (!isObject(anchor)) {
+        errors.push(`${label} 必須是 object`)
+        chainLedgerValid = false
+        continue
+      }
+      exactKeys(anchor, RECORDING_TEXT_CORRECTION_CHAIN_HEAD_ANCHOR_KEYS, label, errors)
+      if (!textIsReady(anchor.correction_id) || !/^[a-f0-9]{64}$/i.test(String(anchor.head_receipt_sha256 ?? ''))
+        || headsById.has(anchor.correction_id)) {
+        errors.push(`${label} correction_id/head_receipt_sha256 不合法或重複`)
+        chainLedgerValid = false
+      } else headsById.set(anchor.correction_id, anchor.head_receipt_sha256)
+    }
+    if (headsById.size !== chains.size) {
+      errors.push('recording-binding text correction head ledger 必須精確涵蓋所有 chain')
+      chainLedgerValid = false
+    }
+    for (const [correctionId, chain] of chains) {
+      if (headsById.get(correctionId) !== recordingTextCorrectionReceiptSha256(chain.at(-1).entry)) {
+        errors.push(`recording-binding text correction ${correctionId} chain head anchor 不一致`)
+        chainLedgerValid = false
+      }
+    }
+  }
+
+  const correctedTextRels = new Set()
+  for (const [correctionId, chain] of chains) {
+    const latest = chain.at(-1)
+    const localErrors = []
+    for (const [targetIndex, target] of (latest?.entry.current_targets ?? []).entries()) {
+      const targetLabel = `${latest.label}.current_targets[${targetIndex}]`
+      if (!isObject(target) || target.kind !== 'text' || !textIsReady(target.rel)) continue
+      const current = resolveEpisodeFile(episodeDir, target.rel, localErrors, targetLabel)
+      if (current && (sha256File(current) !== target.sha256 || fs.statSync(current).size !== target.bytes)) {
+        localErrors.push(`${targetLabel} current text 已漂移：${target.rel}`)
+      }
+    }
+    errors.push(...localErrors)
+    if (chainLedgerValid && chain.every((entry) => entry.valid) && !localErrors.length) {
+      for (const target of latest.entry.current_targets) correctedTextRels.add(target.rel)
+    }
+  }
+  return correctedTextRels
+}
+
 function collectCurrentRecordingTargets(episodeDir, errors) {
   const targets = []
   for (const rel of ['draft.md', 'title-and-description.md', 'rundown.md', 'research.md']) {
@@ -1257,6 +1550,7 @@ function validateRecordingBinding({ episodeDir, podcastDir, expectedEpisode, err
     return
   }
   const adaptedScopes = validateRecordingAdaptations({ binding, episodeDir, podcastDir, errors })
+  const correctedTextRels = validateRecordingTextCorrections({ binding, episodeDir, errors })
   const targetRels = new Set()
   for (const [index, target] of binding.targets.entries()) {
     const label = `recording-binding.targets[${index}]`
@@ -1277,6 +1571,7 @@ function validateRecordingBinding({ episodeDir, podcastDir, expectedEpisode, err
     if (adaptedScopes.size && [...adaptedScopes].some((scope) => recordingScopeCovers(scope, target.rel))) {
       continue
     }
+    if (target.kind === 'text' && correctedTextRels.has(target.rel)) continue
     const current = resolveEpisodeFile(episodeDir, target.rel, errors, label)
     if (current && (sha256File(current) !== target.sha256 || fs.statSync(current).size !== target.bytes)) {
       errors.push(`${label} 內容已漂移：${target.rel}`)
@@ -1299,6 +1594,7 @@ function validateRecordingBinding({ episodeDir, podcastDir, expectedEpisode, err
   for (const target of collectCurrentRecordingTargets(episodeDir, errors)) {
     if (excluded(target.rel) || targetRels.has(target.rel)) continue
     if ([...adaptedScopes].some((scope) => recordingScopeCovers(scope, target.rel))) continue
+    if (target.kind === 'text' && correctedTextRels.has(target.rel)) continue
     errors.push(`recording-binding current target 綁定後新增、未列入 adaptation：${target.rel}`)
   }
 }

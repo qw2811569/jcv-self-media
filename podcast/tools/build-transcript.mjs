@@ -13,9 +13,12 @@
 //   ep<N>/ep<N>-逐字稿.md        給人看／貼 Notion（每行 [MM:SS]）
 //   ep<N>/transcript-timing.json 給工具算預算（cue 級 start/end/dur/text）
 
+import { createHash } from 'node:crypto'
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
+
+import { buildShortCandidates } from './lib/shorts-candidates.mjs'
 
 const podcastDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const argv = process.argv.slice(2)
@@ -244,6 +247,18 @@ const md = [
 const mdPath = path.join(podcastDir, ep, `${ep}-逐字稿.md`)
 const timingPath = path.join(podcastDir, ep, 'transcript-timing.json')
 const collapsedPath = path.join(podcastDir, ep, 'collapsed-cues.json')
+const timingSerialized = `${JSON.stringify(timing, null, 2)}\n`
+const correctionPath = path.join(podcastDir, ep, 'recording-corrections.md')
+const correctionRaw = fs.existsSync(correctionPath) ? fs.readFileSync(correctionPath) : null
+const candidates = buildShortCandidates({
+  episode: ep,
+  timing,
+  transcriptTimingSha256: createHash('sha256').update(timingSerialized).digest('hex'),
+  recordingCorrections: correctionRaw?.toString('utf8') ?? '',
+  recordingCorrectionsSha256: correctionRaw
+    ? createHash('sha256').update(correctionRaw).digest('hex')
+    : null,
+})
 
 console.log(`=== ${ep.toUpperCase()} 逐字稿 ===`)
 console.log(`全長 ${mmss(total)}（${Math.round(total)} 秒）· ${cues.length} 句 · 收斂重複 ${collapsed} 句`)
@@ -263,9 +278,12 @@ if (collisions.length) {
   process.exit(1)
 }
 
-if (checkOnly) { console.log('\n--check：只驗不寫'); process.exit(0) }
+if (checkOnly) {
+  console.log(`\n--check：只驗不寫；短影音候選 ${candidates.candidates.length} 個`)
+  process.exit(0)
+}
 fs.writeFileSync(mdPath, md)
-fs.writeFileSync(timingPath, `${JSON.stringify(timing, null, 2)}\n`)
+fs.writeFileSync(timingPath, timingSerialized)
 fs.writeFileSync(collapsedPath, `${JSON.stringify({
   episode: ep,
   _why: '被當成 ASR 重複吐句刪掉的行。刪錯了就把該筆抄進 keep-repeats.json。',
@@ -276,3 +294,8 @@ fs.writeFileSync(collapsedPath, `${JSON.stringify({
 console.log(`\n寫出 ${path.relative(podcastDir, mdPath)}`)
 console.log(`寫出 ${path.relative(podcastDir, timingPath)}`)
 console.log(`寫出 ${path.relative(podcastDir, collapsedPath)}`)
+
+// 逐字稿已經是候選的完整輸入，不能再靠人記得另跑工具。
+// 只寫機械候選；shorts.json 的取捨、標題與證據仍是編輯決定。
+fs.writeFileSync(path.join(podcastDir, ep, 'shorts-candidates.json'), `${JSON.stringify(candidates, null, 2)}\n`)
+console.log(`已自動產生短影音候選 ${ep}/shorts-candidates.json（不等於已定案或已進 Notion）`)

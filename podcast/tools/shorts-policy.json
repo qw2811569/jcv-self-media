@@ -1,0 +1,78 @@
+{
+  "schema_version": "shorts-policy/v2",
+  "strict_contract": {
+    "version": "shorts-selection/v2",
+    "from_episode": 47
+  },
+  "audio_timeline_binding": {
+    "version": "shorts-selection/v3",
+    "from_episode": 48,
+    "edit_receipt_schema": "audio-edit-receipt/v2",
+    "duration_tolerance_seconds": 0.02,
+    "declared_duration_tolerance_seconds": 3,
+    "legacy_v2_policy_sha256": "a8b7da27568fd646a2b76188afc0685621b900d38d94e68b1d6782d75b606626"
+  },
+  "clip_count": {
+    "min": 2,
+    "max": 4,
+    "zero_via_named_skip": true
+  },
+  "duration_seconds": {
+    "standard": {
+      "min": 60,
+      "max": 90
+    },
+    "ultrashort": {
+      "min": 20,
+      "max_exclusive": 60
+    }
+  },
+  "anchors": {
+    "subject_max_offset_seconds": 8,
+    "answer_max_offset_seconds": 8,
+    "closing_max_tail_seconds": 8
+  },
+  "title": {
+    "max_chars": 20,
+    "banned_substrings": [
+      "—",
+      "──",
+      "--",
+      "買進",
+      "賣出",
+      "進場",
+      "出場",
+      "加碼",
+      "減碼",
+      "可以買",
+      "別買",
+      "該買",
+      "該賣"
+    ]
+  },
+  "evidence": {
+    "min_items": 2,
+    "min_distinct_kinds": 2,
+    "allowed_kinds": [
+      "price",
+      "fund_flow",
+      "financial",
+      "prior_condition",
+      "actual_trade",
+      "market_breadth",
+      "macro",
+      "mechanism"
+    ]
+  },
+  "types": [
+    "比喻",
+    "認錯",
+    "白話教學",
+    "預言兌現",
+    "族群反差",
+    "判準反差",
+    "操作紀律"
+  ],
+  "_scope": "episode-types.json 決定哪些節目型別要評估短影音；本檔只決定支數與 clip mechanics，避免修改 episode role contract 使既有 production receipt 無故過期。",
+  "_count_ruling": "2-4 支，寧缺勿濫；零支必須改用具名 shorts-skipped.json，不得用空 clips 或補爛片過關。"
+}

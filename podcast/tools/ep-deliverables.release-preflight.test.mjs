@@ -8,6 +8,7 @@ import { spawnSync } from 'node:child_process'
 import test from 'node:test'
 
 const sourceTools = import.meta.dirname
+const WEEKLY_CALL_LOG_ENV = 'WEEKLY_TAIWAN_WATCH_CALL_LOG'
 const PASSING_SCRIPTS = [
   'check-audience-tone.mjs',
   'check-definition-lock.mjs',
@@ -23,17 +24,23 @@ const PASSING_SCRIPTS = [
   'check-predicate-parity.mjs',
   'check-market-pack.mjs',
   'check-holdings-signoff.mjs',
+  'check-weekly-taiwan-watch.mjs',
+  'check-card-source-alignment.mjs',
+  'check-visual-signoff.mjs',
+  'check-card-process.mjs',
   'backup-raw.mjs',
 ]
 
-function makeFixture(t, { waiver = 'valid', secondFailure = false } = {}) {
+function makeFixture(t, { waiver = 'valid', secondFailure = false, weeklyFailure = false } = {}) {
   const podcastDir = fs.mkdtempSync(path.join(os.tmpdir(), 'release-preflight-'))
   t.after(() => fs.rmSync(podcastDir, { recursive: true, force: true }))
   const toolsDir = path.join(podcastDir, 'tools')
   const libDir = path.join(toolsDir, 'lib')
   const epDir = path.join(podcastDir, 'ep44')
+  const weeklyCallLog = path.join(podcastDir, 'weekly-calls.jsonl')
   fs.mkdirSync(libDir, { recursive: true })
   fs.mkdirSync(epDir, { recursive: true })
+  fs.writeFileSync(weeklyCallLog, '')
 
   for (const rel of [
     'ep-deliverables.check-all.mjs',
@@ -60,10 +67,15 @@ function makeFixture(t, { waiver = 'valid', secondFailure = false } = {}) {
   fs.writeFileSync(path.join(podcastDir, 'episode-registry.json'), `${JSON.stringify(registry, null, 2)}\n`)
 
   for (const script of PASSING_SCRIPTS) {
-    const fail = secondFailure && script === 'check-roster-coverage.mjs'
+    const fail = (secondFailure && script === 'check-roster-coverage.mjs') ||
+      (weeklyFailure && script === 'check-weekly-taiwan-watch.mjs')
+    const recordWeeklyArgs = script === 'check-weekly-taiwan-watch.mjs'
+      ? `import fs from 'node:fs'\nfs.appendFileSync(process.env.${WEEKLY_CALL_LOG_ENV}, JSON.stringify(process.argv.slice(2)) + '\\n')\n`
+      : ''
     fs.writeFileSync(
       path.join(toolsDir, script),
-      `${fail ? "console.error('SECOND FAILURE')\nprocess.exit(1)" : "console.log('STUB PASS')"}\n`,
+      recordWeeklyArgs +
+        `${fail ? `console.error('${weeklyFailure && script === 'check-weekly-taiwan-watch.mjs' ? 'WEEKLY FAILURE' : 'SECOND FAILURE'}')\nprocess.exit(1)` : "console.log('STUB PASS')"}\n`,
     )
   }
   fs.writeFileSync(path.join(toolsDir, 'collect-market-pack.mjs'), '// capability fixture\n')
@@ -77,11 +89,21 @@ function makeFixture(t, { waiver = 'valid', secondFailure = false } = {}) {
     {
       cwd: podcastDir,
       encoding: 'utf8',
-      env: { ...process.env, NODE_OPTIONS: '--jitless' },
+      env: {
+        ...process.env,
+        NODE_OPTIONS: '--jitless',
+        [WEEKLY_CALL_LOG_ENV]: weeklyCallLog,
+      },
       timeout: 30_000,
     },
   )
-  return { run }
+  return {
+    run,
+    weeklyCalls: () => fs.readFileSync(weeklyCallLog, 'utf8')
+      .split('\n')
+      .filter(Boolean)
+      .map((line) => JSON.parse(line)),
+  }
 }
 
 test('一般總 gate 即使 registry 有 waiver，producer receipt 仍如實紅', (t) => {
@@ -113,5 +135,35 @@ test('producer receipt 再加第二個紅燈時 fail closed', (t) => {
   const all = `${result.stdout}${result.stderr}`
   assert.equal(result.status, 1, all)
   assert.match(all, /FAIL: 2\//)
+  assert.doesNotMatch(all, /PASS_WITH_EXPECTED_RED/)
+})
+
+test('一般 aggregate 以 review stage 驗 weekly child', (t) => {
+  const fixture = makeFixture(t)
+  const result = fixture.run()
+
+  assert.equal(result.status, 1, `${result.stdout}${result.stderr}`)
+  assert.deepEqual(fixture.weeklyCalls(), [
+    ['ep44', '--slot', 'fri', '--stage', 'review'],
+  ])
+})
+
+test('release preflight 以 release stage 驗 weekly child', (t) => {
+  const fixture = makeFixture(t)
+  const result = fixture.run('--release-preflight')
+
+  assert.equal(result.status, 0, `${result.stdout}${result.stderr}`)
+  assert.deepEqual(fixture.weeklyCalls(), [
+    ['ep44', '--slot', 'fri', '--stage', 'release'],
+  ])
+})
+
+test('weekly child 在 release preflight 失敗時 aggregate 必須 fail closed', (t) => {
+  const fixture = makeFixture(t, { weeklyFailure: true })
+  const result = fixture.run('--release-preflight')
+  const all = `${result.stdout}${result.stderr}`
+
+  assert.equal(result.status, 1, all)
+  assert.match(all, /❌ 每週事件圖卡雙系列（資料覆蓋／人工簽核）.*WEEKLY FAILURE/su)
   assert.doesNotMatch(all, /PASS_WITH_EXPECTED_RED/)
 })

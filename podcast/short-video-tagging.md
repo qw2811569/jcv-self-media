@@ -28,23 +28,37 @@
       └─► tools/build-transcript.mjs ep<N> --srt <srt>
               │  套 tools/asr-fixes.json（專有名詞；口誤數字一律不動）
               ├─► ep<N>/ep<N>-逐字稿.md          給人看／貼 Notion
-              └─► ep<N>/transcript-timing.json    每句 start/end/dur ← 預算計算唯一依據
+              ├─► ep<N>/transcript-timing.json    每句 start/end/dur ← 預算計算唯一依據
+              └─► ep<N>/shorts-candidates.json    自動掃出的候選，不等於定案
 
-挑段 ──► ep<N>/shorts.json（窗、鉤子、兩層證據、逐句刪除清單）
+正式音檔若在轉錄後又剪過空白／贅詞：
+母帶 timing ＋ audio-edit-receipt.json（exact keep segments）──► 正式 MP3 時間軸
+
+人工複核候選 ──► ep<N>/shorts.json（窗、主角／答案／收尾 cue、exact evidence、逐句刪除清單）
               │
               ├─► tools/check-shorts.mjs ep<N>    ← 過不了不准定稿
-              └─► tools/render-shorts.mjs ep<N>   ← 產 ep<N>-逐字稿-標註版.md 給 Notion／剪輯
+              └─► tools/render-shorts.mjs ep<N>   ← 產本機標註版＋current receipt
 ```
 
-`check-shorts.mjs` 實際會擋的（不是提醒，是 exit 1）：
+`shorts-candidates.json` 由 `build-transcript.mjs` 隨逐字稿自動產生；它只代表「候選已掃出」。候選仍要人工判斷能否獨立成立、是否踩明牌紅線，再定成 `shorts.json`。`shorts.json` 必須用 `transcript_timing_sha256` 綁定當下的 `transcript-timing.json`，逐字稿重轉後舊決定不得沿用。
+
+EP48 起使用 `shorts-selection/v3`：**剪輯時間一定要對正式音檔，不准對母帶或剪輯前 SRT。** 最省的路徑是直接拿正式 MP3 轉錄；若正式 MP3 是由母帶 `atrim + concat` 產生，則必須留下 `audio-edit-receipt.json`，內含母帶／正式音檔指紋與 exact keep segments。`shorts.json.audio_edit_receipt` 綁 current receipt SHA；checker 會由 cue 與 keep map 重算正式音檔時間，不接受人工另填一組 offset。正式音檔、SRT、timing、receipt 或 recording binding 的 audio identity 任一漂移都要 FAIL。EP47 保留 v2，不回溯製造假紅。
+
+現行 v3 能證明的是「current 母帶／filter script／receipt／正式 MP3 指紋彼此一致，且時間軸可由 canonical `atrim + asetpts + concat` 重算」；**不能單靠 receipt 證明該 MP3 bytes 真的是執行這份 filter script 產生的**。若要把生成 provenance 升成硬證據，需另有可重放的編碼工具與 generation receipt，或重編碼後做 output hash readback；本輪不假裝已有這一層，也不在 shorts gate 內重編碼。
+
+`tools/shorts-policy.json` 是 clip 支數與 mechanics 的唯一 typed source；`episode-types.json` 只管哪種節目要評估短影音。`check-shorts.mjs` 實際會擋的（不是提醒，是 exit 1）：
 
 | 檢查 | 判準 |
 | --- | --- |
 | 成品長度 | 一般片 `to.end − from.start − 刪除秒數` 落在 60-90s；使用者明確指定的超短版須在 clip 寫 `ultrashort: true`，允許 20-59.99s。**用牆鐘不用 dur 加總**——你剪掉的是整段時間軸，句間停頓也一起帶走 |
 | 宣稱 vs 實算 | `final_seconds` 與實算差 >3s 就擋 |
-| 鉤子 | `hook_cue` 必填，且必須落在窗起點後 8 秒內、不能是被整句刪掉的那句 |
-| 兩層證據 | `evidence` 至少兩項 |
-| 型別 | 必須是五型之一 |
+| 語意錨點 | EP47 起使用 `shorts-selection/v2`：`subject_cue` 與 `answer_cue` 都須落在前 8 秒，`closing_cue` 後不得再拖超過 8 秒；三者都要在窗內且未被整句刪除 |
+| 輸入綁定 | `episode` 必須等於目前集數，`transcript_timing_sha256` 必須等於 current timing 檔 |
+| 正式音檔時間 | EP48 起為 v3：驗 `audio-edit-receipt.json`、母帶／SRT／timing／正式 MP3 hashes 與 recording binding audio identity，再從 keep map 重算每支正式 MP3 起訖；cue 跨剪輯斷點或落在刪除區直接擋 |
+| 決定互斥 | 同一集不得同時存在 `shorts.json` 與 `shorts-skipped.json` |
+| 兩層證據 | `evidence` 至少兩筆 `{kind,cue,quote}`；至少兩種 kind，quote 要 exact match current、窗內且未被刪掉的 cue |
+| 支數與順序 | 2–4 支；`n` 必須依 `from_cue` 時間順序連續為 `1..N`，不得為湊三支補爛片 |
+| 型別 | 必須是七型之一 |
 | 標題 | ≤20 字、禁破折號、禁買賣指令詞 |
 | 錯誤數字 | 窗內若含 `recording-corrections.md` 標 ⚠ 的句子且沒刪掉 → 擋 |
 | 段落重疊 | 同一段素材不能剪兩支 |
@@ -53,23 +67,23 @@
 
 > ⚠ **ASR 沒解出來的專有名詞不進短影音**。不確定就標記待確認、不要猜一個像的填上去。EP42 的「銀幫」曾被順手改成「鴻準」——那是編的，不是聽到的。
 
-## 鉤子：8 秒是 gate，0–3 秒是人工目標（2026-08-14 立 · 不要混用）
+## 前 8 秒先答：8 秒是 gate，0–3 秒是人工目標（2026-08-14 立；2026-08-23 升級 v2）
 
 兩件不同的事，過去混在一起講，導致有人想把 3 秒升格成硬 BLOCK：
 
 | | 判準 | 性質 |
 | --- | --- | --- |
-| **machine gate** | `hook_cue` 必填、落在窗起點後 **8 秒內**、不能是被整句刪掉的那句 | `check-shorts.mjs` 現行行為，**維持不變** |
+| **machine gate** | `subject_cue` 與 `answer_cue` 必填、落在窗起點後 **8 秒內**、不能是被整句刪掉的那句 | 驗的是位置與 currentness；答案是否真的回答標題，仍要 Claude＋Codex 語意複核 |
 | **人工編輯目標** | **0–3 秒內主角或衝突要到場** | 剪輯時的方向，**不是 checker 判準，不得升成 BLOCK** |
 
 **為什麼 3 秒不能當硬 gate**（本輪實測後退回）：
 
 - **本 repo 目前沒有 organic Reels 的逐秒留存或 matched test** 能支持 3 秒 hard BLOCK。沒有這個證據就把它寫成 BLOCK，是拿通則當實證。
-- 只驗 `hook_cue.start − from.start ≤ 3s` 是壞 proxy：它只驗句子**開始**，驗不到內容是否講完，也驗不到語意分類。
+- 只驗 cue 的開始秒數仍是 proxy：機械 gate 能防「答案晚一分鐘」這種明顯假綠，驗不到語意是否真的回答標題。
 - 會誤殺：某支的口播 hook 落在第 4 秒，但前三秒已有字卡先交付了衝突——按秒數會被判死。
 - 會撞另一條 gate：某支若硬砍前 7 秒，成品會從 60s floor 以上掉到 floor 以下，變成違反長度規範。
 
-**現行 checker 的已知缺口**（`planned`，尚未實作）：`check-shorts.mjs` 沒有驗 `hook_cue` 必須位於 clip window 內，理論上窗外 cue 可用負 offset 假過。要補的判準是 `from ≤ hook ≤ to`，且 hook 未被整句或部分刪除。
+`check-shorts.mjs` 自 2026-08-23 起也會驗 `from_cue ≤ hook_cue ≤ to_cue`；窗外 cue 不可能再靠負 offset 假過。整句刪掉 hook 仍會直接 FAIL。
 
 ## 成品獨立成立（2026-08-14 立）
 
@@ -86,8 +100,20 @@
 ⚠ **兩個不要誤讀的邊界**：
 
 - **開獎素材只有週五型才有。** `episode-types.json` 規定週三禁止 `formal_reveal`、也沒有卡②；週三出現開獎型 clip 應判 FAIL。合理的規則是「週五必評估候選、發布非義務」，無合格音窗時交一筆具名的「無安全候選」記錄。
-- **「近零剪輯成本」沒有證據。** `render-shorts.mjs` 只產 Markdown 標註版，**不產 MP4、字幕、9:16、音畫合成或發布 receipt**；方形 PNG＋音檔仍要處理直式安全區與聲音。沒有單人工時資料以前，既不能宣稱撐得住、也不能宣稱撐不住。
+- **「近零剪輯成本」沒有證據。** `render-shorts.mjs` 只產 Markdown 標註版與綁定 inputs/output hash 的**本機 render receipt**，**不產 MP4、字幕、9:16、音畫合成或發布 receipt**；方形 PNG＋音檔仍要處理直式安全區與聲音。沒有單人工時資料以前，既不能宣稱撐得住、也不能宣稱撐不住。
 - **「某幾集完全沒做短影音」的說法要小心。** 只有部分集有 canonical `shorts.json`，但缺正式 artifact ≠ 零投入——例如稿內已有標記、或另有選段裁定檔的集數，那是缺 artifact 不是沒工作。
+
+## 完成層級不得混講（2026-08-23 立）
+
+| 可說的狀態 | 必要證據 | 不代表 |
+| --- | --- | --- |
+| 候選已掃出 | current `shorts-candidates.json` | 已選段、已標示 |
+| 選段已定案 | current `shorts.json` 通過 `check-shorts.mjs` | 本機標註版已產、Notion 已寫入 |
+| 本機標註版 current | `render-shorts.mjs ep<N> --check` 通過，且 receipt hashes／marker 數全吻合 | Notion 已標示、MP4 已完成 |
+| Notion 已標示 | 寫入**實際逐字稿位置**後重新 fetch live page，起訖 marker 數與 anchor adjacency 均吻合 | 影音剪輯或發布完成 |
+| 短影音已完成 | 另有 MP4／字幕／9:16／音畫與發布階段所要求的 receipt | 不能拿 Markdown 或 gate PASS 代稱 |
+
+所以 `render-shorts.mjs` 的成功訊息只能寫「本機短影音標註版 current」；沒有 live Notion readback 時，禁止寫「已進 Notion」或「逐字稿已標示」。
 
 ## 定案不得 solo（2026-08-14 立 · 現況 planned）
 
@@ -101,26 +127,24 @@
   **不寫 `奎叔：`**。單人口播沒有第二個說話人，每行掛前綴只是噪音。
   （EP39 那版有前綴是舊做法，不要照抄。）
 - **起點**（放段落開頭，**獨立成一行，別黏在別的句子後面**）：
-  `## 🎬 短影片 #N｜標題「TITLE」｜約 XX 秒｜`
+  `## 🎬 短影片 #N｜標題「TITLE」｜約 XX 秒｜正式 MP3 MM:SS–MM:SS｜`
   需要配圖卡再加 `配〈圖卡名〉圖卡`。
 - **收尾**（放段落結束，獨立成一行）：`## 這裡結束`；
   要收尾字卡就寫 `## 這裡結束（收尾字卡：一句金句）`。
-- 編號 #1 起，一集約 **3-4 支**（對齊 EP29 密度，寧缺勿濫）。
-
-  ⚠ **已知漂移（`planned`，本輪未修 code）**：`check-shorts.mjs` 的 `MIN_CLIPS = 3` 是硬擋，但 `EPISODE-PLAYBOOK.md` 寫 2-4 支，且 EP41 實證只有兩支合格。三處判準不一致時，**以「寧缺勿濫、不湊數」為準**——寧可讓 checker 紅著並具名記錄，也不要為了過 3 支門檻補一支不夠格的。要收斂成單一 typed source（`episode-types` 決定 slot scope／count，checker 與 aggregate 讀同一份）才算真的修好。
+- 編號 #1 起，一集 **2–4 支**，寧缺勿濫。支數由 `tools/shorts-policy.json` 給 checker 與 renderer 共讀；零支須留下具名 `shorts-skipped.json`，不得用空陣列混過。
 
 ## 挑段標準（要全中）
 
 - 不靠前後文就能獨立看懂（沒聽整集也懂）。
 - 開頭第一句就是鉤子（決定完播率）。
-- 優先五型：**比喻／認錯／白話教學／預言兌現／族群反差或操作紀律**
+- 優先七型：**比喻／認錯／白話教學／預言兌現／族群反差／判準反差／操作紀律**
   （EP29 和牛餐車＝比喻、EP30 可轉債是什麼＝白話教學、EP34 金融作帳三天收九成四＝預言兌現、認錯圈粉每集都好用）。
 - 一般分析片以 **60-90 秒**剪完；使用者明確指定做超短版時，在 `shorts.json` 該 clip 寫 `ultrashort: true`，只允許 20-59.99 秒，不全域放寬一般片門檻。
   - ⚠ **刪除線要先算預算再標**（2026-07-30 EP41 實測）：刪除線＝剪掉，所以
     「原窗長度 − 標刪總秒數」必須仍 ≥60 秒。EP41 兩段原窗只有 64.6s／63.2s，
     可剪預算只有 4.6s／3.2s——照 EP39 那種大刀標法會把成品打到 45 秒，直接違規。
     正確順序：先用 SRT 算每句秒數 → 按「最沒營養」排序 → 在預算內挑 → 再標。
-- 不得靠重複結論或空話撐秒數。一支至少要有：**前 5-8 秒鉤子＋兩層證據＋一個可帶回盤面的判讀方法**。
+- 不得靠重複結論或空話撐秒數。一支至少要有：**前 8 秒主角與答案＋兩層 exact evidence＋靠近片尾的完整收尾＋一個可帶回盤面的判讀方法**。
 - 兩層證據可從「價格／漲跌幅、法人籌碼、營收獲利、前集事前條件、實際進出」中挑兩種；只報一個數字加一句結論，視為摘要，不是可發的短影音。
 
 ## 紅線（絕對不做成短影音，會變明牌）

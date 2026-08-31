@@ -142,6 +142,13 @@ test('scanner 收窄 contrast、收 b/c、排除 broad/內部文字，且候選�
     '其實資金已經換線。',
     '',
   ].join('\n'))
+  write(episodeDir, 'EP99.raw.srt', [
+    '1',
+    '00:00:01,000 --> 00:00:02,000',
+    '原始辨識稿不是公開字幕。',
+    '',
+  ].join('\n'))
+  write(episodeDir, 'EP99.raw.逐字稿.txt', '原始辨識稿不是公開逐字稿。\n')
 
   const first = scanVoice05Candidates({ episodeDir })
   const second = scanVoice05Candidates({ episodeDir })

@@ -36,7 +36,7 @@ export const SERIES_PROFILES = Object.freeze({
     sectionLabel: '後來呢',
     coverHeadlineMode: 'episode',
     reviewBoxLabel: '消息之後',
-    previewBoxLabel: '重點看什麼',
+    previewBoxLabel: '待驗收',
   }),
 })
 export const COVER_ROLE = 'cover'
@@ -50,6 +50,7 @@ const EVENT_REVIEW_GAMBLING_FRAME = new RegExp(String.raw`(?:開獎|對答案|�
 const EVENT_REVIEW_RETURN_INDEX_CUE = /(?:加權(?:股價)?報酬指數|含息大盤|大盤[^\n。；]*(?:百分點|pp))/iu
 const TAIWAN_RETURN_INDEX_SOURCE_CUE = /(?:TaiwanStockTotalReturnIndex|TAIEX[^\n]*報酬指數|加權[^\n]*報酬指數)/iu
 const EVENT_REVIEW_BARE_RATING = /^(?:(?:整體|短線|中長線|目前|暫時)[：，、 ]*)?(?:偏多|偏空|中性|偏保守|中性偏保守)[。；]?$/u
+const EVENT_REVIEW_PENDING_CUE = /(?:待公布|尚未公布|尚待公布|稍後公布|今晚公布|待驗收)/u
 export const FEED_FILE = 'calendar-feed.json'
 export const CALENDAR_FILE = 'calendar.json'
 export const EDITORIAL_FILE = 'editorial.json'
@@ -719,8 +720,15 @@ function semanticEditorial(calendar, calendarRaw, editorial, { requireApproval }
       throw new Error(`event ${slot.event_id} 同卡 detail text 不得重複`)
     }
     if (profile.scopeId === 'weekly_event_review') {
-      if (slot.section !== 'review') {
-        throw new Error(`event ${slot.event_id} 的 weekly_event_review section 必須 review`)
+      const pendingCopy = [event.title, event.fact, slot.headline, slot.chapter, slot.time_label]
+        .filter(Boolean)
+        .join('\n')
+      const isPendingEvent = EVENT_REVIEW_PENDING_CUE.test(pendingCopy)
+      if (isPendingEvent && slot.section !== 'preview') {
+        throw new Error(`event ${slot.event_id} 公開文字寫待公布，weekly_event_review section 必須 preview，不得混入消息之後`)
+      }
+      if (!isPendingEvent && slot.section === 'preview') {
+        throw new Error(`event ${slot.event_id} section=preview 必須在事件或卡面明文寫待公布，不得用分組隱藏已發生事件`)
       }
       if (slot.details.some((detail) => detail.hero === true)) {
         throw new Error(`event ${slot.event_id} 的事件後續 detail 必須使用同一字級，不得單獨設 hero`)

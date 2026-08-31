@@ -262,6 +262,9 @@ function resolveEpisodeFile(episodeDir, rel) {
 
 function artifactKind(rel) {
   const base = path.basename(rel)
+  // `*.raw.*` 是 ASR／校字 provenance，不是聽眾會看到的 final surface。
+  // 若把 raw SRT 當成第二份公開字幕，handoff 會把「保留原始證據」誤判成 final SRT 不唯一。
+  if (/\.raw\./iu.test(base)) return null
   if (base === 'draft.md') return 'draft'
   if (base === 'title-and-description.md') return 'title'
   if (base === 'caption.md') return 'caption'

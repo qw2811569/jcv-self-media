@@ -908,6 +908,46 @@ test('事件後續每張都必須保留目前判斷與下一個公開檢查點',
     'current weekly_event_review baseline 應通過',
   )
 
+  const pending = eventReviewFixture()
+  pending.feed.candidates[0].title = '台指期結算與奇鋐除息結果待公布'
+  pending.feed.candidates[0].fact = '台指期與奇鋐 3017 除息結果尚待公布。'
+  pending.feedRaw = serializeJson(pending.feed)
+  pending.calendar = generateWeeklyTaiwanWatchCalendar(pending.feed, pending.feedRaw)
+  pending.calendarRaw = serializeJson(pending.calendar)
+  pending.editorial.calendar_sha256 = hashText(pending.calendarRaw)
+  pending.editorial.slots[0].section = 'preview'
+  pending.editorial.slots[0].box_label = '待驗收'
+  pending.editorialRaw = serializeJson(pending.editorial)
+  assert.doesNotThrow(
+    () => validateWeeklyTaiwanWatchInputs(pending, { requireApproval: false }),
+    '未發生事件應以 preview／待驗收保留在同一系列',
+  )
+  const pendingHtml = renderWeeklyTaiwanWatchHtml(
+    buildWeeklyTaiwanWatch(pending, { requireApproval: false }),
+    { reviewStatus: 'pending' },
+  )
+  assert.match(pendingHtml, /<span class="series-tag">待驗收 1\/1<\/span>/u)
+  assert.match(pendingHtml, /<span class="series-tag">已發生 1\/3<\/span>/u)
+  assert.match(pendingHtml, /<div class="watch-label">待驗收<\/div>/u)
+
+  const pendingMisfiledAsReview = structuredClone(pending)
+  pendingMisfiledAsReview.editorial.slots[0].section = 'review'
+  pendingMisfiledAsReview.editorial.slots[0].box_label = '消息之後'
+  pendingMisfiledAsReview.editorialRaw = serializeJson(pendingMisfiledAsReview.editorial)
+  assert.throws(
+    () => validateWeeklyTaiwanWatchInputs(pendingMisfiledAsReview, { requireApproval: false }),
+    /必須 preview，不得混入消息之後/u,
+  )
+
+  const completedMisfiledAsPending = eventReviewFixture()
+  completedMisfiledAsPending.editorial.slots[0].section = 'preview'
+  completedMisfiledAsPending.editorial.slots[0].box_label = '待驗收'
+  completedMisfiledAsPending.editorialRaw = serializeJson(completedMisfiledAsPending.editorial)
+  assert.throws(
+    () => validateWeeklyTaiwanWatchInputs(completedMisfiledAsPending, { requireApproval: false }),
+    /section=preview 必須.*待公布/u,
+  )
+
   const missingStance = eventReviewFixture()
   missingStance.editorial.slots[0].details.at(-1).label = '我現在怎麼看'
   missingStance.editorialRaw = serializeJson(missingStance.editorial)
