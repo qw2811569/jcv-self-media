@@ -82,6 +82,8 @@ const EXPECTED_RECORDING_WORKFLOW_FILES = [
   'tools/check-active-episode-date.mjs',
   'tools/check-editorial-intake.mjs',
   'tools/check-friday-events.mjs',
+  // prepare-industry-map-week 與 build-cowork-brief 都 top-level import 它；缺了本週排課直接 throw。
+  'tools/check-industry-map-curriculum.mjs',
   'tools/check-insight-spine.mjs',
   'tools/check-node-runtime-callsites.mjs',
   'tools/check-post-close-scheduler.mjs',
@@ -92,6 +94,7 @@ const EXPECTED_RECORDING_WORKFLOW_FILES = [
   'tools/init-reveal-adjudication.mjs',
   'tools/insight-spine.template.json',
   'tools/lib/recording-market-pack.mjs',
+  'tools/prepare-industry-map-week.mjs',
   'tools/refresh-recording-market-pack.mjs',
   'tools/rollover-episode-registry.mjs',
 ]
@@ -107,6 +110,10 @@ const DEPENDENCY_TIERS = [
     'tools/lib/voice-05-contract.mjs',
     'tools/lib/card-qa-base.mjs',
     'tools/lib/market-fetch.mjs',
+    // 對帳單管線的兩支共用模組：collect/verify 都是 top-level import，缺檔當場 throw。
+    // 它們原本不在這張清單裡，等於「新增共用模組忘了進版控」這件事沒有任何一關看得到。
+    'tools/lib/weekly-scorecard-dividend.mjs',
+    'tools/lib/official-capital-events.mjs',
     'tools/lib/ordinary-share.mjs',
     'tools/lib/q1-sector-confirmation.mjs',
     'tools/lib/shorts-audio-timeline.mjs',
