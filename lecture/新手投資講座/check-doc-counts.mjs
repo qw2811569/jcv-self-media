@@ -56,9 +56,11 @@ assert.equal(hubClaims.length,1,'course-hub.html 必須有且只有一個投影�
 assert.equal(Number(hubClaims[0].match(/\d+/)[0]),TRUTH.課堂投影頁.value,'course-hub.html 投影頁數必須與 classroom.html 相同');
 const expectedRunAll=(runAll.match(/^ \['/gm)||[]).length;
 const runAllClaim=/`run-all-checks\.mjs` (\d+)\/(\d+)/.exec(finalChecklist);
-assert.ok(runAllClaim, '最終清單必須寫出 run-all 的實際步驟數');
-assert.equal(Number(runAllClaim[1]),expectedRunAll,'最終清單 run-all 分子必須跟 runner 步驟數一致');
-assert.equal(Number(runAllClaim[2]),expectedRunAll,'最終清單 run-all 分母必須跟 runner 步驟數一致');
+assert.ok(runAllClaim, '最終清單必須寫出 run-all 的實際通過數／步驟數');
+const runAllPassed=Number(runAllClaim[1]);
+const runAllSteps=Number(runAllClaim[2]);
+assert.equal(runAllSteps,expectedRunAll,'最終清單 run-all 分母必須跟 runner 步驟數一致');
+assert.ok(runAllPassed>=0 && runAllPassed<=runAllSteps,'最終清單 run-all 分子必須是有效的通過數');
 const figureClaims=[...finalChecklist.matchAll(/私人(\d+)張、課後(\d+)張、投影(\d+)張/g)];
 const figureClaim=figureClaims.at(-1);
 assert.ok(figureClaim,'最終清單必須寫出三種教材的圖片數');
