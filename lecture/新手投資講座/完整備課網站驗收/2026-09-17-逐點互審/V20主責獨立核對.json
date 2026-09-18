@@ -1,0 +1,10 @@
+{
+  "source_bytes": 181373,
+  "readback_bytes": 181743,
+  "offset": 355,
+  "source_sha256": "1818f89a9f224e7a0a4e4e2acde762b4e6565dc068a1b92e83e10b54c8c2ccf9",
+  "readback_sha256": "852ff3a3d6bc806ed01b6a1d081c75d7e8f35160a0bf5f639f064943ebf287fb",
+  "source_exactly_once": true,
+  "artifact_version": "1789610120-f63f",
+  "verified_by": "Codex independent raw byte comparison"
+}

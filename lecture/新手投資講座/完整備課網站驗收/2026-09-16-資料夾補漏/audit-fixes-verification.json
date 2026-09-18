@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "checks": [
+    "changed checklist tasks do not inherit old checks",
+    "unchanged task and legacy state preserved",
+    "five current observations reach handoff",
+    "map roles align with taught route",
+    "separate market and valuation dates",
+    "game concludes with AI needs introduction"
+  ],
+  "scope": "local Chromium, not native viewer"
+}

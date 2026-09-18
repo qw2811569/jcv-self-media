@@ -1,0 +1,10 @@
+{
+  "browser_account_matches_cli": false,
+  "browser_plan": "Pro",
+  "cli_subscription": "max",
+  "method": "Browser visible account menu compared in memory with parsed claude auth status email; no credentials or raw CLI identity recorded",
+  "native_url": "https://claude.ai/code/artifact/145917dc-6c65-412d-a76b-b6b77d9a988a",
+  "observed": "Page not found with current browser login; home accessible",
+  "account_switched": false,
+  "visibility_changed": false
+}

@@ -1,0 +1,336 @@
+{
+  "status": 200,
+  "source": "https://www.tdcc.com.tw/portal/zh/smWeb/qryStock",
+  "data": [
+    {
+      "date": "20260821",
+      "stock_id": "3017",
+      "level": 1,
+      "label": "1-999",
+      "holders": 91487,
+      "shares": 6333495,
+      "percent": 1.6,
+      "is_adjustment": false
+    },
+    {
+      "date": "20260821",
+      "stock_id": "3017",
+      "level": 2,
+      "label": "1,000-5,000",
+      "holders": 11122,
+      "shares": 18233395,
+      "percent": 4.62,
+      "is_adjustment": false
+    },
+    {
+      "date": "20260821",
+      "stock_id": "3017",
+      "level": 3,
+      "label": "5,001-10,000",
+      "holders": 895,
+      "shares": 6616072,
+      "percent": 1.67,
+      "is_adjustment": false
+    },
+    {
+      "date": "20260821",
+      "stock_id": "3017",
+      "level": 4,
+      "label": "10,001-15,000",
+      "holders": 360,
+      "shares": 4468786,
+      "percent": 1.13,
+      "is_adjustment": false
+    },
+    {
+      "date": "20260821",
+      "stock_id": "3017",
+      "level": 5,
+      "label": "15,001-20,000",
+      "holders": 187,
+      "shares": 3351947,
+      "percent": 0.84,
+      "is_adjustment": false
+    },
+    {
+      "date": "20260821",
+      "stock_id": "3017",
+      "level": 6,
+      "label": "20,001-30,000",
+      "holders": 246,
+      "shares": 6126753,
+      "percent": 1.55,
+      "is_adjustment": false
+    },
+    {
+      "date": "20260821",
+      "stock_id": "3017",
+      "level": 7,
+      "label": "30,001-40,000",
+      "holders": 137,
+      "shares": 4821157,
+      "percent": 1.22,
+      "is_adjustment": false
+    },
+    {
+      "date": "20260821",
+      "stock_id": "3017",
+      "level": 8,
+      "label": "40,001-50,000",
+      "holders": 84,
+      "shares": 3863723,
+      "percent": 0.97,
+      "is_adjustment": false
+    },
+    {
+      "date": "20260821",
+      "stock_id": "3017",
+      "level": 9,
+      "label": "50,001-100,000",
+      "holders": 228,
+      "shares": 16519457,
+      "percent": 4.18,
+      "is_adjustment": false
+    },
+    {
+      "date": "20260821",
+      "stock_id": "3017",
+      "level": 10,
+      "label": "100,001-200,000",
+      "holders": 150,
+      "shares": 20853240,
+      "percent": 5.28,
+      "is_adjustment": false
+    },
+    {
+      "date": "20260821",
+      "stock_id": "3017",
+      "level": 11,
+      "label": "200,001-400,000",
+      "holders": 111,
+      "shares": 32899904,
+      "percent": 8.34,
+      "is_adjustment": false
+    },
+    {
+      "date": "20260821",
+      "stock_id": "3017",
+      "level": 12,
+      "label": "400,001-600,000",
+      "holders": 57,
+      "shares": 28105128,
+      "percent": 7.12,
+      "is_adjustment": false
+    },
+    {
+      "date": "20260821",
+      "stock_id": "3017",
+      "level": 13,
+      "label": "600,001-800,000",
+      "holders": 17,
+      "shares": 11560715,
+      "percent": 2.93,
+      "is_adjustment": false
+    },
+    {
+      "date": "20260821",
+      "stock_id": "3017",
+      "level": 14,
+      "label": "800,001-1,000,000",
+      "holders": 17,
+      "shares": 15282766,
+      "percent": 3.87,
+      "is_adjustment": false
+    },
+    {
+      "date": "20260821",
+      "stock_id": "3017",
+      "level": 15,
+      "label": "1,000,001以上",
+      "holders": 56,
+      "shares": 215365869,
+      "percent": 54.6,
+      "is_adjustment": false
+    },
+    {
+      "date": "20260821",
+      "stock_id": "3017",
+      "level": 16,
+      "label": "合　計",
+      "holders": 105154,
+      "shares": 394402407,
+      "percent": 100.0,
+      "is_adjustment": false
+    },
+    {
+      "date": "20260911",
+      "stock_id": "3017",
+      "level": 1,
+      "label": "1-999",
+      "holders": 85837,
+      "shares": 5766797,
+      "percent": 1.46,
+      "is_adjustment": false
+    },
+    {
+      "date": "20260911",
+      "stock_id": "3017",
+      "level": 2,
+      "label": "1,000-5,000",
+      "holders": 10442,
+      "shares": 17163502,
+      "percent": 4.35,
+      "is_adjustment": false
+    },
+    {
+      "date": "20260911",
+      "stock_id": "3017",
+      "level": 3,
+      "label": "5,001-10,000",
+      "holders": 878,
+      "shares": 6483223,
+      "percent": 1.64,
+      "is_adjustment": false
+    },
+    {
+      "date": "20260911",
+      "stock_id": "3017",
+      "level": 4,
+      "label": "10,001-15,000",
+      "holders": 356,
+      "shares": 4386251,
+      "percent": 1.11,
+      "is_adjustment": false
+    },
+    {
+      "date": "20260911",
+      "stock_id": "3017",
+      "level": 5,
+      "label": "15,001-20,000",
+      "holders": 197,
+      "shares": 3505912,
+      "percent": 0.88,
+      "is_adjustment": false
+    },
+    {
+      "date": "20260911",
+      "stock_id": "3017",
+      "level": 6,
+      "label": "20,001-30,000",
+      "holders": 250,
+      "shares": 6223714,
+      "percent": 1.57,
+      "is_adjustment": false
+    },
+    {
+      "date": "20260911",
+      "stock_id": "3017",
+      "level": 7,
+      "label": "30,001-40,000",
+      "holders": 143,
+      "shares": 5039085,
+      "percent": 1.27,
+      "is_adjustment": false
+    },
+    {
+      "date": "20260911",
+      "stock_id": "3017",
+      "level": 8,
+      "label": "40,001-50,000",
+      "holders": 87,
+      "shares": 3986372,
+      "percent": 1.01,
+      "is_adjustment": false
+    },
+    {
+      "date": "20260911",
+      "stock_id": "3017",
+      "level": 9,
+      "label": "50,001-100,000",
+      "holders": 244,
+      "shares": 17471236,
+      "percent": 4.42,
+      "is_adjustment": false
+    },
+    {
+      "date": "20260911",
+      "stock_id": "3017",
+      "level": 10,
+      "label": "100,001-200,000",
+      "holders": 160,
+      "shares": 21968344,
+      "percent": 5.57,
+      "is_adjustment": false
+    },
+    {
+      "date": "20260911",
+      "stock_id": "3017",
+      "level": 11,
+      "label": "200,001-400,000",
+      "holders": 112,
+      "shares": 32681293,
+      "percent": 8.28,
+      "is_adjustment": false
+    },
+    {
+      "date": "20260911",
+      "stock_id": "3017",
+      "level": 12,
+      "label": "400,001-600,000",
+      "holders": 57,
+      "shares": 27767592,
+      "percent": 7.04,
+      "is_adjustment": false
+    },
+    {
+      "date": "20260911",
+      "stock_id": "3017",
+      "level": 13,
+      "label": "600,001-800,000",
+      "holders": 17,
+      "shares": 11738368,
+      "percent": 2.97,
+      "is_adjustment": false
+    },
+    {
+      "date": "20260911",
+      "stock_id": "3017",
+      "level": 14,
+      "label": "800,001-1,000,000",
+      "holders": 16,
+      "shares": 14665171,
+      "percent": 3.71,
+      "is_adjustment": false
+    },
+    {
+      "date": "20260911",
+      "stock_id": "3017",
+      "level": 15,
+      "label": "1,000,001以上",
+      "holders": 56,
+      "shares": 215556547,
+      "percent": 54.65,
+      "is_adjustment": false
+    },
+    {
+      "date": "20260911",
+      "stock_id": "3017",
+      "level": 16,
+      "label": "差異數調整（說明4）",
+      "holders": null,
+      "shares": -1000,
+      "percent": -0.0,
+      "is_adjustment": true
+    },
+    {
+      "date": "20260911",
+      "stock_id": "3017",
+      "level": 17,
+      "label": "合　計",
+      "holders": 98852,
+      "shares": 394402407,
+      "percent": 100.0,
+      "is_adjustment": false
+    }
+  ]
+}

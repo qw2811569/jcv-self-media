@@ -1,0 +1,107 @@
+[
+  {
+    "path": "assets/course-classroom-four-tables-v1.webp",
+    "status": 200,
+    "sha256": "d52b16639f99f14b03ba20197c424f3f2b27cf5b1d51e258bd9e89697fb31f50",
+    "expected": "d52b16639f99f14b03ba20197c424f3f2b27cf5b1d51e258bd9e89697fb31f50",
+    "ok": true
+  },
+  {
+    "path": "assets/editorial-evidence-loop-v1.webp",
+    "status": 200,
+    "sha256": "8dd604f0da5d1206bd87af789748fa9297adddfb75c1287d79df3423afa57609",
+    "expected": "8dd604f0da5d1206bd87af789748fa9297adddfb75c1287d79df3423afa57609",
+    "ok": true
+  },
+  {
+    "path": "assets/invest-class-v2.css",
+    "status": 200,
+    "sha256": "ac8fc6eb122d3afbc8e8abeab4bfdad18dc5612754f7962ba64c6bb7a0c83f84",
+    "expected": "ac8fc6eb122d3afbc8e8abeab4bfdad18dc5612754f7962ba64c6bb7a0c83f84",
+    "ok": true
+  },
+  {
+    "path": "assets/invest-class-v2.mjs",
+    "status": 200,
+    "sha256": "02204d2f3699b05bc0f8cc386661896254ada9739c5e32d55e1d86211989c1b3",
+    "expected": "02204d2f3699b05bc0f8cc386661896254ada9739c5e32d55e1d86211989c1b3",
+    "ok": true
+  },
+  {
+    "path": "assets/speaker-stage-v1.png",
+    "status": 200,
+    "sha256": "20e79861b6c43644874f6398bd729b64d1aa18a024079954717d4725fbadc409",
+    "expected": "20e79861b6c43644874f6398bd729b64d1aa18a024079954717d4725fbadc409",
+    "ok": true
+  },
+  {
+    "path": "assets/yenkai-portrait-v1.png",
+    "status": 200,
+    "sha256": "3aeb5f9f5846c90a04a354b5a202ce0de9777df6628342a652d59a3841e98815",
+    "expected": "3aeb5f9f5846c90a04a354b5a202ce0de9777df6628342a652d59a3841e98815",
+    "ok": true
+  },
+  {
+    "path": "course/index.html",
+    "status": 200,
+    "sha256": "aadf0d1c65fe0031966c5b5cd5e831c2ef56625f8142da291ec63eb2492b3383",
+    "expected": "aadf0d1c65fe0031966c5b5cd5e831c2ef56625f8142da291ec63eb2492b3383",
+    "ok": true
+  },
+  {
+    "path": "dashboard/index.html",
+    "status": 200,
+    "sha256": "811a0d621aa427c5dae6434dd7f44865402757587fb3379f9929c08cff460822",
+    "expected": "811a0d621aa427c5dae6434dd7f44865402757587fb3379f9929c08cff460822",
+    "ok": true
+  },
+  {
+    "path": "host/index.html",
+    "status": 200,
+    "sha256": "16323679b44e46de654287ea520ab8172b185edbc650039c6f65eaa71ef76915",
+    "expected": "16323679b44e46de654287ea520ab8172b185edbc650039c6f65eaa71ef76915",
+    "ok": true
+  },
+  {
+    "path": "index.html",
+    "status": 200,
+    "sha256": "16d8d0a045ca718f4d590bef53a7cfa70f5b68cb158b22da1df877f290a26091",
+    "expected": "16d8d0a045ca718f4d590bef53a7cfa70f5b68cb158b22da1df877f290a26091",
+    "ok": true
+  },
+  {
+    "path": "materials/after-class.html",
+    "status": 200,
+    "sha256": "130527c31d274919169feaea8b79d96fc51fdc98431b43b45b5895c35a16a830",
+    "expected": "130527c31d274919169feaea8b79d96fc51fdc98431b43b45b5895c35a16a830",
+    "ok": true
+  },
+  {
+    "path": "materials/classroom.html",
+    "status": 200,
+    "sha256": "8f807013ac13f3135a6251e70b3e09e6f334471d2e9f13d2f23a4b5e7ab4289b",
+    "expected": "8f807013ac13f3135a6251e70b3e09e6f334471d2e9f13d2f23a4b5e7ab4289b",
+    "ok": true
+  },
+  {
+    "path": "materials/market-observer.html",
+    "status": 200,
+    "sha256": "960790fcb01ba60d5f1e033b45938b7816d0b6f606b666c79fec202a0c9b31aa",
+    "expected": "960790fcb01ba60d5f1e033b45938b7816d0b6f606b666c79fec202a0c9b31aa",
+    "ok": true
+  },
+  {
+    "path": "materials/pen-market-game.html",
+    "status": 200,
+    "sha256": "f4635c178535c51583de0877438e99eccf9bf9ffbb3a18244ba615e2608eb92d",
+    "expected": "f4635c178535c51583de0877438e99eccf9bf9ffbb3a18244ba615e2608eb92d",
+    "ok": true
+  },
+  {
+    "path": "signup/index.html",
+    "status": 200,
+    "sha256": "27b04666b3a7750785d96c4399dab3614ed463239d1290c80f938881628029a3",
+    "expected": "27b04666b3a7750785d96c4399dab3614ed463239d1290c80f938881628029a3",
+    "ok": true
+  }
+]

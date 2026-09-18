@@ -1,0 +1,72 @@
+[
+  {
+    "path": "docs/self-media/lecture/新手投資講座/新手投資講座-01-股票還是公司.png",
+    "sha256": "aa56bcd62380d49426cecaf1d29c416ee4154eb9b96bf38c2a5115c0662bb2fd",
+    "read_method": "full_image_visual",
+    "review_stage": "final",
+    "verdict": "pass-local-visual-and-content"
+  },
+  {
+    "path": "docs/self-media/lecture/新手投資講座/新手投資講座-02-課後一個月練習.png",
+    "sha256": "0146a5d676759e4fadb3340aaa40773776445f218544b6ea7c55f4b6d918cbd3",
+    "read_method": "full_image_visual",
+    "review_stage": "final",
+    "verdict": "pass-local-visual-and-content"
+  },
+  {
+    "path": "docs/self-media/lecture/新手投資講座/LINE講座海報-01-主宣傳.png",
+    "sha256": "f7d7d85d18a63e6fc7d31aeee534a6c3d7a34d596486edb1580f82b17e38da30",
+    "read_method": "full_image_visual",
+    "review_stage": "final",
+    "verdict": "pass-local-visual-and-content"
+  },
+  {
+    "path": "docs/self-media/lecture/新手投資講座/LINE講座海報-02-課程資訊.png",
+    "sha256": "ddbbd610b095947128e131182cc4f2850157b11198319e43798ce7e55940f3d7",
+    "read_method": "full_image_visual",
+    "review_stage": "final",
+    "verdict": "pass-local-visual-and-content"
+  },
+  {
+    "path": "docs/self-media/lecture/新手投資講座/新手投資講座-招生簡章-2026-09-20.pdf",
+    "sha256": "d6cec2ae2da04490eeb7424e4200b41219dd36dbf88db5fb064c30aae59ee5a5",
+    "pages": [
+      ".tmp/course-folder-audit-20260916/public-visual-review/pdf-4-page-1.png",
+      ".tmp/course-folder-audit-20260916/public-visual-review/pdf-4-page-2.png"
+    ],
+    "read_method": "full_pdf_text+visual",
+    "review_stage": "final",
+    "first_pass_sha256": "96c021f9fc266aa8ebde67c736bcad78548501c2ebc347b36e3398315aa531ce",
+    "verdict": "pass-local-visual-and-content",
+    "text_file": ".tmp/course-folder-audit-20260916/public-visual-review/final-新手投資講座-招生簡章-2026-09-20.txt"
+  },
+  {
+    "path": "docs/self-media/lecture/新手投資講座/新手投資講座-招生簡章-150分鐘-2026-09-14.pdf",
+    "sha256": "d6cec2ae2da04490eeb7424e4200b41219dd36dbf88db5fb064c30aae59ee5a5",
+    "duplicate_of": "docs/self-media/lecture/新手投資講座/新手投資講座-招生簡章-2026-09-20.pdf",
+    "read_method": "duplicate",
+    "review_stage": "final",
+    "first_pass_sha256": "96c021f9fc266aa8ebde67c736bcad78548501c2ebc347b36e3398315aa531ce",
+    "verdict": "pass-local-visual-and-content"
+  },
+  {
+    "path": "docs/self-media/lecture/新手投資講座/edm/台股下半年波段實戰分享會-EDM-1080x1920.png",
+    "sha256": "9b824aeee45ea50603f004bcfe1f3783c0fb64da4bd9048ef9b714d47cc5943e",
+    "read_method": "full_image_visual",
+    "review_stage": "final",
+    "first_pass_sha256": "c2d2a0c3ed72ed6381de82ef7abf54e2fa1db83670878b1977e9bf61d4a87bfb",
+    "verdict": "pass-local-visual-and-content"
+  },
+  {
+    "path": "docs/self-media/lecture/新手投資講座/edm/台股下半年波段實戰分享會-EDM-2026-09-14.pdf",
+    "sha256": "891601443409d26cd097feed07da101614dc7d6f0a9eb7673a173f8203452d25",
+    "pages": [
+      ".tmp/course-folder-audit-20260916/public-visual-review/pdf-7-page-1.png"
+    ],
+    "read_method": "full_pdf_text+visual",
+    "review_stage": "final",
+    "first_pass_sha256": "39eb3e52dec56e40605b96a6727b949da7770f1af63879c1366d4962f2d9f391",
+    "verdict": "pass-local-visual-and-content",
+    "text_file": ".tmp/course-folder-audit-20260916/public-visual-review/final-台股下半年波段實戰分享會-EDM-2026-09-14.txt"
+  }
+]

@@ -1,0 +1,291 @@
+{
+  "method": "逐季營收×毛利率−費用+業外→稅後×歸母比例÷前瞻稀釋股數。倍數先訂；價格只用於最後報酬計算。",
+  "window": [
+    "2026Q3",
+    "2026Q4",
+    "2027Q1",
+    "2027Q2"
+  ],
+  "companies": {
+    "2345": {
+      "name": "智邦",
+      "price_snapshot": 1840,
+      "price": 1840,
+      "jul_aug_revenue_bn": 80.345148,
+      "H1_parent_bn": 19.394289,
+      "H1_revenue_bn": 165.658435,
+      "shares_registered_bn": 0.561117897,
+      "pe_grid": [
+        20,
+        25,
+        30,
+        35
+      ],
+      "scenarios": {
+        "bear": {
+          "september_revenue_bn": 34,
+          "subsequent_qoq": [
+            -0.05,
+            -0.1,
+            0.03
+          ],
+          "gross_margin_pct": [
+            18,
+            18,
+            18,
+            18
+          ],
+          "opex_pct": [
+            5.1,
+            5.1,
+            5.1,
+            5.1
+          ],
+          "nonop_pct": 0,
+          "tax_pct": 25,
+          "parent_profit_share_pct": 100,
+          "shares_bn": 0.57,
+          "pe": 20
+        },
+        "base": {
+          "september_revenue_bn": 39,
+          "subsequent_qoq": [
+            0.06,
+            -0.05,
+            0.08
+          ],
+          "gross_margin_pct": [
+            19.5,
+            19.7,
+            20,
+            20
+          ],
+          "opex_pct": [
+            4.7,
+            4.6,
+            4.7,
+            4.6
+          ],
+          "nonop_pct": 0.2,
+          "tax_pct": 24,
+          "parent_profit_share_pct": 100,
+          "shares_bn": 0.564,
+          "pe": 25
+        },
+        "bull": {
+          "september_revenue_bn": 42,
+          "subsequent_qoq": [
+            0.12,
+            0,
+            0.12
+          ],
+          "gross_margin_pct": [
+            20.5,
+            21,
+            21.5,
+            21.5
+          ],
+          "opex_pct": [
+            4.5,
+            4.4,
+            4.4,
+            4.3
+          ],
+          "nonop_pct": 0.3,
+          "tax_pct": 23,
+          "parent_profit_share_pct": 100,
+          "shares_bn": 0.564,
+          "pe": 30
+        }
+      },
+      "share_basis": "Q2稀釋加權股數560.171m、H1 561.250m；9/15登記561.118m；前瞻564m含額外約0.5%緩衝，不重複把全部歷史員工酬勞加一次。"
+    },
+    "6781": {
+      "name": "AES-KY",
+      "price_snapshot": 982,
+      "price": 1005,
+      "jul_aug_revenue_bn": 3.473988,
+      "H1_parent_bn": 2.002874,
+      "H1_revenue_bn": 9.337903,
+      "shares_registered_bn": 0.08541878,
+      "pe_grid": [
+        20,
+        22,
+        24,
+        28,
+        30
+      ],
+      "scenarios": {
+        "bear": {
+          "september_revenue_bn": 1.6,
+          "subsequent_qoq": [
+            -0.02,
+            -0.08,
+            0.04
+          ],
+          "gross_margin_pct": [
+            35,
+            35,
+            35,
+            35
+          ],
+          "opex_pct": [
+            12.5,
+            12.5,
+            12.5,
+            12.5
+          ],
+          "nonop_pct": 0,
+          "tax_pct": 23,
+          "parent_profit_share_pct": 100,
+          "shares_bn": 0.086,
+          "pe": 20
+        },
+        "base": {
+          "september_revenue_bn": 1.78,
+          "subsequent_qoq": [
+            0.08,
+            -0.03,
+            0.1
+          ],
+          "gross_margin_pct": [
+            38,
+            38.5,
+            39,
+            39
+          ],
+          "opex_pct": [
+            11.5,
+            11.4,
+            11.5,
+            11.3
+          ],
+          "nonop_pct": 0.5,
+          "tax_pct": 22,
+          "parent_profit_share_pct": 100,
+          "shares_bn": 0.0856,
+          "pe": 24
+        },
+        "bull": {
+          "september_revenue_bn": 1.9,
+          "subsequent_qoq": [
+            0.15,
+            0,
+            0.15
+          ],
+          "gross_margin_pct": [
+            40,
+            41,
+            41,
+            41
+          ],
+          "opex_pct": [
+            11,
+            10.8,
+            10.8,
+            10.5
+          ],
+          "nonop_pct": 0.5,
+          "tax_pct": 21,
+          "parent_profit_share_pct": 100,
+          "shares_bn": 0.0856,
+          "pe": 28
+        }
+      },
+      "share_basis": "Q2稀釋85.486m、H1 85.531m；登記85.419m。研究85.6m，比H1稀釋再留69千股，不假造新募資。"
+    },
+    "1560": {
+      "name": "中砂",
+      "price_snapshot": 735,
+      "price": 741,
+      "jul_aug_revenue_bn": 1.785438,
+      "H1_parent_bn": 0.959735,
+      "H1_revenue_bn": 4.785896,
+      "shares_registered_bn": 0.150289456,
+      "pe_grid": [
+        25,
+        30,
+        35,
+        40
+      ],
+      "scenarios": {
+        "bear": {
+          "september_revenue_bn": 0.84,
+          "subsequent_qoq": [
+            0.02,
+            -0.08,
+            0.03
+          ],
+          "gross_margin_pct": [
+            38,
+            38,
+            38,
+            38
+          ],
+          "opex_pct": [
+            16,
+            16,
+            16,
+            16
+          ],
+          "nonop_pct": 1,
+          "tax_pct": 21,
+          "parent_profit_share_pct": 97,
+          "shares_bn": 0.157,
+          "pe": 25
+        },
+        "base": {
+          "september_revenue_bn": 0.93,
+          "subsequent_qoq": [
+            0.1,
+            0,
+            0.08
+          ],
+          "gross_margin_pct": [
+            41,
+            42,
+            43,
+            44
+          ],
+          "opex_pct": [
+            15,
+            15,
+            15,
+            15
+          ],
+          "nonop_pct": 2,
+          "tax_pct": 20,
+          "parent_profit_share_pct": 98,
+          "shares_bn": 0.154,
+          "pe": 30
+        },
+        "bull": {
+          "september_revenue_bn": 0.99,
+          "subsequent_qoq": [
+            0.18,
+            0.05,
+            0.12
+          ],
+          "gross_margin_pct": [
+            43,
+            45,
+            46,
+            46
+          ],
+          "opex_pct": [
+            14.5,
+            14,
+            14,
+            13.5
+          ],
+          "nonop_pct": 2,
+          "tax_pct": 19,
+          "parent_profit_share_pct": 98,
+          "shares_bn": 0.154,
+          "pe": 35
+        }
+      },
+      "share_basis": "Q2稀釋152.826m包含CB 1.191m及員工認股／酬勞1.843m；登記150.289m。研究154m為前瞻緩衝，不稱已發行；CB贖回後實際轉換尚需後續登記核對。未另加回CB利息（保守，避免與2%業外重複）。"
+    }
+  }
+}

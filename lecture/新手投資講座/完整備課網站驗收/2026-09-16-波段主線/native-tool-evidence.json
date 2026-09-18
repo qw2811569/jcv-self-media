@@ -1,0 +1,42 @@
+{
+  "status": "PASS",
+  "artifact_version": 12,
+  "artifact_id": "145917dc-6c65-412d-a76b-b6b77d9a988a",
+  "events": [
+    {
+      "timestamp": "2026-09-15T21:13:03.898Z",
+      "action": "read",
+      "url": "https://claude.ai/code/artifact/145917dc-6c65-412d-a76b-b6b77d9a988a",
+      "result": "[Artifact 145917dc-6c65-412d-a76b-b6b77d9a988a (version 1789458900-5270) — favicon 📈 — owned by you, private; 559KB total — full HTML saved to [local-evidence-path] — the head below is NOT the whole artifact: build any republish from that file; head follows]"
+    },
+    {
+      "timestamp": "2026-09-15T21:13:14.030Z",
+      "action": "publish",
+      "url": "https://claude.ai/code/artifact/145917dc-6c65-412d-a76b-b6b77d9a988a",
+      "result": "Published [local-evidence-path] at https://claude.ai/artifact/3WjbBEXSTA64UWSrJWL1Qm (Version 12)"
+    },
+    {
+      "timestamp": "2026-09-15T21:13:24.786Z",
+      "action": "read",
+      "url": "https://claude.ai/code/artifact/145917dc-6c65-412d-a76b-b6b77d9a988a",
+      "result": "[Artifact 145917dc-6c65-412d-a76b-b6b77d9a988a (version 1789506793-7725) — favicon 📈 — owned by you, private; 714.7KB total — full HTML saved to [local-evidence-path] — the head below is NOT the whole artifact: build any republish from that file; head follows]"
+    }
+  ],
+  "source_sha256": "510879463221213e4f65e8c14b11886261f90519c74b0948d667235b2d9ff62e",
+  "readback_sha256": "6ef55d8a24729db900339d696cb084d16ce4c0dfa92b83151a939cb870f4a989",
+  "source_bytes": 731440,
+  "readback_bytes": 731810,
+  "platform_wrapper_extra_bytes": 370,
+  "exact_source_preserved_in_readback": true,
+  "authenticated_native_viewer_clicked": false,
+  "claude_complete_final_reply": "Publish + readback 完成。\n\n- URL：`https://claude.ai/code/artifact/145917dc-6c65-412d-a76b-b6b77d9a988a`（同一 id，沒建新的）\n- Version 12（工具回報），readback 顯示 version tag `1789506793-7725`，private，owned by you，714.7KB\n- 完整 HTML 存本機路徑：`/Users/chenkuichen/.claude/projects/-Users-chenkuichen-app-test/c5ca8946-aa8a-4b2b-aee9-12c1ab284b5d/tool-results/artifact-145917dc-1789506793-7725.html`\n- 讀回內容核對：overview 表已是遊戲/緒論/主線/籌碼四段、nav bar 地圖與備課選讀已排到「（備查）」、seg-game 按鈕文字是「按下後在本頁切換成學員投影」（Shadow DOM 版，找不到 window.open/blob/download 字串）、pen-game-ops 完整教案原文都在——跟本機檔案內容一致，不是舊版殘留。\n\n這只是 Artifact 工具的 publish／read 動作，**不是原生 viewer 的實點測試**——按鈕會不會真的動、Shadow DOM 遮罩對不對，還是要 root 自己登入瀏覽器點過才算數，我沒有這個能力。等 root 驗完 readback 再說。",
+  "cli_exit_code": 0,
+  "claude_final_reply_completed_before_exit": true,
+  "local_readback_validation": {
+    "ui": 15,
+    "map": 7,
+    "evidence": 7,
+    "inline_game_restricted": 8,
+    "real_iframe_sandbox": 4
+  }
+}

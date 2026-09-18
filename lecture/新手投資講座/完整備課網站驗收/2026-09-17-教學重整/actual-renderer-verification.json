@@ -1,0 +1,41 @@
+{
+  "testType": "Actual current lesson rendered locally; no publication claim",
+  "files": {
+    "private.html": "43e4ba021908c524266c8f198a9a44ae0f21be6485d8f81a8cfe43db454a58b4",
+    "classroom.html": "23dad455e1929e6253fb51a5f37b5c71a9977cbaa09ca8ae6af96dd21bb03178",
+    "after-class.html": "e880b2276555a36c08bec20ce1d23a18e2d6e7ec7c09cd386defcd0d210dbefc"
+  },
+  "checks": [
+    "Actual nine section metadata",
+    "Exactly 14 collapsed extension cards",
+    "First break immediately before valuation",
+    "Second break immediately after final speaking segment",
+    "Each of five valuation segments links calculator",
+    "Historical 90-minute table removed",
+    "Private role cards and current printouts retained",
+    "All private fragment links resolve",
+    "Existing notes read",
+    "Notes persist safely",
+    "Other keys untouched",
+    "Native game opens",
+    "Game advances",
+    "Native game exits",
+    "PE responds to lower multiple",
+    "PE default math",
+    "PB default math",
+    "PS default math",
+    "Private no body overflow 375",
+    "Private no body overflow 1440",
+    "Real deck arrow navigation",
+    "No duplicate section h2",
+    "Deck no body overflow 375",
+    "Deck no body overflow 1440",
+    "Real deck buttons",
+    "Public private exclusions",
+    "Public extension cards collapse",
+    "No public browser persistence",
+    "No JS errors"
+  ],
+  "errors": [],
+  "slideCount": 18
+}

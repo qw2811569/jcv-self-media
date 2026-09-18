@@ -1,0 +1,34 @@
+{"status": "PASS", "mode": "archive", "allowlisted_files": 9, "private_marker_tokens": 10}
+NEGATIVE_BASELINE_TREE_REJECTED
+course/index.html: OK
+dashboard/index.html: OK
+host/index.html: OK
+index.html: OK
+materials/after-class.html: OK
+materials/classroom.html: OK
+materials/market-observer.html: OK
+materials/pen-market-game.html: OK
+signup/index.html: OK
+{"status": "PASS", "mode": "stage", "allowlisted_files": 9, "private_marker_tokens": 10}
+NEGATIVE_PRIVATE_STAGE_REJECTED
+NEGATIVE_EXTRA_STAGE_REJECTED
+NEGATIVE_PRESERVED_ASSET_REJECTED
+NEGATIVE_BASELINE_REJECTED
+NEGATIVE_ARCHIVE_REJECTED
+NEGATIVE_MISSING_MEMBER_REJECTED
+NEGATIVE_DUPLICATE_MEMBER_REJECTED
+NEGATIVE_SYMLINK_REJECTED
+NEGATIVE_MANIFEST_REJECTED
+NEGATIVE_CONTENT_HASH_REJECTED
+course/index.html: OK
+dashboard/index.html: OK
+host/index.html: OK
+index.html: OK
+materials/after-class.html: OK
+materials/classroom.html: OK
+materials/market-observer.html: OK
+materials/pen-market-game.html: OK
+signup/index.html: OK
+ROLLED_BACK /var/www/invest-class-public/releases/9f57b9cf56b0a17ff006963242058494ff379785a71ce16fa94133bfcfda9aab
+NEGATIVE_POST_SWITCH_ROLLBACK_PASS
+REPLAY_PASS 9c94bc123775004634236a7d3cc2611847cb662a40638a0d42c0e44120241a63 stage=/tmp/course-illustrated-replay.S23oQT

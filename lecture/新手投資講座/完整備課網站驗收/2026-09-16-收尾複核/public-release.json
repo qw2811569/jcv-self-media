@@ -1,0 +1,57 @@
+{
+  "phase": "vm-replay-passed-not-published",
+  "baseline": "f7f3e4ad85a9306bf1f43869df8fda11057af54a91dfae4144a31526841a54fd",
+  "baseline_tree_sha256": "e8527d759c45d194340377c09568f96d11c74108d7bec5f88e11b0e407302f16",
+  "baseline_files": {
+    "assets/course-classroom-four-tables-v1.webp": "d52b16639f99f14b03ba20197c424f3f2b27cf5b1d51e258bd9e89697fb31f50",
+    "assets/editorial-evidence-loop-v1.webp": "8dd604f0da5d1206bd87af789748fa9297adddfb75c1287d79df3423afa57609",
+    "assets/invest-class-v2.css": "ac8fc6eb122d3afbc8e8abeab4bfdad18dc5612754f7962ba64c6bb7a0c83f84",
+    "assets/invest-class-v2.mjs": "02204d2f3699b05bc0f8cc386661896254ada9739c5e32d55e1d86211989c1b3",
+    "assets/speaker-stage-v1.png": "20e79861b6c43644874f6398bd729b64d1aa18a024079954717d4725fbadc409",
+    "assets/yenkai-portrait-v1.png": "3aeb5f9f5846c90a04a354b5a202ce0de9777df6628342a652d59a3841e98815",
+    "course/index.html": "b6e0223dc109d5e5a0fa86efaf22f1b6ba4f93e01f2d8c7d629416fb5cd7f203",
+    "dashboard/index.html": "811a0d621aa427c5dae6434dd7f44865402757587fb3379f9929c08cff460822",
+    "host/index.html": "8c0552bc23fc5bf14bc02da2d8a02214d76e9ed5d33f1eea88264fb612a6e9e6",
+    "index.html": "b137f33bd638fcb692ce741ad2e97f27bf4a21c115d78413afc9de5945c82c39",
+    "materials/after-class.html": "643630d16de300c7c05b236890a7d21072967cabc23e5ebed3abc4dd6cf67f08",
+    "materials/classroom.html": "76a99758a60ef173f8b0153c18f06ae0ad41abc6e49f6b580531114a49055843",
+    "materials/pen-market-game.html": "78e9278578e7bd1da365793b65673f583f3b8783ebb51f2f5d8575f03277d1c0",
+    "signup/index.html": "6d55190bc8bb37d4f1bc8d048f697bb9ff41167c025eb5959933ddf2e41378e5",
+    "materials/market-observer.html": "960790fcb01ba60d5f1e033b45938b7816d0b6f606b666c79fec202a0c9b31aa"
+  },
+  "changed_files": [
+    "materials/after-class.html"
+  ],
+  "public_files": {
+    "index.html": "b137f33bd638fcb692ce741ad2e97f27bf4a21c115d78413afc9de5945c82c39",
+    "course/index.html": "b6e0223dc109d5e5a0fa86efaf22f1b6ba4f93e01f2d8c7d629416fb5cd7f203",
+    "host/index.html": "8c0552bc23fc5bf14bc02da2d8a02214d76e9ed5d33f1eea88264fb612a6e9e6",
+    "signup/index.html": "6d55190bc8bb37d4f1bc8d048f697bb9ff41167c025eb5959933ddf2e41378e5",
+    "dashboard/index.html": "811a0d621aa427c5dae6434dd7f44865402757587fb3379f9929c08cff460822",
+    "materials/after-class.html": "468b8f82f78b3cd7d4ec92860926b1e1f78e254d90e4768e579b668182baafa4",
+    "materials/classroom.html": "76a99758a60ef173f8b0153c18f06ae0ad41abc6e49f6b580531114a49055843",
+    "materials/pen-market-game.html": "78e9278578e7bd1da365793b65673f583f3b8783ebb51f2f5d8575f03277d1c0",
+    "materials/market-observer.html": "960790fcb01ba60d5f1e033b45938b7816d0b6f606b666c79fec202a0c9b31aa"
+  },
+  "bundle_sha256": "2dc98ce2eb1c670e7fc4e099f206e97af4ff8d3ce911b2eed00530348b92760f",
+  "publisher_sha256": "96c9b08d8a2fb31ec511a5938d89e90f63a118d1a6c9c413fc45bc5ae3579c64",
+  "validator_sha256": "6095efae4203e23424ea499499648936990c22d252a10a33b76780da40ff0ff6",
+  "replay_negative_checks": [
+    "NEGATIVE_BASELINE_TREE_REJECTED",
+    "NEGATIVE_PRIVATE_STAGE_REJECTED",
+    "NEGATIVE_EXTRA_STAGE_REJECTED",
+    "NEGATIVE_PRESERVED_ASSET_REJECTED",
+    "NEGATIVE_BASELINE_REJECTED",
+    "NEGATIVE_ARCHIVE_REJECTED",
+    "NEGATIVE_MISSING_MEMBER_REJECTED",
+    "NEGATIVE_DUPLICATE_MEMBER_REJECTED",
+    "NEGATIVE_SYMLINK_REJECTED",
+    "NEGATIVE_MANIFEST_REJECTED",
+    "NEGATIVE_CONTENT_HASH_REJECTED",
+    "NEGATIVE_POST_SWITCH_ROLLBACK_PASS"
+  ],
+  "vm_replay_stage": "/tmp/course-finish-replay.Yr2MIW",
+  "current_pointer_changed": false,
+  "local_browser": "PASS: nine files SHA, 1440/375 full interactions, new selection DOM assertions, zero errors",
+  "verify_live_sha256": "fdf7906b2ea4c39c9c3afd50569d654e97a5feec3d3674695a28728947d66ad0"
+}

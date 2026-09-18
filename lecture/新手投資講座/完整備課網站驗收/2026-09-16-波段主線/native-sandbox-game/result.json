@@ -1,0 +1,54 @@
+{
+  "status": "PASS",
+  "target": "/Users/chenkuichen/app/test/.tmp/course-sep-dec-20260916/native-readback.html",
+  "source_sha256": "6ef55d8a24729db900339d696cb084d16ce4c0dfa92b83151a939cb870f4a989",
+  "sandbox": "allow-scripts",
+  "transport": "iframe srcdoc",
+  "checks": [
+    {
+      "name": "Native iframe sandbox denies storage and parent DOM, while course JS loads",
+      "status": "PASS",
+      "details": {
+        "localStorage": {
+          "denied": true,
+          "name": "SecurityError"
+        },
+        "parentDOM": {
+          "denied": true,
+          "name": "SecurityError"
+        }
+      }
+    },
+    {
+      "name": "Real sandbox enters single-page projection, hides private content and does not open popup",
+      "status": "PASS",
+      "details": {
+        "unprotected": [],
+        "covered": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      }
+    },
+    {
+      "name": "Next scene and exit work despite denied storage; draft and focus restored",
+      "status": "PASS"
+    },
+    {
+      "name": "Re-entry resets first scene; no uncaught JS errors or network dependency",
+      "status": "PASS"
+    }
+  ],
+  "errors": [],
+  "console_errors": [
+    "Blocked autofocusing on a <button> element in a cross-origin subframe.",
+    "Blocked autofocusing on a <button> element in a cross-origin subframe."
+  ],
+  "network_requests": [],
+  "scope": "Real local Chrome iframe sandbox without allow-same-origin/allow-popups/allow-downloads. Not a Claude viewer test.",
+  "browser": "152.0.7977.83",
+  "node": "v24.13.1"
+}

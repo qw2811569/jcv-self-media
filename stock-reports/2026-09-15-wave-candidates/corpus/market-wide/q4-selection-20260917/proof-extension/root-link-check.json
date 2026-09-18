@@ -1,0 +1,121 @@
+{
+  "date": "2026-09-17(Thu)",
+  "checks": [
+    {
+      "file": "README.md",
+      "target": "root-evidence.md",
+      "exists": true
+    },
+    {
+      "file": "README.md",
+      "target": "winbond-new-cb.md",
+      "exists": true
+    },
+    {
+      "file": "README.md",
+      "target": "review-closeout.md",
+      "exists": true
+    },
+    {
+      "file": "README.md",
+      "target": "latest-comparison.json",
+      "exists": true
+    },
+    {
+      "file": "README.md",
+      "target": "build-latest-comparison.py",
+      "exists": true
+    },
+    {
+      "file": "README.md",
+      "target": "price-verification.json",
+      "exists": true
+    },
+    {
+      "file": "README.md",
+      "target": "challengers-research.md",
+      "exists": true
+    },
+    {
+      "file": "README.md",
+      "target": "challengers-model-tables.md",
+      "exists": true
+    },
+    {
+      "file": "README.md",
+      "target": "root-evidence.md",
+      "exists": true
+    },
+    {
+      "file": "README.md",
+      "target": "winbond-new-cb.md",
+      "exists": true
+    },
+    {
+      "file": "README.md",
+      "target": "claude-evidence.md",
+      "exists": true
+    },
+    {
+      "file": "README.md",
+      "target": "root-response-to-claude.md",
+      "exists": true
+    },
+    {
+      "file": "README.md",
+      "target": "method-independent-proof-review.md",
+      "exists": true
+    },
+    {
+      "file": "review-closeout.md",
+      "target": "root-response-to-claude.md",
+      "exists": true
+    },
+    {
+      "file": "review-closeout.md",
+      "target": "root-response-r3.md",
+      "exists": true
+    },
+    {
+      "file": "review-closeout.md",
+      "target": "claude-evidence.md",
+      "exists": true
+    },
+    {
+      "file": "review-closeout.md",
+      "target": "method-independent-proof-review.md",
+      "exists": true
+    },
+    {
+      "file": "review-closeout.md",
+      "target": "method-final-price-cb-check.json",
+      "exists": true
+    },
+    {
+      "file": "review-closeout.md",
+      "target": "review-history/claude-round1-complete.txt",
+      "exists": true
+    },
+    {
+      "file": "review-closeout.md",
+      "target": "review-history/claude-round2-complete.txt",
+      "exists": true
+    },
+    {
+      "file": "review-closeout.md",
+      "target": "review-history/claude-round3-complete.txt",
+      "exists": true
+    },
+    {
+      "file": "review-history/README.md",
+      "target": "../README.md",
+      "exists": true
+    },
+    {
+      "file": "review-history/README.md",
+      "target": "../review-closeout.md",
+      "exists": true
+    }
+  ],
+  "passed": 23
+}

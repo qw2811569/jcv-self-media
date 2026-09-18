@@ -1,0 +1,10 @@
+{
+  "mutated_game_marker": "REJECTED",
+  "reason": [
+    "Error: Private marker in pen-market-game.html: PRIVATE-SPEAKER-NOTES",
+    "    at file:///Users/chenkuichen/app/test/docs/self-media/lecture/%E6%96%B0%E6%89%8B%E6%8A%95%E8%B3%87%E8%AC%9B%E5%BA%A7/build-share-materials.mjs:85:23",
+    "    at Array.map (<anonymous>)",
+    "    at file:///Users/chenkuichen/app/test/docs/self-media/lecture/%E6%96%B0%E6%89%8B%E6%8A%95%E8%B3%87%E8%AC%9B%E5%BA%A7/build-share-materials.mjs:83:54"
+  ],
+  "restored_build": "PASS"
+}

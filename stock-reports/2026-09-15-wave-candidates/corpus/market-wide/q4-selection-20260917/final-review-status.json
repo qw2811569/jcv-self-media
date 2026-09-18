@@ -1,0 +1,74 @@
+{
+  "review_id": "q4-selection-20260917-final-model-review-r3",
+  "reviewer": "Claude",
+  "review_date": "2026-09-17(Thu)",
+  "scope": "bounded cross-review of three forward models + flow comparison; read-only, no teaching material changed, nothing published",
+  "self_score_withheld": true,
+  "ranking_produced": false,
+  "ranking_blocked_reason": "three models use different earnings windows and were not discounted to a common window",
+  "price_basis": { "3231": 182.5, "6274": 1370, "2344": 159.5, "as_of": "2026-09-15(Tue)" },
+
+  "reviewed_versions_sha256": {
+    "wistron-forward-model.json": "5256b241f55094c6a441b8b5220d9178834d75559d10269d06534e3b7e22aa17",
+    "wistron-forward-model.md": "64e2d13489aa2267fa05256106f8023f9397861e54e172b85a79f57a181aabb4",
+    "tuc-forward-model.json": "55b6b94f4952950844c62e61095810f1c30ede6d1d8cfc6891c64515cd602e09",
+    "tuc-forward-model.md": "535c8a80e495750a88bb6c370c9e1f9de9c2ca70bc9b5d8cdd4bf86666d4879e",
+    "winbond-forward-model.json": "4ae76f8c0496432e17c1ff2030295bff47fc290a936950f61637c6e812bfe351",
+    "winbond-forward-model.md": "ea6e0174f9d59c819514567d3c452a43fdcad004806fd712d08d198efb2a27bd",
+    "flow-comparison.md": "349422b555cdf61ac19fec98154db4452d2e728b670d5bb2c4d12621d9332261"
+  },
+
+  "earnings_windows": {
+    "3231": "2026H2-2027H1",
+    "6274": "2026H2-2027H1",
+    "2344": "2027 full year",
+    "comparable_without_rebasing": false
+  },
+
+  "reviewer_prior_errors_retracted": [
+    { "id": "R1", "claim": "Wistron H2-H1 forward PE 13-14 is cheap versus peer official TTM PE", "defect": "different denominator periods; background only, not a clearance proof", "status": "retracted", "same_class_recurrence": "winbond-forward-model.md uses 2022 TTM PE quartiles to justify a 2027 forward multiple" },
+    { "id": "R2", "claim": "optical-comms names are fundamentally behind", "defect": "our own missing model is not their weakness; a name is not a winner merely because it was modelled first", "status": "retracted" },
+    { "id": "R3", "claim": "no single-day gap >11% therefore not a corporate action", "source": "q4-comparison-claude.md:74", "defect": "ex-dividend can be far smaller than 11% and adjusted price series show no gap at all", "status": "retracted", "closure_requires": "TWSE/TDCC ex-rights-and-dividend record dates and adjustment factors" },
+    { "id": "R4", "claim": "2327 36.16x and 2492 33.71x TTM PE make re-rating hard", "source": "q4-comparison-claude.md:70", "defect": "unevidenced causal inference from TTM level to future multiple direction", "status": "retracted" },
+    { "id": "R5", "claim": "model upside can be ranked by percentage across the three names", "defect": "2027 full year is two quarters further out; Q4 adoption bar is higher, not lower", "status": "retracted" }
+  ],
+
+  "verdicts": {
+    "3231": {
+      "base_value_twd": 288.55, "base_gap_pct": 58.11,
+      "approved": ["forward build-up from revenue to parent profit", "minority-interest treatment", "post-GDR 3.43005225bn share denominator", "self-limiting language on official TTM PE, incl. Wiwynn 7.42x as counter-evidence to an AI-server identity premium"],
+      "rejected": ["standalone reporting of +58.11% without a joint revenue/margin case", "single 15x applied across two periods of very different evidential strength", "average parent-fraction applied to incremental profit", "15x sourced from BofA while the numerator is 8.89% above BofA's implied same-window EPS"]
+    },
+    "6274": {
+      "base_value_twd": 1372.32, "base_gap_pct": 0.17,
+      "approved": ["TPEx 2026-09-16 share count 299,460,093 replacing the stale 290.463m deck figure", "self-verdict qualified_base_40pct=false", "direction on deducting effective interest if the CB is unconverted"],
+      "rejected": ["base 35% gross margin", "base Q4 revenue of 20.4bn TWD", "single fully-converted denominator shared by all three scenarios", "the '30x less 16.7%' rationale for 25x"]
+    },
+    "2344": {
+      "base_value_twd": 245.52, "base_gap_pct": 53.93,
+      "approved": ["non-controlling interest set to zero, corroborated by TWSE H1 row: NCI = -114,765 thousand TWD = -0.334% of net income", "20% tax versus 19.65% H1 actual", "non-operating set to zero versus H1 actual +1.177bn (conservative)"],
+      "rejected": ["flat 2027 ASP versus Q4 as the base case", "6/8/10x forward PE justified by 2022 TTM PE quartiles", "describing the 60% blended gross margin as the most contestable assumption", "implicit ranking ahead of the others on percentage upside"]
+    }
+  },
+
+  "open_items": [
+    { "id": "W-1", "ticker": "3231", "item": "revenue growth and gross margin are treated as independent assumptions while the model itself attributes revenue inflation to pass-through system material cost", "reviewer_recomputation": { "gm_5.2pct_at_15x": 261.07, "gap_pct": 43.05, "gm_5.2pct_and_parent_53.4pct": 237.90, "gap_pct_joint": 30.36 }, "closes_when": "a joint scenario binds revenue mix to gross margin" },
+    { "id": "W-2", "ticker": "3231", "item": "49.66% of forward parent profit (32.768 of 65.983bn) falls in 2027H1, which has no published monthly revenue at the Q4 decision point", "reviewer_recomputation": { "eps_2026H2": 9.68, "eps_2027H1": 9.55 }, "closes_when": "the model reports the two periods separately with distinct multiples or evidence tiers" },
+    { "id": "W-3", "ticker": "3231", "item": "parent fraction applied as an average (58.6%) to incremental profit despite a 9pp swing from Q1 53.44% to Q2 62.45%", "reviewer_recomputation": { "parent_53.4pct_at_15x": 262.95, "gap_pct": 44.08 }, "closes_when": "parent fraction is assumed separately for incremental profit" },
+    { "id": "W-4", "ticker": "3231", "item": "15x comes from BofA while the numerator is independently computed and higher", "reviewer_recomputation": { "bofa_implied_same_window_eps": 17.667, "model_eps": 19.237, "premium_pct": 8.89 }, "closes_when": "the model states explicitly that the base case needs the market to adopt BofA's multiple with a higher-than-BofA numerator" },
+
+    { "id": "T-1", "ticker": "6274", "item": "base 35% gross margin has no gross-margin-level evidence; the July self-report used to support it implies a higher figure than the base", "reviewer_recomputation": { "july_pretax_margin_pct": 31.57, "implied_july_gross_margin_at_6pct_opex_pct": 37.57, "q2_actual_gross_margin_pct": 29.72, "gap_pp": 7.85 }, "closes_when": "the model picks branch (a) July really was ~37.6% and is non-steady-state, or (b) the self-report is non-comparable and the base has no evidence" },
+    { "id": "T-2", "ticker": "6274", "item": "realised monthly revenue currently contradicts the Thailand ramp", "reviewer_recomputation": { "jul_to_aug_pct": 0.11, "base_q4_monthly_bn_twd": 6.8, "vs_august_pct": 14.97 }, "closes_when": "September revenue lands; until then the bear-case flat 17.4bn quarter is the data-supported branch" },
+    { "id": "T-3", "ticker": "6274", "item": "fully-converted denominator is shared by all scenarios although conversion is a function of price; the assumed 1500 conversion price is above the 1370 spot and far above the bear conditional value of 676.70", "reviewer_recomputation": { "bear_eps_converted": 33.835, "bear_eps_unconverted": 34.588, "bear_value_converted": 676.70, "bear_value_unconverted": 691.77, "delta_pct": 2.23 }, "closes_when": "share count is made scenario-dependent" },
+    { "id": "T-4", "ticker": "6274", "item": "25x is paid on accounting profit while the base growth path absorbs the cash", "reviewer_recomputation": { "dso_days": 130, "ar_estimate_q2_bn_twd": 20.43, "ar_estimate_q4_base_bn_twd": 29.14, "delta_ar_bn_twd": 8.71, "base_2026H2_parent_profit_bn_twd": 7.788 }, "closes_when": "working-capital absorption and capex are computed into the multiple choice instead of a verbal 16.7% haircut" },
+
+    { "id": "N-1", "ticker": "2344", "item": "flat 2027 ASP versus Q4 is the sole pivot of the >40% claim", "reviewer_recomputation": { "memory_asp_minus12pct_opex_as_ratio": 218.39, "gap_pct": 36.92, "memory_asp_minus12pct_opex_absolute_fixed": 208.52, "gap_pct_fixed_opex": 30.73 }, "closes_when": "the base ASP path is set from contract visibility rather than held flat" },
+    { "id": "N-2", "ticker": "2344", "item": "forward PE justified by 2022 TTM PE quartiles - same period-mismatch class as reviewer error R1", "reviewer_recomputation": { "pe4": -23.04, "pe6": 15.45, "pe8": 53.93, "pe10": 92.41 }, "closes_when": "the multiple is tied to observable conditions for the market adopting a 2027 full-year denominator inside Q4" },
+    { "id": "N-3", "ticker": "2344", "item": "the 60% blended gross margin hides an undisclosed conservatism and is mis-labelled as the most contestable assumption", "reviewer_recomputation": { "nuvoton_q2_gross_margin_pct": 38.0, "nuvoton_q2_operating_margin_pct": -4.2, "implied_q2_memory_gross_margin_pct": 70.51, "implied_2027_memory_gross_margin_pct": 61.89, "delta_pp": -8.62, "opex_2027_bn_twd": 65.84, "h1_annualised_opex_bn_twd": 37.06, "ratio": 1.78 }, "closes_when": "the implied memory-only gross margin is published and reconciled against 16nm depreciation in COGS" },
+    { "id": "N-4", "ticker": "2344", "item": "2027 full-year window is furthest from the Q4 decision point while 16nm contribution is company-guided to start in 2027", "closes_when": "the model states the Q4 adoption bar explicitly and is not ranked on raw percentage upside" },
+
+    { "id": "X-1", "ticker": "all", "item": "same-window 20-day institutional net flow is negative for all three modelled names", "evidence": { "3231_lots": -73444.988, "2344_lots": -72156.013, "6274_lots": -8566.379 }, "closes_when": "each model's failure checklist records flow as a not-yet-adopting signal; Wistron TDCC window predates the GDR so it cannot evidence post-issue absorption" },
+    { "id": "X-2", "ticker": "all", "item": "no common-window model exists for 3443 GUC or the optical-comms names, so any cross-name ranking is sampling bias", "closes_when": "those names are rebuilt on 2026H2-2027H1 or all names are discounted to one window" },
+    { "id": "X-3", "ticker": "flow", "item": "TDCC concentration columns are 未對平 for 2344, 3017, 6274 and 未取 for 2376, 3443, 8210", "closes_when": "TDCC tier sums reconcile to totals or the columns stay suppressed" }
+  ]
+}

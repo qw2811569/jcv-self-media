@@ -1,0 +1,1128 @@
+{
+  "scope_date": "2026-09-16(Wed)",
+  "primary_snapshot_sha256": "510879463221213e4f65e8c14b11886261f90519c74b0948d667235b2d9ff62e",
+  "total_paths": 82,
+  "unique_full_text_reads": 71,
+  "duplicates": 11,
+  "files": [
+    {
+      "path": "docs/self-media/lecture/新手投資講座/一支筆市場遊戲-互審紀錄-20260913.md",
+      "bytes": 46077,
+      "sha256": "b19a2d0b470dfd2cb1b1e5b3403ce53a60dcf09764b22e7f695d5d30d9692825",
+      "read_method": "full_text",
+      "duplicate_of": null,
+      "current_status": "historical_snapshot_with_selected_invariants_still_applicable",
+      "issues": [
+        {
+          "id": "OPEN-REHEARSAL/H5",
+          "detail": "真人彩排未驗仍有效；主稿封存說明已投入彩排無此證據"
+        }
+      ],
+      "read_complete": true,
+      "is_current": false,
+      "assessment": "具體問題見issues；其餘未發現新的未關閉finding或過度完成標記。"
+    },
+    {
+      "path": "docs/self-media/lecture/新手投資講座/備課同步-公開課程回執-20260913.md",
+      "bytes": 5954,
+      "sha256": "73375e571ecab5de27e5e5b26bbab588dfc41e4c5fb3e9b720352d04d2761b95",
+      "read_method": "full_text",
+      "duplicate_of": null,
+      "current_status": "historical_snapshot_with_selected_invariants_still_applicable",
+      "issues": [],
+      "read_complete": true,
+      "is_current": false,
+      "assessment": "已全文對照前後修正；未發現本檔新增的實質遺漏。歷史中間狀態不套用當前；相同JSON不據此推斷測試未重跑。"
+    },
+    {
+      "path": "docs/self-media/lecture/新手投資講座/備課同步-私人Artifact回執-20260913.md",
+      "bytes": 5222,
+      "sha256": "775510aa38bb58546b5a00e6ab0a7d97abe7a64a714d419a03c8830e831b785e",
+      "read_method": "full_text",
+      "duplicate_of": null,
+      "current_status": "historical_snapshot_with_selected_invariants_still_applicable",
+      "issues": [],
+      "read_complete": true,
+      "is_current": false,
+      "assessment": "已全文對照前後修正；未發現本檔新增的實質遺漏。歷史中間狀態不套用當前；相同JSON不據此推斷測試未重跑。"
+    },
+    {
+      "path": "docs/self-media/lecture/新手投資講座/備課同步互審-20260913.md",
+      "bytes": 35324,
+      "sha256": "10ee6d230f95091d3c0791b81cd4517614ac13508eccb5474e4fc2b02133ed9c",
+      "read_method": "full_text",
+      "duplicate_of": null,
+      "current_status": "historical_snapshot_with_selected_invariants_still_applicable",
+      "issues": [],
+      "read_complete": true,
+      "is_current": false,
+      "assessment": "已全文對照前後修正；未發現本檔新增的實質遺漏。歷史中間狀態不套用當前；相同JSON不據此推斷測試未重跑。"
+    },
+    {
+      "path": "docs/self-media/lecture/新手投資講座/備課同步檔案證據-20260913.json",
+      "bytes": 3338,
+      "sha256": "733684c360613c3b9b23a9b1ef07d9bbdda6f27faa75f3d33017d936761fec3e",
+      "read_method": "full_text",
+      "duplicate_of": null,
+      "current_status": "historical_snapshot_with_selected_invariants_still_applicable",
+      "issues": [],
+      "read_complete": true,
+      "is_current": false,
+      "assessment": "已全文對照前後修正；未發現本檔新增的實質遺漏。歷史中間狀態不套用當前；相同JSON不據此推斷測試未重跑。"
+    },
+    {
+      "path": "docs/self-media/lecture/新手投資講座/備課同步驗收-20260913.md",
+      "bytes": 7106,
+      "sha256": "dd70fa21941ef745287584529b2b8adcb765312db40f67d8446ff271f5713b3c",
+      "read_method": "full_text",
+      "duplicate_of": null,
+      "current_status": "historical_snapshot_with_selected_invariants_still_applicable",
+      "issues": [
+        {
+          "id": "OPEN-REHEARSAL/H5",
+          "detail": "真人彩排未驗仍有效；主稿封存說明已投入彩排無此證據"
+        }
+      ],
+      "read_complete": true,
+      "is_current": false,
+      "assessment": "具體問題見issues；其餘未發現新的未關閉finding或過度完成標記。"
+    },
+    {
+      "path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-15-產業脈絡/archive-verification.json",
+      "bytes": 442,
+      "sha256": "2c8bb1d47aa0e7a403305ff354079ee15f58954dcb18db3f01a7cb8c9a19215c",
+      "read_method": "full_text",
+      "duplicate_of": null,
+      "current_status": "historical_snapshot_with_selected_invariants_still_applicable",
+      "issues": [],
+      "read_complete": true,
+      "is_current": false,
+      "assessment": "已全文對照前後修正；未發現本檔新增的實質遺漏。歷史中間狀態不套用當前；相同JSON不據此推斷測試未重跑。"
+    },
+    {
+      "path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-15-產業脈絡/artifact-receipt.md",
+      "bytes": 3576,
+      "sha256": "ea6cee49bbd998e890e349ecd5c692eaf0793ebabeb6dd6b8d86fc1af07249bb",
+      "read_method": "full_text",
+      "duplicate_of": null,
+      "current_status": "historical_snapshot_with_selected_invariants_still_applicable",
+      "issues": [],
+      "read_complete": true,
+      "is_current": false,
+      "assessment": "已全文對照前後修正；未發現本檔新增的實質遺漏。歷史中間狀態不套用當前；相同JSON不據此推斷測試未重跑。"
+    },
+    {
+      "path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-15-產業脈絡/claude-handoff.md",
+      "bytes": 5062,
+      "sha256": "c08ed501e6018b67228706c643efb1ea4c3217e02ada726c533439569dab5f13",
+      "read_method": "full_text",
+      "duplicate_of": null,
+      "current_status": "historical_snapshot_with_selected_invariants_still_applicable",
+      "issues": [],
+      "read_complete": true,
+      "is_current": false,
+      "assessment": "已全文對照前後修正；未發現本檔新增的實質遺漏。歷史中間狀態不套用當前；相同JSON不據此推斷測試未重跑。"
+    },
+    {
+      "path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-15-產業脈絡/cli-session-exit.json",
+      "bytes": 153,
+      "sha256": "112f6a8b3cef3499edd493fbc50c2099f04558c29eeb7cca1f9d04db9d060c18",
+      "read_method": "full_text",
+      "duplicate_of": null,
+      "current_status": "historical_snapshot_with_selected_invariants_still_applicable",
+      "issues": [],
+      "read_complete": true,
+      "is_current": false,
+      "assessment": "已全文對照前後修正；未發現本檔新增的實質遺漏。歷史中間狀態不套用當前；相同JSON不據此推斷測試未重跑。"
+    },
+    {
+      "path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-15-產業脈絡/cli-update.json",
+      "bytes": 565,
+      "sha256": "cf1f9f0aae222a20c5eddc39d6c6f542061e41f70c96b905b1aa4aff0e39dc45",
+      "read_method": "full_text",
+      "duplicate_of": null,
+      "current_status": "historical_snapshot_with_selected_invariants_still_applicable",
+      "issues": [],
+      "read_complete": true,
+      "is_current": false,
+      "assessment": "已全文對照前後修正；未發現本檔新增的實質遺漏。歷史中間狀態不套用當前；相同JSON不據此推斷測試未重跑。"
+    },
+    {
+      "path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-15-產業脈絡/codex-content-review.md",
+      "bytes": 1891,
+      "sha256": "1fe353c27cc2de2f406df90340d97f1e83406829da3236e4284a7d169c16cbe1",
+      "read_method": "full_text",
+      "duplicate_of": null,
+      "current_status": "historical_snapshot_with_selected_invariants_still_applicable",
+      "issues": [],
+      "read_complete": true,
+      "is_current": false,
+      "assessment": "已全文對照前後修正；未發現本檔新增的實質遺漏。歷史中間狀態不套用當前；相同JSON不據此推斷測試未重跑。"
+    },
+    {
+      "path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-15-產業脈絡/codex-final-review.md",
+      "bytes": 1331,
+      "sha256": "a988491c77dd20cba88fd520a41768c2e7dec90262c37d7363de0961235f1377",
+      "read_method": "full_text",
+      "duplicate_of": null,
+      "current_status": "historical_snapshot_with_selected_invariants_still_applicable",
+      "issues": [],
+      "read_complete": true,
+      "is_current": false,
+      "assessment": "已全文對照前後修正；未發現本檔新增的實質遺漏。歷史中間狀態不套用當前；相同JSON不據此推斷測試未重跑。"
+    },
+    {
+      "path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-15-產業脈絡/map-final-review.md",
+      "bytes": 5099,
+      "sha256": "1b090920d4b79616fabdac07911f5d4e3d1d778d413ab8cdf92b00e0008da6c4",
+      "read_method": "full_text",
+      "duplicate_of": null,
+      "current_status": "historical_snapshot_with_selected_invariants_still_applicable",
+      "issues": [],
+      "read_complete": true,
+      "is_current": false,
+      "assessment": "已全文對照前後修正；未發現本檔新增的實質遺漏。歷史中間狀態不套用當前；相同JSON不據此推斷測試未重跑。"
+    },
+    {
+      "path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-15-產業脈絡/map-independent-review.md",
+      "bytes": 7045,
+      "sha256": "996e164199104b444d22c719b5e67c9290c2e60ce28ac61fee073457dbbc9f27",
+      "read_method": "full_text",
+      "duplicate_of": null,
+      "current_status": "historical_snapshot_with_selected_invariants_still_applicable",
+      "issues": [],
+      "read_complete": true,
+      "is_current": false,
+      "assessment": "已全文對照前後修正；未發現本檔新增的實質遺漏。歷史中間狀態不套用當前；相同JSON不據此推斷測試未重跑。"
+    },
+    {
+      "path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-15-產業脈絡/map-verification.json",
+      "bytes": 676,
+      "sha256": "5f85c4c8945308ea2e2fe5b489344283a43a677016dbff203e4ffa36fb4c1da5",
+      "read_method": "full_text",
+      "duplicate_of": null,
+      "current_status": "historical_snapshot_with_selected_invariants_still_applicable",
+      "issues": [],
+      "read_complete": true,
+      "is_current": false,
+      "assessment": "已全文對照前後修正；未發現本檔新增的實質遺漏。歷史中間狀態不套用當前；相同JSON不據此推斷測試未重跑。"
+    },
+    {
+      "path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-15-產業脈絡/native-map-verification.json",
+      "bytes": 676,
+      "sha256": "5f85c4c8945308ea2e2fe5b489344283a43a677016dbff203e4ffa36fb4c1da5",
+      "read_method": "duplicate_of",
+      "duplicate_of": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-15-產業脈絡/map-verification.json",
+      "current_status": "historical_snapshot_with_selected_invariants_still_applicable",
+      "issues": [],
+      "read_complete": true,
+      "is_current": false,
+      "assessment": "已全文對照前後修正；未發現本檔新增的實質遺漏。歷史中間狀態不套用當前；相同JSON不據此推斷測試未重跑。 SHA相同，內容按duplicate_of全文讀取。"
+    },
+    {
+      "path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-15-產業脈絡/native-tool-evidence.json",
+      "bytes": 3477,
+      "sha256": "77dd14f9506b190447da85900f1a0b3e88c91039616c06feda990a4784cbf748",
+      "read_method": "full_text",
+      "duplicate_of": null,
+      "current_status": "historical_snapshot_with_selected_invariants_still_applicable",
+      "issues": [],
+      "read_complete": true,
+      "is_current": false,
+      "assessment": "已全文對照前後修正；未發現本檔新增的實質遺漏。歷史中間狀態不套用當前；相同JSON不據此推斷測試未重跑。"
+    },
+    {
+      "path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-15-產業脈絡/native-ui-verification.json",
+      "bytes": 946,
+      "sha256": "bcb073f5883512a7df9320b4e3d59822e0fe5037e62391588fcb59edbc192f2a",
+      "read_method": "full_text",
+      "duplicate_of": null,
+      "current_status": "historical_snapshot_with_selected_invariants_still_applicable",
+      "issues": [],
+      "read_complete": true,
+      "is_current": false,
+      "assessment": "已全文對照前後修正；未發現本檔新增的實質遺漏。歷史中間狀態不套用當前；相同JSON不據此推斷測試未重跑。"
+    },
+    {
+      "path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-15-產業脈絡/shared-review.md",
+      "bytes": 9926,
+      "sha256": "65564f88066555da1812f6d05e70814633be8f655c12ca411f54fe8becfa2d9a",
+      "read_method": "full_text",
+      "duplicate_of": null,
+      "current_status": "historical_snapshot_with_selected_invariants_still_applicable",
+      "issues": [],
+      "read_complete": true,
+      "is_current": false,
+      "assessment": "已全文對照前後修正；未發現本檔新增的實質遺漏。歷史中間狀態不套用當前；相同JSON不據此推斷測試未重跑。"
+    },
+    {
+      "path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-15-產業脈絡/source-preservation.json",
+      "bytes": 567,
+      "sha256": "24e682a46da741aa44e941207b7ce9375c64707f25cfbde4881c517c34702993",
+      "read_method": "full_text",
+      "duplicate_of": null,
+      "current_status": "historical_snapshot_with_selected_invariants_still_applicable",
+      "issues": [],
+      "read_complete": true,
+      "is_current": false,
+      "assessment": "已全文對照前後修正；未發現本檔新增的實質遺漏。歷史中間狀態不套用當前；相同JSON不據此推斷測試未重跑。"
+    },
+    {
+      "path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-15-產業脈絡/structure-verification.json",
+      "bytes": 2066,
+      "sha256": "0b6392e3566e760f8182337ef4ab18223ea0a1c6fc3668ac74f04270e283b801",
+      "read_method": "full_text",
+      "duplicate_of": null,
+      "current_status": "historical_snapshot_with_selected_invariants_still_applicable",
+      "issues": [],
+      "read_complete": true,
+      "is_current": false,
+      "assessment": "已全文對照前後修正；未發現本檔新增的實質遺漏。歷史中間狀態不套用當前；相同JSON不據此推斷測試未重跑。"
+    },
+    {
+      "path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-15-產業脈絡/ui-verification.json",
+      "bytes": 946,
+      "sha256": "bcb073f5883512a7df9320b4e3d59822e0fe5037e62391588fcb59edbc192f2a",
+      "read_method": "duplicate_of",
+      "duplicate_of": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-15-產業脈絡/native-ui-verification.json",
+      "current_status": "historical_snapshot_with_selected_invariants_still_applicable",
+      "issues": [],
+      "read_complete": true,
+      "is_current": false,
+      "assessment": "已全文對照前後修正；未發現本檔新增的實質遺漏。歷史中間狀態不套用當前；相同JSON不據此推斷測試未重跑。 SHA相同，內容按duplicate_of全文讀取。"
+    },
+    {
+      "path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-15-產業脈絡/user-positioning-update.md",
+      "bytes": 2511,
+      "sha256": "d9e971f8e82962cb8a078ccc4359f53c8ddc85a73f3fbbafae9bc2b9a2777181",
+      "read_method": "full_text",
+      "duplicate_of": null,
+      "current_status": "historical_snapshot_with_selected_invariants_still_applicable",
+      "issues": [],
+      "read_complete": true,
+      "is_current": false,
+      "assessment": "已全文對照前後修正；未發現本檔新增的實質遺漏。歷史中間狀態不套用當前；相同JSON不據此推斷測試未重跑。"
+    },
+    {
+      "path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-15-產業脈絡/verified-basics.md",
+      "bytes": 11531,
+      "sha256": "d3750df53c5f77eceb94898df1ef53591befee37770ebe4af6e11e1e12e2d5d8",
+      "read_method": "full_text",
+      "duplicate_of": null,
+      "current_status": "historical_snapshot_with_selected_invariants_still_applicable",
+      "issues": [],
+      "read_complete": true,
+      "is_current": false,
+      "assessment": "已全文對照前後修正；未發現本檔新增的實質遺漏。歷史中間狀態不套用當前；相同JSON不據此推斷測試未重跑。"
+    },
+    {
+      "path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-15-研究閉環/archive-verification.json",
+      "bytes": 442,
+      "sha256": "2c8bb1d47aa0e7a403305ff354079ee15f58954dcb18db3f01a7cb8c9a19215c",
+      "read_method": "duplicate_of",
+      "duplicate_of": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-15-產業脈絡/archive-verification.json",
+      "current_status": "historical_snapshot_with_selected_invariants_still_applicable",
+      "issues": [],
+      "read_complete": true,
+      "is_current": false,
+      "assessment": "已全文對照前後修正；未發現本檔新增的實質遺漏。歷史中間狀態不套用當前；相同JSON不據此推斷測試未重跑。 SHA相同，內容按duplicate_of全文讀取。"
+    },
+    {
+      "path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-15-研究閉環/claude-author-review.md",
+      "bytes": 8155,
+      "sha256": "938cc0707bb8da542a54c0dc9b8ee795fc615bd685edddbd3adba1a4cd62ff5e",
+      "read_method": "full_text",
+      "duplicate_of": null,
+      "current_status": "historical_snapshot_with_selected_invariants_still_applicable",
+      "issues": [],
+      "read_complete": true,
+      "is_current": false,
+      "assessment": "已全文對照前後修正；未發現本檔新增的實質遺漏。歷史中間狀態不套用當前；相同JSON不據此推斷測試未重跑。"
+    },
+    {
+      "path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-15-研究閉環/codex-final-review.md",
+      "bytes": 2551,
+      "sha256": "336a02da90b023afb5be18af325a7ca55e408e181832c2af8225ff886ca8684a",
+      "read_method": "full_text",
+      "duplicate_of": null,
+      "current_status": "historical_snapshot_with_selected_invariants_still_applicable",
+      "issues": [],
+      "read_complete": true,
+      "is_current": false,
+      "assessment": "已全文對照前後修正；未發現本檔新增的實質遺漏。歷史中間狀態不套用當前；相同JSON不據此推斷測試未重跑。"
+    },
+    {
+      "path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-15-研究閉環/evidence-verification.json",
+      "bytes": 677,
+      "sha256": "c3eae8f8679ea375d5ffe4af4d1303f9753c70e4b2e75c24160ab63d43498aa2",
+      "read_method": "full_text",
+      "duplicate_of": null,
+      "current_status": "historical_snapshot_with_selected_invariants_still_applicable",
+      "issues": [],
+      "read_complete": true,
+      "is_current": false,
+      "assessment": "已全文對照前後修正；未發現本檔新增的實質遺漏。歷史中間狀態不套用當前；相同JSON不據此推斷測試未重跑。"
+    },
+    {
+      "path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-15-研究閉環/final-industry-review.md",
+      "bytes": 8515,
+      "sha256": "0b59fa626b43096b73d571e517764fc0e660d8f44789247f97908447c50319b4",
+      "read_method": "full_text",
+      "duplicate_of": null,
+      "current_status": "historical_snapshot_with_selected_invariants_still_applicable",
+      "issues": [
+        {
+          "id": "H2",
+          "lines": [
+            27,
+            33
+          ],
+          "detail": "B3歷史曾關閉；V12新口條同類回歸"
+        }
+      ],
+      "read_complete": true,
+      "is_current": false,
+      "assessment": "具體問題見issues；其餘未發現新的未關閉finding或過度完成標記。"
+    },
+    {
+      "path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-15-研究閉環/lab-verification.json",
+      "bytes": 771,
+      "sha256": "51f58b3196a60fbb405f1cc01ec49890eaa3b6a1cbef5a9e875b31d3694cc41f",
+      "read_method": "full_text",
+      "duplicate_of": null,
+      "current_status": "historical_snapshot_with_selected_invariants_still_applicable",
+      "issues": [],
+      "read_complete": true,
+      "is_current": false,
+      "assessment": "已全文對照前後修正；未發現本檔新增的實質遺漏。歷史中間狀態不套用當前；相同JSON不據此推斷測試未重跑。"
+    },
+    {
+      "path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-15-研究閉環/map-verification.json",
+      "bytes": 721,
+      "sha256": "7d5531de42c58136f16623ca49f849d951bf870112091e9a22d491ed7a2acd26",
+      "read_method": "full_text",
+      "duplicate_of": null,
+      "current_status": "historical_snapshot_with_selected_invariants_still_applicable",
+      "issues": [],
+      "read_complete": true,
+      "is_current": false,
+      "assessment": "已全文對照前後修正；未發現本檔新增的實質遺漏。歷史中間狀態不套用當前；相同JSON不據此推斷測試未重跑。"
+    },
+    {
+      "path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-15-研究閉環/native-evidence-verification.json",
+      "bytes": 677,
+      "sha256": "c3eae8f8679ea375d5ffe4af4d1303f9753c70e4b2e75c24160ab63d43498aa2",
+      "read_method": "duplicate_of",
+      "duplicate_of": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-15-研究閉環/evidence-verification.json",
+      "current_status": "historical_snapshot_with_selected_invariants_still_applicable",
+      "issues": [],
+      "read_complete": true,
+      "is_current": false,
+      "assessment": "已全文對照前後修正；未發現本檔新增的實質遺漏。歷史中間狀態不套用當前；相同JSON不據此推斷測試未重跑。 SHA相同，內容按duplicate_of全文讀取。"
+    },
+    {
+      "path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-15-研究閉環/native-map-verification.json",
+      "bytes": 721,
+      "sha256": "7d5531de42c58136f16623ca49f849d951bf870112091e9a22d491ed7a2acd26",
+      "read_method": "duplicate_of",
+      "duplicate_of": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-15-研究閉環/map-verification.json",
+      "current_status": "historical_snapshot_with_selected_invariants_still_applicable",
+      "issues": [],
+      "read_complete": true,
+      "is_current": false,
+      "assessment": "已全文對照前後修正；未發現本檔新增的實質遺漏。歷史中間狀態不套用當前；相同JSON不據此推斷測試未重跑。 SHA相同，內容按duplicate_of全文讀取。"
+    },
+    {
+      "path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-15-研究閉環/native-tool-evidence.json",
+      "bytes": 4569,
+      "sha256": "b49a96ecf315898df54946d79943294a750176e991c0cbdb4925e019ab7ae8aa",
+      "read_method": "full_text",
+      "duplicate_of": null,
+      "current_status": "historical_snapshot_with_selected_invariants_still_applicable",
+      "issues": [],
+      "read_complete": true,
+      "is_current": false,
+      "assessment": "已全文對照前後修正；未發現本檔新增的實質遺漏。歷史中間狀態不套用當前；相同JSON不據此推斷測試未重跑。"
+    },
+    {
+      "path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-15-研究閉環/native-ui-verification.json",
+      "bytes": 993,
+      "sha256": "1162903c52cb33184a7d06ae7ebffe8dac9b4e3d55df0ea0600c131f8bbef163",
+      "read_method": "full_text",
+      "duplicate_of": null,
+      "current_status": "historical_snapshot_with_selected_invariants_still_applicable",
+      "issues": [],
+      "read_complete": true,
+      "is_current": false,
+      "assessment": "已全文對照前後修正；未發現本檔新增的實質遺漏。歷史中間狀態不套用當前；相同JSON不據此推斷測試未重跑。"
+    },
+    {
+      "path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-15-研究閉環/publish-diagnosis.md",
+      "bytes": 876,
+      "sha256": "0132deedf4d763196a117fb0e1974b4bd06c799b13f9a52debac135970dad17f",
+      "read_method": "full_text",
+      "duplicate_of": null,
+      "current_status": "historical_snapshot_with_selected_invariants_still_applicable",
+      "issues": [],
+      "read_complete": true,
+      "is_current": false,
+      "assessment": "已全文對照前後修正；未發現本檔新增的實質遺漏。歷史中間狀態不套用當前；相同JSON不據此推斷測試未重跑。"
+    },
+    {
+      "path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-15-研究閉環/source-manifest.json",
+      "bytes": 1356,
+      "sha256": "cc9ccbf583fc8546c8a15cb5f6bdb8c699022253ebf1e44f9be54db07b94d91a",
+      "read_method": "full_text",
+      "duplicate_of": null,
+      "current_status": "historical_snapshot_with_selected_invariants_still_applicable",
+      "issues": [],
+      "read_complete": true,
+      "is_current": false,
+      "assessment": "已全文對照前後修正；未發現本檔新增的實質遺漏。歷史中間狀態不套用當前；相同JSON不據此推斷測試未重跑。"
+    },
+    {
+      "path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-15-研究閉環/structure-verification.json",
+      "bytes": 488,
+      "sha256": "74ea2b1f563ce18fec6ebebf6e87b98090e80279e97cc5f4914b9a3b4657b45d",
+      "read_method": "full_text",
+      "duplicate_of": null,
+      "current_status": "historical_snapshot_with_selected_invariants_still_applicable",
+      "issues": [],
+      "read_complete": true,
+      "is_current": false,
+      "assessment": "已全文對照前後修正；未發現本檔新增的實質遺漏。歷史中間狀態不套用當前；相同JSON不據此推斷測試未重跑。"
+    },
+    {
+      "path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-15-研究閉環/ui-verification.json",
+      "bytes": 993,
+      "sha256": "1162903c52cb33184a7d06ae7ebffe8dac9b4e3d55df0ea0600c131f8bbef163",
+      "read_method": "duplicate_of",
+      "duplicate_of": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-15-研究閉環/native-ui-verification.json",
+      "current_status": "historical_snapshot_with_selected_invariants_still_applicable",
+      "issues": [],
+      "read_complete": true,
+      "is_current": false,
+      "assessment": "已全文對照前後修正；未發現本檔新增的實質遺漏。歷史中間狀態不套用當前；相同JSON不據此推斷測試未重跑。 SHA相同，內容按duplicate_of全文讀取。"
+    },
+    {
+      "path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-15-研究閉環/verify-archive.mjs",
+      "bytes": 3104,
+      "sha256": "15746fade159a7caec053f7a6081a75c7faf8f483145f6c7dfa40cecef37bda3",
+      "read_method": "full_text",
+      "duplicate_of": null,
+      "current_status": "historical_snapshot_with_selected_invariants_still_applicable",
+      "issues": [
+        {
+          "id": "H6",
+          "detail": "封存後首行相對import失效；舊腳本亦依賴tmp與舊配時，不當V12入口"
+        }
+      ],
+      "read_complete": true,
+      "is_current": false,
+      "assessment": "具體問題見issues；其餘未發現新的未關閉finding或過度完成標記。"
+    },
+    {
+      "path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-15-研究閉環/verify-evidence.mjs",
+      "bytes": 5309,
+      "sha256": "c6635fc34e93911a490f8b84421f03a25832953672c65c28cf16d22264863b81",
+      "read_method": "full_text",
+      "duplicate_of": null,
+      "current_status": "historical_snapshot_with_selected_invariants_still_applicable",
+      "issues": [
+        {
+          "id": "H6",
+          "detail": "封存後首行相對import失效；舊腳本亦依賴tmp與舊配時，不當V12入口"
+        }
+      ],
+      "read_complete": true,
+      "is_current": false,
+      "assessment": "具體問題見issues；其餘未發現新的未關閉finding或過度完成標記。"
+    },
+    {
+      "path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-15-研究閉環/verify-map.mjs",
+      "bytes": 4644,
+      "sha256": "abcb613feeac254be9bb1734656538d4549262cfed702368226ab5667b77adc1",
+      "read_method": "full_text",
+      "duplicate_of": null,
+      "current_status": "historical_snapshot_with_selected_invariants_still_applicable",
+      "issues": [
+        {
+          "id": "H6",
+          "detail": "封存後首行相對import失效；舊腳本亦依賴tmp與舊配時，不當V12入口"
+        }
+      ],
+      "read_complete": true,
+      "is_current": false,
+      "assessment": "具體問題見issues；其餘未發現新的未關閉finding或過度完成標記。"
+    },
+    {
+      "path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-15-研究閉環/verify-structure.mjs",
+      "bytes": 2761,
+      "sha256": "0939fa580befb74a59d29846448bf9acb965aa06187c805eecb07d23c8392080",
+      "read_method": "full_text",
+      "duplicate_of": null,
+      "current_status": "historical_snapshot_with_selected_invariants_still_applicable",
+      "issues": [
+        {
+          "id": "H6",
+          "detail": "封存後首行相對import失效；舊腳本亦依賴tmp與舊配時，不當V12入口"
+        }
+      ],
+      "read_complete": true,
+      "is_current": false,
+      "assessment": "具體問題見issues；其餘未發現新的未關閉finding或過度完成標記。"
+    },
+    {
+      "path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-15-研究閉環/verify-ui.mjs",
+      "bytes": 7967,
+      "sha256": "49f780ee0f349b36fa7ee90594ecef07e82ac173f0ece83c6569f11119741c41",
+      "read_method": "full_text",
+      "duplicate_of": null,
+      "current_status": "historical_snapshot_with_selected_invariants_still_applicable",
+      "issues": [
+        {
+          "id": "H6",
+          "detail": "封存後首行相對import失效；舊腳本亦依賴tmp與舊配時，不當V12入口"
+        }
+      ],
+      "read_complete": true,
+      "is_current": false,
+      "assessment": "具體問題見issues；其餘未發現新的未關閉finding或過度完成標記。"
+    },
+    {
+      "path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/author-response.md",
+      "bytes": 2876,
+      "sha256": "a776b17d90a85a2fce45e4128cb450d4c5d8b429a2e64714c2a33d604419ce34",
+      "read_method": "full_text",
+      "duplicate_of": null,
+      "current_status": "current_v12_evidence_or_inherited_requirement",
+      "issues": [],
+      "read_complete": true,
+      "is_current": true,
+      "assessment": "已全文對照前後修正；未發現本檔新增的實質遺漏。歷史中間狀態不套用當前；相同JSON不據此推斷測試未重跑。"
+    },
+    {
+      "path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/claude-author-review.md",
+      "bytes": 7733,
+      "sha256": "223f43bfe5e0e3bf65dbf3a988ce53cd9eace94342b4697230cf1b86352b9cea",
+      "read_method": "full_text",
+      "duplicate_of": null,
+      "current_status": "current_v12_evidence_or_inherited_requirement",
+      "issues": [
+        {
+          "id": "H1",
+          "lines": [
+            36
+          ],
+          "detail": "明示checklist未改；後續V12仍留舊12分/各5分標籤；Blob方案已後輪取代"
+        }
+      ],
+      "read_complete": true,
+      "is_current": true,
+      "assessment": "具體問題見issues；其餘未發現新的未關閉finding或過度完成標記。"
+    },
+    {
+      "path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/claude-editorial-plan.md",
+      "bytes": 11709,
+      "sha256": "eba242c9ca12851cd824b66fa37335f1621fb948677b7107a3f2423627502f88",
+      "read_method": "full_text",
+      "duplicate_of": null,
+      "current_status": "current_v12_evidence_or_inherited_requirement",
+      "issues": [],
+      "read_complete": true,
+      "is_current": true,
+      "assessment": "已全文對照前後修正；未發現本檔新增的實質遺漏。歷史中間狀態不套用當前；相同JSON不據此推斷測試未重跑。"
+    },
+    {
+      "path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/claude-final-content-review.md",
+      "bytes": 6046,
+      "sha256": "fb584ee8c433b5484fbbfc40c0675ac6886e7b047a68f82031b15cc02b4fa408",
+      "read_method": "full_text",
+      "duplicate_of": null,
+      "current_status": "current_v12_evidence_or_inherited_requirement",
+      "issues": [
+        {
+          "id": "OPEN-VIEWER",
+          "detail": "原生viewer實點未完成，現有紀錄已誠實標明"
+        }
+      ],
+      "read_complete": true,
+      "is_current": true,
+      "assessment": "具體問題見issues；其餘未發現新的未關閉finding或過度完成標記。"
+    },
+    {
+      "path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/codex-integration-review.md",
+      "bytes": 4320,
+      "sha256": "9b1efd090f6be7efaa0deff19c54c35d8ae4e278693f073a740c778411fba3a4",
+      "read_method": "full_text",
+      "duplicate_of": null,
+      "current_status": "current_v12_evidence_or_inherited_requirement",
+      "issues": [
+        {
+          "id": "H1/H2",
+          "lines": [
+            32,
+            39
+          ],
+          "detail": "UI及發布宣稱範圍可成立，不涵蓋新抓動態標籤與口條日期語意"
+        }
+      ],
+      "read_complete": true,
+      "is_current": true,
+      "assessment": "具體問題見issues；其餘未發現新的未關閉finding或過度完成標記。"
+    },
+    {
+      "path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/course-contract.json",
+      "bytes": 1766,
+      "sha256": "4f6276e4e9c659cabf945c14f9ee2264a9b8a041a4fcf3b2fb9f028ab199837e",
+      "read_method": "full_text",
+      "duplicate_of": null,
+      "current_status": "current_v12_evidence_or_inherited_requirement",
+      "issues": [],
+      "read_complete": true,
+      "is_current": true,
+      "assessment": "已全文對照前後修正；未發現本檔新增的實質遺漏。歷史中間狀態不套用當前；相同JSON不據此推斷測試未重跑。"
+    },
+    {
+      "path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/cross-review.md",
+      "bytes": 4801,
+      "sha256": "9d8f55a4e6576bd7109a240a80f8146f7dfa733c7cb5395bc2cddf9203a5bfe3",
+      "read_method": "full_text",
+      "duplicate_of": null,
+      "current_status": "current_v12_evidence_or_inherited_requirement",
+      "issues": [],
+      "read_complete": true,
+      "is_current": true,
+      "assessment": "已全文對照前後修正；未發現本檔新增的實質遺漏。歷史中間狀態不套用當前；相同JSON不據此推斷測試未重跑。"
+    },
+    {
+      "path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/final-delivery-check.json",
+      "bytes": 213,
+      "sha256": "74a71ab9a28e9381ad0d96d82839401a11de5ab8b77b93b61d8e87509c2c7641",
+      "read_method": "full_text",
+      "duplicate_of": null,
+      "current_status": "current_v12_evidence_or_inherited_requirement",
+      "issues": [],
+      "read_complete": true,
+      "is_current": true,
+      "assessment": "已全文對照前後修正；未發現本檔新增的實質遺漏。歷史中間狀態不套用當前；相同JSON不據此推斷測試未重跑。"
+    },
+    {
+      "path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/local-contract-mutations.json",
+      "bytes": 386,
+      "sha256": "26c5cba90b55ecaf07f9f8dbac953b14c00b79427d59f2aeca195e1517578252",
+      "read_method": "full_text",
+      "duplicate_of": null,
+      "current_status": "current_v12_evidence_or_inherited_requirement",
+      "issues": [],
+      "read_complete": true,
+      "is_current": true,
+      "assessment": "已全文對照前後修正；未發現本檔新增的實質遺漏。歷史中間狀態不套用當前；相同JSON不據此推斷測試未重跑。"
+    },
+    {
+      "path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/local-evidence-verification.json",
+      "bytes": 939,
+      "sha256": "fe4c0e77e31a1b1ba36a92bec6de1d20527578e2262ca2347769f38822236988",
+      "read_method": "full_text",
+      "duplicate_of": null,
+      "current_status": "current_v12_evidence_or_inherited_requirement",
+      "issues": [],
+      "read_complete": true,
+      "is_current": true,
+      "assessment": "已全文對照前後修正；未發現本檔新增的實質遺漏。歷史中間狀態不套用當前；相同JSON不據此推斷測試未重跑。"
+    },
+    {
+      "path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/local-inline-game-current/result.json",
+      "bytes": 2314,
+      "sha256": "070cd8526f226cf7e480238bb52ff9bc908124d79b382e7fcdc63b5d5237c364",
+      "read_method": "full_text",
+      "duplicate_of": null,
+      "current_status": "current_v12_evidence_or_inherited_requirement",
+      "issues": [],
+      "read_complete": true,
+      "is_current": true,
+      "assessment": "已全文對照前後修正；未發現本檔新增的實質遺漏。歷史中間狀態不套用當前；相同JSON不據此推斷測試未重跑。"
+    },
+    {
+      "path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/local-inline-game-normal/result.json",
+      "bytes": 2326,
+      "sha256": "595c0c4e2f7b85ad60ffda96e9117fd043e2e045c4a452644fefe66c09f8c491",
+      "read_method": "full_text",
+      "duplicate_of": null,
+      "current_status": "current_v12_evidence_or_inherited_requirement",
+      "issues": [],
+      "read_complete": true,
+      "is_current": true,
+      "assessment": "已全文對照前後修正；未發現本檔新增的實質遺漏。歷史中間狀態不套用當前；相同JSON不據此推斷測試未重跑。"
+    },
+    {
+      "path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/local-map-verification.json",
+      "bytes": 738,
+      "sha256": "82aefd74cccb8efc64b596cd1e7ddeb1fd0ff1da5b2751f691e445bceb8b0868",
+      "read_method": "full_text",
+      "duplicate_of": null,
+      "current_status": "current_v12_evidence_or_inherited_requirement",
+      "issues": [],
+      "read_complete": true,
+      "is_current": true,
+      "assessment": "已全文對照前後修正；未發現本檔新增的實質遺漏。歷史中間狀態不套用當前；相同JSON不據此推斷測試未重跑。"
+    },
+    {
+      "path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/local-ui-verification.json",
+      "bytes": 993,
+      "sha256": "1162903c52cb33184a7d06ae7ebffe8dac9b4e3d55df0ea0600c131f8bbef163",
+      "read_method": "duplicate_of",
+      "duplicate_of": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-15-研究閉環/native-ui-verification.json",
+      "current_status": "current_v12_evidence_or_inherited_requirement",
+      "issues": [],
+      "read_complete": true,
+      "is_current": true,
+      "assessment": "已全文對照前後修正；未發現本檔新增的實質遺漏。歷史中間狀態不套用當前；相同JSON不據此推斷測試未重跑。 SHA相同，內容按duplicate_of全文讀取。"
+    },
+    {
+      "path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/native-browser-continuation.json",
+      "bytes": 579,
+      "sha256": "96ea6468e9ebc4c87ea98af196ac05a8dea45c99e41e3c8c74bf2c5e7d4a9519",
+      "read_method": "full_text",
+      "duplicate_of": null,
+      "current_status": "current_v12_evidence_or_inherited_requirement",
+      "issues": [
+        {
+          "id": "OPEN-VIEWER",
+          "detail": "原生viewer實點未完成，現有紀錄已誠實標明"
+        }
+      ],
+      "read_complete": true,
+      "is_current": true,
+      "assessment": "具體問題見issues；其餘未發現新的未關閉finding或過度完成標記。"
+    },
+    {
+      "path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/native-browser-status.json",
+      "bytes": 310,
+      "sha256": "05ce75432bcc5649442aaa0b420268439e53e91f971be2bad32afb3cf20eed58",
+      "read_method": "full_text",
+      "duplicate_of": null,
+      "current_status": "current_v12_evidence_or_inherited_requirement",
+      "issues": [
+        {
+          "id": "OPEN-VIEWER",
+          "detail": "原生viewer實點未完成，現有紀錄已誠實標明"
+        }
+      ],
+      "read_complete": true,
+      "is_current": true,
+      "assessment": "具體問題見issues；其餘未發現新的未關閉finding或過度完成標記。"
+    },
+    {
+      "path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/native-evidence-verification.json",
+      "bytes": 911,
+      "sha256": "26d1d096ffb9815c35229249f52ea88cd7857c2043aeead1b6fd8b3419e6690a",
+      "read_method": "full_text",
+      "duplicate_of": null,
+      "current_status": "current_v12_evidence_or_inherited_requirement",
+      "issues": [],
+      "read_complete": true,
+      "is_current": true,
+      "assessment": "已全文對照前後修正；未發現本檔新增的實質遺漏。歷史中間狀態不套用當前；相同JSON不據此推斷測試未重跑。"
+    },
+    {
+      "path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/native-inline-game/result.json",
+      "bytes": 2332,
+      "sha256": "c500cf52f9ca96520d8b0fd330b05d647a05782e2ffff3a74c3595667d4a86cd",
+      "read_method": "full_text",
+      "duplicate_of": null,
+      "current_status": "current_v12_evidence_or_inherited_requirement",
+      "issues": [],
+      "read_complete": true,
+      "is_current": true,
+      "assessment": "已全文對照前後修正；未發現本檔新增的實質遺漏。歷史中間狀態不套用當前；相同JSON不據此推斷測試未重跑。"
+    },
+    {
+      "path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/native-map-verification.json",
+      "bytes": 738,
+      "sha256": "82aefd74cccb8efc64b596cd1e7ddeb1fd0ff1da5b2751f691e445bceb8b0868",
+      "read_method": "duplicate_of",
+      "duplicate_of": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/local-map-verification.json",
+      "current_status": "current_v12_evidence_or_inherited_requirement",
+      "issues": [],
+      "read_complete": true,
+      "is_current": true,
+      "assessment": "已全文對照前後修正；未發現本檔新增的實質遺漏。歷史中間狀態不套用當前；相同JSON不據此推斷測試未重跑。 SHA相同，內容按duplicate_of全文讀取。"
+    },
+    {
+      "path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/native-sandbox-game/result.json",
+      "bytes": 1595,
+      "sha256": "ed901e4f838e44a51de4fb38d93dc2707f2edee98cd1b40f01ce2af2da86542f",
+      "read_method": "full_text",
+      "duplicate_of": null,
+      "current_status": "current_v12_evidence_or_inherited_requirement",
+      "issues": [],
+      "read_complete": true,
+      "is_current": true,
+      "assessment": "已全文對照前後修正；未發現本檔新增的實質遺漏。歷史中間狀態不套用當前；相同JSON不據此推斷測試未重跑。"
+    },
+    {
+      "path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/native-tool-evidence.json",
+      "bytes": 3030,
+      "sha256": "4fb277323c99d08d0c69a7ad135abd0da1e5bbb6ac081470359daf1a2a93009b",
+      "read_method": "full_text",
+      "duplicate_of": null,
+      "current_status": "current_v12_evidence_or_inherited_requirement",
+      "issues": [],
+      "read_complete": true,
+      "is_current": true,
+      "assessment": "已全文對照前後修正；未發現本檔新增的實質遺漏。歷史中間狀態不套用當前；相同JSON不據此推斷測試未重跑。"
+    },
+    {
+      "path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/native-ui-verification.json",
+      "bytes": 993,
+      "sha256": "1162903c52cb33184a7d06ae7ebffe8dac9b4e3d55df0ea0600c131f8bbef163",
+      "read_method": "duplicate_of",
+      "duplicate_of": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-15-研究閉環/native-ui-verification.json",
+      "current_status": "current_v12_evidence_or_inherited_requirement",
+      "issues": [],
+      "read_complete": true,
+      "is_current": true,
+      "assessment": "已全文對照前後修正；未發現本檔新增的實質遺漏。歷史中間狀態不套用當前；相同JSON不據此推斷測試未重跑。 SHA相同，內容按duplicate_of全文讀取。"
+    },
+    {
+      "path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/owner-requirements-audit.md",
+      "bytes": 8560,
+      "sha256": "6b4c8cb392956c8829ddc57e4d0fa4d6e40897b9cc3ec59c0ff389af1319a225",
+      "read_method": "full_text",
+      "duplicate_of": null,
+      "current_status": "current_v12_evidence_or_inherited_requirement",
+      "issues": [
+        {
+          "id": "H1",
+          "lines": [
+            29
+          ],
+          "detail": "同步checklist承諾仍有效且未完全實現"
+        }
+      ],
+      "read_complete": true,
+      "is_current": true,
+      "assessment": "具體問題見issues；其餘未發現新的未關閉finding或過度完成標記。"
+    },
+    {
+      "path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/platform-capabilities.md",
+      "bytes": 4943,
+      "sha256": "2c2b1e76c425908a1a731fd5e7d13b65b4291f9b192a0f4085d89c11fe26efaf",
+      "read_method": "full_text",
+      "duplicate_of": null,
+      "current_status": "current_v12_evidence_or_inherited_requirement",
+      "issues": [],
+      "read_complete": true,
+      "is_current": true,
+      "assessment": "已全文對照前後修正；未發現本檔新增的實質遺漏。歷史中間狀態不套用當前；相同JSON不據此推斷測試未重跑。"
+    },
+    {
+      "path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/sandbox-game-verification/README.md",
+      "bytes": 1595,
+      "sha256": "b79221673bbeb77ecf281b1b54066e0432b62af5a2f06da72124889fd98bd5e4",
+      "read_method": "full_text",
+      "duplicate_of": null,
+      "current_status": "current_v12_evidence_or_inherited_requirement",
+      "issues": [
+        {
+          "id": "H6",
+          "lines": [
+            16
+          ],
+          "detail": "新版重跑入口仍在tmp，持久保存範圍有限"
+        }
+      ],
+      "read_complete": true,
+      "is_current": true,
+      "assessment": "具體問題見issues；其餘未發現新的未關閉finding或過度完成標記。"
+    },
+    {
+      "path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/sandbox-game-verification/result.json",
+      "bytes": 1623,
+      "sha256": "eac0c54429e48b5c48b471fd2df18852e8691078cc88085f5b263af217e63de2",
+      "read_method": "full_text",
+      "duplicate_of": null,
+      "current_status": "current_v12_evidence_or_inherited_requirement",
+      "issues": [],
+      "read_complete": true,
+      "is_current": true,
+      "assessment": "已全文對照前後修正；未發現本檔新增的實質遺漏。歷史中間狀態不套用當前；相同JSON不據此推斷測試未重跑。"
+    },
+    {
+      "path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/source-freeze.json",
+      "bytes": 353,
+      "sha256": "a8915d472ff0c291260a393c7bbe5af1e1efeffa10b4e6566ab6118a0565de56",
+      "read_method": "full_text",
+      "duplicate_of": null,
+      "current_status": "current_v12_evidence_or_inherited_requirement",
+      "issues": [],
+      "read_complete": true,
+      "is_current": true,
+      "assessment": "已全文對照前後修正；未發現本檔新增的實質遺漏。歷史中間狀態不套用當前；相同JSON不據此推斷測試未重跑。"
+    },
+    {
+      "path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/Version11-驗收紀錄.md",
+      "bytes": 3241,
+      "sha256": "1e33abf64757a58cbf1e36d22f7fe4999d291e456fa5768788651d3b28c1d181",
+      "read_method": "full_text",
+      "duplicate_of": null,
+      "current_status": "historical_snapshot_with_selected_invariants_still_applicable",
+      "issues": [
+        {
+          "id": "H6",
+          "lines": [
+            24,
+            26
+          ],
+          "detail": "搬移後8個相對連結失效"
+        }
+      ],
+      "read_complete": true,
+      "is_current": false,
+      "assessment": "具體問題見issues；其餘未發現新的未關閉finding或過度完成標記。"
+    },
+    {
+      "path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/Version8-驗收紀錄.md",
+      "bytes": 2332,
+      "sha256": "1ac049ff4ad9e0b5f34327bf765ccc67f4ef070b50be2f473fb1c2062f401d4f",
+      "read_method": "full_text",
+      "duplicate_of": null,
+      "current_status": "historical_snapshot_with_selected_invariants_still_applicable",
+      "issues": [],
+      "read_complete": true,
+      "is_current": false,
+      "assessment": "已全文對照前後修正；未發現本檔新增的實質遺漏。歷史中間狀態不套用當前；相同JSON不據此推斷測試未重跑。"
+    },
+    {
+      "path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/Version9-驗收紀錄.md",
+      "bytes": 3466,
+      "sha256": "50ae1ad22fb3df0a9a41d213090ee08a5fd025b7d3d5811f7969615978af7be8",
+      "read_method": "full_text",
+      "duplicate_of": null,
+      "current_status": "historical_snapshot_with_selected_invariants_still_applicable",
+      "issues": [],
+      "read_complete": true,
+      "is_current": false,
+      "assessment": "已全文對照前後修正；未發現本檔新增的實質遺漏。歷史中間狀態不套用當前；相同JSON不據此推斷測試未重跑。"
+    },
+    {
+      "path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/archive-verification.json",
+      "bytes": 442,
+      "sha256": "2c8bb1d47aa0e7a403305ff354079ee15f58954dcb18db3f01a7cb8c9a19215c",
+      "read_method": "duplicate_of",
+      "duplicate_of": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-15-產業脈絡/archive-verification.json",
+      "current_status": "historical_snapshot_with_selected_invariants_still_applicable",
+      "issues": [],
+      "read_complete": true,
+      "is_current": false,
+      "assessment": "已全文對照前後修正；未發現本檔新增的實質遺漏。歷史中間狀態不套用當前；相同JSON不據此推斷測試未重跑。 SHA相同，內容按duplicate_of全文讀取。"
+    },
+    {
+      "path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/artifact-receipt.md",
+      "bytes": 2707,
+      "sha256": "17aeed08c54727768ca2e033961de18f0c13c2cbc389bbb009b129e67c0914be",
+      "read_method": "full_text",
+      "duplicate_of": null,
+      "current_status": "historical_snapshot_with_selected_invariants_still_applicable",
+      "issues": [],
+      "read_complete": true,
+      "is_current": false,
+      "assessment": "已全文對照前後修正；未發現本檔新增的實質遺漏。歷史中間狀態不套用當前；相同JSON不據此推斷測試未重跑。"
+    },
+    {
+      "path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/native-tool-evidence.json",
+      "bytes": 2823,
+      "sha256": "9eedf03b55986753f0e536885e1aa69787e42d87027d7186270b22329cb85b37",
+      "read_method": "full_text",
+      "duplicate_of": null,
+      "current_status": "historical_snapshot_with_selected_invariants_still_applicable",
+      "issues": [],
+      "read_complete": true,
+      "is_current": false,
+      "assessment": "已全文對照前後修正；未發現本檔新增的實質遺漏。歷史中間狀態不套用當前；相同JSON不據此推斷測試未重跑。"
+    },
+    {
+      "path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/native-ui-verification.json",
+      "bytes": 950,
+      "sha256": "47e5c6a044a397e4e8b8ea3866eff34b5e9cb8aef7592b91e4d73d053652803c",
+      "read_method": "full_text",
+      "duplicate_of": null,
+      "current_status": "historical_snapshot_with_selected_invariants_still_applicable",
+      "issues": [],
+      "read_complete": true,
+      "is_current": false,
+      "assessment": "已全文對照前後修正；未發現本檔新增的實質遺漏。歷史中間狀態不套用當前；相同JSON不據此推斷測試未重跑。"
+    },
+    {
+      "path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/source-preservation.json",
+      "bytes": 567,
+      "sha256": "a3079b57526f8fe3582ea3eb18c57d465d1f5dea43fb5716f7b3049ce9955df8",
+      "read_method": "full_text",
+      "duplicate_of": null,
+      "current_status": "historical_snapshot_with_selected_invariants_still_applicable",
+      "issues": [],
+      "read_complete": true,
+      "is_current": false,
+      "assessment": "已全文對照前後修正；未發現本檔新增的實質遺漏。歷史中間狀態不套用當前；相同JSON不據此推斷測試未重跑。"
+    },
+    {
+      "path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/structure-verification.json",
+      "bytes": 2066,
+      "sha256": "107b90910b54dce5f4820616dc4e475a81c52bb82cde481ab9907cf78bf63d3a",
+      "read_method": "full_text",
+      "duplicate_of": null,
+      "current_status": "historical_snapshot_with_selected_invariants_still_applicable",
+      "issues": [],
+      "read_complete": true,
+      "is_current": false,
+      "assessment": "已全文對照前後修正；未發現本檔新增的實質遺漏。歷史中間狀態不套用當前；相同JSON不據此推斷測試未重跑。"
+    },
+    {
+      "path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/ui-verification.json",
+      "bytes": 946,
+      "sha256": "bcb073f5883512a7df9320b4e3d59822e0fe5037e62391588fcb59edbc192f2a",
+      "read_method": "duplicate_of",
+      "duplicate_of": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-15-產業脈絡/native-ui-verification.json",
+      "current_status": "historical_snapshot_with_selected_invariants_still_applicable",
+      "issues": [],
+      "read_complete": true,
+      "is_current": false,
+      "assessment": "已全文對照前後修正；未發現本檔新增的實質遺漏。歷史中間狀態不套用當前；相同JSON不據此推斷測試未重跑。 SHA相同，內容按duplicate_of全文讀取。"
+    }
+  ],
+  "supplemental_reads": [
+    "docs/self-media/lecture/新手投資講座/完整備課原生網站-驗收紀錄.md",
+    "current Version12 main sections and dynamic checklist JS"
+  ],
+  "source_files_modified": false,
+  "linked_canonical_reads": [
+    {
+      "path": "docs/self-media/podcast/產業地圖/course-plan.md",
+      "read_method": "full_text",
+      "line_ranges": [
+        [
+          1,
+          180
+        ],
+        [
+          181,
+          360
+        ],
+        [
+          361,
+          482
+        ]
+      ],
+      "read_complete": true,
+      "bytes": 44043,
+      "sha256": "d8e7e5cf2b544237346b6dcd28bb0bc665c9b3ede05886752a9c073f1dd02248",
+      "is_current": "mixed: methods and original90 template; not current Sep20 schedule",
+      "issues": [
+        "Current-course authority label unresolved; add explicit dated precedence note and relabel entry links",
+        "line228 old count-once opening inconsistent with its own pen game timing; retain historical and revalidate before future reuse"
+      ],
+      "report": "linked-course-plan-audit.md"
+    }
+  ]
+}

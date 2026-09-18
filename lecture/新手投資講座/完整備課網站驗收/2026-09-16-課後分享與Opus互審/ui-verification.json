@@ -1,0 +1,22 @@
+{
+  "status": "PASS",
+  "checks": [
+    "personal Nanya 1303 not DRAM comparison 2408",
+    "elapsed time includes both breaks and percentage column",
+    "public stock-site three usable links",
+    "PE historical and edited price, exact precision, invalid and overflow handling",
+    "PB/PS actual-source values, edited provenance, zero divisor and overflow",
+    "question answer disclosure",
+    "speech rehearsal toggle",
+    "search positive/negative/clear",
+    "notes and checklist persist after reload",
+    "later storage write failure reported",
+    "denied storage initialization does not crash",
+    "malformed storage initialization does not crash",
+    "375px navigation and no page overflow",
+    "no browser runtime exceptions",
+    "rendering lock prices, targets, valuation inputs, roles and gaps match canonical research; UI-only fields retained"
+  ],
+  "errors": [],
+  "scope": "Local Chromium interaction and storage-denied simulation, not authenticated Artifact viewer"
+}

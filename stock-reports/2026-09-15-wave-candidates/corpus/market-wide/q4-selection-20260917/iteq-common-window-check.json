@@ -1,0 +1,277 @@
+{
+  "status": "arithmetic_and_source_integrity_pass_only_not_forecast_validation",
+  "checks": [
+    {
+      "check": "base2026Q3 gross identity",
+      "pass": true
+    },
+    {
+      "check": "base2026Q3 net identity",
+      "pass": true
+    },
+    {
+      "check": "base2026Q3 share identity",
+      "pass": true
+    },
+    {
+      "check": "base2026Q4 gross identity",
+      "pass": true
+    },
+    {
+      "check": "base2026Q4 net identity",
+      "pass": true
+    },
+    {
+      "check": "base2026Q4 share identity",
+      "pass": true
+    },
+    {
+      "check": "base2027Q1 gross identity",
+      "pass": true
+    },
+    {
+      "check": "base2027Q1 net identity",
+      "pass": true
+    },
+    {
+      "check": "base2027Q1 share identity",
+      "pass": true
+    },
+    {
+      "check": "base2027Q2 gross identity",
+      "pass": true
+    },
+    {
+      "check": "base2027Q2 net identity",
+      "pass": true
+    },
+    {
+      "check": "base2027Q2 share identity",
+      "pass": true
+    },
+    {
+      "check": "base common window total",
+      "pass": true
+    },
+    {
+      "check": "base valuation",
+      "pass": true
+    },
+    {
+      "check": "base share potential below undiluted",
+      "pass": true
+    },
+    {
+      "check": "joint_adverse2026Q3 gross identity",
+      "pass": true
+    },
+    {
+      "check": "joint_adverse2026Q3 net identity",
+      "pass": true
+    },
+    {
+      "check": "joint_adverse2026Q3 share identity",
+      "pass": true
+    },
+    {
+      "check": "joint_adverse2026Q4 gross identity",
+      "pass": true
+    },
+    {
+      "check": "joint_adverse2026Q4 net identity",
+      "pass": true
+    },
+    {
+      "check": "joint_adverse2026Q4 share identity",
+      "pass": true
+    },
+    {
+      "check": "joint_adverse2027Q1 gross identity",
+      "pass": true
+    },
+    {
+      "check": "joint_adverse2027Q1 net identity",
+      "pass": true
+    },
+    {
+      "check": "joint_adverse2027Q1 share identity",
+      "pass": true
+    },
+    {
+      "check": "joint_adverse2027Q2 gross identity",
+      "pass": true
+    },
+    {
+      "check": "joint_adverse2027Q2 net identity",
+      "pass": true
+    },
+    {
+      "check": "joint_adverse2027Q2 share identity",
+      "pass": true
+    },
+    {
+      "check": "joint_adverse common window total",
+      "pass": true
+    },
+    {
+      "check": "joint_adverse valuation",
+      "pass": true
+    },
+    {
+      "check": "joint_adverse share potential below undiluted",
+      "pass": true
+    },
+    {
+      "check": "upside2026Q3 gross identity",
+      "pass": true
+    },
+    {
+      "check": "upside2026Q3 net identity",
+      "pass": true
+    },
+    {
+      "check": "upside2026Q3 share identity",
+      "pass": true
+    },
+    {
+      "check": "upside2026Q4 gross identity",
+      "pass": true
+    },
+    {
+      "check": "upside2026Q4 net identity",
+      "pass": true
+    },
+    {
+      "check": "upside2026Q4 share identity",
+      "pass": true
+    },
+    {
+      "check": "upside2027Q1 gross identity",
+      "pass": true
+    },
+    {
+      "check": "upside2027Q1 net identity",
+      "pass": true
+    },
+    {
+      "check": "upside2027Q1 share identity",
+      "pass": true
+    },
+    {
+      "check": "upside2027Q2 gross identity",
+      "pass": true
+    },
+    {
+      "check": "upside2027Q2 net identity",
+      "pass": true
+    },
+    {
+      "check": "upside2027Q2 share identity",
+      "pass": true
+    },
+    {
+      "check": "upside common window total",
+      "pass": true
+    },
+    {
+      "check": "upside valuation",
+      "pass": true
+    },
+    {
+      "check": "upside share potential below undiluted",
+      "pass": true
+    },
+    {
+      "check": "monthly-index.html SHA256",
+      "pass": true
+    },
+    {
+      "check": "q2-financial.pdf SHA256",
+      "pass": true
+    },
+    {
+      "check": "q2-presentation.pdf SHA256",
+      "pass": true
+    },
+    {
+      "check": "udn-20260810.html SHA256",
+      "pass": true
+    },
+    {
+      "check": "company-basics-row.json SHA256",
+      "pass": true
+    },
+    {
+      "check": "financial-reports-index.html SHA256",
+      "pass": true
+    },
+    {
+      "check": "frozen-stock-row.json SHA256",
+      "pass": true
+    },
+    {
+      "check": "h1-income-row.json SHA256",
+      "pass": true
+    },
+    {
+      "check": "income-all-q1.json.json SHA256",
+      "pass": true
+    },
+    {
+      "check": "q2-financial.pdf.txt SHA256",
+      "pass": true
+    },
+    {
+      "check": "q2-presentation.pdf.txt SHA256",
+      "pass": true
+    },
+    {
+      "check": "revenue-listed.json.json SHA256",
+      "pass": true
+    },
+    {
+      "check": "not qualify 40",
+      "pass": true
+    },
+    {
+      "check": "Q2 effective tax30.24",
+      "pass": true
+    },
+    {
+      "check": "H1 effective tax31.22",
+      "pass": true
+    },
+    {
+      "check": "known JulyAugust retained",
+      "pass": true
+    },
+    {
+      "check": "date2026-09-17",
+      "pass": true
+    },
+    {
+      "check": "date2026-09-15",
+      "pass": true
+    },
+    {
+      "check": "date2026-09-16",
+      "pass": true
+    },
+    {
+      "check": "date2026-08-10",
+      "pass": true
+    },
+    {
+      "check": "date2026-07-01",
+      "pass": true
+    },
+    {
+      "check": "date2027-06-30",
+      "pass": true
+    }
+  ],
+  "source_manifest_sha256": "0240b3ca913b332a843153797037aa9e51faedf2efa96fd16c803072c8cf5c9c",
+  "script_sha256": "e7b15f898a650c4640eb085707738779824d15f512bf67a78fa5aa62b5fb6592",
+  "model_sha256": "5bded72278d31c86f3c36c832a79952ae3557466a789d2d99a6c84f0cae31dfe",
+  "markdown_sha256": "b112687e2efc32f8121234ba478feb68e6480c2fe2b43a82b3e2ef43b0f83844"
+}

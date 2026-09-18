@@ -1,0 +1,417 @@
+{
+  "status": "PASS",
+  "source_sha256": "5d7eb83a6d5838ea985c123b1a7033cbaa36c8cb9389a1a258b07eb25579447b",
+  "checks": [
+    "offline default first slide is game; external game tab is manual, previous disabled",
+    "left/right and buttons actually change slides",
+    "TOC selects content and closes",
+    "deep link reload / Home / End / boundary buttons",
+    "75 speaking / 95 elapsed and 15 + 7 + 13 + 5 + 10 + 35 + 10 exact",
+    "25 slides each at 1440x900 and 375x812 no horizontal overflow; desktop fully above footer",
+    "no browser runtime exceptions"
+  ],
+  "errors": [],
+  "layout": [
+    {
+      "viewport": 1440,
+      "id": "game",
+      "width": 1440,
+      "bottom": 611.359375,
+      "footer": 819.203125,
+      "bodyHeight": 754
+    },
+    {
+      "viewport": 1440,
+      "id": "needs",
+      "width": 1440,
+      "bottom": 645.0625,
+      "footer": 819.203125,
+      "bodyHeight": 788
+    },
+    {
+      "viewport": 1440,
+      "id": "taiwan",
+      "width": 1440,
+      "bottom": 706.921875,
+      "footer": 819.203125,
+      "bodyHeight": 850
+    },
+    {
+      "viewport": 1440,
+      "id": "four",
+      "width": 1440,
+      "bottom": 608.46875,
+      "footer": 819.203125,
+      "bodyHeight": 751
+    },
+    {
+      "viewport": 1440,
+      "id": "window",
+      "width": 1440,
+      "bottom": 614.953125,
+      "footer": 819.203125,
+      "bodyHeight": 758
+    },
+    {
+      "viewport": 1440,
+      "id": "cooling",
+      "width": 1440,
+      "bottom": 750.734375,
+      "footer": 819.203125,
+      "bodyHeight": 894
+    },
+    {
+      "viewport": 1440,
+      "id": "ccl",
+      "width": 1440,
+      "bottom": 686.546875,
+      "footer": 819.203125,
+      "bodyHeight": 830
+    },
+    {
+      "viewport": 1440,
+      "id": "odm",
+      "width": 1440,
+      "bottom": 622.25,
+      "footer": 819.203125,
+      "bodyHeight": 765
+    },
+    {
+      "viewport": 1440,
+      "id": "memory",
+      "width": 1440,
+      "bottom": 723.734375,
+      "footer": 819.203125,
+      "bodyHeight": 867
+    },
+    {
+      "viewport": 1440,
+      "id": "optical",
+      "width": 1440,
+      "bottom": 604.25,
+      "footer": 819.203125,
+      "bodyHeight": 747
+    },
+    {
+      "viewport": 1440,
+      "id": "checkpoint",
+      "width": 1440,
+      "bottom": 610.25,
+      "footer": 819.203125,
+      "bodyHeight": 753
+    },
+    {
+      "viewport": 1440,
+      "id": "chips",
+      "width": 1440,
+      "bottom": 573.0625,
+      "footer": 819.203125,
+      "bodyHeight": 716
+    },
+    {
+      "viewport": 1440,
+      "id": "chips-limit",
+      "width": 1440,
+      "bottom": 522.953125,
+      "footer": 819.203125,
+      "bodyHeight": 666
+    },
+    {
+      "viewport": 1440,
+      "id": "break-one",
+      "width": 1440,
+      "bottom": 350.578125,
+      "footer": 819.203125,
+      "bodyHeight": 494
+    },
+    {
+      "viewport": 1440,
+      "id": "lookup",
+      "width": 1440,
+      "bottom": 605.546875,
+      "footer": 819.203125,
+      "bodyHeight": 749
+    },
+    {
+      "viewport": 1440,
+      "id": "pe",
+      "width": 1440,
+      "bottom": 669.75,
+      "footer": 819.203125,
+      "bodyHeight": 813
+    },
+    {
+      "viewport": 1440,
+      "id": "pe-range",
+      "width": 1440,
+      "bottom": 666.0625,
+      "footer": 819.203125,
+      "bodyHeight": 809
+    },
+    {
+      "viewport": 1440,
+      "id": "pe-down",
+      "width": 1440,
+      "bottom": 659.140625,
+      "footer": 819.203125,
+      "bodyHeight": 802
+    },
+    {
+      "viewport": 1440,
+      "id": "pb",
+      "width": 1440,
+      "bottom": 718.75,
+      "footer": 819.203125,
+      "bodyHeight": 862
+    },
+    {
+      "viewport": 1440,
+      "id": "ps",
+      "width": 1440,
+      "bottom": 700.75,
+      "footer": 819.203125,
+      "bodyHeight": 844
+    },
+    {
+      "viewport": 1440,
+      "id": "multiples",
+      "width": 1440,
+      "bottom": 573.0625,
+      "footer": 819.203125,
+      "bodyHeight": 716
+    },
+    {
+      "viewport": 1440,
+      "id": "worksheet",
+      "width": 1440,
+      "bottom": 640.609375,
+      "footer": 819.203125,
+      "bodyHeight": 784
+    },
+    {
+      "viewport": 1440,
+      "id": "quiz",
+      "width": 1440,
+      "bottom": 588.359375,
+      "footer": 819.203125,
+      "bodyHeight": 731
+    },
+    {
+      "viewport": 1440,
+      "id": "break-two",
+      "width": 1440,
+      "bottom": 439.875,
+      "footer": 819.203125,
+      "bodyHeight": 583
+    },
+    {
+      "viewport": 1440,
+      "id": "after",
+      "width": 1440,
+      "bottom": 522.0625,
+      "footer": 819.203125,
+      "bodyHeight": 665
+    },
+    {
+      "viewport": 375,
+      "id": "game",
+      "width": 375,
+      "bottom": 673.703125,
+      "footer": 743.109375,
+      "bodyHeight": 814
+    },
+    {
+      "viewport": 375,
+      "id": "needs",
+      "width": 375,
+      "bottom": 918.8125,
+      "footer": 743.109375,
+      "bodyHeight": 1057
+    },
+    {
+      "viewport": 375,
+      "id": "taiwan",
+      "width": 375,
+      "bottom": 844.140625,
+      "footer": 743.109375,
+      "bodyHeight": 1077
+    },
+    {
+      "viewport": 375,
+      "id": "four",
+      "width": 375,
+      "bottom": 1104.484375,
+      "footer": 743.109375,
+      "bodyHeight": 1242
+    },
+    {
+      "viewport": 375,
+      "id": "window",
+      "width": 375,
+      "bottom": 855.71875,
+      "footer": 743.109375,
+      "bodyHeight": 1089
+    },
+    {
+      "viewport": 375,
+      "id": "cooling",
+      "width": 375,
+      "bottom": 1053.015625,
+      "footer": 743.109375,
+      "bodyHeight": 1191
+    },
+    {
+      "viewport": 375,
+      "id": "ccl",
+      "width": 375,
+      "bottom": 934.109375,
+      "footer": 743.109375,
+      "bodyHeight": 1167
+    },
+    {
+      "viewport": 375,
+      "id": "odm",
+      "width": 375,
+      "bottom": 883.921875,
+      "footer": 743.109375,
+      "bodyHeight": 1022
+    },
+    {
+      "viewport": 375,
+      "id": "memory",
+      "width": 375,
+      "bottom": 931.015625,
+      "footer": 743.109375,
+      "bodyHeight": 1164
+    },
+    {
+      "viewport": 375,
+      "id": "optical",
+      "width": 375,
+      "bottom": 797.734375,
+      "footer": 743.109375,
+      "bodyHeight": 936
+    },
+    {
+      "viewport": 375,
+      "id": "checkpoint",
+      "width": 375,
+      "bottom": 958.921875,
+      "footer": 743.109375,
+      "bodyHeight": 1097
+    },
+    {
+      "viewport": 375,
+      "id": "chips",
+      "width": 375,
+      "bottom": 767.921875,
+      "footer": 743.109375,
+      "bodyHeight": 1001
+    },
+    {
+      "viewport": 375,
+      "id": "chips-limit",
+      "width": 375,
+      "bottom": 657.546875,
+      "footer": 743.109375,
+      "bodyHeight": 796
+    },
+    {
+      "viewport": 375,
+      "id": "break-one",
+      "width": 375,
+      "bottom": 369.96875,
+      "footer": 743.109375,
+      "bodyHeight": 508
+    },
+    {
+      "viewport": 375,
+      "id": "lookup",
+      "width": 375,
+      "bottom": 797.015625,
+      "footer": 743.109375,
+      "bodyHeight": 1030
+    },
+    {
+      "viewport": 375,
+      "id": "pe",
+      "width": 375,
+      "bottom": 845.234375,
+      "footer": 743.109375,
+      "bodyHeight": 983
+    },
+    {
+      "viewport": 375,
+      "id": "pe-range",
+      "width": 375,
+      "bottom": 999.703125,
+      "footer": 743.109375,
+      "bodyHeight": 1233
+    },
+    {
+      "viewport": 375,
+      "id": "pe-down",
+      "width": 375,
+      "bottom": 792.140625,
+      "footer": 743.109375,
+      "bodyHeight": 930
+    },
+    {
+      "viewport": 375,
+      "id": "pb",
+      "width": 375,
+      "bottom": 833.328125,
+      "footer": 743.109375,
+      "bodyHeight": 1066
+    },
+    {
+      "viewport": 375,
+      "id": "ps",
+      "width": 375,
+      "bottom": 873.140625,
+      "footer": 743.109375,
+      "bodyHeight": 1011
+    },
+    {
+      "viewport": 375,
+      "id": "multiples",
+      "width": 375,
+      "bottom": 867.015625,
+      "footer": 743.109375,
+      "bodyHeight": 1100
+    },
+    {
+      "viewport": 375,
+      "id": "worksheet",
+      "width": 375,
+      "bottom": 874.703125,
+      "footer": 743.109375,
+      "bodyHeight": 1013
+    },
+    {
+      "viewport": 375,
+      "id": "quiz",
+      "width": 375,
+      "bottom": 688.921875,
+      "footer": 743.109375,
+      "bodyHeight": 922
+    },
+    {
+      "viewport": 375,
+      "id": "break-two",
+      "width": 375,
+      "bottom": 562.046875,
+      "footer": 743.109375,
+      "bodyHeight": 700
+    },
+    {
+      "viewport": 375,
+      "id": "after",
+      "width": 375,
+      "bottom": 664.40625,
+      "footer": 743.109375,
+      "bodyHeight": 802
+    }
+  ],
+  "scope": "local offline Chromium actual navigation, no human timing rehearsal or public deployment"
+}

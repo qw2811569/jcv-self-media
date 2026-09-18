@@ -1,0 +1,8 @@
+{
+  "source_sha256": "95f3b1d38a0747ae482706c6f4dff0310664ff910257181380447e270b257338",
+  "readback_sha256": "4692d7de909e940791999cae72489bf2d6f6bf2938f0e7e9a2ac7251970f3e20",
+  "source_exactly_preserved": true,
+  "two_reads_equal": true,
+  "prefix_bytes": 355,
+  "version": "1789629111-7eff"
+}

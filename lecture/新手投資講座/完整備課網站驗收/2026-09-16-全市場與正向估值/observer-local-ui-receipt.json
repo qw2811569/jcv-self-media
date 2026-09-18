@@ -1,0 +1,21 @@
+{
+  "status": "PASS",
+  "checks": 42,
+  "sha256": "960790fcb01ba60d5f1e033b45938b7816d0b6f606b666c79fec202a0c9b31aa",
+  "results": [
+    {
+      "width": 1440,
+      "errors": [],
+      "networkRequests": 0,
+      "screenshot": "observer-1440.png",
+      "checks": "search/filter/empty/window/null/sort/pagination/flags/overflow passed"
+    },
+    {
+      "width": 375,
+      "errors": [],
+      "networkRequests": 0,
+      "screenshot": "observer-375.png",
+      "checks": "search/filter/empty/window/null/sort/pagination/flags/overflow passed"
+    }
+  ]
+}

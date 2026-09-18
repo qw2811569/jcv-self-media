@@ -1,0 +1,31 @@
+{
+  "status": "PASS",
+  "artifact_version": 8,
+  "events": [
+    {
+      "timestamp": "2026-09-14T18:00:03.985Z",
+      "call": {
+        "action": "publish",
+        "url": "https://claude.ai/code/artifact/145917dc-6c65-412d-a76b-b6b77d9a988a",
+        "file_path": "/Users/chenkuichen/app/test/docs/self-media/lecture/新手投資講座/奎叔完整備課-2026-09-15.html",
+        "description": "2026-09-20台股下半年波段實戰講座完整私人備課：口條卡、三把尺試算、七張候選研究卡、待釐清筆記，含2026-09-11舊版90分鐘教案封存"
+      },
+      "result": "Published /Users/chenkuichen/app/test/docs/self-media/lecture/新手投資講座/奎叔完整備課-2026-09-15.html at https://claude.ai/code/artifact/145917dc-6c65-412d-a76b-b6b77d9a988a (Version 8)"
+    },
+    {
+      "timestamp": "2026-09-14T18:00:08.153Z",
+      "call": {
+        "action": "read",
+        "url": "https://claude.ai/code/artifact/145917dc-6c65-412d-a76b-b6b77d9a988a"
+      },
+      "result": "[Artifact 145917dc-6c65-412d-a76b-b6b77d9a988a — favicon 📈 — owned by you, private; 480.7KB total — full HTML saved to /Users/chenkuichen/.claude/projects/-Users-chenkuichen-app-test/1dd41300-774a-4464-90f3-f07eacb984d4/tool-results/artifact-145917dc-1789408803-2977.html — the head below is NOT the whole artifact: build any republish from that file; head follows]"
+    }
+  ],
+  "source_sha256": "d81e7c5b341a39a22fbb54848767c60d7dee90b5ff1ba23732d89ec466095d8e",
+  "readback_sha256": "63ce67b97590405f0a6f29e4e2514dad5a76ec1569d5aff83d732533e950bf3a",
+  "exact_source_preserved_in_readback": true,
+  "platform_wrapper_extra_bytes": 370,
+  "authenticated_native_viewer_clicked": false,
+  "readback_html_local_interactions": "PASS",
+  "claude_complete_final_reply": "Version 8已上線，private，未Share。\n\n讀回核對：owner=you，480.7KB。`archive-raw-html`逐位元組還原比對——JSON.parse後跟本機舊稿原始檔（SHA-256 `fac4460b...`）完全相等，`\\u003C`轉義完整可逆。details 20/20、section 9/9平衡，無相對連結殘留。四個JSON區塊、`data-archive-exempt`排除搜尋patch、`extractPlainText`安全抽取、`invest-class-coach-card`/`checklist`唯讀顯示邏輯——全部完整存在，跟發布前逐項核對一致。\n\nCodex這輪只動了`#seg-archive`裡三句給使用者看的說明文字（簡化成白話），JSON資料和JS邏輯0差異。`native-readback.html`已存到`.tmp/course-native-artifact-20260915/`，`artifact-receipt.md`已寫完整收據。\n\n沒再改HTML。這輪任務收尾：新版95分鐘主課（南亞塑化1303真實回憶、記憶體/CCL/電容三業務、三把尺內嵌試算、七張候選研究卡）上線，舊版90分鐘教案完整封存在同頁不污染主課，四輪Codex複驗全過。"
+}

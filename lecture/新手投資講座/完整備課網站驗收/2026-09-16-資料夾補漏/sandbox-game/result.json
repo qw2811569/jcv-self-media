@@ -1,0 +1,54 @@
+{
+  "status": "PASS",
+  "target": "/Users/chenkuichen/app/test/docs/self-media/lecture/新手投資講座/奎叔完整備課-2026-09-15.html",
+  "source_sha256": "92ddddf2ba5d2a890fbe0c714e1153135f3b25971204f25c45e8a1a16a004a72",
+  "sandbox": "allow-scripts",
+  "transport": "iframe srcdoc",
+  "checks": [
+    {
+      "name": "Native iframe sandbox denies storage and parent DOM, while course JS loads",
+      "status": "PASS",
+      "details": {
+        "localStorage": {
+          "denied": true,
+          "name": "SecurityError"
+        },
+        "parentDOM": {
+          "denied": true,
+          "name": "SecurityError"
+        }
+      }
+    },
+    {
+      "name": "Real sandbox enters single-page projection, hides private content and does not open popup",
+      "status": "PASS",
+      "details": {
+        "unprotected": [],
+        "covered": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      }
+    },
+    {
+      "name": "Next scene and exit work despite denied storage; draft and focus restored",
+      "status": "PASS"
+    },
+    {
+      "name": "Re-entry resets first scene; no uncaught JS errors or network dependency",
+      "status": "PASS"
+    }
+  ],
+  "errors": [],
+  "console_errors": [
+    "Blocked autofocusing on a <button> element in a cross-origin subframe.",
+    "Blocked autofocusing on a <button> element in a cross-origin subframe."
+  ],
+  "network_requests": [],
+  "scope": "Real local Chrome iframe sandbox without allow-same-origin/allow-popups/allow-downloads. Not a Claude viewer test.",
+  "browser": "152.0.7977.83",
+  "node": "v24.13.1"
+}

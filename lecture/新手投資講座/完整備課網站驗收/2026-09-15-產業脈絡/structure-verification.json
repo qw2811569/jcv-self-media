@@ -1,0 +1,103 @@
+{
+  "status": "PASS",
+  "bytes": 526006,
+  "sha256": "090684538497ff591501a5e28507850b0b40fe22ccd1afbc9a00ecb13b7edf82",
+  "anchors": 79,
+  "links": 47,
+  "duplicate_ids": [],
+  "broken_anchors": [],
+  "relative_links": [],
+  "external_resources": [],
+  "controls": [
+    {
+      "tag": "input",
+      "id": "search",
+      "type": "search",
+      "placeholder": "搜尋關鍵字（公司名／數字／名詞）定位段落…"
+    },
+    {
+      "tag": "button",
+      "class": "practice-toggle",
+      "id": "drillBtn",
+      "type": "button"
+    },
+    {
+      "tag": "select",
+      "id": "lab-mode"
+    },
+    {
+      "tag": "input",
+      "id": "lab-base",
+      "type": "number",
+      "step": "any"
+    },
+    {
+      "tag": "input",
+      "id": "lab-multiple",
+      "type": "number",
+      "step": "any"
+    },
+    {
+      "tag": "input",
+      "id": "lab-current",
+      "type": "number",
+      "step": "any"
+    },
+    {
+      "tag": "button",
+      "id": "lab-reset",
+      "type": "button"
+    },
+    {
+      "tag": "select",
+      "id": "lab2-mode"
+    },
+    {
+      "tag": "input",
+      "id": "lab2-base",
+      "type": "number",
+      "step": "any"
+    },
+    {
+      "tag": "input",
+      "id": "lab2-shares",
+      "type": "number",
+      "step": "any",
+      "value": "5"
+    },
+    {
+      "tag": "input",
+      "id": "lab2-multiple",
+      "type": "number",
+      "step": "any"
+    },
+    {
+      "tag": "input",
+      "id": "lab2-current",
+      "type": "number",
+      "step": "any"
+    },
+    {
+      "tag": "button",
+      "id": "lab2-reset",
+      "type": "button"
+    },
+    {
+      "tag": "select",
+      "id": "note-tag"
+    },
+    {
+      "tag": "textarea",
+      "id": "note-text",
+      "rows": "2",
+      "style": "width:100%;font:inherit;padding:8px;border:1px solid var(--border);border-radius:6px"
+    },
+    {
+      "tag": "button",
+      "id": "note-add",
+      "type": "button",
+      "style": "background:var(--choc)"
+    }
+  ],
+  "scope": "structure and source preservation; content and interaction reviewed separately"
+}

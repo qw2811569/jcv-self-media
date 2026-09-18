@@ -1,0 +1,169 @@
+{
+  "checks": [
+    {
+      "label": "classroom HTTP 200",
+      "ok": true
+    },
+    {
+      "label": "classroom all real images loaded",
+      "ok": true
+    },
+    {
+      "label": "21 slides",
+      "ok": true
+    },
+    {
+      "label": "Live slide 1",
+      "ok": true
+    },
+    {
+      "label": "Live slide 2",
+      "ok": true
+    },
+    {
+      "label": "Live slide 3",
+      "ok": true
+    },
+    {
+      "label": "Live slide 4",
+      "ok": true
+    },
+    {
+      "label": "Live figure fits 3",
+      "ok": true
+    },
+    {
+      "label": "Live slide 5",
+      "ok": true
+    },
+    {
+      "label": "Live slide 6",
+      "ok": true
+    },
+    {
+      "label": "Live figure fits 5",
+      "ok": true
+    },
+    {
+      "label": "Live slide 7",
+      "ok": true
+    },
+    {
+      "label": "Live figure fits 6",
+      "ok": true
+    },
+    {
+      "label": "Live slide 8",
+      "ok": true
+    },
+    {
+      "label": "Live figure fits 7",
+      "ok": true
+    },
+    {
+      "label": "Live slide 9",
+      "ok": true
+    },
+    {
+      "label": "Live figure fits 8",
+      "ok": true
+    },
+    {
+      "label": "Live slide 10",
+      "ok": true
+    },
+    {
+      "label": "Live slide 11",
+      "ok": true
+    },
+    {
+      "label": "Live slide 12",
+      "ok": true
+    },
+    {
+      "label": "Live slide 13",
+      "ok": true
+    },
+    {
+      "label": "Live slide 14",
+      "ok": true
+    },
+    {
+      "label": "Live slide 15",
+      "ok": true
+    },
+    {
+      "label": "Live slide 16",
+      "ok": true
+    },
+    {
+      "label": "Live slide 17",
+      "ok": true
+    },
+    {
+      "label": "Live slide 18",
+      "ok": true
+    },
+    {
+      "label": "Live slide 19",
+      "ok": true
+    },
+    {
+      "label": "Live slide 20",
+      "ok": true
+    },
+    {
+      "label": "Live slide 21",
+      "ok": true
+    },
+    {
+      "label": "after-class HTTP 200",
+      "ok": true
+    },
+    {
+      "label": "after-class all real images loaded",
+      "ok": true
+    },
+    {
+      "label": "Seven after-class figures",
+      "ok": true
+    },
+    {
+      "label": "Live content 智邦",
+      "ok": true
+    },
+    {
+      "label": "Live content AES",
+      "ok": true
+    },
+    {
+      "label": "Live content 金融",
+      "ok": true
+    },
+    {
+      "label": "Live content TPU",
+      "ok": true
+    },
+    {
+      "label": "Live content 20",
+      "ok": true
+    },
+    {
+      "label": "Live content 評分",
+      "ok": true
+    },
+    {
+      "label": "Live PE calculator",
+      "ok": true
+    },
+    {
+      "label": "Mobile fits width",
+      "ok": true
+    },
+    {
+      "label": "No browser errors",
+      "ok": true
+    }
+  ],
+  "errors": []
+}

@@ -1,0 +1,23 @@
+{
+  "status": "FINAL_FROZEN_REPLAY_PASS",
+  "methodology": "live-ssh",
+  "bundle_sha256": "f7f3e4ad85a9306bf1f43869df8fda11057af54a91dfae4144a31526841a54fd",
+  "stage": "/tmp/course-market-wide-replay.DQhLak",
+  "live_pointer_unchanged": "/var/www/invest-class-public/releases/18867f39e6025543e58189fe010e4b6c75c259565c429e2e777fe15ed7206f8a",
+  "baseline_files_unchanged": 14,
+  "negative_checks": 12,
+  "private_pointer_rollback_pass": true,
+  "actual_vm_artifacts": {
+    "publish-student-materials.sh": "bd6f7ce90e023b241208393e3413034426dccfe85c0d25363480ce760a64b42d",
+    "validate-bundle.py": "6095efae4203e23424ea499499648936990c22d252a10a33b76780da40ff0ff6",
+    "course-market-wide-release-20260916.tar": "f7f3e4ad85a9306bf1f43869df8fda11057af54a91dfae4144a31526841a54fd",
+    "course-market-wide-release-20260916.sha256": "cddb9b7dfc1e8db3de067de6aa52f7ca57b774ce36e970234f5831e04b9ecb22"
+  },
+  "receipt_binding_pass": true,
+  "receipt_sha256_value": "c66fd0472341d676b3b2b62d33c183d2cd6fd126b15b76c047c70a1d4f8d1578",
+  "published": false,
+  "canonical_changed_after_snapshot": [],
+  "final_source_hashes_verified": 5,
+  "public_bundle_matches_canonical": 9,
+  "awaiting": "Claude final verification; no publish authorization in this run"
+}

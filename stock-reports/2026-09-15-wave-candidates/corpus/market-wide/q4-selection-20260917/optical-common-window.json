@@ -1,0 +1,576 @@
+{
+  "model_id": "6442-common-window-20260917-v1",
+  "asof": "2026-09-17(Thu)",
+  "earnings_period": "2026H2–2027H1",
+  "price_date": "2026-09-15(Tue)",
+  "price": 1510.0,
+  "price_source": "../derived/stocks.json official_close",
+  "assumptions_sha256": "25abd85c619bfbff39cb045a6b29171ec552adb8778ac65bcdd01deead1409d2",
+  "actuals_billion": {
+    "2026Q1": {
+      "revenue": 2.705681,
+      "gross_profit": 1.49918,
+      "opex": 0.784913,
+      "operating_profit": 0.714267,
+      "nonoperating": 0.1015,
+      "pretax_profit": 0.815767,
+      "tax": 0.209541,
+      "net_profit": 0.606226,
+      "nci_profit": -0.000537,
+      "parent_profit": 0.606763,
+      "basic_eps": 7.82
+    },
+    "2026Q2": {
+      "revenue": 3.6809680000000005,
+      "gross_profit": 2.301025,
+      "opex": 1.121075,
+      "operating_profit": 1.17995,
+      "nonoperating": -0.02316900000000001,
+      "pretax_profit": 1.156781,
+      "tax": 0.266366,
+      "net_profit": 0.8904150000000001,
+      "nci_profit": 0.0,
+      "parent_profit": 0.8904149999999998,
+      "basic_eps": null,
+      "eps_note": "Q2 basic EPS not obtained by subtracting H1 and Q1 EPS because weighted average share counts differ. Use profits."
+    },
+    "2026H1": {
+      "revenue": 6.386649,
+      "gross_profit": 3.800205,
+      "opex": 1.905988,
+      "operating_profit": 1.894217,
+      "nonoperating": 0.078331,
+      "pretax_profit": 1.972548,
+      "tax": 0.475907,
+      "net_profit": 1.496641,
+      "nci_profit": -0.000537,
+      "parent_profit": 1.497178,
+      "basic_eps": 19.07
+    }
+  },
+  "capital_basis": {
+    "issued_million": 81.817552,
+    "gdr_assumed_new_million": 5,
+    "proforma_million": 86.817552,
+    "treasury_0_2m_not_deducted": true,
+    "old_cb_not_added_again": true,
+    "pending_1_367397m_not_added_again": "80.450155 + 1.367397 = 81.817552 current issued; reconcile historical balance display to avoid duplicate counting.",
+    "not_IAS33_weighted_EPS": true
+  },
+  "cases": {
+    "bear": {
+      "quarters": [
+        {
+          "quarter": "2026Q3",
+          "revenue_billion": 3.957532,
+          "gross_margin": 0.58,
+          "gross_profit_billion": 2.29536856,
+          "opex_billion": 1.22683492,
+          "operating_profit_billion": 1.06853364,
+          "nonoperating_billion": -0.03,
+          "pretax_profit_billion": 1.03853364,
+          "tax_billion": 0.2700187464,
+          "net_profit_billion": 0.7685148936,
+          "nci_profit_billion": 0,
+          "parent_profit_billion": 0.7685148936,
+          "proforma_shares_million": 86.817552,
+          "proforma_eps": 8.852068226941022
+        },
+        {
+          "quarter": "2026Q4",
+          "revenue_billion": 4.071983100000001,
+          "gross_margin": 0.57,
+          "gross_profit_billion": 2.321030367,
+          "opex_billion": 1.3030345920000002,
+          "operating_profit_billion": 1.017995775,
+          "nonoperating_billion": -0.03,
+          "pretax_profit_billion": 0.9879957749999999,
+          "tax_billion": 0.2568789015,
+          "net_profit_billion": 0.7311168735,
+          "nci_profit_billion": 0,
+          "parent_profit_billion": 0.7311168735,
+          "proforma_shares_million": 86.817552,
+          "proforma_eps": 8.42130256678972
+        },
+        {
+          "quarter": "2027Q1",
+          "revenue_billion": 3.868383945,
+          "gross_margin": 0.57,
+          "gross_profit_billion": 2.2049788486499997,
+          "opex_billion": 1.2378828624,
+          "operating_profit_billion": 0.9670959862499997,
+          "nonoperating_billion": -0.03,
+          "pretax_profit_billion": 0.9370959862499997,
+          "tax_billion": 0.24364495642499992,
+          "net_profit_billion": 0.6934510298249997,
+          "nci_profit_billion": 0,
+          "parent_profit_billion": 0.6934510298249997,
+          "proforma_shares_million": 86.817552,
+          "proforma_eps": 7.987452005384807
+        },
+        {
+          "quarter": "2027Q2",
+          "revenue_billion": 4.0618031422500005,
+          "gross_margin": 0.58,
+          "gross_profit_billion": 2.355845822505,
+          "opex_billion": 1.2591589740975002,
+          "operating_profit_billion": 1.0966868484074999,
+          "nonoperating_billion": -0.03,
+          "pretax_profit_billion": 1.0666868484074998,
+          "tax_billion": 0.27733858058594996,
+          "net_profit_billion": 0.7893482678215499,
+          "nci_profit_billion": 0,
+          "parent_profit_billion": 0.7893482678215499,
+          "proforma_shares_million": 86.817552,
+          "proforma_eps": 9.09203553472171
+        }
+      ],
+      "total_revenue_billion": 15.959702187250002,
+      "total_parent_profit_billion": 2.9824310647465495,
+      "proforma_eps": 34.35285833383726,
+      "selected_sensitivity_pe": 25,
+      "scenario_value": 858.8214583459315,
+      "arithmetic_upside_pct": -43.124406732057516,
+      "pe_grid": {
+        "20": {
+          "value": 687.0571666767453,
+          "arithmetic_upside_pct": -54.49952538564601
+        },
+        "25": {
+          "value": 858.8214583459315,
+          "arithmetic_upside_pct": -43.124406732057516
+        },
+        "30": {
+          "value": 1030.5857500151178,
+          "arithmetic_upside_pct": -31.749288078469018
+        },
+        "35": {
+          "value": 1202.3500416843042,
+          "arithmetic_upside_pct": -20.374169424880517
+        },
+        "40": {
+          "value": 1374.1143333534906,
+          "arithmetic_upside_pct": -8.999050771292016
+        },
+        "45": {
+          "value": 1545.8786250226767,
+          "arithmetic_upside_pct": 2.376067882296473
+        },
+        "50": {
+          "value": 1717.642916691863,
+          "arithmetic_upside_pct": 13.751186535884962
+        }
+      },
+      "qualified_base_40pct": false,
+      "revenue_bridges": [
+        {
+          "quarter": "2026Q4",
+          "starting_passive_revenue_billion": 3.4290384000000005,
+          "passive_volume_factor": 0.95,
+          "same_product_asp_factor": 1,
+          "mix_value_factor": 1,
+          "passive_revenue_billion": 3.2575864800000005,
+          "other_revenue_billion": 0.8143966199999999
+        },
+        {
+          "quarter": "2027Q1",
+          "starting_passive_revenue_billion": 3.2575864800000005,
+          "passive_volume_factor": 0.95,
+          "same_product_asp_factor": 1,
+          "mix_value_factor": 1,
+          "passive_revenue_billion": 3.094707156,
+          "other_revenue_billion": 0.7736767889999999
+        },
+        {
+          "quarter": "2027Q2",
+          "starting_passive_revenue_billion": 3.094707156,
+          "passive_volume_factor": 1.05,
+          "same_product_asp_factor": 1,
+          "mix_value_factor": 1,
+          "passive_revenue_billion": 3.2494425138000005,
+          "other_revenue_billion": 0.8123606284499999
+        }
+      ]
+    },
+    "base": {
+      "quarters": [
+        {
+          "quarter": "2026Q3",
+          "revenue_billion": 4.257531999999999,
+          "gross_margin": 0.61,
+          "gross_profit_billion": 2.5970945199999997,
+          "opex_billion": 1.2772595999999998,
+          "operating_profit_billion": 1.31983492,
+          "nonoperating_billion": 0,
+          "pretax_profit_billion": 1.31983492,
+          "tax_billion": 0.3233595554,
+          "net_profit_billion": 0.9964753646,
+          "nci_profit_billion": 0,
+          "parent_profit_billion": 0.9964753646,
+          "proforma_shares_million": 86.817552,
+          "proforma_eps": 11.477809977871754
+        },
+        {
+          "quarter": "2026Q4",
+          "revenue_billion": 4.862925097344001,
+          "gross_margin": 0.61,
+          "gross_profit_billion": 2.9663843093798405,
+          "opex_billion": 1.4588775292032004,
+          "operating_profit_billion": 1.5075067801766402,
+          "nonoperating_billion": 0,
+          "pretax_profit_billion": 1.5075067801766402,
+          "tax_billion": 0.36933916114327686,
+          "net_profit_billion": 1.1381676190333634,
+          "nci_profit_billion": 0,
+          "parent_profit_billion": 1.1381676190333634,
+          "proforma_shares_million": 86.817552,
+          "proforma_eps": 13.10987919854459
+        },
+        {
+          "quarter": "2027Q1",
+          "revenue_billion": 4.942181147690881,
+          "gross_margin": 0.61,
+          "gross_profit_billion": 3.0147305000914373,
+          "opex_billion": 1.4826543443072642,
+          "operating_profit_billion": 1.532076155784173,
+          "nonoperating_billion": 0,
+          "pretax_profit_billion": 1.532076155784173,
+          "tax_billion": 0.3753586581671224,
+          "net_profit_billion": 1.1567174976170507,
+          "nci_profit_billion": 0,
+          "parent_profit_billion": 1.1567174976170507,
+          "proforma_shares_million": 86.817552,
+          "proforma_eps": 13.323544271520701
+        },
+        {
+          "quarter": "2027Q2",
+          "revenue_billion": 5.4803184219491685,
+          "gross_margin": 0.61,
+          "gross_profit_billion": 3.342994237388993,
+          "opex_billion": 1.6440955265847506,
+          "operating_profit_billion": 1.6988987108042424,
+          "nonoperating_billion": 0,
+          "pretax_profit_billion": 1.6988987108042424,
+          "tax_billion": 0.4162301841470394,
+          "net_profit_billion": 1.2826685266572029,
+          "nci_profit_billion": 0,
+          "parent_profit_billion": 1.2826685266572029,
+          "proforma_shares_million": 86.817552,
+          "proforma_eps": 14.774299633065013
+        }
+      ],
+      "total_revenue_billion": 19.54295666698405,
+      "total_parent_profit_billion": 4.574029007907617,
+      "proforma_eps": 52.685533081002056,
+      "selected_sensitivity_pe": 35,
+      "scenario_value": 1843.9936578350719,
+      "arithmetic_upside_pct": 22.11878528709086,
+      "pe_grid": {
+        "20": {
+          "value": 1053.710661620041,
+          "arithmetic_upside_pct": -30.217836978805234
+        },
+        "25": {
+          "value": 1317.1383270250515,
+          "arithmetic_upside_pct": -12.77229622350653
+        },
+        "30": {
+          "value": 1580.5659924300617,
+          "arithmetic_upside_pct": 4.6732445317921645
+        },
+        "35": {
+          "value": 1843.9936578350719,
+          "arithmetic_upside_pct": 22.11878528709086
+        },
+        "40": {
+          "value": 2107.421323240082,
+          "arithmetic_upside_pct": 39.56432604238953
+        },
+        "45": {
+          "value": 2370.8489886450925,
+          "arithmetic_upside_pct": 57.00986679768825
+        },
+        "50": {
+          "value": 2634.276654050103,
+          "arithmetic_upside_pct": 74.45540755298694
+        }
+      },
+      "qualified_base_40pct": false,
+      "revenue_bridges": [
+        {
+          "quarter": "2026Q4",
+          "starting_passive_revenue_billion": 3.4290384000000005,
+          "passive_volume_factor": 1.1,
+          "same_product_asp_factor": 1.02,
+          "mix_value_factor": 1.03,
+          "passive_revenue_billion": 3.962802517344001,
+          "other_revenue_billion": 0.9001225799999999
+        },
+        {
+          "quarter": "2027Q1",
+          "starting_passive_revenue_billion": 3.962802517344001,
+          "passive_volume_factor": 1.0,
+          "same_product_asp_factor": 1,
+          "mix_value_factor": 1.02,
+          "passive_revenue_billion": 4.042058567690881,
+          "other_revenue_billion": 0.9001225799999999
+        },
+        {
+          "quarter": "2027Q2",
+          "starting_passive_revenue_billion": 4.042058567690881,
+          "passive_volume_factor": 1.1,
+          "same_product_asp_factor": 1,
+          "mix_value_factor": 1.02,
+          "passive_revenue_billion": 4.535189712949169,
+          "other_revenue_billion": 0.9451287089999999
+        }
+      ]
+    },
+    "bull": {
+      "quarters": [
+        {
+          "quarter": "2026Q3",
+          "revenue_billion": 4.557532,
+          "gross_margin": 0.625,
+          "gross_profit_billion": 2.8484575000000003,
+          "opex_billion": 1.3672596,
+          "operating_profit_billion": 1.4811979000000004,
+          "nonoperating_billion": 0,
+          "pretax_profit_billion": 1.4811979000000004,
+          "tax_billion": 0.35548749600000007,
+          "net_profit_billion": 1.1257104040000003,
+          "nci_profit_billion": 0,
+          "parent_profit_billion": 1.1257104040000003,
+          "proforma_shares_million": 86.817552,
+          "proforma_eps": 12.966391911165617
+        },
+        {
+          "quarter": "2026Q4",
+          "revenue_billion": 5.393191595520001,
+          "gross_margin": 0.635,
+          "gross_profit_billion": 3.424676663155201,
+          "opex_billion": 1.5909915206784002,
+          "operating_profit_billion": 1.8336851424768006,
+          "nonoperating_billion": 0,
+          "pretax_profit_billion": 1.8336851424768006,
+          "tax_billion": 0.4400844341944321,
+          "net_profit_billion": 1.3936007082823685,
+          "nci_profit_billion": 0,
+          "parent_profit_billion": 1.3936007082823685,
+          "proforma_shares_million": 86.817552,
+          "proforma_eps": 16.052061779884884
+        },
+        {
+          "quarter": "2027Q1",
+          "revenue_billion": 6.032218276244162,
+          "gross_margin": 0.64,
+          "gross_profit_billion": 3.8606196967962636,
+          "opex_billion": 1.749343300110807,
+          "operating_profit_billion": 2.1112763966854566,
+          "nonoperating_billion": 0,
+          "pretax_profit_billion": 2.1112763966854566,
+          "tax_billion": 0.5067063352045096,
+          "net_profit_billion": 1.604570061480947,
+          "nci_profit_billion": 0,
+          "parent_profit_billion": 1.604570061480947,
+          "proforma_shares_million": 86.817552,
+          "proforma_eps": 18.48209290076443
+        },
+        {
+          "quarter": "2027Q2",
+          "revenue_billion": 6.905695776158465,
+          "gross_margin": 0.64,
+          "gross_profit_billion": 4.419645296741418,
+          "opex_billion": 2.0026517750859547,
+          "operating_profit_billion": 2.4169935216554634,
+          "nonoperating_billion": 0,
+          "pretax_profit_billion": 2.4169935216554634,
+          "tax_billion": 0.5800784451973112,
+          "net_profit_billion": 1.836915076458152,
+          "nci_profit_billion": 0,
+          "parent_profit_billion": 1.836915076458152,
+          "proforma_shares_million": 86.817552,
+          "proforma_eps": 21.15833761885099
+        }
+      ],
+      "total_revenue_billion": 22.88863764792263,
+      "total_parent_profit_billion": 5.960796250221468,
+      "proforma_eps": 68.65888421066593,
+      "selected_sensitivity_pe": 45,
+      "scenario_value": 3089.649789479967,
+      "arithmetic_upside_pct": 104.61256883973289,
+      "pe_grid": {
+        "20": {
+          "value": 1373.1776842133186,
+          "arithmetic_upside_pct": -9.06108051567427
+        },
+        "25": {
+          "value": 1716.4721052666482,
+          "arithmetic_upside_pct": 13.673649355407157
+        },
+        "30": {
+          "value": 2059.766526319978,
+          "arithmetic_upside_pct": 36.408379226488606
+        },
+        "35": {
+          "value": 2403.0609473733075,
+          "arithmetic_upside_pct": 59.14310909757003
+        },
+        "40": {
+          "value": 2746.355368426637,
+          "arithmetic_upside_pct": 81.87783896865146
+        },
+        "45": {
+          "value": 3089.649789479967,
+          "arithmetic_upside_pct": 104.61256883973289
+        },
+        "50": {
+          "value": 3432.9442105332964,
+          "arithmetic_upside_pct": 127.34729871081431
+        }
+      },
+      "qualified_base_40pct": false,
+      "revenue_bridges": [
+        {
+          "quarter": "2026Q4",
+          "starting_passive_revenue_billion": 3.4290384000000005,
+          "passive_volume_factor": 1.2,
+          "same_product_asp_factor": 1.03,
+          "mix_value_factor": 1.05,
+          "passive_revenue_billion": 4.450206035520001,
+          "other_revenue_billion": 0.94298556
+        },
+        {
+          "quarter": "2027Q1",
+          "starting_passive_revenue_billion": 4.450206035520001,
+          "passive_volume_factor": 1.1,
+          "same_product_asp_factor": 1,
+          "mix_value_factor": 1.03,
+          "passive_revenue_billion": 5.042083438244162,
+          "other_revenue_billion": 0.990134838
+        },
+        {
+          "quarter": "2027Q2",
+          "starting_passive_revenue_billion": 5.042083438244162,
+          "passive_volume_factor": 1.12,
+          "same_product_asp_factor": 1,
+          "mix_value_factor": 1.03,
+          "passive_revenue_billion": 5.816547454358465,
+          "other_revenue_billion": 1.0891483218000002
+        }
+      ]
+    },
+    "joint_adverse": {
+      "quarters": [
+        {
+          "quarter": "2026Q3",
+          "revenue_billion": 4.047532,
+          "gross_margin": 0.5599999999999999,
+          "gross_profit_billion": 2.26661792,
+          "opex_billion": 1.29521024,
+          "operating_profit_billion": 0.9714076799999998,
+          "nonoperating_billion": -0.08,
+          "pretax_profit_billion": 0.8914076799999998,
+          "tax_billion": 0.24068007359999996,
+          "net_profit_billion": 0.6507276063999998,
+          "nci_profit_billion": 0,
+          "parent_profit_billion": 0.6507276063999998,
+          "proforma_shares_million": 87.817552,
+          "proforma_eps": 7.409994831101643
+        },
+        {
+          "quarter": "2026Q4",
+          "revenue_billion": 4.133486332742401,
+          "gross_margin": 0.5599999999999999,
+          "gross_profit_billion": 2.3147523463357444,
+          "opex_billion": 1.3227156264775684,
+          "operating_profit_billion": 0.9920367198581761,
+          "nonoperating_billion": -0.08,
+          "pretax_profit_billion": 0.9120367198581761,
+          "tax_billion": 0.24624991436170757,
+          "net_profit_billion": 0.6657868054964686,
+          "nci_profit_billion": 0,
+          "parent_profit_billion": 0.6657868054964686,
+          "proforma_shares_million": 87.817552,
+          "proforma_eps": 7.58147762415956
+        },
+        {
+          "quarter": "2027Q1",
+          "revenue_billion": 4.200853975537249,
+          "gross_margin": 0.5599999999999999,
+          "gross_profit_billion": 2.352478226300859,
+          "opex_billion": 1.3442732721719197,
+          "operating_profit_billion": 1.0082049541289393,
+          "nonoperating_billion": -0.08,
+          "pretax_profit_billion": 0.9282049541289393,
+          "tax_billion": 0.25061533761481364,
+          "net_profit_billion": 0.6775896165141257,
+          "nci_profit_billion": 0,
+          "parent_profit_billion": 0.6775896165141257,
+          "proforma_shares_million": 87.817552,
+          "proforma_eps": 7.715879127604532
+        },
+        {
+          "quarter": "2027Q2",
+          "revenue_billion": 4.658270658656793,
+          "gross_margin": 0.5599999999999999,
+          "gross_profit_billion": 2.608631568847804,
+          "opex_billion": 1.4906466107701737,
+          "operating_profit_billion": 1.1179849580776302,
+          "nonoperating_billion": -0.08,
+          "pretax_profit_billion": 1.0379849580776301,
+          "tax_billion": 0.28025593868096016,
+          "net_profit_billion": 0.7577290193966699,
+          "nci_profit_billion": 0,
+          "parent_profit_billion": 0.7577290193966699,
+          "proforma_shares_million": 87.817552,
+          "proforma_eps": 8.628446160702246
+        }
+      ],
+      "total_revenue_billion": 17.040142966936443,
+      "total_parent_profit_billion": 2.7518330478072643,
+      "proforma_eps": 31.33579774356798,
+      "selected_sensitivity_pe": 25,
+      "scenario_value": 783.3949435891996,
+      "arithmetic_upside_pct": -48.119540159655664,
+      "pe_grid": {
+        "20": {
+          "value": 626.7159548713596,
+          "arithmetic_upside_pct": -58.49563212772453
+        },
+        "25": {
+          "value": 783.3949435891996,
+          "arithmetic_upside_pct": -48.119540159655664
+        },
+        "30": {
+          "value": 940.0739323070394,
+          "arithmetic_upside_pct": -37.74344819158679
+        },
+        "35": {
+          "value": 1096.7529210248792,
+          "arithmetic_upside_pct": -27.367356223517938
+        },
+        "40": {
+          "value": 1253.4319097427192,
+          "arithmetic_upside_pct": -16.991264255449057
+        },
+        "45": {
+          "value": 1410.1108984605592,
+          "arithmetic_upside_pct": -6.615172287380188
+        },
+        "50": {
+          "value": 1566.789887178399,
+          "arithmetic_upside_pct": 3.760919680688679
+        }
+      },
+      "qualified_base_40pct": false
+    }
+  },
+  "limitations": [
+    "No dated current consensus on this exact common window; no proved positive expectation gap.",
+    "PE grid is sensitivity, not empirically validated fair-value range.",
+    "No verified Q4 shipment volume or price commitment; supplied volume/ASP/mix factors are analyst assumptions.",
+    "GDR final price/completion and new employee grant completion not verified.",
+    "No statistical probability assigned to cases; bull upside is not a promised 2-3 month return."
+  ]
+}

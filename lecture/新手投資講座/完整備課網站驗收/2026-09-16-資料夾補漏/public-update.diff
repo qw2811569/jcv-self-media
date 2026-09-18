@@ -1,0 +1,329 @@
+--- baseline/新手投資講座-報名資訊.html
++++ docs/self-media/lecture/新手投資講座/新手投資講座-報名資訊.html
+@@ -62,7 +62,7 @@
+       <div class="wrap">
+         <header class="section-head" data-reveal><div class="section-no">01</div><div><div class="eyebrow">WHAT'S INCLUDED</div><h2 class="section-title" id="included-title">150 分鐘現場課，<br>接著用看板繼續練。</h2></div></header>
+         <div class="included-grid" data-reveal>
+-          <article class="included-item"><span>90</span><h3>分鐘｜上半場奎叔講座</h3><p>市場遊戲、產業鏈與公司案例、進退場條件及持倉看板示範。</p></article>
++          <article class="included-item"><span>90</span><h3>分鐘｜上半場奎叔講座</h3><p>市場遊戲、AI 需求與台灣分工、九月底至十二月產業觀察、漲缺轉財、籌碼與三把尺估值。</p></article>
+           <article class="included-item"><span>60</span><h3>分鐘｜下半場分桌實作</h3><p>理財好望角的分桌老師帶領學員使用持倉看板選股，記錄理由與回看條件。</p></article>
+           <article class="included-item"><span>1M</span><h3>輕量版持倉看板福利</h3><p>課後免費使用一個月，把持有理由、證據與回看日留在研究抽屜。</p></article>
+         </div>
+--- baseline/新手投資講座-招生簡章-PDF版.html
++++ docs/self-media/lecture/新手投資講座/新手投資講座-招生簡章-PDF版.html
+@@ -47,10 +47,10 @@
+ <body>
+   <section class="page" aria-label="招生簡章第一頁">
+     <header class="running-head"><div class="brand"><span class="mark" aria-hidden="true"></span><span>台股下半年波段實戰分享會</span></div><span class="folio">01 / 02</span></header>
+-    <div class="hero"><div class="hero-copy"><div class="eyebrow">NEW INVESTOR WORKSHOP</div><h1>看懂產業，<em>再做<br>投資決定。</em></h1><p class="hero-lead">從市場遊戲開始，沿著 AI 伺服器追到高階 CCL，再用重電比較不同產業的節奏。上半場建立判斷框架，下半場跟著分桌老師使用持倉看板選股。</p><p class="hero-kicker">從看懂，到親手做完一次可以回頭檢查的決定。</p></div><figure class="portrait"><img src="assets/speaker-stage-v1.png" alt="奎叔在過往分享現場手持麥克風說明內容"><figcaption><b>PORTRAIT</b><span>奎叔過往分享現場</span></figcaption></figure></div>
++    <div class="hero"><div class="hero-copy"><div class="eyebrow">NEW INVESTOR WORKSHOP</div><h1>看懂產業，<em>再做<br>投資決定。</em></h1><p class="hero-lead">從市場遊戲開始，看懂 AI 需求與台灣產業分工，觀察九月底至十二月的變化。上半場練籌碼與三把尺估值，下半場跟著分桌老師使用持倉看板選股。</p><p class="hero-kicker">從看懂，到親手做完一次可以回頭檢查的決定。</p></div><figure class="portrait"><img src="assets/speaker-stage-v1.png" alt="奎叔在過往分享現場手持麥克風說明內容"><figcaption><b>PORTRAIT</b><span>奎叔過往分享現場</span></figcaption></figure></div>
+     <div class="facts" aria-label="活動資訊"><div class="fact"><small>DATE</small><strong>2026/9/20（日）</strong></div><div class="fact"><small>TIME</small><strong>14:00–16:30</strong></div><div class="fact"><small>PLACE</small><strong>駁二２號共創基地 Ｄ教室</strong></div><div class="fact"><small>FEE</small><strong>NT$ 500</strong></div></div>
+     <div class="outcome-heading"><h2>這堂課，你會帶走四件事。</h2><p>從產業需求與公司證據，到記下自己的觀察條件。</p></div>
+-    <div class="outcome-grid"><article class="outcome"><span class="no">01</span><div><h3>沿著產業鏈找證據</h3><p>從 AI 伺服器到高階 CCL，找出付款者與公司的收入來源。</p></div></article><article class="outcome"><span class="no">02</span><div><h3>比較公司的財務時鐘</h3><p>對照 CCL 與重電，區分訂單、營收認列與收款。</p></div></article><article class="outcome"><span class="no">03</span><div><h3>估值與進退場條件</h3><p>用案例練習估值與判斷順序，寫下什麼情況會改變決定。</p></div></article><article class="outcome"><span class="no">04</span><div><h3>用持倉看板留下紀錄</h3><p>由理財好望角分桌老師帶領選股，記下理由與回看條件。</p></div></article></div>
++    <div class="outcome-grid"><article class="outcome"><span class="no">01</span><div><h3>AI 需求與台灣分工</h3><p>從 AI 用途看懂產業角色，分清各家公司做什麼。</p></div></article><article class="outcome"><span class="no">02</span><div><h3>漲缺轉財看三個月</h3><p>以漲價、缺貨、轉機、財報觀察九月底至十二月，再看籌碼。</p></div></article><article class="outcome"><span class="no">03</span><div><h3>三把尺正向估值</h3><p>找公開網站的財務資料，用三把尺推算股價，檢查估值假設。</p></div></article><article class="outcome"><span class="no">04</span><div><h3>用持倉看板留下紀錄</h3><p>由理財好望角分桌老師帶領選股，記下理由與回看條件。</p></div></article></div>
+     <div class="for-whom"><b>有持股或剛開始，都能參與。</b><span>想看懂產業</span><span>想整理持股</span><span>想練習判斷</span></div>
+     <footer class="page-foot"><strong>奎叔講座 × 理財好望角分桌實作</strong><span>全程 150 分鐘｜講座 90＋分桌 60</span></footer>
+   </section>
+@@ -58,7 +58,7 @@
+   <section class="page" aria-label="招生簡章第二頁">
+     <header class="running-head"><div class="brand"><span class="mark" aria-hidden="true"></span><span>台股下半年波段實戰分享會</span></div><span class="folio">02 / 02</span></header>
+     <div class="section-title"><div class="num">02</div><div><div class="eyebrow">FROM CLASSROOM TO PRACTICE</div><h2>看懂之後，和同桌試做一次。</h2><p>上半場 14:00–15:30 由奎叔主講；下半場 15:30–16:30 由理財好望角的分桌老師帶領學員使用持倉看板選股。</p></div></div>
+-    <div class="visual-pair"><figure class="visual-card"><img src="assets/course-classroom-four-tables-v1.webp" alt="分桌實作概念圖"><figcaption class="cap"><b>PRACTICE</b><span>理財好望角分桌帶領</span></figcaption></figure><div class="visual-card" style="padding:4mm;display:flex;flex-direction:column;justify-content:center"><span class="eyebrow">COURSE FLOW</span><h3 style="font-size:5mm;margin-top:3mm">市場遊戲<br>產業地圖<br>看板實作</h3></div></div>
++    <div class="visual-pair"><figure class="visual-card"><img src="assets/course-classroom-four-tables-v1.webp" alt="分桌實作概念圖"><figcaption class="cap"><b>PRACTICE</b><span>理財好望角分桌帶領</span></figcaption></figure><div class="visual-card" style="padding:4mm;display:flex;flex-direction:column;justify-content:center"><span class="eyebrow">COURSE FLOW</span><h3 style="font-size:5mm;margin-top:3mm">市場遊戲 · 產業<br>籌碼 · 三把尺估值<br>看板實作</h3></div></div>
+     <div class="steps"><article class="step"><span class="no">01</span><h3>看案例</h3><p>先看公司發生了什麼，<b>把事實和推測分開。</b></p></article><article class="step"><span class="no">02</span><h3>說理由</h3><p>輪流說明為什麼這樣選，<b>讓理由經得起追問。</b></p></article><article class="step"><span class="no">03</span><h3>做決定</h3><p>資料夠就寫下配置；證據不足，<b>0% 也是完整答案。</b></p></article></div>
+     <div class="practice"><div class="note-card" aria-label="模擬研究筆記示意"><div class="note-top"><span>模擬研究筆記</span><span class="status">待回看</span></div><div class="note-body"><div class="note-field"><b>考慮理由</b><span>我為什麼會想做這個決定？</span></div><div class="note-field"><b>接著要看</b><span>接下來，哪些證據應該出現？</span></div><div class="note-field"><b>失效條件</b><span>發生什麼事，代表原本的想法不成立？</span></div></div></div><div class="tool-card"><div class="eyebrow">LEGENDFLOW 持倉看板</div><h3><em>免費使用</em><br>1 個月</h3><p>下半場跟著理財好望角分桌老師使用看板選股，留下理由與回看條件；課後可繼續練習。</p><div class="tool-points"><span>買進理由</span><span>接下來的預期</span><span>出場與失效條件</span></div></div></div>
+     <div class="closing"><article class="fee"><div class="eyebrow">COURSE FEE</div><span class="price">NT$ 500</span><p>奎叔講座 90 分鐘＋理財好望角分桌實作 60 分鐘；看板免費使用 1 個月。</p></article><article class="event"><div class="event-row"><div class="event-cell"><small>DATE &amp; TIME</small><strong>2026/9/20（日）14:00–16:30</strong></div><div class="event-cell"><small>PLACE</small><strong>駁二２號共創基地 Ｄ教室</strong></div></div><div class="address"><span>必信街 105 號｜輕軌「駁二蓬萊站」步行約 1 分鐘</span><span><a href="https://maps.app.goo.gl/Bwo4sAcTm2YFM8HJ9">Google 地圖 ↗</a><br><a href="https://docs.google.com/forms/d/e/1FAIpQLScFgAnpEEtazxjWVBpV85ykm35i9_ByEfmRcokYYgbqyLoeAQ/viewform?usp=dialog">線上報名 ↗</a></span></div><p class="host">主講｜<b>奎叔</b>　Podcast《韭菜之聲》主持人</p></article></div>
+--- baseline/新手投資講座-課程內容.html
++++ docs/self-media/lecture/新手投資講座/新手投資講座-課程內容.html
+@@ -7,7 +7,7 @@
+   <meta name="color-scheme" content="light dark">
+   <meta name="theme-color" content="#f2f0e9">
+   <meta property="og:title" content="課程內容｜台股波段實戰課">
+-  <meta property="og:description" content="從產業地圖、公司案例與進退場條件，到分桌持倉看板選股。">
++  <meta property="og:description" content="市場遊戲、AI需求與台灣分工、九月底至十二月產業觀察、漲缺轉財、籌碼及三把尺估值，接下半場持倉看板選股。">
+   <title>課程內容｜台股波段實戰課</title>
+   <script>
+     (()=>{const key='invest-public-theme-v2';let saved=null;try{saved=localStorage.getItem(key)}catch{}const theme=saved==='light'||saved==='dark'?saved:(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');document.documentElement.dataset.theme=theme;document.documentElement.style.colorScheme=theme;document.querySelector('meta[name="theme-color"]')?.setAttribute('content',theme==='dark'?'#111923':'#f2f0e9')})();
+@@ -36,7 +36,7 @@
+         <div>
+           <div class="eyebrow">THE 150-MINUTE WORKSHOP</div>
+           <h1 class="display-title">把手上的那檔，<br><em>重新走一次。</em></h1>
+-          <p class="lede">先看產業的需求與獲利證據，再看資金留下的痕跡。最後把目前仍成立的理由、可能推翻它的條件與下一個回看日，寫進同一張表。</p>
++          <p class="lede">先用市場遊戲練習判斷，再看懂 AI 需求與台灣產業分工。用「漲價、缺貨、轉機、財報」觀察九月底至十二月，接著練籌碼與三把尺估值。</p>
+           <div class="hero-outcome"><b>OUTPUT</b><span>一張由你自己完成的下半年持股壓力測試表；講師與桌長守住流程，不替個人持股下結論。</span></div>
+         </div>
+         <figure class="editorial-figure" data-reveal>
+@@ -54,9 +54,9 @@
+           <div><div class="eyebrow">FOUR CHECKPOINTS</div><h2 class="section-title" id="learn-title">四道關，接成一張檢查表。</h2><p class="section-lede">每一道都要留下可追的證據，下一次回來才知道原本的理由還剩多少。</p></div>
+         </header>
+         <div class="learning-list gate-learning">
+-          <article class="learning-item" data-reveal><strong>01</strong><div><h3>產業需求與公司獲利</h3><p>從終端需求走到營收、毛利與公司展望，確認故事有沒有開始交成績單。</p></div></article>
+-          <article class="learning-item" data-reveal><strong>02</strong><div><h3>訂單到獲利要等多久</h3><p>用 AI 伺服器、高階 CCL 與重電案例，區分訂單、營收認列與收款的不同節奏。</p></div></article>
+-          <article class="learning-item" data-reveal><strong>03</strong><div><h3>估值與進退場條件</h3><p>對照公司證據與價格，用虛構公司演練判斷順序，寫下會改變決定的條件。</p></div></article>
++          <article class="learning-item" data-reveal><strong>01</strong><div><h3>AI 需求與台灣分工</h3><p>從大家為何使用 AI，認識台灣各產業做什麼，再追公司營收與獲利。</p></div></article>
++          <article class="learning-item" data-reveal><strong>02</strong><div><h3>九月底至十二月觀察</h3><p>用漲價、缺貨、轉機、財報四因素，分清當期變化與長期題材，再看籌碼。</p></div></article>
++          <article class="learning-item" data-reveal><strong>03</strong><div><h3>三把尺正向估值</h3><p>在公開看盤網站找資料，用本益比、股價淨值比、股價營收比推算價格，練習檢查假設。</p></div></article>
+           <article class="learning-item" data-reveal><strong>04</strong><div><h3>什麼情況會改變決定</h3><p>替自己的股票寫下失效條件與回看日期，讓下一步有依據。</p></div></article>
+         </div>
+       </div>
+@@ -71,7 +71,7 @@
+         <div class="course-flow">
+           <aside class="flow-index" aria-label="活動上下半場"><p>PART 01<strong>講座 90 分鐘</strong></p><p>PART 02<strong>分桌 60 分鐘</strong></p></aside>
+           <div class="flow-list">
+-            <article class="flow-item" data-reveal><time class="flow-time">14:00–15:30</time><div><h3>上半場｜奎叔講座 · 90 分鐘</h3><p>從市場遊戲、產業鏈與公司案例，走到進退場條件、持倉看板示範與問答。</p></div><div class="flow-output">留下｜判斷框架與觀察條件</div></article>
++            <article class="flow-item" data-reveal><time class="flow-time">14:00–15:30</time><div><h3>上半場｜奎叔講座 · 90 分鐘</h3><p>市場遊戲開場，從 AI 需求與台灣產業分工，觀察九月底至十二月的產業變化；用漲缺轉財、籌碼與估值三把尺，練習推算股價。</p></div><div class="flow-output">留下｜判斷框架與觀察條件</div></article>
+             <article class="flow-item" data-reveal><time class="flow-time">15:30–16:30</time><div><h3>下半場｜理財好望角分桌實作 · 60 分鐘</h3><p>由理財好望角的分桌老師帶領學員使用持倉看板選股，練習記錄選股理由、觀察條件與回看日。</p></div><div class="flow-output">留下｜自己的看板紀錄</div></article>
+           </div>
+         </div>
+--- baseline/新手投資講座-雙海報.html
++++ docs/self-media/lecture/新手投資講座/新手投資講座-雙海報.html
+@@ -129,7 +129,7 @@
+ <div class="event-tag">台股下半年波段實戰分享會</div><p class="audience">從產業故事，走到<strong>能追蹤的公司證據。</strong></p>
+ <div class="hero"><h1>看懂產業，<br><span class="orange">再做投資決定。</span></h1></div>
+ <div class="question-row"><div class="question"><b>01</b><span>AI 需求，誰收到錢？</span></div><div class="question"><b>02</b><span>訂單何時成為營收？</span></div><div class="question"><b>03</b><span>獲利成長，價格合理嗎？</span></div><div class="question"><b>04</b><span>什麼條件會改變決定？</span></div></div>
+-<div class="growth-story" style="font-size:20px;line-height:1.65;margin:15px 0"><small>奎叔個人投資歷程</small><br><b>投資規模達起點 9.2 倍</b><br>累積投報率 +820%</div><div class="schedule"><b>14:00–15:30｜奎叔講座 90 分鐘</b><br>市場遊戲、產業地圖、估值與進退場條件<br><b>15:30–16:30｜理財好望角分桌 60 分鐘</b><br>老師帶領使用持倉看板選股</div><div class="event-block"><div><b>2026/9/20（日）14:00–16:30</b><br>駁二２號共創基地 Ｄ教室<br>高雄市鹽埕區必信街 105 號<br><span>全程 150 分鐘 · NT$500</span></div><a href="https://docs.google.com/forms/d/e/1FAIpQLScFgAnpEEtazxjWVBpV85ykm35i9_ByEfmRcokYYgbqyLoeAQ/viewform?usp=dialog" class="signup-qr"><img src="assets/course-signup-qr.png" alt="線上報名 QR code"><span>掃碼報名</span></a></div><p class="directions">輕軌駁二蓬萊站步行約 1 分鐘 · 捷運鹽埕埔站約 5 分鐘<br>Google 地圖：maps.app.goo.gl/Bwo4sAcTm2YFM8HJ9</p></div></section>
++<div class="growth-story" style="font-size:20px;line-height:1.65;margin:15px 0"><small>奎叔個人投資歷程</small><br><b>投資規模達起點 9.2 倍</b><br>累積投報率 +820%</div><div class="schedule"><b>14:00–15:30｜奎叔講座 90 分鐘</b><br>市場遊戲、漲缺轉財、籌碼、三把尺估值<br><b>15:30–16:30｜理財好望角分桌 60 分鐘</b><br>老師帶領使用持倉看板選股</div><div class="event-block"><div><b>2026/9/20（日）14:00–16:30</b><br>駁二２號共創基地 Ｄ教室<br>高雄市鹽埕區必信街 105 號<br><span>全程 150 分鐘 · NT$500</span></div><a href="https://docs.google.com/forms/d/e/1FAIpQLScFgAnpEEtazxjWVBpV85ykm35i9_ByEfmRcokYYgbqyLoeAQ/viewform?usp=dialog" class="signup-qr"><img src="assets/course-signup-qr.png" alt="線上報名 QR code"><span>掃碼報名</span></a></div><p class="directions">輕軌駁二蓬萊站步行約 1 分鐘 · 捷運鹽埕埔站約 5 分鐘<br>Google 地圖：maps.app.goo.gl/Bwo4sAcTm2YFM8HJ9</p></div></section>
+ <section class="poster dark" data-role="practice"><div class="layer"><div class="brands">
+         <div class="brand-pair">
+           <div class="brand-jcv" aria-label="韭菜之聲">
+@@ -142,7 +142,7 @@
+       </div>
+ <div class="event-tag">台股下半年波段實戰分享會</div>
+ <div class="practice"><div><h1>把理由，<br><span class="orange">寫進看板。</span></h1><p class="practice-sub">上半場建立判斷框架，<br>下半場跟著老師實作。</p>
+-<div class="takeaways"><article class="takeaway"><div class="n">01</div><div><h3>奎叔講座 90 分鐘</h3><p>市場遊戲、AI 伺服器→高階 CCL，對照重電產業。</p></div></article><article class="takeaway"><div class="n">02</div><div><h3>理財好望角分桌 60 分鐘</h3><p>老師帶領使用持倉看板選股。</p></div></article><article class="takeaway"><div class="n">03</div><div><h3>留下自己的判斷</h3><p>選股理由、觀察條件與回看日。</p></div></article></div></div>
++<div class="takeaways"><article class="takeaway"><div class="n">01</div><div><h3>奎叔講座 90 分鐘</h3><p>AI 需求與台灣分工，觀察九月底至十二月的產業變化。</p></div></article><article class="takeaway"><div class="n">02</div><div><h3>理財好望角分桌 60 分鐘</h3><p>老師帶領使用持倉看板選股。</p></div></article><article class="takeaway"><div class="n">03</div><div><h3>留下自己的判斷</h3><p>用漲缺轉財、籌碼與三把尺估值，留下觀察條件。</p></div></article></div></div>
+ <aside class="product-column"><div class="gift-label">報名附贈</div><div class="gift-value"><span class="amount">1</span><span class="currency">個月</span></div><h2 class="product-title">legendflow 持倉看板<br><strong>免費使用資格</strong></h2><p class="product-note">課後繼續整理與追蹤。教學案例不構成個別投資建議。</p><div class="dashboard"><div class="dash-top"><img src="assets/legendflow-wordmark-bone.svg" alt="legendflow"><span>研究紀錄示意</span></div><div class="dash-row"><div class="value">為什麼選這間公司？</div></div><div class="dash-row"><div class="value">接下來看什麼證據？</div></div><div class="dash-row"><div class="value">什麼情況代表想錯了？</div></div></div></aside></div>
+ <div class="gift-ribbon">14:00–15:30 奎叔講座 · 15:30–16:30 理財好望角分桌實作</div><div class="event-block"><div><b>2026/9/20（日）14:00–16:30</b><br>駁二２號共創基地 Ｄ教室<br>高雄市鹽埕區必信街 105 號<br><span>全程 150 分鐘 · NT$500</span></div><a href="https://docs.google.com/forms/d/e/1FAIpQLScFgAnpEEtazxjWVBpV85ykm35i9_ByEfmRcokYYgbqyLoeAQ/viewform?usp=dialog" class="signup-qr"><img src="assets/course-signup-qr.png" alt="線上報名 QR code"><span>掃碼報名</span></a></div><p class="directions">輕軌駁二蓬萊站步行約 1 分鐘 · 捷運鹽埕埔站約 5 分鐘<br>Google 地圖：maps.app.goo.gl/Bwo4sAcTm2YFM8HJ9</p></div></section>
+ </body></html>
+--- baseline/新手投資講座-對外招生版.html
++++ docs/self-media/lecture/新手投資講座/新手投資講座-對外招生版.html
+@@ -41,7 +41,7 @@
+         <div class="decision-copy">
+           <div class="eyebrow hero-eyebrow">2026.09.20（SUN）14:00–16:30 · 駁二２號共創基地 Ｄ教室 · 150 分鐘 · NT$500 · 35 人四桌</div>
+           <h1 class="display-title" id="hero-title">台股下半年<br><em>波段實戰<br>分享會</em></h1>
+-          <p class="lede">產業地圖從終端預算往回查，對照各家公司拿到的訂單、出貨與毛利。帶一檔持股來，現場確認它在供應鏈的位置，並寫下接下來要看的數字。</p>
++          <p class="lede">從 AI 需求看懂台灣產業分工，再用「漲價、缺貨、轉機、財報」觀察九月底至十二月的變化。帶一檔持股來，練習看籌碼、用三把尺推算估值，寫下接下來要驗的條件。</p>
+           <div class="hero-outcome">
+             <b>TAKEAWAY</b>
+             <span>現場完成一張持股檢查表，內容包括產業位置、籌碼、失效條件與回看日。</span>
+@@ -72,7 +72,7 @@
+           <ol class="gate-list">
+             <li data-gate><span>01</span><div><b>產業與獲利</b><small>講座與分桌練習</small></div><i aria-hidden="true"></i></li>
+             <li data-gate><span>02</span><div><b>籌碼與位置</b><small>講座與分桌練習</small></div><i aria-hidden="true"></i></li>
+-            <li data-gate><span>03</span><div><b>進退場條件</b><small>案例判斷與看板紀錄</small></div><i aria-hidden="true"></i></li>
++            <li data-gate><span>03</span><div><b>三把尺估值</b><small>從獲利、淨值、營收推算價格</small></div><i aria-hidden="true"></i></li>
+             <li data-gate><span>04</span><div><b>失效條件與回看日</b><small>講座與分桌練習</small></div><i aria-hidden="true"></i></li>
+           </ol>
+           <div class="console-result"><span>原判斷</span><i aria-hidden="true">→</i><strong>重新判斷</strong></div>
+@@ -84,19 +84,19 @@
+       <div class="pdf-map-main">
+         <div class="pdf-map-copy">
+           <div class="eyebrow">OUR INDUSTRY MAP</div>
+-          <h2>產業地圖<br>從訂單開始查。</h2>
+-          <p>地圖會標出公司的供應鏈位置，旁邊列出終端需求、交付進度和股價位置。</p>
++          <h2>AI 需求<br>走到台灣產業。</h2>
++          <p>先看懂產業分工，再分開查當期變化、籌碼與估值。</p>
+         </div>
+         <div class="pdf-map-system">
+-          <div class="pdf-map-flow"><b>終端買方</b><i>→</i><b>材料／晶片</b><i>→</i><b>板卡／整機</b><i>→</i><b>機櫃／電網</b></div>
++          <div class="pdf-map-flow"><b>AI 需求</b><i>→</i><b>產業分工</b><i>→</i><b>漲缺轉財</b><i>→</i><b>籌碼／估值</b></div>
+           <div class="pdf-map-cards">
+-            <article><span>01</span><div><h3>同一筆錢只算一次</h3><p>終端預算和上下游營收分開列，避免重複加總。</p></div></article>
+-            <article><span>02</span><div><h3>訂單要接得上營收</h3><p>每個題材都要核對公司的訂單、出貨、營收與現金流。</p></div></article>
+-            <article><span>03</span><div><h3>回看數字寫進表裡</h3><p>表上指定回看日，並記下要查的數字與失效條件。</p></div></article>
+-          </div>
+-        </div>
+-      </div>
+-      <div class="pdf-map-next"><b>NEXT / 02 · 2016–2025</b><span>每年上半年漲幅前 20 名，進入下半年後的回檔有多深？</span></div>
++            <article><span>01</span><div><h3>先看懂誰做什麼</h3><p>把最終用途接到台灣供應鏈，分清公司賣的是什麼。</p></div></article>
++            <article><span>02</span><div><h3>為什麼是這三個月</h3><p>觀察九月底至十二月的漲價、缺貨、轉機與財報。</p></div></article>
++            <article><span>03</span><div><h3>算完價格再做判斷</h3><p>練習籌碼判讀及三把尺估值，留下觀察條件。</p></div></article>
++          </div>
++        </div>
++      </div>
++      <div class="pdf-map-next"><b>課後延伸 · 2016–2025</b><span>每年上半年漲幅前 20 名，進入下半年後的回檔有多深？</span></div>
+     </section>
+ 
+     <section class="section evidence-section" aria-labelledby="evidence-title">
+@@ -329,7 +329,7 @@
+ 
+         <div class="route-grid">
+           <ol class="route-steps" aria-label="150 分鐘活動流程">
+-            <li data-reveal><time>14:00–15:30</time><div><b>上半場｜奎叔講座 · 90 分鐘</b><p>從市場遊戲、產業鏈與公司案例，走到進退場條件與持倉看板示範。</p></div></li>
++            <li data-reveal><time>14:00–15:30</time><div><b>上半場｜奎叔講座 · 90 分鐘</b><p>市場遊戲開場，從 AI 需求與台灣產業分工，觀察九月底至十二月的產業變化；用漲缺轉財、籌碼與估值三把尺，練習推算股價。</p></div></li>
+             <li data-reveal><time>15:30–16:30</time><div><b>下半場｜理財好望角分桌實作 · 60 分鐘</b><p>由理財好望角的分桌老師帶領學員使用持倉看板選股，練習記錄選股理由、觀察條件與回看日。</p></div></li>
+           </ol>
+ 
+--- baseline/render-materials.mjs
++++ docs/self-media/lecture/新手投資講座/render-materials.mjs
+@@ -9,7 +9,7 @@
+ const args = process.argv.slice(2)
+ const choice = args.includes('--set') ? args[args.indexOf('--set') + 1] : 'all'
+ const output = args.includes('--output-dir') ? resolve(args[args.indexOf('--output-dir') + 1]) : root
+-if (!['all', 'square', 'line', 'pdf'].includes(choice)) throw Error('Unknown material set')
++if (!['all', 'square', 'line', 'pdf', 'edm'].includes(choice)) throw Error('Unknown material set')
+ await mkdir(output, { recursive: true })
+ const fallback = join(homedir(), 'Library/Caches/ms-playwright/chromium_headless_shell-1217/chrome-headless-shell-mac-arm64/chrome-headless-shell')
+ const executablePath = process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH || (existsSync(chromium.executablePath()) ? undefined : fallback)
+@@ -38,7 +38,7 @@
+     if (rows.length !== 2) throw Error(`${set.html}: expected 2 posters`)
+     for (let i = 0; i < rows.length; i++) {
+       const row = rows[i]
+-      const required = ['2026/9/20（日）14:00–16:30', '14:00–15:30', '15:30–16:30', '駁二２號共創基地 Ｄ教室', '必信街 105 號', '150 分鐘', '90 分鐘', '60 分鐘', '理財好望角', 'maps.app.goo.gl/Bwo4sAcTm2YFM8HJ9']
++      const required = ['2026/9/20（日）14:00–16:30', '14:00–15:30', '15:30–16:30', '駁二２號共創基地 Ｄ教室', '必信街 105 號', '150 分鐘', '90 分鐘', '60 分鐘', '理財好望角', 'maps.app.goo.gl/Bwo4sAcTm2YFM8HJ9', '漲缺轉財', '籌碼', '三把尺']
+       if (i === 0) required.push('投資規模達起點 9.2 倍', '累積投報率 +820%')
+       const missing = required.filter(t => !row.text.includes(t))
+       if (row.width !== 1080 || row.height !== set.height || row.outside.length || row.brokenImages.length || missing.length || row.formLink !== expectedForm || /請見主辦|非投資報酬率|NT\$25|NT\$230|股價到底是誰/.test(row.text)) throw Error(JSON.stringify({ name: set.names[i], ...row, missing }))
+@@ -52,7 +52,7 @@
+     await page.goto(pathToFileURL(join(root, '新手投資講座-招生簡章-PDF版.html')).href, { waitUntil: 'networkidle' })
+     await page.evaluate(() => document.fonts.ready)
+     const text = await page.locator('body').innerText()
+-    for (const required of ['高階 CCL', '重電', '理財好望角', '14:00–15:30', '15:30–16:30']) if (!text.includes(required)) throw Error(`PDF missing ${required}`)
++    for (const required of ['市場遊戲', 'AI 需求', '台灣產業分工', '九月底至十二月', '漲缺轉財', '籌碼', '三把尺', '理財好望角', '14:00–15:30', '15:30–16:30']) if (!text.includes(required)) throw Error(`PDF missing ${required}`)
+     if (/哪一筆錢能拿來投資|先留好生活費/.test(text)) throw Error('PDF contains old curriculum')
+     const file = join(output, '新手投資講座-招生簡章-2026-09-20.pdf')
+     await page.pdf({ path: file, printBackground: true, preferCSSPageSize: true })
+@@ -60,6 +60,34 @@
+     evidence.push({ file, text })
+     await page.close()
+   }
++  if (choice === 'all' || choice === 'edm') {
++    const page = await browser.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 1 })
++    await page.goto(pathToFileURL(join(root, 'edm/台股下半年波段實戰分享會-EDM-1080x1920.html')).href, { waitUntil: 'networkidle' })
++    await page.evaluate(() => document.fonts.ready)
++    const check = await page.locator('.edm').evaluate(edm => {
++      const bounds = edm.getBoundingClientRect()
++      return {
++        text: edm.innerText,
++        width: edm.clientWidth,
++        height: edm.clientHeight,
++        outside: [...edm.querySelectorAll('h1,h2,h3,p,img,.fact,.qr-box')].filter(el => {
++          const r = el.getBoundingClientRect()
++          return r.left < bounds.left - 1 || r.right > bounds.right + 1 || r.top < bounds.top - 1 || r.bottom > bounds.bottom + 1
++        }).map(el => el.className || el.tagName),
++        brokenImages: [...edm.querySelectorAll('img')].filter(img => !img.complete || !img.naturalWidth).map(img => img.src),
++      }
++    })
++    const missing = ['14:00–16:30', '駁二２號共創基地 Ｄ教室', '150 分鐘', '理財好望角', '市場遊戲', 'AI 需求', '九月底至十二月', '漲缺轉財', '籌碼', '三把尺'].filter(term => !check.text.includes(term))
++    if (check.width !== 1080 || check.height !== 1920 || check.outside.length || check.brokenImages.length || missing.length) throw Error(JSON.stringify({ ...check, missing }))
++    const file = join(output, 'edm/台股下半年波段實戰分享會-EDM-1080x1920.png')
++    await mkdir(dirname(file), { recursive: true })
++    await page.locator('.edm').screenshot({ path: file })
++    evidence.push({ file, ...check })
++    const pdf = join(output, 'edm/台股下半年波段實戰分享會-EDM-2026-09-14.pdf')
++    await page.pdf({ path: pdf, printBackground: true, width: '1080px', height: '1920px', margin: { top: 0, right: 0, bottom: 0, left: 0 } })
++    evidence.push({ file: pdf, text: check.text })
++    await page.close()
++  }
+   if (args.includes('--evidence')) await writeFile(resolve(args[args.indexOf('--evidence') + 1]), JSON.stringify(evidence, null, 2))
+   console.log(JSON.stringify({ ok: true, set: choice, output, rendered: evidence.map(r => r.file) }))
+ } finally {
+--- baseline/LINE講座海報-直式.html
++++ docs/self-media/lecture/新手投資講座/LINE講座海報-直式.html
+@@ -72,10 +72,10 @@
+         <img src="assets/legendflow-wordmark-ink.svg" alt="legendflow">
+       </div>
+ 
+-<div class="eyebrow">台股下半年波段實戰分享會</div><p class="audience">有持股或剛開始，<strong>一起練習判斷。</strong></p><h1>看懂產業，<em>再做決定。</em></h1><p class="sub">從市場遊戲到 AI 伺服器、高階 CCL 與重電案例，追公司證據，寫下進退場條件。</p><div class="growth-story" style="font-size:20px;line-height:1.65;margin:15px 0"><small>奎叔個人投資歷程</small><br><b>投資規模達起點 9.2 倍</b><br>累積投報率 +820%</div><div class="schedule"><b>14:00–15:30｜奎叔講座 90 分鐘</b><br>市場遊戲、產業地圖、估值與進退場條件<br><b>15:30–16:30｜理財好望角分桌 60 分鐘</b><br>老師帶領使用持倉看板選股</div>
++<div class="eyebrow">台股下半年波段實戰分享會</div><p class="audience">有持股或剛開始，<strong>一起練習判斷。</strong></p><h1>看懂產業，<em>再做決定。</em></h1><p class="sub">從市場遊戲看懂 AI 需求與台灣分工，觀察九月底至十二月，練習籌碼與三把尺估值。</p><div class="growth-story" style="font-size:20px;line-height:1.65;margin:15px 0"><small>奎叔個人投資歷程</small><br><b>投資規模達起點 9.2 倍</b><br>累積投報率 +820%</div><div class="schedule"><b>14:00–15:30｜奎叔講座 90 分鐘</b><br>市場遊戲、漲缺轉財、籌碼、三把尺估值<br><b>15:30–16:30｜理財好望角分桌 60 分鐘</b><br>老師帶領使用持倉看板選股</div>
+ <p class="speaker-name">奎叔｜《韭菜之聲》主持人</p><div class="offer"><div class="small">報名附贈</div><div class="big">legendflow 持倉看板<br><strong>免費使用 1 個月</strong></div></div><div class="event-block"><div><b>2026/9/20（日）14:00–16:30</b><br>駁二２號共創基地 Ｄ教室<br>高雄市鹽埕區必信街 105 號<br><span>全程 150 分鐘 · NT$500</span></div><a href="https://docs.google.com/forms/d/e/1FAIpQLScFgAnpEEtazxjWVBpV85ykm35i9_ByEfmRcokYYgbqyLoeAQ/viewform?usp=dialog" class="signup-qr"><img src="assets/course-signup-qr.png" alt="線上報名 QR code"><span>掃碼報名</span></a></div><p class="directions">輕軌駁二蓬萊站步行約 1 分鐘 · 捷運鹽埕埔站約 5 分鐘<br>Google 地圖：maps.app.goo.gl/Bwo4sAcTm2YFM8HJ9</p></div><div class="photo-caption">奎叔｜韭菜之聲</div></section>
+ <section class="poster detail" data-role="detail"><div class="art-bg" aria-hidden="true"></div><div class="art-shade" aria-hidden="true"></div><div class="brandbar">
+       <div class="brand-left"><div class="brand-jcv"><span class="sound"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><strong>韭菜之聲</strong></div><span class="cross">×</span></div>
+       <img src="assets/legendflow-wordmark-bone.svg" alt="legendflow">
+     </div>
+-    <div class="content"><div class="tag">台股下半年波段實戰分享會</div><h2><strong>看懂之後，</strong><br>跟著老師做一次。</h2><p class="intro">從產業地圖走到公司證據，<br>把自己的判斷寫進持倉看板。</p><div class="qa-list"><div class="qa"><div class="n">01</div><p>從 AI 伺服器追到高階 CCL 的收入來源</p></div><div class="qa"><div class="n">02</div><p>對照重電，分清訂單、營收與收款</p></div><div class="qa"><div class="n">03</div><p>用案例練習估值與進退場條件</p></div><div class="qa"><div class="n">04</div><p>分桌老師帶領使用持倉看板選股</p></div></div><div class="schedule"><b>14:00–15:30｜奎叔講座 90 分鐘</b><br>市場遊戲、產業地圖、估值與進退場條件<br><b>15:30–16:30｜理財好望角分桌 60 分鐘</b><br>老師帶領使用持倉看板選股</div><p class="intro">附贈 legendflow 持倉看板免費使用 1 個月。</p><div class="event-block"><div><b>2026/9/20（日）14:00–16:30</b><br>駁二２號共創基地 Ｄ教室<br>高雄市鹽埕區必信街 105 號<br><span>全程 150 分鐘 · NT$500</span></div><a href="https://docs.google.com/forms/d/e/1FAIpQLScFgAnpEEtazxjWVBpV85ykm35i9_ByEfmRcokYYgbqyLoeAQ/viewform?usp=dialog" class="signup-qr"><img src="assets/course-signup-qr.png" alt="線上報名 QR code"><span>掃碼報名</span></a></div><p class="directions">輕軌駁二蓬萊站步行約 1 分鐘 · 捷運鹽埕埔站約 5 分鐘<br>Google 地圖：maps.app.goo.gl/Bwo4sAcTm2YFM8HJ9</p></div></section></body></html>
++    <div class="content"><div class="tag">台股下半年波段實戰分享會</div><h2><strong>看懂之後，</strong><br>跟著老師做一次。</h2><p class="intro">從產業地圖走到公司證據，<br>把自己的判斷寫進持倉看板。</p><div class="qa-list"><div class="qa"><div class="n">01</div><p>從 AI 需求看懂台灣各產業分工</p></div><div class="qa"><div class="n">02</div><p>漲缺轉財：觀察九月底至十二月</p></div><div class="qa"><div class="n">03</div><p>看籌碼，用三把尺推算股價</p></div><div class="qa"><div class="n">04</div><p>分桌老師帶領使用持倉看板選股</p></div></div><div class="schedule"><b>14:00–15:30｜奎叔講座 90 分鐘</b><br>市場遊戲、漲缺轉財、籌碼、三把尺估值<br><b>15:30–16:30｜理財好望角分桌 60 分鐘</b><br>老師帶領使用持倉看板選股</div><p class="intro">附贈 legendflow 持倉看板免費使用 1 個月。</p><div class="event-block"><div><b>2026/9/20（日）14:00–16:30</b><br>駁二２號共創基地 Ｄ教室<br>高雄市鹽埕區必信街 105 號<br><span>全程 150 分鐘 · NT$500</span></div><a href="https://docs.google.com/forms/d/e/1FAIpQLScFgAnpEEtazxjWVBpV85ykm35i9_ByEfmRcokYYgbqyLoeAQ/viewform?usp=dialog" class="signup-qr"><img src="assets/course-signup-qr.png" alt="線上報名 QR code"><span>掃碼報名</span></a></div><p class="directions">輕軌駁二蓬萊站步行約 1 分鐘 · 捷運鹽埕埔站約 5 分鐘<br>Google 地圖：maps.app.goo.gl/Bwo4sAcTm2YFM8HJ9</p></div></section></body></html>
+--- baseline/edm/台股下半年波段實戰分享會-EDM-1080x1920.html
++++ docs/self-media/lecture/新手投資講座/edm/台股下半年波段實戰分享會-EDM-1080x1920.html
+@@ -45,6 +45,7 @@
+     .fact+.fact{padding-left:22px;border-left:1px solid var(--line)}
+     .fact span{display:block;color:var(--wine);font-size:12px;font-weight:900;letter-spacing:.12em}
+     .fact b{display:block;margin-top:8px;font-size:22px;line-height:1.3}
++    .fact:nth-child(2) b{font-size:18px;white-space:nowrap}
+     .industry{position:relative;height:300px;padding:39px 58px;background:var(--night);color:var(--bone);display:grid;grid-template-columns:310px 1fr;gap:46px}
+     .industry .eyebrow{color:#a9c4fa}
+     .industry h2{margin-top:13px;font:900 43px/1.15 var(--serif);letter-spacing:-.045em}
+@@ -73,6 +74,7 @@
+     .speaker:first-of-type img{object-position:50% 35%}.speaker:last-of-type img{object-position:50% 28%}
+     .speaker small{display:block;color:var(--wine);font-size:11px;font-weight:900;letter-spacing:.08em}
+     .speaker h3{margin-top:7px;font:900 25px/1.22 var(--serif)}
++    .speaker .podcast-name{font-size:17px;white-space:nowrap}
+     .speaker p{margin-top:9px;color:var(--muted);font-size:13px;line-height:1.45}
+     .cta{position:relative;height:210px;padding:27px 58px;background:var(--cobalt);color:#fff;display:grid;grid-template-columns:1fr 178px;gap:34px;align-items:center}
+     .cta small{display:block;color:#dce8ff;font-size:13px;font-weight:900;letter-spacing:.13em}
+@@ -96,10 +98,10 @@
+       <div class="hero-copy">
+         <div class="eyebrow">H2 HOLDING REVIEW</div>
+         <h1>台股下半年<em>波段實戰<br>分享會</em></h1>
+-        <p class="hero-lede">帶一檔持股來，現場查產業位置、籌碼與接下來要看的數字。課程結束前完成自己的持股檢查表。</p>
++        <p class="hero-lede">市場遊戲開場，看懂 AI 需求與台灣分工，觀察九月底至十二月，練籌碼與三把尺估值。</p>
+       </div>
+       <aside class="risk-card">
+-        <div class="label"><span>2016–2025</span><span>199 SAMPLES</span></div>
++        <div class="label"><span>2016–2025</span><span>課後延伸</span></div>
+         <strong>−24.3<small>%</small></strong>
+         <p>每年上半年漲幅前 20 名，從六月底到下半年低點的中位回檔。</p>
+         <div class="risk-track"><i></i></div>
+@@ -116,15 +118,15 @@
+     <section class="industry">
+       <div>
+         <div class="eyebrow">OUR INDUSTRY MAP</div>
+-        <h2>產業地圖<br>從訂單開始查</h2>
+-        <p class="industry-intro">標出公司的供應鏈位置，再核對訂單、出貨、營收與毛利。</p>
++        <h2>AI 需求<br>走到台灣產業</h2>
++        <p class="industry-intro">看懂分工，追蹤未來三個月的產業變化，再檢查公司數字。</p>
+       </div>
+       <div class="map">
+-        <div class="map-flow"><b>終端買方</b><i>→</i><b>材料／晶片</b><i>→</i><b>板卡／整機</b><i>→</i><b>機櫃／電網</b></div>
++        <div class="map-flow"><b>AI 需求</b><i>→</i><b>產業分工</b><i>→</i><b>漲缺轉財</b><i>→</i><b>籌碼／估值</b></div>
+         <div class="map-note">
+-          <div><b>同一筆錢只算一次</b><span>上下游營收分開列。</span></div>
+-          <div><b>訂單要接得上營收</b><span>逐項核對公司數字。</span></div>
+-          <div><b>回看數字寫進表裡</b><span>指定日期重新檢查。</span></div>
++          <div><b>先看懂誰做什麼</b><span>各產業的產品與用途。</span></div>
++          <div><b>為何是這三個月</b><span>漲價、缺貨、轉機、財報。</span></div>
++          <div><b>用三把尺算價格</b><span>檢查假設與剩餘空間。</span></div>
+         </div>
+       </div>
+     </section>
+@@ -135,9 +137,9 @@
+         <p class="workshop-output">全程 150 分鐘｜奎叔講座 90 分鐘<br>下半場 60 分鐘：理財好望角分桌老師<br>帶領使用持倉看板選股</p>
+       </div>
+       <div class="checks">
+-        <article class="check"><span>01</span><h3>產業與獲利</h3><p>需求、營收、毛利與公司展望。</p></article>
++        <article class="check"><span>01</span><h3>漲缺轉財</h3><p>九月底至十二月，追公司變化。</p></article>
+         <article class="check"><span>02</span><h3>籌碼與位置</h3><p>法人、量價、融資與擁擠程度。</p></article>
+-        <article class="check"><span>03</span><h3>事件結果</h3><p>公開案例與事前條件逐條對照。</p></article>
++        <article class="check"><span>03</span><h3>三把尺估值</h3><p>從財務資料推算股價。</p></article>
+         <article class="check"><span>04</span><h3>失效與回看</h3><p>寫下失效條件與下一個日期。</p></article>
+       </div>
+     </section>
+@@ -153,7 +155,7 @@
+       </article>
+       <article class="speaker">
+         <img src="../assets/speaker-stage-v1.png" alt="奎叔肖像">
+-        <div><small>INDUSTRY &amp; EVIDENCE</small><h3>奎叔<br>《韭菜之聲》</h3><p>產業證據、失效條件與回看日。</p></div>
++        <div><small>INDUSTRY &amp; EVIDENCE</small><h3>奎叔<br><span class="podcast-name">《韭菜之聲》</span></h3><p>產業證據、失效條件與回看日。</p></div>
+       </article>
+     </section>
+ 
+@@ -163,7 +165,7 @@
+         <h2>高雄｜駁二２號共創基地 Ｄ教室<br>掃碼填寫報名表</h2>
+         <p class="cta-details"><a href="https://maps.app.goo.gl/Bwo4sAcTm2YFM8HJ9" style="color:inherit">必信街 105 號｜輕軌「駁二蓬萊站」步行約 1 分鐘｜Google 地圖 ↗</a></p>
+       </div>
+-      <div class="qr-box"><img data-qr alt="台股波段實戰分享會報名表 QR code"><span>填寫報名表</span></div>
++      <div class="qr-box"><img data-qr src="../assets/course-signup-qr.png" alt="台股波段實戰分享會報名表 QR code"><span>填寫報名表</span></div>
+     </section>
+ 
+     <footer class="legal">
+@@ -171,9 +173,6 @@
+       <span>歷史資料與課堂案例不保證未來結果，也不構成個人化投資建議。</span>
+     </footer>
+   </main>
+-  <script>
+-    const formUrl = 'https://docs.google.com/forms/d/e/1FAIpQLScFgAnpEEtazxjWVBpV85ykm35i9_ByEfmRcokYYgbqyLoeAQ/viewform?usp=dialog';
+-    document.querySelector('[data-qr]').src = 'https://api.qrserver.com/v1/create-qr-code/?size=300x300&margin=0&format=svg&data=' + encodeURIComponent(formUrl);
+-  </script>
++
+ </body>
+ </html>

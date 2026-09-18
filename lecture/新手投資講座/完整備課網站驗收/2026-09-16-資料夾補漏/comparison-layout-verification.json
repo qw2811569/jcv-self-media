@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "checks": [
+    "folded by default and opens/closes",
+    "five stock comparison rows and three replacement scenarios",
+    "desktop/375px, tables stay within their scroll containers",
+    "no JS errors"
+  ],
+  "scope": "local rendered page, not native viewer or human rehearsal"
+}

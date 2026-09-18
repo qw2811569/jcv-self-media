@@ -1,0 +1,15 @@
+{
+  "sha256": "9f57b9cf56b0a17ff006963242058494ff379785a71ce16fa94133bfcfda9aab",
+  "files": {
+    "course/index.html": "aadf0d1c65fe0031966c5b5cd5e831c2ef56625f8142da291ec63eb2492b3383",
+    "dashboard/index.html": "811a0d621aa427c5dae6434dd7f44865402757587fb3379f9929c08cff460822",
+    "host/index.html": "16323679b44e46de654287ea520ab8172b185edbc650039c6f65eaa71ef76915",
+    "index.html": "16d8d0a045ca718f4d590bef53a7cfa70f5b68cb158b22da1df877f290a26091",
+    "materials/after-class.html": "85dce30e3292de06788a3a1b1dbd0ae644bf4e1a4ef0fd636f6a6b7886ecd557",
+    "materials/classroom.html": "bbf9e70e0c84e7a8f29a9e5ea94850469ec805d1803bbfd8c235318cdea2ce30",
+    "materials/market-observer.html": "960790fcb01ba60d5f1e033b45938b7816d0b6f606b666c79fec202a0c9b31aa",
+    "materials/pen-market-game.html": "f4635c178535c51583de0877438e99eccf9bf9ffbb3a18244ba615e2608eb92d",
+    "signup/index.html": "27b04666b3a7750785d96c4399dab3614ed463239d1290c80f938881628029a3"
+  },
+  "phase": "local-prepared"
+}

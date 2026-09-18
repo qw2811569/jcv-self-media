@@ -1,0 +1,9 @@
+{
+  "status": "PASS",
+  "scope": "current root Markdown local file links; fragments not validated",
+  "checked_links": 51,
+  "broken": [],
+  "artifact_version": 13,
+  "source_sha256": "9309c22e5a5685afb6b0980dd3d570bfec4201213040b0c1696f6b3fdd99921e",
+  "readback_contains_source_once": true
+}

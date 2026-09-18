@@ -3,494 +3,426 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="9 月 20 日（日）13:30 於亞太投顧上課。給投資完全新手的 150 分鐘課，後半段分桌完成一筆三個月模擬持倉。">
+  <meta name="description" content="2026 上半年漲幅前 20 名，進入下半年兩個月後，20 檔都曾回檔至少 20%，低點中位為 40.0%。9 月 20 日高雄台股波段實戰課，帶一檔持股來做下半年壓力測試。">
   <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#f3f6f8">
-  <meta property="og:title" content="新手投資講座｜你買的到底是股票，還是公司？">
-  <meta property="og:description" content="9 月 20 日（日）13:30，亞太投顧。只買過 ETF、剛開戶，或還沒開證券戶都可以參加。">
-  <title>新手投資講座｜股票，還是公司？</title>
+  <meta name="theme-color" content="#f2f0e9">
+  <meta property="og:title" content="台股波段實戰課｜上半年賺到的，別在下半年還回去">
+  <meta property="og:description" content="2026 上半年 Top 20 全數一度回檔至少 20%；到 8 月底仍有 11 檔低於六月底至少 20%。全程 150 分鐘：奎叔講座 95 分鐘（含兩次休息），理財好望角分桌帶領使用持倉看板選股 55 分鐘。">
+  <title>台股波段實戰課｜重新檢查手上的股票</title>
   <script>
-    (()=>{
-      const key='invest-public-theme-v1';
-      let saved=null;
-      try{saved=localStorage.getItem(key)}catch{}
-      const theme=saved==='light'||saved==='dark'
-        ? saved
-        : (matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');
-      document.documentElement.dataset.theme=theme;
-      document.documentElement.style.colorScheme=theme;
-      document.querySelector('meta[name="theme-color"]')?.setAttribute('content',theme==='dark'?'#111823':'#f3f6f8');
-    })();
+    (()=>{const key='invest-public-theme-v2';let saved=null;try{saved=localStorage.getItem(key)}catch{}const theme=saved==='light'||saved==='dark'?saved:(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');document.documentElement.dataset.theme=theme;document.documentElement.style.colorScheme=theme;document.querySelector('meta[name="theme-color"]')?.setAttribute('content',theme==='dark'?'#111923':'#f2f0e9')})();
   </script>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%23111823'/%3E%3Cpath d='M14 32h36' stroke='%237ba8ff' stroke-width='8'/%3E%3C/svg%3E">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;600;700;900&amp;family=Noto+Serif+TC:wght@600;800;900&amp;display=swap" rel="stylesheet">
-  <style>
-    :root{
-      --paper:#f3f6f8;
-      --paper-2:#e5eaf0;
-      --paper-3:#fafcfd;
-      --ink:#17212b;
-      --muted:#566370;
-      --line:#7f8e9b;
-      --cobalt:#2355a5;
-      --wine:#74455c;
-      --dark:#111823;
-      --on-dark:#eef3f7;
-      --cobalt-surface:#2355a5;
-      --on-cobalt:#ffffff;
-      --focus:#74455c;
-      --measure:1180px;
-      --nav-h:64px;
-      --s1:8px;
-      --s2:14px;
-      --s3:22px;
-      --s4:34px;
-      --s5:54px;
-      --s6:84px;
-    }
-    :root[data-theme="dark"]{
-      --paper:#111823;
-      --paper-2:#182332;
-      --paper-3:#141f2b;
-      --ink:#eef3f7;
-      --muted:#b9c4ce;
-      --line:#5d6c7a;
-      --cobalt:#8db5ff;
-      --wine:#dc9bb9;
-      --dark:#0b111a;
-      --on-dark:#eef3f7;
-      --focus:#dc9bb9;
-    }
-    *{box-sizing:border-box}
-    html{scroll-behavior:smooth}
-    body{
-      margin:0;
-      background:var(--paper);
-      color:var(--ink);
-      font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
-      line-height:1.65;
-      text-rendering:optimizeLegibility;
-    }
-    body::before{
-      content:"";
-      position:fixed;
-      inset:0;
-      z-index:-1;
-      pointer-events:none;
-      opacity:.045;
-      background-image:repeating-linear-gradient(90deg,transparent 0,transparent 79px,currentColor 80px);
-    }
-    img{max-width:100%}
-    button{font:inherit}
-    button:focus-visible,a:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
-    [data-pretext]{overflow:visible}
-    .wrap{width:min(var(--measure),calc(100% - 40px));margin-inline:auto}
-    .serif,h1,h2,.statement,.price{font-family:"Noto Serif TC","Songti TC","PMingLiU",serif}
-
-    .site-header{
-      position:sticky;
-      top:0;
-      z-index:20;
-      height:var(--nav-h);
-      border-bottom:1px solid var(--line);
-      background:color-mix(in srgb,var(--paper) 94%,transparent);
-      backdrop-filter:blur(14px);
-    }
-    .site-header .wrap{height:100%;display:flex;align-items:center;justify-content:space-between;gap:16px}
-    .brand{display:flex;align-items:center;gap:11px;font-size:13px;font-weight:900;letter-spacing:.1em}
-    .brand-mark{width:13px;height:13px;background:var(--cobalt-surface);transform:rotate(45deg);flex:0 0 auto}
-    .theme-toggle{
-      min-height:44px;
-      padding:8px 13px;
-      border:1px solid var(--ink);
-      background:transparent;
-      color:var(--ink);
-      font-size:12px;
-      font-weight:800;
-      cursor:pointer;
-    }
-
-    main{overflow:hidden}
-    .hero{
-      min-height:calc(100svh - var(--nav-h));
-      display:grid;
-      grid-template-columns:minmax(0,1.12fr) minmax(330px,.7fr);
-      gap:clamp(44px,7vw,104px);
-      align-items:center;
-      padding:var(--s6) 0;
-    }
-    .eyebrow{
-      color:var(--wine);
-      font-size:12px;
-      font-weight:900;
-      letter-spacing:.17em;
-      text-transform:uppercase;
-    }
-    h1{
-      max-width:830px;
-      margin:17px 0 27px;
-      font-size:clamp(51px,6.1vw,88px);
-      font-weight:900;
-      line-height:.98;
-      letter-spacing:-.065em;
-    }
-    h1 em{color:var(--cobalt);font-style:normal}
-    .nowrap{white-space:nowrap}
-    .hero-lead{max-width:760px;margin:0;font-size:clamp(18px,1.9vw,24px);line-height:1.58}
-    .facts{display:flex;flex-wrap:wrap;margin-top:30px;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
-    .facts span{padding:10px 16px 10px 0;margin-right:16px;font-size:12px;font-weight:900;letter-spacing:.04em}
-    .hero-visual{margin:0;align-self:end}
-    .hero-visual img{
-      display:block;
-      width:100%;
-      height:auto;
-      aspect-ratio:4/5;
-      object-fit:cover;
-      object-position:50% 35%;
-      border:1px solid var(--ink);
-      filter:grayscale(1) contrast(1.06) brightness(.96);
-    }
-    :root[data-theme="dark"] .hero-visual img{filter:grayscale(1) contrast(1.05) brightness(.74)}
-    .hero-visual figcaption{display:flex;justify-content:space-between;gap:14px;padding-top:10px;color:var(--muted);font-size:12px}
-    .hero-visual figcaption b{color:var(--ink);letter-spacing:.08em}
-
-    .section{padding:var(--s6) 0;border-top:1px solid var(--line)}
-    .section-head{display:grid;grid-template-columns:78px minmax(0,1fr);gap:28px;margin-bottom:42px}
-    .section-num{font:900 38px/1 Georgia,serif;color:var(--cobalt)}
-    h2{max-width:900px;margin:0 0 14px;font-size:clamp(35px,5.3vw,67px);font-weight:900;line-height:1.08;letter-spacing:-.05em}
-    .lead{max-width:760px;margin:0;color:var(--muted);font-size:clamp(17px,1.65vw,21px)}
-
-    .outcome-spread{display:grid;grid-template-columns:minmax(300px,.84fr) minmax(0,1.16fr);gap:clamp(34px,6vw,76px);align-items:start}
-    .editorial-figure{margin:0}
-    .editorial-figure img{display:block;width:100%;height:auto;aspect-ratio:5/4;object-fit:cover;border:1px solid var(--line)}
-    .editorial-figure figcaption{display:grid;grid-template-columns:52px 1fr;gap:12px;padding-top:11px;color:var(--muted);font-size:12px}
-    .editorial-figure figcaption b{color:var(--ink);letter-spacing:.08em}
-    .outcomes{border-top:2px solid var(--ink)}
-    .outcome{
-      display:grid;
-      grid-template-columns:58px 1fr;
-      gap:16px;
-      padding:20px 4px;
-      border-bottom:1px solid var(--line);
-    }
-    .outcome strong{font:900 22px/1 Georgia,serif;color:var(--wine)}
-    .outcome h3{margin:0 0 5px;font-size:19px;line-height:1.35}
-    .outcome p{margin:0;color:var(--muted);font-size:15px}
-
-    .classroom-figure{margin:0 0 34px}
-    .classroom-figure img{display:block;width:100%;height:auto;aspect-ratio:2/1;object-fit:cover;object-position:center;border-block:1px solid var(--ink)}
-    .classroom-figure figcaption{display:flex;justify-content:space-between;gap:18px;padding-top:10px;color:var(--muted);font-size:12px}
-    .classroom-figure figcaption b{color:var(--ink);letter-spacing:.08em}
-    .steps{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--ink)}
-    .step{min-height:260px;padding:25px;display:flex;flex-direction:column}
-    .step+.step{border-left:1px solid var(--ink)}
-    .step:nth-child(2){background:var(--paper-2)}
-    .step .no{font:900 40px/1 Georgia,serif;color:var(--cobalt)}
-    .step h3{margin:44px 0 10px;font-size:22px;line-height:1.3}
-    .step p{margin:0;color:var(--muted)}
-    .step .result{margin-top:auto;padding-top:26px;font-size:13px;font-weight:900;color:var(--ink)}
-    .leader-line{
-      margin-top:28px;
-      padding:25px 0 0 96px;
-      border-top:1px solid var(--ink);
-      font:800 clamp(21px,2.4vw,31px)/1.52 "Noto Serif TC","Songti TC",serif;
-    }
-
-    .boundary{background:var(--dark);color:var(--on-dark);border-top:0}
-    .boundary .eyebrow{color:#a8c5ff}
-    .boundary h2{max-width:980px}
-    .boundary-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(40px,7vw,96px);align-items:center}
-    .statement{margin:0;font-size:clamp(34px,5.4vw,70px);font-weight:900;line-height:1.08;letter-spacing:-.04em}
-    .boundary-copy{margin:0;padding:22px 0;border-block:1px solid #5d6c7a;color:#d8e0e8;font-size:clamp(16px,1.7vw,20px)}
-
-    .tool-spread{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(320px,.95fr);gap:clamp(36px,6vw,78px);align-items:center}
-    .note-card{border:1px solid var(--ink);background:var(--paper-3);box-shadow:14px 14px 0 var(--paper-2)}
-    .note-top{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:14px 17px;border-bottom:1px solid var(--ink);font-size:12px;font-weight:900;letter-spacing:.08em}
-    .status{padding:3px 8px;background:var(--cobalt-surface);color:var(--on-cobalt)}
-    .note-body{padding:22px}
-    .note-field{display:grid;grid-template-columns:112px 1fr;gap:18px;padding:16px 0;border-bottom:1px solid var(--line)}
-    .note-field:last-child{border-bottom:0}
-    .note-field b{font-size:13px;color:var(--wine)}
-    .note-field span{font-weight:700}
-    .tool-copy .big-benefit{display:block;margin:18px 0 14px;font:900 clamp(40px,5.4vw,72px)/1 Georgia,serif;color:var(--cobalt)}
-    .tool-copy p{margin:0 0 16px;font-size:17px}
-    .tool-copy .fine{color:var(--muted);font-size:13px}
-
-    .closing-grid{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--ink)}
-    .speaker,.fee{padding:clamp(28px,5vw,56px)}
-    .speaker{background:var(--paper-2)}
-    .speaker h2,.fee h2{font-size:clamp(32px,4vw,52px);margin-top:18px}
-    .speaker-name{margin:30px 0 3px;font-size:25px;font-weight:900}
-    .speaker-role{margin:0;color:var(--muted)}
-    .fee{background:var(--cobalt-surface);color:var(--on-cobalt)}
-    .fee .eyebrow{color:#d8e5ff}
-    .price{display:block;margin:24px 0 18px;font-size:clamp(42px,6vw,78px);font-weight:900;line-height:1;letter-spacing:-.04em}
-    .fee p{max-width:440px;margin:0;color:#e6efff}
-
-    footer{padding:30px 0;background:var(--paper-3);border-top:1px solid var(--line);font-size:13px}
-    footer .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:30px}
-    footer p{margin:0}
-    footer .legal{color:var(--muted);text-align:right}
-
-    @media(max-width:900px){
-      .hero{grid-template-columns:minmax(0,1fr) minmax(240px,.48fr);gap:34px;min-height:auto;padding:64px 0}
-      h1{font-size:clamp(48px,8.5vw,76px)}
-      .outcome-spread,.tool-spread{grid-template-columns:1fr}
-      .editorial-figure{max-width:680px}
-      .editorial-figure img{aspect-ratio:3/2}
-      .tool-copy{max-width:680px}
-    }
-    @media(max-width:680px){
-      :root{--nav-h:60px;--s6:60px}
-      .wrap{width:min(100% - 28px,var(--measure))}
-      .brand{font-size:12px;letter-spacing:.06em}
-      .theme-toggle{padding-inline:10px}
-      .hero{grid-template-columns:1fr;padding:54px 0 60px}
-      .hero-copy{order:1}
-      .hero-visual{order:2;max-width:520px;justify-self:end;margin-top:12px}
-      .hero-visual img{aspect-ratio:4/3;object-position:50% 31%}
-      .facts span{padding-right:10px;margin-right:10px}
-      .section-head{grid-template-columns:44px 1fr;gap:12px;margin-bottom:30px}
-      .section-num{font-size:26px}
-      .editorial-figure img{aspect-ratio:4/3}
-      .classroom-figure img{aspect-ratio:4/3}
-      .classroom-figure figcaption{display:grid;grid-template-columns:52px 1fr}
-      .steps{grid-template-columns:1fr}
-      .step{min-height:auto}
-      .step+.step{border-left:0;border-top:1px solid var(--ink)}
-      .step h3{margin-top:30px}
-      .step .result{margin-top:18px}
-      .leader-line{padding-left:0}
-      .boundary-grid{grid-template-columns:1fr}
-      .tool-spread{gap:50px}
-      .note-card{box-shadow:8px 8px 0 var(--paper-2)}
-      .note-field{grid-template-columns:1fr;gap:5px}
-      .closing-grid{grid-template-columns:1fr}
-      .fee{border-top:1px solid var(--ink)}
-      footer .wrap{grid-template-columns:1fr}
-      footer .legal{text-align:left}
-    }
-    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-    @media print{
-      :root,:root[data-theme="light"],:root[data-theme="dark"]{
-        --paper:#fff;--paper-2:#eef0f2;--paper-3:#fff;--ink:#17212b;--muted:#566370;--line:#7f8e9b;
-        --cobalt:#2355a5;--wine:#74455c;--dark:#111823;--on-dark:#fff;--focus:#74455c;
-        color-scheme:light;
-      }
-      .site-header{display:none}
-      .hero{min-height:auto}
-      .hero-visual img{filter:grayscale(1) contrast(1.04)!important}
-      .section{break-inside:avoid}
-      body::before{display:none}
-    }
-  </style>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%23111923'/%3E%3Cpath d='M12 32h40' stroke='%237ba8ff' stroke-width='7'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/invest-class/assets/invest-class-v2.css">
 </head>
-<body>
+<body data-page="home">
+  <div class="scroll-progress" data-scroll-progress aria-hidden="true"></div>
+  <div class="page-wipe" aria-hidden="true"><span>01</span></div>
+
   <header class="site-header">
-    <div class="wrap">
-      <div class="brand"><span class="brand-mark" aria-hidden="true"></span>新手投資講座</div>
-      <button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false">切換成深色底</button>
+    <div class="header-inner">
+      <a class="brand" href="/invest-class/" aria-label="台股波段實戰課首頁"><span class="brand-mark" aria-hidden="true"></span>台股波段實戰課</a>
+      <button class="menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-controls="site-nav" aria-label="開啟網站選單">選單</button>
+      <nav class="site-nav" id="site-nav" data-site-nav aria-label="主要導覽">
+        <a href="/invest-class/" aria-current="page">首頁</a>
+        <a href="/invest-class/course/">課程內容</a>
+        <a href="/invest-class/dashboard/">持倉看板</a>
+        <a href="/invest-class/host/">講師</a>
+        <a class="nav-cta" href="/invest-class/signup/">報名資訊</a>
+      </nav>
+      <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false">深色底</button>
     </div>
   </header>
 
-  <main id="top">
-    <section class="hero wrap" aria-labelledby="page-title">
-      <div class="hero-copy">
-        <div class="eyebrow">NEW INVESTOR WORKSHOP</div>
-        <h1 id="page-title" data-pretext>你買的到底是<br><em>股票，還是<span class="nowrap">公司？</span></em></h1>
-        <p class="hero-lead" data-pretext>如果你只買過 ETF、剛開戶，或連證券戶都還沒開，都可以參加。前半段從股票、ETF 和公司的關係講起，也會談股價怎麼動、投資的錢要怎麼分；後半段跟同桌用同一個案例，試做一次模擬決定。</p>
-        <div class="facts" aria-label="活動資訊">
-          <span><time datetime="2026-09-20T13:30:00+08:00">9 月 20 日（日）13:30</time></span>
-          <span>亞太投顧</span>
-          <span>三多四路 110 號 13 樓之 1</span>
-          <span>150 分鐘</span>
-          <span>報名費 NT$ 500</span>
+  <main>
+    <section class="page-hero decision-hero" aria-labelledby="hero-title">
+      <span class="page-index" aria-hidden="true">01</span>
+      <div class="wrap decision-hero-grid">
+        <div class="decision-copy">
+          <div class="eyebrow hero-eyebrow">2026.09.20（SUN）14:00–16:30 · 駁二２號共創基地 Ｄ教室 · 150 分鐘 · NT$500 · 35 人四桌</div>
+          <h1 class="display-title" id="hero-title">台股下半年<br><em>波段實戰<br>分享會</em></h1>
+          <p class="lede">從 AI 需求看懂台灣產業分工，再用「漲價、缺貨、轉機、財報」觀察九月底至十二月的變化。帶一檔持股來，練習看籌碼、用三把尺推算估值，寫下接下來要驗的條件。</p>
+          <div class="hero-outcome">
+            <b>TAKEAWAY</b>
+            <span>現場完成一張持股檢查表，內容包括產業位置、籌碼、失效條件與回看日。</span>
+          </div>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="https://docs.google.com/forms/d/e/1FAIpQLScFgAnpEEtazxjWVBpV85ykm35i9_ByEfmRcokYYgbqyLoeAQ/viewform?usp=dialog" target="_blank" rel="noopener noreferrer">報名 9/20</a>
+            <a class="btn" href="#class-route">看那天怎麼上</a>
+          </div>
+          <p class="method-boundary">彥愷（理財好望角）與奎叔（《韭菜之聲》）共同帶；四桌共 35 位，填表後由 Lily 姊依順序確認。</p>
         </div>
-      </div>
-      <figure class="hero-visual">
-        <img src="assets/speaker-stage-v1.png" width="1086" height="1448" fetchpriority="high" alt="奎叔手持麥克風，在過往分享活動中面對現場聽眾說明內容">
-        <figcaption><b>PORTRAIT</b><span>奎叔過往分享現場</span></figcaption>
-      </figure>
-    </section>
 
-    <section class="section" id="outcomes" aria-labelledby="outcomes-title">
-      <div class="wrap">
-        <div class="section-head">
-          <div class="section-num">01</div>
-          <div>
-            <div class="eyebrow">WHAT YOU LEAVE WITH</div>
-            <h2 id="outcomes-title" data-pretext>從你買的是什麼，講到買之前要寫下什麼。</h2>
-          </div>
-        </div>
-        <div class="outcome-spread">
-          <figure class="editorial-figure">
-            <img src="assets/course-outcomes-three-funds-v1.webp" width="1536" height="1024" loading="eager" decoding="async" alt="三個霧面紙盤象徵生活用錢、預備金與投資資金三種不同用途">
-            <figcaption><b>FUNDS</b><span>生活、預備、投資，先分清楚用途，再談配置。</span></figcaption>
-          </figure>
-          <div class="outcomes">
-            <article class="outcome">
-              <strong>01</strong>
-              <div><h3>股票、ETF、公司差在哪</h3><p>把三者攤開來對照，看懂自己持有的是什麼。</p></div>
-            </article>
-            <article class="outcome">
-              <strong>02</strong>
-              <div><h3>股價為什麼會動</h3><p>用一個例子看事件、預期和買賣委託怎麼影響成交價。</p></div>
-            </article>
-            <article class="outcome">
-              <strong>03</strong>
-              <div><h3>哪一筆錢能拿來投資</h3><p>先留好生活費和預備金，再決定有多少錢能承受波動。</p></div>
-            </article>
-            <article class="outcome">
-              <strong>04</strong>
-              <div><h3>買之前要寫下哪三件事</h3><p>為什麼買、接下來要看什麼、什麼情況代表自己想錯了。</p></div>
-            </article>
-          </div>
-        </div>
+        <aside class="decision-console" data-decision-console role="region" aria-label="四道持股檢查關卡示意">
+          <div class="console-head"><span>HOLDING REVIEW</span><b>H2 REMAINING</b></div>
+          <svg class="swing-chart" viewBox="0 0 640 250" role="img" aria-label="股票上半年上漲後進入重新判斷區間的示意走勢">
+            <defs>
+              <linearGradient id="chartArea" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="currentColor" stop-opacity=".28"/>
+                <stop offset="1" stop-color="currentColor" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+            <path class="chart-grid" d="M22 44H618M22 104H618M22 164H618M22 224H618"/>
+            <path class="chart-area" d="M22 204 C86 190 112 152 164 160 S245 92 302 106 S390 47 447 74 S522 132 618 184 L618 224 L22 224Z"/>
+            <path class="chart-line" d="M22 204 C86 190 112 152 164 160 S245 92 302 106 S390 47 447 74 S522 132 618 184"/>
+            <line class="chart-turn" x1="447" y1="24" x2="447" y2="224"/>
+            <text x="28" y="32">H1 · 上漲理由</text>
+            <text x="462" y="32">H2 · 重新驗收</text>
+          </svg>
+          <ol class="gate-list">
+            <li data-gate><span>01</span><div><b>產業與獲利</b><small>講座與分桌練習</small></div><i aria-hidden="true"></i></li>
+            <li data-gate><span>02</span><div><b>籌碼與位置</b><small>講座與分桌練習</small></div><i aria-hidden="true"></i></li>
+            <li data-gate><span>03</span><div><b>三把尺估值</b><small>從獲利、淨值、營收推算價格</small></div><i aria-hidden="true"></i></li>
+            <li data-gate><span>04</span><div><b>失效條件與回看日</b><small>講座與分桌練習</small></div><i aria-hidden="true"></i></li>
+          </ol>
+          <div class="console-result"><span>原判斷</span><i aria-hidden="true">→</i><strong>重新判斷</strong></div>
+        </aside>
       </div>
     </section>
 
-    <section class="section" id="classroom" aria-labelledby="classroom-title">
-      <div class="wrap">
-        <div class="section-head">
-          <div class="section-num">02</div>
-          <div>
-            <div class="eyebrow">HOW THE ROOM WORKS</div>
-            <h2 id="classroom-title" data-pretext>後半堂，你和同桌試做一次。</h2>
-            <p class="lead" data-pretext>案例已經準備好，每桌拿到同一份資料。桌長負責追問理由，大家一起把原本漏看的地方找出來。</p>
+    <section class="pdf-industry-map" aria-label="產業地圖特色">
+      <div class="pdf-map-main">
+        <div class="pdf-map-copy">
+          <div class="eyebrow">OUR INDUSTRY MAP</div>
+          <h2>AI 需求<br>走到台灣產業。</h2>
+          <p>先看懂產業分工，再分開查當期變化、籌碼與估值。</p>
+        </div>
+        <div class="pdf-map-system">
+          <div class="pdf-map-flow"><b>AI 需求</b><i>→</i><b>產業分工</b><i>→</i><b>漲缺轉財</b><i>→</i><b>籌碼／估值</b></div>
+          <div class="pdf-map-cards">
+            <article><span>01</span><div><h3>先看懂誰做什麼</h3><p>把最終用途接到台灣供應鏈，分清公司賣的是什麼。</p></div></article>
+            <article><span>02</span><div><h3>為什麼是這三個月</h3><p>觀察九月底至十二月的漲價、缺貨、轉機與財報。</p></div></article>
+            <article><span>03</span><div><h3>算完價格再做判斷</h3><p>練習籌碼判讀及三把尺估值，留下觀察條件。</p></div></article>
           </div>
         </div>
-        <figure class="classroom-figure">
-          <img src="assets/course-classroom-four-tables-v1.webp" width="1536" height="1024" loading="eager" decoding="async" alt="四張桌子的紙雕概念配置，色點表示講師、桌長與提問動線，不代表實際人數">
-          <figcaption><b>4 TABLES</b><span>四桌概念圖，色點表達角色與提問動線。</span></figcaption>
+      </div>
+      <div class="pdf-map-next"><b>課後延伸 · 2016–2025</b><span>每年上半年漲幅前 20 名，進入下半年後的回檔有多深？</span></div>
+    </section>
+
+    <section class="section evidence-section" aria-labelledby="evidence-title">
+      <div class="wrap">
+        <header class="section-head" data-reveal>
+          <div class="section-no">02</div>
+          <div>
+            <div class="eyebrow">2016–2025 · H1 WINNERS / H2 STRESS TEST</div>
+            <h2 class="section-title" id="evidence-title">上半年最強的 20 檔，<br>下半年更容易大幅回檔。</h2>
+            <p class="section-lede">我們把每年 1–6 月漲幅前 20 名排出來，再用同一把尺比較報酬排名中段的 20 檔。十年裡有平靜年，也有急轉年；兩組走進下半年後，風險差距很清楚。</p>
+          </div>
+        </header>
+
+        <div class="drawdown-stage" data-reveal>
+          <div class="drawdown-lead">
+            <span>從 6 月底到下半年低點</span>
+            <strong>−24.3<em>%</em></strong>
+            <p>199 個完整的「股票 × 年度」樣本，一度回檔的中位數。6 月底若單一持股市值是 100 萬元，帳面一度少 24.3 萬元。這裡計算下半年低點，不含年底收盤結果。</p>
+          </div>
+          <dl class="cohort-odds" aria-label="上半年漲幅前二十名在下半年一度回檔的比例">
+            <div style="--share:54.77%"><dt>跌破 6 月底價格 20%</dt><dd><i aria-hidden="true"></i><b>54.8%</b><small>109 / 199</small></dd></div>
+            <div style="--share:38.69%"><dt>跌破 6 月底價格 30%</dt><dd><i aria-hidden="true"></i><b>38.7%</b><small>77 / 199</small></dd></div>
+          </dl>
+        </div>
+
+        <div class="control-comparison" data-reveal>
+          <div class="control-copy">
+            <span>SAME-METHOD CONTROL · 2016–2025</span>
+            <h3>同一把尺，中段股中位一度回檔 7.9%。</h3>
+            <p>上半年 Top 20 是 24.3%，差了 16.4 個百分點；逐年相比，十年全部比中段組深。控制組未配對市值、產業與波動度，這組比較只能說明風險差距，無法證明單一因果。</p>
+          </div>
+          <dl class="control-metrics">
+            <div><dt>下半年一度跌逾 20%</dt><dd><strong>54.8%</strong><i>vs</i><b>12.5%</b><small>Top 20 是中段組的 4.4 倍</small></dd></div>
+            <div><dt>到下半年年底的中位報酬</dt><dd><strong>−11.0%</strong><i>vs</i><b>+2.2%</b><small>Top 20 ／中段 20 檔；十年有 7 年落後，2019、2022、2025 沒有</small></dd></div>
+          </dl>
+        </div>
+
+        <p class="sensitivity-note" data-reveal>逐年相比，十年每一年 Top 20 的一度回檔中位都比中段組深；把範圍放寬到前 50 名，中位仍有 <strong>19.1%</strong>。</p>
+
+        <figure class="year-risk-axis" data-reveal aria-labelledby="year-risk-caption">
+          <figcaption id="year-risk-caption"><b>各年回檔深度差很多。</b><span>每格都是當年 H1 Top 20，從 6 月底走到 H2 低點的中位數。</span></figcaption>
+          <ol data-year-axis aria-label="2016 到 2025 年，上半年漲幅前二十名在下半年一度回檔的年度中位數">
+            <li data-year-axis-item data-year="2016" data-drawdown="-16.44" style="--risk:28.8%"><span>2016</span><i data-year-bar aria-hidden="true"></i><strong>−16.4%</strong></li>
+            <li data-year-axis-item data-year="2017" data-drawdown="-20.77" style="--risk:36.4%"><span>2017</span><i data-year-bar aria-hidden="true"></i><strong>−20.8%</strong></li>
+            <li data-year-axis-item data-year="2018" data-drawdown="-57.00" style="--risk:100%"><span>2018</span><i data-year-bar aria-hidden="true"></i><strong>−57.0%</strong></li>
+            <li data-year-axis-item data-year="2019" data-drawdown="-5.88" style="--risk:10.3%"><span>2019</span><i data-year-bar aria-hidden="true"></i><strong>−5.9%</strong></li>
+            <li data-year-axis-item data-year="2020" data-drawdown="-26.78" style="--risk:47.0%"><span>2020</span><i data-year-bar aria-hidden="true"></i><strong>−26.8%</strong></li>
+            <li data-year-axis-item data-year="2021" data-drawdown="-43.38" style="--risk:76.1%"><span>2021</span><i data-year-bar aria-hidden="true"></i><strong>−43.4%</strong></li>
+            <li data-year-axis-item data-year="2022" data-drawdown="-17.12" style="--risk:30.0%"><span>2022</span><i data-year-bar aria-hidden="true"></i><strong>−17.1%</strong></li>
+            <li data-year-axis-item data-year="2023" data-drawdown="-22.56" style="--risk:39.6%"><span>2023</span><i data-year-bar aria-hidden="true"></i><strong>−22.6%</strong></li>
+            <li data-year-axis-item data-year="2024" data-drawdown="-24.75" style="--risk:43.4%"><span>2024</span><i data-year-bar aria-hidden="true"></i><strong>−24.8%</strong></li>
+            <li data-year-axis-item data-year="2025" data-drawdown="-16.27" style="--risk:28.5%"><span>2025</span><i data-year-bar aria-hidden="true"></i><strong>−16.3%</strong></li>
+          </ol>
         </figure>
-        <div class="steps">
-          <article class="step">
-            <span class="no">01</span>
-            <h3>看案例</h3>
-            <p>先看公司當時發生了什麼，也分清哪些資料已經確定。</p>
+
+        <div class="case-cluster-grid" aria-label="近年熱門產業在下半年回檔的三組案例">
+          <article class="case-cluster" id="case-2018" data-reveal>
+            <header><span>2018 · PASSIVE COMPONENTS</span><b>被動元件</b></header>
+            <div class="case-arc"><div><small>國巨上半年</small><strong>+217.8%</strong></div><i aria-hidden="true">→</i><div><small>6 月底至 H2 低點</small><strong>−67.9%</strong></div></div>
+            <p>需求與報價開始轉弱，最擁擠的籌碼一起鬆開。華新科同期一度回檔 71.1%，禾伸堂 61.7%。</p>
+            <a href="https://www.cna.com.tw/news/afe/201810300124.aspx" target="_blank" rel="noopener noreferrer">看 2018-10-30 客戶需求轉弱 ↗</a>
           </article>
-          <article class="step">
-            <span class="no">02</span>
-            <h3>說理由</h3>
-            <p>輪流說明為什麼這樣選，再聽同桌從另一個角度追問。</p>
+
+          <article class="case-cluster" data-reveal data-delay="1">
+            <header><span>2021 · CONTAINER SHIPPING</span><b>貨櫃航運</b></header>
+            <div class="case-arc"><div><small>陽明上半年</small><strong>+467.7%</strong></div><i aria-hidden="true">→</i><div><small>6 月底至 H2 低點</small><strong>−53.4%</strong></div></div>
+            <p>運價還在高檔，跌勢中的融資沒有同步退場，籌碼結構已經先變。長榮同期一度回檔 53.8%，萬海 47.7%。</p>
+            <a href="https://www.cna.com.tw/news/afe/202107280240.aspx" target="_blank" rel="noopener noreferrer">看 2021-07-28 融資與當沖變化 ↗</a>
           </article>
-          <article class="step">
-            <span class="no">03</span>
-            <h3>做決定</h3>
-            <p>每桌完成一筆三個月模擬持倉。資料還不夠，就把「先不買」寫進紀錄。</p>
+
+          <article class="case-cluster" data-reveal data-delay="2">
+            <header><span>2024 · HEAVY ELECTRICAL</span><b>重電</b></header>
+            <div class="case-arc"><div><small>華城上半年</small><strong>+176.3%</strong></div><i aria-hidden="true">→</i><div><small>6 月底至 H2 低點</small><strong>−39.3%</strong></div></div>
+            <p>華城 12 月仍說新增訂單逾百億元、訂單看到 2028 年；從 6 月底到下半年低點，股價卻一度回檔 39.3%，士電也回檔 35.8%。這兩檔在訂單強勁時，股價仍可能大幅回檔。</p>
+            <a href="https://www.cna.com.tw/news/afe/202412160212.aspx" target="_blank" rel="noopener noreferrer">看 2024-12-16 訂單仍強 ↗</a>
           </article>
         </div>
-        <blockquote class="leader-line">「先說說你為什麼這樣選，我們再一起看。」</blockquote>
+
+        <details class="methodology" data-reveal>
+          <summary>這組數字怎麼算</summary>
+          <p>資料期間為 2016–2025 年。每年以台股上市普通股從 1 月第一個交易日到 6 月最後交易日的還原報酬排名，取前 20 名，再比較 6 月底還原收盤與 7–12 月最低還原收盤。控制組是同年 H1 報酬排名正中間附近的 20 檔，套用完全相同算法。還原價格來自 FinMind TaiwanStockPriceAdj；Top 20 的 199 個完整樣本中，2022 年有一檔因下半年價格路徑不完整而排除，控制組為 200 個完整樣本。同一家公司可在不同年度入樣；案例卡是母體中的具名範例，整體結論以全部樣本為準。控制組未配對波動度、市值與產業，因此差距不能全部歸因於產業輪動。歷史資料只描述這批樣本，無法預測單一股票或下一個下半年。</p>
+          <p>敏感度檢查：前 10 名、前 20 名、前 30 名、前 50 名的中位一度回檔分別為 25.6%、24.3%、20.3%、19.1%。2019 年年度中位為 5.9%，2018 年為 57.0%，各年路徑差異很大。年末結果方面，Top 20 有 7 / 10 年落後中段組；2019 年 Top 20 年末中位仍為 +18.40%。查詢日為 2026-08-31（Mon）。</p>
+        </details>
       </div>
     </section>
 
-    <section class="section boundary" id="boundary" aria-labelledby="boundary-title">
-      <div class="wrap boundary-grid">
-        <div>
-          <div class="eyebrow">A SAFER FIRST STEP</div>
-          <h2 id="boundary-title" class="statement" data-pretext>整堂課，都在<span class="nowrap">模擬環境</span>裡進行。</h2>
-        </div>
-        <p class="boundary-copy">課堂使用統一的教學案例，所有買賣都停在模擬畫面。你的帳戶和真實持股留在自己手上。</p>
-      </div>
-    </section>
-
-    <section class="section" id="practice" aria-labelledby="practice-title">
+    <section class="section live-section" aria-labelledby="live-title">
       <div class="wrap">
-        <div class="section-head">
-          <div class="section-num">03</div>
+        <header class="section-head live-head">
+          <div class="section-no">02 · 2026</div>
           <div>
-            <div class="eyebrow">AFTER THE CLASS</div>
-            <h2 id="practice-title" data-pretext>課後，把這次的<span class="nowrap">模擬紀錄</span><span class="nowrap">存下來。</span></h2>
+            <div class="eyebrow">2026 H2TD · FOUR WAYS RISK SHOWS UP</div>
+            <h2 class="section-title" id="live-title">今年才走了下半年兩個月，<br>上半年 Top 20 全都一度回檔至少 <span data-threshold-key="live_title_drawdown20_threshold" data-fact-unit="threshold" data-fact-value="20" data-fact-receipt="research/2026-08-31-2026-H1-H2TD-資料收據.md#L53#C1">20%</span>。</h2>
+            <p class="section-lede">四張卡分別整理完整 20 檔、榜首、舊案例重疊，以及 8 月底已收復的 4 檔。每張卡只處理一個口徑。</p>
           </div>
-        </div>
-        <div class="tool-spread">
-          <div class="note-card" role="img" aria-label="模擬研究筆記，分成考慮理由、接下來要看到什麼與什麼情況代表看錯三欄">
-            <div class="note-top"><span>模擬研究筆記</span><span class="status">待回看</span></div>
-            <div class="note-body">
-              <div class="note-field"><b>考慮理由</b><span>我為什麼會想做這個決定？</span></div>
-              <div class="note-field"><b>接著要看</b><span>未來三個月，哪些證據應該出現？</span></div>
-              <div class="note-field"><b>失效條件</b><span>發生什麼事，就代表原本的想法不成立？</span></div>
+        </header>
+
+        <div class="live-browser" data-live-browser>
+          <div class="live-toolbar">
+            <div class="live-tabs" data-live-tablist role="tablist" aria-label="2026 上半年強勢股進入下半年的四種路徑">
+              <button type="button" role="tab" id="live-tab-cohort" aria-controls="live-panel-cohort" aria-selected="true" tabindex="0" data-live-tab data-live-case="cohort"><span>01</span>完整 20 檔</button>
+              <button type="button" role="tab" id="live-tab-rank1" aria-controls="live-panel-rank1" aria-selected="false" tabindex="-1" data-live-tab data-live-case="rank1"><span>02</span>榜首路徑</button>
+              <button type="button" role="tab" id="live-tab-overlap" aria-controls="live-panel-overlap" aria-selected="false" tabindex="-1" data-live-tab data-live-case="overlap"><span>03</span>舊案例命中</button>
+              <button type="button" role="tab" id="live-tab-recovered" aria-controls="live-panel-recovered" aria-selected="false" tabindex="-1" data-live-tab data-live-case="recovered"><span>04</span>收復四檔</button>
+            </div>
+            <div class="live-progress" aria-hidden="true"><span data-case-count>01 / 04</span><i></i></div>
+          </div>
+
+          <div class="live-stage" data-live-stage>
+            <div class="live-panel" id="live-panel-cohort" role="tabpanel" aria-labelledby="live-tab-cohort" tabindex="0" data-live-panel data-live-case="cohort" data-case-scope="aggregate" data-receipt-scope="2026">
+              <div class="live-panel-grid">
+                <div class="live-copy">
+                  <div class="live-kicker"><span>01 · COMPLETE COHORT</span><button class="mark-replay" type="button" data-case-replay aria-label="重播完整 20 檔分佈動畫">↻</button></div>
+                  <h3>完整 20 檔，<br>都曾回檔至少 20%。</h3>
+                  <strong class="live-primary-number" data-fact-key="top20_low_median" data-fact-value="-40.03" data-fact-unit="%" data-fact-receipt="research/2026-08-31-2026-H1-H2TD-資料收據.md#L51#C2"><small>中位</small>−40.0%</strong>
+                  <p class="live-thesis"><span data-fact-key="top20_drawdown20_count" data-fact-value="20" data-fact-unit="ratio" data-fact-receipt="research/2026-08-31-2026-H1-H2TD-資料收據.md#L53#C2">20 / 20</span> 都曾回檔至少 <span data-threshold-key="cohort_low_drawdown20_threshold" data-fact-unit="threshold" data-fact-value="20" data-fact-receipt="research/2026-08-31-2026-H1-H2TD-資料收據.md#L53#C1">20%</span>。更深的 <span data-threshold-key="cohort_drawdown30_threshold" data-fact-unit="threshold" data-fact-value="30" data-fact-receipt="research/2026-08-31-2026-H1-H2TD-資料收據.md#L54#C1">30%</span> 門檻，也有 <span data-fact-key="top20_drawdown30_count" data-fact-value="17" data-fact-unit="ratio" data-fact-receipt="research/2026-08-31-2026-H1-H2TD-資料收據.md#L54#C2">17 / 20</span> 撞過；到了 8 月底，仍有 <span data-fact-key="top20_asof_below20_count" data-fact-value="11" data-fact-unit="ratio" data-fact-receipt="research/2026-08-31-2026-H1-H2TD-資料收據.md#L58#C2">11 / 20</span> 低於六月底至少 <span data-threshold-key="cohort_asof_drawdown20_threshold" data-fact-unit="threshold" data-fact-value="20" data-fact-receipt="research/2026-08-31-2026-H1-H2TD-資料收據.md#L58#C1">20%</span>。</p>
+                  <p class="live-secondary-fact">截至 8 月底中位 <span data-fact-key="top20_asof_median" data-fact-value="-22.54" data-fact-unit="%" data-fact-receipt="research/2026-08-31-2026-H1-H2TD-資料收據.md#L56#C2">−22.5%</span>；低點跌幅和 8 月底報酬採不同時間點。</p>
+                </div>
+                <div class="live-visual">
+                  <div class="cohort-strip" data-case-mark data-cohort-strip aria-hidden="true">
+                    <i data-cohort-point data-rank="1" data-drawdown="-40.34" style="--drop:62.4%"></i><i data-cohort-point data-rank="2" data-drawdown="-49.23" style="--drop:76.1%"></i><i data-cohort-point data-rank="3" data-drawdown="-35.24" style="--drop:54.5%"></i><i data-cohort-point data-rank="4" data-drawdown="-47.75" style="--drop:73.8%"></i><i data-cohort-point data-rank="5" data-drawdown="-29.37" style="--drop:45.4%"></i><i data-cohort-point data-rank="6" data-drawdown="-30.35" style="--drop:46.9%"></i><i data-cohort-point data-rank="7" data-drawdown="-35.57" style="--drop:55.0%"></i><i data-cohort-point data-rank="8" data-drawdown="-59.96" style="--drop:92.7%"></i><i data-cohort-point data-rank="9" data-drawdown="-64.68" style="--drop:100%"></i><i data-cohort-point data-rank="10" data-drawdown="-40.32" style="--drop:62.3%"></i><i data-cohort-point data-rank="11" data-drawdown="-37.65" style="--drop:58.2%"></i><i data-cohort-point data-rank="12" data-drawdown="-31.31" style="--drop:48.4%"></i><i data-cohort-point data-rank="13" data-drawdown="-38.99" style="--drop:60.3%"></i><i data-cohort-point data-rank="14" data-drawdown="-39.74" style="--drop:61.4%"></i><i data-cohort-point data-rank="15" data-drawdown="-44.44" style="--drop:68.7%"></i><i data-cohort-point data-rank="16" data-drawdown="-55.24" style="--drop:85.4%"></i><i data-cohort-point data-rank="17" data-drawdown="-27.04" style="--drop:41.8%"></i><i data-cohort-point data-rank="18" data-drawdown="-24.22" style="--drop:37.4%"></i><i data-cohort-point data-rank="19" data-drawdown="-55.20" style="--drop:85.3%"></i><i data-cohort-point data-rank="20" data-drawdown="-47.25" style="--drop:73.0%"></i>
+                  </div>
+                  <div class="mark-axis" aria-hidden="true"><span>H1 排名 01</span><b>點位高度＝回檔深度</b><span>H1 排名 20</span></div>
+                  <details class="live-roster">
+                    <summary>名單、選法與來源</summary>
+                    <p class="selection-rule" data-selection-rule>選法：排名只使用 1 月初到 6 月底的還原報酬，7–8 月結果未參與選樣。</p>
+                    <ol data-cohort-roster><li data-roster-item data-rank="1" data-name="聯友金屬-創">01 · 聯友金屬-創</li><li data-roster-item data-rank="2" data-name="禾伸堂">02 · 禾伸堂</li><li data-roster-item data-rank="3" data-name="景碩">03 · 景碩</li><li data-roster-item data-rank="4" data-name="睿生光電">04 · 睿生光電</li><li data-roster-item data-rank="5" data-name="南電">05 · 南電</li><li data-roster-item data-rank="6" data-name="宏旭-KY">06 · 宏旭-KY</li><li data-roster-item data-rank="7" data-name="欣興">07 · 欣興</li><li data-roster-item data-rank="8" data-name="國巨*">08 · 國巨*</li><li data-roster-item data-rank="9" data-name="華新科">09 · 華新科</li><li data-roster-item data-rank="10" data-name="臻鼎-KY">10 · 臻鼎-KY</li><li data-roster-item data-rank="11" data-name="鼎元">11 · 鼎元</li><li data-roster-item data-rank="12" data-name="嘉基">12 · 嘉基</li><li data-roster-item data-rank="13" data-name="天二科技">13 · 天二科技</li><li data-roster-item data-rank="14" data-name="群創">14 · 群創</li><li data-roster-item data-rank="15" data-name="聯策">15 · 聯策</li><li data-roster-item data-rank="16" data-name="立隆電">16 · 立隆電</li><li data-roster-item data-rank="17" data-name="台勝科">17 · 台勝科</li><li data-roster-item data-rank="18" data-name="柏承">18 · 柏承</li><li data-roster-item data-rank="19" data-name="大毅">19 · 大毅</li><li data-roster-item data-rank="20" data-name="大量">20 · 大量</li></ol>
+                    <a class="data-source" href="https://finmindtrade.com/analysis/#/data/api" target="_blank" rel="noopener noreferrer">FinMind 還原價格資料 ↗</a>
+                  </details>
+                </div>
+              </div>
+            </div>
+
+            <div class="live-panel" id="live-panel-rank1" role="tabpanel" aria-labelledby="live-tab-rank1" tabindex="0" data-live-panel data-live-case="rank1" data-case-scope="mechanical" data-receipt-scope="2026">
+              <div class="live-panel-grid">
+                <div class="live-copy">
+                  <div class="live-kicker"><span>02 · RANK #1 PATH</span><button class="mark-replay" type="button" data-case-replay aria-label="重播榜首路徑動畫">↻</button></div>
+                  <h3>上半年漲幅榜首的<br>7–8 月走勢。</h3>
+                  <strong class="live-primary-number" data-fact-key="leader_low_from_jun30" data-fact-value="-40.34" data-fact-unit="%" data-fact-receipt="research/2026-08-31-2026-H1-H2TD-資料收據.md#L69#C6"><small>榜首</small>−40.3%</strong>
+                  <p class="live-thesis">從 <span data-fact-key="eligible_universe" data-fact-value="1043" data-fact-unit="count" data-fact-receipt="research/2026-08-31-2026-H1-H2TD-資料收據.md#L26#C0" data-fact-anchor="在 H1 兩端均有正還原收盤者共">1,043</span> 檔可計算母體固定取 H1 第 1 名；聯友金屬-創為創新板，單一公司不外推整體市場。</p>
+                </div>
+                <div class="live-visual">
+                  <div class="rank-path" data-case-mark role="img" aria-label="聯友金屬從上半年報酬、下半年低點到八月底的三段路徑">
+                    <div><span>H1 報酬</span><strong data-fact-key="leader_h1_return" data-fact-value="+1417.01" data-fact-unit="%" data-fact-receipt="research/2026-08-31-2026-H1-H2TD-資料收據.md#L69#C4">+1,417.0%</strong></div>
+                    <i aria-hidden="true"></i>
+                    <div><span>H2TD 低點</span><b>已回檔</b></div>
+                    <i aria-hidden="true"></i>
+                    <div><span>8 月底</span><strong data-fact-key="leader_asof_return" data-fact-value="-18.00" data-fact-unit="%" data-fact-receipt="research/2026-08-31-2026-H1-H2TD-資料收據.md#L69#C7">−18.0%</strong></div>
+                  </div>
+                  <details class="case-context">
+                    <summary>這張卡怎麼選 · 口徑與來源</summary>
+                    <p class="selection-rule" data-selection-rule>選法：上半年排名先固定，7–8 月結果未參與挑選。</p>
+                    <p class="mark-note">創新板個股的成交與波動特性可能不同；排名與路徑仍按同一份上市股資料計算。</p>
+                    <a class="data-source" href="https://finmindtrade.com/analysis/#/data/api" target="_blank" rel="noopener noreferrer">看資料來源與 API 定義 ↗</a>
+                  </details>
+                </div>
+              </div>
+            </div>
+
+            <div class="live-panel" id="live-panel-overlap" role="tabpanel" aria-labelledby="live-tab-overlap" tabindex="0" data-live-panel data-live-case="overlap" data-case-scope="intersection" data-receipt-scope="both">
+              <div class="live-panel-grid">
+                <div class="live-copy">
+                  <div class="live-kicker"><span>03 · PRIOR CASES × 2026</span><button class="mark-replay" type="button" data-case-replay aria-label="重播舊案例與 2026 對照動畫">↻</button></div>
+                  <h3><span data-derived-key="prior-case-overlap">3 / 8 舊案例再入榜。</span></h3>
+                  <p class="live-thesis">命中的 3 檔都來自 2018 被動元件案例。這只能確認名單重疊，無法判定產業循環。</p>
+                </div>
+                <div class="live-visual">
+                  <div class="overlap-mark" data-case-mark>
+                    <div><span>華新科 <small>2492</small></span><small>2018</small><strong data-fact-key="repeat_2492_2018_low" data-fact-value="-71.10" data-fact-unit="%" data-fact-receipt="research/2026-08-31-H1-H2-回檔資料收據.md#L102#C4">−71.1%</strong><i aria-hidden="true"></i><small>2026</small><strong data-fact-key="repeat_2492_2026_low" data-fact-value="-64.68" data-fact-unit="%" data-fact-receipt="research/2026-08-31-2026-H1-H2TD-資料收據.md#L77#C6">−64.7%</strong></div>
+                    <div><span>國巨 <small>2327</small></span><small>2018</small><strong data-fact-key="repeat_2327_2018_low" data-fact-value="-67.86" data-fact-unit="%" data-fact-receipt="research/2026-08-31-H1-H2-回檔資料收據.md#L103#C4">−67.9%</strong><i aria-hidden="true"></i><small>2026</small><strong data-fact-key="repeat_2327_2026_low" data-fact-value="-59.96" data-fact-unit="%" data-fact-receipt="research/2026-08-31-2026-H1-H2TD-資料收據.md#L76#C6">−60.0%</strong></div>
+                    <div><span>禾伸堂 <small>3026</small></span><small>2018</small><strong data-fact-key="repeat_3026_2018_low" data-fact-value="-61.70" data-fact-unit="%" data-fact-receipt="research/2026-08-31-H1-H2-回檔資料收據.md#L104#C4">−61.7%</strong><i aria-hidden="true"></i><small>2026</small><strong data-fact-key="repeat_3026_2026_low" data-fact-value="-49.23" data-fact-unit="%" data-fact-receipt="research/2026-08-31-2026-H1-H2TD-資料收據.md#L70#C6">−49.2%</strong></div>
+                  </div>
+                  <details class="case-context">
+                    <summary>這張卡怎麼選 · 口徑與來源</summary>
+                    <p class="selection-rule" data-selection-rule>選法：把先前公開的 8 檔案例卡逐一對上 2026 H1 Top 20；命中 3 / 8，沒命中 5 / 8。</p>
+                    <p class="mark-note">同一把尺：每個數字都是該年 6 月底到下半年觀察低點。</p>
+                    <a class="text-link" href="#case-2018">回看上方 2018 案例 ↑</a>
+                    <a class="data-source" href="https://finmindtrade.com/analysis/#/data/api" target="_blank" rel="noopener noreferrer">FinMind 還原價格資料 ↗</a>
+                  </details>
+                </div>
+              </div>
+            </div>
+
+            <div class="live-panel" id="live-panel-recovered" role="tabpanel" aria-labelledby="live-tab-recovered" tabindex="0" data-live-panel data-live-case="recovered" data-case-scope="counterexample" data-receipt-scope="2026">
+              <div class="live-panel-grid">
+                <div class="live-copy">
+                  <div class="live-kicker"><span>04 · ALL RECOVERED NAMES</span></div>
+                  <h3><span data-derived-key="recovered-count">截至 2026-08-31(Mon)，4 / 20 已收復六月底。</span></h3>
+                  <p class="live-thesis">截至 8 月底，有 4 檔已漲回六月底之上。這頁分開列出下半年低點與 8 月底收盤，兩個數字各自回答不同問題。</p>
+                </div>
+                <div class="live-visual recovered-list">
+                  <div><span>南電</span><strong data-fact-key="recover_8046_low" data-fact-value="-29.37" data-fact-unit="%" data-fact-receipt="research/2026-08-31-2026-H1-H2TD-資料收據.md#L73#C6">−29.4%</strong><i aria-hidden="true">→</i><b data-fact-key="recover_8046_asof" data-fact-value="+3.80" data-fact-unit="%" data-fact-receipt="research/2026-08-31-2026-H1-H2TD-資料收據.md#L73#C7">+3.8%</b></div>
+                  <div><span>鼎元</span><strong data-fact-key="recover_2426_low" data-fact-value="-37.65" data-fact-unit="%" data-fact-receipt="research/2026-08-31-2026-H1-H2TD-資料收據.md#L79#C6">−37.7%</strong><i aria-hidden="true">→</i><b data-fact-key="recover_2426_asof" data-fact-value="+28.52" data-fact-unit="%" data-fact-receipt="research/2026-08-31-2026-H1-H2TD-資料收據.md#L79#C7">+28.5%</b></div>
+                  <div><span>台勝科</span><strong data-fact-key="recover_3532_low" data-fact-value="-27.04" data-fact-unit="%" data-fact-receipt="research/2026-08-31-2026-H1-H2TD-資料收據.md#L85#C6">−27.0%</strong><i aria-hidden="true">→</i><b data-fact-key="recover_3532_asof" data-fact-value="+4.35" data-fact-unit="%" data-fact-receipt="research/2026-08-31-2026-H1-H2TD-資料收據.md#L85#C7">+4.4%</b></div>
+                  <div><span>柏承</span><strong data-fact-key="recover_6141_low" data-fact-value="-24.22" data-fact-unit="%" data-fact-receipt="research/2026-08-31-2026-H1-H2TD-資料收據.md#L86#C6">−24.2%</strong><i aria-hidden="true">→</i><b data-fact-key="recover_6141_asof" data-fact-value="+52.59" data-fact-unit="%" data-fact-receipt="research/2026-08-31-2026-H1-H2TD-資料收據.md#L86#C7">+52.6%</b></div>
+                  <div class="recovered-legend"><span>H2TD 低點</span><span>8 月底</span></div>
+                  <details class="case-context">
+                    <summary>這張卡怎麼選 · 口徑與來源</summary>
+                    <p class="selection-rule" data-selection-rule>選法：列出 2026 H1 Top 20 中，截至 8 月底報酬為正的全部 4 檔。</p>
+                    <a class="data-source" href="https://finmindtrade.com/analysis/#/data/api" target="_blank" rel="noopener noreferrer">看完整資料來源 ↗</a>
+                  </details>
+                </div>
+              </div>
             </div>
           </div>
-          <div class="tool-copy">
-            <div class="eyebrow">legendflow 持倉看板</div>
-            <span class="big-benefit">免費使用 1 個月</span>
-            <p>回家後，把課堂上的模擬決定手動輸入看板，再把理由、預期和出場條件寫進研究筆記。</p>
-            <p class="fine">過一段時間再打開紀錄，就能對照當時的想法和後來發生的事。買賣仍由你自己決定。</p>
-          </div>
+        </div>
+
+        <details class="methodology live-methodology">
+          <summary>2026 四張卡怎麼選</summary>
+          <p>H1 以 2026-01-02（Fri）到 2026-06-30（Tue）的還原報酬排序；H2TD 觀察 2026-07-01（Wed）到 2026-08-31（Mon），共 43 個交易日。可計算母體包含最新資料列為上市的普通股型代碼，創新板亦在內。</p>
+          <p>卡 1 是完整 Top 20；卡 2 在排序前固定取第 1 名；卡 3 是先前公開 8 檔案例與本年 Top 20 的完整交集；卡 4 是截至 8 月底回到六月底之上的全部成員。下半年尚未走完，數字截至 8 月底，無法用來預測年末結果。還原價格定義可見 <a href="https://finmindtrade.com/analysis/#/data/api" target="_blank" rel="noopener noreferrer">FinMind API 文件 ↗</a>。</p>
+        </details>
+
+        <div class="evidence-action live-action">
+          <div><span>BRING ONE HOLDING</span><h3>帶一檔持股，現場完成檢查表。</h3><p>表上會留下持有理由、要追的數字、失效條件與回看日。資料更新後，直接拿原稿對照。</p></div>
+          <a class="btn btn-primary" href="https://docs.google.com/forms/d/e/1FAIpQLScFgAnpEEtazxjWVBpV85ykm35i9_ByEfmRcokYYgbqyLoeAQ/viewform?usp=dialog" target="_blank" rel="noopener noreferrer">帶一檔持股來檢查</a>
         </div>
       </div>
     </section>
 
-    <section class="section" id="details" aria-labelledby="details-title">
-      <div class="wrap closing-grid">
-        <article class="speaker">
-          <div class="eyebrow">YOUR HOST</div>
-          <h2 id="details-title" data-pretext>誰來上課</h2>
-          <p class="speaker-name">奎叔</p>
-          <p class="speaker-role">Podcast《韭菜之聲》主持人</p>
-        </article>
-        <article class="fee">
-          <div class="eyebrow">COURSE FEE</div>
-          <h2>報名費</h2>
-          <span class="price">NT$ 500</span>
-          <p>包含 150 分鐘課程與分桌模擬練習。<span class="nowrap">課後可免費使用</span> legendflow 持倉看板 <span class="nowrap">1 個月。</span></p>
-        </article>
+    <section class="section section-dark route-section" id="class-route" aria-labelledby="route-title">
+      <div class="wrap">
+        <header class="section-head" data-reveal>
+          <div class="section-no">03</div>
+          <div>
+            <div class="eyebrow eyebrow-light">FROM HOLDING TO DECISION</div>
+            <h2 class="section-title" id="route-title">150 分鐘<br>課程流程</h2>
+          </div>
+        </header>
+
+        <div class="route-grid">
+          <ol class="route-steps" aria-label="150 分鐘活動流程">
+            <li data-reveal><time>14:00–15:35</time><div><b>上半場｜奎叔講座 · 95 分鐘（含兩次休息）</b><p>市場遊戲開場，從 AI 需求與台灣產業分工，觀察九月底至十二月的產業變化；用漲缺轉財、籌碼與估值三把尺，練習推算股價。</p></div></li>
+            <li data-reveal><time>15:35–16:30</time><div><b>下半場｜理財好望角分桌實作 · 55 分鐘</b><p>由理財好望角的分桌老師帶領學員使用持倉看板選股，練習記錄選股理由、觀察條件與回看日。</p></div></li>
+          </ol>
+
+          <div class="checkpoint-card" data-reveal aria-labelledby="checkpoint-title">
+            <div class="checkpoint-head"><span>PUBLIC CHECKPOINT</span><b id="checkpoint-title">課後延伸｜EP50 公開判斷對帳</b></div>
+            <p>《韭菜之聲》在 2026-08-28（Fri）公開產業主線與兩個撤回條件。這份紀錄供課後延伸閱讀，不列入上半場 95 分鐘（含兩次休息）講座，也不是下半場分桌老師的必教段落。</p>
+            <ol class="checkpoint-list">
+              <li><time datetime="2026-08-28">2026.08.28<small>FRI</small></time><div><b>公開判斷</b><span class="checkpoint-status is-locked">已留存</span></div></li>
+              <li><time datetime="2026-09-03">2026.09.03<small>THU</small></time><div><b>Broadcom 財報與展望</b><span class="checkpoint-status is-due" data-checkpoint-event="broadcom-gate">需求關過 · 全案未兌現</span></div></li>
+              <li><time datetime="2026-09-04">2026.09.04<small>FRI</small></time><div><b>ABF 台股傳導</b><span class="checkpoint-status is-due" data-checkpoint-event="abf-gate">傳導關沒過 · 撤回</span></div></li>
+            </ol>
+            <details class="method-contract">
+              <summary>9/4 判定口徑</summary>
+              <p>Broadcom 必須維持 2027 年 AI 半導體營收超過 1,000 億美元與高速網路展望；任一項下修，需求外溢前提就提前失效。</p>
+              <p>固定窗口為 2026-08-31（Mon）開盤至 2026-09-04（Fri）收盤，一律採含息還原的總報酬。南電（8046）、欣興（3037）、景碩（3189）等權籃子的總報酬，必須同時跑贏英業達（2356）、廣達（2382）、緯創（3231）等權籃子與加權指數（TAIEX），台股傳導主張才算成立。</p>
+              <p>節目口播先留下 2026-09-04（Fri）收盤的撤回條件；完整觀察窗與 TAIEX 基準於 2026-08-29（Sat）書面凍結。</p>
+            </details>
+            <p><b>2026-09-04（Fri）已完成核對，結果照事前寫好的條件走。</b>Broadcom 第三季 AI 半導體營收 167 億美元、第四季自結指引 217 億美元，需求那一關成立。但從 2026-08-31（Mon）開盤算到 2026-09-04（Fri）收盤，ABF 等權含息還原總報酬為 <b>−8.7%</b>，組裝等權為 <b>+7.2%</b>，同期加權指數為 <b>+0.7%</b>——ABF 沒有同時跑贏這兩個基準，所以<b>台股傳導主張依約撤回</b>，ABF 由主攻降回觀察。事前的判定規則一字未改，就留在上面那一格。</p>
+            <p class="checkpoint-note">核對紀錄出自《韭菜之聲》EP52（2026-09-04 播出）的每週事件驗收；原始來源為 Broadcom 官方 2026 會計年度第三季財報與臺灣證券交易所 115 年 09 月 04 日每日收盤行情。公開判斷會對帳，對帳結果不論好壞都留在頁面上；這一段與十年樣本同為課後延伸資料，不增加當日課程時數。</p>
+            <a class="text-link" href="https://podcasts.apple.com/podcast/id1884511201" target="_blank" rel="noopener noreferrer">到 Apple Podcasts 查節目 ↗</a>
+          </div>
+        </div>
+        <p class="route-boundary">共同案例由講師與桌長帶；個人持股由學員自己套流程、自己寫答案。</p>
+      </div>
+    </section>
+
+    <section class="section instructors-section" aria-labelledby="instructors-title">
+      <div class="wrap">
+        <header class="section-head" data-reveal>
+          <div class="section-no">04</div>
+          <div>
+            <div class="eyebrow">TWO WAYS INTO ONE DECISION</div>
+            <h2 class="section-title" id="instructors-title">兩位講師<br>怎麼看同一檔股票</h2>
+            <p class="section-lede">彥愷看資金與波段位置，奎叔查產業證據與失效條件。學員把兩邊的問題套在同一檔持股上。</p>
+          </div>
+        </header>
+
+        <div class="dual-host-grid">
+          <article class="dual-host" data-reveal>
+            <figure class="dual-host-photo"><img src="/invest-class/assets/yenkai-portrait-v1.png" width="768" height="768" loading="lazy" alt="講師彥愷的個人肖像"></figure>
+            <div class="dual-host-copy">
+              <span class="host-sequence">01 · CAPITAL &amp; MOMENTUM</span>
+              <h3>彥愷｜理財好望角</h3>
+              <p>金融業 21 年，待過國內外投信，也做過金控的財富顧問。課堂上，他負責資金流向、法人籌碼、量價與波段位置。</p>
+              <p class="source-note">內容出自講師本人公開簡介：<a href="https://www.instagram.com/sharkgu178/" target="_blank" rel="noopener noreferrer">Instagram @sharkgu178</a>、<a href="https://legendflow.tw/expert/sharkgu" target="_blank" rel="noopener noreferrer">legendflow 專家頁</a>。</p>
+            </div>
+          </article>
+
+          <article class="dual-host" data-reveal data-delay="1">
+            <figure class="dual-host-photo"><img src="/invest-class/assets/speaker-stage-v1.png" width="1086" height="1448" loading="lazy" alt="奎叔手持麥克風，在過往分享活動中說明內容"></figure>
+            <div class="dual-host-copy">
+              <span class="host-sequence">02 · EVIDENCE &amp; INVALIDATION</span>
+              <h3>奎叔｜《韭菜之聲》主持人</h3>
+              <p>《韭菜之聲》每週更新；到 2026 年 8 月 28 日已經出到第 50 集。他習慣事前把驗證點寫下來，隔週照原文對一次，看錯的也留著。</p>
+              <p class="source-note">節目公開於 <a href="https://podcasts.apple.com/podcast/id1884511201" target="_blank" rel="noopener noreferrer">Apple Podcasts（id 1884511201）</a>，EP.50 於 2026-08-28 上架，可自行查證。</p>
+            </div>
+          </article>
+        </div>
+        <a class="text-link host-more" href="/invest-class/host/">看兩位講師怎麼分工 →</a>
+      </div>
+    </section>
+
+    <section class="section signup-conversion" aria-labelledby="signup-title">
+      <div class="wrap signup-spread">
+        <div data-reveal>
+          <div class="eyebrow">2026.09.20 · KAOHSIUNG</div>
+          <h2 class="section-title" id="signup-title">帶一檔持股<br>來上課。</h2>
+          <dl class="event-ledger">
+            <div><dt>時間</dt><dd>2026.09.20（Sun）14:00</dd></div>
+            <div><dt>地點</dt><dd>駁二２號共創基地 Ｄ教室<br>高雄市鹽埕區必信街 105 號<br><a href="https://maps.app.goo.gl/Bwo4sAcTm2YFM8HJ9" target="_blank" rel="noopener noreferrer">Google 地圖與路線 ↗</a></dd></div>
+            <div><dt>費用</dt><dd>NT$500｜150 分鐘｜35 人四桌</dd></div>
+          </dl>
+          <a class="btn btn-primary" href="https://docs.google.com/forms/d/e/1FAIpQLScFgAnpEEtazxjWVBpV85ykm35i9_ByEfmRcokYYgbqyLoeAQ/viewform?usp=dialog" target="_blank" rel="noopener noreferrer">填寫報名表</a>
+          <p class="signup-capacity">四桌共 35 位；填表後由 Lily 姊依順序確認。</p>
+        </div>
+        <div class="dashboard-benefit" data-reveal data-delay="1">
+          <span>COURSE BENEFIT · 1 MONTH</span>
+          <strong>課後用持倉看板<br>繼續追蹤</strong>
+          <p>手動 key 入持倉，每一檔都有研究抽屜，可以記下買進理由、要追的證據與改變決定的條件。</p>
+          <a href="/invest-class/dashboard/">看持倉看板特色 →</a>
+          <small>報名即含 legendflow 輕量版持倉看板免費使用一個月。</small>
+        </div>
       </div>
     </section>
   </main>
 
-  <footer>
-    <div class="wrap">
-      <p><strong>9 月 20 日（日）13:30｜亞太投顧</strong><br>三多四路 110 號 13 樓之 1；由 Lily 姊邀請奎叔主講。</p>
-      <p class="legal">本課程為教學活動；課堂案例與持倉均為模擬，不構成投資建議。</p>
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div><p><strong>台股波段實戰課｜2026.09.20</strong></p><p class="legal">本課程為投資教育活動；歷史資料與課堂案例不保證未來結果，也不構成個人化投資建議。</p></div>
+      <nav class="footer-links" aria-label="頁尾導覽"><a href="/invest-class/materials/after-class.html">課後完整教材</a><a href="/invest-class/course/">課程</a><a href="/invest-class/dashboard/">看板</a><a href="/invest-class/host/">講師</a><a href="/invest-class/signup/">報名</a></nav>
     </div>
   </footer>
-
-  <script type="module">
-    import * as pretext from './assets/pretext-v1.mjs';
-
-    const themeToggle=document.querySelector('#themeToggle');
-    const themeStorageKey='invest-public-theme-v1';
-    const themeColor=document.querySelector('meta[name="theme-color"]');
-    const applyTheme=(theme,{persist=false}={})=>{
-      document.documentElement.dataset.theme=theme;
-      document.documentElement.style.colorScheme=theme;
-      themeToggle.setAttribute('aria-pressed',String(theme==='dark'));
-      themeToggle.textContent=theme==='dark'?'切換成淺色底':'切換成深色底';
-      themeToggle.setAttribute('aria-label',theme==='dark'?'目前為深色底，切換成淺色底':'目前為淺色底，切換成深色底');
-      themeColor?.setAttribute('content',theme==='dark'?'#111823':'#f3f6f8');
-      if(persist){try{localStorage.setItem(themeStorageKey,theme)}catch{}}
-    };
-    applyTheme(document.documentElement.dataset.theme==='dark'?'dark':'light');
-    themeToggle.addEventListener('click',()=>applyTheme(document.documentElement.dataset.theme==='dark'?'light':'dark',{persist:true}));
-    matchMedia('(prefers-color-scheme:dark)').addEventListener('change',event=>{
-      let saved=null;
-      try{saved=localStorage.getItem(themeStorageKey)}catch{}
-      if(saved!=='light'&&saved!=='dark')applyTheme(event.matches?'dark':'light');
-    });
-
-    const prepared=new Map();
-    const prepare=async()=>{
-      await document.fonts.ready;
-      for(const el of document.querySelectorAll('[data-pretext]')){
-        if(!el.clientWidth)continue;
-        prepared.set(el,pretext.prepare(el.textContent,getComputedStyle(el).font));
-      }
-      layout();
-    };
-    const layout=()=>{
-      for(const [el,handle] of prepared){
-        const lineHeight=parseFloat(getComputedStyle(el).lineHeight);
-        if(!el.clientWidth||!Number.isFinite(lineHeight))continue;
-        const result=pretext.layout(handle,el.clientWidth,lineHeight);
-        el.style.minHeight=`${Math.ceil(result.height)}px`;
-      }
-    };
-    new ResizeObserver(layout).observe(document.body);
-    prepare().catch(error=>console.warn('Pretext unavailable; browser layout remains usable.',error));
-  </script>
+  <a class="btn btn-primary mobile-signup" data-sticky-signup href="https://docs.google.com/forms/d/e/1FAIpQLScFgAnpEEtazxjWVBpV85ykm35i9_ByEfmRcokYYgbqyLoeAQ/viewform?usp=dialog" target="_blank" rel="noopener noreferrer">報名 9/20</a>
+  <script type="module" src="/invest-class/assets/invest-class-v2.mjs"></script>
 </body>
 </html>

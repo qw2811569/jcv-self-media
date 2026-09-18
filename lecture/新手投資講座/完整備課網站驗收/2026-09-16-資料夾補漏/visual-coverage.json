@@ -1,0 +1,1679 @@
+{
+  "review_date": "2026-09-16(Wed)",
+  "inventory_count": 52,
+  "unique_files": 38,
+  "unique_pdf_pages": 13,
+  "method_counts": {
+    "full_image_visual": 15,
+    "full_pdf_text+visual": 4,
+    "historical_screenshot_visual": 19,
+    "duplicate": 14
+  },
+  "files": [
+    {
+      "path": "docs/self-media/lecture/新手投資講座/LINE講座海報-01-主宣傳.png",
+      "sha256": "130bdd60b3e2aff6504864499d3033eb14a83e3240ac8a4385f2045a77ee24ac",
+      "bytes": 2975914,
+      "type": "png",
+      "dimensions": [
+        2160,
+        2880
+      ],
+      "review_date": "2026-09-16(Wed)",
+      "source_references": [
+        {
+          "file": "docs/self-media/lecture/新手投資講座/9月20日資料使用索引.md",
+          "line": 16,
+          "excerpt": "- [LINE 主宣傳圖](./LINE講座海報-01-主宣傳.png)／[LINE 課程資訊圖](./LINE講座海報-02-課程資訊.png)：均已重新輸出本場內容，含時間、場地、交通與報名 QR。"
+        },
+        {
+          "file": "docs/self-media/lecture/新手投資講座/render-materials.mjs",
+          "line": 22,
+          "excerpt": "    { key: 'line', html: 'LINE講座海報-直式.html', height: 1440, names: ['LINE講座海報-01-主宣傳.png', 'LINE講座海報-02-課程資訊.png'] },"
+        }
+      ],
+      "corresponding_sources": [
+        "docs/self-media/lecture/新手投資講座/LINE講座海報-直式.html",
+        "docs/self-media/lecture/新手投資講座/render-materials.mjs"
+      ],
+      "read_method": "full_image_visual",
+      "evidence": {
+        "viewed_original_path": "docs/self-media/lecture/新手投資講座/LINE講座海報-01-主宣傳.png",
+        "scope": "單張完整圖視讀，非contactsheet"
+      },
+      "findings": [
+        "現行招生圖片：14:00–16:30、D教室、150分鐘、奎叔90＋理財好望角分桌60正確；未見明顯裁切。",
+        "F2：圖片仍以AI伺服器／CCL／重電主軸，與最新年底觀察主線層級需同步。"
+      ]
+    },
+    {
+      "path": "docs/self-media/lecture/新手投資講座/LINE講座海報-02-課程資訊.png",
+      "sha256": "c172728d44efc90af5666e8f0cbaabea01fbe5dbb25f5863ee89b797bd6a2bea",
+      "bytes": 4418733,
+      "type": "png",
+      "dimensions": [
+        2160,
+        2880
+      ],
+      "review_date": "2026-09-16(Wed)",
+      "source_references": [
+        {
+          "file": "docs/self-media/lecture/新手投資講座/9月20日資料使用索引.md",
+          "line": 16,
+          "excerpt": "- [LINE 主宣傳圖](./LINE講座海報-01-主宣傳.png)／[LINE 課程資訊圖](./LINE講座海報-02-課程資訊.png)：均已重新輸出本場內容，含時間、場地、交通與報名 QR。"
+        },
+        {
+          "file": "docs/self-media/lecture/新手投資講座/render-materials.mjs",
+          "line": 22,
+          "excerpt": "    { key: 'line', html: 'LINE講座海報-直式.html', height: 1440, names: ['LINE講座海報-01-主宣傳.png', 'LINE講座海報-02-課程資訊.png'] },"
+        }
+      ],
+      "corresponding_sources": [
+        "docs/self-media/lecture/新手投資講座/LINE講座海報-直式.html",
+        "docs/self-media/lecture/新手投資講座/render-materials.mjs"
+      ],
+      "read_method": "full_image_visual",
+      "evidence": {
+        "viewed_original_path": "docs/self-media/lecture/新手投資講座/LINE講座海報-02-課程資訊.png",
+        "scope": "單張完整圖視讀，非contactsheet"
+      },
+      "findings": [
+        "現行招生圖片：14:00–16:30、D教室、150分鐘、奎叔90＋理財好望角分桌60正確；未見明顯裁切。",
+        "F2：圖片仍以AI伺服器／CCL／重電主軸，與最新年底觀察主線層級需同步。"
+      ]
+    },
+    {
+      "path": "docs/self-media/lecture/新手投資講座/assets/course-classroom-four-tables-v1.webp",
+      "sha256": "d52b16639f99f14b03ba20197c424f3f2b27cf5b1d51e258bd9e89697fb31f50",
+      "bytes": 49446,
+      "type": "webp",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "review_date": "2026-09-16(Wed)",
+      "source_references": [
+        {
+          "file": "docs/self-media/lecture/新手投資講座/課程規劃-網頁預覽.html",
+          "line": 729,
+          "excerpt": "          <img src=\"assets/course-classroom-four-tables-v1.webp\" width=\"1536\" height=\"1024\" loading=\"lazy\" decoding=\"async\" alt=\"四張深墨藍紙桌排列成二乘二，三個藍色桌長標記、一個酒紫講師標記與中央機動支援點形成分桌提問動線\">"
+        },
+        {
+          "file": "docs/self-media/lecture/新手投資講座/新手投資講座-招生簡章-PDF版.html",
+          "line": 61,
+          "excerpt": "    <div class=\"visual-pair\"><figure class=\"visual-card\"><img src=\"assets/course-classroom-four-tables-v1.webp\" alt=\"分桌實作概念圖\"><figcaption class=\"cap\"><b>PRACTICE</b><span>理財好望角分桌帶領</span></figcaption></figure><div class=\"visual-card\" style=\"padding:4mm;display:flex;flex-direction:column;justify-content:center\"><span class=\"eyebrow\">COURSE FLOW</span><h3 style=\"font-size:5mm;margin-top:3mm\">市場遊戲<br"
+        },
+        {
+          "file": "docs/self-media/lecture/新手投資講座/新手投資講座-課程內容.html",
+          "line": 43,
+          "excerpt": "          <img src=\"/invest-class/assets/course-classroom-four-tables-v1.webp\" width=\"1536\" height=\"1024\" fetchpriority=\"high\" alt=\"四張桌子的紙雕概念配置，色點表達講師、桌長與提問動線\">"
+        },
+        {
+          "file": "docs/self-media/lecture/新手投資講座/新手投資講座-課程內容.html",
+          "line": 103,
+          "excerpt": "          <img src=\"/invest-class/assets/course-classroom-four-tables-v1.webp\" width=\"1536\" height=\"1024\" loading=\"lazy\" alt=\"四桌分組練習的概念圖\">"
+        }
+      ],
+      "corresponding_sources": [],
+      "read_method": "full_image_visual",
+      "evidence": {
+        "viewed_original_path": "docs/self-media/lecture/新手投資講座/assets/course-classroom-four-tables-v1.webp",
+        "scope": "單張完整圖視讀，非contactsheet"
+      },
+      "findings": [
+        "四桌抽象圖解，無日期／場地文字；不能當作D教室實際座位圖。"
+      ]
+    },
+    {
+      "path": "docs/self-media/lecture/新手投資講座/assets/course-outcomes-three-funds-v1.webp",
+      "sha256": "ff1dcc6cc7f9d87652a13e97eaea0fb1adc6954240d3e37bf9d30b9f882006ee",
+      "bytes": 102260,
+      "type": "webp",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "review_date": "2026-09-16(Wed)",
+      "source_references": [
+        {
+          "file": "docs/self-media/lecture/新手投資講座/課程規劃-網頁預覽.html",
+          "line": 676,
+          "excerpt": "              <img src=\"assets/course-outcomes-three-funds-v1.webp\" width=\"1536\" height=\"1024\" loading=\"lazy\" decoding=\"async\" alt=\"三個霧面紙盤分別放著摺疊布料、封閉信封與深藍決策卡，象徵生活、預備與投資三種資金角色\">"
+        }
+      ],
+      "corresponding_sources": [],
+      "read_method": "full_image_visual",
+      "evidence": {
+        "viewed_original_path": "docs/self-media/lecture/新手投資講座/assets/course-outcomes-three-funds-v1.webp",
+        "scope": "單張完整圖視讀，非contactsheet"
+      },
+      "findings": [
+        "三個資金用途的裝飾情境圖；無活動資訊或可讀行情數字。"
+      ]
+    },
+    {
+      "path": "docs/self-media/lecture/新手投資講座/assets/course-signup-qr.png",
+      "sha256": "c3226624a1a4a600137a675052a4bc27e8a27ec29552a2166a6f81b1397421c1",
+      "bytes": 834,
+      "type": "png",
+      "dimensions": [
+        300,
+        300
+      ],
+      "review_date": "2026-09-16(Wed)",
+      "source_references": [
+        {
+          "file": "docs/self-media/lecture/新手投資講座/新手投資講座-雙海報.html",
+          "line": 132,
+          "excerpt": "<div class=\"growth-story\" style=\"font-size:20px;line-height:1.65;margin:15px 0\"><small>奎叔個人投資歷程</small><br><b>投資規模達起點 9.2 倍</b><br>累積投報率 +820%</div><div class=\"schedule\"><b>14:00–15:30｜奎叔講座 90 分鐘</b><br>市場遊戲、產業地圖、估值與進退場條件<br><b>15:30–16:30｜理財好望角分桌 60 分鐘</b><br>老師帶領使用持倉看板選股</div><div class=\"event-block\"><div><b>2026/9/20（日）14:00–16:30</b><br>駁二２號共創基地 Ｄ教室<br>高雄市鹽埕區必信街 105 號<br><span>全程 150 分鐘 · NT$5"
+        },
+        {
+          "file": "docs/self-media/lecture/新手投資講座/新手投資講座-雙海報.html",
+          "line": 147,
+          "excerpt": "<div class=\"gift-ribbon\">14:00–15:30 奎叔講座 · 15:30–16:30 理財好望角分桌實作</div><div class=\"event-block\"><div><b>2026/9/20（日）14:00–16:30</b><br>駁二２號共創基地 Ｄ教室<br>高雄市鹽埕區必信街 105 號<br><span>全程 150 分鐘 · NT$500</span></div><a href=\"https://docs.google.com/forms/d/e/1FAIpQLScFgAnpEEtazxjWVBpV85ykm35i9_ByEfmRcokYYgbqyLoeAQ/viewform?usp=dialog\" class=\"signup-qr\"><img src=\"assets/course-signup-qr.png\" alt=\"線上報名 QR co"
+        },
+        {
+          "file": "docs/self-media/lecture/新手投資講座/LINE講座海報-直式.html",
+          "line": 76,
+          "excerpt": "<p class=\"speaker-name\">奎叔｜《韭菜之聲》主持人</p><div class=\"offer\"><div class=\"small\">報名附贈</div><div class=\"big\">legendflow 持倉看板<br><strong>免費使用 1 個月</strong></div></div><div class=\"event-block\"><div><b>2026/9/20（日）14:00–16:30</b><br>駁二２號共創基地 Ｄ教室<br>高雄市鹽埕區必信街 105 號<br><span>全程 150 分鐘 · NT$500</span></div><a href=\"https://docs.google.com/forms/d/e/1FAIpQLScFgAnpEEtazxjWVBpV85ykm35i9_ByEfmRcokYYgbqyLoeAQ/vi"
+        },
+        {
+          "file": "docs/self-media/lecture/新手投資講座/LINE講座海報-直式.html",
+          "line": 81,
+          "excerpt": "    <div class=\"content\"><div class=\"tag\">台股下半年波段實戰分享會</div><h2><strong>看懂之後，</strong><br>跟著老師做一次。</h2><p class=\"intro\">從產業地圖走到公司證據，<br>把自己的判斷寫進持倉看板。</p><div class=\"qa-list\"><div class=\"qa\"><div class=\"n\">01</div><p>從 AI 伺服器追到高階 CCL 的收入來源</p></div><div class=\"qa\"><div class=\"n\">02</div><p>對照重電，分清訂單、營收與收款</p></div><div class=\"qa\"><div class=\"n\">03</div><p>用案例練習估值與進退場條件</p></div><div class=\"qa\"><div"
+        }
+      ],
+      "corresponding_sources": [],
+      "read_method": "full_image_visual",
+      "evidence": {
+        "viewed_original_path": "docs/self-media/lecture/新手投資講座/assets/course-signup-qr.png",
+        "scope": "單張完整圖視讀，非contactsheet"
+      },
+      "findings": [
+        "QR全圖已視讀；海報來源超連結指向同一Google表單。未執行QR像素解碼／手機實掃，不宣稱掃碼到站已驗。"
+      ]
+    },
+    {
+      "path": "docs/self-media/lecture/新手投資講座/assets/editorial-90-day-review-v1.webp",
+      "sha256": "3a1dc816426dab9109fdd2ff114150948762ecb0369506f1c84dbe81706f4a2f",
+      "bytes": 170116,
+      "type": "webp",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "review_date": "2026-09-16(Wed)",
+      "source_references": [],
+      "corresponding_sources": [],
+      "read_method": "full_image_visual",
+      "evidence": {
+        "viewed_original_path": "docs/self-media/lecture/新手投資講座/assets/editorial-90-day-review-v1.webp",
+        "scope": "單張完整圖視讀，非contactsheet"
+      },
+      "findings": [
+        "回看日曆的裝飾圖；課程資料夾文本未找到使用處，不能据此認定主稿缺教材。"
+      ]
+    },
+    {
+      "path": "docs/self-media/lecture/新手投資講座/assets/editorial-evidence-loop-v1.webp",
+      "sha256": "8dd604f0da5d1206bd87af789748fa9297adddfb75c1287d79df3423afa57609",
+      "bytes": 268492,
+      "type": "webp",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "review_date": "2026-09-16(Wed)",
+      "source_references": [
+        {
+          "file": "docs/self-media/lecture/新手投資講座/新手投資講座-講師介紹.html",
+          "line": 91,
+          "excerpt": "          <img src=\"/invest-class/assets/editorial-evidence-loop-v1.webp\" width=\"1536\" height=\"1024\" loading=\"lazy\" alt=\"放大鏡、圖表與紙張構成的編輯插畫，象徵整理證據與回看判斷\">"
+        }
+      ],
+      "corresponding_sources": [],
+      "read_method": "full_image_visual",
+      "evidence": {
+        "viewed_original_path": "docs/self-media/lecture/新手投資講座/assets/editorial-evidence-loop-v1.webp",
+        "scope": "單張完整圖視讀，非contactsheet"
+      },
+      "findings": [
+        "研究循環装飾圖；紙上圖線非附數據的研究圖表，不能引用為數值證據。"
+      ]
+    },
+    {
+      "path": "docs/self-media/lecture/新手投資講座/assets/editorial-protect-capital-v1.webp",
+      "sha256": "f83ea928a2ad4d64478906ec8802e01d3f0ff1630df0370400f5a6ae8dedc0e2",
+      "bytes": 260124,
+      "type": "webp",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "review_date": "2026-09-16(Wed)",
+      "source_references": [],
+      "corresponding_sources": [],
+      "read_method": "full_image_visual",
+      "evidence": {
+        "viewed_original_path": "docs/self-media/lecture/新手投資講座/assets/editorial-protect-capital-v1.webp",
+        "scope": "單張完整圖視讀，非contactsheet"
+      },
+      "findings": [
+        "資金保護情境裝飾圖；課程資料夾文本未找到使用處。"
+      ]
+    },
+    {
+      "path": "docs/self-media/lecture/新手投資講座/assets/speaker-stage-v1.png",
+      "sha256": "20e79861b6c43644874f6398bd729b64d1aa18a024079954717d4725fbadc409",
+      "bytes": 1951033,
+      "type": "png",
+      "dimensions": [
+        1086,
+        1448
+      ],
+      "review_date": "2026-09-16(Wed)",
+      "source_references": [
+        {
+          "file": "docs/self-media/lecture/新手投資講座/課程規劃-網頁預覽.html",
+          "line": 577,
+          "excerpt": "        <img src=\"assets/speaker-stage-v1.png\" width=\"1086\" height=\"1448\" fetchpriority=\"high\" alt=\"講師手持麥克風在學員面前說明課程，現場學員背影位於畫面前景\">"
+        },
+        {
+          "file": "docs/self-media/lecture/新手投資講座/新手投資講座-招生簡章-PDF版.html",
+          "line": 50,
+          "excerpt": "    <div class=\"hero\"><div class=\"hero-copy\"><div class=\"eyebrow\">NEW INVESTOR WORKSHOP</div><h1>看懂產業，<em>再做<br>投資決定。</em></h1><p class=\"hero-lead\">從市場遊戲開始，沿著 AI 伺服器追到高階 CCL，再用重電比較不同產業的節奏。上半場建立判斷框架，下半場跟著分桌老師使用持倉看板選股。</p><p class=\"hero-kicker\">從看懂，到親手做完一次可以回頭檢查的決定。</p></div><figure class=\"portrait\"><img src=\"assets/speaker-stage-v1.png\" alt=\"奎叔在過往分享現場手持麥克風說明內容\"><figcaption><b>PORTRAIT</b><span>奎叔過往"
+        },
+        {
+          "file": "docs/self-media/lecture/新手投資講座/新手投資講座-對外招生版.html",
+          "line": 381,
+          "excerpt": "            <figure class=\"dual-host-photo\"><img src=\"/invest-class/assets/speaker-stage-v1.png\" width=\"1086\" height=\"1448\" loading=\"lazy\" alt=\"奎叔手持麥克風，在過往分享活動中說明內容\"></figure>"
+        },
+        {
+          "file": "docs/self-media/lecture/新手投資講座/新手投資講座-講師介紹.html",
+          "line": 54,
+          "excerpt": "            <figure class=\"dual-host-photo\"><img src=\"/invest-class/assets/speaker-stage-v1.png\" width=\"1086\" height=\"1448\" fetchpriority=\"high\" alt=\"奎叔手持麥克風，在過往分享活動中說明內容\"></figure>"
+        },
+        {
+          "file": "docs/self-media/lecture/新手投資講座/LINE講座海報-直式.html",
+          "line": 17,
+          "excerpt": ".photo{position:absolute;inset:0;background:url('assets/speaker-stage-v1.png') center center/cover no-repeat}"
+        },
+        {
+          "file": "docs/self-media/lecture/新手投資講座/edm/台股下半年波段實戰分享會-EDM-1080x1920.html",
+          "line": 155,
+          "excerpt": "        <img src=\"../assets/speaker-stage-v1.png\" alt=\"奎叔肖像\">"
+        }
+      ],
+      "corresponding_sources": [],
+      "read_method": "full_image_visual",
+      "evidence": {
+        "viewed_original_path": "docs/self-media/lecture/新手投資講座/assets/speaker-stage-v1.png",
+        "scope": "單張完整圖視讀，非contactsheet"
+      },
+      "findings": [
+        "人物持麥克風圖，全圖已視讀；來源HTML稱過往分享現場，本審未獨立驗證照片來源或身份。"
+      ]
+    },
+    {
+      "path": "docs/self-media/lecture/新手投資講座/assets/voice-art-bg-v1.png",
+      "sha256": "a141f6d4f52caf7c21e01ec1b55a7ff6bdf1da1358d955c50af01eb35a89468c",
+      "bytes": 2380345,
+      "type": "png",
+      "dimensions": [
+        1086,
+        1448
+      ],
+      "review_date": "2026-09-16(Wed)",
+      "source_references": [
+        {
+          "file": "docs/self-media/lecture/新手投資講座/LINE講座海報-直式.html",
+          "line": 47,
+          "excerpt": ".detail .art-bg{position:absolute;z-index:1;inset:0;background:url('assets/voice-art-bg-v1.png') center center/cover no-repeat}"
+        }
+      ],
+      "corresponding_sources": [],
+      "read_method": "full_image_visual",
+      "evidence": {
+        "viewed_original_path": "docs/self-media/lecture/新手投資講座/assets/voice-art-bg-v1.png",
+        "scope": "單張完整圖視讀，非contactsheet"
+      },
+      "findings": [
+        "人物看盤插畫；無可讀有效行情，作LINE背景。"
+      ]
+    },
+    {
+      "path": "docs/self-media/lecture/新手投資講座/assets/yenkai-portrait-v1.png",
+      "sha256": "3aeb5f9f5846c90a04a354b5a202ce0de9777df6628342a652d59a3841e98815",
+      "bytes": 398762,
+      "type": "png",
+      "dimensions": [
+        768,
+        768
+      ],
+      "review_date": "2026-09-16(Wed)",
+      "source_references": [
+        {
+          "file": "docs/self-media/lecture/新手投資講座/新手投資講座-對外招生版.html",
+          "line": 371,
+          "excerpt": "            <figure class=\"dual-host-photo\"><img src=\"/invest-class/assets/yenkai-portrait-v1.png\" width=\"768\" height=\"768\" loading=\"lazy\" alt=\"講師彥愷的個人肖像\"></figure>"
+        },
+        {
+          "file": "docs/self-media/lecture/新手投資講座/新手投資講座-講師介紹.html",
+          "line": 44,
+          "excerpt": "            <figure class=\"dual-host-photo\"><img src=\"/invest-class/assets/yenkai-portrait-v1.png\" width=\"768\" height=\"768\" fetchpriority=\"high\" alt=\"講師彥愷的個人肖像\"></figure>"
+        },
+        {
+          "file": "docs/self-media/lecture/新手投資講座/edm/台股下半年波段實戰分享會-EDM-1080x1920.html",
+          "line": 151,
+          "excerpt": "        <img src=\"../assets/yenkai-portrait-v1.png\" alt=\"彥愷肖像\">"
+        }
+      ],
+      "corresponding_sources": [],
+      "read_method": "full_image_visual",
+      "evidence": {
+        "viewed_original_path": "docs/self-media/lecture/新手投資講座/assets/yenkai-portrait-v1.png",
+        "scope": "單張完整圖視讀，非contactsheet"
+      },
+      "findings": [
+        "人物肖像全圖已視讀；來源HTML以彥愷命名，本審未獨立驗證身份。"
+      ]
+    },
+    {
+      "path": "docs/self-media/lecture/新手投資講座/assets/台股季節性-2001-2025.png",
+      "sha256": "0c82886e2f109194ad79c2bfae557d04bc1ec6f0a854433960c69b586f4d3f15",
+      "bytes": 154336,
+      "type": "png",
+      "dimensions": [
+        1080,
+        1350
+      ],
+      "review_date": "2026-09-16(Wed)",
+      "source_references": [
+        {
+          "file": "docs/self-media/lecture/新手投資講座/課程規劃-網頁預覽.html",
+          "line": 841,
+          "excerpt": "            <figure class=\"source-card\"><img src=\"assets/台股季節性-2001-2025.png\" loading=\"lazy\" alt=\"Podcast 舊研究圖卡，顯示台股 2001 到 2025 每月平均漲跌、收紅機率與季度表現\"><figcaption>既有 Podcast 內部圖卡，作為研究附件使用。</figcaption></figure>"
+        },
+        {
+          "file": "docs/self-media/lecture/新手投資講座/與邀課方會議提案.md",
+          "line": 51,
+          "excerpt": "![Podcast 舊研究：台股 2001–2025 月度與季度季節性](assets/台股季節性-2001-2025.png)"
+        }
+      ],
+      "corresponding_sources": [
+        "docs/podcast/2026-06-03/taiex-monthly-seasonality-periods.csv",
+        "docs/podcast/2026-06-03/taiex-quarter-seasonality-periods.csv"
+      ],
+      "read_method": "full_image_visual",
+      "evidence": {
+        "viewed_original_path": "docs/self-media/lecture/新手投資講座/assets/台股季節性-2001-2025.png",
+        "scope": "單張完整圖視讀，非contactsheet"
+      },
+      "findings": [
+        "完整讀取月／季平均與收紅率；與docs/podcast/2026-06-03月度、季度CSV的2001–2025列一致到圖上四捨五入位。未重抓原始指數；此為歷史附錄，不能推出2026個股波段。"
+      ]
+    },
+    {
+      "path": "docs/self-media/lecture/新手投資講座/edm/台股下半年波段實戰分享會-EDM-1080x1920.png",
+      "sha256": "df44d83d09bb74b46229ed2795fa010f6b0d77195f22fbb56537118c6017a887",
+      "bytes": 372383,
+      "type": "png",
+      "dimensions": [
+        1080,
+        1920
+      ],
+      "review_date": "2026-09-16(Wed)",
+      "source_references": [
+        {
+          "file": "docs/self-media/lecture/新手投資講座/9月20日資料使用索引.md",
+          "line": 14,
+          "excerpt": "- [EDM 圖片](./edm/台股下半年波段實戰分享會-EDM-1080x1920.png)／[EDM PDF](./edm/台股下半年波段實戰分享會-EDM-2026-09-14.pdf)：本場上下半場資訊。"
+        }
+      ],
+      "corresponding_sources": [
+        "docs/self-media/lecture/新手投資講座/edm/台股下半年波段實戰分享會-EDM-1080x1920.html"
+      ],
+      "read_method": "full_image_visual",
+      "evidence": {
+        "viewed_original_path": "docs/self-media/lecture/新手投資講座/edm/台股下半年波段實戰分享會-EDM-1080x1920.png",
+        "scope": "單張完整圖視讀，非contactsheet"
+      },
+      "findings": [
+        "現行招生圖片：14:00–16:30、D教室、150分鐘、奎叔90＋理財好望角分桌60正確；未見明顯裁切。",
+        "F1：EDM仍列事件結果，未與新估值主線同步。"
+      ]
+    },
+    {
+      "path": "docs/self-media/lecture/新手投資講座/edm/台股下半年波段實戰分享會-EDM-2026-09-14.pdf",
+      "sha256": "cc4e05375fea618edd05ff48e509f084a82752a367417ff2de8c1b0e41aa8ede",
+      "bytes": 1432895,
+      "type": "pdf",
+      "page_count": 1,
+      "text_file": ".tmp/course-folder-audit-20260916/pdf-cc4e05375f.txt",
+      "text_chars": 847,
+      "review_date": "2026-09-16(Wed)",
+      "source_references": [
+        {
+          "file": "docs/self-media/lecture/新手投資講座/9月20日資料使用索引.md",
+          "line": 14,
+          "excerpt": "- [EDM 圖片](./edm/台股下半年波段實戰分享會-EDM-1080x1920.png)／[EDM PDF](./edm/台股下半年波段實戰分享會-EDM-2026-09-14.pdf)：本場上下半場資訊。"
+        }
+      ],
+      "corresponding_sources": [
+        "docs/self-media/lecture/新手投資講座/edm/台股下半年波段實戰分享會-EDM-1080x1920.html"
+      ],
+      "read_method": "full_pdf_text+visual",
+      "evidence": {
+        "full_text": ".tmp/course-folder-audit-20260916/pdf-cc4e05375f.txt",
+        "visual_pages": [
+          ".tmp/course-folder-audit-20260916/pdf-cc4e05375f/page-01.png"
+        ],
+        "pages_individually_viewed": [
+          1
+        ]
+      },
+      "findings": [
+        "14:00–16:30、D教室、150分鐘、奎叔90＋理財好望角分桌60正確。",
+        "F1：事件結果課綱與最新上半場35分鐘估值重點未同步；文字來源和輸出一致，並非僅舊圖未重製。"
+      ]
+    },
+    {
+      "path": "docs/self-media/lecture/新手投資講座/台股波段實戰課-官網招生頁-2026-09-09.pdf",
+      "sha256": "69825fe759d630f001d4fc6c15c2f44134de14bcc9c178bcf88624421ec7747d",
+      "bytes": 2820384,
+      "type": "pdf",
+      "page_count": 7,
+      "text_file": ".tmp/course-folder-audit-20260916/pdf-69825fe759.txt",
+      "text_chars": 5714,
+      "review_date": "2026-09-16(Wed)",
+      "source_references": [
+        {
+          "file": "docs/self-media/lecture/新手投資講座/9月20日資料使用索引.md",
+          "line": 39,
+          "excerpt": "- `台股波段實戰課-官網招生頁-2026-09-09.pdf`、`新手投資講座-招生簡章-90分鐘-2026-09-11.pdf` 保留封存封面與每頁標示，勿轉傳。"
+        }
+      ],
+      "corresponding_sources": [
+        "docs/self-media/lecture/新手投資講座/台股下半年實戰-對外招生版.html"
+      ],
+      "read_method": "full_pdf_text+visual",
+      "evidence": {
+        "full_text": ".tmp/course-folder-audit-20260916/pdf-69825fe759.txt",
+        "visual_pages": [
+          ".tmp/course-folder-audit-20260916/pdf-69825fe759/page-01.png",
+          ".tmp/course-folder-audit-20260916/pdf-69825fe759/page-02.png",
+          ".tmp/course-folder-audit-20260916/pdf-69825fe759/page-03.png",
+          ".tmp/course-folder-audit-20260916/pdf-69825fe759/page-04.png",
+          ".tmp/course-folder-audit-20260916/pdf-69825fe759/page-05.png",
+          ".tmp/course-folder-audit-20260916/pdf-69825fe759/page-06.png",
+          ".tmp/course-folder-audit-20260916/pdf-69825fe759/page-07.png"
+        ],
+        "pages_individually_viewed": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      "findings": [
+        "歷史封存；第一頁已告知14:00–16:30、D教室、150分鐘、90+60角色。各歷史內頁均有紅色封存警示。",
+        "內頁13:30／舊課表／90分钟等是保留歷史，不能當現行公告，也不應直接覆寫。"
+      ]
+    },
+    {
+      "path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-15-產業脈絡/desktop-final.png",
+      "sha256": "9c3dae36f102e69960589f3a7d419676cdc9abd1bede327df19c61a3187b537e",
+      "bytes": 308571,
+      "type": "png",
+      "dimensions": [
+        1440,
+        1000
+      ],
+      "review_date": "2026-09-16(Wed)",
+      "source_references": [
+        {
+          "file": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-15-研究閉環/verify-ui.mjs",
+          "line": 26,
+          "excerpt": "await p.setViewportSize({width:1440,height:1000});await p.locator('nav a[href=\"#overview\"]').click();await p.screenshot({path:dir+'/desktop-final.png'});await p.locator('nav a[href=\"#seg-valuation\"]').click();await p.screenshot({path:dir+'/desktop-valuation.png'});"
+        }
+      ],
+      "corresponding_sources": [
+        "docs/self-media/lecture/新手投資講座/奎叔完整備課-2026-09-15.html",
+        "docs/self-media/lecture/新手投資講座/完整備課原生網站-驗收紀錄.md"
+      ],
+      "read_method": "historical_screenshot_visual",
+      "evidence": {
+        "id": "H01",
+        "path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-15-產業脈絡/desktop-final.png",
+        "contact_sheet": ".tmp/course-folder-audit-20260916/historical-contact-01.jpg",
+        "scope": "已檢視整張contactsheet中的畫面結構與可辨標題；不宣稱所有縮小文字逐字讀過，不重作網站互動驗收。"
+      },
+      "findings": [
+        "歷史UI／驗收記錄。部分畫面保留先前課綱或9/14行情，不能替代當前頁面／資料日期。"
+      ]
+    },
+    {
+      "path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-15-產業脈絡/desktop-map.png",
+      "sha256": "e6a73f3fd1a612001726a02229d7f10e3af75d540bf1543c51141e423b654941",
+      "bytes": 377087,
+      "type": "png",
+      "dimensions": [
+        1440,
+        1000
+      ],
+      "review_date": "2026-09-16(Wed)",
+      "source_references": [
+        {
+          "file": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-15-研究閉環/verify-map.mjs",
+          "line": 19,
+          "excerpt": "await p.locator('nav a[href=\"#seg-map\"]').click();await p.screenshot({path:dir+'/desktop-map.png'});"
+        }
+      ],
+      "corresponding_sources": [
+        "docs/self-media/lecture/新手投資講座/奎叔完整備課-2026-09-15.html",
+        "docs/self-media/lecture/新手投資講座/完整備課原生網站-驗收紀錄.md"
+      ],
+      "read_method": "historical_screenshot_visual",
+      "evidence": {
+        "id": "H02",
+        "path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-15-產業脈絡/desktop-map.png",
+        "contact_sheet": ".tmp/course-folder-audit-20260916/historical-contact-01.jpg",
+        "scope": "已檢視整張contactsheet中的畫面結構與可辨標題；不宣稱所有縮小文字逐字讀過，不重作網站互動驗收。"
+      },
+      "findings": [
+        "歷史UI／驗收記錄。部分畫面保留先前課綱或9/14行情，不能替代當前頁面／資料日期。"
+      ]
+    },
+    {
+      "path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-15-產業脈絡/mobile-map.png",
+      "sha256": "451bf129d9c186dbfbc2f7c024c53af3ea3c2eb998f9e7c367cf1b070ed8cd72",
+      "bytes": 136765,
+      "type": "png",
+      "dimensions": [
+        375,
+        812
+      ],
+      "review_date": "2026-09-16(Wed)",
+      "source_references": [
+        {
+          "file": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-15-研究閉環/verify-map.mjs",
+          "line": 20,
+          "excerpt": "await p.setViewportSize({width:375,height:812});await p.locator('nav a[href=\"#seg-map\"]').click();assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);assert.equal(await p.locator('#seg-map .flowdiagram').evaluate(e=>e.scrollWidth<=e.clientWidth),true);await p.screenshot({path:dir+'/mobile-map.png'});"
+        }
+      ],
+      "corresponding_sources": [
+        "docs/self-media/lecture/新手投資講座/奎叔完整備課-2026-09-15.html",
+        "docs/self-media/lecture/新手投資講座/完整備課原生網站-驗收紀錄.md"
+      ],
+      "read_method": "historical_screenshot_visual",
+      "evidence": {
+        "id": "H03",
+        "path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-15-產業脈絡/mobile-map.png",
+        "contact_sheet": ".tmp/course-folder-audit-20260916/historical-contact-01.jpg",
+        "scope": "已檢視整張contactsheet中的畫面結構與可辨標題；不宣稱所有縮小文字逐字讀過，不重作網站互動驗收。"
+      },
+      "findings": [
+        "歷史UI／驗收記錄。部分畫面保留先前課綱或9/14行情，不能替代當前頁面／資料日期。"
+      ]
+    },
+    {
+      "path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-15-研究閉環/desktop-evidence.png",
+      "sha256": "be1f3b0095eca1374fb98e0d3b26fcbf61b0c71bd5f1e590e7aeb01e6190d18e",
+      "bytes": 276948,
+      "type": "png",
+      "dimensions": [
+        1440,
+        1000
+      ],
+      "review_date": "2026-09-16(Wed)",
+      "source_references": [
+        {
+          "file": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-15-研究閉環/verify-evidence.mjs",
+          "line": 32,
+          "excerpt": "await p.screenshot({path:dir+'/desktop-evidence.png'});await p.setViewportSize({width:375,height:812});await p.locator('nav a[href=\"#seg-evidence\"]').click();assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));await p.screenshot({path:dir+'/mobile-evidence.png'});"
+        }
+      ],
+      "corresponding_sources": [
+        "docs/self-media/lecture/新手投資講座/奎叔完整備課-2026-09-15.html",
+        "docs/self-media/lecture/新手投資講座/完整備課原生網站-驗收紀錄.md"
+      ],
+      "read_method": "historical_screenshot_visual",
+      "evidence": {
+        "id": "H04",
+        "path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-15-研究閉環/desktop-evidence.png",
+        "contact_sheet": ".tmp/course-folder-audit-20260916/historical-contact-01.jpg",
+        "scope": "已檢視整張contactsheet中的畫面結構與可辨標題；不宣稱所有縮小文字逐字讀過，不重作網站互動驗收。"
+      },
+      "findings": [
+        "歷史UI／驗收記錄。部分畫面保留先前課綱或9/14行情，不能替代當前頁面／資料日期。"
+      ]
+    },
+    {
+      "path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-15-研究閉環/desktop-final.png",
+      "sha256": "cd2b015699fd42a8ef9e897543845c5cfc81a2bd702232f33ba4aa872e07c826",
+      "bytes": 310289,
+      "type": "png",
+      "dimensions": [
+        1440,
+        1000
+      ],
+      "review_date": "2026-09-16(Wed)",
+      "source_references": [
+        {
+          "file": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-15-研究閉環/verify-ui.mjs",
+          "line": 26,
+          "excerpt": "await p.setViewportSize({width:1440,height:1000});await p.locator('nav a[href=\"#overview\"]').click();await p.screenshot({path:dir+'/desktop-final.png'});await p.locator('nav a[href=\"#seg-valuation\"]').click();await p.screenshot({path:dir+'/desktop-valuation.png'});"
+        }
+      ],
+      "corresponding_sources": [
+        "docs/self-media/lecture/新手投資講座/奎叔完整備課-2026-09-15.html",
+        "docs/self-media/lecture/新手投資講座/完整備課原生網站-驗收紀錄.md"
+      ],
+      "read_method": "historical_screenshot_visual",
+      "evidence": {
+        "id": "H05",
+        "path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-15-研究閉環/desktop-final.png",
+        "contact_sheet": ".tmp/course-folder-audit-20260916/historical-contact-02.jpg",
+        "scope": "已檢視整張contactsheet中的畫面結構與可辨標題；不宣稱所有縮小文字逐字讀過，不重作網站互動驗收。"
+      },
+      "findings": [
+        "歷史UI／驗收記錄。部分畫面保留先前課綱或9/14行情，不能替代當前頁面／資料日期。"
+      ]
+    },
+    {
+      "path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-15-研究閉環/desktop-map.png",
+      "sha256": "5e37360a919aadef37a35f516a0a3cbe1f0405d2964454f9028b1f52b78682f3",
+      "bytes": 392402,
+      "type": "png",
+      "dimensions": [
+        1440,
+        1000
+      ],
+      "review_date": "2026-09-16(Wed)",
+      "source_references": [
+        {
+          "file": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-15-研究閉環/verify-map.mjs",
+          "line": 19,
+          "excerpt": "await p.locator('nav a[href=\"#seg-map\"]').click();await p.screenshot({path:dir+'/desktop-map.png'});"
+        }
+      ],
+      "corresponding_sources": [
+        "docs/self-media/lecture/新手投資講座/奎叔完整備課-2026-09-15.html",
+        "docs/self-media/lecture/新手投資講座/完整備課原生網站-驗收紀錄.md"
+      ],
+      "read_method": "historical_screenshot_visual",
+      "evidence": {
+        "id": "H06",
+        "path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-15-研究閉環/desktop-map.png",
+        "contact_sheet": ".tmp/course-folder-audit-20260916/historical-contact-02.jpg",
+        "scope": "已檢視整張contactsheet中的畫面結構與可辨標題；不宣稱所有縮小文字逐字讀過，不重作網站互動驗收。"
+      },
+      "findings": [
+        "歷史UI／驗收記錄。部分畫面保留先前課綱或9/14行情，不能替代當前頁面／資料日期。"
+      ]
+    },
+    {
+      "path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-15-研究閉環/desktop-valuation.png",
+      "sha256": "63e21e6aac5bef3bd7ec7b477decb710c2d1ad1144425c4e3a58a5337531225e",
+      "bytes": 300257,
+      "type": "png",
+      "dimensions": [
+        1440,
+        1000
+      ],
+      "review_date": "2026-09-16(Wed)",
+      "source_references": [
+        {
+          "file": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-15-研究閉環/verify-ui.mjs",
+          "line": 26,
+          "excerpt": "await p.setViewportSize({width:1440,height:1000});await p.locator('nav a[href=\"#overview\"]').click();await p.screenshot({path:dir+'/desktop-final.png'});await p.locator('nav a[href=\"#seg-valuation\"]').click();await p.screenshot({path:dir+'/desktop-valuation.png'});"
+        }
+      ],
+      "corresponding_sources": [
+        "docs/self-media/lecture/新手投資講座/奎叔完整備課-2026-09-15.html",
+        "docs/self-media/lecture/新手投資講座/完整備課原生網站-驗收紀錄.md"
+      ],
+      "read_method": "historical_screenshot_visual",
+      "evidence": {
+        "id": "H07",
+        "path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-15-研究閉環/desktop-valuation.png",
+        "contact_sheet": ".tmp/course-folder-audit-20260916/historical-contact-02.jpg",
+        "scope": "已檢視整張contactsheet中的畫面結構與可辨標題；不宣稱所有縮小文字逐字讀過，不重作網站互動驗收。"
+      },
+      "findings": [
+        "歷史UI／驗收記錄。部分畫面保留先前課綱或9/14行情，不能替代當前頁面／資料日期。"
+      ]
+    },
+    {
+      "path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-15-研究閉環/mobile-evidence.png",
+      "sha256": "4d70674c852db651277374bf06ab3565f547afe64762d39cb221eb3552f93ef0",
+      "bytes": 149516,
+      "type": "png",
+      "dimensions": [
+        375,
+        812
+      ],
+      "review_date": "2026-09-16(Wed)",
+      "source_references": [
+        {
+          "file": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-15-研究閉環/verify-evidence.mjs",
+          "line": 32,
+          "excerpt": "await p.screenshot({path:dir+'/desktop-evidence.png'});await p.setViewportSize({width:375,height:812});await p.locator('nav a[href=\"#seg-evidence\"]').click();assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));await p.screenshot({path:dir+'/mobile-evidence.png'});"
+        }
+      ],
+      "corresponding_sources": [
+        "docs/self-media/lecture/新手投資講座/奎叔完整備課-2026-09-15.html",
+        "docs/self-media/lecture/新手投資講座/完整備課原生網站-驗收紀錄.md"
+      ],
+      "read_method": "historical_screenshot_visual",
+      "evidence": {
+        "id": "H08",
+        "path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-15-研究閉環/mobile-evidence.png",
+        "contact_sheet": ".tmp/course-folder-audit-20260916/historical-contact-02.jpg",
+        "scope": "已檢視整張contactsheet中的畫面結構與可辨標題；不宣稱所有縮小文字逐字讀過，不重作網站互動驗收。"
+      },
+      "findings": [
+        "歷史UI／驗收記錄。部分畫面保留先前課綱或9/14行情，不能替代當前頁面／資料日期。"
+      ]
+    },
+    {
+      "path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-15-研究閉環/mobile-map.png",
+      "sha256": "4a714d765838c13eca89e721fa9207a7cafa05804669679ba1f87d83ca4a15f7",
+      "bytes": 140429,
+      "type": "png",
+      "dimensions": [
+        375,
+        812
+      ],
+      "review_date": "2026-09-16(Wed)",
+      "source_references": [
+        {
+          "file": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-15-研究閉環/verify-map.mjs",
+          "line": 20,
+          "excerpt": "await p.setViewportSize({width:375,height:812});await p.locator('nav a[href=\"#seg-map\"]').click();assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);assert.equal(await p.locator('#seg-map .flowdiagram').evaluate(e=>e.scrollWidth<=e.clientWidth),true);await p.screenshot({path:dir+'/mobile-map.png'});"
+        }
+      ],
+      "corresponding_sources": [
+        "docs/self-media/lecture/新手投資講座/奎叔完整備課-2026-09-15.html",
+        "docs/self-media/lecture/新手投資講座/完整備課原生網站-驗收紀錄.md"
+      ],
+      "read_method": "historical_screenshot_visual",
+      "evidence": {
+        "id": "H09",
+        "path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-15-研究閉環/mobile-map.png",
+        "contact_sheet": ".tmp/course-folder-audit-20260916/historical-contact-03.jpg",
+        "scope": "已檢視整張contactsheet中的畫面結構與可辨標題；不宣稱所有縮小文字逐字讀過，不重作網站互動驗收。"
+      },
+      "findings": [
+        "歷史UI／驗收記錄。部分畫面保留先前課綱或9/14行情，不能替代當前頁面／資料日期。"
+      ]
+    },
+    {
+      "path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/desktop-evidence.png",
+      "sha256": "e7658d4f38b2b794f173f946711456c96405fd0170b6be1d05281ba3f2d97b5a",
+      "bytes": 225233,
+      "type": "png",
+      "dimensions": [
+        1440,
+        1000
+      ],
+      "review_date": "2026-09-16(Wed)",
+      "source_references": [
+        {
+          "file": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-15-研究閉環/verify-evidence.mjs",
+          "line": 32,
+          "excerpt": "await p.screenshot({path:dir+'/desktop-evidence.png'});await p.setViewportSize({width:375,height:812});await p.locator('nav a[href=\"#seg-evidence\"]').click();assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));await p.screenshot({path:dir+'/mobile-evidence.png'});"
+        }
+      ],
+      "corresponding_sources": [
+        "docs/self-media/lecture/新手投資講座/奎叔完整備課-2026-09-15.html",
+        "docs/self-media/lecture/新手投資講座/完整備課原生網站-驗收紀錄.md"
+      ],
+      "read_method": "historical_screenshot_visual",
+      "evidence": {
+        "id": "H10",
+        "path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/desktop-evidence.png",
+        "contact_sheet": ".tmp/course-folder-audit-20260916/historical-contact-03.jpg",
+        "scope": "已檢視整張contactsheet中的畫面結構與可辨標題；不宣稱所有縮小文字逐字讀過，不重作網站互動驗收。"
+      },
+      "findings": [
+        "歷史UI／驗收記錄。部分畫面保留先前課綱或9/14行情，不能替代當前頁面／資料日期。"
+      ]
+    },
+    {
+      "path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/desktop-final.png",
+      "sha256": "c37663326c9e5cd54840353936b6f2da00a3657993435885967c82789c80ced7",
+      "bytes": 311597,
+      "type": "png",
+      "dimensions": [
+        1440,
+        1000
+      ],
+      "review_date": "2026-09-16(Wed)",
+      "source_references": [
+        {
+          "file": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-15-研究閉環/verify-ui.mjs",
+          "line": 26,
+          "excerpt": "await p.setViewportSize({width:1440,height:1000});await p.locator('nav a[href=\"#overview\"]').click();await p.screenshot({path:dir+'/desktop-final.png'});await p.locator('nav a[href=\"#seg-valuation\"]').click();await p.screenshot({path:dir+'/desktop-valuation.png'});"
+        }
+      ],
+      "corresponding_sources": [
+        "docs/self-media/lecture/新手投資講座/奎叔完整備課-2026-09-15.html",
+        "docs/self-media/lecture/新手投資講座/完整備課原生網站-驗收紀錄.md"
+      ],
+      "read_method": "historical_screenshot_visual",
+      "evidence": {
+        "id": "H11",
+        "path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/desktop-final.png",
+        "contact_sheet": ".tmp/course-folder-audit-20260916/historical-contact-03.jpg",
+        "scope": "已檢視整張contactsheet中的畫面結構與可辨標題；不宣稱所有縮小文字逐字讀過，不重作網站互動驗收。"
+      },
+      "findings": [
+        "歷史UI／驗收記錄。部分畫面保留先前課綱或9/14行情，不能替代當前頁面／資料日期。"
+      ]
+    },
+    {
+      "path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/desktop-intro.png",
+      "sha256": "2ec66f0e586bdfb0c3455255c746101213913391c5f80336efcf930039bfb010",
+      "bytes": 300632,
+      "type": "png",
+      "dimensions": [
+        1440,
+        1000
+      ],
+      "review_date": "2026-09-16(Wed)",
+      "source_references": [],
+      "corresponding_sources": [
+        "docs/self-media/lecture/新手投資講座/奎叔完整備課-2026-09-15.html",
+        "docs/self-media/lecture/新手投資講座/完整備課原生網站-驗收紀錄.md"
+      ],
+      "read_method": "historical_screenshot_visual",
+      "evidence": {
+        "id": "H12",
+        "path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/desktop-intro.png",
+        "contact_sheet": ".tmp/course-folder-audit-20260916/historical-contact-03.jpg",
+        "scope": "已檢視整張contactsheet中的畫面結構與可辨標題；不宣稱所有縮小文字逐字讀過，不重作網站互動驗收。"
+      },
+      "findings": [
+        "歷史UI／驗收記錄。部分畫面保留先前課綱或9/14行情，不能替代當前頁面／資料日期。"
+      ]
+    },
+    {
+      "path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/desktop-map.png",
+      "sha256": "8251e8f05218e3817588ba4fdd1129a0ac6571a7a6a615ce248cf5f782ae5c77",
+      "bytes": 400217,
+      "type": "png",
+      "dimensions": [
+        1440,
+        1000
+      ],
+      "review_date": "2026-09-16(Wed)",
+      "source_references": [
+        {
+          "file": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-15-研究閉環/verify-map.mjs",
+          "line": 19,
+          "excerpt": "await p.locator('nav a[href=\"#seg-map\"]').click();await p.screenshot({path:dir+'/desktop-map.png'});"
+        }
+      ],
+      "corresponding_sources": [
+        "docs/self-media/lecture/新手投資講座/奎叔完整備課-2026-09-15.html",
+        "docs/self-media/lecture/新手投資講座/完整備課原生網站-驗收紀錄.md"
+      ],
+      "read_method": "historical_screenshot_visual",
+      "evidence": {
+        "id": "H13",
+        "path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/desktop-map.png",
+        "contact_sheet": ".tmp/course-folder-audit-20260916/historical-contact-04.jpg",
+        "scope": "已檢視整張contactsheet中的畫面結構與可辨標題；不宣稱所有縮小文字逐字讀過，不重作網站互動驗收。"
+      },
+      "findings": [
+        "歷史UI／驗收記錄。部分畫面保留先前課綱或9/14行情，不能替代當前頁面／資料日期。"
+      ]
+    },
+    {
+      "path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/local-inline-game-current/01-inline-start.png",
+      "sha256": "f13ec34ff8b72d7268ce46d938a77fe48581969575ced9ad4d5b60821e191d31",
+      "bytes": 102628,
+      "type": "png",
+      "dimensions": [
+        1440,
+        1000
+      ],
+      "review_date": "2026-09-16(Wed)",
+      "source_references": [
+        {
+          "file": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/native-inline-game/result.json",
+          "line": 72,
+          "excerpt": "    \"01-inline-start.png\","
+        },
+        {
+          "file": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/local-inline-game-current/result.json",
+          "line": 71,
+          "excerpt": "    \"01-inline-start.png\","
+        },
+        {
+          "file": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/local-inline-game-normal/result.json",
+          "line": 72,
+          "excerpt": "    \"01-inline-start.png\","
+        }
+      ],
+      "corresponding_sources": [
+        "docs/self-media/lecture/新手投資講座/奎叔完整備課-2026-09-15.html",
+        "docs/self-media/lecture/新手投資講座/完整備課原生網站-驗收紀錄.md"
+      ],
+      "read_method": "historical_screenshot_visual",
+      "evidence": {
+        "id": "H14",
+        "path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/local-inline-game-current/01-inline-start.png",
+        "contact_sheet": ".tmp/course-folder-audit-20260916/historical-contact-04.jpg",
+        "scope": "已檢視整張contactsheet中的畫面結構與可辨標題；不宣稱所有縮小文字逐字讀過，不重作網站互動驗收。"
+      },
+      "findings": [
+        "歷史UI／驗收記錄。部分畫面保留先前課綱或9/14行情，不能替代當前頁面／資料日期。"
+      ]
+    },
+    {
+      "path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/local-inline-game-current/08-inline-expired.png",
+      "sha256": "bd9f2df9612a63149e71e9099b9a5428f52339425dcb66ea8ab7dc63b428dec8",
+      "bytes": 115652,
+      "type": "png",
+      "dimensions": [
+        1440,
+        1000
+      ],
+      "review_date": "2026-09-16(Wed)",
+      "source_references": [
+        {
+          "file": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/native-inline-game/result.json",
+          "line": 73,
+          "excerpt": "    \"08-inline-expired.png\","
+        },
+        {
+          "file": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/local-inline-game-current/result.json",
+          "line": 72,
+          "excerpt": "    \"08-inline-expired.png\","
+        },
+        {
+          "file": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/local-inline-game-normal/result.json",
+          "line": 73,
+          "excerpt": "    \"08-inline-expired.png\","
+        }
+      ],
+      "corresponding_sources": [
+        "docs/self-media/lecture/新手投資講座/奎叔完整備課-2026-09-15.html",
+        "docs/self-media/lecture/新手投資講座/完整備課原生網站-驗收紀錄.md"
+      ],
+      "read_method": "historical_screenshot_visual",
+      "evidence": {
+        "id": "H15",
+        "path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/local-inline-game-current/08-inline-expired.png",
+        "contact_sheet": ".tmp/course-folder-audit-20260916/historical-contact-04.jpg",
+        "scope": "已檢視整張contactsheet中的畫面結構與可辨標題；不宣稱所有縮小文字逐字讀過，不重作網站互動驗收。"
+      },
+      "findings": [
+        "歷史UI／驗收記錄。部分畫面保留先前課綱或9/14行情，不能替代當前頁面／資料日期。"
+      ]
+    },
+    {
+      "path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/local-inline-game-current/12-inline-manual-reveal.png",
+      "sha256": "f399ff8e26442e0ee66c8dc10b11166f125025a34f4bd9a9cfbfabf68a06b9c3",
+      "bytes": 159647,
+      "type": "png",
+      "dimensions": [
+        1440,
+        1000
+      ],
+      "review_date": "2026-09-16(Wed)",
+      "source_references": [
+        {
+          "file": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/native-inline-game/result.json",
+          "line": 74,
+          "excerpt": "    \"12-inline-manual-reveal.png\""
+        },
+        {
+          "file": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/local-inline-game-current/result.json",
+          "line": 73,
+          "excerpt": "    \"12-inline-manual-reveal.png\""
+        },
+        {
+          "file": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/local-inline-game-normal/result.json",
+          "line": 74,
+          "excerpt": "    \"12-inline-manual-reveal.png\""
+        }
+      ],
+      "corresponding_sources": [
+        "docs/self-media/lecture/新手投資講座/奎叔完整備課-2026-09-15.html",
+        "docs/self-media/lecture/新手投資講座/完整備課原生網站-驗收紀錄.md"
+      ],
+      "read_method": "historical_screenshot_visual",
+      "evidence": {
+        "id": "H16",
+        "path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/local-inline-game-current/12-inline-manual-reveal.png",
+        "contact_sheet": ".tmp/course-folder-audit-20260916/historical-contact-04.jpg",
+        "scope": "已檢視整張contactsheet中的畫面結構與可辨標題；不宣稱所有縮小文字逐字讀過，不重作網站互動驗收。"
+      },
+      "findings": [
+        "歷史UI／驗收記錄。部分畫面保留先前課綱或9/14行情，不能替代當前頁面／資料日期。"
+      ]
+    },
+    {
+      "path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/local-inline-game-normal/01-inline-start.png",
+      "sha256": "f13ec34ff8b72d7268ce46d938a77fe48581969575ced9ad4d5b60821e191d31",
+      "bytes": 102628,
+      "type": "png",
+      "duplicate_of": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/local-inline-game-current/01-inline-start.png",
+      "review_date": "2026-09-16(Wed)",
+      "source_references": [
+        {
+          "file": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/native-inline-game/result.json",
+          "line": 72,
+          "excerpt": "    \"01-inline-start.png\","
+        },
+        {
+          "file": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/local-inline-game-current/result.json",
+          "line": 71,
+          "excerpt": "    \"01-inline-start.png\","
+        },
+        {
+          "file": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/local-inline-game-normal/result.json",
+          "line": 72,
+          "excerpt": "    \"01-inline-start.png\","
+        }
+      ],
+      "corresponding_sources": [],
+      "read_method": "duplicate",
+      "evidence": {
+        "sha256_equal_to": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/local-inline-game-current/01-inline-start.png",
+        "scope": "以完整SHA-256相等沿用對應獨特檔案結果，未重複視讀"
+      },
+      "findings": [
+        "完全相同副本；沿用duplicate_of之結論。"
+      ]
+    },
+    {
+      "path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/local-inline-game-normal/08-inline-expired.png",
+      "sha256": "bd9f2df9612a63149e71e9099b9a5428f52339425dcb66ea8ab7dc63b428dec8",
+      "bytes": 115652,
+      "type": "png",
+      "duplicate_of": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/local-inline-game-current/08-inline-expired.png",
+      "review_date": "2026-09-16(Wed)",
+      "source_references": [
+        {
+          "file": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/native-inline-game/result.json",
+          "line": 73,
+          "excerpt": "    \"08-inline-expired.png\","
+        },
+        {
+          "file": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/local-inline-game-current/result.json",
+          "line": 72,
+          "excerpt": "    \"08-inline-expired.png\","
+        },
+        {
+          "file": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/local-inline-game-normal/result.json",
+          "line": 73,
+          "excerpt": "    \"08-inline-expired.png\","
+        }
+      ],
+      "corresponding_sources": [],
+      "read_method": "duplicate",
+      "evidence": {
+        "sha256_equal_to": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/local-inline-game-current/08-inline-expired.png",
+        "scope": "以完整SHA-256相等沿用對應獨特檔案結果，未重複視讀"
+      },
+      "findings": [
+        "完全相同副本；沿用duplicate_of之結論。"
+      ]
+    },
+    {
+      "path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/local-inline-game-normal/12-inline-manual-reveal.png",
+      "sha256": "f399ff8e26442e0ee66c8dc10b11166f125025a34f4bd9a9cfbfabf68a06b9c3",
+      "bytes": 159647,
+      "type": "png",
+      "duplicate_of": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/local-inline-game-current/12-inline-manual-reveal.png",
+      "review_date": "2026-09-16(Wed)",
+      "source_references": [
+        {
+          "file": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/native-inline-game/result.json",
+          "line": 74,
+          "excerpt": "    \"12-inline-manual-reveal.png\""
+        },
+        {
+          "file": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/local-inline-game-current/result.json",
+          "line": 73,
+          "excerpt": "    \"12-inline-manual-reveal.png\""
+        },
+        {
+          "file": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/local-inline-game-normal/result.json",
+          "line": 74,
+          "excerpt": "    \"12-inline-manual-reveal.png\""
+        }
+      ],
+      "corresponding_sources": [],
+      "read_method": "duplicate",
+      "evidence": {
+        "sha256_equal_to": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/local-inline-game-current/12-inline-manual-reveal.png",
+        "scope": "以完整SHA-256相等沿用對應獨特檔案結果，未重複視讀"
+      },
+      "findings": [
+        "完全相同副本；沿用duplicate_of之結論。"
+      ]
+    },
+    {
+      "path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/mobile-evidence.png",
+      "sha256": "89b683df00ce03c8d316cc1fa4a94df91d9b69d1b0eb9f378cf10d4f9b897d4e",
+      "bytes": 149167,
+      "type": "png",
+      "dimensions": [
+        375,
+        812
+      ],
+      "review_date": "2026-09-16(Wed)",
+      "source_references": [
+        {
+          "file": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-15-研究閉環/verify-evidence.mjs",
+          "line": 32,
+          "excerpt": "await p.screenshot({path:dir+'/desktop-evidence.png'});await p.setViewportSize({width:375,height:812});await p.locator('nav a[href=\"#seg-evidence\"]').click();assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));await p.screenshot({path:dir+'/mobile-evidence.png'});"
+        }
+      ],
+      "corresponding_sources": [
+        "docs/self-media/lecture/新手投資講座/奎叔完整備課-2026-09-15.html",
+        "docs/self-media/lecture/新手投資講座/完整備課原生網站-驗收紀錄.md"
+      ],
+      "read_method": "historical_screenshot_visual",
+      "evidence": {
+        "id": "H17",
+        "path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/mobile-evidence.png",
+        "contact_sheet": ".tmp/course-folder-audit-20260916/historical-contact-05.jpg",
+        "scope": "已檢視整張contactsheet中的畫面結構與可辨標題；不宣稱所有縮小文字逐字讀過，不重作網站互動驗收。"
+      },
+      "findings": [
+        "歷史UI／驗收記錄。部分畫面保留先前課綱或9/14行情，不能替代當前頁面／資料日期。"
+      ]
+    },
+    {
+      "path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/mobile-intro.png",
+      "sha256": "abc5e0936d03168117cb47a28e3709a09ca7243bc71c8f5d80fdb5b452474c6f",
+      "bytes": 115477,
+      "type": "png",
+      "dimensions": [
+        375,
+        812
+      ],
+      "review_date": "2026-09-16(Wed)",
+      "source_references": [],
+      "corresponding_sources": [
+        "docs/self-media/lecture/新手投資講座/奎叔完整備課-2026-09-15.html",
+        "docs/self-media/lecture/新手投資講座/完整備課原生網站-驗收紀錄.md"
+      ],
+      "read_method": "historical_screenshot_visual",
+      "evidence": {
+        "id": "H18",
+        "path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/mobile-intro.png",
+        "contact_sheet": ".tmp/course-folder-audit-20260916/historical-contact-05.jpg",
+        "scope": "已檢視整張contactsheet中的畫面結構與可辨標題；不宣稱所有縮小文字逐字讀過，不重作網站互動驗收。"
+      },
+      "findings": [
+        "歷史UI／驗收記錄。部分畫面保留先前課綱或9/14行情，不能替代當前頁面／資料日期。"
+      ]
+    },
+    {
+      "path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/mobile-map.png",
+      "sha256": "9589cef8be8d270354b454c9996bd14b4de15e50937270f6421a0b1b955d30b4",
+      "bytes": 141855,
+      "type": "png",
+      "dimensions": [
+        375,
+        812
+      ],
+      "review_date": "2026-09-16(Wed)",
+      "source_references": [
+        {
+          "file": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-15-研究閉環/verify-map.mjs",
+          "line": 20,
+          "excerpt": "await p.setViewportSize({width:375,height:812});await p.locator('nav a[href=\"#seg-map\"]').click();assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);assert.equal(await p.locator('#seg-map .flowdiagram').evaluate(e=>e.scrollWidth<=e.clientWidth),true);await p.screenshot({path:dir+'/mobile-map.png'});"
+        }
+      ],
+      "corresponding_sources": [
+        "docs/self-media/lecture/新手投資講座/奎叔完整備課-2026-09-15.html",
+        "docs/self-media/lecture/新手投資講座/完整備課原生網站-驗收紀錄.md"
+      ],
+      "read_method": "historical_screenshot_visual",
+      "evidence": {
+        "id": "H19",
+        "path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/mobile-map.png",
+        "contact_sheet": ".tmp/course-folder-audit-20260916/historical-contact-05.jpg",
+        "scope": "已檢視整張contactsheet中的畫面結構與可辨標題；不宣稱所有縮小文字逐字讀過，不重作網站互動驗收。"
+      },
+      "findings": [
+        "歷史UI／驗收記錄。部分畫面保留先前課綱或9/14行情，不能替代當前頁面／資料日期。"
+      ]
+    },
+    {
+      "path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/native-desktop-evidence.png",
+      "sha256": "e7658d4f38b2b794f173f946711456c96405fd0170b6be1d05281ba3f2d97b5a",
+      "bytes": 225233,
+      "type": "png",
+      "duplicate_of": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/desktop-evidence.png",
+      "review_date": "2026-09-16(Wed)",
+      "source_references": [],
+      "corresponding_sources": [],
+      "read_method": "duplicate",
+      "evidence": {
+        "sha256_equal_to": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/desktop-evidence.png",
+        "scope": "以完整SHA-256相等沿用對應獨特檔案結果，未重複視讀"
+      },
+      "findings": [
+        "完全相同副本；沿用duplicate_of之結論。"
+      ]
+    },
+    {
+      "path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/native-desktop-final.png",
+      "sha256": "c37663326c9e5cd54840353936b6f2da00a3657993435885967c82789c80ced7",
+      "bytes": 311597,
+      "type": "png",
+      "duplicate_of": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/desktop-final.png",
+      "review_date": "2026-09-16(Wed)",
+      "source_references": [],
+      "corresponding_sources": [],
+      "read_method": "duplicate",
+      "evidence": {
+        "sha256_equal_to": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/desktop-final.png",
+        "scope": "以完整SHA-256相等沿用對應獨特檔案結果，未重複視讀"
+      },
+      "findings": [
+        "完全相同副本；沿用duplicate_of之結論。"
+      ]
+    },
+    {
+      "path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/native-desktop-intro.png",
+      "sha256": "2ec66f0e586bdfb0c3455255c746101213913391c5f80336efcf930039bfb010",
+      "bytes": 300632,
+      "type": "png",
+      "duplicate_of": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/desktop-intro.png",
+      "review_date": "2026-09-16(Wed)",
+      "source_references": [],
+      "corresponding_sources": [],
+      "read_method": "duplicate",
+      "evidence": {
+        "sha256_equal_to": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/desktop-intro.png",
+        "scope": "以完整SHA-256相等沿用對應獨特檔案結果，未重複視讀"
+      },
+      "findings": [
+        "完全相同副本；沿用duplicate_of之結論。"
+      ]
+    },
+    {
+      "path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/native-inline-game/01-inline-start.png",
+      "sha256": "f13ec34ff8b72d7268ce46d938a77fe48581969575ced9ad4d5b60821e191d31",
+      "bytes": 102628,
+      "type": "png",
+      "duplicate_of": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/local-inline-game-current/01-inline-start.png",
+      "review_date": "2026-09-16(Wed)",
+      "source_references": [
+        {
+          "file": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/native-inline-game/result.json",
+          "line": 72,
+          "excerpt": "    \"01-inline-start.png\","
+        },
+        {
+          "file": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/local-inline-game-current/result.json",
+          "line": 71,
+          "excerpt": "    \"01-inline-start.png\","
+        },
+        {
+          "file": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/local-inline-game-normal/result.json",
+          "line": 72,
+          "excerpt": "    \"01-inline-start.png\","
+        }
+      ],
+      "corresponding_sources": [],
+      "read_method": "duplicate",
+      "evidence": {
+        "sha256_equal_to": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/local-inline-game-current/01-inline-start.png",
+        "scope": "以完整SHA-256相等沿用對應獨特檔案結果，未重複視讀"
+      },
+      "findings": [
+        "完全相同副本；沿用duplicate_of之結論。"
+      ]
+    },
+    {
+      "path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/native-inline-game/08-inline-expired.png",
+      "sha256": "bd9f2df9612a63149e71e9099b9a5428f52339425dcb66ea8ab7dc63b428dec8",
+      "bytes": 115652,
+      "type": "png",
+      "duplicate_of": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/local-inline-game-current/08-inline-expired.png",
+      "review_date": "2026-09-16(Wed)",
+      "source_references": [
+        {
+          "file": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/native-inline-game/result.json",
+          "line": 73,
+          "excerpt": "    \"08-inline-expired.png\","
+        },
+        {
+          "file": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/local-inline-game-current/result.json",
+          "line": 72,
+          "excerpt": "    \"08-inline-expired.png\","
+        },
+        {
+          "file": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/local-inline-game-normal/result.json",
+          "line": 73,
+          "excerpt": "    \"08-inline-expired.png\","
+        }
+      ],
+      "corresponding_sources": [],
+      "read_method": "duplicate",
+      "evidence": {
+        "sha256_equal_to": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/local-inline-game-current/08-inline-expired.png",
+        "scope": "以完整SHA-256相等沿用對應獨特檔案結果，未重複視讀"
+      },
+      "findings": [
+        "完全相同副本；沿用duplicate_of之結論。"
+      ]
+    },
+    {
+      "path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/native-inline-game/12-inline-manual-reveal.png",
+      "sha256": "f399ff8e26442e0ee66c8dc10b11166f125025a34f4bd9a9cfbfabf68a06b9c3",
+      "bytes": 159647,
+      "type": "png",
+      "duplicate_of": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/local-inline-game-current/12-inline-manual-reveal.png",
+      "review_date": "2026-09-16(Wed)",
+      "source_references": [
+        {
+          "file": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/native-inline-game/result.json",
+          "line": 74,
+          "excerpt": "    \"12-inline-manual-reveal.png\""
+        },
+        {
+          "file": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/local-inline-game-current/result.json",
+          "line": 73,
+          "excerpt": "    \"12-inline-manual-reveal.png\""
+        },
+        {
+          "file": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/local-inline-game-normal/result.json",
+          "line": 74,
+          "excerpt": "    \"12-inline-manual-reveal.png\""
+        }
+      ],
+      "corresponding_sources": [],
+      "read_method": "duplicate",
+      "evidence": {
+        "sha256_equal_to": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/local-inline-game-current/12-inline-manual-reveal.png",
+        "scope": "以完整SHA-256相等沿用對應獨特檔案結果，未重複視讀"
+      },
+      "findings": [
+        "完全相同副本；沿用duplicate_of之結論。"
+      ]
+    },
+    {
+      "path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/native-mobile-evidence.png",
+      "sha256": "89b683df00ce03c8d316cc1fa4a94df91d9b69d1b0eb9f378cf10d4f9b897d4e",
+      "bytes": 149167,
+      "type": "png",
+      "duplicate_of": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/mobile-evidence.png",
+      "review_date": "2026-09-16(Wed)",
+      "source_references": [],
+      "corresponding_sources": [],
+      "read_method": "duplicate",
+      "evidence": {
+        "sha256_equal_to": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/mobile-evidence.png",
+        "scope": "以完整SHA-256相等沿用對應獨特檔案結果，未重複視讀"
+      },
+      "findings": [
+        "完全相同副本；沿用duplicate_of之結論。"
+      ]
+    },
+    {
+      "path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/native-mobile-intro.png",
+      "sha256": "abc5e0936d03168117cb47a28e3709a09ca7243bc71c8f5d80fdb5b452474c6f",
+      "bytes": 115477,
+      "type": "png",
+      "duplicate_of": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/mobile-intro.png",
+      "review_date": "2026-09-16(Wed)",
+      "source_references": [],
+      "corresponding_sources": [],
+      "read_method": "duplicate",
+      "evidence": {
+        "sha256_equal_to": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/mobile-intro.png",
+        "scope": "以完整SHA-256相等沿用對應獨特檔案結果，未重複視讀"
+      },
+      "findings": [
+        "完全相同副本；沿用duplicate_of之結論。"
+      ]
+    },
+    {
+      "path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/native-sandbox-game/01-sandbox-start.png",
+      "sha256": "f13ec34ff8b72d7268ce46d938a77fe48581969575ced9ad4d5b60821e191d31",
+      "bytes": 102628,
+      "type": "png",
+      "duplicate_of": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/local-inline-game-current/01-inline-start.png",
+      "review_date": "2026-09-16(Wed)",
+      "source_references": [
+        {
+          "file": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/sandbox-game-verification/README.md",
+          "line": 10,
+          "excerpt": "- 其他 body 內容均 inert，畫面四角與中心命中投影遮罩；已人工檢視 `01-sandbox-start.png`，沒有私稿或結局穿透。"
+        }
+      ],
+      "corresponding_sources": [],
+      "read_method": "duplicate",
+      "evidence": {
+        "sha256_equal_to": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/local-inline-game-current/01-inline-start.png",
+        "scope": "以完整SHA-256相等沿用對應獨特檔案結果，未重複視讀"
+      },
+      "findings": [
+        "完全相同副本；沿用duplicate_of之結論。"
+      ]
+    },
+    {
+      "path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/sandbox-game-verification/01-sandbox-start.png",
+      "sha256": "f13ec34ff8b72d7268ce46d938a77fe48581969575ced9ad4d5b60821e191d31",
+      "bytes": 102628,
+      "type": "png",
+      "duplicate_of": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/local-inline-game-current/01-inline-start.png",
+      "review_date": "2026-09-16(Wed)",
+      "source_references": [
+        {
+          "file": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/sandbox-game-verification/README.md",
+          "line": 10,
+          "excerpt": "- 其他 body 內容均 inert，畫面四角與中心命中投影遮罩；已人工檢視 `01-sandbox-start.png`，沒有私稿或結局穿透。"
+        }
+      ],
+      "corresponding_sources": [],
+      "read_method": "duplicate",
+      "evidence": {
+        "sha256_equal_to": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/local-inline-game-current/01-inline-start.png",
+        "scope": "以完整SHA-256相等沿用對應獨特檔案結果，未重複視讀"
+      },
+      "findings": [
+        "完全相同副本；沿用duplicate_of之結論。"
+      ]
+    },
+    {
+      "path": "docs/self-media/lecture/新手投資講座/新手投資講座-01-股票還是公司.png",
+      "sha256": "598e0375575c5cf8d7d8d540a5db178799368278c4c18199989c0fae1a400d14",
+      "bytes": 352084,
+      "type": "png",
+      "dimensions": [
+        2160,
+        2160
+      ],
+      "review_date": "2026-09-16(Wed)",
+      "source_references": [
+        {
+          "file": "docs/self-media/lecture/新手投資講座/9月20日資料使用索引.md",
+          "line": 17,
+          "excerpt": "- [方形主宣傳圖](./新手投資講座-01-股票還是公司.png)／[方形課程實作圖](./新手投資講座-02-課後一個月練習.png)：檔名沿用以免既有連結失效，圖片內容已更新，不再是舊財商海報。"
+        },
+        {
+          "file": "docs/self-media/lecture/新手投資講座/render-materials.mjs",
+          "line": 21,
+          "excerpt": "    { key: 'square', html: '新手投資講座-雙海報.html', height: 1080, names: ['新手投資講座-01-股票還是公司.png', '新手投資講座-02-課後一個月練習.png'] },"
+        }
+      ],
+      "corresponding_sources": [
+        "docs/self-media/lecture/新手投資講座/新手投資講座-雙海報.html",
+        "docs/self-media/lecture/新手投資講座/render-materials.mjs"
+      ],
+      "read_method": "full_image_visual",
+      "evidence": {
+        "viewed_original_path": "docs/self-media/lecture/新手投資講座/新手投資講座-01-股票還是公司.png",
+        "scope": "單張完整圖視讀，非contactsheet"
+      },
+      "findings": [
+        "現行招生圖片：14:00–16:30、D教室、150分鐘、奎叔90＋理財好望角分桌60正確；未見明顯裁切。",
+        "F2：圖片仍以AI伺服器／CCL／重電主軸，與最新年底觀察主線層級需同步。"
+      ]
+    },
+    {
+      "path": "docs/self-media/lecture/新手投資講座/新手投資講座-02-課後一個月練習.png",
+      "sha256": "ecdc441f4626aa0e4444a114073304b2e114f0c25fa7cbe58fc3064a20eb25c1",
+      "bytes": 395436,
+      "type": "png",
+      "dimensions": [
+        2160,
+        2160
+      ],
+      "review_date": "2026-09-16(Wed)",
+      "source_references": [
+        {
+          "file": "docs/self-media/lecture/新手投資講座/9月20日資料使用索引.md",
+          "line": 17,
+          "excerpt": "- [方形主宣傳圖](./新手投資講座-01-股票還是公司.png)／[方形課程實作圖](./新手投資講座-02-課後一個月練習.png)：檔名沿用以免既有連結失效，圖片內容已更新，不再是舊財商海報。"
+        },
+        {
+          "file": "docs/self-media/lecture/新手投資講座/render-materials.mjs",
+          "line": 21,
+          "excerpt": "    { key: 'square', html: '新手投資講座-雙海報.html', height: 1080, names: ['新手投資講座-01-股票還是公司.png', '新手投資講座-02-課後一個月練習.png'] },"
+        }
+      ],
+      "corresponding_sources": [
+        "docs/self-media/lecture/新手投資講座/新手投資講座-雙海報.html",
+        "docs/self-media/lecture/新手投資講座/render-materials.mjs"
+      ],
+      "read_method": "full_image_visual",
+      "evidence": {
+        "viewed_original_path": "docs/self-media/lecture/新手投資講座/新手投資講座-02-課後一個月練習.png",
+        "scope": "單張完整圖視讀，非contactsheet"
+      },
+      "findings": [
+        "現行招生圖片：14:00–16:30、D教室、150分鐘、奎叔90＋理財好望角分桌60正確；未見明顯裁切。",
+        "F2：圖片仍以AI伺服器／CCL／重電主軸，與最新年底觀察主線層級需同步。"
+      ]
+    },
+    {
+      "path": "docs/self-media/lecture/新手投資講座/新手投資講座-招生簡章-150分鐘-2026-09-14.pdf",
+      "sha256": "68f8eb88075223598897f3d13997c3394d6c2475d452a4eb444c2b030a2d3113",
+      "bytes": 2500816,
+      "type": "pdf",
+      "page_count": 2,
+      "text_file": ".tmp/course-folder-audit-20260916/pdf-68f8eb8807.txt",
+      "text_chars": 1246,
+      "review_date": "2026-09-16(Wed)",
+      "source_references": [
+        {
+          "file": "docs/self-media/lecture/新手投資講座/9月20日資料使用索引.md",
+          "line": 15,
+          "excerpt": "- [招生簡章 PDF](./新手投資講座-招生簡章-150分鐘-2026-09-14.pdf)：兩頁，已改為現行產業地圖課綱，內有地圖及報名連結。[固定檔名版本](./新手投資講座-招生簡章-2026-09-20.pdf)內容相同。"
+        },
+        {
+          "file": "docs/self-media/lecture/新手投資講座/render-materials.mjs",
+          "line": 59,
+          "excerpt": "    await copyFile(file, join(output, '新手投資講座-招生簡章-150分鐘-2026-09-14.pdf'))"
+        }
+      ],
+      "corresponding_sources": [
+        "docs/self-media/lecture/新手投資講座/新手投資講座-招生簡章-PDF版.html",
+        "docs/self-media/lecture/新手投資講座/render-materials.mjs"
+      ],
+      "read_method": "full_pdf_text+visual",
+      "evidence": {
+        "full_text": ".tmp/course-folder-audit-20260916/pdf-68f8eb8807.txt",
+        "visual_pages": [
+          ".tmp/course-folder-audit-20260916/pdf-68f8eb8807/page-01.png",
+          ".tmp/course-folder-audit-20260916/pdf-68f8eb8807/page-02.png"
+        ],
+        "pages_individually_viewed": [
+          1,
+          2
+        ]
+      },
+      "findings": [
+        "14:00–16:30、D教室、150分鐘、上下半場角色一致；2頁可讀無明顯裁切。",
+        "F2：仍以AI伺服器→高階CCL及重電對照作招生承諾，須與新版年底主線同步。"
+      ]
+    },
+    {
+      "path": "docs/self-media/lecture/新手投資講座/新手投資講座-招生簡章-2026-09-20.pdf",
+      "sha256": "68f8eb88075223598897f3d13997c3394d6c2475d452a4eb444c2b030a2d3113",
+      "bytes": 2500816,
+      "type": "pdf",
+      "duplicate_of": "docs/self-media/lecture/新手投資講座/新手投資講座-招生簡章-150分鐘-2026-09-14.pdf",
+      "review_date": "2026-09-16(Wed)",
+      "source_references": [
+        {
+          "file": "docs/self-media/lecture/新手投資講座/9月20日資料使用索引.md",
+          "line": 15,
+          "excerpt": "- [招生簡章 PDF](./新手投資講座-招生簡章-150分鐘-2026-09-14.pdf)：兩頁，已改為現行產業地圖課綱，內有地圖及報名連結。[固定檔名版本](./新手投資講座-招生簡章-2026-09-20.pdf)內容相同。"
+        },
+        {
+          "file": "docs/self-media/lecture/新手投資講座/render-materials.mjs",
+          "line": 57,
+          "excerpt": "    const file = join(output, '新手投資講座-招生簡章-2026-09-20.pdf')"
+        }
+      ],
+      "corresponding_sources": [
+        "docs/self-media/lecture/新手投資講座/新手投資講座-招生簡章-PDF版.html",
+        "docs/self-media/lecture/新手投資講座/render-materials.mjs"
+      ],
+      "read_method": "duplicate",
+      "evidence": {
+        "sha256_equal_to": "docs/self-media/lecture/新手投資講座/新手投資講座-招生簡章-150分鐘-2026-09-14.pdf",
+        "scope": "以完整SHA-256相等沿用對應獨特檔案結果，未重複視讀"
+      },
+      "findings": [
+        "完全相同副本；沿用duplicate_of之結論。"
+      ]
+    },
+    {
+      "path": "docs/self-media/lecture/新手投資講座/新手投資講座-招生簡章-90分鐘-2026-09-11.pdf",
+      "sha256": "670d44a4bc405208245c396069e3842b65bbe0b827dba168f37e78c109f63e69",
+      "bytes": 3082303,
+      "type": "pdf",
+      "page_count": 3,
+      "text_file": ".tmp/course-folder-audit-20260916/pdf-670d44a4bc.txt",
+      "text_chars": 1498,
+      "review_date": "2026-09-16(Wed)",
+      "source_references": [
+        {
+          "file": "docs/self-media/lecture/新手投資講座/9月20日資料使用索引.md",
+          "line": 39,
+          "excerpt": "- `台股波段實戰課-官網招生頁-2026-09-09.pdf`、`新手投資講座-招生簡章-90分鐘-2026-09-11.pdf` 保留封存封面與每頁標示，勿轉傳。"
+        }
+      ],
+      "corresponding_sources": [
+        "docs/self-media/lecture/新手投資講座/新手投資講座-招生簡章-PDF版.html（現檔已更新，不能當歷史PDF可重現原稿）"
+      ],
+      "read_method": "full_pdf_text+visual",
+      "evidence": {
+        "full_text": ".tmp/course-folder-audit-20260916/pdf-670d44a4bc.txt",
+        "visual_pages": [
+          ".tmp/course-folder-audit-20260916/pdf-670d44a4bc/page-01.png",
+          ".tmp/course-folder-audit-20260916/pdf-670d44a4bc/page-02.png",
+          ".tmp/course-folder-audit-20260916/pdf-670d44a4bc/page-03.png"
+        ],
+        "pages_individually_viewed": [
+          1,
+          2,
+          3
+        ]
+      },
+      "findings": [
+        "歷史封存；第一頁已告知14:00–16:30、D教室、150分鐘、90+60角色。各歷史內頁均有紅色封存警示。",
+        "內頁13:30／舊課表／90分钟等是保留歷史，不能當現行公告，也不應直接覆寫。"
+      ]
+    }
+  ]
+}

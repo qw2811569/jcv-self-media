@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=1080,initial-scale=1">
+  <title>台股下半年波段實戰分享會｜EDM</title>
+  <style>
+    :root{
+      --paper:#f2f0e9;
+      --paper-2:#e3e0d7;
+      --ink:#16202b;
+      --muted:#5e6870;
+      --line:#9b9b92;
+      --cobalt:#2458a6;
+      --wine:#7b4058;
+      --night:#111923;
+      --bone:#f5f1e7;
+      --serif:"Noto Serif TC","Songti TC","PMingLiU",serif;
+      --sans:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+    }
+    *{box-sizing:border-box}
+    html,body{width:1080px;height:1920px;margin:0;overflow:hidden;background:var(--paper);color:var(--ink)}
+    body{font-family:var(--sans);-webkit-font-smoothing:antialiased}
+    h1,h2,h3,p{margin:0}
+    .edm{position:relative;width:1080px;height:1920px;overflow:hidden;background:var(--paper)}
+    .edm::before{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(90deg,transparent 0,transparent 179px,rgba(22,32,43,.035) 180px)}
+    .topbar{position:relative;height:88px;padding:0 58px;display:flex;align-items:center;justify-content:space-between;border-bottom:2px solid var(--ink);background:#fff;font-size:15px;font-weight:900;letter-spacing:.13em}
+    .brand{display:flex;align-items:center;gap:14px}.brand-mark{width:14px;height:14px;background:var(--cobalt);transform:rotate(45deg)}
+    .edition{color:var(--wine)}
+    .eyebrow{color:var(--wine);font-size:15px;font-weight:900;letter-spacing:.17em}
+    .hero{position:relative;height:650px;padding:55px 58px 44px;background:#fff;border-bottom:2px solid var(--ink);display:grid;grid-template-columns:minmax(0,1.28fr) minmax(330px,.72fr);grid-template-rows:1fr auto;gap:32px 46px}
+    .hero-copy{min-width:0}
+    .hero h1{margin-top:23px;font:900 86px/.98 var(--serif);letter-spacing:-.07em}
+    .hero h1 em{display:block;color:var(--cobalt);font-style:normal}
+    .hero-lede{max-width:585px;margin-top:31px;color:var(--muted);font-size:24px;line-height:1.6}
+    .risk-card{align-self:start;padding:28px 30px;border:2px solid var(--ink);background:var(--paper)}
+    .risk-card .label{display:flex;justify-content:space-between;padding-bottom:19px;border-bottom:1px solid var(--ink);color:var(--wine);font-size:13px;font-weight:900;letter-spacing:.1em}
+    .risk-card strong{display:block;margin:28px 0 15px;color:var(--wine);font:900 84px/.9 Georgia,serif;letter-spacing:-.055em;white-space:nowrap}
+    .risk-card strong small{font-size:32px}
+    .risk-card p{color:var(--muted);font-size:17px;line-height:1.55}
+    .risk-track{height:15px;margin-top:24px;background:#cbd2d7}.risk-track i{display:block;width:54.8%;height:100%;background:var(--cobalt)}
+    .risk-caption{display:flex;justify-content:space-between;margin-top:10px;font-size:12px;font-weight:900}
+    .event-facts{grid-column:1/-1;display:grid;grid-template-columns:1.25fr .85fr 1.7fr .9fr;border-block:2px solid var(--ink)}
+    .fact{min-height:91px;padding:18px 22px 16px 0}
+    .fact+.fact{padding-left:22px;border-left:1px solid var(--line)}
+    .fact span{display:block;color:var(--wine);font-size:12px;font-weight:900;letter-spacing:.12em}
+    .fact b{display:block;margin-top:8px;font-size:22px;line-height:1.3}
+    .fact:nth-child(2) b{font-size:18px;white-space:nowrap}
+    .industry{position:relative;height:300px;padding:39px 58px;background:var(--night);color:var(--bone);display:grid;grid-template-columns:310px 1fr;gap:46px}
+    .industry .eyebrow{color:#a9c4fa}
+    .industry h2{margin-top:13px;font:900 43px/1.15 var(--serif);letter-spacing:-.045em}
+    .industry-intro{margin-top:15px;color:#bdc7cf;font-size:16px;line-height:1.55}
+    .map{align-self:center}
+    .map-flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr auto 1fr;align-items:center;gap:11px;padding:17px 19px;border:1px solid #7c8790;background:#17222e}
+    .map-flow b{font-size:16px}.map-flow i{color:#8db3fb;font-style:normal;font-size:21px;font-weight:900}
+    .map-note{display:grid;grid-template-columns:repeat(3,1fr);margin-top:18px;border-top:1px solid #65727d}
+    .map-note div{padding:15px 14px 0 0}
+    .map-note div+div{padding-left:16px;border-left:1px solid #65727d}
+    .map-note b{display:block;color:#8db3fb;font-size:14px}
+    .map-note span{display:block;margin-top:7px;color:#d5dce1;font-size:13px;line-height:1.45}
+    .workshop{position:relative;height:350px;padding:36px 58px 39px;background:var(--paper)}
+    .workshop-head{display:flex;align-items:end;justify-content:space-between;padding-bottom:22px;border-bottom:2px solid var(--ink)}
+    .workshop h2{font:900 43px/1.15 var(--serif);letter-spacing:-.04em}
+    .workshop-output{max-width:420px;color:var(--muted);font-size:15px;line-height:1.5;text-align:right}
+    .checks{display:grid;grid-template-columns:repeat(4,1fr);height:175px;margin-top:20px;border:2px solid var(--ink);background:#fff}
+    .check{padding:21px 18px}.check+.check{border-left:1px solid var(--ink)}
+    .check span{color:var(--cobalt);font:900 18px/1 Georgia,serif}
+    .check h3{margin-top:16px;font:900 24px/1.2 var(--serif)}
+    .check p{margin-top:10px;color:var(--muted);font-size:14px;line-height:1.45}
+    .instructors{position:relative;height:270px;padding:30px 58px;background:#fff;border-block:2px solid var(--ink);display:grid;grid-template-columns:245px 1fr 1fr;gap:24px;align-items:center}
+    .instructor-copy h2{margin-top:13px;font:900 38px/1.12 var(--serif);letter-spacing:-.04em}
+    .speaker{height:205px;padding:18px;display:grid;grid-template-columns:148px 1fr;gap:18px;align-items:center;border:1px solid var(--ink);background:var(--paper)}
+    .speaker img{width:148px;height:169px;object-fit:cover;filter:grayscale(1) contrast(1.05);border:1px solid var(--ink)}
+    .speaker:first-of-type img{object-position:50% 35%}.speaker:last-of-type img{object-position:50% 28%}
+    .speaker small{display:block;color:var(--wine);font-size:11px;font-weight:900;letter-spacing:.08em}
+    .speaker h3{margin-top:7px;font:900 25px/1.22 var(--serif)}
+    .speaker .podcast-name{font-size:17px;white-space:nowrap}
+    .speaker p{margin-top:9px;color:var(--muted);font-size:13px;line-height:1.45}
+    .cta{position:relative;height:210px;padding:27px 58px;background:var(--cobalt);color:#fff;display:grid;grid-template-columns:1fr 178px;gap:34px;align-items:center}
+    .cta small{display:block;color:#dce8ff;font-size:13px;font-weight:900;letter-spacing:.13em}
+    .cta h2{margin-top:8px;font:900 39px/1.18 var(--serif)}
+    .cta-details{margin-top:12px;color:#edf3ff;font-size:16px;font-weight:700}
+    .qr-box{width:170px;height:170px;padding:10px;background:#fff;color:var(--ink);text-align:center}
+    .qr-box img{display:block;width:132px;height:132px;margin:0 auto}
+    .qr-box span{display:block;margin-top:4px;font-size:12px;font-weight:900}
+    .legal{position:relative;height:52px;padding:0 58px;display:flex;align-items:center;justify-content:space-between;background:var(--night);color:#b9c2c9;font-size:11px}
+    .legal b{color:#fff;letter-spacing:.08em}
+  </style>
+</head>
+<body>
+  <main class="edm" aria-label="台股下半年波段實戰分享會 EDM">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark" aria-hidden="true"></span><span>台股波段實戰課</span></div>
+      <span class="edition">2026.09.20 · KAOHSIUNG</span>
+    </header>
+
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow">H2 HOLDING REVIEW</div>
+        <h1>台股下半年<em>波段實戰<br>分享會</em></h1>
+        <p class="hero-lede">市場遊戲開場，看懂 AI 需求與台灣分工，觀察九月底至十二月，練籌碼與三把尺估值。</p>
+      </div>
+      <aside class="risk-card">
+        <div class="label"><span>2016–2025</span><span>課後延伸</span></div>
+        <strong>−24.3<small>%</small></strong>
+        <p>每年上半年漲幅前 20 名，從六月底到下半年低點的中位回檔。</p>
+        <div class="risk-track"><i></i></div>
+        <div class="risk-caption"><span>跌逾 20%</span><span>54.8%</span></div>
+      </aside>
+      <div class="event-facts">
+        <div class="fact"><span>DATE</span><b>9 月 20 日（日）</b></div>
+        <div class="fact"><span>TIME</span><b>14:00–16:30</b></div>
+        <div class="fact"><span>PLACE</span><b>駁二２號共創基地 Ｄ教室</b></div>
+        <div class="fact"><span>FEE</span><b>NT$500</b></div>
+      </div>
+    </section>
+
+    <section class="industry">
+      <div>
+        <div class="eyebrow">OUR INDUSTRY MAP</div>
+        <h2>AI 需求<br>走到台灣產業</h2>
+        <p class="industry-intro">看懂分工，追蹤未來三個月的產業變化，再檢查公司數字。</p>
+      </div>
+      <div class="map">
+        <div class="map-flow"><b>AI 需求</b><i>→</i><b>產業分工</b><i>→</i><b>漲缺轉財</b><i>→</i><b>籌碼／估值</b></div>
+        <div class="map-note">
+          <div><b>先看懂誰做什麼</b><span>各產業的產品與用途。</span></div>
+          <div><b>為何是這三個月</b><span>漲價、缺貨、轉機、財報。</span></div>
+          <div><b>用三把尺算價格</b><span>檢查假設與剩餘空間。</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="workshop">
+      <div class="workshop-head">
+        <h2>現場完成一張<br>持股檢查表</h2>
+        <p class="workshop-output">全程 150 分鐘<br>14:00–15:35｜奎叔講座 95 分鐘（含兩次休息）<br>15:35–16:30｜理財好望角分桌 55 分鐘<br>老師帶領使用持倉看板選股</p>
+      </div>
+      <div class="checks">
+        <article class="check"><span>01</span><h3>漲缺轉財</h3><p>九月底至十二月，追公司變化。</p></article>
+        <article class="check"><span>02</span><h3>籌碼與位置</h3><p>法人、量價、融資與擁擠程度。</p></article>
+        <article class="check"><span>03</span><h3>三把尺估值</h3><p>從財務資料推算股價。</p></article>
+        <article class="check"><span>04</span><h3>失效與回看</h3><p>寫下失效條件與下一個日期。</p></article>
+      </div>
+    </section>
+
+    <section class="instructors">
+      <div class="instructor-copy">
+        <div class="eyebrow">TWO INSTRUCTORS</div>
+        <h2>兩位講師<br>一起帶課</h2>
+      </div>
+      <article class="speaker">
+        <img src="../assets/yenkai-portrait-v1.png" alt="彥愷肖像">
+        <div><small>CAPITAL &amp; MOMENTUM</small><h3>彥愷<br>理財好望角</h3><p>資金流向、籌碼與波段位置。</p></div>
+      </article>
+      <article class="speaker">
+        <img src="../assets/speaker-stage-v1.png" alt="奎叔肖像">
+        <div><small>INDUSTRY &amp; EVIDENCE</small><h3>奎叔<br><span class="podcast-name">《韭菜之聲》</span></h3><p>產業證據、失效條件與回看日。</p></div>
+      </article>
+    </section>
+
+    <section class="cta">
+      <div>
+        <small>35 人四桌 · 150 分鐘</small>
+        <h2>高雄｜駁二２號共創基地 Ｄ教室<br>掃碼填寫報名表</h2>
+        <p class="cta-details"><a href="https://maps.app.goo.gl/Bwo4sAcTm2YFM8HJ9" style="color:inherit">必信街 105 號｜輕軌「駁二蓬萊站」步行約 1 分鐘｜Google 地圖 ↗</a></p>
+      </div>
+      <div class="qr-box"><img data-qr src="../assets/course-signup-qr.png" alt="台股波段實戰分享會報名表 QR code"><span>填寫報名表</span></div>
+    </section>
+
+    <footer class="legal">
+      <b>台股下半年波段實戰分享會</b>
+      <span>歷史資料與課堂案例不保證未來結果，也不構成個人化投資建議。</span>
+    </footer>
+  </main>
+
+</body>
+</html>

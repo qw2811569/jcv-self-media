@@ -1,0 +1,58 @@
+{
+  "status": "PASS",
+  "artifact_version": 15,
+  "artifact_id": "145917dc-6c65-412d-a76b-b6b77d9a988a",
+  "events": [
+    {
+      "timestamp": "2026-09-16T07:16:56.777Z",
+      "action": "list",
+      "url": null,
+      "result": "25 published artifacts (most recent first):"
+    },
+    {
+      "timestamp": "2026-09-16T07:17:05.241Z",
+      "action": "read",
+      "url": "https://claude.ai/code/artifact/145917dc-6c65-412d-a76b-b6b77d9a988a",
+      "result": "[Artifact 145917dc-6c65-412d-a76b-b6b77d9a988a (version 1789512390-3814) — favicon 📈 — owned by you, private; 720.5KB total — full HTML saved to [local-evidence-path] — the head below is NOT the whole artifact: build any republish from that file; head follows]"
+    },
+    {
+      "timestamp": "2026-09-16T07:17:15.933Z",
+      "action": "publish",
+      "url": "https://claude.ai/code/artifact/145917dc-6c65-412d-a76b-b6b77d9a988a",
+      "result": "Published [local-evidence-path] at https://claude.ai/artifact/3WjbBEXSTA64UWSrJWL1Qm (Version 14)"
+    },
+    {
+      "timestamp": "2026-09-16T07:17:21.237Z",
+      "action": "read",
+      "url": "https://claude.ai/code/artifact/145917dc-6c65-412d-a76b-b6b77d9a988a",
+      "result": "[Artifact 145917dc-6c65-412d-a76b-b6b77d9a988a (version 1789543035-c713) — favicon 📈 — owned by you, private; 721.3KB total — full HTML saved to [local-evidence-path] — the head below is NOT the whole artifact: build any republish from that file; head follows]"
+    },
+    {
+      "timestamp": "2026-09-16T07:17:35.031Z",
+      "action": "status",
+      "url": "https://claude.ai/code/artifact/145917dc-6c65-412d-a76b-b6b77d9a988a",
+      "result": "1 artifact watch in this session (session-local; a --resume in an interactive terminal brings back the watch on the most recently used artifact and every watch that was replying to comments, newest first within the 10-watch cap, plus any watches a background handoff carried; other clients may restore less):"
+    },
+    {
+      "timestamp": "2026-09-16T07:23:31.687Z",
+      "action": "publish",
+      "url": "https://claude.ai/code/artifact/145917dc-6c65-412d-a76b-b6b77d9a988a",
+      "result": "Published [local-evidence-path] at https://claude.ai/artifact/3WjbBEXSTA64UWSrJWL1Qm (Version 15)"
+    },
+    {
+      "timestamp": "2026-09-16T07:23:36.226Z",
+      "action": "read",
+      "url": "https://claude.ai/code/artifact/145917dc-6c65-412d-a76b-b6b77d9a988a",
+      "result": "[Artifact 145917dc-6c65-412d-a76b-b6b77d9a988a (version 1789543410-73b6) — favicon 📈 — owned by you, private; 721.3KB total — full HTML saved to [local-evidence-path] — the head below is NOT the whole artifact: build any republish from that file; head follows]"
+    }
+  ],
+  "source_sha256": "557d4e625c42960049208f47f4a6581641883589ddf9e4b0c514e4a34505baa2",
+  "readback_sha256": "fb95c7b320d944409aa4ff62effc5390ac7eaa14fb9d0fefc7d318bfc79e462e",
+  "source_bytes": 738208,
+  "readback_bytes": 738578,
+  "platform_wrapper_extra_bytes": 370,
+  "exact_source_preserved_in_readback": true,
+  "authenticated_native_viewer_clicked": false,
+  "claude_complete_final_reply": "**V15 已上同址，位元組逐字對上；公開四個網址全部 200，而且線上檔案與本機 build 的 SHA 完全相同。**\n\n## 私人 Artifact\n\n宣告 738,208 / `557d4e62…` 與磁碟**相符**才發布。\n\n**我沒有只信「只改一句」。** 我把 V14 讀回檔切掉已量過的 wrapper（前 355B／後 15B），還原出上次真正發布出去的那 738,201 bytes，再對現在的凍結檔 diff：\n\n```\ndiff hunks: 1   changed lines: 2\n```\n\n唯一變更在 `:657`：「記憶體**NOR、南亞科**」→「華邦**NOR、南亞科一般DRAM**」，正是我上一輪列的 P2-b。位元組差 7 與這處改寫一致，其餘零變動。\n\n「exactly one occurrence」也核過：新句全檔 2 處，但其中 1 處（`:671` 口條）**上一版就已存在**，所以本次確實只換掉一處。全檔分類短標現況：`記憶體NOR、南亞科` 0、`NOR華邦` 0、`NOR／一般DRAM` 16。\n\n**Version 15**，讀回 `1789543410-73b6`，**owned/private/📈 未變**：\n\n```\nreadback 738578 = 355 + 738208 + 15\n切片 sha256 = 557d4e62…  與來源相符 = True\n```\n\nwrapper 與 V14 那次**完全一樣**（355／15）——等於把上輪寫進 memory 的描述再驗一次。**依 brief，本輪沒有動 memory。**\n\n## 公開教材：我從 VM 外面抓回來對\n\n不是讀 log。`curl` 下載後逐檔 hash：\n\n| 檔案 | 線上 | 本機 |\n|---|---|---|\n| classroom.html | `5d7eb83a6d58…` | `5d7eb83a6d58…` **相同** |\n| after-class.html | `ac14b7559bee…` | `ac14b7559bee…` **相同** |\n| pen-market-game.html | `78e9278578e7…` | `78e9278578e7…` **相同** |\n\n四個位址（含 `/invest-class/`）全部 **HTTP 200**。**我 V14 那輪記的 404 已解掉**——那時 `materials/` 整層不存在。\n\n`after-class.html` 線上與本機都還是 `ac14b755…`，跟 V15 改寫前**同一個 SHA**，證明這句私人改寫真的沒碰到公開產物。`source-manifest.json` 的 `private_source_sha256` 也已刷新為 `557d4e62…`。\n\n## VM 收據\n\n`vm-replay.log` **8 條負向閘全部實際觸發**，包含我要求補的 `NEGATIVE_BASELINE_TREE_REJECTED`，加上 `ROLLED_BACK` ＋ `NEGATIVE_POST_SWITCH_ROLLBACK_PASS`，收尾 `REPLAY_PASS 18867f39…`。\n\n`vm-publish.log` 收尾 `PUBLISH_PASS …/releases/18867f39… rollback=…9cb4dcf9…`。\n\n**兩份收據的 bundle hash `18867f39…` 是同一個**——正是腳本裡「沒有 replay 收據就不准 publish」那道閘要求的配對，它確實成立。\n\n## 沒做、不宣稱\n\n沒 Share、沒改權限、沒建新 URL、沒 pin、沒編輯任何來源、**沒更新 memory**、沒 deploy。\n\n**不宣稱有登入使用者實際點過畫面**——上面全部是工具收據、位元組比對與 HTTP 回應。私人頁的搜尋框、只練口條、遊戲投影切換、checklist 在登入 viewer 下的互動，本輪與前幾輪都未驗。\n\n仍未驗：真裝置（只有本機 Chromium）、8 檔我只讀過 3 檔內容、外部連結未逐一開、`baseline_tree` 的「修改／刪除」情境未各自演練（機制涵蓋，測試只演練新增）、真人彩排。\n\n回執：`native-final-result.md`（113 行，含完整 diff 收據、線上 vs 本機 hash 對照、VM log 逐條）。\n\nCLI 保持活著，等你正常退出。",
+  "cli_exit_code": 0
+}

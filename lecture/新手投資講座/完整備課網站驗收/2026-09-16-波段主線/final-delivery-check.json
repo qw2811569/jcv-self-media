@@ -1,0 +1,8 @@
+{
+  "status": "PASS",
+  "reader_files": 7,
+  "missing_local_links": [],
+  "final_source_sha256": "510879463221213e4f65e8c14b11886261f90519c74b0948d667235b2d9ff62e",
+  "artifact_version": 12,
+  "cli_exit_code": 0
+}

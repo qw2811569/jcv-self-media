@@ -1,0 +1,165 @@
+{
+  "sha256": "4497e28239b597dadfd47eb30c454f03541ddb6ab0a22667e1abac89bd6bab8b",
+  "checks": [
+    {
+      "name": "archive-raw-html original bytes",
+      "ok": true
+    },
+    {
+      "name": "archive-card-labels original bytes",
+      "ok": true
+    },
+    {
+      "name": "archive-checklist-labels original bytes",
+      "ok": true
+    },
+    {
+      "name": "locked-data original bytes",
+      "ok": true
+    },
+    {
+      "name": "seg-game original bytes",
+      "ok": true
+    },
+    {
+      "name": "75 speaking minutes",
+      "ok": true,
+      "detail": [
+        [
+          "一支筆市場遊戲",
+          "00–15",
+          "14:00–14:15",
+          "15",
+          "15.79%",
+          "消息推理、紙上交易、揭露持倉；最後兩分鐘自然接產業波段，不縮短規則或提早揭曉"
+        ],
+        [
+          "AI需求緒論＋漲、缺、轉、財",
+          "15–22",
+          "14:15–14:22",
+          "7",
+          "7.37%",
+          "人為何要AI、最終產品、怎麼接上台灣供應鏈；四個方向不必同時具備、不固定先後、不保證股價"
+        ],
+        [
+          "九月底至十二月觀察主線",
+          "22–35",
+          "14:22–14:35",
+          "13",
+          "13.68%",
+          "散熱、ASIC、CCL三條教學主線，加光通訊、記憶體及跨產業挑戰者；逐線說誰能賺、何時驗、什麼會改判"
+        ],
+        [
+          "本人籌碼方法",
+          "35–40",
+          "14:35–14:40",
+          "5",
+          "5.26%",
+          "南亞主例、群創短例：籌碼線索→自己的解讀→查證／出場，不編造進出數據"
+        ],
+        [
+          "三把尺開場：已賺到 vs 預估能賺",
+          "50–55",
+          "14:50–14:55",
+          "5",
+          "5.26%",
+          "公開網站找到年度／單季／近四季欄位"
+        ],
+        [
+          "PE：獲利換股價（內嵌試算）",
+          "55–67",
+          "14:55–15:07",
+          "12",
+          "12.63%",
+          "重現一份公開報告，改一個假設看價格變多少"
+        ],
+        [
+          "PB看淨值，PS看營收",
+          "67–74",
+          "15:07–15:14",
+          "7",
+          "7.37%",
+          "PB同業條件比較與PS明標假設的虛構例子，知道不同尺的限制"
+        ],
+        [
+          "倍數怎麼挑",
+          "74–81",
+          "15:14–15:21",
+          "7",
+          "7.37%",
+          "比較成長、風險、股數與期間，沒理由就不定價"
+        ],
+        [
+          "六題檢查是否真的懂",
+          "81–85",
+          "15:21–15:25",
+          "4",
+          "4.21%",
+          "說出價格、假設、反證與更新時間"
+        ]
+      ]
+    },
+    {
+      "name": "overview current three lines",
+      "ok": true
+    },
+    {
+      "name": "actual game first",
+      "ok": true
+    },
+    {
+      "name": "new route ASIC",
+      "ok": true
+    },
+    {
+      "name": "new route CCL",
+      "ok": true
+    },
+    {
+      "name": "new route 散熱",
+      "ok": true
+    },
+    {
+      "name": "new route 漲",
+      "ok": true
+    },
+    {
+      "name": "new route 缺",
+      "ok": true
+    },
+    {
+      "name": "new route 轉",
+      "ok": true
+    },
+    {
+      "name": "new route 財",
+      "ok": true
+    },
+    {
+      "name": "new comparisons 3443",
+      "ok": true
+    },
+    {
+      "name": "new comparisons 3324",
+      "ok": true
+    },
+    {
+      "name": "new comparisons 6274",
+      "ok": true
+    },
+    {
+      "name": "new comparisons 6782",
+      "ok": true
+    },
+    {
+      "name": "new comparisons 3029",
+      "ok": true
+    },
+    {
+      "name": "unique IDs",
+      "ok": true,
+      "detail": []
+    }
+  ],
+  "findings": []
+}

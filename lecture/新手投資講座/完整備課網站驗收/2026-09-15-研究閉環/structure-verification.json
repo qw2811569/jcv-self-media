@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "source_sha256": "c1ab3434a61cb4936ffd5a8668aa4735269b3032cd91ed3332f4b9d59927984e",
+  "checks": [
+    "all anchors and external links structurally valid",
+    "23 financial keys and values, seven card prices/targets/roles/gaps match canonical",
+    "three archive script bodies byte-identical to v9",
+    "reviewed stale assertions absent",
+    "no replacement characters"
+  ],
+  "scope": "local structure and frozen-source parity, not external endpoint uptime"
+}

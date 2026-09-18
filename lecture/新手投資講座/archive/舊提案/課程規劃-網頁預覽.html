@@ -1,0 +1,1050 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="舊財商入門提案留存。9/20 現行活動 14:00–16:30：奎叔講座 90 分鐘＋理財好望角分桌實作 60 分鐘。">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f3f6f8">
+  <title>舊提案留存｜新手投資講座課程規劃</title>
+  <script>
+    (()=>{
+      const key='course-brief-theme-v1';
+      let saved=null;
+      try{saved=localStorage.getItem(key)}catch{}
+      const theme=saved==='light'||saved==='dark'?saved:(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');
+      document.documentElement.dataset.theme=theme;
+      document.documentElement.style.colorScheme=theme;
+      document.querySelector('meta[name="theme-color"]')?.setAttribute('content',theme==='dark'?'#111823':'#f3f6f8');
+    })();
+  </script>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%2317212b'/%3E%3Cpath d='M14 32h36' stroke='%232355a5' stroke-width='8'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;600;700;900&family=Noto+Serif+TC:wght@600;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --paper:#f3eee4;--paper-2:#e7ded0;--paper-3:#fbf7ef;--ink:#1a1916;
+      --muted:#625a51;--line:#b9ad9b;--orange:#cc6745;--orange-soft:#efd8c8;
+      --accent-text:#9b3f22;--accent-on-dark:#f1a086;--on-dark:#fff9ef;--muted-on-dark:#d4cabd;--on-orange:#171612;
+      --dark:#20231f;--sage:#748071;--blue-ink:#34434a;--ok:#416b47;--warn:#873c27;--focus:#ef5b2a;
+      --s1:6px;--s2:10px;--s3:16px;--s4:24px;--s5:36px;--s6:56px;--s7:84px;
+      --measure:1180px;--nav-h:68px
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:calc(var(--nav-h) + 18px)}
+    body{margin:0;background:var(--paper);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;line-height:1.65}
+    body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.055;background-image:repeating-linear-gradient(90deg,transparent 0,transparent 79px,rgba(23,22,18,.08) 80px);z-index:-1}
+    a{color:inherit;text-decoration-thickness:1px;text-underline-offset:4px}
+    button,a,summary{touch-action:manipulation}
+    button:focus-visible,a:focus-visible,summary:focus-visible,[contenteditable="true"]:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+    .wrap{width:min(var(--measure),calc(100% - 40px));margin-inline:auto}
+    .serif,h1,h2,.big-quote{font-family:"Noto Serif TC","Songti TC","PMingLiU",serif}
+    .eyebrow{color:var(--accent-text);font-size:12px;font-weight:900;letter-spacing:.17em;text-transform:uppercase}
+    .muted{color:var(--muted)}
+    .accent{color:var(--accent-text)}
+    .nowrap{white-space:nowrap}
+
+    header{position:sticky;top:0;z-index:50;height:var(--nav-h);border-bottom:1px solid var(--line);background:rgba(241,234,220,.96);backdrop-filter:blur(14px)}
+    nav{height:100%;display:flex;align-items:center;gap:18px}
+    .brand{display:flex;align-items:center;gap:9px;white-space:nowrap;font-weight:900;letter-spacing:.06em;text-decoration:none}
+    .brand-mark{width:14px;height:14px;background:var(--orange);transform:rotate(45deg)}
+    .nav-links{display:flex;align-items:center;gap:3px;overflow:auto;scrollbar-width:none;margin-left:auto}
+    .nav-links a{white-space:nowrap;text-decoration:none;font-size:13px;padding:9px 10px;border:1px solid transparent}
+    .nav-links a[aria-current="true"]{border-color:var(--ink);background:var(--paper-3)}
+    .edit-toggle{min-height:44px;border:1px solid var(--ink);background:var(--dark);color:var(--on-dark);padding:8px 13px;font:700 12px/1.2 inherit;cursor:pointer;white-space:nowrap}
+    .edit-toggle[aria-pressed="true"]{background:var(--orange);color:var(--on-orange)}
+    .progress{position:absolute;left:0;bottom:-1px;height:3px;width:0;background:var(--orange);transition:width .18s linear}
+
+    main{overflow:hidden}
+    .hero{min-height:calc(100vh - var(--nav-h));display:grid;grid-template-columns:minmax(0,1.08fr) minmax(340px,.82fr);gap:clamp(42px,7vw,108px);align-items:center;padding:var(--s7) 0}
+    h1{font-size:clamp(50px,7.8vw,112px);line-height:.96;letter-spacing:-.065em;margin:18px 0 28px;max-width:900px}
+    h1 em{color:var(--accent-text);font-style:normal}
+    .hero-lead{max-width:780px;font-size:clamp(18px,2vw,25px);line-height:1.55;margin:0}
+    .hero-visual{align-self:end;margin:0;position:relative}
+    .hero-visual img{display:block;width:100%;height:auto;border:1px solid var(--ink)}
+    .hero-visual figcaption{display:grid;grid-template-columns:72px 1fr;gap:16px;padding:14px 2px 0;color:var(--muted);font-size:12px;border-top:1px solid var(--ink);margin-top:12px}
+    .hero-visual strong{font:900 28px/1 Georgia,serif;color:var(--accent-text)}
+    .hero-visual span{font-weight:700;letter-spacing:.035em}
+    .chips{display:flex;gap:7px;flex-wrap:wrap;margin-top:28px}
+    .chip{border:0;border-bottom:1px solid var(--ink);padding:5px 2px;font-size:12px;font-weight:800;letter-spacing:.04em;background:transparent}
+
+    .section{padding:var(--s7) 0;border-top:1px solid var(--line)}
+    .section-head{display:grid;grid-template-columns:82px minmax(0,1fr);gap:26px;margin-bottom:42px}
+    .section-num{font:900 42px/1 Georgia,serif;color:var(--accent-text)}
+    h2{font-size:clamp(35px,5vw,66px);line-height:1.06;letter-spacing:-.045em;margin:0 0 14px;max-width:920px}
+    .lead{font-size:clamp(17px,1.7vw,21px);color:var(--muted);max-width:820px;margin:0}
+    h3{font-size:22px;line-height:1.35;margin:0 0 12px}
+    p{margin-top:0}
+
+    .stat-pair{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--ink);margin:24px 0}
+    .stat-pair article{padding:22px}
+    .stat-pair article+article{border-left:1px solid var(--ink);background:var(--dark);color:var(--on-dark)}
+    .stat-pair strong{display:block;font:900 clamp(44px,6vw,78px)/.95 Georgia,serif;color:var(--accent-text)}
+    .stat-pair article+article strong{color:var(--accent-on-dark)}
+    .stat-pair span{display:block;font-weight:900;margin-top:10px}
+    .source-card{margin:0;border:1px solid var(--ink);background:var(--paper-3);padding:12px}
+    .source-card img{display:block;width:100%;height:auto;border:1px solid var(--line)}
+    .source-card figcaption{font-size:12px;color:var(--muted);padding:10px 2px 1px}
+    .data-note{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:14px;margin-top:18px}
+
+    .editorial-spread{display:grid;grid-template-columns:minmax(280px,.78fr) minmax(0,1.22fr);gap:clamp(28px,5vw,72px);align-items:end;border-top:1px solid var(--ink);padding-top:28px}
+    .editorial-figure{margin:0}
+    .editorial-figure img{display:block;width:100%;height:auto;border:1px solid var(--line)}
+    .editorial-figure figcaption{display:grid;grid-template-columns:54px 1fr;gap:14px;padding-top:11px;font-size:12px;color:var(--muted)}
+    .editorial-figure figcaption b{color:var(--ink);letter-spacing:.08em}
+
+    .analogy{display:grid;grid-template-columns:1fr auto 1fr;align-items:stretch;border:1px solid var(--ink);background:var(--paper-3)}
+    .analogy article{padding:clamp(24px,4vw,44px)}
+    .analogy .equals{display:grid;place-items:center;width:70px;background:var(--orange);color:var(--on-orange);font:900 36px Georgia,serif}
+    .analogy .tool{font-size:13px;letter-spacing:.12em;color:var(--accent-text);font-weight:900}
+    .analogy h3{font-size:clamp(26px,3vw,40px);margin-top:22px}
+
+    .flow{border-top:2px solid var(--ink)}
+    .flow-row{display:grid;grid-template-columns:92px 1.1fr 1.3fr;border-bottom:1px solid var(--line);align-items:start}
+    .flow-row>div{padding:15px 12px}
+    .flow-time{font:900 18px Georgia,serif;color:var(--accent-text)}
+    .flow-title{font-weight:900}
+    .flow-out{color:var(--muted)}
+    .flow-row.table-time{background:var(--dark);color:var(--on-dark)}
+    .flow-row.table-time .flow-time{color:var(--accent-on-dark)}
+    .flow-row.table-time .flow-out{color:var(--muted-on-dark)}
+
+    .hard-gate{margin-top:24px;padding:22px;background:var(--warn);color:#fff;font-weight:700}
+
+    .journey{display:grid;grid-template-columns:repeat(5,1fr);border:1px solid var(--ink)}
+    .journey article{min-height:230px;padding:23px 18px;border-right:1px solid var(--ink);display:flex;flex-direction:column}
+    .journey article:last-child{border-right:0}
+    .journey article:nth-child(even){background:var(--paper-2)}
+    .journey strong{font:900 42px Georgia,serif;color:var(--accent-text)}
+    .journey h3{margin-top:32px}
+    .journey p{font-size:14px;color:var(--muted)}
+    .journey .end{margin-top:auto;font-weight:900;color:var(--ink)}
+    .journey-figure{margin:0 0 30px}
+    .journey-figure img{display:block;width:100%;height:auto;aspect-ratio:5/2;object-fit:cover;object-position:center 42%;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+    .journey-figure figcaption{display:flex;justify-content:space-between;gap:20px;padding-top:10px;font-size:12px;color:var(--muted)}
+
+    .lily-note{margin-top:30px;display:grid;grid-template-columns:120px 1fr;gap:24px;padding-top:22px;border-top:1px solid var(--ink)}
+    .lily-note .eyebrow{padding-top:3px}
+    .lily-note p{margin:0;font:800 clamp(19px,2vw,26px)/1.55 "Noto Serif TC","Songti TC",serif}
+
+    .process{counter-reset:step;border-top:1px solid var(--ink)}
+    .process article{counter-increment:step;display:grid;grid-template-columns:72px 1fr 1fr;gap:22px;padding:22px 6px;border-bottom:1px solid var(--line)}
+    .process article::before{content:counter(step,decimal-leading-zero);font:900 28px Georgia,serif;color:var(--accent-text)}
+    .process b{font-size:18px}
+    .process p{margin:0;color:var(--muted)}
+
+    .decision-record{margin-top:28px;border:2px solid var(--ink);background:var(--paper-3);overflow-x:auto}
+    .decision-record table{width:100%;border-collapse:collapse;min-width:680px}
+    .decision-record caption{text-align:left;padding:18px 20px;font-weight:900;font-size:19px;background:var(--paper-2);border-bottom:1px solid var(--ink)}
+    .decision-record th,.decision-record td{padding:14px 16px;text-align:left;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+    .decision-record th:last-child,.decision-record td:last-child{border-right:0}
+    .decision-record tbody tr:last-child td{border-bottom:0}
+    .decision-record th{font-size:13px;color:var(--muted)}
+    .gate-list{margin-top:28px;border:2px solid var(--ink);background:var(--dark);color:var(--on-dark);padding:28px}
+    .gate-list ol{columns:2;column-gap:50px;padding-left:22px}
+    .gate-list li{break-inside:avoid;margin-bottom:13px}
+    .gate-list li:first-child{color:#ffd3bd;font-weight:900}
+
+    footer{background:var(--dark);color:var(--on-dark);padding:28px 0;font-size:13px}
+    footer .wrap{display:flex;justify-content:space-between;gap:20px;align-items:center}
+    .source-links{display:flex;gap:12px;flex-wrap:wrap}
+
+    .editing [contenteditable="true"]{background:rgba(239,91,42,.08);outline:1px dashed var(--orange);cursor:text}
+    [data-pretext]{overflow:visible}
+
+    @media (max-width:1024px){
+      .hero{grid-template-columns:1fr .42fr;gap:38px}.journey{grid-template-columns:repeat(3,1fr)}
+      .journey article:nth-child(3){border-right:0}.journey article:nth-child(n+4){border-top:1px solid var(--ink)}
+      .journey article:nth-child(4){border-left:0}.process article{grid-template-columns:58px .8fr 1.2fr}
+    }
+    @media (max-width:768px){
+      :root{--nav-h:62px;--s7:60px}.wrap{width:min(100% - 28px,var(--measure))}
+      .nav-links{display:none}.brand{font-size:13px}.edit-toggle{margin-left:auto}
+      .hero{grid-template-columns:1fr;min-height:auto;padding:66px 0}.hero-visual{max-width:560px;justify-self:end}
+      .section-head{grid-template-columns:50px 1fr;gap:13px}.section-num{font-size:28px}
+      .editorial-spread{grid-template-columns:1fr}
+      .analogy{grid-template-columns:1fr}.analogy .equals{width:100%;height:58px}
+      .flow-row{grid-template-columns:74px 1fr}.flow-out{grid-column:2;padding-top:0!important}
+      .journey{grid-template-columns:1fr 1fr}.journey article:nth-child(odd){border-right:1px solid var(--ink)}
+      .journey article:nth-child(even){border-right:0}.journey article:nth-child(n+3){border-top:1px solid var(--ink)}
+      .process article{grid-template-columns:46px 1fr}.process p{grid-column:2}
+      .detail{padding-left:8px}
+      .gate-list ol{columns:1}.lily-note{grid-template-columns:1fr;gap:9px}.journey-figure img{aspect-ratio:auto;object-fit:contain}footer .wrap{display:block}.source-links{margin-top:12px}
+    }
+    @media (max-width:375px){
+      .wrap{width:calc(100% - 22px)}h1{font-size:43px}.hero-lead{font-size:17px}.hero-visual figcaption{grid-template-columns:60px 1fr}
+      .section-head{display:block}.section-num{margin-bottom:14px}.stat-pair,.numbers{grid-template-columns:1fr}
+      .stat-pair article+article,.numbers article:nth-child(even){border-left:0;border-top:1px solid var(--ink)}
+      .numbers article:nth-child(n+3){border-top:1px solid var(--ink)}.flow-row{grid-template-columns:63px 1fr}
+      .journey{grid-template-columns:1fr}.journey article{border-right:0!important;border-top:1px solid var(--ink)}
+      .journey article:first-child{border-top:0}.source-card{padding:7px}
+    }
+    @media (min-width:1440px){
+      :root{--measure:1280px}.hero{gap:110px}.section{padding-block:96px}.flow-row>div{padding-block:18px}
+    }
+    @media (prefers-color-scheme:dark){
+      :root{--paper:#191a17;--paper-2:#282923;--paper-3:#20211d;--ink:#f3eadc;--muted:#c7bdae;--line:#5d594f;--dark:#0f100e;--orange-soft:#4c2a1d;--accent-text:#ff936e;--warn:#7b2f1d}
+      header{background:rgba(25,26,23,.95)}body::before{opacity:.04}.editorial-figure img,.journey-figure img,.hero-visual img{filter:brightness(.82);border-color:#756d60}
+      .edit-toggle{background:var(--orange);color:var(--on-orange)}.journey .end{color:var(--ink)}
+    }
+    @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+    @media print{header,.edit-toggle,.progress{display:none!important}body{background:#fff;color:#111}.section{break-inside:avoid;padding:36px 0}.hero{min-height:auto}.source-card{max-width:620px}.gate-list{color:#111;background:#eee}.wrap{width:100%}}
+  </style>
+  <style id="editorial-v08">
+    :root{
+      --paper:#f3f6f8;--paper-2:#e5eaf0;--paper-3:#fafcfd;--ink:#17212b;
+      --muted:#566370;--line:#7f8e9b;--orange:#2355a5;--orange-soft:#dce6f5;
+      --accent-text:#2355a5;--accent-2:#74455c;--accent-on-dark:#7ba8ff;
+      --cobalt-on-dark:#7ba8ff;--wine-on-dark:#dc9bb9;--on-dark:#eef3f7;--muted-on-dark:#acb8c4;
+      --on-orange:#f7faff;--dark:#111823;--sage:#647583;--focus:#74455c;
+      --s1:6px;--s2:10px;--s3:16px;--s4:24px;--s5:36px;--s6:56px;--s7:84px;
+      --measure:1180px;--reading:690px;--nav-h:64px
+    }
+    body{background:var(--paper);font-size:17px;line-height:1.78;letter-spacing:.012em}
+    body::before{display:none}
+    .wrap{width:min(var(--measure),calc(100% - 64px))}
+    .serif,h1,h2,.big-quote{font-family:"Noto Serif TC","Songti TC","PMingLiU",serif}
+    .eyebrow{font-size:11px;font-weight:700;letter-spacing:.2em;color:var(--accent-text)}
+    .muted{color:var(--muted)}
+
+    header{height:var(--nav-h);background:color-mix(in srgb,var(--paper) 94%,transparent);border-color:var(--line)}
+    .header-inner{display:grid;grid-template-columns:auto 1fr auto auto;gap:24px;align-items:center;height:100%}
+    .brand{gap:11px;font-size:12px;font-weight:700;letter-spacing:.13em}
+    .brand-mark{width:20px;height:2px;background:var(--orange);transform:none}
+    .nav-links{justify-self:center;margin:0;gap:22px;overflow:visible}
+    .nav-links a{padding:4px 0;border:0;font-size:12px;color:var(--muted);letter-spacing:.04em}
+    .nav-links a[aria-current="true"]{border:0;background:none;color:var(--ink);box-shadow:inset 0 -1px var(--orange)}
+    .chapter-status{display:none;font-size:12px;color:var(--muted)}
+    .toc-menu,.utility-menu{position:relative;width:44px;min-width:44px;margin:0}
+    .toc-menu{display:none}
+    .toc-menu>summary,.utility-menu>summary{display:block;width:44px;min-width:44px;list-style:none;cursor:pointer;font-size:12px;font-weight:600;letter-spacing:.08em;padding:8px 4px;text-align:center}
+    .toc-menu>summary::-webkit-details-marker,.utility-menu>summary::-webkit-details-marker{display:none}
+    .utility-menu>summary{font-size:18px;letter-spacing:.18em}
+    .menu-panel{position:absolute;right:0;top:calc(100% + 10px);width:230px;padding:14px;background:var(--paper-3);border:1px solid var(--line);box-shadow:0 18px 40px rgba(23,33,43,.12);z-index:80}
+    .toc-menu:not([open])>.menu-panel,.utility-menu:not([open])>.menu-panel{display:none}
+    .utility-menu:not([open]),.utility-menu:not([open])>summary{overflow:hidden}
+    .menu-panel a,.menu-panel button{display:block;width:100%;min-height:42px;padding:9px 10px;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--ink);font:600 13px/1.4 inherit;text-align:left;text-decoration:none;cursor:pointer}
+    .menu-panel>*:last-child{border-bottom:0}
+    .edit-toggle{min-height:42px;border:0;background:transparent;color:var(--ink);padding:9px 10px}
+    .edit-toggle[aria-pressed="true"]{background:var(--orange-soft);color:var(--ink)}
+    .progress{height:2px;background:var(--orange)}
+
+    main{overflow:clip}
+    .hero{min-height:auto;display:grid;grid-template-columns:minmax(0,7fr) minmax(360px,5fr);gap:clamp(56px,7vw,112px);align-items:center;padding:96px 0 132px}
+    .hero-copy{align-self:center}
+    h1{max-width:760px;margin:22px 0 30px;font-size:clamp(58px,6.3vw,86px);font-weight:600;line-height:1.08;letter-spacing:-.035em}
+    h1 em{color:var(--accent-text);font-style:normal}
+    .hero-lead{max-width:660px;margin:0;font-size:clamp(19px,1.7vw,22px);font-weight:400;line-height:1.75;color:var(--ink)}
+    .hero-rule{max-width:660px;margin-top:34px;padding-top:16px;border-top:1px solid var(--ink);font-size:12px;font-weight:600;letter-spacing:.08em;color:var(--muted)}
+    .hero-facts{display:grid;grid-template-columns:repeat(3,1fr);max-width:660px;margin-top:38px;border-top:1px solid var(--line)}
+    .hero-facts div{padding:16px 18px 0 0}
+    .hero-facts div+div{padding-left:18px;border-left:1px solid var(--line)}
+    .hero-facts strong{display:block;font-family:"Noto Serif TC",serif;font-size:30px;font-weight:600;line-height:1.15}
+    .hero-facts span{display:block;margin-top:4px;font-size:12px;color:var(--muted)}
+    .hero-visual{align-self:stretch;display:flex;flex-direction:column;justify-content:flex-end;margin:0}
+    .hero-visual img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:64% 42%;border:0;filter:grayscale(1) contrast(1.06) brightness(.96)}
+    .hero-visual figcaption{display:flex;justify-content:space-between;gap:20px;margin-top:12px;padding:0;border:0;font-size:11px;letter-spacing:.04em}
+    .hero-visual strong{font:600 12px/1.4 inherit;color:var(--accent-text)}
+    .hero-visual span{text-align:right;font-weight:400}
+
+    .chapter{padding:132px 0;border-top:1px solid var(--line)}
+    .chapter-heading{display:grid;grid-template-columns:150px minmax(0,1fr);gap:38px;margin-bottom:72px}
+    .chapter-kicker{padding-top:9px;font-size:11px;font-weight:700;letter-spacing:.18em;color:var(--accent-text)}
+    .chapter-kicker b{display:block;margin-bottom:8px;font:600 14px/1.2 "Noto Sans TC",sans-serif;color:var(--ink);letter-spacing:.08em}
+    .chapter-heading>div:last-child{max-width:850px}
+    h2{max-width:850px;margin:0 0 20px;font-size:clamp(42px,4.2vw,54px);font-weight:600;line-height:1.2;letter-spacing:-.028em}
+    .lead{max-width:var(--reading);font-size:20px;line-height:1.75;color:var(--muted)}
+    h3{font-size:22px;font-weight:600;line-height:1.45}
+    p{max-width:var(--reading)}
+
+    .opening-grid{display:grid;grid-template-columns:minmax(260px,5fr) minmax(0,7fr);gap:clamp(48px,7vw,100px);align-items:start}
+    .opening-statement{margin:0;font:600 clamp(29px,3vw,42px)/1.5 "Noto Serif TC",serif;letter-spacing:-.018em}
+    .opening-statement::before{content:"“";display:block;height:34px;font:600 64px/1 "Noto Serif TC",serif;color:var(--accent-text)}
+    .alignment-copy{display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:1px solid var(--ink)}
+    .alignment-copy article{padding:24px 34px 8px 0}
+    .alignment-copy article+article{padding-left:34px;border-left:1px solid var(--line)}
+    .alignment-copy h3{margin:10px 0 14px}
+    .alignment-copy p{margin:0;color:var(--muted)}
+    .season-brief{display:grid;grid-template-columns:minmax(260px,1.25fr) .7fr .7fr auto;gap:26px;align-items:end;margin-top:86px;padding:22px 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line)}
+    .season-brief p{margin:7px 0 0;font-size:14px;color:var(--muted)}
+    .season-brief strong{display:block;font:600 34px/1.1 "Noto Serif TC",serif;color:var(--accent-text)}
+    .season-brief>div>span:not(.eyebrow){display:block;margin-top:5px;font-size:11px;color:var(--muted)}
+    .season-brief>a{align-self:center;font-size:12px;font-weight:600;white-space:nowrap}
+    .editorial-inset{display:grid;grid-template-columns:minmax(0,7fr) minmax(260px,5fr);gap:clamp(38px,6vw,84px);align-items:center;margin-top:96px}
+    .editorial-figure{margin:0}
+    .editorial-figure img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;object-position:center;border:0}
+    .editorial-figure figcaption{display:flex;justify-content:space-between;gap:18px;padding-top:10px;border-top:0;font-size:11px;color:var(--muted)}
+    .editorial-figure figcaption b{font-weight:700;color:var(--accent-text)}
+    .evidence-visual{min-height:410px;padding:40px 42px 34px;background:var(--dark);color:var(--on-dark);display:flex;flex-direction:column;justify-content:space-between}
+    .evidence-meta{display:flex;justify-content:space-between;gap:20px;font-size:10px;font-weight:700;letter-spacing:.14em;color:var(--muted-on-dark)}
+    .evidence-rows{margin-top:38px;border-top:1px solid color-mix(in srgb,var(--muted-on-dark) 45%,transparent)}
+    .evidence-row{display:grid;grid-template-columns:72px minmax(0,1fr) 84px;gap:22px;align-items:end;padding:26px 0;border-bottom:1px solid color-mix(in srgb,var(--muted-on-dark) 35%,transparent)}
+    .evidence-label{font:600 17px/1.2 "Noto Serif TC",serif}
+    .evidence-label small{display:block;margin-top:7px;font:500 10px/1.3 "Noto Sans TC",sans-serif;color:var(--muted-on-dark);letter-spacing:.08em}
+    .evidence-track{display:grid;grid-template-columns:repeat(10,1fr);gap:7px;align-items:end;height:62px}
+    .evidence-track span{height:24px;border:1px solid color-mix(in srgb,var(--muted-on-dark) 42%,transparent)}
+    .evidence-track .is-sep{height:46px;border-color:var(--cobalt-on-dark);background:var(--cobalt-on-dark)}
+    .evidence-track .is-q4{height:46px;border-color:var(--wine-on-dark);background:var(--wine-on-dark)}
+    .evidence-row>strong{font:600 34px/1 "Noto Serif TC",serif;text-align:right}
+    .evidence-row>strong small{font-size:15px;color:var(--muted-on-dark)}
+    .evidence-boundary{display:flex;justify-content:space-between;gap:20px;margin-top:28px;font-size:12px;color:var(--muted-on-dark)}
+    .evidence-boundary b{color:var(--on-dark);font-weight:600}
+    .analogy-copy{border-top:1px solid var(--ink)}
+    .analogy-copy article{padding:24px 0;border-bottom:1px solid var(--line)}
+    .analogy-copy article:last-child{border-bottom:0}
+    .analogy-copy .tool{font-size:11px;font-weight:700;letter-spacing:.14em;color:var(--accent-text)}
+    .analogy-copy h3{margin:9px 0 8px}
+    .analogy-copy p{margin:0;color:var(--muted)}
+    .lily-note{display:grid;grid-template-columns:150px minmax(0,var(--reading));gap:38px;margin-top:92px;padding:26px 0 0;border-top:1px solid var(--ink)}
+    .lily-note .eyebrow{padding-top:5px}
+    .lily-note p{margin:0;font:600 23px/1.65 "Noto Serif TC",serif}
+
+    .outcome-layout{display:grid;grid-template-columns:minmax(0,7fr) minmax(300px,5fr);gap:clamp(52px,8vw,112px);align-items:start}
+    .outcome-list{counter-reset:outcome;border-top:1px solid var(--ink)}
+    .outcome-list li{counter-increment:outcome;display:grid;grid-template-columns:52px 1fr;gap:18px;padding:24px 0;border-bottom:1px solid var(--line);list-style:none}
+    .outcome-list li::before{content:counter(outcome,decimal-leading-zero);font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--accent-text)}
+    .outcome-list strong{display:block;font-size:19px;font-weight:600}
+    .outcome-list span{display:block;margin-top:4px;color:var(--muted)}
+    .outcome-side{display:grid;gap:34px}
+    .generated-editorial{margin:0}
+    .generated-editorial img{display:block;width:100%;height:auto;object-fit:cover;filter:grayscale(.08) contrast(1.02) brightness(.98)}
+    .generated-editorial figcaption{display:flex;justify-content:space-between;gap:18px;padding-top:10px;font-size:11px;line-height:1.55;color:var(--muted)}
+    .generated-editorial figcaption b{font-weight:700;color:var(--accent-text)}
+    .outcome-visual img{aspect-ratio:5/4;object-position:center}
+    .teaching-boundary{border-top:1px solid var(--ink)}
+    .teaching-boundary article{padding:24px 0;border-bottom:1px solid var(--line)}
+    .teaching-boundary article:last-child{border-bottom:0}
+    .teaching-boundary h3{margin:9px 0 10px}
+    .teaching-boundary p{margin:0;color:var(--muted)}
+
+    .forces-plate{margin:96px 0 0;padding-top:28px;border-top:1px solid var(--ink)}
+    .forces-heading{display:grid;grid-template-columns:150px minmax(0,1fr);gap:38px;align-items:end}
+    .forces-heading h3{max-width:720px;margin:0;font:600 clamp(29px,3vw,40px)/1.35 "Noto Serif TC",serif;letter-spacing:-.02em}
+    .price-chain{display:grid;grid-template-columns:repeat(4,1fr);margin-top:38px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+    .price-chain span{min-height:96px;padding:18px 20px}
+    .price-chain span+span{border-left:1px solid var(--line)}
+    .price-chain small{display:block;margin-bottom:13px;font-size:10px;font-weight:700;letter-spacing:.12em;color:var(--accent-text)}
+    .price-chain b{font:600 21px/1.3 "Noto Serif TC",serif}
+    .price-chain .is-price{background:var(--dark);color:var(--on-dark)}
+    .price-chain .is-price small{color:var(--cobalt-on-dark)}
+    .forces-grid{display:grid;grid-template-columns:repeat(3,1fr);margin-top:34px;border-top:1px solid var(--ink)}
+    .force-card{min-height:154px;padding:22px 28px 20px 0;border-bottom:1px solid var(--line)}
+    .force-card:not(:nth-child(3n+1)){padding-left:28px;border-left:1px solid var(--line)}
+    .force-card span{display:block;font-size:10px;font-weight:700;letter-spacing:.12em;color:var(--accent-text)}
+    .force-card b{display:block;margin-top:16px;font-size:18px;line-height:1.45}
+    .force-card small{display:block;margin-top:9px;font-size:12px;line-height:1.55;color:var(--muted)}
+    .forces-plate>figcaption{display:flex;justify-content:space-between;gap:20px;padding-top:12px;font-size:11px;color:var(--muted)}
+
+    .classroom-layout{display:grid;grid-template-columns:minmax(0,8fr) minmax(280px,4fr);gap:clamp(56px,8vw,112px)}
+    .classroom-map{margin:0 0 76px}
+    .classroom-map img{aspect-ratio:2/1;object-position:center}
+    .phase-list{border-top:1px solid var(--ink)}
+    .phase-row{display:grid;grid-template-columns:92px minmax(180px,.9fr) minmax(240px,1.1fr);gap:24px;padding:24px 0;border-bottom:1px solid var(--line)}
+    .phase-time{font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--accent-text)}
+    .phase-title{font-size:18px;font-weight:600}
+    .phase-output{color:var(--muted)}
+    .room-note{padding-top:2px;border-top:1px solid var(--ink)}
+    .room-stat{display:grid;grid-template-columns:1fr auto;gap:18px;padding:18px 0;border-bottom:1px solid var(--line)}
+    .room-stat strong{font:600 31px/1 "Noto Serif TC",serif}
+    .room-stat span{font-size:13px;color:var(--muted);text-align:right}
+    .leader-quote{margin:34px 0 0;padding-left:20px;border-left:2px solid var(--orange);font:600 21px/1.65 "Noto Serif TC",serif}
+    .leader-caption{margin:16px 0 0;font-size:13px;color:var(--muted)}
+
+    .decision-specimen{display:grid;grid-template-columns:220px minmax(0,1fr);margin:0 0 56px;border:1px solid var(--ink);background:var(--paper-3)}
+    .specimen-rail{display:flex;flex-direction:column;min-height:390px;padding:32px 28px;background:var(--dark);color:var(--on-dark)}
+    .specimen-rail>span{font-size:10px;font-weight:700;letter-spacing:.16em;color:var(--cobalt-on-dark)}
+    .specimen-rail strong{margin-top:auto;font:600 34px/1.25 "Noto Serif TC",serif}
+    .specimen-rail small{margin-top:10px;color:var(--muted-on-dark)}
+    .specimen-form{padding:30px 38px 28px}
+    .specimen-top{display:flex;justify-content:space-between;gap:20px;padding-bottom:20px;border-bottom:1px solid var(--ink);font-size:13px;font-weight:600}
+    .specimen-top span{color:var(--accent-2)}
+    .specimen-fields{margin-top:6px}
+    .specimen-field{display:grid;grid-template-columns:138px minmax(0,1fr);gap:26px;padding:25px 0;border-bottom:1px solid var(--line)}
+    .specimen-field b{font-size:12px;letter-spacing:.08em;color:var(--accent-text)}
+    .specimen-field span{font:600 20px/1.55 "Noto Serif TC",serif}
+    .specimen-stamps{display:flex;flex-wrap:wrap;gap:9px;margin-top:28px}
+    .specimen-stamps span{padding:6px 9px;border:1px solid var(--line);font-size:10px;font-weight:700;letter-spacing:.08em;color:var(--muted)}
+    .specimen-stamps span:last-child{border-color:var(--accent-2);color:var(--accent-2)}
+    .decision-specimen figcaption{grid-column:1/-1;display:flex;justify-content:space-between;gap:20px;padding:10px 0 0;background:var(--paper);font-size:11px;color:var(--muted)}
+    .timeline{display:grid;grid-template-columns:repeat(5,1fr);position:relative;border-top:1px solid var(--line)}
+    .timeline::before{content:"";position:absolute;top:-1px;left:0;width:20%;height:2px;background:var(--orange)}
+    .timeline article{min-height:220px;padding:24px 26px 0 0}
+    .timeline article+article{padding-left:26px;border-left:1px solid var(--line)}
+    .timeline strong{display:block;font:600 25px/1.2 "Noto Serif TC",serif;color:var(--accent-text)}
+    .timeline h3{margin:24px 0 9px;font-size:18px}
+    .timeline p{margin:0;font-size:14px;color:var(--muted)}
+    .timeline .end{margin-top:16px;font-size:12px;font-weight:700;color:var(--ink)}
+    .followup-note{display:grid;grid-template-columns:150px minmax(0,var(--reading));gap:38px;margin-top:64px;padding-top:24px;border-top:1px solid var(--ink)}
+    .followup-note p{margin:0}
+
+    .decision-list{counter-reset:decision;border-top:1px solid var(--ink)}
+    .decision-row{counter-increment:decision;display:grid;grid-template-columns:100px minmax(240px,.75fr) minmax(0,1.25fr);gap:30px;padding:30px 0;border-bottom:1px solid var(--line)}
+    .decision-row::before{content:counter(decision,decimal-leading-zero);font:600 42px/1 "Noto Serif TC",serif;color:var(--accent-2)}
+    .decision-row h3{margin:3px 0 0}
+    .decision-row p{margin:2px 0 0;color:var(--muted)}
+    .decision-record{margin-top:68px;border:0;border-top:1px solid var(--ink);background:transparent;overflow-x:auto}
+    .decision-record table{min-width:720px}
+    .decision-record caption{padding:18px 0;text-align:left;border-bottom:1px solid var(--line);background:transparent;font-size:14px;font-weight:600}
+    .decision-record th,.decision-record td{padding:16px 14px 16px 0;border-right:0;border-bottom:1px solid var(--line)}
+    .decision-record th{font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--muted)}
+    .decision-close{max-width:780px;margin:70px 0 0;font:600 30px/1.55 "Noto Serif TC",serif}
+
+    .appendix{padding:106px 0 132px;border-top:1px solid var(--line);background:var(--paper-2)}
+    .appendix-heading{display:grid;grid-template-columns:150px minmax(0,var(--reading));gap:38px;margin-bottom:48px}
+    .appendix-heading h2{font-size:40px}
+    .appendix-item{border-top:1px solid var(--ink)}
+    .appendix-item:last-child{border-bottom:1px solid var(--ink)}
+    .appendix-item>summary{display:grid;grid-template-columns:56px minmax(0,1fr) auto 28px;gap:22px;align-items:center;min-height:82px;padding:20px 0;list-style:none;cursor:pointer}
+    .appendix-item>summary::-webkit-details-marker{display:none}
+    .appendix-letter{font:600 21px/1 "Noto Serif TC",serif;color:var(--accent-text)}
+    .appendix-title{font-size:20px;font-weight:600}
+    .appendix-hint{font-size:12px;color:var(--muted)}
+    .appendix-plus{font-size:24px;font-weight:300;transition:transform .18s ease}
+    .appendix-item[open] .appendix-plus{transform:rotate(45deg)}
+    .appendix-body{padding:22px 0 80px 78px}
+    .appendix-body>.reading{max-width:var(--reading)}
+    .appendix-body h3{margin-top:0}
+    .appendix-body .source-card{max-width:760px;margin-top:36px;padding:0;border:0;background:transparent}
+    .appendix-body .source-card img{border:0}
+    .appendix-body .stat-pair{max-width:760px;border:0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line)}
+    .appendix-body .stat-pair article{padding:22px 22px 22px 0}
+    .appendix-body .stat-pair article+article{padding-left:22px;border-left:1px solid var(--line)}
+    .appendix-body .stat-pair strong{font-size:46px;font-weight:600}
+    .appendix-body .stat-pair article+article{background:transparent;color:var(--ink)}
+    .appendix-body .stat-pair article+article strong{color:var(--accent-text)}
+    .flow{max-width:980px;border-top:1px solid var(--ink)}
+    .flow-row{grid-template-columns:92px minmax(250px,.9fr) minmax(260px,1.1fr);border-bottom:1px solid var(--line)}
+    .flow-row>div{padding:14px 12px 14px 0}
+    .flow-time{font:700 12px/1.6 "Noto Sans TC",sans-serif;letter-spacing:.06em;color:var(--accent-text)}
+    .flow-title{font-weight:600}
+    .flow-row.table-time{background:transparent;color:var(--ink)}
+    .flow-row.table-time .flow-time{color:var(--accent-text)}
+    .flow-row.table-time .flow-out{color:var(--muted)}
+    .safety-layout{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:70px;max-width:1000px}
+    .safety-card{padding-top:22px;border-top:1px solid var(--ink)}
+    .hard-gate{margin-top:28px;padding:22px 24px;background:var(--dark);color:var(--on-dark);font-weight:600}
+    .gate-list{margin:0;padding:24px 28px;border:0;background:var(--dark);color:var(--on-dark)}
+    .gate-list ol{columns:1;padding-left:20px}
+    .gate-list li{margin-bottom:12px}
+    .process{max-width:900px;border-top:1px solid var(--ink)}
+    .process article{grid-template-columns:58px minmax(180px,.8fr) minmax(0,1.2fr);gap:22px;padding:20px 0;border-bottom:1px solid var(--line)}
+    .process article::before{font:700 12px/1.6 "Noto Sans TC",sans-serif;letter-spacing:.08em;color:var(--accent-text)}
+    .process b{font-size:17px;font-weight:600}
+    footer{padding:34px 0;background:var(--dark);font-size:12px}
+    footer .wrap{align-items:flex-start}
+    .source-links{justify-content:flex-end}
+
+    @media (max-width:1024px){
+      .wrap{width:min(var(--measure),calc(100% - 48px))}
+      .nav-links{gap:13px}.nav-links a{font-size:11px}
+      .hero{grid-template-columns:minmax(0,6.5fr) minmax(320px,5.5fr);gap:52px}
+      .chapter{padding:110px 0}.chapter-heading{grid-template-columns:120px 1fr}
+      .classroom-layout{grid-template-columns:minmax(0,8fr) minmax(240px,4fr);gap:54px}
+      .phase-row{grid-template-columns:78px minmax(150px,.8fr) minmax(210px,1.2fr);gap:18px}
+      .timeline article{padding-right:16px}.timeline article+article{padding-left:16px}
+    }
+    @media (max-width:768px){
+      :root{--nav-h:60px}.wrap{width:calc(100% - 32px)}
+      .header-inner{grid-template-columns:auto 1fr auto auto;gap:10px}
+      .brand{font-size:11px;letter-spacing:.08em}.nav-links{display:none}.chapter-status{display:block;justify-self:end}
+      .toc-menu{display:block}.menu-panel{position:fixed;top:var(--nav-h);left:16px;right:16px;width:auto}
+      .hero{display:flex;flex-direction:column;gap:52px;padding:64px 0 88px}
+      .hero-copy{width:100%}h1{font-size:clamp(42px,12vw,49px);line-height:1.17;letter-spacing:-.025em;margin:18px 0 24px}
+      .hero-lead{font-size:18px;line-height:1.75}.hero-rule{margin-top:28px}.hero-facts{margin-top:30px}
+      .hero-facts strong{font-size:25px}.hero-facts div{padding-right:10px}.hero-facts div+div{padding-left:10px}
+      .hero-visual{width:100%}.hero-visual img{aspect-ratio:4/3;object-position:64% 34%}
+      .chapter{padding:82px 0}.chapter-heading{display:block;margin-bottom:48px}.chapter-kicker{margin-bottom:20px;padding:0}
+      h2{font-size:clamp(31px,9.2vw,38px);line-height:1.3;letter-spacing:-.02em}.lead{font-size:18px}
+      .opening-grid,.outcome-layout,.classroom-layout,.safety-layout{grid-template-columns:1fr;gap:48px}.editorial-inset{grid-template-columns:1fr;gap:32px}
+      .opening-statement{font-size:30px}.alignment-copy{grid-template-columns:1fr}.alignment-copy article{padding:22px 0}.alignment-copy article+article{padding-left:0;border-left:0;border-top:1px solid var(--line)}
+      .season-brief{grid-template-columns:1fr 1fr;gap:18px 28px;margin-top:54px}.season-brief>div:first-child{grid-column:1/-1}.season-brief>a{grid-column:1/-1;justify-self:start}
+      .editorial-inset{margin-top:58px}.editorial-figure img{aspect-ratio:2.15/1}.evidence-visual{min-height:auto;padding:28px 22px 24px}.evidence-meta{display:block}.evidence-meta span{display:block;margin-top:5px}.evidence-row{grid-template-columns:50px minmax(0,1fr);gap:14px}.evidence-row>strong{grid-column:2}.evidence-track{gap:4px;height:48px}.evidence-track span{height:18px}.evidence-track .is-sep,.evidence-track .is-q4{height:38px}.evidence-boundary{display:block}.evidence-boundary span{display:block;margin-top:5px}.analogy-copy article{padding:18px 0}.lily-note,.followup-note{grid-template-columns:1fr;gap:10px;margin-top:54px}.lily-note p{font-size:20px}
+      .outcome-list{padding:0}.outcome-list li{grid-template-columns:44px 1fr}.outcome-side{gap:28px}.outcome-visual img{aspect-ratio:3/2}.generated-editorial figcaption{display:block}.generated-editorial figcaption span{display:block;margin-top:4px}.teaching-boundary{margin-top:6px}
+      .forces-plate{margin-top:64px}.forces-heading{grid-template-columns:1fr;gap:12px}.price-chain{grid-template-columns:1fr 1fr;margin-top:28px}.price-chain span{min-height:84px}.price-chain span:nth-child(3){border-left:0;border-top:1px solid var(--line)}.price-chain span:nth-child(4){border-top:1px solid var(--line)}
+      .forces-grid{grid-template-columns:1fr 1fr;margin-top:28px}.force-card{min-height:148px;padding:18px 14px 18px 0}.force-card:not(:nth-child(3n+1)){padding-left:0;border-left:0}.force-card:nth-child(even){padding-left:14px;border-left:1px solid var(--line)}.forces-plate>figcaption{display:block}.forces-plate>figcaption span{display:block;margin-top:4px}
+      .classroom-map{margin-bottom:52px}.classroom-map img{aspect-ratio:4/3}
+      .phase-row{grid-template-columns:68px 1fr;gap:10px 18px}.phase-output{grid-column:2}.room-note{margin-top:6px}
+      .decision-specimen{grid-template-columns:1fr;margin-bottom:44px}.specimen-rail{min-height:auto;padding:22px}.specimen-rail strong{margin-top:32px}.specimen-form{padding:22px}.specimen-top{display:block}.specimen-top span{display:block;margin-top:7px}.specimen-field{grid-template-columns:1fr;gap:7px;padding:20px 0}.specimen-field span{font-size:18px}.decision-specimen figcaption{display:block}.decision-specimen figcaption span{display:block;margin-top:4px}
+      .timeline{grid-template-columns:1fr;border-top:0;border-left:1px solid var(--line)}
+      .timeline::before{width:2px;height:20%;left:-1px;top:0}
+      .timeline article{min-height:0;padding:0 0 34px 28px}.timeline article+article{padding-left:28px;border-left:0}
+      .timeline article::before{content:"";position:absolute;left:-5px;width:9px;height:9px;border-radius:50%;background:var(--paper);border:2px solid var(--orange)}
+      .timeline article{position:relative}.timeline h3{margin:10px 0 6px}
+      .decision-row{grid-template-columns:60px 1fr;gap:16px 20px}.decision-row::before{font-size:32px;grid-row:1/3}.decision-row p{grid-column:2}
+      .decision-record{margin-top:52px}.decision-close{font-size:25px;margin-top:56px}
+      .appendix{padding:78px 0 96px}.appendix-heading{grid-template-columns:1fr;gap:14px}.appendix-heading h2{font-size:34px}
+      .appendix-item>summary{grid-template-columns:38px 1fr auto;gap:12px;min-height:74px}.appendix-hint{display:none}
+      .appendix-body{padding:16px 0 64px}.appendix-body .stat-pair{grid-template-columns:1fr}.appendix-body .stat-pair article+article{padding-left:0;border-left:0;border-top:1px solid var(--line)}
+      .flow-row{grid-template-columns:70px 1fr;gap:0 14px}.flow-out{grid-column:2;padding-top:0!important}
+      .process article{grid-template-columns:42px 1fr}.process p{grid-column:2}
+      footer .wrap{display:block}.source-links{justify-content:flex-start;margin-top:14px}
+    }
+    @media (max-width:375px){
+      .wrap{width:calc(100% - 24px)}.brand-mark{width:15px}.chapter-status{display:none}
+      .hero-facts span{font-size:11px}.hero-visual figcaption{display:block}.hero-visual figcaption span{display:block;margin-top:4px;text-align:left}
+      .chapter{padding:72px 0}.chapter-heading{margin-bottom:42px}.opening-statement{font-size:27px}
+      .phase-row{grid-template-columns:62px 1fr}.room-stat strong{font-size:27px}
+      .decision-row{grid-template-columns:48px 1fr}.decision-row::before{font-size:28px}
+    }
+    @media (prefers-color-scheme:dark){
+      :root{--paper:#111823;--paper-2:#182332;--paper-3:#141f2b;--ink:#eef3f7;--muted:#acb8c4;--line:#5d6c7a;--orange:#7ba8ff;--orange-soft:#273b5e;--accent-text:#8db5ff;--accent-2:#dc9bb9;--dark:#0b111a;--on-orange:#111823;--focus:#dc9bb9}
+      header{background:color-mix(in srgb,var(--paper) 94%,transparent)}
+      .hero-visual img{filter:grayscale(1) contrast(1.05) brightness(.72)}
+      .generated-editorial img{filter:grayscale(.12) contrast(1.04) brightness(.72)}
+      .source-card img{filter:none;background:#fafcfd}
+      .menu-panel{box-shadow:0 18px 40px rgba(0,0,0,.32)}
+    }
+    :root[data-theme="light"]{--paper:#f3f6f8;--paper-2:#e5eaf0;--paper-3:#fafcfd;--ink:#17212b;--muted:#566370;--line:#7f8e9b;--orange:#2355a5;--orange-soft:#dce6f5;--accent-text:#2355a5;--accent-2:#74455c;--accent-on-dark:#7ba8ff;--cobalt-on-dark:#7ba8ff;--wine-on-dark:#dc9bb9;--on-dark:#eef3f7;--muted-on-dark:#acb8c4;--on-orange:#f7faff;--dark:#111823;--sage:#647583;--focus:#74455c}
+    html[data-theme="light"] header{background:color-mix(in srgb,var(--paper) 94%,transparent)}
+    html[data-theme="light"] .hero-visual img{filter:grayscale(1) contrast(1.06) brightness(.96)}
+    html[data-theme="light"] .generated-editorial img{filter:grayscale(.08) contrast(1.02) brightness(.98)}
+    html[data-theme="light"] .source-card img{filter:none;background:#fafcfd}
+    html[data-theme="light"] .menu-panel{box-shadow:0 18px 40px rgba(23,33,43,.12)}
+    :root[data-theme="dark"]{--paper:#111823;--paper-2:#182332;--paper-3:#141f2b;--ink:#eef3f7;--muted:#acb8c4;--line:#5d6c7a;--orange:#7ba8ff;--orange-soft:#273b5e;--accent-text:#8db5ff;--accent-2:#dc9bb9;--dark:#0b111a;--on-orange:#111823;--focus:#dc9bb9}
+    html[data-theme="dark"] header{background:color-mix(in srgb,var(--paper) 94%,transparent)}
+    html[data-theme="dark"] .hero-visual img{filter:grayscale(1) contrast(1.05) brightness(.72)}
+    html[data-theme="dark"] .generated-editorial img{filter:grayscale(.12) contrast(1.04) brightness(.72)}
+    html[data-theme="dark"] .source-card img{filter:none;background:#fafcfd}
+    html[data-theme="dark"] .menu-panel{box-shadow:0 18px 40px rgba(0,0,0,.32)}
+    @media print{
+      :root,:root[data-theme="light"],:root[data-theme="dark"]{
+        color-scheme:light!important;--paper:#fff;--paper-2:#f1f3f4;--paper-3:#fff;--ink:#17212b;--muted:#566370;--line:#a9b2bb;
+        --orange:#2355a5;--orange-soft:#dce6f5;--accent-text:#2355a5;--accent-2:#74455c;--on-dark:#fff;--muted-on-dark:#dce2e7;--dark:#111823
+      }
+      body{background:#fff;color:var(--ink)}
+      header{display:none!important}.hero{padding-top:36px}.chapter,.appendix{padding:48px 0}.appendix{background:#fff}
+      .appendix-item>summary{page-break-after:avoid}.appendix-item>.appendix-body{display:block!important}
+      html[data-theme] .hero-visual img,.hero-visual img,.generated-editorial img{filter:grayscale(1) contrast(1.04)!important}
+    }
+  </style>
+</head>
+<body>
+  <aside aria-label="舊提案提醒" style="padding:20px 24px;background:#fff1c9;color:#342600;border-bottom:3px solid #9b6410;line-height:1.7">
+    <strong>舊提案留存，不作 9/20 現行課綱或排課依據。</strong>
+    <p>2026 年 9 月 20 日（日）14:00–16:30，駁二２號共創基地 Ｄ教室，全場 150 分鐘。14:00–15:30 由奎叔主講；15:30–16:30 由理財好望角分桌老師帶領使用持倉看板選股。</p>
+    <p>以下 90 分鐘財商入門流程、講師帶一桌與 90 天追蹤均為舊提案，並非當天上半場產業地圖教案。</p>
+  </aside>
+  <header class="site-header">
+    <div class="header-inner wrap">
+      <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"></span>COURSE BRIEF</a>
+      <nav class="nav-links" aria-label="提案主章節">
+        <a data-section-link href="#why">對齊</a>
+        <a data-section-link href="#outcomes">成果</a>
+        <a data-section-link href="#classroom">課堂</a>
+        <a data-section-link href="#followup">90 天</a>
+        <a data-section-link href="#decisions">拍板</a>
+        <a data-section-link href="#appendix">附錄</a>
+      </nav>
+      <span class="chapter-status" id="chapterStatus" aria-live="polite">提案摘要</span>
+      <details class="toc-menu" id="tocMenu">
+        <summary>目錄</summary>
+        <nav class="menu-panel" aria-label="行動版提案目錄">
+          <a data-section-link href="#why">01　為什麼調整</a>
+          <a data-section-link href="#outcomes">02　學員帶走什麼</a>
+          <a data-section-link href="#classroom">03　課堂怎麼運作</a>
+          <a data-section-link href="#followup">04　90 天怎麼接</a>
+          <a data-section-link href="#decisions">05　會議拍板</a>
+          <a data-section-link href="#appendix">A–D　提案附錄</a>
+        </nav>
+      </details>
+      <details class="utility-menu" id="utilityMenu">
+        <summary aria-label="提案工具">⋯</summary>
+        <div class="menu-panel">
+          <button class="theme-toggle" id="themeToggleV07" type="button" aria-pressed="false">切換成深色底</button>
+          <button class="edit-toggle" id="editToggleV06" type="button" aria-pressed="false">開啟臨場改字</button>
+          <a href="https://legendflow.tw/holding-checkup" target="_blank" rel="noopener noreferrer">查看課堂工具</a>
+        </div>
+      </details>
+    </div>
+    <div class="progress" id="progressV06" aria-hidden="true"></div>
+  </header>
+
+  <main id="top">
+    <section class="hero wrap" aria-labelledby="page-title-v06">
+      <div class="hero-copy">
+        <div class="eyebrow">新手投資講座 · 會議提案版</div>
+        <h1 id="page-title-v06" class="editable" data-pretext contenteditable="true" spellcheck="false">我想讓新手在離開前，<br>做出第一個<br><em>有依據的決定。</em></h1>
+        <p class="hero-lead editable" data-pretext contenteditable="true" spellcheck="false">教室裡，我希望每桌完成一份能被檢查、也能撤回的判斷。證據不夠，就選 0%。接下來 90 天，回來看自己有沒有照原本的理由行動。</p>
+        <div class="hero-rule">財商基礎＋投資決策練習　／　不報明牌　／　不做真實下單</div>
+        <div class="hero-facts" aria-label="課程規格">
+          <div><strong>90′</strong><span>舊提案時長</span></div>
+          <div><strong>35</strong><span>位學員，四桌</span></div>
+          <div><strong>90D</strong><span>回看原始判斷</span></div>
+        </div>
+      </div>
+      <figure class="hero-visual">
+        <img src="../../assets/speaker-stage-v1.png" width="1086" height="1448" fetchpriority="high" alt="講師手持麥克風在學員面前說明課程，現場學員背影位於畫面前景">
+        <figcaption><strong>我自己也坐下來帶一桌。</strong><span>講師親帶一桌 · 三位桌長各帶一桌 · 建議再加一位機動支援</span></figcaption>
+      </figure>
+    </section>
+
+    <section class="chapter" id="why" aria-labelledby="why-title" data-chapter="01　對齊">
+      <div class="wrap">
+        <div class="chapter-heading">
+          <div class="chapter-kicker"><b>01</b>ALIGNMENT</div>
+          <div>
+            <h2 id="why-title" class="editable" data-pretext contenteditable="true">先把這堂課要教到哪裡，講清楚。</h2>
+            <p class="lead editable" data-pretext contenteditable="true">財商的核心不變：先懂錢、風險和資金怎麼分。我在這個底子上多加一段實作：讓新手在現場練習怎麼看證據、怎麼決定不買，也怎麼知道自己看錯了。</p>
+          </div>
+        </div>
+
+        <div class="opening-grid">
+          <p class="opening-statement editable" data-pretext contenteditable="true">聽懂觀念之後，還要讓新手知道第一步怎麼做。</p>
+          <div class="alignment-copy">
+            <article>
+              <div class="eyebrow">先有底子</div>
+              <h3>先建立財商底子</h3>
+              <p>認識錢、風險、股票、ETF 與資金分配，知道投資之前要先保護什麼。</p>
+            </article>
+            <article>
+              <div class="eyebrow">練成一個決定</div>
+              <h3>把觀念變成一次決定</h3>
+              <p>會找證據、會保留不買，也會在買進以前先寫清楚：什麼情況代表自己看錯。</p>
+            </article>
+          </div>
+        </div>
+
+        <aside class="season-brief" aria-label="九月排課背景">
+          <div><span class="eyebrow">為什麼是九月</span><p>把接下來一季留給學員練習觀察。</p></div>
+          <div><strong>3/10</strong><span>2016–2025，9 月收紅</span></div>
+          <div><strong>9/10</strong><span>2016–2025，Q4 收紅</span></div>
+          <a href="#appendix-a">看完整研究邊界</a>
+        </aside>
+
+        <div class="editorial-inset">
+          <figure class="editorial-figure">
+            <div class="evidence-visual" role="img" aria-label="2016 至 2025 年的台股歷史統計：九月十年中三年收紅，第四季十年中九年收紅；這只作為九月排課背景，不是買進訊號">
+              <div class="evidence-meta"><span>HISTORICAL CONTEXT</span><span>2016—2025 · TAIEX</span></div>
+              <div class="evidence-rows">
+                <div class="evidence-row">
+                  <div class="evidence-label">SEP<small>收紅年數</small></div>
+                  <div class="evidence-track" aria-hidden="true"><span class="is-sep"></span><span class="is-sep"></span><span class="is-sep"></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+                  <strong>3<small>/10</small></strong>
+                </div>
+                <div class="evidence-row">
+                  <div class="evidence-label">Q4<small>收紅年數</small></div>
+                  <div class="evidence-track" aria-hidden="true"><span class="is-q4"></span><span class="is-q4"></span><span class="is-q4"></span><span class="is-q4"></span><span class="is-q4"></span><span class="is-q4"></span><span class="is-q4"></span><span class="is-q4"></span><span class="is-q4"></span><span></span></div>
+                  <strong>9<small>/10</small></strong>
+                </div>
+              </div>
+              <div class="evidence-boundary"><b>用一季練習觀察</b><span>排課背景，不是買進訊號</span></div>
+            </div>
+            <figcaption><b>我會先講研究的限制，再講為什麼排九月。</b></figcaption>
+          </figure>
+          <div class="analogy-copy">
+            <article>
+              <div class="tool">短影音課</div>
+              <h3>會剪輯，不等於做得出內容</h3>
+              <p>少了題目、受眾和敘事，學員即使會操作軟體，也不一定做得出有人想看的作品。</p>
+            </article>
+            <article>
+              <div class="tool">財商課</div>
+              <h3>懂配置，也要知道怎麼判斷</h3>
+              <p>少了看公司、找證據和設退出條件，學員進了市場，最後仍可能只靠感覺。</p>
+            </article>
+          </div>
+        </div>
+
+        <aside class="lily-note" aria-label="與 Lily 姊的合作脈絡">
+          <div class="eyebrow">一起把課做完整</div>
+          <p class="editable" data-pretext contenteditable="true">我們認識很多年了。這次你看見夥伴有需要，找我來開這堂課，我就把內容、現場流程和 90 天回看整理成一套，把這堂課做起來。後面想調整什麼，隨時跟我說。</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="chapter" id="outcomes" aria-labelledby="outcomes-title" data-chapter="02　成果">
+      <div class="wrap">
+        <div class="chapter-heading">
+          <div class="chapter-kicker"><b>02</b>OUTCOMES</div>
+          <div>
+            <h2 id="outcomes-title" class="editable" data-pretext contenteditable="true">學員會帶走一份決定，不是一疊名詞。</h2>
+            <p class="lead editable" data-pretext contenteditable="true">我教的是判斷方法，答案留給學員自己選。建立模擬持倉與選擇 0%，都是完整的課堂成果。</p>
+          </div>
+        </div>
+
+        <div class="outcome-layout">
+          <ol class="outcome-list" aria-label="學員離開前完成的四項成果">
+            <li><div><strong>分清三種資金角色</strong><span>生活、預備、投資，各有自己的位置。</span></div></li>
+            <li><div><strong>走完五道固定檢核</strong><span>看懂、證據、預期、失效、承擔。</span></div></li>
+            <li><div><strong>用兩個問題，講清楚這三個月要看什麼</strong><span>13 個週資料點，涵蓋 12 個週間距；只描述目前，不拿來預測未來。</span></div></li>
+            <li><div><strong>留下一份可回看的紀錄</strong><span>建倉三欄，或 0% 的不買理由、待補證據與重看條件。</span></div></li>
+          </ol>
+
+          <div class="outcome-side">
+            <figure class="generated-editorial outcome-visual">
+              <img src="../../assets/course-outcomes-three-funds-v1.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="三個霧面紙盤分別放著摺疊布料、封閉信封與深藍決策卡，象徵生活、預備與投資三種資金角色">
+              <figcaption><b>三個位置，先後有別。</b><span>資金角色意象圖 · 先分生活、預備、投資，再談要不要投入。</span></figcaption>
+            </figure>
+            <div class="teaching-boundary">
+              <article>
+                <div class="eyebrow">會教</div>
+                <h3>財商＋初步選股認知</h3>
+                <p>價格如何形成、股價漲跌六類力量、證據與反證、部位上限，以及長期與三個月目的的差異。</p>
+              </article>
+              <article>
+                <div class="eyebrow">刻意不教</div>
+                <h3>薦股與速成公式</h3>
+                <p>不給當期方向、目標價、進出價或私人名單；不教 KD、MACD、RSI，不套一組固定的資金比例公式，也不要求開戶或真實下單。</p>
+              </article>
+            </div>
+          </div>
+        </div>
+
+        <figure class="forces-plate" aria-labelledby="forces-title">
+          <div class="forces-heading">
+            <div class="chapter-kicker"><b>6×</b>PRICE FORCES</div>
+            <h3 id="forces-title">事件不會直接推動價格。中間，還隔著判斷與委託。</h3>
+          </div>
+          <div class="price-chain" aria-label="價格形成流程：事件改變判斷，判斷形成委託，委託撮合後形成成交價">
+            <span><small>01 · 發生</small><b>事件</b></span>
+            <span><small>02 · 解讀</small><b>投資人判斷</b></span>
+            <span><small>03 · 行動</small><b>買賣委託</b></span>
+            <span class="is-price"><small>04 · 撮合</small><b>成交價</b></span>
+          </div>
+          <div class="forces-grid" aria-label="改變買賣意願的六類力量">
+            <article class="force-card"><span>01</span><b>公司未來能賺多少</b><small>是已發生的事實，還是預估？</small></article>
+            <article class="force-card"><span>02</span><b>與原先預期差多少</b><small>市場原本期待什麼？</small></article>
+            <article class="force-card"><span>03</span><b>估值與利率</b><small>公司變了，還是價格尺度變了？</small></article>
+            <article class="force-card"><span>04</span><b>產業與總體</b><small>公司能控制多少？影響多久？</small></article>
+            <article class="force-card"><span>05</span><b>資金、流動性與部位</b><small>能解釋當下，也能證明未來嗎？</small></article>
+            <article class="force-card"><span>06</span><b>情緒與敘事</b><small>有沒有可驗證的公司證據？</small></article>
+          </div>
+          <figcaption><b>我會先問：好消息出來，股價為什麼可能跌？</b><span>課堂內容示意 · 上下皆可能，重點是補證據。</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="chapter" id="classroom" aria-labelledby="classroom-title" data-chapter="03　課堂">
+      <div class="wrap">
+        <div class="chapter-heading">
+          <div class="chapter-kicker"><b>03</b>CLASSROOM</div>
+          <div>
+            <h2 id="classroom-title" class="editable" data-pretext contenteditable="true">舊提案：90 分鐘，35 位新手動手聚焦在核心關卡。</h2>
+            <p class="lead editable" data-pretext contenteditable="true">其中 18 分鐘，四桌比較案例、寫下理由；桌長只追問、不給答案。每桌完成一筆三個月模擬持倉，或一張 0% 代替單。</p>
+          </div>
+        </div>
+
+        <figure class="generated-editorial classroom-map">
+          <img src="../../assets/course-classroom-four-tables-v1.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="四張深墨藍紙桌排列成二乘二，三個藍色桌長標記、一個酒紫講師標記與中央機動支援點形成分桌提問動線">
+          <figcaption><b>四桌同時動手。</b><span>概念配置，圓點不代表人數 · 實際 35 位，每桌 8～9 人；色點表達角色與提問動線。</span></figcaption>
+        </figure>
+
+        <div class="classroom-layout">
+          <div class="phase-list" aria-label="五階段課程節奏">
+            <div class="phase-row"><div class="phase-time">00–15</div><div class="phase-title">建立共同語言</div><div class="phase-output">股票、ETF、公司，以及成交價怎麼形成。</div></div>
+            <div class="phase-row"><div class="phase-time">15–36</div><div class="phase-title">看懂股價變動</div><div class="phase-output">六類漲跌力量、因果鏈、缺的證據與反證；中場休息並收匿名問題。</div></div>
+            <div class="phase-row"><div class="phase-time">36–58</div><div class="phase-title">先保護，再判斷</div><div class="phase-output">行為錯誤、三種資金角色、0／10／20／30% 練習上限與五道檢核。</div></div>
+            <div class="phase-row"><div class="phase-time">58–81</div><div class="phase-title">工具示範與分桌實作</div><div class="phase-output">手動 key 單，在個股抽屜寫買進理由、預期與出場／失效條件。</div></div>
+            <div class="phase-row"><div class="phase-time">81–90</div><div class="phase-title">報告與帶走任務</div><div class="phase-output">比較最強證據、最大疑慮與失效條件，接上 D7／D30／D60／D90。</div></div>
+          </div>
+
+          <aside class="room-note" aria-label="教室配置">
+            <div class="room-stat"><strong>35</strong><span>位新手</span></div>
+            <div class="room-stat"><strong>4</strong><span>桌，每桌 8～9 人</span></div>
+            <div class="room-stat"><strong>3</strong><span>位通過彩排的桌長</span></div>
+            <div class="room-stat"><strong>+1</strong><span>機動支援（建議）</span></div>
+            <blockquote class="leader-quote editable" data-pretext contenteditable="true">「你先說理由，我幫你找漏洞。我不替你選答案。」</blockquote>
+            <p class="leader-caption">我親帶一桌。桌長彩排是開課硬門；未通過就重訓或換人，補不齊才延期。</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="chapter" id="followup" aria-labelledby="followup-title" data-chapter="04　90 天">
+      <div class="wrap">
+        <div class="chapter-heading">
+          <div class="chapter-kicker"><b>04</b>FOLLOW-THROUGH</div>
+          <div>
+            <h2 id="followup-title" class="editable" data-pretext contenteditable="true">這堂課的作業，第 90 天再交。</h2>
+            <p class="lead editable" data-pretext contenteditable="true">D0 寫下的理由，要留到 D90 對帳。行情變了，判斷可以改；但不能用後來的結果，改寫自己當初怎麼想。</p>
+          </div>
+        </div>
+
+        <figure class="decision-specimen" aria-label="課堂使用的持倉研究筆記示意；建倉桌每桌留一份三欄決策紀錄，0% 桌另填紙本代替單">
+          <div class="specimen-rail"><span>HOLDING CHECKUP</span><strong>研究筆記</strong><small>課堂操作示意</small></div>
+          <div class="specimen-form">
+            <div class="specimen-top">建倉桌｜每桌一份決策紀錄<span>0% 桌另填紙本代替單</span></div>
+            <div class="specimen-fields">
+              <div class="specimen-field"><b>買進理由</b><span>我根據什麼證據做這個決定？</span></div>
+              <div class="specimen-field"><b>三個月預期</b><span>接下來發生什麼，會支持原判斷？</span></div>
+              <div class="specimen-field"><b>出場／失效條件</b><span>出現什麼證據，就代表我看錯了？</span></div>
+            </div>
+            <div class="specimen-stamps"><span>D0 保存原文</span><span>D30 回看</span><span>D60 修正</span><span>D90 結案或重寫</span></div>
+          </div>
+          <figcaption><span>工具只把理由記下來，不替學員做決定。</span><span>建倉三欄進工具，0% 是紙本代替單 · 正式操作以現場為準。</span></figcaption>
+        </figure>
+
+        <div class="timeline" aria-label="90 天學習路徑">
+          <article><strong>D0</strong><h3>課堂建立</h3><p>建倉桌留三欄；0% 桌完成代替單。</p><div class="end">完成決策紀錄</div></article>
+          <article><strong>D7</strong><h3>讀回補齊</h3><p>重開抽屜，或補齊不買證據與重看條件。</p><div class="end">完成啟動</div></article>
+          <article><strong>D30</strong><h3>第一次回看</h3><p>期待發生了嗎？失效條件中了嗎？</p><div class="end">依證據修正</div></article>
+          <article><strong>D60</strong><h3>第二次回看</h3><p>加入新事件，檢查有沒有偷改理由。</p><div class="end">維持紀律</div></article>
+          <article><strong>D90</strong><h3>強制結案</h3><p>結案，或寫新卡重做；不得自動延長。</p><div class="end">決定下一步</div></article>
+        </div>
+
+        <aside class="followup-note">
+          <div class="eyebrow">後續界線</div>
+          <p class="editable" data-pretext contenteditable="true">第 12 週做最後一次證據回看，D90 結案。結案之後，想繼續研究、想固定回看的人，再另外約；覺得做到這裡就好，也是完整的答案。若另有工具試用或進階課，會另外邀請，由學員自己決定。</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="chapter" id="decisions" aria-labelledby="decisions-title" data-chapter="05　拍板">
+      <div class="wrap">
+        <div class="chapter-heading">
+          <div class="chapter-kicker"><b>05</b>DECISIONS</div>
+          <div>
+            <h2 id="decisions-title" class="editable" data-pretext contenteditable="true">今天一起確認三件事。</h2>
+            <p class="lead">方向、現場安排、後續節點。確認之後，我就照這個版本準備。</p>
+          </div>
+        </div>
+
+        <div class="decision-list">
+          <article class="decision-row"><h3>定位與對外承諾</h3><p>先確認對外課名；定位維持財商基礎＋投資決策練習，不做選股推薦或行情預測。</p></article>
+          <article class="decision-row"><h3>時間、人數與現場資源（舊提案）</h3><p>原提案為 90 分鐘、35 人分四桌、3 位桌長與機動支援；不代表 9/20 現行安排。</p></article>
+          <article class="decision-row"><h3>90 天由誰一起接</h3><p>D7／D30／D60／D90 由誰提醒與主持；後續若有工具試用或進階課，再另外邀請、自由選擇。</p></article>
+        </div>
+
+        <div class="decision-record" tabindex="0" aria-label="可左右捲動的會議決議表">
+          <table>
+            <caption>會議現場可直接記錄，方便會後分工。</caption>
+            <thead><tr><th>決議</th><th>結論／版本</th><th>負責人</th><th>完成期限</th></tr></thead>
+            <tbody>
+              <tr><td>定位與對外名稱</td><td contenteditable="true">＿＿＿＿＿＿</td><td contenteditable="true">＿＿＿＿</td><td contenteditable="true">＿＿＿＿</td></tr>
+              <tr><td>90 分鐘、人力與場地</td><td contenteditable="true">＿＿＿＿＿＿</td><td contenteditable="true">＿＿＿＿</td><td contenteditable="true">＿＿＿＿</td></tr>
+              <tr><td>D7／D30／D60／D90 與資料界線</td><td contenteditable="true">＿＿＿＿＿＿</td><td contenteditable="true">＿＿＿＿</td><td contenteditable="true">＿＿＿＿</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="decision-close editable" data-pretext contenteditable="true">三件事確認後，我就去定稿、彩排。學員要做的只有一件：做出一份能被檢查的決定，90 天後回來對帳。</p>
+      </div>
+    </section>
+
+    <section class="appendix" id="appendix" aria-labelledby="appendix-title" data-chapter="工作附錄">
+      <div class="wrap">
+        <div class="appendix-heading">
+          <div class="chapter-kicker"><b>A–D</b>APPENDIX</div>
+          <div><h2 id="appendix-title">需要細節時，再往下展開。</h2><p class="lead">研究依據、完整流程、執行條件與規劃取捨，都留在這裡。</p></div>
+        </div>
+
+        <details class="appendix-item" id="appendix-a">
+          <summary><span class="appendix-letter">A</span><span class="appendix-title">九月與 Q4 的歷史資料</span><span class="appendix-hint">排課背景，不是進場訊號</span><span class="appendix-plus" aria-hidden="true">＋</span></summary>
+          <div class="appendix-body">
+            <div class="reading">
+              <div class="eyebrow">沿用 Podcast 2026-06-03 既有研究</div>
+              <h3>我選九月，是想把接下來一季留給學員練習。</h3>
+              <p>2016–2025 最近十年，9 月 3/10 收紅，平均 -0.95%、中位數 -0.56%；Q4 9/10 收紅，平均 +5.87%、中位數 +6.45%。</p>
+              <p>2001–2025，9 月平均 -1.41%、中位數 -0.20%、12/25 收紅；Q4 平均 +5.80%、中位數 +5.31%、20/25 收紅。</p>
+              <p class="data-note">舊研究沒有測九月哪一天買，沒有計入交易成本、個股差異與 2026 當下估值。十二週是教學設計，不是回測出的最佳持有期。這些數字不能寫成九月最佳買點、第四季必漲或年底獲利承諾。</p>
+            </div>
+            <figure class="source-card"><img src="../../assets/台股季節性-2001-2025.png" loading="lazy" alt="Podcast 舊研究圖卡，顯示台股 2001 到 2025 每月平均漲跌、收紅機率與季度表現"><figcaption>既有 Podcast 內部圖卡，作為研究附件使用。</figcaption></figure>
+          </div>
+        </details>
+
+        <details class="appendix-item" id="appendix-b">
+          <summary><span class="appendix-letter">B</span><span class="appendix-title">舊提案：90 分鐘財商流程</span><span class="appendix-hint">保留原規劃供追溯</span><span class="appendix-plus" aria-hidden="true">＋</span></summary>
+          <div class="appendix-body">
+            <div class="flow" aria-label="90 分鐘完整課程流程">
+              <div class="flow-row"><div class="flow-time">00–04</div><div class="flow-title">開場、非薦股與產品揭露</div><div class="flow-out">知道成果與界線</div></div>
+              <div class="flow-row"><div class="flow-time">04–10</div><div class="flow-title">股票、ETF 與公司</div><div class="flow-out">一句話說出差異</div></div>
+              <div class="flow-row"><div class="flow-time">10–15</div><div class="flow-title">成交價如何形成</div><div class="flow-out">看懂委託如何變成價格</div></div>
+              <div class="flow-row"><div class="flow-time">15–27</div><div class="flow-title">股價漲跌六類力量</div><div class="flow-out">因果鏈、缺的證據、反證</div></div>
+              <div class="flow-row"><div class="flow-time">27–30</div><div class="flow-title">公司與股價的關係</div><div class="flow-out">留一個核心連動點</div></div>
+              <div class="flow-row"><div class="flow-time">30–36</div><div class="flow-title">休息＋現場匿名問題牆</div><div class="flow-out">一個真問題</div></div>
+              <div class="flow-row"><div class="flow-time">36–43</div><div class="flow-title">行為錯誤與防改口</div><div class="flow-out">個人的防呆規則</div></div>
+              <div class="flow-row"><div class="flow-time">43–51</div><div class="flow-title">第一筆錢與部位上限</div><div class="flow-out">三種資金角色＋0／10／20／30%</div></div>
+              <div class="flow-row"><div class="flow-time">51–58</div><div class="flow-title">五道檢核＋13 週兩問＋抽屜三行</div><div class="flow-out">可查證、可撤回的判斷</div></div>
+              <div class="flow-row"><div class="flow-time">58–63</div><div class="flow-title">holding-checkup 操作示範</div><div class="flow-out">手動 key 單＋三欄筆記</div></div>
+              <div class="flow-row table-time"><div class="flow-time">63–81</div><div class="flow-title">四桌比較案例、選擇、建倉與事件卡</div><div class="flow-out">每桌一筆模擬持倉或 0% 代替單</div></div>
+              <div class="flow-row"><div class="flow-time">81–85</div><div class="flow-title">四桌報告＋講師比較</div><div class="flow-out">最強證據、最大疑慮、失效條件</div></div>
+              <div class="flow-row"><div class="flow-time">85–90</div><div class="flow-title">出口與 90 天任務</div><div class="flow-out">D7／D30／D60／D90 路徑</div></div>
+            </div>
+          </div>
+        </details>
+
+        <details class="appendix-item" id="appendix-c">
+          <summary><span class="appendix-letter">C</span><span class="appendix-title">執行條件與安全界線</span><span class="appendix-hint">桌長、案例、設備與時間先準備好</span><span class="appendix-plus" aria-hidden="true">＋</span></summary>
+          <div class="appendix-body">
+            <div class="safety-layout">
+              <article class="safety-card">
+                <div class="eyebrow">桌長標準句</div>
+                <h3>陪學員走完流程，不代替他選答案。</h3>
+                <p>可以指出理由太空、證據過期、事件已反映、資料不足或退出條件不可執行；不得給標的方向、價位、私人名單，也不做課後私人個股門診。</p>
+                <div class="hard-gate">桌長彩排是開課硬門。沒通過就重訓或換人；沒有合格桌長，就延期。換成同一個案例，也不能吸收桌長越界的風險。</div>
+              </article>
+              <div class="gate-list">
+                <h3>開課前 6 項確認</h3>
+                <ol>
+                  <li>桌長重訓至零越界或更換；無合格者延期。</li>
+                  <li>3 張案例卡來源、日期、正反證據、13 週圖與揭露凍結。</li>
+                  <li>4 台裝置以實際場地網路完成 key 單、三欄保存、重讀與編輯。</li>
+                  <li>歷史案例與工具「今天」輸出的口徑衝突已處理。</li>
+                  <li>第 5 位機動支援到位；否則工具或案例池降級。</li>
+                  <li>四桌能在 18 分鐘交完所有成果，保住最後 5 分鐘出口。</li>
+                </ol>
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <details class="appendix-item" id="appendix-d">
+          <summary><span class="appendix-letter">D</span><span class="appendix-title">課程怎麼一步步走到現在</span><span class="appendix-hint">規劃過程與取捨</span><span class="appendix-plus" aria-hidden="true">＋</span></summary>
+          <div class="appendix-body">
+            <div class="process">
+              <article><b>回看過往講座經驗</b><p>整理海報、課程草案與過往講座流程，找出這次需要先補好的環節。</p></article>
+              <article><b>取消事前問卷</b><p>改成課前一頁大綱與現場匿名問題牆，先給全貌，不先蒐集持倉。</p></article>
+              <article><b>核對輕量工具</b><p>確認可手動 key 模擬單，個股抽屜可寫理由、預期與退出條件；不冒充完整專案版。</p></article>
+              <article><b>依 35 人重排現場</b><p>四桌、講師親帶一桌、三位桌長與一位機動支援。</p></article>
+              <article><b>排除全市場自由選股</b><p>改用三張凍結案例卡；其他門檻未過，才退到全班同一個歷史凍結案例。</p></article>
+              <article><b>壓到新手能承受的劑量</b><p>現場每桌只做一筆三個月模擬持倉或 0% 代替單，不塞雙策略公式。</p></article>
+              <article><b>把趨勢壓到兩問</b><p>只比較本週收盤與 12 週前、4 週前，不教整套技術指標。</p></article>
+              <article><b>逐項檢查可行性</b><p>核對內容、工具、桌長、資料與課後節點，修到能在現場執行。</p></article>
+            </div>
+          </div>
+        </details>
+
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div><strong>課程提案 · v1.0</strong><br>歷史統計不是投資建議；案例、部位與工具只供教學。</div>
+      <div class="source-links"><a href="#top">回到首頁</a><a href="#appendix">研究與完整流程</a><a href="https://legendflow.tw/holding-checkup" target="_blank" rel="noopener noreferrer">holding-checkup</a></div>
+    </div>
+  </footer>
+
+  <script id="pretext-source" type="text/plain">
+var x0=["BN","BN","BN","BN","BN","BN","BN","BN","BN","S","B","S","WS","B","BN","BN","BN","BN","BN","BN","BN","BN","BN","BN","BN","BN","BN","BN","B","B","B","S","WS","ON","ON","ET","ET","ET","ON","ON","ON","ON","ON","ON","CS","ON","CS","ON","EN","EN","EN","EN","EN","EN","EN","EN","EN","EN","ON","ON","ON","ON","ON","ON","ON","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","ON","ON","ON","ON","ON","ON","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","ON","ON","ON","ON","BN","BN","BN","BN","BN","BN","B","BN","BN","BN","BN","BN","BN","BN","BN","BN","BN","BN","BN","BN","BN","BN","BN","BN","BN","BN","BN","BN","BN","BN","BN","BN","BN","CS","ON","ET","ET","ET","ET","ON","ON","ON","ON","L","ON","ON","ON","ON","ON","ET","ET","EN","EN","ON","L","ON","ON","ON","EN","L","ON","ON","ON","ON","ON","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","ON","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","ON","L","L","L","L","L","L","L","L"],g0=["AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","CS","AL","ON","ON","NSM","NSM","NSM","NSM","NSM","NSM","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","NSM","NSM","NSM","NSM","NSM","NSM","NSM","NSM","NSM","NSM","NSM","NSM","NSM","NSM","AL","AL","AL","AL","AL","AL","AL","AN","AN","AN","AN","AN","AN","AN","AN","AN","AN","ET","AN","AN","AL","AL","AL","NSM","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","NSM","NSM","NSM","NSM","NSM","NSM","NSM","NSM","NSM","NSM","NSM","NSM","NSM","NSM","NSM","NSM","NSM","NSM","NSM","ON","NSM","NSM","NSM","NSM","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL"];function m0(O){if(O<=255)return x0[O];if(1424<=O&&O<=1524)return"R";if(1536<=O&&O<=1791)return g0[O&255];if(1792<=O&&O<=2220)return"AL";return"L"}function r0(O){let _=O.length;if(_===0)return null;let J=Array(_),Y=0;for(let V=0;V<_;V++){let $=m0(O.charCodeAt(V));if($==="R"||$==="AL"||$==="AN")Y++;J[V]=$}if(Y===0)return null;let X=_/Y<0.3?0:1,R=new Int8Array(_);for(let V=0;V<_;V++)R[V]=X;let Z=X&1?"R":"L",Q=Z,f=Q;for(let V=0;V<_;V++)if(J[V]==="NSM")J[V]=f;else f=J[V];f=Q;for(let V=0;V<_;V++){let $=J[V];if($==="EN")J[V]=f==="AL"?"AN":"EN";else if($==="R"||$==="L"||$==="AL")f=$}for(let V=0;V<_;V++)if(J[V]==="AL")J[V]="R";for(let V=1;V<_-1;V++){if(J[V]==="ES"&&J[V-1]==="EN"&&J[V+1]==="EN")J[V]="EN";if(J[V]==="CS"&&(J[V-1]==="EN"||J[V-1]==="AN")&&J[V+1]===J[V-1])J[V]=J[V-1]}for(let V=0;V<_;V++){if(J[V]!=="EN")continue;let $;for($=V-1;$>=0&&J[$]==="ET";$--)J[$]="EN";for($=V+1;$<_&&J[$]==="ET";$++)J[$]="EN"}for(let V=0;V<_;V++){let $=J[V];if($==="WS"||$==="ES"||$==="ET"||$==="CS")J[V]="ON"}f=Q;for(let V=0;V<_;V++){let $=J[V];if($==="EN")J[V]=f==="L"?"L":"EN";else if($==="R"||$==="L")f=$}for(let V=0;V<_;V++){if(J[V]!=="ON")continue;let $=V+1;while($<_&&J[$]==="ON")$++;let u=V>0?J[V-1]:Q,q=$<_?J[$]:Q,D=u!=="L"?"R":"L";if(D===(q!=="L"?"R":"L"))for(let K=V;K<$;K++)J[K]=D;V=$-1}for(let V=0;V<_;V++)if(J[V]==="ON")J[V]=Z;for(let V=0;V<_;V++){let $=J[V];if((R[V]&1)===0){if($==="R")R[V]++;else if($==="AN"||$==="EN")R[V]+=2}else if($==="L"||$==="AN"||$==="EN")R[V]++}return R}function u0(O,_){let J=r0(O);if(J===null)return null;let Y=new Int8Array(_.length);for(let X=0;X<_.length;X++)Y[X]=J[_[X]];return Y}var a0=/[ \t\n\r\f]+/g,s0=/[\t\n\r\f]| {2,}|^ | $/;function d0(O){let _=O??"normal";return _==="pre-wrap"?{mode:_,preserveOrdinarySpaces:!0,preserveHardBreaks:!0}:{mode:_,preserveOrdinarySpaces:!1,preserveHardBreaks:!1}}function i0(O){if(!s0.test(O))return O;let _=O.replace(a0," ");if(_.charCodeAt(0)===32)_=_.slice(1);if(_.length>0&&_.charCodeAt(_.length-1)===32)_=_.slice(0,-1);return _}function t0(O){if(!/[\r\f]/.test(O))return O.replace(/\r\n/g,`
+`);return O.replace(/\r\n/g,`
+`).replace(/[\r\f]/g,`
+`)}var d=null,V0;function n0(){if(d===null)d=new Intl.Segmenter(V0,{granularity:"word"});return d}function z0(){d=null}function j0(O){let _=O&&O.length>0?O:void 0;if(V0===_)return;V0=_,d=null}var e0=/\p{Script=Arabic}/u,O0=/\p{M}/u,b0=/\p{Nd}/u;function X0(O){return e0.test(O)}function p(O){for(let _ of O){let J=_.codePointAt(0);if(J>=19968&&J<=40959||J>=13312&&J<=19903||J>=131072&&J<=173791||J>=173824&&J<=177983||J>=177984&&J<=178207||J>=178208&&J<=183983||J>=183984&&J<=191471||J>=196608&&J<=201551||J>=63744&&J<=64255||J>=194560&&J<=195103||J>=12288&&J<=12351||J>=12352&&J<=12447||J>=12448&&J<=12543||J>=44032&&J<=55215||J>=65280&&J<=65519)return!0}return!1}var $0=new Set(["，","．","！","：","；","？","、","。","・","）","〕","〉","》","」","』","】","〗","〙","〛","ー","々","〻","ゝ","ゞ","ヽ","ヾ"]),i=new Set(['"',"(","[","{","“","‘","«","‹","（","〔","〈","《","「","『","【","〖","〘","〚"]),Q0=new Set(["'","’"]),r=new Set([".",",","!","?",":",";","،","؛","؟","।","॥","၊","။","၌","၍","၏",")","]","}","%",'"',"”","’","»","›","…"]),OO=new Set([":",".","،","؛"]),_O=new Set(["၏"]),JO=new Set(["”","’","»","›","」","』","】","》","〉","〕","）"]);function RO(O){if(q0(O))return!0;let _=!1;for(let J of O){if(r.has(J)){_=!0;continue}if(_&&O0.test(J))continue;return!1}return _}function VO(O){for(let _ of O)if(!$0.has(_)&&!r.has(_))return!1;return O.length>0}function XO(O){if(q0(O))return!0;for(let _ of O)if(!i.has(_)&&!Q0.has(_)&&!O0.test(_))return!1;return O.length>0}function q0(O){let _=!1;for(let J of O){if(J==="\\"||O0.test(J))continue;if(i.has(J)||r.has(J)||Q0.has(J)){_=!0;continue}return!1}return _}function YO(O){let _=Array.from(O),J=_.length;while(J>0){let Y=_[J-1];if(O0.test(Y)){J--;continue}if(i.has(Y)||Q0.has(Y)){J--;continue}break}if(J<=0||J===_.length)return null;return{head:_.slice(0,J).join(""),tail:_.slice(J).join("")}}function ZO(O,_){if(O.length===0)return!1;for(let J of O)if(J!==_)return!1;return!0}function $O(O){if(!X0(O)||O.length===0)return!1;return OO.has(O[O.length-1])}function QO(O){if(O.length===0)return!1;return _O.has(O[O.length-1])}function qO(O){if(O.length<2||O[0]!==" ")return null;let _=O.slice(1);if(/^\p{M}+$/u.test(_))return{space:" ",marks:_};return null}function D0(O){for(let _=O.length-1;_>=0;_--){let J=O[_];if(JO.has(J))return!0;if(!r.has(J))return!1}return!1}function DO(O,_){if(_.preserveOrdinarySpaces||_.preserveHardBreaks){if(O===" ")return"preserved-space";if(O==="\t")return"tab";if(_.preserveHardBreaks&&O===`
+`)return"hard-break"}if(O===" ")return"space";if(O===" "||O===" "||O==="⁠"||O==="\uFEFF")return"glue";if(O==="​")return"zero-width-break";if(O==="­")return"soft-hyphen";return"text"}function NO(O,_,J,Y){let X=[],R=null,Z="",Q=J,f=!1,V=0;for(let $ of O){let u=DO($,Y),q=u==="text"&&_;if(R!==null&&u===R&&q===f){Z+=$,V+=$.length;continue}if(R!==null)X.push({text:Z,isWordLike:f,kind:R,start:Q});R=u,Z=$,Q=J+V,f=q,V+=$.length}if(R!==null)X.push({text:Z,isWordLike:f,kind:R,start:Q});return X}function Y0(O){return O==="space"||O==="preserved-space"||O==="zero-width-break"||O==="hard-break"}var fO=/^[A-Za-z][A-Za-z0-9+.-]*:$/;function HO(O,_){let J=O.texts[_];if(J.startsWith("www."))return!0;return fO.test(J)&&_+1<O.len&&O.kinds[_+1]==="text"&&O.texts[_+1]==="//"}function UO(O){return O.includes("?")&&(O.includes("://")||O.startsWith("www."))}function MO(O){let _=O.texts.slice(),J=O.isWordLike.slice(),Y=O.kinds.slice(),X=O.starts.slice();for(let Z=0;Z<O.len;Z++){if(Y[Z]!=="text"||!HO(O,Z))continue;let Q=Z+1;while(Q<O.len&&!Y0(Y[Q])){_[Z]+=_[Q],J[Z]=!0;let f=_[Q].includes("?");if(Y[Q]="text",_[Q]="",Q++,f)break}}let R=0;for(let Z=0;Z<_.length;Z++){let Q=_[Z];if(Q.length===0)continue;if(R!==Z)_[R]=Q,J[R]=J[Z],Y[R]=Y[Z],X[R]=X[Z];R++}return _.length=R,J.length=R,Y.length=R,X.length=R,{len:R,texts:_,isWordLike:J,kinds:Y,starts:X}}function CO(O){let _=[],J=[],Y=[],X=[];for(let R=0;R<O.len;R++){let Z=O.texts[R];if(_.push(Z),J.push(O.isWordLike[R]),Y.push(O.kinds[R]),X.push(O.starts[R]),!UO(Z))continue;let Q=R+1;if(Q>=O.len||Y0(O.kinds[Q]))continue;let f="",V=O.starts[Q],$=Q;while($<O.len&&!Y0(O.kinds[$]))f+=O.texts[$],$++;if(f.length>0)_.push(f),J.push(!0),Y.push("text"),X.push(V),R=$-1}return{len:_.length,texts:_,isWordLike:J,kinds:Y,starts:X}}var FO=new Set([":","-","/","×",",",".","+","–","—"]),K0=/^[A-Za-z0-9_]+[,:;]*$/,vO=/[,:;]+$/;function E0(O){for(let _ of O)if(b0.test(_))return!0;return!1}function Z0(O){if(O.length===0)return!1;for(let _ of O){if(b0.test(_)||FO.has(_))continue;return!1}return!0}function uO(O){let _=[],J=[],Y=[],X=[];for(let R=0;R<O.len;R++){let Z=O.texts[R],Q=O.kinds[R];if(Q==="text"&&Z0(Z)&&E0(Z)){let f=Z,V=R+1;while(V<O.len&&O.kinds[V]==="text"&&Z0(O.texts[V]))f+=O.texts[V],V++;_.push(f),J.push(!0),Y.push("text"),X.push(O.starts[R]),R=V-1;continue}_.push(Z),J.push(O.isWordLike[R]),Y.push(Q),X.push(O.starts[R])}return{len:_.length,texts:_,isWordLike:J,kinds:Y,starts:X}}function KO(O){let _=[],J=[],Y=[],X=[];for(let R=0;R<O.len;R++){let Z=O.texts[R],Q=O.kinds[R],f=O.isWordLike[R];if(Q==="text"&&f&&K0.test(Z)){let V=Z,$=R+1;while(vO.test(V)&&$<O.len&&O.kinds[$]==="text"&&O.isWordLike[$]&&K0.test(O.texts[$]))V+=O.texts[$],$++;_.push(V),J.push(!0),Y.push("text"),X.push(O.starts[R]),R=$-1;continue}_.push(Z),J.push(f),Y.push(Q),X.push(O.starts[R])}return{len:_.length,texts:_,isWordLike:J,kinds:Y,starts:X}}function zO(O){let _=[],J=[],Y=[],X=[];for(let R=0;R<O.len;R++){let Z=O.texts[R];if(O.kinds[R]==="text"&&Z.includes("-")){let Q=Z.split("-"),f=Q.length>1;for(let V=0;V<Q.length;V++){let $=Q[V];if(!f)break;if($.length===0||!E0($)||!Z0($))f=!1}if(f){let V=0;for(let $=0;$<Q.length;$++){let u=Q[$],q=$<Q.length-1?`${u}-`:u;_.push(q),J.push(!0),Y.push("text"),X.push(O.starts[R]+V),V+=q.length}continue}}_.push(Z),J.push(O.isWordLike[R]),Y.push(O.kinds[R]),X.push(O.starts[R])}return{len:_.length,texts:_,isWordLike:J,kinds:Y,starts:X}}function jO(O){let _=[],J=[],Y=[],X=[],R=0;while(R<O.len){let Z=O.texts[R],Q=O.isWordLike[R],f=O.kinds[R],V=O.starts[R];if(f==="glue"){let $=Z,u=V;R++;while(R<O.len&&O.kinds[R]==="glue")$+=O.texts[R],R++;if(R<O.len&&O.kinds[R]==="text")Z=$+O.texts[R],Q=O.isWordLike[R],f="text",V=u,R++;else{_.push($),J.push(!1),Y.push("glue"),X.push(u);continue}}else R++;if(f==="text")while(R<O.len&&O.kinds[R]==="glue"){let $="";while(R<O.len&&O.kinds[R]==="glue")$+=O.texts[R],R++;if(R<O.len&&O.kinds[R]==="text"){Z+=$+O.texts[R],Q=Q||O.isWordLike[R],R++;continue}Z+=$}_.push(Z),J.push(Q),Y.push(f),X.push(V)}return{len:_.length,texts:_,isWordLike:J,kinds:Y,starts:X}}function bO(O){let _=O.texts.slice(),J=O.isWordLike.slice(),Y=O.kinds.slice(),X=O.starts.slice();for(let R=0;R<_.length-1;R++){if(Y[R]!=="text"||Y[R+1]!=="text")continue;if(!p(_[R])||!p(_[R+1]))continue;let Z=YO(_[R]);if(Z===null)continue;_[R]=Z.head,_[R+1]=Z.tail+_[R+1],X[R+1]=X[R]+Z.head.length}return{len:_.length,texts:_,isWordLike:J,kinds:Y,starts:X}}function EO(O,_,J){let Y=n0(),X=0,R=[],Z=[],Q=[],f=[];for(let q of Y.segment(O))for(let D of NO(q.segment,q.isWordLike??!1,q.index,J)){let b=D.kind==="text";if(_.carryCJKAfterClosingQuote&&b&&X>0&&Q[X-1]==="text"&&p(D.text)&&p(R[X-1])&&D0(R[X-1]))R[X-1]+=D.text,Z[X-1]=Z[X-1]||D.isWordLike;else if(b&&X>0&&Q[X-1]==="text"&&VO(D.text)&&p(R[X-1]))R[X-1]+=D.text,Z[X-1]=Z[X-1]||D.isWordLike;else if(b&&X>0&&Q[X-1]==="text"&&QO(R[X-1]))R[X-1]+=D.text,Z[X-1]=Z[X-1]||D.isWordLike;else if(b&&X>0&&Q[X-1]==="text"&&D.isWordLike&&X0(D.text)&&$O(R[X-1]))R[X-1]+=D.text,Z[X-1]=!0;else if(b&&!D.isWordLike&&X>0&&Q[X-1]==="text"&&D.text.length===1&&D.text!=="-"&&D.text!=="—"&&ZO(R[X-1],D.text))R[X-1]+=D.text;else if(b&&!D.isWordLike&&X>0&&Q[X-1]==="text"&&(RO(D.text)||D.text==="-"&&Z[X-1]))R[X-1]+=D.text;else R[X]=D.text,Z[X]=D.isWordLike,Q[X]=D.kind,f[X]=D.start,X++}for(let q=1;q<X;q++)if(Q[q]==="text"&&!Z[q]&&q0(R[q])&&Q[q-1]==="text")R[q-1]+=R[q],Z[q-1]=Z[q-1]||Z[q],R[q]="";for(let q=X-2;q>=0;q--)if(Q[q]==="text"&&!Z[q]&&XO(R[q])){let D=q+1;while(D<X&&R[D]==="")D++;if(D<X&&Q[D]==="text")R[D]=R[q]+R[D],f[D]=f[q],R[q]=""}let V=0;for(let q=0;q<X;q++){let D=R[q];if(D.length===0)continue;if(V!==q)R[V]=D,Z[V]=Z[q],Q[V]=Q[q],f[V]=f[q];V++}R.length=V,Z.length=V,Q.length=V,f.length=V;let $=jO({len:V,texts:R,isWordLike:Z,kinds:Q,starts:f}),u=bO(KO(zO(uO(CO(MO($))))));for(let q=0;q<u.len-1;q++){let D=qO(u.texts[q]);if(D===null)continue;if(u.kinds[q]!=="space"&&u.kinds[q]!=="preserved-space"||u.kinds[q+1]!=="text"||!X0(u.texts[q+1]))continue;u.texts[q]=D.space,u.isWordLike[q]=!1,u.kinds[q]=u.kinds[q]==="preserved-space"?"preserved-space":"space",u.texts[q+1]=D.marks+u.texts[q+1],u.starts[q+1]=u.starts[q]+D.space.length}return u}function GO(O,_){if(O.len===0)return[];if(!_.preserveHardBreaks)return[{startSegmentIndex:0,endSegmentIndex:O.len,consumedEndSegmentIndex:O.len}];let J=[],Y=0;for(let X=0;X<O.len;X++){if(O.kinds[X]!=="hard-break")continue;J.push({startSegmentIndex:Y,endSegmentIndex:X,consumedEndSegmentIndex:X+1}),Y=X+1}if(Y<O.len)J.push({startSegmentIndex:Y,endSegmentIndex:O.len,consumedEndSegmentIndex:O.len});return J}function N0(O,_,J="normal"){let Y=d0(J),X=Y.mode==="pre-wrap"?t0(O):i0(O);if(X.length===0)return{normalized:X,chunks:[],len:0,texts:[],isWordLike:[],kinds:[],starts:[]};let R=EO(X,_,Y);return{normalized:X,chunks:GO(R,Y),...R}}var a=null,f0=new Map,s=null,PO=/\p{Emoji_Presentation}/u,AO=/[\p{Emoji_Presentation}\p{Extended_Pictographic}\p{Regional_Indicator}\uFE0F\u20E3]/u,_0=null,H0=new Map;function U0(){if(a!==null)return a;if(typeof OffscreenCanvas<"u")return a=new OffscreenCanvas(1,1).getContext("2d"),a;if(typeof document<"u")return a=document.createElement("canvas").getContext("2d"),a;throw Error("Text measurement requires OffscreenCanvas or a DOM canvas context.")}function BO(O){let _=f0.get(O);if(!_)_=new Map,f0.set(O,_);return _}function x(O,_){let J=_.get(O);if(J===void 0)J={width:U0().measureText(O).width,containsCJK:p(O)},_.set(O,J);return J}function h(){if(s!==null)return s;if(typeof navigator>"u")return s={lineFitEpsilon:0.005,carryCJKAfterClosingQuote:!1,preferPrefixWidthsForBreakableRuns:!1,preferEarlySoftHyphenBreak:!1},s;let O=navigator.userAgent,J=navigator.vendor==="Apple Computer, Inc."&&O.includes("Safari/")&&!O.includes("Chrome/")&&!O.includes("Chromium/")&&!O.includes("CriOS/")&&!O.includes("FxiOS/")&&!O.includes("EdgiOS/"),Y=O.includes("Chrome/")||O.includes("Chromium/")||O.includes("CriOS/")||O.includes("Edg/");return s={lineFitEpsilon:J?0.015625:0.005,carryCJKAfterClosingQuote:Y,preferPrefixWidthsForBreakableRuns:J,preferEarlySoftHyphenBreak:J},s}function TO(O){let _=O.match(/(\d+(?:\.\d+)?)\s*px/);return _?parseFloat(_[1]):16}function M0(){if(_0===null)_0=new Intl.Segmenter(void 0,{granularity:"grapheme"});return _0}function wO(O){return PO.test(O)||O.includes("️")}function G0(O){return AO.test(O)}function yO(O,_){let J=H0.get(O);if(J!==void 0)return J;let Y=U0();Y.font=O;let X=Y.measureText("\uD83D\uDE00").width;if(J=0,X>_+0.5&&typeof document<"u"&&document.body!==null){let R=document.createElement("span");R.style.font=O,R.style.display="inline-block",R.style.visibility="hidden",R.style.position="absolute",R.textContent="\uD83D\uDE00",document.body.appendChild(R);let Z=R.getBoundingClientRect().width;if(document.body.removeChild(R),X-Z>0.5)J=X-Z}return H0.set(O,J),J}function LO(O){let _=0,J=M0();for(let Y of J.segment(O))if(wO(Y.segment))_++;return _}function WO(O,_){if(_.emojiCount===void 0)_.emojiCount=LO(O);return _.emojiCount}function g(O,_,J){if(J===0)return _.width;return _.width-WO(O,_)*J}function P0(O,_,J,Y){if(_.graphemeWidths!==void 0)return _.graphemeWidths;let X=[],R=M0();for(let Z of R.segment(O)){let Q=x(Z.segment,J);X.push(g(Z.segment,Q,Y))}return _.graphemeWidths=X.length>1?X:null,_.graphemeWidths}function A0(O,_,J,Y){if(_.graphemePrefixWidths!==void 0)return _.graphemePrefixWidths;let X=[],R=M0(),Z="";for(let Q of R.segment(O)){Z+=Q.segment;let f=x(Z,J);X.push(g(Z,f,Y))}return _.graphemePrefixWidths=X.length>1?X:null,_.graphemePrefixWidths}function B0(O,_){let J=U0();J.font=O;let Y=BO(O),X=TO(O),R=_?yO(O,X):0;return{cache:Y,fontSize:X,emojiCorrection:R}}function T0(){f0.clear(),H0.clear(),_0=null}function m(O){return O==="space"||O==="preserved-space"||O==="tab"||O==="zero-width-break"||O==="soft-hyphen"}function SO(O){return O==="space"}function w0(O,_){if(_<=0)return 0;let J=O%_;if(Math.abs(J)<=0.000001)return _;return _-J}function t(O,_,J,Y){if(!Y||_===null)return O[J];return _[J]-(J>0?_[J-1]:0)}function y0(O,_,J,Y,X,R){let Z=0,Q=_;while(Z<O.length){let f=R?_+O[Z]:Q+O[Z];if((Z+1<O.length?f+X:f)>J+Y)break;Q=f,Z++}return{fitCount:Z,fittedWidth:Q}}function L0(O,_){for(let J=0;J<O.chunks.length;J++){let Y=O.chunks[J];if(_<Y.consumedEndSegmentIndex)return J}return-1}function kO(O,_){let{segmentIndex:J,graphemeIndex:Y}=_;if(J>=O.widths.length)return null;if(Y>0)return _;let X=L0(O,J);if(X<0)return null;let R=O.chunks[X];if(R.startSegmentIndex===R.endSegmentIndex&&J===R.startSegmentIndex)return{segmentIndex:J,graphemeIndex:0};if(J<R.startSegmentIndex)J=R.startSegmentIndex;while(J<R.endSegmentIndex){let Z=O.kinds[J];if(Z!=="space"&&Z!=="zero-width-break"&&Z!=="soft-hyphen")return{segmentIndex:J,graphemeIndex:0};J++}if(R.consumedEndSegmentIndex>=O.widths.length)return null;return{segmentIndex:R.consumedEndSegmentIndex,graphemeIndex:0}}function W0(O,_){if(O.simpleLineWalkFastPath)return IO(O,_);return J0(O,_)}function IO(O,_){let{widths:J,kinds:Y,breakableWidths:X,breakablePrefixWidths:R}=O;if(J.length===0)return 0;let Z=h(),Q=Z.lineFitEpsilon,f=0,V=0,$=!1;function u(q){let D=J[q];if(D>_&&X[q]!==null){let b=X[q],K=R[q]??null;V=0;for(let j=0;j<b.length;j++){let B=t(b,K,j,Z.preferPrefixWidthsForBreakableRuns);if(V>0&&V+B>_+Q)f++,V=B;else{if(V===0)f++;V+=B}}}else V=D,f++;$=!0}for(let q=0;q<J.length;q++){let D=J[q],b=Y[q];if(!$){u(q);continue}let K=V+D;if(K>_+Q){if(SO(b))continue;V=0,$=!1,u(q);continue}V=K}if(!$)return f+1;return f}function cO(O,_,J){let{widths:Y,kinds:X,breakableWidths:R,breakablePrefixWidths:Z}=O;if(Y.length===0)return 0;let Q=h(),f=Q.lineFitEpsilon,V=0,$=0,u=!1,q=0,D=0,b=0,K=0,j=-1,B=0;function k(){j=-1,B=0}function y(H=b,z=K,W=$){V++,J?.({startSegmentIndex:q,startGraphemeIndex:D,endSegmentIndex:H,endGraphemeIndex:z,width:W}),$=0,u=!1,k()}function A(H,z){u=!0,q=H,D=0,b=H+1,K=0,$=z}function T(H,z,W){u=!0,q=H,D=z,b=H,K=z+1,$=W}function L(H,z){if(!u){A(H,z);return}$+=z,b=H+1,K=0}function C(H,z){if(!m(X[H]))return;j=H+1,B=$-z}function F(H){P(H,0)}function P(H,z){let W=R[H],c=Z[H]??null;for(let I=z;I<W.length;I++){let o=t(W,c,I,Q.preferPrefixWidthsForBreakableRuns);if(!u){T(H,I,o);continue}if($+o>_+f)y(),T(H,I,o);else $+=o,b=H,K=I+1}if(u&&b===H&&K===W.length)b=H+1,K=0}let E=0;while(E<Y.length){let H=Y[E],z=X[E];if(!u){if(H>_&&R[E]!==null)F(E);else A(E,H);C(E,H),E++;continue}if($+H>_+f){if(m(z)){L(E,H),y(E+1,0,$-H),E++;continue}if(j>=0){y(j,0,B);continue}if(H>_&&R[E]!==null){y(),F(E),E++;continue}y();continue}L(E,H),C(E,H),E++}if(u)y();return V}function J0(O,_,J){if(O.simpleLineWalkFastPath)return cO(O,_,J);let{widths:Y,lineEndFitAdvances:X,lineEndPaintAdvances:R,kinds:Z,breakableWidths:Q,breakablePrefixWidths:f,discretionaryHyphenWidth:V,tabStopAdvance:$,chunks:u}=O;if(Y.length===0||u.length===0)return 0;let q=h(),D=q.lineFitEpsilon,b=0,K=0,j=!1,B=0,k=0,y=0,A=0,T=-1,L=0,C=0,F=null;function P(){T=-1,L=0,C=0,F=null}function E(N=y,M=A,v=K){b++,J?.({startSegmentIndex:B,startGraphemeIndex:k,endSegmentIndex:N,endGraphemeIndex:M,width:v}),K=0,j=!1,P()}function H(N,M){j=!0,B=N,k=0,y=N+1,A=0,K=M}function z(N,M,v){j=!0,B=N,k=M,y=N,A=M+1,K=v}function W(N,M){if(!j){H(N,M);return}K+=M,y=N+1,A=0}function c(N,M){if(!m(Z[N]))return;let v=Z[N]==="tab"?0:X[N],w=Z[N]==="tab"?M:R[N];T=N+1,L=K-M+v,C=K-M+w,F=Z[N]}function I(N){o(N,0)}function o(N,M){let v=Q[N],w=f[N]??null;for(let G=M;G<v.length;G++){let l=t(v,w,G,q.preferPrefixWidthsForBreakableRuns);if(!j){z(N,G,l);continue}if(K+l>_+D)E(),z(N,G,l);else K+=l,y=N,A=G+1}if(j&&y===N&&A===v.length)y=N+1,A=0}function S(N){if(F!=="soft-hyphen")return!1;let M=Q[N];if(M===null)return!1;let v=q.preferPrefixWidthsForBreakableRuns?f[N]??M:M,w=v!==M,{fitCount:G,fittedWidth:l}=y0(v,K,_,D,V,w);if(G===0)return!1;if(K=l,y=N,A=G,P(),G===M.length)return y=N+1,A=0,!0;return E(N,G,l+V),o(N,G),!0}function U(N){b++,J?.({startSegmentIndex:N.startSegmentIndex,startGraphemeIndex:0,endSegmentIndex:N.consumedEndSegmentIndex,endGraphemeIndex:0,width:0}),P()}for(let N=0;N<u.length;N++){let M=u[N];if(M.startSegmentIndex===M.endSegmentIndex){U(M);continue}j=!1,K=0,B=M.startSegmentIndex,k=0,y=M.startSegmentIndex,A=0,P();let v=M.startSegmentIndex;while(v<M.endSegmentIndex){let w=Z[v],G=w==="tab"?w0(K,$):Y[v];if(w==="soft-hyphen"){if(j)y=v+1,A=0,T=v+1,L=K+V,C=K+V,F=w;v++;continue}if(!j){if(G>_&&Q[v]!==null)I(v);else H(v,G);c(v,G),v++;continue}if(K+G>_+D){let n=K+(w==="tab"?0:X[v]),e=K+(w==="tab"?G:R[v]);if(F==="soft-hyphen"&&q.preferEarlySoftHyphenBreak&&L<=_+D){E(T,0,C);continue}if(F==="soft-hyphen"&&S(v)){v++;continue}if(m(w)&&n<=_+D){W(v,G),E(v+1,0,e),v++;continue}if(T>=0&&L<=_+D){E(T,0,C);continue}if(G>_&&Q[v]!==null){E(),I(v),v++;continue}E();continue}W(v,G),c(v,G),v++}if(j){let w=T===M.consumedEndSegmentIndex?C:K;E(M.consumedEndSegmentIndex,0,w)}}return b}function S0(O,_,J){let Y=kO(O,_);if(Y===null)return null;if(O.simpleLineWalkFastPath)return oO(O,Y,J);let X=L0(O,Y.segmentIndex);if(X<0)return null;let R=O.chunks[X];if(R.startSegmentIndex===R.endSegmentIndex)return{startSegmentIndex:R.startSegmentIndex,startGraphemeIndex:0,endSegmentIndex:R.consumedEndSegmentIndex,endGraphemeIndex:0,width:0};let{widths:Z,lineEndFitAdvances:Q,lineEndPaintAdvances:f,kinds:V,breakableWidths:$,breakablePrefixWidths:u,discretionaryHyphenWidth:q,tabStopAdvance:D}=O,b=h(),K=b.lineFitEpsilon,j=0,B=!1,k=Y.segmentIndex,y=Y.graphemeIndex,A=k,T=y,L=-1,C=0,F=0,P=null;function E(){L=-1,C=0,F=0,P=null}function H(U=A,N=T,M=j){if(!B)return null;return{startSegmentIndex:k,startGraphemeIndex:y,endSegmentIndex:U,endGraphemeIndex:N,width:M}}function z(U,N){B=!0,A=U+1,T=0,j=N}function W(U,N,M){B=!0,A=U,T=N+1,j=M}function c(U,N){if(!B){z(U,N);return}j+=N,A=U+1,T=0}function I(U,N){if(!m(V[U]))return;let M=V[U]==="tab"?0:Q[U],v=V[U]==="tab"?N:f[U];L=U+1,C=j-N+M,F=j-N+v,P=V[U]}function o(U,N){let M=$[U],v=u[U]??null;for(let w=N;w<M.length;w++){let G=t(M,v,w,b.preferPrefixWidthsForBreakableRuns);if(!B){W(U,w,G);continue}if(j+G>J+K)return H();j+=G,A=U,T=w+1}if(B&&A===U&&T===M.length)A=U+1,T=0;return null}function S(U){if(P!=="soft-hyphen"||L<0)return null;let N=$[U]??null;if(N!==null){let M=b.preferPrefixWidthsForBreakableRuns?u[U]??N:N,v=M!==N,{fitCount:w,fittedWidth:G}=y0(M,j,J,K,q,v);if(w===N.length)return j=G,A=U+1,T=0,E(),null;if(w>0)return H(U,w,G+q)}if(C<=J+K)return H(L,0,F);return null}for(let U=Y.segmentIndex;U<R.endSegmentIndex;U++){let N=V[U],M=U===Y.segmentIndex?Y.graphemeIndex:0,v=N==="tab"?w0(j,D):Z[U];if(N==="soft-hyphen"&&M===0){if(B)A=U+1,T=0,L=U+1,C=j+q,F=j+q,P=N;continue}if(!B){if(M>0){let G=o(U,M);if(G!==null)return G}else if(v>J&&$[U]!==null){let G=o(U,0);if(G!==null)return G}else z(U,v);I(U,v);continue}if(j+v>J+K){let G=j+(N==="tab"?0:Q[U]),l=j+(N==="tab"?v:f[U]);if(P==="soft-hyphen"&&b.preferEarlySoftHyphenBreak&&C<=J+K)return H(L,0,F);let n=S(U);if(n!==null)return n;if(m(N)&&G<=J+K)return c(U,v),H(U+1,0,l);if(L>=0&&C<=J+K)return H(L,0,F);if(v>J&&$[U]!==null){let e=H();if(e!==null)return e;let v0=o(U,0);if(v0!==null)return v0}return H()}c(U,v),I(U,v)}if(L===R.consumedEndSegmentIndex&&T===0)return H(R.consumedEndSegmentIndex,0,F);return H(R.consumedEndSegmentIndex,0,j)}function oO(O,_,J){let{widths:Y,kinds:X,breakableWidths:R,breakablePrefixWidths:Z}=O,Q=h(),f=Q.lineFitEpsilon,V=0,$=!1,u=_.segmentIndex,q=_.graphemeIndex,D=u,b=q,K=-1,j=0;function B(C=D,F=b,P=V){if(!$)return null;return{startSegmentIndex:u,startGraphemeIndex:q,endSegmentIndex:C,endGraphemeIndex:F,width:P}}function k(C,F){$=!0,D=C+1,b=0,V=F}function y(C,F,P){$=!0,D=C,b=F+1,V=P}function A(C,F){if(!$){k(C,F);return}V+=F,D=C+1,b=0}function T(C,F){if(!m(X[C]))return;K=C+1,j=V-F}function L(C,F){let P=R[C],E=Z[C]??null;for(let H=F;H<P.length;H++){let z=t(P,E,H,Q.preferPrefixWidthsForBreakableRuns);if(!$){y(C,H,z);continue}if(V+z>J+f)return B();V+=z,D=C,b=H+1}if($&&D===C&&b===P.length)D=C+1,b=0;return null}for(let C=_.segmentIndex;C<Y.length;C++){let F=Y[C],P=X[C],E=C===_.segmentIndex?_.graphemeIndex:0;if(!$){if(E>0){let z=L(C,E);if(z!==null)return z}else if(F>J&&R[C]!==null){let z=L(C,0);if(z!==null)return z}else k(C,F);T(C,F);continue}if(V+F>J+f){if(m(P))return A(C,F),B(C+1,0,V-F);if(K>=0)return B(K,0,j);if(F>J&&R[C]!==null){let z=B();if(z!==null)return z;let W=L(C,0);if(W!==null)return W}return B()}A(C,F),T(C,F)}return B()}var R0=null,C0=new WeakMap;function I0(){if(R0===null)R0=new Intl.Segmenter(void 0,{granularity:"grapheme"});return R0}function lO(O){if(O)return{widths:[],lineEndFitAdvances:[],lineEndPaintAdvances:[],kinds:[],simpleLineWalkFastPath:!0,segLevels:null,breakableWidths:[],breakablePrefixWidths:[],discretionaryHyphenWidth:0,tabStopAdvance:0,chunks:[],segments:[]};return{widths:[],lineEndFitAdvances:[],lineEndPaintAdvances:[],kinds:[],simpleLineWalkFastPath:!0,segLevels:null,breakableWidths:[],breakablePrefixWidths:[],discretionaryHyphenWidth:0,tabStopAdvance:0,chunks:[]}}function c0(O,_,J){let Y=I0(),X=h(),{cache:R,emojiCorrection:Z}=B0(_,G0(O.normalized)),Q=g("-",x("-",R),Z),V=g(" ",x(" ",R),Z)*8;if(O.len===0)return lO(J);let $=[],u=[],q=[],D=[],b=O.chunks.length<=1,K=J?[]:null,j=[],B=[],k=J?[]:null,y=Array.from({length:O.len}),A=Array.from({length:O.len});function T(F,P,E,H,z,W,c,I){if(z!=="text"&&z!=="space"&&z!=="zero-width-break")b=!1;if($.push(P),u.push(E),q.push(H),D.push(z),K?.push(W),j.push(c),B.push(I),k!==null)k.push(F)}for(let F=0;F<O.len;F++){y[F]=$.length;let P=O.texts[F],E=O.isWordLike[F],H=O.kinds[F],z=O.starts[F];if(H==="soft-hyphen"){T(P,0,Q,Q,H,z,null,null),A[F]=$.length;continue}if(H==="hard-break"){T(P,0,0,0,H,z,null,null),A[F]=$.length;continue}if(H==="tab"){T(P,0,0,0,H,z,null,null),A[F]=$.length;continue}let W=x(P,R);if(H==="text"&&W.containsCJK){let S="",U=0;for(let N of Y.segment(P)){let M=N.segment;if(S.length===0){S=M,U=N.index;continue}if(i.has(S)||$0.has(M)||r.has(M)||X.carryCJKAfterClosingQuote&&p(M)&&D0(S)){S+=M;continue}let v=x(S,R),w=g(S,v,Z);T(S,w,w,w,"text",z+U,null,null),S=M,U=N.index}if(S.length>0){let N=x(S,R),M=g(S,N,Z);T(S,M,M,M,"text",z+U,null,null)}A[F]=$.length;continue}let c=g(P,W,Z),I=H==="space"||H==="preserved-space"||H==="zero-width-break"?0:c,o=H==="space"||H==="zero-width-break"?0:c;if(E&&P.length>1){let S=P0(P,W,R,Z),U=X.preferPrefixWidthsForBreakableRuns?A0(P,W,R,Z):null;T(P,c,I,o,H,z,S,U)}else T(P,c,I,o,H,z,null,null);A[F]=$.length}let L=hO(O.chunks,y,A),C=K===null?null:u0(O.normalized,K);if(k!==null)return{widths:$,lineEndFitAdvances:u,lineEndPaintAdvances:q,kinds:D,simpleLineWalkFastPath:b,segLevels:C,breakableWidths:j,breakablePrefixWidths:B,discretionaryHyphenWidth:Q,tabStopAdvance:V,chunks:L,segments:k};return{widths:$,lineEndFitAdvances:u,lineEndPaintAdvances:q,kinds:D,simpleLineWalkFastPath:b,segLevels:C,breakableWidths:j,breakablePrefixWidths:B,discretionaryHyphenWidth:Q,tabStopAdvance:V,chunks:L}}function hO(O,_,J){let Y=[];for(let X=0;X<O.length;X++){let R=O[X],Z=R.startSegmentIndex<_.length?_[R.startSegmentIndex]:J[J.length-1]??0,Q=R.endSegmentIndex<_.length?_[R.endSegmentIndex]:J[J.length-1]??0,f=R.consumedEndSegmentIndex<_.length?_[R.consumedEndSegmentIndex]:J[J.length-1]??0;Y.push({startSegmentIndex:Z,endSegmentIndex:Q,consumedEndSegmentIndex:f})}return Y}function o0(O,_,J,Y){let X=N0(O,h(),Y?.whiteSpace);return c0(X,_,J)}function V1(O,_,J){let Y=performance.now(),X=N0(O,h(),J?.whiteSpace),R=performance.now(),Z=c0(X,_,!1),Q=performance.now(),f=0;for(let V of Z.breakableWidths)if(V!==null)f++;return{analysisMs:R-Y,measureMs:Q-R,totalMs:Q-Y,analysisSegments:X.len,preparedSegments:Z.widths.length,breakableSegments:f}}function X1(O,_,J){return o0(O,_,!1,J)}function Y1(O,_,J){return o0(O,_,!0,J)}function F0(O){return O}function Z1(O,_,J){let Y=W0(F0(O),_);return{lineCount:Y,height:Y*J}}function k0(O,_,J){let Y=J.get(O);if(Y!==void 0)return Y;Y=[];let X=I0();for(let R of X.segment(_[O]))Y.push(R.segment);return J.set(O,Y),Y}function l0(O){let _=C0.get(O);if(_!==void 0)return _;return _=new Map,C0.set(O,_),_}function pO(O,_,J,Y){return Y>0&&O[Y-1]==="soft-hyphen"&&!(_===Y&&J>0)}function xO(O,_,J,Y,X,R,Z){let Q="",f=pO(_,Y,X,R);for(let V=Y;V<R;V++){if(_[V]==="soft-hyphen"||_[V]==="hard-break")continue;if(V===Y&&X>0)Q+=k0(V,O,J).slice(X).join("");else Q+=O[V]}if(Z>0){if(f)Q+="-";Q+=k0(R,O,J).slice(Y===R?X:0,Z).join("")}else if(f)Q+="-";return Q}function h0(O,_,J,Y,X,R,Z){return{text:xO(O.segments,O.kinds,_,Y,X,R,Z),width:J,start:{segmentIndex:Y,graphemeIndex:X},end:{segmentIndex:R,graphemeIndex:Z}}}function gO(O,_,J){return h0(O,_,J.width,J.startSegmentIndex,J.startGraphemeIndex,J.endSegmentIndex,J.endGraphemeIndex)}function p0(O){return{width:O.width,start:{segmentIndex:O.startSegmentIndex,graphemeIndex:O.startGraphemeIndex},end:{segmentIndex:O.endSegmentIndex,graphemeIndex:O.endGraphemeIndex}}}function mO(O,_,J){let Y=S0(O,_,J);if(Y===null)return null;return p0(Y)}function rO(O,_){return h0(O,l0(O),_.width,_.start.segmentIndex,_.start.graphemeIndex,_.end.segmentIndex,_.end.graphemeIndex)}function $1(O,_,J){if(O.widths.length===0)return 0;return J0(F0(O),_,(Y)=>{J(p0(Y))})}function Q1(O,_,J){let Y=mO(O,_,J);if(Y===null)return null;return rO(O,Y)}function q1(O,_,J){let Y=[];if(O.widths.length===0)return{lineCount:0,height:0,lines:Y};let X=l0(O),R=J0(F0(O),_,(Z)=>{Y.push(gO(O,X,Z))});return{lineCount:R,height:R*J,lines:Y}}function aO(){z0(),R0=null,C0=new WeakMap,T0()}function D1(O){j0(O),aO()}export{$1 as walkLineRanges,D1 as setLocale,V1 as profilePrepare,Y1 as prepareWithSegments,X1 as prepare,q1 as layoutWithLines,Q1 as layoutNextLine,Z1 as layout,aO as clearCache};
+
+  </script>
+  <script type="module">
+    const source=document.querySelector('#pretext-source').textContent;
+    let pretext=null;
+    try{
+      const url=URL.createObjectURL(new Blob([source],{type:'text/javascript'}));
+      pretext=await import(url);
+      URL.revokeObjectURL(url);
+    }catch(error){console.warn('Pretext unavailable; browser layout remains usable.',error)}
+
+    const pageRoot=document.querySelector('#top');
+    const editable=[...pageRoot.querySelectorAll('.editable')];
+    const themeToggle=document.querySelector('#themeToggleV07');
+    const themeStorageKey='course-brief-theme-v1';
+    const themeColor=document.querySelector('meta[name="theme-color"]');
+    const applyTheme=(theme,{persist=false}={})=>{
+      document.documentElement.dataset.theme=theme;
+      document.documentElement.style.colorScheme=theme;
+      themeToggle.setAttribute('aria-pressed',String(theme==='dark'));
+      themeToggle.textContent=theme==='dark'?'切換成淺色底':'切換成深色底';
+      themeColor?.setAttribute('content',theme==='dark'?'#111823':'#f3f6f8');
+      if(persist){try{localStorage.setItem(themeStorageKey,theme)}catch{}}
+    };
+    applyTheme(document.documentElement.dataset.theme==='dark'?'dark':'light');
+    themeToggle.addEventListener('click',()=>{
+      applyTheme(document.documentElement.dataset.theme==='dark'?'light':'dark',{persist:true});
+      document.querySelector('#utilityMenu').open=false;
+    });
+    matchMedia('(prefers-color-scheme:dark)').addEventListener('change',event=>{
+      let saved=null;
+      try{saved=localStorage.getItem(themeStorageKey)}catch{}
+      if(saved!=='light'&&saved!=='dark')applyTheme(event.matches?'dark':'light');
+    });
+    const toggle=document.querySelector('#editToggleV06');
+    const setEditing=(enabled)=>{
+      document.body.classList.toggle('editing',enabled);
+      toggle.setAttribute('aria-pressed',String(enabled));
+      toggle.textContent=enabled?'完成臨場改字':'開啟臨場改字';
+      editable.forEach(el=>el.contentEditable=enabled?'true':'false');
+    };
+    setEditing(false);
+    toggle.addEventListener('click',()=>{
+      setEditing(toggle.getAttribute('aria-pressed')!=='true');
+      document.querySelector('#utilityMenu').open=false;
+    });
+
+    const prepared=new Map();
+    function prepareWithin(root){
+      if(!pretext?.prepare)return;
+      const elements=root.matches?.('[data-pretext]')?[root]:[...root.querySelectorAll('[data-pretext]')];
+      elements.forEach(el=>{
+        const width=el.clientWidth;
+        if(!width)return;
+        prepared.set(el,pretext.prepare(el.textContent,getComputedStyle(el).font));
+      });
+    }
+    async function prepareAll(){
+      if(!pretext?.prepare||!pretext?.layout)return;
+      await document.fonts.ready;
+      prepareWithin(pageRoot);
+      relayout();
+    }
+    function relayout(){
+      if(!pretext?.layout)return;
+      for(const [el,handle] of prepared){
+        const width=el.clientWidth;
+        const lineHeight=parseFloat(getComputedStyle(el).lineHeight);
+        if(!width||!Number.isFinite(lineHeight))continue;
+        const {height}=pretext.layout(handle,width,lineHeight);
+        el.style.minHeight=`${Math.ceil(height)}px`;
+      }
+    }
+    for(const el of pageRoot.querySelectorAll('[data-pretext]')){
+      new MutationObserver(()=>{
+        if(!pretext?.prepare)return;
+        prepared.set(el,pretext.prepare(el.textContent,getComputedStyle(el).font));
+        relayout();
+      }).observe(el,{characterData:true,subtree:true,childList:true});
+    }
+    new ResizeObserver(()=>relayout()).observe(document.body);
+    await prepareAll();
+
+    const links=[...document.querySelectorAll('[data-section-link]')];
+    const sections=[...new Set(links.map(link=>document.querySelector(link.getAttribute('href'))).filter(Boolean))];
+    const chapterStatus=document.querySelector('#chapterStatus');
+    const observer=new IntersectionObserver(entries=>{
+      const visible=entries.filter(entry=>entry.isIntersecting).sort((a,b)=>b.intersectionRatio-a.intersectionRatio)[0];
+      if(!visible)return;
+      links.forEach(link=>link.setAttribute('aria-current',String(link.getAttribute('href')===`#${visible.target.id}`)));
+      chapterStatus.textContent=visible.target.dataset.chapter||'提案摘要';
+    },{rootMargin:'-18% 0px -65%',threshold:[0,.2,.5]});
+    sections.forEach(section=>observer.observe(section));
+
+    const progress=document.querySelector('#progressV06');
+    const updateProgress=()=>{
+      const max=document.documentElement.scrollHeight-innerHeight;
+      progress.style.width=`${max>0?Math.min(100,scrollY/max*100):0}%`;
+    };
+    addEventListener('scroll',updateProgress,{passive:true});updateProgress();
+
+    document.querySelectorAll('.site-header details,.appendix-item').forEach(detail=>detail.addEventListener('toggle',()=>{
+      if(detail.open)prepareWithin(detail);
+      requestAnimationFrame(relayout);
+    }));
+    document.querySelectorAll('#tocMenu a').forEach(link=>link.addEventListener('click',()=>{document.querySelector('#tocMenu').open=false}));
+
+    const printState=new Map();
+    addEventListener('beforeprint',()=>{
+      document.querySelectorAll('.appendix-item').forEach(detail=>{printState.set(detail,detail.open);detail.open=true});
+    });
+    addEventListener('afterprint',()=>{
+      for(const [detail,wasOpen] of printState)detail.open=wasOpen;
+      printState.clear();
+    });
+
+    const anchorIds=sections.map(section=>section.id);
+    addEventListener('keydown',event=>{
+      if(event.target.closest('[contenteditable="true"],input,textarea,button'))return;
+      if(!['n','p','N','P'].includes(event.key))return;
+      const current=anchorIds.findIndex(id=>document.querySelector(`#${id}`).getBoundingClientRect().top>-20);
+      const next=event.key.toLowerCase()==='n'?Math.min(anchorIds.length-1,current+1):Math.max(0,current-1);
+      document.querySelector(`#${anchorIds[next]}`)?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+    });
+  </script>
+</body>
+</html>

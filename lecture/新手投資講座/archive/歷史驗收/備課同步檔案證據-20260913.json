@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-09-13T11:03:43.851Z",
+  "source_sha": "434fa55cf7b7df34b1a5b3b4b9e74cb84d982e2cb7c6cb0c7e8aba71933f8f6a",
+  "files": [
+    {
+      "path": "lecture/新手投資講座/台股下半年實戰-奎叔私人備課教練.html",
+      "bytes": 361125,
+      "sha256": "66a4eefa79c94336ca6fa65243e41091239fba95fa72e5c0f115774a63f1af0d"
+    },
+    {
+      "path": "lecture/新手投資講座/一支筆市場遊戲-15分鐘教案.md",
+      "bytes": 32927,
+      "sha256": "0f8105270931d82d8eeca81c68c22b5bc1593c4d2f24496ab6746c8c374d1b80"
+    },
+    {
+      "path": "lecture/新手投資講座/一支筆市場遊戲-投影版.html",
+      "bytes": 29044,
+      "sha256": "0cd80332f68be9053c9634ea77f18b6e72ea39b3d34d40a8e3c127a05ee202a5"
+    },
+    {
+      "path": "lecture/新手投資講座/sync-pen-projection.mjs",
+      "bytes": 1035,
+      "sha256": "f2f24510c86dd7c5a3296076611b05aefc322c4ef0014043d567a9b7a038e1fd"
+    },
+    {
+      "path": "lecture/新手投資講座/sync-pen-coach-appendix.mjs",
+      "bytes": 3210,
+      "sha256": "5531009e218db31cf8f66fbe35e4dd9a86a9d28370d28322e7f226d748098adb"
+    },
+    {
+      "path": "lecture/新手投資講座/check-prep-sync.mjs",
+      "bytes": 3268,
+      "sha256": "07d83289ad6e6d6aa5baa5d63801c6f33f84744c699e1ca7c2f7bb6f06aa2625"
+    },
+    {
+      "path": "lecture/新手投資講座/verify-private-coach.mjs",
+      "bytes": 8023,
+      "sha256": "b0e230384a77de09f125a7e6d0cee20905c1c75773122258f4325d281dfd6803"
+    },
+    {
+      "path": "podcast/產業地圖/index.html",
+      "bytes": 43418,
+      "sha256": "162691b653a3fbe798aa25bdc0ff4214f0de36e3c3cea1f1736e9dd25e729d27"
+    },
+    {
+      "path": "podcast/產業地圖/course-plan.md",
+      "bytes": 44043,
+      "sha256": "d8e7e5cf2b544237346b6dcd28bb0bc665c9b3ede05886752a9c073f1dd02248"
+    },
+    {
+      "path": "podcast/產業地圖/pen-market-game.html",
+      "bytes": 29044,
+      "sha256": "0cd80332f68be9053c9634ea77f18b6e72ea39b3d34d40a8e3c127a05ee202a5"
+    },
+    {
+      "path": "podcast/產業地圖/verify.mjs",
+      "bytes": 165083,
+      "sha256": "3af52937e08b712a8cd3729563ae4741f31c849bb058bd8dce45b215ba1a190f"
+    },
+    {
+      "path": "podcast/產業地圖/verify-course-timing-sync.mjs",
+      "bytes": 4182,
+      "sha256": "0528a5a3cdf7df066bb3730ab354860f546e9b56b5a9b23bb4dba5d10593353c"
+    },
+    {
+      "path": "podcast/產業地圖/verify-course-teaching.mjs",
+      "bytes": 5915,
+      "sha256": "65c7df3f437460d0ec3066cadbca26cad762501858f1e45e50be121b40aa862b"
+    },
+    {
+      "path": "podcast/產業地圖/verify-wave-timeline.mjs",
+      "bytes": 12715,
+      "sha256": "efcdb79e16e7b3a2b72c1ae7a2c4978e3335b10fe15f1197b794dabc604e046b"
+    },
+    {
+      "path": "podcast/產業地圖/verify-trade-numberline.mjs",
+      "bytes": 7423,
+      "sha256": "8aaefb6f7df7598bee7c4b6ad2c5a18ea4779c1b64373093b7c8a41ae5db5d4b"
+    },
+    {
+      "path": "podcast/產業地圖/verify-valuation.mjs",
+      "bytes": 9466,
+      "sha256": "0acfe9d7efd919760fa7409c99f81225d69b3a334ada010cc7977725524e3f97"
+    },
+    {
+      "path": "package.json",
+      "bytes": 3879,
+      "sha256": "fa80fc66e1ed1371c08d6ae8f491e709a6e85f672a4d221581cb1d43ebfd53b5"
+    }
+  ],
+  "scope": "local identities; hosted claims require separate receipts"
+}

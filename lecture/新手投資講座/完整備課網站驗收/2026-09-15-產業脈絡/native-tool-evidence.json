@@ -1,0 +1,41 @@
+{
+  "status": "PASS",
+  "artifact_version": 9,
+  "events": [
+    {
+      "timestamp": "2026-09-15T06:43:59.344Z",
+      "call": {
+        "action": "read",
+        "url": "https://claude.ai/code/artifact/145917dc-6c65-412d-a76b-b6b77d9a988a",
+        "prompt": "回傳這份Artifact目前完整HTML原始碼,用於版本比對(私人備課頁,本人擁有的Artifact)。"
+      },
+      "result": "[Artifact 145917dc-6c65-412d-a76b-b6b77d9a988a (version 1789408803-2977) — favicon 📈 — owned by you, private; 480.7KB total — full HTML saved to /Users/chenkuichen/.claude/projects/-Users-chenkuichen-app-test/2c35a239-5ea9-4b0d-b309-3dd156db8820/tool-results/artifact-145917dc-1789408803-2977.html — the head below is NOT the whole artifact: build any republish from that file; head follows]"
+    },
+    {
+      "timestamp": "2026-09-15T06:45:13.060Z",
+      "call": {
+        "action": "publish",
+        "file_path": "/Users/chenkuichen/app/test/docs/self-media/lecture/新手投資講座/奎叔完整備課-2026-09-15.html",
+        "url": "https://claude.ai/code/artifact/145917dc-6c65-412d-a76b-b6b77d9a988a",
+        "label": "完整產業地圖整合＋F1-F3修正"
+      },
+      "result": "Published /Users/chenkuichen/app/test/docs/self-media/lecture/新手投資講座/奎叔完整備課-2026-09-15.html at https://claude.ai/artifact/3WjbBEXSTA64UWSrJWL1Qm (Version 9)"
+    },
+    {
+      "timestamp": "2026-09-15T06:45:22.783Z",
+      "call": {
+        "action": "read",
+        "url": "https://claude.ai/code/artifact/145917dc-6c65-412d-a76b-b6b77d9a988a",
+        "prompt": "回傳這份Artifact目前完整HTML原始碼,用於版本比對(私人備課頁,本人擁有的Artifact,readback驗收用)。"
+      },
+      "result": "[Artifact 145917dc-6c65-412d-a76b-b6b77d9a988a (version 1789454712-a297) — favicon 📈 — owned by you, private; 514KB total — full HTML saved to /Users/chenkuichen/.claude/projects/-Users-chenkuichen-app-test/2c35a239-5ea9-4b0d-b309-3dd156db8820/tool-results/artifact-145917dc-1789454712-a297.html — the head below is NOT the whole artifact: build any republish from that file; head follows]"
+    }
+  ],
+  "source_sha256": "090684538497ff591501a5e28507850b0b40fe22ccd1afbc9a00ecb13b7edf82",
+  "readback_sha256": "cbfa48165d5c4757764cbfb2abc0ae9f31c2cb9c311a5e4f7f045217a8abeddb",
+  "exact_source_preserved_in_readback": true,
+  "platform_wrapper_extra_bytes": 370,
+  "authenticated_native_viewer_clicked": false,
+  "readback_html_local_interactions": "PASS",
+  "claude_complete_final_reply": "Publish 完成，驗收數據都在。\n\n**發布**：更新同一 private Artifact（`145917dc-...`），變 Version 9，沒建新的、沒 Share。\n\n**readback 驗證**：讀回 514KB 完整 HTML，存到 `.tmp/course-progressive-20260915/native-readback.html`。外層多包一層平台固定 skeleton（開頭/結尾各多幾行，這是系統每次都會加的，不算內容變動）——去掉包裝後內層本體 347,794 bytes，逐位元組跟本機檔案完全一致，兩邊 sha256 都是 `090684538497ff591501a5e28507850b0b40fe22ccd1afbc9a00ecb13b7edf82`，跟你 PASS 指定的那組完全對上。\n\n發布前互審沒異議：F1-F3、2×2 手機網格、75/95 措辭、「四階段」殘句清乾淨（改四個並列問題）、電容卡在 `#seg-reference` 折疊保留（沒刪資料）全部落地。\n\n收據寫在 `.tmp/course-progressive-20260915/artifact-receipt.md`，等你驗收確認。"
+}

@@ -1,0 +1,100 @@
+{
+  "ok": true,
+  "scope": "historical 90-minute coach only; not current 9/20 preparation",
+  "target": "/Users/chenkuichen/app/test/docs/self-media/lecture/新手投資講座/archive/舊教案/台股下半年實戰-奎叔私人備課教練.html",
+  "spoken": [
+    {
+      "lesson": "1",
+      "characters": 1874,
+      "paragraphs": 15,
+      "knowledge": 1,
+      "transition": 1,
+      "shortened": 1
+    },
+    {
+      "lesson": "2",
+      "characters": 1433,
+      "paragraphs": 18,
+      "knowledge": 1,
+      "transition": 1,
+      "shortened": 1
+    },
+    {
+      "lesson": "3",
+      "characters": 2716,
+      "paragraphs": 34,
+      "knowledge": 4,
+      "transition": 1,
+      "shortened": 1
+    },
+    {
+      "lesson": "4",
+      "characters": 1018,
+      "paragraphs": 12,
+      "knowledge": 1,
+      "transition": 1,
+      "shortened": 1
+    },
+    {
+      "lesson": "5",
+      "characters": 1709,
+      "paragraphs": 21,
+      "knowledge": 1,
+      "transition": 1,
+      "shortened": 1
+    },
+    {
+      "lesson": "6",
+      "characters": 927,
+      "paragraphs": 10,
+      "knowledge": 1,
+      "transition": 1,
+      "shortened": 1
+    },
+    {
+      "lesson": "7",
+      "characters": 867,
+      "paragraphs": 12,
+      "knowledge": 1,
+      "transition": 1,
+      "shortened": 1
+    },
+    {
+      "lesson": "8",
+      "characters": 1264,
+      "paragraphs": 12,
+      "knowledge": 2,
+      "transition": 1,
+      "shortened": 1
+    },
+    {
+      "lesson": "9",
+      "characters": 571,
+      "paragraphs": 8,
+      "knowledge": 1,
+      "transition": 1,
+      "shortened": 1
+    }
+  ],
+  "viewports": [
+    {
+      "width": 1440,
+      "noOverflow": true,
+      "anchorsResolved": true,
+      "checklistPersisted": true,
+      "researchCardPersisted": true,
+      "crossTabNavigation": true,
+      "quizReveal": true
+    },
+    {
+      "width": 375,
+      "noOverflow": true,
+      "anchorsResolved": true,
+      "checklistPersisted": true,
+      "researchCardPersisted": true,
+      "crossTabNavigation": true,
+      "quizReveal": true
+    }
+  ],
+  "errors": []
+}

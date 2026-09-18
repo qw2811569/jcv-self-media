@@ -1,0 +1,52 @@
+{
+  "map-ai-server": [
+    {"label":"廣達：機櫃整合與產品分工","url":"https://www.quantatw.com/Quanta/english/product/qci_es.aspx","supports":"角色與系統用途；不能證明特定客戶訂單或獲利。"},
+    {"label":"緯穎：2026 Q2官方財報","url":"https://www.wiwynn.com/news/wiwynn-reports-second-quarter-2026-financial-results","supports":"Q2實績、記憶體採購代理模式及NRE影響；H2資本支出是計畫，非收入。"},
+    {"label":"鴻海：2026 Q2官方發布","url":"https://www.honhai.com/zh-tw/press-center/press-releases/latest-news/2094","supports":"公司平台與系統業務；不能外推每家ODM接單份額。"}
+  ],
+  "map-packaging": [
+    {"label":"台積電：2026 Q2法說逐字稿","url":"https://investor.tsmc.com/english/encrypt/files/encrypt_file/reports/2026-08/3e494f0c14dd0890f897aa044415e21d93486cc4/TSMC%202Q26%20Transcript.pdf","supports":"P10管理層對封裝產能瓶頸的陳述；不是所有封測產品漲價證據。"},
+    {"label":"日月光：Q2分部財務SEC原件","url":"https://www.sec.gov/Archives/edgar/data/1122411/000095010326011351/dp250868_6k.htm","supports":"ATM與EMS的Q2營收、毛利率分開核對。"},
+    {"label":"中央社：日月光8月營收與2027 LEAP展望","url":"https://www.cna.com.tw/news/afe/202609090214.aspx","supports":"8月合併與ATM營收；LEAP翻倍為2027展望，不是2026已實現。"}
+  ],
+  "map-hbm": [
+    {"label":"SK hynix：2026 Q2官方發布","url":"https://news.skhynix.com/en/q2-2026-business-results/","supports":"HBM4 Q2出貨與H2爬坡展望；不代表台灣NOR收入。"},
+    {"label":"Samsung：2026 Q2官方發布","url":"https://news.samsung.com/global/samsung-electronics-announces-second-quarter-2026-results","supports":"HBM4銷售、H2展望與產品世代；不同部門須分看。"},
+    {"label":"Micron：FY2026 Q3法說原稿","url":"https://s25.q4cdn.com/621799436/files/doc_financials/2026/q3/Q3-FY26-Prepared-Remarks.pdf","supports":"HBM4出貨、世代成本；新加坡新增封裝貢獻為2027上半年。"}
+  ],
+  "map-pcb-ccl": [
+    {"label":"台燿：2026年7月法說原件","url":"https://mopsov.twse.com.tw/nas/STR/627420260729M001.pdf","supports":"材料技術分級與產品組合；ELL/SLL不是AI收入占比。"},
+    {"label":"聯茂：2026年8月官方簡報","url":"https://www.iteqcorp.com/wp-content/uploads/2026/08/2026-Aug_ITEQ_IR-Presentation-%E4%B8%AD%E6%96%87.pdf","supports":"Q2毛利與產品組合、遠期新廠時程；基礎建設不等於全部AI。"},
+    {"label":"金像電：官方公司與PCB業務介紹","url":"https://www.gce.com.tw/about.html","supports":"PCB製造角色；不能證明其特定平台必向台燿或聯茂採購。"}
+  ],
+  "map-abf": [
+    {"label":"南電：2026年3月官方簡報","url":"https://www.nanyapcb.com.tw/nypcb/images/InvestorRelations/FinancialReport/NYPCBCH20260316.pdf","supports":"AI伺服器、ASIC、交換器載板開發方向；不能證明錦興已投產。"},
+    {"label":"景碩：董事長訊息","url":"https://www.kinsus.com.tw/en/html/message_from_the_chairman/index","supports":"高階載板方向、產品認證與良率；2026展望不是Q4已實現財務。"},
+    {"label":"中央社：欣興新廠時程","url":"https://www.cna.com.tw/news/afe/202609080291.aspx","supports":"光復二2027、楊梅二2028計畫；不能提前當成2026年底營收。"}
+  ],
+  "map-optical": [
+    {"label":"光聖：官方資料通訊產品","url":"https://www.ezconn.com/en/application/Data_Communication","supports":"光纖互連、線纜與收發產品分工；不證明指定新品已放量。"},
+    {"label":"MoneyDJ：光聖股東會管理層訪談","url":"https://www.moneydj.com/KMDJ/News/NewsViewer.aspx?a=dac9ee94-2973-48b5-adef-8c9840b01745","supports":"2026-05-26新品H2小量與2027／2028放量展望；非9月已完成更新。"},
+    {"label":"MoneyDJ：上詮FAU與泰國廠進度","url":"https://www.moneydj.com/kmdj/news/newsviewer.aspx?a=780fcea2-c711-4798-bb90-67388a77b288&c=MB070100","supports":"2026-09-09公司進度的媒體轉述；Q4小量商轉不等於全季獲利，不能代證光聖。"}
+  ],
+  "map-heavy-electrical": [
+    {"label":"台電：電網韌性需求","url":"https://service.taipower.com.tw/csr/esg/sustainable/68a7db629ef5f","supports":"需求與工程用途；台電預算不是個別公司訂單。"},
+    {"label":"中興電：官方電力設備","url":"https://www.chem.com.tw/en/products_info.aspx?Class1=8&Class2=1153","supports":"GIS／GCB設備角色；不能代替特定標案得標與驗收。"},
+    {"label":"中央社：華城管理層訂單訪談","url":"https://www.cna.com.tw/news/afe/202606120113.aspx","supports":"2026-06-12具名訪談的在手訂單與展望；H2優於H1及比重為預期。"}
+  ],
+  "map-2nm": [
+    {"label":"台積電：2026 Q2法說與N2爬坡","url":"https://investor.tsmc.com/english/encrypt/files/encrypt_file/reports/2026-08/3e494f0c14dd0890f897aa044415e21d93486cc4/TSMC%202Q26%20Transcript.pdf","supports":"N2當期營收與H2爬坡、毛利稀釋；不能代證廠務商同季認列。"},
+    {"label":"漢唐：官方廠務分工","url":"https://www.uisco.com.tw/aboutus.html","supports":"無塵室等工程角色；未提供本課所需直接N2專案金額。"},
+    {"label":"帆宣：官方公司與工程業務","url":"https://www.micb2b.com/about/introduction/","supports":"工程、自動化及設備角色；不是特定N2客戶訂單證明。"}
+  ],
+  "map-cooling": [
+    {"label":"雙鴻：2026年8月法說原件","url":"https://mopsov.twse.com.tw/nas/STR/332420260818M001.pdf","supports":"Q2營收、毛利率、EPS與產品分工；公司計畫與實績分看。"},
+    {"label":"中央社：雙鴻11–12月管理層展望","url":"https://money.udn.com/money/amp/story/11074/9741702","supports":"2026-09-08管理層高峰預期與船期背景；不表示全年已實現。"},
+    {"label":"時報：健策Socket認證與出貨展望","url":"https://www.nstock.tw/news/article_c?id=20260729-069706970000","supports":"CPU廠認證與最早Q4出貨計畫；MCL 2028H2為外資預測，不混成公司確定排程。"}
+  ],
+  "map-passive": [
+    {"label":"國巨：2026 Q2官方簡報","url":"https://yageogroup.com/content/Resource%20Library/Financial/YAGEO%202Q26_Earnings%20Conference%20Presentation_CH.pdf","supports":"Q2財務、價格／組合與成本壓力；不外推所有電容品類同漲。"},
+    {"label":"立隆：2026年7月法說原件","url":"https://mopsov.twse.com.tw/nas/STR/247220260714M001.pdf","supports":"H1收入組合、泰國產能規畫；名目產能不能直接乘售價當實際獲利。"},
+    {"label":"MoneyDJ：立隆泰國廠較新進度","url":"https://www.ttv.com.tw/finance/view/default.asp?from=587&i=082026180958B0AED39178CF49C090606F561D3CA354E854","supports":"2026-08-18管理層談設備／ISO與2027客戶驗證；與七月Q4量產規畫並列，不自行推定全面延期或滿產。"}
+  ]
+}

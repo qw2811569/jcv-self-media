@@ -1,0 +1,9 @@
+{
+  "source_bytes": 164278,
+  "readback_bytes": 164648,
+  "offset": 355,
+  "source_sha256": "cbf33f54be8a9eba9567797b6ab9cced5a1f9874b449a5b5d5f060f91d722905",
+  "exact_source_contained": true,
+  "viewer_status": "not revalidated in this turn; previous signed-in Chrome Page not found unresolved",
+  "claude_session": "3c0c0fb3-cd6c-4f43-ae85-3a0e9f592f94"
+}

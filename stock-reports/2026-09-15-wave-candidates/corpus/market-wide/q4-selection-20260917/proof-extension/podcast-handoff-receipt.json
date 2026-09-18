@@ -1,0 +1,209 @@
+{
+  "checked_at": "2026-09-17T03:47:50.800Z",
+  "input": {
+    "role": "course_transfer_update",
+    "path": "course-transfer-current.md",
+    "sha256": "12f882387e98f3c2f9adb58df05cb4f029baf52da31b3151b2c1b1d81ee71557",
+    "bytes": 12199
+  },
+  "producer": "tools/build-cowork-brief.mjs",
+  "production_files_written": false,
+  "actual_builder": {
+    "status": "blocked_before_complete_brief",
+    "error": "episode registry 裡 ep57 不存在；禁止 fallback 奇偶或目錄名",
+    "attempted_input_sha256": "b2fd87f3d911bd9ebc2f8a3811d9ce0712e6b50d146303925b1f0361d04554ea"
+  },
+  "content_checks": [
+    {
+      "kind": "same-date-model-row",
+      "code": "3231",
+      "pass": true
+    },
+    {
+      "kind": "same-date-model-row",
+      "code": "2344",
+      "pass": true
+    },
+    {
+      "kind": "same-date-model-row",
+      "code": "3017",
+      "pass": true
+    },
+    {
+      "kind": "same-date-model-row",
+      "code": "6213",
+      "pass": true
+    },
+    {
+      "kind": "same-date-model-row",
+      "code": "6442",
+      "pass": true
+    },
+    {
+      "kind": "same-date-model-row",
+      "code": "6274",
+      "pass": true
+    },
+    {
+      "kind": "same-date-model-row",
+      "code": "2345",
+      "pass": true
+    },
+    {
+      "kind": "same-date-model-row",
+      "code": "6781",
+      "pass": true
+    },
+    {
+      "kind": "same-date-model-row",
+      "code": "1560",
+      "pass": true
+    },
+    {
+      "kind": "old-value-absent",
+      "value": "51.35%",
+      "pass": true
+    },
+    {
+      "kind": "old-value-absent",
+      "value": "47.46%",
+      "pass": true
+    },
+    {
+      "kind": "old-value-absent",
+      "value": "32.79%",
+      "pass": true
+    },
+    {
+      "kind": "old-value-absent",
+      "value": "22.12%",
+      "pass": true
+    },
+    {
+      "kind": "old-value-absent",
+      "value": "30.71%",
+      "pass": true
+    },
+    {
+      "kind": "old-value-absent",
+      "value": "完整同窗模型7份",
+      "pass": true
+    },
+    {
+      "kind": "required-content",
+      "value": "ABF",
+      "pass": true
+    },
+    {
+      "kind": "required-content",
+      "value": "EP53",
+      "pass": true
+    },
+    {
+      "kind": "required-content",
+      "value": "已錄EP55",
+      "pass": true
+    },
+    {
+      "kind": "required-content",
+      "value": "55.24%",
+      "pass": true
+    },
+    {
+      "kind": "required-content",
+      "value": "111天",
+      "pass": true
+    },
+    {
+      "kind": "required-content",
+      "value": "實講75分鐘",
+      "pass": true
+    },
+    {
+      "kind": "required-content",
+      "value": "15:35",
+      "pass": true
+    },
+    {
+      "kind": "required-content",
+      "value": "16:30",
+      "pass": true
+    },
+    {
+      "kind": "required-content",
+      "value": "180億元",
+      "pass": true
+    },
+    {
+      "kind": "required-content",
+      "value": "39.30–40.41%",
+      "pass": true
+    },
+    {
+      "kind": "required-content",
+      "value": "漲、財",
+      "pass": true
+    },
+    {
+      "kind": "required-content",
+      "value": "第10家營運模型",
+      "pass": true
+    },
+    {
+      "kind": "local-link",
+      "path": "../stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/README.md",
+      "pass": true
+    },
+    {
+      "kind": "local-link",
+      "path": "../stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/latest-comparison.json",
+      "pass": true
+    },
+    {
+      "kind": "local-link",
+      "path": "../stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/root-evidence.md",
+      "pass": true
+    },
+    {
+      "kind": "local-link",
+      "path": "../stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/winbond-new-cb.md",
+      "pass": true
+    },
+    {
+      "kind": "local-link",
+      "path": "../stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/challengers-research.md",
+      "pass": true
+    },
+    {
+      "kind": "local-link",
+      "path": "../stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/root-response-to-claude.md",
+      "pass": true
+    }
+  ],
+  "all_content_checks_pass": true,
+  "authority_sources": [
+    {
+      "path": "README.md",
+      "sha256": "d8ea04dbcaa7a6ff52a56acbcd12ede9d731cbde6b9b177d2ce7c4e0307c4af9"
+    },
+    {
+      "path": "root-evidence.md",
+      "sha256": "a2e96fd321288a11f72312d3f8696d2563080a3c7046b25c891b7ff00fef3e82"
+    },
+    {
+      "path": "winbond-new-cb.md",
+      "sha256": "bc918e77005c0073bdcf3851b9fcd5b931de23abf25b4d0b9e5640d5479128b4"
+    },
+    {
+      "path": "latest-comparison.json",
+      "sha256": "3e1a3d0ba0db28cfa12642d5b4a9b2d3a916d0fa776194cff8454ad1df31a94a"
+    }
+  ],
+  "existing_consumer_binding": {
+    "file": "docs/self-media/podcast/tools/build-cowork-brief.mjs",
+    "sha256": "6fbc51696f81046ea655d52735183a64f50999c08ae5b2d821267511fb376e6e",
+    "lines": "43-47 and 1259",
+    "rule": "Wednesday episodes >=57 bind course_transfer_update through required_inputs; existing code, not changed"
+  },
+  "scope": "Handoff content updated and existing consumer route inspected. EP57 registry absent prevented a full actual brief. No production brief written, no scheduling/Cowork/publication claim."
+}

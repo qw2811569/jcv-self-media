@@ -1,0 +1,53 @@
+{
+  "status": "PASS",
+  "artifact_version": 13,
+  "artifact_id": "145917dc-6c65-412d-a76b-b6b77d9a988a",
+  "events": [
+    {
+      "timestamp": "2026-09-15T22:09:03.217Z",
+      "action": "list",
+      "url": null,
+      "result": "10 published artifacts (most recent first):"
+    },
+    {
+      "timestamp": "2026-09-15T22:09:04.333Z",
+      "action": "read",
+      "url": "https://claude.ai/code/artifact/145917dc-6c65-412d-a76b-b6b77d9a988a",
+      "result": "[Artifact 145917dc-6c65-412d-a76b-b6b77d9a988a (version 1789506793-7725) — favicon 📈 — owned by you, private; 714.7KB total — full HTML saved to [local-evidence-path] — the head below is NOT the whole artifact: build any republish from that file; head follows]"
+    },
+    {
+      "timestamp": "2026-09-15T22:46:18.393Z",
+      "action": "read",
+      "url": "https://claude.ai/code/artifact/145917dc-6c65-412d-a76b-b6b77d9a988a",
+      "result": "[Artifact 145917dc-6c65-412d-a76b-b6b77d9a988a (version 1789506793-7725) — favicon 📈 — owned by you, private; 714.7KB total — full HTML saved to [local-evidence-path] — the head below is NOT the whole artifact: build any republish from that file; head follows]"
+    },
+    {
+      "timestamp": "2026-09-15T22:46:31.418Z",
+      "action": "publish",
+      "url": "https://claude.ai/code/artifact/145917dc-6c65-412d-a76b-b6b77d9a988a",
+      "result": "Published [local-evidence-path] at https://claude.ai/artifact/3WjbBEXSTA64UWSrJWL1Qm (Version 13)"
+    },
+    {
+      "timestamp": "2026-09-15T22:46:35.841Z",
+      "action": "list",
+      "url": null,
+      "result": "3 published artifacts (most recent first):"
+    },
+    {
+      "timestamp": "2026-09-15T22:46:36.271Z",
+      "action": "read",
+      "url": "https://claude.ai/code/artifact/145917dc-6c65-412d-a76b-b6b77d9a988a",
+      "result": "[Artifact 145917dc-6c65-412d-a76b-b6b77d9a988a (version 1789512390-3814) — favicon 📈 — owned by you, private; 720.5KB total — full HTML saved to [local-evidence-path] — the head below is NOT the whole artifact: build any republish from that file; head follows]"
+    }
+  ],
+  "source_sha256": "9309c22e5a5685afb6b0980dd3d570bfec4201213040b0c1696f6b3fdd99921e",
+  "readback_sha256": "5a079ffdeef68d5d6c37e6192fcec01c7d4e7dea645f976a83ec25ba9b0137d8",
+  "source_bytes": 737463,
+  "readback_bytes": 737833,
+  "platform_wrapper_extra_bytes": 370,
+  "exact_source_preserved_in_readback": true,
+  "authenticated_native_viewer_clicked": false,
+  "claude_complete_final_reply": "Publish 完成，readback 也做了。收據如下：\n\n**Version**：13（內部版本戳 `1789512390-3814`）\n**URL**：不變，同址更新——`https://claude.ai/code/artifact/145917dc-6c65-412d-a76b-b6b77d9a988a`（list 顯示的短網址是 `https://claude.ai/artifact/3WjbBEXSTA64UWSrJWL1Qm`，同一個 artifact）\n**狀態**：owned by you、private，沒 Share、沒 public deploy。\n\n**readback 核對**：完整讀回內容跟磁碟 SHA `9309c22e...` 一致——標題、私人 banner「私人備課教練頁 · 不轉傳 · 不部署」、遊戲結尾已是「接下來從AI說起」（不是CCL）、90分鐘舊接續表標成「9/13原90分鐘接續方案（歷史備查）」都對得上，沒有落差。readback 全文存在本機：\n`/Users/chenkuichen/.claude/projects/-Users-chenkuichen-app-test/e729f95b-c4c9-4972-9307-acd5f17f3e14/tool-results/artifact-145917dc-1789512390-3814.html`\n\n**最終結論**：這輪「另一對話產業心得」整合到主稿，逐條核對沒有誤讀、沒有時間膨脹（40＋35＝75分鐘授課、20分鐘休息、95分鐘經過，一字沒變）、沒有把觀察股包裝成進攻名單。已 publish 的就是這個版本。\n\n**原生 viewer 仍未實點**——這點跟之前每一輪一樣，沒有因為這次 publish 就當作已驗證，仍然是講師頁面本身的靜態內容核對，不是登入後點擊/計時/退出的真實互動測試。\n\n停在這裡等你核對收據。",
+  "cli_exit_code": 0,
+  "complete_reply_received_before_exit": true
+}

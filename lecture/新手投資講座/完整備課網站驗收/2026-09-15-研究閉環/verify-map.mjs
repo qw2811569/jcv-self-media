@@ -1,0 +1,24 @@
+import {chromium} from '../../docs/self-media/node_modules/playwright/index.mjs';
+import fs from 'node:fs/promises';import path from 'node:path';import assert from 'node:assert/strict';
+const dir='.tmp/course-evidence-closure-20260915';
+const url='file://'+path.resolve(process.env.COURSE_HTML || 'docs/self-media/lecture/新手投資講座/奎叔完整備課-2026-09-15.html');
+const browser=await chromium.launch({headless:true,executablePath:'/Users/chenkuichen/Library/Caches/ms-playwright/chromium_headless_shell-1217/chrome-headless-shell-mac-arm64/chrome-headless-shell'});
+const context=await browser.newContext({viewport:{width:1440,height:1000}}),p=await context.newPage(),errors=[],checks=[];
+p.on('pageerror',e=>errors.push(e.message));await p.goto(url);
+const rows=await p.locator('#overview tr:not(.tot)').evaluateAll(rs=>rs.map(r=>[...r.querySelectorAll('td')].map(c=>c.innerText.trim())).filter(c=>c.length===6));
+assert.equal(rows.reduce((sum,r)=>sum+Number(r[3]),0),75);
+let lastEnd=0;const gaps=[];
+const clock=m=>`${String(14+Math.floor(m/60)).padStart(2,'0')}:${String(m%60).padStart(2,'0')}`;
+for(const r of rows){const [start,end]=r[1].split(/[–－-]/).map(Number);assert.equal(end-start,Number(r[3]));assert.equal(r[2],clock(start)+'–'+clock(end));assert(Math.abs(parseFloat(r[4])-Number(r[3])/95*100)<0.015);if(start>lastEnd)gaps.push([lastEnd,start]);assert(start>=lastEnd);lastEnd=end;}
+assert.equal(rows[0][1],'00–12');assert.match(rows[0][0],/地圖|脈絡/);assert.equal(lastEnd,85);assert.deepEqual(gaps,[[40,50]]);checks.push('all scheduled teaching totals 75, map included in first 40, clock and percentages consistent, ten-minute intermission');
+assert.equal(await p.locator('#seg-map .mapcard').count(),10);
+const mapText=await p.locator('#seg-map').innerText();for(const term of ['ODM','先進封裝','HBM','CCL','ABF','光通訊','重電','廠務','散熱','電容'])assert(mapText.includes(term));
+assert.match(mapText,/功能/);assert.match(mapText,/未深入|尚未|待補/);checks.push('ten-area map visible outside archive and research status present');
+for(const card of await p.locator('#seg-map .mapcard').all()){const qa=card.locator('details.qa').first();assert.equal(await qa.count(),1);await qa.locator('summary').click();assert(await qa.getAttribute('open')!==null);assert((await qa.innerText()).length>30);await qa.locator('summary').click();}checks.push('all ten industry questions open and close');
+await p.locator('#search').fill('nanosheet');await p.waitForTimeout(300);assert.match(await p.locator('#searchcount').innerText(),/符合/);await p.locator('#search').fill('');await p.waitForTimeout(300);checks.push('new industry content included in primary search');
+await p.locator('nav a[href="#seg-map"]').click();await p.screenshot({path:dir+'/desktop-map.png'});
+await p.setViewportSize({width:375,height:812});await p.locator('nav a[href="#seg-map"]').click();assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);assert.equal(await p.locator('#seg-map .flowdiagram').evaluate(e=>e.scrollWidth<=e.clientWidth),true);await p.screenshot({path:dir+'/mobile-map.png'});
+for(const card of await p.locator('#seg-map .mapcard').all()){await card.scrollIntoViewIfNeeded();assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);}checks.push('desktop and 375px map, all cards without horizontal overflow');
+assert.equal(await p.locator('#reference-cap').getAttribute('open'),null);await p.locator('#reference-cap > summary').click();assert.equal(await p.locator('#seg-cap').isVisible(),true);assert.match(await p.locator('#seg-cap .dur').innerText(),/不計入75/);assert.match(await p.locator('#seg-cap .script').innerText(),/3,100/);checks.push('full capacitor teaching card preserved as optional reading without old scheduled time');
+const baseline=await fs.readFile(dir+'/baseline-v9.html','utf8');for(const id of ['archive-raw-html','archive-card-labels','archive-checklist-labels']){const original=baseline.match(new RegExp('<script[^>]*id="'+id+'"[^>]*>([\\s\\S]*?)</script>'))?.[1];assert(original,id);assert.deepEqual(JSON.parse(await p.locator('#'+id).textContent()),JSON.parse(original));}checks.push('full archive payload unchanged from v9; model checked against current canonical lock in main UI test');
+assert.deepEqual(errors,[]);await fs.writeFile(dir+'/map-verification.json',JSON.stringify({status:'PASS',checks,errors,scope:'local Chromium; no claim of live classroom timing or authenticated viewer clicks'},null,2));console.log(JSON.stringify({status:'PASS',checks},null,2));await browser.close();

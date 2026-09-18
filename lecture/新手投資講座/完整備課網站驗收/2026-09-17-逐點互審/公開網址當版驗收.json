@@ -1,0 +1,93 @@
+{
+  "base": "https://34-80-207-76.sslip.io/invest-class/",
+  "release": "9f57b9cf56b0a17ff006963242058494ff379785a71ce16fa94133bfcfda9aab",
+  "files": [
+    {
+      "name": "course/index.html",
+      "status": 200,
+      "sha256": "aadf0d1c65fe0031966c5b5cd5e831c2ef56625f8142da291ec63eb2492b3383"
+    },
+    {
+      "name": "dashboard/index.html",
+      "status": 200,
+      "sha256": "811a0d621aa427c5dae6434dd7f44865402757587fb3379f9929c08cff460822"
+    },
+    {
+      "name": "host/index.html",
+      "status": 200,
+      "sha256": "16323679b44e46de654287ea520ab8172b185edbc650039c6f65eaa71ef76915"
+    },
+    {
+      "name": "index.html",
+      "status": 200,
+      "sha256": "16d8d0a045ca718f4d590bef53a7cfa70f5b68cb158b22da1df877f290a26091"
+    },
+    {
+      "name": "materials/after-class.html",
+      "status": 200,
+      "sha256": "85dce30e3292de06788a3a1b1dbd0ae644bf4e1a4ef0fd636f6a6b7886ecd557"
+    },
+    {
+      "name": "materials/classroom.html",
+      "status": 200,
+      "sha256": "bbf9e70e0c84e7a8f29a9e5ea94850469ec805d1803bbfd8c235318cdea2ce30"
+    },
+    {
+      "name": "materials/market-observer.html",
+      "status": 200,
+      "sha256": "960790fcb01ba60d5f1e033b45938b7816d0b6f606b666c79fec202a0c9b31aa"
+    },
+    {
+      "name": "materials/pen-market-game.html",
+      "status": 200,
+      "sha256": "f4635c178535c51583de0877438e99eccf9bf9ffbb3a18244ba615e2608eb92d"
+    },
+    {
+      "name": "signup/index.html",
+      "status": 200,
+      "sha256": "27b04666b3a7750785d96c4399dab3614ed463239d1290c80f938881628029a3"
+    }
+  ],
+  "checks": [
+    "Live bytes course/index.html",
+    "Live bytes dashboard/index.html",
+    "Live bytes host/index.html",
+    "Live bytes index.html",
+    "Live bytes materials/after-class.html",
+    "Live bytes materials/classroom.html",
+    "Live bytes materials/market-observer.html",
+    "Live bytes materials/pen-market-game.html",
+    "Live bytes signup/index.html",
+    "1440 18 cards",
+    "1440 no private controls",
+    "1440 AI human examples",
+    "1440 full 20 directions visible",
+    "1440 actual model comparison",
+    "1440 no horizontal overflow",
+    "1440 20 slides",
+    "1440 keyboard navigation",
+    "1440 button navigation",
+    "1440 real slide to calculator route",
+    "1440 live calculator",
+    "1440 live reset",
+    "1440 returns same slide",
+    "375 18 cards",
+    "375 no private controls",
+    "375 AI human examples",
+    "375 full 20 directions visible",
+    "375 actual model comparison",
+    "375 no horizontal overflow",
+    "375 20 slides",
+    "375 keyboard navigation",
+    "375 button navigation",
+    "375 real slide to calculator route",
+    "375 live calculator",
+    "375 live reset",
+    "375 returns same slide",
+    "Public game no teacher secrets",
+    "Public game advances",
+    "No JavaScript errors"
+  ],
+  "errors": [],
+  "scope": "Actual HTTPS byte verification and user interactions, both 375 and 1440px"
+}

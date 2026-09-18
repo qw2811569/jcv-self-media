@@ -1,0 +1,74 @@
+[
+  {
+    "code": "3231",
+    "url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockInstitutionalInvestorsBuySell&data_id=3231&start_date=2026-08-19&end_date=2026-09-15",
+    "rows": 100,
+    "first": "2026-08-19",
+    "last": "2026-09-15",
+    "sha256": "3bd77798cdede3f6a2417e5613cfee3f7782f83ca7cddc5a65d9ba7459fd26b9",
+    "status": "saved"
+  },
+  {
+    "code": "2376",
+    "url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockInstitutionalInvestorsBuySell&data_id=2376&start_date=2026-08-19&end_date=2026-09-15",
+    "rows": 100,
+    "first": "2026-08-19",
+    "last": "2026-09-15",
+    "sha256": "d6ab1513741b0d24dcb5efda56003f4835e87d1b6b3e3e7c9ed13d39935fcca4",
+    "status": "saved"
+  },
+  {
+    "code": "8210",
+    "url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockInstitutionalInvestorsBuySell&data_id=8210&start_date=2026-08-19&end_date=2026-09-15",
+    "rows": 100,
+    "first": "2026-08-19",
+    "last": "2026-09-15",
+    "sha256": "0c77442b2d076b0731ec6855821b3bd8640f1b6288d3dc9e377fcaeb5f13e986",
+    "status": "saved"
+  },
+  {
+    "code": "6274",
+    "url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockInstitutionalInvestorsBuySell&data_id=6274&start_date=2026-08-19&end_date=2026-09-15",
+    "rows": 100,
+    "first": "2026-08-19",
+    "last": "2026-09-15",
+    "sha256": "6f0fd731b7a0c6be979d6b21f0910e0ccb0cdfbe8e874aa3f973d35a3b44af3a",
+    "status": "saved"
+  },
+  {
+    "code": "2344",
+    "url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockInstitutionalInvestorsBuySell&data_id=2344&start_date=2026-08-19&end_date=2026-09-15",
+    "rows": 100,
+    "first": "2026-08-19",
+    "last": "2026-09-15",
+    "sha256": "62cbd96322b35813702a7d7235e449ed4820967d7d9de8e5e0dae77d5559dcec",
+    "status": "saved"
+  },
+  {
+    "code": "3017",
+    "url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockInstitutionalInvestorsBuySell&data_id=3017&start_date=2026-08-19&end_date=2026-09-15",
+    "rows": 100,
+    "first": "2026-08-19",
+    "last": "2026-09-15",
+    "sha256": "0595c7b20523a3d284dead3e9957aeb07b6e2da37c5b6e5a626e5f07a4edb919",
+    "status": "saved"
+  },
+  {
+    "code": "3443",
+    "url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockInstitutionalInvestorsBuySell&data_id=3443&start_date=2026-08-19&end_date=2026-09-15",
+    "rows": 100,
+    "first": "2026-08-19",
+    "last": "2026-09-15",
+    "sha256": "957a3219d749606715fc3ac55b6b792118e908d6e239efe408c0ebc295aa2f7d",
+    "status": "saved"
+  },
+  {
+    "code": "6442",
+    "url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockInstitutionalInvestorsBuySell&data_id=6442&start_date=2026-08-19&end_date=2026-09-15",
+    "rows": 100,
+    "first": "2026-08-19",
+    "last": "2026-09-15",
+    "sha256": "cd90afc533f20e8baed9fafafea447a0923c85978eb411bad00d347b93136790",
+    "status": "saved"
+  }
+]

@@ -1,0 +1,2970 @@
+{
+  "scope": "185 files present at initial inventory; team audit with full-text/DOM-script/PDF-page/image/contact-sheet/hash duplicate methods; not 185 personal rereads by root or Claude, not fresh independent validation of every historical market claim",
+  "initial_files": 185,
+  "covered_files": 185,
+  "uncovered_files": 0,
+  "archived_from_root": 16,
+  "new_files_are_separate_from_initial_count": true,
+  "files": [
+    {
+      "path": "9月20日-奎叔備課新版入口.md",
+      "bytes": 8730,
+      "extension": ".md",
+      "sha256": "d62ec35ae5c75b2cbeda7306b94afbec693a5026a9b41d587cad67dc85f34a09",
+      "original_path": "docs/self-media/lecture/新手投資講座/9月20日-奎叔備課新版入口.md",
+      "current_path": "docs/self-media/lecture/新手投資講座/9月20日-奎叔備課新版入口.md",
+      "coverage": [
+        {
+          "report": "root-coverage.json",
+          "method": "full_text"
+        }
+      ],
+      "current_sha256": "cfc36eac9c5d1681b42c9fd0ef73569125212bcb4c71ac622c54e5b616cdfd6b",
+      "archived": false
+    },
+    {
+      "path": "9月20日場地交通通知-150分鐘.md",
+      "bytes": 744,
+      "extension": ".md",
+      "sha256": "1113c925a32d8d46de67345e9e4cfca68b5b784c08e2d733cb6afe6c4b47a98e",
+      "original_path": "docs/self-media/lecture/新手投資講座/9月20日場地交通通知-150分鐘.md",
+      "current_path": "docs/self-media/lecture/新手投資講座/9月20日場地交通通知-150分鐘.md",
+      "coverage": [
+        {
+          "report": "root-coverage.json",
+          "method": "full_text"
+        }
+      ],
+      "current_sha256": "1113c925a32d8d46de67345e9e4cfca68b5b784c08e2d733cb6afe6c4b47a98e",
+      "archived": false
+    },
+    {
+      "path": "9月20日新手投資講座-報名表設計.md",
+      "bytes": 3653,
+      "extension": ".md",
+      "sha256": "f51e2ca93e5a2488d4113f59ce3d75046176fe08fd97961005c426b6d976c391",
+      "original_path": "docs/self-media/lecture/新手投資講座/9月20日新手投資講座-報名表設計.md",
+      "current_path": "docs/self-media/lecture/新手投資講座/9月20日新手投資講座-報名表設計.md",
+      "coverage": [
+        {
+          "report": "root-coverage.json",
+          "method": "full_text"
+        }
+      ],
+      "current_sha256": "f51e2ca93e5a2488d4113f59ce3d75046176fe08fd97961005c426b6d976c391",
+      "archived": false
+    },
+    {
+      "path": "9月20日資料使用索引.md",
+      "bytes": 4558,
+      "extension": ".md",
+      "sha256": "4c7b30e9a66451e33c3590648d4d2b51d4b9f798a261c2fa36388e2481c0c97c",
+      "original_path": "docs/self-media/lecture/新手投資講座/9月20日資料使用索引.md",
+      "current_path": "docs/self-media/lecture/新手投資講座/9月20日資料使用索引.md",
+      "coverage": [
+        {
+          "report": "root-coverage.json",
+          "method": "full_text"
+        }
+      ],
+      "current_sha256": "0ee50a8a6dac1181411c8738e43c6c5e4146efc7282d28b7f813501faa5d8de5",
+      "archived": false
+    },
+    {
+      "path": "9月20日資料同步檢查.md",
+      "bytes": 3330,
+      "extension": ".md",
+      "sha256": "1f004e048b2d88e398fe977d16b3bf9c184cb3422a24ce3bb77ac14e5d359594",
+      "original_path": "docs/self-media/lecture/新手投資講座/9月20日資料同步檢查.md",
+      "current_path": "docs/self-media/lecture/新手投資講座/archive/歷史驗收/9月20日資料同步檢查.md",
+      "coverage": [
+        {
+          "report": "root-coverage.json",
+          "method": "full_text"
+        }
+      ],
+      "current_sha256": "1a7a8e3add7194b757f8afdbc5d3836275713e0ce489b19d4dbcc201161c66c9",
+      "archived": true
+    },
+    {
+      "path": "LINE講座海報-01-主宣傳.png",
+      "bytes": 2975914,
+      "extension": ".png",
+      "sha256": "130bdd60b3e2aff6504864499d3033eb14a83e3240ac8a4385f2045a77ee24ac",
+      "original_path": "docs/self-media/lecture/新手投資講座/LINE講座海報-01-主宣傳.png",
+      "current_path": "docs/self-media/lecture/新手投資講座/LINE講座海報-01-主宣傳.png",
+      "coverage": [
+        {
+          "report": "visual-coverage.json",
+          "method": "full_image_visual"
+        }
+      ],
+      "current_sha256": "f7d7d85d18a63e6fc7d31aeee534a6c3d7a34d596486edb1580f82b17e38da30",
+      "archived": false
+    },
+    {
+      "path": "LINE講座海報-02-課程資訊.png",
+      "bytes": 4418733,
+      "extension": ".png",
+      "sha256": "c172728d44efc90af5666e8f0cbaabea01fbe5dbb25f5863ee89b797bd6a2bea",
+      "original_path": "docs/self-media/lecture/新手投資講座/LINE講座海報-02-課程資訊.png",
+      "current_path": "docs/self-media/lecture/新手投資講座/LINE講座海報-02-課程資訊.png",
+      "coverage": [
+        {
+          "report": "visual-coverage.json",
+          "method": "full_image_visual"
+        }
+      ],
+      "current_sha256": "ddbbd610b095947128e131182cc4f2850157b11198319e43798ce7e55940f3d7",
+      "archived": false
+    },
+    {
+      "path": "LINE講座海報-直式.html",
+      "bytes": 12783,
+      "extension": ".html",
+      "sha256": "18398485c08f2cb4a9dfab2bd565d069ed03ddd3433e826456abdf15f953a4f3",
+      "original_path": "docs/self-media/lecture/新手投資講座/LINE講座海報-直式.html",
+      "current_path": "docs/self-media/lecture/新手投資講座/LINE講座海報-直式.html",
+      "coverage": [
+        {
+          "report": "html-coverage.json",
+          "method": "HTMLParser 全 DOM 文本/屬性與 script 分層；collapsed 內容保留；非瀏覽器 computed visibility"
+        }
+      ],
+      "current_sha256": "87041c1aadbb1b59dc66fa22485e4bf9b8ed94ace98dbd2fcf9416a80f64d5cb",
+      "archived": false
+    },
+    {
+      "path": "Lily轉傳文案.md",
+      "bytes": 2257,
+      "extension": ".md",
+      "sha256": "b70949736858e9a7d80d06644780d22ce91ab08af421cda9406cb659b5f89fef",
+      "original_path": "docs/self-media/lecture/新手投資講座/Lily轉傳文案.md",
+      "current_path": "docs/self-media/lecture/新手投資講座/Lily轉傳文案.md",
+      "coverage": [
+        {
+          "report": "root-coverage.json",
+          "method": "full_text"
+        }
+      ],
+      "current_sha256": "b70949736858e9a7d80d06644780d22ce91ab08af421cda9406cb659b5f89fef",
+      "archived": false
+    },
+    {
+      "path": "assets/course-classroom-four-tables-v1.webp",
+      "bytes": 49446,
+      "extension": ".webp",
+      "sha256": "d52b16639f99f14b03ba20197c424f3f2b27cf5b1d51e258bd9e89697fb31f50",
+      "original_path": "docs/self-media/lecture/新手投資講座/assets/course-classroom-four-tables-v1.webp",
+      "current_path": "docs/self-media/lecture/新手投資講座/assets/course-classroom-four-tables-v1.webp",
+      "coverage": [
+        {
+          "report": "visual-coverage.json",
+          "method": "full_image_visual"
+        }
+      ],
+      "current_sha256": "d52b16639f99f14b03ba20197c424f3f2b27cf5b1d51e258bd9e89697fb31f50",
+      "archived": false
+    },
+    {
+      "path": "assets/course-outcomes-three-funds-v1.webp",
+      "bytes": 102260,
+      "extension": ".webp",
+      "sha256": "ff1dcc6cc7f9d87652a13e97eaea0fb1adc6954240d3e37bf9d30b9f882006ee",
+      "original_path": "docs/self-media/lecture/新手投資講座/assets/course-outcomes-three-funds-v1.webp",
+      "current_path": "docs/self-media/lecture/新手投資講座/assets/course-outcomes-three-funds-v1.webp",
+      "coverage": [
+        {
+          "report": "visual-coverage.json",
+          "method": "full_image_visual"
+        }
+      ],
+      "current_sha256": "ff1dcc6cc7f9d87652a13e97eaea0fb1adc6954240d3e37bf9d30b9f882006ee",
+      "archived": false
+    },
+    {
+      "path": "assets/course-signup-qr.png",
+      "bytes": 834,
+      "extension": ".png",
+      "sha256": "c3226624a1a4a600137a675052a4bc27e8a27ec29552a2166a6f81b1397421c1",
+      "original_path": "docs/self-media/lecture/新手投資講座/assets/course-signup-qr.png",
+      "current_path": "docs/self-media/lecture/新手投資講座/assets/course-signup-qr.png",
+      "coverage": [
+        {
+          "report": "visual-coverage.json",
+          "method": "full_image_visual"
+        }
+      ],
+      "current_sha256": "c3226624a1a4a600137a675052a4bc27e8a27ec29552a2166a6f81b1397421c1",
+      "archived": false
+    },
+    {
+      "path": "assets/editorial-90-day-review-v1.webp",
+      "bytes": 170116,
+      "extension": ".webp",
+      "sha256": "3a1dc816426dab9109fdd2ff114150948762ecb0369506f1c84dbe81706f4a2f",
+      "original_path": "docs/self-media/lecture/新手投資講座/assets/editorial-90-day-review-v1.webp",
+      "current_path": "docs/self-media/lecture/新手投資講座/assets/editorial-90-day-review-v1.webp",
+      "coverage": [
+        {
+          "report": "visual-coverage.json",
+          "method": "full_image_visual"
+        }
+      ],
+      "current_sha256": "3a1dc816426dab9109fdd2ff114150948762ecb0369506f1c84dbe81706f4a2f",
+      "archived": false
+    },
+    {
+      "path": "assets/editorial-evidence-loop-v1.webp",
+      "bytes": 268492,
+      "extension": ".webp",
+      "sha256": "8dd604f0da5d1206bd87af789748fa9297adddfb75c1287d79df3423afa57609",
+      "original_path": "docs/self-media/lecture/新手投資講座/assets/editorial-evidence-loop-v1.webp",
+      "current_path": "docs/self-media/lecture/新手投資講座/assets/editorial-evidence-loop-v1.webp",
+      "coverage": [
+        {
+          "report": "visual-coverage.json",
+          "method": "full_image_visual"
+        }
+      ],
+      "current_sha256": "8dd604f0da5d1206bd87af789748fa9297adddfb75c1287d79df3423afa57609",
+      "archived": false
+    },
+    {
+      "path": "assets/editorial-protect-capital-v1.webp",
+      "bytes": 260124,
+      "extension": ".webp",
+      "sha256": "f83ea928a2ad4d64478906ec8802e01d3f0ff1630df0370400f5a6ae8dedc0e2",
+      "original_path": "docs/self-media/lecture/新手投資講座/assets/editorial-protect-capital-v1.webp",
+      "current_path": "docs/self-media/lecture/新手投資講座/assets/editorial-protect-capital-v1.webp",
+      "coverage": [
+        {
+          "report": "visual-coverage.json",
+          "method": "full_image_visual"
+        }
+      ],
+      "current_sha256": "f83ea928a2ad4d64478906ec8802e01d3f0ff1630df0370400f5a6ae8dedc0e2",
+      "archived": false
+    },
+    {
+      "path": "assets/invest-class-v2.css",
+      "bytes": 84368,
+      "extension": ".css",
+      "sha256": "ba7cc8721e403613be88357724c6486be42c012a655abc87b81e9454ca5faed3",
+      "original_path": "docs/self-media/lecture/新手投資講座/assets/invest-class-v2.css",
+      "current_path": "docs/self-media/lecture/新手投資講座/assets/invest-class-v2.css",
+      "coverage": [
+        {
+          "report": "html-coverage.json",
+          "method": "完整位元讀取，所有982個selector/rule與content/url/@import全文提取檢視"
+        }
+      ],
+      "current_sha256": "ba7cc8721e403613be88357724c6486be42c012a655abc87b81e9454ca5faed3",
+      "archived": false
+    },
+    {
+      "path": "assets/invest-class-v2.mjs",
+      "bytes": 15495,
+      "extension": ".mjs",
+      "sha256": "02204d2f3699b05bc0f8cc386661896254ada9739c5e32d55e1d86211989c1b3",
+      "original_path": "docs/self-media/lecture/新手投資講座/assets/invest-class-v2.mjs",
+      "current_path": "docs/self-media/lecture/新手投資講座/assets/invest-class-v2.mjs",
+      "coverage": [
+        {
+          "report": "html-coverage.json",
+          "method": "完整源码閱讀"
+        }
+      ],
+      "current_sha256": "02204d2f3699b05bc0f8cc386661896254ada9739c5e32d55e1d86211989c1b3",
+      "archived": false
+    },
+    {
+      "path": "assets/legendflow-wordmark-bone.svg",
+      "bytes": 300,
+      "extension": ".svg",
+      "sha256": "03dbbc9ca07b5915469ae70a0c8c881e0cd4812c9c5edf56e433f10ee3433c2d",
+      "original_path": "docs/self-media/lecture/新手投資講座/assets/legendflow-wordmark-bone.svg",
+      "current_path": "docs/self-media/lecture/新手投資講座/assets/legendflow-wordmark-bone.svg",
+      "coverage": [
+        {
+          "report": "html-coverage.json",
+          "method": "完整源码閱讀"
+        }
+      ],
+      "current_sha256": "03dbbc9ca07b5915469ae70a0c8c881e0cd4812c9c5edf56e433f10ee3433c2d",
+      "archived": false
+    },
+    {
+      "path": "assets/legendflow-wordmark-ink.svg",
+      "bytes": 300,
+      "extension": ".svg",
+      "sha256": "6f7b907ce36341b294d22a2a106f81b8fc4b3ecb05eb34267e560b13030cd42f",
+      "original_path": "docs/self-media/lecture/新手投資講座/assets/legendflow-wordmark-ink.svg",
+      "current_path": "docs/self-media/lecture/新手投資講座/assets/legendflow-wordmark-ink.svg",
+      "coverage": [
+        {
+          "report": "html-coverage.json",
+          "method": "完整源码閱讀"
+        }
+      ],
+      "current_sha256": "6f7b907ce36341b294d22a2a106f81b8fc4b3ecb05eb34267e560b13030cd42f",
+      "archived": false
+    },
+    {
+      "path": "assets/pretext-v1.mjs",
+      "bytes": 30602,
+      "extension": ".mjs",
+      "sha256": "c85e755d86d33718e66978d18a2733eb5d11cf44747f58846bd390ed0d6f24e7",
+      "original_path": "docs/self-media/lecture/新手投資講座/assets/pretext-v1.mjs",
+      "current_path": "docs/self-media/lecture/新手投資講座/assets/pretext-v1.mjs",
+      "coverage": [
+        {
+          "report": "html-coverage.json",
+          "method": "完整位元讀取與 export/字串/依赖掃描；minified 第三方排版庫不作逐演算法正確性審計"
+        }
+      ],
+      "current_sha256": "c85e755d86d33718e66978d18a2733eb5d11cf44747f58846bd390ed0d6f24e7",
+      "archived": false
+    },
+    {
+      "path": "assets/speaker-stage-v1.png",
+      "bytes": 1951033,
+      "extension": ".png",
+      "sha256": "20e79861b6c43644874f6398bd729b64d1aa18a024079954717d4725fbadc409",
+      "original_path": "docs/self-media/lecture/新手投資講座/assets/speaker-stage-v1.png",
+      "current_path": "docs/self-media/lecture/新手投資講座/assets/speaker-stage-v1.png",
+      "coverage": [
+        {
+          "report": "visual-coverage.json",
+          "method": "full_image_visual"
+        }
+      ],
+      "current_sha256": "20e79861b6c43644874f6398bd729b64d1aa18a024079954717d4725fbadc409",
+      "archived": false
+    },
+    {
+      "path": "assets/voice-art-bg-v1.png",
+      "bytes": 2380345,
+      "extension": ".png",
+      "sha256": "a141f6d4f52caf7c21e01ec1b55a7ff6bdf1da1358d955c50af01eb35a89468c",
+      "original_path": "docs/self-media/lecture/新手投資講座/assets/voice-art-bg-v1.png",
+      "current_path": "docs/self-media/lecture/新手投資講座/assets/voice-art-bg-v1.png",
+      "coverage": [
+        {
+          "report": "visual-coverage.json",
+          "method": "full_image_visual"
+        }
+      ],
+      "current_sha256": "a141f6d4f52caf7c21e01ec1b55a7ff6bdf1da1358d955c50af01eb35a89468c",
+      "archived": false
+    },
+    {
+      "path": "assets/yenkai-portrait-v1.png",
+      "bytes": 398762,
+      "extension": ".png",
+      "sha256": "3aeb5f9f5846c90a04a354b5a202ce0de9777df6628342a652d59a3841e98815",
+      "original_path": "docs/self-media/lecture/新手投資講座/assets/yenkai-portrait-v1.png",
+      "current_path": "docs/self-media/lecture/新手投資講座/assets/yenkai-portrait-v1.png",
+      "coverage": [
+        {
+          "report": "visual-coverage.json",
+          "method": "full_image_visual"
+        }
+      ],
+      "current_sha256": "3aeb5f9f5846c90a04a354b5a202ce0de9777df6628342a652d59a3841e98815",
+      "archived": false
+    },
+    {
+      "path": "assets/台股季節性-2001-2025.png",
+      "bytes": 154336,
+      "extension": ".png",
+      "sha256": "0c82886e2f109194ad79c2bfae557d04bc1ec6f0a854433960c69b586f4d3f15",
+      "original_path": "docs/self-media/lecture/新手投資講座/assets/台股季節性-2001-2025.png",
+      "current_path": "docs/self-media/lecture/新手投資講座/assets/台股季節性-2001-2025.png",
+      "coverage": [
+        {
+          "report": "visual-coverage.json",
+          "method": "full_image_visual"
+        }
+      ],
+      "current_sha256": "0c82886e2f109194ad79c2bfae557d04bc1ec6f0a854433960c69b586f4d3f15",
+      "archived": false
+    },
+    {
+      "path": "check-pen-market-game.mjs",
+      "bytes": 4907,
+      "extension": ".mjs",
+      "sha256": "61fc2ac98cf8fff8461829e82bcf66a78379c18ce19258bec9c3ee6048a7eb00",
+      "original_path": "docs/self-media/lecture/新手投資講座/check-pen-market-game.mjs",
+      "current_path": "docs/self-media/lecture/新手投資講座/check-pen-market-game.mjs",
+      "coverage": [
+        {
+          "report": "html-coverage.json",
+          "method": "完整源码閱讀"
+        }
+      ],
+      "current_sha256": "61fc2ac98cf8fff8461829e82bcf66a78379c18ce19258bec9c3ee6048a7eb00",
+      "archived": false
+    },
+    {
+      "path": "check-prep-sync.mjs",
+      "bytes": 3268,
+      "extension": ".mjs",
+      "sha256": "07d83289ad6e6d6aa5baa5d63801c6f33f84744c699e1ca7c2f7bb6f06aa2625",
+      "original_path": "docs/self-media/lecture/新手投資講座/check-prep-sync.mjs",
+      "current_path": "docs/self-media/lecture/新手投資講座/check-prep-sync.mjs",
+      "coverage": [
+        {
+          "report": "html-coverage.json",
+          "method": "完整源码閱讀"
+        }
+      ],
+      "current_sha256": "1b5b86c907cadfbc0f02376b84b00b56ca9e29b8e2b430895566db91066de010",
+      "archived": false
+    },
+    {
+      "path": "edm/台股下半年波段實戰分享會-EDM-1080x1920.html",
+      "bytes": 11859,
+      "extension": ".html",
+      "sha256": "3848d60a00e4782a8c3701568b360483d22d201c968056f0ffeaa79b5be1397d",
+      "original_path": "docs/self-media/lecture/新手投資講座/edm/台股下半年波段實戰分享會-EDM-1080x1920.html",
+      "current_path": "docs/self-media/lecture/新手投資講座/edm/台股下半年波段實戰分享會-EDM-1080x1920.html",
+      "coverage": [
+        {
+          "report": "html-coverage.json",
+          "method": "HTMLParser 全 DOM 文本/屬性與 script 分層；collapsed 內容保留；非瀏覽器 computed visibility"
+        }
+      ],
+      "current_sha256": "a6a947fd4f66467f88c3e43939c0da4bd2bc19328f7c8237a1092f97a1e5c32b",
+      "archived": false
+    },
+    {
+      "path": "edm/台股下半年波段實戰分享會-EDM-1080x1920.png",
+      "bytes": 372383,
+      "extension": ".png",
+      "sha256": "df44d83d09bb74b46229ed2795fa010f6b0d77195f22fbb56537118c6017a887",
+      "original_path": "docs/self-media/lecture/新手投資講座/edm/台股下半年波段實戰分享會-EDM-1080x1920.png",
+      "current_path": "docs/self-media/lecture/新手投資講座/edm/台股下半年波段實戰分享會-EDM-1080x1920.png",
+      "coverage": [
+        {
+          "report": "visual-coverage.json",
+          "method": "full_image_visual"
+        }
+      ],
+      "current_sha256": "9b824aeee45ea50603f004bcfe1f3783c0fb64da4bd9048ef9b714d47cc5943e",
+      "archived": false
+    },
+    {
+      "path": "edm/台股下半年波段實戰分享會-EDM-2026-09-14.pdf",
+      "bytes": 1432895,
+      "extension": ".pdf",
+      "sha256": "cc4e05375fea618edd05ff48e509f084a82752a367417ff2de8c1b0e41aa8ede",
+      "original_path": "docs/self-media/lecture/新手投資講座/edm/台股下半年波段實戰分享會-EDM-2026-09-14.pdf",
+      "current_path": "docs/self-media/lecture/新手投資講座/edm/台股下半年波段實戰分享會-EDM-2026-09-14.pdf",
+      "coverage": [
+        {
+          "report": "visual-coverage.json",
+          "method": "full_pdf_text+visual"
+        }
+      ],
+      "current_sha256": "891601443409d26cd097feed07da101614dc7d6f0a9eb7673a173f8203452d25",
+      "archived": false
+    },
+    {
+      "path": "glm-copy-review-2026-07-18.md",
+      "bytes": 1637,
+      "extension": ".md",
+      "sha256": "5dad1f3ddf5ad4de7c0f319e6224cdfd91d23e817b6cbb0ade9908123f8bf8bc",
+      "original_path": "docs/self-media/lecture/新手投資講座/glm-copy-review-2026-07-18.md",
+      "current_path": "docs/self-media/lecture/新手投資講座/archive/歷史驗收/glm-copy-review-2026-07-18.md",
+      "coverage": [
+        {
+          "report": "root-coverage.json",
+          "method": "full_text"
+        }
+      ],
+      "current_sha256": "d7274e8bf06b5e8ce27c38496675f55c07ace37526c994b97f766a3821ac24cc",
+      "archived": true
+    },
+    {
+      "path": "render-materials.mjs",
+      "bytes": 4914,
+      "extension": ".mjs",
+      "sha256": "c0514c28864191a72540eaf403fd8a641206a460056de37c58a7de15af809293",
+      "original_path": "docs/self-media/lecture/新手投資講座/render-materials.mjs",
+      "current_path": "docs/self-media/lecture/新手投資講座/render-materials.mjs",
+      "coverage": [
+        {
+          "report": "html-coverage.json",
+          "method": "完整源码閱讀"
+        }
+      ],
+      "current_sha256": "21559c816d5d740f1e702a244804289451d3b438be47252ace102936323ba9d5",
+      "archived": false
+    },
+    {
+      "path": "research/2026-08-31-2026-H1-H2TD-資料收據.md",
+      "bytes": 14837,
+      "extension": ".md",
+      "sha256": "e32ca3eb98f5424253497854ce3b9eaf56bca86ed7cd122ccc0235246ad00404",
+      "original_path": "docs/self-media/lecture/新手投資講座/research/2026-08-31-2026-H1-H2TD-資料收據.md",
+      "current_path": "docs/self-media/lecture/新手投資講座/research/2026-08-31-2026-H1-H2TD-資料收據.md",
+      "coverage": [
+        {
+          "report": "root-coverage.json",
+          "method": "full_text"
+        }
+      ],
+      "current_sha256": "e32ca3eb98f5424253497854ce3b9eaf56bca86ed7cd122ccc0235246ad00404",
+      "archived": false
+    },
+    {
+      "path": "research/2026-08-31-H1-H2-回檔資料收據.md",
+      "bytes": 6717,
+      "extension": ".md",
+      "sha256": "eb005af6ed8445094bf70c041ca900e7bc204106eb5f943d6fbcbb9035d55e58",
+      "original_path": "docs/self-media/lecture/新手投資講座/research/2026-08-31-H1-H2-回檔資料收據.md",
+      "current_path": "docs/self-media/lecture/新手投資講座/research/2026-08-31-H1-H2-回檔資料收據.md",
+      "coverage": [
+        {
+          "report": "root-coverage.json",
+          "method": "full_text"
+        }
+      ],
+      "current_sha256": "eb005af6ed8445094bf70c041ca900e7bc204106eb5f943d6fbcbb9035d55e58",
+      "archived": false
+    },
+    {
+      "path": "shot-line.mjs",
+      "bytes": 138,
+      "extension": ".mjs",
+      "sha256": "269152c91358d0d903a1a726fe0e6de2b966107052684c25912cb05f2e2229ac",
+      "original_path": "docs/self-media/lecture/新手投資講座/shot-line.mjs",
+      "current_path": "docs/self-media/lecture/新手投資講座/shot-line.mjs",
+      "coverage": [
+        {
+          "report": "html-coverage.json",
+          "method": "完整源码閱讀"
+        }
+      ],
+      "current_sha256": "269152c91358d0d903a1a726fe0e6de2b966107052684c25912cb05f2e2229ac",
+      "archived": false
+    },
+    {
+      "path": "shot.mjs",
+      "bytes": 140,
+      "extension": ".mjs",
+      "sha256": "ca932d7b3163f6b170d4b4fb260f49db93f9097c5825dee0015d8659312c2988",
+      "original_path": "docs/self-media/lecture/新手投資講座/shot.mjs",
+      "current_path": "docs/self-media/lecture/新手投資講座/shot.mjs",
+      "coverage": [
+        {
+          "report": "html-coverage.json",
+          "method": "完整源码閱讀"
+        }
+      ],
+      "current_sha256": "ca932d7b3163f6b170d4b4fb260f49db93f9097c5825dee0015d8659312c2988",
+      "archived": false
+    },
+    {
+      "path": "sync-pen-coach-appendix.mjs",
+      "bytes": 3210,
+      "extension": ".mjs",
+      "sha256": "5531009e218db31cf8f66fbe35e4dd9a86a9d28370d28322e7f226d748098adb",
+      "original_path": "docs/self-media/lecture/新手投資講座/sync-pen-coach-appendix.mjs",
+      "current_path": "docs/self-media/lecture/新手投資講座/sync-pen-coach-appendix.mjs",
+      "coverage": [
+        {
+          "report": "html-coverage.json",
+          "method": "完整源码閱讀"
+        }
+      ],
+      "current_sha256": "3fdda81cfd4aa0ab73b9f51ee917cbaf01b3768f1c90b66e480f90a8db8ef49c",
+      "archived": false
+    },
+    {
+      "path": "sync-pen-projection.mjs",
+      "bytes": 1035,
+      "extension": ".mjs",
+      "sha256": "f2f24510c86dd7c5a3296076611b05aefc322c4ef0014043d567a9b7a038e1fd",
+      "original_path": "docs/self-media/lecture/新手投資講座/sync-pen-projection.mjs",
+      "current_path": "docs/self-media/lecture/新手投資講座/sync-pen-projection.mjs",
+      "coverage": [
+        {
+          "report": "html-coverage.json",
+          "method": "完整源码閱讀"
+        }
+      ],
+      "current_sha256": "f2f24510c86dd7c5a3296076611b05aefc322c4ef0014043d567a9b7a038e1fd",
+      "archived": false
+    },
+    {
+      "path": "verify-pen-market-projection.cjs",
+      "bytes": 6077,
+      "extension": ".cjs",
+      "sha256": "443e7ab9e62a50265163fa852eb922e2c27809809e1c6fd48ff2f17268628841",
+      "original_path": "docs/self-media/lecture/新手投資講座/verify-pen-market-projection.cjs",
+      "current_path": "docs/self-media/lecture/新手投資講座/verify-pen-market-projection.cjs",
+      "coverage": [
+        {
+          "report": "html-coverage.json",
+          "method": "完整源码閱讀"
+        }
+      ],
+      "current_sha256": "443e7ab9e62a50265163fa852eb922e2c27809809e1c6fd48ff2f17268628841",
+      "archived": false
+    },
+    {
+      "path": "verify-private-coach.mjs",
+      "bytes": 8343,
+      "extension": ".mjs",
+      "sha256": "95f6786e7605baf9898c1c473e65b86fa1e7298a246d747972e1ef312eeb36a5",
+      "original_path": "docs/self-media/lecture/新手投資講座/verify-private-coach.mjs",
+      "current_path": "docs/self-media/lecture/新手投資講座/verify-private-coach.mjs",
+      "coverage": [
+        {
+          "report": "html-coverage.json",
+          "method": "完整源码閱讀"
+        }
+      ],
+      "current_sha256": "4a6802c76263b6a480a5a3bd866284215d7c69f6a1dfc313087a0eb6b579dcc2",
+      "archived": false
+    },
+    {
+      "path": "一支筆市場遊戲-15分鐘教案.md",
+      "bytes": 32927,
+      "extension": ".md",
+      "sha256": "0f8105270931d82d8eeca81c68c22b5bc1593c4d2f24496ab6746c8c374d1b80",
+      "original_path": "docs/self-media/lecture/新手投資講座/一支筆市場遊戲-15分鐘教案.md",
+      "current_path": "docs/self-media/lecture/新手投資講座/一支筆市場遊戲-15分鐘教案.md",
+      "coverage": [
+        {
+          "report": "root-coverage.json",
+          "method": "full_text"
+        }
+      ],
+      "current_sha256": "46529623218d3273af217290ad2d7285782db3a85c29668c3c02ca7f84aead69",
+      "archived": false
+    },
+    {
+      "path": "一支筆市場遊戲-互審紀錄-20260913.md",
+      "bytes": 46077,
+      "extension": ".md",
+      "sha256": "b19a2d0b470dfd2cb1b1e5b3403ce53a60dcf09764b22e7f695d5d30d9692825",
+      "original_path": "docs/self-media/lecture/新手投資講座/一支筆市場遊戲-互審紀錄-20260913.md",
+      "current_path": "docs/self-media/lecture/新手投資講座/archive/歷史驗收/一支筆市場遊戲-互審紀錄-20260913.md",
+      "coverage": [
+        {
+          "report": "history-coverage.json",
+          "method": "full_text"
+        }
+      ],
+      "current_sha256": "52257671f2e27d75d65245e825a3d531feb614770f7277e1171b4a478926656b",
+      "archived": true
+    },
+    {
+      "path": "一支筆市場遊戲-投影版.html",
+      "bytes": 29044,
+      "extension": ".html",
+      "sha256": "0cd80332f68be9053c9634ea77f18b6e72ea39b3d34d40a8e3c127a05ee202a5",
+      "original_path": "docs/self-media/lecture/新手投資講座/一支筆市場遊戲-投影版.html",
+      "current_path": "docs/self-media/lecture/新手投資講座/一支筆市場遊戲-投影版.html",
+      "coverage": [
+        {
+          "report": "html-coverage.json",
+          "method": "HTMLParser 全 DOM 文本/屬性與 script 分層；collapsed 內容保留；非瀏覽器 computed visibility"
+        }
+      ],
+      "current_sha256": "78e9278578e7bd1da365793b65673f583f3b8783ebb51f2f5d8575f03277d1c0",
+      "archived": false
+    },
+    {
+      "path": "備課同步-公開課程回執-20260913.md",
+      "bytes": 5954,
+      "extension": ".md",
+      "sha256": "73375e571ecab5de27e5e5b26bbab588dfc41e4c5fb3e9b720352d04d2761b95",
+      "original_path": "docs/self-media/lecture/新手投資講座/備課同步-公開課程回執-20260913.md",
+      "current_path": "docs/self-media/lecture/新手投資講座/archive/歷史驗收/備課同步-公開課程回執-20260913.md",
+      "coverage": [
+        {
+          "report": "history-coverage.json",
+          "method": "full_text"
+        }
+      ],
+      "current_sha256": "73375e571ecab5de27e5e5b26bbab588dfc41e4c5fb3e9b720352d04d2761b95",
+      "archived": true
+    },
+    {
+      "path": "備課同步-私人Artifact回執-20260913.md",
+      "bytes": 5222,
+      "extension": ".md",
+      "sha256": "775510aa38bb58546b5a00e6ab0a7d97abe7a64a714d419a03c8830e831b785e",
+      "original_path": "docs/self-media/lecture/新手投資講座/備課同步-私人Artifact回執-20260913.md",
+      "current_path": "docs/self-media/lecture/新手投資講座/archive/歷史驗收/備課同步-私人Artifact回執-20260913.md",
+      "coverage": [
+        {
+          "report": "history-coverage.json",
+          "method": "full_text"
+        }
+      ],
+      "current_sha256": "775510aa38bb58546b5a00e6ab0a7d97abe7a64a714d419a03c8830e831b785e",
+      "archived": true
+    },
+    {
+      "path": "備課同步互審-20260913.md",
+      "bytes": 35324,
+      "extension": ".md",
+      "sha256": "10ee6d230f95091d3c0791b81cd4517614ac13508eccb5474e4fc2b02133ed9c",
+      "original_path": "docs/self-media/lecture/新手投資講座/備課同步互審-20260913.md",
+      "current_path": "docs/self-media/lecture/新手投資講座/archive/歷史驗收/備課同步互審-20260913.md",
+      "coverage": [
+        {
+          "report": "history-coverage.json",
+          "method": "full_text"
+        }
+      ],
+      "current_sha256": "10ee6d230f95091d3c0791b81cd4517614ac13508eccb5474e4fc2b02133ed9c",
+      "archived": true
+    },
+    {
+      "path": "備課同步檔案證據-20260913.json",
+      "bytes": 3338,
+      "extension": ".json",
+      "sha256": "733684c360613c3b9b23a9b1ef07d9bbdda6f27faa75f3d33017d936761fec3e",
+      "original_path": "docs/self-media/lecture/新手投資講座/備課同步檔案證據-20260913.json",
+      "current_path": "docs/self-media/lecture/新手投資講座/archive/歷史驗收/備課同步檔案證據-20260913.json",
+      "coverage": [
+        {
+          "report": "history-coverage.json",
+          "method": "full_text"
+        }
+      ],
+      "current_sha256": "733684c360613c3b9b23a9b1ef07d9bbdda6f27faa75f3d33017d936761fec3e",
+      "archived": true
+    },
+    {
+      "path": "備課同步驗收-20260913.md",
+      "bytes": 7106,
+      "extension": ".md",
+      "sha256": "dd70fa21941ef745287584529b2b8adcb765312db40f67d8446ff271f5713b3c",
+      "original_path": "docs/self-media/lecture/新手投資講座/備課同步驗收-20260913.md",
+      "current_path": "docs/self-media/lecture/新手投資講座/archive/歷史驗收/備課同步驗收-20260913.md",
+      "coverage": [
+        {
+          "report": "history-coverage.json",
+          "method": "full_text"
+        }
+      ],
+      "current_sha256": "dd70fa21941ef745287584529b2b8adcb765312db40f67d8446ff271f5713b3c",
+      "archived": true
+    },
+    {
+      "path": "台股下半年實戰-奎叔私人備課教練.html",
+      "bytes": 362156,
+      "extension": ".html",
+      "sha256": "f17c1916e85d545171b52f2cc548c600ed0363fc33edb4011fbc6aa7a8bb719a",
+      "original_path": "docs/self-media/lecture/新手投資講座/台股下半年實戰-奎叔私人備課教練.html",
+      "current_path": "docs/self-media/lecture/新手投資講座/archive/舊教案/台股下半年實戰-奎叔私人備課教練.html",
+      "coverage": [
+        {
+          "report": "html-coverage.json",
+          "method": "HTMLParser 全 DOM 文本/屬性與 script 分層；collapsed 內容保留；非瀏覽器 computed visibility"
+        }
+      ],
+      "current_sha256": "b90e8061d58833de99028601f5908dcc4e2057588e50f57d1e68a151bad286ba",
+      "archived": true
+    },
+    {
+      "path": "台股波段實戰課-官網招生頁-2026-09-09.pdf",
+      "bytes": 2820384,
+      "extension": ".pdf",
+      "sha256": "69825fe759d630f001d4fc6c15c2f44134de14bcc9c178bcf88624421ec7747d",
+      "original_path": "docs/self-media/lecture/新手投資講座/台股波段實戰課-官網招生頁-2026-09-09.pdf",
+      "current_path": "docs/self-media/lecture/新手投資講座/archive/舊提案/台股波段實戰課-官網招生頁-2026-09-09.pdf",
+      "coverage": [
+        {
+          "report": "visual-coverage.json",
+          "method": "full_pdf_text+visual"
+        }
+      ],
+      "current_sha256": "69825fe759d630f001d4fc6c15c2f44134de14bcc9c178bcf88624421ec7747d",
+      "archived": true
+    },
+    {
+      "path": "奎叔完整備課-2026-09-15.html",
+      "bytes": 731440,
+      "extension": ".html",
+      "sha256": "510879463221213e4f65e8c14b11886261f90519c74b0948d667235b2d9ff62e",
+      "original_path": "docs/self-media/lecture/新手投資講座/奎叔完整備課-2026-09-15.html",
+      "current_path": "docs/self-media/lecture/新手投資講座/奎叔完整備課-2026-09-15.html",
+      "coverage": [
+        {
+          "report": "html-coverage.json",
+          "method": "HTMLParser 全 DOM 文本/屬性與 script 分層；collapsed 內容保留；非瀏覽器 computed visibility"
+        }
+      ],
+      "current_sha256": "9309c22e5a5685afb6b0980dd3d570bfec4201213040b0c1696f6b3fdd99921e",
+      "archived": false
+    },
+    {
+      "path": "完整備課原生網站-驗收紀錄.md",
+      "bytes": 5416,
+      "extension": ".md",
+      "sha256": "162ada9118cd4de4dcaa49bf75fea49e4bba32c423a5a0e26b7344785c1b49b5",
+      "original_path": "docs/self-media/lecture/新手投資講座/完整備課原生網站-驗收紀錄.md",
+      "current_path": "docs/self-media/lecture/新手投資講座/完整備課原生網站-驗收紀錄.md",
+      "coverage": [
+        {
+          "report": "root-coverage.json",
+          "method": "full_text"
+        }
+      ],
+      "current_sha256": "ed11b5251dbe540e1be35bfa0598c505e121a035ee38af09162249dc4a5ec251",
+      "archived": false
+    },
+    {
+      "path": "完整備課網站驗收/2026-09-15-產業脈絡/archive-verification.json",
+      "bytes": 442,
+      "extension": ".json",
+      "sha256": "2c8bb1d47aa0e7a403305ff354079ee15f58954dcb18db3f01a7cb8c9a19215c",
+      "original_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-15-產業脈絡/archive-verification.json",
+      "current_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-15-產業脈絡/archive-verification.json",
+      "coverage": [
+        {
+          "report": "history-coverage.json",
+          "method": "full_text"
+        }
+      ],
+      "current_sha256": "2c8bb1d47aa0e7a403305ff354079ee15f58954dcb18db3f01a7cb8c9a19215c",
+      "archived": false
+    },
+    {
+      "path": "完整備課網站驗收/2026-09-15-產業脈絡/artifact-receipt.md",
+      "bytes": 3576,
+      "extension": ".md",
+      "sha256": "ea6cee49bbd998e890e349ecd5c692eaf0793ebabeb6dd6b8d86fc1af07249bb",
+      "original_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-15-產業脈絡/artifact-receipt.md",
+      "current_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-15-產業脈絡/artifact-receipt.md",
+      "coverage": [
+        {
+          "report": "history-coverage.json",
+          "method": "full_text"
+        }
+      ],
+      "current_sha256": "ea6cee49bbd998e890e349ecd5c692eaf0793ebabeb6dd6b8d86fc1af07249bb",
+      "archived": false
+    },
+    {
+      "path": "完整備課網站驗收/2026-09-15-產業脈絡/claude-handoff.md",
+      "bytes": 5062,
+      "extension": ".md",
+      "sha256": "c08ed501e6018b67228706c643efb1ea4c3217e02ada726c533439569dab5f13",
+      "original_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-15-產業脈絡/claude-handoff.md",
+      "current_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-15-產業脈絡/claude-handoff.md",
+      "coverage": [
+        {
+          "report": "history-coverage.json",
+          "method": "full_text"
+        }
+      ],
+      "current_sha256": "c08ed501e6018b67228706c643efb1ea4c3217e02ada726c533439569dab5f13",
+      "archived": false
+    },
+    {
+      "path": "完整備課網站驗收/2026-09-15-產業脈絡/cli-session-exit.json",
+      "bytes": 153,
+      "extension": ".json",
+      "sha256": "112f6a8b3cef3499edd493fbc50c2099f04558c29eeb7cca1f9d04db9d060c18",
+      "original_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-15-產業脈絡/cli-session-exit.json",
+      "current_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-15-產業脈絡/cli-session-exit.json",
+      "coverage": [
+        {
+          "report": "history-coverage.json",
+          "method": "full_text"
+        }
+      ],
+      "current_sha256": "112f6a8b3cef3499edd493fbc50c2099f04558c29eeb7cca1f9d04db9d060c18",
+      "archived": false
+    },
+    {
+      "path": "完整備課網站驗收/2026-09-15-產業脈絡/cli-update.json",
+      "bytes": 565,
+      "extension": ".json",
+      "sha256": "cf1f9f0aae222a20c5eddc39d6c6f542061e41f70c96b905b1aa4aff0e39dc45",
+      "original_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-15-產業脈絡/cli-update.json",
+      "current_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-15-產業脈絡/cli-update.json",
+      "coverage": [
+        {
+          "report": "history-coverage.json",
+          "method": "full_text"
+        }
+      ],
+      "current_sha256": "cf1f9f0aae222a20c5eddc39d6c6f542061e41f70c96b905b1aa4aff0e39dc45",
+      "archived": false
+    },
+    {
+      "path": "完整備課網站驗收/2026-09-15-產業脈絡/codex-content-review.md",
+      "bytes": 1891,
+      "extension": ".md",
+      "sha256": "1fe353c27cc2de2f406df90340d97f1e83406829da3236e4284a7d169c16cbe1",
+      "original_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-15-產業脈絡/codex-content-review.md",
+      "current_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-15-產業脈絡/codex-content-review.md",
+      "coverage": [
+        {
+          "report": "history-coverage.json",
+          "method": "full_text"
+        }
+      ],
+      "current_sha256": "1fe353c27cc2de2f406df90340d97f1e83406829da3236e4284a7d169c16cbe1",
+      "archived": false
+    },
+    {
+      "path": "完整備課網站驗收/2026-09-15-產業脈絡/codex-final-review.md",
+      "bytes": 1331,
+      "extension": ".md",
+      "sha256": "a988491c77dd20cba88fd520a41768c2e7dec90262c37d7363de0961235f1377",
+      "original_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-15-產業脈絡/codex-final-review.md",
+      "current_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-15-產業脈絡/codex-final-review.md",
+      "coverage": [
+        {
+          "report": "history-coverage.json",
+          "method": "full_text"
+        }
+      ],
+      "current_sha256": "a988491c77dd20cba88fd520a41768c2e7dec90262c37d7363de0961235f1377",
+      "archived": false
+    },
+    {
+      "path": "完整備課網站驗收/2026-09-15-產業脈絡/desktop-final.png",
+      "bytes": 308571,
+      "extension": ".png",
+      "sha256": "9c3dae36f102e69960589f3a7d419676cdc9abd1bede327df19c61a3187b537e",
+      "original_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-15-產業脈絡/desktop-final.png",
+      "current_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-15-產業脈絡/desktop-final.png",
+      "coverage": [
+        {
+          "report": "visual-coverage.json",
+          "method": "historical_screenshot_visual"
+        }
+      ],
+      "current_sha256": "9c3dae36f102e69960589f3a7d419676cdc9abd1bede327df19c61a3187b537e",
+      "archived": false
+    },
+    {
+      "path": "完整備課網站驗收/2026-09-15-產業脈絡/desktop-map.png",
+      "bytes": 377087,
+      "extension": ".png",
+      "sha256": "e6a73f3fd1a612001726a02229d7f10e3af75d540bf1543c51141e423b654941",
+      "original_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-15-產業脈絡/desktop-map.png",
+      "current_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-15-產業脈絡/desktop-map.png",
+      "coverage": [
+        {
+          "report": "visual-coverage.json",
+          "method": "historical_screenshot_visual"
+        }
+      ],
+      "current_sha256": "e6a73f3fd1a612001726a02229d7f10e3af75d540bf1543c51141e423b654941",
+      "archived": false
+    },
+    {
+      "path": "完整備課網站驗收/2026-09-15-產業脈絡/map-final-review.md",
+      "bytes": 5099,
+      "extension": ".md",
+      "sha256": "1b090920d4b79616fabdac07911f5d4e3d1d778d413ab8cdf92b00e0008da6c4",
+      "original_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-15-產業脈絡/map-final-review.md",
+      "current_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-15-產業脈絡/map-final-review.md",
+      "coverage": [
+        {
+          "report": "history-coverage.json",
+          "method": "full_text"
+        }
+      ],
+      "current_sha256": "1b090920d4b79616fabdac07911f5d4e3d1d778d413ab8cdf92b00e0008da6c4",
+      "archived": false
+    },
+    {
+      "path": "完整備課網站驗收/2026-09-15-產業脈絡/map-independent-review.md",
+      "bytes": 7045,
+      "extension": ".md",
+      "sha256": "996e164199104b444d22c719b5e67c9290c2e60ce28ac61fee073457dbbc9f27",
+      "original_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-15-產業脈絡/map-independent-review.md",
+      "current_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-15-產業脈絡/map-independent-review.md",
+      "coverage": [
+        {
+          "report": "history-coverage.json",
+          "method": "full_text"
+        }
+      ],
+      "current_sha256": "996e164199104b444d22c719b5e67c9290c2e60ce28ac61fee073457dbbc9f27",
+      "archived": false
+    },
+    {
+      "path": "完整備課網站驗收/2026-09-15-產業脈絡/map-verification.json",
+      "bytes": 676,
+      "extension": ".json",
+      "sha256": "5f85c4c8945308ea2e2fe5b489344283a43a677016dbff203e4ffa36fb4c1da5",
+      "original_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-15-產業脈絡/map-verification.json",
+      "current_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-15-產業脈絡/map-verification.json",
+      "coverage": [
+        {
+          "report": "history-coverage.json",
+          "method": "full_text"
+        }
+      ],
+      "current_sha256": "5f85c4c8945308ea2e2fe5b489344283a43a677016dbff203e4ffa36fb4c1da5",
+      "archived": false
+    },
+    {
+      "path": "完整備課網站驗收/2026-09-15-產業脈絡/mobile-map.png",
+      "bytes": 136765,
+      "extension": ".png",
+      "sha256": "451bf129d9c186dbfbc2f7c024c53af3ea3c2eb998f9e7c367cf1b070ed8cd72",
+      "original_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-15-產業脈絡/mobile-map.png",
+      "current_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-15-產業脈絡/mobile-map.png",
+      "coverage": [
+        {
+          "report": "visual-coverage.json",
+          "method": "historical_screenshot_visual"
+        }
+      ],
+      "current_sha256": "451bf129d9c186dbfbc2f7c024c53af3ea3c2eb998f9e7c367cf1b070ed8cd72",
+      "archived": false
+    },
+    {
+      "path": "完整備課網站驗收/2026-09-15-產業脈絡/native-map-verification.json",
+      "bytes": 676,
+      "extension": ".json",
+      "sha256": "5f85c4c8945308ea2e2fe5b489344283a43a677016dbff203e4ffa36fb4c1da5",
+      "original_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-15-產業脈絡/native-map-verification.json",
+      "current_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-15-產業脈絡/native-map-verification.json",
+      "coverage": [
+        {
+          "report": "history-coverage.json",
+          "method": "duplicate_of"
+        }
+      ],
+      "current_sha256": "5f85c4c8945308ea2e2fe5b489344283a43a677016dbff203e4ffa36fb4c1da5",
+      "archived": false
+    },
+    {
+      "path": "完整備課網站驗收/2026-09-15-產業脈絡/native-readback.html",
+      "bytes": 526376,
+      "extension": ".html",
+      "sha256": "cbfa48165d5c4757764cbfb2abc0ae9f31c2cb9c311a5e4f7f045217a8abeddb",
+      "original_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-15-產業脈絡/native-readback.html",
+      "current_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-15-產業脈絡/native-readback.html",
+      "coverage": [
+        {
+          "report": "history-html-coverage.json",
+          "method": "full_dom_script_layered_comparison"
+        }
+      ],
+      "current_sha256": "cbfa48165d5c4757764cbfb2abc0ae9f31c2cb9c311a5e4f7f045217a8abeddb",
+      "archived": false
+    },
+    {
+      "path": "完整備課網站驗收/2026-09-15-產業脈絡/native-tool-evidence.json",
+      "bytes": 3477,
+      "extension": ".json",
+      "sha256": "77dd14f9506b190447da85900f1a0b3e88c91039616c06feda990a4784cbf748",
+      "original_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-15-產業脈絡/native-tool-evidence.json",
+      "current_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-15-產業脈絡/native-tool-evidence.json",
+      "coverage": [
+        {
+          "report": "history-coverage.json",
+          "method": "full_text"
+        }
+      ],
+      "current_sha256": "77dd14f9506b190447da85900f1a0b3e88c91039616c06feda990a4784cbf748",
+      "archived": false
+    },
+    {
+      "path": "完整備課網站驗收/2026-09-15-產業脈絡/native-ui-verification.json",
+      "bytes": 946,
+      "extension": ".json",
+      "sha256": "bcb073f5883512a7df9320b4e3d59822e0fe5037e62391588fcb59edbc192f2a",
+      "original_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-15-產業脈絡/native-ui-verification.json",
+      "current_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-15-產業脈絡/native-ui-verification.json",
+      "coverage": [
+        {
+          "report": "history-coverage.json",
+          "method": "full_text"
+        }
+      ],
+      "current_sha256": "bcb073f5883512a7df9320b4e3d59822e0fe5037e62391588fcb59edbc192f2a",
+      "archived": false
+    },
+    {
+      "path": "完整備課網站驗收/2026-09-15-產業脈絡/shared-review.md",
+      "bytes": 9926,
+      "extension": ".md",
+      "sha256": "65564f88066555da1812f6d05e70814633be8f655c12ca411f54fe8becfa2d9a",
+      "original_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-15-產業脈絡/shared-review.md",
+      "current_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-15-產業脈絡/shared-review.md",
+      "coverage": [
+        {
+          "report": "history-coverage.json",
+          "method": "full_text"
+        }
+      ],
+      "current_sha256": "65564f88066555da1812f6d05e70814633be8f655c12ca411f54fe8becfa2d9a",
+      "archived": false
+    },
+    {
+      "path": "完整備課網站驗收/2026-09-15-產業脈絡/source-preservation.json",
+      "bytes": 567,
+      "extension": ".json",
+      "sha256": "24e682a46da741aa44e941207b7ce9375c64707f25cfbde4881c517c34702993",
+      "original_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-15-產業脈絡/source-preservation.json",
+      "current_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-15-產業脈絡/source-preservation.json",
+      "coverage": [
+        {
+          "report": "history-coverage.json",
+          "method": "full_text"
+        }
+      ],
+      "current_sha256": "24e682a46da741aa44e941207b7ce9375c64707f25cfbde4881c517c34702993",
+      "archived": false
+    },
+    {
+      "path": "完整備課網站驗收/2026-09-15-產業脈絡/structure-verification.json",
+      "bytes": 2066,
+      "extension": ".json",
+      "sha256": "0b6392e3566e760f8182337ef4ab18223ea0a1c6fc3668ac74f04270e283b801",
+      "original_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-15-產業脈絡/structure-verification.json",
+      "current_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-15-產業脈絡/structure-verification.json",
+      "coverage": [
+        {
+          "report": "history-coverage.json",
+          "method": "full_text"
+        }
+      ],
+      "current_sha256": "0b6392e3566e760f8182337ef4ab18223ea0a1c6fc3668ac74f04270e283b801",
+      "archived": false
+    },
+    {
+      "path": "完整備課網站驗收/2026-09-15-產業脈絡/ui-verification.json",
+      "bytes": 946,
+      "extension": ".json",
+      "sha256": "bcb073f5883512a7df9320b4e3d59822e0fe5037e62391588fcb59edbc192f2a",
+      "original_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-15-產業脈絡/ui-verification.json",
+      "current_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-15-產業脈絡/ui-verification.json",
+      "coverage": [
+        {
+          "report": "history-coverage.json",
+          "method": "duplicate_of"
+        }
+      ],
+      "current_sha256": "bcb073f5883512a7df9320b4e3d59822e0fe5037e62391588fcb59edbc192f2a",
+      "archived": false
+    },
+    {
+      "path": "完整備課網站驗收/2026-09-15-產業脈絡/user-positioning-update.md",
+      "bytes": 2511,
+      "extension": ".md",
+      "sha256": "d9e971f8e82962cb8a078ccc4359f53c8ddc85a73f3fbbafae9bc2b9a2777181",
+      "original_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-15-產業脈絡/user-positioning-update.md",
+      "current_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-15-產業脈絡/user-positioning-update.md",
+      "coverage": [
+        {
+          "report": "history-coverage.json",
+          "method": "full_text"
+        }
+      ],
+      "current_sha256": "d9e971f8e82962cb8a078ccc4359f53c8ddc85a73f3fbbafae9bc2b9a2777181",
+      "archived": false
+    },
+    {
+      "path": "完整備課網站驗收/2026-09-15-產業脈絡/verified-basics.md",
+      "bytes": 11531,
+      "extension": ".md",
+      "sha256": "d3750df53c5f77eceb94898df1ef53591befee37770ebe4af6e11e1e12e2d5d8",
+      "original_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-15-產業脈絡/verified-basics.md",
+      "current_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-15-產業脈絡/verified-basics.md",
+      "coverage": [
+        {
+          "report": "history-coverage.json",
+          "method": "full_text"
+        }
+      ],
+      "current_sha256": "d3750df53c5f77eceb94898df1ef53591befee37770ebe4af6e11e1e12e2d5d8",
+      "archived": false
+    },
+    {
+      "path": "完整備課網站驗收/2026-09-15-研究閉環/archive-verification.json",
+      "bytes": 442,
+      "extension": ".json",
+      "sha256": "2c8bb1d47aa0e7a403305ff354079ee15f58954dcb18db3f01a7cb8c9a19215c",
+      "original_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-15-研究閉環/archive-verification.json",
+      "current_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-15-研究閉環/archive-verification.json",
+      "coverage": [
+        {
+          "report": "history-coverage.json",
+          "method": "duplicate_of"
+        }
+      ],
+      "current_sha256": "2c8bb1d47aa0e7a403305ff354079ee15f58954dcb18db3f01a7cb8c9a19215c",
+      "archived": false
+    },
+    {
+      "path": "完整備課網站驗收/2026-09-15-研究閉環/claude-author-review.md",
+      "bytes": 8155,
+      "extension": ".md",
+      "sha256": "938cc0707bb8da542a54c0dc9b8ee795fc615bd685edddbd3adba1a4cd62ff5e",
+      "original_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-15-研究閉環/claude-author-review.md",
+      "current_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-15-研究閉環/claude-author-review.md",
+      "coverage": [
+        {
+          "report": "history-coverage.json",
+          "method": "full_text"
+        }
+      ],
+      "current_sha256": "938cc0707bb8da542a54c0dc9b8ee795fc615bd685edddbd3adba1a4cd62ff5e",
+      "archived": false
+    },
+    {
+      "path": "完整備課網站驗收/2026-09-15-研究閉環/codex-final-review.md",
+      "bytes": 2551,
+      "extension": ".md",
+      "sha256": "336a02da90b023afb5be18af325a7ca55e408e181832c2af8225ff886ca8684a",
+      "original_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-15-研究閉環/codex-final-review.md",
+      "current_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-15-研究閉環/codex-final-review.md",
+      "coverage": [
+        {
+          "report": "history-coverage.json",
+          "method": "full_text"
+        }
+      ],
+      "current_sha256": "336a02da90b023afb5be18af325a7ca55e408e181832c2af8225ff886ca8684a",
+      "archived": false
+    },
+    {
+      "path": "完整備課網站驗收/2026-09-15-研究閉環/desktop-evidence.png",
+      "bytes": 276948,
+      "extension": ".png",
+      "sha256": "be1f3b0095eca1374fb98e0d3b26fcbf61b0c71bd5f1e590e7aeb01e6190d18e",
+      "original_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-15-研究閉環/desktop-evidence.png",
+      "current_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-15-研究閉環/desktop-evidence.png",
+      "coverage": [
+        {
+          "report": "visual-coverage.json",
+          "method": "historical_screenshot_visual"
+        }
+      ],
+      "current_sha256": "be1f3b0095eca1374fb98e0d3b26fcbf61b0c71bd5f1e590e7aeb01e6190d18e",
+      "archived": false
+    },
+    {
+      "path": "完整備課網站驗收/2026-09-15-研究閉環/desktop-final.png",
+      "bytes": 310289,
+      "extension": ".png",
+      "sha256": "cd2b015699fd42a8ef9e897543845c5cfc81a2bd702232f33ba4aa872e07c826",
+      "original_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-15-研究閉環/desktop-final.png",
+      "current_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-15-研究閉環/desktop-final.png",
+      "coverage": [
+        {
+          "report": "visual-coverage.json",
+          "method": "historical_screenshot_visual"
+        }
+      ],
+      "current_sha256": "cd2b015699fd42a8ef9e897543845c5cfc81a2bd702232f33ba4aa872e07c826",
+      "archived": false
+    },
+    {
+      "path": "完整備課網站驗收/2026-09-15-研究閉環/desktop-map.png",
+      "bytes": 392402,
+      "extension": ".png",
+      "sha256": "5e37360a919aadef37a35f516a0a3cbe1f0405d2964454f9028b1f52b78682f3",
+      "original_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-15-研究閉環/desktop-map.png",
+      "current_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-15-研究閉環/desktop-map.png",
+      "coverage": [
+        {
+          "report": "visual-coverage.json",
+          "method": "historical_screenshot_visual"
+        }
+      ],
+      "current_sha256": "5e37360a919aadef37a35f516a0a3cbe1f0405d2964454f9028b1f52b78682f3",
+      "archived": false
+    },
+    {
+      "path": "完整備課網站驗收/2026-09-15-研究閉環/desktop-valuation.png",
+      "bytes": 300257,
+      "extension": ".png",
+      "sha256": "63e21e6aac5bef3bd7ec7b477decb710c2d1ad1144425c4e3a58a5337531225e",
+      "original_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-15-研究閉環/desktop-valuation.png",
+      "current_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-15-研究閉環/desktop-valuation.png",
+      "coverage": [
+        {
+          "report": "visual-coverage.json",
+          "method": "historical_screenshot_visual"
+        }
+      ],
+      "current_sha256": "63e21e6aac5bef3bd7ec7b477decb710c2d1ad1144425c4e3a58a5337531225e",
+      "archived": false
+    },
+    {
+      "path": "完整備課網站驗收/2026-09-15-研究閉環/evidence-verification.json",
+      "bytes": 677,
+      "extension": ".json",
+      "sha256": "c3eae8f8679ea375d5ffe4af4d1303f9753c70e4b2e75c24160ab63d43498aa2",
+      "original_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-15-研究閉環/evidence-verification.json",
+      "current_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-15-研究閉環/evidence-verification.json",
+      "coverage": [
+        {
+          "report": "history-coverage.json",
+          "method": "full_text"
+        }
+      ],
+      "current_sha256": "c3eae8f8679ea375d5ffe4af4d1303f9753c70e4b2e75c24160ab63d43498aa2",
+      "archived": false
+    },
+    {
+      "path": "完整備課網站驗收/2026-09-15-研究閉環/final-industry-review.md",
+      "bytes": 8515,
+      "extension": ".md",
+      "sha256": "0b59fa626b43096b73d571e517764fc0e660d8f44789247f97908447c50319b4",
+      "original_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-15-研究閉環/final-industry-review.md",
+      "current_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-15-研究閉環/final-industry-review.md",
+      "coverage": [
+        {
+          "report": "history-coverage.json",
+          "method": "full_text"
+        }
+      ],
+      "current_sha256": "0b59fa626b43096b73d571e517764fc0e660d8f44789247f97908447c50319b4",
+      "archived": false
+    },
+    {
+      "path": "完整備課網站驗收/2026-09-15-研究閉環/lab-verification.json",
+      "bytes": 771,
+      "extension": ".json",
+      "sha256": "51f58b3196a60fbb405f1cc01ec49890eaa3b6a1cbef5a9e875b31d3694cc41f",
+      "original_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-15-研究閉環/lab-verification.json",
+      "current_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-15-研究閉環/lab-verification.json",
+      "coverage": [
+        {
+          "report": "history-coverage.json",
+          "method": "full_text"
+        }
+      ],
+      "current_sha256": "51f58b3196a60fbb405f1cc01ec49890eaa3b6a1cbef5a9e875b31d3694cc41f",
+      "archived": false
+    },
+    {
+      "path": "完整備課網站驗收/2026-09-15-研究閉環/map-verification.json",
+      "bytes": 721,
+      "extension": ".json",
+      "sha256": "7d5531de42c58136f16623ca49f849d951bf870112091e9a22d491ed7a2acd26",
+      "original_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-15-研究閉環/map-verification.json",
+      "current_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-15-研究閉環/map-verification.json",
+      "coverage": [
+        {
+          "report": "history-coverage.json",
+          "method": "full_text"
+        }
+      ],
+      "current_sha256": "7d5531de42c58136f16623ca49f849d951bf870112091e9a22d491ed7a2acd26",
+      "archived": false
+    },
+    {
+      "path": "完整備課網站驗收/2026-09-15-研究閉環/mobile-evidence.png",
+      "bytes": 149516,
+      "extension": ".png",
+      "sha256": "4d70674c852db651277374bf06ab3565f547afe64762d39cb221eb3552f93ef0",
+      "original_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-15-研究閉環/mobile-evidence.png",
+      "current_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-15-研究閉環/mobile-evidence.png",
+      "coverage": [
+        {
+          "report": "visual-coverage.json",
+          "method": "historical_screenshot_visual"
+        }
+      ],
+      "current_sha256": "4d70674c852db651277374bf06ab3565f547afe64762d39cb221eb3552f93ef0",
+      "archived": false
+    },
+    {
+      "path": "完整備課網站驗收/2026-09-15-研究閉環/mobile-map.png",
+      "bytes": 140429,
+      "extension": ".png",
+      "sha256": "4a714d765838c13eca89e721fa9207a7cafa05804669679ba1f87d83ca4a15f7",
+      "original_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-15-研究閉環/mobile-map.png",
+      "current_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-15-研究閉環/mobile-map.png",
+      "coverage": [
+        {
+          "report": "visual-coverage.json",
+          "method": "historical_screenshot_visual"
+        }
+      ],
+      "current_sha256": "4a714d765838c13eca89e721fa9207a7cafa05804669679ba1f87d83ca4a15f7",
+      "archived": false
+    },
+    {
+      "path": "完整備課網站驗收/2026-09-15-研究閉環/native-evidence-verification.json",
+      "bytes": 677,
+      "extension": ".json",
+      "sha256": "c3eae8f8679ea375d5ffe4af4d1303f9753c70e4b2e75c24160ab63d43498aa2",
+      "original_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-15-研究閉環/native-evidence-verification.json",
+      "current_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-15-研究閉環/native-evidence-verification.json",
+      "coverage": [
+        {
+          "report": "history-coverage.json",
+          "method": "duplicate_of"
+        }
+      ],
+      "current_sha256": "c3eae8f8679ea375d5ffe4af4d1303f9753c70e4b2e75c24160ab63d43498aa2",
+      "archived": false
+    },
+    {
+      "path": "完整備課網站驗收/2026-09-15-研究閉環/native-map-verification.json",
+      "bytes": 721,
+      "extension": ".json",
+      "sha256": "7d5531de42c58136f16623ca49f849d951bf870112091e9a22d491ed7a2acd26",
+      "original_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-15-研究閉環/native-map-verification.json",
+      "current_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-15-研究閉環/native-map-verification.json",
+      "coverage": [
+        {
+          "report": "history-coverage.json",
+          "method": "duplicate_of"
+        }
+      ],
+      "current_sha256": "7d5531de42c58136f16623ca49f849d951bf870112091e9a22d491ed7a2acd26",
+      "archived": false
+    },
+    {
+      "path": "完整備課網站驗收/2026-09-15-研究閉環/native-readback.html",
+      "bytes": 572449,
+      "extension": ".html",
+      "sha256": "2359f018bc1f318b00735e7e9ceae6ea0555807eb9a68e1486095fcb51c01d5b",
+      "original_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-15-研究閉環/native-readback.html",
+      "current_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-15-研究閉環/native-readback.html",
+      "coverage": [
+        {
+          "report": "history-html-coverage.json",
+          "method": "full_dom_script_layered_comparison"
+        }
+      ],
+      "current_sha256": "2359f018bc1f318b00735e7e9ceae6ea0555807eb9a68e1486095fcb51c01d5b",
+      "archived": false
+    },
+    {
+      "path": "完整備課網站驗收/2026-09-15-研究閉環/native-tool-evidence.json",
+      "bytes": 4569,
+      "extension": ".json",
+      "sha256": "b49a96ecf315898df54946d79943294a750176e991c0cbdb4925e019ab7ae8aa",
+      "original_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-15-研究閉環/native-tool-evidence.json",
+      "current_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-15-研究閉環/native-tool-evidence.json",
+      "coverage": [
+        {
+          "report": "history-coverage.json",
+          "method": "full_text"
+        }
+      ],
+      "current_sha256": "b49a96ecf315898df54946d79943294a750176e991c0cbdb4925e019ab7ae8aa",
+      "archived": false
+    },
+    {
+      "path": "完整備課網站驗收/2026-09-15-研究閉環/native-ui-verification.json",
+      "bytes": 993,
+      "extension": ".json",
+      "sha256": "1162903c52cb33184a7d06ae7ebffe8dac9b4e3d55df0ea0600c131f8bbef163",
+      "original_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-15-研究閉環/native-ui-verification.json",
+      "current_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-15-研究閉環/native-ui-verification.json",
+      "coverage": [
+        {
+          "report": "history-coverage.json",
+          "method": "full_text"
+        }
+      ],
+      "current_sha256": "1162903c52cb33184a7d06ae7ebffe8dac9b4e3d55df0ea0600c131f8bbef163",
+      "archived": false
+    },
+    {
+      "path": "完整備課網站驗收/2026-09-15-研究閉環/publish-diagnosis.md",
+      "bytes": 876,
+      "extension": ".md",
+      "sha256": "0132deedf4d763196a117fb0e1974b4bd06c799b13f9a52debac135970dad17f",
+      "original_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-15-研究閉環/publish-diagnosis.md",
+      "current_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-15-研究閉環/publish-diagnosis.md",
+      "coverage": [
+        {
+          "report": "history-coverage.json",
+          "method": "full_text"
+        }
+      ],
+      "current_sha256": "0132deedf4d763196a117fb0e1974b4bd06c799b13f9a52debac135970dad17f",
+      "archived": false
+    },
+    {
+      "path": "完整備課網站驗收/2026-09-15-研究閉環/source-manifest.json",
+      "bytes": 1356,
+      "extension": ".json",
+      "sha256": "cc9ccbf583fc8546c8a15cb5f6bdb8c699022253ebf1e44f9be54db07b94d91a",
+      "original_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-15-研究閉環/source-manifest.json",
+      "current_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-15-研究閉環/source-manifest.json",
+      "coverage": [
+        {
+          "report": "history-coverage.json",
+          "method": "full_text"
+        }
+      ],
+      "current_sha256": "cc9ccbf583fc8546c8a15cb5f6bdb8c699022253ebf1e44f9be54db07b94d91a",
+      "archived": false
+    },
+    {
+      "path": "完整備課網站驗收/2026-09-15-研究閉環/structure-verification.json",
+      "bytes": 488,
+      "extension": ".json",
+      "sha256": "74ea2b1f563ce18fec6ebebf6e87b98090e80279e97cc5f4914b9a3b4657b45d",
+      "original_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-15-研究閉環/structure-verification.json",
+      "current_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-15-研究閉環/structure-verification.json",
+      "coverage": [
+        {
+          "report": "history-coverage.json",
+          "method": "full_text"
+        }
+      ],
+      "current_sha256": "74ea2b1f563ce18fec6ebebf6e87b98090e80279e97cc5f4914b9a3b4657b45d",
+      "archived": false
+    },
+    {
+      "path": "完整備課網站驗收/2026-09-15-研究閉環/ui-verification.json",
+      "bytes": 993,
+      "extension": ".json",
+      "sha256": "1162903c52cb33184a7d06ae7ebffe8dac9b4e3d55df0ea0600c131f8bbef163",
+      "original_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-15-研究閉環/ui-verification.json",
+      "current_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-15-研究閉環/ui-verification.json",
+      "coverage": [
+        {
+          "report": "history-coverage.json",
+          "method": "duplicate_of"
+        }
+      ],
+      "current_sha256": "1162903c52cb33184a7d06ae7ebffe8dac9b4e3d55df0ea0600c131f8bbef163",
+      "archived": false
+    },
+    {
+      "path": "完整備課網站驗收/2026-09-15-研究閉環/verify-archive.mjs",
+      "bytes": 3104,
+      "extension": ".mjs",
+      "sha256": "15746fade159a7caec053f7a6081a75c7faf8f483145f6c7dfa40cecef37bda3",
+      "original_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-15-研究閉環/verify-archive.mjs",
+      "current_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-15-研究閉環/verify-archive.mjs",
+      "coverage": [
+        {
+          "report": "history-coverage.json",
+          "method": "full_text"
+        }
+      ],
+      "current_sha256": "15746fade159a7caec053f7a6081a75c7faf8f483145f6c7dfa40cecef37bda3",
+      "archived": false
+    },
+    {
+      "path": "完整備課網站驗收/2026-09-15-研究閉環/verify-evidence.mjs",
+      "bytes": 5309,
+      "extension": ".mjs",
+      "sha256": "c6635fc34e93911a490f8b84421f03a25832953672c65c28cf16d22264863b81",
+      "original_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-15-研究閉環/verify-evidence.mjs",
+      "current_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-15-研究閉環/verify-evidence.mjs",
+      "coverage": [
+        {
+          "report": "history-coverage.json",
+          "method": "full_text"
+        }
+      ],
+      "current_sha256": "c6635fc34e93911a490f8b84421f03a25832953672c65c28cf16d22264863b81",
+      "archived": false
+    },
+    {
+      "path": "完整備課網站驗收/2026-09-15-研究閉環/verify-map.mjs",
+      "bytes": 4644,
+      "extension": ".mjs",
+      "sha256": "abcb613feeac254be9bb1734656538d4549262cfed702368226ab5667b77adc1",
+      "original_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-15-研究閉環/verify-map.mjs",
+      "current_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-15-研究閉環/verify-map.mjs",
+      "coverage": [
+        {
+          "report": "history-coverage.json",
+          "method": "full_text"
+        }
+      ],
+      "current_sha256": "abcb613feeac254be9bb1734656538d4549262cfed702368226ab5667b77adc1",
+      "archived": false
+    },
+    {
+      "path": "完整備課網站驗收/2026-09-15-研究閉環/verify-structure.mjs",
+      "bytes": 2761,
+      "extension": ".mjs",
+      "sha256": "0939fa580befb74a59d29846448bf9acb965aa06187c805eecb07d23c8392080",
+      "original_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-15-研究閉環/verify-structure.mjs",
+      "current_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-15-研究閉環/verify-structure.mjs",
+      "coverage": [
+        {
+          "report": "history-coverage.json",
+          "method": "full_text"
+        }
+      ],
+      "current_sha256": "0939fa580befb74a59d29846448bf9acb965aa06187c805eecb07d23c8392080",
+      "archived": false
+    },
+    {
+      "path": "完整備課網站驗收/2026-09-15-研究閉環/verify-ui.mjs",
+      "bytes": 7967,
+      "extension": ".mjs",
+      "sha256": "49f780ee0f349b36fa7ee90594ecef07e82ac173f0ece83c6569f11119741c41",
+      "original_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-15-研究閉環/verify-ui.mjs",
+      "current_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-15-研究閉環/verify-ui.mjs",
+      "coverage": [
+        {
+          "report": "history-coverage.json",
+          "method": "full_text"
+        }
+      ],
+      "current_sha256": "49f780ee0f349b36fa7ee90594ecef07e82ac173f0ece83c6569f11119741c41",
+      "archived": false
+    },
+    {
+      "path": "完整備課網站驗收/2026-09-16-波段主線/author-response.md",
+      "bytes": 2876,
+      "extension": ".md",
+      "sha256": "a776b17d90a85a2fce45e4128cb450d4c5d8b429a2e64714c2a33d604419ce34",
+      "original_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/author-response.md",
+      "current_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/author-response.md",
+      "coverage": [
+        {
+          "report": "history-coverage.json",
+          "method": "full_text"
+        }
+      ],
+      "current_sha256": "a776b17d90a85a2fce45e4128cb450d4c5d8b429a2e64714c2a33d604419ce34",
+      "archived": false
+    },
+    {
+      "path": "完整備課網站驗收/2026-09-16-波段主線/claude-author-review.md",
+      "bytes": 7733,
+      "extension": ".md",
+      "sha256": "223f43bfe5e0e3bf65dbf3a988ce53cd9eace94342b4697230cf1b86352b9cea",
+      "original_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/claude-author-review.md",
+      "current_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/claude-author-review.md",
+      "coverage": [
+        {
+          "report": "history-coverage.json",
+          "method": "full_text"
+        }
+      ],
+      "current_sha256": "223f43bfe5e0e3bf65dbf3a988ce53cd9eace94342b4697230cf1b86352b9cea",
+      "archived": false
+    },
+    {
+      "path": "完整備課網站驗收/2026-09-16-波段主線/claude-editorial-plan.md",
+      "bytes": 11709,
+      "extension": ".md",
+      "sha256": "eba242c9ca12851cd824b66fa37335f1621fb948677b7107a3f2423627502f88",
+      "original_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/claude-editorial-plan.md",
+      "current_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/claude-editorial-plan.md",
+      "coverage": [
+        {
+          "report": "history-coverage.json",
+          "method": "full_text"
+        }
+      ],
+      "current_sha256": "eba242c9ca12851cd824b66fa37335f1621fb948677b7107a3f2423627502f88",
+      "archived": false
+    },
+    {
+      "path": "完整備課網站驗收/2026-09-16-波段主線/claude-final-content-review.md",
+      "bytes": 6046,
+      "extension": ".md",
+      "sha256": "fb584ee8c433b5484fbbfc40c0675ac6886e7b047a68f82031b15cc02b4fa408",
+      "original_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/claude-final-content-review.md",
+      "current_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/claude-final-content-review.md",
+      "coverage": [
+        {
+          "report": "history-coverage.json",
+          "method": "full_text"
+        }
+      ],
+      "current_sha256": "fb584ee8c433b5484fbbfc40c0675ac6886e7b047a68f82031b15cc02b4fa408",
+      "archived": false
+    },
+    {
+      "path": "完整備課網站驗收/2026-09-16-波段主線/codex-integration-review.md",
+      "bytes": 4320,
+      "extension": ".md",
+      "sha256": "9b1efd090f6be7efaa0deff19c54c35d8ae4e278693f073a740c778411fba3a4",
+      "original_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/codex-integration-review.md",
+      "current_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/codex-integration-review.md",
+      "coverage": [
+        {
+          "report": "history-coverage.json",
+          "method": "full_text"
+        }
+      ],
+      "current_sha256": "9b1efd090f6be7efaa0deff19c54c35d8ae4e278693f073a740c778411fba3a4",
+      "archived": false
+    },
+    {
+      "path": "完整備課網站驗收/2026-09-16-波段主線/course-contract.json",
+      "bytes": 1766,
+      "extension": ".json",
+      "sha256": "4f6276e4e9c659cabf945c14f9ee2264a9b8a041a4fcf3b2fb9f028ab199837e",
+      "original_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/course-contract.json",
+      "current_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/course-contract.json",
+      "coverage": [
+        {
+          "report": "history-coverage.json",
+          "method": "full_text"
+        }
+      ],
+      "current_sha256": "4f6276e4e9c659cabf945c14f9ee2264a9b8a041a4fcf3b2fb9f028ab199837e",
+      "archived": false
+    },
+    {
+      "path": "完整備課網站驗收/2026-09-16-波段主線/cross-review.md",
+      "bytes": 4801,
+      "extension": ".md",
+      "sha256": "9d8f55a4e6576bd7109a240a80f8146f7dfa733c7cb5395bc2cddf9203a5bfe3",
+      "original_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/cross-review.md",
+      "current_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/cross-review.md",
+      "coverage": [
+        {
+          "report": "history-coverage.json",
+          "method": "full_text"
+        }
+      ],
+      "current_sha256": "9d8f55a4e6576bd7109a240a80f8146f7dfa733c7cb5395bc2cddf9203a5bfe3",
+      "archived": false
+    },
+    {
+      "path": "完整備課網站驗收/2026-09-16-波段主線/desktop-evidence.png",
+      "bytes": 225233,
+      "extension": ".png",
+      "sha256": "e7658d4f38b2b794f173f946711456c96405fd0170b6be1d05281ba3f2d97b5a",
+      "original_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/desktop-evidence.png",
+      "current_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/desktop-evidence.png",
+      "coverage": [
+        {
+          "report": "visual-coverage.json",
+          "method": "historical_screenshot_visual"
+        }
+      ],
+      "current_sha256": "e7658d4f38b2b794f173f946711456c96405fd0170b6be1d05281ba3f2d97b5a",
+      "archived": false
+    },
+    {
+      "path": "完整備課網站驗收/2026-09-16-波段主線/desktop-final.png",
+      "bytes": 311597,
+      "extension": ".png",
+      "sha256": "c37663326c9e5cd54840353936b6f2da00a3657993435885967c82789c80ced7",
+      "original_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/desktop-final.png",
+      "current_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/desktop-final.png",
+      "coverage": [
+        {
+          "report": "visual-coverage.json",
+          "method": "historical_screenshot_visual"
+        }
+      ],
+      "current_sha256": "c37663326c9e5cd54840353936b6f2da00a3657993435885967c82789c80ced7",
+      "archived": false
+    },
+    {
+      "path": "完整備課網站驗收/2026-09-16-波段主線/desktop-intro.png",
+      "bytes": 300632,
+      "extension": ".png",
+      "sha256": "2ec66f0e586bdfb0c3455255c746101213913391c5f80336efcf930039bfb010",
+      "original_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/desktop-intro.png",
+      "current_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/desktop-intro.png",
+      "coverage": [
+        {
+          "report": "visual-coverage.json",
+          "method": "historical_screenshot_visual"
+        }
+      ],
+      "current_sha256": "2ec66f0e586bdfb0c3455255c746101213913391c5f80336efcf930039bfb010",
+      "archived": false
+    },
+    {
+      "path": "完整備課網站驗收/2026-09-16-波段主線/desktop-map.png",
+      "bytes": 400217,
+      "extension": ".png",
+      "sha256": "8251e8f05218e3817588ba4fdd1129a0ac6571a7a6a615ce248cf5f782ae5c77",
+      "original_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/desktop-map.png",
+      "current_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/desktop-map.png",
+      "coverage": [
+        {
+          "report": "visual-coverage.json",
+          "method": "historical_screenshot_visual"
+        }
+      ],
+      "current_sha256": "8251e8f05218e3817588ba4fdd1129a0ac6571a7a6a615ce248cf5f782ae5c77",
+      "archived": false
+    },
+    {
+      "path": "完整備課網站驗收/2026-09-16-波段主線/final-delivery-check.json",
+      "bytes": 213,
+      "extension": ".json",
+      "sha256": "74a71ab9a28e9381ad0d96d82839401a11de5ab8b77b93b61d8e87509c2c7641",
+      "original_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/final-delivery-check.json",
+      "current_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/final-delivery-check.json",
+      "coverage": [
+        {
+          "report": "history-coverage.json",
+          "method": "full_text"
+        }
+      ],
+      "current_sha256": "74a71ab9a28e9381ad0d96d82839401a11de5ab8b77b93b61d8e87509c2c7641",
+      "archived": false
+    },
+    {
+      "path": "完整備課網站驗收/2026-09-16-波段主線/local-contract-mutations.json",
+      "bytes": 386,
+      "extension": ".json",
+      "sha256": "26c5cba90b55ecaf07f9f8dbac953b14c00b79427d59f2aeca195e1517578252",
+      "original_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/local-contract-mutations.json",
+      "current_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/local-contract-mutations.json",
+      "coverage": [
+        {
+          "report": "history-coverage.json",
+          "method": "full_text"
+        }
+      ],
+      "current_sha256": "26c5cba90b55ecaf07f9f8dbac953b14c00b79427d59f2aeca195e1517578252",
+      "archived": false
+    },
+    {
+      "path": "完整備課網站驗收/2026-09-16-波段主線/local-evidence-verification.json",
+      "bytes": 939,
+      "extension": ".json",
+      "sha256": "fe4c0e77e31a1b1ba36a92bec6de1d20527578e2262ca2347769f38822236988",
+      "original_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/local-evidence-verification.json",
+      "current_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/local-evidence-verification.json",
+      "coverage": [
+        {
+          "report": "history-coverage.json",
+          "method": "full_text"
+        }
+      ],
+      "current_sha256": "fe4c0e77e31a1b1ba36a92bec6de1d20527578e2262ca2347769f38822236988",
+      "archived": false
+    },
+    {
+      "path": "完整備課網站驗收/2026-09-16-波段主線/local-inline-game-current/01-inline-start.png",
+      "bytes": 102628,
+      "extension": ".png",
+      "sha256": "f13ec34ff8b72d7268ce46d938a77fe48581969575ced9ad4d5b60821e191d31",
+      "original_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/local-inline-game-current/01-inline-start.png",
+      "current_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/local-inline-game-current/01-inline-start.png",
+      "coverage": [
+        {
+          "report": "visual-coverage.json",
+          "method": "historical_screenshot_visual"
+        }
+      ],
+      "current_sha256": "f13ec34ff8b72d7268ce46d938a77fe48581969575ced9ad4d5b60821e191d31",
+      "archived": false
+    },
+    {
+      "path": "完整備課網站驗收/2026-09-16-波段主線/local-inline-game-current/08-inline-expired.png",
+      "bytes": 115652,
+      "extension": ".png",
+      "sha256": "bd9f2df9612a63149e71e9099b9a5428f52339425dcb66ea8ab7dc63b428dec8",
+      "original_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/local-inline-game-current/08-inline-expired.png",
+      "current_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/local-inline-game-current/08-inline-expired.png",
+      "coverage": [
+        {
+          "report": "visual-coverage.json",
+          "method": "historical_screenshot_visual"
+        }
+      ],
+      "current_sha256": "bd9f2df9612a63149e71e9099b9a5428f52339425dcb66ea8ab7dc63b428dec8",
+      "archived": false
+    },
+    {
+      "path": "完整備課網站驗收/2026-09-16-波段主線/local-inline-game-current/12-inline-manual-reveal.png",
+      "bytes": 159647,
+      "extension": ".png",
+      "sha256": "f399ff8e26442e0ee66c8dc10b11166f125025a34f4bd9a9cfbfabf68a06b9c3",
+      "original_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/local-inline-game-current/12-inline-manual-reveal.png",
+      "current_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/local-inline-game-current/12-inline-manual-reveal.png",
+      "coverage": [
+        {
+          "report": "visual-coverage.json",
+          "method": "historical_screenshot_visual"
+        }
+      ],
+      "current_sha256": "f399ff8e26442e0ee66c8dc10b11166f125025a34f4bd9a9cfbfabf68a06b9c3",
+      "archived": false
+    },
+    {
+      "path": "完整備課網站驗收/2026-09-16-波段主線/local-inline-game-current/result.json",
+      "bytes": 2314,
+      "extension": ".json",
+      "sha256": "070cd8526f226cf7e480238bb52ff9bc908124d79b382e7fcdc63b5d5237c364",
+      "original_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/local-inline-game-current/result.json",
+      "current_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/local-inline-game-current/result.json",
+      "coverage": [
+        {
+          "report": "history-coverage.json",
+          "method": "full_text"
+        }
+      ],
+      "current_sha256": "070cd8526f226cf7e480238bb52ff9bc908124d79b382e7fcdc63b5d5237c364",
+      "archived": false
+    },
+    {
+      "path": "完整備課網站驗收/2026-09-16-波段主線/local-inline-game-current/tested-course.html",
+      "bytes": 731440,
+      "extension": ".html",
+      "sha256": "510879463221213e4f65e8c14b11886261f90519c74b0948d667235b2d9ff62e",
+      "original_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/local-inline-game-current/tested-course.html",
+      "current_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/local-inline-game-current/tested-course.html",
+      "coverage": [
+        {
+          "report": "history-html-coverage.json",
+          "method": "full_dom_script_layered_comparison"
+        }
+      ],
+      "current_sha256": "510879463221213e4f65e8c14b11886261f90519c74b0948d667235b2d9ff62e",
+      "archived": false
+    },
+    {
+      "path": "完整備課網站驗收/2026-09-16-波段主線/local-inline-game-normal/01-inline-start.png",
+      "bytes": 102628,
+      "extension": ".png",
+      "sha256": "f13ec34ff8b72d7268ce46d938a77fe48581969575ced9ad4d5b60821e191d31",
+      "original_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/local-inline-game-normal/01-inline-start.png",
+      "current_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/local-inline-game-normal/01-inline-start.png",
+      "coverage": [
+        {
+          "report": "visual-coverage.json",
+          "method": "duplicate"
+        }
+      ],
+      "current_sha256": "f13ec34ff8b72d7268ce46d938a77fe48581969575ced9ad4d5b60821e191d31",
+      "archived": false
+    },
+    {
+      "path": "完整備課網站驗收/2026-09-16-波段主線/local-inline-game-normal/08-inline-expired.png",
+      "bytes": 115652,
+      "extension": ".png",
+      "sha256": "bd9f2df9612a63149e71e9099b9a5428f52339425dcb66ea8ab7dc63b428dec8",
+      "original_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/local-inline-game-normal/08-inline-expired.png",
+      "current_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/local-inline-game-normal/08-inline-expired.png",
+      "coverage": [
+        {
+          "report": "visual-coverage.json",
+          "method": "duplicate"
+        }
+      ],
+      "current_sha256": "bd9f2df9612a63149e71e9099b9a5428f52339425dcb66ea8ab7dc63b428dec8",
+      "archived": false
+    },
+    {
+      "path": "完整備課網站驗收/2026-09-16-波段主線/local-inline-game-normal/12-inline-manual-reveal.png",
+      "bytes": 159647,
+      "extension": ".png",
+      "sha256": "f399ff8e26442e0ee66c8dc10b11166f125025a34f4bd9a9cfbfabf68a06b9c3",
+      "original_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/local-inline-game-normal/12-inline-manual-reveal.png",
+      "current_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/local-inline-game-normal/12-inline-manual-reveal.png",
+      "coverage": [
+        {
+          "report": "visual-coverage.json",
+          "method": "duplicate"
+        }
+      ],
+      "current_sha256": "f399ff8e26442e0ee66c8dc10b11166f125025a34f4bd9a9cfbfabf68a06b9c3",
+      "archived": false
+    },
+    {
+      "path": "完整備課網站驗收/2026-09-16-波段主線/local-inline-game-normal/result.json",
+      "bytes": 2326,
+      "extension": ".json",
+      "sha256": "595c0c4e2f7b85ad60ffda96e9117fd043e2e045c4a452644fefe66c09f8c491",
+      "original_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/local-inline-game-normal/result.json",
+      "current_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/local-inline-game-normal/result.json",
+      "coverage": [
+        {
+          "report": "history-coverage.json",
+          "method": "full_text"
+        }
+      ],
+      "current_sha256": "595c0c4e2f7b85ad60ffda96e9117fd043e2e045c4a452644fefe66c09f8c491",
+      "archived": false
+    },
+    {
+      "path": "完整備課網站驗收/2026-09-16-波段主線/local-inline-game-normal/tested-course.html",
+      "bytes": 731440,
+      "extension": ".html",
+      "sha256": "510879463221213e4f65e8c14b11886261f90519c74b0948d667235b2d9ff62e",
+      "original_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/local-inline-game-normal/tested-course.html",
+      "current_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/local-inline-game-normal/tested-course.html",
+      "coverage": [
+        {
+          "report": "history-html-coverage.json",
+          "method": "duplicate_of"
+        }
+      ],
+      "current_sha256": "510879463221213e4f65e8c14b11886261f90519c74b0948d667235b2d9ff62e",
+      "archived": false
+    },
+    {
+      "path": "完整備課網站驗收/2026-09-16-波段主線/local-map-verification.json",
+      "bytes": 738,
+      "extension": ".json",
+      "sha256": "82aefd74cccb8efc64b596cd1e7ddeb1fd0ff1da5b2751f691e445bceb8b0868",
+      "original_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/local-map-verification.json",
+      "current_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/local-map-verification.json",
+      "coverage": [
+        {
+          "report": "history-coverage.json",
+          "method": "full_text"
+        }
+      ],
+      "current_sha256": "82aefd74cccb8efc64b596cd1e7ddeb1fd0ff1da5b2751f691e445bceb8b0868",
+      "archived": false
+    },
+    {
+      "path": "完整備課網站驗收/2026-09-16-波段主線/local-ui-verification.json",
+      "bytes": 993,
+      "extension": ".json",
+      "sha256": "1162903c52cb33184a7d06ae7ebffe8dac9b4e3d55df0ea0600c131f8bbef163",
+      "original_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/local-ui-verification.json",
+      "current_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/local-ui-verification.json",
+      "coverage": [
+        {
+          "report": "history-coverage.json",
+          "method": "duplicate_of"
+        }
+      ],
+      "current_sha256": "1162903c52cb33184a7d06ae7ebffe8dac9b4e3d55df0ea0600c131f8bbef163",
+      "archived": false
+    },
+    {
+      "path": "完整備課網站驗收/2026-09-16-波段主線/mobile-evidence.png",
+      "bytes": 149167,
+      "extension": ".png",
+      "sha256": "89b683df00ce03c8d316cc1fa4a94df91d9b69d1b0eb9f378cf10d4f9b897d4e",
+      "original_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/mobile-evidence.png",
+      "current_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/mobile-evidence.png",
+      "coverage": [
+        {
+          "report": "visual-coverage.json",
+          "method": "historical_screenshot_visual"
+        }
+      ],
+      "current_sha256": "89b683df00ce03c8d316cc1fa4a94df91d9b69d1b0eb9f378cf10d4f9b897d4e",
+      "archived": false
+    },
+    {
+      "path": "完整備課網站驗收/2026-09-16-波段主線/mobile-intro.png",
+      "bytes": 115477,
+      "extension": ".png",
+      "sha256": "abc5e0936d03168117cb47a28e3709a09ca7243bc71c8f5d80fdb5b452474c6f",
+      "original_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/mobile-intro.png",
+      "current_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/mobile-intro.png",
+      "coverage": [
+        {
+          "report": "visual-coverage.json",
+          "method": "historical_screenshot_visual"
+        }
+      ],
+      "current_sha256": "abc5e0936d03168117cb47a28e3709a09ca7243bc71c8f5d80fdb5b452474c6f",
+      "archived": false
+    },
+    {
+      "path": "完整備課網站驗收/2026-09-16-波段主線/mobile-map.png",
+      "bytes": 141855,
+      "extension": ".png",
+      "sha256": "9589cef8be8d270354b454c9996bd14b4de15e50937270f6421a0b1b955d30b4",
+      "original_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/mobile-map.png",
+      "current_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/mobile-map.png",
+      "coverage": [
+        {
+          "report": "visual-coverage.json",
+          "method": "historical_screenshot_visual"
+        }
+      ],
+      "current_sha256": "9589cef8be8d270354b454c9996bd14b4de15e50937270f6421a0b1b955d30b4",
+      "archived": false
+    },
+    {
+      "path": "完整備課網站驗收/2026-09-16-波段主線/native-browser-continuation.json",
+      "bytes": 579,
+      "extension": ".json",
+      "sha256": "96ea6468e9ebc4c87ea98af196ac05a8dea45c99e41e3c8c74bf2c5e7d4a9519",
+      "original_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/native-browser-continuation.json",
+      "current_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/native-browser-continuation.json",
+      "coverage": [
+        {
+          "report": "history-coverage.json",
+          "method": "full_text"
+        }
+      ],
+      "current_sha256": "96ea6468e9ebc4c87ea98af196ac05a8dea45c99e41e3c8c74bf2c5e7d4a9519",
+      "archived": false
+    },
+    {
+      "path": "完整備課網站驗收/2026-09-16-波段主線/native-browser-status.json",
+      "bytes": 310,
+      "extension": ".json",
+      "sha256": "05ce75432bcc5649442aaa0b420268439e53e91f971be2bad32afb3cf20eed58",
+      "original_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/native-browser-status.json",
+      "current_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/native-browser-status.json",
+      "coverage": [
+        {
+          "report": "history-coverage.json",
+          "method": "full_text"
+        }
+      ],
+      "current_sha256": "05ce75432bcc5649442aaa0b420268439e53e91f971be2bad32afb3cf20eed58",
+      "archived": false
+    },
+    {
+      "path": "完整備課網站驗收/2026-09-16-波段主線/native-desktop-evidence.png",
+      "bytes": 225233,
+      "extension": ".png",
+      "sha256": "e7658d4f38b2b794f173f946711456c96405fd0170b6be1d05281ba3f2d97b5a",
+      "original_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/native-desktop-evidence.png",
+      "current_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/native-desktop-evidence.png",
+      "coverage": [
+        {
+          "report": "visual-coverage.json",
+          "method": "duplicate"
+        }
+      ],
+      "current_sha256": "e7658d4f38b2b794f173f946711456c96405fd0170b6be1d05281ba3f2d97b5a",
+      "archived": false
+    },
+    {
+      "path": "完整備課網站驗收/2026-09-16-波段主線/native-desktop-final.png",
+      "bytes": 311597,
+      "extension": ".png",
+      "sha256": "c37663326c9e5cd54840353936b6f2da00a3657993435885967c82789c80ced7",
+      "original_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/native-desktop-final.png",
+      "current_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/native-desktop-final.png",
+      "coverage": [
+        {
+          "report": "visual-coverage.json",
+          "method": "duplicate"
+        }
+      ],
+      "current_sha256": "c37663326c9e5cd54840353936b6f2da00a3657993435885967c82789c80ced7",
+      "archived": false
+    },
+    {
+      "path": "完整備課網站驗收/2026-09-16-波段主線/native-desktop-intro.png",
+      "bytes": 300632,
+      "extension": ".png",
+      "sha256": "2ec66f0e586bdfb0c3455255c746101213913391c5f80336efcf930039bfb010",
+      "original_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/native-desktop-intro.png",
+      "current_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/native-desktop-intro.png",
+      "coverage": [
+        {
+          "report": "visual-coverage.json",
+          "method": "duplicate"
+        }
+      ],
+      "current_sha256": "2ec66f0e586bdfb0c3455255c746101213913391c5f80336efcf930039bfb010",
+      "archived": false
+    },
+    {
+      "path": "完整備課網站驗收/2026-09-16-波段主線/native-evidence-verification.json",
+      "bytes": 911,
+      "extension": ".json",
+      "sha256": "26d1d096ffb9815c35229249f52ea88cd7857c2043aeead1b6fd8b3419e6690a",
+      "original_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/native-evidence-verification.json",
+      "current_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/native-evidence-verification.json",
+      "coverage": [
+        {
+          "report": "history-coverage.json",
+          "method": "full_text"
+        }
+      ],
+      "current_sha256": "26d1d096ffb9815c35229249f52ea88cd7857c2043aeead1b6fd8b3419e6690a",
+      "archived": false
+    },
+    {
+      "path": "完整備課網站驗收/2026-09-16-波段主線/native-inline-game/01-inline-start.png",
+      "bytes": 102628,
+      "extension": ".png",
+      "sha256": "f13ec34ff8b72d7268ce46d938a77fe48581969575ced9ad4d5b60821e191d31",
+      "original_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/native-inline-game/01-inline-start.png",
+      "current_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/native-inline-game/01-inline-start.png",
+      "coverage": [
+        {
+          "report": "visual-coverage.json",
+          "method": "duplicate"
+        }
+      ],
+      "current_sha256": "f13ec34ff8b72d7268ce46d938a77fe48581969575ced9ad4d5b60821e191d31",
+      "archived": false
+    },
+    {
+      "path": "完整備課網站驗收/2026-09-16-波段主線/native-inline-game/08-inline-expired.png",
+      "bytes": 115652,
+      "extension": ".png",
+      "sha256": "bd9f2df9612a63149e71e9099b9a5428f52339425dcb66ea8ab7dc63b428dec8",
+      "original_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/native-inline-game/08-inline-expired.png",
+      "current_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/native-inline-game/08-inline-expired.png",
+      "coverage": [
+        {
+          "report": "visual-coverage.json",
+          "method": "duplicate"
+        }
+      ],
+      "current_sha256": "bd9f2df9612a63149e71e9099b9a5428f52339425dcb66ea8ab7dc63b428dec8",
+      "archived": false
+    },
+    {
+      "path": "完整備課網站驗收/2026-09-16-波段主線/native-inline-game/12-inline-manual-reveal.png",
+      "bytes": 159647,
+      "extension": ".png",
+      "sha256": "f399ff8e26442e0ee66c8dc10b11166f125025a34f4bd9a9cfbfabf68a06b9c3",
+      "original_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/native-inline-game/12-inline-manual-reveal.png",
+      "current_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/native-inline-game/12-inline-manual-reveal.png",
+      "coverage": [
+        {
+          "report": "visual-coverage.json",
+          "method": "duplicate"
+        }
+      ],
+      "current_sha256": "f399ff8e26442e0ee66c8dc10b11166f125025a34f4bd9a9cfbfabf68a06b9c3",
+      "archived": false
+    },
+    {
+      "path": "完整備課網站驗收/2026-09-16-波段主線/native-inline-game/result.json",
+      "bytes": 2332,
+      "extension": ".json",
+      "sha256": "c500cf52f9ca96520d8b0fd330b05d647a05782e2ffff3a74c3595667d4a86cd",
+      "original_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/native-inline-game/result.json",
+      "current_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/native-inline-game/result.json",
+      "coverage": [
+        {
+          "report": "history-coverage.json",
+          "method": "full_text"
+        }
+      ],
+      "current_sha256": "c500cf52f9ca96520d8b0fd330b05d647a05782e2ffff3a74c3595667d4a86cd",
+      "archived": false
+    },
+    {
+      "path": "完整備課網站驗收/2026-09-16-波段主線/native-inline-game/tested-course.html",
+      "bytes": 731810,
+      "extension": ".html",
+      "sha256": "6ef55d8a24729db900339d696cb084d16ce4c0dfa92b83151a939cb870f4a989",
+      "original_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/native-inline-game/tested-course.html",
+      "current_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/native-inline-game/tested-course.html",
+      "coverage": [
+        {
+          "report": "history-html-coverage.json",
+          "method": "full_dom_script_layered_comparison"
+        }
+      ],
+      "current_sha256": "6ef55d8a24729db900339d696cb084d16ce4c0dfa92b83151a939cb870f4a989",
+      "archived": false
+    },
+    {
+      "path": "完整備課網站驗收/2026-09-16-波段主線/native-map-verification.json",
+      "bytes": 738,
+      "extension": ".json",
+      "sha256": "82aefd74cccb8efc64b596cd1e7ddeb1fd0ff1da5b2751f691e445bceb8b0868",
+      "original_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/native-map-verification.json",
+      "current_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/native-map-verification.json",
+      "coverage": [
+        {
+          "report": "history-coverage.json",
+          "method": "duplicate_of"
+        }
+      ],
+      "current_sha256": "82aefd74cccb8efc64b596cd1e7ddeb1fd0ff1da5b2751f691e445bceb8b0868",
+      "archived": false
+    },
+    {
+      "path": "完整備課網站驗收/2026-09-16-波段主線/native-mobile-evidence.png",
+      "bytes": 149167,
+      "extension": ".png",
+      "sha256": "89b683df00ce03c8d316cc1fa4a94df91d9b69d1b0eb9f378cf10d4f9b897d4e",
+      "original_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/native-mobile-evidence.png",
+      "current_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/native-mobile-evidence.png",
+      "coverage": [
+        {
+          "report": "visual-coverage.json",
+          "method": "duplicate"
+        }
+      ],
+      "current_sha256": "89b683df00ce03c8d316cc1fa4a94df91d9b69d1b0eb9f378cf10d4f9b897d4e",
+      "archived": false
+    },
+    {
+      "path": "完整備課網站驗收/2026-09-16-波段主線/native-mobile-intro.png",
+      "bytes": 115477,
+      "extension": ".png",
+      "sha256": "abc5e0936d03168117cb47a28e3709a09ca7243bc71c8f5d80fdb5b452474c6f",
+      "original_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/native-mobile-intro.png",
+      "current_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/native-mobile-intro.png",
+      "coverage": [
+        {
+          "report": "visual-coverage.json",
+          "method": "duplicate"
+        }
+      ],
+      "current_sha256": "abc5e0936d03168117cb47a28e3709a09ca7243bc71c8f5d80fdb5b452474c6f",
+      "archived": false
+    },
+    {
+      "path": "完整備課網站驗收/2026-09-16-波段主線/native-readback.html",
+      "bytes": 731810,
+      "extension": ".html",
+      "sha256": "6ef55d8a24729db900339d696cb084d16ce4c0dfa92b83151a939cb870f4a989",
+      "original_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/native-readback.html",
+      "current_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/native-readback.html",
+      "coverage": [
+        {
+          "report": "history-html-coverage.json",
+          "method": "duplicate_of"
+        }
+      ],
+      "current_sha256": "6ef55d8a24729db900339d696cb084d16ce4c0dfa92b83151a939cb870f4a989",
+      "archived": false
+    },
+    {
+      "path": "完整備課網站驗收/2026-09-16-波段主線/native-sandbox-game/01-sandbox-start.png",
+      "bytes": 102628,
+      "extension": ".png",
+      "sha256": "f13ec34ff8b72d7268ce46d938a77fe48581969575ced9ad4d5b60821e191d31",
+      "original_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/native-sandbox-game/01-sandbox-start.png",
+      "current_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/native-sandbox-game/01-sandbox-start.png",
+      "coverage": [
+        {
+          "report": "visual-coverage.json",
+          "method": "duplicate"
+        }
+      ],
+      "current_sha256": "f13ec34ff8b72d7268ce46d938a77fe48581969575ced9ad4d5b60821e191d31",
+      "archived": false
+    },
+    {
+      "path": "完整備課網站驗收/2026-09-16-波段主線/native-sandbox-game/result.json",
+      "bytes": 1595,
+      "extension": ".json",
+      "sha256": "ed901e4f838e44a51de4fb38d93dc2707f2edee98cd1b40f01ce2af2da86542f",
+      "original_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/native-sandbox-game/result.json",
+      "current_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/native-sandbox-game/result.json",
+      "coverage": [
+        {
+          "report": "history-coverage.json",
+          "method": "full_text"
+        }
+      ],
+      "current_sha256": "ed901e4f838e44a51de4fb38d93dc2707f2edee98cd1b40f01ce2af2da86542f",
+      "archived": false
+    },
+    {
+      "path": "完整備課網站驗收/2026-09-16-波段主線/native-sandbox-game/tested-course.html",
+      "bytes": 731810,
+      "extension": ".html",
+      "sha256": "6ef55d8a24729db900339d696cb084d16ce4c0dfa92b83151a939cb870f4a989",
+      "original_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/native-sandbox-game/tested-course.html",
+      "current_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/native-sandbox-game/tested-course.html",
+      "coverage": [
+        {
+          "report": "history-html-coverage.json",
+          "method": "duplicate_of"
+        }
+      ],
+      "current_sha256": "6ef55d8a24729db900339d696cb084d16ce4c0dfa92b83151a939cb870f4a989",
+      "archived": false
+    },
+    {
+      "path": "完整備課網站驗收/2026-09-16-波段主線/native-tool-evidence.json",
+      "bytes": 3030,
+      "extension": ".json",
+      "sha256": "4fb277323c99d08d0c69a7ad135abd0da1e5bbb6ac081470359daf1a2a93009b",
+      "original_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/native-tool-evidence.json",
+      "current_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/native-tool-evidence.json",
+      "coverage": [
+        {
+          "report": "history-coverage.json",
+          "method": "full_text"
+        }
+      ],
+      "current_sha256": "4fb277323c99d08d0c69a7ad135abd0da1e5bbb6ac081470359daf1a2a93009b",
+      "archived": false
+    },
+    {
+      "path": "完整備課網站驗收/2026-09-16-波段主線/native-ui-verification.json",
+      "bytes": 993,
+      "extension": ".json",
+      "sha256": "1162903c52cb33184a7d06ae7ebffe8dac9b4e3d55df0ea0600c131f8bbef163",
+      "original_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/native-ui-verification.json",
+      "current_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/native-ui-verification.json",
+      "coverage": [
+        {
+          "report": "history-coverage.json",
+          "method": "duplicate_of"
+        }
+      ],
+      "current_sha256": "1162903c52cb33184a7d06ae7ebffe8dac9b4e3d55df0ea0600c131f8bbef163",
+      "archived": false
+    },
+    {
+      "path": "完整備課網站驗收/2026-09-16-波段主線/owner-requirements-audit.md",
+      "bytes": 8560,
+      "extension": ".md",
+      "sha256": "6b4c8cb392956c8829ddc57e4d0fa4d6e40897b9cc3ec59c0ff389af1319a225",
+      "original_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/owner-requirements-audit.md",
+      "current_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/owner-requirements-audit.md",
+      "coverage": [
+        {
+          "report": "history-coverage.json",
+          "method": "full_text"
+        }
+      ],
+      "current_sha256": "6b4c8cb392956c8829ddc57e4d0fa4d6e40897b9cc3ec59c0ff389af1319a225",
+      "archived": false
+    },
+    {
+      "path": "完整備課網站驗收/2026-09-16-波段主線/platform-capabilities.md",
+      "bytes": 4943,
+      "extension": ".md",
+      "sha256": "2c2b1e76c425908a1a731fd5e7d13b65b4291f9b192a0f4085d89c11fe26efaf",
+      "original_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/platform-capabilities.md",
+      "current_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/platform-capabilities.md",
+      "coverage": [
+        {
+          "report": "history-coverage.json",
+          "method": "full_text"
+        }
+      ],
+      "current_sha256": "2c2b1e76c425908a1a731fd5e7d13b65b4291f9b192a0f4085d89c11fe26efaf",
+      "archived": false
+    },
+    {
+      "path": "完整備課網站驗收/2026-09-16-波段主線/sandbox-game-verification/01-sandbox-start.png",
+      "bytes": 102628,
+      "extension": ".png",
+      "sha256": "f13ec34ff8b72d7268ce46d938a77fe48581969575ced9ad4d5b60821e191d31",
+      "original_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/sandbox-game-verification/01-sandbox-start.png",
+      "current_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/sandbox-game-verification/01-sandbox-start.png",
+      "coverage": [
+        {
+          "report": "visual-coverage.json",
+          "method": "duplicate"
+        }
+      ],
+      "current_sha256": "f13ec34ff8b72d7268ce46d938a77fe48581969575ced9ad4d5b60821e191d31",
+      "archived": false
+    },
+    {
+      "path": "完整備課網站驗收/2026-09-16-波段主線/sandbox-game-verification/README.md",
+      "bytes": 1595,
+      "extension": ".md",
+      "sha256": "b79221673bbeb77ecf281b1b54066e0432b62af5a2f06da72124889fd98bd5e4",
+      "original_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/sandbox-game-verification/README.md",
+      "current_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/sandbox-game-verification/README.md",
+      "coverage": [
+        {
+          "report": "history-coverage.json",
+          "method": "full_text"
+        }
+      ],
+      "current_sha256": "b79221673bbeb77ecf281b1b54066e0432b62af5a2f06da72124889fd98bd5e4",
+      "archived": false
+    },
+    {
+      "path": "完整備課網站驗收/2026-09-16-波段主線/sandbox-game-verification/result.json",
+      "bytes": 1623,
+      "extension": ".json",
+      "sha256": "eac0c54429e48b5c48b471fd2df18852e8691078cc88085f5b263af217e63de2",
+      "original_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/sandbox-game-verification/result.json",
+      "current_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/sandbox-game-verification/result.json",
+      "coverage": [
+        {
+          "report": "history-coverage.json",
+          "method": "full_text"
+        }
+      ],
+      "current_sha256": "eac0c54429e48b5c48b471fd2df18852e8691078cc88085f5b263af217e63de2",
+      "archived": false
+    },
+    {
+      "path": "完整備課網站驗收/2026-09-16-波段主線/sandbox-game-verification/tested-course.html",
+      "bytes": 731440,
+      "extension": ".html",
+      "sha256": "510879463221213e4f65e8c14b11886261f90519c74b0948d667235b2d9ff62e",
+      "original_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/sandbox-game-verification/tested-course.html",
+      "current_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/sandbox-game-verification/tested-course.html",
+      "coverage": [
+        {
+          "report": "history-html-coverage.json",
+          "method": "duplicate_of"
+        }
+      ],
+      "current_sha256": "510879463221213e4f65e8c14b11886261f90519c74b0948d667235b2d9ff62e",
+      "archived": false
+    },
+    {
+      "path": "完整備課網站驗收/2026-09-16-波段主線/source-freeze.json",
+      "bytes": 353,
+      "extension": ".json",
+      "sha256": "a8915d472ff0c291260a393c7bbe5af1e1efeffa10b4e6566ab6118a0565de56",
+      "original_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/source-freeze.json",
+      "current_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/source-freeze.json",
+      "coverage": [
+        {
+          "report": "history-coverage.json",
+          "method": "full_text"
+        }
+      ],
+      "current_sha256": "a8915d472ff0c291260a393c7bbe5af1e1efeffa10b4e6566ab6118a0565de56",
+      "archived": false
+    },
+    {
+      "path": "完整備課網站驗收/Version11-驗收紀錄.md",
+      "bytes": 3241,
+      "extension": ".md",
+      "sha256": "1e33abf64757a58cbf1e36d22f7fe4999d291e456fa5768788651d3b28c1d181",
+      "original_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/Version11-驗收紀錄.md",
+      "current_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/Version11-驗收紀錄.md",
+      "coverage": [
+        {
+          "report": "history-coverage.json",
+          "method": "full_text"
+        }
+      ],
+      "current_sha256": "1e33abf64757a58cbf1e36d22f7fe4999d291e456fa5768788651d3b28c1d181",
+      "archived": false
+    },
+    {
+      "path": "完整備課網站驗收/Version8-驗收紀錄.md",
+      "bytes": 2332,
+      "extension": ".md",
+      "sha256": "1ac049ff4ad9e0b5f34327bf765ccc67f4ef070b50be2f473fb1c2062f401d4f",
+      "original_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/Version8-驗收紀錄.md",
+      "current_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/Version8-驗收紀錄.md",
+      "coverage": [
+        {
+          "report": "history-coverage.json",
+          "method": "full_text"
+        }
+      ],
+      "current_sha256": "1ac049ff4ad9e0b5f34327bf765ccc67f4ef070b50be2f473fb1c2062f401d4f",
+      "archived": false
+    },
+    {
+      "path": "完整備課網站驗收/Version9-驗收紀錄.md",
+      "bytes": 3466,
+      "extension": ".md",
+      "sha256": "50ae1ad22fb3df0a9a41d213090ee08a5fd025b7d3d5811f7969615978af7be8",
+      "original_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/Version9-驗收紀錄.md",
+      "current_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/Version9-驗收紀錄.md",
+      "coverage": [
+        {
+          "report": "history-coverage.json",
+          "method": "full_text"
+        }
+      ],
+      "current_sha256": "50ae1ad22fb3df0a9a41d213090ee08a5fd025b7d3d5811f7969615978af7be8",
+      "archived": false
+    },
+    {
+      "path": "完整備課網站驗收/archive-verification.json",
+      "bytes": 442,
+      "extension": ".json",
+      "sha256": "2c8bb1d47aa0e7a403305ff354079ee15f58954dcb18db3f01a7cb8c9a19215c",
+      "original_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/archive-verification.json",
+      "current_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/archive-verification.json",
+      "coverage": [
+        {
+          "report": "history-coverage.json",
+          "method": "duplicate_of"
+        }
+      ],
+      "current_sha256": "2c8bb1d47aa0e7a403305ff354079ee15f58954dcb18db3f01a7cb8c9a19215c",
+      "archived": false
+    },
+    {
+      "path": "完整備課網站驗收/artifact-receipt.md",
+      "bytes": 2707,
+      "extension": ".md",
+      "sha256": "17aeed08c54727768ca2e033961de18f0c13c2cbc389bbb009b129e67c0914be",
+      "original_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/artifact-receipt.md",
+      "current_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/artifact-receipt.md",
+      "coverage": [
+        {
+          "report": "history-coverage.json",
+          "method": "full_text"
+        }
+      ],
+      "current_sha256": "17aeed08c54727768ca2e033961de18f0c13c2cbc389bbb009b129e67c0914be",
+      "archived": false
+    },
+    {
+      "path": "完整備課網站驗收/native-readback.html",
+      "bytes": 492191,
+      "extension": ".html",
+      "sha256": "63ce67b97590405f0a6f29e4e2514dad5a76ec1569d5aff83d732533e950bf3a",
+      "original_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/native-readback.html",
+      "current_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/native-readback.html",
+      "coverage": [
+        {
+          "report": "history-html-coverage.json",
+          "method": "full_dom_script_layered_comparison"
+        }
+      ],
+      "current_sha256": "63ce67b97590405f0a6f29e4e2514dad5a76ec1569d5aff83d732533e950bf3a",
+      "archived": false
+    },
+    {
+      "path": "完整備課網站驗收/native-tool-evidence.json",
+      "bytes": 2823,
+      "extension": ".json",
+      "sha256": "9eedf03b55986753f0e536885e1aa69787e42d87027d7186270b22329cb85b37",
+      "original_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/native-tool-evidence.json",
+      "current_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/native-tool-evidence.json",
+      "coverage": [
+        {
+          "report": "history-coverage.json",
+          "method": "full_text"
+        }
+      ],
+      "current_sha256": "9eedf03b55986753f0e536885e1aa69787e42d87027d7186270b22329cb85b37",
+      "archived": false
+    },
+    {
+      "path": "完整備課網站驗收/native-ui-verification.json",
+      "bytes": 950,
+      "extension": ".json",
+      "sha256": "47e5c6a044a397e4e8b8ea3866eff34b5e9cb8aef7592b91e4d73d053652803c",
+      "original_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/native-ui-verification.json",
+      "current_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/native-ui-verification.json",
+      "coverage": [
+        {
+          "report": "history-coverage.json",
+          "method": "full_text"
+        }
+      ],
+      "current_sha256": "47e5c6a044a397e4e8b8ea3866eff34b5e9cb8aef7592b91e4d73d053652803c",
+      "archived": false
+    },
+    {
+      "path": "完整備課網站驗收/source-preservation.json",
+      "bytes": 567,
+      "extension": ".json",
+      "sha256": "a3079b57526f8fe3582ea3eb18c57d465d1f5dea43fb5716f7b3049ce9955df8",
+      "original_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/source-preservation.json",
+      "current_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/source-preservation.json",
+      "coverage": [
+        {
+          "report": "history-coverage.json",
+          "method": "full_text"
+        }
+      ],
+      "current_sha256": "a3079b57526f8fe3582ea3eb18c57d465d1f5dea43fb5716f7b3049ce9955df8",
+      "archived": false
+    },
+    {
+      "path": "完整備課網站驗收/structure-verification.json",
+      "bytes": 2066,
+      "extension": ".json",
+      "sha256": "107b90910b54dce5f4820616dc4e475a81c52bb82cde481ab9907cf78bf63d3a",
+      "original_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/structure-verification.json",
+      "current_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/structure-verification.json",
+      "coverage": [
+        {
+          "report": "history-coverage.json",
+          "method": "full_text"
+        }
+      ],
+      "current_sha256": "107b90910b54dce5f4820616dc4e475a81c52bb82cde481ab9907cf78bf63d3a",
+      "archived": false
+    },
+    {
+      "path": "完整備課網站驗收/ui-verification.json",
+      "bytes": 946,
+      "extension": ".json",
+      "sha256": "bcb073f5883512a7df9320b4e3d59822e0fe5037e62391588fcb59edbc192f2a",
+      "original_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/ui-verification.json",
+      "current_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/ui-verification.json",
+      "coverage": [
+        {
+          "report": "history-coverage.json",
+          "method": "duplicate_of"
+        }
+      ],
+      "current_sha256": "bcb073f5883512a7df9320b4e3d59822e0fe5037e62391588fcb59edbc192f2a",
+      "archived": false
+    },
+    {
+      "path": "文案與待補資訊.md",
+      "bytes": 3503,
+      "extension": ".md",
+      "sha256": "f50020c14bae816c4439b7fe20373f123cba2dddc7c36c73b0ad59395c13a8e7",
+      "original_path": "docs/self-media/lecture/新手投資講座/文案與待補資訊.md",
+      "current_path": "docs/self-media/lecture/新手投資講座/archive/舊提案/文案與待補資訊.md",
+      "coverage": [
+        {
+          "report": "root-coverage.json",
+          "method": "full_text"
+        }
+      ],
+      "current_sha256": "a6362d84ceab07c8133716eb2cc758e13d8b90f1c603afad1f3f76a1f7ae0100",
+      "archived": true
+    },
+    {
+      "path": "新手投資講座-01-股票還是公司.png",
+      "bytes": 352084,
+      "extension": ".png",
+      "sha256": "598e0375575c5cf8d7d8d540a5db178799368278c4c18199989c0fae1a400d14",
+      "original_path": "docs/self-media/lecture/新手投資講座/新手投資講座-01-股票還是公司.png",
+      "current_path": "docs/self-media/lecture/新手投資講座/新手投資講座-01-股票還是公司.png",
+      "coverage": [
+        {
+          "report": "visual-coverage.json",
+          "method": "full_image_visual"
+        }
+      ],
+      "current_sha256": "aa56bcd62380d49426cecaf1d29c416ee4154eb9b96bf38c2a5115c0662bb2fd",
+      "archived": false
+    },
+    {
+      "path": "新手投資講座-02-課後一個月練習.png",
+      "bytes": 395436,
+      "extension": ".png",
+      "sha256": "ecdc441f4626aa0e4444a114073304b2e114f0c25fa7cbe58fc3064a20eb25c1",
+      "original_path": "docs/self-media/lecture/新手投資講座/新手投資講座-02-課後一個月練習.png",
+      "current_path": "docs/self-media/lecture/新手投資講座/新手投資講座-02-課後一個月練習.png",
+      "coverage": [
+        {
+          "report": "visual-coverage.json",
+          "method": "full_image_visual"
+        }
+      ],
+      "current_sha256": "0146a5d676759e4fadb3340aaa40773776445f218544b6ea7c55f4b6d918cbd3",
+      "archived": false
+    },
+    {
+      "path": "新手投資講座-報名資訊.html",
+      "bytes": 8734,
+      "extension": ".html",
+      "sha256": "f509f94655b8f55e685f1047ed9d839f8f1da9d8c3b405612155e8b166a34bf4",
+      "original_path": "docs/self-media/lecture/新手投資講座/新手投資講座-報名資訊.html",
+      "current_path": "docs/self-media/lecture/新手投資講座/新手投資講座-報名資訊.html",
+      "coverage": [
+        {
+          "report": "html-coverage.json",
+          "method": "HTMLParser 全 DOM 文本/屬性與 script 分層；collapsed 內容保留；非瀏覽器 computed visibility"
+        }
+      ],
+      "current_sha256": "1b3a13a28a4e3660e65e2e1867410d070ac46765b04e768465df28350429155d",
+      "archived": false
+    },
+    {
+      "path": "新手投資講座-對外招生版.html",
+      "bytes": 44009,
+      "extension": ".html",
+      "sha256": "ae4d46044b73ae4f40e2facd646e1b7d09e6c39f6c2f50bde60553878df94f9c",
+      "original_path": "docs/self-media/lecture/新手投資講座/新手投資講座-對外招生版.html",
+      "current_path": "docs/self-media/lecture/新手投資講座/新手投資講座-對外招生版.html",
+      "coverage": [
+        {
+          "report": "html-coverage.json",
+          "method": "HTMLParser 全 DOM 文本/屬性與 script 分層；collapsed 內容保留；非瀏覽器 computed visibility"
+        }
+      ],
+      "current_sha256": "c26cac445291e9695cc77bca754c002049da8ac51f047717321306ab6b3b87f7",
+      "archived": false
+    },
+    {
+      "path": "新手投資講座-招生簡章-150分鐘-2026-09-14.pdf",
+      "bytes": 2500816,
+      "extension": ".pdf",
+      "sha256": "68f8eb88075223598897f3d13997c3394d6c2475d452a4eb444c2b030a2d3113",
+      "original_path": "docs/self-media/lecture/新手投資講座/新手投資講座-招生簡章-150分鐘-2026-09-14.pdf",
+      "current_path": "docs/self-media/lecture/新手投資講座/新手投資講座-招生簡章-150分鐘-2026-09-14.pdf",
+      "coverage": [
+        {
+          "report": "visual-coverage.json",
+          "method": "full_pdf_text+visual"
+        }
+      ],
+      "current_sha256": "d6cec2ae2da04490eeb7424e4200b41219dd36dbf88db5fb064c30aae59ee5a5",
+      "archived": false
+    },
+    {
+      "path": "新手投資講座-招生簡章-2026-09-20.pdf",
+      "bytes": 2500816,
+      "extension": ".pdf",
+      "sha256": "68f8eb88075223598897f3d13997c3394d6c2475d452a4eb444c2b030a2d3113",
+      "original_path": "docs/self-media/lecture/新手投資講座/新手投資講座-招生簡章-2026-09-20.pdf",
+      "current_path": "docs/self-media/lecture/新手投資講座/新手投資講座-招生簡章-2026-09-20.pdf",
+      "coverage": [
+        {
+          "report": "visual-coverage.json",
+          "method": "duplicate"
+        }
+      ],
+      "current_sha256": "d6cec2ae2da04490eeb7424e4200b41219dd36dbf88db5fb064c30aae59ee5a5",
+      "archived": false
+    },
+    {
+      "path": "新手投資講座-招生簡章-90分鐘-2026-09-11.pdf",
+      "bytes": 3082303,
+      "extension": ".pdf",
+      "sha256": "670d44a4bc405208245c396069e3842b65bbe0b827dba168f37e78c109f63e69",
+      "original_path": "docs/self-media/lecture/新手投資講座/新手投資講座-招生簡章-90分鐘-2026-09-11.pdf",
+      "current_path": "docs/self-media/lecture/新手投資講座/archive/舊提案/新手投資講座-招生簡章-90分鐘-2026-09-11.pdf",
+      "coverage": [
+        {
+          "report": "visual-coverage.json",
+          "method": "full_pdf_text+visual"
+        }
+      ],
+      "current_sha256": "670d44a4bc405208245c396069e3842b65bbe0b827dba168f37e78c109f63e69",
+      "archived": true
+    },
+    {
+      "path": "新手投資講座-招生簡章-PDF版.html",
+      "bytes": 14436,
+      "extension": ".html",
+      "sha256": "da4cc34c48ce036ceeeb387797ef3aa9304bf1fc5b1da8c6f8f7d72f9e1d0673",
+      "original_path": "docs/self-media/lecture/新手投資講座/新手投資講座-招生簡章-PDF版.html",
+      "current_path": "docs/self-media/lecture/新手投資講座/新手投資講座-招生簡章-PDF版.html",
+      "coverage": [
+        {
+          "report": "html-coverage.json",
+          "method": "HTMLParser 全 DOM 文本/屬性與 script 分層；collapsed 內容保留；非瀏覽器 computed visibility"
+        }
+      ],
+      "current_sha256": "b37499a5c442da112ec1a533faac4f41e1d2eaa1abeb534b592576e536d9ceaa",
+      "archived": false
+    },
+    {
+      "path": "新手投資講座-持倉看板.html",
+      "bytes": 11651,
+      "extension": ".html",
+      "sha256": "ee799a01af0626c2caafaf9e8ecb549433df57dda133626cd23a5633102e5aa3",
+      "original_path": "docs/self-media/lecture/新手投資講座/新手投資講座-持倉看板.html",
+      "current_path": "docs/self-media/lecture/新手投資講座/新手投資講座-持倉看板.html",
+      "coverage": [
+        {
+          "report": "html-coverage.json",
+          "method": "HTMLParser 全 DOM 文本/屬性與 script 分層；collapsed 內容保留；非瀏覽器 computed visibility"
+        }
+      ],
+      "current_sha256": "ee799a01af0626c2caafaf9e8ecb549433df57dda133626cd23a5633102e5aa3",
+      "archived": false
+    },
+    {
+      "path": "新手投資講座-課程內容.html",
+      "bytes": 10173,
+      "extension": ".html",
+      "sha256": "00653d24493ed48265c5a6851cd8418c887274a3f291644c8f7be91b54a85ee9",
+      "original_path": "docs/self-media/lecture/新手投資講座/新手投資講座-課程內容.html",
+      "current_path": "docs/self-media/lecture/新手投資講座/新手投資講座-課程內容.html",
+      "coverage": [
+        {
+          "report": "html-coverage.json",
+          "method": "HTMLParser 全 DOM 文本/屬性與 script 分層；collapsed 內容保留；非瀏覽器 computed visibility"
+        }
+      ],
+      "current_sha256": "bf159b9c754bf412a0a931e129976b440a15fd0f039b3f5502034a57a67cd436",
+      "archived": false
+    },
+    {
+      "path": "新手投資講座-講師介紹.html",
+      "bytes": 8797,
+      "extension": ".html",
+      "sha256": "934e67636d93e0e231ef48d3c0f12e54fe81b1160946e0e14debfaace7677b53",
+      "original_path": "docs/self-media/lecture/新手投資講座/新手投資講座-講師介紹.html",
+      "current_path": "docs/self-media/lecture/新手投資講座/新手投資講座-講師介紹.html",
+      "coverage": [
+        {
+          "report": "html-coverage.json",
+          "method": "HTMLParser 全 DOM 文本/屬性與 script 分層；collapsed 內容保留；非瀏覽器 computed visibility"
+        }
+      ],
+      "current_sha256": "ea7b77257afa806abba245c9fd0c2ab66327d634e41fc0f69eb710ff82e581f3",
+      "archived": false
+    },
+    {
+      "path": "新手投資講座-雙海報.html",
+      "bytes": 14718,
+      "extension": ".html",
+      "sha256": "5b51900405bc21dc373f47daae3523465c1fe037fc1f0b45d94627498137ac78",
+      "original_path": "docs/self-media/lecture/新手投資講座/新手投資講座-雙海報.html",
+      "current_path": "docs/self-media/lecture/新手投資講座/新手投資講座-雙海報.html",
+      "coverage": [
+        {
+          "report": "html-coverage.json",
+          "method": "HTMLParser 全 DOM 文本/屬性與 script 分層；collapsed 內容保留；非瀏覽器 computed visibility"
+        }
+      ],
+      "current_sha256": "4da242c7490c1f97d5540a83831164a1b2f8d5bf41f1ac8bc449284720b68fbd",
+      "archived": false
+    },
+    {
+      "path": "與邀課方會議提案.md",
+      "bytes": 17241,
+      "extension": ".md",
+      "sha256": "3bbb1e1e7f2b26e5e7bb4d13c838118ed2835a3a91ce227026b1565600ab60a0",
+      "original_path": "docs/self-media/lecture/新手投資講座/與邀課方會議提案.md",
+      "current_path": "docs/self-media/lecture/新手投資講座/archive/舊提案/與邀課方會議提案.md",
+      "coverage": [
+        {
+          "report": "root-coverage.json",
+          "method": "full_text"
+        }
+      ],
+      "current_sha256": "6cefdd5a36fadcab95a57428791ea7becbcf14f5f6cf761bd2e64b6a1fa4eebc",
+      "archived": true
+    },
+    {
+      "path": "課程大框架與轉換設計.md",
+      "bytes": 29324,
+      "extension": ".md",
+      "sha256": "1887b7f47c3728a7fd76848667c390c8f6918d4b2c27da78e64b9102eba281c7",
+      "original_path": "docs/self-media/lecture/新手投資講座/課程大框架與轉換設計.md",
+      "current_path": "docs/self-media/lecture/新手投資講座/archive/舊提案/課程大框架與轉換設計.md",
+      "coverage": [
+        {
+          "report": "root-coverage.json",
+          "method": "full_text"
+        }
+      ],
+      "current_sha256": "fc41bc5d9c5bd1aeecf9b21a940157ef9f19c3b41cdc482b043f6d121e02fb08",
+      "archived": true
+    },
+    {
+      "path": "課程規劃-網頁預覽.html",
+      "bytes": 113234,
+      "extension": ".html",
+      "sha256": "b7c8f089c3bc17904f4862eea42acf6024b417bbefb76840ee21917fa3888dfe",
+      "original_path": "docs/self-media/lecture/新手投資講座/課程規劃-網頁預覽.html",
+      "current_path": "docs/self-media/lecture/新手投資講座/archive/舊提案/課程規劃-網頁預覽.html",
+      "coverage": [
+        {
+          "report": "html-coverage.json",
+          "method": "HTMLParser 全 DOM 文本/屬性與 script 分層；collapsed 內容保留；非瀏覽器 computed visibility"
+        }
+      ],
+      "current_sha256": "499e2a43fa5354fe4e559c5527f8c68f7150b94af8655883aa640279d98e0852",
+      "archived": true
+    },
+    {
+      "path": "講者備忘-與Lily會議.md",
+      "bytes": 1845,
+      "extension": ".md",
+      "sha256": "3e92574d6268f19965bfe97e2ff191e51995f22062d4b04f1840c2aa46ac2d56",
+      "original_path": "docs/self-media/lecture/新手投資講座/講者備忘-與Lily會議.md",
+      "current_path": "docs/self-media/lecture/新手投資講座/archive/舊提案/講者備忘-與Lily會議.md",
+      "coverage": [
+        {
+          "report": "root-coverage.json",
+          "method": "full_text"
+        }
+      ],
+      "current_sha256": "a4d51289e6d06704d36d68b193deb692bc3e8e6920cccb7d62969991922eeda0",
+      "archived": true
+    }
+  ]
+}

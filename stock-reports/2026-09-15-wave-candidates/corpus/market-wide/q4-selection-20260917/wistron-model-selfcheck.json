@@ -1,0 +1,11 @@
+{
+  "checks": [
+    "bear arithmetic and dilution monotonic PASS",
+    "base arithmetic and dilution monotonic PASS",
+    "bull arithmetic and dilution monotonic PASS",
+    "local markdown links exist",
+    "OP and PE sensitivity generated"
+  ],
+  "model_sha256": "5256b241f55094c6a441b8b5220d9178834d75559d10269d06534e3b7e22aa17",
+  "scope": "self-check of arithmetic and local links; not independent semantic signoff"
+}

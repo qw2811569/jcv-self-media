@@ -1,0 +1,14 @@
+{
+  "method": "parse5 DOM heading boundary; original historical block was h4, not details",
+  "originalGameSHA256": "67d41b6074b15e39b388176f4a17f31b3d3a5d82813c4e9c7bdf79ce118e5152",
+  "removed": [
+    {
+      "label": "9/13原90分鐘接續方案（歷史備查）",
+      "start": 17228,
+      "end": 18066,
+      "html": "<h4>9/13原90分鐘接續方案（歷史備查）</h4>\n<p>下表保留2026-09-13(Sun)原教案配時與當時同步紀錄，供查閱設計沿革；9/20不按這張表排課，也不據此另加主案例或進退場分鐘。現行接續為7分鐘AI需求緒論、13分鐘年底觀察、5分鐘本人籌碼，見新版入口。</p>\n<div class=\"tblscroll\"><table><tr><th>經過時間</th><th>主題</th><th>分鐘</th></tr><tr><td>00–15</td><td>本遊戲，已含產業銜接</td><td>15</td></tr><tr><td>15–22</td><td>產業總圖＋四題框架</td><td>7</td></tr><tr><td>22–42</td><td>AI 伺服器→高階 CCL 主案例</td><td>20</td></tr><tr><td>42–49</td><td>重電：不同交付時鐘</td><td>7</td></tr><tr><td>49–61</td><td>進退場優先順序</td><td>12</td></tr><tr><td>61–69</td><td>甲材／乙板條件演練</td><td>8</td></tr><tr><td>69–77</td><td>持倉看板示範</td><td>8</td></tr><tr><td>77–85</td><td>問答</td><td>8</td></tr><tr><td>85–90</td><td>服務與加入方式</td><td>5</td></tr><tr><td>合計</td><td>遊戲取代原 8 分鐘開場，不加到 105 分鐘</td><td>90</td></tr></table></div>\n<p>原「134 還是 100」採購加總算例併入總圖用一張圖短講，完整練習留延伸。當時安排保留20分鐘主案例與12分鐘進退場；此為舊版設計理由，不是本場加時要求。</p>\n"
+    }
+  ],
+  "remainingRuleSections": "Current 15-minute rules, rounds, host lines, arithmetic, role cards and printouts retained",
+  "metadataCorrection": "Removed obsolete sentence pointing to old 90-minute schedule"
+}

@@ -1,0 +1,245 @@
+{
+  "round": "claude-native-interactive-illustrated-2026-09-17",
+  "executed_at": "2026-09-17T15:12:18+08:00",
+  "mode": "native interactive Claude CLI (not --print); Artifact tool present in the session's own tool surface",
+  "model": "claude-opus-5",
+  "prior_round_reference": ".tmp/course-finalize-q4-20260917/claude-native-receipt.json",
+  "constants_not_reused": "the 355/15 wrapper offsets and every sha/byte figure below were MEASURED this round on this round's files. The prior round's numbers were read only as prior art, never copied into this receipt.",
+  "tool_discovery": {
+    "Artifact": "present natively (no ToolSearch needed)",
+    "ArtifactCheck": "NOT AVAILABLE. ToolSearch query 'select:ArtifactCheck' returned verbatim: 'No matching deferred tools found'. No viewer-reachability check was fabricated.",
+    "ArtifactComments": "listed as a deferred tool; not loaded, not used this round",
+    "ArtifactData": "listed as a deferred tool; not loaded, not used this round"
+  },
+  "pre_publish_control": {
+    "call": "Artifact(action=read, url=<long /code/artifact/ URL>) BEFORE publishing",
+    "version_read": "1789610120-f63f",
+    "label_on_record": "V20",
+    "saved_to": "/Users/chenkuichen/.claude/projects/-Users-chenkuichen-app-test/15f7006b-f3b9-4d4a-b52c-7c23a2fb5ce4/tool-results/artifact-145917dc-1789610120-f63f.html",
+    "bytes": 181743,
+    "sha256": "852ff3a3d6bc806ed01b6a1d081c75d7e8f35160a0bf5f639f064943ebf287fb",
+    "header_verbatim": "[Artifact 145917dc-6c65-412d-a76b-b6b77d9a988a (version 1789610120-f63f) — favicon 📈 — owned by you, private; 177.5KB total — full HTML saved to /Users/chenkuichen/.claude/projects/-Users-chenkuichen-app-test/15f7006b-f3b9-4d4a-b52c-7c23a2fb5ce4/tool-results/artifact-145917dc-1789610120-f63f.html — the head below is NOT the whole artifact: build any republish from that file; head follows]",
+    "control_delta_check": "181743 - 181373 (V20's source bytes on record) = 370 = 355 + 15, the same wrapper size measured independently on V21 below",
+    "content_difference_observed": "V20's <header> carried one meta line: 共同價格日 2026-09-15（二） · 研究與講稿更新 2026-09-17（四）. V21 carries the root-final-polish two-line header with three data dates. This is the母稿 change, not a tool-side rewrite."
+  },
+  "artifact_update": {
+    "status": "PUBLISHED_AND_VERIFIED",
+    "artifact_id": "145917dc-6c65-412d-a76b-b6b77d9a988a",
+    "url_requested": "https://claude.ai/code/artifact/145917dc-6c65-412d-a76b-b6b77d9a988a",
+    "url_returned_by_tool": "https://claude.ai/artifact/3WjbBEXSTA64UWSrJWL1Qm",
+    "same_artifact": "yes — the read of the short URL returns artifact id 145917dc-6c65-412d-a76b-b6b77d9a988a. No second page was created.",
+    "call": "Artifact(action=publish, url=<long /code/artifact/ URL>, file_path=/Users/chenkuichen/app/test/docs/self-media/lecture/新手投資講座/奎叔完整備課-2026-09-15.html) — no title, no favicon, no capabilities, no contract, no files, no pin",
+    "publish_result_verbatim": "Published /Users/chenkuichen/app/test/docs/self-media/lecture/新手投資講座/奎叔完整備課-2026-09-15.html at https://claude.ai/artifact/3WjbBEXSTA64UWSrJWL1Qm (Version 21)",
+    "new_version_label": "Version 21",
+    "new_version_id": "1789629111-7eff",
+    "previous_version_id": "1789610120-f63f",
+    "live_subscription_note_verbatim": "Live subscription: arming in the background — not connected yet, so this is not a watch until `status` shows it connected",
+    "watch_claimed": false
+  },
+  "tool_size_limit_probe": {
+    "question_asked": "does the Artifact tool accept a 1.79 MB single page with 7 inline JPEG data URIs?",
+    "method": "published the real source unchanged and read the result; no guessing, no pre-emptive shrinking",
+    "source_bytes_offered": 1789898,
+    "result": "ACCEPTED. No rejection, no warning, no truncation. Documented page limit is 16 MB; this page is 1.79 MB, about 11% of it.",
+    "compression_or_image_reduction_performed": false,
+    "source_file_modified": false
+  },
+  "source": {
+    "path": "docs/self-media/lecture/新手投資講座/奎叔完整備課-2026-09-15.html",
+    "bytes": 1789898,
+    "sha256": "95f3b1d38a0747ae482706c6f4dff0310664ff910257181380447e270b257338",
+    "sha256_matches_root_ui_verification_json": true,
+    "root_ui_verification_private_entry": {
+      "bytes": 1789898,
+      "sha256": "95f3b1d38a0747ae482706c6f4dff0310664ff910257181380447e270b257338"
+    },
+    "inline_images": 7,
+    "inline_image_type": "image/jpeg (all 7; each decodes and starts with the ffd8ff JPEG SOI magic)",
+    "decoded_image_bytes_total": 1168829
+  },
+  "readback": {
+    "method_A_path_read": {
+      "call": "Artifact(action=read, url=<long URL>, path=index.html)",
+      "saved_to": "/private/tmp/claude-501/-Users-chenkuichen-app-test/15f7006b-f3b9-4d4a-b52c-7c23a2fb5ce4/scratchpad/artifact-files/145917dc-6c65-412d-a76b-b6b77d9a988a/index.html",
+      "server_reported_bytes": 1790268,
+      "server_reported_sha256": "4692d7de909e940791999cae72489bf2d6f6bf2938f0e7e9a2ac7251970f3e20",
+      "server_reported_version": "1789629111-7eff",
+      "locally_measured_bytes": 1790268,
+      "locally_measured_sha256": "4692d7de909e940791999cae72489bf2d6f6bf2938f0e7e9a2ac7251970f3e20"
+    },
+    "method_B_full_read": {
+      "call": "Artifact(action=read, url=https://claude.ai/artifact/3WjbBEXSTA64UWSrJWL1Qm)",
+      "saved_to": "/Users/chenkuichen/.claude/projects/-Users-chenkuichen-app-test/15f7006b-f3b9-4d4a-b52c-7c23a2fb5ce4/tool-results/artifact-145917dc-1789629111-7eff.html",
+      "bytes": 1790268,
+      "sha256": "4692d7de909e940791999cae72489bf2d6f6bf2938f0e7e9a2ac7251970f3e20"
+    },
+    "two_paths_byte_identical": true,
+    "note": "byte-identical means the two files compare equal as raw bytes, not merely equal in length"
+  },
+  "wrapper_offsets_MEASURED_this_round": {
+    "method": "python3 on raw bytes: readback.count(source) for occurrence count, readback.find(source) for the index, then slice prefix/suffix and sha256 the middle slice",
+    "source_occurrence_count_in_readback": 1,
+    "first_occurrence_index": 355,
+    "prefix_bytes": 355,
+    "suffix_bytes": 15,
+    "sum_check": "355 + 1789898 + 15 = 1790268 == readback bytes (True)",
+    "middle_slice_sha256": "95f3b1d38a0747ae482706c6f4dff0310664ff910257181380447e270b257338",
+    "middle_slice_byte_equal_to_source": true,
+    "prefix_verbatim": "<!doctype html><html><head><meta charset=utf8><meta name=viewport content=\"width=device-width,initial-scale=1\"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>\n",
+    "suffix_verbatim": "\n</body></html>",
+    "interpretation": "the service adds exactly a 355-byte prefix and a 15-byte suffix and leaves the source untouched in between. The 1.79 MB body, including all 7 base64 blobs, survives unmodified."
+  },
+  "inline_image_byte_equality": {
+    "method": "regex-extract every data:image/<type>;base64,<payload> from source and from readback, compare the base64 TEXT for equality, then base64-decode both and compare the decoded bytes and sha256",
+    "count_in_source": 7,
+    "count_in_readback": 7,
+    "all_identical": true,
+    "images": [
+      {
+        "index": 0,
+        "type": "jpeg",
+        "b64_chars": 189744,
+        "decoded_bytes": 142306,
+        "decoded_sha256_prefix": "ab05877f0fc6a94d",
+        "identical": true
+      },
+      {
+        "index": 1,
+        "type": "jpeg",
+        "b64_chars": 226844,
+        "decoded_bytes": 170131,
+        "decoded_sha256_prefix": "aedd029b81e9e4bf",
+        "identical": true
+      },
+      {
+        "index": 2,
+        "type": "jpeg",
+        "b64_chars": 230420,
+        "decoded_bytes": 172815,
+        "decoded_sha256_prefix": "bdcc7619082664b9",
+        "identical": true
+      },
+      {
+        "index": 3,
+        "type": "jpeg",
+        "b64_chars": 240892,
+        "decoded_bytes": 180668,
+        "decoded_sha256_prefix": "2f12896b60c5d2a3",
+        "identical": true
+      },
+      {
+        "index": 4,
+        "type": "jpeg",
+        "b64_chars": 243508,
+        "decoded_bytes": 182629,
+        "decoded_sha256_prefix": "44d45c8f8d4ebcdb",
+        "identical": true
+      },
+      {
+        "index": 5,
+        "type": "jpeg",
+        "b64_chars": 180220,
+        "decoded_bytes": 135163,
+        "decoded_sha256_prefix": "accc60c86cfa4140",
+        "identical": true
+      },
+      {
+        "index": 6,
+        "type": "jpeg",
+        "b64_chars": 246824,
+        "decoded_bytes": 185117,
+        "decoded_sha256_prefix": "4de7019c96d0ce7d",
+        "identical": true
+      }
+    ],
+    "cross_check_against_build_manifest": "6 of the 7 decoded sha256 values match the display-tier renders recorded in .tmp/course-illustrated-20260917/pre-round2/source-manifest.json (cooling bdcc7619, human-ai ab05877f, materials 4de7019c, memory accc60c8, network aedd029b, power 2f12896b). The 7th (44d45c8f, 182629 bytes) is the remaining display-tier asset; that manifest copy is pre-round2 and was read as corroboration only, not as this round's oracle."
+  },
+  "owner_and_visibility_verbatim": {
+    "read_header_after_publish": "[Artifact 145917dc-6c65-412d-a76b-b6b77d9a988a (version 1789629111-7eff) — favicon 📈 — owned by you, private; 1.7MB total — full HTML saved to /Users/chenkuichen/.claude/projects/-Users-chenkuichen-app-test/15f7006b-f3b9-4d4a-b52c-7c23a2fb5ce4/tool-results/artifact-145917dc-1789629111-7eff.html — the head below is NOT the whole artifact: build any republish from that file; head follows]",
+    "stored_settings_line_verbatim": "[Stored for the live version, as the artifact service holds it: no contract pin · no runtime capabilities declared.]",
+    "gallery_listing_verbatim": "- (mine) 九月底到十二月：從產業變化，找到值得追的股價空間｜私人備課 — https://claude.ai/artifact/3WjbBEXSTA64UWSrJWL1Qm — favicon 📈 — updated 2026-09-17",
+    "files_scope_listing_verbatim": "this artifact is a single page with no separately published files, so there is no file list; read the page itself",
+    "owner": "you (the publishing CLI OAuth identity)",
+    "visibility": "private",
+    "favicon": "📈 (unchanged; no favicon was passed on the republish)",
+    "title_unchanged_from_V20": true,
+    "share_scope_changed": false,
+    "made_public": false,
+    "login_changed": false,
+    "capabilities_changed": false,
+    "contract_changed": false,
+    "new_artifact_created": false,
+    "second_page_created": false
+  },
+  "root_final_polish_crosscheck": {
+    "doc_read": ".tmp/course-illustrated-20260917/root-final-polish.md",
+    "read_before_publishing": true,
+    "items": [
+      {
+        "item": "金融 PB 正5–23% 依新增共通刻度應是估值1而非0，總分4→5",
+        "verdict": "PRESENT in the published source",
+        "evidence_verbatim": "需求1 · 盈利證據1 · Q4催化1 · 現價估值1 · 證據完整1 / 5/10（五維皆已評） / 凱基同口徑比較約5–23%，是正空間但未達40%，依共同刻度估值給1分。"
+      },
+      {
+        "item": "催化1/2 與 證據完整1 定義對齊已有案例",
+        "verdict": "PRESENT — the #scoring-method rubric now carries explicit 0/1/2 wording per dimension",
+        "evidence_verbatim": "Q4催化 1分＝例行營運可追，新增事件時點或增量待確認；2分＝有具名事件與可核對時點。證據完整 1分＝有外部參照，期間、方法或獨立性仍有缺口。現價估值 1分＝有空間，但沒跨過四成；2分＝同窗基準空間跨過四成。",
+        "scale_consistency_spot_check": "緯創 +47.05% → 估值2；智邦 +39.39% → 估值1；奇鋐 +28.24% → 估值1；金融 5–23% → 估值1. The 金融 cell's 依共同刻度 reference resolves to the 現價估值 row of that rubric, so it is no longer a dangling term."
+      },
+      {
+        "item": "奇鋐投影換成正向多平台需求句",
+        "verdict": "PRESENT in the projection deck (分享教材/classroom.html), which is where 投影 slides live",
+        "evidence_verbatim": "輝達GPU、Google TPU等客製ASIC平台，都有散熱需求。",
+        "not_a_contradiction_note": "The private 備課 page still carries 不是需求乘以三 three times. That is deliberate and not a missed edit: those three are the teacher-side anti-double-counting explanations in the Q&A card, the avc-evidence card and the sectors prose. The private page has no .slide markup at all (grep for class=\"slide\" returns 0); its 26 occurrences of 投影 all refer to the pen-game projection toggle. Only classroom.html holds the 21 deck slides, and that is the surface root asked to turn positive."
+      },
+      {
+        "item": "頁首只留三個資料日期，製作細節留索引",
+        "verdict": "PRESENT",
+        "evidence_verbatim": "<div class=\"meta\">候選比較價 2026-09-16（三） · 研究與講稿更新 2026-09-17（四）</div><div class=\"meta\">候選個股：2026-09-16（三）收盤；金控PB教學例：2026-09-15（二）收盤；全市場初篩：2026-09-15（二）。</div>",
+        "note": "three data dates on the second meta line (candidate 9/16, PB teaching example 9/15, full-market screen 9/15). No build hashes, manifest ids or production details in the header."
+      }
+    ],
+    "numbers_and_models_unchanged": {
+      "claim_by_root": "數字與模型未變",
+      "how_checked": "node .tmp/course-illustrated-20260917/claude-content-check.mjs run against the exact file that was published",
+      "result": "68 passed, 0 failed",
+      "second_witness": "root-ui-verification.json records 60 checks with an empty errors array, and its files.private sha256 equals the sha256 of the file this round published — so that browser-side verification ran on this exact byte sequence, not an earlier draft"
+    },
+    "point_by_point_response": "All four narrow edits accepted. No rebuttal raised. No contradiction found, so nothing was escalated to root and nothing in the deliverable was edited."
+  },
+  "explicit_separation_of_claims": {
+    "verified_this_round": [
+      "the tool accepted a 1.79 MB page with 7 inline JPEGs and returned Version 21",
+      "the stored page reads back through two independent tool paths, byte-identical to each other",
+      "the stored page contains the source's 1789898 bytes contiguously and unmodified, wrapped by a measured 355-byte prefix and 15-byte suffix",
+      "all 7 inline JPEG data URIs survive with identical base64 text and identical decoded bytes",
+      "the read header and the gallery listing both report owner=you and private"
+    ],
+    "NOT_verified_this_round": [
+      "that root's Chrome session can open the page. That is viewer access, a separate question from tool-side storage, and it was deliberately not touched.",
+      "the owning account's identity, organization or workspace",
+      "the canonical viewer route the web app currently serves",
+      "anything about the public VM deployment, which root owns"
+    ],
+    "why_they_stay_separate": "the prior round's acceptance record states root tried both the long and the short URL in Chrome on 2026-09-17 and both returned Page not found, while the browser login is a Pro account and the CLI subscription is max. A tool-side save proves storage; it cannot prove a different browser identity can reach it. ArtifactCheck, which might have probed reachability, is not available in this session — confirmed, not assumed."
+  },
+  "actions_not_taken": [
+    "did not change login or switch accounts",
+    "did not change share scope",
+    "did not make the artifact public",
+    "did not create a second or public copy",
+    "did not change capabilities or pin a contract",
+    "did not pass a title or favicon override",
+    "did not edit the source HTML",
+    "did not compress or downsample any image",
+    "did not edit the deliverable or any teaching material",
+    "did not commit, did not push",
+    "did not touch the VM or the public release (root owns that)"
+  ],
+  "not_done": [
+    "no research redone; no formal teaching material edited this round",
+    "Notion untouched",
+    "viewer 404 in root's Chrome NOT resolved and NOT investigated further",
+    "no human-timed rehearsal of the class"
+  ]
+}

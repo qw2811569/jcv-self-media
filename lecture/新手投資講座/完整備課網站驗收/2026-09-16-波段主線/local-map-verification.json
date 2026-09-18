@@ -1,0 +1,14 @@
+{
+  "status": "PASS",
+  "checks": [
+    "all scheduled teaching totals 75, game is first 15 minutes of the first 40, clock and percentages consistent, ten-minute intermission",
+    "ten-area map visible outside archive and research status present",
+    "all ten industry questions open and close",
+    "new industry content included in primary search",
+    "desktop and 375px map, all cards without horizontal overflow",
+    "full capacitor teaching card preserved as optional reading without old scheduled time",
+    "full archive payload unchanged from v11; model checked against current canonical lock in main UI test"
+  ],
+  "errors": [],
+  "scope": "local Chromium; no claim of live classroom timing or authenticated viewer clicks"
+}

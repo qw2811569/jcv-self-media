@@ -1,0 +1,27 @@
+NEGATIVE_BASELINE_TREE_REJECTED
+index.html: OK
+course/index.html: OK
+host/index.html: OK
+signup/index.html: OK
+dashboard/index.html: OK
+materials/after-class.html: OK
+materials/classroom.html: OK
+materials/pen-market-game.html: OK
+NEGATIVE_BASELINE_REJECTED
+NEGATIVE_ARCHIVE_REJECTED
+NEGATIVE_MISSING_MEMBER_REJECTED
+NEGATIVE_DUPLICATE_MEMBER_REJECTED
+NEGATIVE_SYMLINK_REJECTED
+NEGATIVE_MANIFEST_REJECTED
+NEGATIVE_CONTENT_HASH_REJECTED
+index.html: OK
+course/index.html: OK
+host/index.html: OK
+signup/index.html: OK
+dashboard/index.html: OK
+materials/after-class.html: OK
+materials/classroom.html: OK
+materials/pen-market-game.html: OK
+ROLLED_BACK /var/www/invest-class-public/releases/9cb4dcf9f599e484b50ce2b491a751cb14c7c129c506c2de6cd9ed1b851b3c9d
+NEGATIVE_POST_SWITCH_ROLLBACK_PASS
+REPLAY_PASS 18867f39e6025543e58189fe010e4b6c75c259565c429e2e777fe15ed7206f8a stage=/tmp/course-share-replay.47TSck

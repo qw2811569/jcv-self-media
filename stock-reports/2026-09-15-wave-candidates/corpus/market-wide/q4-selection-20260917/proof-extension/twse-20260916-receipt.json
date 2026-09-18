@@ -1,0 +1,5 @@
+{
+  "file": "raw/twse-20260916.json",
+  "url": "https://www.twse.com.tw/exchangeReport/MI_INDEX?response=json&date=20260916&type=ALLBUT0999",
+  "sha256": "dd50d0643280c00a256a7f105782ad8f2a420afc659f4c9ad5caa242bb3389ff"
+}

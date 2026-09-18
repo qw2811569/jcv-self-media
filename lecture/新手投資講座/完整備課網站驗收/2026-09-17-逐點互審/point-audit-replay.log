@@ -1,0 +1,33 @@
+{"status": "PASS", "mode": "archive", "allowlisted_files": 9, "private_marker_tokens": 10}
+NEGATIVE_BASELINE_TREE_REJECTED
+course/index.html: OK
+dashboard/index.html: OK
+host/index.html: OK
+index.html: OK
+materials/after-class.html: OK
+materials/classroom.html: OK
+materials/market-observer.html: OK
+materials/pen-market-game.html: OK
+signup/index.html: OK
+{"status": "PASS", "mode": "stage", "allowlisted_files": 9, "private_marker_tokens": 10}
+NEGATIVE_PRIVATE_STAGE_REJECTED
+NEGATIVE_EXTRA_STAGE_REJECTED
+NEGATIVE_PRESERVED_ASSET_REJECTED
+NEGATIVE_BASELINE_REJECTED
+NEGATIVE_ARCHIVE_REJECTED
+NEGATIVE_MISSING_MEMBER_REJECTED
+NEGATIVE_DUPLICATE_MEMBER_REJECTED
+NEGATIVE_SYMLINK_REJECTED
+NEGATIVE_MANIFEST_REJECTED
+NEGATIVE_CONTENT_HASH_REJECTED
+course/index.html: OK
+dashboard/index.html: OK
+host/index.html: OK
+index.html: OK
+materials/after-class.html: OK
+materials/classroom.html: OK
+materials/market-observer.html: OK
+materials/pen-market-game.html: OK
+signup/index.html: OK
+NEGATIVE_POST_SWITCH_ROLLBACK_PASS
+REPLAY_PASS ee47f0f7686cf46a6a231f59e294f6da2047589842fb08e7c954b819e9159259 stage=/tmp/course-rebuild-replay.yFrIZ0

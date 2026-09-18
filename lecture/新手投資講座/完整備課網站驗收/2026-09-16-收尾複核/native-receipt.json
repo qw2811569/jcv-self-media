@@ -1,0 +1,12 @@
+{
+  "version": 17,
+  "version_id": "1789550682-6c28",
+  "artifact_id": "145917dc-6c65-412d-a76b-b6b77d9a988a",
+  "source_sha256": "4497e28239b597dadfd47eb30c454f03541ddb6ab0a22667e1abac89bd6bab8b",
+  "source_bytes": 759542,
+  "readback_bytes": 759912,
+  "source_offset": 355,
+  "exact_containment": true,
+  "visibility": "private per native tool receipt",
+  "native_viewer_clicked": false
+}

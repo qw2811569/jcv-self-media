@@ -1,0 +1,49 @@
+{
+  "status": "PUBLISHED_AND_LIVE_VERIFIED",
+  "recorded_at": "2026-09-16T16:48:44.653265+08:00",
+  "methodology": [
+    "live-ssh",
+    "real-https-Chrome-desktop-mobile-viewport",
+    "screenshot-visual-review"
+  ],
+  "bundle_sha256": "f7f3e4ad85a9306bf1f43869df8fda11057af54a91dfae4144a31526841a54fd",
+  "live_release": "/var/www/invest-class-public/releases/f7f3e4ad85a9306bf1f43869df8fda11057af54a91dfae4144a31526841a54fd",
+  "rollback_release": "/var/www/invest-class-public/releases/18867f39e6025543e58189fe010e4b6c75c259565c429e2e777fe15ed7206f8a",
+  "exact_public_html_files": 9,
+  "full_live_tree_verified_files": 15,
+  "preserved_assets_verified": 6,
+  "http_sha_matches": 9,
+  "viewport_widths": [
+    1440,
+    375
+  ],
+  "browser_pageerrors": 0,
+  "flows": [
+    "five public entry pages and after-class navigation",
+    "course to classroom to game popup and timer",
+    "deck keyboard End",
+    "after-class expand/collapse and valid/invalid valuation inputs",
+    "after-class to market observer",
+    "1975 unique codes and 60 official market-industry groups",
+    "search and market/industry filters",
+    "5/20/60 windows and change sorting",
+    "pagination back/next",
+    "no-results state and disabled pagination",
+    "missing values display",
+    "reset and no document-wide horizontal overflow"
+  ],
+  "visual_review": "Viewed desktop/mobile observer screenshots; filter controls readable and contained",
+  "limits": [
+    "No physical phone or iPhone Safari test",
+    "No human classroom timing rehearsal",
+    "UI verification is not validation of every underlying investment claim"
+  ],
+  "evidence": [
+    "vm-publish.log",
+    "vm-publish-readback.log",
+    "live-verification.json",
+    "live-verification-run.log",
+    "live-after-1440.png",
+    "live-after-375.png"
+  ]
+}

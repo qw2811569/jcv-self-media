@@ -1,0 +1,13 @@
+{
+  "status": "PASS",
+  "target": ".tmp/course-evidence-closure-20260915/native-readback.html",
+  "checks": [
+    "30 stocks: all seven price, relative-return, activity and revenue cells match frozen canonical values",
+    "9 stocks: all 72 flow, holding change and denominator cells match canonical values, including five-day selling",
+    "all category filters, empty state and reset work",
+    "date labels, source links, duplicate IDs and internal anchors checked",
+    "375px evidence tables scroll internally without whole-page overflow"
+  ],
+  "errors": [],
+  "scope": "actual local browser interaction and source parity; not authenticated native-viewer click testing"
+}

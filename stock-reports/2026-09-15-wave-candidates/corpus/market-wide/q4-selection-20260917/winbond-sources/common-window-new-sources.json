@@ -1,0 +1,44 @@
+[
+  {
+    "file": "cna-20260806-outlook.html",
+    "url": "https://www.cna.com.tw/news/afe/202608060211.aspx",
+    "bytes": 114962,
+    "sha256": "f2e5558c25a9aa1887cc94c53c1d018d7f23591d03746fba03c138f616feb6be",
+    "fetched_at": "2026-09-17T01:08:36.903209+00:00"
+  },
+  {
+    "file": "cna-20260210-capacity.html",
+    "url": "https://www.cna.com.tw/news/afe/202602100223.aspx",
+    "bytes": 114314,
+    "sha256": "f5dc18eef2a9b51461bd2c1165f4598e3a71a28606cd5f382af374d805f49a9a",
+    "fetched_at": "2026-09-17T01:08:37.109241+00:00"
+  },
+  {
+    "file": "cnyes-20260806-management.html",
+    "url": "https://anuenews.cnyes.com/news/id/6562687",
+    "bytes": 209784,
+    "sha256": "47f53eeca7c2a926f8c71fff9ab7eef7a2619994ebc06753074b6cfbae12a046",
+    "fetched_at": "2026-09-17T01:08:37.939018+00:00"
+  },
+  {
+    "file": "official-16nm-product-20251203.html",
+    "url": "https://www.winbond.com/hq/about-winbond/news-and-events/news/2025_1203_winbond_8gb_ddr4_dram_16nm_industrial_embedded.html?__locale=en",
+    "bytes": 51141,
+    "sha256": "dadce370e9f8925f0fe9be1005fc56510a540490b8af4daa2d6f46e03c3a9732",
+    "fetched_at": "2026-09-17T01:08:38.771925+00:00"
+  },
+  {
+    "file": "winbond-acquisition-20260916.html",
+    "url": "https://www.winbond.com.tw/hq/about-winbond/news-and-events/news/news00590.html?__locale=zh_TW",
+    "bytes": 48726,
+    "sha256": "a910037390ed33bd2579bbd589434f47159a56da7bff2edef20a8a2b8c1f5eb5",
+    "fetched_at": "2026-09-17T01:10:58.921621+00:00"
+  },
+  {
+    "file": "infineon-acquisition-20260916.html",
+    "url": "https://www.infineon.com/press-release/2026/infpr202609-140",
+    "bytes": 1512694,
+    "sha256": "e4a0f91938d4d7fa832a0f4ce4c1ab49672838e4efa651d0ddd9b5675daad83d",
+    "fetched_at": "2026-09-17T01:11:00.501494+00:00"
+  }
+]

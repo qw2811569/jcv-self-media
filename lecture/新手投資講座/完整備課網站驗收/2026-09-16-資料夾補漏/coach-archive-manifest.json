@@ -1,0 +1,36 @@
+{
+  "old_path": "docs/self-media/lecture/新手投資講座/台股下半年實戰-奎叔私人備課教練.html",
+  "new_path": "docs/self-media/lecture/新手投資講座/archive/舊教案/台股下半年實戰-奎叔私人備課教練.html",
+  "old_sha256": "4390bafdf01e81eb86b32cda4427226201923de504f799fea8d41d17f1f533b7",
+  "new_sha256": "b90e8061d58833de99028601f5908dcc4e2057588e50f57d1e68a151bad286ba",
+  "body_equal_excluding_entry_banner": true,
+  "main_html_modified_by_this_task": false,
+  "historical_receipts_rewritten": false,
+  "files": [
+    {
+      "path": "docs/self-media/lecture/新手投資講座/archive/舊教案/台股下半年實戰-奎叔私人備課教練.html",
+      "sha256": "b90e8061d58833de99028601f5908dcc4e2057588e50f57d1e68a151bad286ba",
+      "bytes": 362357
+    },
+    {
+      "path": "docs/self-media/lecture/新手投資講座/sync-pen-coach-appendix.mjs",
+      "sha256": "3fdda81cfd4aa0ab73b9f51ee917cbaf01b3768f1c90b66e480f90a8db8ef49c",
+      "bytes": 369
+    },
+    {
+      "path": "docs/self-media/lecture/新手投資講座/verify-private-coach.mjs",
+      "sha256": "4a6802c76263b6a480a5a3bd866284215d7c69f6a1dfc313087a0eb6b579dcc2",
+      "bytes": 8862
+    },
+    {
+      "path": "docs/self-media/lecture/新手投資講座/check-prep-sync.mjs",
+      "sha256": "1b5b86c907cadfbc0f02376b84b00b56ca9e29b8e2b430895566db91066de010",
+      "bytes": 3360
+    },
+    {
+      "path": "docs/self-media/podcast/產業地圖/verify-course-timing-sync.mjs",
+      "sha256": "3ab0c6bb354c3ebe829af212f664458a9ab75327a61fbb0459a2609595184204",
+      "bytes": 630
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "checks": [
+    "Public PE link on slide",
+    "Expanded model table contained 375",
+    "Expanded model table contained 1440",
+    "20 direction rows",
+    "Invalid price rejected \"\"",
+    "Invalid price rejected \"-1\"",
+    "Reset returns current lesson case",
+    "No script errors"
+  ],
+  "errors": [],
+  "scope": "Current local rendering; no native or hosted claim"
+}

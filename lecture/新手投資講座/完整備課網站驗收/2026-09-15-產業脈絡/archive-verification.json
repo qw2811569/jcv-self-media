@@ -1,0 +1,13 @@
+{
+  "status": "PASS",
+  "legacy_source_sha256": "fac4460b5bc832b65242ed429412bb353945f1cdee874562929d71e021b046cb",
+  "checks": [
+    "full original source preserved",
+    "old card and checklist keys unchanged",
+    "old card content readable",
+    "old content excluded from main search",
+    "375px no overflow",
+    "no legacy script execution or external requests"
+  ],
+  "scope": "Seeded local browser, not user saved data inspection"
+}

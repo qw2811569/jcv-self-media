@@ -1,0 +1,13 @@
+{
+  "checked_at": "2026-09-16T05:43:23.632135+08:00",
+  "artifact_version": 12,
+  "source_sha256": "510879463221213e4f65e8c14b11886261f90519c74b0948d667235b2d9ff62e",
+  "source_matches_published_receipt": true,
+  "browser_runtime_initialized": true,
+  "browser_list": [],
+  "native_viewer_click_test": "blocked_no_connected_browser",
+  "next_action": "Connect a supported browser signed into the owning Claude account; then agent performs viewer interaction tests.",
+  "user_connection_request_sent": true,
+  "human_rehearsal": "not_performed",
+  "repeat_local_test_run": false
+}

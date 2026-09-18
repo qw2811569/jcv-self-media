@@ -1,0 +1,425 @@
+{
+  "scope": "root HTML/edm HTML/assets CSS MJS SVG/root MJS CJS，排除完整備課網站驗收子目錄",
+  "files": [
+    {
+      "path": "docs/self-media/lecture/新手投資講座/LINE講座海報-直式.html",
+      "sha256": "18398485c08f2cb4a9dfab2bd565d069ed03ddd3433e826456abdf15f953a4f3",
+      "bytes": 12783,
+      "full_bytes_read": true,
+      "method": "HTMLParser 全 DOM 文本/屬性與 script 分層；collapsed 內容保留；非瀏覽器 computed visibility",
+      "visible_text_chars": 844,
+      "scripts": [],
+      "local_missing": [],
+      "scope": "現行承諾、配時、角色、場地、入口與動態文案；歷史稿完整抽取且比對歸檔，不把舊研究重驗稱作完成"
+    },
+    {
+      "path": "docs/self-media/lecture/新手投資講座/assets/invest-class-v2.css",
+      "sha256": "ba7cc8721e403613be88357724c6486be42c012a655abc87b81e9454ca5faed3",
+      "bytes": 84368,
+      "full_bytes_read": true,
+      "method": "完整位元讀取，所有982個selector/rule與content/url/@import全文提取檢視",
+      "scope": "樣式/列印/reduced-motion/媒體查詢；無金融或場地正文；未重跑外觀驗收"
+    },
+    {
+      "path": "docs/self-media/lecture/新手投資講座/assets/invest-class-v2.mjs",
+      "sha256": "02204d2f3699b05bc0f8cc386661896254ada9739c5e32d55e1d86211989c1b3",
+      "bytes": 15495,
+      "full_bytes_read": true,
+      "method": "完整源码閱讀",
+      "scope": "入口/持久化/教材同步/匯出契約及驗收聲明；未執行腳本"
+    },
+    {
+      "path": "docs/self-media/lecture/新手投資講座/assets/legendflow-wordmark-bone.svg",
+      "sha256": "03dbbc9ca07b5915469ae70a0c8c881e0cd4812c9c5edf56e433f10ee3433c2d",
+      "bytes": 300,
+      "full_bytes_read": true,
+      "method": "完整源码閱讀",
+      "scope": "入口/持久化/教材同步/匯出契約及驗收聲明；未執行腳本"
+    },
+    {
+      "path": "docs/self-media/lecture/新手投資講座/assets/legendflow-wordmark-ink.svg",
+      "sha256": "6f7b907ce36341b294d22a2a106f81b8fc4b3ecb05eb34267e560b13030cd42f",
+      "bytes": 300,
+      "full_bytes_read": true,
+      "method": "完整源码閱讀",
+      "scope": "入口/持久化/教材同步/匯出契約及驗收聲明；未執行腳本"
+    },
+    {
+      "path": "docs/self-media/lecture/新手投資講座/assets/pretext-v1.mjs",
+      "sha256": "c85e755d86d33718e66978d18a2733eb5d11cf44747f58846bd390ed0d6f24e7",
+      "bytes": 30602,
+      "full_bytes_read": true,
+      "method": "完整位元讀取與 export/字串/依赖掃描；minified 第三方排版庫不作逐演算法正確性審計",
+      "scope": "無課程正文；Unicode分段/測寬/換行"
+    },
+    {
+      "path": "docs/self-media/lecture/新手投資講座/check-pen-market-game.mjs",
+      "sha256": "61fc2ac98cf8fff8461829e82bcf66a78379c18ce19258bec9c3ee6048a7eb00",
+      "bytes": 4907,
+      "full_bytes_read": true,
+      "method": "完整源码閱讀",
+      "scope": "入口/持久化/教材同步/匯出契約及驗收聲明；未執行腳本"
+    },
+    {
+      "path": "docs/self-media/lecture/新手投資講座/check-prep-sync.mjs",
+      "sha256": "07d83289ad6e6d6aa5baa5d63801c6f33f84744c699e1ca7c2f7bb6f06aa2625",
+      "bytes": 3268,
+      "full_bytes_read": true,
+      "method": "完整源码閱讀",
+      "scope": "入口/持久化/教材同步/匯出契約及驗收聲明；未執行腳本"
+    },
+    {
+      "path": "docs/self-media/lecture/新手投資講座/edm/台股下半年波段實戰分享會-EDM-1080x1920.html",
+      "sha256": "3848d60a00e4782a8c3701568b360483d22d201c968056f0ffeaa79b5be1397d",
+      "bytes": 11859,
+      "full_bytes_read": true,
+      "method": "HTMLParser 全 DOM 文本/屬性與 script 分層；collapsed 內容保留；非瀏覽器 computed visibility",
+      "visible_text_chars": 805,
+      "scripts": [
+        {
+          "index": 0,
+          "chars": 299,
+          "sha256": "d1f2a2b8e4342dee955c48b5060d64f81a3a1b62af433b5b6dd918eb26851fb8"
+        }
+      ],
+      "local_missing": [],
+      "scope": "現行承諾、配時、角色、場地、入口與動態文案；歷史稿完整抽取且比對歸檔，不把舊研究重驗稱作完成"
+    },
+    {
+      "path": "docs/self-media/lecture/新手投資講座/render-materials.mjs",
+      "sha256": "c0514c28864191a72540eaf403fd8a641206a460056de37c58a7de15af809293",
+      "bytes": 4914,
+      "full_bytes_read": true,
+      "method": "完整源码閱讀",
+      "scope": "入口/持久化/教材同步/匯出契約及驗收聲明；未執行腳本"
+    },
+    {
+      "path": "docs/self-media/lecture/新手投資講座/shot-line.mjs",
+      "sha256": "269152c91358d0d903a1a726fe0e6de2b966107052684c25912cb05f2e2229ac",
+      "bytes": 138,
+      "full_bytes_read": true,
+      "method": "完整源码閱讀",
+      "scope": "入口/持久化/教材同步/匯出契約及驗收聲明；未執行腳本"
+    },
+    {
+      "path": "docs/self-media/lecture/新手投資講座/shot.mjs",
+      "sha256": "ca932d7b3163f6b170d4b4fb260f49db93f9097c5825dee0015d8659312c2988",
+      "bytes": 140,
+      "full_bytes_read": true,
+      "method": "完整源码閱讀",
+      "scope": "入口/持久化/教材同步/匯出契約及驗收聲明；未執行腳本"
+    },
+    {
+      "path": "docs/self-media/lecture/新手投資講座/sync-current-prep-game.mjs",
+      "sha256": "2c20d8c640a405f42c01da76c247beb10c006ea09c0a5e77be41fb694a7732dd",
+      "bytes": 3789,
+      "full_bytes_read": true,
+      "method": "完整源码閱讀",
+      "scope": "稽核中root新增；已完整讀新主稿遊戲原件/embedded投影同步與來源hash，未執行"
+    },
+    {
+      "path": "docs/self-media/lecture/新手投資講座/sync-pen-coach-appendix.mjs",
+      "sha256": "5531009e218db31cf8f66fbe35e4dd9a86a9d28370d28322e7f226d748098adb",
+      "bytes": 3210,
+      "full_bytes_read": true,
+      "method": "完整源码閱讀",
+      "scope": "入口/持久化/教材同步/匯出契約及驗收聲明；未執行腳本"
+    },
+    {
+      "path": "docs/self-media/lecture/新手投資講座/sync-pen-projection.mjs",
+      "sha256": "f2f24510c86dd7c5a3296076611b05aefc322c4ef0014043d567a9b7a038e1fd",
+      "bytes": 1035,
+      "full_bytes_read": true,
+      "method": "完整源码閱讀",
+      "scope": "入口/持久化/教材同步/匯出契約及驗收聲明；未執行腳本"
+    },
+    {
+      "path": "docs/self-media/lecture/新手投資講座/verify-pen-market-projection.cjs",
+      "sha256": "443e7ab9e62a50265163fa852eb922e2c27809809e1c6fd48ff2f17268628841",
+      "bytes": 6077,
+      "full_bytes_read": true,
+      "method": "完整源码閱讀",
+      "scope": "入口/持久化/教材同步/匯出契約及驗收聲明；未執行腳本"
+    },
+    {
+      "path": "docs/self-media/lecture/新手投資講座/verify-private-coach.mjs",
+      "sha256": "95f6786e7605baf9898c1c473e65b86fa1e7298a246d747972e1ef312eeb36a5",
+      "bytes": 8343,
+      "full_bytes_read": true,
+      "method": "完整源码閱讀",
+      "scope": "入口/持久化/教材同步/匯出契約及驗收聲明；未執行腳本"
+    },
+    {
+      "path": "docs/self-media/lecture/新手投資講座/一支筆市場遊戲-投影版.html",
+      "sha256": "78e9278578e7bd1da365793b65673f583f3b8783ebb51f2f5d8575f03277d1c0",
+      "bytes": 29045,
+      "full_bytes_read": true,
+      "method": "HTMLParser 全 DOM 文本/屬性與 script 分層；collapsed 內容保留；非瀏覽器 computed visibility",
+      "visible_text_chars": 2411,
+      "scripts": [
+        {
+          "index": 0,
+          "chars": 4085,
+          "sha256": "3da0d366c6abdf9f7aa8594513100dece11b52c2966d81f91d66b77a54992e98"
+        }
+      ],
+      "local_missing": [],
+      "scope": "現行承諾、配時、角色、場地、入口與動態文案；歷史稿完整抽取且比對歸檔，不把舊研究重驗稱作完成"
+    },
+    {
+      "path": "docs/self-media/lecture/新手投資講座/台股下半年實戰-奎叔私人備課教練.html",
+      "sha256": "5f2f9234040c88b6bf39608bf42a3315c74c7276cda80aea95acfe3456d0261c",
+      "bytes": 362156,
+      "full_bytes_read": true,
+      "method": "HTMLParser 全 DOM 文本/屬性與 script 分層；collapsed 內容保留；非瀏覽器 computed visibility",
+      "visible_text_chars": 87555,
+      "scripts": [
+        {
+          "index": 0,
+          "chars": 6619,
+          "sha256": "f7cb936a70e7ee9b45ed4149a531d588948941a81118993d35fae104417e2010"
+        }
+      ],
+      "local_missing": [],
+      "scope": "現行承諾、配時、角色、場地、入口與動態文案；歷史稿完整抽取且比對歸檔，不把舊研究重驗稱作完成"
+    },
+    {
+      "path": "docs/self-media/lecture/新手投資講座/奎叔完整備課-2026-09-15.html",
+      "sha256": "2c9dbbe16c57d032a619d9e48e9a34c606f9cf267a101fb7f675d346771ad3c1",
+      "bytes": 732039,
+      "full_bytes_read": true,
+      "method": "HTMLParser 全 DOM 文本/屬性與 script 分層；collapsed 內容保留；非瀏覽器 computed visibility",
+      "visible_text_chars": 70934,
+      "scripts": [
+        {
+          "index": 0,
+          "type": "application/json",
+          "id": "pen-projection-html",
+          "chars": 29114,
+          "sha256": "8bb657e527234d66df9ea1b81c05b2d78bbbe5b218ac26d190c75a8e65a32fd1"
+        },
+        {
+          "index": 1,
+          "chars": 7372,
+          "sha256": "60726b1eb78dd47df8caf7937fe6da2fca26e37521ae903ba240818ae23e478c"
+        },
+        {
+          "index": 2,
+          "chars": 661,
+          "sha256": "680dde19d20efa69dd0fe5c22ce7bc2b7c86e5f8a91cf7cebf2c7dddc7841855"
+        },
+        {
+          "index": 3,
+          "type": "application/json",
+          "id": "locked-data",
+          "chars": 11238,
+          "sha256": "27bd95ab84e4c8354c43164f9399ad029ff480fe3889f65f3994c71c2ace40ee"
+        },
+        {
+          "index": 4,
+          "type": "application/json",
+          "id": "archive-raw-html",
+          "chars": 266518,
+          "sha256": "79a71c96dda71afcbcc0e3204256cc7ecdba07dab188c892fa57a9b250645f60"
+        },
+        {
+          "index": 5,
+          "type": "application/json",
+          "id": "archive-card-labels",
+          "chars": 142,
+          "sha256": "74a4e2caf54491acc1962db864aec00151f65db8328233915ab4aeea3b77ba18"
+        },
+        {
+          "index": 6,
+          "type": "application/json",
+          "id": "archive-checklist-labels",
+          "chars": 1071,
+          "sha256": "5a0ed753370deeab7512a39ca152484a4730c3bd82236ddd8d1cde6bd8eed8aa"
+        },
+        {
+          "index": 7,
+          "chars": 15773,
+          "sha256": "469dbf7f7243c0e2aaa627116a92484219c0480b3806f5ca516fc0999bfb0ee0"
+        }
+      ],
+      "local_missing": [],
+      "scope": "現行承諾、配時、角色、場地、入口與動態文案；歷史稿完整抽取且比對歸檔，不把舊研究重驗稱作完成"
+    },
+    {
+      "path": "docs/self-media/lecture/新手投資講座/新手投資講座-報名資訊.html",
+      "sha256": "f509f94655b8f55e685f1047ed9d839f8f1da9d8c3b405612155e8b166a34bf4",
+      "bytes": 8734,
+      "full_bytes_read": true,
+      "method": "HTMLParser 全 DOM 文本/屬性與 script 分層；collapsed 內容保留；非瀏覽器 computed visibility",
+      "visible_text_chars": 987,
+      "scripts": [
+        {
+          "index": 0,
+          "chars": 433,
+          "sha256": "463feaf78f793de202db953cf0f09b0d429af7294b624166d7c0314cd2f582f5"
+        },
+        {
+          "index": 1,
+          "type": "module",
+          "src": "/invest-class/assets/invest-class-v2.mjs",
+          "chars": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "local_missing": [],
+      "scope": "現行承諾、配時、角色、場地、入口與動態文案；歷史稿完整抽取且比對歸檔，不把舊研究重驗稱作完成"
+    },
+    {
+      "path": "docs/self-media/lecture/新手投資講座/新手投資講座-對外招生版.html",
+      "sha256": "ae4d46044b73ae4f40e2facd646e1b7d09e6c39f6c2f50bde60553878df94f9c",
+      "bytes": 44009,
+      "full_bytes_read": true,
+      "method": "HTMLParser 全 DOM 文本/屬性與 script 分層；collapsed 內容保留；非瀏覽器 computed visibility",
+      "visible_text_chars": 5834,
+      "scripts": [
+        {
+          "index": 0,
+          "chars": 433,
+          "sha256": "463feaf78f793de202db953cf0f09b0d429af7294b624166d7c0314cd2f582f5"
+        },
+        {
+          "index": 1,
+          "type": "module",
+          "src": "/invest-class/assets/invest-class-v2.mjs",
+          "chars": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "local_missing": [],
+      "scope": "現行承諾、配時、角色、場地、入口與動態文案；歷史稿完整抽取且比對歸檔，不把舊研究重驗稱作完成"
+    },
+    {
+      "path": "docs/self-media/lecture/新手投資講座/新手投資講座-招生簡章-PDF版.html",
+      "sha256": "da4cc34c48ce036ceeeb387797ef3aa9304bf1fc5b1da8c6f8f7d72f9e1d0673",
+      "bytes": 14436,
+      "full_bytes_read": true,
+      "method": "HTMLParser 全 DOM 文本/屬性與 script 分層；collapsed 內容保留；非瀏覽器 computed visibility",
+      "visible_text_chars": 1166,
+      "scripts": [],
+      "local_missing": [],
+      "scope": "現行承諾、配時、角色、場地、入口與動態文案；歷史稿完整抽取且比對歸檔，不把舊研究重驗稱作完成"
+    },
+    {
+      "path": "docs/self-media/lecture/新手投資講座/新手投資講座-持倉看板.html",
+      "sha256": "ee799a01af0626c2caafaf9e8ecb549433df57dda133626cd23a5633102e5aa3",
+      "bytes": 11651,
+      "full_bytes_read": true,
+      "method": "HTMLParser 全 DOM 文本/屬性與 script 分層；collapsed 內容保留；非瀏覽器 computed visibility",
+      "visible_text_chars": 1250,
+      "scripts": [
+        {
+          "index": 0,
+          "chars": 433,
+          "sha256": "463feaf78f793de202db953cf0f09b0d429af7294b624166d7c0314cd2f582f5"
+        },
+        {
+          "index": 1,
+          "type": "module",
+          "src": "/invest-class/assets/invest-class-v2.mjs",
+          "chars": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "local_missing": [],
+      "scope": "現行承諾、配時、角色、場地、入口與動態文案；歷史稿完整抽取且比對歸檔，不把舊研究重驗稱作完成"
+    },
+    {
+      "path": "docs/self-media/lecture/新手投資講座/新手投資講座-課程內容.html",
+      "sha256": "00653d24493ed48265c5a6851cd8418c887274a3f291644c8f7be91b54a85ee9",
+      "bytes": 10173,
+      "full_bytes_read": true,
+      "method": "HTMLParser 全 DOM 文本/屬性與 script 分層；collapsed 內容保留；非瀏覽器 computed visibility",
+      "visible_text_chars": 1397,
+      "scripts": [
+        {
+          "index": 0,
+          "chars": 433,
+          "sha256": "463feaf78f793de202db953cf0f09b0d429af7294b624166d7c0314cd2f582f5"
+        },
+        {
+          "index": 1,
+          "type": "module",
+          "src": "/invest-class/assets/invest-class-v2.mjs",
+          "chars": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "local_missing": [],
+      "scope": "現行承諾、配時、角色、場地、入口與動態文案；歷史稿完整抽取且比對歸檔，不把舊研究重驗稱作完成"
+    },
+    {
+      "path": "docs/self-media/lecture/新手投資講座/新手投資講座-講師介紹.html",
+      "sha256": "ea7b77257afa806abba245c9fd0c2ab66327d634e41fc0f69eb710ff82e581f3",
+      "bytes": 8833,
+      "full_bytes_read": true,
+      "method": "HTMLParser 全 DOM 文本/屬性與 script 分層；collapsed 內容保留；非瀏覽器 computed visibility",
+      "visible_text_chars": 1041,
+      "scripts": [
+        {
+          "index": 0,
+          "chars": 433,
+          "sha256": "463feaf78f793de202db953cf0f09b0d429af7294b624166d7c0314cd2f582f5"
+        },
+        {
+          "index": 1,
+          "type": "module",
+          "src": "/invest-class/assets/invest-class-v2.mjs",
+          "chars": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "local_missing": [],
+      "scope": "現行承諾、配時、角色、場地、入口與動態文案；歷史稿完整抽取且比對歸檔，不把舊研究重驗稱作完成"
+    },
+    {
+      "path": "docs/self-media/lecture/新手投資講座/新手投資講座-雙海報.html",
+      "sha256": "5b51900405bc21dc373f47daae3523465c1fe037fc1f0b45d94627498137ac78",
+      "bytes": 14718,
+      "full_bytes_read": true,
+      "method": "HTMLParser 全 DOM 文本/屬性與 script 分層；collapsed 內容保留；非瀏覽器 computed visibility",
+      "visible_text_chars": 851,
+      "scripts": [],
+      "local_missing": [],
+      "scope": "現行承諾、配時、角色、場地、入口與動態文案；歷史稿完整抽取且比對歸檔，不把舊研究重驗稱作完成"
+    },
+    {
+      "path": "docs/self-media/lecture/新手投資講座/課程規劃-網頁預覽.html",
+      "sha256": "b7c8f089c3bc17904f4862eea42acf6024b417bbefb76840ee21917fa3888dfe",
+      "bytes": 113234,
+      "full_bytes_read": true,
+      "method": "HTMLParser 全 DOM 文本/屬性與 script 分層；collapsed 內容保留；非瀏覽器 computed visibility",
+      "visible_text_chars": 4757,
+      "scripts": [
+        {
+          "index": 0,
+          "chars": 487,
+          "sha256": "b859b61368cefe1824699640048b3698011bb5f9ede8bcd5e15e4aa00475dcc2"
+        },
+        {
+          "index": 1,
+          "id": "pretext-source",
+          "type": "text/plain",
+          "chars": 30457,
+          "sha256": "1c09c2ded53f5306089744da8a5c794414a7d9264acdb4f8a5eb2499091c9a89"
+        },
+        {
+          "index": 2,
+          "type": "module",
+          "chars": 5963,
+          "sha256": "569d98196906aae5ecefa2a41d4cb8117150b12db25d7c2711590cc696b8ec0d"
+        }
+      ],
+      "local_missing": [],
+      "scope": "現行承諾、配時、角色、場地、入口與動態文案；歷史稿完整抽取且比對歸檔，不把舊研究重驗稱作完成"
+    }
+  ],
+  "count": 28,
+  "browser_test_rerun": false,
+  "financial_research_rerun": false,
+  "scope_note": "稽核快照；public後續授權修正的最終hash另見public-update-manifest.json；root同時修改的主稿以其最終驗收為準。"
+}

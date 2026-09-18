@@ -1,0 +1,64 @@
+{
+  "status": "PASS",
+  "http": [
+    {
+      "url": "https://34-80-207-76.sslip.io/invest-class/",
+      "status": 200,
+      "sha256": "b137f33bd638fcb692ce741ad2e97f27bf4a21c115d78413afc9de5945c82c39"
+    },
+    {
+      "url": "https://34-80-207-76.sslip.io/invest-class/course/",
+      "status": 200,
+      "sha256": "b6e0223dc109d5e5a0fa86efaf22f1b6ba4f93e01f2d8c7d629416fb5cd7f203"
+    },
+    {
+      "url": "https://34-80-207-76.sslip.io/invest-class/host/",
+      "status": 200,
+      "sha256": "8c0552bc23fc5bf14bc02da2d8a02214d76e9ed5d33f1eea88264fb612a6e9e6"
+    },
+    {
+      "url": "https://34-80-207-76.sslip.io/invest-class/signup/",
+      "status": 200,
+      "sha256": "6d55190bc8bb37d4f1bc8d048f697bb9ff41167c025eb5959933ddf2e41378e5"
+    },
+    {
+      "url": "https://34-80-207-76.sslip.io/invest-class/dashboard/",
+      "status": 200,
+      "sha256": "811a0d621aa427c5dae6434dd7f44865402757587fb3379f9929c08cff460822"
+    },
+    {
+      "url": "https://34-80-207-76.sslip.io/invest-class/materials/after-class.html",
+      "status": 200,
+      "sha256": "ac14b7559bee61b9f7cfc3d1d95f1f9db4e281820f08b36dea49f1dd7eeeffe0"
+    },
+    {
+      "url": "https://34-80-207-76.sslip.io/invest-class/materials/classroom.html",
+      "status": 200,
+      "sha256": "5d7eb83a6d5838ea985c123b1a7033cbaa36c8cb9389a1a258b07eb25579447b"
+    },
+    {
+      "url": "https://34-80-207-76.sslip.io/invest-class/materials/pen-market-game.html",
+      "status": 200,
+      "sha256": "78e9278578e7bd1da365793b65673f583f3b8783ebb51f2f5d8575f03277d1c0"
+    }
+  ],
+  "checks": [
+    {
+      "width": 1440,
+      "public_five_pages": "PASS",
+      "course_to_deck_to_game": "PASS",
+      "deck_keyboard": "PASS",
+      "afterclass_toggle_valuation": "PASS",
+      "errors": []
+    },
+    {
+      "width": 375,
+      "public_five_pages": "PASS",
+      "course_to_deck_to_game": "PASS",
+      "deck_keyboard": "PASS",
+      "afterclass_toggle_valuation": "PASS",
+      "errors": []
+    }
+  ],
+  "scope": "Actual public HTTPS pages, Chrome desktop/mobile viewport, not human rehearsal or iPhone Safari"
+}

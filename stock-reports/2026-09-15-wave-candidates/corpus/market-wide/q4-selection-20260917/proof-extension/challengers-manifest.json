@@ -1,0 +1,157 @@
+[
+  {
+    "path": "challengers-assumptions.json",
+    "sha256": "40e51caf5330802d95c8ba104781c95dc50961a64728e525e7bb26216117d14c",
+    "bytes": 6546
+  },
+  {
+    "path": "challengers-browser-extracts.json",
+    "sha256": "a745c27f2b7ef13478600eb6a3e4e5322a880f1bc20c81ca26a05f4ad8883181",
+    "bytes": 1221
+  },
+  {
+    "path": "challengers-build.py",
+    "sha256": "2fe8711654ee78a7379686fe7b4147e2b4de520f9960c1b89d7eb6952aa62187",
+    "bytes": 5403
+  },
+  {
+    "path": "challengers-frozen-inputs.json",
+    "sha256": "b8a63d6c65a559c76df8813f548abb9b908001e13a6fa48aaa5ecc6914476cf9",
+    "bytes": 27662
+  },
+  {
+    "path": "challengers-model-tables.md",
+    "sha256": "632e10e18953934c40b0e3058fa7e9cad9662ceefe87a191c4eafe4b5a5cd982",
+    "bytes": 3828
+  },
+  {
+    "path": "challengers-models.json",
+    "sha256": "9729672947a854e5bae01d264e3e227371b5f237ced21439a80d3c4d5088e128",
+    "bytes": 40531
+  },
+  {
+    "path": "challengers-research.md",
+    "sha256": "df6cea3395b693f0538ec8f8ba71bca0204638d4a82a7bdcab03e6323983cc09",
+    "bytes": 16204
+  },
+  {
+    "path": "challengers-source-receipts.json",
+    "sha256": "0b0ae7017dc0371e4d242c6aab8273cc6cde775eca4e8189c8c5d0d0c001ce55",
+    "bytes": 5738
+  },
+  {
+    "path": "2345/20260506-times.html",
+    "sha256": "75d4e45026cd7ac6c9de35a6c1d6f836d5a19fe6bd8f6f9c422ce494b50699c2",
+    "bytes": 169103
+  },
+  {
+    "path": "2345/20260508-daiwa.html",
+    "sha256": "44a483f9d00051aafaee0b210b5f406e6ebc272d966951f6558ed252ffa1e24f",
+    "bytes": 272678
+  },
+  {
+    "path": "2345/20260611-cna.html",
+    "sha256": "a9cba5fb5a1ed497982894e75d6e1718fcb816fb694ba31f916aa4063ed05450",
+    "bytes": 117186
+  },
+  {
+    "path": "2345/20260806-q2-news.html",
+    "sha256": "51a049ec5bb90119b446c61df33d2925d8e209f4663441fdd874cb1cd398ac81",
+    "bytes": 137656
+  },
+  {
+    "path": "2345/20260911-factset.html",
+    "sha256": "1f2820a2e745eb5a64d538d22fa403ab3716793b412c04d54f3d7fa22d8b2a5a",
+    "bytes": 202205
+  },
+  {
+    "path": "2345/2026Q2.pdf",
+    "sha256": "a86d9fc8fa021373b78d30f7c2838f95010fa794e0198d97bfe035e1f0eff36b",
+    "bytes": 1599584
+  },
+  {
+    "path": "2345/2026Q2.txt",
+    "sha256": "84186dd9fdca8c9839fc9afc78a68e232d029b3c09c9840f172ddd8e7ce3c141",
+    "bytes": 148264
+  },
+  {
+    "path": "2345/financial-extract.txt",
+    "sha256": "a85197abe7e9358f5e3f5b37df27e8ff61de9f009af5dcdc682aa111f22d2731",
+    "bytes": 7870
+  },
+  {
+    "path": "2345/financial-receipt.json",
+    "sha256": "dbead6d5e71a308b39f0b3088b3f79d638da9710542da3d2df5f87e7b9695386",
+    "bytes": 343
+  },
+  {
+    "path": "6781/20260904-cnyes.html",
+    "sha256": "bb1481ea347ae5635b0ef9261fb31e5e264069a50f387fa4dce589bbf22dc0dc",
+    "bytes": 329957
+  },
+  {
+    "path": "6781/20260910-bbu.html",
+    "sha256": "74b9234ba699bcf97143fb28b5dad14a1fd79827586acc9f30093eab491e199f",
+    "bytes": 108325
+  },
+  {
+    "path": "6781/2026Q2.pdf",
+    "sha256": "8ba774e5e1e5faf9337eadddcda3c4b931ab408fd07395e65522ee8fc5e1c526",
+    "bytes": 2252654
+  },
+  {
+    "path": "6781/2026Q2.txt",
+    "sha256": "e12bb09fbcb11622d8a7eb537071542ad056f642907f609c15d44f4a3f6b98b9",
+    "bytes": 121064
+  },
+  {
+    "path": "6781/financial-extract.txt",
+    "sha256": "11f3e785cadb325b5d7258e49a2b6e31e3e9c8e3166aaf4c3ace0bc64e61b15c",
+    "bytes": 7746
+  },
+  {
+    "path": "6781/financial-receipt.json",
+    "sha256": "775a4936c7af586450efb952d584c09636b8976bcc6a5ee71e000c4cd1389a03",
+    "bytes": 343
+  },
+  {
+    "path": "6781/historical-pe.html",
+    "sha256": "25c50694972cf5b0d0d723750ed2d26234c2908b97a24df218214c45fdda9553",
+    "bytes": 51232
+  },
+  {
+    "path": "1560/20260811-presentation.pdf",
+    "sha256": "4c7efae2a9cd1ee85d4e2cde82c2af00f23c8250f03d61848f2e401e2f78027f",
+    "bytes": 7615688
+  },
+  {
+    "path": "1560/20260811-presentation.txt",
+    "sha256": "69294e2834d3e126227b66d97ae427444698dfb9b7a5b29cefbd4b390299c105",
+    "bytes": 14986
+  },
+  {
+    "path": "1560/20260914-forecast.html",
+    "sha256": "6e07f1478a8d7cbaa526024cab380ca4ae40a99a06ce153e2729d62e37964743",
+    "bytes": 266543
+  },
+  {
+    "path": "1560/2026Q2.pdf",
+    "sha256": "6f554b0e9180935ebab5ae90fc009884dec8fef4c1144fb475c175c33a0e8faa",
+    "bytes": 1591064
+  },
+  {
+    "path": "1560/2026Q2.txt",
+    "sha256": "dcf818ea14baa7ff7aac20fbc77c3d6fc7fe71ce282e6c59c0ba85f66db1a82b",
+    "bytes": 127381
+  },
+  {
+    "path": "1560/financial-extract.txt",
+    "sha256": "7f2ed3f26562214bd6d8a2de49e454c35a0db97b6c26429724c17c8f9feb252f",
+    "bytes": 20028
+  },
+  {
+    "path": "1560/financial-receipt.json",
+    "sha256": "b01d030350245252aa05de5984fe4aece83212179a627741df13eef8a2bb805d",
+    "bytes": 343
+  }
+]

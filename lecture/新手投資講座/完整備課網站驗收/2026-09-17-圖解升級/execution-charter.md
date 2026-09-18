@@ -1,0 +1,9 @@
+# 圖解教材發布範圍
+
+使用者已授權完整處理課程、本輪要求VM與Claude原生同步。只替換既有課程靜態成品，保留私人Artifact權限；不新增公開私人備課路徑。
+
+VM實讀current仍指向9f57b9cf56b0a17ff006963242058494ff379785a71ce16fa94133bfcfda9aab。完整原樹hash與HTTP原頁為baseline，僅9個既有公開HTML允許替換；圖片嵌入HTML，其他asset bytes原樣保留。不重啟服務、改nginx或持倉系統。
+
+沿用先前已審發布工具，本輪僅更新artifact命名與實讀baseline，重新做VM replay（含私密外洩、非允許檔案、baseline漂移、hash、切換後rollback反例）。root與Claude核對內容後才切current；先取得replay receipt，發布需同一bundle/script/validator hash。
+
+零停機原子指標切換；保留舊release為回復點。停止條件為baseline漂移、成品/驗證矛盾或rollback失敗。靜態成品通過本機與公開頁驗收，Artifact保存及完整讀回單獨驗。既有Chrome帳號與CLI帳號不一致，不換登入也不公開私人頁。

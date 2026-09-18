@@ -1,0 +1,114 @@
+{
+  "price_date": "2026-09-15(Tue)",
+  "research_date": "2026-09-17(Thu)",
+  "earnings_window": "2026H2–2027H1",
+  "is_backtest": false,
+  "base_scenario_is_not_probability": true,
+  "rows": [
+    {
+      "code": "3231",
+      "name": "緯創",
+      "price": 182.5,
+      "eps": 17.94062071108976,
+      "pe": 15,
+      "value": 269.1093106663464,
+      "gap_pct": 47.457156529504886,
+      "adverse_gap_pct": -43.4460075689256,
+      "upside_gap_pct": 145.90665629038764,
+      "multiple_basis": "同期間具名美銀報導15倍；本輪獨立EPS，含潛在股數",
+      "model": "wistron-forward-model.json"
+    },
+    {
+      "code": "2344",
+      "name": "華邦電",
+      "price": 159.5,
+      "eps": 30.175977055273027,
+      "pe": 8,
+      "value": 241.4078164421842,
+      "gap_pct": 51.35286297315624,
+      "adverse_gap_pct": -27.648597848166567,
+      "upside_gap_pct": 116.0703817564246,
+      "multiple_basis": "8倍是研究假設，另列6倍；不拿TTM分位當前瞻證據",
+      "model": "winbond-common-window.json"
+    },
+    {
+      "code": "3017",
+      "name": "奇鋐",
+      "price": 3115,
+      "eps": 135.71640842342066,
+      "pe": 30,
+      "value": 4071.4922527026197,
+      "gap_pct": 30.70601132271653,
+      "adverse_gap_pct": -31.38918845055143,
+      "upside_gap_pct": 73.12605082069187,
+      "multiple_basis": "具名大和當期報導採30倍；移到共同窗口屬本輪假設",
+      "model": "cooling-common-window.json"
+    },
+    {
+      "code": "6213",
+      "name": "聯茂",
+      "price": 519,
+      "eps": 27.566918902287536,
+      "pe": 25,
+      "value": 689.1729725571884,
+      "gap_pct": 32.788626696953436,
+      "adverse_gap_pct": -51.59087091932821,
+      "upside_gap_pct": 120.54357302416206,
+      "multiple_basis": "25倍為研究假設；外部25倍採不同2027全年窗口",
+      "model": "iteq-common-window.json"
+    },
+    {
+      "code": "6442",
+      "name": "光聖",
+      "price": 1510,
+      "eps": 52.685533081002056,
+      "pe": 35,
+      "value": 1843.9936578350719,
+      "gap_pct": 22.11878528709086,
+      "adverse_gap_pct": -48.119540159655664,
+      "upside_gap_pct": 104.61256883973289,
+      "multiple_basis": "35倍是對較早福邦2026年50倍作折價；非當期共識",
+      "model": "optical-common-window.json"
+    },
+    {
+      "code": "6274",
+      "name": "台燿",
+      "price": 1370,
+      "eps": 54.892759653868815,
+      "pe": 25,
+      "value": 1372.3189913467204,
+      "gap_pct": 0.16926944136645972,
+      "adverse_gap_pct": -50.60582902449298,
+      "upside_gap_pct": 57.34126698511128,
+      "multiple_basis": "25倍為本輪研究假設；外部30倍採不同2027全年窗口",
+      "model": "tuc-forward-model.json"
+    }
+  ],
+  "selection": {
+    "core": [
+      "3231",
+      "2344"
+    ],
+    "challengers": [
+      "3017",
+      "6213",
+      "6442"
+    ],
+    "downgraded": [
+      "6274"
+    ],
+    "valuation_unresolved": [
+      "3443"
+    ],
+    "qualified_2_to_3_month_40pct": []
+  },
+  "model_sha256": {
+    "iteq-common-window.json": "5bded72278d31c86f3c36c832a79952ae3557466a789d2d99a6c84f0cae31dfe",
+    "optical-common-window.json": "1680a4247d590cd278fc35ab25322f5d8dd1bc7eab70484370e58aed85a0a8d6",
+    "asic-common-window.json": "608d4257a8dfe4f9baac06823157415bbb532a115b53de366acdb14b56b01027",
+    "winbond-common-window.json": "b4d6d8fc8fbeba4fefe32c58232785a7b121fb39c2938e804f9406484f77b07b",
+    "cooling-common-window.json": "e2ea9958d939428cc412412929954f3ade1dc3d452a575a7429ca231a9e445a8",
+    "wistron-forward-model.json": "5256b241f55094c6a441b8b5220d9178834d75559d10269d06534e3b7e22aa17",
+    "tuc-forward-model.json": "14ff6947eb7b728b982a34836d09f3f213ffd50182a375ac540bc4ec69ce384b"
+  }
+}

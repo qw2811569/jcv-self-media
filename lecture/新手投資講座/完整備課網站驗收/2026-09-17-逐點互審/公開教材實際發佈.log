@@ -1,0 +1,22 @@
+{"status": "PASS", "mode": "archive", "allowlisted_files": 9, "private_marker_tokens": 10}
+course/index.html: OK
+dashboard/index.html: OK
+host/index.html: OK
+index.html: OK
+materials/after-class.html: OK
+materials/classroom.html: OK
+materials/market-observer.html: OK
+materials/pen-market-game.html: OK
+signup/index.html: OK
+{"status": "PASS", "mode": "stage", "allowlisted_files": 9, "private_marker_tokens": 10}
+course/index.html: OK
+dashboard/index.html: OK
+host/index.html: OK
+index.html: OK
+materials/after-class.html: OK
+materials/classroom.html: OK
+materials/market-observer.html: OK
+materials/pen-market-game.html: OK
+signup/index.html: OK
+{"status": "PASS", "mode": "stage", "allowlisted_files": 9, "private_marker_tokens": 10}
+PUBLISH_PASS /var/www/invest-class-public/releases/9f57b9cf56b0a17ff006963242058494ff379785a71ce16fa94133bfcfda9aab rollback=/var/www/invest-class-public/releases/ee47f0f7686cf46a6a231f59e294f6da2047589842fb08e7c954b819e9159259

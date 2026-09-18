@@ -1,0 +1,1250 @@
+{
+  "deck_sha256": "50d63210695e30190adaeff2111df0ae152c20ee217fca951944a16624a6026e",
+  "viewports": {
+    "1366x768": [
+      {
+        "slide": 1,
+        "heading": "今天怎麼走",
+        "copyFont": "26.637px",
+        "hasFigure": false,
+        "docScroll": 768,
+        "viewportH": 768,
+        "slideBottom": 476.7,
+        "controlsTop": 478.7,
+        "imgH": null,
+        "imgW": null,
+        "natural": null,
+        "checks": {
+          "fits_one_screen": true,
+          "clear_of_controls": true
+        },
+        "failed": []
+      },
+      {
+        "slide": 2,
+        "heading": "一支筆市場遊戲",
+        "copyFont": "26.637px",
+        "hasFigure": false,
+        "docScroll": 768,
+        "viewportH": 768,
+        "slideBottom": 321.8,
+        "controlsTop": 323.8,
+        "imgH": null,
+        "imgW": null,
+        "natural": null,
+        "checks": {
+          "fits_one_screen": true,
+          "clear_of_controls": true
+        },
+        "failed": []
+      },
+      {
+        "slide": 3,
+        "heading": "AI先處理生活裡的麻煩",
+        "copyFont": "26.637px",
+        "hasFigure": false,
+        "docScroll": 768,
+        "viewportH": 768,
+        "slideBottom": 367.7,
+        "controlsTop": 389.7,
+        "imgH": null,
+        "imgW": null,
+        "natural": null,
+        "checks": {
+          "fits_one_screen": true,
+          "clear_of_controls": true
+        },
+        "failed": []
+      },
+      {
+        "slide": 4,
+        "heading": "從一個需求，接到台灣的生意",
+        "copyFont": "26.637px",
+        "hasFigure": true,
+        "docScroll": 768,
+        "viewportH": 768,
+        "slideBottom": 636,
+        "controlsTop": 658,
+        "imgH": 314.9,
+        "imgW": 545.5,
+        "natural": [
+          1100,
+          733
+        ],
+        "checks": {
+          "fits_one_screen": true,
+          "clear_of_controls": true,
+          "layout": true,
+          "caption_visible": true,
+          "image_whole": true,
+          "image_rendered": true
+        },
+        "failed": []
+      },
+      {
+        "slide": 5,
+        "heading": "同一筆錢，優先看誰？",
+        "copyFont": "26.637px",
+        "hasFigure": false,
+        "docScroll": 768,
+        "viewportH": 768,
+        "slideBottom": 522.6,
+        "controlsTop": 544.6,
+        "imgH": null,
+        "imgW": null,
+        "natural": null,
+        "checks": {
+          "fits_one_screen": true,
+          "clear_of_controls": true
+        },
+        "failed": []
+      },
+      {
+        "slide": 6,
+        "heading": "緯創｜轉・財",
+        "copyFont": "26.637px",
+        "hasFigure": true,
+        "docScroll": 768,
+        "viewportH": 768,
+        "slideBottom": 611.7,
+        "controlsTop": 633.7,
+        "imgH": 314.9,
+        "imgW": 545.5,
+        "natural": [
+          1100,
+          733
+        ],
+        "checks": {
+          "fits_one_screen": true,
+          "clear_of_controls": true,
+          "layout": true,
+          "caption_visible": true,
+          "image_whole": true,
+          "image_rendered": true
+        },
+        "failed": []
+      },
+      {
+        "slide": 7,
+        "heading": "智邦｜轉・財",
+        "copyFont": "26.637px",
+        "hasFigure": true,
+        "docScroll": 768,
+        "viewportH": 768,
+        "slideBottom": 611.7,
+        "controlsTop": 633.7,
+        "imgH": 314.9,
+        "imgW": 545.5,
+        "natural": [
+          1100,
+          733
+        ],
+        "checks": {
+          "fits_one_screen": true,
+          "clear_of_controls": true,
+          "layout": true,
+          "caption_visible": true,
+          "image_whole": true,
+          "image_rendered": true
+        },
+        "failed": []
+      },
+      {
+        "slide": 8,
+        "heading": "奇鋐｜轉・財",
+        "copyFont": "26.637px",
+        "hasFigure": true,
+        "docScroll": 768,
+        "viewportH": 768,
+        "slideBottom": 641.5,
+        "controlsTop": 663.5,
+        "imgH": 314.9,
+        "imgW": 545.5,
+        "natural": [
+          1100,
+          733
+        ],
+        "checks": {
+          "fits_one_screen": true,
+          "clear_of_controls": true,
+          "layout": true,
+          "caption_visible": true,
+          "image_whole": true,
+          "image_rendered": true
+        },
+        "failed": []
+      },
+      {
+        "slide": 9,
+        "heading": "華邦｜漲・缺・財，但被新CB壓在線上",
+        "copyFont": "26.637px",
+        "hasFigure": true,
+        "docScroll": 768,
+        "viewportH": 768,
+        "slideBottom": 636,
+        "controlsTop": 658,
+        "imgH": 314.9,
+        "imgW": 545.5,
+        "natural": [
+          1100,
+          733
+        ],
+        "checks": {
+          "fits_one_screen": true,
+          "clear_of_controls": true,
+          "layout": true,
+          "caption_visible": true,
+          "image_whole": true,
+          "image_rendered": true
+        },
+        "failed": []
+      },
+      {
+        "slide": 10,
+        "heading": "熱門不等於便宜",
+        "copyFont": "26.637px",
+        "hasFigure": false,
+        "docScroll": 768,
+        "viewportH": 768,
+        "slideBottom": 471,
+        "controlsTop": 493,
+        "imgH": null,
+        "imgW": null,
+        "natural": null,
+        "checks": {
+          "fits_one_screen": true,
+          "clear_of_controls": true
+        },
+        "failed": []
+      },
+      {
+        "slide": 11,
+        "heading": "南亞：分點線索 → 回查公司 → 追蹤賣出",
+        "copyFont": "26.637px",
+        "hasFigure": false,
+        "docScroll": 768,
+        "viewportH": 768,
+        "slideBottom": 321.8,
+        "controlsTop": 323.8,
+        "imgH": null,
+        "imgW": null,
+        "natural": null,
+        "checks": {
+          "fits_one_screen": true,
+          "clear_of_controls": true
+        },
+        "failed": []
+      },
+      {
+        "slide": 12,
+        "heading": "休息10分鐘",
+        "copyFont": "26.637px",
+        "hasFigure": false,
+        "docScroll": 768,
+        "viewportH": 768,
+        "slideBottom": 270.2,
+        "controlsTop": 272.2,
+        "imgH": null,
+        "imgW": null,
+        "natural": null,
+        "checks": {
+          "fits_one_screen": true,
+          "clear_of_controls": true
+        },
+        "failed": []
+      },
+      {
+        "slide": 13,
+        "heading": "打開緯創3231，先找對期間",
+        "copyFont": "26.637px",
+        "hasFigure": false,
+        "docScroll": 768,
+        "viewportH": 768,
+        "slideBottom": 471,
+        "controlsTop": 493,
+        "imgH": null,
+        "imgW": null,
+        "natural": null,
+        "checks": {
+          "fits_one_screen": true,
+          "clear_of_controls": true
+        },
+        "failed": []
+      },
+      {
+        "slide": 14,
+        "heading": "先算第三季，每100元留下多少？",
+        "copyFont": "26.637px",
+        "hasFigure": false,
+        "docScroll": 768,
+        "viewportH": 768,
+        "slideBottom": 471,
+        "controlsTop": 493,
+        "imgH": null,
+        "imgW": null,
+        "natural": null,
+        "checks": {
+          "fits_one_screen": true,
+          "clear_of_controls": true
+        },
+        "failed": []
+      },
+      {
+        "slide": 15,
+        "heading": "緯創：從生意正算到價格",
+        "copyFont": "26.637px",
+        "hasFigure": false,
+        "docScroll": 768,
+        "viewportH": 768,
+        "slideBottom": 471,
+        "controlsTop": 493,
+        "imgH": null,
+        "imgW": null,
+        "natural": null,
+        "checks": {
+          "fits_one_screen": true,
+          "clear_of_controls": true
+        },
+        "failed": []
+      },
+      {
+        "slide": 16,
+        "heading": "把兩個假設分開改",
+        "copyFont": "26.637px",
+        "hasFigure": false,
+        "docScroll": 768,
+        "viewportH": 768,
+        "slideBottom": 471,
+        "controlsTop": 493,
+        "imgH": null,
+        "imgW": null,
+        "natural": null,
+        "checks": {
+          "fits_one_screen": true,
+          "clear_of_controls": true
+        },
+        "failed": []
+      },
+      {
+        "slide": 17,
+        "heading": "年底讓市場改看法的證據",
+        "copyFont": "26.637px",
+        "hasFigure": false,
+        "docScroll": 768,
+        "viewportH": 768,
+        "slideBottom": 419.3,
+        "controlsTop": 441.3,
+        "imgH": null,
+        "imgW": null,
+        "natural": null,
+        "checks": {
+          "fits_one_screen": true,
+          "clear_of_controls": true
+        },
+        "failed": []
+      },
+      {
+        "slide": 18,
+        "heading": "PB：每股淨值 × 選用倍數",
+        "copyFont": "26.637px",
+        "hasFigure": false,
+        "docScroll": 768,
+        "viewportH": 768,
+        "slideBottom": 471,
+        "controlsTop": 493,
+        "imgH": null,
+        "imgW": null,
+        "natural": null,
+        "checks": {
+          "fits_one_screen": true,
+          "clear_of_controls": true
+        },
+        "failed": []
+      },
+      {
+        "slide": 19,
+        "heading": "PS：全年每股營收 × 選用倍數",
+        "copyFont": "26.637px",
+        "hasFigure": false,
+        "docScroll": 768,
+        "viewportH": 768,
+        "slideBottom": 367.7,
+        "controlsTop": 389.7,
+        "imgH": null,
+        "imgW": null,
+        "natural": null,
+        "checks": {
+          "fits_one_screen": true,
+          "clear_of_controls": true
+        },
+        "failed": []
+      },
+      {
+        "slide": 20,
+        "heading": "用30秒說出你的研究判斷",
+        "copyFont": "26.637px",
+        "hasFigure": false,
+        "docScroll": 768,
+        "viewportH": 768,
+        "slideBottom": 373.5,
+        "controlsTop": 375.5,
+        "imgH": null,
+        "imgW": null,
+        "natural": null,
+        "checks": {
+          "fits_one_screen": true,
+          "clear_of_controls": true
+        },
+        "failed": []
+      },
+      {
+        "slide": 21,
+        "heading": "15:25休息，15:35接分桌實作",
+        "copyFont": "26.637px",
+        "hasFigure": false,
+        "docScroll": 768,
+        "viewportH": 768,
+        "slideBottom": 270.2,
+        "controlsTop": 272.2,
+        "imgH": null,
+        "imgW": null,
+        "natural": null,
+        "checks": {
+          "fits_one_screen": true,
+          "clear_of_controls": true
+        },
+        "failed": []
+      }
+    ],
+    "1440x900": [
+      {
+        "slide": 1,
+        "heading": "今天怎麼走",
+        "copyFont": "28.08px",
+        "hasFigure": false,
+        "docScroll": 900,
+        "viewportH": 900,
+        "slideBottom": 543.4,
+        "controlsTop": 547.4,
+        "imgH": null,
+        "imgW": null,
+        "natural": null,
+        "checks": {
+          "fits_one_screen": true,
+          "clear_of_controls": true
+        },
+        "failed": []
+      },
+      {
+        "slide": 2,
+        "heading": "一支筆市場遊戲",
+        "copyFont": "28.08px",
+        "hasFigure": false,
+        "docScroll": 900,
+        "viewportH": 900,
+        "slideBottom": 372.7,
+        "controlsTop": 376.7,
+        "imgH": null,
+        "imgW": null,
+        "natural": null,
+        "checks": {
+          "fits_one_screen": true,
+          "clear_of_controls": true
+        },
+        "failed": []
+      },
+      {
+        "slide": 3,
+        "heading": "AI先處理生活裡的麻煩",
+        "copyFont": "28.08px",
+        "hasFigure": false,
+        "docScroll": 900,
+        "viewportH": 900,
+        "slideBottom": 418.6,
+        "controlsTop": 442.6,
+        "imgH": null,
+        "imgW": null,
+        "natural": null,
+        "checks": {
+          "fits_one_screen": true,
+          "clear_of_controls": true
+        },
+        "failed": []
+      },
+      {
+        "slide": 4,
+        "heading": "從一個需求，接到台灣的生意",
+        "copyFont": "28.08px",
+        "hasFigure": true,
+        "docScroll": 900,
+        "viewportH": 900,
+        "slideBottom": 727.8,
+        "controlsTop": 751.8,
+        "imgH": 363.7,
+        "imgW": 544.8,
+        "natural": [
+          1100,
+          733
+        ],
+        "checks": {
+          "fits_one_screen": true,
+          "clear_of_controls": true,
+          "layout": true,
+          "caption_visible": true,
+          "image_whole": true,
+          "image_rendered": true
+        },
+        "failed": []
+      },
+      {
+        "slide": 5,
+        "heading": "同一筆錢，優先看誰？",
+        "copyFont": "28.08px",
+        "hasFigure": false,
+        "docScroll": 900,
+        "viewportH": 900,
+        "slideBottom": 589.3,
+        "controlsTop": 613.3,
+        "imgH": null,
+        "imgW": null,
+        "natural": null,
+        "checks": {
+          "fits_one_screen": true,
+          "clear_of_controls": true
+        },
+        "failed": []
+      },
+      {
+        "slide": 6,
+        "heading": "緯創｜轉・財",
+        "copyFont": "28.08px",
+        "hasFigure": true,
+        "docScroll": 900,
+        "viewportH": 900,
+        "slideBottom": 702.1,
+        "controlsTop": 726.1,
+        "imgH": 363.7,
+        "imgW": 544.8,
+        "natural": [
+          1100,
+          733
+        ],
+        "checks": {
+          "fits_one_screen": true,
+          "clear_of_controls": true,
+          "layout": true,
+          "caption_visible": true,
+          "image_whole": true,
+          "image_rendered": true
+        },
+        "failed": []
+      },
+      {
+        "slide": 7,
+        "heading": "智邦｜轉・財",
+        "copyFont": "28.08px",
+        "hasFigure": true,
+        "docScroll": 900,
+        "viewportH": 900,
+        "slideBottom": 702.1,
+        "controlsTop": 726.1,
+        "imgH": 363.7,
+        "imgW": 544.8,
+        "natural": [
+          1100,
+          733
+        ],
+        "checks": {
+          "fits_one_screen": true,
+          "clear_of_controls": true,
+          "layout": true,
+          "caption_visible": true,
+          "image_whole": true,
+          "image_rendered": true
+        },
+        "failed": []
+      },
+      {
+        "slide": 8,
+        "heading": "奇鋐｜轉・財",
+        "copyFont": "28.08px",
+        "hasFigure": true,
+        "docScroll": 900,
+        "viewportH": 900,
+        "slideBottom": 712.1,
+        "controlsTop": 736.1,
+        "imgH": 363.7,
+        "imgW": 544.8,
+        "natural": [
+          1100,
+          733
+        ],
+        "checks": {
+          "fits_one_screen": true,
+          "clear_of_controls": true,
+          "layout": true,
+          "caption_visible": true,
+          "image_whole": true,
+          "image_rendered": true
+        },
+        "failed": []
+      },
+      {
+        "slide": 9,
+        "heading": "華邦｜漲・缺・財，但被新CB壓在線上",
+        "copyFont": "28.08px",
+        "hasFigure": true,
+        "docScroll": 900,
+        "viewportH": 900,
+        "slideBottom": 727.8,
+        "controlsTop": 751.8,
+        "imgH": 363.7,
+        "imgW": 544.8,
+        "natural": [
+          1100,
+          733
+        ],
+        "checks": {
+          "fits_one_screen": true,
+          "clear_of_controls": true,
+          "layout": true,
+          "caption_visible": true,
+          "image_whole": true,
+          "image_rendered": true
+        },
+        "failed": []
+      },
+      {
+        "slide": 10,
+        "heading": "熱門不等於便宜",
+        "copyFont": "28.08px",
+        "hasFigure": false,
+        "docScroll": 900,
+        "viewportH": 900,
+        "slideBottom": 577.3,
+        "controlsTop": 601.3,
+        "imgH": null,
+        "imgW": null,
+        "natural": null,
+        "checks": {
+          "fits_one_screen": true,
+          "clear_of_controls": true
+        },
+        "failed": []
+      },
+      {
+        "slide": 11,
+        "heading": "南亞：分點線索 → 回查公司 → 追蹤賣出",
+        "copyFont": "28.08px",
+        "hasFigure": false,
+        "docScroll": 900,
+        "viewportH": 900,
+        "slideBottom": 372.7,
+        "controlsTop": 376.7,
+        "imgH": null,
+        "imgW": null,
+        "natural": null,
+        "checks": {
+          "fits_one_screen": true,
+          "clear_of_controls": true
+        },
+        "failed": []
+      },
+      {
+        "slide": 12,
+        "heading": "休息10分鐘",
+        "copyFont": "28.08px",
+        "hasFigure": false,
+        "docScroll": 900,
+        "viewportH": 900,
+        "slideBottom": 315.8,
+        "controlsTop": 319.8,
+        "imgH": null,
+        "imgW": null,
+        "natural": null,
+        "checks": {
+          "fits_one_screen": true,
+          "clear_of_controls": true
+        },
+        "failed": []
+      },
+      {
+        "slide": 13,
+        "heading": "打開緯創3231，先找對期間",
+        "copyFont": "28.08px",
+        "hasFigure": false,
+        "docScroll": 900,
+        "viewportH": 900,
+        "slideBottom": 532.4,
+        "controlsTop": 556.4,
+        "imgH": null,
+        "imgW": null,
+        "natural": null,
+        "checks": {
+          "fits_one_screen": true,
+          "clear_of_controls": true
+        },
+        "failed": []
+      },
+      {
+        "slide": 14,
+        "heading": "先算第三季，每100元留下多少？",
+        "copyFont": "28.08px",
+        "hasFigure": false,
+        "docScroll": 900,
+        "viewportH": 900,
+        "slideBottom": 532.4,
+        "controlsTop": 556.4,
+        "imgH": null,
+        "imgW": null,
+        "natural": null,
+        "checks": {
+          "fits_one_screen": true,
+          "clear_of_controls": true
+        },
+        "failed": []
+      },
+      {
+        "slide": 15,
+        "heading": "緯創：從生意正算到價格",
+        "copyFont": "28.08px",
+        "hasFigure": false,
+        "docScroll": 900,
+        "viewportH": 900,
+        "slideBottom": 532.4,
+        "controlsTop": 556.4,
+        "imgH": null,
+        "imgW": null,
+        "natural": null,
+        "checks": {
+          "fits_one_screen": true,
+          "clear_of_controls": true
+        },
+        "failed": []
+      },
+      {
+        "slide": 16,
+        "heading": "把兩個假設分開改",
+        "copyFont": "28.08px",
+        "hasFigure": false,
+        "docScroll": 900,
+        "viewportH": 900,
+        "slideBottom": 532.4,
+        "controlsTop": 556.4,
+        "imgH": null,
+        "imgW": null,
+        "natural": null,
+        "checks": {
+          "fits_one_screen": true,
+          "clear_of_controls": true
+        },
+        "failed": []
+      },
+      {
+        "slide": 17,
+        "heading": "年底讓市場改看法的證據",
+        "copyFont": "28.08px",
+        "hasFigure": false,
+        "docScroll": 900,
+        "viewportH": 900,
+        "slideBottom": 475.5,
+        "controlsTop": 499.5,
+        "imgH": null,
+        "imgW": null,
+        "natural": null,
+        "checks": {
+          "fits_one_screen": true,
+          "clear_of_controls": true
+        },
+        "failed": []
+      },
+      {
+        "slide": 18,
+        "heading": "PB：每股淨值 × 選用倍數",
+        "copyFont": "28.08px",
+        "hasFigure": false,
+        "docScroll": 900,
+        "viewportH": 900,
+        "slideBottom": 532.4,
+        "controlsTop": 556.4,
+        "imgH": null,
+        "imgW": null,
+        "natural": null,
+        "checks": {
+          "fits_one_screen": true,
+          "clear_of_controls": true
+        },
+        "failed": []
+      },
+      {
+        "slide": 19,
+        "heading": "PS：全年每股營收 × 選用倍數",
+        "copyFont": "28.08px",
+        "hasFigure": false,
+        "docScroll": 900,
+        "viewportH": 900,
+        "slideBottom": 418.6,
+        "controlsTop": 442.6,
+        "imgH": null,
+        "imgW": null,
+        "natural": null,
+        "checks": {
+          "fits_one_screen": true,
+          "clear_of_controls": true
+        },
+        "failed": []
+      },
+      {
+        "slide": 20,
+        "heading": "用30秒說出你的研究判斷",
+        "copyFont": "28.08px",
+        "hasFigure": false,
+        "docScroll": 900,
+        "viewportH": 900,
+        "slideBottom": 429.6,
+        "controlsTop": 433.6,
+        "imgH": null,
+        "imgW": null,
+        "natural": null,
+        "checks": {
+          "fits_one_screen": true,
+          "clear_of_controls": true
+        },
+        "failed": []
+      },
+      {
+        "slide": 21,
+        "heading": "15:25休息，15:35接分桌實作",
+        "copyFont": "28.08px",
+        "hasFigure": false,
+        "docScroll": 900,
+        "viewportH": 900,
+        "slideBottom": 315.8,
+        "controlsTop": 319.8,
+        "imgH": null,
+        "imgW": null,
+        "natural": null,
+        "checks": {
+          "fits_one_screen": true,
+          "clear_of_controls": true
+        },
+        "failed": []
+      }
+    ],
+    "375x812": [
+      {
+        "slide": 1,
+        "heading": "今天怎麼走",
+        "copyFont": "19px",
+        "hasFigure": false,
+        "docScroll": 812,
+        "viewportH": 812,
+        "slideBottom": 665.3,
+        "controlsTop": 677.3,
+        "imgH": null,
+        "imgW": null,
+        "natural": null,
+        "checks": {
+          "fits_one_screen": true,
+          "clear_of_controls": true
+        },
+        "failed": []
+      },
+      {
+        "slide": 2,
+        "heading": "一支筆市場遊戲",
+        "copyFont": "19px",
+        "hasFigure": false,
+        "docScroll": 812,
+        "viewportH": 812,
+        "slideBottom": 467.8,
+        "controlsTop": 479.8,
+        "imgH": null,
+        "imgW": null,
+        "natural": null,
+        "checks": {
+          "fits_one_screen": true,
+          "clear_of_controls": true
+        },
+        "failed": []
+      },
+      {
+        "slide": 3,
+        "heading": "AI先處理生活裡的麻煩",
+        "copyFont": "19px",
+        "hasFigure": false,
+        "docScroll": 812,
+        "viewportH": 812,
+        "slideBottom": 545.3,
+        "controlsTop": 577.3,
+        "imgH": null,
+        "imgW": null,
+        "natural": null,
+        "checks": {
+          "fits_one_screen": true,
+          "clear_of_controls": true
+        },
+        "failed": []
+      },
+      {
+        "slide": 4,
+        "heading": "從一個需求，接到台灣的生意",
+        "copyFont": "19px",
+        "hasFigure": true,
+        "docScroll": 1009,
+        "viewportH": 812,
+        "slideBottom": 713.2,
+        "controlsTop": 745.2,
+        "imgH": 207.9,
+        "imgW": 311,
+        "natural": [
+          1100,
+          733
+        ],
+        "checks": {
+          "fits_one_screen": true,
+          "clear_of_controls": true,
+          "layout": true,
+          "caption_visible": true,
+          "image_whole": true,
+          "image_rendered": true
+        },
+        "failed": []
+      },
+      {
+        "slide": 5,
+        "heading": "同一筆錢，優先看誰？",
+        "copyFont": "19px",
+        "hasFigure": false,
+        "docScroll": 874,
+        "viewportH": 812,
+        "slideBottom": 713.1,
+        "controlsTop": 745.1,
+        "imgH": null,
+        "imgW": null,
+        "natural": null,
+        "checks": {
+          "fits_one_screen": true,
+          "clear_of_controls": true
+        },
+        "failed": []
+      },
+      {
+        "slide": 6,
+        "heading": "緯創｜轉・財",
+        "copyFont": "19px",
+        "hasFigure": true,
+        "docScroll": 1071,
+        "viewportH": 812,
+        "slideBottom": 712.8,
+        "controlsTop": 744.8,
+        "imgH": 207.9,
+        "imgW": 311,
+        "natural": [
+          1100,
+          733
+        ],
+        "checks": {
+          "fits_one_screen": true,
+          "clear_of_controls": true,
+          "layout": true,
+          "caption_visible": true,
+          "image_whole": true,
+          "image_rendered": true
+        },
+        "failed": []
+      },
+      {
+        "slide": 7,
+        "heading": "智邦｜轉・財",
+        "copyFont": "19px",
+        "hasFigure": true,
+        "docScroll": 1071,
+        "viewportH": 812,
+        "slideBottom": 712.8,
+        "controlsTop": 744.8,
+        "imgH": 207.9,
+        "imgW": 311,
+        "natural": [
+          1100,
+          733
+        ],
+        "checks": {
+          "fits_one_screen": true,
+          "clear_of_controls": true,
+          "layout": true,
+          "caption_visible": true,
+          "image_whole": true,
+          "image_rendered": true
+        },
+        "failed": []
+      },
+      {
+        "slide": 8,
+        "heading": "奇鋐｜轉・財",
+        "copyFont": "19px",
+        "hasFigure": true,
+        "docScroll": 1103,
+        "viewportH": 812,
+        "slideBottom": 713,
+        "controlsTop": 745,
+        "imgH": 207.9,
+        "imgW": 311,
+        "natural": [
+          1100,
+          733
+        ],
+        "checks": {
+          "fits_one_screen": true,
+          "clear_of_controls": true,
+          "layout": true,
+          "caption_visible": true,
+          "image_whole": true,
+          "image_rendered": true
+        },
+        "failed": []
+      },
+      {
+        "slide": 9,
+        "heading": "華邦｜漲・缺・財，但被新CB壓在線上",
+        "copyFont": "19px",
+        "hasFigure": true,
+        "docScroll": 1217,
+        "viewportH": 812,
+        "slideBottom": 713.3,
+        "controlsTop": 745.3,
+        "imgH": 207.9,
+        "imgW": 311,
+        "natural": [
+          1100,
+          733
+        ],
+        "checks": {
+          "fits_one_screen": true,
+          "clear_of_controls": true,
+          "layout": true,
+          "caption_visible": true,
+          "image_whole": true,
+          "image_rendered": true
+        },
+        "failed": []
+      },
+      {
+        "slide": 10,
+        "heading": "熱門不等於便宜",
+        "copyFont": "19px",
+        "hasFigure": false,
+        "docScroll": 830,
+        "viewportH": 812,
+        "slideBottom": 712.8,
+        "controlsTop": 744.8,
+        "imgH": null,
+        "imgW": null,
+        "natural": null,
+        "checks": {
+          "fits_one_screen": true,
+          "clear_of_controls": true
+        },
+        "failed": []
+      },
+      {
+        "slide": 11,
+        "heading": "南亞：分點線索 → 回查公司 → 追蹤賣出",
+        "copyFont": "19px",
+        "hasFigure": false,
+        "docScroll": 812,
+        "viewportH": 812,
+        "slideBottom": 537.8,
+        "controlsTop": 549.8,
+        "imgH": null,
+        "imgW": null,
+        "natural": null,
+        "checks": {
+          "fits_one_screen": true,
+          "clear_of_controls": true
+        },
+        "failed": []
+      },
+      {
+        "slide": 12,
+        "heading": "休息10分鐘",
+        "copyFont": "19px",
+        "hasFigure": false,
+        "docScroll": 812,
+        "viewportH": 812,
+        "slideBottom": 391.2,
+        "controlsTop": 403.2,
+        "imgH": null,
+        "imgW": null,
+        "natural": null,
+        "checks": {
+          "fits_one_screen": true,
+          "clear_of_controls": true
+        },
+        "failed": []
+      },
+      {
+        "slide": 13,
+        "heading": "打開緯創3231，先找對期間",
+        "copyFont": "19px",
+        "hasFigure": false,
+        "docScroll": 812,
+        "viewportH": 812,
+        "slideBottom": 671.6,
+        "controlsTop": 703.6,
+        "imgH": null,
+        "imgW": null,
+        "natural": null,
+        "checks": {
+          "fits_one_screen": true,
+          "clear_of_controls": true
+        },
+        "failed": []
+      },
+      {
+        "slide": 14,
+        "heading": "先算第三季，每100元留下多少？",
+        "copyFont": "19px",
+        "hasFigure": false,
+        "docScroll": 835,
+        "viewportH": 812,
+        "slideBottom": 713.2,
+        "controlsTop": 745.2,
+        "imgH": null,
+        "imgW": null,
+        "natural": null,
+        "checks": {
+          "fits_one_screen": true,
+          "clear_of_controls": true
+        },
+        "failed": []
+      },
+      {
+        "slide": 15,
+        "heading": "緯創：從生意正算到價格",
+        "copyFont": "19px",
+        "hasFigure": false,
+        "docScroll": 812,
+        "viewportH": 812,
+        "slideBottom": 601.6,
+        "controlsTop": 633.6,
+        "imgH": null,
+        "imgW": null,
+        "natural": null,
+        "checks": {
+          "fits_one_screen": true,
+          "clear_of_controls": true
+        },
+        "failed": []
+      },
+      {
+        "slide": 16,
+        "heading": "把兩個假設分開改",
+        "copyFont": "19px",
+        "hasFigure": false,
+        "docScroll": 812,
+        "viewportH": 812,
+        "slideBottom": 698.5,
+        "controlsTop": 730.5,
+        "imgH": null,
+        "imgW": null,
+        "natural": null,
+        "checks": {
+          "fits_one_screen": true,
+          "clear_of_controls": true
+        },
+        "failed": []
+      },
+      {
+        "slide": 17,
+        "heading": "年底讓市場改看法的證據",
+        "copyFont": "19px",
+        "hasFigure": false,
+        "docScroll": 812,
+        "viewportH": 812,
+        "slideBottom": 621.9,
+        "controlsTop": 653.9,
+        "imgH": null,
+        "imgW": null,
+        "natural": null,
+        "checks": {
+          "fits_one_screen": true,
+          "clear_of_controls": true
+        },
+        "failed": []
+      },
+      {
+        "slide": 18,
+        "heading": "PB：每股淨值 × 選用倍數",
+        "copyFont": "19px",
+        "hasFigure": false,
+        "docScroll": 812,
+        "viewportH": 812,
+        "slideBottom": 666.2,
+        "controlsTop": 698.2,
+        "imgH": null,
+        "imgW": null,
+        "natural": null,
+        "checks": {
+          "fits_one_screen": true,
+          "clear_of_controls": true
+        },
+        "failed": []
+      },
+      {
+        "slide": 19,
+        "heading": "PS：全年每股營收 × 選用倍數",
+        "copyFont": "19px",
+        "hasFigure": false,
+        "docScroll": 812,
+        "viewportH": 812,
+        "slideBottom": 604.6,
+        "controlsTop": 636.6,
+        "imgH": null,
+        "imgW": null,
+        "natural": null,
+        "checks": {
+          "fits_one_screen": true,
+          "clear_of_controls": true
+        },
+        "failed": []
+      },
+      {
+        "slide": 20,
+        "heading": "用30秒說出你的研究判斷",
+        "copyFont": "19px",
+        "hasFigure": false,
+        "docScroll": 812,
+        "viewportH": 812,
+        "slideBottom": 512.1,
+        "controlsTop": 524.1,
+        "imgH": null,
+        "imgW": null,
+        "natural": null,
+        "checks": {
+          "fits_one_screen": true,
+          "clear_of_controls": true
+        },
+        "failed": []
+      },
+      {
+        "slide": 21,
+        "heading": "15:25休息，15:35接分桌實作",
+        "copyFont": "19px",
+        "hasFigure": false,
+        "docScroll": 812,
+        "viewportH": 812,
+        "slideBottom": 461.2,
+        "controlsTop": 473.2,
+        "imgH": null,
+        "imgW": null,
+        "natural": null,
+        "checks": {
+          "fits_one_screen": true,
+          "clear_of_controls": true
+        },
+        "failed": []
+      }
+    ]
+  }
+}

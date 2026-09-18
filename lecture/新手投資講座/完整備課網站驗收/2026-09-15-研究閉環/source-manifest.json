@@ -1,0 +1,30 @@
+[
+  {
+    "file": "docs/self-media/lecture/新手投資講座/奎叔完整備課-2026-09-15.html",
+    "sha256": "c1ab3434a61cb4936ffd5a8668aa4735269b3032cd91ed3332f4b9d59927984e"
+  },
+  {
+    "file": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/research.md",
+    "sha256": "1e02687305155b17cc9bd9292caf8eeaf5ca474ce46298d856638afb1ad244f6"
+  },
+  {
+    "file": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/industry-evidence.md",
+    "sha256": "1899b216d1acd726ddfa8d1e9a22720ce9993a1588e3c36051081e66c3713d76"
+  },
+  {
+    "file": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/valuation-teaching.md",
+    "sha256": "af6b10d228638cacd0d9a33db04e9156f80a48175eb432c628c1733aad667f75"
+  },
+  {
+    "file": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/pipeline/data-lock.json",
+    "sha256": "4543b16ae677153910a70e8031342772d8287373a59b2a5afe1bb72ba0ecf01b"
+  },
+  {
+    "file": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/evidence-closure/market-results.json",
+    "sha256": "f422e82a023f5279615dd9f5c899fc63ebadd2e17fdaa3776f895d211519b215"
+  },
+  {
+    "file": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/evidence-closure/pipeline/data-lock.json",
+    "sha256": "9a68c5d458cafbba66822d8095aa436c89e2dee632f5ad7758451aa8f6a8b6e4"
+  }
+]

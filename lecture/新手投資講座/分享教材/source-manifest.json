@@ -1,0 +1,88 @@
+{
+  "built_from": "課堂主稿.json",
+  "master_sha256": "14be1990e5238ab64ab9b662982cd463e4415ed88b764482c3bef76c6b7debc5",
+  "market_as_of": "2026-09-16（三）",
+  "market_as_of_note": "候選個股：2026-09-16（三）收盤；金控PB教學例：2026-09-15（二）收盤；全市場初篩：2026-09-15（二）。",
+  "figure_mode": "inline",
+  "figures": [
+    {
+      "asset": "cooling.png",
+      "uses": 3,
+      "present": true,
+      "tier": "display",
+      "rendered_file": "assets/industry-ink/display/cooling.jpg",
+      "bytes": 172815,
+      "sha256": "bdcc7619082664b920a976ede0ecc0998782e9f1114a066901f06407c71669f2"
+    },
+    {
+      "asset": "human-ai.png",
+      "uses": 3,
+      "present": true,
+      "tier": "display",
+      "rendered_file": "assets/industry-ink/display/human-ai.jpg",
+      "bytes": 142306,
+      "sha256": "ab05877f0fc6a94dfb4ab10aedb24948cfeb948f11f4b12d0427c922148fd3a9"
+    },
+    {
+      "asset": "materials.png",
+      "uses": 4,
+      "present": true,
+      "tier": "display",
+      "rendered_file": "assets/industry-ink/display/materials.jpg",
+      "bytes": 185117,
+      "sha256": "4de7019c96d0ce7db4ee1d1774ac210e5703ea381aa49b802814dc4f1a37431b"
+    },
+    {
+      "asset": "memory.png",
+      "uses": 4,
+      "present": true,
+      "tier": "display",
+      "rendered_file": "assets/industry-ink/display/memory.jpg",
+      "bytes": 135163,
+      "sha256": "accc60c86cfa41402487f337239f00b0b7ae351c0ca7e4ae6a617b4017770c6d"
+    },
+    {
+      "asset": "network.png",
+      "uses": 3,
+      "present": true,
+      "tier": "display",
+      "rendered_file": "assets/industry-ink/display/network.jpg",
+      "bytes": 170131,
+      "sha256": "aedd029b81e9e4bf06aa647104cbd1db97e712019477465e855e7143ce36d014"
+    },
+    {
+      "asset": "power.png",
+      "uses": 3,
+      "present": true,
+      "tier": "display",
+      "rendered_file": "assets/industry-ink/display/power.jpg",
+      "bytes": 180668,
+      "sha256": "2f12896b60c5d2a30ac475d5361aaf04cb62708adacfd3ce00ed75bcd656538b"
+    },
+    {
+      "asset": "server.png",
+      "uses": 7,
+      "present": true,
+      "tier": "display",
+      "rendered_file": "assets/industry-ink/display/server.jpg",
+      "bytes": 182629,
+      "sha256": "44d45c8f8d4ebcdbf3ccab6072acc506bebc7d33727b931474a627f27614e411"
+    }
+  ],
+  "pending_figures": [],
+  "files": {
+    "classroom.html": {
+      "sha256": "be7992a524c64f67f14255c43189a2f97e378704113e2cae64fd9530c7b95213"
+    },
+    "after-class.html": {
+      "sha256": "ec4844969e5bd67e2a272da202bf764bc42597f856041c998725415d4b30d9a2"
+    },
+    "pen-market-game.html": {
+      "sha256": "d338ebc282e5b73b5bed0dce94c63f3a72321cc397c1b7ecfa2a307092a453fa"
+    },
+    "market-observer.html": {
+      "sha256": "27bbd8cbf1325afc3951968c09d1137d959816959a4f48e5ee1906a3d30501b8"
+    }
+  },
+  "audience": "Public sections explicitly rendered from named fields; private game operations and browser notes are separately rendered only in the private page"
+}

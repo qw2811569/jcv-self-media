@@ -1,0 +1,23 @@
+{
+  "scope": "non-fixture current canonical full build attempt; read-only; no canonical writes",
+  "canonical": {
+    "path": "/Users/chenkuichen/app/test/docs/self-media/podcast/industry-map-roadmap.md",
+    "bytes": 36176,
+    "sha256": "93afd452d7cc5c126323342fd2302c3702958a2c3ea02eee4d4102cc96f77efd",
+    "full_text_characters": 15622
+  },
+  "phases": {
+    "research": {
+      "status": "BLOCKED_EXISTING_PREREQUISITE",
+      "error": "status 只能是 READY 或 RECORDING_DATA_READY_RELEASE_BLOCKED",
+      "code": "COWORK_BRIEF_BLOCKED",
+      "canonical_receipt_produced": false
+    },
+    "writing": {
+      "status": "BLOCKED_EXISTING_PREREQUISITE",
+      "error": "status 只能是 READY 或 RECORDING_DATA_READY_RELEASE_BLOCKED",
+      "code": "COWORK_BRIEF_BLOCKED",
+      "canonical_receipt_produced": false
+    }
+  }
+}

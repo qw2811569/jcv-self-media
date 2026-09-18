@@ -1,0 +1,195 @@
+[
+  {
+    "from": "docs/self-media/lecture/新手投資講座/與邀課方會議提案.md",
+    "to": "docs/self-media/lecture/新手投資講座/archive/舊提案/與邀課方會議提案.md",
+    "before_sha256": "3bbb1e1e7f2b26e5e7bb4d13c838118ed2835a3a91ce227026b1565600ab60a0",
+    "after_sha256": "6cefdd5a36fadcab95a57428791ea7becbcf14f5f6cf761bd2e64b6a1fa4eebc",
+    "navigation_changes": [
+      {
+        "old": "./課程規劃-網頁預覽.html#appendix-b",
+        "new": "課程規劃-網頁預覽.html#appendix-b",
+        "target_existed_before": true
+      },
+      {
+        "old": "../../podcast/產業地圖/course-plan.md",
+        "new": "../../../../podcast/產業地圖/course-plan.md",
+        "target_existed_before": true
+      },
+      {
+        "old": "assets/台股季節性-2001-2025.png",
+        "new": "../../assets/台股季節性-2001-2025.png",
+        "target_existed_before": true
+      },
+      {
+        "old": "./課程規劃-網頁預覽.html#appendix-b",
+        "new": "課程規劃-網頁預覽.html#appendix-b",
+        "target_existed_before": true
+      },
+      {
+        "old": "../../../podcast/2026-06-03/research-notes.md#五窮六絕與台股季節性真正旺的是-q1--q4-嗎",
+        "new": "../../../../../podcast/2026-06-03/research-notes.md#五窮六絕與台股季節性真正旺的是-q1--q4-嗎",
+        "target_existed_before": true
+      },
+      {
+        "old": "../../../podcast/2026-06-03/taiex-monthly-seasonality-periods.csv",
+        "new": "../../../../../podcast/2026-06-03/taiex-monthly-seasonality-periods.csv",
+        "target_existed_before": true
+      },
+      {
+        "old": "../../../podcast/2026-06-03/taiex-quarter-seasonality-periods.csv",
+        "new": "../../../../../podcast/2026-06-03/taiex-quarter-seasonality-periods.csv",
+        "target_existed_before": true
+      }
+    ]
+  },
+  {
+    "from": "docs/self-media/lecture/新手投資講座/課程大框架與轉換設計.md",
+    "to": "docs/self-media/lecture/新手投資講座/archive/舊提案/課程大框架與轉換設計.md",
+    "before_sha256": "1887b7f47c3728a7fd76848667c390c8f6918d4b2c27da78e64b9102eba281c7",
+    "after_sha256": "fc41bc5d9c5bd1aeecf9b21a940157ef9f19c3b41cdc482b043f6d121e02fb08",
+    "navigation_changes": [
+      {
+        "old": "./9月20日資料使用索引.md",
+        "new": "../../9月20日資料使用索引.md",
+        "target_existed_before": true
+      },
+      {
+        "old": "./課程規劃-網頁預覽.html#appendix-b",
+        "new": "課程規劃-網頁預覽.html#appendix-b",
+        "target_existed_before": true
+      }
+    ]
+  },
+  {
+    "from": "docs/self-media/lecture/新手投資講座/講者備忘-與Lily會議.md",
+    "to": "docs/self-media/lecture/新手投資講座/archive/舊提案/講者備忘-與Lily會議.md",
+    "before_sha256": "d32f7d0912f0650d3cfcd49e3fd186f6b2de3ad842ded7af1796cc13f36be4d2",
+    "after_sha256": "a4d51289e6d06704d36d68b193deb692bc3e8e6920cccb7d62969991922eeda0",
+    "navigation_changes": [
+      {
+        "old": "./9月20日-奎叔備課新版入口.md",
+        "new": "../../9月20日-奎叔備課新版入口.md",
+        "target_existed_before": true
+      }
+    ]
+  },
+  {
+    "from": "docs/self-media/lecture/新手投資講座/文案與待補資訊.md",
+    "to": "docs/self-media/lecture/新手投資講座/archive/舊提案/文案與待補資訊.md",
+    "before_sha256": "f50020c14bae816c4439b7fe20373f123cba2dddc7c36c73b0ad59395c13a8e7",
+    "after_sha256": "a6362d84ceab07c8133716eb2cc758e13d8b90f1c603afad1f3f76a1f7ae0100",
+    "navigation_changes": [
+      {
+        "old": "./9月20日資料使用索引.md",
+        "new": "../../9月20日資料使用索引.md",
+        "target_existed_before": true
+      }
+    ]
+  },
+  {
+    "from": "docs/self-media/lecture/新手投資講座/課程規劃-網頁預覽.html",
+    "to": "docs/self-media/lecture/新手投資講座/archive/舊提案/課程規劃-網頁預覽.html",
+    "before_sha256": "b7c8f089c3bc17904f4862eea42acf6024b417bbefb76840ee21917fa3888dfe",
+    "after_sha256": "499e2a43fa5354fe4e559c5527f8c68f7150b94af8655883aa640279d98e0852",
+    "navigation_changes": [
+      {
+        "old": "src=\"assets/",
+        "new": "src=\"../../assets/",
+        "count": 4
+      }
+    ]
+  },
+  {
+    "from": "docs/self-media/lecture/新手投資講座/台股波段實戰課-官網招生頁-2026-09-09.pdf",
+    "to": "docs/self-media/lecture/新手投資講座/archive/舊提案/台股波段實戰課-官網招生頁-2026-09-09.pdf",
+    "before_sha256": "69825fe759d630f001d4fc6c15c2f44134de14bcc9c178bcf88624421ec7747d",
+    "after_sha256": "69825fe759d630f001d4fc6c15c2f44134de14bcc9c178bcf88624421ec7747d",
+    "navigation_changes": []
+  },
+  {
+    "from": "docs/self-media/lecture/新手投資講座/新手投資講座-招生簡章-90分鐘-2026-09-11.pdf",
+    "to": "docs/self-media/lecture/新手投資講座/archive/舊提案/新手投資講座-招生簡章-90分鐘-2026-09-11.pdf",
+    "before_sha256": "670d44a4bc405208245c396069e3842b65bbe0b827dba168f37e78c109f63e69",
+    "after_sha256": "670d44a4bc405208245c396069e3842b65bbe0b827dba168f37e78c109f63e69",
+    "navigation_changes": []
+  },
+  {
+    "from": "docs/self-media/lecture/新手投資講座/9月20日資料同步檢查.md",
+    "to": "docs/self-media/lecture/新手投資講座/archive/歷史驗收/9月20日資料同步檢查.md",
+    "before_sha256": "5c24b7660ca10fe02d0409596f93eafc3615be37612ab8de9de1d716cbd4dbdc",
+    "after_sha256": "1a7a8e3add7194b757f8afdbc5d3836275713e0ce489b19d4dbcc201161c66c9",
+    "navigation_changes": [
+      {
+        "old": "./9月20日-奎叔備課新版入口.md",
+        "new": "../../9月20日-奎叔備課新版入口.md",
+        "target_existed_before": true
+      },
+      {
+        "old": "./完整備課原生網站-驗收紀錄.md",
+        "new": "../../完整備課原生網站-驗收紀錄.md",
+        "target_existed_before": true
+      }
+    ]
+  },
+  {
+    "from": "docs/self-media/lecture/新手投資講座/glm-copy-review-2026-07-18.md",
+    "to": "docs/self-media/lecture/新手投資講座/archive/歷史驗收/glm-copy-review-2026-07-18.md",
+    "before_sha256": "bf1e74d5fadc272d9e3ca137f2075366eeaa50d1aaccf551b1cd8379d07cb803",
+    "after_sha256": "d7274e8bf06b5e8ce27c38496675f55c07ace37526c994b97f766a3821ac24cc",
+    "navigation_changes": [
+      {
+        "old": "./9月20日資料使用索引.md",
+        "new": "../../9月20日資料使用索引.md",
+        "target_existed_before": true
+      }
+    ]
+  },
+  {
+    "from": "docs/self-media/lecture/新手投資講座/一支筆市場遊戲-互審紀錄-20260913.md",
+    "to": "docs/self-media/lecture/新手投資講座/archive/歷史驗收/一支筆市場遊戲-互審紀錄-20260913.md",
+    "before_sha256": "b19a2d0b470dfd2cb1b1e5b3403ce53a60dcf09764b22e7f695d5d30d9692825",
+    "after_sha256": "52257671f2e27d75d65245e825a3d531feb614770f7277e1171b4a478926656b",
+    "navigation_changes": [
+      {
+        "old": "一支筆市場遊戲-15分鐘教案.md",
+        "new": "../../一支筆市場遊戲-15分鐘教案.md",
+        "target_existed_before": true
+      }
+    ]
+  },
+  {
+    "from": "docs/self-media/lecture/新手投資講座/備課同步-私人Artifact回執-20260913.md",
+    "to": "docs/self-media/lecture/新手投資講座/archive/歷史驗收/備課同步-私人Artifact回執-20260913.md",
+    "before_sha256": "775510aa38bb58546b5a00e6ab0a7d97abe7a64a714d419a03c8830e831b785e",
+    "after_sha256": "775510aa38bb58546b5a00e6ab0a7d97abe7a64a714d419a03c8830e831b785e",
+    "navigation_changes": []
+  },
+  {
+    "from": "docs/self-media/lecture/新手投資講座/備課同步-公開課程回執-20260913.md",
+    "to": "docs/self-media/lecture/新手投資講座/archive/歷史驗收/備課同步-公開課程回執-20260913.md",
+    "before_sha256": "73375e571ecab5de27e5e5b26bbab588dfc41e4c5fb3e9b720352d04d2761b95",
+    "after_sha256": "73375e571ecab5de27e5e5b26bbab588dfc41e4c5fb3e9b720352d04d2761b95",
+    "navigation_changes": []
+  },
+  {
+    "from": "docs/self-media/lecture/新手投資講座/備課同步互審-20260913.md",
+    "to": "docs/self-media/lecture/新手投資講座/archive/歷史驗收/備課同步互審-20260913.md",
+    "before_sha256": "10ee6d230f95091d3c0791b81cd4517614ac13508eccb5474e4fc2b02133ed9c",
+    "after_sha256": "10ee6d230f95091d3c0791b81cd4517614ac13508eccb5474e4fc2b02133ed9c",
+    "navigation_changes": []
+  },
+  {
+    "from": "docs/self-media/lecture/新手投資講座/備課同步驗收-20260913.md",
+    "to": "docs/self-media/lecture/新手投資講座/archive/歷史驗收/備課同步驗收-20260913.md",
+    "before_sha256": "dd70fa21941ef745287584529b2b8adcb765312db40f67d8446ff271f5713b3c",
+    "after_sha256": "dd70fa21941ef745287584529b2b8adcb765312db40f67d8446ff271f5713b3c",
+    "navigation_changes": []
+  },
+  {
+    "from": "docs/self-media/lecture/新手投資講座/備課同步檔案證據-20260913.json",
+    "to": "docs/self-media/lecture/新手投資講座/archive/歷史驗收/備課同步檔案證據-20260913.json",
+    "before_sha256": "733684c360613c3b9b23a9b1ef07d9bbdda6f27faa75f3d33017d936761fec3e",
+    "after_sha256": "733684c360613c3b9b23a9b1ef07d9bbdda6f27faa75f3d33017d936761fec3e",
+    "navigation_changes": []
+  }
+]

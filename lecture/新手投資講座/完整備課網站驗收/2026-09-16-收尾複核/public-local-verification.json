@@ -1,0 +1,72 @@
+{
+  "status": "PASS",
+  "http": [
+    {
+      "url": "http://127.0.0.1:8799/invest-class/",
+      "status": 200,
+      "sha256": "b137f33bd638fcb692ce741ad2e97f27bf4a21c115d78413afc9de5945c82c39"
+    },
+    {
+      "url": "http://127.0.0.1:8799/invest-class/course/",
+      "status": 200,
+      "sha256": "b6e0223dc109d5e5a0fa86efaf22f1b6ba4f93e01f2d8c7d629416fb5cd7f203"
+    },
+    {
+      "url": "http://127.0.0.1:8799/invest-class/host/",
+      "status": 200,
+      "sha256": "8c0552bc23fc5bf14bc02da2d8a02214d76e9ed5d33f1eea88264fb612a6e9e6"
+    },
+    {
+      "url": "http://127.0.0.1:8799/invest-class/signup/",
+      "status": 200,
+      "sha256": "6d55190bc8bb37d4f1bc8d048f697bb9ff41167c025eb5959933ddf2e41378e5"
+    },
+    {
+      "url": "http://127.0.0.1:8799/invest-class/dashboard/",
+      "status": 200,
+      "sha256": "811a0d621aa427c5dae6434dd7f44865402757587fb3379f9929c08cff460822"
+    },
+    {
+      "url": "http://127.0.0.1:8799/invest-class/materials/after-class.html",
+      "status": 200,
+      "sha256": "468b8f82f78b3cd7d4ec92860926b1e1f78e254d90e4768e579b668182baafa4"
+    },
+    {
+      "url": "http://127.0.0.1:8799/invest-class/materials/classroom.html",
+      "status": 200,
+      "sha256": "76a99758a60ef173f8b0153c18f06ae0ad41abc6e49f6b580531114a49055843"
+    },
+    {
+      "url": "http://127.0.0.1:8799/invest-class/materials/pen-market-game.html",
+      "status": 200,
+      "sha256": "78e9278578e7bd1da365793b65673f583f3b8783ebb51f2f5d8575f03277d1c0"
+    },
+    {
+      "url": "http://127.0.0.1:8799/invest-class/materials/market-observer.html",
+      "status": 200,
+      "sha256": "960790fcb01ba60d5f1e033b45938b7816d0b6f606b666c79fec202a0c9b31aa"
+    }
+  ],
+  "checks": [
+    {
+      "width": 1440,
+      "public_five_pages": "PASS",
+      "course_to_deck_to_game": "PASS",
+      "deck_keyboard": "PASS",
+      "afterclass_toggle_valuation": "PASS",
+      "market_observer": "search/market/industry/window/sort/pagination/empty/missing/reset PASS",
+      "errors": []
+    },
+    {
+      "width": 375,
+      "public_five_pages": "PASS",
+      "course_to_deck_to_game": "PASS",
+      "deck_keyboard": "PASS",
+      "afterclass_toggle_valuation": "PASS",
+      "market_observer": "search/market/industry/window/sort/pagination/empty/missing/reset PASS",
+      "errors": []
+    }
+  ],
+  "base": "http://127.0.0.1:8799/invest-class/",
+  "scope": "Actual served pages at recorded base, Chrome desktop/mobile viewport; not human rehearsal or iPhone Safari"
+}

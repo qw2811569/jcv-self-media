@@ -1,0 +1,93 @@
+{
+  "sources": [
+    {
+      "file": "docs/self-media/lecture/新手投資講座/新手投資講座-報名資訊.html",
+      "before_sha256": "f509f94655b8f55e685f1047ed9d839f8f1da9d8c3b405612155e8b166a34bf4",
+      "after_sha256": "1b3a13a28a4e3660e65e2e1867410d070ac46765b04e768465df28350429155d"
+    },
+    {
+      "file": "docs/self-media/lecture/新手投資講座/新手投資講座-招生簡章-PDF版.html",
+      "before_sha256": "da4cc34c48ce036ceeeb387797ef3aa9304bf1fc5b1da8c6f8f7d72f9e1d0673",
+      "after_sha256": "b37499a5c442da112ec1a533faac4f41e1d2eaa1abeb534b592576e536d9ceaa"
+    },
+    {
+      "file": "docs/self-media/lecture/新手投資講座/新手投資講座-課程內容.html",
+      "before_sha256": "00653d24493ed48265c5a6851cd8418c887274a3f291644c8f7be91b54a85ee9",
+      "after_sha256": "bf159b9c754bf412a0a931e129976b440a15fd0f039b3f5502034a57a67cd436"
+    },
+    {
+      "file": "docs/self-media/lecture/新手投資講座/新手投資講座-雙海報.html",
+      "before_sha256": "5b51900405bc21dc373f47daae3523465c1fe037fc1f0b45d94627498137ac78",
+      "after_sha256": "4da242c7490c1f97d5540a83831164a1b2f8d5bf41f1ac8bc449284720b68fbd"
+    },
+    {
+      "file": "docs/self-media/lecture/新手投資講座/新手投資講座-對外招生版.html",
+      "before_sha256": "ae4d46044b73ae4f40e2facd646e1b7d09e6c39f6c2f50bde60553878df94f9c",
+      "after_sha256": "c26cac445291e9695cc77bca754c002049da8ac51f047717321306ab6b3b87f7"
+    },
+    {
+      "file": "docs/self-media/lecture/新手投資講座/render-materials.mjs",
+      "before_sha256": "c0514c28864191a72540eaf403fd8a641206a460056de37c58a7de15af809293",
+      "after_sha256": "21559c816d5d740f1e702a244804289451d3b438be47252ace102936323ba9d5"
+    },
+    {
+      "file": "docs/self-media/lecture/新手投資講座/LINE講座海報-直式.html",
+      "before_sha256": "18398485c08f2cb4a9dfab2bd565d069ed03ddd3433e826456abdf15f953a4f3",
+      "after_sha256": "87041c1aadbb1b59dc66fa22485e4bf9b8ed94ace98dbd2fcf9416a80f64d5cb"
+    },
+    {
+      "file": "docs/self-media/lecture/新手投資講座/edm/台股下半年波段實戰分享會-EDM-1080x1920.html",
+      "before_sha256": "3848d60a00e4782a8c3701568b360483d22d201c968056f0ffeaa79b5be1397d",
+      "after_sha256": "a6a947fd4f66467f88c3e43939c0da4bd2bc19328f7c8237a1092f97a1e5c32b"
+    }
+  ],
+  "outputs": [
+    {
+      "file": "docs/self-media/lecture/新手投資講座/新手投資講座-01-股票還是公司.png",
+      "bytes": 350861,
+      "sha256": "aa56bcd62380d49426cecaf1d29c416ee4154eb9b96bf38c2a5115c0662bb2fd"
+    },
+    {
+      "file": "docs/self-media/lecture/新手投資講座/新手投資講座-02-課後一個月練習.png",
+      "bytes": 402943,
+      "sha256": "0146a5d676759e4fadb3340aaa40773776445f218544b6ea7c55f4b6d918cbd3"
+    },
+    {
+      "file": "docs/self-media/lecture/新手投資講座/LINE講座海報-01-主宣傳.png",
+      "bytes": 2973803,
+      "sha256": "f7d7d85d18a63e6fc7d31aeee534a6c3d7a34d596486edb1580f82b17e38da30"
+    },
+    {
+      "file": "docs/self-media/lecture/新手投資講座/LINE講座海報-02-課程資訊.png",
+      "bytes": 4410331,
+      "sha256": "ddbbd610b095947128e131182cc4f2850157b11198319e43798ce7e55940f3d7"
+    },
+    {
+      "file": "docs/self-media/lecture/新手投資講座/新手投資講座-招生簡章-2026-09-20.pdf",
+      "bytes": 2503597,
+      "sha256": "d6cec2ae2da04490eeb7424e4200b41219dd36dbf88db5fb064c30aae59ee5a5"
+    },
+    {
+      "file": "docs/self-media/lecture/新手投資講座/新手投資講座-招生簡章-150分鐘-2026-09-14.pdf",
+      "bytes": 2503597,
+      "sha256": "d6cec2ae2da04490eeb7424e4200b41219dd36dbf88db5fb064c30aae59ee5a5"
+    },
+    {
+      "file": "docs/self-media/lecture/新手投資講座/edm/台股下半年波段實戰分享會-EDM-1080x1920.png",
+      "bytes": 366114,
+      "sha256": "9b824aeee45ea50603f004bcfe1f3783c0fb64da4bd9048ef9b714d47cc5943e"
+    },
+    {
+      "file": "docs/self-media/lecture/新手投資講座/edm/台股下半年波段實戰分享會-EDM-2026-09-14.pdf",
+      "bytes": 1415211,
+      "sha256": "891601443409d26cd097feed07da101614dc7d6f0a9eb7673a173f8203452d25"
+    }
+  ],
+  "render_command": "node docs/self-media/lecture/新手投資講座/render-materials.mjs --evidence .tmp/course-folder-audit-20260916/public-render-evidence.json",
+  "scope": "local source and regenerated PNG/PDF; independent visual review passed; not deployed",
+  "final_delta_renders": [
+    "public-render-pdf-final.json",
+    "public-render-edm-final.json"
+  ],
+  "independent_visual_review": "public-visual-review.md"
+}

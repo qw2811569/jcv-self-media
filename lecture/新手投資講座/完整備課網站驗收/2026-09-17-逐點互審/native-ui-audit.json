@@ -1,0 +1,24 @@
+{
+  "date": "2026-09-17（四）",
+  "method": "Browser skill, connected Chrome extension, actual DOM navigation",
+  "results": [
+    {
+      "url": "https://claude.ai/code/artifact/145917dc-6c65-412d-a76b-b6b77d9a988a",
+      "visible_heading": "Page not found"
+    },
+    {
+      "url": "https://claude.ai/artifact/3WjbBEXSTA64UWSrJWL1Qm",
+      "visible_heading": "Page not found"
+    }
+  ],
+  "home_navigation": "Go back home link opened signed-in Claude interface; Artifacts link opened a populated list but current course was not visible in the returned list",
+  "account_context": "Browser shows Pro while CLI reports Claude Max; different account/workspace is a possible explanation, not verified",
+  "native_interactions": "blocked before viewer loaded; no game/calculator/notes click proof",
+  "changes": "No account, sharing, or publication changed",
+  "after_v19_publish_retest": {
+    "version": "1789585773-d2b1",
+    "url": "https://claude.ai/code/artifact/145917dc-6c65-412d-a76b-b6b77d9a988a",
+    "result": "Page not found",
+    "same_connected_chrome_session": true
+  }
+}

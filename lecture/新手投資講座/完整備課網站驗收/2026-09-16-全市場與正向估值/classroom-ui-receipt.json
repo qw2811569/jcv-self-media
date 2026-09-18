@@ -1,0 +1,1102 @@
+{
+  "checks": [
+    {
+      "name": "desktop count",
+      "ok": true,
+      "detail": 25
+    },
+    {
+      "name": "desktop elapsed/speech",
+      "ok": true
+    },
+    {
+      "name": "desktop industry contract",
+      "ok": true,
+      "detail": {
+        "市場遊戲": 15,
+        "AI 與台灣": 7,
+        "全市場挑戰者": 2,
+        "主線一・散熱": 4,
+        "主線二・ASIC": 4,
+        "主線三・CCL": 3,
+        "本人籌碼方法": 5,
+        "休息": 10,
+        "三把尺・查資料": 5,
+        "三把尺・PE": 12,
+        "三把尺・PB": 3,
+        "三把尺・PS": 4,
+        "三把尺・挑倍數": 4,
+        "三把尺・工作表": 3,
+        "三把尺・回扣": 4,
+        "休息與交接": 10,
+        "課後分享": 0
+      }
+    },
+    {
+      "name": "desktop slide 0",
+      "ok": true
+    },
+    {
+      "name": "desktop no overflow game",
+      "ok": true
+    },
+    {
+      "name": "desktop slide 1",
+      "ok": true
+    },
+    {
+      "name": "desktop no overflow needs",
+      "ok": true
+    },
+    {
+      "name": "desktop slide 2",
+      "ok": true
+    },
+    {
+      "name": "desktop no overflow taiwan",
+      "ok": true
+    },
+    {
+      "name": "desktop slide 3",
+      "ok": true
+    },
+    {
+      "name": "desktop no overflow four",
+      "ok": true
+    },
+    {
+      "name": "desktop slide 4",
+      "ok": true
+    },
+    {
+      "name": "desktop no overflow window",
+      "ok": true
+    },
+    {
+      "name": "desktop slide 5",
+      "ok": true
+    },
+    {
+      "name": "desktop no overflow cooling",
+      "ok": true
+    },
+    {
+      "name": "desktop slide 6",
+      "ok": true
+    },
+    {
+      "name": "desktop no overflow cooling-profit",
+      "ok": true
+    },
+    {
+      "name": "desktop slide 7",
+      "ok": true
+    },
+    {
+      "name": "desktop no overflow asic",
+      "ok": true
+    },
+    {
+      "name": "desktop slide 8",
+      "ok": true
+    },
+    {
+      "name": "desktop no overflow asic-profit",
+      "ok": true
+    },
+    {
+      "name": "desktop slide 9",
+      "ok": true
+    },
+    {
+      "name": "desktop no overflow ccl",
+      "ok": true
+    },
+    {
+      "name": "desktop slide 10",
+      "ok": true
+    },
+    {
+      "name": "desktop no overflow challengers",
+      "ok": true
+    },
+    {
+      "name": "desktop slide 11",
+      "ok": true
+    },
+    {
+      "name": "desktop no overflow chips",
+      "ok": true
+    },
+    {
+      "name": "desktop slide 12",
+      "ok": true
+    },
+    {
+      "name": "desktop no overflow chips-limit",
+      "ok": true
+    },
+    {
+      "name": "desktop slide 13",
+      "ok": true
+    },
+    {
+      "name": "desktop no overflow break-one",
+      "ok": true
+    },
+    {
+      "name": "desktop slide 14",
+      "ok": true
+    },
+    {
+      "name": "desktop no overflow lookup",
+      "ok": true
+    },
+    {
+      "name": "desktop slide 15",
+      "ok": true
+    },
+    {
+      "name": "desktop no overflow pe",
+      "ok": true
+    },
+    {
+      "name": "desktop slide 16",
+      "ok": true
+    },
+    {
+      "name": "desktop no overflow pe-range",
+      "ok": true
+    },
+    {
+      "name": "desktop slide 17",
+      "ok": true
+    },
+    {
+      "name": "desktop no overflow pe-down",
+      "ok": true
+    },
+    {
+      "name": "desktop slide 18",
+      "ok": true
+    },
+    {
+      "name": "desktop no overflow pb",
+      "ok": true
+    },
+    {
+      "name": "desktop slide 19",
+      "ok": true
+    },
+    {
+      "name": "desktop no overflow ps",
+      "ok": true
+    },
+    {
+      "name": "desktop slide 20",
+      "ok": true
+    },
+    {
+      "name": "desktop no overflow multiples",
+      "ok": true
+    },
+    {
+      "name": "desktop slide 21",
+      "ok": true
+    },
+    {
+      "name": "desktop no overflow worksheet",
+      "ok": true
+    },
+    {
+      "name": "desktop slide 22",
+      "ok": true
+    },
+    {
+      "name": "desktop no overflow quiz",
+      "ok": true
+    },
+    {
+      "name": "desktop slide 23",
+      "ok": true
+    },
+    {
+      "name": "desktop no overflow break-two",
+      "ok": true
+    },
+    {
+      "name": "desktop slide 24",
+      "ok": true
+    },
+    {
+      "name": "desktop no overflow after",
+      "ok": true
+    },
+    {
+      "name": "desktop home",
+      "ok": true
+    },
+    {
+      "name": "desktop end",
+      "ok": true
+    },
+    {
+      "name": "desktop toc",
+      "ok": true
+    },
+    {
+      "name": "desktop left",
+      "ok": true
+    },
+    {
+      "name": "desktop hash",
+      "ok": true
+    },
+    {
+      "name": "desktop local link pen-market-game.html",
+      "ok": true
+    },
+    {
+      "name": "desktop local link after-class.html",
+      "ok": true
+    },
+    {
+      "name": "desktop local link market-observer.html",
+      "ok": true
+    },
+    {
+      "name": "mobile count",
+      "ok": true,
+      "detail": 25
+    },
+    {
+      "name": "mobile elapsed/speech",
+      "ok": true
+    },
+    {
+      "name": "mobile industry contract",
+      "ok": true,
+      "detail": {
+        "市場遊戲": 15,
+        "AI 與台灣": 7,
+        "全市場挑戰者": 2,
+        "主線一・散熱": 4,
+        "主線二・ASIC": 4,
+        "主線三・CCL": 3,
+        "本人籌碼方法": 5,
+        "休息": 10,
+        "三把尺・查資料": 5,
+        "三把尺・PE": 12,
+        "三把尺・PB": 3,
+        "三把尺・PS": 4,
+        "三把尺・挑倍數": 4,
+        "三把尺・工作表": 3,
+        "三把尺・回扣": 4,
+        "休息與交接": 10,
+        "課後分享": 0
+      }
+    },
+    {
+      "name": "mobile slide 0",
+      "ok": true
+    },
+    {
+      "name": "mobile no overflow game",
+      "ok": true
+    },
+    {
+      "name": "mobile bottom reachable game",
+      "ok": true
+    },
+    {
+      "name": "mobile slide 1",
+      "ok": true
+    },
+    {
+      "name": "mobile no overflow needs",
+      "ok": true
+    },
+    {
+      "name": "mobile bottom reachable needs",
+      "ok": true
+    },
+    {
+      "name": "mobile slide 2",
+      "ok": true
+    },
+    {
+      "name": "mobile no overflow taiwan",
+      "ok": true
+    },
+    {
+      "name": "mobile bottom reachable taiwan",
+      "ok": true
+    },
+    {
+      "name": "mobile slide 3",
+      "ok": true
+    },
+    {
+      "name": "mobile no overflow four",
+      "ok": true
+    },
+    {
+      "name": "mobile bottom reachable four",
+      "ok": true
+    },
+    {
+      "name": "mobile slide 4",
+      "ok": true
+    },
+    {
+      "name": "mobile no overflow window",
+      "ok": true
+    },
+    {
+      "name": "mobile bottom reachable window",
+      "ok": true
+    },
+    {
+      "name": "mobile slide 5",
+      "ok": true
+    },
+    {
+      "name": "mobile no overflow cooling",
+      "ok": true
+    },
+    {
+      "name": "mobile bottom reachable cooling",
+      "ok": true
+    },
+    {
+      "name": "mobile slide 6",
+      "ok": true
+    },
+    {
+      "name": "mobile no overflow cooling-profit",
+      "ok": true
+    },
+    {
+      "name": "mobile bottom reachable cooling-profit",
+      "ok": true
+    },
+    {
+      "name": "mobile slide 7",
+      "ok": true
+    },
+    {
+      "name": "mobile no overflow asic",
+      "ok": true
+    },
+    {
+      "name": "mobile bottom reachable asic",
+      "ok": true
+    },
+    {
+      "name": "mobile slide 8",
+      "ok": true
+    },
+    {
+      "name": "mobile no overflow asic-profit",
+      "ok": true
+    },
+    {
+      "name": "mobile bottom reachable asic-profit",
+      "ok": true
+    },
+    {
+      "name": "mobile slide 9",
+      "ok": true
+    },
+    {
+      "name": "mobile no overflow ccl",
+      "ok": true
+    },
+    {
+      "name": "mobile bottom reachable ccl",
+      "ok": true
+    },
+    {
+      "name": "mobile slide 10",
+      "ok": true
+    },
+    {
+      "name": "mobile no overflow challengers",
+      "ok": true
+    },
+    {
+      "name": "mobile bottom reachable challengers",
+      "ok": true
+    },
+    {
+      "name": "mobile slide 11",
+      "ok": true
+    },
+    {
+      "name": "mobile no overflow chips",
+      "ok": true
+    },
+    {
+      "name": "mobile bottom reachable chips",
+      "ok": true
+    },
+    {
+      "name": "mobile slide 12",
+      "ok": true
+    },
+    {
+      "name": "mobile no overflow chips-limit",
+      "ok": true
+    },
+    {
+      "name": "mobile bottom reachable chips-limit",
+      "ok": true
+    },
+    {
+      "name": "mobile slide 13",
+      "ok": true
+    },
+    {
+      "name": "mobile no overflow break-one",
+      "ok": true
+    },
+    {
+      "name": "mobile bottom reachable break-one",
+      "ok": true
+    },
+    {
+      "name": "mobile slide 14",
+      "ok": true
+    },
+    {
+      "name": "mobile no overflow lookup",
+      "ok": true
+    },
+    {
+      "name": "mobile bottom reachable lookup",
+      "ok": true
+    },
+    {
+      "name": "mobile slide 15",
+      "ok": true
+    },
+    {
+      "name": "mobile no overflow pe",
+      "ok": true
+    },
+    {
+      "name": "mobile bottom reachable pe",
+      "ok": true
+    },
+    {
+      "name": "mobile slide 16",
+      "ok": true
+    },
+    {
+      "name": "mobile no overflow pe-range",
+      "ok": true
+    },
+    {
+      "name": "mobile bottom reachable pe-range",
+      "ok": true
+    },
+    {
+      "name": "mobile slide 17",
+      "ok": true
+    },
+    {
+      "name": "mobile no overflow pe-down",
+      "ok": true
+    },
+    {
+      "name": "mobile bottom reachable pe-down",
+      "ok": true
+    },
+    {
+      "name": "mobile slide 18",
+      "ok": true
+    },
+    {
+      "name": "mobile no overflow pb",
+      "ok": true
+    },
+    {
+      "name": "mobile bottom reachable pb",
+      "ok": true
+    },
+    {
+      "name": "mobile slide 19",
+      "ok": true
+    },
+    {
+      "name": "mobile no overflow ps",
+      "ok": true
+    },
+    {
+      "name": "mobile bottom reachable ps",
+      "ok": true
+    },
+    {
+      "name": "mobile slide 20",
+      "ok": true
+    },
+    {
+      "name": "mobile no overflow multiples",
+      "ok": true
+    },
+    {
+      "name": "mobile bottom reachable multiples",
+      "ok": true
+    },
+    {
+      "name": "mobile slide 21",
+      "ok": true
+    },
+    {
+      "name": "mobile no overflow worksheet",
+      "ok": true
+    },
+    {
+      "name": "mobile bottom reachable worksheet",
+      "ok": true
+    },
+    {
+      "name": "mobile slide 22",
+      "ok": true
+    },
+    {
+      "name": "mobile no overflow quiz",
+      "ok": true
+    },
+    {
+      "name": "mobile bottom reachable quiz",
+      "ok": true
+    },
+    {
+      "name": "mobile slide 23",
+      "ok": true
+    },
+    {
+      "name": "mobile no overflow break-two",
+      "ok": true
+    },
+    {
+      "name": "mobile bottom reachable break-two",
+      "ok": true
+    },
+    {
+      "name": "mobile slide 24",
+      "ok": true
+    },
+    {
+      "name": "mobile no overflow after",
+      "ok": true
+    },
+    {
+      "name": "mobile bottom reachable after",
+      "ok": true
+    },
+    {
+      "name": "mobile home",
+      "ok": true
+    },
+    {
+      "name": "mobile end",
+      "ok": true
+    },
+    {
+      "name": "mobile toc",
+      "ok": true
+    },
+    {
+      "name": "mobile left",
+      "ok": true
+    },
+    {
+      "name": "mobile hash",
+      "ok": true
+    },
+    {
+      "name": "mobile local link pen-market-game.html",
+      "ok": true
+    },
+    {
+      "name": "mobile local link after-class.html",
+      "ok": true
+    },
+    {
+      "name": "mobile local link market-observer.html",
+      "ok": true
+    },
+    {
+      "name": "Taiyo arithmetic",
+      "ok": true
+    },
+    {
+      "name": "Visco arithmetic",
+      "ok": true
+    },
+    {
+      "name": "KGI arithmetic",
+      "ok": true
+    },
+    {
+      "name": "no javascript errors",
+      "ok": true,
+      "detail": []
+    }
+  ],
+  "layouts": [
+    {
+      "device": "desktop",
+      "id": "game",
+      "width": 1440,
+      "viewport": 1440,
+      "bottom": 611.359375,
+      "footer": 819.203125,
+      "scrollHeight": 900
+    },
+    {
+      "device": "desktop",
+      "id": "needs",
+      "width": 1440,
+      "viewport": 1440,
+      "bottom": 641.953125,
+      "footer": 819.203125,
+      "scrollHeight": 900
+    },
+    {
+      "device": "desktop",
+      "id": "taiwan",
+      "width": 1440,
+      "viewport": 1440,
+      "bottom": 669.734375,
+      "footer": 819.203125,
+      "scrollHeight": 900
+    },
+    {
+      "device": "desktop",
+      "id": "four",
+      "width": 1440,
+      "viewport": 1440,
+      "bottom": 608.46875,
+      "footer": 819.203125,
+      "scrollHeight": 900
+    },
+    {
+      "device": "desktop",
+      "id": "window",
+      "width": 1440,
+      "viewport": 1440,
+      "bottom": 628.25,
+      "footer": 819.203125,
+      "scrollHeight": 900
+    },
+    {
+      "device": "desktop",
+      "id": "cooling",
+      "width": 1440,
+      "viewport": 1440,
+      "bottom": 676.359375,
+      "footer": 819.203125,
+      "scrollHeight": 900
+    },
+    {
+      "device": "desktop",
+      "id": "cooling-profit",
+      "width": 1440,
+      "viewport": 1440,
+      "bottom": 716.65625,
+      "footer": 819.203125,
+      "scrollHeight": 900
+    },
+    {
+      "device": "desktop",
+      "id": "asic",
+      "width": 1440,
+      "viewport": 1440,
+      "bottom": 676.359375,
+      "footer": 819.203125,
+      "scrollHeight": 900
+    },
+    {
+      "device": "desktop",
+      "id": "asic-profit",
+      "width": 1440,
+      "viewport": 1440,
+      "bottom": 645.0625,
+      "footer": 819.203125,
+      "scrollHeight": 900
+    },
+    {
+      "device": "desktop",
+      "id": "ccl",
+      "width": 1440,
+      "viewport": 1440,
+      "bottom": 716.65625,
+      "footer": 819.203125,
+      "scrollHeight": 900
+    },
+    {
+      "device": "desktop",
+      "id": "challengers",
+      "width": 1440,
+      "viewport": 1440,
+      "bottom": 747.546875,
+      "footer": 819.203125,
+      "scrollHeight": 900
+    },
+    {
+      "device": "desktop",
+      "id": "chips",
+      "width": 1440,
+      "viewport": 1440,
+      "bottom": 573.0625,
+      "footer": 819.203125,
+      "scrollHeight": 900
+    },
+    {
+      "device": "desktop",
+      "id": "chips-limit",
+      "width": 1440,
+      "viewport": 1440,
+      "bottom": 522.953125,
+      "footer": 819.203125,
+      "scrollHeight": 900
+    },
+    {
+      "device": "desktop",
+      "id": "break-one",
+      "width": 1440,
+      "viewport": 1440,
+      "bottom": 350.578125,
+      "footer": 819.203125,
+      "scrollHeight": 900
+    },
+    {
+      "device": "desktop",
+      "id": "lookup",
+      "width": 1440,
+      "viewport": 1440,
+      "bottom": 605.546875,
+      "footer": 819.203125,
+      "scrollHeight": 900
+    },
+    {
+      "device": "desktop",
+      "id": "pe",
+      "width": 1440,
+      "viewport": 1440,
+      "bottom": 806.828125,
+      "footer": 819.203125,
+      "scrollHeight": 950
+    },
+    {
+      "device": "desktop",
+      "id": "pe-range",
+      "width": 1440,
+      "viewport": 1440,
+      "bottom": 744.4375,
+      "footer": 819.203125,
+      "scrollHeight": 900
+    },
+    {
+      "device": "desktop",
+      "id": "pe-down",
+      "width": 1440,
+      "viewport": 1440,
+      "bottom": 790.625,
+      "footer": 819.203125,
+      "scrollHeight": 934
+    },
+    {
+      "device": "desktop",
+      "id": "pb",
+      "width": 1440,
+      "viewport": 1440,
+      "bottom": 775.828125,
+      "footer": 819.203125,
+      "scrollHeight": 919
+    },
+    {
+      "device": "desktop",
+      "id": "ps",
+      "width": 1440,
+      "viewport": 1440,
+      "bottom": 700.75,
+      "footer": 819.203125,
+      "scrollHeight": 900
+    },
+    {
+      "device": "desktop",
+      "id": "multiples",
+      "width": 1440,
+      "viewport": 1440,
+      "bottom": 573.0625,
+      "footer": 819.203125,
+      "scrollHeight": 900
+    },
+    {
+      "device": "desktop",
+      "id": "worksheet",
+      "width": 1440,
+      "viewport": 1440,
+      "bottom": 640.609375,
+      "footer": 819.203125,
+      "scrollHeight": 900
+    },
+    {
+      "device": "desktop",
+      "id": "quiz",
+      "width": 1440,
+      "viewport": 1440,
+      "bottom": 588.359375,
+      "footer": 819.203125,
+      "scrollHeight": 900
+    },
+    {
+      "device": "desktop",
+      "id": "break-two",
+      "width": 1440,
+      "viewport": 1440,
+      "bottom": 439.875,
+      "footer": 819.203125,
+      "scrollHeight": 900
+    },
+    {
+      "device": "desktop",
+      "id": "after",
+      "width": 1440,
+      "viewport": 1440,
+      "bottom": 657.65625,
+      "footer": 819.203125,
+      "scrollHeight": 900
+    },
+    {
+      "device": "mobile",
+      "id": "game",
+      "width": 375,
+      "viewport": 375,
+      "bottom": 675.703125,
+      "footer": 743.109375,
+      "scrollHeight": 814
+    },
+    {
+      "device": "mobile",
+      "id": "needs",
+      "width": 375,
+      "viewport": 375,
+      "bottom": 885.328125,
+      "footer": 743.109375,
+      "scrollHeight": 1023
+    },
+    {
+      "device": "mobile",
+      "id": "taiwan",
+      "width": 375,
+      "viewport": 375,
+      "bottom": 874.046875,
+      "footer": 743.109375,
+      "scrollHeight": 1012
+    },
+    {
+      "device": "mobile",
+      "id": "four",
+      "width": 375,
+      "viewport": 375,
+      "bottom": 1104.484375,
+      "footer": 743.109375,
+      "scrollHeight": 1242
+    },
+    {
+      "device": "mobile",
+      "id": "window",
+      "width": 375,
+      "viewport": 375,
+      "bottom": 1042.015625,
+      "footer": 743.109375,
+      "scrollHeight": 1180
+    },
+    {
+      "device": "mobile",
+      "id": "cooling",
+      "width": 375,
+      "viewport": 375,
+      "bottom": 972.40625,
+      "footer": 743.109375,
+      "scrollHeight": 1110
+    },
+    {
+      "device": "mobile",
+      "id": "cooling-profit",
+      "width": 375,
+      "viewport": 375,
+      "bottom": 1056.09375,
+      "footer": 743.109375,
+      "scrollHeight": 1194
+    },
+    {
+      "device": "mobile",
+      "id": "asic",
+      "width": 375,
+      "viewport": 375,
+      "bottom": 997.203125,
+      "footer": 743.109375,
+      "scrollHeight": 1135
+    },
+    {
+      "device": "mobile",
+      "id": "asic-profit",
+      "width": 375,
+      "viewport": 375,
+      "bottom": 928.703125,
+      "footer": 743.109375,
+      "scrollHeight": 1067
+    },
+    {
+      "device": "mobile",
+      "id": "ccl",
+      "width": 375,
+      "viewport": 375,
+      "bottom": 1189.28125,
+      "footer": 743.109375,
+      "scrollHeight": 1327
+    },
+    {
+      "device": "mobile",
+      "id": "challengers",
+      "width": 375,
+      "viewport": 375,
+      "bottom": 921.515625,
+      "footer": 743.109375,
+      "scrollHeight": 1060
+    },
+    {
+      "device": "mobile",
+      "id": "chips",
+      "width": 375,
+      "viewport": 375,
+      "bottom": 862.921875,
+      "footer": 743.109375,
+      "scrollHeight": 1001
+    },
+    {
+      "device": "mobile",
+      "id": "chips-limit",
+      "width": 375,
+      "viewport": 375,
+      "bottom": 657.546875,
+      "footer": 743.109375,
+      "scrollHeight": 812
+    },
+    {
+      "device": "mobile",
+      "id": "break-one",
+      "width": 375,
+      "viewport": 375,
+      "bottom": 369.96875,
+      "footer": 743.109375,
+      "scrollHeight": 812
+    },
+    {
+      "device": "mobile",
+      "id": "lookup",
+      "width": 375,
+      "viewport": 375,
+      "bottom": 923.015625,
+      "footer": 743.109375,
+      "scrollHeight": 1061
+    },
+    {
+      "device": "mobile",
+      "id": "pe",
+      "width": 375,
+      "viewport": 375,
+      "bottom": 988.53125,
+      "footer": 743.109375,
+      "scrollHeight": 1127
+    },
+    {
+      "device": "mobile",
+      "id": "pe-range",
+      "width": 375,
+      "viewport": 375,
+      "bottom": 927.71875,
+      "footer": 743.109375,
+      "scrollHeight": 1066
+    },
+    {
+      "device": "mobile",
+      "id": "pe-down",
+      "width": 375,
+      "viewport": 375,
+      "bottom": 873.140625,
+      "footer": 743.109375,
+      "scrollHeight": 1011
+    },
+    {
+      "device": "mobile",
+      "id": "pb",
+      "width": 375,
+      "viewport": 375,
+      "bottom": 1035.015625,
+      "footer": 743.109375,
+      "scrollHeight": 1173
+    },
+    {
+      "device": "mobile",
+      "id": "ps",
+      "width": 375,
+      "viewport": 375,
+      "bottom": 873.140625,
+      "footer": 743.109375,
+      "scrollHeight": 1011
+    },
+    {
+      "device": "mobile",
+      "id": "multiples",
+      "width": 375,
+      "viewport": 375,
+      "bottom": 962.015625,
+      "footer": 743.109375,
+      "scrollHeight": 1100
+    },
+    {
+      "device": "mobile",
+      "id": "worksheet",
+      "width": 375,
+      "viewport": 375,
+      "bottom": 874.703125,
+      "footer": 743.109375,
+      "scrollHeight": 1013
+    },
+    {
+      "device": "mobile",
+      "id": "quiz",
+      "width": 375,
+      "viewport": 375,
+      "bottom": 783.921875,
+      "footer": 743.109375,
+      "scrollHeight": 922
+    },
+    {
+      "device": "mobile",
+      "id": "break-two",
+      "width": 375,
+      "viewport": 375,
+      "bottom": 562.046875,
+      "footer": 743.109375,
+      "scrollHeight": 812
+    },
+    {
+      "device": "mobile",
+      "id": "after",
+      "width": 375,
+      "viewport": 375,
+      "bottom": 996.234375,
+      "footer": 743.109375,
+      "scrollHeight": 1134
+    }
+  ],
+  "errors": []
+}

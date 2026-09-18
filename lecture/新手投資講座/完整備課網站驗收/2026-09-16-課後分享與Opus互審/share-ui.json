@@ -1,0 +1,32 @@
+{
+  "status": "PASS",
+  "results": [
+    {
+      "width": 1440,
+      "status": "PASS",
+      "map_cards": 10,
+      "internal_links": "PASS",
+      "duplicate_ids": 0,
+      "valuation_inputs": "PASS",
+      "page_overflow": {
+        "scroll": 1440,
+        "view": 1440
+      },
+      "errors": []
+    },
+    {
+      "width": 375,
+      "status": "PASS",
+      "map_cards": 10,
+      "internal_links": "PASS",
+      "duplicate_ids": 0,
+      "valuation_inputs": "PASS",
+      "page_overflow": {
+        "scroll": 375,
+        "view": 375
+      },
+      "errors": []
+    }
+  ],
+  "scope": "Local Chrome; not hosted URL or actual classroom rehearsal"
+}

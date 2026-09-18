@@ -1,0 +1,510 @@
+{
+  "scope": "完整備課網站驗收/ 全部9個HTML，不修改歷史檔案",
+  "coverage_count": 9,
+  "unique_file_sha_count": 5,
+  "whole_file_duplicates": 4,
+  "current_comparison_snapshot": {
+    "path": "docs/self-media/lecture/新手投資講座/奎叔完整備課-2026-09-15.html",
+    "bytes": 732565,
+    "sha256": "a4063fc9ca39adf03626ef8db80c0c05d10805e1b02d66631cd0d0a3d61acd37",
+    "note": "主責持續修稿中的固定比較快照，不宣稱最終發布版。"
+  },
+  "shared_full_read_evidence": ".tmp/course-folder-audit-20260916/html-coverage.json",
+  "files": [
+    {
+      "path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-15-產業脈絡/native-readback.html",
+      "bytes": 526376,
+      "sha256": "cbfa48165d5c4757764cbfb2abc0ae9f31c2cb9c311a5e4f7f045217a8abeddb",
+      "is_current": false,
+      "purpose": "歷史 native readback／當時瀏覽器測試固定輸入；不可當目前新版完成度",
+      "full_bytes_read": true,
+      "read_method": "full_dom_script_layered_comparison",
+      "dom_file": ".tmp/course-folder-audit-20260916/history-html-read/01-cbfa48165d-dom.txt",
+      "dom_sha256": "769cb2b4459ae82d803fa48d59b01e6b89652053955e323c93b0454879cdfb8f",
+      "layers": [
+        {
+          "tag": "style",
+          "id": "",
+          "type": "",
+          "sha256": "2988d7b573c4ee6ffea4341d054ccfd46d0cfeb0b5118470754b21ffc47a8564",
+          "bytes": 215,
+          "read_method": "full_text",
+          "extracted_file": ".tmp/course-folder-audit-20260916/history-html-read/01-cbfa48165d-style-0.txt"
+        },
+        {
+          "tag": "style",
+          "id": "",
+          "type": "",
+          "sha256": "d24fae090ff2f2b947e5ad0f3002f0e2a8f658a98a9bc1c92368582853a26ba3",
+          "bytes": 9372,
+          "read_method": "duplicate_of",
+          "duplicate_of": ".tmp/course-folder-audit-20260916/history-html-read/00-a4063fc9ca-style-0.txt"
+        },
+        {
+          "tag": "script",
+          "id": "locked-data",
+          "type": "application/json",
+          "sha256": "42c55d1bcb2a90b5d83e69f30554a4f7052afc1ed9b2079681c05f98b28ea107",
+          "bytes": 9267,
+          "read_method": "full_text",
+          "extracted_file": ".tmp/course-folder-audit-20260916/history-html-read/01-cbfa48165d-script-locked-data.txt"
+        },
+        {
+          "tag": "script",
+          "id": "archive-raw-html",
+          "type": "application/json",
+          "sha256": "79a71c96dda71afcbcc0e3204256cc7ecdba07dab188c892fa57a9b250645f60",
+          "bytes": 403304,
+          "read_method": "duplicate_of",
+          "duplicate_of": ".tmp/course-folder-audit-20260916/history-html-read/00-a4063fc9ca-script-archive-raw-html.txt"
+        },
+        {
+          "tag": "script",
+          "id": "archive-card-labels",
+          "type": "application/json",
+          "sha256": "74a4e2caf54491acc1962db864aec00151f65db8328233915ab4aeea3b77ba18",
+          "bytes": 254,
+          "read_method": "duplicate_of",
+          "duplicate_of": ".tmp/course-folder-audit-20260916/history-html-read/00-a4063fc9ca-script-archive-card-labels.txt"
+        },
+        {
+          "tag": "script",
+          "id": "archive-checklist-labels",
+          "type": "application/json",
+          "sha256": "5a0ed753370deeab7512a39ca152484a4730c3bd82236ddd8d1cde6bd8eed8aa",
+          "bytes": 2629,
+          "read_method": "duplicate_of",
+          "duplicate_of": ".tmp/course-folder-audit-20260916/history-html-read/00-a4063fc9ca-script-archive-checklist-labels.txt"
+        },
+        {
+          "tag": "script",
+          "id": "",
+          "type": "",
+          "sha256": "2d46b3f88c145b5362baea7d1113ae6e8e1109a7f1c51c8468ea9cbb01873115",
+          "bytes": 18139,
+          "read_method": "full_text",
+          "extracted_file": ".tmp/course-folder-audit-20260916/history-html-read/01-cbfa48165d-script-6.txt"
+        }
+      ],
+      "review_method": "parse5 全 DOM（含折疊內容、template）及全部 script/style 原文提取；整檔與層 SHA 去重，全部正文／連結／id 與已全文審過的現行主稿比對，完整閱讀歷史獨有文字與 script/data/style 差異；共同原文沿用 html-coverage.json 本次已審記錄，不聲稱每份重複原文重讀。",
+      "historical_only_text_file": ".tmp/course-folder-audit-20260916/history-html-read/history-only-1.txt",
+      "version_difference": "產業脈絡版：增加十領域地圖和12分鐘開場，尚未補足後續市場證據、原始模型與遊戲。"
+    },
+    {
+      "path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-15-研究閉環/native-readback.html",
+      "bytes": 572449,
+      "sha256": "2359f018bc1f318b00735e7e9ceae6ea0555807eb9a68e1486095fcb51c01d5b",
+      "is_current": false,
+      "purpose": "歷史 native readback／當時瀏覽器測試固定輸入；不可當目前新版完成度",
+      "full_bytes_read": true,
+      "read_method": "full_dom_script_layered_comparison",
+      "dom_file": ".tmp/course-folder-audit-20260916/history-html-read/02-2359f018bc-dom.txt",
+      "dom_sha256": "9ceba36a4b041e043464d2a406fad35d491fd9e2b6b54a335b8c1c7f03873d6b",
+      "layers": [
+        {
+          "tag": "style",
+          "id": "",
+          "type": "",
+          "sha256": "2988d7b573c4ee6ffea4341d054ccfd46d0cfeb0b5118470754b21ffc47a8564",
+          "bytes": 215,
+          "read_method": "duplicate_of",
+          "duplicate_of": ".tmp/course-folder-audit-20260916/history-html-read/01-cbfa48165d-style-0.txt"
+        },
+        {
+          "tag": "style",
+          "id": "",
+          "type": "",
+          "sha256": "d24fae090ff2f2b947e5ad0f3002f0e2a8f658a98a9bc1c92368582853a26ba3",
+          "bytes": 9372,
+          "read_method": "duplicate_of",
+          "duplicate_of": ".tmp/course-folder-audit-20260916/history-html-read/00-a4063fc9ca-style-0.txt"
+        },
+        {
+          "tag": "script",
+          "id": "",
+          "type": "",
+          "sha256": "680dde19d20efa69dd0fe5c22ce7bc2b7c86e5f8a91cf7cebf2c7dddc7841855",
+          "bytes": 661,
+          "read_method": "duplicate_of",
+          "duplicate_of": ".tmp/course-folder-audit-20260916/history-html-read/00-a4063fc9ca-script-3.txt"
+        },
+        {
+          "tag": "script",
+          "id": "locked-data",
+          "type": "application/json",
+          "sha256": "27bd95ab84e4c8354c43164f9399ad029ff480fe3889f65f3994c71c2ace40ee",
+          "bytes": 14011,
+          "read_method": "duplicate_of",
+          "duplicate_of": ".tmp/course-folder-audit-20260916/history-html-read/00-a4063fc9ca-script-locked-data.txt"
+        },
+        {
+          "tag": "script",
+          "id": "archive-raw-html",
+          "type": "application/json",
+          "sha256": "79a71c96dda71afcbcc0e3204256cc7ecdba07dab188c892fa57a9b250645f60",
+          "bytes": 403304,
+          "read_method": "duplicate_of",
+          "duplicate_of": ".tmp/course-folder-audit-20260916/history-html-read/00-a4063fc9ca-script-archive-raw-html.txt"
+        },
+        {
+          "tag": "script",
+          "id": "archive-card-labels",
+          "type": "application/json",
+          "sha256": "74a4e2caf54491acc1962db864aec00151f65db8328233915ab4aeea3b77ba18",
+          "bytes": 254,
+          "read_method": "duplicate_of",
+          "duplicate_of": ".tmp/course-folder-audit-20260916/history-html-read/00-a4063fc9ca-script-archive-card-labels.txt"
+        },
+        {
+          "tag": "script",
+          "id": "archive-checklist-labels",
+          "type": "application/json",
+          "sha256": "5a0ed753370deeab7512a39ca152484a4730c3bd82236ddd8d1cde6bd8eed8aa",
+          "bytes": 2629,
+          "read_method": "duplicate_of",
+          "duplicate_of": ".tmp/course-folder-audit-20260916/history-html-read/00-a4063fc9ca-script-archive-checklist-labels.txt"
+        },
+        {
+          "tag": "script",
+          "id": "",
+          "type": "",
+          "sha256": "469dbf7f7243c0e2aaa627116a92484219c0480b3806f5ca516fc0999bfb0ee0",
+          "bytes": 18145,
+          "read_method": "full_text",
+          "extracted_file": ".tmp/course-folder-audit-20260916/history-html-read/02-2359f018bc-script-7.txt"
+        }
+      ],
+      "review_method": "parse5 全 DOM（含折疊內容、template）及全部 script/style 原文提取；整檔與層 SHA 去重，全部正文／連結／id 與已全文審過的現行主稿比對，完整閱讀歷史獨有文字與 script/data/style 差異；共同原文沿用 html-coverage.json 本次已審記錄，不聲稱每份重複原文重讀。",
+      "historical_only_text_file": ".tmp/course-folder-audit-20260916/history-html-read/history-only-2.txt",
+      "version_difference": "研究閉環版：新增原始券商／官方財表反證、市場與籌碼資料、估值倍數教學；首節仍為12分鐘地圖，後來由遊戲及緒論取代。"
+    },
+    {
+      "path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/local-inline-game-current/tested-course.html",
+      "bytes": 731440,
+      "sha256": "510879463221213e4f65e8c14b11886261f90519c74b0948d667235b2d9ff62e",
+      "is_current": false,
+      "purpose": "歷史 native readback／當時瀏覽器測試固定輸入；不可當目前新版完成度",
+      "full_bytes_read": true,
+      "read_method": "full_dom_script_layered_comparison",
+      "dom_file": ".tmp/course-folder-audit-20260916/history-html-read/03-5108794632-dom.txt",
+      "dom_sha256": "478fe676a87ca8fb0e47ff1bfff842f277a8a3c765ffd378616ebbf56a3922b4",
+      "layers": [
+        {
+          "tag": "style",
+          "id": "",
+          "type": "",
+          "sha256": "d24fae090ff2f2b947e5ad0f3002f0e2a8f658a98a9bc1c92368582853a26ba3",
+          "bytes": 9372,
+          "read_method": "duplicate_of",
+          "duplicate_of": ".tmp/course-folder-audit-20260916/history-html-read/00-a4063fc9ca-style-0.txt"
+        },
+        {
+          "tag": "script",
+          "id": "pen-projection-html",
+          "type": "application/json",
+          "sha256": "8bb657e527234d66df9ea1b81c05b2d78bbbe5b218ac26d190c75a8e65a32fd1",
+          "bytes": 32759,
+          "read_method": "full_text",
+          "extracted_file": ".tmp/course-folder-audit-20260916/history-html-read/03-5108794632-script-pen-projection-html.txt"
+        },
+        {
+          "tag": "script",
+          "id": "",
+          "type": "",
+          "sha256": "60726b1eb78dd47df8caf7937fe6da2fca26e37521ae903ba240818ae23e478c",
+          "bytes": 7568,
+          "read_method": "duplicate_of",
+          "duplicate_of": ".tmp/course-folder-audit-20260916/history-html-read/00-a4063fc9ca-script-2.txt"
+        },
+        {
+          "tag": "script",
+          "id": "",
+          "type": "",
+          "sha256": "680dde19d20efa69dd0fe5c22ce7bc2b7c86e5f8a91cf7cebf2c7dddc7841855",
+          "bytes": 661,
+          "read_method": "duplicate_of",
+          "duplicate_of": ".tmp/course-folder-audit-20260916/history-html-read/00-a4063fc9ca-script-3.txt"
+        },
+        {
+          "tag": "script",
+          "id": "locked-data",
+          "type": "application/json",
+          "sha256": "27bd95ab84e4c8354c43164f9399ad029ff480fe3889f65f3994c71c2ace40ee",
+          "bytes": 14011,
+          "read_method": "duplicate_of",
+          "duplicate_of": ".tmp/course-folder-audit-20260916/history-html-read/00-a4063fc9ca-script-locked-data.txt"
+        },
+        {
+          "tag": "script",
+          "id": "archive-raw-html",
+          "type": "application/json",
+          "sha256": "79a71c96dda71afcbcc0e3204256cc7ecdba07dab188c892fa57a9b250645f60",
+          "bytes": 403304,
+          "read_method": "duplicate_of",
+          "duplicate_of": ".tmp/course-folder-audit-20260916/history-html-read/00-a4063fc9ca-script-archive-raw-html.txt"
+        },
+        {
+          "tag": "script",
+          "id": "archive-card-labels",
+          "type": "application/json",
+          "sha256": "74a4e2caf54491acc1962db864aec00151f65db8328233915ab4aeea3b77ba18",
+          "bytes": 254,
+          "read_method": "duplicate_of",
+          "duplicate_of": ".tmp/course-folder-audit-20260916/history-html-read/00-a4063fc9ca-script-archive-card-labels.txt"
+        },
+        {
+          "tag": "script",
+          "id": "archive-checklist-labels",
+          "type": "application/json",
+          "sha256": "5a0ed753370deeab7512a39ca152484a4730c3bd82236ddd8d1cde6bd8eed8aa",
+          "bytes": 2629,
+          "read_method": "duplicate_of",
+          "duplicate_of": ".tmp/course-folder-audit-20260916/history-html-read/00-a4063fc9ca-script-archive-checklist-labels.txt"
+        },
+        {
+          "tag": "script",
+          "id": "",
+          "type": "",
+          "sha256": "469dbf7f7243c0e2aaa627116a92484219c0480b3806f5ca516fc0999bfb0ee0",
+          "bytes": 18145,
+          "read_method": "duplicate_of",
+          "duplicate_of": ".tmp/course-folder-audit-20260916/history-html-read/02-2359f018bc-script-7.txt"
+        }
+      ],
+      "review_method": "parse5 全 DOM（含折疊內容、template）及全部 script/style 原文提取；整檔與層 SHA 去重，全部正文／連結／id 與已全文審過的現行主稿比對，完整閱讀歷史獨有文字與 script/data/style 差異；共同原文沿用 html-coverage.json 本次已審記錄，不聲稱每份重複原文重讀。",
+      "historical_only_text_file": ".tmp/course-folder-audit-20260916/history-html-read/history-only-3.txt",
+      "version_difference": "Version12本機固定稿：731440 bytes /510879...，有15分鐘遊戲、同頁Shadow DOM、75授課95elapsed；目前修正歷史H1–H6及緒論，不回填此驗收快照。"
+    },
+    {
+      "path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/local-inline-game-normal/tested-course.html",
+      "bytes": 731440,
+      "sha256": "510879463221213e4f65e8c14b11886261f90519c74b0948d667235b2d9ff62e",
+      "is_current": false,
+      "purpose": "歷史 native readback／當時瀏覽器測試固定輸入；不可當目前新版完成度",
+      "full_bytes_read": true,
+      "read_method": "duplicate_of",
+      "duplicate_of": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/local-inline-game-current/tested-course.html"
+    },
+    {
+      "path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/native-inline-game/tested-course.html",
+      "bytes": 731810,
+      "sha256": "6ef55d8a24729db900339d696cb084d16ce4c0dfa92b83151a939cb870f4a989",
+      "is_current": false,
+      "purpose": "歷史 native readback／當時瀏覽器測試固定輸入；不可當目前新版完成度",
+      "full_bytes_read": true,
+      "read_method": "full_dom_script_layered_comparison",
+      "dom_file": ".tmp/course-folder-audit-20260916/history-html-read/05-6ef55d8a24-dom.txt",
+      "dom_sha256": "478fe676a87ca8fb0e47ff1bfff842f277a8a3c765ffd378616ebbf56a3922b4",
+      "layers": [
+        {
+          "tag": "style",
+          "id": "",
+          "type": "",
+          "sha256": "2988d7b573c4ee6ffea4341d054ccfd46d0cfeb0b5118470754b21ffc47a8564",
+          "bytes": 215,
+          "read_method": "duplicate_of",
+          "duplicate_of": ".tmp/course-folder-audit-20260916/history-html-read/01-cbfa48165d-style-0.txt"
+        },
+        {
+          "tag": "style",
+          "id": "",
+          "type": "",
+          "sha256": "d24fae090ff2f2b947e5ad0f3002f0e2a8f658a98a9bc1c92368582853a26ba3",
+          "bytes": 9372,
+          "read_method": "duplicate_of",
+          "duplicate_of": ".tmp/course-folder-audit-20260916/history-html-read/00-a4063fc9ca-style-0.txt"
+        },
+        {
+          "tag": "script",
+          "id": "pen-projection-html",
+          "type": "application/json",
+          "sha256": "8bb657e527234d66df9ea1b81c05b2d78bbbe5b218ac26d190c75a8e65a32fd1",
+          "bytes": 32759,
+          "read_method": "duplicate_of",
+          "duplicate_of": ".tmp/course-folder-audit-20260916/history-html-read/03-5108794632-script-pen-projection-html.txt"
+        },
+        {
+          "tag": "script",
+          "id": "",
+          "type": "",
+          "sha256": "60726b1eb78dd47df8caf7937fe6da2fca26e37521ae903ba240818ae23e478c",
+          "bytes": 7568,
+          "read_method": "duplicate_of",
+          "duplicate_of": ".tmp/course-folder-audit-20260916/history-html-read/00-a4063fc9ca-script-2.txt"
+        },
+        {
+          "tag": "script",
+          "id": "",
+          "type": "",
+          "sha256": "680dde19d20efa69dd0fe5c22ce7bc2b7c86e5f8a91cf7cebf2c7dddc7841855",
+          "bytes": 661,
+          "read_method": "duplicate_of",
+          "duplicate_of": ".tmp/course-folder-audit-20260916/history-html-read/00-a4063fc9ca-script-3.txt"
+        },
+        {
+          "tag": "script",
+          "id": "locked-data",
+          "type": "application/json",
+          "sha256": "27bd95ab84e4c8354c43164f9399ad029ff480fe3889f65f3994c71c2ace40ee",
+          "bytes": 14011,
+          "read_method": "duplicate_of",
+          "duplicate_of": ".tmp/course-folder-audit-20260916/history-html-read/00-a4063fc9ca-script-locked-data.txt"
+        },
+        {
+          "tag": "script",
+          "id": "archive-raw-html",
+          "type": "application/json",
+          "sha256": "79a71c96dda71afcbcc0e3204256cc7ecdba07dab188c892fa57a9b250645f60",
+          "bytes": 403304,
+          "read_method": "duplicate_of",
+          "duplicate_of": ".tmp/course-folder-audit-20260916/history-html-read/00-a4063fc9ca-script-archive-raw-html.txt"
+        },
+        {
+          "tag": "script",
+          "id": "archive-card-labels",
+          "type": "application/json",
+          "sha256": "74a4e2caf54491acc1962db864aec00151f65db8328233915ab4aeea3b77ba18",
+          "bytes": 254,
+          "read_method": "duplicate_of",
+          "duplicate_of": ".tmp/course-folder-audit-20260916/history-html-read/00-a4063fc9ca-script-archive-card-labels.txt"
+        },
+        {
+          "tag": "script",
+          "id": "archive-checklist-labels",
+          "type": "application/json",
+          "sha256": "5a0ed753370deeab7512a39ca152484a4730c3bd82236ddd8d1cde6bd8eed8aa",
+          "bytes": 2629,
+          "read_method": "duplicate_of",
+          "duplicate_of": ".tmp/course-folder-audit-20260916/history-html-read/00-a4063fc9ca-script-archive-checklist-labels.txt"
+        },
+        {
+          "tag": "script",
+          "id": "",
+          "type": "",
+          "sha256": "469dbf7f7243c0e2aaa627116a92484219c0480b3806f5ca516fc0999bfb0ee0",
+          "bytes": 18145,
+          "read_method": "duplicate_of",
+          "duplicate_of": ".tmp/course-folder-audit-20260916/history-html-read/02-2359f018bc-script-7.txt"
+        }
+      ],
+      "review_method": "parse5 全 DOM（含折疊內容、template）及全部 script/style 原文提取；整檔與層 SHA 去重，全部正文／連結／id 與已全文審過的現行主稿比對，完整閱讀歷史獨有文字與 script/data/style 差異；共同原文沿用 html-coverage.json 本次已審記錄，不聲稱每份重複原文重讀。",
+      "historical_only_text_file": ".tmp/course-folder-audit-20260916/history-html-read/history-only-5.txt",
+      "version_difference": "Version12 native wrapper稿：正文DOM與731440byte本機稿完全一致；僅平台wrapper與215byte全域style，多370bytes；不代表已在真Claude viewer點驗。"
+    },
+    {
+      "path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/native-readback.html",
+      "bytes": 731810,
+      "sha256": "6ef55d8a24729db900339d696cb084d16ce4c0dfa92b83151a939cb870f4a989",
+      "is_current": false,
+      "purpose": "歷史 native readback／當時瀏覽器測試固定輸入；不可當目前新版完成度",
+      "full_bytes_read": true,
+      "read_method": "duplicate_of",
+      "duplicate_of": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/native-inline-game/tested-course.html"
+    },
+    {
+      "path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/native-sandbox-game/tested-course.html",
+      "bytes": 731810,
+      "sha256": "6ef55d8a24729db900339d696cb084d16ce4c0dfa92b83151a939cb870f4a989",
+      "is_current": false,
+      "purpose": "歷史 native readback／當時瀏覽器測試固定輸入；不可當目前新版完成度",
+      "full_bytes_read": true,
+      "read_method": "duplicate_of",
+      "duplicate_of": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/native-inline-game/tested-course.html"
+    },
+    {
+      "path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/sandbox-game-verification/tested-course.html",
+      "bytes": 731440,
+      "sha256": "510879463221213e4f65e8c14b11886261f90519c74b0948d667235b2d9ff62e",
+      "is_current": false,
+      "purpose": "歷史 native readback／當時瀏覽器測試固定輸入；不可當目前新版完成度",
+      "full_bytes_read": true,
+      "read_method": "duplicate_of",
+      "duplicate_of": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-16-波段主線/local-inline-game-current/tested-course.html"
+    },
+    {
+      "path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/native-readback.html",
+      "bytes": 492191,
+      "sha256": "63ce67b97590405f0a6f29e4e2514dad5a76ec1569d5aff83d732533e950bf3a",
+      "is_current": false,
+      "purpose": "歷史 native readback／當時瀏覽器測試固定輸入；不可當目前新版完成度",
+      "full_bytes_read": true,
+      "read_method": "full_dom_script_layered_comparison",
+      "dom_file": ".tmp/course-folder-audit-20260916/history-html-read/09-63ce67b975-dom.txt",
+      "dom_sha256": "d1e7bfd922bbf5330727a8cdf7d4033d1896176397df857fb135979a26374ee1",
+      "layers": [
+        {
+          "tag": "style",
+          "id": "",
+          "type": "",
+          "sha256": "2988d7b573c4ee6ffea4341d054ccfd46d0cfeb0b5118470754b21ffc47a8564",
+          "bytes": 215,
+          "read_method": "duplicate_of",
+          "duplicate_of": ".tmp/course-folder-audit-20260916/history-html-read/01-cbfa48165d-style-0.txt"
+        },
+        {
+          "tag": "style",
+          "id": "",
+          "type": "",
+          "sha256": "59fd736b9884ddba7d3a644084579e5483929bbf08bd8a1883cbfd0268a7ec38",
+          "bytes": 7188,
+          "read_method": "full_text",
+          "extracted_file": ".tmp/course-folder-audit-20260916/history-html-read/09-63ce67b975-style-1.txt"
+        },
+        {
+          "tag": "script",
+          "id": "locked-data",
+          "type": "application/json",
+          "sha256": "42c55d1bcb2a90b5d83e69f30554a4f7052afc1ed9b2079681c05f98b28ea107",
+          "bytes": 9267,
+          "read_method": "duplicate_of",
+          "duplicate_of": ".tmp/course-folder-audit-20260916/history-html-read/01-cbfa48165d-script-locked-data.txt"
+        },
+        {
+          "tag": "script",
+          "id": "archive-raw-html",
+          "type": "application/json",
+          "sha256": "79a71c96dda71afcbcc0e3204256cc7ecdba07dab188c892fa57a9b250645f60",
+          "bytes": 403304,
+          "read_method": "duplicate_of",
+          "duplicate_of": ".tmp/course-folder-audit-20260916/history-html-read/00-a4063fc9ca-script-archive-raw-html.txt"
+        },
+        {
+          "tag": "script",
+          "id": "archive-card-labels",
+          "type": "application/json",
+          "sha256": "74a4e2caf54491acc1962db864aec00151f65db8328233915ab4aeea3b77ba18",
+          "bytes": 254,
+          "read_method": "duplicate_of",
+          "duplicate_of": ".tmp/course-folder-audit-20260916/history-html-read/00-a4063fc9ca-script-archive-card-labels.txt"
+        },
+        {
+          "tag": "script",
+          "id": "archive-checklist-labels",
+          "type": "application/json",
+          "sha256": "5a0ed753370deeab7512a39ca152484a4730c3bd82236ddd8d1cde6bd8eed8aa",
+          "bytes": 2629,
+          "read_method": "duplicate_of",
+          "duplicate_of": ".tmp/course-folder-audit-20260916/history-html-read/00-a4063fc9ca-script-archive-checklist-labels.txt"
+        },
+        {
+          "tag": "script",
+          "id": "",
+          "type": "",
+          "sha256": "bad1aeb2c84d3f72f149b92d780b0bbdefb1cda4a2742d4d1b9374d918d2a851",
+          "bytes": 17945,
+          "read_method": "full_text",
+          "extracted_file": ".tmp/course-folder-audit-20260916/history-html-read/09-63ce67b975-script-6.txt"
+        }
+      ],
+      "review_method": "parse5 全 DOM（含折疊內容、template）及全部 script/style 原文提取；整檔與層 SHA 去重，全部正文／連結／id 與已全文審過的現行主稿比對，完整閱讀歷史獨有文字與 script/data/style 差異；共同原文沿用 html-coverage.json 本次已審記錄，不聲稱每份重複原文重讀。",
+      "historical_only_text_file": ".tmp/course-folder-audit-20260916/history-html-read/history-only-9.txt",
+      "version_difference": "早期四候選版：南亞8分／群創7分＋需求故事；尚無十產業地圖與遊戲主入口。舊配時已被後續使用者取代。"
+    }
+  ],
+  "conclusion": "歷史獨有內容沒有發現需新增恢復的現行承諾；H1–H6見history-audit，主責已修／釐清。未把舊分鐘分配、舊CCL主線或舊候選名單當成現行規範。",
+  "limitations": [
+    "全DOM文本提取不等於computed visibility，本輪未重跑歷史瀏覽器。",
+    "同頁投影的本機／真sandbox驗證不等於真Claude viewer互動驗證。",
+    "對共同歷史研究數據不重新金融查證；只查版本差異與未關閉承諾。"
+  ]
+}

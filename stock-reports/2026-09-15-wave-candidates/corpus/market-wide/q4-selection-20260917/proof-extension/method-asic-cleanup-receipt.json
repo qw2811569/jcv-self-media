@@ -1,0 +1,31 @@
+{
+  "date": "2026-09-17(Thu)",
+  "scope": "Text-only corrections, no model rerun or price update",
+  "checks": {
+    "all_nonstring_json_leaves_equal": true,
+    "nonstring_json_leaf_count": 773,
+    "numeric_logic_ast_equal_after_erasing_string_constants": true,
+    "price_unchanged": 6035,
+    "source_generator_syntax_compiles": true,
+    "generator_json_treatment_exact_equal": true,
+    "targeted_stale_assertions_removed_all_three_files": true
+  },
+  "nonstring_leaves_before_after_sha256": "8809b0c3cbeef6231db63bb9a282e89358ec5f8e61a274150a96210b358bedab",
+  "files": [
+    {
+      "path": "../asic-common-window.md",
+      "before_sha256": "1d802fd435ab8b9c3d41aa3a2fff64eb0266a9015abf56d458788a038cbbbb21",
+      "after_sha256": "48ddb765b871c74dd30d4994c858691ab4509dc1bb13e8525ed2e2c12373cb71"
+    },
+    {
+      "path": "../asic-common-window.json",
+      "before_sha256": "608d4257a8dfe4f9baac06823157415bbb532a115b53de366acdb14b56b01027",
+      "after_sha256": "939a835d32a8adb28e78cdf9b8843525748034638719856f77c81505d6256da1"
+    },
+    {
+      "path": "../build-guc-common-window.py",
+      "before_sha256": "35de6278dd92de410f710ff21affe3d48e27ad0e63e9bf4418023c5e6b469809",
+      "after_sha256": "fffbd53c82a46441348473a06b26a5451872d8a5a9055651d0dcea01df20e3bf"
+    }
+  ]
+}

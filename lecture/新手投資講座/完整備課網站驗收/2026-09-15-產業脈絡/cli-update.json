@@ -1,0 +1,16 @@
+{
+  "date": "2026-09-15(Tue)",
+  "before": "2.1.270",
+  "after": "2.1.272",
+  "method": "claude update",
+  "result": "Successfully updated from 2.1.270 to version 2.1.272",
+  "verified_version": "2.1.272 (Claude Code)",
+  "doctor": {
+    "native": true,
+    "search": "OK (bundled)",
+    "auto_updates": "enabled",
+    "channel": "latest",
+    "warning": "Keychain not writable for Console API-key save; existing Claude account session is tested separately; no keychain changes made"
+  },
+  "official_docs": "https://code.claude.com/docs/en/setup#update-manually"
+}

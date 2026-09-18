@@ -1,0 +1,10 @@
+{
+  "session_file": "/Users/chenkuichen/.claude/projects/-Users-chenkuichen-app-test/9b903f46-90f0-4092-b55e-8052769ced27.jsonl",
+  "session_id": "9b903f46-90f0-4092-b55e-8052769ced27",
+  "actual_response_models": [
+    "claude-opus-5"
+  ],
+  "cli_header": "Opus 5 with high effort · Claude Max",
+  "cli_exit_code": 0,
+  "complete_final_reply_received": true
+}

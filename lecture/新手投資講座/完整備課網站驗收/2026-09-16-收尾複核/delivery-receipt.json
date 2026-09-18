@@ -1,0 +1,36 @@
+{
+  "checked_at": "2026-09-16T09:30:49.330496+00:00",
+  "status": "course V17 and public release verified; podcast research inputs handed off",
+  "private": {
+    "version": 17,
+    "version_id": "1789550682-6c28",
+    "artifact_id": "145917dc-6c65-412d-a76b-b6b77d9a988a",
+    "source_sha256": "4497e28239b597dadfd47eb30c454f03541ddb6ab0a22667e1abac89bd6bab8b",
+    "source_bytes": 759542,
+    "readback_bytes": 759912,
+    "source_offset": 355,
+    "exact_containment": true,
+    "visibility": "private per native tool receipt",
+    "native_viewer_clicked": false
+  },
+  "public_release": "2dc98ce2eb1c670e7fc4e099f206e97af4ff8d3ce911b2eed00530348b92760f",
+  "public_http_files": 9,
+  "private_interaction_groups": 16,
+  "static_checks": 21,
+  "remaining_boundaries": [
+    "No iPhone Safari hardware or human rehearsal",
+    "No stock proven to meet 2-3 month expected cash-equity return of 40-50%",
+    "EP55 research input brief passes 114 inputs; Cowork research/writing pending; not episode publication"
+  ],
+  "new_public_html_changes": [
+    "materials/after-class.html"
+  ],
+  "claude_review_complete_replies": 2,
+  "claude_cli_exit_code": 0,
+  "document_handoff_items_closed": [
+    "O1",
+    "O3",
+    "O4",
+    "O6"
+  ]
+}

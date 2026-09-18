@@ -1,0 +1,148 @@
+{
+  "round": "claude-native-interactive-2026-09-17",
+  "executed_at": "2026-09-17T09:55:13.926000+08:00",
+  "mode": "launch-claude.sh --local --interactive (native CLI session, Artifact tool present)",
+  "model": "claude-opus-5 (high)",
+  "supersedes": ".tmp/course-finalize-q4-20260917/claude-native-receipt-print-mode-blocked.json",
+  "prior_receipt_preserved": {
+    "path": ".tmp/course-finalize-q4-20260917/claude-native-receipt-print-mode-blocked.json",
+    "bytes": 8110,
+    "sha256": "2ebf9490eae2b0a953fafd37f97d007a0349ea6dfa3707670ca70afbb4d8e6f9",
+    "note": "byte-identical copy of the previous NOT_ATTEMPTED_BLOCKED receipt; nothing in it was edited"
+  },
+  "tool_discovery": {
+    "Artifact": "present natively in this session's tool surface (no ToolSearch needed)",
+    "ArtifactComments": "present (loaded via ToolSearch select:)",
+    "ArtifactData": "present (loaded via ToolSearch select:)",
+    "ArtifactCheck": "NOT AVAILABLE. ToolSearch query 'select:ArtifactCheck,ArtifactComments,ArtifactData' returned only ArtifactComments and ArtifactData.",
+    "note": "This contradicts the previous round's finding only about that round's surface; the print-mode session genuinely had no Artifact tool."
+  },
+  "artifact_update": {
+    "status": "PUBLISHED_AND_VERIFIED",
+    "artifact_id": "145917dc-6c65-412d-a76b-b6b77d9a988a",
+    "url_requested": "https://claude.ai/code/artifact/145917dc-6c65-412d-a76b-b6b77d9a988a",
+    "url_returned_by_tool": "https://claude.ai/artifact/3WjbBEXSTA64UWSrJWL1Qm",
+    "same_artifact": "yes - the read of the short URL returns artifact id 145917dc-6c65-412d-a76b-b6b77d9a988a; no new artifact was created",
+    "call": "Artifact(action=publish, url=<long /code/artifact/ URL>, file_path=docs/self-media/lecture/新手投資講座/奎叔完整備課-2026-09-15.html) with no title, no favicon, no capabilities, no contract",
+    "publish_result_verbatim": "Published /Users/chenkuichen/app/test/docs/self-media/lecture/新手投資講座/奎叔完整備課-2026-09-15.html at https://claude.ai/artifact/3WjbBEXSTA64UWSrJWL1Qm (Version 20)",
+    "new_version_label": "Version 20",
+    "new_version_id": "1789610120-f63f",
+    "previous_version_id": "1789585773-d2b1",
+    "previous_version_label": "V19"
+  },
+  "source": {
+    "path": "docs/self-media/lecture/新手投資講座/奎叔完整備課-2026-09-15.html",
+    "bytes": 181373,
+    "sha256": "1818f89a9f224e7a0a4e4e2acde762b4e6565dc068a1b92e83e10b54c8c2ccf9",
+    "unchanged_this_round": true
+  },
+  "readback": {
+    "method_A_path_read": {
+      "call": "Artifact(action=read, url=<long URL>, path=index.html)",
+      "saved_to": "/private/tmp/claude-501/-Users-chenkuichen-app-test/e63141f8-dece-4ba9-8ded-5b60c8aefd2c/scratchpad/artifact-files/145917dc-6c65-412d-a76b-b6b77d9a988a/index.html",
+      "bytes": 181743,
+      "sha256": "852ff3a3d6bc806ed01b6a1d081c75d7e8f35160a0bf5f639f064943ebf287fb",
+      "server_reported_version": "1789610120-f63f",
+      "server_reported_bytes": 181743,
+      "server_reported_sha256": "852ff3a3d6bc806ed01b6a1d081c75d7e8f35160a0bf5f639f064943ebf287fb"
+    },
+    "method_B_full_read": {
+      "call": "Artifact(action=read, url=https://claude.ai/artifact/3WjbBEXSTA64UWSrJWL1Qm)",
+      "saved_to": "/Users/chenkuichen/.claude/projects/-Users-chenkuichen-app-test/e63141f8-dece-4ba9-8ded-5b60c8aefd2c/tool-results/artifact-145917dc-1789610120-f63f.html",
+      "bytes": 181743,
+      "sha256": "852ff3a3d6bc806ed01b6a1d081c75d7e8f35160a0bf5f639f064943ebf287fb"
+    },
+    "two_paths_agree": true
+  },
+  "wrapper_offsets_MEASURED_not_predicted": {
+    "method": "python3: rb.find(src) on raw bytes of source and readback; occurrence count, prefix/suffix slice, and sha256 of the middle slice",
+    "prefix_bytes": 355,
+    "suffix_bytes": 15,
+    "source_occurrence_count_in_readback": 1,
+    "first_occurrence_index": 355,
+    "sum_check": "355 + 181373 + 15 = 181743 == readback bytes",
+    "middle_slice_sha256": "1818f89a9f224e7a0a4e4e2acde762b4e6565dc068a1b92e83e10b54c8c2ccf9",
+    "middle_slice_byte_equal_to_source": true,
+    "prefix_verbatim": "<!doctype html><html><head><meta charset=utf8><meta name=viewport content=\"width=device-width,initial-scale=1\"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>\n",
+    "suffix_verbatim": "\n</body></html>",
+    "prediction_check": "the previous receipt PREDICTED 181743 bytes with 355/15 offsets; this round MEASURED 355/15 and 181743 independently. The prediction happened to be right, but the numbers recorded here come from the measurement, not from reusing it.",
+    "pre_publish_control": {
+      "note": "V19 was measured the same way before publishing, as a control",
+      "v19_readback_file": "/Users/chenkuichen/.claude/projects/-Users-chenkuichen-app-test/e63141f8-dece-4ba9-8ded-5b60c8aefd2c/tool-results/artifact-145917dc-1789585773-d2b1.html",
+      "v19_readback_bytes": 164648,
+      "v19_readback_sha256": "081b04cebebff06dbb0a6490e536cab33c4290837069322966769a3d482a78e6",
+      "v19_source_bytes_on_record": 164278,
+      "v19_delta": "164648 - 164278 = 370 = 355 + 15, consistent with this round's measured wrapper"
+    }
+  },
+  "owner_and_visibility_verbatim": {
+    "read_header_after_publish": "[Artifact 145917dc-6c65-412d-a76b-b6b77d9a988a (version 1789610120-f63f) — favicon 📈 — owned by you, private; 177.5KB total — full HTML saved to /Users/chenkuichen/.claude/projects/-Users-chenkuichen-app-test/e63141f8-dece-4ba9-8ded-5b60c8aefd2c/tool-results/artifact-145917dc-1789610120-f63f.html — the head below is NOT the whole artifact: build any republish from that file; head follows]",
+    "stored_settings_line_verbatim": "[Stored for the live version, as the artifact service holds it: no contract pin · no runtime capabilities declared.]",
+    "owner": "you (the publishing CLI OAuth identity)",
+    "visibility": "private",
+    "favicon": "📈 (unchanged; no favicon was passed on the republish)",
+    "share_scope_changed": false,
+    "made_public": false,
+    "new_artifact_created": false,
+    "gallery_listing_verbatim": "- (mine) 九月底到十二月：從產業變化，找到值得追的股價空間｜私人備課 — https://claude.ai/artifact/3WjbBEXSTA64UWSrJWL1Qm — favicon 📈 — updated 2026-09-17"
+  },
+  "title_change_explained": {
+    "v19_gallery_title": "從人的需求，找到台股的生意與價格｜私人備課",
+    "v20_gallery_title": "九月底到十二月：從產業變化，找到值得追的股價空間｜私人備課",
+    "cause": "no title override was passed. The gallery title follows the page's own <title>, and the current source HTML's <title> is 九月底到十二月：從產業變化，找到值得追的股價空間｜私人備課 (grep-verified in both the source file and the readback). This is the母稿 changing, not a tool-side rename.",
+    "evidence": "grep -o '<title>[^<]*</title>' on source and on readback both return the same new title"
+  },
+  "viewer_route_investigation": {
+    "ArtifactCheck_available": false,
+    "what_this_session_could_determine": [
+      "owner = you, visibility = private, favicon 📈, version 1789610120-f63f, 177.5KB (from the read header)",
+      "the artifact appears in the owner-scope gallery listing (Artifact action=list scope=mine), newest first",
+      "Artifact action=list scope=files returns: 'this artifact is a single page with no separately published files' — it is a single-page artifact, no auxiliary published files"
+    ],
+    "what_this_session_could_NOT_determine": [
+      "the owning account's user id / email",
+      "the organization or workspace the artifact belongs to",
+      "whether root's Chrome session is the same identity as the CLI OAuth identity",
+      "the canonical viewer route the web app currently serves"
+    ],
+    "new_observation_this_round": {
+      "fact": "the publish result and the gallery listing both emit the SHORT form https://claude.ai/artifact/3WjbBEXSTA64UWSrJWL1Qm. The /code/artifact/<uuid> long form is accepted as INPUT by the tool but is not what the tool emits.",
+      "status": "OBSERVATION, NOT A DIAGNOSIS. The acceptance record already states root tried both the long URL and the short receipt URL in Chrome on 2026-09-17 and both returned Page not found, so a pure route-shape explanation is not supported by what has been tested so far.",
+      "suggested_retest_by_root_only": "re-open https://claude.ai/artifact/3WjbBEXSTA64UWSrJWL1Qm after this republish, and the gallery at claude.ai/code/artifacts, to see whether a freshly-written version changes the result. No login change, no share change was made or is recommended by this round."
+    },
+    "explicit_non_claim": "Tool-side save is verified. Viewer access in root's browser is NOT verified and was NOT fixed this round. These two are reported separately and must stay separate.",
+    "actions_not_taken": [
+      "did not change login",
+      "did not change share scope",
+      "did not make the artifact public",
+      "did not create a second public copy"
+    ]
+  },
+  "root_rulings_acknowledged_2026-09-17": {
+    "algebraic_decomposition": "kept as-is; no further round requested",
+    "constraint": "p/E_own must NOT be described as a forward multiple the market has already accepted",
+    "research_conclusions": "both sides already aligned; no re-litigation this round",
+    "no_guaranteed_40pct_list": "still none; NOT manufactured in prose"
+  },
+  "not_done": [
+    "no research redone, no formal teaching material edited this round (source HTML byte-identical to the one reviewed last round)",
+    "Notion untouched",
+    "no commit, no push",
+    "no public deployment (root owns that)",
+    "viewer 404 in root's Chrome NOT resolved; owner account / workspace / route still unidentified",
+    "no human-timed rehearsal",
+    "no qualified 3-5 name 40% list"
+  ],
+  "agent_reported_executed_at_unverified": "2026-09-17T10:15:00+08:00",
+  "timestamp_correction": "Codex replaced the agent-entered 10:15 timestamp with the actual Artifact publish tool-call timestamp from the CLI transcript.",
+  "root_browser_account_verification": {
+    "browser_account_matches_cli": false,
+    "browser_plan": "Pro",
+    "cli_subscription": "max",
+    "method": "Browser visible account menu compared in memory with parsed claude auth status email; no credentials or raw CLI identity recorded",
+    "native_url": "https://claude.ai/code/artifact/145917dc-6c65-412d-a76b-b6b77d9a988a",
+    "observed": "Page not found with current browser login; home accessible",
+    "account_switched": false,
+    "visibility_changed": false
+  }
+}

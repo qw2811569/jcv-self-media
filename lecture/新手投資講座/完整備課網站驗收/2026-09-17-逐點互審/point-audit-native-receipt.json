@@ -1,0 +1,167 @@
+{
+  "date": "2026-09-17（四）",
+  "actor": "Claude Opus 5 high（外部審稿者）",
+  "action": "原生 Artifact 同址更新＋讀回逐 byte 核對",
+  "authorization": "point-audit-final-publish.md：使用者整體授權，最終凍結版，檢查無實質問題即執行，不另等批准",
+  "artifact": {
+    "url": "https://claude.ai/code/artifact/145917dc-6c65-412d-a76b-b6b77d9a988a",
+    "short_url": "https://claude.ai/artifact/3WjbBEXSTA64UWSrJWL1Qm",
+    "owner_scope": "owned by you, private（未變更）",
+    "favicon": "📈（未帶入、未變更）",
+    "title": "未帶入、未變更"
+  },
+  "baseline_before_publish": {
+    "version_label": "Version 18",
+    "version_id": "1789583250-6fb7",
+    "readback_total_bytes": 161530,
+    "inner_source_sha256": "43e4ba021908c524266c8f198a9a44ae0f21be6485d8f81a8cfe43db454a58b4"
+  },
+  "published": {
+    "version_label": "Version 19",
+    "version_id": "1789585773-d2b1",
+    "source_path": "/Users/chenkuichen/app/test/docs/self-media/lecture/新手投資講座/奎叔完整備課-2026-09-15.html",
+    "source_bytes": 164278,
+    "source_sha256": "cbf33f54be8a9eba9567797b6ab9cced5a1f9874b449a5b5d5f060f91d722905",
+    "brief_declared_bytes": 164278,
+    "brief_declared_sha256": "cbf33f54be8a9eba9567797b6ab9cced5a1f9874b449a5b5d5f060f91d722905",
+    "matches_brief": true
+  },
+  "readback_verification": {
+    "readback_path": "/Users/chenkuichen/.claude/projects/-Users-chenkuichen-app-test/aa0a34c7-fffb-4b16-bc18-24a38847e3d2/tool-results/artifact-145917dc-1789585773-d2b1.html",
+    "readback_total_bytes": 164648,
+    "readback_total_sha256": "081b04cebebff06dbb0a6490e536cab33c4290837069322966769a3d482a78e6",
+    "platform_wrapper_bytes": 370,
+    "wrapper_prefix_bytes": 355,
+    "wrapper_suffix_bytes": 15,
+    "wrapper_verified_by": "以來源 bytes 在 readback 中做子字串定位，實測起始 offset=355、尾端剩餘=15；非以常數假設套用",
+    "inner_bytes": 164278,
+    "inner_sha256": "cbf33f54be8a9eba9567797b6ab9cced5a1f9874b449a5b5d5f060f91d722905",
+    "byte_identical_to_local_source": true
+  },
+  "pre_publish_checks": {
+    "rebuild_reproducible": {
+      "method": "build-course-materials.mjs --out <暫存目錄>，與正式檔三方比對",
+      "private_html": "cbf33f54be8a9eba9567797b6ab9cced5a1f9874b449a5b5d5f060f91d722905",
+      "classroom_html": "391d5bed79c24cbf24eb34ccf9f92348a70d7c74920915c39271678d5c8cc5ff",
+      "after_class_html": "91c4895539c4ef8596509fec402e2b0b437021439c103164a0408b3cf7a40b1d",
+      "pen_market_game_html": "f4635c178535c51583de0877438e99eccf9bf9ffbb3a18244ba615e2608eb92d",
+      "result": "四份輸出與正式檔逐 byte 相同"
+    },
+    "master_json_sha256": "1b5e176585cc8ab468e3f9381496300ecccb94016e799b57ead759c2ee2db1a0",
+    "projection_sha256": "f4635c178535c51583de0877438e99eccf9bf9ffbb3a18244ba615e2608eb92d",
+    "projection_matches_brief": true,
+    "gates": {
+      "check-pen-market-game.mjs": "rc=0",
+      "sync-current-prep-game.mjs（--check）": "rc=0",
+      "check-prep-sync.mjs": "rc=0（前一輪為 rc=1，本輪已修復）",
+      "verify-actual-renderer.mjs": "rc=0；checks=32、slides=19、errors=[]；以 channel:'chrome' 實跑真實 Chrome",
+      "verify-private-coach.mjs": "rc=1（Playwright 預設 build 1234 未安裝；歷史腳本，非本輪產物，未安裝瀏覽器）"
+    },
+    "renderer_verified_files_match_published": true
+  },
+  "limits": [
+    "readback 只證明服務端存的內容與本機來源逐 byte 相同；不代表登入後 viewer 打得開。",
+    "原生 UI 存取在本 session 仍為失敗狀態：長短兩個網址於已登入 Chrome 皆回 Page not found、Artifacts 清單無此項；該 session 是否即為 Artifact 擁有者帳號未經證明。",
+    "遊戲、試算器、筆記三項互動在原生 viewer 上未曾點擊；本輪的 32 項互動是本機 file:// 的 actual-rendered 目錄，不是原生頁。",
+    "公開 HTTPS 三檔由 Root 另行發布，本輪未 deploy、未驗；公開同步待最終公開收據。",
+    "真人試講計時尚未執行。"
+  ],
+  "not_done": [
+    "未改任何正式教材或 builder",
+    "未變更分享範圍、title、favicon",
+    "未碰其他 Artifact",
+    "未寫 memory",
+    "未 git add／commit／push",
+    "未碰 Podcast／Notion／凍結 roadmap（roadmap SHA 仍為 333439715a14a16fbfe7c631c81808a9b2ab205effc675ac85ff8a8228479100）",
+    "未 deploy 公開站台"
+  ],
+  "public_sync_verification": {
+    "verified_at": "2026-09-17（四）· 原生 V19 發布後",
+    "release_sha256": "ee47f0f7686cf46a6a231f59e294f6da2047589842fb08e7c954b819e9159259",
+    "rollback_release_preserved": "ddc1d71eac172fa44fbf1d5ac2fc9c1fa61e82ed5afa65e5ab61a20633e37ed8",
+    "root_receipts": {
+      "point-audit-replay.log": "REPLAY_PASS + NEGATIVE_POST_SWITCH_ROLLBACK_PASS",
+      "point-audit-publish.log": "PUBLISH_PASS；allowlisted_files=9、private_marker_tokens=10",
+      "release.json": "9 檔 SHA",
+      "live-verification.json": "9 檔 HTTPS 皆 200 且 SHA 相符；22 項遠端互動（1440／375 各 11 項）通過"
+    },
+    "my_independent_curl": {
+      "method": "我自己 curl 公開站台後逐檔 shasum，與本機正式檔比對；非引用 Root 收據",
+      "materials/classroom.html": {
+        "local": "391d5bed79c24cbf24eb34ccf9f92348a70d7c74920915c39271678d5c8cc5ff",
+        "live_matches": true
+      },
+      "materials/after-class.html": {
+        "local": "91c4895539c4ef8596509fec402e2b0b437021439c103164a0408b3cf7a40b1d",
+        "live_matches": true
+      },
+      "materials/pen-market-game.html": {
+        "local": "f4635c178535c51583de0877438e99eccf9bf9ffbb3a18244ba615e2608eb92d",
+        "live_matches": true
+      },
+      "materials/market-observer.html": {
+        "local": "960790fcb01ba60d5f1e033b45938b7816d0b6f606b666c79fec202a0c9b31aa",
+        "live_matches": true
+      }
+    },
+    "my_live_content_spotcheck": {
+      "classroom_slides": 19,
+      "slide_1": "今天怎麼走（總覽，14:00–16:30 · 全程150分鐘）",
+      "slide_11_meta": "14:40–14:50 · 休息",
+      "slide_19_meta": "15:25–15:35 · 休息與分桌交接",
+      "asic_11_61_and_12_28_present": true,
+      "asic_yoy_phrase_present": true,
+      "no_list_delivered_phrase_present": true,
+      "chips_chipk_present": true,
+      "deepfleet_wording_unified": true,
+      "pen_game_four_table": {
+        "四桌各一隊": 1,
+        "9／9／9／8": 1,
+        "第 1 桌": 0,
+        "第 2 桌": 0,
+        "A 隊 4 人": 0,
+        "slides": 14
+      },
+      "after_class_14_cards": true,
+      "after_class_private_leak": false
+    },
+    "conclusion": "公開三端（本機／重建／線上）與原生 V19 四方一致；第 14 項關閉為已同步。"
+  },
+  "final_status": {
+    "pass_items": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      10,
+      11,
+      12,
+      14
+    ],
+    "partial_items": [
+      9,
+      13,
+      16
+    ],
+    "fail_items": [
+      15
+    ],
+    "PASS": 12,
+    "PARTIAL": 3,
+    "FAIL": 1,
+    "total": 16,
+    "arithmetic_check": "12+3+1=16，與 16 列逐項對應；第 14 項因公開收據核對通過，由『待公開收據』改判 PASS",
+    "partial_reasons": {
+      "9": "研究端尚未交出 3–5 檔合格名單（措辭已不誤導）",
+      "13": "真人試講計時尚未執行",
+      "16": "EP55 仍 RESEARCH_REQUIRED、Notion 未交付；交接檔待採用"
+    },
+    "fail_reason": {
+      "15": "原生 viewer 存取與互動未通過；readback 一致不等於 viewer 可開"
+    }
+  }
+}

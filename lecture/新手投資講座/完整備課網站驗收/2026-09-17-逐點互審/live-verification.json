@@ -1,0 +1,75 @@
+{
+  "base": "https://34-80-207-76.sslip.io/invest-class/",
+  "files": [
+    {
+      "name": "course/index.html",
+      "status": 200,
+      "sha256": "aadf0d1c65fe0031966c5b5cd5e831c2ef56625f8142da291ec63eb2492b3383"
+    },
+    {
+      "name": "dashboard/index.html",
+      "status": 200,
+      "sha256": "811a0d621aa427c5dae6434dd7f44865402757587fb3379f9929c08cff460822"
+    },
+    {
+      "name": "host/index.html",
+      "status": 200,
+      "sha256": "16323679b44e46de654287ea520ab8172b185edbc650039c6f65eaa71ef76915"
+    },
+    {
+      "name": "index.html",
+      "status": 200,
+      "sha256": "16d8d0a045ca718f4d590bef53a7cfa70f5b68cb158b22da1df877f290a26091"
+    },
+    {
+      "name": "materials/after-class.html",
+      "status": 200,
+      "sha256": "91c4895539c4ef8596509fec402e2b0b437021439c103164a0408b3cf7a40b1d"
+    },
+    {
+      "name": "materials/classroom.html",
+      "status": 200,
+      "sha256": "391d5bed79c24cbf24eb34ccf9f92348a70d7c74920915c39271678d5c8cc5ff"
+    },
+    {
+      "name": "materials/market-observer.html",
+      "status": 200,
+      "sha256": "960790fcb01ba60d5f1e033b45938b7816d0b6f606b666c79fec202a0c9b31aa"
+    },
+    {
+      "name": "materials/pen-market-game.html",
+      "status": 200,
+      "sha256": "f4635c178535c51583de0877438e99eccf9bf9ffbb3a18244ba615e2608eb92d"
+    },
+    {
+      "name": "signup/index.html",
+      "status": 200,
+      "sha256": "27b04666b3a7750785d96c4399dab3614ed463239d1290c80f938881628029a3"
+    }
+  ],
+  "checks": [
+    "1440 human examples",
+    "1440 growth bridge",
+    "1440 14 extensions",
+    "1440 no private UI",
+    "1440 no overflow",
+    "1440 interactive PE",
+    "1440 handoff evidence",
+    "1440 19 slides",
+    "1440 slide change",
+    "1440 slide click",
+    "1440 no JS error",
+    "375 human examples",
+    "375 growth bridge",
+    "375 14 extensions",
+    "375 no private UI",
+    "375 no overflow",
+    "375 interactive PE",
+    "375 handoff evidence",
+    "375 19 slides",
+    "375 slide change",
+    "375 slide click",
+    "375 no JS error"
+  ],
+  "release": "ee47f0f7686cf46a6a231f59e294f6da2047589842fb08e7c954b819e9159259"
+}

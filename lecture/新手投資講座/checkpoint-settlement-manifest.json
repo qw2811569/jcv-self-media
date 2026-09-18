@@ -1,0 +1,47 @@
+{
+  "_purpose": "把公開課程頁上的『公開判斷對帳』區塊綁回 Podcast 的原始結算 receipt。頁面說某個 checkpoint 還沒驗收，而 receipt 已經結算，就要紅。",
+  "_authority": "docs/self-media/podcast/<episode>/event-forward-register.json 發行；下一集的 event-review-verdicts.json 結算，並用 source_register.sha256 釘住發行檔。",
+  "podcast_root": "../../podcast",
+  "bindings": [
+    {
+      "forward_register": "ep50/event-forward-register.json",
+      "settled_by": "ep52/event-review-verdicts.json",
+      "surfaces": [
+        {
+          "file": "新手投資講座-對外招生版.html",
+          "public_route": "/invest-class/",
+          "checkpoints": [
+            {
+              "event_id": "broadcom-fy26q3-results",
+              "anchor": "broadcom-gate",
+              "label": "Broadcom 財報與展望"
+            },
+            {
+              "event_id": "broadcom-fy26q3-results",
+              "anchor": "abf-gate",
+              "label": "ABF 台股傳導"
+            }
+          ],
+          "require_observed_numbers_from": "broadcom-fy26q3-results"
+        },
+        {
+          "file": "新手投資講座-課程內容.html",
+          "public_route": "/invest-class/course/",
+          "checkpoints": [],
+          "require_observed_numbers_from": "broadcom-fy26q3-results"
+        }
+      ]
+    }
+  ],
+  "pending_phrases": [
+    "待驗收",
+    "待人工核對",
+    "待核對",
+    "待公布",
+    "尚未驗收"
+  ],
+  "mechanism_phrases": [
+    "待人工核對"
+  ],
+  "_anchor_note": "頁面上的每一列用 data-checkpoint-event=\"<anchor>\" 定位，不用 data-checkpoint-at。原因：共用的 assets/invest-class-v2.mjs 只要看到 data-checkpoint-at 且時間已過，就會把 textContent 覆寫成「已到期，待人工核對」——已結算的文字會在瀏覽器裡被蓋掉。所以已結算的列必須拿掉 data-checkpoint-at，未結算的列必須留著它。"
+}

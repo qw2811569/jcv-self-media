@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "target": "docs/self-media/lecture/新手投資講座/奎叔完整備課-2026-09-15.html",
+  "checks": [
+    "remove actual seg-game, retain overview/archive: rejected",
+    "remove actual seg-framework, retain overview/archive: rejected",
+    "remove actual seg-wave, retain overview/archive: rejected",
+    "old Version 11 missing taught route: rejected"
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "calculated_at": "2026-09-16T19:37:47.017370+00:00",
+  "original_report_date": "2026-05-28(Thu)",
+  "original_grade": "B",
+  "rows": [
+    {
+      "start": "2026-05-27(Wed)",
+      "start_close": 877.0,
+      "end": "2026-09-16(Wed)",
+      "end_close": 1205.0,
+      "raw_price_change_pct": 37.400228050171044,
+      "stock_cash_distribution_return_pct": 52.58494274653363,
+      "days": 112
+    },
+    {
+      "start": "2026-05-28(Thu)",
+      "start_close": 862.0,
+      "end": "2026-09-16(Wed)",
+      "end_close": 1205.0,
+      "raw_price_change_pct": 39.79118329466358,
+      "stock_cash_distribution_return_pct": 55.24013316555683,
+      "days": 111
+    }
+  ],
+  "stock_dividend_per_old_share_twd": 1.0927783862,
+  "new_shares_per_old_share": 0.10927783862,
+  "cash_dividend_per_old_share_twd": 1.49015235,
+  "dividend_ex_date": "2026-07-09(Thu)",
+  "assumptions": "Hold through ex date and end; cash not reinvested; taxes, fees and fractional-share settlement ignored; not actual trading performance",
+  "source_hashes": {
+    "twse-may.json": "2882180704223d39560272f20ad4c5286b30eb4167c5cd1095b587354eb1d7a6",
+    "twse-sept.json": "f36aa7c45d771f48d7ca3fe780101f1670be610e8746416ab8d88f72592290d8",
+    "finmind-dividend.json": "73aadc427cafbf8479cae34084dd4a17d8c4fcfa1d4b9272463f0e6afa0d3f9e",
+    "finmind-price.json": "a55b6509df6af63e2f2f69ab1b472f7a3a1d1b5b80297e2aa92c3e37ec618d4f",
+    "twse-exright-detail.json": "913b7f090ba6c208eab3ab9eb5a31b9c91cac5d89edbfd9a83e5c89f759659d9",
+    "twse-exright.json": "27cc09149d3de4bb59621ab958b985f5cca9090fb61baedef226b2fa4d124f83"
+  }
+}

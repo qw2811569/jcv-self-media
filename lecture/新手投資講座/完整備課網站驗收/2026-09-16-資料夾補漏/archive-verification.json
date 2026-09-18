@@ -1,0 +1,95 @@
+{
+  "moves": [
+    {
+      "to": "docs/self-media/lecture/新手投資講座/archive/舊提案/與邀課方會議提案.md",
+      "source_absent": true,
+      "target_exists": true,
+      "sha_matches_record": true
+    },
+    {
+      "to": "docs/self-media/lecture/新手投資講座/archive/舊提案/課程大框架與轉換設計.md",
+      "source_absent": true,
+      "target_exists": true,
+      "sha_matches_record": true
+    },
+    {
+      "to": "docs/self-media/lecture/新手投資講座/archive/舊提案/講者備忘-與Lily會議.md",
+      "source_absent": true,
+      "target_exists": true,
+      "sha_matches_record": true
+    },
+    {
+      "to": "docs/self-media/lecture/新手投資講座/archive/舊提案/文案與待補資訊.md",
+      "source_absent": true,
+      "target_exists": true,
+      "sha_matches_record": true
+    },
+    {
+      "to": "docs/self-media/lecture/新手投資講座/archive/舊提案/課程規劃-網頁預覽.html",
+      "source_absent": true,
+      "target_exists": true,
+      "sha_matches_record": true
+    },
+    {
+      "to": "docs/self-media/lecture/新手投資講座/archive/舊提案/台股波段實戰課-官網招生頁-2026-09-09.pdf",
+      "source_absent": true,
+      "target_exists": true,
+      "sha_matches_record": true
+    },
+    {
+      "to": "docs/self-media/lecture/新手投資講座/archive/舊提案/新手投資講座-招生簡章-90分鐘-2026-09-11.pdf",
+      "source_absent": true,
+      "target_exists": true,
+      "sha_matches_record": true
+    },
+    {
+      "to": "docs/self-media/lecture/新手投資講座/archive/歷史驗收/9月20日資料同步檢查.md",
+      "source_absent": true,
+      "target_exists": true,
+      "sha_matches_record": true
+    },
+    {
+      "to": "docs/self-media/lecture/新手投資講座/archive/歷史驗收/glm-copy-review-2026-07-18.md",
+      "source_absent": true,
+      "target_exists": true,
+      "sha_matches_record": true
+    },
+    {
+      "to": "docs/self-media/lecture/新手投資講座/archive/歷史驗收/一支筆市場遊戲-互審紀錄-20260913.md",
+      "source_absent": true,
+      "target_exists": true,
+      "sha_matches_record": true
+    },
+    {
+      "to": "docs/self-media/lecture/新手投資講座/archive/歷史驗收/備課同步-私人Artifact回執-20260913.md",
+      "source_absent": true,
+      "target_exists": true,
+      "sha_matches_record": true
+    },
+    {
+      "to": "docs/self-media/lecture/新手投資講座/archive/歷史驗收/備課同步-公開課程回執-20260913.md",
+      "source_absent": true,
+      "target_exists": true,
+      "sha_matches_record": true
+    },
+    {
+      "to": "docs/self-media/lecture/新手投資講座/archive/歷史驗收/備課同步互審-20260913.md",
+      "source_absent": true,
+      "target_exists": true,
+      "sha_matches_record": true
+    },
+    {
+      "to": "docs/self-media/lecture/新手投資講座/archive/歷史驗收/備課同步驗收-20260913.md",
+      "source_absent": true,
+      "target_exists": true,
+      "sha_matches_record": true
+    },
+    {
+      "to": "docs/self-media/lecture/新手投資講座/archive/歷史驗收/備課同步檔案證據-20260913.json",
+      "source_absent": true,
+      "target_exists": true,
+      "sha_matches_record": true
+    }
+  ],
+  "missing_relative_targets": []
+}

@@ -1,0 +1,79 @@
+{
+  "restricted_platform_api_simulation": true,
+  "status": "PASS",
+  "target": "/Users/chenkuichen/app/test/.tmp/course-sep-dec-20260916/native-readback.html",
+  "source_sha256": "6ef55d8a24729db900339d696cb084d16ce4c0dfa92b83151a939cb870f4a989",
+  "projection_sha256": "0cd80332f68be9053c9634ea77f18b6e72ea39b3d34d40a8e3c127a05ee202a5",
+  "checks": [
+    {
+      "name": "Current game card and byte-identical public projection source",
+      "status": "PASS"
+    },
+    {
+      "name": "Real launch enters one full-viewport shadow stage; private body content inert and shielded",
+      "status": "PASS",
+      "details": {
+        "unprotected": [],
+        "covered": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 1440,
+          "height": 1000
+        },
+        "viewport": {
+          "width": 1440,
+          "height": 1000
+        }
+      }
+    },
+    {
+      "name": "Fourteen original scene texts/SVGs preserved; first scene only, private clues and ending hidden",
+      "status": "PASS"
+    },
+    {
+      "name": "Manual timer start/pause/reset; arrows/Space and modal source control retained",
+      "status": "PASS"
+    },
+    {
+      "name": "Virtual expiry does not reveal ending; manual advancement reveals scene twelve",
+      "status": "PASS"
+    },
+    {
+      "name": "Exit restores focus/body/note draft/storage; reopening starts first scene with stopped fresh timer",
+      "status": "PASS"
+    },
+    {
+      "name": "All 28 canonical rule lines plus private role and staff sheets readable outside archive",
+      "status": "PASS",
+      "details": {
+        "canonical_rule_lines": 28
+      }
+    },
+    {
+      "name": "Works offline while popup/object URLs/download are blocked; none called; no script errors",
+      "status": "PASS",
+      "details": {
+        "open": 0,
+        "objectURL": 0,
+        "download": 0
+      }
+    }
+  ],
+  "errors": [],
+  "network_requests": [],
+  "screenshots": [
+    "01-inline-start.png",
+    "08-inline-expired.png",
+    "12-inline-manual-reveal.png"
+  ],
+  "scope": "Local Chrome, offline, blocked window.open/object URLs/download, virtual timer. Not native viewer or human classroom timing.",
+  "browser": "152.0.7977.83",
+  "node": "v24.13.1"
+}

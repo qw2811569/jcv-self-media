@@ -1,0 +1,15 @@
+{
+  "date": "2026-09-17(Thu)",
+  "checks": {
+    "endpoint_recount": 31,
+    "close_hit_recount": 93,
+    "intraday_high_recount": 117,
+    "high_ge_close_ge_endpoint": true,
+    "full_path_denominator": 1729,
+    "endpoint_denominator": 1927,
+    "delisted_endpoint_missing_not_zero": true
+  },
+  "scope": "local archived cohort consistency; not independent provider verification or candidate prediction",
+  "script_sha256": "4f5e09497c5a1dd3dd38cb79193c150b4975c1fd49e76da090acbe1e4d593a75",
+  "result_sha256": "da95e2e1467788c1370bcb6b23cf51495d2df6dd65ad47b25eb19c864e02bfee"
+}

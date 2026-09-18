@@ -1,0 +1,97 @@
+{
+  "action": "in-place update of the same private Artifact",
+  "status": "success",
+  "recorded_at": "2026-09-17（四）",
+  "recorded_by": "Claude Opus 5 / high",
+
+  "url": "https://claude.ai/code/artifact/145917dc-6c65-412d-a76b-b6b77d9a988a",
+  "short_url": "https://claude.ai/artifact/3WjbBEXSTA64UWSrJWL1Qm",
+  "artifact_id": "145917dc-6c65-412d-a76b-b6b77d9a988a",
+  "url_changed": false,
+  "visibility": "private, owned by you — unchanged (no share action taken)",
+  "favicon": "📈 — unchanged (no favicon/title passed on republish)",
+
+  "baseline_before_update": {
+    "version_id": "1789550682-6c28",
+    "label": "V17",
+    "readback_bytes": 759912,
+    "readback_sha256": "c2b9d4ca83bb2bc4f7a12798a998b42326aca4fed7305656336f281006c1ca3b",
+    "readback_file": "/Users/chenkuichen/.claude/projects/-Users-chenkuichen-app-test/a7e5f0f2-25b1-49e7-8d42-029588efa4a8/tool-results/artifact-145917dc-1789550682-6c28.html"
+  },
+
+  "published": {
+    "version": 18,
+    "version_id": "1789583250-6fb7",
+    "source_path": "/Users/chenkuichen/app/test/docs/self-media/lecture/新手投資講座/奎叔完整備課-2026-09-15.html",
+    "source_bytes": 161160,
+    "source_sha256": "43e4ba021908c524266c8f198a9a44ae0f21be6485d8f81a8cfe43db454a58b4",
+    "brief_declared_bytes": 161160,
+    "brief_declared_sha256": "43e4ba021908c524266c8f198a9a44ae0f21be6485d8f81a8cfe43db454a58b4",
+    "source_matches_brief": true
+  },
+
+  "readback": {
+    "returned_file": "/Users/chenkuichen/.claude/projects/-Users-chenkuichen-app-test/a7e5f0f2-25b1-49e7-8d42-029588efa4a8/tool-results/artifact-145917dc-1789583250-6fb7.html",
+    "total_bytes": 161530,
+    "platform_wrapper_bytes": 370,
+    "wrapper_prefix_bytes": 355,
+    "wrapper_suffix_bytes": 15,
+    "wrapper_suffix_literal": "\n</body></html>",
+    "inner_source_bytes": 161160,
+    "inner_source_sha256": "43e4ba021908c524266c8f198a9a44ae0f21be6485d8f81a8cfe43db454a58b4",
+    "byte_identical_to_local_source": true,
+    "sha_matches_local_source": true,
+    "method": "python3 sliced readback[355:len-15], compared bytes and sha256 against the local file"
+  },
+
+  "content_checks_on_readback": {
+    "extension_cards": {
+      "expected": 14,
+      "found": 14,
+      "ids": ["map-ai-server","map-packaging","map-hbm","map-pcb-ccl","map-abf","map-optical","map-heavy-electrical","map-2nm","map-cooling","map-passive","daily-more","quarter-tracking","map-visco","map-zerone"]
+    },
+    "timing": {
+      "teaching_minutes": 75,
+      "with_breaks_minutes": 95,
+      "handoff_sentence_present": true,
+      "break_rows_present": ["14:40–14:50", "15:25–15:35"]
+    },
+    "notes_storage": {
+      "key": "kuishu-notes-20260915-v1",
+      "unchanged_from_previous_version": true,
+      "other_localstorage_keys_written": [],
+      "calls_found": ["localStorage.getItem(key)", "localStorage.setItem(key,JSON.stringify(notes))"]
+    },
+    "game_embedded": {
+      "game_launch_button": true,
+      "pen_projection_btn": true,
+      "pen_projection_html_json_island": true,
+      "pen_projection_status": true,
+      "full_teaching_pack_folded_in_private_page": true
+    }
+  },
+
+  "this_round_fixes_verified_live": {
+    "10.1_pb_slide_carries_1.51": "classroom.html slide has 表上凱基1.51倍、國泰1.59倍; private page carries the reading-copy form 表上凱基當天PB是1.51倍 (slides render to the deck only, by design)",
+    "10.2_same_day_contradiction_removed": "同日資料 occurrences = 0; replaced by 我們比較證交所2026年9月15日表上的兩家金控 + 淨值註明 2026-06-30",
+    "10.3_1.51_is_read_off_the_table": "約 removed; pb-source-verified.json rows show 2883 = 1.51 and 2882 = 1.59 on 2026-09-15, 財報年季 115/2",
+    "10.5_slide5_matches_the_ab_activity": "classroom slide 5 = 同樣接到訂單，接下來查哪一家？ (A/B); private page carries the html activity text",
+    "10.4_three_absolute_numbers_in_main_lines": "健策 2026Q2 EPS 15.80 vs Q1 9.53; 創意 2026Q2 EPS 11.61; 聯茂 2026Q2 毛利率 11% → 22%"
+  },
+
+  "public_pages_unaffected_by_this_publish": {
+    "note": "Only the private Artifact was updated. The two public files were rebuilt earlier by build-course-materials.mjs and were re-scanned, not republished here.",
+    "after-class.html_private_markers": 0,
+    "classroom.html_private_markers": 0,
+    "markers_scanned": ["localStorage","kuishu-notes","pen-game-ops","pen-projection","秘密消息卡"]
+  },
+
+  "explicit_limits": {
+    "native_viewer_not_clicked": "This is a tool-side read of the stored HTML. No logged-in Claude viewer was opened and no interaction was clicked by a human in this session; root's own Chrome run (final 29 interactions + relative links) is the only real-browser evidence and is not restated here as mine.",
+    "no_other_artifact_touched": true,
+    "no_new_url_created": true,
+    "no_visibility_change": true,
+    "no_git_commit_or_push": true,
+    "podcast_notion_untouched": true
+  }
+}

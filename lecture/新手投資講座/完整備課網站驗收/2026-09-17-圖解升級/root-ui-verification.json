@@ -1,0 +1,259 @@
+{
+  "checks": [
+    {
+      "label": "private contains actual illustrations",
+      "ok": true
+    },
+    {
+      "label": "private illustrations loaded with alt",
+      "ok": true
+    },
+    {
+      "label": "private no pending figures",
+      "ok": true
+    },
+    {
+      "label": "private image date explicit",
+      "ok": true
+    },
+    {
+      "label": "private body fits 375",
+      "ok": true
+    },
+    {
+      "label": "private body fits 1440",
+      "ok": true
+    },
+    {
+      "label": "Existing private notes retained",
+      "ok": true
+    },
+    {
+      "label": "Game interaction",
+      "ok": true
+    },
+    {
+      "label": "Updated 9/16 PE arithmetic",
+      "ok": true
+    },
+    {
+      "label": "PE responds to input",
+      "ok": true
+    },
+    {
+      "label": "First break preserved",
+      "ok": true
+    },
+    {
+      "label": "Second break preserved",
+      "ok": true
+    },
+    {
+      "label": "classroom contains actual illustrations",
+      "ok": true
+    },
+    {
+      "label": "classroom illustrations loaded with alt",
+      "ok": true
+    },
+    {
+      "label": "classroom no pending figures",
+      "ok": true
+    },
+    {
+      "label": "classroom image date explicit",
+      "ok": true
+    },
+    {
+      "label": "classroom body fits 375",
+      "ok": true
+    },
+    {
+      "label": "classroom body fits 1440",
+      "ok": true
+    },
+    {
+      "label": "Slide visible 0",
+      "ok": true
+    },
+    {
+      "label": "Slide visible 1",
+      "ok": true
+    },
+    {
+      "label": "Slide visible 2",
+      "ok": true
+    },
+    {
+      "label": "Slide visible 3",
+      "ok": true
+    },
+    {
+      "label": "Complete illustration and caption fit projection 3",
+      "ok": true
+    },
+    {
+      "label": "Slide visible 4",
+      "ok": true
+    },
+    {
+      "label": "Slide visible 5",
+      "ok": true
+    },
+    {
+      "label": "Complete illustration and caption fit projection 5",
+      "ok": true
+    },
+    {
+      "label": "Slide visible 6",
+      "ok": true
+    },
+    {
+      "label": "Complete illustration and caption fit projection 6",
+      "ok": true
+    },
+    {
+      "label": "Slide visible 7",
+      "ok": true
+    },
+    {
+      "label": "Complete illustration and caption fit projection 7",
+      "ok": true
+    },
+    {
+      "label": "Slide visible 8",
+      "ok": true
+    },
+    {
+      "label": "Complete illustration and caption fit projection 8",
+      "ok": true
+    },
+    {
+      "label": "Slide visible 9",
+      "ok": true
+    },
+    {
+      "label": "Slide visible 10",
+      "ok": true
+    },
+    {
+      "label": "Slide visible 11",
+      "ok": true
+    },
+    {
+      "label": "Slide visible 12",
+      "ok": true
+    },
+    {
+      "label": "Slide visible 13",
+      "ok": true
+    },
+    {
+      "label": "Slide visible 14",
+      "ok": true
+    },
+    {
+      "label": "Slide visible 15",
+      "ok": true
+    },
+    {
+      "label": "Slide visible 16",
+      "ok": true
+    },
+    {
+      "label": "Slide visible 17",
+      "ok": true
+    },
+    {
+      "label": "Slide visible 18",
+      "ok": true
+    },
+    {
+      "label": "Slide visible 19",
+      "ok": true
+    },
+    {
+      "label": "Slide visible 20",
+      "ok": true
+    },
+    {
+      "label": "All deck pages traversed",
+      "ok": true
+    },
+    {
+      "label": "after contains actual illustrations",
+      "ok": true
+    },
+    {
+      "label": "after illustrations loaded with alt",
+      "ok": true
+    },
+    {
+      "label": "after no pending figures",
+      "ok": true
+    },
+    {
+      "label": "after image date explicit",
+      "ok": true
+    },
+    {
+      "label": "after body fits 375",
+      "ok": true
+    },
+    {
+      "label": "after body fits 1440",
+      "ok": true
+    },
+    {
+      "label": "Public excludes private notes",
+      "ok": true
+    },
+    {
+      "label": "After-class includes 智邦",
+      "ok": true
+    },
+    {
+      "label": "After-class includes AES",
+      "ok": true
+    },
+    {
+      "label": "After-class includes TPU",
+      "ok": true
+    },
+    {
+      "label": "After-class includes 評分",
+      "ok": true
+    },
+    {
+      "label": "After-class includes 金融",
+      "ok": true
+    },
+    {
+      "label": "After-class includes 塑化",
+      "ok": true
+    },
+    {
+      "label": "20 directions explicit",
+      "ok": true
+    },
+    {
+      "label": "No page errors",
+      "ok": true
+    }
+  ],
+  "errors": [],
+  "files": {
+    "private": {
+      "bytes": 1789898,
+      "sha256": "95f3b1d38a0747ae482706c6f4dff0310664ff910257181380447e270b257338"
+    },
+    "classroom": {
+      "bytes": 1117194,
+      "sha256": "8f807013ac13f3135a6251e70b3e09e6f334471d2e9f13d2f23a4b5e7ab4289b"
+    },
+    "after": {
+      "bytes": 1699096,
+      "sha256": "130527c31d274919169feaea8b79d96fc51fdc98431b43b45b5895c35a16a830"
+    }
+  }
+}

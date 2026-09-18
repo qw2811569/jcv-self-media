@@ -1,0 +1,14 @@
+{
+  "bundle_sha256": "18867f39e6025543e58189fe010e4b6c75c259565c429e2e777fe15ed7206f8a",
+  "publisher_sha256": "1b1c45068352fed65ae95e8a4cda95247ec2da3cd00d391acc68b05ecc56e829",
+  "files": {
+    "index.html": "新手投資講座-對外招生版.html",
+    "course/index.html": "新手投資講座-課程內容.html",
+    "host/index.html": "新手投資講座-講師介紹.html",
+    "signup/index.html": "新手投資講座-報名資訊.html",
+    "dashboard/index.html": "新手投資講座-持倉看板.html",
+    "materials/after-class.html": "分享教材/after-class.html",
+    "materials/classroom.html": "分享教材/classroom.html",
+    "materials/pen-market-game.html": "分享教材/pen-market-game.html"
+  }
+}

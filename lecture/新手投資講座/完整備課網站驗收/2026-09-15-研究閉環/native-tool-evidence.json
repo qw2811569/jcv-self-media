@@ -1,0 +1,59 @@
+{
+  "status": "PASS",
+  "artifact_version": 11,
+  "artifact_id": "145917dc-6c65-412d-a76b-b6b77d9a988a",
+  "events": [
+    {
+      "timestamp": "2026-09-15T07:50:13.017Z",
+      "action": "list",
+      "url": null,
+      "result": "28 published artifacts (most recent first):"
+    },
+    {
+      "timestamp": "2026-09-15T07:50:24.602Z",
+      "action": "read",
+      "url": "https://claude.ai/artifact/3WjbBEXSTA64UWSrJWL1Qm",
+      "result": "[Artifact 145917dc-6c65-412d-a76b-b6b77d9a988a (version 1789454712-a297) — favicon 📈 — owned by you, private; 514KB total — full HTML saved to [local-evidence-path] — the head below is NOT the whole artifact: build any republish from that file; head follows]"
+    },
+    {
+      "timestamp": "2026-09-15T07:50:42.954Z",
+      "action": "publish",
+      "url": "https://claude.ai/artifact/3WjbBEXSTA64UWSrJWL1Qm",
+      "result": "This page carries the artifact-pr-review machinery but failed publish-time validation: the page predates the approve control this CLI requires — it was published by a different version of this CLI, and a republish cannot reproduce it. Re-run /artifact-pr-review to publish a fresh review (decisions recorded on the old page stay visible there; the fresh page starts with its decisions open).. Carry the template blocks byte-for-byte and keep the rest of the page within the skill's contract — no script fragments or event handlers, no elements or attributes that fetch or navigate, no CSS network functions, and no src/href other than the PR's canonical GitHub URL — then retry."
+    },
+    {
+      "timestamp": "2026-09-15T07:53:55.383Z",
+      "action": "publish",
+      "url": "https://claude.ai/artifact/3WjbBEXSTA64UWSrJWL1Qm",
+      "result": "Published [local-evidence-path] at https://claude.ai/artifact/3WjbBEXSTA64UWSrJWL1Qm (Version 10)"
+    },
+    {
+      "timestamp": "2026-09-15T07:54:00.616Z",
+      "action": "read",
+      "url": "https://claude.ai/artifact/3WjbBEXSTA64UWSrJWL1Qm",
+      "result": "[Artifact 145917dc-6c65-412d-a76b-b6b77d9a988a (version 1789458834-886c) — favicon 📈 — owned by you, private; 558.9KB total — full HTML saved to [local-evidence-path] — the head below is NOT the whole artifact: build any republish from that file; head follows]"
+    },
+    {
+      "timestamp": "2026-09-15T07:55:00.970Z",
+      "action": "publish",
+      "url": "https://claude.ai/artifact/3WjbBEXSTA64UWSrJWL1Qm",
+      "result": "Published [local-evidence-path] at https://claude.ai/artifact/3WjbBEXSTA64UWSrJWL1Qm (Version 11)"
+    },
+    {
+      "timestamp": "2026-09-15T07:55:08.567Z",
+      "action": "read",
+      "url": "https://claude.ai/artifact/3WjbBEXSTA64UWSrJWL1Qm",
+      "result": "[Artifact 145917dc-6c65-412d-a76b-b6b77d9a988a (version 1789458900-5270) — favicon 📈 — owned by you, private; 559KB total — full HTML saved to [local-evidence-path] — the head below is NOT the whole artifact: build any republish from that file; head follows]"
+    }
+  ],
+  "source_sha256": "c1ab3434a61cb4936ffd5a8668aa4735269b3032cd91ed3332f4b9d59927984e",
+  "readback_sha256": "2359f018bc1f318b00735e7e9ceae6ea0555807eb9a68e1486095fcb51c01d5b",
+  "source_bytes": 572079,
+  "readback_bytes": 572449,
+  "platform_wrapper_extra_bytes": 370,
+  "exact_source_preserved_in_readback": true,
+  "authenticated_native_viewer_clicked": false,
+  "claude_complete_final_reply": "Publish 完成,Version 11。\n\n**狀態確認：**\n- URL 不變:`https://claude.ai/artifact/3WjbBEXSTA64UWSrJWL1Qm`\n- Read 回來:`owned by you, private`,559KB,沒變成 Share\n- 雙鴻靜態卡「資料缺口」欄已確認是鎖定數字版本(20日法人淨買11,110.057張、近5日淨賣334.553張、集保大額持股比+9.129pp、總股數+497,429股),不再是「未取得」殘句\n- 奇鋐地圖卡「完成度」文字已確認是「保留歷史 PE 算法教學,另附當期市場與籌碼對照」,跟 locked-data 的 role「歷史估值與當期市場對照」一致\n- nav、seg-map 十張卡本輪新證據、seg-toval 窗口分離版本、seg-map-open 三層講法,readback 逐段核對跟本機一致\n\n**發布前檢查：** JSON 三段(locked-data／archive-card-labels／archive-checklist-labels)全 parse 過、兩段純 JS `node --check` 過、HTML tag 配對 0 錯——這些跟上次一樣，這輪 diff 只在雙鴻卡那句文字，沒有動到 script/JSON 結構。\n\n你說之後不再改 HTML,除非實測出真錯誤，收到。這邊停在這，等你獨立驗收。",
+  "cli_exit_code": 0,
+  "readback_html_local_interactions": "PASS"
+}

@@ -1,0 +1,12 @@
+{
+  "checked_at": "2026-09-16(Wed)",
+  "platform": "darwin arm64",
+  "node": "v24.13.1",
+  "playwright_package": "1.62.1",
+  "private_browser": "Google Chrome for Testing 147.0.7727.15",
+  "private_executable": "/Users/chenkuichen/Library/Caches/ms-playwright/chromium_headless_shell-1217/chrome-headless-shell-mac-arm64/chrome-headless-shell",
+  "public_browser": "Google Chrome 152.0.7977.83",
+  "public_channel": "chrome",
+  "scope": "Actual explicit local executable and Chrome channel; 1440 and 375 pixel viewports, not iPhone Safari hardware",
+  "note": "Default Playwright build 1234 not installed; verification scripts explicitly select the installed executable/channel and do not claim default launch works."
+}

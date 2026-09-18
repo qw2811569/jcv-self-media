@@ -1,0 +1,66 @@
+{
+  "as_of": "2026-09-17(Thu)",
+  "status": "PASS_WITH_TEXT_CORRECTIONS",
+  "builder_read_only_replay_exact_match": true,
+  "replayed_common_window_models": 9,
+  "cb_sensitivity_rows": 4,
+  "numeric_parameters_changed": false,
+  "original_model_ecb_already_in_4_72bn": true,
+  "new_domestic_cb_principal_bn": {
+    "fourth": 14,
+    "fifth": 4,
+    "total": 18
+  },
+  "tenor_years": 5,
+  "coupon_pct": 0,
+  "conversion_price_known": false,
+  "cash_issue_premium_not_added_as_share_principal": true,
+  "rounding": "42.8448618 rounds to42.84, not42.85",
+  "double_count_old_ecb": false,
+  "unidirectional_value_loss_claim_removed": true,
+  "public_timing_scope": "Archived MoneyDJ retransmission timestamps2026-09-16T21:28:14+08:00 and21:28:16+08:00; first MOPS release timing not independently established; close169 not treated as post-retransmission traded price or proof of zero anticipation",
+  "cash_income_effect": "not valued; pure fixed-profit share sensitivity, not full company valuation or IAS33 EPS",
+  "numeric_checks": [
+    "all9model eps*PE and pricegap",
+    "all4CB principal/shares/EPS/roundedMDrows",
+    "all4Winbond external-targetgaps",
+    "read-onlyactualbuilder output exactlyequals JSON"
+  ],
+  "sources": [
+    {
+      "path": "proof-extension/root-sources/winbond-cb4-20260916.html",
+      "sha256": "504e6c8a9b10467f60e498ab433ed58af6c296f6faa37872e10c07f721eb5d49"
+    },
+    {
+      "path": "proof-extension/root-sources/winbond-cb5-20260916.html",
+      "sha256": "ca4081cfa7ef77ce15a7db5ed8c911f133ef9ebd9cd4674851a97ed374574191"
+    },
+    {
+      "path": "winbond-sources/q2-presentation.txt",
+      "sha256": "2b2d4121c2c152de44fa61bcf5df5d8574f2fe9e104dcfe4c183b705378fb628",
+      "supports": "4500million actual06/30;4720million upon full ECB conversion announced08/03"
+    }
+  ],
+  "files": [
+    {
+      "path": "latest-comparison.json",
+      "before_sha256": "3e1a3d0ba0db28cfa12642d5b4a9b2d3a916d0fa776194cff8454ad1df31a94a",
+      "after_sha256": "3e1a3d0ba0db28cfa12642d5b4a9b2d3a916d0fa776194cff8454ad1df31a94a"
+    },
+    {
+      "path": "build-latest-comparison.py",
+      "before_sha256": "2a6705dc85b8d94a76ce7dc79709482270305471807c2a62a78fe9d9d55b8205",
+      "after_sha256": "2a6705dc85b8d94a76ce7dc79709482270305471807c2a62a78fe9d9d55b8205"
+    },
+    {
+      "path": "winbond-new-cb.md",
+      "before_sha256": "2f3e39923d1b4e2fbb7fd09884d669918edf5d7be38b6fd2fa26ba51afc8cf18",
+      "after_sha256": "bc918e77005c0073bdcf3851b9fcd5b931de23abf25b4d0b9e5640d5479128b4"
+    },
+    {
+      "path": "root-evidence.md",
+      "before_sha256": "3ee9030b9fe70afa5637a66cfca5a5838597c94d03220bf2e42b609349b17a70",
+      "after_sha256": "01816d36961f4cfc56fd5f0fd325bfa23219dc3631536f54fc691d93a1adbff7"
+    }
+  ]
+}

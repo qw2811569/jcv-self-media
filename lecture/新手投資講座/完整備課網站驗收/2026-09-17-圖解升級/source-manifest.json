@@ -1,0 +1,22 @@
+{
+  "課堂主稿.json": {
+    "bytes": 128828,
+    "sha256": "6a6f5094f673597aa4afb10458f02952739a2507a2a417bc62c727e5216262d8"
+  },
+  "build-course-materials.mjs": {
+    "bytes": 32817,
+    "sha256": "308284a18791c615a8b76ee7653fc640be2de2143ecc8424ec8a053400c8bb16"
+  },
+  "奎叔完整備課-2026-09-15.html": {
+    "bytes": 1789898,
+    "sha256": "95f3b1d38a0747ae482706c6f4dff0310664ff910257181380447e270b257338"
+  },
+  "分享教材/classroom.html": {
+    "bytes": 1117194,
+    "sha256": "8f807013ac13f3135a6251e70b3e09e6f334471d2e9f13d2f23a4b5e7ab4289b"
+  },
+  "分享教材/after-class.html": {
+    "bytes": 1699096,
+    "sha256": "130527c31d274919169feaea8b79d96fc51fdc98431b43b45b5895c35a16a830"
+  }
+}
