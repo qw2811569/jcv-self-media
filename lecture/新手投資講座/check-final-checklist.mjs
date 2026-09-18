@@ -27,6 +27,7 @@ if(!artifactDirs.length)throw new Error('no native Artifact receipt round found'
 const artifactRound=artifactDirs[0];
 const receiptPath=path.join(tmp,artifactRound,'native-receipt.json');
 const artifactReceipt=JSON.parse(fs.readFileSync(receiptPath,'utf8'));
+if(artifactReceipt.publish?.status==='not_attempted' || artifactReceipt.status==='not_attempted') throw new Error('R17 Claude Artifact sync OPEN: current session has no Artifact publish/read tool; do not reuse the older Version 37 receipt');
 const artifactVersion=artifactReceipt.publish?.version_id || artifactReceipt.artifact?.version_after_publish || artifactReceipt.version?.after;
 const artifactLabel=artifactReceipt.publish?.round_version_label || artifactReceipt.artifact?.version_label_after_publish || artifactReceipt.version?.after_label;
 const sourcePath=path.join(root,'奎叔完整備課-2026-09-15.html');
