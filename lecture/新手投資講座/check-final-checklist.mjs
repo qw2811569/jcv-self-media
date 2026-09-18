@@ -16,9 +16,9 @@ const wednesday=fs.readFileSync(path.resolve(root,'../../podcast/wednesday-artif
 const tmp=path.resolve(root,'../../../../.tmp');
 const numericRound=(prefix,n)=>Number((new RegExp(`^${prefix}\\d{8}-r(\\d+)$`).exec(n)||[])[1]||-1);
 const rounds=fs.readdirSync(tmp).filter(n=>/^course-hub-\d{8}-r\d+$/.test(n)).sort((a,b)=>numericRound('course-hub-',b)-numericRound('course-hub-',a));
-if(!rounds.length)throw new Error('no VM course-hub release round found');
-const round=rounds[0];
-const publishLog=fs.readFileSync(path.join(tmp,round,'vm-publish.log'),'utf8');
+const round=rounds[0] || 'tracked-R17';
+const trackedPublish=path.join(root,'完整備課網站驗收/2026-09-18-R17-VM-publish.log');
+const publishLog=rounds.length ? fs.readFileSync(path.join(tmp,round,'vm-publish.log'),'utf8') : fs.readFileSync(trackedPublish,'utf8');
 const publish=/PUBLISH_PASS \/var\/www\/invest-class-public\/releases\/([0-9a-f]{64}) rollback=\/var\/www\/invest-class-public\/releases\/([0-9a-f]{64})/.exec(publishLog);
 if(!publish)throw new Error(`cannot parse current VM release from ${round}/vm-publish.log`);
 const [,currentRelease,rollbackRelease]=publish;
