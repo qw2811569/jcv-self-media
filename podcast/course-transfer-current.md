@@ -65,7 +65,7 @@ AI先解決人的工作：整理資料、翻譯、客服、寫程式、協調物
 
 以下公開網址已於2026-09-18（五）同步R17 圖解版：候選比較價2026-09-16（三）、10家模型、32頁投影、28張課後卡（公開課後包27張；另1張為私人講師檢查）、15幕遊戲投影及7張產業實物圖。課程總入口、公開HTML與保留資產已由 VM replay、發布記錄與 HTTPS 讀回逐檔核對；完整講師頁也已同步到既有 Claude Artifact Version 37，工具端四路徑逐 byte 讀回相符並維持 private。詳見[當版驗收](../lecture/新手投資講座/完整備課原生網站-驗收紀錄.md)與[課程總入口](https://34-80-207-76.sslip.io/invest-class/materials/course-hub.html)。這是教材與來源交接，不代表新一集已錄製或發布；跨帳號 viewer 與講師實機開頁仍另列未驗證。
 
-- [課後分享包（R16）](https://34-80-207-76.sslip.io/invest-class/materials/after-class.html#extensions)
+- [課後分享包（R17）](https://34-80-207-76.sslip.io/invest-class/materials/after-class.html#extensions)
 - [既有公開試算器](https://34-80-207-76.sslip.io/invest-class/materials/after-class.html#valuation-tools)
 - [緯創Q2公告](https://www.wistron.com/ch/Newsroom/2026-08-04)、[Q4交貨展望公司受訪](https://www.moneydj.com/kmdj/news/newsviewer.aspx?a=11213422-bb4c-48bf-82dd-b8c9731639cc)、[美銀同期間估值摘要](https://technews.tw/2026/09/10/wistron-ai-server-2/)
 - [華邦官方Q2法說](https://www.winbond.com/export/sites/winbond/about-winbond/investor/investor-conference/2Q26-investor-conference_EN_Final.pdf)、[TrendForce 9月14日NOR分產品供需](https://www.trendforce.com/presscenter/news/20260914-13235.html)
