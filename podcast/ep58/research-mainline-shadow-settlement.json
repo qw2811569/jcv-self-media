@@ -1,0 +1,15 @@
+{
+  "contract_version": "research-mainline-shadow-settlement-v1",
+  "strategy_id": "research-mainline-shadow-v1",
+  "episode": "ep58",
+  "cohort_kind": "WEEKLY",
+  "sequence": 4,
+  "settled_at": "2026-09-25T16:00:13.648Z",
+  "issuance_ref": null,
+  "price_evidence_ref": null,
+  "status": "MISSED_ISSUANCE",
+  "window": null,
+  "results": [],
+  "reason": "2026-09-25(Fri) 截止前未形成已驗研究主線與候選池；不追認為 CASH，不補造 STOCK",
+  "source_refs": []
+}

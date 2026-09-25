@@ -199,6 +199,8 @@ const q1Calls = (issuance?.calls ?? []).filter((call) => call.kind === 'STOCK').
 const q1PolicyVersion = issuance?.policy_ref?.version ?? null
 if (q1Calls.length) ensure(['research-mainline-shadow-v1', 'research-mainline-shadow-v2'].includes(q1PolicyVersion), 'Q1 STOCK policy 版本未知，不得套用週一開盤')
 const q1State = issuance ? (q1Calls.length ? 'ISSUED' : 'CASH') : processSettlement ? 'MISSED_ISSUANCE' : 'UNISSUED'
+// 漏發是流程狀態，不是研究選擇「空手」。公開文案只能說未發行，不能說埋伏 0 檔。
+const q1NotIssued = q1State === 'UNISSUED' || q1State === 'MISSED_ISSUANCE'
 const q1PolicyRef = issuance?.policy_ref ?? researchIndex?.active_policy_ref ?? null
 const q1EntryClock = q1PolicyRef && read(path.join(PODCAST_DIR, q1PolicyRef.path)).cadence?.execution_timing === 'FIRST_TRADING_DAY_OPEN'
   ? 'first-trading-day-open'
@@ -334,8 +336,8 @@ const clockNote = mondayOpenItems.length
   ? `${mondayOpenItems.map((item) => escape(item.name)).join('、')}：${dateStamp(lock.evaluation_window.start)} 開盤 → ${dateStamp(AS_OF)} 收盤；其餘 ${closeToCloseItems.length} 檔：${dateStamp(lock.price_window.start_expected)} 收盤 → ${dateStamp(AS_OF)} 收盤`
   : `${revealItems.length} 檔：${dateStamp(lock.price_window.start_expected)} 收盤 → ${dateStamp(AS_OF)} 收盤`
 const clockFooter = clockNote.split('；').map(part => `<span>${part}</span>`).join('')
-const countBand = quadrantCounts.map((count, index) => `${['①', '②', '③', '④'][index]} ${index === 0 && q1State === 'UNISSUED' ? '未發行' : count}`).join(' · ')
-const countNote = quadrantCounts.map((count, index) => `${['①', '②', '③', '④'][index]} ${index === 0 && q1State === 'UNISSUED' ? '未發行' : `${count} 檔`}`).join('・')
+const countBand = quadrantCounts.map((count, index) => `${['①', '②', '③', '④'][index]} ${index === 0 && q1NotIssued ? '未發行' : count}`).join(' · ')
+const countNote = quadrantCounts.map((count, index) => `${['①', '②', '③', '④'][index]} ${index === 0 && q1NotIssued ? '未發行' : `${count} 檔`}`).join('・')
 const matrixRows = selected.map((stock) => `<tr data-stock-code="${stock.stock_id}" data-scored="false"><td>${escape(stock.name)} ${stock.stock_id}<span class="sub">${escape(stock.industry)}・${escape(stock.market)}</span></td><td style="color:${stock.foreign_lots > 0 ? 'var(--orange)' : 'var(--gloss)'}">${lots(stock.foreign_lots)}</td><td style="color:${stock.trust_lots > 0 ? 'var(--orange)' : 'var(--gloss)'}">${lots(stock.trust_lots)}</td><td style="color:${stock.adjusted_return_pct > 0 ? 'var(--orange)' : 'var(--gloss)'}">${signed(stock.adjusted_return_pct)}%</td><td class="nature">${position[stock.quadrant]}</td></tr>`).join('')
 const quadrantMeta = [
   ['① 埋伏股', '值得埋伏', ''],
@@ -349,10 +351,10 @@ const quadrants = quadrantMeta.map(([label, title, css], index) => {
   const q4Disclosure = index === 3 && stocks.length && disclosure.card_copy ? `<div class="q-disclosure">${escape(disclosure.card_copy)}</div>` : ''
   return `<article class="quad ${css}" data-quadrant="${index + 1}"><div class="quad-label"><span class="dot"></span>${label}</div><h3>${title}</h3>${stockRows}${q4Disclosure}</article>`
 }).join('')
-const coverSub = q1State === 'UNISSUED'
+const coverSub = q1NotIssued
   ? `下週 ${selected.length} 檔看發動與風險；<br><span class="o">埋伏格本週未發行</span>。`
   : `下週 ${selected.length} 檔，<span class="o">埋伏 ${q1Calls.length} 檔</span>；<br>其餘 ${scannerQ2Q4.length} 檔看發動與風險。`
-const rankingTitle = q1State === 'UNISSUED' ? `埋伏格 <span class="o">本週未發行</span>` : `埋伏格 <span class="o">${q1Calls.length} 檔</span>`
+const rankingTitle = q1NotIssued ? `埋伏格 <span class="o">本週未發行</span>` : `埋伏格 <span class="o">${q1Calls.length} 檔</span>`
 const top = (page) => `<div class="top"><span class="brand">韭菜之聲 EP.58 · 下週族群表態</span><span class="pg">截至 ${dateStamp(AS_OF)} · ${page}/4</span></div>`
 const html = `<!doctype html>
 <html lang="zh-Hant" data-carousel-variant="core4" data-delivery-state="rendered-q1-${q1State.toLowerCase()}-awaiting-independent-review" data-drafted-at="${draftedAt.slice(0, 10)}" data-draft="true" data-release-ready="false">
@@ -426,7 +428,7 @@ try {
   if (!isDeepStrictEqual(actual.roles, ['cover', 'opening', 'matrix', 'quadrants'])) errors.push('fixed core4 role order mismatch')
   if (actual.scoreStripCount !== 1 || actual.openingPills !== revealItems.length) errors.push('卡② 必須完整呈現五檔判定與一組合計')
   if (actual.trialMode !== 'owner-confirmed-publication' || actual.trialNote !== '') errors.push('卡② 必須使用本人確認的原卡母體，不放製作備註')
-  if ((q1State === 'UNISSUED' ? /試算|待核對|未發布|沒有發布|從未公開|未公開/u : /未發行|試算|待核對|未發布|沒有發布|從未公開|未公開/u).test(actual.bodyText)) errors.push('public copy 不得塞入製作缺件或猜測發布狀態')
+  if ((q1NotIssued ? /試算|待核對|未發布|沒有發布|從未公開|未公開/u : /未發行|試算|待核對|未發布|沒有發布|從未公開|未公開/u).test(actual.bodyText)) errors.push('public copy 不得塞入製作缺件或猜測發布狀態')
   if (!isDeepStrictEqual(actual.rows, revealItems.map((item) => ({ code: item.code, count: 1, verdict: verdictClasses[item.verdict] })))) errors.push('rendered reveal rows differ from frozen population')
   if (actual.revealDetails.filter((text) => text.includes('週一開盤')).length !== mondayOpenItems.length) errors.push('reveal clock label count mismatch')
   if (actual.coverTitle !== '下週誰先表態？') errors.push('fixed cover headline changed')
@@ -435,7 +437,7 @@ try {
   if (actual.coverHighlights.length !== 1) errors.push('封面副標橘色短語必須恰好一個')
   if (!isDeepStrictEqual(actual.matrix, selected.map((row) => row.stock_id)) || !isDeepStrictEqual(actual.ranking, actual.matrix)) errors.push('rendered roster differs from canonical')
   if (!isDeepStrictEqual(actual.quadrantCounts, quadrantCounts)) errors.push('quadrant counts differ from canonical')
-  if (q1State === 'UNISSUED' && actual.quadrantCounts[0] !== 0) errors.push('Q1 UNISSUED 卻渲染了個股')
+  if (q1NotIssued && actual.quadrantCounts[0] !== 0) errors.push('Q1 未發行卻渲染了個股')
   if (actual.forbiddenStructures !== 0) errors.push('hybrid 公開卡不得含 .rule/.q-cash/.q-sig/.quad-take/.ruling-disclosure/.q-peer')
   if (actual.releaseReady !== 'false') errors.push('data-release-ready 必須為 false')
   if (/(?:已公開|上週發的|錄後改尺|原尺：|新尺：|候選池|shadow|NO SIGNAL|CASH|(?<!平)手|每個交易日至少一方買超|±3%)/u.test(actual.bodyText)) errors.push('public copy contains a forbidden process/publication/threshold claim')
@@ -479,7 +481,7 @@ try {
   const revealLine = revealItems.map((item) => `${item.name}${item.return_pct >= 0 ? '漲' : '跌'} ${Math.abs(item.return_pct).toFixed(1)}%`).join('、')
   const namesIn = (quadrant) => selected.filter((row) => row.quadrant === quadrant).map((row) => row.name).join('、')
   const quadrantLines = [
-    q1Calls.length ? `第一格${namesIn(1)}：研究主線選出的埋伏股。` : q1State === 'UNISSUED' ? '埋伏格本週未發行。' : '埋伏格本週 0 檔。',
+    q1Calls.length ? `第一格${namesIn(1)}：研究主線選出的埋伏股。` : q1NotIssued ? '埋伏格本週未發行。' : '埋伏格本週 0 檔。',
     namesIn(2) ? `第二格${namesIn(2)}：外資投信都在買，股價本週已經大漲，先看風險不追高。` : '',
     namesIn(3) ? `第三格${namesIn(3)}：外資投信同步賣超，股價還貼著大盤。` : '',
     namesIn(4) ? `第四格${namesIn(4)}：外資投信一買一賣，方向分歧，看戲別當佈局。` : '',
