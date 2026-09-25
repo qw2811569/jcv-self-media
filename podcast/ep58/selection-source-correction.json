@@ -1,0 +1,22 @@
+{
+  "contract_version": "selection-source-correction-v1",
+  "episode": "ep58",
+  "status": "VOID_SOURCE",
+  "corrected_at": "2026-09-25T14:20:51.000Z",
+  "prior": {
+    "finalization_path": "superseded/selection-finalization-g1.json",
+    "finalization_sha256": "768a025e0df38211d3ba6f84b75b4cbcf9cfc5029d2d36629853a0f246170c5f",
+    "scan_sha256": "534d28e21e1112979c943614a1e6aeab2fa28020dbd7ecf54a48f52d5c10e5dc",
+    "scan_bytes_available": false,
+    "receipt_path": "superseded/selection-preflight-g1.json",
+    "receipt_sha256": "1d1c29f356b58dd0af1beccfb0ba3add6c37e971463d60404c66fcfc2d56adf1",
+    "first_pass_gzip_path": "superseded/selection-first-pass-g1.json.gz",
+    "first_pass_sha256": "731655fa5ba75553bacc8cffc314f2eeeb4d258320e238fc53a2ddf3da825a52"
+  },
+  "replacement": {
+    "finalization_sha256": "fa6d97f90caeaa1d25610cbd4ca1a961a0714f9f50292aa3b20a096ec180f079",
+    "scan_sha256": "8cb1ecc50216cb3eadcd6eaa5da2d05e3b77667ab68c0af040abb4546f39f9df",
+    "receipt_sha256": "503425dc25ddc38a8e1032ca5953561323454763e600bf725008b838947439d2",
+    "first_pass_sha256": "f1b83ed6b72324c49cec1e53371c03a04cf085904f27633421afa25107fcaa39"
+  }
+}

@@ -32,7 +32,7 @@ import {
   validateResearchMainlineSignoff,
   validateResearchMainlineSettlement,
 } from './lib/research-mainline-strategy.mjs'
-import { main as checkMain } from './check-research-mainline-strategy.mjs'
+import { assertNoIssuanceTerminalTiming, main as checkMain } from './check-research-mainline-strategy.mjs'
 
 const H = (seed) => researchMainlineSha256Bytes(seed)
 
@@ -956,7 +956,7 @@ function cliFixture(t) {
     episodes: {
       ep50: { episode: 50, slot_type: 'fri' },
       ep51: { episode: 51, slot_type: 'wed' },
-      ep52: { episode: 52, slot_type: 'fri' },
+      ep52: { episode: 52, slot_type: 'fri', air_date: '2026-09-04' },
     },
   })
   return { podcastDir, policy, policySha }
@@ -969,6 +969,77 @@ function capture() {
     get: () => text,
   }
 }
+
+function revealCashFixture(t) {
+  const f = cliFixture(t)
+  writeJson(join(f.podcastDir, 'episode-registry.json'), { schema_version: 1, active_episode: 'ep54', episodes: {
+    ep52: { episode: 52, slot_type: 'fri', air_date: '2026-09-04', status: 'published' },
+    ep54: { episode: 54, slot_type: 'fri', air_date: '2026-09-11', status: 'in_production' },
+  } })
+  const refs = sourceRefs().filter((ref) => ['MAINLINE', 'UNIVERSE', 'CODEX_MEMO', 'CLAUDE_MEMO', 'MUTUAL_REVIEW'].includes(ref.role))
+  for (const ref of refs) {
+    if (ref.role === 'UNIVERSE') ref.sha256 = writeJson(join(f.podcastDir, ref.path), candidateUniverseFixture())
+    else {
+      mkdirSync(dirname(join(f.podcastDir, ref.path)), { recursive: true })
+      const raw = `${ref.role} frozen source\n`
+      writeFileSync(join(f.podcastDir, ref.path), raw); ref.sha256 = H(raw)
+    }
+  }
+  const issuance = issuanceFixture({ policySha: f.policySha, refs, calls: [{ kind: 'CASH', reason: '沒有合格股票', reentry_checkpoint: '等待催化' }] })
+  const issuancePath = 'ep52/research-mainline-shadow-issuance.json'
+  const issuanceSha = writeJson(join(f.podcastDir, issuancePath), issuance)
+  const settlement = settlementFixture(issuance, { path: issuancePath, sha256: issuanceSha }).value
+  Object.assign(settlement, { status: 'CLOSED_CASH', price_evidence_ref: null, results: [], reason: '現金不算失準', source_refs: [] })
+  const settlementPath = 'ep52/research-mainline-shadow-settlement.json'
+  const settlementSha = writeJson(join(f.podcastDir, settlementPath), settlement)
+  const entry = indexEntry(issuance, issuanceSha)
+  entry.settlement_ref = { path: settlementPath, sha256: settlementSha }
+  writeJson(join(f.podcastDir, CANONICAL_RESEARCH_MAINLINE_INDEX), indexFixture(f.policySha, [entry]))
+  const window = { start: '2026-09-07', end: '2026-09-11' }
+  const parentSha = writeJson(join(f.podcastDir, 'ep52/published-calls.json'), { episode: 'EP52', window, calls: [{ code: '2455', call_id: 'EP52-2455', scored: true }] })
+  const contractSha = writeJson(join(f.podcastDir, 'ep52/forecast-contracts.json'), { episode: 'EP52', window, parent_population: 'published-calls.json', contracts: [{ call_id: 'EP52-2455' }] })
+  const lock = { episode: 'EP54', evaluation_window: window, scoring_population: { source_episode: 'EP52', codes: ['2455'], source_contract_snapshot: { path: 'ep52/forecast-contracts.json', sha256: contractSha }, source_published_snapshot: { path: 'ep52/published-calls.json', sha256: parentSha } } }
+  writeJson(join(f.podcastDir, 'ep54/definition-lock.json'), lock)
+  return { ...f, lock, entry, settlement }
+}
+
+test('recording reveal validates source CASH while current Friday issuance remains release-blocked', (t) => {
+  const f=revealCashFixture(t)
+  const output=capture(); const error=capture()
+  assert.equal(checkMain(['--reveal','ep54'],{podcastDir:f.podcastDir,stdout:output.stream,stderr:error.stream}),0,error.get())
+  assert.match(output.get(),/source=ep52 settlement=CLOSED_CASH/)
+  for(const argv of [['--all'],['ep54']]) {
+    const err=capture()
+    assert.equal(checkMain(argv,{podcastDir:f.podcastDir,stdout:capture().stream,stderr:err.stream}),1)
+    assert.match(err.get(),/ep54.*缺 frozen/)
+  }
+})
+test('recording reveal rejects stale source hash, wrong source population and mismatched CASH settlement window', (t) => {
+  for(const mutation of ['hash','codes','window','settlement']) {
+    const f=revealCashFixture(t)
+    if(mutation==='hash') f.lock.scoring_population.source_contract_snapshot.sha256='0'.repeat(64)
+    if(mutation==='codes') f.lock.scoring_population.codes=['9999']
+    if(mutation==='window') f.lock.evaluation_window.start='2026-09-08'
+    if(mutation==='settlement') {
+      f.settlement.window.entry_date='2026-09-08'
+      f.entry.settlement_ref.sha256=writeJson(join(f.podcastDir,f.entry.settlement_ref.path),f.settlement)
+      writeJson(join(f.podcastDir,CANONICAL_RESEARCH_MAINLINE_INDEX),indexFixture(f.policySha,[f.entry]))
+    }
+    writeJson(join(f.podcastDir,'ep54/definition-lock.json'),f.lock)
+    const err=capture()
+    assert.equal(checkMain(['--reveal','ep54'],{podcastDir:f.podcastDir,stdout:capture().stream,stderr:err.stream}),1,mutation)
+    assert.match(err.get(),/current bytes|母體|window|entry_date|execution/,mutation)
+  }
+})
+test('recording reveal requires indexed settlement; legacy does not invent new initialization prerequisites', (t) => {
+  const f=revealCashFixture(t)
+  f.entry.settlement_ref=null
+  writeJson(join(f.podcastDir,CANONICAL_RESEARCH_MAINLINE_INDEX),indexFixture(f.policySha,[f.entry]))
+  const err=capture()
+  assert.equal(checkMain(['--reveal','ep54'],{podcastDir:f.podcastDir,stdout:capture().stream,stderr:err.stream}),1)
+  assert.match(err.get(),/缺已結算/)
+  assert.equal(checkMain(['--reveal','ep41'],{podcastDir:f.podcastDir,stdout:capture().stream,stderr:capture().stream}),0)
+})
 
 test('CLI leaves EP50 pilot optional but fails closed on a missing EP52 Friday issuance', (t) => {
   const fixture = cliFixture(t)
@@ -1058,6 +1129,15 @@ test('CLI accepts terminal MISSED_ISSUANCE and VOID rows without issuance while 
       assert.match(err.get(), /index 無 issuance.*settlement\.issuance_ref 非 null/u)
     }
   }
+})
+
+test('no-issuance terminal cannot unlock EP58 before deadline or masquerade as VOID_SOURCE', () => {
+  const missed = { issuance_ref: null, status: 'MISSED_ISSUANCE', settled_at: '2026-09-25T20:00:00+08:00' }
+  assert.throws(() => assertNoIssuanceTerminalTiming({ episode: 'ep58', airDate: '2999-09-25', settlement: missed }), /截止後真實登記/u)
+  assert.throws(() => assertNoIssuanceTerminalTiming({ episode: 'ep58', airDate: '2026-09-25', settlement: missed }), /截止後真實登記/u)
+  assert.throws(() => assertNoIssuanceTerminalTiming({ episode: 'ep58', airDate: '2026-09-25', settlement: {
+    ...missed, status: 'VOID_SOURCE',
+  } }), /尚無具來源證據的 writer/u)
 })
 
 test('CLI verifies the canonical policy/index/episode issuance and every source ref byte', (t) => {

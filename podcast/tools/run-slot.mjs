@@ -204,6 +204,26 @@ function restoreExactFileSnapshot(file, raw) {
   fs.closeSync(parentFd)
 }
 
+function alreadyRegisteredSelection(podcastDir, episodeArg, selectionWeekEnd) {
+  for (const name of ['issuance-cache.json', 'a3-a2-issuance-cache.json']) {
+    const file = path.join(podcastDir, 'data/strategy-evaluation', name)
+    if (!fs.existsSync(file)) continue
+    const cache = readJsonFile(file, name)
+    if (!Array.isArray(cache.entries)) throw new Error(`${name} 缺 entries；不得重跑 scanner`)
+    if (cache.entries.some(entry => entry.episode === episodeArg)) return name
+  }
+  // The index is an independent append-once witness. A missing cache must not
+  // make a registered week look fresh and allow the scanner to overwrite it.
+  for (const name of ['issuance-index.json', 'a3-a2-issuance-index.json']) {
+    const file = path.join(podcastDir, 'data/strategy-evaluation', name)
+    if (!fs.existsSync(file)) continue
+    const index = readJsonFile(file, name)
+    if (!Array.isArray(index.entries)) throw new Error(`${name} 缺 entries；不得重跑 scanner`)
+    if (index.entries.some(entry => entry.selection_week_end === selectionWeekEnd)) return name
+  }
+  return null
+}
+
 function isoPrefix(value) {
   return typeof value === 'string' ? value.match(/^(\d{4}-\d{2}-\d{2})/)?.[1] ?? null : null
 }
@@ -549,6 +569,33 @@ function nodeCommand(tool, ...args) {
   return { file: process.execPath, args: [`tools/${tool}`, ...args] }
 }
 
+export function pinnedHolidayProfileReplayArgs({ podcastDir, episodeArg, end }) {
+  const root = path.resolve(podcastDir ?? path.join(import.meta.dirname, '..'))
+  const intakeRel = `${episodeArg}/editorial-intake.postclose-delta.json`
+  const intakePath = path.join(root, intakeRel)
+  if (!fs.existsSync(intakePath)) return []
+  const intake = JSON.parse(fs.readFileSync(intakePath, 'utf8'))
+  const receipt = intake.current_source_receipts?.find(row => row?.id === 'current_sector_board')
+  if (!receipt?.path || !receipt.path.startsWith(`${episodeArg}/`)) return []
+  const boardPath = path.resolve(root, receipt.path)
+  if (!boardPath.startsWith(path.join(root, episodeArg) + path.sep)) return []
+  const board = JSON.parse(fs.readFileSync(boardPath, 'utf8'))
+  if (!(board.window?.as_of < end)) return []
+  // The research brief independently froze the intake bytes before this release
+  // run. Never derive the caller's expected hash from the intake itself.
+  const briefPath = path.join(root, episodeArg, 'cowork', 'brief.research.json')
+  if (!fs.existsSync(briefPath)) throw new Error('休市回放缺已驗 research brief，不能自行重算 intake SHA')
+  const brief = JSON.parse(fs.readFileSync(briefPath, 'utf8'))
+  const pins = brief.required_inputs?.filter(row => row?.role === 'editorial_intake_postclose') ?? []
+  if (brief.episode !== episodeArg || brief.phase !== 'research' || pins.length !== 1
+    || pins[0].path !== intakeRel || pins[0].sha256 !== sha256File(intakePath)
+    || pins[0].bytes !== fs.statSync(intakePath).size) {
+    throw new Error('休市回放的 intake 與 research brief 鎖定 bytes 不符')
+  }
+  return ['--company-profile-replay', intakeRel,
+    '--company-profile-replay-intake-sha256', pins[0].sha256]
+}
+
 export function buildCommands(step, params) {
   const episodeArg = `ep${parseEpisodeArg(params?.episodeArg)}`
 
@@ -594,7 +641,7 @@ export function buildCommands(step, params) {
           failureGate: 'research-mainline-settlement',
         },
         {
-          ...nodeCommand('check-research-mainline-strategy.mjs', '--all'),
+          ...nodeCommand('check-research-mainline-strategy.mjs', '--reveal', episodeArg),
           failureGate: 'research-mainline-strategy',
         },
         nodeCommand('compute-verdicts.mjs', episodeArg, '--write'),
@@ -617,6 +664,9 @@ export function buildCommands(step, params) {
           '--week-end', asOfDate,
           '--price-start', requiredParam(params, 'baseline', step),
           ...(selectionPolicy ? ['--selection-policy', selectionPolicy] : []),
+          ...pinnedHolidayProfileReplayArgs({
+            podcastDir: params?.podcastDir, episodeArg, end: asOfDate,
+          }),
         ]
         if (params.selectionFirstPassExists) {
           const preflight = params.selectionReceiptExists
@@ -766,7 +816,7 @@ function displayCommand(command) {
   return [file, ...command.args].map(shellWord).join(' ')
 }
 
-function weeklyScorecardNeedsRender(podcastDir, episodeArg) {
+export function weeklyScorecardNeedsRender(podcastDir, episodeArg, contract) {
   const episode = parseEpisodeArg(episodeArg)
   const episodeDir = path.join(podcastDir, `ep${episode}`)
   if (!fs.existsSync(episodeDir)) return true
@@ -776,8 +826,32 @@ function weeklyScorecardNeedsRender(podcastDir, episodeArg) {
     .sort()
   const end = dates.at(-1)
   if (!end) return true
-  return !fs.existsSync(path.join(episodeDir, `EP${episode}-每週對帳單-${end}.html`)) ||
-    !fs.existsSync(path.join(episodeDir, `EP${episode}-每週對帳單-${end}.jpg`))
+
+  const template = contract?.type?.manifest_artifacts?.weekly_scorecard
+  if (typeof template !== 'string' || !template.includes('{window_end}')) {
+    throw new Error('weekly_scorecard manifest descriptor 必須是含 {window_end} 的字串')
+  }
+  const relativeImage = template
+    .replaceAll('{episode}', String(episode))
+    .replaceAll('{window_end}', end)
+  if (/\{[^}]+\}/.test(relativeImage)) {
+    throw new Error(`weekly_scorecard manifest descriptor 尚有未解析 placeholder：${relativeImage}`)
+  }
+  if (
+    path.isAbsolute(relativeImage)
+    || path.win32.isAbsolute(relativeImage)
+    || relativeImage.split(/[\\/]/).includes('..')
+    || path.extname(relativeImage).toLowerCase() !== '.jpg'
+  ) {
+    throw new Error(`weekly_scorecard manifest descriptor 不是安全的 JPG 相對路徑：${relativeImage}`)
+  }
+  const imagePath = path.resolve(episodeDir, relativeImage)
+  const relativeToEpisode = path.relative(episodeDir, imagePath)
+  if (relativeToEpisode.startsWith('..') || path.isAbsolute(relativeToEpisode)) {
+    throw new Error(`weekly_scorecard manifest descriptor 逃出 episode：${relativeImage}`)
+  }
+  const htmlPath = imagePath.replace(/\.jpg$/i, '.html')
+  return !fs.existsSync(htmlPath) || !fs.existsSync(imagePath)
 }
 
 const RUN_LANES = new Set(['recording', 'release', 'all'])
@@ -896,39 +970,28 @@ export function runSlotShell(options) {
     }
   }
 
-  if (
-    !options?.dryRun
-    && !options?.plan
-    && slotType === 'fri'
-    && (lane === 'release' || lane === 'all')
-    && initialState.biaotaiScan !== 'absent'
-  ) {
-    try {
-      // Resume 可能已經有 exact finalization，但 cache/index 在先前 crash 中缺失。
-      // checker 前必先從 immutable first-pass/finalization deterministic re-register。
-      registerIssuances(podcastDir, {
-        ...options?.registrationOptions,
-      })
-    } catch (error) {
-      gateResults['check-ma20-coverage'] = 'fail'
-      failures.push({
-        step: 'scan-biaotai',
-        lane: 'release',
-        gate: 'scan-biaotai-registration',
-        command: BIAOTAI_FINALIZATION_FILE,
-        exitCode: null,
-        error: error.message,
-      })
-    }
-  }
-
+  let markerBeforeThisRun = null
+  let scannerRanThisRun = false
   const exec = (step, state) => {
+    if (step === 'scan-biaotai' && !options?.dryRun && !options?.plan) {
+      let registeredIn
+      try { registeredIn = alreadyRegisteredSelection(podcastDir, episodeArg, contract.registry.air_date) }
+      catch (error) { registeredIn = `無法驗證既有登記：${error.message}` }
+      if (registeredIn) {
+        gateResults['check-ma20-coverage'] = 'fail'
+        failures.push({ step, lane: 'release', gate: 'scan-biaotai-finalization',
+          command: 'registered-selection-guard', exitCode: null,
+          error: `${episodeArg} 已有或無法核對 append-once 登記（${registeredIn}）；不得重跑 scanner 覆寫原 scan／receipt／first-pass。`,
+        })
+        return state
+      }
+    }
     const commands = buildCommands(step, {
       episodeArg,
       week: options?.week,
       baseline: options?.baseline,
       end: options?.end,
-      renderWeeklyScorecard: weeklyScorecardNeedsRender(podcastDir, episodeArg),
+      renderWeeklyScorecard: weeklyScorecardNeedsRender(podcastDir, episodeArg, contract),
       selectionFirstPassExists: fs.existsSync(path.join(
         podcastDir, episodeArg, 'selection-first-pass.json',
       )),
@@ -951,10 +1014,19 @@ export function runSlotShell(options) {
         cwd: podcastDir,
         encoding: 'utf8',
         maxBuffer: 32 * 1024 * 1024,
+        // launchd 的 PATH 可能沒有 node；Python scanner 的 immutable replay verifier
+        // 必須使用啟動本輪 run-slot 的同一支 Node binary。
+        env: { ...process.env, PODCAST_NODE_BIN: process.execPath },
       })
       forward(stdout, child.stdout)
       forward(stderr, child.stderr)
       if (child.error || child.status !== 0) {
+        if (step === 'check-ma20-coverage' && scannerRanThisRun) {
+          restoreExactFileSnapshot(
+            path.join(podcastDir, episodeArg, BIAOTAI_FINALIZATION_FILE),
+            markerBeforeThisRun,
+          )
+        }
         const umbrellaGate = GATE_BY_STEP[step]
         gateResults[umbrellaGate] = 'fail'
         failures.push({
@@ -995,14 +1067,36 @@ export function runSlotShell(options) {
           selectionWeekEnd: options?.end,
           priceStart: options?.baseline,
         })
-        // Finalization 與 issuance registration 是同一個 production gate。
-        // Registry/cache 路徑由 evaluator 決定，run-slot 不接受人工 index/envelope。
+        markerBeforeThisRun = previousMarkerRaw
+        scannerRanThisRun = true
+      } catch (error) {
+        restoreExactFileSnapshot(markerPath, previousMarkerRaw)
+        gateResults['check-ma20-coverage'] = 'fail'
+        failures.push({
+          step,
+          lane: 'release',
+          gate: 'scan-biaotai-finalization',
+          command: BIAOTAI_FINALIZATION_FILE,
+          exitCode: null,
+          error: error.message,
+        })
+      }
+    }
+    if (step === 'check-ma20-coverage') {
+      try {
+        // Append-once issuance is irreversible. It may only see a scan after
+        // capability, corporate-action coverage and research-mainline checks.
         registerIssuances(podcastDir, {
           ...options?.registrationOptions,
           asOfDate: options?.end,
         })
       } catch (error) {
-        restoreExactFileSnapshot(markerPath, previousMarkerRaw)
+        if (scannerRanThisRun) {
+          restoreExactFileSnapshot(
+            path.join(podcastDir, episodeArg, BIAOTAI_FINALIZATION_FILE),
+            markerBeforeThisRun,
+          )
+        }
         gateResults['check-ma20-coverage'] = 'fail'
         failures.push({
           step,

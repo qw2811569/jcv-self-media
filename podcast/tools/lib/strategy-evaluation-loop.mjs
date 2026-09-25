@@ -14,6 +14,8 @@ import {
   writeFileSync,
 } from 'node:fs'
 import { basename, dirname, isAbsolute, relative, resolve } from 'node:path'
+import { spawnSync } from 'node:child_process'
+import { gunzipSync } from 'node:zlib'
 
 import {
   EXPERIMENT_ID,
@@ -73,6 +75,7 @@ const A3_SELECTION_POLICY_VERSION = 'a3-sector-first-r1-2026-08-23'
 const STRATEGY_GOVERNANCE_FREEZE_PATH = 'data/strategy-evaluation/q1-live-strategy-freeze.json'
 export const STRATEGY_COHORT_CACHE_VERSION = 'strategy-prospective-cohort-cache-v1'
 export const STRATEGY_COHORT_INDEX_VERSION = 'strategy-prospective-cohort-index-v1'
+const SOURCE_CORRECTIONS_VERSION = 'strategy-source-corrections-v1'
 const LEGACY_EP46_SELECTION_WEEK_END = '2026-08-14'
 const LEGACY_EP46_RECEIPT_SHA256 = 'b53f05c7bafa736af2cd4d78c35164d80e7b992b4bb729bf93273295ce0611aa'
 const LEGACY_EP46_OWNER_DECISION_SHA256 = '2c876948dc89389f6b639f6358690b367e80da39a99166b30adec2f98fb70c01'
@@ -609,6 +612,7 @@ export function canonicalEvaluationPaths(podcastDir) {
     index: resolve(root, 'issuance-index.json'),
     cohortCache: resolve(root, 'a3-a2-issuance-cache.json'),
     cohortIndex: resolve(root, 'a3-a2-issuance-index.json'),
+    sourceCorrections: resolve(root, 'a3-a2-source-corrections.json'),
     ledger: resolve(root, 'strategy-evaluation-ledger.jsonl'),
     report: resolve(root, 'strategy-evaluation-report.json'),
     outcomes: resolve(root, 'outcomes'),
@@ -789,7 +793,215 @@ function validateStrategyCohortAuthority({ podcastDir, scan, receipt }) {
   return cohort
 }
 
-export function discoverCanonicalStrategyCohorts(podcastDir) {
+function loadSourceCorrectionLedger(paths) {
+  if (!existsSync(paths.sourceCorrections)) return { contract_version: SOURCE_CORRECTIONS_VERSION, entries: [] }
+  const ledger = readJson(paths.sourceCorrections, 'A3/A2 source corrections ledger')
+  assertExactKeys(ledger, ['contract_version', 'entries'], 'A3/A2 source corrections ledger')
+  if (ledger.contract_version !== SOURCE_CORRECTIONS_VERSION || !Array.isArray(ledger.entries)) {
+    fail('A3/A2 source corrections ledger contract 不合法')
+  }
+  const seen = new Set()
+  for (const entry of ledger.entries) {
+    assertExactKeys(entry, ['episode', 'correction_sha256', 'registered_at'], 'source correction ledger entry')
+    if (!EPISODE.test(entry.episode) || !HEX64.test(entry.correction_sha256)
+      || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/.test(entry.registered_at)
+      || !Number.isFinite(Date.parse(entry.registered_at)) || seen.has(entry.episode)) {
+      fail('A3/A2 source corrections ledger entry 非法或同集重複')
+    }
+    seen.add(entry.episode)
+  }
+  return ledger
+}
+
+function prepareSourceCorrectionLedger(paths, podcastDir) {
+  const existing = loadSourceCorrectionLedger(paths)
+  const byEpisode = new Map(existing.entries.map((entry) => [entry.episode, entry]))
+  const now = Date.now()
+  const entries = [...existing.entries]
+  const episodes = readdirSync(podcastDir).filter((name) => EPISODE.test(name)).sort()
+  for (const episode of episodes) {
+    const correctionPath = resolve(podcastDir, episode, 'selection-source-correction.json')
+    if (!existsSync(correctionPath)) continue
+    const correctionSha = shaFile(correctionPath)
+    const prior = byEpisode.get(episode)
+    if (prior) {
+      if (prior.correction_sha256 !== correctionSha) fail(`${episode} 已登記 source correction bytes 漂移；不得再換代`)
+      continue
+    }
+    const correction = readJson(correctionPath, `${episode} new source correction`)
+    const old = readJson(paths.cohortCache, 'registered A3/A2 cohort cache').entries
+      .find((entry) => entry.episode === episode)
+    const marker = readJson(resolve(podcastDir, episode, 'selection-finalization.json'), `${episode} replacement marker`)
+    const correctedAt = Date.parse(correction.corrected_at)
+    const completedAt = Date.parse(marker.completed_at)
+    const windowStart = Date.parse(`${old?.evaluation_window?.start}T00:00:00+08:00`)
+    if (!old || old.paired_admissible !== false || old.settlement !== null
+      || !Number.isFinite(correctedAt) || !Number.isFinite(completedAt)
+      || !Number.isFinite(windowStart) || now >= windowStart
+      || completedAt > correctedAt || correctedAt > now) {
+      fail(`${episode} source correction 首次登記必須在觀察窗前，且 marker.completed_at ≤ corrected_at ≤ 真實現在`)
+    }
+    entries.push({ episode, correction_sha256: correctionSha, registered_at: new Date(now).toISOString() })
+  }
+  return { contract_version: SOURCE_CORRECTIONS_VERSION, entries }
+}
+
+function assertGitAnchoredSourceCorrection({ paths, episodeDir, episodeKey, old, oldIndex, correction }) {
+  // Fixtures live outside this checkout. The production fixed-root consumer must
+  // have an external, immutable HEAD witness; a self-consistent worktree is not one.
+  const podcastDir = resolve(paths.root, '../..')
+  if (podcastDir !== resolve(import.meta.dirname, '../..')) return
+  const show = (relativePath) => {
+    const output = spawnSync('git', ['-C', podcastDir, 'show', `HEAD:podcast/${relativePath}`], {
+      maxBuffer: 64 * 1024 * 1024,
+    })
+    if (output.status !== 0) fail(`${episodeKey} source correction 缺 git HEAD 錨點：${relativePath}`)
+    return output.stdout
+  }
+  const exactPaths = [
+    `${episodeKey}/selection-source-correction.json`,
+    `${episodeKey}/${correction.prior.finalization_path}`,
+    `${episodeKey}/${correction.prior.receipt_path}`,
+    `${episodeKey}/${correction.prior.first_pass_gzip_path}`,
+    `${episodeKey}/selection-finalization.json`,
+    `${episodeKey}/selection-preflight.json`,
+    `${episodeKey}/selection-first-pass.json`,
+    `${episodeKey}/biaotai-scan.json`,
+  ]
+  for (const rel of exactPaths) {
+    const worktree = readFileSync(resolve(podcastDir, rel))
+    if (!show(rel).equals(worktree)) fail(`${episodeKey} source correction git HEAD/worktree 漂移：${rel}`)
+  }
+  const fromHead = (rel) => {
+    try { return JSON.parse(show(rel).toString('utf8')) }
+    catch (error) { fail(`${episodeKey} source correction git HEAD JSON 無法解析：${rel} ${error.message}`) }
+  }
+  const headCache = fromHead('data/strategy-evaluation/a3-a2-issuance-cache.json')
+  const headIndex = fromHead('data/strategy-evaluation/a3-a2-issuance-index.json')
+  const headLedger = fromHead('data/strategy-evaluation/a3-a2-source-corrections.json')
+  if (stableJson(headCache.entries?.find((entry) => entry.episode === episodeKey)) !== stableJson(old)
+    || stableJson(headIndex.entries?.find((entry) => entry.selection_week_end === old.selection_week_end)) !== stableJson(oldIndex)
+    || stableJson(headLedger.entries?.find((entry) => entry.episode === episodeKey))
+      !== stableJson(loadSourceCorrectionLedger(paths).entries.find((entry) => entry.episode === episodeKey))) {
+    fail(`${episodeKey} source correction cache/index/ledger 缺相同的 git HEAD 錨點`)
+  }
+}
+
+export function validateSourceCorrectionSemantics({ episodeKey, prior, old, oldReceipt, receipt, cohort }) {
+  if (prior.scan_bytes_available !== false) {
+    fail(`${episodeKey} 舊 scan bytes 未能重放，source correction 不得冒稱有原件`)
+  }
+  if (old.paired_admissible !== false || cohort.paired_admissible !== false
+    || stableJson(old.evaluation_window) !== stableJson(cohort.issuance_contract?.evaluation_window)) {
+    fail(`${episodeKey} correction 只能修無可計分部位及相同觀察窗`)
+  }
+  const sameActual = (left, right) => stableJson(left) === stableJson(right)
+  for (const arm of ['a3_live', 'a2_shadow']) {
+    const oldRoster = oldReceipt.strategy_cohort?.rosters?.[arm]
+    const newRoster = receipt.strategy_cohort?.rosters?.[arm]
+    if (!sameActual(oldRoster?.actual_selected_stock_ids, old.rosters?.[arm]?.actual_selected_stock_ids)
+      || !sameActual(oldRoster?.ranked_stock_ids, old.rosters?.[arm]?.ranked_stock_ids)
+      || !sameActual(oldRoster?.actual_selected_stock_ids, newRoster?.actual_selected_stock_ids)) {
+      fail(`${episodeKey} source correction ${arm} 實際選取改變，不得沿用舊 cohort`)
+    }
+  }
+  if (oldReceipt.strategy_cohort?.paired_admissible !== old.paired_admissible
+    || receipt.strategy_cohort?.paired_admissible !== old.paired_admissible
+    || oldReceipt.strategy_cohort?.paired_inadmissible_reason !== old.paired_inadmissible_reason
+    || receipt.strategy_cohort?.paired_inadmissible_reason !== old.paired_inadmissible_reason
+    || oldReceipt.strategy_cohort?.cohort_snapshot_sha256 !== old.cohort_snapshot_sha256
+    || oldReceipt.strategy_cohort?.issuance_contract_sha256 !== old.issuance_contract_sha256
+    || receipt.strategy_cohort?.issuance_contract_sha256 !== old.issuance_contract_sha256
+    || stableJson(oldReceipt.strategy_cohort?.issuance_contract?.evaluation_window) !== stableJson(old.evaluation_window)
+    || stableJson(old.policy_pins) !== stableJson(cohort.policy_pins)) {
+    fail(`${episodeKey} source correction cohort eligibility/contract 改變，不得沿用舊 cohort`)
+  }
+}
+
+function resolveVoidSourceCorrection({ paths, episodeDir, episodeKey, marker, receipt, cohort, sourceCorrectionLedger }) {
+  const correctionPath = resolve(episodeDir, 'selection-source-correction.json')
+  if (!existsSync(correctionPath)) return null
+  const registered = (sourceCorrectionLedger ?? loadSourceCorrectionLedger(paths)).entries
+    .find((entry) => entry.episode === episodeKey)
+  if (!registered || registered.correction_sha256 !== shaFile(correctionPath)) {
+    fail(`${episodeKey} source correction 未登記或 bytes 漂移；不得套用 overlay`)
+  }
+  const correction = readJson(correctionPath, `${episodeKey} source correction`)
+  assertExactKeys(correction, [
+    'contract_version', 'episode', 'status', 'corrected_at', 'prior', 'replacement',
+  ], `${episodeKey} source correction`)
+  if (correction.contract_version !== 'selection-source-correction-v1'
+    || correction.episode !== episodeKey || correction.status !== 'VOID_SOURCE') {
+    fail(`${episodeKey} source correction identity/status 不合法`)
+  }
+  assertExactKeys(correction.prior, [
+    'finalization_path', 'finalization_sha256', 'scan_sha256', 'scan_bytes_available',
+    'receipt_path', 'receipt_sha256', 'first_pass_gzip_path', 'first_pass_sha256',
+  ], `${episodeKey} source correction prior`)
+  assertExactKeys(correction.replacement, [
+    'finalization_sha256', 'scan_sha256', 'receipt_sha256', 'first_pass_sha256',
+  ], `${episodeKey} source correction replacement`)
+  const correctedAt = Date.parse(correction.corrected_at)
+  if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/.test(correction.corrected_at)
+    || !Number.isFinite(correctedAt)) fail(`${episodeKey} correction corrected_at 必須是真實 UTC 毫秒時間`)
+
+  const cache = readJson(paths.cohortCache, 'registered A3/A2 cohort cache')
+  const index = readJson(paths.cohortIndex, 'registered A3/A2 cohort index')
+  if (!Array.isArray(cache.entries) || !Array.isArray(index.entries)) fail(`${episodeKey} correction 缺已登記 cohort/index`)
+  const old = cache.entries.find((entry) => entry.episode === episodeKey)
+  const oldIndex = index.entries.find((entry) => entry.selection_week_end === marker.selection_week_end)
+  const projectedIndex = projectStrategyCohortIndex(cache).entries.find((entry) => entry.selection_week_end === marker.selection_week_end)
+  if (!old || old.selection_week_end !== marker.selection_week_end
+    || !oldIndex || stableJson(oldIndex) !== stableJson(projectedIndex)) {
+    fail(`${episodeKey} correction 舊 cohort/index 不一致，不得套用 overlay`)
+  }
+  assertGitAnchoredSourceCorrection({ paths, episodeDir, episodeKey, old, oldIndex, correction })
+  if (correctedAt >= Date.parse(`${old.evaluation_window.start}T00:00:00+08:00`)) {
+    fail(`${episodeKey} correction 只能在觀察窗前修無可計分部位；不得改事後成績`)
+  }
+  const prior = correction.prior
+  const archive = (relativePath, label) => {
+    if (typeof relativePath !== 'string' || !relativePath.startsWith('superseded/')
+      || relativePath.split('/').some((segment) => segment === '..' || segment === '.')) {
+      fail(`${episodeKey} ${label} 必須在同集 superseded/`)
+    }
+    const file = resolve(episodeDir, relativePath)
+    assertRealFileContained(episodeDir, file, `${episodeKey} ${label}`)
+    return file
+  }
+  const oldMarkerPath = archive(prior.finalization_path, 'old finalization')
+  const oldReceiptPath = archive(prior.receipt_path, 'old receipt')
+  const oldFirstPassPath = archive(prior.first_pass_gzip_path, 'old first-pass archive')
+  const oldMarker = readJson(oldMarkerPath, `${episodeKey} old finalization`)
+  const oldReceipt = readJson(oldReceiptPath, `${episodeKey} old receipt`)
+  let oldFirstPassRaw
+  try { oldFirstPassRaw = gunzipSync(readFileSync(oldFirstPassPath), { maxOutputLength: 32 * 1024 * 1024 }).toString('utf8') }
+  catch (error) { fail(`${episodeKey} old first-pass gzip 無法解壓：${error.message}`) }
+  if (shaFile(oldMarkerPath) !== prior.finalization_sha256
+    || shaFile(oldReceiptPath) !== prior.receipt_sha256
+    || sha256Text(oldFirstPassRaw) !== prior.first_pass_sha256
+    || prior.finalization_sha256 !== old.finalization.sha256
+    || prior.scan_sha256 !== old.scan.sha256
+    || prior.receipt_sha256 !== old.receipt.sha256
+    || prior.first_pass_sha256 !== old.first_pass.sha256
+    || oldMarker.scan_sha256 !== prior.scan_sha256
+    || oldMarker.receipt_sha256 !== prior.receipt_sha256
+    || oldMarker.first_pass_sha256 !== prior.first_pass_sha256
+    || oldMarker.selection_week_end !== marker.selection_week_end) {
+    fail(`${episodeKey} source correction 舊版 SHA/index 錨點漂移`)
+  }
+  const replacement = correction.replacement
+  if (replacement.finalization_sha256 !== shaFile(resolve(episodeDir, 'selection-finalization.json'))
+    || replacement.scan_sha256 !== marker.scan_sha256
+    || replacement.receipt_sha256 !== marker.receipt_sha256
+    || replacement.first_pass_sha256 !== marker.first_pass_sha256) {
+    fail(`${episodeKey} source correction 新版 finalization/SHA 漂移`)
+  }
+  validateSourceCorrectionSemantics({ episodeKey, prior, old, oldReceipt, receipt, cohort })
+  return old
+}
+
+export function discoverCanonicalStrategyCohorts(podcastDir, { sourceCorrectionLedger = null } = {}) {
   const paths = canonicalEvaluationPaths(podcastDir)
   const registryPath = resolve(podcastDir, 'episode-registry.json')
   const registry = readJson(registryPath, 'episode registry')
@@ -839,7 +1051,7 @@ export function discoverCanonicalStrategyCohorts(podcastDir) {
       scan: finalized.scan,
       receipt: finalized.receipt,
     })
-    entries.push({
+    const projected = {
       episode: episodeKey,
       selection_week_end: finalized.marker.selection_week_end,
       selection_week_end_label: weekdayLabel(finalized.marker.selection_week_end),
@@ -859,7 +1071,11 @@ export function discoverCanonicalStrategyCohorts(podcastDir) {
         actual_selected_stock_ids: cohort.rosters[arm].actual_selected_stock_ids,
         roster_sha256: sha256Object(cohort.rosters[arm].actual_selected_stock_ids),
       }])),
-    })
+    }
+    entries.push(resolveVoidSourceCorrection({
+      paths, episodeDir, episodeKey, marker: finalized.marker,
+      receipt: finalized.receipt, cohort, sourceCorrectionLedger,
+    }) ?? projected)
   }
   entries.sort((left, right) => left.selection_week_end.localeCompare(right.selection_week_end))
   if (new Set(entries.map((entry) => entry.selection_week_end)).size !== entries.length) {
@@ -1175,7 +1391,8 @@ function assertRegisteredStrategyCohortsAppendOnly(paths, discovered) {
   return discovered
 }
 
-function writeCombinedDiscoveryBundle(paths, discovered, cohorts, options = {}) {
+function writeCombinedDiscoveryBundle(paths, discovered, cohorts, sourceCorrectionLedger, options = {}) {
+  const effectiveCorrectionLedger = sourceCorrectionLedger ?? loadSourceCorrectionLedger(paths)
   const cacheBefore = existsSync(paths.cache) ? readFileSync(paths.cache, 'utf8') : null
   const indexBefore = existsSync(paths.index) ? readFileSync(paths.index, 'utf8') : null
   const cohortCacheBefore = existsSync(paths.cohortCache)
@@ -1184,9 +1401,12 @@ function writeCombinedDiscoveryBundle(paths, discovered, cohorts, options = {}) 
   const cohortIndexBefore = existsSync(paths.cohortIndex)
     ? readFileSync(paths.cohortIndex, 'utf8')
     : null
+  const sourceCorrectionsBefore = existsSync(paths.sourceCorrections)
+    ? readFileSync(paths.sourceCorrections, 'utf8')
+    : null
   const materialized = assertRegisteredIssuancesAppendOnly(paths, discovered)
   const materializedCohorts = assertRegisteredStrategyCohortsAppendOnly(paths, cohorts)
-  return transactionalCasBundle([
+  const writes = [
     { path: paths.index, value: projectEvaluationIndex(materialized), expectedRaw: indexBefore },
     { path: paths.cache, value: materialized, expectedRaw: cacheBefore },
     {
@@ -1195,13 +1415,22 @@ function writeCombinedDiscoveryBundle(paths, discovered, cohorts, options = {}) 
       expectedRaw: cohortIndexBefore,
     },
     { path: paths.cohortCache, value: materializedCohorts, expectedRaw: cohortCacheBefore },
-  ], options)
+  ]
+  if (effectiveCorrectionLedger.entries.length || sourceCorrectionsBefore !== null) {
+    const previous = loadSourceCorrectionLedger(paths)
+    if (stableJson(previous.entries) !== stableJson(effectiveCorrectionLedger.entries.slice(0, previous.entries.length))) {
+      fail('A3/A2 source correction ledger append-only 漂移')
+    }
+    writes.push({ path: paths.sourceCorrections, value: effectiveCorrectionLedger, expectedRaw: sourceCorrectionsBefore })
+  }
+  return transactionalCasBundle(writes, options)
 }
 
 function writeDiscoveryBundleWithAsOf({
   paths,
   discovered,
   cohorts,
+  sourceCorrectionLedger,
   asOfDate,
   todayDate,
   bundleOptions = {},
@@ -1214,7 +1443,10 @@ function writeDiscoveryBundleWithAsOf({
   const cohortCacheBefore = existsSync(paths.cohortCache)
     ? readFileSync(paths.cohortCache, 'utf8')
     : null
-  writeCombinedDiscoveryBundle(paths, discovered, cohorts, bundleOptions)
+  const sourceCorrectionsBefore = existsSync(paths.sourceCorrections)
+    ? readFileSync(paths.sourceCorrections, 'utf8')
+    : null
+  writeCombinedDiscoveryBundle(paths, discovered, cohorts, sourceCorrectionLedger, bundleOptions)
   try {
     // This second gate intentionally reads the newly registered index/cache.
     // A marker-only crash recovery therefore cannot bypass a newer selection.
@@ -1225,6 +1457,7 @@ function writeDiscoveryBundleWithAsOf({
     for (const [path, raw] of [
       [paths.cohortCache, cohortCacheBefore],
       [paths.cohortIndex, cohortIndexBefore],
+      [paths.sourceCorrections, sourceCorrectionsBefore],
       [paths.cache, cacheBefore],
       [paths.index, indexBefore],
     ]) {
@@ -1245,8 +1478,9 @@ export function registerCanonicalIssuances(podcastDir, options = {}) {
   const paths = canonicalEvaluationPaths(podcastDir)
   return withLoopLock(paths, () => {
     const { asOfDate, todayDate = taipeiToday(), ...bundleOptions } = options
+    const sourceCorrectionLedger = prepareSourceCorrectionLedger(paths, podcastDir)
     const discovered = discoverCanonicalIssuances(podcastDir)
-    const cohorts = discoverCanonicalStrategyCohorts(podcastDir)
+    const cohorts = discoverCanonicalStrategyCohorts(podcastDir, { sourceCorrectionLedger })
     const operationalAsOfDate = asOfDate ?? resolveCanonicalOperationalAsOf(
       paths,
       [...discovered.entries, ...cohorts.entries],
@@ -1255,6 +1489,7 @@ export function registerCanonicalIssuances(podcastDir, options = {}) {
       paths,
       discovered,
       cohorts,
+      sourceCorrectionLedger,
       asOfDate: operationalAsOfDate,
       todayDate,
       bundleOptions,

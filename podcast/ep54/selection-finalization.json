@@ -1,0 +1,13 @@
+{
+  "contract_version": "selected-prefix-finalization-v1",
+  "episode": "ep54",
+  "week_start": "2026-09-07",
+  "selection_week_end": "2026-09-11",
+  "selection_slot_date": "2026-09-11",
+  "market_as_of_date": "2026-09-11",
+  "price_start": "2026-09-04",
+  "scan_sha256": "60c8b68f8794ec7362571fb9d4bd2b077d66235d670baa0dbe5c36adc3e9baa5",
+  "receipt_sha256": "4936de899a6c64b925a779fbb4e204d006ff5aa6567cfdc957652c88c667c48e",
+  "first_pass_sha256": "236789fb700da79e9293c5f0500d11f3bd151a9ea3dc55ea6b6dbfcbf7b8431f",
+  "completed_at": "2026-09-11T12:43:21.093Z"
+}

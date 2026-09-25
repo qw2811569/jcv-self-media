@@ -12,6 +12,7 @@ import {
   formatFailureCause,
   readArtifactState,
   runSlotShell,
+  weeklyScorecardNeedsRender,
   writeBiaotaiFinalizationMarker,
 } from './run-slot.mjs'
 import { nextSteps } from './lib/slot-steps.mjs'
@@ -66,23 +67,27 @@ if (tool === 'collect-market-pack.mjs') {
     '{}\n'
   )
 } else if (tool === 'gen-weekly-scorecard.mjs') {
-  fs.writeFileSync(path.join(episodeArg, 'EP41-每週對帳單-2026-07-29.html'), '<html></html>\n')
-  fs.writeFileSync(path.join(episodeArg, 'EP41-每週對帳單-2026-07-29.jpg'), 'fake\n')
+  const cardDir = path.join(episodeArg, '每週對帳單')
+  fs.mkdirSync(cardDir, { recursive: true })
+  fs.writeFileSync(path.join(cardDir, 'EP41-每週對帳單-2026-07-29.html'), '<html></html>\n')
+  fs.writeFileSync(path.join(cardDir, 'EP41-每週對帳單-2026-07-29.jpg'), 'fake\n')
 } else if (tool === 'verify-weekly-scorecard.mjs') {
-  for (const name of [
-    'weekly-scorecard-2026-07-29-data.json',
-    'EP41-每週對帳單-2026-07-29.html',
-    'EP41-每週對帳單-2026-07-29.jpg',
-  ]) {
-    if (!fs.existsSync(path.join(episodeArg, name))) process.exit(8)
+  if (!fs.existsSync(path.join(episodeArg, 'weekly-scorecard-2026-07-29-data.json'))) process.exit(8)
+  for (const name of ['EP41-每週對帳單-2026-07-29.html', 'EP41-每週對帳單-2026-07-29.jpg']) {
+    if (!fs.existsSync(path.join(episodeArg, '每週對帳單', name))) process.exit(8)
   }
 }
 `
 
 const FAKE_FRIDAY_SCAN_SOURCE = String.raw`#!/usr/bin/env python3
 import json
+import os
 import pathlib
 import sys
+
+node_binary = pathlib.Path(os.environ.get('PODCAST_NODE_BIN', ''))
+if not node_binary.is_absolute() or not node_binary.is_file():
+    raise SystemExit(17)
 
 args = sys.argv[1:]
 def value(flag):
@@ -327,6 +332,40 @@ test('Slice 2：artifact 回讀以 draft 優先；scorecard 驗過前仍是 draf
   )
 })
 
+test('weekly scorecard render 判斷由 manifest descriptor 解 canonical 子目錄，root 舊檔不算', (t) => {
+  const podcastDir = fs.mkdtempSync(path.join(os.tmpdir(), 'weekly-scorecard-render-'))
+  t.after(() => fs.rmSync(podcastDir, { recursive: true, force: true }))
+  const episodeDir = path.join(podcastDir, 'ep41')
+  fs.mkdirSync(episodeDir)
+  fs.writeFileSync(path.join(episodeDir, 'weekly-scorecard-2026-07-29-data.json'), '{}\n')
+  const contract = {
+    type: {
+      manifest_artifacts: {
+        weekly_scorecard: '每週對帳單/EP{episode}-每週對帳單-{window_end}.jpg',
+      },
+    },
+  }
+
+  fs.writeFileSync(path.join(episodeDir, 'EP41-每週對帳單-2026-07-29.html'), '<html></html>\n')
+  fs.writeFileSync(path.join(episodeDir, 'EP41-每週對帳單-2026-07-29.jpg'), 'legacy\n')
+  assert.equal(weeklyScorecardNeedsRender(podcastDir, 'ep41', contract), true)
+
+  const cardDir = path.join(episodeDir, '每週對帳單')
+  fs.mkdirSync(cardDir)
+  fs.writeFileSync(path.join(cardDir, 'EP41-每週對帳單-2026-07-29.html'), '<html></html>\n')
+  fs.writeFileSync(path.join(cardDir, 'EP41-每週對帳單-2026-07-29.jpg'), 'current\n')
+  assert.equal(weeklyScorecardNeedsRender(podcastDir, 'ep41', contract), false)
+
+  fs.rmSync(path.join(cardDir, 'EP41-每週對帳單-2026-07-29.html'))
+  assert.equal(weeklyScorecardNeedsRender(podcastDir, 'ep41', contract), true)
+  assert.throws(
+    () => weeklyScorecardNeedsRender(podcastDir, 'ep41', {
+      type: { manifest_artifacts: { weekly_scorecard: '../escape-{window_end}.jpg' } },
+    }),
+    /不是安全的 JPG 相對路徑/,
+  )
+})
+
 // 期望值逐字來自 EPISODE-PLAYBOOK §5.3 的三條序列：
 // market/sector = collect→check→promote；scorecard = collect→gen→verify。
 // 集號依 2026-07-29 規範一律 ep<N>，不得退回裸數字。
@@ -385,7 +424,7 @@ test('Slice 3：每個 logical step 建出 playbook 指令，集號一律 ep<N>'
       failureGate: 'research-mainline-settlement',
     },
     {
-      ...command('check-research-mainline-strategy.mjs', '--all'),
+      ...command('check-research-mainline-strategy.mjs', '--reveal', 'ep41'),
       failureGate: 'research-mainline-strategy',
     },
     command('compute-verdicts.mjs', 'ep41', '--write'),
@@ -460,6 +499,20 @@ test('scan-biaotai resume 先驗 frozen first-pass receipt，再只跑 final sca
       failureGate: 'scan-biaotai-final',
     },
   ])
+})
+
+test('休市 Friday scanner 只用 research brief 預先鎖定的 intake SHA 回放', () => {
+  const podcastDir = path.resolve(import.meta.dirname, '..')
+  const commands = buildCommands('scan-biaotai', {
+    podcastDir, episodeArg: 'ep58', week: '2026-09-21',
+    baseline: '2026-09-18', end: '2026-09-25',
+  })
+  for (const command of commands.filter(candidate => candidate.file === 'python3')) {
+    const index = command.args.indexOf('--company-profile-replay')
+    assert.notEqual(index, -1)
+    assert.equal(command.args[index + 1], 'ep58/editorial-intake.postclose-delta.json')
+    assert.equal(command.args[index + 3], '5157b19de415aef24fd335297b6723b3b205cc92ab7e9a7a55deb4979acd3b1f')
+  }
 })
 
 test('A2/A3 selection policy 以同一 canonical repo-relative path 傳給 first/final scanner', () => {
@@ -1051,11 +1104,13 @@ test('Slice 7：resume 只補 verify，終態由薄殼翻成 WAITING_FOR_INPUT',
       extensions: {},
     })}\n`],
     ['weekly-scorecard-2026-07-29-data.json', '{}\n'],
-    ['EP41-每週對帳單-2026-07-29.html', '<html></html>\n'],
-    ['EP41-每週對帳單-2026-07-29.jpg', 'fake\n'],
   ]) {
     fs.writeFileSync(path.join(episodeDir, name), body)
   }
+  const scorecardDir = path.join(episodeDir, '每週對帳單')
+  fs.mkdirSync(scorecardDir)
+  fs.writeFileSync(path.join(scorecardDir, 'EP41-每週對帳單-2026-07-29.html'), '<html></html>\n')
+  fs.writeFileSync(path.join(scorecardDir, 'EP41-每週對帳單-2026-07-29.jpg'), 'fake\n')
 
   const result = runSlotShell({
     podcastDir,
@@ -1383,7 +1438,7 @@ test('resume registration throw 只紅 release，絕不再用 ran:[] 餓死 reco
   assert.ok(resumed.ran.includes('collect-recording-market-pack'))
   assert.ok(resumed.ran.includes('check-recording-market-pack'))
   assert.match(
-    resumed.failures.find((failure) => failure.gate === 'scan-biaotai-registration')?.error ?? '',
+    resumed.failures.find((failure) => failure.gate === 'scan-biaotai-finalization')?.error ?? '',
     /fixture registration exploded/,
   )
 })
@@ -1778,7 +1833,7 @@ test('Friday actual runner 以 first→receipt→second 產生 PASS scan，只�
   )
 })
 
-test('Friday resume 有 finalization 但 registration cache 缺失時，先 deterministic re-register 才跑 checker', (t) => {
+test('Friday resume 有 finalization 但 cache 缺失時，先重驗 checker 再 deterministic re-register', (t) => {
   const { podcastDir } = makeFakeFridayPodcast(t)
   const options = {
     podcastDir,
@@ -1802,7 +1857,7 @@ test('Friday resume 有 finalization 但 registration cache 缺失時，先 dete
     path.join(podcastDir, 'tools/check-biaotai-scan-capability.mjs'),
     [
       "import fs from 'node:fs'",
-      "if (!fs.existsSync('data/strategy-evaluation/issuance-cache.json')) process.exit(71)",
+      "if (fs.existsSync('data/strategy-evaluation/issuance-cache.json')) process.exit(71)",
       "fs.appendFileSync('spawn.log', 'check-biaotai-scan-capability.mjs\\n')",
     ].join('\n'),
   )
@@ -1924,6 +1979,65 @@ test('registration 第二寫失敗會恢復 index/cache 並移除本輪新 marke
   assert.equal(fs.existsSync(path.join(podcastDir, 'ep46/selection-finalization.json')), false)
   assert.equal(fs.existsSync(path.join(podcastDir, 'data/strategy-evaluation/issuance-index.json')), false)
   assert.equal(fs.existsSync(path.join(podcastDir, 'data/strategy-evaluation/issuance-cache.json')), false)
+})
+
+test('MA20 檢查失敗時不可先註冊 append-once issuance', (t) => {
+  const { podcastDir } = makeFakeFridayPodcast(t)
+  fs.writeFileSync(
+    path.join(podcastDir, 'tools/check-ma20-coverage.mjs'),
+    "process.stderr.write('fixture MA20 gap\\n'); process.exit(61)\n",
+  )
+  const result = runSlotShell({
+    podcastDir, episodeArg: 'ep46', week: '2026-08-10',
+    baseline: '2026-08-07', end: '2026-08-14',
+    stdout: quietStream, stderr: quietStream,
+  })
+  assert.equal(result.status, 'BLOCKED')
+  assert.equal(result.failures.find(failure => failure.gate === 'check-ma20-coverage')?.exitCode, 61)
+  assert.equal(fs.existsSync(path.join(podcastDir, 'data/strategy-evaluation/issuance-index.json')), false)
+  assert.equal(fs.existsSync(path.join(podcastDir, 'ep46/selection-finalization.json')), false)
+})
+
+test('已登記 A3 cohort 後即使 finalization 損壞，resume 也不得重跑 scanner 覆寫三份原件', (t) => {
+  const { podcastDir } = makeFakeFridayPodcast(t)
+  const episodeDir = path.join(podcastDir, 'ep46')
+  const oldFiles = {
+    'biaotai-scan.json': '{"old_scan":true}\n',
+    'selection-preflight.json': '{"old_receipt":true}\n',
+    'selection-first-pass.json': '{"old_first_pass":true}\n',
+  }
+  for (const [name, value] of Object.entries(oldFiles)) fs.writeFileSync(path.join(episodeDir, name), value)
+  const evaluationRoot = path.join(podcastDir, 'data/strategy-evaluation')
+  fs.mkdirSync(evaluationRoot, { recursive: true })
+  fs.writeFileSync(path.join(evaluationRoot, 'a3-a2-issuance-cache.json'), JSON.stringify({ entries: [{ episode: 'ep46' }] }))
+  const result = runSlotShell({
+    podcastDir, episodeArg: 'ep46', week: '2026-08-10', baseline: '2026-08-07', end: '2026-08-14',
+    stdout: quietStream, stderr: quietStream,
+  })
+  assert.equal(result.status, 'BLOCKED')
+  assert.match(result.failures.find(f => f.command === 'registered-selection-guard')?.error ?? '', /不得重跑 scanner 覆寫原 scan／receipt／first-pass/u)
+  for (const [name, value] of Object.entries(oldFiles)) assert.equal(fs.readFileSync(path.join(episodeDir, name), 'utf8'), value)
+  assert.equal(fs.existsSync(path.join(podcastDir, 'scan-args.jsonl')), false)
+})
+
+test('cache 遺失但 append-once index 已登記同週時，仍不得重跑 scanner', (t) => {
+  const { podcastDir } = makeFakeFridayPodcast(t)
+  const episodeDir = path.join(podcastDir, 'ep46')
+  const oldScan = '{"old_scan":true}\n'
+  fs.writeFileSync(path.join(episodeDir, 'biaotai-scan.json'), oldScan)
+  const evaluationRoot = path.join(podcastDir, 'data/strategy-evaluation')
+  fs.mkdirSync(evaluationRoot, { recursive: true })
+  fs.writeFileSync(path.join(evaluationRoot, 'a3-a2-issuance-index.json'), JSON.stringify({
+    entries: [{ selection_week_end: '2026-08-14' }],
+  }))
+  const result = runSlotShell({
+    podcastDir, episodeArg: 'ep46', week: '2026-08-10', baseline: '2026-08-07', end: '2026-08-14',
+    stdout: quietStream, stderr: quietStream,
+  })
+  assert.equal(result.status, 'BLOCKED')
+  assert.match(result.failures.find(f => f.command === 'registered-selection-guard')?.error ?? '', /a3-a2-issuance-index\.json/u)
+  assert.equal(fs.readFileSync(path.join(episodeDir, 'biaotai-scan.json'), 'utf8'), oldScan)
+  assert.equal(fs.existsSync(path.join(podcastDir, 'scan-args.jsonl')), false)
 })
 
 test('Friday preflight FAIL 不得跑 second/checker 或寫 history/ledger，且失敗不冒充 MA20', (t) => {

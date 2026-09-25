@@ -15,6 +15,7 @@ import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { spawn, spawnSync } from 'node:child_process'
 import test from 'node:test'
+import { gzipSync } from 'node:zlib'
 
 import {
   canonicalEvaluationPaths,
@@ -32,6 +33,7 @@ import {
   strategyCohortRegistrationDisposition,
   strategyCohortRegistrationDispositionFromAuthorities,
   taipeiToday,
+  validateSourceCorrectionSemantics,
 } from './lib/strategy-evaluation-loop.mjs'
 import {
   parseLedger,
@@ -1195,6 +1197,105 @@ test('EP52 A3/A2 cohort 以獨立 append-only index 註冊，不改寫 legacy A2
     'q1-a2-live-vs-a1-shadow',
   )
   assert.deepEqual(JSON.parse(readFileSync(paths.index, 'utf8')).entries, [])
+})
+
+test('已登記且無可計分部位的來源修正保留舊 cohort；archive／時間／新版 SHA 漂移均擋', async (t) => {
+  const fixture = await makeA3CohortFixture(t)
+  const { podcastDir, scanPath, receiptPath, finalizationPath } = fixture
+  const episodeDir = join(podcastDir, 'ep52')
+  const firstPassPath = join(episodeDir, 'selection-first-pass.json')
+  const paths = canonicalEvaluationPaths(podcastDir)
+  registerCanonicalIssuances(podcastDir, { asOfDate: '2026-08-28', todayDate: '2026-08-30' })
+  const before = JSON.parse(readFileSync(paths.cohortCache, 'utf8')).entries[0]
+  const archivedDir = join(episodeDir, 'superseded')
+  mkdirSync(archivedDir)
+  copyFileSync(finalizationPath, join(archivedDir, 'selection-finalization-g1.json'))
+  copyFileSync(receiptPath, join(archivedDir, 'selection-preflight-g1.json'))
+  writeFileSync(join(archivedDir, 'selection-first-pass-g1.json.gz'), gzipSync(readFileSync(firstPassPath)))
+
+  const scan = JSON.parse(readFileSync(scanPath, 'utf8'))
+  scan.source_correction_test = 'same roster, newly verified source'
+  const newScanSha = writeJson(scanPath, scan)
+  assert.throws(() => registerCanonicalIssuances(podcastDir, {
+    asOfDate: '2026-08-28', todayDate: '2026-08-30',
+  }), /finalization\/scan\/receipt 不是 successful exact finalization/u, '未宣告更正不能無痕重簽')
+  const marker = JSON.parse(readFileSync(finalizationPath, 'utf8'))
+  marker.scan_sha256 = newScanSha
+  marker.completed_at = '2026-08-29T00:00:00.000Z'
+  const newMarkerSha = writeJson(finalizationPath, marker)
+  const correctionPath = join(episodeDir, 'selection-source-correction.json')
+  const correction = {
+    contract_version: 'selection-source-correction-v1', episode: 'ep52', status: 'VOID_SOURCE',
+    corrected_at: '2026-08-29T00:00:01.000Z',
+    prior: {
+      finalization_path: 'superseded/selection-finalization-g1.json',
+      finalization_sha256: before.finalization.sha256,
+      scan_sha256: before.scan.sha256, scan_bytes_available: false,
+      receipt_path: 'superseded/selection-preflight-g1.json',
+      receipt_sha256: before.receipt.sha256,
+      first_pass_gzip_path: 'superseded/selection-first-pass-g1.json.gz',
+      first_pass_sha256: before.first_pass.sha256,
+    },
+    replacement: {
+      finalization_sha256: newMarkerSha,
+      scan_sha256: newScanSha,
+      receipt_sha256: before.receipt.sha256,
+      first_pass_sha256: before.first_pass.sha256,
+    },
+  }
+  writeJson(correctionPath, correction)
+  writeJson(paths.sourceCorrections, {
+    contract_version: 'strategy-source-corrections-v1',
+    entries: [{ episode: 'ep52', correction_sha256: H(readFileSync(correctionPath, 'utf8')), registered_at: '2026-08-29T00:00:02.000Z' }],
+  })
+  const after = discoverCanonicalStrategyCohorts(podcastDir).entries[0]
+  assert.deepEqual(after, before, '計分舊 entry 一 byte 意義不變')
+  registerCanonicalIssuances(podcastDir, { asOfDate: '2026-08-28', todayDate: '2026-08-30' })
+
+  correction.replacement.scan_sha256 = H('wrong replacement')
+  writeJson(correctionPath, correction)
+  assert.throws(() => discoverCanonicalStrategyCohorts(podcastDir), /未登記或 bytes 漂移/u)
+  correction.replacement.scan_sha256 = newScanSha
+  correction.corrected_at = '2026-08-31T00:00:01.000Z'
+  writeJson(correctionPath, correction)
+  assert.throws(() => discoverCanonicalStrategyCohorts(podcastDir), /未登記或 bytes 漂移/u)
+  correction.corrected_at = '2026-08-29T00:00:01.000Z'
+  writeJson(correctionPath, correction)
+  writeFileSync(join(archivedDir, 'selection-finalization-g1.json'), '{}\n')
+  assert.throws(() => discoverCanonicalStrategyCohorts(podcastDir), /舊版 SHA\/index 錨點漂移/u)
+})
+
+test('source correction 四個語意閘門逐一拒絕改選、可計分部位、契約漂移與舊 scan 假原件', () => {
+  const window = { start: '2026-09-29', end: '2026-10-02' }
+  const rosters = {
+    a3_live: { actual_selected_stock_ids: [], ranked_stock_ids: [] },
+    a2_shadow: { actual_selected_stock_ids: ['6531', '1513'], ranked_stock_ids: ['6531', '1513'] },
+  }
+  const old = {
+    paired_admissible: false, paired_inadmissible_reason: 'a3_no_position',
+    evaluation_window: window, cohort_snapshot_sha256: H('snapshot'), issuance_contract_sha256: H('contract'),
+    policy_pins: { governance: H('governance') }, rosters,
+  }
+  const oldReceipt = { strategy_cohort: {
+    paired_admissible: false, paired_inadmissible_reason: 'a3_no_position',
+    cohort_snapshot_sha256: old.cohort_snapshot_sha256,
+    issuance_contract_sha256: old.issuance_contract_sha256,
+    issuance_contract: { evaluation_window: window }, rosters,
+  } }
+  const receipt = structuredClone(oldReceipt)
+  const cohort = { paired_admissible: false, issuance_contract: { evaluation_window: window }, policy_pins: old.policy_pins }
+  const args = { episodeKey: 'ep58', prior: { scan_bytes_available: false }, old, oldReceipt, receipt, cohort }
+  assert.doesNotThrow(() => validateSourceCorrectionSemantics(args))
+  assert.throws(() => validateSourceCorrectionSemantics({ ...args, receipt: {
+    strategy_cohort: { ...receipt.strategy_cohort, rosters: {
+      ...rosters, a2_shadow: { ...rosters.a2_shadow, actual_selected_stock_ids: ['6531'] },
+    } },
+  } }), /實際選取改變/u)
+  assert.throws(() => validateSourceCorrectionSemantics({ ...args, cohort: { ...cohort, paired_admissible: true } }), /無可計分部位/u)
+  assert.throws(() => validateSourceCorrectionSemantics({ ...args, receipt: {
+    strategy_cohort: { ...receipt.strategy_cohort, issuance_contract_sha256: H('changed') },
+  } }), /eligibility\/contract 改變/u)
+  assert.throws(() => validateSourceCorrectionSemantics({ ...args, prior: { scan_bytes_available: true } }), /舊 scan bytes/u)
 })
 
 test('兩個 A3/A2 finalization 不得共用 selection_week_end 覆蓋 append-only identity', async (t) => {
