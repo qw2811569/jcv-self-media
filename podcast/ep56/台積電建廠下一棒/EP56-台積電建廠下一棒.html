@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>EP56｜台積電建廠下一棒</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700;900&family=Noto+Sans+TC:wght@500;700;900&display=swap');
+    @font-face{font-family:Gloock;src:url('file:///Users/chenkuichen/.claude/skills/canvas-design/canvas-fonts/Gloock-Regular.ttf')}
+    @font-face{font-family:PlexMono;src:url('file:///Users/chenkuichen/.claude/skills/canvas-design/canvas-fonts/IBMPlexMono-Regular.ttf')}
+    @font-face{font-family:PlexMonoB;src:url('file:///Users/chenkuichen/.claude/skills/canvas-design/canvas-fonts/IBMPlexMono-Bold.ttf')}
+    :root{--cream:#F4EEE1;--ink:#23201B;--orange:#F0501C;--micro:#A99A86;--gloss:#6F665B;--line:#D8CDBA}
+    *{box-sizing:border-box}body{margin:0;padding:32px;background:#ded2bf;color:var(--ink);font-family:'Noto Sans TC',sans-serif}
+    .card{position:relative;width:1080px;height:1080px;padding:64px 76px 58px;overflow:hidden;background:var(--cream);display:flex;flex-direction:column}
+    .card+.card{margin-top:32px}.card.dark{background:var(--ink);color:var(--cream)}
+    .top{display:flex;justify-content:space-between;align-items:center;gap:20px;border-bottom:2px solid var(--line);padding-bottom:18px;font:700 19px PlexMonoB,monospace;color:var(--gloss);letter-spacing:.5px}
+    .dark .top{border-color:var(--gloss);color:var(--micro)}.top strong{font-family:'Noto Sans TC',sans-serif;color:var(--ink);font-weight:900}.dark .top strong{color:var(--cream)}
+    .kicker{margin-top:78px;color:var(--orange);font-size:34px;font-weight:900;letter-spacing:5px}
+    h1,h2,p{margin:0}.cover h1{margin-top:30px;padding-bottom:20px;font-family:'Noto Serif TC','Songti TC',serif;font-size:100px;line-height:1.12;letter-spacing:8px;font-weight:900;max-width:910px}
+    .accent{color:var(--orange)}.cover .sub{margin-top:44px;font-family:'Noto Serif TC','Songti TC',serif;font-size:42px;line-height:1.5;letter-spacing:3px;font-weight:700}
+    .cover .lead{margin-top:auto;border-left:9px solid var(--orange);padding:20px 25px;background:var(--line);font-size:31px;line-height:1.4;font-weight:900}
+    .watermark{position:absolute;right:55px;bottom:98px;z-index:0;font-family:'Noto Serif TC','Songti TC',serif;font-size:155px;font-weight:900;letter-spacing:16px;opacity:.045;pointer-events:none}
+    .page-no{font-family:Gloock,serif;font-size:54px;color:var(--orange);margin-top:24px}.inner h2{margin-top:18px;padding-bottom:12px;font-family:'Noto Serif TC','Songti TC',serif;font-size:68px;line-height:1.2;letter-spacing:8px;font-weight:900}
+    .deck{margin-top:20px;font-family:'Noto Serif TC','Songti TC',serif;font-size:30px;line-height:1.45;font-weight:700;color:var(--gloss)}.dark .deck{color:#c9bba8}
+    .two{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:30px}.panel{border:2px solid var(--line);padding:22px 24px 26px;min-height:238px}.dark .panel{border-color:var(--gloss)}
+    .panel .label{font-family:PlexMonoB,monospace;font-size:22px;color:var(--orange);letter-spacing:1px}.panel .number{font-family:Gloock,'Noto Serif TC',serif;font-size:72px;line-height:1.15;margin-top:11px;white-space:nowrap}.panel .name{font-size:28px;font-weight:900;margin-top:11px;line-height:1.3}.panel .explain{font-size:22px;line-height:1.45;margin-top:12px;color:var(--gloss)}.dark .panel .explain{color:#c9bba8}
+    .band{margin-top:24px;padding:22px 26px;border-left:10px solid var(--orange);background:var(--line)}.dark .band{background:var(--cream);color:var(--ink)}
+    .band .label{font-family:PlexMonoB,monospace;color:var(--orange);font-size:22px;letter-spacing:1px}.band p{margin-top:8px;font-family:'Noto Serif TC','Songti TC',serif;font-size:34px;line-height:1.36;font-weight:900}
+    .triple{margin-top:30px;display:grid;gap:12px}.row{display:grid;grid-template-columns:180px 1fr;gap:22px;padding:17px 19px;border:2px solid var(--line);align-items:center;min-height:110px}.row b{font-family:PlexMonoB,monospace;color:var(--orange);font-size:23px}.row p{font-family:'Noto Serif TC','Songti TC',serif;font-size:29px;line-height:1.35;font-weight:900}
+    .dark .row{border-color:var(--gloss)}.small{font-size:21px!important}.foot{position:relative;z-index:2;margin-top:auto;border-top:1px solid var(--line);padding-top:14px;display:flex;justify-content:space-between;gap:20px;font-family:PlexMono,'Noto Sans TC',sans-serif;font-size:17px;line-height:1.35;color:var(--gloss)}.dark .foot{border-color:var(--gloss);color:var(--micro)}.foot span:last-child{text-align:right}
+  </style>
+</head>
+<body>
+  <section class="card cover" data-role="cover">
+    <div class="top"><span><strong>韭菜之聲 EP.56</strong> · 產業波段深讀</span><span>截至 2026-09-24(Thu) · 1/4</span></div>
+    <div class="kicker">台積電說，未來數年要建十三座廠</div>
+    <h1>漢唐有工程，<br><span class="accent">亞翔也有</span></h1>
+    <p class="sub">廠期列在年報，<br>新訂單卻是另一回事。</p>
+    <div class="lead">兩家公司都有台積電工程。這一輪選亞翔，不選漢唐；差別在新接單與獲利。</div>
+    <div class="watermark" aria-hidden="true">韭菜之聲</div>
+    <div class="foot"><span>漢唐 2404 · 亞翔 6139 · 截至 2026-09-24(Thu)</span><span>觀念分享 · 非投資建議</span></div>
+  </section>
+  <section class="card inner" data-role="evidence">
+    <div class="top"><span><strong>韭菜之聲 EP.56</strong> · 產業波段深讀</span><span>台積電建廠 · 2/4</span></div>
+    <div class="page-no">02</div>
+    <h2>兩家年報，<br><span class="accent">都列台積電工程</span></h2>
+    <p class="deck">台積電說未來數年在台灣建 13 座；漢唐和亞翔早已列出正在做的廠期。</p>
+    <div class="two">
+      <div class="panel"><div class="label">漢唐 2404・2025 年報</div><div class="name">F20P3、F22P3、AP7P2</div><div class="explain">具名台積電現行無塵室與機電合約，尚未揭露各案金額。</div></div>
+      <div class="panel"><div class="label">亞翔 6139・2025 年報</div><div class="name">F20P3、F22P3、AP8</div><div class="explain">具名台積電機電、地下管線與廠房工程，亦未揭露各案金額。</div></div>
+    </div>
+    <div class="band"><div class="label">目前判斷</div><p>13 座廠不是 13 張新合約。兩家年報列的是既有工程；只拿舊名單講下一輪新單，會把成長算太早。</p></div>
+    <div class="foot"><span>來源：台積電 2026 Q2 法說／漢唐、亞翔 2025 年報</span><span>廠期可對；各案金額未拆</span></div>
+  </section>
+  <section class="card inner" data-role="realization">
+    <div class="top"><span><strong>韭菜之聲 EP.56</strong> · 產業波段深讀</span><span>在手與新接單 · 3/4</span></div>
+    <div class="page-no">03</div>
+    <h2>漢唐手上的單多，<br><span class="accent">新接單卻慢了</span></h2>
+    <p class="deck">五月底還沒做完的工程比去年多；今年一到五月新簽的工程，卻比去年少了 19%。</p>
+    <div class="two">
+      <div class="panel"><div class="label">2026 年 5 月底在手</div><div class="number">1,939 億</div><div class="explain">2025 年 5 月底為 1,323 億；全公司口徑，未拆客戶。</div></div>
+      <div class="panel"><div class="label">1–5 月新接單</div><div class="number">674 億</div><div class="explain">去年同期 837 億；少了約 19%，與在手餘額方向不同。</div></div>
+    </div>
+    <div class="band"><div class="label">目前判斷</div><p>在手單夠漢唐做，但新接單沒有跟著加速。台積電喊建廠，不能直接當成漢唐的新成長。</p></div>
+    <div class="foot"><span>來源：漢唐 2025、2026 年 6 月法說；均比 1–5 月</span><span>在手與新接單不是同一指標</span></div>
+  </section>
+  <section class="card inner dark" data-role="next-leg">
+    <div class="top"><span><strong>韭菜之聲 EP.56</strong> · 產業波段深讀</span><span>獲利與估值 · 4/4</span></div>
+    <div class="page-no">04</div>
+    <h2>同樣做建廠工程，<br><span class="accent">這一輪選亞翔</span></h2>
+    <p class="deck">亞翔也做世界先進新加坡廠，獲利不能全算台積電；但整家公司已把工程做出更高利潤。</p>
+    <div class="two">
+      <div class="panel"><div class="label">上半年營業利益率</div><div class="number">18.19%</div><div class="explain">去年同期 8.12%；每百元營收，營業利益從約 8 元變 18 元。</div></div>
+      <div class="panel"><div class="label">9/24 證交所本益比</div><div class="number">15.17 倍</div><div class="explain">漢唐同日 19.38 倍；亞翔低了約 4 倍。</div></div>
+    </div>
+    <div class="band"><div class="label">我的判斷</div><p>下一季我押亞翔比漢唐強。漢唐新單少了 19%；亞翔的營益率已從 8% 升到 18%。建廠股下一段，比的是誰先把工程做成利潤。</p></div>
+    <div class="foot"><span>來源：亞翔 2025 年報／115H1 財報／證交所 9/24 本益比</span><span>客戶別未拆 · 一子公司未經核閱</span></div>
+  </section>
+</body>
+</html>
