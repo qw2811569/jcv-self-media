@@ -76,6 +76,9 @@ const STRATEGY_GOVERNANCE_FREEZE_PATH = 'data/strategy-evaluation/q1-live-strate
 export const STRATEGY_COHORT_CACHE_VERSION = 'strategy-prospective-cohort-cache-v1'
 export const STRATEGY_COHORT_INDEX_VERSION = 'strategy-prospective-cohort-index-v1'
 const SOURCE_CORRECTIONS_VERSION = 'strategy-source-corrections-v1'
+// First externally pushed witness for the already-registered EP52/54/56/58
+// cohorts and EP58 source correction. HEAD alone can be moved by a local commit.
+const SOURCE_BOOTSTRAP_COMMIT = '81bf1b77e072acc6c656f4fb8b505ae015a0b82c'
 const LEGACY_EP46_SELECTION_WEEK_END = '2026-08-14'
 const LEGACY_EP46_RECEIPT_SHA256 = 'b53f05c7bafa736af2cd4d78c35164d80e7b992b4bb729bf93273295ce0611aa'
 const LEGACY_EP46_OWNER_DECISION_SHA256 = '2c876948dc89389f6b639f6358690b367e80da39a99166b30adec2f98fb70c01'
@@ -813,6 +816,18 @@ function loadSourceCorrectionLedger(paths) {
   return ledger
 }
 
+export function validateSourceCorrectionFirstRegistrationClock({ episode, old, marker, correctedAt, now }) {
+  const corrected = Date.parse(correctedAt)
+  const completed = Date.parse(marker?.completed_at)
+  const windowStart = Date.parse(`${old?.evaluation_window?.start}T00:00:00+08:00`)
+  if (!old || old.paired_admissible !== false || old.settlement !== null
+    || !Number.isFinite(corrected) || !Number.isFinite(completed)
+    || !Number.isFinite(windowStart) || !Number.isFinite(now) || now >= windowStart
+    || completed > corrected || corrected > now) {
+    fail(`${episode} source correction 首次登記必須在觀察窗前，且 marker.completed_at ≤ corrected_at ≤ 真實現在`)
+  }
+}
+
 function prepareSourceCorrectionLedger(paths, podcastDir) {
   const existing = loadSourceCorrectionLedger(paths)
   const byEpisode = new Map(existing.entries.map((entry) => [entry.episode, entry]))
@@ -832,15 +847,7 @@ function prepareSourceCorrectionLedger(paths, podcastDir) {
     const old = readJson(paths.cohortCache, 'registered A3/A2 cohort cache').entries
       .find((entry) => entry.episode === episode)
     const marker = readJson(resolve(podcastDir, episode, 'selection-finalization.json'), `${episode} replacement marker`)
-    const correctedAt = Date.parse(correction.corrected_at)
-    const completedAt = Date.parse(marker.completed_at)
-    const windowStart = Date.parse(`${old?.evaluation_window?.start}T00:00:00+08:00`)
-    if (!old || old.paired_admissible !== false || old.settlement !== null
-      || !Number.isFinite(correctedAt) || !Number.isFinite(completedAt)
-      || !Number.isFinite(windowStart) || now >= windowStart
-      || completedAt > correctedAt || correctedAt > now) {
-      fail(`${episode} source correction 首次登記必須在觀察窗前，且 marker.completed_at ≤ corrected_at ≤ 真實現在`)
-    }
+    validateSourceCorrectionFirstRegistrationClock({ episode, old, marker, correctedAt: correction.corrected_at, now })
     entries.push({ episode, correction_sha256: correctionSha, registered_at: new Date(now).toISOString() })
   }
   return { contract_version: SOURCE_CORRECTIONS_VERSION, entries }
@@ -851,11 +858,11 @@ function assertGitAnchoredSourceCorrection({ paths, episodeDir, episodeKey, old,
   // have an external, immutable HEAD witness; a self-consistent worktree is not one.
   const podcastDir = resolve(paths.root, '../..')
   if (podcastDir !== resolve(import.meta.dirname, '../..')) return
-  const show = (relativePath) => {
-    const output = spawnSync('git', ['-C', podcastDir, 'show', `HEAD:podcast/${relativePath}`], {
+  const show = (relativePath, revision = 'HEAD') => {
+    const output = spawnSync('git', ['-C', podcastDir, 'show', `${revision}:podcast/${relativePath}`], {
       maxBuffer: 64 * 1024 * 1024,
     })
-    if (output.status !== 0) fail(`${episodeKey} source correction 缺 git HEAD 錨點：${relativePath}`)
+    if (output.status !== 0) fail(`${episodeKey} source correction 缺 git ${revision} 錨點：${relativePath}`)
     return output.stdout
   }
   const exactPaths = [
@@ -871,6 +878,15 @@ function assertGitAnchoredSourceCorrection({ paths, episodeDir, episodeKey, old,
   for (const rel of exactPaths) {
     const worktree = readFileSync(resolve(podcastDir, rel))
     if (!show(rel).equals(worktree)) fail(`${episodeKey} source correction git HEAD/worktree 漂移：${rel}`)
+    if (episodeKey === 'ep58' && !show(rel, SOURCE_BOOTSTRAP_COMMIT).equals(worktree)) {
+      fail(`${episodeKey} source correction 首次外部錨點之後不得再換代：${rel}`)
+    }
+  }
+  for (const rel of exactPaths.slice(0, 4)) {
+    const history = spawnSync('git', ['-C', podcastDir, 'rev-list', '--count', 'HEAD', '--', `:(top)podcast/${rel}`], { encoding: 'utf8' })
+    if (history.status !== 0 || Number(history.stdout.trim()) !== 1) {
+      fail(`${episodeKey} source correction 不可變原件在 git 歷史被改寫：${rel}`)
+    }
   }
   const fromHead = (rel) => {
     try { return JSON.parse(show(rel).toString('utf8')) }
@@ -884,6 +900,34 @@ function assertGitAnchoredSourceCorrection({ paths, episodeDir, episodeKey, old,
     || stableJson(headLedger.entries?.find((entry) => entry.episode === episodeKey))
       !== stableJson(loadSourceCorrectionLedger(paths).entries.find((entry) => entry.episode === episodeKey))) {
     fail(`${episodeKey} source correction cache/index/ledger 缺相同的 git HEAD 錨點`)
+  }
+}
+
+function assertHistoricalCohortPrefix(paths) {
+  const podcastDir = resolve(paths.root, '../..')
+  if (podcastDir !== resolve(import.meta.dirname, '../..')) return
+  const anchored = [
+    ['cache', 'issuance-cache.json'],
+    ['index', 'issuance-index.json'],
+    ['cohortCache', 'a3-a2-issuance-cache.json'],
+    ['cohortIndex', 'a3-a2-issuance-index.json'],
+    ['sourceCorrections', 'a3-a2-source-corrections.json'],
+  ]
+  for (const [key, basename] of anchored) {
+    const rel = `podcast/data/strategy-evaluation/${basename}`
+    const current = readJson(paths[key], `current ${basename}`)
+    for (const revision of [SOURCE_BOOTSTRAP_COMMIT, 'HEAD']) {
+      const result = spawnSync('git', ['-C', podcastDir, 'show', `${revision}:${rel}`], { maxBuffer: 64 * 1024 * 1024 })
+      if (result.status !== 0) fail(`${basename} 缺 git ${revision} 歷史錨點`)
+      let witness
+      try { witness = JSON.parse(result.stdout.toString('utf8')) }
+      catch { fail(`${basename} git ${revision} 歷史錨點 JSON 損壞`) }
+      if (!Array.isArray(witness.entries) || !Array.isArray(current.entries)
+        || current.entries.length < witness.entries.length
+        || witness.entries.some((entry, index) => stableJson(entry) !== stableJson(current.entries[index]))) {
+        fail(`${basename} 已登記 entries 不再以 git ${revision} 為前綴`)
+      }
+    }
   }
 }
 
@@ -918,7 +962,7 @@ export function validateSourceCorrectionSemantics({ episodeKey, prior, old, oldR
   }
 }
 
-function resolveVoidSourceCorrection({ paths, episodeDir, episodeKey, marker, receipt, cohort, sourceCorrectionLedger }) {
+function resolveVoidSourceCorrection({ paths, episodeDir, episodeKey, marker, receipt, cohort, sourceCorrectionLedger, allowPendingGitAnchor }) {
   const correctionPath = resolve(episodeDir, 'selection-source-correction.json')
   if (!existsSync(correctionPath)) return null
   const registered = (sourceCorrectionLedger ?? loadSourceCorrectionLedger(paths)).entries
@@ -955,7 +999,18 @@ function resolveVoidSourceCorrection({ paths, episodeDir, episodeKey, marker, re
     || !oldIndex || stableJson(oldIndex) !== stableJson(projectedIndex)) {
     fail(`${episodeKey} correction 舊 cohort/index 不一致，不得套用 overlay`)
   }
-  assertGitAnchoredSourceCorrection({ paths, episodeDir, episodeKey, old, oldIndex, correction })
+  const registeredAt = Date.parse(registered.registered_at)
+  const completedAt = Date.parse(marker.completed_at)
+  const windowStart = Date.parse(`${old.evaluation_window.start}T00:00:00+08:00`)
+  if (!Number.isFinite(registeredAt) || !Number.isFinite(completedAt) || !Number.isFinite(windowStart)
+    || completedAt > correctedAt || correctedAt > registeredAt || registeredAt >= windowStart) {
+    fail(`${episodeKey} correction 時序不是 marker.completed_at ≤ corrected_at ≤ registered_at < 觀察窗起點`)
+  }
+  const alreadyRegisteredOnDisk = loadSourceCorrectionLedger(paths).entries
+    .some((entry) => entry.episode === episodeKey)
+  if (alreadyRegisteredOnDisk || !allowPendingGitAnchor) {
+    assertGitAnchoredSourceCorrection({ paths, episodeDir, episodeKey, old, oldIndex, correction })
+  }
   if (correctedAt >= Date.parse(`${old.evaluation_window.start}T00:00:00+08:00`)) {
     fail(`${episodeKey} correction 只能在觀察窗前修無可計分部位；不得改事後成績`)
   }
@@ -1001,7 +1056,7 @@ function resolveVoidSourceCorrection({ paths, episodeDir, episodeKey, marker, re
   return old
 }
 
-export function discoverCanonicalStrategyCohorts(podcastDir, { sourceCorrectionLedger = null } = {}) {
+export function discoverCanonicalStrategyCohorts(podcastDir, { sourceCorrectionLedger = null, allowPendingGitAnchor = false } = {}) {
   const paths = canonicalEvaluationPaths(podcastDir)
   const registryPath = resolve(podcastDir, 'episode-registry.json')
   const registry = readJson(registryPath, 'episode registry')
@@ -1074,7 +1129,7 @@ export function discoverCanonicalStrategyCohorts(podcastDir, { sourceCorrectionL
     }
     entries.push(resolveVoidSourceCorrection({
       paths, episodeDir, episodeKey, marker: finalized.marker,
-      receipt: finalized.receipt, cohort, sourceCorrectionLedger,
+      receipt: finalized.receipt, cohort, sourceCorrectionLedger, allowPendingGitAnchor,
     }) ?? projected)
   }
   entries.sort((left, right) => left.selection_week_end.localeCompare(right.selection_week_end))
@@ -1480,7 +1535,7 @@ export function registerCanonicalIssuances(podcastDir, options = {}) {
     const { asOfDate, todayDate = taipeiToday(), ...bundleOptions } = options
     const sourceCorrectionLedger = prepareSourceCorrectionLedger(paths, podcastDir)
     const discovered = discoverCanonicalIssuances(podcastDir)
-    const cohorts = discoverCanonicalStrategyCohorts(podcastDir, { sourceCorrectionLedger })
+    const cohorts = discoverCanonicalStrategyCohorts(podcastDir, { sourceCorrectionLedger, allowPendingGitAnchor: true })
     const operationalAsOfDate = asOfDate ?? resolveCanonicalOperationalAsOf(
       paths,
       [...discovered.entries, ...cohorts.entries],
@@ -1925,6 +1980,7 @@ function appendMissingRows(paths, asOfDate) {
 
 export function checkCanonicalIssuanceRegistrationState(podcastDir, asOfDate) {
   assertIsoDate(asOfDate, 'canonical issuance check as-of')
+  assertHistoricalCohortPrefix(canonicalEvaluationPaths(podcastDir))
   const { paths, cache, cacheRaw } = assertCacheMatchesDiscovery(podcastDir)
   if (!existsSync(paths.index)) fail('canonical projected issuance index 缺失')
   const expectedIndexRaw = `${stableJson(projectEvaluationIndex(cache))}\n`

@@ -1133,9 +1133,10 @@ test('CLI accepts terminal MISSED_ISSUANCE and VOID rows without issuance while 
 
 test('no-issuance terminal cannot unlock EP58 before deadline or masquerade as VOID_SOURCE', () => {
   const missed = { issuance_ref: null, status: 'MISSED_ISSUANCE', settled_at: '2026-09-25T20:00:00+08:00' }
-  assert.throws(() => assertNoIssuanceTerminalTiming({ episode: 'ep58', airDate: '2999-09-25', settlement: missed }), /截止後真實登記/u)
-  assert.throws(() => assertNoIssuanceTerminalTiming({ episode: 'ep58', airDate: '2026-09-25', settlement: missed }), /截止後真實登記/u)
-  assert.throws(() => assertNoIssuanceTerminalTiming({ episode: 'ep58', airDate: '2026-09-25', settlement: {
+  assert.throws(() => assertNoIssuanceTerminalTiming({ episode: 'ep58', airDate: '2999-09-25', selectionDate: '2026-09-25', settlement: missed }), /air_date 與 index selection_date/u)
+  assert.throws(() => assertNoIssuanceTerminalTiming({ episode: 'ep58', airDate: '2026-09-25', selectionDate: '2026-09-25', settlement: missed }), /截止後真實登記/u)
+  assert.throws(() => assertNoIssuanceTerminalTiming({ episode: 'ep58', airDate: '2026-09-24', selectionDate: '2026-09-25', settlement: missed }), /air_date 與 index selection_date/u)
+  assert.throws(() => assertNoIssuanceTerminalTiming({ episode: 'ep58', airDate: '2026-09-25', selectionDate: '2026-09-25', settlement: {
     ...missed, status: 'VOID_SOURCE',
   } }), /尚無具來源證據的 writer/u)
 })

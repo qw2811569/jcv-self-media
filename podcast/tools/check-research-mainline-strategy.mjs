@@ -132,11 +132,16 @@ function episodeRegistrySlot(podcastDir, episode) {
   return state.slot_type
 }
 
-export function assertNoIssuanceTerminalTiming({ episode, airDate, settlement }) {
+export function assertNoIssuanceTerminalTiming({ episode, airDate, selectionDate, settlement }) {
   if (!settlement || settlement.issuance_ref !== null) return
-  const cutoff = Date.parse(`${airDate}T23:59:59.999+08:00`)
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(airDate ?? '') || !Number.isFinite(cutoff)) {
-    fail(`${episode} 缺合法 air_date，不能驗證研究主線漏發截止`)
+  const sourceDate = Number(episode.slice(2)) >= 58 ? selectionDate : airDate
+  const cutoff = Date.parse(`${sourceDate}T23:59:59.999+08:00`)
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(sourceDate ?? '') || !Number.isFinite(cutoff)) {
+    fail(`${episode} 缺合法 index selection_date，不能驗證研究主線漏發截止`)
+  }
+  if (Number(episode.slice(2)) >= 58
+    && (airDate !== sourceDate || new Date(`${sourceDate}T00:00:00Z`).getUTCDay() !== 5)) {
+    fail(`${episode} registry air_date 與 index selection_date／星期五不一致；不能移動漏發截止`)
   }
   if (settlement.status === 'MISSED_ISSUANCE') {
     const settledAt = Date.parse(settlement.settled_at)
@@ -350,7 +355,8 @@ export function checkResearchMainlineStrategyState(podcastDir, episodeInput) {
     : null
   if (targetEntry?.issuance_ref === null && targetSettlement) {
     const record = loadEpisodeRegistry(podcastDir)?.episodes?.[episode]
-    assertNoIssuanceTerminalTiming({ episode, airDate: record?.air_date, settlement: targetSettlement })
+    assertNoIssuanceTerminalTiming({ episode, airDate: record?.air_date,
+      selectionDate: targetEntry.selection_date, settlement: targetSettlement })
   }
   const terminalWithoutIssuance = targetEntry?.issuance_ref === null
     && targetSettlement !== null

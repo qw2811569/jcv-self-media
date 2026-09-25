@@ -23,6 +23,11 @@ import { evaluateSectorCardDayTitle } from './lib/sector-card-window.mjs'
 import { isCarouselArtifactRel } from './lib/audience-tone-contract.mjs'
 import { extractForecastRoleStockCodes } from './lib/forecast-role-stock-codes.mjs'
 import {
+  loadVerifiedProcessTerminal,
+  requireFridayResearchAuthority,
+  resolveResearchMainlineEntry,
+} from './lib/friday-selection-authority.mjs'
+import {
   installCardFontResourceTracker,
   readCardFontIntegrity,
   validateCardFontIntegrity,
@@ -266,6 +271,9 @@ const fmtSignedLots = (value) => `${Number(value) >= 0 ? '+' : '−'}${Math.roun
 const fmtSignedPct = (value) => `${Number(value) >= 0 ? '+' : '−'}${Math.abs(Number(value)).toFixed(1)}%`
 const fmtReturnPct = (value) => `${Number(value) >= 0 ? '漲' : '跌'} ${Math.abs(Number(value)).toFixed(1)}%`
 const fmtExcess = (value) => `${Number(value) >= 0 ? '領先' : '落後'}大盤 ${Math.abs(Number(value)).toFixed(1)} 個百分點`
+const MONDAY_OPEN_RETURN_BASIS = 'monday_open_to_friday_close_total_return'
+const PREVIOUS_CLOSE_RETURN_BASIS = 'previous_close_to_friday_close_total_return'
+const MONDAY_OPEN_CLOCK_LABEL = '週一開盤至週五收盤'
 const stockCodesFromFrozenCalls = (frozen) => {
   const codes = []
   for (const [index, call] of (frozen?.calls ?? []).entries()) {
@@ -658,21 +666,56 @@ for (const html of htmls) {
         const cardData = fs.existsSync(cardDataPath)
           ? JSON.parse(fs.readFileSync(cardDataPath, 'utf8'))
           : null
+        if (episode >= 58) {
+          const delivery = await page.evaluate(() => ({
+            draft: document.documentElement.dataset.draft,
+            releaseReady: document.documentElement.dataset.releaseReady,
+          }))
+          if (cardData?.draft === true || delivery.draft === 'true' || delivery.releaseReady === 'false') {
+            throw new Error(`${epArg} 圖卡仍是草稿，不能因四張 PNG 已存在就當公開版`)
+          }
+        }
         const researchIndexPath = path.join(podcastDir, 'data', 'strategy-evaluation', 'research-mainline-shadow-index.json')
         const researchIndex = fs.existsSync(researchIndexPath)
           ? JSON.parse(fs.readFileSync(researchIndexPath, 'utf8'))
           : null
-        const activeResearchEntry = (researchIndex?.entries ?? []).find((entry) => (
-          entry?.episode === epArg.toLowerCase() && entry?.issuance_ref !== null
-        )) ?? null
+        const researchEntry = resolveResearchMainlineEntry({ episode: epArg, index: researchIndex })
+        const activeResearchEntry = researchEntry?.issuance_ref ? researchEntry : null
+        // 無 issuance 的 entry：gate 自己從 index 登記的路徑回讀 settlement、驗 bytes／schema／episode／sequence。
+        // card-data 只是聲明，這裡不讀它決定分支。
+        const verifiedProcessSettlement = researchEntry && researchEntry.issuance_ref === null
+          ? loadVerifiedProcessTerminal({ podcastDir, episode: epArg, entry: researchEntry })
+          : null
+        const researchPolicyPath = path.join(podcastDir, 'data', 'strategy-evaluation', 'research-mainline-shadow-policy-v1.json')
+        const researchPolicy = fs.existsSync(researchPolicyPath)
+          ? JSON.parse(fs.readFileSync(researchPolicyPath, 'utf8')) : null
+        const researchAuthority = requireFridayResearchAuthority({
+          episode: epArg,
+          policy: researchPolicy,
+          activeResearchEntry: activeResearchEntry ?? researchEntry,
+          verifiedProcessSettlement,
+        })
         let hybridSelection = null
         let hybridExpectedMatrixRows = []
-        if (activeResearchEntry) {
+        if (researchAuthority.mode === 'issuance' || researchAuthority.mode === 'process_settlement') {
           if (cardData?.hybrid_selection_authority?.contract_version !== HYBRID_QUADRANT_SELECTION_CONTRACT) {
-            throw new Error(`${epArg} 已登記 research-mainline issuance，card-data 卻沒有對應 hybrid authority`)
+            throw new Error(`${epArg} 已登記 research-mainline ${researchAuthority.mode === 'issuance' ? 'issuance' : `process settlement（${researchAuthority.status}）`}，card-data 卻沒有對應 hybrid authority`)
           }
-          if (JSON.stringify(cardData.hybrid_selection_authority.q1?.issuance_ref) !== JSON.stringify(activeResearchEntry.issuance_ref)) {
-            throw new Error('card-data Q1 issuance_ref 不是 research-mainline index 當集 active ref')
+          if (researchAuthority.mode === 'issuance') {
+            if (JSON.stringify(cardData.hybrid_selection_authority.q1?.issuance_ref) !== JSON.stringify(activeResearchEntry.issuance_ref)) {
+              throw new Error('card-data Q1 issuance_ref 不是 research-mainline index 當集 active ref')
+            }
+          } else {
+            const q1 = cardData.hybrid_selection_authority.q1 ?? {}
+            if (q1.issuance_ref !== null) {
+              throw new Error(`${epArg} index 登記 ${researchAuthority.status}，card-data Q1 卻宣告 issuance_ref；漏發週沒有 issuance`)
+            }
+            if (JSON.stringify(q1.process_settlement_ref) !== JSON.stringify(verifiedProcessSettlement.ref)) {
+              throw new Error(`card-data Q1 process_settlement_ref 不是 research-mainline index 當集登記的 exact settlement_ref`)
+            }
+            if (!Array.isArray(q1.stock_ids) || q1.stock_ids.length !== 0) {
+              throw new Error(`${epArg} ${researchAuthority.status} 週 Q1 必須為空，card-data 卻列 ${JSON.stringify(q1.stock_ids)}`)
+            }
           }
           const scan = JSON.parse(fs.readFileSync(path.join(epDir, 'biaotai-scan.json'), 'utf8'))
           const finalization = JSON.parse(fs.readFileSync(path.join(epDir, 'selection-finalization.json'), 'utf8'))
@@ -793,14 +836,42 @@ for (const html of htmls) {
         })
         structure.matrixExpectedRows = hybridExpectedMatrixRows
         const verdictKeyByLabel = { 大中: 'big', 中: 'hit', 失準: 'miss', 平手: 'tbd' }
+        // Q1（旺矽型）用週一開盤→週五收盤絕對報酬，其餘六檔用前週五收盤→本週五收盤超額——
+        // 兩種 clock 不能套同一顯示式。時計判定只信 verdicts.computed.json 的 canonical return_basis，
+        // 不讀 card-data 任何自宣欄位（防繞過）。schema 沒有 return_basis 欄位（EP52 之前的舊集數）
+        // 時維持既有 fmtExcess 行為，不回溯判紅。
+        const verdictsComputedPath = path.join(epDir, 'verdicts.computed.json')
+        const returnBasisByCode = new Map()
+        let verdictsSchemaHasReturnBasis = false
+        if ((cardData?.score?.items ?? []).length && fs.existsSync(verdictsComputedPath)) {
+          const verdictsComputed = JSON.parse(fs.readFileSync(verdictsComputedPath, 'utf8'))
+          for (const row of verdictsComputed.results ?? []) {
+            if (row && Object.prototype.hasOwnProperty.call(row, 'return_basis')) verdictsSchemaHasReturnBasis = true
+            if (row?.code) returnBasisByCode.set(String(row.code), row.return_basis)
+          }
+        }
         structure.openingExpectedRows = (cardData?.score?.items ?? []).map((item) => {
           const stock = String(item.stock ?? '')
           const code = stock.match(/^(\d{4,6}[A-Z]?)\b/u)?.[1] ?? ''
+          let excess
+          if (!verdictsSchemaHasReturnBasis) {
+            excess = fmtExcess(item.excess_pp)
+          } else {
+            const canonicalBasis = returnBasisByCode.get(code)
+            if (canonicalBasis === MONDAY_OPEN_RETURN_BASIS) {
+              excess = MONDAY_OPEN_CLOCK_LABEL
+            } else if (canonicalBasis === PREVIOUS_CLOSE_RETURN_BASIS) {
+              excess = fmtExcess(item.excess_pp)
+            } else {
+              errors.push(`卡②「${code || stock}」canonical return_basis（verdicts.computed.json）缺失或非白名單值：實際=${canonicalBasis ?? '(missing)'}，不得沿用 card-data 自宣顯示時計`)
+              excess = '(unresolved-return-basis)'
+            }
+          }
           return {
             code,
             slot: String(item.slot ?? ''),
             returnPct: fmtReturnPct(item.published_return_pct),
-            excess: fmtExcess(item.excess_pp),
+            excess,
             verdict: String(item.verdict ?? ''),
             verdictKey: verdictKeyByLabel[item.verdict] ?? '',
           }

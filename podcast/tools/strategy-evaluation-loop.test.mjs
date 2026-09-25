@@ -34,6 +34,7 @@ import {
   strategyCohortRegistrationDispositionFromAuthorities,
   taipeiToday,
   validateSourceCorrectionSemantics,
+  validateSourceCorrectionFirstRegistrationClock,
 } from './lib/strategy-evaluation-loop.mjs'
 import {
   parseLedger,
@@ -1244,6 +1245,16 @@ test('已登記且無可計分部位的來源修正保留舊 cohort；archive／
     },
   }
   writeJson(correctionPath, correction)
+  // 首次登記時鐘須由真 registration 路徑呼叫；只單測 helper 會漏掉接線。
+  const realNow = Date.now
+  try {
+    Date.now = () => Date.parse('2026-09-02T00:00:00.000Z')
+    assert.throws(() => registerCanonicalIssuances(podcastDir, {
+      asOfDate: '2026-08-28', todayDate: '2026-08-30',
+    }), /首次登記必須在觀察窗前/u)
+  } finally {
+    Date.now = realNow
+  }
   writeJson(paths.sourceCorrections, {
     contract_version: 'strategy-source-corrections-v1',
     entries: [{ episode: 'ep52', correction_sha256: H(readFileSync(correctionPath, 'utf8')), registered_at: '2026-08-29T00:00:02.000Z' }],
@@ -1251,6 +1262,20 @@ test('已登記且無可計分部位的來源修正保留舊 cohort；archive／
   const after = discoverCanonicalStrategyCohorts(podcastDir).entries[0]
   assert.deepEqual(after, before, '計分舊 entry 一 byte 意義不變')
   registerCanonicalIssuances(podcastDir, { asOfDate: '2026-08-28', todayDate: '2026-08-30' })
+
+  // 負例必經真 consumer：即使攻擊者連 ledger SHA 一起重簽，舊 scan 原件
+  // 不存在時也不能改口稱它仍在。只測 helper 會漏掉 caller 沒接線的回歸。
+  correction.prior.scan_bytes_available = true
+  writeJson(correctionPath, correction)
+  const forgedLedger = JSON.parse(readFileSync(paths.sourceCorrections, 'utf8'))
+  forgedLedger.entries[0].correction_sha256 = H(readFileSync(correctionPath, 'utf8'))
+  writeJson(paths.sourceCorrections, forgedLedger)
+  assert.throws(() => discoverCanonicalStrategyCohorts(podcastDir), /舊 scan bytes/u)
+  correction.prior.scan_bytes_available = false
+  writeJson(correctionPath, correction)
+  forgedLedger.entries[0].correction_sha256 = H(readFileSync(correctionPath, 'utf8'))
+  writeJson(paths.sourceCorrections, forgedLedger)
+  assert.deepEqual(discoverCanonicalStrategyCohorts(podcastDir).entries[0], before)
 
   correction.replacement.scan_sha256 = H('wrong replacement')
   writeJson(correctionPath, correction)
@@ -1296,6 +1321,19 @@ test('source correction 四個語意閘門逐一拒絕改選、可計分部位�
     strategy_cohort: { ...receipt.strategy_cohort, issuance_contract_sha256: H('changed') },
   } }), /eligibility\/contract 改變/u)
   assert.throws(() => validateSourceCorrectionSemantics({ ...args, prior: { scan_bytes_available: true } }), /舊 scan bytes/u)
+})
+
+test('source correction 首次收件用真實時鐘；倒填完成時間與事後換代均擋', () => {
+  const old = { paired_admissible: false, settlement: null, evaluation_window: { start: '2026-09-29' } }
+  const marker = { completed_at: '2026-09-25T14:20:31.000Z' }
+  const correctedAt = '2026-09-25T14:20:51.000Z'
+  const now = Date.parse('2026-09-25T14:21:00.000Z')
+  const args = { episode: 'ep58', old, marker, correctedAt, now }
+  assert.doesNotThrow(() => validateSourceCorrectionFirstRegistrationClock(args))
+  assert.throws(() => validateSourceCorrectionFirstRegistrationClock({ ...args, now: Date.parse('2026-09-25T14:20:50.000Z') }), /首次登記/u)
+  assert.throws(() => validateSourceCorrectionFirstRegistrationClock({ ...args, now: Date.parse('2026-09-28T16:00:00.000Z') }), /觀察窗前/u)
+  assert.throws(() => validateSourceCorrectionFirstRegistrationClock({ ...args, marker: { completed_at: '2026-10-05T01:00:00.000Z' } }), /marker.completed_at/u)
+  assert.throws(() => validateSourceCorrectionFirstRegistrationClock({ ...args, old: { ...old, settlement: { status: 'CLOSED' } } }), /首次登記/u)
 })
 
 test('兩個 A3/A2 finalization 不得共用 selection_week_end 覆蓋 append-only identity', async (t) => {
