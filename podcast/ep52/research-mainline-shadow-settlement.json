@@ -1,0 +1,23 @@
+{
+  "contract_version": "research-mainline-shadow-settlement-v1",
+  "strategy_id": "research-mainline-shadow-v1",
+  "episode": "ep52",
+  "cohort_kind": "WEEKLY",
+  "sequence": 1,
+  "settled_at": "2026-09-11T09:25:08.433Z",
+  "issuance_ref": {
+    "path": "ep52/research-mainline-shadow-issuance.json",
+    "sha256": "d3568fca55a34fa3234a5714bd5908d1d402c3c46f5cb4914d0a5c0bd536f329"
+  },
+  "price_evidence_ref": null,
+  "status": "CLOSED_CASH",
+  "window": {
+    "entry_date": "2026-09-07",
+    "exit_date": "2026-09-11",
+    "entry_price_basis": "OPEN",
+    "exit_price_basis": "CLOSE"
+  },
+  "results": [],
+  "reason": "本週凍結為 CASH，依原 issuance 結算，不灌成失準。",
+  "source_refs": []
+}

@@ -1,0 +1,25 @@
+{
+  "contract_version": "research-mainline-policy-amendment-authority-v1",
+  "strategy_id": "research-mainline-shadow-v1",
+  "policy_version": "research-mainline-shadow-v2",
+  "parent_policy_version": "research-mainline-shadow-v1",
+  "effective_from": {
+    "episode": "ep58",
+    "selection_date": "2026-09-25"
+  },
+  "amended_fields": [
+    "cadence.execution_timing",
+    "calendar_contract",
+    "verdict_contract.metric"
+  ],
+  "ruling": {
+    "date": "2026-09-25",
+    "source_type": "OWNER_OPTION_RULING_RELAYED",
+    "owner_words_verbatim": false,
+    "summary": "本人 2026-09-25(Fri) 就研究主線埋伏股的進場時點做選項裁決：改為選股週後第一個 TWSE 交易日開盤。起因是 2026-09-28(Mon) 教師節休市，v1 固定週一開盤無法執行。只改進場時點；選股規則、檔數、CASH、四週檢討、開獎門檻與同週週五收盤出場不變，已凍結的 v1 cohort 與結果不回寫。",
+    "relay_evidence": "Codex 派工 brief .tmp/podcast-ep58-repair/q1-first-trading-day-claude-brief.md（sha256 6f3e5901ecc81ee1ed2ae5a411e0231e43613c963e739ddde28b426d9af71915）轉述；brief 明載這是選項裁決、不得冒稱本人逐字原話。本檔不是本人原話，正式裁決紀錄以 Codex 依本人對話原件登錄者為準。"
+  },
+  "retroactive": false,
+  "recorded_by": "claude-code",
+  "recorded_at": "2026-09-25T20:14:55+08:00"
+}

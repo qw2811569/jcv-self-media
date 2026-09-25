@@ -1,0 +1,197 @@
+{
+  "contract_version": "research-mainline-candidate-universe-v1",
+  "strategy_id": "research-mainline-shadow-v1",
+  "episode": "ep52",
+  "selection_date": "2026-09-04",
+  "evidence_as_of": "2026-09-04",
+  "discovery_window": {
+    "start_date": "2026-09-07",
+    "end_date": "2026-09-11"
+  },
+  "coverage": {
+    "channels": [
+      "MOPS_WINDOW",
+      "SUPPLY_CHAIN_PEERS",
+      "SECTOR_EVENT",
+      "COMPANY_IR"
+    ],
+    "markets": [
+      "TWSE",
+      "TPEx"
+    ],
+    "full_market_exhaustiveness_claimed": false,
+    "statement": "本檔用 2026-09-04(Fri) 11:49 CST 凍結的 preclose intake，收錄兩份獨立 memo 實際走過的 MOPS 公司窗口與供應鏈同業；不虛稱窮盡全市場。這是兩份 memo 完成後補建的 pre-issuance canonical，不能冒充 memo 前的 discovery-first freeze。2026-09-04(Fri) 收盤、國巨* 15:00 與禾伸堂 15:15 法說增量均為 PENDING；CASH 是全池共同資金替代，不是假造一檔候選，本檔也不先寫正式 issuance 結果。"
+  },
+  "candidates": [
+    {
+      "stock_id": "3026",
+      "name": "禾伸堂",
+      "market": "TWSE",
+      "origins": [
+        "MOPS_WINDOW",
+        "SUPPLY_CHAIN_PEER",
+        "SECTOR_EVENT",
+        "COMPANY_IR"
+      ],
+      "event_dates": [
+        "2026-09-10(Thu)"
+      ],
+      "supply_chain_role": "高階 MLCC 與被動元件，連到 AI 電源系統與 BBU 應用",
+      "disposition": "DEEP_DIVE",
+      "reason": "Codex memo 的實際深挖標的；preclose 價格屬反轉 lane。2026-09-04(Fri) 15:15 法說在 execution window 前，新增訂單、產品組合、交期、毛利率量化與 presentation 是否新增都保持 PENDING；2026-09-10(Thu) 八月營收最晚檢查點才是次週可驗事件。法說 diff 未證明比國巨*、華新科與 CASH 更有預期差前，不得先寫入選。"
+    },
+    {
+      "stock_id": "2327",
+      "name": "國巨*",
+      "market": "TWSE",
+      "origins": [
+        "MOPS_WINDOW",
+        "SUPPLY_CHAIN_PEER",
+        "SECTOR_EVENT",
+        "COMPANY_IR"
+      ],
+      "event_dates": [
+        "2026-09-10(Thu)"
+      ],
+      "supply_chain_role": "全球被動元件龍頭，MLCC、電阻與電容產品組合提供同層規模基準",
+      "disposition": "DEEP_DIVE",
+      "reason": "Codex memo 的直接競爭者與可能替代；preclose 價格同屬反轉 lane。2026-09-04(Fri) 15:00 法說沿用 2026-08-28(Fri) 既有簡報的風險已知，postclose 必須先做 old/new diff，新增訂單、產品組合、交期與毛利率量化保持 PENDING；2026-09-10(Thu) 八月營收是次週檢查點。沒有可比較增量就輸給 CASH。"
+    },
+    {
+      "stock_id": "2492",
+      "name": "華新科",
+      "market": "TWSE",
+      "origins": [
+        "SUPPLY_CHAIN_PEER",
+        "SECTOR_EVENT"
+      ],
+      "event_dates": [
+        "2026-09-10(Thu)"
+      ],
+      "supply_chain_role": "MLCC 與晶片電阻等被動元件，作為台灣同層產品與估值比較",
+      "disposition": "PEER_COMPARISON",
+      "reason": "兩份研究共同需要的同層比較尺；七月營收增速與 preclose 估值均比禾伸堂有利，但本池沒有公司專屬新法說增量。用 2026-09-10(Thu) 八月營收檢查整體需求，不能因相對便宜就取代研究主線或 CASH。"
+    },
+    {
+      "stock_id": "2472",
+      "name": "立隆電",
+      "market": "TWSE",
+      "origins": [
+        "SUPPLY_CHAIN_PEER"
+      ],
+      "event_dates": [],
+      "supply_chain_role": "鋁電解電容，屬 AI 電源相鄰被動元件但不是 MLCC 同層競爭者",
+      "disposition": "PEER_COMPARISON",
+      "reason": "Codex memo 用來檢查估值與產品純度的跨產品替代；只作 CASH opportunity-cost 邊界，不把不同產品的低本益比冒充 MLCC 主線證據。"
+    },
+    {
+      "stock_id": "6223",
+      "name": "旺矽",
+      "market": "TPEx",
+      "origins": [
+        "MOPS_WINDOW",
+        "SUPPLY_CHAIN_PEER",
+        "SECTOR_EVENT",
+        "COMPANY_IR"
+      ],
+      "event_dates": [
+        "2026-09-08(Tue)",
+        "2026-09-10(Thu)"
+      ],
+      "supply_chain_role": "晶圓切割封裝前的探針卡測試介面與測試設備",
+      "disposition": "DEEP_DIVE",
+      "reason": "Claude memo 的實際深挖標的；8/28 基準 preclose 報酬仍在 QUIET lane，但 9/1 衝高後回吐與高估值使 CASH 暫時較強。2026-09-08(Tue) 紐約／倫敦法人活動結束與 2026-09-10(Thu) 八月營收是次週檢查點；9/4 收盤 price lane、簡報增量與同層比較保持 PENDING，不得先判公司層問題或再次入選。"
+    },
+    {
+      "stock_id": "2360",
+      "name": "致茂",
+      "market": "TWSE",
+      "origins": [
+        "MOPS_WINDOW",
+        "SUPPLY_CHAIN_PEER",
+        "COMPANY_IR"
+      ],
+      "event_dates": [
+        "2026-09-08(Tue)"
+      ],
+      "supply_chain_role": "量測與自動化測試設備，屬可延後的資本支出而非探針卡耗材",
+      "disposition": "SCREENED_OUT",
+      "reason": "Claude memo 實際比較過的 QUIET-lane 候選；現有 MOPS 場次重述既有第二季簡報，產品機制也不同於測試介面耗材。2026-09-08(Tue) 法人窗口結束前若無量化新資訊，CASH 優先，不能只因價格安靜提名。"
+    },
+    {
+      "stock_id": "2368",
+      "name": "金像電",
+      "market": "TWSE",
+      "origins": [
+        "MOPS_WINDOW"
+      ],
+      "event_dates": [
+        "2026-09-08(Tue)"
+      ],
+      "supply_chain_role": "高階 PCB，位於板件材料層而非探針卡與測試介面同層",
+      "disposition": "SCREENED_OUT",
+      "reason": "Claude memo 的 MOPS 窗口候選；2026-09-08(Tue) 法人活動雖落在 discovery window，現有研究主張把板件列為承壓層，且 preclose 沒有公司專屬預期差。保留為被淘汰選項，不硬湊成測試介面候選。"
+    },
+    {
+      "stock_id": "6510",
+      "name": "精測",
+      "market": "TPEx",
+      "origins": [
+        "SUPPLY_CHAIN_PEER"
+      ],
+      "event_dates": [
+        "2026-09-10(Thu)"
+      ],
+      "supply_chain_role": "晶圓與成品測試介面、探針卡及測試板",
+      "disposition": "PEER_COMPARISON",
+      "reason": "旺矽的直接同層比較尺；preclose 已屬 MOMENTUM lane，高於 policy 的埋伏上限，只能用 2026-09-10(Thu) 八月營收檢查族群需求，不能改名塞進埋伏股。"
+    },
+    {
+      "stock_id": "6683",
+      "name": "雍智科技",
+      "market": "TPEx",
+      "origins": [
+        "SUPPLY_CHAIN_PEER"
+      ],
+      "event_dates": [
+        "2026-09-10(Thu)"
+      ],
+      "supply_chain_role": "半導體測試載板與測試介面",
+      "disposition": "PEER_COMPARISON",
+      "reason": "旺矽的同層價格與營運比較；preclose 已屬 MOMENTUM lane，只留作 2026-09-10(Thu) 八月營收與相對強弱比較，不具埋伏提名資格。"
+    },
+    {
+      "stock_id": "6515",
+      "name": "穎崴",
+      "market": "TWSE",
+      "origins": [
+        "SUPPLY_CHAIN_PEER"
+      ],
+      "event_dates": [
+        "2026-09-10(Thu)"
+      ],
+      "supply_chain_role": "高階測試座與 MEMS 探針卡測試介面",
+      "disposition": "PEER_COMPARISON",
+      "reason": "旺矽的直接同層比較尺；preclose 已屬 MOMENTUM lane，且同時是 EP50 待正式開獎標的。只用 2026-09-10(Thu) 八月營收檢查需求，不讓舊 call 或漲幅取得新提名權。"
+    },
+    {
+      "stock_id": "6217",
+      "name": "中探針",
+      "market": "TWSE",
+      "origins": [
+        "SUPPLY_CHAIN_PEER"
+      ],
+      "event_dates": [
+        "2026-09-10(Thu)"
+      ],
+      "supply_chain_role": "半導體測試探針與連接介面",
+      "disposition": "PEER_COMPARISON",
+      "reason": "Claude memo 實際使用的同層比較尺；preclose 已屬 MOMENTUM lane，只能與旺矽比較 2026-09-10(Thu) 八月營收與相對強弱，不能進埋伏 issuance。"
+    }
+  ],
+  "deep_dive_stock_ids": [
+    "3026",
+    "2327",
+    "6223"
+  ]
+}

@@ -1,0 +1,157 @@
+{
+  "contract_version": "research-mainline-candidate-universe-v1",
+  "strategy_id": "research-mainline-shadow-v1",
+  "episode": "ep54",
+  "selection_date": "2026-09-11",
+  "evidence_as_of": "2026-09-11",
+  "discovery_window": {
+    "start_date": "2026-09-14",
+    "end_date": "2026-09-18"
+  },
+  "coverage": {
+    "channels": [
+      "MOPS_WINDOW",
+      "SUPPLY_CHAIN_PEERS",
+      "SECTOR_EVENT",
+      "COMPANY_IR"
+    ],
+    "markets": [
+      "TWSE",
+      "TPEx"
+    ],
+    "full_market_exhaustiveness_claimed": false,
+    "statement": "本檔收錄 ep54/research.md 第 4 節實際走過的兩條來源：2026-09-11(Fri) 17:13 CST 封存的 MOPS 上市／上櫃法說窗口（2026-09-14 至 2026-09-20 共 78 場，與價量財務可比池交集 32 檔），以及 editorial-intake-sources/research/market-history.json 的 12 組供應鏈同層名單。只列本輪真的比較過的公司；不虛稱窮盡全市場。2026-09-11(Fri) 收盤與 MOPS 單季損益資料（candidate-financials.json）均已封存，價格 lane 依 2026-09-04(Fri) 收盤到 2026-09-11(Fri) 收盤的還原報酬判定。本檔不先寫正式 issuance 結果。"
+  },
+  "candidates": [
+    {
+      "stock_id": "3017",
+      "name": "奇鋐",
+      "market": "TWSE",
+      "origins": [
+        "MOPS_WINDOW",
+        "SUPPLY_CHAIN_PEER",
+        "SECTOR_EVENT",
+        "COMPANY_IR"
+      ],
+      "event_dates": [
+        "2026-09-16(Wed)"
+      ],
+      "supply_chain_role": "伺服器散熱模組（氣冷 3D VC 與液冷），下游直接是雲端業者與伺服器代工；2026 第二季伺服器產品線占營收 66%（公司簡報）",
+      "disposition": "DEEP_DIVE",
+      "reason": "本輪唯一完整深挖標的。2026-09-04(Fri) 3,570 元到 2026-09-11(Fri) 3,370 元，前週還原報酬 −5.60%，屬反轉 lane。MOPS 單季損益：2026 第二季營收 49,120,964 仟元對 2025 第二季 29,594,509 仟元（+65.98%），毛利率 32.57% 對 24.41%，營益率 27.44% 對 17.21%。2026-09-16(Wed) 15:40 永豐金證券產業投資論壇為窗口內具名事件。是否入選由 issuance 決定。"
+    },
+    {
+      "stock_id": "1590",
+      "name": "亞德客-KY",
+      "market": "TWSE",
+      "origins": [
+        "MOPS_WINDOW",
+        "SUPPLY_CHAIN_PEER",
+        "COMPANY_IR"
+      ],
+      "event_dates": [
+        "2026-09-15(Tue)",
+        "2026-09-16(Wed)"
+      ],
+      "supply_chain_role": "氣動元件與工業自動化，需求由中國自動化資本支出驅動，不在 AI 伺服器散熱鏈",
+      "disposition": "DEEP_DIVE",
+      "reason": "走完深挖流程但未入選：2026 上半年營收年增 24%、毛利率 48.9%、營益率 34.2%，前週 −7.89%、外資賣 60 張投信賣 24 張、本益比 24.69。體質與催化（2026-09-15(Tue) UBS、2026-09-16(Wed) 永豐金）都成立，但本輪研究優先選擇伺服器散熱展望的催化；這是研究排序，沒有比較回測證明亞德客下週成功機率較低，不為湊第二席而收。"
+    },
+    {
+      "stock_id": "2301",
+      "name": "光寶科",
+      "market": "TWSE",
+      "origins": [
+        "MOPS_WINDOW",
+        "SUPPLY_CHAIN_PEER"
+      ],
+      "event_dates": [
+        "2026-09-15(Tue)",
+        "2026-09-16(Wed)"
+      ],
+      "supply_chain_role": "AI 伺服器電源與光電元件，與奇鋐同屬伺服器零組件層，作為同層改善幅度與籌碼承接的比較尺",
+      "disposition": "PEER_COMPARISON",
+      "reason": "2026 第二季營收年增 30.4%、毛利率 27.2%（去年 22.1%）、營益率 15.6%（去年 9.2%），改善幅度小於奇鋐；前週 −10.06%，外資本週賣超 12,414 張，承接明顯轉弱。UBS Taiwan Summit 2026-09-15(Tue) 至 2026-09-16(Wed)。只作比較，不提名。"
+    },
+    {
+      "stock_id": "1560",
+      "name": "中砂",
+      "market": "TWSE",
+      "origins": [
+        "MOPS_WINDOW",
+        "SUPPLY_CHAIN_PEER"
+      ],
+      "event_dates": [
+        "2026-09-15(Tue)",
+        "2026-09-16(Wed)"
+      ],
+      "supply_chain_role": "鑽石碟與再生晶圓，半導體研磨耗材，與奇鋐同在下週法說密集週的 AI 供應鏈",
+      "disposition": "PEER_COMPARISON",
+      "reason": "2026 第二季營收年增 17.9%、毛利率 40.0%（去年 32.1%）、營益率 24.2%（去年 16.7%），基本面同樣改善，但前週 +13.67% 已是動能 lane；依 policy 動能股只能留在研究比較當趨勢觀察，不得進埋伏股 issuance。UBS 2026-09-15(Tue) 至 2026-09-16(Wed)、永豐金 2026-09-16(Wed)。"
+    },
+    {
+      "stock_id": "6805",
+      "name": "富世達",
+      "market": "TWSE",
+      "origins": [
+        "MOPS_WINDOW",
+        "SUPPLY_CHAIN_PEER"
+      ],
+      "event_dates": [
+        "2026-09-16(Wed)"
+      ],
+      "supply_chain_role": "奇鋐子公司（合併認列），鉸鏈與精密機構件，占奇鋐 2026 第二季營收 8%",
+      "disposition": "PEER_COMPARISON",
+      "reason": "與奇鋐同日同場論壇（2026-09-16(Wed) 14:30 永豐金）。前週 −2.27%，屬安靜 lane；本輪只用來確認母公司催化時點與集團訊息一致，未獨立深挖財務，不提名。"
+    },
+    {
+      "stock_id": "6669",
+      "name": "緯穎",
+      "market": "TWSE",
+      "origins": [
+        "MOPS_WINDOW",
+        "SUPPLY_CHAIN_PEER"
+      ],
+      "event_dates": [
+        "2026-09-16(Wed)"
+      ],
+      "supply_chain_role": "AI 伺服器整機組裝，是奇鋐散熱模組的直接下游",
+      "disposition": "SCREENED_OUT",
+      "reason": "前週 −9.94%、外資賣 1,986 張投信賣 3,315 張；本輪缺當期單季受權原件，MOPS 池只有累計數，不以累計代填單季比較，依 policy 證據不足即淘汰。UBS 2026-09-16(Wed)。"
+    },
+    {
+      "stock_id": "3533",
+      "name": "嘉澤",
+      "market": "TWSE",
+      "origins": [
+        "MOPS_WINDOW",
+        "SUPPLY_CHAIN_PEER"
+      ],
+      "event_dates": [
+        "2026-09-14(Mon)"
+      ],
+      "supply_chain_role": "CPU 插槽與伺服器連接器，伺服器零組件同層",
+      "disposition": "SCREENED_OUT",
+      "reason": "2026 第二季營收年增 14.8%，但毛利率 45.5%（去年 51.0%）、營益率 22.0%（去年 31.2%）雙雙年減，方向與「重跌但獲利率改善」主張相反；前週 −6.23%。UBS 2026-09-14(Mon)。淘汰。"
+    },
+    {
+      "stock_id": "3363",
+      "name": "上詮",
+      "market": "TPEx",
+      "origins": [
+        "MOPS_WINDOW",
+        "SUPPLY_CHAIN_PEER"
+      ],
+      "event_dates": [
+        "2026-09-16(Wed)"
+      ],
+      "supply_chain_role": "光通訊與矽光子連接器，AI 資料中心光連結",
+      "disposition": "SCREENED_OUT",
+      "reason": "具名反例：前週 −7.35%、同在 2026-09-16(Wed) UBS 場次，表面與奇鋐同型；但 2026 第二季營收 4.29 億元年減 26.3%，毛利率 0.2%（去年 19.7%），營益率 −21.4%（去年 +5.5%），是市場已看懂的毛利惡化，不是漏估。淘汰並留作公開稿反例。"
+    }
+  ],
+  "deep_dive_stock_ids": [
+    "3017",
+    "1590"
+  ]
+}

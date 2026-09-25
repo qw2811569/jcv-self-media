@@ -1,0 +1,64 @@
+{
+  "contract_version": "research-mainline-shadow-policy-v2",
+  "strategy_id": "research-mainline-shadow-v1",
+  "policy_version": "research-mainline-shadow-v2",
+  "effective_from": {
+    "episode": "ep58",
+    "selection_date": "2026-09-25"
+  },
+  "cadence": {
+    "slot_type": "fri",
+    "max_stock_calls": 2,
+    "cash_allowed": true,
+    "execution_timing": "FIRST_TRADING_DAY_OPEN",
+    "friday_close_entry_allowed": false,
+    "review_every_weekly_sequences": 4
+  },
+  "calendar_contract": {
+    "market": "TWSE",
+    "evidence_role": "CALENDAR",
+    "source": "https://openapi.twse.com.tw/v1/holidaySchedule/holidaySchedule",
+    "entry_rule": "FIRST_TWSE_TRADING_DAY_OF_WEEK_AFTER_SELECTION",
+    "exit_rule": "SAME_WEEK_FRIDAY_CLOSE",
+    "closed_friday": "BLOCK",
+    "no_entry_before_friday": "BLOCK"
+  },
+  "selection_contract": {
+    "lane": "research_first",
+    "nomination_basis": [
+      "supply_chain_role",
+      "expectation_gap",
+      "fundamental_comparison",
+      "next_week_catalyst",
+      "peer_comparison"
+    ],
+    "chips_role": "risk_only",
+    "chips_nomination_authority": false,
+    "legacy_strategy_nomination_authority": false,
+    "ambush_momentum_ceiling_pct": 3,
+    "momentum_may_be_labeled_ambush": false
+  },
+  "verdict_contract": {
+    "metric": "first_trading_day_open_to_friday_close_return_pct",
+    "large_hit_min_inclusive": 20,
+    "hit_min_exclusive": 10,
+    "hit_max_exclusive": 20,
+    "tie_min_inclusive": 5,
+    "tie_max_inclusive": 10,
+    "miss_max_exclusive": 5
+  },
+  "revision": {
+    "kind": "AMENDMENT",
+    "parent_policy_ref": {
+      "path": "data/strategy-evaluation/research-mainline-shadow-policy-v1.json",
+      "version": "research-mainline-shadow-v1",
+      "sha256": "43f188b3947675874fe4c286285675228f42fa2b7d345efe8eebd2e0530b5307"
+    },
+    "reviewed_range": null,
+    "authority_ref": {
+      "path": "data/strategy-evaluation/research-mainline-shadow-v2-amendment-authority-2026-09-25.json",
+      "sha256": "d5e4054f31723d0c8c2f78f03a6535b8f1e2343b3143fed72b4f1605cc95e3d1"
+    },
+    "retroactive": false
+  }
+}

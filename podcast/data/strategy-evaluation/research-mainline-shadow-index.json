@@ -2,9 +2,9 @@
   "contract_version": "research-mainline-shadow-index-v1",
   "strategy_id": "research-mainline-shadow-v1",
   "active_policy_ref": {
-    "path": "data/strategy-evaluation/research-mainline-shadow-policy-v1.json",
-    "version": "research-mainline-shadow-v1",
-    "sha256": "43f188b3947675874fe4c286285675228f42fa2b7d345efe8eebd2e0530b5307"
+    "path": "data/strategy-evaluation/research-mainline-shadow-policy-v2.json",
+    "version": "research-mainline-shadow-v2",
+    "sha256": "d19777d657edf76452ca4d3b86215a7951ad2d5b826743d245b61d6315cfa171"
   },
   "entries": [
     {
@@ -16,7 +16,49 @@
         "path": "ep50/research-mainline-shadow-issuance.json",
         "sha256": "dbc18e87ee8c3f70da9dfa75d04cb349ea81b8658a1f9f53ec3063917fba1db8"
       },
-      "settlement_ref": null
+      "settlement_ref": {
+        "path": "ep50/research-mainline-shadow-settlement.json",
+        "sha256": "22923f47cc1712f2bd63bbac7215a81c7e431daa55560965ce66e2f06c8f16e7"
+      }
+    },
+    {
+      "episode": "ep52",
+      "cohort_kind": "WEEKLY",
+      "sequence": 1,
+      "selection_date": "2026-09-04",
+      "issuance_ref": {
+        "path": "ep52/research-mainline-shadow-issuance.json",
+        "sha256": "d3568fca55a34fa3234a5714bd5908d1d402c3c46f5cb4914d0a5c0bd536f329"
+      },
+      "settlement_ref": {
+        "path": "ep52/research-mainline-shadow-settlement.json",
+        "sha256": "f878c43c89d1677273a2e99cdd5ceca791db56c7bf6b2603d058530506239be0"
+      }
+    },
+    {
+      "episode": "ep54",
+      "cohort_kind": "WEEKLY",
+      "sequence": 2,
+      "selection_date": "2026-09-11",
+      "issuance_ref": {
+        "path": "ep54/research-mainline-shadow-issuance.json",
+        "sha256": "90d324deca0f355cc0394e7c06ca7f4c2efe22dee267b592fcd8c0f1cee26333"
+      },
+      "settlement_ref": {
+        "path": "ep54/research-mainline-shadow-settlement.json",
+        "sha256": "d143c9fdea379c10425bf933b4958e49b5b66cc2531147610b691ddc13e983d6"
+      }
+    },
+    {
+      "episode": "ep56",
+      "cohort_kind": "WEEKLY",
+      "sequence": 3,
+      "selection_date": "2026-09-18",
+      "issuance_ref": null,
+      "settlement_ref": {
+        "path": "ep56/research-mainline-shadow-settlement.json",
+        "sha256": "b1d2b621355eb4939487d0c6d8585b0a0e780d62a18781e8ad8e62e693c2962e"
+      }
     }
   ],
   "reviews": []

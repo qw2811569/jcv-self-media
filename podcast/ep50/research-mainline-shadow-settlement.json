@@ -1,0 +1,53 @@
+{
+  "contract_version": "research-mainline-shadow-settlement-v1",
+  "strategy_id": "research-mainline-shadow-v1",
+  "episode": "ep50",
+  "cohort_kind": "PILOT",
+  "sequence": 0,
+  "settled_at": "2026-09-04T10:48:36.936Z",
+  "issuance_ref": {
+    "path": "ep50/research-mainline-shadow-issuance.json",
+    "sha256": "dbc18e87ee8c3f70da9dfa75d04cb349ea81b8658a1f9f53ec3063917fba1db8"
+  },
+  "price_evidence_ref": {
+    "path": "ep52/reveal-daily.json",
+    "sha256": "e1a1730b0d4534ff7ea601521098e9ab8a9ada9e760a978c395615da40dc5788"
+  },
+  "status": "CLOSED_POSITIONS",
+  "window": {
+    "entry_date": "2026-08-31",
+    "exit_date": "2026-09-04",
+    "entry_price_basis": "OPEN",
+    "exit_price_basis": "CLOSE"
+  },
+  "results": [
+    {
+      "stock_id": "6223",
+      "entry_price": 4930,
+      "entry_price_source": {
+        "date": "2026-08-31",
+        "field": "open"
+      },
+      "exit_price": 5155,
+      "exit_price_source": {
+        "date": "2026-09-04",
+        "field": "close"
+      },
+      "adjustment": {
+        "cash_distribution_per_entry_share": 0,
+        "exit_share_factor": 1,
+        "evidence": "ep52/reveal-scan-contract.json sha256=58be45589b2d815d08267af84f020cd73203c4dda592a0ecf75acbeb5298ac1e 已重播官方公司行動來源；2026-08-31(Mon)→2026-09-04(Fri) 明確無 action，故 cash=0、factor=1"
+      },
+      "return_pct": 4.5638945233,
+      "verdict": "失準"
+    }
+  ],
+  "reason": null,
+  "source_refs": [
+    {
+      "role": "MARKET",
+      "path": "ep52/reveal-daily.json",
+      "sha256": "e1a1730b0d4534ff7ea601521098e9ab8a9ada9e760a978c395615da40dc5788"
+    }
+  ]
+}

@@ -7,6 +7,16 @@
 3. 籌碼只負責否決、揭露風險與排先後；它不能把一檔沒有研究主線的股票硬選進來。
 4. 每週最多兩檔、可以空手；週一用第一筆可成交價進場、週五開獎，每四個已結算正式週先檢討再發第五週。
 
+## v2 進場時點修正（2026-09-25 起，EP58 向後生效）
+
+2026-09-28(Mon) 教師節休市，v1 固定週一開盤無法執行。本人 2026-09-25(Fri) 選項裁決改為「選股週後第一個 TWSE 交易日開盤」（Codex 轉述，非本人逐字原話）。
+
+- 新 policy：`research-mainline-shadow-policy-v2.json`，`revision.kind=AMENDMENT`，parent 釘住本 v1 原 bytes；授權檔 `research-mainline-shadow-v2-amendment-authority-2026-09-25.json`。checker 重算兩份 policy 的實際差異，必須恰好是進場時點、日曆契約與開獎 metric 名稱三項；選股規則、檔數、CASH、四週檢討與開獎門檻不變。
+- 實驗 identity 仍是 `research-mainline-shadow-v1`，sequence 與四週時鐘接續；EP52–EP56 永遠讀 v1，EP58 起只能用 v2。四週 review 可跨這個 AMENDMENT 回到同一 base。
+- v2 issuance（`research-mainline-shadow-issuance-v2`）必須釘住 `ep<N>/research-mainline-trading-calendar-<選股日>.json`＝TWSE OpenAPI holidaySchedule 原始 bytes。進場日、出場日與跳過的休市日都由這份日曆重算，issuance 自填不算；EP58 本期是 2026-09-29(Tue) 開盤進場、2026-10-02(Fri) 收盤出場。
+- 出場仍是同週週五收盤。週五休市（例如 2026-10-09 國慶補假）或週一到週四全休時，v2 沒有規則，一律 BLOCK 交裁決，不自行改成週四。
+- v2 個股的開獎尺、forecast profile 與卡面時鐘仍只認 v1 週一開盤，尚未接線；在接線前 settlement profile 會拒絕 v2 policy_ref，EP58 renderer 也拒絕渲染 v2 個股。
+
 ## 與舊策略的邊界
 
 - experiment identity 固定為 `research-mainline-shadow-v1`。

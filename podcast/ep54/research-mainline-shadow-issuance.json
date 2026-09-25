@@ -1,0 +1,139 @@
+{
+  "contract_version": "research-mainline-shadow-issuance-v1",
+  "strategy_id": "research-mainline-shadow-v1",
+  "episode": "ep54",
+  "cohort_kind": "WEEKLY",
+  "sequence": 2,
+  "status": "FROZEN",
+  "selection_date": "2026-09-11",
+  "issued_at": "2026-09-11T21:00:16+08:00",
+  "evidence_as_of": "2026-09-11",
+  "policy_ref": {
+    "path": "data/strategy-evaluation/research-mainline-shadow-policy-v1.json",
+    "version": "research-mainline-shadow-v1",
+    "sha256": "43f188b3947675874fe4c286285675228f42fa2b7d345efe8eebd2e0530b5307"
+  },
+  "execution": {
+    "entry_date": "2026-09-14",
+    "entry_timing": "MONDAY_OPEN",
+    "friday_close_entry_allowed": false
+  },
+  "calls": [
+    {
+      "kind": "STOCK",
+      "stock_id": "3017",
+      "name": "奇鋐",
+      "market": "TWSE",
+      "editorial_label": "AMBUSH",
+      "prior_week_return_pct": -5.602241,
+      "price_lane": "REVERSAL",
+      "supply_chain_role": "伺服器散熱模組（氣冷 3D VC 與液冷），下游直接是雲端業者與伺服器代工；公司簡報稱 2026 第二季伺服器產品線占營收 66%（去年同期 51%），本項為公司自述。",
+      "expectation_gap": "事實：2026 第二季營收對第一季只多 0.17%，等於持平，但毛利率再升 2.80pp、營益率再升 2.93pp，且對去年同期分別 +8.16pp／+10.22pp（MOPS 單季）。本週股價 −5.60% 與高評價 AI 股同步下跌。推論：市場壓的是評價，不是這個「營收持平、獲利率擴張」的產品組合位移；能否成立由 2026-09-16(Wed) 公司口頭展望驗證，不寫成已證成因果，也不寫任何機率數字。",
+      "nomination_provenance": {
+        "source": "RESEARCH_MAINLINE",
+        "basis": [
+          "supply_chain_role",
+          "expectation_gap",
+          "fundamental_comparison",
+          "next_week_catalyst",
+          "peer_comparison"
+        ],
+        "chips_nomination_authority": false,
+        "legacy_strategy_nomination_authority": false
+      },
+      "fundamental_comparison": {
+        "period": "2026-Q2",
+        "prior_period": "2025-Q2",
+        "revenue_yoy_pct": 65.979993,
+        "gross_margin_change_pp": 8.158583,
+        "operating_income_yoy_pct": 164.550646,
+        "operating_margin_change_pp": 10.222992,
+        "evidence": "MOPS 合併單季損益（TWD 仟元，candidate-financials.json quarterly_income_mops.single_quarter，comparable=true）：2026 第二季營收 49,120,964 對 2025 第二季 29,594,509；毛利 15,998,698 對 7,224,439（毛利率 32.57% 對 24.41%）；營業利益 13,477,619 對 5,094,582（營益率 27.44% 對 17.21%）。不引公司簡報 EPS／存貨／資本支出作必填欄。"
+      },
+      "next_week_catalyst": "2026-09-16(Wed) 15:40 永豐金證券 2026 第三季產業投資論壇（台北君悅），公司說明 115 年第二季營運結果與未來展望；MOPS 法說公告與富聯網行事曆雙證。同日 14:30 子公司富世達同場。這是券商論壇不是法說，第二季數字 2026-08-12 已公開，窗口內可驗的是公司口頭展望是否延續，不預設正面內容。",
+      "peer_comparison": [
+        {
+          "stock_id": "2301",
+          "name": "光寶科",
+          "why_candidate_is_better": "光寶科 2026 第二季營收年增 30.4%、毛利率 27.2%（去年 22.1%）、營益率 15.6%（去年 9.2%），改善幅度小於奇鋐；前週 −10.06% 且外資本週賣超 12,414 張，承接明顯轉弱。"
+        },
+        {
+          "stock_id": "1560",
+          "name": "中砂",
+          "why_candidate_is_better": "中砂基本面同樣改善（毛利率 40.0% 對 32.1%），但前週 +13.67% 已是動能 lane，依 policy 3% 上限不得進埋伏股 issuance，只列趨勢觀察。"
+        },
+        {
+          "stock_id": "1590",
+          "name": "亞德客-KY",
+          "why_candidate_is_better": "亞德客 2026 上半年毛利率 48.9%、營益率 34.2%、本益比 24.69 比奇鋐便宜，但需求由中國自動化資本支出驅動，本輪研究將散熱展望催化列為優先；沒有比較回測證明亞德客下週成功機率較低，不為湊第二席而收。"
+        },
+        {
+          "stock_id": "3533",
+          "name": "嘉澤",
+          "why_candidate_is_better": "嘉澤 2026 第二季毛利率 45.5%（去年 51.0%）、營益率 22.0%（去年 31.2%）雙雙年減，方向與「重跌但獲利率改善」相反。"
+        },
+        {
+          "stock_id": "3363",
+          "name": "上詮",
+          "why_candidate_is_better": "上詮同在 2026-09-16(Wed) UBS 場次、前週 −7.35%，但 2026 第二季營收年減 26.3%、毛利率 0.2%（去年 19.7%）、營益率 −21.4%（去年 +5.5%），獲利率惡化支持謹慎，不能由資料推定賣股者心理，作為具名反例。"
+        }
+      ],
+      "cash_comparison": "本週加權 −0.79%、櫃買 −1.73%，空手沒有損失。但奇鋐同時具備反轉 lane、MOPS 可驗的單季四項獲利指標同向改善、窗口內具名日期的公司事件，籌碼淨賣量對日均量不到兩成；policy 要求證據足夠就交、不足才留現金，本檔判證據足夠交一檔。第二席留現金：亞德客列研究追蹤而未優先採用，其餘比較標的改善幅度較小或方向相反。單腿風險已知：AI 資本支出敘事在窗口內轉向時沒有第二條腿。",
+      "chip_risk": {
+        "role": "risk_only",
+        "nomination_authority": false,
+        "verdict": "PASS",
+        "evidence": "biaotai-scan.json evidence 3017：五日外資 −133.899 張、投信 −311.412 張，日均量 2,740.9 張；末日外資轉買但量小（last_day_fading 標記 true）；無公司行動、無處置。淨賣量對日均量不到兩成，只作風險揭露，不否決。"
+      },
+      "checkpoint": "2026-09-16(Wed) 15:40 永豐金論壇：看公司是否維持伺服器產品組合改善與毛利率展望；2026-09-18(Fri) 收盤結算，EP56 開獎。",
+      "invalidation": "任一成立即失效：(1) 2026-09-16(Wed) 論壇明確提出第三季毛利率指引低於 30%，或明確下修伺服器產品占比（沒有新增展望＝待確認，不算下修）；(2) 收盤跌破 3,100 元（約本週收盤 −8%）；(3) 窗口內外資單日淨賣超過 3,000 張（本週單日最多賣 812 張）。第三季存貨週轉天數屬財報追蹤，不是一週失效條件。"
+    }
+  ],
+  "source_refs": [
+    {
+      "role": "MAINLINE",
+      "path": "ep54/research-mainline-thesis-2026-09-11.md",
+      "sha256": "d1ca90747512a14c4882a38cb94a72f6f4006f5dccb3aa5c47894c0743b804ad"
+    },
+    {
+      "role": "UNIVERSE",
+      "path": "ep54/research-mainline-candidate-universe-2026-09-11.json",
+      "sha256": "f3a0e7342f2f8779becb4d64c55d23894d17cf8183dcf1cb639030938e01592a"
+    },
+    {
+      "role": "CATALYST",
+      "path": "ep54/event-forward-register.json",
+      "sha256": "8ca3adcfdaf342b052b7fd30096595b1d56fbd06870a8d3ad224701c5f544c01"
+    },
+    {
+      "role": "PEER",
+      "path": "ep54/editorial-intake-sources/research/candidate-financials.json",
+      "sha256": "c9a537ee2daacdb4b8e4f11c80574835e0bbfba7aebe07e59dfd03f48e020286"
+    },
+    {
+      "role": "MARKET",
+      "path": "ep54/market-pack.json",
+      "sha256": "2300af58758ccd0cbc6b7ca5462f1cb65147d16c8db376ddd7cd6fd05975b868"
+    },
+    {
+      "role": "CHIP",
+      "path": "ep54/biaotai-scan.json",
+      "sha256": "60c8b68f8794ec7362571fb9d4bd2b077d66235d670baa0dbe5c36adc3e9baa5"
+    },
+    {
+      "role": "CODEX_MEMO",
+      "path": "ep54/research-mainline-codex-2026-09-11.md",
+      "sha256": "6bd00bc68266c9c45ccaaf252a67281c3c32e4d16c0ebadba03a169bee0111ff"
+    },
+    {
+      "role": "CLAUDE_MEMO",
+      "path": "ep54/research-mainline-claude-2026-09-11.md",
+      "sha256": "13a514667e58e8f55f37a369662aab79ede2563789eeed1d747f4e316308e5f1"
+    },
+    {
+      "role": "MUTUAL_REVIEW",
+      "path": "ep54/research-mainline-mutual-review-2026-09-11.md",
+      "sha256": "8c926134c0150996271f68a57d313a922a9b5afa2aa02faab82672760d598ab2"
+    }
+  ]
+}

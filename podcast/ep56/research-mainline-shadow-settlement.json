@@ -1,0 +1,15 @@
+{
+  "contract_version": "research-mainline-shadow-settlement-v1",
+  "strategy_id": "research-mainline-shadow-v1",
+  "episode": "ep56",
+  "cohort_kind": "WEEKLY",
+  "sequence": 3,
+  "settled_at": "2026-09-19T09:17:35.286Z",
+  "issuance_ref": null,
+  "price_evidence_ref": null,
+  "status": "MISSED_ISSUANCE",
+  "window": null,
+  "results": [],
+  "reason": "2026-09-18(Fri) 未交 research-mainline 正式發行檔；2026-09-19(Sat) 核對 canonical 路徑及 index 均無 EP56 issuance，依既有 policy v1 記錄 MISSED_ISSUANCE。不補造 STOCK/CASH、不回填週五時間。",
+  "source_refs": []
+}
