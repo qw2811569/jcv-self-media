@@ -1,0 +1,425 @@
+{
+  "meta": {
+    "candidate_source": "ep52/published-calls.json 凍結 scored calls，由 ep54/definition-lock.json exact lock",
+    "requested_end": "2026-09-11",
+    "resolved_end": "2026-09-11",
+    "as_of_label": "計價窗 2026-09-04(Fri) 收 → 2026-09-11(Fri) 收；觀察窗 2026-09-07(Mon) → 2026-09-11(Fri)",
+    "contract_version": "v3-typed-windows",
+    "row_composition": "5 列＝definition-lock 母體逐檔，無增刪",
+    "price_window": {
+      "start": "2026-09-04",
+      "end": "2026-09-11",
+      "session_dates": [
+        "2026-09-07",
+        "2026-09-08",
+        "2026-09-09",
+        "2026-09-10",
+        "2026-09-11"
+      ]
+    },
+    "observation_window": {
+      "start": "2026-09-07",
+      "end": "2026-09-11",
+      "session_dates": [
+        "2026-09-07",
+        "2026-09-08",
+        "2026-09-09",
+        "2026-09-10",
+        "2026-09-11"
+      ]
+    },
+    "trading_calendar": {
+      "contract_version": "dual-market-session-calendar-v1",
+      "source_policy": "TWSE MI_INDEX + TPEx dailyQuotes exact returned-date/nonempty-table intersection",
+      "fetch_policy": "force_refresh",
+      "observations": [
+        {
+          "date": "2026-09-04",
+          "status": "COMPLETE",
+          "twse_source_sha256": "c5d6cf3d15639eae33e90e79ffa77ed1cd68246b363cc11041d4710a7be4a6ae",
+          "tpex_source_sha256": "f367283aea82e3aed97717332a971a1dfc1495cd9d78d17d172776bd740f2331"
+        },
+        {
+          "date": "2026-09-07",
+          "status": "COMPLETE",
+          "twse_source_sha256": "09c963e63bbcb292e5326245656922234b895ec15efbf022ab61c5ee95b91b5f",
+          "tpex_source_sha256": "fc93d8e71548f179597d51475fa3f12a2cf474637442f7abf52b4a3ebc830298"
+        },
+        {
+          "date": "2026-09-08",
+          "status": "COMPLETE",
+          "twse_source_sha256": "3f96a56e94715e26c10f0f3025f37e12bcd39c42c15b82d395634c6a39602f6f",
+          "tpex_source_sha256": "dd3b24b65ca8359f116fba25c56617ac428df0134b0ee7ca00948c30fb130970"
+        },
+        {
+          "date": "2026-09-09",
+          "status": "COMPLETE",
+          "twse_source_sha256": "2578cc90317b7d386a846d5756b245335bb1c84748e3704979aad4b21262bb4b",
+          "tpex_source_sha256": "b696b4b9d609ed83fd1a4feef5b4c2c6ea6b53628a2a3eda61727bbb13ad873c"
+        },
+        {
+          "date": "2026-09-10",
+          "status": "COMPLETE",
+          "twse_source_sha256": "61a9b84f2ed452dc63f2a53a3df977cb70f67454d672fc920a1b4b5dd5f8833e",
+          "tpex_source_sha256": "42f87ff2e3addae888125a9d256d36a3ffcf7d980ea55a4f294c8712e4f02e65"
+        },
+        {
+          "date": "2026-09-11",
+          "status": "COMPLETE",
+          "twse_source_sha256": "c3b76c2424e6fe0f2b109303e987caca62ceaa7082465cfe486b616bfb16755b",
+          "tpex_source_sha256": "a1f53716a834250e5d1b24d4a816f6b5445df6eb5b4e78a73c607713bf0950a7"
+        }
+      ],
+      "snapshot_sha256": "b9327158ce09125dd3de4be3179cbcc938be1d5cc29b3a3268f513201bfe2868"
+    },
+    "_footer": "計價窗 2026-09-04(Fri)→2026-09-11(Fri) 收盤 · 觀察窗 2026-09-07(Mon)→2026-09-11(Fri) · 公司行動依 TWSE/TPEx 官方表逐事件還原 · 還原總報酬扣加權報酬指數",
+    "_source_policy": "上市收盤走 TWSE MI_INDEX、上櫃走 TPEx dailyQuotes。除權息走 TWSE TWT49U/TWT49UDetail 與 TPEx tpex_exright_prepost；另以 TWSE TWTAUU/TWTB8U、TPEx tpex_spendi_history 的 force-refresh 可綁定回應逐列檢查母體窗內事件，不主張官方發布延遲不存在。全程官方源，沒有把 raw 冒充 total return。",
+    "_benchmark_source": "TWSE MI_INDEX（type=IND）表內「發行量加權股價報酬指數」：2026-09-04(Fri) 107486.11 → 2026-09-11(Fri) 106654.71 ＝ -0.773495%。",
+    "_status": "EP54 開獎價格、雙窗與來源口徑由 producer 產生；verdict 仍由 verdicts.computed.json 機械產出。",
+    "benchmark": {
+      "name": "發行量加權股價報酬指數",
+      "start_date": "2026-09-04",
+      "start_value": 107486.11,
+      "end_date": "2026-09-11",
+      "end_value": 106654.71,
+      "return_pct": -0.773495,
+      "source_urls": [
+        "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?date=20260904&type=IND&response=json",
+        "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?date=20260911&type=IND&response=json"
+      ],
+      "raw_sha256": [
+        "c3c3f499c80eea847442ca6af61582ddbe0dc398c00b5f7fd9c4132cf8ddb590",
+        "aad7b474606a678c4b7e118aed4a47fac3eb3bdc52869675493fc2b3c89bf3be"
+      ]
+    },
+    "corporate_action_exclusion_checks": {
+      "twse_reduction_resume_rows": 0,
+      "twse_par_value_resume_rows": 0,
+      "tpex_target_suspension_rows": 0,
+      "sources": [
+        {
+          "dataset": "TWSE TWTAUU",
+          "url": "https://www.twse.com.tw/exchangeReport/TWTAUU?startDate=20250911&endDate=20260911&response=json",
+          "raw_sha256": "7e31bc7ca68a7d3e125047c43d3a92594df723d50d3adb4929a1aacec8e0395c"
+        },
+        {
+          "dataset": "TWSE TWTB8U",
+          "url": "https://www.twse.com.tw/exchangeReport/TWTB8U?startDate=20250911&endDate=20260911&response=json",
+          "raw_sha256": "2c0f813b4c080b183cb31fef0f5cfecc97358ba8c12b9473ce3bf55f5f6f6749"
+        },
+        {
+          "dataset": "TPEx tpex_spendi_history",
+          "url": "https://www.tpex.org.tw/openapi/v1/tpex_spendi_history",
+          "raw_sha256": "da9f33e8994df5469608e83e96e2854784c285976e030eca1e35289465e95062"
+        }
+      ]
+    }
+  },
+  "rows": [
+    {
+      "id": "2455",
+      "name": "全新",
+      "market": "上市",
+      "close_start": 528,
+      "close_end": 515,
+      "raw_pct": -2.462121,
+      "adj_pct": -2.462121,
+      "published_return_pct": -2.4621,
+      "return_basis": "total_return_adjusted",
+      "return_status": "ok",
+      "corporate_action_flag": false,
+      "corporate_action_types": [],
+      "adjustment_method": "none_required_no_action_in_window",
+      "debug_raw_return_pct": -2.462121,
+      "excess_pp_vs_taiex_total_return": -1.6886,
+      "requested_end": "2026-09-11",
+      "resolved_end": "2026-09-11",
+      "trading_days_used": 5,
+      "price_window": {
+        "start": "2026-09-04",
+        "end": "2026-09-11"
+      },
+      "observation_window": {
+        "start": "2026-09-07",
+        "end": "2026-09-11"
+      },
+      "source_trace": [
+        {
+          "dataset": "TWSE MI_INDEX",
+          "role": "上市收盤價（2026-09-04(Fri)、2026-09-11(Fri)）",
+          "urls": [
+            "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?date=20260904&type=ALLBUT0999&response=json",
+            "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?date=20260911&type=ALLBUT0999&response=json"
+          ],
+          "raw_sha256": [
+            "c5d6cf3d15639eae33e90e79ffa77ed1cd68246b363cc11041d4710a7be4a6ae",
+            "c3b76c2424e6fe0f2b109303e987caca62ceaa7082465cfe486b616bfb16755b"
+          ]
+        },
+        {
+          "source_id": "twse_corporate_actions",
+          "dataset": "TWSE TWT49U/TWT49UDetail",
+          "role": "公司行動查證（2026-09-07(Mon)→2026-09-11(Fri)，目標 0 列）",
+          "url": "https://www.twse.com.tw/rwd/zh/exRight/TWT49U?startDate=20260904&endDate=20260911&response=json",
+          "raw_sha256": "20ffd8e39e7c1ba058ad2d449a79d7844283bcf71dba944f9d21e9cca576c6a7"
+        },
+        {
+          "dataset": "TWSE MI_INDEX",
+          "role": "基準：發行量加權股價報酬指數 2026-09-04(Fri) 107486.11 → 2026-09-11(Fri) 106654.71 ＝ -0.773495%",
+          "urls": [
+            "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?date=20260904&type=IND&response=json",
+            "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?date=20260911&type=IND&response=json"
+          ],
+          "raw_sha256": [
+            "c3c3f499c80eea847442ca6af61582ddbe0dc398c00b5f7fd9c4132cf8ddb590",
+            "aad7b474606a678c4b7e118aed4a47fac3eb3bdc52869675493fc2b3c89bf3be"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "3211",
+      "name": "順達",
+      "market": "上櫃",
+      "close_start": 386,
+      "close_end": 362,
+      "raw_pct": -6.217617,
+      "adj_pct": -6.217617,
+      "published_return_pct": -6.2176,
+      "return_basis": "total_return_adjusted",
+      "return_status": "ok",
+      "corporate_action_flag": false,
+      "corporate_action_types": [],
+      "adjustment_method": "none_required_no_action_in_window",
+      "debug_raw_return_pct": -6.217617,
+      "excess_pp_vs_taiex_total_return": -5.4441,
+      "requested_end": "2026-09-11",
+      "resolved_end": "2026-09-11",
+      "trading_days_used": 5,
+      "price_window": {
+        "start": "2026-09-04",
+        "end": "2026-09-11"
+      },
+      "observation_window": {
+        "start": "2026-09-07",
+        "end": "2026-09-11"
+      },
+      "source_trace": [
+        {
+          "dataset": "TPEx dailyQuotes",
+          "role": "上櫃收盤價（2026-09-04(Fri)、2026-09-11(Fri)）",
+          "urls": [
+            "https://www.tpex.org.tw/www/zh-tw/afterTrading/dailyQuotes?date=2026%2F09%2F04&response=json",
+            "https://www.tpex.org.tw/www/zh-tw/afterTrading/dailyQuotes?date=2026%2F09%2F11&response=json"
+          ],
+          "raw_sha256": [
+            "f367283aea82e3aed97717332a971a1dfc1495cd9d78d17d172776bd740f2331",
+            "a1f53716a834250e5d1b24d4a816f6b5445df6eb5b4e78a73c607713bf0950a7"
+          ]
+        },
+        {
+          "source_id": "tpex_corporate_actions",
+          "dataset": "TPEx tpex_exright_prepost",
+          "role": "公司行動查證（2026-09-07(Mon)→2026-09-11(Fri)，目標 0 列）",
+          "url": "https://www.tpex.org.tw/openapi/v1/tpex_exright_prepost",
+          "raw_sha256": "086567f98dd374e746eeadf42798dea8bdd330c6dd4e53e95770edca52e72297"
+        },
+        {
+          "dataset": "TWSE MI_INDEX",
+          "role": "基準：發行量加權股價報酬指數 2026-09-04(Fri) 107486.11 → 2026-09-11(Fri) 106654.71 ＝ -0.773495%",
+          "urls": [
+            "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?date=20260904&type=IND&response=json",
+            "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?date=20260911&type=IND&response=json"
+          ],
+          "raw_sha256": [
+            "c3c3f499c80eea847442ca6af61582ddbe0dc398c00b5f7fd9c4132cf8ddb590",
+            "aad7b474606a678c4b7e118aed4a47fac3eb3bdc52869675493fc2b3c89bf3be"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1714",
+      "name": "和桐",
+      "market": "上市",
+      "close_start": 16.65,
+      "close_end": 15.35,
+      "raw_pct": -7.807808,
+      "adj_pct": -7.807808,
+      "published_return_pct": -7.8078,
+      "return_basis": "total_return_adjusted",
+      "return_status": "ok",
+      "corporate_action_flag": false,
+      "corporate_action_types": [],
+      "adjustment_method": "none_required_no_action_in_window",
+      "debug_raw_return_pct": -7.807808,
+      "excess_pp_vs_taiex_total_return": -7.0343,
+      "requested_end": "2026-09-11",
+      "resolved_end": "2026-09-11",
+      "trading_days_used": 5,
+      "price_window": {
+        "start": "2026-09-04",
+        "end": "2026-09-11"
+      },
+      "observation_window": {
+        "start": "2026-09-07",
+        "end": "2026-09-11"
+      },
+      "source_trace": [
+        {
+          "dataset": "TWSE MI_INDEX",
+          "role": "上市收盤價（2026-09-04(Fri)、2026-09-11(Fri)）",
+          "urls": [
+            "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?date=20260904&type=ALLBUT0999&response=json",
+            "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?date=20260911&type=ALLBUT0999&response=json"
+          ],
+          "raw_sha256": [
+            "c5d6cf3d15639eae33e90e79ffa77ed1cd68246b363cc11041d4710a7be4a6ae",
+            "c3b76c2424e6fe0f2b109303e987caca62ceaa7082465cfe486b616bfb16755b"
+          ]
+        },
+        {
+          "source_id": "twse_corporate_actions",
+          "dataset": "TWSE TWT49U/TWT49UDetail",
+          "role": "公司行動查證（2026-09-07(Mon)→2026-09-11(Fri)，目標 0 列）",
+          "url": "https://www.twse.com.tw/rwd/zh/exRight/TWT49U?startDate=20260904&endDate=20260911&response=json",
+          "raw_sha256": "20ffd8e39e7c1ba058ad2d449a79d7844283bcf71dba944f9d21e9cca576c6a7"
+        },
+        {
+          "dataset": "TWSE MI_INDEX",
+          "role": "基準：發行量加權股價報酬指數 2026-09-04(Fri) 107486.11 → 2026-09-11(Fri) 106654.71 ＝ -0.773495%",
+          "urls": [
+            "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?date=20260904&type=IND&response=json",
+            "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?date=20260911&type=IND&response=json"
+          ],
+          "raw_sha256": [
+            "c3c3f499c80eea847442ca6af61582ddbe0dc398c00b5f7fd9c4132cf8ddb590",
+            "aad7b474606a678c4b7e118aed4a47fac3eb3bdc52869675493fc2b3c89bf3be"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "3491",
+      "name": "昇達科",
+      "market": "上櫃",
+      "close_start": 1505,
+      "close_end": 1415,
+      "raw_pct": -5.980066,
+      "adj_pct": -5.980066,
+      "published_return_pct": -5.9801,
+      "return_basis": "total_return_adjusted",
+      "return_status": "ok",
+      "corporate_action_flag": false,
+      "corporate_action_types": [],
+      "adjustment_method": "none_required_no_action_in_window",
+      "debug_raw_return_pct": -5.980066,
+      "excess_pp_vs_taiex_total_return": -5.2066,
+      "requested_end": "2026-09-11",
+      "resolved_end": "2026-09-11",
+      "trading_days_used": 5,
+      "price_window": {
+        "start": "2026-09-04",
+        "end": "2026-09-11"
+      },
+      "observation_window": {
+        "start": "2026-09-07",
+        "end": "2026-09-11"
+      },
+      "source_trace": [
+        {
+          "dataset": "TPEx dailyQuotes",
+          "role": "上櫃收盤價（2026-09-04(Fri)、2026-09-11(Fri)）",
+          "urls": [
+            "https://www.tpex.org.tw/www/zh-tw/afterTrading/dailyQuotes?date=2026%2F09%2F04&response=json",
+            "https://www.tpex.org.tw/www/zh-tw/afterTrading/dailyQuotes?date=2026%2F09%2F11&response=json"
+          ],
+          "raw_sha256": [
+            "f367283aea82e3aed97717332a971a1dfc1495cd9d78d17d172776bd740f2331",
+            "a1f53716a834250e5d1b24d4a816f6b5445df6eb5b4e78a73c607713bf0950a7"
+          ]
+        },
+        {
+          "source_id": "tpex_corporate_actions",
+          "dataset": "TPEx tpex_exright_prepost",
+          "role": "公司行動查證（2026-09-07(Mon)→2026-09-11(Fri)，目標 0 列）",
+          "url": "https://www.tpex.org.tw/openapi/v1/tpex_exright_prepost",
+          "raw_sha256": "086567f98dd374e746eeadf42798dea8bdd330c6dd4e53e95770edca52e72297"
+        },
+        {
+          "dataset": "TWSE MI_INDEX",
+          "role": "基準：發行量加權股價報酬指數 2026-09-04(Fri) 107486.11 → 2026-09-11(Fri) 106654.71 ＝ -0.773495%",
+          "urls": [
+            "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?date=20260904&type=IND&response=json",
+            "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?date=20260911&type=IND&response=json"
+          ],
+          "raw_sha256": [
+            "c3c3f499c80eea847442ca6af61582ddbe0dc398c00b5f7fd9c4132cf8ddb590",
+            "aad7b474606a678c4b7e118aed4a47fac3eb3bdc52869675493fc2b3c89bf3be"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "6831",
+      "name": "邁科",
+      "market": "上市",
+      "close_start": 605,
+      "close_end": 567,
+      "raw_pct": -6.280992,
+      "adj_pct": -6.280992,
+      "published_return_pct": -6.281,
+      "return_basis": "total_return_adjusted",
+      "return_status": "ok",
+      "corporate_action_flag": false,
+      "corporate_action_types": [],
+      "adjustment_method": "none_required_no_action_in_window",
+      "debug_raw_return_pct": -6.280992,
+      "excess_pp_vs_taiex_total_return": -5.5075,
+      "requested_end": "2026-09-11",
+      "resolved_end": "2026-09-11",
+      "trading_days_used": 5,
+      "price_window": {
+        "start": "2026-09-04",
+        "end": "2026-09-11"
+      },
+      "observation_window": {
+        "start": "2026-09-07",
+        "end": "2026-09-11"
+      },
+      "source_trace": [
+        {
+          "dataset": "TWSE MI_INDEX",
+          "role": "上市收盤價（2026-09-04(Fri)、2026-09-11(Fri)）",
+          "urls": [
+            "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?date=20260904&type=ALLBUT0999&response=json",
+            "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?date=20260911&type=ALLBUT0999&response=json"
+          ],
+          "raw_sha256": [
+            "c5d6cf3d15639eae33e90e79ffa77ed1cd68246b363cc11041d4710a7be4a6ae",
+            "c3b76c2424e6fe0f2b109303e987caca62ceaa7082465cfe486b616bfb16755b"
+          ]
+        },
+        {
+          "source_id": "twse_corporate_actions",
+          "dataset": "TWSE TWT49U/TWT49UDetail",
+          "role": "公司行動查證（2026-09-07(Mon)→2026-09-11(Fri)，目標 0 列）",
+          "url": "https://www.twse.com.tw/rwd/zh/exRight/TWT49U?startDate=20260904&endDate=20260911&response=json",
+          "raw_sha256": "20ffd8e39e7c1ba058ad2d449a79d7844283bcf71dba944f9d21e9cca576c6a7"
+        },
+        {
+          "dataset": "TWSE MI_INDEX",
+          "role": "基準：發行量加權股價報酬指數 2026-09-04(Fri) 107486.11 → 2026-09-11(Fri) 106654.71 ＝ -0.773495%",
+          "urls": [
+            "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?date=20260904&type=IND&response=json",
+            "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?date=20260911&type=IND&response=json"
+          ],
+          "raw_sha256": [
+            "c3c3f499c80eea847442ca6af61582ddbe0dc398c00b5f7fd9c4132cf8ddb590",
+            "aad7b474606a678c4b7e118aed4a47fac3eb3bdc52869675493fc2b3c89bf3be"
+          ]
+        }
+      ]
+    }
+  ]
+}

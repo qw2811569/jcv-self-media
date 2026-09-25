@@ -1,0 +1,44 @@
+{
+  "_note": "機械建立開獎輸入；建立日是真實作業日，不冒充事前鎖定。source只有本地封存不代表已公開；公開狀態由既有publication gate判斷。本檔不填績效。",
+  "episode": "EP54",
+  "scoring_population": {
+    "source_episode": "EP52",
+    "source_role": "quadrants（卡④四象限）",
+    "codes": [
+      "2455",
+      "3211",
+      "1714",
+      "3491",
+      "6831"
+    ],
+    "source_contract_snapshot": {
+      "path": "ep52/forecast-contracts.json",
+      "sha256": "2cd6b8d43bde636e37f5373a824e2486d8317f19e6afd0cd9922c64169d0d971"
+    },
+    "source_published_snapshot": {
+      "path": "ep52/published-calls.json",
+      "sha256": "c68aae7b3fd24408ff8f6ce9eaa977fb34d17584d2c219c02cabd0d8dd390cfc"
+    },
+    "note": "scored=true母體與source issuance contracts逐筆相等；不從口播或本週選股補入名單。"
+  },
+  "broadcast_addition_policy": "揭露不計分（口播加點放 broadcast_disclosure[]，結果照報）",
+  "card03_is_forecast_role": false,
+  "carryover_policy": "續用案必須同時在當集預測卡④佔一席，否則當集收案（不得只在開獎卡掛續用）",
+  "evaluation_window": {
+    "start": "2026-09-07",
+    "end": "2026-09-11",
+    "source": "EP52 published-calls.json window（卡④觀察週）"
+  },
+  "price_window": {
+    "_why": "觀察窗與計價窗不同；計價基準日由後續collector的雙市場官方交易日曆獨立驗證。",
+    "start_rule": "previous_trading_session(evaluation_window.start)",
+    "start_expected": "2026-09-04",
+    "end": "2026-09-11",
+    "binding": "producer 必須從 pinned 官方交易日曆獨立導出 start，再與 start_expected 比對；不一致即 BLOCK。"
+  },
+  "benchmark": "profile_specific: Q2-Q3 excess return; Q4 absolute total-return band",
+  "locked_by": [
+    "tools/prepare-reveal-inputs.mjs（來源機械核對，不代替人工裁決）"
+  ],
+  "locked_at": "2026-09-11"
+}
