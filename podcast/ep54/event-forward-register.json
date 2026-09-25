@@ -1,0 +1,30 @@
+{
+  "schema_version": "friday-event-forward/v1",
+  "episode": "ep54",
+  "air_date": "2026-09-11",
+  "status": "recording_ready",
+  "events": [
+    {
+      "broadcast": true,
+      "checkpoint": "2026-09-18",
+      "date": "2026-09-16",
+      "event_id": "avc-q3-guidance-20260916",
+      "linked_call_id": null,
+      "source": [
+        {
+          "kind": "official",
+          "title": "MOPS 法說會公告：奇鋐9/16(Wed)15:40永豐金Q3論壇；本集17:13封存原件",
+          "url": "https://mopsov.twse.com.tw/mops/web/ajax_t100sb02_1",
+          "as_of": "2026-09-11"
+        },
+        {
+          "kind": "secondary",
+          "title": "富聯網法說時間表：奇鋐9/16(Wed)15:40台北君悅酒店；9/11讀取",
+          "url": "https://money-link.com.tw/TWStock/TWStockMarket.aspx?mainOptionType=2&optionType=6",
+          "as_of": "2026-09-11"
+        }
+      ],
+      "stance": "下禮拜我優先觀察奇鋐九月十六日下午三點四十分的論壇。若公司確認伺服器產品組合改善延續，獲利成長的理由就多一份支持；若第三季毛利率展望低於百分之三十，或明確下修伺服器產品佔比，我就撤回這個判斷。公司沒有新增展望時，維持待確認，不把沉默當成變差。"
+    }
+  ]
+}
