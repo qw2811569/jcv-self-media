@@ -81,10 +81,6 @@ function readJson(file, label, issues) {
   }
 }
 
-function sha256File(file) {
-  return crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex')
-}
-
 function safeSourcePath(podcastDir, relative, issues) {
   if (typeof relative !== 'string' || !relative || path.isAbsolute(relative)) {
     issues.push('source_register.path 必須是 podcast repo 內的相對路徑')
@@ -378,21 +374,42 @@ function inspectMarker(draft, contract, kind, eventId, issues, requiredCopy = {}
     if (orderedIndex >= 0) {
       orderedCursor = orderedIndex + expected.length
     } else if (spoken.includes(expected)) {
-      issues.push(`${marker} 的 ${field} 口播順序錯誤；必須依 prior_view → observed_result → taiwan_market_implication → updated_view`)
+      issues.push(`${marker} 的 ${field} 口播順序錯誤；必須先講實際結果再講現在判斷`)
     } else {
       issues.push(`${marker} 口播缺 ${field} 的 exact 內容，不接受只填 JSON／別件事件／code fence／HTML comment`)
     }
   }
 }
 
-function previousFridaySource(contract, podcastDir, issues) {
-  let registry
-  try {
-    registry = JSON.parse(fs.readFileSync(contract.sources.episodeRegistry.path, 'utf8'))
-  } catch (error) {
-    issues.push(`無法讀 episode registry 以解析上一個 Friday：${error.message}`)
+// previous_published_episode 是建立當下的快照；前集晚一點才上架時，沿這條鏈會跳過它的公開主張
+// （2026-09-24 實查：EP54／EP56 已在 Firstory 上架但 registry 仍 in_production，EP56 因此開獎 EP52）。
+// EP58 起改認「registry 中 air_date 早於本集、最近且非 cancelled 的 Friday」；它若還不是 published
+// 就 BLOCK 並點名，不退回更早的 Friday。EP57 以前維持製作當時的鏈，已錄集不追溯改判。
+const NEAREST_FRIDAY_FROM_EPISODE = 58
+
+function nearestPriorFriday(contract, registry, issues) {
+  const nearest = Object.entries(registry?.episodes ?? {})
+    .filter(([, entry]) => entry?.slot_type === 'fri'
+      && entry.status !== 'cancelled'
+      && Number.isInteger(entry.episode)
+      && entry.episode < Number(contract.episode)
+      && isIsoDate(entry.air_date)
+      && entry.air_date < contract.registry.air_date)
+    .sort((a, b) => b[1].air_date.localeCompare(a[1].air_date) || b[1].episode - a[1].episode)[0]
+  if (!nearest) {
+    issues.push('找不到本集之前的 Friday')
     return null
   }
+  const [episodeArg, entry] = nearest
+  if (entry.status !== 'published') {
+    issues.push(`上一個 Friday ${episodeArg}（${entry.air_date}）status=${entry.status}，尚未證明已上架；`
+      + '先跑 python3 tools/sync-published-registry.py --write 以 Firstory RSS 對帳，不得退回更早的 Friday')
+    return null
+  }
+  return nearest
+}
+
+function creationChainFriday(contract, registry, issues) {
   const seen = new Set([contract.episodeArg])
   let cursor = contract.registry.previous_published_episode
   while (cursor) {
@@ -414,19 +431,77 @@ function previousFridaySource(contract, podcastDir, issues) {
       issues.push(`previous_published_episode ${cursor} 尚非 published`)
       return null
     }
-    if (entry.slot_type === 'fri') {
-      const legacy = cursor === 'ep48'
-      return {
-        episodeArg: cursor,
-        airDate: entry.air_date,
-        relativePath: legacy ? LEGACY_EP48_PATH : `${cursor}/event-forward-register.json`,
-        legacy,
-      }
-    }
+    if (entry.slot_type === 'fri') return [cursor, entry]
     cursor = entry.previous_published_episode
   }
   issues.push('找不到上一個 published Friday')
   return null
+}
+
+// run-podcast-author-job 研究 prompt 用：同一條規則解出上一個 Friday register，主筆不必自己回溯。
+// 叫模型前就走 inspectReview 同一段讀檔／SHA／身份／roster；缺檔或損壞回 source=null，
+// 不然研究模型照付費、事後才在升格被擋。prompt 裡的 SHA 與升格比對的是同一個函式算的。
+export function resolvePreviousFridaySource({ contract, podcastDir = DEFAULT_PODCAST_DIR }) {
+  const issues = []
+  const source = previousFridaySource(contract, podcastDir, issues)
+  const loaded = source ? loadSourceRegister(podcastDir, source, issues) : null
+  if (loaded?.register) inspectSourceRegister(loaded.register, source, issues)
+  if (!loaded?.register || issues.length) return { source: null, issues }
+  return { source: { ...source, sha256: loaded.sha256 }, issues }
+}
+
+// 同一份 bytes 算 SHA 與解析；register=null 代表檔案在但不可用（issue 已記）。
+function loadSourceRegister(podcastDir, expectedSource, issues) {
+  const sourceFile = safeSourcePath(podcastDir, expectedSource.relativePath, issues)
+  if (!sourceFile) return null
+  const bytes = fs.readFileSync(sourceFile)
+  const sha256 = crypto.createHash('sha256').update(bytes).digest('hex')
+  let register = null
+  try {
+    register = JSON.parse(bytes.toString('utf8'))
+  } catch (error) {
+    issues.push(`source register JSON 解析失敗：${error.message}`)
+    return { sha256, register: null }
+  }
+  if (register === null || typeof register !== 'object' || Array.isArray(register)) {
+    issues.push('source register 根節點必須是 object')
+    return { sha256, register: null }
+  }
+  return { sha256, register }
+}
+
+function inspectSourceRegister(sourceRegister, expectedSource, issues) {
+  inspectSourceRegisterIdentity(sourceRegister, expectedSource, issues)
+  const sourceEvents = Array.isArray(sourceRegister.events) ? sourceRegister.events : []
+  const sourceIds = sourceEvents.map((event) => event?.event_id).filter((id) => typeof id === 'string')
+  if (sourceIds.length !== sourceEvents.length
+    || sourceIds.some((id) => !/^[a-z0-9][a-z0-9-]*$/u.test(id))) {
+    issues.push('source register 每筆 event_id 都必須是非空 kebab-case')
+  }
+  if (new Set(sourceIds).size !== sourceIds.length) issues.push('source register event_id 不唯一')
+  return { sourceEvents, sourceIds }
+}
+
+function previousFridaySource(contract, podcastDir, issues) {
+  let registry
+  try {
+    registry = JSON.parse(fs.readFileSync(contract.sources.episodeRegistry.path, 'utf8'))
+  } catch (error) {
+    issues.push(`無法讀 episode registry 以解析上一個 Friday：${error.message}`)
+    return null
+  }
+  const previous = Number(contract.episode) >= NEAREST_FRIDAY_FROM_EPISODE
+    ? nearestPriorFriday(contract, registry, issues)
+    : creationChainFriday(contract, registry, issues)
+  if (!previous) return null
+  const [episodeArg, entry] = previous
+  const legacy = episodeArg === 'ep48'
+  return {
+    episodeArg,
+    airDate: entry.air_date,
+    relativePath: legacy ? LEGACY_EP48_PATH : `${episodeArg}/event-forward-register.json`,
+    legacy,
+  }
 }
 
 function inspectSourceRegisterIdentity(sourceRegister, expected, issues) {
@@ -524,25 +599,12 @@ function inspectReview({ review, contract, podcastDir, draft, issues }) {
   if (review.source_register.path !== expectedSource.relativePath) {
     issues.push(`source_register.path 必須綁定上一個 Friday canonical register：${expectedSource.relativePath}`)
   }
-  const sourceFile = safeSourcePath(podcastDir, expectedSource.relativePath, issues)
-  if (!sourceFile) return
-  const actualSha = sha256File(sourceFile)
-  if (review.source_register.sha256 !== actualSha) issues.push(`source_register.sha256 drift：actual=${actualSha}`)
-  let sourceRegister
-  try {
-    sourceRegister = JSON.parse(fs.readFileSync(sourceFile, 'utf8'))
-  } catch (error) {
-    issues.push(`source register JSON 解析失敗：${error.message}`)
-    return
-  }
-  inspectSourceRegisterIdentity(sourceRegister, expectedSource, issues)
-  const sourceEvents = Array.isArray(sourceRegister.events) ? sourceRegister.events : []
-  const sourceIds = sourceEvents.map((event) => event?.event_id).filter((id) => typeof id === 'string')
-  if (sourceIds.length !== sourceEvents.length
-    || sourceIds.some((id) => !/^[a-z0-9][a-z0-9-]*$/u.test(id))) {
-    issues.push('source register 每筆 event_id 都必須是非空 kebab-case')
-  }
-  if (new Set(sourceIds).size !== sourceIds.length) issues.push('source register event_id 不唯一')
+  const loaded = loadSourceRegister(podcastDir, expectedSource, issues)
+  if (!loaded) return
+  if (review.source_register.sha256 !== loaded.sha256) issues.push(`source_register.sha256 drift：actual=${loaded.sha256}`)
+  const sourceRegister = loaded.register
+  if (!sourceRegister) return
+  const { sourceEvents, sourceIds } = inspectSourceRegister(sourceRegister, expectedSource, issues)
   const sourceEventsById = new Map(
     sourceEvents
       .filter((event) => typeof event?.event_id === 'string')
@@ -625,19 +687,26 @@ function inspectReview({ review, contract, podcastDir, draft, issues }) {
     if (sourceIdentity && sourceIdentity.priorView !== null && event.prior_view !== sourceIdentity.priorView) {
       issues.push(`${label}.prior_view 必須 exact carry source event.stance`)
     }
-    if (event.broadcast !== true) issues.push(`${label}.broadcast 必須是 true`)
+    if (typeof event.broadcast !== 'boolean') issues.push(`${label}.broadcast 必須是 boolean`)
     inspectSources(event.source, label, contract.registry.air_date, issues, {
       minAsOf: sourceIdentity?.evidenceFloor ?? null,
     })
-    if (typeof event.event_id === 'string') {
+    // 每件先在 JSON 完整對帳；只把主筆選中的事件送入口播。沒有新結果的事件
+    // 可以留在研究帳，不因此逼主持人逐件唸四欄資料。
+    if (draft !== null && event.broadcast === true && typeof event.event_id === 'string') {
       inspectMarker(
         draft,
         contract,
         'review',
         event.event_id,
         issues,
-        Object.fromEntries(validViewpoints.map(([field, value]) => [field, value])),
+        Object.fromEntries(validViewpoints
+          .filter(([field]) => field === 'observed_result' || field === 'updated_view')
+          .map(([field, value]) => [field, value])),
       )
+    } else if (draft !== null && event.broadcast === false && typeof event.event_id === 'string'
+      && draft.includes(`<!-- event-review:${event.event_id} -->`)) {
+      issues.push(`${label}.broadcast=false 卻有口播 marker，請先核對是否真的要播`)
     }
   }
 }
@@ -669,8 +738,22 @@ function inspectForward({ forward, contract, draft, issues }) {
     if (!(event.linked_call_id === null || (typeof event.linked_call_id === 'string' && event.linked_call_id.trim()))) issues.push(`${label}.linked_call_id 必須是非空字串或 null`)
     if (event.broadcast !== true) issues.push(`${label}.broadcast 必須是 true`)
     inspectSources(event.source, label, contract.registry.air_date, issues)
-    if (typeof event.event_id === 'string') inspectMarker(draft, contract, 'forward', event.event_id, issues)
+    if (draft !== null && typeof event.event_id === 'string') inspectMarker(draft, contract, 'forward', event.event_id, issues)
   }
+}
+
+// 共用內容驗證：schema、上一個 Friday register 的 path／SHA／roster、日期、雙證來源。
+// draft 是 string 時同時驗第二段口播 marker（最終 recording-ready 用）；draft === null
+// 只驗內容，給 writing prepare 的 staged → canonical 升格用——寫稿之前 draft.md 本來就不存在。
+// 只有這一份規則；升格器不得另抄一套。
+export function inspectFridayEventDocuments({ review, forward, contract, podcastDir, draft }) {
+  // 不給預設值：漏傳 draft（undefined）不能靜默變成「跳過口播檢查」，要 caller 明示 null。
+  if (draft !== null && typeof draft !== 'string') throw new TypeError('draft 必須是 string 或 null')
+  const issues = []
+  if (contract.slotType !== 'fri') return [`${contract.episodeArg} 不是 Friday 集型`]
+  inspectReview({ review, contract, podcastDir, draft, issues })
+  inspectForward({ forward, contract, draft, issues })
+  return issues
 }
 
 export function checkFridayEvents({ episodeArg, podcastDir = DEFAULT_PODCAST_DIR }) {
@@ -685,14 +768,14 @@ export function checkFridayEvents({ episodeArg, podcastDir = DEFAULT_PODCAST_DIR
   const episodeDir = path.join(podcastDir, contract.episodeArg)
   const review = readJson(path.join(episodeDir, 'event-review-verdicts.json'), 'event-review-verdicts.json', issues)
   const forward = readJson(path.join(episodeDir, 'event-forward-register.json'), 'event-forward-register.json', issues)
+  // 最終 checker 永遠帶 draft：缺 draft.md 是 BLOCK，不是跳過口播對齊。
   let draft = ''
   try {
     draft = fs.readFileSync(path.join(episodeDir, 'draft.md'), 'utf8')
   } catch {
     issues.push('缺 draft.md，無法驗 event broadcast marker')
   }
-  inspectReview({ review, contract, podcastDir, draft, issues })
-  inspectForward({ forward, contract, draft, issues })
+  issues.push(...inspectFridayEventDocuments({ review, forward, contract, podcastDir, draft }))
   return { status: issues.length ? 'BLOCKED' : 'PASS', issues }
 }
 

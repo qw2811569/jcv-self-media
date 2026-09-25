@@ -5,7 +5,8 @@ import os from 'node:os'
 import path from 'node:path'
 import test from 'node:test'
 
-import { checkFridayEvents } from './check-friday-events.mjs'
+import { checkFridayEvents, inspectFridayEventDocuments } from './check-friday-events.mjs'
+import { loadEpisodeContract } from './lib/episode-contract.mjs'
 
 const PRIOR_IDS = [
   'nvidia-fy27q2-preview',
@@ -211,6 +212,33 @@ test('valid：EP50 exact 結算 EP48 四事件並凍結 0–3 件 forward', (t) 
   assert.equal(result.status, 'PASS', result.issues.join('\n'))
 })
 
+test('共用驗證：draft=null 只驗內容給升格用；最終 checker 缺 draft.md 仍 BLOCK，不放寬', (t) => {
+  const fx = makeFixture(t)
+  const contract = loadEpisodeContract({ podcastDir: fx.podcastDir, episodeArg: 'ep50' })
+  const contentOnly = inspectFridayEventDocuments({
+    review: fx.review, forward: fx.forward, contract, podcastDir: fx.podcastDir, draft: null,
+  })
+  assert.deepEqual(contentOnly, [])
+  // 內容錯誤在 draft=null 一樣抓得到（同一套規則）
+  const broken = { ...fx.review, events: fx.review.events.map((event, index) => (index ? event : { ...event, outcome: '大概吧' })) }
+  assert.match(
+    inspectFridayEventDocuments({ review: broken, forward: fx.forward, contract, podcastDir: fx.podcastDir, draft: null }).join('\n'),
+    /review\.events\[0\]\.outcome 不合法/u,
+  )
+  // 帶 draft 就必驗 marker：空 draft 全部 marker 缺
+  const withEmptyDraft = inspectFridayEventDocuments({
+    review: fx.review, forward: fx.forward, contract, podcastDir: fx.podcastDir, draft: '',
+  })
+  assert.ok(withEmptyDraft.some((issue) => /event-review:nvidia-fy27q2-preview -->，不得藏在/u.test(issue)))
+  assert.throws(() => inspectFridayEventDocuments({ review: fx.review, forward: fx.forward, contract, podcastDir: fx.podcastDir, draft: undefined }), /draft 必須是 string 或 null/u)
+  // 最終 checker 沒有 draft-optional 入口
+  fs.rmSync(path.join(fx.episodeDir, 'draft.md'))
+  const result = checkFridayEvents({ episodeArg: 'ep50', podcastDir: fx.podcastDir })
+  assert.equal(result.status, 'BLOCKED')
+  assert.match(result.issues.join('\n'), /缺 draft\.md，無法驗 event broadcast marker/u)
+  assert.ok(result.issues.some((issue) => /event-review:nvidia-fy27q2-preview -->/u.test(issue)))
+})
+
 test('刪掉圖卡漏掉的第四事件必須 BLOCK', (t) => {
   const fx = makeFixture(t)
   fx.review.events = fx.review.events.slice(0, 3)
@@ -243,6 +271,35 @@ test('draft 缺任一 review broadcast marker 必須 BLOCK', (t) => {
   fs.writeFileSync(draftFile, fs.readFileSync(draftFile, 'utf8').replace('<!-- event-review:tw-ex-dividend-adjustment-preview -->', ''))
   const result = checkFridayEvents({ episodeArg: 'ep50', podcastDir: fx.podcastDir })
   assert.match(result.issues.join('\n'), /event-review:tw-ex-dividend-adjustment-preview/u)
+})
+
+test('完整對帳不等於逐件口播：broadcast=false 不需 marker，但四欄及來源仍必填', (t) => {
+  const fx = makeFixture(t)
+  const event = fx.review.events[2]
+  event.broadcast = false
+  writeJson(path.join(fx.episodeDir, 'event-review-verdicts.json'), fx.review)
+  rewriteDraft(fx, (draft) => draft.replace(`<!-- event-review:${event.event_id} -->\n${viewpointCopy(event)}`, ''))
+  assert.equal(checkFridayEvents({ episodeArg: 'ep50', podcastDir: fx.podcastDir }).status, 'PASS')
+  event.observed_result = '還沒公布'
+  writeJson(path.join(fx.episodeDir, 'event-review-verdicts.json'), fx.review)
+  assert.match(checkFridayEvents({ episodeArg: 'ep50', podcastDir: fx.podcastDir }).issues.join('\n'), /observed_result 必須是至少 12 字/u)
+})
+
+test('broadcast=false 不可留下矛盾的口播 marker；broadcast 欄不可用字串代替', (t) => {
+  const fx = makeFixture(t)
+  fx.review.events[2].broadcast = false
+  writeJson(path.join(fx.episodeDir, 'event-review-verdicts.json'), fx.review)
+  assert.match(checkFridayEvents({ episodeArg: 'ep50', podcastDir: fx.podcastDir }).issues.join('\n'), /broadcast=false 卻有口播 marker/u)
+  fx.review.events[2].broadcast = 'false'
+  writeJson(path.join(fx.episodeDir, 'event-review-verdicts.json'), fx.review)
+  assert.match(checkFridayEvents({ episodeArg: 'ep50', podcastDir: fx.podcastDir }).issues.join('\n'), /broadcast 必須是 boolean/u)
+})
+
+test('選播事件口播實際結果與當前判斷即可，不強迫照念四欄研究表', (t) => {
+  const fx = makeFixture(t)
+  const event = fx.review.events[0]
+  rewriteDraft(fx, (draft) => draft.replace(viewpointCopy(event), `${event.observed_result}\n${event.updated_view}`))
+  assert.equal(checkFridayEvents({ episodeArg: 'ep50', podcastDir: fx.podcastDir }).status, 'PASS')
 })
 
 test('forward register 超過三件必須 BLOCK', (t) => {
@@ -345,7 +402,7 @@ test('四個觀點欄缺漏、過短或重複句都必須 BLOCK', (t) => {
 test('觀點只填 JSON、移到別件或換成空泛總結都不能冒充口播', (t) => {
   const mutations = [
     ['json-only', (fx) => rewriteDraft(fx, (draft) => draft.replace(
-      fx.review.events[0].taiwan_market_implication,
+      fx.review.events[0].observed_result,
       '',
     ))],
     ['wrong-event', (fx) => rewriteDraft(fx, (draft) => draft
@@ -361,16 +418,16 @@ test('觀點只填 JSON、移到別件或換成空泛總結都不能冒充口播
     mutate(fx)
     const result = checkFridayEvents({ episodeArg: 'ep50', podcastDir: fx.podcastDir })
     assert.equal(result.status, 'BLOCKED', label)
-    assert.match(result.issues.join('\n'), /口播缺 (?:taiwan_market_implication|updated_view|prior_view) 的 exact 內容/u, label)
+    assert.match(result.issues.join('\n'), /口播缺 (?:observed_result|updated_view) 的 exact 內容/u, label)
   }
 })
 
-test('四層口播必須依 prior → result → 台股含意 → updated 排序', (t) => {
+test('選播事件口播必須先實際結果再當前判斷', (t) => {
   const fx = makeFixture(t)
   const event = fx.review.events[0]
   rewriteDraft(fx, (draft) => draft.replace(
     viewpointCopy(event),
-    [event.observed_result, event.prior_view, event.updated_view, event.taiwan_market_implication].join('\n'),
+    [event.updated_view, event.observed_result].join('\n'),
   ))
   const result = checkFridayEvents({ episodeArg: 'ep50', podcastDir: fx.podcastDir })
   assert.equal(result.status, 'BLOCKED')
@@ -401,11 +458,11 @@ test('required copy 藏在 fence／comment／raw hidden HTML／inline image 都�
   ]
   for (const [label, wrap] of wrappers) {
     const fx = makeFixture(t)
-    const copy = fx.review.events[0].taiwan_market_implication
+    const copy = fx.review.events[0].observed_result
     rewriteDraft(fx, (draft) => draft.replace(copy, wrap(copy)))
     const result = checkFridayEvents({ episodeArg: 'ep50', podcastDir: fx.podcastDir })
     assert.equal(result.status, 'BLOCKED', label)
-    assert.match(result.issues.join('\n'), /口播缺 taiwan_market_implication/u, label)
+    assert.match(result.issues.join('\n'), /口播缺 observed_result/u, label)
   }
 })
 
@@ -509,7 +566,7 @@ test('authoring status 永遠 BLOCK；review 與 forward 都必須 recording_rea
   assert.match(result.issues.join('\n'), /event-forward-register\.json\.status 必須是 recording_ready/u)
 })
 
-test('EP52 會沿 previous_published chain 綁定上一個 Friday EP50 canonical forward register', (t) => {
+test('EP52 綁定上一個已發布 Friday EP50 的 canonical forward register', (t) => {
   const fx = makeNextFridayFixture(t)
   const result = checkFridayEvents({ episodeArg: 'ep52', podcastDir: fx.podcastDir })
   assert.equal(result.status, 'PASS', result.issues.join('\n'))
@@ -524,6 +581,86 @@ test('EP52 會沿 previous_published chain 綁定上一個 Friday EP50 canonical
   const mutated = checkFridayEvents({ episodeArg: 'ep52', podcastDir: fx.podcastDir })
   assert.equal(mutated.status, 'BLOCKED')
   assert.match(mutated.issues.join('\n'), /previous Friday source air_date 必須是 2026-08-28/u)
+})
+
+// 2026-09-24 實況重現：EP54／EP56 已上架但 registry 停在 in_production，後續集的
+// previous_published_episode 快照都停在 EP53／EP55，沿鏈回溯只會找到 EP52。
+const SERIES = [
+  ['ep53', 53, '2026-09-09', 'wed', 'ep52'],
+  ['ep54', 54, '2026-09-11', 'fri', 'ep53'],
+  ['ep55', 55, '2026-09-16', 'wed', 'ep53'],
+  ['ep56', 56, '2026-09-18', 'fri', 'ep53'],
+  ['ep57', 57, '2026-09-23', 'wed', 'ep55'],
+  ['ep58', 58, '2026-09-25', 'fri', 'ep55'],
+]
+
+function seriesFixture(t, { current, statuses = {} }) {
+  const fx = makeNextFridayFixture(t)
+  const registryFile = path.join(fx.podcastDir, 'episode-registry.json')
+  const registry = JSON.parse(fs.readFileSync(registryFile, 'utf8'))
+  registry.episodes.ep52.status = 'published'
+  registry.active_episode = current
+  for (const [key, episode, airDate, slot, previous] of SERIES) {
+    registry.episodes[key] = {
+      episode, air_date: airDate, weekday: slot, slot_type: slot, previous_published_episode: previous,
+      status: key === current ? 'in_production' : (statuses[key] ?? 'published'), exception: null,
+    }
+    if (slot === 'fri' && key !== current) {
+      writeJson(path.join(fx.podcastDir, key, 'event-forward-register.json'), {
+        schema_version: 'friday-event-forward/v1', episode: key, air_date: airDate, status: 'recording_ready', events: [],
+      })
+    }
+    if (key === current) break
+  }
+  writeJson(registryFile, registry)
+  const [, , airDate] = SERIES.find(([key]) => key === current)
+  const episodeDir = path.join(fx.podcastDir, current)
+  writeJson(path.join(episodeDir, 'event-forward-register.json'), {
+    schema_version: 'friday-event-forward/v1', episode: current, air_date: airDate, status: 'recording_ready', events: [],
+  })
+  fs.writeFileSync(path.join(episodeDir, 'draft.md'), '# 第一段｜大盤週報\n市場劇本。\n# 第二段｜開獎\n上週沒有凍結待驗事件。\n# 第三段｜持倉\n持倉。\n')
+  return (sourceEpisode) => {
+    const sourcePath = `${sourceEpisode}/event-forward-register.json`
+    writeJson(path.join(episodeDir, 'event-review-verdicts.json'), {
+      schema_version: 'friday-event-review/v3', episode: current, air_date: airDate, status: 'recording_ready',
+      source_register: { path: sourcePath, sha256: sha(path.join(fx.podcastDir, sourcePath)) },
+      events: [],
+    })
+    return checkFridayEvents({ episodeArg: current, podcastDir: fx.podcastDir })
+  }
+}
+
+test('EP58 起：後來才上架的 Friday 不在建立時 chain 裡，仍須綁最近的 EP56，不得沿鏈退回 EP52', (t) => {
+  const bind = seriesFixture(t, { current: 'ep58' })
+  const result = bind('ep56')
+  assert.equal(result.status, 'PASS', result.issues.join('\n'))
+  const stale = bind('ep52')
+  assert.equal(stale.status, 'BLOCKED')
+  assert.match(stale.issues.join('\n'), /source_register\.path 必須綁定上一個 Friday canonical register：ep56\/event-forward-register\.json/u)
+})
+
+test('EP58 起：最近的 Friday 還沒對帳成 published（RSS 沒同步）時點名 BLOCK，不退回更早已發布的 Friday', (t) => {
+  for (const source of ['ep54', 'ep52', 'ep56']) {
+    const bind = seriesFixture(t, { current: 'ep58', statuses: { ep56: 'in_production' } })
+    const result = bind(source)
+    assert.equal(result.status, 'BLOCKED', source)
+    assert.match(result.issues.join('\n'), /上一個 Friday ep56（2026-09-18）status=in_production，尚未證明已上架/u, source)
+  }
+})
+
+test('EP58 起：cancelled 的 Friday 沒播過，跳過它找再上一個', (t) => {
+  const bind = seriesFixture(t, { current: 'ep58', statuses: { ep56: 'cancelled' } })
+  const result = bind('ep54')
+  assert.equal(result.status, 'PASS', result.issues.join('\n'))
+})
+
+test('EP57 以前不追溯：已錄 EP56 維持製作當時的 chain（EP53→EP52），即使 EP54 事後對帳為 published', (t) => {
+  const bind = seriesFixture(t, { current: 'ep56' })
+  const result = bind('ep52')
+  assert.equal(result.status, 'PASS', result.issues.join('\n'))
+  const nearest = bind('ep54')
+  assert.equal(nearest.status, 'BLOCKED')
+  assert.match(nearest.issues.join('\n'), /必須綁定上一個 Friday canonical register：ep52\/event-forward-register\.json/u)
 })
 
 test('nonlegacy review 必須 exact carry source stance／date／linked call，證據不得停在事件前', (t) => {

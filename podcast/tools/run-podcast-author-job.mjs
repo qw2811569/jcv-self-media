@@ -28,13 +28,21 @@ import { acquireGuard, releaseGuard } from './cowork-session-guard.mjs'
 import { podcastAuthorRole, AUTHOR_TRANSACTION_RELATIVE } from './lib/podcast-author-policy.mjs'
 import { reportAutomaticReconcile } from './lib/cowork-handoff-receipt.mjs'
 import { FRIDAY_EVENT_FILES } from './promote-friday-events.mjs'
+import { resolvePreviousFridaySource } from './check-friday-events.mjs'
 import { deliveryInputs } from './run-podcast-delivery-job.mjs'
+import { DEFAULT_MIN_FREE_BYTES, diskSpaceSnapshot as sharedDiskSpaceSnapshot } from './lib/podcast-disk-space.mjs'
+import { authorContext } from './lib/podcast-author-context.mjs'
+import { parseModelUsage, readModelLogSlice } from './lib/model-usage.mjs'
+import { freezeBoundMethods } from './lib/bound-method-snapshots.mjs'
 
 const ROOT = path.resolve(import.meta.dirname, '..')
 export const AUTHOR_SCHEMA_VERSION = 'podcast-author/v1'
 export const DEFAULT_TRANSACTION_MARKER = AUTHOR_TRANSACTION_RELATIVE
-const DEFAULT_MODEL = 'claude-opus-5'
+const DEFAULT_MODEL = 'claude-opus-5-5'
 const DEFAULT_TIMEOUT_MS = 45 * 60_000
+// Claude/Node 暫存曾在仍有約 2 GiB 可用時收到 ENOSPC；1 GiB 只是假安全線。
+// 以 5 GiB fail-fast，避免 16:30 先取 guard、耗模型，18:30 才發現寫不出檔。
+const SOURCE_FREEZE_SCHEMA = 'podcast-source-freeze/v1'
 
 // 兩個 window 是區間不是瞬間：tick 週期 600s，相位不保證落在整點半，所以 16:30 那一刻
 // 不一定有 tick。16:29 不跑、16:30 起算，18:30 之後算第二個 window，23:00 收工。
@@ -87,6 +95,11 @@ function atomic(file, value) {
   const temp = `${file}.${process.pid}.tmp`
   fs.writeFileSync(temp, typeof value === 'string' ? value : `${JSON.stringify(value, null, 2)}\n`, { mode: 0o600 })
   fs.renameSync(temp, file)
+}
+
+export { DEFAULT_MIN_FREE_BYTES }
+export function diskSpaceSnapshot(paths = [ROOT, '/private/tmp'], minFreeBytes = DEFAULT_MIN_FREE_BYTES) {
+  return sharedDiskSpaceSnapshot(paths, minFreeBytes)
 }
 
 export function taipeiClock(now) {
@@ -147,6 +160,16 @@ export function runAuthorChild(file, args, {
   })
 }
 
+// Claude --output-format json emits one final result object. Keep only usage
+// counters in the durable receipt; never copy the model's full response there.
+export function modelUsageFromLog(file) {
+  const usage = parseModelUsage(readModelLogSlice(file).text, 'claude')
+  if (!usage) return { status: 'UNAVAILABLE' }
+  const { source: _source, duration_ms, total_cost_usd, ...counts } = usage
+  return { status: 'RECORDED', duration_ms: duration_ms ?? null,
+    total_cost_usd: total_cost_usd ?? null, ...counts }
+}
+
 // Code 端的真步驟：writing prepare 會跑 promote-friday-events → build-cowork-brief。
 // 這是本機主筆 parent 的機械準備步驟，不是 Cowork VM 工作；一律顯式帶 --podcast-dir 絕對路徑，
 // cwd 永不設在 ep<N>/cowork（那底下有 .session-lock，
@@ -177,20 +200,43 @@ export function pendingCodeRejection({ root, episode, state }) {
   return { input_sha256: record.input_sha256, issues: record.review_issues }
 }
 
-function researchBriefText({ root, episode, airDate, slotType, workspaceRoot, logRelative }) {
+// EP58+ 方法原件按階段讀：本階段讀序的主幹全文讀，其餘只照 source_policy 點名該 role 的條文定點讀。
+// 範圍與用途只引 source_policy 條名，不在這裡另寫一份；讀多少不改驗多少，checker 仍逐筆驗全部 required_inputs。
+function methodSnapshotLead(root, episode) {
+  return `先讀 ${root}/${episode}/cowork/method-snapshots/manifest.json；已綁方法原件一律按 snapshot_path 讀，不要改讀 root 當下的新版本。`
+}
+
+function researchBriefText({ root, episode, airDate, slotType, workspaceRoot, logRelative, contextRelative, previousFriday = null }) {
   const isFriday = slotType === 'fri'
+  const methods = Number(episode.slice(2)) >= 58
+    ? methodSnapshotLead(root, episode)
+      + '依 cowork_workflow〈每階段讀序〉的 research 順序，完整讀 cowork_workflow、editorial_method、owner_rulings（裁決先於詞庫）；'
+      + '其餘已綁方法原件只讀語意視圖 source_policy 中點名該 role 的條文所指章節與用途（「方法規範讀序（research）」「口吻校準讀序（research）」「完整裁決讀序」等），不整批通讀。'
+      + 'card_format_system、short_video_tagging、handoff_gate 是 source_policy 所列下游協作參照，研究階段不預讀，研究包數字口徑有疑點才定點回查；'
+      + 'source_policy 沒點名的原件（如 episode_workflow 的現行分工）也只在疑點出現時定點回查同一份 snapshot。'
+    : `先完整讀 ${root}/cowork-workflow.md、${root}/editorial-method.md，依現行讀序先讀裁決再讀詞庫。`
   const outputFiles = researchStageFiles(slotType)
   return [
     `你是本集 ${episode}（${isFriday ? '週五' : '週三'}，播出日 ${airDate}）的主筆。工作根：${root}。`,
-    `先完整讀 ${root}/cowork-workflow.md、${root}/editorial-method.md，依現行讀序先讀裁決再讀詞庫。`,
-    `再讀 ${root}/${episode}/cowork/brief.research.json；以下相對路徑均以 ${root} 為根，不是 workspace 根。`,
-    '先跑 node tools/check-cowork-brief.mjs --episode ' + episode + ' --phase research --check。逐筆驗 path／sha256／bytes，consumable:false 不得開啟；只消費已驗 brief 准用的原件。',
+    methods,
+    `先讀 ${root}/${contextRelative}（由當版 brief.research.json 產生的逐筆語意視圖）；原 brief 仍是唯一來源權威，遇到來源疑點再開原件。以下相對路徑均以 ${root} 為根。`,
+    '先跑 node tools/check-cowork-brief.mjs --episode ' + episode + ' --phase research --check。程式逐筆驗原 brief 的 path／sha256／bytes；consumable:false 不得開啟，只消費已驗原件。',
+    'document_index 的 gaps／complete 是研究缺口，不得略過；多個 MOPS 清單共用同一 PDF 不算多份獨立證據，publication_time_verified:false 不得倒填公告時間。',
+    ...(isFriday ? [] : [
+      '週三族群榜先看 sector_board_index 的兩市覆蓋、分市場強弱榜、族群窗口中位報酬／窗口上漲家數與 Top20/40 入榜數；卡面 7 強 3 弱是跨市場混排，producer_claims_to_challenge 不可直接當結論。這是已驗原檔的衍生導覽，還須與 market-pack 的指數、單日廣度及法人資料交叉；具名疑點只定點回查 sector_board_index.source_path 指向的當版收盤原件，不拿 intake_preclose_sector_board 冒充。若導覽為 null／UNAVAILABLE，僅在 brief 中 sector_board 可消費時回查其原件；被標 consumable:false 就不得開，應回報缺口。',
+    ]),
+    '先按本集主題掃文件清單，再選讀能改變主張的原件。research-pack.md 列「原件閱讀帳」：實際讀過的 PDF 標 READ、頁碼及支撐／反證；未讀者按主題分組列數量與 SKIPPED 理由，不逐筆抄整份清單。引用 PDF 數字附原頁、單位與期間。營收／獲利、關鍵法說與最強反證須回到原件核對；未讀的原件不得宣稱已核查。',
     '',
     `本輪只交研究階段 ${outputFiles.length} 份 staged 檔，全部寫在 ${episode}/cowork/staged/：`,
     ...outputFiles.map(name => `  - ${name}${name === 'research-pack.md' ? '（依 brief 的 output_contract）' : ''}`),
     ...(isFriday ? [
       '兩份事件檔會由 Code 用 check-friday-events.mjs 同一套規則驗內容（schema、上一個 Friday register 的',
       'path／SHA／roster、日期、雙證來源）。缺一份或內容不過驗，本輪一律不算成功。',
+      '上週事件在 JSON 逐件對帳；broadcast 只標真正會改變本集判斷而需口播的事件。沒有新結果的留研究帳、標 false，不把每件四欄硬塞進第二段；選播事件只需說實際結果與現在判斷。',
+      `上一個 Friday 已由同一套規則解出：${previousFriday.episodeArg}（${previousFriday.airDate}）。`
+        + `event-review-verdicts.json 的 source_register.path 填 ${previousFriday.relativePath}，`
+        + `sha256 填 ${previousFriday.sha256}（Code 已用同一套 checker 對該檔實算並驗過 schema／episode／air_date／roster；升格時重算比對）；`
+        + '不得沿 previous_published_episode 自行回溯或改綁更早的 Friday。',
     ] : [
       '週三不生成 Friday 事件檔；產業地圖原生 Artifact 是獨立後置 lane，不能阻擋腳本、圖卡或錄音。',
     ]),
@@ -208,13 +254,25 @@ function researchBriefText({ root, episode, airDate, slotType, workspaceRoot, lo
   ].join('\n')
 }
 
-function writingBriefText({ root, episode, airDate, slotType, workspaceRoot, logRelative, rejection }) {
+function writingBriefText({ root, episode, airDate, slotType, workspaceRoot, logRelative, contextRelative, rejection }) {
   const isWednesday = slotType === 'wed'
+  const usesSnapshot = Number(episode.slice(2)) >= 58
+  // EP58+ 後段指路也指 snapshot role，不留 root 檔名讓模型改讀 root 新版。
+  const workflowRef = usesSnapshot ? 'snapshot 內 cowork_workflow' : 'cowork-workflow.md'
+  const editorialRef = usesSnapshot ? 'snapshot 內 editorial_method' : 'editorial-method.md'
+  const methods = usesSnapshot
+    ? methodSnapshotLead(root, episode)
+      + '依 cowork_workflow〈每階段讀序〉的 writing 順序，完整讀 cowork_workflow、owner_rulings、voice_lexicon、pre_write_transcript_review、voice_profile、audience_and_tone、production_guideline、editorial_method（裁決先於詞庫），口吻與寫法來源不縮讀；'
+      + '其餘已綁方法原件只讀語意視圖 source_policy 中點名該 role 的條文所指章節與用途（如「方法規範讀序（writing）」對 ep_planning_checklist、episode_playbook 的限定），不整批通讀。'
+      + 'card_format_system、short_video_tagging 依 source_policy 下游協作參照條，只為段落切點與數字口徑定點查；handoff_gate 管錄後交付，寫稿不預讀；'
+      + 'source_policy 沒點名的原件（如 episode_workflow 的現行分工）只在疑點出現時定點回查同一份 snapshot。'
+    : `先完整讀 ${root}/cowork-workflow.md、${root}/editorial-method.md，按現行讀序讀全部已綁方法原件（裁決先於詞庫）。`
   const lines = [
     `你是本集 ${episode}（${isWednesday ? '週三' : '週五'}，播出日 ${airDate}）的主筆。工作根：${root}。`,
-    `先完整讀 ${root}/cowork-workflow.md、${root}/editorial-method.md，按現行讀序讀全部已綁方法原件（裁決先於詞庫）。`,
-    `再讀 ${root}/${episode}/cowork/brief.writing.json 與 ${root}/${episode}/cowork/staged/research-pack.md 全文。以下相對路徑均以 ${root} 為根。`,
-    `先跑 node tools/check-cowork-brief.mjs --episode ${episode} --phase writing --check，逐筆驗 path／sha256／bytes；consumable:false 不得開啟，不重抓行情、不跑研究原料 prepare。`,
+    methods,
+    `依 ${workflowRef} 的 writing 讀序讀完已驗研究包全文與 ${root}/${contextRelative}（當版 brief.writing.json 的逐筆語意視圖）；原 brief 仍是唯一來源權威。以下相對路徑均以 ${root} 為根。`,
+    `先跑 node tools/check-cowork-brief.mjs --episode ${episode} --phase writing --check，由程式逐筆驗原 brief 的 path／sha256／bytes；consumable:false 不得開啟，不重抓行情、不跑研究原料 prepare。`,
+    `主稿依研究包形成有取捨的判斷，先核對閱讀帳與 PDF 頁碼錨；關鍵數字、相反證據或主張改變時定點回查已綁原件。週三第二段照 ${editorialRef}〈每週三固定次序〉保留具名同層比較、證據差分、目前價格反映多少、主觀採用結論、失效條件與下次驗證窗。`,
     `讀取 writing prepare 的稿錄回看輸出；必要時執行 python3 tools/script-vs-delivery.py --latest-before ${episode}。四項結果摘要三到五行入當集 review，開場觀察不決定本集開場。`,
     '',
     '本輪交寫稿階段三件事：',
@@ -222,12 +280,15 @@ function writingBriefText({ root, episode, airDate, slotType, workspaceRoot, log
     `  - ${episode}/cowork/staged/title-and-description.md`,
     `  - ${episode}/cowork/review.md 內唯一一個 cowork-self-review fenced block（通讀全稿後自簽當版自審）`,
     '自審只能你自己簽，Code 不代簽，也不得出現第二個 self-review fenced block。',
-    '依 editorial-method 四問通讀全稿，answers／lessons／blocking_findings 填真實內容；三檔 SHA 必須綁最後交付版本。',
+    `依 ${usesSnapshot ? 'snapshot 內 editorial_method' : 'editorial-method'} 四問通讀全稿，answers／lessons／blocking_findings 填真實內容；三檔 SHA 必須綁最後交付版本。`,
     `跑 node tools/check-cowork-style.mjs ${episode}/cowork/staged/broadcast-script.md ${episode}/cowork/staged/title-and-description.md，再跑 node tools/run-cowork-handoff.mjs --episode ${episode} --phase writing --mode check；修稿就重簽重驗，不沿用舊 PASS。`,
     ...(isWednesday ? [
       '週三稿必須直接可念三個固定單元：第一段大盤週報＋本週族群榜、第二段每週對帳單＋當週產業主題、第三段本人已確認的持倉動作。',
       '原生週三 Artifact 由獨立後置 lane 處理；不得為了 Artifact 缺件停稿、補寫假 Artifact 或把課表月份當成買賣日期。',
-    ] : []),
+    ] : [
+      '週五第二段的「上集」只認 brief 的 prior_actual_transcript 與 parent_published_calls（上一個週五），不是 registry.previous_published_episode 指向的週三。先講相對這個基準真正改變的選股優先序。多家公司都沒有會改判的新資訊時，合併一句交代，不能每檔各鋪條件再落在「觀察」；香港／法說只有新數字、指引或時程足以改變判斷才展開，新簡報若內容沒變也合併。',
+      '價格有漲跌不等於升級或降級；須相對 parent_published_calls 真正改變狀態或具名優先序，例如觀察變可布局、排序移位或撤回。仍是觀察／追蹤／等待／先不動作，不得改名冒充升級。交稿前把第二段順讀一遍，逐段回答「這段提供哪個上一個週五沒有的判斷」；答不出來就移到研究包或刪短。若最後全是觀察／不追，必須直說相對最好的對象與仍不買的理由，不能把保守狀態當結論。即使結尾已說「現金第一」，也不能先用多段篇幅逐檔重播上週條件；開頭先講本週改判的新證據、現金與最強候選的取捨，其餘未變者合併一句或留在研究包／圖卡。',
+    ]),
     '',
     '硬禁止：不得取得或釋放 cowork-session-guard；不得改 registry、錄音綁定、已凍結原料、tools/、排程；',
     '不得寫 Notion、圖卡或發布；不得改寫本人持倉；不得偽造 mtime。',
@@ -259,8 +320,12 @@ export async function runAuthorJob({
   model = DEFAULT_MODEL,
   timeoutMs = DEFAULT_TIMEOUT_MS,
   rejectionSource = pendingCodeRejection,
+  diskSpace = null,
 } = {}) {
   const root = path.resolve(podcastDir)
+  const diskSpaceCheck = diskSpace ?? (() => diskSpaceSnapshot(
+    [root, '/private/tmp'], Number(process.env.PODCAST_AUTHOR_MIN_FREE_BYTES ?? DEFAULT_MIN_FREE_BYTES),
+  ))
   if (transactionMarker !== AUTHOR_TRANSACTION_RELATIVE) throw new AuthorJobError('AUTHOR_MARKER_CONTRACT_MISMATCH')
   const contract = loadEpisodeContract({ podcastDir: root, episodeArg: 'auto' })
   const ep = contract.episodeArg
@@ -346,7 +411,30 @@ export async function runAuthorJob({
       }
     }
   }
-  if (sameWindow && (prior.model_calls ?? 0) > 0) {
+  // A successful research model may be followed by a failed, deterministic
+  // writing prepare. Give that local handoff one bounded retry in the same
+  // window; the already-written research is reused and no research model is
+  // charged again. Model failures and incomplete writing still wait for the
+  // next window as before.
+  const pendingPrepare = prior?.episode === ep &&
+    (['PREPARE_FAILED', 'PREPARING'].includes(prior?.status) || prior?.writing_prepare_pending === true)
+  const prepareStates = ['WRITING_PREPARE_REQUIRED', 'WRITING_REQUIRED', 'WRITING_BINDING_BLOCKED']
+  if (pendingPrepare && !ownMarker) {
+    return { ...base, status: 'PREPARE_RECOVERY_BLOCKED', observed_state: observedBefore.state,
+      next_action: '前輪 prepare 失敗但原交易 marker 已不在；不可把殘留 brief 當完成，交 Code 核對。' }
+  }
+  if (pendingPrepare && ![...prepareStates, 'INPUT_BLOCKED'].includes(observedBefore.state)) {
+    return { ...base, status: 'PREPARE_RECOVERY_BLOCKED', observed_state: observedBefore.state,
+      next_action: '前輪 prepare 尚未成功，研究或稿件狀態已改變；不重叫模型，交 Code 核對。' }
+  }
+  if (pendingPrepare && observedBefore.state === 'INPUT_BLOCKED') {
+    return { ...base, status: 'WAITING_SOURCE', observed_state: observedBefore.state,
+      transaction_marker_present: ownMarker, errors: observedBefore.errors,
+      next_action: observedBefore.next_action }
+  }
+  const retryPrepare = pendingPrepare && sameWindow && prepareStates.includes(observedBefore.state) &&
+    (prior.model_calls ?? 0) <= 1 && (prior.prepare_retries ?? 0) < 2
+  if (sameWindow && ((prior.model_calls ?? 0) > 0 || pendingPrepare) && !retryPrepare) {
     return { ...base, status: 'WINDOW_ATTEMPT_USED', attempt: prior.attempt, model_calls: prior.model_calls, previous_status: prior.status }
   }
   // 上游 brief／episode cowork 目錄尚未落地時，不能先取 writer guard。
@@ -374,6 +462,22 @@ export async function runAuthorJob({
     }
   }
 
+  // ENOSPC 曾讓 16:30 的研究子程序消耗整個 window，後續只剩人工重跑。
+  // 在取 guard／叫模型前先做同一台 Mac 的 volume preflight；低於門檻就明確等待，
+  // 不花模型額度，也不留下半套 transaction。實際 ENOSPC 仍由 child exit 照實回報。
+  const needsModel = pendingPrepare || ['RESEARCH_REQUIRED', 'RESEARCH_REPAIR_REQUIRED', 'WRITING_PREPARE_REQUIRED', 'WRITING_REQUIRED', 'WRITING_REVIEW_REQUIRED'].includes(observedBefore.state)
+    || (observedBefore.state === 'SELF_REVIEWED_DRAFT' && Boolean(rejectionSource({ root, episode: ep, state: prior })))
+  if (needsModel) {
+    const disk = diskSpaceCheck()
+    if (!disk?.ok) {
+      return {
+        ...base, status: 'WAITING_DISK_SPACE', model_calls: 0,
+        disk_space: disk ?? { ok: false },
+        next_action: `磁碟可用空間低於門檻 ${disk?.min_free_bytes ?? 'unknown'} bytes；不取 guard、不叫模型，清理後由下一個 window 重試。`,
+      }
+    }
+  }
+
   // 先建立 durable state 目錄，再取得 writer guard。若磁碟滿或目錄建立失敗，
   // 必須在拿鎖前失敗，不能留下沒有 token 可回收的殘鎖。
   const jobDir = path.dirname(stateFile)
@@ -396,13 +500,81 @@ export async function runAuthorJob({
   let state = sameWindow ? prior : {
     ...base, status: 'STARTING', window: window.id, attempt: (prior?.episode === ep ? prior.attempt ?? 0 : 0) + 1,
     model_calls: 0, steps: [], started_at: now.toISOString(),
+    // The 18:30 NOOP is a new window, not a new episode. Keep the actual
+    // 16:30 usage receipt so the next tick cannot erase the cost baseline.
+    model_usage: prior?.episode === ep ? prior.model_usage ?? {} : {},
+    model_usage_history: prior?.episode === ep ? prior.model_usage_history ?? [] : [],
     handled_rejection_sha256: prior?.episode === ep ? prior.handled_rejection_sha256 ?? null : null,
+    // A failed or interrupted prepare stays pending even if reconcile or a
+    // later repair receipt overwrites status. Only prepare exit 0 clears it.
+    ...(pendingPrepare ? { writing_prepare_pending: true } : {}),
   }
+  // An older attempt can be re-run after telemetry was introduced. Carry the
+  // gap forward; a newly populated history cannot account for those calls.
+  if (prior?.episode === ep && (prior.model_usage_history_incomplete || !Array.isArray(prior.model_usage_history))) {
+    state.model_usage_history_incomplete = true
+  }
+  // A new window may take over after the prior parent died mid-model. The
+  // unfinished child is a real call even if no CLI usage footer survived.
+  if (prior?.episode === ep && prior.child && !prior.child.finished_at && !sameWindow &&
+      ['research', 'writing'].includes(prior.child.phase ?? prior.phase)) {
+    state.model_usage_history.push({
+      window: prior.window ?? null, attempt: prior.attempt ?? null,
+      phase: prior.child.phase ?? prior.phase ?? 'unknown',
+      usage_status: 'missing_parent_died', usage: null,
+    })
+  }
+  // A zero-model preflight failure can retry in the same window. Do not carry
+  // its stale error into a later successful receipt.
+  if (sameWindow && (state.model_calls ?? 0) === 0) delete state.error
   state.checked_at = now.toISOString()
   const persist = () => atomic(stateFile, state)
   // 接手自己上一輪留下的 marker：收尾成功才移除，失敗仍然留著擋 consumer。
   let markerHeld = ownMarker
   let guardStuck = null
+
+  const sourceFreezeFile = safeFile(root, `${ep}/cowork/source-freeze.json`)
+  const freezeResearchSources = (expectedSha = null) => {
+    let existing = null
+    try { existing = JSON.parse(fs.readFileSync(sourceFreezeFile, 'utf8')) } catch (error) {
+      if (error.code !== 'ENOENT') throw new AuthorJobError(`AUTHOR_SOURCE_FREEZE_INVALID ${error.message}`)
+    }
+    const briefSha = fingerprint(root, `${ep}/cowork/brief.research.json`)
+    if (!briefSha) throw new AuthorJobError('AUTHOR_SOURCE_FREEZE_MISSING_RESEARCH_BRIEF')
+    if (expectedSha && briefSha !== expectedSha) throw new AuthorJobError('AUTHOR_CONTEXT_PRESPAWN_DRIFT')
+    // EP58+ preserves the exact method/ruling bytes before a model reads the
+    // brief. Root method docs can evolve for the next episode, but the version
+    // that shaped this one must remain recoverable even if it was uncommitted.
+    if (Number(ep.slice(2)) >= 58) {
+      let methodSnapshot
+      try { methodSnapshot = freezeBoundMethods({ podcastDir: root, episode: ep, briefSha256: briefSha }) }
+      catch (error) { throw new AuthorJobError(`AUTHOR_METHOD_SNAPSHOT_BLOCKED ${error.message}`) }
+      if (methodSnapshot.changed) record('method-snapshots', methodSnapshot)
+    }
+    if (existing) {
+      if (existing.schema_version !== SOURCE_FREEZE_SCHEMA || existing.episode !== ep || existing.brief_research_sha256 !== briefSha) {
+        throw new AuthorJobError('AUTHOR_SOURCE_FREEZE_DRIFT')
+      }
+      return false
+    }
+    const receipt = {
+      schema_version: SOURCE_FREEZE_SCHEMA, episode: ep, air_date: entry.air_date,
+      brief_research_sha256: briefSha, created_at: new Date().toISOString(),
+      created_by: 'claude-code-author', window: window.id, attempt: state.attempt,
+      note: '主筆開始消費研究 brief 後，盤後 producer 不得自動重抓或覆寫本集研究原料。',
+    }
+    atomic(sourceFreezeFile, receipt)
+    try {
+      if (fingerprint(root, `${ep}/cowork/brief.research.json`) !== briefSha) {
+        throw new AuthorJobError('AUTHOR_CONTEXT_PRESPAWN_DRIFT')
+      }
+      record('source-freeze', { path: `${ep}/cowork/source-freeze.json`, brief_research_sha256: briefSha })
+    } catch (error) {
+      fs.unlinkSync(sourceFreezeFile)
+      throw error
+    }
+    return true
+  }
 
   const record = (label, value) => { state.steps.push({ label, ...value, at: new Date().toISOString() }); persist() }
   const markerBody = () => ({
@@ -417,36 +589,91 @@ export async function runAuthorJob({
     markerHeld = false
   }
 
+  const contextRelative = phase => `data/author-jobs/${ep}/context-${state.attempt}-${window.slug}-${phase}.json`
   // 模型只在這裡被叫；attempt/AUTHORING 一定先落地再 spawn。
   const callModel = async (phase, briefText) => {
     const logRelative = `data/author-jobs/${ep}/attempt-${state.attempt}-${window.slug}-${phase}.log`
     const briefFile = path.join(jobDir, `brief-${state.attempt}-${window.slug}-${phase}.md`)
+    const sourceRelative = `${ep}/cowork/brief.${phase}.json`
+    const sourceSha = fingerprint(root, sourceRelative)
+    if (!sourceSha) throw new AuthorJobError(`AUTHOR_CONTEXT_BRIEF_MISSING ${sourceRelative}`)
+    // Validate the compact view before freezing the source. A malformed or
+    // drifting document manifest must not freeze an unusable brief or spend a
+    // model call; the same window can retry after the input is repaired.
+    const context = authorContext(root, ep, phase, sourceSha)
+    const contextPath = contextRelative(phase)
+    atomic(safeFile(root, contextPath), `${JSON.stringify(context)}\n`)
+    const contextSha = fingerprint(root, contextPath)
+    if (fingerprint(root, sourceRelative) !== sourceSha || !contextSha) throw new AuthorJobError('AUTHOR_CONTEXT_PRESPAWN_DRIFT')
+    const boardIndex = context.sector_board_index
+    const sectorBoardReceipt = phase === 'research' ? {
+      status: boardIndex === null ? 'NULL' : boardIndex.status === 'UNAVAILABLE' ? 'UNAVAILABLE' : 'PRESENT',
+      bytes: boardIndex === null ? 0 : Buffer.byteLength(JSON.stringify(boardIndex)),
+      ...(boardIndex?.status === 'UNAVAILABLE' ? { reason: boardIndex.reason } : {}),
+    } : null
+    state.contexts = { ...(state.contexts ?? {}), [phase]: {
+      path: contextPath, sha256: contextSha, source_sha256: sourceSha,
+      ...(sectorBoardReceipt ? { sector_board_index: sectorBoardReceipt } : {}),
+    } }
+    state.source_sha256 = { ...(state.source_sha256 ?? {}), [`${phase}_brief`]: sourceSha }
     atomic(briefFile, `${briefText}\n`)
-    state.status = 'AUTHORING'
-    state.phase = phase
-    state.model_calls = (state.model_calls ?? 0) + 1
-    state.child = null
-    persist()
-    openTransaction()
-    const result = await runner('/bin/bash', [path.join(workspaceRoot, 'scripts/launch-claude.sh'), '--local', briefFile], {
-      cwd: workspaceRoot, log: safeFile(root, logRelative), timeoutMs,
-      env: { ...process.env, CLAUDE_MODEL: model },
-      onSpawn: child => { state.child = { ...child, phase, started_at: new Date().toISOString() }; persist() },
-    })
-    state.child = { ...(state.child ?? {}), ...result, finished_at: new Date().toISOString() }
-    record(`author-${phase}`, { code: result.code, group_gone: result.group_gone, log: logRelative })
-    if (!result.group_gone) {
-      state.status = 'AUTHOR_GROUP_ALIVE'
-      state.next_action = '主筆子程序群組在 timeout 之後仍未消失：保留 guard 與交易 marker，不釋鎖，交 Code 人工處置。'
+    // All writable preflight artifacts and drift checks precede the durable
+    // source freeze. A failure before the model is invoked rolls back only the
+    // freeze created by this call; an existing research freeze is never stolen.
+    const callsBefore = state.model_calls ?? 0
+    let frozenHere = false
+    let runnerCalled = false
+    try {
+      frozenHere = freezeResearchSources(phase === 'research' ? sourceSha : null)
+      state.status = 'AUTHORING'
+      state.phase = phase
+      state.model_calls = callsBefore + 1
+      state.child = null
       persist()
-      throw new AuthorJobError('AUTHOR_GROUP_ALIVE')
-    }
-    if (result.code !== 0) {
-      state.status = 'AUTHOR_CHILD_FAILED'
-      state.error = result.error ?? `exit ${result.code}`
-      state.next_action = `主筆子程序未成功（${state.error}）；看 ${logRelative}。本 window 額度已用掉，不重叫模型。`
-      persist()
-      throw new AuthorJobError('AUTHOR_CHILD_FAILED')
+      openTransaction()
+      runnerCalled = true
+      const result = await runner('/bin/bash', [path.join(workspaceRoot, 'scripts/launch-claude.sh'), '--local', briefFile], {
+        cwd: workspaceRoot, log: safeFile(root, logRelative), timeoutMs,
+        env: { ...process.env, CLAUDE_MODEL: model, CLAUDE_CODE_EFFORT_LEVEL: 'medium', CLAUDE_LOCAL_OUTPUT_FORMAT: 'json' },
+        onSpawn: child => { state.child = { ...child, phase, started_at: new Date().toISOString() }; persist() },
+      })
+      state.child = { ...(state.child ?? {}), ...result, finished_at: new Date().toISOString() }
+      const usage = modelUsageFromLog(safeFile(root, logRelative))
+      state.model_usage = { ...(state.model_usage ?? {}), [phase]: usage }
+      state.model_usage_history = [
+        ...(state.model_usage_history ?? []),
+        { window: window.id, attempt: state.attempt, phase, usage },
+      ]
+      record(`author-${phase}`, {
+        code: result.code, group_gone: result.group_gone, log: logRelative, usage,
+        ...(sectorBoardReceipt ? { sector_board_index: sectorBoardReceipt } : {}),
+      })
+      if (!result.group_gone) {
+        state.status = 'AUTHOR_GROUP_ALIVE'
+        state.next_action = '主筆子程序群組在 timeout 之後仍未消失：保留 guard 與交易 marker，不釋鎖，交 Code 人工處置。'
+        persist()
+        throw new AuthorJobError('AUTHOR_GROUP_ALIVE')
+      }
+      if (result.code !== 0) {
+        state.status = 'AUTHOR_CHILD_FAILED'
+        state.error = result.error ?? `exit ${result.code}`
+        state.next_action = `主筆子程序未成功（${state.error}）；看 ${logRelative}。本 window 額度已用掉，不重叫模型。`
+        persist()
+        throw new AuthorJobError('AUTHOR_CHILD_FAILED')
+      }
+      if (fingerprint(root, contextPath) !== contextSha || fingerprint(root, sourceRelative) !== sourceSha) {
+        throw new AuthorJobError(`AUTHOR_CONTEXT_POSTMODEL_DRIFT ${phase}`)
+      }
+    } catch (error) {
+      if (!runnerCalled) {
+        state.model_calls = callsBefore
+        if (frozenHere) {
+          fs.unlinkSync(sourceFreezeFile)
+          if (state.steps.at(-1)?.label === 'source-freeze') state.steps.pop()
+        }
+        if (!ownMarker && markerHeld) closeTransaction()
+      }
+      throw error
     }
   }
 
@@ -458,6 +685,20 @@ export async function runAuthorJob({
       state.status = observed.state; state.errors = observed.errors; state.next_action = observed.next_action
       persist(); return state
     }
+    // A failed prepare can leave a file that passes the writing-brief checker.
+    // It is still an unfinished transaction across the 16:30/18:30 boundary.
+    // Re-run the deterministic prepare before any writing model, and never
+    // fall back to research if the post-lock inspection changed underneath us.
+    if (pendingPrepare) {
+      if (prepareStates.includes(observed.state)) observed = { state: 'WRITING_PREPARE_REQUIRED' }
+      else {
+        state.status = observed.state === 'INPUT_BLOCKED' ? 'WAITING_SOURCE' : 'PREPARE_RECOVERY_BLOCKED'
+        state.observed_state = observed.state
+        state.errors = observed.errors
+        state.next_action = '前輪 prepare 尚未成功且拿鎖後狀態改變；保留待補狀態與 marker，不重叫研究模型。'
+        persist(); return state
+      }
+    }
     if (['INPUT_BLOCKED', 'WRITING_BINDING_BLOCKED'].includes(observed.state)) {
       // raw 未到／brief 綁定有差異：不算 attempt，同 window 下一 tick 可再驗。
       state.status = 'WAITING_SOURCE'; state.observed_state = observed.state
@@ -466,9 +707,24 @@ export async function runAuthorJob({
     }
 
     if (['RESEARCH_REQUIRED', 'RESEARCH_REPAIR_REQUIRED'].includes(observed.state)) {
+      // 週五事件檔綁哪個 register 只由 check-friday-events 解；解不出（上一個 Friday 尚未對帳成
+      // published，或其 canonical register 缺檔／損壞）時升格必 BLOCK，先別付研究模型費。
+      // 零模型不耗 window，對帳或修好後下一 tick 可重試。
+      let previousFriday = null
+      if (entry.slot_type === 'fri') {
+        const resolved = resolvePreviousFridaySource({ contract, podcastDir: root })
+        if (!resolved.source) {
+          state.status = 'WAITING_SOURCE'; state.observed_state = observed.state
+          state.errors = resolved.issues
+          state.next_action = '上一個 Friday 事件來源尚未可綁（見 errors）；零模型。上架對帳、registry 或上一個 Friday canonical register 修好後，同 window 下一 tick 可重試。'
+          persist(); return state
+        }
+        previousFriday = resolved.source
+      }
       await callModel('research', researchBriefText({
         root, episode: ep, airDate: entry.air_date, slotType: entry.slot_type, workspaceRoot,
         logRelative: `data/author-jobs/${ep}/attempt-${state.attempt}-${window.slug}-research.log`,
+        contextRelative: contextRelative('research'), previousFriday,
       }))
       observed = inspect({ podcastDir: root, episodeArg: ep, now })
       if (['RESEARCH_REQUIRED', 'RESEARCH_REPAIR_REQUIRED'].includes(observed.state)) {
@@ -482,7 +738,10 @@ export async function runAuthorJob({
 
     if (observed.state === 'WRITING_PREPARE_REQUIRED') {
       const logRelative = `data/author-jobs/${ep}/attempt-${state.attempt}-${window.slug}-prepare.log`
-      state.status = 'PREPARING'; state.phase = 'writing-prepare'; state.child = null; persist()
+      state.status = 'PREPARING'; state.phase = 'writing-prepare'; state.child = null
+      state.prepare_retries = (state.prepare_retries ?? 0) + 1
+      state.writing_prepare_pending = true
+      persist()
       openTransaction()
       const result = await handoff({
         podcastDir: root, episode: ep, phase: 'writing', log: safeFile(root, logRelative), runner,
@@ -497,9 +756,12 @@ export async function runAuthorJob({
       if (result.code !== 0) {
         state.status = 'PREPARE_FAILED'
         state.error = result.error ?? `exit ${result.code}`
-        state.next_action = `writing prepare 未通過（promote-friday-events／build-cowork-brief）；看 ${logRelative}。不重抓原料，不自動恢復。`
+        state.next_action = `writing prepare 未通過（promote-friday-events／build-cowork-brief）；看 ${logRelative}。不重抓原料、研究模型不重叫；${state.prepare_retries < 2 ? '本 window 下一 tick 最多補跑一次純程式 prepare。' : '本 window 已達兩次 prepare 上限，等 18:30 window 或交 Code 處理。'}`
         persist(); return state
       }
+      delete state.error
+      delete state.next_action
+      delete state.writing_prepare_pending
       observed = inspect({ podcastDir: root, episodeArg: ep, now })
       state.source_sha256.writing_brief = fingerprint(root, `${ep}/cowork/brief.writing.json`)
     }
@@ -521,6 +783,7 @@ export async function runAuthorJob({
       await callModel('writing', writingBriefText({
         root, episode: ep, airDate: entry.air_date, slotType: entry.slot_type, workspaceRoot,
         logRelative: `data/author-jobs/${ep}/attempt-${state.attempt}-${window.slug}-writing.log`,
+        contextRelative: contextRelative('writing'),
         rejection: state.pending_rejection ?? null,
       }))
       observed = inspect({ podcastDir: root, episodeArg: ep, now })
@@ -564,7 +827,9 @@ export async function runAuthorJob({
     if (!/^AUTHOR_(GROUP_ALIVE|CHILD_FAILED)$/u.test(error.message)) {
       state.status = 'AUTHOR_REPAIR_REQUIRED'
       state.error = error.message
-      state.next_action = '主筆流程中止，保留交易 marker 與現場，交 Code 核對；不自動接管、不重叫模型。'
+      state.next_action = (state.model_calls ?? 0) === 0 && !markerHeld
+        ? '模型尚未啟動；修好本輪輸入後可在同一 window 重試，未留下交易 marker。'
+        : '主筆流程中止，保留交易 marker 與現場，交 Code 核對；本 window 不重叫模型。'
       persist()
     }
     return state
@@ -598,7 +863,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
     const result = await runAuthorJob({ check: process.argv.includes('--check') })
     // launchd 的 author.out.log 供後續機器對帳；維持一行一筆 JSON。
     console.log(JSON.stringify(result))
-    if (!result.read_only && /FAILED|BLOCKED|STUCK|ALIVE|INTERRUPTED|REPAIR_REQUIRED|PRESENT|BUSY/u.test(result.status)) process.exitCode = 1
+    if (!result.read_only && /FAILED|BLOCKED|STUCK|ALIVE|INTERRUPTED|REPAIR_REQUIRED|PRESENT|BUSY|WAITING_DISK_SPACE/u.test(result.status)) process.exitCode = 1
   } catch (error) {
     console.error(`AUTHOR_JOB_BLOCKED ${error.message}`)
     process.exitCode = 2
