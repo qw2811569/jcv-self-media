@@ -72,5 +72,14 @@
       }
     }
   ],
-  "reviews": []
+  "reviews": [
+    {
+      "start_sequence": 1,
+      "end_sequence": 4,
+      "review_ref": {
+        "path": "data/strategy-evaluation/research-mainline-review-0001-0004-2026-09-26.json",
+        "sha256": "defb1895ee6bd2fdbd50bf06b03669116226ad0eb1105577cb5f8e43f57ffb78"
+      }
+    }
+  ]
 }

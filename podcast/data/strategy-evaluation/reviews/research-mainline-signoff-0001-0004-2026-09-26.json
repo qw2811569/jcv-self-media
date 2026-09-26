@@ -1,0 +1,24 @@
+{
+  "contract_version": "research-mainline-shadow-review-signoff-v1",
+  "strategy_id": "research-mainline-shadow-v1",
+  "range": {
+    "start_sequence": 1,
+    "end_sequence": 4
+  },
+  "reviewers": {
+    "codex": {
+      "correctness": 10,
+      "regression_safety": 10,
+      "coverage": 10,
+      "decision": "LGTM",
+      "statement": "依 Codex 獨立原文及 mutual Round 5，四筆已釘 settlement 與選股判定可重算；KEEP 只涵蓋 sequence 1–4 的選股／判定政策，不表示下一週日曆、自然排程或公開策略已通過。"
+    },
+    "claude": {
+      "correctness": 10,
+      "regression_safety": 10,
+      "coverage": 10,
+      "decision": "LGTM",
+      "statement": "同意 `review.decision.action=KEEP`，範圍只限 seq1–4 的 selection／verdict policy；不代表產線可靠，也不代表公開 live 策略通過（至少八個 informative divergence cohort 的條件未變）。"
+    }
+  }
+}

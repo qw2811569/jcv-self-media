@@ -1,0 +1,73 @@
+{
+  "contract_version": "research-mainline-shadow-review-v1",
+  "strategy_id": "research-mainline-shadow-v1",
+  "reviewed_at": "2026-09-26T06:23:40Z",
+  "range": {
+    "start_sequence": 1,
+    "end_sequence": 4,
+    "settled_weekly_count": 4
+  },
+  "policy_ref": {
+    "path": "data/strategy-evaluation/research-mainline-shadow-policy-v1.json",
+    "version": "research-mainline-shadow-v1",
+    "sha256": "43f188b3947675874fe4c286285675228f42fa2b7d345efe8eebd2e0530b5307"
+  },
+  "settlement_refs": [
+    {
+      "path": "ep52/research-mainline-shadow-settlement.json",
+      "sha256": "f878c43c89d1677273a2e99cdd5ceca791db56c7bf6b2603d058530506239be0"
+    },
+    {
+      "path": "ep54/research-mainline-shadow-settlement.json",
+      "sha256": "d143c9fdea379c10425bf933b4958e49b5b66cc2531147610b691ddc13e983d6"
+    },
+    {
+      "path": "ep56/research-mainline-shadow-settlement.json",
+      "sha256": "b1d2b621355eb4939487d0c6d8585b0a0e780d62a18781e8ad8e62e693c2962e"
+    },
+    {
+      "path": "ep58/research-mainline-shadow-settlement.json",
+      "sha256": "7de18fa997ebda7f2c731d885b44792173ca188473ce2e6ac53da6a0c874930a"
+    }
+  ],
+  "review_evidence_refs": {
+    "codex_memo": {
+      "path": "data/strategy-evaluation/reviews/research-mainline-codex-0001-0004-2026-09-26.md",
+      "sha256": "6d2c501615f0359fce13aa7d732fcded5b1e0276e715a2cab5701f4413790d35"
+    },
+    "claude_memo": {
+      "path": "data/strategy-evaluation/reviews/research-mainline-claude-0001-0004-2026-09-26.md",
+      "sha256": "f5b651d60f87206364a0c6ff30b464501cedc652e0b54fd98f3996552dcd9707"
+    },
+    "mutual_review": {
+      "path": "data/strategy-evaluation/reviews/research-mainline-mutual-0001-0004-2026-09-26.md",
+      "sha256": "ba7e7f881d5c71d7a6bae8e27a0541f5a3808316edd392212543e35fd48f1d83"
+    },
+    "signoff": {
+      "path": "data/strategy-evaluation/reviews/research-mainline-signoff-0001-0004-2026-09-26.json",
+      "sha256": "9eb40b9a8e3ae1e7657b0c1b9c8d9c1d4892ad74c125d9e49d44848897d8e992"
+    }
+  },
+  "metrics": {
+    "cohorts_closed_positions": 1,
+    "cohorts_closed_cash": 1,
+    "cohorts_missed_issuance": 2,
+    "cohorts_void_calendar": 0,
+    "cohorts_void_source": 0,
+    "stock_calls": 1,
+    "large_hits": 0,
+    "hits": 0,
+    "ties": 1,
+    "misses": 0,
+    "win_rate_pct": 0,
+    "win_rate_basis": "all_stock_calls_in_denominator_including_ties",
+    "summary": "四筆 WEEKLY 終局為持股結算 1、主動空手 1、漏發 2；唯一股票 call 判平手，契約勝率 0/1。漏發不改寫為空手，樣本不足以推論公開選股績效。未釘官方日曆的反事實不納入終局分類或效益估算。"
+  },
+  "decision": {
+    "action": "KEEP",
+    "rationale": "四週樣本沒有足夠證據改動事前選股或判定規則；兩次漏發屬交付失敗，須另修產線而不得事後補選股。KEEP 只結案 sequence 1–4 的歷史回顧，不解除下一週日曆政策、來源與自然排程的獨立發行門檻。",
+    "next_policy_ref": null,
+    "effective_from": null,
+    "retroactive": false
+  }
+}
