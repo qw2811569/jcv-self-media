@@ -41,11 +41,26 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  forecast-registry:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Validate prospective forecast registry and Git history
+        run: |
+          python3 .claude/skills/decision-calibration/scripts/test_validate_forecasts.py
+          python3 .claude/skills/decision-calibration/scripts/test_check_registry_commits.py
+          python3 .claude/skills/decision-calibration/scripts/check_registry_commits.py
+
   test:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
