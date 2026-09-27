@@ -11,8 +11,8 @@
 - `probability` 是事前判定題目成立的機率，範圍 0–1。`baseline_probability` 可填同時點預先固定的**另一條**簡單規則機率；預測本身就是該規則、或沒有不同基準時填 `null`，不可用事後樣本率回填。
 - `forecaster` 與 `rubric_version` 標記預測者及判準版本；`entity_id` 用於揭露同股或相關事件的相依性。`evidence_ref` 需能追溯原件。
 - **原稿不得含結果欄位**：`outcome`、`outcome_at`、`outcome_ref`、事後報酬或評分。結果揭曉後只能另存結果檔，不能回寫原稿；評估器日後只從原稿的 Git commit 讀取凍結欄位。
-- 登記列**只增不改，也不可刪**。每個 `id` 以它首次加入的 Git commit 為準；想更新看法就另開新 `id`、新 `recorded_at`。錯誤或撤回的預測仍保留原列，在事後結果檔標為作廢與理由，不得從樣本裡消失。
-- 預測 PR 從 `origin/main` 的**專用分支**建立，完成當日驗證、提交、推送、開 PR，並透過既有 `npm run pr:merge -- --pr <號碼> --require test --require forecast-registry --wait` **同日合併進 main**。既有合併工具會 squash；不能把分支上的舊 commit 日期當作 main 已封存。無法當日合併時，不在對話報出數字；保留原稿，後續進 main 時記入 `research/forecasts/voided.jsonl`，必要時另開當日新 `id` 和新原稿。作廢清單欄位為 `path`、`reason`（`late-main-entry` 或 `squash-or-rebase`）、`voided_at`，只准追加；作廢筆數永遠不進校準樣本。
-- 合併後跑 `check_registry_commits.py`：核對首次 commit 和 main 首次收錄的台北日期、事件截止日、原稿格式、同 id 跨檔衝突、同一路徑跨分支內容衝突，以及任何後續修改或刪除。保留 PR 連結、GitHub push／merge／Actions 的伺服器端時間見證；本機 Git 日期與整條歷史都可被偽造或 force-push，此 repo 目前不能啟用 branch protection。已關閉但未合併的預測 PR 也應列入外部審計母體，不能只看成功合併的樣本。沒有伺服器端見證的舊案不可補登成事前預測。
+- 登記列**只增不改，也不可刪**。每個 `id` 以它首次加入的 Git commit 為準；想更新看法就另開新 `id`、新 `recorded_at`。事後主觀撤回或猜錯仍應留在已登記預測母體並依預定口徑計分，不能稱作登記失效而剔除。客觀無法判定的題目另列原因及數量，不能悄悄消失。
+- 預測 PR 從 `origin/main` 的**專用分支**建立，完成當日驗證、提交、推送、開 PR，並透過既有 `npm run pr:merge -- --pr <號碼> --require test --require forecast-registry --wait` **同日合併進 main**。既有合併工具會 squash；不能把分支上的舊 commit 日期當作 main 已封存，也不能直接推 main。無法當日合併時，先在**同一支 PR** 追加作廢列並重跑 CI，才合併；不可沿用前一日的綠燈。作廢清單 `research/forecasts/voided.jsonl` 的欄位為 `path`、`reason`（固定 `late`）、`voided_at`，只准增加新列；因未按時封存的作廢筆數不進校準樣本，但須連同後來結果另列於稽核母體。必要時另開當日新 `id` 和新原稿，且事件尚未揭曉。
+- 合併後 `git fetch origin main`，跑 `check_registry_commits.py`：核對首次 commit 和 main 首次收錄的台北日期、main 收錄 commit 的 GitHub committer、原稿格式、同 id 跨檔衝突、可見歷史裡的同一路徑跨分支內容衝突，以及任何後續修改或刪除。再跑 `git diff --exit-code <登記 commit> origin/main -- research/forecasts/registry/<檔名>.jsonl`，確認這次原稿沒有被同名分支合併時吞掉；若有差異，不得報出機率，須另開唯一檔名重新登記。保留 PR 連結、GitHub push／merge／Actions 的伺服器端時間見證；committer 名稱、本機 Git 日期及歷史都可被偽造／force-push，此 repo 目前不能啟用 branch protection。已關閉但未合併的預測 PR 也應列入外部審計母體。沒有伺服器端見證的舊案不可補登成事前預測。
 
 對尚無二元結果的產業研究，保留現有 corpus 的分類、狀態與來源；不要為跑校準而捏造問題或機率。「轉 20／10／0」是證據成熟度，不是未來漲幅機率。

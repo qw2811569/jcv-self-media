@@ -12,7 +12,7 @@ from validate_forecasts import DATE, ROOT, _no_duplicate_keys, validate
 REGISTRY = "research/forecasts/registry/"
 VOIDED = "research/forecasts/voided.jsonl"
 TAIPEI = dt.timezone(dt.timedelta(hours=8))
-REASONS = {"squash-or-rebase", "late-main-entry"}
+REASONS = {"late"}
 
 
 def git(repo, *args):
@@ -28,7 +28,7 @@ def voided_paths(repo):
     for sha in versions:
         content = git(repo, "show", f"{sha}:{VOIDED}").decode("utf-8")
         lines = [line for line in content.split("\n") if line.strip()]
-        if lines[:len(previous)] != previous:
+        if len(set(lines)) != len(lines) or not set(previous) <= set(lines):
             raise ValueError("voided registry list must only append lines")
         previous = lines
     result = {}
@@ -103,7 +103,10 @@ def check(repo_root=None):
         committed = dt.datetime.fromtimestamp(commit_seconds, TAIPEI).date()
         if path not in main_entry:
             raise ValueError(f"registry has no first-parent main entry: {path}")
-        entry_seconds = int(git(repo, "show", "-s", "--format=%ct", main_entry[path]).decode().strip())
+        entry_seconds, entry_committer = git(repo, "show", "-s", "--format=%ct %ce", main_entry[path]).decode().split()
+        if entry_committer != "noreply@github.com":
+            raise ValueError(f"main entry of {path} was not created by a GitHub merge; direct pushes cannot seal a forecast")
+        entry_seconds = int(entry_seconds)
         entered = dt.datetime.fromtimestamp(entry_seconds, TAIPEI).date()
         content = original.decode("utf-8")
         file_date = dt.date.fromisoformat(Path(path).name[:10])
@@ -118,8 +121,7 @@ def check(repo_root=None):
             if identity in all_ids:
                 raise ValueError(f"duplicate forecast id across committed files: {identity}")
             all_ids.add(identity)
-        cause = ("squash-or-rebase" if committed != file_date else
-                 "late-main-entry" if entered != file_date or entered >= min(ends) else None)
+        cause = "late" if committed != file_date or entered != file_date else None
         if cause and voided.get(path) != cause:
             raise ValueError(f"invalid prospective registration ({cause}): {path}; record exact reason as voided")
         if not cause and path in voided:

@@ -27,19 +27,22 @@ class RegistryHistoryTest(unittest.TestCase):
             "baseline_probability": None, "evidence_ref": "official://report#p1",
         }
 
-    def git(self, *args, date=None):
+    def git(self, *args, date=None, github=True):
         env = os.environ.copy()
+        if github:
+            env["GIT_COMMITTER_NAME"] = "GitHub"
+            env["GIT_COMMITTER_EMAIL"] = "noreply@github.com"
         if date:
             stamp = date if "T" in date else f"{date}T12:00:00+08:00"
             env["GIT_AUTHOR_DATE"] = stamp
             env["GIT_COMMITTER_DATE"] = stamp
         return subprocess.run(["git", "-C", str(self.root), *args], check=True, capture_output=True, env=env)
 
-    def commit_forecast(self, date="2026-09-27"):
+    def commit_forecast(self, date="2026-09-27", github=True):
         self.folder.mkdir(parents=True, exist_ok=True)
         self.path.write_text(json.dumps(self.row, ensure_ascii=False) + "\n", encoding="utf-8")
         self.git("add", "research/forecasts/registry")
-        self.git("commit", "-qm", "register", date=date)
+        self.git("commit", "-qm", "register", date=date, github=github)
 
     def test_valid_same_day_first_commit(self):
         self.commit_forecast()
@@ -47,7 +50,7 @@ class RegistryHistoryTest(unittest.TestCase):
 
     def test_late_first_commit_is_rejected(self):
         self.commit_forecast("2026-09-29")
-        with self.assertRaisesRegex(ValueError, "squash-or-rebase"):
+        with self.assertRaisesRegex(ValueError, r"\(late\)"):
             check(self.root)
 
     def test_change_after_first_commit_is_rejected_even_if_restored(self):
@@ -102,12 +105,12 @@ class RegistryHistoryTest(unittest.TestCase):
 
     def test_squash_mistake_can_only_be_recovered_as_voided(self):
         self.commit_forecast("2026-09-28")
-        with self.assertRaisesRegex(ValueError, "squash-or-rebase"):
+        with self.assertRaisesRegex(ValueError, r"\(late\)"):
             check(self.root)
         voided = self.root / "research/forecasts/voided.jsonl"
         voided.write_text(json.dumps({
             "path": "research/forecasts/registry/2026-09-27-test.jsonl",
-            "reason": "squash-or-rebase", "voided_at": "2026-09-28",
+            "reason": "late", "voided_at": "2026-09-28",
         }) + "\n", encoding="utf-8")
         self.git("add", "research/forecasts/voided.jsonl")
         self.git("commit", "-qm", "void invalid registration", date="2026-09-28")
@@ -120,7 +123,7 @@ class RegistryHistoryTest(unittest.TestCase):
         self.commit_forecast()
         self.git("checkout", "-q", base)
         self.git("merge", "--no-ff", "-qm", "merge forecast", "forecast", date="2026-09-28")
-        with self.assertRaisesRegex(ValueError, "late-main-entry"):
+        with self.assertRaisesRegex(ValueError, r"\(late\)"):
             check(self.root)
 
     def test_same_day_squash_is_valid(self):
@@ -141,7 +144,7 @@ class RegistryHistoryTest(unittest.TestCase):
         self.git("checkout", "-q", base)
         self.git("merge", "--squash", "forecast")
         self.git("commit", "-qm", "squash forecast", date="2026-09-28")
-        with self.assertRaisesRegex(ValueError, "squash-or-rebase"):
+        with self.assertRaisesRegex(ValueError, r"\(late\)"):
             check(self.root)
 
     def test_parallel_additions_of_same_path_must_agree(self):
@@ -178,7 +181,7 @@ class RegistryHistoryTest(unittest.TestCase):
     def test_voided_list_cannot_be_rewritten(self):
         self.commit_forecast("2026-09-28")
         voided = self.root / "research/forecasts/voided.jsonl"
-        row = {"path": "research/forecasts/registry/2026-09-27-test.jsonl", "reason": "squash-or-rebase", "voided_at": "2026-09-28"}
+        row = {"path": "research/forecasts/registry/2026-09-27-test.jsonl", "reason": "late", "voided_at": "2026-09-28"}
         voided.write_text(json.dumps(row) + "\n", encoding="utf-8")
         self.git("add", "research/forecasts/voided.jsonl")
         self.git("commit", "-qm", "void", date="2026-09-28")
@@ -187,6 +190,121 @@ class RegistryHistoryTest(unittest.TestCase):
         self.git("commit", "-qm", "erase void", date="2026-09-29")
         with self.assertRaisesRegex(ValueError, "only append"):
             check(self.root)
+
+    def test_late_pr_check_and_squash_main_accept_the_same_void(self):
+        self.git("commit", "--allow-empty", "-qm", "base", date="2026-09-26")
+        base = self.git("branch", "--show-current").stdout.decode().strip()
+        self.git("checkout", "-qb", "forecast")
+        self.commit_forecast()
+        voided = self.root / "research/forecasts/voided.jsonl"
+        voided.write_text(json.dumps({
+            "path": "research/forecasts/registry/2026-09-27-test.jsonl",
+            "reason": "late", "voided_at": "2026-09-28",
+        }) + "\n", encoding="utf-8")
+        self.git("add", "research/forecasts/voided.jsonl")
+        self.git("commit", "-qm", "void late registration", date="2026-09-28")
+        self.git("checkout", "-q", base)
+        self.git("checkout", "-qb", "pr-check")
+        self.git("merge", "--no-ff", "-qm", "PR test merge", "forecast", date="2026-09-28")
+        self.assertEqual(check(self.root), 0)
+        self.git("checkout", "-q", base)
+        self.git("merge", "--squash", "forecast")
+        self.git("commit", "-qm", "GitHub squash", date="2026-09-28")
+        self.assertEqual(check(self.root), 0)
+
+    def test_direct_main_push_cannot_seal_old_local_commit(self):
+        self.git("commit", "--allow-empty", "-qm", "base", date="2026-09-26")
+        self.commit_forecast(github=False)
+        with self.assertRaisesRegex(ValueError, "GitHub merge"):
+            check(self.root)
+
+    def test_foxtrot_merge_cannot_seal_old_local_commit(self):
+        self.git("commit", "--allow-empty", "-qm", "base", date="2026-09-26")
+        base = self.git("branch", "--show-current").stdout.decode().strip()
+        self.git("checkout", "-qb", "other")
+        self.git("commit", "--allow-empty", "-qm", "new main work", date="2026-10-02")
+        self.git("checkout", "-q", base)
+        self.commit_forecast(github=False)
+        self.git("merge", "--no-ff", "-qm", "pull other", "other", date="2026-10-02")
+        with self.assertRaisesRegex(ValueError, "GitHub merge"):
+            check(self.root)
+
+    def test_valid_same_day_registration_cannot_be_voided(self):
+        self.commit_forecast()
+        voided = self.root / "research/forecasts/voided.jsonl"
+        voided.write_text(json.dumps({
+            "path": "research/forecasts/registry/2026-09-27-test.jsonl",
+            "reason": "late", "voided_at": "2026-09-27",
+        }) + "\n", encoding="utf-8")
+        self.git("add", "research/forecasts/voided.jsonl")
+        self.git("commit", "-qm", "wrong void", date="2026-09-27")
+        with self.assertRaisesRegex(ValueError, "cannot void"):
+            check(self.root)
+
+    def test_voided_list_rejects_unknown_path(self):
+        self.commit_forecast("2026-09-28")
+        voided = self.root / "research/forecasts/voided.jsonl"
+        voided.write_text(json.dumps({
+            "path": "research/forecasts/registry/2026-09-27-other.jsonl",
+            "reason": "late", "voided_at": "2026-09-28",
+        }) + "\n", encoding="utf-8")
+        self.git("add", "research/forecasts/voided.jsonl")
+        self.git("commit", "-qm", "unknown void", date="2026-09-28")
+        with self.assertRaisesRegex(ValueError, "unknown registry"):
+            check(self.root)
+
+    def test_voided_list_rejects_duplicate_path(self):
+        self.commit_forecast("2026-09-28")
+        row = {"path": "research/forecasts/registry/2026-09-27-test.jsonl", "reason": "late", "voided_at": "2026-09-28"}
+        voided = self.root / "research/forecasts/voided.jsonl"
+        voided.write_text(json.dumps(row) + "\n" + json.dumps({**row, "voided_at": "2026-09-29"}) + "\n", encoding="utf-8")
+        self.git("add", "research/forecasts/voided.jsonl")
+        self.git("commit", "-qm", "duplicate void", date="2026-09-29")
+        with self.assertRaisesRegex(ValueError, "duplicate voided path"):
+            check(self.root)
+
+    def test_voided_list_rejects_wrong_reason(self):
+        self.commit_forecast("2026-09-28")
+        voided = self.root / "research/forecasts/voided.jsonl"
+        row = {"path": "research/forecasts/registry/2026-09-27-test.jsonl", "reason": "winner", "voided_at": "2026-09-28"}
+        voided.write_text(json.dumps(row) + "\n", encoding="utf-8")
+        self.git("add", "research/forecasts/voided.jsonl")
+        self.git("commit", "-qm", "wrong reason", date="2026-09-28")
+        with self.assertRaisesRegex(ValueError, "voided reason"):
+            check(self.root)
+
+    def test_voided_list_rejects_invalid_date(self):
+        self.commit_forecast("2026-09-28")
+        voided = self.root / "research/forecasts/voided.jsonl"
+        row = {"path": "research/forecasts/registry/2026-09-27-test.jsonl", "reason": "late", "voided_at": "2026-02-30"}
+        voided.write_text(json.dumps(row) + "\n", encoding="utf-8")
+        self.git("add", "research/forecasts/voided.jsonl")
+        self.git("commit", "-qm", "bad date", date="2026-09-29")
+        with self.assertRaisesRegex(ValueError, "real ISO date"):
+            check(self.root)
+
+    def test_voided_list_rejects_unknown_field(self):
+        self.commit_forecast("2026-09-28")
+        voided = self.root / "research/forecasts/voided.jsonl"
+        row = {"path": "research/forecasts/registry/2026-09-27-test.jsonl", "reason": "late", "voided_at": "2026-09-28", "outcome": 1}
+        voided.write_text(json.dumps(row) + "\n", encoding="utf-8")
+        self.git("add", "research/forecasts/voided.jsonl")
+        self.git("commit", "-qm", "bad field", date="2026-09-28")
+        with self.assertRaisesRegex(ValueError, "must contain"):
+            check(self.root)
+
+    def test_uncommitted_voided_file_is_rejected(self):
+        self.commit_forecast()
+        voided = self.root / "research/forecasts/voided.jsonl"
+        voided.write_text('{"path":"research/forecasts/registry/fake.jsonl","reason":"late","voided_at":"2026-09-27"}\n', encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "uncommitted"):
+            check(self.root)
+
+    def test_multiple_rows_count_individually(self):
+        self.path.write_text("\n".join(json.dumps({**self.row, "id": f"f-{n}"}, ensure_ascii=False) for n in (1, 2)) + "\n", encoding="utf-8")
+        self.git("add", "research/forecasts/registry")
+        self.git("commit", "-qm", "register two", date="2026-09-27")
+        self.assertEqual(check(self.root), 2)
 
 
 if __name__ == "__main__":

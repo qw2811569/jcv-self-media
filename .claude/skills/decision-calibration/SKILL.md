@@ -18,7 +18,7 @@ description: 對大量新聞、法說、產業或個股做重複證據判定，�
 
 只有當預測在結果揭曉前已封存、問題有可觀測的二元結果、事件窗與判分方式預先固定，且有未拿來修改判準的留出樣本時，才做機率評估。樣本應含失敗、冷門及未入選例，不只挑成功案例；同股、同集團與重疊事件窗要揭露相依性。
 
-使用者要具體機率時，依 [事前預測登記格式](references/decision-ledger.md) 寫入機器可讀原稿。使用從 `origin/main` 建立的**專用預測分支**；從 self-media repo 根目錄執行 `python3 .claude/skills/decision-calibration/scripts/validate_forecasts.py research/forecasts/registry/<YYYY-MM-DD>-<slug>.jsonl`，於 `recorded_at` 台北日期**當天提交、推送、開 PR，並走既有 `npm run pr:merge` 同日合併進 main**。合併後在完整 main 歷史執行 `python3 .claude/skills/decision-calibration/scripts/check_registry_commits.py`。全部完成前，算出的機率只可寫入登記檔，**不得出現在任何對話文字，包括進度或受阻更正**；若做不到，只給研究順序、缺少的輸入及「尚未校準」。既有合併工具採 squash；只要 main 首次收錄日仍是登記日，且早於事件截止日，即可成為樣本。隔日才合併、重寫日期或漏登的原稿要保留並記入作廢清單，不可等結果揭曉後選擇是否併入。現在不計 Brier 或宣稱有勝率：尚無可供事後驗證的事前封存樣本。
+使用者要具體機率時，依 [事前預測登記格式](references/decision-ledger.md) 寫入機器可讀原稿。使用從 `origin/main` 建立的**專用預測分支**；從 self-media repo 根目錄執行 `python3 .claude/skills/decision-calibration/scripts/validate_forecasts.py research/forecasts/registry/<YYYY-MM-DD>-<slug>.jsonl`，於 `recorded_at` 台北日期**當天提交、推送、開 PR，並走既有 `npm run pr:merge` 同日合併進 main**。過了午夜，先在同一支 PR 追加 `reason: "late"` 的作廢列，再合併；不能沿用昨天的綠燈直接合併。合併後 `git fetch origin main`，在完整 main 歷史執行 `python3 .claude/skills/decision-calibration/scripts/check_registry_commits.py`，並以 `git diff --exit-code <登記 commit> origin/main -- <登記檔路徑>` 確認原稿沒有被同名分支吞掉。全部完成前，算出的機率只可寫入登記檔，**不得出現在任何對話文字，包括進度或受阻更正**；若做不到，只給研究順序、缺少的輸入及「尚未校準」。既有合併工具採 squash；main 首次收錄必須是 GitHub 產生的 commit，且台北日期仍是登記日。隔日才合併、重寫日期或漏登的原稿要保留並記入作廢清單，不可等結果揭曉後選擇是否併入。現在不計 Brier 或宣稱有勝率：尚無可供事後驗證的事前封存樣本。
 
 ## 輸出
 
