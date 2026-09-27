@@ -1,0 +1,22 @@
+name: Forecast registry on main
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  forecast-registry-main:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout full history
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Validate registry after main merge
+        run: |
+          python3 .claude/skills/decision-calibration/scripts/test_validate_forecasts.py
+          python3 .claude/skills/decision-calibration/scripts/test_check_registry_commits.py
+          python3 .claude/skills/decision-calibration/scripts/check_registry_commits.py
