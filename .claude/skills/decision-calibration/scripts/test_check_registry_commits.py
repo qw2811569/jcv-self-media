@@ -80,6 +80,16 @@ class RegistryHistoryTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "final date"):
             check(self.root)
 
+    def test_shallow_clone_cannot_claim_complete_history(self):
+        self.commit_forecast()
+        self.git("commit", "--allow-empty", "-qm", "next", date="2026-09-28")
+        other = tempfile.TemporaryDirectory()
+        self.addCleanup(other.cleanup)
+        clone = Path(other.name) / "shallow-copy"
+        subprocess.run(["git", "clone", "--quiet", "--depth", "1", f"file://{self.root}", str(clone)], check=True)
+        with self.assertRaisesRegex(ValueError, "full Git history"):
+            check(clone)
+
 
 if __name__ == "__main__":
     unittest.main()

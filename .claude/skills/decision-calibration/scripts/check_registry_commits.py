@@ -24,6 +24,8 @@ def check(repo_root=None):
     repo = Path(repo_root or ROOT).resolve()
     if git(repo, "rev-parse", "--show-toplevel").decode().strip() != str(repo):
         raise ValueError("registry check must run at the self-media repository root")
+    if git(repo, "rev-parse", "--is-shallow-repository").decode().strip() == "true":
+        raise ValueError("full Git history is required; shallow checkout cannot verify first commits")
     dirty = git(repo, "status", "--porcelain", "--", REGISTRY).decode()
     if dirty.strip():
         raise ValueError("registry has uncommitted changes; commit same day before using predictions")
