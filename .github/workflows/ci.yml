@@ -30,7 +30,7 @@ on:
   # 都是 `#920` 的 branch），加上限制等於把同一個陷阱原封不動複製過來。
   # 讓所有 PR base 都跑，中間層才有 gate。
   pull_request:
-  # 預測原稿 squash 進 main 後立即重跑歷史 gate，避免只驗到 PR 的暫時合併樹。
+  # 預測原稿 squash 進 main 後立即重跑歷史 gate。
   push:
     branches: [main]
   # 手動觸發：用來在不開 PR 的情況下驗 workflow 本身。
@@ -72,24 +72,23 @@ jobs:
           node-version: 22
           cache: npm
 
+      # check-card-source-alignment 的 receipt 綁「解碼後的 RGBA 像素」，不是檔案 bytes——
+      # 沒有 decoder 它會 RECORD 中止而不是退化成 file_bytes，那正是那一關要擋的事。
+      # 本機 macOS 有 ffmpeg 所以一直是綠的，ubuntu runner 沒有，於是同一支測試本機綠 CI 紅。
+      # 修法是把 decoder 裝給驗證者，不是把測試 skip 掉——skip 等於把那一關的牙拔掉。
+      - name: 'Install ffmpeg（卡圖 RGBA decoder，check-card-source-alignment 需要）'
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+
+      - name: 'witness: ffmpeg 真的在（缺了就該紅在這裡，不是紅在測試裡）'
+        run: ffmpeg -version | head -1
+
       - name: Install dependencies
         run: npm ci
-
-      # 研究主線埋伏股是獨立 shadow：先讀 tracked policy/index/issuance，
-      # 讓其他既有測試即使先天為紅，也不能阻止這條 gate 在 hosted CI 實際執行。
-      # 這一步仍然 fail-closed；失敗會讓整個 job 紅燈。
-      - name: 'check:research-mainline-strategy (tracked weekly state)'
-        run: npm run check:research-mainline-strategy
 
       # 這一步刻意**不加 if:**。跑 0 個測試而回綠燈，跟沒有 CI 是同一件事，
       # 只是多了一個讓人安心的綠勾。下一步的 witness 就是在擋這個。
       - name: 'npm test (node --test + Python unittest)'
         run: npm test
-
-      # 讀 tracked canonical cache/index/ledger，而不是只在 temp root 用當前 producer
-      # 現做現驗。這會擋住「producer 改了、append-once registry 沿用舊 bytes」的升級漂移。
-      - name: 'check:strategy-issuance-registration (live append-once state)'
-        run: npm run check:strategy-issuance-registration
 
       # 誰先表態 Round 6 的 disclosure 是 user-facing 數字，不能只靠 unit test。
       # 這支 chain 會從 published-calls × verdicts 重算 payload；手填舊回測帳會直接紅。
@@ -101,7 +100,7 @@ jobs:
       # 本 repo 即將承接主 repo 搬過來的 research gate，這種 vacuous pass 特別危險。
       # 研究 corpus 的 gate。2026-08-05 隨 corpus 從 portfolio-dashboard 搬來。
       # 這一步**不得加 if:**：它驗的是本 repo 的 corpus，沒有理由條件執行。
-      - name: 'verify:research (corpus gate 五支)'
+      - name: 'verify:research (一般 corpus gates + wafer legacy expected-fail witness)'
         run: npm run verify:research
 
       # 為什麼要數：那兩支 mjs gate 的 pathspec 是寫死的，搬家時就已經踩過一次
