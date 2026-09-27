@@ -18,7 +18,7 @@ description: 對大量新聞、法說、產業或個股做重複證據判定，�
 
 只有當預測在結果揭曉前已封存、問題有可觀測的二元結果、事件窗與判分方式預先固定，且有未拿來修改判準的留出樣本時，才做機率評估。樣本應含失敗、冷門及未入選例，不只挑成功案例；同股、同集團與重疊事件窗要揭露相依性。
 
-使用者要具體機率時，依 [事前預測登記格式](references/decision-ledger.md) 寫入機器可讀原稿，從 self-media repo 根目錄執行 `python3 .claude/skills/decision-calibration/scripts/validate_forecasts.py research/forecasts/registry/<YYYY-MM-DD>-<slug>.jsonl`，**當天提交 Git**，再跑 `python3 .claude/skills/decision-calibration/scripts/check_registry_commits.py`。兩項驗證及 commit 都完成後才可報機率。若做不到，**不輸出機率數字、區間或條件機率表**；只給研究順序、缺少的輸入及「尚未校準」。目前不計 Brier 或宣稱有勝率：尚無可供事後驗證的事前封存樣本。日後評估只能從首次提交的 Git 版本讀機率，不能從結果檔重新填入。
+使用者要具體機率時，依 [事前預測登記格式](references/decision-ledger.md) 寫入機器可讀原稿，從 self-media repo 根目錄執行 `python3 .claude/skills/decision-calibration/scripts/validate_forecasts.py research/forecasts/registry/<YYYY-MM-DD>-<slug>.jsonl`，**當天提交 Git**，再跑 `python3 .claude/skills/decision-calibration/scripts/check_registry_commits.py`。兩項驗證及 commit 都完成後才可報機率。算出的機率在這三步完成前只可寫入登記檔，**不得出現在任何對話文字，包括進度或受阻更正**；若做不到，只給研究順序、缺少的輸入及「尚未校準」。含登記檔的 PR 必須保留原 commit，以 merge commit 合併；不可 squash 或 rebase。若誤用而使原始 commit 消失，將該筆記入作廢清單，不能納入績效。現在不計 Brier 或宣稱有勝率：尚無可供事後驗證的事前封存樣本。
 
 ## 輸出
 

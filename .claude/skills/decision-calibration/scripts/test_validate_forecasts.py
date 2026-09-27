@@ -114,6 +114,13 @@ class ForecastRegistryTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "final date"):
             module.validate(self.path, TODAY, self.temp.name)
 
+    def test_question_with_multiple_dates_uses_final_date_as_deadline(self):
+        self.write({**self.row, "question": "相對於 2026-09-25，2027-06-30 前是否過半？", "probability": 0})
+        self.assertEqual(module.validate(self.path, TODAY, self.temp.name), 1)
+        self.write({**self.row, "question": "2027-06-30 前是否高於 2026-09-25？"})
+        with self.assertRaisesRegex(ValueError, "final date"):
+            module.validate(self.path, TODAY, self.temp.name)
+
     def test_rejects_outside_repository_and_cross_file_duplicate(self):
         self.write()
         with self.assertRaisesRegex(ValueError, "inside the self-media"):
@@ -122,6 +129,14 @@ class ForecastRegistryTest(unittest.TestCase):
         other.write_text(json.dumps({**self.row, "probability": 0.9}, ensure_ascii=False) + "\n", encoding="utf-8")
         with self.assertRaisesRegex(ValueError, "across files"):
             module.validate(self.path, TODAY, self.temp.name)
+
+    def test_rejects_nested_registry_with_same_directory_names(self):
+        nested = Path(self.temp.name) / "podcast/research/forecasts/registry"
+        nested.mkdir(parents=True)
+        bad = nested / self.path.name
+        bad.write_text(json.dumps(self.row, ensure_ascii=False) + "\n", encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "path must end"):
+            module.validate(bad, TODAY, self.temp.name)
 
     def test_unicode_line_separator_is_part_of_question(self):
         self.write({**self.row, "question": "第一段\u2028第二段，2027-06-30 前是否過半？"})

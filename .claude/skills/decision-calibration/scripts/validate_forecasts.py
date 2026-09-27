@@ -45,10 +45,8 @@ def validate(path, today=None, repo_root=None, content=None):
     if not path.is_relative_to(repo_root):
         raise ValueError("registry must be inside the self-media repository")
     match = FILENAME.fullmatch(path.name)
-    if path.parent.name != "registry" or not match:
+    if path.parent != repo_root / "research" / "forecasts" / "registry" or not match:
         raise ValueError("path must end in research/forecasts/registry/YYYY-MM-DD-slug.jsonl")
-    if path.parent.parent.name != "forecasts" or path.parent.parent.parent.name != "research":
-        raise ValueError("registry must be under research/forecasts")
     if _date(match.group(1), "filename date") != today:
         raise ValueError("registry filename date must be today in Asia/Taipei")
     ids = set()
@@ -118,7 +116,7 @@ def main():
     except (ValueError, OSError) as exc:
         print(f"INVALID: {exc}", file=sys.stderr)
         return 2
-    print(f"VALID prospective registry: {count} forecast(s); commit before event_end")
+    print(f"VALID prospective registry: {count} forecast(s); commit today (Asia/Taipei), then run check_registry_commits.py")
     return 0
 
 
