@@ -1,6 +1,6 @@
 # 事前預測登記格式
 
-研究分類沿用 `research/PLAYBOOK.md` 的 claim ledger。只有要宣稱**機率**的二元預測才另開登記原稿。原稿放在 self-media repo 的 `research/forecasts/registry/<YYYY-MM-DD>-<slug>.jsonl`，每行一題，**必須在 `recorded_at` 當天（Asia/Taipei）提交 Git**。檔名日期與 `recorded_at` 相同。下列數字純屬格式示意，不是實際預測，也不可提交當作樣本：
+研究分類沿用 `research/PLAYBOOK.md` 的 claim ledger。只有要宣稱**機率**的二元預測才另開登記原稿。原稿放在 self-media repo 的 `research/forecasts/registry/<YYYY-MM-DD>-<slug>.jsonl`，每行一題，**必須在 `recorded_at` 當天（Asia/Taipei）提交 Git，並在同一天進入 main**。檔名日期與 `recorded_at` 相同。下列數字純屬格式示意，不是實際預測，也不可提交當作樣本：
 
 ```json
 {"id":"example-001","entity_id":"0000","forecaster":"human-rubric-v1","rubric_version":"v1","question":"2027-06-30 前新業務營收占比是否過半？","decision_as_of":"2026-09-27","recorded_at":"2026-09-27","event_end":"2027-06-30","probability":0.65,"baseline_probability":null,"evidence_ref":"official://example-report#p4"}
@@ -12,7 +12,7 @@
 - `forecaster` 與 `rubric_version` 標記預測者及判準版本；`entity_id` 用於揭露同股或相關事件的相依性。`evidence_ref` 需能追溯原件。
 - **原稿不得含結果欄位**：`outcome`、`outcome_at`、`outcome_ref`、事後報酬或評分。結果揭曉後只能另存結果檔，不能回寫原稿；評估器日後只從原稿的 Git commit 讀取凍結欄位。
 - 登記列**只增不改，也不可刪**。每個 `id` 以它首次加入的 Git commit 為準；想更新看法就另開新 `id`、新 `recorded_at`。錯誤或撤回的預測仍保留原列，在事後結果檔標為作廢與理由，不得從樣本裡消失。
-- 含登記檔的 PR **只能用保留原始 commit 的 merge commit 合併**；提交登記後不得 rebase 或 squash。正常內容 PR 可照原流程。若誤用 squash／rebase，原始 commit 不在 main 歷史，該筆登記必須進入 `research/forecasts/voided.jsonl`，欄位為 `path`、`reason`、`voided_at`；作廢清單只准追加，檢查器仍守原稿只增不改，作廢筆數永遠不進校準樣本。
-- 提交後跑 `check_registry_commits.py`：核對首次 commit 的台北日期、原稿格式、同 id 跨檔衝突，以及任何後續修改或刪除。保留原始 commit SHA 與 PR 連結；沒有這份見證的舊案不可補登成事前預測。本機 Git 日期與整條歷史都可被偽造或 force-push；此 repo 目前不能啟用 branch protection。對外績效須另核對 GitHub PR／Actions 的伺服器端紀錄。
+- 預測 PR 從 `origin/main` 的**專用分支**建立，完成當日驗證、提交、推送、開 PR，並透過既有 `npm run pr:merge -- --pr <號碼> --require test --require forecast-registry --wait` **同日合併進 main**。既有合併工具會 squash；不能把分支上的舊 commit 日期當作 main 已封存。無法當日合併時，不在對話報出數字；保留原稿，後續進 main 時記入 `research/forecasts/voided.jsonl`，必要時另開當日新 `id` 和新原稿。作廢清單欄位為 `path`、`reason`（`late-main-entry` 或 `squash-or-rebase`）、`voided_at`，只准追加；作廢筆數永遠不進校準樣本。
+- 合併後跑 `check_registry_commits.py`：核對首次 commit 和 main 首次收錄的台北日期、事件截止日、原稿格式、同 id 跨檔衝突、同一路徑跨分支內容衝突，以及任何後續修改或刪除。保留 PR 連結、GitHub push／merge／Actions 的伺服器端時間見證；本機 Git 日期與整條歷史都可被偽造或 force-push，此 repo 目前不能啟用 branch protection。已關閉但未合併的預測 PR 也應列入外部審計母體，不能只看成功合併的樣本。沒有伺服器端見證的舊案不可補登成事前預測。
 
 對尚無二元結果的產業研究，保留現有 corpus 的分類、狀態與來源；不要為跑校準而捏造問題或機率。「轉 20／10／0」是證據成熟度，不是未來漲幅機率。

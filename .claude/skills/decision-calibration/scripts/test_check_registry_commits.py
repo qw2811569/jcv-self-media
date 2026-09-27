@@ -36,6 +36,7 @@ class RegistryHistoryTest(unittest.TestCase):
         return subprocess.run(["git", "-C", str(self.root), *args], check=True, capture_output=True, env=env)
 
     def commit_forecast(self, date="2026-09-27"):
+        self.folder.mkdir(parents=True, exist_ok=True)
         self.path.write_text(json.dumps(self.row, ensure_ascii=False) + "\n", encoding="utf-8")
         self.git("add", "research/forecasts/registry")
         self.git("commit", "-qm", "register", date=date)
@@ -46,7 +47,7 @@ class RegistryHistoryTest(unittest.TestCase):
 
     def test_late_first_commit_is_rejected(self):
         self.commit_forecast("2026-09-29")
-        with self.assertRaisesRegex(ValueError, "squash/rebase"):
+        with self.assertRaisesRegex(ValueError, "squash-or-rebase"):
             check(self.root)
 
     def test_change_after_first_commit_is_rejected_even_if_restored(self):
@@ -101,7 +102,7 @@ class RegistryHistoryTest(unittest.TestCase):
 
     def test_squash_mistake_can_only_be_recovered_as_voided(self):
         self.commit_forecast("2026-09-28")
-        with self.assertRaisesRegex(ValueError, "squash/rebase"):
+        with self.assertRaisesRegex(ValueError, "squash-or-rebase"):
             check(self.root)
         voided = self.root / "research/forecasts/voided.jsonl"
         voided.write_text(json.dumps({
@@ -112,14 +113,50 @@ class RegistryHistoryTest(unittest.TestCase):
         self.git("commit", "-qm", "void invalid registration", date="2026-09-28")
         self.assertEqual(check(self.root), 0)
 
-    def test_merge_commit_preserves_first_registration_date(self):
+    def test_late_merge_is_void_even_when_branch_commit_was_on_time(self):
         self.git("commit", "--allow-empty", "-qm", "base", date="2026-09-26")
         base = self.git("branch", "--show-current").stdout.decode().strip()
         self.git("checkout", "-qb", "forecast")
         self.commit_forecast()
         self.git("checkout", "-q", base)
         self.git("merge", "--no-ff", "-qm", "merge forecast", "forecast", date="2026-09-28")
+        with self.assertRaisesRegex(ValueError, "late-main-entry"):
+            check(self.root)
+
+    def test_same_day_squash_is_valid(self):
+        self.git("commit", "--allow-empty", "-qm", "base", date="2026-09-26")
+        base = self.git("branch", "--show-current").stdout.decode().strip()
+        self.git("checkout", "-qb", "forecast")
+        self.commit_forecast()
+        self.git("checkout", "-q", base)
+        self.git("merge", "--squash", "forecast")
+        self.git("commit", "-qm", "squash forecast", date="2026-09-27")
         self.assertEqual(check(self.root), 1)
+
+    def test_late_squash_is_void(self):
+        self.git("commit", "--allow-empty", "-qm", "base", date="2026-09-26")
+        base = self.git("branch", "--show-current").stdout.decode().strip()
+        self.git("checkout", "-qb", "forecast")
+        self.commit_forecast()
+        self.git("checkout", "-q", base)
+        self.git("merge", "--squash", "forecast")
+        self.git("commit", "-qm", "squash forecast", date="2026-09-28")
+        with self.assertRaisesRegex(ValueError, "squash-or-rebase"):
+            check(self.root)
+
+    def test_parallel_additions_of_same_path_must_agree(self):
+        self.git("commit", "--allow-empty", "-qm", "base", date="2026-09-26")
+        base = self.git("branch", "--show-current").stdout.decode().strip()
+        self.git("checkout", "-qb", "forecast-a")
+        self.commit_forecast()
+        self.git("checkout", "-q", base)
+        self.git("checkout", "-qb", "forecast-b")
+        self.row["probability"] = 0.9
+        self.commit_forecast()
+        self.git("checkout", "-q", "forecast-a")
+        self.git("merge", "--no-ff", "-s", "ours", "-qm", "merge alternate", "forecast-b", date="2026-09-27")
+        with self.assertRaisesRegex(ValueError, "different content across branches"):
+            check(self.root)
 
     def test_same_id_in_two_committed_files_is_rejected(self):
         self.commit_forecast()
