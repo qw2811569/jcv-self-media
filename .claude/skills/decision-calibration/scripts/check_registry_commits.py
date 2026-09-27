@@ -105,7 +105,7 @@ def check(repo_root=None):
             raise ValueError(f"registry has no first-parent main entry: {path}")
         entry_seconds, entry_committer = git(repo, "show", "-s", "--format=%ct %ce", main_entry[path]).decode().split()
         if entry_committer != "noreply@github.com":
-            raise ValueError(f"main entry of {path} was not created by a GitHub merge; direct pushes cannot seal a forecast")
+            raise ValueError(f"main entry of {path} is not a GitHub-created commit; local commits cannot seal a forecast")
         entry_seconds = int(entry_seconds)
         entered = dt.datetime.fromtimestamp(entry_seconds, TAIPEI).date()
         content = original.decode("utf-8")

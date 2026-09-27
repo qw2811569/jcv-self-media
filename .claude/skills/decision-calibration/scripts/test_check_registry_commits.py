@@ -215,7 +215,7 @@ class RegistryHistoryTest(unittest.TestCase):
     def test_direct_main_push_cannot_seal_old_local_commit(self):
         self.git("commit", "--allow-empty", "-qm", "base", date="2026-09-26")
         self.commit_forecast(github=False)
-        with self.assertRaisesRegex(ValueError, "GitHub merge"):
+        with self.assertRaisesRegex(ValueError, "GitHub-created"):
             check(self.root)
 
     def test_foxtrot_merge_cannot_seal_old_local_commit(self):
@@ -226,7 +226,7 @@ class RegistryHistoryTest(unittest.TestCase):
         self.git("checkout", "-q", base)
         self.commit_forecast(github=False)
         self.git("merge", "--no-ff", "-qm", "pull other", "other", date="2026-10-02")
-        with self.assertRaisesRegex(ValueError, "GitHub merge"):
+        with self.assertRaisesRegex(ValueError, "GitHub-created"):
             check(self.root)
 
     def test_valid_same_day_registration_cannot_be_voided(self):
