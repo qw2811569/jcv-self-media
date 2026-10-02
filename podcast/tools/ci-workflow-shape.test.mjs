@@ -26,6 +26,32 @@ const workflowPath = path.join(repoRoot, '.github/workflows/ci.yml')
 
 const readWorkflow = () => readFileSync(workflowPath, 'utf8')
 
+/** 取 `run:` 那行所屬 step 的完整區塊（從 `- name:` 到下一個 step 前） */
+const stepBlock = (src, runLine) => {
+  const lines = src.split('\n')
+  const idx = lines.findIndex((l) => l.includes(runLine))
+  assert.notEqual(idx, -1, `ci.yml 找不到 ${runLine}`)
+  let start = idx
+  while (start > 0 && !/^\s*- name:/.test(lines[start])) start -= 1
+  let end = idx + 1
+  while (end < lines.length && !/^\s*- name:/.test(lines[end]) && !/^\s*#/.test(lines[end])) end += 1
+  return lines.slice(start, end).join('\n')
+}
+
+// 唯一允許的 if:。它不會讓 gate 少跑，反而讓 gate 在前一步紅燈時**照樣執行**；
+// 其他任何條件（`false`、`github.event_name == …`、`!cancelled() && …`）都可能讓某些 run 不驗。
+const ALWAYS_RUN_IF = /^\s*if: \$\{\{ !cancelled\(\) \}\}\s*$/
+const ALWAYS_RUN_IF_MULTILINE = /^\s*if: \$\{\{ !cancelled\(\) \}\}\s*$/m
+
+const assertNotDowngraded = (block, label) => {
+  const ifLines = block.split('\n').filter((l) => /^\s*if:/.test(l))
+  assert.ok(
+    ifLines.every((l) => ALWAYS_RUN_IF.test(l)),
+    `${label} 帶了 \`if: \${{ !cancelled() }}\` 以外的 if:`,
+  )
+  assert.doesNotMatch(block, /continue-on-error/, `${label} 帶了 continue-on-error`)
+}
+
 /** 抓 `on:` 區塊（到下一個頂層 key 為止） */
 const onBlock = (src) => {
   const lines = src.split('\n')
@@ -83,14 +109,8 @@ test('research corpus gate 有接進 CI，且沒被 if: 關掉', () => {
   assert.match(src, /run: npm run verify:research/, 'CI 沒有跑 verify:research')
   assert.match(src, /corpus gate 的掃描集合不得為零/, '少了非零覆蓋 witness')
 
-  // 那個 step 不得帶 if:——帶了就等於「某些 PR 不驗 corpus」，而那不會有人發現
-  const lines = src.split('\n')
-  const idx = lines.findIndex((l) => l.includes('npm run verify:research'))
-  let start = idx
-  while (start > 0 && !/^\s*- name:/.test(lines[start])) start -= 1
-  const block = lines.slice(start, idx + 1).join('\n')
-  assert.doesNotMatch(block, /^\s*if:/m, 'verify:research 帶了 if:')
-  assert.doesNotMatch(block, /continue-on-error/, 'verify:research 帶了 continue-on-error')
+  // 那個 step 不得帶會讓它少跑的 if:——帶了就等於「某些 PR 不驗 corpus」，而那不會有人發現
+  assertNotDowngraded(stepBlock(src, 'npm run verify:research'), 'verify:research')
 })
 
 test('strategy issuance live-state gate 有接進 CI，且沒被條件降級', () => {
@@ -100,13 +120,10 @@ test('strategy issuance live-state gate 有接進 CI，且沒被條件降級', (
     /run: npm run check:strategy-issuance-registration/,
     'CI 沒有讀 tracked canonical issuance state',
   )
-  const lines = src.split('\n')
-  const idx = lines.findIndex((line) => line.includes('npm run check:strategy-issuance-registration'))
-  let start = idx
-  while (start > 0 && !/^\s*- name:/.test(lines[start])) start -= 1
-  const block = lines.slice(start, idx + 1).join('\n')
-  assert.doesNotMatch(block, /^\s*if:/m, 'strategy issuance gate 帶了 if:')
-  assert.doesNotMatch(block, /continue-on-error/, 'strategy issuance gate 帶了 continue-on-error')
+  assertNotDowngraded(
+    stepBlock(src, 'npm run check:strategy-issuance-registration'),
+    'strategy issuance gate',
+  )
 
   const pkg = JSON.parse(readFileSync(path.join(repoRoot, 'package.json'), 'utf8'))
   assert.equal(
@@ -141,6 +158,29 @@ test('research-mainline tracked-state gate 有接進 CI、先於 npm test，且�
     pkg.scripts['check:research-mainline-strategy'],
     'node podcast/tools/check-research-mainline-strategy.mjs --all',
   )
+})
+
+test('第一個 gate 之後的每一步都帶 `if: ${{ !cancelled() }}`——前一步紅燈不得讓後面整組跳過', () => {
+  // 2026-10-02：research-mainline 等 EP60 結算而紅，後面六步全被 skipped，
+  // npm test 一條都沒在 hosted CI 跑過；補上 !cancelled() 後才看到 121 條既存紅燈。
+  // 拿掉任何一步的 !cancelled()，那一步就會回到「前面紅它就消失」的狀態。
+  const src = readWorkflow()
+  // 只看 test job：其他 job（如另起的獨立檢查）有自己的依賴關係，不套這條。
+  const jobs = src.slice(src.indexOf('\njobs:'))
+  const testStart = jobs.indexOf('\n  test:')
+  assert.notEqual(testStart, -1, '找不到 test job')
+  const rest = jobs.slice(testStart + 1)
+  const nextJob = rest.slice(1).search(/\n {2}[A-Za-z_][\w-]*:\s*\n/)
+  const testJob = nextJob === -1 ? rest : rest.slice(0, nextJob + 1)
+  const steps = testJob.slice(testJob.indexOf('\n    steps:')).split(/\n(?= *- name:)/).slice(1)
+  const first = steps.findIndex((s) => s.includes('run: npm run check:research-mainline-strategy'))
+  assert.notEqual(first, -1, '找不到第一個 gate step')
+  const later = steps.slice(first + 1)
+  assert.ok(later.length >= 6, `第一個 gate 之後只找到 ${later.length} 步，step 切分可能壞了`)
+  for (const step of later) {
+    const name = step.match(/- name:\s*(.+)/)?.[1] ?? '?'
+    assert.match(step, ALWAYS_RUN_IF_MULTILINE, `${name} 沒帶 if: \${{ !cancelled() }}`)
+  }
 })
 
 test('package.json 的 verify:research 涵蓋五支 gate', () => {
