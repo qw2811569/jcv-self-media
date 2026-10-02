@@ -7,7 +7,8 @@ import os from 'node:os'
 import path from 'node:path'
 
 import { listTranscriptCandidates, readTranscriptAuthority, selectTranscript } from './transcript-authority.mjs'
-import { resolvePriorActualTranscript } from '../build-cowork-brief.mjs'
+import { freezeBoundMethods, readBoundMethodSnapshots } from './bound-method-snapshots.mjs'
+import { resolvePriorActualTranscript, selectPriorTranscriptPath } from '../build-cowork-brief.mjs'
 
 // 每個 expected SHA 都由測試從自己寫進去的 bytes 算，不讀被測程式的輸出。
 const sha = (text) => crypto.createHash('sha256').update(Buffer.from(text)).digest('hex')
@@ -35,13 +36,19 @@ const receiptFor = (rows) => JSON.stringify({
   outputs: rows.map(([role, rel, text]) => ({ role, path: rel, sha256: sha(text), bytes: Buffer.byteLength(text) })),
 })
 
-test('沒有權威：同 bytes 的別名算一份，直接用；EP61 消費者拿到它', (t) => {
+test('沒有權威：同 bytes 的別名算一份，但唯一一份也不是已選定，EP61 照樣擋下（Codex R9 N5）', (t) => {
   const f = fixture(t)
   f.write('ep60/ep60.mlx-turbo.txt', MLX)
   f.write('ep60/EP60.txt', MLX)
   const groups = listTranscriptCandidates(f.root, 'ep60')
   assert.deepEqual(groups, [{ sha256: sha(MLX), bytes: Buffer.byteLength(MLX), paths: ['ep60/EP60.txt', 'ep60/ep60.mlx-turbo.txt'], review_status: 'unknown', provenance: null }])
-  assert.equal(resolvePriorActualTranscript(f.root, f.contract('61')), 'ep60/EP60.txt')
+  assert.throws(() => resolvePriorActualTranscript(f.root, f.contract('61')), (error) => {
+    assert.match(error.message, /尚未明文選定（候選 1 份，同 bytes 已合併）/u)
+    assert.ok(error.message.includes(`ep60/EP60.txt＝ep60/ep60.mlx-turbo.txt sha256=${sha(MLX)} review_status=unknown`), error.message)
+    return true
+  })
+  // EP60 以前不回溯收緊：照舊分層直接用。
+  assert.equal(resolvePriorActualTranscript(f.root, f.contract('60')), 'ep60/EP60.txt')
 })
 
 test('沒有權威：內容不同的兩份就擋下，列出 SHA 與 review_status，不依檔名猜', (t) => {
@@ -50,7 +57,7 @@ test('沒有權威：內容不同的兩份就擋下，列出 SHA 與 review_stat
   f.write('ep60/ep60-逐字稿.md', MD)
   f.write('ep60/transcript-receipt.json', receiptFor([['transcript_markdown', 'ep60/ep60-逐字稿.md', MD]]))
   assert.throws(() => resolvePriorActualTranscript(f.root, f.contract('61')), (error) => {
-    assert.match(error.message, /有 2 份內容不同的候選，須明確選擇/u)
+    assert.match(error.message, /尚未明文選定（候選 2 份/u)
     assert.ok(error.message.includes(`ep60/ep60-逐字稿.md sha256=${sha(MD)} review_status=asr_draft`), error.message)
     assert.ok(error.message.includes(`ep60/ep60.mlx-turbo.txt sha256=${sha(MLX)} review_status=unknown`), error.message)
     assert.match(error.message, /select-prior-transcript\.mjs ep60/u)
@@ -142,4 +149,57 @@ test('CLI：--list 印候選；選定後印 generation 與 review_status', (t) =
   const again = run('--path', 'ep60/ep60.mlx-turbo.txt', '--sha256', sha(MLX), '--reason', '再選', '--by', 'Claude')
   assert.equal(again.status, 1)
   assert.match(again.stderr, /rebind，第三步尚未實作/u)
+})
+
+
+test('N5 營運流程：唯一候選先擋下→明文選定→research 凍結→之後原檔被改、旁邊多 ASR，writing 讀的仍是凍結那份', (t) => {
+  const f = fixture(t)
+  f.write('ep60/ep60-逐字稿.md', MD)
+  assert.throws(() => resolvePriorActualTranscript(f.root, f.contract('61')), /尚未明文選定/u)
+  selectTranscript({ podcastDir: f.root, episode: 'ep60', path: 'ep60/ep60-逐字稿.md', sha256: sha(MD), reason: '唯一一份，ASR 初稿', selectedBy: 'Claude' })
+  const chosen = resolvePriorActualTranscript(f.root, f.contract('61'))
+  assert.equal(chosen, 'ep60/ep60-逐字稿.md')
+  fs.mkdirSync(path.join(f.root, 'ep61/cowork'), { recursive: true })
+  f.write('editorial-method.md', 'method\n')
+  const brief = { episode: 'ep61', phase: 'research', required_inputs: [
+    { role: 'editorial_method', path: 'editorial-method.md', sha256: sha('method\n'), bytes: 7, producer_lane: 'none' },
+    { role: 'prior_actual_transcript', path: chosen, sha256: sha(MD), bytes: Buffer.byteLength(MD), producer_lane: 'none' },
+  ] }
+  f.write('ep61/cowork/brief.research.json', `${JSON.stringify(brief)}\n`)
+  const briefSha256 = crypto.createHash('sha256').update(fs.readFileSync(path.join(f.root, 'ep61/cowork/brief.research.json'))).digest('hex')
+  assert.equal(freezeBoundMethods({ podcastDir: f.root, episode: 'ep61', briefSha256 }).input_count, 2)
+  f.write('ep60/EP60.txt', 'later ASR\n')
+  const manifest = readBoundMethodSnapshots({ podcastDir: f.root, episode: 'ep61', briefSha256 })
+  const frozenMethods = new Map(manifest.inputs.map((input) => [input.role, input]))
+  const frozen = frozenMethods.get('prior_actual_transcript')
+  assert.equal(selectPriorTranscriptPath({ root: f.root, contract: {}, frozenMethods, resolve: () => { throw Error('已凍結不得重挑') } }), chosen)
+  assert.equal(fs.readFileSync(path.join(f.root, frozen.snapshot_path), 'utf8'), MD)
+})
+
+test('N7：選擇收據寫出後、指標 link 前故障：同一操作重試會補完；不同選擇不得接管', (t) => {
+  const f = fixture(t)
+  f.write('ep60/ep60.mlx-turbo.txt', MLX)
+  f.write('ep60/ep60-逐字稿.md', MD)
+  const same = { podcastDir: f.root, episode: 'ep60', path: 'ep60/ep60.mlx-turbo.txt', sha256: sha(MLX), reason: '整集最完整', selectedBy: 'Claude' }
+  const link = t.mock.method(fs, 'linkSync', () => { const error = Error('EIO'); error.code = 'EIO'; throw error })
+  assert.throws(() => selectTranscript(same), /EIO/u)
+  link.mock.restore()
+  assert.ok(fs.existsSync(path.join(f.root, 'ep60/transcript-selection.g1.json')))
+  assert.equal(fs.existsSync(path.join(f.root, 'ep60/transcript-authority.json')), false)
+  assert.deepEqual(fs.readdirSync(path.join(f.root, 'ep60')).filter((name) => name.endsWith('.tmp')), [], '暫存指標不得殘留')
+  assert.throws(() => resolvePriorActualTranscript(f.root, f.contract('61')), /POINTER_MISSING/u)
+  const selectionBytes = fs.readFileSync(path.join(f.root, 'ep60/transcript-selection.g1.json'))
+  for (const other of [
+    { ...same, path: 'ep60/ep60-逐字稿.md', sha256: sha(MD) },
+    { ...same, reason: '換個理由' },
+    { ...same, selectedBy: 'Codex' },
+  ]) {
+    assert.throws(() => selectTranscript(other), /INCOMPLETE_OTHER_SELECTION/u)
+  }
+  assert.deepEqual(fs.readFileSync(path.join(f.root, 'ep60/transcript-selection.g1.json')), selectionBytes)
+  const done = selectTranscript(same)
+  assert.deepEqual([done.generation, done.path], [1, 'ep60/ep60.mlx-turbo.txt'])
+  assert.deepEqual(fs.readFileSync(path.join(f.root, 'ep60/transcript-selection.g1.json')), selectionBytes, '補完不得重寫選擇收據')
+  assert.equal(resolvePriorActualTranscript(f.root, f.contract('61')), 'ep60/ep60.mlx-turbo.txt')
+  assert.throws(() => selectTranscript(same), /TRANSCRIPT_AUTHORITY_EXISTS/u)
 })

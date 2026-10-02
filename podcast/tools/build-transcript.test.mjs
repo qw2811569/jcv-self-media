@@ -367,3 +367,35 @@ test('逐字稿收據：上架音檔來源有 path／SHA 就綁上；實檔 SHA 
     assert.deepEqual(readFileSync(path.join(ep, 'ep99-逐字稿.md')), mdBefore, '驗不過時正文不得先被新 SRT 覆寫')
   } finally { rmSync(root, { recursive: true, force: true }) }
 })
+
+
+test('N6：--audio 不能繞過上架音檔的 SHA 檢查；指向不同音檔時 --check 與正式寫出都拒絕', () => {
+  const { root, tools, ep } = makeCase()
+  try {
+    const published = Buffer.from('published mp3\n')
+    const master = Buffer.from('recording master\n')
+    writeFileSync(path.join(ep, 'pub.mp3'), published)
+    writeFileSync(path.join(ep, 'master.mp3'), master)
+    writeFileSync(path.join(ep, 'published-audio-source.json'), JSON.stringify({
+      episode: 'ep99', kind: 'official_published_audio_not_recording_master', transcript_policy: 'ASR 未聽校。',
+      path: 'ep99/pub.mp3', bytes: published.length, sha256: sha(published),
+    }))
+    for (const extra of [['--check'], []]) {
+      const conflict = runBuild(tools, [...extra, '--audio', 'ep99/master.mp3'])
+      assert.notEqual(conflict.status, 0, `${extra.join(' ')} 指向另一份音檔必須拒絕`)
+      assert.match(conflict.stderr, /與 ep99\/published-audio-source\.json 記的音檔（ep99\/pub\.mp3）不一致/)
+    }
+    assert.equal(existsSync(path.join(ep, 'ep99-逐字稿.md')), false, '拒絕時不得寫出任何產出')
+    writeFileSync(path.join(ep, 'pub.mp3'), 'drifted\n')
+    for (const extra of [['--check'], []]) {
+      const drift = runBuild(tools, [...extra, '--audio', 'ep99/pub.mp3'])
+      assert.notEqual(drift.status, 0, `${extra.join(' ')} --audio 指同一路徑也要先驗 SHA`)
+      assert.match(drift.stderr, /音檔 SHA 與實檔不符/)
+    }
+    writeFileSync(path.join(ep, 'pub.mp3'), published)
+    assert.equal(runBuild(tools, ['--audio', 'ep99/pub.mp3']).status, 0)
+    assert.deepEqual(receiptOf(ep).source_audio, {
+      binding: 'published_audio_source', path: 'ep99/pub.mp3', sha256: sha(published), bytes: published.length, verified_against_file: true,
+    })
+  } finally { rmSync(root, { recursive: true, force: true }) }
+})

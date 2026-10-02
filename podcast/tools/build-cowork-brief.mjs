@@ -703,8 +703,8 @@ export function resolvePriorActualTranscript(podcastDir, contract) {
       }
       if (authority) return authority.path
       if (groups.length === 0) continue
-      if (groups.length === 1) return groups[0].paths[0]
-      fail(`prior actual transcript ${episode} 有 ${groups.length} 份內容不同的候選，須明確選擇（不依檔名猜）：`
+      // 只有一份候選也不是已選定：首次消費必須先有明文選擇收據與指標（Codex R9 N5；R8 契約原文）。
+      fail(`prior actual transcript ${episode} 尚未明文選定（候選 ${groups.length} 份，同 bytes 已合併），不依檔名猜：`
         + groups.map((group) => `${group.paths.join('＝')} sha256=${group.sha256} review_status=${group.review_status}`).join('；')
         + `。選定：node tools/select-prior-transcript.mjs ${episode} --path <path> --sha256 <sha256> --reason <理由> --by <誰>`)
     }

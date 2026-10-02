@@ -324,19 +324,27 @@ const fileId = (abs) => {
   const bytes = fs.readFileSync(abs)
   return { path: relOf(abs), sha256: createHash('sha256').update(bytes).digest('hex'), bytes: bytes.length }
 }
-let sourceAudio = null
-if (audioPath) {
-  sourceAudio = { binding: 'cli_audio', ...fileId(audioPath) }
-} else if (publishedSource?.path && publishedSource?.sha256) {
+// 上架音檔來源檔有記 path／SHA 就一律獨立驗；`--audio` 不能拿來繞過它（Codex R9 N6）。兩者指不同檔時拒絕：
+// 標題、廣告標記與使用界線都跟著 published-audio-source 走，收據卻綁另一份音檔，就是自相矛盾的產物。
+let publishedBinding = null
+if (publishedSource?.path && publishedSource?.sha256) {
   const declared = path.resolve(podcastDir, publishedSource.path)
   const present = declared.startsWith(path.join(podcastDir, ep) + path.sep) && fs.existsSync(declared)
   if (present && fileId(declared).sha256 !== publishedSource.sha256) {
     throw new Error(`${ep}/published-audio-source.json 的音檔 SHA 與實檔不符`)
   }
-  sourceAudio = {
+  publishedBinding = {
     binding: 'published_audio_source', path: publishedSource.path, sha256: publishedSource.sha256,
     bytes: publishedSource.bytes ?? null, verified_against_file: present,
   }
+}
+let sourceAudio = publishedBinding
+if (audioPath) {
+  const cli = fileId(audioPath)
+  if (publishedBinding && (cli.path !== publishedBinding.path || cli.sha256 !== publishedBinding.sha256)) {
+    throw new Error(`--audio ${cli.path} 與 ${ep}/published-audio-source.json 記的音檔（${publishedBinding.path}）不一致，拒絕產出`)
+  }
+  sourceAudio = publishedBinding ? { ...publishedBinding, verified_against_file: true } : { binding: 'cli_audio', ...cli }
 }
 
 // md 只在講者切換時印前綴：每行都印會把 476 行洗成雜訊，切換點才是讀者要的資訊。

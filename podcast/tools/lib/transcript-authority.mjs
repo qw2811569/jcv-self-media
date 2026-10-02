@@ -180,15 +180,56 @@ function writeExclusive(file, text) {
   try { fs.writeFileSync(descriptor, text); fs.fsyncSync(descriptor) } finally { fs.closeSync(descriptor) }
 }
 
+// 選擇收據已寫出、指標還沒 link 就中斷時留下的狀態。只回傳 g1；更後面的 generation 屬於 rebind，不在這裡處理。
+function orphanSelection(root, episode) {
+  if (identity(root, pointerRel(episode))) return null
+  const names = episodeFileNames(root, episode).filter((name) => /^transcript-selection\.g[0-9]+\.json$/u.test(name))
+  if (names.length === 0) return null
+  if (names.length !== 1 || names[0] !== 'transcript-selection.g1.json') {
+    throw Error(`TRANSCRIPT_AUTHORITY_POINTER_MISSING ${episode}（不是單一 g1，不能自動補完）`)
+  }
+  const selection = JSON.parse(fs.readFileSync(regularFile(root, selectionRel(episode, 1)), 'utf8'))
+  if (selection.schema_version !== TRANSCRIPT_SELECTION_SCHEMA || selection.episode !== episode || selection.generation !== 1
+    || typeof selection.selected?.path !== 'string' || !SHA.test(selection.selected?.sha256 ?? '')) {
+    throw Error(`TRANSCRIPT_AUTHORITY_SELECTION_INVALID ${episode}`)
+  }
+  return selection
+}
+
+function linkPointer(root, episode, generation) {
+  const pointer = {
+    schema_version: TRANSCRIPT_AUTHORITY_SCHEMA,
+    episode,
+    generation,
+    selection: identity(root, selectionRel(episode, generation)),
+  }
+  // 先寫暫存再 link 成正式檔：link 遇到既有檔會失敗，兩個人同時選只會有一個成功。
+  const temporary = path.join(root, episode, `.transcript-authority-${process.pid}-${Date.now()}.tmp`)
+  writeExclusive(temporary, `${JSON.stringify(pointer, null, 2)}\n`)
+  try { fs.linkSync(temporary, path.join(root, pointerRel(episode))) } finally { fs.unlinkSync(temporary) }
+}
+
 // 第一次選擇（generation 0→1）。呼叫者必須帶自己看過的 SHA：bytes 在選之前變了就拒絕。
+// 上一次寫出選擇收據後、link 指標前中斷：同一個操作（同 path／SHA／理由／選擇者／審閱證據）重試時只補完
+// 指標，不重寫、不覆蓋那張不可變的選擇收據；換成別的選擇一律拒絕（Codex R9 N7）。
 export function selectTranscript({ podcastDir, episode, path: selectedPath, sha256, reason, selectedBy, reviewEvidence = null }) {
   const root = path.resolve(podcastDir)
   episodeOf(episode)
+  if (typeof reason !== 'string' || !reason.trim()) throw Error('TRANSCRIPT_AUTHORITY_REASON_REQUIRED')
+  if (typeof selectedBy !== 'string' || !selectedBy.trim()) throw Error('TRANSCRIPT_AUTHORITY_SELECTED_BY_REQUIRED')
+  const orphan = orphanSelection(root, episode)
+  if (orphan) {
+    if (orphan.selected.path !== selectedPath || orphan.selected.sha256 !== sha256
+      || orphan.reason !== reason.trim() || orphan.selected_by !== selectedBy.trim()
+      || (orphan.review_evidence?.path ?? null) !== (reviewEvidence ?? null)) {
+      throw Error(`TRANSCRIPT_AUTHORITY_INCOMPLETE_OTHER_SELECTION ${episode}：已有未完成的選擇 ${orphan.selected.path}，只接受同一操作重試`)
+    }
+    linkPointer(root, episode, 1)
+    return readTranscriptAuthority(root, episode)
+  }
   if (readTranscriptAuthority(root, episode)) {
     throw Error(`TRANSCRIPT_AUTHORITY_EXISTS ${episode}（換一份是 rebind，第三步尚未實作）`)
   }
-  if (typeof reason !== 'string' || !reason.trim()) throw Error('TRANSCRIPT_AUTHORITY_REASON_REQUIRED')
-  if (typeof selectedBy !== 'string' || !selectedBy.trim()) throw Error('TRANSCRIPT_AUTHORITY_SELECTED_BY_REQUIRED')
   const candidates = listTranscriptCandidates(root, episode)
   const group = candidates.find((candidate) => candidate.paths.includes(selectedPath))
   if (!group) throw Error(`TRANSCRIPT_AUTHORITY_NOT_A_CANDIDATE ${String(selectedPath)}`)
@@ -216,15 +257,6 @@ export function selectTranscript({ podcastDir, episode, path: selectedPath, sha2
   }
   const selectionFile = path.join(root, selectionRel(episode, generation))
   writeExclusive(selectionFile, `${JSON.stringify(selection, null, 2)}\n`)
-  const pointer = {
-    schema_version: TRANSCRIPT_AUTHORITY_SCHEMA,
-    episode,
-    generation,
-    selection: identity(root, selectionRel(episode, generation)),
-  }
-  // 先寫暫存再 link 成正式檔：link 遇到既有檔會失敗，兩個人同時選只會有一個成功。
-  const temporary = path.join(root, episode, `.transcript-authority-${process.pid}-${Date.now()}.tmp`)
-  writeExclusive(temporary, `${JSON.stringify(pointer, null, 2)}\n`)
-  try { fs.linkSync(temporary, path.join(root, pointerRel(episode))) } finally { fs.unlinkSync(temporary) }
+  linkPointer(root, episode, generation)
   return readTranscriptAuthority(root, episode)
 }
