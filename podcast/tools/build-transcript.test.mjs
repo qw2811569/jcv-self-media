@@ -100,7 +100,7 @@ test('--check 維持只驗不寫，不偷生候選檔', () => {
   try {
     const result = runBuild(tools, ['--check'])
     assert.equal(result.status, 0, `${result.stdout}\n${result.stderr}`)
-    for (const name of ['ep99-逐字稿.md', 'transcript-timing.json', 'collapsed-cues.json', 'shorts-candidates.json']) {
+    for (const name of ['ep99-逐字稿.md', 'transcript-timing.json', 'collapsed-cues.json', 'shorts-candidates.json', 'transcript-receipt.json']) {
       assert.equal(existsSync(path.join(ep, name)), false, `--check 不得寫 ${name}`)
     }
     assert.equal(existsSync(path.join(root, 'data/voice-lexicon-candidates/ep99.json')), false)
@@ -265,5 +265,105 @@ test('上架音檔前置廣告清楚標示，固定收尾校正及雙模型疑�
     assert.doesNotMatch(md, /我們是蔡之森|掌停|別停|虧書|禮拜五見|歡迎主聽|綁花綁手/)
     writeFileSync(file, JSON.stringify({ ...source, episode: 'ep98' }))
     assert.notEqual(runBuild(tools).status, 0)
+  } finally { rmSync(root, { recursive: true, force: true }) }
+})
+
+// D-v2 第 4 項（D2）首次權威 metadata：收據的每個 SHA 都由測試自己從輸入／實檔算，不讀收據自己的說法。
+const sha = (bytes) => createHash('sha256').update(bytes).digest('hex')
+const receiptOf = (ep) => JSON.parse(readFileSync(path.join(ep, 'transcript-receipt.json'), 'utf8'))
+
+test('逐字稿收據：review_status 寫死 asr_draft，來源與四個產出的 path／SHA／bytes 都對得上實檔', () => {
+  const { root, tools, ep } = makeCase()
+  try {
+    const result = runBuild(tools)
+    assert.equal(result.status, 0, `${result.stdout}\n${result.stderr}`)
+    const receipt = receiptOf(ep)
+    assert.equal(receipt.schema_version, 'podcast-transcript-receipt/v1')
+    assert.equal(receipt.episode, 'ep99')
+    assert.equal(receipt.review_status, 'asr_draft')
+    assert.deepEqual(receipt.source_srt, { path: 'ep99/fixture.srt', sha256: sha(Buffer.from(fixtureSrt)), bytes: Buffer.byteLength(fixtureSrt) })
+    const fixes = JSON.stringify({ global: [], ep99: [] })
+    assert.deepEqual(receipt.asr_fixes, { path: 'tools/asr-fixes.json', sha256: sha(Buffer.from(fixes)), bytes: Buffer.byteLength(fixes) })
+    assert.equal(receipt.source_audio, null, '沒給 --audio、也沒有上架音檔來源時不得假裝綁了音檔')
+    assert.deepEqual(receipt.producer.map((row) => row.path), ['tools/build-transcript.mjs', 'tools/lib/shorts-candidates.mjs'])
+    assert.equal(receipt.producer[0].sha256, sha(readFileSync(path.join(tools, 'build-transcript.mjs'))))
+    const expected = [
+      ['transcript_markdown', 'ep99/ep99-逐字稿.md'], ['transcript_timing', 'ep99/transcript-timing.json'],
+      ['collapsed_cues', 'ep99/collapsed-cues.json'], ['shorts_candidates', 'ep99/shorts-candidates.json'],
+    ]
+    assert.deepEqual(receipt.outputs.map((row) => [row.role, row.path]), expected)
+    for (const row of receipt.outputs) {
+      const bytes = readFileSync(path.join(root, row.path))
+      assert.equal(row.sha256, sha(bytes), row.path)
+      assert.equal(row.bytes, bytes.length, row.path)
+    }
+    assert.deepEqual(receipt.episode_inputs, [])
+    assert.match(result.stdout, /review_status=asr_draft；未綁原音檔/)
+  } finally { rmSync(root, { recursive: true, force: true }) }
+})
+
+test('逐字稿收據：同樣輸入重跑 bytes 完全相同；改一條修正表就換 SHA', () => {
+  const { root, tools, ep } = makeCase()
+  try {
+    assert.equal(runBuild(tools).status, 0)
+    const first = readFileSync(path.join(ep, 'transcript-receipt.json'))
+    assert.equal(runBuild(tools).status, 0)
+    assert.deepEqual(readFileSync(path.join(ep, 'transcript-receipt.json')), first)
+    writeFileSync(path.join(tools, 'asr-fixes.json'), JSON.stringify({ global: [['橋樑', '橋梁']], ep99: [] }))
+    assert.equal(runBuild(tools).status, 0)
+    const after = receiptOf(ep)
+    assert.notEqual(after.asr_fixes.sha256, JSON.parse(first).asr_fixes.sha256)
+    const md = after.outputs.find((row) => row.role === 'transcript_markdown')
+    assert.equal(md.sha256, sha(readFileSync(path.join(root, md.path))))
+    assert.notEqual(md.sha256, JSON.parse(first).outputs[0].sha256, '修正表改了正文，收據要跟著換')
+  } finally { rmSync(root, { recursive: true, force: true }) }
+})
+
+test('逐字稿收據：--audio 綁原音檔 SHA；音檔在別集或不存在就拒絕', () => {
+  const { root, tools, ep } = makeCase()
+  try {
+    const audio = Buffer.from('fake mp3 bytes for ep99\n')
+    writeFileSync(path.join(ep, 'ep99.mp3'), audio)
+    assert.equal(runBuild(tools, ['--audio', 'ep99/ep99.mp3']).status, 0)
+    assert.deepEqual(receiptOf(ep).source_audio, { binding: 'cli_audio', path: 'ep99/ep99.mp3', sha256: sha(audio), bytes: audio.length })
+    mkdirSync(path.join(root, 'ep98'))
+    writeFileSync(path.join(root, 'ep98', 'ep98.mp3'), audio)
+    const before = readFileSync(path.join(ep, 'transcript-receipt.json'))
+    for (const bad of ['ep98/ep98.mp3', 'ep99/missing.mp3']) {
+      const result = runBuild(tools, ['--audio', bad])
+      assert.equal(result.status, 2, `${bad}\n${result.stderr}`)
+      assert.match(result.stderr, /--audio 必須是 ep99\/ 底下存在的檔/)
+    }
+    assert.deepEqual(readFileSync(path.join(ep, 'transcript-receipt.json')), before, '拒絕時不得改寫舊收據')
+  } finally { rmSync(root, { recursive: true, force: true }) }
+})
+
+test('逐字稿收據：上架音檔來源有 path／SHA 就綁上；實檔 SHA 不符時整次失敗、不寫收據', () => {
+  const { root, tools, ep } = makeCase()
+  try {
+    const audio = Buffer.from('published mp3\n')
+    writeFileSync(path.join(ep, 'pub.mp3'), audio)
+    const source = {
+      episode: 'ep99', kind: 'official_published_audio_not_recording_master', transcript_policy: 'ASR 未聽校。',
+      path: 'ep99/pub.mp3', bytes: audio.length, sha256: sha(audio),
+    }
+    writeFileSync(path.join(ep, 'published-audio-source.json'), JSON.stringify(source))
+    assert.equal(runBuild(tools).status, 0)
+    const receipt = receiptOf(ep)
+    assert.deepEqual(receipt.source_audio, {
+      binding: 'published_audio_source', path: 'ep99/pub.mp3', sha256: sha(audio), bytes: audio.length, verified_against_file: true,
+    })
+    assert.deepEqual(receipt.episode_inputs.map((row) => row.role), ['published_audio_source'])
+    rmSync(path.join(ep, 'transcript-receipt.json'))
+    const mdBefore = readFileSync(path.join(ep, 'ep99-逐字稿.md'))
+    writeFileSync(path.join(ep, 'pub.mp3'), 'swapped\n')
+    writeFileSync(path.join(ep, 'fixture.srt'), `${fixtureSrt}\n8\n00:01:10,000 --> 00:01:20,000\n新的一句\n`)
+    for (const extra of [['--check'], []]) {
+      const result = runBuild(tools, extra)
+      assert.notEqual(result.status, 0, extra.join(' '))
+      assert.match(result.stderr, /音檔 SHA 與實檔不符/)
+    }
+    assert.equal(existsSync(path.join(ep, 'transcript-receipt.json')), false)
+    assert.deepEqual(readFileSync(path.join(ep, 'ep99-逐字稿.md')), mdBefore, '驗不過時正文不得先被新 SRT 覆寫')
   } finally { rmSync(root, { recursive: true, force: true }) }
 })
