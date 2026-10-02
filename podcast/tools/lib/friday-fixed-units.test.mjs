@@ -28,13 +28,13 @@ const inputs = {
 const good = `# EP.61
 ## 第一段｜大盤週報：錢往零組件跑
 這週加權漲 1.2%，上櫃漲 2%。
-下週要盯什麼？10 月 13 日台積電法說；9 月營收陸續公布；美國 CPI 週三公布。
+下週要盯什麼？10 月 13 日台積電法說；9 月營收陸續公布；除權息沒有大型權值股；美國 CPI 週三公布。
 ## 第二段｜開獎與下週預判
 光頡上週模型叫你避開，結果漲了 5%。臻鼎這週跌 2%。
 <!-- event-review:sep-revenue-20261010 -->
-九月營收出來了。
+九月營收出來了，欣興守住一百七十億，南電掉到線下面。
 <!-- weekly-preview:us-jobs-20261002 -->
-就業報告比預期熱。
+就業報告比預期熱，十年期公債殖利率又往上走了一點。
 換下週的預判：誰先表態。第一格瑞昱。
 ## 第三段｜持倉動作
 這週沒有新交易。
@@ -53,8 +53,13 @@ test('EP60 以前與週三不套用', () => {
 const cases = [
   ['逐日流水帳', (s) => s.replace('這週加權漲 1.2%，上櫃漲 2%。', '- 週二跌 300 點\n- 週三漲 200 點\n- 週四漲 400 點'), /逐日流水帳/u],
   ['禮拜開頭也算', (s) => s.replace('這週加權漲 1.2%，上櫃漲 2%。', '禮拜一大跌。\n禮拜二反彈。\n禮拜三再漲。'), /逐日流水帳/u],
-  ['缺行事曆', (s) => s.replace('下週要盯什麼？10 月 13 日台積電法說；9 月營收陸續公布；美國 CPI 週三公布。', '就這樣。'), /下週行事曆/u],
-  ['行事曆只一類', (s) => s.replace('10 月 13 日台積電法說；9 月營收陸續公布；美國 CPI 週三公布。', '10 月 13 日台積電法說。'), /至少兩類/u],
+  ['缺行事曆', (s) => s.replace('下週要盯什麼？10 月 13 日台積電法說；9 月營收陸續公布；除權息沒有大型權值股；美國 CPI 週三公布。', '就這樣。'), /下週行事曆/u],
+  ['行事曆漏一類（除權息沒交代）', (s) => s.replace('除權息沒有大型權值股；', ''), /沒交代：除權息/u],
+  ['同一段逐日流水帳', (s) => s.replace('這週加權漲 1.2%，上櫃漲 2%。', '週二跌了 300 點，週三反彈 200 點，週四再漲 400 點。'), /逐日流水帳/u],
+  ['行事曆日期不算流水帳', (s) => s.replace('美國 CPI 週三公布。', '美國 CPI 週三公布；10 月 6 日週二下午兩點半法說，10 月 8 日週四凌晨會議紀錄，週一到週四都開盤。'), null],
+  ['marker 在第一段', (s) => s.replace('<!-- event-review:sep-revenue-20261010 -->\n九月營收出來了，欣興守住一百七十億，南電掉到線下面。\n', '').replace('這週加權漲 1.2%', '<!-- event-review:sep-revenue-20261010 -->\n九月營收出來了，欣興守住一百七十億，南電掉到線下面。\n這週加權漲 1.2%'), /不在第二段/u],
+  // 連續 marker 共用後面同一塊口播（同一段講兩件事）；marker 後直接接下一段標題才算沒講。
+  ['marker 後面直接接下一段', (s) => s.replace('就業報告比預期熱，十年期公債殖利率又往上走了一點。\n換下週的預判：誰先表態。第一格瑞昱。\n', ''), /weekly-preview:us-jobs-20261002 --> 後面沒有實際口播/u],
   ['漏開一檔', (s) => s.replace('臻鼎這週跌 2%。', ''), /漏開獎：臻鼎-KY/u],
   ['缺事件 marker', (s) => s.replace('<!-- event-review:sep-revenue-20261010 -->\n', ''), /event-review:sep-revenue-20261010/u],
   ['缺大小事 marker', (s) => s.replace('<!-- weekly-preview:us-jobs-20261002 -->\n', ''), /weekly-preview:us-jobs-20261002/u],
@@ -64,8 +69,12 @@ const cases = [
 ]
 
 for (const [label, mutate, pattern] of cases) {
-  test(`BLOCK：${label}`, () => {
+  test(`${pattern === null ? 'PASS' : 'BLOCK'}：${label}`, () => {
     const result = inspectFridayFixedUnits({ script: mutate(good), contract, podcastDir: '/nonexistent', inputs })
+    if (pattern === null) {
+      assert.deepEqual(result.issues, [])
+      return
+    }
     assert.match(result.issues.join('\n'), pattern)
   })
 }

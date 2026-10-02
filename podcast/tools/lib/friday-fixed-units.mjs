@@ -15,6 +15,8 @@ import { headingOf, nameVariants, selectSegments } from './wednesday-sector-boar
 export const FRIDAY_FIXED_UNIT_FIRST_EPISODE = 61
 
 const WEEKDAY_LINE = /^(?:[-*]\s*)?(?:週|禮拜|星期)([一二三四五])/u
+// 只算「星期幾＋漲跌／買賣超＋數字」；「週四下午兩點半法說」「週一到週四」這類行事曆日期不算報盤。
+const WEEKDAY_WITH_MOVE = /(?:週|禮拜|星期)([一二三四五])[^。；\n]{0,8}?(?:漲|跌|反彈|賣超|買超)[^。；\n]{0,6}?\d/gu
 const CALENDAR_KINDS = [
   ['法說會', /法說/u],
   ['營收／財報', /營收|財報|EPS|每股賺/u],
@@ -68,14 +70,19 @@ export function inspectFridayFixedUnits({ script, contract, podcastDir, inputs =
   const weekdayLines = [...new Set(lines.slice(first.index + 1, second.index)
     .map((line) => WEEKDAY_LINE.exec(line.trim())?.[1])
     .filter(Boolean))]
-  if (weekdayLines.length >= 3) {
-    issues.push(`第一段逐日流水帳（週${weekdayLines.join('、週')}各起頭一行）；改累計口徑，只點一個轉折日`)
+  // 同一段裡「週二跌三百、週三漲兩百、週四…」也是流水帳：三天以上各自接數字或漲跌。
+  const inlineDays = [...new Set([...firstBody.matchAll(WEEKDAY_WITH_MOVE)].map((match) => match[1]))]
+  const dailyDays = weekdayLines.length >= 3 ? weekdayLines : inlineDays
+  if (dailyDays.length >= 3) {
+    issues.push(`第一段逐日流水帳（週${dailyDays.join('、週')}各報一次）；改累計口徑，只點一個轉折日`)
   }
 
   // 2. 第一段下週行事曆：至少兩類，且要講「下週」。
   const kinds = CALENDAR_KINDS.filter(([, pattern]) => pattern.test(firstBody)).map(([label]) => label)
-  if (!/下週|下禮拜|下個禮拜/u.test(firstBody) || kinds.length < 2) {
-    issues.push(`第一段缺下週行事曆前瞻（法說會、營收／財報、除權息、國際大事至少兩類；目前：${kinds.join('、') || '無'}）`)
+  // 四類都要交代：有事件講事件，沒有就明說沒有（例「除權息下週沒有大型權值股」）；不准為湊數編事件。
+  const missingKinds = CALENDAR_KINDS.filter(([, pattern]) => !pattern.test(firstBody)).map(([label]) => label)
+  if (!/下週|下禮拜|下個禮拜/u.test(firstBody) || missingKinds.length) {
+    issues.push(`第一段下週行事曆沒交代：${missingKinds.join('、') || '「下週」'}（四類逐類講，沒有事件就明說沒有）`)
   }
 
   const priorFriday = inputs?.priorFriday ?? previousFridayEpisode(podcastDir, contract)
@@ -96,12 +103,33 @@ export function inspectFridayFixedUnits({ script, contract, podcastDir, inputs =
   if (missingCalls.length) issues.push(`第二段漏開獎：${missingCalls.join('、')}（上週每一條 call 都要開，失準更要講）`)
 
   // 4. 上週預告事件、上週大小事預告：每件要有 marker（含還沒到期的，講「還沒到開獎日」也算）。
+  // marker 必須在第二段裡，且後面（連續 marker 共用同一塊）真的有口播，不能只放註解。
+  const rawLines = script.split(/\r?\n/u)
+  const markerSpoken = (marker) => {
+    const at = rawLines.findIndex((line) => line.trim() === marker)
+    if (at === -1) return 'missing'
+    const before = rawLines.slice(0, at).join('\n')
+    if (!publicStyleText(before).text.split(/\r?\n/u).some((line) => headingOf(line) && contract.type.segment_roles
+      .find((role) => role.n === 2).heading_lint_any_of.some((token) => headingOf(line).text.includes(token)))) return 'outside'
+    let spoken = ''
+    for (const line of rawLines.slice(at + 1)) {
+      const trimmed = line.trim()
+      if (/^<!--.*-->$/u.test(trimmed)) { if (spoken) break; continue }
+      if (headingOf(trimmed)) break
+      spoken += trimmed
+    }
+    return Array.from(spoken.replace(/\s/gu, '')).length >= 20 ? 'ok' : 'empty'
+  }
   for (const [kind, rows, key] of [['event-review', events, 'event_id'], ['weekly-preview', previews.filter((slot) => slot?.section === 'preview'), 'event_id']]) {
     for (const row of rows) {
       const id = row?.[key]
-      if (typeof id === 'string' && !script.includes(`<!-- ${kind}:${id} -->`)) {
-        issues.push(`第二段缺上週預告的開獎 marker <!-- ${kind}:${id} -->（${row.headline ?? row.stance?.slice(0, 20) ?? id}）`)
-      }
+      if (typeof id !== 'string') continue
+      const marker = `<!-- ${kind}:${id} -->`
+      const state = markerSpoken(marker)
+      const label = row.headline ?? row.stance?.slice(0, 20) ?? id
+      if (state === 'missing') issues.push(`第二段缺上週預告的開獎 marker ${marker}（${label}）`)
+      else if (state === 'outside') issues.push(`${marker} 不在第二段（開獎）裡`)
+      else if (state === 'empty') issues.push(`${marker} 後面沒有實際口播（至少 20 字講結果或哪天開獎）`)
     }
   }
 
