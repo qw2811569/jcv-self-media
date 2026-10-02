@@ -1,0 +1,178 @@
+{
+  "schema_version": "weekly-taiwan-watch-card-data/v3",
+  "episode": "EP60",
+  "series": "每週台股大小事",
+  "window": {
+    "start": "2026-10-05",
+    "end": "2026-10-08",
+    "timezone": "Asia/Taipei"
+  },
+  "built_from": {
+    "feed_sha256": "25bccd8a90d303eafa6e57716c16229a9baafc8d19b76bcd2d41e7762b8565d8",
+    "calendar_sha256": "ab695fdb81cb4be2d164f0d047041baefc57630abcb2bfa3cbfbf84bdc352f16",
+    "editorial_sha256": "d4c4adb9dc836ea1879a580dd67271972eb341c277475e841993e3b3e731cf4b"
+  },
+  "cover": {
+    "index": 1,
+    "role": "cover",
+    "kicker": "載板營收、三場法說、聯準會紀錄",
+    "scope": "國慶連假前四個交易日",
+    "date_range": "2026-10-05(Mon) 至 2026-10-08(Thu)",
+    "headline": "每週台股大小事",
+    "box_label": "本週判讀主軸",
+    "question": "南電九月二十四日到十月二日漲近兩成，九月營收撐得住嗎？國慶連假前只剩四個交易日，三場法說都在收盤後。",
+    "footer_left": "台灣事件 × 2",
+    "footer_right": "全球事件 × 1｜收盤截至 2026-10-02(Fri)",
+    "events": [
+      {
+        "date_label": "2026-10-05(Mon) 至 2026-10-08(Thu)",
+        "market_label": "台灣",
+        "title": "九月營收：載板三條檢查線",
+        "lens_label": "檢查線",
+        "lens_text": "欣興170億、南電54億、景碩47億，是各自七、八月平均。"
+      },
+      {
+        "date_label": "2026-10-06(Tue)",
+        "market_label": "台灣",
+        "title": "矽格、台星科法說",
+        "lens_label": "矽格",
+        "lens_text": "九月二十四日到十月二日已漲6.0%，八月營收年增28.6%；沒講出新接單就不追。"
+      },
+      {
+        "date_label": "2026-10-08(Thu)",
+        "market_label": "全球",
+        "title": "聯準會九月會議紀錄",
+        "lens_label": "公布時間",
+        "lens_text": "美東十月七日下午兩點，台股十月八日開盤就反應。"
+      }
+    ]
+  },
+  "cards": [
+    {
+      "index": 2,
+      "role": "preview-1",
+      "event_id": "tw-revenue-september-20261005",
+      "evidence_claim_ids": [
+        "abf-revenue-lines",
+        "revenue-deadline-holiday"
+      ],
+      "market": "taiwan",
+      "section": "preview",
+      "date_label": "2026-10-05(Mon) 至 2026-10-08(Thu)",
+      "time_label": "每月十日前申報",
+      "title": "九月營收：載板三條檢查線",
+      "headline": "載板九月營收守得住嗎？",
+      "fact": "每月十日前申報上月營收；十月九、十日休市。欣興、南電、景碩以七、八月平均當檢查線。",
+      "box_label": "重點看什麼",
+      "watch": "南電、欣興、景碩從九月二十四日到十月二日漲17.7%、10.1%、9.1%；九月營收要撐住這段漲幅。",
+      "details": [
+        {
+          "label": "檢查線",
+          "text": "欣興170億、南電54億、景碩47億，是各自七、八月平均。"
+        },
+        {
+          "label": "站上",
+          "text": "站上檢查線又往上跳一階，代表漲價還在加速，股價才撐得住。"
+        },
+        {
+          "label": "跌破",
+          "text": "掉到線下、外資又連續賣，就轉保守。"
+        },
+        {
+          "label": "時間差",
+          "text": "九日、十日才公布的，要到十月十二日（週一）才反應。"
+        }
+      ],
+      "uncertainty": null,
+      "source_labels": [
+        "官方：證交所",
+        "交叉：FinMind／投保中心"
+      ],
+      "footer_note": null,
+      "tone": "light"
+    },
+    {
+      "index": 3,
+      "role": "preview-2",
+      "event_id": "tw-osat-conference-20261006",
+      "supporting_event_ids": [
+        "tw-largan-conference-20261008"
+      ],
+      "evidence_claim_ids": [
+        "osat-conference"
+      ],
+      "market": "taiwan",
+      "section": "preview",
+      "date_label": "2026-10-06(Tue)",
+      "time_label": "台灣時間 14:30 矽格、台星科法說",
+      "title": "矽格、台星科法說",
+      "headline": "三場法說，都排在收盤後",
+      "fact": "矽格（6257）、台星科（3265）十月六日14:30出席凱基證券法說，在收盤後。",
+      "box_label": "重點看什麼",
+      "watch": "矽格、台星科十月六日，大立光十月八日，都是14:30；大立光那場遇連假，十月十二日才反應。",
+      "details": [
+        {
+          "label": "矽格",
+          "text": "九月二十四日到十月二日已漲6.0%，八月營收年增28.6%；沒講出新接單就不追。"
+        },
+        {
+          "label": "台星科",
+          "text": "第二季營收年增約兩成，但四到八月連四個月下滑，八月年增3.4%。"
+        },
+        {
+          "label": "大立光",
+          "text": "八月營收年減16.2%；看第四季展望有沒有止跌。"
+        }
+      ],
+      "uncertainty": null,
+      "source_labels": [
+        "官方：公開資訊觀測站／證交所／櫃買中心",
+        "交叉：FinMind"
+      ],
+      "footer_note": null,
+      "tone": "light"
+    },
+    {
+      "index": 4,
+      "role": "preview-3",
+      "event_id": "us-fomc-minutes-20261008",
+      "evidence_claim_ids": [
+        "fomc-minutes"
+      ],
+      "market": "global",
+      "section": "preview",
+      "date_label": "2026-10-08(Thu)",
+      "time_label": "台灣時間 02:00 聯準會九月會議紀錄",
+      "title": "聯準會九月會議紀錄",
+      "headline": "聯準會紀錄，還在談升息嗎？",
+      "fact": "聯準會九月十六日升息一碼到3.75%至4%；會議紀錄於決策後三週公布，台北時間十月八日凌晨。",
+      "box_label": "重點看什麼",
+      "watch": "九月十六日升息一碼後，十年期一度到5.29%；紀錄若還在討論升息，5.3%是警戒線。",
+      "details": [
+        {
+          "label": "公布時間",
+          "text": "美東十月七日下午兩點，台股十月八日開盤就反應。"
+        },
+        {
+          "label": "十年期",
+          "text": "九月三十日5.29%、十月一日5.24%。"
+        },
+        {
+          "label": "就業",
+          "text": "九月非農只增2.9萬人，失業率升到4.2%。"
+        },
+        {
+          "label": "台股連動",
+          "text": "十年期衝過5.3%、外資又連兩天賣，載板、被動元件的漲勢要重看。"
+        }
+      ],
+      "uncertainty": null,
+      "source_labels": [
+        "官方：聯準會／美國財政部／美國勞工統計局",
+        "交叉：CNBC"
+      ],
+      "footer_note": null,
+      "tone": "dark"
+    }
+  ]
+}

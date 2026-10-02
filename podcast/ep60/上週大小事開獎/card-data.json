@@ -10,7 +10,7 @@
   "built_from": {
     "feed_sha256": "028e9a6a7fc114affde7ee44d0270416796a1595dd24fb9ee454c6e7e9ebc26a",
     "calendar_sha256": "ad71c677ce924bafece5f6851308e849a2cf7e0631a05c071371e3e103af27f6",
-    "editorial_sha256": "c958ba9d208a6e68f7940af15f4d9cf42937baf4499e0376be31d5d9d089561a"
+    "editorial_sha256": "8dc020a4e59278917017bb29f8ba51ffef9d9d08446a5621b64ccb4d845fb65e"
   },
   "cover": {
     "index": 1,
@@ -20,7 +20,7 @@
     "date_range": "2026-09-29(Tue) 至 2026-10-02(Fri)",
     "headline": "利率壓在5%以上，南電一週漲近兩成",
     "box_label": "這週的取捨",
-    "question": "美國物價與製造業訂單都在升溫，十年期衝到5.29%。外資只賣一天就連買三天，買了什麼？",
+    "question": "美國物價與製造業訂單都比八月熱，十年期衝到5.29%。外資只賣一天就連買三天，買了什麼？",
     "footer_left": "台灣事件 × 1",
     "footer_right": "全球事件 × 2｜收盤截至 2026-10-02(Fri)",
     "events": [
@@ -145,7 +145,7 @@
       "date_label": "2026-10-01(Thu) 至 2026-10-02(Fri)",
       "time_label": null,
       "title": "美國九月 ISM 與就業報告",
-      "headline": "訂單與賣價升溫，就業卻冷掉",
+      "headline": "訂單與賣價變熱，就業卻冷掉",
       "fact": "九月 ISM 新訂單55.3、物價77.9，都高於八月；十月二日九月非農只增2.9萬人，失業率4.2%。",
       "box_label": "消息之後",
       "watch": "製造業新訂單與賣價都上升，就業卻突然冷掉；報告一出，美債殖利率回落。",

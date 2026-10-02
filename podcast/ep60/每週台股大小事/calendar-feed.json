@@ -1,0 +1,379 @@
+{
+  "schema_version": "weekly-taiwan-watch-feed/v1",
+  "episode": "EP60",
+  "series": "每週台股大小事",
+  "window": {
+    "start": "2026-10-05",
+    "end": "2026-10-08",
+    "timezone": "Asia/Taipei"
+  },
+  "export": {
+    "producer": "calendar-contract/v1",
+    "mode": "machine_generated",
+    "exported_at": "2026-10-02T15:10:00Z",
+    "coverage": "configured"
+  },
+  "sources": [
+    {
+      "source_id": "twse-holidays-2026",
+      "kind": "official",
+      "authority_id": "twse",
+      "publisher": "臺灣證券交易所",
+      "citation_label": "證交所",
+      "title": "115年市場開休市日期：2026-10-09 國慶日補假、2026-10-10 國慶日",
+      "url": "https://www.twse.com.tw/rwd/zh/holidaySchedule/holidaySchedule?response=json",
+      "published_or_updated_at": null,
+      "retrieved_at": "2026-09-25T15:05:59+08:00",
+      "raw_sha256": "7fefe785ea7155a5004a2eb74486ad865ea5c4b5f02ee0cffbbdacb1ca2ea390",
+      "retrieval_status": "fetched",
+      "retrieval_note": null
+    },
+    {
+      "source_id": "twse-reg-monthly-revenue",
+      "kind": "official",
+      "authority_id": "twse",
+      "publisher": "臺灣證券交易所",
+      "citation_label": "證交所",
+      "title": "上市公司資訊申報作業辦法第 3 條第 5 款：每月十日前申報上月份營業額",
+      "url": "https://twse-regulation.twse.com.tw/TW/law/DOC01_print.aspx?FLCODE=FL007250&FLNO=3",
+      "published_or_updated_at": "2026-01-15",
+      "retrieved_at": "2026-10-02T23:05:00+08:00",
+      "raw_sha256": "db3b27f70b63b6ec782b24b2fb8526b125074321ccff226b1cccf1d76eea6a31",
+      "retrieval_status": "fetched",
+      "retrieval_note": null
+    },
+    {
+      "source_id": "twse-t187ap05-202608",
+      "kind": "official",
+      "authority_id": "twse",
+      "publisher": "臺灣證券交易所",
+      "citation_label": "證交所",
+      "title": "上市公司每月營收（資料年月 11508）：欣興 8 月 177.46 億／7 月 162.54 億、南電 53.53／54.40 億、景碩 48.10／45.49 億；矽格 8 月年增 28.6%；大立光 8 月 50.12 億、年減 16.2%",
+      "url": "https://openapi.twse.com.tw/v1/opendata/t187ap05_L",
+      "published_or_updated_at": "2026-10-02",
+      "retrieved_at": "2026-10-02T20:45:00+08:00",
+      "raw_sha256": "83480ff80b337e936821b45e2cef1c2a48ba92f112fb3e31027501810e8bccf5",
+      "retrieval_status": "fetched",
+      "retrieval_note": null
+    },
+    {
+      "source_id": "twse-close-20260924-1002",
+      "kind": "official",
+      "authority_id": "twse",
+      "publisher": "臺灣證券交易所",
+      "citation_label": "證交所",
+      "title": "收盤行情 9/24→10/2：南電 1240→1460、欣興 1185→1305、景碩 962→1050、矽格 243→257.5、大立光 6245→6290",
+      "url": "https://www.twse.com.tw/exchangeReport/MI_INDEX?response=json&date=20261002&type=ALLBUT0999",
+      "published_or_updated_at": "2026-10-02",
+      "retrieved_at": "2026-10-02T16:02:34+08:00",
+      "raw_sha256": "c31b468c3d4a8ef404ba8332d5c3a9bf649ae5278269a2db9f1331fd8c8d73f2",
+      "retrieval_status": "fetched",
+      "retrieval_note": null
+    },
+    {
+      "source_id": "tpex-close-20260924-1002",
+      "kind": "official",
+      "authority_id": "tpex",
+      "publisher": "證券櫃檯買賣中心",
+      "citation_label": "櫃買中心",
+      "title": "每日行情 9/24→10/2：台星科 183→188",
+      "url": "https://www.tpex.org.tw/www/zh-tw/afterTrading/dailyQuotes?date=115/10/02&response=json",
+      "published_or_updated_at": "2026-10-02",
+      "retrieved_at": "2026-10-02T16:02:34+08:00",
+      "raw_sha256": "70dfef8049b855093a61b3e114f7277e25b34bc94ae50579e79f5b28f7c682d6",
+      "retrieval_status": "fetched",
+      "retrieval_note": null
+    },
+    {
+      "source_id": "mops-conferences-sii-202610",
+      "kind": "official",
+      "authority_id": "mops",
+      "publisher": "公開資訊觀測站",
+      "citation_label": "公開資訊觀測站",
+      "title": "法人說明會一覽（上市，2026 年 10 月）：矽格 10/06 14:30 凱基證券聯合法說；大立光 10/08 14:30 線上法說，第三季營運報告及第四季展望",
+      "url": "https://mopsov.twse.com.tw/mops/web/ajax_t100sb02_1",
+      "published_or_updated_at": "2026-10-01",
+      "retrieved_at": "2026-10-01T18:32:20+08:00",
+      "raw_sha256": "4ce41554d90ea447c73371741843b0ff6eaa07f5d7da8af81ef207ba8adb0227",
+      "retrieval_status": "fetched",
+      "retrieval_note": null
+    },
+    {
+      "source_id": "mops-conferences-otc-202610",
+      "kind": "official",
+      "authority_id": "mops",
+      "publisher": "公開資訊觀測站",
+      "citation_label": "公開資訊觀測站",
+      "title": "法人說明會一覽（上櫃，2026 年 10 月）：台星科 10/06 14:30 凱基證券法人說明會",
+      "url": "https://mopsov.twse.com.tw/mops/web/ajax_t100sb02_1",
+      "published_or_updated_at": "2026-10-01",
+      "retrieved_at": "2026-10-01T18:32:20+08:00",
+      "raw_sha256": "0589fe7a01841be708d3361e27f544882251d073973a223b75332d9fac1aebb3",
+      "retrieval_status": "fetched",
+      "retrieval_note": null
+    },
+    {
+      "source_id": "finmind-monthrevenue-osat-largan",
+      "kind": "secondary",
+      "authority_id": null,
+      "publisher": "FinMind",
+      "citation_label": "FinMind",
+      "title": "台星科 2026 年 4–8 月營收 490、484、434、421、402 百萬元，8 月年增 3.4%、第二季合計年增 20.3%；大立光 8 月 50.12 億（交叉核對證交所彙總表）",
+      "url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockMonthRevenue",
+      "published_or_updated_at": "2026-10-02",
+      "retrieved_at": "2026-10-02T23:05:00+08:00",
+      "raw_sha256": "6abb9b4a4d1ca9e52ae521e7fb09fb8a203e41eba7b71bc7ce11b8ab5bd7572a",
+      "retrieval_status": "fetched",
+      "retrieval_note": null
+    },
+    {
+      "source_id": "finmind-monthrevenue-abf",
+      "kind": "secondary",
+      "authority_id": null,
+      "publisher": "FinMind",
+      "citation_label": "FinMind",
+      "title": "欣興、南電、景碩 2026 年 7、8 月營收（交叉核對證交所彙總表）",
+      "url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockMonthRevenue",
+      "published_or_updated_at": "2026-10-02",
+      "retrieved_at": "2026-10-02T20:45:00+08:00",
+      "raw_sha256": "f56157a92c125be207c3dbd356a9f3be2adf83a133ed25b536257121de4d6bbb",
+      "retrieval_status": "fetched",
+      "retrieval_note": null
+    },
+    {
+      "source_id": "sfipc-monthly-revenue-deadline",
+      "kind": "secondary",
+      "authority_id": null,
+      "publisher": "財團法人證券投資人及期貨交易人保護中心",
+      "citation_label": "投保中心",
+      "title": "從司法判決看財報不實案件的董監事責任 7：上市櫃及興櫃公司每月 10 日前需公告自結月營收資訊",
+      "url": "https://www.sfipc.org.tw/News_Content.aspx?n=7542&s=13189&sms=12324",
+      "published_or_updated_at": "2025-10-07",
+      "retrieved_at": "2026-10-02T23:05:00+08:00",
+      "raw_sha256": "a2652b3fda025ff6f23b54d6af88065cfa70fb4c4713fef7095f218f5577e51b",
+      "retrieval_status": "fetched",
+      "retrieval_note": null
+    },
+    {
+      "source_id": "cnbc-fed-decision-20260916",
+      "kind": "news",
+      "authority_id": null,
+      "publisher": "CNBC",
+      "citation_label": "CNBC",
+      "title": "Fed rate decision September 2026: Rates rise to 3.75%-4%（FOMC voted 12-0）",
+      "url": "https://www.cnbc.com/2026/09/16/fed-rate-decision-september-2026.html",
+      "published_or_updated_at": "2026-09-16",
+      "retrieved_at": "2026-10-02T23:05:00+08:00",
+      "raw_sha256": "2908b63b1502e8e7ecb5e84d923c679cf7ba1adf8b4cd7728d1cdfa48c8caa3a",
+      "retrieval_status": "fetched",
+      "retrieval_note": null
+    },
+    {
+      "source_id": "fed-fomc-calendar-2026",
+      "kind": "official",
+      "authority_id": "federal-reserve",
+      "publisher": "Federal Reserve",
+      "citation_label": "聯準會",
+      "title": "2026 FOMC Meetings：9 月 15–16 日會議；「minutes … are released three weeks after the date of the policy decision」",
+      "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+      "published_or_updated_at": null,
+      "retrieved_at": "2026-10-02T20:45:00+08:00",
+      "raw_sha256": "069a931c10c165d97ab3070471fc282d403a1fcd5d5934c177e823db8c17fa65",
+      "retrieval_status": "fetched",
+      "retrieval_note": null
+    },
+    {
+      "source_id": "fed-fomc-statement-20260916",
+      "kind": "official",
+      "authority_id": "federal-reserve",
+      "publisher": "Federal Reserve",
+      "citation_label": "聯準會",
+      "title": "FOMC statement 2026-09-16：raise the target range by 1/4 percentage point to 3-3/4 to 4 percent（12–0）",
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260916a.htm",
+      "published_or_updated_at": "2026-09-16",
+      "retrieved_at": "2026-10-02T23:05:00+08:00",
+      "raw_sha256": "b1f34b9224297b003ab79d8eda6b5cd3452306f595ca34383f887020baa62bcd",
+      "retrieval_status": "fetched",
+      "retrieval_note": null
+    },
+    {
+      "source_id": "fed-minutes-release-20260819",
+      "kind": "official",
+      "authority_id": "federal-reserve",
+      "publisher": "Federal Reserve",
+      "citation_label": "聯準會",
+      "title": "Minutes of the FOMC, July 28–29, 2026：August 19, 2026, For release at 2:00 p.m. EDT（決策後三週、美東下午兩點）",
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260819a.htm",
+      "published_or_updated_at": "2026-08-19",
+      "retrieved_at": "2026-10-02T23:05:00+08:00",
+      "raw_sha256": "ee4d954625d329d38e2d2021d8760015ff3dec9b9c5df25258022c82773f05f6",
+      "retrieval_status": "fetched",
+      "retrieval_note": null
+    },
+    {
+      "source_id": "treasury-par-yield-2026",
+      "kind": "official",
+      "authority_id": "us-treasury",
+      "publisher": "U.S. Department of the Treasury",
+      "citation_label": "美國財政部",
+      "title": "Daily Treasury Par Yield Curve Rates 2026：10 年期 9/29 5.26%、9/30 5.29%、10/1 5.24%",
+      "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve&field_tdr_date_value=2026",
+      "published_or_updated_at": "2026-10-01",
+      "retrieved_at": "2026-10-02T20:45:00+08:00",
+      "raw_sha256": "468310f51dd15d0be0acdebf0137e6a6e9a32e008ca804e62f7d1b950042530a",
+      "retrieval_status": "fetched",
+      "retrieval_note": null
+    },
+    {
+      "source_id": "bls-api-empsit-sep-2026",
+      "kind": "official",
+      "authority_id": "bls",
+      "publisher": "U.S. Bureau of Labor Statistics",
+      "citation_label": "美國勞工統計局",
+      "title": "BLS API CES0000000001／LNS14000000：9 月非農 +2.9 萬、失業率 4.2%",
+      "url": "https://api.bls.gov/publicAPI/v1/timeseries/data/",
+      "published_or_updated_at": "2026-10-02",
+      "retrieved_at": "2026-10-02T20:45:00+08:00",
+      "raw_sha256": "7204495885d4ba9b233397d48ae8d49af161ab8498266fd5e3672ce237e24740",
+      "retrieval_status": "fetched",
+      "retrieval_note": null
+    }
+  ],
+  "candidates": [
+    {
+      "event_id": "tw-revenue-september-20261005",
+      "event_type": "linked_cluster",
+      "market": "taiwan",
+      "category": "earnings",
+      "local_date": "2026-10-05",
+      "local_date_end": "2026-10-08",
+      "time_precision": "date_only",
+      "milestones": [],
+      "title": "九月營收：載板三條檢查線",
+      "fact": "每月十日前申報上月營收；十月九、十日休市。欣興、南電、景碩以七、八月平均當檢查線。",
+      "entity_names": [
+        "欣興",
+        "南電",
+        "景碩"
+      ],
+      "uncertainty": null,
+      "evidence_groups": [
+        {
+          "claim_id": "abf-revenue-lines",
+          "source_ids": [
+            "twse-t187ap05-202608",
+            "twse-close-20260924-1002",
+            "finmind-monthrevenue-abf"
+          ]
+        },
+        {
+          "claim_id": "revenue-deadline-holiday",
+          "source_ids": [
+            "twse-reg-monthly-revenue",
+            "twse-holidays-2026",
+            "sfipc-monthly-revenue-deadline"
+          ]
+        }
+      ]
+    },
+    {
+      "event_id": "tw-osat-conference-20261006",
+      "event_type": "single",
+      "market": "taiwan",
+      "category": "earnings",
+      "local_date": "2026-10-06",
+      "time_precision": "exact",
+      "milestones": [
+        {
+          "label": "矽格、台星科法說",
+          "starts_at": "2026-10-06T14:30:00+08:00"
+        }
+      ],
+      "title": "矽格、台星科法說",
+      "fact": "矽格（6257）、台星科（3265）十月六日14:30出席凱基證券法說，在收盤後。",
+      "entity_names": [
+        "矽格",
+        "台星科"
+      ],
+      "uncertainty": null,
+      "evidence_groups": [
+        {
+          "claim_id": "osat-conference",
+          "source_ids": [
+            "mops-conferences-sii-202610",
+            "mops-conferences-otc-202610",
+            "finmind-monthrevenue-osat-largan",
+            "twse-t187ap05-202608",
+            "twse-close-20260924-1002",
+            "tpex-close-20260924-1002"
+          ]
+        }
+      ]
+    },
+    {
+      "event_id": "tw-largan-conference-20261008",
+      "event_type": "single",
+      "market": "taiwan",
+      "category": "earnings",
+      "local_date": "2026-10-08",
+      "time_precision": "exact",
+      "milestones": [
+        {
+          "label": "大立光法說",
+          "starts_at": "2026-10-08T14:30:00+08:00"
+        }
+      ],
+      "title": "大立光法說",
+      "fact": "大立光（3008）十月八日14:30線上法說，報告第三季並說明第四季展望；八月營收年減16.2%。",
+      "entity_names": [
+        "大立光"
+      ],
+      "uncertainty": null,
+      "evidence_groups": [
+        {
+          "claim_id": "largan-conference",
+          "source_ids": [
+            "mops-conferences-sii-202610",
+            "twse-t187ap05-202608",
+            "twse-holidays-2026",
+            "twse-close-20260924-1002",
+            "finmind-monthrevenue-osat-largan"
+          ]
+        }
+      ]
+    },
+    {
+      "event_id": "us-fomc-minutes-20261008",
+      "event_type": "single",
+      "market": "global",
+      "category": "policy",
+      "local_date": "2026-10-08",
+      "time_precision": "exact",
+      "milestones": [
+        {
+          "label": "聯準會九月會議紀錄",
+          "starts_at": "2026-10-08T02:00:00+08:00"
+        }
+      ],
+      "title": "聯準會九月會議紀錄",
+      "fact": "聯準會九月十六日升息一碼到3.75%至4%；會議紀錄於決策後三週公布，台北時間十月八日凌晨。",
+      "entity_names": [
+        "聯準會"
+      ],
+      "uncertainty": null,
+      "evidence_groups": [
+        {
+          "claim_id": "fomc-minutes",
+          "source_ids": [
+            "fed-fomc-calendar-2026",
+            "fed-minutes-release-20260819",
+            "fed-fomc-statement-20260916",
+            "cnbc-fed-decision-20260916",
+            "treasury-par-yield-2026",
+            "bls-api-empsit-sep-2026"
+          ]
+        }
+      ]
+    }
+  ]
+}
