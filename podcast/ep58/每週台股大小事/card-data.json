@@ -1,0 +1,182 @@
+{
+  "schema_version": "weekly-taiwan-watch-card-data/v3",
+  "episode": "EP58",
+  "series": "每週台股大小事",
+  "window": {
+    "start": "2026-09-29",
+    "end": "2026-10-02",
+    "timezone": "Asia/Taipei"
+  },
+  "built_from": {
+    "feed_sha256": "f0f2425b81d721ce6ca39beb2380685fc2b7470a09b70798ef77425c8bb7bacb",
+    "calendar_sha256": "2a319388814db9ac04ee63dc882ae128e06c20666f202f5434bc4e404aace969",
+    "editorial_sha256": "6a97dffee974525eb3411cd4b5e246749cdf5aaf3912bf24ad589c10099ede5e"
+  },
+  "cover": {
+    "index": 1,
+    "role": "cover",
+    "kicker": "外資賣超，載板三家卻同買",
+    "scope": "連假後四個交易日",
+    "date_range": "2026-09-29(Tue) 至 2026-10-02(Fri)",
+    "headline": "每週台股大小事",
+    "box_label": "本週判讀主軸",
+    "question": "上市外資大賣，載板三家仍獲雙買。復市後這股買盤能不能撐住？美國數據再檢驗利率壓力。",
+    "footer_left": "台灣事件 × 1",
+    "footer_right": "全球事件 × 2｜資料截至 2026-09-24(Thu)",
+    "events": [
+      {
+        "date_label": "2026-09-29(Tue) 至 2026-09-30(Wed)",
+        "market_label": "台灣",
+        "title": "連假後台股復市",
+        "lens_label": "先看三家",
+        "lens_text": "十月公布九月營收時，欣興約170億、南電約54億、景碩約47億，是各自七、八月平均的檢查線。"
+      },
+      {
+        "date_label": "2026-09-30(Wed)",
+        "market_label": "全球",
+        "title": "美國八月PCE物價公布",
+        "lens_label": "七月基準",
+        "lens_text": "整體PCE年增3.7%、核心3.3%，月增都是0.2%。"
+      },
+      {
+        "date_label": "2026-10-01(Thu)",
+        "market_label": "全球",
+        "title": "美國ISM九月製造業PMI",
+        "lens_label": "標普那份",
+        "lens_text": "標普全球快報綜合指數從56升到58.4，同一天十年期從4.96%跳到5.11%。"
+      }
+    ]
+  },
+  "cards": [
+    {
+      "index": 2,
+      "role": "preview-1",
+      "event_id": "taiwan-reopen-20260929",
+      "evidence_claim_ids": [
+        "taiwan-reopen-date",
+        "foreign-sell-20260924",
+        "ust10y-20260924",
+        "abf-dual-buy-20260924"
+      ],
+      "market": "taiwan",
+      "section": "preview",
+      "date_label": "2026-09-29(Tue) 至 2026-09-30(Wed)",
+      "time_label": "連假後頭兩個交易日",
+      "title": "連假後台股復市",
+      "headline": "外資賣超，載板三家卻同買",
+      "fact": "台股2026-09-25(Fri)、2026-09-28(Mon)休市，2026-09-29(Tue)恢復交易；休市前2026-09-24(Thu)上市外資賣超三百多億元，美國十年期公債殖利率當晚收5.18%。",
+      "box_label": "重點看什麼",
+      "watch": "九月二十四日上市外資賣超，欣興、南電、景碩卻獲外資與投信同買。",
+      "details": [
+        {
+          "label": "先看三家",
+          "text": "十月公布九月營收時，欣興約170億、南電約54億、景碩約47億，是各自七、八月平均的檢查線。"
+        },
+        {
+          "label": "再看買盤",
+          "text": "營收低於各自檢查線、外資又連賣就轉保守；法人接手、股價守住則續看。"
+        },
+        {
+          "label": "錄後更新",
+          "text": "整體外資再賣、十年期仍高於5.1%，新錢先縮小；載板不因此跟著降級。"
+        }
+      ],
+      "uncertainty": null,
+      "source_labels": [
+        "官方：臺灣證券交易所／美國財政部",
+        "交叉：工商時報／中央社／StockQ／FinMind／Yahoo股市"
+      ],
+      "footer_note": null,
+      "tone": "light"
+    },
+    {
+      "index": 3,
+      "role": "preview-2",
+      "event_id": "us-pce-august-20260930",
+      "evidence_claim_ids": [
+        "pce-release-20260930",
+        "fed-target-uses-pce"
+      ],
+      "market": "global",
+      "section": "preview",
+      "date_label": "2026-09-30(Wed)",
+      "time_label": "台灣時間 20:30 八月個人所得與支出",
+      "title": "美國八月PCE物價公布",
+      "headline": "八月物價會讓利率更難降嗎？",
+      "fact": "美國經濟分析局台灣時間2026-09-30(Wed) 20:30公布八月個人所得與支出，含美國聯準會2%通膨目標採用的PCE物價指數；同日另有第二季GDP第三次估計與年度修正。",
+      "box_label": "重點看什麼",
+      "watch": "八月月增若比七月快，十年期留在5.1%以上就多一個理由；物價放慢，就少一個。",
+      "details": [
+        {
+          "label": "七月基準",
+          "text": "整體PCE年增3.7%、核心3.3%，月增都是0.2%。"
+        },
+        {
+          "label": "同日修正",
+          "text": "同天有年度修正，七月值可能改；要比修正後的七月。"
+        },
+        {
+          "label": "GDP那份",
+          "text": "第二季GDP第三次估計是四到六月的舊帳，看八月物價。"
+        },
+        {
+          "label": "台股連動",
+          "text": "物價再加速、利率降不下來，靠未來成長撐估值的個股最怕被打折。"
+        }
+      ],
+      "uncertainty": null,
+      "source_labels": [
+        "官方：美國經濟分析局／美國聯準會",
+        "交叉：Trading Economics"
+      ],
+      "footer_note": null,
+      "tone": "light"
+    },
+    {
+      "index": 4,
+      "role": "preview-3",
+      "event_id": "us-ism-september-20261001",
+      "supporting_event_ids": [
+        "us-jobs-september-20261002"
+      ],
+      "evidence_claim_ids": [
+        "ism-release-20261001",
+        "jobs-release-20261002"
+      ],
+      "market": "global",
+      "section": "preview",
+      "date_label": "2026-10-01(Thu)",
+      "time_label": "台灣時間 22:00 九月製造業PMI",
+      "title": "美國ISM九月製造業PMI",
+      "headline": "美國製造業也熱起來了嗎？",
+      "fact": "美國供應管理協會台灣時間2026-10-01(Thu) 22:00公布九月製造業PMI，這是每月第一個營業日的例行調查。",
+      "box_label": "重點看什麼",
+      "watch": "九月二十三日十年期跳升那天，標普全球快報的綜合指數偏熱。ISM只問製造業，看訂單和賣價是不是也熱。",
+      "details": [
+        {
+          "label": "標普那份",
+          "text": "標普全球快報綜合指數從56升到58.4，同一天十年期從4.96%跳到5.11%。"
+        },
+        {
+          "label": "八月基準",
+          "text": "ISM八月：PMI 54.6、新訂單53.7、物價71.1。"
+        },
+        {
+          "label": "熱度擴大",
+          "text": "新訂單與物價都不低於八月，才算第二份調查也看到熱度。"
+        },
+        {
+          "label": "就業數字",
+          "text": "十月二日20:30接著公布九月就業數字，台股反應在十月五日。"
+        }
+      ],
+      "uncertainty": null,
+      "source_labels": [
+        "官方：美國供應管理協會／美國勞工統計局",
+        "交叉：Trading Economics"
+      ],
+      "footer_note": null,
+      "tone": "dark"
+    }
+  ]
+}

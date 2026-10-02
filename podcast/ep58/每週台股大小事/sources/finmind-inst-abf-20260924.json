@@ -1,0 +1,131 @@
+{
+  "dataset": "TaiwanStockInstitutionalInvestorsBuySell",
+  "rows": [
+    {
+      "data_id": "3037",
+      "status": 200,
+      "msg": "success",
+      "data": [
+        {
+          "date": "2026-09-24",
+          "stock_id": "3037",
+          "buy": 9499649,
+          "name": "Foreign_Investor",
+          "sell": 7692273
+        },
+        {
+          "date": "2026-09-24",
+          "stock_id": "3037",
+          "buy": 0,
+          "name": "Foreign_Dealer_Self",
+          "sell": 0
+        },
+        {
+          "date": "2026-09-24",
+          "stock_id": "3037",
+          "buy": 431000,
+          "name": "Investment_Trust",
+          "sell": 309001
+        },
+        {
+          "date": "2026-09-24",
+          "stock_id": "3037",
+          "buy": 132696,
+          "name": "Dealer_self",
+          "sell": 166000
+        },
+        {
+          "date": "2026-09-24",
+          "stock_id": "3037",
+          "buy": 101342,
+          "name": "Dealer_Hedging",
+          "sell": 183738
+        }
+      ]
+    },
+    {
+      "data_id": "8046",
+      "status": 200,
+      "msg": "success",
+      "data": [
+        {
+          "date": "2026-09-24",
+          "stock_id": "8046",
+          "buy": 6132907,
+          "name": "Foreign_Investor",
+          "sell": 4801433
+        },
+        {
+          "date": "2026-09-24",
+          "stock_id": "8046",
+          "buy": 0,
+          "name": "Foreign_Dealer_Self",
+          "sell": 0
+        },
+        {
+          "date": "2026-09-24",
+          "stock_id": "8046",
+          "buy": 321000,
+          "name": "Investment_Trust",
+          "sell": 165000
+        },
+        {
+          "date": "2026-09-24",
+          "stock_id": "8046",
+          "buy": 232700,
+          "name": "Dealer_self",
+          "sell": 207700
+        },
+        {
+          "date": "2026-09-24",
+          "stock_id": "8046",
+          "buy": 224607,
+          "name": "Dealer_Hedging",
+          "sell": 211412
+        }
+      ]
+    },
+    {
+      "data_id": "3189",
+      "status": 200,
+      "msg": "success",
+      "data": [
+        {
+          "date": "2026-09-24",
+          "stock_id": "3189",
+          "buy": 0,
+          "name": "Foreign_Dealer_Self",
+          "sell": 0
+        },
+        {
+          "date": "2026-09-24",
+          "stock_id": "3189",
+          "buy": 1094001,
+          "name": "Investment_Trust",
+          "sell": 110000
+        },
+        {
+          "date": "2026-09-24",
+          "stock_id": "3189",
+          "buy": 588824,
+          "name": "Dealer_self",
+          "sell": 181194
+        },
+        {
+          "date": "2026-09-24",
+          "stock_id": "3189",
+          "buy": 815991,
+          "name": "Dealer_Hedging",
+          "sell": 706378
+        },
+        {
+          "date": "2026-09-24",
+          "stock_id": "3189",
+          "buy": 15321645,
+          "name": "Foreign_Investor",
+          "sell": 8487435
+        }
+      ]
+    }
+  ]
+}

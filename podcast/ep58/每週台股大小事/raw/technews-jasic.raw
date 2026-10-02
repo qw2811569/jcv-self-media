@@ -1,0 +1,2173 @@
+<!DOCTYPE html>
+<!--[if IE 7]>
+<html class="ie ie7" lang="zh-TW">
+<![endif]-->
+<!--[if IE 8]>
+<html class="ie ie8" lang="zh-TW">
+<![endif]-->
+<!--[if !(IE 7) | !(IE 8)  ]><!-->
+<html lang="zh-TW">
+<!--<![endif]-->
+<head>
+	<script>
+        window.aiQAEligible = true;
+        window.isSponsored = false;
+        window.abVariant = null;
+        console.log('AI QA Eligible:', window.aiQAEligible);
+        console.log('Is Sponsored Content:', window.isSponsored);
+                    console.log('AB Test Disabled: AI問答區塊正常顯示');
+            </script>
+	<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+            new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+        j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+        'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-5NV5XT58');</script>
+<!-- End Google Tag Manager -->
+    <meta charset="UTF-8"/>
+    <title>嘉晶今年營收拚增逾 35%，AI 營收占比衝三成、明年上看四成 | TechNews 科技新報</title>
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="msvalidate.01" content="5DEC29CE8988D72A1C6791568D17E9F3" />
+    <meta name="google-site-verification" content="Fb8JUo8FsCKBCR6sNHNW83sKPV3W1YRAbpmeWVK0OqA" />
+    <meta name="tf" content="10.0.0.237" />
+    <meta name="Title" content="嘉晶今年營收拚增逾 35%，AI 營收占比衝三成、明年上看四成 | TechNews 科技新報" />
+    <meta name="Description" content="受惠 AI 資料中心帶動功率元件與矽光子需求成長，磊晶廠嘉晶總經理温錦祥表示，AI 帶動的需求並非短期景氣循環，而是產業結構性變化，功率元件與矽光子將成為未來幾年成長雙引擎。公司預估今年全年營收年增超過 35%，下半年營收與獲利均將優於上半年，AI 相關營將今年將提升至 30%、2027 年超過 4..." />
+    <meta name="thumbnail" content="https://img.technews.tw/wp-content/uploads/2026/09/22163845/3016.jpg" />
+
+    <!-- OG Meta -->
+    <meta property="og:locale" content="zh_TW"/>
+    <meta property="og:site_name" content="TechNews 科技新報"/>
+    <meta property="og:title" content="嘉晶今年營收拚增逾 35%，AI 營收占比衝三成、明年上看四成"/>
+    <meta property="og:url" content="https://technews.tw/2026/09/22/jasic-revenue-growth-35-ai-share-30-this-year-40-next-year/"/>
+    <meta property="og:type" content="article"/>
+    <meta property="og:description" content="受惠 AI 資料中心帶動功率元件與矽光子需求成長，磊晶廠嘉晶總經理温錦祥表示，AI 帶動的需求並非短期景氣循環，而是產業結構性變化，功率元件與矽光子將成為未來幾年成長雙引擎。公司預估今年全年營收年增超過 35%，下半年營收與獲利均將優於上半年，AI 相關營將今年將提升至 30%、2027 年超過 4..."/>
+    <meta property="og:image" content="https://img.technews.tw/wp-content/uploads/2026/09/22163845/3016.jpg"/>
+
+    <!--FB Author Start-->
+    <meta property="fb:app_id" content="439518036097315"/>
+    <meta property="fb:pages" content="436202956432960" />
+    <meta property="article:author" content="https://www.facebook.com/technewsinside"/>
+    <meta property="article:publisher" content="https://www.facebook.com/technewsinside"/>
+    <!--FB Author END-->
+
+    <!--Twitter Start -->
+    <meta property="twitter:title" content="嘉晶今年營收拚增逾 35%，AI 營收占比衝三成、明年上看四成"/>
+    <meta property="twitter:description" content="受惠 AI 資料中心帶動功率元件與矽光子需求成長，磊晶廠嘉晶總經理温錦祥表示，AI 帶動的需求並非短期景氣循環，而是產業結構性變化，功率元件與矽光子將成為未來幾年成長雙引擎。公司預估今年全年營收年增超過 35%，下半年營收與獲利均將優於上半年，AI 相關營將今年將提升至 30%、2027 年超過 4..."/>
+    <meta property="twitter:image" content="https://img.technews.tw/wp-content/uploads/2026/09/22163845/3016.jpg"/>
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@technews_tw">
+    <meta name="twitter:creator" content="@technews_tw">
+    <!--Twitter End -->
+<!--$currentDomain=cdn.technews.tw-->    <link rel="profile" href="http://gmpg.org/xfn/11"/>
+    <link rel="pingback" href="https://technews.tw/xmlrpc.php"/>
+    <link rel="shortcut icon" href="https://img.technews.tw/wp-content/themes/twentytwelve/images/favicon.ico"/>
+
+    <link rel='dns-prefetch' href='//img.technews.tw' />
+<link rel='dns-prefetch' href='//s.w.org' />
+<link rel="alternate" type="application/rss+xml" title="訂閱 TechNews 科技新報 &raquo;" href="https://technews.tw/feed/" />
+<link rel="alternate" type="application/rss+xml" title="訂閱 TechNews 科技新報 &raquo; 迴響" href="https://technews.tw/comments/feed/" />
+		<script type="text/javascript">
+			window._wpemojiSettings = {"baseUrl":"https:\/\/s.w.org\/images\/core\/emoji\/2.2.1\/72x72\/","ext":".png","svgUrl":"https:\/\/s.w.org\/images\/core\/emoji\/2.2.1\/svg\/","svgExt":".svg","source":{"wpemoji":"https:\/\/technews.tw\/wp-includes\/js\/wp-emoji.js?ver=4.7.2","twemoji":"https:\/\/technews.tw\/wp-includes\/js\/twemoji.js?ver=4.7.2"}};
+			( function( window, document, settings ) {
+	var src, ready, ii, tests;
+
+	/*
+	 * Create a canvas element for testing native browser support
+	 * of emoji.
+	 */
+	var canvas = document.createElement( 'canvas' );
+	var context = canvas.getContext && canvas.getContext( '2d' );
+
+	/**
+	 * Detect if the browser supports rendering emoji or flag emoji. Flag emoji are a single glyph
+	 * made of two characters, so some browsers (notably, Firefox OS X) don't support them.
+	 *
+	 * @since 4.2.0
+	 *
+	 * @param type {String} Whether to test for support of "flag" or "emoji4" emoji.
+	 * @return {Boolean} True if the browser can render emoji, false if it cannot.
+	 */
+	function browserSupportsEmoji( type ) {
+		var stringFromCharCode = String.fromCharCode,
+			flag, flag2, technologist, technologist2;
+
+		if ( ! context || ! context.fillText ) {
+			return false;
+		}
+
+		// Cleanup from previous test.
+		context.clearRect( 0, 0, canvas.width, canvas.height );
+
+		/*
+		 * Chrome on OS X added native emoji rendering in M41. Unfortunately,
+		 * it doesn't work when the font is bolder than 500 weight. So, we
+		 * check for bold rendering support to avoid invisible emoji in Chrome.
+		 */
+		context.textBaseline = 'top';
+		context.font = '600 32px Arial';
+
+		switch ( type ) {
+			case 'flag':
+				/*
+				 * This works because the image will be one of three things:
+				 * - Two empty squares, if the browser doesn't render emoji
+				 * - Two squares with 'U' and 'N' in them, if the browser doesn't render flag emoji
+				 * - The United Nations flag
+				 *
+				 * The first two will encode to small images (1-2KB data URLs), the third will encode
+				 * to a larger image (4-5KB data URL).
+				 */
+				context.fillText( stringFromCharCode( 55356, 56826, 55356, 56819 ), 0, 0 );
+				if ( canvas.toDataURL().length < 3000 ) {
+					return false;
+				}
+
+				context.clearRect( 0, 0, canvas.width, canvas.height );
+
+				/*
+				 * Test for rainbow flag compatibility. As the rainbow flag was added out of sequence with
+				 * the usual Unicode release cycle, some browsers support it, and some don't, even if their
+				 * Unicode support is up to date.
+				 *
+				 * To test for support, we try to render it, and compare the rendering to how it would look if
+				 * the browser doesn't render it correctly (white flag emoji + rainbow emoji).
+				 */
+				context.fillText( stringFromCharCode( 55356, 57331, 65039, 8205, 55356, 57096 ), 0, 0 );
+				flag = canvas.toDataURL();
+
+				context.clearRect( 0, 0, canvas.width, canvas.height );
+
+				context.fillText( stringFromCharCode( 55356, 57331, 55356, 57096 ), 0, 0 );
+				flag2 = canvas.toDataURL();
+
+				return flag !== flag2;
+			case 'emoji4':
+				/*
+				 * Emoji 4 has the best technologists. So does WordPress!
+				 *
+				 * To test for support, try to render a new emoji (woman technologist: medium skin tone),
+				 * then compare it to how it would look if the browser doesn't render it correctly
+				 * (woman technologist: medium skin tone + personal computer).
+				 */
+				context.fillText( stringFromCharCode( 55357, 56425, 55356, 57341, 8205, 55357, 56507), 0, 0 );
+				technologist = canvas.toDataURL();
+
+				context.clearRect( 0, 0, canvas.width, canvas.height );
+
+				context.fillText( stringFromCharCode( 55357, 56425, 55356, 57341, 55357, 56507), 0, 0 );
+				technologist2 = canvas.toDataURL();
+
+				return technologist !== technologist2;
+		}
+
+		return false;
+	}
+
+	function addScript( src ) {
+		var script = document.createElement( 'script' );
+
+		script.src = src;
+		script.defer = script.type = 'text/javascript';
+		document.getElementsByTagName( 'head' )[0].appendChild( script );
+	}
+
+	tests = Array( 'flag', 'emoji4' );
+
+	settings.supports = {
+		everything: true,
+		everythingExceptFlag: true
+	};
+
+	for( ii = 0; ii < tests.length; ii++ ) {
+		settings.supports[ tests[ ii ] ] = browserSupportsEmoji( tests[ ii ] );
+
+		settings.supports.everything = settings.supports.everything && settings.supports[ tests[ ii ] ];
+
+		if ( 'flag' !== tests[ ii ] ) {
+			settings.supports.everythingExceptFlag = settings.supports.everythingExceptFlag && settings.supports[ tests[ ii ] ];
+		}
+	}
+
+	settings.supports.everythingExceptFlag = settings.supports.everythingExceptFlag && ! settings.supports.flag;
+
+	settings.DOMReady = false;
+	settings.readyCallback = function() {
+		settings.DOMReady = true;
+	};
+
+	if ( ! settings.supports.everything ) {
+		ready = function() {
+			settings.readyCallback();
+		};
+
+		if ( document.addEventListener ) {
+			document.addEventListener( 'DOMContentLoaded', ready, false );
+			window.addEventListener( 'load', ready, false );
+		} else {
+			window.attachEvent( 'onload', ready );
+			document.attachEvent( 'onreadystatechange', function() {
+				if ( 'complete' === document.readyState ) {
+					settings.readyCallback();
+				}
+			} );
+		}
+
+		src = settings.source || {};
+
+		if ( src.concatemoji ) {
+			addScript( src.concatemoji );
+		} else if ( src.wpemoji && src.twemoji ) {
+			addScript( src.twemoji );
+			addScript( src.wpemoji );
+		}
+	}
+
+} )( window, document, window._wpemojiSettings );
+		</script>
+		<style type="text/css">
+img.wp-smiley,
+img.emoji {
+	display: inline !important;
+	border: none !important;
+	box-shadow: none !important;
+	height: 1em !important;
+	width: 1em !important;
+	margin: 0 .07em !important;
+	vertical-align: -0.1em !important;
+	background: none !important;
+	padding: 0 !important;
+}
+</style>
+<link rel='stylesheet' id='aba_frontEndCSS-css'  href='https://technews.tw/wp-content/plugins/ad-blocking-advisor/css/frontend.css?ver=4.7.2' type='text/css' media='all' />
+<link rel='stylesheet' id='aba_frontEndCSS_custom-css'  href='https://technews.tw/wp-content/plugins/ad-blocking-advisor/css/frontend_custom.css?ver=4.7.2' type='text/css' media='all' />
+<link rel='stylesheet' id='dashicons2-css'  href='https://img.technews.tw/wp-includes/css/dashicons.css?ver=4.5.2' type='text/css' media='all' />
+<link rel='stylesheet' id='twentytwelve-fonts-css'  href='https://img.technews.tw/wp-content/themes/twentytwelve/font.css?family=Open+Sans:400italic,700italic,400,700&#038;subset=latin,latin-ext' type='text/css' media='all' />
+<link rel='stylesheet' id='twentytwelve-style-css'  href='https://img.technews.tw/wp-content/themes/twentytwelve/style_8988f6aa.css?ver=202609250636' type='text/css' media='all' />
+<!--[if lt IE 9]>
+<link rel='stylesheet' id='twentytwelve-ie-css'  href='https://technews.tw/wp-content/themes/twentytwelve/css/ie.css?ver=20121010' type='text/css' media='all' />
+<![endif]-->
+<link rel='stylesheet' id='popular-widget-css'  href='https://technews.tw/wp-content/plugins/popular-widget/_css/pop-widget.css?ver=1.6.7.01' type='text/css' media='all' />
+<script type='text/javascript' src='https://img.technews.tw/wp-includes/js/jquery/jquery.js?ver=1.12.4'></script>
+<script type='text/javascript' src='https://img.technews.tw/wp-includes/js/jquery/jquery-migrate.js?ver=1.4.1'></script>
+<script type='text/javascript' src='https://technews.tw/wp-content/plugins/ad-blocking-advisor/js/ad-blocking-advisor.js?ver=4.7.2'></script>
+<script type='text/javascript' src='https://img.technews.tw/wp-content/themes/twentytwelve/js/themeCommon.js?ver=4.7.2'></script>
+<script type='text/javascript' src='https://img.technews.tw/wp-content/themes/twentytwelve/js/lazy-iframe.js?ver=4.7.2'></script>
+<link rel='https://api.w.org/' href='https://technews.tw/wp-json/' />
+<link rel="EditURI" type="application/rsd+xml" title="RSD" href="https://technews.tw/xmlrpc.php?rsd" />
+<link rel="wlwmanifest" type="application/wlwmanifest+xml" href="https://technews.tw/wp-includes/wlwmanifest.xml" /> 
+<link rel='prev' title='AI 與記憶體驅動，Q2 全球半導體營收創高／季增 31.4%' href='https://technews.tw/2026/09/22/global-semiconductor-revenue-hits-record-high-in-q2/' />
+<link rel='next' title='財政部：違法攜帶電子煙入境，將加重處罰' href='https://technews.tw/2026/09/22/ministry-finance-increased-penalties-illegal-e-cigarette-import/' />
+<meta name="generator" content="WordPress 4.7.2" />
+<link rel='shortlink' href='https://technews.tw/?p=1619709' />
+<link rel="alternate" type="application/json+oembed" href="https://technews.tw/wp-json/oembed/1.0/embed?url=https%3A%2F%2Ftechnews.tw%2F2026%2F09%2F22%2Fjasic-revenue-growth-35-ai-share-30-this-year-40-next-year%2F" />
+<link rel="alternate" type="text/xml+oembed" href="https://technews.tw/wp-json/oembed/1.0/embed?url=https%3A%2F%2Ftechnews.tw%2F2026%2F09%2F22%2Fjasic-revenue-growth-35-ai-share-30-this-year-40-next-year%2F&#038;format=xml" />
+<link rel="canonical" href="https://technews.tw/2026/09/22/jasic-revenue-growth-35-ai-share-30-this-year-40-next-year/" />
+<style type="text/css" id="custom-background-css">
+body.custom-background { background-color: #ffffff; }
+</style>
+    <!--[if lt IE 9]>
+<script src="https://img.technews.tw/wp-content/themes/twentytwelve/js/html5.js" type="text/javascript"></script>
+<![endif]-->
+    <script type='text/javascript'
+            src="/wp-content/themes/twentytwelve/js/tn-cookies.js?ver=2609250636"></script>
+    <!-- DFP 宣告 -->
+    
+        <script type='text/javascript'>
+            var googletag = googletag || {};
+            googletag.cmd = googletag.cmd || [];
+            (function () {
+                var gads = document.createElement('script');
+                gads.async = true;
+                gads.type = 'text/javascript';
+                var useSSL = 'https:' == document.location.protocol;
+                gads.src = (useSSL ? 'https:' : 'http:') +
+                    '//www.googletagservices.com/tag/js/gpt.js';
+                var node = document.getElementsByTagName('script')[0];
+                node.parentNode.insertBefore(gads, node);
+            })();
+        </script>
+
+		<!--版位獨立宣告-->
+		                <script async src="https://securepubads.g.doubleclick.net/tag/js/gpt.js"></script>
+        <script type='text/javascript'>
+            var userPer = parseInt(atob(getCookie('per')));
+
+            googletag.cmd.push(function () {
+                googletag.defineSlot('/95946079/TN_tw_pc_ALL_header01_970x90', [[728, 90], [970, 90]], 'div-gpt-ad-1703226469094-0').addService(googletag.pubads());
+                googletag.defineSlot('/95946079/TN_tw_pc_ALL_siderbar01_300x600', [300, 600], 'div-gpt-ad-1703226491003-0').addService(googletag.pubads());
+                googletag.defineSlot('/95946079/TN_tw_pc_ALL_siderbar02_300x250', [300, 250], 'div-gpt-ad-1703223337548-0').addService(googletag.pubads());
+                googletag.defineSlot('/95946079/TN_tw_pc_ALL_popular01', [289, 101], 'div-gpt-ad-1436331033676-0').addService(googletag.pubads());
+                googletag.defineSlot('/95946079/TN_tw_pc_ALL_popular02', [289, 101], 'div-gpt-ad-1463450973047-0').addService(googletag.pubads());
+                googletag.defineSlot('/95946079/TN_tw_pc_ALL_popular03', [289, 101], 'div-gpt-ad-1642067868361-0').addService(googletag.pubads());
+                googletag.defineSlot('/95946079/TN_TW_PC_ALL_PopularArticle04_289x101', [289, 101], 'div-gpt-ad-1760580421481-0').addService(googletag.pubads());
+                googletag.defineSlot('/95946079/(ON)TN_TW_PC_DTL_Content01_970x250', [970, 250], 'div-gpt-ad-1703223425197-0').addService(googletag.pubads());
+                googletag.defineSlot('/95946079/(TEST)TN_TW_PC_DTL_Test-Content01_970x250', [970, 250], 'div-gpt-ad-1706060235609-0').addService(googletag.pubads());
+
+                // Article List 01~15
+                if (!userPer || userPer < 60) {
+                    googletag.defineSlot("/95946079/TN_TW_PC_ArticleList01", [930,250], "div-gpt-ad-1710121319688-0").addService(googletag.pubads());
+googletag.defineSlot("/95946079/TN_TW_PC_ArticleList02", [930,250], "div-gpt-ad-1710121382528-0").addService(googletag.pubads());
+googletag.defineSlot("/95946079/TN_TW_PC_ArticleList03", [930,250], "div-gpt-ad-1710121407579-0").addService(googletag.pubads());
+googletag.defineSlot("/95946079/TN_TW_PC_ArticleList04", [930,250], "div-gpt-ad-1711678581315-0").addService(googletag.pubads());
+googletag.defineSlot("/95946079/TN_TW_PC_ArticleList05", [930,250], "div-gpt-ad-1711678636286-0").addService(googletag.pubads());
+googletag.defineSlot("/95946079/TN_TW_PC_ArticleList06", [930,250], "div-gpt-ad-1711678662930-0").addService(googletag.pubads());
+googletag.defineSlot("/95946079/TN_TW_PC_ArticleList07", [930,250], "div-gpt-ad-1711678688713-0").addService(googletag.pubads());
+googletag.defineSlot("/95946079/TN_TW_PC_ArticleList08", [930,250], "div-gpt-ad-1711678711280-0").addService(googletag.pubads());
+googletag.defineSlot("/95946079/TN_TW_PC_ArticleList09", [930,250], "div-gpt-ad-1711678737102-0").addService(googletag.pubads());
+googletag.defineSlot("/95946079/TN_TW_PC_ArticleList10", [930,250], "div-gpt-ad-1711678761933-0").addService(googletag.pubads());
+googletag.defineSlot("/95946079/TN_TW_PC_ArticleList11", [930,250], "div-gpt-ad-1711678788628-0").addService(googletag.pubads());
+googletag.defineSlot("/95946079/TN_TW_PC_ArticleList12", [930,250], "div-gpt-ad-1711678814003-0").addService(googletag.pubads());
+googletag.defineSlot("/95946079/TN_TW_PC_ArticleList13", [930,250], "div-gpt-ad-1711678837871-0").addService(googletag.pubads());
+googletag.defineSlot("/95946079/TN_TW_PC_ArticleList14", [930,250], "div-gpt-ad-1711678865791-0").addService(googletag.pubads());
+googletag.defineSlot("/95946079/TN_TW_PC_ArticleList15", [930,250], "div-gpt-ad-1711678919041-0").addService(googletag.pubads());
+                } else {
+                    jQuery('.no-ad-env').hide();
+                }
+                googletag.pubads().enableSingleRequest();
+                googletag.pubads().collapseEmptyDivs();
+                googletag.enableServices();
+            });
+        </script>
+        <!-- DFP 宣告 end-->
+
+    <!-- lightbox -->
+    <link rel="stylesheet" href="https://img.technews.tw/wp-content/themes/twentytwelve/css/lightbox/magnific-popup.css">
+    <script src="https://img.technews.tw/wp-content/themes/twentytwelve/js/lightbox/jquery.magnific-popup.min.js?ver=2609250636"></script>
+    <script src="https://img.technews.tw/wp-content/themes/twentytwelve/js/lightbox/light_box_effect.js?ver=2609250636"></script>
+
+    <!-- subscribe -->
+    <link rel="stylesheet" type="text/css" href="https://img.technews.tw/wp-content/themes/twentytwelve/css/subscribe.css">
+</head>
+<body class="post-template-default single single-post postid-1619709 single-format-standard custom-background custom-background-white custom-font-enabled">
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5NV5XT58"
+                  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div id="page" class="hfeed site">
+    <header id="masthead" class="site-header" role="banner">
+        <!--   最頂層    --->
+        <div class="tipbar">
+            <div class="tip">
+
+                <!--Site Tag Start-->
+                                <div class="site-tag">
+                    <div id="tn-tag">
+                        <a href="https://technews.tw/" target="_self">
+                            <img src="https://img.technews.tw/wp-content/themes/twentytwelve/images/tag-space.gif" alt="TechNews科技新報" title="TechNews科技新報" width="124" height="44">
+                        </a>
+                    </div>
+                    <div id="ele-tag-default">
+                        <a href="https://ccc.technews.tw/" target="_self">
+                            <img src="https://img.technews.tw/wp-content/themes/twentytwelve/images/tag-space.gif" alt="3C新報" title="3C新報" width="124" height="44">
+                        </a>
+                    </div>
+                    <div id="finance-tag-default">
+                        <a href="https://finance.technews.tw/">
+                            <img src="https://img.technews.tw/wp-content/themes/twentytwelve/images/tag-space.gif" alt="財經新報" title="財經新報" width="124" height="44">
+                        </a>
+                    </div>
+                    <div id="infosecu-tag-default">
+                        <a href="https://infosecu.technews.tw/">
+                            <img src="https://img.technews.tw/wp-content/themes/twentytwelve/images/tag-space.gif" alt="資安快報" title="資安快報" width="124" height="44">
+                        </a>
+                    </div>
+                </div>
+                <!--Site Tag END-->
+                <!-- google search -->
+                <div class="search"><label class="screen-reader-text" for="s">搜尋：</label>
+                    <form action="https://technews.tw/google-search/">
+                        <input type="text" value="" name="googlekeyword" id="googlekeyword"/>
+                        <input type="submit" id="searchsubmit" value="搜尋"/>
+                    </form>
+                </div>
+                <!-- google search END -->
+                <span class="headerList">
+			<script>
+                var activity = false;
+                var memberHost = 'https://member.technews.tw/';
+                var domainHost = 'technews.tw';
+                var refHost = 'https://technews.tw/';
+                var vipPermission = 60;
+                var tnUserCookieMinute = 10;
+                var tnGuestCookieMinute = 30;
+
+                jQuery(document).ready(function () {
+                                        jQuery.when(tn_get_login_status())
+                        .then(function (response, textStatus) {
+                            tn_header_ad_display();
+                        })
+                        .fail(function (response, textStatus) {
+                            tn_header_ad_display();
+                        });
+                    jQuery('.google-auto-placed').hide();
+                });
+
+                // 檢查登入狀態
+                function tn_get_login_status() {
+                    var tnUser = tn_get_user_cookie();
+                    if (tnUser.is_guest == 1) {
+                        return {};
+                    }
+
+                    return jQuery.ajax({
+                        method: 'GET',
+                        url: memberHost + 'api/user/loginStatus',
+                        dataType: 'json',
+                        xhrFields: {
+                            withCredentials: true
+                        },
+                        data: {
+                            referer: window.location.href
+                        },
+                        success: function (response) {
+                            console.log('loginStatus:', response.message);
+
+                            if (response.login_status == 0) {
+                                tn_set_guest_cookie(tnGuestCookieMinute, domainHost);
+
+                                // 裝置已達上限
+                                if (response.error == 2) {
+                                    jQuery('#tnAlertModal').addClass('show');
+                                }
+                            } else {
+                                tn_set_user_cookie(
+                                    response.username,
+                                    response.permission,
+                                    response.uuid,
+                                    tnUserCookieMinute, domainHost
+                                );
+                            }
+                        },
+                        error: function (response, textStatus, jqXHR) {
+                            console.log('loginStatus:', 'member site connect fail');
+                            console.error(response);
+                        }
+                    });
+                }
+
+                // 使用cookie判斷版位顯示/隱藏
+                function tn_header_ad_display() {
+                    var tnUser = tn_get_user_cookie();
+
+                    if (tnUser.is_login == 1) {
+                        console.log(tnUser.username);
+                        jQuery('#login_area').hide()
+                        jQuery('#user_area').show()
+                        if (tnUser.permission >= vipPermission) {
+                            console.log('no ad')
+                            jQuery('.AD_wrapper').remove();
+                            jQuery('.ad-blocking-advisor-wrapper').remove()
+                            jQuery('#activity-tab2').hide()
+                            jQuery('#tab-2').hide()
+                            if (activity == false) {
+                                jQuery('#activity-tab2').removeClass('current')
+                                jQuery('#tab-2').removeClass('current')
+                                jQuery('#activity-tab1').addClass('current')
+                                jQuery('#tab-1').addClass('current')
+                                activity = true;
+                            }
+                        } else {
+                            jQuery('.no-ad-env').show()
+                            jQuery('#nav-menu-premium').show()
+                        }
+                    } else {
+                        jQuery('#login_area').show()
+                        jQuery('#user_area').hide()
+                        jQuery('.no-ad-env').show()
+                        jQuery('#nav-menu-premium').show()
+                    }
+                }
+			</script>
+
+			<div id="login_area" style="display:none">
+			  <a href="https://member.technews.tw/login?redirect=https://technews.tw/2026/09/22/jasic-revenue-growth-35-ai-share-30-this-year-40-next-year/" target="_blank" class="lang memberBtn memberBtn_login" style="">登入</a>
+			  <a href="https://member.technews.tw/register" target="_blank" class="lang memberBtn" style="">註冊</a>
+			</div>
+			<div id="user_area" style="display:none">
+				<a href="https://member.technews.tw/logoutFrontend" class="lang memberBtn memberBtn_login">登出</a>
+				<script>
+                    var domainHost = 'technews.tw';
+                    var checkHost = 'https://technews.tw';
+
+                    jQuery(document).ready(function () {
+                        const queryString = window.location.search;
+                        console.log(queryString);
+                        const urlParams = new URLSearchParams(queryString);
+                        const logout = urlParams.get('logout');
+                        console.log(logout);
+                        if (logout !== null && logout !== '') {
+                            deleteCookie('logss', '', 1, domainHost);
+                            deleteCookie('per', '', 1, domainHost);
+                            deleteCookie('urn', '', 1, domainHost);
+                            location.replace(checkHost);
+                        }
+                    });
+				</script>
+				<a href="https://member.technews.tw/home" target="_blank" class="lang memberBtn " style="" id="username">
+					<svg version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg"
+                         xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px"
+                         viewBox="0 0 258.8 258.8" style="enable-background:new 0 0 258.8 258.8; width: 15px"
+                         xml:space="preserve">
+						<style type="text/css">
+							.st0 {
+                                fill: #666666;
+                            }
+
+                            a.lang.memberBtn:hover .st0 {
+                                fill: #FF1BA1
+                            }
+						</style>
+						<g>
+							<circle class="st0" cx="129.4" cy="60" r="60"/>
+							<path class="st0"
+                                  d="M129.4,150c-60.1,0-108.8,48.7-108.8,108.8h217.5C238.1,198.7,189.4,150,129.4,150z"/>
+						</g>
+					</svg>
+				</a>
+			</div>
+        </span>
+
+
+                <div class="premium-tag">
+                    <a href="https://member.technews.tw/premium" class="premium-tag-wrapper">
+                        <span class="premium-tag-img"><img src="https://img.technews.tw/wp-content/themes/twentytwelve/images/icon_premium-tag.png" alt=""></span>
+                        <span class="premium-tag-text">VIP會員</span>
+                    </a>
+                </div>
+
+                <!-- 增加Google News -->
+                <a href="https://news.google.com/publications/CAAqBwgKMJfS3gow8arWAQ" target="_blank">
+                    <img class="social icon_googlenews" src="https://img.technews.tw/wp-content/themes/twentytwelve/images/GoogleNews_icon_top-bar_24x24.png" title="Google News" alt="Google News">
+                </a>
+
+                                <a href="https://technews.tw/tn-rss/">
+                    <img class="social" src="https://img.technews.tw/wp-content/themes/twentytwelve/images/btn_color_rss_24x24.gif" title="訂閱RSS！" alt="訂閱RSS！"/>
+                </a>
+                <!-- 增加Flipboard - 20200611 -->
+                <a href="https://flipboard.com/section/technews-n5hj2ra1u8guf9im" target="blank">
+                    <img src="https://img.technews.tw/wp-content/themes/twentytwelve/images/flipboard_icon_top-bar_24x24.png" alt="follow" width="24" height="24"
+                         style="" class="social" title="在Flipboard follow我們！" alt="在Flipboard follow我們！">
+                </a>
+                <!-- 增加FeedlyRSS - date:2019-3-7 Nickhuang -->
+                <a href='https://feedly.com/i/subscription/feed%2Fhttp%3A%2F%2Ftechnews.tw%2Ftn-rss' target='blank'>
+                    <img src="https://img.technews.tw/wp-content/themes/twentytwelve/images/feedly-follow-square-volume_2x.png" alt="follow" width="24" height="24"
+                         style="" class="button-selectable social" title="在Feedly follow我們！"
+                         alt="在Feedly follow我們！">
+                </a>
+                <!-- 增加Telegram頻道 - 20200611 -->
+                <a href='https://t.me/technews_tw' target='blank' class="d-hidden">
+                    <img src="https://img.technews.tw/wp-content/themes/twentytwelve/images/telegram_icon_top-bar_24x24.png" alt="follow" width="24" height="24"
+                         style="" class="social" title="加入Telegram頻道follow我們!" alt="加入Telegram頻道follow我們!">
+                </a>
+
+
+                <!--FB Button Start-->
+                <!--Add CDN LBS HTTP_HOST - date:20161025 Nick-->
+                <div class="topbar-plugin">
+                    <!-- <div class="fb-plugin">
+                        <div class="fb-like" data-href="https://www.facebook.com/technewsinside" data-layout="standard" data-action="like" data-show-faces="false"
+                             data-share="false" data-width="350"></div>
+                    </div> -->
+                    <div class="fb-plugin-info">
+                        <!-- 增加FB粉絲團icon - 20200611 -->
+                        <a href="https://www.facebook.com/technewsinside" target="blank"><img src="https://img.technews.tw/wp-content/themes/twentytwelve/images/fb_icon_top-bar_24x24.png" alt="follow" width="24" height="24"
+                                                                  style="" class="social"
+                                                                  title="加入Facebook粉絲團追蹤我們！"
+                                                                  alt="加入Facebook粉絲團追蹤我們！"></a>
+
+                        <!-- <a href="https://www.facebook.com/technewsinside" target="_blank" class="fb-plugin-words">追蹤我們</a> -->
+                    </div>
+                </div>
+                <!--FB Button END-->
+
+                <!-- 增加 加入 LINE 好友 - 20230411 -->
+                <a href="https://lin.ee/bpeAu6Y">
+                    <img src="https://img.technews.tw/wp-content/themes/twentytwelve/images/line_icon.png" alt="加入好友" border="0" class="social" >
+                </a>
+
+
+            </div>
+        </div>
+
+        <!--- Logo   --->
+        <hgroup>
+            <div class="logobar">
+                                                    <a href="/" title="TechNews科技新報" rel="home">
+                        <img src="https://img.technews.tw/wp-content/themes/twentytwelve/images/logo.gif" alt="TechNews科技新報" title="TechNews科技新報" width="250" height="96">
+                    </a>
+                
+                <div id="ADTOP">        <div id="header-widget-area" class="grid col-940">
+        <div class="no-ad-env" style="display:none">
+                        
+                                    
+                <div id="text-22" class="widget widget_text">			<div class="textwidget"><!-- 領導版位-->
+<!-- /95946079/TN_tw_pc_ALL_header01_970x90 -->
+<div id='div-gpt-ad-1703226469094-0' style='min-width: 728px; min-height: 90px;'>
+  <script>
+    googletag.cmd.push(function() { googletag.display('div-gpt-ad-1703226469094-0'); });
+  </script>
+</div></div>
+		</div>                
+                                
+                    </div>
+    </div><!-- end of #test-widget -->
+</div>
+            </div>
+        </hgroup>
+        <nav id="site-navigation" class="main-navigation" role="navigation">
+            <div class="logobar">
+                <h3 class="menu-toggle">Menu</h3>
+                <a class="assistive-text" href="#content" title="Skip to content">Skip to content</a>
+
+                <div class="nav-menu-flex">
+                    <div class="nav-menu-premium-wrapper" id="nav-menu-premium">
+                        <ul class="nav-menu">
+                            <li class="menu-item menu-item-type-taxonomy menu-item-object-category menu-item-has-children nav-menu-premium">
+                                <a href="https://member.technews.tw/premium">
+                                    <!-- <span class="icon">+</span> -->
+                                    會員專區</a>
+                                <ul class="sub-menu">										
+                                    <li class="menu-item menu-item-type-taxonomy menu-item-object-category">
+                                        <a href="https://member.technews.tw/premium">訂閱專區</a>
+                                    </li>
+                                    <li class="menu-item menu-item-type-taxonomy menu-item-object-category">
+                                        <a href="/category/member-news/technical-analysis/">技術分析</a>
+                                    </li>
+                                    <li class="menu-item menu-item-type-taxonomy menu-item-object-category">
+                                        <a href="/category/member-news/news-analysis/">焦點新聞評析</a>
+                                    </li>
+                                    <li class="menu-item menu-item-type-taxonomy menu-item-object-category">
+                                        <a href="/author/tri/">拓墣觀點</a>
+                                    </li>
+                                    <li class="menu-item menu-item-type-taxonomy menu-item-object-category">
+                                        <a href="https://member.technews.tw/premium/technews-smart">TechNews Smart AI</a>
+                                    </li>
+                                    <li class="menu-item menu-item-type-taxonomy menu-item-object-category">
+                                        <a href="/event-portal/">活動專區</a>
+                                    </li>
+                                    <li class="menu-item menu-item-type-taxonomy menu-item-object-category">
+                                        <a href="https://member.technews.tw/service-QA">常見問題</a>
+                                    </li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="menu-%e7%a7%91%e6%8a%80%e6%96%b0%e5%a0%b1%e4%b8%bb%e9%81%b8%e5%96%ae-container"><ul id="menu-%e7%a7%91%e6%8a%80%e6%96%b0%e5%a0%b1%e4%b8%bb%e9%81%b8%e5%96%ae" class="nav-menu"><li id="menu-item-937943" class="menu-item menu-item-type-taxonomy menu-item-object-category current-post-ancestor current-menu-parent current-post-parent menu-item-has-children menu-item-937943"><a href="https://technews.tw/category/semiconductor/">半導體</a>
+<ul class="sub-menu">
+	<li id="menu-item-937946" class="menu-item menu-item-type-taxonomy menu-item-object-category current-post-ancestor current-menu-parent current-post-parent menu-item-937946"><a href="https://technews.tw/category/semiconductor/%e6%99%b6%e5%9c%93/">晶圓</a></li>
+	<li id="menu-item-25536" class="menu-item menu-item-type-taxonomy menu-item-object-category current-post-ancestor current-menu-parent current-post-parent menu-item-25536"><a href="https://technews.tw/category/semiconductor/chip/">晶片</a></li>
+	<li id="menu-item-937956" class="menu-item menu-item-type-taxonomy menu-item-object-category menu-item-937956"><a href="https://technews.tw/category/semiconductor/ic-%e8%a8%ad%e8%a8%88/">IC 設計</a></li>
+	<li id="menu-item-937945" class="menu-item menu-item-type-taxonomy menu-item-object-category menu-item-937945"><a href="https://technews.tw/category/semiconductor/%e5%b0%81%e8%a3%9d%e6%b8%ac%e8%a9%a6/">封裝測試</a></li>
+	<li id="menu-item-937957" class="menu-item menu-item-type-taxonomy menu-item-object-category menu-item-937957"><a href="https://technews.tw/category/semiconductor/chip/cpu/">處理器</a></li>
+	<li id="menu-item-937958" class="menu-item menu-item-type-taxonomy menu-item-object-category menu-item-937958"><a href="https://technews.tw/category/semiconductor/chip/gpu/">GPU</a></li>
+	<li id="menu-item-937955" class="menu-item menu-item-type-taxonomy menu-item-object-category menu-item-937955"><a href="https://technews.tw/category/semiconductor/chip/memory/">記憶體</a></li>
+</ul>
+</li>
+<li id="menu-item-25534" class="menu-item menu-item-type-taxonomy menu-item-object-category menu-item-has-children menu-item-25534"><a href="https://technews.tw/category/component/">零組件</a>
+<ul class="sub-menu">
+	<li id="menu-item-25535" class="menu-item menu-item-type-taxonomy menu-item-object-category menu-item-25535"><a href="https://technews.tw/category/component/%e5%85%89%e9%9b%bb%e7%a7%91%e6%8a%80/">光電科技</a></li>
+	<li id="menu-item-15284" class="menu-item menu-item-type-taxonomy menu-item-object-category menu-item-15284"><a href="https://technews.tw/category/component/display-c/">面板</a></li>
+	<li id="menu-item-15285" class="menu-item menu-item-type-taxonomy menu-item-object-category menu-item-15285"><a href="https://technews.tw/category/component/dian-chi/">電池</a></li>
+	<li id="menu-item-411462" class="menu-item menu-item-type-taxonomy menu-item-object-category menu-item-411462"><a href="https://technews.tw/category/ccc/accessory/">3C周邊</a></li>
+</ul>
+</li>
+<li id="menu-item-1575560" class="menu-item menu-item-type-taxonomy menu-item-object-category menu-item-has-children menu-item-1575560"><a href="https://technews.tw/category/ai/">AI 人工智慧</a>
+<ul class="sub-menu">
+	<li id="menu-item-1575571" class="menu-item menu-item-type-taxonomy menu-item-object-category menu-item-1575571"><a href="https://technews.tw/category/ai/claude/">Claude</a></li>
+	<li id="menu-item-1575572" class="menu-item menu-item-type-taxonomy menu-item-object-category menu-item-1575572"><a href="https://technews.tw/category/ai/apple-intelligence/">Apple Intelligence</a></li>
+	<li id="menu-item-1575573" class="menu-item menu-item-type-taxonomy menu-item-object-category menu-item-1575573"><a href="https://technews.tw/category/ai/deepseek/">DeepSeek</a></li>
+	<li id="menu-item-1575574" class="menu-item menu-item-type-taxonomy menu-item-object-category menu-item-1575574"><a href="https://technews.tw/category/ai/gemini/">Gemini</a></li>
+	<li id="menu-item-1575575" class="menu-item menu-item-type-taxonomy menu-item-object-category menu-item-1575575"><a href="https://technews.tw/category/ai/copilot/">Copilot</a></li>
+	<li id="menu-item-1575576" class="menu-item menu-item-type-taxonomy menu-item-object-category menu-item-1575576"><a href="https://technews.tw/category/ai/chatgpt/">ChatGPT</a></li>
+	<li id="menu-item-1575577" class="menu-item menu-item-type-taxonomy menu-item-object-category menu-item-1575577"><a href="https://technews.tw/category/ai/perplexity/">Perplexity</a></li>
+	<li id="menu-item-1575578" class="menu-item menu-item-type-taxonomy menu-item-object-category menu-item-1575578"><a href="https://technews.tw/category/ai/grok/">Grok</a></li>
+</ul>
+</li>
+<li id="menu-item-411466" class="menu-item menu-item-type-taxonomy menu-item-object-category menu-item-has-children menu-item-411466"><a href="https://finance.technews.tw">財經</a>
+<ul class="sub-menu">
+	<li id="menu-item-411468" class="menu-item menu-item-type-taxonomy menu-item-object-category menu-item-411468"><a href="https://technews.tw/category/finance/financial_statement/">財報</a></li>
+	<li id="menu-item-937948" class="menu-item menu-item-type-taxonomy menu-item-object-category menu-item-937948"><a href="https://technews.tw/category/finance/%e8%ad%89%e5%88%b8/">證券</a></li>
+	<li id="menu-item-1209529" class="menu-item menu-item-type-taxonomy menu-item-object-category menu-item-1209529"><a href="https://technews.tw/category/finance/realestate/">房地產</a></li>
+	<li id="menu-item-411489" class="menu-item menu-item-type-taxonomy menu-item-object-category menu-item-411489"><a href="https://technews.tw/category/fintech/">Fintech</a></li>
+	<li id="menu-item-1018824" class="menu-item menu-item-type-taxonomy menu-item-object-category menu-item-1018824"><a href="https://technews.tw/category/fintech/cryptocurrency/">加密貨幣</a></li>
+	<li id="menu-item-937951" class="menu-item menu-item-type-taxonomy menu-item-object-category menu-item-937951"><a href="https://technews.tw/category/finance/%e9%87%91%e8%9e%8d%e6%94%bf%e7%ad%96/">金融政策</a></li>
+	<li id="menu-item-411467" class="menu-item menu-item-type-taxonomy menu-item-object-category menu-item-411467"><a href="https://technews.tw/category/%e5%9c%8b%e9%9a%9b%e8%b2%bf%e6%98%93/">國際貿易</a></li>
+	<li id="menu-item-937952" class="menu-item menu-item-type-taxonomy menu-item-object-category menu-item-937952"><a href="https://technews.tw/category/%e5%9c%8b%e9%9a%9b%e8%b2%bf%e6%98%93/%e5%9c%8b%e9%9a%9b%e9%87%91%e8%9e%8d/">國際金融</a></li>
+	<li id="menu-item-411490" class="menu-item menu-item-type-taxonomy menu-item-object-category menu-item-411490"><a href="https://technews.tw/category/payment/">支付方案</a></li>
+</ul>
+</li>
+<li id="menu-item-15291" class="menu-item menu-item-type-taxonomy menu-item-object-category menu-item-has-children menu-item-15291"><a href="https://technews.tw/category/cutting-edge/">尖端科技</a>
+<ul class="sub-menu">
+	<li id="menu-item-25538" class="menu-item menu-item-type-taxonomy menu-item-object-category menu-item-25538"><a href="https://technews.tw/category/cutting-edge/%e5%a5%88%e7%b1%b3/">奈米</a></li>
+	<li id="menu-item-1018825" class="menu-item menu-item-type-taxonomy menu-item-object-category menu-item-1018825"><a href="https://technews.tw/category/digital-communications/leos/">衛星通訊</a></li>
+	<li id="menu-item-25539" class="menu-item menu-item-type-taxonomy menu-item-object-category menu-item-25539"><a href="https://technews.tw/category/transport/car-tech/">汽車科技</a></li>
+	<li id="menu-item-15293" class="menu-item menu-item-type-taxonomy menu-item-object-category menu-item-15293"><a href="https://technews.tw/category/cutting-edge/%e8%88%aa%e5%a4%aa%e7%a7%91%e6%8a%80/">航太科技</a></li>
+	<li id="menu-item-15289" class="menu-item menu-item-type-taxonomy menu-item-object-category menu-item-15289"><a href="https://technews.tw/category/cutting-edge/%e6%a9%9f%e5%99%a8%e4%ba%ba/">機器人</a></li>
+	<li id="menu-item-1019249" class="menu-item menu-item-type-taxonomy menu-item-object-category menu-item-1019249"><a href="https://technews.tw/category/%e8%bb%8d%e4%ba%8b%e7%a7%91%e6%8a%80/">軍事科技</a></li>
+	<li id="menu-item-937961" class="menu-item menu-item-type-taxonomy menu-item-object-category menu-item-937961"><a href="https://technews.tw/category/cutting-edge/%e6%9d%90%e6%96%99/">材料</a></li>
+	<li id="menu-item-937962" class="menu-item menu-item-type-taxonomy menu-item-object-category menu-item-937962"><a href="https://technews.tw/category/cutting-edge/drone/">無人機</a></li>
+</ul>
+</li>
+<li id="menu-item-15294" class="menu-item menu-item-type-taxonomy menu-item-object-category menu-item-has-children menu-item-15294"><a href="https://technews.tw/category/natural-science/%e7%92%b0%e5%a2%83%e7%a7%91%e5%ad%b8/">環境科學</a>
+<ul class="sub-menu">
+	<li id="menu-item-15298" class="menu-item menu-item-type-taxonomy menu-item-object-category menu-item-15298"><a href="https://technews.tw/category/biotech/%e9%86%ab%e7%99%82/">醫療科技</a></li>
+	<li id="menu-item-26693" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-26693"><a href="//technews.tw/category/biotech/">生物科技</a></li>
+	<li id="menu-item-937973" class="menu-item menu-item-type-taxonomy menu-item-object-category menu-item-937973"><a href="https://technews.tw/category/tech-life/">科技生活</a></li>
+	<li id="menu-item-937972" class="menu-item menu-item-type-taxonomy menu-item-object-category menu-item-937972"><a href="https://technews.tw/category/%e7%a7%91%e6%8a%80%e6%95%99%e8%82%b2/">科技教育</a></li>
+</ul>
+</li>
+<li id="menu-item-123143" class="menu-item menu-item-type-taxonomy menu-item-object-category menu-item-has-children menu-item-123143"><a href="https://technews.tw/category/%e8%83%bd%e6%ba%90%e7%a7%91%e6%8a%80/">能源科技</a>
+<ul class="sub-menu">
+	<li id="menu-item-123146" class="menu-item menu-item-type-taxonomy menu-item-object-category menu-item-123146"><a href="https://technews.tw/category/%e8%83%bd%e6%ba%90%e7%a7%91%e6%8a%80/solar-energy/">太陽能</a></li>
+	<li id="menu-item-123145" class="menu-item menu-item-type-taxonomy menu-item-object-category menu-item-123145"><a href="https://technews.tw/category/%e8%83%bd%e6%ba%90%e7%a7%91%e6%8a%80/wind-power/">風力</a></li>
+	<li id="menu-item-123147" class="menu-item menu-item-type-taxonomy menu-item-object-category menu-item-123147"><a href="https://technews.tw/category/%e8%83%bd%e6%ba%90%e7%a7%91%e6%8a%80/nuclear/">核能</a></li>
+	<li id="menu-item-123144" class="menu-item menu-item-type-taxonomy menu-item-object-category menu-item-123144"><a href="https://technews.tw/category/%e8%83%bd%e6%ba%90%e7%a7%91%e6%8a%80/%e9%9b%bb%e5%8a%9b%e5%84%b2%e5%ad%98/">電力儲存</a></li>
+</ul>
+</li>
+<li id="menu-item-1046222" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1046222"><a href="https://technews.tw/all-esg-related-issues/">企業永續</a></li>
+<li id="menu-item-1052575" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1052575"><a href="https://technews.tw/the-challenge-between-talent-and-enterprise/">科技人才</a></li>
+<li id="menu-item-641774" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-641774"><a href="https://technews.tw/topics/">系列專題</a>
+<ul class="sub-menu">
+	<li id="menu-item-1609764" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1609764"><a href="https://technews.tw/hvdc-technologies-supply-chain-guid/">HVDC 關鍵技術與供應鏈全解析</a></li>
+	<li id="menu-item-1574206" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1574206"><a href="https://technews.tw/ai-inference-token/">Token 戰爭：AI 推論時代的結構性大洗牌</a></li>
+	<li id="menu-item-1574207" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1574207"><a href="https://technews.tw/siph-cpo/">光速革命 2026：矽光子與 CPO 領航 AI 下半場</a></li>
+	<li id="menu-item-1574208" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1574208"><a href="https://technews.tw/ai-comprehensive-analysis/">AI 全方位解析：看懂任務分類、硬體門檻與你的產業卡位戰</a></li>
+	<li id="menu-item-1574209" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1574209"><a href="https://technews.tw/energy-and-power/">能源即算力！2026 資料中心電源保衛戰</a></li>
+	<li id="menu-item-1442746" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1442746"><a href="https://technews.tw/advanced-packaging-2025/">AI 晶片封裝技術革命</a></li>
+	<li id="menu-item-1574214" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1574214"><a href="https://technews.tw/chip-hidden-champion/">晶片戰場的隱形冠軍：先進封裝需求背後，一場決定全球 AI 命脈的設備軍備競賽</a></li>
+</ul>
+</li>
+<li id="menu-item-469827" class="menu-item menu-item-type-taxonomy menu-item-object-category menu-item-469827"><a href="https://technews.tw/category/finance/finance-report/">財報快訊</a></li>
+<li id="menu-item-228327" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-228327"><a href="https://technews.tw/enterprise-portal/">企業部落格</a>
+<ul class="sub-menu">
+	<li id="menu-item-25547" class="menu-item menu-item-type-taxonomy menu-item-object-category menu-item-25547"><a href="https://technews.tw/category/business/">市場動態</a></li>
+</ul>
+</li>
+<li id="menu-item-25551" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-25551"><a href="https://technews.tw/aboutus/">關於我們</a>
+<ul class="sub-menu">
+	<li id="menu-item-452766" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-452766"><a href="https://technews.tw/content-exchange/">內容合作單位</a></li>
+	<li id="menu-item-84210" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-84210"><a href="https://technews.tw/staff/">菁英人才招募中</a></li>
+	<li id="menu-item-25553" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-25553"><a href="https://technews.tw/contact/">廣告合作</a></li>
+</ul>
+</li>
+</ul></div>
+
+                    <div class="nav-menu-premium-wrapper" id="nav-menu-tnsmart">
+                        <li class="menu-item menu-item-type-taxonomy menu-item-object-category menu-item-has-children nav-menu-premium">
+                            <a href="https://member.technews.tw/premium/technews-smart">
+                                <img src="https://img.technews.tw/wp-content/themes/twentytwelve/images/icon-tnsmart.svg" alt="icon_go_mobile" class="icon-tnsmart">
+                                TN Smart
+                            </a>
+                        </li>
+                    </div>
+
+                </div>
+
+                <!--</nav>--><!-- #site-navigation -->
+
+                            </div>
+        </nav>
+    </header><!-- #masthead -->
+</div>
+
+<!--<script type="text/javascript" src="https://img.technews.tw/edm/sessionExpiration.js"></script>-->
+
+<!-- twentytwelve/header -->
+<div id="main" class="wrapper">	<div class="logobar">
+	<div id="primary" class="site-content">
+		<div id="content" role="main">
+
+			
+						 
+	<article id="post-1619709" class="post-1619709 post type-post status-publish format-standard has-post-thumbnail hentry category-semiconductor category-50397 category-chip tag-gan tag-sic tag-60512 tag-19498">
+
+        <link rel="stylesheet" href="https://img.technews.tw/wp-content/themes/twentytwelve/css/swiper/swiper-bundle.min.css">
+    
+        
+    	<div class="content">
+			            <header class="entry-header">
+                <table>
+                    <tr>
+                        <td class="maintitle">
+                            <h1 class="entry-title">嘉晶今年營收拚增逾 35%，AI 營收占比衝三成、明年上看四成</h1>
+                        </td>
+                    </tr>
+					<tr>
+                        <td style="padding:7px 0;position:relative;">
+                            <span class="head" style="margin-left:10px;">作者</span>
+							<span class="body"><a href="https://technews.tw/author/susu/" title="由 蘇 子芸 發表" rel="author">蘇 子芸</a></span> | 
+                            <span class="head">發布日期</span>
+                    			<span class="body">2026 年 09 月 22 日 16:53 </span> | 
+                                
+                        <span class="head">分類</span>
+
+								<span class="body">
+																																							<a title="更多半導體分類文章" href="https://technews.tw/category/semiconductor/">半導體</a>
+																														, 										<a title="更多晶圓分類文章" href="https://technews.tw/category/semiconductor/%e6%99%b6%e5%9c%93/">晶圓</a>
+																														, 										<a title="更多晶片分類文章" href="https://technews.tw/category/semiconductor/chip/">晶片</a>
+																											</span>
+																<span class="body" id="edlink" style="display:none"> | <a href="/wp-admin/post.php?action=edit&post=1619709">edit</a></span>
+								
+                                                                <!-- Line Share - 20190308 Ruby -->
+                                <span class="inside-line">
+                                    <a href="https://social-plugins.line.me/lineit/share?url=https%3A%2F%2Ftechnews.tw%2F2026%2F09%2F22%2Fjasic-revenue-growth-35-ai-share-30-this-year-40-next-year%2F" target="_blank">
+                                        <img src="https://img.technews.tw/wp-content/themes/twentytwelve/images/line-share-btn.png" height="20" title="line share" alt="line share"/>
+                                    </a>
+                                </span>
+
+                                <!-- Linkedin Share Button 20230818 -->
+                                <span class="inside-telegram">
+                                    <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Ftechnews.tw%2F2026%2F09%2F22%2Fjasic-revenue-growth-35-ai-share-30-this-year-40-next-year%2F" target="_blank">
+                                        <img src="https://img.technews.tw/wp-content/themes/twentytwelve/images/linkedin-share-btn.png" height="20" title="Linkedin share" alt="Linkedin share"/>
+                                    </a>
+                                </span>
+
+                                <!-- feedly date:2019-3-7 Nick-->
+                                <span class="inside-feedly">
+                                        <a href='https://feedly.com/i/subscription/feed%2Fhttp%3A%2F%2Ftechnews.tw%2Ftn-rss'  target='blank'><img id='feedlyFollow' src='https://img.technews.tw/wp-content/themes/twentytwelve/images/feedly-follow-btn.png' alt='follow us in feedly' width='54' height='20'></a>
+                                </span>
+
+                                <span class="inside-facebook">
+                                    <a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Ftechnews.tw%2F2026%2F09%2F22%2Fjasic-revenue-growth-35-ai-share-30-this-year-40-next-year%2F" target="_blank">
+                                        <img src="https://img.technews.tw/wp-content/themes/twentytwelve/images/facebook-share-btn.png" height="20" title="line share" alt="line share"/>
+                                    </a>
+                                </span>
+								<span class="inside-facebook-like">
+                                    <div class="translate-container">
+                                        <a id="translate-btn">
+                                            Loading...
+                                        </a>
+                                        <div id="loading-spinner" style="display: none;">
+                                            <div class="progress-bar">
+                                                <div class="spinner"></div>
+                                                <div class="analysis">Now Translating<span class="ellipsis">.</span><span class="ellipsis">.</span><span class="ellipsis">.</span></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </span>
+						</td>
+                    </tr>
+                    <tr>
+                    	<td align="center" style="width:100%; text-align:center;"><!--<span id="MYAD_5"></span>-->
+						</td>
+                    </tr>
+                </table>                
+			</header><!-- .entry-header -->
+		
+			<div><img src="https://img.technews.tw/wp-content/themes/twentytwelve/images/title_bar.gif" width="650px" height="4" style="width:100%;"></div>
+                        <div class="entry-content">
+			
+			            
+			
+			<!-- Share Buttons -->
+			<ul class="socialcount" >
+			<!-- FB (recommend)-->
+			
+            <li class="insidefbcomm">
+			<a href="javascript:url_open_center('https://www.facebook.com/sharer/sharer.php?u=https://technews.tw/2026/09/22/jasic-revenue-growth-35-ai-share-30-this-year-40-next-year/')">
+            <img src="https://img.technews.tw/wp-content/themes/twentytwelve/images/FB-share-btn.png"></a>
+            </li>
+            <!-- Google (recommend)-->
+            <li class="insidegooglecomm">
+			<a data-callback="gplusoneCallBack" href="https://plus.google.com/share?url=https://technews.tw/2026/09/22/jasic-revenue-growth-35-ai-share-30-this-year-40-next-year/')" onclick="javascript:window.open(this.href,'', 'menubar=no,toolbar=no,resizable=yes,scrollbars=yes,height=600,width=600');return false;" >
+            <img src="https://img.technews.tw/wp-content/themes/twentytwelve/images/Google-share-btn.png"></a>
+            </li>
+			</ul>
+			<!-- End of Share Buttons -->
+			
+			<div class="bigg" >
+                <img width="800" height="573" src="https://img.technews.tw/wp-content/uploads/2026/09/22163845/3016-800x573.jpg" class="attachment-post-thumbnail size-post-thumbnail wp-post-image" alt="嘉晶今年營收拚增逾 35%，AI 營收占比衝三成、明年上看四成" itemprop="image" />            </div>
+
+            			
+			<div class="indent">
+                <div id="outlineList_top" style="display:none;"></div><div id="translated-content" style="display:none; background: #f9f9f9; padding: 15px; margin-top: 80px; margin-bottom: 80px; border-radius: 5px; border: 1px solid #ddd;"></div><p>受惠 AI 資料中心帶動功率元件與矽光子需求成長，磊晶廠嘉晶總經理温錦祥表示，AI 帶動的需求並非短期景氣循環，而是產業結構性變化，功率元件與矽光子將成為未來幾年成長雙引擎。公司預估今年全年營收年增超過 35%，下半年營收與獲利均將優於上半年，AI 相關營將今年將提升至 30%、2027 年超過 40%。<span id="more-1619709"></span><div class='inside_AD no-ad-env' style='display:none' id='inside_AD'><!-- /95946079/(ON)TN_TW_PC_DTL_Content01_970x250 -->
+									<div id='div-gpt-ad-1703223425197-0' style='min-width: 970px; min-height: 250px;'>
+									  <script>
+										googletag.cmd.push(function() { googletag.display('div-gpt-ad-1703223425197-0'); });
+									  </script>
+									</div></div></p>
+<p>今法說會，嘉晶第二季營收約 13.09 億元，季增 23.6%，稅後淨利達 1.87 億元，每股盈餘 0.65 元；8 月合併營收約 5.07 億元，年增 57.79%，累計前 8 月營收 33.56 億元，年增 34.73%。隨著產能利用率提升、產品售價調整及部分矽光子新增產能貢獻，公司看好下半年營運持續成長。</p>
+<p>在矽磊晶方面，温錦祥表示表示，受惠 AI 伺服器 PMIC 及 MOSFET 需求增加，8 吋產能目前維持滿載、供不應求，上半年 8 吋產品營收占比已由去年同期的 59% 提升至 71%，相關 PMIC 與 MOSFET 產出量年增約 50%。公司持續加速設備裝機，新增產能預計明年起陸續開出，以滿足客戶未來一至兩年的需求。</p>
+<p>針對市場關注的漲價議題，温錦祥表示，嘉晶已自第三季開始調整部分產品價格，主要反映原物料及各項費用上升，調整效益將逐步反映於下半年營收與獲利。不過，此次並非全面統一漲價，而是依不同客戶及產品類別，評估客戶成本吸收能力後個別調整，並未設定一致的漲幅，明年是否進一步調價仍將視市場情況而定。</p>
+<p>化合物半導體方面，GaN 業務持續改善，6 吋產能目前滿載，客戶需求超過現有供應能力，上半年已轉虧為盈，8 吋產品則開始小量生產。SiC 方面，隨日本 IDM 客戶自第二季開始放量，產能利用率逐步改善，相關虧損已大幅縮小，公司將持續爭取中國以外市場的供應鏈需求。</p>
+<p>矽光子則是嘉晶另一項成長動能。公司鍺矽（Ge/Si）光偵測器（PD）磊晶已通過國際客戶驗證並進入量產，主要應用於 800G 及 1.6T 可插拔式光模組。嘉晶預估，相關業務下半年有機會成長 2.5 倍，年底月營收占比可達 3% 至 5%，明年產能則有機會擴大至目前的 3.5 至 4 倍。</p>
+<p>徐建華進一步指出，目前矽光子客戶需求能見度已延伸至 2028 年，現有產能可滿足的需求仍不到一半，即使依目前擴產計畫推進，仍無法完全滿足客戶需求。公司上半年資本支出約 9 億元，相關設備投資效益主要將於 2027 年至 2028 年逐步顯現，未來也不排除與客戶討論新一波擴產計畫。</p>
+<p>（首圖來源：科技新報）</p>
+
+			</div>
+
+			<style>
+                    .translate-container {
+                        display: inline-flex;
+                        align-items: center;
+                        gap: 10px; 
+                    }
+
+                    #translated-content {
+                        position: relative; 
+                        padding-bottom: 40px; 
+						color: black !important;
+                    }
+					
+					.article-read-more-gradient #translated-content {
+					  margin-top: 0 !important;;
+					  margin-bottom: 20px !important;;
+					}
+
+                    #translate-btn {
+                        padding: 4px 10px;
+                        background-color: #0073aa;
+                        color: #fff;
+                        border: none;
+                        border-radius: 3px;
+                        cursor: pointer;
+                        white-space: nowrap; 
+                    }
+
+                    #loading-spinner {
+                        display: none; 
+                        align-items: center;
+                        gap: 5px;
+                        background: white;
+                    }
+
+                    .spinner {
+                        width: 15px;
+                        height: 15px;
+                        border: 3px solid #f3f3f3;
+                        border-top: 3px solid #0073aa;
+                        border-radius: 50%;
+                        animation: spin 1s linear infinite;
+                    }
+
+                    .progress-bar {
+                        display: flex;
+                        align-items: center;
+                        gap: 8px; 
+                    }
+                    
+                    @keyframes spin {
+                        0% { transform: rotate(0deg); }
+                        100% { transform: rotate(360deg); }
+                    }
+
+                    .analysis {
+                        font-size: 16px;
+                        font-weight: bold;
+                        position: relative;
+                    }
+
+                    .ellipsis {
+                        position: relative;
+                        display: inline-block;
+                        opacity: 0;
+                        animation: ellipsis-animation 1s ease-in-out infinite;
+                    }
+
+                    .ellipsis:nth-child(2) { animation-delay: 0.2s; }
+                    .ellipsis:nth-child(3) { animation-delay: 0.4s; }
+
+                    @keyframes ellipsis-animation {
+                        0% { opacity: 0; }
+                        25% { opacity: 1; }
+                        100% { opacity: 0; }
+                    }
+
+                    .google-translate-logo {
+                        position: absolute;
+                        right: 20px; 
+                        bottom: 5px; 
+                        width: 150px; 
+                        height: auto;
+                        background-color: #f9f9f9;
+                    }
+
+                    .google-translate-logo img {
+                        width: 100%;
+                        height: auto;
+                    }
+                    .translated-tag{
+                        font-size: 14px; 
+                        color: #fff; 
+                        font-weight: 800; 
+                        background-color: #646464;
+                        display: inline-block;
+                        padding: 0px 13px;
+                        border-radius: 20px;
+                        position: absolute;
+                        top: -12px;
+                        left: 16px;
+                    }
+                    .translated-tag::before{
+                        content: '';
+                        position: absolute;
+                        top: 100%;
+                        left: 50%;
+                        margin-left: -5px;
+                        width: 0;
+                        height: 0;
+                        border-left: 5px solid transparent;
+                        border-right: 5px solid transparent;
+                        border-top: 5px solid #646464;
+                    }
+            </style>
+            <script>
+                document.addEventListener("DOMContentLoaded", function () {
+                    const userLang = navigator.language || navigator.userLanguage;
+                    const targetLang = userLang.startsWith("zh") ? "en" : userLang.split("-")[0];
+					const free_locked = 1;
+                    
+                    const translations = {
+						"en": { translate: "See Translation", original: "Close" }, // 英文
+						"zh-TW": { translate: "查看翻譯", original: "關閉翻譯" }, // 繁體中文
+						"zh-CN": { translate: "查看翻译", original: "关闭翻译" }, // 簡體中文
+						"ja": { translate: "翻訳を見る", original: "閉じる" }, // 日文
+						"ko": { translate: "번역 보기", original: "닫기" }, // 韓文
+						"es": { translate: "Ver traducción", original: "Cerrar" }, // 西班牙文
+						"pt": { translate: "Ver tradução", original: "Fechar" }, // 葡萄牙文
+						"fr": { translate: "Voir la traduction", original: "Fermer" }, // 法文
+						"de": { translate: "Übersetzung anzeigen", original: "Schließen" }, // 德文
+						"it": { translate: "Vedi traduzione", original: "Chiudi" }, // 義大利文
+						"ru": { translate: "Посмотреть перевод", original: "Закрыть" }, // 俄文
+						"ar": { translate: "عرض الترجمة", original: "إغلاق" }, // 阿拉伯文
+						"th": { translate: "ดูคำแปล", original: "ปิด" }, // 泰文
+						"vi": { translate: "Xem bản dịch", original: "Đóng" }, // 越南文
+						"nl": { translate: "Vertaling bekijken", original: "Sluiten" }, // 荷蘭文
+						"tr": { translate: "Çeviriyi gör", original: "Kapat" }, // 土耳其文
+						"pl": { translate: "Zobacz tłumaczenie", original: "Zamknij" }, // 波蘭文
+						"sv": { translate: "Se översättning", original: "Stäng" }, // 瑞典文
+						"fi": { translate: "Katso käännös", original: "Sulje" }, // 芬蘭文
+						"da": { translate: "Se oversættelse", original: "Luk" }, // 丹麥文
+						"cs": { translate: "Zobrazit překlad", original: "Zavřít" }, // 捷克文
+						"hu": { translate: "Fordítás megtekintése", original: "Bezárás" }, // 匈牙利文
+						"id": { translate: "Lihat terjemahan", original: "Tutup" }, // 印尼文
+						"ms": { translate: "Lihat terjemahan", original: "Tutup" }, // 馬來文
+						"he": { translate: "צפה בתרגום", original: "סגור" }, // 希伯來文
+						"hi": { translate: "अनुवाद देखें", original: "बंद करें" }, // 印地文
+						"ur": { translate: "ترجمہ دیکھیں", original: "بند کریں" }, // 烏爾都文
+						"bn": { translate: "অনুবাদ দেখুন", original: "বন্ধ করুন" }, // 孟加拉文
+						"el": { translate: "Δείτε τη μετάφραση", original: "Κλείσιμο" }, // 希臘文
+						"ro": { translate: "Vezi traducerea", original: "Închide" }, // 羅馬尼亞文
+						"bg": { translate: "Виж превода", original: "Затвори" }, // 保加利亞文
+						"uk": { translate: "Переглянути переклад", original: "Закрити" }, // 烏克蘭文
+						"sr": { translate: "Погледај превод", original: "Затвори" }, // 塞爾維亞文
+						"sk": { translate: "Zobraziť preklad", original: "Zavrieť" }, // 斯洛伐克文
+						"sl": { translate: "Oglejte si prevod", original: "Zapri" }, // 斯洛維尼亞文
+						"lt": { translate: "Peržiūrėti vertimą", original: "Uždaryti" }, // 立陶宛文
+						"lv": { translate: "Skatīt tulkojumu", original: "Aizvērt" }, // 拉脫維亞文
+						"et": { translate: "Vaata tõlget", original: "Sulge" }, // 愛沙尼亞文
+						"no": { translate: "Se oversettelse", original: "Lukk" }, // 挪威文
+						"fa": { translate: "مشاهده ترجمه", original: "بستن" }, // 波斯文
+						"tl": { translate: "Tingnan ang pagsasalin", original: "Isara" }, // 菲律賓文（塔加洛語）
+						"my": { translate: "ဘာသာပြန်ကြည့်ပါ", original: "ပိတ်ပါ" }, // 緬甸文
+						"km": { translate: "មើលការបកប្រែ", original: "បិទ" }, // 高棉文
+						"lo": { translate: "ເບິ່ງຄຳແປ", original: "ປິດ" }, // 寮文
+						"mn": { translate: "Орчуулгыг харах", original: "Хаах" }, // 蒙古文
+						"sw": { translate: "Tazama tafsiri", original: "Funga" }, // 斯瓦希里文
+						"zu": { translate: "Bona ukuhunyushwa", original: "Vala" }, // 祖魯文
+						"xh": { translate: "Bona uguqulelo", original: "Vala" }, // 科薩文
+						"af": { translate: "Sien vertaling", original: "Maak toe" } // 南非荷蘭文
+					};
+
+                    const textSet = translations[userLang] || translations["en"];;
+                    const translateBtn = document.getElementById("translate-btn");
+                    const translatedContent = document.getElementById("translated-content");
+                    const loadingSpinner = document.getElementById("loading-spinner");
+                    const title = '嘉晶今年營收拚增逾 35%，AI 營收占比衝三成、明年上看四成';
+                    const member_level = 'none';
+					const postId = '1619709';
+					const tnUser = tn_get_user_cookie();
+                    const vipPermission = 60;
+                    var postContent='';
+
+                    if (translateBtn) {
+                        translateBtn.textContent = textSet.translate;
+
+                        translateBtn.addEventListener("click", async function () {
+                            if (translatedContent.style.display === "none") {
+                                loadingSpinner.style.display = "block";
+								if(tnUser.is_login == ''){
+                                    if(member_level == 'none'){
+                                        postContent = document.querySelector(".indent")?.innerText.trim();
+                                    }
+                                    else{
+                                        postContent = document.querySelector(".article-read-more-gradient")?.innerText.trim();
+                                    }
+                                }
+                                else{
+									if(member_level == 'none'){
+                                        postContent = document.querySelector(".indent")?.innerText.trim();
+                                    }
+                                    else if(member_level == 'vipMember'){
+                                        if(tnUser.permission < vipPermission){
+											if(free_locked == 1){
+												postContent = document.querySelector(".article-read-more-gradient")?.innerText.trim();
+											}
+                                            else{
+												postContent = document.querySelector(".indent")?.innerText.trim();
+											}
+                                        }
+                                        else{
+                                            postContent = document.querySelector(".indent")?.innerText.trim();
+                                        }
+                                    }
+                                    else{
+                                        postContent = document.querySelector(".indent")?.innerText.trim();
+                                    }
+                                }
+								postContent = cleanTextForTranslation(postContent);
+                                postContent = title + "\n\n" + postContent;
+                                const translatedText = await translateText(postContent, targetLang);
+
+                                translatedContent.innerHTML = "";
+                                translatedContent.innerHTML = translatedText;
+                                translateBtn.textContent = textSet.original;
+                                const tag = document.createElement("span");
+                                tag.classList.add("translated-tag");
+                                tag.innerText = "Result";
+                                translatedContent.appendChild(tag);
+                                loadingSpinner.style.display = "none";
+                                translatedContent.style.display = "block";
+                                tag.scrollIntoView({ behavior: "smooth" });
+                            } else {
+                                translatedContent.style.display = "none";
+                                translatedContent.innerHTML = "";
+                                translateBtn.textContent = textSet.translate;
+                            }
+                        });
+                    }
+
+                    async function translateText(text, targetLang) {
+                        const url = "/wp-json/custom/v1/translate/";
+                        let paragraphs = text.split(/\n\s*\n/); // 根據空行分段（確保段落完整）
+                        let translatedParagraphs = [];
+                        let isFirstParagraph = true;
+
+                        for (const paragraph of paragraphs) {
+                            if (paragraph.trim() === "") continue; // 忽略空段落
+
+                            const formData = new FormData();
+                            formData.append("action", "translate_text");
+                            formData.append("text", paragraph);
+                            formData.append("lang", targetLang);
+
+                            try {
+                                const response = await fetch(url, {
+                                    method: "POST",
+                                    body: formData,
+                                });
+
+                                const result = await response.json();
+                                if (result.translatedText) {
+                                    let translatedParagraph = result.translatedText;
+                                    if (isFirstParagraph) {
+                                        translatedParagraphs.push(`<h1>${result.translatedText}</h1>`);
+                                        isFirstParagraph = false;
+                                    }
+                                    else{
+                                        translatedParagraphs.push(`<p>${result.translatedText}</p>`);
+                                    }
+                                } else {
+                                    translatedParagraphs.push("[翻譯失敗]");
+                                }
+                            } catch (error) {
+                                console.error("翻譯錯誤:", error);
+                                translatedParagraphs.push("[翻譯錯誤]");
+                            }
+                        }
+
+                        translatedParagraphs.push(
+                            `<div class="google-translate-logo">
+                                <img src="//img.technews.tw/wp-content/themes/twentytwelve/images/gt_from.png" alt="Google Translate">
+                             </div>`
+                        );
+
+                        return translatedParagraphs.join("\n\n");
+                    }
+
+                    // 移除翻譯後的文本中「Further reading:」及其後的內容
+                    function removeFurtherReading(translatedText) {
+                        const furtherReadingPos = translatedText.indexOf('Further reading:');
+                        if (furtherReadingPos !== -1) {
+                            return translatedText.substring(0, furtherReadingPos).trim();
+                        }
+                        return translatedText; // 若沒有發現「Further reading:」則返回原文本
+                    }
+
+                    function cleanTextForTranslation(text) {
+                        return text
+                            .split('\n')  // 先將文章分成多行
+                            .filter(line => !/^▲/.test(line) && !/（圖片來源：/.test(line))  // 過濾掉符合條件的行
+                            .join('\n'); // 重新組合成文字
+                    }
+                });
+            </script>
+		
+            
+			
+                <!-- 20240612-請我們喝杯咖啡 btn 移植手機版按鈕-->
+                <div class="coffee-btn-wrapper" style="display:none;">
+                    <p>文章看完覺得有幫助，何不給我們一個鼓勵</p>
+                    <div class="coffee-btn-content">
+                        <a id="bmc-open-btn" class="coffee-btn" data-post-id="1619709" data-post-title="嘉晶今年營收拚增逾 35%，AI 營收占比衝三成、明年上看四成" rel="nofollow">
+                            <span>請我們喝杯咖啡</span>
+                            <img src="https://img.technews.tw/wp-content/themes/twentytwelve/images/bymeacoffee/icon-coffee01.png" alt="icon-coffee">
+                        </a>
+                    </div>
+                </div>
+                <!-- 請我們喝咖啡 popup model -->
+                <div id="bmc-tn-modal" class="tn-modal">
+    <div class="tn-modal-content">
+        <div class="tn-modal-content-dash">
+            <div class="tn-modal-title coffee">
+                <h2>想請我們喝幾杯咖啡？</h2>
+            </div>
+            <div class="coffee-detail-text">
+                <img src="https://img.technews.tw/wp-content/themes/twentytwelve/images/bymeacoffee/icon-tag.png" alt="icon-tag">
+                <h3>每杯咖啡 65 元</h3>
+            </div>
+            <div class="coffee-list">
+                <div class="coffee-item" data-coffee-value="1">
+                    <img src="https://img.technews.tw/wp-content/themes/twentytwelve/images/bymeacoffee/icon-coffee01.png" alt="icon-coffee">
+                    <span class="mark">x</span>
+                    <span class="amount">1</span>
+                </div>
+                <div class="coffee-item" data-coffee-value="3">
+                    <img src="https://img.technews.tw/wp-content/themes/twentytwelve/images/bymeacoffee/icon-coffee01.png" alt="icon-coffee">
+                    <span class="mark">x</span>
+                    <span class="amount">3</span>
+                </div>
+                <div class="coffee-item" data-coffee-value="5">
+                    <img src="https://img.technews.tw/wp-content/themes/twentytwelve/images/bymeacoffee/icon-coffee01.png" alt="icon-coffee">
+                    <span class="mark">x</span>
+                    <span class="amount">5</span>
+                </div>
+                <div class="coffee-item tn-modal-form" data-coffee-value="0">
+                    <img src="https://img.technews.tw/wp-content/themes/twentytwelve/images/bymeacoffee/icon-coffee01.png" alt="icon-coffee">
+                    <span class="mark">x</span>
+                    <input type="number" id="bmc-custom-value" min="1" max="100" maxlength="3" class="tn-modal-form-control">
+                </div>
+            </div>
+            <div class="coffee-detail-content-text">
+                <p>您的咖啡贊助將是讓我們持續走下去的動力</p>
+            </div>
+            <div class="coffee-detail-text">
+                <b>總金額共新臺幣 <span id="bmc-coffee-total">0</span> 元</b>
+            </div>
+            <a href="/aboutus/buy-me-a-coffee-policy/" target="_blank" class="tn-modal-link">《關於請喝咖啡的 Q & A》</a>
+        </div>
+        <div class="hr"></div>
+        <div class="tn-modal-content-dash">
+            <div class="tn-modal-form">
+                <label for="message"><h3 class="tn-modal-title-sub">留給我們的話</h3></label>
+                <textarea id="bmc-message" cols="30" rows="5" maxlength="200" style="min-width:500px;"
+                          placeholder="歡迎留言給我們，給我們更多支持與鼓勵！" class="tn-modal-form-control"></textarea>
+            </div>
+        </div>
+        <div class="tn-modal-content-btn">
+            <a href="javascript:void(0)" class="tn-modal-btn" id="bmc-close-btn" rel="nofollow">取消</a>
+            <a href="javascript:void(0)" class="tn-modal-btn" id="bmc-submit-btn" rel="nofollow">確認</a>
+        </div>
+    </div>
+</div>
+
+<!-- 20231204-請我們喝杯咖啡 JS -->
+<script>
+    const bmcOpenBtn = document.querySelector("#bmc-open-btn");
+    const bmcCloseBtn = document.querySelector("#bmc-close-btn");
+    const bmcModal = document.querySelector("#bmc-tn-modal");
+    const bmcSubmitBtn = document.querySelector("#bmc-submit-btn");
+    const bmcCustomInput = document.getElementById('bmc-custom-value');
+
+    bmcOpenBtn.addEventListener('click',function(e){
+        e.preventDefault();
+        bmcModal.classList.add('open')
+        document.body.classList.add('modal-open')
+    });
+
+    bmcCloseBtn.addEventListener('click',function(e){
+        e.preventDefault();
+        bmcModal.classList.remove('open')
+        document.body.classList.remove('modal-open')
+    });
+
+    ['keyup', 'change'].forEach(function(event) {
+        bmcCustomInput.addEventListener(event, function() {
+            this.value = this.value.replace(/[^\d]/g, '');
+            tnChangeCoffeeTotal();
+        });
+    });
+
+    bmcSubmitBtn.addEventListener('click',function(e){
+        e.preventDefault();
+        const activeCoffeeItem = document.querySelector('.coffee-item.active');
+
+        if (!activeCoffeeItem) {
+            alert('請選擇杯數');
+            return;
+        }
+
+        let coffeeValue = activeCoffeeItem.getAttribute('data-coffee-value');
+        if (coffeeValue == 0) {
+            coffeeValue = bmcCustomInput.value;
+            if (coffeeValue == 0 || coffeeValue == '') {
+                alert('請輸入杯數');
+                return;
+            }
+
+            let isInteger = /^\d+$/.test(coffeeValue);
+            if (!isInteger) {
+                alert('杯數錯誤');
+                return;
+            }
+        }
+
+        const bmcRequestParam = new URLSearchParams({
+            post_id: bmcOpenBtn.getAttribute("data-post-id"),
+            post_title: bmcOpenBtn.getAttribute("data-post-title"),
+            post_url: document.querySelector('link[rel="canonical"]').getAttribute('href'),
+            quantity: coffeeValue,
+            message: document.getElementById('bmc-message').value,
+        });
+
+        location.href = 'https://member.technews.tw/buymeacoffee?' + bmcRequestParam
+    });
+
+    let bmcItems = document.querySelectorAll('.coffee-item');
+    bmcItems.forEach(function(item){
+        item.addEventListener('click',function(e){
+            e.preventDefault();
+            if (item.dataset.coffeeValue == 0) {
+                bmcCustomInput.focus();
+            }
+            bmcItems.forEach(function(item){
+                item.classList.remove('active')
+            })
+            item.classList.add('active')
+            tnChangeCoffeeTotal();
+        })
+    });
+
+    function tnChangeCoffeeTotal() {
+        const activeCoffeeItem = document.querySelector('.coffee-item.active');
+        let coffeeValue = activeCoffeeItem.getAttribute('data-coffee-value');
+        if (coffeeValue == 0) {
+            coffeeValue = bmcCustomInput.value;
+        }
+        document.getElementById('bmc-coffee-total').innerText = coffeeValue * 65;
+    }
+
+    function tnDonateDisplay() {
+        const tnUser = tn_get_user_cookie();
+        let dataSet = jQuery('#lockPost').data(); //文章資訊
+        if ('undefined' != typeof dataSet && 'freeMember' == dataSet.member_level) {
+            if (tnUser.is_login && tnUser.permission < vipPermission) {
+                jQuery('.coffee-btn-wrapper').show();
+            }
+        } else {
+            jQuery('.coffee-btn-wrapper').show();
+        }
+    }
+
+    jQuery(document).ready(function () {
+        tnDonateDisplay();
+    });
+</script>            
+			<!-- 20260126-新增TechNews QA區塊 -->
+
+                            <div id="ai-qa" class="ai-qa-container" style="display:none;"></div>
+                <script>
+                (function() {
+                    var postId   = 1619709;
+                    var isAbTest = false;
+                    var homeUrl  = 'https://technews.tw';
+                    var iconUrl  = '/wp-content/themes/twentytwelve/images/icon_techsmart.svg';
+
+                    fetch('/wp-json/tn/v1/ai-qa/' + postId + '?_=' + Date.now())
+                        .then(function(r) { return r.json(); })
+                        .then(function(data) {
+                            if (!data.items || data.items.length === 0) return;
+
+                            var html = '<div class="qa-wrapper">'
+                                + '<div class="qa-header">'
+                                + '<img src="' + iconUrl + '" alt="QA Icon">'
+                                + '<h2 class="qa-title">還想知道什麼？TechNews Smart 告訴你</h2>'
+                                + '</div><div class="qa-grid">';
+
+                            data.items.forEach(function(item, k) {
+                                var title = (k + 1) + '. ' + item.ai_title.replace(/^\d+\.\s*/, '');
+                                var href  = homeUrl + '/ai-agent/' + item.post_name + '/' + item.id + '/';
+                                var sponsored = (item.is_advertisement === '1' && k < 2) ? ' data-sponsored="1"' : '';
+                                html += '<a href="' + href + '" class="qa-item" data-item-order="' + (k + 1) + '"' + sponsored + '>'
+                                    + title + '</a>';
+                            });
+
+                            html += '</div><div class="qa-footer">Powered by TechNews Smart AI</div></div>';
+
+                            var container = document.getElementById('ai-qa');
+                            container.innerHTML = html;
+
+                            if (isAbTest) {
+                                console.log('window.aiQAEligible_inside:', window.aiQAEligible);
+                                console.log('window.abVariant_inside:', window.abVariant);
+                                if (window.aiQAEligible === true && window.abVariant === 'B') {
+                                    container.style.display = 'block';
+                                    console.log('AI QA Block Showed (Group B)');
+                                    if (window.location.hash === '#ai-qa') container.scrollIntoView(true);
+                                } else {
+                                    console.log('AI QA Block Hidden (Group A or Not Eligible)');
+                                }
+                            } else {
+                                container.style.display = 'block';
+                                if (window.location.hash === '#ai-qa') container.scrollIntoView(true);
+                            }
+                        })
+                        .catch(function(err) {
+                            console.error('AI QA fetch error:', err);
+                        });
+                })();
+                </script>
+            
+            <!-- 增加Google News -->
+            <div class="googlenews_Content">
+                <a href="https://news.google.com/publications/CAAqBwgKMJfS3gow8arWAQ" target="_blank">
+                    <p>從這裡可透過《Google 新聞》追蹤 TechNews</p>
+                    <img src="https://img.technews.tw/wp-content/themes/twentytwelve/images/GoogleNews_banner.png" alt="Google News">
+                </a>
+            </div>
+
+            <div class="no-ad-env" style="display:none">
+			<script data-cfasync="false" async type="text/javascript">
+				var per = atob(getCookie('per'));
+				if(per == null || per < 60){
+					(function() {
+        var truvidScript = document.createElement('script');
+        truvidScript.setAttribute('data-cfasync', 'false');
+        truvidScript.async = true;
+        truvidScript.type = 'text/javascript';
+        truvidScript.src = 'https://go.trvdp.com/init/2933.js?pid=2112';
+
+        // 這裡確保廣告插入在正確的位置
+        var currentScript = document.currentScript || document.scripts[document.scripts.length - 1];
+        if (currentScript && currentScript.parentNode) {
+            currentScript.parentNode.insertBefore(truvidScript, currentScript.nextSibling);
+        } else {
+            document.body.appendChild(truvidScript);
+        }
+    })();					 console.log('PC Truvid 廣告')
+				}
+			</script>
+            </div>
+			<!-- 增加 訂閱電子報內文欄位 by nick --> 
+	<div class="newsLetter_articleContent newsLetter_articleColumn">
+		<hr class="articleContent_hr">
+		<div class="logo"><img src="https://img.technews.tw/wp-content/themes/twentytwelve/images/edm/articleContent_img01.png"></div>
+		<p class="articleContent_text">科技新知，時時更新</p>	
+		<div class="btnGroup">
+			<a href="https://www.facebook.com/technewsinside" class="articleContentBtn socialBtn">
+                <img src="https://img.technews.tw/wp-content/themes/twentytwelve/images/fbLike_icon.svg" alt="科技新報粉絲團">科技新報粉絲團
+            </a>
+            <a data-v-4185e1d6="" href="https://lin.ee/nuCjuzt" class="articleContentBtn lineBtn">
+                <img data-v-4185e1d6="" src="https://img.technews.tw/wp-content/themes/twentytwelve/images/lineAt_icon.svg" alt="加入好友" border="0">加入好友
+            </a>
+			<a target="_blank" href="https://member.technews.tw/user/newsPaperManager" id="contentSubscribe" class="articleContentBtn newsLetterBtn">
+                <img src="https://img.technews.tw/wp-content/themes/twentytwelve/images/subscribeEDM_icon.svg" alt="訂閱免費電子報">訂閱免費電子報
+            </a>
+		</div>
+		<hr class="articleContent_hr">
+	</div>	
+           <!-- 增加 訂閱電子報內文欄位  -->       
+   
+        <div>
+				<!-- 廣告開關中的PC popin MaxwWu 修正註解敘述 20220727-->
+                <!-- <div class="popIn">							                <div class="wrapper rps_wrapper" id="rps_hcarousel">                                                            </div>                            </div> -->            <div id="_popIn_recommend"></div>            <script type="text/javascript">                (function() {                                var pa = document.createElement('script'); pa.type = 'text/javascript'; pa.charset = "utf-8"; pa.async = true;                                pa.src = window.location.protocol + "//api.popin.cc/searchbox/technews_tw.js";                                var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(pa, s);                            })();    </script>         </div>
+
+                <div class="article-tags-area">關鍵字: <a href="https://technews.tw/tag/gan/" rel="tag">GaN</a> , <a href="https://technews.tw/tag/sic/" rel="tag">SiC</a> , <a href="https://technews.tw/tag/%e5%98%89%e6%99%b6/" rel="tag">嘉晶</a> , <a href="https://technews.tw/tag/%e7%a3%8a%e6%99%b6/" rel="tag">磊晶</a></div><!-- .entry-meta -->
+            </div><!-- .entry-content -->
+
+
+                    </div>
+
+        
+
+	</article><!-- #post -->
+				<nav class="nav-single">
+					<h3 class="assistive-text">Post navigation</h3>
+					<span class="nav-previous"><a href="https://technews.tw/2026/09/22/global-semiconductor-revenue-hits-record-high-in-q2/" rel="prev"><span class="meta-nav">&larr;</span> AI 與記憶體驅動，Q2 全球半導體營收創高／季增 31.4%</a></span>
+					<span class="nav-next"><a href="https://technews.tw/2026/09/22/ministry-finance-increased-penalties-illegal-e-cigarette-import/" rel="next">財政部：違法攜帶電子煙入境，將加重處罰 <span class="meta-nav">&rarr;</span></a></span>
+				</nav><!-- .nav-single -->
+									</div><!-- #content -->
+	</div><!-- #primary -->
+
+
+			<div id="secondary" class="widget-area" role="complementary">
+
+			<div class="widget widget_banner">
+				<a href="https://technews.tw/event-portal/"><img src="https://img.technews.tw/wp-content/themes/twentytwelve/images/HiEvent_Logo_Banner.gif" alt=""></a>
+			</div>
+
+					<style>
+			.blocker-msg .blackbox {
+			    background-position: 50% 10%, center;
+			    background-size: 100px;
+			    background-color: #000;
+			    position: relative;
+			    margin: -20px;
+			    padding: 10px;
+			    color: white;
+			    text-align: center;
+			    position: relative;
+			    font-size: 14px;
+			    text-align: center;
+			    color: white;
+			 }
+			.blocker-msg .bold {
+			    color: red;
+			    font-size: 32px;
+			    font-weight: bold;
+			}
+			</style>
+			
+			<div class="AD_wrapper" style="width: 300px; height: 600px; background-color: #ffffff; border: 2px solid #D3D3D3; margin: 0 auto; text-align: center; display: none; margin:40px 0px 25px 0;" >
+				<ul style="list-style: none; width: 300px; height: 600px; padding: 0; margin-top: 45px;">
+					<li><img src="https://img.technews.tw/wp-content/themes/twentytwelve/images/TN-logo.png" alt="" width="230" height="100" /></li>
+					<li style="font: 42px/45px '微軟正黑體', Arial, sans-serif; padding-top: 25px; letter-spacing: -1px;">
+						我們偵測<br />
+						到您有啟用<br />
+						<span style="color: #e80003; font-weight: bold; letter-spacing: 1.5px;">AD Block</span>
+					</li>
+					<li style="padding-top: 25px;"><img src="https://img.technews.tw/wp-content/themes/twentytwelve/images/AD150.png" alt="" width="200" height="200" /></li>
+					<li style=" font:15px/18px '微軟正黑體', Arial, sans-serif; padding:10px 12px; color:#6D6D6D;">請您暫停使用AD Block，以支持我們持續能提供更多新聞資訊與優質的閱讀環境。</li>
+				</ul>
+			</div>
+		<script>
+			jQuery(function ($) {
+				var test = document.createElement('div');
+				test.innerHTML = '&nbsp;';
+				test.className = 'adrow';
+				document.body.appendChild(test);
+				if (test.offsetHeight === 0) {
+					// console.log("disabled");
+					jQuery("#text-31").remove();
+					jQuery(".AD_wrapper").show();
+				}
+				else{
+					// console.log("enabled");
+				}
+				
+			});
+		</script>
+		<aside id="text-36" class="widget widget_text">			<div class="textwidget"><div class="no-ad-env" style="display:none">
+<!-- 摩天版位(首頁右側)-->
+<!-- /95946079/TN_tw_pc_ALL_siderbar01_300x600 -->
+<div id='div-gpt-ad-1703226491003-0' style='min-width: 300px; min-height: 600px;'>
+  <script>
+    googletag.cmd.push(function() { googletag.display('div-gpt-ad-1703226491003-0'); });
+  </script>
+</div>
+</div></div>
+		</aside><!--WP Widget Cache 0.26 Begin -->
+<!--Cache wp_activity-3 for 300 second(s)-->
+
+		
+		<link rel="stylesheet" href="/wp-content/plugins/wp-activity/activity/css/flexslider.css" media="screen" />
+		<link rel="stylesheet" href="/wp-content/plugins/wp-activity/activity/css/font-awesome.min.css" media="screen" />
+
+		<!--頁籤tab-->
+		<script src="/wp-content/plugins/wp-activity/activity/js/animate.js"></script>
+		<!-- FlexSlider -->
+		<script src="/wp-content/plugins/wp-activity/activity/js/jquery.flexslider.js"></script>
+		<input type="hidden" name="_activity_tabs_count" value="2">
+		<div id="activity_vip" style="height: 404px; overflow:hidden;">
+		<div class="widget-activity" style="display: none;">
+		<div class="widget-wrap" style="">
+			<aside id="lastest-posts" class="widget widget_recent_entries">
+			<!-- <h3 class="widget-title">活動專區</h3> -->
+			<!--頁籤tab-->
+			<div class="tab3_container" style="">
+				<ul class="tabs">
+
+					<li class="tab current" data-tab="tab-1" id="activity-tab1" style="">新報特企</li>
+					<li class="tab" data-tab="tab-2" id="activity-tab2" style="display: none;">焦點動態</li>
+					<!--<li class="" data-tab="tab-3" id="activity-tab3" style="">研討會</li>-->
+					<li class="tab" data-tab="tab-3" id="activity-tab3" style="display: none;">系列專題</li>
+				</ul>
+				<!--贊助專欄 => 更改為 新報特企-->
+				<div id="tab-1" class="tab-content current" style="" items="2">
+					<section class="tab_slider">
+						<div class="tab_flexslider">
+							<ul class="slides slides_a" style="display: none;">
+															<li class="c_block">
+	                                <!--新報特企主題自訂-->
+									<div class="special_title">
+									<!--<span><img src="images/Special_title_01.png" width="3" height="40" alt=""/></span>-->
+									<h3>HVDC 關鍵技術與供應鏈全解</h3>
+									</div>
+									<!--新報特企主題自訂 結束-->
+									<a href="https://technews.tw/2026/08/26/vdc-ai-delta-gpu/" class="" target="_blank">
+										<div class="act_sponsor" style="background-image: url(https://img.technews.tw/wp-content/uploads/2026/08/13093159/hvdc專題主視覺.jpg);"></div>
+								</a>
+									</a>
+									<ul>
+										<li><a href="https://technews.tw/2026/08/26/vdc-ai-delta-gpu/" class="" target="_blank">800 VDC 是開端！台達揭密 AI 資料中心電力革命</a></li>
+										<li><a href="https://technews.tw/2026/08/26/what-is-hvdc-why-nowadys-so-popular/" class="" target="_blank">HVDC 電力時代開啟！±400 V 和 800 V 一次看懂</a></li>
+										<li><a href="https://technews.tw/2026/08/26/sst-rise-ai-data-center-next-gen-power-supply-tech-analysis/" class="" target="_blank">SST 崛起！AI 資料中心下一代供電技術解析</a></li>
+									</ul>
+								</li>
+															<li class="c_block">
+	                                <!--新報特企主題自訂-->
+									<div class="special_title">
+									<!--<span><img src="images/Special_title_01.png" width="3" height="40" alt=""/></span>-->
+									<h3>AI 推論的 Token 戰爭</h3>
+									</div>
+									<!--新報特企主題自訂 結束-->
+									<a href="https://finance.technews.tw/2026/06/10/computing-power-equals-revenue/" class="" target="_blank">
+										<div class="act_sponsor" style="background-image: url(https://img.technews.tw/wp-content/uploads/2026/06/08150723/clean_Gemini_Generated_Image_2ue29b2ue29b2ue2.jpg);"></div>
+								</a>
+									</a>
+									<ul>
+										<li><a href="https://finance.technews.tw/2026/06/10/computing-power-equals-revenue/" class="" target="_blank">小龍蝦點燃「算力即營收」新紀元！Vera Rubin 引爆台美供應鏈一次看</a></li>
+										<li><a href="https://technews.tw/2026/06/10/ai-inference-and-memory/" class="" target="_blank">代理 AI 重塑晶片架構！「成本才是王道」，ASIC、CPU 與記憶體牆成新戰場</a></li>
+										<li><a href="https://finance.technews.tw/2026/06/10/saas-to-taas/" class="" target="_blank">從 SaaS 到 TaaS：AI 時代為何你不是付月費，而是 Token？</a></li>
+									</ul>
+								</li>
+														</ul>
+						</div>
+					</section>
+				</div>
+
+				<!--活動專區 => 更改為 焦點動態-->     
+				<div id="tab-2" class="tab-content" style="display: none;" items="0">
+					<section class="tab_slider">
+						<div class="tab_flexslider">
+							<ul class="slides slides_a">
+															</ul>
+						</div>
+					</section>
+				</div>
+
+				<!--研討會 停用-->    
+				<!--<div id="tab-3" class="" style="" items="">
+					<section class="tab_slider">
+						<div class="tab_flexslider">
+							<ul class="slides slides_a">
+																<li>
+									<a href="" class="" target="_blank">
+										<div class="act_2tabs" style=" margin:10px;background-image: url();"></div></a>
+									<ul class="icon_block">
+										<li class="active_date"><i class="fa fa-calendar"></i></li>
+										<li class="active_location">
+											<i class="fa fa-map-marker"></i>
+																					</li>
+									</ul>
+									<h3></h3>
+									<span class="active_content"></span>
+									<a href="" class="" target="_blank">前往活動</a>
+								</li>
+															</ul>
+						</div>
+					</section>
+				</div>-->
+
+				<!--系列專題 新增新分類--> 
+				<div id="tab-3" class="tab-content" style="display: none;" items="0">
+					<section class="tab_slider">
+						<div class="tab_flexslider">
+							<ul class="slides slides_a">
+															</ul>
+						</div>
+					</section>
+				</div
+			</div><!-- container -->
+			
+			</aside>
+        </div>
+        </div> <!-- class:widget-activity -->
+        </div>
+        
+        <script type="text/javascript">
+			jQuery(function ($) {
+				jQuery(".tab_flexslider").flexslider({
+						animation: "slide",
+						slideshow: false,
+						controlNav: false,  
+						randomize: true,
+						start: function(slider){
+							$("body").removeClass("loading");
+						}
+				});
+
+				jQuery(".tab-content").each(function(){
+					if(jQuery(this).attr('items')==1){ //只有ㄧ則時隱藏左右按鈕
+						jQuery("#"+jQuery(this).attr('id')+" .flex-prev").hide();
+						jQuery("#"+jQuery(this).attr('id')+" .flex-next").hide();
+					}
+				});
+			});
+				jQuery(".slides_a").fadeIn(500);
+				jQuery('.disabled').click(function(e){ //當連結is empty 則無效
+			    e.preventDefault();
+			});
+			jQuery(document).ready(function(){
+				jQuery('.widget-activity').fadeIn(500);
+				var logss = atob(getCookie('logss'));
+				var per = atob(getCookie('per'));
+				var current = '1';
+				var rand = Math.floor(Math.random()*2)+1;
+				console.log(rand)
+				var activity_tab1_count = '2';
+				var activity_tab3_count = '0';
+				var activity_tabs_count = activity_tab1_count + activity_tab3_count;
+
+				if(logss == 1 && per >= 60){
+					if(activity_tabs_count != 0){
+						if(current == 2){
+							jQuery('#activity-tab2').removeClass('current')
+							jQuery('#tab-2').removeClass('current')
+							if(rand == 1){
+								if(activity_tab1_count != 0){
+									jQuery('#activity-tab1').addClass('current')
+									jQuery('#tab-1').addClass('current')
+								}
+								else if(activity_tab3_count != 0){
+									jQuery('#activity-tab3').addClass('current')
+									jQuery('#tab-3').addClass('current')
+								}
+							}
+							else if(rand == 2){
+								if(activity_tab3_count != 0){
+									jQuery('#activity-tab3').addClass('current')
+									jQuery('#tab-3').addClass('current')
+								}
+								else if(activity_tab1_count){
+									jQuery('#activity-tab1').addClass('current')
+									jQuery('#tab-1').addClass('current')
+								}
+							}
+						}
+					}
+					else{
+						jQuery('.widget-activity').hide()
+						jQuery('.widget-wrap').hide()
+						jQuery('#activity_vip').hide()
+					}
+				}
+			});
+		</script>
+		
+		<!--WP Widget Cache End -->
+<!--WP Widget Cache 0.26 Begin -->
+<!--Cache tn_vip_post_widget-2 for 600 second(s)-->
+<aside id="tn_vip_post_widget-2" class="widget widget_tn_vip_post_widget"><div class="widget widget_banner widget_vip_articles">
+    <h3 class="widget-title">VIP 全預觀</h3>
+    <div class="widget_vip_articles-list">
+                <div class="widget_vip_articles-item">
+            <div class="widget_vip_articles-item-detail">
+                <a href="https://finance.technews.tw/2026/09/25/global-smartphone-supply-chain-restructuring/" target="_blank" class="widget_vip_articles-item-img">
+                    <img width="150" height="150" src="https://img.technews.tw/wp-content/uploads/2025/01/17110112/ai-generated-9244705_1280-150x150.jpg" class="attachment-150 size-150 wp-post-image" alt="全球智慧手機供應鏈重組：市場趨勢、供應鏈布局與品牌策略" />                </a>
+                <!-- vip-tag -->                <span class="widget_vip_articles-item-tag" data-free_locked="1">
+                    <i class="fa fa-lock" aria-hidden="true"></i>
+                </span>
+            </div>
+            <a href="https://finance.technews.tw/2026/09/25/global-smartphone-supply-chain-restructuring/" target="_blank">全球智慧手機供應鏈重組：市場趨勢、供應鏈布局與品牌策略</a>
+        </div>
+                <div class="widget_vip_articles-item">
+            <div class="widget_vip_articles-item-detail">
+                <a href="https://technews.tw/2026/09/24/agility-robotics-discloses-financial-information-ahead-of-spac-listing/" target="_blank" class="widget_vip_articles-item-img">
+                    <img width="150" height="150" src="https://img.technews.tw/wp-content/uploads/2026/06/24151603/Agility_Digit_06-150x150.jpg" class="attachment-150 size-150 wp-post-image" alt="Agility Robotics 上市前揭露財務資訊，人型機器人獲利能力仍堪憂" />                </a>
+                <!-- vip-tag -->                <span class="widget_vip_articles-item-tag" data-free_locked="1">
+                    <i class="fa fa-lock" aria-hidden="true"></i>
+                </span>
+            </div>
+            <a href="https://technews.tw/2026/09/24/agility-robotics-discloses-financial-information-ahead-of-spac-listing/" target="_blank">Agility Robotics 上市前揭露財務資訊，人型機器人獲利能力仍堪憂</a>
+        </div>
+                <div class="widget_vip_articles-item">
+            <div class="widget_vip_articles-item-detail">
+                <a href="https://technews.tw/2026/09/23/att-business-expands-enterprise-and-public-sector-connectivity-architecture-with-amazon-leo-satellite/" target="_blank" class="widget_vip_articles-item-img">
+                    <img width="150" height="150" src="https://img.technews.tw/wp-content/uploads/2026/09/15152525/amazon-leo-satellite-STORY-BANNER-850x500-150x150.jpg" class="attachment-150 size-150 wp-post-image" alt="AT&#038;T 與 Amazon Leo 達成合作協議，將 Amazon Leo 衛星服務與企業連網方案整合" />                </a>
+                <!-- vip-tag -->                <span class="widget_vip_articles-item-tag" data-free_locked="1">
+                    <i class="fa fa-lock" aria-hidden="true"></i>
+                </span>
+            </div>
+            <a href="https://technews.tw/2026/09/23/att-business-expands-enterprise-and-public-sector-connectivity-architecture-with-amazon-leo-satellite/" target="_blank">AT&#038;T 與 Amazon Leo 達成合作協議，將 Amazon Leo 衛星服務與企業連網方案整合</a>
+        </div>
+                <div class="widget_vip_articles-item">
+            <div class="widget_vip_articles-item-detail">
+                <a href="https://technews.tw/2026/09/22/fuyao-solar-sunroof-mass-production-transformation-automotive-components-passive-energy-consumption-active-energy-generation/" target="_blank" class="widget_vip_articles-item-img">
+                    <img width="150" height="150" src="https://img.technews.tw/wp-content/uploads/2026/09/17153012/fuyao-solar-sunroof-150x150.jpeg" class="attachment-150 size-150 wp-post-image" alt="福耀太陽能天窗量產：汽車零組件從被動耗能走向主動產能的轉型" />                </a>
+                <!-- vip-tag -->                <span class="widget_vip_articles-item-tag" data-free_locked="1">
+                    <i class="fa fa-lock" aria-hidden="true"></i>
+                </span>
+            </div>
+            <a href="https://technews.tw/2026/09/22/fuyao-solar-sunroof-mass-production-transformation-automotive-components-passive-energy-consumption-active-energy-generation/" target="_blank">福耀太陽能天窗量產：汽車零組件從被動耗能走向主動產能的轉型</a>
+        </div>
+                <div class="widget_vip_articles-item">
+            <div class="widget_vip_articles-item-detail">
+                <a href="https://finance.technews.tw/2026/09/21/face-id-patent-infringement-basf-alleges-apple-7-biometric-patents/" target="_blank" class="widget_vip_articles-item-img">
+                    <img width="150" height="150" src="https://img.technews.tw/wp-content/uploads/2025/12/09103201/Face-ID-iPhone-150x150.jpg" class="attachment-150 size-150 wp-post-image" alt="Face ID 遭控侵權，德國化工巨頭 BASF 主張蘋果侵犯七項生物辨識專利" />                </a>
+                <!-- vip-tag -->                <span class="widget_vip_articles-item-tag" data-free_locked="1">
+                    <i class="fa fa-lock" aria-hidden="true"></i>
+                </span>
+            </div>
+            <a href="https://finance.technews.tw/2026/09/21/face-id-patent-infringement-basf-alleges-apple-7-biometric-patents/" target="_blank">Face ID 遭控侵權，德國化工巨頭 BASF 主張蘋果侵犯七項生物辨識專利</a>
+        </div>
+            </div>
+</div>
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const vipSidebarArticleItems = document.querySelectorAll('.widget_vip_articles-item-tag[data-free_locked]');
+        const tnUserWidget = tn_get_user_cookie();
+        if (tnUserWidget.is_login) {
+            vipSidebarArticleItems.forEach(element => {
+                let lockedValue = element.getAttribute('data-free_locked');
+                let unLocked = (lockedValue === '0' || tnUserWidget.permission > 20);
+                if (unLocked) {
+                    element.classList.add('unlock-tag');
+                    element.innerHTML = '<i class="fa fa-unlock" aria-hidden="true"></i>';
+                }
+            });
+        }
+
+        // 小圖異常使用預設圖
+        const sidebarArticleCovers = document.querySelectorAll('img[width="150"]');
+        sidebarArticleCovers.forEach(element => {
+            element.onerror = function() {
+                this.src = 'https://img.technews.tw/wp-content/themes/twentytwelve/images/TechNews-logo_150x150.jpg';
+            };
+        });
+    });
+</script></aside><!--WP Widget Cache End -->
+<!--WP Widget Cache 0.26 Begin -->
+<!--Cache popular-widget-3 for 7200 second(s)-->
+<aside id="popular-widget-3" class="widget popular-widget">
+<div class="pop-layout-v"><ul id="pop-widget-tabs-3" class="pop-widget-tabs pop-widget-tabs-1" ><li><a href="#viewed" rel="nofollow">本週熱門</a></li></ul><div class="pop-inside-3 pop-inside"><ul id="pop-widget-viewed-3"><li><a href="https://technews.tw/2026/09/23/the-market-questions-whether-acers-chen-chun-shengs-views-are-contradictory-and-too-limited/" title="說記憶體不缺但 PC 還要漲價，市場質疑宏碁陳俊聖看法矛盾又太侷限" rel="bookmark"><img width="150" height="150" src="https://img.technews.tw/wp-content/uploads/2025/10/01180428/Acer-CEO-Jason-Chen-at-Longterm-Smile-Award-2025-150x150.jpg" class="attachment-thumbnail size-thumbnail wp-post-image" alt="" /><span class="pop-overlay"><span class="pop-title">說記憶體不缺但 PC 還要漲價，市場質疑宏碁陳俊聖看法矛盾又太侷限</span> </span></a><br class="pop-cl" /></li><!-- /95946079/TN_tw_pc_ALL_popular01 -->
+							<div id='div-gpt-ad-1436331033676-0' style='height:101px; width:289px;margin-bottom:11px;'>
+							<script type='text/javascript'>
+								googletag.cmd.push(function() { googletag.display('div-gpt-ad-1436331033676-0'); });
+							</script>
+							</div><!-- /95946079/TN_tw_pc_ALL_popular02 -->
+							<div id='div-gpt-ad-1463450973047-0' style='height:101px; width:289px;margin-bottom:11px;'>
+							<script type='text/javascript'>
+								googletag.cmd.push(function() { googletag.display('div-gpt-ad-1463450973047-0'); });
+							</script>
+							</div><!-- /95946079/TN_tw_pc_ALL_popular03 -->
+							<div id='div-gpt-ad-1642067868361-0' style='height:101px; width:289px;margin-bottom:11px;'>
+							<script>
+								googletag.cmd.push(function() { googletag.display('div-gpt-ad-1642067868361-0'); });
+							</script>
+							</div><!-- /95946079/TN_TW_PC_ALL_PopularArticle04_289x101 -->
+							<div id='div-gpt-ad-1760580421481-0' style='height:101px; width:289px;margin-bottom:11px;'>
+							<script>
+								googletag.cmd.push(function() { googletag.display('div-gpt-ad-1760580421481-0'); });
+							</script>
+							</div><li><a href="https://technews.tw/2026/09/22/samsung-blocks-third-party-batteries-first-introduced-mid-low-end-galaxy-a-series/" title="三星防堵副廠電池 中低階 Galaxy A 系列率先導入" rel="bookmark"><img width="150" height="150" src="https://img.technews.tw/wp-content/uploads/2026/09/22112638/samsung-a27-5g-150x150.jpg" class="attachment-thumbnail size-thumbnail wp-post-image" alt="" /><span class="pop-overlay"><span class="pop-title">三星防堵副廠電池 中低階 Galaxy A 系列率先導入</span> </span></a><br class="pop-cl" /></li><li><a href="https://finance.technews.tw/2026/09/21/cimpor-international/" title="台泥 10/13 臨股會拚歐洲事業掛牌！「水泥袋斜背包」紀念品搶先曝光" rel="bookmark"><img width="150" height="150" src="https://img.technews.tw/wp-content/uploads/2026/09/21113714/4939931-150x150.jpg" class="attachment-thumbnail size-thumbnail wp-post-image" alt="" /><span class="pop-overlay"><span class="pop-title">台泥 10/13 臨股會拚歐洲事業掛牌！「水泥袋斜背包」紀念品搶先曝光</span> </span></a><br class="pop-cl" /></li><li><a href="https://technews.tw/2026/09/23/the-secret-to-longer-life-may-be-hidden-in-bat-dna/" title="蝙蝠為何能活得久又少生病？研究揭開長壽與抗癌的線索" rel="bookmark"><img width="150" height="150" src="https://img.technews.tw/wp-content/uploads/2020/01/30103616/igam-ogam-VV13d2ozcy4-unsplash-150x150.jpg" class="attachment-thumbnail size-thumbnail wp-post-image" alt="" /><span class="pop-overlay"><span class="pop-title">蝙蝠為何能活得久又少生病？研究揭開長壽與抗癌的線索</span> </span></a><br class="pop-cl" /></li><li><a href="https://technews.tw/2026/09/19/preoperative-immunotherapy-colorectal-cancer-zero-recurrence-nearly-three-years/" title="59% 患者癌細胞完全消失！大腸癌術前免疫療法創奇蹟，患者近三年零復發" rel="bookmark"><img width="150" height="150" src="https://img.technews.tw/wp-content/uploads/2026/09/11112426/Intestine-Biology-Science-150x150.jpg" class="attachment-thumbnail size-thumbnail wp-post-image" alt="" /><span class="pop-overlay"><span class="pop-title">59% 患者癌細胞完全消失！大腸癌術前免疫療法創奇蹟，患者近三年零復發</span> </span></a><br class="pop-cl" /></li><li><a href="https://technews.tw/2026/09/17/jensen-huang-2030-china-will-develop-lithography-chipmaking-tools/" title="黃仁勳估中國 2030 年成功自研先進曝光機，外媒揭技術落差" rel="bookmark"><img width="150" height="150" src="https://img.technews.tw/wp-content/uploads/2026/05/22074008/shutterstock_26881892631-150x150.jpg" class="attachment-thumbnail size-thumbnail wp-post-image" alt="" /><span class="pop-overlay"><span class="pop-title">黃仁勳估中國 2030 年成功自研先進曝光機，外媒揭技術落差</span> </span></a><br class="pop-cl" /></li><li><a href="https://technews.tw/2026/09/20/scaffolded-dna-molecular-computer-basic-operation/" title="不需電力、沒有邏輯電路，科學家開發史上算術最快的 DNA 分子電腦" rel="bookmark"><img width="150" height="150" src="https://img.technews.tw/wp-content/uploads/2026/09/20145814/dna-molecular-computer-150x150.jpg" class="attachment-thumbnail size-thumbnail wp-post-image" alt="" /><span class="pop-overlay"><span class="pop-title">不需電力、沒有邏輯電路，科學家開發史上算術最快的 DNA 分子電腦</span> </span></a><br class="pop-cl" /></li><li><a href="https://technews.tw/2026/09/19/tsmc-high-na-euv/" title="從喊「還用不到」到排進量產，台積啟用新曝光機，台廠誰受惠？" rel="bookmark"><img width="150" height="150" src="https://img.technews.tw/wp-content/uploads/2024/11/15090819/ASML_Cleanroom_Assembly_April2019_38-150x150.jpg" class="attachment-thumbnail size-thumbnail wp-post-image" alt="" /><span class="pop-overlay"><span class="pop-title">從喊「還用不到」到排進量產，台積啟用新曝光機，台廠誰受惠？</span> </span></a><br class="pop-cl" /></li></ul></div><!--.pop-inside--></div><!--.pop-layout-v--></aside>
+<!--WP Widget Cache End -->
+<!--WP Widget Cache 0.26 Begin -->
+<!--Cache tf_category_post_widget-5 for 7200 second(s)-->
+				<div class="widget-wrap">
+		<aside id="categoryt-posts" class="widget widget_recent_entries">
+		<h3 class="widget-title">財訊快報</h3>
+		<ul class="">
+				<li><a title="宜特8月營收3.71 億元" href="https://finance.technews.tw/2026/09/10/ist-3289-202608-financial-report/"><span>宜特8月營收3.71 億元</span></a></li>
+				<li><a title="台灣大8月營收167.83 億元" href="https://finance.technews.tw/2026/09/10/twm-3045-202608-financial-report/"><span>台灣大8月營收167.83 億元</span></a></li>
+				<li><a title="中華電8月營收月增17.2%" href="https://finance.technews.tw/2026/09/10/cht-2412-202608-financial-report/"><span>中華電8月營收月增17.2%</span></a></li>
+				<li><a title="漢唐8月營收93.92 億元" href="https://finance.technews.tw/2026/09/10/uis-2404-202608-financial-report/"><span>漢唐8月營收93.92 億元</span></a></li>
+				<li><a title="聯發科8月營收月增32.4%" href="https://finance.technews.tw/2026/09/10/mtk-2454-202608-financial-report/"><span>聯發科8月營收月增32.4%</span></a></li>
+				<li><a title="眾達-KY8月營收月增14.8%" href="https://finance.technews.tw/2026/09/10/pcl-4977-202608-financial-report/"><span>眾達-KY8月營收月增14.8%</span></a></li>
+				<li><a title="良維8月營收9.75 億元" href="https://finance.technews.tw/2026/09/10/longwell-6290-202608-financial-report/"><span>良維8月營收9.75 億元</span></a></li>
+				<li><a title="撼訊8月營收月增19.9%" href="https://finance.technews.tw/2026/09/10/tul-6150-202608-financial-report/"><span>撼訊8月營收月增19.9%</span></a></li>
+				<li><a title="瀚宇博8月營收65.43 億元" href="https://finance.technews.tw/2026/09/10/hsb-5469-202608-financial-report/"><span>瀚宇博8月營收65.43 億元</span></a></li>
+				<li><a title="宣德8月營收月減6.6%" href="https://finance.technews.tw/2026/09/10/speed-tech-5457-202608-financial-report/"><span>宣德8月營收月減6.6%</span></a></li>
+				</ul>
+		<div style="text-align: right;">
+			<a href="https://technews.tw/category/finance/finance-report/">更多>></a>
+		</div>
+		</aside>
+		</div>
+				<!--WP Widget Cache End -->
+<aside id="text-38" class="widget widget_text">			<div class="textwidget"><div class="no-ad-env" style="display:none">
+<!-- 右側方形版位-->
+<!-- /95946079/TN_tw_pc_ALL_siderbar02_300x250 -->
+<div id='div-gpt-ad-1703223337548-0' style='min-width: 300px; min-height: 250px;'>
+  <script>
+    googletag.cmd.push(function() { googletag.display('div-gpt-ad-1703223337548-0'); });
+  </script>
+</div>
+</div></div>
+		</aside><!--WP Widget Cache 0.26 Begin -->
+<!--Cache tf_tag_posts-5 for 7200 second(s)-->
+				<div class="widget-wrap">
+		<aside id="lastest-posts" class="widget widget_recent_entries">
+		<h3 class="widget-title">編輯精選</h3>
+		<ul class="disc">
+												<li><a title="以 K 型經濟為減少最低工資調幅，對企業不一定是好消息" href="https://finance.technews.tw/2026/09/24/k-shaped-economy-reduced-minimum-wage-adjustment-not-good-news-businesses/"><span class="tech_spec_column">[ 專欄 ]</span><span>以 K 型經濟為減少最低工資調幅，對企業不一定是好消息</span></a></li>
+									<li><a title="央行總裁雖然選擇「走自己的路」，但要確認沒有走錯路" href="https://finance.technews.tw/2026/09/22/central-bank-governor-independent-course-ensure-not-wrong/"><span class="tech_spec_column">[ 專欄 ]</span><span>央行總裁雖然選擇「走自己的路」，但要確認沒有走錯路</span></a></li>
+									<li><a title="無畏玻璃基板來勢洶洶！Resonac 揭先進封裝「三大挑戰」：有機基板短期難取代" href="https://technews.tw/2026/09/10/resonac-cto-hidenori-abe-interview/"><span class="tech_interviews">[ 專訪 ]</span><span>無畏玻璃基板來勢洶洶！Resonac 揭先進封裝「三大挑戰」：有機基板短期難取代</span></a></li>
+									<li><a title="電價調整難兩全，分級管理用電需求才能穩物價、保供電" href="https://finance.technews.tw/2026/09/10/government-tiered-management-electricity-demand-price-adjustments-balance-price-stability-power-supply-security/"><span class="tech_spec_column">[ 專欄 ]</span><span>電價調整難兩全，分級管理用電需求才能穩物價、保供電</span></a></li>
+									<li><a title="「洗產地」傷害的不只有投資人利益，也傷害美國對台灣的「信賴」" href="https://finance.technews.tw/2026/09/03/origin-fraud-harms-investor-interests-us-trust-taiwan/"><span class="tech_spec_column">[ 專欄 ]</span><span>「洗產地」傷害的不只有投資人利益，也傷害美國對台灣的「信賴」</span></a></li>
+									<li><a title="因應美國擴大伊朗制裁，台商宜檢視中國銀行資產風險" href="https://finance.technews.tw/2026/08/28/us-iran-sanctions-reduce-china-banking-ties-avoid-impact/"><span class="tech_spec_column">[ 專欄 ]</span><span>因應美國擴大伊朗制裁，台商宜檢視中國銀行資產風險</span></a></li>
+									<li><a title="AI 機櫃旁的電力心臟，拆解 Power Rack" href="https://technews.tw/2026/08/26/what-does-power-rack-look-like/"><span class="tech_spec">[ 專題 ]</span><span>AI 機櫃旁的電力心臟，拆解 Power Rack</span></a></li>
+									<li><a title="SST 崛起！AI 資料中心下一代供電技術解析" href="https://technews.tw/2026/08/26/sst-rise-ai-data-center-next-gen-power-supply-tech-analysis/"><span class="tech_spec">[ 專題 ]</span><span>SST 崛起！AI 資料中心下一代供電技術解析</span></a></li>
+			        </ul>
+		</aside>
+        </div>
+				<!--WP Widget Cache End -->
+<!--WP Widget Cache 0.26 Begin -->
+<!--Cache text-39 for 600 second(s)-->
+<aside id="text-39" class="widget widget_text"><h3 class="widget-title">FB 粉絲團</h3>			<div class="textwidget"><div class="fb-recommendations" data-width="300" data-height="365" data-header="false" data-site="technews.tw" data-colorscheme="light" data-linktarget="_blank"></div>
+<p></p>
+<div class="fb-like-box" data-href="https://www.facebook.com/technewsinside" data-colorscheme="light" data-show-faces="true" data-header="true" data-stream="false" data-show-border="true"></div>
+</div>
+		</aside><!--WP Widget Cache End -->
+<!--WP Widget Cache 0.26 Begin -->
+<!--Cache text-40 for 300 second(s)-->
+<aside id="text-40" class="widget widget_text">			<div class="textwidget">	<div class="no-ad-env" style="display:none">
+					
+		<div style="color:#FFFFFF;"></div>
+		
+		
+	</div></div>
+		</aside><!--WP Widget Cache End -->
+		</div><!-- #secondary -->
+			</div>
+	</div><!-- logobar -->
+	</div><!-- #main .wrapper -->
+	<footer id="colophon" role="contentinfo">
+   	  <div class="footer_frame">
+        <div class="logobar">
+			<div>
+                <div class="fans">
+                    <ul>
+                        <li>
+                        <a href="javascript:bookmark('https://cdn.technews.tw/2026/09/22/jasic-revenue-growth-35-ai-share-30-this-year-40-next-year/')">
+							<div class="icon-favorite img"></div>
+                            <div class="des">
+							<p class="name">我的最愛</p>
+							<p class="sub">趕快加入最愛頁面</p>
+                            </div>
+                        </a>
+                        </li>
+                        <li>
+                            <a href="https://www.facebook.com/technewsinside" target="_blank">
+                                <div class="icon-fb img"></div>
+                                <div class="des">
+                                    <p class="name">Facebook</p>
+                                    <p class="sub">成為我們的小粉絲</p>
+                                </div>
+                            </a>
+                        </li>
+                        <li><a href="https://technews.tw/feed/">
+							<div class="icon-rss img"></div>
+                            <div class="des">
+							<p class="name">RSS</p>
+							<p class="sub">即時更新新知</p>
+                            </div>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+          </div>
+    </div>
+    
+        <!-- APP-QRCode -->    
+<div class="logobar">    
+<ul class="app_icon_block">
+<li><a href="https://itunes.apple.com/tw/app/technews/id977901175?l=zh" target="_blank"><img src="https://img.technews.tw/wp-content/themes/twentytwelve/images/app_store.png" class="img_style" alt=""/></a></li>
+<li><img src="https://img.technews.tw/wp-content/themes/twentytwelve/images/TN-TW-APPLE_APP.png" alt=""/></li>
+<li><a href="https://play.google.com/store/apps/details?id=com.technews.tw" target="_blank"><img src="https://img.technews.tw/wp-content/themes/twentytwelve/images/google-play.png" class="img_style" alt=""/></a></li>
+<li><img src="https://img.technews.tw/wp-content/themes/twentytwelve/images/TN-TW-Android_APP.png" alt=""/></li>
+</ul>
+</div>
+    
+    
+            <div class="logobar">
+            	<div class="footer-wrap">
+                	<h2 class="footer-title">相關連結</h2>
+                    <ul class="weblink">
+                    	                    	                                            	                        <li><a target="_blank" href="https://www.facebook.com/technewsinside">Facebook</a></li>
+                                                                    	                                            	                                            	                                            	                                            </ul>
+                </div>
+                <div class="footer-wrap">
+                	<h2 class="footer-title">功能</h2>
+                    <ul class="weblink">
+                    	                    	                                            	                        <li><a target="_blank" href="/?feed=rss2">文章 RSS 訂閱</a></li>
+                                                                    	                        <li><a target="_blank" href="/?feed=comments-rss2">迴響 RSS 訂閱</a></li>
+                                                                    	                                            	                                            	                                            </ul>
+                </div>
+            </div>
+        </div>
+    	<div style="background-color:#505050; clear:both;">
+            <div class="logobar" id="site-generator">
+                <p>
+© 2013-2026 TechNews Inc. All rights reserved. <span > | </span>
+        <span><a href="https://technews.tw/aboutus/">關於我們</a></span> | <span><a href="https://technews.tw/terms-of-use/"> 使用條款</a></span> | <span><a href="https://technews.tw/privacy-policy/">隱私權政策</a></span> | <span><a href="https://technews.tw/copyright/">著作權與授權轉載</a></span></p></div></div>
+	</footer><!-- #colophon -->
+
+
+<!-- device limit popup modal-->
+<!-- tnAlert  modal-->
+<div class="tnAlert modal fade " id="tnAlertModal">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-img">
+                <div class="modal-img-content">
+                    <img src="https://img.technews.tw/wp-content/themes/twentytwelve/images/premium_alert_img01.png" alt="premium_alert_img01">
+                    <h3>登入裝置已達上限</h3>
+                </div>
+            </div>
+
+            <div class="modal-text">
+                <div class="modal-text-content">
+                    <p><strong>親愛的會員,</strong>	</p>
+                    <p>您的帳戶已經在其他裝置進行登入，於是系統將自動把您的帳戶登出本裝置。</p>
+                    <ul class="step">
+                        <li><img src="https://img.technews.tw/wp-content/themes/twentytwelve/images/premium_alert_icon01.png" alt="premium_alert_icon01"><span>若需要繼續瀏覽網站，請 <a href="https://member.technews.tw/login?redirect=https://cdn.technews.tw/2026/09/22/jasic-revenue-growth-35-ai-share-30-this-year-40-next-year/" target="_blank">重新登入</a> 網站</span></li>
+                        <li><img src="https://img.technews.tw/wp-content/themes/twentytwelve/images/premium_alert_icon02.png" alt="premium_alert_icon02"><span>若非您本人的操作，為保障您的帳戶安全，請您儘快至會員中心 <a href="https://member.technews.tw/personalProfile/changePassword" target="_blank">修改密碼</a> </span></li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+        <button id="tnAlertBtn" type="button" class="modalInner close" data-dismiss="modal" aria-label="Close">
+            <span aria-hidden="true">×</span>
+        </button>
+    </div>
+</div>
+
+<!-- tnAlert  modal JS-->
+<script>
+    let tnAlertBtn = document.getElementById("tnAlertBtn");
+    let tnAlertModal = document.getElementById("tnAlertModal");
+    tnAlertBtn.onclick = function(){
+        tnAlertModal.className = "tnAlert modal fade";
+    }
+    window.onclick = function(event) {
+        if (event.target == tnAlertModal) {
+            tnAlertModal.className = "tnAlert modal fade";
+        }
+    }
+</script>
+
+</div><!-- #page -->
+<div class="footer_ad"><img src="https://technews.tw/wp-content/plugins/ad-blocking-advisor/images/1px-transparent.png"></div>
+				<!-- Ad Blocking Advisor Begin -->
+				<style>
+					.ad-blocking-advisor-wrapper {
+						<!--background:#C44; 
+						color:#FFF;-->
+						font-size:15px;
+						position: fixed;
+    						bottom: 0;
+    						z-index: 999;
+						margin-bottom:0;
+                                                background:rgba(0, 0, 0, 0.9);	
+						color:#ffffff;	
+					}
+				</style>
+				
+				<div class="ad-blocking-advisor-wrapper" style="display:none;">
+					<div class="aba-content">
+						<div class="aba-left">
+							請您暫停使用AD Block，以支持我們持續能提供更多新聞資訊與優質的閱讀環境。
+						</div>
+						<div class="aba-right">
+							<span class="dashicons dashicons-no"></span>
+						</div>
+						<div style="clear:both;"></div>
+					</div>
+				</div>
+				
+				<script type="text/javascript">
+			
+					jQuery(document).ready(function(){
+
+						if ( jQuery( ".footer_ad" ).height() == 0 ) {
+							var aba_cookie = readCookie( "Ad_Blocking_Advisor_WP_Plugin" )
+							if ( ! aba_cookie ) {
+								jQuery( ".ad-blocking-advisor-wrapper" ).show().prependTo( jQuery( "body" ) );
+							}
+						}
+
+					});
+					
+					jQuery( ".aba-right" ).click(function(){
+						// User clicked close.
+						jQuery( ".ad-blocking-advisor-wrapper" ).hide();
+						
+						createCookie( "Ad_Blocking_Advisor_WP_Plugin", "closed", 2 );
+					
+					});
+				</script>
+				<!-- Ad Blocking Advisor End -->
+			<script type='text/javascript'>
+/* <![CDATA[ */
+var viewsCacheL10n = {"admin_ajax_url":"https:\/\/technews.tw\/wp-admin\/admin-ajax.php","post_id":"1619709"};
+/* ]]> */
+</script>
+<script type='text/javascript' src='https://technews.tw/wp-content/plugins/wp-postviews/postviews-cache.js?ver=1.67'></script>
+<script type='text/javascript' src='https://img.technews.tw/wp-content/themes/twentytwelve/js/navigation.js?ver=1.0'></script>
+<script type='text/javascript'>
+/* <![CDATA[ */
+var popwid = {"postid":"1619709","ajaxurl":"https:\/\/technews.tw\/wp-admin\/admin-ajax.php"};
+/* ]]> */
+</script>
+<script type='text/javascript' src='https://technews.tw/wp-content/plugins/popular-widget/_js/pop-widget.js?ver=1.6.7.01'></script>
+<script type='text/javascript' src='https://img.technews.tw/wp-includes/js/wp-embed.js?ver=4.7.2'></script>
+
+<div id="fb-root"></div>
+
+<script type="text/javascript">
+//facebook  439518036097315
+(function(d, s, id) {
+  var js, fjs = d.getElementsByTagName(s)[0];
+  if (d.getElementById(id)) return;
+  js = d.createElement(s); js.id = id;
+  js.src = 'https://connect.facebook.net/zh_TW/sdk.js#xfbml=1&version=v3.2&appId=439518036097315&autoLogAppEvents=1';
+  fjs.parentNode.insertBefore(js, fjs);
+}(document, 'script', 'facebook-jssdk'));
+</script>
+
+<script type="text/javascript">
+
+jQuery(document).ready(function(){
+
+	jQuery('iframe').each(function(i){
+		var $this = jQuery(this);
+		if ( $this.attr('data-src') ) {
+			var data_src = $this.attr('data-src');
+			data_src += '&v=' + (new Date()).getTime();
+			$this.attr('data-src', data_src);
+		}
+	});
+
+	setIframe();
+
+	//lazy-iframe
+	jQuery(window).scroll(function(){
+		setIframe();
+	});
+});
+</script>
+	<!-- Begin comScore Tag -->
+	<script>
+	  var _comscore = _comscore || [];
+	  _comscore.push({ c1: "2", c2: "28889462" });
+	  (function() {
+		var s = document.createElement("script"), el = document.getElementsByTagName("script")[0]; s.async = true;
+		s.src = "https://sb.scorecardresearch.com/cs/28889462/beacon.js";
+		el.parentNode.insertBefore(s, el);
+	  })();
+	</script>
+	<noscript>
+	  <img src="https://sb.scorecardresearch.com/p?c1=2&amp;c2=28889462&amp;cv=3.6.0&amp;cj=1">
+	</noscript>
+	<!-- End comScore Tag -->
+
+</body>
+</html>
+<!-- Performance optimized by W3 Total Cache. Learn more: https://www.w3-edge.com/products/
+
+Page Caching using disk: enhanced
+
+ Served from: technews.tw @ 2026-09-25 14:36:53 by W3 Total Cache -->

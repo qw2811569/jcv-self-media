@@ -1,0 +1,430 @@
+{
+  "schema_version": "weekly-taiwan-watch-feed/v1",
+  "episode": "EP58",
+  "series": "每週台股大小事",
+  "window": {
+    "start": "2026-09-29",
+    "end": "2026-10-02",
+    "timezone": "Asia/Taipei"
+  },
+  "export": {
+    "producer": "calendar-contract/v1",
+    "mode": "machine_generated",
+    "exported_at": "2026-09-25T19:22:18+08:00",
+    "coverage": "configured"
+  },
+  "sources": [
+    {
+      "source_id": "twse-holiday-2026",
+      "kind": "official",
+      "authority_id": "twse",
+      "publisher": "臺灣證券交易所",
+      "citation_label": "臺灣證券交易所",
+      "title": "115年市場開休市日期：2026-09-25中秋節、2026-09-28教師節休市",
+      "url": "https://www.twse.com.tw/holidaySchedule/holidaySchedule?response=html",
+      "published_or_updated_at": null,
+      "retrieved_at": "2026-09-25T19:21:22+08:00",
+      "raw_sha256": "4cf9773b6b12d05e6e14ffb5d0e4eebe4b34d2ce2cf137c8dcf8f869e22b9de0",
+      "retrieval_status": "fetched",
+      "retrieval_note": null
+    },
+    {
+      "source_id": "ctee-holiday-20260917",
+      "kind": "news",
+      "authority_id": null,
+      "publisher": "工商時報",
+      "citation_label": "工商時報",
+      "title": "9月底中秋節及教師節連假 台股一連休市四天",
+      "url": "https://www.ctee.com.tw/news/20260917700877-430201",
+      "published_or_updated_at": "2026-09-17",
+      "retrieved_at": "2026-09-25T19:21:23+08:00",
+      "raw_sha256": "e5454c48cfc8f2b94b07d5a6721b14af2a78acdad3b4402f5a8fa0cd097e8c0f",
+      "retrieval_status": "fetched",
+      "retrieval_note": null
+    },
+    {
+      "source_id": "twse-bfi82u-20260924",
+      "kind": "official",
+      "authority_id": "twse",
+      "publisher": "臺灣證券交易所",
+      "citation_label": "臺灣證券交易所",
+      "title": "三大法人買賣金額統計表 2026-09-24：外資及陸資、投信均為賣超",
+      "url": "https://www.twse.com.tw/rwd/zh/fund/BFI82U?dayDate=20260924&type=day&response=json",
+      "published_or_updated_at": "2026-09-24",
+      "retrieved_at": "2026-09-25T19:21:24+08:00",
+      "raw_sha256": "664dd9149188d846c96ca1bbedc99e372815fbc33a7fc4d7cd655ae79e0ba596",
+      "retrieval_status": "fetched",
+      "retrieval_note": null
+    },
+    {
+      "source_id": "cna-institutional-20260924",
+      "kind": "news",
+      "authority_id": null,
+      "publisher": "中央社",
+      "citation_label": "中央社",
+      "title": "三大法人賣超台股438.73億元：外資及陸資賣超338.02億元、投信賣超114.09億元",
+      "url": "https://www.cna.com.tw/news/afe/202609240178.aspx",
+      "published_or_updated_at": "2026-09-24",
+      "retrieved_at": "2026-09-25T19:21:25+08:00",
+      "raw_sha256": "4e63a7ef4f628819f9ee214fb26d933ea4076c1e87e09bf0f769a575ef33bac7",
+      "retrieval_status": "fetched",
+      "retrieval_note": null
+    },
+    {
+      "source_id": "twse-t86-20260924",
+      "kind": "official",
+      "authority_id": "twse",
+      "publisher": "臺灣證券交易所",
+      "citation_label": "臺灣證券交易所",
+      "title": "三大法人買賣超日報 2026-09-24：欣興、南電、景碩外資與投信買賣超股數",
+      "url": "https://www.twse.com.tw/rwd/zh/fund/T86?date=20260924&selectType=ALL&response=json",
+      "published_or_updated_at": "2026-09-24",
+      "retrieved_at": "2026-09-25T19:21:26+08:00",
+      "raw_sha256": "8330297a3982cc2710af03251bc822db763d7994f37f65afd9d961cde0f0d87a",
+      "retrieval_status": "fetched",
+      "retrieval_note": null
+    },
+    {
+      "source_id": "finmind-inst-abf-20260924",
+      "kind": "secondary",
+      "authority_id": null,
+      "publisher": "FinMind",
+      "citation_label": "FinMind",
+      "title": "TaiwanStockInstitutionalInvestorsBuySell 2026-09-24：3037、8046、3189",
+      "url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockInstitutionalInvestorsBuySell&start_date=2026-09-24&end_date=2026-09-24",
+      "published_or_updated_at": null,
+      "retrieved_at": "2026-09-25T19:21:27+08:00",
+      "raw_sha256": "c71c7bf87971dec4b4f5c4106e408898ed3d395552b713528ef03874d8524fff",
+      "retrieval_status": "fetched",
+      "retrieval_note": null
+    },
+    {
+      "source_id": "yahoo-foreign-rank-20260924",
+      "kind": "news",
+      "authority_id": null,
+      "publisher": "Yahoo股市",
+      "citation_label": "Yahoo股市",
+      "title": "9/24上市外資及陸資買超排行前20名（含景碩）",
+      "url": "https://tw.stock.yahoo.com/news/9-24%E4%B8%8A%E5%B8%82%E5%A4%96%E8%B3%87%E5%8F%8A%E9%99%B8%E8%B3%87%E8%B2%B7%E8%B6%85%E6%8E%92%E8%A1%8C%E5%89%8D20%E5%90%8D-082100081.html",
+      "published_or_updated_at": "2026-09-24",
+      "retrieved_at": "2026-09-25T19:21:28+08:00",
+      "raw_sha256": "b973193d07d57dd80fa3fd8ca75499f659d6f6758ffa001b7b2b352c5005b84e",
+      "retrieval_status": "fetched",
+      "retrieval_note": null
+    },
+    {
+      "source_id": "yahoo-trust-rank-20260924",
+      "kind": "news",
+      "authority_id": null,
+      "publisher": "Yahoo股市",
+      "citation_label": "Yahoo股市",
+      "title": "9/24上市投信買超排行前20名（含景碩）",
+      "url": "https://tw.stock.yahoo.com/news/9-24%E4%B8%8A%E5%B8%82%E6%8A%95%E4%BF%A1%E8%B2%B7%E8%B6%85%E6%8E%92%E8%A1%8C%E5%89%8D20%E5%90%8D-074400947.html",
+      "published_or_updated_at": "2026-09-24",
+      "retrieved_at": "2026-09-25T19:21:30+08:00",
+      "raw_sha256": "bf96ba746c36da4c7879ec5c69f97ee010a1c50de3ec53c6cdc3fe09212bde47",
+      "retrieval_status": "fetched",
+      "retrieval_note": null
+    },
+    {
+      "source_id": "ust-par-yield-2026",
+      "kind": "official",
+      "authority_id": "us-treasury",
+      "publisher": "U.S. Department of the Treasury",
+      "citation_label": "美國財政部",
+      "title": "Daily Treasury Par Yield Curve Rates 2026：10 Yr 09/22 4.96、09/23 5.11、09/24 5.18",
+      "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_yield_curve&field_tdr_date_value=2026&page&_format=csv",
+      "published_or_updated_at": "2026-09-24",
+      "retrieved_at": "2026-09-25T19:21:31+08:00",
+      "raw_sha256": "334eed6056c7d01bda71f7e81edb83740298d1376d4c6c81995ea39474fbe145",
+      "retrieval_status": "fetched",
+      "retrieval_note": null
+    },
+    {
+      "source_id": "stockq-treasury",
+      "kind": "secondary",
+      "authority_id": null,
+      "publisher": "StockQ",
+      "citation_label": "StockQ",
+      "title": "美國公債殖利率日表：2026/09/24 十年期 5.18",
+      "url": "https://m.stockq.org/bond/treasury.php",
+      "published_or_updated_at": "2026-09-24",
+      "retrieved_at": "2026-09-25T19:21:32+08:00",
+      "raw_sha256": "18b3ce6384406fd2045afd07a003d8c17cea369e4422d908c9f09a53b2efc3dd",
+      "retrieval_status": "fetched",
+      "retrieval_note": null
+    },
+    {
+      "source_id": "bea-schedule-full",
+      "kind": "official",
+      "authority_id": "bea",
+      "publisher": "U.S. Bureau of Economic Analysis",
+      "citation_label": "美國經濟分析局",
+      "title": "Release Schedule 2026：September 30 8:30 AM Personal Income and Outlays, August 2026",
+      "url": "https://www.bea.gov/news/schedule/full",
+      "published_or_updated_at": null,
+      "retrieved_at": "2026-09-25T19:21:34+08:00",
+      "raw_sha256": "b857ea0fcd83a05afa7365eba2881bd20d237cd88270e5b3b7091a8f8badc5e3",
+      "retrieval_status": "fetched",
+      "retrieval_note": null
+    },
+    {
+      "source_id": "bea-pio-july-2026",
+      "kind": "official",
+      "authority_id": "bea",
+      "publisher": "U.S. Bureau of Economic Analysis",
+      "citation_label": "美國經濟分析局",
+      "title": "Personal Income and Outlays, July 2026（next release September 30, 2026, 8:30 a.m. EDT）",
+      "url": "https://www.bea.gov/news/2026/personal-income-and-outlays-july-2026",
+      "published_or_updated_at": "2026-08-26",
+      "retrieved_at": "2026-09-25T19:21:37+08:00",
+      "raw_sha256": "131a34937193d5631ac80c606ab233febeb7cbbb267ac6ccdaf9a091a9fee9f7",
+      "retrieval_status": "fetched",
+      "retrieval_note": null
+    },
+    {
+      "source_id": "fed-faq-2pct-pce",
+      "kind": "official",
+      "authority_id": "federal-reserve",
+      "publisher": "Federal Reserve",
+      "citation_label": "美國聯準會",
+      "title": "FAQ：2% inflation over the longer run, as measured by the annual change in the PCE price index",
+      "url": "https://www.federalreserve.gov/faqs/economy_14400.htm",
+      "published_or_updated_at": null,
+      "retrieved_at": "2026-09-25T19:21:38+08:00",
+      "raw_sha256": "58d49a8252618411f18b8ca6e7b7cf65eeb70657b9fcb92e7a2f8211c8afc185",
+      "retrieval_status": "fetched",
+      "retrieval_note": null
+    },
+    {
+      "source_id": "te-core-pce",
+      "kind": "secondary",
+      "authority_id": null,
+      "publisher": "Trading Economics",
+      "citation_label": "Trading Economics",
+      "title": "US Core PCE Price Index YoY calendar：2026-09-30 12:30 UTC Aug",
+      "url": "https://tradingeconomics.com/united-states/core-pce-price-index-annual-change",
+      "published_or_updated_at": null,
+      "retrieved_at": "2026-09-25T19:21:39+08:00",
+      "raw_sha256": "f85dc03ecf080e1226af450267431af9f33058e7f947945d25110ff8a845c333",
+      "retrieval_status": "fetched",
+      "retrieval_note": null
+    },
+    {
+      "source_id": "ism-calendar-2026",
+      "kind": "official",
+      "authority_id": "ism",
+      "publisher": "Institute for Supply Management",
+      "citation_label": "美國供應管理協會",
+      "title": "2026 ISM PMI Reports Release Dates：October 2026 Manufacturing 1",
+      "url": "https://www.ismworld.org/supply-management-news-and-reports/reports/rob-report-calendar/",
+      "published_or_updated_at": null,
+      "retrieved_at": "2026-09-25T19:21:40+08:00",
+      "raw_sha256": "479b5b85582dbdcd2093923826964582867241eab5195a4288bc3c9662c405c9",
+      "retrieval_status": "fetched",
+      "retrieval_note": null
+    },
+    {
+      "source_id": "ism-manufacturing-aug-2026",
+      "kind": "official",
+      "authority_id": "ism",
+      "publisher": "Institute for Supply Management",
+      "citation_label": "美國供應管理協會",
+      "title": "August 2026 ISM Manufacturing PMI Report：PMI 54.6、New Orders 53.7、Prices 71.1",
+      "url": "https://www.ismworld.org/supply-management-news-and-reports/reports/ism-pmi-reports/pmi/august/",
+      "published_or_updated_at": "2026-09-01",
+      "retrieved_at": "2026-09-25T19:21:55+08:00",
+      "raw_sha256": "d97f83034b217744c21e42e7d6ed89b8d1850918edada301c07b0fbe70e2655c",
+      "retrieval_status": "fetched",
+      "retrieval_note": null
+    },
+    {
+      "source_id": "te-ism-manufacturing",
+      "kind": "secondary",
+      "authority_id": null,
+      "publisher": "Trading Economics",
+      "citation_label": "Trading Economics",
+      "title": "US ISM Manufacturing PMI calendar：2026-10-01 14:00 UTC Sep",
+      "url": "https://tradingeconomics.com/united-states/business-confidence",
+      "published_or_updated_at": null,
+      "retrieved_at": "2026-09-25T19:22:10+08:00",
+      "raw_sha256": "33205dc90ab9df9e292173cfe49f69716b113d6421d4e7c57e639c25679dbed1",
+      "retrieval_status": "fetched",
+      "retrieval_note": null
+    },
+    {
+      "source_id": "te-nonfarm-payrolls",
+      "kind": "secondary",
+      "authority_id": null,
+      "publisher": "Trading Economics",
+      "citation_label": "Trading Economics",
+      "title": "US Non Farm Payrolls calendar：2026-10-02 12:30 UTC Sep",
+      "url": "https://tradingeconomics.com/united-states/non-farm-payrolls",
+      "published_or_updated_at": null,
+      "retrieved_at": "2026-09-25T19:22:16+08:00",
+      "raw_sha256": "a4d2a311bc75f6b9828f3a2f1ba9a2014f8d0802e8c52d71ec75e9b127779ee4",
+      "retrieval_status": "fetched",
+      "retrieval_note": null
+    },
+    {
+      "source_id": "bls-empsit-schedule",
+      "kind": "official",
+      "authority_id": "bls",
+      "publisher": "U.S. Bureau of Labor Statistics",
+      "citation_label": "美國勞工統計局",
+      "title": "Schedule of Releases for the Employment Situation：September 2026 Oct. 02, 2026 08:30 AM",
+      "url": "https://www.bls.gov/schedule/news_release/empsit.htm",
+      "published_or_updated_at": null,
+      "retrieved_at": "2026-09-25T19:22:17+08:00",
+      "raw_sha256": "8a61955edcbf086a560c43004ed0613fec2ae25e646e04e512472e2175cb3c47",
+      "retrieval_status": "fetched",
+      "retrieval_note": null
+    }
+  ],
+  "candidates": [
+    {
+      "event_id": "taiwan-reopen-20260929",
+      "event_type": "linked_cluster",
+      "market": "taiwan",
+      "category": "market_mechanics",
+      "local_date": "2026-09-29",
+      "local_date_end": "2026-09-30",
+      "time_precision": "date_only",
+      "milestones": [],
+      "title": "連假後台股復市",
+      "fact": "台股2026-09-25(Fri)、2026-09-28(Mon)休市，2026-09-29(Tue)恢復交易；休市前2026-09-24(Thu)上市外資賣超三百多億元，美國十年期公債殖利率當晚收5.18%。",
+      "entity_names": [
+        "台股"
+      ],
+      "uncertainty": null,
+      "evidence_groups": [
+        {
+          "claim_id": "taiwan-reopen-date",
+          "source_ids": [
+            "twse-holiday-2026",
+            "ctee-holiday-20260917"
+          ]
+        },
+        {
+          "claim_id": "foreign-sell-20260924",
+          "source_ids": [
+            "twse-bfi82u-20260924",
+            "cna-institutional-20260924"
+          ]
+        },
+        {
+          "claim_id": "ust10y-20260924",
+          "source_ids": [
+            "ust-par-yield-2026",
+            "stockq-treasury"
+          ]
+        },
+        {
+          "claim_id": "abf-dual-buy-20260924",
+          "source_ids": [
+            "twse-t86-20260924",
+            "finmind-inst-abf-20260924",
+            "yahoo-foreign-rank-20260924",
+            "yahoo-trust-rank-20260924"
+          ]
+        }
+      ]
+    },
+    {
+      "event_id": "us-pce-august-20260930",
+      "event_type": "linked_cluster",
+      "market": "global",
+      "category": "official_data",
+      "local_date": "2026-09-30",
+      "time_precision": "exact",
+      "milestones": [
+        {
+          "label": "八月個人所得與支出",
+          "starts_at": "2026-09-30T20:30:00+08:00"
+        }
+      ],
+      "title": "美國八月PCE物價公布",
+      "fact": "美國經濟分析局台灣時間2026-09-30(Wed) 20:30公布八月個人所得與支出，含美國聯準會2%通膨目標採用的PCE物價指數；同日另有第二季GDP第三次估計與年度修正。",
+      "entity_names": [
+        "美國經濟分析局",
+        "美國聯準會"
+      ],
+      "uncertainty": null,
+      "evidence_groups": [
+        {
+          "claim_id": "pce-release-20260930",
+          "source_ids": [
+            "bea-schedule-full",
+            "bea-pio-july-2026",
+            "te-core-pce"
+          ]
+        },
+        {
+          "claim_id": "fed-target-uses-pce",
+          "source_ids": [
+            "fed-faq-2pct-pce",
+            "te-core-pce"
+          ]
+        }
+      ]
+    },
+    {
+      "event_id": "us-ism-september-20261001",
+      "event_type": "single",
+      "market": "global",
+      "category": "official_data",
+      "local_date": "2026-10-01",
+      "time_precision": "exact",
+      "milestones": [
+        {
+          "label": "九月製造業PMI",
+          "starts_at": "2026-10-01T22:00:00+08:00"
+        }
+      ],
+      "title": "美國ISM九月製造業PMI",
+      "fact": "美國供應管理協會台灣時間2026-10-01(Thu) 22:00公布九月製造業PMI，這是每月第一個營業日的例行調查。",
+      "entity_names": [
+        "美國供應管理協會"
+      ],
+      "uncertainty": null,
+      "evidence_groups": [
+        {
+          "claim_id": "ism-release-20261001",
+          "source_ids": [
+            "ism-calendar-2026",
+            "te-ism-manufacturing"
+          ]
+        }
+      ]
+    },
+    {
+      "event_id": "us-jobs-september-20261002",
+      "event_type": "single",
+      "market": "global",
+      "category": "official_data",
+      "local_date": "2026-10-02",
+      "time_precision": "exact",
+      "milestones": [
+        {
+          "label": "九月就業報告",
+          "starts_at": "2026-10-02T20:30:00+08:00"
+        }
+      ],
+      "title": "美國九月就業報告",
+      "fact": "美國勞工統計局台灣時間2026-10-02(Fri) 20:30公布九月就業報告。",
+      "entity_names": [
+        "美國勞工統計局"
+      ],
+      "uncertainty": null,
+      "evidence_groups": [
+        {
+          "claim_id": "jobs-release-20261002",
+          "source_ids": [
+            "bls-empsit-schedule",
+            "te-nonfarm-payrolls"
+          ]
+        }
+      ]
+    }
+  ]
+}

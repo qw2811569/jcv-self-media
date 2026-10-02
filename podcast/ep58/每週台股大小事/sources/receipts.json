@@ -1,0 +1,529 @@
+{
+  "schema_version": "ep58-weekly-watch-source-receipts/v1",
+  "generated_at": "2026-09-25T19:22:18+08:00",
+  "receipts": [
+    {
+      "source_id": "twse-holiday-2026",
+      "url": "https://www.twse.com.tw/holidaySchedule/holidaySchedule?response=html",
+      "final_url": "https://www.twse.com.tw/holidaySchedule/holidaySchedule?response=html",
+      "method": "https-get",
+      "retrieved_at": "2026-09-25T19:21:22+08:00",
+      "http_status": 200,
+      "file": "sources/twse-holiday-2026.html",
+      "bytes": 11343,
+      "sha256": "4cf9773b6b12d05e6e14ffb5d0e4eebe4b34d2ce2cf137c8dcf8f869e22b9de0",
+      "needles": [
+        {
+          "text": "2026-09-25",
+          "found": true
+        },
+        {
+          "text": "中秋節",
+          "found": true
+        },
+        {
+          "text": "2026-09-28",
+          "found": true
+        },
+        {
+          "text": "教師節",
+          "found": true
+        }
+      ],
+      "retrieval_status": "fetched",
+      "note": null
+    },
+    {
+      "source_id": "ctee-holiday-20260917",
+      "url": "https://www.ctee.com.tw/news/20260917700877-430201",
+      "final_url": "https://www.ctee.com.tw/news/20260917700877-430201",
+      "method": "https-get",
+      "retrieved_at": "2026-09-25T19:21:23+08:00",
+      "http_status": 200,
+      "file": "sources/ctee-holiday-20260917.html",
+      "bytes": 73657,
+      "sha256": "e5454c48cfc8f2b94b07d5a6721b14af2a78acdad3b4402f5a8fa0cd097e8c0f",
+      "needles": [
+        {
+          "text": "9月25日（周五）為中秋節",
+          "found": true
+        },
+        {
+          "text": "9月28日（周一）為教師節",
+          "found": true
+        },
+        {
+          "text": "共將休市四天",
+          "found": true
+        }
+      ],
+      "retrieval_status": "fetched",
+      "note": null
+    },
+    {
+      "source_id": "twse-bfi82u-20260924",
+      "url": "https://www.twse.com.tw/rwd/zh/fund/BFI82U?dayDate=20260924&type=day&response=json",
+      "final_url": "https://www.twse.com.tw/rwd/zh/fund/BFI82U?dayDate=20260924&type=day&response=json",
+      "method": "https-get",
+      "retrieved_at": "2026-09-25T19:21:24+08:00",
+      "http_status": 200,
+      "file": "sources/twse-bfi82u-20260924.json",
+      "bytes": 1569,
+      "sha256": "664dd9149188d846c96ca1bbedc99e372815fbc33a7fc4d7cd655ae79e0ba596",
+      "needles": [
+        {
+          "text": "\"20260924\"",
+          "found": true
+        },
+        {
+          "text": "外資及陸資(不含外資自營商)",
+          "found": true
+        }
+      ],
+      "retrieval_status": "fetched",
+      "note": null
+    },
+    {
+      "source_id": "cna-institutional-20260924",
+      "url": "https://www.cna.com.tw/news/afe/202609240178.aspx",
+      "final_url": "https://www.cna.com.tw/news/afe/202609240178.aspx",
+      "method": "https-get",
+      "retrieved_at": "2026-09-25T19:21:25+08:00",
+      "http_status": 200,
+      "file": "sources/cna-institutional-20260924.html",
+      "bytes": 110549,
+      "sha256": "4e63a7ef4f628819f9ee214fb26d933ea4076c1e87e09bf0f769a575ef33bac7",
+      "needles": [
+        {
+          "text": "外資及陸資賣超338.02億元",
+          "found": true
+        },
+        {
+          "text": "投信賣超114.09億元",
+          "found": true
+        }
+      ],
+      "retrieval_status": "fetched",
+      "note": null
+    },
+    {
+      "source_id": "twse-t86-20260924",
+      "url": "https://www.twse.com.tw/rwd/zh/fund/T86?date=20260924&selectType=ALL&response=json",
+      "final_url": "https://www.twse.com.tw/rwd/zh/fund/T86?date=20260924&selectType=ALL&response=json",
+      "method": "https-get",
+      "retrieved_at": "2026-09-25T19:21:26+08:00",
+      "http_status": 200,
+      "file": "sources/twse-t86-20260924.json",
+      "bytes": 2150052,
+      "sha256": "8330297a3982cc2710af03251bc822db763d7994f37f65afd9d961cde0f0d87a",
+      "needles": [
+        {
+          "text": "\"20260924\"",
+          "found": true
+        },
+        {
+          "text": "\"3037\"",
+          "found": true
+        },
+        {
+          "text": "\"8046\"",
+          "found": true
+        },
+        {
+          "text": "\"3189\"",
+          "found": true
+        }
+      ],
+      "retrieval_status": "fetched",
+      "note": null
+    },
+    {
+      "source_id": "finmind-inst-abf-20260924",
+      "url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockInstitutionalInvestorsBuySell&start_date=2026-09-24&end_date=2026-09-24",
+      "final_url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockInstitutionalInvestorsBuySell&start_date=2026-09-24&end_date=2026-09-24",
+      "method": "finmind-api",
+      "retrieved_at": "2026-09-25T19:21:27+08:00",
+      "http_status": 200,
+      "file": "sources/finmind-inst-abf-20260924.json",
+      "bytes": 2925,
+      "sha256": "c71c7bf87971dec4b4f5c4106e408898ed3d395552b713528ef03874d8524fff",
+      "needles": [
+        {
+          "text": "\"3037\"",
+          "found": true
+        },
+        {
+          "text": "\"8046\"",
+          "found": true
+        },
+        {
+          "text": "\"3189\"",
+          "found": true
+        },
+        {
+          "text": "Investment_Trust",
+          "found": true
+        }
+      ],
+      "retrieval_status": "fetched",
+      "note": null
+    },
+    {
+      "source_id": "yahoo-foreign-rank-20260924",
+      "url": "https://tw.stock.yahoo.com/news/9-24%E4%B8%8A%E5%B8%82%E5%A4%96%E8%B3%87%E5%8F%8A%E9%99%B8%E8%B3%87%E8%B2%B7%E8%B6%85%E6%8E%92%E8%A1%8C%E5%89%8D20%E5%90%8D-082100081.html",
+      "final_url": "https://tw.stock.yahoo.com/news/9-24%E4%B8%8A%E5%B8%82%E5%A4%96%E8%B3%87%E5%8F%8A%E9%99%B8%E8%B3%87%E8%B2%B7%E8%B6%85%E6%8E%92%E8%A1%8C%E5%89%8D20%E5%90%8D-082100081.html",
+      "method": "https-get",
+      "retrieved_at": "2026-09-25T19:21:28+08:00",
+      "http_status": 200,
+      "file": "sources/yahoo-foreign-rank-20260924.html",
+      "bytes": 621447,
+      "sha256": "b973193d07d57dd80fa3fd8ca75499f659d6f6758ffa001b7b2b352c5005b84e",
+      "needles": [
+        {
+          "text": "3189 景碩",
+          "found": true
+        }
+      ],
+      "retrieval_status": "fetched",
+      "note": null
+    },
+    {
+      "source_id": "yahoo-trust-rank-20260924",
+      "url": "https://tw.stock.yahoo.com/news/9-24%E4%B8%8A%E5%B8%82%E6%8A%95%E4%BF%A1%E8%B2%B7%E8%B6%85%E6%8E%92%E8%A1%8C%E5%89%8D20%E5%90%8D-074400947.html",
+      "final_url": "https://tw.stock.yahoo.com/news/9-24%E4%B8%8A%E5%B8%82%E6%8A%95%E4%BF%A1%E8%B2%B7%E8%B6%85%E6%8E%92%E8%A1%8C%E5%89%8D20%E5%90%8D-074400947.html",
+      "method": "https-get",
+      "retrieved_at": "2026-09-25T19:21:30+08:00",
+      "http_status": 200,
+      "file": "sources/yahoo-trust-rank-20260924.html",
+      "bytes": 549915,
+      "sha256": "bf96ba746c36da4c7879ec5c69f97ee010a1c50de3ec53c6cdc3fe09212bde47",
+      "needles": [
+        {
+          "text": "3189 景碩 1,094 110 984",
+          "found": true
+        }
+      ],
+      "retrieval_status": "fetched",
+      "note": null
+    },
+    {
+      "source_id": "ust-par-yield-2026",
+      "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_yield_curve&field_tdr_date_value=2026&page&_format=csv",
+      "final_url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_yield_curve&field_tdr_date_value=2026&page&_format=csv",
+      "method": "https-get",
+      "retrieved_at": "2026-09-25T19:21:31+08:00",
+      "http_status": 200,
+      "file": "sources/ust-par-yield-2026.csv",
+      "bytes": 15014,
+      "sha256": "334eed6056c7d01bda71f7e81edb83740298d1376d4c6c81995ea39474fbe145",
+      "needles": [
+        {
+          "text": "09/24/2026,",
+          "found": true
+        },
+        {
+          "text": "09/23/2026,",
+          "found": true
+        },
+        {
+          "text": "09/22/2026,",
+          "found": true
+        }
+      ],
+      "retrieval_status": "fetched",
+      "note": null
+    },
+    {
+      "source_id": "stockq-treasury",
+      "url": "https://m.stockq.org/bond/treasury.php",
+      "final_url": "https://m.stockq.org/bond/treasury.php",
+      "method": "https-get",
+      "retrieved_at": "2026-09-25T19:21:32+08:00",
+      "http_status": 200,
+      "file": "sources/stockq-treasury.html",
+      "bytes": 77865,
+      "sha256": "18b3ce6384406fd2045afd07a003d8c17cea369e4422d908c9f09a53b2efc3dd",
+      "needles": [
+        {
+          "text": "2026/09/24",
+          "found": true
+        },
+        {
+          "text": "2026/09/23",
+          "found": true
+        }
+      ],
+      "retrieval_status": "fetched",
+      "note": null
+    },
+    {
+      "source_id": "bea-schedule-full",
+      "url": "https://www.bea.gov/news/schedule/full",
+      "final_url": "https://www.bea.gov/news/schedule/full",
+      "method": "https-get",
+      "retrieved_at": "2026-09-25T19:21:34+08:00",
+      "http_status": 200,
+      "file": "sources/bea-schedule-full.html",
+      "bytes": 124487,
+      "sha256": "b857ea0fcd83a05afa7365eba2881bd20d237cd88270e5b3b7091a8f8badc5e3",
+      "needles": [
+        {
+          "text": "September 30 8:30 AM",
+          "found": true
+        },
+        {
+          "text": "Personal Income and Outlays, August 2026",
+          "found": true
+        },
+        {
+          "text": "GDP (Third Estimate)",
+          "found": true
+        }
+      ],
+      "retrieval_status": "fetched",
+      "note": null
+    },
+    {
+      "source_id": "bea-pio-july-2026",
+      "url": "https://www.bea.gov/news/2026/personal-income-and-outlays-july-2026",
+      "final_url": "https://www.bea.gov/news/2026/personal-income-and-outlays-july-2026",
+      "method": "https-get",
+      "retrieved_at": "2026-09-25T19:21:37+08:00",
+      "http_status": 200,
+      "file": "sources/bea-pio-july-2026.html",
+      "bytes": 53244,
+      "sha256": "131a34937193d5631ac80c606ab233febeb7cbbb267ac6ccdaf9a091a9fee9f7",
+      "needles": [
+        {
+          "text": "Next release: September 30, 2026, at 8:30 a.m. EDT Personal Income and Outlays, August 2026",
+          "found": true
+        },
+        {
+          "text": "the PCE price index for July increased 3.7 percent",
+          "found": true
+        },
+        {
+          "text": "the PCE price index increased 3.3 percent from one year ago",
+          "found": true
+        },
+        {
+          "text": "will begin on the same day for the first time: September 30, 2026",
+          "found": true
+        }
+      ],
+      "retrieval_status": "fetched",
+      "note": null
+    },
+    {
+      "source_id": "fed-faq-2pct-pce",
+      "url": "https://www.federalreserve.gov/faqs/economy_14400.htm",
+      "final_url": "https://www.federalreserve.gov/faqs/economy_14400.htm",
+      "method": "https-get",
+      "retrieved_at": "2026-09-25T19:21:38+08:00",
+      "http_status": 200,
+      "file": "sources/fed-faq-2pct-pce.html",
+      "bytes": 83885,
+      "sha256": "58d49a8252618411f18b8ca6e7b7cf65eeb70657b9fcb92e7a2f8211c8afc185",
+      "needles": [
+        {
+          "text": "inflation of 2 percent over the longer run, as measured by the annual change in the price index for personal consumption expenditures",
+          "found": true
+        }
+      ],
+      "retrieval_status": "fetched",
+      "note": null
+    },
+    {
+      "source_id": "te-core-pce",
+      "url": "https://tradingeconomics.com/united-states/core-pce-price-index-annual-change",
+      "final_url": "https://tradingeconomics.com/united-states/core-pce-price-index-annual-change",
+      "method": "https-get",
+      "retrieved_at": "2026-09-25T19:21:39+08:00",
+      "http_status": 200,
+      "file": "sources/te-core-pce.html",
+      "bytes": 348166,
+      "sha256": "f85dc03ecf080e1226af450267431af9f33058e7f947945d25110ff8a845c333",
+      "needles": [
+        {
+          "text": "2026-09-30 12:30 PM Core PCE Price Index YoY Aug",
+          "found": true
+        },
+        {
+          "text": "2026-08-26 12:30 PM Core PCE Price Index YoY Jul 3.3%",
+          "found": true
+        },
+        {
+          "text": "The core PCE is the Fed's preferred inflation measure",
+          "found": true
+        }
+      ],
+      "retrieval_status": "fetched",
+      "note": null
+    },
+    {
+      "source_id": "ism-calendar-2026",
+      "url": "https://www.ismworld.org/supply-management-news-and-reports/reports/rob-report-calendar/",
+      "final_url": "https://www.ismworld.org/supply-management-news-and-reports/reports/rob-report-calendar/",
+      "method": "playwright-rendered-dom",
+      "retrieved_at": "2026-09-25T19:21:40+08:00",
+      "http_status": 200,
+      "file": "sources/ism-calendar-2026.html",
+      "bytes": 745939,
+      "sha256": "479b5b85582dbdcd2093923826964582867241eab5195a4288bc3c9662c405c9",
+      "needles": [
+        {
+          "text": "released on the first business day of the month at 10:00",
+          "found": true
+        },
+        {
+          "text": "Reports Release Dates Month Manufacturing PMI",
+          "found": true
+        },
+        {
+          "text": "October 2026 1 5",
+          "found": true
+        }
+      ],
+      "retrieval_status": "fetched",
+      "note": null
+    },
+    {
+      "source_id": "ism-manufacturing-aug-2026",
+      "url": "https://www.ismworld.org/supply-management-news-and-reports/reports/ism-pmi-reports/pmi/august/",
+      "final_url": "https://www.ismworld.org/supply-management-news-and-reports/reports/ism-pmi-reports/pmi/august/",
+      "method": "playwright-rendered-dom",
+      "retrieved_at": "2026-09-25T19:21:55+08:00",
+      "http_status": 200,
+      "file": "sources/ism-manufacturing-aug-2026.html",
+      "bytes": 819673,
+      "sha256": "d97f83034b217744c21e42e7d6ed89b8d1850918edada301c07b0fbe70e2655c",
+      "needles": [
+        {
+          "text": "August 2026 ISM ® Manufacturing PMI ® Report",
+          "found": true
+        },
+        {
+          "text": "registered 54.6 percent in August",
+          "found": true
+        },
+        {
+          "text": "registering 53.7 percent",
+          "found": true
+        },
+        {
+          "text": "registering 71.1 percent",
+          "found": true
+        }
+      ],
+      "retrieval_status": "fetched",
+      "note": null
+    },
+    {
+      "source_id": "te-ism-manufacturing",
+      "url": "https://tradingeconomics.com/united-states/business-confidence",
+      "final_url": "https://tradingeconomics.com/united-states/business-confidence",
+      "method": "https-get",
+      "retrieved_at": "2026-09-25T19:22:10+08:00",
+      "http_status": 200,
+      "file": "sources/te-ism-manufacturing.html",
+      "bytes": 357847,
+      "sha256": "33205dc90ab9df9e292173cfe49f69716b113d6421d4e7c57e639c25679dbed1",
+      "needles": [
+        {
+          "text": "2026-10-01 02:00 PM ISM Manufacturing PMI Sep",
+          "found": true
+        },
+        {
+          "text": "2026-09-01 02:00 PM ISM Manufacturing PMI Aug 54.6",
+          "found": true
+        }
+      ],
+      "retrieval_status": "fetched",
+      "note": null
+    },
+    {
+      "source_id": "kitco-flash-pmi-20260923",
+      "url": "https://www.kitco.com/news/article/2026-09-23/spot-gold-drops-4280oz-flash-sp-composite-pmi-improves-584-september",
+      "final_url": "https://www.kitco.com/news/article/2026-09-23/spot-gold-drops-4280oz-flash-sp-composite-pmi-improves-584-september",
+      "method": "https-get",
+      "retrieved_at": "2026-09-25T19:22:11+08:00",
+      "http_status": 200,
+      "file": "sources/kitco-flash-pmi-20260923.html",
+      "bytes": 147875,
+      "sha256": "a47d6dffd9010dc5da1b76574e9ef9c3a7260363c8442025d4e86be997f2cb4e",
+      "needles": [
+        {
+          "text": "flash Composite Purchasing Managers Index (PMI) rose to 58.4 in September",
+          "found": true
+        },
+        {
+          "text": "August’s reading of 56",
+          "found": true
+        }
+      ],
+      "retrieval_status": "fetched",
+      "note": null
+    },
+    {
+      "source_id": "fxstreet-flash-pmi-20260923",
+      "url": "https://www.fxstreet.com/news/sp-global-pmis-expected-to-show-resilient-us-economic-growth-in-september-202609230845",
+      "final_url": "https://www.fxstreet.com/news/sp-global-pmis-expected-to-show-resilient-us-economic-growth-in-september-202609230845",
+      "method": "https-get",
+      "retrieved_at": "2026-09-25T19:22:13+08:00",
+      "http_status": 200,
+      "file": "sources/fxstreet-flash-pmi-20260923.html",
+      "bytes": 1126217,
+      "sha256": "a69a5665e778162b8b0be2a7e3e510f6f73293c446463be338399843b5957ef1",
+      "needles": [
+        {
+          "text": "ticked up to 58.4 from 56.0 in August",
+          "found": true
+        }
+      ],
+      "retrieval_status": "fetched",
+      "note": null
+    },
+    {
+      "source_id": "te-nonfarm-payrolls",
+      "url": "https://tradingeconomics.com/united-states/non-farm-payrolls",
+      "final_url": "https://tradingeconomics.com/united-states/non-farm-payrolls",
+      "method": "https-get",
+      "retrieved_at": "2026-09-25T19:22:16+08:00",
+      "http_status": 200,
+      "file": "sources/te-nonfarm-payrolls.html",
+      "bytes": 366805,
+      "sha256": "a4d2a311bc75f6b9828f3a2f1ba9a2014f8d0802e8c52d71ec75e9b127779ee4",
+      "needles": [
+        {
+          "text": "2026-10-02 12:30 PM Non Farm Payrolls Sep",
+          "found": true
+        }
+      ],
+      "retrieval_status": "fetched",
+      "note": null
+    },
+    {
+      "source_id": "bls-empsit-schedule",
+      "url": "https://www.bls.gov/schedule/news_release/empsit.htm",
+      "final_url": "https://www.bls.gov/schedule/news_release/empsit.htm",
+      "method": "https-get",
+      "retrieved_at": "2026-09-25T19:22:17+08:00",
+      "http_status": 200,
+      "file": "sources/bls-empsit-schedule.html",
+      "bytes": 55578,
+      "sha256": "8a61955edcbf086a560c43004ed0613fec2ae25e646e04e512472e2175cb3c47",
+      "needles": [
+        {
+          "text": "Schedule of Releases for the Employment Situation",
+          "found": true
+        },
+        {
+          "text": "September 2026 Oct. 02, 2026 08:30 AM",
+          "found": true
+        }
+      ],
+      "retrieval_status": "fetched",
+      "note": null
+    }
+  ]
+}

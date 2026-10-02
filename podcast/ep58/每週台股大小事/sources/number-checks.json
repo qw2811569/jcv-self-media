@@ -1,0 +1,276 @@
+{
+  "schema_version": "ep58-weekly-watch-number-checks/v1",
+  "checked_at": "2026-09-25T12:24:14.295Z",
+  "checks": [
+    {
+      "id": "ust10y-series",
+      "claim": "十年期 2026-09-22 4.96%、09-23 5.11%、09-24 5.18%",
+      "sources": [
+        {
+          "source_id": "ust-par-yield-2026",
+          "sha256": "334eed6056c7d01bda71f7e81edb83740298d1376d4c6c81995ea39474fbe145"
+        },
+        {
+          "source_id": "stockq-treasury",
+          "sha256": "18b3ce6384406fd2045afd07a003d8c17cea369e4422d908c9f09a53b2efc3dd"
+        }
+      ],
+      "actual": {
+        "column": "10 Yr",
+        "treasury": {
+          "09/22": 4.96,
+          "09/23": 5.11,
+          "09/24": 5.18
+        },
+        "stockq": {
+          "09/22": 4.96,
+          "09/23": 5.11,
+          "09/24": 5.18
+        }
+      },
+      "ok": true
+    },
+    {
+      "id": "twse-flow-20260924",
+      "claim": "九月二十四日上市外資賣超超過三百億元、投信也賣超（卡面只寫「三百多億」）",
+      "sources": [
+        {
+          "source_id": "twse-bfi82u-20260924",
+          "sha256": "664dd9149188d846c96ca1bbedc99e372815fbc33a7fc4d7cd655ae79e0ba596"
+        },
+        {
+          "source_id": "cna-institutional-20260924",
+          "sha256": "4e63a7ef4f628819f9ee214fb26d933ea4076c1e87e09bf0f769a575ef33bac7"
+        }
+      ],
+      "actual": {
+        "twse_current": {
+          "date": "20260924",
+          "foreign_yi": -329.65,
+          "trust_yi": -128.23
+        },
+        "cna_first_report": {
+          "foreign_yi": -338.02,
+          "trust_yi": -114.09
+        },
+        "note": "TWSE 現值與 2026-09-24 18:30 首版不同（首版 −338.02／−114.09，見 ep58 market-pack.provisional.json）；卡面只用兩版都成立的「三百多億」"
+      },
+      "ok": true
+    },
+    {
+      "id": "abf-dual-buy-20260924",
+      "claim": "九月二十四日欣興、南電、景碩外資與投信都是買超",
+      "sources": [
+        {
+          "source_id": "twse-t86-20260924",
+          "sha256": "8330297a3982cc2710af03251bc822db763d7994f37f65afd9d961cde0f0d87a"
+        },
+        {
+          "source_id": "finmind-inst-abf-20260924",
+          "sha256": "c71c7bf87971dec4b4f5c4106e408898ed3d395552b713528ef03874d8524fff"
+        },
+        {
+          "source_id": "yahoo-foreign-rank-20260924",
+          "sha256": "b973193d07d57dd80fa3fd8ca75499f659d6f6758ffa001b7b2b352c5005b84e"
+        },
+        {
+          "source_id": "yahoo-trust-rank-20260924",
+          "sha256": "bf96ba746c36da4c7879ec5c69f97ee010a1c50de3ec53c6cdc3fe09212bde47"
+        }
+      ],
+      "actual": {
+        "3037 欣興": {
+          "t86_foreign_shares": 1807376,
+          "t86_trust_shares": 121999,
+          "finmind_foreign": 1807376,
+          "finmind_trust": 121999
+        },
+        "8046 南電": {
+          "t86_foreign_shares": 1331474,
+          "t86_trust_shares": 156000,
+          "finmind_foreign": 1331474,
+          "finmind_trust": 156000
+        },
+        "3189 景碩": {
+          "t86_foreign_shares": 6834210,
+          "t86_trust_shares": 984001,
+          "finmind_foreign": 6834210,
+          "finmind_trust": 984001
+        },
+        "yahoo_3189": {
+          "foreign_net_lots": 5954,
+          "trust_net_lots": 984,
+          "note": "Yahoo 首版景碩外資淨買 5,954 張、T86 現值 6,834 張；方向一致，卡面不印張數"
+        }
+      },
+      "ok": true
+    },
+    {
+      "id": "pce-july-baseline",
+      "claim": "七月整體 PCE 年增 3.7%、核心 3.3%，兩者月增都是 0.2%；九月三十日 8:30 EDT 公布八月並同日啟動年度修正",
+      "sources": [
+        {
+          "source_id": "bea-pio-july-2026",
+          "sha256": "131a34937193d5631ac80c606ab233febeb7cbbb267ac6ccdaf9a091a9fee9f7"
+        },
+        {
+          "source_id": "bea-schedule-full",
+          "sha256": "b857ea0fcd83a05afa7365eba2881bd20d237cd88270e5b3b7091a8f8badc5e3"
+        },
+        {
+          "source_id": "te-core-pce",
+          "sha256": "f85dc03ecf080e1226af450267431af9f33058e7f947945d25110ff8a845c333"
+        }
+      ],
+      "actual": {
+        "mom_headline": "0.2",
+        "mom_core": "0.2",
+        "yoy_headline": "3.7",
+        "yoy_core": "3.3",
+        "next_release": "September 30, 2026, at 8:30 a.m. EDT",
+        "annual_update_same_day": true,
+        "schedule_row": true,
+        "te_core_jul": "3.3",
+        "te_next": true
+      },
+      "ok": true
+    },
+    {
+      "id": "fed-target-pce",
+      "claim": "聯準會的 2% 長期通膨目標以 PCE 物價年增率衡量",
+      "sources": [
+        {
+          "source_id": "fed-faq-2pct-pce",
+          "sha256": "58d49a8252618411f18b8ca6e7b7cf65eeb70657b9fcb92e7a2f8211c8afc185"
+        },
+        {
+          "source_id": "te-core-pce",
+          "sha256": "f85dc03ecf080e1226af450267431af9f33058e7f947945d25110ff8a845c333"
+        }
+      ],
+      "actual": {
+        "fed": true,
+        "te": true
+      },
+      "ok": true
+    },
+    {
+      "id": "ism-aug-baseline",
+      "claim": "八月 ISM 製造業 PMI 54.6、新訂單 53.7、物價 71.1；十月一日（第一個營業日）10:00 ET 公布九月",
+      "sources": [
+        {
+          "source_id": "ism-manufacturing-aug-2026",
+          "sha256": "d97f83034b217744c21e42e7d6ed89b8d1850918edada301c07b0fbe70e2655c"
+        },
+        {
+          "source_id": "ism-calendar-2026",
+          "sha256": "479b5b85582dbdcd2093923826964582867241eab5195a4288bc3c9662c405c9"
+        },
+        {
+          "source_id": "te-ism-manufacturing",
+          "sha256": "33205dc90ab9df9e292173cfe49f69716b113d6421d4e7c57e639c25679dbed1"
+        }
+      ],
+      "actual": {
+        "pmi": "54.6",
+        "new_orders": "53.7",
+        "prices": "71.1",
+        "october_row": [
+          "1",
+          "5"
+        ],
+        "release_rule": true,
+        "te_aug": "54.6",
+        "te_next_utc": true
+      },
+      "ok": true
+    },
+    {
+      "id": "sp-flash-composite-sep",
+      "claim": "九月二十三日標普全球快報綜合 PMI 從 56 升到 58.4",
+      "sources": [
+        {
+          "source_id": "kitco-flash-pmi-20260923",
+          "sha256": "a47d6dffd9010dc5da1b76574e9ef9c3a7260363c8442025d4e86be997f2cb4e"
+        },
+        {
+          "source_id": "fxstreet-flash-pmi-20260923",
+          "sha256": "a69a5665e778162b8b0be2a7e3e510f6f73293c446463be338399843b5957ef1"
+        }
+      ],
+      "actual": {
+        "kitco": true,
+        "fxstreet": true
+      },
+      "ok": true
+    },
+    {
+      "id": "bls-sep-jobs-date",
+      "claim": "九月就業報告 2026-10-02 08:30 ET 公布（台灣 20:30）",
+      "sources": [
+        {
+          "source_id": "bls-empsit-schedule",
+          "sha256": "8a61955edcbf086a560c43004ed0613fec2ae25e646e04e512472e2175cb3c47"
+        },
+        {
+          "source_id": "te-nonfarm-payrolls",
+          "sha256": "a4d2a311bc75f6b9828f3a2f1ba9a2014f8d0802e8c52d71ec75e9b127779ee4"
+        }
+      ],
+      "actual": {
+        "bls_row": true,
+        "te_utc": true
+      },
+      "ok": true
+    },
+    {
+      "id": "twse-holidays",
+      "claim": "2026-09-25(Fri)、2026-09-28(Mon) 休市；9/29 不在休市表；10/05 不在休市表",
+      "sources": [
+        {
+          "source_id": "twse-holiday-2026",
+          "sha256": "4cf9773b6b12d05e6e14ffb5d0e4eebe4b34d2ce2cf137c8dcf8f869e22b9de0"
+        },
+        {
+          "source_id": "ctee-holiday-20260917",
+          "sha256": "e5454c48cfc8f2b94b07d5a6721b14af2a78acdad3b4402f5a8fa0cd097e8c0f"
+        }
+      ],
+      "actual": {
+        "d0925": true,
+        "d0928": true,
+        "d0929_closed": false,
+        "d1005_closed": false,
+        "ctee": true
+      },
+      "ok": true
+    },
+    {
+      "id": "weekday-labels",
+      "claim": "9/24 Thu、9/25 Fri、9/28 Mon、9/29 Tue、9/30 Wed、10/1 Thu、10/2 Fri、10/5 Mon",
+      "sources": [],
+      "actual": {
+        "2026-09-24": "Thu",
+        "2026-09-25": "Fri",
+        "2026-09-28": "Mon",
+        "2026-09-29": "Tue",
+        "2026-09-30": "Wed",
+        "2026-10-01": "Thu",
+        "2026-10-02": "Fri",
+        "2026-10-05": "Mon"
+      },
+      "ok": true
+    },
+    {
+      "id": "et-to-taipei",
+      "claim": "9/30 08:30 EDT＝20:30、10/01 10:00 EDT＝22:00、10/02 08:30 EDT＝20:30（台灣）",
+      "sources": [],
+      "actual": {
+        "pce": "30/09/2026, 20:30",
+        "ism": "01/10/2026, 22:00",
+        "jobs": "02/10/2026, 20:30"
+      },
+      "ok": true
+    }
+  ]
+}

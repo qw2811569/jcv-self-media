@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-series="weekly-taiwan-watch" data-card-family="weekly_taiwan_watch" data-review-status="pending" data-subject="macro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="calendar-feed-sha256" content="f0f2425b81d721ce6ca39beb2380685fc2b7470a09b70798ef77425c8bb7bacb">
+  <meta name="calendar-sha256" content="2a319388814db9ac04ee63dc882ae128e06c20666f202f5434bc4e404aace969">
+  <meta name="editorial-sha256" content="6a97dffee974525eb3411cd4b5e246749cdf5aaf3912bf24ad589c10099ede5e">
+  <title>EP58 每週台股大小事</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700;900&display=swap');
+    @font-face{font-family:'Noto Sans TC Local';src:url('file:///Users/chenkuichen/Library/Fonts/NotoSansTC-VariableFont_wght.ttf') format('truetype');font-style:normal;font-weight:100 900;font-display:block}
+    @font-face{font-family:'Gloock';src:url('file:///Users/chenkuichen/.claude/skills/canvas-design/canvas-fonts/Gloock-Regular.ttf') format('truetype');font-style:normal;font-weight:400;font-display:block}
+    @font-face{font-family:'PlexMono';src:url('file:///Users/chenkuichen/.claude/skills/canvas-design/canvas-fonts/IBMPlexMono-Regular.ttf') format('truetype');font-style:normal;font-weight:400;font-display:block}
+    @font-face{font-family:'PlexMonoB';src:url('file:///Users/chenkuichen/.claude/skills/canvas-design/canvas-fonts/IBMPlexMono-Bold.ttf') format('truetype');font-style:normal;font-weight:700;font-display:block}
+    :root{--cream:#F4EEE1;--ink:#23201B;--orange:#F0501C;--micro:#A99A86;--gloss:#6F665B;--line:#D8CDBA}
+    *{box-sizing:border-box;margin:0;padding:0}
+    .nowrap{white-space:nowrap}
+    body{background:var(--line);padding:40px;font-family:'Noto Sans TC Local',sans-serif}
+    .card{width:1080px;height:1080px;position:relative;overflow:hidden;background:var(--cream);color:var(--ink);padding:52px 64px 48px;display:flex;flex-direction:column}
+    .card+.card{margin-top:40px}
+    .card.dark{background:var(--ink);color:var(--cream)}
+    .top{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:baseline;font-family:'PlexMono',monospace;font-size:16px;letter-spacing:.2px;color:var(--micro)}
+    .top b{font-family:'Noto Sans TC Local';font-weight:900;color:var(--ink);letter-spacing:1px}
+    .dark .top b{color:var(--cream)}
+    .series-row{position:relative;z-index:2;margin-top:22px;display:flex;justify-content:space-between;align-items:center}
+    .series-tag{display:inline-flex;align-items:center;min-height:42px;padding:7px 15px 8px;background:var(--orange);color:var(--cream);font-size:19px;font-weight:900;letter-spacing:2px}
+    .folio{font-family:'Gloock',serif;font-size:42px;color:var(--micro)}
+    .chapter{position:relative;z-index:2;margin-top:13px;font-family:'Noto Serif TC','Songti TC',serif;font-size:30px;line-height:1.25;font-weight:900;color:var(--orange);letter-spacing:2px}
+    .clock{position:relative;z-index:2;margin-top:20px;display:flex;align-items:baseline;gap:28px;padding-bottom:18px;border-bottom:2px solid var(--line)}
+    .dark .clock{border-color:var(--gloss)}
+    .date{font-family:'Gloock',serif;font-size:52px;letter-spacing:.5px;white-space:nowrap}
+    .date.range{font-size:36px;letter-spacing:0}
+    .date.range + .time{font-size:21px;white-space:nowrap}
+    .time{font-family:'PlexMonoB',monospace;font-size:21px;font-weight:700;color:var(--orange);letter-spacing:.3px}
+    .event-card h1{position:relative;z-index:2;margin-top:22px;font-family:'Noto Serif TC','Songti TC',serif;font-size:64px;line-height:1.18;letter-spacing:8px;font-weight:900;max-width:930px}
+    .event-card h1.has-latin{text-wrap:balance}
+    .latin-run{letter-spacing:.5px;white-space:nowrap}
+    .fact{position:relative;z-index:2;margin-top:12px;font-family:'Noto Serif TC','Songti TC',serif;font-size:27px;line-height:1.5;color:var(--gloss);max-width:930px;text-wrap:balance}
+    .dark .fact{color:var(--micro)}
+    .event-card.dense h1{font-size:58px}
+    .event-card.dense .fact{font-size:24px;line-height:1.42}
+    .event-card.dense .watch{font-size:32px;line-height:1.34}
+    .event-card.dense .detail-text{font-size:22px;line-height:1.28}
+    .event-card.dense .watch-box{min-height:140px}
+    .event-card.dense .detail-grid{grid-template-rows:repeat(3,minmax(72px,1fr));min-height:220px}
+    .event-card.dense .detail-grid.four-details{grid-template-rows:1.2fr repeat(3,minmax(64px,1fr));min-height:244px}
+    .event-card.dense .detail{padding:10px 16px 11px}
+    .watch-box{position:relative;z-index:2;margin-top:20px;border-left:10px solid var(--orange);padding:18px 26px 20px;background:var(--line);min-height:156px;display:flex;flex-direction:column;justify-content:center}
+    .dark .watch-box{background:var(--cream);color:var(--ink)}
+    .watch-label{font-family:'PlexMonoB',monospace;font-size:22px;font-weight:700;color:var(--orange);letter-spacing:2px}
+    .watch{margin-top:9px;font-family:'Noto Serif TC','Songti TC',serif;font-size:37px;line-height:1.42;font-weight:900;letter-spacing:1px}
+    .detail-grid{position:relative;z-index:2;margin-top:17px;margin-bottom:16px;display:grid;grid-template-columns:1fr;grid-template-rows:repeat(3,minmax(88px,1fr));gap:10px;min-height:286px;flex:1}
+    .detail-grid.four-details{grid-template-rows:1.3fr repeat(3,1fr);gap:8px;min-height:300px}
+    .detail{padding:15px 19px 16px;border:1px solid var(--line);background:var(--cream);display:grid;grid-template-columns:150px 1fr;align-items:center;column-gap:18px}
+    .four-details .detail{padding:10px 16px 11px}
+    .event-card[data-role="forward-4-close"] .detail{grid-template-columns:180px 1fr}
+    .dark .detail{border-color:var(--gloss);background:var(--ink)}
+    .detail-label{font-family:'PlexMonoB',monospace;font-size:24px;line-height:1.2;font-weight:700;letter-spacing:1px;color:var(--orange)}
+    .detail-text{font-family:'Noto Serif TC','Songti TC',serif;font-size:25px;line-height:1.32;font-weight:900}
+    html[data-series="weekly-event-review"] .event-card .detail-text{font-size:28px;line-height:1.28}
+    html[data-series="weekly-event-review"] .detail.stance{box-shadow:inset 8px 0 0 var(--orange)}
+    .detail.hero .detail-text{font-family:'Gloock','Noto Serif TC','Songti TC',serif;font-size:42px;line-height:1.08;color:var(--orange);letter-spacing:1px}
+    .known{position:relative;z-index:2;min-height:38px;margin-top:10px;display:flex;align-items:center;gap:16px;color:var(--gloss);font-size:19px}
+    .known b{color:var(--orange);font-family:'PlexMonoB';font-size:16px;letter-spacing:1px}
+    .dark .known{color:var(--micro)}
+    .cover-kicker{position:relative;z-index:2;margin-top:16px;font-family:'Noto Serif TC','Songti TC',serif;font-size:27px;line-height:1.3;font-weight:900;letter-spacing:1px;color:var(--orange)}
+    .cover-scope{position:relative;z-index:2;margin-top:8px;font-family:'Noto Serif TC','Songti TC',serif;font-size:34px;line-height:1.2;font-weight:900;color:var(--ink)}
+    .cover-range{position:relative;z-index:2;margin-top:4px;font-family:'Gloock',serif;font-size:24px;color:var(--gloss)}
+    .cover-card h1{position:relative;z-index:2;flex:1 1 auto;display:flex;align-items:center;margin-top:13px;font-family:'Noto Serif TC','Songti TC',serif;font-size:168px;line-height:1.02;letter-spacing:8px;font-weight:900;max-width:940px;text-wrap:balance}
+    .cover-question{position:relative;z-index:2;margin-top:26px;border-left:10px solid var(--orange);padding:18px 24px 20px;background:var(--line)}
+    .cover-question p{margin-top:6px;font-family:'Noto Serif TC','Songti TC',serif;font-size:31px;line-height:1.34;font-weight:900}
+    .cover-events{position:relative;z-index:2;margin-top:11px;margin-bottom:4px;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:7px 13px;min-height:240px;flex:none}
+    .cover-event{min-height:115px;padding:9px 14px 10px;border-top:5px solid var(--orange);background:var(--cream)}
+    .cover-event-meta{font-family:'PlexMonoB',monospace;font-size:14px;letter-spacing:.35px;color:var(--orange)}
+    .cover-event-title{margin-top:4px;font-family:'Noto Serif TC','Songti TC',serif;font-size:18px;line-height:1.2;font-weight:900;letter-spacing:1px}
+    .cover-event-lens{margin-top:5px;font-family:'Noto Sans TC Local',sans-serif;font-size:14px;line-height:1.28;color:var(--gloss)}
+    .cover-event-lens b{font-weight:900;color:var(--ink)}
+    .cover-watermark{position:relative;z-index:1;height:100px;flex:none;overflow:hidden;display:flex;align-items:center;justify-content:flex-end;color:var(--ink);opacity:.045;font-family:'Noto Serif TC','Songti TC',serif;font-size:150px;line-height:.68;font-weight:900;letter-spacing:16px;white-space:nowrap;pointer-events:none}
+    .foot{position:relative;z-index:2;margin-top:auto;padding-top:15px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:24px;color:var(--micro);font-family:'PlexMono',monospace;font-size:13px;line-height:1.35}
+    .foot span:last-child{text-align:right}
+    .foot .source-footer{flex:1;text-align:left;font-size:12px;overflow-wrap:anywhere}
+    .dark .foot{border-color:var(--gloss)}
+  </style>
+</head>
+<body>
+<section class="card cover-card" data-role="cover">
+  <header class="top">
+    <span><b>韭菜之聲 EP.58</b> · 每週台股大小事</span>
+    <span>事件窗｜2026-09-29(Tue) 至 2026-10-02(Fri) · 1/4</span>
+  </header>
+  <div class="series-row"><span class="series-tag">每週台股大小事</span><span class="folio">01</span></div>
+  <div class="cover-kicker">外資賣超，載板三家卻同買</div>
+  <div class="cover-scope">連假後四個交易日</div>
+  <div class="cover-range">事件窗｜2026-09-29(Tue) 至 2026-10-02(Fri)</div>
+  <h1 class="cover-title">每週台股大小事</h1>
+  <div class="cover-question">
+    <div class="watch-label">本週判讀主軸</div>
+    <p>上市外資大賣，載板三家仍獲雙買。復市後這股買盤能不能撐住？美國數據再檢驗利率壓力。</p>
+  </div>
+  <div class="cover-watermark" data-decor aria-hidden="true">韭菜之聲</div>
+  <footer class="foot"><span>台灣事件 × 1</span><span>全球事件 × 2｜資料截至 2026-09-24(Thu)</span></footer>
+</section>
+<section class="card event-card dense" data-role="preview-1" data-event-id="taiwan-reopen-20260929">
+  <header class="top">
+    <span><b>韭菜之聲 EP.58</b> · 每週台股大小事</span>
+    <span>2026-09-29(Tue) 至 2026-10-02(Fri) · 2/4</span>
+  </header>
+  <div class="series-row"><span class="series-tag">本週焦點 1/3</span><span class="folio">02</span></div>
+  <div class="clock">
+    <div class="date range">2026-09-29(Tue) 至 2026-09-30(Wed)</div>
+    <div class="time">連假後頭兩個交易日</div>
+  </div>
+  <h1 class="event-title">外資賣超，載板三家卻同買</h1>
+  <p class="fact" data-fact>台股<span class="nowrap">2026-09-25(Fri)</span>、<span class="nowrap">2026-09-28(Mon)</span>休市，<span class="nowrap">2026-09-29(Tue)</span>恢復交易；休市前<span class="nowrap">2026-09-24(Thu)</span>上市外資賣超三百多億元，美國十年期公債殖利率當晚收<span class="nowrap">5.18%</span>。</p>
+  <div class="watch-box">
+    <div class="watch-label">重點看什麼</div>
+    <p class="watch" data-watch>九月二十四日上市外資賣超，欣興、南電、景碩卻獲外資與投信同買。</p>
+  </div>
+  <div class="detail-grid"><div class="detail">
+      <div class="detail-label">先看三家</div>
+      <div class="detail-text">十月公布九月營收時，欣興約170億、南電約54億、景碩約47億，是各自七、八月平均的檢查線。</div>
+    </div>
+<div class="detail">
+      <div class="detail-label">再看買盤</div>
+      <div class="detail-text">營收低於各自檢查線、外資又連賣就轉保守；法人接手、股價守住則續看。</div>
+    </div>
+<div class="detail">
+      <div class="detail-label">錄後更新</div>
+      <div class="detail-text">整體外資再賣、十年期仍高於<span class="nowrap">5.1%</span>，新錢先縮小；載板不因此跟著降級。</div>
+    </div></div>
+  <footer class="foot"><span class="source-footer">官方：臺灣證券交易所／美國財政部｜交叉：工商時報／中央社／StockQ／FinMind／Yahoo股市</span></footer>
+</section>
+<section class="card event-card dense" data-role="preview-2" data-event-id="us-pce-august-20260930">
+  <header class="top">
+    <span><b>韭菜之聲 EP.58</b> · 每週台股大小事</span>
+    <span>2026-09-29(Tue) 至 2026-10-02(Fri) · 3/4</span>
+  </header>
+  <div class="series-row"><span class="series-tag">本週焦點 2/3</span><span class="folio">03</span></div>
+  <div class="clock">
+    <div class="date">2026-09-30(Wed)</div>
+    <div class="time">台灣時間 20:30 八月個人所得與支出</div>
+  </div>
+  <h1 class="event-title">八月<span class="nowrap">物價</span>會讓利率更難降嗎？</h1>
+  <p class="fact" data-fact>美國經濟分析局台灣時間<span class="nowrap">2026-09-30(Wed)</span> 20:30公布八月個人所得與支出，含美國聯準會<span class="nowrap">2%</span>通膨目標採用的PCE<span class="nowrap">物價</span>指數；同日另有第二季GDP第三次估計與年度修正。</p>
+  <div class="watch-box">
+    <div class="watch-label">重點看什麼</div>
+    <p class="watch" data-watch>八月月增若比七月快，十年期留在<span class="nowrap">5.1%</span>以上就多一個理由；<span class="nowrap">物價</span>放慢，就少一個。</p>
+  </div>
+  <div class="detail-grid four-details"><div class="detail">
+      <div class="detail-label">七月基準</div>
+      <div class="detail-text">整體PCE年增<span class="nowrap">3.7%</span>、核心<span class="nowrap">3.3%</span>，月增都是<span class="nowrap">0.2%</span>。</div>
+    </div>
+<div class="detail">
+      <div class="detail-label">同日修正</div>
+      <div class="detail-text">同天有年度修正，七月值可能改；要比修正後的七月。</div>
+    </div>
+<div class="detail">
+      <div class="detail-label">GDP那份</div>
+      <div class="detail-text">第二季GDP第三次估計是四到六月的舊帳，看八月<span class="nowrap">物價</span>。</div>
+    </div>
+<div class="detail">
+      <div class="detail-label">台股連動</div>
+      <div class="detail-text"><span class="nowrap">物價</span>再加速、利率降不下來，靠未來成長撐估值的個股最怕被打折。</div>
+    </div></div>
+  <footer class="foot"><span class="source-footer">官方：美國經濟分析局／美國聯準會｜交叉：Trading Economics</span></footer>
+</section>
+<section class="card event-card dark dense" data-role="preview-3" data-event-id="us-ism-september-20261001">
+  <header class="top">
+    <span><b>韭菜之聲 EP.58</b> · 每週台股大小事</span>
+    <span>2026-09-29(Tue) 至 2026-10-02(Fri) · 4/4</span>
+  </header>
+  <div class="series-row"><span class="series-tag">本週焦點 3/3</span><span class="folio">04</span></div>
+  <div class="clock">
+    <div class="date">2026-10-01(Thu)</div>
+    <div class="time">台灣時間 22:00 九月製造業PMI</div>
+  </div>
+  <h1 class="event-title">美國製造業也熱起來了嗎？</h1>
+  <p class="fact" data-fact>美國供應管理協會台灣時間<span class="nowrap">2026-10-01(Thu)</span> 22:00公布九月製造業PMI，這是每月第一個營業日的例行調查。</p>
+  <div class="watch-box">
+    <div class="watch-label">重點看什麼</div>
+    <p class="watch" data-watch>九月二十三日十年期跳升那天，標普全球快報的綜合指數偏熱。ISM只問製造業，看<span class="nowrap">訂單</span>和賣價是不是也熱。</p>
+  </div>
+  <div class="detail-grid four-details"><div class="detail">
+      <div class="detail-label">標普那份</div>
+      <div class="detail-text">標普全球快報綜合指數從56升到58.4，同一天十年期從<span class="nowrap">4.96%</span>跳到<span class="nowrap">5.11%</span>。</div>
+    </div>
+<div class="detail">
+      <div class="detail-label">八月基準</div>
+      <div class="detail-text">ISM八月：PMI 54.6、新<span class="nowrap">訂單</span>53.7、<span class="nowrap">物價</span>71.1。</div>
+    </div>
+<div class="detail">
+      <div class="detail-label">熱度擴大</div>
+      <div class="detail-text">新<span class="nowrap">訂單</span>與<span class="nowrap">物價</span>都不低於八月，才算第二份調查也看到熱度。</div>
+    </div>
+<div class="detail">
+      <div class="detail-label">就業數字</div>
+      <div class="detail-text">十月二日20:30接著公布九月就業數字，台股反應在十月五日。</div>
+    </div></div>
+  <footer class="foot"><span class="source-footer">官方：美國供應管理協會／美國勞工統計局｜交叉：Trading Economics</span><span>觀念分享 · 非投資建議</span></footer>
+</section>
+</body>
+</html>

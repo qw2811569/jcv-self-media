@@ -1,0 +1,1185 @@
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<meta name="description" content="提供美國公債殖利率" />
+<title>美國公債殖利率 - StockQ.org</title>
+<link rel="canonical" href="https://www.stockq.org/bond/treasury.php" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, minimum-scale=1.0, maximum-scale=2.0" />
+<meta http-equiv="refresh" content="180">
+
+<link rel="stylesheet" type="text/css" href="/css/m_main.css">
+<link rel="stylesheet" type="text/css" href="/css/m_index2.css">
+
+<script type="text/javascript" src="/js/stockq.js"></script>
+<script defer src="https://www.stockq.org/js/sq-obfuscate.js?v=20260821"></script>
+<script type="text/javascript" src="/js/sorttable.js"></script>
+<script type="text/javascript" src="https://www.gstatic.com/charts/loader.js"></script>
+
+<link rel="stylesheet" href="https://www.stockq.org/css/m_theme.css?v=20260908">
+<link rel="stylesheet" href="https://www.stockq.org/css/m_theme_pages.css?v=2">
+</head>
+
+<body class="sq-themed sq-menu-list">
+<center>
+<style>
+.sq-site-header{--sq-header-text:#fff;font:15px/1.6 Arial,"Microsoft JhengHei",sans-serif;color:#263548;background:#5686d2;text-align:left}
+.sq-site-header,.sq-site-header *{box-sizing:border-box}
+.sq-site-header a{color:#285c94;text-decoration:none}
+.sq-site-header a:hover{text-decoration:underline}
+.sq-site-header .sq-site-top{max-width:760px;margin:auto;padding:10px 14px 8px;display:flex;align-items:center;gap:12px}
+.sq-site-header .sq-site-logo{display:flex;align-items:center;flex:none;width:143px}
+.sq-site-header .sq-site-logo img{display:block;width:143px;height:auto}
+.sq-site-header .sq-site-menu{margin:0 0 0 auto;padding:0;position:relative;font-size:13px;flex-shrink:0}
+.sq-site-header .sq-site-menu summary{cursor:pointer;min-height:40px;display:flex;align-items:center;color:#fff;padding:5px;list-style:none;font:13px/1.6 Arial,"Microsoft JhengHei",sans-serif}
+.sq-site-header .sq-site-menu summary::-webkit-details-marker{display:none}
+.sq-site-header .sq-site-menu summary:after{content:' ▾';padding-left:4px}
+.sq-site-header .sq-site-links{position:absolute;right:0;top:42px;z-index:100;width:280px;max-width:calc(100vw - 28px);max-height:70vh;overflow:auto;padding:8px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));background:#fff;border:1px solid #c6d2e2;border-radius:5px;box-shadow:0 6px 20px #26354820}
+.sq-site-header .sq-site-links a{padding:8px;font-size:13px;overflow-wrap:anywhere}
+.sq-site-header .sq-site-nav{background:#dbe6f5;border-block:1px solid #b7c9e1;display:flex;flex-wrap:wrap;justify-content:center;gap:4px 28px;padding:9px;font-size:14px}
+.sq-site-header .sq-site-nav a{white-space:nowrap}
+.sq-site-header :focus-visible{outline:3px solid #2b70b8;outline-offset:2px}
+</style>
+<div class="sq-site-header">
+<header class="sq-site-top"><a class="sq-site-logo" href="https://m.stockq.org/" aria-label="StockQ 首頁"><img src="https://www.stockq.org/php/mobile_banner_logo.svg?v=20260915" width="143" height="46" alt="StockQ"></a><div class="sq-header-tools"><details class="sq-language"><summary aria-label="語言" title="語言" aria-expanded="false" aria-controls="sq-language-options"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18M5 6.5h14M5 17.5h14"/></svg></summary><nav class="sq-language-options" id="sq-language-options" aria-label="語言"><a href="https://m.stockq.org/" hreflang="zh-Hant" data-sq-language="tc" aria-current="true"><span lang="zh-Hant">繁體中文</span><span class="sq-language-current" aria-hidden="true">✓</span></a><a href="https://cn.stockq.org/m/" hreflang="zh-Hans" data-sq-language="cn"><span lang="zh-Hans">简体中文</span></a><a href="https://en.stockq.org/m/" hreflang="en" data-sq-language="en"><span lang="en">English</span></a><a href="https://jp.stockq.org/m/" hreflang="ja" data-sq-language="jp"><span lang="ja">日本語</span></a><a href="https://id.stockq.org/m/" hreflang="id" data-sq-language="id"><span lang="id">Bahasa Indonesia</span></a><a href="https://es.stockq.org/m/" hreflang="es" data-sq-language="es"><span lang="es">Español</span></a><a href="https://ru.stockq.org/m/" hreflang="ru" data-sq-language="ru"><span lang="ru">Русский</span></a><a href="https://fr.stockq.org/m/" hreflang="fr" data-sq-language="fr"><span lang="fr">Français</span></a><span role="link" aria-disabled="true" data-sq-language="de"><span lang="de">Deutsch</span><small>即將推出</small></span></nav></details><style>/* Scoped to the existing mobile header; no content/table rules. */
+.sq-header-tools{display:flex;align-items:center;gap:3px;margin-left:auto;flex:none;position:relative;white-space:nowrap}
+.sq-header-tools,.sq-header-tools *{box-sizing:border-box}
+.sq-header-tools>.menu,.sq-site-header .sq-header-tools>.sq-site-menu{margin:0;flex:none}
+.sq-header-tools>.sq-language{position:static;margin:0;padding:0;font:13px/1.6 Arial,"Microsoft JhengHei",sans-serif}
+.sq-header-tools>.sq-language>summary{display:flex;align-items:center;justify-content:center;width:40px;min-height:40px;padding:5px;cursor:pointer;list-style:none;color:var(--sq-header-text,#285c94)}
+.sq-header-tools>.sq-language>summary::-webkit-details-marker{display:none}
+.sq-header-tools>.sq-language>summary:after{content:none}
+.sq-header-tools .sq-language-options{position:absolute;right:0;top:calc(100% + 2px);width:246px;max-width:calc(100vw - 28px);max-height:70vh;overflow:auto;z-index:120;padding:6px;background:var(--sq-surface,#fff);color:var(--sq-text,#334454);border:1px solid var(--sq-border,#cbdce9);border-radius:5px;box-shadow:0 6px 20px #26354820;text-align:left;white-space:normal}
+.sq-header-tools .sq-language-options>[data-sq-language]{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;padding:9px 10px;min-height:40px;font:13px/1.6 Arial,"Microsoft JhengHei",sans-serif;text-decoration:none;color:var(--sq-link,#305f87);border-radius:3px}
+.sq-header-tools .sq-language-options>[aria-current]{background:var(--sq-row-alt,#f2f7fc);font-weight:bold}
+.sq-header-tools .sq-language-options>a:hover{background:var(--sq-nav-bg,#d7e8f7);text-decoration:none}
+.sq-header-tools .sq-language-options>[aria-disabled]{color:var(--sq-muted,#647583);cursor:default}
+.sq-header-tools .sq-language-options small{font-size:11px;line-height:1.4;color:inherit}
+.sq-header-tools .sq-language-current{margin-left:auto;color:var(--sq-accent,#df943c)}
+.sq-header-tools :focus-visible{outline:2px solid var(--sq-focus,#305f87);outline-offset:2px}
+.sq-header-tools>details>summary:focus-visible{outline-color:var(--sq-header-text,#305f87)}
+.masthead:has(>.sq-header-tools),.sq-site-top:has(>.sq-header-tools){flex-wrap:nowrap}
+.masthead:has(>.sq-header-tools)>.tagline,.sq-site-top:has(>.sq-header-tools)>.sq-site-tagline{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+</style><script>(function () {
+    'use strict';
+    function init() {
+        document.querySelectorAll('.sq-header-tools').forEach(function (tools) {
+            if (tools.dataset.sqLanguageReady) return;
+            tools.dataset.sqLanguageReady = '1';
+            var panels = Array.from(tools.querySelectorAll('details'));
+            function sync(panel) { panel.querySelector('summary').setAttribute('aria-expanded', panel.open ? 'true' : 'false'); }
+            function close(panel) { panel.open = false; sync(panel); }
+            panels.forEach(function (panel) {
+                var summary = panel.querySelector('summary');
+                sync(panel);
+                panel.addEventListener('toggle', function () { sync(panel); if (panel.open) panels.forEach(function (other) { if (other !== panel) close(other); }); });
+                summary.addEventListener('click', function () { summary.setAttribute('aria-expanded', panel.open ? 'false' : 'true'); if (!panel.open) panels.forEach(function (other) { if (other !== panel) close(other); }); });
+            });
+            tools.addEventListener('keydown', function (event) {
+                var panel = event.target.closest('details');
+                if (!panel) return;
+                if (event.key === 'Escape') { if (panel.open) { close(panel); panel.querySelector('summary').focus(); event.preventDefault(); event.stopPropagation(); } return; }
+                if (!['ArrowDown','ArrowUp','Home','End'].includes(event.key)) return;
+                var links = Array.from(panel.querySelectorAll('nav a[href]'));
+                if (!links.length) return;
+                event.preventDefault();
+                panels.forEach(function (other) { if (other !== panel) close(other); });
+                var wasOpen = panel.open; panel.open = true; sync(panel);
+                var i = links.indexOf(document.activeElement);
+                if (event.key === 'Home') i = 0;
+                else if (event.key === 'End') i = links.length - 1;
+                else if (!wasOpen || i < 0) i = event.key === 'ArrowUp' ? links.length - 1 : 0;
+                else i = (i + (event.key === 'ArrowUp' ? -1 : 1) + links.length) % links.length;
+                links[i].focus();
+            });
+            document.addEventListener('click', function (event) { panels.forEach(function (panel) { if (!panel.contains(event.target)) close(panel); }); });
+        });
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+}());
+</script><details class="sq-site-menu"><summary>選單</summary><nav class="sq-site-links" aria-label="全部市場">
+<a href="https://m.stockq.org/asia.php">亞洲股市</a><a href="https://m.stockq.org/europe.php">歐洲股市</a><a href="https://m.stockq.org/america.php">美洲股市</a><a href="https://m.stockq.org/funds/">基金淨值</a><a href="https://m.stockq.org/bond/bondindex.php">債券指數</a><a href="https://m.stockq.org/bond/treasury_yield_index.php">美債指數</a><a href="https://m.stockq.org/bond/treasury.php">美債利率</a><a href="https://m.stockq.org/bond/bondrate.php">各國公債</a><a href="https://m.stockq.org/etf/">台ETF總表</a><a href="https://m.stockq.org/etf/treasury_bond_etf.php">公債ETF</a><a href="https://m.stockq.org/etf/corporate_bond_etf.php">投等債</a><a href="https://m.stockq.org/etf/high_yield_bond_etf.php">非投等債</a><a href="https://m.stockq.org/mscisector.php">MSCI產業</a><a href="https://m.stockq.org/commodity_index.php">商品指數</a><a href="https://m.stockq.org/commodity.php">商品價格</a><a href="https://m.stockq.org/market/gold.php">黃金礦業</a><a href="https://m.stockq.org/msci.php">MSCI指數</a><a href="https://m.stockq.org/market/freight.php">貨幣運價</a><a href="https://m.stockq.org/currency.php">全球匯率</a><a href="https://m.stockq.org/indexfuture.php">指數期貨</a><a href="https://m.stockq.org/market/ai_stocks.php">AI科技股</a><a href="https://m.stockq.org/market/us_stocks.php">熱門美股</a><a href="https://m.stockq.org/market/pelosi.php">裴洛西持股</a></nav></details></div></header>
+<nav class="sq-site-nav" aria-label="網站導覽"><a href="https://m.stockq.org/">股市指數</a><a href="https://m.stockq.org/funds/">基金淨值</a><a href="https://m.stockq.org/etf/">台灣 ETF</a></nav>
+</div>
+
+<center>
+<div id="menu">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9803646600609510"
+     crossorigin="anonymous"></script>
+<!-- mobile_index_tc4 -->
+<ins class="adsbygoogle"
+     style="display:block"
+     data-ad-client="ca-pub-9803646600609510"
+     data-ad-slot="9940978479"
+     data-ad-format="auto"
+     data-full-width-responsive="true"></ins>
+<script>
+     (adsbygoogle = window.adsbygoogle || []).push({});
+</script>
+</div>
+</center>
+
+<table height=20 width=340><tr><td align=center valign=middle>
+<a href="https://www.stockq.org/welcome.php"><b>回到 StockQ 正常版首頁</b></a>
+</td></tr>
+</table>
+
+<div width=100% align=center>
+<font color=blue>09/25</font> &bull; 台股休市(中秋節)
+&nbsp;&nbsp;
+<font color=blue>09/28</font> &bull; 台股休市(教師節)</div>
+
+<table cellspacing=0 cellpadding=1 border=0 width=95%>
+
+<tr><td valign=top align=center>
+
+<br>
+<center>
+<table class="economytable">
+<tr bgcolor=#8CA7D9>
+<td colspan=13 class='aa'>&nbsp;美國公債殖利率 - StockQ.org </td></tr>
+<tr valign=top bgcolor=#8CA7D9 align=center>
+<td align=center nowrap=nowrap><font color=#FFFFFF>公債期</font></td>
+<td align=center nowrap=nowrap><font color=#FFFFFF><a href=http://stockcharts.com/h-sc/ui?s=$UST1M&p=D&yr=0&mn=4&dy=0&id=p71316421307 target=_blank rel=nofollow>1月</a></font></td>
+<td align=center nowrap=nowrap><font color=#FFFFFF><a href=http://stockcharts.com/h-sc/ui?s=$UST2M&p=D&yr=0&mn=4&dy=0&id=p71316421307 target=_blank rel=nofollow>2月</a></font></td>
+<td align=center nowrap=nowrap><font color=#FFFFFF><a href=http://stockcharts.com/h-sc/ui?s=$UST3M&p=D&yr=0&mn=4&dy=0&id=p71316421307 target=_blank rel=nofollow>3月</a></font></td>
+<td align=center nowrap=nowrap><font color=#FFFFFF><a href=http://stockcharts.com/h-sc/ui?s=$UST6M&p=D&yr=0&mn=4&dy=0&id=p71316421307 target=_blank rel=nofollow>6月</a></font></td>
+<td align=center nowrap=nowrap><font color=#FFFFFF><a href=http://stockcharts.com/h-sc/ui?s=$UST1Y&p=D&yr=0&mn=4&dy=0&id=p71316421307 target=_blank rel=nofollow>1年</a></font></td>
+<td align=center nowrap=nowrap><font color=#FFFFFF><a href=http://stockcharts.com/h-sc/ui?s=$UST2Y&p=D&yr=0&mn=4&dy=0&id=p71316421307 target=_blank rel=nofollow>2年</a></font></td>
+<td align=center nowrap=nowrap><font color=#FFFFFF><a href=http://stockcharts.com/h-sc/ui?s=$UST3Y&p=D&yr=0&mn=4&dy=0&id=p71316421307 target=_blank rel=nofollow>3年</a></font></td>
+<td align=center nowrap=nowrap><font color=#FFFFFF><a href=http://stockcharts.com/h-sc/ui?s=$UST5Y&p=D&yr=0&mn=4&dy=0&id=p71316421307 target=_blank rel=nofollow>5年</a></font></td>
+<td align=center nowrap=nowrap><font color=#FFFFFF><a href=http://stockcharts.com/h-sc/ui?s=$UST7Y&p=D&yr=0&mn=4&dy=0&id=p71316421307 target=_blank rel=nofollow>7年</a></font></td>
+<td align=center nowrap=nowrap><font color=#FFFFFF><a href=http://stockcharts.com/h-sc/ui?s=$UST10Y&p=D&yr=0&mn=4&dy=0&id=p71316421307 target=_blank rel=nofollow>10年</a></font></td>
+<td align=center nowrap=nowrap><font color=#FFFFFF><a href=http://stockcharts.com/h-sc/ui?s=$UST20Y&p=D&yr=0&mn=4&dy=0&id=p71316421307 target=_blank rel=nofollow>20年</a></font></td>
+<td align=center nowrap=nowrap><font color=#FFFFFF><a href=http://stockcharts.com/h-sc/ui?s=$UST30Y&p=D&yr=0&mn=4&dy=0&id=p71316421307 target=_blank rel=nofollow>30年</a></font></td>
+</tr>
+
+<tr valign='top' align='right' bgcolor='#FFFFFF'>
+<td align='center' nowrap><font face=Verdana>2026/09/24</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.01&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.18&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.24&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.34&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.51&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.87&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.99&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;5.03&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;5.10&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;5.18&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;5.53&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;5.47&nbsp;</font></td>
+</tr>
+<tr valign='top' align='right' bgcolor='#DCE8F3'>
+<td align='center' nowrap><font face=Verdana>2026/09/23</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;3.99&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.10&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.19&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.31&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.49&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.85&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.97&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.99&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;5.05&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;5.11&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;5.45&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;5.40&nbsp;</font></td>
+</tr>
+<tr valign='top' align='right' bgcolor='#FFFFFF'>
+<td align='center' nowrap><font face=Verdana>2026/09/22</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;3.97&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.09&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.16&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.26&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.43&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.71&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.81&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.83&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.89&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.96&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;5.33&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;5.29&nbsp;</font></td>
+</tr>
+<tr valign='top' align='right' bgcolor='#DCE8F3'>
+<td align='center' nowrap><font face=Verdana>2026/09/21</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;3.96&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.10&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.17&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.27&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.45&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.76&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.82&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.83&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.89&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.96&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;5.33&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;5.29&nbsp;</font></td>
+</tr>
+<tr valign='top' align='right' bgcolor='#FFFFFF'>
+<td align='center' nowrap><font face=Verdana>2026/09/18</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;3.97&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.10&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.14&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.24&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.44&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.76&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.83&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.86&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.93&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;5.01&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;5.38&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;5.34&nbsp;</font></td>
+</tr>
+<tr valign='top' align='right' bgcolor='#DCE8F3'>
+<td align='center' nowrap><font face=Verdana>2026/09/17</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;3.97&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.09&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.12&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.20&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.40&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.67&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.75&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.78&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.86&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.94&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;5.32&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;5.29&nbsp;</font></td>
+</tr>
+<tr valign='top' align='right' bgcolor='#FFFFFF'>
+<td align='center' nowrap><font face=Verdana>2026/09/16</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;3.96&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.07&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.14&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.22&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.45&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.74&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.82&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.86&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.94&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;5.01&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;5.39&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;5.35&nbsp;</font></td>
+</tr>
+<tr valign='top' align='right' bgcolor='#DCE8F3'>
+<td align='center' nowrap><font face=Verdana>2026/09/15</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;3.93&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.06&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.11&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.17&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.39&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.67&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.76&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.83&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.91&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;5.00&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;5.40&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;5.36&nbsp;</font></td>
+</tr>
+<tr valign='top' align='right' bgcolor='#FFFFFF'>
+<td align='center' nowrap><font face=Verdana>2026/09/14</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;3.94&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.06&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.11&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.18&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.37&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.65&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.73&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.80&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.88&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.97&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;5.37&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;5.34&nbsp;</font></td>
+</tr>
+<tr valign='top' align='right' bgcolor='#DCE8F3'>
+<td align='center' nowrap><font face=Verdana>2026/09/11</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;3.93&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.05&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.07&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.12&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.35&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.63&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.69&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.78&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.87&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.96&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;5.38&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;5.35&nbsp;</font></td>
+</tr>
+<tr valign='top' align='right' bgcolor='#FFFFFF'>
+<td align='center' nowrap><font face=Verdana>2026/09/10</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;3.91&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.01&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.00&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.07&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.28&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.56&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.63&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.75&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.84&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.95&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;5.39&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;5.37&nbsp;</font></td>
+</tr>
+<tr valign='top' align='right' bgcolor='#DCE8F3'>
+<td align='center' nowrap><font face=Verdana>2026/09/09</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;3.81&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;3.93&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;3.95&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.01&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.17&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.43&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.49&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.61&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.71&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.83&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;5.28&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;5.28&nbsp;</font></td>
+</tr>
+<tr valign='top' align='right' bgcolor='#FFFFFF'>
+<td align='center' nowrap><font face=Verdana>2026/09/08</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;3.81&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;3.91&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;3.94&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.00&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.15&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.39&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.44&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.57&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.68&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.80&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;5.26&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;5.25&nbsp;</font></td>
+</tr>
+<tr valign='top' align='right' bgcolor='#DCE8F3'>
+<td align='center' nowrap><font face=Verdana>2026/09/04</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;3.79&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;3.90&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;3.91&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;3.98&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.13&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.37&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.45&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.54&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.65&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.78&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;5.25&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;5.24&nbsp;</font></td>
+</tr>
+<tr valign='top' align='right' bgcolor='#FFFFFF'>
+<td align='center' nowrap><font face=Verdana>2026/09/03</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;3.83&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;3.91&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;3.89&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;3.95&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.11&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.34&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.41&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.52&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.63&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.77&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;5.25&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;5.25&nbsp;</font></td>
+</tr>
+<tr valign='top' align='right' bgcolor='#DCE8F3'>
+<td align='center' nowrap><font face=Verdana>2026/09/02</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;3.83&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;3.89&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;3.92&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.00&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.16&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.39&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.45&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.54&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.66&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.79&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;5.27&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;5.27&nbsp;</font></td>
+</tr>
+<tr valign='top' align='right' bgcolor='#FFFFFF'>
+<td align='center' nowrap><font face=Verdana>2026/09/01</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;3.85&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;3.89&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;3.92&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.00&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.18&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.39&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.46&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.55&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.66&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.79&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;5.27&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;5.27&nbsp;</font></td>
+</tr>
+</table>
+</center>
+<br>
+<center>
+<table class="economytable">
+<tr bgcolor=#8CA7D9>
+<td colspan=13 class='aa'>&nbsp;美國公債殖利率 - StockQ.org </td></tr>
+<tr valign=top bgcolor=#8CA7D9 align=center>
+<td align=center nowrap=nowrap><font color=#FFFFFF>公債期</font></td>
+<td align=center nowrap=nowrap><font color=#FFFFFF><a href=http://stockcharts.com/h-sc/ui?s=$UST1M&p=D&yr=0&mn=4&dy=0&id=p71316421307 target=_blank rel=nofollow>1月</a></font></td>
+<td align=center nowrap=nowrap><font color=#FFFFFF><a href=http://stockcharts.com/h-sc/ui?s=$UST2M&p=D&yr=0&mn=4&dy=0&id=p71316421307 target=_blank rel=nofollow>2月</a></font></td>
+<td align=center nowrap=nowrap><font color=#FFFFFF><a href=http://stockcharts.com/h-sc/ui?s=$UST3M&p=D&yr=0&mn=4&dy=0&id=p71316421307 target=_blank rel=nofollow>3月</a></font></td>
+<td align=center nowrap=nowrap><font color=#FFFFFF><a href=http://stockcharts.com/h-sc/ui?s=$UST6M&p=D&yr=0&mn=4&dy=0&id=p71316421307 target=_blank rel=nofollow>6月</a></font></td>
+<td align=center nowrap=nowrap><font color=#FFFFFF><a href=http://stockcharts.com/h-sc/ui?s=$UST1Y&p=D&yr=0&mn=4&dy=0&id=p71316421307 target=_blank rel=nofollow>1年</a></font></td>
+<td align=center nowrap=nowrap><font color=#FFFFFF><a href=http://stockcharts.com/h-sc/ui?s=$UST2Y&p=D&yr=0&mn=4&dy=0&id=p71316421307 target=_blank rel=nofollow>2年</a></font></td>
+<td align=center nowrap=nowrap><font color=#FFFFFF><a href=http://stockcharts.com/h-sc/ui?s=$UST3Y&p=D&yr=0&mn=4&dy=0&id=p71316421307 target=_blank rel=nofollow>3年</a></font></td>
+<td align=center nowrap=nowrap><font color=#FFFFFF><a href=http://stockcharts.com/h-sc/ui?s=$UST5Y&p=D&yr=0&mn=4&dy=0&id=p71316421307 target=_blank rel=nofollow>5年</a></font></td>
+<td align=center nowrap=nowrap><font color=#FFFFFF><a href=http://stockcharts.com/h-sc/ui?s=$UST7Y&p=D&yr=0&mn=4&dy=0&id=p71316421307 target=_blank rel=nofollow>7年</a></font></td>
+<td align=center nowrap=nowrap><font color=#FFFFFF><a href=http://stockcharts.com/h-sc/ui?s=$UST10Y&p=D&yr=0&mn=4&dy=0&id=p71316421307 target=_blank rel=nofollow>10年</a></font></td>
+<td align=center nowrap=nowrap><font color=#FFFFFF><a href=http://stockcharts.com/h-sc/ui?s=$UST20Y&p=D&yr=0&mn=4&dy=0&id=p71316421307 target=_blank rel=nofollow>20年</a></font></td>
+<td align=center nowrap=nowrap><font color=#FFFFFF><a href=http://stockcharts.com/h-sc/ui?s=$UST30Y&p=D&yr=0&mn=4&dy=0&id=p71316421307 target=_blank rel=nofollow>30年</a></font></td>
+</tr>
+
+<tr valign='top' align='right' bgcolor='#FFFFFF'>
+<td align='center' nowrap><font face=Verdana>2026/08/31</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;3.85&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;3.88&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;3.91&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;3.99&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.16&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.34&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.40&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.49&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.62&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.75&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;5.24&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;5.25&nbsp;</font></td>
+</tr>
+<tr valign='top' align='right' bgcolor='#DCE8F3'>
+<td align='center' nowrap><font face=Verdana>2026/08/28</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;3.84&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;3.86&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;3.90&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.02&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.15&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.34&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.41&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.48&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.59&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.73&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;5.21&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;5.22&nbsp;</font></td>
+</tr>
+<tr valign='top' align='right' bgcolor='#FFFFFF'>
+<td align='center' nowrap><font face=Verdana>2026/08/27</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;3.81&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;3.81&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;3.84&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;3.94&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.04&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.20&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.30&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.38&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.52&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.67&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;5.18&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;5.19&nbsp;</font></td>
+</tr>
+<tr valign='top' align='right' bgcolor='#DCE8F3'>
+<td align='center' nowrap><font face=Verdana>2026/08/26</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;3.80&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;3.80&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;3.85&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;3.94&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.02&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.19&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.29&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.37&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.51&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.66&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;5.17&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;5.18&nbsp;</font></td>
+</tr>
+<tr valign='top' align='right' bgcolor='#FFFFFF'>
+<td align='center' nowrap><font face=Verdana>2026/08/25</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;3.79&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;3.80&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;3.86&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;3.95&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.01&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.17&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.25&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.35&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.48&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.64&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;5.16&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;5.17&nbsp;</font></td>
+</tr>
+<tr valign='top' align='right' bgcolor='#DCE8F3'>
+<td align='center' nowrap><font face=Verdana>2026/08/24</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;3.79&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;3.80&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;3.87&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;3.96&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.04&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.24&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.31&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.41&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.55&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.70&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;5.21&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;5.23&nbsp;</font></td>
+</tr>
+<tr valign='top' align='right' bgcolor='#FFFFFF'>
+<td align='center' nowrap><font face=Verdana>2026/08/21</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;3.80&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;3.80&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;3.88&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;3.95&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.03&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.24&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.31&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.43&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.57&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.74&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;5.25&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;5.27&nbsp;</font></td>
+</tr>
+<tr valign='top' align='right' bgcolor='#DCE8F3'>
+<td align='center' nowrap><font face=Verdana>2026/08/20</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;3.80&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;3.79&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;3.87&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;3.94&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;3.99&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.19&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.26&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.39&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.53&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.69&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;5.20&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;5.23&nbsp;</font></td>
+</tr>
+<tr valign='top' align='right' bgcolor='#FFFFFF'>
+<td align='center' nowrap><font face=Verdana>2026/08/19</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;3.77&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;3.81&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;3.86&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;3.94&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.00&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.19&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.25&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.35&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.48&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.65&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;5.17&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;5.19&nbsp;</font></td>
+</tr>
+<tr valign='top' align='right' bgcolor='#DCE8F3'>
+<td align='center' nowrap><font face=Verdana>2026/08/18</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;3.78&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;3.82&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;3.86&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;3.94&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;3.99&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.19&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.26&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.37&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.53&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.71&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;5.28&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;5.28&nbsp;</font></td>
+</tr>
+<tr valign='top' align='right' bgcolor='#FFFFFF'>
+<td align='center' nowrap><font face=Verdana>2026/08/17</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;3.79&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;3.82&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;3.87&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;3.95&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.00&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.19&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.25&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.38&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.54&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.72&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;5.30&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;5.31&nbsp;</font></td>
+</tr>
+<tr valign='top' align='right' bgcolor='#DCE8F3'>
+<td align='center' nowrap><font face=Verdana>2026/08/14</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;3.79&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;3.81&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;3.86&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;3.95&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;3.98&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.17&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.24&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.36&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.51&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.68&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;5.25&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;5.25&nbsp;</font></td>
+</tr>
+<tr valign='top' align='right' bgcolor='#FFFFFF'>
+<td align='center' nowrap><font face=Verdana>2026/08/13</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;3.79&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;3.81&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;3.87&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;3.94&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;3.97&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.15&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.20&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.32&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.47&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.63&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;5.20&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;5.21&nbsp;</font></td>
+</tr>
+<tr valign='top' align='right' bgcolor='#DCE8F3'>
+<td align='center' nowrap><font face=Verdana>2026/08/12</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;3.78&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;3.80&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;3.87&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;3.97&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.00&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.20&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.25&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.38&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.52&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.68&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;5.24&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;5.24&nbsp;</font></td>
+</tr>
+<tr valign='top' align='right' bgcolor='#FFFFFF'>
+<td align='center' nowrap><font face=Verdana>2026/08/11</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;3.79&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;3.83&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;3.89&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;3.99&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.03&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.22&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.27&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.39&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.54&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.70&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;5.25&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;5.24&nbsp;</font></td>
+</tr>
+<tr valign='top' align='right' bgcolor='#DCE8F3'>
+<td align='center' nowrap><font face=Verdana>2026/08/10</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;3.79&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;3.84&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;3.89&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.00&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.04&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.25&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.31&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.41&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.56&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.72&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;5.25&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;5.25&nbsp;</font></td>
+</tr>
+<tr valign='top' align='right' bgcolor='#FFFFFF'>
+<td align='center' nowrap><font face=Verdana>2026/08/07</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;3.79&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;3.83&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;3.87&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;3.96&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.01&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.19&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.25&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.35&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.49&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.65&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;5.20&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;5.19&nbsp;</font></td>
+</tr>
+<tr valign='top' align='right' bgcolor='#DCE8F3'>
+<td align='center' nowrap><font face=Verdana>2026/08/06</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;3.80&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;3.84&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;3.90&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;3.99&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.06&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.25&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.31&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.40&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.53&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.69&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;5.22&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;5.22&nbsp;</font></td>
+</tr>
+<tr valign='top' align='right' bgcolor='#FFFFFF'>
+<td align='center' nowrap><font face=Verdana>2026/08/05</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;3.77&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;3.84&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;3.89&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;3.98&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.03&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.18&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.24&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.33&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.47&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.63&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;5.18&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;5.17&nbsp;</font></td>
+</tr>
+<tr valign='top' align='right' bgcolor='#DCE8F3'>
+<td align='center' nowrap><font face=Verdana>2026/08/04</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;3.78&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;3.85&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;3.89&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.00&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.04&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.20&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.25&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.33&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.47&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.63&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;5.18&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;5.18&nbsp;</font></td>
+</tr>
+<tr valign='top' align='right' bgcolor='#FFFFFF'>
+<td align='center' nowrap><font face=Verdana>2026/08/03</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;3.79&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;3.87&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;3.91&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.02&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.07&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.25&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.32&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.40&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.54&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.70&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;5.23&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;5.23&nbsp;</font></td>
+</tr>
+</table>
+</center>
+
+<br>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9803646600609510"
+     crossorigin="anonymous"></script>
+<!-- bond_tc3_wide -->
+<ins class="adsbygoogle"
+     style="display:block"
+     data-ad-client="ca-pub-9803646600609510"
+     data-ad-slot="1425620616"
+     data-ad-format="auto"
+     data-full-width-responsive="true"></ins>
+<script>
+     (adsbygoogle = window.adsbygoogle || []).push({});
+</script>
+
+<br>
+<center>
+<table class="economytable">
+<tr bgcolor=#8CA7D9>
+<td colspan=13 class='aa'>&nbsp;美國公債殖利率 - StockQ.org </td></tr>
+<tr valign=top bgcolor=#8CA7D9 align=center>
+<td align=center nowrap=nowrap><font color=#FFFFFF>公債期</font></td>
+<td align=center nowrap=nowrap><font color=#FFFFFF><a href=http://stockcharts.com/h-sc/ui?s=$UST1M&p=D&yr=0&mn=4&dy=0&id=p71316421307 target=_blank rel=nofollow>1月</a></font></td>
+<td align=center nowrap=nowrap><font color=#FFFFFF><a href=http://stockcharts.com/h-sc/ui?s=$UST2M&p=D&yr=0&mn=4&dy=0&id=p71316421307 target=_blank rel=nofollow>2月</a></font></td>
+<td align=center nowrap=nowrap><font color=#FFFFFF><a href=http://stockcharts.com/h-sc/ui?s=$UST3M&p=D&yr=0&mn=4&dy=0&id=p71316421307 target=_blank rel=nofollow>3月</a></font></td>
+<td align=center nowrap=nowrap><font color=#FFFFFF><a href=http://stockcharts.com/h-sc/ui?s=$UST6M&p=D&yr=0&mn=4&dy=0&id=p71316421307 target=_blank rel=nofollow>6月</a></font></td>
+<td align=center nowrap=nowrap><font color=#FFFFFF><a href=http://stockcharts.com/h-sc/ui?s=$UST1Y&p=D&yr=0&mn=4&dy=0&id=p71316421307 target=_blank rel=nofollow>1年</a></font></td>
+<td align=center nowrap=nowrap><font color=#FFFFFF><a href=http://stockcharts.com/h-sc/ui?s=$UST2Y&p=D&yr=0&mn=4&dy=0&id=p71316421307 target=_blank rel=nofollow>2年</a></font></td>
+<td align=center nowrap=nowrap><font color=#FFFFFF><a href=http://stockcharts.com/h-sc/ui?s=$UST3Y&p=D&yr=0&mn=4&dy=0&id=p71316421307 target=_blank rel=nofollow>3年</a></font></td>
+<td align=center nowrap=nowrap><font color=#FFFFFF><a href=http://stockcharts.com/h-sc/ui?s=$UST5Y&p=D&yr=0&mn=4&dy=0&id=p71316421307 target=_blank rel=nofollow>5年</a></font></td>
+<td align=center nowrap=nowrap><font color=#FFFFFF><a href=http://stockcharts.com/h-sc/ui?s=$UST7Y&p=D&yr=0&mn=4&dy=0&id=p71316421307 target=_blank rel=nofollow>7年</a></font></td>
+<td align=center nowrap=nowrap><font color=#FFFFFF><a href=http://stockcharts.com/h-sc/ui?s=$UST10Y&p=D&yr=0&mn=4&dy=0&id=p71316421307 target=_blank rel=nofollow>10年</a></font></td>
+<td align=center nowrap=nowrap><font color=#FFFFFF><a href=http://stockcharts.com/h-sc/ui?s=$UST20Y&p=D&yr=0&mn=4&dy=0&id=p71316421307 target=_blank rel=nofollow>20年</a></font></td>
+<td align=center nowrap=nowrap><font color=#FFFFFF><a href=http://stockcharts.com/h-sc/ui?s=$UST30Y&p=D&yr=0&mn=4&dy=0&id=p71316421307 target=_blank rel=nofollow>30年</a></font></td>
+</tr>
+
+<tr valign='top' align='right' bgcolor='#FFFFFF'>
+<td align='center' nowrap><font face=Verdana>2026/07/31</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;3.78&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;3.85&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;3.83&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;3.98&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.08&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.28&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.34&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.45&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.59&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.75&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;5.28&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;5.27&nbsp;</font></td>
+</tr>
+<tr valign='top' align='right' bgcolor='#DCE8F3'>
+<td align='center' nowrap><font face=Verdana>2026/07/30</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;3.79&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;3.84&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;3.82&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;3.98&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.04&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.23&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.30&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.38&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.52&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.68&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;5.22&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;5.21&nbsp;</font></td>
+</tr>
+<tr valign='top' align='right' bgcolor='#FFFFFF'>
+<td align='center' nowrap><font face=Verdana>2026/07/29</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;3.73&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;3.83&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;3.83&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;3.97&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.04&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.22&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.29&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.37&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.51&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.67&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;5.21&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;5.20&nbsp;</font></td>
+</tr>
+<tr valign='top' align='right' bgcolor='#DCE8F3'>
+<td align='center' nowrap><font face=Verdana>2026/07/28</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;3.76&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;3.90&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;3.90&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.07&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.09&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.26&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.31&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.35&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.47&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.61&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;5.11&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;5.09&nbsp;</font></td>
+</tr>
+<tr valign='top' align='right' bgcolor='#FFFFFF'>
+<td align='center' nowrap><font face=Verdana>2026/07/27</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;3.80&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;3.95&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;3.96&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.10&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.14&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.31&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.35&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.40&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.52&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.65&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;5.15&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;5.12&nbsp;</font></td>
+</tr>
+<tr valign='top' align='right' bgcolor='#DCE8F3'>
+<td align='center' nowrap><font face=Verdana>2026/07/24</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;3.80&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;3.95&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;3.96&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.08&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.14&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.33&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.36&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.43&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.55&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.69&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;5.18&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;5.16&nbsp;</font></td>
+</tr>
+<tr valign='top' align='right' bgcolor='#FFFFFF'>
+<td align='center' nowrap><font face=Verdana>2026/07/23</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;3.82&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;3.95&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;3.95&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.09&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.15&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.37&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.40&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.46&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.58&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.71&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;5.20&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;5.17&nbsp;</font></td>
+</tr>
+<tr valign='top' align='right' bgcolor='#DCE8F3'>
+<td align='center' nowrap><font face=Verdana>2026/07/22</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;3.76&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;3.82&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;3.89&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.05&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.11&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.31&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.34&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.41&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.53&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.67&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;5.17&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;5.15&nbsp;</font></td>
+</tr>
+<tr valign='top' align='right' bgcolor='#FFFFFF'>
+<td align='center' nowrap><font face=Verdana>2026/07/21</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;3.75&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;3.81&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;3.87&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.02&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.08&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.26&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.31&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.37&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.50&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.63&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;5.14&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;5.13&nbsp;</font></td>
+</tr>
+<tr valign='top' align='right' bgcolor='#DCE8F3'>
+<td align='center' nowrap><font face=Verdana>2026/07/20</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;3.72&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;3.81&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;3.86&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.00&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.03&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.21&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.25&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.33&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.45&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.60&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;5.12&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;5.11&nbsp;</font></td>
+</tr>
+<tr valign='top' align='right' bgcolor='#FFFFFF'>
+<td align='center' nowrap><font face=Verdana>2026/07/17</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;3.73&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;3.80&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;3.85&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;3.96&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.01&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.18&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.21&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.28&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.40&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.55&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;5.07&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;5.06&nbsp;</font></td>
+</tr>
+<tr valign='top' align='right' bgcolor='#DCE8F3'>
+<td align='center' nowrap><font face=Verdana>2026/07/16</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;3.76&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;3.81&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;3.84&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;3.94&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;3.99&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.16&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.20&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.28&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.41&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.57&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;5.09&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;5.09&nbsp;</font></td>
+</tr>
+<tr valign='top' align='right' bgcolor='#FFFFFF'>
+<td align='center' nowrap><font face=Verdana>2026/07/15</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;3.73&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;3.82&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;3.83&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;3.93&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;3.97&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.13&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.18&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.26&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.39&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.55&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;5.07&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;5.08&nbsp;</font></td>
+</tr>
+<tr valign='top' align='right' bgcolor='#DCE8F3'>
+<td align='center' nowrap><font face=Verdana>2026/07/14</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;3.73&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;3.82&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;3.84&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;3.95&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.02&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.18&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.23&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.31&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.44&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.58&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;5.09&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;5.08&nbsp;</font></td>
+</tr>
+<tr valign='top' align='right' bgcolor='#FFFFFF'>
+<td align='center' nowrap><font face=Verdana>2026/07/13</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;3.73&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;3.82&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;3.89&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.03&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.12&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.26&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.30&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.37&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.48&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.62&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;5.11&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;5.10&nbsp;</font></td>
+</tr>
+<tr valign='top' align='right' bgcolor='#DCE8F3'>
+<td align='center' nowrap><font face=Verdana>2026/07/10</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;3.71&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;3.81&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;3.85&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;3.99&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.06&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.21&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.22&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.30&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.42&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.56&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;5.08&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;5.06&nbsp;</font></td>
+</tr>
+<tr valign='top' align='right' bgcolor='#FFFFFF'>
+<td align='center' nowrap><font face=Verdana>2026/07/09</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;3.72&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;3.79&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;3.83&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;3.96&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.02&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.16&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.18&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.27&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.40&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.54&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;5.06&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;5.05&nbsp;</font></td>
+</tr>
+<tr valign='top' align='right' bgcolor='#DCE8F3'>
+<td align='center' nowrap><font face=Verdana>2026/07/08</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;3.67&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;3.82&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;3.87&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;3.99&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.06&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.21&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.21&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.31&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.43&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.56&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;5.07&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;5.06&nbsp;</font></td>
+</tr>
+<tr valign='top' align='right' bgcolor='#FFFFFF'>
+<td align='center' nowrap><font face=Verdana>2026/07/07</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;3.69&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;3.82&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;3.86&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;3.99&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.06&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.19&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.18&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.27&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.40&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.55&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;5.05&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;5.05&nbsp;</font></td>
+</tr>
+<tr valign='top' align='right' bgcolor='#DCE8F3'>
+<td align='center' nowrap><font face=Verdana>2026/07/06</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;3.69&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;3.81&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;3.87&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;3.98&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;3.95&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.13&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.14&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.21&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.33&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.48&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.99&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.99&nbsp;</font></td>
+</tr>
+<tr valign='top' align='right' bgcolor='#FFFFFF'>
+<td align='center' nowrap><font face=Verdana>2026/07/02</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;3.70&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;3.81&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;3.82&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;3.98&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;3.96&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.14&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.16&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.23&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.35&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.49&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.99&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.98&nbsp;</font></td>
+</tr>
+<tr valign='top' align='right' bgcolor='#DCE8F3'>
+<td align='center' nowrap><font face=Verdana>2026/07/01</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;3.67&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;3.72&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;3.85&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.00&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.00&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.17&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.19&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.24&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.35&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.48&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.97&nbsp;</font></td>
+<td nowrap><font face=Verdana size=2>&nbsp;4.97&nbsp;</font></td>
+</tr>
+</table>
+</center>
+
+
+<div id="menu">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9803646600609510"
+     crossorigin="anonymous"></script>
+<!-- mobile_index_tc2 -->
+<ins class="adsbygoogle"
+     style="display:block"
+     data-ad-client="ca-pub-9803646600609510"
+     data-ad-slot="5838081931"
+     data-ad-format="auto"
+     data-full-width-responsive="true"></ins>
+<script>
+     (adsbygoogle = window.adsbygoogle || []).push({});
+</script>
+</div>
+
+</td></tr>
+</table>
+
+<center>
+<table width=98%>
+
+<tr><td align=center>
+
+<table width="95%" class="sq-footer-links">
+<tr align=center>
+<td width=25%><a href="/taiwan/invoice.php" target=_top title="統一發票中獎號碼"><font color=blue>統一發票</font></a></td>
+<td width=25%><a href="/economy/cap.php" target=_top title="全球股市市值"><font color=blue>股市市值</font></a></td>
+<td width=25%><a href="/taiwan/gas-price.php" target=_top title="中油浮動油價"><font color=blue>中油油價</font></a></td>
+<td width=25%><a href="/taiwan/holiday2026.php" target=_top title="2026行事曆"><font color=blue>行事曆</font></a></td>
+</tr><tr align=center>
+<td width=25%><a href="/life/wordle.php"><font color=blue>Wordle</font></a></td>
+<td width=25%><a href="/life/wordle-history.php"><font color=blue>Wordle答案</font></a></td>
+<td width=25%><a href="/life/wordle-bopomofo.php"><font color=blue>注得了</font></a></td>
+<td width=25%><a href="/covid-19/vaccine-comparison.php" target=_top title="疫苗副作用比較"><font color=blue>疫苗比較</font></a></td>
+</tr><tr align=center>
+<td width=25%><a href="/covid-19/vaccine-bnt.php" target=_top title="BNT疫苗"><font color=blue>BNT疫苗</font></a> </td>
+<td width=25%><a href="/covid-19/vaccine-moderna.php" target=_top title="莫德納疫苗"><font color=blue>莫德納疫苗</font></a> </td>
+<td width=25%><a href="/covid-19/vaccine-astrazeneca.php" target=_top title="AZ疫苗"><font color=blue>AZ疫苗</font></a> </td>
+<td width=25%><a href="/covid-19/vaccine-mvc.php" target=_top title="高端疫苗"><font color=blue>高端疫苗</font></a> </td>
+</tr></table>
+</td></tr>
+
+<tr><td>
+<div align=center valign=middle>
+<a href="https://m.StockQ.org/" title="StockQ 國際指數">StockQ 全球股市指數</a> © All rights reserved.
+</div>
+</td></tr>
+
+</table>
+</center>
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-DWQ2BQPR4G"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-DWQ2BQPR4G');
+</script>
+
+
+</body>
+</html>
