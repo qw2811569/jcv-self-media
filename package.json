@@ -7,6 +7,9 @@
     "node": ">=22"
   },
   "scripts": {
+    "transcript:reading": "node podcast/tools/build-transcript-reading-projection.mjs",
+    "check:transcript-reading": "node podcast/tools/build-transcript-reading-projection.mjs --check",
+    "test:transcript-reading": "node --test podcast/tools/build-transcript-reading-projection.test.mjs",
     "episode:produce": "node podcast/tools/run-slot.mjs",
     "test": "npm run test:node; node_status=$?; npm run test:python; python_status=$?; test $node_status -eq 0 && test $python_status -eq 0",
     "test:node": "node --test podcast/tools/lib/*.test.mjs podcast/tools/*.test.mjs",

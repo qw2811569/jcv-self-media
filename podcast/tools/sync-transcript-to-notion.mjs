@@ -28,6 +28,7 @@ import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
 import { spawnSync } from 'node:child_process'
+import { isCanonicalTranscriptHeading } from './lib/transcript-reading-heading.mjs'
 
 const API_BASE = 'https://api.notion.com/v1'
 const DEFAULT_NOTION_VERSION = '2022-06-28'
@@ -404,7 +405,7 @@ function buildTranscriptBlocks(source) {
 
   const titleMatch = lines[0]?.match(/^# (.+)$/u)
   if (!titleMatch) throw new Error('canonical 第一行必須是「# 逐字稿…」')
-  if (!/^逐字稿（真集錄音 · \d{4}-\d{2}-\d{2} 轉錄 · 含 \d+ 支短影音標記.*）$/u.test(titleMatch[1])) {
+  if (!isCanonicalTranscriptHeading(titleMatch[1])) {
     throw new Error(`canonical heading_1 格式不符：${JSON.stringify(titleMatch[1])}`)
   }
   if (lines[1] !== '') throw new Error('canonical heading_1 後必須恰有一個空白行')
@@ -704,9 +705,7 @@ function validateTranscriptRevisionTail(tail, { acceptMalformedMarkers = false }
   }
   const heading = blockText(first)
   if (
-    !/^逐字稿（真集錄音 · \d{4}-\d{2}-\d{2} 轉錄 · 含 \d+ 支短影音標記.*）$/u.test(
-      heading,
-    )
+    !isCanonicalTranscriptHeading(heading)
   ) {
     throw new Error(`既有逐字稿 heading_1 格式不符：${JSON.stringify(heading)}`)
   }
@@ -1172,7 +1171,7 @@ async function inspectReferencePage({
     throw new Error(`參考頁 divider 後第一個 block 不是 heading_1：${first?.type || 'missing'}`)
   }
   const transcriptTitle = blockText(first)
-  if (!/^逐字稿（真集錄音 · \d{4}-\d{2}-\d{2} 轉錄 · 含 \d+ 支短影音標記.*）$/u.test(transcriptTitle)) {
+  if (!isCanonicalTranscriptHeading(transcriptTitle)) {
     throw new Error(`參考頁 heading_1 格式不符：${JSON.stringify(transcriptTitle)}`)
   }
   for (const prefix of EXPECTED_LEGACY_SECTION_PREFIXES) {
