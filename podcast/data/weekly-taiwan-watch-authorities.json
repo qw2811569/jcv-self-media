@@ -2,6 +2,16 @@
   "schema_version": "weekly-taiwan-watch-authorities/v1",
   "authorities": [
     {
+      "authority_id": "mops",
+      "publisher": "公開資訊觀測站",
+      "hosts": ["mopsov.twse.com.tw", "mops.twse.com.tw"]
+    },
+    {
+      "authority_id": "holystone",
+      "publisher": "禾伸堂企業股份有限公司",
+      "hosts": ["www.holystone.com.tw"]
+    },
+    {
       "authority_id": "taifex",
       "publisher": "臺灣期貨交易所",
       "hosts": ["www.taifex.com.tw"]
@@ -9,7 +19,7 @@
     {
       "authority_id": "twse",
       "publisher": "臺灣證券交易所",
-      "hosts": ["www.twse.com.tw", "openapi.twse.com.tw"]
+      "hosts": ["www.twse.com.tw", "openapi.twse.com.tw", "twse-regulation.twse.com.tw"]
     },
     {
       "authority_id": "tpex",
@@ -59,7 +69,12 @@
     {
       "authority_id": "bls",
       "publisher": "U.S. Bureau of Labor Statistics",
-      "hosts": ["www.bls.gov"]
+      "hosts": ["www.bls.gov", "api.bls.gov"]
+    },
+    {
+      "authority_id": "us-treasury",
+      "publisher": "U.S. Department of the Treasury",
+      "hosts": ["home.treasury.gov"]
     },
     {
       "authority_id": "msci",
@@ -70,6 +85,11 @@
       "authority_id": "broadcom",
       "publisher": "Broadcom",
       "hosts": ["www.broadcom.com"]
+    },
+    {
+      "authority_id": "tsmc",
+      "publisher": "Taiwan Semiconductor Manufacturing Company Limited",
+      "hosts": ["investor.tsmc.com", "pr.tsmc.com"]
     },
     {
       "authority_id": "ism",

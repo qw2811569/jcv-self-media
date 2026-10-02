@@ -165,3 +165,12 @@ test('BLOCK：空榜時用第二段別處的「沒有新的交易」充數', () 
   const result = inspectFridayFixedUnits({ script, contract, podcastDir: '/nonexistent', inputs: { ...inputs, biaotai: empty } })
   assert.match(result.issues.join('\n'), /單元裡要明說這週沒有股票入榜/u)
 })
+
+// Codex R5 F2：底線、字母、首碼 0 都不是普通股代號。
+test('BLOCK：無效代號（____、ABCD、0050）不能當有效榜單列', () => {
+  for (const stockId of ['____', 'ABCD', '0050', '23305']) {
+    const result = inspectFridayFixedUnits({ script: good, contract, podcastDir: '/nonexistent',
+      inputs: { ...inputs, biaotai: { ...inputs.biaotai, main_ranking: [{ stock_id: stockId, name: '不存在的股票' }] } } })
+    assert.match(result.issues.join('\n'), /main_ranking 第 1 列缺有效 stock_id／name/u, stockId)
+  }
+})

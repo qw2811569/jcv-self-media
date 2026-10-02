@@ -52,7 +52,8 @@ export function scanBoard(scan, contract) {
   if (!RANKINGS.every((key) => Array.isArray(scan[key]))) return { error: `缺四格榜單欄位（${RANKINGS.join('、')}）` }
   // 非空的榜要逐列有代號與名稱；壞列不能被過濾成「空榜」。
   for (const key of RANKINGS) {
-    const bad = scan[key].findIndex((row) => typeof row?.stock_id !== 'string' || !/^\w{4,6}$/u.test(row.stock_id)
+    // 與 scan_biaotai 的普通股契約一致：四碼、首碼非 0（stock_id_pattern ^[1-9][0-9]{3}$）。
+    const bad = scan[key].findIndex((row) => typeof row?.stock_id !== 'string' || !/^[1-9][0-9]{3}$/u.test(row.stock_id)
       || typeof row?.name !== 'string' || !row.name.trim())
     if (bad !== -1) return { error: `${key} 第 ${bad + 1} 列缺有效 stock_id／name` }
   }

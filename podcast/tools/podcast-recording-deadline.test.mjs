@@ -159,3 +159,20 @@ test('成功後原料更正：第二次自然進入要重寫，不回 ALREADY_WR
   assert.equal(again.status, 'FALLBACK_DRAFT_WRITTEN')
   assert.equal(runs, 2, '原料改了要重新寫、重新驗')
 })
+
+// Codex R5 F1：檢查程式實際讀的榜單 JSON（正式／早版）換了，成功收據也要失效。
+test('成功後只換榜單 JSON：第二次自然進入要重寫重驗', async (t) => {
+  for (const rel of [['ep60', 'biaotai-scan.json'], ['ep60', 'biaotai-preview', 'biaotai-scan.json']]) {
+    const dir = fixture(t)
+    const { deps: d } = deps(dir)
+    const file = path.join(dir, ...rel)
+    fs.mkdirSync(path.dirname(file), { recursive: true })
+    fs.writeFileSync(file, '{"main_ranking":[{"stock_id":"2379","name":"瑞昱"}]}\n')
+    let runs = 0
+    const model = async () => { runs += 1; writeDraft(dir, good); return { code: 0, group_gone: true } }
+    assert.equal((await runDeadline({ podcastDir: dir, now: fridayEvening, deps: { ...d, runModel: model } })).status, 'FALLBACK_DRAFT_WRITTEN')
+    fs.writeFileSync(file, '{"main_ranking":[{"stock_id":"8016","name":"矽創"}]}\n')
+    await runDeadline({ podcastDir: dir, now: fridayEvening, deps: { ...d, runModel: model } })
+    assert.equal(runs, 2, rel.join('/'))
+  }
+})

@@ -110,12 +110,15 @@ function recordingReady(podcastDir, episodeArg) {
 const MAX_FALLBACK_ATTEMPTS = 2
 const sha256File = (file) => crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex')
 const CHECKER_FILES = ['tools/check-fixed-units.mjs', 'tools/lib/friday-fixed-units.mjs', 'tools/lib/wednesday-sector-board.mjs']
+// 檢查程式實際讀的榜單 JSON（正式與錄前早版）：brief 只列 md，JSON 換了也要讓舊收據失效。
+const checkerInputs = (target) => [`${target.episodeArg}/biaotai-scan.json`, `${target.episodeArg}/biaotai-preview/biaotai-scan.json`,
+  `${target.episodeArg}/sector-board.json`]
 
 // 成功收據綁「寫稿當下的原料與檢查程式」：原料更正（例如本人補持倉）或檢查程式改版後，舊收據不再有效。
 export function fallbackInputDigest(podcastDir, target) {
   const entries = [
     ...materialList(podcastDir, target).map((m) => [m.rel, m.exists ? sha256File(path.join(podcastDir, m.rel)) : null]),
-    ...CHECKER_FILES.map((rel) => [rel, fs.existsSync(path.join(podcastDir, rel)) ? sha256File(path.join(podcastDir, rel)) : null]),
+    ...[...CHECKER_FILES, ...checkerInputs(target)].map((rel) => [rel, fs.existsSync(path.join(podcastDir, rel)) ? sha256File(path.join(podcastDir, rel)) : null]),
   ]
   return crypto.createHash('sha256').update(JSON.stringify(entries)).digest('hex')
 }

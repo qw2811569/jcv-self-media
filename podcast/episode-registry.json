@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "active_episode": "ep50",
+  "active_episode": "ep60",
   "episodes": {
     "ep39": {
       "episode": 39,
@@ -128,6 +128,96 @@
       "weekday": "fri",
       "slot_type": "fri",
       "previous_published_episode": "ep49",
+      "status": "published",
+      "exception": null
+    },
+    "ep51": {
+      "episode": 51,
+      "air_date": "2026-09-02",
+      "weekday": "wed",
+      "slot_type": "wed",
+      "previous_published_episode": "ep50",
+      "status": "published",
+      "exception": null
+    },
+    "ep52": {
+      "episode": 52,
+      "air_date": "2026-09-04",
+      "weekday": "fri",
+      "slot_type": "fri",
+      "previous_published_episode": "ep51",
+      "status": "published",
+      "exception": null
+    },
+    "ep53": {
+      "episode": 53,
+      "air_date": "2026-09-09",
+      "weekday": "wed",
+      "slot_type": "wed",
+      "previous_published_episode": "ep52",
+      "status": "published",
+      "exception": null
+    },
+    "ep54": {
+      "episode": 54,
+      "air_date": "2026-09-11",
+      "weekday": "fri",
+      "slot_type": "fri",
+      "previous_published_episode": "ep53",
+      "status": "published",
+      "exception": null
+    },
+    "ep55": {
+      "episode": 55,
+      "air_date": "2026-09-16",
+      "weekday": "wed",
+      "slot_type": "wed",
+      "previous_published_episode": "ep53",
+      "status": "published",
+      "exception": null
+    },
+    "ep56": {
+      "episode": 56,
+      "air_date": "2026-09-18",
+      "weekday": "fri",
+      "slot_type": "fri",
+      "previous_published_episode": "ep53",
+      "status": "published",
+      "exception": null
+    },
+    "ep57": {
+      "episode": 57,
+      "air_date": "2026-09-23",
+      "weekday": "wed",
+      "slot_type": "wed",
+      "previous_published_episode": "ep53",
+      "status": "published",
+      "exception": null
+    },
+    "ep58": {
+      "episode": 58,
+      "air_date": "2026-09-25",
+      "weekday": "fri",
+      "slot_type": "fri",
+      "previous_published_episode": "ep57",
+      "status": "published",
+      "exception": null
+    },
+    "ep59": {
+      "episode": 59,
+      "air_date": "2026-09-30",
+      "weekday": "wed",
+      "slot_type": "wed",
+      "previous_published_episode": "ep58",
+      "status": "published",
+      "exception": null
+    },
+    "ep60": {
+      "episode": 60,
+      "air_date": "2026-10-02",
+      "weekday": "fri",
+      "slot_type": "fri",
+      "previous_published_episode": "ep59",
       "status": "in_production",
       "exception": null
     }
