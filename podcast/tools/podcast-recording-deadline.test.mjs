@@ -128,14 +128,33 @@ test('原料清單只認存在的檔；週三備援也要跑正文檢查', (t) =
   assert.match(buildBrief(dir, { episodeArg: 'ep59', slotType: 'wed', airDate: '2026-09-30' }, []), /check-fixed-units\.mjs ep59/u)
 })
 
-test('週三亂稿：12,000 bytes 但零段落，正文檢查 CLI 必須 BLOCK', (t) => {
-  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'wed-garbage-'))
-  t.after(() => fs.rmSync(tmp, { recursive: true, force: true }))
-  const file = path.join(tmp, 'garbage.md')
+test('週三亂稿：12,000 bytes 但零段落，正文檢查 CLI 必須 BLOCK；正式族群榜缺件時是輸入問題不是稿子問題', (t) => {
+  // 自建 ep59 的 registry 與最小正式族群榜：不讀工作樹裡沒進版本的 ep59/sector-board.json，
+  // 否則 hosted CI 上 CLI 會正確回 INPUT_UNAVAILABLE，這條就變成在測環境（Codex R8 F2 修好後才露出）。
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'wed-garbage-'))
+  t.after(() => fs.rmSync(root, { recursive: true, force: true }))
+  fs.cpSync(import.meta.dirname, path.join(root, 'tools'), { recursive: true,
+    filter: (src) => !/\.test\.mjs$|__pycache__|\/fixtures?\//u.test(src) })
+  fs.writeFileSync(path.join(root, 'episode-registry.json'), JSON.stringify({ schema_version: 1, active_episode: 'ep59', episodes: {
+    ep59: { episode: 59, air_date: '2026-09-30', weekday: 'wed', slot_type: 'wed', previous_published_episode: 'ep58', status: 'in_production', exception: null },
+  } }))
+  const board = path.join(root, 'ep59/sector-board.json')
+  fs.mkdirSync(path.dirname(board), { recursive: true })
+  fs.writeFileSync(board, JSON.stringify({
+    rows: [{ security: { stock_id: '2330', name: '台積電' } }, { security: { stock_id: '2303', name: '聯電' } }],
+    board: { strong_row_ids: ['2330'], weak_row_ids: ['2303'] },
+  }))
+  const file = path.join(root, 'garbage.md')
   fs.writeFileSync(file, '亂'.repeat(4000))
-  const run = spawnSync(process.execPath, [path.join(import.meta.dirname, 'check-fixed-units.mjs'), 'ep59', '--script', file, '--apply-anyway'], { encoding: 'utf8' })
-  assert.notEqual(run.status, 0, run.stdout + run.stderr)
+  const check = () => spawnSync(process.execPath, [path.join(root, 'tools/check-fixed-units.mjs'), 'ep59', '--script', file, '--apply-anyway'], { encoding: 'utf8' })
+  const run = check()
+  assert.equal(run.status, 1, run.stdout + run.stderr)
   assert.match(run.stdout, /BLOCK/u)
+  assert.doesNotMatch(run.stdout, /INPUT_UNAVAILABLE/u)
+  fs.rmSync(board)
+  const missing = check()
+  assert.equal(missing.status, 3, missing.stdout + missing.stderr)
+  assert.match(missing.stdout, /INPUT_UNAVAILABLE ep59 wed/u)
 })
 
 test('通知分類：寫好歸本人；失敗、程序未結束、次數用完歸 Code；缺段兩邊都要看', () => {
