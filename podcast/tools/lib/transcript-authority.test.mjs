@@ -228,3 +228,51 @@ test('H4：中斷後來源或審閱證據漂移，同一操作重試被拒，而
     assert.equal(fs.existsSync(path.join(f.root, 'ep60/transcript-authority.json')), false, `${drift}：驗不過時不得建立指標`)
   }
 })
+
+test('R11 H4：中斷後選擇收據的候選清單缺失、錯型別或與選定檔不對應，同一操作重試被拒且不建指標', (t) => {
+  const cases = {
+    缺候選清單: (s) => { delete s.candidates_at_selection },
+    候選清單是字串: (s) => { s.candidates_at_selection = 'not an array' },
+    候選清單是空陣列: (s) => { s.candidates_at_selection = [] },
+    候選列缺paths: (s) => { delete s.candidates_at_selection[0].paths },
+    候選列bytes是字串: (s) => { s.candidates_at_selection[0].bytes = String(s.candidates_at_selection[0].bytes) },
+    候選列paths有別集: (s) => { s.candidates_at_selection[0].paths.push('ep59/ep59.txt') },
+    候選列狀態是已校對: (s) => { s.candidates_at_selection[0].review_status = 'human_reviewed' },
+    選定檔不在任何一列: (s) => { s.candidates_at_selection = s.candidates_at_selection.filter((row) => !row.paths.includes(s.selected.path)) },
+    選定檔那列SHA不同: (s) => { s.candidates_at_selection.find((row) => row.paths.includes(s.selected.path)).sha256 = 'f'.repeat(64) },
+    同SHA重複兩列: (s) => { s.candidates_at_selection.push(structuredClone(s.candidates_at_selection[0])) },
+    多一個頂層欄位: (s) => { s.note = 'x' },
+    非asr_draft卻帶provenance: (s) => { s.provenance = { transcript_receipt: { path: 'ep60/transcript-receipt.json', sha256: 'a'.repeat(64) } } },
+  }
+  for (const [name, mutate] of Object.entries(cases)) {
+    const f = fixture(t)
+    f.write('ep60/ep60.mlx-turbo.txt', MLX)
+    f.write('ep60/ep60-逐字稿.md', MD)
+    const op = { podcastDir: f.root, episode: 'ep60', path: 'ep60/ep60.mlx-turbo.txt', sha256: sha(MLX), reason: 'x', selectedBy: '奎叔' }
+    const link = t.mock.method(fs, 'linkSync', () => { const error = Error('EIO'); error.code = 'EIO'; throw error })
+    assert.throws(() => selectTranscript(op), /EIO/u)
+    link.mock.restore()
+    const file = path.join(f.root, 'ep60/transcript-selection.g1.json')
+    const selection = JSON.parse(fs.readFileSync(file, 'utf8'))
+    assert.equal(selection.candidates_at_selection.length, 2, `${name}：基準要有兩列，才測得到「選錯列」`)
+    mutate(selection)
+    const bytes = `${JSON.stringify(selection, null, 2)}\n`
+    fs.writeFileSync(file, bytes)
+    assert.throws(() => selectTranscript(op), /SELECTION_INVALID/u, name)
+    assert.equal(fs.existsSync(path.join(f.root, 'ep60/transcript-authority.json')), false, `${name}：驗不過時不得建立指標`)
+    assert.equal(fs.readFileSync(file, 'utf8'), bytes, `${name}：不得改寫選擇收據`)
+  }
+})
+
+test('R11 H4 對照：asr_draft 選定檔的合法中斷收據照樣補完（provenance 指向收據）', (t) => {
+  const f = fixture(t)
+  f.write('ep60/ep60-逐字稿.md', MD)
+  f.write('ep60/ep60.mlx-turbo.txt', MLX)
+  f.write('ep60/transcript-receipt.json', receiptFor([['transcript', 'ep60/ep60-逐字稿.md', MD]]))
+  const op = { podcastDir: f.root, episode: 'ep60', path: 'ep60/ep60-逐字稿.md', sha256: sha(MD), reason: 'x', selectedBy: '奎叔' }
+  const link = t.mock.method(fs, 'linkSync', () => { const error = Error('EIO'); error.code = 'EIO'; throw error })
+  assert.throws(() => selectTranscript(op), /EIO/u)
+  link.mock.restore()
+  const done = selectTranscript(op)
+  assert.deepEqual([done.path, done.review_status], ['ep60/ep60-逐字稿.md', 'asr_draft'])
+})

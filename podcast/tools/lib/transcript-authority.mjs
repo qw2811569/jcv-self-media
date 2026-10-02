@@ -136,10 +136,46 @@ function verifyReviewEvidence(root, evidence, selectedSha) {
   }
 }
 
+const SELECTION_FIELDS = ['candidates_at_selection', 'episode', 'generation', 'provenance', 'reason',
+  'review_evidence', 'review_status', 'schema_version', 'selected', 'selected_by']
+const CANDIDATE_FIELDS = ['bytes', 'paths', 'review_status', 'sha256']
+const sameKeys = (value, keys) => value !== null && typeof value === 'object' && !Array.isArray(value)
+  && JSON.stringify(Object.keys(value).sort()) === JSON.stringify(keys)
+
+// 選擇當下的候選清單是 g1 契約的一部分（R9：選擇收據含「選擇當下的候選清單」）：欄位閉合、每列型別正確、
+// SHA 不重複、選定的 path 恰好落在一列且 SHA／bytes 與該列相同；asr_draft 才有 provenance（Codex R11 H4）。
+function verifySelectionCandidates(selection, episode) {
+  const rows = selection.candidates_at_selection
+  const valid = Array.isArray(rows) && rows.length > 0 && rows.every((row) => sameKeys(row, CANDIDATE_FIELDS)
+    && SHA.test(row.sha256 ?? '') && Number.isSafeInteger(row.bytes) && row.bytes >= 0
+    && (row.review_status === 'asr_draft' || row.review_status === 'unknown')
+    && Array.isArray(row.paths) && row.paths.length > 0 && new Set(row.paths).size === row.paths.length
+    && row.paths.every((item) => typeof item === 'string' && item.startsWith(`${episode}/`)))
+  if (!valid || new Set(rows.map((row) => row.sha256)).size !== rows.length) {
+    throw Error(`TRANSCRIPT_AUTHORITY_SELECTION_INVALID ${episode}（候選清單）`)
+  }
+  const { selected } = selection
+  const owners = rows.filter((row) => row.paths.includes(selected.path))
+  if (owners.length !== 1 || owners[0].sha256 !== selected.sha256 || owners[0].bytes !== selected.bytes
+    || (selection.review_status !== 'human_reviewed' && selection.review_status !== owners[0].review_status)
+    || (selection.provenance === null) !== (owners[0].review_status !== 'asr_draft')) {
+    throw Error(`TRANSCRIPT_AUTHORITY_SELECTION_INVALID ${episode}（選定檔與候選清單不對應）`)
+  }
+  const receipt = selection.provenance?.transcript_receipt
+  if (selection.provenance !== null && (!sameKeys(selection.provenance, ['transcript_receipt'])
+    || !sameKeys(receipt, ['path', 'sha256']) || typeof receipt.path !== 'string'
+    || !receipt.path.startsWith(`${episode}/`) || !SHA.test(receipt.sha256 ?? ''))) {
+    throw Error(`TRANSCRIPT_AUTHORITY_SELECTION_INVALID ${episode}（provenance）`)
+  }
+}
+
 // 選擇收據本身與它指向的 bytes：schema、選定檔目前的 SHA／bytes、審閱證據。讀權威與補完指標共用，
 // 補完時必須在建立指標「之前」驗過（Codex R10 H4：先 link 再驗，驗不過也已留下一個不可用的指標）。
 function verifySelectionRecord(root, episode, selection, generation) {
   const selected = selection?.selected
+  if (!sameKeys(selection, SELECTION_FIELDS) || !sameKeys(selected, ['bytes', 'path', 'sha256'])) {
+    throw Error(`TRANSCRIPT_AUTHORITY_SELECTION_INVALID ${episode}（欄位）`)
+  }
   if (selection?.schema_version !== TRANSCRIPT_SELECTION_SCHEMA || selection.episode !== episode
     || selection.generation !== generation || !REVIEW_STATUSES.has(selection.review_status)
     || typeof selection.reason !== 'string' || !selection.reason.trim()
@@ -148,6 +184,7 @@ function verifySelectionRecord(root, episode, selection, generation) {
     || !SHA.test(selected.sha256 ?? '') || !Number.isSafeInteger(selected.bytes)) {
     throw Error(`TRANSCRIPT_AUTHORITY_SELECTION_INVALID ${episode}`)
   }
+  verifySelectionCandidates(selection, episode)
   const now = identity(root, selected.path)
   if (!now || now.sha256 !== selected.sha256 || now.bytes !== selected.bytes) {
     throw Error(`TRANSCRIPT_AUTHORITY_SELECTED_DRIFT ${selected.path}`)
