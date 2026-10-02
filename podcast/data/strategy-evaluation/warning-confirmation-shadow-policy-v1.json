@@ -1,0 +1,37 @@
+{
+  "schema_version": "warning-confirmation-shadow/v1",
+  "version": "warning-confirmation-shadow-v1-2026-09-07",
+  "registered_on": "2026-09-07(Mon)",
+  "effective_episode": 54,
+  "pilot_episode": 52,
+  "parameter_search": "forbidden",
+  "historical_source_episodes": [40, 42, 44, 46, 48, 50],
+  "arms": {
+    "A": "original Q2-Q4 calls; Q1 excluded",
+    "B": "Q3/Q4 retain iff event-aware prior individual weekly return <= 0; Q2 unchanged",
+    "C": "B AND prior excess versus original same-market PRICE index <= 0; Q2 unchanged"
+  },
+  "abstention": "RESEARCH_NEEDED",
+  "utility": {"hit": 1, "miss": -1, "tie": 0, "abstain": 0},
+  "silence_cost_sensitivity": [0.25, 0.5],
+  "denominator": "all comparable originally issued calls, including ties and abstentions; no synthetic empty seats",
+  "stratify_by": ["quadrant", "issuance_profile", "scanner_rule_version", "source_episode"],
+  "historical_interpretation": "retrospective diagnostic only; original profiles, later rulings and publication timing remain visible",
+  "promotion": {
+    "automatic": false,
+    "minimum_formal_weeks": 20,
+    "minimum_divergent_weeks": 8,
+    "minimum_coverage": 0.5,
+    "required": "positive paired weekly lower bound for each quadrant/profile; independent Codex and Claude review and host decision",
+    "default": "DO_NOT_PROMOTE",
+    "note": "These are review prerequisites, not proof of statistical power or superiority. Historical observations cannot satisfy them."
+  },
+  "freeze": {
+    "deadline": "actual wall clock before published call window.start 09:00 Asia/Taipei",
+    "retroactive": false,
+    "late_status": "MISSED_ISSUANCE",
+    "existing_policy_or_decision_drift": "BLOCK"
+  },
+  "return_limits": "Warning classification utility, not a trading simulation. No fills, fees, slippage, short sales or intraday stop assumptions. Predictor price index and outcome original profile total-return index are distinct.",
+  "method_source": "https://www.davidhbailey.com/dhbpapers/overfitting.pdf"
+}
