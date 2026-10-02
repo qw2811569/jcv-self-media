@@ -8,6 +8,7 @@
 // 事件與大小事用 HTML 註解 marker（口播看不到、錄音頁不顯示）。
 import fs from 'node:fs'
 import path from 'node:path'
+import { readCompletePreview } from './biaotai-preview-complete.mjs'
 
 import { publicStyleText } from './public-style-rules.mjs'
 import { headingOf, nameVariants, selectSegments } from './wednesday-sector-board.mjs'
@@ -27,6 +28,15 @@ const CALENDAR_KINDS = [
 
 function readJson(file) {
   try { return JSON.parse(fs.readFileSync(file, 'utf8')) } catch { return null }
+}
+
+// 決定「上一個週五」的全部候選列（slot_type=fri、air_date 早於本集），依日期、集號排序。驗收身分要綁整組，
+// 不只綁勝出那一列：把勝出集的播出日改到未來，勝出者就換成更早一集（Codex R10 H1）。
+export function previousFridayCandidates(registryEpisodes, airDate) {
+  return Object.entries(registryEpisodes ?? {})
+    .filter(([, entry]) => entry?.slot_type === 'fri' && typeof entry.air_date === 'string' && entry.air_date < airDate)
+    .map(([episode, entry]) => [episode, entry.air_date])
+    .sort((a, b) => a[1].localeCompare(b[1]) || a[0].localeCompare(b[0]))
 }
 
 // 上一個週五集：registry 裡 slot_type=fri、air_date 早於本集的最後一集。
@@ -101,9 +111,9 @@ export function fridayInputReadiness({ contract, podcastDir, inputs = null }) {
     (row) => nonEmptyString(row?.section) && (row.section !== 'preview' || nonEmptyString(row.event_id)))
   const scan = inputs?.biaotai
     ?? readJson(path.join(podcastDir, contract.episodeArg, 'biaotai-scan.json'))
-    ?? readJson(path.join(podcastDir, contract.episodeArg, 'biaotai-preview', 'biaotai-scan.json'))
+    ?? readCompletePreview(podcastDir, contract.episodeArg)?.scan
   const board = scan ? scanBoard(scan, contract) : null
-  if (!scan) inputIssues.push('「誰先表態」沒有可核對的掃描檔（ep<N>/biaotai-scan.json 或 biaotai-preview/）；先跑 podcast-biaotai-preview')
+  if (!scan) inputIssues.push('「誰先表態」沒有可核對的掃描檔（ep<N>/biaotai-scan.json，或帶完成標記的 biaotai-preview/）；先跑 podcast-biaotai-preview')
   else if (board.error) inputIssues.push(`「誰先表態」掃描檔無效：${board.error}`)
   return { priorFriday, calls, events, previews, scan, board, inputIssues }
 }

@@ -10,6 +10,8 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
+import { clearPreviewComplete, markPreviewComplete, readCompletePreview } from './lib/biaotai-preview-complete.mjs'
+
 const PODCAST_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const SELECTION_POLICY = 'data/biaotai-selection-policy-a3-sector-first-r1-2026-08-23.json'
 const readJson = (file) => { try { return JSON.parse(fs.readFileSync(file, 'utf8')) } catch { return null } }
@@ -33,6 +35,8 @@ export function fridayTarget(podcastDir, now) {
 export function runBiaotaiPreview(podcastDir, target, { spawn = spawnSync } = {}) {
   if (target.slotType !== 'fri') return { status: 'NOT_FRIDAY' }
   const out = previewDir(podcastDir, target.episodeArg)
+  // 先撤掉舊標記：這輪若中途失敗，留下的半套檔不能沿用上一輪的「完成」（Codex R10 H2）。
+  clearPreviewComplete(podcastDir, target.episodeArg)
   let last = null
   for (const back of [7, 8, 9]) {
     const run = spawn('python3', [path.join(podcastDir, 'tools/scan_biaotai.py'),
@@ -42,7 +46,12 @@ export function runBiaotaiPreview(podcastDir, target, { spawn = spawnSync } = {}
       '--output-dir', out, '--no-history-write', '--no-policy-ledger-write'],
     { cwd: podcastDir, encoding: 'utf8', timeout: 15 * 60_000 })
     last = run
-    if (run.status === 0) return { status: 'PREVIEW_WRITTEN', price_start: shift(target.airDate, -back), dir: path.relative(podcastDir, out) }
+    if (run.status === 0) {
+      if (!markPreviewComplete(podcastDir, target.episodeArg)) {
+        return { status: 'PREVIEW_NOT_READY', reason: 'scanner 回成功但早版 JSON／markdown 不齊，不標完成' }
+      }
+      return { status: 'PREVIEW_WRITTEN', price_start: shift(target.airDate, -back), dir: path.relative(podcastDir, out) }
+    }
   }
   const tail = String(last?.stdout ?? '').concat(String(last?.stderr ?? '')).trim().split('\n').slice(-1)[0] ?? ''
   return { status: 'PREVIEW_NOT_READY', reason: tail.slice(0, 200) }
@@ -51,7 +60,7 @@ export function runBiaotaiPreview(podcastDir, target, { spawn = spawnSync } = {}
 async function main() {
   const target = fridayTarget(PODCAST_DIR, new Date())
   if (!target) { console.log(JSON.stringify({ status: 'NOT_DUE' })); return 0 }
-  if (fs.existsSync(path.join(previewDir(PODCAST_DIR, target.episodeArg), 'biaotai-scan.json'))) {
+  if (readCompletePreview(PODCAST_DIR, target.episodeArg)) {
     console.log(JSON.stringify({ status: 'PREVIEW_ALREADY_WRITTEN', episode: target.episodeArg })); return 0
   }
   const result = runBiaotaiPreview(PODCAST_DIR, target)

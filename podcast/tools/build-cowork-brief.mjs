@@ -28,6 +28,7 @@ import {
   METHOD_CANONICAL_INPUTS, VOICE_CALIBRATION_INPUTS, BOUND_METHOD_ROLES,
 } from './lib/bound-method-roles.mjs'
 import { hasBoundSourceFreeze, readActiveBoundMethodSnapshots } from './lib/bound-method-snapshots.mjs'
+import { readCompletePreview } from './lib/biaotai-preview-complete.mjs'
 
 export { METHOD_CANONICAL_INPUTS, VOICE_CALIBRATION_INPUTS, BOUND_METHOD_ROLES }
 
@@ -1315,6 +1316,11 @@ export function biaotaiPreviewDisposition(podcastDir, episodeArg) {
   if (!fs.existsSync(path.resolve(podcastDir, jsonRel)) || !fs.existsSync(path.resolve(podcastDir, mdRel))) {
     return { role: 'biaotai_preview', path: jsonRel, requirement: 'optional', state: 'absent',
       producer_lane: 'preview', consumable: false, reason: 'not_present_at_prepare' }
+  }
+  // 兩檔都在仍不夠：要有補產成功後寫下的完成標記，否則是失敗輪留下的半套（Codex R10 H2）。
+  if (!readCompletePreview(podcastDir, episodeArg)) {
+    return { role: 'biaotai_preview', path: jsonRel, requirement: 'optional', state: 'absent',
+      producer_lane: 'preview', consumable: false, reason: 'incomplete_preview_generation' }
   }
   const json = resolveRegularInput(podcastDir, jsonRel, 'biaotai_preview')
   const md = resolveRegularInput(podcastDir, mdRel, 'biaotai_preview_md')

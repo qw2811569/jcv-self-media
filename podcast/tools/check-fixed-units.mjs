@@ -13,7 +13,8 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
-import { contractIdentity, loadEpisodeContract } from './lib/episode-contract.mjs'
+import { loadEpisodeContract } from './lib/episode-contract.mjs'
+import { acceptanceIdentity } from './lib/acceptance-identity.mjs'
 import { FRIDAY_FIXED_UNIT_FIRST_EPISODE, inspectFridayFixedUnits } from './lib/friday-fixed-units.mjs'
 import { WEDNESDAY_FIXED_UNIT_FIRST_EPISODE, inspectWednesdayFixedUnits } from './lib/wednesday-sector-board.mjs'
 
@@ -41,7 +42,7 @@ const writeVerdict = (status, issues) => {
   if (!verdictPath) return
   const tmp = `${verdictPath}.${process.pid}.tmp`
   fs.writeFileSync(tmp, `${JSON.stringify({ protocol: 'fixed-units-verdict/v1', episode: episodeArg, slot_type: base.slotType,
-    air_date: base.registry?.air_date ?? null, contract_identity: contractIdentity(base), mode: inputsOnly ? 'inputs-only' : 'script',
+    air_date: base.registry?.air_date ?? null, contract_identity: acceptanceIdentity(base), mode: inputsOnly ? 'inputs-only' : 'script',
     script_sha256: inputsOnly ? null : crypto.createHash('sha256').update(scriptBytes).digest('hex'), status, issues }, null, 2)}\n`)
   fs.renameSync(tmp, verdictPath)
 }

@@ -9,6 +9,7 @@ import test from 'node:test'
 import Ajv from 'ajv'
 import { biaotaiPreviewDisposition } from './build-cowork-brief.mjs'
 import { authorPrepareDigest } from './lib/author-prepare-digest.mjs'
+import { markPreviewComplete } from './lib/biaotai-preview-complete.mjs'
 
 function fixture(t) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'biaotai-preview-binding-'))
@@ -20,10 +21,12 @@ function fixture(t) {
   fs.writeFileSync(path.join(dir, 'tools', 'x.mjs'), '// fixture\n')
   return dir
 }
-const writePreview = (dir, md) => {
+// 模擬補產成功：兩檔寫完後由包裝程式標完成。
+const writePreview = (dir, md, { complete = true } = {}) => {
   fs.mkdirSync(path.join(dir, 'ep61', 'biaotai-preview'), { recursive: true })
   fs.writeFileSync(path.join(dir, 'ep61', 'biaotai-preview', 'biaotai-scan.json'), '{"main_ranking":[]}\n')
   fs.writeFileSync(path.join(dir, 'ep61', 'biaotai-preview', 'biaotai-scan.md'), md)
+  if (complete) assert.equal(markPreviewComplete(dir, 'ep61'), true)
 }
 
 test('沒有早版：記 absent、不可消費', (t) => {
@@ -71,4 +74,16 @@ test('schema 實際驗證：absent／present 兩種形狀可過，缺 md_sha256 
   assert.equal(validate(missingMd), false)
   assert.equal(validate({ ...absent, consumable: true }), false)
   assert.ok(schema.definitions.fridayInputDispositions.properties.biaotai_preview)
+})
+
+// Codex R10 H2：兩檔都在不等於補產完成。
+test('早版兩檔都在但沒有完成標記，或標記後檔被改：一律 absent、不可消費', (t) => {
+  const dir = fixture(t)
+  writePreview(dir, '| 瑞昱 2379 | 新訊號 |\n', { complete: false })
+  const unmarked = biaotaiPreviewDisposition(dir, 'ep61')
+  assert.deepEqual([unmarked.state, unmarked.consumable, unmarked.reason], ['absent', false, 'incomplete_preview_generation'])
+  writePreview(dir, '| 瑞昱 2379 | 新訊號 |\n')
+  assert.equal(biaotaiPreviewDisposition(dir, 'ep61').state, 'present')
+  fs.writeFileSync(path.join(dir, 'ep61', 'biaotai-preview', 'biaotai-scan.md'), '| 矽創 8016 | 標記後被改 |\n')
+  assert.equal(biaotaiPreviewDisposition(dir, 'ep61').state, 'absent')
 })

@@ -350,10 +350,11 @@ export function buildManifest(contract) {
 // 驗收契約的版本身分：本集集型定義，加上本集 registry 中會影響驗收的欄位（不含 status，避免別的
 // 狀態更新被當成契約漂移）。備援 runner 開工時釘住，check-fixed-units 的 verdict 帶同一個值，
 // 兩邊不同就不採用那次 verdict（Codex R9 N1：只比集數／集型／播出日，改 episode-types 仍會錯放行）。
-export function contractIdentity(contract) {
+// dependencies：驗收另外讀到的 registry 內容（例如週五的前集候選列），由 lib/acceptance-identity.mjs 統一給。
+export function contractIdentity(contract, dependencies = {}) {
   const { status: _status, ...registry } = contract.registry
   return createHash('sha256').update(stableJson({
-    episode: contract.episodeArg, slot_type: contract.slotType, type: contract.type, registry,
+    episode: contract.episodeArg, slot_type: contract.slotType, type: contract.type, registry, dependencies,
   })).digest('hex')
 }
 

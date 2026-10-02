@@ -7,6 +7,7 @@ import test from 'node:test'
 
 import { buildBrief, checkDraft, checkInputs, materialList, runDeadline } from './podcast-recording-deadline.mjs'
 import { classifyLaneResult } from './lib/production-notify.mjs'
+import { markPreviewComplete } from './lib/biaotai-preview-complete.mjs'
 
 const fridayEvening = new Date('2026-10-02T09:30:00Z') // 台北 10/02（五）17:30
 
@@ -443,6 +444,8 @@ test('N2：沒有任何誰先表態榜，但備援補產得出來：同一個 ti
       const out = path.join(dir, target.episodeArg, 'biaotai-preview')
       fs.mkdirSync(out, { recursive: true })
       fs.writeFileSync(path.join(out, 'biaotai-scan.json'), scan)
+      fs.writeFileSync(path.join(out, 'biaotai-scan.md'), '| 瑞昱 |\n')
+      markPreviewComplete(dir, target.episodeArg)
       return { status: 'PREVIEW_WRITTEN' }
     },
     checkDraft: (dir, target, draft) => checkDraft(dir, target, draft, { timeoutMs: 3000 }),
@@ -530,4 +533,69 @@ test('N4：寫稿時檢查器與原料同時壞，之後只修好檢查器：捷
   assert.ok(second.check_issues.some((issue) => issue.includes('event-forward-register.json')), second.check_issues.join('\n'))
   assert.deepEqual(fs.readFileSync(receiptFile), pending, '待驗收據不得被改成不合格')
   assert.equal(runs, 1)
+})
+
+
+// ── Codex R10 H1、H2 ─────────────────────────────────────────────
+const withRegistry = (root, mutate) => {
+  const file = path.join(root, 'episode-registry.json')
+  const registry = JSON.parse(fs.readFileSync(file, 'utf8'))
+  mutate(registry)
+  fs.writeFileSync(file, JSON.stringify(registry))
+}
+
+test('H1：本集三欄與集型都不變，但「上一個週五」的候選列被改（勝出者換掉或插入新候選）：不得放行', async (t) => {
+  const cases = {
+    勝出者改到未來: (registry) => { registry.episodes.ep60.air_date = '2026-10-16' },
+    插入更早的候選: (registry) => {
+      registry.episodes.ep58 = { episode: 58, air_date: '2026-09-25', weekday: 'fri', slot_type: 'fri', previous_published_episode: 'ep56', status: 'published', exception: null }
+    },
+  }
+  for (const [label, mutate] of Object.entries(cases)) {
+    const fx = realFriday(t)
+    let runs = 0
+    const model = () => { runs += 1; fs.writeFileSync(fallbackFile(fx.root, 'fallback-draft.md'), fridayScript); withRegistry(fx.root, mutate) }
+    const result = await realTick(fx.root, model)
+    assert.equal(result.status, 'FALLBACK_CHECKER_ERROR', `${label}: ${JSON.stringify(result)}`)
+    assert.ok(result.check_issues.some((issue) => issue.includes('檢查契約與本次目標不符')), label)
+    assert.equal(runs, 1, label)
+  }
+})
+
+test('H1：只是重排 registry 的集數順序（內容相同）：驗收身分不變，照常寫好', async (t) => {
+  const fx = realFriday(t)
+  // 至少兩個前集候選，重排才真的改變順序；只有一個候選時這條測試對排序沒有鑑別力。
+  withRegistry(fx.root, (registry) => {
+    registry.episodes.ep58 = { episode: 58, air_date: '2026-09-25', weekday: 'fri', slot_type: 'fri', previous_published_episode: 'ep56', status: 'published', exception: null }
+  })
+  const model = () => {
+    fs.writeFileSync(fallbackFile(fx.root, 'fallback-draft.md'), fridayScript)
+    withRegistry(fx.root, (registry) => { registry.episodes = Object.fromEntries(Object.entries(registry.episodes).reverse()) })
+  }
+  assert.equal((await realTick(fx.root, model)).status, 'FALLBACK_DRAFT_WRITTEN')
+})
+
+test('H2：補產回失敗但已寫出半套 JSON：當作沒有早版，不叫模型、不扣次數、不動舊稿', async (t) => {
+  const fx = realFriday(t)
+  const scan = fs.readFileSync(path.join(fx.root, 'ep62/biaotai-scan.json'))
+  fs.rmSync(path.join(fx.root, 'ep62/biaotai-scan.json'))
+  fs.mkdirSync(path.dirname(fallbackFile(fx.root, 'fallback-draft.md')), { recursive: true })
+  fs.writeFileSync(fallbackFile(fx.root, 'fallback-draft.md'), 'older draft\n')
+  let runs = 0
+  const result = await runDeadline({ podcastDir: fx.root, now: ep62Evening, deps: {
+    recordingReady: () => false,
+    biaotai: (dir, target) => {
+      const out = path.join(dir, target.episodeArg, 'biaotai-preview')
+      fs.mkdirSync(out, { recursive: true })
+      fs.writeFileSync(path.join(out, 'biaotai-scan.json'), scan)
+      return { status: 'PREVIEW_NOT_READY', reason: 'EIO markdown' }
+    },
+    checkDraft: (dir, target, draft) => checkDraft(dir, target, draft, { timeoutMs: 3000 }),
+    checkInputs: (dir, target) => checkInputs(dir, target, { timeoutMs: 3000 }),
+    runModel: async () => { runs += 1; return { code: 0, group_gone: true } },
+  } })
+  assert.equal(result.status, 'FALLBACK_INPUT_UNAVAILABLE', JSON.stringify(result))
+  assert.equal(runs, 0)
+  assert.equal(fs.existsSync(fallbackFile(fx.root, 'receipt.json')), false)
+  assert.equal(fs.readFileSync(fallbackFile(fx.root, 'fallback-draft.md'), 'utf8'), 'older draft\n')
 })

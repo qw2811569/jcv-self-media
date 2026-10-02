@@ -12,10 +12,12 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 import { acquireGuard, releaseGuard } from './cowork-session-guard.mjs'
-import { contractIdentity, loadEpisodeContract } from './lib/episode-contract.mjs'
+import { loadEpisodeContract } from './lib/episode-contract.mjs'
 import { notifyLaneResult } from './lib/production-notify.mjs'
 import { runAuthorChild } from './run-podcast-author-job.mjs'
-import { previewDir, runBiaotaiPreview } from './podcast-biaotai-preview.mjs'
+import { runBiaotaiPreview } from './podcast-biaotai-preview.mjs'
+import { PREVIEW_COMPLETE_FILE, readCompletePreview } from './lib/biaotai-preview-complete.mjs'
+import { acceptanceIdentity } from './lib/acceptance-identity.mjs'
 
 const PODCAST_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const WORKSPACE_ROOT = path.resolve(PODCAST_DIR, '../../..')
@@ -55,7 +57,8 @@ export function materialList(podcastDir, target) {
       ['上週公開主張原文', prior && `${prior}/published-calls.json`],
       ['上週預告事件', prior && `${prior}/event-forward-register.json`],
       ['上週每週台股大小事預告', prior && `${prior}/每週台股大小事/editorial.json`],
-      ['本週誰先表態掃描（錄前早版）', `${ep}/biaotai-preview/biaotai-scan.md`],
+      // 早版只有帶完成標記的才給模型；半套檔當作沒有（Codex R10 H2）。
+      ['本週誰先表態掃描（錄前早版）', readCompletePreview(podcastDir, ep) && `${ep}/biaotai-preview/biaotai-scan.md`],
     ] : [
       ['本週族群榜', `${ep}/sector-board.json`],
     ]),
@@ -163,6 +166,7 @@ const sha256File = (file) => crypto.createHash('sha256').update(fs.readFileSync(
 const CHECKER_FILES = ['tools/check-fixed-units.mjs', 'tools/lib/friday-fixed-units.mjs', 'tools/lib/wednesday-sector-board.mjs']
 // 檢查程式實際讀的榜單 JSON（正式與錄前早版）：brief 只列 md，JSON 換了也要讓舊收據失效。
 const checkerInputs = (target) => [`${target.episodeArg}/biaotai-scan.json`, `${target.episodeArg}/biaotai-preview/biaotai-scan.json`,
+  `${target.episodeArg}/biaotai-preview/${PREVIEW_COMPLETE_FILE}`,
   `${target.episodeArg}/sector-board.json`]
 
 // 成功收據綁「寫稿當下的原料與檢查程式」：原料更正（例如本人補持倉）或檢查程式改版後，舊收據不再有效。
@@ -179,7 +183,7 @@ export async function runDeadline({ podcastDir = PODCAST_DIR, now = new Date(), 
   const target = todaysEpisode(podcastDir, now)
   if (!target) return { status: 'NOT_DUE' }
   // 開工釘住驗收契約；讀不了就留 null，之後每個 verdict 都會因身分不符被當檢查器問題，不會誤放行。
-  try { target.contractIdentity = contractIdentity(loadEpisodeContract({ podcastDir, episodeArg: target.episodeArg })) } catch { target.contractIdentity = null }
+  try { target.contractIdentity = acceptanceIdentity(loadEpisodeContract({ podcastDir, episodeArg: target.episodeArg })) } catch { target.contractIdentity = null }
   const isReady = deps.recordingReady ?? recordingReady
   if (isReady(podcastDir, target.episodeArg)) return { status: 'NORMAL_LANE_READY', episode: target.episodeArg }
   const dir = path.join(podcastDir, target.episodeArg, 'fallback')
@@ -235,7 +239,7 @@ export async function runDeadline({ podcastDir = PODCAST_DIR, now = new Date(), 
   try {
     // 先做備援自己負責的確定性補產（缺榜時跑錄前早版 scan），再判輸入：順序反過來時，缺榜會被當成
     // 輸入不可用而永遠走不到補產（Codex R9 N2，c22f10b 引入的回歸）。
-    const biaotaiRc = fs.existsSync(path.join(previewDir(podcastDir, target.episodeArg), 'biaotai-scan.json'))
+    const biaotaiRc = readCompletePreview(podcastDir, target.episodeArg)
       ? 'PREVIEW_ALREADY_WRITTEN'
       : ((deps.biaotai ?? runBiaotaiPreview)(podcastDir, target)?.status ?? null)
     // 驗收母體讀不到時重寫沒用：不 rename 舊稿、不扣次數、不叫模型。檢查器自己壞了（CHECKER_ERROR）
