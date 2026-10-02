@@ -171,3 +171,15 @@ test('寫稿驗收與錄前 gate 都呼叫同一支正文檢查：真稿不報�
     }
   }
 })
+
+test('週三正式族群榜讀不到是輸入問題：正文沒有族群榜段落時也要列出，並留在 issues 給舊呼叫端', () => {
+  const missing = { error: '本週族群榜正式榜讀不到（ep61/sector-board.json）' }
+  const noSection = '## 第一段｜大盤週報\n大盤這週漲。\n## 第二段｜每週對帳單\n每週對帳單。\n## 第三段｜持倉\n沒有交易。\n'
+  const result = inspectWednesdayFixedUnits({ script: noSection, contract: contract(), podcastDir: '/nonexistent', board: missing })
+  assert.deepEqual(result.inputIssues, [missing.error])
+  assert.ok(result.issues.includes(missing.error))
+  const early = inspectWednesdayFixedUnits({ script: '', contract: contract(), podcastDir: '/nonexistent', board: missing })
+  assert.deepEqual(early.inputIssues, [missing.error], '標題找不到而提早回傳時也要帶出輸入問題')
+  const ok = inspectWednesdayFixedUnits({ script: noSection, contract: contract(), podcastDir: '/nonexistent', board: { strong: ['台積電'], weak: ['鴻海'] } })
+  assert.deepEqual(ok.inputIssues, [])
+})

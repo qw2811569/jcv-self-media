@@ -91,21 +91,30 @@ function mentioned(text, names) {
   return names.filter((name) => nameVariants(name).some((variant) => text.includes(variant)))
 }
 
-// 回傳 { applicable, issues, section }；section 供收據與測試看實際切到哪一段。
+// 驗收母體是否可判：本集正式族群榜。讀不到或無效時重寫稿子不會變好，是輸入問題（Codex R8 F2）；
+// 與正文無關，所以先於 heading 定位執行。
+export function wednesdayInputReadiness({ contract, podcastDir, board = null }) {
+  const formal = board ?? readFormalBoard(podcastDir, contract.episodeArg)
+  return { formal, inputIssues: formal.error ? [formal.error] : [] }
+}
+
+// 回傳 { applicable, issues, inputIssues, section }；inputIssues 也在 issues 裡（舊呼叫端照舊）。
+// section 供收據與測試看實際切到哪一段。
 export function inspectWednesdayFixedUnits({ script, contract, podcastDir, board = null }) {
   if (contract.slotType !== 'wed' || contract.episode < WEDNESDAY_FIXED_UNIT_FIRST_EPISODE) {
-    return { applicable: false, issues: [], section: null }
+    return { applicable: false, issues: [], inputIssues: [], section: null }
   }
+  const { formal, inputIssues } = wednesdayInputReadiness({ contract, podcastDir, board })
   const publicText = publicStyleText(script)
   if (publicText.malformed) {
-    return { applicable: true, issues: ['口播稿有未閉合的 HTML 註解或備查區，無法確認週三固定單元'], section: null }
+    return { applicable: true, issues: ['口播稿有未閉合的 HTML 註解或備查區，無法確認週三固定單元', ...inputIssues], inputIssues, section: null }
   }
   const lines = publicText.text.split(/\r?\n/u)
   const segments = selectSegments(lines, contract.type.segment_roles)
   if (segments.length !== 3) {
-    return { applicable: true, issues: ['週三固定單元無法依 canonical 同層級三段 heading 定位'], section: null }
+    return { applicable: true, issues: ['週三固定單元無法依 canonical 同層級三段 heading 定位', ...inputIssues], inputIssues, section: null }
   }
-  const issues = []
+  const issues = [...inputIssues]
   const [first, second, third] = segments
 
   // 第一段：段落標題以下才算口播正文。
@@ -127,7 +136,6 @@ export function inspectWednesdayFixedUnits({ script, contract, podcastDir, board
     })
     const bodyLines = (endOffset === -1 ? rest : rest.slice(0, endOffset)).filter((line) => !headingOf(line))
     const body = bodyLines.join('\n').normalize('NFKC')
-    const formal = board ?? readFormalBoard(podcastDir, contract.episodeArg)
     const data = [...new Set(body.match(DATA_EXPRESSION) ?? [])]
     const noAxis = NO_AXIS.test(body)
     section = {
@@ -140,8 +148,7 @@ export function inspectWednesdayFixedUnits({ script, contract, podcastDir, board
       formal_board: formal.error ? null : formal.path ?? 'injected',
     }
     if (!section.spoken_chars) issues.push('本週族群榜只有起點沒有口播正文')
-    if (formal.error) issues.push(formal.error)
-    else {
+    if (!formal.error) {
       if (!section.strong_named.length) {
         issues.push(`本週族群榜正文沒點到正式榜強勢代表（任一：${formal.strong.join('、')}）`)
       }
@@ -162,5 +169,5 @@ export function inspectWednesdayFixedUnits({ script, contract, podcastDir, board
   if (!secondBody.includes(SCORECARD)) {
     issues.push('第二段正文缺週三固定單元「每週對帳單」；段落標題不算內容')
   }
-  return { applicable: true, issues, section }
+  return { applicable: true, issues, inputIssues, section }
 }

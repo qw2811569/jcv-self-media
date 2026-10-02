@@ -5,7 +5,7 @@ import os from 'node:os'
 import path from 'node:path'
 import test from 'node:test'
 
-import { buildBrief, checkDraft, materialList, runDeadline } from './podcast-recording-deadline.mjs'
+import { buildBrief, checkDraft, checkInputs, materialList, runDeadline } from './podcast-recording-deadline.mjs'
 import { classifyLaneResult } from './lib/production-notify.mjs'
 
 const fridayEvening = new Date('2026-10-02T09:30:00Z') // 台北 10/02（五）17:30
@@ -41,6 +41,7 @@ const good = '# 稿\n' + '口播'.repeat(2000)
 const deps = (dir, overrides) => {
   const guard = guardStub()
   return { guard, deps: { recordingReady: () => false, biaotai: () => null, checkDraft: () => ({ ok: true, issues: [] }),
+    checkInputs: () => ({ status: 'INPUTS_READY', ok: true, issues: [] }),
     acquire: guard.acquire, release: guard.release, ...overrides } }
 }
 const writeDraft = (dir, text) => {
@@ -236,6 +237,7 @@ const ep62Evening = new Date('2026-10-09T17:30:00+08:00')
 const realTick = (root, onModel) => runDeadline({ podcastDir: root, now: ep62Evening, deps: {
   recordingReady: () => false, biaotai: () => null,
   checkDraft: (dir, target, draft) => checkDraft(dir, target, draft, { timeoutMs: 3000 }),
+  checkInputs: (dir, target) => checkInputs(dir, target, { timeoutMs: 3000 }),
   runModel: async () => { onModel(); return { code: 0, group_gone: true } } } })
 const fallbackFile = (root, name) => path.join(root, 'ep62/fallback', name)
 
@@ -291,4 +293,93 @@ test('對照：真 CLI 判內容不合格時仍是 CHECK_FAILED、照常重寫�
   assert.ok(first.check_issues.some((issue) => issue.includes('誰先表態')), first.check_issues.join('\n'))
   assert.equal((await realTick(fx.root, model)).status, 'FALLBACK_CHECK_FAILED')
   assert.equal(runs, 2, '內容不合格要重寫')
+})
+
+// Codex R8 F1：結果檔要綁本次目標的集數、集型、播出日。寫稿期間 registry 被改（例：播出日移到下週），
+// CLI 會照新契約正常跑完並給結果——那個結果不是本次目標的驗收，不能算數；稿留待驗、不扣次數。
+test('檢查契約漂移：寫稿期間 registry 播出日被改，結果不算數，稿留待驗', async (t) => {
+  const fx = realFriday(t)
+  let runs = 0
+  const registryFile = path.join(fx.root, 'episode-registry.json')
+  const model = () => {
+    runs += 1
+    fs.writeFileSync(fallbackFile(fx.root, 'fallback-draft.md'), fridayScript)
+    const registry = JSON.parse(fs.readFileSync(registryFile, 'utf8'))
+    registry.episodes.ep62 = { ...registry.episodes.ep62, air_date: '2026-10-16' }
+    fs.writeFileSync(registryFile, JSON.stringify(registry))
+  }
+  const result = await realTick(fx.root, model)
+  assert.equal(result.status, 'FALLBACK_CHECKER_ERROR', JSON.stringify(result))
+  assert.equal(result.pending_verify, true)
+  assert.ok(result.check_issues.some((issue) => issue.includes('檢查契約與本次目標不符')), result.check_issues.join('\n'))
+  assert.equal(runs, 1)
+})
+
+// Codex R8 F2：驗收母體壞掉是輸入問題。舊版當稿不合格重寫、燒光次數，修好輸入也救不回來。
+test('前集開獎名單壞掉：不叫模型、不扣次數、不動稿；修好後回已寫好', async (t) => {
+  const fx = realFriday(t)
+  let runs = 0
+  const model = () => { runs += 1; fs.writeFileSync(fallbackFile(fx.root, 'fallback-draft.md'), fridayScript) }
+  assert.equal((await realTick(fx.root, model)).status, 'FALLBACK_DRAFT_WRITTEN')
+  const register = path.join(fx.root, 'ep60/event-forward-register.json')
+  const original = fs.readFileSync(register, 'utf8')
+  fs.writeFileSync(register, '{broken')
+  const broken = await realTick(fx.root, model)
+  assert.equal(broken.status, 'FALLBACK_INPUT_UNAVAILABLE', JSON.stringify(broken))
+  assert.ok(broken.check_issues.some((issue) => issue.includes('event-forward-register.json')), broken.check_issues.join('\n'))
+  assert.equal(runs, 1, '輸入壞掉不能叫模型')
+  const receipt = JSON.parse(fs.readFileSync(fallbackFile(fx.root, 'receipt.json'), 'utf8'))
+  assert.equal(receipt.status, 'FALLBACK_DRAFT_WRITTEN')
+  assert.equal(receipt.attempts, 1)
+  assert.equal(fs.existsSync(fallbackFile(fx.root, 'fallback-draft.rejected-1.md')), false)
+  fs.writeFileSync(register, original)
+  assert.equal((await realTick(fx.root, model)).status, 'FALLBACK_ALREADY_WRITTEN')
+  assert.equal(runs, 1)
+})
+
+test('一開始就沒有誰先表態榜：先判輸入，完全不叫模型、不留收據', async (t) => {
+  const fx = realFriday(t)
+  fs.rmSync(path.join(fx.root, 'ep62/biaotai-scan.json'))
+  let runs = 0
+  const result = await realTick(fx.root, () => { runs += 1 })
+  assert.equal(result.status, 'FALLBACK_INPUT_UNAVAILABLE', JSON.stringify(result))
+  assert.equal(runs, 0)
+  assert.equal(fs.existsSync(fallbackFile(fx.root, 'receipt.json')), false)
+})
+
+// 檢查器讀的每個輸入都在原料指紋裡，所以輸入檔一改，捷徑就不成立、改由寫稿前的輸入預檢擋下。
+// 捷徑裡的 INPUT_UNAVAILABLE 分支目前被指紋支配（突變 M3 存活的原因），留作防線，不宣稱這條測試驗到它。
+test('已寫好後前集預告檔壞掉：寫稿前輸入預檢擋下，不重寫、收據不動', async (t) => {
+  const fx = realFriday(t)
+  const companion = path.join(fx.root, 'ep60/每週台股大小事/editorial.json')
+  fs.mkdirSync(path.dirname(companion), { recursive: true })
+  fs.writeFileSync(companion, JSON.stringify({ slots: [] }))
+  let runs = 0
+  const model = () => { runs += 1; fs.writeFileSync(fallbackFile(fx.root, 'fallback-draft.md'), fridayScript) }
+  assert.equal((await realTick(fx.root, model)).status, 'FALLBACK_DRAFT_WRITTEN')
+  fs.writeFileSync(companion, '{"slots": "broken"}')
+  const again = await realTick(fx.root, model)
+  assert.equal(again.status, 'FALLBACK_INPUT_UNAVAILABLE', JSON.stringify(again))
+  assert.equal(runs, 1)
+  assert.equal(JSON.parse(fs.readFileSync(fallbackFile(fx.root, 'receipt.json'), 'utf8')).status, 'FALLBACK_DRAFT_WRITTEN')
+})
+
+test('寫稿途中輸入被弄壞：稿存待驗、狀態是輸入不可用；修好後只重驗', async (t) => {
+  const fx = realFriday(t)
+  const register = path.join(fx.root, 'ep60/event-forward-register.json')
+  const original = fs.readFileSync(register, 'utf8')
+  let runs = 0
+  const model = () => {
+    runs += 1
+    fs.writeFileSync(fallbackFile(fx.root, 'fallback-draft.md'), fridayScript)
+    fs.writeFileSync(register, '{broken')
+  }
+  const first = await realTick(fx.root, model)
+  assert.equal(first.status, 'FALLBACK_INPUT_UNAVAILABLE', JSON.stringify(first))
+  assert.equal(first.pending_verify, true)
+  assert.equal(JSON.parse(fs.readFileSync(fallbackFile(fx.root, 'receipt.json'), 'utf8')).status, 'FALLBACK_PENDING_VERIFY')
+  fs.writeFileSync(register, original)
+  const verified = await realTick(fx.root, model)
+  assert.equal(verified.status, 'FALLBACK_DRAFT_WRITTEN', JSON.stringify(verified))
+  assert.equal(runs, 1)
 })

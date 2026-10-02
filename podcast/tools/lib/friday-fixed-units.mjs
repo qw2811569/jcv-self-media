@@ -65,19 +65,65 @@ function mentionedNames(text, names) {
   return names.filter((name) => nameVariants(name).some((variant) => text.includes(variant)))
 }
 
-// 回傳 { applicable, issues, details }。inputs 可注入（測試／手寫稿 CLI）；沒注入就讀正式檔。
+// 驗收母體是否可判：前集開獎名單、預告事件、大小事預告、本集誰先表態榜。這些讀不到或壞掉時，
+// 重寫稿子不會變好——是輸入問題，不是正文問題（Codex R8 F2）。與正文無關，所以先於 heading 定位執行。
+export function fridayInputReadiness({ contract, podcastDir, inputs = null }) {
+  const inputIssues = []
+  const priorFriday = inputs?.priorFriday ?? previousFridayEpisode(podcastDir, contract)
+  // 開獎母體缺檔不能當「沒有要開的獎」：上一個週五的公開主張與預告事件是必備輸入，讀不到就擋。
+  const required = (rel, pick) => {
+    const doc = priorFriday ? readJson(path.join(podcastDir, priorFriday, rel)) : null
+    const value = doc ? pick(doc) : null
+    if (!Array.isArray(value)) inputIssues.push(`讀不到上一個週五（${priorFriday ?? '未知'}）的 ${rel}，無法核對開獎`)
+    return Array.isArray(value) ? value : []
+  }
+  const calls = inputs?.calls ?? required('published-calls.json', (doc) => doc.calls)
+  const events = inputs?.events ?? required('event-forward-register.json', (doc) => doc.events)
+  // 每週台股大小事是 companion 系列，前集沒做就沒有預告可開；有檔才要求 marker。
+  // 「沒做」和「做了但檔壞了」要分開：存在卻讀不到 slots 就擋，不能靜默當成沒有。
+  let previews = inputs?.previews
+  if (!previews) {
+    const companion = priorFriday ? path.join(podcastDir, priorFriday, '每週台股大小事', 'editorial.json') : null
+    if (companion && fs.existsSync(companion)) {
+      const doc = readJson(companion)
+      if (!Array.isArray(doc?.slots)) inputIssues.push(`${priorFriday}/每週台股大小事/editorial.json 存在但讀不到 slots，無法核對大小事開獎`)
+      previews = Array.isArray(doc?.slots) ? doc.slots : []
+    } else previews = []
+  }
+  // 非空母體裡的壞列不能被濾掉當成「沒有義務」：`[{}]` 跟合法的 `[]` 意思不同（Codex R6 新 F2）。
+  const malformed = (rows, label, valid) => rows.forEach((row, i) => {
+    if (!valid(row)) inputIssues.push(`${label} 第 ${i + 1} 列缺身分欄位，無法核對開獎`)
+  })
+  const nonEmptyString = (value) => typeof value === 'string' && value.trim() !== ''
+  malformed(calls, `${priorFriday ?? '上一個週五'}/published-calls.json`, (row) => nonEmptyString(row?.name))
+  malformed(events, `${priorFriday ?? '上一個週五'}/event-forward-register.json`, (row) => nonEmptyString(row?.event_id))
+  malformed(previews, `${priorFriday ?? '上一個週五'}/每週台股大小事 slots`,
+    (row) => nonEmptyString(row?.section) && (row.section !== 'preview' || nonEmptyString(row.event_id)))
+  const scan = inputs?.biaotai
+    ?? readJson(path.join(podcastDir, contract.episodeArg, 'biaotai-scan.json'))
+    ?? readJson(path.join(podcastDir, contract.episodeArg, 'biaotai-preview', 'biaotai-scan.json'))
+  const board = scan ? scanBoard(scan, contract) : null
+  if (!scan) inputIssues.push('「誰先表態」沒有可核對的掃描檔（ep<N>/biaotai-scan.json 或 biaotai-preview/）；先跑 podcast-biaotai-preview')
+  else if (board.error) inputIssues.push(`「誰先表態」掃描檔無效：${board.error}`)
+  return { priorFriday, calls, events, previews, scan, board, inputIssues }
+}
+
+// 回傳 { applicable, issues, inputIssues, details }。inputIssues 也在 issues 裡（舊呼叫端照舊），
+// 讓 CLI 能分辨「輸入讀不到」與「正文不合格」。inputs 可注入（測試／手寫稿 CLI）；沒注入就讀正式檔。
 export function inspectFridayFixedUnits({ script, contract, podcastDir, inputs = null }) {
   if (contract.slotType !== 'fri' || contract.episode < FRIDAY_FIXED_UNIT_FIRST_EPISODE) {
-    return { applicable: false, issues: [], details: null }
+    return { applicable: false, issues: [], inputIssues: [], details: null }
   }
+  const ready = fridayInputReadiness({ contract, podcastDir, inputs })
+  const inputIssues = ready.inputIssues
   const publicText = publicStyleText(script)
   if (publicText.malformed) {
-    return { applicable: true, issues: ['口播稿有未閉合的 HTML 註解或備查區，無法確認週五固定單元'], details: null }
+    return { applicable: true, issues: ['口播稿有未閉合的 HTML 註解或備查區，無法確認週五固定單元', ...inputIssues], inputIssues, details: null }
   }
   const lines = publicText.text.split(/\r?\n/u)
   const segments = selectSegments(lines, contract.type.segment_roles)
   if (segments.length !== 3) {
-    return { applicable: true, issues: ['週五固定單元無法依 canonical 同層級三段 heading（大盤週報／開獎／持倉）定位'], details: null }
+    return { applicable: true, issues: ['週五固定單元無法依 canonical 同層級三段 heading（大盤週報／開獎／持倉）定位', ...inputIssues], inputIssues, details: null }
   }
   const [first, second, third] = segments
   const body = (from, to) => lines.slice(from.index + 1, to.index)
@@ -112,41 +158,8 @@ export function inspectFridayFixedUnits({ script, contract, podcastDir, inputs =
     issues.push(`第一段下週行事曆沒交代：${missingKinds.join('、') || '「下週」'}（四類逐類講，沒有事件就明說沒有）`)
   }
 
-  const priorFriday = inputs?.priorFriday ?? previousFridayEpisode(podcastDir, contract)
-  // 開獎母體缺檔不能當「沒有要開的獎」：上一個週五的公開主張與預告事件是必備輸入，讀不到就擋。
-  const required = (rel, pick) => {
-    const doc = priorFriday ? readJson(path.join(podcastDir, priorFriday, rel)) : null
-    const value = doc ? pick(doc) : null
-    if (!Array.isArray(value)) issues.push(`讀不到上一個週五（${priorFriday ?? '未知'}）的 ${rel}，無法核對開獎`)
-    return Array.isArray(value) ? value : []
-  }
-  const calls = inputs?.calls ?? required('published-calls.json', (doc) => doc.calls)
-  const events = inputs?.events ?? required('event-forward-register.json', (doc) => doc.events)
-  // 每週台股大小事是 companion 系列，前集沒做就沒有預告可開；有檔才要求 marker。
-  // 「沒做」和「做了但檔壞了」要分開：存在卻讀不到 slots 就擋，不能靜默當成沒有。
-  let previews = inputs?.previews
-  if (!previews) {
-    const companion = priorFriday ? path.join(podcastDir, priorFriday, '每週台股大小事', 'editorial.json') : null
-    if (companion && fs.existsSync(companion)) {
-      const doc = readJson(companion)
-      if (!Array.isArray(doc?.slots)) issues.push(`${priorFriday}/每週台股大小事/editorial.json 存在但讀不到 slots，無法核對大小事開獎`)
-      previews = Array.isArray(doc?.slots) ? doc.slots : []
-    } else previews = []
-  }
-  // 非空母體裡的壞列不能被濾掉當成「沒有義務」：`[{}]` 跟合法的 `[]` 意思不同。
-  // 每列都要帶身分欄位，缺了就指名第幾列擋下（Codex R6 新 F2）。
-  const malformed = (rows, label, valid) => rows.forEach((row, i) => {
-    if (!valid(row)) issues.push(`${label} 第 ${i + 1} 列缺身分欄位，無法核對開獎`)
-  })
-  const nonEmptyString = (value) => typeof value === 'string' && value.trim() !== ''
-  malformed(calls, `${priorFriday ?? '上一個週五'}/published-calls.json`, (row) => nonEmptyString(row?.name))
-  malformed(events, `${priorFriday ?? '上一個週五'}/event-forward-register.json`, (row) => nonEmptyString(row?.event_id))
-  malformed(previews, `${priorFriday ?? '上一個週五'}/每週台股大小事 slots`,
-    (row) => nonEmptyString(row?.section) && (row.section !== 'preview' || nonEmptyString(row.event_id)))
-
-  const scan = inputs?.biaotai
-    ?? readJson(path.join(podcastDir, contract.episodeArg, 'biaotai-scan.json'))
-    ?? readJson(path.join(podcastDir, contract.episodeArg, 'biaotai-preview', 'biaotai-scan.json'))
+  const { priorFriday, calls, events, previews, board } = ready
+  issues.push(...inputIssues)
 
   // 3. 上週公開主張逐條開獎：每一檔名字都要出現在第二段。
   const callNames = calls.map((call) => call?.name).filter(Boolean)
@@ -191,14 +204,11 @@ export function inspectFridayFixedUnits({ script, contract, podcastDir, inputs =
   }
 
   // 5. 下週誰先表態：要有單元起點，且至少點到榜上一檔。
+  // 掃描檔缺或無效已在輸入問題裡；這裡只看正文。
   if (!secondBody.includes('誰先表態')) {
     issues.push('第二段缺週五固定單元「誰先表態」')
-  } else if (!scan) {
-    issues.push('「誰先表態」沒有可核對的掃描檔（ep<N>/biaotai-scan.json 或 biaotai-preview/）；先跑 podcast-biaotai-preview')
-  } else {
-    const board = scanBoard(scan, contract)
-    if (board.error) issues.push(`「誰先表態」掃描檔無效：${board.error}`)
-    else if (!board.names.length) {
+  } else if (board && !board.error) {
+    if (!board.names.length) {
       // 空榜的交代要落在「誰先表態」單元裡、而且講的是入榜：第二段別處的「沒有新的交易」不算。
       const unit = secondBody.slice(secondBody.indexOf('誰先表態'), secondBody.indexOf('誰先表態') + 160)
       if (!EMPTY_BOARD.test(unit)) issues.push('「誰先表態」掃描結果是空榜，單元裡要明說這週沒有股票入榜')
@@ -209,6 +219,7 @@ export function inspectFridayFixedUnits({ script, contract, podcastDir, inputs =
   return {
     applicable: true,
     issues,
+    inputIssues,
     details: { prior_friday: priorFriday, calendar_kinds: kinds, weekday_lines: weekdayLines, calls: callNames.length },
   }
 }

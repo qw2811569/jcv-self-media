@@ -96,21 +96,53 @@ const MIN_DRAFT_BYTES = 3000 // 一集口播稿至少數千字；低於這個量
 // 正文 gate 的三態結果：PASS／CONTENT_BLOCK（稿不合格，重寫才有用）／CHECKER_ERROR（檢查器自己壞了：
 // 崩潰、語法錯、逾時、集型設定不適用）。只有 CLI 正常跑完寫出、且綁同一份稿 SHA 的結果檔才算 PASS 或
 // CONTENT_BLOCK；其餘一律 CHECKER_ERROR——不扣寫稿次數、不動稿、不叫模型（Codex R7 新 F1）。
-export function checkDraft(podcastDir, target, draft, { timeoutMs = 60_000 } = {}) {
-  const verdictFile = path.join(path.dirname(draft), `.verdict-${process.pid}-${crypto.randomUUID()}.json`)
+// 跑一次 check-fixed-units 並讀結構化結果。結果必須綁本次目標的集數、集型、播出日（Codex R8 F1：
+// registry 中途被改成另一集型時，同一份稿可能用錯的規則 PASS），稿件模式另綁稿件 bytes SHA。
+function runFixedUnits(podcastDir, target, { draft = null, timeoutMs = 60_000 }) {
+  const dir = draft ? path.dirname(draft) : path.join(podcastDir, target.episodeArg, 'fallback')
+  fs.mkdirSync(dir, { recursive: true })
+  const verdictFile = path.join(dir, `.verdict-${process.pid}-${crypto.randomUUID()}.json`)
+  const mode = draft ? ['--script', draft] : ['--inputs-only']
   const run = spawnSync(process.execPath, [path.join(podcastDir, 'tools/check-fixed-units.mjs'), target.episodeArg,
-    '--script', draft, '--apply-anyway', '--verdict', verdictFile], { cwd: podcastDir, encoding: 'utf8', timeout: timeoutMs })
+    ...mode, '--apply-anyway', '--verdict', verdictFile], { cwd: podcastDir, encoding: 'utf8', timeout: timeoutMs })
   let verdict = null
   try { verdict = JSON.parse(fs.readFileSync(verdictFile, 'utf8')) } catch { verdict = null } finally { fs.rmSync(verdictFile, { force: true }) }
   const detail = { exit: run.status, signal: run.signal ?? null, error: run.error ? String(run.error.code ?? run.error.message) : null,
-    stderr_tail: String(run.stderr ?? '').slice(-2000), verdict_status: verdict?.status ?? null }
-  const bound = verdict?.protocol === 'fixed-units-verdict/v1' && verdict.script_sha256 === sha256File(draft)
-  if (bound && verdict.status === 'PASS' && run.status === 0) return { status: 'PASS', ok: true, issues: [], detail }
-  if (bound && verdict.status === 'CONTENT_BLOCK' && run.status === 1 && Array.isArray(verdict.issues) && verdict.issues.length) {
+    stderr_tail: String(run.stderr ?? '').slice(-2000), verdict_status: verdict?.status ?? null,
+    verdict_identity: verdict ? { episode: verdict.episode, slot_type: verdict.slot_type, air_date: verdict.air_date } : null }
+  const identity = verdict?.protocol === 'fixed-units-verdict/v1' && verdict.episode === target.episodeArg
+    && verdict.slot_type === target.slotType && verdict.air_date === target.airDate
+  const bytes = draft ? verdict?.script_sha256 === sha256File(draft) : verdict?.mode === 'inputs-only'
+  return { verdict: identity && bytes ? verdict : null, run, detail, identityMismatch: Boolean(verdict) && !identity }
+}
+
+function checkerError({ run, detail, identityMismatch }) {
+  const reason = identityMismatch
+    ? `檢查契約與本次目標不符（${JSON.stringify(detail.verdict_identity)}）`
+    : `檢查程式沒有正常跑完（exit ${run.status}${run.signal ? `，signal ${run.signal}` : ''}${detail.error ? `，${detail.error}` : ''}${detail.verdict_status ? `，結果 ${detail.verdict_status}` : ''}）`
+  return { status: 'CHECKER_ERROR', ok: false, detail, issues: [reason] }
+}
+
+const inputUnavailable = (verdict, run, detail) => verdict?.status === 'INPUT_UNAVAILABLE' && run.status === 3
+  && Array.isArray(verdict.issues) && verdict.issues.length
+  ? { status: 'INPUT_UNAVAILABLE', ok: false, issues: verdict.issues, detail } : null
+
+export function checkDraft(podcastDir, target, draft, { timeoutMs = 60_000 } = {}) {
+  const result = runFixedUnits(podcastDir, target, { draft, timeoutMs })
+  const { verdict, run, detail } = result
+  if (verdict?.status === 'PASS' && run.status === 0) return { status: 'PASS', ok: true, issues: [], detail }
+  if (verdict?.status === 'CONTENT_BLOCK' && run.status === 1 && Array.isArray(verdict.issues) && verdict.issues.length) {
     return { status: 'CONTENT_BLOCK', ok: false, issues: verdict.issues, detail }
   }
-  return { status: 'CHECKER_ERROR', ok: false, detail,
-    issues: [`檢查程式沒有正常跑完（exit ${run.status}${run.signal ? `，signal ${run.signal}` : ''}${detail.error ? `，${detail.error}` : ''}${verdict?.status ? `，結果 ${verdict.status}` : ''}）`] }
+  return inputUnavailable(verdict, run, detail) ?? checkerError(result)
+}
+
+// 叫模型之前：驗收母體讀得到嗎？讀不到就不寫稿、不扣額度（Codex R8 F2）。
+export function checkInputs(podcastDir, target, { timeoutMs = 60_000 } = {}) {
+  const result = runFixedUnits(podcastDir, target, { timeoutMs })
+  const { verdict, run, detail } = result
+  if (verdict?.status === 'INPUTS_READY' && run.status === 0) return { status: 'INPUTS_READY', ok: true, issues: [], detail }
+  return inputUnavailable(verdict, run, detail) ?? checkerError(result)
 }
 // 測試替身只回 { ok, issues } 時視為正常跑完的內容結果。
 const verdictOf = (check) => check?.status ?? (check?.ok ? 'PASS' : 'CONTENT_BLOCK')
@@ -160,6 +192,10 @@ export async function runDeadline({ podcastDir = PODCAST_DIR, now = new Date(), 
     if (verdict === 'CHECKER_ERROR') {
       return { status: 'FALLBACK_CHECKER_ERROR', episode: target.episodeArg, draft: rel, check_issues: recheck.issues, checker: recheck.detail ?? null }
     }
+    // 目前檢查器的輸入都在原料指紋裡，輸入一變捷徑就不成立；此分支被指紋支配，留作防線。
+    if (verdict === 'INPUT_UNAVAILABLE') {
+      return { status: 'FALLBACK_INPUT_UNAVAILABLE', episode: target.episodeArg, draft: rel, check_issues: recheck.issues }
+    }
     if (verdict === 'PASS' && prior.status === 'FALLBACK_DRAFT_WRITTEN') {
       return { status: 'FALLBACK_ALREADY_WRITTEN', episode: target.episodeArg, draft: rel }
     }
@@ -169,6 +205,13 @@ export async function runDeadline({ podcastDir = PODCAST_DIR, now = new Date(), 
     if (verdict === 'PASS') return { status: 'FALLBACK_DRAFT_WRITTEN', episode: target.episodeArg, draft: rel, check_issues: [], verified_after_checker_error: true }
     staleIssues = recheck.issues
   }
+  // 驗收母體讀不到時重寫沒用：先判輸入，再談額度與重寫；不 rename 舊稿、不扣次數。
+  const inputs = (deps.checkInputs ?? checkInputs)(podcastDir, target)
+  if (inputs.status === 'INPUT_UNAVAILABLE') {
+    return { status: 'FALLBACK_INPUT_UNAVAILABLE', episode: target.episodeArg, draft: null, check_issues: inputs.issues,
+      ...(staleIssues ? { stale_receipt_issues: staleIssues } : {}) }
+  }
+  // 檢查器自己壞了不代表輸入有問題：照常寫稿，寫完驗不了就存待驗（R7 F1 的語意）。
   const attempts = readJson(receiptFile)?.attempts ?? 0
   if (attempts >= MAX_FALLBACK_ATTEMPTS) {
     return { status: 'FALLBACK_ATTEMPTS_EXHAUSTED', episode: target.episodeArg, attempts, reason: prior?.reason ?? prior?.status ?? null }
@@ -192,6 +235,9 @@ export async function runDeadline({ podcastDir = PODCAST_DIR, now = new Date(), 
       ? 'PREVIEW_ALREADY_WRITTEN'
       : ((deps.biaotai ?? runBiaotaiPreview)(podcastDir, target)?.status ?? null)
     const materials = materialList(podcastDir, target)
+    // 收據記「模型開始寫之前看到的原料」：稿件依據的是這一版。寫稿期間原料若被改（或壞掉後修好），
+    // 下一次比對才分得出要重寫還是只重驗。
+    const inputDigestBefore = fallbackInputDigest(podcastDir, target)
     const brief = path.join(dir, `brief-${attempts + 1}.md`)
     fs.writeFileSync(brief, `${buildBrief(podcastDir, target, materials)}\n`)
     const run = deps.runModel ?? ((briefFile) => runAuthorChild('/bin/bash',
@@ -219,14 +265,15 @@ export async function runDeadline({ podcastDir = PODCAST_DIR, now = new Date(), 
       return { ...base, status: 'FALLBACK_FAILED', draft: size ? path.relative(podcastDir, draft) : null, reason }
     }
     const check = (deps.checkDraft ?? checkDraft)(podcastDir, target, draft)
-    if (verdictOf(check) === 'CHECKER_ERROR') {
-      writeReceipt({ status: 'FALLBACK_PENDING_VERIFY', draft_sha256: sha256File(draft), input_digest: fallbackInputDigest(podcastDir, target),
+    if (['CHECKER_ERROR', 'INPUT_UNAVAILABLE'].includes(verdictOf(check))) {
+      writeReceipt({ status: 'FALLBACK_PENDING_VERIFY', draft_sha256: sha256File(draft), input_digest: inputDigestBefore,
         model_exit: result.code, check_issues: check.issues, checker: check.detail ?? null })
-      return { ...base, status: 'FALLBACK_CHECKER_ERROR', draft: path.relative(podcastDir, draft), check_issues: check.issues,
+      const pendingStatus = verdictOf(check) === 'INPUT_UNAVAILABLE' ? 'FALLBACK_INPUT_UNAVAILABLE' : 'FALLBACK_CHECKER_ERROR'
+      return { ...base, status: pendingStatus, draft: path.relative(podcastDir, draft), check_issues: check.issues,
         checker: check.detail ?? null, pending_verify: true }
     }
     const status = verdictOf(check) === 'PASS' ? 'FALLBACK_DRAFT_WRITTEN' : 'FALLBACK_CHECK_FAILED'
-    writeReceipt({ status, draft_sha256: sha256File(draft), input_digest: fallbackInputDigest(podcastDir, target),
+    writeReceipt({ status, draft_sha256: sha256File(draft), input_digest: inputDigestBefore,
       model_exit: result.code, check_issues: check.issues })
     return { ...base, status, draft: path.relative(podcastDir, draft), check_issues: check.issues }
   } finally {
@@ -237,11 +284,11 @@ export async function runDeadline({ podcastDir = PODCAST_DIR, now = new Date(), 
 async function main() {
   const result = await runDeadline()
   console.log(JSON.stringify(result, null, 2))
-  if (['FALLBACK_DRAFT_WRITTEN', 'FALLBACK_FAILED', 'FALLBACK_CHECK_FAILED', 'FALLBACK_CHECKER_ERROR', 'FALLBACK_GROUP_ALIVE', 'FALLBACK_ATTEMPTS_EXHAUSTED'].includes(result.status)) {
+  if (['FALLBACK_DRAFT_WRITTEN', 'FALLBACK_FAILED', 'FALLBACK_CHECK_FAILED', 'FALLBACK_CHECKER_ERROR', 'FALLBACK_INPUT_UNAVAILABLE', 'FALLBACK_GROUP_ALIVE', 'FALLBACK_ATTEMPTS_EXHAUSTED'].includes(result.status)) {
     const sent = await notifyLaneResult({ podcastDir: PODCAST_DIR, lane: 'deadline', result })
     console.log(`notify: ${sent.action}`)
   }
-  return ['FALLBACK_FAILED', 'FALLBACK_CHECK_FAILED', 'FALLBACK_CHECKER_ERROR', 'FALLBACK_GROUP_ALIVE', 'FALLBACK_ATTEMPTS_EXHAUSTED'].includes(result.status) ? 1 : 0
+  return ['FALLBACK_FAILED', 'FALLBACK_CHECK_FAILED', 'FALLBACK_CHECKER_ERROR', 'FALLBACK_INPUT_UNAVAILABLE', 'FALLBACK_GROUP_ALIVE', 'FALLBACK_ATTEMPTS_EXHAUSTED'].includes(result.status) ? 1 : 0
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
