@@ -44,7 +44,8 @@ test('沒有權威：同 bytes 的別名算一份，但唯一一份也不是已�
   assert.deepEqual(groups, [{ sha256: sha(MLX), bytes: Buffer.byteLength(MLX), paths: ['ep60/EP60.txt', 'ep60/ep60.mlx-turbo.txt'], review_status: 'unknown', provenance: null }])
   assert.throws(() => resolvePriorActualTranscript(f.root, f.contract('61')), (error) => {
     assert.match(error.message, /尚未明文選定（候選 1 份，同 bytes 已合併）/u)
-    assert.ok(error.message.includes(`ep60/EP60.txt＝ep60/ep60.mlx-turbo.txt sha256=${sha(MLX)} review_status=unknown`), error.message)
+    assert.ok(error.message.includes(`ep60/EP60.txt＝ep60/ep60.mlx-turbo.txt sha256=${sha(MLX)} bytes=${Buffer.byteLength(MLX)} review_status=unknown provenance=無`), error.message)
+    assert.ok(error.message.includes('select-prior-transcript.mjs ep60 --list'), error.message)
     return true
   })
   // EP60 以前不回溯收緊：照舊分層直接用。
@@ -58,8 +59,8 @@ test('沒有權威：內容不同的兩份就擋下，列出 SHA 與 review_stat
   f.write('ep60/transcript-receipt.json', receiptFor([['transcript_markdown', 'ep60/ep60-逐字稿.md', MD]]))
   assert.throws(() => resolvePriorActualTranscript(f.root, f.contract('61')), (error) => {
     assert.match(error.message, /尚未明文選定（候選 2 份/u)
-    assert.ok(error.message.includes(`ep60/ep60-逐字稿.md sha256=${sha(MD)} review_status=asr_draft`), error.message)
-    assert.ok(error.message.includes(`ep60/ep60.mlx-turbo.txt sha256=${sha(MLX)} review_status=unknown`), error.message)
+    assert.ok(error.message.includes(`ep60/ep60-逐字稿.md sha256=${sha(MD)} bytes=${Buffer.byteLength(MD)} review_status=asr_draft provenance=ep60/transcript-receipt.json`), error.message)
+    assert.ok(error.message.includes(`ep60/ep60.mlx-turbo.txt sha256=${sha(MLX)} bytes=${Buffer.byteLength(MLX)} review_status=unknown provenance=無`), error.message)
     assert.match(error.message, /select-prior-transcript\.mjs ep60/u)
     return true
   })
@@ -152,11 +153,17 @@ test('CLI：--list 印候選；選定後印 generation 與 review_status', (t) =
 })
 
 
-test('N5 營運流程：唯一候選先擋下→明文選定→research 凍結→之後原檔被改、旁邊多 ASR，writing 讀的仍是凍結那份', (t) => {
+test('N5 營運流程：兩份不同 bytes 先擋下→非產出方選定並讀回→research 凍結→之後原檔被改、旁邊多 ASR，writing 讀的仍是凍結那份', (t) => {
   const f = fixture(t)
   f.write('ep60/ep60-逐字稿.md', MD)
-  assert.throws(() => resolvePriorActualTranscript(f.root, f.contract('61')), /尚未明文選定/u)
-  selectTranscript({ podcastDir: f.root, episode: 'ep60', path: 'ep60/ep60-逐字稿.md', sha256: sha(MD), reason: '唯一一份，ASR 初稿', selectedBy: 'Claude' })
+  f.write('ep60/ep60.mlx-turbo.txt', MLX)
+  f.write('ep60/transcript-receipt.json', receiptFor([['transcript_markdown', 'ep60/ep60-逐字稿.md', MD]]))
+  assert.throws(() => resolvePriorActualTranscript(f.root, f.contract('61')), /尚未明文選定（候選 2 份/u)
+  // 產出方只列候選；由非產出方（這裡是 Codex）看過 exact bytes 後選定，--by 填實際選擇者。
+  selectTranscript({ podcastDir: f.root, episode: 'ep60', path: 'ep60/ep60-逐字稿.md', sha256: sha(MD), reason: '有修正表與時間碼，ASR 初稿', selectedBy: 'Codex' })
+  const readback = readTranscriptAuthority(f.root, 'ep60')
+  assert.deepEqual([readback.generation, readback.path, readback.sha256, readback.bytes, readback.review_status],
+    [1, 'ep60/ep60-逐字稿.md', sha(MD), Buffer.byteLength(MD), 'asr_draft'])
   const chosen = resolvePriorActualTranscript(f.root, f.contract('61'))
   assert.equal(chosen, 'ep60/ep60-逐字稿.md')
   fs.mkdirSync(path.join(f.root, 'ep61/cowork'), { recursive: true })
@@ -202,4 +209,22 @@ test('N7：選擇收據寫出後、指標 link 前故障：同一操作重試會
   assert.deepEqual(fs.readFileSync(path.join(f.root, 'ep60/transcript-selection.g1.json')), selectionBytes, '補完不得重寫選擇收據')
   assert.equal(resolvePriorActualTranscript(f.root, f.contract('61')), 'ep60/ep60.mlx-turbo.txt')
   assert.throws(() => selectTranscript(same), /TRANSCRIPT_AUTHORITY_EXISTS/u)
+})
+
+
+test('H4：中斷後來源或審閱證據漂移，同一操作重試被拒，而且指標不得被建立', (t) => {
+  for (const drift of ['source', 'evidence']) {
+    const f = fixture(t)
+    f.write('ep60/ep60.mlx-turbo.txt', MLX)
+    f.write('ep60/review.md', `聽校\nTRANSCRIPT_SHA256=${sha(MLX)}\n`)
+    const op = { podcastDir: f.root, episode: 'ep60', path: 'ep60/ep60.mlx-turbo.txt', sha256: sha(MLX),
+      reason: 'x', selectedBy: '奎叔', reviewEvidence: 'ep60/review.md' }
+    const link = t.mock.method(fs, 'linkSync', () => { const error = Error('EIO'); error.code = 'EIO'; throw error })
+    assert.throws(() => selectTranscript(op), /EIO/u)
+    link.mock.restore()
+    if (drift === 'source') f.write('ep60/ep60.mlx-turbo.txt', 'new ASR bytes\n')
+    else fs.appendFileSync(path.join(f.root, 'ep60/review.md'), '補一句\n')
+    assert.throws(() => selectTranscript(op), drift === 'source' ? /SELECTED_DRIFT/u : /REVIEW_EVIDENCE_DRIFT/u, drift)
+    assert.equal(fs.existsSync(path.join(f.root, 'ep60/transcript-authority.json')), false, `${drift}：驗不過時不得建立指標`)
+  }
 })

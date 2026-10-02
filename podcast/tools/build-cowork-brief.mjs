@@ -30,7 +30,7 @@ import {
 } from './lib/bound-method-roles.mjs'
 import { hasBoundSourceFreeze, readActiveBoundMethodSnapshots } from './lib/bound-method-snapshots.mjs'
 import {
-  episodeFileNames, listTranscriptCandidates, readTranscriptAuthority, transcriptCandidateTiers,
+  episodeFileNames, formatTranscriptCandidates, listTranscriptCandidates, readTranscriptAuthority, transcriptCandidateTiers,
 } from './lib/transcript-authority.mjs'
 
 export { METHOD_CANONICAL_INPUTS, VOICE_CALIBRATION_INPUTS, BOUND_METHOD_ROLES }
@@ -705,8 +705,9 @@ export function resolvePriorActualTranscript(podcastDir, contract) {
       if (groups.length === 0) continue
       // 只有一份候選也不是已選定：首次消費必須先有明文選擇收據與指標（Codex R9 N5；R8 契約原文）。
       fail(`prior actual transcript ${episode} 尚未明文選定（候選 ${groups.length} 份，同 bytes 已合併），不依檔名猜：`
-        + groups.map((group) => `${group.paths.join('＝')} sha256=${group.sha256} review_status=${group.review_status}`).join('；')
-        + `。選定：node tools/select-prior-transcript.mjs ${episode} --path <path> --sha256 <sha256> --reason <理由> --by <誰>`)
+        + formatTranscriptCandidates(groups)
+        + `。先列候選：node tools/select-prior-transcript.mjs ${episode} --list；`
+        + `非產出方檢視後選定：node tools/select-prior-transcript.mjs ${episode} --path <path> --sha256 <sha256> --reason <理由> --by <實際選擇者>`)
     }
     let names
     try {

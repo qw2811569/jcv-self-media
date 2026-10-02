@@ -136,6 +136,33 @@ function verifyReviewEvidence(root, evidence, selectedSha) {
   }
 }
 
+// 選擇收據本身與它指向的 bytes：schema、選定檔目前的 SHA／bytes、審閱證據。讀權威與補完指標共用，
+// 補完時必須在建立指標「之前」驗過（Codex R10 H4：先 link 再驗，驗不過也已留下一個不可用的指標）。
+function verifySelectionRecord(root, episode, selection, generation) {
+  const selected = selection?.selected
+  if (selection?.schema_version !== TRANSCRIPT_SELECTION_SCHEMA || selection.episode !== episode
+    || selection.generation !== generation || !REVIEW_STATUSES.has(selection.review_status)
+    || typeof selection.reason !== 'string' || !selection.reason.trim()
+    || typeof selection.selected_by !== 'string' || !selection.selected_by.trim()
+    || typeof selected?.path !== 'string' || !selected.path.startsWith(`${episode}/`)
+    || !SHA.test(selected.sha256 ?? '') || !Number.isSafeInteger(selected.bytes)) {
+    throw Error(`TRANSCRIPT_AUTHORITY_SELECTION_INVALID ${episode}`)
+  }
+  const now = identity(root, selected.path)
+  if (!now || now.sha256 !== selected.sha256 || now.bytes !== selected.bytes) {
+    throw Error(`TRANSCRIPT_AUTHORITY_SELECTED_DRIFT ${selected.path}`)
+  }
+  if (selection.review_status === 'human_reviewed') verifyReviewEvidence(root, selection.review_evidence, selected.sha256)
+  else if (selection.review_evidence != null) throw Error(`TRANSCRIPT_AUTHORITY_SELECTION_INVALID ${episode}`)
+  return selected
+}
+
+// 首次消費擋下時、與 --list 揭露同樣五項（Codex R10 H3；R8 §3.1：path／SHA／bytes／provenance／review_status）。
+export function formatTranscriptCandidates(groups) {
+  return groups.map((group) => `${group.paths.join('＝')} sha256=${group.sha256} bytes=${group.bytes}`
+    + ` review_status=${group.review_status} provenance=${group.provenance?.transcript_receipt?.path ?? '無'}`).join('；')
+}
+
 // 有指標就整條鏈驗到底；任何一環不符直接丟出，不退回檔名解析。沒有指標也沒有選擇收據時回 null。
 export function readTranscriptAuthority(podcastDir, episode) {
   const root = path.resolve(podcastDir)
@@ -154,21 +181,7 @@ export function readTranscriptAuthority(podcastDir, episode) {
     throw Error(`TRANSCRIPT_AUTHORITY_POINTER_INVALID ${episode}`)
   }
   const selection = readJsonExact(root, pointer.selection, 'selection')
-  const selected = selection.selected
-  if (selection.schema_version !== TRANSCRIPT_SELECTION_SCHEMA || selection.episode !== episode
-    || selection.generation !== pointer.generation || !REVIEW_STATUSES.has(selection.review_status)
-    || typeof selection.reason !== 'string' || !selection.reason.trim()
-    || typeof selection.selected_by !== 'string' || !selection.selected_by.trim()
-    || typeof selected?.path !== 'string' || !selected.path.startsWith(`${episode}/`)
-    || !SHA.test(selected.sha256 ?? '') || !Number.isSafeInteger(selected.bytes)) {
-    throw Error(`TRANSCRIPT_AUTHORITY_SELECTION_INVALID ${episode}`)
-  }
-  const now = identity(root, selected.path)
-  if (!now || now.sha256 !== selected.sha256 || now.bytes !== selected.bytes) {
-    throw Error(`TRANSCRIPT_AUTHORITY_SELECTED_DRIFT ${selected.path}`)
-  }
-  if (selection.review_status === 'human_reviewed') verifyReviewEvidence(root, selection.review_evidence, selected.sha256)
-  else if (selection.review_evidence != null) throw Error(`TRANSCRIPT_AUTHORITY_SELECTION_INVALID ${episode}`)
+  const selected = verifySelectionRecord(root, episode, selection, pointer.generation)
   return {
     episode, generation: pointer.generation, path: selected.path, sha256: selected.sha256, bytes: selected.bytes,
     review_status: selection.review_status, pointer: pointerId,
@@ -224,6 +237,7 @@ export function selectTranscript({ podcastDir, episode, path: selectedPath, sha2
       || (orphan.review_evidence?.path ?? null) !== (reviewEvidence ?? null)) {
       throw Error(`TRANSCRIPT_AUTHORITY_INCOMPLETE_OTHER_SELECTION ${episode}：已有未完成的選擇 ${orphan.selected.path}，只接受同一操作重試`)
     }
+    verifySelectionRecord(root, episode, orphan, 1)
     linkPointer(root, episode, 1)
     return readTranscriptAuthority(root, episode)
   }
