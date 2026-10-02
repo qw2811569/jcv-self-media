@@ -1,0 +1,14 @@
+file:///Users/chenkuichen/app/test/docs/self-media/lecture/%E6%96%B0%E6%89%8B%E6%8A%95%E8%B3%87%E8%AC%9B%E5%BA%A7/check-owner-status-behavior.mjs:31
+    throw new Error(`${label}: removing its evidence did not make ${id} OPEN`);
+          ^
+
+Error: whole no-path capture block absent: removing its evidence did not make U04/U28 OPEN
+    at assertOpen (file:///Users/chenkuichen/app/test/docs/self-media/lecture/%E6%96%B0%E6%89%8B%E6%8A%95%E8%B3%87%E8%AC%9B%E5%BA%A7/check-owner-status-behavior.mjs:31:11)
+    at run (file:///Users/chenkuichen/app/test/docs/self-media/lecture/%E6%96%B0%E6%89%8B%E6%8A%95%E8%B3%87%E8%AC%9B%E5%BA%A7/check-owner-status-behavior.mjs:128:14)
+    at withTemporaryEdits (file:///Users/chenkuichen/app/test/docs/self-media/lecture/%E6%96%B0%E6%89%8B%E6%8A%95%E8%B3%87%E8%AC%9B%E5%BA%A7/temp-mutation.mjs:99:12)
+    at file:///Users/chenkuichen/app/test/docs/self-media/lecture/%E6%96%B0%E6%89%8B%E6%8A%95%E8%B3%87%E8%AC%9B%E5%BA%A7/check-owner-status-behavior.mjs:120:1
+    at ModuleJob.run (node:internal/modules/esm/module_job:430:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:661:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)
+
+Node.js v24.13.1

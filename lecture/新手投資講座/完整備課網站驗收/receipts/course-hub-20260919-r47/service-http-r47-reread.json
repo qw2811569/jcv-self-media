@@ -1,0 +1,82 @@
+{
+  "release": "R47",
+  "verified_at": "2026-09-19T07:45:54.647Z",
+  "base": "https://34-80-207-76.sslip.io/invest-class/",
+  "routes": [
+    {
+      "route": "course/",
+      "key": "course",
+      "name": "course",
+      "status": 200,
+      "bytes": 12223,
+      "sha256": "94c871fd409e2108715fd16cac88a9cd08425b8bf4b832052a576baf83636370",
+      "body_equal_local": true,
+      "url": "https://34-80-207-76.sslip.io/invest-class/course/",
+      "content_type": "text/html",
+      "local_file": "新手投資講座-課程內容.html",
+      "local_bytes": 12223,
+      "local_sha256": "94c871fd409e2108715fd16cac88a9cd08425b8bf4b832052a576baf83636370"
+    },
+    {
+      "route": "signup/",
+      "key": "signup",
+      "name": "signup",
+      "status": 200,
+      "bytes": 8906,
+      "sha256": "27b04666b3a7750785d96c4399dab3614ed463239d1290c80f938881628029a3",
+      "body_equal_local": true,
+      "url": "https://34-80-207-76.sslip.io/invest-class/signup/",
+      "content_type": "text/html",
+      "local_file": "新手投資講座-報名資訊.html",
+      "local_bytes": 8906,
+      "local_sha256": "27b04666b3a7750785d96c4399dab3614ed463239d1290c80f938881628029a3"
+    },
+    {
+      "route": "host/",
+      "key": "host",
+      "name": "host",
+      "status": 200,
+      "bytes": 9743,
+      "sha256": "31f126306db11bf3b2e616cf2b115d5c7aa50187f004eaf34b7613be5bac8fb1",
+      "body_equal_local": true,
+      "url": "https://34-80-207-76.sslip.io/invest-class/host/",
+      "content_type": "text/html",
+      "local_file": "新手投資講座-講師介紹.html",
+      "local_bytes": 9743,
+      "local_sha256": "31f126306db11bf3b2e616cf2b115d5c7aa50187f004eaf34b7613be5bac8fb1"
+    },
+    {
+      "route": "dashboard/",
+      "key": "dashboard",
+      "name": "dashboard",
+      "status": 200,
+      "bytes": 12367,
+      "sha256": "21af6f4ad4e5917b13ae51579f3c107f7d4034900dad7c8f13de50d5e2ad8da6",
+      "body_equal_local": true,
+      "url": "https://34-80-207-76.sslip.io/invest-class/dashboard/",
+      "content_type": "text/html",
+      "local_file": "新手投資講座-持倉看板.html",
+      "local_bytes": 12367,
+      "local_sha256": "21af6f4ad4e5917b13ae51579f3c107f7d4034900dad7c8f13de50d5e2ad8da6"
+    },
+    {
+      "route": "materials/招生簡章-2026-09-20.pdf",
+      "key": "ad-pdf",
+      "name": "ad-pdf",
+      "status": 200,
+      "bytes": 2515663,
+      "sha256": "12266a5b5e51a596bf7fdb2505ecb497ec669482ecd4f3a65b0d6c8acbb3d540",
+      "body_equal_local": true,
+      "url": "https://34-80-207-76.sslip.io/invest-class/materials/招生簡章-2026-09-20.pdf",
+      "content_type": "application/octet-stream",
+      "local_file": "新手投資講座-招生簡章-2026-09-20.pdf",
+      "local_bytes": 2515663,
+      "local_sha256": "12266a5b5e51a596bf7fdb2505ecb497ec669482ecd4f3a65b0d6c8acbb3d540"
+    }
+  ],
+  "all_http_200": true,
+  "all_body_equal_local": true,
+  "release_id": "04a1989ff7a0ab36cf0070cdf70661ebcfc9d654e78ae0b180eec9caf07af1d5",
+  "rollback_id": "5f3d11b0a2e27c55c115f66dca8eb8f6f4e93c974fb011520cc3fbf6ba560c06",
+  "all_sha_equal_manifest": true
+}

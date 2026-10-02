@@ -1,0 +1,61 @@
+{
+  "receipt": "course-artifact-sync-20260919-r49-native",
+  "generated_at": "2026-09-19T00:00:00+08:00",
+  "generated_by": "Claude Opus 5 · Claude Code native Artifact tool",
+  "tool": "Artifact",
+  "result": "SUCCESS",
+  "artifact": {
+    "uuid_url": "https://claude.ai/code/artifact/145917dc-6c65-412d-a76b-b6b77d9a988a",
+    "short_url": "https://claude.ai/artifact/3WjbBEXSTA64UWSrJWL1Qm",
+    "same_artifact": true,
+    "visibility": "private (owner only)",
+    "sharing_changed": false,
+    "contract_pin": "none",
+    "runtime_capabilities": "none declared"
+  },
+  "source": {
+    "path": "docs/self-media/lecture/新手投資講座/奎叔完整備課-2026-09-15.html",
+    "bytes": 2220590,
+    "sha256": "17f382b67f662e12890198ba4a15afff62ea93bd2aa44ccbc13a7665ea650578",
+    "modified_by_this_round": false,
+    "git_status_after": "path is gitignored (.gitignore:81 /docs/self-media/); nothing staged, nothing committed, nothing pushed",
+    "changed_since_r47": true,
+    "r47_source_bytes": 2215489,
+    "r47_source_sha256": "5d037457c9c5fb7b353e2582e57baf5642f4f89a8ab0be4298a729899ca51006",
+    "delta_bytes_vs_r47": 5101
+  },
+  "pre_publish_read": {
+    "purpose": "tool requires having read the live version before republish",
+    "live_version_id": "1789804560-d651",
+    "note": "this is the version that was overwritten; it is the same version r47 published, so nothing changed the artifact between r47 and r49"
+  },
+  "publish_call": {
+    "action": "publish",
+    "url_passed": "https://claude.ai/code/artifact/145917dc-6c65-412d-a76b-b6b77d9a988a",
+    "file_path": "/Users/chenkuichen/app/test/docs/self-media/lecture/新手投資講座/奎叔完整備課-2026-09-15.html",
+    "label": "R49 native sync",
+    "icon_passed": false,
+    "title_passed": false,
+    "capabilities_passed": false,
+    "contract_passed": false,
+    "comment": "redeploy must not resend icon/title/capabilities so existing values are kept"
+  },
+  "published": {
+    "version_number": 57,
+    "version_id": "1789808622-8629",
+    "previous_version_id": "1789804560-d651",
+    "returned_url": "https://claude.ai/artifact/3WjbBEXSTA64UWSrJWL1Qm",
+    "publish_result_line": "Published /Users/chenkuichen/app/test/docs/self-media/lecture/新手投資講座/奎叔完整備課-2026-09-15.html at https://claude.ai/artifact/3WjbBEXSTA64UWSrJWL1Qm (Version 57)",
+    "body_bytes": 2220960,
+    "body_sha256": "1b2ff050b483c677a6278c2490b2f9f2723f645aab7377edd2c6e1578d709297"
+  },
+  "wrapper": {
+    "measured_this_round": true,
+    "prefix_bytes": 355,
+    "suffix_bytes": 15,
+    "suffix_literal": "\n</body></html>",
+    "total_added_bytes": 370,
+    "source_bytes_altered": 0,
+    "method": "located the source's first 120 bytes inside the readback, sliced source.length bytes from that offset; prefix/suffix lengths are the measured remainders, not assumed constants"
+  }
+}

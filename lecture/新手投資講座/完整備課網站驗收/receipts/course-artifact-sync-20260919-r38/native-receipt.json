@@ -1,0 +1,95 @@
+{
+  "receipt_id": "course-artifact-sync-20260919-r38",
+  "generated_at_local_date": "2026-09-19",
+  "tool": "native Claude Code Artifact tool (action=read / action=publish)",
+  "rounds": 2,
+  "artifact": {
+    "id": "145917dc-6c65-412d-a76b-b6b77d9a988a",
+    "long_url": "https://claude.ai/code/artifact/145917dc-6c65-412d-a76b-b6b77d9a988a",
+    "short_url": "https://claude.ai/artifact/3WjbBEXSTA64UWSrJWL1Qm",
+    "owner": "you",
+    "visibility": "private",
+    "sharing_changed_by_this_round": false,
+    "contract_pin": "none (unchanged across both publishes)",
+    "runtime_capabilities": "none declared (unchanged across both publishes)",
+    "icon_or_title_passed_on_publish": false,
+    "new_artifact_created": false
+  },
+  "pre_publish_state": {
+    "version_id": "1789780243-23e3",
+    "bytes": 2212353,
+    "sha256": "6ae6d35345c7e01631d7141e084dadd9064a9034a7b7978edcf8e3b412bc79f4",
+    "equals_then_current_source": false,
+    "delta_vs_then_source_bytes": 60,
+    "proof_it_was_stale": [
+      "delta was 60 bytes, not the fixed 370-byte platform wrapper (355 prefix + 15 suffix)",
+      "its embedded 原教案 SHA-256 read 74f3f5f546569fe9b27ba2a9f455c1a0e673171439b4741d4226a92e7c393a17; the published body reads 41ff392bb8ef6cd556d2dc5f89559d6d1a028ac3be32751f18902f66b0112cea",
+      "it did not contain the sentence 但看懂產業只告訴你錢往哪裡流，不會直接告訴你今天這個價格買下去會賺多少"
+    ]
+  },
+  "round1_publish": {
+    "version_label": "Version 52",
+    "version_id": "1789782731-0376",
+    "source_bytes": 2212293,
+    "source_sha256": "0227c11ed28c58f68ef92197fe434721362c7ad9ce1da6eaa4346ac60429ec18",
+    "lanes_raw_bytes": 2212663,
+    "lanes_raw_sha256": "a0191198ca4dd307c1fe4b7b7e7b010c892f4887d8a48402a8f1d6dc67e12752",
+    "all_four_lanes_byte_equal_after_wrapper_strip": true,
+    "evidence_dir": "round1-pre-fix/",
+    "note": "this is the state the brief's stated source hash corresponds to; superseded by round 2 after the step-5 fix"
+  },
+  "round2_publish_final": {
+    "version_label": "Version 53",
+    "version_id": "1789782929-a9fc",
+    "source_bytes": 2212525,
+    "source_sha256": "9cb4f25d2bf9d16f09f81c62527503d9e0366e4bdbc23d10b6de532dcdef1b31",
+    "lanes_raw_bytes": 2212895,
+    "lanes_raw_sha256_each": "4344c4e198d264b1b6017c99587ab452c678c4aa500ccf26b96fc506f854f6da",
+    "lanes_stripped_sha256_each": "9cb4f25d2bf9d16f09f81c62527503d9e0366e4bdbc23d10b6de532dcdef1b31",
+    "all_four_lanes_identical": true,
+    "all_four_lanes_byte_equal_after_wrapper_strip": true
+  },
+  "platform_wrapper": {
+    "prefix_bytes": 355,
+    "suffix_bytes": 15,
+    "suffix_literal": "\n</body></html>",
+    "source_bytes_untouched": true,
+    "measured_independently_in_both_rounds": true
+  },
+  "lane_independence_witness": {
+    "problem": "a no-path read saves to tool-results/artifact-<id>-<version>.html — the filename depends only on artifact id + version, so the long-URL and short-URL no-path reads land on the SAME local path and the second silently overwrites the first.",
+    "mitigation_used": "round 2: after lane1's no-path read, the landed file was MOVED into lane1's directory and its absence at the original path was asserted (ls -> 'No such file or directory'). lane2's no-path read then had to recreate that path, which it did (asserted YES). Round 1 used cp followed by rm with the same NO -> YES assertion.",
+    "lane3_lane4": "read with path=index.html and separate out_dir, so they are distinct files by construction; the tool itself returns each file's sha256."
+  },
+  "content_audit_step5": {
+    "gigabyte_2376_unconditional_40pct": false,
+    "gigabyte_note": "all 7 occurrences of +40.00% sit in rows typed 外部橋接／條件 with the condition adjacent (外部目標490 ÷ 條件EPS31.21 = implied 15.70x, explicitly labelled 非本輪選定倍數; year and price-by date not closed). Narrative consistently writes the range 外部情境約39.14–40.00%.",
+    "industry_understanding_sold_as_return_guarantee": false,
+    "industry_note": "§十、接產業波段 carries: 但看懂產業只告訴你錢往哪裡流，不會直接告訴你今天這個價格買下去會賺多少；那是等一下三把尺要算的事.",
+    "findings": [
+      {
+        "id": "F1",
+        "severity": "medium",
+        "status": "FIXED in round 2, republished as Version 53, re-verified on all four lanes",
+        "where": "docs/self-media/lecture/新手投資講座/奎叔完整備課-2026-09-15.html — §對照講座門檻的條件候選籃子（五檔表）and §核心／條件／觀察三層決策表",
+        "claim": "Narrative said 勤誠基準+29.39%；+41.13%只是H2 EPS達H1的1.5倍上行情境，現有資料不支持把它當基準, but both summary tables carried 1,246.21／+41.13% as the row's single headline number and +29.39% appeared in neither table. The student-facing classroom.html already used the correct dual form 勤誠基準+29.39%／上行情境+41.13%, so the lecturer's own tables were the surface lagging behind.",
+        "fix": "Both table rows now carry 基準 1,142.52／+29.39% alongside 上行 1,246.21／+41.13%; in the three-tier table the window, conditional-price and note columns were updated together so no column contradicts another. No new number was invented — 1,142.52 and +29.39% are the 1.25x rung already published in §9/16 價格補件 and in classroom.html.",
+        "arithmetic_check": "883 x 1.2939 = 1,142.5; 1,142.52/883 = 1.29391; 1,246.21/883 = 1.41133; 1,038.83/883 = 1.17648 — the 1.0/1.25/1.5/2.0 ladder is internally consistent."
+      },
+      {
+        "id": "F2",
+        "severity": "low-medium",
+        "status": "OPEN — reported, not auto-decided",
+        "where": "same file — §9/16 價格補件：外部目標只能當條件情境, and the same label in 分享教材/classroom.html and after-class.html",
+        "claim": "The label 基準 is pinned to the 1.25x rung (+29.39%), not 1.0x (+17.65%). This is CONSISTENT across all three surfaces — it is not a contradiction — but no surface states why 1.25x is the baseline, i.e. why the baseline already assumes H2 EPS grows 25% over H1.",
+        "why_not_auto_decided": "which rung counts as 基準 is a research judgement on the user's own numbers, not an A/B call; the 資料誠實鐵律 also bars unilaterally overturning a figure another party has already verified.",
+        "correction_note": "an earlier draft of this receipt claimed two different baselines coexisted in one document. That was too strong: the five-stock table's 1.0倍只有+17.65% is a condition note, not a competing baseline. Corrected here."
+      }
+    ]
+  },
+  "refutations": {
+    "local_checks_all_pass_means_artifact_is_synced": "REFUTED — before this round, local checks said nothing about the live artifact; version 1789780243-23e3 was 60 bytes off the source and carried a different embedded 原教案 SHA-256.",
+    "url_exists_means_latest_version": "REFUTED — both URLs resolved fine while serving stale content. Only a read-back with a byte comparison establishes currency; that is why the deliverable is the stripped sha256, not the URL.",
+    "displaying_40pct_means_unconditional_40pct_upside": "REFUTED for 技嘉 (every cell is row-typed and condition-adjacent). PARTLY UPHELD for 勤誠 before this round: the tables did show a single +41.13% headline that the prose forbade as a baseline — that was F1 and it is now fixed."
+  }
+}

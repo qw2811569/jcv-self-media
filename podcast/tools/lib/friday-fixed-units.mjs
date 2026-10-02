@@ -42,6 +42,7 @@ export function previousFridayEpisode(podcastDir, contract) {
 
 // 有效榜單：綁本集、選股日是本集錄音日、四格欄位都在；`{}` 或別集的檔不能當榜單存在的證明。
 const RANKINGS = ['main_ranking', 'expressed_ranking', 'flow_out_ranking', 'divergence_ranking']
+const EMPTY_BOARD = /沒有[^。；;\n]{0,10}(?:入榜|上榜|名單)|(?:入榜|上榜|名單)[^。；;\n]{0,8}(?:沒有|從缺|是空的)|空榜|從缺/u
 export function scanBoard(scan, contract) {
   if (scan === null || typeof scan !== 'object' || Array.isArray(scan)) return { error: '不是 JSON object' }
   if (scan.episode_contract?.episode !== contract.episodeArg) return { error: `episode_contract.episode 不是 ${contract.episodeArg}` }
@@ -49,7 +50,13 @@ export function scanBoard(scan, contract) {
     return { error: `market_calendar.selection_slot_date 不是本集錄音日 ${contract.registry?.air_date}` }
   }
   if (!RANKINGS.every((key) => Array.isArray(scan[key]))) return { error: `缺四格榜單欄位（${RANKINGS.join('、')}）` }
-  const names = [...new Set(RANKINGS.flatMap((key) => scan[key].map((row) => row?.name).filter(Boolean)))]
+  // 非空的榜要逐列有代號與名稱；壞列不能被過濾成「空榜」。
+  for (const key of RANKINGS) {
+    const bad = scan[key].findIndex((row) => typeof row?.stock_id !== 'string' || !/^\w{4,6}$/u.test(row.stock_id)
+      || typeof row?.name !== 'string' || !row.name.trim())
+    if (bad !== -1) return { error: `${key} 第 ${bad + 1} 列缺有效 stock_id／name` }
+  }
+  const names = [...new Set(RANKINGS.flatMap((key) => scan[key].map((row) => row.name.trim())))]
   return { names }
 }
 
@@ -180,7 +187,9 @@ export function inspectFridayFixedUnits({ script, contract, podcastDir, inputs =
     const board = scanBoard(scan, contract)
     if (board.error) issues.push(`「誰先表態」掃描檔無效：${board.error}`)
     else if (!board.names.length) {
-      if (!/沒有|無/u.test(secondBody)) issues.push('「誰先表態」掃描結果是空榜，正文要明說這週沒有股票入榜')
+      // 空榜的交代要落在「誰先表態」單元裡、而且講的是入榜：第二段別處的「沒有新的交易」不算。
+      const unit = secondBody.slice(secondBody.indexOf('誰先表態'), secondBody.indexOf('誰先表態') + 160)
+      if (!EMPTY_BOARD.test(unit)) issues.push('「誰先表態」掃描結果是空榜，單元裡要明說這週沒有股票入榜')
     } else if (!mentionedNames(secondBody, board.names).length) {
       issues.push(`「誰先表態」正文沒點到榜上任何一檔（${board.names.slice(0, 6).join('、')}）`)
     }

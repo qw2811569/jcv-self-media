@@ -74,7 +74,7 @@
 - **最新窗口證據：** 2026-09-15(Tue) MoneyDJ 指客戶 hub 庫存消化，最快九月下旬新拉貨、Q4 CSP ASIC新品及水冷機櫃貢獻放大。這是有日期的機會，也有先前七八月拉貨未如期的反證，不能把報導預期寫成訂單已認列。[MoneyDJ](https://www.moneydj.com/KMDJ/news/newsviewer.aspx?a=e3c17025-0cf2-427a-9d77-828dea2bad0f)
 - **官方產品佐證：** 公司 2026-06-02(Tue) 公開整機櫃方案，說明從單機箱跨到 rack；證明產品能力，不代替量產營收證據。[公司新聞中心](https://www.chenbro.com/zh-TW/news)
 - **財務：** Q2 EPS11.10、H1 21.83；Q2 營益率24.63%，較 Q1 25.03%略降，但維持較高獲利率。[公司重大訊息原文轉載](https://m.esunsec.com.tw/news/instant-detail.aspx?id=%7B05F90539-D6F3-4153-98C3-BBD2A84D65E9%7D)
-- **估值：** 2026-08-18(Tue) MoneyDJ 載新外資1450目標、19倍，基於2027–2028 EPS；2026-08-19(Wed)時報列兩年度EPS65.69／85.83。1450÷874−1＝**65.90%**，但本輪未拿到原件及跨年權重，不能選其中一年度乘19假裝得出1450。[MoneyDJ／第一銀行轉載](https://wealth.firstbank.com.tw/investment-tips/trend-insight/news/news-detail?id=%7B0846E586-6B77-45EA-BB90-E1B307264561%7D)、[時報／元大轉載](https://www.yuanta.com.tw/eYuanta/securiti/News/GetAPItem?Type=StockTodayNews&id=202608190112040)
+- **估值：** 2026-08-18(Tue) MoneyDJ 載新外資1450目標、19倍，基於2027–2028 EPS；2026-08-19(Wed)時報列兩年度EPS65.69／85.83。以本檔2026-09-15(Tue)凍結收盤874元（見同口徑底表及original-candidates-inputs.json）計，1450÷874−1＝**65.90%**；後續2026-09-16(Wed)收盤883元則為64.21%，兩個價格日分開，但本輪未拿到原件及跨年權重，不能選其中一年度乘19假裝得出1450。[MoneyDJ／第一銀行轉載](https://wealth.firstbank.com.tw/investment-tips/trend-insight/news/news-detail?id=%7B0846E586-6B77-45EA-BB90-E1B307264561%7D)、[時報／元大轉載](https://www.yuanta.com.tw/eYuanta/securiti/News/GetAPItem?Type=StockTodayNews&id=202608190112040)
 - **四因子：** 轉＝機箱升級整機櫃；財＝獲利強、延遲出貨待回補；不是同一產品單純漲價。**恢復機櫃結構件挑戰席**，與雙鴻比較時點、毛利、稀釋股數及現價空間。若Q4拉貨再延，先前便宜判斷會失去支點。
 
 ### 2451 創見：四因子中的「漲」有公司申報，不應被漏掉

@@ -145,3 +145,17 @@ test('通知分類：寫好歸本人；失敗、程序未結束、次數用完�
   assert.equal(classifyLaneResult('deadline', { status: 'FALLBACK_CHECK_FAILED', draft: 'x', check_issues: ['缺'] }).owner, '本人＋Code（備援稿有缺段）')
   assert.equal(classifyLaneResult('deadline', { status: 'GUARD_BUSY' }), null)
 })
+
+// Codex R4 F1：成功之後原料更正（本人補持倉），舊收據不能沿用。
+test('成功後原料更正：第二次自然進入要重寫，不回 ALREADY_WRITTEN', async (t) => {
+  const dir = fixture(t)
+  const { deps: d } = deps(dir)
+  let runs = 0
+  const model = async () => { runs += 1; writeDraft(dir, good); return { code: 0, group_gone: true } }
+  assert.equal((await runDeadline({ podcastDir: dir, now: fridayEvening, deps: { ...d, runModel: model } })).status, 'FALLBACK_DRAFT_WRITTEN')
+  fs.mkdirSync(path.join(dir, 'ep60'), { recursive: true })
+  fs.writeFileSync(path.join(dir, 'ep60', 'holdings-source.md'), '# 持倉更正\n本人 10/02 補充：九月三十日之後另有一筆賣出。\n')
+  const again = await runDeadline({ podcastDir: dir, now: fridayEvening, deps: { ...d, runModel: model } })
+  assert.equal(again.status, 'FALLBACK_DRAFT_WRITTEN')
+  assert.equal(runs, 2, '原料改了要重新寫、重新驗')
+})

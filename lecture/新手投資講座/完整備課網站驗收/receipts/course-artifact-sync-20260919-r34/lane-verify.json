@@ -1,0 +1,101 @@
+{
+  "schema": "lane-verify/1",
+  "round": "R34",
+  "version_id": "1789771826-9a8d",
+  "version_label": "Version 50",
+  "source": {
+    "bytes": 2198101,
+    "sha256": "5b9163b2d5d217ccbec5293ab6b08739f0d420fd90e882d6d113b1b57c1b7488"
+  },
+  "wrapper": {
+    "prefix_bytes": 355,
+    "suffix_bytes": 15
+  },
+  "lanes": {
+    "A_long_pure": {
+      "file": "lanes/laneA-long-pure.html",
+      "dewrapped_file": "lanes/laneA.dewrap.html",
+      "bytes": 2198471,
+      "sha256": "96322e02ee384254b8c0d28534578f3db90abd949ff09eca42ed6a0c38600f0a",
+      "prefix_match": true,
+      "suffix_match": true,
+      "dewrapped_bytes": 2198101,
+      "dewrapped_sha256": "5b9163b2d5d217ccbec5293ab6b08739f0d420fd90e882d6d113b1b57c1b7488",
+      "byte_equal_to_source": true,
+      "cmp_vs_source": "EQUAL",
+      "regenerated_witness": "moved away; path then absent"
+    },
+    "B_short_pure": {
+      "file": "lanes/laneB-short-pure.html",
+      "dewrapped_file": "lanes/laneB.dewrap.html",
+      "bytes": 2198471,
+      "sha256": "96322e02ee384254b8c0d28534578f3db90abd949ff09eca42ed6a0c38600f0a",
+      "prefix_match": true,
+      "suffix_match": true,
+      "dewrapped_bytes": 2198101,
+      "dewrapped_sha256": "5b9163b2d5d217ccbec5293ab6b08739f0d420fd90e882d6d113b1b57c1b7488",
+      "byte_equal_to_source": true,
+      "cmp_vs_source": "EQUAL",
+      "regenerated_witness": "REGENERATED: yes (absent before, present after)"
+    },
+    "C_long_path": {
+      "file": "lanes/C/index.html",
+      "dewrapped_file": "lanes/laneC.dewrap.html",
+      "bytes": 2198471,
+      "sha256": "96322e02ee384254b8c0d28534578f3db90abd949ff09eca42ed6a0c38600f0a",
+      "prefix_match": true,
+      "suffix_match": true,
+      "dewrapped_bytes": 2198101,
+      "dewrapped_sha256": "5b9163b2d5d217ccbec5293ab6b08739f0d420fd90e882d6d113b1b57c1b7488",
+      "byte_equal_to_source": true,
+      "cmp_vs_source": "EQUAL",
+      "regenerated_witness": "own out_dir"
+    },
+    "D_short_path": {
+      "file": "lanes/D/index.html",
+      "dewrapped_file": "lanes/laneD.dewrap.html",
+      "bytes": 2198471,
+      "sha256": "96322e02ee384254b8c0d28534578f3db90abd949ff09eca42ed6a0c38600f0a",
+      "prefix_match": true,
+      "suffix_match": true,
+      "dewrapped_bytes": 2198101,
+      "dewrapped_sha256": "5b9163b2d5d217ccbec5293ab6b08739f0d420fd90e882d6d113b1b57c1b7488",
+      "byte_equal_to_source": true,
+      "cmp_vs_source": "EQUAL",
+      "regenerated_witness": "own out_dir"
+    }
+  },
+  "all_lanes_byte_equal_to_source": true,
+  "independent_files_on_disk": 4,
+  "content_assertions_on_live": {
+    "full-90min-runbook (id)": 1,
+    "候選籃子 (id=candidate-board)": 1,
+    "候選籃子 h3": 1,
+    "七條線同層比較表 (id=seven-line-compare)": 1,
+    "七條線 h3": 1,
+    "三把尺七欄位表 (id=three-rulers-walkthrough)": 1,
+    "三把尺 第⑦列": 1,
+    "四桌實作記錄 (印件 6)": 1,
+    "tiered-decision-table (id)": 1,
+    "真人彩排未執行 句": 1,
+    "三到五檔未證實 句": 1
+  },
+  "table_shapes_on_live": {
+    "seven-line-compare": {
+      "th": 8,
+      "data_rows": 7
+    },
+    "three-rulers-walkthrough": {
+      "th": 6,
+      "data_rows": 7
+    },
+    "印件6 四桌×三輪": {
+      "th": 11,
+      "data_rows": 4
+    },
+    "candidate-board": {
+      "th": 6,
+      "data_rows": 8
+    }
+  }
+}

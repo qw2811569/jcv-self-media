@@ -109,6 +109,16 @@ function recordingReady(podcastDir, episodeArg) {
 
 const MAX_FALLBACK_ATTEMPTS = 2
 const sha256File = (file) => crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex')
+const CHECKER_FILES = ['tools/check-fixed-units.mjs', 'tools/lib/friday-fixed-units.mjs', 'tools/lib/wednesday-sector-board.mjs']
+
+// 成功收據綁「寫稿當下的原料與檢查程式」：原料更正（例如本人補持倉）或檢查程式改版後，舊收據不再有效。
+export function fallbackInputDigest(podcastDir, target) {
+  const entries = [
+    ...materialList(podcastDir, target).map((m) => [m.rel, m.exists ? sha256File(path.join(podcastDir, m.rel)) : null]),
+    ...CHECKER_FILES.map((rel) => [rel, fs.existsSync(path.join(podcastDir, rel)) ? sha256File(path.join(podcastDir, rel)) : null]),
+  ]
+  return crypto.createHash('sha256').update(JSON.stringify(entries)).digest('hex')
+}
 
 export async function runDeadline({ podcastDir = PODCAST_DIR, now = new Date(), deps = {} } = {}) {
   const target = todaysEpisode(podcastDir, now)
@@ -121,7 +131,7 @@ export async function runDeadline({ podcastDir = PODCAST_DIR, now = new Date(), 
   const prior = readJson(receiptFile)
   // 已有稿件只在「同一份 bytes 有通過的驗收收據」時才算寫好；沒收據或失敗收據的舊稿不能二次放行。
   if (fs.existsSync(draft) && fs.statSync(draft).size > 0 && prior?.status === 'FALLBACK_DRAFT_WRITTEN'
-      && prior.draft_sha256 === sha256File(draft)) {
+      && prior.draft_sha256 === sha256File(draft) && prior.input_digest === fallbackInputDigest(podcastDir, target)) {
     return { status: 'FALLBACK_ALREADY_WRITTEN', episode: target.episodeArg, draft: path.relative(podcastDir, draft) }
   }
   const attempts = prior?.attempts ?? 0
@@ -174,7 +184,8 @@ export async function runDeadline({ podcastDir = PODCAST_DIR, now = new Date(), 
     }
     const check = (deps.checkDraft ?? checkDraft)(podcastDir, target, draft)
     const status = check.ok ? 'FALLBACK_DRAFT_WRITTEN' : 'FALLBACK_CHECK_FAILED'
-    writeReceipt({ status, draft_sha256: sha256File(draft), model_exit: result.code, check_issues: check.issues })
+    writeReceipt({ status, draft_sha256: sha256File(draft), input_digest: fallbackInputDigest(podcastDir, target),
+      model_exit: result.code, check_issues: check.issues })
     return { ...base, status, draft: path.relative(podcastDir, draft), check_issues: check.issues }
   } finally {
     if (!keepGuard) (deps.release ?? releaseGuard)({ podcastDirArg: podcastDir, episodeArg: target.episodeArg, token: guard.token })

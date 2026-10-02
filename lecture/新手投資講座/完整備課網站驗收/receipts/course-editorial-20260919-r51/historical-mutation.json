@@ -1,0 +1,20 @@
+{
+  "method": "Execute exact checkHistoricalTarget function from shipped seam gate against final rendered pages and isolated in-memory mutants",
+  "results": [
+    {
+      "file": "奎叔完整備課-2026-09-15.html",
+      "baseline": "PASS",
+      "mutations_killed": 1
+    },
+    {
+      "file": "分享教材/after-class.html",
+      "baseline": "PASS",
+      "mutations_killed": 1
+    },
+    {
+      "file": "分享教材/classroom.html",
+      "baseline": "PASS",
+      "mutations_killed": 1
+    }
+  ]
+}

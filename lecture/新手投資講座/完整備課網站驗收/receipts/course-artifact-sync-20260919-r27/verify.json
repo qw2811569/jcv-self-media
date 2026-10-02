@@ -1,0 +1,71 @@
+{
+  "source": {
+    "path": "/Users/chenkuichen/app/test/docs/self-media/lecture/新手投資講座/奎叔完整備課-2026-09-15.html",
+    "bytes": 2134608,
+    "sha256": "8ab54dc035de37ba27083a9ccdc80ec5a7867ddc88121e61cf231958f2b09d37"
+  },
+  "lanes": [
+    {
+      "lane": "long-url + path=index.html",
+      "file": "read-long-path/index.html",
+      "raw_bytes": 2134978,
+      "raw_sha256": "75a1a74a5debc2fbd5698ec329cfc769385aaaa009dea58fbaa719274de32bba",
+      "source_sequence_found": true,
+      "source_offset": 355,
+      "body_bytes": 2134608,
+      "body_sha256": "8ab54dc035de37ba27083a9ccdc80ec5a7867ddc88121e61cf231958f2b09d37",
+      "body_equals_source_bytewise": true,
+      "wrapper_prefix_bytes": 355,
+      "wrapper_suffix_bytes": 15,
+      "wrapper_prefix_sha256": "e31337138497e60f14bd7cf04bac72f75eec8a64666fcbee2b21afb15bc08f02",
+      "wrapper_suffix_utf8": "\n</body></html>"
+    },
+    {
+      "lane": "short-url + path=index.html",
+      "file": "read-short-path/index.html",
+      "raw_bytes": 2134978,
+      "raw_sha256": "75a1a74a5debc2fbd5698ec329cfc769385aaaa009dea58fbaa719274de32bba",
+      "source_sequence_found": true,
+      "source_offset": 355,
+      "body_bytes": 2134608,
+      "body_sha256": "8ab54dc035de37ba27083a9ccdc80ec5a7867ddc88121e61cf231958f2b09d37",
+      "body_equals_source_bytewise": true,
+      "wrapper_prefix_bytes": 355,
+      "wrapper_suffix_bytes": 15,
+      "wrapper_prefix_sha256": "e31337138497e60f14bd7cf04bac72f75eec8a64666fcbee2b21afb15bc08f02",
+      "wrapper_suffix_utf8": "\n</body></html>"
+    },
+    {
+      "lane": "long-url no path (page read)",
+      "file": "read-long-nopath/raw.html",
+      "raw_bytes": 2134978,
+      "raw_sha256": "75a1a74a5debc2fbd5698ec329cfc769385aaaa009dea58fbaa719274de32bba",
+      "source_sequence_found": true,
+      "source_offset": 355,
+      "body_bytes": 2134608,
+      "body_sha256": "8ab54dc035de37ba27083a9ccdc80ec5a7867ddc88121e61cf231958f2b09d37",
+      "body_equals_source_bytewise": true,
+      "wrapper_prefix_bytes": 355,
+      "wrapper_suffix_bytes": 15,
+      "wrapper_prefix_sha256": "e31337138497e60f14bd7cf04bac72f75eec8a64666fcbee2b21afb15bc08f02",
+      "wrapper_suffix_utf8": "\n</body></html>"
+    },
+    {
+      "lane": "short-url no path (page read)",
+      "file": "read-short-nopath/raw.html",
+      "raw_bytes": 2134978,
+      "raw_sha256": "75a1a74a5debc2fbd5698ec329cfc769385aaaa009dea58fbaa719274de32bba",
+      "source_sequence_found": true,
+      "source_offset": 355,
+      "body_bytes": 2134608,
+      "body_sha256": "8ab54dc035de37ba27083a9ccdc80ec5a7867ddc88121e61cf231958f2b09d37",
+      "body_equals_source_bytewise": true,
+      "wrapper_prefix_bytes": 355,
+      "wrapper_suffix_bytes": 15,
+      "wrapper_prefix_sha256": "e31337138497e60f14bd7cf04bac72f75eec8a64666fcbee2b21afb15bc08f02",
+      "wrapper_suffix_utf8": "\n</body></html>"
+    }
+  ],
+  "all_four_body_equal_source": true,
+  "all_four_raw_sha_identical": true
+}

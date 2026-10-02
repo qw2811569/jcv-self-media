@@ -1,0 +1,99 @@
+{
+  "round": "course-mobile-20260919-r46",
+  "release": "R46",
+  "source_release": "R46",
+  "verified_at": "2026-09-19T05:51:23.023Z",
+  "base": "https://34-80-207-76.sslip.io/invest-class/materials/",
+  "viewport": {
+    "width": 390,
+    "height": 844,
+    "isMobile": true,
+    "deviceScaleFactor": 2
+  },
+  "routes": [
+    {
+      "route": "course-hub.html",
+      "key": "course_hub",
+      "status": 200,
+      "bytes": 6441,
+      "sha256": "4c6c1018cc27334a0383daa11ae37e4ddc37e0292b9e7e2eec3dd5abaaf4295e",
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "imageCount": 0,
+      "brokenImages": 0,
+      "page_errors": []
+    },
+    {
+      "route": "arrival.html",
+      "key": "arrival",
+      "status": 200,
+      "bytes": 2763,
+      "sha256": "9e80d5a3c641c48d6f399c612ea21f9834fff3509350f6a5986918f8a1886722",
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "imageCount": 0,
+      "brokenImages": 0,
+      "page_errors": []
+    },
+    {
+      "route": "classroom.html",
+      "key": "classroom",
+      "status": 200,
+      "bytes": 2336289,
+      "sha256": "7c1b8b9d90d70018f7a259c17b64ebfdd9e545d99b2e1de9cc6842ad567a61bc",
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "imageCount": 10,
+      "brokenImages": 0,
+      "page_errors": []
+    },
+    {
+      "route": "after-class.html",
+      "key": "after_class",
+      "status": 200,
+      "bytes": 2077044,
+      "sha256": "b1987478f20fa7e9d9ff46fc2e70a4db32043a9d7fb943c44635123db149dce3",
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "imageCount": 8,
+      "brokenImages": 0,
+      "page_errors": []
+    },
+    {
+      "route": "market-observer.html",
+      "key": "market_observer",
+      "status": 200,
+      "bytes": 1917235,
+      "sha256": "ed249ca9aeaeb2e119b33c7986dcfd5e06449f0ea30424ffa9161b7e2c0ce53e",
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "imageCount": 0,
+      "brokenImages": 0,
+      "page_errors": []
+    },
+    {
+      "route": "pen-market-game.html",
+      "key": "game_projection",
+      "status": 200,
+      "bytes": 35596,
+      "sha256": "5fd26976ad309e0ac551c79fdd88b6c3a2925c1d827a7144e58424e2c44ef0f2",
+      "scrollWidth": 435,
+      "clientWidth": 390,
+      "imageCount": 0,
+      "brokenImages": 0,
+      "page_errors": []
+    }
+  ],
+  "claim": "live VM Chromium mobile emulation; not iPhone Safari hardware, projector, cross-account viewer or human rehearsal",
+  "all_http_200": true,
+  "all_sha_equal_manifest": true,
+  "all_images_loaded": true,
+  "horizontal_overflow": [
+    {
+      "route": "pen-market-game.html",
+      "scrollWidth": 435,
+      "clientWidth": 390
+    }
+  ],
+  "result": "PASS"
+}

@@ -1,0 +1,113 @@
+{
+  "receipt_id": "course-artifact-sync-20260919-r46",
+  "date": "2026-09-19",
+  "tool": "native Claude Code Artifact tool (action: read / publish)",
+  "http_or_curl_used": false,
+  "artifact": {
+    "id": "145917dc-6c65-412d-a76b-b6b77d9a988a",
+    "long_url": "https://claude.ai/code/artifact/145917dc-6c65-412d-a76b-b6b77d9a988a",
+    "short_url": "https://claude.ai/artifact/3WjbBEXSTA64UWSrJWL1Qm",
+    "created_new_artifact": false,
+    "sharing_changed": false,
+    "title_changed": false,
+    "icon_passed": false,
+    "capabilities_passed": false,
+    "contract_passed": false
+  },
+  "source": {
+    "path": "docs/self-media/lecture/新手投資講座/奎叔完整備課-2026-09-15.html",
+    "bytes": 2212478,
+    "sha256": "3a234320e928cab2c74daee3f6b1af7b8ea0d520b4ab50cc6c9bb8630f000340",
+    "modified_by_this_task": false
+  },
+  "before": {
+    "version_label": "Version 54",
+    "version_id": "1789783843-3a51",
+    "unwrapped_bytes": 2212646,
+    "unwrapped_sha256": "6a774ee81e2e8951d04b2cafdbebb296b832148f2fc3a94735ffaf8fe8ddbd4a",
+    "matched_local_source": false
+  },
+  "after": {
+    "version_label": "Version 55",
+    "version_id": "1789795683-fc86",
+    "publish_result_line": "Published /Users/chenkuichen/app/test/docs/self-media/lecture/新手投資講座/奎叔完整備課-2026-09-15.html at https://claude.ai/artifact/3WjbBEXSTA64UWSrJWL1Qm (Version 55)"
+  },
+  "platform_wrapper": {
+    "prefix_bytes": 355,
+    "suffix_bytes": 15,
+    "source_bytes_untouched": true,
+    "note": "readback raw = 355-byte platform head + source bytes verbatim + 15-byte tail; no other transformation"
+  },
+  "four_route_readback": {
+    "A_long_nopath": {
+      "raw_bytes": 2212848,
+      "raw_sha256": "49bdfb6bfccd163344b67691a2d2e940ddfaf4703aad466a83292f5979c3d706",
+      "unwrapped_bytes": 2212478,
+      "unwrapped_sha256": "3a234320e928cab2c74daee3f6b1af7b8ea0d520b4ab50cc6c9bb8630f000340",
+      "byte_identical_to_source": true
+    },
+    "B_short_nopath": {
+      "raw_bytes": 2212848,
+      "raw_sha256": "49bdfb6bfccd163344b67691a2d2e940ddfaf4703aad466a83292f5979c3d706",
+      "unwrapped_bytes": 2212478,
+      "unwrapped_sha256": "3a234320e928cab2c74daee3f6b1af7b8ea0d520b4ab50cc6c9bb8630f000340",
+      "byte_identical_to_source": true
+    },
+    "C_long_path_index": {
+      "raw_bytes": 2212848,
+      "raw_sha256": "49bdfb6bfccd163344b67691a2d2e940ddfaf4703aad466a83292f5979c3d706",
+      "unwrapped_bytes": 2212478,
+      "unwrapped_sha256": "3a234320e928cab2c74daee3f6b1af7b8ea0d520b4ab50cc6c9bb8630f000340",
+      "byte_identical_to_source": true
+    },
+    "D_short_path_index": {
+      "raw_bytes": 2212848,
+      "raw_sha256": "49bdfb6bfccd163344b67691a2d2e940ddfaf4703aad466a83292f5979c3d706",
+      "unwrapped_bytes": 2212478,
+      "unwrapped_sha256": "3a234320e928cab2c74daee3f6b1af7b8ea0d520b4ab50cc6c9bb8630f000340",
+      "byte_identical_to_source": true
+    }
+  },
+  "all_four_byte_identical_to_source": true,
+  "independence_evidence": {
+    "issue": "no-path reads of the long and short URL write to the SAME local tool-results filename (artifact-<id>-<version>.html), so a naive four-file diff can silently compare one file twice",
+    "mitigation": [
+      "A copied to raw/A-long-nopath.html before the short-URL read ran",
+      "tool-results mtime moved 1789795693 -> 1789795716 across the short-URL read: that path was rewritten inside the read window. WEAKER witness — inode was not captured and the stronger mv / \"No such file\" / reappears method was not used",
+      "path reads used distinct out_dir (raw/C-long-path, raw/D-short-path), so C and D are genuinely separate files"
+    ],
+    "discriminating_power": "C and D (path reads with distinct out_dir) carry it: genuinely separate files, sha256 returned by the tool result itself"
+  },
+  "raw_files": [
+    "raw/PRE-v54-long-nopath.html",
+    "raw/A-long-nopath.html",
+    "raw/B-short-nopath.html",
+    "raw/C-long-path/index.html",
+    "raw/D-short-path/index.html"
+  ],
+  "outcome": "PUBLISHED_AND_VERIFIED",
+  "status": "PUBLISHED_AND_VERIFIED",
+  "published": true,
+  "session_model": "claude-opus-5",
+  "operator_model": "claude-opus-5",
+  "effort": "high",
+  "publish": {
+    "action": "publish with url (in-place update, same artifact)",
+    "new_version_label": "Version 55",
+    "new_version_id": "1789795683-fc86",
+    "published_raw_bytes": 2212848,
+    "published_raw_sha256": "49bdfb6bfccd163344b67691a2d2e940ddfaf4703aad466a83292f5979c3d706"
+  },
+  "readback": {
+    "all_four_body_equal_source_bytewise": true,
+    "lane_count": 4,
+    "version_id": "1789795683-fc86"
+  },
+  "source_of_truth": {
+    "path": "docs/self-media/lecture/新手投資講座/奎叔完整備課-2026-09-15.html",
+    "bytes": 2212478,
+    "sha256": "3a234320e928cab2c74daee3f6b1af7b8ea0d520b4ab50cc6c9bb8630f000340",
+    "modified_this_round": false,
+    "sha256_reverified_after_publish": "3a234320e928cab2c74daee3f6b1af7b8ea0d520b4ab50cc6c9bb8630f000340"
+  }
+}

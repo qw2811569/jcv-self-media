@@ -1,0 +1,17 @@
+{
+  "release_id": "b42eddcd6f93af56ae366453404decacd9a9cafae6e4843aa236851207f3b0d8",
+  "baseline_release": "55f9738f6d7f1e12181de947e3901bb82f632232f05debcf2113adef0cb1548d",
+  "payload_sha256": "b6365a1c23416a7a3a5c2ab36c545b3a8b37f56cafe7751cfb41e04e1b4196b4",
+  "manifest_sha256": "d081b82fa5e1a2877bef18ca0d8501748944eb28a5fd007f1f4afb4522ef4539",
+  "current": "/var/www/invest-class-public/releases/b42eddcd6f93af56ae366453404decacd9a9cafae6e4843aa236851207f3b0d8",
+  "local_manifest": [
+    "64963399177d3e89c3d7a2028cb64c707fe06a392ec26f46085df92acc7fc7bd  materials/course-hub.html",
+    "7e1b7c293e5781ebd0c226d59e0fcf7183919c3029ed43c96d3c97eecad90539  materials/after-class.html",
+    "8a098c3d8809ee8695fdaa61b897d8502200ab2dd426c6083a443368bafd6767  materials/招生簡章-2026-09-20.pdf",
+    "94c871fd409e2108715fd16cac88a9cd08425b8bf4b832052a576baf83636370  course/index.html",
+    "27b04666b3a7750785d96c4399dab3614ed463239d1290c80f938881628029a3  signup/index.html",
+    "bb94db34e3c691b9162688ab2b103cb6f513ea38d3ee144d8c41a5d3acc2311d  host/index.html",
+    "21af6f4ad4e5917b13ae51579f3c107f7d4034900dad7c8f13de50d5e2ad8da6  dashboard/index.html"
+  ],
+  "local_payload_sha256": "b6365a1c23416a7a3a5c2ab36c545b3a8b37f56cafe7751cfb41e04e1b4196b4"
+}

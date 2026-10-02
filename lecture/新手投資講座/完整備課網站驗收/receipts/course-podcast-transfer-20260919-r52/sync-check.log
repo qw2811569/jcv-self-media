@@ -1,0 +1,13 @@
+{
+  "result": "PASS",
+  "checks": 46,
+  "current_release": "R51 (published content R47; local content R47)",
+  "matrix": "U01-U70",
+  "open_boundaries": [
+    "research-40-50",
+    "human-rehearsal",
+    "projector",
+    "real-mobile-device",
+    "cross-account-viewer"
+  ]
+}

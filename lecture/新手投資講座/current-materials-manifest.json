@@ -1,0 +1,474 @@
+{
+  "version": "R88",
+  "updated": "2026-09-21",
+  "entry": "9月20日-奎叔備課新版入口.md",
+  "public_release": "R88",
+  "public_release_receipt": "完整備課網站驗收/2026-09-25-map-sync/live-http-r127-map-sync-reread.json",
+  "private_artifact": {
+    "url": "https://claude.ai/artifact/3WjbBEXSTA64UWSrJWL1Qm",
+    "long_url": "https://claude.ai/code/artifact/145917dc-6c65-412d-a76b-b6b77d9a988a",
+    "same_artifact_both_urls": true,
+    "version": "Version 96",
+    "version_id": "1789939414-6108",
+    "readback_sha256": "f8e8cf43733a4dd0ff14801b65cc0947ac97dc8561c5fc0a3d27ddab4cb0466e",
+    "source_bytes": 2539854,
+    "sync_status": "PUBLISHED_AND_VERIFIED",
+    "last_verified_source_sha256": "f8e8cf43733a4dd0ff14801b65cc0947ac97dc8561c5fc0a3d27ddab4cb0466e",
+    "last_verified_source_bytes": 2539854,
+    "current_source_sha256": "f8e8cf43733a4dd0ff14801b65cc0947ac97dc8561c5fc0a3d27ddab4cb0466e",
+    "current_source_bytes": 2539854,
+    "current_source_status": "R123 native Artifact Version 96 independently read through long and short URLs; core byte verified",
+    "native_receipt": "完整備課網站驗收/2026-09-21-R123/native/native-receipt.json",
+    "session_model": "claude-opus-5",
+    "receipt_round": "R123",
+    "native_receipt_archive": "完整備課網站驗收/2026-09-21-R123/native/",
+    "native_receipt_tmp": null,
+    "session_effort": "high",
+    "effort_receipt": "完整備課網站驗收/receipts/course-artifact-sync-20260919-r29/cli-effort-receipt.json",
+    "published_source_sha256": "f8e8cf43733a4dd0ff14801b65cc0947ac97dc8561c5fc0a3d27ddab4cb0466e",
+    "published_source_bytes": 2539854,
+    "published_version": "Version 96",
+    "published_version_id": "1789939414-6108",
+    "published_content_release": "R88",
+    "last_sync_receipt": "完整備課網站驗收/2026-09-21-R123/native/native-receipt.json",
+    "current_source_release": "R88",
+    "native_receipt_history": [
+      {
+        "round": "R61",
+        "receipt": "完整備課網站驗收/2026-09-19-R61/native/native-receipt.json",
+        "version": "Version 68",
+        "version_id": "1789832631-136d",
+        "source_sha256": "1ad5f10ea611f9d7b45c29fdeda370ac644923e42a4f23407bef54b2a3e814b8"
+      },
+      {
+        "round": "R62",
+        "receipt": "完整備課網站驗收/2026-09-19-R62/native/native-receipt.json",
+        "version": "Version 69",
+        "version_id": "1789833456-33b1",
+        "source_sha256": "8b3cb38231824de01ef585f985f2527ac569b83cd1c02e13f692317218b20ae7"
+      },
+      {
+        "round": "R62b",
+        "receipt": "完整備課網站驗收/2026-09-19-R62b-VM-publish/native/native-receipt.json",
+        "version": "Version 70",
+        "version_id": "1789834029-674b",
+        "source_sha256": "ebc3f7023f4b762e0e8886cedc9396726dfd9cb15337a25bd956c79b07925897"
+      },
+      {
+        "version": "Version 71",
+        "version_id": "1789836149-b6af",
+        "native_receipt": "完整備課網站驗收/2026-09-20-R64/native/native-receipt.json",
+        "published_source_sha256": "b74f10296edbab848133047bb8005f9f267241cd9539cabda25ef52c3438c090",
+        "published_source_bytes": 3378938
+      },
+      {
+        "round": "R65",
+        "receipt": "完整備課網站驗收/2026-09-20-R65/native/native-receipt.json",
+        "version": "Version 72",
+        "version_id": "1789837872-7471",
+        "source_sha256": "1cf0628f650859278b4e6b7a4657e0d81731253ddaaaf64d4f65a6a81db5fb2e"
+      },
+      {
+        "round": "R66",
+        "receipt": "完整備課網站驗收/2026-09-20-R66/native/native-receipt.json",
+        "version": "Version 73",
+        "version_id": "1789841242-4ea8",
+        "source_sha256": "c103b885627543530ca527b46728959e9d2eb0b318c2ff0ac471498a2318ff23"
+      },
+      {
+        "round": "R69",
+        "receipt": "完整備課網站驗收/2026-09-20-R69/native/native-receipt.json",
+        "version": "Version 74",
+        "version_id": "1789844600-41e8",
+        "source_sha256": "f3954d187709ecb4e2ab2e5b86168fa71cd943915cfa09d3409041d37a7f4738"
+      },
+      {
+        "round": "R70",
+        "receipt": "完整備課網站驗收/2026-09-20-R70/native/native-receipt.json",
+        "version": "Version 76",
+        "version_id": "1789845451-22b3",
+        "source_sha256": "460b1908d6b9dc94624b406444b64f0a14cbc78bcc828e6c69202a75f39dce3c"
+      },
+      {
+        "round": "R71",
+        "receipt": "完整備課網站驗收/2026-09-20-R71/native/native-receipt.json",
+        "version": "Version 77",
+        "version_id": "1789846870-52eb",
+        "source_sha256": "14dc776fc338d113ae076a1105084008bee5209d2a674efb94fd7a2872bb66fe"
+      },
+      {
+        "round": "R72",
+        "receipt": "完整備課網站驗收/2026-09-20-R72/native/native-receipt.json",
+        "version": "Version 78",
+        "version_id": "1789848334-1746",
+        "source_sha256": "ac34b79f6e643975a99a334175be10bdfe55ac0a4a5802444b73505ad211bf44"
+      },
+      {
+        "round": "R73",
+        "version": "Version 79",
+        "version_id": "1789849809-4235",
+        "source_sha256": "52cf6333e3abcf9321e1e98263450632c709aeb6401182564eec008fde69aaca"
+      },
+      {
+        "round": "R74",
+        "version": "Version 80",
+        "version_id": "1789851705-121b",
+        "source_sha256": "a8ab10135656108578b75b2875e82bcf6162eebbf7c862ac17d004ccaa00ac1c"
+      },
+      {
+        "round": "R75",
+        "version": "Version 81",
+        "version_id": "1789852965-f043",
+        "source_sha256": "c192a40177ae235b7b467490d94f98bd6f3e3f59149e0c421dc4c6ad3b77d795"
+      },
+      {
+        "round": "R76",
+        "version": "Version 82",
+        "version_id": "1789856774-4d73",
+        "source_sha256": "7159b6357afe8b64aed1176ad7d6be93237279d8d5d884523c5209657fa6bbe5"
+      },
+      {
+        "round": "R77",
+        "version": "Version 83",
+        "version_id": "1789858011-c9b8",
+        "receipt": "完整備課網站驗收/2026-09-20-R77/native/native-receipt.json",
+        "source_sha256": "b63497a48388f587a1cc7c5b534dc590ab7a103b75819f79f0f4a3e48881fd98"
+      },
+      {
+        "round": "R78",
+        "receipt": "完整備課網站驗收/2026-09-20-R78/native/native-receipt.json",
+        "version": "Version 84",
+        "version_id": "1789859992-d947",
+        "source_sha256": "2e05f76477f709a2579bd2440f21726628e9dfced4ecf8133de2c9f44213bcb4"
+      },
+      {
+        "round": "R79",
+        "receipt": "完整備課網站驗收/2026-09-20-R79/native/native-receipt.json",
+        "version": "Version 85",
+        "version_id": "1789862271-248d",
+        "source_sha256": "f1eb4e3c9766d916300d2d06abd0832097baa0adffea92b9ac2e6dc2992cbe46"
+      },
+      {
+        "round": "R79b",
+        "version": "Version 86",
+        "version_id": "1789862670-5c5b",
+        "receipt": "完整備課網站驗收/2026-09-20-R79b/native/native-receipt.json",
+        "source_sha256": "110905c7a491dd6802be596b166bce1f3458666b753f1d8ff50a97aa237b8007"
+      },
+      {
+        "round": "R80",
+        "version": "Version 87",
+        "version_id": "1789865218-6ab2",
+        "receipt": "完整備課網站驗收/2026-09-20-R80/native/native-receipt.json",
+        "source_sha256": "b61f136c29bf7b98a5a85f43bff7866f4abfbbd89945f50848b6e811338bb3a6"
+      },
+      {
+        "round": "R81",
+        "version": "Version 88",
+        "version_id": "1789867519-1515",
+        "receipt": "完整備課網站驗收/2026-09-20-R81/native/native-receipt.json",
+        "source_sha256": "984e324d6ee27ce7a8333da7cec1d7cbaae393ed8981665e609ed9983f4215ae"
+      },
+      {
+        "round": "R83",
+        "version": "Version 89",
+        "version_id": "1789871469-64f3",
+        "receipt": "完整備課網站驗收/2026-09-20-R83/native/native-receipt.json",
+        "source_sha256": "f2160b3d1a29b4b0495bcf5f4828fed47979d01b0423f895853a7eb3f3797916"
+      },
+      {
+        "round": "R86",
+        "version": "Version 92",
+        "version_id": "1789882119-b2a5",
+        "published_source_sha256": "3ab192fe1af1a7381913f3a8fca30dedf211289aa79e99e0e3b08a3b4f07eb69",
+        "native_receipt": "完整備課網站驗收/2026-09-20-R86/native/native-receipt.json"
+      },
+      {
+        "round": "R87",
+        "version": "Version 93",
+        "version_id": "1789882773-73a6",
+        "source_sha256": "5172d89ac577d6893f4fb959b67cc0b63769e5f321b704fb0e9b2dd0b21197dd",
+        "receipt": "完整備課網站驗收/2026-09-20-R87/native/native-receipt.json"
+      },
+      {
+        "round": "R123",
+        "receipt": "完整備課網站驗收/2026-09-21-R123/native/native-receipt.json",
+        "version": "Version 96",
+        "version_id": "1789939414-6108",
+        "source_sha256": "f8e8cf43733a4dd0ff14801b65cc0947ac97dc8561c5fc0a3d27ddab4cb0466e"
+      }
+    ],
+    "vm_status": {
+      "release_id": "ed604e29bdf4fd902965aafc64cb526fb363c86c3fd37813c514c096372dd2a8",
+      "baseline_release": "b35bad511522522c8319fdaa53b94a0363f5fccd8ef34ca9287079dd64c32550",
+      "payload_sha256": "d4e4803809097d3260e0863b33f2f8e1e180a4fa4502d32578d35129b56f3c83",
+      "manifest_sha256": "6545f35457e05ef604fcbb0bd5e3fda07b8ca832130fc2283c73fdb1c7460291",
+      "current": "/var/www/invest-class-public/releases/ed604e29bdf4fd902965aafc64cb526fb363c86c3fd37813c514c096372dd2a8",
+      "local_manifest": [
+        "4c73e4cbc69c0f1d8fe69f808cdb83b462d5abbd322b60423cf9e258cf5eb3cc  materials/after-class.html"
+      ],
+      "local_payload_sha256": "d4e4803809097d3260e0863b33f2f8e1e180a4fa4502d32578d35129b56f3c83",
+      "payload_streamed": false,
+      "payload_local_copy": true
+    },
+    "readback_wrapped_bytes": 2540168,
+    "readback_wrapped_sha256": "22e6a1b5ea06a2d596cab44e44a83361210d5f92f44d603422613103d29c1897",
+    "current_visual_revision": "R83",
+    "published_visual_revision": "R83",
+    "cross_review_receipt": "完整備課網站驗收/2026-09-21-R123/native/native-receipt.cross-review.json"
+  },
+  "canonical_assets": {
+    "course_hub": "分享教材/course-hub.html",
+    "classroom": "分享教材/classroom.html",
+    "after_class": "分享教材/after-class.html",
+    "market_observer": "分享教材/market-observer.html",
+    "arrival": "分享教材/arrival.html",
+    "game_projection": "一支筆市場遊戲-投影版.html",
+    "speaker_notes": "奎叔完整備課-2026-09-15.html",
+    "ad_pdf": "新手投資講座-招生簡章-2026-09-20.pdf",
+    "valuation_ai_ccl": "分享教材/valuation-ai-ccl.html"
+  },
+  "outreach_facts_gate": {
+    "script": "check-outreach-facts.mjs",
+    "checked_count": 14,
+    "last_verified": "2026-09-19",
+    "facts": [
+      "駁二２號共創基地",
+      "Ｄ教室",
+      "必信街 105 號",
+      "14:00",
+      "14:00–16:30",
+      "150 分鐘",
+      "14:00–15:35",
+      "95 分鐘",
+      "15:35–16:30",
+      "55 分鐘",
+      "NT$500",
+      "35人",
+      "Google Maps"
+    ],
+    "files": [
+      "9月20日場地交通通知-150分鐘.md",
+      "9月20日新手投資講座-報名表設計.md",
+      "Lily轉傳文案.md",
+      "新手投資講座-報名資訊.html",
+      "新手投資講座-對外招生版.html",
+      "新手投資講座-招生簡章-PDF版.html",
+      "新手投資講座-課程內容.html",
+      "新手投資講座-講師介紹.html",
+      "新手投資講座-持倉看板.html",
+      "新手投資講座-雙海報.html",
+      "LINE講座海報-直式.html",
+      "edm/台股下半年波段實戰分享會-EDM-1080x1920.html",
+      "新手投資講座-招生簡章-2026-09-20.pdf",
+      "edm/台股下半年波段實戰分享會-EDM-2026-09-14.pdf"
+    ]
+  },
+  "compatibility_aliases": {
+    "新手投資講座-招生簡章-150分鐘-2026-09-14.pdf": {
+      "same_sha256_as": "新手投資講座-招生簡章-2026-09-20.pdf",
+      "policy": "保留舊檔名以免外部連結失效；對外只送 canonical asset"
+    }
+  },
+  "historical_policy": "archive/ 只供追溯，不是現行教材",
+  "canonical_sha256": {
+    "course_hub": "98194a5a3163da185e4f60fb105b3711159197a23cb7b680cb871f1ee62a8a95",
+    "classroom": "100b2a1b2d068eb51e27afd0b4bb2a16b28170af2f2c36e89362c3a848780b89",
+    "after_class": "4c73e4cbc69c0f1d8fe69f808cdb83b462d5abbd322b60423cf9e258cf5eb3cc",
+    "market_observer": "df0de2b8a22de5f3b66b8d17d2e7fb65a34764a1b2574ffbd20c2a596d467012",
+    "arrival": "9e80d5a3c641c48d6f399c612ea21f9834fff3509350f6a5986918f8a1886722",
+    "game_projection": "e502c5b7e2c6275b6f90ab5e71fed7b5e44cc84d81825c1c3aa2cc9a80455ed1",
+    "speaker_notes": "f8e8cf43733a4dd0ff14801b65cc0947ac97dc8561c5fc0a3d27ddab4cb0466e",
+    "ad_pdf": "12266a5b5e51a596bf7fdb2505ecb497ec669482ecd4f3a65b0d6c8acbb3d540",
+    "valuation_ai_ccl": "ee50142ac1921e77064c21940cfea2a024032a1066ebd3d6fa4c68d23c90ca95"
+  },
+  "public_release_id": "ed604e29bdf4fd902965aafc64cb526fb363c86c3fd37813c514c096372dd2a8",
+  "public_rollback_id": "b35bad511522522c8319fdaa53b94a0363f5fccd8ef34ca9287079dd64c32550",
+  "vm_routes_verified_at": "2026-09-25T08:32:10.327401+00:00",
+  "vm_route_sha256": {
+    "course_hub": "98194a5a3163da185e4f60fb105b3711159197a23cb7b680cb871f1ee62a8a95",
+    "classroom": "100b2a1b2d068eb51e27afd0b4bb2a16b28170af2f2c36e89362c3a848780b89",
+    "after_class": "4c73e4cbc69c0f1d8fe69f808cdb83b462d5abbd322b60423cf9e258cf5eb3cc",
+    "arrival": "9e80d5a3c641c48d6f399c612ea21f9834fff3509350f6a5986918f8a1886722",
+    "market_observer": "df0de2b8a22de5f3b66b8d17d2e7fb65a34764a1b2574ffbd20c2a596d467012",
+    "game_projection": "e502c5b7e2c6275b6f90ab5e71fed7b5e44cc84d81825c1c3aa2cc9a80455ed1",
+    "valuation_ai_ccl": "ee50142ac1921e77064c21940cfea2a024032a1066ebd3d6fa4c68d23c90ca95"
+  },
+  "vm_routes_latest_reread_receipt": "完整備課網站驗收/2026-09-25-map-sync/live-http-r127-map-sync-reread.json",
+  "field_action_package": "完整備課網站驗收/2026-09-20-現場與外部驗收行動包.md",
+  "vm_release": "R88",
+  "rendered_outreach_assets": [
+    {
+      "source": "新手投資講座-雙海報.html",
+      "output": "新手投資講座-01-股票還是公司.png",
+      "source_sha256": "5d6de2e37c16906fb85bc2c611bfffd79ec234babd182f7e3b9b5fa34c2ae5a5",
+      "output_sha256": "57144b975fe5f0a5ef39770059d42fb5bee26a1ef89c833b79e4ffc4174deff6"
+    },
+    {
+      "source": "新手投資講座-雙海報.html",
+      "output": "新手投資講座-02-課後一個月練習.png",
+      "source_sha256": "5d6de2e37c16906fb85bc2c611bfffd79ec234babd182f7e3b9b5fa34c2ae5a5",
+      "output_sha256": "a996c328f488952e20968b161ef97f1815c2f12caa65a24305e761f8a7625747"
+    },
+    {
+      "source": "LINE講座海報-直式.html",
+      "output": "LINE講座海報-01-主宣傳.png",
+      "source_sha256": "12cedc085ff82f833bffd29a4e2c58fa72a28b3ae4e7d0594241328789ac013f",
+      "output_sha256": "71002e62881e6c91ab9e04204b662c4fe8feaf108179a710ce6765539155ee6f"
+    },
+    {
+      "source": "LINE講座海報-直式.html",
+      "output": "LINE講座海報-02-課程資訊.png",
+      "source_sha256": "12cedc085ff82f833bffd29a4e2c58fa72a28b3ae4e7d0594241328789ac013f",
+      "output_sha256": "9699626d0b42e14c48ec28a21c0a14432e55589447a655dd9972f99f4dba4c0d"
+    },
+    {
+      "source": "edm/台股下半年波段實戰分享會-EDM-1080x1920.html",
+      "output": "edm/台股下半年波段實戰分享會-EDM-1080x1920.png",
+      "source_sha256": "5a7e208ba5edbccac3ffa06b39ad1b3137631881cdd6231d21cd44f077ae1e7f",
+      "output_sha256": "7bee7f90dfeddacffc34754193942e6edde21e7248869db96ca2da65dd2ebb57"
+    },
+    {
+      "source": "新手投資講座-招生簡章-PDF版.html",
+      "output": "新手投資講座-招生簡章-2026-09-20.pdf",
+      "source_sha256": "38d1e5a63e1d3f037b4a61bfa260f5786c63f25b3e56b3d1ea23ae41eff18bf6",
+      "output_sha256": "12266a5b5e51a596bf7fdb2505ecb497ec669482ecd4f3a65b0d6c8acbb3d540"
+    },
+    {
+      "source": "edm/台股下半年波段實戰分享會-EDM-1080x1920.html",
+      "output": "edm/台股下半年波段實戰分享會-EDM-2026-09-14.pdf",
+      "source_sha256": "5a7e208ba5edbccac3ffa06b39ad1b3137631881cdd6231d21cd44f077ae1e7f",
+      "output_sha256": "792106fb0be7ef384e6e8863f4b352bb7f8da7150b6ed3b704ebb115f11bef66"
+    }
+  ],
+  "public_release_receipt_round": "R127-map-sync",
+  "vm_routes_latest_reread_receipt_round": "R127-map-sync",
+  "vm_routes_latest_reread_receipt_archive": "完整備課網站驗收/2026-09-25-map-sync/",
+  "public_release_receipt_tmp": null,
+  "public_release_receipt_archive": "完整備課網站驗收/2026-09-25-map-sync/live-http-r127-map-sync-reread.json",
+  "field_printable_pack": "完整備課網站驗收/2026-09-20-現場與外部驗收行動包-列印版.html",
+  "canonical_bytes": {
+    "course_hub": 8411,
+    "classroom": 2167857,
+    "after_class": 2515383,
+    "market_observer": 2117299,
+    "arrival": 2763,
+    "game_projection": 7693,
+    "speaker_notes": 2539854,
+    "ad_pdf": 2515663,
+    "valuation_ai_ccl": 64740
+  },
+  "local_content_release": "R88",
+  "published_content_release": "R88",
+  "release_note": "R127-map-sync：課程總入口與觀察器版次同步；課後講義從原稿重建並修正 9/16 與 9/18 排名標示，12 條公開路由已逐 byte 回讀。",
+  "public_service_routes": {
+    "course": {
+      "path": "course/",
+      "sha256": "ddbfff930a03258bd1eaeeeff422d218cb4efcb5a47b79a8e0c37f6c934aeb2a"
+    },
+    "signup": {
+      "path": "signup/",
+      "sha256": "27b04666b3a7750785d96c4399dab3614ed463239d1290c80f938881628029a3"
+    },
+    "host": {
+      "path": "host/",
+      "sha256": "31f126306db11bf3b2e616cf2b115d5c7aa50187f004eaf34b7613be5bac8fb1"
+    },
+    "dashboard": {
+      "path": "dashboard/",
+      "sha256": "21af6f4ad4e5917b13ae51579f3c107f7d4034900dad7c8f13de50d5e2ad8da6"
+    },
+    "ad-pdf": {
+      "path": "materials/招生簡章-2026-09-20.pdf",
+      "sha256": "12266a5b5e51a596bf7fdb2505ecb497ec669482ecd4f3a65b0d6c8acbb3d540"
+    }
+  },
+  "service_routes_latest_reread_receipt": "完整備課網站驗收/2026-09-25-map-sync/service-http-r127-map-sync-reread.json",
+  "service_routes_latest_reread_at": "2026-09-25T08:32:10.327401+00:00",
+  "service_routes_sha256": {
+    "course": "ddbfff930a03258bd1eaeeeff422d218cb4efcb5a47b79a8e0c37f6c934aeb2a",
+    "signup": "27b04666b3a7750785d96c4399dab3614ed463239d1290c80f938881628029a3",
+    "host": "31f126306db11bf3b2e616cf2b115d5c7aa50187f004eaf34b7613be5bac8fb1",
+    "dashboard": "21af6f4ad4e5917b13ae51579f3c107f7d4034900dad7c8f13de50d5e2ad8da6",
+    "ad-pdf": "12266a5b5e51a596bf7fdb2505ecb497ec669482ecd4f3a65b0d6c8acbb3d540"
+  },
+  "mobile_emulation": {
+    "status": "PASS_WITH_GAME_WIDTH_WARN",
+    "receipt": "完整備課網站驗收/receipts/course-mobile-20260919-r46/live-mobile-r46-reread.json",
+    "viewport": "390x844",
+    "tool": "Playwright Chromium headless with isMobile=true",
+    "last_verified": "2026-09-19",
+    "boundary": "not iPhone Safari hardware, projector, cross-account viewer or human rehearsal"
+  },
+  "vm_release_id": "ed604e29bdf4fd902965aafc64cb526fb363c86c3fd37813c514c096372dd2a8",
+  "vm_verified_content_release": "R88",
+  "vm_latest_receipt": "完整備課網站驗收/2026-09-25-map-sync/live-http-r127-map-sync-reread.json",
+  "public_classroom_sha256": "df0ab5d9206fbf72714e1edd407633a5e7627cead668bae514f7eecd6664739a",
+  "public_classroom_bytes": 2167585,
+  "service_routes_latest_receipt": "完整備課網站驗收/2026-09-25-map-sync/service-http-r127-map-sync-reread.json",
+  "local_build_release": "R88",
+  "visual_revision": "R83",
+  "visual_revision_status": "VM_AND_NATIVE_PUBLISHED",
+  "live_game": {
+    "release": "R84-game",
+    "control_url": "https://34-80-207-76.sslip.io/invest-class/materials/pen-game-control.html",
+    "projection_url": "https://34-80-207-76.sslip.io/invest-class/materials/pen-market-game.html",
+    "requires_code": false,
+    "rounds": 5,
+    "student_action_budget": 4,
+    "news_factors": [
+      "轉",
+      "缺",
+      "漲",
+      "財"
+    ],
+    "browser_receipt": "完整備課網站驗收/2026-09-20-R84-game/browser-live-final.json",
+    "scope": "五輪即時遊戲、55頁簡報中的遊戲頁、總入口、課後包遊戲段與私人講稿；其他研究WIP未宣稱完成",
+    "delivery_receipt": "完整備課網站驗收/2026-09-20-R84-game/delivery-verified.json",
+    "price_mode": "staff_entered",
+    "manual_price_receipt": "完整備課網站驗收/2026-09-20-手填成交價/manual-live-readback.json",
+    "initial_price": 1000,
+    "opening_price_receipt": "完整備課網站驗收/2026-09-20-手填成交價/opening-1000-readback.json"
+  },
+  "publication_known_findings": [
+    {
+      "id": "R123-F1",
+      "status": "CLOSED",
+      "receipt": "完整備課網站驗收/2026-09-21-R123/kgi-pb-consistency.json",
+      "description": "9/16 教學例題固定顯示 41.00；9/18 同日 PB 比較顯示凱基金 40.27／+2.46%；公開 VM 與 Claude Artifact Version 96 皆已同步，現行教材不再出現 40.99。",
+      "scope_note": "R123 VM 七條公開路由逐 byte 回讀；Claude 長短兩條 Artifact URL 由獨立跨模型複審逐 byte 回讀；歷史 R88 收據保留。"
+    }
+  ],
+  "deployment_revision": "R127-map-sync",
+  "asset_revisions": {
+    "market_observer": {
+      "revision": "R127-map-sync",
+      "base_content_release": "R88",
+      "source_sha256": "df0de2b8a22de5f3b66b8d17d2e7fb65a34764a1b2574ffbd20c2a596d467012",
+      "bytes": 2117299,
+      "receipt": "完整備課網站驗收/2026-09-25-map-sync/live-http-r127-map-sync-reread.json",
+      "verified_at": "2026-09-25T08:32:10.327401+00:00"
+    },
+    "after_class": {
+      "revision": "R127-map-sync-rebuild-clean",
+      "base_content_release": "R88",
+      "source_sha256": "4c73e4cbc69c0f1d8fe69f808cdb83b462d5abbd322b60423cf9e258cf5eb3cc",
+      "bytes": 2515383,
+      "receipt": "完整備課網站驗收/2026-09-25-map-sync/live-http-r127-map-sync-reread.json",
+      "verified_at": "2026-09-25T08:32:10.327401+00:00"
+    },
+    "course_hub": {
+      "revision": "R127-map-sync",
+      "base_content_release": "R88",
+      "source_sha256": "98194a5a3163da185e4f60fb105b3711159197a23cb7b680cb871f1ee62a8a95",
+      "bytes": 8411,
+      "receipt": "完整備課網站驗收/2026-09-25-map-sync/live-http-r127-map-sync-reread.json",
+      "verified_at": "2026-09-25T08:32:10.327401+00:00"
+    }
+  },
+  "service_routes_latest_receipt_round": "R127-map-sync",
+  "service_routes_latest_receipt_archive": "完整備課網站驗收/2026-09-25-map-sync/",
+  "service_routes_latest_reread_receipt_archive": "完整備課網站驗收/2026-09-25-map-sync/",
+  "service_routes_latest_reread_receipt_round": "R127-map-sync",
+  "deployment_label": "R126-factor-gap-display"
+}

@@ -1,0 +1,12 @@
+{
+  "_note": "NOT the native Artifact tool. This is mcp__claude_ai_Claude_Docs__read, attempted only to document what the one adjacent surface returns. Per project memory (feedback_artifact_tool_may_be_absent_and_docs_deny_is_not_evidence) a Claude Docs deny on an artifact id is a TYPE MISMATCH and MUST NOT be cited as evidence about the artifact's existence, version, or content.",
+  "tool": "mcp__claude_ai_Claude_Docs__read",
+  "request": { "ref": { "object": "project", "id": "145917dc-6c65-412d-a76b-b6b77d9a988a" } },
+  "response": {
+    "verdict": "deny",
+    "reason": "access",
+    "hint": "this doc is not shared with you (or not with the access this action needs), or no doc has this id — the cases answer alike by design. Retrying will not change the answer: tell the person and ask them to share the doc with you (or to raise your access if you can already read it). One exception: if the id came from an artifact link you were handed to BUILD a doc on, no doc exists there yet — create the doc bound to that link instead of reading it. And check the id once: it is the link's trailing UUID or 22 characters (the whole `https://…` link is accepted too — its `<title>-` part, `?…` and `#…` are ignored); a well-formed id → the answer stands."
+  },
+  "support_id": "req_011CfCF3eiEwMf6jWCjdzZm8",
+  "evidentiary_weight": "none"
+}

@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="legendflow 輕量版持倉看板：手動建立持倉，把成本、現價、買進理由、觀察證據與改變決定的條件留在同一筆紀錄。">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f2f0e9">
+  <meta property="og:title" content="持倉看板｜台股波段實戰課">
+  <meta property="og:description" content="三個月波段留下損益，也留下當時的理由與回看日期。課後免費使用一個月。">
+  <title>持倉看板｜台股波段實戰課</title>
+  <script>
+    (()=>{const key='invest-public-theme-v2';let saved=null;try{saved=localStorage.getItem(key)}catch{}const theme=saved==='light'||saved==='dark'?saved:(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');document.documentElement.dataset.theme=theme;document.documentElement.style.colorScheme=theme;document.querySelector('meta[name="theme-color"]')?.setAttribute('content',theme==='dark'?'#111923':'#f2f0e9')})();
+  </script>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%23111923'/%3E%3Cpath d='M12 32h40' stroke='%237ba8ff' stroke-width='7'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/invest-class/assets/invest-class-v2.css">
+</head>
+<body data-page="dashboard">
+  <div class="scroll-progress" data-scroll-progress aria-hidden="true"></div>
+  <div class="page-wipe" aria-hidden="true"><span>03</span></div>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="/invest-class/"><span class="brand-mark" aria-hidden="true"></span>台股波段實戰課</a>
+      <button class="menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-controls="site-nav" aria-label="開啟網站選單">選單</button>
+      <nav class="site-nav" id="site-nav" data-site-nav aria-label="主要導覽">
+        <a href="/invest-class/">首頁</a><a href="/invest-class/course/">課程內容</a><a href="/invest-class/dashboard/" aria-current="page">持倉看板</a><a href="/invest-class/host/">講師</a><a class="nav-cta" href="/invest-class/signup/">報名資訊</a>
+      </nav>
+      <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false">深色底</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <span class="page-index" aria-hidden="true">03</span>
+      <div class="wrap split-intro dashboard-hero">
+        <div>
+          <div class="eyebrow">LEGEND FLOW · HOLDING CHECKUP</div>
+          <h1 class="display-title">每一段波段，<br><em>都留下當時的理由。</em></h1>
+          <p class="lede">成本與損益告訴你發生了什麼；研究抽屜留下當時為什麼持有、接下來要看什麼，以及哪個條件出現時要重新判斷。</p>
+          <div class="benefit-chip">課後免費使用 1 個月</div>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="https://legendflow.tw/holding-checkup" target="_blank" rel="noopener noreferrer">開啟持倉看板</a>
+            <span class="hero-note">網頁版可手動 key 入持倉；正式功能、登入與資料更新時間以產品頁顯示為準。</span>
+          </div>
+        </div>
+
+        <section class="dashboard-shell" data-dashboard-demo aria-label="持倉看板互動示意">
+          <div class="dashboard-topbar"><span>LEGEND FLOW / 三個月波段</span><span class="dashboard-dots" aria-hidden="true"><i></i><i></i><i></i></span></div>
+          <div class="dashboard-tabs" aria-hidden="true"><span class="active">持倉</span><span>收盤分析</span><span>事件</span><span>記錄</span><span>＋ 新增</span></div>
+          <div class="dashboard-body">
+            <aside class="today-panel">
+              <h3>今天先看</h3>
+              <button class="today-task" type="button">案例 A<small>檢查失效條件</small></button>
+              <button class="today-task" type="button">案例 B<small>新事件待確認</small></button>
+            </aside>
+            <div class="holdings-panel">
+              <div class="portfolio-head"><div><span>練習持倉市值</span><strong>NT$ 100,000</strong></div><span>產業集中度</span></div>
+              <div class="concentration" role="img" aria-label="三類練習持倉配置示意"><i></i><i></i><i></i></div>
+              <button class="holding-row" type="button" data-holding-row aria-pressed="false" aria-controls="research-drawer"><span><b>案例 A｜長期核心</b><small>成本、現價、損益集中查看</small></span><span class="holding-action">研究筆記 →</span></button>
+              <button class="holding-row" type="button" data-holding-row aria-pressed="false" aria-controls="research-drawer"><span><b>案例 B｜三個月波段</b><small>下一個事件：月營收</small></span><span class="holding-action">研究筆記 →</span></button>
+              <button class="holding-row" type="button" data-holding-row aria-pressed="false" aria-controls="research-drawer"><span><b>案例 C｜重新判斷</b><small>原本理由待補證據</small></span><span class="holding-action">研究筆記 →</span></button>
+            </div>
+          </div>
+
+          <aside class="research-drawer" id="research-drawer" data-research-drawer aria-hidden="false" aria-label="個股研究筆記示意">
+            <div class="drawer-head"><div><small>個股研究抽屜</small><b>案例 B｜三個月波段</b></div><button class="drawer-close" type="button" data-drawer-close aria-label="關閉研究筆記">×</button></div>
+            <div class="drawer-meta"><div><small>部位</small><strong>20%</strong></div><div><small>回看</small><strong>D30</strong></div><div><small>狀態</small><strong>觀察</strong></div></div>
+            <div class="note-tabs" role="tablist" aria-label="研究筆記欄位">
+              <button class="note-tab" id="tab-reason" type="button" role="tab" data-note-tab="reason" aria-selected="true" aria-controls="panel-reason">持有理由</button>
+              <button class="note-tab" id="tab-evidence" type="button" role="tab" data-note-tab="evidence" aria-selected="false" aria-controls="panel-evidence" tabindex="-1">觀察證據</button>
+              <button class="note-tab" id="tab-exit" type="button" role="tab" data-note-tab="exit" aria-selected="false" aria-controls="panel-exit" tabindex="-1">改判條件</button>
+            </div>
+            <div class="note-panel" id="panel-reason" role="tabpanel" aria-labelledby="tab-reason" data-note-panel="reason"><small>WHY I STILL HOLD</small><p>目前看到的需求與營收證據，仍支持這段三個月波段的原始理由。</p></div>
+            <div class="note-panel" id="panel-evidence" role="tabpanel" aria-labelledby="tab-evidence" data-note-panel="evidence" hidden><small>WHAT MUST APPEAR</small><p>接下來的月營收、財報與公司展望，是否繼續支持原本假設。</p></div>
+            <div class="note-panel" id="panel-exit" role="tabpanel" aria-labelledby="tab-exit" data-note-panel="exit" hidden><small>WHEN I RECONSIDER</small><p>核心需求轉弱，或新的事件資料推翻原本假設，就重新評估持有理由。</p></div>
+            <p class="drawer-event"><strong>下一個事件</strong><br>月營收公布後，回來更新原本的證據。</p>
+          </aside>
+        </section>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="feature-title">
+      <div class="wrap">
+        <header class="section-head" data-reveal><div class="section-no">01</div><div><div class="eyebrow">WHAT IT HELPS YOU DO</div><h2 class="section-title" id="feature-title">從一串持股，整理成能回頭檢查的決策。</h2></div></header>
+        <div class="feature-ledger">
+          <article class="feature-row" data-reveal><span class="feature-no">01</span><div><h3>手動建立持倉</h3><p>把自己的股票與成本 key 進看板，也可以先用練習資料熟悉操作。</p></div><div class="feature-proof">資料邊界｜不用連接券商帳戶，輸入哪些資料由你決定。</div></article>
+          <article class="feature-row" data-reveal><span class="feature-no">02</span><div><h3>先看整體，再打開個股</h3><p>成本、現價、市值與損益集中在同一頁，方便找出今天該重新檢查哪一檔。</p></div><div class="feature-proof">波段用途｜把注意力放到下一個事件與回看日。</div></article>
+          <article class="feature-row" data-reveal><span class="feature-no">03</span><div><h3>每一檔都有研究抽屜</h3><p>持有理由、要追的證據與改變決定的條件，留在同一筆紀錄裡。</p></div><div class="feature-proof">課堂用途｜把現場完成的檢查表直接存進去。</div></article>
+          <article class="feature-row" data-reveal><span class="feature-no">04</span><div><h3>到期拿新資料對舊理由</h3><p>月營收、財報或法說會過後，再看原本判斷還有沒有成立。</p></div><div class="feature-proof">一個月福利｜先建立紀錄與回看習慣，再依正式頁方案使用。</div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-dark" aria-labelledby="review-title">
+      <div class="wrap">
+        <header class="section-head" data-reveal><div class="section-no">02</div><div><div class="eyebrow eyebrow-light">THE REVIEW LOOP</div><h2 class="section-title" id="review-title">當下留下理由，<br>到期才有原文可以對。</h2></div></header>
+        <div class="review-timeline" data-reveal>
+          <article class="review-point"><time>DAY 01</time><h3>寫下目前為何持有</h3><p>產業證據、籌碼變化、失效條件與下一個事件，放進同一筆紀錄。</p></article>
+          <article class="review-point"><time>DAY 30 → DAY 90</time><h3>用新資料重新判斷</h3><p>按回看日更新證據，讓賺或賠之外，還多一份能修正的方法。</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap external-callout" data-reveal>
+        <div><div class="eyebrow">TRY THE LIVE TOOL</div><h2>先打開看板，看看一筆持倉能留下多少脈絡。</h2><p>課堂使用公開輕量版；實際功能、登入方式、資料更新與使用額度以正式頁顯示為準。</p><span class="url-label">legendflow.tw/holding-checkup</span></div>
+        <a class="btn btn-primary" href="https://legendflow.tw/holding-checkup" target="_blank" rel="noopener noreferrer">前往持倉看板</a>
+      </div>
+    </section>
+
+    <div class="next-page"><a class="wrap" href="/invest-class/host/" aria-label="下一頁：講師介紹"><span class="next-no">04</span><strong>認識兩位講師</strong><span class="next-arrow">→</span></a></div>
+  
+<section aria-label="9月20日活動資訊" style="margin:48px auto;max-width:1080px;padding:24px;border:1px solid #9b9b92;background:#f2f0e9;color:#16202b"><strong>9月20日活動資訊</strong><p style="margin:10px 0 0">14:00–16:30｜駁二２號共創基地 Ｄ教室｜全程150分鐘</p><p style="margin:6px 0 0">上半場 14:00–15:35（95分鐘，含兩次休息）；下半場 15:35–16:30（55分鐘）由理財好望角分桌老師帶領。</p><p style="margin:6px 0 0">高雄市鹽埕區必信街 105 號｜Google 地圖：<a href="https://maps.app.goo.gl/Bwo4sAcTm2YFM8HJ9">maps.app.goo.gl/Bwo4sAcTm2YFM8HJ9</a></p></section>
+</main>
+  <footer class="site-footer"><div class="wrap footer-grid"><div><p><strong>台股波段實戰課｜持倉看板</strong></p><p class="legal">看板協助記錄與整理；買賣決定仍由使用者自行判斷。課後福利為免費使用一個月。</p></div><nav class="footer-links" aria-label="頁尾導覽"><a href="/invest-class/materials/after-class.html">課後完整教材</a><a href="/invest-class/">首頁</a><a href="/invest-class/course/">課程</a><a href="/invest-class/host/">講師</a><a href="/invest-class/signup/">報名</a></nav></div></footer>
+  <script type="module" src="/invest-class/assets/invest-class-v2.mjs"></script>
+</body>
+</html>

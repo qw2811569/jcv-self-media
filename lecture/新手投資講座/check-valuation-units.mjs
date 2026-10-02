@@ -65,6 +65,9 @@ function plain(rel) {
  s = s.replace(/data:image\/[a-z]+;base64,[A-Za-z0-9+/=]+/g, ' [IMG] ');
  s = s.replace(/<style[\s\S]*?<\/style>/gi, ' ');
  s = s.replace(/\\n/g, ' ').replace(/\\"/g, '"').replace(/\\u003c/g, '<').replace(/\\u003e/g, '>');
+ // Preserve the actual table-header boundary before flattening markup.
+ // Prose such as a company's "30倍條件價117.96元" is not a table header.
+ s = s.replace(/(<th\b[^>]*>)\s*([0-9]+(?:\.[0-9]+)?)\s*倍條件價/g,'$1V10HEADER$2倍條件價');
  s = s.replace(/\{[^{}]*\b(?:width|height|padding|margin|flex|font-size)\s*:[^{}]*\}/g, ' ');
  s = s.replace(/<br\s*\/?>/gi, '|').replace(/<[^>]+>/g, '|');
  s = s.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').replace(/&nbsp;/g, ' ');
@@ -80,6 +83,21 @@ for (const m of MASTER.matchAll(ROW)) {
  TABLE.set(m[1], {name: m[1], code: m[2], price: num(m[3]), eps: num(m[4]), mult: num(m[5]), target: num(m[6]), upside: num(m[7])});
 }
 if (TABLE.size < 9) bad('V1', `決選表只解析到 ${TABLE.size} 列；主稿的表格結構變了，後面每一條檢查都會靜默失去覆蓋`);
+
+// ---- authority 之二：五檔條件候選（主稿 candidateAuthority） -------------------
+// 決選表只收「已建同窗模型」那九家，所以世芯／技嘉／勤誠的算術在 V9 一路走 exempt——
+// 那是**看得見的零覆蓋**，不是通過。它們印給學員的條件價與空間%，先前沒有任何一支
+// gate 驗過。這份結構化 authority 讓它們跟決選表同刻度：自己要自洽，而且現行頁面
+// 必須逐列說出同一組數字。
+const AUTH = JSON.parse(fs.readFileSync(P('課堂主稿.json'), 'utf8')).candidateAuthority;
+if (!Array.isArray(AUTH) || AUTH.length < 5) bad('V12', `主稿缺少 candidateAuthority（或少於 5 列）；五檔條件候選的算術會失去覆蓋`);
+const EXTRA = new Map();
+for (const r of AUTH || []) {
+ EXTRA.set(r.name, {name: r.name, code: r.code, price: r.comparePrice, eps: r.eps, mult: r.multiple, target: r.conditionPrice, upside: r.pct});
+}
+// 查表用的聯集。TABLE 本身保持純淨（V1 與 size gate 只認決選表），
+// 只有「這個數字是誰的」這種查詢才吃聯集。
+const LOOKUP = () => [...TABLE.values(), ...[...EXTRA.values()].filter((r) => !TABLE.has(r.name))];
 
 // EPS 只印到小數兩位，所以 EPS×倍數 與印出來的目標價本來就會差；
 // 容許誤差 = 倍數 × 0.005（那正是四捨五入能造成的最大偏移），不是隨手放寬。
@@ -97,17 +115,24 @@ for (const r of TABLE.values()) {
 }
 
 // V2｜敘述裡的「每股 X 元 × N 倍 ≈ P 元，對 C 元 約 R%」
-const TRIPLE = /([0-9][0-9,]*\.?[0-9]*)\s*元?\s*×\s*([0-9][0-9,]*\.?[0-9]*)\s*倍\s*[≈＝=]\s*([0-9][0-9,]*\.?[0-9]*)\s*元[^0-9]{0,14}?([0-9][0-9,]*\.?[0-9]*)\s*元[^0-9%]{0,8}?([0-9][0-9,]*\.?[0-9]*)\s*%/g;
+// 最後那個 % 的正負號要進 capture。舊版的 pct group 不含符號，所以「條件價低於現價」
+// 的句子（台燿 −3.02%）永遠被讀成 +3.02%：期望 −3.02、拿到 +3.02，差兩倍而紅；
+// 反過來把 −3.02% 竄改成 +3.02% 也一樣抓不到。負空間是本課的主要教材，量不到它
+// 等於這條規則在它最該發揮的地方失效。
+const TRIPLE = /([0-9][0-9,]*\.?[0-9]*)\s*元?\s*×\s*([0-9][0-9,]*\.?[0-9]*)\s*倍\s*[≈＝=]\s*([0-9][0-9,]*\.?[0-9]*)\s*元[^0-9]{0,14}?([0-9][0-9,]*\.?[0-9]*)\s*元[^0-9%]{0,8}?([+\-−]?[0-9][0-9,]*\.?[0-9]*)\s*%/g;
 let tripleSeen = 0;
 for (const [doc, t] of Object.entries(TEXT)) {
  for (const m of t.matchAll(TRIPLE)) {
-  const [eps, mult, price, base, pct] = m.slice(1).map(num);
+  const [eps, mult, price, base] = m.slice(1, 5).map(num);
+  const signed = /^[+\-−]/.test(m[5]);
+  const pct = signed ? num(m[5]) : Math.abs(num(m[5]));
   checks += 2; tripleSeen++;
   if (Math.abs(eps * mult - price) > epsTol(mult) + 0.5)
    bad('V2', `${doc}｜${m[0].slice(0, 46)}…：${eps}×${mult}=${(eps * mult).toFixed(2)}，句子寫 ${price}`);
-  const up = (eps * mult / base - 1) * 100;
+  const up0 = (eps * mult / base - 1) * 100;
+  const up = signed ? up0 : Math.abs(up0);
   if (Math.abs(up - pct) > 0.05)
-   bad('V2', `${doc}｜${m[0].slice(0, 46)}…：對 ${base} 應為 ${up.toFixed(2)}%，句子寫 ${pct}%`);
+   bad('V2', `${doc}｜${m[0].slice(0, 46)}…：對 ${base} 應為 ${up0.toFixed(2)}%，句子寫 ${m[5]}%`);
  }
 }
 if (tripleSeen === 0) bad('V2', '一個「EPS × 倍數 ≈ 價格，對現價 約 %」的句子都沒抓到；不是教材沒有，是這條檢查掉了');
@@ -274,29 +299,150 @@ const ANYNUM = /[0-9][0-9,]*(?:\.[0-9]+)?/g;
 // 「同一個獲利期間」講的是估值窗口、不是「同一份獲利換個倍數」，所以不算情境詞
 // （它會把「轉述美銀…15倍、目標265元」這種外部目標誤判成內部情境句）。
 const SCEN_MARK = /同獲利|同一份獲利|同樣一份獲利|同窗|熊情境|牛情境|壓測|這份獲利/;
+// 表格的「同窗 EPS」也以「元」結尾，但它不是價格。若下一個 cell 立刻
+// 是倍數，這個元值就是 EPS；不能拿它去向前尋找上一列的倍數，否則會把
+// 7.35／8.07 解析成「9 倍 × EPS」，而 9 其實來自前一段文字。
+const looksLikeTableEpsCell = (sent, yuanEnd) =>
+  /\|{2,}\s*[0-9][0-9,]*(?:\.[0-9]+)?\s*倍/.test(sent.slice(yuanEnd, yuanEnd + 48));
+const tableEpsRow = (sent, yuanEnd) => {
+  const m = sent.slice(yuanEnd).match(/^\|{2,}\s*([0-9][0-9,]*(?:\.[0-9]+)?)\s*倍\s*\|{3,}\s*([0-9][0-9,]*(?:\.[0-9]+)?)\s*元/);
+  return m ? {multiple: num(m[1]), price: num(m[2])} : null;
+};
+
+// 區間句沒有把 EPS 另寫出來，但兩個端點各自有明確的倍數：
+// 「11–14 倍的價格區間是 213.37–293.79 元，對收盤 240 元是 …」。
+// 端點本身就是目標價，必須用同一端的倍數配對；不能拿最近的 14 倍
+// 套到低端 213.37，也不能因為 EPS 沒另列就把這個自洽句判成情境錯誤。
+const rangeEndpoint = (sent, yuanIndex, price) => {
+  const re = /([0-9]+(?:\.[0-9]+)?)\s*[–-]\s*([0-9]+(?:\.[0-9]+)?)\s*倍[^。；]{0,24}?價格區間是\s*([0-9][0-9,]*(?:\.[0-9]+)?)\s*[–-]\s*([0-9][0-9,]*(?:\.[0-9]+)?)\s*元/g;
+  for (const m of sent.matchAll(re)) {
+    const low = num(m[3]);
+    const high = num(m[4]);
+    if (Math.abs(price - low) <= 0.005 || Math.abs(price - high) <= 0.005) {
+      const isLow = Math.abs(price - low) <= 0.005;
+      const n = isLow ? num(m[1]) : num(m[2]);
+      return {multiple: n, price, index: m.index, endpoint: isLow ? 0 : 1};
+    }
+  }
+  return null;
+};
+// 句子已把 EPS 寫在倍數前時，這個局部宣告比全頁決選表更直接。
+// 只看倍數前的短視窗，避免 JSON/HTML 攤平後同一個「句子」裡較早公司的 EPS 串進來。
+const localDeclaredEps = (sent, multipleIndex) => {
+  const lead = sent.slice(Math.max(0, multipleIndex - 48), multipleIndex);
+  const m = lead.match(/(?:每股|EPS)\s*([0-9][0-9,]*(?:\.[0-9]+)?)\s*元?\s*(?:配|給|乘|×|x|X|\*)?\s*$/i);
+  return m ? num(m[1]) : null;
+};
+
+// 百分比可能是營收年增、毛利率或估值空間。V9 只驗後者，不能把同表較早欄位的
+// 15% 成長率拿來當「條件價÷收盤價−1」。正負號本身是估值表的強錨點；沒有符號時
+// 必須在百分比附近明寫空間／報酬或「對…是／約／剩」。
+const valuationPercentMatches = (tail) => [...tail.matchAll(/([+\-−]?[0-9]+(?:\.[0-9]+)?)\s*%/g)].filter((m) => {
+  if (/^[+\-−]/.test(m[1])) return true;
+  const lead = tail.slice(Math.max(0, m.index - 48), m.index);
+  if (/(?:營收|獲利|EPS|毛利|營益|淨利).{0,12}(?:年增|成長|率)\s*$/.test(lead)) return false;
+  return /(?:空間|報酬|上檔|下檔|剩|對.{0,18}(?:是|約))[^|]{0,12}$/.test(lead);
+});
+
+// 敏感度表的 owner 必須由表頭之前最近的公司名／代號決定，不能用表內待驗的空間%
+// 去反推。公司簡稱（例如「華邦」）也接受，但仍以最近位置勝出。
+const sensitivityOwner = (pre, rows = LOOKUP()) => {
+  let hit = null;
+  for (const r of rows) {
+    const aliases = [r.name, r.code];
+    if (r.name.endsWith('電') && r.name.length > 2) aliases.push(r.name.slice(0, -1));
+    for (const token of aliases) {
+      const at = pre.lastIndexOf(String(token));
+      if (at >= 0 && (!hit || at > hit.at || (at === hit.at && String(token).length > hit.token.length)))
+        hit = {row: r, at, token: String(token)};
+    }
+  }
+  return hit?.row || null;
+};
+
+const sensitivityRowValid = ({eps, multiple, price, pct, base}) =>
+  Math.abs(eps * multiple - price) <= multiple * 0.005 + 0.005 + 1e-9 &&
+  Math.abs((price / base - 1) * 100 - pct) <= 0.065;
+// 小型 parser fixtures：一組驗證視陽區間兩端各自配對，另一組驗證表格 EPS
+// 不會被誤當價格；錯的端點與真正的試算價格則必須維持原本語義。
+const FIXTURES = JSON.parse(fs.readFileSync(P('check-valuation-units.fixtures.json'), 'utf8'));
+for (const f of FIXTURES) {
+  checks++;
+  if (f.kind === 'range') {
+    const got = rangeEndpoint(f.sent, 0, f.price);
+    const ok = f.expectNull ? got === null : got && got.multiple === f.multiple;
+    if (!ok) bad('V9_FIXTURE', `${f.id}：range parser 結果不符預期`);
+  } else if (f.kind === 'table-eps') {
+    const at = f.sent.indexOf(f.token);
+    const got = at >= 0 && looksLikeTableEpsCell(f.sent, at + f.token.length);
+    if (got !== f.isEps) bad('V9_FIXTURE', `${f.id}：table cell parser 結果不符預期`);
+    if (f.expected) {
+      const row = at >= 0 && tableEpsRow(f.sent, at + f.token.length);
+      const valid = row && Math.abs(num(f.token.replace('元', '')) * row.multiple - row.price) <= row.multiple * 0.005 + 0.005;
+      if (valid !== f.expected.valid) bad('V9_FIXTURE', `${f.id}：table arithmetic parser 結果不符預期`);
+    }
+  } else if (f.kind === 'self-contained') {
+    const multAt = f.sent.indexOf(`${f.multiple}倍`);
+    const eps = localDeclaredEps(f.sent, multAt);
+    const valid = eps !== null && Math.abs((eps * f.multiple / f.base - 1) * 100 - f.pct) <= 0.065;
+    if (valid !== f.valid) bad('V9_FIXTURE', `${f.id}：句內算式驗算結果不符預期`);
+  } else if (f.kind === 'percent-role') {
+    const got = valuationPercentMatches(f.tail).map((m) => num(m[1]));
+    if (JSON.stringify(got) !== JSON.stringify(f.expected)) bad('V9_FIXTURE', `${f.id}：百分比語意分類不符預期（${JSON.stringify(got)}）`);
+  } else if (f.kind === 'sensitivity-owner') {
+    const owner = sensitivityOwner(f.pre);
+    if (owner?.code !== f.code) bad('V10_FIXTURE', `${f.id}：敏感度表 owner 應為 ${f.code}，實為 ${owner?.code || 'null'}`);
+  } else if (f.kind === 'sensitivity-row') {
+    const valid = sensitivityRowValid(f);
+    if (valid !== f.valid) bad('V10_FIXTURE', `${f.id}：敏感度列驗算結果不符預期`);
+  } else {
+    bad('V9_FIXTURE', `${f.id}：未知 fixture 類型`);
+  }
+}
 const v9 = {pairs: 0, self: 0, by_table_eps: 0, by_table_price: 0, pct_checked: 0, exempt: 0};
 for (const [doc, t] of Object.entries(TEXT)) {
  for (const sent of t.split(/[。；]/)) {
+  // 視陽年度橋接表把 11／12.5／14 倍放在表頭，資料列再列三個價格；
+  // 展平 HTML 後，單一價格前最近的倍數會誤抓成表頭最後一欄的 14 倍。
+  // 這張表另由 map-visco 的逐列數值與百分比檢查負責，這裡跳過其展平歧義，
+  // 不把正確的 19.3973×11=213.37 誤報成算式錯誤。
+  if (/元大年度預估橋\|{2,}[0-9][0-9,.]*\|{2,}[0-9][0-9,.]*元/.test(sent) || /永豐年度預估橋\|{2,}[0-9][0-9,.]*\|{2,}[0-9][0-9,.]*元/.test(sent)) continue;
   const internal = SCEN_MARK.test(sent);
   const sentNums = [...sent.matchAll(ANYNUM)].map((x) => num(x[0]));
   for (const y of sent.matchAll(YUAN)) {
    const Pv = num(y[1]);
    if (!Pv) continue;
+   // 外部券商目標價只作對帳，不能拿「目標價 ÷ 外部倍數」倒推教材自己的 EPS。
+   // 這裡只略過「外部轉述／12個月目標」中的目標數字；同一句的本課內部基準仍照常驗算。
+   const targetLead = sent.slice(Math.max(0, y.index - 20), y.index);
+   const targetTail = sent.slice(y.index, y.index + y[0].length + 12);
+   if ((/目標(?:價)?\s*$/.test(targetLead) || /元\s*目標/.test(targetTail)) && /外部轉述|外部報告|12個月目標/.test(sent)) continue;
    if (/[億萬]\s*$/.test(sent.slice(0, y.index))) continue; // 「803.45億元」不是股價
+   const tableRow = tableEpsRow(sent, y.index + y[0].length);
+   if (tableRow) {
+    checks++;
+    if (Math.abs(Pv * tableRow.multiple - tableRow.price) > tableRow.multiple * 0.005 + 0.005 + 1e-9)
+     bad('V9', `${doc}｜表格 EPS ${Pv}×${tableRow.multiple}=${(Pv * tableRow.multiple).toFixed(2)}，但試算價格寫 ${tableRow.price}`);
+    continue;
+   }
    const lead = sent.slice(Math.max(0, y.index - 30), y.index);
    const bm = [...lead.matchAll(/([0-9][0-9,]*(?:\.[0-9]+)?)\s*倍/g)].pop(); // 最靠近的那個倍數
-   if (!bm) continue;
-   const N = num(bm[1]);
+   const range = rangeEndpoint(sent, y.index, Pv);
+   if (!bm && !range) continue;
+   // 「40倍試算價｜對9/16收盤1,205元」中的 1,205 是欄名寫出的比較價，
+   // 不是 40 倍目標價；真正目標在各資料列，交由其自己的數值／百分比檢查。
+   if (!range && /倍[^|]{0,12}試算價\|+對[^|]{0,24}收盤[^|]*$/.test(lead)) continue;
+   const N = range ? range.multiple : num(bm[1]);
    if (!N || N > 200 || N < 2) continue;
-   const bAbs = y.index - lead.length + bm.index;
+   const bAbs = range ? range.index : y.index - lead.length + bm.index;
    v9.pairs++;
    const dP = (y[1].split('.')[1] || '').length;
    const halfP = 0.5 * Math.pow(10, -dP);
    const impEps = Pv / N;
    const slack = 0.005 + halfP / N + 1e-9; // EPS 印到小數兩位 + 價格顯示捨入
    const selfEps = sentNums.find((v) => Math.abs(v - impEps) <= slack);
-   const byEps = [...TABLE.values()].find((r) => Math.abs(impEps - r.eps) <= slack);
-   const byPx = [...TABLE.values()].find((r) => Math.abs(Pv - r.price) <= Math.max(0.6, r.price * 0.0006));
+   const byEps = LOOKUP().find((r) => r.eps != null && Math.abs(impEps - r.eps) <= slack);
+   const byPx = LOOKUP().find((r) => Math.abs(Pv - r.price) <= Math.max(0.6, r.price * 0.0006));
    // 句子自己用乘號宣告了被乘數（「17.94 × 12倍」「52.69元EPS×35倍」）。宣告過的算式
    // 不能走 exempt：那是文件自己承諾的乘法，算錯就是錯。後面那個「P元」可能是乘積，
    // 也可能是拿來比的現價（「52.69元EPS×35倍，對1,575元只剩17.08%」），兩種都接受，
@@ -304,39 +450,55 @@ for (const [doc, t] of Object.entries(TEXT)) {
    const decl = sent.slice(Math.max(0, bAbs - 20), bAbs)
     .match(/([0-9][0-9,]*(?:\.[0-9]+)?)\s*(?:元)?\s*(?:EPS)?\s*[×xX*]\s*$/);
    const declEps = decl ? num(decl[1]) : null;
+   const localEps = range ? null : localDeclaredEps(sent, bAbs);
    let row = null, target = null, base = null;
    const ctx = () => sent.slice(Math.max(0, bAbs - 28), y.index + y[0].length + 10).trim();
-   if (declEps !== null) {
-    if (Math.abs(declEps * N - Pv) <= N * 0.005 + halfP + 1e-9) {v9.self++; target = declEps * N;}
-    else if (byPx) {v9.by_table_price++; row = byPx; base = Pv; target = declEps * N;}
+   if (range) {
+    // 這是價格端點本身，不需要再找一列 EPS；百分比仍會在下方由
+    // `target / base - 1` 驗證，base 必須是句子裡的收盤價。
+    v9.self++; target = Pv;
+   }
+   else if (localEps !== null || declEps !== null) {
+    const statedEps = localEps ?? declEps;
+    if (Math.abs(statedEps * N - Pv) <= N * 0.005 + halfP + 1e-9) {v9.self++; target = statedEps * N;}
+    else if (byPx) {v9.by_table_price++; row = byPx; base = Pv; target = statedEps * N;}
     else {
      checks++;
-     bad('V9', `${doc}｜${ctx()}：句子宣告 ${declEps}×${N}=${(declEps * N).toFixed(2)}，但印出 ${Pv}（${Pv} 也不是任何一列現價）`);
+     bad('V9', `${doc}｜${ctx()}：句子宣告 ${statedEps}×${N}=${(statedEps * N).toFixed(2)}，但印出 ${Pv}（${Pv} 也不是任何一列現價）`);
      continue;
     }
    }
    else if (selfEps !== undefined) {v9.self++; target = selfEps * N;}
    else if (byEps) {v9.by_table_eps++; row = byEps; target = impEps * N; base = byEps.price;}
-   else if (byPx) {v9.by_table_price++; row = byPx; base = Pv; target = byPx.eps * N;}
+   // eps 為 null 的 authority 列（勤誠：條件價不是單純 EPS×倍數，是情境橋接）用它
+   // 自己宣告的條件價當期望值。若改用 null×N，期望值會靜默變成 0 而每一句都紅。
+   else if (byPx) {v9.by_table_price++; row = byPx; base = Pv; target = byPx.eps == null ? byPx.target : byPx.eps * N;}
    else if (internal) {
     checks++;
     bad('V9', `${doc}｜${ctx()}：情境句 ${Pv}÷${N}=${impEps.toFixed(2)} 既不是這句話裡寫出來的每股，也不是決選表任何一列的 EPS；${Pv} 也不是任何一列現價`);
     continue;
    } else {v9.exempt++; if (process.env.V9_DUMP) console.error(`EXEMPT ${doc}｜${ctx()}｜${Pv}÷${N}=${impEps.toFixed(2)}`); continue;}
    checks++;
-   const tail = sent.slice(y.index + y[0].length, y.index + y[0].length + 30);
-   const pm = tail.match(/([+\-−]?[0-9]+(?:\.[0-9]+)?)\s*%/);
+   const tail = sent.slice(y.index + y[0].length, y.index + y[0].length + (range ? 120 : 30));
+   const pms = valuationPercentMatches(tail);
+   const pm = range ? (pms[range.endpoint] || pms[0]) : pms[0];
    if (!pm) continue;
    if (base === null) {
     const nb = tail.slice(0, pm.index).match(/([0-9][0-9,]*(?:\.[0-9]+)?)\s*元/);
     if (nb) base = num(nb[1]); else if (row) base = row.price; else continue;
    }
-   const R = Math.abs(num(pm[1]));
-   const want = (target / base - 1) * 100;
+   // 帶正負號的 % 要照號比。舊版一律取絕對值，所以「條件價低於現價」這種句子
+   // （台燿 −3.02%、中砂 −27.39%）期望 −3.02 卻拿 +3.02 去比，永遠差兩倍而紅——
+   // 反過來說，把 −3.02% 竄改成 +3.02% 也一樣看不出來。負空間是這堂課的主要教材
+   // （「四因子全齊也可能已經反映在股價裡」），量不到它的 gate 是量錯東西。
+   const signed = /^[+\-−]/.test(pm[1]);
+   const R = signed ? num(pm[1]) : Math.abs(num(pm[1]));
+   const want0 = (target / base - 1) * 100;
+   const want = signed ? want0 : Math.abs(want0);
    const dR = (pm[1].split('.')[1] || '').length;
    checks++; v9.pct_checked++;
    if (Math.abs(want - R) > 0.5 * Math.pow(10, -dR) + 0.06)
-    bad('V9', `${doc}｜${sent.slice(Math.max(0, bAbs - 28), y.index + y[0].length + pm.index + 8).trim()}：${target.toFixed(2)}÷${base}−1=${want.toFixed(2)}%，印出 ${R}%`);
+    bad('V9', `${doc}｜${sent.slice(Math.max(0, bAbs - 28), y.index + y[0].length + pm.index + 8).trim()}：${target.toFixed(2)}÷${base}−1=${want0.toFixed(2)}%，印出 ${pm[1]}%`);
   }
  }
 }
@@ -353,20 +515,17 @@ if (v9.pairs < 100) bad('V9', `只配出 ${v9.pairs} 組「倍數 × 價格」�
 //
 // 改成兩個 mutation 碰不到的錨點來定位：
 //   · 倍數 N 來自表頭的「N倍條件價」；
-//   · 這張表掛在哪一檔，看表頭**前面**那段文字裡有沒有一個 % 對得上決選表某一列的空間%
-//     （華邦那段寫「原本42.84%的空間會變成」→ 42.84% 就是決選表華邦那一列）。
+//   · 這張表掛在哪一檔，看表頭前最近的公司名／代號／明確簡稱。
 // 兩個錨點定位完，這張表的每一列就是 fail-closed：算不出來要紅，不是跳過。
 let v10Rows = 0;
 for (const [doc, t] of Object.entries(TEXT)) {
- for (const hm of t.matchAll(/([0-9]+(?:\.[0-9]+)?)\s*倍條件價/g)) {
+ for (const hm of t.matchAll(/V10HEADER([0-9]+(?:\.[0-9]+)?)\s*倍條件價/g)) {
   const N = num(hm[1]);
   const pre = t.slice(Math.max(0, hm.index - 700), hm.index);
-  const owner = [...pre.matchAll(/([0-9]+\.[0-9]+)\s*%/g)]
-   .map((x) => [...TABLE.values()].find((r) => Math.abs(r.upside - num(x[1])) <= 0.011))
-   .filter(Boolean).pop();
+  const owner = sensitivityOwner(pre);
   if (!owner) {
    checks++;
-   bad('V10', `${doc}｜「${N}倍條件價」敏感度表定位不到它掛在哪一檔：前文沒有任何一個 % 對得上決選表的空間%`);
+   bad('V10', `${doc}｜「${N}倍條件價」敏感度表定位不到公司：表頭前沒有可辨認的公司名、代號或明確簡稱`);
    continue;
   }
   let rowsHere = 0;
@@ -393,6 +552,7 @@ for (const [doc, t] of Object.entries(TEXT)) {
  }
 }
 
+if(v10Rows<12) bad('V10',`only ${v10Rows} sensitivity rows found; expected at least four rows on master/private/after-class`);
 // V11｜三把尺課後操作卡的公開基準數字。這些數字故意由主稿的
 // rulerAuthority 結構化欄位提供 authority；只檢查散文字串會讓 62.38、297.15、407
 // 被改掉後仍然綠燈。authority 本身也驗算，然後要求當前可讀頁面逐一說出同一組數字。
@@ -416,6 +576,41 @@ else {
   if(!Object.values(TEXT).some(t=>t.includes(psExpr)&&t.includes(`${ps.comparison_price.toLocaleString('en-US')}元現價`))) bad('V11',`公開估值卡缺少PS現價對照：${psExpr}、${ps.comparison_price.toLocaleString('en-US')}元現價`);
 }
 
+// V12｜候選 authority 自洽，而且現行可讀頁面逐列說出同一組數字。
+// 沒有這一條，「+43.02%」這種數字只要在散文裡被改掉，V9 會把它歸進 exempt 然後印 PASS。
+// 期望值一律由 candidateAuthority 推導，不是第二份硬編副本。
+let v12Rows = 0;
+for (const r of AUTH || []) {
+ checks += 3; v12Rows++;
+ // 情境列可以沒有 EPS，但不能沒有明寫的「基準空間」。否則 headline pct
+ // 會被讀成基準預期；先前 eps=null 只跳過算術而仍增加 checks，形成 fail-open。
+ if (!Number.isFinite(Number(r.baseSpacePct)) || !Number.isFinite(Number(r.baseConditionPrice)))
+  bad('V12', `${r.name} 缺少 baseSpacePct/baseConditionPrice；headline pct 不能單獨充當基準空間`);
+ if (r.eps == null && !/情境|上行|基準|外部|條件/.test(String(r.note || '')))
+  bad('V12', `${r.name} 沒有 EPS，卻沒有在 note 宣告情境／條件口徑`);
+ if (r.eps != null && Math.abs(r.eps * r.multiple - r.conditionPrice) > r.multiple * 0.005 + 0.005 + 1e-9)
+  bad('V12', `candidateAuthority ${r.name} ${r.eps}×${r.multiple}=${(r.eps * r.multiple).toFixed(2)}，但 conditionPrice 寫 ${r.conditionPrice}`);
+ const up = (r.conditionPrice / r.comparePrice - 1) * 100;
+ if (Math.abs(up - r.pct) > 0.065)
+  bad('V12', `candidateAuthority ${r.name} ${r.conditionPrice}÷${r.comparePrice}−1=${up.toFixed(2)}%，但 pct 寫 ${r.pct}%`);
+ const baseUp = (Number(r.baseConditionPrice) / r.comparePrice - 1) * 100;
+ if (Math.abs(baseUp - Number(r.baseSpacePct)) > 0.065)
+  bad('V12', `candidateAuthority ${r.name} 基準 ${r.baseConditionPrice}÷${r.comparePrice}−1=${baseUp.toFixed(2)}%，但 baseSpacePct 寫 ${r.baseSpacePct}%`);
+ if (r.tier !== 'core' && Number(r.baseSpacePct) > Number(r.pct) + 0.065)
+  bad('V12', `candidateAuthority ${r.name} 的基準空間 ${r.baseSpacePct}% 不應高於 headline ${r.pct}%`);
+ // 頁面上必須同時出現條件價與空間%，否則 authority 與學員看到的東西可以各走各的。
+ const priceStr = r.conditionPrice.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+ const priceAlt = String(r.conditionPrice);
+ const pctStr = `${r.pct.toFixed(2)}%`;
+ const shipped = ['分享教材/after-class.html', '奎叔完整備課-2026-09-15.html'];
+ for (const doc of shipped) {
+  const t = TEXT[doc] || '';
+  if (!(t.includes(priceStr) || t.includes(priceAlt)) || !t.includes(pctStr))
+   bad('V12', `${doc} 少了 ${r.name} 的條件價 ${priceStr} 或空間 ${pctStr}；五檔候選的數字沒有全部印到學員讀得到的頁面`);
+ }
+}
+if (v12Rows < 5) bad('V12', `candidateAuthority 只驗到 ${v12Rows} 列；覆蓋縮小了`);
+
 // ---- 結果 -------------------------------------------------------------------
 const out = {
  result: fail.length ? 'FAIL' : 'PASS',
@@ -424,7 +619,7 @@ const out = {
  table_rows: TABLE.size,
  // 每條規則各自命中幾次。任何一條掉到 0，代表它的覆蓋沒了而不是「沒問題」，
  // 所以下面的 V2/V3 有各自的「一個都沒抓到就紅」。
- matched: {V2_triples: tripleSeen, V3_scenarios: scenSeen, V4_ps_pe: pspeSeen, V5_gap_claims: gapSeen, V5_no_example: gapNoExample, V9: v9, V10_table_rows: v10Rows},
+ matched: {V2_triples: tripleSeen, V3_scenarios: scenSeen, V4_ps_pe: pspeSeen, V5_gap_claims: gapSeen, V5_no_example: gapNoExample, V9: v9, V10_table_rows: v10Rows, V12_authority_rows: v12Rows},
  failures: fail,
  notes,
  claim: '只驗「同一句話裡的數字彼此成立」與「敘述對得上主稿決選表」；不驗數字對不對得上外部來源、不驗版面、不驗發布',

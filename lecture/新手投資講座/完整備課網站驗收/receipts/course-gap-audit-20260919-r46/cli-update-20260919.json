@@ -1,0 +1,11 @@
+{
+  "schema": "cli-update-receipt.v1",
+  "executed_at": "2026-09-19T06:51:24.190Z",
+  "command": "claude update",
+  "before_version": "2.1.278 (Claude Code)",
+  "stdout": "Current version: 2.1.278\nChecking for updates to latest version...\nClaude Code is up to date (2.1.278)\n",
+  "stderr": "",
+  "status": 0,
+  "after_version": "2.1.278 (Claude Code)",
+  "claim": "Claude Code checked for updates on 2026-09-19; version remained current."
+}

@@ -1,0 +1,71 @@
+{
+  "checked_at": "2026-09-18T15:28:11.002707+00:00",
+  "vm_release": "R20",
+  "content_release": "R18",
+  "base_url": "https://34-80-207-76.sslip.io/invest-class/materials/",
+  "routes": [
+    {
+      "name": "course-hub",
+      "route": "/invest-class/materials/course-hub.html",
+      "status": 200,
+      "remote_bytes": 6253,
+      "remote_sha256": "3171df1f5e4dab900afc3db973eb448ea0db7597f765b3a832a24708f033c193",
+      "local_bytes": 6253,
+      "local_sha256": "3171df1f5e4dab900afc3db973eb448ea0db7597f765b3a832a24708f033c193",
+      "sha_matches": true
+    },
+    {
+      "name": "classroom",
+      "route": "/invest-class/materials/classroom.html",
+      "status": 200,
+      "remote_bytes": 2582717,
+      "remote_sha256": "dff81202e8c15bd1e666522f3b830efb333a3dc8f719032327080122c5af75ca",
+      "local_bytes": 2582717,
+      "local_sha256": "dff81202e8c15bd1e666522f3b830efb333a3dc8f719032327080122c5af75ca",
+      "sha_matches": true
+    },
+    {
+      "name": "after-class",
+      "route": "/invest-class/materials/after-class.html",
+      "status": 200,
+      "remote_bytes": 2024379,
+      "remote_sha256": "a0ad1f26470540c95eca2c2708a6d5ad815d7200cb7becd083f3a725a9f01e7f",
+      "local_bytes": 2024379,
+      "local_sha256": "a0ad1f26470540c95eca2c2708a6d5ad815d7200cb7becd083f3a725a9f01e7f",
+      "sha_matches": true
+    },
+    {
+      "name": "arrival",
+      "route": "/invest-class/materials/arrival.html",
+      "status": 200,
+      "remote_bytes": 2763,
+      "remote_sha256": "9e80d5a3c641c48d6f399c612ea21f9834fff3509350f6a5986918f8a1886722",
+      "local_bytes": 2763,
+      "local_sha256": "9e80d5a3c641c48d6f399c612ea21f9834fff3509350f6a5986918f8a1886722",
+      "sha_matches": true
+    },
+    {
+      "name": "market-observer",
+      "route": "/invest-class/materials/market-observer.html",
+      "status": 200,
+      "remote_bytes": 1914940,
+      "remote_sha256": "27bbd8cbf1325afc3951968c09d1137d959816959a4f48e5ee1906a3d30501b8",
+      "local_bytes": 1914940,
+      "local_sha256": "27bbd8cbf1325afc3951968c09d1137d959816959a4f48e5ee1906a3d30501b8",
+      "sha_matches": true
+    },
+    {
+      "name": "pen-market-game",
+      "route": "/invest-class/materials/pen-market-game.html",
+      "status": 200,
+      "remote_bytes": 35531,
+      "remote_sha256": "d338ebc282e5b73b5bed0dce94c63f3a72321cc397c1b7ecfa2a307092a453fa",
+      "local_bytes": 35531,
+      "local_sha256": "d338ebc282e5b73b5bed0dce94c63f3a72321cc397c1b7ecfa2a307092a453fa",
+      "sha_matches": true
+    }
+  ],
+  "all_http_200": true,
+  "all_sha_match": true,
+  "claim": "HTTPS readback only; does not prove projector, iPhone Safari, cross-account Artifact viewer, or live rehearsal"
+}

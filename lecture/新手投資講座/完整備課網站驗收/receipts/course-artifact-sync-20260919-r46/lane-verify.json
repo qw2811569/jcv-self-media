@@ -1,0 +1,58 @@
+{
+  "source": {
+    "path": "docs/self-media/lecture/新手投資講座/奎叔完整備課-2026-09-15.html",
+    "bytes": 2212478,
+    "sha256": "3a234320e928cab2c74daee3f6b1af7b8ea0d520b4ab50cc6c9bb8630f000340"
+  },
+  "wrapper": {
+    "prefix_bytes": 355,
+    "suffix_bytes": 15
+  },
+  "routes": {
+    "A_long_nopath": {
+      "file": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/receipts/course-artifact-sync-20260919-r46/raw/A-long-nopath.html",
+      "raw_bytes": 2212848,
+      "raw_sha256": "49bdfb6bfccd163344b67691a2d2e940ddfaf4703aad466a83292f5979c3d706",
+      "wrapper_prefix_exact": true,
+      "wrapper_suffix_exact": true,
+      "unwrapped_bytes": 2212478,
+      "unwrapped_sha256": "3a234320e928cab2c74daee3f6b1af7b8ea0d520b4ab50cc6c9bb8630f000340",
+      "byte_identical_to_source": true
+    },
+    "B_short_nopath": {
+      "file": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/receipts/course-artifact-sync-20260919-r46/raw/B-short-nopath.html",
+      "raw_bytes": 2212848,
+      "raw_sha256": "49bdfb6bfccd163344b67691a2d2e940ddfaf4703aad466a83292f5979c3d706",
+      "wrapper_prefix_exact": true,
+      "wrapper_suffix_exact": true,
+      "unwrapped_bytes": 2212478,
+      "unwrapped_sha256": "3a234320e928cab2c74daee3f6b1af7b8ea0d520b4ab50cc6c9bb8630f000340",
+      "byte_identical_to_source": true
+    },
+    "C_long_path_index": {
+      "file": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/receipts/course-artifact-sync-20260919-r46/raw/C-long-path/index.html",
+      "raw_bytes": 2212848,
+      "raw_sha256": "49bdfb6bfccd163344b67691a2d2e940ddfaf4703aad466a83292f5979c3d706",
+      "wrapper_prefix_exact": true,
+      "wrapper_suffix_exact": true,
+      "unwrapped_bytes": 2212478,
+      "unwrapped_sha256": "3a234320e928cab2c74daee3f6b1af7b8ea0d520b4ab50cc6c9bb8630f000340",
+      "byte_identical_to_source": true
+    },
+    "D_short_path_index": {
+      "file": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/receipts/course-artifact-sync-20260919-r46/raw/D-short-path/index.html",
+      "raw_bytes": 2212848,
+      "raw_sha256": "49bdfb6bfccd163344b67691a2d2e940ddfaf4703aad466a83292f5979c3d706",
+      "wrapper_prefix_exact": true,
+      "wrapper_suffix_exact": true,
+      "unwrapped_bytes": 2212478,
+      "unwrapped_sha256": "3a234320e928cab2c74daee3f6b1af7b8ea0d520b4ab50cc6c9bb8630f000340",
+      "byte_identical_to_source": true
+    }
+  },
+  "all_four_byte_identical": true,
+  "all_lanes_byte_equal": true,
+  "all_four_body_equal_source_bytewise": true,
+  "lane_count": 4,
+  "version_id": "1789795683-fc86"
+}

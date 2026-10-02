@@ -28,7 +28,7 @@ const inputs = {
   biaotai: {
     episode_contract: { episode: 'ep61' },
     market_calendar: { selection_slot_date: '2026-10-09' },
-    main_ranking: [{ name: '瑞昱' }], expressed_ranking: [], flow_out_ranking: [{ name: '矽創' }], divergence_ranking: [],
+    main_ranking: [{ stock_id: '2379', name: '瑞昱' }], expressed_ranking: [], flow_out_ranking: [{ stock_id: '8016', name: '矽創' }], divergence_ranking: [],
   },
 }
 
@@ -150,4 +150,18 @@ test('BLOCK：前集大小事檔存在但壞掉，不能當成沒做', (t) => {
   const { previews: _p, ...rest } = inputs
   const result = inspectFridayFixedUnits({ script: good, contract, podcastDir: dir, inputs: rest })
   assert.match(result.issues.join('\n'), /存在但讀不到 slots/u)
+})
+
+// Codex R4 F2
+test('BLOCK：非空榜單裡有壞列（[{}]）不能被當成空榜', () => {
+  const result = inspectFridayFixedUnits({ script: good, contract, podcastDir: '/nonexistent',
+    inputs: { ...inputs, biaotai: { ...inputs.biaotai, main_ranking: [{}] } } })
+  assert.match(result.issues.join('\n'), /main_ranking 第 1 列缺有效 stock_id／name/u)
+})
+
+test('BLOCK：空榜時用第二段別處的「沒有新的交易」充數', () => {
+  const empty = { ...inputs.biaotai, main_ranking: [], flow_out_ranking: [] }
+  const script = good.replace('第一格瑞昱。', '名單看圖卡。').replace('九月營收出來了，欣興守住一百七十億，南電掉到線下面。', '九月營收出來了，這週我沒有新的交易，欣興守住一百七十億。')
+  const result = inspectFridayFixedUnits({ script, contract, podcastDir: '/nonexistent', inputs: { ...inputs, biaotai: empty } })
+  assert.match(result.issues.join('\n'), /單元裡要明說這週沒有股票入榜/u)
 })

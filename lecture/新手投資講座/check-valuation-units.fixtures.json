@@ -1,0 +1,96 @@
+[
+  {
+    "id": "visco-range-low-endpoint",
+    "kind": "range",
+    "sent": "11–14 倍的價格區間是 213.37–293.79 元，對 9/18 收盤 240 元是 −11.10% 到 +22.41%",
+    "price": 213.37,
+    "multiple": 11
+  },
+  {
+    "id": "visco-range-high-endpoint",
+    "kind": "range",
+    "sent": "11–14 倍的價格區間是 213.37–293.79 元，對 9/18 收盤 240 元是 −11.10% 到 +22.41%",
+    "price": 293.79,
+    "multiple": 14
+  },
+  {
+    "id": "visco-range-outside-endpoint-rejected",
+    "kind": "range",
+    "sent": "11–14 倍的價格區間是 213.37–293.79 元，對 9/18 收盤 240 元是 −11.10% 到 +22.41%",
+    "price": 294,
+    "expectNull": true
+  },
+  {
+    "id": "table-eps-is-not-price",
+    "kind": "table-eps",
+    "sent": "高情境||8.07元||19倍|||153.40元|||+22.72%",
+    "token": "8.07元",
+    "isEps": true,
+    "expected": {"valid": true}
+  },
+  {
+    "id": "table-price-remains-price",
+    "kind": "table-eps",
+    "sent": "高情境||8.07元||19倍|||153.40元|||+22.72%",
+    "token": "153.40元",
+    "isEps": false
+  },
+  {
+    "id": "table-eps-arithmetic-error-is-detectable",
+    "kind": "table-eps",
+    "sent": "高情境||8.07元||19倍|||154.00元|||+23.20%",
+    "token": "8.07元",
+    "isEps": true,
+    "expected": {"valid": false}
+  },
+  {
+    "id": "winbond-self-contained-old-base-is-valid",
+    "kind": "self-contained",
+    "sent": "四季每股30.18元配8倍約241元，對169元是42.84%",
+    "multiple": 8,
+    "base": 169,
+    "pct": 42.84,
+    "valid": true
+  },
+  {
+    "id": "winbond-self-contained-wrong-return-is-rejected",
+    "kind": "self-contained",
+    "sent": "四季每股30.18元配8倍約241元，對169元是41.84%",
+    "multiple": 8,
+    "base": 169,
+    "pct": 41.84,
+    "valid": false
+  },
+  {
+    "id": "pec-growth-is-not-valuation-return",
+    "kind": "percent-role",
+    "tail": "較慢||2027上半年營收年增||15%||營益率40.5%||四季EPS28.60||40倍試算價1144元||對收盤-5.06%",
+    "expected": [-5.06]
+  },
+  {
+    "id": "winbond-table-owner-prefers-nearest-company",
+    "kind": "sensitivity-owner",
+    "pre": "AES-KY 6781 的主表列在前面。接著是華邦的新可轉債敏感度，原分母47.2億股。",
+    "code": "2344"
+  },
+  {
+    "id": "winbond-sensitivity-valid-row",
+    "kind": "sensitivity-row",
+    "eps": 29.43,
+    "multiple": 8,
+    "price": 235.42,
+    "pct": 39.3,
+    "base": 169,
+    "valid": true
+  },
+  {
+    "id": "winbond-sensitivity-wrong-return-is-rejected",
+    "kind": "sensitivity-row",
+    "eps": 29.43,
+    "multiple": 8,
+    "price": 235.42,
+    "pct": 49.3,
+    "base": 169,
+    "valid": false
+  }
+]

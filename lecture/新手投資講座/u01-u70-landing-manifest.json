@@ -1,0 +1,483 @@
+{
+  "_purpose": "把 U01–U70 矩陣裡的『落點』從散文變成可反證的宣告。矩陣有 70 列，但只有 6 列的落點欄裡出現檔名——所以『抽檔名出來 existsSync』的 gate 會有 64 列零覆蓋，而且看起來是綠的。這份 manifest 改成由人宣告每一列的落點是哪一種，再由 check-user-requirements-consistency.mjs 去驗那個宣告。",
+  "_kinds": {
+    "artifact": "落點是實體成品；paths 全部必須存在",
+    "gate": "落點由具名 gate 保證；gates 必須存在且必須接在 run-all-checks.mjs 的 STEPS 裡（存在但沒接＝不會跑）",
+    "receipt": "落點是一次性外部回讀收據；paths 全部必須存在",
+    "owner-gate": "落點由 strict owner gate 逐列判定；該 U id 必須出現在 check-owner-requirements.mjs 的某個 check 的 ids",
+    "process": "對協作過程的指示，本質上沒有可交付物。必須寫 reason；數量有上限，成長會被看見。"
+  },
+  "_gates_not_in_run_all": {
+    "check-owner-requirements.mjs": "由 run-all-checks.mjs --strict-owner 這條路徑執行，不在預設 STEPS 裡；預設輪次只跑靜態 gate。",
+    "verify-private-coach.mjs": "由 build 與 sync 流程逐次執行；它需要目前私有教案的完整輸入，不在可重複的預設檢查步驟中。",
+    "verify-candidate-price-source.mjs": "由 check-user-requirements-consistency.mjs 匯入並直接執行來源比對；不另掛一個會重複副作用的 runner step。",
+    "verify-live-mobile-r46.mjs": "需要對現行 VM 做 live network readback；本輪已獨立執行並保存 R46 收據，不掛入預設離線／可重複的 run-all STEPS。",
+    "check-reading-diagrams.mjs": "由 check-deck-diagram-scale.mjs 的 D7 匯入並 await 執行，檢查私人與課後兩份閱讀頁各三種寬度；這是可重用函式，沒有獨立 CLI，不另加空跑步驟。"
+  },
+  "_gates_not_in_run_all_why": "R43：新增的 check-owner-status-behavior / check-conditional-appendix / 兩支 mutation gate 都沒有被任何一列 manifest row 具名，所以 wiredGates 那條斷言碰不到它們——實測把四支各自從 STEPS 註解掉，run-all 真的掉到 33 步，consistency gate 仍然 exit 0。列舉「哪些 gate 有被綁」是預設放行；改成 normalize：磁碟上每一支 check-*.mjs 都必須在 STEPS 裡，故意不接的寫在這裡並附理由。",
+  "_process_cap": 7,
+  "_cap_reason": "process 是唯一不需要指向任何東西的類別，所以它是這份 manifest 的軟肋。釘住上限，讓『把難驗的列改標 process』這個逃逸路徑必須先改這個數字，改動會出現在 diff 裡。",
+  "rows": {
+    "U01": {
+      "kind": "artifact",
+      "paths": [
+        "分享教材/arrival.html",
+        "9月20日場地交通通知-150分鐘.md",
+        "9月20日-奎叔備課新版入口.md",
+        "分享教材/course-hub.html"
+      ]
+    },
+    "U02": {
+      "kind": "artifact",
+      "paths": [
+        "課堂主稿.json",
+        "分享教材/course-hub.html"
+      ]
+    },
+    "U03": {
+      "kind": "artifact",
+      "paths": [
+        "分享教材/arrival.html",
+        "9月20日場地交通通知-150分鐘.md"
+      ]
+    },
+    "U04": {
+      "kind": "owner-gate"
+    },
+    "U05": {
+      "kind": "gate",
+      "gates": [
+        "check-user-requirements-consistency.mjs"
+      ],
+      "paths": [
+        "完整備課網站驗收/2026-09-18-U01-U70逐項對照.md"
+      ]
+    },
+    "U06": {
+      "kind": "gate",
+      "gates": [
+        "check-runbook-slide-map.mjs"
+      ],
+      "paths": [
+        "課堂主稿.json"
+      ]
+    },
+    "U07": {
+      "kind": "gate",
+      "gates": [
+        "check-outreach-facts.mjs"
+      ],
+      "paths": [
+        "9月20日-奎叔備課新版入口.md"
+      ]
+    },
+    "U08": {
+      "kind": "gate",
+      "gates": [
+        "check-cross-doc-facts.mjs"
+      ],
+      "paths": [
+        "完整備課原生網站-驗收紀錄.md"
+      ]
+    },
+    "U09": {
+      "kind": "artifact",
+      "paths": [
+        "課堂主稿.json",
+        "分享教材/classroom.html"
+      ]
+    },
+    "U10": {
+      "kind": "gate",
+      "gates": [
+        "check-content-seams.mjs"
+      ]
+    },
+    "U11": {
+      "kind": "gate",
+      "gates": [
+        "check-content-seams.mjs"
+      ],
+      "paths": [
+        "奎叔完整備課-2026-09-15.html"
+      ]
+    },
+    "U12": {
+      "kind": "gate",
+      "gates": [
+        "check-runbook-slide-map.mjs",
+        "check-interaction-time.mjs"
+      ],
+      "paths": [
+        "課堂主稿.json"
+      ]
+    },
+    "U13": {
+      "kind": "gate",
+      "gates": [
+        "check-stock-reasoning.mjs"
+      ]
+    },
+    "U14": {
+      "kind": "artifact",
+      "paths": [
+        "課堂主稿.json",
+        "奎叔完整備課-2026-09-15.html"
+      ]
+    },
+    "U15": {
+      "kind": "artifact",
+      "paths": [
+        "奎叔完整備課-2026-09-15.html"
+      ]
+    },
+    "U16": {
+      "kind": "gate",
+      "gates": [
+        "check-stock-reasoning.mjs"
+      ],
+      "paths": [
+        "分享教材/after-class.html"
+      ]
+    },
+    "U17": {
+      "kind": "gate",
+      "gates": [
+        "check-stock-reasoning.mjs"
+      ],
+      "paths": [
+        "分享教材/after-class.html"
+      ]
+    },
+    "U18": {
+      "kind": "artifact",
+      "paths": [
+        "分享教材/market-observer.html"
+      ]
+    },
+    "U19": {
+      "kind": "artifact",
+      "paths": [
+        "分享教材/after-class.html"
+      ]
+    },
+    "U20": {
+      "kind": "artifact",
+      "paths": [
+        "分享教材/classroom.html"
+      ]
+    },
+    "U21": {
+      "kind": "artifact",
+      "paths": [
+        "分享教材/classroom.html",
+        "奎叔完整備課-2026-09-15.html",
+        "完整備課網站驗收/2026-09-20-逐段執行表-列印版.html"
+      ]
+    },
+    "U22": {
+      "kind": "gate",
+      "gates": [
+        "check-valuation-units.mjs"
+      ],
+      "paths": [
+        "分享教材/after-class.html"
+      ]
+    },
+    "U23": {
+      "kind": "owner-gate"
+    },
+    "U24": {
+      "kind": "owner-gate"
+    },
+    "U25": {
+      "kind": "owner-gate"
+    },
+    "U26": {
+      "kind": "receipt",
+      "paths": [
+        "完整備課網站驗收/receipts/course-hub-20260919-r46/live-http-r46-reread.json"
+      ]
+    },
+    "U27": {
+      "kind": "owner-gate"
+    },
+    "U28": {
+      "kind": "owner-gate"
+    },
+    "U29": {
+      "kind": "artifact",
+      "paths": [
+        "分享教材/after-class.html"
+      ]
+    },
+    "U30": {
+      "kind": "artifact",
+      "paths": [
+        "課堂主稿.json"
+      ]
+    },
+    "U31": {
+      "kind": "receipt",
+      "paths": [
+        "完整備課網站驗收/receipts/course-artifact-sync-20260919-r29/claude-session.log"
+      ]
+    },
+    "U32": {
+      "kind": "gate",
+      "gates": [
+        "check-interaction-time.mjs"
+      ]
+    },
+    "U33": {
+      "kind": "artifact",
+      "paths": [
+        "分享教材/classroom.html",
+        "分享教材/after-class.html"
+      ]
+    },
+    "U34": {
+      "kind": "artifact",
+      "paths": [
+        "分享教材/after-class.html"
+      ]
+    },
+    "U35": {
+      "kind": "artifact",
+      "paths": [
+        "課堂主稿.json"
+      ]
+    },
+    "U36": {
+      "kind": "gate",
+      "gates": [
+        "check-source-provenance.mjs"
+      ]
+    },
+    "U37": {
+      "kind": "owner-gate"
+    },
+    "U38": {
+      "kind": "artifact",
+      "paths": [
+        "分享教材/after-class.html"
+      ]
+    },
+    "U39": {
+      "kind": "artifact",
+      "paths": [
+        "分享教材/after-class.html",
+        "分享教材/market-observer.html"
+      ]
+    },
+    "U40": {
+      "kind": "artifact",
+      "paths": [
+        "分享教材/classroom.html"
+      ]
+    },
+    "U41": {
+      "kind": "owner-gate"
+    },
+    "U42": {
+      "kind": "receipt",
+      "paths": [
+        "完整備課網站驗收/receipts/course-hub-20260919-r46/live-http-r46-reread.json"
+      ]
+    },
+    "U43": {
+      "kind": "artifact",
+      "paths": [
+        "9月20日資料使用索引.md",
+        "archive/README.md"
+      ]
+    },
+    "U44": {
+      "kind": "artifact",
+      "paths": [
+        "current-materials-manifest.json",
+        "archive/README.md"
+      ]
+    },
+    "U45": {
+      "kind": "artifact",
+      "paths": [
+        "分享教材/after-class.html"
+      ]
+    },
+    "U46": {
+      "kind": "gate",
+      "gates": [
+        "check-final-checklist.mjs"
+      ],
+      "paths": [
+        "../../podcast/course-transfer-current.md",
+        "../../podcast/industry-map-roadmap.md",
+        "../../podcast/wednesday-artifact.md"
+      ]
+    },
+    "U47": {
+      "kind": "artifact",
+      "paths": [
+        "分享教材/after-class.html",
+        "分享教材/market-observer.html",
+        "分享教材/course-hub.html"
+      ]
+    },
+    "U48": {
+      "kind": "receipt",
+      "paths": [
+        "完整備課網站驗收/receipts/course-artifact-sync-20260919-r29/cli-effort-receipt.json",
+        "完整備課網站驗收/receipts/course-artifact-sync-20260919-r46/native-receipt.json"
+      ]
+    },
+    "U49": {
+      "kind": "owner-gate"
+    },
+    "U50": {
+      "kind": "artifact",
+      "paths": [
+        "分享教材/market-observer.html"
+      ]
+    },
+    "U51": {
+      "kind": "process",
+      "reason": "對協作方式的指示，沒有可交付物；替它寫驗收器等於再問一次已經回答過的問題。",
+      "carried_by": [
+        "U27",
+        "U41"
+      ]
+    },
+    "U52": {
+      "kind": "process",
+      "reason": "「開始執行」是指令不是成品；它的結果分散在 U09/U26/U42 的成品與收據裡。",
+      "carried_by": [
+        "U09",
+        "U26",
+        "U42"
+      ]
+    },
+    "U53": {
+      "kind": "process",
+      "reason": "同 U52，「繼續完成」是指令；成品在 U26/U42/U65 的收據。",
+      "carried_by": [
+        "U26",
+        "U42",
+        "U65"
+      ]
+    },
+    "U54": {
+      "kind": "process",
+      "reason": "授權聲明。要驗的是我有沒有濫用授權，那由每一輪的變更清單與收據承擔，不是一個布林值。"
+    },
+    "U55": {
+      "kind": "process",
+      "reason": "「不要一直問我」。替它寫驗收器本身就是在一直問。"
+    },
+    "U56": {
+      "kind": "artifact",
+      "paths": [
+        "分享教材/after-class.html"
+      ]
+    },
+    "U57": {
+      "kind": "artifact",
+      "paths": [
+        "完整備課網站驗收/2026-09-18-U01-U70逐項對照.md"
+      ]
+    },
+    "U58": {
+      "kind": "receipt",
+      "paths": [
+        "完整備課網站驗收/receipts/course-gap-audit-20260919-r45/claude-report.md"
+      ]
+    },
+    "U59": {
+      "kind": "gate",
+      "gates": [
+        "check-candidate-board.mjs"
+      ],
+      "paths": [
+        "分享教材/after-class.html"
+      ]
+    },
+    "U60": {
+      "kind": "artifact",
+      "paths": [
+        "分享教材/market-observer.html",
+        "分享教材/after-class.html"
+      ]
+    },
+    "U61": {
+      "kind": "owner-gate",
+      "expected_status": "PARTIAL",
+      "reason": "20方向內已完成換線與研究排序，但尚無同口徑全市場勝出或Q4相對報酬證據。"
+    },
+    "U62": {
+      "kind": "process",
+      "reason": "「討論後再做、不要只報告」是工作方式；它的反證在每一輪的變更清單裡，不在一個檔案裡。",
+      "carried_by": [
+        "U27",
+        "U41",
+        "U58"
+      ]
+    },
+    "U63": {
+      "kind": "owner-gate"
+    },
+    "U64": {
+      "kind": "gate",
+      "gates": [
+        "check-stock-reasoning.mjs",
+        "check-figures-render.mjs",
+        "check-direction-evidence-matrix.mjs"
+      ]
+    },
+    "U65": {
+      "kind": "receipt",
+      "paths": [
+        "完整備課網站驗收/receipts/course-hub-20260919-r46/live-http-r46-reread.json"
+      ]
+    },
+    "U66": {
+      "kind": "artifact",
+      "paths": [
+        "完整備課網站驗收/2026-09-18-U01-U70逐項對照.md",
+        "完整備課網站驗收/完整問題清單逐項落地.md"
+      ]
+    },
+    "U67": {
+      "kind": "owner-gate"
+    },
+    "U68": {
+      "kind": "gate",
+      "gates": [
+        "check-final-checklist.mjs"
+      ],
+      "paths": [
+        "完整備課網站驗收/2026-09-18-U01-U70逐項對照.md"
+      ]
+    },
+    "U69": {
+      "kind": "artifact",
+      "paths": [
+        "完整備課網站驗收/2026-09-17-需求再審/owner-prompts.md"
+      ]
+    },
+    "U70": {
+      "kind": "process",
+      "reason": "「與 Claude 討論後再做」是工作方式；成品落在 U58 的逐點報告與 U28 的 Artifact 收據。",
+      "carried_by": [
+        "U27",
+        "U41",
+        "U58",
+        "U28"
+      ]
+    }
+  },
+  "_process_without_carrier": [
+    "U54",
+    "U55"
+  ],
+  "_carrier_note": "process 列若宣告 carried_by，那些 U 列必須存在且本身不是 process；沒有承接列的只有 _process_without_carrier 釘住的那兩列（授權與「不要一直問」），新增一列必須改這個清單，改動會出現在 diff 裡。"
+}

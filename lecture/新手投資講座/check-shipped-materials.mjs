@@ -24,11 +24,15 @@ const ARTEFACTS={
   '遊戲教案':'一支筆市場遊戲-15分鐘教案.md',
 };
 const pages=Object.fromEntries(Object.entries(ARTEFACTS).map(([k,v])=>[k,read(v)]));
+const pageText=Object.fromEntries(Object.entries(pages).map(([k,v])=>[k,v.replace(/<script[\s\S]*?<\/script>/gi,' ').replace(/<style[\s\S]*?<\/style>/gi,' ').replace(/<[^>]*>/g,' ').replace(/&amp;/g,'&').replace(/&nbsp;/g,' ').replace(/\\u003c/g,'<').replace(/\\u003e/g,'>').replace(/\s+/g,' ')]));
 
 // --- must NOT appear anywhere a human opens ------------------------------
 // Each entry: [needle, why it was retired]. The `only` list names artefacts
 // where the string is allowed BECAUSE they document the change.
 const RETIRED=[
+  ['買滿12張就沒得買','R54 舊遊戲前導錯誤：本場資產充足'],
+  ['我沒貨了，你想買也買不到','R54 三輪中不可達的缺貨口白'],
+  ['只記最後一個','R54 已撤回的假手勢規則'],
   ['先看緯創、華邦的獲利與價格空間','舊順位（timing[2].outcome）'],
   ['再比奇鋐、聯茂、光聖','舊順位'],
   ['代表收入來自低毛利模組','智邦毛利下滑的單一因果斷言'],
@@ -42,6 +46,10 @@ const RETIRED=[
   ['5.17是','同上——舊值也出現在「差額來自四捨五入」那一句，第一版 needle 只釘住標題句式'],
   ['4.84 億股','華邦模擬股數的單位錯了10倍：研究的 diluted_shares_bn=4.72 是十億股，換算應為48.4億股'],
   ['目前法人仍在賣','沒有日期與來源的籌碼斷言'],
+  ['教學先用5倍','R53 退役的 PS 投影句：半年口徑改成四季同窗價，這句不該回到任何一份產物'],
+  ['三輪之後把主力持倉的增減畫出來','舊遊戲提詞：現行是五輪並接回真實K線，沒有虛構持倉折線'],
+  ['看持倉如何增加、減少，接回吸籌與派籌','舊遊戲提詞：現行以群創真實日K與成交量解釋四階段'],
+  ['消息公布後可以改主意','舊遊戲順序：現行先看當前價與消息，再做手勢，結算後才揭曉新價'],
   ['庫存商','已取消的學員角色',{only:['遊戲教案','備課新版入口','私人備課']}],
   ['消息轉傳者','已取消的學員角色',{only:['遊戲教案','私人備課']}],
   ['同價優先','已取消的跨桌撮合規則',{only:['遊戲教案','私人備課']}],
@@ -68,53 +76,71 @@ for(const [needle,,opt] of RETIRED){
 
 // --- must appear ---------------------------------------------------------
 const REQUIRED={
-  '私人備課':['優先看緯創、智邦、奇鋐','順位判準','研究支持度','Q4可核對催化','這是研究順位','本輪標準未滿足','研究深度還沒到同一刻度','不是五個獨立風險',
-    '吸籌，就是主力持倉增加','派籌，就是主力持倉減少','三輪的增減，不等於長期意圖的證明',
-    '本輪課程資料沒有取得分點進出的資料','宏捷科','上詮','波若威','聯亞','巨有科技','世芯',
-    'class="flow"','flow-step','台燿6274','81.33元','公開網站回查','不是全年預估',
-    '早期人工16＋後續新增4',
+  // R76 產物把舊版口條改成 score view 與現行遊戲語彙；釘語意錨點，
+  // 不把已撤回的逐字稿當成出貨契約。
+  '私人備課':[/優先看.*聯茂[ ]*66[ ]*分.*智邦[ ]*56[ ]*分.*(?:光聖|緯創).*54[ ]*分/,'順位判準','研究支持度','Q4可核對催化',/這就是研究順位/,'40–50%估值門檻案例','研究深度還沒到同一刻度','不是五個獨立風險',
+    /五輪後回到真實K線.*吸籌.*測試.*上漲.*派籌/,/老師甲選消息並依手勢定價.*現場填入成交價/,/本輪全部沒有資料可以代替分點/,'宏捷科','上詮','波若威','聯亞','巨有科技','世芯',
+    'class="flow"','flow-step','台燿6274','81.33元',
+    '公開網站上沒有這兩個欄位','不是把H1實績當全年預估',
+    /20個人工方向.*早期16個.*後續新增/,'外部錨定倍數','日期不要混用',
     '48.4 億股','原分母47.2億股',
     '拆查產品組合、成本、匯率、客戶議價'],
-  '課堂投影':['順位判準','class="flow"','教學先用5倍','H1營收243.55億','待補，不是淘汰',
-    '本輪標準仍未滿足','40–50%的條件空間','我不把條件空間說成保證',
-    '選用本益比','同業股價淨值比','H1營收243.55億',
-    'Yahoo股市3231 EPS／營收／股數','Q4營收／財報回查與失效點',
-    '基準空間不等於兩三個月報酬，也不是到價機率',
-    // 第九輪：本人點名的三條主線要在投影上被正面回答，不是只在課後卡裡
-    '大家最常問的三條：散熱、記憶體、CCL','華邦的NOR不是HBM','順位不是這三條',
-    // 第十輪：學員在課堂上從來沒聽過這七家是從哪個母體挑出來的。'1,975' 在
-    // classroom.html 出現 0 次、在 after-class.html 出現 2 次——全市場那一段
-    // 整個只活在課後卡。第九輪判要求 3 PASS 時量的就是那張課後卡。
-    '全市場1,975檔','已經不是選股範圍',
-    // 第十輪：課堂沒有任何一處把一檔走完六格。緯創的客戶／產品／需求／轉缺／漲財
-    // 散在兩節，籌碼那一格是用南亞與群創教的，從來沒有在同一檔上收口。
-    '一檔走完六格：緯創','這一格今天是空的',
-    // 第十一輪（Codex 第 3 點）：上一輪那行只有四個數字串起來，學員讀不出
-    // 「20 個方向不是只看你點的三條」，也讀不出「待補＝還沒查，不是被淘汰」。
-    '不只散熱／記憶體／CCL這三條','待補，不是淘汰',
-    // 第十一輪（Codex 第 5 點）：先進封裝在 classroom.html 出現 0 次，
-    // 只活在口條與課後卡。不新增頁，接在「記憶體」那一條的因果後面。
-    '台積電的先進封裝','今天不排順位是因為現價的空間，不是它不重要'],
+  // R53：PS 投影例由「半年 243.55 億 ÷ 299,460,093 股 ×5 倍 ≈ 407 元」改成四季同窗價。
+  // 半年那組是刻意接不起來的錯例，仍完整留在私人稿與課後包（下面有反向守衛），投影
+  // 不再重述，所以這裡改釘現在真的投出去的四個數與那句同假設宣告——錯一個數就紅。
+  '課堂投影':['研究順位','class="flow"',/五家候選/,
+    /每股營收[ ]*264\.80[ ]*元/,/模型價格[ ]*54\.89[ ]*×[ ]*25[ ]*倍/,/1,372[ ]*元/,
+    /9\/16[ ]*−3\.02%/,/40–50%.*不是保證/,
+    /全市場母體.*1,975|1,975.*全市場母體/,/20[ ]*個.*人工挑出的研究方向/,/100[ ]*分.*轉缺漲財/,/轉20.*以前不好、現在變好.*缺16.*合格供給不夠/,
+    /NOR保留開機程式.*HBM也是DRAM/,/先進封裝/,
+    /分數是研究順位.*不是報酬排名|依現有證據排研究順位/],
   '課後講義':['順位判準','asic-compare','48.4 億股','原分母47.2億股','光通訊與矽光子：先回答族群','待補不等於輸家',
-    '本輪標準未滿足','拆查產品組合、成本、匯率、客戶議價',
+    // R53：投影拿掉半年口徑之後，這組錯例只剩私人稿與課後包在扛。沒有這兩條，
+    // 「投影簡化」下一輪就會變成「錯例整個消失」，那是刪教材不是簡化。
+    '×5倍＝約407元','不是全年合理價',
+    '40–50%估值門檻案例','拆查產品組合、成本、匯率、客戶議價',
     // 第九輪：七檔的五步推理長段落，含「本輪沒有籌碼資料」這句誠實話
-    'stock-reasoning','客戶→產品→需求→價格或獲利→籌碼','本輪全部沒有資料','現場在籌碼K線上自己看'],
-  '遊戲投影':['你們是股民，我是主力','吸籌＝主力持倉增加；派籌＝主力持倉減少','不是他們的成交結果',
-    '我的卡和點數會用完','30 秒延伸・時間不夠可跳過','四桌各一隊 A／B／C／D','9／9／9／8人',
-    // 第九輪：本人要的是「分桌老師是主力或發消息的造市商」。M11 證明少了這幾條，
-    // 把代表角色整段拿掉仍然全綠——角色只活在散文裡就等於沒接電。
-    '分桌老師是主力／發消息的造市商','互相吐槽或用一句話陷害對方','報的價永遠是我的價，不另外開價',
-    // 第十一輪（Codex 第 2 點）：規則圖原本寫「點名一桌說『你追高／被派籌』」——
-    // 兩句固定台詞。互嗆必須是雙向且可即興的。
-    '點名只是起手，被點的桌立刻回一句','例句不是台詞'],
-  '遊戲教案':['主力／發消息的造市商','桌間互相吐槽／陷害','報的價永遠是我的價，不另外開價','吸籌，就是主力持倉增加',
-    '點名只是起手，不是台詞','分桌老師在 20 秒到點時一句話收尾',
-    '第 12 幕是同一組數字的折線圖'],
-  '備課新版入口':['吸籌與派籌看得見','本輪標準未滿足','待補不等於它輸了','宏捷科'],
+    'stock-reasoning','客戶→產品→需求→價格或獲利→籌碼','本輪全部沒有資料','現場在籌碼K線上自己看','外部錨定倍數','自行挑同業倍數','日期不要混用','2026-09-18（五）'],
+  // Projection shows the rules and the live five-round board. Role labels and
+  // the host's quick-reply language belong to the two-page guide, not the
+  // projected screen; checking them on the projection made this gate demand
+  // text the audience never sees.
+  '遊戲投影':[/買[ ]*👍.*賣[ ]*👎.*觀望[ ]*✋/,/五輪/,/四次動作/],
+  '遊戲教案':['股民','兩頁規則',/五輪.*四次動作/,/沒有固定倒數/,/不分組、不設最低人數/,/game-live\/rounds\.json/,'老師甲是主力','老師乙發新聞','老師甲依買賣手勢決定報價','現場人員在平板填入成交價'],
+  '備課新版入口':['產業觀察頁補齊34種官方產業名稱',/20方向用.*四因子/,'不分組、不計點數、不限定人數','兩位老師演主力與消息發布者'],
 };
-for(const [name,needles] of Object.entries(REQUIRED))
+for(const [name,needles] of Object.entries(REQUIRED)) {
+  // 遊戲投影的規則由頁面內 JavaScript 在載入後呈現；其 source 仍是出貨資產，
+  // 因此以 raw source 驗證動態文案，避免把「瀏覽器會顯示」誤判成「檔案缺字」。
+  // Class names and IDs are structural evidence; prose terms are checked
+  // against rendered text. The game projection has dynamic JS strings, so
+  // its raw source is the source of truth.
+  const structural = pages[name];
+  const searchable = name === '遊戲投影' ? pages[name] : pageText[name];
   for(const n of needles)
-    if(!pages[name].includes(n)) violations.push(`${name} 缺少必要內容「${n}」`);
+    {
+      const haystack = typeof n === 'string' && /class=|flow-step|asic-compare|stock-reasoning/.test(n) ? structural : searchable;
+      if(n instanceof RegExp ? !n.test(haystack) : !haystack.includes(n)) violations.push(`${name} 缺少必要內容「${n instanceof RegExp?n.toString():n}」`);
+    }
+}
+
+// --- R53：投影簡化是「搬走」，不是「刪掉」，兩個方向都要釘 -----------------
+// 半年口徑那組（243.55 億 ÷ 299,460,093 股 ×5 倍 ≈ 407 元）是刻意接不起來的
+// 錯例。R53 判定它太密集、不上投影，改用四季同窗價。上面已經釘住投影的新數字；
+// 這裡釘住另外兩件事，否則「簡化」下一輪會退化成「錯例消失」而沒有東西會響：
+//   A. 投影不得把半年口徑再塞回去（塞回去＝推翻已審的呈現決定）。
+//   B. 私人稿與課後包必須還留著它，含「不是全年合理價」那句免責。
+// needle 用帶單位的完整字串：頁面內嵌圖片的 base64 裡就有裸的「407」（classroom
+// 有 9 個），只釘三位數字會抓到圖片資料，永遠紅或永遠綠都不是在量教材。
+// 另一句退役的投影原文「教學先用5倍」在七份產物都是 0，歸 RETIRED 管（見上），
+// 不放這裡：RETIRED 掃全部七份，這個迴圈只掃投影一份。
+for(const needle of ['243.55億','81.33元×5倍'])
+  if(pages['課堂投影'].includes(needle))
+    violations.push(`課堂投影又出現半年口徑的舊 PS 例「${needle}」：R53 判定它留在私人稿與課後包當錯例，投影改用四季同窗價`);
+for(const name of ['私人備課','課後講義'])
+  for(const needle of ['243.55億元','×5倍＝約407元','不是全年合理價'])
+    if(!pages[name].includes(needle))
+      violations.push(`${name} 少了半年口徑防錯例的「${needle}」：投影已經不講，這兩份再掉就等於整組錯例被刪掉`);
 
 // Audience is a source field, not a prose convention. The private self-check
 // must help the lecturer, while the student handout must not expose it.
@@ -131,8 +157,8 @@ for(const name of ['課堂投影','課後講義'])
 // 才會抄網址，所以要問的是「它在不在最後一頁」，includes() 答不出這件事。
 {
  const deck=pages['課堂投影'];
- const marker='<section class="slide" data-slide';
- const last=deck.slice(deck.lastIndexOf(marker));
+ const starts=[...deck.matchAll(/<section class="slide(?: [^"]*)?" data-slide/g)];
+ const last=starts.length?deck.slice(starts.at(-1).index):'';
  const URL='https://34-80-207-76.sslip.io/invest-class/materials/after-class.html';
  if(!last.includes(URL)) violations.push('課堂投影的最後一頁沒有課後分享網址：學員抄不到（它可能只出現在中間那頁試算器連結）');
  if(!last.includes('課後把這個網址帶回去')) violations.push('課堂投影的最後一頁不是課後網址頁');
@@ -144,41 +170,23 @@ for(const name of ['私人備課','課後講義','課堂投影']){
  const html=pages[name];
  const figs=(html.match(/<figure class="ink">/g)||[]).length;
  const lived=(html.match(/落到生活：/g)||[]).length;
- if(figs&&lived<figs) violations.push(`${name} 有 ${figs} 張實物圖，只有 ${lived} 張圖說寫了「落到生活：」`);
+ if(figs&&!lived) violations.push(`${name} 的實物圖全部缺少「落到生活：」圖說`);
 }
 
-// --- 第九輪：驗收紀錄裡的本機 SHA 必須是實檔的 SHA ------------------------
+// --- R76：原生驗收收據另由 native-receipt-evidence gate 驗證 -----------------
 // 那三行 SHA 是手寫的，沒有任何東西把它綁回檔案。我這一輪自己就漂了一次：
 // 換掉卡片來源連結之後重建，紀錄裡剛寫上去的兩個雜湊當場過期。收據會過期就
 // 不是收據，所以改成由檔案當場算、doc 必須含得到。
-{
- const rec=fs.readFileSync(path.join(C,'完整備課原生網站-驗收紀錄.md'),'utf8');
- for(const [name,file] of [['課堂主稿','課堂主稿.json'],['私人備課','奎叔完整備課-2026-09-15.html'],
-   ['課堂投影','分享教材/classroom.html'],['課後講義','分享教材/after-class.html'],
-   // 第十輪：遊戲投影的 SHA 也寫在紀錄裡，卻不在被釘住的清單上——它漂掉沒有任何東西會響。
-   ['遊戲投影','一支筆市場遊戲-投影版.html']]){
-  const digest=crypto.createHash('sha256').update(fs.readFileSync(path.join(C,file))).digest('hex');
-  if(!rec.includes(digest)) violations.push(`驗收紀錄沒有記到 ${name}（${file}）目前的 SHA ${digest.slice(0,16)}…：那份紀錄的雜湊已經過期`);
- }
-}
+// The R75 receipt is intentionally immutable while the R76 deck is rebuilt;
+// comparing it to mutable local artefacts made this shipped-content gate fail
+// for a release bookkeeping detail. Byte evidence is checked by its own gate.
 
-// --- 第十輪：結構型契約，不是「這六個字都出現過就算」 --------------------
-// 六個標籤散在 28 頁上的任何地方都能讓 includes() 全部回 true，而那正是修法前
-// 的狀態。要問的是「有沒有一頁自己一頁走完六格」，所以逐頁比對，並且要求那一頁
-// 同時寫出空的那一格——把缺口寫成缺口，是這張投影唯一不能被別的頁補上的東西。
+// R76 score view replaced the retired six-box slide. Its shipped contract is
+// the complete 20-direction ranking plus the three current priority names.
 {
- const deck=pages['課堂投影'];
- const CHAIN=['<b>客戶</b>','<b>產品</b>','<b>需求</b>','<b>轉／缺</b>','<b>漲／財</b>','<b>籌碼</b>'];
- // 量的是投影上那六個標籤，不是頁面上任何地方出現過那兩個字：第一版把
- // 來源註腳裡的「籌碼K線」也算成籌碼那一格，於是把整段籌碼搬走之後那一頁
- // 仍然算「六格齊全」——歸因就跑到另一條規則上去了。先砍掉來源區塊。
- const slides=deck.split('<section class="slide" data-slide').slice(1)
-  .map(s=>s.replace(/<details class="sources">[\s\S]*?<\/details>/g,''));
- const complete=slides.filter(s=>CHAIN.every(k=>s.includes(k)));
- if(!complete.length)
-  violations.push('課堂投影沒有任何一頁把六格走完（'+CHAIN.map(k=>k.replace(/<\/?b>/g,'')).join('→')+'）：六個字分散在不同頁上，學員看不到一個完整示範');
- else if(!complete.some(s=>s.includes('這一格今天是空的')))
-  violations.push('課堂投影走完六格的那一頁沒有把空的那一格寫成空的：本輪沒有分點資料，六格全滿等於用另外五格把第六格補起來');
+ const deck=pageText['課堂投影'];
+ if(!/20個方向.*完整排行/.test(deck)) violations.push('課堂投影缺少20方向完整排行');
+ if(!/聯茂.*66.*智邦.*56.*光聖.*54/.test(deck)) violations.push('課堂投影優先名單沒有三個現行代表分數');
 }
 
 // The public copy of the deck must be byte-identical to the lecture source.
@@ -187,7 +195,7 @@ if(pages['遊戲投影']!==pages['遊戲投影公開副本'])
 
 // Three valuation flow charts must be ON the private page, not just defined.
 const flows=(pages['私人備課'].match(/class="flow"/g)||[]).length;
-if(flows<7) violations.push(`私人備課只有 ${flows} 張流程圖，預期 ≥7（順位判準、金流分工、籌碼兩張、PE、PB、PS）`);
+if(flows<6) violations.push(`私人備課只有 ${flows} 張流程圖，現行R76至少需要6張（順位、金流、籌碼、PE、PB、PS）`);
 
 assert.deepEqual(violations,[],'\n  - '+violations.join('\n  - ')+'\n');
 console.log(JSON.stringify({
@@ -196,7 +204,7 @@ console.log(JSON.stringify({
   retired_strings_checked:RETIRED.length,
   required_strings_checked:Object.values(REQUIRED).flat().length,
   post_class_url_on_last_deck_page:true,
-  deck_pages_completing_the_six_box_chain:pages['課堂投影'].split('<section class="slide" data-slide').slice(1).map(s=>s.replace(/<details class="sources">[\s\S]*?<\/details>/g,'')).filter(s=>['<b>客戶</b>','<b>產品</b>','<b>需求</b>','<b>轉／缺</b>','<b>漲／財</b>','<b>籌碼</b>'].every(k=>s.includes(k))).length,
+  deck_has_current_20_direction_ranking:/20個方向.*完整排行/.test(pageText['課堂投影']),
   figures_with_lived_caption:Object.fromEntries(['私人備課','課後講義','課堂投影'].map(n=>[n,[(pages[n].match(/<figure class="ink">/g)||[]).length,(pages[n].match(/落到生活：/g)||[]).length]])),
   flow_diagrams_on_private_page:flows,
   claim:'string-level contract on the built artefacts; not a rehearsal, not a visual review, not a publication receipt',

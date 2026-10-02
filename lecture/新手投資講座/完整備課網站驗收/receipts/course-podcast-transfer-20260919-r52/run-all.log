@@ -1,0 +1,336 @@
+PASS  build-course-materials.mjs        rebuild every artefact from 課堂主稿.json
+PASS  build-course-hub.mjs              course hub is generated from the current local content round and all required links are current
+PASS  check-pen-market-game.mjs         game arithmetic, schedule and deck contract
+PASS  rehearse-pen-market-game.mjs      scripted 15-minute run sheet: 35 quick actions, four table windows, demo/actual separation
+PASS  check-runbook-slide-map.mjs       the run-sheet slide numbers and titles resolve against the built deck, and every timing row has a line
+PASS  build-runsheet-print.mjs          the printed A4 run-sheet fallback is still generated from the current master
+PASS  check-shipped-materials.mjs       string contract on the built artefacts
+PASS  check-stock-reasoning.mjs         seven named stocks have a long-form explanation plus explicit failure conditions
+PASS  check-candidate-board.mjs         original A/B challengers are all on the same comparison table with current candidates
+PASS  check-candidate-board-mutation.mjscandidate price and derived-space mutations must fail before publication
+PASS  check-conditional-appendix.mjs    private and after-class conditional appendix rows retain canonical qualifiers
+PASS  check-conditional-appendix-mutation.mjsbare conditional appendix rows must fail before publication
+PASS  check-conditional-surface.mjs     every conditional headline in private, after-class and projector semantic blocks retains its canonical anchor
+PASS  check-conditional-surface-mutation.mjsbare conditional prose mutations must fail on all three shipped surfaces
+PASS  check-temp-mutation-mutation.mjs  restore verification rejects a truncated write-back
+PASS  check-rendered-tag-leak.mjs       no shipped surface prints an escaped HTML tag as visible text
+PASS  check-content-seams.mjs           owner language, stale research source, interaction parity and PS multiple bridge
+PASS  check-final-checklist.mjs         final checklist rows, current VM/Artifact receipts and Podcast handoff point to the same release
+PASS  check-flow-layout.mjs             flow diagrams at 1440/1280/1024 and projector sizes
+PASS  check-deck-fits.mjs               every classroom slide fits the frame at 5 viewports
+PASS  check-figures-render.mjs          the shipped illustrations are the reviewed bytes and actually decode
+PASS  check-outreach-facts.mjs          current outreach, registration, traffic, HTML and PDF facts agree
+PASS  check-doc-counts.mjs              the navigation docs state the counts the master actually has
+PASS  check-valuation-units.mjs         %/張/倍 arithmetic holds inside every sentence that states it
+PASS  recompute-candidate-space.mjs     the twelve-row core/conditional/watch authority is self-consistent and matches the after-class decision table row by row
+PASS  check-recompute-surface-mutation.mjsthe recompute CLI must not print a conditional seat as an unconditional 40% pass
+PASS  check-episode-checkpoint-settlement.mjspublic checkpoint blocks match the podcast settlement receipt
+PASS  check-research-support-claims.mjs every 已建模型 row is backed by its model contract and comparison arithmetic
+PASS  check-direction-evidence-matrix.mjsall 20 directions expose the same evidence questions and explicit pending states
+PASS  verify-pen-market-projection.cjs  game projection at three viewports
+PASS  sync-current-prep-game.mjs        private coach page parity
+PASS  sync-pen-projection.mjs           game projection public copy
+PASS  check-prep-sync.mjs               historical 90-minute coach untouched
+PASS  check-interaction-time.mjs        sector interaction seconds match coach budget
+PASS  check-source-provenance.mjs       research and candidate sources point to current proof anchors
+PASS  check-cross-doc-facts.mjs         current numbers and release facts agree across entry, handouts and podcast
+PASS  check-current-course-sync.mjs     current local/published/VM labels, exact shipped hashes and U01-U70 matrix stay closed
+PASS  check-owner-status-behavior.mjs   owner status branches flip OPEN when their closing evidence is removed
+PASS  check-tracked-validation-assets.mjsvalidation gates and the canonical basket survive a clean checkout
+PASS  check-run-all-wiring-mutation.mjs a gate that exists but is not wired into STEPS must fail the consistency gate
+PASS  check-user-requirements-consistency.mjsU01-U70 statuses, current release, Artifact receipt and conditional-candidate boundary agree
+{
+ "result": "PASS",
+ "ran": 41,
+ "failed": 0,
+ "steps": [
+  {
+   "script": "build-course-materials.mjs",
+   "why": "rebuild every artefact from 課堂主稿.json",
+   "ok": true,
+   "status": 0,
+   "seconds": 0.1
+  },
+  {
+   "script": "build-course-hub.mjs",
+   "why": "course hub is generated from the current local content round and all required links are current",
+   "ok": true,
+   "status": 0,
+   "seconds": 0
+  },
+  {
+   "script": "check-pen-market-game.mjs",
+   "why": "game arithmetic, schedule and deck contract",
+   "ok": true,
+   "status": 0,
+   "seconds": 0
+  },
+  {
+   "script": "rehearse-pen-market-game.mjs",
+   "why": "scripted 15-minute run sheet: 35 quick actions, four table windows, demo/actual separation",
+   "ok": true,
+   "status": 0,
+   "seconds": 0
+  },
+  {
+   "script": "check-runbook-slide-map.mjs",
+   "why": "the run-sheet slide numbers and titles resolve against the built deck, and every timing row has a line",
+   "ok": true,
+   "status": 0,
+   "seconds": 0
+  },
+  {
+   "script": "build-runsheet-print.mjs",
+   "why": "the printed A4 run-sheet fallback is still generated from the current master",
+   "ok": true,
+   "status": 0,
+   "seconds": 0
+  },
+  {
+   "script": "check-shipped-materials.mjs",
+   "why": "string contract on the built artefacts",
+   "ok": true,
+   "status": 0,
+   "seconds": 0.5
+  },
+  {
+   "script": "check-stock-reasoning.mjs",
+   "why": "seven named stocks have a long-form explanation plus explicit failure conditions",
+   "ok": true,
+   "status": 0,
+   "seconds": 0
+  },
+  {
+   "script": "check-candidate-board.mjs",
+   "why": "original A/B challengers are all on the same comparison table with current candidates",
+   "ok": true,
+   "status": 0,
+   "seconds": 0
+  },
+  {
+   "script": "check-candidate-board-mutation.mjs",
+   "why": "candidate price and derived-space mutations must fail before publication",
+   "ok": true,
+   "status": 0,
+   "seconds": 0.2
+  },
+  {
+   "script": "check-conditional-appendix.mjs",
+   "why": "private and after-class conditional appendix rows retain canonical qualifiers",
+   "ok": true,
+   "status": 0,
+   "seconds": 0
+  },
+  {
+   "script": "check-conditional-appendix-mutation.mjs",
+   "why": "bare conditional appendix rows must fail before publication",
+   "ok": true,
+   "status": 0,
+   "seconds": 0.2
+  },
+  {
+   "script": "check-conditional-surface.mjs",
+   "why": "every conditional headline in private, after-class and projector semantic blocks retains its canonical anchor",
+   "ok": true,
+   "status": 0,
+   "seconds": 0.1
+  },
+  {
+   "script": "check-conditional-surface-mutation.mjs",
+   "why": "bare conditional prose mutations must fail on all three shipped surfaces",
+   "ok": true,
+   "status": 0,
+   "seconds": 1
+  },
+  {
+   "script": "check-temp-mutation-mutation.mjs",
+   "why": "restore verification rejects a truncated write-back",
+   "ok": true,
+   "status": 0,
+   "seconds": 0.3
+  },
+  {
+   "script": "check-rendered-tag-leak.mjs",
+   "why": "no shipped surface prints an escaped HTML tag as visible text",
+   "ok": true,
+   "status": 0,
+   "seconds": 0.1
+  },
+  {
+   "script": "check-content-seams.mjs",
+   "why": "owner language, stale research source, interaction parity and PS multiple bridge",
+   "ok": true,
+   "status": 0,
+   "seconds": 0.3
+  },
+  {
+   "script": "check-final-checklist.mjs",
+   "why": "final checklist rows, current VM/Artifact receipts and Podcast handoff point to the same release",
+   "ok": true,
+   "status": 0,
+   "seconds": 0
+  },
+  {
+   "script": "check-flow-layout.mjs",
+   "why": "flow diagrams at 1440/1280/1024 and projector sizes",
+   "ok": true,
+   "status": 0,
+   "seconds": 2.6
+  },
+  {
+   "script": "check-deck-fits.mjs",
+   "why": "every classroom slide fits the frame at 5 viewports",
+   "ok": true,
+   "status": 0,
+   "seconds": 1.5
+  },
+  {
+   "script": "check-figures-render.mjs",
+   "why": "the shipped illustrations are the reviewed bytes and actually decode",
+   "ok": true,
+   "status": 0,
+   "seconds": 1.1
+  },
+  {
+   "script": "check-outreach-facts.mjs",
+   "why": "current outreach, registration, traffic, HTML and PDF facts agree",
+   "ok": true,
+   "status": 0,
+   "seconds": 0.8
+  },
+  {
+   "script": "check-doc-counts.mjs",
+   "why": "the navigation docs state the counts the master actually has",
+   "ok": true,
+   "status": 0,
+   "seconds": 0
+  },
+  {
+   "script": "check-valuation-units.mjs",
+   "why": "%/張/倍 arithmetic holds inside every sentence that states it",
+   "ok": true,
+   "status": 0,
+   "seconds": 0.1
+  },
+  {
+   "script": "recompute-candidate-space.mjs",
+   "why": "the twelve-row core/conditional/watch authority is self-consistent and matches the after-class decision table row by row",
+   "ok": true,
+   "status": 0,
+   "seconds": 0
+  },
+  {
+   "script": "check-recompute-surface-mutation.mjs",
+   "why": "the recompute CLI must not print a conditional seat as an unconditional 40% pass",
+   "ok": true,
+   "status": 0,
+   "seconds": 0.2
+  },
+  {
+   "script": "check-episode-checkpoint-settlement.mjs",
+   "why": "public checkpoint blocks match the podcast settlement receipt",
+   "ok": true,
+   "status": 0,
+   "seconds": 0
+  },
+  {
+   "script": "check-research-support-claims.mjs",
+   "why": "every 已建模型 row is backed by its model contract and comparison arithmetic",
+   "ok": true,
+   "status": 0,
+   "seconds": 0
+  },
+  {
+   "script": "check-direction-evidence-matrix.mjs",
+   "why": "all 20 directions expose the same evidence questions and explicit pending states",
+   "ok": true,
+   "status": 0,
+   "seconds": 0
+  },
+  {
+   "script": "verify-pen-market-projection.cjs",
+   "why": "game projection at three viewports",
+   "ok": true,
+   "status": 0,
+   "seconds": 3
+  },
+  {
+   "script": "sync-current-prep-game.mjs",
+   "why": "private coach page parity",
+   "ok": true,
+   "status": 0,
+   "seconds": 0
+  },
+  {
+   "script": "sync-pen-projection.mjs",
+   "why": "game projection public copy",
+   "ok": true,
+   "status": 0,
+   "seconds": 0
+  },
+  {
+   "script": "check-prep-sync.mjs",
+   "why": "historical 90-minute coach untouched",
+   "ok": true,
+   "status": 0,
+   "seconds": 0
+  },
+  {
+   "script": "check-interaction-time.mjs",
+   "why": "sector interaction seconds match coach budget",
+   "ok": true,
+   "status": 0,
+   "seconds": 0
+  },
+  {
+   "script": "check-source-provenance.mjs",
+   "why": "research and candidate sources point to current proof anchors",
+   "ok": true,
+   "status": 0,
+   "seconds": 0
+  },
+  {
+   "script": "check-cross-doc-facts.mjs",
+   "why": "current numbers and release facts agree across entry, handouts and podcast",
+   "ok": true,
+   "status": 0,
+   "seconds": 0
+  },
+  {
+   "script": "check-current-course-sync.mjs",
+   "why": "current local/published/VM labels, exact shipped hashes and U01-U70 matrix stay closed",
+   "ok": true,
+   "status": 0,
+   "seconds": 0
+  },
+  {
+   "script": "check-owner-status-behavior.mjs",
+   "why": "owner status branches flip OPEN when their closing evidence is removed",
+   "ok": true,
+   "status": 0,
+   "seconds": 0.5
+  },
+  {
+   "script": "check-tracked-validation-assets.mjs",
+   "why": "validation gates and the canonical basket survive a clean checkout",
+   "ok": true,
+   "status": 0,
+   "seconds": 3
+  },
+  {
+   "script": "check-run-all-wiring-mutation.mjs",
+   "why": "a gate that exists but is not wired into STEPS must fail the consistency gate",
+   "ok": true,
+   "status": 0,
+   "seconds": 19.6
+  },
+  {
+   "script": "check-user-requirements-consistency.mjs",
+   "why": "U01-U70 statuses, current release, Artifact receipt and conditional-candidate boundary agree",
+   "ok": true,
+   "status": 0,
+   "seconds": 0
+  }
+ ],
+ "claim": "arithmetic, string contracts and local Chromium layout only; not a rehearsal, not a projector, not a publication receipt"
+}

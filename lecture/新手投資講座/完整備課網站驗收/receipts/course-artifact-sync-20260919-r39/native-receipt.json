@@ -1,0 +1,124 @@
+{
+  "round": "course-artifact-sync-20260919-r39",
+  "date": "2026-09-19",
+  "session_model": "claude-opus-5",
+  "tool": "native Claude Code Artifact tool",
+  "status": "BLOCKED_BEFORE_PUBLISH",
+  "publish_attempted": false,
+  "reason": "Publishing the current local source would REGRESS the live artifact: the 「R18 補充驗證」 threshold table in the local source shows 勤誠 8210 only as +41.13% (1.5x upside) with no baseline +29.39% in the same row, while the live artifact already carries the R38 fix showing 基準/上行 side by side. Brief task 5 forbids shipping that shape.",
+  "artifact": {
+    "id": "145917dc-6c65-412d-a76b-b6b77d9a988a",
+    "long_url": "https://claude.ai/code/artifact/145917dc-6c65-412d-a76b-b6b77d9a988a",
+    "short_url": "https://claude.ai/artifact/3WjbBEXSTA64UWSrJWL1Qm",
+    "owner": "you",
+    "visibility": "private",
+    "contract_pin": null,
+    "runtime_capabilities": null,
+    "live_version_id": "1789782929-a9fc",
+    "metadata_unchanged": true,
+    "note": "No publish, delete, pin, share or metadata change was performed this round."
+  },
+  "prepublish_readback": {
+    "lane": "long URL, no path (native Artifact read)",
+    "raw_bytes": 2212895,
+    "raw_sha256": "4344c4e198d264b1b6017c99587ab452c678c4aa500ccf26b96fc506f854f6da",
+    "wrapper_prefix_bytes": 355,
+    "wrapper_suffix_bytes": 15,
+    "stripped_bytes": 2212525,
+    "stripped_sha256": "9cb4f25d2bf9d16f09f81c62527503d9e0366e4bdbc23d10b6de532dcdef1b31",
+    "saved_raw": "prepublish-raw.html",
+    "saved_stripped": "prepublish-stripped.html"
+  },
+  "local_source": {
+    "path": "docs/self-media/lecture/新手投資講座/奎叔完整備課-2026-09-15.html",
+    "bytes": 2212468,
+    "sha256": "bd914460eea73cb191af57a0491a29b558d56266f4dbfcd32bd33a31c6e65b3b",
+    "equals_live_stripped": false
+  },
+  "manifest_contradictions": {
+    "file": "docs/self-media/lecture/新手投資講座/current-materials-manifest.json",
+    "manifest_published_version_id": "1789780243-23e3",
+    "live_version_id": "1789782929-a9fc",
+    "manifest_published_sha256": "2d9501fcabc1e3114affa76181569dbec4ea0d59f21ae137bf48a75c466fcbc6",
+    "manifest_published_bytes": 2211983,
+    "live_stripped_sha256": "9cb4f25d2bf9d16f09f81c62527503d9e0366e4bdbc23d10b6de532dcdef1b31",
+    "live_stripped_bytes": 2212525,
+    "finding": "Three distinct contents are in play. The manifest's private_artifact.current_source_status claims 'four native readbacks equal the current source'; that claim is false against the live version on both the version id and the body hash."
+  },
+  "diff_blocks": [
+    {
+      "section": "對照講座門檻的條件候選籃子：五檔、五種必須成立的事",
+      "source_byte_offset": 1963303,
+      "live_artifact": "<td>490／<b>+40.00%</b>",
+      "local_source": "<td>外部490／<b>+39.14–40.00%</b>",
+      "direction": "SOURCE_AHEAD"
+    },
+    {
+      "section": "對照講座門檻的條件候選籃子：五檔、五種必須成立的事",
+      "source_byte_offset": 1963533,
+      "live_artifact": "<td>19倍下：基準為2026H2 EPS達H1的1.25倍；+41.13%須達1.5倍，現有資料不支持把它當基準；1.0倍只有+17.65%</td>",
+      "local_source": "<td>19倍下：基準為2026H2 EPS達H1的1.25倍（中性情境假設，不是已實現財測）；+41.13%須達1.5倍，現有資料不支持把它當基準；1.0倍只有+17.65%</td>",
+      "direction": "SOURCE_AHEAD"
+    },
+    {
+      "section": "R18 補充驗證：原本沒有進入候選板的方向",
+      "source_byte_offset": 1968885,
+      "live_artifact": "<td>2026H2 EPS 為 H1（21.83 元）的 1.25 倍（基準）／1.5 倍（上行）</td>",
+      "local_source": "<td>2026H2 EPS 需為 H1（21.83 元）的 1.5 倍</td>",
+      "direction": "LIVE_AHEAD__SOURCE_REGRESSES"
+    },
+    {
+      "section": "R18 補充驗證：原本沒有進入候選板的方向",
+      "source_byte_offset": 1968943,
+      "live_artifact": "<td>基準 1,142.52 元／上行 1,246.21 元</td>",
+      "local_source": "<td>1,246.21 元</td>",
+      "direction": "LIVE_AHEAD__SOURCE_REGRESSES"
+    },
+    {
+      "section": "R18 補充驗證：原本沒有進入候選板的方向",
+      "source_byte_offset": 1968976,
+      "live_artifact": "<td>基準 <b>+29.39%</b>／上行 <b>+41.13%</b>",
+      "local_source": "<td><b>+41.13%</b>",
+      "direction": "LIVE_AHEAD__SOURCE_REGRESSES"
+    },
+    {
+      "section": "R18 補充驗證：原本沒有進入候選板的方向",
+      "source_byte_offset": 1968999,
+      "live_artifact": "<td>基準未跨線，只有 1.5 倍的上行情境才跨線</td>",
+      "local_source": "<td>只有 1.5 倍情境才跨線</td>",
+      "direction": "LIVE_AHEAD__SOURCE_REGRESSES"
+    }
+  ],
+  "gate_evidence": {
+    "check-candidate-board.mjs": {
+      "exit_code": 0,
+      "result": "PASS",
+      "why_it_matters": "This gate PASSES on the very source that carries the 勤誠 upside-only row. A green gate is not evidence the content is fixed, and is no evidence at all about what the Artifact holds."
+    },
+    "check-current-course-sync.mjs": {
+      "exit_code": 1,
+      "failed_assertion": "service routes and ad PDF have a retained HTTPS readback"
+    },
+    "check-content-seams.mjs": {
+      "exit_code": 1,
+      "failed_assertion": "manifest declares publish drift but the entry page never warns the lecturer"
+    }
+  },
+  "wider_surface": {
+    "path": "docs/self-media/lecture/新手投資講座/分享教材/after-class.html",
+    "bytes": 2077034,
+    "finding": "The public student-facing after-class page carries the SAME upside-only 勤誠 row. Per the manifest all public VM routes are byte-equal to local, so this misleading row is already live to students. The R38 fix reached only the private Artifact."
+  },
+  "root_cause": {
+    "file": "docs/self-media/lecture/新手投資講座/課堂主稿.json",
+    "fixed_block_offset": 133287,
+    "unfixed_block_offset": 139122,
+    "finding": "The R38 fix was back-filled into the 候選籃子 table block of the master JSON but NOT into the 「R18 補充驗證」 threshold-table block. Regenerating from the master JSON therefore reproduces the pre-R38 shape in that one table. The fixed text for that table exists locally only inside r38 lane bodies and this round's prepublish capture — it was never in a producer input."
+  },
+  "not_proven_this_round": [
+    "Nothing was published, so no post-publish readback, no four-lane byte comparison, and no new version id exist.",
+    "Real-person / iPhone Safari rendering: not tested.",
+    "Venue projection rendering: not tested.",
+    "Research 40-50% threshold: unchanged and still unmet for four of the five seats."
+  ]
+}

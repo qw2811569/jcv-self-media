@@ -10,7 +10,7 @@
   "built_from": {
     "feed_sha256": "028e9a6a7fc114affde7ee44d0270416796a1595dd24fb9ee454c6e7e9ebc26a",
     "calendar_sha256": "ad71c677ce924bafece5f6851308e849a2cf7e0631a05c071371e3e103af27f6",
-    "editorial_sha256": "abcee97de018a6c3599756bea97db9b8e174ca9c1d28aedb396855d9a70bb18b"
+    "editorial_sha256": "c958ba9d208a6e68f7940af15f4d9cf42937baf4499e0376be31d5d9d089561a"
   },
   "cover": {
     "index": 1,
@@ -121,7 +121,7 @@
         },
         {
           "label": "下一個檢查點",
-          "text": "十月十四日美國九月CPI。"
+          "text": "美國九月CPI公布後，看物價是否再加速。"
         }
       ],
       "uncertainty": null,

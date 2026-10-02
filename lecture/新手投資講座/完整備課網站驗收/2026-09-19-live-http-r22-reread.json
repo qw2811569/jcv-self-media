@@ -1,0 +1,70 @@
+{
+  "checked_at": "2026-09-19T01:08:19+08:00",
+  "release": "R22",
+  "release_id": "2ac9e014e9187825951fe834ead4a9ff09e93b959c3ee8e5d2243cd563dd9e1d",
+  "rollback_id": "6e75cdfa3e7e8ff678327b1fa4f4ccde81bd407b5840dc61ee27a97bc662e023",
+  "routes": [
+    {
+      "name": "course-hub.html",
+      "url": "https://34-80-207-76.sslip.io/invest-class/materials/course-hub.html",
+      "status": 200,
+      "bytes": 6253,
+      "local_bytes": 6253,
+      "sha256": "92e972201d2322c38835839f234a9637036127429c33125ba07a9318f7ee852f",
+      "local_sha256": "92e972201d2322c38835839f234a9637036127429c33125ba07a9318f7ee852f",
+      "body_equal_local": true
+    },
+    {
+      "name": "classroom.html",
+      "url": "https://34-80-207-76.sslip.io/invest-class/materials/classroom.html",
+      "status": 200,
+      "bytes": 2582717,
+      "local_bytes": 2582717,
+      "sha256": "dff81202e8c15bd1e666522f3b830efb333a3dc8f719032327080122c5af75ca",
+      "local_sha256": "dff81202e8c15bd1e666522f3b830efb333a3dc8f719032327080122c5af75ca",
+      "body_equal_local": true
+    },
+    {
+      "name": "after-class.html",
+      "url": "https://34-80-207-76.sslip.io/invest-class/materials/after-class.html",
+      "status": 200,
+      "bytes": 2027306,
+      "local_bytes": 2027306,
+      "sha256": "7b950d82d5542b9a1077eec227a3207c856d1446d4bb8385844fe6fff20a9810",
+      "local_sha256": "7b950d82d5542b9a1077eec227a3207c856d1446d4bb8385844fe6fff20a9810",
+      "body_equal_local": true
+    },
+    {
+      "name": "arrival.html",
+      "url": "https://34-80-207-76.sslip.io/invest-class/materials/arrival.html",
+      "status": 200,
+      "bytes": 2763,
+      "local_bytes": 2763,
+      "sha256": "9e80d5a3c641c48d6f399c612ea21f9834fff3509350f6a5986918f8a1886722",
+      "local_sha256": "9e80d5a3c641c48d6f399c612ea21f9834fff3509350f6a5986918f8a1886722",
+      "body_equal_local": true
+    },
+    {
+      "name": "market-observer.html",
+      "url": "https://34-80-207-76.sslip.io/invest-class/materials/market-observer.html",
+      "status": 200,
+      "bytes": 1914940,
+      "local_bytes": 1914940,
+      "sha256": "27bbd8cbf1325afc3951968c09d1137d959816959a4f48e5ee1906a3d30501b8",
+      "local_sha256": "27bbd8cbf1325afc3951968c09d1137d959816959a4f48e5ee1906a3d30501b8",
+      "body_equal_local": true
+    },
+    {
+      "name": "pen-market-game.html",
+      "url": "https://34-80-207-76.sslip.io/invest-class/materials/pen-market-game.html",
+      "status": 200,
+      "bytes": 35531,
+      "local_bytes": 35531,
+      "sha256": "d338ebc282e5b73b5bed0dce94c63f3a72321cc397c1b7ecfa2a307092a453fa",
+      "local_sha256": "d338ebc282e5b73b5bed0dce94c63f3a72321cc397c1b7ecfa2a307092a453fa",
+      "body_equal_local": true
+    }
+  ],
+  "all_http_200": true,
+  "all_body_equal_local": true
+}

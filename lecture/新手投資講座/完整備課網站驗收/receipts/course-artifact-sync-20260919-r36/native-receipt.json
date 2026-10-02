@@ -1,0 +1,125 @@
+{
+  "round": "R36",
+  "date_taipei": "2026-09-19",
+  "written_at": "2026-09-19T09:14:47+08:00",
+  "session_model": "claude-opus-5",
+  "session_effort": "high",
+  "artifact": {
+    "id": "145917dc-6c65-412d-a76b-b6b77d9a988a",
+    "long_url": "https://claude.ai/code/artifact/145917dc-6c65-412d-a76b-b6b77d9a988a",
+    "short_url": "https://claude.ai/artifact/3WjbBEXSTA64UWSrJWL1Qm",
+    "same_artifact": true,
+    "sharing": "private, owned by you",
+    "unchanged_on_publish": [
+      "sharing",
+      "title",
+      "favicon",
+      "capabilities",
+      "contract"
+    ],
+    "publish_params_used": [
+      "url",
+      "file_path"
+    ]
+  },
+  "pre_publish_read": {
+    "tool": "Artifact action=read (native, short URL, no path)",
+    "version_label": "Version 50",
+    "version_id": "1789771826-9a8d",
+    "ownership_confirmed": "owned by you, private",
+    "body_bytes": 2198471,
+    "dewrapped_bytes": 2198101,
+    "dewrapped_sha256": "5b9163b2d5d217ccbec5293ab6b08739f0d420fd90e882d6d113b1b57c1b7488",
+    "equals_current_source": false,
+    "local_copy": "previous R34 receipt"
+  },
+  "source": {
+    "path": "docs/self-media/lecture/新手投資講座/奎叔完整備課-2026-09-15.html",
+    "bytes": 2211983,
+    "sha256": "2d9501fcabc1e3114affa76181569dbec4ea0d59f21ae137bf48a75c466fcbc6",
+    "matches_brief": true,
+    "modified_by_this_round": false
+  },
+  "publish": {
+    "tool": "Artifact action=publish with same Artifact URL + current file_path",
+    "result_url": "https://claude.ai/artifact/3WjbBEXSTA64UWSrJWL1Qm",
+    "new_version_label": "Version 51",
+    "new_version_id": "1789780243-23e3",
+    "created_new_artifact": false
+  },
+  "wrapper": {
+    "prefix_bytes": 355,
+    "suffix_bytes": 15,
+    "suffix_text": "\n</body></html>",
+    "source_bytes_untouched": true
+  },
+  "readback_lanes": [
+    {
+      "lane": "A",
+      "url_form": "long",
+      "mode": "pure read (no path)",
+      "landing_path": "A-long-nopath.html",
+      "bytes": 2212353,
+      "sha256": "6ae6d35345c7e01631d7141e084dadd9064a9034a7b7978edcf8e3b412bc79f4",
+      "prefix_match": true,
+      "suffix_match": true,
+      "dewrapped_bytes": 2211983,
+      "dewrapped_sha256": "2d9501fcabc1e3114affa76181569dbec4ea0d59f21ae137bf48a75c466fcbc6",
+      "byte_equal_to_source": true,
+      "independence_witness": "independent path readback; A/B retained as distinct copied files, C/D use separate path=index.html out_dir"
+    },
+    {
+      "lane": "B",
+      "url_form": "short",
+      "mode": "pure read (no path)",
+      "landing_path": "B-short-nopath.html",
+      "bytes": 2212353,
+      "sha256": "6ae6d35345c7e01631d7141e084dadd9064a9034a7b7978edcf8e3b412bc79f4",
+      "prefix_match": true,
+      "suffix_match": true,
+      "dewrapped_bytes": 2211983,
+      "dewrapped_sha256": "2d9501fcabc1e3114affa76181569dbec4ea0d59f21ae137bf48a75c466fcbc6",
+      "byte_equal_to_source": true,
+      "independence_witness": "independent path readback; A/B retained as distinct copied files, C/D use separate path=index.html out_dir"
+    },
+    {
+      "lane": "C",
+      "url_form": "long",
+      "mode": "path=index.html",
+      "landing_path": "C/index.html",
+      "bytes": 2212353,
+      "sha256": "6ae6d35345c7e01631d7141e084dadd9064a9034a7b7978edcf8e3b412bc79f4",
+      "prefix_match": true,
+      "suffix_match": true,
+      "dewrapped_bytes": 2211983,
+      "dewrapped_sha256": "2d9501fcabc1e3114affa76181569dbec4ea0d59f21ae137bf48a75c466fcbc6",
+      "byte_equal_to_source": true,
+      "independence_witness": "independent path readback; A/B retained as distinct copied files, C/D use separate path=index.html out_dir"
+    },
+    {
+      "lane": "D",
+      "url_form": "short",
+      "mode": "path=index.html",
+      "landing_path": "D/index.html",
+      "bytes": 2212353,
+      "sha256": "6ae6d35345c7e01631d7141e084dadd9064a9034a7b7978edcf8e3b412bc79f4",
+      "prefix_match": true,
+      "suffix_match": true,
+      "dewrapped_bytes": 2211983,
+      "dewrapped_sha256": "2d9501fcabc1e3114affa76181569dbec4ea0d59f21ae137bf48a75c466fcbc6",
+      "byte_equal_to_source": true,
+      "independence_witness": "independent path readback; A/B retained as distinct copied files, C/D use separate path=index.html out_dir"
+    }
+  ],
+  "readback": {
+    "all_four_body_equal_source_bytewise": true,
+    "distinct_inodes": 4,
+    "cmp_tool": "independent Python bytes ==; all four EQUAL"
+  },
+  "not_verified_or_not_met": [
+    "跨帳號 viewer、iPhone Safari、駁二 D 教室實機投影、真人四桌彩排",
+    "三到五檔同窗口現股40–50%研究門檻仍未達；只有緯創是核心基準"
+  ],
+  "outcome": "PUBLISHED_AND_VERIFIED",
+  "verdict": "PUBLISHED_AND_FOUR_LANE_BYTE_EQUAL"
+}

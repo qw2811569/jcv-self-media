@@ -1,0 +1,54 @@
+{
+  "round": "round2-post-fix",
+  "artifact_version_id": "1789782929-a9fc",
+  "version_label": "Version 53",
+  "source": {
+    "path": "docs/self-media/lecture/新手投資講座/奎叔完整備課-2026-09-15.html",
+    "bytes": 2212525,
+    "sha256": "9cb4f25d2bf9d16f09f81c62527503d9e0366e4bdbc23d10b6de532dcdef1b31"
+  },
+  "lanes": {
+    "lane1_long_nopath": {
+      "file": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/receipts/course-artifact-sync-20260919-r38/lane1-long-nopath/body.html",
+      "raw_bytes": 2212895,
+      "raw_sha256": "4344c4e198d264b1b6017c99587ab452c678c4aa500ccf26b96fc506f854f6da",
+      "wrapper_prefix_bytes": 355,
+      "wrapper_suffix_bytes": 15,
+      "stripped_bytes": 2212525,
+      "stripped_sha256": "9cb4f25d2bf9d16f09f81c62527503d9e0366e4bdbc23d10b6de532dcdef1b31",
+      "byte_equal_to_source": true
+    },
+    "lane2_short_nopath": {
+      "file": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/receipts/course-artifact-sync-20260919-r38/lane2-short-nopath/body.html",
+      "raw_bytes": 2212895,
+      "raw_sha256": "4344c4e198d264b1b6017c99587ab452c678c4aa500ccf26b96fc506f854f6da",
+      "wrapper_prefix_bytes": 355,
+      "wrapper_suffix_bytes": 15,
+      "stripped_bytes": 2212525,
+      "stripped_sha256": "9cb4f25d2bf9d16f09f81c62527503d9e0366e4bdbc23d10b6de532dcdef1b31",
+      "byte_equal_to_source": true
+    },
+    "lane3_long_path": {
+      "file": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/receipts/course-artifact-sync-20260919-r38/lane3-long-path/index.html",
+      "raw_bytes": 2212895,
+      "raw_sha256": "4344c4e198d264b1b6017c99587ab452c678c4aa500ccf26b96fc506f854f6da",
+      "wrapper_prefix_bytes": 355,
+      "wrapper_suffix_bytes": 15,
+      "stripped_bytes": 2212525,
+      "stripped_sha256": "9cb4f25d2bf9d16f09f81c62527503d9e0366e4bdbc23d10b6de532dcdef1b31",
+      "byte_equal_to_source": true
+    },
+    "lane4_short_path": {
+      "file": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/receipts/course-artifact-sync-20260919-r38/lane4-short-path/index.html",
+      "raw_bytes": 2212895,
+      "raw_sha256": "4344c4e198d264b1b6017c99587ab452c678c4aa500ccf26b96fc506f854f6da",
+      "wrapper_prefix_bytes": 355,
+      "wrapper_suffix_bytes": 15,
+      "stripped_bytes": 2212525,
+      "stripped_sha256": "9cb4f25d2bf9d16f09f81c62527503d9e0366e4bdbc23d10b6de532dcdef1b31",
+      "byte_equal_to_source": true
+    }
+  },
+  "all_lanes_identical": true,
+  "all_lanes_equal_source_after_wrapper_strip": true
+}

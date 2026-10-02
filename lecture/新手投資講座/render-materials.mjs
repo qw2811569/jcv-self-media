@@ -39,7 +39,7 @@ try {
     for (let i = 0; i < rows.length; i++) {
       const row = rows[i]
       const required = ['2026/9/20（日）14:00–16:30', '14:00–15:35', '15:35–16:30', '駁二２號共創基地 Ｄ教室', '必信街 105 號', '150 分鐘', '95 分鐘', '含兩次休息', '55 分鐘', '理財好望角', 'maps.app.goo.gl/Bwo4sAcTm2YFM8HJ9', '漲缺轉財', '籌碼', '三把尺']
-      if (i === 0) required.push('投資規模達起點 9.2 倍', '累積投報率 +820%')
+      if (i === 0) required.push('投資規模曾達起點約 11 倍')
       const missing = required.filter(t => !row.text.includes(t))
       if (row.width !== 1080 || row.height !== set.height || row.outside.length || row.brokenImages.length || missing.length || row.formLink !== expectedForm || /請見主辦|非投資報酬率|NT\$25|NT\$230|股價到底是誰/.test(row.text)) throw Error(JSON.stringify({ name: set.names[i], ...row, missing }))
       await page.locator('.poster').nth(i).screenshot({ path: join(output, set.names[i]) })

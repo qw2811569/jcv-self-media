@@ -1,0 +1,17 @@
+{
+  "round": "course-gap-audit-20260919-r45",
+  "date": "2026-09-19(Sat)",
+  "model": "claude-opus-5",
+  "why": "鐵律 18：驗證跑在 repo 外的環境（node_modules／本機 Chrome）時，交付必附該環境 freeze；所有 gate 都讀 repo 狀態，沒有一支讀驗證者環境。",
+  "node": "v24.13.1",
+  "npm": "11.8.0",
+  "os": "macOS 26.6.2 arm64 (Darwin 25.6.0 kernel)",
+  "playwright_resolved_by_the_gates": "1.62.1 (docs/self-media/node_modules)",
+  "playwright_in_the_outer_checkout": "1.59.1 (app/test/node_modules)",
+  "playwright_note": "R44 的 verifier-environment.json 記的是 1.59.1，那是外層 checkout 的版本。版面 gate 住在 docs/self-media/lecture/… ，Node 解析 'playwright' 時先撞到 docs/self-media/node_modules，實際載入的是 1.62.1。環境 manifest 要從 gate 自己的解析根取，不是從專案根取。",
+  "chrome_executable_path": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+  "chrome_version": "153.0.8010.52",
+  "layout_gate_note": "check-deck-fits.mjs / check-flow-layout.mjs 把 executablePath 寫死成本機 Chrome，不是 playwright 下載的 chromium。換一台沒裝 Chrome 的機器這兩支直接炸（不是靜默降級），但也代表本報告每一個版面 PASS 只在這台機器上成立。",
+  "clean_checkout_witness": "從 nested repo 的 index 重建一棵樹（git checkout-index -a --prefix=…）跑 run-all：node_modules 以 symlink 指回本機 checkout（它不在 repo 裡），png/pdf 產出物 touch 成比來源新（checkout-index 會把所有 mtime 重設成同一刻），並在該樹 git init 讓兩支需要 git 的 gate 有 repository。",
+  "boundary": "本輪只跑本機靜態／算術／字串／mutation／版控 gate。沒有 VM、沒有 Artifact 發布、沒有真人、沒有投影機、沒有真機 Safari、沒有跨帳號 viewer。"
+}

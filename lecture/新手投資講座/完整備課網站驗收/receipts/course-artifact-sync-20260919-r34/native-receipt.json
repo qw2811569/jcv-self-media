@@ -1,0 +1,212 @@
+{
+  "round": "R34",
+  "date_taipei": "2026-09-19",
+  "written_at": "2026-09-19T06:52:25+08:00",
+  "git_head": "ec8fc27b",
+  "session_model": "claude-fable-5-1 (Opus-class; brief asked for Opus 5 high effort — this session runs Fable 5.1)",
+  "session_effort": "high",
+  "artifact": {
+    "id": "145917dc-6c65-412d-a76b-b6b77d9a988a",
+    "long_url": "https://claude.ai/code/artifact/145917dc-6c65-412d-a76b-b6b77d9a988a",
+    "short_url": "https://claude.ai/artifact/3WjbBEXSTA64UWSrJWL1Qm",
+    "same_artifact": true,
+    "sharing": "private, owned by you",
+    "unchanged_on_publish": [
+      "sharing",
+      "title",
+      "icon",
+      "capabilities",
+      "contract"
+    ],
+    "publish_params_used": [
+      "url",
+      "file_path",
+      "label"
+    ]
+  },
+  "pre_publish_read": {
+    "tool": "Artifact action=read (native, long url, no path)",
+    "version_label": "Version 49",
+    "version_id": "1789767768-3c4b",
+    "ownership_confirmed": "owned by you, private",
+    "stored_state": "no contract pin, no runtime capabilities declared",
+    "body_bytes": 2150068,
+    "body_sha256": "62c0ecb278840341dea651156b69c64b361abdc0e09c97d2898674da8d36ef2e",
+    "dewrapped_bytes": 2149698,
+    "dewrapped_sha256": "c382ecbe263b184cf5ebf780b9e26b19105b0cdd00fd999a12e42f3389a415e1",
+    "equals_r31_source": true,
+    "local_copy": "lanes/pre-publish-v49.html"
+  },
+  "source": {
+    "path": "docs/self-media/lecture/新手投資講座/奎叔完整備課-2026-09-15.html",
+    "bytes": 2198101,
+    "sha256": "5b9163b2d5d217ccbec5293ab6b08739f0d420fd90e882d6d113b1b57c1b7488",
+    "matches_brief": true,
+    "modified_by_this_round": false
+  },
+  "publish": {
+    "tool": "Artifact action=publish with url + file_path (+label)",
+    "result_url": "https://claude.ai/artifact/3WjbBEXSTA64UWSrJWL1Qm",
+    "new_version_label": "Version 50",
+    "new_version_id": "1789771826-9a8d",
+    "created_new_artifact": false
+  },
+  "wrapper": {
+    "prefix_bytes": 355,
+    "suffix_bytes": 15,
+    "suffix_text": "\n</body></html>",
+    "source_bytes_untouched": true
+  },
+  "readback_lanes": [
+    {
+      "lane": "A",
+      "url_form": "long",
+      "mode": "pure read (no path)",
+      "landing_path": "tool-results/artifact-145917dc-1789771826-9a8d.html",
+      "independence_witness": "mv 到 lanes/laneA-long-pure.html 後 ls 原路徑回 No such file or directory",
+      "bytes": 2198471,
+      "sha256": "96322e02ee384254b8c0d28534578f3db90abd949ff09eca42ed6a0c38600f0a",
+      "prefix_match": true,
+      "suffix_match": true,
+      "dewrapped_bytes": 2198101,
+      "dewrapped_sha256": "5b9163b2d5d217ccbec5293ab6b08739f0d420fd90e882d6d113b1b57c1b7488",
+      "byte_equal_to_source": true
+    },
+    {
+      "lane": "B",
+      "url_form": "short",
+      "mode": "pure read (no path)",
+      "landing_path": "tool-results/artifact-145917dc-1789771826-9a8d.html",
+      "independence_witness": "發 lane B 前該路徑已確認不存在；lane B 後重新出現（REGENERATED: yes），再 mv 到 lanes/laneB-short-pure.html",
+      "bytes": 2198471,
+      "sha256": "96322e02ee384254b8c0d28534578f3db90abd949ff09eca42ed6a0c38600f0a",
+      "prefix_match": true,
+      "suffix_match": true,
+      "dewrapped_bytes": 2198101,
+      "dewrapped_sha256": "5b9163b2d5d217ccbec5293ab6b08739f0d420fd90e882d6d113b1b57c1b7488",
+      "byte_equal_to_source": true
+    },
+    {
+      "lane": "C",
+      "url_form": "long",
+      "mode": "path=index.html, out_dir=lanes/C",
+      "landing_path": "lanes/C/index.html",
+      "independence_witness": "自有 out_dir",
+      "bytes": 2198471,
+      "sha256": "96322e02ee384254b8c0d28534578f3db90abd949ff09eca42ed6a0c38600f0a",
+      "prefix_match": true,
+      "suffix_match": true,
+      "dewrapped_bytes": 2198101,
+      "dewrapped_sha256": "5b9163b2d5d217ccbec5293ab6b08739f0d420fd90e882d6d113b1b57c1b7488",
+      "byte_equal_to_source": true
+    },
+    {
+      "lane": "D",
+      "url_form": "short",
+      "mode": "path=index.html, out_dir=lanes/D",
+      "landing_path": "lanes/D/index.html",
+      "independence_witness": "自有 out_dir",
+      "bytes": 2198471,
+      "sha256": "96322e02ee384254b8c0d28534578f3db90abd949ff09eca42ed6a0c38600f0a",
+      "prefix_match": true,
+      "suffix_match": true,
+      "dewrapped_bytes": 2198101,
+      "dewrapped_sha256": "5b9163b2d5d217ccbec5293ab6b08739f0d420fd90e882d6d113b1b57c1b7488",
+      "byte_equal_to_source": true
+    }
+  ],
+  "readback": {
+    "all_four_body_equal_source_bytewise": true,
+    "distinct_inodes": 4,
+    "cmp_tool": "python bytes == and POSIX cmp, both EQUAL x4"
+  },
+  "r20_content_on_live": {
+    "full-90min-runbook (id)": {
+      "anchor": "id=\"full-90min-runbook\"",
+      "live_v50": 1,
+      "prev_v49": 1
+    },
+    "候選籃子 (id=candidate-board)": {
+      "anchor": "id=\"candidate-board\"",
+      "live_v50": 1,
+      "prev_v49": 1
+    },
+    "候選籃子 h3": {
+      "anchor": "對照講座門檻的條件候選籃子：五檔、五種必須成立的事",
+      "live_v50": 1,
+      "prev_v49": 1
+    },
+    "七條線同層比較表 (id=seven-line-compare)": {
+      "anchor": "id=\"seven-line-compare\"",
+      "live_v50": 1,
+      "prev_v49": 0
+    },
+    "七條線 h3": {
+      "anchor": "七條線排下來，結論只有兩句",
+      "live_v50": 1,
+      "prev_v49": 0
+    },
+    "三把尺七欄位表 (id=three-rulers-walkthrough)": {
+      "anchor": "id=\"three-rulers-walkthrough\"",
+      "live_v50": 1,
+      "prev_v49": 1
+    },
+    "三把尺 第⑦列": {
+      "anchor": "⑦ 失效條件：什麼事實會讓這個價格作廢",
+      "live_v50": 1,
+      "prev_v49": 0
+    },
+    "四桌實作記錄 (印件 6)": {
+      "anchor": "印件 6｜四桌 × 三輪實作記錄（助教保管，一張就好）",
+      "live_v50": 1,
+      "prev_v49": 0
+    },
+    "tiered-decision-table (id)": {
+      "anchor": "id=\"tiered-decision-table\"",
+      "live_v50": 1,
+      "prev_v49": 0
+    },
+    "真人彩排未執行 句": {
+      "anchor": "真人計時彩排尚未執行",
+      "live_v50": 1,
+      "prev_v49": 1
+    },
+    "三到五檔未證實 句": {
+      "anchor": "本輪沒有「三到五檔兩三個月能達四成」已被證實這回事",
+      "live_v50": 1,
+      "prev_v49": 1
+    }
+  },
+  "r20_table_shapes_on_live": {
+    "seven-line-compare": {
+      "th": 8,
+      "data_rows": 7
+    },
+    "three-rulers-walkthrough": {
+      "th": 6,
+      "data_rows": 7
+    },
+    "印件6 四桌×三輪": {
+      "th": 11,
+      "data_rows": 4
+    },
+    "candidate-board": {
+      "th": 6,
+      "data_rows": 8
+    }
+  },
+  "delta_vs_v49_note": "v49 已有 full-90min-runbook / candidate-board / three-rulers-walkthrough 的 id；本輪 (v50) 才上線的錨點：seven-line-compare、tiered-decision-table、印件 6 四桌×三輪實作記錄、七條線 h3。三把尺七欄位（①–⑦）表在 v50 live 確認 8 列（1 表頭 + 7 欄位列）。",
+  "not_verified_or_not_met": [
+    "真人計時彩排（四位代表＋講師）— 未執行；live body 自己寫「真人計時彩排尚未執行」",
+    "駁二現場投影（實際投影機與場地光線）— 未驗",
+    "iPhone Safari 實機（含 375px）— 未驗",
+    "跨帳號 viewer 開啟 — 未驗；artifact 為 private，本輪未改 sharing",
+    "三到五檔 40–50% 市場門檻 — 未達；live body 明寫只有緯創基準 47.05% 跨過 40%，華邦 39.30–40.41%、智邦 39.39% 壓線，且「本輪沒有『三到五檔兩三個月能達四成』已被證實這回事」"
+  ],
+  "tool_limits_encountered": [
+    "純讀 (無 path) 落地檔名只由 id+version 決定，所以 lane A/B 用 mv+路徑消失/重現 當獨立性見證；path 讀配 out_dir 才是各自檔案。",
+    "四路 body sha 全等是預期（同 version、同 wrapper）；四份為 4 個不同 inode。"
+  ],
+  "outcome": "PUBLISHED_AND_VERIFIED",
+  "verdict": "PUBLISHED_AND_FOUR_LANE_BYTE_EQUAL"
+}

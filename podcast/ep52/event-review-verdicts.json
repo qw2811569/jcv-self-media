@@ -1,0 +1,102 @@
+{
+  "schema_version": "friday-event-review/v3",
+  "episode": "ep52",
+  "air_date": "2026-09-04",
+  "status": "recording_ready",
+  "source_register": {
+    "path": "ep50/event-forward-register.json",
+    "sha256": "6c17cce0871b0e86e8fa4e40ac03ee834cac5aa3dd6c328507e3138edc0d8ddd"
+  },
+  "events": [
+    {
+      "event_id": "msci-august-review-effective-close",
+      "source_event_id": "msci-august-review-effective-close",
+      "linked_call_id": null,
+      "date": "2026-08-31",
+      "prior_view": "八月三十一號尾盤先視為被動換股，不追納入股；九月一號在被動買盤消失後仍守住量價，才算趨勢。若隔日外資續買且放量上攻，撤回利多出盡的防守。",
+      "outcome": "未兌現",
+      "stance": "維持",
+      "observed_result": "八月三十一號換股後，九月一號南電與欣興走弱、景碩反彈，三家公司沒有同步守住量價。",
+      "taiwan_market_implication": "被動買盤退場後，這幾家公司只剩個股差異，這一段仍是一次性的換股行情。",
+      "updated_view": "等南電、欣興、景碩重新一起轉強，再升級成 ABF 產業趨勢。",
+      "source": [
+        {
+          "kind": "official",
+          "title": "115年09月01日 每日收盤行情",
+          "url": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?date=20260901&type=ALLBUT0999&response=json",
+          "as_of": "2026-09-01"
+        },
+        {
+          "kind": "news",
+          "title": "TAIEX rises 820 points to start September",
+          "url": "https://www.taiwannews.com.tw/en/news/6431725",
+          "as_of": "2026-09-01"
+        }
+      ],
+      "checkpoint": "2026-09-07",
+      "broadcast": true
+    },
+    {
+      "event_id": "broadcom-fy26q3-results",
+      "source_event_id": "broadcom-fy26q3-results",
+      "linked_call_id": null,
+      "date": "2026-09-03",
+      "prior_view": "第一關看 Broadcom 是否至少維持 FY27 AI 半導體營收超過一千億美元與高速網路展望，下修就撤回需求外溢前提；只維持不保證股價上漲。第二關看九月四號 ABF 等權組合能否同時跑贏組裝與加權，否則撤回台股傳導主張。",
+      "outcome": "未兌現",
+      "stance": "撤回",
+      "observed_result": "Broadcom 第三季 AI 半導體營收一百六十七億美元，第四季指引二百一十七億美元，需求條件成立。從八月三十一號開盤算到九月四號收盤，ABF 等權報酬為 負百分之八點七，組裝等權報酬為 百分之七點二。同期加權指數為 百分之零點七。",
+      "taiwan_market_implication": "博通的 AI 需求關有過，台灣 ABF 的傳導關沒過。",
+      "updated_view": "接下來先把 ABF 從主攻降回觀察，改看報價、產品組合、月營收，以及三家公司能不能重新同步。",
+      "source": [
+        {
+          "kind": "official",
+          "title": "Broadcom Inc. Announces Third Quarter Fiscal Year 2026 Financial Results",
+          "url": "https://investors.broadcom.com/news-releases/news-release-details/broadcom-inc-announces-third-quarter-fiscal-year-2026-financial",
+          "as_of": "2026-09-04"
+        },
+        {
+          "kind": "news",
+          "title": "Broadcom Q3 Results: CEO Tan Forecasts Surging AI Infrastructure Buildout",
+          "url": "https://www.crn.com/news/ai/2026/broadcom-q3-ceo-tan-forecasts-surging-ai-infrastructure-buildout",
+          "as_of": "2026-09-03"
+        },
+        {
+          "kind": "official",
+          "title": "115年09月04日 每日收盤行情",
+          "url": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?date=20260904&type=ALLBUT0999&response=json",
+          "as_of": "2026-09-04"
+        }
+      ],
+      "checkpoint": "2026-09-10",
+      "broadcast": true
+    },
+    {
+      "event_id": "us-august-employment-situation",
+      "source_event_id": "us-august-employment-situation",
+      "linked_call_id": null,
+      "date": "2026-09-04",
+      "prior_view": "若就業轉強並推升長債殖利率，九月七號 ABF 仍須跑贏大盤，否則宏觀壓力優先解釋。",
+      "outcome": "延後",
+      "stance": "待公布",
+      "observed_result": "美國八月就業報告排在台北時間今晚公布，晚於台股收盤。",
+      "taiwan_market_implication": "這項宏觀條件延到下一個交易日，再和 ABF 相對表現一起驗收。",
+      "updated_view": "我把判定延到九月七號，先看就業數字與十年債殖利率，再決定宏觀壓力是否成立。",
+      "source": [
+        {
+          "kind": "official",
+          "title": "Schedule of Selected Releases for September 2026",
+          "url": "https://www.bls.gov/schedule/2026/09_sched_list.htm",
+          "as_of": "2026-09-04"
+        },
+        {
+          "kind": "news",
+          "title": "United States likely added 65,000 jobs last month, but jobseekers struggle and pay gains are meager",
+          "url": "https://apnews.com/article/870187fe5c6f0c43a5b53eaffb86b7b0",
+          "as_of": "2026-09-04"
+        }
+      ],
+      "checkpoint": "2026-09-07",
+      "broadcast": true
+    }
+  ]
+}

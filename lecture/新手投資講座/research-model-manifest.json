@@ -1,6 +1,6 @@
 {
   "_purpose": "把課堂主稿 20 方向表裡『已建模型』這個宣稱，綁回研究 corpus 裡真的存在、而且真的算出表上那個數字的同窗營運模型檔。",
-  "_why": "第七輪實測：把 ABF 載板那一列從『有原件比較／未建同窗模型／待補』改成『已建模型／9-10（五維皆已評）』，13 支 gate 全綠。學員手上那份課後講義會印這張表。",
+  "_why": "同窗口模型與可比倍數分開計數，避免把創意3443的盈利模型誤讀成已完成估值。",
   "_round8_note": "第七輪的 direction→model 對應是手寫的，而且其中一筆是錯的：華邦電原本登記 winbond-forward-model.json，但表上印的 +42.84% 是 winbond-common-window.json 的 forward_eps（30.175977055273027）×8 倍算出來的；winbond-forward-model.json 的 base 是另一組數（fy2027_eps 30.689456687069296、return_pct 53.93）。R9/R11 只驗『檔案存在且有價格欄』，兩個檔都通過，所以 14 支 gate 全綠。第八輪改成用算術把對應釘死：表上的數字必須由這份模型檔自己的 EPS 在 comparison row 的倍數與價格下重算得出，而且那個 EPS 字面值不得同時出現在另一份登記的模型檔裡。",
   "corpus_root": "../../stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917",
   "comparison_row_source": "proof-extension/latest-comparison.json",
@@ -15,7 +15,11 @@
         "price_key": "price",
         "price_asof_key": "price_date",
         "cases_key": "results",
-        "required_cases": ["bear", "base", "bull"],
+        "required_cases": [
+          "bear",
+          "base",
+          "bull"
+        ],
         "quoted_case": "base",
         "eps_key": "forward_eps_plus_cb_employee_no_interest_addback",
         "pe_key": "pe"
@@ -31,7 +35,12 @@
         "price_key": "price",
         "price_asof_key": null,
         "cases_key": null,
-        "required_cases": ["bear", "base", "bull", "joint_stress"],
+        "required_cases": [
+          "bear",
+          "base",
+          "bull",
+          "joint_stress"
+        ],
         "quoted_case": "base",
         "eps_key": "common_window_EPS",
         "pe_key": "pe"
@@ -46,7 +55,11 @@
         "price_key": "price_twd",
         "price_asof_key": "price_date",
         "cases_key": "results",
-        "required_cases": ["bear", "base", "bull"],
+        "required_cases": [
+          "bear",
+          "base",
+          "bull"
+        ],
         "quoted_case": "base",
         "eps_key": "forward_eps",
         "pe_key": "pe"
@@ -61,7 +74,11 @@
         "price_key": "price",
         "price_asof_key": "price_asof",
         "cases_key": "scenarios",
-        "required_cases": ["base", "joint_adverse", "upside"],
+        "required_cases": [
+          "base",
+          "joint_adverse",
+          "upside"
+        ],
         "quoted_case": "base",
         "eps_key": "forward_eps",
         "pe_key": "pe"
@@ -76,7 +93,11 @@
         "price_key": "price",
         "price_asof_key": "price_asof",
         "cases_key": "scenarios",
-        "required_cases": ["base", "joint_adverse", "upside"],
+        "required_cases": [
+          "base",
+          "joint_adverse",
+          "upside"
+        ],
         "quoted_case": "base",
         "eps_key": "forward_eps",
         "pe_key": "pe"
@@ -91,7 +112,11 @@
         "price_key": "price_twd",
         "price_asof_key": "price_as_of",
         "cases_key": "case_results",
-        "required_cases": ["bear", "base", "bull"],
+        "required_cases": [
+          "bear",
+          "base",
+          "bull"
+        ],
         "quoted_case": "base",
         "eps_key": "proforma_eps",
         "pe_key": "pe"
@@ -106,7 +131,12 @@
         "price_key": "price",
         "price_asof_key": "price_date",
         "cases_key": "cases",
-        "required_cases": ["bear", "base", "bull", "joint_adverse"],
+        "required_cases": [
+          "bear",
+          "base",
+          "bull",
+          "joint_adverse"
+        ],
         "quoted_case": "base",
         "eps_key": "proforma_eps",
         "pe_key": "selected_sensitivity_pe"
@@ -121,7 +151,11 @@
         "price_key": "price",
         "price_asof_key": "price_date",
         "cases_key": "scenarios",
-        "required_cases": ["bear", "base", "bull"],
+        "required_cases": [
+          "bear",
+          "base",
+          "bull"
+        ],
         "quoted_case": "base",
         "eps_key": "eps_diluted",
         "pe_key": null,
@@ -139,7 +173,12 @@
         "price_key": "price",
         "price_asof_key": null,
         "cases_key": null,
-        "required_cases": ["bear", "base", "bull", "joint_stress"],
+        "required_cases": [
+          "bear",
+          "base",
+          "bull",
+          "joint_stress"
+        ],
         "quoted_case": "base",
         "eps_key": "common_window_EPS",
         "pe_key": "pe"
@@ -155,17 +194,101 @@
         "price_key": "price",
         "price_asof_key": null,
         "cases_key": null,
-        "required_cases": ["bear", "base", "bull", "joint_stress"],
+        "required_cases": [
+          "bear",
+          "base",
+          "bull",
+          "joint_stress"
+        ],
         "quoted_case": "base",
         "eps_key": "common_window_EPS",
+        "pe_key": "pe"
+      }
+    },
+    {
+      "direction": "先進製程廠務",
+      "company": "漢唐 2404",
+      "printed_label": "漢唐",
+      "model": "proof-extension/r80-hantang-contract.json",
+      "contract": {
+        "price_key": "price",
+        "price_asof_key": "price_date",
+        "cases_key": "cases",
+        "required_cases": [
+          "base"
+        ],
+        "quoted_case": "base",
+        "eps_key": "forward_eps",
+        "pe_key": "pe"
+      }
+    },
+    {
+      "direction": "藥品／CDMO",
+      "company": "藥華藥 6446",
+      "printed_label": "藥華藥",
+      "model": "proof-extension/pec-common-window.json",
+      "contract": {
+        "price_key": "price",
+        "price_asof_key": "price_date",
+        "cases_key": "results",
+        "required_cases": [
+          "bear",
+          "base",
+          "bull"
+        ],
+        "quoted_case": "base",
+        "eps_key": "forward_eps",
+        "pe_key": "pe"
+      }
+    },
+    {
+      "direction": "被動元件",
+      "company": "國巨 2327",
+      "printed_label": "國巨",
+      "model": "proof-extension/r82-2327-contract-view.json",
+      "contract": {
+        "price_key": "price",
+        "price_asof_key": "price_date",
+        "cases_key": "cases",
+        "required_cases": [
+          "base"
+        ],
+        "quoted_case": "base",
+        "eps_key": "forward_eps",
+        "pe_key": "pe"
+      }
+    },
+    {
+      "direction": "資訊服務",
+      "company": "零壹 3029",
+      "printed_label": "零壹",
+      "model": "proof-extension/r82-3029-contract-view.json",
+      "contract": {
+        "price_key": "price",
+        "price_asof_key": "price_date",
+        "cases_key": "cases",
+        "required_cases": [
+          "base"
+        ],
+        "quoted_case": "base",
+        "eps_key": "forward_eps",
         "pe_key": "pe"
       }
     }
   ],
   "unmodeled_directions": [
-    "先進封裝", "ABF載板", "重電／電網", "先進製程廠務", "被動元件",
-    "藥品／CDMO", "金融", "資訊服務", "醫材／隱形眼鏡", "塑化", "低軌衛星"
+    "先進封裝",
+    "ABF載板",
+    "重電／電網",
+    "金融",
+    "醫材／隱形眼鏡",
+    "塑化",
+    "低軌衛星"
   ],
   "_unmodeled_note": "金融那一列走 PB 同口徑比較，不是同窗營運模型，所以它可以有分數但不得宣稱已建模型。",
-  "scored_without_model_allowed": ["金融"]
+  "scored_without_model_allowed": [
+    "金融"
+  ],
+  "model_count_note": "14家建立同窗口營運模型；其中13家有可比倍數；未建模方向維持現行清單。",
+  "comparable_multiple_count": 13
 }

@@ -1,0 +1,130 @@
+{
+  "meta": {
+    "generated": "2026-09-19",
+    "scope": "課堂投影 classroom.html 第7、8頁的文案與構圖；只改 課堂主稿.json 兩個欄位，不動 build/deck-design/CSS/gate",
+    "master": "docs/self-media/lecture/新手投資講座/課堂主稿.json",
+    "deck": "docs/self-media/lecture/新手投資講座/分享教材/classroom.html",
+    "rebuild": "node docs/self-media/lecture/新手投資講座/build-course-materials.mjs --require-figures（本檔未執行，未寫入任何 production 檔）",
+    "invariants_held": [
+      "32頁不變",
+      "h2 標題不變（check-runbook-slide-map 的 #7／#8 引用仍對得上）",
+      "14:22–14:35／13分鐘配時不變",
+      "所有百分比沿用 candidateAuthority 與 conditional-candidate-basket 的既有數值，未新增、未改算"
+    ]
+  },
+  "edits": [
+    {
+      "id": "slide-07",
+      "json_path": "sections[2].slide[1].html",
+      "deck_page": 7,
+      "title": "我的標準，和本輪五檔籃子",
+      "layout": {
+        "before": "lay-ledger",
+        "after": "lay-matrix"
+      },
+      "metrics": {
+        "chars": {
+          "before": 356,
+          "after": 322
+        },
+        "longest_paragraph_chars": {
+          "before": 232,
+          "after": 66
+        },
+        "percent_signs": {
+          "before": 10,
+          "after": 9
+        },
+        "bold_runs": {
+          "before": 6,
+          "after": 5
+        }
+      },
+      "old_html": "<h2>我的標準，和本輪五檔籃子</h2><p>我的標準是：<b>兩到三個月、至少三到五支、分散產業與個股、現股本身要有40–50%的條件空間</b>；權證只在現股邏輯成立後再談。</p><p>本輪先把五檔放到同一張桌：<b>緯創+47.05%</b>是核心同窗基準；<b>華邦+39.30–40.41%</b>要等CB轉換價；<b>世芯+43.02%</b>要等25倍研究定價（20倍只有+14.4%）；<b>技嘉外部情境+39.14–40.00%</b>要等年度EPS橋接與15.70倍；<b>勤誠基準+29.39%／上行情境+41.13%</b>要等下半年EPS達上半年1.5倍（若只持平上半年為+17.65%）。這是一核心、四條件席，條件未成立就撤席；待補，不等於輸家。它讓分桌有可分配的候選，也讓學員看見每檔差在哪裡。</p><p>這五檔不是五個獨立風險，多數仍吃同一批雲端資本支出；40–50%是模型條件，不是報酬保證。研究資料、假設和撤席規則放在課後候選板。</p>",
+      "new_html": "<h2>我的標準，和本輪五檔籃子</h2><p><b>兩到三個月、三到五支、分散產業與個股、現股本身要有40–50%的條件空間</b>；權證等現股邏輯成立再談。</p><table class=\"candidate-compare\"><thead><tr><th>候選</th><th>條件空間</th><th>用哪一把尺，還缺什麼</th></tr></thead><tbody><tr><td><b>緯創（核心）</b></td><td><b>+47.05%</b></td><td>同窗模型・唯一不靠挑選跨線假設</td></tr><tr><td>華邦（條件）</td><td>+39.30–40.41%</td><td>同窗模型・等新CB轉換價150／220定分母</td></tr><tr><td>世芯（條件）</td><td>+43.02%</td><td>條件橋・只在25倍成立，20倍剩+14.4%</td></tr><tr><td>技嘉（條件）</td><td>+39.14–40.00%</td><td>條件橋・外部目標回推15.70倍，年度EPS未橋接</td></tr><tr><td>勤誠（條件）</td><td>基準+29.39%</td><td>條件橋・H2＝H1×1.25；1.5倍才到+41.13%</td></tr></tbody></table><p>一核心、四條件，不成立就撤席——<b>待補，不等於輸家</b>。五檔吃同一批雲端資本支出，不是五個獨立風險；<b>40–50%是模型條件，不是報酬保證</b>。</p>"
+    },
+    {
+      "id": "slide-08",
+      "json_path": "sections[2].slide[2].html",
+      "deck_page": 8,
+      "title": "同一套標準，才知道誰真的優先",
+      "layout": {
+        "before": "lay-ledger",
+        "after": "lay-ledger"
+      },
+      "metrics": {
+        "chars": {
+          "before": 327,
+          "after": 276
+        },
+        "longest_paragraph_chars": {
+          "before": 159,
+          "after": 96
+        },
+        "percent_signs": {
+          "before": 15,
+          "after": 5
+        },
+        "bold_runs": {
+          "before": 15,
+          "after": 6
+        }
+      },
+      "old_html": "<h2>同一套標準，才知道誰真的優先</h2><p style=\"margin-bottom:5px\">同一個題材不能只看一檔：ODM 的緯創已建 <b>+47.05%</b>，技嘉外部線索只剩 <b>+39.14–40.00%</b>；勤誠外部目標約 <b>+64.21%</b>，但年度、股數與倍數還沒接成同窗模型。</p><p style=\"margin-bottom:5px\">液冷的奇鋐是 <b>+28.24%</b>；雙鴻外部情境從 <b>+7.38% 到 +46.83%</b> 分歧。CCL 的聯茂 <b>+25.30%</b>，台燿 <b>−3.02%</b>。光通訊四家20日是上詮 <b>+10.58%</b>、光聖 <b>−2.89%</b>、聯亞 <b>−8.55%</b>、波若威 <b>−10.69%</b>；ASIC 則是巨有 <b>+66.89%</b>、創意 <b>+9.03%</b>、世芯 <b>−9.69%</b>。</p><p style=\"margin-bottom:5px\">所以「待補」不是「輸」，「漲很多」也不是「一定還有空間」；我們用需求、獲利、Q4事件、同口徑估值四格逐檔比較。</p><p style=\"margin-bottom:5px\"><b>9/15快照：</b>20日動能前五：聯一光、倉和、大甲、世紀*、光鼎；僅是觀察席，不代表Q4選股。</p>",
+      "new_html": "<h2>同一套標準，才知道誰真的優先</h2><p>同一檔，換一把尺就換一個答案。<b>勤誠</b>：外部目標1,450元對9/16收盤883元是<b>+64.21%</b>；我用同一套敏感度自己算，基準只有<b>+29.39%</b>，H2 EPS達H1的1.5倍才到+41.13%。</p><p><b>雙鴻</b>：三份外部情境從<b>+7.38%</b>到<b>+46.83%</b>，跨度六倍。外部目標用的是別人的期間、別人的倍數、別人的股數；沒接成同窗模型，就不能跟第7頁的條件空間放同一欄比。</p><p>所以逐檔比的是同樣四格：需求、獲利、Q4可核對事件、同口徑估值。「待補」不是「輸」，「漲很多」也不是「一定還有空間」。</p><p>同群20日報酬是另一把尺，留在光通訊與ASIC兩頁；二十個方向的評分在課後觀察表。</p>"
+    }
+  ],
+  "verification": {
+    "method": "以真實 分享教材/classroom.html 為底，在 Chromium 內把第7／8頁的 class 與 .slide-copy 換成提案渲染後量測；未寫入任何檔案",
+    "deck_fits": {
+      "viewports": [
+        "1024x768",
+        "1280x800",
+        "1440x900",
+        "1280x720",
+        "1920x1080"
+      ],
+      "slack_px": 0,
+      "font_px_min": 20,
+      "font_floor": 18,
+      "note": "slack=0 與現行全部 32 頁相同，代表不捲動即完整入框"
+    },
+    "headroom_1280x720": {
+      "slide-07": "約 28 個全形字",
+      "slide-08": "超過 40 個全形字"
+    },
+    "conditional_surface_simulation": "PASS（2344 5/5、3661 2/2、2376 3/3、8210 4/4，每個語意區塊都帶 canonical anchor）",
+    "required_literals_present": [
+      "本輪五檔籃子",
+      "40–50%的條件空間",
+      "40–50%是模型條件，不是報酬保證",
+      "待補，不等於輸家",
+      "條件價格差，不是兩三個月報酬或到價機率"
+    ],
+    "cross_doc_values_present": [
+      "47.05%",
+      "39.39%",
+      "28.24%",
+      "42.84%"
+    ],
+    "not_executed": [
+      "node run-all-checks.mjs（41 支）未實跑——本輪不得寫 production 檔，無法重建 classroom.html"
+    ]
+  },
+  "optional_paired_edits": [
+    {
+      "id": "slide-16-ccl",
+      "json_path": "sections[2].slide[10].html",
+      "deck_page": 16,
+      "status": "建議但不在本次授權範圍，未提供 new_html、未量測",
+      "why": "聯茂 +25.30% 在投影上只出現在第8頁；本提案移除後，CCL 在投影上只剩台燿 −3.02% 這個反例。建議在第16頁『台燿：高階CCL有競爭力，同窗基準價比現價低3.02%。』之前補一句『聯茂：同窗基準價比現價高25.30%。』，口徑與該頁既有句型一致。"
+    },
+    {
+      "id": "slide-06-table",
+      "json_path": "sections[2].slide[0].html",
+      "deck_page": 6,
+      "status": "建議但不在本次授權範圍，未提供 new_html、未量測",
+      "why": "第6頁的 candidate-compare 四列（緯創／智邦／奇鋐／華邦）與第7頁的五席表重疊兩檔，且兩頁都會是 lay-matrix。若把第6頁收回成純漏斗＋因果，6／7 的構圖就分開，密度也一起降。移除後 39.39% 仍在第13頁、28.24% 仍在第9／14頁，check-cross-doc-facts 不受影響。"
+    }
+  ]
+}

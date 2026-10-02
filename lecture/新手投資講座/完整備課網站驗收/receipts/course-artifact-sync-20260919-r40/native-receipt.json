@@ -1,0 +1,66 @@
+{
+  "round": "R40",
+  "date": "2026-09-19",
+  "tool": "native Claude Artifact tool (action=read / action=publish)",
+  "artifact": {
+    "id": "145917dc-6c65-412d-a76b-b6b77d9a988a",
+    "long_url": "https://claude.ai/code/artifact/145917dc-6c65-412d-a76b-b6b77d9a988a",
+    "short_url": "https://claude.ai/artifact/3WjbBEXSTA64UWSrJWL1Qm",
+    "new_artifact_created": false,
+    "owner": "you",
+    "visibility": "private",
+    "metadata_changed_this_round": false,
+    "contract_pin": "none (unchanged)",
+    "runtime_capabilities": "none declared (unchanged)"
+  },
+  "source_of_truth": {
+    "path": "docs/self-media/lecture/新手投資講座/奎叔完整備課-2026-09-15.html",
+    "bytes": 2212646,
+    "sha256": "6a774ee81e2e8951d04b2cafdbebb296b832148f2fc3a94735ffaf8fe8ddbd4a",
+    "modified_this_round": false,
+    "sha256_reverified_after_publish": "6a774ee81e2e8951d04b2cafdbebb296b832148f2fc3a94735ffaf8fe8ddbd4a"
+  },
+  "pre_publish": {
+    "version_id": "1789782929-a9fc",
+    "owner": "you",
+    "visibility": "private",
+    "raw_bytes": 2212895,
+    "raw_sha256": "4344c4e198d264b1b6017c99587ab452c678c4aa500ccf26b96fc506f854f6da",
+    "stripped_bytes": 2212525,
+    "stripped_sha256": "9cb4f25d2bf9d16f09f81c62527503d9e0366e4bdbc23d10b6de532dcdef1b31",
+    "was_stale": true,
+    "first_differing_byte_offset_vs_source": 2094766,
+    "staleness_is_exactly_the_R39_finding": true,
+    "missing_in_pre_publish": [
+      "技嘉2376 摘要列寫成 490／+40.00%，缺「外部」標示與 +39.14–40.00% 範圍",
+      "勤誠8210 條件欄缺「（中性情境假設，不是已實現財測）」"
+    ],
+    "note": "pre-publish 已含勤誠基準 +29.39% 與上行 +41.13% 同列；本輪落後的是上面兩處措辭回填，不是整張表缺基準。"
+  },
+  "publish": {
+    "action": "publish with url (in-place update, same artifact)",
+    "new_version_label": "Version 54",
+    "new_version_id": "1789783843-3a51",
+    "published_raw_bytes": 2213016,
+    "published_raw_sha256": "a7708e2f34bf28ba36077d6055ea91e758486e22748bc52ce318254aa59828dd"
+  },
+  "wrapper": {
+    "model": "platform prepends 355 bytes and appends 15 bytes; source bytes are passed through unchanged",
+    "head_355_sha256": "e31337138497e60f14bd7cf04bac72f75eec8a64666fcbee2b21afb15bc08f02",
+    "tail_15_sha256": "75927c062dd5e067be29e56d121e356bfe76692a2ea6a640fa77db2320118b8e",
+    "arithmetic": "2212646 + 355 + 15 = 2213016 (matches every lane exactly)",
+    "verified_identical_across_all_four_lanes": true
+  },
+  "session_model": "claude-opus-5",
+  "operator_model": "claude-opus-5",
+  "effort": "high",
+  "outcome": "PUBLISHED_AND_VERIFIED",
+  "status": "PUBLISHED_AND_VERIFIED",
+  "published": true,
+  "verdict": "PUBLISHED_AND_FOUR_LANE_BYTE_EQUAL",
+  "readback": {
+    "all_four_body_equal_source_bytewise": true,
+    "lane_count": 4,
+    "version_id": "1789783843-3a51"
+  }
+}

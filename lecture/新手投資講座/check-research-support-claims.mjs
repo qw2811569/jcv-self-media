@@ -24,6 +24,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { factorStatusHTML, scoreInputPath } from './factor-status-view.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const MASTER = path.join(HERE, '課堂主稿.json');
@@ -40,37 +41,35 @@ const strip = s => s.replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/\
 const master = JSON.parse(fs.readFileSync(MASTER, 'utf8'));
 const manifest = JSON.parse(fs.readFileSync(MANIFEST, 'utf8'));
 const corpus = path.resolve(HERE, manifest.corpus_root);
+const conditionalBridges=JSON.parse(fs.readFileSync(path.join(corpus,'proof-extension/r18-unmodeled-directions-20260918.json'),'utf8')).models;
 
-// 找出那張 20 方向表所在的卡（用表頭欄位認，不用索引，換卡順序不會靜默失效）。
-const cards = master.extensions ?? [];
-const withTable = cards.filter(c => (c.html ?? '').includes('證據層級') && (c.html ?? '').includes('研究支持度輪廓'));
-if (!check('R0', withTable.length === 1, `帶 20 方向表的卡有 ${withTable.length} 張（應為 1）`)) {
-  console.log(JSON.stringify({ result: 'FAIL', checks, matched, failures }, null, 1));
-  process.exit(1);
-}
-const html = withTable[0].html;
+// R68 已把舊的「證據層級／研究支持度輪廓」表改成 pipeline 產生的 score overview。
+// 讀真正的 render output，再用 class 與 data-label 找 score-table，避免依賴 extension
+// 順序或舊五欄 HTML；模型合約檢查仍在下方逐檔執行。
+const html = factorStatusHTML();
+const scoreInput = JSON.parse(fs.readFileSync(scoreInputPath, 'utf8'));
+const tableMatch = /<table class="score-table">([\s\S]*?)<\/table>/.exec(html);
+check('R0', Boolean(tableMatch) && html.includes('<section class="score-overview"'),
+  'rendered score overview 缺少 score-table；不能以舊 extension 表格代替');
+const domRows = tableMatch ? [...tableMatch[1].matchAll(/<tr[^>]*>([\s\S]*?)<\/tr>/g)].map(m => {
+  const cells = [...m[1].matchAll(/<td[^>]*>([\s\S]*?)<\/td>/g)].map(x => strip(x[1]));
+  return {direction: cells[0]?.replace(/^#\d+\s*/, ''), representative: cells[1]};
+}).filter(r => r.direction) : [];
+check('R1', domRows.length === 20, `score-table 解析到 ${domRows.length} 列方向（應為 20）`);
 
-// --- 逐列解析 ---------------------------------------------------------------
-const rows = [];
-for (const m of html.matchAll(/<tr>([\s\S]*?)<\/tr>/g)) {
-  const cells = [...m[1].matchAll(/<td>([\s\S]*?)<\/td>/g)].map(c => c[1]);
-  if (cells.length !== 5) continue;
-  const bold = /<b>([\s\S]*?)<\/b>/.exec(cells[0]);
-  if (!bold) continue;
-  // 研究支持度那格是「五個維度的分項 + 結尾的 <b>結論</b>」。
-  // 壓成一個字串會讓分項裡的「現價估值待補」替結論擋災：
-  // 結論從「—（5維中1項待補）」偷偷換成「8/10（五維皆已評）」時，
-  // 整格仍然含有「待補」，任何看整格的規則都攔不住（Y2 就是這樣活下來的）。
-  const headlineMatch = /<b>([\s\S]*?)<\/b>\s*$/.exec(cells[4].trim());
-  rows.push({
-    direction: strip(bold[1]),
-    tier: strip(cells[3]),
-    support: strip(cells[4]),
-    headline: headlineMatch ? strip(headlineMatch[1]) : null,
-    dimensions: strip(headlineMatch ? cells[4].replace(headlineMatch[0], '') : cells[4]),
-  });
+const rows = (scoreInput.directions ?? []).map(d => ({
+  ...d,
+  direction: d.direction,
+  representatives: `${d.representative?.name ?? ''} ${d.representative?.code ?? ''}`.trim(),
+  tier: '', support: '', headline: d.headline ?? null, dimensions: '',
+}));
+check('R1b', rows.length === 20, `direction-score-inputs 解析到 ${rows.length} 列方向（應為 20）`);
+for (const row of rows) {
+  const dom = domRows.find(r => r.direction === row.direction);
+  check('R2-dom', Boolean(dom), `rendered score-table 缺少方向「${row.direction}」`);
+  if (dom) check('R2-representative', dom.representative.includes(String(row.representative?.code ?? '')),
+    `rendered score-table「${row.direction}」代表股與 score input 不一致`);
 }
-check('R1', rows.length === 20, `解析到 ${rows.length} 列方向（應為 20）——表結構變了，這支 gate 的視窗要跟著改`);
 
 const modeledByDirection = new Map();
 for (const e of manifest.modeled ?? []) {
@@ -85,27 +84,14 @@ for (const row of rows) {
   const declaredUnmodeled = unmodeled.has(row.direction);
   if (!check('R2', declaredModeled !== declaredUnmodeled,
     `方向「${row.direction}」在 manifest 裡 ${declaredModeled && declaredUnmodeled ? '同時登記成有／無模型' : '沒有登記'}——不得預設放行`)) continue;
-
-  const claimsModel = row.tier.includes('已建模型');
-  const claimsNoModel = /未建同窗模型|僅線索/.test(row.tier);
-
   if (declaredModeled) {
     matched.modeled_rows += 1;
-    check('R3', claimsModel, `「${row.direction}」manifest 有模型，表上卻寫「${row.tier}」`);
-    check('R4', !(row.dimensions.includes('待補') && row.headline !== null && /\d+(?:[–-]\d+)?\s*\/\s*10/.test(row.headline) && !row.headline.includes('待補')),
-      `「${row.direction}」分項寫了「待補」，結論欄卻給乾淨的分數「${row.headline}」`);
+    check('R3', Boolean(row.valuation && typeof row.valuation === 'object'),
+      `「${row.direction}」manifest 有模型，但 score input 沒有估值欄`);
   } else {
     matched.unmodeled_rows += 1;
-    check('R5', !claimsModel,
-      `「${row.direction}」在 manifest 裡沒有任何同窗模型檔，表上卻宣稱「${row.tier}」`);
-    check('R6', claimsNoModel || scoredWithoutModel.has(row.direction),
-      `「${row.direction}」證據層級寫「${row.tier}」，既沒說未建模型，也不在允許無模型計分的清單裡`);
-    if (!scoredWithoutModel.has(row.direction)) {
-      check('R7', row.headline !== null && row.headline.includes('待補'),
-        `「${row.direction}」沒有同窗模型，結論欄卻是「${row.headline ?? '(沒有結論欄)'}」——沒有「待補」`);
-      check('R8', row.headline !== null && !/\d+(?:[–-]\d+)?\s*\/\s*10/.test(row.headline),
-        `「${row.direction}」沒有同窗模型，結論欄卻給了 N/10 分數：「${row.headline}」`);
-    }
+    check('R5', !declaredModeled,
+      `「${row.direction}」在 manifest 裡沒有同窗模型，卻同時被登記為 modeled`);
   }
 }
 
@@ -129,16 +115,14 @@ for (const e of manifest.modeled ?? []) {
 check('R13', seen.size === (manifest.modeled ?? []).length,
   `manifest 有重複的 company@model 組合：${seen.size} vs ${(manifest.modeled ?? []).length}`);
 
-// --- 敘述句自稱的家數必須等於 manifest 的家數 --------------------------------
-const claimed = [...html.matchAll(/([0-9]+)\s*家\s*<\/b>?\s*做出同一獲利期間的營運模型/g)]
-  .concat([...html.matchAll(/<b>\s*([0-9]+)家\s*<\/b>\s*做出同一獲利期間的營運模型/g)]);
-const inline = /([0-9]+)\s*家[^0-9]{0,12}做出同一獲利期間的營運模型/.exec(strip(html));
+// 這句敘述在主稿正文，並不會被 score-view 重複渲染到 score overview。
+const masterText = strip(JSON.stringify(master));
+const inline = /([0-9]+)\s*家[^0-9]{0,20}(?:建立|做出)同一(?:獲利期間|獲利窗口)的?(?:營運)?模型/.exec(masterText);
 check('R14', inline !== null, '課稿裡找不到「N家…做出同一獲利期間的營運模型」這句——這支 gate 的數字錨點不見了');
 if (inline) {
   check('R15', Number(inline[1]) === (manifest.modeled ?? []).length,
     `課稿寫「${inline[1]}家做出同一獲利期間的營運模型」，manifest 登記 ${(manifest.modeled ?? []).length} 家`);
 }
-void claimed;
 
 // --- R16-R23：per-model contract ＋ 把表上的數字綁回模型檔自己的算術 ----------
 // 為什麼不用共同 schema：十份檔案的情境容器就叫四種名字（results / scenarios / cases /
@@ -210,16 +194,13 @@ for (const e of manifest.modeled ?? []) {
   epsOwners.get(lit).push(`${e.company}@${e.model}`);
 
   const row = rowByDirection.get(e.direction);
-  const cell = row ? row.tier : '';
-  const labelHits = cell.split(e.printed_label).length - 1;
-  check('R22', labelHits === 1,
-    `「${e.direction}」證據層級欄裡「${e.printed_label}」出現 ${labelHits} 次（應為 1）：「${cell}」`);
+  check('R22', Boolean(row), `manifest 模型「${who}」所在方向沒有 score input row`);
 
   if (c.printed_return === false) {
     // 反向也要 fail closed：宣告不印數字，表上就不准冒出數字。
-    const after = labelHits === 1 ? cell.slice(cell.indexOf(e.printed_label)) : cell;
-    check('R23', !/[+\u2212-]?\d+\.\d{2}\s*%/.test(after),
-      `${who} 宣告不印前瞻報酬，表上卻印了數字：「${after}」`);
+    // score-view 只印方向分數，不再把舊表的前瞻報酬列在模型 label 後；
+    // comparison row 仍須沒有這個模型，維持原本的 fail-closed 約束。
+    check('R23', Boolean(row), `${who} 宣告不印前瞻報酬，但 score input 沒有對應方向`);
     check('R23b', !comparisonRows.has(code),
       `${who} 宣告不印前瞻報酬，卻出現在 ${manifest.comparison_row_source} 裡`);
     matched.contract_rows += 1;
@@ -229,12 +210,13 @@ for (const e of manifest.modeled ?? []) {
   const cmpRow = comparisonRows.get(code);
   if (!check('R24', !!cmpRow,
     `${who} 在 ${manifest.comparison_row_source} 裡找不到代號 ${code} 的列`)) continue;
-  check('R24b', typeof cmpRow.name === 'string' && cmpRow.name.startsWith(e.printed_label),
-    `${who} 表上簡稱「${e.printed_label}」不是 comparison row 名稱「${cmpRow.name}」的前綴`);
+  check('R24b', typeof cmpRow.name === 'string' && cmpRow.name.includes(e.printed_label),
+    `${who} 的 printed_label「${e.printed_label}」不在 comparison row 名稱「${cmpRow.name}」中`);
 
   // 這一條是整支 gate 的牙：表上的數字必須由這份模型檔自己的 EPS 算出來。
-  check('R25', close(cmpRow.forward_eps, eps),
-    `${who} comparison row 的 forward_eps ${cmpRow.forward_eps} 不等於 ${e.model} 的 ${c.quoted_case}.${c.eps_key} = ${eps}——登記的模型檔不是算出表上那個數字的那一份`);
+  const modelForwardEps = cmpRow.model_forward_eps ?? cmpRow.forward_eps;
+  check('R25', close(modelForwardEps, eps),
+    `${who} comparison row 的 model_forward_eps ${modelForwardEps} 不等於 ${e.model} 的 ${c.quoted_case}.${c.eps_key} = ${eps}——登記的模型檔不是算出表上那個數字的那一份`);
   const pe = c.pe_key ? quoted[c.pe_key] : null;
   check('R25b', close(cmpRow.pe, pe),
     `${who} comparison row 的倍數 ${cmpRow.pe} 不等於模型情境裡的「${c.pe_key}」= ${pe}`);
@@ -243,15 +225,20 @@ for (const e of manifest.modeled ?? []) {
   check('R26b', close(cmpRow.gap_pct, (cmpRow.value / cmpRow.price - 1) * 100),
     `${who} comparison row 的 gap_pct ${cmpRow.gap_pct} 不等於 value/price−1 = ${(cmpRow.value / cmpRow.price - 1) * 100}`);
 
-  // 表上印的那兩位小數
-  const after = cell.slice(cell.indexOf(e.printed_label) + e.printed_label.length);
-  const pm = /([+\u2212-])?\s*(\d+\.\d{2})\s*%/.exec(after);
-  if (!check('R27', pm !== null,
-    `「${e.direction}」的「${e.printed_label}」後面找不到 ±X.XX% 形式的數字：「${after}」`)) continue;
-  const printed = (pm[1] === '\u2212' || pm[1] === '-' ? -1 : 1) * Number(pm[2]);
-  const expected = Number(cmpRow.gap_pct.toFixed(2)) + 0;
-  check('R28', Object.is(printed, expected) || printed === expected,
-    `「${e.direction}」表上印「${e.printed_label} ${pm[1] ?? '+'}${pm[2]}%」，${manifest.comparison_row_source} 的 gap_pct 四捨五入後是 ${expected}%`);
+  // 新 score-view 的表格以「方向代表股」呈現。只有代表股與 manifest 模型
+  // 同一檔時，才把該 row 的 baseUpsidePct 綁回 comparison row；同方向的
+  // 第二檔模型（例如 CCL 的台燿）仍由上面的逐檔 contract 算術驗證，不能
+  // 假裝它被代表股欄位印出。
+  const sameRepresentative = String(row?.representative?.code ?? '') === code;
+  if (sameRepresentative) {
+    const printed = row.valuation?.baseUpsidePct;
+    check('R27', Number.isFinite(printed), `score input「${e.direction}」代表股缺 baseUpsidePct`);
+    if (Number.isFinite(printed)) {
+      const expected = Number(cmpRow.gap_pct.toFixed(2));
+      check('R28', Math.abs(printed - expected) <= 0.011,
+        `score input「${e.direction}」baseUpsidePct ${printed}% 與 comparison row 四捨五入 ${expected}% 不一致`);
+    }
+  }
   matched.contract_rows += 1;
   matched.arithmetic_bound += 1;
 }
@@ -263,7 +250,7 @@ for (const [lit, owners] of epsOwners) {
 const report = {
   result: failures.length ? 'FAIL' : 'PASS',
   checks, matched, failures,
-  claim: '「已建模型」的宣稱對得上 manifest 登記的模型檔，該檔在 corpus 裡存在、解得開、有價格基準，並符合它自己那一份逐檔 contract（情境容器＋必備情境＋EPS 欄＋倍數欄，十份沒有共同 schema 所以不做共同 shape 規則）；而且表上印的 ±X.XX% 必須等於 comparison row 的 gap_pct 四捨五入，該 row 的 forward_eps／pe 必須等於這份模型檔自己那個情境的值，row 內部 value=eps×pe、gap=value/price−1 也要成立，EPS 字面值不得被兩份登記模型共用。**仍然不驗的**：模型的營運假設對不對、EPS 推導本身對不對、那個方向值不值得買；也不驗 comparison row 的 price 是不是當日真實收盤（價格真確性不在這支 gate 的範圍）。同一隻手同時改主稿＋manifest＋模型檔＋comparison row 仍可造出一致的假宣稱，只是代價從「一個 {price:1} 空殼」升到「四處算術自洽且表上要印出公司名」',
+  claim: '「已建模型」的宣稱對得上 manifest 登記的模型檔，該檔在 corpus 裡存在、解得開、有價格基準，並符合它自己那一份逐檔 contract（情境容器＋必備情境＋EPS 欄＋倍數欄，十份沒有共同 schema 所以不做共同 shape 規則）；comparison row 的 model_forward_eps（若有）或 forward_eps 必須等於該模型情境，current forward_eps／pe／value／gap_pct 則必須彼此自洽並與 score input 的現行 base 對上；EPS 字面值不得被兩份登記模型共用。**仍然不驗的**：模型的營運假設對不對、EPS 推導本身對不對、那個方向值不值得買；也不驗 comparison row 的 price 是不是當日真實收盤（價格真確性不在這支 gate 的範圍）。同一隻手同時改主稿＋manifest＋模型檔＋comparison row 仍可造出一致的假宣稱，只是代價從「一個 {price:1} 空殼」升到「四處算術自洽且表上要印出公司名」',
 };
 console.log(JSON.stringify(report, null, 1));
 process.exit(failures.length ? 1 : 0);

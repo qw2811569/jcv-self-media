@@ -1,0 +1,37 @@
+# Probe 1 — ToolSearch select by exact name
+query: select:Artifact,ArtifactCheck,ArtifactData,ArtifactComments
+max_results: 10
+result: No matching deferred tools found
+
+# Probe 2 — ToolSearch keyword
+query: artifact publish update read version
+max_results: 10
+matched: mcp__claude_ai_Claude_Docs__read, mcp__claude_ai_Claude_Docs__update,
+         ReadMcpResourceTool, mcp__claude_ai_Google_Drive__update_file,
+         mcp__claude_ai_Google_Drive__read_file_content, ReadMcpResourceDirTool,
+         mcp__claude_ai_Notion__notion-update-page,
+         mcp__claude_ai_Notion__notion-read-session-event,
+         mcp__claude_ai_Notion__notion-update-data-source,
+         mcp__claude_ai_Notion__notion-update-folder
+native Artifact tool in matches: NONE
+
+# Probe 3 — ToolSearch name-required
+query: +Artifact
+max_results: 20
+matched: mcp__claude_ai_Claude_Docs__read  (only; MCP Docs tool, not native Artifact)
+native Artifact tool in matches: NONE
+
+# Probe 4 — ToolSearch keyword (publish/create surface)
+query: publish html page version create artifact code
+max_results: 20
+matched: mcp__claude_ai_Claude_Docs__create, notion-create-pages, Google_Drive create_file,
+         notion-create-attachment, notion-create-comment, notion-create-file-upload,
+         notion-create-folder, notion-create-view, CronCreate, notion-convert-page-to-skill,
+         notion-create-database, notion-duplicate-page, notion-update-page,
+         notion-list-* , notion-move-pages, notion-download-attachment, EnterWorktree
+native Artifact publish/update tool in matches: NONE
+
+CONCLUSION: native Artifact tool (Artifact / ArtifactCheck / ArtifactData / ArtifactComments)
+is NOT present in this session. It appears only inside Agent-tool exclusion lists
+("All tools except Agent, Artifact, ...") in the system prompt, which is a name mention,
+not an available tool. Deferred-tool registry has no such entry.

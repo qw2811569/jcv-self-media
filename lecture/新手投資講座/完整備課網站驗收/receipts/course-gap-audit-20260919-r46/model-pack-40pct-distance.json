@@ -1,0 +1,496 @@
+{
+  "generated_by": "compute-40pct-distance.mjs",
+  "inputs": {
+    "master": "課堂主稿.json",
+    "r18": "../../stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-unmodeled-directions-20260918.json",
+    "comparison": "../../stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/latest-comparison.json"
+  },
+  "summary": {
+    "price_date": "2026-09-16(Wed)",
+    "window": "2026H2–2027H1",
+    "threshold_pct": 40,
+    "rows": 22,
+    "unqualified_no_positive_eps_base": [
+      "上詮",
+      "波若威",
+      "創意"
+    ],
+    "crosses_40_at_base": [
+      "緯創 47.05%"
+    ],
+    "within_1pct_price_noise_of_40": [
+      "華邦電 39.3% (price -0.5%)",
+      "技嘉 39.14% (price -0.61%)",
+      "智邦 39.39% (price -0.44%)"
+    ],
+    "within_5pct_price_noise_of_40": [
+      "AES-KY 35.64% (price -3.12%)"
+    ],
+    "headline_only_crossings_not_counted": [
+      "華邦電 headline 42.84% / base 39.3% (納入新CB低緣基準；未計CB headline 另列)",
+      "世芯-KY headline 43.02% / base 14.41% (20倍敏感度基準；25倍 headline 只在研究定價成立)",
+      "技嘉 headline 40% / base 39.14% (外部目標低緣；490元為回推 headline)",
+      "勤誠 headline 41.13% / base 29.39% (H2為H1×1.25基準；1.5倍才是上行 headline)"
+    ],
+    "verdict": "在 2026-09-16(Wed) 凍結價與各列已宣告的基準 EPS×倍數下，22 檔中無條件跨 40% 的只有 1 檔；另有 3 檔距門檻不到 1% 價格波動（華邦電、技嘉、智邦），1 檔在 1–5% 內；其餘 14 檔要靠 ≥5% 價格下跌、放大倍數或 EPS 上修才會跨線。3–5 檔各 40–50% 在此凍結輸入下湊不滿；這是算術結果，不是文件缺口。"
+  },
+  "rows": [
+    {
+      "code": "3231",
+      "name": "緯創",
+      "group": "authority-12",
+      "tier": "core",
+      "price": 183,
+      "eps": 17.9406,
+      "multiple": 15,
+      "value": 269.11,
+      "base_gap_pct": 47.05,
+      "basis": "同窗基準",
+      "window": "2026H2-2027H1",
+      "crosses_40_at_base": true,
+      "to_reach_40": {
+        "price_must_fall_to": 192.22,
+        "price_move_pct": 5.04,
+        "multiple_needed_at_frozen_price": 14.28,
+        "eps_uplift_pct_at_stated_multiple": -4.8
+      },
+      "within_1pct_price_noise": false,
+      "within_5pct_price_noise": false
+    },
+    {
+      "code": "2344",
+      "name": "華邦電",
+      "group": "authority-12",
+      "tier": "conditional",
+      "price": 169,
+      "eps": 30.18,
+      "multiple": 7.8,
+      "value": 235.42,
+      "base_gap_pct": 39.3,
+      "basis": "納入新CB低緣基準；未計CB headline 另列",
+      "window": "2026H2-2027H1",
+      "crosses_40_at_base": false,
+      "to_reach_40": {
+        "price_must_fall_to": 168.16,
+        "price_move_pct": -0.5,
+        "multiple_needed_at_frozen_price": 7.84,
+        "eps_uplift_pct_at_stated_multiple": 0.5
+      },
+      "within_1pct_price_noise": true,
+      "within_5pct_price_noise": true
+    },
+    {
+      "code": "3661",
+      "name": "世芯-KY",
+      "group": "authority-12",
+      "tier": "conditional",
+      "price": 3345,
+      "eps": 191.36,
+      "multiple": 20,
+      "value": 3827.2,
+      "base_gap_pct": 14.42,
+      "basis": "20倍敏感度基準；25倍 headline 只在研究定價成立",
+      "window": "2026H2-2027H1",
+      "crosses_40_at_base": false,
+      "to_reach_40": {
+        "price_must_fall_to": 2733.71,
+        "price_move_pct": -18.27,
+        "multiple_needed_at_frozen_price": 24.47,
+        "eps_uplift_pct_at_stated_multiple": 22.36
+      },
+      "within_1pct_price_noise": false,
+      "within_5pct_price_noise": false
+    },
+    {
+      "code": "2376",
+      "name": "技嘉",
+      "group": "authority-12",
+      "tier": "conditional",
+      "price": 350,
+      "eps": 31.21,
+      "multiple": 15.6,
+      "value": 487,
+      "base_gap_pct": 39.14,
+      "basis": "外部目標低緣；490元為回推 headline",
+      "window": "conditional-forward",
+      "crosses_40_at_base": false,
+      "to_reach_40": {
+        "price_must_fall_to": 347.86,
+        "price_move_pct": -0.61,
+        "multiple_needed_at_frozen_price": 15.7,
+        "eps_uplift_pct_at_stated_multiple": 0.62
+      },
+      "within_1pct_price_noise": true,
+      "within_5pct_price_noise": true
+    },
+    {
+      "code": "8210",
+      "name": "勤誠",
+      "group": "authority-12",
+      "tier": "conditional",
+      "price": 883,
+      "eps": 60.1326,
+      "multiple": 19,
+      "value": 1142.52,
+      "base_gap_pct": 29.39,
+      "basis": "H2為H1×1.25基準；1.5倍才是上行 headline",
+      "window": "2026H2=H1x1.5",
+      "crosses_40_at_base": false,
+      "to_reach_40": {
+        "price_must_fall_to": 816.09,
+        "price_move_pct": -7.58,
+        "multiple_needed_at_frozen_price": 20.56,
+        "eps_uplift_pct_at_stated_multiple": 8.2
+      },
+      "within_1pct_price_noise": false,
+      "within_5pct_price_noise": false
+    },
+    {
+      "code": "2345",
+      "name": "智邦",
+      "group": "authority-12",
+      "tier": "watch",
+      "price": 1840,
+      "eps": 102.5908,
+      "multiple": 25,
+      "value": 2564.77,
+      "base_gap_pct": 39.39,
+      "basis": "同窗基準",
+      "window": "2026H2-2027H1",
+      "crosses_40_at_base": false,
+      "to_reach_40": {
+        "price_must_fall_to": 1831.98,
+        "price_move_pct": -0.44,
+        "multiple_needed_at_frozen_price": 25.11,
+        "eps_uplift_pct_at_stated_multiple": 0.44
+      },
+      "within_1pct_price_noise": true,
+      "within_5pct_price_noise": true
+    },
+    {
+      "code": "3017",
+      "name": "奇鋐",
+      "group": "authority-12",
+      "tier": "watch",
+      "price": 3175,
+      "eps": 135.7164,
+      "multiple": 30,
+      "value": 4071.49,
+      "base_gap_pct": 28.24,
+      "basis": "同窗基準",
+      "window": "2026H2-2027H1",
+      "crosses_40_at_base": false,
+      "to_reach_40": {
+        "price_must_fall_to": 2908.21,
+        "price_move_pct": -8.4,
+        "multiple_needed_at_frozen_price": 32.75,
+        "eps_uplift_pct_at_stated_multiple": 9.17
+      },
+      "within_1pct_price_noise": false,
+      "within_5pct_price_noise": false
+    },
+    {
+      "code": "6781",
+      "name": "AES-KY",
+      "group": "authority-12",
+      "tier": "watch",
+      "price": 1005,
+      "eps": 56.7978,
+      "multiple": 24,
+      "value": 1363.15,
+      "base_gap_pct": 35.64,
+      "basis": "研究基準",
+      "window": "2026H2-2027H1",
+      "crosses_40_at_base": false,
+      "to_reach_40": {
+        "price_must_fall_to": 973.68,
+        "price_move_pct": -3.12,
+        "multiple_needed_at_frozen_price": 24.77,
+        "eps_uplift_pct_at_stated_multiple": 3.22
+      },
+      "within_1pct_price_noise": false,
+      "within_5pct_price_noise": true
+    },
+    {
+      "code": "6213",
+      "name": "聯茂",
+      "group": "authority-12",
+      "tier": "watch",
+      "price": 550,
+      "eps": 27.5669,
+      "multiple": 25,
+      "value": 689.17,
+      "base_gap_pct": 25.3,
+      "basis": "同窗基準",
+      "window": "2026H2-2027H1",
+      "crosses_40_at_base": false,
+      "to_reach_40": {
+        "price_must_fall_to": 492.26,
+        "price_move_pct": -10.5,
+        "multiple_needed_at_frozen_price": 27.93,
+        "eps_uplift_pct_at_stated_multiple": 11.73
+      },
+      "within_1pct_price_noise": false,
+      "within_5pct_price_noise": false
+    },
+    {
+      "code": "6442",
+      "name": "光聖",
+      "group": "authority-12",
+      "tier": "watch",
+      "price": 1575,
+      "eps": 52.6855,
+      "multiple": 35,
+      "value": 1843.99,
+      "base_gap_pct": 17.08,
+      "basis": "同窗基準",
+      "window": "2026H2-2027H1",
+      "crosses_40_at_base": false,
+      "to_reach_40": {
+        "price_must_fall_to": 1317.14,
+        "price_move_pct": -16.37,
+        "multiple_needed_at_frozen_price": 41.85,
+        "eps_uplift_pct_at_stated_multiple": 19.58
+      },
+      "within_1pct_price_noise": false,
+      "within_5pct_price_noise": false
+    },
+    {
+      "code": "6274",
+      "name": "台燿",
+      "group": "authority-12",
+      "tier": "counterexample",
+      "price": 1415,
+      "eps": 54.8928,
+      "multiple": 25,
+      "value": 1372.32,
+      "base_gap_pct": -3.02,
+      "basis": "同窗基準",
+      "window": "2026H2-2027H1",
+      "crosses_40_at_base": false,
+      "to_reach_40": {
+        "price_must_fall_to": 980.23,
+        "price_move_pct": -30.73,
+        "multiple_needed_at_frozen_price": 36.09,
+        "eps_uplift_pct_at_stated_multiple": 44.35
+      },
+      "within_1pct_price_noise": false,
+      "within_5pct_price_noise": false
+    },
+    {
+      "code": "1560",
+      "name": "中砂",
+      "group": "authority-12",
+      "tier": "counterexample",
+      "price": 741,
+      "eps": 17.9337,
+      "multiple": 30,
+      "value": 538.01,
+      "base_gap_pct": -27.39,
+      "basis": "同窗基準",
+      "window": "2026H2-2027H1",
+      "crosses_40_at_base": false,
+      "to_reach_40": {
+        "price_must_fall_to": 384.29,
+        "price_move_pct": -48.14,
+        "multiple_needed_at_frozen_price": 57.85,
+        "eps_uplift_pct_at_stated_multiple": 92.82
+      },
+      "within_1pct_price_noise": false,
+      "within_5pct_price_noise": false
+    },
+    {
+      "code": "3081",
+      "name": "聯亞",
+      "group": "r18-bridge-10",
+      "tier": "CONDITIONAL_MODEL_BELOW_40",
+      "price": 2805,
+      "eps": 25.66,
+      "multiple": 35,
+      "value": 897.96,
+      "base_gap_pct": -67.99,
+      "basis": "r18 條件橋",
+      "window": "2026H2–2027H1",
+      "crosses_40_at_base": false,
+      "to_reach_40": {
+        "price_must_fall_to": 641.4,
+        "price_move_pct": -77.13,
+        "multiple_needed_at_frozen_price": 153.04,
+        "eps_uplift_pct_at_stated_multiple": 337.26
+      },
+      "within_1pct_price_noise": false,
+      "within_5pct_price_noise": false
+    },
+    {
+      "code": "3363",
+      "name": "上詮",
+      "group": "r18-bridge-10",
+      "tier": "UNQUALIFIED_FOR_SAME_WINDOW_MODEL",
+      "price": 684,
+      "eps": null,
+      "multiple": null,
+      "value": null,
+      "base_gap_pct": null,
+      "unqualified": true,
+      "status_reason": "H1 2026 官方 EPS −1.20 元（Q1 −0.98、Q2 −0.22），Q2 毛利只剩 0.98 百萬元（GM 0.23%）；沒有正的獲利基底、沒有公司獲利指引，唯一外部 2026 EPS 2.69 元是 2025-12-31 匿名法人估計且已被 H1 虧損否證。用 PE 建同窗模型會是憑空造分子。"
+    },
+    {
+      "code": "3163",
+      "name": "波若威",
+      "group": "r18-bridge-10",
+      "tier": "UNQUALIFIED_FOR_SAME_WINDOW_MODEL",
+      "price": 663,
+      "eps": null,
+      "multiple": null,
+      "value": null,
+      "base_gap_pct": null,
+      "unqualified": true,
+      "status_reason": "H1 2026 報表 EPS 3.96 元，但營業利益只有 45.1 百萬元（H1 營收 1,247.9 百萬、營益率 3.6%）；稅前 346.5 百萬元裡 301.4 百萬元是業外（Q1 217.6、Q2 83.8，主要為金融資產評價）。本業 EPS 只有約 0.38 元／半年，業外評價不能往前推四季。分子是評價損益不是營運，所以不建同窗 PE 模型。"
+    },
+    {
+      "code": "8227",
+      "name": "巨有科技",
+      "group": "r18-bridge-10",
+      "tier": "CONDITIONAL_MODEL_BELOW_40",
+      "price": 272,
+      "eps": 3.93,
+      "multiple": 30,
+      "value": 117.96,
+      "base_gap_pct": -56.63,
+      "basis": "r18 條件橋",
+      "window": "2026H2–2027H1",
+      "crosses_40_at_base": false,
+      "to_reach_40": {
+        "price_must_fall_to": 84.26,
+        "price_move_pct": -69.02,
+        "multiple_needed_at_frozen_price": 96.9,
+        "eps_uplift_pct_at_stated_multiple": 222.99
+      },
+      "within_1pct_price_noise": false,
+      "within_5pct_price_noise": false
+    },
+    {
+      "code": "3443",
+      "name": "創意",
+      "group": "r18-bridge-10",
+      "tier": "UNQUALIFIED_FOR_SAME_WINDOW_MODEL",
+      "price": 6170,
+      "eps": 58.28,
+      "multiple": null,
+      "value": null,
+      "base_gap_pct": null,
+      "unqualified": true,
+      "status_reason": "同窗 EPS 58.28 元已由 asic-common-window.json 逐季正算；缺的是可靠前瞻倍數。現價 6,170 元＝105.9 倍同窗；+40% 需 148.2 倍。統一投顧 8,600 元（2026-09-08 媒體轉述）對 6,170 是 +39.38%，方法未重建。這一檔不是資料不足，是倍數沒有任何具名來源公開推導；沿用既有裁決不重寫。"
+    },
+    {
+      "code": "2330",
+      "name": "台積電",
+      "group": "r18-bridge-10",
+      "tier": "CONDITIONAL_MODEL_BELOW_40",
+      "price": 2380,
+      "eps": 121.6,
+      "multiple": 25,
+      "value": 3040.11,
+      "base_gap_pct": 27.74,
+      "basis": "r18 條件橋",
+      "window": "2026H2–2027H1",
+      "crosses_40_at_base": false,
+      "to_reach_40": {
+        "price_must_fall_to": 2171.51,
+        "price_move_pct": -8.76,
+        "multiple_needed_at_frozen_price": 27.4,
+        "eps_uplift_pct_at_stated_multiple": 9.61
+      },
+      "within_1pct_price_noise": false,
+      "within_5pct_price_noise": false
+    },
+    {
+      "code": "3037",
+      "name": "欣興",
+      "group": "r18-bridge-10",
+      "tier": "CONDITIONAL_MODEL_BELOW_40",
+      "price": 961,
+      "eps": 22.01,
+      "multiple": 25,
+      "value": 550.26,
+      "base_gap_pct": -42.74,
+      "basis": "r18 條件橋",
+      "window": "2026H2–2027H1",
+      "crosses_40_at_base": false,
+      "to_reach_40": {
+        "price_must_fall_to": 393.04,
+        "price_move_pct": -59.1,
+        "multiple_needed_at_frozen_price": 61.13,
+        "eps_uplift_pct_at_stated_multiple": 144.51
+      },
+      "within_1pct_price_noise": false,
+      "within_5pct_price_noise": false
+    },
+    {
+      "code": "1519",
+      "name": "華城",
+      "group": "r18-bridge-10",
+      "tier": "CONDITIONAL_MODEL_BELOW_40",
+      "price": 706,
+      "eps": 15.69,
+      "multiple": 30,
+      "value": 470.78,
+      "base_gap_pct": -33.32,
+      "basis": "r18 條件橋",
+      "window": "2026H2–2027H1",
+      "crosses_40_at_base": false,
+      "to_reach_40": {
+        "price_must_fall_to": 336.27,
+        "price_move_pct": -52.37,
+        "multiple_needed_at_frozen_price": 63,
+        "eps_uplift_pct_at_stated_multiple": 109.99
+      },
+      "within_1pct_price_noise": false,
+      "within_5pct_price_noise": false
+    },
+    {
+      "code": "3491",
+      "name": "昇達科",
+      "group": "r18-bridge-10",
+      "tier": "CONDITIONAL_MODEL_BELOW_40",
+      "price": 1440,
+      "eps": 16.09,
+      "multiple": 35,
+      "value": 563.32,
+      "base_gap_pct": -60.88,
+      "basis": "r18 條件橋",
+      "window": "2026H2–2027H1",
+      "crosses_40_at_base": false,
+      "to_reach_40": {
+        "price_must_fall_to": 402.37,
+        "price_move_pct": -72.06,
+        "multiple_needed_at_frozen_price": 125.3,
+        "eps_uplift_pct_at_stated_multiple": 257.99
+      },
+      "within_1pct_price_noise": false,
+      "within_5pct_price_noise": false
+    },
+    {
+      "code": "3211",
+      "name": "順達",
+      "group": "r18-bridge-10",
+      "tier": "CONDITIONAL_MODEL_BELOW_40",
+      "price": 370,
+      "eps": 7.35,
+      "multiple": 24,
+      "value": 176.35,
+      "base_gap_pct": -52.34,
+      "basis": "r18 條件橋",
+      "window": "2026H2–2027H1",
+      "crosses_40_at_base": false,
+      "to_reach_40": {
+        "price_must_fall_to": 125.96,
+        "price_move_pct": -65.96,
+        "multiple_needed_at_frozen_price": 70.48,
+        "eps_uplift_pct_at_stated_multiple": 193.65
+      },
+      "within_1pct_price_noise": false,
+      "within_5pct_price_noise": false
+    }
+  ]
+}

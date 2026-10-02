@@ -1,0 +1,481 @@
+<!doctype html>
+<html lang="zh-Hant" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="產業研究教室：先用全市場預算河流分辨產業熱度，再從實物拆解、付款者、BOM、產業拓樸與財務時鐘理解 AI 基礎設施與非晶片波段。">
+  <meta name="theme-color" content="#17161C">
+  <title>產業研究教室｜韭菜之聲</title>
+  <script>
+    (() => {
+      const key = 'jiucai-industry-map-theme-v2'
+      let saved = null
+      try { saved = localStorage.getItem(key) } catch {}
+      document.documentElement.dataset.theme = saved === 'light' ? 'light' : 'dark'
+    })()
+  </script>
+  <link rel="stylesheet" href="assets/industry-map.css">
+  <link rel="stylesheet" href="assets/wave-timeline.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要內容</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="#top" aria-label="回到產業地圖頁首">
+        <span class="brand-signal" aria-hidden="true"></span>
+        <span>韭菜之聲</span>
+        <b>產業研究教室</b>
+      </a>
+      <nav aria-label="主要導覽">
+        <a href="#breadth">全市場雷達</a>
+        <a href="#map">研究教室</a>
+        <a href="#framework">股價引擎</a>
+        <a href="https://34-80-207-76.sslip.io/invest-class/materials/classroom.html">9/20主講簡報</a><a href="https://34-80-207-76.sslip.io/invest-class/materials/after-class.html">課後延伸</a><a href="#lecture">原90分鐘方案</a>
+        <a href="#trade-map">半年波段時間軸</a>
+        <a href="#wave-clock">波段時鐘</a>
+      </nav>
+      <div class="header-actions">
+        <button class="classroom-toggle" id="classroomToggle" type="button" aria-pressed="false" aria-label="開啟圖庫投影">
+          <span aria-hidden="true">▣</span><span class="classroom-label" data-short-label="投影">圖庫投影</span>
+        </button>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false" aria-label="切換暖紙模式">
+          <span aria-hidden="true">◐</span><span class="theme-label" data-short-label="暖紙">切換暖紙模式</span>
+        </button>
+      </div>
+    </div>
+    <div class="reading-progress" id="readingProgress" aria-hidden="true"></div>
+  </header>
+
+  <div class="classroom-bar" id="classroomBar" aria-hidden="true">
+    <button id="classroomPrev" type="button" aria-label="上一個產業模組">← 上一鏈</button>
+    <div><span>六鏈圖庫</span><b id="classroomTitle">產業研究教室</b></div>
+    <button id="classroomNext" type="button" aria-label="下一個產業模組">下一鏈 →</button>
+    <button id="classroomExit" type="button">離開投影</button>
+  </div>
+
+  <main id="main">
+    <section class="hero" id="top" aria-labelledby="heroTitle">
+      <div class="shell hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">高雄／臺北共用教材｜先看全市場，再拆一條鏈</p>
+          <h1 id="heroTitle">一筆 AI 預算，<br><em>究竟流到<span class="no-break">哪？</span></em></h1>
+          <div class="hero-research-plate">
+            <p class="hero-lead">這裡保留六條產業鏈與原90分鐘方案，供查閱和每月延伸。9月20日場次請開上方「主講簡報」；完整十領域、年底觀察與跨產業挑戰，已整理到「課後延伸」。</p>
+            <div class="hero-meta" aria-label="資料狀態">
+              <span id="heroAsOf">資料載入中</span>
+              <span>原方案備查 · 9/20另有新版</span>
+              <span>一手來源</span>
+              <span>非股價排名</span>
+            </div>
+          </div>
+          <div class="hero-actions"><a class="primary-action" href="#breadth">先看全市場 <span aria-hidden="true">↓</span></a><a class="wave-timeline-entry" href="#trade-map">九月 → 二月・產業波段時間軸 ↗</a></div>
+        </div>
+        <div class="signal-stack" aria-label="研究三層訊號">
+          <div class="stack-cap"><span>研究起點</span><b>波段研究訊號</b></div>
+          <article>
+            <span class="stack-index">01</span>
+            <div><b>價量＋籌碼</b><p>誰正在動？何時發動？</p></div>
+            <strong>表態</strong>
+          </article>
+          <article>
+            <span class="stack-index">02</span>
+            <div><b>誰買＋零件清單</b><p>需求往哪一層傳？誰真的收到訂單？</p></div>
+            <strong>需求</strong>
+          </article>
+          <article>
+            <span class="stack-index">03</span>
+            <div><b>財務時鐘</b><p>資格、出貨、獲利與現金走到哪？</p></div>
+            <strong>驗證</strong>
+          </article>
+          <div class="stack-warning"><span aria-hidden="true">⚠</span> 好產業不等於好買點；先問市場已經反映多少。</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="lecture-section" id="lecture" aria-labelledby="lectureTitle">
+      <div class="shell">
+        <div class="section-heading">
+          <span class="chapter">原90分鐘方案 · 非9/20現行配時</span>
+          <div>
+            <h2 id="lectureTitle">看懂一條鏈，<br>帶走一套判斷方法</h2>
+            <p>今天用高階板材講深，再用重電作對比。看完產品與公司，親手寫一次進退計畫，最後把追蹤方法接到看板示範與課後討論。</p>
+          </div>
+        </div>
+        <ol class="lecture-route" aria-label="90 分鐘講座順序">
+          <li data-lecture-start="0" data-lecture-end="15"><span>00–15</span><div><b>一支筆，誰接走？</b><p>兩桌四小隊，三輪紙上競價：消息是真的，買的人就一定會賺嗎？</p></div><a href="pen-market-game.html" target="_blank" rel="noopener">開啟遊戲投影 ↗</a></li>
+          <li data-lecture-start="15" data-lecture-end="22"><span>15–22</span><div><b>用一張圖，找到錢的去向</b><p>誰買、買什麼、何時變營收、證據到哪一步；用100億的例子分清交易層次。</p></div><a href="#breadth">打開總圖 ↗</a></li>
+          <li data-lecture-start="22" data-lecture-end="42"><span>22–42</span><div><b>主案例：好生意，股價付到哪裡？</b><p>22–34 分比較台光電、台燿、聯茂；34–42 分看三把尺與獲利條件。規模、競爭力與報酬空間各自比較。<a href="#valuation" data-valuation-company="2383">接著看台光電估值 ↗</a></p></div><a href="?chain=pcb-ccl#map">比較三家 ↗</a></li>
+          <li data-lecture-start="42" data-lecture-end="49"><span>42–49</span><div><b>換到重電，時鐘為什麼變慢？</b><p>同樣接到訂單，交付、認列與收款各有節奏。</p></div><a href="?chain=heavy-electrical#map">看對比 ↗</a></li>
+          <li data-lecture-start="49" data-lecture-end="61"><span>49–61</span><div><b>先管退場，再看下一棒</b><p>把價格、產業反證與減碼條件接回同一筆資金。</p></div><a href="#price-risk">進退場流程 ↗</a></li>
+          <li data-lecture-start="61" data-lecture-end="69"><span>61–69</span><div><b>換一個條件，還要接棒嗎？</b><p>用甲材與乙板的教學假設，判斷續抱、減碼、退出或接棒。</p></div><a href="#relayCase">條件演練 ↗</a></li>
+          <li data-lecture-start="69" data-lecture-end="77"><span>69–77</span><div><b>把一次判斷，變成持續追蹤</b><p>從持倉分布到個股細節，示範下次該回來檢查什麼。</p></div><a href="#lecture-demo">看板示範 ↗</a></li>
+          <li data-lecture-start="77" data-lecture-end="85"><span>77–85</span><div><b>大公司、小公司，怎麼比機會？</b><p>從學員研究卡解題：大不等於漲不動，小也不等於值得追。</p></div><a href="#selection-questions">先看比較方式 ↗</a></li>
+          <li data-lecture-start="85" data-lecture-end="90"><span>85–90</span><div><b>安排課後下一步</b><p>介紹本場已確認的訂閱服務與社群參與方式。</p></div><a href="#lecture-next">課後怎麼延續 ↗</a></li>
+        </ol>
+        <article class="lecture-poll" id="lecture-poll">
+          <span class="block-label">總圖短例 ／ 全部為教學假設</span>
+          <h3>一筆 100 億的預算，<br>能算成 134 億的需求嗎？</h3>
+          <p>買方花 100 億買完整系統。供應鏈裡另有記憶體 16 億、封裝 6 億、板材零件 5 億、電源零件 7 億的交易；它們都已含在系統價格裡。</p>
+          <div class="lecture-poll-options"><button type="button" data-demand-answer="100" aria-controls="lecturePollAnswer" aria-pressed="false">100 億：同一筆最終採購</button><button type="button" data-demand-answer="134" aria-controls="lecturePollAnswer" aria-pressed="false">134 億：把各層交易加起來</button></div>
+          <p id="lecturePollAnswer" class="lecture-poll-answer" aria-live="polite" hidden></p>
+        </article>
+        <article class="lecture-poll" id="selection-questions">
+          <span class="block-label">把產業代表與投資候選分開</span>
+          <h3>有訂單，還要看每股能多賺多少</h3>
+          <p>用台積電、鴻海理解需求如何傳導，再將投資候選放在同一期間比較：獲利增量占原本獲利多少、股價已期待多少成長、買賣是否容易成交，以及判斷失效時的風險。大公司或小公司都用同一套問題，排名依證據改變。</p>
+          <p>股本是帳上的資本項目；市值是股價乘已發行在外股數，包含大股東持有的股份；流通籌碼還要看可交易股份與持有結構。市值增加不等於市場真的流入等額現金。<a href="https://www.finra.org/investors/insights/market-cap" target="_blank" rel="noopener noreferrer">市值說明 ↗</a> · <a href="https://www.investor.gov/introduction-investing/investing-basics/glossary/liquidity-or-marketability" target="_blank" rel="noopener noreferrer">流動性說明 ↗</a></p>
+          <p>檢討漏選，先留當時能取得的資料與候選名單，再比接下來60個交易日、相似市場背景下的全市場族群排名、回撤及交易成本。只回頭挑出漲最多的幾檔，還無法證明一套方法能事前選中；這項跨族群驗證目前尚未完成。</p>
+        </article>
+        <p class="lecture-reading-note">講座走上面的路線；下方六鏈教材供示範、備課與課後查閱。公司資料有各自截點，課程順序與持股配置分開處理。</p>
+      </div>
+    </section>
+
+    <section class="breadth-section" id="breadth" aria-labelledby="breadthTitle">
+      <div class="shell">
+        <div class="section-heading">
+          <span class="chapter">01 ／ 全市場</span>
+          <div>
+            <h2 id="breadthTitle">看懂晶片之外，<br>錢還流向哪裡</h2>
+            <p>這張 AI 拆解圖解釋一筆算力預算怎麼落地；旁邊的全市場雷達則提醒你，電網、塑化、國防、機器人、航運與生技，各自有不同付款者與財務時鐘。</p>
+          </div>
+        </div>
+
+        <div class="atlas-spread">
+          <figure class="system-portrait">
+            <div class="plate-tag"><span>圖解 01</span><b>算力與電力 ／ 實物總覽</b></div>
+            <div class="system-path-legend" aria-label="總圖路徑圖例">
+              <span><i class="path-key-line is-solid" aria-hidden="true"></i><b>算力組裝</b></span>
+              <span><i class="path-key-line is-dashed" aria-hidden="true"></i><b>電力供應</b></span>
+            </div>
+            <img src="assets/visuals/ai-infrastructure-system-map.webp"
+              data-geometry-asset="assets/visuals/ai-infrastructure-system-map.svg"
+              alt="AI 基礎設施以實線呈現晶片封裝到機櫃的算力組裝，以虛線呈現電網經變壓器與開關設備送電到機櫃的兩條獨立路徑"
+              width="800" height="800" decoding="async">
+            <figcaption>實線由晶片與封裝縱向組成機櫃；虛線由電網、變壓器與開關設備橫向送進機櫃。兩條路徑在機櫃交會，不把用電端畫成發電端。</figcaption>
+          </figure>
+
+          <article class="breadth-answer">
+            <span class="block-label">全市場視野 ／ 先分清需求來源</span>
+            <h3 id="breadthAnswerTitle">電網、工業與民生，<br>各有自己的機會。</h3>
+            <p id="breadthScope">全市場範圍載入中</p>
+            <aside>
+              <b>地圖回答「錢可能流去哪」</b>
+              <p>波段還要另外通過價量、族群廣度、籌碼、估值與財務收據。出現在地圖上，只代表值得研究。</p>
+            </aside>
+            <div class="breadth-gates" id="breadthGates" aria-label="從產業熱到波段候選的五道關卡"></div>
+          </article>
+        </div>
+
+        <div class="market-signal-strip">
+          <span>市場觀察 ／ 資料日期</span>
+          <p id="breadthMarketSignal">市場廣度資料載入中</p>
+        </div>
+
+        <div class="budget-rivers" id="budgetRivers" aria-label="非晶片與混合產業預算河流"></div>
+        <p class="breadth-footnote">這裡刻意不放股票排名。先看誰下單、何時交貨，再回到同類公司比較；政策總額、展覽亮相、報價上漲或臨床新聞都不能直接升格成公司獲利。</p>
+      </div>
+    </section>
+
+    <section class="map-section" id="map" aria-labelledby="mapTitle">
+      <div class="shell">
+        <div class="section-heading inverse-heading">
+          <span class="chapter">02 ／ 產業教室</span>
+          <div>
+            <h2 id="mapTitle">六鏈研究素材：<br>算力、材料與電力</h2>
+            <p>從看得見的 AI 機櫃開始，再拆到封裝、記憶體、板材、電網與製程。每條鏈比較三家關鍵公司：產品有什麼差別、各自的長處、下一份要核對的資料，以及什麼情況會改變判斷。</p>
+          </div>
+        </div>
+
+        <div class="scope-strip">
+          <b>產業熱度與股價分開看</b>
+          <span id="scopeText">熱門口徑載入中</span>
+        </div>
+
+        <div class="ecosystem" aria-label="跨產業連動總圖">
+          <div class="topology-axis" aria-hidden="true">
+            <span>上游能力／材料</span><i>→</i><span>封裝整合</span><i>→</i><span>系統交付</span><i>→</i><span>新增電力需求</span>
+          </div>
+          <div class="ecosystem-nodes" id="ecosystemNodes"></div>
+          <div class="global-connections" id="globalConnections" aria-label="跨鏈有向關係"></div>
+          <div class="ecosystem-note" id="ecosystemNote" aria-live="polite"></div>
+        </div>
+
+        <aside class="count-once-rule">
+          <b>同一筆錢只算一次</b>
+          <p>雲端服務商（CSP）的 AI 資本支出 只在終端需求層記一筆；GPU、HBM、封裝、IC 載板、系統 PCB、ODM 與電網各自追直接付款者、訂單與認列主體，不能再把各段營收相加成另一個市場規模。IC 載板在封裝課與 PCB 課是同一層，只能記一次。</p>
+        </aside>
+
+        <div class="chain-console">
+          <div class="chain-tabs" id="chainTabs" role="tablist" aria-label="選擇產業鏈"></div>
+          <article class="chain-panel" id="chainPanel" role="tabpanel" tabindex="0">
+            <div class="loading-state">正在載入產業鏈資料…</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="framework-section" id="framework" aria-labelledby="frameworkTitle">
+      <div class="shell">
+        <div class="section-heading">
+          <span class="chapter">03 ／ 股價動力</span>
+          <div>
+            <h2 id="frameworkTitle">漲價、缺貨、轉機，還少了「預期差」</h2>
+            <p>漲價、缺貨、轉機都可能推升獲利；財報是收據。股價會不會再漲，還要看市場原本預期什麼、估值多貴，以及籌碼是否擁擠。</p>
+          </div>
+        </div>
+
+        <div class="formula-board">
+          <span>股價動力檢查表</span>
+          <p id="priceFormula">資料載入中</p>
+          <small>用來整理判斷，不能直接計算報酬</small>
+          <a href="#valuation">估值三把尺：看目前價格位置 ↓</a>
+        </div>
+
+        <div class="driver-lab">
+          <div class="driver-groups">
+            <section>
+              <span class="driver-group-label">1 ／ 公司為什麼能多賺錢</span>
+              <div class="driver-buttons" id="fundamentalDriverButtons" aria-label="基本面引擎"></div>
+            </section>
+            <div class="receipt-divider" id="receiptBridge">財報＝收據，不是第七個上漲理由</div>
+            <section>
+              <span class="driver-group-label">2 ／ 股價還會受什麼影響</span>
+              <div class="driver-buttons price-layer-buttons" id="priceLayerButtons" aria-label="股價反應變數"></div>
+            </section>
+          </div>
+          <div class="driver-readout" id="driverReadout" tabindex="0" aria-live="polite">
+            <span>選一個驅動因素</span>
+            <p>看看它真正要驗什麼。</p>
+          </div>
+        </div>
+
+        <div class="truth-table" aria-label="原框架修正版">
+          <article><span>漲價</span><b>要問能否轉嫁</b><p>平均售價上去，但原料、匯率或折舊吃掉毛利，股價故事就少一半。</p></article>
+          <article><span>缺貨</span><b>只利多有定價權且交得出貨的人</b><p>下游拿不到料，營收可能反而被卡住。</p></article>
+          <article><span>轉機</span><b>從虧損走向獲利</b><p>工廠接近滿載、合格品變多或高毛利產品增加，都可能讓獲利加速改善。</p></article>
+          <article><span>財報</span><b>核對獲利和展望</b><p>從訂單、營收、毛利一路追到現金流，才知道故事落地到哪一層。</p></article>
+        </div>
+
+        <article class="valuation-desk" id="valuation" aria-labelledby="valuationTitle">
+          <header class="valuation-heading">
+            <div><span class="block-label">估值三把尺 ／ 先問價格買到哪裡</span><h3 id="valuationTitle">好生意，<br>現在付的價格呢？</h3></div>
+            <p>六條鏈按教學與研究價值收錄。<strong>收錄名單沒有經過低估篩選。</strong>這裡逐檔查看股價相對獲利、營收與淨值的位置，再判斷成長能否跟上買價。</p>
+          </header>
+          <div class="valuation-toolbar"><label for="valuationCompany">選一家公司</label><select id="valuationCompany"></select><a href="#valuationMethod">這張圖怎麼算？ ↓</a></div>
+          <div id="valuationReadout" aria-live="polite"></div>
+          <details id="valuationMethod" class="valuation-method"><summary>估值位置、資料口徑與判斷邊界</summary><div id="valuationMethodContent"></div></details>
+        </article>
+
+        <aside class="coverage-extension" id="more-branches" aria-labelledby="moreBranchesTitle">
+          <header><span class="block-label">補齊研究視野 ／ 課後選讀</span><h3 id="moreBranchesTitle">算得快之後，<br>還要傳得快、供電穩。</h3><p>第一批六鏈按教學主題取捨，當初沒有做過「因為太貴而排除」的估值判斷。這裡補進兩組支線、六家公司：先看角色、再比較長處，最後打開同一套估值。它們是研究入口，並列不代表一起買。</p></header>
+          <div class="coverage-grid">
+            <article><span class="coverage-number">01 ／ 資料怎麼傳</span><h4>光通訊，連起機器之間的資料</h4><dl><div><dt>光通訊</dt><dd>用光傳資料的大範圍，包含光模組、光纖與連接元件。</dd></div><div><dt>矽光子</dt><dd>光電元件整合的技術路線，可用於可插拔光模組，也可用在共同封裝光學。</dd></div><div><dt>共同封裝光學（CPO）</dt><dd>把光引擎靠近運算或交換晶片的整合架構，縮短高速電訊號路徑。</dd></div></dl><p class="coverage-example">上詮 3363：光纖陣列與光路連接的產品例。矽光子與 CPO 有交集，研究時要核對產品、認證、出貨與收入，避免把同一筆商機算成兩份。</p><a href="https://www.foci.com.tw/en-gb/index.php?article_id=1&amp;route=newsblog/tcly_article" target="_blank" rel="noopener noreferrer">上詮官方技術說明 ↗</a></article>
+            <article><span class="coverage-number">02 ／ 晶片旁的供電</span><h4>被動元件，藏在電路裡的小零件</h4><dl><div><dt>電容</dt><dd>儲存電荷、緩衝電壓變化；積層陶瓷電容（MLCC）是其中一類。</dd></div><div><dt>電感</dt><dd>儲存磁場能量，在電源轉換與濾波中幫忙穩定電流。</dd></div><div><dt>電阻</dt><dd>用於限流、分壓或電流感測；不同規格對應不同應用。</dd></div></dl><p class="coverage-example">國巨 2327：電容、電阻等產品例。AI 電源模組、晶片旁零件與電網變壓器分屬不同層；產品組合、單機用量、售價與毛利要分開追。</p><a href="https://yageogroup.com/content/Resource%20Library/Financial/YAGEO%202Q26_Earnings%20Conference%20Presentation_CH.pdf" target="_blank" rel="noopener noreferrer">國巨官方產品組合（2026Q2） ↗</a></article>
+          </div>
+          <div class="coverage-grid" aria-label="六家角色代表與驗證條件"><section data-extension-research="optical-interconnect" aria-label="光通訊角色代表"></section><section data-extension-research="passive-components" aria-label="電子被動元件角色代表"></section></div>
+          <p class="coverage-footnote">產品位置查閱：2026-09-08(Tue)。六家按產品切點收錄，沒有可跨工序通用的全球前三名。電子被動元件與「光被動元件」是不同類產品；矽光子是技術路線，光通訊是較大的應用範圍。下一步先驗公司級出貨、毛利與價格，不以月份輪流建倉。</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="playbook-section" id="playbook" aria-labelledby="playbookTitle">
+      <div class="shell">
+        <div class="section-heading inverse-heading">
+          <span class="chapter">04 ／ 財務驗證</span>
+          <div>
+            <h2 id="playbookTitle">從一張訂單，<br>追到真正收到錢</h2>
+            <p>接單、交貨、賺錢、收款，各自回答不同問題。先辨認目前做到哪一步，再寫下一次要核對的資料；股價可能提早反映，也可能已經把好消息漲完。</p>
+          </div>
+        </div>
+        <div class="ladder" id="validationLadder"></div>
+        <div class="playbook-grid">
+          <article><span>第一步</span><h3>先畫錢流</h3><p>誰付錢、誰交貨、收入在哪一層認列？別先從股票名字開始。</p></article>
+          <article><span>第二步</span><h3>找當前的瓶頸</h3><p>缺的是產能、材料、認證、良率，還是只是市場情緒？</p></article>
+          <article><span>第三步</span><h3>選同層比較</h3><p>用 2–3 家同角色公司比較產品、客戶、毛利與產能，不跨層硬排。</p></article>
+          <article><span>第四步</span><h3>先寫失效</h3><p>下一張收據沒來、相對強度消失或供給開出，就撤回，不用故事護航。</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="wave-timeline-section" id="trade-map" aria-labelledby="waveTimelineTitle">
+      <div class="shell">
+        <div class="wave-timeline-heading">
+          <div><p class="eyebrow">2026 年九月 — 2027 年二月</p><h2 id="waveTimelineTitle">半年產業波段，<br>下一棒，憑什麼接？</h2></div>
+          <div><p>同一條主線，可以跨月延續。<br>每次先問要不要退，再問誰有資格接。</p><a href="#price-risk">直接看進退場流程 ↓</a></div>
+        </div>
+        <aside class="wave-podcast-bridge" aria-label="排課與操作的差別">
+          <b>EP51 先觀察 · EP53 學封裝 · 十一月驗季報</b>
+          <p>EP51（2026-09-02，週三）維持 AI 伺服器觀察，尚無建倉主張。EP53 預定 2026-09-09（週三）講先進封裝，是課綱安排；當週誰有接棒資格，要另看新證據與價量。伺服器先追九月公布的八月營收，十一月再集中比較第三季利潤與現金；期間隨新證據更新判斷。</p>
+        </aside>
+        <div class="wave-timeline-paper">
+          <section class="relay-desk" id="relayCase" aria-labelledby="relayTitle" data-mode="teaching">
+            <div class="relay-title"><span>01 ／ 一筆資金的決策</span><b>教學假設 · 甲材／乙板均為虛構公司</b></div>
+            <h3 id="relayTitle">原主線先守好，<br>候補夠強才接棒。</h3>
+            <p class="relay-intro">這一題假設手上已有甲材，正研究乙板。改變下方條件，看資金該留在哪裡；月份前進，條件維持，就繼續同一筆計畫。</p>
+            <div class="relay-role-flow">
+              <article data-relay-role="incumbent" class="is-current"><span>原主線 ／ 甲材</span><h4>高階 CCL</h4><p>原理由：高階材料出貨與產品組合改善，能把利潤留下來。</p><b class="relay-role-state" id="relayIncumbentState">沿原計畫追蹤</b></article>
+              <article data-relay-role="candidate"><span>候補 ／ 乙板</span><h4>ABF 載板</h4><p>待驗：載板訂單、有效產能與報價，能否支持下一段獲利改善。</p><b class="relay-role-state" id="relayCandidateState">先研究，尚待條件</b></article>
+              <article data-relay-role="cash"><span>風險出口</span><h4>現金</h4><p>退出後保留選擇。候補通過檢查，再另立進場計畫。</p><b class="relay-role-state" id="relayCashState">保留這條退路</b></article>
+            </div>
+            <div id="price-risk" class="relay-risk" tabindex="-1" aria-labelledby="relayRiskTitle">
+              <h4 id="relayRiskTitle">照順序檢查，風險先處理</h4>
+              <p class="relay-input-note">勾選代表「假設這件事發生了」。這裡演練取捨，實際訊號須用當週資料確認。</p>
+              <div class="relay-live-summary" aria-hidden="true"><span>條件改變，決定跟著更新</span><b id="relayLiveTitle">續抱原主線，候補留在觀察</b></div>
+              <ol class="relay-gates">
+                <li data-gate="exit"><span class="relay-step">1</span><div><h5>先問：原主線該退出了嗎？</h5>
+                  <p id="relayExitPolicy">價格觸發事前退出線，即可獨立退出；核心論點實質失效，也可獨立退出。單次營收較慢或新資料尚未公布，先重驗證據。</p>
+                  <div class="relay-inputs">
+                    <label><input type="checkbox" data-relay-input="price">價格已觸發原退出規則</label>
+                    <label><input type="checkbox" data-relay-input="thesis">核心產業理由已被推翻</label>
+                  </div>
+                  <details><summary>CCL 的失效，要具體看到什麼？</summary><p>價格端：進場前寫定整理區低點或移動保護線，以及盤中觸發或收盤確認方式，達標就按計畫處理。產業端：關鍵訂單取消，或可比的高階出貨與毛利證據推翻原獲利預期。兩條各自有效；好新聞無法抵銷價格風險。</p></details>
+                </div><b class="relay-gate-exit">任一成立<br>→ 先退出</b></li>
+                <li data-gate="reduce"><span class="relay-step">2</span><div><h5>還能持有，部位需要縮小嗎？</h5><p>利多兌現後空間縮小、事件曝險超過預算，或到了事前寫定的重驗期限，先檢查減碼與停利規則。</p>
+                  <div class="relay-inputs"><label><input type="checkbox" data-relay-input="reduce">已觸發事前的減碼／停利條件</label></div>
+                  <details><summary>分清「暫緩加碼」與「原論點失效」</summary><p>預期的產品資料尚未揭露，先保留待驗、停止升級信心；只有事前約定的減碼條件成立才勾選。獲利走強後可依已確認的波段低點上移保護線，或按原計畫分批停利；保護線向上調整，整體風險重新計算。</p></details>
+                </div><b class="relay-gate-exit">條件成立<br>→ 先降曝險</b></li>
+                <li data-gate="compare"><span class="relay-step">3</span><div><h5>最後才問：乙板憑什麼接？</h5><p>候補要過三關。只因漲得快、換月份或節目介紹到它，接棒理由都還沒寫完。</p>
+                  <div class="relay-inputs relay-candidate-checks">
+                    <label><input type="checkbox" data-relay-input="evidence">公司級新證據支持獲利改善</label>
+                    <label><input type="checkbox" data-relay-input="entry">價量、可成交位置與大盤風險合格</label>
+                    <label><input type="checkbox" data-relay-input="advantage">扣除換手成本與風險，仍優於原主線</label>
+                  </div>
+                  <details><summary>把接棒理由寫成可核對的比較</summary><p>乙板要拿出 ABF 訂單、有效產能、價格或產品組合的公司級證據，並比較市場已反映多少。再確認突破／回測等事前訊號、真實可成交價到退出線的距離與可承受部位。原主線仍有效時也能比較機會成本；候補三關齊備，才另寫減舊／增新的比例與時點。</p></details>
+                </div><b class="relay-gate-exit">三關齊備<br>→ 才談接棒</b></li>
+              </ol>
+            </div>
+            <div class="relay-result" id="relayResult" data-decision="keep" aria-live="polite" aria-atomic="true"><span>本題結果</span><b>續抱原主線，候補留在觀察</b><p>甲材的原條件維持，乙板尚未通過三關，就沿原計畫追蹤。即使跨了幾個月，也可以維持這個決定。</p></div>
+            <button type="button" id="relayReset" class="relay-reset">重設教學條件</button>
+            <p class="relay-footnote">本圖處理一筆假設部位，整體持倉另管集中度與風險預算。退出觸發價與成交價可能不同，跳空、流動性、費用及滑價都會影響結果；本教學流程尚未完成含成本的策略回測。<a href="https://www.fidelity.com/learning-center/trading-investing/trading/exit-strategies" target="_blank" rel="noopener noreferrer">延伸：事前退出規則與成交風險 ↗</a></p>
+          </section>
+          <div class="wave-timeline-caption"><b>02 ／ 半年裡，何時回來驗證？</b><span>同一個判斷逐次更新；接棒月份由條件決定</span></div>
+          <p class="wave-timeline-status" id="waveTimelineStatus"></p>
+          <label class="wave-research-picker" for="waveResearchChain">查閱一條研究鏈 <select id="waveResearchChain" aria-controls="waveMonthAgenda waveDetail"></select></label>
+          <div class="wave-horizon" id="waveHorizon" role="group" aria-label="選擇半年驗證月份"></div>
+          <div class="wave-month-agenda" id="waveMonthAgenda" aria-live="polite"></div>
+          <details class="wave-research-detail" id="waveResearchLibrary"><summary>展開這條鏈的公司比較、進退條件與來源</summary>
+            <article class="wave-detail" id="waveDetail" aria-live="polite" aria-atomic="true"></article>
+          </details>
+          <details class="wave-full-table" id="waveFullTable"><summary>03 ／ 展開六條產業 × 六個月完整研究表</summary><p class="wave-timeline-shared">每格是一個研究問題；表內沒有持倉期間、配置比例或預排換股日。進場、延續與退出規則按產業共用。</p><div class="wave-timeline-legend"><span><i class="wave-key-solid"></i>日期已公告</span><span><i class="wave-key-open"></i>例行／待公告窗口</span><span><i class="wave-key-proxy"></i>公司總量／跨市場參考</span><span>同一筆公告可有不同觀察角度，金額仍只計一次。</span></div><div class="wave-timeline-scroll" tabindex="0" role="region" aria-label="六個月研究檢查表，窄螢幕可左右捲動"><table class="wave-timeline" id="waveTimeline"><caption class="wave-sr-only">2026 年九月至 2027 年二月的產業研究檢查表，點選可讀條件。</caption></table></div></details>
+          <div class="wave-running-rule"><span>價格風險持續管理</span><b>準備 → 核對條件 → 比較機會 → 依原計畫管理</b><strong>價格失守或核心理由失效 → 退出</strong></div>
+          <p class="wave-timeline-shared wave-beyond">→ 2027-03・跨季續追：台股一至二月合併營收需等三月；二月是本圖範圍終點，持倉依條件延續。</p>
+          <p class="wave-history-brake">歷史壓測未證明「正動能＋月營收轉強」組在 20 個交易日跑贏同期全體中位數。事件只是重驗點，這張圖的完整進出規則仍待驗證。</p>
+          <details class="wave-method"><summary>共同價量門檻與適用範圍</summary><div class="wave-method-body" id="waveActivation"></div></details>
+          <div class="wave-return"><a href="#trade-map">↑ 回到本輪取捨與半年驗證窗口</a></div>
+          <details class="wave-method"><summary>把時間軸變成可執行的交易計畫</summary><div class="wave-method-body">
+            <ol><li><b>事件前準備：</b>比較同層公司，寫下市場預期、整理區、進場觸發與退出線；事件前出現已驗證的需求及價量訊號，可先小部位觀察。</li><li><b>訊號後執行：</b>依上方「共同價量門檻」重新跑當週資料；同層樣本小時保留廣度限制，資料缺項就留在觀察。跨市場 HBM、封裝跨角色、重電跨品類與製程／廠務集合，不直接套用整行多數決。</li><li><b>重算風險：</b>下一可交易時段依可成交價重算價差、部位與總曝險；事前寫每筆可承受的帳戶損失，部位由損失預算 ÷ 每股計畫風險決定。跳空、費用與滑價可能擴大實際損失。</li><li><b>加減碼與退出：</b>新增公司級證據、價格再確認且整體風險容許才考慮加碼。重要事件前若曝險超過原預算先減碼；退出線只隨已確認的波段低點向上調整。價格觸發或核心理由實質失效，各自可以退出；沒出新資料時先重驗，不能自動當成壞消息。</li></ol>
+            <p>這組價量門檻是待驗證的研究規則，尚未完成含成本的策略回測。財報日期也不是預設買點；只使用當時已公開的資料，盤後資訊等下一可交易時段處理。</p>
+          </div></details>
+          <details class="wave-method"><summary>歷史數據怎麼約束這張圖？</summary><div class="wave-method-body" id="waveHistory"></div></details>
+          <p class="wave-scope-note">第一批完整資料涵蓋六條鏈，重電走獨立電網需求。塑化、航運、國防、自動化與生技先放在<a href="#breadth">全市場雷達</a>，補齊公司與歷史研究後再升格；此圖沒有把它們排除在潛在波段之外。內容用於研究與課程，非保證報酬或個人化買賣指令。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="wave-clock-section" id="wave-clock" aria-labelledby="waveClockTitle">
+      <div class="shell">
+        <div class="section-heading">
+          <span class="chapter">附錄 ／ 六鏈研究資料庫</span>
+          <div>
+            <h2 id="waveClockTitle">需要比較時，<br>再打開其他產業</h2>
+            <p>日曆只回答「為何現在」；價量與同層廣度回答「有沒有發動」；下一張產業收據回答「能不能升級」。每條鏈每月只列一個代表性檢查點，不是完整事件清單；未排入也不代表當月沒有公告。</p>
+          </div>
+        </div>
+
+        <details class="wave-calendar-library" id="waveCalendarLibrary"><summary>展開完整事件日曆與歷史研究</summary>
+        <div class="wave-action-rail" aria-label="波段研究四段決策">
+          <article><span>01</span><b>形成預期</b><p>規格、法說與展會只能建立假說。</p></article>
+          <article><span>02</span><b>確認發動</b><p>只用同層個股的價量、廣度與可得籌碼。</p></article>
+          <article><span>03</span><b>升級研究</b><p>收據對上，只把假說升到下一層；不是自動加碼。</p></article>
+          <article><span>04</span><b>失效與風控</b><p>收據未達標先重驗研究；價格風險或核心論點失效可獨立觸發退出。</p></article>
+        </div>
+
+        <aside class="activation-contract" id="activationContract" aria-label="發動門檻">
+          <span>價量條件 ／ 計算結果另外核對</span>
+          <p>門檻資料載入中</p>
+        </aside>
+
+        <p class="calendar-scope-note"><b>閱讀邊界</b><span id="calendarScopeNote">載入月格選擇規則</span></p>
+        <p class="month-scroll-hint"><span aria-hidden="true">←</span>左右滑動查看其他月份<span aria-hidden="true">→</span></p>
+        <div class="month-selector" id="receiptMonthTabs" role="tablist" aria-label="選擇收據月份"></div>
+        <article class="receipt-calendar-panel" id="receiptCalendarPanel" role="tabpanel" tabindex="0" aria-live="polite">
+          <div class="loading-state">正在載入 2026-08 至 2027-02 收據時鐘…</div>
+        </article>
+
+        <aside class="history-audit" id="historyAudit" aria-labelledby="historyAuditTitle">
+          <header>
+            <span>歷史檢驗 ／ 方法互審</span>
+            <h3 id="historyAuditTitle">回看歷史，<br>找出方法的限制</h3>
+          </header>
+          <div id="historyAuditBody"><p>歷史驗證狀態載入中</p></div>
+        </aside>
+        </details>
+      </div>
+    </section>
+
+    <section class="lecture-section lecture-continuation" id="lecture-demo" aria-labelledby="lectureDemoTitle">
+      <div class="shell">
+        <div class="section-heading">
+          <span class="chapter">看板示範</span>
+          <div><h2 id="lectureDemoTitle">今天寫下理由，<br>下次拿新證據回看</h2><p>選一個示範部位，先看它占了多少資金，再打開個股細節。把研究卡的「下一個驗證點」接回你的追蹤習慣。</p></div>
+        </div>
+        <div class="lecture-demo-steps">
+          <article><span>01 ／ 先看整體</span><h3>錢集中在哪裡？</h3><p>持倉、成本與產業分布，先找出需要多留意的部位。</p></article>
+          <article><span>02 ／ 再看個股</span><h3>現在看到什麼資料？</h3><p>打開個股細節，核對資料日期與狀態，再回到當初的研究理由。</p></article>
+          <article><span>03 ／ 安排下一次</span><h3>哪個變化會讓我改判斷？</h3><p>在研究卡寫下要查的資料、時間與條件；下次照同一張卡檢查。</p></article>
+        </div>
+        <a class="lecture-demo-link" href="https://legendflow.tw/holding-checkup" target="_blank" rel="noopener noreferrer">開啟公開持倉健診示範 ↗</a>
+        <p class="lecture-reading-note">示範資料用來認識操作流程，數字與損益不作績效展示。正式訂閱服務依本場確認的產品方案說明。</p>
+        <div id="lecture-next" class="lecture-next">
+          <span class="chapter">每月延伸 ／ 同一套方法，新問題</span>
+          <h3>下次回來，<br>先看這次判斷怎麼了。</h3>
+          <p>基礎講座學會方法；每月主題場換一個產業案例，先復盤上次的假說，再看新資料。中間用看板整理持倉，帶著自己的理由與疑問參與討論。</p>
+          <div class="lecture-next-grid"><p><b>留下一張研究卡</b>產品、公司、買價、下一個驗證與改判條件。</p><p><b>每月換一個問題</b>從板材、封裝、記憶體、重電到製程，依當時值得深究的證據選題。</p><p><b>持股依條件管理</b>原主線可以延續，新候補先比較；下一堂換主題，原交易計畫照樣追蹤。</p></div>
+          <details class="lecture-host-check"><summary>講師開講前確認：示範、方案與入群入口</summary><p>核定這場要介紹的產品、正式價格與權益；用該產品帳號驗一次示範操作。分開測試訂閱入口與群組邀請，最後五分鐘再展示已確認的連結。免費額度與試用資格按當場正式規則核對。</p><a href="course-plan.md">查看完整現場準備與轉換設計 ↗</a></details>
+        </div>
+      </div>
+    </section>
+
+    <section class="series-section" id="series" aria-labelledby="seriesTitle">
+      <div class="shell">
+        <div class="section-heading">
+          <span class="chapter">06 ／ 課程與練習</span>
+          <div>
+            <h2 id="seriesTitle">兩個城市，<br>同一套學會帶走的工具</h2>
+            <p>高雄與臺北共用 90 分鐘基礎講座。下列六鏈是延伸素材；每月選一個新問題，先回看前次判斷，再帶入新證據與案例。</p>
+          </div>
+        </div>
+        <div class="series-roadmap" id="seriesRoadmap"></div>
+        <nav class="course-resources" aria-label="課程資源">
+          <a href="course-plan.md"><span>01</span><b>90 分鐘講師教案</b><small>含每月延伸與現場節奏</small></a>
+          <a href="worksheets.md"><span>02</span><b>研究卡與延伸練習</b><small>現場一張卡，課後六鏈選讀</small></a>
+          <a href="sources/source-packet.generated.md"><span>03</span><b>一手來源包</b><small>可回查原始文件</small></a>
+          <a href="DESIGN.md"><span>04</span><b>研究邊界與設計規則</b><small>排名、收據與五色契約</small></a>
+          <a href="research/monthly-revenue-cohort/README.md"><span>05</span><b>全市場歷史壓測</b><small>v2 方法、樣本、反證與限制</small></a>
+        </nav>
+        <aside class="episode-51-callout">
+          <span>Podcast 延伸 ／ 第一堂</span>
+          <div>
+            <h3 id="episodeCandidateTitle">第一堂先建立 AI 伺服器共同語言</h3>
+            <p id="episodeCandidateQuestion">Podcast 只抽「一櫃裡哪一層真正留下價值」；完整教材不為單集時長犧牲深度。</p>
+          </div>
+          <a href="course-plan.md">讀完整教案</a>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="shell footer-grid">
+      <div><b>韭菜之聲｜產業研究教室</b><p>教學框架 · 非公司指引 · 非投資建議 · 公司角色不等於推薦排序</p></div>
+      <div><span>資料截點</span><b id="footerAsOf">載入中</b></div>
+      <div><span>方法</span><b>需求 → 瓶頸 → 收據 → 失效</b></div>
+    </div>
+  </footer>
+
+  <noscript><div class="noscript">這份產業地圖需要 JavaScript 才能切換六條產業鏈。</div></noscript>
+  <script src="assets/industry-data.generated.js"></script>
+  <script src="assets/industry-map.js"></script>
+  <script src="assets/wave-timeline.js"></script>
+</body>
+</html>

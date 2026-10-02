@@ -1,0 +1,13 @@
+{
+  "stage": "pre-publish read (native Artifact read, long URL, no path)",
+  "version_label": "Version 54",
+  "version_id": "1789783843-3a51",
+  "raw_bytes": 2213016,
+  "raw_sha256": "a7708e2f34bf28ba36077d6055ea91e758486e22748bc52ce318254aa59828dd",
+  "unwrapped_bytes": 2212646,
+  "unwrapped_sha256": "6a774ee81e2e8951d04b2cafdbebb296b832148f2fc3a94735ffaf8fe8ddbd4a",
+  "local_source_bytes": 2212478,
+  "local_source_sha256": "3a234320e928cab2c74daee3f6b1af7b8ea0d520b4ab50cc6c9bb8630f000340",
+  "unwrapped_equals_local_source": false,
+  "delta_bytes_unwrapped_minus_source": 168
+}

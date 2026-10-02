@@ -1,0 +1,29 @@
+{
+ "result": "PASS",
+ "checks": 1140,
+ "docs": 18,
+ "table_rows": 9,
+ "matched": {
+  "V2_triples": 44,
+  "V3_scenarios": 18,
+  "V4_ps_pe": 0,
+  "V5_gap_claims": 0,
+  "V5_no_example": 0,
+  "V9": {
+   "pairs": 434,
+   "self": 174,
+   "by_table_eps": 39,
+   "by_table_price": 141,
+   "pct_checked": 266,
+   "exempt": 80
+  },
+  "V10_table_rows": 15,
+  "V12_authority_rows": 12
+ },
+ "failures": [],
+ "notes": [
+  "V4：本輪教材沒有 PS→PE 換算句（若之後補回來，這條會自動生效）",
+  "V5：本輪教材沒有帶自帶例子的「差 N 倍」句"
+ ],
+ "claim": "只驗「同一句話裡的數字彼此成立」與「敘述對得上主稿決選表」；不驗數字對不對得上外部來源、不驗版面、不驗發布"
+}

@@ -1,0 +1,16 @@
+{'status': 'PASS', 'mode': 'archive', 'changed_files': 6, 'private_marker_tokens': 12}
+materials/after-class.html: OK
+materials/arrival.html: OK
+materials/classroom.html: OK
+materials/course-hub.html: OK
+materials/market-observer.html: OK
+materials/pen-market-game.html: OK
+{'status': 'PASS', 'mode': 'stage', 'changed_files': 6, 'private_marker_tokens': 12}
+materials/after-class.html: OK
+materials/arrival.html: OK
+materials/classroom.html: OK
+materials/course-hub.html: OK
+materials/market-observer.html: OK
+materials/pen-market-game.html: OK
+{'status': 'PASS', 'mode': 'stage', 'changed_files': 6, 'private_marker_tokens': 12}
+PUBLISH_PASS /var/www/invest-class-public/releases/6e75cdfa3e7e8ff678327b1fa4f4ccde81bd407b5840dc61ee27a97bc662e023 rollback=/var/www/invest-class-public/releases/9aa3d01b7b30c4cf49492ac4d0ac9f12d53205699563b1524c99dc127d7e4151

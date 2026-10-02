@@ -1,0 +1,85 @@
+{
+  "round": "R29",
+  "artifact_id": "145917dc-6c65-412d-a76b-b6b77d9a988a",
+  "version_read_back": "1789765341-fa65",
+  "version_label": "Version 48",
+  "source": {
+    "path": "/Users/chenkuichen/app/test/docs/self-media/lecture/新手投資講座/奎叔完整備課-2026-09-15.html",
+    "bytes": 2149438,
+    "sha256": "0eed402aee2bf714ac07b73c784cc22728e2e27674784083446f0529658b203b"
+  },
+  "wrapper_strip": { "prefix_bytes": 355, "suffix_bytes": 15 },
+  "lanes": [
+    {
+      "lane": "A",
+      "url_form": "long",
+      "url": "https://claude.ai/code/artifact/145917dc-6c65-412d-a76b-b6b77d9a988a",
+      "path_param": null,
+      "out_dir_param": null,
+      "independence_note": "純讀：工具自選檔名由 id+version 決定；讀完立刻另存 lanes/A/，再刪掉工具檔，確保 lane B 是真的重新抓，不是同一份檔被看兩次。",
+      "saved_file": "lanes/A/laneA-long-nopath.html",
+      "body_file": "bodies/A_long_nopath.body.html",
+      "total_bytes": 2149808,
+      "total_sha256": "a00c3cc023966aab1015ef0f15b43b22414cfe72abb26c02e72ecd320407ffc9",
+      "body_bytes": 2149438,
+      "body_sha256": "0eed402aee2bf714ac07b73c784cc22728e2e27674784083446f0529658b203b",
+      "byte_equal_to_source": true
+    },
+    {
+      "lane": "B",
+      "url_form": "short",
+      "url": "https://claude.ai/artifact/3WjbBEXSTA64UWSrJWL1Qm",
+      "path_param": null,
+      "out_dir_param": null,
+      "independence_note": "讀之前先 rm 掉 lane A 留下的工具檔，讀完檔案重新出現＝這一路真的自己抓了一次。",
+      "saved_file": "lanes/B/laneB-short-nopath.html",
+      "body_file": "bodies/B_short_nopath.body.html",
+      "total_bytes": 2149808,
+      "total_sha256": "a00c3cc023966aab1015ef0f15b43b22414cfe72abb26c02e72ecd320407ffc9",
+      "body_bytes": 2149438,
+      "body_sha256": "0eed402aee2bf714ac07b73c784cc22728e2e27674784083446f0529658b203b",
+      "byte_equal_to_source": true
+    },
+    {
+      "lane": "C",
+      "url_form": "long",
+      "url": "https://claude.ai/code/artifact/145917dc-6c65-412d-a76b-b6b77d9a988a",
+      "path_param": "index.html",
+      "out_dir_param": "/Users/chenkuichen/app/test/.tmp/course-artifact-sync-20260919-r29/lanes/C",
+      "independence_note": "out_dir 顯式指定，落點與其他 lane 不同檔。",
+      "saved_file": "lanes/C/index.html",
+      "body_file": "bodies/C_long_path_index.body.html",
+      "total_bytes": 2149808,
+      "total_sha256": "a00c3cc023966aab1015ef0f15b43b22414cfe72abb26c02e72ecd320407ffc9",
+      "body_bytes": 2149438,
+      "body_sha256": "0eed402aee2bf714ac07b73c784cc22728e2e27674784083446f0529658b203b",
+      "byte_equal_to_source": true
+    },
+    {
+      "lane": "D",
+      "url_form": "short",
+      "url": "https://claude.ai/artifact/3WjbBEXSTA64UWSrJWL1Qm",
+      "path_param": "index.html",
+      "out_dir_param": "/Users/chenkuichen/app/test/.tmp/course-artifact-sync-20260919-r29/lanes/D",
+      "independence_note": "out_dir 顯式指定，落點與其他 lane 不同檔。",
+      "saved_file": "lanes/D/index.html",
+      "body_file": "bodies/D_short_path_index.body.html",
+      "total_bytes": 2149808,
+      "total_sha256": "a00c3cc023966aab1015ef0f15b43b22414cfe72abb26c02e72ecd320407ffc9",
+      "body_bytes": 2149438,
+      "body_sha256": "0eed402aee2bf714ac07b73c784cc22728e2e27674784083446f0529658b203b",
+      "byte_equal_to_source": true
+    }
+  ],
+  "lanes_processed": 4,
+  "all_lanes_byte_equal": true,
+  "negative_control": {
+    "method": "把 lane A 去 wrapper 後的 body 複製一份，改掉第 1000 個 byte，再跟來源 cmp",
+    "result": "differs",
+    "meaning": "cmp 有鑑別力，不是永遠回 equal"
+  },
+  "loop_guard": {
+    "issue": "第一次跑迴圈用 for i in 0 1 2 3，zsh 陣列是 1-indexed，index 0 是空字串、lane D 整個沒跑",
+    "fix": "改成 for i in 1 2 3 4 並印 lanes_processed=4 當斷言"
+  }
+}

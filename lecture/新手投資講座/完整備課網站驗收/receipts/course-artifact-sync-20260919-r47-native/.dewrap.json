@@ -1,0 +1,46 @@
+{
+  "A": {
+    "bytes": 2215859,
+    "sha": "fb1fb1a202a8f4d205297c1e49cf49e9b48566d41af2b826f2ace47e6f0d09f4",
+    "offset": 355,
+    "prefix_bytes": 355,
+    "suffix_bytes": 15,
+    "dewrapped_bytes": 2215489,
+    "dewrapped_sha": "5d037457c9c5fb7b353e2582e57baf5642f4f89a8ab0be4298a729899ca51006",
+    "equal_to_source": true,
+    "suffix_literal": "\"\\n</body></html>\""
+  },
+  "B": {
+    "bytes": 2215859,
+    "sha": "fb1fb1a202a8f4d205297c1e49cf49e9b48566d41af2b826f2ace47e6f0d09f4",
+    "offset": 355,
+    "prefix_bytes": 355,
+    "suffix_bytes": 15,
+    "dewrapped_bytes": 2215489,
+    "dewrapped_sha": "5d037457c9c5fb7b353e2582e57baf5642f4f89a8ab0be4298a729899ca51006",
+    "equal_to_source": true,
+    "suffix_literal": "\"\\n</body></html>\""
+  },
+  "C": {
+    "bytes": 2215859,
+    "sha": "fb1fb1a202a8f4d205297c1e49cf49e9b48566d41af2b826f2ace47e6f0d09f4",
+    "offset": 355,
+    "prefix_bytes": 355,
+    "suffix_bytes": 15,
+    "dewrapped_bytes": 2215489,
+    "dewrapped_sha": "5d037457c9c5fb7b353e2582e57baf5642f4f89a8ab0be4298a729899ca51006",
+    "equal_to_source": true,
+    "suffix_literal": "\"\\n</body></html>\""
+  },
+  "D": {
+    "bytes": 2215859,
+    "sha": "fb1fb1a202a8f4d205297c1e49cf49e9b48566d41af2b826f2ace47e6f0d09f4",
+    "offset": 355,
+    "prefix_bytes": 355,
+    "suffix_bytes": 15,
+    "dewrapped_bytes": 2215489,
+    "dewrapped_sha": "5d037457c9c5fb7b353e2582e57baf5642f4f89a8ab0be4298a729899ca51006",
+    "equal_to_source": true,
+    "suffix_literal": "\"\\n</body></html>\""
+  }
+}

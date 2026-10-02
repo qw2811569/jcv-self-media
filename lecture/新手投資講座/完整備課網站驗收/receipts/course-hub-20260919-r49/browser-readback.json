@@ -1,0 +1,51 @@
+{
+  "verified_at": "2026-09-19T09:05:32.794Z",
+  "viewport": "390x844",
+  "rows": [
+    {
+      "name": "course-hub.html",
+      "title": "9/20 台股波段實戰分享會｜課程入口",
+      "width": 390,
+      "viewport": 390
+    },
+    {
+      "name": "after-class.html",
+      "title": "九月底到十二月：從產業變化，找到值得追的股價空間｜課後講義",
+      "width": 390,
+      "viewport": 390
+    },
+    {
+      "name": "classroom.html",
+      "title": "九月底到十二月：從產業變化，找到值得追的股價空間｜課堂投影",
+      "width": 390,
+      "viewport": 390
+    },
+    {
+      "name": "valuation-ai-ccl.html",
+      "title": "三把尺小教室｜從一家早餐店，學會看股票價格",
+      "width": 390,
+      "viewport": 390
+    },
+    {
+      "name": "arrival.html",
+      "title": "9/20 場地與交通通知｜駁二２號共創基地 D 教室",
+      "width": 390,
+      "viewport": 390
+    },
+    {
+      "name": "market-observer.html",
+      "title": "全市場觀察表｜課後產業研究室",
+      "width": 390,
+      "viewport": 390
+    },
+    {
+      "name": "pen-market-game.html",
+      "title": "這支筆，誰接走？｜15 分鐘市場遊戲",
+      "width": 435,
+      "viewport": 435
+    }
+  ],
+  "hub_anchor_opens": true,
+  "q4_checkpoints_visible": true,
+  "scope": "Chromium mobile emulation; not physical iPhone or projector"
+}

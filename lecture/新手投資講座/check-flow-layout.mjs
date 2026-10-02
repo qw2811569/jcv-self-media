@@ -24,6 +24,7 @@ import {pathToFileURL} from 'node:url';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import assert from 'node:assert/strict';
+import {FLOW_LOCATIONS,coverageErrors} from './lib/flow-locations.mjs';
 
 const C=path.dirname(fileURLToPath(import.meta.url));
 const FONT_FLOOR=13;      // px; below this the diagram stops being readable from a seat
@@ -32,11 +33,9 @@ const FONT_FLOOR=13;      // px; below this the diagram stops being readable fro
 // and is invisible to both the overflow and the font-size checks (measured:
 // baseline max 2.7 lines per step, flex-wrap:nowrap pushes it to 4.6).
 const MAX_STEP_LINES=3.5;
-const EXPECT={            // minimum .flow count per page, so a build that drops a diagram fails here
- '奎叔完整備課-2026-09-15.html':7,
- '分享教材/after-class.html':7,
- '分享教材/classroom.html':5,
-};
+// Each required chain has a teaching location. A duplicate in another section
+// cannot stand in for a missing chain. Quarter addition has its own geometry.
+const EXPECT=FLOW_LOCATIONS;
 const READING=[[1440,900],[1280,800],[1024,768]];
 const DECK=[[1920,1080],[1280,800],[1024,768]];
 const PAGES=[
@@ -60,11 +59,15 @@ for(const [file,sizes,isDeck] of PAGES){
    // check without ever having been laid out. Reveal them all before measuring.
    await page.evaluate(()=>document.querySelectorAll('[data-slide]').forEach(s=>{s.hidden=false;s.inert=false;}));
   }
+  // Supplementary reading is collapsed by design; expand it to test the same
+  // diagrams a reader sees after opening the section.
+  if(!isDeck)await page.evaluate(()=>document.querySelectorAll('details').forEach(d=>d.open=true));
+  const coverage=await page.evaluate(selectors=>selectors.map(selector=>({selector,count:document.querySelectorAll(selector).length})),EXPECT[file]);
   const data=await page.evaluate(FLOOR=>{
    const out=[];
-   document.querySelectorAll('.flow').forEach((flow,i)=>{
+   document.querySelectorAll('.flow,.quarter-sum').forEach((flow,i)=>{
     const rail=flow.getBoundingClientRect();
-    const steps=[...flow.querySelectorAll('.flow-step,.flow-op')].map(el=>{
+    const steps=[...flow.querySelectorAll('.flow-step,.flow-op,.qs-label,.qs-num,.qs-unit,.qs-why,.qs-op')].map(el=>{
      const r=el.getBoundingClientRect();
      const cs=getComputedStyle(el);
      const lineHeight=parseFloat(cs.lineHeight)||parseFloat(cs.fontSize)*1.45;
@@ -81,8 +84,7 @@ for(const [file,sizes,isDeck] of PAGES){
   },FONT_FLOOR);
   const tag=`${file} @${width}x${height}`;
   if(errs.length)problems.push(`${tag}: page error ${errs[0]}`);
-  const min=EXPECT[file];
-  if(data.length<min)problems.push(`${tag}: 只量到 ${data.length} 個 .flow，期望至少 ${min}`);
+  for(const error of coverageErrors(coverage,data.length,EXPECT[file]))problems.push(`${tag}: ${error}`);
   for(const f of data){
    if(f.railW<=0||f.railH<=0)problems.push(`${tag}: .flow[${f.index}] 沒有渲染（${f.railW}x${f.railH}）「${f.label}」`);
    if(f.railSW>f.railCW+1)problems.push(`${tag}: .flow[${f.index}] 橫向溢出 ${f.railSW}>${f.railCW}「${f.label}」`);
@@ -95,6 +97,7 @@ for(const [file,sizes,isDeck] of PAGES){
    }
   }
   report.push({page:file,viewport:`${width}x${height}`,flows:data.length,
+               coverage,
                max_step_lines:data.length?Math.max(...data.flatMap(f=>f.steps.map(s=>s.lines))):null,
                min_font:data.length?Math.min(...data.flatMap(f=>f.steps.map(s=>s.font))):null,
                widest_rail:data.length?Math.max(...data.map(f=>f.railW)):null,

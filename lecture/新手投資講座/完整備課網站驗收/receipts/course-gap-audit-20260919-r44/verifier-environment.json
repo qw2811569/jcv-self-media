@@ -1,0 +1,14 @@
+{
+  "round": "course-gap-audit-20260919-r44",
+  "date": "2026-09-19(Sat)",
+  "model": "claude-opus-5",
+  "why": "鐵律 18：驗證跑在 repo 外的環境（node_modules／本機 Chrome）時，交付必附該環境 freeze；所有 gate 都讀 repo 狀態，沒有一支讀驗證者環境。",
+  "node": "v24.13.1",
+  "npm": "11.8.0",
+  "os": "darwin 26.6.2 arm64 (Darwin 25.6.0 kernel)",
+  "playwright": "1.59.1",
+  "chrome_executable_path": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+  "chrome_version": "153.0.8010.52",
+  "layout_gate_note": "check-deck-fits.mjs / check-flow-layout.mjs 把 executablePath 寫死成本機 Chrome，不是 playwright 下載的 chromium。換一台沒裝 Chrome 的機器這兩支直接炸（不是靜默降級），但也代表本報告每一個版面 PASS 只在這台機器上成立。",
+  "boundary": "本輪只跑本機靜態／算術／字串／mutation gate。沒有 VM、沒有 Artifact 發布、沒有真人、沒有投影機、沒有真機 Safari、沒有跨帳號 viewer。"
+}

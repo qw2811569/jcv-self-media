@@ -1,0 +1,13 @@
+{
+  "round": "course-artifact-sync-20260919-r39",
+  "status": "NOT_RUN",
+  "lanes_planned": [
+    "long-nopath",
+    "short-nopath",
+    "long-path=index.html",
+    "short-path=index.html"
+  ],
+  "lanes_executed": [],
+  "reason": "No publish happened, so there is no new version to read back. Reading back the CURRENT live version four times would only re-measure the R38 content and must not be presented as verification of this round's source.",
+  "honest_boundary": "Four-lane byte equality between the Artifact and the local source is UNPROVEN for R39. Do not treat the prepublish lane as one of the four."
+}

@@ -1,0 +1,115 @@
+{
+  "round": "R40",
+  "date": "2026-09-19",
+  "version_read_back": "1789783843-3a51",
+  "expected_source": {
+    "bytes": 2212646,
+    "sha256": "6a774ee81e2e8951d04b2cafdbebb296b832148f2fc3a94735ffaf8fe8ddbd4a"
+  },
+  "independence_protocol": {
+    "problem": "no-path reads land on a file whose name is determined only by artifact id + version id, so lane1 and lane2 would otherwise overwrite one landing file and a single fetch could be reported as two.",
+    "mitigation": [
+      "lane1 fetched, its landing file moved into bodies/lane1-long-nopath.raw.html",
+      "landing path re-tested with [ -e ] and CONFIRMED ABSENT before lane2",
+      "lane2 fetched from the short URL; landing file re-created (mtime 2026-09-19 10:10:59), then moved to bodies/lane2-short-nopath.raw.html",
+      "lane3 and lane4 used path=index.html with distinct out_dir, so each wrote its own file"
+    ],
+    "lane2_is_a_genuine_refetch": true
+  },
+  "lanes": [
+    {
+      "lane": 1,
+      "url_form": "long",
+      "path_param": null,
+      "body": "bodies/lane1-long-nopath.raw.html",
+      "raw_bytes": 2213016,
+      "raw_sha256": "a7708e2f34bf28ba36077d6055ea91e758486e22748bc52ce318254aa59828dd",
+      "stripped": "stripped/lane1-long-nopath.stripped.html",
+      "stripped_bytes": 2212646,
+      "stripped_sha256": "6a774ee81e2e8951d04b2cafdbebb296b832148f2fc3a94735ffaf8fe8ddbd4a",
+      "cmp_vs_source": "IDENTICAL"
+    },
+    {
+      "lane": 2,
+      "url_form": "short",
+      "path_param": null,
+      "body": "bodies/lane2-short-nopath.raw.html",
+      "raw_bytes": 2213016,
+      "raw_sha256": "a7708e2f34bf28ba36077d6055ea91e758486e22748bc52ce318254aa59828dd",
+      "stripped": "stripped/lane2-short-nopath.stripped.html",
+      "stripped_bytes": 2212646,
+      "stripped_sha256": "6a774ee81e2e8951d04b2cafdbebb296b832148f2fc3a94735ffaf8fe8ddbd4a",
+      "cmp_vs_source": "IDENTICAL"
+    },
+    {
+      "lane": 3,
+      "url_form": "long",
+      "path_param": "index.html",
+      "body": "bodies/lane3-long-path/index.html",
+      "raw_bytes": 2213016,
+      "raw_sha256": "a7708e2f34bf28ba36077d6055ea91e758486e22748bc52ce318254aa59828dd",
+      "stripped": "stripped/lane3-long-path.stripped.html",
+      "stripped_bytes": 2212646,
+      "stripped_sha256": "6a774ee81e2e8951d04b2cafdbebb296b832148f2fc3a94735ffaf8fe8ddbd4a",
+      "cmp_vs_source": "IDENTICAL"
+    },
+    {
+      "lane": 4,
+      "url_form": "short",
+      "path_param": "index.html",
+      "body": "bodies/lane4-short-path/index.html",
+      "raw_bytes": 2213016,
+      "raw_sha256": "a7708e2f34bf28ba36077d6055ea91e758486e22748bc52ce318254aa59828dd",
+      "stripped": "stripped/lane4-short-path.stripped.html",
+      "stripped_bytes": 2212646,
+      "stripped_sha256": "6a774ee81e2e8951d04b2cafdbebb296b832148f2fc3a94735ffaf8fe8ddbd4a",
+      "cmp_vs_source": "IDENTICAL"
+    }
+  ],
+  "verdict": "ALL 4 LANES BYTE-IDENTICAL TO SOURCE",
+  "content_audit_on_readback": {
+    "audited_file": "stripped/lane1-long-nopath.stripped.html",
+    "method": "per-occurrence, enclosing <tr>/<p>/<li> block (not a fixed-width window) — a wide window would let one distant 29.39 satisfy several 41.13 sites",
+    "checks": [
+      {
+        "id": "A",
+        "requirement": "每一處 +41.13% 都必須同區塊同列基準 +29.39%",
+        "occurrences_of_41_13": 5,
+        "violations": 0,
+        "result": "PASS"
+      },
+      {
+        "id": "B",
+        "requirement": "不得存在只寫 +41.13% 而無 +29.39% 的摘要表",
+        "result": "PASS (0 such block)"
+      },
+      {
+        "id": "C",
+        "requirement": "1.25 倍必須寫明是中性情境假設、非已實現財測",
+        "literal_hits": 2,
+        "quotes": [
+          "基準為2026H2 EPS達H1的1.25倍（中性情境假設，不是已實現財測）；+41.13%須達1.5倍，現有資料不支持把它當基準",
+          "1.25 倍是中性情境假設，不是已實現財測；需驗證 H2 EPS 是否達 H1 的 1.5 倍"
+        ],
+        "result": "PASS"
+      },
+      {
+        "id": "D",
+        "requirement": "技嘉 +40% 必須明示外部情境／範圍與條件，不得無條件報酬",
+        "blocks_stating_a_gigabyte_upside": 9,
+        "blocks_missing_外部_marker": 0,
+        "blocks_missing_條件_marker": 0,
+        "note": "唯一寫成裸 +40.00% 的那一列（R18 條件橋大表）同列帶有「條件」欄標、「外部橋接」註、「剛好觸線」、「15.70 倍是由外部目標回推，不是本輪選定的倍數」，條件在同一列內完整。",
+        "result": "PASS"
+      },
+      {
+        "id": "E",
+        "requirement": "產業理解必須明示只是資金流向、不等於報酬保證；三把尺才估股價空間",
+        "quote": "但看懂產業只告訴你錢往哪裡流，不會直接告訴你今天這個價格買下去會賺多少；那是等一下三把尺要算的事，而且目前五檔裡只有緯創跨過我的同窗門檻。",
+        "result": "PASS"
+      }
+    ],
+    "overall": "PASS — 未發現需要停止回報的問題；本輪未修改任何生成 HTML。"
+  },
+  "all_lanes_byte_equal": true
+}

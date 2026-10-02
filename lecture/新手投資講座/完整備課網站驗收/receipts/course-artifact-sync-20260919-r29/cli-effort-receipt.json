@@ -1,0 +1,8 @@
+{
+  "round": "R29",
+  "model": "claude-opus-5",
+  "effort": "high",
+  "evidence": "claude-session.log",
+  "native_artifact_receipt": "native-receipt.json",
+  "meaning": "CLI session log reports Opus 5 with high effort; native receipt proves publish and four-lane byte equality separately."
+}

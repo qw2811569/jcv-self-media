@@ -1,0 +1,50 @@
+{
+  "receipt_id": "course-artifact-sync-20260919-r46",
+  "generated_at_utc": "2026-09-19T05:26:23Z",
+  "task": "native-artifact-sync (read v54 -> publish local source to same artifact -> 4-way readback byte-compare)",
+  "status": "BLOCKED_TOOL_UNAVAILABLE",
+  "target_artifact": {
+    "long_url": "https://claude.ai/code/artifact/145917dc-6c65-412d-a76b-b6b77d9a988a",
+    "short_url": "https://claude.ai/artifact/3WjbBEXSTA64UWSrJWL1Qm",
+    "id": "145917dc-6c65-412d-a76b-b6b77d9a988a",
+    "short_code": "3WjbBEXSTA64UWSrJWL1Qm"
+  },
+  "local_source": {
+    "path": "/Users/chenkuichen/app/test/docs/self-media/lecture/新手投資講座/奎叔完整備課-2026-09-15.html",
+    "bytes": 2212478,
+    "sha256": "3a234320e928cab2c74daee3f6b1af7b8ea0d520b4ab50cc6c9bb8630f000340",
+    "mtime_local": "2026-09-19T13:21:10+0800",
+    "modified_by_this_run": false
+  },
+  "steps": {
+    "read_current_version": { "attempted": false, "reason": "no native Artifact read tool in session" },
+    "publish_update": { "attempted": false, "reason": "no native Artifact publish/update tool in session" },
+    "readback_long_nopath": { "attempted": false },
+    "readback_short_nopath": { "attempted": false },
+    "readback_long_index_html": { "attempted": false },
+    "readback_short_index_html": { "attempted": false },
+    "byte_compare": { "attempted": false }
+  },
+  "results": {
+    "observed_version_before": null,
+    "new_version": null,
+    "new_version_id": null,
+    "four_way_readback": null,
+    "byte_equal": null
+  },
+  "tool_availability": {
+    "probe_log": "00-toolsearch-probe.txt",
+    "native_artifact_tools_found": [],
+    "searched_names": ["Artifact", "ArtifactCheck", "ArtifactData", "ArtifactComments"],
+    "keyword_queries": ["+Artifact", "artifact publish update read version", "publish html page version create artifact code"],
+    "conclusion": "native Artifact tool absent from this session's tool registry (including deferred tools)"
+  },
+  "substitutes_used": {
+    "http_fetch": false,
+    "curl_or_webfetch": false,
+    "claude_docs_write_path": false,
+    "claude_docs_read_probe": true,
+    "claude_docs_probe_note": "documented in 01-docs-read-attempt-raw.json; deny/access on an artifact id is a type mismatch and carries zero evidentiary weight"
+  },
+  "unblock_requires": "a session where the native Artifact tool is exposed (same surface used in the prior sync rounds)"
+}

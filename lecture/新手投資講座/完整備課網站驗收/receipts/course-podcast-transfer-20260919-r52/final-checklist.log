@@ -1,0 +1,22 @@
+{
+ "result": "PASS",
+ "checks": 17,
+ "rows": 21,
+ "current_vm_release": "40647c64eed20b4081d134399bb9763bab4967c1228d83dbafda8599646c5dad",
+ "rollback_release": "8944583bf396e0b02d5675d686e92d959d9df957d157c01b31d25dd037f30f43",
+ "vm_round": "course-hub-20260919-r51",
+ "artifact": "Version 59",
+ "artifact_version": "1789814298-18df",
+ "artifact_round": "course-artifact-sync-20260919-r51",
+ "source": {
+  "bytes": 2241295,
+  "sha256": "659af3b4e465a32ed760d4a80127bbce2f3592d34e075c959cd8769c25b3fbec"
+ },
+ "open_boundaries": [
+  "research-40-50",
+  "human-rehearsal",
+  "projector",
+  "mobile",
+  "cross-account-viewer"
+ ]
+}

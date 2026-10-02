@@ -1,0 +1,67 @@
+{
+  "round": "R29",
+  "date": "2026-09-19",
+  "operator_model": "claude-opus-5",
+  "artifact": {
+    "id": "145917dc-6c65-412d-a76b-b6b77d9a988a",
+    "long_url": "https://claude.ai/code/artifact/145917dc-6c65-412d-a76b-b6b77d9a988a",
+    "short_url": "https://claude.ai/artifact/3WjbBEXSTA64UWSrJWL1Qm",
+    "created_new_artifact": false
+  },
+  "pre_publish_read": {
+    "performed": true,
+    "ownership": "owned by you",
+    "sharing": "private",
+    "version_label": "Version 47",
+    "version_id": "1789765082-e2d5",
+    "stored_contract": "no contract pin",
+    "stored_capabilities": "no runtime capabilities declared",
+    "published_body_bytes": 2148573,
+    "published_body_sha256": "e30f1ca2c1810571ec31ca929f8106e42b8d5da44202ceb90fb40c7cc346e91c",
+    "matched_local_source": false,
+    "delta_vs_source_bytes": -865
+  },
+  "source": {
+    "path": "/Users/chenkuichen/app/test/docs/self-media/lecture/新手投資講座/奎叔完整備課-2026-09-15.html",
+    "bytes": 2149438,
+    "sha256": "0eed402aee2bf714ac07b73c784cc22728e2e27674784083446f0529658b203b",
+    "modified_this_round": false,
+    "git_status_porcelain": ""
+  },
+  "r28_fixes_confirmed_in_source_before_publish": {
+    "runbook_title_no_longer_says_complete_90min": {
+      "found": "id=\"full-90min-runbook\" summary = 完整上半場講師逐字備課：75分鐘講授＋兩次休息，每段先說什麼、怎麼推理、何時停",
+      "literal_完整90分鐘_occurrences": 0
+    },
+    "pb_readable_company_date_arithmetic": "2883 凱基金 · 2026-09-15（二）· 每股淨值 25.28 × 1.59 倍 ≈ 40.20 元 · 現價 38.15 元 · 明記為條件差距非目標價",
+    "ps_readable_company_date_arithmetic": "6274 台燿 · 2026H1 營收 243.55 億元（Q1 100.54 ＋ Q2 143.01）÷ 櫃買 2026-09-16 出表普通股 299,460,093 股 ＝ 每股營收約 81.33 元 · PS 5 倍條件價約 407 元 · 明記不是目標價／不是全年合理價",
+    "ai_ccl_bridge": "CCL（銅箔基板）與高速訊號損耗白話橋接已在檔（銅箔基板 3 處、損耗 4 處）"
+  },
+  "publish": {
+    "action": "update in place via url",
+    "changed_title": false,
+    "changed_icon": false,
+    "changed_sharing": false,
+    "changed_capabilities": false,
+    "changed_contract": false,
+    "new_version_label": "Version 48",
+    "new_version_id": "1789765341-fa65",
+    "returned_url": "https://claude.ai/artifact/3WjbBEXSTA64UWSrJWL1Qm"
+  },
+  "wrapper": {
+    "prefix_bytes": 355,
+    "suffix_bytes": 15,
+    "suffix_hex": "0a3c2f626f64793e3c2f68746d6c3e",
+    "suffix_text": "\n</body></html>",
+    "total_overhead_bytes": 370,
+    "source_bytes_plus_overhead": 2149808,
+    "observed_total_bytes": 2149808
+  },
+  "verdict": "PUBLISHED_AND_FOUR_LANE_BYTE_EQUAL",
+  "not_verified": [
+    "真人計時彩排",
+    "駁二現場投影",
+    "iPhone Safari 實機",
+    "跨帳號 viewer 開啟"
+  ]
+}

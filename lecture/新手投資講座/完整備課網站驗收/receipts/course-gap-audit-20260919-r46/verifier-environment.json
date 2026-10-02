@@ -1,0 +1,20 @@
+{
+  "audit": "course-gap-audit-20260919-r46",
+  "date": "2026-09-19(Sat)",
+  "host": "darwin 25.6.0 (owner Mac), zsh",
+  "node": "v24.13.1",
+  "claude_cli": "2.1.278 (Claude Code)",
+  "repo_root": "/Users/chenkuichen/app/test",
+  "lecture_dir": "docs/self-media/lecture/新手投資講座",
+  "commands_run": [
+    "node run-all-checks.mjs  → ran 41 / failed 0 (log: .tmp/gap-audit-r46/run-all.log)",
+    "node check-owner-requirements.mjs → NO-GO; Open checks: U24-U25, U37, U67",
+    "node 完整備課網站驗收/receipts/course-gap-audit-20260919-r46/compute-40pct-distance.mjs → 22 rows, 1 crossing",
+    "mutation: candidateAuthority[0].comparePrice 183→190 → runner exit 1 「緯創 recomputed 41.64 != stated 47.05」; master restored via cp backup; sha before==after e30c308f…",
+    "shasum -a 256 on 7 canonical assets → all equal current-materials-manifest.json canonical_sha256",
+    "claude --version → 2.1.278"
+  ],
+  "no_external_env": "no venv / no extra node_modules installed by this audit; runner uses node built-ins only (fs, path, url)",
+  "not_run": ["claude update (state-changing)", "npm view (network; `timeout` absent on this shell, skipped)", "any price fetch"],
+  "side_effects": "run-all step 1 rebuilt 分享教材/*.html and pen-market-game.html (mtime 14:27) — byte-identical to manifest hashes; no other file outside receipts/course-gap-audit-20260919-r46/ and .tmp/gap-audit-r46/ was written"
+}

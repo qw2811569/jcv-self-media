@@ -1,0 +1,60 @@
+{
+  "source": {
+    "path": "docs/self-media/lecture/新手投資講座/奎叔完整備課-2026-09-15.html",
+    "bytes": 2220590,
+    "sha256": "17f382b67f662e12890198ba4a15afff62ea93bd2aa44ccbc13a7665ea650578",
+    "modified_by_this_round": false,
+    "git_status_after": "gitignored path (.gitignore:81 /docs/self-media/); not staged, not committed, not pushed"
+  },
+  "wrapper": {
+    "prefix_bytes": 355,
+    "suffix_bytes": 15
+  },
+  "routes": {
+    "A_long_nopath": {
+      "file": "完整備課網站驗收/receipts/course-artifact-sync-20260919-r49-native/lane-A/readback.html",
+      "raw_bytes": 2220960,
+      "raw_sha256": "1b2ff050b483c677a6278c2490b2f9f2723f645aab7377edd2c6e1578d709297",
+      "wrapper_prefix_exact": true,
+      "wrapper_suffix_exact": true,
+      "unwrapped_bytes": 2220590,
+      "unwrapped_sha256": "17f382b67f662e12890198ba4a15afff62ea93bd2aa44ccbc13a7665ea650578",
+      "byte_identical_to_source": true
+    },
+    "B_short_nopath": {
+      "file": "完整備課網站驗收/receipts/course-artifact-sync-20260919-r49-native/lane-B/readback.html",
+      "raw_bytes": 2220960,
+      "raw_sha256": "1b2ff050b483c677a6278c2490b2f9f2723f645aab7377edd2c6e1578d709297",
+      "wrapper_prefix_exact": true,
+      "wrapper_suffix_exact": true,
+      "unwrapped_bytes": 2220590,
+      "unwrapped_sha256": "17f382b67f662e12890198ba4a15afff62ea93bd2aa44ccbc13a7665ea650578",
+      "byte_identical_to_source": true
+    },
+    "C_long_path_index": {
+      "file": "完整備課網站驗收/receipts/course-artifact-sync-20260919-r49-native/lane-C/index.html",
+      "raw_bytes": 2220960,
+      "raw_sha256": "1b2ff050b483c677a6278c2490b2f9f2723f645aab7377edd2c6e1578d709297",
+      "wrapper_prefix_exact": true,
+      "wrapper_suffix_exact": true,
+      "unwrapped_bytes": 2220590,
+      "unwrapped_sha256": "17f382b67f662e12890198ba4a15afff62ea93bd2aa44ccbc13a7665ea650578",
+      "byte_identical_to_source": true
+    },
+    "D_short_path_index": {
+      "file": "完整備課網站驗收/receipts/course-artifact-sync-20260919-r49-native/lane-D/index.html",
+      "raw_bytes": 2220960,
+      "raw_sha256": "1b2ff050b483c677a6278c2490b2f9f2723f645aab7377edd2c6e1578d709297",
+      "wrapper_prefix_exact": true,
+      "wrapper_suffix_exact": true,
+      "unwrapped_bytes": 2220590,
+      "unwrapped_sha256": "17f382b67f662e12890198ba4a15afff62ea93bd2aa44ccbc13a7665ea650578",
+      "byte_identical_to_source": true
+    }
+  },
+  "all_four_byte_identical": true,
+  "all_lanes_byte_equal": true,
+  "all_four_body_equal_source_bytewise": true,
+  "lane_count": 4,
+  "version_id": "1789808622-8629"
+}

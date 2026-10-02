@@ -1,0 +1,82 @@
+{
+  "source": {
+    "path": "/Users/chenkuichen/app/test/docs/self-media/lecture/新手投資講座/奎叔完整備課-2026-09-15.html",
+    "bytes": 2241295,
+    "sha256": "659af3b4e465a32ed760d4a80127bbce2f3592d34e075c959cd8769c25b3fbec"
+  },
+  "lanes": {
+    "long_path_index": {
+      "path": "long_path_index-raw.html",
+      "raw_bytes": 2241665,
+      "raw_sha256": "260c6d1cd5facee1efd8c706400f2c18f0aaedf464dd12d0b4186dda9a571671",
+      "source_found_at": 355,
+      "wrapper_prefix_bytes": 355,
+      "wrapper_suffix_bytes": 15,
+      "unwrapped_bytes": 2241295,
+      "unwrapped_sha256": "659af3b4e465a32ed760d4a80127bbce2f3592d34e075c959cd8769c25b3fbec",
+      "byte_identical_to_source": true,
+      "wrapper_same_as_first_lane": true,
+      "source_substring_occurs_exactly_once": true,
+      "original_capture_path": "/Users/chenkuichen/app/test/.tmp/course-artifact-sync-20260919-r51/lane-long-path/index.html"
+    },
+    "long_nopath": {
+      "path": "long_nopath-raw.html",
+      "raw_bytes": 2241665,
+      "raw_sha256": "260c6d1cd5facee1efd8c706400f2c18f0aaedf464dd12d0b4186dda9a571671",
+      "source_found_at": 355,
+      "wrapper_prefix_bytes": 355,
+      "wrapper_suffix_bytes": 15,
+      "unwrapped_bytes": 2241295,
+      "unwrapped_sha256": "659af3b4e465a32ed760d4a80127bbce2f3592d34e075c959cd8769c25b3fbec",
+      "byte_identical_to_source": true,
+      "wrapper_same_as_first_lane": true,
+      "source_substring_occurs_exactly_once": true,
+      "original_capture_path": "/Users/chenkuichen/app/test/.tmp/course-artifact-sync-20260919-r51/lane-long-nopath/index.html"
+    },
+    "short_path_index": {
+      "path": "short_path_index-raw.html",
+      "raw_bytes": 2241665,
+      "raw_sha256": "260c6d1cd5facee1efd8c706400f2c18f0aaedf464dd12d0b4186dda9a571671",
+      "source_found_at": 355,
+      "wrapper_prefix_bytes": 355,
+      "wrapper_suffix_bytes": 15,
+      "unwrapped_bytes": 2241295,
+      "unwrapped_sha256": "659af3b4e465a32ed760d4a80127bbce2f3592d34e075c959cd8769c25b3fbec",
+      "byte_identical_to_source": true,
+      "wrapper_same_as_first_lane": true,
+      "source_substring_occurs_exactly_once": true,
+      "original_capture_path": "/Users/chenkuichen/app/test/.tmp/course-artifact-sync-20260919-r51/lane-short-path/index.html"
+    },
+    "short_nopath": {
+      "path": "short_nopath-raw.html",
+      "raw_bytes": 2241665,
+      "raw_sha256": "260c6d1cd5facee1efd8c706400f2c18f0aaedf464dd12d0b4186dda9a571671",
+      "source_found_at": 355,
+      "wrapper_prefix_bytes": 355,
+      "wrapper_suffix_bytes": 15,
+      "unwrapped_bytes": 2241295,
+      "unwrapped_sha256": "659af3b4e465a32ed760d4a80127bbce2f3592d34e075c959cd8769c25b3fbec",
+      "byte_identical_to_source": true,
+      "wrapper_same_as_first_lane": true,
+      "source_substring_occurs_exactly_once": true,
+      "original_capture_path": "/Users/chenkuichen/app/test/.tmp/course-artifact-sync-20260919-r51/lane-short-nopath/index.html"
+    }
+  },
+  "consistency": {
+    "all_four_raw_sha_identical": true,
+    "raw_sha": [
+      "260c6d1cd5facee1efd8c706400f2c18f0aaedf464dd12d0b4186dda9a571671"
+    ],
+    "all_four_unwrapped_sha_identical": true,
+    "unwrapped_sha": [
+      "659af3b4e465a32ed760d4a80127bbce2f3592d34e075c959cd8769c25b3fbec"
+    ],
+    "unwrapped_equals_source_sha": true,
+    "wrapper_prefix_bytes": 355,
+    "wrapper_suffix_bytes": 15,
+    "wrapper_prefix_text": "<!doctype html><html><head><meta charset=utf8><meta name=viewport content=\"width=device-width,initial-scale=1\"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>\n",
+    "wrapper_suffix_text": "\n</body></html>"
+  },
+  "all_lanes_byte_equal": true,
+  "archive_normalization": "CLI original preserved byte-for-byte in lane-verify.raw.json. Normalized copy adds derived all_lanes_byte_equal and this note, retains original_capture_path, and replaces path with archive-relative raw filenames after checking each raw SHA."
+}

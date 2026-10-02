@@ -1,0 +1,95 @@
+{
+  "release": "R48",
+  "release_id": "58a1cf1492f3f9195d9a8427a495a7c7fa0435b08877edad064bd7cfc0e2f2c2",
+  "rollback_id": "04a1989ff7a0ab36cf0070cdf70661ebcfc9d654e78ae0b180eec9caf07af1d",
+  "verified_at": "2026-09-19T08:29:42.020649+00:00",
+  "base": "https://34-80-207-76.sslip.io/invest-class/materials/",
+  "all_http_200": true,
+  "all_body_equal_local": true,
+  "routes": [
+    {
+      "route": "materials/course-hub.html",
+      "url": "https://34-80-207-76.sslip.io/invest-class/materials/course-hub.html",
+      "name": "course-hub.html",
+      "status": 200,
+      "bytes": 7111,
+      "sha256": "fc38f6a4e4abf4dfdeffc1ea336264db190aa1dff5361898d0ab3ca853916d75",
+      "body_equal_local": true,
+      "local_path": "分享教材/course-hub.html",
+      "local_bytes": 7111,
+      "local_sha256": "fc38f6a4e4abf4dfdeffc1ea336264db190aa1dff5361898d0ab3ca853916d75"
+    },
+    {
+      "route": "materials/classroom.html",
+      "url": "https://34-80-207-76.sslip.io/invest-class/materials/classroom.html",
+      "name": "classroom.html",
+      "status": 200,
+      "bytes": 2336616,
+      "sha256": "4e12b450a15142a7b2a5ab1ccad468cfaabae096536523c3983776b9fe794c5b",
+      "body_equal_local": true,
+      "local_path": "分享教材/classroom.html",
+      "local_bytes": 2336616,
+      "local_sha256": "4e12b450a15142a7b2a5ab1ccad468cfaabae096536523c3983776b9fe794c5b"
+    },
+    {
+      "route": "materials/after-class.html",
+      "url": "https://34-80-207-76.sslip.io/invest-class/materials/after-class.html",
+      "name": "after-class.html",
+      "status": 200,
+      "bytes": 2079878,
+      "sha256": "ce330fea953aa62043047fd0cc0ad51ab6e6677a1b4d0cb5d57fa80fbd3af3ae",
+      "body_equal_local": true,
+      "local_path": "分享教材/after-class.html",
+      "local_bytes": 2079878,
+      "local_sha256": "ce330fea953aa62043047fd0cc0ad51ab6e6677a1b4d0cb5d57fa80fbd3af3ae"
+    },
+    {
+      "route": "materials/arrival.html",
+      "url": "https://34-80-207-76.sslip.io/invest-class/materials/arrival.html",
+      "name": "arrival.html",
+      "status": 200,
+      "bytes": 2763,
+      "sha256": "9e80d5a3c641c48d6f399c612ea21f9834fff3509350f6a5986918f8a1886722",
+      "body_equal_local": true,
+      "local_path": "分享教材/arrival.html",
+      "local_bytes": 2763,
+      "local_sha256": "9e80d5a3c641c48d6f399c612ea21f9834fff3509350f6a5986918f8a1886722"
+    },
+    {
+      "route": "materials/market-observer.html",
+      "url": "https://34-80-207-76.sslip.io/invest-class/materials/market-observer.html",
+      "name": "market-observer.html",
+      "status": 200,
+      "bytes": 1917235,
+      "sha256": "ed249ca9aeaeb2e119b33c7986dcfd5e06449f0ea30424ffa9161b7e2c0ce53e",
+      "body_equal_local": true,
+      "local_path": "分享教材/market-observer.html",
+      "local_bytes": 1917235,
+      "local_sha256": "ed249ca9aeaeb2e119b33c7986dcfd5e06449f0ea30424ffa9161b7e2c0ce53e"
+    },
+    {
+      "route": "materials/pen-market-game.html",
+      "url": "https://34-80-207-76.sslip.io/invest-class/materials/pen-market-game.html",
+      "name": "pen-market-game.html",
+      "status": 200,
+      "bytes": 35596,
+      "sha256": "5fd26976ad309e0ac551c79fdd88b6c3a2925c1d827a7144e58424e2c44ef0f2",
+      "body_equal_local": true,
+      "local_path": "分享教材/pen-market-game.html",
+      "local_bytes": 35596,
+      "local_sha256": "5fd26976ad309e0ac551c79fdd88b6c3a2925c1d827a7144e58424e2c44ef0f2"
+    },
+    {
+      "route": "materials/valuation-ai-ccl.html",
+      "url": "https://34-80-207-76.sslip.io/invest-class/materials/valuation-ai-ccl.html",
+      "name": "valuation-ai-ccl.html",
+      "status": 200,
+      "bytes": 64740,
+      "sha256": "ee50142ac1921e77064c21940cfea2a024032a1066ebd3d6fa4c68d23c90ca95",
+      "body_equal_local": true,
+      "local_path": "分享教材/valuation-ai-ccl.html",
+      "local_bytes": 64740,
+      "local_sha256": "ee50142ac1921e77064c21940cfea2a024032a1066ebd3d6fa4c68d23c90ca95"
+    }
+  ]
+}

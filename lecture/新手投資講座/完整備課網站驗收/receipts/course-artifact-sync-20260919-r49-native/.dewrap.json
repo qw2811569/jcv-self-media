@@ -1,0 +1,102 @@
+{
+  "A": {
+    "file": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/receipts/course-artifact-sync-20260919-r49-native/lane-A/readback.html",
+    "bytes": 2220960,
+    "sha256": "1b2ff050b483c677a6278c2490b2f9f2723f645aab7377edd2c6e1578d709297",
+    "offset": 355,
+    "prefix_bytes": 355,
+    "suffix_bytes": 15,
+    "suffix_literal": "\"\\n</body></html>\"",
+    "dewrapped_bytes": 2220590,
+    "dewrapped_sha256": "17f382b67f662e12890198ba4a15afff62ea93bd2aa44ccbc13a7665ea650578",
+    "dewrapped_equals_source": true,
+    "anchors_found": 9,
+    "anchors_missing": 0,
+    "anchor_offsets": {
+      "overview": 9913,
+      "speaker-flow-13min": 1981094,
+      "full-90min-runbook": 1981798,
+      "questions": 514024,
+      "stock-reasoning": 523963,
+      "all-sector-decisions": 1239833,
+      "lecturer-self-check": 1978253,
+      "handoff": 1994554,
+      "extensions": 517431
+    }
+  },
+  "B": {
+    "file": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/receipts/course-artifact-sync-20260919-r49-native/lane-B/readback.html",
+    "bytes": 2220960,
+    "sha256": "1b2ff050b483c677a6278c2490b2f9f2723f645aab7377edd2c6e1578d709297",
+    "offset": 355,
+    "prefix_bytes": 355,
+    "suffix_bytes": 15,
+    "suffix_literal": "\"\\n</body></html>\"",
+    "dewrapped_bytes": 2220590,
+    "dewrapped_sha256": "17f382b67f662e12890198ba4a15afff62ea93bd2aa44ccbc13a7665ea650578",
+    "dewrapped_equals_source": true,
+    "anchors_found": 9,
+    "anchors_missing": 0,
+    "anchor_offsets": {
+      "overview": 9913,
+      "speaker-flow-13min": 1981094,
+      "full-90min-runbook": 1981798,
+      "questions": 514024,
+      "stock-reasoning": 523963,
+      "all-sector-decisions": 1239833,
+      "lecturer-self-check": 1978253,
+      "handoff": 1994554,
+      "extensions": 517431
+    }
+  },
+  "C": {
+    "file": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/receipts/course-artifact-sync-20260919-r49-native/lane-C/index.html",
+    "bytes": 2220960,
+    "sha256": "1b2ff050b483c677a6278c2490b2f9f2723f645aab7377edd2c6e1578d709297",
+    "offset": 355,
+    "prefix_bytes": 355,
+    "suffix_bytes": 15,
+    "suffix_literal": "\"\\n</body></html>\"",
+    "dewrapped_bytes": 2220590,
+    "dewrapped_sha256": "17f382b67f662e12890198ba4a15afff62ea93bd2aa44ccbc13a7665ea650578",
+    "dewrapped_equals_source": true,
+    "anchors_found": 9,
+    "anchors_missing": 0,
+    "anchor_offsets": {
+      "overview": 9913,
+      "speaker-flow-13min": 1981094,
+      "full-90min-runbook": 1981798,
+      "questions": 514024,
+      "stock-reasoning": 523963,
+      "all-sector-decisions": 1239833,
+      "lecturer-self-check": 1978253,
+      "handoff": 1994554,
+      "extensions": 517431
+    }
+  },
+  "D": {
+    "file": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/receipts/course-artifact-sync-20260919-r49-native/lane-D/index.html",
+    "bytes": 2220960,
+    "sha256": "1b2ff050b483c677a6278c2490b2f9f2723f645aab7377edd2c6e1578d709297",
+    "offset": 355,
+    "prefix_bytes": 355,
+    "suffix_bytes": 15,
+    "suffix_literal": "\"\\n</body></html>\"",
+    "dewrapped_bytes": 2220590,
+    "dewrapped_sha256": "17f382b67f662e12890198ba4a15afff62ea93bd2aa44ccbc13a7665ea650578",
+    "dewrapped_equals_source": true,
+    "anchors_found": 9,
+    "anchors_missing": 0,
+    "anchor_offsets": {
+      "overview": 9913,
+      "speaker-flow-13min": 1981094,
+      "full-90min-runbook": 1981798,
+      "questions": 514024,
+      "stock-reasoning": 523963,
+      "all-sector-decisions": 1239833,
+      "lecturer-self-check": 1978253,
+      "handoff": 1994554,
+      "extensions": 517431
+    }
+  }
+}

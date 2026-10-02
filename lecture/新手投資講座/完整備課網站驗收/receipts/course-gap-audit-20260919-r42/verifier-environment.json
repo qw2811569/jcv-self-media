@@ -1,0 +1,23 @@
+{
+  "captured_at": "2026-09-19T02:59:00.638Z",
+  "why": "鐵律 18：驗證在 repo gate 讀不到的環境跑，交付必須附該環境 freeze。這 32 支全部在本機跑，docs/self-media/ 在 .gitignore 內，CI 不跑，沒有任何 gate 讀得到這裡的版本。",
+  "node": "v24.13.1",
+  "platform": "darwin arm64",
+  "os_release": "Darwin 25.6.0",
+  "playwright": "1.62.1",
+  "playwright-core": "1.62.1",
+  "npm": "11.8.0",
+  "gates_run_from": "/Users/chenkuichen/app/test (run-all-checks.mjs cwd)",
+  "claim": "這份 freeze 只描述跑 gate 的環境，不是任何內容正確性的證據。",
+  "layout_gate_browser": {
+    "note": "check-deck-fits.mjs 與 check-flow-layout.mjs 把 executablePath 寫死成這個路徑，用的是本機安裝的 Chrome，不是 playwright 自己下載的 chromium。換一台沒裝 Chrome 的機器，這兩支會直接炸，不是靜默降級。",
+    "executable": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+    "exists": true,
+    "version": "Google Chrome 153.0.8010.52"
+  },
+  "playwright_downloaded_browsers": [
+    ".links",
+    "chromium_headless_shell-1217",
+    "ffmpeg-1011"
+  ]
+}

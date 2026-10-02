@@ -1,0 +1,101 @@
+{
+  "receipt_id": "course-artifact-sync-20260919-r49-native",
+  "date": "2026-09-19",
+  "tool": "native Claude Code Artifact tool (action: read / publish / list)",
+  "http_or_curl_used": false,
+  "artifact": {
+    "id": "145917dc-6c65-412d-a76b-b6b77d9a988a",
+    "long_url": "https://claude.ai/code/artifact/145917dc-6c65-412d-a76b-b6b77d9a988a",
+    "short_url": "https://claude.ai/artifact/3WjbBEXSTA64UWSrJWL1Qm",
+    "created_new_artifact": false,
+    "sharing_changed": false,
+    "title_changed": false,
+    "icon_passed": false,
+    "capabilities_passed": false,
+    "contract_passed": false
+  },
+  "source": {
+    "path": "docs/self-media/lecture/新手投資講座/奎叔完整備課-2026-09-15.html",
+    "bytes": 2220590,
+    "sha256": "17f382b67f662e12890198ba4a15afff62ea93bd2aa44ccbc13a7665ea650578",
+    "modified_by_this_task": false
+  },
+  "before": {
+    "version_id": "1789804560-d651",
+    "matched_local_source": false,
+    "note": "live was still the version R47 published; its body sha fb1fb1a2... no longer matched the local source, which had grown by 5,101 bytes"
+  },
+  "after": {
+    "version_label": "Version 57",
+    "version_id": "1789808622-8629",
+    "publish_result_line": "Published /Users/chenkuichen/app/test/docs/self-media/lecture/新手投資講座/奎叔完整備課-2026-09-15.html at https://claude.ai/artifact/3WjbBEXSTA64UWSrJWL1Qm (Version 57)"
+  },
+  "platform_wrapper": {
+    "prefix_bytes": 355,
+    "suffix_bytes": 15,
+    "source_bytes_untouched": true,
+    "note": "readback raw = platform wrapper + source bytes verbatim"
+  },
+  "four_route_readback": {
+    "A_long_nopath": {
+      "raw_bytes": 2220960,
+      "raw_sha256": "1b2ff050b483c677a6278c2490b2f9f2723f645aab7377edd2c6e1578d709297",
+      "unwrapped_bytes": 2220590,
+      "unwrapped_sha256": "17f382b67f662e12890198ba4a15afff62ea93bd2aa44ccbc13a7665ea650578",
+      "byte_identical_to_source": true
+    },
+    "B_short_nopath": {
+      "raw_bytes": 2220960,
+      "raw_sha256": "1b2ff050b483c677a6278c2490b2f9f2723f645aab7377edd2c6e1578d709297",
+      "unwrapped_bytes": 2220590,
+      "unwrapped_sha256": "17f382b67f662e12890198ba4a15afff62ea93bd2aa44ccbc13a7665ea650578",
+      "byte_identical_to_source": true
+    },
+    "C_long_path_index": {
+      "raw_bytes": 2220960,
+      "raw_sha256": "1b2ff050b483c677a6278c2490b2f9f2723f645aab7377edd2c6e1578d709297",
+      "unwrapped_bytes": 2220590,
+      "unwrapped_sha256": "17f382b67f662e12890198ba4a15afff62ea93bd2aa44ccbc13a7665ea650578",
+      "byte_identical_to_source": true
+    },
+    "D_short_path_index": {
+      "raw_bytes": 2220960,
+      "raw_sha256": "1b2ff050b483c677a6278c2490b2f9f2723f645aab7377edd2c6e1578d709297",
+      "unwrapped_bytes": 2220590,
+      "unwrapped_sha256": "17f382b67f662e12890198ba4a15afff62ea93bd2aa44ccbc13a7665ea650578",
+      "byte_identical_to_source": true
+    }
+  },
+  "all_four_byte_identical_to_source": true,
+  "raw_files": [
+    "lane-A/readback.html",
+    "lane-B/readback.html",
+    "lane-C/index.html",
+    "lane-D/index.html"
+  ],
+  "outcome": "PUBLISHED_AND_VERIFIED",
+  "status": "PUBLISHED_AND_VERIFIED",
+  "published": true,
+  "session_model": "claude-opus-5",
+  "operator_model": "claude-opus-5",
+  "effort": "high",
+  "publish": {
+    "action": "publish with url (in-place update, same artifact)",
+    "new_version_label": "Version 57",
+    "new_version_id": "1789808622-8629",
+    "published_raw_bytes": 2220960,
+    "published_raw_sha256": "1b2ff050b483c677a6278c2490b2f9f2723f645aab7377edd2c6e1578d709297"
+  },
+  "readback": {
+    "all_four_body_equal_source_bytewise": true,
+    "lane_count": 4,
+    "version_id": "1789808622-8629"
+  },
+  "source_of_truth": {
+    "path": "docs/self-media/lecture/新手投資講座/奎叔完整備課-2026-09-15.html",
+    "bytes": 2220590,
+    "sha256": "17f382b67f662e12890198ba4a15afff62ea93bd2aa44ccbc13a7665ea650578",
+    "modified_this_round": false,
+    "sha256_reverified_after_publish": "17f382b67f662e12890198ba4a15afff62ea93bd2aa44ccbc13a7665ea650578"
+  }
+}

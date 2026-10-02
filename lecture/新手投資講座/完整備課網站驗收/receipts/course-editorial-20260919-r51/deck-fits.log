@@ -1,0 +1,58 @@
+{
+ "result": "PASS",
+ "deck": "分享教材/classroom.html",
+ "viewports": [
+  {
+   "viewport": "1024x768",
+   "slides": 32,
+   "tightest": {
+    "slack": 0,
+    "page": 1,
+    "title": "今天怎麼走",
+    "font": 21
+   }
+  },
+  {
+   "viewport": "1280x800",
+   "slides": 32,
+   "tightest": {
+    "slack": 0,
+    "page": 1,
+    "title": "今天怎麼走",
+    "font": 26.24
+   }
+  },
+  {
+   "viewport": "1440x900",
+   "slides": 32,
+   "tightest": {
+    "slack": 0,
+    "page": 1,
+    "title": "今天怎麼走",
+    "font": 29.52
+   }
+  },
+  {
+   "viewport": "1280x720",
+   "slides": 32,
+   "tightest": {
+    "slack": 0,
+    "page": 1,
+    "title": "今天怎麼走",
+    "font": 26.24
+   }
+  },
+  {
+   "viewport": "1920x1080",
+   "slides": 32,
+   "tightest": {
+    "slack": 0,
+    "page": 1,
+    "title": "今天怎麼走",
+    "font": 31
+   }
+  }
+ ],
+ "font_floor_px": 18,
+ "claim": "local Chrome layout at fixed viewports; not a real projector and not a rehearsal"
+}

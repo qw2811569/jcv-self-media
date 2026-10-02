@@ -1,0 +1,65 @@
+{
+  "round": "R27",
+  "status": "PUBLISHED_AND_VERIFIED",
+  "performed_at_local": "2026-09-19 04:26 CST",
+  "session_model": {
+    "name": "Opus 5",
+    "model_id": "claude-opus-5",
+    "note": "實際執行本輪的 session model，非宣稱值"
+  },
+  "tool": "native Claude Artifact tool (action=read / action=publish)",
+  "artifact": {
+    "short_url": "https://claude.ai/artifact/3WjbBEXSTA64UWSrJWL1Qm",
+    "long_url": "https://claude.ai/code/artifact/145917dc-6c65-412d-a76b-b6b77d9a988a",
+    "artifact_id": "145917dc-6c65-412d-a76b-b6b77d9a988a",
+    "before": { "version": 45, "version_id": "1789762708-5e4d" },
+    "after": { "version": 46, "version_id": "1789763170-3e57" },
+    "created_new_artifact": false,
+    "sharing_changed": false,
+    "title_changed": false,
+    "icon_passed": false,
+    "capabilities_passed": false,
+    "contract_passed": false,
+    "stored_state_after_publish": "no contract pin; no runtime capabilities declared"
+  },
+  "source": {
+    "path": "/Users/chenkuichen/app/test/docs/self-media/lecture/新手投資講座/奎叔完整備課-2026-09-15.html",
+    "bytes": 2134608,
+    "sha256": "8ab54dc035de37ba27083a9ccdc80ec5a7867ddc88121e61cf231958f2b09d37"
+  },
+  "readback": {
+    "lanes": 4,
+    "raw_bytes_each": 2134978,
+    "raw_sha256_each": "75a1a74a5debc2fbd5698ec329cfc769385aaaa009dea58fbaa719274de32bba",
+    "source_sequence_offset_each": 355,
+    "body_bytes_each": 2134608,
+    "body_sha256_each": "8ab54dc035de37ba27083a9ccdc80ec5a7867ddc88121e61cf231958f2b09d37",
+    "all_four_body_equal_source_bytewise": true,
+    "all_four_raw_sha_identical": true,
+    "wrapper": {
+      "prefix_bytes": 355,
+      "prefix_sha256": "e31337138497e60f14bd7cf04bac72f75eec8a64666fcbee2b21afb15bc08f02",
+      "suffix_bytes": 15,
+      "suffix_utf8": "\n</body></html>",
+      "source_bytes_unmodified_between_wrapper": true
+    },
+    "lane_files": [
+      { "lane": "long-url + path=index.html", "file": "read-long-path/index.html" },
+      { "lane": "short-url + path=index.html", "file": "read-short-path/index.html" },
+      { "lane": "long-url no path (page read)", "file": "read-long-nopath/raw.html" },
+      { "lane": "short-url no path (page read)", "file": "read-short-nopath/raw.html" }
+    ]
+  },
+  "independence_evidence": {
+    "path_lanes": "兩路各帶自己的 out_dir，落在不同目錄，本來就是兩個獨立檔",
+    "nopath_lanes": "純讀的本機檔名只由 artifact id + version id 決定，兩路會寫同一個檔。第一次純讀後先 cp 出去再 rm 掉 tool-results 原檔，第二次純讀必須重新抓取才會重建那個檔，證明不是同一份被讀兩次",
+    "tool_results_file": "/Users/chenkuichen/.claude/projects/-Users-chenkuichen-app-test/9eb6bb41-a510-485d-8d76-1315a7d33c1f/tool-results/artifact-145917dc-1789763170-3e57.html"
+  },
+  "verifier": { "script": "verify.mjs", "output": "verify.json", "method": "Buffer.indexOf(source) 實際定位 + Buffer.equals 逐 byte 比對，偏移量不是假設值" },
+  "not_claimed": [
+    "跨帳號開啟",
+    "iPhone Safari 實機檢視",
+    "駁二現場投影",
+    "真人計時彩排"
+  ]
+}

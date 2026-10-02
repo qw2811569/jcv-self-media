@@ -1,0 +1,123 @@
+{
+  "round": "course-artifact-sync-20260919-r51",
+  "as_of": "2026-09-19(Sat)",
+  "session_model": "claude-opus-5",
+  "artifact": {
+    "id": "145917dc-6c65-412d-a76b-b6b77d9a988a",
+    "long_url": "https://claude.ai/code/artifact/145917dc-6c65-412d-a76b-b6b77d9a988a",
+    "short_url": "https://claude.ai/artifact/3WjbBEXSTA64UWSrJWL1Qm",
+    "same_artifact_both_urls": true,
+    "private": true,
+    "sharing": "unchanged by this round; owner-only private. Share menu still offers link-sharing/e-mail invite, neither was used.",
+    "new_artifact_created": false,
+    "pre_publish_version": "Version 58",
+    "pre_publish_version_id": "1789812379-033a",
+    "published_version": "Version 59",
+    "published_version_id": "1789814298-18df",
+    "publish_label": null,
+    "icon_or_title_passed": false,
+    "pre_publish_native_read": "long URL read before publishing; result confirmed owned-by-you, private, version 1789812379-033a"
+  },
+  "source": {
+    "path": "/Users/chenkuichen/app/test/docs/self-media/lecture/新手投資講座/奎叔完整備課-2026-09-15.html",
+    "bytes": 2241295,
+    "sha256": "659af3b4e465a32ed760d4a80127bbce2f3592d34e075c959cd8769c25b3fbec",
+    "sha256_prefix_expected_by_brief": "659af3b4e465a32e",
+    "bytes_expected_by_brief": 2241295,
+    "matches_brief": true,
+    "changed_during_round": false,
+    "recomputed_after_disk_incident": true
+  },
+  "wrapper": {
+    "prefix_bytes": 355,
+    "suffix_bytes": 15,
+    "source_bytes_inside_wrapper_unmodified": true,
+    "source_substring_occurs_exactly_once_in_every_lane": true
+  },
+  "four_lane_readback": {
+    "lanes": [
+      "long+path=index.html",
+      "long+no-path",
+      "short+path=index.html",
+      "short+no-path"
+    ],
+    "raw_bytes": 2241665,
+    "all_four_raw_sha_identical": true,
+    "raw_sha256": "260c6d1cd5facee1efd8c706400f2c18f0aaedf464dd12d0b4186dda9a571671",
+    "all_four_unwrapped_sha_identical": true,
+    "unwrapped_sha256": "659af3b4e465a32ed760d4a80127bbce2f3592d34e075c959cd8769c25b3fbec",
+    "unwrapped_equals_source": true,
+    "no_path_cache_reuse_ruled_out": {
+      "method": "the two no-path reads write the SAME local file (name is id+version). The long-lane body was copied to lane-long-nopath/ and the cached file was DELETED and its absence asserted before the short-lane read; the file then reappeared, so the short-lane bytes were re-fetched and re-written.",
+      "long_lane_file_mtime": 1789814309,
+      "shared_file_deleted_between_lanes": true,
+      "short_lane_file_mtime": 1789814324,
+      "short_lane_file_recreated": true
+    },
+    "honest_limitation": "path reads used separate out_dir and are four independent files on disk; the two no-path bodies are independent fetches, not independent files. Nobody has opened Version 59 in a browser in this round — cross-account viewer, projector and human eyes remain external verification."
+  },
+  "content_review": {
+    "scope": "R51 editorial blockers only, verified against source originals, not against the root agent's report",
+    "historical_target_blocker": "RESOLVED",
+    "gate_added": "check-content-seams.mjs :: checkHistoricalTarget",
+    "gate_teeth_reverified_independently": true,
+    "mutation_runs": [
+      {
+        "script": ".tmp/course-r51-editorial/check-historical-mutation.mjs",
+        "rerun_by_this_session": true,
+        "rc": 0,
+        "files": 3,
+        "baseline": "PASS",
+        "mutations_killed_per_file": 1
+      },
+      {
+        "script": "independent split-mutant probe written by this session",
+        "purpose": "confirm the two assertions each have discriminating power rather than one carrying the other",
+        "result": "drop-舊 => KILLED (historical target lacks its historical label); drop-qualifier => KILLED (historical target presented as current baseline); on all three rendered bodies",
+        "vacuous_pass_ruled_out": "blocks.length>0 precondition asserts the 64.21% block actually exists in each file"
+      }
+    ]
+  },
+  "guard_state": {
+    "check-content-seams.mjs": {
+      "real_tree": "FAIL",
+      "assertion": "manifest declares publish drift but the entry page never warns the lecturer",
+      "location": "check-content-seams.mjs:85",
+      "owner": "user's publishing-metadata lane",
+      "not_my_change": true,
+      "not_fixed_here": "user instruction 2026-09-19: entry/manifest publishing metadata is integrated by the user after this round returns the new version id; this lane must not modify them",
+      "payload_impact": "none — checkHistoricalTarget runs earlier (line 32) and PASSES on all three bodies; the failing assertion is about the entry page's drift wording, not about the HTML published here."
+    },
+    "check-current-course-sync.mjs": {
+      "real_tree": "FAIL",
+      "assertion": "current receipt carries exact local hashes",
+      "location": "check-current-course-sync.mjs:55",
+      "owner": "user's publishing-metadata lane",
+      "cause": "manifest canonical_sha256/canonical_bytes still record the pre-R51 rendered bodies (speaker_notes 86da7bb8…/2241205, classroom b5f8734c…/2355429, after_class cd92df8c…/2105504) while the actual files are 659af3b4…/2241295, 10ab638b…/2355519, 34cd3cd5…/2105545.",
+      "not_my_change": true,
+      "payload_impact": "none for the published bytes; it is ledger-vs-tree drift the user closes after this round."
+    }
+  },
+  "manifest_followup_left_to_owner": {
+    "file": "docs/self-media/lecture/新手投資講座/current-materials-manifest.json",
+    "still_records": "private_artifact.published_version = Version 58 / published_source_sha256 = 69482331… / 2240832 bytes; current_source_sha256 = 86da7bb8… / 2241205 bytes",
+    "now_true": "published Version 59 / 1789814298-18df / published source sha256 659af3b4e465a32ed760d4a80127bbce2f3592d34e075c959cd8769c25b3fbec / 2241295 bytes",
+    "not_edited_by_this_lane": true
+  },
+  "not_done_in_this_round": [
+    "no commit, no push",
+    "no source file edited (including manifest and entry page)",
+    "no subagent dispatched",
+    "no Podcast / VM / production surface touched",
+    "no browser, projector, cross-account viewer or human rehearsal"
+  ],
+  "outcome": "PUBLISHED_AND_VERIFIED",
+  "publish": {
+    "attempted": true,
+    "new_version_id": "1789814298-18df"
+  },
+  "readback": {
+    "all_four_body_equal_source_bytewise": true
+  },
+  "normalization_note": "Canonical fields derived by Codex from original native-receipt.raw.json and independent four-body byte comparison; original Claude report retained."
+}

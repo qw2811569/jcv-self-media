@@ -1,0 +1,21 @@
+{
+  "release_id": "04a1989ff7a0ab36cf0070cdf70661ebcfc9d654e78ae0b180eec9caf07af1d5",
+  "baseline_release": "5f3d11b0a2e27c55c115f66dca8eb8f6f4e93c974fb011520cc3fbf6ba560c06",
+  "payload_sha256": "670e3041bcf6be53308d1c37d1fc4301b930c45f62eeda7cbc5abaa6542bc527",
+  "manifest_sha256": "8ce08e3765f0a22424827a7c79e32a107390da073d148c8e3c9a3d9ae336ebf5",
+  "current": "/var/www/invest-class-public/releases/04a1989ff7a0ab36cf0070cdf70661ebcfc9d654e78ae0b180eec9caf07af1d5",
+  "local_manifest": [
+    "8a164e094c9a39425f3e2fc994f80f576fb79374afbbb8aec55c2c8236726067  materials/course-hub.html",
+    "4e12b450a15142a7b2a5ab1ccad468cfaabae096536523c3983776b9fe794c5b  materials/classroom.html",
+    "ce330fea953aa62043047fd0cc0ad51ab6e6677a1b4d0cb5d57fa80fbd3af3ae  materials/after-class.html",
+    "9e80d5a3c641c48d6f399c612ea21f9834fff3509350f6a5986918f8a1886722  materials/arrival.html",
+    "ed249ca9aeaeb2e119b33c7986dcfd5e06449f0ea30424ffa9161b7e2c0ce53e  materials/market-observer.html",
+    "5fd26976ad309e0ac551c79fdd88b6c3a2925c1d827a7144e58424e2c44ef0f2  materials/pen-market-game.html",
+    "12266a5b5e51a596bf7fdb2505ecb497ec669482ecd4f3a65b0d6c8acbb3d540  materials/招生簡章-2026-09-20.pdf",
+    "94c871fd409e2108715fd16cac88a9cd08425b8bf4b832052a576baf83636370  course/index.html",
+    "27b04666b3a7750785d96c4399dab3614ed463239d1290c80f938881628029a3  signup/index.html",
+    "31f126306db11bf3b2e616cf2b115d5c7aa50187f004eaf34b7613be5bac8fb1  host/index.html",
+    "21af6f4ad4e5917b13ae51579f3c107f7d4034900dad7c8f13de50d5e2ad8da6  dashboard/index.html"
+  ],
+  "local_payload_sha256": "670e3041bcf6be53308d1c37d1fc4301b930c45f62eeda7cbc5abaa6542bc527"
+}

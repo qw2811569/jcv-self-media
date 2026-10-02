@@ -1,0 +1,9 @@
+{
+  "result": "PASS",
+  "checks": [
+    "hub click opens details",
+    "Q4 checkpoints visible",
+    "same hash reopens closed details",
+    "hashchange opens target"
+  ]
+}

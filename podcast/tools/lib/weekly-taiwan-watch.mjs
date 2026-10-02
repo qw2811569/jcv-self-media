@@ -890,9 +890,17 @@ function assertEventReviewSourcesWithinWindow(editorial, eventMap, sourceMap) {
     for (const eventId of [slot.event_id, ...(slot.supporting_event_ids ?? [])]) {
       for (const group of eventMap.get(eventId)?.evidence_groups ?? []) {
         for (const sourceId of group.source_ids) {
-          const published = sourceMap.get(sourceId)?.published_or_updated_at
-          if (typeof published === 'string' && published.slice(0, 10) > end) {
-            throw new Error(`大小事後來呢只結算事件窗內已公布的資料：source ${sourceId} 發布於 ${published}，晚於事件窗 ${end}；窗外新資料留給下一集`)
+          const source = sourceMap.get(sourceId)
+          // 發布日未填（null）不能當成「窗內已公布」：改用取得時間當上界，取得時間也晚於窗末就無法證明，擋。
+          const published = source?.published_or_updated_at ?? null
+          const bound = published ?? source?.retrieved_at ?? null
+          if (typeof bound !== 'string') {
+            throw new Error(`大小事後來呢 source ${sourceId} 沒有發布日也沒有取得時間，無法證明是窗內資料`)
+          }
+          if (bound.slice(0, 10) > end) {
+            throw new Error(published
+              ? `大小事後來呢只結算事件窗內已公布的資料：source ${sourceId} 發布於 ${published}，晚於事件窗 ${end}；窗外新資料留給下一集`
+              : `大小事後來呢 source ${sourceId} 未填發布日，取得時間 ${bound} 又晚於事件窗 ${end}，無法證明是窗內資料`)
           }
         }
       }

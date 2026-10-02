@@ -1,0 +1,428 @@
+{
+  "schema_version": "industry-map-curriculum/v1",
+  "series_id": "industry-map-s1",
+  "season_label": "2026-09 → 2027-02 整季週三課綱",
+  "roadmap_path": "industry-map-roadmap.md",
+  "valuation_path": "產業地圖/data/valuation.json",
+  "weeks": [
+    {
+      "week": 1,
+      "air_date": "2026-09-09",
+      "episode": "ep53",
+      "chain_id": "advanced-packaging",
+      "topic_id": "advanced-packaging",
+      "topic_label": "先進封裝（1/3）",
+      "subtitle": "晶片做得出來，為什麼還會卡在裝不起來",
+      "purpose": "first_pass",
+      "revisit_of": null,
+      "material_status": "教學底稿完整",
+      "valuation_focus": "3711",
+      "valuation_scope": [
+        "advanced-packaging"
+      ],
+      "valuation_gap": "海外掛牌同層（Amkor AMKR）在本版台股估值資料沒有數值；空白不代表貴或便宜。"
+    },
+    {
+      "week": 2,
+      "air_date": "2026-09-16",
+      "episode": null,
+      "chain_id": null,
+      "topic_id": "abf-substrate",
+      "topic_label": "載板深追①｜獲利來源",
+      "subtitle": "南電的改善，跟欣興、景碩差在哪裡",
+      "purpose": "cross_chain",
+      "revisit_of": "W01",
+      "material_status": "續追與比較題已排・當期研究隨週更新",
+      "valuation_focus": null,
+      "valuation_scope": [
+        "advanced-packaging",
+        "abf-substrate"
+      ],
+      "valuation_gap": "估值截點沿原件逐尺標示；接棒比較沿 revisit_of 取回原追蹤範圍，不宣稱已備未來價格。海外 AMKR、MU、000660.KS、005930.KS、INTC 無台股數值；6669 舊三尺與2317／6274部分尺停用須當週重驗。ABF三家獨立比較，不借封測或CCL的倍數。"
+    },
+    {
+      "week": 3,
+      "air_date": "2026-09-23",
+      "episode": null,
+      "chain_id": null,
+      "topic_id": "abf-substrate",
+      "topic_label": "載板深追②｜買價與同業",
+      "subtitle": "同樣看好載板，現在的買價值得承擔多少風險",
+      "purpose": "practicum",
+      "revisit_of": "W02",
+      "material_status": "續追與比較題已排・當期研究隨週更新",
+      "valuation_focus": "8046",
+      "valuation_scope": [
+        "abf-substrate"
+      ],
+      "valuation_gap": "估值截點沿原件逐尺標示；接棒比較沿 revisit_of 取回原追蹤範圍，不宣稱已備未來價格。海外 AMKR、MU、000660.KS、005930.KS、INTC 無台股數值；6669 舊三尺與2317／6274部分尺停用須當週重驗。ABF三家獨立比較，不借封測或CCL的倍數。"
+    },
+    {
+      "week": 4,
+      "air_date": "2026-09-30",
+      "episode": null,
+      "chain_id": null,
+      "topic_id": "ccl",
+      "topic_label": "CCL／板材漲價",
+      "subtitle": "聯茂的板材調價，為何比載板更值得追？",
+      "purpose": "cross_chain",
+      "revisit_of": "W03",
+      "material_status": "Q4 暫定主線・錄前重排",
+      "valuation_focus": null,
+      "valuation_scope": [
+        "abf-substrate",
+        "pcb-ccl"
+      ],
+      "valuation_gap": "9/18 研究情境不能代替錄音前現價；聯茂為研究倍數，三把尺與同層公司須重算。"
+    },
+    {
+      "week": 5,
+      "air_date": "2026-10-07",
+      "episode": null,
+      "chain_id": null,
+      "topic_id": "ccl",
+      "topic_label": "CCL／板材漲價",
+      "subtitle": "聯茂的調價，台光電與台燿誰更能留下利潤？",
+      "purpose": "cross_chain",
+      "revisit_of": "W04",
+      "material_status": "Q4 暫定主線・錄前重排",
+      "valuation_focus": null,
+      "valuation_scope": [
+        "pcb-ccl"
+      ],
+      "valuation_gap": "9/18 研究情境不能代替錄音前現價；聯茂為研究倍數，三把尺與同層公司須重算。"
+    },
+    {
+      "week": 6,
+      "air_date": "2026-10-14",
+      "episode": null,
+      "chain_id": null,
+      "topic_id": "ccl",
+      "topic_label": "CCL／板材漲價",
+      "subtitle": "高速板材與 AI 整機，誰留下更多每股獲利？",
+      "purpose": "cross_chain",
+      "revisit_of": "W05",
+      "material_status": "Q4 暫定主線・錄前重排",
+      "valuation_focus": null,
+      "valuation_scope": [
+        "pcb-ccl",
+        "ai-server"
+      ],
+      "valuation_gap": "9/18 研究情境不能代替錄音前現價；聯茂為研究倍數，三把尺與同層公司須重算。 緯創3231不在舊三尺庫；須以2026-09-17緯創前瞻模型換當週現價、營收與股數，不能借廣達或緯穎倍數。 緯穎6669舊三尺因股本事件口徑未核仍停用，不能當緯創估值替身。"
+    },
+    {
+      "week": 7,
+      "air_date": "2026-10-21",
+      "episode": null,
+      "chain_id": null,
+      "topic_id": "ccl",
+      "topic_label": "CCL／板材漲價",
+      "subtitle": "光互連很紅，CCL 的生意會被分走嗎？",
+      "purpose": "cross_chain",
+      "revisit_of": "W06",
+      "material_status": "Q4 暫定主線・錄前重排",
+      "valuation_focus": null,
+      "valuation_scope": [
+        "pcb-ccl",
+        "optical-interconnect"
+      ],
+      "valuation_gap": "9/18 研究情境不能代替錄音前現價；聯茂為研究倍數，三把尺與同層公司須重算。 光聖6442與光互連同層公司的三尺要同期更新，不能拿9/7倍數當當週現價。"
+    },
+    {
+      "week": 8,
+      "air_date": "2026-10-28",
+      "episode": null,
+      "chain_id": null,
+      "topic_id": "ccl",
+      "topic_label": "CCL／板材漲價",
+      "subtitle": "OCP 過後，CCL 材料升級真的走到採購了嗎？",
+      "purpose": "cross_chain",
+      "revisit_of": "W07",
+      "material_status": "Q4 暫定主線・錄前重排",
+      "valuation_focus": null,
+      "valuation_scope": [
+        "pcb-ccl"
+      ],
+      "valuation_gap": "9/18 研究情境不能代替錄音前現價；聯茂為研究倍數，三把尺與同層公司須重算。"
+    },
+    {
+      "week": 9,
+      "air_date": "2026-11-04",
+      "episode": null,
+      "chain_id": null,
+      "topic_id": "ccl",
+      "topic_label": "CCL／板材漲價",
+      "subtitle": "Q3財報前，聯茂營收變化能支持獲利預期嗎？",
+      "purpose": "cross_chain",
+      "revisit_of": "W08",
+      "material_status": "Q4 暫定主線・錄前重排",
+      "valuation_focus": null,
+      "valuation_scope": [
+        "pcb-ccl"
+      ],
+      "valuation_gap": "9/18 研究情境不能代替錄音前現價；聯茂為研究倍數，三把尺與同層公司須重算。"
+    },
+    {
+      "week": 10,
+      "air_date": "2026-11-11",
+      "episode": null,
+      "chain_id": null,
+      "topic_id": "ccl",
+      "topic_label": "CCL／板材漲價",
+      "subtitle": "緯創挑戰聯茂：誰把AI需求變成每股獲利？",
+      "purpose": "cross_chain",
+      "revisit_of": "W09",
+      "material_status": "Q4 暫定主線・錄前重排",
+      "valuation_focus": null,
+      "valuation_scope": [
+        "pcb-ccl",
+        "ai-server"
+      ],
+      "valuation_gap": "9/18 研究情境不能代替錄音前現價；聯茂為研究倍數，三把尺與同層公司須重算。 緯創3231不在舊三尺庫；須以2026-09-17緯創前瞻模型換當週現價、營收與股數，不能借廣達或緯穎倍數。 緯穎6669舊三尺因股本事件口徑未核仍停用，不能當緯創估值替身。"
+    },
+    {
+      "week": 11,
+      "air_date": "2026-11-18",
+      "episode": null,
+      "chain_id": null,
+      "topic_id": "ccl",
+      "topic_label": "CCL／板材漲價",
+      "subtitle": "聯茂Q3開獎：調價的錢有留在毛利嗎？",
+      "purpose": "cross_chain",
+      "revisit_of": "W10",
+      "material_status": "Q4 暫定主線・錄前重排",
+      "valuation_focus": null,
+      "valuation_scope": [
+        "pcb-ccl"
+      ],
+      "valuation_gap": "9/18 研究情境不能代替錄音前現價；聯茂為研究倍數，三把尺與同層公司須重算。"
+    },
+    {
+      "week": 12,
+      "air_date": "2026-11-25",
+      "episode": null,
+      "chain_id": null,
+      "topic_id": "ccl",
+      "topic_label": "CCL／板材漲價",
+      "subtitle": "季報驗完，CCL還是本季最值得追的生意嗎？",
+      "purpose": "cross_chain",
+      "revisit_of": "W11",
+      "material_status": "Q4 暫定主線・錄前重排",
+      "valuation_focus": null,
+      "valuation_scope": [
+        "pcb-ccl",
+        "ai-server",
+        "optical-interconnect"
+      ],
+      "valuation_gap": "9/18 研究情境不能代替錄音前現價；聯茂為研究倍數，三把尺與同層公司須重算。 緯創3231不在舊三尺庫；須以2026-09-17緯創前瞻模型換當週現價、營收與股數，不能借廣達或緯穎倍數。 緯穎6669舊三尺因股本事件口徑未核仍停用，不能當緯創估值替身。 光聖6442的光互連三尺與ABF各公司必須同期核價，不能以舊倍數代替當週比較。"
+    },
+    {
+      "week": 13,
+      "air_date": "2026-12-02",
+      "episode": null,
+      "chain_id": null,
+      "topic_id": "ccl",
+      "topic_label": "CCL／板材漲價",
+      "subtitle": "CCL第四季展望：新訂單還能擴毛利嗎？",
+      "purpose": "cross_chain",
+      "revisit_of": "W12",
+      "material_status": "Q4 暫定主線・錄前重排",
+      "valuation_focus": null,
+      "valuation_scope": [
+        "pcb-ccl"
+      ],
+      "valuation_gap": "9/18 研究情境不能代替錄音前現價；聯茂為研究倍數，三把尺與同層公司須重算。"
+    },
+    {
+      "week": 14,
+      "air_date": "2026-12-09",
+      "episode": null,
+      "chain_id": null,
+      "topic_id": "ccl",
+      "topic_label": "CCL／板材漲價",
+      "subtitle": "CCL的價格優勢，到十二月還剩多少？",
+      "purpose": "cross_chain",
+      "revisit_of": "W13",
+      "material_status": "Q4 暫定主線・錄前重排",
+      "valuation_focus": null,
+      "valuation_scope": [
+        "pcb-ccl"
+      ],
+      "valuation_gap": "9/18 研究情境不能代替錄音前現價；聯茂為研究倍數，三把尺與同層公司須重算。"
+    },
+    {
+      "week": 15,
+      "air_date": "2026-12-16",
+      "episode": null,
+      "chain_id": null,
+      "topic_id": "ccl",
+      "topic_label": "CCL／板材漲價",
+      "subtitle": "聯茂現價若用完基準價，主線該讓誰接？",
+      "purpose": "cross_chain",
+      "revisit_of": "W14",
+      "material_status": "Q4 暫定主線・錄前重排",
+      "valuation_focus": null,
+      "valuation_scope": [
+        "pcb-ccl",
+        "ai-server",
+        "optical-interconnect",
+        "abf-substrate"
+      ],
+      "valuation_gap": "9/18 研究情境不能代替錄音前現價；聯茂為研究倍數，三把尺與同層公司須重算。 緯創3231不在舊三尺庫；須以2026-09-17緯創前瞻模型換當週現價、營收與股數，不能借廣達或緯穎倍數。 緯穎6669舊三尺因股本事件口徑未核仍停用，不能當緯創估值替身。 光聖6442的光互連三尺與ABF各公司必須同期核價，不能以舊倍數代替當週比較。"
+    },
+    {
+      "week": 16,
+      "air_date": "2026-12-23",
+      "episode": null,
+      "chain_id": null,
+      "topic_id": "ccl",
+      "topic_label": "CCL／板材漲價",
+      "subtitle": "年底板材訂單，能支持下一季的獲利期待嗎？",
+      "purpose": "cross_chain",
+      "revisit_of": "W15",
+      "material_status": "Q4 暫定主線・錄前重排",
+      "valuation_focus": null,
+      "valuation_scope": [
+        "pcb-ccl"
+      ],
+      "valuation_gap": "9/18 研究情境不能代替錄音前現價；聯茂為研究倍數，三把尺與同層公司須重算。"
+    },
+    {
+      "week": 17,
+      "air_date": "2026-12-30",
+      "episode": null,
+      "chain_id": null,
+      "topic_id": "ccl",
+      "topic_label": "CCL／板材漲價",
+      "subtitle": "年底重排：CCL明年還是主線嗎？",
+      "purpose": "cross_chain",
+      "revisit_of": "W16",
+      "material_status": "Q4 暫定主線・錄前重排",
+      "valuation_focus": null,
+      "valuation_scope": [
+        "pcb-ccl"
+      ],
+      "valuation_gap": "9/18 研究情境不能代替錄音前現價；聯茂為研究倍數，三把尺與同層公司須重算。"
+    },
+    {
+      "week": 18,
+      "air_date": "2027-01-06",
+      "episode": null,
+      "chain_id": null,
+      "topic_id": "mainline-continuity",
+      "topic_label": "原主線延續｜CES對照",
+      "subtitle": "新平台亮相，原來看好的公司還吃得到嗎",
+      "purpose": "cross_chain",
+      "revisit_of": "W17",
+      "material_status": "續追與比較題已排・當期研究隨週更新",
+      "valuation_focus": null,
+      "valuation_scope": [],
+      "valuation_gap": "2027 Q1 主線尚待 2026-12-30(Wed) 同規則重選；未播研究時段不預填估值公司。"
+    },
+    {
+      "week": 19,
+      "air_date": "2027-01-13",
+      "episode": null,
+      "chain_id": null,
+      "topic_id": "mainline-continuity",
+      "topic_label": "原主線延續｜去年基準與今年期待",
+      "subtitle": "去年做出的成績，能支持今年的股價嗎",
+      "purpose": "cross_chain",
+      "revisit_of": "W18",
+      "material_status": "續追與比較題已排・當期研究隨週更新",
+      "valuation_focus": null,
+      "valuation_scope": [],
+      "valuation_gap": "2027 Q1 主線尚待 2026-12-30(Wed) 同規則重選；未播研究時段不預填估值公司。"
+    },
+    {
+      "week": 20,
+      "air_date": "2027-01-20",
+      "episode": null,
+      "chain_id": null,
+      "topic_id": "mainline-continuity",
+      "topic_label": "原主線延續｜資本支出去向",
+      "subtitle": "投資預算改變，哪一層的訂單會受影響",
+      "purpose": "cross_chain",
+      "revisit_of": "W19",
+      "material_status": "續追與比較題已排・當期研究隨週更新",
+      "valuation_focus": null,
+      "valuation_scope": [],
+      "valuation_gap": "2027 Q1 主線尚待 2026-12-30(Wed) 同規則重選；未播研究時段不預填估值公司。"
+    },
+    {
+      "week": 21,
+      "air_date": "2027-01-27",
+      "episode": null,
+      "chain_id": null,
+      "topic_id": "mainline-continuity",
+      "topic_label": "原主線延續｜量產能否跟上",
+      "subtitle": "客戶期待的成長，供應商真的交得出來嗎",
+      "purpose": "cross_chain",
+      "revisit_of": "W20",
+      "material_status": "續追與比較題已排・當期研究隨週更新",
+      "valuation_focus": null,
+      "valuation_scope": [],
+      "valuation_gap": "2027 Q1 主線尚待 2026-12-30(Wed) 同規則重選；未播研究時段不預填估值公司。"
+    },
+    {
+      "week": 22,
+      "air_date": "2027-02-03",
+      "episode": null,
+      "chain_id": null,
+      "topic_id": "mainline-continuity",
+      "topic_label": "原主線延續｜假期前風險",
+      "subtitle": "現在該延續哪條主線，還是先降低曝險？",
+      "purpose": "cross_chain",
+      "revisit_of": "W21",
+      "material_status": "續追與比較題已排・當期研究隨週更新",
+      "valuation_focus": null,
+      "valuation_scope": [],
+      "valuation_gap": "2027 Q1 主線尚待 2026-12-30(Wed) 同規則重選；未播研究時段不預填估值公司。"
+    },
+    {
+      "week": 23,
+      "air_date": "2027-02-10",
+      "episode": null,
+      "chain_id": null,
+      "topic_id": "mainline-continuity",
+      "topic_label": "原主線延續｜海外事件更新",
+      "subtitle": "海外消息變了，假期後先查哪個條件",
+      "purpose": "cross_chain",
+      "revisit_of": "W22",
+      "material_status": "續追與比較題已排・當期研究隨週更新",
+      "valuation_focus": null,
+      "valuation_scope": [],
+      "valuation_gap": "2027 Q1 主線尚待 2026-12-30(Wed) 同規則重選；未播研究時段不預填估值公司。"
+    },
+    {
+      "week": 24,
+      "air_date": "2027-02-17",
+      "episode": null,
+      "chain_id": null,
+      "topic_id": "mainline-continuity",
+      "topic_label": "接棒決策總回收",
+      "subtitle": "原機會還值得等，新機會憑什麼接",
+      "purpose": "cross_chain",
+      "revisit_of": "W23",
+      "material_status": "續追與比較題已排・當期研究隨週更新",
+      "valuation_focus": null,
+      "valuation_scope": [],
+      "valuation_gap": "2027 Q1 主線尚待 2026-12-30(Wed) 同規則重選；未播研究時段不預填估值公司。"
+    },
+    {
+      "week": 25,
+      "air_date": "2027-02-24",
+      "episode": null,
+      "chain_id": null,
+      "topic_id": "mainline-continuity",
+      "topic_label": "半年結算與下一季延續",
+      "subtitle": "哪些判斷值得沿用，尚未驗完的怎麼追",
+      "purpose": "review",
+      "revisit_of": "W24",
+      "material_status": "續追與比較題已排・當期研究隨週更新",
+      "valuation_focus": null,
+      "valuation_scope": [],
+      "valuation_gap": "2027 Q1 主線尚待 2026-12-30(Wed) 同規則重選；未播研究時段不預填估值公司。"
+    }
+  ]
+}

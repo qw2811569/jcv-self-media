@@ -1,0 +1,464 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>這支筆，誰接走？｜15 分鐘市場遊戲</title>
+  <style>
+    :root { --paper:#f5f3f0; --ink:#17161c; --clay:#b46240; --muted:#615c59; --line:#cec7c1; }
+    * { box-sizing:border-box; }
+    [hidden] { display:none !important; }
+    html,body { margin:0; height:100%; }
+    body { background:var(--paper); color:var(--ink); font-family:"PingFang TC","Microsoft JhengHei",sans-serif; }
+    button { font:inherit; cursor:pointer; color:inherit; }
+    button:disabled { opacity:.35; cursor:default; }
+    button:focus-visible { outline:3px solid var(--clay); outline-offset:4px; }
+    .deck { height:100dvh; display:grid; grid-template-rows:58px minmax(0,1fr) 70px; max-width:1920px; margin:auto; }
+    .masthead { margin:0 4.5vw; display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid var(--line); font-size:16px; letter-spacing:.08em; }
+    .masthead span:last-child { color:var(--muted); font-size:14px; }
+    main { min-height:0; }
+    .slide { height:100%; padding:clamp(24px,4vh,52px) 5.5vw; display:flex; flex-direction:column; justify-content:center; gap:clamp(16px,2.4vh,30px); }
+    .eyebrow { margin:0; font-size:clamp(20px,1.9vw,28px); color:var(--clay); font-weight:600; letter-spacing:.09em; }
+    h1,h2,p { margin:0; }
+    h1,h2 { font-family:"Songti TC","Noto Serif TC","PMingLiU",serif; font-weight:600; line-height:1.2; letter-spacing:.015em; }
+    h1 { font-size:clamp(70px,7.8vw,132px); }
+    h2 { font-size:clamp(48px,5.1vw,86px); }
+    h1:focus,h2:focus { outline:none; }
+    .body { font-size:clamp(32px,2.8vw,48px); line-height:1.55; }
+    .small { font-size:clamp(22px,2vw,32px); line-height:1.5; color:var(--muted); }
+    .lead { font-size:clamp(36px,3.4vw,58px); line-height:1.5; }
+    .accent { color:var(--clay); }
+    .question { padding-top:18px; border-top:1px solid var(--line); font-size:clamp(32px,2.8vw,48px); line-height:1.45; }
+    .opening { display:grid; grid-template-columns:1.65fr 1fr; align-items:center; gap:2vw; }
+    .opening-copy { display:flex; flex-direction:column; gap:32px; }
+    .pen { width:100%; height:auto; max-height:440px; }
+    .rule-grid { display:grid; grid-template-columns:1fr 1fr; gap:30px; }
+    .rule { border-top:3px solid var(--ink); padding-top:14px; }
+    .rule strong { font-size:clamp(56px,5.4vw,92px); font-weight:500; letter-spacing:-.04em; }
+    .rule .unit { font-size:30px; font-weight:400; letter-spacing:0; }
+    .rule p { font-size:clamp(30px,2.6vw,44px); line-height:1.5; }
+    .choices { display:flex; flex-wrap:wrap; align-items:center; gap:12px 32px; font-size:clamp(30px,2.5vw,42px); }
+    .choices .prices { color:var(--clay); letter-spacing:.02em; }
+    .stamp { align-self:flex-start; padding:8px 18px; border:1px solid var(--clay); color:var(--clay); font-size:24px; }
+    .notice { border-left:5px solid var(--clay); padding:12px 0 12px 28px; }
+    .notice .lead { font-family:"Songti TC","PMingLiU",serif; }
+    .inline-action { align-self:flex-start; border:1px solid var(--ink); background:transparent; padding:12px 24px; font-size:28px; }
+    .inline-action:hover { background:#e9e4de; }
+    .round-foot { display:flex; flex-wrap:wrap; row-gap:6px; justify-content:space-between; gap:16px; font-size:clamp(22px,1.9vw,32px); color:var(--muted); }
+    .timeline { display:grid; grid-template-columns:1fr 1fr; border-top:2px solid var(--ink); padding-top:15px; gap:28px; }
+    .timeline strong { display:block; font-size:clamp(58px,6vw,100px); font-weight:500; line-height:1.2; }
+    .timeline span { font-size:clamp(28px,2.4vw,40px); }
+    .result { display:grid; grid-template-columns:1.5fr 1fr; align-items:center; gap:36px; }
+    .settlement { border-left:1px solid var(--line); padding-left:32px; }
+    .settlement strong { font-size:clamp(110px,12vw,200px); line-height:1; font-weight:500; letter-spacing:-.07em; }
+    .chart-layout { display:grid; grid-template-columns:1.35fr 1fr; gap:34px; align-items:center; }
+    .chart { width:100%; height:auto; overflow:visible; }
+    .chart text { font-family:"PingFang TC","Microsoft JhengHei",sans-serif; font-size:30px; fill:var(--ink); }
+    .chart .failure-label { font-size:26px; fill:var(--muted); }
+      .chart .axis-label text { font-size:24px; }
+      .chart .maker-num text, .chart text.flow-label { fill:var(--clay); font-weight:700; }
+      .chart-notes.tight { gap:1.4vh; }
+      .chart-notes.tight p { font-size:clamp(16px,1.45vw,27px); line-height:1.45; color:var(--muted); }
+    .chart-notes { display:flex; flex-direction:column; gap:24px; }
+    .map { display:grid; grid-template-columns:auto 1fr; column-gap:40px; row-gap:17px; font-size:clamp(32px,2.7vw,46px); line-height:1.45; }
+    .map dt { color:var(--clay); }
+    .map dd { margin:0; }
+    .controls { margin:0 4.5vw; display:flex; align-items:center; justify-content:space-between; border-top:1px solid var(--line); gap:12px; font-size:16px; }
+    .nav,.timer { display:flex; align-items:center; gap:10px; }
+    .controls button { border:1px solid var(--line); border-radius:3px; background:transparent; padding:7px 12px; min-height:36px; }
+    .controls button:hover:not(:disabled) { background:#e9e4de; }
+    #page-number { min-width:56px; text-align:center; font-variant-numeric:tabular-nums; }
+    #clock { font-size:24px; min-width:72px; font-variant-numeric:tabular-nums; }
+    #clock.expired { color:var(--clay); }
+    .key-hint { color:var(--muted); font-size:14px; }
+    .sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+    .diagram { display:grid; grid-template-columns:1fr auto 1fr; gap:24px; align-items:center; }
+    .diagram-panel { border-top:2px solid var(--ink); padding:20px 12px; text-align:center; }
+    .diagram-number { display:block; font-size:clamp(64px,7vw,110px); line-height:1.15; font-weight:500; }
+    .diagram-arrow { font-size:48px; color:var(--clay); text-align:center; }
+    .share-cards { display:grid; grid-template-columns:repeat(6,1fr); gap:10px; max-width:440px; margin:20px auto; }
+    .share-cards span { display:block; height:64px; border:2px solid var(--ink); background:transparent; }
+    .share-cards span:first-child { background:var(--clay); border-color:var(--clay); }
+    .rule-options { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; }
+    .rule-option { border-top:2px solid var(--ink); padding:18px 10px; text-align:center; }
+    .rule-icon { display:block; font-size:64px; line-height:1.15; color:var(--clay); }
+    .transfer { display:grid; grid-template-columns:1fr 1.35fr 1fr; gap:20px; align-items:center; }
+    .transfer-party { border:1px solid var(--line); padding:24px 12px; text-align:center; }
+    .transfer-flow { display:flex; flex-direction:column; gap:20px; text-align:center; }
+    .transfer-flow p { font-size:clamp(30px,2.8vw,46px); line-height:1.4; }
+    .transfer-flow .money { color:var(--clay); border-bottom:2px solid var(--clay); padding-bottom:12px; }
+    .transfer-flow .card { border-bottom:2px solid var(--ink); padding-bottom:12px; }
+    .round-flow { display:grid; grid-template-columns:repeat(5,1fr); gap:18px; }
+    .round-flow div { border-top:2px solid var(--clay); padding:18px 4px; }
+    .round-flow strong { display:block; font-size:clamp(40px,4vw,64px); font-weight:500; }
+    .round-flow p { font-size:clamp(28px,2.5vw,40px); }
+    .chipflow { width:100%; border-collapse:collapse; margin:1.4vh 0 1vh; font-size:clamp(15px,1.55vw,26px); }
+    .chipflow th, .chipflow td { border-bottom:1px solid var(--line); padding:.7vh .8vw; text-align:left; }
+    .chipflow th { color:var(--muted); font-weight:600; letter-spacing:.04em; }
+    .chipflow td.num, .chipflow th.num { text-align:right; font-variant-numeric:tabular-nums; }
+    .chipflow .demo { color:var(--clay); font-weight:700; }
+    .chipflow tr.start td { color:var(--muted); }
+    .badge { display:inline-block; border:1.5px solid var(--clay); color:var(--clay); border-radius:4px; padding:.2em .6em; font-size:.62em; letter-spacing:.06em; vertical-align:middle; }
+    .two-col { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:1.2vw; align-items:start; }
+    @media (max-width:900px) { .two-col { grid-template-columns:1fr; } }
+    .rule-diagram h2 { font-size:clamp(44px,4.5vw,76px); }
+    @media (max-height:740px) {
+      .diagram-panel,.rule-option { padding-top:14px; padding-bottom:14px; }
+      .diagram-number { font-size:70px; }
+      .share-cards span { height:48px; }
+      .transfer-party { padding:20px 8px; }
+      .round-flow div { padding:14px 0; }
+    }
+    dialog { width:min(1000px,90vw); max-height:90dvh; padding:36px 42px; border:1px solid var(--ink); background:var(--paper); color:var(--ink); }
+    dialog::backdrop { background:rgb(23 22 28 / 78%); }
+    dialog .dialog-content { display:flex; flex-direction:column; gap:24px; }
+    dialog h2 { font-size:clamp(40px,4vw,60px); }
+    dialog .body { font-size:clamp(30px,2.7vw,40px); }
+    dialog button { align-self:flex-end; border:1px solid var(--ink); background:transparent; padding:8px 20px; font-size:24px; }
+    @media (max-width:1100px) {
+      .deck { grid-template-rows:50px minmax(0,1fr) 64px; }
+      .slide { padding-left:4.5vw; padding-right:4.5vw; gap:20px; }
+      .key-hint { display:none; }
+      .chart-layout { grid-template-columns:1.2fr 1fr; gap:26px; }
+      .map { column-gap:26px; row-gap:18px; }
+      .opening-copy { gap:24px; }
+    }
+    @media (max-height:740px) {
+      .slide { padding-top:22px; padding-bottom:22px; gap:18px; }
+      .eyebrow { font-size:20px; }
+      h2 { font-size:54px; }
+      .body { font-size:32px; line-height:1.45; }
+      .lead { font-size:40px; }
+      .small { font-size:23px; }
+      .rule p { font-size:30px; line-height:1.4; }
+      .rule strong { font-size:64px; }
+      .map { margin:0; row-gap:16px; font-size:32px; }
+      .chart { max-height:335px; }
+      .chart-notes { gap:18px; }
+      .question { padding-top:14px; font-size:32px; }
+    }
+    @media (prefers-reduced-motion:no-preference) {
+      .slide:not([hidden]) { animation:reveal .2s ease-out; }
+      @keyframes reveal { from { opacity:.3; transform:translateY(5px); } to { opacity:1; transform:none; } }
+    }
+    @media print { .controls { display:none; } .deck { height:100vh; grid-template-rows:50px 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="deck">
+    <header class="masthead"><span>一支筆的市場練習</span><span>15 分鐘・虛構情境・遊戲點數</span></header>
+    <main aria-label="市場遊戲投影">
+      <section class="slide" aria-labelledby="title-1">
+        <p class="eyebrow">00:00–01:00　先喊個價</p>
+        <div class="opening">
+          <div class="opening-copy">
+            <h1 id="title-1" tabindex="-1">這支筆，<br>誰接走？</h1>
+            <p class="body">作品等著親簽認證，<br>需要的那款筆卻沒帶到。</p>
+            <p class="lead accent">你會開多少？</p>
+          </div>
+          <svg class="pen" viewBox="0 0 400 500" aria-hidden="true">
+            <g fill="none" stroke="#17161c" stroke-width="2.3" transform="rotate(27 210 245)">
+              <rect x="185" y="55" width="37" height="320" rx="8"/>
+              <path d="M185 133h37M185 145h37M189 374l14 62 15-62M198 414h12M203 436v13M193 68h22M223 69h11v111q0 10-9 10"/>
+              <path d="M193 155v204" stroke="#b46240" stroke-width="3"/>
+              <path d="M198 39h13v16"/>
+            </g>
+            <path d="M80 452q55-29 97-9t98-11" fill="none" stroke="#b46240" stroke-width="2"/>
+          </svg>
+        </div>
+        <p class="small">現在只問開價意願，還沒有成交。</p>
+      </section>
+
+      <section class="slide rule-diagram" aria-labelledby="rule-shares" hidden inert>
+        <p class="eyebrow">規則 1 / 4｜你買的是什麼？</p>
+        <h2 id="rule-shares" tabindex="-1">一支筆的收入，分成 12 份。</h2>
+        <div class="diagram">
+          <div class="diagram-panel"><span class="diagram-number">1 支筆</span><p class="body">最後收到的錢</p></div>
+          <div class="diagram-arrow" aria-hidden="true">→</div>
+          <div class="diagram-panel"><div class="share-cards" role="img" aria-label="十二張等額分錢卡，其中一張以陶土色標出"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div><p class="body">12 張等額分錢卡</p></div>
+        </div>
+        <p class="question">一張卡領十二分之一。<br>你們每桌手上有 2 張。</p>
+        <p class="small">交易的是卡，不是多出十二支筆。全程只用遊戲點數，不收現金。</p>
+      </section>
+
+      <section class="slide rule-diagram" aria-labelledby="rule-roles" hidden inert>
+        <p class="eyebrow">規則 2 / 4｜全場只有一個對手方</p>
+        <h2 id="rule-roles" tabindex="-1">你們是股民，我是主力。</h2>
+        <div class="rule-grid">
+          <div class="rule"><p><strong>你們全部＝股民</strong></p><strong>每桌 2 卡・400 點</strong><p>四桌各一隊 A／B／C／D</p></div>
+          <div class="rule"><p><strong>我＝主力，也發消息</strong></p><strong>我 4 卡・600 點</strong><p><span class="accent">我的卡和點數會用完</span></p></div>
+        </div>
+        <p class="body">兩位<span class="accent">分桌老師是主力／發消息的造市商</span>，站在你們桌邊發消息、報我的價——<strong>互相吐槽或用一句話陷害對方</strong>。</p>
+        <p class="small">35人：9／9／9／8人。20秒互嗆：<strong>點名只是起手，被點的桌立刻回一句</strong>；例句不是台詞、不改價、不進帳。報的價永遠是我的價，不另外開價；全場一個對手方。12卡、2,200點。</p>
+      </section>
+
+      <section class="slide rule-diagram" aria-labelledby="rule-action" hidden inert>
+        <p class="eyebrow">規則 3 / 4｜每輪你只做一個動作</p>
+        <h2 id="rule-action" tabindex="-1">整桌比一個手勢。</h2>
+        <div class="rule-options">
+          <div class="rule-option"><span class="rule-icon">👍</span><p class="body">買一張</p><p class="small">拇指向上・要有點數</p></div>
+          <div class="rule-option"><span class="rule-icon">👎</span><p class="body">賣一張</p><p class="small">拇指向下・要有卡</p></div>
+          <div class="rule-option"><span class="rule-icon">✋</span><p class="body">觀望</p><p class="small">手掌平放・也是參與</p></div>
+        </div>
+        <p class="lead accent">跟我同方向 → 沒有對手 → 本輪不成交。</p>
+        <p class="small">我每輪喊一個價和一個方向。四桌可以同一輪都跟我成交，每桌最多一張。我沒貨了就當場說「我沒貨了」，剩下的桌子寫無成交。</p>
+      </section>
+
+      <section class="slide rule-diagram" aria-labelledby="rule-payout" hidden inert>
+        <p class="eyebrow">規則 4 / 4｜最後一張卡領多少？</p>
+        <h2 id="rule-payout" tabindex="-1">看活動，也看備用筆。</h2>
+        <p class="body">採購截止：開場前 10 分鐘</p>
+        <div class="rule-grid">
+          <div class="rule"><p>活動照常<br>＋ 截止前沒有合格備用筆</p><strong>↓ 160 <span class="unit">點／卡</span></strong></div>
+          <div class="rule"><p>活動取消<br>或 截止前合格備用筆到場</p><strong>↓ 40 <span class="unit">點／卡</span></strong></div>
+        </div>
+        <p class="small">本場 A-09｜秋日現場創作會｜劇情日期 2026-09-20(Sun)<br>結局已封存；這是固定遊戲結算，現實股票沒有保證殘值。</p>
+      </section>
+
+      <section class="slide" aria-labelledby="title-3" hidden inert>
+        <p class="eyebrow">第一輪｜02:30–04:00</p>
+        <h2 id="title-3" tabindex="-1">有人說，活動取消了。</h2>
+        <div class="notice"><p class="small">模擬截圖｜遊戲道具</p><p class="lead">「書法家現場創作活動取消。」</p><p class="body">日期、場次、原始連結……都被裁掉了。</p></div>
+        <p class="question">我出 <span class="accent">40</span>，這個價我收。<br>你們手上那兩張，要不要出給我？</p>
+        <button class="inline-action" id="source-open" type="button" aria-haspopup="dialog">查原公告 ↗</button>
+        <div class="round-foot beat"><span>主力方向：買</span><span>整桌比手勢</span><span>20秒互嗆／陷害：A點B、C點D起手，被點的回一句；不改價、不進帳</span></div>
+      </section>
+
+      <section class="slide" aria-labelledby="title-4" hidden inert>
+        <p class="eyebrow">第二輪｜04:00–05:30・<span id="confirmation-label">主辦確認</span></p>
+        <h2 id="title-4" tabindex="-1">活動照常。我出 80，還是買。</h2>
+        <p class="body">主辦確認本場 A-09 照常舉行。<br>取消公告來自另一場舊活動 S-03。</p>
+        <p class="lead">每張最高 <span class="accent">160</span>，還要看備用筆。</p>
+        <p class="question">比剛才高一倍，我還在收。<br>有人要問我為什麼嗎？</p>
+        <p class="small">若第一輪已有人查出原公告，這是再次確認，不是新利多。</p>
+        <div class="round-foot beat"><span>主力方向：買</span><span>歡迎當面吐槽我的價格</span><span>20秒互嗆／陷害：點上輪成交的桌起手，被點的回一句；不改價、不進帳</span></div>
+      </section>
+
+      <section class="slide" aria-labelledby="title-5" hidden inert>
+        <p class="eyebrow">第三輪｜05:30–07:00・全場核對</p>
+        <h2 id="title-5" tabindex="-1">備用筆已出貨。我改成賣，160。</h2>
+        <div class="timeline">
+          <div><span>預計抵達</span><strong>開場前 <span class="accent">15</span> 分</strong></div>
+          <div><span>採購截止</span><strong>開場前 10 分</strong></div>
+        </div>
+        <p class="body">目前未簽收，未完成本批現場測試。</p>
+        <p class="question">我前兩輪都在買，這一輪在賣。<br>你要不要先問我一句話？</p>
+        <p class="small">決策板補一句：「如果＿＿證實，我會＿＿。」結局前寫，開獎後不准改。</p>
+        <div class="round-foot beat"><span>主力方向：賣</span><span>本輪後停止交易</span><span>20秒互嗆／陷害：點現在想買的桌起手，被點的回一句；不改價、不進帳</span></div>
+      </section>
+
+      <section class="slide" aria-labelledby="title-6" hidden inert>
+        <p class="eyebrow">最後一條新聞｜07:00–08:00</p>
+        <span class="stamp">只表態，不再成交</span>
+        <h2 id="title-6" tabindex="-1">藝術家已抵達現場！</h2>
+        <p class="lead">將親自簽名，收藏者期待。</p>
+        <p class="body">每一句都是真的。<br>有人因此更想買嗎？</p>
+        <p class="question">這則快訊，回答了備用筆到沒到嗎？</p>
+        <p class="small">用買／賣／觀望手勢表達；這不是成交，也不計入籌碼流向圖。</p>
+      </section>
+
+      <section class="slide" aria-labelledby="title-7" hidden inert>
+        <p class="eyebrow">拆封結局・結算｜08:00–09:30</p>
+        <h2 id="title-7" tabindex="-1">需求是真的，錢付給了誰？</h2>
+        <div class="result">
+          <div><p class="body">備用筆於開場前 <span class="accent">12 分鐘</span>簽收，<br>現場測試合格，比截止早 2 分鐘。</p><p class="body">主辦採用備用筆，<br>這支筆的緊急採購溢價消失。</p></div>
+          <div class="settlement"><strong>40</strong><p class="body">點／卡・本案結算</p><p class="small">現實股價沒有保證殘值。</p></div>
+        </div>
+        <p class="question">每桌算一行：期末卡數 × 40 ＋ 賣出收到 − 買入付出。<br>完全觀望的對照是 <span class="accent">80</span>。</p>
+        <p class="small">若備用筆晚到 3 分鐘就結算 160。結果含情境運氣，不是能力排名。頒最佳查證／最佳改判理由，不頒最高獲利。</p>
+      </section>
+
+      <section class="slide" aria-labelledby="title-flow" hidden inert>
+        <p class="eyebrow">三輪籌碼流向｜遊戲開始後第 09:30–11:30</p>
+        <h2 id="title-flow" tabindex="-1">吸籌＝主力持倉增加；派籌＝主力持倉減少。</h2>
+        <table class="chipflow">
+          <thead><tr><th>三輪</th><th>消息</th><th class="num">我喊的價</th><th class="num">主力持倉</th><th class="num">股民持倉</th></tr></thead>
+          <tbody>
+            <tr class="start"><td>開始前</td><td>—</td><td class="num">—</td><td class="num">4</td><td class="num">8</td></tr>
+            <tr><td>第一輪</td><td>取消截圖（來源被裁掉）</td><td class="num">40 買</td><td class="num">4 ＋＿</td><td class="num">8 −＿</td></tr>
+            <tr><td>第二輪</td><td>主辦確認照常</td><td class="num">80 買</td><td class="num">＿ ＋＿</td><td class="num">＿ −＿</td></tr>
+            <tr><td>第三輪</td><td>備用筆已出貨</td><td class="num">160 賣</td><td class="num">＿ −＿</td><td class="num">＿ ＋＿</td></tr>
+            <tr><td><span class="demo">示範</span> <span class="badge">不是他們的成交結果</span></td><td>前兩輪各兩桌賣我，第三輪四桌跟買</td><td class="num">—</td><td class="num demo">4 → 6 → 8 → 4</td><td class="num demo">8 → 6 → 4 → 8</td></tr>
+          </tbody>
+        </table>
+        <p class="question">壞消息那兩輪我一直在收；好消息最多的那一輪，我在賣。</p>
+        <p class="small">但是：<strong>三輪的增減，不等於長期意圖的證明。</strong>今天你看得到我的持倉，是因為我寫在這裡；真實市場沒有人會把部位寫給你看。我自己也可能看錯——拿得多的人，也得有人願意接才賣得掉。全場觀望就照實留 4、4、4。</p>
+      </section>
+
+      <section class="slide" aria-labelledby="title-chipchart" hidden inert>
+        <p class="eyebrow">三輪籌碼流向｜把剛才的手勢畫出來</p>
+        <h2 id="title-chipchart" tabindex="-1">壞消息我在收，好消息我在賣。</h2>
+        <div class="chart-layout">
+          <svg class="chart" viewBox="0 0 720 430" role="img" aria-labelledby="chip-title chip-desc">
+            <title id="chip-title">示範欄的三輪持倉折線</title>
+            <desc id="chip-desc">主力持倉由 4 升到 6、再升到 8，第三輪掉回 4；股民持倉由 8 降到 6、再降到 4，第三輪回到 8。兩條線在第二輪與第三輪之間交叉。這是印好的示範欄，不是學員今天的成交結果。</desc>
+            <path d="M70 60V370H700" stroke="#cec7c1" stroke-width="2" fill="none"/>
+            <path d="M70 160H700M70 260H700" stroke="#cec7c1" stroke-width="1" stroke-dasharray="4 8"/>
+            <polyline points="100,260 290,210 480,160 660,260" stroke="#b46240" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+            <polyline points="100,160 290,210 480,260 660,160" stroke="#17161c" stroke-width="4" stroke-dasharray="10 9" stroke-linejoin="round" fill="none"/>
+            <g fill="#b46240"><circle cx="100" cy="260" r="9"/><circle cx="290" cy="210" r="9"/><circle cx="480" cy="160" r="9"/><circle cx="660" cy="260" r="9"/></g>
+            <g fill="#17161c"><circle cx="100" cy="160" r="7"/><circle cx="290" cy="210" r="7"/><circle cx="480" cy="260" r="7"/><circle cx="660" cy="160" r="7"/></g>
+            <g class="maker-num"><text x="100" y="292" text-anchor="middle">4</text><text x="306" y="248" text-anchor="start">6</text><text x="480" y="192" text-anchor="middle">8</text><text x="660" y="292" text-anchor="middle">4</text></g>
+            <g fill="#17161c"><text x="100" y="140" text-anchor="middle">8</text><text x="274" y="186" text-anchor="end">6</text><text x="480" y="240" text-anchor="middle">4</text><text x="660" y="140" text-anchor="middle">8</text></g>
+            <path d="M120 105H460" stroke="#b46240" stroke-width="4" fill="none"/>
+            <path d="M460 105l-16-9v18z" fill="#b46240"/>
+            <text x="290" y="90" text-anchor="middle" class="flow-label">吸籌：我的持倉一直增加</text>
+            <path d="M640 300V350" stroke="#b46240" stroke-width="4" fill="none"/>
+            <path d="M640 350l-9-16h18z" fill="#b46240"/>
+            <text x="600" y="330" text-anchor="end" class="flow-label">派籌：我的持倉減少</text>
+            <g fill="#615c59" class="axis-label"><text x="100" y="400" text-anchor="middle">開始前</text><text x="290" y="400" text-anchor="middle">第一輪 40 買</text><text x="480" y="400" text-anchor="middle">第二輪 80 買</text><text x="660" y="400" text-anchor="middle">第三輪 160 賣</text></g>
+          </svg>
+          <div class="chart-notes tight">
+            <p><span class="accent">━━ 主力持倉</span>　4 → 6 → 8 → 4</p>
+            <p>┅┅ 股民持倉　8 → 6 → 4 → 8</p>
+            <p>兩條加起來永遠是 12 張卡：<strong>我多拿的，就是你們少掉的。</strong></p>
+            <p><strong>示範</strong>，<strong>不是他們的成交結果</strong>。實際那一欄由助教當場填；全場觀望就是 4、4、4。三輪的增減不等於長期意圖的證明。</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide" aria-labelledby="title-honest" hidden inert>
+        <p class="eyebrow">誠實邊界｜遊戲開始後第 11:30–13:00</p>
+        <h2 id="title-honest" tabindex="-1">每一句都是真的，仍然可能誤導。</h2>
+        <table class="chipflow">
+          <thead><tr><th>消息</th><th>本案真相</th><th>容易漏看的條件</th></tr></thead>
+          <tbody>
+            <tr><td>活動取消</td><td>另一場舊聞</td><td>日期、來源、事件對象</td></tr>
+            <tr><td>作品需要親簽認證</td><td>真</td><td>不等於只會買這支筆</td></tr>
+            <tr><td>備用筆已出貨</td><td>真</td><td>出貨到簽收、合格仍有風險</td></tr>
+            <tr><td>藝術家抵達</td><td>真</td><td>沒回答供應商拿不拿得到收入</td></tr>
+          </tbody>
+        </table>
+        <p class="question">光看他賣了，還看不出是哪一種。</p>
+        <p class="small">我今天的三輪動作是<strong>設計好的劇本</strong>，用來讓籌碼流向看得見，<strong>不是在示範詐騙</strong>。有人會散播誤導消息牟利，也有人只是正常調整部位或判斷跟你不同；不能倒推任何大戶賣出都是詐騙。</p>
+      </section>
+
+      <section class="slide" aria-labelledby="title-9" hidden inert>
+        <p class="eyebrow">從一支筆，到產業地圖｜13:00–14:30</p>
+        <h2 id="title-9" tabindex="-1">客戶花錢，還要往下問四題。</h2>
+        <dl class="map">
+          <dt>01　需求</dt><dd>誰需要？誰真正付錢？</dd>
+          <dt>02　誰賺錢</dt><dd>卡在哪一環？誰拿得到溢價？</dd>
+          <dt>03　替代供給</dt><dd>誰做得出來？何時交貨、通過驗收？</dd>
+          <dt>04　改判條件</dt><dd>什麼證據出現，就得重估原本的理由？</dd>
+        </dl>
+        <p class="question">接下來：AI 需求與台灣供應鏈。<br>人為什麼需要？誰做產品？誰能多賺？</p>
+      </section>
+
+      <section class="slide" aria-labelledby="title-8" hidden inert>
+        <p class="eyebrow">兩隻腳／W 底｜14:30–15:00　<span class="badge">30 秒延伸・時間不夠可跳過</span></p>
+        <h2 id="title-8" tabindex="-1">看得見形狀，看不見別人的心。</h2>
+        <div class="chart-layout">
+          <svg class="chart" viewBox="0 0 650 400" role="img" aria-labelledby="chart-title chart-description">
+            <title id="chart-title">假設價格示意，非本場交易</title>
+            <desc id="chart-description">價格折線依序 100、70、90、72、95；另有從 72 向下到 60 的虛線，表示也可能失敗。這不是 K 線或買入訊號。</desc>
+            <path d="M40 55V340H610" stroke="#cec7c1" stroke-width="1.5" fill="none"/>
+            <path d="M45 145H605" stroke="#cec7c1" stroke-width="1.5" stroke-dasharray="5 7"/>
+            <polyline points="70,70 190,280 315,140 440,266 575,105" stroke="#b46240" stroke-width="5" stroke-linejoin="round" fill="none"/>
+            <path d="M440 266L560 350" stroke="#615c59" stroke-width="3" stroke-dasharray="9 9" fill="none"/>
+            <g fill="#f5f3f0" stroke="#b46240" stroke-width="3"><circle cx="70" cy="70" r="6"/><circle cx="190" cy="280" r="6"/><circle cx="315" cy="140" r="6"/><circle cx="440" cy="266" r="6"/><circle cx="575" cy="105" r="6"/></g>
+            <text x="45" y="47">100</text><text x="170" y="321">70</text><text x="295" y="115">90</text><text x="409" y="307">72</text><text x="557" y="80">95</text><text x="577" y="361">60</text>
+            <text class="failure-label" x="322" y="385">也可能失敗</text>
+          </svg>
+          <div class="chart-notes"><p class="body">72 沒破 70，<br>95 越過中間高點 90：<br>多了一個轉強線索。</p><p class="body">再看成交量、能否守住，<br>以及賺錢理由有沒有變。</p></div>
+        </div>
+        <p class="small">假設價格示意，非本場交易。這張圖不是買入訊號，也不能直接辨認誰在吸籌。這是延伸，不是主菜。</p>
+      </section>
+    </main>
+    <footer class="controls">
+      <nav class="nav" aria-label="投影片換頁"><button id="previous" type="button" disabled aria-label="上一幕">← 上一頁</button><span id="page-number" aria-live="polite">01 / 14</span><button id="next" type="button" aria-label="下一幕">下一頁 →</button></nav>
+      <span class="key-hint">← → 換頁 · 空白鍵前進 · F 全螢幕</span>
+      <div class="timer" aria-label="15 分鐘倒數"><output id="clock" aria-label="剩餘時間">15:00</output><button id="timer-toggle" type="button">開始計時</button><button id="timer-reset" type="button">重設</button><button id="fullscreen" type="button" aria-label="切換全螢幕">全螢幕</button></div>
+    </footer>
+  </div>
+  <dialog id="source-dialog" aria-labelledby="source-title">
+    <div class="dialog-content">
+      <p class="eyebrow">模擬公告｜遊戲道具｜來源文件 S-03</p>
+      <h2 id="source-title">舊場次：夏日創作會 S-03</h2>
+      <p class="body">劇情日期：2026-08-16(Sun)</p>
+      <p class="lead">本場夏日創作活動取消。</p>
+      <p class="body">本公告適用場次 S-03；<br>和本遊戲正在討論的<br>秋日現場創作會 A-09 是不同場次。</p>
+      <button id="source-close" type="button" autofocus>關閉・Esc</button>
+    </div>
+  </dialog>
+  <p id="status" class="sr-only" role="status"></p>
+  <script>
+    (() => {
+      const slides = Array.from(document.querySelectorAll('.slide'));
+      const previous = document.getElementById('previous');
+      const next = document.getElementById('next');
+      const pageNumber = document.getElementById('page-number');
+      const sourceDialog = document.getElementById('source-dialog');
+      const timerToggle = document.getElementById('timer-toggle');
+      const clock = document.getElementById('clock');
+      const status = document.getElementById('status');
+      let current = 0;
+      let remaining = 15 * 60 * 1000;
+      let deadline = null;
+
+      function show(index, focus = true) {
+        const target = Math.max(0, Math.min(slides.length - 1, index));
+        if (sourceDialog.open) sourceDialog.close();
+        slides.forEach((slide, i) => { slide.hidden = i !== target; slide.inert = i !== target; });
+        current = target;
+        previous.disabled = current === 0;
+        next.disabled = current === slides.length - 1;
+        pageNumber.textContent = String(current + 1).padStart(2, '0') + ' / ' + String(slides.length).padStart(2, '0');
+        if (focus) slides[current].querySelector('h1,h2').focus({ preventScroll:true });
+      }
+      previous.addEventListener('click', () => show(current - 1));
+      next.addEventListener('click', () => show(current + 1));
+      document.getElementById('source-open').addEventListener('click', () => {
+        document.getElementById('confirmation-label').textContent = '再次確認';
+        sourceDialog.showModal();
+      });
+      document.getElementById('source-close').addEventListener('click', () => sourceDialog.close());
+
+      async function toggleFullscreen() {
+        try {
+          if (document.fullscreenElement) await document.exitFullscreen();
+          else await document.documentElement.requestFullscreen();
+        } catch {
+          status.textContent = '瀏覽器未允許全螢幕，請使用瀏覽器的全螢幕選單。';
+        }
+      }
+      document.getElementById('fullscreen').addEventListener('click', toggleFullscreen);
+      document.addEventListener('fullscreenchange', () => {
+        document.getElementById('fullscreen').textContent = document.fullscreenElement ? '退出全螢幕' : '全螢幕';
+      });
+      document.addEventListener('keydown', event => {
+        if (event.defaultPrevented || event.repeat || event.altKey || event.ctrlKey || event.metaKey || sourceDialog.open) return;
+        if (event.target.closest('input,textarea,select,[contenteditable="true"]')) return;
+        if (event.target.closest('button,a') && [' ','Enter'].includes(event.key)) return;
+        if (['ArrowRight','PageDown',' '].includes(event.key)) { event.preventDefault(); show(current + 1); }
+        else if (['ArrowLeft','PageUp'].includes(event.key)) { event.preventDefault(); show(current - 1); }
+        else if (event.key.toLowerCase() === 'f') { event.preventDefault(); toggleFullscreen(); }
+      });
+
+      function renderClock() {
+        if (deadline !== null) remaining = Math.max(0, deadline - Date.now());
+        const seconds = Math.ceil(remaining / 1000);
+        clock.textContent = String(Math.floor(seconds / 60)).padStart(2,'0') + ':' + String(seconds % 60).padStart(2,'0');
+        clock.classList.toggle('expired', remaining === 0);
+        if (remaining === 0 && deadline !== null) {
+          deadline = null;
+          timerToggle.textContent = '時間到';
+          timerToggle.disabled = true;
+          status.textContent = '15 分鐘時間到；投影片留在目前頁面。';
+        }
+      }
+      timerToggle.addEventListener('click', () => {
+        if (deadline === null) { deadline = Date.now() + remaining; timerToggle.textContent = '暫停'; }
+        else { remaining = Math.max(0, deadline - Date.now()); deadline = null; timerToggle.textContent = '繼續'; }
+        renderClock();
+      });
+      document.getElementById('timer-reset').addEventListener('click', () => {
+        remaining = 15 * 60 * 1000; deadline = null; timerToggle.disabled = false; timerToggle.textContent = '開始計時'; status.textContent = ''; renderClock();
+      });
+      setInterval(renderClock, 200);
+      show(0, false);
+    })();
+  </script>
+</body>
+</html>

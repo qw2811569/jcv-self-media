@@ -1,0 +1,62 @@
+{
+  "schema": "lane-verify/1",
+  "round": "R31",
+  "version_id": "1789767768-3c4b",
+  "version_label": "Version 49",
+  "source": {
+    "bytes": 2149698,
+    "sha256": "c382ecbe263b184cf5ebf780b9e26b19105b0cdd00fd999a12e42f3389a415e1"
+  },
+  "wrapper": { "prefix_bytes": 355, "suffix_bytes": 15 },
+  "lanes": {
+    "A_long_pure": {
+      "file": "lanes/laneA-long-pure.html",
+      "dewrapped_file": "lanes/laneA.dewrap.html",
+      "bytes": 2150068,
+      "sha256": "62c0ecb278840341dea651156b69c64b361abdc0e09c97d2898674da8d36ef2e",
+      "dewrapped_bytes": 2149698,
+      "dewrapped_sha256": "c382ecbe263b184cf5ebf780b9e26b19105b0cdd00fd999a12e42f3389a415e1",
+      "cmp_vs_source": "EQUAL",
+      "regenerated_witness": "moved away; path then absent"
+    },
+    "B_short_pure": {
+      "file": "lanes/laneB-short-pure.html",
+      "dewrapped_file": "lanes/laneB.dewrap.html",
+      "bytes": 2150068,
+      "sha256": "62c0ecb278840341dea651156b69c64b361abdc0e09c97d2898674da8d36ef2e",
+      "dewrapped_bytes": 2149698,
+      "dewrapped_sha256": "c382ecbe263b184cf5ebf780b9e26b19105b0cdd00fd999a12e42f3389a415e1",
+      "cmp_vs_source": "EQUAL",
+      "regenerated_witness": "REGENERATED: yes (absent before, present after)"
+    },
+    "C_long_path": {
+      "file": "lanes/C/index.html",
+      "dewrapped_file": "lanes/laneC.dewrap.html",
+      "bytes": 2150068,
+      "sha256": "62c0ecb278840341dea651156b69c64b361abdc0e09c97d2898674da8d36ef2e",
+      "dewrapped_bytes": 2149698,
+      "dewrapped_sha256": "c382ecbe263b184cf5ebf780b9e26b19105b0cdd00fd999a12e42f3389a415e1",
+      "cmp_vs_source": "EQUAL",
+      "regenerated_witness": "own out_dir"
+    },
+    "D_short_path": {
+      "file": "lanes/D/index.html",
+      "dewrapped_file": "lanes/laneD.dewrap.html",
+      "bytes": 2150068,
+      "sha256": "62c0ecb278840341dea651156b69c64b361abdc0e09c97d2898674da8d36ef2e",
+      "dewrapped_bytes": 2149698,
+      "dewrapped_sha256": "c382ecbe263b184cf5ebf780b9e26b19105b0cdd00fd999a12e42f3389a415e1",
+      "cmp_vs_source": "EQUAL",
+      "regenerated_witness": "own out_dir"
+    }
+  },
+  "all_lanes_byte_equal_to_source": true,
+  "independent_files_on_disk": 4,
+  "content_assertions_on_live": {
+    "對照講座門檻": 1,
+    "兩把尺說明句": 1,
+    "符合講座門檻(舊標題，應為0)": 0,
+    "低緣39.30%未達40%門檻；僅上緣40.41%觸線": 1,
+    "隱含15.70倍（非本輪選定倍數）": 2
+  }
+}

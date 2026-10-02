@@ -1,0 +1,160 @@
+{
+  "round": "R31",
+  "date_taipei": "2026-09-19",
+  "artifact": {
+    "id": "145917dc-6c65-412d-a76b-b6b77d9a988a",
+    "long_url": "https://claude.ai/code/artifact/145917dc-6c65-412d-a76b-b6b77d9a988a",
+    "short_url": "https://claude.ai/artifact/3WjbBEXSTA64UWSrJWL1Qm",
+    "same_artifact": true,
+    "sharing": "private, owned by you",
+    "unchanged_on_publish": [
+      "sharing",
+      "title",
+      "icon",
+      "capabilities",
+      "contract"
+    ]
+  },
+  "pre_publish_read": {
+    "tool": "Artifact action=read (native)",
+    "version_label": "Version 48",
+    "version_id": "1789765341-fa65",
+    "ownership_confirmed": "owned by you, private",
+    "stored_state": "no contract pin, no runtime capabilities declared",
+    "body_bytes": 2149808,
+    "body_sha256": "a00c3cc023966aab1015ef0f15b43b22414cfe72abb26c02e72ecd320407ffc9",
+    "dewrapped_bytes": 2149438,
+    "dewrapped_sha256": "0eed402aee2bf714ac07b73c784cc22728e2e27674784083446f0529658b203b",
+    "local_copy": "lanes/pre-publish-v48.html"
+  },
+  "source": {
+    "path": "docs/self-media/lecture/新手投資講座/奎叔完整備課-2026-09-15.html",
+    "bytes": 2149698,
+    "sha256": "c382ecbe263b184cf5ebf780b9e26b19105b0cdd00fd999a12e42f3389a415e1",
+    "modified_by_this_round": false,
+    "git_status_after": "clean (untracked-unchanged; no edit made)"
+  },
+  "publish": {
+    "tool": "Artifact action=publish with url + file_path only",
+    "result_url": "https://claude.ai/artifact/3WjbBEXSTA64UWSrJWL1Qm",
+    "new_version_label": "Version 49",
+    "new_version_id": "1789767768-3c4b",
+    "created_new_artifact": false
+  },
+  "wrapper": {
+    "prefix_bytes": 355,
+    "suffix_bytes": 15,
+    "suffix_hex": "0a3c2f626f64793e3c2f68746d6c3e",
+    "suffix_text": "\n</body></html>",
+    "source_bytes_untouched": true
+  },
+  "delta_vs_v48": {
+    "changed_regions": 1,
+    "note": "單一連續區段（候選籃子那一段）。三項內容修正中，第 3 項（技嘉隱含倍數標註）在 V48 已經在線上；本輪真正新增的是第 1、2 項。",
+    "items": [
+      {
+        "id": 1,
+        "claim": "候選籃子標題改成「對照講座門檻」，明確區分研究順位與現股空間兩把尺",
+        "v48_state": "標題為「符合講座門檻」，無兩把尺說明句",
+        "v49_state": "標題為「對照講座門檻」，新增『這張和上一張是兩把尺：上一張是研究順位，這一張才是現股價格空間門檻。兩把尺都要看，不能用其中一把替另一把背書。』",
+        "live_grep": {
+          "對照講座門檻": 1,
+          "兩把尺句": 1,
+          "符合講座門檻(舊)": 0
+        },
+        "newly_shipped_this_round": true
+      },
+      {
+        "id": 2,
+        "claim": "華邦電列出低緣/上緣門檻判定",
+        "v48_state": "只有 39.30–40.41% 區間，無門檻判定註",
+        "v49_state": "新增 <span class=\"note\">低緣39.30%未達40%門檻；僅上緣40.41%觸線</span>",
+        "live_grep": {
+          "低緣39.30%未達40%門檻；僅上緣40.41%觸線": 1
+        },
+        "newly_shipped_this_round": true
+      },
+      {
+        "id": 3,
+        "claim": "技嘉 490 ÷ 條件EPS31.21 的 15.70 倍標成回推的隱含倍數",
+        "v48_state": "已為「隱含15.70倍（非本輪選定倍數）」",
+        "v49_state": "同上，未變動",
+        "live_grep": {
+          "隱含15.70倍（非本輪選定倍數）": 2
+        },
+        "newly_shipped_this_round": false
+      }
+    ]
+  },
+  "readback_lanes": [
+    {
+      "lane": "A",
+      "url_form": "long",
+      "mode": "pure read (no path)",
+      "landing_path": "tool-results/artifact-145917dc-1789767768-3c4b.html",
+      "independence_witness": "mv 出 lanes/laneA-long-pure.html 後 ls 該路徑回 'No such file or directory'",
+      "body_bytes": 2150068,
+      "body_sha256": "62c0ecb278840341dea651156b69c64b361abdc0e09c97d2898674da8d36ef2e",
+      "prefix_match": true,
+      "dewrapped_bytes": 2149698,
+      "dewrapped_sha256": "c382ecbe263b184cf5ebf780b9e26b19105b0cdd00fd999a12e42f3389a415e1",
+      "byte_equal_to_source": true
+    },
+    {
+      "lane": "B",
+      "url_form": "short",
+      "mode": "pure read (no path)",
+      "landing_path": "tool-results/artifact-145917dc-1789767768-3c4b.html",
+      "independence_witness": "該路徑在發 lane B 前已確認不存在；lane B 後重新出現 => REGENERATED: yes（真重抓，非快取殘檔）",
+      "body_bytes": 2150068,
+      "body_sha256": "62c0ecb278840341dea651156b69c64b361abdc0e09c97d2898674da8d36ef2e",
+      "prefix_match": true,
+      "dewrapped_bytes": 2149698,
+      "dewrapped_sha256": "c382ecbe263b184cf5ebf780b9e26b19105b0cdd00fd999a12e42f3389a415e1",
+      "byte_equal_to_source": true
+    },
+    {
+      "lane": "C",
+      "url_form": "long",
+      "mode": "path=index.html, out_dir=lanes/C",
+      "landing_path": "lanes/C/index.html",
+      "independence_witness": "自有 out_dir，不與其他路共用檔名",
+      "body_bytes": 2150068,
+      "body_sha256": "62c0ecb278840341dea651156b69c64b361abdc0e09c97d2898674da8d36ef2e",
+      "prefix_match": true,
+      "dewrapped_bytes": 2149698,
+      "dewrapped_sha256": "c382ecbe263b184cf5ebf780b9e26b19105b0cdd00fd999a12e42f3389a415e1",
+      "byte_equal_to_source": true
+    },
+    {
+      "lane": "D",
+      "url_form": "short",
+      "mode": "path=index.html, out_dir=lanes/D",
+      "landing_path": "lanes/D/index.html",
+      "independence_witness": "自有 out_dir，不與其他路共用檔名",
+      "body_bytes": 2150068,
+      "body_sha256": "62c0ecb278840341dea651156b69c64b361abdc0e09c97d2898674da8d36ef2e",
+      "prefix_match": true,
+      "dewrapped_bytes": 2149698,
+      "dewrapped_sha256": "c382ecbe263b184cf5ebf780b9e26b19105b0cdd00fd999a12e42f3389a415e1",
+      "byte_equal_to_source": true
+    }
+  ],
+  "tool_limits_encountered": [
+    "action=read 純讀不接受 out_dir（R28 已實測為硬錯誤），所以 lane A/B 用 mv + 路徑消失/重現 當獨立性見證，不是靠 out_dir。",
+    "四路 body sha 全等是預期的：同一 version、同一 wrapper；四份檔各自獨立取回，不是同一個檔被數四次。"
+  ],
+  "not_verified": [
+    "真人計時彩排（四位代表＋講師跑一次教案）",
+    "駁二現場投影（實際投影機與場地光線）",
+    "iPhone Safari 實機（含 375px 視窗）",
+    "跨帳號 viewer 開啟（此 artifact 為 private，他人尚未被授權）"
+  ],
+  "outcome": "PUBLISHED_AND_VERIFIED",
+  "verdict": "PUBLISHED_AND_FOUR_LANE_BYTE_EQUAL",
+  "session_model": "claude-opus-5",
+  "session_effort": "high",
+  "readback": {
+    "all_four_body_equal_source_bytewise": true
+  }
+}

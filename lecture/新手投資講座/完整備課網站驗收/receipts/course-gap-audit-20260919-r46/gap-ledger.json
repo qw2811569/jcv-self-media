@@ -1,0 +1,225 @@
+{
+  "ledger_id": "course-gap-audit-20260919-r46",
+  "date": "2026-09-19(Sat)",
+  "auditor": "Claude Fable 5.1 (claude-fable-5-1), dispatched brief; read-only on master and shipped surfaces",
+  "scope": "U01-U70 rows labelled 已落地 whose current evidence does not match the requirement; U24/U25 model-pack; shipped-surface presence check",
+  "baseline": {
+    "local_release": "R46",
+    "vm_release": "R46",
+    "artifact_version": "Version 55 (1789795683-fc86)",
+    "run_all": "41/41 PASS reproduced 2026-09-19 (this audit; log .tmp/gap-audit-r46/run-all.log)",
+    "master_sha256": "e30c308fcdaeefa735c3634949b59cf20e21e406a45d549805517cab94d75233",
+    "shipped_sha256_unchanged": {
+      "classroom.html": "7c1b8b9d90d70018f7a259c17b64ebfdd9e545d99b2e1de9cc6842ad567a61bc",
+      "after-class.html": "b1987478f20fa7e9d9ff46fc2e70a4db32043a9d7fb943c44635123db149dce3",
+      "speaker_notes": "3a234320e928cab2c74daee3f6b1af7b8ea0d520b4ab50cc6c9bb8630f000340"
+    },
+    "note": "run-all step 1 rebuilt artefacts (mtime bumped) but every shipped hash is byte-identical to current-materials-manifest.json; master restored byte-identical after the runner mutation test."
+  },
+  "status_vocabulary": {
+    "OVERSTATED": "matrix label 已落地 but the cited evidence does not satisfy the requirement as written",
+    "INCONSISTENT": "row text contradicts another current document or itself",
+    "RECEIPT_MISSING": "row asserts an action/result with no on-disk receipt",
+    "BOUNDARY_OK": "label acceptable; boundary wording should be tightened",
+    "INFO": "structural observation, no label change proposed"
+  },
+  "findings": [
+    {
+      "id": "F01",
+      "rows": ["U46"],
+      "matrix_status": "已落地",
+      "verdict": "OVERSTATED",
+      "severity": "high",
+      "requirement": "U46 有更新到課程的簡報還有podcast要說的內容嗎",
+      "claim_in_matrix": "course-transfer、industry-map、wednesday handoff；錄音或 Notion 發布仍是另一個流程",
+      "evidence": [
+        {"path": "docs/self-media/podcast/course-transfer-current.md", "anchor": "sha256 90aabec40b626e74869838d90ef1d3f0c3b9217fbccf4110fd8b327be4a84b5b / 13,575 bytes (current)"},
+        {"path": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/podcast-handoff-receipt.json", "anchor": "input.sha256 12f882387e98… / 12,199 bytes; checked_at 2026-09-17T03:47:50Z; actual_builder.status = blocked_before_complete_brief; error = 「episode registry 裡 ep57 不存在；禁止 fallback 奇偶或目錄名」; production_files_written = false"}
+      ],
+      "why_overstated": "The transfer text is R46-current, but the only machine receipt is two days stale (different sha/bytes) and records that the podcast brief builder never consumed it. The boundary wording hides that the consumer is blocked, not merely 'another process'.",
+      "proposed_fix": "Either (a) relabel U46 部分完成 with boundary 「transfer 文字已更新到 R46；podcast brief builder 因 ep57 未登錄而 blocked，receipt 為 09-17 舊 sha」, or (b) register ep57 (podcast side), rerun tools/build-cowork-brief.mjs against the current transfer file, and archive a fresh podcast-handoff-receipt.json whose input.sha256 equals the current file. Add a check in check-final-checklist.mjs: receipt.input.sha256 must equal sha256(course-transfer-current.md).",
+      "commands_run": ["shasum -a 256 podcast/course-transfer-current.md", "cat proof-extension/podcast-handoff-receipt.json"]
+    },
+    {
+      "id": "F02",
+      "rows": ["U41", "U37"],
+      "matrix_status": "U41 已落地 / U37 部分完成",
+      "verdict": "OVERSTATED",
+      "severity": "high",
+      "requirement": "U37/U41 把事情做完…嚴格互審到10/10（owner context = the course)",
+      "claim_in_matrix": "R45 Claude 與 Codex 各自重跑三維度並留下原文收據；owner gate 以兩份收據驗證",
+      "evidence": [
+        {"path": "完整備課網站驗收/receipts/course-gap-audit-20260919-r45/codex-review-r45.md", "anchor": "L50: 「這個 GO 只代表本機互審與驗收程式已達 10/10；整體課程 owner gate 仍應由 U24–U25、U37、U67…決定」"},
+        {"path": "完整備課網站驗收/receipts/course-gap-audit-20260919-r45/claude-report.md", "anchor": "§0 item 3/8: the three defects scored are tracked-asset closure, blob oracle, playwright root — all gate infrastructure"},
+        {"path": "check-owner-requirements.mjs", "anchor": "L317: U41 CLOSED evidence text cites those two receipts"}
+      ],
+      "why_overstated": "Both on-record 10/10 scores are explicitly scoped to the validation programme (gates, mutation tooling, tracked assets). No on-record 10/10 exists for the course content against U01–U70. The owner asked for 10/10 on the course; U41 is closed by scope narrowing.",
+      "proposed_fix": "Relabel U41 「已落地（限驗收程式互審）」 and add a new open row or sub-row 「U41-content：U01–U70 內容層雙方三維評分」 requiring each side to score the shipped surfaces (classroom/after-class/speaker notes) against the requirement text, not the gates. Owner gate: split id 'U41' into 'U41-gates' (CLOSED) and 'U41-content' (OPEN until receipts).",
+      "commands_run": ["sed -n 30,56p codex-review-r45.md", "grep -n U41 check-owner-requirements.mjs"]
+    },
+    {
+      "id": "F03",
+      "rows": ["U11", "U10"],
+      "matrix_status": "已落地",
+      "verdict": "INCONSISTENT",
+      "severity": "medium",
+      "requirement": "U11 保留本人真實投報率背景（寫規模不寫資金）；U24 owner: 「我的績效是翻十一倍」",
+      "claim_in_matrix": "私人講師段保留脈絡，公開教材不把個人績效當保證",
+      "evidence": [
+        {"path": "新手投資講座-講師介紹.html", "anchor": "text: 「投資規模曾達起點約9.2倍，累積投報率+820%」"},
+        {"path": "新手投資講座-雙海報.html", "anchor": "contains 9.2倍/820% (grep)"},
+        {"path": "新手投資講座-招生簡章-2026-09-20.pdf", "anchor": "same sha as 招生簡章-150分鐘-2026-09-14.pdf (8a098c3d…); contains 820%"},
+        {"path": "完整備課網站驗收/2026-09-17-需求再審/owner-prompts.md", "anchor": "## U24: 「否則我的績效是翻十一倍」"}
+      ],
+      "why_overstated": "9.2× (+820%) printed on three outreach assets ≠ 11× spoken by the owner. Neither number carries a source or as-of date in the outreach files. U11 cannot be 'landed' while the printed background contradicts the owner's own statement.",
+      "proposed_fix": "Owner ruling required (product/personal claim, not an LLM decision). Until then add boundary to U10/U11: 「對外印 9.2倍/+820%，本人口述 11 倍；數字與口徑（起點日／截止日／是否含權證）待本人確認」. Add the chosen figure + as-of to check-outreach-facts.mjs facts list so drift is caught.",
+      "commands_run": ["grep -o 資金|規模|投報率 across outreach html", "grep -rl '9.2倍|820%' lecture dir"]
+    },
+    {
+      "id": "F04",
+      "rows": ["U25", "U63"],
+      "matrix_status": "U25 部分完成 / U63 已落地（覆蓋層）",
+      "verdict": "INCONSISTENT",
+      "severity": "medium",
+      "requirement": "row text must agree with the document's own model-status rule (條件橋 ≠ 同窗模型)",
+      "claim_in_matrix": "U25 尚缺欄: 「20方向仍有7個尚無同窗估值」; U63 row + 硬邊界4 + after-class + entry: 「11 個方向待補／沒有同窗估值」",
+      "evidence": [
+        {"path": "完整備課網站驗收/2026-09-18-U01-U70逐項對照.md", "anchor": "row U25 尚缺欄 vs row U63 現行落點 vs section 「目前仍開放的四個硬邊界」 item 4"},
+        {"path": "proof-extension/r18-direction-evidence-matrix-20260918.json", "anchor": "20 directions: 9 statuses start with 已建同窗口模型/已有營運模型; 4 are 「已補X條件橋／其餘同窗待補」; 7 are 待補 with no bridge → 20−9 = 11 without a same-window model; 7 only if the 4 bridge-only directions are counted as estimated"},
+        {"path": "分享教材/after-class.html", "anchor": "text: 「其餘 11 個方向標待補」"}
+      ],
+      "why_overstated": "The '7' silently counts four condition-bridges (台積電/欣興/華城/昇達科) as same-window valuations, which the same document forbids elsewhere (不把條件席說成核心). Two numbers for one fact in one table.",
+      "proposed_fix": "Change U25 尚缺欄 to 「20 方向中 11 個沒有同窗模型（其中 4 個只有條件橋）」. Extend check-doc-counts.mjs with an anchor for 「N 個方向…同窗估值/待補」 so the two writings must agree with the r18 matrix count.",
+      "commands_run": ["node dump r18-direction-evidence-matrix statuses", "grep '7個\\|11個' U01-U70 table"]
+    },
+    {
+      "id": "F05",
+      "rows": ["U31"],
+      "matrix_status": "已落地",
+      "verdict": "RECEIPT_MISSING",
+      "severity": "medium",
+      "requirement": "U31 順便看一下claude的cli要不要更新",
+      "claim_in_matrix": "本機 claude --version 2.1.278；2026-09-19 再跑 claude update，回報 up to date",
+      "evidence": [
+        {"path": "完整備課網站驗收/2026-09-15-產業脈絡/cli-update.json", "anchor": "date 2026-09-15(Tue): 2.1.270 → 2.1.272 — the only cli receipt on disk"},
+        {"path": "(this audit)", "anchor": "claude --version → 2.1.278 (Claude Code), 2026-09-19; no file records the 09-19 `claude update` run or its 'up to date' output"}
+      ],
+      "why_overstated": "The version number is true today, but the asserted 09-19 `claude update` run has no receipt (memory rule: 「已另案追蹤」要有收據 applies to any asserted action). 'up to date' cannot be verified from the tree.",
+      "proposed_fix": "Run `claude update` once (owner machine, state-changing → owner/Codex lane), capture stdout to 完整備課網站驗收/receipts/course-gap-audit-20260919-r46/cli-update-20260919.json with before/after version, or delete the 09-19 claim from U31 and keep only the verified version line.",
+      "commands_run": ["claude --version", "grep -rl 'up to date|claude update' 完整備課網站驗收"]
+    },
+    {
+      "id": "F06",
+      "rows": ["U18"],
+      "matrix_status": "已落地",
+      "verdict": "OVERSTATED",
+      "severity": "medium",
+      "requirement": "U18 分點、集中度與主力下車觀察（先看富邦新店分點…看主力有沒有拋售）",
+      "claim_in_matrix": "籌碼方法段與觀察器；即時分點需當日查",
+      "evidence": [
+        {"path": "分享教材/market-observer.html", "anchor": "keyword counts: 集中度=0, 法人=0, 集保=0, 分點=2 (prose only) — the observer carries no chip/flow data"},
+        {"path": "分享教材/classroom.html", "anchor": "slide 19 (14:35–14:40) = 105 chars: 「南亞：分點線索 → 回查公司 → 追蹤賣出／群創：用籌碼K線看集中度…」; 富邦新店=0, 散戶=0, 下車=0 on the projector"},
+        {"path": "課堂主稿.json#sections[chips].html", "anchor": "「本輪課程資料沒有取得分點進出的資料…課後卡裡我能給的是法人買賣超與集保持股結構」 vs after-class stock-reasoning: 「也沒有取到當日法人買賣超，所以每一檔的籌碼都寫「現場在籌碼K線上自己看」」"}
+      ],
+      "why_overstated": "The row cites the observer as a landing point, but the observer has none of the chip fields; the method exists only as prose (private stageHtml + after-class). Two after-class sentences disagree on whether 法人買賣超 is available (09-16 proxy exists in official-institution-flow-20260916.json; 'same-day' does not). Honest disclosure exists, but the 落點 column is wrong.",
+      "proposed_fix": "Remove 「觀察器」 from U18 落點 (or add a small 09-16 三大法人 proxy table per candidate to market-observer from official-institution-flow-20260916.json). Unify wording: 「三大法人買賣超凍結至 09-16 可給；分點與當日法人不可給」. Optionally add one line with 富邦新店 to chips.stageHtml so the projector segment is not a 105-char placeholder.",
+      "commands_run": ["grep -o 集中度|分點|法人|集保 market-observer.html", "node dump classroom slide 19"]
+    },
+    {
+      "id": "F07",
+      "rows": ["U17", "U16"],
+      "matrix_status": "已落地",
+      "verdict": "BOUNDARY_OK",
+      "severity": "low",
+      "requirement": "U17 群創：下殺是主力獲利了結，應該會馬上回漲；華邦下殺不合理，抱一個月獲利40%",
+      "claim_in_matrix": "chips、stock-reasoning、案例問答",
+      "evidence": [
+        {"path": "分享教材/classroom.html + after-class.html + 奎叔完整備課-2026-09-15.html", "anchor": "了結=0/0/1 (the single private hit is game text), 主力獲利=0/0/0; 群創 is retold as 「有人在承接、題材和人氣也在」(U18's version), the 「主力獲利了結→回漲」 reasoning from U17 is absent on all surfaces"},
+        {"path": "課堂主稿.json#sections[chips].html", "anchor": "華邦 抱一個月 present with 「本人經驗，本輪未做外部對帳」 tag — good"}
+      ],
+      "why_overstated": "Half of U17's stated 群創 reasoning was dropped in the rewrite. Not wrong, but the row claims full coverage.",
+      "proposed_fix": "Add one sentence to chips.html/stageHtml: 「群創那次下殺，我判斷是部分主力獲利了結、不是公司變壞，所以預期會回漲（本人判斷）」 with evidence tag. No gate change needed.",
+      "commands_run": ["grep -o 了結|主力獲利|回漲 on three surfaces"]
+    },
+    {
+      "id": "F08",
+      "rows": ["U04", "U28"],
+      "matrix_status": "已落地",
+      "verdict": "BOUNDARY_OK",
+      "severity": "low",
+      "requirement": "Artifact publish/readback equals current source",
+      "claim_in_matrix": "長／短網址四路 body 去 wrapper 後逐 byte 等於 R46 本機稿",
+      "evidence": [
+        {"path": "完整備課網站驗收/receipts/course-artifact-sync-20260919-r46/native-receipt.json", "anchor": "independence_evidence.issue: no-path reads of long and short URL write to the SAME local filename; A/B = WEAKER witness (inode not captured); C/D with distinct out_dir carry the discriminating power; wrapper 355+15 bytes; all four unwrapped sha = 3a234320…"}
+      ],
+      "why_overstated": "Result is correct (C and D are independent and match), but the row's 「四路」 overstates independence that the receipt itself downgrades to two strong + two weak lanes.",
+      "proposed_fix": "Row wording: 「兩路獨立 path 讀回（C/D）逐 byte 相等；A/B 為同檔名弱證據」. No status change.",
+      "commands_run": ["node dump native-receipt.json independence_evidence/raw_files/platform_wrapper"]
+    },
+    {
+      "id": "F09",
+      "rows": ["U44"],
+      "matrix_status": "已落地（相容別名）",
+      "verdict": "INFO",
+      "severity": "low",
+      "requirement": "把會混淆的檔案記得合併或刪除",
+      "evidence": [
+        {"path": "新手投資講座-招生簡章-150分鐘-2026-09-14.pdf / 新手投資講座-招生簡章-2026-09-20.pdf", "anchor": "identical sha 8a098c3d…; documented alias in manifest.compatibility_aliases"},
+        {"path": "課後延伸-主線與挑戰者.html", "anchor": "410-byte redirect stub to after-class.html#extensions"},
+        {"path": "root", "anchor": "five status docs (收口回報 / U01-U70 / 最終清單複核 / 逐項落地 / 驗收紀錄) each declared authoritative for a different facet"}
+      ],
+      "why_overstated": "Acceptable as documented; listed so the owner sees the residual duplication rather than reading 已落地 as 'nothing duplicated'.",
+      "proposed_fix": "None required. Optional: delete the 410-byte stub if no external link depends on it (check VM access log first).",
+      "commands_run": ["shasum -a 256 root files | uniq -d", "cat 課後延伸-主線與挑戰者.html"]
+    },
+    {
+      "id": "F10",
+      "rows": ["U05", "U57", "U68", "(all)"],
+      "matrix_status": "已落地",
+      "verdict": "INFO",
+      "severity": "structural",
+      "requirement": "the 66/70 count must be an evidence measure, not a label policy",
+      "evidence": [
+        {"path": "check-user-requirements-consistency.mjs", "anchor": "L53-55: expectedPartial hard-coded to '24,25,37,67' (or with 28/4 when drift); L62-66: asserts U24/U25 are 部分完成 AND asserts U23/U27/U49/U61 ARE 已落地"},
+        {"path": "check-owner-requirements.mjs", "anchor": "only U04/U28, U23, U24-U25, U27, U37, U41, U49/U61, U63, U67 have evidence-derived status; the other ~60 rows have no per-row evidence predicate"}
+      ],
+      "why_overstated": "The gate that produces '66 已落地 / 4 部分完成' checks that the labels equal a hard-coded expectation. It cannot flip a row when its evidence weakens (F01, F02, F05, F06 all pass it). '66/70' is therefore a policy output, which is exactly Codex's assumption to challenge.",
+      "proposed_fix": "Keep the label-consistency gate, but add an evidence predicate per 已落地 row that names a file/anchor and a machine check (exists+contains / sha equals / receipt.input.sha == current). Start with the rows in this ledger (U46 receipt sha, U31 receipt date, U18 observer fields, U11 outreach number). Derive the expected partial list from those predicates instead of the literal '24,25,37,67'.",
+      "commands_run": ["sed -n 46,70p check-user-requirements-consistency.mjs", "node check-owner-requirements.mjs"]
+    }
+  ],
+  "u24_u25_model_pack": {
+    "file": "model-pack-40pct-distance.json / .md (runner: compute-40pct-distance.mjs)",
+    "price_date": "2026-09-16(Wed)",
+    "rows": 22,
+    "crosses_40_at_base": ["緯創 +47.05%"],
+    "within_1pct_price_noise": ["華邦電 39.30% (low edge of CB sensitivity; price −0.50%)", "技嘉 39.14% (multiple back-solved from external target; price −0.61%)", "智邦 39.39% (25× research discount; price −0.44%)"],
+    "within_5pct": ["AES-KY 35.64% (price −3.12%)"],
+    "unqualified": ["上詮", "波若威", "創意 (no reliable forward multiple)"],
+    "assessment": "Under the frozen inputs the requirement is arithmetically unsatisfiable: exactly one same-window model crosses 40% unconditionally. Three names sit within 0.6% of the threshold, but each crosses only by (a) a sub-1% price move on a date other than the frozen one, (b) +0.2× on a research multiple, or (c) taking the high edge of a sensitivity range — all three are the definition of cherry-picking. The eleven bridge models already tried in R18 produced one conditional crossing (世芯 at 25×) and seven deeply negative results, so 'model more directions' is not a realistic path either. What would have to change: the price-date policy (refresh to a later dated close with primary+secondary sources), the threshold definition (owner decision, e.g. ≥35% base), or new company guidance that lifts same-window EPS ≥0.5–1.5% for the three near-misses.",
+    "runner_mutation": "comparePrice 183→190 on 緯創 → runner throws 「緯創 recomputed 41.64 != stated 47.05」; master restored byte-identical (sha e30c308f…)."
+  },
+  "shipped_surface_presence": {
+    "legend": "C=classroom.html (32 slides) A=after-class.html H=course-hub.html P=private speaker notes G=game deck (15 scenes)",
+    "ai_human_intro_690_industrial_revolution": {"C": "slides 3-5 (690 ×4, 工業革命 ×3, 煤礦 ×1)", "A": "yes", "P": "yes", "note": "大健康 rebuttal only in A/P (C=0) — acceptable, it is a Q&A"},
+    "industry_to_product_chain_seven_cells": {"C": "slide 4 [fig] + slide 10 [fig]", "A": "#ai seven-cell table", "P": "stageHtml 七格逐格口白", "note": "present"},
+    "four_factor_mapping": {"C": "slide 11 (per-sector 漲缺轉財 line) + slides 12-15 per-stock titles 轉・財 / 漲・缺・財", "A": "×16", "P": "×20", "note": "present; sector-level line on slide 11 is one sentence"},
+    "valuation_teaching_three_rulers": {"C": "slides 22-29 (Yahoo股市 EPS/營收, 證交所 PB 表)", "A": "#three-rulers-walkthrough seven-column table", "note": "public-website path present (U22 satisfied)"},
+    "game_roles_banter_diagram": {"G": "15 scenes; roles = 股民 + 主力/發消息 (老師); scene 11-12 吸籌/派籌 with SVG; 20-sec 互嗆 in 教案 §二", "C": "slide 2 is a 70-char launcher only; 吸籌/派籌 = 0 in classroom deck (lives in game deck)", "note": "present; real-people rehearsal open (U67)"},
+    "timing_150_90": {"C": "150分鐘 ×1; 95分鐘 = 0; slide 1 「今天怎麼走」", "H": "95 分鐘 ×1, 150 分鐘 ×1", "A": "95分鐘 ×1", "arrival": "14:00–16:30 / 150 分鐘 / 14:00–15:35", "note": "timing sums verified: sections 15+7+13+5 | 5+12+7+4+7 = 40+35 = 75 teach + 20 rest = 95"},
+    "traffic_links": {"arrival": "https://maps.app.goo.gl/Bwo4sAcTm2YFM8HJ9 + 輕軌/捷運 steps", "H": "links to arrival.html", "note": "present"},
+    "after_class_package": {"A": "29/29 public extensions rendered, 0 private ids leaked", "C": "slide 32 prints after-class URL", "H": "card", "note": "present"},
+    "podcast_handoff": {"docs": "podcast/course-transfer-current.md (R46 text), industry-map-roadmap.md, wednesday-artifact.md", "receipt": "stale + builder blocked (F01)", "note": "text present, consumption not evidenced"},
+    "chip_method": {"C": "slide 19 = 105 chars", "observer": "no chip fields (F06)", "note": "prose only, honestly disclosed as empty"}
+  },
+  "kept_open_as_required": ["U24", "U25", "U37", "U67"],
+  "artifacts_created_by_this_audit": [
+    "完整備課網站驗收/receipts/course-gap-audit-20260919-r46/claude-report.md",
+    "…/gap-ledger.json",
+    "…/compute-40pct-distance.mjs",
+    "…/model-pack-40pct-distance.json",
+    "…/model-pack-40pct-distance.md",
+    "…/verifier-environment.json"
+  ],
+  "not_done": ["no commit/push", "no VM publish", "no Artifact update", "no master edit", "no new market data fetched (no price refresh beyond 2026-09-16 frozen inputs)", "`claude update` not executed (state-changing on owner machine)"]
+}

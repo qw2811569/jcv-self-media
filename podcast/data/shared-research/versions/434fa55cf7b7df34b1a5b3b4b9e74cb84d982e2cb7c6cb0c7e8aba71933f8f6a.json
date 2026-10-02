@@ -1,0 +1,2081 @@
+{
+  "schema_version": "shared-research/v1",
+  "as_of": "2026-09-13",
+  "sources": [
+    {
+      "id": "ep54/selection-validation-report.json",
+      "path": "ep54/selection-validation-report.json",
+      "sha256": "e3fb54a3de74c26a2b3e834275510993e7160b09379bad905b8c0f6f14dc08dd",
+      "bytes": 236554
+    },
+    {
+      "id": "review/error-ledger.jsonl",
+      "path": "review/error-ledger.jsonl",
+      "sha256": "aec1a1236b99582d1712229e7ec4039541388e26c42f0f29ff7587054715d98c",
+      "bytes": 7785
+    },
+    {
+      "id": "workspace/src/data/companyProfiles.json",
+      "path": "workspace/src/data/companyProfiles.json",
+      "sha256": "14704c0465bb548b5155b7b102fab660e547a8d4a7e41c737eda804ac28399b1",
+      "bytes": 12104
+    },
+    {
+      "id": "產業地圖/data/chains/advanced-packaging.json",
+      "path": "產業地圖/data/chains/advanced-packaging.json",
+      "sha256": "9c2abfde72e2c40bb4647895cb2ea3a81f594790c6b111ee710717e16a46ecbb",
+      "bytes": 19725
+    },
+    {
+      "id": "產業地圖/data/chains/ai-server.json",
+      "path": "產業地圖/data/chains/ai-server.json",
+      "sha256": "180d0b41a91ddcc40d0bd3b40a4946153adeccd0863dfedbf6cd8ed8748b30d1",
+      "bytes": 21659
+    },
+    {
+      "id": "產業地圖/data/chains/hbm.json",
+      "path": "產業地圖/data/chains/hbm.json",
+      "sha256": "57cb61cf7fe2715bee9954d769273edc627c03bde522fad9bd62d4ddedd0275a",
+      "bytes": 17246
+    },
+    {
+      "id": "產業地圖/data/chains/heavy-electrical.json",
+      "path": "產業地圖/data/chains/heavy-electrical.json",
+      "sha256": "38e277b78bcdaa9d8d26ea840df54346f0f51c609972404808930c8a8c0ab88c",
+      "bytes": 20215
+    },
+    {
+      "id": "產業地圖/data/chains/pcb-ccl.json",
+      "path": "產業地圖/data/chains/pcb-ccl.json",
+      "sha256": "15649cdc3e9c6a59fd9435908752a1834ab99ce0ef862e402aa2e1e584a96589",
+      "bytes": 20026
+    },
+    {
+      "id": "產業地圖/data/chains/two-nanometer.json",
+      "path": "產業地圖/data/chains/two-nanometer.json",
+      "sha256": "1295ec26b2e233c1e5ec274b799ad0f9e4c2322e34686b99b75f77691d69e73d",
+      "bytes": 19837
+    },
+    {
+      "id": "產業地圖/data/overview.json",
+      "path": "產業地圖/data/overview.json",
+      "sha256": "867e12d039b88e738e432e7faa8a5fee51795d662a9b340303bba00fe37bd3ea",
+      "bytes": 75831
+    },
+    {
+      "id": "產業地圖/data/valuation.json",
+      "path": "產業地圖/data/valuation.json",
+      "sha256": "d60bfae54b6bfc7c2abdc15a63a371bdf75c674c45bad43efa5eb5b7b05263ab",
+      "bytes": 54950
+    }
+  ],
+  "records": [
+    {
+      "id": "chain:advanced-packaging:pkg-bottleneck-moves",
+      "kind": "industry_research",
+      "as_of": "2026-09-01",
+      "available_on": "2026-09-13",
+      "stock_codes": [
+        "2330",
+        "3711"
+      ],
+      "chain_ids": [
+        "advanced-packaging"
+      ],
+      "status": "source-bounded-inference",
+      "title": "先進封裝",
+      "text": "擴充某一段產能後，瓶頸可能移到載板、材料、測試或良率；波段研究要找下一個卡點，不能把 CoWoS 一詞當全鏈答案。\n原研究類型：inference。來源：TSMC：https://investor.tsmc.com/chinese/encrypt/files/encrypt_file/reports/2026-07/57b65edbfe6e480e74abe202be983ecbde79e934/TSMC%202Q26%20Transcript.pdf；TSMC：https://pr.tsmc.com/english/news/3302",
+      "source_ids": [
+        "產業地圖/data/chains/advanced-packaging.json"
+      ],
+      "window": null,
+      "next_check": "用當期公告、產品曝險與價格期待重新核對，不沿用舊日期當現況。"
+    },
+    {
+      "id": "chain:advanced-packaging:pkg-capacity-gap",
+      "kind": "industry_research",
+      "as_of": "2026-07-16",
+      "available_on": "2026-09-13",
+      "stock_codes": [
+        "2330",
+        "3711"
+      ],
+      "chain_ids": [
+        "advanced-packaging"
+      ],
+      "status": "source-verified",
+      "title": "先進封裝",
+      "text": "台積電於 2026Q2 法說表示後段先進封裝仍有明顯供需缺口，公司持續擴產以縮小差距。\n原研究類型：fact。來源：TSMC：https://investor.tsmc.com/chinese/encrypt/files/encrypt_file/reports/2026-07/57b65edbfe6e480e74abe202be983ecbde79e934/TSMC%202Q26%20Transcript.pdf",
+      "source_ids": [
+        "產業地圖/data/chains/advanced-packaging.json"
+      ],
+      "window": null,
+      "next_check": "用當期公告、產品曝險與價格期待重新核對，不沿用舊日期當現況。"
+    },
+    {
+      "id": "chain:advanced-packaging:pkg-cowos-roadmap",
+      "kind": "industry_research",
+      "as_of": "2026-04-23",
+      "available_on": "2026-09-13",
+      "stock_codes": [
+        "2330",
+        "3711"
+      ],
+      "chain_ids": [
+        "advanced-packaging"
+      ],
+      "status": "source-verified",
+      "title": "先進封裝",
+      "text": "台積電在 2026 技術論壇揭露更大面積 CoWoS 路線圖，2028 年目標可整合約 10 顆大型運算晶粒與 20 組 HBM。\n原研究類型：fact。來源：TSMC：https://pr.tsmc.com/english/news/3302",
+      "source_ids": [
+        "產業地圖/data/chains/advanced-packaging.json"
+      ],
+      "window": null,
+      "next_check": "用當期公告、產品曝險與價格期待重新核對，不沿用舊日期當現況。"
+    },
+    {
+      "id": "chain:ai-server:ai-nvda-dc-q2",
+      "kind": "industry_research",
+      "as_of": "2026-08-26",
+      "available_on": "2026-09-13",
+      "stock_codes": [
+        "2317",
+        "2382",
+        "6669"
+      ],
+      "chain_ids": [
+        "ai-server"
+      ],
+      "status": "source-verified",
+      "title": "AI 伺服器",
+      "text": "NVIDIA 於 FY2027 Q2（日曆 2026 年 4–7 月，季末 2026-07-26）公布資料中心營收 890 億美元，季增 18%；這證明需求已進財報，但不代表每個零組件都同步成長。\n原研究類型：fact。來源：NVIDIA：https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-Financial-Results-for-Second-Quarter-Fiscal-2027/default.aspx；NVIDIA：https://investor.nvidia.com/files/content_files/TRANSCRIPT_-NVIDIA-Corp-NVDA-US-Q2-2027-Earnings-Call-26-August-2026-5_00-PM-ET.pdf",
+      "source_ids": [
+        "產業地圖/data/chains/ai-server.json"
+      ],
+      "window": null,
+      "next_check": "用當期公告、產品曝險與價格期待重新核對，不沿用舊日期當現況。"
+    },
+    {
+      "id": "chain:ai-server:ai-rack-value-shift",
+      "kind": "industry_research",
+      "as_of": "2026-09-01",
+      "available_on": "2026-09-13",
+      "stock_codes": [
+        "2317",
+        "2382",
+        "6669"
+      ],
+      "chain_ids": [
+        "ai-server"
+      ],
+      "status": "source-bounded-inference",
+      "title": "AI 伺服器",
+      "text": "研究焦點應從單顆 GPU 擴到整櫃出貨、網路、電源與液冷，但仍要逐家公司驗證內容價值與毛利，不能把整櫃營收當成整櫃獲利。\n原研究類型：inference。來源：NVIDIA：https://investor.nvidia.com/files/content_files/TRANSCRIPT_-NVIDIA-Corp-NVDA-US-Q2-2027-Earnings-Call-26-August-2026-5_00-PM-ET.pdf；Wistron：https://www.wistron.com/ch/Newsroom/2026-08-04",
+      "source_ids": [
+        "產業地圖/data/chains/ai-server.json"
+      ],
+      "window": null,
+      "next_check": "用當期公告、產品曝險與價格期待重新核對，不沿用舊日期當現況。"
+    },
+    {
+      "id": "chain:ai-server:ai-supply-chain-tight",
+      "kind": "industry_research",
+      "as_of": "2026-08-26",
+      "available_on": "2026-09-13",
+      "stock_codes": [
+        "2317",
+        "2382",
+        "6669"
+      ],
+      "chain_ids": [
+        "ai-server"
+      ],
+      "status": "source-verified",
+      "title": "AI 伺服器",
+      "text": "NVIDIA 管理層表示需求增速仍高於可供應速度，供應受限的展望延伸至 FY2028（公司會計年度，約對應日曆 2027 年 2 月至 2028 年 1 月）；這是公司觀點，不是每個零組件都同樣缺。\n原研究類型：fact。來源：NVIDIA：https://investor.nvidia.com/files/content_files/TRANSCRIPT_-NVIDIA-Corp-NVDA-US-Q2-2027-Earnings-Call-26-August-2026-5_00-PM-ET.pdf",
+      "source_ids": [
+        "產業地圖/data/chains/ai-server.json"
+      ],
+      "window": null,
+      "next_check": "用當期公告、產品曝險與價格期待重新核對，不沿用舊日期當現況。"
+    },
+    {
+      "id": "chain:ai-server:honhai-ai-rack-ramp-q2",
+      "kind": "industry_research",
+      "as_of": "2026-08-12",
+      "available_on": "2026-09-13",
+      "stock_codes": [
+        "2317",
+        "2382",
+        "6669"
+      ],
+      "chain_ids": [
+        "ai-server"
+      ],
+      "status": "source-verified",
+      "title": "AI 伺服器",
+      "text": "鴻海於 2026Q2 法說表示 AI 機櫃持續放量；這是產品級放量敘述，但公告沒有可對帳的 AI 機櫃出貨量、營收或毛利，因此不能把公司整體損益當成 AI 機櫃分部收據。\n原研究類型：fact。來源：Hon Hai：https://www.honhai.com/zh-tw/press-center/press-releases/latest-news/2094",
+      "source_ids": [
+        "產業地圖/data/chains/ai-server.json"
+      ],
+      "window": null,
+      "next_check": "用當期公告、產品曝險與價格期待重新核對，不沿用舊日期當現況。"
+    },
+    {
+      "id": "chain:hbm:hbm-hynix-ramp",
+      "kind": "industry_research",
+      "as_of": "2026-07-29",
+      "available_on": "2026-09-13",
+      "stock_codes": [],
+      "chain_ids": [
+        "hbm"
+      ],
+      "status": "source-verified",
+      "title": "HBM",
+      "text": "SK hynix 於 2026Q2 表示開始大量出貨 HBM4，並規劃在下半年擴充 HBM4 產能。\n原研究類型：fact。來源：SK hynix：https://news.skhynix.com/en/q2-2026-business-results/",
+      "source_ids": [
+        "產業地圖/data/chains/hbm.json"
+      ],
+      "window": null,
+      "next_check": "用當期公告、產品曝險與價格期待重新核對，不沿用舊日期當現況。"
+    },
+    {
+      "id": "chain:hbm:hbm-micron-hbm4",
+      "kind": "industry_research",
+      "as_of": "2026-06-24",
+      "available_on": "2026-09-13",
+      "stock_codes": [],
+      "chain_ids": [
+        "hbm"
+      ],
+      "status": "source-verified",
+      "title": "HBM",
+      "text": "Micron 於 FY2026 Q3（日曆 2026 年 3–5 月，季末 2026-05-28）表示 HBM4 12-high 已量產供貨，並指出記憶體供給何時追上需求仍沒有明確能見度。\n原研究類型：fact。來源：Micron：https://investors.micron.com/news/press-release/2026/Micron-Technology-Inc--Reports-Record-Results-for-the-Third-Quarter-of-Fiscal-2026/default.aspx；Micron：https://s25.q4cdn.com/621799436/files/doc_financials/2026/q3/Q3-FY26-Prepared-Remarks.pdf",
+      "source_ids": [
+        "產業地圖/data/chains/hbm.json"
+      ],
+      "window": null,
+      "next_check": "用當期公告、產品曝險與價格期待重新核對，不沿用舊日期當現況。"
+    },
+    {
+      "id": "chain:hbm:hbm-taiwan-indirect",
+      "kind": "industry_research",
+      "as_of": "2026-09-01",
+      "available_on": "2026-09-13",
+      "stock_codes": [],
+      "chain_ids": [
+        "hbm"
+      ],
+      "status": "source-bounded-inference",
+      "title": "HBM",
+      "text": "研究台灣公司的 HBM 映射時，必須逐案驗設備、材料、測試或封裝的產品曝險；沒有原廠認證、營收占比與量產節奏，就不能只憑 HBM 標籤給同等評價。\n原研究類型：inference。來源：Micron：https://s25.q4cdn.com/621799436/files/doc_financials/2026/q3/Q3-FY26-Prepared-Remarks.pdf；SK hynix：https://news.skhynix.com/en/q2-2026-business-results/",
+      "source_ids": [
+        "產業地圖/data/chains/hbm.json"
+      ],
+      "window": null,
+      "next_check": "用當期公告、產品曝險與價格期待重新核對，不沿用舊日期當現況。"
+    },
+    {
+      "id": "chain:heavy-electrical:grid-backlog-quality",
+      "kind": "industry_research",
+      "as_of": "2026-09-01",
+      "available_on": "2026-09-13",
+      "stock_codes": [
+        "1519",
+        "1513",
+        "1503"
+      ],
+      "chain_ids": [
+        "heavy-electrical"
+      ],
+      "status": "source-bounded-inference",
+      "title": "重電／電網",
+      "text": "重電波段應先看訂單、在手訂單與訂單出貨比，再追轉營收、毛利與現金；只拿多年總預算乘市占會忽略原料、工期與認列風險。\n原研究類型：inference。來源：台灣電力公司：https://hc1.taipower.com.tw/2289/2323/2324/7932/；台灣電力公司：https://service.taipower.com.tw/csr/esg/sustainable/68a7db629ef5f；GE Vernova：https://www.gevernova.com/news/press-releases/ge-vernova-reports-second-quarter-2026-financial-results-raises-2026-financial",
+      "source_ids": [
+        "產業地圖/data/chains/heavy-electrical.json"
+      ],
+      "window": null,
+      "next_check": "用當期公告、產品曝險與價格期待重新核對，不沿用舊日期當現況。"
+    },
+    {
+      "id": "chain:heavy-electrical:grid-iea-demand",
+      "kind": "industry_research",
+      "as_of": "2026-04-16",
+      "available_on": "2026-09-13",
+      "stock_codes": [
+        "1519",
+        "1513",
+        "1503"
+      ],
+      "chain_ids": [
+        "heavy-electrical"
+      ],
+      "status": "source-verified",
+      "title": "重電／電網",
+      "text": "IEA 表示 2025 年資料中心用電增加 17%，預估到 2030 年整體資料中心用電翻倍、AI 型資料中心用電約增至三倍。\n原研究類型：fact。來源：IEA：https://www.iea.org/news/data-centre-electricity-use-surged-in-2025-even-with-tightening-bottlenecks-driving-a-scramble-for-solutions",
+      "source_ids": [
+        "產業地圖/data/chains/heavy-electrical.json"
+      ],
+      "window": null,
+      "next_check": "用當期公告、產品曝險與價格期待重新核對，不沿用舊日期當現況。"
+    },
+    {
+      "id": "chain:heavy-electrical:grid-taipower-resilience",
+      "kind": "industry_research",
+      "as_of": "2022-09-15",
+      "available_on": "2026-09-13",
+      "stock_codes": [
+        "1519",
+        "1513",
+        "1503"
+      ],
+      "chain_ids": [
+        "heavy-electrical"
+      ],
+      "status": "source-verified",
+      "title": "重電／電網",
+      "text": "台電於 2022-09-15 公布十年 5,645 億元強化電網韌性建設計畫，以「力求分散、持續強固、加強防衛」為三大主軸；計畫總額不等於任何單一公司的已得標金額。\n原研究類型：fact。來源：台灣電力公司：https://hc1.taipower.com.tw/2289/2323/2324/7932/",
+      "source_ids": [
+        "產業地圖/data/chains/heavy-electrical.json"
+      ],
+      "window": null,
+      "next_check": "用當期公告、產品曝險與價格期待重新核對，不沿用舊日期當現況。"
+    },
+    {
+      "id": "chain:pcb-ccl:pcb-emc-financial-receipt",
+      "kind": "industry_research",
+      "as_of": "2026-07-29",
+      "available_on": "2026-09-13",
+      "stock_codes": [
+        "2383",
+        "6274",
+        "6213"
+      ],
+      "chain_ids": [
+        "pcb-ccl"
+      ],
+      "status": "source-verified",
+      "title": "PCB／CCL",
+      "text": "台光電已於 2026-07-29 公布 2026Q2 財報；這只能證明財務收據已更新，不能單靠總體數字推導特定 AI 材料產品組合。\n原研究類型：fact。來源：Elite Material：https://www.emctw.com/en-global/investors_news/detail/2026072901/1",
+      "source_ids": [
+        "產業地圖/data/chains/pcb-ccl.json"
+      ],
+      "window": null,
+      "next_check": "用當期公告、產品曝險與價格期待重新核對，不沿用舊日期當現況。"
+    },
+    {
+      "id": "chain:pcb-ccl:pcb-grade-not-sector",
+      "kind": "industry_research",
+      "as_of": "2026-09-01",
+      "available_on": "2026-09-13",
+      "stock_codes": [
+        "2383",
+        "6274",
+        "6213"
+      ],
+      "chain_ids": [
+        "pcb-ccl"
+      ],
+      "status": "source-bounded-inference",
+      "title": "PCB／CCL",
+      "text": "PCB 是過寬的分類；波段要先找出升級到哪個材料等級、哪一種板、哪一個客戶平台，再比較同層公司的轉嫁能力與良率。\n原研究類型：inference。來源：Nittobo：https://www.nittobo.co.jp/eng/ir/pdf/Nittobo_Integrated-Report_2025.pdf；Elite Material：https://www.emctw.com/en-global/investors_news/detail/2026072901/1",
+      "source_ids": [
+        "產業地圖/data/chains/pcb-ccl.json"
+      ],
+      "window": null,
+      "next_check": "用當期公告、產品曝險與價格期待重新核對，不沿用舊日期當現況。"
+    },
+    {
+      "id": "chain:pcb-ccl:pcb-nittobo-ne-demand",
+      "kind": "industry_research",
+      "as_of": "2025-09-30",
+      "available_on": "2026-09-13",
+      "stock_codes": [
+        "2383",
+        "6274",
+        "6213"
+      ],
+      "chain_ids": [
+        "pcb-ccl"
+      ],
+      "status": "source-verified",
+      "title": "PCB／CCL",
+      "text": "Nittobo 同份報告指出，低介電 NE-glass 已用於 AI 伺服器高速交換器主板，相關需求正在快速增加；這是用途與需求證據，不是 T-glass 擴產公告。\n原研究類型：fact。來源：Nittobo：https://www.nittobo.co.jp/eng/ir/pdf/Nittobo_Integrated-Report_2025.pdf",
+      "source_ids": [
+        "產業地圖/data/chains/pcb-ccl.json"
+      ],
+      "window": null,
+      "next_check": "用當期公告、產品曝險與價格期待重新核對，不沿用舊日期當現況。"
+    },
+    {
+      "id": "chain:pcb-ccl:pcb-nittobo-tglass-expansion",
+      "kind": "industry_research",
+      "as_of": "2025-09-30",
+      "available_on": "2026-09-13",
+      "stock_codes": [
+        "2383",
+        "6274",
+        "6213"
+      ],
+      "chain_ids": [
+        "pcb-ccl"
+      ],
+      "status": "source-verified",
+      "title": "PCB／CCL",
+      "text": "Nittobo 於 2025 年 8 月決定擴充先進封裝載板使用的低熱膨脹 T-glass 玻纖布產能，公司預計 FY2026 第四季（Nittobo 會計年度 2026-04-01 至 2027-03-31；日曆 2027 年 1–3 月）投產；這是公司預告，不是已投產事實。\n原研究類型：fact。來源：Nittobo：https://www.nittobo.co.jp/eng/ir/pdf/Nittobo_Integrated-Report_2025.pdf",
+      "source_ids": [
+        "產業地圖/data/chains/pcb-ccl.json"
+      ],
+      "window": null,
+      "next_check": "用當期公告、產品曝險與價格期待重新核對，不沿用舊日期當現況。"
+    },
+    {
+      "id": "chain:two-nanometer:n2-daja-boundary",
+      "kind": "industry_research",
+      "as_of": "2026-06-16",
+      "available_on": "2026-09-13",
+      "stock_codes": [
+        "2330"
+      ],
+      "chain_ids": [
+        "two-nanometer"
+      ],
+      "status": "source-verified",
+      "title": "2 奈米／廠務",
+      "text": "大甲 114 年度年報自述「本公司為台積電合格供應商」，另稱潔淨級產品已「成功打入台積電廠務系統供應鏈」；年報未揭露具名 2nm 廠區、訂單或節點營收。\n原研究類型：fact。來源：大甲永和：https://www.yhmco.com.tw/investor/shareholder/115/114-annual-report.pdf",
+      "source_ids": [
+        "產業地圖/data/chains/two-nanometer.json"
+      ],
+      "window": null,
+      "next_check": "用當期公告、產品曝險與價格期待重新核對，不沿用舊日期當現況。"
+    },
+    {
+      "id": "chain:two-nanometer:n2-daja-mapping",
+      "kind": "industry_research",
+      "as_of": "2026-09-01",
+      "available_on": "2026-09-13",
+      "stock_codes": [
+        "2330"
+      ],
+      "chain_ids": [
+        "two-nanometer"
+      ],
+      "status": "source-bounded-inference",
+      "title": "2 奈米／廠務",
+      "text": "上述年報原文只足以把大甲映射到台積電廣義廠務供應鏈與潔淨級管件／產品角色；未有具名 N2 專案收據前，不能列為 2 奈米直接受惠，維持 mapping-pending。\n原研究類型：inference。來源：大甲永和：https://www.yhmco.com.tw/investor/shareholder/115/114-annual-report.pdf",
+      "source_ids": [
+        "產業地圖/data/chains/two-nanometer.json"
+      ],
+      "window": null,
+      "next_check": "用當期公告、產品曝險與價格期待重新核對，不沿用舊日期當現況。"
+    },
+    {
+      "id": "chain:two-nanometer:n2-euv-capacity",
+      "kind": "industry_research",
+      "as_of": "2026-07-15",
+      "available_on": "2026-09-13",
+      "stock_codes": [
+        "2330"
+      ],
+      "chain_ids": [
+        "two-nanometer"
+      ],
+      "status": "source-verified",
+      "title": "2 奈米／廠務",
+      "text": "ASML 因為先進邏輯（logic）與記憶體（memory）客戶承諾增加，規劃 2027 年把 low-NA EUV 產能在 2026 年約 65 台的基礎上提高 30%。\n原研究類型：fact。來源：ASML：https://www.asml.com/en/news/press-releases/2026/q2-2026-financial-results",
+      "source_ids": [
+        "產業地圖/data/chains/two-nanometer.json"
+      ],
+      "window": null,
+      "next_check": "用當期公告、產品曝險與價格期待重新核對，不沿用舊日期當現況。"
+    },
+    {
+      "id": "chain:two-nanometer:n2-facility-timing",
+      "kind": "industry_research",
+      "as_of": "2026-09-01",
+      "available_on": "2026-09-13",
+      "stock_codes": [
+        "2330"
+      ],
+      "chain_ids": [
+        "two-nanometer"
+      ],
+      "status": "source-bounded-inference",
+      "title": "2 奈米／廠務",
+      "text": "廠務、設備、材料、晶圓代工與封裝的訂單時鐘不同；研究要辨認誰在建廠期收錢、誰在量產期隨晶圓產出量重複收錢。\n原研究類型：inference。來源：TSMC：https://investor.tsmc.com/english/quarterly-results/2026/q2；ASML：https://www.asml.com/en/news/press-releases/2026/q2-2026-financial-results",
+      "source_ids": [
+        "產業地圖/data/chains/two-nanometer.json"
+      ],
+      "window": null,
+      "next_check": "用當期公告、產品曝險與價格期待重新核對，不沿用舊日期當現況。"
+    },
+    {
+      "id": "chain:two-nanometer:n2-revenue-ramp",
+      "kind": "industry_research",
+      "as_of": "2026-07-16",
+      "available_on": "2026-09-13",
+      "stock_codes": [
+        "2330"
+      ],
+      "chain_ids": [
+        "two-nanometer"
+      ],
+      "status": "source-verified",
+      "title": "2 奈米／廠務",
+      "text": "台積電 2026Q2 資料顯示 N2 已占晶圓營收 3%，公司預期 2026Q3 進入陡峭爬坡。\n原研究類型：fact。來源：TSMC：https://investor.tsmc.com/english/quarterly-results/2026/q2",
+      "source_ids": [
+        "產業地圖/data/chains/two-nanometer.json"
+      ],
+      "window": null,
+      "next_check": "用當期公告、產品曝險與價格期待重新核對，不沿用舊日期當現況。"
+    },
+    {
+      "id": "company:advanced-packaging:2330",
+      "kind": "company_research",
+      "as_of": "2026-09-01",
+      "available_on": "2026-09-13",
+      "stock_codes": [
+        "2330"
+      ],
+      "chain_ids": [
+        "advanced-packaging"
+      ],
+      "status": "sourced-research-not-ranking",
+      "title": "台積電 2330｜CoWoS／SoIC 與先進製程共同設計、量產",
+      "text": "研究定位：3DFabric 把前段製程、CoWoS、SoIC 與客戶設計生態串在一起；公司已有量產與整體財務收據，但未拆先進封裝獲利。\n原研究證據：平台級量產與公司整體財務；未拆先進封裝營收、獲利或現金。\n待驗：大尺寸 CoWoS-L 客戶量產、先進封裝產能與利用率、良率及可歸因的經濟效益。\n失效條件：客戶量產延後、擴產後利用率或良率低於原假設。只有整體高效能運算資料時，封裝貢獻保留待驗。\n來源：TSMC：https://3dfabric.tsmc.com/english/dedicatedFoundry/technology/3DFabric.htm；TSMC：https://investor.tsmc.com/chinese/encrypt/files/encrypt_file/reports/2026-07/57b65edbfe6e480e74abe202be983ecbde79e934/TSMC%202Q26%20Transcript.pdf\n研究席位不等於報酬排名；原檢查月份不等於買進月份。",
+      "source_ids": [
+        "產業地圖/data/chains/advanced-packaging.json"
+      ],
+      "window": null,
+      "next_check": "大尺寸 CoWoS-L 客戶量產、先進封裝產能與利用率、良率及可歸因的經濟效益。"
+    },
+    {
+      "id": "company:advanced-packaging:3711",
+      "kind": "company_research",
+      "as_of": "2026-09-01",
+      "available_on": "2026-09-13",
+      "stock_codes": [
+        "3711"
+      ],
+      "chain_ids": [
+        "advanced-packaging"
+      ],
+      "status": "sourced-research-not-ranking",
+      "title": "日月光投控 3711｜封裝測試服務平台與 VIPack 異質整合",
+      "text": "研究定位：封測本業已有規模、獲利與多種 2.5D／3D 技術；310mm 面板級新線仍在產能建置階段。\n原研究證據：新線專案級建置進度＋廣義封測本業公司級財務；不是 AI 面板級營收。\n待驗：310mm 面板級產線是否於 2027H1 如期生產、客戶資格、先進封裝產品占比、稼動與毛利。\n失效條件：新線投產延誤、沒有客戶量產或折舊先到而毛利與現金未到。\n來源：ASE Technology Holding：https://www.sec.gov/Archives/edgar/data/1122411/000095010326011351/dp250868_6k.htm；ASE：https://ase.aseglobal.com/press-room/310x310/\n研究席位不等於報酬排名；原檢查月份不等於買進月份。",
+      "source_ids": [
+        "產業地圖/data/chains/advanced-packaging.json"
+      ],
+      "window": null,
+      "next_check": "310mm 面板級產線是否於 2027H1 如期生產、客戶資格、先進封裝產品占比、稼動與毛利。"
+    },
+    {
+      "id": "company:advanced-packaging:AMKR",
+      "kind": "company_research",
+      "as_of": "2026-09-01",
+      "available_on": "2026-09-13",
+      "stock_codes": [
+        "AMKR"
+      ],
+      "chain_ids": [
+        "advanced-packaging"
+      ],
+      "status": "sourced-research-not-ranking",
+      "title": "Amkor AMKR｜高密度扇出封裝（HDFO）等先進封裝服務，以及美國新廠擴產",
+      "text": "研究定位：財報已揭露「高階產品」分類營收，高密度扇出封裝產能也有客戶協議支持。獲利數據則屬公司整體，尚未單獨拆出高階分類；這個分類也不等於 AI 封裝，仍要看專案實際放量。\n原研究證據：專案級：高密度扇出封裝的客戶協議與產能；分類級：財報「高階產品」營收；公司級：整體獲利，不能直接歸因到高階分類。\n待驗：資料中心高密度扇出封裝專案實際放量、高階產品占比、稼動率、毛利與營運現金。\n失效條件：量產遞延，或高資本支出與負債上升但利用率、毛利與現金未跟上。\n來源：Amkor：https://ir.amkor.com/news-releases/news-release-details/amkor-technology-reports-financial-results-second-quarter-2026；Amkor：https://ir.amkor.com/news-releases/news-release-details/amkor-technology-announces-strategic-partnership-nvidia-expand\n研究席位不等於報酬排名；原檢查月份不等於買進月份。",
+      "source_ids": [
+        "產業地圖/data/chains/advanced-packaging.json"
+      ],
+      "window": null,
+      "next_check": "資料中心高密度扇出封裝專案實際放量、高階產品占比、稼動率、毛利與營運現金。"
+    },
+    {
+      "id": "company:ai-server:2317",
+      "kind": "company_research",
+      "as_of": "2026-09-01",
+      "available_on": "2026-09-13",
+      "stock_codes": [
+        "2317"
+      ],
+      "chain_ids": [
+        "ai-server"
+      ],
+      "status": "sourced-research-not-ranking",
+      "title": "鴻海 2317｜端到端 AI 機櫃整合與全球製造平台",
+      "text": "研究定位：全球製造、關鍵零組件垂直整合到完整機櫃；公司自稱全球最大 AI 伺服器供應商，但沒有同口徑市占分母，故只當規模錨點。\n原研究證據：公司法說表示 AI 機櫃持續放量，但未提供可對帳的 AI 機櫃出貨量、營收或毛利；公司整體損益不能代替題材收據。\n待驗：2026Q3 Vera Rubin 機櫃實際量產與出貨、可辨認營收、毛利、稅前息前折舊攤銷前獲利（EBITDA）與營運現金流；指引只作待驗展望。\n失效條件：新平台量產遞延、出貨未達指引，或 AI 營收增加但毛利與現金流惡化。\n來源：Hon Hai：https://www.honhai.com/zh-tw/press-center/press-releases/latest-news/2094；Hon Hai：https://www.honhai.com/en-us/press-center/press-releases/latest-news/2069\n研究席位不等於報酬排名；原檢查月份不等於買進月份。",
+      "source_ids": [
+        "產業地圖/data/chains/ai-server.json"
+      ],
+      "window": null,
+      "next_check": "2026Q3 Vera Rubin 機櫃實際量產與出貨、可辨認營收、毛利、稅前息前折舊攤銷前獲利（EBITDA）與營運現金流；指引只作待驗展望。"
+    },
+    {
+      "id": "company:ai-server:2382",
+      "kind": "company_research",
+      "as_of": "2026-09-01",
+      "available_on": "2026-09-13",
+      "stock_codes": [
+        "2382"
+      ],
+      "chain_ids": [
+        "ai-server"
+      ],
+      "status": "sourced-research-not-ranking",
+      "title": "廣達 2382｜雲端客戶、伺服器、網路與液冷機櫃整合",
+      "text": "研究定位：QCT 具伺服器、交換器、整合機櫃與液冷產品組合；2026 年月營收快速成長，但官方月營收沒有拆 AI 伺服器。\n原研究證據：題材級只驗到產品與整合能力；月營收是公司級，未拆 AI 伺服器或整櫃。\n待驗：下一次法說的伺服器／AI 產品組合、毛利率、存貨、應收與營運現金流。\n失效條件：已確認的新平台交付延後、訂單下修，或毛利與現金流持續低於原假設。AI 分項未揭露時保留待驗，另查產品證據。\n來源：Quanta：https://www.quantatw.com/quanta/english/investment/financials_ms.aspx；Quanta：https://www.quantatw.com/Quanta/english/product/qci_es.aspx\n研究席位不等於報酬排名；原檢查月份不等於買進月份。",
+      "source_ids": [
+        "產業地圖/data/chains/ai-server.json"
+      ],
+      "window": null,
+      "next_check": "下一次法說的伺服器／AI 產品組合、毛利率、存貨、應收與營運現金流。"
+    },
+    {
+      "id": "company:ai-server:6669",
+      "kind": "company_research",
+      "as_of": "2026-09-01",
+      "available_on": "2026-09-13",
+      "stock_codes": [
+        "6669"
+      ],
+      "chain_ids": [
+        "ai-server"
+      ],
+      "status": "sourced-research-not-ranking",
+      "title": "緯穎 6669｜雲端資料中心 L10／L11 系統與機櫃交付",
+      "text": "研究定位：設計、系統整合與高量機櫃交付範圍涵蓋新一代 GPU／ASIC、液冷與光互連；本頁不用未定義的「業務純度」對三家排名。\n原研究證據：公司級合併營收與獲利；AI 整櫃、代採購與一次性設計開發費對正常化毛利的影響未單獨拆出。\n待驗：2026H2 新平台機櫃交付、剔除代採購與一次性設計開發費後的毛利、產能利用率及營運現金。\n失效條件：擴產未轉出貨、新平台驗證延後，或正常化毛利與現金流下滑。\n來源：Wiwynn：https://www.wiwynn.com/news/wiwynn-reports-second-quarter-2026-financial-results；Wiwynn：https://www.wiwynn.com/news/wiwynn-advances-datacenter-design-at-computex-2026-with-high-power-and-optical-interconnect\n研究席位不等於報酬排名；原檢查月份不等於買進月份。",
+      "source_ids": [
+        "產業地圖/data/chains/ai-server.json"
+      ],
+      "window": null,
+      "next_check": "2026H2 新平台機櫃交付、剔除代採購與一次性設計開發費後的毛利、產能利用率及營運現金。"
+    },
+    {
+      "id": "company:directory:8227",
+      "kind": "company_research",
+      "as_of": "2026-09-13",
+      "available_on": "2026-09-13",
+      "stock_codes": [
+        "8227"
+      ],
+      "chain_ids": [],
+      "status": "sourced-company-classification-not-ranking",
+      "title": "巨有科技 8227｜ASIC設計服務",
+      "text": "巨有科技提供 ASIC／SoC 晶片設計及量產整合服務，為台積電設計中心聯盟成員，服務涵蓋 ASIC Turnkey、CyberShuttle、IP 授權及 APR 實體設計。合作夥伴關係不代表具名客戶訂單，也不能單憑 ASIC 業務認定 CoWoS 營收曝險。\n核對來源：https://www.pgc.com.tw/about/；https://www.andestech.com/tw/合作夥伴/design-service/",
+      "source_ids": [
+        "workspace/src/data/companyProfiles.json"
+      ],
+      "window": null,
+      "next_check": "公司業務分類與具名訂單分開驗；無日期或無來源的其他公司描述留在原處，不升格為共用事實。"
+    },
+    {
+      "id": "company:extension:2327",
+      "kind": "company_research",
+      "as_of": "2026-09-08",
+      "available_on": "2026-09-13",
+      "stock_codes": [
+        "2327"
+      ],
+      "chain_ids": [],
+      "status": "sourced-extension-research-not-current-valuation",
+      "title": "國巨 2327｜國巨：用產品組合看需求從哪裡來",
+      "text": "原研究：產品涵蓋電容、電阻、磁性元件與感測等。2026Q2 官方簡報將 AI 列為成長來源，揭露 AI 占營收 16%；公司同時有其他終端需求。\n競爭力判讀：教學判讀：產品範圍與終端分布提供比較起點。2026Q2 官方將毛利改善連到價格調整與 AI 產品組合，後續要查這些因素能否持續。\n邊界：合併營收包含不同產品與併購範圍；同業增速差需拆有機成長與基期。面額為 2.5 元，股數不能拿資本額除以 10。\n失效條件：若原論點依賴特定產品漲價，後續卻出現同口徑報價回落、需求轉弱且毛利持續受壓，就重估該論點；增速下降本身無法證明成長只來自併購。\n來源：國巨 2026Q2 法說（2026-07-29(Wed)）：https://yageogroup.com/content/Resource%20Library/Financial/YAGEO%202Q26_Earnings%20Conference%20Presentation_CH.pdf\n此筆只承接具日期的公司研究；價格、本益比與估值位置仍須按本次資料更新。",
+      "source_ids": [
+        "產業地圖/data/valuation.json"
+      ],
+      "window": null,
+      "next_check": "2026-09 追八月營收；第三季法說／財報分開核對價格、產品組合、併購影響、毛利與現金。精確發表日期以公司公告為準。"
+    },
+    {
+      "id": "company:extension:2472",
+      "kind": "company_research",
+      "as_of": "2026-09-08",
+      "available_on": "2026-09-13",
+      "stock_codes": [
+        "2472"
+      ],
+      "chain_ids": [],
+      "status": "sourced-extension-research-not-current-valuation",
+      "title": "立隆電 2472｜立隆電：補上鋁質電容這一支",
+      "text": "原研究：官方產品涵蓋鋁電解、導電高分子與混合型電容，也列有雙電層電容。鋁質電容與積層陶瓷電容的材料、製程和用途不同。\n競爭力判讀：教學判讀：針對電源用途比較容量、耐壓、耐溫與使用壽命，再追高規格產品的認證與獲利。這些指標比直接套用 MLCC 漲價故事有用。\n邊界：能用相同財務公式看自家歷史；跨公司合理倍數仍要考慮產品與成長差異。不能把所有電容當成互相替代，也不能把不同產品報價混用。\n失效條件：若原假說依賴高規格電源產品，後續確認訂單縮減、庫存累積且毛利惡化，就重估；月營收季節波動需先區分工作天與出貨時點。\n來源：立隆電官方產品與法說入口：https://www.lelon.com.tw/en/\n此筆只承接具日期的公司研究；價格、本益比與估值位置仍須按本次資料更新。",
+      "source_ids": [
+        "產業地圖/data/valuation.json"
+      ],
+      "window": null,
+      "next_check": "2026-09 追八月營收；第三季法說／財報核對電源等終端需求、產品組合、毛利與庫存。精確日期依公司公告，不能用陶瓷電容的報價代替驗證。"
+    },
+    {
+      "id": "company:extension:2492",
+      "kind": "company_research",
+      "as_of": "2026-09-08",
+      "available_on": "2026-09-13",
+      "stock_codes": [
+        "2492"
+      ],
+      "chain_ids": [],
+      "status": "sourced-extension-research-not-current-valuation",
+      "title": "華新科 2492｜華新科：同為電容電阻，組合可以不同",
+      "text": "原研究：官方產品包括陶瓷電容、電阻、電感，以及射頻濾波器與天線模組。研究時先選同類產品，再對照車用、工業或消費性應用。\n競爭力判讀：教學判讀：可拿電容、電阻與國巨對照，並追車用、工業等認證與產品組合；比較優勢需要同口徑出貨、毛利與客戶黏著度支持。\n邊界：與國巨有重疊產品，也有不同併購與應用範圍。合併營收成長落後另一家，無法單獨推出競爭力下降或應該退出。\n失效條件：若核心產品需求轉弱、客戶庫存升高，且稼動率與毛利資料共同削弱原論點，就重估；僅有跨公司營收增速差時，先補原因。\n來源：華新科官方產品與應用：https://www.passivecomponent.com/\n此筆只承接具日期的公司研究；價格、本益比與估值位置仍須按本次資料更新。",
+      "source_ids": [
+        "產業地圖/data/valuation.json"
+      ],
+      "window": null,
+      "next_check": "2026-09 追八月營收；第三季法說／財報核對各應用需求、稼動率、產品組合與毛利。可比產品的價格或出貨資料到位，再判斷與同業的差距。"
+    },
+    {
+      "id": "company:extension:3081",
+      "kind": "company_research",
+      "as_of": "2026-09-08",
+      "available_on": "2026-09-13",
+      "stock_codes": [
+        "3081"
+      ],
+      "chain_ids": [],
+      "status": "sourced-extension-research-not-current-valuation",
+      "title": "聯亞 3081｜聯亞：先做發光、收光元件的材料",
+      "text": "原研究：以砷化鎵、磷化銦等化合物材料製作磊晶片，應用包含資料中心與通訊。磊晶是先把所需材料層做出來，後面才接元件與模組。\n競爭力判讀：教學判讀：研究重點在材料與磊晶製程能力。要比較量產良率、可交付產能與客戶認證，營收規模只回答其中一部分。\n邊界：產品應用對得上，仍需公司級證據確認特定矽光產品的收入。上游的位置無法直接推出誰先漲、認證最久或獲利最晚。\n失效條件：若核心客戶需求或認證明確撤回，原需求假說重估；若擴產後毛利惡化，先拆價格、良率與折舊成因。價格退出仍按各自交易計畫獨立處理。\n來源：聯亞官方產品與應用：https://www.lmoc.com.tw/\n此筆只承接具日期的公司研究；價格、本益比與估值位置仍須按本次資料更新。",
+      "source_ids": [
+        "產業地圖/data/valuation.json"
+      ],
+      "window": null,
+      "next_check": "2026-09 追八月營收與公司公告；2026 年第三季法說／財報核對產品組合、毛利與擴產進度，精確日期依公司公告。產能增加要接上稼動率、良率與折舊。"
+    },
+    {
+      "id": "company:extension:3363",
+      "kind": "company_research",
+      "as_of": "2026-09-08",
+      "available_on": "2026-09-13",
+      "stock_codes": [
+        "3363"
+      ],
+      "chain_ids": [],
+      "status": "sourced-extension-research-not-current-valuation",
+      "title": "上詮 3363｜上詮：讓光纖與晶片精準對接",
+      "text": "原研究：官網技術資料列出保偏光纜、光纖陣列與多芯連接，並說明矽光積體電路與共同封裝光學的應用。像把很多條很細的光路，準確對到接頭。\n競爭力判讀：教學判讀：精密對位與量產一致性是值得追的能力；從技術可行走到大批交貨，要核對認證、良率與量產成本。\n邊界：技術頁能證明產品方向，無法代替已接訂單或題材營收。本次官方沒有有效正本益比，先把可持續獲利與現金流查清楚。\n失效條件：若原假說約定的量產期限逾期，且公司確認延後，調降該假說；核心認證取消則重估。單月營收起伏或缺正本益比，均不能單獨代替交易退出規則。\n來源：上詮官方矽光與光纖技術：https://www.foci.com.tw/en-gb/index.php?article_id=1&route=newsblog/tcly_article\n此筆只承接具日期的公司研究；價格、本益比與估值位置仍須按本次資料更新。",
+      "source_ids": [
+        "產業地圖/data/valuation.json"
+      ],
+      "window": null,
+      "next_check": "2026-09 追八月營收；再查第三季是否有公司確認的量產與出貨資料。第三季財報核對毛利、費用與損平進度；未分拆產品時，營收只作旁證。"
+    },
+    {
+      "id": "company:extension:6442",
+      "kind": "company_research",
+      "as_of": "2026-09-08",
+      "available_on": "2026-09-13",
+      "stock_codes": [
+        "6442"
+      ],
+      "chain_ids": [],
+      "status": "sourced-extension-research-not-current-valuation",
+      "title": "光聖 6442｜光聖：把連接件做成可用的傳輸產品",
+      "text": "原研究：公司全名光紅建聖，品牌 EZconn。官方產品包括光纖連接器、主動光纜與射頻連接元件；光學與射頻是不同產品線。\n競爭力判讀：教學判讀：從連接元件到組件的產品廣度，是比較切點；實際競爭力要看認證、交貨品質、產品組合與獲利，不能只數產品目錄。\n邊界：合併營收同時包含不同產品，不能整包視為矽光子收入。未揭露細分資料代表歸因仍待驗，沒有自動構成壞消息。\n失效條件：若原先確認的核心訂單取消或交付品質明顯惡化，重估原論點；到事前約定期限仍無支持文件，可調降假說信心。缺少產品拆分本身不直接下退出指令。\n來源：光紅建聖官方產品（EZconn）：https://www.ezconn.com/en\n此筆只承接具日期的公司研究；價格、本益比與估值位置仍須按本次資料更新。",
+      "source_ids": [
+        "產業地圖/data/valuation.json"
+      ],
+      "window": null,
+      "next_check": "2026-09 追八月營收；第三季法說／財報查光學、射頻產品的可比揭露與毛利。若未拆分，以公司級趨勢追蹤並保留題材歸因的未知。"
+    },
+    {
+      "id": "company:hbm:000660.KS",
+      "kind": "company_research",
+      "as_of": "2026-09-01",
+      "available_on": "2026-09-13",
+      "stock_codes": [
+        "000660.KS"
+      ],
+      "chain_ids": [
+        "hbm"
+      ],
+      "status": "sourced-research-not-ranking",
+      "title": "SK hynix 000660.KS｜HBM4 大量出貨與 HBM4E 資格推進",
+      "text": "研究定位：HBM4 已於 2026Q2 開始大量出貨，HBM4E 也已送樣；公司自稱 HBM 領先地位，但本頁不把公司說法改寫成市占第一。\n原研究證據：產品級 HBM4 大量出貨與 HBM4E 送樣；未拆 HBM4 獨立營收或獲利。\n待驗：HBM4 實際出貨、良率／成本、可辨認的 HBM 營收，以及 HBM4E 客戶資格。\n失效條件：2026 年下半年產量或良率未如預期爬升、HBM4E 認證延後。廣義記憶體長約仍需另驗 HBM 範圍。\n來源：SK hynix：https://news.skhynix.com/en/q2-2026-business-results/\n研究席位不等於報酬排名；原檢查月份不等於買進月份。",
+      "source_ids": [
+        "產業地圖/data/chains/hbm.json"
+      ],
+      "window": null,
+      "next_check": "HBM4 實際出貨、良率／成本、可辨認的 HBM 營收，以及 HBM4E 客戶資格。"
+    },
+    {
+      "id": "company:hbm:005930.KS",
+      "kind": "company_research",
+      "as_of": "2026-09-01",
+      "available_on": "2026-09-13",
+      "stock_codes": [
+        "005930.KS"
+      ],
+      "chain_ids": [
+        "hbm"
+      ],
+      "status": "sourced-research-not-ranking",
+      "title": "Samsung Electronics 005930.KS｜HBM4 商業出貨、HBM4E 送樣與記憶體製程整合",
+      "text": "研究定位：HBM4 已商業出貨且 2026Q2 銷售擴大，HBM4E 送樣推進；同時具記憶體與晶圓代工整合能力，但沒有 HBM 獨立營收。\n原研究證據：產品級 HBM4 商業出貨與 HBM4E 送樣＋公司級記憶體損益；未拆 HBM 營收。\n待驗：HBM4E 樣品轉量產客戶、HBM 銷售目標達成度、產量、良率與功耗表現。\n失效條件：HBM 銷售未達公司目標、HBM4E 未通過資格，或量產與功耗問題使客戶延後採用。\n來源：Samsung Electronics：https://news.samsung.com/global/samsung-ships-industry-first-commercial-hbm4-with-ultimate-performance-for-ai-computing；Samsung Electronics：https://news.samsung.com/global/samsung-electronics-announces-second-quarter-2026-results\n研究席位不等於報酬排名；原檢查月份不等於買進月份。",
+      "source_ids": [
+        "產業地圖/data/chains/hbm.json"
+      ],
+      "window": null,
+      "next_check": "HBM4E 樣品轉量產客戶、HBM 銷售目標達成度、產量、良率與功耗表現。"
+    },
+    {
+      "id": "company:hbm:MU",
+      "kind": "company_research",
+      "as_of": "2026-09-01",
+      "available_on": "2026-09-13",
+      "stock_codes": [
+        "MU"
+      ],
+      "chain_ids": [
+        "hbm"
+      ],
+      "status": "sourced-research-not-ranking",
+      "title": "Micron MU｜HBM4 高量出貨與可辨認的產品營收",
+      "text": "研究定位：HBM4 已在主要客戶平台大量出貨，且公司揭露超過 10 億美元 HBM4 營收；數字可讀性高於只給公司整體記憶體成長。\n原研究證據：產品級 HBM4 大量出貨與逾 10 億美元營收，是三家中最可直接辨認的收據。\n待驗：其他客戶由樣品轉正式量產、後續 HBM4 營收、毛利與 2027 HBM4E 量產進度。\n失效條件：主要客戶集中度過高、其他資格未通過，或 HBM4／HBM4E 良率與進度低於預期。\n來源：Micron：https://s25.q4cdn.com/621799436/files/doc_financials/2026/q3/Q3-FY26-Prepared-Remarks.pdf；Micron：https://investors.micron.com/news/press-release/2026/Micron-Technology-Inc--Reports-Record-Results-for-the-Third-Quarter-of-Fiscal-2026/default.aspx\n研究席位不等於報酬排名；原檢查月份不等於買進月份。",
+      "source_ids": [
+        "產業地圖/data/chains/hbm.json"
+      ],
+      "window": null,
+      "next_check": "其他客戶由樣品轉正式量產、後續 HBM4 營收、毛利與 2027 HBM4E 量產進度。"
+    },
+    {
+      "id": "company:heavy-electrical:1503",
+      "kind": "company_research",
+      "as_of": "2026-09-01",
+      "available_on": "2026-09-13",
+      "stock_codes": [
+        "1503"
+      ],
+      "chain_ids": [
+        "heavy-electrical"
+      ],
+      "status": "sourced-research-not-ranking",
+      "title": "士電 1503｜變壓器、配電盤、開關與自動化綜合平台",
+      "text": "研究定位：具超高壓變壓器實績與多品類整合能力，年報也揭露北美訂單比重；但同口徑在手訂單可讀性弱於前兩者。\n原研究證據：綜合重電公司級營收與北美訂單比重；同口徑品類在手訂單未完整拆分。\n待驗：2026Q3 重電分部營收／毛利、北美占比、正式大單與產能投資。\n失效條件：北美拓展或重電利潤率低於原假設，正式訂單取消或交付延後。缺分部揭露時保留待驗，另找訂單與交付資料。\n來源：Shihlin Electric：https://cht.seec.com.tw/WebTools/FilesDownload.ashx?Siteid=10&Mmmid=707071121267606321&fd=Downloads_NFiles&RD=2&pname=%e5%a3%ab%e9%9b%bb114%e5%b9%b4%e5%a0%b1-%e4%b8%ad%e6%96%87%e7%89%88-%e4%b8%8a%e5%82%b3%e5%ae%9a%e6%a1%88%e7%89%88.pdf；Shihlin Electric：https://www.seec.com.tw/Content/Messagess/contents.aspx?MSID=655607561252543643&MmmID=655355404315571636&SiteID=10\n研究席位不等於報酬排名；原檢查月份不等於買進月份。",
+      "source_ids": [
+        "產業地圖/data/chains/heavy-electrical.json"
+      ],
+      "window": null,
+      "next_check": "2026Q3 重電分部營收／毛利、北美占比、正式大單與產能投資。"
+    },
+    {
+      "id": "company:heavy-electrical:1513",
+      "kind": "company_research",
+      "as_of": "2026-09-01",
+      "available_on": "2026-09-13",
+      "stock_codes": [
+        "1513"
+      ],
+      "chain_ids": [
+        "heavy-electrical"
+      ],
+      "status": "sourced-research-not-ranking",
+      "title": "中興電 1513｜台灣 GIS 設備、工程與長週期在手訂單",
+      "text": "研究定位：公司 2026 法說自述 GIS 在台電與非台電體系具高市占，並揭露在手訂單；本頁保留「公司自述」標籤，不改寫成外部排名。\n原研究證據：GIS 子品類公司自述市占與在手訂單＋電機能源部門財務。\n待驗：季度在手訂單、電機能源部門營收／營利率、產能提升與工程進度。\n失效條件：在手訂單下降或長期不轉收入、工程延遲，或產能改善未反映在毛利。\n來源：Chung-Hsin Electric and Machinery：https://www.chem.com.tw/Upload/file_202604230059471.pdf\n研究席位不等於報酬排名；原檢查月份不等於買進月份。",
+      "source_ids": [
+        "產業地圖/data/chains/heavy-electrical.json"
+      ],
+      "window": null,
+      "next_check": "季度在手訂單、電機能源部門營收／營利率、產能提升與工程進度。"
+    },
+    {
+      "id": "company:heavy-electrical:1519",
+      "kind": "company_research",
+      "as_of": "2026-09-01",
+      "available_on": "2026-09-13",
+      "stock_codes": [
+        "1519"
+      ],
+      "chain_ids": [
+        "heavy-electrical"
+      ],
+      "status": "sourced-research-not-ranking",
+      "title": "華城 1519｜超高壓變壓器、出口與完整發輸配產品線",
+      "text": "研究定位：公司簡報自述具國內唯一 500kV 級變壓器能力，外銷與新廠擴產同時推進；這是變壓器品類樣本，不是重電全品類第一。\n原研究證據：變壓器品類出口與新產能＋公司級營收、毛利與現金。\n待驗：2026Q3 出口／變壓器收入與毛利、新廠產出、在手訂單與取消狀況。\n失效條件：投產延後、外銷占比或毛利轉弱，或新增產能沒有訂單支撐。\n來源：Fortune Electric：https://www.fortune.com.tw/tw/attached/investor/114%E5%B9%B4FE%E6%B3%95%E8%AA%AA%E6%9C%83%E7%B0%A1%E5%A0%B1-%E4%B8%AD.pdf；Fortune Electric：https://www.fortune.com.tw/tw/Investor_news.aspx\n研究席位不等於報酬排名；原檢查月份不等於買進月份。",
+      "source_ids": [
+        "產業地圖/data/chains/heavy-electrical.json"
+      ],
+      "window": null,
+      "next_check": "2026Q3 出口／變壓器收入與毛利、新廠產出、在手訂單與取消狀況。"
+    },
+    {
+      "id": "company:pcb-ccl:2383",
+      "kind": "company_research",
+      "as_of": "2026-09-01",
+      "available_on": "2026-09-13",
+      "stock_codes": [
+        "2383"
+      ],
+      "chain_ids": [
+        "pcb-ccl"
+      ],
+      "status": "sourced-research-not-ranking",
+      "title": "台光電 2383｜高階 CCL／Prepreg 與低損耗材料平台",
+      "text": "研究定位：2026Q2 同組營收規模最大；公司簡報自述 2025 年基板材料營收全球第一與 16% 市占，另具跨區產能，但市場排名仍保留公司自述標籤。\n原研究證據：公司級 2026Q2 營收、獲利與現金＋產品組合；不是單一 AI 高階 CCL 獨立損益。\n待驗：下一季基礎建設應用占比、毛利／營益率、應收、存貨、擴產時程與自由現金流。\n失效條件：高階營收停滯、毛利未跟上，或營運資金增幅持續高於銷售。\n來源：Elite Material：https://www.emctw.com/en-global/investors_news/detail/2026072901/1；Elite Material：https://www.emctw.com/upload/media/New_Investors/Financial_Information/Presentation_Materials/EN/115/Investor%20Conference%20Presentation_20260729%20final%20EN.pdf\n研究席位不等於報酬排名；原檢查月份不等於買進月份。",
+      "source_ids": [
+        "產業地圖/data/chains/pcb-ccl.json"
+      ],
+      "window": null,
+      "next_check": "下一季基礎建設應用占比、毛利／營益率、應收、存貨、擴產時程與自由現金流。"
+    },
+    {
+      "id": "company:pcb-ccl:6213",
+      "kind": "company_research",
+      "as_of": "2026-09-01",
+      "available_on": "2026-09-13",
+      "stock_codes": [
+        "6213"
+      ],
+      "chain_ids": [
+        "pcb-ccl"
+      ],
+      "status": "sourced-research-not-ranking",
+      "title": "聯茂 6213｜基礎建設應用 CCL 與 M2–M9 材料升級",
+      "text": "研究定位：2026Q2 同組營收規模第三；官方簡報顯示基礎建設應用為主要應用並布局更高階材料與泰國產能。\n原研究證據：公司級 2026Q2 營收＋基礎建設應用應用與 M2–M9 產品藍圖；M9 量產營收未拆。\n待驗：基礎建設應用占比、M9 實際銷售、泰國廠稼動、毛利與自由現金流。\n失效條件：基礎建設應用成長降速、高階產品只有樣品沒有量產，或毛利改善無法維持。\n來源：ITEQ：https://www.iteqcorp.com/wp-content/uploads/2026/08/2026-Aug_ITEQ_IR-Presentation-ENG.pdf；ITEQ：https://www.iteqcorp.com/investor-relations/monthly-revenues/?lang=en\n研究席位不等於報酬排名；原檢查月份不等於買進月份。",
+      "source_ids": [
+        "產業地圖/data/chains/pcb-ccl.json"
+      ],
+      "window": null,
+      "next_check": "基礎建設應用占比、M9 實際銷售、泰國廠稼動、毛利與自由現金流。"
+    },
+    {
+      "id": "company:pcb-ccl:6274",
+      "kind": "company_research",
+      "as_of": "2026-09-01",
+      "available_on": "2026-09-13",
+      "stock_codes": [
+        "6274"
+      ],
+      "chain_ids": [
+        "pcb-ccl"
+      ],
+      "status": "sourced-research-not-ranking",
+      "title": "台燿 6274｜高階低損耗 CCL、Prepreg 與高層數壓合",
+      "text": "研究定位：2026Q2 同組營收規模第二；官方法說揭露 ELL／SLL 與 VLL／LL 已是主要產品組合，並布局泰國產能。\n原研究證據：公司級 2026Q2 營收與產品組合；高階材料等級對毛利與現金的獨立貢獻仍待驗證。\n待驗：下一季 ELL／SLL 產品組合、毛利、稼動率、泰國產能進度與營運現金流。\n失效條件：高階產品組合停升、平均售價無法轉嫁原料，或海外產能利用率與毛利不如預期。\n來源：Taiwan Union Technology：https://www.tuc.com.tw/en-us/corporate/id/133；Taiwan Union Technology：https://www.tuc.com.tw/en-us/products4\n研究席位不等於報酬排名；原檢查月份不等於買進月份。",
+      "source_ids": [
+        "產業地圖/data/chains/pcb-ccl.json"
+      ],
+      "window": null,
+      "next_check": "下一季 ELL／SLL 產品組合、毛利、稼動率、泰國產能進度與營運現金流。"
+    },
+    {
+      "id": "company:two-nanometer:005930.KS",
+      "kind": "company_research",
+      "as_of": "2026-09-01",
+      "available_on": "2026-09-13",
+      "stock_codes": [
+        "005930.KS"
+      ],
+      "chain_ids": [
+        "two-nanometer"
+      ],
+      "status": "sourced-research-not-ranking",
+      "title": "Samsung Electronics 005930.KS｜第二代 2nm 行動產品量產，以及高效能運算的設計合作案",
+      "text": "研究定位：2026Q2 官方揭露已有 2nm 高效能運算設計合作案，並規劃 2026H2 擴大第二代 2nm 行動產品量產。\n原研究證據：晶圓代工專案級：2nm 高效能運算設計合作案與 2026H2 量產規畫；不是訂單、出貨或節點營收。\n待驗：2nm 實際出貨／營收、良率、重大客戶產品量產與晶圓代工損益。\n失效條件：2026H2 產能爬坡延遲、設計案取消，或良率與獲利低於原假設。節點財務未揭露時保留待驗。\n來源：Samsung Electronics：https://news.samsung.com/global/samsung-electronics-announces-second-quarter-2026-results\n研究席位不等於報酬排名；原檢查月份不等於買進月份。",
+      "source_ids": [
+        "產業地圖/data/chains/two-nanometer.json"
+      ],
+      "window": null,
+      "next_check": "2nm 實際出貨／營收、良率、重大客戶產品量產與晶圓代工損益。"
+    },
+    {
+      "id": "company:two-nanometer:2330",
+      "kind": "company_research",
+      "as_of": "2026-09-01",
+      "available_on": "2026-09-13",
+      "stock_codes": [
+        "2330"
+      ],
+      "chain_ids": [
+        "two-nanometer"
+      ],
+      "status": "sourced-research-not-ranking",
+      "title": "台積電 2330｜N2 高量產、節點營收與後續 N2P／A16 路線",
+      "text": "研究定位：三者中唯一已有明確節點營收占比的直接收據；N2 已量產且 2026Q2 占晶圓營收 3%。\n原研究證據：晶圓代工節點級：N2 量產與 2026Q2 晶圓營收占比 3%，但客戶與單節點獲利未拆。\n待驗：2026Q3／Q4 N2 營收占比、毛利稀釋、良率、產能與 N2P／A16 量產節奏。\n失效條件：N2 占比停止提升、良率／成本惡化，或 N2P／A16 排程延後。\n來源：TSMC：https://investor.tsmc.com/english/quarterly-results/2026/q2\n研究席位不等於報酬排名；原檢查月份不等於買進月份。",
+      "source_ids": [
+        "產業地圖/data/chains/two-nanometer.json"
+      ],
+      "window": null,
+      "next_check": "2026Q3／Q4 N2 營收占比、毛利稀釋、良率、產能與 N2P／A16 量產節奏。"
+    },
+    {
+      "id": "company:two-nanometer:INTC",
+      "kind": "company_research",
+      "as_of": "2026-09-01",
+      "available_on": "2026-09-13",
+      "stock_codes": [
+        "INTC"
+      ],
+      "chain_ids": [
+        "two-nanometer"
+      ],
+      "status": "sourced-research-not-ranking",
+      "title": "Intel INTC｜18A／18A-P 與美國先進製程平台",
+      "text": "研究定位：Intel 18A 已進生產、18A-P 進風險試產；自有產品量產證明製程可用，但不能等同外部晶圓代工商業成功。\n原研究證據：自有產品級 18A 生產＋18A-P 風險試產；外部晶圓代工客戶、營收與獲利仍待驗。\n待驗：18A-P 外部客戶、量產定案投片、外部晶圓代工營收／毛利與良率。\n失效條件：外部採用持續缺席、18A-P 延誤，或資本投入只有內部產品、無法轉成晶圓代工收入。\n來源：Intel：https://www.intc.com/filings-reports/all-sec-filings/content/0000050863-26-000155/q226earningsrelease.htm；Intel Foundry：https://www.intel.com/content/www/us/en/newsroom/news/corporate/intel-foundry-details-process-milestones-future-innovation-at-vlsi-symposium.html\n研究席位不等於報酬排名；原檢查月份不等於買進月份。",
+      "source_ids": [
+        "產業地圖/data/chains/two-nanometer.json"
+      ],
+      "window": null,
+      "next_check": "18A-P 外部客戶、量產定案投片、外部晶圓代工營收／毛利與良率。"
+    },
+    {
+      "id": "lesson:EP32-記憶體",
+      "kind": "lesson",
+      "as_of": "2026-07-03",
+      "available_on": "2026-09-13",
+      "stock_codes": [],
+      "chain_ids": [],
+      "status": "reviewed-classification-only",
+      "title": "研究教訓｜P4",
+      "text": "既有檢討曾記錄此類研究問題。重新比較同族個股的差異、原預測窗口、反例及基準；完整證據留在原檢討帳。方法提醒不等於新交易規則，也不能據此計算勝率。",
+      "source_ids": [
+        "review/error-ledger.jsonl"
+      ],
+      "window": null,
+      "next_check": "核對原檢討及當期原料，寫採用或反駁理由；不自動調參。"
+    },
+    {
+      "id": "lesson:EP34-上櫃半導體",
+      "kind": "lesson",
+      "as_of": "2026-07-11",
+      "available_on": "2026-09-13",
+      "stock_codes": [],
+      "chain_ids": [],
+      "status": "reviewed-classification-only",
+      "title": "研究教訓｜P1",
+      "text": "既有檢討曾記錄此類研究問題。重新比較同族個股的差異、原預測窗口、反例及基準；完整證據留在原檢討帳。方法提醒不等於新交易規則，也不能據此計算勝率。",
+      "source_ids": [
+        "review/error-ledger.jsonl"
+      ],
+      "window": null,
+      "next_check": "核對原檢討及當期原料，寫採用或反駁理由；不自動調參。"
+    },
+    {
+      "id": "lesson:EP34-記憶體",
+      "kind": "lesson",
+      "as_of": "2026-07-11",
+      "available_on": "2026-09-13",
+      "stock_codes": [],
+      "chain_ids": [],
+      "status": "reviewed-classification-only",
+      "title": "研究教訓｜P1",
+      "text": "既有檢討曾記錄此類研究問題。重新比較同族個股的差異、原預測窗口、反例及基準；完整證據留在原檢討帳。方法提醒不等於新交易規則，也不能據此計算勝率。",
+      "source_ids": [
+        "review/error-ledger.jsonl"
+      ],
+      "window": null,
+      "next_check": "核對原檢討及當期原料，寫採用或反駁理由；不自動調參。"
+    },
+    {
+      "id": "lesson:EP34-金融",
+      "kind": "lesson",
+      "as_of": "2026-07-11",
+      "available_on": "2026-09-13",
+      "stock_codes": [],
+      "chain_ids": [],
+      "status": "reviewed-classification-only",
+      "title": "研究教訓｜P2",
+      "text": "既有檢討曾記錄此類研究問題。重新比較同族個股的差異、原預測窗口、反例及基準；完整證據留在原檢討帳。方法提醒不等於新交易規則，也不能據此計算勝率。",
+      "source_ids": [
+        "review/error-ledger.jsonl"
+      ],
+      "window": null,
+      "next_check": "核對原檢討及當期原料，寫採用或反駁理由；不自動調參。"
+    },
+    {
+      "id": "lesson:EP52-pilot-method-publication-availability",
+      "kind": "lesson",
+      "as_of": "2026-09-07",
+      "available_on": "2026-09-13",
+      "stock_codes": [],
+      "chain_ids": [],
+      "status": "reviewed-classification-only",
+      "title": "研究教訓｜研究方法",
+      "text": "既有檢討曾記錄此類研究問題。重新比較同族個股的差異、原預測窗口、反例及基準；完整證據留在原檢討帳。方法提醒不等於新交易規則，也不能據此計算勝率。",
+      "source_ids": [
+        "review/error-ledger.jsonl"
+      ],
+      "window": null,
+      "next_check": "核對原檢討及當期原料，寫採用或反駁理由；不自動調參。"
+    },
+    {
+      "id": "lesson:EP52-pilot-method-small-sample",
+      "kind": "lesson",
+      "as_of": "2026-09-07",
+      "available_on": "2026-09-13",
+      "stock_codes": [],
+      "chain_ids": [],
+      "status": "reviewed-classification-only",
+      "title": "研究教訓｜研究方法",
+      "text": "既有檢討曾記錄此類研究問題。重新比較同族個股的差異、原預測窗口、反例及基準；完整證據留在原檢討帳。方法提醒不等於新交易規則，也不能據此計算勝率。",
+      "source_ids": [
+        "review/error-ledger.jsonl"
+      ],
+      "window": null,
+      "next_check": "核對原檢討及當期原料，寫採用或反駁理由；不自動調參。"
+    },
+    {
+      "id": "outcome:EP40-2317",
+      "kind": "selection_outcome",
+      "as_of": "2026-09-11",
+      "available_on": "2026-09-13",
+      "stock_codes": [
+        "2317"
+      ],
+      "chain_ids": [],
+      "status": "historical-excluded",
+      "title": "鴻海 2317｜EP40-2317",
+      "text": "{\"stance\":\"退溫後重新續強\",\"profile\":\"quadrants-v2.q2-high-hold@1\",\"threshold\":{\"metric\":\"excess_return_vs_taiex_pp\",\"hit\":\"excess > +2 且 法人 confirmation 成立\",\"partial\":\"-2 <= excess <= +2，或 excess > +2 但 confirmation 未成立\",\"miss\":\"excess < -2\"},\"rule_version\":\"v2-2026-07-21\",\"baseline_verdict\":\"中\",\"final_verdict\":\"中\",\"exclusion_reason\":\"ISSUANCE_PROFILE_MISMATCH\",\"publication_timing\":\"RECORDED_BEFORE_WINDOW_NOT_EXTERNALLY_REVERIFIED\",\"outcome_metric_values\":null,\"limitation\":\"原週頻分類結果；不是成交回測、不是60日績效、不是當前交易指令。\"}",
+      "source_ids": [
+        "ep54/selection-validation-report.json"
+      ],
+      "window": {
+        "start": "2026-07-27",
+        "end": "2026-07-31",
+        "basis": "quadrants-v2.q2-high-hold@1"
+      },
+      "next_check": "核對原主張與反例；保持原評分尺，不挑贏家重新算勝率。"
+    },
+    {
+      "id": "outcome:EP40-2880",
+      "kind": "selection_outcome",
+      "as_of": "2026-09-11",
+      "available_on": "2026-09-13",
+      "stock_codes": [
+        "2880"
+      ],
+      "chain_ids": [],
+      "status": "historical-comparable",
+      "title": "華南金 2880｜EP40-2880",
+      "text": "{\"stance\":\"背離不當佈局\",\"profile\":\"quadrants-v2.q4-divergence-avoid@1\",\"threshold\":{\"metric\":\"excess_return_vs_taiex_pp\",\"hit\":\"excess < -2\",\"partial\":\"-2 <= excess <= +2\",\"miss\":\"excess > +2\"},\"rule_version\":\"v2-2026-07-21\",\"baseline_verdict\":\"失準\",\"final_verdict\":\"失準\",\"exclusion_reason\":null,\"publication_timing\":\"RECORDED_BEFORE_WINDOW_NOT_EXTERNALLY_REVERIFIED\",\"outcome_metric_values\":null,\"limitation\":\"原週頻分類結果；不是成交回測、不是60日績效、不是當前交易指令。\"}",
+      "source_ids": [
+        "ep54/selection-validation-report.json"
+      ],
+      "window": {
+        "start": "2026-07-27",
+        "end": "2026-07-31",
+        "basis": "quadrants-v2.q4-divergence-avoid@1"
+      },
+      "next_check": "核對原主張與反例；保持原評分尺，不挑贏家重新算勝率。"
+    },
+    {
+      "id": "outcome:EP40-2892",
+      "kind": "selection_outcome",
+      "as_of": "2026-09-11",
+      "available_on": "2026-09-13",
+      "stock_codes": [
+        "2892"
+      ],
+      "chain_ids": [],
+      "status": "historical-comparable",
+      "title": "第一金 2892｜EP40-2892",
+      "text": "{\"stance\":\"背離不當佈局\",\"profile\":\"quadrants-v2.q4-divergence-avoid@1\",\"threshold\":{\"metric\":\"excess_return_vs_taiex_pp\",\"hit\":\"excess < -2\",\"partial\":\"-2 <= excess <= +2\",\"miss\":\"excess > +2\"},\"rule_version\":\"v2-2026-07-21\",\"baseline_verdict\":\"失準\",\"final_verdict\":\"失準\",\"exclusion_reason\":null,\"publication_timing\":\"RECORDED_BEFORE_WINDOW_NOT_EXTERNALLY_REVERIFIED\",\"outcome_metric_values\":null,\"limitation\":\"原週頻分類結果；不是成交回測、不是60日績效、不是當前交易指令。\"}",
+      "source_ids": [
+        "ep54/selection-validation-report.json"
+      ],
+      "window": {
+        "start": "2026-07-27",
+        "end": "2026-07-31",
+        "basis": "quadrants-v2.q4-divergence-avoid@1"
+      },
+      "next_check": "核對原主張與反例；保持原評分尺，不挑贏家重新算勝率。"
+    },
+    {
+      "id": "outcome:EP40-3231",
+      "kind": "selection_outcome",
+      "as_of": "2026-09-11",
+      "available_on": "2026-09-13",
+      "stock_codes": [
+        "3231"
+      ],
+      "chain_ids": [],
+      "status": "historical-excluded",
+      "title": "緯創 3231｜EP40-3231",
+      "text": "{\"stance\":\"高位續強\",\"profile\":\"quadrants-v2.q2-high-hold@1\",\"threshold\":{\"metric\":\"excess_return_vs_taiex_pp\",\"hit\":\"excess > +2 且 法人 confirmation 成立\",\"partial\":\"-2 <= excess <= +2，或 excess > +2 但 confirmation 未成立\",\"miss\":\"excess < -2\"},\"rule_version\":\"v2-2026-07-21\",\"baseline_verdict\":\"中\",\"final_verdict\":\"中\",\"exclusion_reason\":\"ISSUANCE_PROFILE_MISMATCH\",\"publication_timing\":\"RECORDED_BEFORE_WINDOW_NOT_EXTERNALLY_REVERIFIED\",\"outcome_metric_values\":null,\"limitation\":\"原週頻分類結果；不是成交回測、不是60日績效、不是當前交易指令。\"}",
+      "source_ids": [
+        "ep54/selection-validation-report.json"
+      ],
+      "window": {
+        "start": "2026-07-27",
+        "end": "2026-07-31",
+        "basis": "quadrants-v2.q2-high-hold@1"
+      },
+      "next_check": "核對原主張與反例；保持原評分尺，不挑贏家重新算勝率。"
+    },
+    {
+      "id": "outcome:EP40-5483",
+      "kind": "selection_outcome",
+      "as_of": "2026-09-11",
+      "available_on": "2026-09-13",
+      "stock_codes": [
+        "5483"
+      ],
+      "chain_ids": [],
+      "status": "historical-comparable",
+      "title": "中美晶 5483｜EP40-5483",
+      "text": "{\"stance\":\"退場續弱\",\"profile\":\"quadrants-v2.q3-flow-out@1\",\"threshold\":{\"metric\":\"excess_return_vs_taiex_pp\",\"hit\":\"excess < -2\",\"partial\":\"-2 <= excess <= +2\",\"miss\":\"excess > +2\"},\"rule_version\":\"v2-2026-07-21\",\"baseline_verdict\":\"大中\",\"final_verdict\":\"大中\",\"exclusion_reason\":null,\"publication_timing\":\"RECORDED_BEFORE_WINDOW_NOT_EXTERNALLY_REVERIFIED\",\"outcome_metric_values\":null,\"limitation\":\"原週頻分類結果；不是成交回測、不是60日績效、不是當前交易指令。\"}",
+      "source_ids": [
+        "ep54/selection-validation-report.json"
+      ],
+      "window": {
+        "start": "2026-07-27",
+        "end": "2026-07-31",
+        "basis": "quadrants-v2.q3-flow-out@1"
+      },
+      "next_check": "核對原主張與反例；保持原評分尺，不挑贏家重新算勝率。"
+    },
+    {
+      "id": "outcome:EP40-6488",
+      "kind": "selection_outcome",
+      "as_of": "2026-09-11",
+      "available_on": "2026-09-13",
+      "stock_codes": [
+        "6488"
+      ],
+      "chain_ids": [],
+      "status": "historical-comparable",
+      "title": "環球晶 6488｜EP40-6488",
+      "text": "{\"stance\":\"流出續弱\",\"profile\":\"quadrants-v2.q3-flow-out@1\",\"threshold\":{\"metric\":\"excess_return_vs_taiex_pp\",\"hit\":\"excess < -2\",\"partial\":\"-2 <= excess <= +2\",\"miss\":\"excess > +2\"},\"rule_version\":\"v2-2026-07-21\",\"baseline_verdict\":\"大中\",\"final_verdict\":\"大中\",\"exclusion_reason\":null,\"publication_timing\":\"RECORDED_BEFORE_WINDOW_NOT_EXTERNALLY_REVERIFIED\",\"outcome_metric_values\":null,\"limitation\":\"原週頻分類結果；不是成交回測、不是60日績效、不是當前交易指令。\"}",
+      "source_ids": [
+        "ep54/selection-validation-report.json"
+      ],
+      "window": {
+        "start": "2026-07-27",
+        "end": "2026-07-31",
+        "basis": "quadrants-v2.q3-flow-out@1"
+      },
+      "next_check": "核對原主張與反例；保持原評分尺，不挑贏家重新算勝率。"
+    },
+    {
+      "id": "outcome:EP40-6669",
+      "kind": "selection_outcome",
+      "as_of": "2026-09-11",
+      "available_on": "2026-09-13",
+      "stock_codes": [
+        "6669"
+      ],
+      "chain_ids": [],
+      "status": "historical-excluded",
+      "title": "緯穎 6669｜EP40-6669",
+      "text": "{\"stance\":\"重度佈局延續\",\"profile\":\"quadrants-v2.q2-high-hold@1\",\"threshold\":{\"metric\":\"excess_return_vs_taiex_pp\",\"hit\":\"excess > +2 且 法人 confirmation 成立\",\"partial\":\"-2 <= excess <= +2，或 excess > +2 但 confirmation 未成立\",\"miss\":\"excess < -2\"},\"rule_version\":\"v2-2026-07-21\",\"baseline_verdict\":\"中\",\"final_verdict\":\"中\",\"exclusion_reason\":\"ISSUANCE_PROFILE_MISMATCH\",\"publication_timing\":\"RECORDED_BEFORE_WINDOW_NOT_EXTERNALLY_REVERIFIED\",\"outcome_metric_values\":null,\"limitation\":\"原週頻分類結果；不是成交回測、不是60日績效、不是當前交易指令。\"}",
+      "source_ids": [
+        "ep54/selection-validation-report.json"
+      ],
+      "window": {
+        "start": "2026-07-27",
+        "end": "2026-07-31",
+        "basis": "quadrants-v2.q2-high-hold@1"
+      },
+      "next_check": "核對原主張與反例；保持原評分尺，不挑贏家重新算勝率。"
+    },
+    {
+      "id": "outcome:EP42-1303",
+      "kind": "selection_outcome",
+      "as_of": "2026-09-11",
+      "available_on": "2026-09-13",
+      "stock_codes": [
+        "1303"
+      ],
+      "chain_ids": [],
+      "status": "historical-comparable",
+      "title": "南亞 1303｜EP42-1303",
+      "text": "{\"stance\":\"外資買 34,415 張 vs 投信賣 21,678 張，價跌兩位數\",\"profile\":\"quadrants-v2.q4-divergence-avoid@1\",\"threshold\":{\"metric\":\"excess_return_vs_taiex_total_return_pp\",\"hit\":\"excess < -2\",\"partial\":\"-2 <= excess <= +2\",\"miss\":\"excess > +2\"},\"rule_version\":\"v2-2026-07-29\",\"baseline_verdict\":\"失準\",\"final_verdict\":\"失準\",\"exclusion_reason\":null,\"publication_timing\":\"RECORDED_BEFORE_WINDOW_NOT_EXTERNALLY_REVERIFIED\",\"outcome_metric_values\":null,\"limitation\":\"原週頻分類結果；不是成交回測、不是60日績效、不是當前交易指令。\"}",
+      "source_ids": [
+        "ep54/selection-validation-report.json"
+      ],
+      "window": {
+        "start": "2026-08-03",
+        "end": "2026-08-07",
+        "basis": "quadrants-v2.q4-divergence-avoid@1"
+      },
+      "next_check": "核對原主張與反例；保持原評分尺，不挑贏家重新算勝率。"
+    },
+    {
+      "id": "outcome:EP42-2006",
+      "kind": "selection_outcome",
+      "as_of": "2026-09-11",
+      "available_on": "2026-09-13",
+      "stock_codes": [
+        "2006"
+      ],
+      "chain_ids": [],
+      "status": "historical-comparable",
+      "title": "東和鋼鐵 2006｜EP42-2006",
+      "text": "{\"stance\":\"續案再驗·外資單邊\",\"profile\":\"quadrants-v2.q2-no-chase@2\",\"rule_version\":\"v2-2026-07-29\",\"baseline_verdict\":\"失準\",\"final_verdict\":\"失準\",\"exclusion_reason\":null,\"publication_timing\":\"RECORDED_BEFORE_WINDOW_NOT_EXTERNALLY_REVERIFIED\",\"outcome_metric_values\":null,\"limitation\":\"原週頻分類結果；不是成交回測、不是60日績效、不是當前交易指令。\"}",
+      "source_ids": [
+        "ep54/selection-validation-report.json"
+      ],
+      "window": {
+        "start": "2026-08-03",
+        "end": "2026-08-07",
+        "basis": "quadrants-v2.q2-no-chase@2"
+      },
+      "next_check": "核對原主張與反例；保持原評分尺，不挑贏家重新算勝率。"
+    },
+    {
+      "id": "outcome:EP42-2330",
+      "kind": "selection_outcome",
+      "as_of": "2026-09-11",
+      "available_on": "2026-09-13",
+      "stock_codes": [
+        "2330"
+      ],
+      "chain_ids": [],
+      "status": "historical-comparable",
+      "title": "台積電 2330｜EP42-2330",
+      "text": "{\"stance\":\"外資賣 18,709 張 vs 投信買 10,507 張，價還是漲\",\"profile\":\"quadrants-v2.q4-divergence-avoid@1\",\"threshold\":{\"metric\":\"excess_return_vs_taiex_total_return_pp\",\"hit\":\"excess < -2\",\"partial\":\"-2 <= excess <= +2\",\"miss\":\"excess > +2\"},\"rule_version\":\"v2-2026-07-29\",\"baseline_verdict\":\"中\",\"final_verdict\":\"中\",\"exclusion_reason\":null,\"publication_timing\":\"RECORDED_BEFORE_WINDOW_NOT_EXTERNALLY_REVERIFIED\",\"outcome_metric_values\":null,\"limitation\":\"原週頻分類結果；不是成交回測、不是60日績效、不是當前交易指令。\"}",
+      "source_ids": [
+        "ep54/selection-validation-report.json"
+      ],
+      "window": {
+        "start": "2026-08-03",
+        "end": "2026-08-07",
+        "basis": "quadrants-v2.q4-divergence-avoid@1"
+      },
+      "next_check": "核對原主張與反例；保持原評分尺，不挑贏家重新算勝率。"
+    },
+    {
+      "id": "outcome:EP42-2337",
+      "kind": "selection_outcome",
+      "as_of": "2026-09-11",
+      "available_on": "2026-09-13",
+      "stock_codes": [
+        "2337"
+      ],
+      "chain_ids": [],
+      "status": "historical-comparable",
+      "title": "旺宏 2337｜EP42-2337",
+      "text": "{\"stance\":\"外資 −37,730 張、投信 −4,051，雙賣破月線\",\"profile\":\"quadrants-v2.q3-flow-out@1\",\"threshold\":{\"metric\":\"excess_return_vs_taiex_total_return_pp\",\"hit\":\"excess < -2\",\"partial\":\"-2 <= excess <= +2\",\"miss\":\"excess > +2\"},\"rule_version\":\"v2-2026-07-29\",\"baseline_verdict\":\"失準\",\"final_verdict\":\"失準\",\"exclusion_reason\":null,\"publication_timing\":\"RECORDED_BEFORE_WINDOW_NOT_EXTERNALLY_REVERIFIED\",\"outcome_metric_values\":null,\"limitation\":\"原週頻分類結果；不是成交回測、不是60日績效、不是當前交易指令。\"}",
+      "source_ids": [
+        "ep54/selection-validation-report.json"
+      ],
+      "window": {
+        "start": "2026-08-03",
+        "end": "2026-08-07",
+        "basis": "quadrants-v2.q3-flow-out@1"
+      },
+      "next_check": "核對原主張與反例；保持原評分尺，不挑贏家重新算勝率。"
+    },
+    {
+      "id": "outcome:EP42-2344",
+      "kind": "selection_outcome",
+      "as_of": "2026-09-11",
+      "available_on": "2026-09-13",
+      "stock_codes": [
+        "2344"
+      ],
+      "chain_ids": [],
+      "status": "historical-comparable",
+      "title": "華邦電 2344｜EP42-2344",
+      "text": "{\"stance\":\"外資 −14,262／投信 −11,963，記憶體兩檔同時被砍\",\"profile\":\"quadrants-v2.q3-flow-out@1\",\"threshold\":{\"metric\":\"excess_return_vs_taiex_total_return_pp\",\"hit\":\"excess < -2\",\"partial\":\"-2 <= excess <= +2\",\"miss\":\"excess > +2\"},\"rule_version\":\"v2-2026-07-29\",\"baseline_verdict\":\"失準\",\"final_verdict\":\"失準\",\"exclusion_reason\":null,\"publication_timing\":\"RECORDED_BEFORE_WINDOW_NOT_EXTERNALLY_REVERIFIED\",\"outcome_metric_values\":null,\"limitation\":\"原週頻分類結果；不是成交回測、不是60日績效、不是當前交易指令。\"}",
+      "source_ids": [
+        "ep54/selection-validation-report.json"
+      ],
+      "window": {
+        "start": "2026-08-03",
+        "end": "2026-08-07",
+        "basis": "quadrants-v2.q3-flow-out@1"
+      },
+      "next_check": "核對原主張與反例；保持原評分尺，不挑贏家重新算勝率。"
+    },
+    {
+      "id": "outcome:EP42-2357",
+      "kind": "selection_outcome",
+      "as_of": "2026-09-11",
+      "available_on": "2026-09-13",
+      "stock_codes": [
+        "2357"
+      ],
+      "chain_ids": [],
+      "status": "historical-comparable",
+      "title": "華碩 2357｜EP42-2357",
+      "text": "{\"stance\":\"建倉中·外資買超集中單日\",\"profile\":\"quadrants-v2.q2-no-chase@2\",\"rule_version\":\"v2-2026-07-29\",\"baseline_verdict\":\"中\",\"final_verdict\":\"中\",\"exclusion_reason\":null,\"publication_timing\":\"RECORDED_BEFORE_WINDOW_NOT_EXTERNALLY_REVERIFIED\",\"outcome_metric_values\":null,\"limitation\":\"原週頻分類結果；不是成交回測、不是60日績效、不是當前交易指令。\"}",
+      "source_ids": [
+        "ep54/selection-validation-report.json"
+      ],
+      "window": {
+        "start": "2026-08-03",
+        "end": "2026-08-07",
+        "basis": "quadrants-v2.q2-no-chase@2"
+      },
+      "next_check": "核對原主張與反例；保持原評分尺，不挑贏家重新算勝率。"
+    },
+    {
+      "id": "outcome:EP42-2610",
+      "kind": "selection_outcome",
+      "as_of": "2026-09-11",
+      "available_on": "2026-09-13",
+      "stock_codes": [
+        "2610"
+      ],
+      "chain_ids": [],
+      "status": "historical-comparable",
+      "title": "華航 2610｜EP42-2610",
+      "text": "{\"stance\":\"已發動高位·外資量能最大\",\"profile\":\"quadrants-v2.q2-no-chase@2\",\"rule_version\":\"v2-2026-07-29\",\"baseline_verdict\":\"中\",\"final_verdict\":\"中\",\"exclusion_reason\":null,\"publication_timing\":\"RECORDED_BEFORE_WINDOW_NOT_EXTERNALLY_REVERIFIED\",\"outcome_metric_values\":null,\"limitation\":\"原週頻分類結果；不是成交回測、不是60日績效、不是當前交易指令。\"}",
+      "source_ids": [
+        "ep54/selection-validation-report.json"
+      ],
+      "window": {
+        "start": "2026-08-03",
+        "end": "2026-08-07",
+        "basis": "quadrants-v2.q2-no-chase@2"
+      },
+      "next_check": "核對原主張與反例；保持原評分尺，不挑贏家重新算勝率。"
+    },
+    {
+      "id": "outcome:EP44-3017",
+      "kind": "selection_outcome",
+      "as_of": "2026-09-11",
+      "available_on": "2026-09-13",
+      "stock_codes": [
+        "3017"
+      ],
+      "chain_ids": [],
+      "status": "historical-comparable",
+      "title": "奇鋐 3017｜EP44-3017",
+      "text": "{\"stance\":\"已發動 · 追高別上\",\"profile\":\"quadrants-v2.q2-no-chase@2\",\"rule_version\":\"v4-round6-2026-08-09\",\"baseline_verdict\":\"失準\",\"final_verdict\":\"失準\",\"exclusion_reason\":null,\"publication_timing\":\"PUBLISHED_AFTER_WINDOW_OPEN\",\"outcome_metric_values\":null,\"limitation\":\"原週頻分類結果；不是成交回測、不是60日績效、不是當前交易指令。\"}",
+      "source_ids": [
+        "ep54/selection-validation-report.json"
+      ],
+      "window": {
+        "start": "2026-08-10",
+        "end": "2026-08-14",
+        "basis": "quadrants-v2.q2-no-chase@2"
+      },
+      "next_check": "核對原主張與反例；保持原評分尺，不挑贏家重新算勝率。"
+    },
+    {
+      "id": "outcome:EP44-3081",
+      "kind": "selection_outcome",
+      "as_of": "2026-09-11",
+      "available_on": "2026-09-13",
+      "stock_codes": [
+        "3081"
+      ],
+      "chain_ids": [],
+      "status": "historical-comparable",
+      "title": "聯亞 3081｜EP44-3081",
+      "text": "{\"stance\":\"已發動 · 追高別上\",\"profile\":\"quadrants-v2.q2-no-chase@2\",\"rule_version\":\"v4-round6-2026-08-09\",\"baseline_verdict\":\"失準\",\"final_verdict\":\"失準\",\"exclusion_reason\":null,\"publication_timing\":\"PUBLISHED_AFTER_WINDOW_OPEN\",\"outcome_metric_values\":null,\"limitation\":\"原週頻分類結果；不是成交回測、不是60日績效、不是當前交易指令。\"}",
+      "source_ids": [
+        "ep54/selection-validation-report.json"
+      ],
+      "window": {
+        "start": "2026-08-10",
+        "end": "2026-08-14",
+        "basis": "quadrants-v2.q2-no-chase@2"
+      },
+      "next_check": "核對原主張與反例；保持原評分尺，不挑贏家重新算勝率。"
+    },
+    {
+      "id": "outcome:EP44-4551",
+      "kind": "selection_outcome",
+      "as_of": "2026-09-11",
+      "available_on": "2026-09-13",
+      "stock_codes": [
+        "4551"
+      ],
+      "chain_ids": [],
+      "status": "historical-comparable",
+      "title": "智伸科 4551｜EP44-4551",
+      "text": "{\"stance\":\"看戲別當佈局\",\"profile\":\"quadrants-v2.q4-divergence-avoid@1\",\"threshold\":{\"metric\":\"excess_return_vs_taiex_total_return_pp\",\"hit\":\"excess < -2\",\"partial\":\"-2 <= excess <= +2\",\"miss\":\"excess > +2\"},\"rule_version\":\"v4-round6-2026-08-09\",\"baseline_verdict\":\"中\",\"final_verdict\":\"中\",\"exclusion_reason\":null,\"publication_timing\":\"PUBLISHED_AFTER_WINDOW_OPEN\",\"outcome_metric_values\":null,\"limitation\":\"原週頻分類結果；不是成交回測、不是60日績效、不是當前交易指令。\"}",
+      "source_ids": [
+        "ep54/selection-validation-report.json"
+      ],
+      "window": {
+        "start": "2026-08-10",
+        "end": "2026-08-14",
+        "basis": "quadrants-v2.q4-divergence-avoid@1"
+      },
+      "next_check": "核對原主張與反例；保持原評分尺，不挑贏家重新算勝率。"
+    },
+    {
+      "id": "outcome:EP44-5434",
+      "kind": "selection_outcome",
+      "as_of": "2026-09-11",
+      "available_on": "2026-09-13",
+      "stock_codes": [
+        "5434"
+      ],
+      "chain_ids": [],
+      "status": "historical-comparable",
+      "title": "崇越 5434｜EP44-5434",
+      "text": "{\"stance\":\"看戲別當佈局\",\"profile\":\"quadrants-v2.q4-divergence-avoid@1\",\"threshold\":{\"metric\":\"excess_return_vs_taiex_total_return_pp\",\"hit\":\"excess < -2\",\"partial\":\"-2 <= excess <= +2\",\"miss\":\"excess > +2\"},\"rule_version\":\"v4-round6-2026-08-09\",\"baseline_verdict\":\"平手\",\"final_verdict\":\"中\",\"exclusion_reason\":null,\"publication_timing\":\"PUBLISHED_AFTER_WINDOW_OPEN\",\"outcome_metric_values\":null,\"limitation\":\"原週頻分類結果；不是成交回測、不是60日績效、不是當前交易指令。\"}",
+      "source_ids": [
+        "ep54/selection-validation-report.json"
+      ],
+      "window": {
+        "start": "2026-08-10",
+        "end": "2026-08-14",
+        "basis": "quadrants-v2.q4-divergence-avoid@1"
+      },
+      "next_check": "核對原主張與反例；保持原評分尺，不挑贏家重新算勝率。"
+    },
+    {
+      "id": "outcome:EP44-8028",
+      "kind": "selection_outcome",
+      "as_of": "2026-09-11",
+      "available_on": "2026-09-13",
+      "stock_codes": [
+        "8028"
+      ],
+      "chain_ids": [],
+      "status": "historical-comparable",
+      "title": "昇陽半導體 8028｜EP44-8028",
+      "text": "{\"stance\":\"流出要避\",\"profile\":\"quadrants-v2.q3-flow-out@1\",\"threshold\":{\"metric\":\"excess_return_vs_taiex_total_return_pp\",\"hit\":\"excess < -2\",\"partial\":\"-2 <= excess <= +2\",\"miss\":\"excess > +2\"},\"rule_version\":\"v4-round6-2026-08-09\",\"baseline_verdict\":\"平手\",\"final_verdict\":\"平手\",\"exclusion_reason\":null,\"publication_timing\":\"PUBLISHED_AFTER_WINDOW_OPEN\",\"outcome_metric_values\":null,\"limitation\":\"原週頻分類結果；不是成交回測、不是60日績效、不是當前交易指令。\"}",
+      "source_ids": [
+        "ep54/selection-validation-report.json"
+      ],
+      "window": {
+        "start": "2026-08-10",
+        "end": "2026-08-14",
+        "basis": "quadrants-v2.q3-flow-out@1"
+      },
+      "next_check": "核對原主張與反例；保持原評分尺，不挑贏家重新算勝率。"
+    },
+    {
+      "id": "outcome:EP44-9938",
+      "kind": "selection_outcome",
+      "as_of": "2026-09-11",
+      "available_on": "2026-09-13",
+      "stock_codes": [
+        "9938"
+      ],
+      "chain_ids": [],
+      "status": "historical-comparable",
+      "title": "百和 9938｜EP44-9938",
+      "text": "{\"stance\":\"流出要避\",\"profile\":\"quadrants-v2.q3-flow-out@1\",\"threshold\":{\"metric\":\"excess_return_vs_taiex_total_return_pp\",\"hit\":\"excess < -2\",\"partial\":\"-2 <= excess <= +2\",\"miss\":\"excess > +2\"},\"rule_version\":\"v4-round6-2026-08-09\",\"baseline_verdict\":\"中\",\"final_verdict\":\"中\",\"exclusion_reason\":null,\"publication_timing\":\"PUBLISHED_AFTER_WINDOW_OPEN\",\"outcome_metric_values\":null,\"limitation\":\"原週頻分類結果；不是成交回測、不是60日績效、不是當前交易指令。\"}",
+      "source_ids": [
+        "ep54/selection-validation-report.json"
+      ],
+      "window": {
+        "start": "2026-08-10",
+        "end": "2026-08-14",
+        "basis": "quadrants-v2.q3-flow-out@1"
+      },
+      "next_check": "核對原主張與反例；保持原評分尺，不挑贏家重新算勝率。"
+    },
+    {
+      "id": "outcome:EP46-2458",
+      "kind": "selection_outcome",
+      "as_of": "2026-09-11",
+      "available_on": "2026-09-13",
+      "stock_codes": [
+        "2458"
+      ],
+      "chain_ids": [],
+      "status": "historical-comparable",
+      "title": "義隆 2458｜EP46-2458",
+      "text": "{\"stance\":\"流出要避\",\"profile\":\"quadrants-v2.q3-flow-out@1\",\"threshold\":{\"metric\":\"excess_return_vs_taiex_total_return_pp\",\"hit\":\"excess < -2\",\"partial\":\"-2 <= excess <= +2\",\"miss\":\"excess > +2\"},\"rule_version\":\"v5.1-a2-provisional-r1-2026-08-15\",\"baseline_verdict\":\"平手\",\"final_verdict\":\"平手\",\"exclusion_reason\":null,\"publication_timing\":\"PUBLICATION_UNVERIFIED\",\"outcome_metric_values\":null,\"limitation\":\"原週頻分類結果；不是成交回測、不是60日績效、不是當前交易指令。\"}",
+      "source_ids": [
+        "ep54/selection-validation-report.json"
+      ],
+      "window": {
+        "start": "2026-08-17",
+        "end": "2026-08-21",
+        "basis": "quadrants-v2.q3-flow-out@1"
+      },
+      "next_check": "核對原主張與反例；保持原評分尺，不挑贏家重新算勝率。"
+    },
+    {
+      "id": "outcome:EP46-3017",
+      "kind": "selection_outcome",
+      "as_of": "2026-09-11",
+      "available_on": "2026-09-13",
+      "stock_codes": [
+        "3017"
+      ],
+      "chain_ids": [],
+      "status": "historical-comparable",
+      "title": "奇鋐 3017｜EP46-3017",
+      "text": "{\"stance\":\"已發動 · 追高別上\",\"profile\":\"quadrants-v2.q2-no-chase@2\",\"rule_version\":\"v5.1-a2-provisional-r1-2026-08-15\",\"baseline_verdict\":\"中\",\"final_verdict\":\"中\",\"exclusion_reason\":null,\"publication_timing\":\"PUBLICATION_UNVERIFIED\",\"outcome_metric_values\":null,\"limitation\":\"原週頻分類結果；不是成交回測、不是60日績效、不是當前交易指令。\"}",
+      "source_ids": [
+        "ep54/selection-validation-report.json"
+      ],
+      "window": {
+        "start": "2026-08-17",
+        "end": "2026-08-21",
+        "basis": "quadrants-v2.q2-no-chase@2"
+      },
+      "next_check": "核對原主張與反例；保持原評分尺，不挑贏家重新算勝率。"
+    },
+    {
+      "id": "outcome:EP46-3443",
+      "kind": "selection_outcome",
+      "as_of": "2026-09-11",
+      "available_on": "2026-09-13",
+      "stock_codes": [
+        "3443"
+      ],
+      "chain_ids": [],
+      "status": "historical-comparable",
+      "title": "創意 3443｜EP46-3443",
+      "text": "{\"stance\":\"已發動 · 追高別上\",\"profile\":\"quadrants-v2.q2-no-chase@2\",\"rule_version\":\"v5.1-a2-provisional-r1-2026-08-15\",\"baseline_verdict\":\"失準\",\"final_verdict\":\"失準\",\"exclusion_reason\":null,\"publication_timing\":\"PUBLICATION_UNVERIFIED\",\"outcome_metric_values\":null,\"limitation\":\"原週頻分類結果；不是成交回測、不是60日績效、不是當前交易指令。\"}",
+      "source_ids": [
+        "ep54/selection-validation-report.json"
+      ],
+      "window": {
+        "start": "2026-08-17",
+        "end": "2026-08-21",
+        "basis": "quadrants-v2.q2-no-chase@2"
+      },
+      "next_check": "核對原主張與反例；保持原評分尺，不挑贏家重新算勝率。"
+    },
+    {
+      "id": "outcome:EP46-3583",
+      "kind": "selection_outcome",
+      "as_of": "2026-09-11",
+      "available_on": "2026-09-13",
+      "stock_codes": [
+        "3583"
+      ],
+      "chain_ids": [],
+      "status": "historical-comparable",
+      "title": "辛耘 3583｜EP46-3583",
+      "text": "{\"stance\":\"看戲別當佈局\",\"profile\":\"quadrants-v2.q4-divergence-avoid@2\",\"threshold\":{\"metric\":\"excess_return_vs_taiex_total_return_pp\",\"hit\":\"excess <= +2\",\"miss\":\"excess > +2\"},\"rule_version\":\"v5.1-a2-provisional-r1-2026-08-15\",\"baseline_verdict\":\"中\",\"final_verdict\":\"中\",\"exclusion_reason\":null,\"publication_timing\":\"PUBLICATION_UNVERIFIED\",\"outcome_metric_values\":null,\"limitation\":\"原週頻分類結果；不是成交回測、不是60日績效、不是當前交易指令。\"}",
+      "source_ids": [
+        "ep54/selection-validation-report.json"
+      ],
+      "window": {
+        "start": "2026-08-17",
+        "end": "2026-08-21",
+        "basis": "quadrants-v2.q4-divergence-avoid@2"
+      },
+      "next_check": "核對原主張與反例；保持原評分尺，不挑贏家重新算勝率。"
+    },
+    {
+      "id": "outcome:EP46-6515",
+      "kind": "selection_outcome",
+      "as_of": "2026-09-11",
+      "available_on": "2026-09-13",
+      "stock_codes": [
+        "6515"
+      ],
+      "chain_ids": [],
+      "status": "historical-comparable",
+      "title": "穎崴 6515｜EP46-6515",
+      "text": "{\"stance\":\"看戲別當佈局\",\"profile\":\"quadrants-v2.q4-divergence-avoid@2\",\"threshold\":{\"metric\":\"excess_return_vs_taiex_total_return_pp\",\"hit\":\"excess <= +2\",\"miss\":\"excess > +2\"},\"rule_version\":\"v5.1-a2-provisional-r1-2026-08-15\",\"baseline_verdict\":\"中\",\"final_verdict\":\"中\",\"exclusion_reason\":null,\"publication_timing\":\"PUBLICATION_UNVERIFIED\",\"outcome_metric_values\":null,\"limitation\":\"原週頻分類結果；不是成交回測、不是60日績效、不是當前交易指令。\"}",
+      "source_ids": [
+        "ep54/selection-validation-report.json"
+      ],
+      "window": {
+        "start": "2026-08-17",
+        "end": "2026-08-21",
+        "basis": "quadrants-v2.q4-divergence-avoid@2"
+      },
+      "next_check": "核對原主張與反例；保持原評分尺，不挑贏家重新算勝率。"
+    },
+    {
+      "id": "outcome:EP46-8299",
+      "kind": "selection_outcome",
+      "as_of": "2026-09-11",
+      "available_on": "2026-09-13",
+      "stock_codes": [
+        "8299"
+      ],
+      "chain_ids": [],
+      "status": "historical-comparable",
+      "title": "群聯 8299｜EP46-8299",
+      "text": "{\"stance\":\"流出要避\",\"profile\":\"quadrants-v2.q3-flow-out@1\",\"threshold\":{\"metric\":\"excess_return_vs_taiex_total_return_pp\",\"hit\":\"excess < -2\",\"partial\":\"-2 <= excess <= +2\",\"miss\":\"excess > +2\"},\"rule_version\":\"v5.1-a2-provisional-r1-2026-08-15\",\"baseline_verdict\":\"平手\",\"final_verdict\":\"平手\",\"exclusion_reason\":null,\"publication_timing\":\"PUBLICATION_UNVERIFIED\",\"outcome_metric_values\":null,\"limitation\":\"原週頻分類結果；不是成交回測、不是60日績效、不是當前交易指令。\"}",
+      "source_ids": [
+        "ep54/selection-validation-report.json"
+      ],
+      "window": {
+        "start": "2026-08-17",
+        "end": "2026-08-21",
+        "basis": "quadrants-v2.q3-flow-out@1"
+      },
+      "next_check": "核對原主張與反例；保持原評分尺，不挑贏家重新算勝率。"
+    },
+    {
+      "id": "outcome:EP48-1815",
+      "kind": "selection_outcome",
+      "as_of": "2026-09-11",
+      "available_on": "2026-09-13",
+      "stock_codes": [
+        "1815"
+      ],
+      "chain_ids": [],
+      "status": "historical-comparable",
+      "title": "富喬 1815｜EP48-1815",
+      "text": "{\"stance\":\"已發動 · 追高別上\",\"profile\":\"quadrants-v2.q2-no-chase@2\",\"rule_version\":\"v5.2-a3-sector-first-r1-2026-08-23\",\"baseline_verdict\":\"失準\",\"final_verdict\":\"失準\",\"exclusion_reason\":null,\"publication_timing\":\"PUBLICATION_UNVERIFIED\",\"outcome_metric_values\":{\"excess_return_vs_taiex_total_return_pp\":9.5783,\"individual_total_return_adjusted_pct\":12.053571},\"limitation\":\"原週頻分類結果；不是成交回測、不是60日績效、不是當前交易指令。\"}",
+      "source_ids": [
+        "ep54/selection-validation-report.json"
+      ],
+      "window": {
+        "start": "2026-08-24",
+        "end": "2026-08-28",
+        "basis": "quadrants-v2.q2-no-chase@2"
+      },
+      "next_check": "核對原主張與反例；保持原評分尺，不挑贏家重新算勝率。"
+    },
+    {
+      "id": "outcome:EP48-2316",
+      "kind": "selection_outcome",
+      "as_of": "2026-09-11",
+      "available_on": "2026-09-13",
+      "stock_codes": [
+        "2316"
+      ],
+      "chain_ids": [],
+      "status": "historical-comparable",
+      "title": "楠梓電 2316｜EP48-2316",
+      "text": "{\"stance\":\"看戲別當佈局\",\"profile\":\"quadrants-v2.q4-divergence-avoid@2\",\"threshold\":{\"metric\":\"excess_return_vs_taiex_total_return_pp\",\"hit\":\"excess <= +2\",\"miss\":\"excess > +2\"},\"rule_version\":\"v5.2-a3-sector-first-r1-2026-08-23\",\"baseline_verdict\":\"中\",\"final_verdict\":\"中\",\"exclusion_reason\":null,\"publication_timing\":\"PUBLICATION_UNVERIFIED\",\"outcome_metric_values\":{\"excess_return_vs_taiex_total_return_pp\":0.9947,\"individual_total_return_adjusted_pct\":3.470032},\"limitation\":\"原週頻分類結果；不是成交回測、不是60日績效、不是當前交易指令。\"}",
+      "source_ids": [
+        "ep54/selection-validation-report.json"
+      ],
+      "window": {
+        "start": "2026-08-24",
+        "end": "2026-08-28",
+        "basis": "quadrants-v2.q4-divergence-avoid@2"
+      },
+      "next_check": "核對原主張與反例；保持原評分尺，不挑贏家重新算勝率。"
+    },
+    {
+      "id": "outcome:EP48-2428",
+      "kind": "selection_outcome",
+      "as_of": "2026-09-11",
+      "available_on": "2026-09-13",
+      "stock_codes": [
+        "2428"
+      ],
+      "chain_ids": [],
+      "status": "historical-comparable",
+      "title": "興勤 2428｜EP48-2428",
+      "text": "{\"stance\":\"看戲別當佈局\",\"profile\":\"quadrants-v2.q4-divergence-avoid@2\",\"threshold\":{\"metric\":\"excess_return_vs_taiex_total_return_pp\",\"hit\":\"excess <= +2\",\"miss\":\"excess > +2\"},\"rule_version\":\"v5.2-a3-sector-first-r1-2026-08-23\",\"baseline_verdict\":\"失準\",\"final_verdict\":\"平手\",\"exclusion_reason\":null,\"publication_timing\":\"PUBLICATION_UNVERIFIED\",\"outcome_metric_values\":{\"excess_return_vs_taiex_total_return_pp\":3.2052,\"individual_total_return_adjusted_pct\":5.680473},\"limitation\":\"原週頻分類結果；不是成交回測、不是60日績效、不是當前交易指令。\"}",
+      "source_ids": [
+        "ep54/selection-validation-report.json"
+      ],
+      "window": {
+        "start": "2026-08-24",
+        "end": "2026-08-28",
+        "basis": "quadrants-v2.q4-divergence-avoid@2"
+      },
+      "next_check": "核對原主張與反例；保持原評分尺，不挑贏家重新算勝率。"
+    },
+    {
+      "id": "outcome:EP48-2481",
+      "kind": "selection_outcome",
+      "as_of": "2026-09-11",
+      "available_on": "2026-09-13",
+      "stock_codes": [
+        "2481"
+      ],
+      "chain_ids": [],
+      "status": "historical-comparable",
+      "title": "強茂 2481｜EP48-2481",
+      "text": "{\"stance\":\"流出要避\",\"profile\":\"quadrants-v2.q3-flow-out@1\",\"threshold\":{\"metric\":\"excess_return_vs_taiex_total_return_pp\",\"hit\":\"excess < -2\",\"partial\":\"-2 <= excess <= +2\",\"miss\":\"excess > +2\"},\"rule_version\":\"v5.2-a3-sector-first-r1-2026-08-23\",\"baseline_verdict\":\"失準\",\"final_verdict\":\"失準\",\"exclusion_reason\":null,\"publication_timing\":\"PUBLICATION_UNVERIFIED\",\"outcome_metric_values\":{\"excess_return_vs_taiex_total_return_pp\":13.3142,\"individual_total_return_adjusted_pct\":15.789474},\"limitation\":\"原週頻分類結果；不是成交回測、不是60日績效、不是當前交易指令。\"}",
+      "source_ids": [
+        "ep54/selection-validation-report.json"
+      ],
+      "window": {
+        "start": "2026-08-24",
+        "end": "2026-08-28",
+        "basis": "quadrants-v2.q3-flow-out@1"
+      },
+      "next_check": "核對原主張與反例；保持原評分尺，不挑贏家重新算勝率。"
+    },
+    {
+      "id": "outcome:EP48-2615",
+      "kind": "selection_outcome",
+      "as_of": "2026-09-11",
+      "available_on": "2026-09-13",
+      "stock_codes": [
+        "2615"
+      ],
+      "chain_ids": [],
+      "status": "historical-comparable",
+      "title": "萬海 2615｜EP48-2615",
+      "text": "{\"stance\":\"已發動 · 追高別上\",\"profile\":\"quadrants-v2.q2-no-chase@2\",\"rule_version\":\"v5.2-a3-sector-first-r1-2026-08-23\",\"baseline_verdict\":\"大中\",\"final_verdict\":\"大中\",\"exclusion_reason\":null,\"publication_timing\":\"PUBLICATION_UNVERIFIED\",\"outcome_metric_values\":{\"excess_return_vs_taiex_total_return_pp\":-12.9171,\"individual_total_return_adjusted_pct\":-10.441767},\"limitation\":\"原週頻分類結果；不是成交回測、不是60日績效、不是當前交易指令。\"}",
+      "source_ids": [
+        "ep54/selection-validation-report.json"
+      ],
+      "window": {
+        "start": "2026-08-24",
+        "end": "2026-08-28",
+        "basis": "quadrants-v2.q2-no-chase@2"
+      },
+      "next_check": "核對原主張與反例；保持原評分尺，不挑贏家重新算勝率。"
+    },
+    {
+      "id": "outcome:EP48-3702",
+      "kind": "selection_outcome",
+      "as_of": "2026-09-11",
+      "available_on": "2026-09-13",
+      "stock_codes": [
+        "3702"
+      ],
+      "chain_ids": [],
+      "status": "historical-comparable",
+      "title": "大聯大 3702｜EP48-3702",
+      "text": "{\"stance\":\"流出要避\",\"profile\":\"quadrants-v2.q3-flow-out@1\",\"threshold\":{\"metric\":\"excess_return_vs_taiex_total_return_pp\",\"hit\":\"excess < -2\",\"partial\":\"-2 <= excess <= +2\",\"miss\":\"excess > +2\"},\"rule_version\":\"v5.2-a3-sector-first-r1-2026-08-23\",\"baseline_verdict\":\"中\",\"final_verdict\":\"中\",\"exclusion_reason\":null,\"publication_timing\":\"PUBLICATION_UNVERIFIED\",\"outcome_metric_values\":{\"excess_return_vs_taiex_total_return_pp\":-9.103,\"individual_total_return_adjusted_pct\":-6.627715},\"limitation\":\"原週頻分類結果；不是成交回測、不是60日績效、不是當前交易指令。\"}",
+      "source_ids": [
+        "ep54/selection-validation-report.json"
+      ],
+      "window": {
+        "start": "2026-08-24",
+        "end": "2026-08-28",
+        "basis": "quadrants-v2.q3-flow-out@1"
+      },
+      "next_check": "核對原主張與反例；保持原評分尺，不挑贏家重新算勝率。"
+    },
+    {
+      "id": "outcome:EP50-3374",
+      "kind": "selection_outcome",
+      "as_of": "2026-09-11",
+      "available_on": "2026-09-13",
+      "stock_codes": [
+        "3374"
+      ],
+      "chain_ids": [],
+      "status": "historical-comparable",
+      "title": "精材 3374｜EP50-3374",
+      "text": "{\"stance\":\"已發動 · 追高別上\",\"profile\":\"quadrants-v2.q2-no-chase@2\",\"rule_version\":\"v5.2-a3-sector-first-r1-2026-08-23\",\"baseline_verdict\":\"失準\",\"final_verdict\":\"失準\",\"exclusion_reason\":null,\"publication_timing\":\"PUBLICATION_UNVERIFIED\",\"outcome_metric_values\":{\"excess_return_vs_taiex_total_return_pp\":10.9125,\"individual_total_return_adjusted_pct\":11.398964,\"monday_open_to_friday_close_return_pct\":null},\"limitation\":\"原週頻分類結果；不是成交回測、不是60日績效、不是當前交易指令。\"}",
+      "source_ids": [
+        "ep54/selection-validation-report.json"
+      ],
+      "window": {
+        "start": "2026-08-31",
+        "end": "2026-09-04",
+        "basis": "quadrants-v2.q2-no-chase@2"
+      },
+      "next_check": "核對原主張與反例；保持原評分尺，不挑贏家重新算勝率。"
+    },
+    {
+      "id": "outcome:EP50-3406",
+      "kind": "selection_outcome",
+      "as_of": "2026-09-11",
+      "available_on": "2026-09-13",
+      "stock_codes": [
+        "3406"
+      ],
+      "chain_ids": [],
+      "status": "historical-comparable",
+      "title": "玉晶光 3406｜EP50-3406",
+      "text": "{\"stance\":\"已發動 · 追高別上\",\"profile\":\"quadrants-v2.q2-no-chase@2\",\"rule_version\":\"v5.2-a3-sector-first-r1-2026-08-23\",\"baseline_verdict\":\"失準\",\"final_verdict\":\"失準\",\"exclusion_reason\":null,\"publication_timing\":\"PUBLICATION_UNVERIFIED\",\"outcome_metric_values\":{\"excess_return_vs_taiex_total_return_pp\":14.5626,\"individual_total_return_adjusted_pct\":15.049073,\"monday_open_to_friday_close_return_pct\":null},\"limitation\":\"原週頻分類結果；不是成交回測、不是60日績效、不是當前交易指令。\"}",
+      "source_ids": [
+        "ep54/selection-validation-report.json"
+      ],
+      "window": {
+        "start": "2026-08-31",
+        "end": "2026-09-04",
+        "basis": "quadrants-v2.q2-no-chase@2"
+      },
+      "next_check": "核對原主張與反例；保持原評分尺，不挑贏家重新算勝率。"
+    },
+    {
+      "id": "outcome:EP50-5274",
+      "kind": "selection_outcome",
+      "as_of": "2026-09-11",
+      "available_on": "2026-09-13",
+      "stock_codes": [
+        "5274"
+      ],
+      "chain_ids": [],
+      "status": "historical-comparable",
+      "title": "信驊 5274｜EP50-5274",
+      "text": "{\"stance\":\"看戲別當佈局\",\"profile\":\"quadrants-v2.q4-divergence-avoid@3\",\"threshold\":{\"metric\":\"individual_total_return_adjusted_pct\",\"hit_lt\":5,\"tie_gte\":5,\"tie_lte\":10,\"miss_gt\":10},\"rule_version\":\"v5.2-a3-sector-first-r1-2026-08-23\",\"baseline_verdict\":\"失準\",\"final_verdict\":\"失準\",\"exclusion_reason\":null,\"publication_timing\":\"PUBLICATION_UNVERIFIED\",\"outcome_metric_values\":{\"excess_return_vs_taiex_total_return_pp\":11.2857,\"individual_total_return_adjusted_pct\":11.772233,\"monday_open_to_friday_close_return_pct\":null},\"limitation\":\"原週頻分類結果；不是成交回測、不是60日績效、不是當前交易指令。\"}",
+      "source_ids": [
+        "ep54/selection-validation-report.json"
+      ],
+      "window": {
+        "start": "2026-08-31",
+        "end": "2026-09-04",
+        "basis": "quadrants-v2.q4-divergence-avoid@3"
+      },
+      "next_check": "核對原主張與反例；保持原評分尺，不挑贏家重新算勝率。"
+    },
+    {
+      "id": "outcome:EP50-6291",
+      "kind": "selection_outcome",
+      "as_of": "2026-09-11",
+      "available_on": "2026-09-13",
+      "stock_codes": [
+        "6291"
+      ],
+      "chain_ids": [],
+      "status": "historical-comparable",
+      "title": "沛亨 6291｜EP50-6291",
+      "text": "{\"stance\":\"流出要避\",\"profile\":\"quadrants-v2.q3-flow-out@1\",\"threshold\":{\"metric\":\"excess_return_vs_taiex_total_return_pp\",\"hit\":\"excess < -2\",\"partial\":\"-2 <= excess <= +2\",\"miss\":\"excess > +2\"},\"rule_version\":\"v5.2-a3-sector-first-r1-2026-08-23\",\"baseline_verdict\":\"失準\",\"final_verdict\":\"失準\",\"exclusion_reason\":null,\"publication_timing\":\"PUBLICATION_UNVERIFIED\",\"outcome_metric_values\":{\"excess_return_vs_taiex_total_return_pp\":13.496,\"individual_total_return_adjusted_pct\":13.982522,\"monday_open_to_friday_close_return_pct\":null},\"limitation\":\"原週頻分類結果；不是成交回測、不是60日績效、不是當前交易指令。\"}",
+      "source_ids": [
+        "ep54/selection-validation-report.json"
+      ],
+      "window": {
+        "start": "2026-08-31",
+        "end": "2026-09-04",
+        "basis": "quadrants-v2.q3-flow-out@1"
+      },
+      "next_check": "核對原主張與反例；保持原評分尺，不挑贏家重新算勝率。"
+    },
+    {
+      "id": "outcome:EP50-6435",
+      "kind": "selection_outcome",
+      "as_of": "2026-09-11",
+      "available_on": "2026-09-13",
+      "stock_codes": [
+        "6435"
+      ],
+      "chain_ids": [],
+      "status": "historical-comparable",
+      "title": "大中 6435｜EP50-6435",
+      "text": "{\"stance\":\"流出要避\",\"profile\":\"quadrants-v2.q3-flow-out@1\",\"threshold\":{\"metric\":\"excess_return_vs_taiex_total_return_pp\",\"hit\":\"excess < -2\",\"partial\":\"-2 <= excess <= +2\",\"miss\":\"excess > +2\"},\"rule_version\":\"v5.2-a3-sector-first-r1-2026-08-23\",\"baseline_verdict\":\"中\",\"final_verdict\":\"中\",\"exclusion_reason\":null,\"publication_timing\":\"PUBLICATION_UNVERIFIED\",\"outcome_metric_values\":{\"excess_return_vs_taiex_total_return_pp\":-5.8711,\"individual_total_return_adjusted_pct\":-5.384615,\"monday_open_to_friday_close_return_pct\":null},\"limitation\":\"原週頻分類結果；不是成交回測、不是60日績效、不是當前交易指令。\"}",
+      "source_ids": [
+        "ep54/selection-validation-report.json"
+      ],
+      "window": {
+        "start": "2026-08-31",
+        "end": "2026-09-04",
+        "basis": "quadrants-v2.q3-flow-out@1"
+      },
+      "next_check": "核對原主張與反例；保持原評分尺，不挑贏家重新算勝率。"
+    },
+    {
+      "id": "outcome:EP50-6515",
+      "kind": "selection_outcome",
+      "as_of": "2026-09-11",
+      "available_on": "2026-09-13",
+      "stock_codes": [
+        "6515"
+      ],
+      "chain_ids": [],
+      "status": "historical-comparable",
+      "title": "穎崴 6515｜EP50-6515",
+      "text": "{\"stance\":\"看戲別當佈局\",\"profile\":\"quadrants-v2.q4-divergence-avoid@3\",\"threshold\":{\"metric\":\"individual_total_return_adjusted_pct\",\"hit_lt\":5,\"tie_gte\":5,\"tie_lte\":10,\"miss_gt\":10},\"rule_version\":\"v5.2-a3-sector-first-r1-2026-08-23\",\"baseline_verdict\":\"失準\",\"final_verdict\":\"失準\",\"exclusion_reason\":null,\"publication_timing\":\"PUBLICATION_UNVERIFIED\",\"outcome_metric_values\":{\"excess_return_vs_taiex_total_return_pp\":12.7135,\"individual_total_return_adjusted_pct\":13.2,\"monday_open_to_friday_close_return_pct\":null},\"limitation\":\"原週頻分類結果；不是成交回測、不是60日績效、不是當前交易指令。\"}",
+      "source_ids": [
+        "ep54/selection-validation-report.json"
+      ],
+      "window": {
+        "start": "2026-08-31",
+        "end": "2026-09-04",
+        "basis": "quadrants-v2.q4-divergence-avoid@3"
+      },
+      "next_check": "核對原主張與反例；保持原評分尺，不挑贏家重新算勝率。"
+    },
+    {
+      "id": "outcome:EP52-1714",
+      "kind": "selection_outcome",
+      "as_of": "2026-09-11",
+      "available_on": "2026-09-13",
+      "stock_codes": [
+        "1714"
+      ],
+      "chain_ids": [],
+      "status": "historical-comparable",
+      "title": "和桐 1714｜EP52-1714",
+      "text": "{\"stance\":\"流出要避\",\"profile\":\"quadrants-v2.q3-flow-out@1\",\"threshold\":{\"metric\":\"excess_return_vs_taiex_total_return_pp\",\"hit\":\"excess < -2\",\"partial\":\"-2 <= excess <= +2\",\"miss\":\"excess > +2\"},\"rule_version\":\"v5.2-a3-sector-first-r1-2026-08-23\",\"baseline_verdict\":\"中\",\"final_verdict\":\"中\",\"exclusion_reason\":null,\"publication_timing\":\"PUBLICATION_UNVERIFIED\",\"outcome_metric_values\":{\"excess_return_vs_taiex_total_return_pp\":-7.0343,\"individual_total_return_adjusted_pct\":-7.807808,\"monday_open_to_friday_close_return_pct\":null},\"limitation\":\"原週頻分類結果；不是成交回測、不是60日績效、不是當前交易指令。\"}",
+      "source_ids": [
+        "ep54/selection-validation-report.json"
+      ],
+      "window": {
+        "start": "2026-09-07",
+        "end": "2026-09-11",
+        "basis": "quadrants-v2.q3-flow-out@1"
+      },
+      "next_check": "核對原主張與反例；保持原評分尺，不挑贏家重新算勝率。"
+    },
+    {
+      "id": "outcome:EP52-2455",
+      "kind": "selection_outcome",
+      "as_of": "2026-09-11",
+      "available_on": "2026-09-13",
+      "stock_codes": [
+        "2455"
+      ],
+      "chain_ids": [],
+      "status": "historical-comparable",
+      "title": "全新 2455｜EP52-2455",
+      "text": "{\"stance\":\"已發動 · 追高別上\",\"profile\":\"quadrants-v2.q2-no-chase@2\",\"rule_version\":\"v5.2-a3-sector-first-r1-2026-08-23\",\"baseline_verdict\":\"中\",\"final_verdict\":\"中\",\"exclusion_reason\":null,\"publication_timing\":\"PUBLICATION_UNVERIFIED\",\"outcome_metric_values\":{\"excess_return_vs_taiex_total_return_pp\":-1.6886,\"individual_total_return_adjusted_pct\":-2.462121,\"monday_open_to_friday_close_return_pct\":null},\"limitation\":\"原週頻分類結果；不是成交回測、不是60日績效、不是當前交易指令。\"}",
+      "source_ids": [
+        "ep54/selection-validation-report.json"
+      ],
+      "window": {
+        "start": "2026-09-07",
+        "end": "2026-09-11",
+        "basis": "quadrants-v2.q2-no-chase@2"
+      },
+      "next_check": "核對原主張與反例；保持原評分尺，不挑贏家重新算勝率。"
+    },
+    {
+      "id": "outcome:EP52-3211",
+      "kind": "selection_outcome",
+      "as_of": "2026-09-11",
+      "available_on": "2026-09-13",
+      "stock_codes": [
+        "3211"
+      ],
+      "chain_ids": [],
+      "status": "historical-comparable",
+      "title": "順達 3211｜EP52-3211",
+      "text": "{\"stance\":\"流出要避\",\"profile\":\"quadrants-v2.q3-flow-out@1\",\"threshold\":{\"metric\":\"excess_return_vs_taiex_total_return_pp\",\"hit\":\"excess < -2\",\"partial\":\"-2 <= excess <= +2\",\"miss\":\"excess > +2\"},\"rule_version\":\"v5.2-a3-sector-first-r1-2026-08-23\",\"baseline_verdict\":\"中\",\"final_verdict\":\"中\",\"exclusion_reason\":null,\"publication_timing\":\"PUBLICATION_UNVERIFIED\",\"outcome_metric_values\":{\"excess_return_vs_taiex_total_return_pp\":-5.4441,\"individual_total_return_adjusted_pct\":-6.217617,\"monday_open_to_friday_close_return_pct\":null},\"limitation\":\"原週頻分類結果；不是成交回測、不是60日績效、不是當前交易指令。\"}",
+      "source_ids": [
+        "ep54/selection-validation-report.json"
+      ],
+      "window": {
+        "start": "2026-09-07",
+        "end": "2026-09-11",
+        "basis": "quadrants-v2.q3-flow-out@1"
+      },
+      "next_check": "核對原主張與反例；保持原評分尺，不挑贏家重新算勝率。"
+    },
+    {
+      "id": "outcome:EP52-3491",
+      "kind": "selection_outcome",
+      "as_of": "2026-09-11",
+      "available_on": "2026-09-13",
+      "stock_codes": [
+        "3491"
+      ],
+      "chain_ids": [],
+      "status": "historical-comparable",
+      "title": "昇達科 3491｜EP52-3491",
+      "text": "{\"stance\":\"看戲別當佈局\",\"profile\":\"quadrants-v2.q4-divergence-avoid@3\",\"threshold\":{\"metric\":\"individual_total_return_adjusted_pct\",\"hit_lt\":5,\"tie_gte\":5,\"tie_lte\":10,\"miss_gt\":10},\"rule_version\":\"v5.2-a3-sector-first-r1-2026-08-23\",\"baseline_verdict\":\"中\",\"final_verdict\":\"中\",\"exclusion_reason\":null,\"publication_timing\":\"PUBLICATION_UNVERIFIED\",\"outcome_metric_values\":{\"excess_return_vs_taiex_total_return_pp\":-5.2066,\"individual_total_return_adjusted_pct\":-5.980066,\"monday_open_to_friday_close_return_pct\":null},\"limitation\":\"原週頻分類結果；不是成交回測、不是60日績效、不是當前交易指令。\"}",
+      "source_ids": [
+        "ep54/selection-validation-report.json"
+      ],
+      "window": {
+        "start": "2026-09-07",
+        "end": "2026-09-11",
+        "basis": "quadrants-v2.q4-divergence-avoid@3"
+      },
+      "next_check": "核對原主張與反例；保持原評分尺，不挑贏家重新算勝率。"
+    },
+    {
+      "id": "outcome:EP52-6831",
+      "kind": "selection_outcome",
+      "as_of": "2026-09-11",
+      "available_on": "2026-09-13",
+      "stock_codes": [
+        "6831"
+      ],
+      "chain_ids": [],
+      "status": "historical-comparable",
+      "title": "邁科 6831｜EP52-6831",
+      "text": "{\"stance\":\"看戲別當佈局\",\"profile\":\"quadrants-v2.q4-divergence-avoid@3\",\"threshold\":{\"metric\":\"individual_total_return_adjusted_pct\",\"hit_lt\":5,\"tie_gte\":5,\"tie_lte\":10,\"miss_gt\":10},\"rule_version\":\"v5.2-a3-sector-first-r1-2026-08-23\",\"baseline_verdict\":\"中\",\"final_verdict\":\"中\",\"exclusion_reason\":null,\"publication_timing\":\"PUBLICATION_UNVERIFIED\",\"outcome_metric_values\":{\"excess_return_vs_taiex_total_return_pp\":-5.5075,\"individual_total_return_adjusted_pct\":-6.280992,\"monday_open_to_friday_close_return_pct\":null},\"limitation\":\"原週頻分類結果；不是成交回測、不是60日績效、不是當前交易指令。\"}",
+      "source_ids": [
+        "ep54/selection-validation-report.json"
+      ],
+      "window": {
+        "start": "2026-09-07",
+        "end": "2026-09-11",
+        "basis": "quadrants-v2.q4-divergence-avoid@3"
+      },
+      "next_check": "核對原主張與反例；保持原評分尺，不挑贏家重新算勝率。"
+    },
+    {
+      "id": "selection:method",
+      "kind": "reference",
+      "as_of": "2026-09-11",
+      "available_on": "2026-09-13",
+      "stock_codes": [],
+      "chain_ids": [],
+      "status": "DO_NOT_PROMOTE",
+      "title": "選股驗證的用途與限制",
+      "text": "{\"historical\":\"RETROSPECTIVE_EXPLORATORY\",\"candidate_arms_tested\":[\"B\",\"C\"],\"threshold_search\":false,\"utility\":{\"hit\":1,\"miss\":-1,\"tie\":0,\"abstain\":0},\"denominator\":\"all comparable originally issued calls, including ties and abstentions; no synthetic empty seats\",\"benchmark\":\"Warning classification utility, not a trading simulation. No fills, fees, slippage, short sales or intraday stop assumptions. Predictor price index and outcome original profile total-return index are distinct.\",\"public_score_changed\":false,\"original_profiles_preserved\":true,\"transaction_backtest\":false}\nOutcome labels are archived baseline_verdict/verdict records, not a fresh execution or authority certification of compute-verdicts; legacy adjudication gaps require separate review.\nHistorical rules, publication times and Q4 profiles differ; pooled totals are descriptive accounting, not one homogeneous strategy.\nMissing outcomes remain in the coverage ledger; no missing row is assigned zero return.\nLater post-result rulings are shown separately; diagnostics use baseline_verdict when present.\nPredictor relative return uses the original market price index; outcome uses the original issuance profile, possibly a different total-return benchmark.\nPolicy was chosen after observing prior failures. No historical week is a clean out-of-sample test.\nImmutable local timestamp and hash are audit aids, not an independent trusted timestamp or proof of public publication.",
+      "source_ids": [
+        "ep54/selection-validation-report.json"
+      ],
+      "window": null,
+      "next_check": "Use failed warnings and counterexamples in next research; keep four quadrants and frozen calls; do not automatically convert flow labels into a direction claim."
+    }
+  ],
+  "gaps": [
+    "未導入無來源／無日期的公司描述；未導入私人持倉、錄音、口吻規範或任意研究全文。"
+  ],
+  "source_sha": "434fa55cf7b7df34b1a5b3b4b9e74cb84d982e2cb7c6cb0c7e8aba71933f8f6a"
+}

@@ -1,0 +1,140 @@
+{
+  "receipt": "course-artifact-sync-20260919-r49-native",
+  "result": "SUCCESS",
+  "version_read_back": "1789808622-8629",
+  "expected": {
+    "source_bytes": 2220590,
+    "source_sha256": "17f382b67f662e12890198ba4a15afff62ea93bd2aa44ccbc13a7665ea650578",
+    "wrapped_bytes": 2220960,
+    "wrapped_sha256": "1b2ff050b483c677a6278c2490b2f9f2723f645aab7377edd2c6e1578d709297"
+  },
+  "route_reality": {
+    "brief_named_four_entries": [
+      "講稿本體",
+      "90分鐘執行表",
+      "挑戰回答/證據索引",
+      "現場驗收與課後包索引"
+    ],
+    "artifact_route_count": 1,
+    "actual_routes": ["index.html"],
+    "listing_evidence": "Artifact action=list scope=files returned this round: \"this artifact is a single page with no separately published files, so there is no file list; read the page itself\"",
+    "listing_rerun_this_round": true,
+    "conclusion": "the four named entries are NOT routes. They are in-page anchors inside the single index.html. Route-level readback is therefore one route, verified four independent times; entry-level readback is verified by locating each anchor id inside every retrieved copy.",
+    "anchor_map": {
+      "講稿本體": {
+        "ids": ["overview", "speaker-flow-13min"],
+        "headings": ["今天怎麼走", "(13 分鐘口條)"],
+        "note": "plus the per-segment lesson articles #game #ai #sectors #chips #val-start #val-pe #val-pb #val-ps #val-practice reachable from the in-page nav"
+      },
+      "90分鐘執行表": {
+        "ids": ["full-90min-runbook"],
+        "headings": ["逐段執行表：上台只看這一張"]
+      },
+      "挑戰回答/證據索引": {
+        "ids": ["questions", "stock-reasoning", "all-sector-decisions"],
+        "headings": ["課堂上可能接著問", "(個股推理)", "(全族群決策)"]
+      },
+      "現場驗收與課後包索引": {
+        "ids": ["lecturer-self-check", "handoff", "extensions"],
+        "headings": ["(講師自檢)", "交給分桌老師，開始練習", "課後慢慢讀"]
+      }
+    }
+  },
+  "lanes": [
+    {
+      "lane": "A",
+      "kind": "pure read (no path)",
+      "url": "https://claude.ai/code/artifact/145917dc-6c65-412d-a76b-b6b77d9a988a",
+      "url_form": "UUID",
+      "transport": "Artifact tool action=read",
+      "tool_return": "ok — Artifact 145917dc (version 1789808622-8629), owned by you, private, 2.1MB total; full HTML saved to the session tool-results landing path",
+      "http_status": "not exposed by the Artifact tool; tool-level success only",
+      "landing_path_before_call": "ABSENT for this version id (the directory held only the pre-publish V56 copy, artifact-145917dc-1789804560-d651.html)",
+      "landing_path_after_call": "created: artifact-145917dc-1789808622-8629.html",
+      "independence_witness": "the landing path for version 1789808622-8629 did not exist before this call; it appeared with this call's bytes, then was mv'd away and confirmed absent before lane B",
+      "saved_to": "lane-A/readback.html",
+      "bytes": 2220960,
+      "sha256": "1b2ff050b483c677a6278c2490b2f9f2723f645aab7377edd2c6e1578d709297",
+      "dewrapped_bytes": 2220590,
+      "dewrapped_sha256": "17f382b67f662e12890198ba4a15afff62ea93bd2aa44ccbc13a7665ea650578",
+      "dewrapped_equals_source": true,
+      "anchors_found": 9,
+      "anchors_missing": 0
+    },
+    {
+      "lane": "B",
+      "kind": "pure read (no path)",
+      "url": "https://claude.ai/artifact/3WjbBEXSTA64UWSrJWL1Qm",
+      "url_form": "short code",
+      "transport": "Artifact tool action=read",
+      "tool_return": "ok — resolved to the same artifact 145917dc, version 1789808622-8629",
+      "http_status": "not exposed by the Artifact tool; tool-level success only",
+      "landing_path_before_call": "ABSENT (lane A's copy was mv'd away and absence verified by ls: \"No such file or directory\")",
+      "landing_path_after_call": "regenerated with mtime 17:04 (lane A's was 17:03)",
+      "independence_witness": "path confirmed absent immediately before this call and present immediately after, so this is a genuinely re-fetched file, not lane A's copy counted twice",
+      "saved_to": "lane-B/readback.html",
+      "bytes": 2220960,
+      "sha256": "1b2ff050b483c677a6278c2490b2f9f2723f645aab7377edd2c6e1578d709297",
+      "dewrapped_bytes": 2220590,
+      "dewrapped_sha256": "17f382b67f662e12890198ba4a15afff62ea93bd2aa44ccbc13a7665ea650578",
+      "dewrapped_equals_source": true,
+      "anchors_found": 9,
+      "anchors_missing": 0
+    },
+    {
+      "lane": "C",
+      "kind": "path read (path=index.html)",
+      "url": "https://claude.ai/code/artifact/145917dc-6c65-412d-a76b-b6b77d9a988a",
+      "url_form": "UUID",
+      "transport": "Artifact tool action=read path=index.html out_dir=lane-C",
+      "tool_return": "File saved (2220960 bytes, \"text/html\", sha256 1b2ff050b483c677a6278c2490b2f9f2723f645aab7377edd2c6e1578d709297) — \"index.html\" from version 1789808622-8629",
+      "http_status": "not exposed by the Artifact tool; tool-level success only",
+      "independence_witness": "own out_dir, so this is its own file on disk, never sharing a path with any other lane",
+      "saved_to": "lane-C/index.html",
+      "bytes": 2220960,
+      "sha256": "1b2ff050b483c677a6278c2490b2f9f2723f645aab7377edd2c6e1578d709297",
+      "sha256_self_reported_by_tool": "1b2ff050b483c677a6278c2490b2f9f2723f645aab7377edd2c6e1578d709297",
+      "dewrapped_bytes": 2220590,
+      "dewrapped_sha256": "17f382b67f662e12890198ba4a15afff62ea93bd2aa44ccbc13a7665ea650578",
+      "dewrapped_equals_source": true,
+      "anchors_found": 9,
+      "anchors_missing": 0
+    },
+    {
+      "lane": "D",
+      "kind": "path read (path=index.html)",
+      "url": "https://claude.ai/artifact/3WjbBEXSTA64UWSrJWL1Qm",
+      "url_form": "short code",
+      "transport": "Artifact tool action=read path=index.html out_dir=lane-D",
+      "tool_return": "File saved (2220960 bytes, \"text/html\", sha256 1b2ff050b483c677a6278c2490b2f9f2723f645aab7377edd2c6e1578d709297) — \"index.html\" from version 1789808622-8629",
+      "http_status": "not exposed by the Artifact tool; tool-level success only",
+      "independence_witness": "own out_dir, so this is its own file on disk, never sharing a path with any other lane",
+      "saved_to": "lane-D/index.html",
+      "bytes": 2220960,
+      "sha256": "1b2ff050b483c677a6278c2490b2f9f2723f645aab7377edd2c6e1578d709297",
+      "sha256_self_reported_by_tool": "1b2ff050b483c677a6278c2490b2f9f2723f645aab7377edd2c6e1578d709297",
+      "dewrapped_bytes": 2220590,
+      "dewrapped_sha256": "17f382b67f662e12890198ba4a15afff62ea93bd2aa44ccbc13a7665ea650578",
+      "dewrapped_equals_source": true,
+      "anchors_found": 9,
+      "anchors_missing": 0
+    }
+  ],
+  "anchor_offsets_identical_across_lanes": true,
+  "anchor_offsets": {
+    "overview": 9913,
+    "speaker-flow-13min": 1981094,
+    "full-90min-runbook": 1981798,
+    "questions": 514024,
+    "stock-reasoning": 523963,
+    "all-sector-decisions": 1239833,
+    "lecturer-self-check": 1978253,
+    "handoff": 1994554,
+    "extensions": 517431
+  },
+  "verdict": {
+    "all_four_lanes_dewrap_to_source": true,
+    "all_four_lanes_byte_identical_to_each_other": true,
+    "all_four_named_entries_present_in_every_lane": true
+  }
+}

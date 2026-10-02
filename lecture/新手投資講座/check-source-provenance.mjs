@@ -14,8 +14,8 @@ const requireUrl = (id, needle) => {
   if (!urls(id).some(url => url.includes(needle))) failures.push(`${id} 缺少來源錨點 ${needle}`);
 };
 
-requireUrl('accton-switch', 'market-observer.html#proof-extension');
-requireUrl('quarter-tracking', 'market-observer.html#proof-extension');
+requireUrl('accton-switch', 'challengers-research.md');
+requireUrl('quarter-tracking', 'challengers-research.md');
 requireUrl('dialogue-closure', 'other-dialogue-industry-lessons.md');
 for (const needle of ['yuanta.com.tw', 'sinotrade.com.tw', 'firstbank.com.tw', 'cmoney.tw'])
   if (!urls('candidate-board').some(url => url.includes(needle))) failures.push(`candidate-board 缺少外部來源 ${needle}`);
@@ -24,7 +24,7 @@ assert.deepEqual(failures, [], failures.join('\n'));
 console.log(JSON.stringify({
   result: 'PASS',
   checked: {
-    public_proof_extension: ['accton-switch', 'quarter-tracking'],
+    research_corpus_anchor: ['accton-switch', 'quarter-tracking'],
     local_dialogue_source: ['dialogue-closure'],
     candidate_external_sources: 4,
   },

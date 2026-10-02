@@ -1,0 +1,68 @@
+{
+  "verified_at": "2026-09-19T00:41:35.719228+08:00",
+  "verified_date": "2026-09-19(Sat)",
+  "release": "R21 (content R19)",
+  "routes": {
+    "course_hub": {
+      "url": "https://34-80-207-76.sslip.io/invest-class/materials/course-hub.html",
+      "http_status": 200,
+      "bytes": 6253,
+      "sha256": "92e972201d2322c38835839f234a9637036127429c33125ba07a9318f7ee852f",
+      "local_path": "分享教材/course-hub.html",
+      "local_bytes": 6253,
+      "local_sha256": "92e972201d2322c38835839f234a9637036127429c33125ba07a9318f7ee852f",
+      "body_equal_local": true
+    },
+    "classroom": {
+      "url": "https://34-80-207-76.sslip.io/invest-class/materials/classroom.html",
+      "http_status": 200,
+      "bytes": 2582717,
+      "sha256": "dff81202e8c15bd1e666522f3b830efb333a3dc8f719032327080122c5af75ca",
+      "local_path": "分享教材/classroom.html",
+      "local_bytes": 2582717,
+      "local_sha256": "dff81202e8c15bd1e666522f3b830efb333a3dc8f719032327080122c5af75ca",
+      "body_equal_local": true
+    },
+    "after_class": {
+      "url": "https://34-80-207-76.sslip.io/invest-class/materials/after-class.html",
+      "http_status": 200,
+      "bytes": 2026485,
+      "sha256": "2976e1e0bca79fb9915cabbbca1780fadafa7b6813b11bb45e8f7416087bbc77",
+      "local_path": "分享教材/after-class.html",
+      "local_bytes": 2026485,
+      "local_sha256": "2976e1e0bca79fb9915cabbbca1780fadafa7b6813b11bb45e8f7416087bbc77",
+      "body_equal_local": true
+    },
+    "arrival": {
+      "url": "https://34-80-207-76.sslip.io/invest-class/materials/arrival.html",
+      "http_status": 200,
+      "bytes": 2763,
+      "sha256": "9e80d5a3c641c48d6f399c612ea21f9834fff3509350f6a5986918f8a1886722",
+      "local_path": "分享教材/arrival.html",
+      "local_bytes": 2763,
+      "local_sha256": "9e80d5a3c641c48d6f399c612ea21f9834fff3509350f6a5986918f8a1886722",
+      "body_equal_local": true
+    },
+    "market_observer": {
+      "url": "https://34-80-207-76.sslip.io/invest-class/materials/market-observer.html",
+      "http_status": 200,
+      "bytes": 1914940,
+      "sha256": "27bbd8cbf1325afc3951968c09d1137d959816959a4f48e5ee1906a3d30501b8",
+      "local_path": "分享教材/market-observer.html",
+      "local_bytes": 1914940,
+      "local_sha256": "27bbd8cbf1325afc3951968c09d1137d959816959a4f48e5ee1906a3d30501b8",
+      "body_equal_local": true
+    },
+    "game": {
+      "url": "https://34-80-207-76.sslip.io/invest-class/materials/pen-market-game.html",
+      "http_status": 200,
+      "bytes": 35531,
+      "sha256": "d338ebc282e5b73b5bed0dce94c63f3a72321cc397c1b7ecfa2a307092a453fa",
+      "local_path": "分享教材/pen-market-game.html",
+      "local_bytes": 35531,
+      "local_sha256": "d338ebc282e5b73b5bed0dce94c63f3a72321cc397c1b7ecfa2a307092a453fa",
+      "body_equal_local": true
+    }
+  },
+  "scope": "Fresh HTTPS readback only; does not prove classroom, iPhone Safari, second-account Artifact, or human rehearsal."
+}

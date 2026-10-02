@@ -1,0 +1,40 @@
+{
+  "scope": "real forward source bytes through actual builder/checker in isolated market/curriculum fixture; not formal EP57 production",
+  "source_path": "course-transfer-current.md",
+  "source_sha256": "6589e058b958cd5bda265278cbfb020edd0fac36103ad68183289cb2f7db22b4",
+  "source_bytes": 19271,
+  "phases": {
+    "research": {
+      "receipt": {
+        "role": "course_transfer_update",
+        "path": "course-transfer-current.md",
+        "sha256": "6589e058b958cd5bda265278cbfb020edd0fac36103ad68183289cb2f7db22b4",
+        "bytes": 19271,
+        "producer_lane": "none"
+      },
+      "consumer_readback_equal": true,
+      "check_pass": true,
+      "missing_source_rejected": true,
+      "source_drift_rejected": true,
+      "deleted_policy_rejected": true,
+      "restored_pass": true
+    },
+    "writing": {
+      "receipt": {
+        "role": "course_transfer_update",
+        "path": "course-transfer-current.md",
+        "sha256": "6589e058b958cd5bda265278cbfb020edd0fac36103ad68183289cb2f7db22b4",
+        "bytes": 19271,
+        "producer_lane": "none"
+      },
+      "consumer_readback_equal": true,
+      "check_pass": true,
+      "missing_source_rejected": true,
+      "source_drift_rejected": true,
+      "deleted_policy_rejected": true,
+      "restored_pass": true
+    }
+  },
+  "ep55_payload_unchanged": true,
+  "friday_excluded": true
+}

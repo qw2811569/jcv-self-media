@@ -1,0 +1,66 @@
+{
+  "schema": "lane-verify/1",
+  "round": "R36",
+  "version_id": "1789780243-23e3",
+  "version_label": "Version 51",
+  "source": {
+    "bytes": 2211983,
+    "sha256": "2d9501fcabc1e3114affa76181569dbec4ea0d59f21ae137bf48a75c466fcbc6"
+  },
+  "wrapper": {
+    "prefix_bytes": 355,
+    "suffix_bytes": 15
+  },
+  "lanes": {
+    "A": {
+      "file": "lanes/A-long-nopath.html",
+      "dewrapped_file": "(verified in receipt)",
+      "bytes": 2212353,
+      "sha256": "6ae6d35345c7e01631d7141e084dadd9064a9034a7b7978edcf8e3b412bc79f4",
+      "prefix_match": true,
+      "suffix_match": true,
+      "dewrapped_bytes": 2211983,
+      "dewrapped_sha256": "2d9501fcabc1e3114affa76181569dbec4ea0d59f21ae137bf48a75c466fcbc6",
+      "byte_equal_to_source": true,
+      "cmp_vs_source": "EQUAL"
+    },
+    "B": {
+      "file": "lanes/B-short-nopath.html",
+      "dewrapped_file": "(verified in receipt)",
+      "bytes": 2212353,
+      "sha256": "6ae6d35345c7e01631d7141e084dadd9064a9034a7b7978edcf8e3b412bc79f4",
+      "prefix_match": true,
+      "suffix_match": true,
+      "dewrapped_bytes": 2211983,
+      "dewrapped_sha256": "2d9501fcabc1e3114affa76181569dbec4ea0d59f21ae137bf48a75c466fcbc6",
+      "byte_equal_to_source": true,
+      "cmp_vs_source": "EQUAL"
+    },
+    "C": {
+      "file": "lanes/C/index.html",
+      "dewrapped_file": "(verified in receipt)",
+      "bytes": 2212353,
+      "sha256": "6ae6d35345c7e01631d7141e084dadd9064a9034a7b7978edcf8e3b412bc79f4",
+      "prefix_match": true,
+      "suffix_match": true,
+      "dewrapped_bytes": 2211983,
+      "dewrapped_sha256": "2d9501fcabc1e3114affa76181569dbec4ea0d59f21ae137bf48a75c466fcbc6",
+      "byte_equal_to_source": true,
+      "cmp_vs_source": "EQUAL"
+    },
+    "D": {
+      "file": "lanes/D/index.html",
+      "dewrapped_file": "(verified in receipt)",
+      "bytes": 2212353,
+      "sha256": "6ae6d35345c7e01631d7141e084dadd9064a9034a7b7978edcf8e3b412bc79f4",
+      "prefix_match": true,
+      "suffix_match": true,
+      "dewrapped_bytes": 2211983,
+      "dewrapped_sha256": "2d9501fcabc1e3114affa76181569dbec4ea0d59f21ae137bf48a75c466fcbc6",
+      "byte_equal_to_source": true,
+      "cmp_vs_source": "EQUAL"
+    }
+  },
+  "all_lanes_byte_equal_to_source": true,
+  "independent_files_on_disk": 4
+}

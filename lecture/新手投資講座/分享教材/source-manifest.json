@@ -1,88 +1,253 @@
 {
   "built_from": "課堂主稿.json",
-  "master_sha256": "14be1990e5238ab64ab9b662982cd463e4415ed88b764482c3bef76c6b7debc5",
+  "score_input_source": {
+    "path": "../../stock-reports/2026-09-15-wave-candidates/corpus/market-wide/pipeline/direction-score-inputs.json",
+    "sha256": "24fe6ddf2bb91a5e63348bf774ca801db047a55b9e84852e439380900e1b5ede"
+  },
+  "reprice_input_source": {
+    "path": "../../stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r72-fixed-model-reprice-20260918.json",
+    "sha256": "571b158d8e6f4b91a8af96888508ebc2911ae56907e1bec70b1d5d019646d975"
+  },
+  "research_sensitivity_sources": [
+    {
+      "path": "../../stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r73-visco-bridge.json",
+      "sha256": "2f91ba3a44e26e48bd6b11763903f146730ad8b96f89148023d0e9c134625a0f",
+      "mode": "reviewed values integrated into master"
+    },
+    {
+      "path": "../../stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r73-yageo-zerone-models.json",
+      "sha256": "e89cd66b87206d4ac697ec296e6d8a963a9345d733c6c950e619e55c9b7f7099",
+      "mode": "reviewed values integrated into master"
+    }
+  ],
+  "master_sha256": "b34027740054e36c2960c4726c20c17a833ef835a525d858d06e0da418654775",
   "market_as_of": "2026-09-16（三）",
   "market_as_of_note": "候選個股：2026-09-16（三）收盤；金控PB教學例：2026-09-15（二）收盤；全市場初篩：2026-09-15（二）。",
   "figure_mode": "inline",
   "figures": [
     {
-      "asset": "cooling.png",
+      "asset": "candles-innolux.png",
       "uses": 3,
       "present": true,
       "tier": "display",
-      "rendered_file": "assets/industry-ink/display/cooling.jpg",
-      "bytes": 172815,
-      "sha256": "bdcc7619082664b920a976ede0ecc0998782e9f1114a066901f06407c71669f2"
+      "rendered_file": "assets/industry-ink/display/candles-innolux.jpg",
+      "bytes": 45145,
+      "sha256": "e1b0a590246b36cc06d76f2d4faf18b2a093374eb5086c11e93ee8b598ab8275"
     },
     {
-      "asset": "human-ai.png",
+      "asset": "candles-nanya.png",
       "uses": 3,
       "present": true,
       "tier": "display",
-      "rendered_file": "assets/industry-ink/display/human-ai.jpg",
-      "bytes": 142306,
-      "sha256": "ab05877f0fc6a94dfb4ab10aedb24948cfeb948f11f4b12d0427c922148fd3a9"
+      "rendered_file": "assets/industry-ink/display/candles-nanya.jpg",
+      "bytes": 49498,
+      "sha256": "f1837e1f04c0d562d648641405d714be3e53931e5ad5d7f459c875f738a5268f"
     },
     {
-      "asset": "materials.png",
+      "asset": "candles-w-bottom.png",
+      "uses": 3,
+      "present": true,
+      "tier": "display",
+      "rendered_file": "assets/industry-ink/display/candles-w-bottom.jpg",
+      "bytes": 59277,
+      "sha256": "2f4f9f89e0ecacf953ed2989d507201bac9ef4bfdb0079c8e23023e6eddd2ca8"
+    },
+    {
+      "asset": "candles-winbond.png",
+      "uses": 3,
+      "present": true,
+      "tier": "display",
+      "rendered_file": "assets/industry-ink/display/candles-winbond.jpg",
+      "bytes": 54958,
+      "sha256": "ae284e90694cd772e0737e5c57da715c60361e90e27a17ac9ada22979f736737"
+    },
+    {
+      "asset": "cooling-r83.png",
+      "uses": 3,
+      "present": true,
+      "tier": "display",
+      "rendered_file": "assets/industry-ink/display/cooling-r83.jpg",
+      "bytes": 52457,
+      "sha256": "2dcd4b3d9669a3f449b6c2c2ce5511ebf37172101e798c4cc2e342a95cad606a"
+    },
+    {
+      "asset": "events-candles-e01.png",
+      "uses": 3,
+      "present": true,
+      "tier": "display",
+      "rendered_file": "assets/industry-ink/display/events-candles-e01.jpg",
+      "bytes": 58599,
+      "sha256": "26ee202870f24182c7f3837581d92dce22d69bce8e3a0fef9385e409eb69425a"
+    },
+    {
+      "asset": "events-candles-e02.png",
+      "uses": 3,
+      "present": true,
+      "tier": "display",
+      "rendered_file": "assets/industry-ink/display/events-candles-e02.jpg",
+      "bytes": 58781,
+      "sha256": "d811f17edb1cb6626fd5ea0d032afa984c2c0d8615da7bd59b0f0700fa8241ff"
+    },
+    {
+      "asset": "events-candles-e03.png",
+      "uses": 3,
+      "present": true,
+      "tier": "display",
+      "rendered_file": "assets/industry-ink/display/events-candles-e03.jpg",
+      "bytes": 62156,
+      "sha256": "9a272fc3f7bcff154574c921cb4a9c05b6b9d21863c6e893ec9aadf9191d5e42"
+    },
+    {
+      "asset": "events-candles-e04.png",
+      "uses": 3,
+      "present": true,
+      "tier": "display",
+      "rendered_file": "assets/industry-ink/display/events-candles-e04.jpg",
+      "bytes": 59146,
+      "sha256": "8beeeeb27cfb6bb4395761d85d15b071a77846db201643ed917503a071deb9ee"
+    },
+    {
+      "asset": "events-candles-e05.png",
+      "uses": 3,
+      "present": true,
+      "tier": "display",
+      "rendered_file": "assets/industry-ink/display/events-candles-e05.jpg",
+      "bytes": 62482,
+      "sha256": "4621834ae9860ce491d9690a0e42c7432cdc8ee7a8e8ee091aefc7084ee76c99"
+    },
+    {
+      "asset": "events-candles-e06.png",
+      "uses": 3,
+      "present": true,
+      "tier": "display",
+      "rendered_file": "assets/industry-ink/display/events-candles-e06.jpg",
+      "bytes": 70288,
+      "sha256": "512b8711e6b50daa5690653f4467846b90c7f3d1f9ce04c6babfc54d953f9b6e"
+    },
+    {
+      "asset": "events-candles-e07.png",
+      "uses": 3,
+      "present": true,
+      "tier": "display",
+      "rendered_file": "assets/industry-ink/display/events-candles-e07.jpg",
+      "bytes": 53914,
+      "sha256": "a6cdf9a7540c2d2fb3cef2ce695803434d6a72759a51fc67740dbad2620652f1"
+    },
+    {
+      "asset": "events-candles-e08.png",
+      "uses": 3,
+      "present": true,
+      "tier": "display",
+      "rendered_file": "assets/industry-ink/display/events-candles-e08.jpg",
+      "bytes": 56711,
+      "sha256": "c2638f34191674da1ae3d9985f09c26b10faec3adc0f2dc943643a0c05513e9c"
+    },
+    {
+      "asset": "game-four-stages-r74.png",
+      "uses": 3,
+      "present": true,
+      "tier": "display",
+      "rendered_file": "assets/industry-ink/display/game-four-stages-r74.jpg",
+      "bytes": 77516,
+      "sha256": "68479c5a6673ab0ff1b5109bf41752b4df066560475af5192792aafd0c60af06"
+    },
+    {
+      "asset": "human-ai-r83.png",
+      "uses": 3,
+      "present": true,
+      "tier": "display",
+      "rendered_file": "assets/industry-ink/display/human-ai-r83.jpg",
+      "bytes": 80555,
+      "sha256": "b1412e9ac3d8a90636b95b7b876b2b6f74550795a29324cf27cdc713c1c9ce00"
+    },
+    {
+      "asset": "iphone-16-pro-support.png",
+      "uses": 3,
+      "present": true,
+      "tier": "display",
+      "rendered_file": "assets/industry-ink/display/iphone-16-pro-support.jpg",
+      "bytes": 90463,
+      "sha256": "ad04ff6cf529887ba375fae46607f627f9b5d02300684a6c68b06f209163f685"
+    },
+    {
+      "asset": "iphone-original-apple.jpg",
+      "uses": 3,
+      "present": true,
+      "tier": "original",
+      "rendered_file": "assets/industry-ink/iphone-original-apple.jpg",
+      "bytes": 70978,
+      "sha256": "5c647c520266a16917f11e54de78c40cdb2f4f7f9d7c6c176f7c5c39f8e86cd5"
+    },
+    {
+      "asset": "iphone15.jpg",
+      "uses": 3,
+      "present": true,
+      "tier": "original",
+      "rendered_file": "assets/industry-ink/iphone15.jpg",
+      "bytes": 58458,
+      "sha256": "93fea259b387307c152a32b7533b824f2b08a0b4d72d19b96a94a412c443782d"
+    },
+    {
+      "asset": "materials-r83.png",
+      "uses": 3,
+      "present": true,
+      "tier": "display",
+      "rendered_file": "assets/industry-ink/display/materials-r83.jpg",
+      "bytes": 65644,
+      "sha256": "5532cd49b9a672aa0c4183026b38d1f63476208c4a0f5b94d81e01fbd4d8accb"
+    },
+    {
+      "asset": "memory-r83.png",
       "uses": 4,
       "present": true,
       "tier": "display",
-      "rendered_file": "assets/industry-ink/display/materials.jpg",
-      "bytes": 185117,
-      "sha256": "4de7019c96d0ce7db4ee1d1774ac210e5703ea381aa49b802814dc4f1a37431b"
+      "rendered_file": "assets/industry-ink/display/memory-r83.jpg",
+      "bytes": 53016,
+      "sha256": "971aa257e72378208a7bc8253e62553d2a778a78dd308e9cc25d51be9a5d8163"
     },
     {
-      "asset": "memory.png",
-      "uses": 4,
-      "present": true,
-      "tier": "display",
-      "rendered_file": "assets/industry-ink/display/memory.jpg",
-      "bytes": 135163,
-      "sha256": "accc60c86cfa41402487f337239f00b0b7ae351c0ca7e4ae6a617b4017770c6d"
-    },
-    {
-      "asset": "network.png",
+      "asset": "network-r83.png",
       "uses": 3,
       "present": true,
       "tier": "display",
-      "rendered_file": "assets/industry-ink/display/network.jpg",
-      "bytes": 170131,
-      "sha256": "aedd029b81e9e4bf06aa647104cbd1db97e712019477465e855e7143ce36d014"
+      "rendered_file": "assets/industry-ink/display/network-r83.jpg",
+      "bytes": 69002,
+      "sha256": "3abb30729aff29a57c5c190b4374388aec142d20683d3ad0dd9790d89f1f9ca4"
     },
     {
-      "asset": "power.png",
+      "asset": "power-r83.png",
       "uses": 3,
       "present": true,
       "tier": "display",
-      "rendered_file": "assets/industry-ink/display/power.jpg",
-      "bytes": 180668,
-      "sha256": "2f12896b60c5d2a30ac475d5361aaf04cb62708adacfd3ce00ed75bcd656538b"
+      "rendered_file": "assets/industry-ink/display/power-r83.jpg",
+      "bytes": 65933,
+      "sha256": "e3c6c20a63371b992b98790803c8fb79c82e10201e22547dab8f20be18325ec4"
     },
     {
-      "asset": "server.png",
-      "uses": 7,
+      "asset": "server-r83.png",
+      "uses": 5,
       "present": true,
       "tier": "display",
-      "rendered_file": "assets/industry-ink/display/server.jpg",
-      "bytes": 182629,
-      "sha256": "44d45c8f8d4ebcdbf3ccab6072acc506bebc7d33727b931474a627f27614e411"
+      "rendered_file": "assets/industry-ink/display/server-r83.jpg",
+      "bytes": 68205,
+      "sha256": "8abb89edefc3c055a93a314d7929ead43fd15bfb46b98e072cdfa90d6d224b40"
     }
   ],
   "pending_figures": [],
   "files": {
     "classroom.html": {
-      "sha256": "be7992a524c64f67f14255c43189a2f97e378704113e2cae64fd9530c7b95213"
+      "sha256": "100b2a1b2d068eb51e27afd0b4bb2a16b28170af2f2c36e89362c3a848780b89"
     },
     "after-class.html": {
-      "sha256": "ec4844969e5bd67e2a272da202bf764bc42597f856041c998725415d4b30d9a2"
+      "sha256": "4c73e4cbc69c0f1d8fe69f808cdb83b462d5abbd322b60423cf9e258cf5eb3cc"
     },
     "pen-market-game.html": {
-      "sha256": "d338ebc282e5b73b5bed0dce94c63f3a72321cc397c1b7ecfa2a307092a453fa"
+      "sha256": "e502c5b7e2c6275b6f90ab5e71fed7b5e44cc84d81825c1c3aa2cc9a80455ed1"
     },
     "market-observer.html": {
-      "sha256": "27bbd8cbf1325afc3951968c09d1137d959816959a4f48e5ee1906a3d30501b8"
+      "sha256": "df0de2b8a22de5f3b66b8d17d2e7fb65a34764a1b2574ffbd20c2a596d467012"
     }
   },
-  "audience": "Public sections explicitly rendered from named fields; private game operations and browser notes are separately rendered only in the private page"
+  "audience": "Public sections explicitly rendered from named fields; private game operations and browser notes are separately rendered only in the private page",
+  "publication_patch": "2026-09-25-map-sync: after-class regenerated from current lesson source; classroom/private artifacts remain frozen"
 }
