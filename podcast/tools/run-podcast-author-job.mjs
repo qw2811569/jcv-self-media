@@ -34,6 +34,7 @@ import { DEFAULT_MIN_FREE_BYTES, diskSpaceSnapshot as sharedDiskSpaceSnapshot } 
 import { authorContext } from './lib/podcast-author-context.mjs'
 import { parseModelUsage, readModelLogSlice } from './lib/model-usage.mjs'
 import { freezeBoundMethods } from './lib/bound-method-snapshots.mjs'
+import { authorPrepareDigest } from './lib/author-prepare-digest.mjs'
 import {
   AUDIENCE_BRIEF_PROMOTION_FIRST_EPISODE,
   AUDIENCE_BRIEF_PROMOTION_RECEIPT,
@@ -49,6 +50,7 @@ export const DEFAULT_TRANSACTION_MARKER = AUTHOR_TRANSACTION_RELATIVE
 const DEFAULT_MODEL = 'claude-opus-5-5'
 const DEFAULT_TIMEOUT_MS = 45 * 60_000
 export const SAME_WINDOW_REVISION_LIMIT = 1
+export const PREPARE_RECOVERY_LIMIT = 4
 // Claude/Node 暫存曾在仍有約 2 GiB 可用時收到 ENOSPC；1 GiB 只是假安全線。
 // 以 5 GiB fail-fast，避免 16:30 先取 guard、耗模型，18:30 才發現寫不出檔。
 const SOURCE_FREEZE_SCHEMA = 'podcast-source-freeze/v1'
@@ -476,11 +478,8 @@ export async function runAuthorJob({
       }
     }
   }
-  // A successful research model may be followed by a failed, deterministic
-  // writing prepare. Give that local handoff one bounded retry in the same
-  // window; the already-written research is reused and no research model is
-  // charged again. Model failures and incomplete writing still wait for the
-  // next window as before.
+  // Retry deterministic prepare only after its tools or inputs changed. The
+  // digest budget is episode-wide, including the 16:30/18:30 boundary.
   const pendingPrepare = prior?.episode === ep &&
     (['PREPARE_FAILED', 'PREPARING'].includes(prior?.status) || prior?.writing_prepare_pending === true)
   const prepareStates = ['WRITING_PREPARE_REQUIRED', 'WRITING_REQUIRED', 'WRITING_BINDING_BLOCKED']
@@ -497,8 +496,19 @@ export async function runAuthorJob({
       transaction_marker_present: ownMarker, errors: observedBefore.errors,
       next_action: observedBefore.next_action }
   }
-  const retryPrepare = pendingPrepare && sameWindow && prepareStates.includes(observedBefore.state) &&
-    (prior.model_calls ?? 0) <= 1 && (prior.prepare_retries ?? 0) < 2
+  const prepareFingerprint = pendingPrepare ? authorPrepareDigest({ podcastDir: root, episode: ep }) : null
+  const prepareHistory = prior?.prepare_digests ?? []
+  const baselinePrepare = pendingPrepare && prepareHistory.length === 0
+  if (pendingPrepare && !baselinePrepare && (prepareHistory.includes(prepareFingerprint.sha256) ||
+      (prior.prepare_recovery_calls ?? 0) >= PREPARE_RECOVERY_LIMIT)) {
+    return { ...base, status: 'PREPARE_RECOVERY_BLOCKED', reason: prepareHistory.includes(prepareFingerprint.sha256)
+      ? 'PREPARE_DIGEST_UNCHANGED' : 'PREPARE_RECOVERY_LIMIT',
+    model_calls: prior.model_calls, prepare_digest: {
+      sha256: prepareFingerprint.sha256, tools_sha256: prepareFingerprint.tools_sha256, input_sha256: prepareFingerprint.input_sha256,
+    },
+    next_action: '同一 tools／input digest 不重跑 prepare；最多四次內容變更續接，不重叫研究模型。' }
+  }
+  const retryPrepare = pendingPrepare && prepareStates.includes(observedBefore.state)
   // 有限重試（2026-09-30 EP59）：18:30 是當天最後一窗，Claude 18:55 退稿後只能等人工，
   // 33 分鐘後才有修訂版。當版被交付 lane 具體退稿時，同一窗允許一次修訂呼叫；
   // 再被退才交 Code。退稿必須綁本版 input（pendingCodeRejection 四條件），舊版退稿不觸發。
@@ -578,6 +588,10 @@ export async function runAuthorJob({
     // A failed or interrupted prepare stays pending even if reconcile or a
     // later repair receipt overwrites status. Only prepare exit 0 clears it.
     ...(pendingPrepare ? { writing_prepare_pending: true } : {}),
+    ...(prior?.episode === ep ? {
+      prepare_digests: prior.prepare_digests ?? [],
+      prepare_recovery_calls: prior.prepare_recovery_calls ?? 0,
+    } : {}),
     // 16:30 研究呼叫交的 brief 可能在 18:30 才升格；產出者紀錄跨 window 保留，不然升格時認不出來源。
     ...(prior?.episode === ep && prior.audience_brief ? { audience_brief: prior.audience_brief } : {}),
   }
@@ -834,6 +848,18 @@ export async function runAuthorJob({
     // Re-run the deterministic prepare before any writing model, and never
     // fall back to research if the post-lock inspection changed underneath us.
     if (pendingPrepare) {
+      // Old receipts have no historical digest. Capture a baseline under the
+      // guard, but never claim that a repair happened without that evidence.
+      if (baselinePrepare) {
+        const baseline = authorPrepareDigest({ podcastDir: root, episode: ep })
+        state.prepare_digest = baseline
+        state.prepare_digests = [baseline.sha256]
+        state.writing_prepare_pending = true
+        state.status = 'PREPARE_RECOVERY_BLOCKED'
+        state.reason = 'PREPARE_BASELINE_REQUIRED'
+        state.next_action = '舊收據缺失敗 digest；已建立目前基準，未執行 prepare。後續 tools／input 真正改變才可續接。'
+        persist(); return state
+      }
       if (prepareStates.includes(observed.state)) observed = { state: 'WRITING_PREPARE_REQUIRED' }
       else {
         state.status = observed.state === 'INPUT_BLOCKED' ? 'WAITING_SOURCE' : 'PREPARE_RECOVERY_BLOCKED'
@@ -884,16 +910,35 @@ export async function runAuthorJob({
     }
 
     if (observed.state === 'WRITING_PREPARE_REQUIRED') {
+      const beforePrepare = authorPrepareDigest({ podcastDir: root, episode: ep })
+      // Recheck under the guard: a changed input seen before acquire may have
+      // reverted. Consume this digest durably before starting any child.
+      if ((state.prepare_digests ?? []).includes(beforePrepare.sha256)) {
+        state.status = 'PREPARE_RECOVERY_BLOCKED'; state.reason = 'PREPARE_DIGEST_UNCHANGED'
+        persist(); return state
+      }
+      state.prepare_digest = beforePrepare
+      state.prepare_digests = [...(state.prepare_digests ?? []), beforePrepare.sha256]
+      if (pendingPrepare) state.prepare_recovery_calls = (state.prepare_recovery_calls ?? 0) + 1
+      delete state.reason
       const logRelative = `data/author-jobs/${ep}/attempt-${state.attempt}-${window.slug}-prepare.log`
       state.status = 'PREPARING'; state.phase = 'writing-prepare'; state.child = null
       state.prepare_retries = (state.prepare_retries ?? 0) + 1
       state.writing_prepare_pending = true
       persist()
       openTransaction()
-      const result = await handoff({
+      let result
+      try { result = await handoff({
         podcastDir: root, episode: ep, phase: 'writing', log: safeFile(root, logRelative), runner,
         onSpawn: child => { state.child = { ...child, phase: 'writing-prepare', started_at: new Date().toISOString() }; persist() },
-      })
+      }) } finally {
+        // A child's partial output is not an external repair. Remember both
+        // pre- and post-run digests, including thrown errors and interrupted IO.
+        const afterPrepare = authorPrepareDigest({ podcastDir: root, episode: ep })
+        state.prepare_digest = afterPrepare
+        state.prepare_digests = [...new Set([...state.prepare_digests, afterPrepare.sha256])]
+        persist()
+      }
       state.child = { ...(state.child ?? {}), ...result, phase: 'writing-prepare', finished_at: new Date().toISOString() }
       record('writing-prepare', { code: result.code, log: logRelative })
       if (result.group_gone === false) {
@@ -903,7 +948,7 @@ export async function runAuthorJob({
       if (result.code !== 0) {
         state.status = 'PREPARE_FAILED'
         state.error = result.error ?? `exit ${result.code}`
-        state.next_action = `writing prepare 未通過（promote-friday-events／build-cowork-brief）；看 ${logRelative}。不重抓原料、研究模型不重叫；${state.prepare_retries < 2 ? '本 window 下一 tick 最多補跑一次純程式 prepare。' : '本 window 已達兩次 prepare 上限，等 18:30 window 或交 Code 處理。'}`
+        state.next_action = `writing prepare 未通過（promote-friday-events／build-cowork-brief）；看 ${logRelative}。不重抓原料、研究模型不重叫；tools／input digest 改變後，同入口最多四次續接，同 digest 不重撞。`
         persist(); return state
       }
       delete state.error

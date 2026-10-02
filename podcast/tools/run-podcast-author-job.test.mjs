@@ -8,8 +8,9 @@ import { spawn, spawnSync } from 'node:child_process'
 
 import {
   runAuthorJob, runAuthorChild, resolveAuthorWindow, pendingCodeRejection,
-  AUTHOR_SCHEMA_VERSION, DEFAULT_TRANSACTION_MARKER, modelUsageFromLog,
+  AUTHOR_SCHEMA_VERSION, DEFAULT_TRANSACTION_MARKER, modelUsageFromLog, PREPARE_RECOVERY_LIMIT,
 } from './run-podcast-author-job.mjs'
+import { authorPrepareDigest } from './lib/author-prepare-digest.mjs'
 import { inspectCoworkHandoff } from './run-cowork-handoff.mjs'
 import { acquireGuard, releaseGuard } from './cowork-session-guard.mjs'
 import { deliveryInputs } from './run-podcast-delivery-job.mjs'
@@ -166,6 +167,8 @@ function fixture(t, { ep = 'ep56', slot = 'fri', date = FRI, priorFridayStatus =
   }
   return { root, ep, write, has, rel, stage, inspect, activity, options }
 }
+
+const repairPrepare = f => fs.appendFileSync(path.join(f.root, f.rel('research-pack.md')), '修復研究來源\n')
 
 const stateOf = f => JSON.parse(fs.readFileSync(path.join(f.root, `data/author-jobs/${f.ep}/latest.json`), 'utf8'))
 const marker = f => path.join(f.root, f.ep, DEFAULT_TRANSACTION_MARKER)
@@ -1231,7 +1234,7 @@ test('writing prepare 失敗：PREPARE_FAILED、不進寫稿輪、marker 留著'
   assert.equal(fs.existsSync(marker(f)), true)
 })
 
-test('writing prepare 暫時失敗：同窗只補跑程式，不重叫研究模型，成功後接寫稿', async t => {
+test('writing prepare 輸入修復後：同窗只補跑程式，不重叫研究模型，成功後接寫稿', async t => {
   const f = fixture(t)
   f.stage.raw()
   f.activity.handoffCode = 9
@@ -1240,6 +1243,7 @@ test('writing prepare 暫時失敗：同窗只補跑程式，不重叫研究模�
   assert.equal(first.prepare_retries, 1)
   assert.equal(f.activity.models.length, 1)
   f.activity.handoffCode = 0
+  repairPrepare(f)
   const recovered = await runAuthorJob({ ...f.options, now: at(`${FRI}T16:40:00+08:00`) })
   assert.equal(recovered.status, 'SELF_REVIEWED_DRAFT', recovered.error)
   assert.equal(recovered.prepare_retries, 2)
@@ -1249,35 +1253,21 @@ test('writing prepare 暫時失敗：同窗只補跑程式，不重叫研究模�
   assert.equal(fs.existsSync(marker(f)), false)
 })
 
-test('writing prepare 持續失敗：同窗最多兩次純程式嘗試，18:30 才可接續', async t => {
+test('writing prepare 同 digest 跨窗不重撞，換 input 才可續接', async t => {
   const f = fixture(t)
-  f.stage.raw()
-  f.activity.handoffCode = 9
+  f.stage.raw(); f.activity.handoffCode = 9
   assert.equal((await runAuthorJob(f.options)).status, 'PREPARE_FAILED')
-  const second = await runAuthorJob({ ...f.options, now: at(`${FRI}T16:40:00+08:00`) })
-  assert.equal(second.status, 'PREPARE_FAILED')
-  assert.equal(second.prepare_retries, 2)
-  assert.equal((await runAuthorJob({ ...f.options, now: at(`${FRI}T16:50:00+08:00`) })).status, 'WINDOW_ATTEMPT_USED')
-  assert.equal(f.activity.handoffs, 2)
+  for (const hour of ['16:40', '18:30', '18:40']) {
+    const same = await runAuthorJob({ ...f.options, now: at(`${FRI}T${hour}:00+08:00`) })
+    assert.equal(same.reason, 'PREPARE_DIGEST_UNCHANGED')
+  }
+  assert.equal(f.activity.handoffs, 1)
   assert.equal(f.activity.models.length, 1)
-  f.activity.handoffCode = 0
-  const recovered = await runAuthorJob({ ...f.options, now: at(`${FRI}T18:30:00+08:00`) })
+  f.activity.handoffCode = 0; repairPrepare(f)
+  const recovered = await runAuthorJob({ ...f.options, now: at(`${FRI}T18:50:00+08:00`) })
   assert.equal(recovered.status, 'SELF_REVIEWED_DRAFT', recovered.error)
-  assert.equal(f.activity.handoffs, 3, '跨 window 也必須重跑失敗的 prepare，不能直接消費殘留 brief')
-  assert.equal(f.activity.models.length, 2)
-  assert.equal(f.activity.models.at(-1).includes('writing'), true)
-})
-
-test('writing prepare 跨窗仍失敗：18:30 不可跳過 prepare 直接寫稿', async t => {
-  const f = fixture(t)
-  f.stage.raw()
-  f.activity.handoffCode = 9
-  assert.equal((await runAuthorJob(f.options)).status, 'PREPARE_FAILED')
-  const second = await runAuthorJob({ ...f.options, now: at(`${FRI}T18:30:00+08:00`) })
-  assert.equal(second.status, 'PREPARE_FAILED')
   assert.equal(f.activity.handoffs, 2)
-  assert.equal(f.activity.models.length, 1, 'prepare 未成功前不能叫 writing 模型')
-  assert.equal(fs.existsSync(marker(f)), true)
+  assert.equal(f.activity.models.filter(m => m.includes('research')).length, 1)
 })
 
 test('writing prepare 重試時拿鎖後研究狀態漂移：不重叫研究模型', async t => {
@@ -1285,6 +1275,7 @@ test('writing prepare 重試時拿鎖後研究狀態漂移：不重叫研究模�
   f.stage.raw()
   f.activity.handoffCode = 9
   assert.equal((await runAuthorJob(f.options)).status, 'PREPARE_FAILED')
+  repairPrepare(f)
   let inspections = 0
   const inspect = () => {
     inspections++
@@ -1303,6 +1294,7 @@ test('writing prepare 失敗留下無效 brief：綁定受阻時仍先補 prepar
   f.activity.handoffCode = 9
   assert.equal((await runAuthorJob(f.options)).status, 'PREPARE_FAILED')
   f.activity.handoffCode = 0
+  repairPrepare(f)
   const inspect = () => f.activity.handoffs === 1
     ? { state: 'WRITING_BINDING_BLOCKED', errors: ['partial writing brief'] }
     : f.inspect()
@@ -1318,6 +1310,7 @@ test('writing prepare 跨窗來源漂移且真對帳寫 state：下一 tick 不�
   f.stage.raw()
   f.activity.handoffCode = 9
   assert.equal((await runAuthorJob(f.options)).status, 'PREPARE_FAILED')
+  repairPrepare(f)
   let inspections = 0
   const inspect = () => ++inspections === 2
     ? { state: 'INPUT_BLOCKED', errors: ['producer rewriting'] }
@@ -1336,6 +1329,7 @@ test('writing prepare 跨窗研究漂移且真對帳寫 state：下一 tick 不�
   f.stage.raw()
   f.activity.handoffCode = 9
   assert.equal((await runAuthorJob(f.options)).status, 'PREPARE_FAILED')
+  repairPrepare(f)
   let inspections = 0
   const inspect = () => ++inspections >= 2 ? { state: 'RESEARCH_REPAIR_REQUIRED' } : f.inspect()
   const drifted = await runAuthorJob({ ...f.options, inspect, reconcile: undefined, now: at(`${FRI}T18:30:00+08:00`) })
@@ -1351,9 +1345,11 @@ test('writing prepare 補跑時 handoff 拋錯：後一窗仍先重跑 prepare',
   f.stage.raw()
   f.activity.handoffCode = 9
   assert.equal((await runAuthorJob(f.options)).status, 'PREPARE_FAILED')
+  repairPrepare(f)
   const throwing = async () => { f.activity.handoffs++; throw new Error('EMFILE: prepare.log') }
   assert.equal((await runAuthorJob({ ...f.options, handoff: throwing, now: at(`${FRI}T16:40:00+08:00`) })).status, 'AUTHOR_REPAIR_REQUIRED')
   assert.equal(stateOf(f).writing_prepare_pending, true)
+  repairPrepare(f)
   const next = await runAuthorJob({ ...f.options, now: at(`${FRI}T18:30:00+08:00`) })
   assert.equal(next.status, 'PREPARE_FAILED')
   assert.equal(f.activity.models.filter(m => m.includes('writing')).length, 0)
@@ -1376,6 +1372,7 @@ test('writing prepare 中途被殺：舊 PREPARING 收據在後一窗仍須補 p
   assert.equal(stateOf(f).status, 'PREPARING')
   assert.equal(fs.existsSync(marker(f)), true)
   f.activity.handoffCode = 9
+  repairPrepare(f)
   const next = await runAuthorJob({ ...f.options, now: at(`${FRI}T18:30:00+08:00`) })
   assert.equal(next.status, 'PREPARE_FAILED')
   assert.equal(f.activity.handoffs, 2)
@@ -1384,16 +1381,17 @@ test('writing prepare 中途被殺：舊 PREPARING 收據在後一窗仍須補 p
   assert.equal(next.model_usage_history.some(call => call.phase === 'writing-prepare'), false)
 })
 
-test('writing prepare 18:30 新窗仍只補跑兩次，不每十分鐘無限重試', async t => {
+test('writing prepare 內容持續改變仍有跨窗四次續接上限', async t => {
   const f = fixture(t)
-  f.stage.raw()
-  f.activity.handoffCode = 9
+  f.stage.raw(); f.activity.handoffCode = 9
   await runAuthorJob(f.options)
-  await runAuthorJob({ ...f.options, now: at(`${FRI}T16:40:00+08:00`) })
-  assert.equal((await runAuthorJob({ ...f.options, now: at(`${FRI}T18:30:00+08:00`) })).status, 'PREPARE_FAILED')
-  assert.equal((await runAuthorJob({ ...f.options, now: at(`${FRI}T18:40:00+08:00`) })).status, 'PREPARE_FAILED')
-  assert.equal((await runAuthorJob({ ...f.options, now: at(`${FRI}T18:50:00+08:00`) })).status, 'WINDOW_ATTEMPT_USED')
-  assert.equal(f.activity.handoffs, 4)
+  for (let i = 0; i < PREPARE_RECOVERY_LIMIT; i++) {
+    repairPrepare(f)
+    assert.equal((await runAuthorJob({ ...f.options, now: at(`${FRI}T18:30:00+08:00`) })).status, 'PREPARE_FAILED')
+  }
+  repairPrepare(f)
+  assert.equal((await runAuthorJob({ ...f.options, now: at(`${FRI}T18:40:00+08:00`) })).reason, 'PREPARE_RECOVERY_LIMIT')
+  assert.equal(f.activity.handoffs, 1 + PREPARE_RECOVERY_LIMIT)
   assert.equal(f.activity.models.length, 1)
 })
 
@@ -1403,10 +1401,12 @@ test('writing prepare 成功補跑後清掉待補旗標與舊錯誤', async t =>
   f.activity.handoffCode = 9
   await runAuthorJob(f.options)
   f.activity.handoffCode = 0
+  repairPrepare(f)
   const recovered = await runAuthorJob({ ...f.options, now: at(`${FRI}T16:40:00+08:00`) })
   assert.equal(recovered.status, 'SELF_REVIEWED_DRAFT')
   assert.equal(recovered.error, undefined)
   assert.equal(stateOf(f).writing_prepare_pending, undefined)
+  repairPrepare(f)
   const next = await runAuthorJob({ ...f.options, now: at(`${FRI}T18:30:00+08:00`) })
   assert.equal(next.status, 'NOOP_SELF_REVIEWED_DRAFT')
   assert.equal(f.activity.handoffs, 2)
@@ -1672,8 +1672,9 @@ test('EP59 跨 window：16:30 研究交 brief 但 prepare 失敗，18:30 補跑 
   f.stage.raw(); f.bind()
   f.activity.handoffCode = 1
   assert.equal((await runAuthorJob(f.options)).status, 'PREPARE_FAILED')
-  assert.equal((await runAuthorJob({ ...f.options, now: at(`${f.date}T16:40:00+08:00`) })).status, 'PREPARE_FAILED')
+  assert.equal((await runAuthorJob({ ...f.options, now: at(`${f.date}T16:40:00+08:00`) })).reason, 'PREPARE_DIGEST_UNCHANGED')
   f.activity.handoffCode = 0
+  repairPrepare(f)
   const late = await runAuthorJob({ ...f.options, now: at(`${f.date}T18:30:00+08:00`) })
   assert.equal(late.status, 'SELF_REVIEWED_DRAFT', late.error)
   assert.equal(late.attempt, 2)
@@ -1745,4 +1746,93 @@ test('EP58 不追溯：prompt 不提受眾 brief、不呼叫升格、output 不�
   assert.equal(result.steps.some(step => step.label.startsWith('audience-brief')), false)
   assert.equal(Object.hasOwn(result.output.staged, 'audience-brief.json'), false)
   assert.equal(Object.hasOwn(result, 'audience_brief'), false)
+})
+
+
+test('tools 修復：兩次額度用完的 legacy 收據先建基準，再改 checker 即同入口續接', async t => {
+  const f = fixture(t)
+  f.stage.raw(); f.activity.handoffCode = 9
+  await runAuthorJob(f.options)
+  const stateFile = path.join(f.root, `data/author-jobs/${f.ep}/latest.json`)
+  const legacy = stateOf(f)
+  legacy.prepare_retries = 2
+  delete legacy.prepare_digests; delete legacy.prepare_digest
+  f.write(`data/author-jobs/${f.ep}/latest.json`, legacy)
+  assert.equal((await runAuthorJob(f.options)).reason, 'PREPARE_BASELINE_REQUIRED')
+  assert.equal(f.activity.handoffs, 1, 'legacy 不猜測失敗 digest')
+  f.write('tools/check-friday-events.mjs', '// repaired checker\n')
+  f.activity.handoffCode = 0
+  const resumed = await runAuthorJob(f.options)
+  assert.equal(resumed.status, 'SELF_REVIEWED_DRAFT', resumed.error)
+  assert.equal(resumed.prepare_retries, 3)
+  assert.equal(f.activity.models.filter(m => m.includes('research')).length, 1)
+  assert.equal(JSON.parse(fs.readFileSync(stateFile)).writing_prepare_pending, undefined)
+})
+
+test('回到已嘗試 digest 不重撞；log／review／tests 改動不算修復', async t => {
+  const f = fixture(t)
+  f.stage.raw(); f.activity.handoffCode = 9
+  await runAuthorJob(f.options)
+  const research = fs.readFileSync(path.join(f.root, f.rel('research-pack.md')))
+  repairPrepare(f)
+  assert.equal((await runAuthorJob(f.options)).status, 'PREPARE_FAILED')
+  fs.writeFileSync(path.join(f.root, f.rel('research-pack.md')), research)
+  f.write(`${f.ep}/cowork/review.md`, 'new reconcile appendix\n')
+  f.write('tools/check-friday-events.test.mjs', '// changed test\n')
+  f.write(`data/author-jobs/${f.ep}/another.log`, 'changed telemetry')
+  assert.equal((await runAuthorJob(f.options)).reason, 'PREPARE_DIGEST_UNCHANGED')
+  assert.equal(f.activity.handoffs, 2)
+})
+
+test('prepare 自己產生部分 canonical 後失敗不算外部修復', async t => {
+  const f = fixture(t)
+  f.stage.raw()
+  const handoff = async () => {
+    f.activity.handoffs++
+    f.write(`${f.ep}/event-forward-register.json`, { partial: true })
+    return { code: 1 }
+  }
+  assert.equal((await runAuthorJob({ ...f.options, handoff })).status, 'PREPARE_FAILED')
+  assert.equal((await runAuthorJob({ ...f.options, handoff })).reason, 'PREPARE_DIGEST_UNCHANGED')
+  assert.equal(f.activity.handoffs, 1)
+})
+
+test('prepare digest 追蹤 declared missing input 與 frozen snapshot；拒絕 symlink', t => {
+  const f = fixture(t)
+  f.stage.raw()
+  f.write(`${f.ep}/cowork/brief.research.json`, { required_inputs: [{ role: 'raw', path: 'data/raw/missing.json' }] })
+  const before = authorPrepareDigest({ podcastDir: f.root, episode: f.ep })
+  assert.equal(before.inputs['data/raw/missing.json'], null)
+  f.write('data/raw/missing.json', { fixed: true })
+  const after = authorPrepareDigest({ podcastDir: f.root, episode: f.ep })
+  assert.notEqual(before.input_sha256, after.input_sha256)
+  fs.unlinkSync(path.join(f.root, 'data/raw/missing.json'))
+  fs.symlinkSync('/dev/null', path.join(f.root, 'data/raw/missing.json'))
+  assert.throws(() => authorPrepareDigest({ podcastDir: f.root, episode: f.ep }), /SYMLINK/u)
+})
+
+test('digest 綁 source freeze／可消費 optional／禁止寫入路徑，方法 root 更新不冒充凍結輸入修復', t => {
+  const f = fixture(t)
+  f.stage.raw()
+  f.write(`${f.ep}/cowork/brief.research.json`, {
+    required_inputs: [{ role: 'editorial_method', path: 'editorial-method.md' }],
+    input_dispositions: { optional: { consumable: true, path: 'optional.md' } },
+    guardrails: { forbidden_path_baseline: [{ path: `${f.ep}/draft.md`, state: 'absent' }] },
+  })
+  f.write(`${f.ep}/cowork/method-snapshots/manifest.json`, { inputs: [{ role: 'editorial_method', source_path: 'editorial-method.md', snapshot_path: `${f.ep}/cowork/method-snapshots/method.bin` }] })
+  f.write(`${f.ep}/cowork/method-snapshots/method.bin`, 'frozen method')
+  f.write('editorial-method.md', 'live method')
+  const snapshot = () => authorPrepareDigest({ podcastDir: f.root, episode: f.ep })
+  const before = snapshot()
+  f.write('editorial-method.md', 'later method')
+  assert.equal(snapshot().input_sha256, before.input_sha256)
+  assert.equal(before.inputs['optional.md'], null)
+  f.write('optional.md', 'new optional input')
+  assert.notEqual(snapshot().input_sha256, before.input_sha256)
+  const optional = snapshot()
+  f.write(`${f.ep}/cowork/source-freeze.json`, { repaired: true })
+  assert.notEqual(snapshot().input_sha256, optional.input_sha256)
+  const frozen = snapshot()
+  f.write(`${f.ep}/draft.md`, 'unexpected external write')
+  assert.notEqual(snapshot().input_sha256, frozen.input_sha256)
 })
