@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 import assert from 'node:assert/strict'
 import { spawnSync } from 'node:child_process'
+import { createHash } from 'node:crypto'
 import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
@@ -501,8 +502,25 @@ test('scan-biaotai resume 先驗 frozen first-pass receipt，再只跑 final sca
   ])
 })
 
-test('休市 Friday scanner 只用 research brief 預先鎖定的 intake SHA 回放', () => {
-  const podcastDir = path.resolve(import.meta.dirname, '..')
+test('休市 Friday scanner 只用 research brief 預先鎖定的 intake SHA 回放', (t) => {
+  // 自建 ep58 的三份輸入，不讀工作樹裡沒進版本的真資料（hosted CI 上不存在，參數會靜默消失）。
+  const podcastDir = fs.mkdtempSync(path.join(os.tmpdir(), 'holiday-replay-'))
+  t.after(() => fs.rmSync(podcastDir, { recursive: true, force: true }))
+  const boardRel = 'ep58/editorial-intake-sources/postclose/sector-board.postclose.json'
+  const intakeRel = 'ep58/editorial-intake.postclose-delta.json'
+  fs.mkdirSync(path.join(podcastDir, path.dirname(boardRel)), { recursive: true })
+  fs.mkdirSync(path.join(podcastDir, 'ep58/cowork'), { recursive: true })
+  fs.writeFileSync(path.join(podcastDir, boardRel), `${JSON.stringify({ window: { as_of: '2026-09-24' } })}\n`)
+  const intakeBytes = Buffer.from(`${JSON.stringify({
+    episode: 'ep58', current_source_receipts: [{ id: 'current_sector_board', path: boardRel }],
+  })}\n`)
+  fs.writeFileSync(path.join(podcastDir, intakeRel), intakeBytes)
+  const pinnedSha = createHash('sha256').update(intakeBytes).digest('hex')
+  fs.writeFileSync(path.join(podcastDir, 'ep58/cowork/brief.research.json'), `${JSON.stringify({
+    episode: 'ep58', phase: 'research', required_inputs: [{
+      role: 'editorial_intake_postclose', path: intakeRel, sha256: pinnedSha, bytes: intakeBytes.length, producer_lane: 'none',
+    }],
+  })}\n`)
   const commands = buildCommands('scan-biaotai', {
     podcastDir, episodeArg: 'ep58', week: '2026-09-21',
     baseline: '2026-09-18', end: '2026-09-25',
@@ -513,9 +531,10 @@ test('休市 Friday scanner 只用 research brief 預先鎖定的 intake SHA 回
     assert.equal(command.args[closureIndex + 1], '2026-09-24')
     const index = command.args.indexOf('--company-profile-replay')
     assert.notEqual(index, -1)
-    assert.equal(command.args[index + 1], 'ep58/editorial-intake.postclose-delta.json')
-    assert.equal(command.args[index + 3], '5157b19de415aef24fd335297b6723b3b205cc92ab7e9a7a55deb4979acd3b1f')
+    assert.equal(command.args[index + 1], intakeRel)
+    assert.equal(command.args[index + 3], pinnedSha)
   }
+  assert.ok(commands.some(candidate => candidate.file === 'python3'), '至少要有一支 scanner 指令，否則上面的迴圈零次也會綠')
   const openFriday = buildCommands('scan-biaotai', {
     episodeArg: 'ep60', week: '2026-09-28', baseline: '2026-09-24', end: '2026-10-02',
   })

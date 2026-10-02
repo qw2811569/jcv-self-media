@@ -1800,20 +1800,30 @@ test('EP52 scope 擴充拒絕：prior 卡圖解碼方式與 receipt 不同時無
   const second = addScopeDir(fixture, '大小事後來呢', { names: ['cover', 'reveal'] })
   writeStrictDeliverables(fixture, { ...FIRST_SCOPE_ROLE, weekly_event_review: second.descriptor })
 
-  // 拿掉 ffmpeg（限縮 PATH 到系統目錄），本機 /usr/bin/python3 有 PIL 可退到 rgba_pixels——
-  // 兩個都是「真的解碼像素」，但方法字串不同，不能拿來宣稱「跟 receipt 記的方式比對後沒變」。
+  // 拿掉 ffmpeg：PATH 最前面放兩支必失敗的 ffmpeg／ffprobe 替身。只限縮成 /usr/bin:/bin 不夠——
+  // Linux 的 apt ffmpeg 就裝在 /usr/bin，hosted CI 上方法根本沒變。之後退到 PIL（rgba_pixels，
+  // 也是真解碼像素）或沒有 PIL 時的 file_bytes_fallback；兩者方法字串都跟 receipt 不同，
+  // 不能拿來宣稱「跟 receipt 記的方式比對後沒變」。
+  const noFfmpeg = fs.mkdtempSync(path.join(os.tmpdir(), 'no-ffmpeg-'))
+  t.after(() => fs.rmSync(noFfmpeg, { recursive: true, force: true }))
+  for (const name of ['ffmpeg', 'ffprobe']) {
+    fs.writeFileSync(path.join(noFfmpeg, name), '#!/bin/sh\nexit 127\n', { mode: 0o755 })
+  }
+  const env = { ...process.env, PATH: `${noFfmpeg}:/usr/bin:/bin`, NODE_OPTIONS: '--jitless' }
+  const hasPil = spawnSync('python3', ['-c', 'import PIL'], { env, stdio: 'ignore' }).status === 0
+  const fallback = hasPil ? 'rgba_pixels' : 'file_bytes_fallback'
   const tool = path.join(fixture.podcastDir, 'tools', 'check-card-source-alignment.mjs')
   const rejected = spawnSync(process.execPath, [
     tool, 'ep52', '--record', '--scope-extend', '--reason', '測試解碼方式不同',
   ], {
     cwd: fixture.podcastDir,
     encoding: 'utf8',
-    env: { ...process.env, PATH: '/usr/bin:/bin', NODE_OPTIONS: '--jitless' },
+    env,
     timeout: 30_000,
   })
   const all = `${rejected.stdout}${rejected.stderr}`
   assert.equal(rejected.status, 1, all)
-  assert.match(all, /prior 卡圖 cards\/cover\.png 的解碼方式與 receipt 不同（ffmpeg_rgba_pixels／rgba_pixels），無法證明未變/)
+  assert.ok(all.includes(`prior 卡圖 cards/cover.png 的解碼方式與 receipt 不同（ffmpeg_rgba_pixels／${fallback}），無法證明未變`), all)
   assert.deepEqual(fs.readFileSync(receiptPath), beforeReceipt)
 })
 
