@@ -25,7 +25,7 @@ import {
   TRACKING_SNAPSHOT_PATH,
 } from './sync-tracking-universe.mjs'
 import {
-  METHOD_CANONICAL_INPUTS, VOICE_CALIBRATION_INPUTS, BOUND_METHOD_ROLES,
+  METHOD_CANONICAL_INPUTS, VOICE_CALIBRATION_INPUTS, BOUND_METHOD_ROLES, boundMethodRolesFor,
 } from './lib/bound-method-roles.mjs'
 import { hasBoundSourceFreeze, readActiveBoundMethodSnapshots } from './lib/bound-method-snapshots.mjs'
 
@@ -631,6 +631,14 @@ function firstUniqueTier(tiers, label) {
     return exactlyOne(values.sort(), label)
   }
   return null
+}
+
+// 已凍結（EP61 起 research 消費時存了快照）就沿用那一份，完全不重挑；未凍結才依檔名分層解析。
+// 重挑會讓 writing 階段在旁邊多出 ASR 檔或已校對稿出現後悄悄換來源（EP60 實例：research 綁 ep59.mlx-turbo.txt）。
+export function selectPriorTranscriptPath({ root, contract, frozenMethods, resolve = resolvePriorActualTranscript }) {
+  const frozen = frozenMethods?.get('prior_actual_transcript')
+  if (frozen) return frozen.source_path
+  return resolve(root, contract)
 }
 
 export function resolvePriorActualTranscript(podcastDir, contract) {
@@ -1850,7 +1858,7 @@ export function buildCoworkBrief({
   const makeReceipt = (role, requestedPath) => {
     const frozen = frozenMethods.get(role)
     if (!frozen) return receiptFor(root, role, requestedPath, producerOf(requestedPath), witnessSummary)
-    if (frozen.source_path !== requestedPath || !BOUND_METHOD_ROLES.includes(role)) {
+    if (frozen.source_path !== requestedPath || !boundMethodRolesFor(episodeArg).includes(role)) {
       fail(`bound method path 漂移 role=${role}`)
     }
     const snapshot = receiptFor(root, role, frozen.snapshot_path, producerOf(frozen.snapshot_path), witnessSummary)
@@ -1875,7 +1883,7 @@ export function buildCoworkBrief({
   const inputDispositions = buildInputDispositions(contract, producerOf, dailyDisposition,
     contract.slotType === 'fri' && Number(contract.episode) >= 61 ? biaotaiPreviewDisposition(root, contract.episodeArg) : null)
   const slotInputs = slotInputPaths(root, contract, { makeReceipt, missingHintFor, trackingUniverseAuthority, phase })
-  const priorTranscript = resolvePriorActualTranscript(root, contract)
+  const priorTranscript = selectPriorTranscriptPath({ root, contract, frozenMethods })
   // Writing resume 也重驗同一份 current intake，時間戳只是前次 prepare 的紀錄。
   const intake = phase === 'research' || resumeRecording || contract.slotType === 'fri' || isCodeFirst(contract)
     ? resolveEditorialIntake(root, contract)
