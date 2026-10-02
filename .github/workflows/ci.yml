@@ -63,19 +63,24 @@ jobs:
       - name: 'check:research-mainline-strategy (tracked weekly state)'
         run: npm run check:research-mainline-strategy
 
-      # 這一步刻意**不加 if:**。跑 0 個測試而回綠燈，跟沒有 CI 是同一件事，
+      # 這一步刻意**不加會讓它跳過的 if:**。跑 0 個測試而回綠燈，跟沒有 CI 是同一件事，
       # 只是多了一個讓人安心的綠勾。下一步的 witness 就是在擋這個。
+      # `!cancelled()` 只讓它在上一步紅燈時**照樣執行**（2026-10-02：研究主線等 EP60 結算而紅，
+      # 後面整組測試全被 skipped，看不到其他東西有沒有壞）；job 仍會因任何一步失敗而紅。
       - name: 'npm test (node --test + Python unittest)'
+        if: ${{ !cancelled() }}
         run: npm test
 
       # 讀 tracked canonical cache/index/ledger，而不是只在 temp root 用當前 producer
       # 現做現驗。這會擋住「producer 改了、append-once registry 沿用舊 bytes」的升級漂移。
       - name: 'check:strategy-issuance-registration (live append-once state)'
+        if: ${{ !cancelled() }}
         run: npm run check:strategy-issuance-registration
 
       # 誰先表態 Round 6 的 disclosure 是 user-facing 數字，不能只靠 unit test。
       # 這支 chain 會從 published-calls × verdicts 重算 payload；手填舊回測帳會直接紅。
       - name: 'check:biaotai-round6 (backtest + issued shares + disclosure grounding)'
+        if: ${{ !cancelled() }}
         run: npm run check:biaotai-round6
 
       # 為什麼要數：`node --test <glob>` 在 glob 沒中任何檔時**exit 0**。
@@ -84,6 +89,7 @@ jobs:
       # 研究 corpus 的 gate。2026-08-05 隨 corpus 從 portfolio-dashboard 搬來。
       # 這一步**不得加 if:**：它驗的是本 repo 的 corpus，沒有理由條件執行。
       - name: 'verify:research (corpus gate 五支)'
+        if: ${{ !cancelled() }}
         run: npm run verify:research
 
       # 為什麼要數：那兩支 mjs gate 的 pathspec 是寫死的，搬家時就已經踩過一次
@@ -91,6 +97,7 @@ jobs:
       # 它們自己有「找不到就拒絕給綠燈」的防呆（實測擋住了），但 pathspec 若被改成
       # 「掃得到某些東西、卻不是全部」就沒人會講。這一步把「至少掃到幾份」釘住。
       - name: 'witness: corpus gate 的掃描集合不得為零'
+        if: ${{ !cancelled() }}
         run: |
           reviews=$(git ls-files 'stock-reports/*/corpus/reviews.md' 'stock-reports/**/corpus/reviews.md' | wc -l | tr -d ' ')
           reports=$(git ls-files 'stock-reports/*/corpus/pipeline/verify_report.json' 'stock-reports/**/corpus/pipeline/verify_report.json' | wc -l | tr -d ' ')
@@ -102,6 +109,7 @@ jobs:
           fi
 
       - name: 'witness: 測試檔數量不得為零'
+        if: ${{ !cancelled() }}
         run: |
           node_count=$(ls podcast/tools/*.test.mjs podcast/tools/lib/*.test.mjs 2>/dev/null | wc -l | tr -d ' ')
           python_count=$(ls podcast/tests/test_*.py 2>/dev/null | wc -l | tr -d ' ')
