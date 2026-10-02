@@ -182,14 +182,15 @@ export function isWeekendCacheKey(cacheKey) {
 }
 
 /** 官方 GET。回傳 { json, fromCache }；forceRefresh 仍會把新版寫回 cache 並凍結 raw。 */
-export async function fetchOfficial(url, cacheKey, { maxAgeMs = 6 * 3600_000, forceRefresh = false } = {}) {
+// `now` 只影響「這個 key 是不是今天」的判斷，預設真實時間；測試注入固定日期，免得週末跑測試變成另一條規則。
+export async function fetchOfficial(url, cacheKey, { maxAgeMs = 6 * 3600_000, forceRefresh = false, now = new Date() } = {}) {
   fs.mkdirSync(HTTP_CACHE, { recursive: true })
   const cached = path.join(HTTP_CACHE, `${cacheKey}.json`)
   if (!forceRefresh && fs.existsSync(cached)) {
     const age = Date.now() - fs.statSync(cached).mtimeMs
     // 這層只按 key 判斷 cache；需要防盤後／回溯修訂的 caller 必須用 forceRefresh。
     // 未強制刷新時，日期型歷史 key 視為可重用，非日期型 key 才看 maxAge。
-    const isHistorical = isHistoricalCacheKey(cacheKey)
+    const isHistorical = isHistoricalCacheKey(cacheKey, now)
     if (isHistorical || age < maxAgeMs) {
       try {
         const json = JSON.parse(fs.readFileSync(cached, 'utf8'))

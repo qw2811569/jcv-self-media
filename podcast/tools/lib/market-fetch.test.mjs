@@ -233,7 +233,9 @@ test('官方查無資料（盤後提早抓）不寫 cache，下一輪重抓拿�
 })
 
 test('空 cache：當天與平日歷史 key 都重抓；週末 key 照用；離線模式照用且不打網路', async (t) => {
-  const today = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Taipei' }).format(new Date()).replace(/-/g, '')
+  // 固定「現在」是 2026-10-02（五）：用真實日期的話，週末跑測試時「今天」同時是週末 key，會改套週末規則（Codex R8 K 類）。
+  const now = new Date('2026-10-02T10:00:00+08:00')
+  const today = '20261002'
   const keys = {
     today: `fixture_poisoned_${today}`,
     weekday: 'fixture_poisoned_20000103', // 2000-01-03 星期一
@@ -266,7 +268,7 @@ test('空 cache：當天與平日歷史 key 都重抓；週末 key 照用；離�
     for (const rawPath of createdRaw) if (fs.existsSync(rawPath)) fs.rmSync(rawPath)
   })
   const get = async (key) => {
-    const result = await fetchOfficial('https://fixture.invalid/t86', key)
+    const result = await fetchOfficial('https://fixture.invalid/t86', key, { now })
     createdRaw.push(path.join(podcastDir, 'data/raw', `${result.raw_sha256}.json`))
     return result
   }

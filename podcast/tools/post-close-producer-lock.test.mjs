@@ -39,6 +39,8 @@ const args = process.argv.slice(2)
 fs.appendFileSync('invocations.jsonl', JSON.stringify({ label, args }) + '\\n')
 if (args[0] === '--version') { console.log('v24.13.1'); process.exit(0) }
 if (path.basename(args[0] ?? '') === 'check-post-close-witness.mjs') process.exit(1)
+// post-close 先用 resolve-market-baseline 由休市表解析行情基期；替身照原樣回傳候選日（Codex R8 L 類：沒接這個協定，真 shell 拿到空基期就提早 exit 2）。
+if (path.basename(args[0] ?? '') === 'resolve-market-baseline.mjs') { console.log(args[1]); process.exit(0) }
 if (path.basename(args[0] ?? '') === 'collect-editorial-intake.mjs') {
   fs.writeFileSync('entered-' + label, 'collector reached\\n')
   if (label === 'A') {

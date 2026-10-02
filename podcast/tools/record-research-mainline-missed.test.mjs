@@ -8,6 +8,11 @@ import { recordMissedIssuance } from './record-research-mainline-missed.mjs'
 import { validateResearchMainlineSettlement } from './lib/research-mainline-strategy.mjs'
 const policyRel = 'data/strategy-evaluation/research-mainline-shadow-policy-v1.json'
 const indexRel = 'data/strategy-evaluation/research-mainline-shadow-index.json'
+// 正式 index 在 2026-10-03 已結算出 EP60（seq 5）。這兩條要測的是「EP60 截止當下還沒有紀錄」，
+// 所以複製正式 index 後截掉 EP60 的 entry，不能隨正式資料長大而變紅（Codex R8 G 類）。
+function withoutEp60(index) {
+  return { ...index, entries: index.entries.filter(entry => entry.episode !== 'ep60') }
+}
 function fixture(t) {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'missed-issuance-'))
   t.after(() => fs.rmSync(root, { recursive: true, force: true }))
@@ -85,7 +90,7 @@ test('concurrent index edit is preserved and an interrupted settlement is never 
 test('v2 休市週不能被過期漏發工具自動寫成 MISSED', t => {
   const f = fixture(t)
   const realRoot = path.resolve(import.meta.dirname, '..')
-  const index = JSON.parse(fs.readFileSync(path.join(realRoot, indexRel)))
+  const index = withoutEp60(JSON.parse(fs.readFileSync(path.join(realRoot, indexRel))))
   const v2Path = 'data/strategy-evaluation/research-mainline-shadow-policy-v2.json'
   index.active_policy_ref = { path: v2Path, version: 'research-mainline-shadow-v2',
     sha256: createHash('sha256').update(fs.readFileSync(path.join(realRoot, v2Path))).digest('hex') }
@@ -112,7 +117,7 @@ test('v2 休市週不能被過期漏發工具自動寫成 MISSED', t => {
 test('v3 週五休市但週四開市時仍有選股週；逾期未發可記 MISSED，不能誤判規則缺口', t => {
   const f = fixture(t)
   const realRoot = path.resolve(import.meta.dirname, '..')
-  const realIndex = fs.readFileSync(path.join(realRoot, indexRel))
+  const realIndex = Buffer.from(JSON.stringify(withoutEp60(JSON.parse(fs.readFileSync(path.join(realRoot, indexRel))))))
   const active = JSON.parse(realIndex).active_policy_ref
   for (const rel of [
     'data/strategy-evaluation/research-mainline-shadow-policy-v2.json',
