@@ -133,9 +133,15 @@ export async function runDeadline({ podcastDir = PODCAST_DIR, now = new Date(), 
   const receiptFile = path.join(dir, 'receipt.json')
   const prior = readJson(receiptFile)
   // 已有稿件只在「同一份 bytes 有通過的驗收收據」時才算寫好；沒收據或失敗收據的舊稿不能二次放行。
+  // 收據只證明「當時」過。檢查程式間接讀的規則檔（episode-types、registry、helper）列舉不完——
+  // R4、R5、R6 三次都是補清單、三次都被穿過——所以捷徑一律當場重跑同一個正文 gate，現在不過就當失效、重寫。
+  // input_digest 仍保留：本人補持倉這類原料更正，正文 gate 不一定看得出來，但稿子必須重寫。
+  let staleIssues = null
   if (fs.existsSync(draft) && fs.statSync(draft).size > 0 && prior?.status === 'FALLBACK_DRAFT_WRITTEN'
       && prior.draft_sha256 === sha256File(draft) && prior.input_digest === fallbackInputDigest(podcastDir, target)) {
-    return { status: 'FALLBACK_ALREADY_WRITTEN', episode: target.episodeArg, draft: path.relative(podcastDir, draft) }
+    const recheck = (deps.checkDraft ?? checkDraft)(podcastDir, target, draft)
+    if (recheck.ok) return { status: 'FALLBACK_ALREADY_WRITTEN', episode: target.episodeArg, draft: path.relative(podcastDir, draft) }
+    staleIssues = recheck.issues
   }
   const attempts = prior?.attempts ?? 0
   if (attempts >= MAX_FALLBACK_ATTEMPTS) {
@@ -172,6 +178,7 @@ export async function runDeadline({ podcastDir = PODCAST_DIR, now = new Date(), 
       model_exit: result?.code ?? null,
       biaotai_preview_rc: biaotaiRc,
       missing_materials: materials.filter((m) => !m.exists).map((m) => m.rel),
+      ...(staleIssues ? { stale_receipt_issues: staleIssues } : {}),
     }
     // 模型群組還活著：保留 guard，正常主筆與下一輪備援都不會在它寫到一半時進來。
     if (result?.group_gone === false) {

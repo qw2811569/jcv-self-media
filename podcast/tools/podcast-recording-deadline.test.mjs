@@ -176,3 +176,24 @@ test('成功後只換榜單 JSON：第二次自然進入要重寫重驗', async 
     assert.equal(runs, 2, rel.join('/'))
   }
 })
+
+// Codex R6 新 F1：成功收據不能代替正文 gate。規則檔（episode-types 等）改版讓同一份稿不合格時，
+// 收據與原料指紋都沒變，捷徑也要當場重驗、擋下重寫。真 CLI 的端到端見證見 R7 r7-claude-f1-witness.mjs。
+test('成功後規則改版、同一份稿現在不合格：捷徑當場重驗，不回 ALREADY_WRITTEN', async (t) => {
+  const dir = fixture(t)
+  let verdict = { ok: true, issues: [] }
+  let checks = 0
+  const { deps: d } = deps(dir, { checkDraft: () => { checks += 1; return verdict } })
+  let runs = 0
+  const model = async () => { runs += 1; writeDraft(dir, good); return { code: 0, group_gone: true } }
+  const tick = () => runDeadline({ podcastDir: dir, now: fridayEvening, deps: { ...d, runModel: model } })
+  assert.equal((await tick()).status, 'FALLBACK_DRAFT_WRITTEN')
+  assert.equal((await tick()).status, 'FALLBACK_ALREADY_WRITTEN')
+  assert.equal(checks, 2, '捷徑也要跑一次正文 gate')
+  assert.equal(runs, 1)
+  verdict = { ok: false, issues: ['第一段：缺必備段落'] }
+  const again = await tick()
+  assert.equal(again.status, 'FALLBACK_CHECK_FAILED')
+  assert.deepEqual(again.stale_receipt_issues, ['第一段：缺必備段落'])
+  assert.equal(runs, 2, '舊稿現在不合格就重寫')
+})
