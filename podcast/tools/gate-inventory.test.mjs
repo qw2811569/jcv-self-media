@@ -107,7 +107,11 @@ const DEPENDENCY_TIERS = [
     'data/stock-names.json',       // 同上，:21
     'data/ordinary-share-rule.json', // lib/ordinary-share.mjs 在 import 時讀
     'tools/lib/audience-tone-contract.mjs',
+    'tools/lib/bound-method-roles.mjs',
+    'tools/lib/bound-method-snapshots.mjs',
     'tools/lib/voice-05-contract.mjs',
+    // check-research-mainline-strategy／record-missed／settle／hybrid 都 top-level import 它（v2 policy lineage 與交易日曆）。
+    'tools/lib/research-mainline-lineage.mjs',
     'tools/lib/card-qa-base.mjs',
     'tools/lib/market-fetch.mjs',
     // 對帳單管線的兩支共用模組：collect/verify 都是 top-level import，缺檔當場 throw。
@@ -126,6 +130,9 @@ const DEPENDENCY_TIERS = [
     'tools/shorts-policy.json',           // check-shorts 與 render-shorts 的 typed mechanics source
     'data/biaotai-selection-policy-a3-sector-first-r1-2026-08-23.json',
     'data/strategy-evaluation/research-mainline-shadow-policy-v1.json',
+    // index active 換成 v2 後，checker 沿 lineage 讀 v2 與它的 amendment 授權；缺任一檔整條 research-mainline 驗證停擺。
+    'data/strategy-evaluation/research-mainline-shadow-policy-v2.json',
+    'data/strategy-evaluation/research-mainline-shadow-v2-amendment-authority-2026-09-25.json',
     'data/strategy-evaluation/research-mainline-shadow-index.json',
     'data/sector-taxonomy.json',      // collect-sector-board.mjs:155
     'tools/calibrate-flow-tolerance.mjs', // check-market-pack.mjs:442 叫操作者去跑它

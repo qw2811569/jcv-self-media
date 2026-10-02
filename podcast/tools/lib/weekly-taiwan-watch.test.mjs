@@ -238,11 +238,11 @@ test('合法 feed 產出一封面與固定四 event role，日期與台灣時間
   assert.equal(data.cover.role, 'cover')
   assert.equal(data.cover.index, 1)
   assert.deepEqual(data.window, {
-    start: '2026-08-19',
-    end: '2026-08-20',
+    start: '2026-08-17',
+    end: '2026-08-21',
     timezone: 'Asia/Taipei',
   })
-  assert.equal(data.cover.date_range, '2026-08-19(Wed) 至 2026-08-20(Thu)')
+  assert.equal(data.cover.date_range, '2026-08-17(Mon) 至 2026-08-21(Fri)')
   assert.equal(data.cover.events.length, 4)
   assert.equal(data.cover.events[0].lens_label, '觀察一')
   assert.equal(data.cover.events[0].lens_text, '第 1 件事的第一條判讀')
@@ -254,6 +254,106 @@ test('合法 feed 產出一封面與固定四 event role，日期與台灣時間
   assert.equal(data.cards[3].time_label, null)
   assert.equal(data.cards.some((card) => Object.hasOwn(card, 'supporting_event_ids')), false)
   assert.deepEqual(data.cards[0].source_labels, ['官方：臺灣期貨交易所', '交叉：新聞 A'])
+})
+
+for (const scope of ['weekly_taiwan_watch', 'weekly_event_review']) {
+  test(`真三候選 ${scope}：三個 feed events 全數轉成三張事件卡，不湊第四件`, () => {
+    const f = scope === 'weekly_event_review' ? eventReviewFixture('EP52') : fixtureForEpisode('EP52')
+    f.feed.candidates = f.feed.candidates.slice(0, 3)
+    f.feedRaw = serializeJson(f.feed)
+    f.calendar = generateWeeklyTaiwanWatchCalendar(f.feed, f.feedRaw)
+    f.calendarRaw = serializeJson(f.calendar)
+    f.editorial.calendar_sha256 = hashText(f.calendarRaw)
+    f.editorial.slots = f.editorial.slots.slice(0, 3)
+    f.editorial.slots.at(-1).tone = 'dark'
+    f.editorialRaw = serializeJson(f.editorial)
+
+    const data = buildWeeklyTaiwanWatch(f, { requireApproval: true })
+    assert.equal(f.feed.candidates.length, 3)
+    assert.equal(f.calendar.generation.candidate_count, 3)
+    assert.equal(f.calendar.generation.emitted_count, 3)
+    assert.deepEqual(f.calendar.events, f.feed.candidates)
+    assert.equal(data.cover.events.length, 3)
+    assert.deepEqual(data.cards.map((card) => card.event_id), f.feed.candidates.map((event) => event.event_id))
+    assert.deepEqual(data.cards.map((card) => card.fact), f.feed.candidates.map((event) => event.fact))
+    assert.deepEqual(data.cards.map((card) => card.tone), ['light', 'light', 'dark'])
+    const html = renderWeeklyTaiwanWatchHtml(data, { reviewStatus: 'approved' })
+    assert.equal((html.match(/<section class="card/gu) ?? []).length, 4)
+    for (let index = 1; index <= 4; index += 1) assert.match(html, new RegExp(`${index}/4`))
+  })
+}
+
+test('真三候選邊界：feed 與 calendar 各自拒絕兩件或九件，不只靠下游 slots', () => {
+  for (const count of [2, 9]) {
+    const f = fixture()
+    const events = Array.from({ length: count }, (_, index) => ({
+      ...structuredClone(f.feed.candidates[index % f.feed.candidates.length]),
+      event_id: `boundary-event-${index + 1}`,
+    }))
+    const feed = { ...f.feed, candidates: events }
+    assert.throws(() => generateWeeklyTaiwanWatchCalendar(feed, serializeJson(feed)), /calendar-feed schema.*candidates/u)
+    f.calendar.events = events
+    f.calendarRaw = serializeJson(f.calendar)
+    f.editorial.calendar_sha256 = hashText(f.calendarRaw)
+    f.editorialRaw = serializeJson(f.editorial)
+    assert.throws(() => validateWeeklyTaiwanWatchInputs(f), /calendar schema.*events/u)
+  }
+})
+
+for (const scopeId of ['weekly_taiwan_watch', 'weekly_event_review']) {
+  for (const explicitWindow of [false, true]) {
+    test(`${scopeId} 保留節目窗口，不縮成入選事件日期（editorial window=${explicitWindow}）`, () => {
+      const value = scopeId === 'weekly_event_review' ? eventReviewFixture('EP52') : fixtureForEpisode('EP52')
+      if (explicitWindow) {
+        value.editorial.window = structuredClone(value.calendar.window)
+        value.editorial.cover.date_range = '2026-08-17(Mon) 至 2026-08-21(Fri)'
+      }
+      value.editorialRaw = serializeJson(value.editorial)
+      const before = structuredClone(value)
+      const data = buildWeeklyTaiwanWatch(value)
+      assert.deepEqual(data.window, { start: '2026-08-17', end: '2026-08-21', timezone: 'Asia/Taipei' })
+      assert.equal(data.cover.date_range, '2026-08-17(Mon) 至 2026-08-21(Fri)')
+      assert.equal(data.cards[0].date_label, '2026-08-19(Wed)')
+      assert.equal(data.cards.at(-1).date_label, '2026-08-20(Thu)')
+      assert.equal(data.cover.scope, '2 個交易日 · 4 件事')
+      assert.deepEqual(value, before)
+      assert.notEqual(data.window, value.calendar.window)
+      assert.notEqual(data.window, value.editorial.window)
+    })
+  }
+
+  test(`${scopeId} 不以 editorial window 覆蓋不同的 calendar window`, () => {
+    const value = scopeId === 'weekly_event_review' ? eventReviewFixture('EP52') : fixtureForEpisode('EP52')
+    value.editorial.window = { ...value.calendar.window, start: '2026-08-19' }
+    value.editorialRaw = serializeJson(value.editorial)
+    assert.throws(() => buildWeeklyTaiwanWatch(value), /editorial window 必須與 calendar window exact equality/u)
+  })
+}
+
+test('封面物價使用既有 prose nowrap 保護，文字內容保持不變', () => {
+  const data = buildWeeklyTaiwanWatch(fixture())
+  const question = '被動元件先驗三家營收能否同步成長，台積電再看需求；週五物價公布後，長債是否鬆動估值壓力？'
+  data.cover.question = question
+  const html = renderWeeklyTaiwanWatchHtml(data)
+  const markup = html.match(/<div class="cover-question">\s*<div class="watch-label">[^<]+<\/div>\s*<p>(.*?)<\/p>/u)?.[1]
+  assert.ok(markup)
+  assert.match(markup, /週五<span class="nowrap">物價<\/span>公布後/u)
+  assert.equal(markup.replace(/<[^>]+>/gu, ''), question)
+})
+
+test('fact 以 balance 分行保留完整時間敘述，不用改文案或字級處理孤行', () => {
+  const data = buildWeeklyTaiwanWatch(fixture())
+  const fact = '美國八月消費者物價指數於美東時間 2026-09-11(Fri) 08:30 公布，台灣時間為同日 20:30。'
+  data.cards[0].fact = fact
+  const html = renderWeeklyTaiwanWatchHtml(data)
+  const factStyle = html.match(/\.fact\{([^}]+)\}/u)?.[1]
+  assert.ok(factStyle)
+  assert.match(factStyle, /(?:^|;)text-wrap:balance(?:;|$)/u)
+  assert.match(factStyle, /(?:^|;)font-size:27px(?:;|$)/u)
+  assert.match(html, /\.event-card\.dense \.fact\{font-size:24px;line-height:1\.42\}/u)
+  const markup = html.match(/<p class="fact" data-fact>(.*?)<\/p>/u)?.[1]
+  assert.ok(markup)
+  assert.equal(markup.replace(/<[^>]+>/gu, ''), fact)
 })
 
 test('閉環 profile 可產出一封面、八事件、日期範圍與末頁唯一深底', () => {
@@ -498,7 +598,7 @@ test('renderer 依 current slots 產生 exact role，時間未公告與免責都
   assert.doesNotMatch(html, />null</)
   assert.match(html, /<span class="latin-run">Analog Devices<\/span>/)
   assert.equal((html.match(/class="cover-watermark"/gu) ?? []).length, 1)
-  assert.match(html, /事件窗｜2026-08-19\(Wed\) 至 2026-08-20\(Thu\)/)
+  assert.match(html, /事件窗｜2026-08-17\(Mon\) 至 2026-08-21\(Fri\)/)
   assert.match(html, /<div class="watch-label">判讀主軸<\/div>/)
   assert.doesNotMatch(html, /下週｜|本週怎麼讀/)
   assert.match(html, /\.cover-watermark\{[^}]*letter-spacing:16px/)
@@ -727,6 +827,22 @@ test('source retrieval 必須先於 export，且年份與目標週相容', () =>
   )
 })
 
+test('回溯修正可保留真實建立日，但不能把舊年來源冒充當週原料', () => {
+  const corrected = fixture()
+  corrected.feed.export.mode = 'retrospective_correction'
+  corrected.feed.export.exported_at = '2026-08-27T12:00:00+08:00'
+  corrected.feed.sources[0].retrieved_at = '2026-08-27T11:00:00+08:00'
+  corrected.feedRaw = serializeJson(corrected.feed)
+  const calendar = generateWeeklyTaiwanWatchCalendar(corrected.feed, corrected.feedRaw)
+  assert.equal(calendar.generation.mode, 'retrospective_correction')
+  const wrongYear = structuredClone(corrected.feed)
+  wrongYear.sources[0].retrieved_at = '2025-08-27T11:00:00+08:00'
+  assert.throws(() => generateWeeklyTaiwanWatchCalendar(wrongYear, serializeJson(wrongYear)), /年份或交易窗不相容/)
+  const normal = structuredClone(corrected.feed)
+  normal.export.mode = 'machine_generated'
+  assert.throws(() => generateWeeklyTaiwanWatchCalendar(normal, serializeJson(normal)), /年份或交易窗不相容/)
+})
+
 test('raw receipt profile 可在 review 誠實標 partial，configured 不得混入 fetch_failed', () => {
   const partial = fixture()
   for (const source of partial.feed.sources) {
@@ -734,9 +850,9 @@ test('raw receipt profile 可在 review 誠實標 partial，configured 不得混
     source.retrieval_status = 'fetched'
     source.retrieval_note = null
   }
-  partial.feed.sources[0].raw_sha256 = null
-  partial.feed.sources[0].retrieval_status = 'fetch_failed'
-  partial.feed.sources[0].retrieval_note = 'HTTP 403'
+  partial.feed.sources[8].raw_sha256 = null
+  partial.feed.sources[8].retrieval_status = 'fetch_failed'
+  partial.feed.sources[8].retrieval_note = 'HTTP 403'
   partial.feed.export.coverage = 'partial'
   partial.feedRaw = serializeJson(partial.feed)
   assert.doesNotThrow(() => generateWeeklyTaiwanWatchCalendar(partial.feed, partial.feedRaw))
@@ -747,6 +863,23 @@ test('raw receipt profile 可在 review 誠實標 partial，configured 不得混
     () => generateWeeklyTaiwanWatchCalendar(partial.feed, partial.feedRaw),
     /coverage configured 不得含 fetch_failed source/,
   )
+})
+
+test('抓取失敗的官方來源不得被候選事件引用來湊交叉證據', () => {
+  const citedFailure = fixture()
+  for (const source of citedFailure.feed.sources) {
+    source.raw_sha256 = 'a'.repeat(64)
+    source.retrieval_status = 'fetched'
+    source.retrieval_note = null
+  }
+  citedFailure.feed.sources[0].raw_sha256 = null
+  citedFailure.feed.sources[0].retrieval_status = 'fetch_failed'
+  citedFailure.feed.sources[0].retrieval_note = 'HTTP 403 captcha'
+  citedFailure.feed.export.coverage = 'partial'
+  citedFailure.feedRaw = serializeJson(citedFailure.feed)
+  assert.throws(() => generateWeeklyTaiwanWatchCalendar(citedFailure.feed, citedFailure.feedRaw),
+    /event event-a claim settlement 引用抓取失敗的 source official-a/u)
+
 })
 
 test('review 可用 partial feed，但 release 必須 configured 且雙 reviewer approved', () => {
@@ -803,6 +936,7 @@ for (const episode of ['EP50', 'EP999']) {
     assert.match(html, /<section class="card cover-card" data-role="cover">/u)
     assert.match(html, /<h1 class="cover-title">每週台股大小事<\/h1>/u)
     assert.doesNotMatch(html, /<section class="[^"]*\bdynamic-headline\b[^"]*" data-role="cover">/u)
+    assert.match(html, /\.cover-card h1\{[^}]*text-wrap:balance/u)
   })
 
   test(`${episode} weekly_event_review 仍接受本期動態主標`, () => {
@@ -812,6 +946,7 @@ for (const episode of ['EP50', 'EP999']) {
     assert.equal(data.cover.headline, '奇鋐除息日上漲，一週卻跌 10.79%')
     assert.match(html, /class="card cover-card dynamic-headline"/u)
     assert.match(html, /<h1 class="cover-title">奇鋐除息日上漲，一週卻跌 10\.79%<\/h1>/u)
+    assert.match(html, /\.cover-card\.dynamic-headline h1\{[^}]*text-wrap:wrap/u)
   })
 }
 
@@ -921,7 +1056,7 @@ test('事件後續 profile 拆開固定系列名與本期封面命題，舊 arti
   assert.match(html, /\.cover-card\.dynamic-headline h1\{font-size:100px;[^}]*word-break:keep-all;/)
   assert.match(html, /後來呢 1\/4/)
   // 3/5 是 renderer 產生的頁碼，不屬於 editorial 公開文案 gate 的輸入。
-  assert.match(html, /2026-08-19\(Wed\) 至 2026-08-20\(Thu\) · 3\/5/)
+  assert.match(html, /2026-08-17\(Mon\) 至 2026-08-21\(Fri\) · 3\/5/)
   assert.match(html, /<div class="watch-label">消息之後<\/div>/)
   assert.match(html, /class="detail stance"/)
   assert.doesNotMatch(html, /\.detail\.stance[^{}]*\{[^{}]*(?:font-size|line-height)/)

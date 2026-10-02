@@ -38,6 +38,8 @@ import {
   cardRoleProjectionFromArtifacts,
   normalizeArtifactRel,
 } from './lib/card-role-projection.mjs'
+import { hasBoundSourceFreeze, readActiveBoundMethodSnapshots } from './lib/bound-method-snapshots.mjs'
+import { DRAFT_MARKER, FIRST_GENERIC_RELEASE_EPISODE, RELEASE_RECEIPT, releaseMarker } from './lib/friday-release-markers.mjs'
 
 const podcastDir = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..')
 const epArg = process.argv[2]
@@ -260,9 +262,25 @@ function missingCoverFindingFields(value) {
   })
 }
 
-const requiredAudienceAudits = audienceGateApplies
-  ? ['audience-and-tone.md', 'voice-profile-奎叔.md', 'card-format-system.md', `${epArg}/audience-brief.json`]
-  : []
+function requiredAudienceAudits() {
+  if (!audienceGateApplies) return []
+  const sources = [
+    ['audience_and_tone', 'audience-and-tone.md'],
+    ['voice_profile', 'voice-profile-奎叔.md'],
+    ['card_format_system', 'card-format-system.md'],
+  ]
+  if (episode < 58 || !hasBoundSourceFreeze({ podcastDir, episode: epArg })) {
+    return [...sources.map(([, rel]) => rel), `${epArg}/audience-brief.json`]
+  }
+  const manifest = readActiveBoundMethodSnapshots({ podcastDir, episode: epArg })
+  const byRole = new Map(manifest.inputs.map((input) => [input.role, input]))
+  const snapshots = sources.map(([role, sourcePath]) => {
+    const input = byRole.get(role)
+    if (!input || input.source_path !== sourcePath) throw Error(`CARD-AUD-01 當集方法快照缺失 role=${role}`)
+    return input.snapshot_path
+  })
+  return [...snapshots, `${epArg}/audience-brief.json`]
+}
 
 let audienceBriefCache = null
 
@@ -359,6 +377,145 @@ function currentAudienceSnapshot(scopeName) {
   }
 }
 
+// ── 週五發行升格（EP60+）後的製程收據 transition ──────────────────────────
+// prepare-friday-release 升格只把 HTML 根節點的草稿 marker 換成 release marker，
+// 卡面內容不變；但 HTML sha 變了，草稿時簽的收據必然失效。這裡不放寬 drift 檢查，
+// 也不讓舊 sha 直接搬過去：收據改綁升格後的 HTML，並記下 transition——
+//   from/to 必須是 release 收據（PREPARING.draft → FROZEN.outputs）記的那一對，
+//   當版 HTML 換回草稿 marker 後必須 exact 等於 from（只差 marker 的機械證明），
+//   兩份當版復核原文（Codex、Claude 各一）必須對這個 scope 收據本身的 digest 簽 ACCEPT。
+// 復核原文還沒簽之前，這個 scope 一律 FAIL。
+const RELEASE_TRANSITION_SCHEMA = 'friday-release-rebind/v1'
+const RELEASE_TRANSITION_KEYS = ['from_sha256', 'release_receipt', 'review_evidence', 'schema', 'to_sha256']
+const releaseReceiptRel = `data/card-jobs/${epArg}/${RELEASE_RECEIPT}`
+const canonicalJsonValue = (value) => {
+  if (Array.isArray(value)) return value.map(canonicalJsonValue)
+  if (value && typeof value === 'object') {
+    return Object.fromEntries(Object.keys(value).sort().map((key) => [key, canonicalJsonValue(value[key])]))
+  }
+  return value
+}
+const releaseTransitionDigest = (rev) => crypto.createHash('sha256').update(JSON.stringify(canonicalJsonValue(rev))).digest('hex')
+const RELEASE_MARKER_PATTERN = new RegExp(releaseMarker('\\d{4}-\\d{2}-\\d{2}'), 'gu')
+
+function releaseStarted() {
+  try { return fs.statSync(path.join(podcastDir, releaseReceiptRel)).size > 0 } catch { return false }
+}
+function fridayReleaseScope() {
+  let manifest
+  try { manifest = JSON.parse(fs.readFileSync(path.join(epDir, 'deliverables.json'), 'utf8')) }
+  catch (error) { throw new Error(`deliverables.json 無法讀出 friday_carousel：${error.message}`) }
+  const htmlRel = normalizeArtifactRel(manifest.artifacts?.friday_carousel?.source_html ?? '')
+  if (!htmlRel || !CARD_HTML.test(htmlRel) || !htmlRel.includes('/')) throw new Error('deliverables.friday_carousel.source_html 不是系列子夾內的 HTML')
+  return { scope: path.posix.dirname(htmlRel), htmlRel }
+}
+function releaseChain(htmlRel) {
+  const file = path.join(podcastDir, releaseReceiptRel)
+  let lines
+  try { lines = fs.readFileSync(file, 'utf8').split('\n').filter(Boolean).map((line) => JSON.parse(line)) }
+  catch (error) { throw new Error(`${releaseReceiptRel} 無法讀取：${error.message}`) }
+  const key = `${epArg}/${htmlRel}`
+  const frozen = lines.at(-1)
+  const preparing = lines.find((line) => line.stage === 'PREPARING')
+  if (frozen?.stage !== 'FROZEN') throw new Error(`${releaseReceiptRel} 最後一筆不是 FROZEN；升格未完成不改收據`)
+  if (!/^[a-f0-9]{64}$/u.test(preparing?.draft?.[key] ?? '')) throw new Error(`${releaseReceiptRel} 的 PREPARING 沒有 ${key} 的草稿 sha`)
+  if (!/^[a-f0-9]{64}$/u.test(frozen.outputs?.[key] ?? '')) throw new Error(`${releaseReceiptRel} 的 FROZEN 沒有 ${key} 的升格 sha`)
+  return { from: preparing.draft[key], to: frozen.outputs[key] }
+}
+// 當版 HTML 恰好一個 release marker、沒有草稿 marker；換回草稿 marker 後的 sha。
+function draftShaOfReleasedHtml(htmlRel) {
+  const html = fs.readFileSync(path.join(epDir, htmlRel), 'utf8')
+  const found = html.match(RELEASE_MARKER_PATTERN) ?? []
+  if (found.length !== 1 || html.includes(DRAFT_MARKER)) return null
+  return crypto.createHash('sha256').update(html.replace(found[0], DRAFT_MARKER)).digest('hex')
+}
+const EVIDENCE_REL = /^reviews\/[A-Za-z0-9._-]+\.md$/u
+const reviewerFamily = (text) => {
+  const lines = [...text.matchAll(/^REVIEWER:\s*(.+?)\s*$/gmu)]
+  if (lines.length !== 1) return null
+  const name = lines[0][1].normalize('NFKC').toLowerCase()
+  const hits = [['codex', /(?:^|[^a-z0-9])codex(?:$|[^a-z0-9])/u], ['claude', /(?:^|[^a-z0-9])claude(?:$|[^a-z0-9])/u]]
+    .filter(([, pattern]) => pattern.test(name))
+  return hits.length === 1 ? hits[0][0] : null
+}
+function releaseTransitionErrors(name, rev, { evidence = true } = {}) {
+  const errors = []
+  const t = rev.release_transition
+  const label = `release_transition（${name}）`
+  if (episode < FIRST_GENERIC_RELEASE_EPISODE) return [`${label} 只適用 EP${FIRST_GENERIC_RELEASE_EPISODE} 起的週五發行`]
+  if (!t || typeof t !== 'object' || Array.isArray(t) ||
+      JSON.stringify(Object.keys(t).sort()) !== JSON.stringify(RELEASE_TRANSITION_KEYS)) return [`${label} 欄位不是 closed schema`]
+  if (t.schema !== RELEASE_TRANSITION_SCHEMA) errors.push(`${label} schema 必須是 ${RELEASE_TRANSITION_SCHEMA}`)
+  if (t.release_receipt !== releaseReceiptRel) errors.push(`${label} release_receipt 必須是 ${releaseReceiptRel}`)
+  let friday
+  try { friday = fridayReleaseScope() } catch (error) { return [...errors, `${label} ${error.message}`] }
+  if (name !== friday.scope) return [...errors, `${label} 只能出現在 friday_carousel 的 scope ${friday.scope}`]
+  if ((rev.cards ?? []).length !== 1 || rev.cards[0].rel !== friday.htmlRel || rev.cards[0].sha256 !== t.to_sha256) {
+    errors.push(`${label} cards 必須恰好綁升格後的 ${friday.htmlRel}（to_sha256）`)
+  }
+  try {
+    const chain = releaseChain(friday.htmlRel)
+    if (t.from_sha256 !== chain.from || t.to_sha256 !== chain.to) errors.push(`${label} from／to 不是 ${releaseReceiptRel} 記的草稿→升格那一對`)
+  } catch (error) { errors.push(`${label} ${error.message}`) }
+  if (draftShaOfReleasedHtml(friday.htmlRel) !== t.from_sha256) errors.push(`${label} 當版 HTML 換回草稿 marker 後不等於 from_sha256（差異不只 release marker）`)
+  const rels = Array.isArray(t.review_evidence) ? t.review_evidence : []
+  if (rels.length !== 2 || new Set(rels).size !== 2 || rels.some((rel) => typeof rel !== 'string' || !EVIDENCE_REL.test(rel))) {
+    errors.push(`${label} review_evidence 必須是兩個不同的 reviews/<file>.md`)
+    return errors
+  }
+  if (!evidence) return errors
+  const digest = releaseTransitionDigest(rev)
+  const families = []
+  for (const rel of rels) {
+    const abs = path.join(epDir, ...rel.split('/'))
+    let text
+    try {
+      const stat = fs.lstatSync(abs)
+      if (!stat.isFile() || stat.isSymbolicLink()) throw new Error('不是一般檔案')
+      text = fs.readFileSync(abs, 'utf8')
+    } catch (error) { errors.push(`${label} 缺當版復核原文 ${rel}（${error.message}）`); continue }
+    const verdicts = [...text.matchAll(/^CARD_REVIEW_VERDICT:\s*(\S+)\s*$/gmu)]
+    const digests = [...text.matchAll(/^CARD_PROCESS_RELEASE_SHA256:\s*([a-f0-9]{64})\s*$/gmu)]
+    if (verdicts.length !== 1 || verdicts[0][1] !== 'ACCEPT') errors.push(`${label} ${rel} 沒有唯一一行 CARD_REVIEW_VERDICT: ACCEPT`)
+    if (digests.length !== 1 || digests[0][1] !== digest) errors.push(`${label} ${rel} 的 CARD_PROCESS_RELEASE_SHA256 沒有 exact bind 這份 scope 收據`)
+    const family = reviewerFamily(text)
+    if (!family) errors.push(`${label} ${rel} 的 REVIEWER 必須唯一對應 Codex 或 Claude`)
+    families.push(family)
+  }
+  if (families.length === 2 && JSON.stringify([...families].sort()) !== JSON.stringify(['claude', 'codex'])) {
+    errors.push(`${label} 兩份當版復核須 Codex、Claude 各一份`)
+  }
+  return errors
+}
+function stageReleaseRebind(scopeName, evidenceRels) {
+  const friday = fridayReleaseScope()
+  if (scopeName !== friday.scope) throw new Error(`--release-rebind 只能用在 friday_carousel 的 scope ${friday.scope}`)
+  if (evidenceRels.length !== 2) throw new Error('--release-rebind 須恰好兩個 --evidence reviews/<file>.md')
+  const prior = byScope.get(scopeName)
+  if (!prior) throw new Error(`${scopeName} 沒有草稿時的製程收據；升格不代補收據`)
+  const chain = releaseChain(friday.htmlRel)
+  const current = sha(path.join(epDir, friday.htmlRel))
+  if (current !== chain.to) throw new Error(`當版 ${friday.htmlRel} 不是 FROZEN 收據記的升格 bytes`)
+  const staged = {
+    ...Object.fromEntries(Object.entries(prior).filter(([key]) => key !== 'release_transition')),
+    cards: [{ rel: friday.htmlRel, sha256: chain.to }],
+    release_transition: { schema: RELEASE_TRANSITION_SCHEMA, release_receipt: releaseReceiptRel,
+      from_sha256: chain.from, to_sha256: chain.to, review_evidence: evidenceRels },
+  }
+  if (prior.release_transition) {
+    // 續跑：只接受完全同一份預寫，不改寫已給出去的 digest。
+    if (JSON.stringify(canonicalJsonValue(prior)) !== JSON.stringify(canonicalJsonValue(staged))) {
+      throw new Error(`${scopeName} 已有不同的 release_transition；不覆寫`)
+    }
+    return prior
+  }
+  const priorCards = prior.cards ?? []
+  if (priorCards.length !== 1 || priorCards[0].rel !== friday.htmlRel || priorCards[0].sha256 !== chain.from) {
+    throw new Error(`${scopeName} 的製程收據不是綁雙方接受的草稿 HTML（${chain.from.slice(0, 12)}…）；舊收據不搬到升格版`)
+  }
+  return staged
+}
+
 if (process.argv.includes('--init')) {
   if (!scope || !scopes[scope]) { console.error(`--init 需要 --scope，可選：${Object.keys(scopes).join('、')}`); process.exit(2) }
   const scopeRole = roleForScope(scope)
@@ -406,10 +563,9 @@ const r = JSON.parse(fs.readFileSync(receiptPath, 'utf8'))
 const byScope = new Map((r.reviews ?? []).map((x) => [x.scope, x]))
 let fail = 0
 
-for (const [name, cards] of Object.entries(scopes)) {
-  const rev = byScope.get(name)
-  if (!rev) { console.error(`❌ ${name}：沒有製程收據`); fail += 1; continue }
-
+// 一個 scope 收據的全部判定；`evidence=false` 只給 --release-rebind 預寫時用：
+// 那時兩份當版復核原文還沒寫，其餘每一項（含 drift）照樣要過。
+function scopeErrors(name, cards, rev, { evidence = true } = {}) {
   const scopeRole = roleForScope(name)
 
   const drift = cards.filter((rel) => {
@@ -455,8 +611,12 @@ for (const [name, cards] of Object.entries(scopes)) {
         bad.push(`CARD-COVER-02 缺四行證據：${missingCoverFields.join('、')}`)
       }
     }
-    const missingAudits = requiredAudienceAudits.filter((rel) => !auditedRel.has(rel))
-    if (missingAudits.length) bad.push(`CARD-AUD-01 缺必讀原檔：${missingAudits.join('、')}`)
+    try {
+      const missingAudits = requiredAudienceAudits().filter((rel) => !auditedRel.has(rel))
+      if (missingAudits.length) bad.push(`CARD-AUD-01 缺必讀原檔：${missingAudits.join('、')}`)
+    } catch (error) {
+      bad.push(`CARD-AUD-01 ${error.message}`)
+    }
     try {
       const current = currentAudienceSnapshot(name)
       if (JSON.stringify(rev.audience) !== JSON.stringify(current)) {
@@ -467,9 +627,45 @@ for (const [name, cards] of Object.entries(scopes)) {
     }
   }
   if (reviewerIdentities.size < 2) bad.push(`reviewers 正規化後只有 ${reviewerIdentities.size} 個，設計／文案定案不得 solo（鐵律 7）`)
+  if (Object.hasOwn(rev, 'release_transition')) bad.push(...releaseTransitionErrors(name, rev, { evidence }))
+  else if (episode >= FIRST_GENERIC_RELEASE_EPISODE && releaseStarted()) {
+    // 升格一開始，Friday scope 只收 release_transition：任何其他形式綁到升格後 HTML 的收據，
+    // 都分不出是當版復核還是把 sha 手搬過去。
+    let friday = null
+    try { friday = fridayReleaseScope() } catch (error) { bad.push(`release 已開始但 ${error.message}`) }
+    if (friday && name === friday.scope) bad.push(`${releaseReceiptRel} 已存在（週五發行已開始升格）：${name} 的製程收據必須是 --release-rebind 的 release_transition，不收其他形式`)
+  }
+  return { bad, reviewers, audited }
+}
 
+if (process.argv.includes('--release-rebind')) {
+  const evidenceRels = process.argv.flatMap((value, index, values) => (value === '--evidence' ? [values[index + 1]] : []))
+  let staged
+  try {
+    staged = stageReleaseRebind(scope, evidenceRels)
+  } catch (error) {
+    console.error(`REFUSE: ${error.message}`)
+    process.exit(1)
+  }
+  const { bad } = scopeErrors(scope, scopes[scope], staged, { evidence: false })
+  if (bad.length) {
+    console.error(`REFUSE: ${scope} 預寫後的收據仍不完整，不寫入`)
+    for (const b of bad) console.error(`   ${b}`)
+    process.exit(1)
+  }
+  r.reviews = r.reviews.map((rev) => (rev.scope === scope ? staged : rev))
+  fs.writeFileSync(receiptPath, `${JSON.stringify(r, null, 2)}\n`)
+  console.log(`STAGED: ${scope} 綁升格後 HTML；待兩份當版復核原文簽下列值才 PASS`)
+  console.log(`CARD_PROCESS_RELEASE_SHA256=${releaseTransitionDigest(staged)}`)
+  process.exit(0)
+}
+
+for (const [name, cards] of Object.entries(scopes)) {
+  const rev = byScope.get(name)
+  if (!rev) { console.error(`❌ ${name}：沒有製程收據`); fail += 1; continue }
+  const { bad, reviewers, audited } = scopeErrors(name, cards, rev)
   if (bad.length) { console.error(`❌ ${name}`); for (const b of bad) console.error(`   ${b}`); fail += 1 }
-  else console.log(`✅ ${name}：${cards.length} 份卡面 source · ${reviewers.join('／')} · audited ${audited.length} 筆 · ${rev.reviewed_at}`)
+  else console.log(`✅ ${name}：${cards.length} 份卡面 source · ${reviewers.join('／')} · audited ${audited.length} 筆 · ${rev.reviewed_at}${rev.release_transition ? ' · 升格後當版復核' : ''}`)
 }
 
 if (fail) { console.error('\nFAIL: 製程收據不完整'); process.exit(1) }

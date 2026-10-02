@@ -204,6 +204,18 @@ export function runRecordingMarketPackRefresh({
   const canonicalPath = path.join(episodeDir, 'recording-market-pack.json')
   const beforeSha = sha256File(canonicalPath)
   const runId = `${startedAt.replaceAll(/[^0-9A-Za-z]/g, '')}-${process.pid}-${crypto.randomBytes(3).toString('hex')}`
+  // EP53+ 的 pack 由 raw-first producer 單獨持有。舊 17:15 排程不能在
+  // Cowork 16:30 讀取 brief 後換掉來源；連尚未交接時也不啟動第二個 writer。
+  if (contract.episode >= 53) {
+    const witness = writeWitness({
+      podcastDir: absolutePodcastDir, runId, startedAt,
+      status: 'SKIPPED_RAW_FIRST_OWNER', phase: 'producer-ownership', exitCode: 0,
+      message: `${contract.episodeArg} 由 post-close-trigger raw-first 收料及重試；舊 refresh 未抓料、未改 canonical`,
+      episodeArg: contract.episodeArg, today, canonicalPath,
+      beforeSha, afterSha: beforeSha,
+    })
+    return { exitCode: 0, witness }
+  }
   const stageDir = fs.mkdtempSync(path.join(episodeDir, '.recording-refresh-'))
   const draftPath = path.join(stageDir, 'recording-market-pack.draft.json')
   const collector = path.join(absolutePodcastDir, 'tools', 'collect-market-pack.mjs')

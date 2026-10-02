@@ -12,6 +12,9 @@ test('editorial intake source pages are evidence, not carousel artifacts', () =>
   assert.equal(isCarouselArtifactRel('editorial-intake-sources/late-start/mops-conferences-sii-202608.html'), false)
   assert.equal(isCarouselArtifactRel('.editorial-intake-staging/raw/provider-page.htm'), false)
   assert.equal(isCarouselArtifactRel('.editorial-intake-staging\\raw\\provider-page.jpg'), false)
+  assert.equal(isCarouselArtifactRel('每週台股大小事/sources/twse-holiday-2026.html'), false)
+  assert.equal(isCarouselArtifactRel('每週台股大小事\\sources\\mops-original.htm'), false)
+  assert.equal(isCarouselArtifactRel('每週台股大小事/source-summary.html'), true)
 })
 
 test('non-card files remain outside carousel discovery', () => {

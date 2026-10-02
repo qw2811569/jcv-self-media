@@ -688,6 +688,20 @@ class A2ProvisionalSelectionTests(unittest.TestCase):
                 now_taipei=datetime(2026, 8, 14, 19),
             )
 
+    def test_market_calendar_refuses_empty_current_friday_after_postclose(self) -> None:
+        with mock.patch.object(SCAN, "fetch_price_day", return_value=None) as fetch_day:
+            with self.assertRaisesRegex(SCAN.DataAbort, "不得把出刊日當休市"):
+                SCAN.fetch_price_history(
+                    mock.Mock(sources={}),
+                    date(2026, 8, 14),
+                    required_dates=[date(2026, 8, 13)],
+                    minimum_sessions=1,
+                    now_taipei=datetime(2026, 8, 14, 20, 30),
+                )
+        fetch_day.assert_called_once_with(
+            mock.ANY, date(2026, 8, 14), require_complete=True
+        )
+
     def test_union_issuance_hash_matches_cross_runtime_canonical_fixture(self) -> None:
         exclusion = {
             "episode": "EP48",
@@ -1346,6 +1360,74 @@ class PublishedQ2BaselineTests(unittest.TestCase):
                     "podcast/ep44/published-calls.json",
                 ],
             )
+
+    def test_owner_confirmed_exact_population_enters_future_cooldown_not_prior_scan(self) -> None:
+        with tempfile.TemporaryDirectory(prefix="owner-publication-") as raw:
+            podcast_dir = Path(raw) / "podcast"
+            self.write_episode(podcast_dir, 54, published_at=None,
+                scan_week_end="2026-09-11", calls=[("3037", 2), ("3227", 3)], issued_at="2026-09-11")
+            ledger = podcast_dir / "ep54/published-calls.json"
+            confirmation = podcast_dir / "ep56/publication-confirmations/owner.json"
+            confirmation.parent.mkdir(parents=True)
+            confirmation.write_text(json.dumps({
+                "episode": "EP54", "source_type": "direct_owner_reply", "published": True,
+                "recorded_at": "2026-09-19T09:22:55Z", "published_at": None,
+                "local_population_ref": {"path": "ep54/published-calls.json",
+                    "sha256": hashlib.sha256(ledger.read_bytes()).hexdigest()},
+            }), encoding="utf-8")
+            before, _ = SCAN.load_published_call_ledger(podcast_dir,
+                selection_week_end=date(2026, 9, 18))
+            self.assertEqual(before, [], "確認時點不能回灌先前選股")
+            calls, hashes = SCAN.load_published_call_ledger(podcast_dir,
+                selection_week_end=date(2026, 9, 25))
+            self.assertEqual([row["stock_id"] for row in calls], ["3037", "3227"])
+            self.assertTrue(all(row["publication_evidence"] == "owner_confirmed_exact_ledger" for row in calls))
+            self.assertEqual(SCAN.latest_prior_published_q2_baseline(calls,
+                selection_week_end=date(2026, 9, 25))["source_episode"], "EP54")
+            self.assertIn("podcast/ep56/publication-confirmations/owner.json", hashes)
+            ledger.write_text(ledger.read_text(encoding="utf-8") + "\n", encoding="utf-8")
+            with self.assertRaisesRegex(SCAN.DataAbort, "母體與當版"):
+                SCAN.load_published_call_ledger(podcast_dir,
+                    selection_week_end=date(2026, 9, 25))
+
+    def test_owner_reviewed_ig_post_requires_frozen_html_and_four_image_hashes(self) -> None:
+        with tempfile.TemporaryDirectory(prefix="owner-reviewed-post-") as raw:
+            podcast_dir = Path(raw) / "podcast"
+            self.write_episode(podcast_dir, 56, published_at=None,
+                scan_week_end="2026-09-18", calls=[("6147", 2)], issued_at="2026-09-19")
+            ep_dir = podcast_dir / "ep56"
+            card_dir = ep_dir / "下週族群風向"
+            card_dir.mkdir()
+            html = card_dir / "EP56-下週族群風向.html"
+            html.write_text("reviewed card", encoding="utf-8")
+            assets = []
+            for n in range(1, 5):
+                file = card_dir / f"card-{n}.png"
+                file.write_bytes(f"image-{n}".encode())
+                assets.append({"file": file.name, "sha256": hashlib.sha256(file.read_bytes()).hexdigest()})
+            ledger = ep_dir / "published-calls.json"
+            value = json.loads(ledger.read_text(encoding="utf-8"))
+            value.update({"card_source": "ep56/下週族群風向/EP56-下週族群風向.html",
+                "card_html_sha256": hashlib.sha256(html.read_bytes()).hexdigest(), "assets": assets})
+            ledger.write_text(json.dumps(value), encoding="utf-8")
+            proof = ep_dir / "publication-confirmations/owner.json"
+            proof.parent.mkdir()
+            proof.write_text(json.dumps({
+                "episode": "EP56", "source_type": "direct_owner_reply", "published": True,
+                "recorded_at": "2026-09-25T07:20:37Z", "published_url": "https://www.instagram.com/p/example/",
+                "published_version_verified": True, "verification": {
+                    "verified_at": "2026-09-25T07:27:02Z", "method": "four public images reviewed",
+                    "local_source": "ep56/下週族群風向/four cards",
+                },
+            }), encoding="utf-8")
+            calls, hashes = SCAN.load_published_call_ledger(podcast_dir,
+                selection_week_end=date(2026, 10, 2))
+            self.assertEqual(calls[0]["publication_evidence"], "owner_confirmed_reviewed_post")
+            self.assertIn("podcast/ep56/下週族群風向/card-1.png", hashes)
+            (card_dir / "card-4.png").write_bytes(b"changed")
+            with self.assertRaisesRegex(SCAN.DataAbort, "卡圖與凍結母體不符"):
+                SCAN.load_published_call_ledger(podcast_dir,
+                    selection_week_end=date(2026, 10, 2))
 
     def test_baseline_provenance_appends_as_ep46_owner_override(self) -> None:
         with tempfile.TemporaryDirectory(prefix="q2-policy-integration-") as raw:

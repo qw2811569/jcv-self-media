@@ -71,6 +71,12 @@ export function parseDisclosureLedger(raw) {
       event.recorded_at ?? disclosedAt,
       `holdings-disclosure-ledger events[${index}].recorded_at`
     )
+    const effectiveDateBasis = event.effective_date_basis ?? 'fact_effective_date'
+    if (!['fact_effective_date', 'owner_confirmed_trade_date'].includes(effectiveDateBasis)) {
+      throw new Error(
+        `holdings-disclosure-ledger events[${index}].effective_date_basis 不支援：${effectiveDateBasis}`
+      )
+    }
     if (!(event.effective_date <= disclosedAt && disclosedAt <= recordedAt)) {
       throw new Error(
         `holdings-disclosure-ledger events[${index}] 時間軸必須 effective_date <= disclosed_at <= recorded_at：` +
@@ -81,6 +87,13 @@ export function parseDisclosureLedger(raw) {
       throw new Error(`holdings-disclosure-ledger events[${index}].event_id 格式不合法`)
     }
     const evidence = validateEvidence(event, index)
+    if (effectiveDateBasis === 'owner_confirmed_trade_date' && !evidence.some((item) => (
+      item.type === 'host_statement' && item.observed_at === recordedAt
+    ))) {
+      throw new Error(
+        `holdings-disclosure-ledger events[${index}] owner_confirmed_trade_date 必附 observed_at=${recordedAt} 的 host_statement 逐字證據`
+      )
+    }
     if (disclosedAt > event.effective_date && !evidence.some((item) => (
       item.type === 'host_statement' && item.observed_at === recordedAt
     ))) {
@@ -95,7 +108,12 @@ export function parseDisclosureLedger(raw) {
         `holdings-disclosure-ledger events[${index}] 回填知悉日 ${disclosedAt} 必附同日 prior_card witness`
       )
     }
-    return { ...event, disclosed_at: disclosedAt, recorded_at: recordedAt }
+    return {
+      ...event,
+      effective_date_basis: effectiveDateBasis,
+      disclosed_at: disclosedAt,
+      recorded_at: recordedAt,
+    }
   })
 
   const ids = new Set()

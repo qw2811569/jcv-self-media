@@ -228,8 +228,8 @@ function markdownScan(source) {
         break
       }
       const comment = line.slice(open, end + 3)
-      if (/^<!-- event-(?:review|forward):[a-z0-9][a-z0-9-]* -->$/u.test(comment)) {
-        lineMarkers.push({ marker: comment, offset: offset + open, end: offset + end + 3 })
+      if (/^<!-- (?:event-(?:review|forward):[a-z0-9][a-z0-9-]*|friday-outlook) -->$/u.test(comment)) {
+        lineMarkers.push({ marker: comment, offset: offset + open, end: offset + end + 3, standalone: line.trim() === comment })
       }
       cursor = end + 3
     }
@@ -379,6 +379,30 @@ function inspectMarker(draft, contract, kind, eventId, issues, requiredCopy = {}
       issues.push(`${marker} 口播缺 ${field} 的 exact 內容，不接受只填 JSON／別件事件／code fence／HTML comment`)
     }
   }
+}
+
+// EP60+ 只驗第二段有一塊真正可口播的下週展望，不靠「下週／族群」字串猜語意。
+// 同一個檢查供 staged writing 與最終 recording-ready 使用；展望好壞仍須互審。
+export function inspectFridayOutlookBlock(draft, contract) {
+  if (contract.slotType !== 'fri' || contract.episode < 60) return []
+  const issues = []
+  const marker = '<!-- friday-outlook -->'
+  const rawOccurrences = draft.split(marker).length - 1
+  const scan = markdownScan(draft)
+  const validOccurrences = scan.markers.filter((candidate) => candidate.marker === marker && candidate.standalone)
+  if (rawOccurrences !== 1 || validOccurrences.length !== 1) {
+    return [`下週展望須有 exact 一個獨立成行的 ${marker}，不得只寫在標題、code fence 或 HTML comment；raw=${rawOccurrences} visible=${validOccurrences.length}`]
+  }
+  const segmentHeadings = selectSegmentHeadings(scan.headings, contract.type.segment_roles)
+  if (segmentHeadings.length !== 3) return ['下週展望無法依 canonical 同層級 heading 定位第二段']
+  const occurrence = validOccurrences[0]
+  if (occurrence.offset <= segmentHeadings[1].end || occurrence.offset >= segmentHeadings[2].offset) {
+    return [`${marker} 必須位於第二段口播，不接受第一／第三段`]
+  }
+  const nextMarker = scan.markers.find((candidate) => candidate.offset > occurrence.offset && candidate.offset < segmentHeadings[2].offset)
+  const block = draft.slice(occurrence.end, nextMarker?.offset ?? segmentHeadings[2].offset)
+  if (Array.from(spokenMarkdown(block)).length < 40) issues.push(`${marker} 後缺可見的實質口播（至少 40 字）；不能只寫「見圖卡」`)
+  return issues
 }
 
 // previous_published_episode 是建立當下的快照；前集晚一點才上架時，沿這條鏈會跳過它的公開主張
@@ -561,6 +585,7 @@ function sourceEventIdentity(sourceEvent, expectedSource, airDate, label, issues
     return {
       date,
       evidenceFloor: end > airDate ? airDate : end,
+      pending: false,
       linkedCallId: null,
       priorView: null,
     }
@@ -581,7 +606,12 @@ function sourceEventIdentity(sourceEvent, expectedSource, airDate, label, issues
     issues.push(`${label} source event.stance 必須是至少 10 字的事前可反駁立場`)
     return null
   }
-  return { date, evidenceFloor: date, linkedCallId, priorView }
+  // 事件日還沒到（上週預告的事件排在本集之後，例如十月十日的九月營收）：
+  // 沒有結果可以結算，只能登記「延後／待公布」。這時「review.date 沿用事件日」
+  // 與「review.date <= air_date」、「證據不早於事件日」與「證據不晚於 air_date」
+  // 兩組條件互斥，舊版只要上週預告了一件下週以後的事就必定 BLOCK（EP60 實際卡住）。
+  const pending = date > airDate
+  return { date, evidenceFloor: pending ? null : date, pending, linkedCallId, priorView }
 }
 
 function inspectReview({ review, contract, podcastDir, draft, issues }) {
@@ -665,8 +695,12 @@ function inspectReview({ review, contract, podcastDir, draft, issues }) {
       label,
       issues,
     )
-    if (!isIsoDate(event.date) || event.date > contract.registry.air_date) {
+    const pendingSource = sourceIdentity?.pending === true
+    if (!isIsoDate(event.date) || (event.date > contract.registry.air_date && !pendingSource)) {
       issues.push(`${label}.date 必須是 <= ${contract.registry.air_date} 的真實完整日期`)
+    }
+    if (pendingSource && (event.outcome !== '延後' || event.stance !== '待公布')) {
+      issues.push(`${label} 事件日 ${sourceIdentity.date} 晚於 ${contract.registry.air_date}，還沒有結果；outcome 只能是「延後」、stance 只能是「待公布」`)
     }
     if (sourceIdentity && event.date !== sourceIdentity.date) {
       issues.push(`${label}.date 必須沿用 source event date ${sourceIdentity.date}`)
@@ -753,6 +787,7 @@ export function inspectFridayEventDocuments({ review, forward, contract, podcast
   if (contract.slotType !== 'fri') return [`${contract.episodeArg} 不是 Friday 集型`]
   inspectReview({ review, contract, podcastDir, draft, issues })
   inspectForward({ forward, contract, draft, issues })
+  if (draft !== null) issues.push(...inspectFridayOutlookBlock(draft, contract))
   return issues
 }
 

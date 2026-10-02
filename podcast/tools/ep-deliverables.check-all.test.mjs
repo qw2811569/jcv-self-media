@@ -243,7 +243,10 @@ function createCase(name, {
         // 收據要求每個 canonical pattern 都有實檔（含 .jpg）。圖檔一存在，
         // check-all 就認定這集有卡——上面已把卡面三關 stub 掉，這裡只要 bytes 存在即可。
         const target = path.join(episodeDir, name)
-        if (!existsSync(target)) writeFileSync(target, name.endsWith('.json') ? '{}' : 'fixture\n')  // 圖檔內容不被讀，只驗存在與 sha
+        if (!existsSync(target)) {
+          mkdirSync(path.dirname(target), { recursive: true })
+          writeFileSync(target, name.endsWith('.json') ? '{}' : 'fixture\n')  // 圖檔內容不被讀，只驗存在與 sha
+        }
       }
     }
     const shaOf = (f) => createHash('sha256').update(readFileSync(f)).digest('hex')

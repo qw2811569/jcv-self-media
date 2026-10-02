@@ -32,7 +32,7 @@ import {
   validateResearchMainlineSignoff,
   validateResearchMainlineSettlement,
 } from './lib/research-mainline-strategy.mjs'
-import { assertNoIssuanceTerminalTiming, main as checkMain } from './check-research-mainline-strategy.mjs'
+import { assertNoIssuanceTerminalTiming, checkResearchMainlineStrategyState, main as checkMain } from './check-research-mainline-strategy.mjs'
 
 const H = (seed) => researchMainlineSha256Bytes(seed)
 
@@ -899,6 +899,32 @@ test('fixed four-week blocks include MISSED_ISSUANCE instead of skipping the fai
   }), review)
 })
 
+test('第五週又漏發也不能繞過前四週 review；如實記漏發後可補交真 review', () => {
+  const fixture = fourClosedFixture()
+  const fifth = fixture.entries[4]
+  fixture.issuancesByPath.delete(fifth.issuance_ref.path)
+  fifth.issuance_ref = null
+  fifth.settlement_ref = artifactRef('ep60/research-mainline-shadow-settlement.json', 'fifth-missed')
+  const terminal = {
+    ...settlementFixture(issuanceFixture({ episode: 'ep60', sequence: 5, selectionDate: '2026-10-02' }),
+      { path: 'ep60/research-mainline-shadow-issuance.json', sha256: H('fifth') }).value,
+    issuance_ref: null, price_evidence_ref: null, status: 'MISSED_ISSUANCE', window: null,
+    results: [], reason: '截止前沒有正式決策', source_refs: [],
+  }
+  fixture.settlementsByPath.set(fifth.settlement_ref.path, terminal)
+  const index = indexFixture(H('policy'), fixture.entries, [])
+  assert.throws(() => enforceResearchMainlineFourWeekReview({ index,
+    issuancesByPath: fixture.issuancesByPath, settlementsByPath: fixture.settlementsByPath }),
+  /第 5 次 freeze 前缺四週 review/u)
+
+  const review = reviewFixture(fixture.entries)
+  const reviewPath = 'data/strategy-evaluation/reviews/review-0001-0004.json'
+  index.reviews.push({ start_sequence: 1, end_sequence: 4, review_ref: artifactRef(reviewPath, 'review') })
+  assert.deepEqual(enforceResearchMainlineFourWeekReview({ index,
+    issuancesByPath: fixture.issuancesByPath, settlementsByPath: fixture.settlementsByPath,
+    reviewsByPath: new Map([[reviewPath, review]]) }).completed_groups, [[1, 4]])
+})
+
 test('a REVISE decision can only take effect after the reviewed cohort', () => {
   const fixture = fourClosedFixture()
   const review = reviewFixture(fixture.entries)
@@ -1106,6 +1132,8 @@ test('CLI accepts terminal MISSED_ISSUANCE and VOID rows without issuance while 
       stdout: out.stream,
       stderr: capture().stream,
     }), 0)
+    assert.equal(checkResearchMainlineStrategyState(fixture.podcastDir, 'ep52').target_terminal_status, status,
+      '當版 checker 應把真實 terminal 類型交給預檢／通知，不能只回無差別 PASS')
     assert.match(out.get(), /required_fridays=1/u)
 
     if (status === 'VOID_SOURCE') {

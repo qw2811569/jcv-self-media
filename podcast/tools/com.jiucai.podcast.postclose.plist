@@ -7,9 +7,25 @@
   停用：
     launchctl unload ~/Library/LaunchAgents/com.jiucai.podcast.postclose.plist
 
-  15:01 是因為 collect-market-pack.mjs:454 硬擋 15:00 前只能產 provisional。
+  Wednesday 15:01 是因為 collect-market-pack.mjs 硬擋 15:00 前只能產 provisional。
+  Wednesday 16:00、17:30、18:00 是補跑格（2026-09-09 立；18:00 為 2026-09-11 EP54 事故
+  後新增）：15:01 若官方盤後資料未齊（實例：TPEx highlight 回「查無資料」，兩市配對失敗）
+  trigger 會 BLOCKED；同一支 trigger 在 16:00／17:30／18:00 再跑，沒有合法當日 witness
+  就重收，已有 witness＋brief 只重驗不重抓、不換 witness，分別給 Cowork 16:30／18:30
+  拿到原料的機會，其中 17:30／18:00 兩格都在 18:30 補跑窗前，避免單一次 17:30 嘗試失敗
+  就沒有下一次。這些格不新增任何分支：分類邏輯就是 post-close-trigger.sh 既有的
+  resolve_raw_first_mode。
+  EP53 起 Tuesday/Thursday 18:30 先凍結 T-1 原料，當天只處理明日 active episode。
+  Tuesday 18:30 同步產每週對帳單，20:30 重驗／補跑缺件，保留已交付原件。
+  Friday 15:30 first attempt 先以兩市場官方資料 freshness gate 建立 new-only delta；
+  16:00、17:30、18:00 只重試未成功的 snapshot，不補寫已凍結 canonical 或 as-of 後 IR
+  （16:00／18:00 為 2026-09-11 EP54 事故後新增：原本只有 15:30／17:30 兩格，17:30 若因
+  單一逐檔 MOPS 307 或傳輸卡住失敗，18:30 Cowork 補跑窗前沒有下一次重試機會；16:00 補上
+  Wednesday 已有、Friday 缺的「16:30 窗前第二次嘗試」，18:00 補上「18:30 窗前第二次嘗試」）。
+  Wednesday／Friday 17:00 為 2026-09-24 新增：EP55–57 當日 TWSE T86 個股法人在 16:00 都還取不到、
+  16:48–17:12 間才取到，原本 16:00 之後要等到 17:30 才有下一次，16:30 主筆窗整段空等。
   launchd Weekday 以 0/7=Sunday，所以 3=Wednesday、5=Friday。
-  週三／週五錄音日各跑一次；週末由 trigger 自己再擋一層。
+  週末由 trigger 自己再擋一層。
 -->
 <plist version="1.0">
 <dict>
@@ -25,16 +41,27 @@
 
     <key>StartCalendarInterval</key>
     <array>
+        <dict><key>Weekday</key><integer>2</integer><key>Hour</key><integer>18</integer><key>Minute</key><integer>30</integer></dict>
+        <dict><key>Weekday</key><integer>2</integer><key>Hour</key><integer>20</integer><key>Minute</key><integer>30</integer></dict>
         <dict><key>Weekday</key><integer>3</integer><key>Hour</key><integer>15</integer><key>Minute</key><integer>1</integer></dict>
-        <dict><key>Weekday</key><integer>5</integer><key>Hour</key><integer>15</integer><key>Minute</key><integer>1</integer></dict>
+        <dict><key>Weekday</key><integer>3</integer><key>Hour</key><integer>16</integer><key>Minute</key><integer>0</integer></dict>
+        <dict><key>Weekday</key><integer>3</integer><key>Hour</key><integer>17</integer><key>Minute</key><integer>0</integer></dict>
+        <dict><key>Weekday</key><integer>3</integer><key>Hour</key><integer>17</integer><key>Minute</key><integer>30</integer></dict>
+        <dict><key>Weekday</key><integer>3</integer><key>Hour</key><integer>18</integer><key>Minute</key><integer>0</integer></dict>
+        <dict><key>Weekday</key><integer>4</integer><key>Hour</key><integer>18</integer><key>Minute</key><integer>30</integer></dict>
+        <dict><key>Weekday</key><integer>5</integer><key>Hour</key><integer>15</integer><key>Minute</key><integer>30</integer></dict>
+        <dict><key>Weekday</key><integer>5</integer><key>Hour</key><integer>16</integer><key>Minute</key><integer>0</integer></dict>
+        <dict><key>Weekday</key><integer>5</integer><key>Hour</key><integer>17</integer><key>Minute</key><integer>0</integer></dict>
+        <dict><key>Weekday</key><integer>5</integer><key>Hour</key><integer>17</integer><key>Minute</key><integer>30</integer></dict>
+        <dict><key>Weekday</key><integer>5</integer><key>Hour</key><integer>18</integer><key>Minute</key><integer>0</integer></dict>
     </array>
 
     <key>RunAtLoad</key>
     <false/>
 
     <key>StandardOutPath</key>
-    <string>/Users/chenkuichen/app/test/docs/self-media/podcast/.tmp/post-close/launchd.out.log</string>
+    <string>/Users/chenkuichen/Library/Logs/jiucai-podcast/postclose.out.log</string>
     <key>StandardErrorPath</key>
-    <string>/Users/chenkuichen/app/test/docs/self-media/podcast/.tmp/post-close/launchd.err.log</string>
+    <string>/Users/chenkuichen/Library/Logs/jiucai-podcast/postclose.err.log</string>
 </dict>
 </plist>

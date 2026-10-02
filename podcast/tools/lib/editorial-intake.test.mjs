@@ -172,8 +172,112 @@ test('postclose output is a delta and exposes new deck and ranking changes', () 
   assert.deepEqual(delta.market_delta.new_sessions, ['2026-08-28(Fri)'])
   assert.equal(delta.candidate_delta.top_entered[0].stock_id, '3443')
   assert.equal(delta.conference_delta.presentation_added[0].files[0], '344320260825M001.pdf')
+  assert.equal(delta.conference_delta.mops_ir_as_of, '2026-08-28T15:40:00+08:00')
+  assert.equal(delta.conference_delta.mainline_relevance.basis, 'preclose_cross_signal_candidates')
+  assert.deepEqual(delta.conference_delta.pending_after_snapshot, [])
   assert.equal(Object.hasOwn(delta, 'market_candidates'), false)
+  assert.match(delta.required_rechecks.join('\n'), /MOPS_IR_AFTER_SNAPSHOT_MANUAL_RECHECK/u)
   assert.match(delta.required_rechecks.join('\n'), /不以「有新檔」直接等同值得講/u)
+})
+
+test('雙市場確認休市日只延續最後完整交易日，不虛構 air-date market delta', () => {
+  const preclose = {
+    schema_version: 'editorial-intake/preclose-v1',
+    episode: 'EP58',
+    air_date: '2026-09-25(Fri)',
+    data_cutoff: {
+      market_as_of: '2026-09-24(Thu)',
+      completed_sessions: ['2026-09-24(Thu)'],
+    },
+    market_candidates: { top: [], bottom: [] },
+    investor_conferences: [],
+    candidate_union: [],
+  }
+  const args = {
+    preclose,
+    precloseReceipt: receipt('ep58/editorial-intake.preclose.json'),
+    builtAt: '2026-09-25T13:15:00+08:00',
+    currentMarketPack: { as_of: '2026-09-24', session_dates: ['2026-09-24'], rows: [] },
+    currentMarketPackReceipt: receipt('ep58/market-pack.json'),
+    currentSectorBoard: board([['3037', '欣興', 'twse', 1]]),
+    currentSectorBoardReceipt: receipt('ep58/sector-board.json'),
+    currentConferenceEvents: [],
+    currentConferenceReceipts: [receipt('ep58/mops-sii.json'), receipt('ep58/mops-otc.json')],
+  }
+  const delta = buildPostcloseDelta(args)
+  assert.deepEqual(delta.market_delta.new_sessions, [])
+  assert.deepEqual(delta.market_delta.rows, [])
+  assert.equal(delta.market_delta.after_as_of, '2026-09-24(Thu)')
+  assert.match(delta.required_rechecks.join('\n'), /2026-09-25 上市與上櫃中秋節休市/u)
+  assert.throws(() => buildPostcloseDelta({
+    ...args,
+    currentMarketPack: { as_of: '2026-09-25', session_dates: ['2026-09-25'], rows: [] },
+  }), /as_of 必須/u)
+})
+
+test('postclose 15:30 snapshot 只把 preclose cross-signal 的晚場事件列 pending，不被 conference-only 事件拖延', () => {
+  const event = ({ stockId, name, time }) => ({
+    market: 'sii',
+    stock_id: stockId,
+    name,
+    start_date: '2026-08-28',
+    end_date: '2026-08-28',
+    time,
+    location: 'fixture',
+    summary: 'fixture',
+    presentation_files_zh: [],
+    presentation_files_en: [],
+    company_ir_url: null,
+    event_id: `sii:${stockId}:2026-08-28:${time.replace(':', '')}`,
+  })
+  const relevantLate = event({ stockId: '1001', name: '交叉訊號', time: '15:45' })
+  const conferenceOnlyLate = event({ stockId: '1002', name: '只有法說', time: '16:00' })
+  const preclose = buildPrecloseIntake({
+    episode: 'EP50',
+    airDate: '2026-08-28',
+    slotType: 'fri',
+    capturedAt: '2026-08-28T09:10:00+08:00',
+    weekStart: '2026-08-24',
+    marketPack: { as_of: '2026-08-27', session_dates: ['2026-08-27'] },
+    marketPackReceipt: receipt('pre-market.json'),
+    sectorBoard: board([
+      ['1001', '交叉訊號', 'twse', -20],
+      ['1003', '榜首', 'twse', 10],
+    ]),
+    sectorBoardReceipt: receipt('pre-sector.json'),
+    conferenceEvents: [relevantLate, conferenceOnlyLate],
+    conferenceReceipts: [receipt('pre-sii.json'), receipt('pre-otc.json')],
+    trackingStocks: [],
+    trackingReceipt: receipt('tracking.md'),
+  })
+  const delta = buildPostcloseDelta({
+    preclose,
+    precloseReceipt: receipt('ep50/editorial-intake.preclose.json'),
+    builtAt: '2026-08-28T15:30:00+08:00',
+    currentMarketPack: {
+      as_of: '2026-08-28',
+      session_dates: ['2026-08-27', '2026-08-28'],
+      rows: [],
+    },
+    currentMarketPackReceipt: receipt('current-market.json'),
+    currentSectorBoard: board([
+      ['1001', '交叉訊號', 'twse', -20],
+      ['1003', '榜首', 'twse', 10],
+    ]),
+    currentSectorBoardReceipt: receipt('current-sector.json'),
+    currentConferenceEvents: [relevantLate, conferenceOnlyLate],
+    currentConferenceReceipts: [receipt('current-sii.json'), receipt('current-otc.json')],
+  })
+  assert.deepEqual(delta.conference_delta.mainline_relevance.stock_ids, ['1001'])
+  assert.deepEqual(delta.conference_delta.pending_after_snapshot, [{
+    event_id: relevantLate.event_id,
+    stock_id: '1001',
+    name: '交叉訊號',
+    scheduled_at: '2026-08-28T15:45:00+08:00',
+    status: 'PENDING_AFTER_SNAPSHOT',
+    reason: 'scheduled_after_snapshot',
+    checkpoint: 'manual_recheck_after_event',
+  }])
 })
 
 test('ranker uses eligible full-market rows, not official category labels', () => {

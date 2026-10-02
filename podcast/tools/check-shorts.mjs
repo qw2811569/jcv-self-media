@@ -23,6 +23,7 @@ import {
   keptDurationBetween,
   mapSourceTime,
   validateTimingCues,
+  wholeCutDurationBetween,
 } from './lib/shorts-audio-timeline.mjs'
 
 const podcastDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
@@ -407,6 +408,10 @@ clips.forEach((clip, n) => {
             offset = mappedStart - audioWindow.from_seconds
           }
         }
+        offset -= wholeCutDurationBetween(
+          clip, byIdx, byIdx.get(from).start, anchor.start,
+          audioTimelineRequired && audioTimeline && audioWindow ? audioTimeline.segments : null,
+        )
         if (offset > maxOffset) push(`${tag} ${label}在第 ${offset.toFixed(1)}s，超過前 ${maxOffset}s`)
         if (isWholeCut(cue)) push(`${tag} ${label} cue ${cue} 被整句刪掉了`)
       }
@@ -429,6 +434,10 @@ clips.forEach((clip, n) => {
             tail = audioWindow.to_seconds - mappedEnd
           }
         }
+        tail -= wholeCutDurationBetween(
+          clip, byIdx, closing.end, byIdx.get(to).end,
+          audioTimelineRequired && audioTimeline && audioWindow ? audioTimeline.segments : null,
+        )
         if (tail > CLOSING_TAIL_SEC) push(`${tag} 收尾後還拖了 ${tail.toFixed(1)}s，超過 ${CLOSING_TAIL_SEC}s`)
         if (isWholeCut(closingCue)) push(`${tag} 收尾 cue ${closingCue} 被整句刪掉了`)
       }

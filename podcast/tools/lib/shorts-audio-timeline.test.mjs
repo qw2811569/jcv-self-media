@@ -8,6 +8,7 @@ import {
   findContainingSegment,
   mapSourceTime,
   validateTimingCues,
+  wholeCutDurationBetween,
 } from './shorts-audio-timeline.mjs'
 
 const segments = [{
@@ -22,6 +23,21 @@ const terminalOptions = {
   terminalToleranceSeconds: 0.02,
 }
 const terminalEndOptions = { ...terminalOptions, allowTerminalEnd: true }
+
+test('whole-cut seconds respect interval bounds, kept source duration, and invalid cuts', () => {
+  const byIdx = new Map([
+    [1, { i: 1, start: 2, end: 10, text: '前段刪除' }],
+    [2, { i: 2, start: 20, end: 30, text: '後段刪除' }],
+    [3, { i: 3, start: 40, end: 50, text: '窗外刪除' }],
+  ])
+  const clip = { from_cue: 1, to_cue: 2, cuts: [{ cue: 1, whole: true }, { cue: 2, whole: true }, { cue: 3, whole: true }] }
+  const keep = [{ sourceFrom: 0, sourceTo: 6 }, { sourceFrom: 8, sourceTo: 50 }]
+  assert.equal(wholeCutDurationBetween(clip, byIdx, 0, 20), 8)
+  assert.equal(wholeCutDurationBetween(clip, byIdx, 0, 20, keep), 6)
+  assert.equal(wholeCutDurationBetween(clip, byIdx, 25, 60, keep), 5)
+  assert.equal(wholeCutDurationBetween({ ...clip, cuts: [{ cue: 1, text: '前段' }] }, byIdx, 0, 20), 0)
+  assert.equal(wholeCutDurationBetween({ ...clip, cuts: [{ cue: 1, whole: true }, { cue: 1, whole: true }] }, byIdx, 0, 20), 0)
+})
 
 test('20ms receipt tolerance clamps a rounded final cue to the real MP3 endpoint', () => {
   assert.equal(mapSourceTime(1362.66, segments, terminalEndOptions), 1362.651429)

@@ -19,13 +19,16 @@ const fixtureFiles = [
   'tools/lib/evaluation-plan.mjs',
   'tools/lib/q4-return-band.mjs',
   'tools/lib/research-mainline-strategy.mjs',
+  'tools/lib/research-mainline-lineage.mjs',
   'tools/lib/research-mainline-settlement-profile.mjs',
   'tools/lib/research-mainline-price-evidence.mjs',
   'tools/lib/reveal-daily-contract.mjs',
   'tools/lib/market-fetch.mjs',
+  'tools/lib/official-vm-transport.mjs',
   'tools/collect-reveal-scan.mjs',
   'ep44/forecast-contracts.json',
   'ep44/published-calls.json',
+  'ep44/下週族群風向/EP44-下週族群風向.html',
   'ep46/definition-lock.json',
   'ep46/forecast-contracts.json',
   'ep46/reveal-scan-contract.json',
@@ -45,6 +48,56 @@ const q4ReturnBandRunnerFixtureFiles = [
   'ep50/reveal-daily.json',
   'ep50/scoring-population.json',
 ]
+
+// 用 Node 的 ESM parser 走全部靜態 import／re-export，不用 regex 猜多行語法；
+// 只讀依賴、不 evaluate 模組，不會觸發行情抓取。動態 import 不在此檢查範圍。
+function inspectFixtureImports(root) {
+  return spawnSync(process.execPath, ['--experimental-vm-modules', '--input-type=module', '-e', `
+    import fs from 'node:fs'
+    import path from 'node:path'
+    import { SourceTextModule } from 'node:vm'
+    import { isBuiltin } from 'node:module'
+    const [root, entries] = process.argv.slice(1)
+    const visited = new Set()
+    function visit(file) {
+      if (visited.has(file)) return
+      visited.add(file)
+      const parsed = new SourceTextModule(fs.readFileSync(file, 'utf8'), { identifier: file })
+      for (const specifier of parsed.dependencySpecifiers) {
+        if (isBuiltin(specifier)) continue
+        if (!specifier.startsWith('.')) throw new Error('未處理的依賴：' + specifier)
+        const target = path.resolve(path.dirname(file), specifier)
+        const relative = path.relative(root, target)
+        if (relative.startsWith('..') || path.isAbsolute(relative)) throw new Error('依賴超出 fixture：' + specifier)
+        visit(target)
+      }
+    }
+    for (const entry of JSON.parse(entries)) visit(path.join(root, entry))
+    console.log(JSON.stringify([...visited].map(file => path.relative(root, file)).sort()))
+  `, root, JSON.stringify(fixtureFiles.filter(file => file.endsWith('.mjs')))], {
+    encoding: 'utf8', timeout: 10000,
+  })
+}
+
+test('fixture 靜態依賴閉包完整；漏 transport 或 threshold 必須失敗', (t) => {
+  const fixture = makeFixture()
+  t.after(() => fs.rmSync(fixture.root, { recursive: true, force: true }))
+  const complete = inspectFixtureImports(fixture.podcastDir)
+  assert.equal(complete.status, 0, complete.stderr)
+  const closure = JSON.parse(complete.stdout)
+  assert.deepEqual(closure, fixtureFiles.filter(file => file.endsWith('.mjs')).sort())
+  console.log('FIXTURE_IMPORT_CLOSURE ' + JSON.stringify(closure))
+  for (const missing of ['tools/lib/official-vm-transport.mjs', 'tools/lib/threshold-grammar.mjs']) {
+    const target = path.join(fixture.podcastDir, missing)
+    fs.unlinkSync(target)
+    const broken = inspectFixtureImports(fixture.podcastDir)
+    assert.equal(broken.status, 1, '移除依賴後檢查不得通過')
+    assert.ok(broken.stderr.includes(path.basename(missing)), broken.stderr)
+    fs.copyFileSync(path.join(podcastDir, missing), target)
+    assert.equal(inspectFixtureImports(fixture.podcastDir).status, 0)
+    console.log('FIXTURE_MISSING_DEPENDENCY_BLOCKED ' + missing)
+  }
+})
 
 function makeFixture({ declareVerdictIfFired = true } = {}) {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'compute-verdicts-'))
@@ -375,7 +428,29 @@ test('--write is byte-for-byte deterministic across repeated runs', (t) => {
   const secondBytes = fs.readFileSync(outputPath)
 
   assert.deepEqual(secondBytes, firstBytes)
-  assert.equal(JSON.parse(secondBytes).computed_at, null)
+  const output = JSON.parse(secondBytes)
+  assert.equal(output.computed_at, null)
+  assert.deepEqual(output.baseline_strip, { 大中: 0, 中: 2, 失準: 3, 平手: 3 })
+  assert.equal(output.baseline_hit_rate_pct, 40)
+})
+
+test('--write creates missing scoring-population only from frozen card-first authority', (t) => {
+  const fixture = makeFixture()
+  t.after(() => fs.rmSync(fixture.root, { recursive: true, force: true }))
+  const populationPath = path.join(fixture.podcastDir, 'ep46/scoring-population.json')
+  fs.rmSync(populationPath)
+
+  const run = runCompute(fixture.podcastDir, ['--write'])
+  assert.equal(run.status, 0, run.stderr || run.stdout)
+  assert.match(run.stdout, /建立 ep46\/scoring-population\.json/)
+  const population = JSON.parse(fs.readFileSync(populationPath, 'utf8'))
+  assert.equal(population.items.length, 8)
+  assert.deepEqual(population.items.map((item) => item.stock), [
+    '2603 長榮', '2610 華航', '3017 奇鋐', '3081 聯亞',
+    '9938 百和', '8028 昇陽半導體', '5434 崇越', '4551 智伸科',
+  ])
+  assert.ok(population.items.every((item) => item.card_evidence === 'ep44/下週族群風向/EP44-下週族群風向.html'))
+  assert.deepEqual(population.expected_strip, { 大中: 0, 中: 3, 失準: 2, 平手: 3 })
 })
 
 test('--sync-scoring-population preserves evidence fields and deterministically aligns verdict fields', (t) => {

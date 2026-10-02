@@ -5,7 +5,7 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import test, { after } from 'node:test'
 
-import { checkWeeklyTaiwanWatch } from './lib/weekly-taiwan-watch-gate.mjs'
+import { checkWeeklyTaiwanWatch, eventReviewLineageErrors } from './lib/weekly-taiwan-watch-gate.mjs'
 import {
   buildWeeklyTaiwanWatch,
   generateWeeklyTaiwanWatchCalendar,
@@ -77,6 +77,19 @@ const okLint = () => ({ ok: true, message: 'PASS' })
 const run = (root, episodeArg = 'ep46', slot = 'fri', lint = okLint, requireApproval = true) =>
   checkWeeklyTaiwanWatch({ podcastDir: root, episodeArg, slot, runCardLint: lint, requireApproval })
 
+test('大小事後來呢只承接前一週五預告，不因未上架退回更早集', () => {
+  const priorPreview = { slots: [{ event_id: 'a' }, { event_id: 'b' }, { event_id: 'c' }] }
+  const priorReview = { window: { end: '2026-09-11' }, slots: [{ headline: '舊卡' }] }
+  const currentReview = {
+    window: { start: '2026-09-14' },
+    slots: [{ event_id: 'a', headline: '新卡一' }, { event_id: 'b', headline: '新卡二' }, { event_id: 'c', headline: '新卡三' }],
+  }
+  assert.deepEqual(eventReviewLineageErrors({ priorPreview, priorReview, currentReview }), [])
+  currentReview.slots[0] = { event_id: 'ep52-old-event-renamed', headline: '舊卡' }
+  currentReview.window.start = '2026-09-10'
+  assert.match(eventReviewLineageErrors({ priorPreview, priorReview, currentReview }).join('；'), /未在前一週五集.*預告.*重疊.*重複前集卡標題/u)
+})
+
 function mutateJson(file, fn) {
   const value = JSON.parse(readFileSync(file, 'utf8'))
   fn(value)
@@ -104,7 +117,7 @@ test('EP46 fri 合法一封面、四事件與四判讀 PASS', () => {
   const result = run(caseRoot('valid'))
   assert.deepEqual(result.errors, [], result.errors.join('\n'))
   assert.equal(result.lines.length, 5)
-  assert.match(result.lines[0], /1\/5 封面.*2026-08-19\(Wed\) 至 2026-08-20\(Thu\)/)
+  assert.match(result.lines[0], /1\/5 封面.*2026-08-17\(Mon\) 至 2026-08-21\(Fri\)/)
   assert.match(result.lines[1], /2026-08-19\(Wed\)/)
   assert.match(result.lines[4], /2026-08-20\(Thu\).*精確時間未定/)
 })

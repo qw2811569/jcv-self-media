@@ -91,6 +91,40 @@ const canonicalEp46Scan = path.join(
   'biaotai-scan.json',
 )
 
+test('EP54 cohort replay 從 canonical policy bytes 取 pins，缺件與竄改不可借 receipt 過關', (t) => {
+  const podcast = path.resolve(import.meta.dirname, '..')
+  const source = path.join(podcast, 'ep54')
+  if (!fs.existsSync(path.join(source, 'selection-first-pass.json'))) {
+    t.skip('EP54 production replay fixture unavailable')
+    return
+  }
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'ep54-capability-pins-'))
+  t.after(() => fs.rmSync(root, { recursive: true, force: true }))
+  const ep = path.join(root, 'ep54')
+  fs.mkdirSync(ep)
+  for (const name of ['biaotai-scan.json', 'selection-first-pass.json']) {
+    fs.copyFileSync(path.join(source, name), path.join(ep, name))
+  }
+  const freezeRel = 'data/strategy-evaluation/q1-live-strategy-freeze.json'
+  const freeze = JSON.parse(fs.readFileSync(path.join(podcast, freezeRel), 'utf8'))
+  for (const rel of [freezeRel, freeze.live_policy.path, freeze.shadow_policy.path]) {
+    fs.mkdirSync(path.dirname(path.join(root, rel)), { recursive: true })
+    fs.copyFileSync(path.join(podcast, rel), path.join(root, rel))
+  }
+  const check = () => spawnSync(process.execPath, [checker, 'ep54', '--scan', path.join(ep, 'biaotai-scan.json')], { encoding: 'utf8' })
+  const good = check()
+  assert.equal(good.status, 0, good.stderr)
+  const live = path.join(root, freeze.live_policy.path)
+  fs.appendFileSync(live, '\n')
+  const drift = check()
+  assert.equal(drift.status, 1)
+  assert.match(drift.stderr, /live_policy bytes\/version 與 governance freeze 不一致/)
+  fs.unlinkSync(live)
+  const missing = check()
+  assert.equal(missing.status, 1)
+  assert.match(missing.stderr, /live_policy 無法讀取/)
+})
+
 function refreshLegacyReceiptContract(payload) {
   if (payload.metadata?.episode !== 46) return
   const receipt = payload.selection_preflight
@@ -1401,6 +1435,21 @@ test('continuation F/T 僅 1/1 卻宣告 gate pass 時 fail-closed', (t) => {
   const child = run(t, payload)
   assert.equal(child.status, 1)
   assert.match(child.stderr, /continuation F\/T>=500 typed gate 不一致.*3017/)
+})
+
+test('raw Q2 但除權息後 price_stage UNKNOWN，不得把 entry gate 當成可發布 trigger', (t) => {
+  const payload = fixture()
+  const q12 = payload.evidence[0].gates.quadrant_1_2
+  q12.price_stage = 'UNKNOWN'
+  q12.authoritative_price_stage_gate_pass = false
+  q12.trigger = false
+  payload.evidence[0].status.trigger = false
+  payload.expressed_ranking = []
+  payload.provisional_rankings.q2 = []
+  payload.selection_preflight.quadrants.q2.resolved_prefix = []
+  payload.selection_preflight.quadrants.q2.selected_stock_ids = []
+  const child = run(t, payload)
+  assert.doesNotMatch(child.stderr, /Q2 authoritative entry gate 不一致|Q2 trigger 未保留 shared gates/)
 })
 
 test('未觸發 evidence 手塞 expressed_ranking 時 fail-closed', (t) => {

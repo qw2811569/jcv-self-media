@@ -9,6 +9,7 @@ import {
   canonicalFridaySelectionSlotDate,
   canonicalSha256,
   EPISODE_CONTRACT_VERSION,
+  loadStrategyPolicyPins,
   verifySelectionPreflightReceipt,
 } from './preflight-new-call.mjs'
 import { loadEpisodeContract } from './lib/episode-contract.mjs'
@@ -907,7 +908,8 @@ if (experimentRequired) {
     const firstPassRaw = fs.readFileSync(snapshotPath, 'utf8')
     try {
       const firstPassScan = JSON.parse(firstPassRaw)
-      verifySelectionPreflightReceipt({ scan: firstPassScan, scanRaw: firstPassRaw, receipt })
+      const strategyPolicyPins = await loadStrategyPolicyPins(firstPassScan, snapshotPath)
+      verifySelectionPreflightReceipt({ scan: firstPassScan, scanRaw: firstPassRaw, receipt, strategyPolicyPins })
     } catch (error) {
       errors.push(`prospective immutable source replay FAIL：${error.message}`)
     }
@@ -953,7 +955,8 @@ if (isA3SelectionPolicy && receipt?.gate === 'PASS') {
     const firstPassRaw = fs.readFileSync(snapshotPath, 'utf8')
     try {
       const firstPassScan = JSON.parse(firstPassRaw)
-      verifySelectionPreflightReceipt({ scan: firstPassScan, scanRaw: firstPassRaw, receipt })
+      const strategyPolicyPins = await loadStrategyPolicyPins(firstPassScan, snapshotPath)
+      verifySelectionPreflightReceipt({ scan: firstPassScan, scanRaw: firstPassRaw, receipt, strategyPolicyPins })
     } catch (error) {
       errors.push(`A3 immutable source replay FAIL：${error.message}`)
     }
@@ -1039,17 +1042,23 @@ if (!Array.isArray(scan.evidence) || scan.evidence.length === 0) {
         errors.push(`continuation F/T>=500 typed gate 不一致：${stockId}`)
       }
     }
+    const authoritativeStage = q12.price_stage ?? q12.raw_price_stage
+    const expectedAuthoritativeGate = authoritativeStage === 'q2'
+      ? expectedEntryGate
+      : authoritativeStage === 'q1'
+        ? q12.q1_scale_pass === true
+        : false
     if (q12.q2_entry_gate?.policy_version !== EXPECTED_Q2_POLICY_VERSION ||
         q12.q2_entry_gate?.passed !== expectedEntryGate ||
         q12.q2_entry_gate_pass !== expectedEntryGate ||
-        q12.authoritative_price_stage_gate_pass !== expectedEntryGate) {
+        q12.authoritative_price_stage_gate_pass !== expectedAuthoritativeGate) {
       errors.push(`Q2 authoritative entry gate 不一致：${stockId}`)
     }
     const expectedTrigger = [
       q12.weekly_dual_buy,
       q12.q_at_least_0_02,
       q12.recent2_both_positive,
-      expectedEntryGate,
+      expectedAuthoritativeGate,
       q12.common_pass,
       q12.regime_price_gate,
     ].every(Boolean)
@@ -1057,7 +1066,7 @@ if (!Array.isArray(scan.evidence) || scan.evidence.length === 0) {
       errors.push(`Q2 trigger 未保留 shared gates：${stockId}`)
     }
     if (row?.status?.trigger === true &&
-        (!q12.trigger || !expectedEntryGate)) {
+        (!q12.trigger || !expectedAuthoritativeGate)) {
       errors.push(`公開 trigger 未通過 authoritative Q2 gate：${stockId}`)
     }
   }

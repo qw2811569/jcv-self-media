@@ -2,7 +2,7 @@
 // humanizer-zh-tw 的機械回歸層：只掃卡面可見文案與已知形狀。
 // 它不判斷受眾、不取代 LLM 語意 review，也不宣稱抓得到所有 AI 味。
 
-import { existsSync, readFileSync } from 'node:fs'
+import { existsSync, readFileSync, realpathSync } from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -77,7 +77,7 @@ function syncFindings() {
   }
 }
 
-const invokedDirectly = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)
+const invokedDirectly = process.argv[1] && realpathSync(process.argv[1]) === realpathSync(fileURLToPath(import.meta.url))
 if (invokedDirectly) {
   const args = process.argv.slice(2)
   const doSync = args.includes('--sync')

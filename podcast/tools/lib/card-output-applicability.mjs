@@ -7,8 +7,9 @@ const NON_CARD_SOURCE_ROOTS = new Set(['.editorial-intake-staging', 'editorial-i
 
 const isRenderedCardArtifactRel = (rel) => {
   const normalized = String(rel).replaceAll('\\', '/').replace(/^\.\//, '')
-  const [root] = normalized.split('/')
-  return !NON_CARD_SOURCE_ROOTS.has(root)
+  const segments = normalized.split('/')
+  const [root] = segments
+  return !NON_CARD_SOURCE_ROOTS.has(root) && !segments.slice(0, -1).includes('sources')
 }
 
 const toPosix = (value) => value.split(path.sep).join('/')
@@ -71,6 +72,9 @@ export function inspectCardOutputApplicability(episodeDir, { receiptNames = [] }
   const declaredCardArtifacts = artifactPaths(manifest?.artifacts ?? {}).filter((rel) => (
     CARD_IMAGE.test(String(rel)) || CARD_HTML.test(String(rel))
   ))
+  for (const rel of declaredCardArtifacts) {
+    if (!isRenderedCardArtifactRel(rel)) errors.push(`deliverables 宣告的公開卡不得藏在來源目錄：${rel}`)
+  }
   if (declaredCardArtifacts.length) {
     signals.push(`deliverables 宣告 card artifact ${declaredCardArtifacts.length} 份`)
   }
@@ -80,6 +84,9 @@ export function inspectCardOutputApplicability(episodeDir, { receiptNames = [] }
     publication?.card_source,
     ...(Array.isArray(publication?.assets) ? publication.assets.map((asset) => asset?.file) : []),
   ].filter((rel) => CARD_IMAGE.test(String(rel)) || CARD_HTML.test(String(rel)))
+  for (const rel of publicationArtifacts) {
+    if (!isRenderedCardArtifactRel(rel)) errors.push(`published-calls 宣告的公開卡不得藏在來源目錄：${rel}`)
+  }
   if (publicationArtifacts.length) {
     signals.push(`published-calls 宣告 card artifact ${publicationArtifacts.length} 份`)
   }

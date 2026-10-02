@@ -12,6 +12,8 @@ import { withProductionLock, productionLockPath } from './lib/production-lock.mj
 import { classifyLaneResult, renderNotification } from './lib/production-notify.mjs'
 import { productionCost } from './report-podcast-production-cost.mjs'
 import { freezeBoundMethods } from './lib/bound-method-snapshots.mjs'
+import { recordingProjection, syncRecordingNotion, readbackDigest } from './lib/notion-recording-delivery.mjs'
+import { inspectCoworkHandoff } from './run-cowork-handoff.mjs'
 
 function fixture(t, ep = 'ep55', slot = 'wed') {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'delivery-worker-'))
@@ -25,17 +27,32 @@ function fixture(t, ep = 'ep55', slot = 'wed') {
   write(`${ep}/cowork/staged/broadcast-script.md`, '# 第一段\n大家好，市場觀察。\n# 第二段\n每週對帳單。\n# 第三段\n持倉。')
   write(`${ep}/cowork/staged/title-and-description.md`, `## 推薦標題\nEP.${ep.slice(2)}｜隔離測試\n## 節目描述\n觀察市場。\n非投資建議。`)
   write(`${ep}/cowork/review.md`, 'fixture self review; inspector is injected')
-  const activity = { models: 0, claudeEnvs: [], gates: 0, remoteWrites: 0, acquisitions: 0, releases: 0, failNotion: false, reject: false, claudeReject: false, mutateInput: false }
+  const activity = { models: 0, claudeEnvs: [], gates: 0, remoteWrites: 0, pagesCreated: 0, acquisitions: 0, releases: 0, failNotion: false, reject: false, claudeReject: false, claudeAccept: false, mutateInput: false, notices: [], order: [] }
   const job = `data/delivery-jobs/${ep}`
-  const sign = subject => ({ verdict: 'ACCEPT', subject_sha256: subject, issues: [], reason: 'fixture only; does not assert any real editorial or financial quality. '.repeat(2) })
+  const sign = (subject, n) => {
+    const candidateFile = path.join(root, job, `round-${n}/voice-candidates.json`)
+    return { verdict: 'ACCEPT', subject_sha256: subject, issues: [], reason: 'fixture only; does not assert any real editorial or financial quality. '.repeat(2),
+      ...(Number(ep.slice(2)) >= 59 ? { voice_defense_audit: {
+        script_sha256: crypto.createHash('sha256').update(fs.readFileSync(path.join(root, job, `round-${n}/snapshot/broadcast-script.md`))).digest('hex'),
+        candidates_sha256: crypto.createHash('sha256').update(fs.readFileSync(candidateFile)).digest('hex'),
+        dispositions: Object.fromEntries(JSON.parse(fs.readFileSync(candidateFile, 'utf8')).candidates.map(row => [row.id, 'KEEP'])),
+      } } : {}) }
+  }
   const runner = async (file, args, options) => {
     if (file !== '/bin/bash') { activity.gates++; return { code: 0 } }
     assert.equal(activity.acquisitions, activity.releases, 'read-only model review must not hold Cowork writer guard')
     activity.models++
     if (args.some(a => a.endsWith('launch-claude.sh'))) activity.claudeEnvs.push(options?.env)
     const brief = path.basename(args.at(-1)), n = JSON.parse(fs.readFileSync(path.join(root, job, 'latest.json'))).attempts
+    activity.order.push(brief)
     if (brief === `claude-${n}.md`) {
       write(`${job}/claude-review-${n}.md`, 'independent Claude fixture review')
+      if (activity.claudeAccept && !activity.claudeReject) {
+        const state = JSON.parse(fs.readFileSync(path.join(root, job, 'latest.json'), 'utf8'))
+        const round = state.rounds.at(-1)
+        write(`${job}/claude-initial-${n}.json`, { round: round.round, input_sha256: state.input_sha256,
+          review_context_sha256: round.reviewer_context.sha256, verdict: 'ACCEPT', issues: [] })
+      }
       if (activity.claudeReject) {
         const state = JSON.parse(fs.readFileSync(path.join(root, job, 'latest.json'), 'utf8'))
         const round = state.rounds.at(-1)
@@ -46,12 +63,12 @@ function fixture(t, ep = 'ep55', slot = 'wed') {
     }
     if (brief === `codex-${n}.md`) {
       for (const name of ['research-claude.md', 'research-codex.md', 'editorial-debate.md', 'editorial-thesis.md', 'audience-brief.json', 'rundown.md', 'script-focus-contract.json']) write(`${job}/proposal-${n}/${name}`, name === 'research-claude.md' ? 'independent Claude fixture review' : `isolated ${name}`)
-      const review = sign(deliverySubject(root, ep, n))
+      const review = sign(deliverySubject(root, ep, n), n)
       if (activity.reject) { review.verdict = 'REJECT'; review.issues = activity.rejectIssues ?? ['factual contradiction']; if (activity.codexQuestion) review.owner_question = activity.codexQuestion }
       write(`${job}/codex-review-${n}.json`, review)
     }
     if (brief === `confirm-${n}.md`) {
-      const decision = sign(deliverySubject(root, ep, n))
+      const decision = sign(deliverySubject(root, ep, n), n)
       if (activity.finalReject) { decision.verdict = 'REJECT'; decision.issues = activity.rejectIssues ?? ['final unresolved finding'] }
       write(`${job}/claude-final-${n}.json`, decision)
       if (activity.mutateInput) write(`${ep}/cowork/staged/research-pack.md`, 'changed during review')
@@ -62,7 +79,7 @@ function fixture(t, ep = 'ep55', slot = 'wed') {
   const client = { close() {}, async call(name, a) {
     if (name === 'API_post_search') return { results: [], has_more: false }
     if (name === 'API_retrieve_a_database') return { properties: { 名稱: { type: 'title' } } }
-    if (name === 'API_post_page') { activity.remoteWrites++; page = { id: 'p1', url: 'https://notion.so/p1', parent: a.parent, properties: { 名稱: { type: 'title', ...a.properties.名稱 } } }; return page }
+    if (name === 'API_post_page') { activity.remoteWrites++; activity.pagesCreated++; activity.order.push('notion-page'); page = { id: 'p1', url: 'https://notion.so/p1', parent: a.parent, properties: { 名稱: { type: 'title', ...a.properties.名稱 } } }; return page }
     if (name === 'API_retrieve_a_page') return page
     if (name === 'API_get_block_children') return { results: structuredClone(blocks), has_more: false }
     if (name === 'API_patch_block_children') { activity.remoteWrites++; blocks.push(...a.children.map((b,i) => ({ ...b, id: `b${blocks.length+i}` }))); return { results: [] } }
@@ -74,8 +91,9 @@ function fixture(t, ep = 'ep55', slot = 'wed') {
     release: ({ token }) => { assert.equal(token, 'test-token'); activity.releases++ },
     reconcile: () => {},
     notionClient: async () => { if (activity.failNotion) throw Error('NOTION_MCP_TIMEOUT'); return client },
+    notifyRecordable: async result => { activity.notices.push(structuredClone(result)); activity.order.push(`notice:${result.status}`) },
   }
-  return { root, ep, write, options, activity, job }
+  return { root, ep, write, options, activity, job, notion: () => ({ page, blocks }) }
 }
 test('交付互審只計本次模型輸出：Claude 快取與 Codex tokens 分開記，機械 gate 不冒充模型', async t => {
   assert.deepEqual(reviewModelUsage('tokens used\n1,234\n', 'codex-review'), { source: 'codex-cli-trailer', total_tokens: 1234 })
@@ -148,6 +166,7 @@ test('Wednesday and Friday: three separate model calls, exact adoption, recordin
       assert.match(prompt, /第二段必查產業傳導、具名同層公司比較/u)
       assert.match(prompt, /現價隱含期待，以及反證或留現金選項/u)
       assert.match(prompt, /來源不清或矛盾才開brief的role→path原件/u)
+      assert.match(prompt, /voice_profile §13B.*作者自保旁白/u)
     }
     const finalPrompt = fs.readFileSync(path.join(f.root, f.job, 'confirm-1.md'), 'utf8')
     assert.match(finalPrompt, /先讀.*claude-review-1\.md與.*codex-review-1\.json兩方原文/u)
@@ -163,6 +182,9 @@ test('Wednesday and Friday: three separate model calls, exact adoption, recordin
         assert.match(fs.readFileSync(path.join(f.root, f.job, file), 'utf8'), /價格有漲跌不等於升級／降級/u)
         assert.match(fs.readFileSync(path.join(f.root, f.job, file), 'utf8'), /大盤外資總額與殖利率可管總曝險，不得單憑它們把不同產業一起降級/u)
         assert.match(fs.readFileSync(path.join(f.root, f.job, file), 'utf8'), /即使末段已有「現金第一」，前面若還逐檔重播上週的查核表也要 REJECT/u)
+        assert.match(fs.readFileSync(path.join(f.root, f.job, file), 'utf8'), /只開上週的獎、只逐檔觀察.*下週產業相對優先序，必須 REJECT/u)
+        assert.match(fs.readFileSync(path.join(f.root, f.job, file), 'utf8'), /沒有族群勝出、現金優先，不算缺漏/u)
+        assert.match(fs.readFileSync(path.join(f.root, f.job, file), 'utf8'), /不要求預填晚間四象限個股名單/u)
         assert.match(fs.readFileSync(path.join(f.root, f.job, file), 'utf8'), /這是內容 REJECT 條件/u)
       }
       assert.deepEqual(first.accepted.review_roles, { author: 'claude-code', claude: 'same-model-second-read', codex: 'cross-model-independent-review' })
@@ -171,12 +193,125 @@ test('Wednesday and Friday: three separate model calls, exact adoption, recordin
       assert.match(memo, /同模型第二讀者/u)
       assert.doesNotMatch(memo, /Claude Code獨立反證者|已由Cowork主筆/u)
       assert.match(codex, /由本機 Claude Code整合/u)
+    } else {
+      for (const file of ['claude-1.md', 'codex-1.md', 'confirm-1.md']) {
+        assert.doesNotMatch(fs.readFileSync(path.join(f.root, f.job, file), 'utf8'), /週五第二段若只開上週的獎/u)
+      }
     }
     assert.equal(fs.readFileSync(path.join(f.root, ep, 'draft.md'), 'utf8'), fs.readFileSync(path.join(f.root, ep, 'cowork/staged/broadcast-script.md'), 'utf8'))
     const writes = f.activity.remoteWrites
     assert.equal((await runDeliveryJob(f.options)).status, 'DELIVERED')
     assert.equal(f.activity.models, 3); assert.equal(f.activity.remoteWrites, writes)
     assert.equal(f.activity.acquisitions, f.activity.releases)
+  }
+})
+test('EP59+ 口吻候選雙簽缺件、錯版或漏判一個 id 都不得交付', async t => {
+  for (const [target, damage] of [
+    ['codex-1.md', decision => { delete decision.voice_defense_audit }],
+    ['codex-1.md', decision => { decision.voice_defense_audit.script_sha256 = '0'.repeat(64) }],
+    ['codex-1.md', decision => { decision.voice_defense_audit.candidates_sha256 = '0'.repeat(64) }],
+    ['codex-1.md', decision => { delete decision.voice_defense_audit.dispositions.c001 }],
+    ['codex-1.md', decision => { decision.voice_defense_audit.dispositions.c001 = 'CUT' }],
+    ['confirm-1.md', decision => { delete decision.voice_defense_audit }],
+  ]) {
+    const f = fixture(t, 'ep60', 'fri')
+    f.write(`${f.ep}/cowork/staged/broadcast-script.md`, '# 第一段\n大家好，市場觀察。\n# 第二段\n這不是估值預測。\n# 第三段\n持倉。')
+    const original = f.options.runner
+    f.options.runner = async (...args) => {
+      const result = await original(...args)
+      if (args[0] === '/bin/bash' && path.basename(args[1].at(-1)) === target) {
+        const name = target === 'codex-1.md' ? 'codex-review-1.json' : 'claude-final-1.json'
+        const relative = `${f.job}/${name}`
+        const decision = JSON.parse(fs.readFileSync(path.join(f.root, relative), 'utf8'))
+        damage(decision)
+        f.write(relative, decision)
+      }
+      return result
+    }
+    const state = await runDeliveryJob(f.options)
+    assert.notEqual(state.status, 'DELIVERED')
+    assert.equal(f.activity.remoteWrites, 0)
+    assert.match(state.error, /DELIVERY_CODEX_REVIEW_INVALID|DELIVERY_FINAL_REVIEW_INVALID/u)
+  }
+})
+test('EP55–57 舊收據沒有 snapshot 仍可讀，不追套 EP59 口吻候選', async t => {
+  const f = fixture(t, 'ep56', 'fri')
+  const state = await runDeliveryJob(f.options)
+  assert.equal(state.status, 'DELIVERED', state.error)
+  const receiptPath = path.join(f.root, f.job, 'latest.json')
+  const receipt = JSON.parse(fs.readFileSync(receiptPath, 'utf8'))
+  delete receipt.accepted.snapshot
+  receipt.accepted_sha256 = crypto.createHash('sha256').update(JSON.stringify(receipt.accepted)).digest('hex')
+  fs.writeFileSync(receiptPath, JSON.stringify(receipt))
+  assert.equal(inspectDeliveryEvidence(f.root, f.ep).ok, true)
+})
+test('EP59+ 第二輪 diff 仍須逐一簽全稿候選，不把差分審查冒充全文', async t => {
+  const f = fixture(t, 'ep60', 'fri')
+  f.activity.reject = true
+  assert.equal((await runDeliveryJob(f.options)).status, 'WRITING_REVIEW_REQUIRED')
+  f.write(`${f.ep}/cowork/staged/broadcast-script.md`, '# 第一段\n大家好，市場觀察。\n# 第二段\n這不是估值預測。\n# 第三段\n持倉。')
+  f.activity.reject = false
+  const revised = await runDeliveryJob(f.options)
+  assert.equal(revised.status, 'DELIVERED', revised.error)
+  const prompt = fs.readFileSync(path.join(f.root, f.job, 'codex-2.md'), 'utf8')
+  assert.match(prompt, /diff 模式也必讀全份候選/u)
+  const candidates = JSON.parse(fs.readFileSync(path.join(f.root, f.job, 'round-2/voice-candidates.json'), 'utf8')).candidates
+  assert.ok(candidates.some(row => row.text.includes('不是估值預測')))
+  const audit = JSON.parse(fs.readFileSync(path.join(f.root, f.job, 'codex-review-2.json'), 'utf8')).voice_defense_audit
+  assert.deepEqual(Object.keys(audit.dispositions).sort(), candidates.map(row => row.id).sort())
+})
+test('EP59+ 候選帳在互審期間被改，不能採用或同步 Notion', async t => {
+  const f = fixture(t, 'ep60', 'fri')
+  const original = f.options.runner
+  f.options.runner = async (...args) => {
+    const result = await original(...args)
+    if (args[0] === '/bin/bash' && path.basename(args[1].at(-1)) === 'claude-1.md') {
+      fs.appendFileSync(path.join(f.root, f.job, 'round-1/voice-candidates.json'), ' ')
+    }
+    return result
+  }
+  const state = await runDeliveryJob(f.options)
+  assert.notEqual(state.status, 'DELIVERED')
+  assert.equal(f.activity.remoteWrites, 0)
+  assert.match(state.error, /DELIVERY_CODEX_REVIEW_INVALID/u)
+})
+
+test('EP59+ 候選帳少一句即使同步改收據與兩份簽核 SHA 仍不得判有效', async t => {
+  const f = fixture(t, 'ep60', 'fri')
+  f.write(`${f.ep}/cowork/staged/broadcast-script.md`, '# 第一段\n大家好。\n# 第二段\n這不是估值預測。\n# 第三段\n持倉。')
+  const state = await runDeliveryJob(f.options)
+  assert.equal(state.status, 'DELIVERED', state.error)
+  const receiptFile = path.join(f.root, f.job, 'latest.json')
+  const receipt = JSON.parse(fs.readFileSync(receiptFile, 'utf8'))
+  const candidateFile = path.join(f.root, receipt.accepted.voice_candidates.path)
+  const ledger = JSON.parse(fs.readFileSync(candidateFile, 'utf8'))
+  assert.ok(ledger.candidates.length > 0)
+  ledger.candidates = []
+  fs.writeFileSync(candidateFile, JSON.stringify(ledger))
+  const candidateSha = crypto.createHash('sha256').update(fs.readFileSync(candidateFile)).digest('hex')
+  receipt.accepted.voice_candidates.sha256 = candidateSha
+  for (const relative of receipt.accepted.reviews) {
+    const reviewFile = path.join(f.root, relative)
+    const review = JSON.parse(fs.readFileSync(reviewFile, 'utf8'))
+    review.voice_defense_audit.candidates_sha256 = candidateSha
+    review.voice_defense_audit.dispositions = {}
+    fs.writeFileSync(reviewFile, JSON.stringify(review))
+  }
+  receipt.accepted_sha256 = crypto.createHash('sha256').update(JSON.stringify(receipt.accepted)).digest('hex')
+  fs.writeFileSync(receiptFile, JSON.stringify(receipt))
+  const evidence = inspectDeliveryEvidence(f.root, f.ep)
+  assert.equal(evidence.ok, false)
+  assert.match(evidence.issues.join(' '), /缺同版雙方接受原文/u)
+})
+
+test('EP60 Friday 三位互審者都逐字驗下週展望錨點，不把結構 PASS 當觀點 PASS', async t => {
+  const f = fixture(t, 'ep60', 'fri')
+  const state = await runDeliveryJob(f.options)
+  assert.equal(state.status, 'DELIVERED', state.error)
+  for (const file of ['claude-1.md', 'codex-1.md', 'confirm-1.md']) {
+    const prompt = fs.readFileSync(path.join(f.root, f.job, file), 'utf8')
+    assert.match(prompt, /逐字讀 <!-- friday-outlook --> 後的口播/u, file)
+    assert.match(prompt, /錨點與 40 字結構 gate 通過不等於觀點合格/u, file)
   }
 })
 test('互審 CLI 逾時不是稿件退件：同版下一 tick 重試，不叫主筆改稿', async t => {
@@ -368,14 +503,20 @@ test('EP58 互審只讀已凍結方法快照，root 後改不觸發重審；市�
   const f = fixture(t, 'ep58', 'fri')
   const method = 'original method\n'
   const editorial = 'original editorial rules\n'
+  const voice = 'original voice profile §13B\n'
+  const lexicon = 'original voice lexicon\n'
   const market = '{"close":100}\n'
   f.write('cowork-workflow.md', method)
   f.write('editorial-method.md', editorial)
+  f.write('voice-profile-奎叔.md', voice)
+  f.write('voice-lexicon-奎叔.md', lexicon)
   f.write('sources/market.json', market)
   const receipt = (role, source, content, lane) => ({ role, path: source,
     sha256: crypto.createHash('sha256').update(content).digest('hex'), bytes: Buffer.byteLength(content), producer_lane: lane })
   const requiredInputs = [receipt('cowork_workflow', 'cowork-workflow.md', method, 'none'),
     receipt('editorial_method', 'editorial-method.md', editorial, 'none'),
+    receipt('voice_profile', 'voice-profile-奎叔.md', voice, 'none'),
+    receipt('voice_lexicon', 'voice-lexicon-奎叔.md', lexicon, 'none'),
     receipt('market_pack', 'sources/market.json', market, 'recording')]
   f.write(`${f.ep}/cowork/brief.research.json`, { episode: f.ep, phase: 'research', required_inputs: requiredInputs })
   f.write(`${f.ep}/cowork/brief.writing.json`, { episode: f.ep, phase: 'writing', required_inputs: requiredInputs })
@@ -398,15 +539,19 @@ test('EP58 互審只讀已凍結方法快照，root 後改不觸發重審；市�
   const delivered = await runDeliveryJob(f.options)
   assert.equal(delivered.status, 'DELIVERED', delivered.error)
   const initialPrompt = fs.readFileSync(path.join(f.root, f.job, 'claude-1.md'), 'utf8')
+  const codexPrompt = fs.readFileSync(path.join(f.root, f.job, 'codex-1.md'), 'utf8')
   const finalPrompt = fs.readFileSync(path.join(f.root, f.job, 'confirm-1.md'), 'utf8')
-  assert.match(initialPrompt, /按 role 讀 cowork_workflow、editorial_method 的 snapshot_path/u)
+  assert.match(initialPrompt, /按 role 讀 cowork_workflow、editorial_method、voice_profile、voice_lexicon 的 snapshot_path/u)
+  assert.match(initialPrompt, /voice_profile 的 §13B／§13C/u)
+  assert.match(codexPrompt, /按 role 讀 cowork_workflow、editorial_method、voice_profile、voice_lexicon 的 snapshot_path/u)
+  assert.doesNotMatch(codexPrompt, /先讀cowork-workflow\.md、editorial-method\.md/u)
   assert.match(finalPrompt, /前輪Claude已完整讀過ep58\/cowork\/method-snapshots\/manifest\.json/u)
   assert.equal(initialPrompt.includes('先讀cowork-workflow.md、editorial-method.md'), false)
   f.write('sources/market.json', '{"close":90}\n')
   assert.notDeepEqual(deliveryInputs(f.root, f.ep), before)
   f.write(snapshotPath, 'tampered\n')
   assert.throws(() => deliveryInputs(f.root, f.ep), /METHOD_SNAPSHOT_CORRUPT/u)
-  assert.equal(frozen.input_count, 2)
+  assert.equal(frozen.input_count, 4)
 })
 test('reviewer-context tampering after any of the three model calls stops delivery before the next step', async t => {
   for (const [after, expectedModels] of [['claude-1.md', 1], ['codex-1.md', 2], ['confirm-1.md', 3]]) {
@@ -853,20 +998,37 @@ test('Cowork reacquires while Code reviews: accepted review waits, then resumes 
   assert.equal(f.activity.models, 3)
 })
 test('recording evidence binds actual review sequence and exact files; malformed receipts cannot fall back to mtimes', async t => {
-  for (const mutation of ['canonical', 'review', 'steps', 'timestamps', 'empty', 'self-review']) {
-    const f = fixture(t); await runDeliveryJob(f.options)
+  const cases = [
+    ['canonical', /成品或採用原件改動/u],
+    ['review', /缺同版雙方接受原文/u],
+    ['steps', /互審執行時序或退出碼不符/u],
+    ['timestamps', /互審執行時序或退出碼不符/u],
+    ['labels', /缺三階段實際執行紀錄/u],
+    ['roles', /角色紀錄不符/u],
+    ['empty', /缺當版採用收據/u],
+    ['self-review', /來源或提案與雙簽版本不同/u],
+  ]
+  for (const [mutation, expectedIssue] of cases) {
+    const f = fixture(t, 'ep58', 'fri'); await runDeliveryJob(f.options)
     assert.equal(inspectDeliveryEvidence(f.root,f.ep).mode, 'post-writing-mutual-review')
     const file = path.join(f.root, f.job, 'latest.json'), state = JSON.parse(fs.readFileSync(file))
     if (mutation === 'canonical') f.write(`${f.ep}/draft.md`, 'changed after final acceptance')
     if (mutation === 'review') f.write(state.accepted.reviews[0], { verdict: 'REJECT', subject_sha256: state.accepted.subject, issues: ['problem'], reason: 'unresolved' })
-    if (mutation === 'steps') { state.accepted.model_steps[0].code = 1; f.write(`${f.job}/latest.json`, state) }
+    if (mutation === 'steps') state.accepted.model_steps[0].code = 1
     if (mutation === 'timestamps') {
-      for (const step of state.accepted.model_steps) for (const key of ['started_at','finished_at']) step[key] = new Date(Date.parse(step[key]) + 3600_000).toISOString()
+      state.accepted.model_steps[1].started_at = new Date(Date.parse(state.accepted.model_steps[0].started_at) - 1000).toISOString()
+    }
+    if (mutation === 'labels') state.accepted.model_steps.reverse()
+    if (mutation === 'roles') state.accepted.review_roles.author = 'cowork'
+    if (['steps','timestamps','labels','roles'].includes(mutation)) {
+      state.accepted_sha256 = crypto.createHash('sha256').update(JSON.stringify(state.accepted)).digest('hex')
       f.write(`${f.job}/latest.json`, state)
     }
     if (mutation === 'empty') f.write(`${f.job}/latest.json`, {})
     if (mutation === 'self-review') fs.appendFileSync(path.join(f.root, f.ep, 'cowork/review.md'), '\n```cowork-self-review\n{"changed":true}\n```\n')
-    assert.equal(inspectDeliveryEvidence(f.root,f.ep).ok, false, mutation)
+    const evidence = inspectDeliveryEvidence(f.root,f.ep)
+    assert.equal(evidence.ok, false, mutation)
+    assert.match(evidence.issues.join('\n'), expectedIssue, mutation)
   }
 })
 test('unmanaged local receipt blocks before models or Notion; successful delivery reconciles after release', async t => {
@@ -882,9 +1044,15 @@ test('unmanaged local receipt blocks before models or Notion; successful deliver
     assert.equal(fresh.activity.acquisitions,fresh.activity.releases)
     const receipt = JSON.parse(fs.readFileSync(path.join(fresh.root,fresh.ep,'cowork/delivery-receipt.json')))
     assert.equal(receipt.checks.notion_full_script_equal,true)
+    assert.equal(receipt.recording_version.url, receipt.notion.url)
+    assert.equal(receipt.recording_version.script_sha256, receipt.script_sha256)
+    assert.match(receipt.recording_version.projection_sha256, /^[a-f0-9]{64}$/u)
+    assert.match(receipt.recording_version.readback_sha256, /^[a-f0-9]{64}$/u)
     reconciled++
   }
-  assert.equal((await runDeliveryJob(fresh.options)).status,'DELIVERED')
+  const delivered = await runDeliveryJob(fresh.options)
+  assert.equal(delivered.status,'DELIVERED')
+  assert.match(classifyLaneResult('delivery', delivered).next, /唯一錄音版（[a-f0-9]{12}）/u)
   assert.equal(reconciled,1)
 })
 
@@ -985,4 +1153,243 @@ test('manual delivery CLI shares the scheduled OS lock: busy lock runs nothing, 
   assert.deepEqual(await withProductionLock(root, async () => { ran++ }), { busy: true, lock, holder: String(process.pid) })
   await held
   assert.equal(ran, 1)
+})
+
+// --- 2026-09-30 EP59 三線收尾：F2–F6、唯讀狀態覆蓋；「可錄先交」只剩未授權實驗分支（預設關閉） ---
+const sha256 = value => crypto.createHash('sha256').update(value).digest('hex')
+// 標 [未授權實驗] 的測試明確 opt-in，只驗實驗分支自身行為，不是 production witness；
+// production 預設行為見「production 預設（未 opt-in）」那支。
+const optInUnauthorizedExperiment = f => { f.options.unauthorizedSingleReviewRecordableExperiment = true; return f }
+const stagedText = (f, name) => fs.readFileSync(path.join(f.root, f.ep, 'cowork/staged', name), 'utf8')
+async function stagedPage(f, scriptText) {
+  const projection = recordingProjection(scriptText, stagedText(f, 'title-and-description.md'))
+  const client = await f.options.notionClient()
+  const receiptFile = path.join(f.root, f.ep, 'cowork/staged-notion-sync.json')
+  const receipt = await syncRecordingNotion({ client, episode: f.ep, projection,
+    save: async value => fs.writeFileSync(receiptFile, `${JSON.stringify(value, null, 2)}\n`) })
+  return { projection, receipt }
+}
+
+test('F3：recording_version 與通知綁獨立重算的當版值，不是自己比自己；EP60 用 v2 版型', async t => {
+  const f = fixture(t, 'ep60', 'fri')
+  const r = await runDeliveryJob(f.options)
+  assert.equal(r.status, 'DELIVERED', r.error)
+  const script = stagedText(f, 'broadcast-script.md'), title = stagedText(f, 'title-and-description.md')
+  const expected = recordingProjection(script, title)
+  const version = r.recording_version
+  assert.equal(version.projection_sha256, expected.sha256)
+  assert.equal(version.script_sha256, sha256(script))
+  assert.equal(version.title_sha256, sha256(title))
+  assert.notEqual(version.title_sha256, version.script_sha256)
+  assert.equal(version.layout_version, 2)
+  assert.equal(version.readback_sha256, readbackDigest(f.notion().blocks))
+  assert.equal(version.url, f.notion().page.url)
+  // 通知只能讀 recording_version：舊 notion 網址被換掉也要照發當版網址與當版投影前綴。
+  const notice = classifyLaneResult('delivery', { ...r, notion: { ...r.notion, page_url: 'https://notion.so/stale-page' } })
+  assert.equal(notice.url, version.url)
+  assert.ok(notice.next.startsWith(`唯一錄音版（${expected.sha256.slice(0, 12)}）`), notice.next)
+  assert.ok(notice.next.endsWith(version.url))
+})
+
+test('F4a：staged 頁與當版同一投影 → 沿用同一頁，零新頁零寫入，recording_version 指向 staged 頁', async t => {
+  const f = fixture(t, 'ep60', 'fri')
+  const { receipt } = await stagedPage(f, stagedText(f, 'broadcast-script.md'))
+  const pages = f.activity.pagesCreated, writes = f.activity.remoteWrites
+  assert.equal(pages, 1)
+  const r = await runDeliveryJob(f.options)
+  assert.equal(r.status, 'DELIVERED', r.error)
+  assert.equal(f.activity.pagesCreated, pages, 'API_post_page 不得再叫')
+  assert.equal(f.activity.remoteWrites, writes, '同版沿用不得有任何遠端寫入')
+  assert.equal(r.recording_version.url, receipt.page_url)
+  assert.equal(r.notion_recovered_from.path, 'ep60/cowork/staged-notion-sync.json')
+})
+
+test('F4b＋F2：staged 頁停在舊投影 → fail closed、零寫入；分叉訊號具名新舊投影、責任在 Code', async t => {
+  const f = fixture(t, 'ep60', 'fri')
+  const current = stagedText(f, 'broadcast-script.md')
+  const { projection: old, receipt } = await stagedPage(f, current.replace('市場觀察', '較早版本的市場觀察'))
+  const writes = f.activity.remoteWrites
+  const r = await runDeliveryJob(f.options)
+  assert.equal(r.status, 'DELIVERY_REPAIR_REQUIRED')
+  assert.equal(r.error, 'NOTION_STAGED_RECEIPT_MISMATCH')
+  assert.equal(f.activity.remoteWrites, writes, '舊頁不得被覆寫或補寫')
+  const expected = recordingProjection(current, stagedText(f, 'title-and-description.md'))
+  assert.deepEqual([r.notion_fork.page_projection, r.notion_fork.current_projection], [old.sha256.slice(0, 12), expected.sha256.slice(0, 12)])
+  assert.equal(r.notion_fork.page_url, receipt.page_url)
+  const notice = classifyLaneResult('delivery', r)
+  assert.equal(notice.owner, 'Code（交付時序）')
+  assert.equal(notice.url, receipt.page_url)
+  assert.match(notice.missing.join('\n'), new RegExp(`${old.sha256.slice(0, 12)}.*${expected.sha256.slice(0, 12)}`, 'u'))
+  assert.match(notice.next, /交付時序落後，責任在 Code/u)
+  assert.doesNotMatch(`${notice.owner}${notice.next}`, /勿用|勿錄|本人（/u, '不得把分叉歸咎主持人或加錄音限制')
+  assert.match(fs.readFileSync(path.join(f.root, f.ep, 'cowork/review.md'), 'utf8'), /交付時序落後，責任在 Code/u)
+})
+
+// production witness：CLI／launchd／production tick 都不傳實驗參數。本人尚未裁示單審／雙審可錄門檻，
+// 所以 Claude 初讀 ACCEPT 不得先交 Notion；Codex、最後互讀、同版完整錄前 gate 都要排在 Notion 前面。
+test('production 預設（未 opt-in）：EP60 Claude 初讀 ACCEPT 也不早交；Codex、最後互讀、完整錄前 gate 之後才上 Notion，沒有 RECORDABLE_DELIVERED', async t => {
+  for (const scenario of [
+    { name: 'accept', status: 'DELIVERED', order: ['claude-1.md', 'codex-1.md', 'confirm-1.md', 'check-recording-ready.mjs', 'notion-page'] },
+    // 環境變數與 CLI 拿到的都是字串；字串 'true' 不得打開實驗分支。
+    { name: 'string-opt-in', optIn: 'true', status: 'DELIVERED', order: ['claude-1.md', 'codex-1.md', 'confirm-1.md', 'check-recording-ready.mjs', 'notion-page'] },
+    { name: 'codex-reject', status: 'WRITING_REVIEW_REQUIRED', order: ['claude-1.md', 'codex-1.md'] },
+    { name: 'codex-fail', status: 'REVIEW_RETRY_REQUIRED', order: ['claude-1.md', 'codex-failed'] },
+  ]) {
+    const f = fixture(t, 'ep60', 'fri'); f.activity.claudeAccept = true
+    if (scenario.name === 'codex-reject') f.activity.reject = true
+    if (scenario.optIn !== undefined) f.options.unauthorizedSingleReviewRecordableExperiment = scenario.optIn
+    const original = f.options.runner
+    f.options.runner = async (file, args, options) => {
+      if (file !== '/bin/bash') f.activity.order.push(path.basename(args[0]))
+      if (scenario.name === 'codex-fail' && path.basename(args.at(-1) ?? '') === 'codex-1.md') { f.activity.models++; f.activity.order.push('codex-failed'); return { code: 1 } }
+      return original(file, args, options)
+    }
+    const r = await runDeliveryJob(f.options)
+    assert.equal(r.status, scenario.status, `${scenario.name}: ${r.error}`)
+    assert.deepEqual(f.activity.order, scenario.order, scenario.name)
+    assert.deepEqual(f.activity.notices, [], `${scenario.name}: 不得發 RECORDABLE_DELIVERED 或任何可錄通知`)
+    assert.equal(r.recordable, undefined, scenario.name)
+    assert.equal(f.activity.pagesCreated, scenario.status === 'DELIVERED' ? 1 : 0, scenario.name)
+    if (scenario.status !== 'DELIVERED') assert.equal(f.activity.remoteWrites, 0, `${scenario.name}: 互審沒過不得寫 Notion`)
+    assert.doesNotMatch(r.next_action ?? '', /可錄稿已交|錄音不受互審影響/u, scenario.name)
+    assert.doesNotMatch(fs.readFileSync(path.join(f.root, f.ep, 'cowork/review.md'), 'utf8'), /可錄稿已交|錄音不受互審影響/u, scenario.name)
+    const claudePrompt = fs.readFileSync(path.join(f.root, f.job, 'claude-1.md'), 'utf8')
+    assert.match(claudePrompt, /這只是早退訊號，不是可錄簽名/u, scenario.name)
+    assert.doesNotMatch(claudePrompt, /錄音關鍵事實讀|送上 Notion 錄音頁/u, scenario.name)
+  }
+})
+
+test('production 預設沿用實驗期留下的 state.recordable 時，next_action 與 review.md 仍不得宣稱可錄或錄音不受互審影響', async t => {
+  const f = optInUnauthorizedExperiment(fixture(t, 'ep60', 'fri')); f.activity.claudeAccept = true
+  const original = f.options.runner
+  f.options.runner = async (file, args, options) => {
+    if (/^codex-\d+\.md$/u.test(path.basename(args.at(-1) ?? ''))) { f.activity.models++; return { code: 1 } }
+    return original(file, args, options)
+  }
+  assert.equal((await runDeliveryJob(f.options)).recordable.status, 'DELIVERED')
+  const reviewFile = path.join(f.root, f.ep, 'cowork/review.md')
+  const before = fs.readFileSync(reviewFile, 'utf8')
+  const production = await runDeliveryJob({ ...f.options, unauthorizedSingleReviewRecordableExperiment: false })
+  assert.equal(production.status, 'REPAIR_REQUIRED')
+  assert.equal(production.recordable.status, 'DELIVERED', '前提：舊 state 真的帶著 recordable')
+  assert.doesNotMatch(production.next_action, /可錄稿已交|錄音不受互審影響/u)
+  assert.doesNotMatch(fs.readFileSync(reviewFile, 'utf8').slice(before.length), /可錄稿已交|錄音不受互審影響/u)
+})
+
+test('[未授權實驗·明確 opt-in] EP60 Claude 初讀 ACCEPT 後、Codex 之前就交 Notion 頁並通知；正式採用沿用同頁零寫入', async t => {
+  const f = optInUnauthorizedExperiment(fixture(t, 'ep60', 'fri')); f.activity.claudeAccept = true
+  const r = await runDeliveryJob(f.options)
+  assert.equal(r.status, 'DELIVERED', r.error)
+  assert.deepEqual(f.activity.order, ['claude-1.md', 'notion-page', 'notice:RECORDABLE_DELIVERED', 'codex-1.md', 'confirm-1.md'])
+  assert.equal(f.activity.pagesCreated, 1, '正式採用必須沿用可錄頁，不建第二頁')
+  assert.equal(r.recordable.status, 'DELIVERED')
+  assert.equal(r.recordable.basis, 'claude-key-fact-read-accept')
+  assert.equal(r.recordable.url, r.recording_version.url)
+  assert.equal(r.recordable.projection_sha256, r.recording_version.projection_sha256)
+  const claudePrompt = fs.readFileSync(path.join(f.root, f.job, 'claude-1.md'), 'utf8')
+  assert.match(claudePrompt, /錄音關鍵事實讀：ACCEPT＝/u)
+  assert.doesNotMatch(claudePrompt, /這只是早退訊號/u)
+  const notice = classifyLaneResult('delivery', f.activity.notices[0])
+  assert.deepEqual([notice.kind, notice.owner, notice.url], ['done', '本人（可錄音）', r.recordable.url])
+  assert.match(notice.next, /Codex 跨模型反證接著跑，不擋錄音/u)
+  assert.equal(renderNotification(notice).title, '韭菜之聲｜EP60 可錄稿已交')
+})
+
+test('[未授權實驗·明確 opt-in] EP60 可錄稿已交後 Codex 失敗：錄音頁不動、通知先講錄音不受影響；同版重試重用 Claude 且不重發', async t => {
+  const f = optInUnauthorizedExperiment(fixture(t, 'ep60', 'fri')); f.activity.claudeAccept = true
+  const original = f.options.runner
+  let codexFails = 1
+  f.options.runner = async (file, args, options) => {
+    if (path.basename(args.at(-1) ?? '') === 'codex-1.md' && codexFails-- > 0) { f.activity.models++; f.activity.order.push('codex-failed'); return { code: 1 } }
+    return original(file, args, options)
+  }
+  const first = await runDeliveryJob(f.options)
+  assert.equal(first.status, 'REVIEW_RETRY_REQUIRED')
+  assert.equal(first.recordable.status, 'DELIVERED')
+  assert.ok(first.next_action.startsWith('可錄稿已交 Notion（https://notion.so/p1，'), first.next_action)
+  assert.equal(f.activity.notices.length, 1)
+  const writes = f.activity.remoteWrites
+  const second = await runDeliveryJob(f.options)
+  assert.equal(second.status, 'DELIVERED', second.error)
+  assert.equal(f.activity.notices.length, 1, '同版不重發可錄通知')
+  assert.equal(f.activity.remoteWrites, writes, '重試與正式採用都不重寫可錄頁')
+  assert.equal(second.steps.find(step => step.label === 'claude-review')?.reused_from, `data/delivery-jobs/ep60/claude-review-1.md`)
+})
+
+test('[未授權實驗·明確 opt-in] EP61 週三可錄頁先過固定單元 gate：缺族群榜正文不先上 Notion，互審 lane 照常', async t => {
+  const f = optInUnauthorizedExperiment(fixture(t, 'ep61', 'wed')); f.activity.claudeAccept = true
+  const r = await runDeliveryJob(f.options)
+  assert.equal(r.recordable.status, 'FIXED_UNIT_BLOCKED')
+  assert.ok(r.recordable.issues.length > 0)
+  assert.equal(f.activity.notices.length, 0)
+  assert.ok(f.activity.order.indexOf('codex-1.md') < f.activity.order.indexOf('notion-page'), '未過固定單元的稿不得在互審前上錄音頁')
+})
+
+test('[未授權實驗·明確 opt-in] 可錄頁已交後新版出現：可錄與正式兩層都只發 Code 分叉訊號、零覆寫；Claude 差異重審只在錄音路徑', async t => {
+  const f = optInUnauthorizedExperiment(fixture(t, 'ep60', 'fri')); f.activity.claudeAccept = true; f.activity.reject = true
+  const first = await runDeliveryJob(f.options)
+  assert.equal(first.status, 'WRITING_REVIEW_REQUIRED')
+  assert.equal(first.recordable.status, 'DELIVERED')
+  assert.match(first.next_action, /^可錄稿已交 Notion.*依互審 issues 修正後重簽/u)
+  const writes = f.activity.remoteWrites
+  f.write(`${f.ep}/cowork/staged/broadcast-script.md`, stagedText(f, 'broadcast-script.md').replace('市場觀察', '修正後的市場觀察'))
+  f.activity.reject = false
+  const second = await runDeliveryJob(f.options)
+  assert.equal(second.status, 'DELIVERY_REPAIR_REQUIRED')
+  assert.equal(second.recordable.status, 'PAGE_FORKED')
+  assert.equal(second.recordable.fork.changed_lines, 1)
+  assert.equal(second.notion_fork.stage, 'formal-adoption')
+  assert.equal(f.activity.remoteWrites, writes, '本人手上的頁不得被自動覆寫')
+  assert.deepEqual(f.activity.notices.map(n => n.status), ['RECORDABLE_DELIVERED', 'RECORDABLE_PAGE_FORKED'])
+  assert.equal(classifyLaneResult('delivery', f.activity.notices[1]).owner, 'Code（交付時序）')
+  // 前輪是 Codex 退件（非 Claude 初讀早退）：兩方都走差異重審。
+  assert.equal(second.rounds.at(-1).scope.mode, 'diff')
+})
+
+test('Claude 初讀退稿後的修訂版：Codex 仍全稿，Claude 錄音路徑只重審差異', async t => {
+  const f = fixture(t, 'ep60', 'fri'); f.activity.claudeReject = true
+  assert.equal((await runDeliveryJob(f.options)).status, 'WRITING_REVIEW_REQUIRED')
+  f.write(`${f.ep}/cowork/staged/broadcast-script.md`, stagedText(f, 'broadcast-script.md').replace('市場觀察', '修正後的市場觀察'))
+  f.activity.claudeReject = false; f.activity.claudeAccept = true
+  const r = await runDeliveryJob(f.options)
+  assert.equal(r.status, 'DELIVERED', r.error)
+  const scope = r.rounds.at(-1).scope
+  assert.deepEqual([scope.mode, scope.claude_mode], ['full', 'diff'])
+  assert.match(fs.readFileSync(path.join(f.root, f.job, 'claude-2.md'), 'utf8'), /本輪是修訂差異重審（基準＝第1輪被退回版本）/u)
+  assert.match(fs.readFileSync(path.join(f.root, f.job, 'codex-2.md'), 'utf8'), /本輪全稿審查（前輪只有 Claude 初讀退稿/u)
+  assert.equal(inspectDeliveryEvidence(f.root, f.ep).ok, true)
+  fs.appendFileSync(path.join(f.root, scope.diff), '改過')
+  assert.match(inspectDeliveryEvidence(f.root, f.ep).issues.join('\n'), /修訂差異審查依據被改動/u)
+})
+
+test('本人已錄完：--check 唯讀覆蓋成 RECORDED_PROTECTED、歷史 REVIEWING 原樣保留；下一個排程 tick 不叫模型', async t => {
+  const f = fixture(t, 'ep59', 'wed')
+  f.write(`${f.job}/latest.json`, { schema_version: 'podcast-delivery/v1', episode: 'ep59', status: 'REVIEWING', attempts: 2,
+    active_child: { pid: 999999, pgid: 999999, label: 'codex-review' } })
+  f.write(`${f.ep}/cowork/recording-completed.json`, { schema_version: 'host-recording-completed/v1', episode: 'ep59', air_date: '2026-09-16',
+    source: 'direct-user-message', owner_words: '我已經錄完了', observed_at: '2026-09-16T08:50:35Z' })
+  const stateFile = path.join(f.root, f.job, 'latest.json')
+  const before = sha256(fs.readFileSync(stateFile))
+  const noModel = () => assert.fail('錄完後不得叫任何模型')
+  const options = { ...f.options, inspect: inspectCoworkHandoff, runner: noModel, groupAlive: () => false,
+    acquire: () => assert.fail('錄完後不得取 writer guard'), notionClient: async () => assert.fail('不得連 Notion') }
+  const status = await runDeliveryJob({ ...options, check: true })
+  assert.deepEqual([status.status, status.history_status, status.read_only], ['RECORDED_PROTECTED', 'REVIEWING', true])
+  assert.deepEqual(status.stop_markers, ['ep59/cowork/recording-completed.json'])
+  assert.equal(status.marker_check, 'run-cowork-handoff 當日唯讀驗證')
+  const tick = await runDeliveryJob(options)
+  assert.equal(tick.status, 'RECORDED_PROTECTED')
+  assert.equal(f.activity.models, 0)
+  assert.equal(sha256(fs.readFileSync(stateFile)), before, 'latest.json 歷史不得被改寫')
+  assert.equal(classifyLaneResult('delivery', tick), null, '錄完保護不是卡關，不發通知')
+  // 非播出當日（run-cowork-handoff 回 SKIPPED）仍靠停止檔存在覆蓋，不回退成 REVIEWING。
+  const later = await runDeliveryJob({ ...options, check: true, now: new Date('2026-09-18T10:00:00+08:00') })
+  assert.deepEqual([later.status, later.marker_check], ['RECORDED_PROTECTED', '只確認停止檔存在；非播出當日不重驗內容'])
+})
+
+test('F6：EP60 起 DELIVERED 缺 recording_version 不發完成；EP58 舊收據照舊後備網址', () => {
+  const missing = classifyLaneResult('delivery', { status: 'DELIVERED', episode: 'ep60', notion: { page_url: 'https://notion.so/p1' } })
+  assert.deepEqual([missing.kind, missing.status, missing.owner], ['blocked', 'DELIVERED_WITHOUT_RECORDING_VERSION', 'Code'])
+  const legacy = classifyLaneResult('delivery', { status: 'DELIVERED', episode: 'ep58', notion: { page_url: 'https://notion.so/p0' } })
+  assert.deepEqual([legacy.kind, legacy.url], ['done', 'https://notion.so/p0'])
 })

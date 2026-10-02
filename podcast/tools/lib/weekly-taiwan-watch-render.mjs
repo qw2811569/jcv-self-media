@@ -95,6 +95,7 @@ const PROTECTED_CJK_TERMS = Object.freeze([
   '毛利率',
   '基本面',
   '需求',
+  '物價',
   '跟上',
   '訂單',
   '財測',
@@ -292,7 +293,7 @@ export function renderWeeklyTaiwanWatchHtml(data, { reviewStatus = 'pending' } =
     .event-card h1{position:relative;z-index:2;margin-top:22px;font-family:'Noto Serif TC','Songti TC',serif;font-size:64px;line-height:1.18;letter-spacing:8px;font-weight:900;max-width:930px}
     .event-card h1.has-latin{text-wrap:balance}
     .latin-run{letter-spacing:.5px;white-space:nowrap}
-    .fact{position:relative;z-index:2;margin-top:12px;font-family:'Noto Serif TC','Songti TC',serif;font-size:27px;line-height:1.5;color:var(--gloss);max-width:930px}
+    .fact{position:relative;z-index:2;margin-top:12px;font-family:'Noto Serif TC','Songti TC',serif;font-size:27px;line-height:1.5;color:var(--gloss);max-width:930px;text-wrap:balance}
     .dark .fact{color:var(--micro)}
     .event-card.dense h1{font-size:58px}
     .event-card.dense .fact{font-size:24px;line-height:1.42}
@@ -323,7 +324,7 @@ export function renderWeeklyTaiwanWatchHtml(data, { reviewStatus = 'pending' } =
     .cover-kicker{position:relative;z-index:2;margin-top:16px;font-family:'Noto Serif TC','Songti TC',serif;font-size:27px;line-height:1.3;font-weight:900;letter-spacing:1px;color:var(--orange)}
     .cover-scope{position:relative;z-index:2;margin-top:8px;font-family:'Noto Serif TC','Songti TC',serif;font-size:34px;line-height:1.2;font-weight:900;color:var(--ink)}
     .cover-range{position:relative;z-index:2;margin-top:4px;font-family:'Gloock',serif;font-size:24px;color:var(--gloss)}
-    .cover-card h1{position:relative;z-index:2;flex:1 1 auto;display:flex;align-items:center;margin-top:13px;font-family:'Noto Serif TC','Songti TC',serif;font-size:168px;line-height:1.02;letter-spacing:8px;font-weight:900;max-width:940px}${dynamicCoverHeadingStyle}
+    .cover-card h1{position:relative;z-index:2;flex:1 1 auto;display:flex;align-items:center;margin-top:13px;font-family:'Noto Serif TC','Songti TC',serif;font-size:168px;line-height:1.02;letter-spacing:8px;font-weight:900;max-width:940px;text-wrap:balance}${dynamicCoverHeadingStyle}
     .cover-question{position:relative;z-index:2;margin-top:26px;border-left:10px solid var(--orange);padding:18px 24px 20px;background:var(--line)}
     .cover-question p{margin-top:6px;font-family:'Noto Serif TC','Songti TC',serif;font-size:31px;line-height:1.34;font-weight:900}
     .cover-events{position:relative;z-index:2;margin-top:11px;margin-bottom:4px;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:7px 13px;min-height:240px;flex:none}

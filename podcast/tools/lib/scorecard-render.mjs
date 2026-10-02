@@ -3,14 +3,46 @@
 // 為什麼獨立：這些映射原本內嵌在 gen-weekly-scorecard.mjs 的樣板字串裡，只能靠
 // 改 production 檔做 mutation 才驗得到。內嵌 = 每次驗都要動 production，沒人會常做。
 
-// 分級標籤。「重點追」是追蹤池的預設狀態，9 檔裡 5 檔都掛，等於沒說話只佔版面，
-// 所以主攻不印，只印偏離預設的兩種。卡面沒標＝主力追蹤中（legend 有寫）。
-const STATUS_LABELS = { 主攻: '', Watch: '觀察中', Radar: '候補區' }
+// tracking-universe 的 status 是內部研究欄位。公開對帳單只呈現來源分組、報酬與
+// 持倉／已下車揭露；三種 status 都必須驗為已知值後省略，不能把 Watch／Radar
+// 翻成另一套公開分級。
+const STATUS_LABELS = { 主攻: '', Watch: '', Radar: '' }
+
+const INTERNAL_TRACKING_STATUS_TERMS = [
+  '主攻',
+  'Watch',
+  'Radar',
+  '觀察中',
+  '候補區',
+  '主力追蹤中',
+  '分級直讀權威池',
+  '等訊號',
+  '還沒到進場條件',
+]
 
 export function statusLabel(statusLabelKey) {
   const label = STATUS_LABELS[statusLabelKey]
   if (label === undefined) throw new Error(`未知 status_label：${statusLabelKey}`)
   return label
+}
+
+export function assertNoInternalTrackingStatusCopy(html) {
+  const leaked = INTERNAL_TRACKING_STATUS_TERMS.filter((term) => String(html).includes(term))
+  if (leaked.length) {
+    throw new Error(`公開對帳單洩漏內部追蹤分類：${leaked.join('、')}`)
+  }
+  return true
+}
+
+export function assertWeeklyEventPublicDisplay({ html, hasWeeklyCapitalAction }) {
+  const text = String(html)
+  if (hasWeeklyCapitalAction && !text.includes('除權息還原')) {
+    throw new Error('本週有公司行動，但 HTML 抬頭缺「除權息還原」口徑')
+  }
+  if (/<div class="event">/.test(text) || text.includes('本週報酬已含息') || text.includes('單次殖利率')) {
+    throw new Error('公開卡不得在個股列重複顯示公司行動小字；口徑統一放抬頭')
+  }
+  return true
 }
 
 // 抬頭是 white-space:nowrap，卡片 overflow:hidden——超寬不會換行，會被靜默裁掉。

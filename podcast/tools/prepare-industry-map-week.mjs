@@ -32,6 +32,13 @@ const VIEW_DECISIONS = new Set([
   'pending', 'initiate', 'maintain', 'strengthen', 'weaken', 'reverse', 'no_call',
 ])
 const STAGES = new Set(['prepared', 'covered', 'deferred'])
+const ENTRY_KEYS = Object.freeze([
+  'episode', 'air_date', 'chain_id', 'purpose', 'stage', 'chain_ref', 'input_refs',
+  'market_link', 'momentum', 'view_update', 'transcript_ref', 'spoken_anchor', 'defer_reason',
+])
+const HEX64 = /^[0-9a-f]{64}$/u
+const SYSTEM_PYTHON = '/usr/bin/python3'
+const TAIPEI_DATE = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Taipei', year: 'numeric', month: '2-digit', day: '2-digit' })
 // 用途由 25 週課表決定，不由排序推導；deepen 是「同一條鏈的續講」，不再拿 first_pass 冒充。
 const PURPOSES = new Set(['first_pass', 'deepen', 'revisit', 'cross_chain', 'review', 'practicum'])
 
@@ -39,7 +46,9 @@ function usage() {
   return [
     '用法：node tools/prepare-industry-map-week.mjs --status|--prepare|--check|--finalize',
     '      --episode ep<N>|auto [--podcast-dir path] [--write]',
-    'finalize covered：--outcome covered --transcript ep<N>/<file> --anchor <實際口播字串> --write',
+    'finalize covered：--outcome covered [--transcript ep<N>/<file> --anchor <實際口播字串>] --write',
+    '      （R056：registry 須為 published，且 finalize 當下用 sync-published-registry.py --proof 重驗同集 RSS；',
+    '        逐字稿與 anchor 選填但必須成對；--rss-file <file> 只供測試／離線重放）',
     'finalize deferred：--outcome deferred --reason <未完成原因> --write',
   ].join('\n')
 }
@@ -59,6 +68,7 @@ function parseArgs(argv) {
     ['--transcript', 'transcript'],
     ['--anchor', 'anchor'],
     ['--reason', 'reason'],
+    ['--rss-file', 'rssFile'],
   ])
   for (let index = 0; index < argv.length; index += 1) {
     const token = argv[index]
@@ -78,7 +88,7 @@ function parseArgs(argv) {
     const key = valueFlags.get(token)
     const value = argv[index + 1]
     if (!key || !value || value.startsWith('--')) throw new Error(`未知參數或缺值：${token}\n${usage()}`)
-    options[key] = key === 'podcastDir' ? path.resolve(value) : value
+    options[key] = ['podcastDir', 'rssFile'].includes(key) ? path.resolve(value) : value
     index += 1
   }
   if (options.help) return options
@@ -287,10 +297,7 @@ function validateState(podcastDir, state) {
     const entry = state.episodes[index]
     const label = `episodes[${index}]`
     try {
-      exactKeys(entry, label, [
-        'episode', 'air_date', 'chain_id', 'purpose', 'stage', 'chain_ref', 'input_refs',
-        'market_link', 'momentum', 'view_update', 'transcript_ref', 'spoken_anchor', 'defer_reason',
-      ])
+      exactKeys(entry, label, ENTRY_KEYS, [...ENTRY_KEYS, 'publication_ref'])
       if (!/^ep\d+$/u.test(String(entry.episode ?? ''))) throw new Error(`${label}.episode 必須是 ep<N>`)
       const number = Number(entry.episode.slice(2))
       if (number <= previousNumber) throw new Error(`${label}.episode 必須嚴格遞增`)
@@ -317,17 +324,26 @@ function validateState(podcastDir, state) {
       if (entry.view_update.previous_episode !== null && !/^ep\d+$/u.test(String(entry.view_update.previous_episode))) {
         throw new Error(`${label}.view_update.previous_episode 必須是 null 或 ep<N>`)
       }
+      if (entry.stage !== 'covered' && (entry.publication_ref ?? null) !== null) {
+        throw new Error(`${label} 只有 covered 可以有 publication_ref`)
+      }
       if (entry.stage === 'prepared') {
         if (entry.transcript_ref !== null || entry.spoken_anchor !== null || entry.defer_reason !== null) {
           throw new Error(`${label} prepared 不得先填錄後欄位`)
         }
       }
       if (entry.stage === 'covered') {
-        if (!isPlainObject(entry.transcript_ref) || typeof entry.spoken_anchor !== 'string' || !entry.spoken_anchor.trim()) {
-          throw new Error(`${label} covered 必須有 transcript_ref 與 spoken_anchor`)
+        // R056：已播完以 RSS 上架為準（registry published 由 sync-published-registry 依 RSS 寫入，見下方
+        // registry 檢查）。逐字稿與 anchor 是事後補充：要嘛兩個都填且可驗，要嘛兩個都 null，不接受只填一半。
+        const rssOnly = entry.transcript_ref === null && entry.spoken_anchor === null
+        if (rssOnly || (entry.publication_ref ?? null) !== null) assertPublicationRef(entry.publication_ref, entry, `${label}.publication_ref`)
+        if (!rssOnly) {
+          if (!isPlainObject(entry.transcript_ref) || typeof entry.spoken_anchor !== 'string' || !entry.spoken_anchor.trim()) {
+            throw new Error(`${label} covered 的 transcript_ref 與 spoken_anchor 必須兩者皆有效，或兩者皆 null（R056 只以 RSS 上架為準）`)
+          }
+          assertActualTranscriptPath(entry.transcript_ref.path, `${label}.transcript_ref.path`)
+          assertSpokenAnchor(entry.spoken_anchor, `${label}.spoken_anchor`)
         }
-        assertActualTranscriptPath(entry.transcript_ref.path, `${label}.transcript_ref.path`)
-        assertSpokenAnchor(entry.spoken_anchor, `${label}.spoken_anchor`)
         if (entry.defer_reason !== null) throw new Error(`${label} covered.defer_reason 必須是 null`)
         if (entry.purpose === 'first_pass') {
           if (coveredFirstPass.has(entry.chain_id)) throw new Error(`${label} 重複完成 first_pass ${entry.chain_id}`)
@@ -446,7 +462,8 @@ function isPreSeason(doc, airDate) {
   return typeof airDate === 'string' && typeof first === 'string' && airDate < first
 }
 
-// covered 是「這一格實際播過」的進度：published＋同集 transcript＋8 字以上 anchor；不追認研究品質。
+// covered 是「這一格實際播過」的進度：registry published（RSS 上架證明，R056）即成立；有逐字稿時再補
+// 同集 transcript＋8 字以上 anchor 作為口播證據。不追認研究品質。
 // deferred 記的是**未完成的原因**，不是完成證據；把它算進已結清，等於 25 週全部延期也能宣告整季 COMPLETE。
 function coveredWeeks(state) {
   return new Set(state.episodes.filter((entry) => entry.stage === 'covered').map((entry) => entry.air_date))
@@ -853,6 +870,43 @@ function statusReport(podcastDir, contract, state) {
   }
 }
 
+// R056：RSS-only covered 的證據。只接受 sync-published-registry.py --proof 產出的形狀，
+// 而且綁定同一集、同一播出日；registry 的 published 字串本身不算證據。
+function assertPublicationRef(ref, entry, label) {
+  if (!isPlainObject(ref)) throw new Error(`${label} 必須是 RSS 上架證明（R056 只以 RSS 為準）`)
+  exactKeys(ref, label, ['role', 'episode', 'title', 'guid_sha256', 'pub_date_utc', 'pub_date_taipei', 'enclosure_url_sha256', 'rss_sha256', 'checked_at'])
+  if (ref.role !== 'rss_publication') throw new Error(`${label}.role 必須是 rss_publication`)
+  if (ref.episode !== entry.episode) throw new Error(`${label}.episode 與 entry 不符`)
+  const number = String(entry.episode).slice(2)
+  if (typeof ref.title !== 'string' || !ref.title.startsWith(`EP.${number}｜`)) throw new Error(`${label}.title 必須以 EP.${number}｜ 開頭`)
+  for (const key of ['guid_sha256', 'enclosure_url_sha256', 'rss_sha256']) {
+    if (!HEX64.test(String(ref[key] ?? ''))) throw new Error(`${label}.${key} 必須是 64 位 hex`)
+  }
+  const published = new Date(ref.pub_date_utc)
+  if (typeof ref.pub_date_utc !== 'string' || Number.isNaN(published.getTime())) throw new Error(`${label}.pub_date_utc 不是有效時間`)
+  if (TAIPEI_DATE.format(published) < entry.air_date) throw new Error(`${label} 上架日早於 air_date ${entry.air_date}`)
+  const checked = new Date(ref.checked_at)
+  if (typeof ref.checked_at !== 'string' || Number.isNaN(checked.getTime())) throw new Error(`${label}.checked_at 不是有效時間`)
+  // 收據的查驗時間必須落在「上架之後、現在之前」；容許 5 分鐘時鐘誤差。
+  if (checked < published) throw new Error(`${label}.checked_at 早於 RSS 上架時間`)
+  if (checked.getTime() > Date.now() + 5 * 60_000) throw new Error(`${label}.checked_at 晚於現在`)
+}
+
+function rssPublicationProof(podcastDir, episodeArg, rssFile) {
+  const args = [path.join(path.dirname(THIS_FILE), 'sync-published-registry.py'), '--podcast-dir', podcastDir, '--proof', episodeArg]
+  if (rssFile) args.push('--rss-file', rssFile)
+  // 固定系統 Python：與 post-close-trigger.sh 呼叫同一支工具時一致，不隨 PATH 變成 Homebrew 版本。
+  const child = spawnSync(SYSTEM_PYTHON, args, { encoding: 'utf8', timeout: 60_000 })
+  if (child.status !== 0) {
+    const detail = String(child.stderr || child.stdout || child.error?.message || '').trim().slice(0, 300)
+    throw new Error(`${episodeArg} 沒有可驗的 RSS 上架證明（sync-published-registry --proof exit=${child.status}）：${detail}`)
+  }
+  let parsed
+  try { parsed = JSON.parse(child.stdout) } catch { throw new Error(`${episodeArg} RSS 上架證明不是 JSON`) }
+  if (parsed?.status !== 'PROVEN' || parsed.proof?.episode !== episodeArg) throw new Error(`${episodeArg} RSS 上架證明不完整`)
+  return { role: 'rss_publication', ...parsed.proof, rss_sha256: parsed.rss_sha256, checked_at: new Date().toISOString() }
+}
+
 function finalizeState(podcastDir, contract, loaded, options) {
   const state = loaded.value
   const entry = state.episodes.find((item) => item.episode === contract.episodeArg)
@@ -867,7 +921,19 @@ function finalizeState(podcastDir, contract, loaded, options) {
   if (contract.registry.status !== 'published') {
     throw new Error(`${contract.episodeArg} registry status=${contract.registry.status}；只有已驗 published actual 才能算 covered`)
   }
-  if (!options.transcript || !options.anchor) throw new Error('covered 必須填 --transcript 與 --anchor')
+  // R056：registry published 就是 RSS 上架證明，足以算 covered；逐字稿與 anchor 要嘛一起給、要嘛都不給。
+  if (Boolean(options.transcript) !== Boolean(options.anchor)) {
+    throw new Error('--transcript 與 --anchor 必須一起給；兩個都不給＝只以 RSS 上架為準（R056）')
+  }
+  if (!options.transcript) {
+    const proof = rssPublicationProof(podcastDir, contract.episodeArg, options.rssFile)
+    assertPublicationRef(proof, entry, 'publication_ref')
+    entry.stage = 'covered'
+    entry.transcript_ref = null
+    entry.spoken_anchor = null
+    entry.publication_ref = proof
+    return entry
+  }
   const expectedPrefix = `${contract.episodeArg}/`
   if (!options.transcript.startsWith(expectedPrefix)) throw new Error(`transcript 必須在 ${expectedPrefix} 下`)
   assertActualTranscriptPath(options.transcript, 'transcript')

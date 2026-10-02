@@ -48,25 +48,36 @@ const checkOnly = process.argv.includes('--check')
 const dryRun = process.argv.includes('--dry-run')
 
 const sha256File = (p) => crypto.createHash('sha256').update(fs.readFileSync(p)).digest('hex')
+const RAW_NAME = /^[a-f0-9]{64}\.(?:json|html|pdf|txt)$/u
 
 function localRaw() {
   if (!fs.existsSync(RAW_DIR)) return []
   return fs.readdirSync(RAW_DIR)
-    .filter((f) => f.endsWith('.json'))
+    .filter((f) => RAW_NAME.test(f))
     .map((f) => {
       const full = path.join(RAW_DIR, f)
-      return { name: f, sha: f.slice(0, -5), actual: sha256File(full), bytes: fs.statSync(full).size }
+      return { name: f, sha: f.slice(0, 64), actual: sha256File(full), bytes: fs.statSync(full).size }
     })
 }
 
 const files = localRaw()
 const corrupt = files.filter((f) => f.sha !== f.actual)
+const unknown = fs.existsSync(RAW_DIR)
+  ? fs.readdirSync(RAW_DIR).filter((name) => {
+    if (name === '.gitignore' || RAW_NAME.test(name)) return false
+    return fs.statSync(path.join(RAW_DIR, name)).isFile()
+  })
+  : []
 
 // ── --check：純本機，掛 gate 用 ────────────────────────────────────────
 if (checkOnly) {
   // 第一行必須是結論：aggregator（check-all.mjs:27）只取 out.split('\n')[0]，
   // 第一行放裝飾標題等於把 PASS/FAIL 原因與誠實警告全部餵給 /dev/null。
   if (!fs.existsSync(RAW_DIR)) {
+    if (fs.existsSync(RECEIPT)) {
+      console.error('FAIL：已有 raw 備份收據，但 data/raw 整個不見；拒絕當成非生產者機器放行')
+      process.exit(1)
+    }
     console.log('不適用：本機沒有 data/raw（非生產者機器）— 備份是生產者機器的本機狀態，不擋出卡')
     console.log('  ⚠ 這代表本環境無法重驗任何一集的數字。要重驗得先從備份還原 raw。')
     console.log('  有 data/raw 卻沒有收據時，本關仍然會紅——這裡不是逃生口。')
@@ -77,17 +88,30 @@ if (checkOnly) {
     console.error(`FAIL：${corrupt.length} 份 raw 已損壞（檔名與內容 sha 不符）— 備份它們只會複製壞檔`)
     process.exit(1)
   }
+  if (unknown.length) {
+    console.error(`FAIL：data/raw 有 ${unknown.length} 份不認得的一般檔，可能是未納入備份的新格式`)
+    for (const name of unknown.slice(0, 10)) console.error(`    ${name}`)
+    process.exit(1)
+  }
   if (!fs.existsSync(RECEIPT)) {
     console.error(`  找不到備份收據 ${path.relative(ROOT, RECEIPT)}`)
     console.error(`FAIL：${files.length} 份 raw 還沒備份過 — 跑 node tools/backup-raw.mjs`)
     process.exit(1)
   }
   const r = JSON.parse(fs.readFileSync(RECEIPT, 'utf8'))
-  const backed = new Set((r.files ?? []).map((f) => f.sha))
-  const missing = files.filter((f) => !backed.has(f.sha))
+  // 舊版收據只涵蓋 JSON，不能把同 SHA 的 PDF/TXT 誤認成已備份。
+  const backed = new Set((r.files ?? []).map((f) => f.name || `${f.sha}.json`))
+  const missing = files.filter((f) => !backed.has(f.name))
+  const localNames = new Set(files.map((f) => f.name))
+  const absent = [...backed].filter((name) => !localNames.has(name))
+  if (absent.length) {
+    console.error(`FAIL：收據內 ${absent.length} 份 raw 已不在本機；不能把縮水的目錄判成完整備份`)
+    for (const name of absent.slice(0, 10)) console.error(`    ${name}`)
+    process.exit(1)
+  }
   if (missing.length) {
     console.error(`\n  以下 ${missing.length} 份還沒備份：`)
-    for (const m of missing.slice(0, 10)) console.error(`    ${m.sha.slice(0, 12)}…  ${m.bytes.toLocaleString()}B`)
+    for (const m of missing.slice(0, 10)) console.error(`    ${m.name.slice(0, 16)}…  ${m.bytes.toLocaleString()}B`)
     if (missing.length > 10) console.error(`    …另外 ${missing.length - 10} 份`)
     console.error(`FAIL：${missing.length} 份 raw 不在收據裡 — 跑 node tools/backup-raw.mjs 補上`)
     process.exit(1)
@@ -105,20 +129,33 @@ if (!RCLONE) {
   console.error('找不到 rclone。裝：/opt/homebrew/bin/brew install rclone')
   process.exit(2)
 }
+if (!fs.existsSync(RAW_DIR) || files.length === 0) {
+  console.error('FAIL：data/raw 不存在或沒有可備份原檔；拒絕覆寫既有收據為空清單')
+  process.exit(1)
+}
+if (unknown.length) {
+  console.error(`FAIL：data/raw 有 ${unknown.length} 份不認得的一般檔，拒絕產生不完整備份收據`)
+  for (const name of unknown.slice(0, 10)) console.error(`    ${name}`)
+  process.exit(1)
+}
 if (corrupt.length) {
   for (const c of corrupt) console.error(`  ✗ ${c.name} 內容與檔名雜湊不符`)
   console.error('\nFAIL: 先修好損壞的 raw，不要把壞檔備份上去')
   process.exit(1)
 }
 
-const rclone = (args) => execFileSync(RCLONE, args, { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 })
+const rclone = (args, options = {}) => execFileSync(RCLONE, args, {
+  encoding: 'utf8', maxBuffer: 64 * 1024 * 1024, ...options,
+})
 
-// 只傳 content-addressed 的 <sha>.json，其餘一律不上去。
+// 只傳 content-addressed 的 <sha>.<json|html|pdf|txt>，其餘一律不上去。
 // 實測踩到：`data/raw/.blameprompt/`（BlamePrompt 的 staging，10:10 冒出來的）
 // 會被 `rclone copy data/raw` 一起傳走——76 個 json 卻報 79 個 transfer。
 // 備份的東西必須跟收據列的東西**是同一組**，否則收據就在說謊。
-// 深度限 1：raw 是扁平目錄，任何子目錄都不是證據。
-const ONLY_RAW = ['--include', '/*.json', '--max-depth', '1']
+// --files-from 的精確清單同時用於 copy 與 check；副檔名 filter 會讓非 hash
+// 命名的暫存檔被上傳，卻不在收據裡。
+const ONLY_RAW = ['--files-from', '-']
+const rawFileList = `${files.map((f) => f.name).join('\n')}\n`
 
 // 遠端沒設定好就明確講怎麼設，不要丟原始錯誤讓人猜
 const remoteName = REMOTE.split(':')[0]
@@ -136,18 +173,18 @@ const total = files.reduce((s, f) => s + f.bytes, 0)
 console.log(`本機 ${files.length} 份 / ${(total / 1e6).toFixed(1)} MB → ${REMOTE}`)
 
 if (dryRun) {
-  console.log(rclone(['copy', RAW_DIR, REMOTE, ...ONLY_RAW, '--dry-run', '-v']))
+  console.log(rclone(['copy', RAW_DIR, REMOTE, ...ONLY_RAW, '--dry-run', '-v'], { input: rawFileList }))
   process.exit(0)
 }
 
 console.log('\n上傳中（rclone copy·已存在的會跳過）…')
-console.log(rclone(['copy', RAW_DIR, REMOTE, ...ONLY_RAW, '--stats-one-line']))
+console.log(rclone(['copy', RAW_DIR, REMOTE, ...ONLY_RAW, '--stats-one-line'], { input: rawFileList }))
 
 // 驗證：rclone check 逐檔比對，不是「傳完就當成功」
 console.log('驗證中（rclone check 逐檔比對）…')
 let checkOut
 try {
-  checkOut = rclone(['check', RAW_DIR, REMOTE, ...ONLY_RAW, '--one-way'])
+  checkOut = rclone(['check', RAW_DIR, REMOTE, ...ONLY_RAW, '--one-way'], { input: rawFileList })
 } catch (e) {
   console.error(String(e.stdout ?? '') + String(e.stderr ?? ''))
   console.error('\nFAIL: rclone check 沒過——遠端與本機不一致，不寫收據')
@@ -191,11 +228,11 @@ const receipt = {
     'Drive 沒有 WORM／retention-lock，rclone copy 也不是 create-only。三方 CAS 契約的「遠端一律不刪」與「已存在只能讀驗不能覆寫」在這個 backend 上給不了，只能靠人不刪。',
 '校準輸入（.cache/twse 的 bfi_/t86_/mi_*）已納入備份，但它們是 mutable cache 檔名不是 content-addressed——同名被官方修訂後覆寫，舊版不會留下。真正的修法是讓 calibrate 走 freezeRaw（見 decision 契約第 7 條），備份只是止血。',
   ],
-  coverage_note: 'data/raw only — 見 honest_limits 第 4 條',
+  coverage_note: 'data/raw content-addressed JSON/HTML/PDF/TXT only — 見 honest_limits 第 4 條',
   count: files.length,
   bytes: total,
   calibration_inputs: calib,
-  files: files.map((f) => ({ sha: f.sha, bytes: f.bytes })),
+  files: files.map((f) => ({ name: f.name, sha: f.sha, bytes: f.bytes })),
 }
 fs.writeFileSync(RECEIPT, `${JSON.stringify(receipt, null, 2)}\n`)
 console.log(`\n收據已寫入 ${path.relative(ROOT, RECEIPT)}`)

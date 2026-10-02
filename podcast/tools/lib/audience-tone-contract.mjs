@@ -1,6 +1,7 @@
 import crypto from 'node:crypto'
 import fs from 'node:fs'
 import path from 'node:path'
+import { boundCardFormatReceipt, hasBoundSourceFreeze, readActiveBoundMethodSnapshots } from './bound-method-snapshots.mjs'
 
 import {
   VOICE_05_SINCE_EPISODE,
@@ -47,8 +48,13 @@ const NON_CAROUSEL_SOURCE_ROOTS = new Set([
 ])
 export const isCarouselArtifactRel = (rel) => {
   const normalized = String(rel).replaceAll('\\', '/').replace(/^\.\//, '')
-  const [root] = normalized.split('/')
-  return !NON_CAROUSEL_SOURCE_ROOTS.has(root) && /\.(?:html?|png|jpe?g|webp)$/i.test(normalized)
+  const segments = normalized.split('/')
+  const [root] = segments
+  // Snapshots of original websites may live beside the card HTML. They are
+  // evidence, not extra cards; treating them as cards makes QA inspect the
+  // source site's arbitrary layout and hides the three actual deliverables.
+  return !NON_CAROUSEL_SOURCE_ROOTS.has(root) && !segments.slice(0, -1).includes('sources')
+    && /\.(?:html?|png|jpe?g|webp)$/i.test(normalized)
 }
 
 export class AudienceArtifactOperationalError extends Error {
@@ -74,6 +80,11 @@ const CANONICAL_PATHS = [
   'voice-profile-奎叔.md',
   'card-format-system.md',
 ]
+const CANONICAL_ROLES = new Map([
+  ['audience-and-tone.md', 'audience_and_tone'],
+  ['voice-profile-奎叔.md', 'voice_profile'],
+  ['card-format-system.md', 'card_format_system'],
+])
 export const CORE_REVIEW_IDS = [
   'AUD-01',
   'AUD-02',
@@ -296,15 +307,32 @@ export function reviewSubjectSha256({ briefSha256, artifacts, requiredIds }) {
   return crypto.createHash('sha256').update(JSON.stringify(payload)).digest('hex')
 }
 
-export function readCanonicalAudienceVersion(podcastDir) {
-  const text = fs.readFileSync(path.join(podcastDir, 'audience-and-tone.md'), 'utf8')
+function frozenCanonicalInputs(podcastDir, episode) {
+  if (episode < 58 || !hasBoundSourceFreeze({ podcastDir, episode: `ep${episode}` })) return null
+  const manifest = readActiveBoundMethodSnapshots({ podcastDir, episode: `ep${episode}` })
+  return new Map(manifest.inputs.map(input => [input.role, input]))
+}
+
+export function readCanonicalAudienceVersion(podcastDir, episode = 0) {
+  const frozen = frozenCanonicalInputs(podcastDir, episode)
+  const audience = frozen?.get('audience_and_tone')
+  if (frozen && (!audience || audience.source_path !== 'audience-and-tone.md')) {
+    throw new Error('audience-and-tone.md 當集方法快照缺失')
+  }
+  const text = fs.readFileSync(path.join(podcastDir, audience?.snapshot_path ?? 'audience-and-tone.md'), 'utf8')
   const match = text.match(/CANONICAL\s*·\s*v([0-9]+(?:\.[0-9]+)*)/i)
   if (!match) throw new Error('audience-and-tone.md 找不到 CANONICAL v<version>')
   return match[1]
 }
 
-export function currentCanonicalRefs(podcastDir) {
-  return CANONICAL_PATHS.map((rel) => ({ rel, sha256: sha256File(path.join(podcastDir, rel)) }))
+export function currentCanonicalRefs(podcastDir, episode = 0) {
+  const frozen = frozenCanonicalInputs(podcastDir, episode)
+  return CANONICAL_PATHS.map((rel) => {
+    if (!frozen) return { rel, sha256: sha256File(path.join(podcastDir, rel)) }
+    const input = frozen.get(CANONICAL_ROLES.get(rel))
+    if (!input || input.source_path !== rel) throw new Error(`${rel} 當集方法快照缺失`)
+    return { rel, sha256: input.sha256 }
+  })
 }
 
 function walkFiles(dir, root = dir) {
@@ -559,7 +587,7 @@ export function validateAudienceBrief(brief, { expectedEpisode, podcastDir }) {
 
   let canonicalVersion = null
   try {
-    canonicalVersion = readCanonicalAudienceVersion(podcastDir)
+    canonicalVersion = readCanonicalAudienceVersion(podcastDir, expectedEpisode)
   } catch (error) {
     errors.push(error.message)
   }
@@ -575,7 +603,7 @@ export function validateAudienceBrief(brief, { expectedEpisode, podcastDir }) {
     }
     let expectedRefs = []
     try {
-      expectedRefs = currentCanonicalRefs(podcastDir)
+      expectedRefs = currentCanonicalRefs(podcastDir, expectedEpisode)
     } catch (error) {
       errors.push(`canonical_refs 無法重算：${error.message}`)
     }
@@ -952,6 +980,14 @@ function validateRecordingAdaptations({ binding, episodeDir, podcastDir, errors 
     errors.push('recording-binding.json post_record_adaptations 必須是陣列')
     return new Set()
   }
+  let boundCanonical
+  try {
+    boundCanonical = boundCardFormatReceipt({ podcastDir, episode: path.basename(episodeDir) })
+  } catch (error) {
+    errors.push(`recording-binding.json canonical method snapshot 無法驗證：${error.message}`)
+    return new Set()
+  }
+  const canonicalRel = boundCanonical?.rel ?? 'card-format-system.md'
   const adaptedScopes = new Set()
   const chains = new Map()
   const invalidScopes = new Set()
@@ -1062,10 +1098,10 @@ function validateRecordingAdaptations({ binding, episodeDir, podcastDir, errors 
       validateRecordingTranscriptAnchors(adaptation.transcript, transcriptFile, `${label}.transcript`, localErrors)
       const canonical = adaptation.canonical_card_format
       const canonicalLabel = `${label}.canonical_card_format`
-      if (!isObject(canonical) || canonical.rel !== 'card-format-system.md'
+      if (!isObject(canonical) || canonical.rel !== canonicalRel
         || !/^[a-f0-9]{64}$/i.test(String(canonical.sha256 ?? ''))
         || !Number.isInteger(canonical.bytes) || canonical.bytes < 0) {
-        localErrors.push(`${canonicalLabel} 必須綁定 card-format-system.md 的 rel/sha256/bytes`)
+        localErrors.push(`${canonicalLabel} 必須綁定 ${canonicalRel} 的 rel/sha256/bytes`)
       } else {
         exactKeys(canonical, ['rel', 'sha256', 'bytes'], canonicalLabel, localErrors)
       }
@@ -1180,17 +1216,17 @@ function validateRecordingAdaptations({ binding, episodeDir, podcastDir, errors 
     }
     const canonical = latest?.entry.canonical_card_format
     const canonicalLabel = `${latest?.label}.canonical_card_format`
-    const canonicalPath = path.join(podcastDir, 'card-format-system.md')
+    const canonicalPath = path.join(podcastDir, canonicalRel)
     const canonicalStat = fs.existsSync(canonicalPath) ? fs.lstatSync(canonicalPath) : null
     if (canonicalStat?.isSymbolicLink()) {
-      localErrors.push(`${canonicalLabel} current card-format-system.md 不得是 symlink`)
+      localErrors.push(`${canonicalLabel} current ${canonicalRel} 不得是 symlink`)
     } else if (canonicalStat?.isFile() && canonicalStat.nlink > 1) {
-      localErrors.push(`${canonicalLabel} current card-format-system.md 不接受 hardlink`)
+      localErrors.push(`${canonicalLabel} current ${canonicalRel} 不接受 hardlink`)
     } else if (!canonicalStat || !canonicalStat.isFile()) {
-      localErrors.push(`${canonicalLabel} 找不到 current card-format-system.md`)
+      localErrors.push(`${canonicalLabel} 找不到 current ${canonicalRel}`)
     } else if (isObject(canonical)
       && (sha256File(canonicalPath) !== canonical.sha256 || canonicalStat.size !== canonical.bytes)) {
-      localErrors.push(`${canonicalLabel} 已漂移：card-format-system.md`)
+      localErrors.push(`${canonicalLabel} 已漂移：${canonicalRel}`)
     }
     errors.push(...localErrors)
     if (chainLedgerValid && chain.every((entry) => entry.valid) && !localErrors.length && !invalidScopes.has(scope)) {

@@ -78,6 +78,30 @@ test('既有事件未填 disclosed_at 時，知悉日預設為 effective_date', 
   const events = parseDisclosureLedger(ledger([event({ effective_date: '2026-06-30' })]))
   assert.equal(events[0].disclosed_at, '2026-06-30')
   assert.equal(events[0].recorded_at, '2026-06-30')
+  assert.equal(events[0].effective_date_basis, 'fact_effective_date')
+})
+
+test('owner 確認的成交日可明標 basis，未知 basis 要 fail closed', () => {
+  const [confirmed] = parseDisclosureLedger(ledger([event({
+    effective_date: '2026-09-01',
+    effective_date_basis: 'owner_confirmed_trade_date',
+    disclosed_at: '2026-09-02',
+    recorded_at: '2026-09-02',
+    evidence: [{
+      type: 'host_statement', observed_at: '2026-09-02', quote: '兩筆都在 2026-09-01 成交',
+    }],
+  })]))
+  assert.equal(confirmed.effective_date_basis, 'owner_confirmed_trade_date')
+  assert.throws(
+    () => parseDisclosureLedger(ledger([event({
+      effective_date_basis: 'owner_confirmed_trade_date',
+    })])),
+    /owner_confirmed_trade_date 必附.*host_statement/
+  )
+  assert.throws(
+    () => parseDisclosureLedger(ledger([event({ effective_date_basis: 'guessed_trade_date' })])),
+    /effective_date_basis 不支援/
+  )
 })
 
 function delayedWistronEvents() {

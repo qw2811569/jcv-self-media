@@ -24,6 +24,12 @@ import {
   readCurrentTrackingUniverseSnapshot,
   TRACKING_SNAPSHOT_PATH,
 } from './sync-tracking-universe.mjs'
+import {
+  METHOD_CANONICAL_INPUTS, VOICE_CALIBRATION_INPUTS, BOUND_METHOD_ROLES,
+} from './lib/bound-method-roles.mjs'
+import { hasBoundSourceFreeze, readActiveBoundMethodSnapshots } from './lib/bound-method-snapshots.mjs'
+
+export { METHOD_CANONICAL_INPUTS, VOICE_CALIBRATION_INPUTS, BOUND_METHOD_ROLES }
 
 export const COWORK_BRIEF_SCHEMA_VERSION = 'cowork-brief/v1'
 export const COWORK_PHASES = Object.freeze(['research', 'writing'])
@@ -47,6 +53,8 @@ function hasCourseTransferUpdate(contract) {
   return contract.slotType === 'wed' && Number(contract.episode) >= COURSE_TRANSFER_UPDATE_FIRST_EPISODE
 }
 const INDUSTRY_VALUATION_PATH = '產業地圖/data/valuation.json'
+const Q4_WISTRON_MODEL_PATH = 'data/challenger-models/wistron-forward-model-20260917.json'
+const Q4_WISTRON_MODEL_SHA256 = '5256b241f55094c6a441b8b5220d9178834d75559d10269d06534e3b7e22aa17'
 const INDUSTRY_RELAY_ROOT = '產業地圖/research/sector-relay-top3'
 const INDUSTRY_RELAY_METHOD_HEADING = '週三產業接棒研究：當季機會決定選題'
 const INDUSTRY_RELAY_SOURCES = Object.freeze([
@@ -72,7 +80,6 @@ const CANONICAL_FORBIDDEN_BASENAMES = Object.freeze([
   'rundown.md',
   'draft.md',
   'title-and-description.md',
-  'deliverables.json',
 ])
 
 export class CoworkBriefError extends Error {
@@ -432,6 +439,44 @@ function resolveWeeklyScorecard(podcastDir, episodeArg) {
   return `${episodeArg}/${exactlyOne(matches, 'weekly_scorecard canonical data')}`
 }
 
+export const W04_Q4_RECHECK_DUE = '2026-09-29(Tue)'
+
+export function assertW04Q4Due(q4) {
+  if (q4.recheck?.due !== W04_Q4_RECHECK_DUE) {
+    fail(`industry_q4_opportunities W04 recheck.due 與採用判準不同步：expected ${W04_Q4_RECHECK_DUE}, got ${q4.recheck?.due ?? 'missing'}`)
+  }
+}
+
+// 錄音日 brief 與週二到期提醒共用同一份 W04 判準。T−1 沒有 post-close witness，
+// 因此只驗這項研究裁決，不在提醒路徑呼叫整支 brief builder。
+export function resolveQ4WeekAdoption({ q4, week, result = null, asOfMax = week.air_date }) {
+  const planned = q4.weeks?.find((item) => item.week === week.week)
+  const sector = q4.sectors?.find((item) => item.id === planned?.sector)
+  if (!planned || !sector || week.topic_id !== sector.id || week.subtitle !== planned.angle) {
+    fail(`industry_q4_opportunities W${String(week.week).padStart(2, '0')} 與課表不同步`)
+  }
+  if (week.week > 4 && planned.status !== 'provisional') {
+    fail(`industry_q4_opportunities W${String(week.week).padStart(2, '0')} 尚未當週複審，不得冒充已採用`)
+  }
+  if (week.week !== 4) return { planned, sector, currentRulers: null }
+  assertW04Q4Due(q4)
+  if (q4.status !== 'adopted' || !q4.recheck?.result_path) {
+    fail(`industry_q4_opportunities W04 尚待 ${W04_Q4_RECHECK_DUE} 收盤重算與複審，不能凍結本集 brief`)
+  }
+  const reviewed = result?.cross_model_review
+  if (!/^2026-\d{2}-\d{2}\([A-Za-z]{3}\)$/u.test(result?.as_of ?? '')
+    || result.as_of.slice(0, 10) < W04_Q4_RECHECK_DUE.slice(0, 10) || result.as_of.slice(0, 10) > asOfMax
+    || result.decision !== 'adopted' || !Array.isArray(result.ranking) || result.ranking[0] !== sector.id
+    || !result.researcher || reviewed?.status !== 'PASS' || !reviewed.reviewer || reviewed.reviewer === result.researcher) {
+    fail('industry_q4_recheck 結果缺錄音前日期、主線順位或獨立反方複審；W04 不得凍結')
+  }
+  const currentRulers = result.valuation_three_rulers ?? null
+  if (!currentRulers?.odm || !currentRulers?.ccl || !currentRulers?.optical || !currentRulers?.abf) {
+    fail('industry_q4_recheck W04 缺四候選當期三把尺與停用格')
+  }
+  return { planned, sector, currentRulers }
+}
+
 export function resolveIndustryInputs(podcastDir, episodeArg, airDate, makeReceipt) {
   const { value: state } = readJsonInput(podcastDir, INDUSTRY_STATE_PATH, 'industry_series_state')
   if (!Array.isArray(state.episodes)) fail('industry_series_state.episodes 必須是陣列')
@@ -514,8 +559,49 @@ export function resolveIndustryInputs(podcastDir, episodeArg, airDate, makeRecei
     readableMetrics.push(`${company.ticker} ${company.name}：${readable.length ? readable.join('／') : '三把尺都不可讀'}`)
   }
 
+  // Q4 機會補充是課表同一格的證據與比較，不另決定播出主題；綁 receipt 讓主筆讀到相同版本。
+  const q4Path = 'data/q4-2026-opportunities.json'
+  let q4Receipt = null
+  let q4RecheckReceipt = null
+  let challengerModelReceipt = null
+  let q4Plan = null
+  let q4CurrentRulers = null
+  if (week.week >= 4 && week.week <= 17) {
+    if (!fs.existsSync(path.join(podcastDir, q4Path))) {
+      fail(`industry_q4_opportunities 缺檔：${q4Path}；本季主張不能從課表標題倒猜`)
+    }
+    {
+      const { value: q4 } = readJsonInput(podcastDir, q4Path, 'industry_q4_opportunities')
+      // 缺採用狀態時先報原本的到期錯誤，不拿結果檔 ENOENT 掩蓋它。
+      if (week.week === 4) assertW04Q4Due(q4)
+      if (week.week === 4 && (q4.status !== 'adopted' || !q4.recheck?.result_path)) {
+        resolveQ4WeekAdoption({ q4, week })
+      }
+      const result = week.week === 4
+        ? readJsonInput(podcastDir, q4.recheck.result_path, 'industry_q4_recheck').value : null
+      const { planned, sector, currentRulers } = resolveQ4WeekAdoption({ q4, week, result })
+      q4CurrentRulers = currentRulers
+      q4Receipt = makeReceipt('industry_q4_opportunities', q4Path)
+      if (q4.recheck?.result_path) q4RecheckReceipt = makeReceipt('industry_q4_recheck', q4.recheck.result_path)
+      if ([4, 6, 10, 12, 15].includes(week.week)) {
+        const { value: model } = readJsonInput(podcastDir, Q4_WISTRON_MODEL_PATH, 'industry_q4_wistron_model')
+        if (model.price_date !== '2026-09-15(Tue)' || !model.results?.base) fail('industry_q4_wistron_model 內容不是原凍結模型')
+        challengerModelReceipt = makeReceipt('industry_q4_wistron_model', Q4_WISTRON_MODEL_PATH)
+        if (challengerModelReceipt.sha256 !== Q4_WISTRON_MODEL_SHA256) fail('industry_q4_wistron_model 與原凍結模型 SHA 不符')
+      }
+      const ep57 = state.episodes.find((item) => item.episode === 'ep57')
+      const ep57ActualVerified = Boolean(ep57?.transcript_ref?.path && ep57?.view_update?.decision !== 'pending')
+      q4Plan = { quarter: q4.quarter, as_of: q4.as_of, status: q4.status, recheck: q4.recheck, sector, planned, ep57ActualVerified, currentRulers: q4CurrentRulers }
+    }
+  }
+
   return {
     week,
+    revisitTopicId: /^W\d{2}$/u.test(week.revisit_of ?? '') ? season.weeks.find(item => item.week === Number(week.revisit_of.slice(1)))?.topic_id : null,
+    q4Receipt,
+    q4RecheckReceipt,
+    challengerModelReceipt,
+    q4Plan,
     stateReceipt: makeReceipt('industry_series_state', INDUSTRY_STATE_PATH),
     chainReceipt,
     curriculumReceipt: makeReceipt('industry_map_curriculum', INDUSTRY_CURRICULUM_PATH),
@@ -544,7 +630,7 @@ function firstUniqueTier(tiers, label) {
     if (values.length === 0) continue
     return exactlyOne(values.sort(), label)
   }
-  fail(`${label} 找不到可證明為 actual 的逐字稿`)
+  return null
 }
 
 export function resolvePriorActualTranscript(podcastDir, contract) {
@@ -562,36 +648,70 @@ export function resolvePriorActualTranscript(podcastDir, contract) {
     fail(`previous_published_episode=${priorEpisode} status=${String(priorEntry.status)}，不是 published`)
   }
 
-  const directory = path.join(path.resolve(podcastDir), priorEpisode)
-  let names
-  try {
-    names = fs.readdirSync(directory).filter((name) => {
-      try {
-        const stats = fs.lstatSync(path.join(directory, name))
-        return stats.isFile() && !stats.isSymbolicLink()
-      } catch {
-        return false
-      }
-    })
-  } catch (error) {
-    fail(`prior actual transcript 無法掃描 ${priorEpisode}：${error.message}`)
+  // previous_published_episode 是建立本集當下的快照，前集後來補上架不會改舊鏈。
+  // 實錄回看要找播出日前「最近已有 actual」的已發布集，不能由快照鏈跳過新上架集。
+  const airDate = contract.registry.air_date
+  let candidates = Object.entries(registry.episodes ?? {})
+    .filter(([episode, entry]) => /^ep\d+$/u.test(episode)
+      && entry?.status === 'published'
+      && /^\d{4}-\d{2}-\d{2}$/u.test(entry.air_date ?? '')
+      && /^\d{4}-\d{2}-\d{2}$/u.test(airDate ?? '')
+      && entry.air_date < airDate)
+    .sort((a, b) => b[1].air_date.localeCompare(a[1].air_date)
+      || Number(b[0].slice(2)) - Number(a[0].slice(2)))
+    .map(([episode]) => episode)
+  if (candidates.length === 0) {
+    // 舊 fixture 沒有 air_date 時仍沿快照鏈；循環或非 published 必須判紅。
+    const visited = new Set()
+    candidates = []
+    let cursor = priorEpisode
+    while (cursor) {
+      if (visited.has(cursor)) fail(`previous_published_episode 形成循環：${cursor}`)
+      visited.add(cursor)
+      const entry = registry.episodes?.[cursor]
+      if (!entry) fail(`previous_published_episode=${cursor} 不在 registry`)
+      if (entry.status !== 'published') fail(`previous_published_episode=${cursor} status=${String(entry.status)}，不是 published`)
+      candidates.push(cursor)
+      cursor = entry.previous_published_episode
+    }
   }
 
-  const upper = priorEpisode.toUpperCase()
-  const lower = priorEpisode.toLowerCase()
-  const plainEpisodeTxt = names.filter((name) => name === `${upper}.txt`)
-  const exactTranscriptTxt = names.filter((name) => name === `${upper}.逐字稿.txt`)
-  const datedPlainTxt = names.filter((name) => {
-    const lowerName = name.toLowerCase()
-    return lowerName.endsWith('.txt') && lowerName.includes(lower) &&
-      !lowerName.includes('.raw.') && !lowerName.includes('逐字稿') && !lowerName.includes('asr-prompt')
-  })
-  const markdownTranscript = names.filter((name) => name.toLowerCase() === `${lower}-逐字稿.md`)
-  const selected = firstUniqueTier(
-    [plainEpisodeTxt, exactTranscriptTxt, datedPlainTxt, markdownTranscript],
-    `prior actual transcript ${priorEpisode}`,
-  )
-  return `${priorEpisode}/${selected}`
+  for (const episode of candidates) {
+    const directory = path.join(path.resolve(podcastDir), episode)
+    let names
+    try {
+      names = fs.readdirSync(directory).filter((name) => {
+        try {
+          const stats = fs.lstatSync(path.join(directory, name))
+          return stats.isFile() && !stats.isSymbolicLink()
+        } catch {
+          return false
+        }
+      })
+    } catch (error) {
+      if (error.code !== 'ENOENT') fail(`prior actual transcript 無法掃描 ${episode}：${error.message}`)
+      names = []
+    }
+
+    const upper = episode.toUpperCase()
+    const lower = episode.toLowerCase()
+    const plainEpisodeTxt = names.filter((name) => name === `${upper}.txt`)
+    const exactTranscriptTxt = names.filter((name) => name === `${upper}.逐字稿.txt`)
+    const datedPlainTxt = names.filter((name) => {
+      const lowerName = name.toLowerCase()
+      return lowerName.endsWith('.txt') && lowerName.includes(lower) &&
+        !lowerName.includes('.raw.') && !lowerName.includes('逐字稿') && !lowerName.includes('asr-prompt')
+        && !lowerName.includes('audio-edit-filter') && !lowerName.includes('script-vs-delivery')
+    })
+    const markdownTranscript = names.filter((name) => name.toLowerCase() === `${lower}-逐字稿.md`)
+    const selected = firstUniqueTier(
+      // 已校對的逐字稿優先於同集多份 ASR .txt sidecar；後者不能因檔名含集號就擠掉成品。
+      [plainEpisodeTxt, exactTranscriptTxt, markdownTranscript, datedPlainTxt],
+      `prior actual transcript ${episode}`,
+    )
+    if (selected) return `${episode}/${selected}`
+  }
+  fail(`prior actual transcript 找不到已發布且有 actual 逐字稿的前集（已查 ${candidates.join(' → ')}）`)
 }
 
 function callsById(rows, label) {
@@ -1040,17 +1160,6 @@ function resolveTrackingUniverseSnapshot(podcastDir, trackingUniverseAuthority) 
 // 參照，主責仍在 Code；讀序與責任邊界寫在 guardrails.source_policy，與「必綁」分開。
 // EP54 以前不追綁：EP54 已錄原件與已凍結 brief 不因新 required input 重寫。
 const METHOD_CANONICAL_FIRST_EPISODE = 55
-const METHOD_CANONICAL_INPUTS = Object.freeze([
-  // 現行日常入口本身（EPISODE-PLAYBOOK.md 自述「日常入口只讀 cowork-workflow.md」），先前完全沒綁。
-  Object.freeze(['cowork_workflow', 'cowork-workflow.md']),
-  Object.freeze(['production_guideline', 'production-guideline.md']),
-  Object.freeze(['ep_planning_checklist', 'ep-planning-checklist.md']),
-  Object.freeze(['episode_playbook', 'EPISODE-PLAYBOOK.md']),
-  Object.freeze(['card_format_system', 'card-format-system.md']),
-  Object.freeze(['short_video_tagging', 'short-video-tagging.md']),
-  Object.freeze(['handoff_gate', 'handoff-gate.md']),
-])
-
 export function bindsMethodCanonical(contract) {
   return Number(contract.episode) >= METHOD_CANONICAL_FIRST_EPISODE
 }
@@ -1104,11 +1213,6 @@ function methodCanonicalPolicies(contract, phase) {
 // 併進去會讓 METHOD_CANONICAL_READ_ORDER／LEGACY_GUARD／DOWNSTREAM_SCOPE 三段文案同時失真。
 // EP54 不追綁：已錄原件與已凍結 brief 不因新 required input 重寫。
 const VOICE_CALIBRATION_FIRST_EPISODE = 55
-const VOICE_CALIBRATION_INPUTS = Object.freeze([
-  Object.freeze(['voice_lexicon', 'voice-lexicon-奎叔.md']),
-  Object.freeze(['pre_write_transcript_review', 'pre-write-transcript-review.md']),
-])
-
 export function bindsVoiceCalibration(contract) {
   return Number(contract.episode) >= VOICE_CALIBRATION_FIRST_EPISODE
 }
@@ -1263,6 +1367,9 @@ function slotInputPaths(podcastDir, contract, { makeReceipt, missingHintFor, tra
         ...(industry.chainReceipt ? [industry.chainReceipt] : []),
         industry.curriculumReceipt,
         industry.roadmapReceipt,
+        ...(industry.q4Receipt ? [industry.q4Receipt] : []),
+        ...(industry.q4RecheckReceipt ? [industry.q4RecheckReceipt] : []),
+        ...(industry.challengerModelReceipt ? [industry.challengerModelReceipt] : []),
         industry.valuationReceipt,
         ...industryRelayReceipts(podcastDir, contract, makeReceipt),
       ],
@@ -1350,16 +1457,25 @@ const SELECTION_VALIDATION_SECTION =
   '保留與排除（abstain／research-needed）各自的判準與筆數、以及至少一個反例（被排除卻命中、' +
   '或保留卻失準的個股）；報告內的重播一律是 retrospective，不得寫成預測勝率或當成濾網有效的證據'
 
+// 2026-09-18(Fri)／2026-09-23(Wed) 起主筆是本機 Claude Code，Cowork 只讀回報。checker 會用本檔重算
+// 已凍結 brief 並逐欄比對，所以 EP57 以前照舊寫「Cowork 不自行改課表」，EP58 起才換成現行主筆；
+// 不知道集數時用現行主筆，舊主詞只給明確的舊集。
+const LOCAL_AUTHOR_SEASON_WORDING_FIRST_EPISODE = 58
+function seasonScheduleWriter(episode) {
+  const number = Number.parseInt(episode, 10)
+  return Number.isFinite(number) && number < LOCAL_AUTHOR_SEASON_WORDING_FIRST_EPISODE ? 'Cowork ' : '本機 Claude Code 主筆'
+}
+
 // 月份課表本身是依產業機會研究排的，所以選題命令走課表；每週要交代的是「這一格排在這個月的依據」，
 // 依據不足就回報課表待修，不倒找理由。research 走 required_sections，writing 走 guardrails.source_policy，
 // 兩個 consumer 讀到的是同一套語意。
-const INDUSTRY_SEASON_PRIORITY_SECTION =
+const industrySeasonPrioritySection = (episode) =>
   '本週研究優先序（依月份課表執行，不由本週漲幅即興換題）：先回收原主線在這一週的新證據，明說維持／升級／降級／撤回；'
   + '再講明課表把這一段排在這個月的依據——催化、現在價格與期待的關係，以及相對其他候補、同層競爭與現金的理由，'
   + '具名到公司或同層位置，並附上帶完整西元年與星期的當期驗證窗。'
   + '教學容易銜接或該月有財報都只是排課方便，單獨不足以證成布局時間；依據不足就直接寫「這一格課表待修、缺哪一項證據」，'
   + '不得替既定課題倒找理由，也不得把月份本身當成證據。'
-  + '課表與本週題目由 Code 排定：要改本週題目一律回報 Code，由 Code 更新未播課綱與供料後才重寫，Cowork 不自行改課表、不換題，原料不足也不得繞過課表。'
+  + `課表與本週題目由 Code 排定：要改本週題目一律回報 Code，由 Code 更新未播課綱與供料後才重寫，${seasonScheduleWriter(episode)}不自行改課表、不換題，原料不足也不得繞過課表。`
   + '連續追蹤必須具名回收：延續哪次判斷、這週新增什麼、原理由是否仍成立；候補事件先作比較，不因下個月到了就另開主線。'
 
 const INDUSTRY_POSITION_CONDITION_SECTION =
@@ -1368,27 +1484,32 @@ const INDUSTRY_POSITION_CONDITION_SECTION =
   + '研究中的假設位置與本人已執行的成交分開寫，未持有者不得稱續抱；月份不強制換股。'
   + '沒有每月固定新增兩三檔、分散兩三族群或月底換股的配置規則；研究名單不代表持倉。60交易日是研究成效觀察窗，不是最低持股期限，失效處理不等講完。'
 
-const INDUSTRY_SEASON_PRIORITY_POLICY =
+const industrySeasonPriorityPolicy = (episode) =>
   '產業地圖服務當季波段：月份課表是依產業機會研究排定的執行順序，本週照課表講這一段，並講明它排在這個月的催化、價格與相對理由。'
   + '口播要給當期證據、同層相對比較、現在價格已經要求什麼，以及會改變判斷的進退條件與可驗窗口；'
   + '課表要服務機會，月份本身不是證據——依據不足先指出課表哪一格待修、缺什麼證據，不替既定課題倒找理由，也不追三日漲幅即興換題。'
-  + '課表與本週題目由 Code 排定：要改題一律回報 Code，由 Code 更新未播課綱與供料後才重寫，Cowork 不自行改課表、不換題，原料不足也不得繞過課表。'
+  + `課表與本週題目由 Code 排定：要改題一律回報 Code，由 Code 更新未播課綱與供料後才重寫，${seasonScheduleWriter(episode)}不自行改課表、不換題，原料不足也不得繞過課表。`
   + '延續追蹤、研究機會與本人實際成交分清楚，未持有者不得稱續抱。'
   + '每週具名回收延續的判斷與新證據；候補只有經 Code 比較採用後才升為主題，不按月份自動輪替。研究名單不代表持倉，沒有每月固定買兩三股的配置；60交易日是觀察窗，不是最低持股期限。'
   + '資料缺口與停用估值格逐家逐尺記在研究包／內部附錄；公開正文只講有證據的判斷與條件，不逐家宣告查不到，也不念內部禁說清單。'
 
 // 課表那一格仍由 air_date 機械綁定，它同時是本週執行對象與教材／估值資源；
 // 這裡只把它翻成「要交代什麼」——為什麼排在這個月、缺什麼就說課表待修——不預先給市場結論。
-export function industryWeekSections(industry) {
+export function industryWeekSections(industry, episode) {
   if (!industry?.week) return []
   const { week } = industry
   const label = `W${String(week.week).padStart(2, '0')}`
   const valuation = industry.valuationSummary ?? {}
+  const priorLink = week.revisit_of
+    ? industry.revisitTopicId && industry.revisitTopicId !== week.topic_id
+      ? ` · 上次講到 ${week.revisit_of}（${industry.revisitTopicId}）；本週換主線，先回收原承諾，再交代新舊比較`
+      : ` · 上次講到 ${week.revisit_of}，本次要明說加深了什麼`
+    : ' · 本鏈首講，仍須回收前集原觀察'
   const position = `本週課表安排（air_date 綁定，本週執行對象）：${label}／25 · ${week.topic_label}：${week.subtitle} · 用途 ${week.purpose}`
-    + `${week.revisit_of ? ` · 上次講到 ${week.revisit_of}，本次要明說加深了什麼` : ' · 本鏈首講，仍須回收前集原觀察'}`
+    + priorLink
     + `。這一格是課表排定的本週題目，同時提供科普素材與可讀估值格：要講明它為什麼排在這個月、現在關注它的催化與相對理由；`
     + `依據不足就寫課表待修與缺什麼，不得在口播念成課程進度，也不得只用「本月排這段」代替理由。`
-  const priority = INDUSTRY_SEASON_PRIORITY_SECTION
+  const priority = industrySeasonPrioritySection(episode)
   const conditions = INDUSTRY_POSITION_CONDITION_SECTION
   const coverage = '已錄進度只認 published actual transcript 與口播 anchor：staged 稿、rundown 與 draft 都不算講過。'
     + '未來週維持教學計畫，不得填入尚未發生的行情。'
@@ -1416,12 +1537,30 @@ export function industryWeekSections(industry) {
     + '本專案未完成具名未來共識 EPS，因此不得寫「利多已反映幾成」，只能用固定價格的條件式獲利敏感度。'
   const continuity = '接棒比較的估值與財務供料沿 revisit_of 保留原追蹤範圍，再加本週候補；聯集是備查原料，不是全部口播、全數持倉或必須輪買的清單。先講當時已採用的具名判斷及其新證據，只有影響選擇的候補值得展開。'
     + (valuation.history_scope?.length ? `歷來比較備查（不是本週固定範圍，供料仍用本輪同期資料）：${valuation.history_scope.join('、')}；${valuation.history_companies.join('；')}。` : '')
-  return [position, priority, conditions, coverage, continuity, `${rulers}${gaps}`, discipline, `研究包／內部附錄的本週資料缺口（課表原文，不要求口播）：${week.valuation_gap || '無'}`]
+  const q4PositionLabel = week.week === 4 && industry.q4Plan?.status === 'adopted'
+    ? 'W04 已複審研究題目'
+    : '本週暫定研究題目（W05–W17 不沿用 W04 採用狀態）'
+  const q4Position = industry.q4Plan
+    ? `${q4PositionLabel}（${industry.q4Plan.as_of} 排程截點）：${industry.q4Plan.sector.name}，${industry.q4Plan.sector.story} 本週催化：${industry.q4Plan.planned.trigger}；具名挑戰：${industry.q4Plan.planned.comparison}；最強反證：${industry.q4Plan.sector.lose.replace(/。$/u, '')}。這是研究題目，是否有新買價以本集行情重算。`
+    : null
+  const ep57Boundary = week.week === 4 && !industry.q4Plan?.ep57ActualVerified
+    ? 'EP57 實錄尚未核對：不得把 staged 稿的營收、價格與口播句當成已播承諾。先取得實錄並更新 series-state，否則 W04 只回收問題，不引用具體數字。'
+    : null
+  const wistronModelBoundary = industry.challengerModelReceipt
+    ? '緯創 3231 的專屬前瞻模型快照已綁為 required input；原價格是 2026-09-15(Tue) 182.5 元。須換本集現價、營收及增資後股數重算，不得以廣達或緯穎的歷史倍數替代。'
+    : null
+  const w04CurrentRulers = week.week === 4 && industry.q4Plan?.currentRulers
+    ? `W04 當期三把尺以已複審 recheck 為準，不拿舊 valuation.json 代替：${[['odm', '緯創3231'], ['ccl', '聯茂6213'], ['optical', '光聖6442'], ['abf', '欣興3037']].map(([id, name]) => {
+      const row = industry.q4Plan.currentRulers[id]
+      return `${name} PE=${row.pe ?? '停用'}、PB=${row.pb ?? '停用'}、PS=${row.ps ?? `停用（${row.ps_status ?? '未核'}）`}`
+    }).join('；')}。PE 為 9/30、PB 為 9/29；PS 依 recheck 所列分母與各自截點。`
+    : null
+  return [position, ...(q4Position ? [q4Position] : []), ...(ep57Boundary ? [ep57Boundary] : []), ...(wistronModelBoundary ? [wistronModelBoundary] : []), ...(w04CurrentRulers ? [w04CurrentRulers] : []), priority, conditions, coverage, continuity, `${rulers}${gaps}`, discipline, `研究包／內部附錄的本週資料缺口（課表原文，不要求口播）：${week.valuation_gap || '無'}`]
 }
 
 const WED_SECTOR_VERDICT = '週三固定族群定調：至少兩個不同維度的當期數據支持（例如相對強度＋成員上漲廣度，或成交金額占比＋法人流向），研究包附來源、數據與窗口；同一股漲幅重述不算兩維。證據不足或矛盾未收斂，正文明講「這週沒有主軸」，保留個股強弱代表與續航條件；不得跳過定調。此LOCK不適用週五。'
 
-function slotResearchSections(slotType, selectionValidationBound = false, industry = null) {
+function slotResearchSections(slotType, selectionValidationBound = false, industry = null, episode) {
   if (slotType === 'wed') {
     return [
       '資料截點、來源台帳與互相矛盾的證據',
@@ -1429,7 +1568,7 @@ function slotResearchSections(slotType, selectionValidationBound = false, indust
       '本週族群榜與每週對帳單的關鍵變化',
       WED_SECTOR_VERDICT,
       '產業地圖進度、當週 chain、供應鏈傳導與現階段波段理由',
-      ...industryWeekSections(industry),
+      ...industryWeekSections(industry, episode),
       '龍頭、第二名或第三名的競爭力、替代關係與排序',
       '漲價、缺貨、轉機、財報驗證與歷史數據的支持或反證',
       '持倉事實、進出場條件與研究主題的界線',
@@ -1468,7 +1607,7 @@ const COURSE_TRANSFER_POLICY =
   + '估值依序由每股基礎×有依據倍數正算價格、比較現價、核兩三個月催化，不由40%倒推EPS；PE/PB/PS的股數、歸母與期間須同口徑，未驗EPS及倍數不得補造；正文只選當集必要的短段，延伸資料留課後頁。課後連結須經發布讀回確認才放節目描述，不把規劃網址當已上線。'
 
 // 舊政策逐字保留供既有 brief 重驗；前向政策只指定研究權威和比較責任，不指定勝出者。
-const COURSE_TRANSFER_UPDATE_POLICY =
+const COURSE_TRANSFER_UPDATE_POLICY_LEGACY =
   '課程與節目共用研究：course_transfer_update 是本輪課程研究的單一前向入口，依 required_inputs 的 path／SHA／bytes 讀取。'
   + '它覆蓋 industry_map_roadmap 舊課程轉入章節的產業排序、入選理由及候選狀態；舊章節只保留歷史脈絡，舊三線不可當成本輪固定答案。'
   + '依新版正文的具名比較、來源、採用與失效條件交接，不用好教或配時代替投資優先度；若正文仍標待整合，回報資料缺口，不從舊章節補造已完成結論。'
@@ -1476,6 +1615,12 @@ const COURSE_TRANSFER_UPDATE_POLICY =
   + '課程研究截點與本集市場截點分開；當集必須用新原料覆核催化、相對機會、價格、獲利、籌碼及共同下行，再決定沿用或修正。'
   + '漲價／缺貨／轉機／財報逐項交代支持與反證；估值由同期間盈利、稀釋股數和有依據倍數正算，不由40%倒推EPS。'
   + '已錄內容與本人實際成交保留；來源更新不代表持倉變動。課後網址須經發布讀回確認才可列為已上線。'
+
+
+const COURSE_TRANSFER_UPDATE_POLICY_CURRENT = COURSE_TRANSFER_UPDATE_POLICY_LEGACY.replace(
+  '保留當集已交接的ABF載板承諾與週三課表責任，不以課程新排序自行換題；需要調整由Code更新未播課綱及供料。',
+  '已錄ABF載板承諾只在開頭照實回收；未播週三主體按當季暫定課表與錄前重算結果決定，主筆不從舊排序自行換題。',
+)
 
 function makeBriefPayload(
   contract,
@@ -1494,7 +1639,7 @@ function makeBriefPayload(
     ? `${episodeArg}/cowork/staged/research-pack.md`
     : `${episodeArg}/cowork/staged/broadcast-script.md`
   const requiredSections = phase === 'research'
-    ? [...slotResearchSections(contract.slotType, selectionValidationBound, industry),
+    ? [...slotResearchSections(contract.slotType, selectionValidationBound, industry, contract.episode),
       ...(hasIndustryRelayContext(contract) ? [INDUSTRY_RELAY_SECTION] : []), ...(codeFirst ? [
       '外部觀點、來源立場與反證',
       '上次教訓、本次採用與下次驗證',
@@ -1558,15 +1703,15 @@ function makeBriefPayload(
         '第一段依本週盤勢原因、關鍵矛盾與下週情境估時，沒有三分鐘或900字硬上限，不按每日拆講。核心判斷自然寫進正文，不要求MUST-SAY或OPTIONAL標籤；無標籤不能作為退稿理由。',
         ...(contract.slotType === 'wed' ? [WED_SECTOR_VERDICT] : []),
         ...(contract.slotType === 'fri' && phase === 'research' ? [
-          '週五研究完成時，除research-pack.md，另交cowork/staged/event-review-verdicts.json及event-forward-register.json；沿用tools/check-friday-events.mjs的既有schema。上一週五event-forward-register.json是原條件，按episode-registry回溯並實算SHA，prior_view逐字承接。Code的writing prepare自動驗證並升格兩檔，Cowork不寫canonical；不可只把待轉錄參數留在review。JSON的recording_ready是事件schema值，不是整稿可錄宣告，正式錄音仍驗口播與互審。',
+          '週五研究完成時，除research-pack.md，另交cowork/staged/event-review-verdicts.json及event-forward-register.json；沿用tools/check-friday-events.mjs的既有schema。上一週五event-forward-register.json是原條件；綁哪一集只認check-friday-events解出的結果（EP58起為registry中最近、非cancelled的Friday，未證明published即BLOCK，不改綁更早集），並實算SHA，prior_view逐字承接。Code的writing prepare自動驗證並升格兩檔，Cowork不寫canonical；不可只把待轉錄參數留在review。JSON的recording_ready是事件schema值，不是整稿可錄宣告，正式錄音仍驗口播與互審。',
           '開獎先比對事件要求的資料月份與candidate_financials實際period；七月資料不能回答八月營收。已過公布日而原料缺當期值，先自主定點補讀官方公告及第二來源，留在研究包並填事件source；未查證只能待確認，不得寫成未兌現。一般補讀公開來源不需要寫canonical或重新啟動行情producer。',
         ] : []),
         '口吻沿用本人與既有校準，不再重寫舊集測口吻。Code先確認完整原料並與本人核對當次主題，再由本機 Claude Code 寫正式錄音稿；Codex 做跨模型反證與交付整合，圖卡及真音檔後的逐字稿、短影音段落由 Code 負責。Cowork 只讀回報，不是主筆。',
         // writing phase 不吃 required_sections 的課表段，選題優先序只能從這裡進到主筆。
-        ...(industry?.week ? [INDUSTRY_SEASON_PRIORITY_POLICY] : []),
+        ...(industry?.week ? [industrySeasonPriorityPolicy(contract.episode)] : []),
         ...(hasIndustryRelayContext(contract) ? [INDUSTRY_RELAY_POLICY] : []),
         ...(contract.slotType === 'wed' && Number(contract.episode) >= 55
-          ? [hasCourseTransferUpdate(contract) ? COURSE_TRANSFER_UPDATE_POLICY : COURSE_TRANSFER_POLICY] : []),
+          ? [hasCourseTransferUpdate(contract) ? Number(contract.episode) >= 59 ? COURSE_TRANSFER_UPDATE_POLICY_CURRENT : COURSE_TRANSFER_UPDATE_POLICY_LEGACY : COURSE_TRANSFER_POLICY] : []),
         ...(codeFirst ? [
           '觀點同時承接 voice_profile／audience_and_tone 的人設、research_news 的可追溯媒體線索、error_ledger／selection_validation_report 的已驗教訓；排名與媒體說法都不直接等於結論。',
           'research_news 的 coverage／gaps 與 articles 分開讀：來源抓完不代表研究完整；RSS 標題或摘要不當完整觀點。補查原文須留下 URL、發布與取得時間、原句和採用理由，進同集 review，不能用取得時間冒充歷史公告。',
@@ -1587,6 +1732,12 @@ function makeBriefPayload(
         ] : []),
         ...methodCanonicalPolicies(contract, phase),
         ...voiceCalibrationPolicies(contract, phase),
+        ...(Number(contract.episode) >= 58 ? [
+          `本集方法／裁決來源在主筆首次消費 research brief 前已存入 ${episodeArg}/cowork/method-snapshots/manifest.json；`
+          + '先核對 manifest 的 brief SHA，再按 role 使用 snapshot_path 的原件。required_inputs 的根層 source path '
+          + '是來源身份，不代表可改讀當下已更新的根層版本；root 方法檔的新修改只給下一集，不能倒灌本集。'
+          + '市場、持倉與本集研究原料仍按 required_inputs 原路徑逐筆驗證，不能用方法快照取代。',
+        ] : []),
         ...(Number(contract.episode) >= 55 ? [
           '完整裁決讀序：兩階段均先讀已綁 owner_rulings（decisions/owner-rulings.jsonl），再對照詞庫 G 區與方法規範。'
           + '只有 owner_words_verbatim: true 且沒有 source_type 的 owner_words 可引用為本人原話；false 且沒有 source_type 是本人所選選項，不得冒充逐字原話。'
@@ -1636,6 +1787,7 @@ export function buildCoworkBrief({
   verifySelectionValidation = null,
   // 預設 bound：checker（consumer）重算 expected 時不得碰掛載外；只有 CLI 的 research --write 明示 canonical。
   trackingUniverseAuthority = 'bound',
+  boundMethodSnapshots = null,
 }) {
   assertEpisodeArg(episodeArg)
   assertPhase(phase)
@@ -1671,9 +1823,21 @@ export function buildCoworkBrief({
   const producerIndex = buildProducerIndex(contract)
   const producerOf = (requestedPath) => classifyProducer(producerIndex, episodeArg, requestedPath)
   const missingHintFor = (requestedPath) => producerMissingHint(producerOf(requestedPath), witnessSummary)
-  const makeReceipt = (role, requestedPath) => (
-    receiptFor(root, role, requestedPath, producerOf(requestedPath), witnessSummary)
-  )
+  const methods = boundMethodSnapshots ?? (Number(contract.episode) >= 58 && phase === 'writing' && !replay
+    ? readActiveBoundMethodSnapshots({ podcastDir: root, episode: episodeArg }) : null)
+  const frozenMethods = new Map((methods?.inputs ?? []).map(input => [input.role, input]))
+  const makeReceipt = (role, requestedPath) => {
+    const frozen = frozenMethods.get(role)
+    if (!frozen) return receiptFor(root, role, requestedPath, producerOf(requestedPath), witnessSummary)
+    if (frozen.source_path !== requestedPath || !BOUND_METHOD_ROLES.includes(role)) {
+      fail(`bound method path 漂移 role=${role}`)
+    }
+    const snapshot = receiptFor(root, role, frozen.snapshot_path, producerOf(frozen.snapshot_path), witnessSummary)
+    if (snapshot.sha256 !== frozen.sha256 || snapshot.bytes !== frozen.bytes) {
+      fail(`bound method snapshot 漂移 role=${role}`)
+    }
+    return { ...snapshot, path: requestedPath }
+  }
 
   if (Number(contract.episode) >= 55 && !contract.coworkReplay) {
     validatePacket(JSON.parse(readContained(root, `${episodeArg}/cowork/shared-research.json`)), {
@@ -1808,6 +1972,18 @@ function writeAtomicJson(podcastDir, target, value) {
 
 export function writeCoworkBrief({ podcastDir = DEFAULT_PODCAST_DIR, brief }) {
   const target = resolveCoworkBriefPath(podcastDir, brief.episode, brief.phase)
+  // Once an author has consumed an EP58+ research brief, its exact bytes are
+  // part of the episode's source freeze. A later producer run may verify the
+  // same payload, but must not silently rebind it to newer root methods.
+  if (brief.phase === 'research' && Number(brief.episode.slice(2)) >= 58
+    && hasBoundSourceFreeze({ podcastDir, episode: brief.episode })) {
+    readActiveBoundMethodSnapshots({ podcastDir, episode: brief.episode })
+    const proposed = `${JSON.stringify(brief, null, 2)}\n`
+    if (fs.readFileSync(target, 'utf8') !== proposed) {
+      fail(`已消費 research brief 不得重綁：${brief.episode}；保留當集方法快照，變更交下一集或明確重開研究`)
+    }
+    return { target, changed: false }
+  }
   return { target, changed: writeAtomicJson(podcastDir, target, brief) }
 }
 
@@ -1874,6 +2050,13 @@ function main() {
       return
     }
 
+    // Do not even rebuild a consumed research brief: canonical producer reads
+    // can have side effects before writeCoworkBrief would reject a rebind.
+    if (options.phase === 'research' && Number(options.episodeArg.slice(2)) >= 58
+      && hasBoundSourceFreeze({ podcastDir: options.podcastDir, episode: options.episodeArg })) {
+      readActiveBoundMethodSnapshots({ podcastDir: options.podcastDir, episode: options.episodeArg })
+      fail(`已消費 research brief 不得重跑 producer：${options.episodeArg}；請改用 --check`)
+    }
     // research --write 是唯一的 producer 入口（Mac，canonical 在）；writing --write 由本機 author runner 跑，
     // 只綁 folder-local snapshot。兩種 authority 產出的 brief bytes 相同——receipt 綁的是 snapshot 檔本身。
     const brief = buildCoworkBrief({

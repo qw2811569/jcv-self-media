@@ -5,7 +5,7 @@ import os from 'node:os'
 import path from 'node:path'
 import test from 'node:test'
 
-import { checkFridayEvents, inspectFridayEventDocuments } from './check-friday-events.mjs'
+import { checkFridayEvents, inspectFridayEventDocuments, inspectFridayOutlookBlock } from './check-friday-events.mjs'
 import { loadEpisodeContract } from './lib/episode-contract.mjs'
 
 const PRIOR_IDS = [
@@ -206,10 +206,88 @@ function makeNextFridayFixture(t) {
   return { ...fx, episodeDir, sourceFile }
 }
 
+// 上週預告的事件排在本集之後（EP58 預告十月十日九月營收、EP60 十月二日錄音）：
+// 只能登記延後／待公布，不能因為「review.date 沿用事件日」與「<= air_date」互斥而必定 BLOCK。
+function makePendingNextFridayFixture(t, { outcome = '延後', stance = '待公布' } = {}) {
+  const fx = makeNextFridayFixture(t)
+  const forward = JSON.parse(fs.readFileSync(fx.sourceFile, 'utf8'))
+  forward.events[0].date = '2026-09-10'
+  forward.events[0].checkpoint = '2026-09-11'
+  writeJson(fx.sourceFile, forward)
+  const reviewFile = path.join(fx.episodeDir, 'event-review-verdicts.json')
+  const review = JSON.parse(fs.readFileSync(reviewFile, 'utf8'))
+  review.source_register.sha256 = sha(fx.sourceFile)
+  Object.assign(review.events[0], {
+    date: '2026-09-10',
+    outcome,
+    stance,
+    checkpoint: '2026-09-11',
+    observed_result: '官方營收要到九月十號才公布，錄音當下還沒有結果可以對。',
+    updated_view: '這題還沒開完，九月十號營收出來再對原本設定的門檻。',
+  })
+  writeJson(reviewFile, review)
+  const eventId = review.events[0].event_id
+  fs.writeFileSync(path.join(fx.episodeDir, 'draft.md'), `# 第一段｜大盤週報\n市場劇本。\n# 第二段｜開獎\n<!-- event-review:${eventId} -->\n${viewpointCopy(review.events[0])}\n# 第三段｜持倉\n持倉。\n`)
+  return fx
+}
+
+test('上週預告、事件日在本集之後：登記延後／待公布即可，不得必定 BLOCK', (t) => {
+  const fx = makePendingNextFridayFixture(t)
+  const result = checkFridayEvents({ episodeArg: 'ep52', podcastDir: fx.podcastDir })
+  assert.equal(result.status, 'PASS', result.issues.join('\n'))
+})
+
+test('事件日還沒到卻宣稱已兌現，必須 BLOCK', (t) => {
+  const fx = makePendingNextFridayFixture(t, { outcome: '兌現', stance: '維持' })
+  const result = checkFridayEvents({ episodeArg: 'ep52', podcastDir: fx.podcastDir })
+  assert.equal(result.status, 'BLOCKED')
+  assert.match(result.issues.join('\n'), /還沒有結果；outcome 只能是「延後」/u)
+})
+
+test('事件日已過的 review 仍不得把 date 寫到 air_date 之後', (t) => {
+  const fx = makeNextFridayFixture(t)
+  const reviewFile = path.join(fx.episodeDir, 'event-review-verdicts.json')
+  const review = JSON.parse(fs.readFileSync(reviewFile, 'utf8'))
+  review.events[0].date = '2026-09-10'
+  writeJson(reviewFile, review)
+  const result = checkFridayEvents({ episodeArg: 'ep52', podcastDir: fx.podcastDir })
+  assert.equal(result.status, 'BLOCKED')
+  assert.match(result.issues.join('\n'), /date 必須是 <= 2026-09-04/u)
+})
+
 test('valid：EP50 exact 結算 EP48 四事件並凍結 0–3 件 forward', (t) => {
   const fx = makeFixture(t)
   const result = checkFridayEvents({ episodeArg: 'ep50', podcastDir: fx.podcastDir })
   assert.equal(result.status, 'PASS', result.issues.join('\n'))
+})
+
+test('EP60+ 下週展望錨點只驗第二段實際口播，不逼主持人用關鍵字', (t) => {
+  const fx = makeFixture(t)
+  const base = loadEpisodeContract({ podcastDir: fx.podcastDir, episodeArg: 'ep50' })
+  const contract = { ...base, episode: 60, episodeArg: 'ep60' }
+  const cash = '下個禮拜，沒有一條線贏，新錢先放著。最接近的是電源的嘉晶，它缺的是九月營收；十月九號以前營收有到五億，我再把它排回來。'
+  const sectors = '接下來一週，新的錢我最先放載板，其次電源，散熱放最後。載板九月營收十月十號前守不住一百七十億，我就把它往後排。'
+  const draft = body => `# 第一段｜大盤週報\n市場劇本。\n# 第二段｜開獎＋下週族群展望\n上週《下週族群風向》六檔結算，四對一錯；嘉澤那一格我撤回。\n${body}\n# 第三段｜持倉\n本週沒有新交易。\n`
+  for (const prose of [cash, sectors]) {
+    assert.deepEqual(inspectFridayOutlookBlock(draft(`<!-- friday-outlook -->\n${prose}`), contract), [], prose)
+  }
+  const bad = [
+    ['missing', draft('下週族群排序見圖卡。')],
+    ['heading-only', draft('')],
+    ['first-segment', `# 第一段｜大盤週報\n<!-- friday-outlook -->\n${cash}\n# 第二段｜開獎\n上週結算。\n# 第三段｜持倉\n持倉。`],
+    ['third-segment', draft('').replace('# 第三段｜持倉', `# 第三段｜持倉\n<!-- friday-outlook -->\n${cash}`)],
+    ['code-fence', draft(`\`\`\`md\n<!-- friday-outlook -->\n\`\`\`\n${cash}`)],
+    ['nested-comment', draft(`<!-- hidden\n<!-- friday-outlook -->\n-->\n${cash}`)],
+    ['inline-marker', draft(`開獎結束。<!-- friday-outlook -->\n${cash}`)],
+    ['duplicate', draft(`<!-- friday-outlook -->\n${cash}\n<!-- friday-outlook -->\n${sectors}`)],
+    ['stub', draft('<!-- friday-outlook -->\n下週族群排序見圖卡。')],
+    ['borrow-next-event', draft(`<!-- friday-outlook -->\n見圖卡。\n<!-- event-forward:next-week-test-event -->\n${cash}`)],
+  ]
+  for (const [label, source] of bad) {
+    assert.notDeepEqual(inspectFridayOutlookBlock(source, contract), [], label)
+  }
+  assert.deepEqual(inspectFridayOutlookBlock(draft(''), { ...contract, episode: 59 }), [])
+  assert.deepEqual(inspectFridayOutlookBlock(draft(''), { ...contract, slotType: 'wed' }), [])
 })
 
 test('共用驗證：draft=null 只驗內容給升格用；最終 checker 缺 draft.md 仍 BLOCK，不放寬', (t) => {
@@ -353,6 +431,7 @@ test('marker 在 code fence、外層 HTML comment 或第三段都不能冒充第
   const marker = `<!-- event-review:${eventId} -->`
   const spoken = viewpointCopy(reviewEvent(eventId))
   const mutations = [
+    ['duplicate-marker', (draft) => draft.replace(marker, `${marker}\n${marker}`), /exact 一個/u],
     ['code-fence', (draft) => draft.replace(marker, `\`\`\`md\n${marker}\n\`\`\``), /code fence/u],
     ['shorter-fence-cannot-close', (draft) => draft.replace(marker, `\`\`\`\`md\n\`\`\`\n${marker}\n\`\`\`\``), /code fence/u],
     ['html-comment', (draft) => draft.replace(marker, `<!-- hidden\n${marker}\n-->`), /HTML comment/u],
@@ -495,8 +574,9 @@ test('review date／source as_of 必須是真實日期且不晚於 air_date', (t
   }
 })
 
-test('EP48 legacy review 必須沿用 source date／null linkage，結果證據不得早於事件有效日', (t) => {
+test('EP48 legacy review 必須標重建立場、沿用 source date／null linkage，結果證據不得早於事件有效日', (t) => {
   const mutations = [
+    ['missing-legacy-stance-basis', (fx) => { delete fx.review.legacy_stance_basis }, /legacy_stance_basis=reconstructed_from_published_episode/u],
     ['date-drift', (fx) => { fx.review.events[0].date = '2026-08-28' }, /date 必須沿用 source event date 2026-08-27/u],
     ['legacy-linked-call', (fx) => { fx.review.events[0].linked_call_id = 'retroactive-call' }, /linked_call_id 必須沿用 source event 的 null/u],
     ['stale-before-start', (fx) => {
@@ -516,8 +596,9 @@ test('EP48 legacy review 必須沿用 source date／null linkage，結果證據�
   }
 })
 
-test('forward date／checkpoint 必須是真實 calendar date', (t) => {
+test('forward 必須口播，date／checkpoint 必須是真實 calendar date', (t) => {
   const mutations = [
+    ['broadcast-false', (fx) => { fx.forward.events[0].broadcast = false }, /broadcast 必須是 true/u],
     ['invalid-event-date', (fx) => { fx.forward.events[0].date = '2026-09-31' }, /date 必須晚於/u],
     ['invalid-checkpoint', (fx) => { fx.forward.events[0].checkpoint = '2026-09-31' }, /checkpoint 不得早於/u],
   ]

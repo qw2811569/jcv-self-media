@@ -1,0 +1,21 @@
+{
+  "episode": "EP46",
+  "published_at": null,
+  "published_versions": [],
+  "calls": [
+    {
+      "call_id": "EP46-2347",
+      "code": "2347",
+      "card_role": "quadrants",
+      "quadrant": 1,
+      "scored": true
+    },
+    {
+      "call_id": "EP46-3017",
+      "code": "3017",
+      "card_role": "quadrants",
+      "quadrant": 2,
+      "scored": true
+    }
+  ]
+}

@@ -1846,7 +1846,7 @@ async function loadFinMindToken() {
   throw new ContractError('找不到 FINMIND token；環境變數與 .env.local 都沒有')
 }
 
-async function loadStrategyPolicyPins(scan, scanPath) {
+export async function loadStrategyPolicyPins(scan, scanPath) {
   if (!strategyCohortRequired(scan)) return null
   const podcastDir = dirname(dirname(resolve(scanPath)))
   const freezeRel = 'data/strategy-evaluation/q1-live-strategy-freeze.json'

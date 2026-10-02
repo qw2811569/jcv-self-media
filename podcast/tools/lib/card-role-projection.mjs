@@ -13,6 +13,11 @@ function invalidArtifactLeaves(value) {
   return [value]
 }
 
+function containsPlannedDescriptor(value) {
+  return value !== null && typeof value === 'object'
+    && (value.status === 'planned' || Object.values(value).some(containsPlannedDescriptor))
+}
+
 export function normalizeArtifactRel(value) {
   if (typeof value !== 'string' || !value || value.includes('\\')) return null
   const normalized = path.posix.normalize(value)
@@ -35,6 +40,18 @@ export function cardRoleProjectionFromArtifacts(cardRels, artifacts) {
   }
 
   for (const [role, value] of Object.entries(artifacts ?? {})) {
+    if (containsPlannedDescriptor(value)) {
+      // Contract metadata supplies zero paths; it is never authority for an existing card.
+      const valid = !Array.isArray(value) && value.status === 'planned'
+        && Object.keys(value).length === 3
+        && ['status', 'scope_id', 'since_episode'].every((key) => Object.hasOwn(value, key))
+        && value.scope_id === role
+        && Number.isInteger(value.since_episode) && value.since_episode > 0
+      if (!valid) {
+        errors.push(`deliverables.${role} planned placeholder 必須是頂層 exact status/scope_id/since_episode metadata，且 scope_id 等於 role、since_episode 為正整數`)
+      }
+      continue
+    }
     for (const invalidValue of invalidArtifactLeaves(value)) {
       errors.push(`deliverables.${role} 含非路徑 artifact value：${JSON.stringify(invalidValue)}`)
     }

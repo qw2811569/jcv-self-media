@@ -127,10 +127,11 @@ PY
 
 emit_alert() {
   local message="$1"
+  local desktop_message="${2:-盤後流程需要檢查，請看本輪執行紀錄}"
   echo "$(log_stamp) ALERT $message" >> "$LOG"
   if [ "${PODCAST_DISABLE_DESKTOP_ALERT:-0}" != "1" ]; then
     /usr/bin/logger -t jiucai-podcast-postclose "$message"
-    /usr/bin/osascript -e 'display notification "盤後流程需要檢查，請看本輪執行紀錄" with title "韭菜之聲 production alert"' >/dev/null 2>&1 || true
+    "${PODCAST_OSASCRIPT_BIN:-/usr/bin/osascript}" -e 'on run argv' -e 'display notification (item 1 of argv) with title "韭菜之聲 production alert"' -e 'end run' "$desktop_message" >/dev/null 2>&1 || true
   fi
 }
 
@@ -348,35 +349,52 @@ RAW_FIRST_MODE_PY
   echo "$(log_stamp) RAW_FIRST_MODE=${RAW_FIRST_MODE} episode=${ACTIVE_EPISODE} reason=current-witness-passed-checker" >> "$LOG"
 }
 
-# 週三 EP53+：先補齊 postclose delta（與週五同一組 collector/checker），再跑研究原料。
+# 週三 EP53+：標準路徑先補 postclose delta；錯過盤前窗時則驗 late-start，兩種 provenance 互斥。
 # canonical 已存在就跳過 collect／promote——不是為了省時間，是因為本輪 brief 綁了
 # 那些 bytes 的 SHA，重抓會在沒人看見的情況下把已交接的來源換掉。
 # 但「跳過重抓」不等於「跳過檢查」：canonical 本體無論如何都要在 recheck_wed_canonicals 走一次。
 wednesday_intake_and_raw() {
   local preclose_path="$PODCAST_DIR/$ACTIVE_EPISODE/editorial-intake.preclose.json"
-  if [ ! -f "$preclose_path" ]; then
+  local postclose_path="$PODCAST_DIR/$ACTIVE_EPISODE/editorial-intake.postclose-delta.json"
+  local late_start_path="$PODCAST_DIR/$ACTIVE_EPISODE/editorial-intake.late-start.json"
+
+  if [ -f "$late_start_path" ]; then
+    if [ -e "$preclose_path" ] || [ -L "$preclose_path" ] \
+      || [ -e "$postclose_path" ] || [ -L "$postclose_path" ]; then
+      block_run \
+        "editorial-intake-provenance-conflict" \
+        2 \
+        "${ACTIVE_EPISODE} late-start 不得與 preclose／postclose 同集並存；停止以免混用候選底"
+    fi
+    run_or_block "editorial-intake-late-start-check" \
+      "late-start editorial intake checker 未通過" \
+      tools/check-editorial-intake.mjs auto --phase late-start
+    RECORDING_READY_MESSAGE="錄音資料與 late-start editorial intake 已就緒（無 preclose→postclose 差分）"
+    echo "$(log_stamp) SKIP preclose/postclose：${ACTIVE_EPISODE} 使用已驗 late-start 候選底；後續 canonical market／sector／scorecard 照常驗收" >> "$LOG"
+  elif [ ! -f "$preclose_path" ]; then
     block_run \
       "editorial-intake-preclose-missing" \
       2 \
-      "${ACTIVE_EPISODE} 缺 editorial-intake.preclose.json；T-1 preclose lane 沒跑過，週三不得憑空建立 postclose delta"
+      "${ACTIVE_EPISODE} 缺 preclose 與 late-start 候選底；週三不得憑空建立 postclose delta"
+  else
+    run_or_block "editorial-intake-preclose-check" \
+      "preclose editorial intake checker 未通過" \
+      tools/check-editorial-intake.mjs auto --phase preclose
+    run_or_block "editorial-intake-postclose-collect" \
+      "postclose editorial intake 建立失敗；官方盤後資料可能尚未齊全，未宣稱 READY" \
+      tools/collect-editorial-intake.mjs --episode auto --phase postclose --week "$MONDAY" --baseline "$LASTFRI"
+    run_or_block "editorial-intake-postclose-check" \
+      "postclose editorial intake checker 未通過；未宣稱 READY" \
+      tools/check-editorial-intake.mjs auto --phase postclose
+    RECORDING_READY_MESSAGE="錄音資料與 postclose editorial intake 已就緒"
   fi
-  run_or_block "editorial-intake-preclose-check" \
-    "preclose editorial intake checker 未通過" \
-    tools/check-editorial-intake.mjs auto --phase preclose
-  run_or_block "editorial-intake-postclose-collect" \
-    "postclose editorial intake 建立失敗；官方盤後資料可能尚未齊全，未宣稱 READY" \
-    tools/collect-editorial-intake.mjs --episode auto --phase postclose --week "$MONDAY" --baseline "$LASTFRI"
-  run_or_block "editorial-intake-postclose-check" \
-    "postclose editorial intake checker 未通過；未宣稱 READY" \
-    tools/check-editorial-intake.mjs auto --phase postclose
-  RECORDING_READY_MESSAGE="錄音資料與 postclose editorial intake 已就緒"
 
   # SKIP 只跳過 collect／promote——那兩步才會覆寫已交接的 bytes。check 不在 SKIP 範圍內。
   if [ -f "$PODCAST_DIR/$ACTIVE_EPISODE/market-pack.json" ]; then
     echo "$(log_stamp) SKIP collect/promote market-pack：canonical 已存在，不重抓、不覆寫已交接的 bytes；下面仍重驗" >> "$LOG"
   else
     run_or_block "market-pack-collect" "market pack 收集失敗" \
-      tools/collect-market-pack.mjs --episode "$ACTIVE_EPISODE" --week "$MONDAY"
+      tools/collect-market-pack.mjs --episode "$ACTIVE_EPISODE" --week "$MONDAY" --baseline "$LASTFRI"
     run_or_block "market-pack-draft-check" "market pack draft checker 未通過" \
       tools/check-market-pack.mjs --pack "$ACTIVE_EPISODE/market-pack.draft.json"
     run_or_block "market-pack-promote" "market pack 升格失敗" \
@@ -523,6 +541,32 @@ fi
 MONDAY="${WINDOWS%% *}"
 LASTFRI="${WINDOWS##* }"
 
+# 星期五是日曆候選，不一定是實際收盤日。只用雙市場已核實的休市對照改正，
+# 不用「抓不到行情」猜休市；解析失敗時停止，不能把休市日當基期交給下游。
+RESOLVED_BASELINE="$("$NODE_BIN" tools/resolve-market-baseline.mjs "$LASTFRI" 2>>"$LOG")"
+BASELINE_RC=$?
+if [ "$BASELINE_RC" -ne 0 ] || [ -z "$RESOLVED_BASELINE" ]; then
+  block_run "date-window" 2 "無法由雙市場休市表解析行情基期：候選=$LASTFRI"
+fi
+LASTFRI="$RESOLVED_BASELINE"
+
+# 排程先以 Firstory 公開 RSS 對帳已上架集數；未上架的不猜，證據不足就保留原狀。
+# 對帳失敗只告警、照常收料：registry 不動時，接班只會引用更舊但確實 published 的集，
+# 而真正需要「上一集已上架」的地方（週五事件來源、產業地圖 finalize）各自 fail closed 並點名缺件。
+# PODCAST_TEST_TODAY 的 fixture 不碰真實網路，需測此接線時可給 fixture RSS 檔。
+if [ -z "${PODCAST_TEST_TODAY:-}" ] || [ -n "${PODCAST_FIRSTORY_RSS_FILE:-}" ]; then
+  RSS_SYNC_ARGS=(--write)
+  if [ -n "${PODCAST_FIRSTORY_RSS_FILE:-}" ]; then
+    RSS_SYNC_ARGS+=(--rss-file "$PODCAST_FIRSTORY_RSS_FILE")
+  fi
+  RSS_SYNC_OUTPUT="$(/usr/bin/python3 tools/sync-published-registry.py "${RSS_SYNC_ARGS[@]}" 2>&1)"
+  RSS_SYNC_RC=$?
+  echo "$(log_stamp) PUBLISHED_REGISTRY_SYNC rc=${RSS_SYNC_RC} ${RSS_SYNC_OUTPUT}" >> "$LOG"
+  if [ "$RSS_SYNC_RC" -ne 0 ]; then
+    emit_alert "Firstory RSS 上架對帳失敗（rc=${RSS_SYNC_RC}）；registry 未改、照常收料。週五若卡在「上一個 Friday 尚未證明已上架」，先重跑 tools/sync-published-registry.py --write。${RSS_SYNC_OUTPUT:0:200}"
+  fi
+fi
+
 # 正常週三／五逐集接班，在本輪 OS producer lock 內執行；不假造前集發布。
 INITIALIZE_OUTPUT="$("$NODE_BIN" tools/ensure-production-episode.mjs --today "$TODAY" --write 2>&1)"
 INITIALIZE_RC=$?
@@ -567,6 +611,15 @@ PRECLOSE_LANE_PY
   if [ "${PRECLOSE_LANE_OUTPUT%% *}" = "T_MINUS_1_PRECLOSE" ]; then
     ACTIVE_EPISODE="${PRECLOSE_LANE_OUTPUT#*episode=}"
     ACTIVE_EPISODE="${ACTIVE_EPISODE%% *}"
+    # 到期研究獨立於盤前底：即使 TPEx 收料又失敗，也要在週二點名 W04 未重排。
+    # 判準由 brief builder 匯出；提醒不凍結 brief、不寫 T 日 witness，也不阻斷出卡／收料。
+    if [ "$DOW" -eq 2 ] && [ "${ACTIVE_EPISODE#ep}" -ge 59 ]; then
+      "$NODE_BIN" tools/check-industry-q4-due.mjs --episode "$ACTIVE_EPISODE" --today "$TODAY" >> "$LOG" 2>&1
+      Q4_DUE_RC=$?
+      if [ "$Q4_DUE_RC" -ne 0 ]; then
+        emit_alert "T-1 產業地圖 W04 到期未完成：${ACTIVE_EPISODE} check=${Q4_DUE_RC}；請看本輪 log 的 W04_RECHECK_BLOCKED；出卡與盤前收料照常" "W04 到期未完成：${ACTIVE_EPISODE}，請看本輪盤後紀錄"
+      fi
+    fi
     SCORECARD_RC=0
     # 卡片先獨立處理；preclose 失敗仍保留已完成的卡，出卡失敗也繼續備料。
     if [ "$DOW" -eq 2 ]; then
@@ -633,10 +686,25 @@ if [ "$RAW_FIRST_MODE" != "first-delivery" ]; then
       "${ACTIVE_EPISODE} 已有主筆 staged 產出但 research brief 缺失；重跑 prepare 會換掉已使用的來源。已保留 witness 原 bytes，請核對 brief 與 staged 產出"
   fi
 
-  run_or_block_retry "editorial-intake-preclose-check" "preclose editorial intake checker 未通過" \
-    tools/check-editorial-intake.mjs auto --phase preclose
-  run_or_block_retry "editorial-intake-postclose-check" "postclose editorial intake checker 未通過" \
-    tools/check-editorial-intake.mjs auto --phase postclose
+  # 重試與週三首次交付走同一個 provenance 分支（EP59 2026-09-30 事故）：首次交付已改用
+  # 已驗 late-start 候選底，重試卻仍硬驗 preclose，17:00／17:30／18:00 三格都 ENOENT 停在這裡；
+  # 上游 W04 解除後沒有任何排程接手建 brief，只能人工。late-start 集只驗 late-start，兩種底並存就停。
+  LATE_START_PATH="$PODCAST_DIR/$ACTIVE_EPISODE/editorial-intake.late-start.json"
+  if [ "$DOW" -ne 5 ] && [ -f "$LATE_START_PATH" ]; then
+    for provenance in editorial-intake.preclose.json editorial-intake.postclose-delta.json; do
+      if [ -e "$PODCAST_DIR/$ACTIVE_EPISODE/$provenance" ] || [ -L "$PODCAST_DIR/$ACTIVE_EPISODE/$provenance" ]; then
+        block_retry "editorial-intake-provenance-conflict" 2 \
+          "${ACTIVE_EPISODE} late-start 不得與 preclose／postclose 同集並存；停止以免混用候選底"
+      fi
+    done
+    run_or_block_retry "editorial-intake-late-start-check" "late-start editorial intake checker 未通過" \
+      tools/check-editorial-intake.mjs auto --phase late-start
+  else
+    run_or_block_retry "editorial-intake-preclose-check" "preclose editorial intake checker 未通過" \
+      tools/check-editorial-intake.mjs auto --phase preclose
+    run_or_block_retry "editorial-intake-postclose-check" "postclose editorial intake checker 未通過" \
+      tools/check-editorial-intake.mjs auto --phase postclose
+  fi
   if [ "$DOW" -ne 5 ]; then
     recheck_wed_canonicals run_or_block_retry
     run_or_block_retry "weekly-scorecard-data-only-verify" "每週對帳單 --data-only 驗證未通過" \
@@ -676,10 +744,17 @@ if [ "$DOW" -eq 5 ]; then
       "preclose editorial intake checker 未通過（exit ${PRECLOSE_RC}）；不得建立 new-only postclose snapshot"
   fi
 
+  # 只為這筆已查證休市日走提早錄音；其他週五保留原 15:30 路徑，
+  # 也不為一般日額外呼叫 Node（既有觸發序列不變）。
+  CLOSURE_LAST_COMPLETE=""
+  if [ "$TODAY" = "2026-09-25" ]; then
+    CLOSURE_LAST_COMPLETE="$("$NODE_BIN" --input-type=module -e 'import { confirmedDualMarketClosure } from "./tools/lib/market-closure.mjs"; process.stdout.write(confirmedDualMarketClosure(process.argv[1])?.last_complete_session ?? "")' "$TODAY")"
+  fi
   POSTCLOSE_WINDOW_OUTPUT="$(/usr/bin/python3 - \
     "$PODCAST_DIR/episode-registry.json" \
     "$PODCAST_DIR" \
-    "${PODCAST_TEST_NOW:-}" <<'PY'
+    "${PODCAST_TEST_NOW:-}" \
+    "$CLOSURE_LAST_COMPLETE" <<'PY'
 import json
 import sys
 from datetime import date, datetime, time
@@ -689,6 +764,7 @@ from zoneinfo import ZoneInfo
 registry_path = Path(sys.argv[1])
 podcast_dir = Path(sys.argv[2])
 test_now = sys.argv[3]
+last_complete_session = sys.argv[4]
 taipei = ZoneInfo("Asia/Taipei")
 
 try:
@@ -705,13 +781,17 @@ try:
     if now.date() != air_date:
         raise ValueError(f"now Asia/Taipei 日期 {now.date().isoformat()} 與 air_date {air_date.isoformat()} 不一致")
 
-    not_before = datetime.combine(air_date, time(15, 30), taipei)
+    if last_complete_session:
+        last_complete = date.fromisoformat(last_complete_session)
+        if last_complete >= air_date:
+            raise ValueError("休市日最後完整交易日必須早於 air_date")
+    not_before = datetime.combine(air_date, time(0, 0) if last_complete_session else time(15, 30), taipei)
     now_text = now.isoformat(timespec="seconds")
     not_before_text = not_before.isoformat(timespec="seconds")
     if now < not_before:
         print(
             f"POST_CLOSE_INTAKE_DEFERRED episode={episode_arg} now={now_text}"
-            f" not_before={not_before_text} reason=friday_floor_15:30"
+            f" not_before={not_before_text} reason={'confirmed_market_closure' if last_complete_session else 'friday_floor_15:30'}"
         )
         sys.exit(3)
     retry = now >= datetime.combine(air_date, time(17, 30), taipei)

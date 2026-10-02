@@ -6,6 +6,7 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 import { loadEpisodeContract } from './lib/episode-contract.mjs'
+import { confirmedDualMarketClosure, requiredClosureRecheck } from './lib/market-closure.mjs'
 import {
   LATE_START_ACCEPTED_PACK_VALIDATION,
   LATE_START_GAP_LABEL_IDS,
@@ -436,6 +437,16 @@ function validateCandidatePopulation(node, label, errors) {
 }
 
 function validateDeltaRows(marketDelta, airDate, errors) {
+  const closure = confirmedDualMarketClosure(airDate)
+  if (closure) {
+    if (!Array.isArray(marketDelta.new_sessions) || marketDelta.new_sessions.length !== 0) {
+      errors.push('休市日 postclose.market_delta.new_sessions 必須為空')
+    }
+    if (!Array.isArray(marketDelta.rows) || marketDelta.rows.length !== 0) {
+      errors.push('休市日 postclose.market_delta.rows 必須為空')
+    }
+    return
+  }
   if (!Array.isArray(marketDelta.new_sessions) || marketDelta.new_sessions.length === 0) {
     errors.push('postclose.market_delta.new_sessions 必須是非空陣列')
     return
@@ -509,20 +520,43 @@ function validatePostclose(postclose, preclose, contract, podcastDir, preclosePa
   if (postclose.phase !== 'postclose_delta') errors.push('postclose.phase 必須是 postclose_delta')
   const airDate = contract.registry.air_date
   const airDateLabel = expectedDateLabel(airDate)
+  const closure = confirmedDualMarketClosure(airDate)
   if (postclose.air_date !== airDateLabel) errors.push(`postclose.air_date 必須是 ${airDateLabel}`)
   if (preclose?.air_date && postclose.air_date !== preclose.air_date) {
     errors.push('postclose.air_date 必須與 current preclose 相同')
   }
   const builtAt = parseTimestamp(postclose.built_at, 'postclose.built_at', errors)
-  const closeAt = Date.parse(`${airDate}T13:30:00+08:00`)
+  const closeAt = Date.parse(`${closure?.last_complete_session ?? airDate}T13:30:00+08:00`)
   if (builtAt !== null && builtAt <= closeAt) {
-    errors.push('postclose.built_at 必須晚於 air_date 市場收盤')
+    errors.push('postclose.built_at 必須晚於最後完整交易日市場收盤')
+  }
+  const precloseCapturedAt = preclose?.captured_at
+    ? parseTimestamp(preclose.captured_at, 'preclose.captured_at', errors)
+    : null
+  if (closure && builtAt !== null && precloseCapturedAt !== null && builtAt <= precloseCapturedAt) {
+    errors.push('休市日 postclose.built_at 必須晚於 current preclose.captured_at')
   }
   validateReceipt(postclose.preclose, 'postclose.preclose', podcastDir, errors, { expectedFile: preclosePath })
   validateReceiptSet(postclose.current_source_receipts, 'postclose.current_source_receipts', podcastDir, errors, {
     requiredRoles: ['closing_market_delta', 'closing_candidate_delta'],
     mopsRole: 'closing_conference_and_deck_delta',
   })
+  if (closure) {
+    const packReceipt = postclose.current_source_receipts?.find((item) => item.role === 'closing_market_delta')
+    const packFile = packReceipt && containedRegularFile(podcastDir, packReceipt.path, 'postclose.current_market_pack', errors)
+    if (packFile) {
+      try {
+        const pack = JSON.parse(fs.readFileSync(packFile, 'utf8'))
+        if (pack.as_of !== closure.last_complete_session
+          || pack.session_dates?.at(-1) !== closure.last_complete_session
+          || pack.session_dates?.includes(airDate)) {
+          errors.push('休市日 current market pack 必須停在最後完整交易日，且不得含 air_date session')
+        }
+      } catch (error) {
+        errors.push(`休市日 current market pack 無法解析：${error.message}`)
+      }
+    }
+  }
 
   if (exactKeys(
     postclose.market_delta,
@@ -535,7 +569,12 @@ function validatePostclose(postclose, preclose, contract, podcastDir, preclosePa
     if (before && before !== preclose?.data_cutoff?.market_as_of?.slice(0, 10)) {
       errors.push('postclose.market_delta.before_as_of 必須等於 current preclose market_as_of')
     }
-    if (after && after !== airDate) errors.push(`postclose.market_delta.after_as_of 必須是 air_date ${airDateLabel}`)
+    if (after && after !== (closure?.last_complete_session ?? airDate)) {
+      errors.push(`postclose.market_delta.after_as_of 必須是 ${closure?.last_complete_session ?? airDate}`)
+    }
+    if (closure && before !== closure.last_complete_session) {
+      errors.push(`休市日 postclose.market_delta.before_as_of 必須是 ${closure.last_complete_session}`)
+    }
     if (before && before >= airDate) errors.push('postclose.market_delta.before_as_of 必須早於 air_date')
     validateDeltaRows(postclose.market_delta, airDate, errors)
   }
@@ -552,10 +591,103 @@ function validatePostclose(postclose, preclose, contract, podcastDir, preclosePa
   }
   if (exactKeys(
     postclose.conference_delta,
-    ['added_events', 'removed_events', 'presentation_added'],
+    [
+      'mops_ir_as_of', 'mainline_relevance', 'pending_after_snapshot',
+      'added_events', 'removed_events', 'presentation_added',
+    ],
     'postclose.conference_delta',
     errors,
   )) {
+    const conferenceDelta = postclose.conference_delta
+    const mopsAsOf = parseTimestamp(conferenceDelta.mops_ir_as_of, 'postclose.conference_delta.mops_ir_as_of', errors)
+    if (conferenceDelta.mops_ir_as_of !== postclose.built_at) {
+      errors.push('postclose.conference_delta.mops_ir_as_of 必須等於 postclose.built_at；不得擴張 snapshot 時間窗')
+    }
+
+    const relevance = conferenceDelta.mainline_relevance
+    if (exactKeys(relevance, ['basis', 'source', 'stock_ids'], 'postclose.conference_delta.mainline_relevance', errors)) {
+      if (relevance.basis !== 'preclose_cross_signal_candidates') {
+        errors.push('postclose.conference_delta.mainline_relevance.basis 必須是 preclose_cross_signal_candidates')
+      }
+      if (exactKeys(relevance.source, ['path', 'sha256'], 'postclose.conference_delta.mainline_relevance.source', errors)) {
+        validateReceipt(
+          relevance.source,
+          'postclose.conference_delta.mainline_relevance.source',
+          podcastDir,
+          errors,
+          { expectedFile: preclosePath },
+        )
+        if (
+          relevance.source.path !== postclose.preclose?.path
+          || relevance.source.sha256 !== postclose.preclose?.sha256
+        ) {
+          errors.push('postclose.conference_delta.mainline_relevance.source 必須與 postclose.preclose 同一份 frozen receipt')
+        }
+      }
+      const stockIds = relevance.stock_ids
+      if (!Array.isArray(stockIds) || stockIds.some((stockId) => !/^\d{4}$/u.test(String(stockId)))) {
+        errors.push('postclose.conference_delta.mainline_relevance.stock_ids 必須是四位股票代碼陣列')
+      } else {
+        if (new Set(stockIds).size !== stockIds.length) {
+          errors.push('postclose.conference_delta.mainline_relevance.stock_ids 不得重複')
+        }
+        if (JSON.stringify(stockIds) !== JSON.stringify([...stockIds].sort())) {
+          errors.push('postclose.conference_delta.mainline_relevance.stock_ids 必須排序')
+        }
+        const expected = (preclose?.candidate_union ?? [])
+          .filter((candidate) => (
+            Array.isArray(candidate.origins)
+            && candidate.origins.includes('investor_conference')
+            && candidate.origins.some((origin) => origin !== 'investor_conference')
+          ))
+          .map((candidate) => candidate.stock_id)
+          .sort()
+        if (JSON.stringify(stockIds) !== JSON.stringify(expected)) {
+          errors.push('postclose.conference_delta.mainline_relevance.stock_ids 必須由 current preclose cross-signal candidates 推得')
+        }
+      }
+    }
+
+    const pending = conferenceDelta.pending_after_snapshot
+    if (!Array.isArray(pending)) {
+      errors.push('postclose.conference_delta.pending_after_snapshot 必須是 array')
+    } else {
+      const relevantIds = new Set(Array.isArray(relevance?.stock_ids) ? relevance.stock_ids : [])
+      const eventIds = []
+      for (const [index, item] of pending.entries()) {
+        const label = `postclose.conference_delta.pending_after_snapshot[${index}]`
+        if (!exactKeys(
+          item,
+          ['event_id', 'stock_id', 'name', 'scheduled_at', 'status', 'reason', 'checkpoint'],
+          label,
+          errors,
+        )) continue
+        if (typeof item.event_id !== 'string' || !item.event_id.trim()) errors.push(`${label}.event_id 必須是非空字串`)
+        else eventIds.push(item.event_id)
+        if (!/^\d{4}$/u.test(String(item.stock_id ?? ''))) errors.push(`${label}.stock_id 必須是四位股票代碼`)
+        if (!relevantIds.has(item.stock_id)) errors.push(`${label}.stock_id 不在 mainline_relevance.stock_ids`)
+        if (typeof item.name !== 'string' || !item.name.trim()) errors.push(`${label}.name 必須是非空字串`)
+        let scheduledAt = null
+        if (item.scheduled_at !== null) {
+          scheduledAt = parseTimestamp(item.scheduled_at, `${label}.scheduled_at`, errors)
+          if (String(item.scheduled_at).slice(0, 10) !== airDate) errors.push(`${label}.scheduled_at 必須是 air_date ${airDate}`)
+        }
+        if (item.status !== 'PENDING_AFTER_SNAPSHOT') errors.push(`${label}.status 必須是 PENDING_AFTER_SNAPSHOT`)
+        if (![
+          'scheduled_after_snapshot',
+          'scheduled_time_unavailable',
+          'no_new_presentation_observed_at_snapshot',
+        ].includes(item.reason)) errors.push(`${label}.reason 不在封閉字彙`)
+        if (item.reason === 'scheduled_after_snapshot' && (scheduledAt === null || mopsAsOf === null || scheduledAt <= mopsAsOf)) {
+          errors.push(`${label}.reason=scheduled_after_snapshot 時 scheduled_at 必須晚於 mops_ir_as_of`)
+        }
+        if (item.reason === 'scheduled_time_unavailable' && item.scheduled_at !== null) {
+          errors.push(`${label}.reason=scheduled_time_unavailable 時 scheduled_at 必須是 null`)
+        }
+        if (item.checkpoint !== 'manual_recheck_after_event') errors.push(`${label}.checkpoint 必須是 manual_recheck_after_event`)
+      }
+      if (new Set(eventIds).size !== eventIds.length) errors.push('postclose.conference_delta.pending_after_snapshot.event_id 不得重複')
+    }
     for (const field of ['added_events', 'removed_events', 'presentation_added']) {
       if (!Array.isArray(postclose.conference_delta[field])) errors.push(`postclose.conference_delta.${field} 必須是 array`)
     }
@@ -566,6 +698,11 @@ function validatePostclose(postclose, preclose, contract, podcastDir, preclosePa
     || postclose.required_rechecks.some((item) => typeof item !== 'string' || !item.trim())
   ) {
     errors.push('postclose.required_rechecks 必須是非空字串陣列')
+  } else if (!postclose.required_rechecks.some((item) => item.includes('MOPS_IR_AFTER_SNAPSHOT_MANUAL_RECHECK'))) {
+    errors.push('postclose.required_rechecks 必須含 MOPS_IR_AFTER_SNAPSHOT_MANUAL_RECHECK，as-of 後 IR 不得冒充已納入 frozen snapshot')
+  }
+  if (closure && !postclose.required_rechecks?.includes(requiredClosureRecheck(airDate))) {
+    errors.push('休市日 postclose.required_rechecks 必須明示最後完整交易日與無當日行情')
   }
 }
 

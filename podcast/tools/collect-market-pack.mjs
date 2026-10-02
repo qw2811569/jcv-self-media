@@ -34,6 +34,7 @@ import {
   writeMarketPackDraft,
 } from './lib/recording-market-pack.mjs'
 import { parseEpisodeArg } from './lib/slot-params.mjs'
+import { confirmedDualMarketClosure } from './lib/market-closure.mjs'
 
 // 上櫃 master：普通股判定的必要條件（廣度要重算就需要它）
 const tpexMaster = new Map()
@@ -65,6 +66,8 @@ else {
   const mon = isoAddDays(weekArg, -weekdayIndex(weekArg))
   candidateDates = [0, 1, 2, 3, 4].map((i) => isoAddDays(mon, i))
 }
+// 只排除已由上市、上櫃官方雙重確認的休市日；來源故障不得推成休市。
+candidateDates = candidateDates.filter((date) => !confirmedDualMarketClosure(date))
 
 const outDir = arg('--out', path.join(podcastDir, `ep${episode}`))
 const provisional = process.argv.includes('--provisional')
@@ -654,7 +657,14 @@ for (const iso of candidateDates) {
       fallbackSessions.push({ date: iso, reason: twResult.fallbackReason })
     }
   } catch (e) {
-    errors.push(`${iso} TWSE 抓取失敗：${String(e.message).slice(0, 160)}`)
+    // 這個 try 同時包著 collectTwse 與 collectTpex，所以錯誤歸屬不能一律寫死 TWSE：
+    //   1. 上櫃掛掉時掛「TWSE 抓取失敗」是把錯誤記到另一個市場頭上；
+    //   2. 「T86 個股法人尚未發布」被重包成「抓取失敗：…尚未發布」，
+    //      同一行同時說「我抓不到」和「官方還沒發」，兩個語意互相抵銷。
+    const msg = String(e.message)
+    const selfExplained = /尚未發布|沒有符合條件|無資料/.test(msg)
+    const market = e.market ?? (/TPEx|tpex|上櫃/.test(msg) ? 'TPEx' : 'TWSE')
+    errors.push(selfExplained ? `${iso} ${msg.slice(0, 160)}` : `${iso} ${market} 抓取失敗：${msg.slice(0, 160)}`)
   }
 }
 

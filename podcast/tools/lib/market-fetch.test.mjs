@@ -4,7 +4,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import test from 'node:test'
 
-import { adjustedTotalReturnPct, fetchOfficial, freezeRaw, podcastDir } from './market-fetch.mjs'
+import { adjustedTotalReturnPct, fetchOfficial, freezeRaw, podcastDir, isHistoricalCacheKey, isOfficialNoDataResponse } from './market-fetch.mjs'
 
 test('純現金股利退化為 (P1 + cash) / P0 - 1', () => {
   const actual = adjustedTotalReturnPct(100, 98, [{
@@ -173,4 +173,101 @@ test('半截 body 的錯誤訊息要說得出 byte 數與 content-type', async (
       return true
     },
   )
+})
+
+test('cacheKey 的「今天」用 Asia/Taipei 判，不是 UTC', () => {
+  // 台北 2026-08-19 01:00 ＝ UTC 2026-08-18 17:00。
+  // 用 UTC 判的話，20260819 這個 key 會被誤判成「過去的交易日」而直接吃舊 cache。
+  const taipeiEarlyMorning = new Date('2026-08-18T17:00:00Z')
+  assert.equal(
+    isHistoricalCacheKey('t86_20260819', taipeiEarlyMorning),
+    false,
+    '台北凌晨時，當天的 key 不得被判成 historical',
+  )
+  assert.equal(
+    isHistoricalCacheKey('t86_20260818', taipeiEarlyMorning),
+    true,
+    '真正的昨天仍要判成 historical',
+  )
+
+  // 同一時刻若誤用 UTC，UTC 日期是 20260818 —— 這行就是上面第一個斷言會紅的原因
+  const utcCompact = taipeiEarlyMorning.toISOString().slice(0, 10).replace(/-/g, '')
+  assert.equal(utcCompact, '20260818', 'fixture 前提：該時刻的 UTC 日期確實落在前一天')
+
+  // 非日期型 key 不套這條規則
+  assert.equal(isHistoricalCacheKey('tpex_master', taipeiEarlyMorning), false)
+})
+
+test('官方查無資料（盤後提早抓）不寫 cache，下一輪重抓拿到正式資料', async (t) => {
+  const cacheKey = 'fixture_no_data_20991231'
+  const cachePath = path.join(podcastDir, '.cache/official', `${cacheKey}.json`)
+  const originalFetch = globalThis.fetch
+  const createdRaw = []
+  let published = false
+  let calls = 0
+  globalThis.fetch = async () => {
+    calls += 1
+    const body = published
+      ? { stat: 'OK', date: '20991231', data: [['2330', '台積電', '1000']] }
+      : { stat: '很抱歉，沒有符合條件的資料!', total: 0 }
+    return { ok: true, headers: { get: () => 'application/json' }, text: async () => JSON.stringify(body) }
+  }
+  t.after(() => {
+    globalThis.fetch = originalFetch
+    if (fs.existsSync(cachePath)) fs.rmSync(cachePath)
+    for (const rawPath of createdRaw) if (fs.existsSync(rawPath)) fs.rmSync(rawPath)
+  })
+
+  const early = await fetchOfficial('https://fixture.invalid/t86', cacheKey)
+  createdRaw.push(path.join(podcastDir, 'data/raw', `${early.raw_sha256}.json`))
+  assert.equal(early.json.total, 0)
+  assert.equal(fs.existsSync(cachePath), false, '空回應不得寫進 cache')
+
+  published = true
+  const later = await fetchOfficial('https://fixture.invalid/t86', cacheKey)
+  createdRaw.push(path.join(podcastDir, 'data/raw', `${later.raw_sha256}.json`))
+  assert.equal(calls, 2, '第二輪必須真的重抓')
+  assert.equal(later.fromCache, false)
+  assert.equal(later.json.data.length, 1)
+  assert.equal(fs.existsSync(cachePath), true, '正式資料照常寫 cache')
+})
+
+test('舊版留下的空 cache（歷史日期 key）當沒命中，重抓', async (t) => {
+  const cacheKey = 'fixture_poisoned_20000103'
+  const cachePath = path.join(podcastDir, '.cache/official', `${cacheKey}.json`)
+  fs.mkdirSync(path.dirname(cachePath), { recursive: true })
+  fs.writeFileSync(cachePath, JSON.stringify({ stat: '很抱歉，沒有符合條件的資料!', total: 0 }))
+  const originalFetch = globalThis.fetch
+  const createdRaw = []
+  let calls = 0
+  globalThis.fetch = async () => {
+    calls += 1
+    return {
+      ok: true,
+      headers: { get: () => 'application/json' },
+      text: async () => JSON.stringify({ stat: 'OK', date: '20000103', data: [['2330', '台積電', '1000']] }),
+    }
+  }
+  t.after(() => {
+    globalThis.fetch = originalFetch
+    if (fs.existsSync(cachePath)) fs.rmSync(cachePath)
+    for (const rawPath of createdRaw) if (fs.existsSync(rawPath)) fs.rmSync(rawPath)
+  })
+  assert.equal(isHistoricalCacheKey(cacheKey), true)
+  const result = await fetchOfficial('https://fixture.invalid/t86', cacheKey)
+  createdRaw.push(path.join(podcastDir, 'data/raw', `${result.raw_sha256}.json`))
+  assert.equal(calls, 1)
+  assert.equal(result.fromCache, false)
+  assert.equal(result.json.data.length, 1)
+})
+
+test('查無資料判定：TWSE stat、total 0、空資料表；有資料的回應不誤判', () => {
+  assert.equal(isOfficialNoDataResponse({ stat: '很抱歉，沒有符合條件的資料!', total: 0 }), true)
+  assert.equal(isOfficialNoDataResponse({ stat: 'OK', data: [] }), true)
+  assert.equal(isOfficialNoDataResponse({ stat: 'ok', tables: [{ data: [] }, { data: [] }] }), true)
+  assert.equal(isOfficialNoDataResponse([]), true)
+  assert.equal(isOfficialNoDataResponse({ stat: 'OK', data: [['2330']] }), false)
+  assert.equal(isOfficialNoDataResponse({ stat: 'ok', tables: [{ data: [] }, { data: [['x']] }] }), false)
+  assert.equal(isOfficialNoDataResponse([{ Code: '2330' }]), false)
+  assert.equal(isOfficialNoDataResponse({ date: '20991231', fixture_revision: 1 }), false)
 })

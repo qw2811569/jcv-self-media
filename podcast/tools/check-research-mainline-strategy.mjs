@@ -388,6 +388,7 @@ export function checkResearchMainlineStrategyState(podcastDir, episodeInput) {
     reviews: index.reviews.length,
     active_policy_version: lineage[0].ref.version,
     completed_review_groups: cadence.completed_groups,
+    target_terminal_status: terminalWithoutIssuance ? targetSettlement.status : null,
   }
 }
 

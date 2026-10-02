@@ -7,11 +7,14 @@ import { pathToFileURL } from 'node:url'
 import {
   CANONICAL_RESEARCH_MAINLINE_INDEX,
   RESEARCH_MAINLINE_SETTLEMENT_CONTRACT, RESEARCH_MAINLINE_STRATEGY_ID,
+  RESEARCH_MAINLINE_POLICY_CONTRACT_V2,
+  RESEARCH_MAINLINE_POLICY_CONTRACT_V3,
   normalizeResearchMainlineEpisode, researchMainlineWeekday,
+  parseResearchMainlineTradingCalendar, resolveResearchMainlineExecutionWindow,
   validateResearchMainlineIndex,
   validateResearchMainlineSettlement,
 } from './lib/research-mainline-strategy.mjs'
-import { loadResearchMainlinePolicyLineage } from './lib/research-mainline-lineage.mjs'
+import { expectedResearchMainlinePolicyEntry, loadResearchMainlinePolicyLineage } from './lib/research-mainline-lineage.mjs'
 
 const hash = bytes => createHash('sha256').update(bytes).digest('hex')
 const bytes = value => Buffer.from(`${JSON.stringify(value, null, 2)}\n`)
@@ -57,6 +60,20 @@ export function recordMissedIssuance({ podcastDir, episode: input, reason, now =
   const expected = new Date(`${policy.effective_from.selection_date}T00:00:00Z`)
   expected.setUTCDate(expected.getUTCDate() + 7 * (sequence - 1))
   if (row.air_date !== expected.toISOString().slice(0, 10) || Number(episode.slice(2)) < Number(policy.effective_from.episode.slice(2))) throw new Error('non-consecutive selection date/episode')
+  // A holiday-blocked v2 week is not automatically a procedural miss. Only
+  // record MISSED when the official calendar proves this cohort had a valid
+  // entry/Friday-exit window; otherwise ask for the owner's calendar ruling.
+  const effective = expectedResearchMainlinePolicyEntry(lineage, { episode, selection_date: row.air_date })
+  let calendarPath = null
+  let calendarRaw = null
+  if ([RESEARCH_MAINLINE_POLICY_CONTRACT_V2, RESEARCH_MAINLINE_POLICY_CONTRACT_V3].includes(effective.policy.contract_version)) {
+    calendarPath = contained(root, `${episode}/research-mainline-trading-calendar-${row.air_date}.json`)
+    try { calendarRaw = fs.readFileSync(calendarPath) }
+    catch (error) { throw new Error(`v2 official calendar required before MISSED_ISSUANCE: ${error.message}`) }
+    const calendar = parseResearchMainlineTradingCalendar(calendarRaw)
+    resolveResearchMainlineExecutionWindow({ selectionDate: row.air_date,
+      entryTiming: 'FIRST_TRADING_DAY_OPEN', exitRule: effective.policy.calendar_contract.exit_rule, calendar })
+  }
   const settlement = validateResearchMainlineSettlement({
     contract_version: RESEARCH_MAINLINE_SETTLEMENT_CONTRACT,
     strategy_id: RESEARCH_MAINLINE_STRATEGY_ID, episode, cohort_kind: 'WEEKLY', sequence,
@@ -76,6 +93,7 @@ export function recordMissedIssuance({ podcastDir, episode: input, reason, now =
       if (fs.existsSync(issuancePath) || fs.existsSync(settlementPath)
         || !fs.readFileSync(indexPath).equals(indexRaw)
         || !fs.readFileSync(policyPath).equals(policyRaw)
+        || (calendarPath && !fs.readFileSync(calendarPath).equals(calendarRaw))
         || !fs.readFileSync(registryPath).equals(registryRaw)) throw new Error('authority changed during prepare')
       fs.writeFileSync(settlementPath, raw, { flag: 'wx' })
       fs.writeFileSync(temporary, bytes(updated), { flag: 'wx' })

@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import { createHash } from 'node:crypto'
 import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
@@ -6,6 +7,23 @@ import { spawnSync } from 'node:child_process'
 import test from 'node:test'
 
 const gate = path.join(import.meta.dirname, 'check-card-qa.mjs')
+
+test('宣告的卡 HTML 若搬到 sources，整集 QA 不得只掃剩下的卡就 PASS', t => {
+  const podcastDir = fs.mkdtempSync(path.join(os.tmpdir(), 'card-qa-missing-declared-'))
+  t.after(() => fs.rmSync(podcastDir, { recursive: true, force: true }))
+  const epDir = path.join(podcastDir, 'ep58')
+  fs.mkdirSync(path.join(epDir, '下週族群風向', 'sources'), { recursive: true })
+  fs.writeFileSync(path.join(epDir, 'card-qa.config.json'), JSON.stringify({ scopes: { friday_carousel: {} } }))
+  fs.writeFileSync(path.join(epDir, 'deliverables.json'), JSON.stringify({
+    artifacts: { friday_carousel: { source_html: '下週族群風向/card.html' } },
+  }))
+  fs.writeFileSync(path.join(epDir, '下週族群風向/sources/card.html'), '<div>原卡移入證據夾</div>')
+  const result = spawnSync(process.execPath, [gate, 'ep58', '--podcast-dir', podcastDir], {
+    encoding: 'utf8', timeout: 30_000,
+  })
+  assert.equal(result.status, 1)
+  assert.match(`${result.stdout}${result.stderr}`, /宣告的卡 HTML 未進入視覺 QA 母體/u)
+})
 
 function makeFixture(t, { fileName, body }) {
   const podcastDir = fs.mkdtempSync(path.join(os.tmpdir(), 'card-qa-population-'))
@@ -187,10 +205,10 @@ ${extraScript}
 `
 }
 
-function makeFridayContractFixture(t, { scopeRole = 'friday_carousel' } = {}) {
+function makeFridayContractFixture(t, { scopeRole = 'friday_carousel', episode = 'ep50' } = {}) {
   const podcastDir = fs.mkdtempSync(path.join(os.tmpdir(), 'card-qa-friday-contract-'))
   t.after(() => fs.rmSync(podcastDir, { recursive: true, force: true }))
-  const epDir = path.join(podcastDir, 'ep50')
+  const epDir = path.join(podcastDir, episode)
   const cardDir = path.join(epDir, '下週族群風向')
   fs.mkdirSync(cardDir, { recursive: true })
   fs.writeFileSync(path.join(epDir, 'card-qa.config.json'), `${JSON.stringify({
@@ -217,7 +235,7 @@ function makeFridayContractFixture(t, { scopeRole = 'friday_carousel' } = {}) {
         named_constituents: [`${code} 測試股`],
       })),
     }, null, 2)}\n`)
-    const result = spawnSync(process.execPath, [gate, 'ep50', '--podcast-dir', podcastDir], {
+    const result = spawnSync(process.execPath, [gate, episode, '--podcast-dir', podcastDir], {
       cwd: path.dirname(podcastDir),
       encoding: 'utf8',
       timeout: 30_000,
@@ -226,6 +244,14 @@ function makeFridayContractFixture(t, { scopeRole = 'friday_carousel' } = {}) {
   }
   return { writeAndRun }
 }
+
+test('EP56 legacy Q1 cannot pass the real carousel gate when research issuance is missing', (t) => {
+  const { writeAndRun } = makeFridayContractFixture(t, { episode: 'ep56' })
+  const { result, all } = writeAndRun()
+  assert.equal(result.status, 1, all)
+  assert.match(all, /缺正式 research-mainline issuance/)
+  assert.match(all, /禁止退回 scanner Q1/)
+})
 
 function makeHybridProductionBranchFixture(t) {
   const sourcePodcastDir = path.resolve(import.meta.dirname, '..')
@@ -240,12 +266,16 @@ function makeHybridProductionBranchFixture(t) {
   for (const rel of [
     'data/strategy-evaluation/research-mainline-shadow-index.json',
     'data/strategy-evaluation/research-mainline-shadow-policy-v1.json',
+    // index active 是 v2（AMENDMENT）時，lineage 要讀 v2 與授權才回得到 v1。
+    'data/strategy-evaluation/research-mainline-shadow-policy-v2.json',
+    'data/strategy-evaluation/research-mainline-shadow-v2-amendment-authority-2026-09-25.json',
     'ep50/research-mainline-shadow-issuance.json',
     'ep50/research-mainline-candidate-universe-2026-08-30.json',
     'ep50/frozen-calls.json',
     'ep50/biaotai-scan.json',
     'ep50/market-pack.json',
     'ep50/selection-finalization.json',
+    'ep50/verdicts.computed.json',
     'ep50/card-qa.config.json',
     'ep50/下週族群風向/card-data.json',
     'ep50/下週族群風向/EP50-下週族群風向.html',
@@ -266,7 +296,7 @@ function makeHybridProductionBranchFixture(t) {
     })
     return { result, all: `${result.stdout}${result.stderr}` }
   }
-  return { htmlPath, run }
+  return { htmlPath, run, podcastDir, verdictsPath: path.join(podcastDir, 'ep50/verdicts.computed.json') }
 }
 
 const GOOD_HTML = `<!doctype html>
@@ -1119,6 +1149,87 @@ test('hybrid production branch：卡③位置籌碼與卡②判定偏離 source 
   }
 })
 
+test('hybrid production branch：card-data 卡②報酬時計必須綁 verdicts.computed.json canonical return_basis，不能沿用 card-data 自宣', (t) => {
+  const readVerdicts = (verdictsPath) => JSON.parse(fs.readFileSync(verdictsPath, 'utf8'))
+  const writeVerdicts = (verdictsPath, data) => fs.writeFileSync(verdictsPath, `${JSON.stringify(data, null, 2)}\n`)
+
+  // 正例：schema 全面 opt-in（每筆都有 return_basis）但值仍是既有 previous_close，
+  // 顯示應維持原 fmtExcess 格式，不得回歸判紅。
+  {
+    const { htmlPath, run, verdictsPath } = makeHybridProductionBranchFixture(t)
+    const verdicts = readVerdicts(verdictsPath)
+    for (const row of verdicts.results) row.return_basis = 'previous_close_to_friday_close_total_return'
+    writeVerdicts(verdictsPath, verdicts)
+    const result = run()
+    assert.equal(result.result.status, 0, result.all)
+    void htmlPath
+  }
+
+  // 負例：canonical return_basis 宣稱 9910 是週一開盤時計，但卡片 DOM 仍顯示舊超額格式
+  // （沒有跟著重新 render）——必須抓到 clock 不一致，不能讓 card-data 自己說了算。
+  {
+    const { run, verdictsPath } = makeHybridProductionBranchFixture(t)
+    const verdicts = readVerdicts(verdictsPath)
+    for (const row of verdicts.results) row.return_basis = 'previous_close_to_friday_close_total_return'
+    const target = verdicts.results.find((row) => row.code === '9910')
+    assert.ok(target, 'fixture 應含 code 9910（豐泰）')
+    target.return_basis = 'monday_open_to_friday_close_total_return'
+    writeVerdicts(verdictsPath, verdicts)
+    const result = run()
+    assert.equal(result.result.status, 1, result.all)
+    assert.match(result.all, /卡②可見逐檔結果/u)
+  }
+
+  // v2 的首個交易日不是固定週一；canonical basis 與可見時鐘要一起換。
+  {
+    const { htmlPath, run, verdictsPath } = makeHybridProductionBranchFixture(t)
+    const verdicts = readVerdicts(verdictsPath)
+    for (const row of verdicts.results) row.return_basis = 'previous_close_to_friday_close_total_return'
+    const target = verdicts.results.find((row) => row.code === '9910')
+    target.return_basis = 'first_trading_day_open_to_friday_close_total_return'
+    writeVerdicts(verdictsPath, verdicts)
+    const before = fs.readFileSync(htmlPath, 'utf8')
+    const clockText = '落後大盤 5.6 個百分點'
+    assert.equal(before.split(clockText).length - 1, 1)
+    assert.equal(run().result.status, 1, '卡片還寫舊超額時鐘，不能因 v2 basis 被接受就放行')
+    fs.writeFileSync(htmlPath, before.replace(clockText, '當週首個交易日開盤至週五收盤'))
+    const result = run()
+    assert.equal(result.result.status, 0, result.all)
+  }
+
+  // v3 週五休市仍有選股；卡②時計要寫最後交易日，不能沿用 v2 的週五。
+  {
+    const { htmlPath, run, verdictsPath } = makeHybridProductionBranchFixture(t)
+    const verdicts = readVerdicts(verdictsPath)
+    for (const row of verdicts.results) row.return_basis = 'previous_close_to_friday_close_total_return'
+    const target = verdicts.results.find((row) => row.code === '9910')
+    target.return_basis = 'first_trading_day_open_to_last_trading_day_close_total_return'
+    writeVerdicts(verdictsPath, verdicts)
+    const before = fs.readFileSync(htmlPath, 'utf8')
+    const clockText = '落後大盤 5.6 個百分點'
+    assert.equal(run().result.status, 1, 'v3 basis 不能顯示舊超額時計')
+    fs.writeFileSync(htmlPath, before.replace(clockText, '當週首個交易日開盤至最後交易日收盤'))
+    const result = run()
+    assert.equal(result.result.status, 0, result.all)
+  }
+
+  // 負例：9910 的 canonical return_basis 缺失／不在白名單（schema 已 opt-in，但這筆是 null）——
+  // 必須 fail closed，不得默默沿用 fmtExcess 蒙混過去。
+  {
+    const { run, verdictsPath } = makeHybridProductionBranchFixture(t)
+    const verdicts = readVerdicts(verdictsPath)
+    for (const row of verdicts.results) row.return_basis = 'previous_close_to_friday_close_total_return'
+    const target = verdicts.results.find((row) => row.code === '9910')
+    assert.ok(target, 'fixture 應含 code 9910（豐泰）')
+    target.return_basis = null
+    writeVerdicts(verdictsPath, verdicts)
+    const result = run()
+    assert.equal(result.result.status, 1, result.all)
+    assert.match(result.all, /9910.*canonical return_basis.*缺失或非白名單值/su)
+    assert.match(result.all, /不得沿用 card-data 自宣顯示時計/u)
+  }
+})
+
 test('固定下週族群表態：改 scope 名稱不得讓整組契約靜默不跑', (t) => {
   const { writeAndRun } = makeFridayContractFixture(t, { scopeRole: 'renamed_carousel' })
   const result = writeAndRun()
@@ -1272,4 +1383,208 @@ try { new ${constructorName}(URL.createObjectURL(new Blob(['setInterval(() => {}
       new RegExp(`forecast role 出現不在 frozen formal calls 的四碼代號：${expected}`, 'u'),
     )
   }
+})
+
+// ---- 漏發週（MISSED_ISSUANCE）：index 登記的 process terminal 授權空 Q1；gate 自己讀檔，不信 card-data ----
+// 字型基線是機器環境問題（fc-scan 不在 PATH 時整組必紅），與本契約無關；這組測試只看 roster gate 的輸出行。
+const FONT_ERROR = /字型/u
+const nonFontErrors = (all) => all.split('\n').filter((line) => line.includes('❌') && !FONT_ERROR.test(line))
+const sha256Of = (file) => createHash('sha256').update(fs.readFileSync(file)).digest('hex')
+
+function makeProcessTerminalCarouselFixture(t, { settlementOverrides = {} } = {}) {
+  const sourcePodcastDir = path.resolve(import.meta.dirname, '..')
+  const podcastDir = fs.mkdtempSync(path.join(os.tmpdir(), 'card-qa-process-terminal-'))
+  t.after(() => fs.rmSync(podcastDir, { recursive: true, force: true }))
+  const copy = (rel) => {
+    const target = path.join(podcastDir, rel)
+    fs.mkdirSync(path.dirname(target), { recursive: true })
+    fs.copyFileSync(path.join(sourcePodcastDir, rel), target)
+  }
+  // EP52 提供舊版空 Q1 版型；fixture 模擬漏發時，公開文案也必須明寫未發行，不能沿用「0 檔」。
+  for (const rel of [
+    'data/strategy-evaluation/research-mainline-shadow-policy-v1.json',
+    'data/strategy-evaluation/research-mainline-shadow-policy-v2.json',
+    'data/strategy-evaluation/research-mainline-shadow-policy-v3.json',
+    'data/strategy-evaluation/research-mainline-shadow-v2-amendment-authority-2026-09-25.json',
+    'data/strategy-evaluation/research-mainline-shadow-v3-amendment-authority-2026-09-26.json',
+    'ep52/frozen-calls.json',
+    'ep52/biaotai-scan.json',
+    'ep52/market-pack.json',
+    'ep52/selection-finalization.json',
+    'ep52/verdicts.computed.json',
+    'ep52/card-qa.config.json',
+    'ep52/下週族群風向/card-data.json',
+    'ep52/下週族群風向/EP52-下週族群風向.html',
+  ]) copy(rel)
+  const fixtureHtmlPath = path.join(podcastDir, 'ep52/下週族群風向/EP52-下週族群風向.html')
+  let fixtureHtml = fs.readFileSync(fixtureHtmlPath, 'utf8')
+  for (const [oldText, newText] of [
+    ['<span class="o">埋伏 0 檔</span>', '<span class="o">埋伏格本週未發行</span>'],
+    ['① 0 檔・② 1 檔', '① 未發行・② 1 檔'],
+    ['① 0 · ② 1 ·', '① 未發行 · ② 1 ·'],
+    ['埋伏格 <span class="o">0 檔</span>', '埋伏格 <span class="o">本週未發行</span>'],
+  ]) {
+    assert.ok(fixtureHtml.includes(oldText), `fixture 缺待換字串：${oldText}`)
+    fixtureHtml = fixtureHtml.replace(oldText, newText)
+  }
+  fs.writeFileSync(fixtureHtmlPath, fixtureHtml)
+  fs.writeFileSync(path.join(podcastDir, 'ep52/deliverables.json'), `${JSON.stringify({
+    artifacts: { friday_carousel: { source_html: '下週族群風向/EP52-下週族群風向.html' } },
+  }, null, 2)}\n`)
+  const sourceIndex = JSON.parse(fs.readFileSync(path.join(sourcePodcastDir, 'data/strategy-evaluation/research-mainline-shadow-index.json'), 'utf8'))
+  const settlementPath = path.join(podcastDir, 'ep52/research-mainline-shadow-settlement.json')
+  const indexPath = path.join(podcastDir, 'data/strategy-evaluation/research-mainline-shadow-index.json')
+  const cardDataPath = path.join(podcastDir, 'ep52/下週族群風向/card-data.json')
+  const writeSettlement = (overrides = {}) => {
+    fs.writeFileSync(settlementPath, `${JSON.stringify({
+      contract_version: 'research-mainline-shadow-settlement-v1',
+      strategy_id: 'research-mainline-shadow-v1',
+      episode: 'ep52',
+      cohort_kind: 'WEEKLY',
+      sequence: 1,
+      settled_at: '2026-09-05T09:10:00.000Z',
+      issuance_ref: null,
+      price_evidence_ref: null,
+      status: 'MISSED_ISSUANCE',
+      window: null,
+      results: [],
+      reason: 'fixture：2026-09-04(Fri) 未執行發行 lane，2026-09-05(Sat) 登記漏發。',
+      source_refs: [],
+      ...overrides,
+    }, null, 2)}\n`)
+    return sha256Of(settlementPath)
+  }
+  const writeIndex = (settlementRef, { entries } = {}) => {
+    fs.writeFileSync(indexPath, `${JSON.stringify({
+      contract_version: 'research-mainline-shadow-index-v1',
+      strategy_id: 'research-mainline-shadow-v1',
+      active_policy_ref: sourceIndex.active_policy_ref,
+      entries: entries ?? [{
+        episode: 'ep52',
+        cohort_kind: 'WEEKLY',
+        sequence: 1,
+        selection_date: '2026-09-04',
+        issuance_ref: null,
+        settlement_ref: settlementRef,
+      }],
+      reviews: [],
+    }, null, 2)}\n`)
+  }
+  const readCardData = () => JSON.parse(fs.readFileSync(cardDataPath, 'utf8'))
+  const writeCardData = (data) => fs.writeFileSync(cardDataPath, `${JSON.stringify(data, null, 2)}\n`)
+  const settlementSha = writeSettlement(settlementOverrides)
+  const settlementRef = { path: 'ep52/research-mainline-shadow-settlement.json', sha256: settlementSha }
+  writeIndex(settlementRef)
+  const cardData = readCardData()
+  const q1 = cardData.hybrid_selection_authority.q1
+  assert.deepEqual(q1.stock_ids, [], 'EP52 來源 card-data 應是空 Q1')
+  cardData.hybrid_selection_authority.q1 = {
+    lane: q1.lane,
+    capacity: q1.capacity,
+    stock_ids: [],
+    cash_slots: 2,
+    issuance_ref: null,
+    policy_ref: q1.policy_ref,
+    process_settlement_ref: { ...settlementRef },
+  }
+  delete cardData.generated_from['research-mainline-shadow-issuance.json']
+  cardData.generated_from['research-mainline-shadow-settlement.json'] = settlementSha
+  writeCardData(cardData)
+  const run = () => {
+    const result = spawnSync(process.execPath, [gate, 'ep52', '--podcast-dir', podcastDir], {
+      cwd: path.dirname(podcastDir),
+      encoding: 'utf8',
+      timeout: 60_000,
+    })
+    return { result, all: `${result.stdout}${result.stderr}` }
+  }
+  return { podcastDir, run, settlementPath, settlementRef, writeSettlement, writeIndex, readCardData, writeCardData }
+}
+
+test('漏發週：index 登記的 MISSED_ISSUANCE settlement 讓空 Q1 通過 roster gate，Q2–Q4 照 scanner', (t) => {
+  const { run } = makeProcessTerminalCarouselFixture(t)
+  const { all } = run()
+  assert.deepEqual(nonFontErrors(all), [], all)
+  assert.doesNotMatch(all, /缺正式 research-mainline issuance|禁止退回 scanner Q1|formal roster gate 跑不起來/u)
+})
+
+test('漏發週負例：缺 settlement、SHA 漂移、非 process CLOSED_CASH、錯 sequence、未登記 index 全部必紅', (t) => {
+  const missing = makeProcessTerminalCarouselFixture(t)
+  fs.rmSync(missing.settlementPath)
+  const missingRun = missing.run()
+  assert.equal(missingRun.result.status, 1)
+  assert.match(missingRun.all, /settlement_ref\.path 不存在：ep52\/research-mainline-shadow-settlement\.json/u)
+
+  const drift = makeProcessTerminalCarouselFixture(t)
+  drift.writeSettlement({ reason: '改過的理由：index 與 card-data 都還指舊 bytes' })
+  const driftRun = drift.run()
+  assert.equal(driftRun.result.status, 1)
+  assert.match(driftRun.all, /settlement_ref\.sha256 與 current bytes 不一致/u)
+
+  const cash = makeProcessTerminalCarouselFixture(t)
+  const cashSha = cash.writeSettlement({ status: 'CLOSED_CASH' })
+  cash.writeIndex({ path: 'ep52/research-mainline-shadow-settlement.json', sha256: cashSha })
+  const cashCard = cash.readCardData()
+  cashCard.hybrid_selection_authority.q1.process_settlement_ref.sha256 = cashSha
+  cashCard.generated_from['research-mainline-shadow-settlement.json'] = cashSha
+  cash.writeCardData(cashCard)
+  const cashRun = cash.run()
+  assert.equal(cashRun.result.status, 1)
+  assert.match(cashRun.all, /CLOSED_CASH\.issuance_ref 不得是 null|不是 process terminal/u)
+  assert.doesNotMatch(cashRun.all, /PASS: 所有卡面通過視覺 QA/u)
+
+  const sequence = makeProcessTerminalCarouselFixture(t)
+  const seqSha = sequence.writeSettlement({ sequence: 2 })
+  sequence.writeIndex({ path: 'ep52/research-mainline-shadow-settlement.json', sha256: seqSha })
+  const seqCard = sequence.readCardData()
+  seqCard.hybrid_selection_authority.q1.process_settlement_ref.sha256 = seqSha
+  seqCard.generated_from['research-mainline-shadow-settlement.json'] = seqSha
+  sequence.writeCardData(seqCard)
+  const seqRun = sequence.run()
+  assert.equal(seqRun.result.status, 1)
+  assert.match(seqRun.all, /index=WEEKLY#1 settlement=WEEKLY#2/u)
+
+  const unindexed = makeProcessTerminalCarouselFixture(t)
+  unindexed.writeIndex(null, { entries: [] })
+  const unindexedRun = unindexed.run()
+  assert.equal(unindexedRun.result.status, 1)
+  assert.match(unindexedRun.all, /缺正式 research-mainline issuance/u)
+  assert.match(unindexedRun.all, /禁止退回 scanner Q1/u)
+})
+
+test('漏發週負例：card-data 自宣 issuance、ref 與 index 不符、Q1 非空都必紅（gate 不信 card-data）', (t) => {
+  const claimsIssuance = makeProcessTerminalCarouselFixture(t)
+  const card1 = claimsIssuance.readCardData()
+  card1.hybrid_selection_authority.q1.issuance_ref = { path: 'ep52/research-mainline-shadow-issuance.json', sha256: 'a'.repeat(64) }
+  claimsIssuance.writeCardData(card1)
+  const run1 = claimsIssuance.run()
+  assert.equal(run1.result.status, 1)
+  assert.match(run1.all, /card-data Q1 卻宣告 issuance_ref；漏發週沒有 issuance/u)
+
+  const otherRef = makeProcessTerminalCarouselFixture(t)
+  const card2 = otherRef.readCardData()
+  card2.hybrid_selection_authority.q1.process_settlement_ref.sha256 = 'b'.repeat(64)
+  otherRef.writeCardData(card2)
+  const run2 = otherRef.run()
+  assert.equal(run2.result.status, 1)
+  assert.match(run2.all, /process_settlement_ref 不是 research-mainline index 當集登記的 exact settlement_ref/u)
+
+  const nonEmpty = makeProcessTerminalCarouselFixture(t)
+  const card3 = nonEmpty.readCardData()
+  card3.hybrid_selection_authority.q1.stock_ids = ['2454']
+  card3.hybrid_selection_authority.q1.cash_slots = 1
+  nonEmpty.writeCardData(card3)
+  const run3 = nonEmpty.run()
+  assert.equal(run3.result.status, 1)
+  assert.match(run3.all, /MISSED_ISSUANCE 週 Q1 必須為空，card-data 卻列 \["2454"\]/u)
+})
+
+test('漏發週負例：index 登記 MISSED 但 card-data 完全不宣告 hybrid authority，gate 自己就擋（lib 不會被呼叫）', (t) => {
+  const silent = makeProcessTerminalCarouselFixture(t)
+  const card = silent.readCardData()
+  delete card.hybrid_selection_authority
+  silent.writeCardData(card)
+  const run = silent.run()
+  assert.equal(run.result.status, 1)
+  assert.match(run.all, /已登記 research-mainline process settlement（MISSED_ISSUANCE），card-data 卻沒有對應 hybrid authority/u)
 })

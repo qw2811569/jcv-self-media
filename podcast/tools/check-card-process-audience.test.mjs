@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
 import { spawnSync } from 'node:child_process'
+import crypto from 'node:crypto'
 import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
@@ -7,6 +8,7 @@ import test from 'node:test'
 import { fileURLToPath } from 'node:url'
 
 import { currentCanonicalRefs } from './lib/audience-tone-contract.mjs'
+import { freezeBoundMethods } from './lib/bound-method-snapshots.mjs'
 
 const sourceTools = path.dirname(fileURLToPath(import.meta.url))
 
@@ -25,6 +27,9 @@ function makeFixture(t, episode = 46) {
     path.join(sourceTools, 'lib', 'audience-tone-contract.mjs'),
     path.join(libDir, 'audience-tone-contract.mjs'),
   )
+  for (const moduleName of ['bound-method-snapshots.mjs', 'bound-method-roles.mjs']) {
+    fs.copyFileSync(path.join(sourceTools, 'lib', moduleName), path.join(libDir, moduleName))
+  }
   fs.copyFileSync(
     path.join(sourceTools, 'lib', 'voice-05-contract.mjs'),
     path.join(libDir, 'voice-05-contract.mjs'),
@@ -40,6 +45,10 @@ function makeFixture(t, episode = 46) {
   fs.copyFileSync(
     path.join(sourceTools, 'lib', 'card-role-projection.mjs'),
     path.join(libDir, 'card-role-projection.mjs'),
+  )
+  fs.copyFileSync(
+    path.join(sourceTools, 'lib', 'friday-release-markers.mjs'),
+    path.join(libDir, 'friday-release-markers.mjs'),
   )
   fs.writeFileSync(path.join(podcastDir, 'audience-and-tone.md'), '> **CANONICAL · v1.3 · 2026-08-14**\n')
   fs.writeFileSync(path.join(podcastDir, 'voice-profile-奎叔.md'), '# Voice\n')
@@ -691,5 +700,206 @@ test('legacy 字串 EP47 前警告但可過，EP48 起拒收', (t) => {
       assert.equal(verified.status, 1, `${verified.stdout}${verified.stderr}`)
       assert.match(`${verified.stdout}${verified.stderr}`, /EP48 起拒收 legacy 字串/)
     }
+  }
+})
+
+test('EP58 圖卡製程收據必審當集方法快照；root 標籤不能冒充', (t) => {
+  const { podcastDir, toolsDir, epDir } = makeFixture(t, 58)
+  const hash = (file) => crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex')
+  const cowork = path.join(epDir, 'cowork')
+  fs.mkdirSync(cowork)
+  const methodSources = [
+    ['audience_and_tone', 'audience-and-tone.md'],
+    ['voice_profile', 'voice-profile-奎叔.md'],
+    ['card_format_system', 'card-format-system.md'],
+  ]
+  const researchBrief = path.join(cowork, 'brief.research.json')
+  fs.writeFileSync(researchBrief, JSON.stringify({
+    episode: 'ep58', phase: 'research', required_inputs: methodSources.map(([role, rel]) => ({
+      role, path: rel, sha256: hash(path.join(podcastDir, rel)),
+      bytes: fs.statSync(path.join(podcastDir, rel)).size, producer_lane: 'none',
+    })),
+  }))
+  const briefSha256 = hash(researchBrief)
+  freezeBoundMethods({ podcastDir, episode: 'ep58', briefSha256 })
+  fs.writeFileSync(path.join(cowork, 'source-freeze.json'), JSON.stringify({
+    schema_version: 'podcast-source-freeze/v1', episode: 'ep58', brief_research_sha256: briefSha256,
+  }))
+  const manifest = JSON.parse(fs.readFileSync(path.join(cowork, 'method-snapshots/manifest.json'), 'utf8'))
+
+  const init = run(toolsDir, ['ep58', '--scope', 'cards', '--init'])
+  assert.equal(init.status, 0, `${init.stdout}${init.stderr}`)
+  const receiptPath = path.join(epDir, 'card-process-receipt.json')
+  const receipt = JSON.parse(fs.readFileSync(receiptPath, 'utf8'))
+  const review = receipt.reviews[0]
+  fillStructuredReview(review, 58)
+  review.audited = [...manifest.inputs.map((input) => input.snapshot_path), 'ep58/audience-brief.json']
+  fs.writeFileSync(receiptPath, `${JSON.stringify(receipt, null, 2)}\n`)
+  const frozenPass = run(toolsDir, ['ep58'])
+  assert.equal(frozenPass.status, 0, `${frozenPass.stdout}${frozenPass.stderr}`)
+
+  fs.writeFileSync(path.join(podcastDir, 'voice-profile-奎叔.md'), '# New root voice\n')
+  assert.equal(run(toolsDir, ['ep58']).status, 0)
+  review.audited = ['audience-and-tone.md', 'voice-profile-奎叔.md', 'card-format-system.md', 'ep58/audience-brief.json']
+  fs.writeFileSync(receiptPath, `${JSON.stringify(receipt, null, 2)}\n`)
+  const rootLabels = run(toolsDir, ['ep58'])
+  assert.equal(rootLabels.status, 1, `${rootLabels.stdout}${rootLabels.stderr}`)
+  assert.match(`${rootLabels.stdout}${rootLabels.stderr}`, /CARD-AUD-01 缺必讀原檔/u)
+})
+
+// ── EP60 週五發行升格後的製程收據 transition（--release-rebind）──────────────
+// 升格只換 HTML 根節點 marker；收據改綁升格後 HTML 必須對得上 release 收據的
+// 草稿→升格那一對、只差 marker，且兩份當版復核原文對這個 scope 收據本身簽 ACCEPT。
+const DRAFT_ROOT = 'data-draft="true" data-release-ready="false"'
+const RELEASE_ROOT = 'data-draft="false" data-release-ready="true" data-issued-at="2026-10-01"'
+const shaText = (text) => crypto.createHash('sha256').update(text).digest('hex')
+
+function makeReleasedFriday(t, { releasedHtml = null, lastStage = 'FROZEN' } = {}) {
+  const fixture = makeFixture(t, 60)
+  const { podcastDir, toolsDir, epDir } = fixture
+  const htmlPath = path.join(epDir, 'cards', 'card.html')
+  const draftHtml = `<html ${DRAFT_ROOT} data-drafted-at="2026-09-30"><main>緯創毛利追蹤</main></html>\n`
+  fs.writeFileSync(htmlPath, draftHtml)
+  fs.writeFileSync(path.join(epDir, 'cards', 'card.png'), 'fixture-png')
+  fs.writeFileSync(path.join(epDir, 'deliverables.json'), `${JSON.stringify({
+    artifacts: { friday_carousel: { source_html: 'cards/card.html', cover: 'cards/card.png' } },
+  }, null, 2)}\n`)
+  const init = run(toolsDir, ['ep60', '--scope', 'cards', '--init'])
+  assert.equal(init.status, 0, `${init.stdout}${init.stderr}`)
+  const receiptPath = path.join(epDir, 'card-process-receipt.json')
+  const receipt = JSON.parse(fs.readFileSync(receiptPath, 'utf8'))
+  for (const review of receipt.reviews) fillStructuredReview(review, 60)
+  fs.writeFileSync(receiptPath, `${JSON.stringify(receipt, null, 2)}\n`)
+  const draftCheck = run(toolsDir, ['ep60'])
+  assert.equal(draftCheck.status, 0, `草稿收據本身要先 PASS：${draftCheck.stdout}${draftCheck.stderr}`)
+  // 升格：producer 換 marker，release 收據記草稿→升格那一對。
+  const promoted = releasedHtml ?? draftHtml.replace(DRAFT_ROOT, RELEASE_ROOT)
+  fs.writeFileSync(htmlPath, promoted)
+  const key = 'ep60/cards/card.html'
+  const jobDir = path.join(podcastDir, 'data', 'card-jobs', 'ep60')
+  fs.mkdirSync(jobDir, { recursive: true })
+  const lines = [{ stage: 'PREPARING', draft: { [key]: shaText(draftHtml) } }, { stage: 'PROMOTED' }]
+  if (lastStage === 'FROZEN') lines.push({ stage: 'FROZEN', outputs: { [key]: shaText(promoted) } })
+  fs.writeFileSync(path.join(jobDir, 'friday-release.jsonl'), lines.map((line) => JSON.stringify(line)).join('\n') + '\n')
+  return { ...fixture, receiptPath, draftHtml, promoted }
+}
+const EVIDENCE = ['reviews/claude-release-attest-1.md', 'reviews/codex-release-attest-1.md']
+const stage = (toolsDir, evidence = EVIDENCE) => run(toolsDir, ['ep60', '--scope', 'cards', '--release-rebind',
+  ...evidence.flatMap((rel) => ['--evidence', rel])])
+function writeEvidence(epDir, digest, { claude = 'Claude', codex = 'Codex', verdict = 'ACCEPT' } = {}) {
+  fs.mkdirSync(path.join(epDir, 'reviews'), { recursive: true })
+  for (const [rel, who] of [[EVIDENCE[0], claude], [EVIDENCE[1], codex]]) {
+    fs.writeFileSync(path.join(epDir, rel), `當版復核\nCARD_REVIEW_VERDICT: ${verdict}\nCARD_PROCESS_RELEASE_SHA256: ${digest}\nREVIEWER: ${who}\n`)
+  }
+}
+const stagedDigest = (result) => result.stdout.match(/^CARD_PROCESS_RELEASE_SHA256=([a-f0-9]{64})$/mu)?.[1]
+
+test('EP60 升格後：草稿收據失效；--release-rebind 預寫後仍紅，兩份當版復核簽同一 digest 才 PASS', (t) => {
+  const { toolsDir, epDir, receiptPath, promoted } = makeReleasedFriday(t)
+  const before = run(toolsDir, ['ep60'])
+  assert.equal(before.status, 1)
+  assert.match(before.stderr, /1 張卡在收據之後改過/u)
+  assert.match(before.stderr, /必須是 --release-rebind 的 release_transition/u)
+
+  const staged = stage(toolsDir)
+  assert.equal(staged.status, 0, `${staged.stdout}${staged.stderr}`)
+  const digest = stagedDigest(staged)
+  assert.match(digest ?? '', /^[a-f0-9]{64}$/u)
+  const entry = JSON.parse(fs.readFileSync(receiptPath, 'utf8')).reviews[0]
+  assert.deepEqual(entry.cards, [{ rel: 'cards/card.html', sha256: shaText(promoted) }])
+  assert.equal(entry.release_transition.to_sha256, shaText(promoted))
+  const pending = run(toolsDir, ['ep60'])
+  assert.equal(pending.status, 1, '還沒有當版復核就不能 PASS')
+  assert.match(pending.stderr, /缺當版復核原文/u)
+
+  writeEvidence(epDir, digest)
+  const signed = run(toolsDir, ['ep60'])
+  assert.equal(signed.status, 0, `${signed.stdout}${signed.stderr}`)
+  assert.match(signed.stdout, /升格後當版復核/u)
+  // 續跑：同一份預寫是 no-op，digest 不變。
+  const again = stage(toolsDir)
+  assert.equal(again.status, 0, `${again.stdout}${again.stderr}`)
+  assert.equal(stagedDigest(again), digest)
+})
+
+test('EP60 升格後當版復核反例：digest 不符、同一 provider、REJECT、事後拿掉 transition 都紅', (t) => {
+  for (const [label, mutate] of [
+    ['digest 不符', (epDir) => writeEvidence(epDir, '0'.repeat(64))],
+    ['同一 provider', (epDir, digest) => writeEvidence(epDir, digest, { codex: 'Claude' })],
+    ['REJECT', (epDir, digest) => writeEvidence(epDir, digest, { verdict: 'REJECT' })],
+    ['拿掉 transition 只留升格 sha', (epDir, digest, receiptPath) => {
+      writeEvidence(epDir, digest)
+      const receipt = JSON.parse(fs.readFileSync(receiptPath, 'utf8'))
+      delete receipt.reviews[0].release_transition
+      fs.writeFileSync(receiptPath, `${JSON.stringify(receipt, null, 2)}\n`)
+    }],
+    ['事後改 release 收據的升格 sha', (epDir, digest) => {
+      writeEvidence(epDir, digest)
+      const file = path.join(epDir, '..', 'data', 'card-jobs', 'ep60', 'friday-release.jsonl')
+      const lines = fs.readFileSync(file, 'utf8').split('\n').filter(Boolean).map((line) => JSON.parse(line))
+      lines.at(-1).outputs['ep60/cards/card.html'] = 'd'.repeat(64)
+      fs.writeFileSync(file, lines.map((line) => JSON.stringify(line)).join('\n') + '\n')
+    }],
+    ['事後改 items', (epDir, digest, receiptPath) => {
+      writeEvidence(epDir, digest)
+      const receipt = JSON.parse(fs.readFileSync(receiptPath, 'utf8'))
+      receipt.reviews[0].items['CARD-COPY-04'].note = 'edited after attestation'
+      fs.writeFileSync(receiptPath, `${JSON.stringify(receipt, null, 2)}\n`)
+    }],
+  ]) {
+    const { toolsDir, epDir, receiptPath } = makeReleasedFriday(t)
+    const staged = stage(toolsDir)
+    assert.equal(staged.status, 0, `${label}: ${staged.stdout}${staged.stderr}`)
+    mutate(epDir, stagedDigest(staged), receiptPath)
+    const result = run(toolsDir, ['ep60'])
+    assert.equal(result.status, 1, `${label} 必須紅：${result.stdout}`)
+  }
+})
+
+test('EP60 --release-rebind 拒絕：HTML 差異不只 marker、release 未 FROZEN、證據路徑不合法、已預寫不同證據', (t) => {
+  {
+    const { toolsDir, receiptPath } = makeReleasedFriday(t, {
+      releasedHtml: `<html ${RELEASE_ROOT} data-drafted-at="2026-09-30"><main>緯創毛利追蹤（升格時偷改）</main></html>\n` })
+    const before = fs.readFileSync(receiptPath)
+    const staged = stage(toolsDir)
+    assert.equal(staged.status, 1)
+    assert.match(staged.stderr, /差異不只 release marker/u)
+    assert.deepEqual(fs.readFileSync(receiptPath), before)
+  }
+  {
+    const { toolsDir } = makeReleasedFriday(t, { lastStage: 'PROMOTED' })
+    const staged = stage(toolsDir)
+    assert.equal(staged.status, 1)
+    assert.match(staged.stderr, /最後一筆不是 FROZEN/u)
+  }
+  {
+    const { toolsDir } = makeReleasedFriday(t)
+    assert.equal(stage(toolsDir, ['../claude.md', EVIDENCE[1]]).status, 1)
+    assert.equal(stage(toolsDir, [EVIDENCE[0]]).status, 1)
+    assert.equal(stage(toolsDir).status, 0)
+    const other = stage(toolsDir, ['reviews/claude-release-attest-2.md', EVIDENCE[1]])
+    assert.equal(other.status, 1)
+    assert.match(other.stderr, /已有不同的 release_transition；不覆寫/u)
+  }
+})
+
+test('EP60 --release-rebind 拒絕：草稿收據沒綁雙方接受的草稿 HTML 或本身不完整，不搬到升格版', (t) => {
+  {
+    const { toolsDir, receiptPath } = makeReleasedFriday(t)
+    const receipt = JSON.parse(fs.readFileSync(receiptPath, 'utf8'))
+    receipt.reviews[0].cards[0].sha256 = 'e'.repeat(64)
+    fs.writeFileSync(receiptPath, `${JSON.stringify(receipt, null, 2)}\n`)
+    const staged = stage(toolsDir)
+    assert.equal(staged.status, 1)
+    assert.match(staged.stderr, /舊收據不搬到升格版/u)
+  }
+  {
+    const { toolsDir, receiptPath } = makeReleasedFriday(t)
+    const receipt = JSON.parse(fs.readFileSync(receiptPath, 'utf8'))
+    receipt.reviews[0].items['CARD-COPY-04'] = { status: 'blocked', note: '還沒審' }
+    fs.writeFileSync(receiptPath, `${JSON.stringify(receipt, null, 2)}\n`)
+    const staged = stage(toolsDir)
+    assert.equal(staged.status, 1)
+    assert.match(staged.stderr, /預寫後的收據仍不完整/u)
   }
 })

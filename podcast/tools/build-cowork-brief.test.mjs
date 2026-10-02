@@ -11,6 +11,7 @@ import {
   buildCoworkBrief,
   writeCoworkBrief,
   resolveIndustryInputs,
+  resolvePriorActualTranscript,
   researchVoiceRoleLeaks,
 } from './build-cowork-brief.mjs'
 import { checkCoworkBrief } from './check-cowork-brief.mjs'
@@ -18,6 +19,7 @@ import { checkEditorialIntake } from './check-editorial-intake.mjs'
 import { resolveMaterialCandidates } from './prepare-cowork-materials.mjs'
 import { checkCoworkStaged } from './check-cowork-staged.mjs'
 import { inspectCoworkHandoff } from './run-cowork-handoff.mjs'
+import { freezeBoundMethods } from './lib/bound-method-snapshots.mjs'
 
 const TOOL = path.join(import.meta.dirname, 'build-cowork-brief.mjs')
 const STAGED_CHECKER = path.join(import.meta.dirname, 'check-cowork-staged.mjs')
@@ -117,6 +119,72 @@ const VOICE_CALIBRATION_FILES = [
   ['voice_lexicon', 'voice-lexicon-奎叔.md'],
   ['pre_write_transcript_review', 'pre-write-transcript-review.md'],
 ]
+
+test('前集已發布但尚無實錄時，只退到最近有 actual 逐字稿的已發布集', (t) => {
+  const root = makePodcastRoot(t, 'prior-actual-fallback-')
+  const registryPath = path.join(root, 'episode-registry.json')
+  writeJson(registryPath, {
+    episodes: {
+      ep57: { status: 'published', previous_published_episode: 'ep56' },
+      ep56: { status: 'published', previous_published_episode: 'ep54' },
+      ep54: { status: 'published', previous_published_episode: null },
+    },
+  })
+  writeText(path.join(root, 'ep56/ep56-逐字稿.md'), '# actual EP56')
+  writeText(path.join(root, 'ep57/cowork/staged/broadcast-script.md'), '# staged is not actual')
+  const contract = { registry: { previous_published_episode: 'ep57' }, sources: { episodeRegistry: { path: registryPath } } }
+  assert.equal(resolvePriorActualTranscript(root, contract), 'ep56/ep56-逐字稿.md')
+})
+
+test('registry 舊 previous_published_episode 鏈不得跳過後來上架的 EP56 實錄', (t) => {
+  const root = makePodcastRoot(t, 'prior-actual-stale-chain-')
+  const registryPath = path.join(root, 'episode-registry.json')
+  writeJson(registryPath, {
+    episodes: {
+      ep57: { status: 'published', air_date: '2026-09-23', previous_published_episode: 'ep53' },
+      ep56: { status: 'published', air_date: '2026-09-18', previous_published_episode: 'ep53' },
+      ep53: { status: 'published', air_date: '2026-09-09', previous_published_episode: null },
+    },
+  })
+  writeText(path.join(root, 'ep56/ep56-逐字稿.md'), '# actual EP56')
+  writeText(path.join(root, 'ep56/ep56-audio-edit-filter.txt'), 'filter instructions are not a transcript')
+  writeText(path.join(root, 'ep53/ep53-逐字稿.md'), '# actual EP53')
+  const contract = {
+    registry: { air_date: '2026-09-25', previous_published_episode: 'ep57' },
+    sources: { episodeRegistry: { path: registryPath } },
+  }
+  assert.equal(resolvePriorActualTranscript(root, contract), 'ep56/ep56-逐字稿.md')
+})
+
+test('已校對逐字稿優先於同集多份 ASR txt sidecar', (t) => {
+  const root = makePodcastRoot(t, 'prior-actual-asr-sidecars-')
+  const registryPath = path.join(root, 'episode-registry.json')
+  writeJson(registryPath, { episodes: {
+    ep58: { status: 'published', air_date: '2026-09-25', previous_published_episode: null },
+  } })
+  writeText(path.join(root, 'ep58/ep58-逐字稿.md'), '# actual EP58')
+  writeText(path.join(root, 'ep58/ep58.txt'), 'raw ASR')
+  writeText(path.join(root, 'ep58/ep58.mlx-turbo.txt'), 'second raw ASR')
+  const contract = {
+    registry: { air_date: '2026-09-30', previous_published_episode: 'ep58' },
+    sources: { episodeRegistry: { path: registryPath } },
+  }
+  assert.equal(resolvePriorActualTranscript(root, contract), 'ep58/ep58-逐字稿.md')
+})
+
+test('前集鏈只有 staged 稿或形成循環時，不冒充 actual', (t) => {
+  const root = makePodcastRoot(t, 'prior-actual-no-fake-')
+  const registryPath = path.join(root, 'episode-registry.json')
+  writeJson(registryPath, {
+    episodes: {
+      ep57: { status: 'published', previous_published_episode: 'ep56' },
+      ep56: { status: 'published', previous_published_episode: 'ep57' },
+    },
+  })
+  writeText(path.join(root, 'ep57/cowork/staged/broadcast-script.md'), '# staged is not actual')
+  const contract = { registry: { previous_published_episode: 'ep57' }, sources: { episodeRegistry: { path: registryPath } } }
+  assert.throws(() => resolvePriorActualTranscript(root, contract), /形成循環/u)
+})
 
 function sourceReceipt(root, relative, value) {
   const file = path.join(root, ...relative.split('/'))
@@ -2973,6 +3041,11 @@ test('role boundary：brief 把排課留給 Code，Cowork 只在既定主題內�
       assert.equal(brief.guardrails.canonical_write_policy, 'forbidden')
       assert.equal(brief.output_contract.direct_canonical_write, false)
       assert.ok(brief.guardrails.forbidden_paths.length > 0)
+      assert.equal(
+        brief.guardrails.forbidden_paths.includes(`${episodeArg}/deliverables.json`),
+        false,
+        '圖卡 manifest 由 card consumer 維護，不應鎖進寫稿 forbidden baseline',
+      )
       assert.ok(brief.required_inputs.length > 0)
       assert.ok(brief.guardrails.source_policy.some((text) => text.includes('sha256')))
       assert.ok(brief.guardrails.source_policy.some((text) => text.includes('所有市場日期寫完整西元年與星期')))
@@ -3012,6 +3085,43 @@ function methodFixtures(t, episodeNumber) {
     { slot: 'fri', fixture: methodFriFixture(t, episodeNumber) },
   ]
 }
+
+test('EP58 已消費 brief 用當集方法快照續做 research/writing，行情來源仍嚴格驗', t => {
+  const fixture = methodFriFixture(t, 58)
+  const ep = fixture.episodeArg
+  const root = fixture.root
+  const verifier = stubVerifier([`${ep}/biaotai-scan.json`])
+  const options = phase => ({ podcastDir: root, episodeArg: ep, phase, verifySelectionValidation: verifier })
+  const research = buildCoworkBrief(options('research'))
+  writeCoworkBrief({ podcastDir: root, brief: research })
+  const researchPath = path.join(root, ep, 'cowork/brief.research.json')
+  const boundSha = sha256File(researchPath)
+  freezeBoundMethods({ podcastDir: root, episode: ep, briefSha256: boundSha })
+  writeJson(path.join(root, ep, 'cowork/source-freeze.json'), {
+    schema_version: 'podcast-source-freeze/v1', episode: ep, brief_research_sha256: boundSha,
+  })
+  assert.equal(checkCoworkBrief(options('research')).ok, true)
+  fs.appendFileSync(path.join(root, 'cowork-workflow.md'), 'new rule for next episode\n')
+  assert.equal(checkCoworkBrief(options('research')).ok, true, '已消費後 root 方法更新不該拖垮本集')
+  assert.equal(writeCoworkBrief({ podcastDir: root, brief: research }).changed, false,
+    '已消費 brief 原版可重驗，但不改寫')
+  const rebound = buildCoworkBrief(options('research'))
+  assert.throws(() => writeCoworkBrief({ podcastDir: root, brief: rebound }),
+    /已消費 research brief 不得重綁/u)
+  assert.equal(sha256File(researchPath), boundSha, '被拒後原 brief bytes 保持不變')
+  const producer = spawnSync(process.execPath, [path.join(import.meta.dirname, 'build-cowork-brief.mjs'),
+    '--episode', ep, '--phase', 'research', '--write', '--podcast-dir', root], { encoding: 'utf8' })
+  assert.equal(producer.status, 1)
+  assert.match(producer.stderr, /已消費 research brief 不得重跑 producer/u)
+  assert.equal(sha256File(researchPath), boundSha, 'CLI 拒絕後仍不得改動已消費 brief')
+  const writing = buildCoworkBrief(options('writing'))
+  writeCoworkBrief({ podcastDir: root, brief: writing })
+  assert.equal(writing.required_inputs.find(input => input.role === 'cowork_workflow').sha256,
+    research.required_inputs.find(input => input.role === 'cowork_workflow').sha256)
+  assert.equal(checkCoworkBrief(options('writing')).ok, true)
+  fs.appendFileSync(path.join(root, `${ep}/cowork/shared-research.json`), ' ')
+  assert.equal(checkCoworkBrief(options('research')).ok, false, '市場研究來源漂移仍須擋')
+})
 
 test('EP55 兩集型兩階段都綁滿方法規範原件，逐份 path/SHA/bytes 對得上硬碟', (t) => {
   for (const { slot, fixture } of methodFixtures(t, 55)) {
@@ -3623,4 +3733,96 @@ test('前向課程原件由 EP57 兩階段實際綁定；缺檔、內容漂移�
   witness.ep55_payload_unchanged = true
   witness.friday_excluded = true
   if (process.env.COURSE_FORWARD_WITNESS_DIR) fs.writeFileSync(path.join(process.env.COURSE_FORWARD_WITNESS_DIR, 'forward-consumer-witness.json'), JSON.stringify(witness, null, 2))
+})
+
+// 2026-09-18(Fri) 起週五、2026-09-23(Wed) 起週三由本機 Claude Code 主筆，Cowork 只讀回報。
+// brief 裡每個以 Cowork 當主詞的子句都必須是下列「只讀／R036 詞庫所有權」之一；
+// 新增任何 Cowork 子句（例如把改課表、換題、寫稿的責任又寫回 Cowork）這支就紅，須人工判斷後才能加進清單。
+const EP58_ALLOWED_COWORK_CLAUSES = new Set([
+  'Cowork 排程只讀回報，不取 guard、不寫 staged／review／inbox',
+  'Cowork 排程只讀回報，不取得 guard、不寫 staged／review／inbox',
+  'Cowork 排程只讀回報',
+  'Cowork 只讀回報，不是主筆',
+  'Cowork 只讀回報，不參與主流程寫入',
+  'Code的writing prepare自動驗證並升格兩檔，Cowork不寫canonical',
+  'voice_lexicon 與 pre_write_transcript_review 是被鎖 SHA 的口吻來源，位階與 voice_profile／audience_and_tone 並列，不覆寫也不被覆寫：voice-profile-奎叔.md 的維護權屬 Code，Cowork 不得直接改它',
+  'voice-lexicon-奎叔.md 與 pre-write-transcript-review.md 的維護權屬 Cowork，Code 只提反證與修訂工單',
+  'Cowork 在下一輪綁定前維護詞庫與回看規範，Code 在下一輪綁定前維護 voice-profile-奎叔.md',
+])
+// EP57 已凍結 brief 的原句；checker 會用 builder 重算逐欄比對，所以這兩句要一字不差地留在 EP57 以前。
+const LEGACY_SEASON_SECTION_TAIL = '課表與本週題目由 Code 排定：要改本週題目一律回報 Code，由 Code 更新未播課綱與供料後才重寫，Cowork 不自行改課表、不換題，原料不足也不得繞過課表。'
+const LEGACY_SEASON_POLICY_TAIL = '課表與本週題目由 Code 排定：要改題一律回報 Code，由 Code 更新未播課綱與供料後才重寫，Cowork 不自行改課表、不換題，原料不足也不得繞過課表。'
+
+function coworkClauses(brief) {
+  const { required_inputs: _inputs, post_close_witness: _witness, ...semantic } = brief
+  return [...new Set(JSON.stringify(semantic).split(/[。；"]/u).filter((clause) => clause.includes('Cowork')))]
+}
+
+function consumedMethodFixtures(t, episodeNumber) {
+  return methodFixtures(t, episodeNumber).map(({ slot, fixture }) => {
+    if (slot === 'wed') {
+      fs.copyFileSync(path.join(import.meta.dirname, '../course-transfer-current.md'), path.join(fixture.root, 'course-transfer-current.md'))
+    }
+    return { slot, fixture }
+  })
+}
+
+// EP58+ writing brief 只在主筆消費 research brief、方法快照凍結後才建得出來；照正式順序走。
+function buildConsumedPhases(fixture, slot) {
+  const research = methodBuild(fixture, slot, 'research')
+  writeCoworkBrief({ podcastDir: fixture.root, brief: research })
+  const boundSha = sha256File(path.join(fixture.root, fixture.episodeArg, 'cowork/brief.research.json'))
+  freezeBoundMethods({ podcastDir: fixture.root, episode: fixture.episodeArg, briefSha256: boundSha })
+  writeJson(path.join(fixture.root, fixture.episodeArg, 'cowork/source-freeze.json'), {
+    schema_version: 'podcast-source-freeze/v1', episode: fixture.episodeArg, brief_research_sha256: boundSha,
+  })
+  return { research, writing: methodBuild(fixture, slot, 'writing') }
+}
+
+test('EP58 起 brief 的 Cowork 子句只剩只讀與詞庫所有權；週三課表句主詞改為本機 Claude Code 主筆', (t) => {
+  const seen = []
+  for (const { slot, fixture } of consumedMethodFixtures(t, 58)) {
+    const briefs = buildConsumedPhases(fixture, slot)
+    for (const [phase, brief] of Object.entries(briefs)) {
+      const label = `ep58/${slot}/${phase}`
+      const clauses = coworkClauses(brief)
+      assert.ok(clauses.length > 0, `${label} 應至少有 Cowork 只讀子句，零筆代表切句失效`)
+      for (const clause of clauses) {
+        assert.ok(EP58_ALLOWED_COWORK_CLAUSES.has(clause), `${label} 出現未宣告的 Cowork 子句：${clause}`)
+      }
+      const payload = JSON.stringify(brief)
+      assert.equal(payload.includes('Cowork 不自行改課表'), false, `${label} 仍把課表責任寫給 Cowork`)
+      if (slot === 'wed') {
+        const policy = brief.guardrails.source_policy.find((text) => text.startsWith('產業地圖服務當季波段：'))
+        assert.ok(policy, `${label} 少了當季優先序 policy`)
+        assert.ok(policy.includes('由 Code 更新未播課綱與供料後才重寫，本機 Claude Code 主筆不自行改課表、不換題，原料不足也不得繞過課表。'), `${label} policy 主詞不是現行主筆`)
+        if (phase === 'research') {
+          const section = brief.task.required_sections.find((text) => text.startsWith('本週研究優先序'))
+          assert.ok(section, `${label} 少了本週研究優先序段`)
+          assert.ok(section.includes('由 Code 更新未播課綱與供料後才重寫，本機 Claude Code 主筆不自行改課表、不換題，原料不足也不得繞過課表。'), `${label} section 主詞不是現行主筆`)
+          assert.deepEqual(brief.output_contract.required_sections, brief.task.required_sections)
+        }
+      }
+      seen.push(label)
+    }
+  }
+  assert.deepEqual(seen, ['ep58/wed/research', 'ep58/wed/writing', 'ep58/fri/research', 'ep58/fri/writing'])
+})
+
+test('EP57 週三 brief 的課表句逐字保留 Cowork 舊主詞，已凍結 brief 重算不漂移', (t) => {
+  const fixture = makeCodeFirstWedFixture(t, 57)
+  fs.copyFileSync(path.join(import.meta.dirname, '../course-transfer-current.md'), path.join(fixture.root, 'course-transfer-current.md'))
+  for (const phase of ['research', 'writing']) {
+    const options = { podcastDir: fixture.root, episodeArg: 'ep57', phase }
+    const brief = buildCoworkBrief(options)
+    const policy = brief.guardrails.source_policy.find((text) => text.startsWith('產業地圖服務當季波段：'))
+    assert.ok(policy.includes(LEGACY_SEASON_POLICY_TAIL), `${phase} policy 舊句被改`)
+    assert.equal(JSON.stringify(brief).includes('本機 Claude Code 主筆不自行改課表'), false, `${phase} 新主詞倒灌 EP57`)
+    if (phase === 'research') {
+      const section = brief.task.required_sections.find((text) => text.startsWith('本週研究優先序'))
+      assert.ok(section.includes(LEGACY_SEASON_SECTION_TAIL), 'research section 舊句被改')
+    }
+    writeCoworkBrief({ podcastDir: fixture.root, brief })
+    assert.deepEqual(checkCoworkBrief(options).errors, [], `${phase} 已寫 brief 應可原樣重驗`)
+  }
 })

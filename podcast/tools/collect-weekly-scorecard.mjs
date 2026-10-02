@@ -28,6 +28,27 @@ import {
   resolveMarkers,
 } from './lib/disclosure-ledger.mjs'
 import { sourceMemberships } from './lib/scorecard-sources.mjs'
+import { actualOfficialDividendDatasets } from './lib/weekly-scorecard-dividend.mjs'
+import {
+  TPEX_EX_RIGHTS_DATASET,
+  TWSE_COMPANY_PROFILE_DATASET,
+  TWSE_COMPANY_PROFILE_URL,
+  TWSE_EX_RIGHTS_DATASET,
+  archiveOfficialDocument,
+  assertEventDateInWindow,
+  assertExactEventDateSet,
+  assertNoUnexplainedPriceJump,
+  normalizeDividendPolicy,
+  officialEventDatesInWindow,
+  officialEventKey,
+  parseCompanyParValues,
+  parseTpexExRights,
+  parseTwseExRights,
+  reconcileEventCoverage,
+  resolveOfficialCapitalEvent,
+  tpexExRightsUrl,
+  twseExRightsUrl,
+} from './lib/official-capital-events.mjs'
 
 const usage = [
   '用法：node tools/collect-weekly-scorecard.mjs --episode ep41',
@@ -268,9 +289,109 @@ async function finmind(dataset, code, startDate, endDate, token) {
 }
 
 async function fetchJson(url) {
-  const response = await fetch(url, { headers: { 'user-agent': 'Mozilla/5.0' } })
-  if (!response.ok) throw new Error(`官方抽核 HTTP ${response.status}: ${url}`)
-  return response.json()
+  return (await fetchOfficial(url)).json
+}
+
+// 官方原件要**原文**進封存，所以走 text() 再自己 parse；用 response.json() 會把 bytes 丟掉，
+// verifier 就只剩 producer 萃取後的摘要可讀（CA-03：兩份摘要一起漏件時互證會一起假綠）。
+//
+// 這支刻意**不**共用 tools/lib/market-fetch.mjs：那支只回傳 json，原文 bytes 拿不到，
+// 接過去會直接違反上面那條封存需求。共用的是「怎麼重試」這個規則，不是那個函式。
+//
+// 逾時與重試是 2026-08-19 盤後事故的同一個 semantic class：官方站偶發在 HTTP 200 下
+// 把 body 送到一半就斷（read ECONNRESET），或整條連線卡著不放。原本這裡兩樣都沒有，
+// undici 預設 headers/body 各 300 秒，配上 walk-back 最壞會卡到近一小時。
+// timeout 這個值有量測依據（2026-09-11 curl 實測，--max-time 300）：
+//   TWSE MI_INDEX type=ALL  http=200  size=4,504,385  ttfb=4.73s  total=154.39s
+//   TPEx dailyQuotes        時好時壞（12.45s 拿到 31KB／10s 直接斷線 http=000）
+// 慢的是 **body 傳輸**不是 TTFB：4.5MB 用了 150 秒，約 30 KB/s。
+// 先前設 90s 會把本來等得到的請求砍掉——跟 2026-08-19 設 30s 是同一個錯，
+// 差別只在那次的證據是 40s、這次是 154s。300s 給約 2 倍餘裕。
+//
+// ⚠ 這只是讓它等得到，不是好解。真正的問題是這支用 type=ALL 抓全市場 4.5MB，
+//   但它只需要追蹤名單那幾檔的收盤價。換成較窄的 endpoint 才是根治，
+//   那屬於行為改動，不在這輪修 bug 的範圍。
+const OFFICIAL_TIMEOUT_MS = 300_000
+// attempts 維持 3，但要知道它會跟 walk-back 相乘：最多 11 個日曆日 × 2 市場 × 3 次。
+// 之所以還沒調，是因為調它需要失敗率的分布資料，不是再換一個沒量過的數字。
+const OFFICIAL_ATTEMPTS = 3
+const OFFICIAL_BACKOFF_MS = [1_000, 3_000]
+
+// opt-in：只有顯式標記 retriable 的錯誤才重試。寫成 opt-out 的話，
+// 程式錯誤（TypeError、EACCES）也會換來三次真實的官方站重抓。
+async function fetchOfficialOnce(url) {
+  let response
+  try {
+    response = await fetch(url, {
+      headers: { 'user-agent': 'Mozilla/5.0' },
+      signal: AbortSignal.timeout(OFFICIAL_TIMEOUT_MS),
+    })
+  } catch (cause) {
+    const error = new Error(`官方抽核連線失敗（${url}）：${cause?.message ?? cause}`)
+    error.retriable = true
+    error.cause = cause
+    throw error
+  }
+  if (!response.ok) {
+    const error = new Error(`官方抽核 HTTP ${response.status}: ${url}`)
+    // 4xx 是真的錯（日期沒資料、參數打錯），重試只是白跑並打擾官方站。
+    error.retriable = response.status >= 500 || [408, 425, 429].includes(response.status)
+    throw error
+  }
+  // body 也要包在 try 裡。AbortSignal.timeout 同時管 headers 與 body：
+  // headers 回來了、body 讀到一半才逾時的話，會從這一行拋 TimeoutError，
+  // 而不是從上面的 fetch()。2026-09-11 實跑就是這樣讓 TimeoutError 穿過 retry
+  // 直接打到頂層、進程崩掉（5:01 後 DOMException，未被捕捉）。
+  let text
+  try {
+    text = await response.text()
+  } catch (cause) {
+    const message = String(cause?.message ?? cause)
+    const error = new Error(`官方抽核讀取回應內容失敗（${url}）：${message}`)
+    // 跟 tools/lib/market-fetch.mjs 同一套判準：只有連線層症狀才重試。
+    // 無條件 true 會讓程式錯誤（例如 res.text is not a function）也換來三次真實重抓。
+    error.retriable = /terminated|ECONNRESET|ETIMEDOUT|fetch failed|timeout|aborted/i.test(message)
+    error.cause = cause
+    throw error
+  }
+  const fetchedAt = asiaTaipeiTimestamp()
+  let json
+  try {
+    json = JSON.parse(text)
+  } catch (cause) {
+    // 官方站對壞參數／未知路徑會回 200＋text/html，跟真的半截 body 長得一樣。
+    // 帶上 byte 數與 content-type，兩者才分得開。
+    const contentType = response.headers?.get?.('content-type') ?? '未知'
+    const error = new Error(
+      `官方抽核回應不是 JSON（${url}｜${Buffer.byteLength(text)} bytes｜content-type ${contentType}）：${cause.message}`,
+    )
+    error.retriable = true
+    error.cause = cause
+    throw error
+  }
+  return { url, text, json, fetchedAt }
+}
+
+async function fetchOfficial(url) {
+  let lastError
+  for (let attempt = 1; attempt <= OFFICIAL_ATTEMPTS; attempt += 1) {
+    try {
+      return await fetchOfficialOnce(url)
+    } catch (error) {
+      lastError = error
+      if (error?.retriable !== true) break
+      if (attempt < OFFICIAL_ATTEMPTS) {
+        await new Promise((r) => setTimeout(r, OFFICIAL_BACKOFF_MS[attempt - 1] ?? 3_000))
+      }
+    }
+  }
+  throw lastError
+}
+
+function asiaTaipeiTimestamp() {
+  return new Intl.DateTimeFormat('sv-SE', {
+    timeZone: 'Asia/Taipei', dateStyle: 'short', timeStyle: 'medium', hour12: false,
+  }).format(new Date())
 }
 
 const officialCache = new Map()
@@ -311,6 +432,9 @@ async function officialDaily(date) {
     }
     return map
   })()
+  // 失敗的 promise 不留在 cache：否則同一次 run 內這個日期就永遠是那個錯誤，
+  // 連重試的機會都沒有（walk-back 會一路把後面的日期也判成同樣失敗）。
+  pending.catch(() => officialCache.delete(date))
   officialCache.set(date, pending)
   return pending
 }
@@ -336,66 +460,81 @@ function findExactPrice(prices, date, field, code) {
   return { row, value }
 }
 
-function officialCashDividend(policy) {
-  return [
-    '股東配發-盈餘分配之現金股利(元/股)',
-    '股東配發-法定盈餘公積發放之現金(元/股)',
-    '股東配發-資本公積發放之現金(元/股)',
-  ].reduce((sum, field) => sum + (number(policy[field]) ?? 0), 0)
-}
+// 事件金額與配股率一律走官方除權息計算結果表（見 lib/official-capital-events.mjs 的檔頭）。
+// 這裡刻意不再有「找一列年度相近的申報股利、差 0.5 元以內就收下」那條路徑：
+// 2026-09-08 實跑九檔，3189 就是靠那 0.5 元容差把申報的 1.75 元冒充成官方實際採用的
+// 1.517564 元印出去的；而 6669 2026-09-02 的純除權事件，被同一段拿去比 6/22 那筆現金，
+// 才吐出「FinMind 權息值=5185.002441 與官方現金股利=144.39154497 差距過大」。
+function classifyDividendEvent(event, prices, officialByKey, policies, parValues) {
+  const label = `${event.stock_id} ${dateLabel(event.date)}`
+  const official = officialByKey.get(officialEventKey(event.stock_id, event.date))
+  if (!official) {
+    throw new Error(`${label} FinMind 有除權息事件，但官方除權息計算結果表沒有這一天，不得採信`)
+  }
+  const resolved = resolveOfficialCapitalEvent({ official, policies, parValues })
 
-function candidateDividendYears(isoDate) {
-  const year = Number(isoDate.slice(0, 4))
-  return [String(year - 1911), String(year - 1912)]
-}
-
-function resolveOfficialDividend(event, officialPolicies) {
+  // FinMind 的 stock_and_cache_dividend 是它自己算的「權值+息值」（導出量，不是金額也不是比率）。
+  // 這裡只拿它當第二來源的交叉見證：對得上才用官方值，對不上代表兩邊在講不同的事件。
   const rightsValue = number(event.stock_and_cache_dividend)
-  if (rightsValue == null || rightsValue < 0) throw new Error(`${event.stock_id} ${dateLabel(event.date)} 權息值無法解析`)
-  const rocYears = candidateDividendYears(event.date)
-  const candidates = officialPolicies
-    .filter((policy) => String(policy['公司代號']).trim() === String(event.stock_id))
-    .filter((policy) => rocYears.includes(String(policy['股利年度']).trim()))
-    .map((policy) => ({ policy, cash: officialCashDividend(policy) }))
-    .filter((item) => item.cash > 0)
-    .sort((left, right) => {
-      const amountDiff = Math.abs(left.cash - rightsValue) - Math.abs(right.cash - rightsValue)
-      if (amountDiff !== 0) return amountDiff
-      return Number(right.policy['股利年度']) - Number(left.policy['股利年度'])
-    })
-  const best = candidates[0]
-  if (!best) {
-    throw new Error(`${event.stock_id} ${dateLabel(event.date)} 找不到 TWSE t187ap45_L 現金股利列（查 ${rocYears.join('／')} 年）`)
+  if (rightsValue == null || rightsValue < 0) throw new Error(`${label} FinMind 權息值無法解析`)
+  const vendorTolerance = Math.max(0.01, Math.abs(official.rights_and_dividend_value) * 1e-5)
+  const vendorDelta = Math.abs(rightsValue - official.rights_and_dividend_value)
+  if (vendorDelta > vendorTolerance) {
+    throw new Error(
+      `${label} FinMind 權息值=${rightsValue} 與官方 ${official.dataset} 權值+息值=` +
+      `${official.rights_and_dividend_value} 差 ${vendorDelta.toFixed(6)}（容差 ${vendorTolerance.toFixed(6)}）`
+    )
   }
-  if (Math.abs(best.cash - rightsValue) > 0.5) {
-    throw new Error(`${event.stock_id} ${dateLabel(event.date)} FinMind 權息值=${rightsValue} 與官方現金股利=${best.cash} 差距過大`)
-  }
-  return { rightsValue, cashDividend: best.cash, policy: best.policy }
-}
 
-function classifyDividendEvent(event, prices, officialPolicies) {
-  const { rightsValue, cashDividend, policy } = resolveOfficialDividend(event, officialPolicies)
   const prior = [...prices].filter((row) => row.date < event.date).sort((left, right) => right.date.localeCompare(left.date))[0]
   const priorClose = number(prior?.close)
-  if (!prior || priorClose == null) throw new Error(`${event.stock_id} ${dateLabel(event.date)} 缺除權息前一交易日收盤`)
-  if (event.stock_or_cache_dividend !== '息') {
-    throw new Error(`${event.stock_id} ${dateLabel(event.date)} 是「${event.stock_or_cache_dividend}」事件，現行管線不硬算，需人工處理`)
+  if (!prior || priorClose == null) throw new Error(`${label} 缺除權息前一交易日收盤`)
+  if (Math.abs(priorClose - official.prior_close) > 0.0001) {
+    throw new Error(`${label} FinMind 前一交易日收盤=${priorClose} 與官方除權息前收盤價=${official.prior_close} 不一致`)
   }
+
+  const cashDividend = resolved.cash_dividend_per_share
+  const stockRatio = resolved.stock_dividend_ratio
+  const hasCash = cashDividend > 0
+  const hasStock = stockRatio > 0
+  if (!hasCash && !hasStock) {
+    throw new Error(`${label} 官方標示「${official.kind}」卻解出零現金零配股，事件等於沒發生，不合理`)
+  }
+  const type = hasCash && hasStock ? 'cash_and_stock_dividend' : hasStock ? 'stock_dividend' : 'cash_dividend'
+  const typeLabel = hasCash && hasStock ? '除權息' : hasStock ? '除權' : '除息'
+
   return {
     date: event.date,
     date_label: dateLabel(event.date),
-    type: 'cash_dividend',
-    type_label: '除息',
+    type,
+    type_label: typeLabel,
     cash_dividend_per_share: cashDividend,
-    stock_dividend_ratio: 0,
+    stock_dividend_ratio: stockRatio,
     prior_trading_date: prior.date,
     prior_close: priorClose,
     event_yield_pct: round((cashDividend / priorClose) * 100, 6),
+    // 整個事件讓每股價值掉多少（現金＋配股一起），純除權時 event_yield_pct 是 0，
+    // 只看它會誤以為那天沒事。
+    event_value_pct: round((official.rights_and_dividend_value / priorClose) * 100, 6),
     finmind_rights_value: rightsValue,
+    finmind_vs_official_delta: round(vendorDelta, 8),
     official_cash_dividend_per_share: cashDividend,
-    official_dividend_progress: String(policy['決議（擬議）進度']).trim(),
-    official_dividend_year_roc: String(policy['股利年度']).trim(),
-    amount_source: TWSE_DIVIDEND_DATASET,
+    official_stock_dividend_ratio: stockRatio,
+    official_event_kind: official.kind,
+    official_prior_close: official.prior_close,
+    official_reference_price: official.reference_price,
+    official_rights_and_dividend_value: official.rights_and_dividend_value,
+    rebuilt_rights_and_dividend_value: round(resolved.rebuilt_rights_and_dividend_value, 6),
+    rebuild_delta: round(resolved.rebuild_delta, 10),
+    cash_source: resolved.cash_source,
+    ratio_source: resolved.ratio_source,
+    par_value: resolved.par_value,
+    par_value_source: resolved.par_value_source,
+    // 申報值只當旁證留檔。實跑九件裡四件與官方實際採用的息值對不上，所以它不是金額來源。
+    declared_cash_per_share: resolved.declared_cash_per_share,
+    official_dividend_progress: resolved.declared_dividend_progress,
+    official_dividend_year_roc: resolved.declared_dividend_year_roc,
+    amount_source: official.dataset,
     before_price: number(event.before_price),
     after_price: number(event.after_price),
     reference_price: number(event.reference_price),
@@ -446,6 +585,41 @@ function scanRow(row, period, sourceTrace, endDate) {
     trading_days_used: period.trading_days_used,
     source_trace: sourceTrace,
   }
+}
+
+function sourceTraceFor(dividendEvents, officialDataset, endDate) {
+  return [
+    { dataset: FINMIND_PRICE_DATASET, fields: ['open', 'close'], as_of: endDate },
+    {
+      dataset: FINMIND_DIVIDEND_DATASET,
+      fields: ['date', 'stock_and_cache_dividend', 'stock_or_cache_dividend'],
+      as_of: endDate,
+    },
+    ...actualOfficialDividendDatasets(dividendEvents).map((dataset) => ({
+      dataset,
+      fields: dataset === TPEX_EX_RIGHTS_DATASET
+        ? ['除權息日期', '代號', '權/息', '除權息前收盤價', '除權息參考價', '權值', '息值', '權值+息值', '現金股利', '每仟股無償配股']
+        : ['資料日期', '股票代號', '權/息', '除權息前收盤價', '除權息參考價', '權值+息值'],
+      as_of: endDate,
+      role: 'corporate_action_amount',
+    })),
+    // 配股率只有申報表給得出來（除權息計算結果表只印權值+息值合計）。
+    // 只有真的用到配股率的列才列這一支，沒有配股的列不掛不相關的來源。
+    ...(dividendEvents.some((event) => Number(event.stock_dividend_ratio) > 0 && event.par_value != null)
+      ? [{
+          dataset: TWSE_DIVIDEND_DATASET,
+          fields: [
+            '公司代號',
+            '股東配發-盈餘轉增資配股(元/股)',
+            '股東配發-法定盈餘公積轉增資配股(元/股)',
+            '股東配發-資本公積轉增資配股(元/股)',
+          ],
+          as_of: endDate,
+          role: 'stock_dividend_ratio',
+        }]
+      : []),
+    { dataset: officialDataset, fields: ['name', 'open', 'close'], as_of: endDate, role: 'crosscheck' },
+  ]
 }
 
 function parseExitedRows(universeText, weekStartDate, endDate) {
@@ -546,22 +720,80 @@ const expectedFullEnd = addCalendarDays(weekStartDate, 7)
 const windowCompleteness = endDate === expectedFullEnd ? 'full' : 'partial'
 const queryStart = [...universe.map((row) => row.added_date), weekStartDate].sort()[0]
 
-const rawRows = await Promise.all(universe.map(async (row) => {
-  const [prices, dividends] = await Promise.all([
-    finmind('TaiwanStockPrice', row.code, queryStart, endDate, token),
-    finmind('TaiwanStockDividendResult', row.code, queryStart, endDate, token),
-  ])
-  return {
+// FinMind 會在同時打開十多條連線時偶發 ECONNRESET。對帳單只有單位數追蹤股，
+// 逐檔抓取的時間成本很低，卻能避免把上游限流誤判成「本週沒有資料」。
+const rawRows = []
+for (const row of universe) {
+  const prices = await finmind('TaiwanStockPrice', row.code, queryStart, endDate, token)
+  const dividends = await finmind('TaiwanStockDividendResult', row.code, queryStart, endDate, token)
+  rawRows.push({
     row,
     prices: prices.sort((left, right) => left.date.localeCompare(right.date)),
     dividends,
-  }
-}))
+  })
+}
 
-const officialDividendPolicies = await fetchJson('https://openapi.twse.com.tw/v1/opendata/t187ap45_L')
-if (!Array.isArray(officialDividendPolicies) || officialDividendPolicies.length === 0) {
+const dividendPolicyDoc = await fetchOfficial('https://openapi.twse.com.tw/v1/opendata/t187ap45_L')
+if (!Array.isArray(dividendPolicyDoc.json) || dividendPolicyDoc.json.length === 0) {
   throw new Error('TWSE t187ap45_L 無股利資料')
 }
+const dividendPolicies = dividendPolicyDoc.json.map(normalizeDividendPolicy)
+
+// 面額是「配股(元/股) → 股數比率」的分母，必須有官方出處。
+// 舊版 `DEFAULT_PAR_VALUE = 10` 是假設值：面額與申報配股同時偏移時（面額 5 配 9.913973），
+// 參考價重建照樣過，所以那條防線擋不住這一類。
+const companyProfileDoc = await fetchOfficial(TWSE_COMPANY_PROFILE_URL)
+const parValues = parseCompanyParValues(companyProfileDoc.json, { sourceUrl: companyProfileDoc.url })
+
+// 官方事件清單。**先掃官方、再拿 FinMind 來對**，不是反過來——
+// 舊版只在 FinMind 已經回報「息」事件的那幾天去打 TPEx，所以 FinMind 漏掉一整個事件時
+// 沒有任何一支查詢會去那一天，缺事件在全鏈都看不見。
+// 兩支官方表都吃日期區間，整個累計視窗各一次請求就抓得完。
+const officialScanStart = queryStart
+const twseExRightsUrlUsed = twseExRightsUrl(officialScanStart, endDate)
+const tpexExRightsUrlUsed = tpexExRightsUrl(officialScanStart, endDate)
+const twseExRightsDoc = await fetchOfficial(twseExRightsUrlUsed)
+const tpexExRightsDoc = await fetchOfficial(tpexExRightsUrlUsed)
+const officialCapitalEvents = [
+  ...parseTwseExRights(twseExRightsDoc.json, { sourceUrl: twseExRightsUrlUsed }),
+  ...parseTpexExRights(tpexExRightsDoc.json, { sourceUrl: tpexExRightsUrlUsed }),
+]
+
+// 四份官方原件的**精確 bytes** 進 payload（gzip+base64，SHA-256 記的是原文）。
+// verifier 從這裡重新 parse 出自己的期望事件集合與配股率，不看 producer 的萃取結果——
+// CA-03 實測：producer 的兩份摘要（events 與 official_capital_event_scan）一起漏掉 6669 09-02 時，
+// 舊 verifier 互證通過，把本週 −70% 判成 DATA_READY。
+const officialSourceDocuments = [
+  archiveOfficialDocument({
+    id: 'twse_twt49u', dataset: TWSE_EX_RIGHTS_DATASET,
+    url: twseExRightsDoc.url, body: twseExRightsDoc.text, fetchedAt: twseExRightsDoc.fetchedAt,
+    query: { startDate: officialScanStart, endDate },
+  }),
+  archiveOfficialDocument({
+    id: 'tpex_exdailyq', dataset: TPEX_EX_RIGHTS_DATASET,
+    url: tpexExRightsDoc.url, body: tpexExRightsDoc.text, fetchedAt: tpexExRightsDoc.fetchedAt,
+    query: { startDate: officialScanStart, endDate },
+  }),
+  archiveOfficialDocument({
+    id: 'twse_t187ap45_L', dataset: TWSE_DIVIDEND_DATASET,
+    url: dividendPolicyDoc.url, body: dividendPolicyDoc.text, fetchedAt: dividendPolicyDoc.fetchedAt,
+    query: null,
+  }),
+  archiveOfficialDocument({
+    id: 'twse_t187ap03_L', dataset: TWSE_COMPANY_PROFILE_DATASET,
+    url: companyProfileDoc.url, body: companyProfileDoc.text, fetchedAt: companyProfileDoc.fetchedAt,
+    query: null,
+  }),
+]
+if (officialCapitalEvents.length === 0) {
+  throw new Error('官方除權息計算結果表在整個視窗內回 0 筆——空集合不得當成「沒有事件」')
+}
+const officialCapitalEventsByKey = new Map(
+  officialCapitalEvents.map((event) => [officialEventKey(event.code, event.event_date), event])
+)
+const officialCapitalEventDates = (code, windowStart) => officialCapitalEvents
+  .filter((event) => event.code === code && event.event_date > windowStart && event.event_date <= endDate)
+  .map((event) => event.event_date)
 
 const startDates = rawRows.map(({ row, prices }) => {
   const first = prices.find((price) => price.date > row.added_date)
@@ -600,33 +832,53 @@ const rows = rawRows.map(({ row, prices, dividends }) => {
     throw new Error(`${row.code} 名稱不一致：權威池=${row.name}／官方=${officialEnd.name}`)
   }
 
+  // 官方 vs FinMind 逐日對帳，再驗「沒有官方事件卻跳超過漲跌幅上限」的日子。
+  // 前者抓漏報事件，後者抓減資／面額變更／分割這種根本不進除權息表的公司行動。
+  const officialDatesSinceStart = officialCapitalEventDates(row.code, startDate)
+  reconcileEventCoverage({
+    code: row.code,
+    officialDates: officialDatesSinceStart,
+    vendorDates: dividends.map((event) => event.date),
+    windowStart: startDate,
+    windowEnd: endDate,
+  })
+  assertNoUnexplainedPriceJump({
+    code: row.code,
+    prices,
+    officialDates: officialDatesSinceStart,
+    windowStart: startDate,
+    windowEnd: endDate,
+  })
+
   const events = dividends
     .filter((event) => event.date > startDate && event.date <= endDate)
-    .map((event) => classifyDividendEvent(event, prices, officialDividendPolicies))
+    .map((event) => classifyDividendEvent(event, prices, officialCapitalEventsByKey, dividendPolicies, parValues))
   const weekEvents = events.filter((event) => event.date > weekStartDate && event.date <= endDate)
+
+  // **兩個窗各自**與官方原件比對，不是只比累計。
+  // CA-01 實測：累計與官方掃描都留著 6669 09-02、只有 weekly.events 被清空時，
+  // 舊鏈把本週印成 −70%（正確是 −10.516162%）而全鏈綠——因為週窗從來沒被反查過。
+  for (const [windowName, windowStart, windowEvents] of [
+    ['cumulative', startDate, events],
+    ['weekly', weekStartDate, weekEvents],
+  ]) {
+    for (const event of windowEvents) {
+      assertEventDateInWindow({
+        label: `${row.code} ${windowName}`, date: event.date, windowStart, windowEnd: endDate,
+      })
+    }
+    assertExactEventDateSet({
+      label: `${row.code} ${windowName} (${windowStart}, ${endDate}]`,
+      expected: officialEventDatesInWindow({
+        officialEvents: officialCapitalEvents, code: row.code, windowStart, windowEnd: endDate,
+      }),
+      actual: windowEvents.map((event) => event.date),
+    })
+  }
   const cumulative = calculateReturn(startOpen, end.value, events)
   const weekly = calculateReturn(weekStart.value, end.value, weekEvents)
   const officialDataset = officialEnd.dataset
-  const sourceTrace = [
-    { dataset: FINMIND_PRICE_DATASET, fields: ['open', 'close'], as_of: endDate },
-    {
-      dataset: FINMIND_DIVIDEND_DATASET,
-      fields: ['date', 'stock_and_cache_dividend', 'stock_or_cache_dividend'],
-      as_of: endDate,
-    },
-    {
-      dataset: TWSE_DIVIDEND_DATASET,
-      fields: [
-        '公司代號',
-        '股東配發-盈餘分配之現金股利(元/股)',
-        '股東配發-法定盈餘公積發放之現金(元/股)',
-        '股東配發-資本公積發放之現金(元/股)',
-      ],
-      as_of: endDate,
-      role: 'cash_dividend_amount',
-    },
-    { dataset: officialDataset, fields: ['name', 'open', 'close'], as_of: endDate, role: 'crosscheck' },
-  ]
+  const sourceTrace = sourceTraceFor(events, officialDataset, endDate)
 
   return {
     ...row,
@@ -672,7 +924,17 @@ const rows = rawRows.map(({ row, prices, dividends }) => {
 const exitedThisWeek = parseExitedRows(universeMarkdown, weekStartDate, endDate)
 const weeklyEventCodes = rows.filter((row) => row.weekly.corporate_action_flag).map((row) => ({ Code: row.code }))
 const cumulativeEventCodes = rows.filter((row) => row.cumulative.corporate_action_flag).map((row) => ({ Code: row.code }))
-const capitalEventCodes = []
+// 反查用的公司行動清單。**必須來自官方掃描**——舊版寫死 `[]`，
+// 於是 `check-ep-return-basis.mjs --capital-events` 那個迴圈跑 0 圈，
+// 「這些股必 flag=true 或 blocked」這條反向驗從 EP39 到 EP50 一次都沒實際比對過任何一檔。
+// 拿 weekly-events.json（本管線自己的 flag 產的）去反查本管線，也只是自己驗自己。
+const capitalEventCodes = [...new Set(
+  officialCapitalEvents
+    .filter((event) => universe.some((row) => row.code === event.code))
+    .filter((event) => event.event_date > weekStartDate && event.event_date <= endDate)
+    .filter((event) => String(event.kind).includes('權'))
+    .map((event) => event.code)
+)].sort().map((code) => ({ Code: code }))
 const generatedAt = new Intl.DateTimeFormat('sv-SE', {
   timeZone: 'Asia/Taipei',
   dateStyle: 'short',
@@ -681,7 +943,9 @@ const generatedAt = new Intl.DateTimeFormat('sv-SE', {
 }).format(new Date())
 
 const payload = {
-  schema_version: 1,
+  // v2：每個事件都帶官方除權除息計算結果表的原始欄位（前收盤／參考價／權值+息值／權息別），
+  // verify 才有辦法自己重算配股率，而不是只能相信 producer 說 match。
+  schema_version: 2,
   episode: episode.label,
   universe: {
     path: 'docs/podcast/tracking-universe.md',
@@ -729,16 +993,53 @@ const payload = {
     FINMIND_DIVIDEND_DATASET,
     TWSE_DATASET,
     TPEX_DATASET,
-    TWSE_DIVIDEND_DATASET,
+    ...actualOfficialDividendDatasets(rows.flatMap((row) => row.cumulative.events)),
+    // 配股率的來源是申報表，不是除權息計算結果表；有用到才列，沒用到不掛。
+    ...(rows.some((row) => row.cumulative.events.some(
+      (event) => Number(event.stock_dividend_ratio) > 0 && event.par_value != null,
+    )) ? [TWSE_DIVIDEND_DATASET] : []),
   ],
   event_official_verification: rows.flatMap((row) => row.weekly.events.map((event) => ({
     code: row.code,
     name: row.name,
     event_date: event.date,
     event_date_label: event.date_label,
+    official_event_kind: event.official_event_kind,
     cash_dividend_per_share: event.cash_dividend_per_share,
+    stock_dividend_ratio: event.stock_dividend_ratio,
+    cash_source: event.cash_source,
+    ratio_source: event.ratio_source,
+    par_value: event.par_value,
+    par_value_source: event.par_value_source,
+    official_prior_close: event.official_prior_close,
+    official_reference_price: event.official_reference_price,
+    official_rights_and_dividend_value: event.official_rights_and_dividend_value,
+    rebuilt_rights_and_dividend_value: event.rebuilt_rights_and_dividend_value,
+    rebuild_delta: event.rebuild_delta,
+    declared_cash_per_share: event.declared_cash_per_share,
     sources: [FINMIND_DIVIDEND_DATASET, event.amount_source],
   }))),
+  // 官方原件精確 bytes。**這是 verifier 唯一的獨立地面**：它不重打 API（避免 verify 的結論
+  // 隨當下網路狀態漂移），改成核 SHA 後從這裡重新 parse。七個正式產出物檔名不變。
+  official_source_documents: officialSourceDocuments,
+  official_capital_event_scan: {
+    twse_url: twseExRightsUrlUsed,
+    tpex_url: tpexExRightsUrlUsed,
+    scanned_from: officialScanStart,
+    scanned_to: endDate,
+    official_row_count: officialCapitalEvents.length,
+    universe_events: officialCapitalEvents
+      .filter((event) => universe.some((row) => row.code === event.code))
+      .filter((event) => event.event_date > officialScanStart && event.event_date <= endDate)
+      .map((event) => ({
+        code: event.code,
+        event_date: event.event_date,
+        event_date_label: dateLabel(event.event_date),
+        kind: event.kind,
+        dataset: event.dataset,
+      }))
+      .sort((left, right) => left.event_date.localeCompare(right.event_date) || left.code.localeCompare(right.code)),
+  },
   rows,
 }
 
@@ -750,7 +1051,12 @@ const cumulativeScan = {
     as_of_label: dateLabel(endDate),
     scope: 'cumulative_since_added',
   },
-  rows: rows.map((row) => scanRow(row, row.cumulative, row.source_trace, endDate)),
+  rows: rows.map((row) => scanRow(
+    row,
+    row.cumulative,
+    sourceTraceFor(row.cumulative.events, row.official_crosscheck.dataset, endDate),
+    endDate
+  )),
 }
 const weeklyScan = {
   meta: {
@@ -760,7 +1066,12 @@ const weeklyScan = {
     as_of_label: dateLabel(endDate),
     scope: 'weekly_close_to_close',
   },
-  rows: rows.map((row) => scanRow(row, row.weekly, row.source_trace, endDate)),
+  rows: rows.map((row) => scanRow(
+    row,
+    row.weekly,
+    sourceTraceFor(row.weekly.events, row.official_crosscheck.dataset, endDate),
+    endDate
+  )),
 }
 
 const csvHeaders = [
@@ -768,14 +1079,25 @@ const csvHeaders = [
   'week_start_date', 'week_start_close_raw', 'end_date', 'end_close_raw',
   'cumulative_cash_dividend_per_share', 'cumulative_published_return_pct', 'cumulative_debug_raw_return_pct',
   'weekly_cash_dividend_per_share', 'weekly_published_return_pct', 'weekly_debug_raw_return_pct',
-  'weekly_event', 'weekly_event_yield_pct', 'status', 'status_label', 'discipline_marker',
+  // yield 只算現金，純除權那列會是 0.00；value 是整個事件讓每股價值掉幾 %，
+  // 兩欄語意不同，所以是加欄不是改欄（既有 consumer 全部 header-driven）。
+  'weekly_event', 'weekly_event_yield_pct', 'weekly_event_value_pct', 'status', 'status_label', 'discipline_marker',
   'group', 'source', 'source_memberships', 'official_crosscheck',
 ]
 const csvRows = rows.map((row) => {
+  // 純除權事件的現金是 0；照舊格式會印成「除權 0元」，等於在卡上宣稱那天沒事發生。
   const weeklyEvent = row.weekly.events
-    .map((event) => `${event.date_label} ${event.type_label} ${event.cash_dividend_per_share}元`)
+    .map((event) => {
+      const parts = []
+      if (event.cash_dividend_per_share > 0) parts.push(`現金 ${event.cash_dividend_per_share}元`)
+      if (event.stock_dividend_ratio > 0) {
+        parts.push(`配股 ${round(event.stock_dividend_ratio * 1000, 4)}股/千股`)
+      }
+      return `${event.date_label} ${event.type_label} ${parts.join('＋')}`
+    })
     .join('；')
   const weeklyYield = row.weekly.events.map((event) => event.event_yield_pct.toFixed(2)).join('；')
+  const weeklyValue = row.weekly.events.map((event) => event.event_value_pct.toFixed(2)).join('；')
   return [
     row.code, row.name, row.added_date, row.start_date, row.start_open_raw.toFixed(4),
     row.week_start_date, row.week_start_close_raw.toFixed(4), row.end_date, row.end_close_raw.toFixed(4),
@@ -785,7 +1107,7 @@ const csvRows = rows.map((row) => {
     row.weekly.cash_dividend_per_share.toFixed(4),
     row.weekly.display_return_pct.toFixed(2),
     row.weekly.debug_raw_return_pct.toFixed(6),
-    weeklyEvent, weeklyYield, row.status, row.status_label, row.discipline_marker,
+    weeklyEvent, weeklyYield, weeklyValue, row.status, row.status_label, row.discipline_marker,
     row.group.title, row.source, row.source_memberships.join('|'), `${row.official_crosscheck.dataset}:match`,
   ]
 })

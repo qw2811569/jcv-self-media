@@ -7,6 +7,12 @@ import { fileURLToPath } from 'node:url'
 
 import { loadEpisodeContract } from './lib/episode-contract.mjs'
 import { inspectScriptFocus } from './lib/script-focus.mjs'
+import { inspectDeliveryEvidence } from './run-podcast-delivery-job.mjs'
+import {
+  WEDNESDAY_FIXED_UNIT_FIRST_EPISODE,
+  inspectWednesdayFixedUnits as inspectWednesdaySpokenUnits,
+} from './lib/wednesday-sector-board.mjs'
+import { inspectFridayFixedUnits } from './lib/friday-fixed-units.mjs'
 
 const THIS_FILE = fileURLToPath(import.meta.url)
 const DEFAULT_PODCAST_DIR = path.resolve(path.dirname(THIS_FILE), '..')
@@ -29,9 +35,6 @@ const FRIDAY_EVENT_FILES = Object.freeze([
   { rel: 'event-review-verdicts.json', kind: 'json' },
   { rel: 'event-forward-register.json', kind: 'json' },
 ])
-
-const MAX_FIRST_SEGMENT_CHARS = 900
-const SINCE_FIRST_SEGMENT_CAP = 50
 
 // 這張表是 recording gate 真正有 checker 的 producer mapping。錄音 lane 的
 // producer 名單仍以 episode type 為 authority；兩邊必須 exact equality，否則
@@ -119,7 +122,7 @@ function inspectRequiredFile(file, { rel, kind, minChars = 0, maxChars = 0 }) {
 // draft 的段落切點只能由 Markdown heading line 決定。舊版用 draft.indexOf(token)
 // 搜裸 token，正文一提到「開獎」「持倉」就被當成下一段起點；EP48 更極端——第一個
 // heading 自己就叫「## 第一段 · 大盤週報＋上週四件事開獎＋下週雷達」，第二段的切點
-// 落在第一段自己的標題裡，第一段字數量到個位數，900 字上限等於沒有。
+// 落在第一段自己的標題裡，會把市場段正文誤判為空，漏驗盤勢內容。
 // fenced code、HTML 註解與 heading 之外的行都不是段落邊界。
 function visibleLines(source) {
   const lines = []
@@ -227,40 +230,56 @@ function inspectDraftSegments(contract, episodeDir) {
   return [`draft.md 第${missing.n}段缺 canonical heading token：${tokens.join('／')}${hint}`]
 }
 
-function spokenCharacterCount(source) {
-  const withoutLinkTargets = visibleLines(source)
-    .map((line) => line.text)
-    .join('\n')
-    .replace(/\[([^\]]+)\]\([^)]+\)/gu, '$1')
-  return Array.from(withoutLinkTargets.replace(/[\s#>*_~`(){}|\\-]/gu, '')).length
+
+export function firstSegmentVisibleText(contract, episodeDir) {
+  return segmentVisibleText(contract, episodeDir, 1)
 }
 
-function inspectFirstSegmentLength(contract, episodeDir) {
-  if (contract.episode < SINCE_FIRST_SEGMENT_CAP) return []
-  const draft = readDraft(episodeDir)
-  if (draft === null) return []
-  const segments = sortedSegments(contract)
-  if (segments.length < 2) return []
-  const picked = selectSegmentHeadings(parseDraftHeadings(draft), segments)
-  if (picked.length < 2) return []
-  const count = spokenCharacterCount(draft.slice(picked[0].offset, picked[1].offset))
-  if (count <= MAX_FIRST_SEGMENT_CHARS) return []
-  return [
-    `draft.md 第一段約 ${count} 字，超過錄音上限 ${MAX_FIRST_SEGMENT_CHARS} 字（預設 30–45 秒，硬上限 3 分鐘）`,
-  ]
-}
-
-function firstSegmentVisibleText(contract, episodeDir) {
+function segmentVisibleText(contract, episodeDir, segmentNumber) {
   const draft = readDraft(episodeDir)
   if (draft === null) return null
   const segments = sortedSegments(contract)
-  if (segments.length < 2) return null
+  if (segmentNumber < 1 || segments.length < segmentNumber) return null
   const picked = selectSegmentHeadings(parseDraftHeadings(draft), segments)
-  if (picked.length < 2) return null
-  return visibleLines(draft.slice(picked[0].offset, picked[1].offset))
+  if (picked.length < segmentNumber) return null
+  const start = picked[segmentNumber - 1].offset
+  const end = picked[segmentNumber]?.offset ?? draft.length
+  return visibleLines(draft.slice(start, end))
     .map((line) => line.text)
     .join('\n')
     .replace(/\[([^\]]+)\]\([^)]+\)/gu, '$1')
+}
+
+// 使用者指定的週三固定單元不能因新增產業主題而消失。這一關只驗口播責任有
+// 出現在正確段落，不把錄後族群榜／對帳單圖卡倒灌成 recording blocker。
+// EP60 起改用寫稿驗收同一支正文檢查：段落標題不算內容（EP59 只有標題也能 PASS 的漏洞）。
+// EP51–59 已錄，保留原判準不追溯改判。
+// 週五同型檢查（EP61+）：寫稿驗收與錄前 gate 共用 lib/friday-fixed-units.mjs。
+function inspectFridaySpokenUnits(contract, episodeDir) {
+  const draft = readDraft(episodeDir)
+  if (draft === null) return [] // required-file gate 會回報缺 draft.md。
+  return inspectFridayFixedUnits({ script: draft, contract, podcastDir: path.dirname(episodeDir) })
+    .issues.map((issue) => `draft.md ${issue}`)
+}
+
+function inspectWednesdayFixedUnits(contract, episodeDir) {
+  if (contract.slotType !== 'wed' || contract.episode < 51) return []
+  if (contract.episode >= WEDNESDAY_FIXED_UNIT_FIRST_EPISODE) {
+    const draft = readDraft(episodeDir)
+    if (draft === null) return [] // required-file gate 會回報缺 draft.md。
+    return inspectWednesdaySpokenUnits({ script: draft, contract, podcastDir: path.dirname(episodeDir) })
+      .issues.map((issue) => `draft.md ${issue}`)
+  }
+  const first = segmentVisibleText(contract, episodeDir, 1)
+  const second = segmentVisibleText(contract, episodeDir, 2)
+  const issues = []
+  if (first !== null && !first.includes('本週族群榜')) {
+    issues.push('draft.md 第一段缺週三固定單元「本週族群榜」；產業地圖不得取代族群榜')
+  }
+  if (second !== null && !second.includes('每週對帳單')) {
+    issues.push('draft.md 第二段缺週三固定單元「每週對帳單」；產業地圖必須接在對帳後')
+  }
+  return issues
 }
 
 function numericDateSpeechForms(iso) {
@@ -606,9 +625,18 @@ function commandsForAuthoring({ contract, episodeDir, podcastDir }) {
         '--profile', 'recording',
       ]]
     : []
+  const industryMapSeriesCommands = contract.episode >= 51 && contract.slotType === 'wed'
+    ? [[
+        tool('prepare-industry-map-week.mjs'),
+        '--check',
+        '--episode', contract.episodeArg,
+        '--podcast-dir', podcastDir,
+      ]]
+    : []
   return [
     ...intakeCommands,
     ...airDateMarketCommands,
+    ...industryMapSeriesCommands,
     [tool('lint-deliverable.mjs'), path.join(episodeDir, 'draft.md')],
     ...(contract.episode >= 50 && contract.slotType === 'fri'
       ? [[tool('check-friday-events.mjs'), contract.episodeArg]]
@@ -701,14 +729,26 @@ export function checkRecordingReady({ episodeArg, podcastDir = DEFAULT_PODCAST_D
   const episodeDir = path.join(root, contract.episodeArg)
   const issues = []
   const reviewReasons = []
+  // Legacy manual authoring uses its original chronology checks. The EP55+
+  // Code-first consumer has a different, explicit sequence: local Claude Code
+  // research and writing, then Codex cross-model review. Adoption mtimes cannot prove it.
+  const deliveryEvidence = inspectDeliveryEvidence(root, contract.episodeArg)
   for (const descriptor of authoringFilesFor(contract)) {
-    const problem = inspectRequiredFile(path.join(episodeDir, descriptor.rel), descriptor)
+    // 1800 字上限是寫稿前研究 memo 的內容規範。交付 lane 在寫稿後把同版 Claude
+    // 審查原文 exact 採用成 research-claude.md（evidence 已驗 exact 與雙簽）；
+    // 截短就不是原文，所以只對這份審查原文免上限，下限與其他檔不變。
+    const reviewOriginal = descriptor.rel === 'research-claude.md' && deliveryEvidence?.ok === true && deliveryEvidence.review_memo_adopted === true
+    const problem = inspectRequiredFile(path.join(episodeDir, descriptor.rel), reviewOriginal ? { ...descriptor, maxChars: 0 } : descriptor)
     if (problem) issues.push(problem)
   }
   issues.push(...inspectDraftSegments(contract, episodeDir))
-  issues.push(...inspectFirstSegmentLength(contract, episodeDir))
+  issues.push(...inspectWednesdayFixedUnits(contract, episodeDir))
+  issues.push(...inspectFridaySpokenUnits(contract, episodeDir))
   issues.push(...inspectLateStartVisibleAsOf(contract, episodeDir))
-  issues.push(...inspectEditorialOrder(contract, episodeDir))
+  if (deliveryEvidence === null && Number(contract.episodeArg.slice(2)) >= 59) {
+    issues.push('EP59+ 缺當版 Code 交付與口吻候選雙簽，不得用舊編輯路徑冒充可錄')
+  } else if (deliveryEvidence === null) issues.push(...inspectEditorialOrder(contract, episodeDir))
+  else if (!deliveryEvidence.ok) issues.push(...deliveryEvidence.issues)
   issues.push(...inspectEditorialIntakePresence(contract, episodeDir))
   issues.push(...inspectScriptFocus({
     episodeDir,
@@ -776,6 +816,7 @@ export function checkRecordingReady({ episodeArg, podcastDir = DEFAULT_PODCAST_D
     slotType: contract.slotType,
     issues,
     reviewReasons,
+    editorial_evidence: deliveryEvidence?.ok ? deliveryEvidence.mode : 'legacy-authoring-order',
   }
 }
 

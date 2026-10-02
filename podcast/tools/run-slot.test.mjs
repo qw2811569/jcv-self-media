@@ -508,11 +508,31 @@ test('休市 Friday scanner 只用 research brief 預先鎖定的 intake SHA 回
     baseline: '2026-09-18', end: '2026-09-25',
   })
   for (const command of commands.filter(candidate => candidate.file === 'python3')) {
+    const closureIndex = command.args.indexOf('--verified-closure-last-session')
+    assert.notEqual(closureIndex, -1)
+    assert.equal(command.args[closureIndex + 1], '2026-09-24')
     const index = command.args.indexOf('--company-profile-replay')
     assert.notEqual(index, -1)
     assert.equal(command.args[index + 1], 'ep58/editorial-intake.postclose-delta.json')
     assert.equal(command.args[index + 3], '5157b19de415aef24fd335297b6723b3b205cc92ab7e9a7a55deb4979acd3b1f')
   }
+  const openFriday = buildCommands('scan-biaotai', {
+    episodeArg: 'ep60', week: '2026-09-28', baseline: '2026-09-24', end: '2026-10-02',
+  })
+  assert.ok(openFriday.filter(candidate => candidate.file === 'python3')
+    .every(command => !command.args.includes('--verified-closure-last-session')))
+  const closedFriday = buildCommands('scan-biaotai', {
+    episodeArg: 'ep61', week: '2026-10-05', baseline: '2026-10-02', end: '2026-10-09',
+  })
+  assert.ok(closedFriday.filter(candidate => candidate.file === 'python3')
+    .every(command => command.args.includes('2026-10-08')))
+})
+
+test('休市當日掃描只接受已驗雙市場休市，行情截到最後開市日', () => {
+  const result = spawnSync('python3', ['-m', 'unittest', 'tools.test_scan_biaotai_holiday', '-q'], {
+    cwd: path.resolve(import.meta.dirname, '..'), encoding: 'utf8',
+  })
+  assert.equal(result.status, 0, `${result.stdout}\n${result.stderr}`)
 })
 
 test('A2/A3 selection policy 以同一 canonical repo-relative path 傳給 first/final scanner', () => {

@@ -55,6 +55,7 @@ import {
   recordingTextCorrectionReceiptSha256,
   recordingTextCorrectionReviewEvidenceErrors,
 } from './lib/recording-text-correction-chain.mjs'
+import { boundCardFormatReceipt } from './lib/bound-method-snapshots.mjs'
 
 const podcastDir = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..')
 const epArg = process.argv[2]
@@ -150,12 +151,13 @@ const resolveScope = (raw) => {
 }
 
 const resolveCanonical = () => {
-  const abs = path.join(podcastDir, 'card-format-system.md')
+  const bound = boundCardFormatReceipt({ podcastDir, episode: epArg })
+  const abs = path.join(podcastDir, bound?.rel ?? 'card-format-system.md')
   assertNoSymlinkComponents(podcastDir, abs, 'canonical card format')
   const stat = fs.statSync(abs)
   if (!stat.isFile()) throw new Error('canonical card format 必須是 regular file')
   if (stat.nlink > 1) throw new Error('canonical card format 不得是 hardlink')
-  return { rel: 'card-format-system.md', sha256: sha(abs), bytes: stat.size }
+  return bound ?? { rel: 'card-format-system.md', sha256: sha(abs), bytes: stat.size }
 }
 
 const scopeCovers = (scope, rel) => rel === scope || rel.startsWith(`${scope}/`)
@@ -355,7 +357,7 @@ const validateStoredTargetList = (targets, scope, label) => {
 const validateStoredCanonical = (receipt, scope) => {
   if (!receipt || typeof receipt !== 'object') throw new Error(`adaptation ${scope} 缺 canonical card format receipt`)
   assertExactKeys(receipt, ['rel', 'sha256', 'bytes'], `adaptation ${scope} canonical_card_format`)
-  if (receipt.rel !== 'card-format-system.md'
+  if (receipt.rel !== resolveCanonical().rel
     || !/^[a-f0-9]{64}$/.test(receipt.sha256)
     || !Number.isInteger(receipt.bytes) || receipt.bytes < 0) {
     throw new Error(`adaptation ${scope} canonical card format path／指紋不合法`)

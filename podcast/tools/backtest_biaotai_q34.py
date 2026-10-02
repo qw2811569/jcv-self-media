@@ -35,10 +35,21 @@ SPEC.loader.exec_module(SCAN)
 
 
 PUBLISHED_Q12_EXPECTED = {
-    "EP40": {"q1": ["1402", "2412"], "q2": ["6669", "3231"]},
+    "EP40": {"q1": [], "q2": ["3231", "6669", "2317"]},
     "EP42": {
-        "q1": ["2881", "2006", "2845"],
-        "q2": ["2610", "2357"],
+        "q1": ["2881"],
+        "q2": ["2610", "2357", "2006"],
+    },
+}
+LEGACY_Q12_PUBLICATION_EVIDENCE = {
+    "EP38": {
+        "q1": {
+            "stock_ids": ("2884", "2006", "2912"),
+            "names": ("玉山金", "東和鋼鐵", "統一超"),
+            "transcript_marker": "[17:43]",
+        },
+        "card_path": "podcast/ep38/誰先表態圖卡/EP38-誰先表態.html",
+        "transcript_path": "podcast/ep38/ep38-逐字稿.md",
     },
 }
 Q34_EXPECTED = {
@@ -221,11 +232,79 @@ def evaluate_historical_q12_pool(
     return pools
 
 
-def published_q12_receipt(scan: dict[str, Any]) -> dict[str, list[str]]:
-    return {
-        "q1": stock_ids(scan["main_ranking"]),
-        "q2": stock_ids(scan["expressed_ranking"]),
-    }
+def legacy_q12_published_ids(episode: str, quadrant: int) -> tuple[str, ...]:
+    """Return a narrow legacy allowlist only after its card/transcript witness."""
+    legacy = LEGACY_Q12_PUBLICATION_EVIDENCE.get(episode)
+    lane = legacy.get(f"q{quadrant}") if legacy else None
+    if not legacy or not lane:
+        return ()
+    card_path = REPO_ROOT / str(legacy["card_path"])
+    transcript_path = REPO_ROOT / str(legacy["transcript_path"])
+    try:
+        card_html = card_path.read_text(encoding="utf-8")
+        transcript = transcript_path.read_text(encoding="utf-8")
+    except OSError as exc:
+        raise RuntimeError(f"legacy publication evidence 無法讀取：{exc}") from exc
+    for stock_id in lane["stock_ids"]:
+        if f'<span class="q-code">{stock_id}</span>' not in card_html:
+            raise RuntimeError(
+                f"legacy publication card evidence 缺 Q{quadrant} {stock_id}："
+                f"{card_path}"
+            )
+    transcript_marker = str(lane["transcript_marker"])
+    transcript_evidence = next(
+        (line for line in transcript.splitlines() if transcript_marker in line),
+        "",
+    )
+    if not transcript_evidence:
+        raise RuntimeError(
+            f"legacy publication transcript evidence 缺 Q{quadrant} marker "
+            f"{transcript_marker}：{transcript_path}"
+        )
+    for name in lane["names"]:
+        if name not in transcript_evidence:
+            raise RuntimeError(
+                f"legacy publication transcript evidence 缺 Q{quadrant} {name}："
+                f"{transcript_path}"
+            )
+    return tuple(str(stock_id) for stock_id in lane["stock_ids"])
+
+
+def q12_call_has_publication_authority(
+    ledger: dict[str, Any], quadrant: int, stock_id: str
+) -> bool:
+    """Apply Q1/Q2 publication authority without treating a scan as a card."""
+    if str(ledger.get("published_at") or "").strip():
+        return True
+    raw_episode = str(ledger.get("episode") or "").strip().upper()
+    episode = raw_episode if raw_episode.startswith("EP") else f"EP{raw_episode}"
+    return stock_id in legacy_q12_published_ids(episode, quadrant)
+
+
+def published_q12_receipt(path: Path) -> dict[str, list[str]]:
+    """Read scored Q1/Q2 calls from the publication ledger authority."""
+    ledger = load_json(path)
+    receipt: dict[str, list[str]] = {"q1": [], "q2": []}
+    for row in ledger.get("calls", []):
+        quadrant = row.get("quadrant")
+        if (
+            quadrant not in (1, 2)
+            or row.get("card_role") != "quadrants"
+            or row.get("scored") is not True
+        ):
+            continue
+        stock_id = str(row.get("code") or row.get("stock_id") or "").strip()
+        if not stock_id:
+            raise RuntimeError(f"正式 published call 缺 code/stock_id：{path}")
+        if not q12_call_has_publication_authority(
+            ledger, int(quadrant), stock_id
+        ):
+            continue
+        lane = f"q{quadrant}"
+        if stock_id in receipt[lane]:
+            raise RuntimeError(f"正式 published call 重複：{path} Q{quadrant} {stock_id}")
+        receipt[lane].append(stock_id)
+    return receipt
 
 
 def q34_window(
@@ -448,11 +527,18 @@ def build_report() -> dict[str, Any]:
     published_receipts: dict[str, Any] = {}
     q12_pool_receipts: dict[str, Any] = {}
     for episode, scan in scans.items():
-        published = published_q12_receipt(scan)
+        published_calls_path = (
+            PODCAST_DIR / episode.lower() / "published-calls.json"
+        )
+        published = published_q12_receipt(published_calls_path)
         require_equal(published, PUBLISHED_Q12_EXPECTED[episode], f"{episode} ①② 已發布名單")
         published_receipts[episode] = {
             **published,
-            "scan_sha256": sha256(
+            "published_calls_path": str(
+                published_calls_path.relative_to(REPO_ROOT)
+            ),
+            "published_calls_sha256": sha256(published_calls_path),
+            "candidate_scan_sha256": sha256(
                 PODCAST_DIR / episode.lower() / "biaotai-scan.json"
             ),
             "selection_week": (
@@ -631,10 +717,12 @@ def format_report(report: dict[str, Any]) -> str:
     for episode in ("EP40", "EP42"):
         published = report["published_q12"][episode]
         replay = report["round6_q1_pool_replay"][episode]
+        published_q1 = ",".join(published["q1"]) or "無"
+        published_q2 = ",".join(published["q2"]) or "無"
         lines.extend([
             (
-                f"{episode} 已發布不回寫：①={','.join(published['q1'])}；"
-                f"②={','.join(published['q2'])}"
+                f"{episode} 已發布不回寫：①={published_q1}；"
+                f"②={published_q2}"
             ),
             (
                 f"{episode} ① shadow replay pool："

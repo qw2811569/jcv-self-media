@@ -19,6 +19,15 @@
 // 用法：
 //   node tools/check-card-source-alignment.mjs ep42
 //   node tools/check-card-source-alignment.mjs ep42 --record   # 產生／更新 receipt
+//   node tools/check-card-source-alignment.mjs ep52 --record --scope-extend \
+//     --reason <原因> --review-evidence reviews/<codex>.md --review-evidence reviews/<claude>.md
+//     # 同一集新增一整組（新系列子夾）卡圖；prior 的卡／role／來源／renderer／字型全部逐項比對未變
+//   node tools/check-card-source-alignment.mjs ep52 --record --scope-extend --refresh-scope <既有系列子夾> \
+//     --reason <原因> --review-evidence reviews/<codex>.md --review-evidence reviews/<claude>.md
+//     # 同一次原子 transition 內，允許具名既有 scope 的 source／卡 HTML／像素內容更新；
+//     # role／路徑集合／renderer／字型仍 exact，未具名的既有 scope 漂移一律照舊擋下
+//   node tools/check-card-source-alignment.mjs ep60 --record --scope-extend --refresh-scope <系列子夾> --reason <原因> --subject-preview
+//     # 唯讀：只印這次 transition 的 SCOPE_EXTENSION_SUBJECT_SHA256 給兩位復核者簽，不跑 gate、不驗證據、不寫 receipt（exit 3）
 //   node tools/check-card-source-alignment.mjs ep42 --reconcile-published \
 //     --url <公開網址> --reviewed-by <複核者> --confirmed-by <版本確認者> --reason <原因>
 import fs from 'node:fs'
@@ -27,10 +36,11 @@ import crypto from 'node:crypto'
 import { execFileSync } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
 
-import { inspectCardOutputApplicability } from './lib/card-output-applicability.mjs'
+import { inspectCardOutputApplicability, isCardHtmlRel, isCardImageRel } from './lib/card-output-applicability.mjs'
 import {
   artifactPaths,
   cardRoleProjectionFromArtifacts,
+  normalizeArtifactRel,
 } from './lib/card-role-projection.mjs'
 
 const podcastDir = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..')
@@ -64,6 +74,42 @@ const args = (name) => process.argv.flatMap((value, index, values) => (
 ))
 const fontRebaseline = process.argv.includes('--font-rebaseline')
 const rendererRebaseline = process.argv.includes('--renderer-rebaseline')
+// `--scope-extend`：同一集**新增一個完整系列 scope** 的唯一合法入口。
+// 為什麼要新增而不是放寬 --record：一份 4 張的合法 receipt 加上第二、三組卡之後，
+// strictReceiptErrors／strictPriorControlPlaneErrors 會把「prior 只記 4 張」判成 prior drift，
+// 於是唯一能過的做法全是造假（刪 receipt、手填 prior.cards、把新圖藏起來）。
+// 把那些 exact 檢查改成寬鬆比對會同時廢掉刪圖、role remap、renderer 漂移的保護，
+// 所以這裡走另一條 append-only 路：prior 的卡、role、來源、renderer、像素全部逐項比對未變，
+// 只接受 current deliverables 具名的**全新 scope 子夾**的 exact outputs 與該 role 算得出的新依賴。
+const scopeExtend = process.argv.includes('--scope-extend')
+// `--refresh-scope <既有系列子夾>`：跟 --scope-extend 綁在同一次原子 transition，
+// 但做的是相反的事——不是新增 scope，是允許對一個**具名既有 scope** 的
+// source／卡 HTML／像素做內容更新（例如既有系列這集多補一段驗證亮點）。
+// 只有被具名點到的那個子夾放寬「prior 內容必須逐項比對未變」；role、路徑集合、
+// renderer、字型 bytes 完全不放寬——跟沒開這個旗標時的 fail-closed 規則一樣嚴。
+const refreshScopeDirs = args('--refresh-scope')
+// `--subject-preview`：週五發行升格後，製程收據的當版復核原文必須同時簽這次
+// scope transition 的 subject，而正式 --record 要先看到製程收據 PASS 才算 subject——
+// 兩者互為前提。預覽只把同一個 subject 算出來印給復核者，不跑 visual／card-process
+// gate、不驗 --review-evidence、不寫 receipt，並以 exit 3 結束；正式 --record 的每一道
+// 檢查（含重算 subject 必須等於復核者簽的那個）完全不變。
+const subjectPreview = process.argv.includes('--subject-preview')
+if (subjectPreview && !(scopeExtend && process.argv.includes('--record'))) {
+  console.error('❌ --subject-preview 只能搭配 --record --scope-extend 使用')
+  process.exit(2)
+}
+if (subjectPreview && args('--review-evidence').length) {
+  console.error('❌ --subject-preview 不驗證據，不得同時帶 --review-evidence')
+  process.exit(2)
+}
+if (refreshScopeDirs.length && !scopeExtend) {
+  console.error('❌ --refresh-scope 只能搭配 --scope-extend 使用')
+  process.exit(2)
+}
+if (new Set(refreshScopeDirs).size !== refreshScopeDirs.length) {
+  console.error('❌ --refresh-scope 不得重複指定同一個 scope')
+  process.exit(2)
+}
 if (process.argv.includes('--recover-legacy-font-bootstrap')) {
   console.error('❌ --recover-legacy-font-bootstrap 已永久停用；不得繞過 malformed receipt guard')
   process.exit(2)
@@ -76,7 +122,15 @@ if (rendererRebaseline && (!record || reconcilePublished)) {
   console.error('❌ --renderer-rebaseline 只能搭配 --record 使用；不得用於 retrospective reconciliation')
   process.exit(2)
 }
-if (args('--review-evidence').length && !rendererRebaseline) {
+if (scopeExtend && (!record || reconcilePublished)) {
+  console.error('❌ --scope-extend 只能搭配 --record 使用；不得用於 retrospective reconciliation')
+  process.exit(2)
+}
+if (scopeExtend && rendererRebaseline) {
+  console.error('❌ --scope-extend 與 --renderer-rebaseline 不得同時使用；既有 renderer 漂移要另案 rebaseline')
+  process.exit(2)
+}
+if (args('--review-evidence').length && !rendererRebaseline && !scopeExtend) {
   console.error('❌ --review-evidence 只能搭配 --record --renderer-rebaseline 使用')
   process.exit(2)
 }
@@ -116,7 +170,21 @@ if (rendererRebaseline && !hasVisibleAuditIdentity(rendererRebaselineReason)) {
   console.error('❌ --renderer-rebaseline 缺必要參數：--reason')
   process.exit(2)
 }
+const scopeExtendReason = canonicalVisibleAuditText(arg('--reason'))
+if (scopeExtend && !hasVisibleAuditIdentity(scopeExtendReason)) {
+  console.error('❌ --scope-extend 缺必要參數：--reason')
+  process.exit(2)
+}
 const receiptPath = path.join(epDir, 'card-render-receipt.json')
+// EP60+ 週五發行：prepare-friday-release 一寫下 release 收據，HTML／card-data 就可能已升格、
+// published-calls.json 已凍結。那些 bytes 不是 render 出來的；普通 --record 把它們綁成新基準，
+// 等於把「沒人對升格版簽過」洗成「驗過了」。升格後唯一入口是具名
+// --scope-extend --refresh-scope <friday 子夾> 加兩份當版復核證據。
+const FRIDAY_RELEASE_SINCE_EPISODE = 60
+const fridayReleaseReceiptRel = `data/card-jobs/${epArg}/friday-release.jsonl`
+const fridayReleaseStarted = () => {
+  try { return fs.statSync(path.join(podcastDir, fridayReleaseReceiptRel)).size > 0 } catch { return false }
+}
 
 const sha = (buf) => crypto.createHash('sha256').update(buf).digest('hex')
 const canonicalJsonValue = (value) => {
@@ -236,6 +304,31 @@ const RENDER_FILES_BY_ROLE = Object.freeze({
     'tools/lib/sector-card-window.mjs',
   ]),
 })
+
+// scope-extend 允許「新增的 root 級資料源」只限這張表——不是任何新 root json 都能過
+// （Codex review：`biaotai-scan.json` 這類集內資料在 scope-extend 之前才第一次出現於
+// root 是真實情境，不是 SOURCES 固定清單的漏洞）。只收有 grep 證據支持、且該 role
+// 的 renderer 真的會讀它的檔案：
+//   friday_carousel  → biaotai-scan.json（check-biaotai-card-disclosure.mjs 把它 pin 進 card-data 的 generated_from）
+//   friday_carousel  → market-pack.json（EP52 `下週族群風向/shot.mjs:27` sourceNames 直接讀這份、sourceHashes 綁進成品）
+//   sector_board     → sector-board.json（gen-sector-card.mjs 直接 --scan 預設讀這份）
+//   weekly_scorecard → correction-display-decisions.json（gen-weekly-scorecard.mjs import 這份）
+// 沒被這張表點名的 role，新增 root 來源一律照舊被擋——不留 free wildcard、不允任意 root json。
+// 註：`published-calls.json` 故意不在這張表——它是 freeze-published-calls.mjs 在卡圖
+// render 完之後才寫出的成品快照（card_source／assets 指向已存在的 png），不是 shot.mjs
+// 會讀來產生像素的輸入，跟上面幾筆「renderer 真的會讀」的證據標準不符。若真 EP52 的
+// freeze 搶在 scope-extend 之前跑（既存快照、prior 從沒錄過），不放寬這張表換
+// declaredRootArtifactValues() 放行，而是走下面 DERIVED_SNAPSHOT_SOURCE_KEYS 那條獨立、
+// 具名、逐項驗證 snapshot 身分的 derived-snapshot 路徑——它不是 render 輸入，不進這張表。
+const ROOT_SOURCE_KEYS_BY_ROLE = Object.freeze({
+  friday_carousel: Object.freeze(['biaotai-scan.json', 'market-pack.json']),
+  sector_board: Object.freeze(['sector-board.json']),
+  weekly_scorecard: Object.freeze(['correction-display-decisions.json']),
+})
+
+// 具名 derived-snapshot 例外：只認這一個 key。放行條件全部 exact 綁定，不是任何
+// root JSON 只要湊巧叫這個名字就過——見下面 derivedSnapshotDescriptor。
+const DERIVED_SNAPSHOT_SOURCE_KEYS = Object.freeze(['published-calls.json'])
 
 const cssUnescape = (value) => value.replace(/\\(?:([0-9a-f]{1,6})[\t\n\f\r ]?|([^\n\r\f0-9a-f]))/giu, (_, hex, escaped) => (
   hex ? String.fromCodePoint(Number.parseInt(hex, 16)) : escaped
@@ -411,13 +504,15 @@ const rendererReviewerFamily = (reviewer) => {
   ].filter(([, pattern]) => pattern.test(normalized))
   return hits.length === 1 ? hits[0][0] : null
 }
-const rendererReviewMarkers = (text, label) => {
+const RENDERER_REVIEW_MARKER = 'RENDERER_REBASELINE_REVIEW'
+const SCOPE_REVIEW_MARKER = 'SCOPE_EXTENSION_REVIEW'
+const rendererReviewMarkers = (text, label, markerName = RENDERER_REVIEW_MARKER) => {
   const marker = (name) => {
     const matches = [...String(text).matchAll(new RegExp(`^${name}:\\s*(.+?)\\s*$`, 'gmu'))]
     if (matches.length !== 1) throw new Error(`${label} 的 ${name} 必須恰好一筆`)
     return matches[0][1]
   }
-  const schema = marker('RENDERER_REBASELINE_REVIEW')
+  const schema = marker(markerName)
   const reviewer = canonicalVisibleAuditText(marker('REVIEWER'))
   const subjectSha256 = marker('REVIEW_SUBJECT_SHA256')
   const decision = marker('DECISION')
@@ -429,7 +524,7 @@ const rendererReviewMarkers = (text, label) => {
   if (decision !== 'PASS') throw new Error(`${label} DECISION 必須是 PASS`)
   return { reviewer, family, subjectSha256 }
 }
-const rendererReviewEvidence = (rel, expectedSubjectSha256, label = '--review-evidence') => {
+const rendererReviewEvidence = (rel, expectedSubjectSha256, label = '--review-evidence', markerName = RENDERER_REVIEW_MARKER) => {
   if (typeof rel !== 'string' || !/^reviews\/[A-Za-z0-9._-]+\.md$/u.test(rel) || path.posix.normalize(rel) !== rel) {
     throw new Error(`${label} 必須是 episode-local reviews/<file>.md canonical path`)
   }
@@ -440,7 +535,7 @@ const rendererReviewEvidence = (rel, expectedSubjectSha256, label = '--review-ev
   const real = fs.realpathSync(abs)
   if (!insidePath(canonicalEpDir, real)) throw new Error(`${label} 不得逃出 episode 目錄：${rel}`)
   const bytes = fs.readFileSync(real)
-  const markers = rendererReviewMarkers(bytes.toString('utf8'), label)
+  const markers = rendererReviewMarkers(bytes.toString('utf8'), label, markerName)
   if (markers.subjectSha256 !== expectedSubjectSha256) {
     throw new Error(`${label} REVIEW_SUBJECT_SHA256 沒有 exact bind current renderer subject`)
   }
@@ -594,39 +689,248 @@ const rendererAuditSubjectErrors = (entry, label) => {
   }
   const expectedSubjectSha = canonicalValueSha(subject)
   if (entry.subject_sha256 !== expectedSubjectSha) errors.push(`${label}.subject_sha256 沒有 exact bind subject`)
-  if (!Array.isArray(entry.review_evidence) || entry.review_evidence.length !== 2) {
+  errors.push(...reviewEvidencePairErrors(entry, expectedSubjectSha, label))
+  return errors
+}
+
+// 兩份 review 證據是「兩個模型真的各自看過**這一次的 subject**」的收據。
+// 只填兩個名字不算：檔案要真的在 episode 內、要 exact bind 本次 subject sha、
+// 兩份必須是不同 inode／內容，且分屬 Codex 與 Claude 兩個 provider family。
+const reviewEvidencePairErrors = (entry, expectedSubjectSha, label, markerName = RENDERER_REVIEW_MARKER) => {
+  const errors = []
+  if (!Array.isArray(entry?.review_evidence) || entry.review_evidence.length !== 2) {
     errors.push(`${label}.review_evidence 必須恰好兩份`)
-  } else {
-    const validated = []
-    for (const [index, evidence] of entry.review_evidence.entries()) {
-      const evidenceLabel = `${label}.review_evidence[${index}]`
-      if (!exactKeys(evidence, ['family', 'rel', 'reviewer', 'sha256'])) {
-        errors.push(`${evidenceLabel} 欄位不是 closed schema`)
-        continue
-      }
-      try {
-        const current = rendererReviewEvidence(evidence.rel, expectedSubjectSha, evidenceLabel)
-        const { _inode, ...descriptor } = current
-        if (canonicalJson(evidence) !== canonicalJson(descriptor)) errors.push(`${evidenceLabel} 沒有 exact bind current review file`)
-        validated.push({ ...descriptor, _inode })
-      } catch (error) {
-        errors.push(error.message)
-      }
+    return errors
+  }
+  const validated = []
+  for (const [index, evidence] of entry.review_evidence.entries()) {
+    const evidenceLabel = `${label}.review_evidence[${index}]`
+    if (!exactKeys(evidence, ['family', 'rel', 'reviewer', 'sha256'])) {
+      errors.push(`${evidenceLabel} 欄位不是 closed schema`)
+      continue
     }
-    if (validated.length === 2) {
-      if (new Set(validated.map((item) => item.rel)).size !== 2 ||
-          new Set(validated.map((item) => item.sha256)).size !== 2 ||
-          new Set(validated.map((item) => item._inode)).size !== 2) {
-        errors.push(`${label}.review_evidence 必須是兩份不同檔案、inode 與內容`)
-      }
-      const families = validated.map((item) => item.family).sort()
-      if (canonicalJson(families) !== canonicalJson(['anthropic/claude', 'openai/codex'])) {
-        errors.push(`${label}.review_evidence 必須由 Codex 與 Claude 兩個 provider family 各一份`)
-      }
+    try {
+      const current = rendererReviewEvidence(evidence.rel, expectedSubjectSha, evidenceLabel, markerName)
+      const { _inode, ...descriptor } = current
+      if (canonicalJson(evidence) !== canonicalJson(descriptor)) errors.push(`${evidenceLabel} 沒有 exact bind current review file`)
+      validated.push({ ...descriptor, _inode })
+    } catch (error) {
+      errors.push(error.message)
+    }
+  }
+  if (validated.length === 2) {
+    if (new Set(validated.map((item) => item.rel)).size !== 2 ||
+        new Set(validated.map((item) => item.sha256)).size !== 2 ||
+        new Set(validated.map((item) => item._inode)).size !== 2) {
+      errors.push(`${label}.review_evidence 必須是兩份不同檔案、inode 與內容`)
+    }
+    const families = validated.map((item) => item.family).sort()
+    if (canonicalJson(families) !== canonicalJson(['anthropic/claude', 'openai/codex'])) {
+      errors.push(`${label}.review_evidence 必須由 Codex 與 Claude 兩個 provider family 各一份`)
     }
   }
   return errors
 }
+
+// scope_extension 的 before／after 同時帶卡集合、role mapping 與 renderer projection：
+// 只記 renderer 的話，手動把 prior.cards 補上新圖再宣稱「這是同一次 transition」不會被抓到。
+const scopeStateErrors = (state, label) => {
+  const errors = []
+  if (!exactKeys(state, ['card_roles', 'cards', 'renderer'])) return [`${label} 欄位不是 closed schema`]
+  const cards = state.cards
+  if (!Array.isArray(cards) || !cards.length || cards.some((rel) => typeof rel !== 'string' || !rel) ||
+      canonicalJson(cards) !== canonicalJson([...new Set(cards)].sort())) {
+    errors.push(`${label}.cards 必須非空、唯一且 canonical sort`)
+  }
+  const roles = state.card_roles
+  if (!roles || typeof roles !== 'object' || Array.isArray(roles)) errors.push(`${label}.card_roles 必須是 object`)
+  else {
+    if (Array.isArray(cards) && canonicalJson(Object.keys(roles).sort()) !== canonicalJson([...new Set(cards)].sort())) {
+      errors.push(`${label}.card_roles 必須與 ${label}.cards exact 一對一`)
+    }
+    if (Object.values(roles).some((role) => typeof role !== 'string' || !role)) errors.push(`${label}.card_roles 值必須是非空 role 名稱`)
+  }
+  errors.push(...rendererProjectionErrors(state.renderer, `${label}.renderer`))
+  return errors
+}
+
+// scope_extension audit 的 refreshed_scopes：具名既有 scope 的真實內容變動列表。
+// 空陣列是合法的（純新增 scope，沒有內容更新）；非空時每一筆都要能獨立驗證
+// before≠after 的真實 hash，且 key 必須屬於它宣告的那個 scope——不然「具名擴充」
+// 會退化成「宣告一個名字，附任何路徑都算數」。
+const scopeRefreshedErrors = (subject, label) => {
+  const errors = []
+  const value = subject?.refreshed_scopes
+  if (!Array.isArray(value)) return [`${label}.refreshed_scopes 必須是 array`]
+  const beforeCards = Array.isArray(subject.before?.cards) ? subject.before.cards : []
+  const beforeDirs = new Set(beforeCards.map((rel) => scopeDirOf(rel)))
+  const scopeNames = value.map((item) => item?.scope)
+  if (new Set(scopeNames).size !== scopeNames.length) errors.push(`${label}.refreshed_scopes 的 scope 不得重複`)
+  for (const [index, item] of value.entries()) {
+    const itemLabel = `${label}.refreshed_scopes[${index}]`
+    if (!exactKeys(item, ['changed_cards', 'changed_sources', 'changed_templates', 'scope'])) {
+      errors.push(`${itemLabel} 欄位不是 closed schema`)
+      continue
+    }
+    if (typeof item.scope !== 'string' || !item.scope) { errors.push(`${itemLabel}.scope 必須是非空字串`); continue }
+    if (!beforeDirs.has(item.scope)) errors.push(`${itemLabel}.scope 必須是 before 已存在的 scope 子夾：${item.scope}`)
+    let anyChange = false
+    for (const mapKey of ['changed_cards', 'changed_sources', 'changed_templates']) {
+      const map = item[mapKey]
+      if (!map || typeof map !== 'object' || Array.isArray(map)) { errors.push(`${itemLabel}.${mapKey} 必須是 object`); continue }
+      for (const [rel, changeEntry] of Object.entries(map)) {
+        if (!rel.startsWith(`${item.scope}/`)) errors.push(`${itemLabel}.${mapKey} 的 key 必須屬於 ${item.scope}：${rel}`)
+        if (!exactKeys(changeEntry, ['after_sha256', 'before_sha256'])) { errors.push(`${itemLabel}.${mapKey}.${rel} 欄位不是 closed schema`); continue }
+        const shaFormat = /^[a-f0-9]{64}$/u
+        if (!shaFormat.test(String(changeEntry.before_sha256)) || !shaFormat.test(String(changeEntry.after_sha256))) {
+          errors.push(`${itemLabel}.${mapKey}.${rel} hash 格式錯誤`)
+        } else if (changeEntry.before_sha256 === changeEntry.after_sha256) {
+          errors.push(`${itemLabel}.${mapKey}.${rel} before/after 相同，不是真實變動`)
+        } else {
+          anyChange = true
+        }
+      }
+    }
+    if (!anyChange) errors.push(`${itemLabel} 沒有任何實際變動`)
+  }
+  return errors
+}
+
+const scopeAuditSubjectErrors = (entry, label) => {
+  const errors = []
+  const subject = entry?.subject
+  const subjectKeys = ['added_cards', 'added_roles', 'added_root_sources', 'after', 'before', 'current_state', 'derived_snapshots', 'episode', 'gate_receipts', 'refreshed_scopes', 'schema']
+  if (!exactKeys(subject, subjectKeys)) return [`${label}.subject 欄位不是 closed schema`]
+  if (subject.schema !== 'scope-extension-subject/v1') errors.push(`${label}.subject.schema 錯誤`)
+  if (subject.episode !== epArg.toUpperCase()) errors.push(`${label}.subject.episode 必須是 ${epArg.toUpperCase()}`)
+  errors.push(...scopeStateErrors(subject.before, `${label}.subject.before`))
+  errors.push(...scopeStateErrors(subject.after, `${label}.subject.after`))
+  errors.push(...scopeRefreshedErrors(subject, label))
+  const hasRefresh = Array.isArray(subject.refreshed_scopes) && subject.refreshed_scopes.length > 0
+  for (const [key, expected] of [['added_cards', 'cards'], ['added_roles', 'roles']]) {
+    const value = subject[key]
+    if (!Array.isArray(value) || value.some((item) => typeof item !== 'string' || !item) ||
+        canonicalJson(value) !== canonicalJson([...new Set(value)].sort())) {
+      errors.push(`${label}.subject.${key} 必須是唯一且 canonical sort 的字串陣列（${expected}）`)
+    } else if (!value.length && !hasRefresh) {
+      errors.push(`${label}.subject.${key} 必須非空（沒有 refreshed_scopes 時，scope 擴充不能兩者都是空的）`)
+    }
+  }
+  // 這次帶進來的 root 級資料源（Codex F1）：允許空（大多數 scope-extend 不碰 root
+  // source），但非空時每一項都要是 ROOT_SOURCE_KEYS_BY_ROLE 已知的具名檔案——
+  // 不是任何字串都能塞進來冒充「已審過」。
+  {
+    const knownRootSources = new Set(Object.values(ROOT_SOURCE_KEYS_BY_ROLE).flat())
+    const value = subject.added_root_sources
+    if (!Array.isArray(value) || value.some((item) => typeof item !== 'string' || !item) ||
+        canonicalJson(value) !== canonicalJson([...new Set(value)].sort())) {
+      errors.push(`${label}.subject.added_root_sources 必須是唯一且 canonical sort 的字串陣列`)
+    } else if (value.some((item) => !knownRootSources.has(item))) {
+      errors.push(`${label}.subject.added_root_sources 含未登記於 ROOT_SOURCE_KEYS_BY_ROLE 的來源`)
+    }
+  }
+  // derived-snapshot（目前只有 published-calls.json）：允許空陣列，非空時每一項要是
+  // closed schema、source_key 是已知具名清單、role 必須屬於這次記錄的 added_roles——
+  // 不重新讀當下磁碟去驗 snapshot 內容本身，那是 record 當下才做的事；這裡只驗
+  // 「這筆歷史紀錄自己內部有沒有自洽、有沒有被塞進未登記的東西」。
+  {
+    const knownDerivedKeys = new Set(DERIVED_SNAPSHOT_SOURCE_KEYS)
+    const addedRolesForSnapshots = new Set(Array.isArray(subject.added_roles) ? subject.added_roles : [])
+    // 具名 refresh 的既有 scope 也可承接 derived snapshot（見 scopeExtensionErrors 的升格例外）；
+    // role 由 subject.before 裡落在 refreshed scope 的卡決定，不是任意字串。
+    const refreshedScopeNames = new Set((Array.isArray(subject.refreshed_scopes) ? subject.refreshed_scopes : [])
+      .map((item) => item?.scope))
+    for (const [rel, role] of Object.entries(subject.before?.card_roles ?? {})) {
+      if (refreshedScopeNames.has(scopeDirOf(rel))) addedRolesForSnapshots.add(role)
+    }
+    const value = subject.derived_snapshots
+    if (!Array.isArray(value)) {
+      errors.push(`${label}.subject.derived_snapshots 必須是陣列`)
+    } else {
+      const seenSourceKeys = new Set()
+      for (const [index, item] of value.entries()) {
+        const itemLabel = `${label}.subject.derived_snapshots[${index}]`
+        const itemKeys = ['assets', 'card_html_sha256', 'card_source', 'role', 'snapshot_sha256', 'source_key']
+        if (!exactKeys(item, itemKeys)) { errors.push(`${itemLabel} 欄位不是 closed schema`); continue }
+        if (!knownDerivedKeys.has(item.source_key)) errors.push(`${itemLabel}.source_key 不是已知的 derived-snapshot 來源`)
+        if (seenSourceKeys.has(item.source_key)) errors.push(`${itemLabel}.source_key 重複`)
+        seenSourceKeys.add(item.source_key)
+        if (!addedRolesForSnapshots.has(item.role)) errors.push(`${itemLabel}.role 必須屬於本次 added_roles 或具名 refreshed scope`)
+        if (!/^[a-f0-9]{64}$/u.test(String(item.snapshot_sha256 ?? ''))) errors.push(`${itemLabel}.snapshot_sha256 格式錯誤`)
+        if (!/^[a-f0-9]{64}$/u.test(String(item.card_html_sha256 ?? ''))) errors.push(`${itemLabel}.card_html_sha256 格式錯誤`)
+        if (typeof item.card_source !== 'string' || !item.card_source) errors.push(`${itemLabel}.card_source 必須是非空字串`)
+        if (!Array.isArray(item.assets) || !item.assets.length ||
+            item.assets.some((asset) => !exactKeys(asset, ['bytes', 'file', 'sha256']) ||
+              typeof asset.file !== 'string' || !asset.file ||
+              !/^[a-f0-9]{64}$/u.test(String(asset.sha256 ?? '')) ||
+              !Number.isInteger(asset.bytes) || asset.bytes <= 0)) {
+          errors.push(`${itemLabel}.assets 必須是非空且每項 exact 帶 file/sha256/bytes 的陣列`)
+        } else if (new Set(item.assets.map((asset) => asset.file)).size !== item.assets.length) {
+          errors.push(`${itemLabel}.assets 檔名重複`)
+        }
+      }
+    }
+  }
+  const beforeCards = Array.isArray(subject.before?.cards) ? subject.before.cards : []
+  const afterCards = Array.isArray(subject.after?.cards) ? subject.after.cards : []
+  const beforeSet = new Set(beforeCards)
+  if (beforeCards.some((rel) => !afterCards.includes(rel))) errors.push(`${label}.subject after 必須完整保留 before 的每一張卡`)
+  if (canonicalJson(afterCards.filter((rel) => !beforeSet.has(rel))) !== canonicalJson(subject.added_cards ?? null)) {
+    errors.push(`${label}.subject.added_cards 必須 exact 等於 after 減 before`)
+  }
+  const beforeRoles = new Set(Object.values(subject.before?.card_roles ?? {}))
+  const afterRoles = subject.after?.card_roles ?? {}
+  const addedRoles = [...new Set((subject.added_cards ?? []).map((rel) => afterRoles[rel]))].sort()
+  if (canonicalJson(addedRoles) !== canonicalJson(subject.added_roles ?? null)) {
+    errors.push(`${label}.subject.added_roles 必須 exact 等於新增卡的 role 集合`)
+  }
+  if (addedRoles.some((role) => beforeRoles.has(role))) errors.push(`${label}.subject.added_roles 不得包含 before 已存在的 role`)
+  for (const rel of beforeCards) {
+    if (subject.before?.card_roles?.[rel] !== afterRoles[rel]) errors.push(`${label}.subject 既有卡的 role 不得改變：${rel}`)
+  }
+  const stateKeys = ['card_roles_sha256', 'cards_sha256', 'source_hashes_sha256', 'template_hashes_sha256']
+  if (!exactKeys(subject.current_state, stateKeys)) errors.push(`${label}.subject.current_state 欄位不是 closed schema`)
+  else for (const key of stateKeys) {
+    if (!/^[a-f0-9]{64}$/u.test(String(subject.current_state[key] ?? ''))) errors.push(`${label}.subject.current_state.${key} 格式錯誤`)
+  }
+  const gateKeys = ['card_process_receipt_sha256', 'visual_signoff_sha256']
+  if (!exactKeys(subject.gate_receipts, gateKeys)) errors.push(`${label}.subject.gate_receipts 欄位不是 closed schema`)
+  else for (const key of gateKeys) {
+    if (!/^[a-f0-9]{64}$/u.test(String(subject.gate_receipts[key] ?? ''))) errors.push(`${label}.subject.gate_receipts.${key} 格式錯誤`)
+  }
+  const expectedSubjectSha = canonicalValueSha(subject)
+  if (entry.subject_sha256 !== expectedSubjectSha) errors.push(`${label}.subject_sha256 沒有 exact bind subject`)
+  errors.push(...reviewEvidencePairErrors(entry, expectedSubjectSha, label, SCOPE_REVIEW_MARKER))
+  return errors
+}
+
+// renderer projection 的 audit chain 現在有兩種 entry：純 renderer rebaseline，
+// 以及帶著 renderer before/after 的 scope extension。兩者都要接得上，否則新增一組卡
+// 就會因為「renderer 變了卻沒有 renderer audit」被誤擋。
+const auditRendererProjectionPair = (entry) => {
+  if (entry?.action === 'renderer_fingerprint_rebaseline') return { before: entry.subject?.before, after: entry.subject?.after }
+  if (entry?.action === 'scope_extension') return { before: entry.subject?.before?.renderer, after: entry.subject?.after?.renderer }
+  return null
+}
+const auditScopeProjectionPair = (entry) => (
+  entry?.action === 'scope_extension'
+    ? {
+        before: { cards: entry.subject?.before?.cards, card_roles: entry.subject?.before?.card_roles },
+        after: { cards: entry.subject?.after?.cards, card_roles: entry.subject?.after?.card_roles },
+      }
+    : null
+)
+const canonicalScopeProjection = (value) => ({
+  cards: [...(value?.cards ?? [])].map(String).sort(),
+  card_roles: canonicalJsonValue(value?.card_roles ?? {}),
+})
+const sameScopeProjection = (left, right) => (
+  canonicalJson(canonicalScopeProjection(left)) === canonicalJson(canonicalScopeProjection(right))
+)
+const receiptScopeProjection = (receipt) => ({
+  cards: (Array.isArray(receipt?.cards) ? receipt.cards : []).map((card) => String(card?.rel)),
+  card_roles: receipt?.card_roles ?? {},
+})
 
 const auditHistoryErrors = (receipt, { required = false } = {}) => {
   if (!Object.hasOwn(receipt ?? {}, 'audit_history')) {
@@ -637,6 +941,7 @@ const auditHistoryErrors = (receipt, { required = false } = {}) => {
   const errors = []
   let previousFontAfter = null
   let previousRendererAfter = null
+  let previousScopeAfter = null
   for (const [index, entry] of history.entries()) {
     const label = `audit_history[${index}]`
     if (!entry || typeof entry !== 'object' || Array.isArray(entry)) {
@@ -666,6 +971,20 @@ const auditHistoryErrors = (receipt, { required = false } = {}) => {
         errors.push(`${label}.subject.before 沒接上前一筆 renderer after`)
       }
       if (entry.subject?.after) previousRendererAfter = entry.subject.after
+    } else if (entry.action === 'scope_extension') {
+      const expectedKeys = ['action', 'reason', 'recorded_at', 'review_evidence', 'subject', 'subject_sha256']
+      if (canonicalJson(Object.keys(entry).sort()) !== canonicalJson(expectedKeys)) errors.push(`${label} 欄位不是 closed schema`)
+      errors.push(...scopeAuditSubjectErrors(entry, label))
+      const rendererPair = auditRendererProjectionPair(entry)
+      if (previousRendererAfter && !sameRendererProjection(previousRendererAfter, rendererPair?.before)) {
+        errors.push(`${label}.subject.before.renderer 沒接上前一筆 renderer after`)
+      }
+      if (rendererPair?.after) previousRendererAfter = rendererPair.after
+      const scopePair = auditScopeProjectionPair(entry)
+      if (previousScopeAfter && !sameScopeProjection(previousScopeAfter, scopePair?.before)) {
+        errors.push(`${label}.subject.before 沒接上前一筆 scope after`)
+      }
+      if (scopePair?.after) previousScopeAfter = scopePair.after
     } else {
       errors.push(`${label}.action 不支援：${String(entry.action)}`)
     }
@@ -678,6 +997,9 @@ const auditHistoryErrors = (receipt, { required = false } = {}) => {
   const currentRenderer = canonicalRendererProjection(receipt?.render_fingerprint)
   if (previousRendererAfter && !sameRendererProjection(previousRendererAfter, currentRenderer)) {
     errors.push('audit_history 最後一筆 renderer after 沒接到 current render_fingerprint')
+  }
+  if (previousScopeAfter && !sameScopeProjection(previousScopeAfter, receiptScopeProjection(receipt))) {
+    errors.push('audit_history 最後一筆 scope after 沒接到 current cards／card_roles')
   }
   return errors
 }
@@ -707,19 +1029,51 @@ const historyTransitionErrors = (receipt, prior, label) => {
   }
   const priorRenderer = canonicalRendererProjection(prior?.render_fingerprint)
   const currentRenderer = canonicalRendererProjection(receipt?.render_fingerprint)
-  const appendedRenderer = appended.filter((entry) => entry?.action === 'renderer_fingerprint_rebaseline')
+  const appendedRenderer = appended
+    .map((entry) => ({ entry, pair: auditRendererProjectionPair(entry) }))
+    .filter((item) => item.pair)
   if (!sameRendererProjection(priorRenderer, currentRenderer)) {
     if (!appendedRenderer.length) errors.push(`${label} renderer fingerprint 改變但沒有 append renderer audit`)
+  } else if (appendedRenderer.some(({ entry }) => entry.action === 'renderer_fingerprint_rebaseline')) {
+    errors.push(`${label} renderer fingerprint 未改變但 append 了 renderer audit`)
+  }
+  if (appendedRenderer.length) {
+    if (!sameRendererProjection(appendedRenderer[0].pair.before, priorRenderer)) {
+      errors.push(`${label} 第一筆新增 renderer audit.before 沒接到 prior render_fingerprint`)
+    }
+    if (!sameRendererProjection(appendedRenderer.at(-1).pair.after, currentRenderer)) {
+      errors.push(`${label} 最後一筆新增 renderer audit.after 沒接到 current render_fingerprint`)
+    }
+  }
+  // 卡集合／role mapping 的 transition 也必須是明列的 append，否則「prior 只記 4 張」
+  // 這件事就可以靠直接改檔洗掉，scope 擴充與偷刪圖在收據上看起來會一模一樣。
+  // card_roles 是 schema2 才有的欄位。prior 還是 legacy 時它沒有 role baseline 可比，
+  // 拿「欄位從無到有」當 scope 變動會把合法的 legacy→schema2 bootstrap 誤判成擴組。
+  const roleComparable = prior?.schema_version === 2
+  const scopeProjectionOf = (value) => (
+    roleComparable ? receiptScopeProjection(value) : { ...receiptScopeProjection(value), card_roles: {} }
+  )
+  const priorScope = scopeProjectionOf(prior)
+  const currentScope = scopeProjectionOf(receipt)
+  const appendedScope = appended.filter((entry) => entry?.action === 'scope_extension')
+  if (!sameScopeProjection(priorScope, currentScope)) {
+    if (!appendedScope.length) errors.push(`${label} cards／card_roles 改變但沒有 append scope_extension audit`)
     else {
-      if (!sameRendererProjection(appendedRenderer[0].subject?.before, priorRenderer)) {
-        errors.push(`${label} 第一筆新增 renderer audit.before 沒接到 prior render_fingerprint`)
+      if (!sameScopeProjection(auditScopeProjectionPair(appendedScope[0])?.before, priorScope)) {
+        errors.push(`${label} 第一筆新增 scope audit.before 沒接到 prior cards／card_roles`)
       }
-      if (!sameRendererProjection(appendedRenderer.at(-1).subject?.after, currentRenderer)) {
-        errors.push(`${label} 最後一筆新增 renderer audit.after 沒接到 current render_fingerprint`)
+      if (!sameScopeProjection(auditScopeProjectionPair(appendedScope.at(-1))?.after, currentScope)) {
+        errors.push(`${label} 最後一筆新增 scope audit.after 沒接到 current cards／card_roles`)
       }
     }
-  } else if (appendedRenderer.length) {
-    errors.push(`${label} renderer fingerprint 未改變但 append 了 renderer audit`)
+  } else {
+    // 純 --refresh-scope 的 transition 卡集合／role 本來就不變（只有內容更新），
+    // 所以「未改變」不等於「這筆 audit 是假的」——只要每一筆都有非空 refreshed_scopes
+    // 佐證就合法；一筆都沒有 refreshed_scopes 卻出現在這裡，才是真正的 no-op audit。
+    const unjustified = appendedScope.some((entry) => (
+      !(Array.isArray(entry?.subject?.refreshed_scopes) && entry.subject.refreshed_scopes.length)
+    ))
+    if (unjustified) errors.push(`${label} cards／card_roles 未改變但 append 了未帶 refreshed_scopes 的 scope_extension audit`)
   }
   return errors
 }
@@ -860,6 +1214,435 @@ const strictPriorControlPlaneErrors = (prior, fingerprint, cardRels, { allowRend
   }))
   return errors
 }
+
+// ── append-only scope 擴充 ─────────────────────────────────────────────
+// §4.4 輸出歸檔鐵則：一個系列＝一個 `ep<NN>/<系列名>/` 子夾。所以「新 scope」
+// 在檔案層有 exact 定義：一個 prior 完全沒用過的子夾。用子夾當邊界，才有辦法
+// 機械地區分「合法新增一整組卡」與「往既有 scope 塞雜圖」。
+const scopeDirOf = (rel) => {
+  const text = String(rel)
+  const index = text.indexOf('/')
+  return index > 0 ? text.slice(0, index) : null
+}
+
+const priorScopeBaselineErrors = (prior) => {
+  if (prior?.schema_version !== 2) return ['--scope-extend 需要既有 schema2 prior baseline']
+  const errors = [...auditHistoryErrors(prior, { required: true })]
+  const priorRels = Array.isArray(prior.cards) ? prior.cards.map((card) => card?.rel) : []
+  if (!priorRels.length || new Set(priorRels).size !== priorRels.length ||
+      priorRels.some((rel) => typeof rel !== 'string' || !rel)) {
+    errors.push('prior.cards 必須是非空且不重複的 rel 清單')
+  }
+  if (canonicalJson(Object.keys(prior.card_roles ?? {}).sort()) !== canonicalJson([...priorRels].sort())) {
+    errors.push('prior.card_roles 必須與 prior.cards exact 一對一')
+  }
+  // receipt 裡的 render_fingerprint.shared 是依 renderer 檔案清單順序寫的，本來就不是 sorted；
+  // 這裡只驗 entry 格式與 path 不重複，排序交給 canonical projection。
+  errors.push(...rendererProjectionErrors(canonicalRendererProjection(prior.render_fingerprint), 'prior render_fingerprint'))
+  if (canonicalJson(prior.render_fingerprint?.shared_dependency_paths) !== canonicalJson(sharedDependencyPaths(prior.render_fingerprint))) {
+    errors.push('prior render_fingerprint.shared_dependency_paths 與 prior shared 衍生 paths 不一致')
+  }
+  errors.push(...canonicalFontArrayErrors(prior.render_fingerprint?.font_files ?? [], 'prior render_fingerprint.font_files'))
+  return errors
+}
+
+const declaredRoleArtifacts = (role) => {
+  let manifest
+  try { manifest = JSON.parse(fs.readFileSync(path.join(epDir, 'deliverables.json'), 'utf8')) }
+  catch { return null }
+  const rels = [...new Set(artifactPaths(manifest.artifacts?.[role]).map((rel) => normalizeArtifactRel(rel)))]
+  if (rels.some((rel) => !rel)) return null
+  return {
+    images: rels.filter((rel) => isCardImageRel(rel)).sort(),
+    htmls: rels.filter((rel) => isCardHtmlRel(rel)).sort(),
+  }
+}
+
+// prior 的每一項（卡、role、資料源、卡 HTML、renderer、字型）都要獨立比對 current 成品，
+// 而不是「因為這次宣稱是擴充所以放行」。放行的只有：全新 scope 子夾的 exact outputs、
+// 這些新 role 依 RENDER_FILES_BY_ROLE 算得出的新 shared 依賴、以及新子夾內的 episode-local renderer。
+const declaredRootArtifactValues = () => {
+  let manifest
+  try { manifest = JSON.parse(fs.readFileSync(path.join(epDir, 'deliverables.json'), 'utf8')) }
+  catch { return new Set() }
+  return new Set(Object.values(manifest.artifacts ?? {}).filter((value) => typeof value === 'string'))
+}
+
+// 給 published-calls.json 這個具名 derived-snapshot 一次性的身分驗證：只認它是
+// role 唯一 canonical HTML 與該 role 全部卡圖的公開快照，且是「尚未發布」的狀態
+// （freeze 之後、真的 IG／頻道發布之前）。role 必須是本次新增的 friday_carousel，且
+// 內容逐項 exact 綁定 declaredRoleArtifacts(role)——不是「檔案存在就信」。
+// 回傳 { ok:true, descriptor } 表示可收進 derived_snapshots；{ ok:false, reason }
+// 的 reason 非 null 時是「這個 key 有資格但這次內容不合法」，呼叫端要當成
+// scope-extend 錯誤擋下，不是靜默落回一般 root-source 拒絕訊息。
+const derivedSnapshotDescriptor = (key, role) => {
+  if (!DERIVED_SNAPSHOT_SOURCE_KEYS.includes(key)) return { ok: false, reason: null }
+  if (key !== 'published-calls.json') return { ok: false, reason: null }
+  let snap
+  try { snap = JSON.parse(fs.readFileSync(path.join(epDir, key), 'utf8')) }
+  catch (error) { return { ok: false, reason: `published-calls.json 無法讀取（${error.message}）` } }
+  if (snap?.episode !== epArg.toUpperCase()) {
+    return { ok: false, reason: `published-calls.episode 必須 exact 為 ${epArg.toUpperCase()}` }
+  }
+  const publishedUrls = Array.isArray(snap.published_urls) ? snap.published_urls : null
+  const publishedVersions = Array.isArray(snap.published_versions) ? snap.published_versions : null
+  if (!publishedUrls || !publishedVersions) {
+    return { ok: false, reason: 'published-calls.json 缺 published_urls／published_versions 陣列，無法判定是否已發布' }
+  }
+  if (snap.published_at !== null || publishedUrls.length !== 0 || publishedVersions.length !== 0) {
+    return { ok: false, reason: 'published-calls.json 已發布（published_at／published_urls／published_versions 非空），不是未發布快照，不得當 derived-snapshot 收' }
+  }
+  const declared = declaredRoleArtifacts(role)
+  if (!declared || declared.htmls.length !== 1) {
+    return { ok: false, reason: `--scope-extend 無法從 deliverables.json 為 ${role} 判定唯一 canonical HTML，published-calls.json 無法綁定` }
+  }
+  const expectedCardSource = `${epArg}/${declared.htmls[0]}`
+  if (String(snap.card_source ?? '') !== expectedCardSource) {
+    return { ok: false, reason: `published-calls.card_source 必須 exact 指向 ${role} 的 canonical HTML（期望 ${expectedCardSource}，實際 ${String(snap.card_source ?? '')}）` }
+  }
+  let htmlHash
+  try { htmlHash = sha(fs.readFileSync(path.join(podcastDir, expectedCardSource))) }
+  catch { return { ok: false, reason: `published-calls.card_source 指向的 HTML 不存在：${expectedCardSource}` } }
+  if (htmlHash !== snap.card_html_sha256) {
+    return { ok: false, reason: 'published-calls.card_html_sha256 與 current HTML 不一致' }
+  }
+  const expectedImages = declared.images
+  const assets = Array.isArray(snap.assets) ? snap.assets : []
+  if (assets.length !== expectedImages.length) {
+    return { ok: false, reason: `published-calls.assets=${assets.length}，${role} 應有 ${expectedImages.length} 張` }
+  }
+  const assetsByName = new Map()
+  for (const asset of assets) {
+    const file = asset?.file
+    if (!file || assetsByName.has(file)) return { ok: false, reason: `published-calls.assets 檔名缺漏或重複：${String(file)}` }
+    assetsByName.set(file, asset)
+  }
+  const matchedAssets = []
+  for (const rel of expectedImages) {
+    const name = path.basename(rel)
+    const asset = assetsByName.get(name)
+    if (!asset) return { ok: false, reason: `published-calls.assets 缺 ${role} 的 ${name}` }
+    assetsByName.delete(name)
+    const card = cards.find((item) => item.rel === rel)
+    if (!card) return { ok: false, reason: `找不到 ${role} 的實際卡圖：${rel}` }
+    let bytes
+    let fileHash
+    try {
+      const buf = fs.readFileSync(card.abs)
+      bytes = buf.length
+      fileHash = sha(buf)
+    } catch { return { ok: false, reason: `無法讀取實際卡圖：${rel}` } }
+    if (fileHash !== asset.sha256 || bytes !== asset.bytes) {
+      return { ok: false, reason: `${name} 與 published-calls.assets 的 sha256／bytes 不一致` }
+    }
+    matchedAssets.push({ file: name, sha256: asset.sha256, bytes: asset.bytes })
+  }
+  if (assetsByName.size) {
+    return { ok: false, reason: `published-calls.assets 含 ${role} 以外的卡圖：${[...assetsByName.keys()].sort().join('、')}` }
+  }
+  return {
+    ok: true,
+    descriptor: {
+      source_key: key,
+      role,
+      snapshot_sha256: sha(fs.readFileSync(path.join(epDir, key))),
+      card_source: snap.card_source,
+      card_html_sha256: snap.card_html_sha256,
+      assets: matchedAssets.sort((left, right) => left.file.localeCompare(right.file)),
+    },
+  }
+}
+
+const scopeExtensionErrors = (prior, {
+  currentCardRels,
+  currentRoleMapping,
+  currentFingerprint,
+  currentSources,
+  currentTemplates,
+  refreshScopeDirs = new Set(),
+}) => {
+  const errors = []
+  const priorRels = (Array.isArray(prior.cards) ? prior.cards : []).map((card) => String(card?.rel))
+  const priorSet = new Set(priorRels)
+  const currentSet = new Set(currentCardRels)
+  const addedCards = currentCardRels.filter((rel) => !priorSet.has(rel)).sort()
+  const removed = priorRels.filter((rel) => !currentSet.has(rel))
+  if (removed.length) errors.push(`--scope-extend 不得刪除 prior 卡圖：${removed.join('、')}`)
+  for (const rel of priorRels) {
+    if (currentRoleMapping[rel] !== prior.card_roles?.[rel]) {
+      errors.push(`--scope-extend 不得改變既有卡的 role：${rel}（prior ${String(prior.card_roles?.[rel])}／current ${String(currentRoleMapping[rel])}）`)
+    }
+  }
+  const priorRoles = new Set(Object.values(prior.card_roles ?? {}))
+  const priorDirs = new Set(priorRels.map((rel) => scopeDirOf(rel)))
+  for (const dir of refreshScopeDirs) {
+    if (!priorDirs.has(dir)) errors.push(`--refresh-scope 指定的 scope 不存在於 prior：${dir}`)
+  }
+  const addedScopeDirs = new Set()
+  const addedRoles = new Set()
+  // role ↔ 子夾必須一對一（Codex F4）：一個新 role 橫跨兩個新子夾，或一個新子夾被
+  // 兩個不同新 role 瓜分，都是把「新增一整組」跟「混系列」混在一起——§4.4 是一個
+  // 系列一個子夾，role 也要跟著唯一，兩個方向都要查，只查一邊會漏另一邊。
+  const roleDirs = new Map()
+  const dirRoles = new Map()
+  for (const rel of addedCards) {
+    const dir = scopeDirOf(rel)
+    if (!dir) { errors.push(`--scope-extend 新增卡圖必須放進 ep<NN>/<系列名>/ 子夾（§4.4 輸出歸檔鐵則）：${rel}`); continue }
+    if (priorDirs.has(dir)) { errors.push(`--scope-extend 只接受全新系列子夾；${rel} 落在既有 scope ${dir}`); continue }
+    const role = currentRoleMapping[rel]
+    if (!role) { errors.push(`--scope-extend 新增卡圖沒有 exact deliverables role：${rel}`); continue }
+    if (priorRoles.has(role)) { errors.push(`--scope-extend 不得往既有 role ${role} 追加卡圖：${rel}`); continue }
+    addedScopeDirs.add(dir)
+    addedRoles.add(role)
+    if (!roleDirs.has(role)) roleDirs.set(role, new Set())
+    roleDirs.get(role).add(dir)
+    if (!dirRoles.has(dir)) dirRoles.set(dir, new Set())
+    dirRoles.get(dir).add(role)
+  }
+  for (const [role, dirs] of roleDirs) {
+    if (dirs.size > 1) {
+      errors.push(`--scope-extend 新 role ${role} 的卡圖橫跨超過一個系列子夾：${[...dirs].sort().join('、')}`)
+    }
+  }
+  for (const [dir, roles] of dirRoles) {
+    if (roles.size > 1) {
+      errors.push(`--scope-extend 新系列子夾 ${dir} 被超過一個新 role 認領：${[...roles].sort().join('、')}`)
+    }
+  }
+  const inAddedScope = (rel) => addedScopeDirs.has(scopeDirOf(rel))
+  for (const role of [...addedRoles].sort()) {
+    if (!Object.hasOwn(RENDER_FILES_BY_ROLE, role)) {
+      errors.push(`--scope-extend 新 scope role ${role} 沒有登記 renderer 依賴，無法 exact 歸因`)
+    }
+    const declared = declaredRoleArtifacts(role)
+    if (!declared) { errors.push(`--scope-extend 無法從 deliverables.json 讀出 ${role} 的 exact artifact 清單`); continue }
+    const actual = addedCards.filter((rel) => currentRoleMapping[rel] === role).sort()
+    if (canonicalJson(declared.images) !== canonicalJson(actual)) {
+      errors.push(`--scope-extend 新 scope ${role} 宣告的卡圖輸出與 current 成品不 exact 相等`)
+    }
+    const missingHtml = declared.htmls.filter((rel) => !Object.hasOwn(currentTemplates, rel))
+    if (missingHtml.length) errors.push(`--scope-extend 新 scope ${role} 宣告的卡 HTML 不存在：${missingHtml.join('、')}`)
+  }
+  // 上面逐 role 只驗「宣告的 HTML 有沒有存在」，沒驗反方向：新子夾裡多出一份沒被
+  // 任何新 role 宣告的 HTML，一樣要紅——不然雜圖擋得住、雜 HTML 卻能悄悄溜進新 scope。
+  {
+    const declaredHtmlAll = new Set([...addedRoles].flatMap((role) => declaredRoleArtifacts(role)?.htmls ?? []))
+    const undeclaredHtml = Object.keys(currentTemplates).filter((rel) => inAddedScope(rel) && !declaredHtmlAll.has(rel)).sort()
+    if (undeclaredHtml.length) errors.push(`--scope-extend 新 scope 出現未被任何 role 宣告的卡 HTML：${undeclaredHtml.join('、')}`)
+  }
+
+  const priorSources = prior.source_hashes ?? {}
+  for (const [key, hash] of Object.entries(priorSources)) {
+    if (!Object.hasOwn(currentSources, key)) errors.push(`--scope-extend 不得刪除既有資料源：${key}`)
+    // deliverables.json 是宣告新 scope 的那份 manifest，它本來就會變；它的變動由上面
+    // 「prior 每張卡的 role 未變 + 新 role 的 exact outputs」逐項驗，不靠 hash 相等。
+    // 具名 --refresh-scope 子夾內的資料源也放行 hash 漂移，變動內容另由 record 流程
+    // 逐項記進 audit（scopeRefreshSummary），不是悄悄放行不留痕跡。
+    else if (currentSources[key] !== hash && key !== 'deliverables.json' && !refreshScopeDirs.has(scopeDirOf(key))) {
+      errors.push(`--scope-extend 不得夾帶既有資料源漂移：${key}`)
+    }
+  }
+  // 新增的 root 級資料源預設一律擋（不是任何新 root json 都能過）；只有 ROOT_SOURCE_KEYS_BY_ROLE
+  // 具名點到、而且 deliverables.json 自己也具名引用該檔的，才放行——雙重約束避免 free wildcard。
+  // 放行的 key 一併記進 addedRootSources，讓「這次多帶了哪些 root 資料源」綁進 reviewed
+  // subject（Codex F1：不能只憑 stdout 交代，兩模型 review 要看得到這件事本身被審過）。
+  const allowedNewRootSources = new Set([...addedRoles].flatMap((role) => ROOT_SOURCE_KEYS_BY_ROLE[role] ?? []))
+  const declaredRoots = declaredRootArtifactValues()
+  const addedRootSources = new Set()
+  // 只綁本次新增的 Friday；同批另一個新系列不改 snapshot 的 exact 歸屬。
+  // 例外只有一種：EP60 起週五卡草稿時就錄進 prior，published-calls.json 要等雙方接受
+  // 草稿、prepare-friday-release 升格後才第一次出現。那時 Friday 已在 prior，必須由
+  // 具名 --refresh-scope 點到 friday_carousel 自己的子夾，才走同一條 derived-snapshot
+  // 驗證（未發布、exact 綁 current HTML 與四張圖）。其餘情況仍照一般 root-source 規則拒絕。
+  const refreshedPriorRoles = new Set(priorRels
+    .filter((rel) => refreshScopeDirs.has(scopeDirOf(rel)))
+    .map((rel) => prior.card_roles?.[rel]))
+  const derivedSnapshotRole = addedRoles.has('friday_carousel') || refreshedPriorRoles.has('friday_carousel')
+    ? 'friday_carousel' : null
+  const derivedSnapshots = []
+  for (const key of Object.keys(currentSources)) {
+    if (Object.hasOwn(priorSources, key) || inAddedScope(key)) continue
+    if (allowedNewRootSources.has(key) && declaredRoots.has(key)) { addedRootSources.add(key); continue }
+    if (derivedSnapshotRole) {
+      const derived = derivedSnapshotDescriptor(key, derivedSnapshotRole)
+      if (derived.ok) { derivedSnapshots.push(derived.descriptor); continue }
+      if (derived.reason) { errors.push(`--scope-extend ${derived.reason}`); continue }
+    }
+    errors.push(`--scope-extend 新增資料源必須位於新 scope 子夾：${key}`)
+  }
+  const priorTemplates = prior.template_hashes ?? {}
+  for (const [key, hash] of Object.entries(priorTemplates)) {
+    if (!Object.hasOwn(currentTemplates, key)) errors.push(`--scope-extend 不得刪除既有卡 HTML：${key}`)
+    else if (currentTemplates[key] !== hash && !refreshScopeDirs.has(scopeDirOf(key))) errors.push(`--scope-extend 不得夾帶既有卡 HTML 漂移：${key}`)
+  }
+  for (const key of Object.keys(currentTemplates)) {
+    if (Object.hasOwn(priorTemplates, key) || inAddedScope(key)) continue
+    errors.push(`--scope-extend 新增卡 HTML 必須位於新 scope 子夾：${key}`)
+  }
+
+  const allowedNewShared = new Set([...addedRoles].flatMap((role) => RENDER_FILES_BY_ROLE[role] ?? []))
+  const priorShared = fingerprintEntryMap(prior.render_fingerprint?.shared)
+  const currentShared = fingerprintEntryMap(currentFingerprint.shared)
+  for (const [dependencyPath, entry] of priorShared) {
+    if (!currentShared.has(dependencyPath)) errors.push(`--scope-extend 不得移除既有 shared renderer dependency：${dependencyPath}`)
+    else if (currentShared.get(dependencyPath) !== entry) errors.push(`--scope-extend 不得夾帶既有 shared renderer 漂移：${dependencyPath}`)
+  }
+  for (const dependencyPath of currentShared.keys()) {
+    if (priorShared.has(dependencyPath) || allowedNewShared.has(dependencyPath)) continue
+    errors.push(`--scope-extend 新增的 shared renderer dependency 不是新 role 算得出來的：${dependencyPath}`)
+  }
+  const priorLocal = fingerprintEntryMap(prior.render_fingerprint?.episode_local)
+  const currentLocal = fingerprintEntryMap(currentFingerprint.episode_local)
+  for (const [dependencyPath, entry] of priorLocal) {
+    if (!currentLocal.has(dependencyPath)) errors.push(`--scope-extend 不得移除既有 episode-local renderer：${dependencyPath}`)
+    else if (currentLocal.get(dependencyPath) !== entry) errors.push(`--scope-extend 不得夾帶既有 episode-local renderer 漂移：${dependencyPath}`)
+  }
+  for (const dependencyPath of currentLocal.keys()) {
+    if (priorLocal.has(dependencyPath) || inAddedScope(dependencyPath)) continue
+    errors.push(`--scope-extend 新增的 episode-local renderer 必須位於新 scope 子夾：${dependencyPath}`)
+  }
+
+  // 字型：唯一允許的差異是「新 scope 的 HTML 也宣告了同一支字型」。
+  // path／binary sha 仍逐項比對 current 磁碟上的實體檔（collectLocalFontFiles 現算），
+  // 所以「宣告來源變多」不會順帶把換過的字型檔洗成新基準。
+  const priorFonts = new Map(canonicalFontFileSet(prior.render_fingerprint?.font_files ?? []).map((font) => [font.url, font]))
+  const currentFonts = new Map(canonicalFontFileSet(currentFingerprint.font_files).map((font) => [font.url, font]))
+  for (const [url, before] of priorFonts) {
+    const after = currentFonts.get(url)
+    if (!after) { errors.push(`--scope-extend 不得移除既有 @font-face：${url}`); continue }
+    if (after.path !== before.path || after.sha256 !== before.sha256) {
+      errors.push(`--scope-extend 不得夾帶既有字型 path／binary 漂移：${url}`)
+    }
+    const lost = before.declared_in.filter((rel) => !after.declared_in.includes(rel))
+    if (lost.length) errors.push(`--scope-extend 不得移除既有字型宣告來源：${url}（少了 ${lost.join('、')}）`)
+    const gained = after.declared_in.filter((rel) => !before.declared_in.includes(rel) && !inAddedScope(rel))
+    if (gained.length) errors.push(`--scope-extend 新增的字型宣告來源必須位於新 scope：${url}（${gained.join('、')}）`)
+  }
+  for (const [url, after] of currentFonts) {
+    if (priorFonts.has(url)) continue
+    const outside = after.declared_in.filter((rel) => !inAddedScope(rel))
+    if (outside.length) errors.push(`--scope-extend 新字型只能由新 scope HTML 宣告：${url}（${outside.join('、')}）`)
+  }
+
+  return {
+    errors,
+    addedCards,
+    addedRoles: [...addedRoles].sort(),
+    addedScopeDirs: [...addedScopeDirs].sort(),
+    addedRootSources: [...addedRootSources].sort(),
+    derivedSnapshots: [...derivedSnapshots].sort((left, right) => left.source_key.localeCompare(right.source_key)),
+  }
+}
+
+// prior 圖像必須用 current 成品獨立重算像素比對，不是相信 receipt 自己說沒變。
+// refreshScopeDirs 內的卡片是唯一例外——它們的內容更新由 scopeRefreshSummary 另外
+// 逐項記真實 before/after，這裡只保留「不得刪除」，不強制像素/尺寸/解碼方式不變。
+const scopeExtensionPixelErrors = (prior, currentCards, refreshScopeDirs = new Set()) => {
+  const errors = []
+  const byRel = new Map(currentCards.map((card) => [card.rel, card]))
+  for (const priorCard of Array.isArray(prior.cards) ? prior.cards : []) {
+    const now = byRel.get(priorCard?.rel)
+    if (!now) { errors.push(`--scope-extend prior 卡圖已不存在：${String(priorCard?.rel)}`); continue }
+    if (refreshScopeDirs.has(scopeDirOf(priorCard?.rel))) continue
+    if (now.method !== priorCard.method) {
+      errors.push(`--scope-extend prior 卡圖 ${priorCard.rel} 的解碼方式與 receipt 不同（${priorCard.method}／${now.method}），無法證明未變`)
+    } else if (now.hash !== priorCard.hash) {
+      errors.push(`--scope-extend prior 卡圖 ${priorCard.rel} 的像素已改變`)
+    }
+    if (priorCard.size && now.size && priorCard.size !== now.size) {
+      errors.push(`--scope-extend prior 卡圖 ${priorCard.rel} 的尺寸已改變`)
+    }
+  }
+  return errors
+}
+
+// --refresh-scope 具名子夾的真實變動列表：只收「真的不同」的 before/after sha256，
+// 不是相信旗標自己說有改——沒有任何一項真的變、或指定的子夾根本沒東西可比，都是
+// no-op scope 操作，跟其他 no-op 擴充一樣要 fail closed。
+const scopeRefreshSummary = (prior, refreshScopeDirs, { currentSources, currentTemplates, currentCards }) => {
+  const errors = []
+  const refreshed = []
+  const priorSources = prior.source_hashes ?? {}
+  const priorTemplates = prior.template_hashes ?? {}
+  const priorCardsByRel = new Map((Array.isArray(prior.cards) ? prior.cards : []).map((card) => [String(card?.rel), card]))
+  const currentCardsByRel = new Map(currentCards.map((card) => [card.rel, card]))
+  for (const dir of [...refreshScopeDirs].sort()) {
+    const changed_sources = {}
+    for (const [key, hash] of Object.entries(priorSources)) {
+      if (scopeDirOf(key) !== dir) continue
+      const after = currentSources[key]
+      if (after === undefined || after === hash) continue
+      changed_sources[key] = { before_sha256: hash, after_sha256: after }
+    }
+    const changed_templates = {}
+    for (const [key, hash] of Object.entries(priorTemplates)) {
+      if (scopeDirOf(key) !== dir) continue
+      const after = currentTemplates[key]
+      if (after === undefined || after === hash) continue
+      changed_templates[key] = { before_sha256: hash, after_sha256: after }
+    }
+    const changed_cards = {}
+    for (const [rel, card] of priorCardsByRel) {
+      if (scopeDirOf(rel) !== dir) continue
+      const now = currentCardsByRel.get(rel)
+      if (!now || now.hash === card.hash) continue
+      changed_cards[rel] = { before_sha256: card.hash, after_sha256: now.hash }
+    }
+    const total = Object.keys(changed_sources).length + Object.keys(changed_templates).length + Object.keys(changed_cards).length
+    if (!total) errors.push(`--refresh-scope ${dir} 沒有偵測到任何實際內容變動`)
+    refreshed.push({ scope: dir, changed_cards, changed_sources, changed_templates })
+  }
+  return { errors, refreshed }
+}
+
+const buildScopeExtensionSubject = ({
+  priorCardRels,
+  priorCardRoles,
+  priorRenderer,
+  currentCardRels,
+  currentCardRoles,
+  currentRenderer,
+  addedCards,
+  addedRoles,
+  addedRootSources = [],
+  derivedSnapshots = [],
+  currentSources,
+  currentTemplates,
+  currentCards,
+  visualSignoffSha256,
+  cardProcessReceiptSha256,
+  refreshedScopes = [],
+}) => ({
+  schema: 'scope-extension-subject/v1',
+  episode: epArg.toUpperCase(),
+  before: {
+    cards: [...priorCardRels].sort(),
+    card_roles: canonicalJsonValue(priorCardRoles),
+    renderer: priorRenderer,
+  },
+  after: {
+    cards: [...currentCardRels].sort(),
+    card_roles: canonicalJsonValue(currentCardRoles),
+    renderer: currentRenderer,
+  },
+  added_cards: [...addedCards].sort(),
+  added_roles: [...addedRoles].sort(),
+  added_root_sources: [...new Set(addedRootSources)].sort(),
+  derived_snapshots: [...derivedSnapshots]
+    .map((item) => canonicalJsonValue(item))
+    .sort((left, right) => left.source_key.localeCompare(right.source_key)),
+  refreshed_scopes: [...refreshedScopes].sort((left, right) => left.scope.localeCompare(right.scope)),
+  current_state: {
+    source_hashes_sha256: canonicalValueSha(currentSources),
+    template_hashes_sha256: canonicalValueSha(currentTemplates),
+    cards_sha256: canonicalValueSha(currentCards),
+    card_roles_sha256: canonicalValueSha(currentCardRoles),
+  },
+  gate_receipts: {
+    visual_signoff_sha256: visualSignoffSha256,
+    card_process_receipt_sha256: cardProcessReceiptSha256,
+  },
+})
 
 const parseReceiptText = (text, label) => {
   try {
@@ -1172,26 +1955,75 @@ if (record) {
     console.error('RECORD 中止：--renderer-rebaseline 只接受 EP50+ 且必須已有 schema2 prior baseline。')
     process.exit(2)
   }
-  const effectivePriorErrors = strictReceiptSchema && prior?.schema_version === 2
-    ? strictReceiptErrors(prior, cards.map((card) => card.rel), fp, {
-        headPrior: receiptState.working === prior ? receiptState.head : null,
-        allowRendererHashDrift: rendererRebaseline,
-      })
-    : []
-  if (effectivePriorErrors.length) {
-    for (const error of effectivePriorErrors) console.error(`❌ ${error}`)
-    console.error('RECORD 中止：effective prior 未通過完整 schema2 validation。')
+  if (scopeExtend && (!strictReceiptSchema || prior?.schema_version !== 2)) {
+    console.error('RECORD 中止：--scope-extend 只接受 EP50+ 且必須已有 schema2 prior baseline。')
+    process.exit(2)
+  }
+  if (scopeExtend && prior !== receiptState.current) {
+    console.error('RECORD 中止：working 與 git HEAD receipt 不一致時不得做 scope 擴充；先讓兩者同步。')
     process.exit(1)
   }
-  const priorControlErrors = strictReceiptSchema
-    ? strictPriorControlPlaneErrors(receiptState.current, fp, cards.map((card) => card.rel), {
-        allowRendererHashDrift: rendererRebaseline,
-      })
-    : []
-  if (priorControlErrors.length) {
-    for (const error of priorControlErrors) console.error(`❌ ${error}`)
-    console.error('RECORD 中止：prior control-plane drift 不得被普通 record 覆寫。')
+  if (!scopeExtend && !rendererRebaseline && episodeNumber >= FRIDAY_RELEASE_SINCE_EPISODE && fridayReleaseStarted()) {
+    console.error(`RECORD 中止：${fridayReleaseReceiptRel} 已存在，週五卡已進入升格；普通 --record 不得把升格後的 HTML／card-data／published-calls 洗成新基準。`)
+    console.error('  改走 --record --scope-extend --refresh-scope <friday 子夾> --reason <原因> 並附 Codex、Claude 各一份當版復核 --review-evidence。')
     process.exit(1)
+  }
+  let scopeExtension = null
+  if (scopeExtend) {
+    // prior 只跟**它自己原本綁定的**卡／role／依賴集合對帳；再由 scopeExtensionErrors
+    // 用 current 成品逐項證明那些東西沒動。這兩步取代（而不是放寬）普通 record 的
+    // prior-vs-current exact 比對。
+    const baselineErrors = priorScopeBaselineErrors(prior)
+    if (baselineErrors.length) {
+      for (const error of baselineErrors) console.error(`❌ ${error}`)
+      console.error('RECORD 中止：prior scope baseline 未通過 schema2 self-validation。')
+      process.exit(1)
+    }
+    const scopeRoleProjection = cardRoleProjection(cards.map((card) => card.rel))
+    if (scopeRoleProjection.errors.length) {
+      for (const error of scopeRoleProjection.errors) console.error(`❌ ${error}`)
+      console.error('RECORD 中止：無法建立 exact current card_roles。')
+      process.exit(1)
+    }
+    scopeExtension = scopeExtensionErrors(prior, {
+      currentCardRels: cards.map((card) => card.rel),
+      currentRoleMapping: scopeRoleProjection.mapping,
+      currentFingerprint: fp,
+      currentSources: sources,
+      currentTemplates: collectTemplates(),
+      refreshScopeDirs: new Set(refreshScopeDirs),
+    })
+    if (!scopeExtension.addedCards.length && !refreshScopeDirs.length) {
+      console.error('RECORD 中止：--scope-extend 沒有新增任何卡圖，也沒有指定 --refresh-scope，無 scope 可擴充。')
+      process.exit(2)
+    }
+    if (scopeExtension.errors.length) {
+      for (const error of scopeExtension.errors) console.error(`❌ ${error}`)
+      console.error('RECORD 中止：這不是合法的 append-only scope 擴充。')
+      process.exit(1)
+    }
+  } else {
+    const effectivePriorErrors = strictReceiptSchema && prior?.schema_version === 2
+      ? strictReceiptErrors(prior, cards.map((card) => card.rel), fp, {
+          headPrior: receiptState.working === prior ? receiptState.head : null,
+          allowRendererHashDrift: rendererRebaseline,
+        })
+      : []
+    if (effectivePriorErrors.length) {
+      for (const error of effectivePriorErrors) console.error(`❌ ${error}`)
+      console.error('RECORD 中止：effective prior 未通過完整 schema2 validation。')
+      process.exit(1)
+    }
+    const priorControlErrors = strictReceiptSchema
+      ? strictPriorControlPlaneErrors(receiptState.current, fp, cards.map((card) => card.rel), {
+          allowRendererHashDrift: rendererRebaseline,
+        })
+      : []
+    if (priorControlErrors.length) {
+      for (const error of priorControlErrors) console.error(`❌ ${error}`)
+      console.error('RECORD 中止：prior control-plane drift 不得被普通 record 覆寫。')
+      process.exit(1)
+    }
   }
   const rendererBefore = canonicalRendererProjection(prior?.render_fingerprint)
   const rendererAfter = canonicalRendererProjection(fp)
@@ -1223,6 +2055,96 @@ if (record) {
     for (const error of currentRoleProjection.errors) console.error(`❌ ${error}`)
     console.error('RECORD 中止：無法建立 exact current card_roles。')
     process.exit(1)
+  }
+  let scopeAudit = null
+  if (scopeExtend) {
+    const refreshScopeDirSet = new Set(refreshScopeDirs)
+    const pixelErrors = scopeExtensionPixelErrors(prior, currentCards, refreshScopeDirSet)
+    if (pixelErrors.length) {
+      for (const error of pixelErrors) console.error(`❌ ${error}`)
+      console.error('RECORD 中止：prior 卡圖未經 current 成品逐張證明未變。')
+      process.exit(1)
+    }
+    let refreshSummary = { errors: [], refreshed: [] }
+    if (refreshScopeDirs.length) {
+      refreshSummary = scopeRefreshSummary(prior, refreshScopeDirSet, { currentSources: sources, currentTemplates, currentCards })
+      if (refreshSummary.errors.length) {
+        for (const error of refreshSummary.errors) console.error(`❌ ${error}`)
+        console.error('RECORD 中止：--refresh-scope 沒有找到真實內容變動。')
+        process.exit(1)
+      }
+    }
+    if (!subjectPreview) try {
+      runRendererEvidenceGate('check-visual-signoff.mjs', 'visual signoff')
+      runRendererEvidenceGate('check-card-process.mjs', 'card process')
+    } catch (error) {
+      const detail = String(error?.stderr ?? error?.message ?? error).trim()
+      console.error(`RECORD 中止：current visual-signoff/card-process 未同時 PASS。${detail ? `\n${detail}` : ''}`)
+      process.exit(1)
+    }
+    let visualSignoffSha256
+    let cardProcessReceiptSha256
+    try {
+      visualSignoffSha256 = rendererGateReceipt('visual-signoff.json', 'scope extension')
+      cardProcessReceiptSha256 = rendererGateReceipt('card-process-receipt.json', 'scope extension')
+    } catch (error) {
+      console.error(`RECORD 中止：${error.message}`)
+      process.exit(1)
+    }
+    const subject = buildScopeExtensionSubject({
+      priorCardRels: prior.cards.map((card) => card.rel),
+      priorCardRoles: prior.card_roles,
+      priorRenderer: rendererBefore,
+      currentCardRels: cards.map((card) => card.rel),
+      currentCardRoles: currentRoleProjection.mapping,
+      currentRenderer: rendererAfter,
+      addedCards: scopeExtension.addedCards,
+      addedRoles: scopeExtension.addedRoles,
+      addedRootSources: scopeExtension.addedRootSources,
+      derivedSnapshots: scopeExtension.derivedSnapshots,
+      currentSources: sources,
+      currentTemplates,
+      currentCards,
+      visualSignoffSha256,
+      cardProcessReceiptSha256,
+      refreshedScopes: refreshSummary.refreshed,
+    })
+    const subjectSha256 = canonicalValueSha(subject)
+    console.log(`SCOPE_EXTENSION_SUBJECT_SHA256=${subjectSha256}`)
+    if (subjectPreview) {
+      console.log('PREVIEW_ONLY：未跑 visual-signoff／card-process gate、未驗 review evidence、未寫 receipt；正式 --record 仍全部要過')
+      process.exit(3)
+    }
+    if (rendererReviewEvidenceRels.length !== 2) {
+      console.error('RECORD 中止：--scope-extend 必須提供恰好兩份 --review-evidence（Codex 與 Claude 各一份）。')
+      process.exit(2)
+    }
+    try {
+      const reviewEvidence = rendererReviewEvidenceRels.map((rel, index) => (
+        rendererReviewEvidence(rel, subjectSha256, `--review-evidence[${index}]`, SCOPE_REVIEW_MARKER)
+      ))
+      if (new Set(reviewEvidence.map((item) => item.rel)).size !== 2 ||
+          new Set(reviewEvidence.map((item) => item.sha256)).size !== 2 ||
+          new Set(reviewEvidence.map((item) => item._inode)).size !== 2) {
+        throw new Error('兩份 --review-evidence 必須是不同檔案、inode 與內容')
+      }
+      const families = reviewEvidence.map((item) => item.family).sort()
+      if (canonicalJson(families) !== canonicalJson(['anthropic/claude', 'openai/codex'])) {
+        throw new Error('兩份 --review-evidence 必須由 Codex 與 Claude provider family 各一份')
+      }
+      scopeAudit = {
+        action: 'scope_extension',
+        recorded_at: nowStamp(),
+        reason: scopeExtendReason,
+        subject,
+        subject_sha256: subjectSha256,
+        review_evidence: reviewEvidence.map(({ _inode, ...descriptor }) => descriptor)
+          .sort((left, right) => left.family.localeCompare(right.family)),
+      }
+    } catch (error) {
+      console.error(`RECORD 中止：scope extension review evidence 無效：${error.message}`)
+      process.exit(1)
+    }
   }
   let rendererAudit = null
   if (rendererRebaseline) {
@@ -1307,6 +2229,7 @@ if (record) {
     })
   }
   if (rendererAudit) auditHistory.push({ ...rendererAudit, recorded_at: recordedAt })
+  if (scopeAudit) auditHistory.push({ ...scopeAudit, recorded_at: recordedAt })
   let strictFields = {}
   if (strictReceiptSchema) {
     try { strictFields = strictReceiptFields(fp, cards.map((card) => card.rel)) }
@@ -1329,6 +2252,15 @@ if (record) {
   }
   fs.writeFileSync(receiptPath, `${JSON.stringify(receipt, null, 2)}\n`)
   console.log(`RECORDED: ${epArg.toUpperCase()} ${cards.length} 張卡`)
+  if (scopeAudit) {
+    if (scopeAudit.subject.added_roles.length) {
+      console.log(`  scope 擴充：新增 role ${scopeAudit.subject.added_roles.join('、')}，新增 ${scopeAudit.subject.added_cards.length} 張卡`)
+    }
+    if (scopeAudit.subject.refreshed_scopes.length) {
+      console.log(`  scope 內容更新：${scopeAudit.subject.refreshed_scopes.map((item) => item.scope).join('、')}`)
+    }
+    console.log(`  prior ${scopeAudit.subject.before.cards.length} 張卡的像素、role、來源、renderer 與字型均逐項比對未變（--refresh-scope 具名範圍除外）`)
+  }
   console.log(`  資料源 ${Object.keys(sources).length} 份：${Object.keys(sources).join('、')}`)
   console.log(`  像素 hash 方式：${receipt.cards[0]?.method}`)
   process.exit(0)
@@ -1363,6 +2295,18 @@ const reconciliationMode = r.binding_mode === 'retrospective_public_artifact_rec
 if (r.binding_mode && !reconciliationMode) {
   console.error(`❌ 不認得 binding_mode=${r.binding_mode}`)
   fail += 1
+}
+// EP60+：published-calls.json 只能經由兩方復核過的 derived-snapshot transition 進入 receipt
+// （新增 Friday 或具名 refresh Friday）。直接出現在 source_hashes 卻沒有對應 audit，
+// 就是被普通 record 或手改帶進來的，沒有人對那一版簽過。
+if (!reconciliationMode && episodeNumber >= FRIDAY_RELEASE_SINCE_EPISODE && Object.hasOwn(r.source_hashes ?? {}, 'published-calls.json')) {
+  const bound = r.source_hashes['published-calls.json']
+  const reviewed = (Array.isArray(r.audit_history) ? r.audit_history : []).some((entry) => entry?.action === 'scope_extension' &&
+    (entry.subject?.derived_snapshots ?? []).some((item) => item?.source_key === 'published-calls.json' && item.snapshot_sha256 === bound))
+  if (!reviewed) {
+    console.error('❌ published-calls.json 在 receipt 裡，但沒有任何兩方復核的 scope_extension derived snapshot 綁這個 sha')
+    fail += 1
+  }
 }
 if (reconciliationMode) {
   const meta = r.reconciliation ?? {}

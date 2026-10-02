@@ -83,7 +83,6 @@ const findHtml = () => {
   return out
 }
 const htmls = (htmlArg ? [path.resolve(htmlArg)] : findHtml()).sort()
-if (!htmls.length) { console.log(`${epArg} 沒有卡 HTML — 視覺 QA 不適用`); process.exit(0) }
 for (const html of htmls) {
   if (!fs.existsSync(html) || !fs.statSync(html).isFile()) {
     console.error(`HTML 找不到或不是檔案：${html}`)
@@ -191,6 +190,24 @@ if (scopedMode) {
     scopeSetupError = `scopes 模式讀不了 deliverables.json：${error.message}`
   }
 }
+// Discovery must work in both directions: a source page moved under /sources/
+// is not a card, but a declared card HTML that disappears from the population
+// must not turn the episode-wide QA green by silently checking fewer cards.
+if (!htmlArg && scopedMode && !scopeSetupError) {
+  const found = new Set(htmls)
+  const missing = Object.keys(cfg.scopes).flatMap((role) => {
+    const artifact = deliverableArtifacts[role]
+    const declared = artifact && typeof artifact === 'object'
+      ? [artifact.source_html, artifact.html].filter((value) => typeof value === 'string' && /\.html?$/iu.test(value))
+      : []
+    return declared.filter((rel) => !found.has(path.resolve(epDir, rel))).map((rel) => `${role}: ${rel}`)
+  })
+  if (missing.length) {
+    console.error(`宣告的卡 HTML 未進入視覺 QA 母體：${missing.join('、')}`)
+    process.exit(1)
+  }
+}
+if (!htmls.length) { console.log(`${epArg} 沒有卡 HTML — 視覺 QA 不適用`); process.exit(0) }
 
 const scopeForHtml = (html) => {
   if (!scopedMode) return { role: 'legacy_episode_wide', config: cfg, errors: [] }
@@ -272,8 +289,12 @@ const fmtSignedPct = (value) => `${Number(value) >= 0 ? '+' : '−'}${Math.abs(N
 const fmtReturnPct = (value) => `${Number(value) >= 0 ? '漲' : '跌'} ${Math.abs(Number(value)).toFixed(1)}%`
 const fmtExcess = (value) => `${Number(value) >= 0 ? '領先' : '落後'}大盤 ${Math.abs(Number(value)).toFixed(1)} 個百分點`
 const MONDAY_OPEN_RETURN_BASIS = 'monday_open_to_friday_close_total_return'
+const FIRST_TRADING_DAY_RETURN_BASIS = 'first_trading_day_open_to_friday_close_total_return'
+const LAST_TRADING_DAY_RETURN_BASIS = 'first_trading_day_open_to_last_trading_day_close_total_return'
 const PREVIOUS_CLOSE_RETURN_BASIS = 'previous_close_to_friday_close_total_return'
 const MONDAY_OPEN_CLOCK_LABEL = '週一開盤至週五收盤'
+const FIRST_TRADING_DAY_CLOCK_LABEL = '當週首個交易日開盤至週五收盤'
+const LAST_TRADING_DAY_CLOCK_LABEL = '當週首個交易日開盤至最後交易日收盤'
 const stockCodesFromFrozenCalls = (frozen) => {
   const codes = []
   for (const [index, call] of (frozen?.calls ?? []).entries()) {
@@ -421,9 +442,12 @@ const evaluateFridayCarouselContract = ({ structure, frozenCodes, hybridSelectio
       matrixVisibleText,
       rankingTitle,
       rankingVisibleText,
+      forwardRenderedText: structure.forecastRoleVisibleText,
+      q1QuadrantText: structure.q1QuadrantText,
       quadrantCounts,
       quadrantTotal,
       copyBindings: hybridSelection.copy_bindings,
+      q1ProcessState: hybridSelection.process_settlement?.status ?? null,
     }))
   }
   if (!normalizeInlineText(coverWeek).startsWith('下週＝')) {
@@ -763,6 +787,7 @@ for (const html of htmls) {
             matrixVisibleText: matrix?.innerText ?? '',
             rankingTitle: document.querySelector('[data-role="quadrants"] .inner-title')?.innerText.trim() ?? '',
             rankingVisibleText: quadrants?.innerText ?? '',
+            q1QuadrantText: articles.find((article) => article.getAttribute('data-quadrant') === '1')?.innerText ?? '',
             openingRulingDisclosureCount: document.querySelectorAll('[data-role="opening"] .ruling-disclosure').length,
             coverWeek: document.querySelector('[data-role="cover"] .cover-week')?.innerText.trim() ?? '',
             coverSubHighlightTexts: [...document.querySelectorAll('[data-role="cover"] .cover-sub .o')]
@@ -836,8 +861,10 @@ for (const html of htmls) {
         })
         structure.matrixExpectedRows = hybridExpectedMatrixRows
         const verdictKeyByLabel = { 大中: 'big', 中: 'hit', 失準: 'miss', 平手: 'tbd' }
-        // Q1（旺矽型）用週一開盤→週五收盤絕對報酬，其餘六檔用前週五收盤→本週五收盤超額——
-        // 兩種 clock 不能套同一顯示式。時計判定只信 verdicts.computed.json 的 canonical return_basis，
+        // Q1 用當集 policy 的進場開盤日→出場收盤日絕對報酬（v1 週一、
+        // v2 首個交易日至週五、v3 首個交易日至最後交易日）；
+        // 其他象限仍可能用前週五收盤→本週五收盤超額，兩種 clock 不能套同一顯示式。
+        // 時計判定只信 verdicts.computed.json 的 canonical return_basis，
         // 不讀 card-data 任何自宣欄位（防繞過）。schema 沒有 return_basis 欄位（EP52 之前的舊集數）
         // 時維持既有 fmtExcess 行為，不回溯判紅。
         const verdictsComputedPath = path.join(epDir, 'verdicts.computed.json')
@@ -860,6 +887,10 @@ for (const html of htmls) {
             const canonicalBasis = returnBasisByCode.get(code)
             if (canonicalBasis === MONDAY_OPEN_RETURN_BASIS) {
               excess = MONDAY_OPEN_CLOCK_LABEL
+            } else if (canonicalBasis === FIRST_TRADING_DAY_RETURN_BASIS) {
+              excess = FIRST_TRADING_DAY_CLOCK_LABEL
+            } else if (canonicalBasis === LAST_TRADING_DAY_RETURN_BASIS) {
+              excess = LAST_TRADING_DAY_CLOCK_LABEL
             } else if (canonicalBasis === PREVIOUS_CLOSE_RETURN_BASIS) {
               excess = fmtExcess(item.excess_pp)
             } else {

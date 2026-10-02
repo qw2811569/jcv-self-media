@@ -33,6 +33,7 @@ import {
 } from './lib/strategy-governance.mjs'
 import { parseEpisodeArg } from './lib/slot-params.mjs'
 import { runSlot } from './lib/slot-runner.mjs'
+import { confirmedDualMarketClosure } from './lib/market-closure.mjs'
 
 export function findLedgerTail(markdown) {
   const lines = String(markdown).split(/\r?\n/)
@@ -657,12 +658,16 @@ export function buildCommands(step, params) {
           path.resolve(params?.podcastDir ?? path.join(import.meta.dirname, '..')),
           params?.biaotaiSelectionPolicy,
         )
+        const closure = confirmedDualMarketClosure(asOfDate)
         const scanArgs = [
           'tools/scan_biaotai.py',
           '--episode', episodeArg,
           '--week-start', requiredParam(params, 'week', step),
           '--week-end', asOfDate,
           '--price-start', requiredParam(params, 'baseline', step),
+          ...(closure
+            ? ['--verified-closure-last-session', closure.last_complete_session]
+            : []),
           ...(selectionPolicy ? ['--selection-policy', selectionPolicy] : []),
           ...pinnedHolidayProfileReplayArgs({
             podcastDir: params?.podcastDir, episodeArg, end: asOfDate,

@@ -17,6 +17,8 @@ import { FRIDAY_EVENT_FILES } from './promote-friday-events.mjs'
 import { authorContext, AUTHOR_CONTEXT_SCHEMA } from './lib/podcast-author-context.mjs'
 import { productionCost } from './report-podcast-production-cost.mjs'
 import { BOUND_METHOD_ROLES, METHOD_CANONICAL_INPUTS, VOICE_CALIBRATION_INPUTS } from './lib/bound-method-roles.mjs'
+import { AUDIENCE_BRIEF_PROMOTION_RECEIPT, promoteAudienceBrief } from './promote-audience-brief.mjs'
+import { CANONICAL_METHOD_DOCS, audienceBriefFromValues, audienceValuesFromPrompt, briefBytes } from './testlib/audience-brief-fixture.mjs'
 
 const FRI = '2026-09-18'
 const WED = '2026-09-16'
@@ -107,12 +109,12 @@ function fixture(t, { ep = 'ep56', slot = 'fri', date = FRI, priorFridayStatus =
   }
   const has = p => fs.existsSync(path.join(root, p))
 
-  // 狀態從真實檔案推導（與 inspectCoworkHandoff 同一階梯），所以「child 沒寫兩事件檔」
-  // 在測試裡真的會走不過研究關，不是靠回傳值擺出來的。
+  // 研究檢查只看 research-pack；週五兩份事件檔要到 writing prepare 才升格及驗證。
+  // 這是隔離 fixture 的最小模擬，不冒充真實 inspectCoworkHandoff 整合測試。
   const inspect = () => {
     if (has(`${ep}/cowork/recording-completed.json`)) return { state: 'RECORDED_PROTECTED', next_action: 'recorded' }
     if (!has(`${ep}/cowork/brief.research.json`)) return { state: 'INPUT_BLOCKED', errors: ['no raw'], next_action: 'wait raw' }
-    if (!has(rel('research-pack.md')) || (slot !== 'wed' && FRIDAY_EVENT_FILES.some(n => !has(rel(n))))) {
+    if (!has(rel('research-pack.md'))) {
       return { state: 'RESEARCH_REQUIRED' }
     }
     if (!has(`${ep}/cowork/brief.writing.json`)) return { state: 'WRITING_PREPARE_REQUIRED' }
@@ -148,11 +150,17 @@ function fixture(t, { ep = 'ep56', slot = 'fri', date = FRI, priorFridayStatus =
     }
     return { code: activity.childCode, pid: 4242, pgid: 4242, group_gone: activity.groupGone }
   }
-  const handoff = async () => { activity.handoffs++; stage.writingBrief(); return { code: activity.handoffCode ?? 0 } }
+  const handoff = async () => {
+    activity.handoffs++
+    if (slot !== 'wed' && FRIDAY_EVENT_FILES.some(n => !has(rel(n)))) return { code: 9, error: 'PROMOTE_FRIDAY_EVENTS_BLOCKED' }
+    stage.writingBrief()
+    return { code: activity.handoffCode ?? 0 }
+  }
 
   const options = {
     podcastDir: root, workspaceRoot: root, now: at(`${date}T16:30:00+08:00`),
     inspect, runner, handoff, reconcile: () => {}, cardsProtected: false,
+    publicContext: () => ({ episode: ep, podcast: { status: 'read', recent_items: [] }, instagram: { status: 'profile_read', known_posts: [] } }),
     // 測試不應依賴執行機器的剩餘空間；低磁碟行為另有專測注入 false。
     diskSpace: () => ({ ok: true, min_free_bytes: 5 * 1024 * 1024 * 1024, checks: [{ path: root, free_bytes: 8 * 1024 * 1024 * 1024 }] }),
   }
@@ -759,6 +767,9 @@ test('下一個週三起本機 Claude Code 主筆：研究不產 Friday 事件�
   assert.equal(result.model_usage.research.prompt_tokens_including_cache, 60)
   assert.equal(result.model_usage.writing.total_cost_usd, 0.42)
   assert.equal(fs.readFileSync(path.join(f.root, `data/author-jobs/${f.ep}/latest.json`), 'utf8').includes('口播全文不得進用量收據'), false)
+  assert.equal(result.public_release_context.podcast, 'read')
+  assert.equal(result.public_release_context.sha256,
+    crypto.createHash('sha256').update(fs.readFileSync(path.join(f.root, result.public_release_context.path))).digest('hex'))
   assert.equal(f.has(f.rel(FRIDAY_EVENT_FILES[0])), false)
   assert.equal(f.has(f.rel(FRIDAY_EVENT_FILES[1])), false)
   assert.equal(result.output.staged['research-pack.md'] !== null, true)
@@ -774,6 +785,9 @@ test('下一個週三起本機 Claude Code 主筆：研究不產 Friday 事件�
     assert.ok(f.activity.modelBriefs.some(prompt => prompt.includes(bound.path)))
   }
   assert.ok(f.activity.modelBriefs.every(prompt => prompt.includes('check-cowork-brief.mjs')))
+  assert.match(f.activity.modelBriefs[0], /python3 tools\/public-release-context\.py --episode ep\d+/u)
+  assert.match(f.activity.modelBriefs[0], /"podcast":\{"status":"read"/u)
+  assert.match(f.activity.modelBriefs[1], /公開延續核對/u)
   assert.match(f.activity.modelBriefs[0], /實際讀過的 PDF 標 READ、頁碼及支撐／反證/u)
   assert.match(f.activity.modelBriefs[0], /未讀者按主題分組列數量與 SKIPPED 理由，不逐筆抄整份清單/u)
   assert.match(f.activity.modelBriefs[0], /未讀的原件不得宣稱已核查/u)
@@ -964,6 +978,7 @@ test('EP58+ 方法原件按階段讀：主幹全文、其餘照 source_policy �
     '依 editorial-method 四問通讀全稿']) {
     assert.ok(legacy.activity.modelBriefs[1].includes(sentence), `legacy writing 原句不得改：${sentence}`)
   }
+  assert.doesNotMatch(legacy.activity.modelBriefs[1], /週五第二段不能只開上週的獎/u)
 })
 
 test('週五研究 prompt 帶 check-friday-events 解出的上一個 Friday register，不叫主筆自行回溯', async t => {
@@ -985,11 +1000,25 @@ test('週五研究 prompt 帶 check-friday-events 解出的上一個 Friday regi
   assert.match(writing, /多家公司都沒有會改判的新資訊時，合併一句交代/u)
   assert.match(writing, /prior_actual_transcript 與 parent_published_calls（上一個週五）/u)
   assert.match(writing, /逐段回答「這段提供哪個上一個週五沒有的判斷」/u)
+  assert.match(writing, /voice_profile §13B.*作者自保旁白/u)
   assert.match(writing, /仍是觀察／追蹤／等待／先不動作，不得改名冒充升級/u)
   assert.match(writing, /即使結尾已說「現金第一」，也不能先用多段篇幅逐檔重播上週條件/u)
+  assert.match(writing, /週五第二段不能只開上週的獎：用已凍結的最新完整交易日證據/u)
+  assert.match(writing, /證據分不出先後就直說沒有族群勝出、現金優先/u)
+  assert.match(writing, /不預填晚間四象限個股名單/u)
   // expected 從檔案 bytes 獨立算，不從 resolver 取。
   const sourceSha = crypto.createHash('sha256').update(fs.readFileSync(path.join(f.root, 'ep56/event-forward-register.json'))).digest('hex')
   assert.ok(research.includes(`sha256 填 ${sourceSha}`), 'prompt 的 SHA 必須是 canonical register 實算值')
+})
+
+test('EP60 Friday 主筆收到唯一不口播的下週展望錨點，不倒打 EP58', async t => {
+  const f = fixture(t, { ep: 'ep60', slot: 'fri', date: '2026-10-02' })
+  f.stage.raw()
+  const result = await runAuthorJob(f.options)
+  assert.equal(result.status, 'SELF_REVIEWED_DRAFT', result.error)
+  const writing = f.activity.modelBriefs.find(brief => brief.includes('本輪交寫稿階段三件事'))
+  assert.match(writing, /單獨放一行 <!-- friday-outlook -->/u)
+  assert.match(writing, /writing check 與錄音 gate 共用這一條結構檢查/u)
 })
 
 test('上一個 Friday 已 published 但 canonical register 缺檔／損壞：零模型、不動 register，修好後同 window 可重試', async t => {
@@ -1108,16 +1137,37 @@ test('18:30 補跑同集：attempt 遞增、只跑寫稿輪、registry bytes 不
   // 研究已在，第二輪只叫寫稿模型一次。
   assert.equal(f.activity.models.length, 3)
   assert.equal(f.activity.models.at(-1).includes('writing'), true)
+  assert.match(f.activity.modelBriefs.at(-1), /"audio_transcribed_this_run":false|"podcast":\{"status":"read"/u)
+  assert.equal(second.public_release_context.sha256,
+    crypto.createHash('sha256').update(fs.readFileSync(path.join(f.root, second.public_release_context.path))).digest('hex'))
   assert.deepEqual(fs.readFileSync(path.join(f.root, 'episode-registry.json')), registryBefore)
 })
 
-test('兩事件檔缺：研究輪不過真階梯，回 RESEARCH_REPAIR_REQUIRED，不宣稱成功、marker 留著', async t => {
+test('研究已由別輪完成：直接寫稿仍自行讀公開內容；公開站失敗不阻稿', async t => {
+  const f = fixture(t)
+  f.stage.raw()
+  f.stage.research()
+  f.stage.writingBrief()
+  let reads = 0
+  const result = await runAuthorJob({ ...f.options,
+    publicContext: () => { reads++; throw new Error('public site timeout') },
+  })
+  assert.equal(result.status, 'SELF_REVIEWED_DRAFT', result.error)
+  assert.equal(reads, 1)
+  assert.deepEqual(f.activity.models.map(name => name.includes('research')), [false])
+  assert.match(f.activity.modelBriefs[0], /public site timeout/u)
+  assert.equal(result.public_release_context.podcast, 'unavailable')
+})
+
+test('兩事件檔缺：研究模型只跑一次，writing prepare 擋下、不進寫稿輪、marker 留著', async t => {
   const f = fixture(t)
   f.stage.raw()
   f.activity.skipEvents = true
   const result = await runAuthorJob(f.options)
-  assert.equal(result.status, 'RESEARCH_REPAIR_REQUIRED')
+  assert.equal(result.status, 'PREPARE_FAILED')
   assert.equal(f.activity.models.length, 1)
+  assert.equal(f.activity.handoffs, 1)
+  assert.match(result.error ?? '', /PROMOTE_FRIDAY_EVENTS_BLOCKED/u)
   assert.equal(f.has(f.rel(FRIDAY_EVENT_FILES[0])), false)
   assert.equal(fs.existsSync(marker(f)), true)
   assert.equal(JSON.parse(fs.readFileSync(marker(f), 'utf8')).schema_version, AUTHOR_SCHEMA_VERSION)
@@ -1395,6 +1445,36 @@ test('SELF_REVIEWED_DRAFT 無新退稿就 NOOP；退稿要綁本版 input_sha256
   assert.equal(f.activity.models.length, 1)
 })
 
+test('同窗有限重試：18:30 寫稿後當版被具體退稿，同窗補一次修訂；新版再被退才交 Code', async t => {
+  const f = fixture(t)
+  f.stage.raw(); f.stage.research(); f.stage.writingBrief()
+  const rejectCurrent = issue => {
+    const inputs = deliveryInputs(f.root, f.ep); delete inputs[`${f.ep}/cowork/review.md`]
+    f.write(`data/delivery-jobs/${f.ep}/latest.json`, { schema_version: 'podcast-delivery/v1', episode: f.ep, input_sha256: digest(inputs),
+      awaiting_revision: true, review_issues: [issue], attempts: 1, status: 'WRITING_REVIEW_REQUIRED' })
+    return digest(inputs)
+  }
+  const drafted = await runAuthorJob({ ...f.options, now: at(`${FRI}T18:31:00+08:00`) })
+  assert.equal(drafted.status, 'SELF_REVIEWED_DRAFT', drafted.error)
+  assert.equal(f.activity.models.length, 1)
+  // 舊版退稿（sha 不是當版）不動用同窗額度。
+  f.write(`data/delivery-jobs/${f.ep}/latest.json`, { schema_version: 'podcast-delivery/v1', episode: f.ep, input_sha256: '0'.repeat(64),
+    awaiting_revision: true, review_issues: ['舊版問題'], attempts: 1, status: 'WRITING_REVIEW_REQUIRED' })
+  assert.equal((await runAuthorJob({ ...f.options, now: at(`${FRI}T18:50:00+08:00`) })).status, 'WINDOW_ATTEMPT_USED')
+  assert.equal(f.activity.models.length, 1)
+  const rejected = rejectCurrent('第二段驗證句與研究包數字不符')
+  const revised = await runAuthorJob({ ...f.options, now: at(`${FRI}T19:00:00+08:00`) })
+  assert.equal(revised.status, 'SELF_REVIEWED_DRAFT', revised.error)
+  assert.equal(f.activity.models.length, 2, '同窗補一次修訂，不等人工')
+  assert.match(f.activity.modelBriefs.at(-1), /本輪是修訂輪[\s\S]*第二段驗證句與研究包數字不符/u)
+  assert.equal(revised.handled_rejection_sha256, rejected)
+  assert.equal(revised.window_revision_calls, 1)
+  rejectCurrent('修訂版仍有未解問題')
+  const exhausted = await runAuthorJob({ ...f.options, now: at(`${FRI}T19:10:00+08:00`) })
+  assert.equal(exhausted.status, 'WINDOW_ATTEMPT_USED')
+  assert.equal(f.activity.models.length, 2, '同窗只補一次，第二筆退稿交 Code')
+})
+
 test('錄前驗收類的 review.md 追加不是退稿訊號（pendingCodeRejection 只認 delivery state）', async t => {
   const f = fixture(t)
   f.stage.raw(); f.stage.research(); f.stage.writingBrief(); f.stage.script(); f.stage.selfReview()
@@ -1477,4 +1557,192 @@ test('staged 祖先目錄是 symlink：逐層拒絕，零寫入', async t => {
   await assert.rejects(() => runAuthorJob(f.options), /AUTHOR_SYMLINK/u)
   assert.equal(fs.readdirSync(outside).length, 0)
   assert.equal(f.activity.models.length, 0)
+})
+
+// ── EP59+ 受眾 brief：既有主筆呼叫順手交 staged，author job 在自己的 guard＋marker 內升格 ──────────
+// 這組用隔離 fixture 的假 inspect／handoff；真 inspectCoworkHandoff＋真 writing prepare＋真 research
+// checker 那條在 promote-audience-brief.test.mjs 的「真 consumer」兩支。這裡的 research checker 換成
+// 恆綠，是因為 fixture brief 不是 builder 產物；要驗的是 author job 的呼叫時機、來源紀錄與不阻稿。
+const EP59_DATES = { wed: '2026-09-30', fri: '2026-10-02' }
+const sha = value => crypto.createHash('sha256').update(value).digest('hex')
+const promotionSteps = result => result.steps.filter(step => step.label === 'audience-brief-promotion').map(step => [step.trigger, step.status])
+
+function audienceFixture(t, { slot = 'fri' } = {}) {
+  const date = EP59_DATES[slot]
+  const f = fixture(t, { ep: 'ep59', slot, date })
+  for (const [relative, text] of Object.entries(CANONICAL_METHOD_DOCS)) f.write(relative, text)
+  // 讓 freeze 真的把三份 canonical 收進當集方法快照；validator 之後讀快照而不是 root。
+  const bind = () => f.write('ep59/cowork/brief.research.json', {
+    episode: 'ep59', phase: 'research', optional_inputs: [],
+    required_inputs: [['audience_and_tone', 'audience-and-tone.md'], ['voice_profile', 'voice-profile-奎叔.md'], ['card_format_system', 'card-format-system.md']]
+      .map(([role, relative]) => ({ role, path: relative, sha256: sha(CANONICAL_METHOD_DOCS[relative]), bytes: Buffer.byteLength(CANONICAL_METHOD_DOCS[relative]), producer_lane: 'none' })),
+  })
+  const audience = { research: 'valid', writing: null, prompts: [], checkerCalls: 0 }
+  const inner = f.options.runner
+  const runner = async (file, args, options) => {
+    const prompt = fs.readFileSync(args.at(-1), 'utf8')
+    audience.prompts.push(prompt)
+    const result = await inner(file, args, options)
+    const mode = audience[prompt.includes('本輪只交研究階段') ? 'research' : 'writing']
+    const target = path.join(f.root, 'ep59/cowork/staged/audience-brief.json')
+    if (mode === 'template') fs.copyFileSync(path.join(import.meta.dirname, 'audience-brief.template.json'), target)
+    // 模型不理 prompt 硬寫一份：用來證明擋下它的是程式條件，不是 prompt 措辭。
+    if (mode === 'ignore-prompt') fs.writeFileSync(target, '{"written":"despite prompt"}\n')
+    if (mode === 'valid') {
+      const values = audienceValuesFromPrompt(prompt, { root: f.root, episode: 'ep59' })
+      assert.ok(values, 'prompt 必須帶程式算值，假主筆才寫得出合格 brief')
+      fs.writeFileSync(target, briefBytes(audienceBriefFromValues(values, { episode: 'ep59' })))
+    }
+    return result
+  }
+  const options = {
+    ...f.options, runner, now: at(`${date}T16:30:00+08:00`),
+    promoteAudienceBrief: opts => promoteAudienceBrief({ ...opts, briefChecker: () => { audience.checkerCalls++; return { ok: true, errors: [] } } }),
+  }
+  return { ...f, date, bind, audience, options, staged: 'ep59/cowork/staged/audience-brief.json', canonical: 'ep59/audience-brief.json' }
+}
+
+test('EP59 週五：研究同一輪交 brief，writing prepare 時在 guard＋marker 內原位元組升格；仍只兩次模型', async t => {
+  const f = audienceFixture(t)
+  f.stage.raw(); f.bind()
+  const result = await runAuthorJob(f.options)
+  assert.equal(result.status, 'SELF_REVIEWED_DRAFT', result.error)
+  assert.equal(f.activity.models.length, 2)
+  assert.deepEqual(promotionSteps(result), [['writing-prepare', 'PROMOTED'], ['writing-model', 'ALREADY_PROMOTED']])
+  const research = f.audience.prompts[0]
+  assert.match(research, /另交受眾 brief ep59\/cowork\/staged\/audience-brief\.json/u)
+  assert.match(research, /carousel_scopes 恰好宣告 「下週族群風向」、「每週台股大小事」、「上週大小事開獎」 各一筆/u)
+  assert.match(research, /不預寫卡片的具體族群或個股名單；口播的錄前產業優先序不在此限/u)
+  assert.match(research, /只寫上面列出的 3 個 staged 路徑與 ep59\/cowork\/staged\/audience-brief\.json/u)
+  assert.match(research, /「下週族群風向」的卡片名單由播出日晚間掃描定案：研究時 carousel 欄位只寫系列層級四欄/u)
+  assert.doesNotMatch(research, /「本週族群榜」用 override/u)
+  assert.match(f.audience.prompts[1], /ep59\/audience-brief\.json 已存在；本輪不得改/u)
+  const staged = fs.readFileSync(path.join(f.root, f.staged))
+  assert.ok(fs.readFileSync(path.join(f.root, f.canonical)).equals(staged))
+  const receipt = JSON.parse(fs.readFileSync(path.join(f.root, 'ep59', AUDIENCE_BRIEF_PROMOTION_RECEIPT), 'utf8'))
+  assert.deepEqual([receipt.producer.phase, receipt.producer.attempt, receipt.producer.window, receipt.producer.model_call], ['research', 1, '16:30', 1])
+  assert.equal(receipt.producer.log, 'data/author-jobs/ep59/attempt-1-1630-research.log')
+  assert.equal(result.output.staged['audience-brief.json'], sha(staged))
+  assert.equal(result.output.audience_brief.canonical, sha(staged))
+  assert.equal(result.output.audience_brief.promotion_receipt, sha(fs.readFileSync(path.join(f.root, 'ep59', AUDIENCE_BRIEF_PROMOTION_RECEIPT))))
+  assert.equal(fs.existsSync(marker(f)), false, '交易正常收尾')
+  assert.equal(f.has('ep59/editorial-thesis.md'), false)
+  // EP58+ 規則延伸到新增的 brief 指示：prompt 只給 role＋SHA，不印 root 方法檔名。
+  const rootMethodNames = [...METHOD_CANONICAL_INPUTS, ...VOICE_CALIBRATION_INPUTS].map(([, file]) => file)
+    .concat(['episode-workflow.md', 'editorial-method.md', 'voice-profile-奎叔.md', 'audience-and-tone.md', 'owner-rulings.jsonl'])
+    .map(file => file.replace(/\.(md|jsonl)$/u, ''))
+  for (const [index, prompt] of f.audience.prompts.entries()) {
+    for (const name of rootMethodNames) assert.equal(prompt.includes(name), false, `EP59 prompt #${index} 用 root 檔名指路：${name}`)
+  }
+  assert.match(research, /canonical_refs 依序 3 筆 \{rel, sha256\}：audience_and_tone sha256=[0-9a-f]{64}、voice_profile sha256=[0-9a-f]{64}、card_format_system sha256=[0-9a-f]{64}，rel 填 ep59\/cowork\/method-snapshots\/manifest\.json 同 role 的 source_path/u)
+})
+
+test('EP59 缺 brief 不阻稿：升格兩次都 MISSING、仍 SELF_REVIEWED_DRAFT、模型次數不變，寫稿 prompt 允許同一次補交', async t => {
+  const f = audienceFixture(t, { slot: 'wed' })
+  f.audience.research = null
+  f.stage.raw(); f.bind()
+  const result = await runAuthorJob(f.options)
+  assert.equal(result.status, 'SELF_REVIEWED_DRAFT', result.error)
+  assert.equal(f.activity.models.length, 2)
+  assert.deepEqual(promotionSteps(result), [['writing-prepare', 'MISSING'], ['writing-model', 'MISSING']])
+  assert.match(f.audience.prompts[1], /受眾 brief 尚未升格（上次升格結果 MISSING/u)
+  assert.match(f.audience.prompts[1], /「本週族群榜」用 override/u)
+  assert.equal(f.has(f.canonical), false)
+  assert.equal(result.output.staged['audience-brief.json'], null)
+  assert.equal(result.output.audience_brief.last_result, 'MISSING')
+})
+
+test('EP59 研究交 template 殘值：INVALID 不擋稿；寫稿那一次既有呼叫補交後升格，producer 記 writing', async t => {
+  const f = audienceFixture(t, { slot: 'wed' })
+  f.audience.research = 'template'
+  f.audience.writing = 'valid'
+  f.stage.raw(); f.bind()
+  const result = await runAuthorJob(f.options)
+  assert.equal(result.status, 'SELF_REVIEWED_DRAFT', result.error)
+  assert.equal(f.activity.models.length, 2, '補交不另開模型')
+  assert.deepEqual(promotionSteps(result), [['writing-prepare', 'INVALID'], ['writing-model', 'PROMOTED']])
+  assert.match(f.audience.prompts[1], /上次升格結果 INVALID；.*placeholder/u)
+  const receipt = JSON.parse(fs.readFileSync(path.join(f.root, 'ep59', AUDIENCE_BRIEF_PROMOTION_RECEIPT), 'utf8'))
+  assert.deepEqual([receipt.producer.phase, receipt.producer.model_call, receipt.trigger], ['writing', 2, 'writing-model'])
+  assert.deepEqual(result.audience_brief.producers.map(entry => entry.phase), ['research', 'writing'])
+})
+
+test('EP59 跨 window：16:30 研究交 brief 但 prepare 失敗，18:30 補跑 prepare 仍認得 16:30 那次呼叫', async t => {
+  const f = audienceFixture(t)
+  f.stage.raw(); f.bind()
+  f.activity.handoffCode = 1
+  assert.equal((await runAuthorJob(f.options)).status, 'PREPARE_FAILED')
+  assert.equal((await runAuthorJob({ ...f.options, now: at(`${f.date}T16:40:00+08:00`) })).status, 'PREPARE_FAILED')
+  f.activity.handoffCode = 0
+  const late = await runAuthorJob({ ...f.options, now: at(`${f.date}T18:30:00+08:00`) })
+  assert.equal(late.status, 'SELF_REVIEWED_DRAFT', late.error)
+  assert.equal(late.attempt, 2)
+  assert.deepEqual(promotionSteps(late), [['writing-prepare', 'PROMOTED'], ['writing-model', 'ALREADY_PROMOTED']])
+  const receipt = JSON.parse(fs.readFileSync(path.join(f.root, 'ep59', AUDIENCE_BRIEF_PROMOTION_RECEIPT), 'utf8'))
+  assert.deepEqual([receipt.producer.window, receipt.producer.attempt, receipt.producer.phase], ['16:30', 1, 'research'])
+  assert.equal(f.activity.models.length, 2)
+})
+
+test('EP59 staged brief 在研究呼叫之後被別人改：來源不明，不升格也不阻稿', async t => {
+  const f = audienceFixture(t)
+  f.stage.raw(); f.bind()
+  const inner = f.options.handoff
+  const options = { ...f.options, handoff: async args => {
+    const target = path.join(f.root, f.staged)
+    const brief = JSON.parse(fs.readFileSync(target, 'utf8'))
+    fs.writeFileSync(target, briefBytes({ ...brief, one_sentence_answer: '研究呼叫之外改過的一句話。' }))
+    return inner(args)
+  } }
+  const result = await runAuthorJob(options)
+  assert.equal(result.status, 'SELF_REVIEWED_DRAFT', result.error)
+  assert.deepEqual(promotionSteps(result), [['writing-prepare', 'REFUSED'], ['writing-model', 'REFUSED']])
+  assert.match(result.audience_brief.last_result.reason, /不是任何一次 author 模型呼叫的產出/u)
+  assert.equal(f.has(f.canonical), false)
+})
+
+test('EP59 canonical 已存在：不覆寫、寫稿 prompt 標已存在，不阻稿', async t => {
+  const f = audienceFixture(t)
+  f.stage.raw(); f.bind()
+  const existing = '{"kept":true}\n'
+  f.write(f.canonical, existing)
+  const result = await runAuthorJob(f.options)
+  assert.equal(result.status, 'SELF_REVIEWED_DRAFT', result.error)
+  assert.deepEqual(promotionSteps(result), [['writing-prepare', 'CANONICAL_KEPT'], ['writing-model', 'CANONICAL_KEPT']])
+  assert.equal(fs.readFileSync(path.join(f.root, f.canonical), 'utf8'), existing)
+  assert.equal(f.has(`ep59/${AUDIENCE_BRIEF_PROMOTION_RECEIPT}`), false)
+  assert.match(f.audience.prompts[1], /ep59\/audience-brief\.json 已存在；本輪不得改/u)
+})
+
+test('EP59 錄前互審已開始的修訂輪：寫稿 prompt 不邀補交，就算模型寫了也不升格、不動 delivery state', async t => {
+  const f = audienceFixture(t)
+  f.audience.research = null
+  f.audience.writing = 'ignore-prompt'
+  f.stage.raw(); f.bind(); f.stage.research(); f.stage.writingBrief(); f.stage.script(); f.stage.selfReview()
+  const current = () => { const i = deliveryInputs(f.root, f.ep); delete i[`${f.ep}/cowork/review.md`]; return digest(i) }
+  f.write(`data/delivery-jobs/${f.ep}/latest.json`, {
+    schema_version: 'podcast-delivery/v1', episode: f.ep, input_sha256: current(),
+    awaiting_revision: true, review_issues: ['第二段數據與來源不符'], attempts: 1, status: 'WRITING_REVIEW_REQUIRED',
+  })
+  const deliveryBefore = fs.readFileSync(path.join(f.root, `data/delivery-jobs/${f.ep}/latest.json`))
+  const result = await runAuthorJob(f.options)
+  assert.equal(result.status, 'SELF_REVIEWED_DRAFT', result.error)
+  assert.equal(f.activity.models.length, 1)
+  assert.match(f.audience.prompts[0], /錄前互審已開始：本輪不得新增或修改 ep59\/cowork\/staged\/audience-brief\.json/u)
+  assert.deepEqual(promotionSteps(result), [['writing-model', 'REFUSED']])
+  assert.match(result.audience_brief.last_result.reason, /錄前互審已開始/u)
+  assert.equal(f.has(f.canonical), false)
+  assert.ok(fs.readFileSync(path.join(f.root, `data/delivery-jobs/${f.ep}/latest.json`)).equals(deliveryBefore))
+})
+
+test('EP58 不追溯：prompt 不提受眾 brief、不呼叫升格、output 不多欄位', async t => {
+  const f = fixture(t, { ep: 'ep58', slot: 'fri', date: '2026-09-25' })
+  f.stage.raw()
+  let promoterCalls = 0
+  const result = await runAuthorJob({ ...f.options, promoteAudienceBrief: () => { promoterCalls++; return { status: 'PROMOTED' } } })
+  assert.equal(result.status, 'SELF_REVIEWED_DRAFT', result.error)
+  assert.equal(promoterCalls, 0)
+  assert.equal(f.activity.modelBriefs.some(prompt => prompt.includes('audience-brief')), false)
+  assert.equal(result.steps.some(step => step.label.startsWith('audience-brief')), false)
+  assert.equal(Object.hasOwn(result.output.staged, 'audience-brief.json'), false)
+  assert.equal(Object.hasOwn(result, 'audience_brief'), false)
 })

@@ -91,6 +91,11 @@ function resolveArtifact(role, relativePath, { allowDuplicate = false } = {}) {
     return null
   }
   const normalized = path.normalize(relativePath)
+  if (/^(?:friday_carousel|weekly_taiwan_watch|weekly_event_review|weekly_scorecard|sector_board)(?:\.|（|$)/u.test(role)
+      && normalized.split(path.sep).slice(0, -1).includes('sources')) {
+    bad(`${role} 公開圖卡不得放在 sources 原始證據目錄：${relativePath}`)
+    return null
+  }
   if (normalized === '..' || normalized.startsWith(`..${path.sep}`)) {
     bad(`${role} 路徑逃到 ep 目錄外：${relativePath}`)
     return null
@@ -190,6 +195,70 @@ function normalizedEpisode(value) {
   return match ? Number(match[1]) : null
 }
 
+function validIsoDate(value) {
+  if (!/^20\d{2}-\d{2}-\d{2}$/.test(String(value ?? ''))) return false
+  const parsed = new Date(`${value}T12:00:00+08:00`)
+  return !Number.isNaN(parsed.getTime()) && parsed.toISOString().slice(0, 10) === value
+}
+
+function validateWeeklyScorecardBinding(record) {
+  if (!record) return
+  const match = path.basename(record.relativePath).match(
+    new RegExp(`^${episodeLabel}-每週對帳單-(20\\d{2}-\\d{2}-\\d{2})\\.jpg$`)
+  )
+  const windowEnd = match?.[1]
+  if (!validIsoDate(windowEnd)) {
+    bad(`weekly_scorecard 檔名缺合法 window.end：${record.relativePath}`)
+    return
+  }
+  const dataRecord = resolveArtifact(
+    'weekly_scorecard canonical data',
+    `weekly-scorecard-${windowEnd}-data.json`,
+    { allowDuplicate: true },
+  )
+  const data = parseJson(dataRecord)
+  if (!data) return
+  if (normalizedEpisode(data.episode) !== episode) {
+    bad(`weekly_scorecard data episode 必須是 ${episodeLabel}，實為 ${String(data.episode)}`)
+  }
+  if (data.window?.end !== windowEnd) {
+    bad(
+      `weekly_scorecard 檔名日期 ${windowEnd} 必須等於 canonical data window.end，` +
+      `實為 ${String(data.window?.end)}`
+    )
+    return
+  }
+  ok(`對帳單檔名日期已綁 canonical window.end=${windowEnd}`)
+}
+
+function validateSectorBoardBinding(record) {
+  if (!record) return
+  const match = path.basename(record.relativePath).match(
+    new RegExp(`^${episodeLabel}-本週族群榜-(20\\d{2}-\\d{2}-\\d{2})\\.jpg$`)
+  )
+  const asOf = match?.[1]
+  if (!validIsoDate(asOf)) {
+    bad(`sector_board 檔名缺合法 window.as_of：${record.relativePath}`)
+    return
+  }
+  const sourceRecord = resolveArtifact('sector_board canonical data', 'sector-board.json', {
+    allowDuplicate: true,
+  })
+  const source = parseJson(sourceRecord)
+  if (!source) return
+  if (normalizedEpisode(source.episode) !== episode) {
+    bad(`sector_board data episode 必須是 ${episodeLabel}，實為 ${String(source.episode)}`)
+  }
+  if (source.window?.as_of !== asOf) {
+    bad(
+      `sector_board 檔名日期 ${asOf} 必須等於 canonical data window.as_of，` +
+      `實為 ${String(source.window?.as_of)}`
+    )
+    return
+  }
+  ok(`本週族群榜檔名日期已綁 canonical window.as_of=${asOf}`)
+}
+
 function validateImage(record) {
   if (!record) return false
   const ext = path.extname(record.relativePath).toLowerCase()
@@ -248,24 +317,36 @@ function validateDraft(text) {
   requireEpisodeToken(publicText, 'draft')
 
   const disclaimers = (publicText.match(/非投資建議|不是投資建議/g) || []).length
-  if (disclaimers !== 1) bad(`draft 免責（非投資建議/不是投資建議）須恰 1 次，實為 ${disclaimers}`)
+  if (episode >= 55) {
+    if (/非投資建議|不是投資建議|不構成投資建議/u.test(publicText)) bad('draft 口播不放免責聲明，免責保留於 Podcast 節目描述')
+    else ok('draft 口播無免責聲明；title 描述另驗')
+  } else if (disclaimers !== 1) bad(`draft 免責（非投資建議/不是投資建議）須恰 1 次，實為 ${disclaimers}`)
   else ok('draft 免責一次')
 
   const publicLines = publicText.split(/\r?\n/)
   const nonEmptyLines = publicLines.map((line) => line.trim()).filter(Boolean)
-  if (disclaimers === 1 && !nonEmptyLines.at(-2)?.match(/非投資建議|不是投資建議/)) {
+  if (episode < 55 && disclaimers === 1 && !nonEmptyLines.at(-2)?.match(/非投資建議|不是投資建議/)) {
     bad('draft 唯一免責須放在固定收尾的前一個公開非空行')
   }
-  if (!nonEmptyLines.includes('各位好，歡迎收聽韭菜之聲，我是奎叔。')) {
-    bad('draft 缺固定開場詞')
+  // EP55 起固定招呼語改「大家好」，「各位好」已被 2026-09-12 本人裁示列為拒用詞
+  // （見 cowork-style.mjs COWORK_STYLE_FIRST_EPISODE / owner-rejected-phrase）；
+  // EP54 與更早已錄稿仍用「各位好」，不回改。
+  const fixedGreeting = episode >= 55
+    ? '大家好，歡迎收聽韭菜之聲，我是奎叔。'
+    : '各位好，歡迎收聽韭菜之聲，我是奎叔。'
+  if (!nonEmptyLines.includes(fixedGreeting)) {
+    bad(`draft 缺固定開場詞（須為「${fixedGreeting}」）`)
   } else ok('draft 固定開場詞')
 
   const nextDay = slot === 'wed' ? '五' : '三'
+  // EP55+ follows voice-lexicon-奎叔.md G4's owner-approved fixed outro;
+  // nextDay still comes from slot, not a reviewer's alternative phrasing.
+  const nextWeek = episode >= 55 ? '(?:下禮拜|(?:下)?星期)' : '(?:下)?星期'
   const outro = new RegExp(
-    `^韭菜之聲[，,]\\s*祝大家買進就漲停[，,]\\s*賣出就跌停[。.]?\\s*我是奎叔[，,]\\s*(?:下)?星期${nextDay}見[。.]?$`
+    `^韭菜之聲[，,]\\s*祝大家買進就漲停[，,]\\s*賣出就跌停[。.]?\\s*我是奎叔[，,]\\s*${nextWeek}${nextDay}見[。.]?$`
   )
   if (!nonEmptyLines.length || !outro.test(nonEmptyLines.at(-1))) {
-    bad(`draft 固定收尾必須是最後公開行，且 ${slot} 集須說「星期${nextDay}見」`)
+    bad(`draft 固定收尾必須是最後公開行，且 ${slot} 集須說「${episode >= 55 ? '下禮拜' : '星期'}${nextDay}見」`)
   } else ok('draft 固定收尾詞與下集星期正確')
 
   const segmentPositions = ['第一段', '第二段', '第三段'].map((label) =>
@@ -535,6 +616,10 @@ if (artifacts) {
       : findLegacyImage('本週族群榜')
     if (validateImage(scorecard)) ok('對帳單卡在且為有效圖片')
     if (validateImage(sectorBoard)) ok('族群榜卡在且為有效圖片')
+    if (episode >= 50) {
+      validateWeeklyScorecardBinding(scorecard)
+      validateSectorBoardBinding(sectorBoard)
+    }
   }
 
   if (slot === 'fri') {

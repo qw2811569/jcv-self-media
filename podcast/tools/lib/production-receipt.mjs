@@ -14,24 +14,111 @@ function escapeRegex(value) {
   return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
 }
 
-function patternRegex(pattern, episode) {
+function isInside(parent, child) {
+  const relative = path.relative(parent, child)
+  return relative === '' || (
+    !relative.startsWith(`..${path.sep}`) &&
+    relative !== '..' &&
+    !path.isAbsolute(relative)
+  )
+}
+
+function canonicalPatternDescriptor(pattern, episode) {
   const rendered = pattern.replaceAll('{episode}', String(episode))
-  return new RegExp(`^${rendered.split('*').map(escapeRegex).join('.*')}$`)
+  if (
+    rendered.includes('\0') ||
+    rendered.includes('\\') ||
+    path.posix.isAbsolute(rendered) ||
+    /^[A-Za-z]:/u.test(rendered)
+  ) {
+    throw new Error(`canonical pattern 逃出本集目錄：${pattern}`)
+  }
+  const segments = rendered.split('/')
+  if (segments.some((segment) => !segment || segment === '.' || segment === '..')) {
+    throw new Error(`canonical pattern 逃出本集目錄：${pattern}`)
+  }
+  const directories = segments.slice(0, -1)
+  if (directories.some((segment) => segment.includes('*'))) {
+    throw new Error(`canonical pattern 子目錄必須明確：${pattern}`)
+  }
+  const basenamePattern = segments.at(-1)
+  const basenameRegex = new RegExp(
+    `^${basenamePattern.split('*').map(escapeRegex).join('[^/]*')}$`,
+  )
+  return { directories, basenameRegex }
+}
+
+export function canonicalArtifactPathMatches(pattern, episode, relativePath) {
+  const descriptor = canonicalPatternDescriptor(pattern, episode)
+  const segments = relativePath.split('/')
+  if (segments.length !== descriptor.directories.length + 1) return false
+  if (!descriptor.directories.every((segment, index) => segments[index] === segment)) return false
+  return descriptor.basenameRegex.test(segments.at(-1))
+}
+
+function resolveCanonicalDirectory(episodeDir, directories, pattern) {
+  const episodeStat = fs.lstatSync(episodeDir)
+  if (episodeStat.isSymbolicLink()) throw new Error(`本集目錄不得是 symlink：${episodeDir}`)
+  if (!episodeStat.isDirectory()) return null
+  const episodeRoot = fs.realpathSync(episodeDir)
+  let directory = episodeDir
+  for (const segment of directories) {
+    directory = path.join(directory, segment)
+    let stat
+    try {
+      stat = fs.lstatSync(directory)
+    } catch (error) {
+      if (error.code === 'ENOENT') return null
+      throw error
+    }
+    if (stat.isSymbolicLink()) {
+      throw new Error(`canonical pattern 不得經過 symlink：${pattern}`)
+    }
+    if (!stat.isDirectory()) return null
+    if (!isInside(episodeRoot, fs.realpathSync(directory))) {
+      throw new Error(`canonical pattern 逃出本集目錄：${pattern}`)
+    }
+  }
+  return { directory, episodeRoot }
 }
 
 export function resolveArtifactFiles(podcastDir, contract, artifact) {
-  const episodeDir = path.join(podcastDir, contract.episodeArg)
-  const names = fs.existsSync(episodeDir) ? fs.readdirSync(episodeDir) : []
+  const podcastRoot = path.resolve(podcastDir)
+  const episodeDir = path.resolve(podcastRoot, contract.episodeArg)
+  if (!isInside(podcastRoot, episodeDir)) {
+    throw new Error(`本集目錄逃出 podcast root：${contract.episodeArg}`)
+  }
+  if (!fs.existsSync(episodeDir)) return []
   const matched = new Set()
   for (const pattern of artifact.canonical_files) {
-    const regex = patternRegex(pattern, contract.episode)
-    for (const name of names) {
-      if (regex.test(name) && fs.statSync(path.join(episodeDir, name)).isFile()) matched.add(name)
+    const descriptor = canonicalPatternDescriptor(pattern, contract.episode)
+    const canonicalDirectory = resolveCanonicalDirectory(episodeDir, descriptor.directories, pattern)
+    if (!canonicalDirectory) continue
+    const patternMatches = []
+    for (const entry of fs.readdirSync(canonicalDirectory.directory, { withFileTypes: true })) {
+      if (!descriptor.basenameRegex.test(entry.name)) continue
+      const relative = [...descriptor.directories, entry.name].join('/')
+      const file = path.join(canonicalDirectory.directory, entry.name)
+      const stat = fs.lstatSync(file)
+      if (stat.isSymbolicLink()) {
+        throw new Error(`${artifact.id} canonical artifact 不得是 symlink：${relative}`)
+      }
+      if (!stat.isFile()) continue
+      if (!isInside(canonicalDirectory.episodeRoot, fs.realpathSync(file))) {
+        throw new Error(`${artifact.id} canonical artifact 逃出本集目錄：${relative}`)
+      }
+      patternMatches.push(relative)
     }
+    if (patternMatches.length > 1) {
+      throw new Error(
+        `${artifact.id} canonical pattern 命中多檔：${pattern} -> ${patternMatches.sort().join('、')}`,
+      )
+    }
+    if (patternMatches.length === 1) matched.add(patternMatches[0])
   }
-  return [...matched].sort().map((name) => ({
-    path: `${contract.episodeArg}/${name}`,
-    sha256: sha256File(path.join(episodeDir, name)),
+  return [...matched].sort().map((relative) => ({
+    path: `${contract.episodeArg}/${relative}`,
+    sha256: sha256File(path.join(episodeDir, ...relative.split('/'))),
   }))
 }
 

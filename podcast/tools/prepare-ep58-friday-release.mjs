@@ -47,6 +47,9 @@ const scan = JSON.parse(fs.readFileSync(path.join(epDir, 'biaotai-scan.json'), '
 const finalization = JSON.parse(fs.readFileSync(path.join(epDir, 'selection-finalization.json'), 'utf8'))
 validateHybridQuadrantSelection({ podcastDir, episodeDir: epDir, cardData: card, scan, finalization })
 const now = new Date().toISOString()
+const issueDate = new Intl.DateTimeFormat('en-CA', {
+  timeZone: 'Asia/Taipei', year: 'numeric', month: '2-digit', day: '2-digit',
+}).format(new Date(now))
 roster.status = 'FROZEN — 尚未對外發布'
 roster.issued = now
 delete roster.drafted_at
@@ -74,11 +77,11 @@ if (mode === '--promote') {
     && isDeepStrictEqual(forecast.profile_snapshots, contracts.profile_snapshots)
     && isDeepStrictEqual(forecast.selection_policy, contracts.selection_policy), 'forecast contract changed from reviewed projection')
   const currentHtml = fs.readFileSync(htmlPath, 'utf8')
-  const releaseHtml = currentHtml.replace('data-draft="true" data-release-ready="false"', `data-draft="false" data-release-ready="true" data-issued-at="2026-09-25"`)
+  const releaseHtml = currentHtml.replace('data-draft="true" data-release-ready="false"', `data-draft="false" data-release-ready="true" data-issued-at="${issueDate}"`)
   insist(releaseHtml !== currentHtml, 'draft HTML root marker not found exactly once')
   const releaseCard = { ...card, draft: false, canonical_frozen_calls_sha256: sha(frozenPath),
     generated_from: { ...card.generated_from, 'frozen-calls.json': sha(frozenPath), 'forecast-contracts.json': sha(contractPath) },
-    dates: { ...card.dates, issued_at: '2026-09-25' } }
+    dates: { ...card.dates, issued_at: issueDate } }
   fs.writeFileSync(htmlPath, releaseHtml)
   fs.writeFileSync(path.join(cardDir, 'card-data.json'), `${JSON.stringify(releaseCard, null, 2)}\n`)
   output.release_html_sha256 = sha(htmlPath)

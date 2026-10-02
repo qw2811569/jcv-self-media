@@ -1,25 +1,86 @@
 #!/usr/bin/env node
 import assert from 'node:assert/strict'
+import path from 'node:path'
 import test from 'node:test'
 
-import { assertHeaderFits, layoutHeadroom, statusLabel, weekWindowLabel } from './scorecard-render.mjs'
+import { addCalendarDays, cardDateLabel, weeklyScorecardOutputDirectory } from './episode-artifacts.mjs'
+import {
+  assertHeaderFits,
+  assertNoInternalTrackingStatusCopy,
+  assertWeeklyEventPublicDisplay,
+  layoutHeadroom,
+  statusLabel,
+  weekWindowLabel,
+} from './scorecard-render.mjs'
 
 test('本週窗口固定補零成 MM/DD，寬度才不隨月份跳動', () => {
   assert.equal(weekWindowLabel({ week_start: '2026-07-21', end: '2026-07-28' }), '07/21–07/28')
 })
 
-test('主攻是池子的預設狀態，卡面不印（每檔都掛等於沒說話）', () => {
+test('內部 status 可留在資料層，但三種狀態在公開卡一律不印', () => {
+  const row = { status_label: 'Watch' }
   assert.equal(statusLabel('主攻'), '')
-})
-
-test('偏離預設的兩種要印出中文標籤', () => {
-  assert.equal(statusLabel('Watch'), '觀察中')
-  assert.equal(statusLabel('Radar'), '候補區')
+  assert.equal(statusLabel('Watch'), '')
+  assert.equal(statusLabel('Radar'), '')
+  const renderedRowHtml = `<div class="tr">${statusLabel(row.status_label)}</div>`
+  assert.doesNotMatch(renderedRowHtml, /主攻|Watch|Radar|觀察中|候補區/)
+  assert.equal(row.status_label, 'Watch')
 })
 
 test('未知 status_label 要 throw，不得靜默當成不印', () => {
   assert.throws(() => statusLabel('主力'), /未知 status_label：主力/)
   assert.throws(() => statusLabel(undefined), /未知 status_label/)
+})
+
+test('公開卡面只保留持倉揭露，不得洩漏任何內部分級文案', () => {
+  assert.equal(assertNoInternalTrackingStatusCopy('<span class="marker hold">持倉</span>'), true)
+  for (const leaked of [
+    '主攻',
+    'Watch',
+    'Radar',
+    '觀察中',
+    '候補區',
+    '主力追蹤中',
+    '分級直讀權威池',
+    '等訊號',
+    '還沒到進場條件',
+  ]) {
+    assert.throws(
+      () => assertNoInternalTrackingStatusCopy(`<div>${leaked}</div>`),
+      new RegExp(leaked),
+    )
+  }
+})
+
+test('每週對帳單預設歸到系列子目錄，顯式 out-dir 仍照 caller 指定', () => {
+  const context = { dir: path.join('/tmp', 'podcast', 'ep51') }
+  assert.equal(
+    weeklyScorecardOutputDirectory(null, context),
+    path.join(context.dir, '每週對帳單'),
+  )
+  assert.equal(
+    weeklyScorecardOutputDirectory('/tmp/scorecard-preview', context),
+    '/tmp/scorecard-preview',
+  )
+})
+
+test('下一次對帳 checkpoint 由截止日推七天並重算完整星期', () => {
+  assert.equal(cardDateLabel(addCalendarDays('2026-09-01', 7)), '2026-09-08(Tue)')
+})
+
+test('公司行動只在抬頭交代還原口徑，個股列不得再塞小字', () => {
+  assert.equal(assertWeeklyEventPublicDisplay({
+    html: '<div>除權息還原</div><div class="tr">宏捷科</div>',
+    hasWeeklyCapitalAction: true,
+  }), true)
+  assert.throws(() => assertWeeklyEventPublicDisplay({
+    html: '<div>除權息還原</div><div class="tr"><div class="event">本週報酬已含息</div></div>',
+    hasWeeklyCapitalAction: true,
+  }), /不得在個股列重複顯示公司行動小字/)
+  assert.throws(() => assertWeeklyEventPublicDisplay({
+    html: '<div class="tr">宏捷科</div>',
+    hasWeeklyCapitalAction: true,
+  }), /抬頭缺「除權息還原」/)
 })
 
 test('抬頭餘裕不足一個字寬就要擋，不能等到真的被裁才叫', () => {

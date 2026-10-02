@@ -1,0 +1,76 @@
+import assert from 'node:assert/strict'
+import test from 'node:test'
+
+import { inspectFridayFixedUnits } from './friday-fixed-units.mjs'
+
+const contract = {
+  slotType: 'fri',
+  episode: 61,
+  episodeArg: 'ep61',
+  registry: { air_date: '2026-10-09' },
+  type: {
+    segment_roles: [
+      { n: 1, heading_lint_any_of: ['大盤週報'] },
+      { n: 2, heading_lint_any_of: ['開獎'] },
+      { n: 3, heading_lint_any_of: ['持倉'] },
+    ],
+  },
+}
+
+const inputs = {
+  priorFriday: 'ep60',
+  calls: [{ name: '光頡' }, { name: '臻鼎-KY' }],
+  events: [{ event_id: 'sep-revenue-20261010', stance: '九月營收守線' }],
+  previews: [{ section: 'preview', event_id: 'us-jobs-20261002', headline: '就業報告' }, { section: 'review', event_id: 'old' }],
+  biaotai: { rows: [{ name: '瑞昱' }, { name: '矽創' }] },
+}
+
+const good = `# EP.61
+## 第一段｜大盤週報：錢往零組件跑
+這週加權漲 1.2%，上櫃漲 2%。
+下週要盯什麼？10 月 13 日台積電法說；9 月營收陸續公布；美國 CPI 週三公布。
+## 第二段｜開獎與下週預判
+光頡上週模型叫你避開，結果漲了 5%。臻鼎這週跌 2%。
+<!-- event-review:sep-revenue-20261010 -->
+九月營收出來了。
+<!-- weekly-preview:us-jobs-20261002 -->
+就業報告比預期熱。
+換下週的預判：誰先表態。第一格瑞昱。
+## 第三段｜持倉動作
+這週沒有新交易。
+`
+
+test('完整週五稿 PASS', () => {
+  const result = inspectFridayFixedUnits({ script: good, contract, podcastDir: '/nonexistent', inputs })
+  assert.deepEqual(result.issues, [])
+})
+
+test('EP60 以前與週三不套用', () => {
+  assert.equal(inspectFridayFixedUnits({ script: '', contract: { ...contract, episode: 60 }, podcastDir: '/x', inputs }).applicable, false)
+  assert.equal(inspectFridayFixedUnits({ script: '', contract: { ...contract, slotType: 'wed' }, podcastDir: '/x', inputs }).applicable, false)
+})
+
+const cases = [
+  ['逐日流水帳', (s) => s.replace('這週加權漲 1.2%，上櫃漲 2%。', '- 週二跌 300 點\n- 週三漲 200 點\n- 週四漲 400 點'), /逐日流水帳/u],
+  ['禮拜開頭也算', (s) => s.replace('這週加權漲 1.2%，上櫃漲 2%。', '禮拜一大跌。\n禮拜二反彈。\n禮拜三再漲。'), /逐日流水帳/u],
+  ['缺行事曆', (s) => s.replace('下週要盯什麼？10 月 13 日台積電法說；9 月營收陸續公布；美國 CPI 週三公布。', '就這樣。'), /下週行事曆/u],
+  ['行事曆只一類', (s) => s.replace('10 月 13 日台積電法說；9 月營收陸續公布；美國 CPI 週三公布。', '10 月 13 日台積電法說。'), /至少兩類/u],
+  ['漏開一檔', (s) => s.replace('臻鼎這週跌 2%。', ''), /漏開獎：臻鼎-KY/u],
+  ['缺事件 marker', (s) => s.replace('<!-- event-review:sep-revenue-20261010 -->\n', ''), /event-review:sep-revenue-20261010/u],
+  ['缺大小事 marker', (s) => s.replace('<!-- weekly-preview:us-jobs-20261002 -->\n', ''), /weekly-preview:us-jobs-20261002/u],
+  ['缺誰先表態（有點名但沒有單元）', (s) => s.replace('換下週的預判：誰先表態。第一格瑞昱。', '下週瑞昱可以看。'), /缺週五固定單元「誰先表態」/u],
+  ['誰先表態沒點名', (s) => s.replace('第一格瑞昱。', '名單看圖卡。'), /沒點到 biaotai-scan/u],
+  ['段落標題不算開獎', (s) => s.replace('光頡上週模型叫你避開，結果漲了 5%。', '上週五檔開獎。').replace('## 第二段｜開獎與下週預判', '## 第二段｜開獎：光頡'), /漏開獎：光頡/u],
+]
+
+for (const [label, mutate, pattern] of cases) {
+  test(`BLOCK：${label}`, () => {
+    const result = inspectFridayFixedUnits({ script: mutate(good), contract, podcastDir: '/nonexistent', inputs })
+    assert.match(result.issues.join('\n'), pattern)
+  })
+}
+
+test('「review」格不要求 marker，只有 preview 格要', () => {
+  const result = inspectFridayFixedUnits({ script: good, contract, podcastDir: '/nonexistent', inputs })
+  assert.ok(!result.issues.some((issue) => issue.includes('weekly-preview:old')))
+})

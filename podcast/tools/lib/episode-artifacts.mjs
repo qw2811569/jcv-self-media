@@ -131,6 +131,12 @@ export function outputDirectory(rawOutDir, context) {
   return rawOutDir ? path.resolve(process.cwd(), rawOutDir) : context.dir
 }
 
+export function weeklyScorecardOutputDirectory(rawOutDir, context) {
+  return rawOutDir
+    ? outputDirectory(rawOutDir, context)
+    : path.join(context.dir, '每週對帳單')
+}
+
 export function playwrightLaunchOptions(browserType) {
   const configured = process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH
   if (configured) {

@@ -8,6 +8,7 @@ import { isDeepStrictEqual } from 'node:util'
 import {
   CANONICAL_RESEARCH_MAINLINE_POLICY,
   RESEARCH_MAINLINE_ISSUANCE_CONTRACT_V2,
+  RESEARCH_MAINLINE_ISSUANCE_CONTRACT_V3,
   RESEARCH_MAINLINE_POLICY_PATH_PATTERN,
   ResearchMainlineStrategyError,
   normalizeResearchMainlineEpisode,
@@ -114,7 +115,7 @@ export function assertResearchMainlinePolicyRefIsEffective(lineage, { episode, s
 
 // v1 issuance 回 null（週一不靠日曆）；v2 issuance 讀它自己釘住的 CALENDAR bytes。
 export function loadResearchMainlineCalendarForIssuance({ podcastDir, issuance }) {
-  if (issuance?.contract_version !== RESEARCH_MAINLINE_ISSUANCE_CONTRACT_V2) return null
+  if (![RESEARCH_MAINLINE_ISSUANCE_CONTRACT_V2, RESEARCH_MAINLINE_ISSUANCE_CONTRACT_V3].includes(issuance?.contract_version)) return null
   const refs = (Array.isArray(issuance.source_refs) ? issuance.source_refs : []).filter((ref) => ref?.role === 'CALENDAR')
   if (refs.length !== 1) fail('v2 issuance.source_refs 必須精確有 1 筆 CALENDAR')
   if (!SHA256.test(String(refs[0].sha256 ?? ''))) fail('v2 issuance CALENDAR 缺 sha256')

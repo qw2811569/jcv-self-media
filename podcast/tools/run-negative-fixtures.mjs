@@ -858,13 +858,84 @@ const FIXTURES = [
   },
   {
     n: 4,
-    name: '環球晶 6488 除息 5.7（2026-07-16）落在 MA20 窗內卻沒還原',
+    name: '環球晶 6488 除息 5.7（2026-07-28(Tue)）落在 MA20 窗內卻沒還原',
     gate: 'check-ma20-coverage.mjs',
     setup() {
-      // 用 EP40 的原始（缺陷）掃描產出當錯輸入——它就是真實發生過的壞資料
-      return { args: ['ep40', '--scan', P('ep40/biaotai-scan.json')], restore: () => {} }
+      // 自帶可重播的官方 success receipt；否則歷史 EP40 缺新 source manifest，
+      // 只會先被來源 gate 擋住，沒有真的觀察到「漏還原」這個動態 claim。
+      const dir = P('.tmp-fixtures/ma20-official-calendar')
+      fs.rmSync(dir, { recursive: true, force: true })
+      fs.mkdirSync(dir, { recursive: true })
+      const twse = path.join(dir, 'twse.json')
+      const tpex = path.join(dir, 'tpex.json')
+      const ledger = path.join(dir, 'ledger.json')
+      const badScan = path.join(dir, 'bad-scan.json')
+      const goodScan = path.join(dir, 'good-scan.json')
+      writeJson(twse, {
+        stat: '很抱歉，沒有符合條件的資料!',
+        strDate: '20260727',
+        endDate: '20260728',
+        data: [],
+      })
+      writeJson(tpex, [])
+      writeJson(ledger, {
+        covered_from: '2026-07-27',
+        covered_to: '2026-07-28',
+        gaps: [],
+        windows: [{ from: '2026-07-27', to: '2026-07-28', source: 'negative-fixture-success-window' }],
+        events: {
+          6488: [{
+            date: '2026-07-28', cash: 5.7, stock_ratio: 0,
+            sub_ratio: 0, sub_price: 0, kind: '除息', source: 'negative-fixture',
+          }],
+        },
+      })
+      const sha256 = (file) => crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex')
+      const node = (events) => ({
+        stock_id: '6488', name: '環球晶', market: '上櫃',
+        price: {
+          ma20: 100, end_close: 101, ma20_adjust_verified: true,
+          ma20_dates: ['2026-07-27(Mon)', '2026-07-28(Tue)'],
+          ma20_dividends_in_window: events,
+        },
+      })
+      const scan = (events) => ({
+        metadata: {
+          corporate_action_coverage: {
+            requested_from: '2026-07-27', requested_to: '2026-07-28',
+            tpex_live_from: null, tpex_live_to: null,
+            tpex_ledger_from: '2026-07-27', tpex_ledger_to: '2026-07-28',
+          },
+        },
+        sources: [{
+          source: 'TWSE historical ex-right/ex-dividend',
+          url: 'https://www.twse.com.tw/rwd/zh/exRight/TWT49U?startDate=20260727&endDate=20260728&response=json',
+          cache: twse,
+          sha256: sha256(twse),
+        }, {
+          source: 'TPEx ex-right/ex-dividend',
+          url: 'https://www.tpex.org.tw/openapi/v1/tpex_exright_prepost',
+          cache: tpex,
+          sha256: sha256(tpex),
+        }],
+        rows: [node(events)],
+      })
+      writeJson(badScan, scan([]))
+      writeJson(goodScan, scan([{
+        date: '2026-07-28(Tue)', cash: 5.7, stock_ratio: 0, sub_ratio: 0, sub_price: 0,
+      }]))
+      return {
+        args: ['ep99', '--scan', badScan, '--calendar', ledger],
+        restore: () => {},
+        detail: '官方 receipt 成功，但 scan 刪掉 6488 事件',
+      }
     },
-    expect: /漏還原|宣稱 true/,
+    expect: /漏還原.*6488|6488.*2026-07-28\(Tue\)/s,
+    verifyArgs: [
+      'ep99',
+      '--scan', P('.tmp-fixtures/ma20-official-calendar/good-scan.json'),
+      '--calendar', P('.tmp-fixtures/ma20-official-calendar/ledger.json'),
+    ],
   },
   {
     n: 5,

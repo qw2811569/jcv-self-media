@@ -6,6 +6,8 @@
 import { readFileSync } from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
+import { hasForbiddenDash, publicStyleText } from './lib/public-style-rules.mjs';
+import { hasBoundSourceFreeze, readActiveBoundMethodSnapshots } from './lib/bound-method-snapshots.mjs';
 
 const toolsDir = path.dirname(fileURLToPath(import.meta.url));
 const voiceProfilePath = path.join(toolsDir, '..', 'voice-profile-奎叔.md');
@@ -33,8 +35,30 @@ if (!files.length) {
 // 而先前的處置是「延後回寫」——延到最後就是忘記（EP39／EP40 的主比喻至今沒進表）。
 // 修法：記住每個詞是哪一集首用，lint 該集自己的檔時跳過自己的詞。
 // 對「下一集不准重用」的效力零影響，那才是這張表的目的。
-function loadBannedMetaphors() {
-  const text = readFileSync(voiceProfilePath, 'utf8');
+function voiceProfileFor(file) {
+  let directory = path.dirname(path.resolve(file));
+  while (directory !== path.dirname(directory)) {
+    const match = path.basename(directory).match(/^ep([1-9]\d*)$/i);
+    if (match) {
+      const episode = `ep${match[1]}`;
+      const podcastDir = path.dirname(directory);
+      if (Number(match[1]) >= 58 && hasBoundSourceFreeze({ podcastDir, episode })) {
+        const manifest = readActiveBoundMethodSnapshots({ podcastDir, episode });
+        const input = manifest.inputs.find((entry) => entry.role === 'voice_profile');
+        if (!input || input.source_path !== 'voice-profile-奎叔.md') {
+          throw new Error('當集 voice-profile 方法快照缺失');
+        }
+        return path.join(podcastDir, input.snapshot_path);
+      }
+      break;
+    }
+    directory = path.dirname(directory);
+  }
+  return voiceProfilePath;
+}
+
+function loadBannedMetaphors(profilePath) {
+  const text = readFileSync(profilePath, 'utf8');
   const line = text.split('\n').find((l) => l.includes('已用過禁用表'));
   if (!line) throw new Error('voice-profile 找不到「已用過禁用表」行——§8 被改動，linter 需同步');
   const list = line.split(':').slice(1).join(':');
@@ -96,7 +120,6 @@ function weekdayIndex(iso) {
   return dt.getUTCDay();
 }
 
-const banned = loadBannedMetaphors().filter((e) => !allow.has(e.term));
 // data: URI 的 payload 不是文案，是圖檔／字型本身的位元組。
 // base64 字母表含大寫與數字，隨機出現 GLM／LLM／「8X」是機率問題不是作者寫的字。
 // 兩條掃「可見文字」的規則（LLM 痕跡、台灣人看不懂）都必須先挖掉 payload，
@@ -122,33 +145,42 @@ const SELF_DEFENSE_FORMS = [
   /(?:不是叫你(?:買|賣|跟|追)|不是你的進場訊號|我也沒說|別誤會)/,
 ];
 
+// EP51 使用者再次明示：口播不要用連續否定來繞一圈才交付結論。
+// 只擋同一句內兩個否定構造的低誤判形狀；單一必要邊界與收尾免責仍合法。
+const DOUBLE_NEGATION_FORMS = [
+  /不是[^。！？\n]{0,48}(?:也不是|不能|不代表|沒有|不會|不是)/,
+  /不能[^。！？\n]{0,48}(?:不能|不是|沒有|不代表|不會)/,
+  /沒有[^。！？\n]{0,48}(?:不能|不是|沒有|不代表|不會)/,
+  /不只[^。！？\n]{0,48}(?:不能|不是|沒有|不代表|不會|不只)/,
+];
+
 const findings = [];
 let disclaimerTotal = 0;
+let bannedCount = 0;
 
 for (const file of files) {
+  const banned = loadBannedMetaphors(voiceProfileFor(file)).filter((entry) => !allow.has(entry.term));
+  bannedCount += banned.length;
   // 從路徑推集號（ep39/draft.md → 39）。推不出來就當最新集，所有規則都跑。
   const epMatch = file.match(/\bep(\d+)\b/i);
   const episodeNo = epMatch ? Number(epMatch[1]) : null;
-  const lines = readFileSync(file, 'utf8').split('\n');
-  let ignoring = false;
+  const visible = publicStyleText(readFileSync(file, 'utf8'), { htmlComments: profile !== 'card' });
+  const lines = visible.text.split('\n');
+  if (profile === 'podcast') {
+    const count = (visible.text.match(/非投資建議|不是投資建議|不構成投資建議/g) || []).length;
+    if (episodeNo === null || episodeNo >= 55) {
+      if (count) findings.push(`${file}: [免責] 口播不放免責聲明；保留於 Podcast 節目描述（2026-09-12 本人裁示）`);
+    } else {
+      if (count === 0) findings.push(`${file}: [免責] 歷史口播稿缺「非投資建議」收尾`);
+      if (count > 1) findings.push(`${file}: [免責] 歷史稿免責出現 ${count} 次，原規範收尾一次`);
+    }
+  }
+  if (visible.malformed) findings.push(`${file}:1: [內部邊界] HTML 註解或 lint-ignore 未成對`);
   // Markdown 稿的 HTML 註解區塊＝內部 metadata（資料底、gate 指令、裁定摘要），
   // 不會被念出來也不會被渲染。對它套語氣規則是誤報，而誤報跟漏報一樣會讓人學會
   // 忽略 gate（2026-07-30 EP42 圖卡踩過一次）。卡片 HTML 不套此邏輯——
   // 卡的 <!-- --> 是版面註解，本來就不該有口播文案。
-  const skipHtmlComments = profile !== 'card';
-  let inComment = false;
   lines.forEach((line, idx) => {
-    // 內部註記區（不進口播/不渲染的 header）：<!-- lint-ignore-start --> ... <!-- lint-ignore-end -->
-    if (line.includes('lint-ignore-start')) { ignoring = true; return; }
-    if (line.includes('lint-ignore-end')) { ignoring = false; return; }
-    if (ignoring) return;
-    if (skipHtmlComments) {
-      const opened = line.includes('<!--');
-      const closed = line.includes('-->');
-      if (inComment) { if (closed) inComment = false; return; }
-      if (opened && !closed) { inComment = true; return; }
-      if (opened && closed) return;            // 單行註解整行跳過
-    }
     const at = (rule, detail) => findings.push(`${file}:${idx + 1}: [${rule}] ${detail}`);
 
     // 1. LLM 痕跡（公開成品零容忍；內部底稿不該用本 linter）
@@ -172,7 +204,7 @@ for (const file of files) {
     if (preach) at('禁句', preach[0]);
 
     // 4. 破折號（奎叔 voice 禁 ——）
-    if (line.includes('——')) at('破折號', '——');
+    if (hasForbiddenDash(line)) at('破折號', '——');
 
     // 5. 個股全名（台積→台積電；代號同列除外）
     const tsmc = line.match(/台積(?![電體])/);
@@ -261,9 +293,22 @@ for (const file of files) {
       }
     }
 
+    if (profile === 'podcast' && ruleActive(51)) {
+      for (const form of DOUBLE_NEGATION_FORMS) {
+        const doubled = line.match(form);
+        if (!doubled) continue;
+        at('雙重否定', `「${doubled[0]}」— 改成正面直述，資料邊界另起一句`);
+        break;
+      }
+    }
+
     // 10. §13.5B 框架開場詞（先宣告「我要講了」再講內容）
     if (ruleActive(SINCE_NEW_VOICE_RULES)) {
-    const frame = line.match(/醜話講在前面|先講清楚|講在前面|一句話版本|坦白講|老實說|說實話|先說結論/);
+    // 2026-09-12 本人裁示：EP55 起與 Cowork gate 同步放行自然「老實說／坦白講」。
+    // 舊集保留當時口徑，避免歷史驗收隨新裁示重寫。
+    const frame = line.match(ruleActive(55)
+      ? /醜話講在前面|先講清楚|講在前面|一句話版本|說實話|先說結論/
+      : /醜話講在前面|先講清楚|講在前面|一句話版本|坦白講|老實說|說實話|先說結論/);
     if (frame) at('§13.5B框架開場', frame[0]);
 
     // 11. §13.5F 自我表態句（宣告自己誠實／客觀／不遮）
@@ -313,10 +358,7 @@ for (const file of files) {
 }
 
 // 9. 免責次數（profile 級規則）
-if (profile === 'podcast') {
-  if (disclaimerTotal === 0) findings.push(`(全檔): [免責] 口播稿缺「非投資建議」收尾`);
-  if (disclaimerTotal > 1) findings.push(`(全檔): [免責] 「非投資建議」出現 ${disclaimerTotal} 次——收尾一次即可（voice §13 少防衛）`);
-} else if (profile === 'card') {
+if (profile === 'card') {
   if (disclaimerTotal === 0) findings.push(`(全檔): [免責] 圖卡缺「非投資建議」標示`);
 }
 
@@ -437,7 +479,7 @@ for (const file of files) {
 
 if (findings.length) {
   console.error(findings.join('\n'));
-  console.error(`\nFAIL：${findings.length} 項（profile=${profile}·比喻表 ${banned.length} 詞動態載入）`);
+  console.error(`\nFAIL：${findings.length} 項（profile=${profile}·比喻表 ${bannedCount} 詞動態載入）`);
   process.exit(1);
 }
-console.log(`PASS：0 項（profile=${profile}·檔數 ${files.length}${lockedCards.size ? `·豁免已鎖卡 ${lockedCards.size}` : ''}·比喻表 ${banned.length} 詞）`);
+console.log(`PASS：0 項（profile=${profile}·檔數 ${files.length}${lockedCards.size ? `·豁免已鎖卡 ${lockedCards.size}` : ''}·比喻表 ${bannedCount} 詞）`);

@@ -55,9 +55,22 @@ export function checkSchedulerPlist(file, { label = 'scheduler plist' } = {}) {
   }))
   const actualKeys = schedules.map(({ weekday, hour, minute }) => `${weekday}@${hour}:${minute}`).sort()
   // launchd.plist(5): Weekday 0/7=Sunday，因此 3=Wednesday、5=Friday。
-  const expectedKeys = ['3@15:1', '5@15:1']
+  const expectedKeys = ['2@18:30', '2@20:30', '3@15:1', '3@16:0', '3@17:0', '3@17:30', '3@18:0', '4@18:30', '5@15:30', '5@16:0', '5@17:0', '5@17:30', '5@18:0']
+  // 逐格檢查缺件先跑：即使 actual 湊出跟 expected 一樣長度（例如漏一格又多一個雜格），
+  // 也會先點名哪一格不見，不是只有一句「陣列不相等」。
+  const missingKeys = expectedKeys.filter((key) => !actualKeys.includes(key))
+  if (missingKeys.length > 0) {
+    fail(`${label} 缺少必要排程格 ${missingKeys.join('、')}；收到 ${actualKeys.join('、') || '空'}`)
+  }
   if (JSON.stringify(actualKeys) !== JSON.stringify(expectedKeys)) {
-    fail(`${label} 排程必須 exact Wed/Fri 15:01，收到 ${actualKeys.join('、') || '空'}`)
+    fail(`${label} 排程必須 exact Tue 18:30＋20:30 retry、Wed 15:01＋16:00＋17:00＋17:30＋18:00 retry、Thu 18:30、Fri 15:30＋16:00＋17:00＋17:30＋18:00 retry，收到 ${actualKeys.join('、') || '空'}`)
+  }
+  for (const key of ['StandardOutPath', 'StandardErrorPath']) {
+    const logPath = xmlText(source.match(new RegExp(`<key>\\s*${key}\\s*</key>\\s*<string>([^<]+)</string>`))?.[1]?.trim() ?? '')
+    if (!path.isAbsolute(logPath) || !logPath.includes('/Library/Logs/jiucai-podcast/')
+      || logPath.split('/').some(part => ['.tmp', 'tmp', '..'].includes(part))) {
+      fail(`${label} ${key} 必須使用持久 Library/Logs/jiucai-podcast 目錄，不能依賴暫存`)
+    }
   }
   return { file: path.resolve(file), program_arguments: args, schedules }
 }
@@ -86,7 +99,7 @@ export function main(argv = process.argv.slice(2)) {
     }
     checkSchedulerPlist(options.repo, { label: 'repo plist' })
     if (options.installed) checkSchedulerPlist(options.installed, { label: 'installed plist' })
-    console.log(`PASS post-close scheduler repo${options.installed ? ' + installed' : ''}: Wed/Fri 15:01, absolute Node argv`)
+    console.log(`PASS post-close scheduler repo${options.installed ? ' + installed' : ''}: Tue 18:30 + 20:30 retry, Wed 15:01 + 16:00 + 17:00 + 17:30 + 18:00 retry, Thu 18:30, Fri 15:30 + 16:00 + 17:00 + 17:30 + 18:00 retry, absolute Node argv`)
     return 0
   } catch (error) {
     console.error(`FAIL post-close scheduler: ${error.message}`)

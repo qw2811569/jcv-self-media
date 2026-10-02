@@ -6,8 +6,10 @@ export const RESEARCH_MAINLINE_POLICY_CONTRACT = 'research-mainline-shadow-polic
 // v2 只改進場時點：選股週後第一個 TWSE 交易日開盤。進場日必須由 issuance 自己釘住的官方
 // 休市表 bytes 推導，不能自填；v1 契約與已凍結 cohort 不變。
 export const RESEARCH_MAINLINE_POLICY_CONTRACT_V2 = 'research-mainline-shadow-policy-v2'
+export const RESEARCH_MAINLINE_POLICY_CONTRACT_V3 = 'research-mainline-shadow-policy-v3'
 export const RESEARCH_MAINLINE_ISSUANCE_CONTRACT = 'research-mainline-shadow-issuance-v1'
 export const RESEARCH_MAINLINE_ISSUANCE_CONTRACT_V2 = 'research-mainline-shadow-issuance-v2'
+export const RESEARCH_MAINLINE_ISSUANCE_CONTRACT_V3 = 'research-mainline-shadow-issuance-v3'
 export const RESEARCH_MAINLINE_AMENDMENT_AUTHORITY_CONTRACT = 'research-mainline-policy-amendment-authority-v1'
 export const RESEARCH_MAINLINE_UNIVERSE_CONTRACT = 'research-mainline-candidate-universe-v1'
 export const RESEARCH_MAINLINE_INDEX_CONTRACT = 'research-mainline-shadow-index-v1'
@@ -27,6 +29,15 @@ export const RESEARCH_MAINLINE_V2_CALENDAR_CONTRACT = Object.freeze({
   exit_rule: 'SAME_WEEK_FRIDAY_CLOSE',
   closed_friday: 'BLOCK',
   no_entry_before_friday: 'BLOCK',
+})
+export const RESEARCH_MAINLINE_V3_CALENDAR_CONTRACT = Object.freeze({
+  market: 'TWSE',
+  evidence_role: 'CALENDAR',
+  source: 'https://openapi.twse.com.tw/v1/holidaySchedule/holidaySchedule',
+  entry_rule: 'FIRST_TWSE_TRADING_DAY_OF_WEEK_AFTER_SELECTION',
+  exit_rule: 'LAST_TWSE_TRADING_DAY_OF_WEEK_CLOSE',
+  closed_friday: 'USE_LAST_TRADING_DAY_CLOSE',
+  no_entry_before_friday: 'ALLOW_FRIDAY_OPEN_TO_CLOSE',
 })
 
 export const CLOSED_SETTLEMENT_STATUSES = Object.freeze([
@@ -102,14 +113,15 @@ const REVIEW_EVIDENCE_PATH_PATTERNS = Object.freeze({
 })
 
 export class ResearchMainlineStrategyError extends Error {
-  constructor(message) {
+  constructor(message, code = null) {
     super(message)
     this.name = 'ResearchMainlineStrategyError'
+    this.code = code
   }
 }
 
-function fail(message) {
-  throw new ResearchMainlineStrategyError(message)
+function fail(message, code = null) {
+  throw new ResearchMainlineStrategyError(message, code)
 }
 
 function isObject(value) {
@@ -291,9 +303,8 @@ export function isResearchMainlineTradingDay(calendar, value) {
   return true
 }
 
-// v1 固定週一；v2 取選股週後那一週的第一個 TWSE 交易日。出場仍是同週週五收盤：
-// 週五休市或週一到週四全休，v2 沒有規則，一律 BLOCK 交裁決，不自行改成週四。
-export function resolveResearchMainlineExecutionWindow({ selectionDate, entryTiming, calendar = null }) {
+// v1/v2 的 Friday 出場不回寫；v3 用同週最後一個 TWSE 交易日收盤。
+export function resolveResearchMainlineExecutionWindow({ selectionDate, entryTiming, exitRule = 'SAME_WEEK_FRIDAY_CLOSE', calendar = null }) {
   const monday = nextMondayAfter(selectionDate)
   const friday = addCalendarDays(monday, 4)
   if (entryTiming === 'MONDAY_OPEN') {
@@ -301,6 +312,18 @@ export function resolveResearchMainlineExecutionWindow({ selectionDate, entryTim
   }
   if (entryTiming !== 'FIRST_TRADING_DAY_OPEN') fail(`未知 entry_timing：${entryTiming}`)
   assertTradingCalendar(calendar, 'FIRST_TRADING_DAY_OPEN calendar')
+  if (exitRule === 'LAST_TWSE_TRADING_DAY_OF_WEEK_CLOSE') {
+    const tradingDates = []
+    const skipped = []
+    for (let offset = 0; offset < 5; offset += 1) {
+      const date = addCalendarDays(monday, offset)
+      if (isResearchMainlineTradingDay(calendar, date)) tradingDates.push(date)
+      else skipped.push(date)
+    }
+    if (!tradingDates.length) fail(`${monday}(Mon)–${friday}(Fri) 全部休市：沒有可執行的開盤與收盤，不得選造價格`, 'CALENDAR_RULING_REQUIRED')
+    return { entry_date: tradingDates[0], exit_date: tradingDates.at(-1), skipped_closed_dates: skipped }
+  }
+  if (exitRule !== 'SAME_WEEK_FRIDAY_CLOSE') fail(`未知 exit_rule：${exitRule}`)
   const skipped = []
   for (let offset = 0; offset < 4; offset += 1) {
     const date = addCalendarDays(monday, offset)
@@ -309,11 +332,11 @@ export function resolveResearchMainlineExecutionWindow({ selectionDate, entryTim
       continue
     }
     if (!isResearchMainlineTradingDay(calendar, friday)) {
-      fail(`${friday}(Fri) TWSE 休市：v2 沒有週五休市的結算規則，必須 BLOCK 交裁決（VOID_CALENDAR 或新 policy），不得自行改成週四收盤`)
+      fail(`${friday}(Fri) TWSE 休市：v2 沒有週五休市的結算規則，必須 BLOCK 交裁決（VOID_CALENDAR 或新 policy），不得自行改成週四收盤`, 'CALENDAR_RULING_REQUIRED')
     }
     return { entry_date: date, exit_date: friday, skipped_closed_dates: skipped }
   }
-  fail(`${monday}(Mon)–${addCalendarDays(monday, 3)}(Thu) 全部休市：v2 沒有週五才開市的規則，必須 BLOCK 交裁決`)
+  fail(`${monday}(Mon)–${addCalendarDays(monday, 3)}(Thu) 全部休市：v2 沒有週五才開市的規則，必須 BLOCK 交裁決`, 'CALENDAR_RULING_REQUIRED')
 }
 
 function sha256(value, label) {
@@ -423,6 +446,10 @@ const V2_POLICY_TERMS = Object.freeze({
   execution_timing: 'FIRST_TRADING_DAY_OPEN',
   metric: 'first_trading_day_open_to_friday_close_return_pct',
 })
+const V3_POLICY_TERMS = Object.freeze({
+  execution_timing: 'FIRST_TRADING_DAY_OPEN',
+  metric: 'first_trading_day_open_to_last_trading_day_close_return_pct',
+})
 
 function validatePolicyCore(policy, terms) {
   if (policy.strategy_id !== RESEARCH_MAINLINE_STRATEGY_ID) {
@@ -521,11 +548,12 @@ function validateReviewedRange(range) {
   }
 }
 
-function validatePolicyV2(policy) {
+function validatePolicyV2(policy, version = 2) {
   exactKeys(policy, [...POLICY_KEYS, 'calendar_contract'], 'policy')
-  validatePolicyCore(policy, V2_POLICY_TERMS)
-  if (!isDeepStrictEqual(policy.calendar_contract, RESEARCH_MAINLINE_V2_CALENDAR_CONTRACT)) {
-    fail('policy.calendar_contract 必須 exact 等於 TWSE 首個交易日開盤／同週五收盤／休市 BLOCK 契約')
+  validatePolicyCore(policy, version === 3 ? V3_POLICY_TERMS : V2_POLICY_TERMS)
+  const calendarContract = version === 3 ? RESEARCH_MAINLINE_V3_CALENDAR_CONTRACT : RESEARCH_MAINLINE_V2_CALENDAR_CONTRACT
+  if (!isDeepStrictEqual(policy.calendar_contract, calendarContract)) {
+    fail(`policy.calendar_contract 必須 exact 等於 v${version} TWSE 交易日曆契約`)
   }
   exactKeys(policy.revision, [
     'kind',
@@ -558,6 +586,9 @@ function validatePolicyV2(policy) {
 }
 
 export function validateResearchMainlinePolicy(policy) {
+  if (isObject(policy) && policy.contract_version === RESEARCH_MAINLINE_POLICY_CONTRACT_V3) {
+    return validatePolicyV2(policy, 3)
+  }
   if (isObject(policy) && policy.contract_version === RESEARCH_MAINLINE_POLICY_CONTRACT_V2) {
     return validatePolicyV2(policy)
   }
@@ -649,11 +680,14 @@ export function validateResearchMainlineAmendmentAuthority(authority, { policy =
     'relay_evidence',
   ], 'amendment_authority.ruling')
   validateResearchMainlineDate(authority.ruling.date, 'amendment_authority.ruling.date')
-  if (authority.ruling.source_type !== 'OWNER_OPTION_RULING_RELAYED') {
-    fail('amendment_authority.ruling.source_type 必須是 OWNER_OPTION_RULING_RELAYED')
-  }
-  if (authority.ruling.owner_words_verbatim !== false) {
-    fail('選項裁決不是本人逐字原話；owner_words_verbatim 必須是 false')
+  if (![
+    ['OWNER_OPTION_RULING_RELAYED', false],
+    ['OWNER_DIRECT_VERBATIM', true],
+  ].some(([sourceType, verbatim]) => authority.ruling.source_type === sourceType && authority.ruling.owner_words_verbatim === verbatim)) {
+    if (authority.ruling.source_type === 'OWNER_OPTION_RULING_RELAYED' && authority.ruling.owner_words_verbatim === true) {
+      fail('選項裁決不是本人逐字原話；owner_words_verbatim 必須是 false')
+    }
+    fail('amendment_authority.ruling.source_type 與 owner_words_verbatim 歸屬不一致')
   }
   nonEmptyString(authority.ruling.summary, 'amendment_authority.ruling.summary')
   nonEmptyString(authority.ruling.relay_evidence, 'amendment_authority.ruling.relay_evidence')
@@ -716,11 +750,10 @@ function validateNominationProvenance(value, label) {
   }
 }
 
-function validateNextWeekCatalyst(value, label, entryDate) {
+function validateNextWeekCatalyst(value, label, entryDate, exitDate) {
   const text = nonEmptyString(value, label)
   const matches = [...text.matchAll(/(\d{4}-\d{2}-\d{2})\((Sun|Mon|Tue|Wed|Thu|Fri|Sat)\)/gu)]
   if (!matches.length) fail(`${label} 必須至少包含一個 YYYY-MM-DD(Day) 完整日期`)
-  const exitDate = researchMainlineWeekFriday(entryDate)
   for (const match of matches) {
     const [, date, statedWeekday] = match
     const actualWeekday = researchMainlineWeekday(date)
@@ -728,7 +761,7 @@ function validateNextWeekCatalyst(value, label, entryDate) {
       fail(`${label} 的 ${date} 星期標記錯誤：${statedWeekday} 應為 ${actualWeekday}`)
     }
     if (date < entryDate || date > exitDate) {
-      fail(`${label} 日期必須落在 ${entryDate}(${researchMainlineWeekday(entryDate)}) 到 ${exitDate}(Fri)：${date}(${statedWeekday})`)
+      fail(`${label} 日期必須落在 ${entryDate}(${researchMainlineWeekday(entryDate)}) 到 ${exitDate}(${researchMainlineWeekday(exitDate)})：${date}(${statedWeekday})`)
     }
   }
 }
@@ -865,7 +898,7 @@ export function validateResearchMainlineCandidateUniverse(universe, { issuance =
   return universe
 }
 
-function validateStockCall(call, label, { entryDate }) {
+function validateStockCall(call, label, { entryDate, exitDate }) {
   exactKeys(call, [
     'kind',
     'stock_id',
@@ -943,7 +976,7 @@ function validateStockCall(call, label, { entryDate }) {
     finiteNumber(call.fundamental_comparison[field], `${label}.fundamental_comparison.${field}`)
   }
   nonEmptyString(call.fundamental_comparison.evidence, `${label}.fundamental_comparison.evidence`)
-  validateNextWeekCatalyst(call.next_week_catalyst, `${label}.next_week_catalyst`, entryDate)
+  validateNextWeekCatalyst(call.next_week_catalyst, `${label}.next_week_catalyst`, entryDate, exitDate)
   validatePeerComparison(call.peer_comparison, `${label}.peer_comparison`, String(call.stock_id))
   nonEmptyString(call.cash_comparison, `${label}.cash_comparison`)
   exactKeys(call.chip_risk, ['role', 'nomination_authority', 'verdict', 'evidence'], `${label}.chip_risk`)
@@ -985,10 +1018,11 @@ export function validateResearchMainlineIssuance(issuance, { policy = null, cale
     'calls',
     'source_refs',
   ], 'issuance')
-  if (![RESEARCH_MAINLINE_ISSUANCE_CONTRACT, RESEARCH_MAINLINE_ISSUANCE_CONTRACT_V2].includes(issuance.contract_version)) {
-    fail(`issuance.contract_version 必須是 ${RESEARCH_MAINLINE_ISSUANCE_CONTRACT} 或 ${RESEARCH_MAINLINE_ISSUANCE_CONTRACT_V2}`)
+  if (![RESEARCH_MAINLINE_ISSUANCE_CONTRACT, RESEARCH_MAINLINE_ISSUANCE_CONTRACT_V2, RESEARCH_MAINLINE_ISSUANCE_CONTRACT_V3].includes(issuance.contract_version)) {
+    fail('issuance.contract_version 必須是已知的 v1/v2/v3')
   }
-  const firstTradingDay = issuance.contract_version === RESEARCH_MAINLINE_ISSUANCE_CONTRACT_V2
+  const firstTradingDay = issuance.contract_version !== RESEARCH_MAINLINE_ISSUANCE_CONTRACT
+  const lastTradingDayExit = issuance.contract_version === RESEARCH_MAINLINE_ISSUANCE_CONTRACT_V3
   if (issuance.strategy_id !== RESEARCH_MAINLINE_STRATEGY_ID) {
     fail(`issuance.strategy_id 必須是 ${RESEARCH_MAINLINE_STRATEGY_ID}`)
   }
@@ -1041,13 +1075,14 @@ export function validateResearchMainlineIssuance(issuance, { policy = null, cale
     const expected = resolveResearchMainlineExecutionWindow({
       selectionDate: issuance.selection_date,
       entryTiming: 'FIRST_TRADING_DAY_OPEN',
+      exitRule: lastTradingDayExit ? 'LAST_TWSE_TRADING_DAY_OF_WEEK_CLOSE' : 'SAME_WEEK_FRIDAY_CLOSE',
       calendar,
     })
     if (issuance.execution.entry_date !== expected.entry_date) {
       fail(`issuance.execution.entry_date 必須是選股週後第一個 TWSE 交易日：${expected.entry_date}(${researchMainlineWeekday(expected.entry_date)})`)
     }
     if (issuance.execution.exit_date !== expected.exit_date) {
-      fail(`issuance.execution.exit_date 必須是同週 Friday：${expected.exit_date}`)
+      fail(`issuance.execution.exit_date 必須是已驗日曆推導的出場日：${expected.exit_date}`)
     }
     if (!isDeepStrictEqual(issuance.execution.skipped_closed_dates, expected.skipped_closed_dates)) {
       fail(`issuance.execution.skipped_closed_dates 必須 exact 等於日曆推導的休市日：${expected.skipped_closed_dates.join(',') || 'none'}`)
@@ -1096,6 +1131,7 @@ export function validateResearchMainlineIssuance(issuance, { policy = null, cale
     for (const [index, call] of issuance.calls.entries()) {
       validateStockCall(call, `issuance.calls[${index}]`, {
         entryDate: issuance.execution.entry_date,
+        exitDate: firstTradingDay ? issuance.execution.exit_date : researchMainlineWeekFriday(issuance.execution.entry_date),
       })
       if (seen.has(String(call.stock_id))) fail(`issuance.calls 重複 stock_id：${call.stock_id}`)
       seen.add(String(call.stock_id))
@@ -1134,6 +1170,12 @@ export function validateResearchMainlineIssuance(issuance, { policy = null, cale
     if (issuance.execution.entry_timing !== policy.cadence.execution_timing) {
       fail(`issuance.execution.entry_timing=${issuance.execution.entry_timing} 與 policy ${policy.policy_version} 的 ${policy.cadence.execution_timing} 不一致`)
     }
+    const expectedContract = policy.contract_version === RESEARCH_MAINLINE_POLICY_CONTRACT_V3
+      ? RESEARCH_MAINLINE_ISSUANCE_CONTRACT_V3
+      : policy.contract_version === RESEARCH_MAINLINE_POLICY_CONTRACT_V2
+        ? RESEARCH_MAINLINE_ISSUANCE_CONTRACT_V2
+        : RESEARCH_MAINLINE_ISSUANCE_CONTRACT
+    if (issuance.contract_version !== expectedContract) fail('issuance.contract_version 與當版 policy 不一致')
     if (issuance.cohort_kind === 'WEEKLY') {
       if (
         episodeNumber(issuance.episode) < episodeNumber(policy.effective_from.episode)
@@ -1153,19 +1195,27 @@ export function deriveResearchMainlineVerdict(returnPct) {
   return '失準'
 }
 
-function validateSettlementWindow(value, label) {
+function validateSettlementWindow(value, label, { policyVersionKnown = false, lastTradingDayExit = false } = {}) {
   exactKeys(value, ['entry_date', 'exit_date', 'entry_price_basis', 'exit_price_basis'], label)
   validateResearchMainlineDate(value.entry_date, `${label}.entry_date`)
   validateResearchMainlineDate(value.exit_date, `${label}.exit_date`)
-  // v1 的週一與 v2 的首個交易日都落在週一到週四；精確進場日由 issuance（v2 另有日曆）綁定。
-  if (!['Mon', 'Tue', 'Wed', 'Thu'].includes(researchMainlineWeekday(value.entry_date))) {
-    fail(`${label}.entry_date 必須是 Monday 至 Thursday 的進場日`)
+  // 精確進出日由 issuance 及其官方日曆驗證；v3 允許只有 Friday 開市時同日開收盤。
+  if (!['Mon', 'Tue', 'Wed', 'Thu', 'Fri'].includes(researchMainlineWeekday(value.entry_date))) {
+    fail(`${label}.entry_date 必須是週內交易日`)
   }
-  if (researchMainlineWeekday(value.exit_date) !== 'Fri') fail(`${label}.exit_date 必須是 Friday`)
-  if (value.entry_date >= value.exit_date) fail(`${label}.entry_date 必須早於 exit_date`)
+  if (!['Mon', 'Tue', 'Wed', 'Thu', 'Fri'].includes(researchMainlineWeekday(value.exit_date))) {
+    fail(lastTradingDayExit ? `${label}.exit_date 必須是週內交易日` : `${label}.exit_date 必須是 Friday 或已驗日曆的最後交易日`)
+  }
+  if (policyVersionKnown && !lastTradingDayExit && researchMainlineWeekday(value.exit_date) !== 'Fri') {
+    fail(`${label}.exit_date 必須是 Friday`)
+  }
+  if (value.entry_date > value.exit_date) fail(`${label}.entry_date 不得晚於 exit_date`)
+  if (policyVersionKnown && !lastTradingDayExit && value.entry_date === value.exit_date) {
+    fail(`${label}.entry_date 必須早於 exit_date`)
+  }
   const expectedFriday = researchMainlineWeekFriday(value.entry_date)
-  if (value.exit_date !== expectedFriday) {
-    fail(`${label}.exit_date 必須是 entry 同週 Friday：${expectedFriday}`)
+  if (value.exit_date > expectedFriday) {
+    fail(`${label}.exit_date 不得晚於 entry 同週 Friday：${expectedFriday}`)
   }
   if (value.entry_price_basis !== 'OPEN') fail(`${label}.entry_price_basis 必須是 OPEN`)
   if (value.exit_price_basis !== 'CLOSE') fail(`${label}.exit_price_basis 必須是 CLOSE`)
@@ -1222,7 +1272,10 @@ export function validateResearchMainlineSettlement(settlement, {
   } else {
     if (settlement.issuance_ref === null) fail(`${settlement.status}.issuance_ref 不得是 null`)
     validateArtifactRef(settlement.issuance_ref, 'settlement.issuance_ref')
-    validateSettlementWindow(settlement.window, 'settlement.window')
+    validateSettlementWindow(settlement.window, 'settlement.window', {
+      policyVersionKnown: issuance !== null,
+      lastTradingDayExit: issuance?.contract_version === RESEARCH_MAINLINE_ISSUANCE_CONTRACT_V3,
+    })
     if (issuance === null) {
       // Pure schema validation is allowed; CLI/bundle validation always supplies the issuance.
     } else {
@@ -1235,6 +1288,10 @@ export function validateResearchMainlineSettlement(settlement, {
       if (settlement.window.entry_date !== issuance.execution.entry_date) {
         fail('settlement.window.entry_date 與 issuance.execution.entry_date 不一致')
       }
+      const expectedExit = issuance.contract_version === RESEARCH_MAINLINE_ISSUANCE_CONTRACT
+        ? researchMainlineWeekFriday(issuance.execution.entry_date)
+        : issuance.execution.exit_date
+      if (settlement.window.exit_date !== expectedExit) fail('settlement.window.exit_date 與 issuance 的政策出場日不一致')
     }
   }
 
@@ -1754,13 +1811,15 @@ export function enforceResearchMainlineFourWeekReview({
     const end = start + 3
     const group = weekly.filter((entry) => entry.sequence >= start && entry.sequence <= end)
     if (group.length < 4) continue
-    const nextFrozen = weekly.find((entry) => entry.sequence > end && entry.issuance_ref !== null)
-    if (!nextFrozen) continue
+    // A fifth MISSED/VOID is still a fifth cohort.  Skipping null issuance
+    // here let an indefinitely broken production line evade every review.
+    const nextEntry = weekly.find((entry) => entry.sequence > end)
+    if (!nextEntry) continue
     const settlements = group.map((entry) => (
       entry.settlement_ref ? settlementsByPath.get(entry.settlement_ref.path) : null
     ))
     if (settlements.some((settlement) => settlement === null || settlement === undefined)) {
-      fail(`WEEKLY sequence ${start}-${end} 尚未全數 terminal-settled；不得進行第 ${nextFrozen.sequence} 次 freeze`)
+      fail(`WEEKLY sequence ${start}-${end} 尚未全數 terminal-settled；不得進行第 ${nextEntry.sequence} 次 freeze`)
     }
     for (const settlement of settlements) {
       if (!SETTLEMENT_STATUSES.includes(settlement.status)) {
@@ -1784,10 +1843,14 @@ export function enforceResearchMainlineFourWeekReview({
     if (review.range.start_sequence !== start || review.range.end_sequence !== end) {
       fail(`review artifact range 與 index ${start}-${end} 不一致`)
     }
-    const nextIssuance = issuancesByPath.get(nextFrozen.issuance_ref.path)
-    if (!nextIssuance) fail(`第 ${nextFrozen.sequence} 次 freeze 缺 issuance artifact`)
-    if (Date.parse(review.reviewed_at) >= Date.parse(nextIssuance.issued_at)) {
-      fail(`四週 review 必須在第 ${nextFrozen.sequence} 次 freeze 之前完成`)
+    if (nextEntry.issuance_ref !== null) {
+      const nextIssuance = issuancesByPath.get(nextEntry.issuance_ref.path)
+      if (!nextIssuance) fail(`第 ${nextEntry.sequence} 次 freeze 缺 issuance artifact`)
+      if (Date.parse(review.reviewed_at) >= Date.parse(nextIssuance.issued_at)) {
+        fail(`四週 review 必須在第 ${nextEntry.sequence} 次 freeze 之前完成`)
+      }
+    } else if (!settlementsByPath.has(nextEntry.settlement_ref.path)) {
+      fail(`第 ${nextEntry.sequence} 次 process terminal 缺 settlement artifact`)
     }
   }
   return { completed_groups: completedGroups.map((group) => [group[0].sequence, group.at(-1).sequence]) }

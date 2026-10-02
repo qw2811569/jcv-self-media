@@ -66,8 +66,36 @@ function validateManifestArtifacts(value, label) {
   if (!Object.keys(value).length) fail(`${label} 不得為空`)
   for (const [key, child] of Object.entries(value)) {
     nonEmptyString(key, `${label} role`)
-    if (typeof child === 'string') nonEmptyString(child, `${label}.${key}`)
+    if (typeof child === 'string') {
+      nonEmptyString(child, `${label}.${key}`)
+      const placeholders = [...child.matchAll(/\{([^{}]+)\}/g)].map((match) => match[1])
+      const unknown = placeholders.filter((placeholder) => ![
+        'episode', 'air_date', 'window_end',
+      ].includes(placeholder))
+      if (unknown.length) {
+        fail(`${label}.${key} 有不支援的 placeholder：${[...new Set(unknown)].join('、')}`)
+      }
+    }
     else validateManifestArtifacts(child, `${label}.${key}`)
+  }
+}
+
+export function staticManifestDescriptorMatches(actual, expected) {
+  if (typeof expected !== 'string' || !expected.includes('{window_end}')) {
+    return isDeepStrictEqual(actual, expected)
+  }
+  if (typeof actual !== 'string') return false
+  const escaped = expected
+    .split('{window_end}')
+    .map((part) => part.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'))
+    .join('(20\\d{2}-\\d{2}-\\d{2})')
+  const match = actual.match(new RegExp(`^${escaped}$`))
+  if (!match) return false
+  try {
+    actualWeekday(match[1])
+    return true
+  } catch {
+    return false
   }
 }
 
@@ -360,7 +388,7 @@ export function assertManifestMatchesContract(manifest, contract) {
   }
 
   for (const role of Object.keys(contract.type.manifest_artifacts)) {
-    if (!isDeepStrictEqual(manifest.artifacts[role], expected.artifacts[role])) {
+    if (!staticManifestDescriptorMatches(manifest.artifacts[role], expected.artifacts[role])) {
       fail(`manifest.artifacts.${role} 與 canonical static descriptor 漂移`)
     }
   }

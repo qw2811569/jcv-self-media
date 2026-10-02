@@ -362,6 +362,28 @@ export function keptDurationBetween(sourceFrom, sourceTo, segments) {
   return duration
 }
 
+// Only whole cues have exact cut boundaries. Partial text cuts have no word
+// timestamps, so their estimated duration cannot move semantic anchors.
+export function wholeCutDurationBetween(clip, byIdx, sourceFrom, sourceTo, segments = null) {
+  const cutsByCue = new Map()
+  for (const cut of clip.cuts || []) {
+    if (!cutsByCue.has(cut?.cue)) cutsByCue.set(cut?.cue, [])
+    cutsByCue.get(cut?.cue).push(cut)
+  }
+  let duration = 0
+  for (const [cueIndex, cuts] of cutsByCue) {
+    const cue = byIdx.get(cueIndex)
+    if (!cue || cueIndex < clip.from_cue || cueIndex > clip.to_cue) continue
+    if (cuts.length !== 1 || cuts[0].whole !== true) continue
+    const from = Math.max(sourceFrom, cue.start)
+    const to = Math.min(sourceTo, cue.end)
+    duration += segments
+      ? keptDurationBetween(from, to, segments)
+      : Math.max(0, to - from)
+  }
+  return duration
+}
+
 export function deriveClipAudioWindow(clip, byIdx, segments, {
   terminalCueIndex,
   terminalSourceSeconds,

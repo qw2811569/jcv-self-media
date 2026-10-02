@@ -9,7 +9,7 @@
           "n": 1,
           "role_id": "market_weekly",
           "heading_lint_any_of": ["大盤週報"],
-          "note": "大盤週報｜市場劇本（預設 30–45 秒，硬上限 3 分鐘）"
+          "note": "大盤週報｜依本週盤勢原因與下週情境安排，無三分鐘或900字硬上限；週三含族群榜與數據支持的定調"
         },
         {
           "n": 2,
@@ -30,15 +30,15 @@
         { "id": "recordingMarketPack", "lane": "release", "canonical_files": ["recording-market-pack.json"] },
         { "id": "marketPack", "lane": "release", "canonical_files": ["market-pack.json"] },
         { "id": "sectorBoard", "lane": "release", "canonical_files": ["sector-board.json"] },
-        { "id": "weeklyScorecard", "lane": "release", "canonical_files": ["weekly-scorecard-*-data.json", "EP{episode}-每週對帳單-*.html", "EP{episode}-每週對帳單-*.jpg"] }
+        { "id": "weeklyScorecard", "lane": "release", "canonical_files": ["weekly-scorecard-*-data.json", "每週對帳單/EP{episode}-每週對帳單-*.html", "每週對帳單/EP{episode}-每週對帳單-*.jpg"] }
       ],
       "manifest_artifacts": {
         "draft": "draft.md",
         "title_and_description": "title-and-description.md",
         "research": "research.md",
         "rundown": "rundown.md",
-        "weekly_scorecard": "EP{episode}-每週對帳單-{air_date}.jpg",
-        "sector_board": "EP{episode}-本週族群榜-{air_date}.jpg",
+        "weekly_scorecard": "每週對帳單/EP{episode}-每週對帳單-{window_end}.jpg",
+        "sector_board": "本週族群榜/EP{episode}-本週族群榜-{air_date}.jpg",
         "market_pack": "market-pack.json"
       },
       "dynamic_manifest_artifacts": {}
@@ -51,7 +51,7 @@
           "n": 1,
           "role_id": "market_weekly",
           "heading_lint_any_of": ["大盤週報"],
-          "note": "大盤週報｜市場劇本＋必要行事曆（預設 30–45 秒，硬上限 3 分鐘）"
+          "note": "大盤週報｜市場劇本與必要行事曆，依內容估時；無三分鐘或900字硬上限，不套週三族群定調LOCK"
         },
         {
           "n": 2,

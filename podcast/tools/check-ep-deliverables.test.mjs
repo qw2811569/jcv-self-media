@@ -23,6 +23,8 @@ const SMALL_PNG = Buffer.from(
 )
 const cardPng = (label) =>
   Buffer.concat([SMALL_PNG, Buffer.alloc(12 * 1024), Buffer.from(label, 'utf8')])
+const cardJpeg = (label) =>
+  Buffer.concat([Buffer.from([0xff, 0xd8, 0xff]), Buffer.alloc(12 * 1024), Buffer.from(label, 'utf8')])
 
 function episodeToken(n) {
   return `EP${n}`
@@ -41,9 +43,11 @@ function draftFor(n, slot) {
   // 第二段標題要對得上該集型的 segment_contract——fixture 是「合法的一集」，
   // 不能用通用標題繞過主題契約。
   const secondSegment = slot === 'fri' ? '開獎與下週趨勢' : '追蹤名單與專題'
+  // EP55 起固定招呼語是「大家好」（各位好已列拒用詞），EP54 與更早仍用「各位好」。
+  const greeting = n >= 55 ? '大家好' : '各位好'
   return `# ${episodeToken(n)} · 第一段 大盤週報
 
-各位好，歡迎收聽韭菜之聲，我是奎叔。
+${greeting}，歡迎收聽韭菜之聲，我是奎叔。
 
 ## 🎬 短影片 #1｜標題「第一支」｜約 60 秒｜
 第一段內容至少二十個字，確保短影音不是只有起訖標記的空氣段落。
@@ -147,6 +151,82 @@ function saveManifest(epDir, manifest) {
   write(epDir, 'deliverables.json', `${JSON.stringify(manifest, null, 2)}\n`)
 }
 
+test('EP55 免責只留描述：真交付 checker 接受口播零次、拒絕口播有或描述缺', () => {
+  const { epDir, manifest } = createEpisode(55, 'wed')
+  const draft = draftFor(55, 'wed').replace('研究分享，非投資建議。', '')
+  write(epDir, manifest.artifacts.draft, draft)
+  const valid = run(epDir, 'wed')
+  // 此 fixture 沒有完整 EP55 市場與圖卡；只對實際 consumer 的兩個文案責任作判定。
+  assert.match(valid.all, /✓ draft 口播無免責聲明/u)
+  assert.match(valid.all, /✓ title-and-description 結構齊/u)
+  assert.doesNotMatch(valid.all, /✗.*免責/u)
+  write(epDir, manifest.artifacts.draft, draft + '\n非投資建議。\n')
+  const spoken = run(epDir, 'wed')
+  assert.equal(spoken.status, 1)
+  assert.match(spoken.all, /✗ draft 口播不放免責聲明/u)
+  write(epDir, manifest.artifacts.draft, draft)
+  write(epDir, manifest.artifacts.title_and_description, titleFor(55).replace('非投資建議', ''))
+  const missingDescription = run(epDir, 'wed')
+  assert.equal(missingDescription.status, 1)
+  assert.match(missingDescription.all, /✗ title 檔免責.*實為 0/u)
+})
+
+test('EP55 固定開場詞正負：大家好過，各位好被結構 gate 擋（各位好已是拒用詞）', () => {
+  const { epDir, manifest } = createEpisode(55, 'wed')
+  const positive = run(epDir, 'wed')
+  assert.match(positive.all, /✓ draft 固定開場詞/u)
+  assert.doesNotMatch(positive.all, /✗ draft 缺固定開場詞/u)
+
+  const rejected = draftFor(55, 'wed').replace(
+    '大家好，歡迎收聽韭菜之聲，我是奎叔。',
+    '各位好，歡迎收聽韭菜之聲，我是奎叔。'
+  )
+  write(epDir, manifest.artifacts.draft, rejected)
+  const negative = run(epDir, 'wed')
+  assert.equal(negative.status, 1)
+  assert.match(negative.all, /✗ draft 缺固定開場詞（須為「大家好，歡迎收聽韭菜之聲，我是奎叔。」）/u)
+})
+
+test('EP54 固定開場詞維持各位好，不因 EP55 新規則回改舊稿：各位好過，大家好被擋', () => {
+  const { epDir, manifest } = createEpisode(54, 'wed')
+  const positive = run(epDir, 'wed')
+  assert.match(positive.all, /✓ draft 固定開場詞/u)
+  assert.doesNotMatch(positive.all, /✗ draft 缺固定開場詞/u)
+
+  const rejected = draftFor(54, 'wed').replace(
+    '各位好，歡迎收聽韭菜之聲，我是奎叔。',
+    '大家好，歡迎收聽韭菜之聲，我是奎叔。'
+  )
+  write(epDir, manifest.artifacts.draft, rejected)
+  const negative = run(epDir, 'wed')
+  assert.equal(negative.status, 1)
+  assert.match(negative.all, /✗ draft 缺固定開場詞（須為「各位好，歡迎收聽韭菜之聲，我是奎叔。」）/u)
+})
+
+function createCanonicalEp51Wed() {
+  const { epDir } = createEpisode(51, 'wed')
+  const contract = loadEpisodeContract({ podcastDir, episodeArg: 'ep51' })
+  const manifest = buildManifest(contract)
+  manifest.artifacts.weekly_scorecard = '每週對帳單/EP51-每週對帳單-2026-09-01.jpg'
+  manifest.artifacts.sector_board = '本週族群榜/EP51-本週族群榜-2026-09-02.jpg'
+
+  write(epDir, manifest.artifacts.draft, draftFor(51, 'wed'))
+  write(epDir, manifest.artifacts.title_and_description, titleFor(51))
+  write(epDir, manifest.artifacts.research, `# EP51 research\n\n${'研究證據與來源內容。'.repeat(20)}\n`)
+  write(epDir, manifest.artifacts.rundown, `# EP51 rundown\n\n${'段落流程與時間配置。'.repeat(20)}\n`)
+  write(epDir, manifest.artifacts.market_pack, '{}\n')
+  write(epDir, manifest.artifacts.weekly_scorecard, cardJpeg('weekly-scorecard'))
+  write(epDir, manifest.artifacts.sector_board, cardJpeg('sector-board'))
+  write(epDir, 'weekly-scorecard-2026-09-01-data.json', `${JSON.stringify({
+    episode: 'EP51', window: { end: '2026-09-01' },
+  })}\n`)
+  write(epDir, 'sector-board.json', `${JSON.stringify({
+    episode: 51, window: { as_of: '2026-09-02' },
+  })}\n`)
+  saveManifest(epDir, manifest)
+  return { epDir, manifest }
+}
+
 function run(epDir, slot, ...extra) {
   const result = spawnSync(process.execPath, [checker, epDir, '--slot', slot, ...extra], {
     encoding: 'utf8',
@@ -171,6 +251,15 @@ test('real EP39 wed remains PASS in legacy mode', () => {
 test('EP40 fri manifest accepts nested arbitrary filenames and needs no weekly scorecard', () => {
   const { epDir } = createEpisode(40, 'fri')
   expectPass(run(epDir, 'fri'))
+})
+
+test('public card manifest cannot hide an image under sources evidence directory', () => {
+  const { epDir, manifest } = createEpisode(40, 'fri')
+  const hidden = 'cards/sources/01.png'
+  write(epDir, hidden, cardPng(hidden))
+  manifest.artifacts.friday_carousel.cover = hidden
+  saveManifest(epDir, manifest)
+  expectFail(run(epDir, 'fri'), /公開圖卡不得放在 sources 原始證據目錄/u)
 })
 
 test('EP40+ cannot evade the manifest trigger', () => {
@@ -311,6 +400,23 @@ test('the fixed outro must be the final public line and point to the next slot',
   expectFail(run(epDir, 'fri'), /收尾|星期三/)
 })
 
+test('EP55+ accepts owner 下禮拜 form but still rejects wrong next weekday', () => {
+  for (const [episode, slot, nextDay, wrongDay] of [[55, 'wed', '五', '三'], [56, 'fri', '三', '五']]) {
+    const { epDir, manifest } = createEpisode(episode, slot)
+    const original = readFileSync(path.join(epDir, manifest.artifacts.draft), 'utf8')
+    const revised = original.replace(/(?:下)?星期[三五]見。/u, `下禮拜${nextDay}見。`)
+    write(epDir, manifest.artifacts.draft, revised)
+    const good = run(epDir, slot)
+    assert.match(good.stdout, /固定收尾詞與下集星期正確/u)
+    write(epDir, manifest.artifacts.draft, revised.replace(`下禮拜${nextDay}見。`, `下禮拜${wrongDay}見。`))
+    expectFail(run(epDir, slot), /固定收尾/u)
+  }
+  const { epDir, manifest } = createEpisode(54, 'fri')
+  const old = readFileSync(path.join(epDir, manifest.artifacts.draft), 'utf8')
+  write(epDir, manifest.artifacts.draft, old.replace('下星期三見。', '下禮拜三見。'))
+  expectFail(run(epDir, 'fri'), /固定收尾/u)
+})
+
 test('the only disclaimer must sit immediately before the fixed outro', () => {
   const { epDir, manifest } = createEpisode(40, 'fri')
   const original = readFileSync(path.join(epDir, manifest.artifacts.draft), 'utf8')
@@ -418,4 +524,35 @@ test('EP50+ deliverables checker 實際消費 current manifest contract', () => 
   manifest.contract_ref.type_sha256 = '0'.repeat(64)
   saveManifest(epDir, manifest)
   expectFail(run(epDir, 'fri'), /contract_ref\.type_sha256.*漂移/)
+})
+
+test('EP51 dated card descriptors 綁 canonical window；錯日期與 fallback 名稱都 fail closed', () => {
+  const { epDir, manifest } = createCanonicalEp51Wed()
+  expectPass(run(epDir, 'wed'))
+
+  manifest.artifacts.weekly_scorecard = '每週對帳單/EP51-每週對帳單-2026-09-02.jpg'
+  write(epDir, manifest.artifacts.weekly_scorecard, cardJpeg('wrong-weekly-date'))
+  write(epDir, 'weekly-scorecard-2026-09-02-data.json', `${JSON.stringify({
+    episode: 'EP51', window: { end: '2026-09-01' },
+  })}\n`)
+  saveManifest(epDir, manifest)
+  expectFail(run(epDir, 'wed'), /檔名日期 2026-09-02.*window\.end.*2026-09-01/su)
+
+  manifest.artifacts.weekly_scorecard = '每週對帳單/EP51-每週對帳單-2026-09-01.jpg'
+  manifest.artifacts.sector_board = '本週族群榜/EP51-本週個股強弱榜-2026-09-02.jpg'
+  write(epDir, manifest.artifacts.sector_board, cardJpeg('fallback-sector-name'))
+  saveManifest(epDir, manifest)
+  expectFail(run(epDir, 'wed'), /sector_board.*canonical static descriptor 漂移/su)
+
+  manifest.artifacts.sector_board = 'EP51-本週族群榜-2026-09-02.jpg'
+  write(epDir, manifest.artifacts.sector_board, cardJpeg('root-sector-card'))
+  saveManifest(epDir, manifest)
+  expectFail(run(epDir, 'wed'), /sector_board.*canonical static descriptor 漂移/su)
+
+  manifest.artifacts.sector_board = '本週族群榜/EP51-本週族群榜-2026-09-02.jpg'
+  write(epDir, 'sector-board.json', `${JSON.stringify({
+    episode: 51, window: { as_of: '2026-09-01' },
+  })}\n`)
+  saveManifest(epDir, manifest)
+  expectFail(run(epDir, 'wed'), /檔名日期 2026-09-02.*window\.as_of.*2026-09-01/su)
 })

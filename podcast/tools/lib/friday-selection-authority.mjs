@@ -6,9 +6,10 @@ import {
   RESEARCH_MAINLINE_ISSUANCE_BASENAME,
   validateResearchMainlineSettlement,
 } from './research-mainline-strategy.mjs'
+import { FRIDAY_PROCESS_TERMINAL_STATUSES } from './research-mainline-statuses.mjs'
 
 // 無 issuance 的 Q1 只有這三個合法 terminal；CLOSED_CASH 是有 issuance 的主動決策，不在內。
-export const FRIDAY_PROCESS_TERMINAL_STATUSES = Object.freeze(['MISSED_ISSUANCE', 'VOID_CALENDAR', 'VOID_SOURCE'])
+export { FRIDAY_PROCESS_TERMINAL_STATUSES } from './research-mainline-statuses.mjs'
 
 const SHA256 = /^[a-f0-9]{64}$/u
 const fileSha256 = (file) => createHash('sha256').update(fs.readFileSync(file)).digest('hex')

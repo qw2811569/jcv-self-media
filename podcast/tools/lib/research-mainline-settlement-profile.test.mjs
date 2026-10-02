@@ -4,8 +4,10 @@ import test from 'node:test'
 import {
   RESEARCH_MAINLINE_SETTLEMENT_DIRECTION,
   RESEARCH_MAINLINE_SETTLEMENT_THRESHOLD,
+  RESEARCH_MAINLINE_SETTLEMENT_THRESHOLD_V2,
   evaluateResearchMainlineSettlementProfile,
   researchMainlineSettlementProfileProblems,
+  researchMainlineSettlementRuleCopy,
 } from './research-mainline-settlement-profile.mjs'
 
 const profile = {
@@ -49,4 +51,20 @@ test('開獎時 settlement verdict 與 return_pct 不一致就 fail closed', () 
     () => evaluateResearchMainlineSettlementProfile(profile, { return_pct: 12, verdict: '平手' }),
     /應為 中/u,
   )
+})
+
+test('v2 首個交易日開盤採自己的 metric；v1 週一 metric 不得混入', () => {
+  const v2 = structuredClone(profile)
+  v2.threshold = { ...RESEARCH_MAINLINE_SETTLEMENT_THRESHOLD_V2 }
+  v2.metric = RESEARCH_MAINLINE_SETTLEMENT_THRESHOLD_V2.metric
+  v2.policy_ref.path = 'data/strategy-evaluation/research-mainline-shadow-policy-v2.json'
+  v2.policy_ref.version = 'research-mainline-shadow-v2'
+  assert.deepEqual(researchMainlineSettlementProfileProblems(v2), [])
+  assert.equal(evaluateResearchMainlineSettlementProfile(v2, { return_pct: 12, verdict: '中' }), '中')
+  assert.match(researchMainlineSettlementRuleCopy(v2.threshold), /首個交易日開盤/u)
+  v2.threshold = { ...RESEARCH_MAINLINE_SETTLEMENT_THRESHOLD }
+  assert.match(researchMainlineSettlementProfileProblems(v2).join('\n'), /門檻必須 exact/u)
+  v2.threshold = { ...RESEARCH_MAINLINE_SETTLEMENT_THRESHOLD_V2 }
+  v2.metric = RESEARCH_MAINLINE_SETTLEMENT_THRESHOLD.metric
+  assert.match(researchMainlineSettlementProfileProblems(v2).join('\n'), /profile\.metric 必須等於/u)
 })

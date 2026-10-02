@@ -148,8 +148,8 @@ if (initBrief) {
     fs.readFileSync(path.join(podcastDir, 'tools', 'audience-brief.template.json'), 'utf8'),
   )
   template.episode = `EP${episode}`
-  template.audience_version = readCanonicalAudienceVersion(podcastDir)
-  template.canonical_refs = currentCanonicalRefs(podcastDir)
+  template.audience_version = readCanonicalAudienceVersion(podcastDir, episode)
+  template.canonical_refs = currentCanonicalRefs(podcastDir, episode)
   fs.mkdirSync(episodeDir, { recursive: true })
   fs.writeFileSync(briefPath, `${JSON.stringify(template, null, 2)}\n`)
   console.log(`INIT: ${path.relative(podcastDir, briefPath)}（不覆寫模式）`)

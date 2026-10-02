@@ -14,8 +14,23 @@ const DECAY_QUALIFIER = 'buy_flow_decay_below_50pct'
 function makeFixture() {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'forecast-qualifier-'))
   const podcastDir = path.join(root, 'podcast')
+  fs.symlinkSync(path.resolve(toolsDir, '..', '..', 'node_modules'), path.join(root, 'node_modules'), 'dir')
   fs.mkdirSync(path.join(podcastDir, 'tools'), { recursive: true })
   fs.mkdirSync(path.join(podcastDir, 'ep99/下週族群風向'), { recursive: true })
+  // These tests isolate forecast-contract validation; the EP54+ selection
+  // producer has its own suite. Do not bypass the production freeze code.
+  fs.writeFileSync(path.join(podcastDir, 'tools/selection-validation.mjs'),
+    'export function freezeSelectionValidation() { return { status: "FROZEN" } }\n')
+  fs.writeFileSync(path.join(podcastDir, 'ep99/card-qa.config.json'), `${JSON.stringify({
+    schema_version: 2,
+    scopes: { friday_carousel: { font_integrity: {
+      declarations: '68e66afdecfc8b2168773767036c3cccec67ffb2ada09544def3e5d48984ea7f',
+      localFonts: '4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945',
+      platformFonts: '0000000000000000000000000000000000000000000000000000000000000000',
+      remoteResources: '4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945',
+      systemFontFiles: [],
+    } } },
+  })}\n`)
   // 門檻／原子文法的唯一定義，check-forecast-contracts 匯入它——少了它整支跑不起來
   fs.mkdirSync(path.join(podcastDir, 'tools/lib'), { recursive: true })
   for (const libFile of [
@@ -24,6 +39,14 @@ function makeFixture() {
     'evaluation-plan.mjs',
     'q4-return-band.mjs',
     'biaotai-public-issuance.mjs',
+    'hybrid-quadrant-selection.mjs',
+    'research-mainline-strategy.mjs',
+    'research-mainline-lineage.mjs',
+    'market-closure.mjs',
+    'forecast-role-stock-codes.mjs',
+    'forecast-role-rendered-text.mjs',
+    'card-font-integrity.mjs',
+    'research-mainline-settlement-profile.mjs',
   ]) {
     fs.copyFileSync(path.join(toolsDir, 'lib', libFile), path.join(podcastDir, 'tools/lib', libFile))
   }
@@ -38,6 +61,15 @@ function run(podcastDir, script, args) {
     cwd: podcastDir,
     encoding: 'utf8',
   })
+}
+
+function mirrorFrozenCalls(podcastDir) {
+  const episodeDir = path.join(podcastDir, 'ep99')
+  const published = JSON.parse(fs.readFileSync(path.join(episodeDir, 'published-calls.json'), 'utf8'))
+  fs.writeFileSync(path.join(episodeDir, 'frozen-calls.json'), `${JSON.stringify({
+    episode: 'EP99',
+    calls: published.calls.filter((call) => call.scored !== false).map((call) => ({ call_id: call.call_id })),
+  })}\n`)
 }
 
 test('freeze preserves decay status and checker blocks a pure q1 profile', (t) => {
@@ -60,6 +92,7 @@ test('freeze preserves decay status and checker blocks a pure q1 profile', (t) =
   assert.equal(frozen.status, 0, frozen.stderr || frozen.stdout)
   const publishedPath = path.join(fixture.podcastDir, 'ep99/published-calls.json')
   const published = JSON.parse(fs.readFileSync(publishedPath, 'utf8'))
+  mirrorFrozenCalls(fixture.podcastDir)
   assert.equal(published.calls[0].source_status, '續訊號・衰退')
   assert.deepEqual(published.calls[0].issuance_qualifiers, [DECAY_QUALIFIER])
 
@@ -188,6 +221,7 @@ function issuanceFixture(t, { threshold, invalidation } = {}) {
   fs.writeFileSync(path.join(fixture.podcastDir, 'ep99/下週族群風向/EP99-下週族群風向.html'), html)
   const frozen = run(fixture.podcastDir, 'freeze-published-calls.mjs', ['ep99'])
   assert.equal(frozen.status, 0, frozen.stderr || frozen.stdout)
+  mirrorFrozenCalls(fixture.podcastDir)
 
   const contract = {
     schema_version: 'forecast-contracts-v2',

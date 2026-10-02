@@ -17,10 +17,13 @@ import {
   recordingTextCorrectionAuthoritySetSha256,
   recordingTextCorrectionReviewSubjectSha256,
 } from './lib/recording-text-correction-chain.mjs'
+import { freezeBoundMethods } from './lib/bound-method-snapshots.mjs'
 
 const sourceTool = path.join(import.meta.dirname, 'bind-recording.mjs')
 const sourceChainHelper = path.join(import.meta.dirname, 'lib', 'recording-adaptation-chain.mjs')
 const sourceTextCorrectionHelper = path.join(import.meta.dirname, 'lib', 'recording-text-correction-chain.mjs')
+const sourceMethodSnapshots = path.join(import.meta.dirname, 'lib', 'bound-method-snapshots.mjs')
+const sourceMethodRoles = path.join(import.meta.dirname, 'lib', 'bound-method-roles.mjs')
 
 function stableJson(value) {
   if (Array.isArray(value)) return `[${value.map(stableJson).join(',')}]`
@@ -49,6 +52,8 @@ function makeFixture(t) {
   fs.copyFileSync(sourceTool, path.join(toolsDir, 'bind-recording.mjs'))
   fs.copyFileSync(sourceChainHelper, path.join(libDir, 'recording-adaptation-chain.mjs'))
   fs.copyFileSync(sourceTextCorrectionHelper, path.join(libDir, 'recording-text-correction-chain.mjs'))
+  fs.copyFileSync(sourceMethodSnapshots, path.join(libDir, 'bound-method-snapshots.mjs'))
+  fs.copyFileSync(sourceMethodRoles, path.join(libDir, 'bound-method-roles.mjs'))
   fs.writeFileSync(path.join(podcastDir, 'card-format-system.md'), '# canonical card format\n')
   fs.writeFileSync(path.join(epDir, 'draft.md'), '錄音當時的稿\n')
   fs.writeFileSync(path.join(epDir, 'title-and-description.md'), '錄音當時的標題\n')
@@ -102,10 +107,14 @@ function makeFixture(t) {
     anchors = [{ raw: '00:01-00:04', start_seconds: 1, end_seconds: 4 }],
   } = {}) => {
     const currentTargets = collectScopeTargets(scope)
-    const canonicalPath = path.join(podcastDir, 'card-format-system.md')
+    const manifestPath = path.join(epDir, 'cowork/method-snapshots/manifest.json')
+    const boundCard = fs.existsSync(manifestPath)
+      ? JSON.parse(fs.readFileSync(manifestPath, 'utf8')).inputs.find(input => input.role === 'card_format_system') : null
+    const canonicalRel = boundCard?.snapshot_path ?? 'card-format-system.md'
+    const canonicalPath = path.join(podcastDir, canonicalRel)
     const transcriptPath = path.join(epDir, 'transcript.srt')
     const canonicalCardFormat = {
-      rel: 'card-format-system.md',
+      rel: canonicalRel,
       sha256: crypto.createHash('sha256').update(fs.readFileSync(canonicalPath)).digest('hex'),
       bytes: fs.statSync(canonicalPath).size,
     }
@@ -499,6 +508,37 @@ test('合法錄後圖卡轉譯 append receipt、保留原 targets，verify 明�
   assert.match(fixture.all(verified), /錄後圖卡載體轉譯/)
   assert.match(fixture.all(verified), /不代表音檔與卡逐字一致/)
   assert.doesNotMatch(fixture.all(verified), /稿、卡完全綁定|稿與卡全部與錄音當下一致/)
+})
+
+test('EP58+ 圖卡轉譯綁當集方法快照；root 格式更新不使舊集重做，快照損壞仍判紅', t => {
+  const fixture = makeFixture(t)
+  fixture.bind()
+  const methodPath = path.join(fixture.podcastDir, 'card-format-system.md')
+  const bytes = fs.readFileSync(methodPath)
+  const methodSha = crypto.createHash('sha256').update(bytes).digest('hex')
+  fs.mkdirSync(path.join(fixture.epDir, 'cowork'), { recursive: true })
+  const briefPath = path.join(fixture.epDir, 'cowork/brief.research.json')
+  fs.writeFileSync(briefPath, JSON.stringify({ episode: 'ep99', phase: 'research', required_inputs: [{
+    role: 'card_format_system', path: 'card-format-system.md', sha256: methodSha,
+    bytes: bytes.length, producer_lane: 'none',
+  }] }))
+  const briefSha = crypto.createHash('sha256').update(fs.readFileSync(briefPath)).digest('hex')
+  freezeBoundMethods({ podcastDir: fixture.podcastDir, episode: 'ep99', briefSha256: briefSha })
+  fs.writeFileSync(path.join(fixture.epDir, 'cowork/source-freeze.json'), JSON.stringify({
+    schema_version: 'podcast-source-freeze/v1', episode: 'ep99', brief_research_sha256: briefSha,
+  }))
+  fs.writeFileSync(methodPath, '# next episode rules\n')
+  fixture.mutateCards()
+  const accepted = fixture.run(...fixture.acceptArgs)
+  assert.equal(accepted.status, 0, fixture.all(accepted))
+  const binding = JSON.parse(fs.readFileSync(fixture.bindingPath, 'utf8'))
+  const snapshotPath = `ep99/cowork/method-snapshots/${methodSha}.bin`
+  assert.equal(binding.post_record_adaptations[0].canonical_card_format.rel, snapshotPath)
+  assert.equal(fixture.run('--verify').status, 0)
+  fs.writeFileSync(path.join(fixture.podcastDir, snapshotPath), 'tampered\n')
+  const blocked = fixture.run('--verify')
+  assert.notEqual(blocked.status, 0)
+  assert.match(fixture.all(blocked), /METHOD_SNAPSHOT_CORRUPT/u)
 })
 
 test('same-scope revision append 新 receipt 並 hash-link 前一筆，原 targets 與舊 receipt 不改', (t) => {

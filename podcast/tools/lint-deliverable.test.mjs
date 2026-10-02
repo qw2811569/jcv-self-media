@@ -1,11 +1,13 @@
 #!/usr/bin/env node
 import assert from 'node:assert/strict'
-import { mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import crypto from 'node:crypto'
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { spawnSync } from 'node:child_process'
 import test, { after } from 'node:test'
+import { freezeBoundMethods } from './lib/bound-method-snapshots.mjs'
 
 const toolsDir = path.dirname(fileURLToPath(import.meta.url))
 const linter = path.join(toolsDir, 'lint-deliverable.mjs')
@@ -18,13 +20,100 @@ const DISCLAIMER = '<div>非投資建議</div>\n'
 
 function lint(name, body, profile = 'card') {
   const file = path.join(workDir, name)
-  writeFileSync(file, body + DISCLAIMER)
+  const historical = /\bep(\d+)\b/i.exec(name)
+  writeFileSync(file, body + (profile === 'podcast' && (!historical || Number(historical[1]) >= 55) ? '' : DISCLAIMER))
   const run = spawnSync('node', [linter, file, '--profile', profile], { encoding: 'utf8' })
   return { status: run.status, out: `${run.stdout}${run.stderr}` }
 }
 
 const dateErrors = (out) =>
   out.split('\n').filter((l) => l.includes('[日期]')).map((l) => l.replace(/^.*\[日期\] /, ''))
+
+test('EP55+ 口播零免責通過，加免責被擋；圖卡要求與歷史稿保持', () => {
+  assert.equal(lint('ep55-no-disclaimer.md', '今天聊訂單。', 'podcast').status, 0)
+  assert.equal(lint('ep56-no-disclaimer.md', '今天聊訂單。', 'podcast').status, 0)
+  for (const phrase of ['非投資建議', '不是投資建議', '不構成投資建議']) {
+    const result = lint('ep55-disclaimer.md', phrase, 'podcast')
+    assert.equal(result.status, 1)
+    assert.match(result.out, /免責.*節目描述/u)
+  }
+  assert.equal(lint('ep54-old.md', '今天聊訂單。', 'podcast').status, 0)
+  assert.equal(lint('card.html', '今天聊訂單。', 'card').status, 0)
+})
+
+test('EP58+ 比喻禁用表讀當集 voice 快照；root 增詞不回溯判紅，快照損壞判紅', () => {
+  const podcastDir = path.join(workDir, 'frozen-voice')
+  const episodeDir = path.join(podcastDir, 'ep58')
+  mkdirSync(path.join(episodeDir, 'cowork'), { recursive: true })
+  const profile = path.join(podcastDir, 'voice-profile-奎叔.md')
+  writeFileSync(profile, '# Voice\n已用過禁用表: 舊鐘聲(EP20 用)\n')
+  const sha = (file) => crypto.createHash('sha256').update(readFileSync(file)).digest('hex')
+  const researchBrief = path.join(episodeDir, 'cowork/brief.research.json')
+  writeFileSync(researchBrief, JSON.stringify({ episode: 'ep58', phase: 'research', required_inputs: [{
+    role: 'voice_profile', path: 'voice-profile-奎叔.md', sha256: sha(profile),
+    bytes: statSync(profile).size, producer_lane: 'none',
+  }] }))
+  const briefSha = sha(researchBrief)
+  freezeBoundMethods({ podcastDir, episode: 'ep58', briefSha256: briefSha })
+  writeFileSync(path.join(episodeDir, 'cowork/source-freeze.json'), JSON.stringify({
+    schema_version: 'podcast-source-freeze/v1', episode: 'ep58', brief_research_sha256: briefSha,
+  }))
+  writeFileSync(profile, '# Voice\n已用過禁用表: 舊鐘聲(EP20 用) · 新鐘聲(EP57 用)\n')
+  const draft = path.join(episodeDir, 'draft.md')
+  const run = (body) => {
+    writeFileSync(draft, body)
+    const result = spawnSync(process.execPath, [linter, draft, '--profile', 'podcast'], { encoding: 'utf8' })
+    return { status: result.status, output: `${result.stdout}${result.stderr}` }
+  }
+  assert.equal(run('今天的新鐘聲值得留意。\n').status, 0)
+  const oldTerm = run('今天的舊鐘聲值得留意。\n')
+  assert.equal(oldTerm.status, 1)
+  assert.match(oldTerm.output, /舊比喻.*舊鐘聲/u)
+  const manifest = JSON.parse(readFileSync(path.join(episodeDir, 'cowork/method-snapshots/manifest.json')))
+  const snapshot = manifest.inputs.find(input => input.role === 'voice_profile')
+  writeFileSync(path.join(podcastDir, snapshot.snapshot_path), '# corrupted\n')
+  const blocked = run('今天的新鐘聲值得留意。\n')
+  assert.notEqual(blocked.status, 0)
+  assert.match(blocked.output, /METHOD_SNAPSHOT_CORRUPT/u)
+})
+
+test('EP55+ 最終交付 linter 同步口吻裁示，不把 Cowork 已放行的自然用詞重新擋下', () => {
+  for (const phrase of ['老實說', '坦白講']) {
+    const current = lint(`ep55-${phrase}.md`, `${phrase}，訂單增加。\n`, 'podcast')
+    assert.equal(current.status, 0, current.out)
+    assert.doesNotMatch(current.out, /§13.5B框架開場/u)
+    const historical = lint(`ep54-${phrase}.md`, `${phrase}，訂單增加。\n`, 'podcast')
+    assert.match(historical.out, /§13.5B框架開場/u)
+  }
+  for (const phrase of ['先講清楚', '醜話講在前面', '一句話版本']) {
+    assert.match(lint(`ep55-${phrase}.md`, `${phrase}，訂單增加。\n`, 'podcast').out, /§13.5B框架開場/u)
+  }
+})
+
+test('共用破折號規則在真 linter 會攔公開雙破折號，單個 dash 保留舊行為', () => {
+  for (const profile of ['podcast', 'card', 'report']) {
+    const bad = lint(`dash-${profile}.md`, '訂單——交貨。\n', profile)
+    assert.equal(bad.status, 1)
+    assert.match(bad.out, /\[破折號\] ——/u)
+    assert.equal(lint(`single-${profile}.md`, '訂單—交貨。\n', profile).status, 0)
+  }
+})
+
+test('同一行 lint-ignore 起訖不吃掉之後公開全文；註解旁的公開文字仍檢查', () => {
+  for (const ignored of [
+    '<!-- lint-ignore-start -->內部——備查<!-- lint-ignore-end -->',
+    '<!-- lint-ignore-start -->\n內部——備查\n<!-- lint-ignore-end -->',
+    '<!-- 內部——備查 -->',
+  ]) {
+    const bad = lint('ignore-boundary.md', `${ignored}\n公開——內容。\n`, 'podcast')
+    assert.equal(bad.status, 1)
+    assert.match(bad.out, /\[破折號\] ——/u)
+    assert.doesNotMatch(bad.out, /免責.*缺/u)
+    assert.equal(lint('ignore-valid.md', `${ignored}\n公開內容。\n`, 'podcast').status, 0)
+  }
+  assert.match(lint('inline-visible.md', '<!-- 內部 -->公開——內容。\n', 'podcast').out, /\[破折號\]/u)
+  assert.match(lint('unclosed-ignore.md', '<!-- lint-ignore-start -->\n', 'podcast').out, /\[內部邊界\]/u)
+})
 
 // 規則 6 的合約：中英兩種星期都合法，都要依日期重算。
 // 依據 card-format-system.md §E.1（`(Thu)`／`(Fri)`／`星期四` 三種都列為合法，
@@ -180,6 +269,22 @@ for (const [index, copy] of ALLOWED_DATA_BOUNDARIES.entries()) {
     assert.doesNotMatch(r.out, /\[自保話術\]/, r.out)
   })
 }
+
+test('EP51 起 Podcast 同一句雙重否定必擋', () => {
+  const r = lint('ep51-double-negation.md', '這不是我的持股績效，也不是等權投資組合。', 'podcast')
+  assert.notEqual(r.status, 0, r.out)
+  assert.match(r.out, /\[雙重否定\]/, r.out)
+})
+
+test('Podcast 正面直述與單一必要邊界放行', () => {
+  const r = lint(
+    'ep51-positive-copy.md',
+    '這是固定追蹤池，持股績效跟等權組合分開算。9 月 2 日跌幅另計。',
+    'podcast',
+  )
+  assert.equal(r.status, 0, r.out)
+  assert.doesNotMatch(r.out, /\[雙重否定\]/, r.out)
+})
 
 test('§13B 內部 HTML 註解不算公開自保話術', () => {
   const r = lint(

@@ -11,13 +11,13 @@ import {
   runRecordingMarketPackRefresh,
 } from './refresh-recording-market-pack.mjs'
 
-function fixture(t, { slotType = 'fri', airDate = '2026-08-21' } = {}) {
+function fixture(t, { slotType = 'fri', airDate = '2026-08-21', episode = 48 } = {}) {
   const podcastDir = fs.mkdtempSync(path.join(os.tmpdir(), 'recording-refresh-'))
   t.after(() => fs.rmSync(podcastDir, { recursive: true, force: true }))
   fs.mkdirSync(path.join(podcastDir, 'tools'), { recursive: true })
   fs.writeFileSync(path.join(podcastDir, 'tools', 'collect-market-pack.mjs'), '// fixture\n')
   fs.writeFileSync(path.join(podcastDir, 'tools', 'check-market-pack.mjs'), '// fixture\n')
-  const episodeDir = path.join(podcastDir, 'ep99')
+  const episodeDir = path.join(podcastDir, `ep${episode}`)
   fs.mkdirSync(episodeDir, { recursive: true })
   const canonical = path.join(episodeDir, 'recording-market-pack.json')
   const old = `${JSON.stringify({ old: 'fallback-canonical' }, null, 2)}\n`
@@ -28,8 +28,8 @@ function fixture(t, { slotType = 'fri', airDate = '2026-08-21' } = {}) {
     canonical,
     old,
     loadContract: () => ({
-      episode: 99,
-      episodeArg: 'ep99',
+      episode,
+      episodeArg: `ep${episode}`,
       slotType,
       registry: { air_date: airDate },
     }),
@@ -39,7 +39,7 @@ function fixture(t, { slotType = 'fri', airDate = '2026-08-21' } = {}) {
 function pack({ fallback = false, asOf = '2026-08-21' } = {}) {
   return {
     schema_version: 'market-pack/v1',
-    episode: 99,
+    episode: 48,
     as_of: asOf,
     extensions: {
       recording_freshness: {
@@ -81,6 +81,24 @@ test('週起點由完整 ISO 日期交 datetime 計算，不手算 epoch', () =>
   assert.throws(() => mondayOf('2026-02-30'), /不是有效 YYYY-MM-DD/)
 })
 
+test('EP53+ 17:15 舊排程不抓料、不覆寫已交接 pack，也不與尚未交接的 raw-first 搶 writer', (t) => {
+  for (const consumed of [false, true]) {
+    const f = fixture(t, { episode: 54, airDate: '2026-09-11' })
+    if (consumed) {
+      fs.mkdirSync(path.join(f.episodeDir, 'cowork'))
+      fs.writeFileSync(path.join(f.episodeDir, 'cowork/brief.research.json'), 'frozen brief')
+    }
+    const result = runRecordingMarketPackRefresh({
+      podcastDir: f.podcastDir, today: '2026-09-11', loadContract: f.loadContract,
+      execute: () => assert.fail('raw-first 不得被舊 refresh 重抓'),
+    })
+    assert.equal(result.exitCode, 0)
+    assert.equal(result.witness.status, 'SKIPPED_RAW_FIRST_OWNER')
+    assert.equal(fs.readFileSync(f.canonical, 'utf8'), f.old)
+    assert.equal(fs.readdirSync(f.episodeDir).some((name) => name.startsWith('.recording-refresh-')), false)
+  }
+})
+
 test('17:15 seam 強制 collect --recording → checker --profile recording → 完整當日 pack 才取代 canonical', (t) => {
   const f = fixture(t)
   const fake = fakeExecutor()
@@ -102,7 +120,7 @@ test('17:15 seam 強制 collect --recording → checker --profile recording → 
   ])
   const collectArgs = fake.calls[0].args
   assert.deepEqual(collectArgs.slice(1, 6), [
-    '--episode', 'ep99', '--week', '2026-08-17', '--recording',
+    '--episode', 'ep48', '--week', '2026-08-17', '--recording',
   ])
   assert.equal(path.dirname(collectArgs[collectArgs.indexOf('--out') + 1]), f.episodeDir)
   assert.deepEqual(fake.calls[1].args.slice(-4), [

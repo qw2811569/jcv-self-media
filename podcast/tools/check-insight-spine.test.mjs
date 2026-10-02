@@ -167,9 +167,10 @@ function output(result) {
   return `${result.stdout}\n${result.stderr}`
 }
 
-test('positive：brief pointers、因果鏈、反方、falsifier、ordering 與 must-say 全通過', (t) => {
+test('positive：重要內容完整即通過，正文不需要 MUST-SAY 標籤', (t) => {
   const f = fixture(t)
   const result = f.run()
+  assert.doesNotMatch(fs.readFileSync(path.join(f.episodeDir, 'draft.md'), 'utf8'), /MUST-SAY/iu)
   assert.equal(result.status, 0, output(result))
   assert.match(result.stdout, /^PASS: EP49 insight spine 通過/mu)
   assert.match(result.stdout, /brief pointers 無雙 truth/u)

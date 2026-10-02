@@ -6,6 +6,7 @@ import { spawnSync } from 'node:child_process'
 import test from 'node:test'
 
 import { currentDraftSha256 } from './lib/script-focus.mjs'
+import { firstSegmentVisibleText } from './check-recording-ready.mjs'
 
 const GATE = path.join(import.meta.dirname, 'check-recording-ready.mjs')
 const TYPE_SOURCE = path.join(import.meta.dirname, 'episode-types.json')
@@ -27,7 +28,7 @@ function substantiveText(label) {
 function makeFixture(slotType, episodeOverride = null) {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'recording-ready-'))
   const episodeArg = episodeOverride === null
-    ? (slotType === 'wed' ? 'ep100' : 'ep101')
+    ? (slotType === 'wed' ? 'ep55' : 'ep56')
     : `ep${episodeOverride}`
   const episode = Number(episodeArg.slice(2))
   const airDate = slotType === 'wed' ? '2026-08-26' : '2026-08-28'
@@ -77,9 +78,9 @@ function makeFixture(slotType, episodeOverride = null) {
     draftFile,
     `# EP${episode} 口播稿\n\n${headings.map((heading, index) => {
       const content = index === 0
-        ? `這份盤勢截至 ${slotType === 'wed' ? '8月25日' : '8月27日'}，不含今天這個播出日。`
+        ? `${slotType === 'wed' && episode >= 51 ? '本週族群榜先點代表股，再收斂市場結構。' : ''}這份盤勢截至 ${slotType === 'wed' ? '8月25日' : '8月27日'}，不含今天這個播出日。`
         : index === 1 && episode >= 51
-          ? '<!-- script-focus:topic=episode-focus role=main-thesis -->\n內容焦點要先講出下一個驗證點。'
+          ? `${slotType === 'wed' ? '每週對帳單先回收固定追蹤池。\n' : ''}<!-- script-focus:topic=episode-focus role=main-thesis -->\n內容焦點要先講出下一個驗證點。`
           : '內容'
       return `## ${heading}\n\n${content}\n`
     }).join('\n')}`,
@@ -156,6 +157,17 @@ if (fs.existsSync(path.join(process.cwd(), '.friday-events-block'))) {
   process.exit(1)
 }
 console.log('PASS Friday events stub')
+`)
+
+  writeTool(path.join(toolsDir, 'prepare-industry-map-week.mjs'), `
+import fs from 'node:fs'
+import path from 'node:path'
+if (!process.argv.includes('--check')) process.exit(8)
+if (fs.existsSync(path.join(process.cwd(), '.industry-map-block'))) {
+  console.log('BLOCK series progress or weekly momentum incomplete')
+  process.exit(1)
+}
+console.log('PASS industry map series stub')
 `)
 
   writeTool(path.join(toolsDir, 'check-editorial-intake.mjs'), `
@@ -244,7 +256,17 @@ test('缺圖卡、shorts 與錄後檔案仍可 READY', (t) => {
 
   const child = runGate(fixture)
   assert.equal(child.status, 0, child.stderr || child.stdout)
-  assert.match(child.stdout, /^READY EP100 slot=wed/m)
+  assert.match(child.stdout, /^READY EP55 slot=wed/m)
+})
+
+test('EP59+ 缺當版交付與口吻雙簽不可回退舊編輯路徑', (t) => {
+  const fixture = makeFixture('wed', 59)
+  cleanup(t, fixture.root)
+
+  const child = runGate(fixture)
+  assert.equal(child.status, 1, child.stderr || child.stdout)
+  assert.match(child.stdout, /^BLOCKED EP59 slot=wed/m)
+  assert.match(child.stdout, /EP59\+ 缺當版 Code 交付與口吻候選雙簽/u)
 })
 
 test('EP51 起 script focus contract 已接進唯一錄音出口；EP50 不倒打', (t) => {
@@ -253,7 +275,7 @@ test('EP51 起 script focus contract 已接進唯一錄音出口；EP50 不倒�
   fs.unlinkSync(path.join(missingContract.episodeDir, 'script-focus-contract.json'))
   let child = runGate(missingContract)
   assert.equal(child.status, 1, child.stderr || child.stdout)
-  assert.match(child.stdout, /^BLOCKED EP100 slot=wed/m)
+  assert.match(child.stdout, /^BLOCKED EP55 slot=wed/m)
   assert.match(child.stdout, /EP51 起錄音前必填/u)
 
   const repeatedWithoutRole = makeFixture('wed')
@@ -274,6 +296,44 @@ test('EP51 起 script focus contract 已接進唯一錄音出口；EP50 不倒�
   assert.match(child.stdout, /^READY EP50 slot=wed/m)
 })
 
+test('EP51+ Wednesday 產業地圖系列 gate 已接進唯一錄音出口；Friday 不誤傷', (t) => {
+  const wed = makeFixture('wed')
+  cleanup(t, wed.root)
+  fs.writeFileSync(path.join(wed.root, '.industry-map-block'), '1\n')
+  let child = runGate(wed)
+  assert.equal(child.status, 1, child.stderr || child.stdout)
+  assert.match(child.stdout, /prepare-industry-map-week\.mjs 未通過/u)
+  assert.match(child.stdout, /series progress or weekly momentum incomplete/u)
+
+  const friday = makeFixture('fri')
+  cleanup(t, friday.root)
+  fs.writeFileSync(path.join(friday.root, '.industry-map-block'), '1\n')
+  child = runGate(friday)
+  assert.equal(child.status, 0, child.stderr || child.stdout)
+  assert.match(child.stdout, /^READY EP56 slot=fri/m)
+})
+
+test('EP51+ Wednesday 缺本週族群榜或每週對帳單必須 BLOCKED；EP50 不倒打', (t) => {
+  for (const [label, phrase, expected] of [
+    ['sector-board', '本週族群榜先點代表股，再收斂市場結構。', /第一段缺週三固定單元「本週族群榜」/u],
+    ['scorecard', '每週對帳單先回收固定追蹤池。', /第二段缺週三固定單元「每週對帳單」/u],
+  ]) {
+    const fixture = makeFixture('wed')
+    cleanup(t, fixture.root)
+    const file = path.join(fixture.episodeDir, 'draft.md')
+    fs.writeFileSync(file, fs.readFileSync(file, 'utf8').replace(phrase, ''))
+    const child = runGate(fixture)
+    assert.equal(child.status, 1, `${label}\n${child.stderr || child.stdout}`)
+    assert.match(child.stdout, expected, label)
+  }
+
+  const legacy = makeFixture('wed', 50)
+  cleanup(t, legacy.root)
+  const child = runGate(legacy)
+  assert.equal(child.status, 0, child.stderr || child.stdout)
+  assert.match(child.stdout, /^READY EP50 slot=wed/m)
+})
+
 test('壞圖卡、selection、shorts 與 visual signoff 也不得污染錄音 gate', (t) => {
   const fixture = makeFixture('fri')
   cleanup(t, fixture.root)
@@ -287,7 +347,7 @@ test('壞圖卡、selection、shorts 與 visual signoff 也不得污染錄音 ga
 
   const child = runGate(fixture)
   assert.equal(child.status, 0, child.stderr || child.stdout)
-  assert.match(child.stdout, /^READY EP101 slot=fri/m)
+  assert.match(child.stdout, /^READY EP56 slot=fri/m)
 })
 
 test('缺 draft.md 必須 BLOCKED', (t) => {
@@ -297,7 +357,7 @@ test('缺 draft.md 必須 BLOCKED', (t) => {
 
   const child = runGate(fixture)
   assert.equal(child.status, 1, child.stderr || child.stdout)
-  assert.match(child.stdout, /^BLOCKED EP100 slot=wed/m)
+  assert.match(child.stdout, /^BLOCKED EP55 slot=wed/m)
   assert.match(child.stdout, /缺 draft\.md/)
 })
 
@@ -354,7 +414,7 @@ test('late-start 可用已驗 air-date recording pack 後補第一段當日市�
   fs.writeFileSync(file, draft)
   const child = runGate(fixture)
   assert.equal(child.status, 0, child.stderr || child.stdout)
-  assert.match(child.stdout, /^READY EP101 slot=fri/m)
+  assert.match(child.stdout, /^READY EP56 slot=fri/m)
 })
 
 test('air-date 市場口播缺 pack、pack 日期錯或 checker 紅都必須 BLOCKED', (t) => {
@@ -372,7 +432,7 @@ test('air-date 市場口播缺 pack、pack 日期錯或 checker 紅都必須 BLO
       const pack = JSON.parse(fs.readFileSync(file, 'utf8'))
       pack.episode = 999
       writeJson(file, pack)
-    }, /recording-market-pack\.json\.episode 必須是 101/u],
+    }, /recording-market-pack\.json\.episode 必須是 56/u],
     ['wrong-breadth-with-decoy', (fixture) => {
       const file = path.join(fixture.episodeDir, 'draft.md')
       fs.writeFileSync(file, fs.readFileSync(file, 'utf8').replace(
@@ -424,7 +484,7 @@ test('未採 air-date 廣度時，recording pack 缺失或損壞不得污染 REA
     mutate(fixture)
     const child = runGate(fixture)
     assert.equal(child.status, 0, child.stderr || child.stdout)
-    assert.match(child.stdout, /^READY EP101 slot=fri/m)
+    assert.match(child.stdout, /^READY EP56 slot=fri/m)
   }
 })
 
@@ -439,7 +499,7 @@ test('frozen 廣度明說不含今天時，不得誤觸損壞的 air-date pack',
   ))
   const child = runGate(fixture)
   assert.equal(child.status, 0, child.stderr || child.stdout)
-  assert.match(child.stdout, /^READY EP101 slot=fri/m)
+  assert.match(child.stdout, /^READY EP56 slot=fri/m)
 })
 
 test('無關的事件個股日期不得誤觸 air-date breadth pack', (t) => {
@@ -453,7 +513,7 @@ test('無關的事件個股日期不得誤觸 air-date breadth pack', (t) => {
   ))
   const child = runGate(fixture)
   assert.equal(child.status, 0, child.stderr || child.stdout)
-  assert.match(child.stdout, /^READY EP101 slot=fri/m)
+  assert.match(child.stdout, /^READY EP56 slot=fri/m)
 })
 
 test('提到今天廣度卻沒明講 breadth-only opt-in 與 frozen 產業窗必須 BLOCKED', (t) => {
@@ -539,7 +599,7 @@ test('缺 title-and-description.md 仍可錄音，標題敘述留到錄後', (t)
 
   const child = runGate(fixture)
   assert.equal(child.status, 0, child.stderr || child.stdout)
-  assert.match(child.stdout, /^READY EP100 slot=wed/m)
+  assert.match(child.stdout, /^READY EP55 slot=wed/m)
 })
 
 test('Friday 缺 biaotai scan／卡片仍不擋錄音', (t) => {
@@ -549,7 +609,7 @@ test('Friday 缺 biaotai scan／卡片仍不擋錄音', (t) => {
 
   const child = runGate(fixture)
   assert.equal(child.status, 0, child.stderr || child.stdout)
-  assert.match(child.stdout, /^READY EP101 slot=fri/m)
+  assert.match(child.stdout, /^READY EP56 slot=fri/m)
 })
 
 test('Friday prior event roster／forward register gate 紅必須 BLOCKED', (t) => {
@@ -559,7 +619,7 @@ test('Friday prior event roster／forward register gate 紅必須 BLOCKED', (t) 
 
   const child = runGate(fixture)
   assert.equal(child.status, 1, child.stderr || child.stdout)
-  assert.match(child.stdout, /^BLOCKED EP101 slot=fri/m)
+  assert.match(child.stdout, /^BLOCKED EP56 slot=fri/m)
   assert.match(child.stdout, /prior event roster mismatch/u)
 })
 
@@ -611,7 +671,7 @@ test('研究 memo 的 599／600 字邊界與文件一致', (t) => {
   fs.utimesSync(memo, beforeDebate, beforeDebate)
   child = runGate(exact)
   assert.equal(child.status, 0, child.stderr || child.stdout)
-  assert.match(child.stdout, /^READY EP100 slot=wed/m)
+  assert.match(child.stdout, /^READY EP55 slot=wed/m)
 })
 
 test('把資料倉庫塞進研究 memo 必須 BLOCKED', (t) => {
@@ -708,7 +768,7 @@ test('recording market pack 法人 fallback 誠實分層後不延後錄音', (t)
 
   const child = runGate(fixture)
   assert.equal(child.status, 0, child.stderr || child.stdout)
-  assert.match(child.stdout, /^READY EP101 slot=fri/m)
+  assert.match(child.stdout, /^READY EP56 slot=fri/m)
 })
 
 test('recording market pack draft 不是錄音 blocker', (t) => {
@@ -718,7 +778,7 @@ test('recording market pack draft 不是錄音 blocker', (t) => {
 
   const child = runGate(fixture)
   assert.equal(child.status, 0, child.stderr || child.stdout)
-  assert.match(child.stdout, /^READY EP100 slot=wed/m)
+  assert.match(child.stdout, /^READY EP55 slot=wed/m)
 })
 
 test('episode-types 把 release producer 漂入 Wed recording lane 必須 BLOCKED', (t) => {
@@ -731,7 +791,7 @@ test('episode-types 把 release producer 漂入 Wed recording lane 必須 BLOCKE
 
   const child = runGate(fixture)
   assert.equal(child.status, 1, child.stderr || child.stdout)
-  assert.match(child.stdout, /^BLOCKED EP100 slot=wed/m)
+  assert.match(child.stdout, /^BLOCKED EP55 slot=wed/m)
   assert.match(child.stdout, /recording producer ids 必須與 checker mapping exact equality/)
   assert.match(child.stdout, /未接 checker：sectorBoard/)
 })
@@ -751,7 +811,7 @@ test('hostile mutation：Fri type 新增 recording producer，direct gate 必須
 
   const child = runGate(fixture)
   assert.equal(child.status, 1, child.stderr || child.stdout)
-  assert.match(child.stdout, /^BLOCKED EP101 slot=fri/m)
+  assert.match(child.stdout, /^BLOCKED EP56 slot=fri/m)
   assert.match(child.stdout, /recording producer ids 必須與 checker mapping exact equality/)
   assert.match(child.stdout, /未接 checker：futureRecordingProducer/)
 })
@@ -766,7 +826,7 @@ test('hostile mutation：Fri 既有 producer 漂出 recording lane 也必須 fai
 
   const child = runGate(fixture)
   assert.equal(child.status, 1, child.stderr || child.stdout)
-  assert.match(child.stdout, /^BLOCKED EP101 slot=fri/m)
+  assert.match(child.stdout, /^BLOCKED EP56 slot=fri/m)
   assert.match(child.stdout, /recording producer ids 必須與 checker mapping exact equality/)
   assert.match(child.stdout, /checker mapping 無對應 recording producer：revealDaily/)
 })
@@ -782,7 +842,7 @@ test('recording market pack canonical 不得影響錄音判定', (t) => {
 
   const child = runGate(fixture)
   assert.equal(child.status, 0, child.stderr || child.stdout)
-  assert.match(child.stdout, /^READY EP100 slot=wed/m)
+  assert.match(child.stdout, /^READY EP55 slot=wed/m)
 })
 
 test('較早的 recording pack 可留作資料，不延後錄音', (t) => {
@@ -797,7 +857,7 @@ test('較早的 recording pack 可留作資料，不延後錄音', (t) => {
 
   const child = runGate(fixture)
   assert.equal(child.status, 0, child.stderr || child.stdout)
-  assert.match(child.stdout, /^READY EP101 slot=fri/m)
+  assert.match(child.stdout, /^READY EP56 slot=fri/m)
 })
 
 test('壞掉的必要 JSON 必須 BLOCKED', (t) => {
@@ -817,7 +877,7 @@ test('release audience checker 紅不得污染錄音 gate', (t) => {
 
   const child = runGate(fixture)
   assert.equal(child.status, 0, child.stderr || child.stdout)
-  assert.match(child.stdout, /^READY EP100 slot=wed/m)
+  assert.match(child.stdout, /^READY EP55 slot=wed/m)
 })
 
 test('draft lint 紅必須 BLOCKED', (t) => {
@@ -836,7 +896,7 @@ test('draft 三段 heading 缺漏或順序錯必須 BLOCKED', (t) => {
   cleanup(t, fixture.root)
   fs.writeFileSync(
     path.join(fixture.episodeDir, 'draft.md'),
-    '# EP101 口播稿\n\n## 第二段 · 開獎\n\n內容\n\n## 第三段 · 持倉\n\n內容\n',
+    '# EP56 口播稿\n\n## 第二段 · 開獎\n\n內容\n\n## 第三段 · 持倉\n\n內容\n',
   )
 
   const child = runGate(fixture)
@@ -852,20 +912,21 @@ test('週三第二段接受「追蹤清單」heading alias', (t) => {
 
   const child = runGate(fixture)
   assert.equal(child.status, 0, child.stderr || child.stdout)
-  assert.match(child.stdout, /^READY EP100 slot=wed/m)
+  assert.match(child.stdout, /^READY EP55 slot=wed/m)
 })
 
-test('第一段超過 900 字必須 BLOCKED', (t) => {
-  const fixture = makeFixture('wed')
-  cleanup(t, fixture.root)
-  fs.writeFileSync(
-    path.join(fixture.episodeDir, 'draft.md'),
-    `# EP100 口播稿\n\n## 第一段 · 大盤週報\n${'市場劇本不是數據流水帳。'.repeat(100)}\n\n## 第二段 · 追蹤名單\n內容\n\n## 第三段 · 持倉\n內容\n`,
-  )
-
-  const child = runGate(fixture)
-  assert.equal(child.status, 1, child.stderr || child.stdout)
-  assert.match(child.stdout, /draft\.md 第一段約 .*超過錄音上限 900 字/)
+test('週三與週五第一段超過900字仍可錄，沒有MUST-SAY標籤也不擋', (t) => {
+  for (const slot of ['wed', 'fri']) {
+    const fixture = makeFixture(slot)
+    cleanup(t, fixture.root)
+    const file = path.join(fixture.episodeDir, 'draft.md')
+    const draft = fs.readFileSync(file, 'utf8')
+    assert.doesNotMatch(draft, /MUST-SAY/u)
+    fs.writeFileSync(file, draft.replace('## 第二段', `${'本週的價格與廣度要一起看。'.repeat(200)}\n\n## 第二段`))
+    const child = runGate(fixture)
+    assert.equal(child.status, 0, child.stderr || child.stdout)
+    assert.match(child.stdout, /^READY /m)
+  }
 })
 
 test('第一段字數只算可見口播，不把 HTML 註解與 fenced notes 算進去', (t) => {
@@ -873,15 +934,15 @@ test('第一段字數只算可見口播，不把 HTML 註解與 fenced notes 算
   cleanup(t, fixture.root)
   fs.writeFileSync(
     path.join(fixture.episodeDir, 'draft.md'),
-    `# EP100 口播稿\n\n## 第一段 · 大盤週報\n這份盤勢截至 8月25日，不含今天這個播出日。市場答案與驗證點。\n<!-- ${'內部來源註解'.repeat(200)} -->\n\`\`\`json\n${'內部資料'.repeat(300)}\n\`\`\`\n\n## 第二段 · 追蹤清單\n<!-- script-focus:topic=episode-focus role=main-thesis -->\n內容焦點要先講出下一個驗證點。\n\n## 第三段 · 持倉\n內容\n`,
+    `# EP55 口播稿\n\n## 第一段 · 大盤週報\n這份盤勢截至 8月25日，不含今天這個播出日。本週族群榜交代市場答案與驗證點。\n<!-- ${'內部來源註解'.repeat(200)} -->\n\`\`\`json\n${'內部資料'.repeat(300)}\n\`\`\`\n\n## 第二段 · 追蹤清單\n每週對帳單先回收固定追蹤池。\n<!-- script-focus:topic=episode-focus role=main-thesis -->\n內容焦點要先講出下一個驗證點。\n\n## 第三段 · 持倉\n內容\n`,
   )
 
   const child = runGate(fixture)
   assert.equal(child.status, 0, child.stderr || child.stdout)
-  assert.match(child.stdout, /^READY EP100 slot=wed/m)
+  assert.match(child.stdout, /^READY EP55 slot=wed/m)
 })
 
-test('第一段 900 字上限從 EP50 生效，不回溯阻擋已錄舊集', (t) => {
+test('舊集長第一段不回溯新增篇幅限制', (t) => {
   const fixture = makeFixture('wed', 49)
   cleanup(t, fixture.root)
   fs.writeFileSync(
@@ -895,19 +956,23 @@ test('第一段 900 字上限從 EP50 生效，不回溯阻擋已錄舊集', (t)
 })
 
 // 以下四支是 heading 假綠的 regression。舊版 draft.indexOf(token) 讓正文、
-// 第一段自己的標題、子標題與註解掉的標題都能當段落切點，第一段字數上限形同虛設。
+// 第一段自己的標題、子標題與註解掉的標題都能當段落切點，市場段落資料檢查會讀錯範圍；取消時間上限後仍守住真實邊界。
 test('正文先提到後段 token，不得被當成段落切點', (t) => {
   const fixture = makeFixture('wed')
   cleanup(t, fixture.root)
   fs.writeFileSync(
     path.join(fixture.episodeDir, 'draft.md'),
-    '# EP100 口播稿\n\n## 第一段 · 大盤週報\n\n追蹤名單那段等一下講，持倉放到最後。\n'
+    '# EP55 口播稿\n\n## 第一段 · 大盤週報\n\n追蹤名單那段等一下講，持倉放到最後。\n'
       + `${'市場劇本不是數據流水帳。'.repeat(100)}\n\n## 第二段 · 追蹤名單\n內容\n\n## 第三段 · 持倉\n內容\n`,
   )
 
   const child = runGate(fixture)
   assert.equal(child.status, 1, child.stderr || child.stdout)
-  assert.match(child.stdout, /draft\.md 第一段約 \d+ 字，超過錄音上限 900 字/)
+  const types = JSON.parse(fs.readFileSync(TYPE_SOURCE, 'utf8')).types
+  const registry = JSON.parse(fs.readFileSync(path.join(fixture.root, 'episode-registry.json')))
+  const speech = firstSegmentVisibleText({ type: types[registry.episodes[fixture.episodeArg].slot_type] }, fixture.episodeDir)
+  assert.equal((speech.match(/市場劇本不是數據流水帳。/gu) ?? []).length, 100)
+  assert.doesNotMatch(speech, /^## 第二段/m)
 })
 
 test('第一個 heading 自己含後段 token，第一段不得被切成 0 字（EP48 形態）', (t) => {
@@ -915,13 +980,17 @@ test('第一個 heading 自己含後段 token，第一段不得被切成 0 字�
   cleanup(t, fixture.root)
   fs.writeFileSync(
     path.join(fixture.episodeDir, 'draft.md'),
-    '# EP101 口播稿\n\n## 第一段 · 大盤週報＋上週四件事開獎＋下週雷達\n\n'
+    '# EP56 口播稿\n\n## 第一段 · 大盤週報＋上週四件事開獎＋下週雷達\n\n'
       + `${'市場劇本不是數據流水帳。'.repeat(100)}\n\n## 第二段 · 開獎\n內容\n\n## 第三段 · 持倉\n內容\n`,
   )
 
   const child = runGate(fixture)
   assert.equal(child.status, 1, child.stderr || child.stdout)
-  assert.match(child.stdout, /draft\.md 第一段約 \d+ 字，超過錄音上限 900 字/)
+  const types = JSON.parse(fs.readFileSync(TYPE_SOURCE, 'utf8')).types
+  const registry = JSON.parse(fs.readFileSync(path.join(fixture.root, 'episode-registry.json')))
+  const speech = firstSegmentVisibleText({ type: types[registry.episodes[fixture.episodeArg].slot_type] }, fixture.episodeDir)
+  assert.equal((speech.match(/市場劇本不是數據流水帳。/gu) ?? []).length, 100)
+  assert.doesNotMatch(speech, /^## 第二段/m)
 })
 
 test('第一段底下的子標題含後段 token，不得結束母段', (t) => {
@@ -929,14 +998,18 @@ test('第一段底下的子標題含後段 token，不得結束母段', (t) => {
   cleanup(t, fixture.root)
   fs.writeFileSync(
     path.join(fixture.episodeDir, 'draft.md'),
-    '# EP101 口播稿\n\n## 第一段 · 大盤週報\n\n'
+    '# EP56 口播稿\n\n## 第一段 · 大盤週報\n\n'
       + `${'市場劇本不是數據流水帳。'.repeat(50)}\n\n### 上禮拜我盯的四件事，開獎\n\n`
       + `${'市場劇本不是數據流水帳。'.repeat(50)}\n\n## 第二段 · 開獎\n內容\n\n## 第三段 · 持倉\n內容\n`,
   )
 
   const child = runGate(fixture)
   assert.equal(child.status, 1, child.stderr || child.stdout)
-  assert.match(child.stdout, /draft\.md 第一段約 \d+ 字，超過錄音上限 900 字/)
+  const types = JSON.parse(fs.readFileSync(TYPE_SOURCE, 'utf8')).types
+  const registry = JSON.parse(fs.readFileSync(path.join(fixture.root, 'episode-registry.json')))
+  const speech = firstSegmentVisibleText({ type: types[registry.episodes[fixture.episodeArg].slot_type] }, fixture.episodeDir)
+  assert.equal((speech.match(/市場劇本不是數據流水帳。/gu) ?? []).length, 100)
+  assert.doesNotMatch(speech, /^## 第二段/m)
 })
 
 test('三段 token 只出現在正文，不算 canonical heading', (t) => {
@@ -944,7 +1017,7 @@ test('三段 token 只出現在正文，不算 canonical heading', (t) => {
   cleanup(t, fixture.root)
   fs.writeFileSync(
     path.join(fixture.episodeDir, 'draft.md'),
-    '# EP101 口播稿\n\n這集先講大盤週報，再講開獎，最後講持倉。\n',
+    '# EP56 口播稿\n\n這集先講大盤週報，再講開獎，最後講持倉。\n',
   )
 
   const child = runGate(fixture)
@@ -957,14 +1030,18 @@ test('註解掉與 fenced 的 heading 不是段落切點', (t) => {
   cleanup(t, fixture.root)
   fs.writeFileSync(
     path.join(fixture.episodeDir, 'draft.md'),
-    '# EP100 口播稿\n\n## 第一段 · 大盤週報\n\n<!-- ## 第二段 · 追蹤名單 -->\n'
+    '# EP55 口播稿\n\n## 第一段 · 大盤週報\n\n<!-- ## 第二段 · 追蹤名單 -->\n'
       + '```markdown\n## 第二段 · 追蹤清單\n```\n'
       + `${'市場劇本不是數據流水帳。'.repeat(100)}\n\n## 第二段 · 追蹤名單\n內容\n\n## 第三段 · 持倉\n內容\n`,
   )
 
   const child = runGate(fixture)
   assert.equal(child.status, 1, child.stderr || child.stdout)
-  assert.match(child.stdout, /draft\.md 第一段約 \d+ 字，超過錄音上限 900 字/)
+  const types = JSON.parse(fs.readFileSync(TYPE_SOURCE, 'utf8')).types
+  const registry = JSON.parse(fs.readFileSync(path.join(fixture.root, 'episode-registry.json')))
+  const speech = firstSegmentVisibleText({ type: types[registry.episodes[fixture.episodeArg].slot_type] }, fixture.episodeDir)
+  assert.equal((speech.match(/市場劇本不是數據流水帳。/gu) ?? []).length, 100)
+  assert.doesNotMatch(speech, /^## 第二段/m)
 })
 
 test('4-backtick fence 不得被較短 triple backtick 關閉而讓假 heading READY', (t) => {
@@ -973,7 +1050,7 @@ test('4-backtick fence 不得被較短 triple backtick 關閉而讓假 heading R
   fs.writeFileSync(
     path.join(fixture.episodeDir, 'draft.md'),
     [
-      '# EP100 口播稿',
+      '# EP55 口播稿',
       '',
       '## 第一段 · 大盤週報',
       '',
@@ -993,13 +1070,13 @@ test('4-backtick fence 不得被較短 triple backtick 關閉而讓假 heading R
   assert.match(child.stdout, /draft\.md 第2段缺 canonical heading token：追蹤名單／追蹤清單/)
 })
 
-test('5-backtick fence 不得被較短 4-backtick 關閉而用假 heading 繞過 900 字', (t) => {
+test('5-backtick fence 不得被較短 4-backtick 關閉而用假 heading 提早切段', (t) => {
   const fixture = makeFixture('wed')
   cleanup(t, fixture.root)
   fs.writeFileSync(
     path.join(fixture.episodeDir, 'draft.md'),
     [
-      '# EP100 口播稿',
+      '# EP55 口播稿',
       '',
       '## 第一段 · 大盤週報',
       '',
@@ -1021,7 +1098,11 @@ test('5-backtick fence 不得被較短 4-backtick 關閉而用假 heading 繞過
 
   const child = runGate(fixture)
   assert.equal(child.status, 1, child.stderr || child.stdout)
-  assert.match(child.stdout, /draft\.md 第一段約 \d+ 字，超過錄音上限 900 字/)
+  const types = JSON.parse(fs.readFileSync(TYPE_SOURCE, 'utf8')).types
+  const registry = JSON.parse(fs.readFileSync(path.join(fixture.root, 'episode-registry.json')))
+  const speech = firstSegmentVisibleText({ type: types[registry.episodes[fixture.episodeArg].slot_type] }, fixture.episodeDir)
+  assert.equal((speech.match(/市場劇本不是數據流水帳。/gu) ?? []).length, 100)
+  assert.doesNotMatch(speech, /^## 第二段/m)
 })
 
 test('tilde fence 不得被較短 tilde fence 關閉而讓假 heading READY', (t) => {
@@ -1030,7 +1111,7 @@ test('tilde fence 不得被較短 tilde fence 關閉而讓假 heading READY', (t
   fs.writeFileSync(
     path.join(fixture.episodeDir, 'draft.md'),
     [
-      '# EP101 口播稿',
+      '# EP56 口播稿',
       '',
       '## 第一段 · 大盤週報',
       '',

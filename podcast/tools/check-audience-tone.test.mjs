@@ -14,12 +14,14 @@ import {
   detectEpisodeOutputs,
   expectedHandoffArtifacts,
   findReviewDirectoryViolations,
+  readCanonicalAudienceVersion,
   requiredReviewIds,
   reviewSubjectSha256,
   sha256File,
   validateAudienceBrief,
   validateAudienceSignoff,
 } from './lib/audience-tone-contract.mjs'
+import { freezeBoundMethods } from './lib/bound-method-snapshots.mjs'
 import {
   VOICE_05_REVIEW_SCHEMA,
   Voice05OperationalError,
@@ -132,6 +134,48 @@ function validBrief(podcastDir, episode = 46) {
     },
   }
 }
+
+test('EP58+ audience brief 只認當集方法快照；根規範更新不回溯判紅，快照損壞判紅', t => {
+  const { podcastDir, episodeDir } = fixture(t, 58)
+  const brief = validBrief(podcastDir, 58)
+  assert.equal(validateAudienceBrief(brief, { expectedEpisode: 58, podcastDir }).ok, true)
+  fs.mkdirSync(path.join(episodeDir, 'cowork'), { recursive: true })
+  const inputs = [
+    ['audience_and_tone', 'audience-and-tone.md'],
+    ['voice_profile', 'voice-profile-奎叔.md'],
+    ['card_format_system', 'card-format-system.md'],
+  ].map(([role, sourcePath]) => ({
+    role, path: sourcePath, sha256: sha256File(path.join(podcastDir, sourcePath)),
+    bytes: fs.statSync(path.join(podcastDir, sourcePath)).size, producer_lane: 'none',
+  }))
+  const briefPath = path.join(episodeDir, 'cowork/brief.research.json')
+  fs.writeFileSync(briefPath, JSON.stringify({ episode: 'ep58', phase: 'research', required_inputs: inputs }))
+  const briefSha = sha256File(briefPath)
+  freezeBoundMethods({ podcastDir, episode: 'ep58', briefSha256: briefSha })
+  fs.writeFileSync(path.join(episodeDir, 'cowork/source-freeze.json'), JSON.stringify({
+    schema_version: 'podcast-source-freeze/v1', episode: 'ep58', brief_research_sha256: briefSha,
+  }))
+  fs.writeFileSync(path.join(podcastDir, 'audience-and-tone.md'), '# Audience\n> **CANONICAL · v9.9 · next episode**\n')
+  fs.writeFileSync(path.join(podcastDir, 'voice-profile-奎叔.md'), '# Next voice\n')
+  fs.writeFileSync(path.join(podcastDir, 'card-format-system.md'), '# Next card\n')
+  assert.equal(readCanonicalAudienceVersion(podcastDir, 58), '1.2')
+  assert.deepEqual(currentCanonicalRefs(podcastDir, 58), brief.canonical_refs)
+  assert.equal(validateAudienceBrief(brief, { expectedEpisode: 58, podcastDir }).ok, true)
+  fs.writeFileSync(path.join(episodeDir, 'audience-brief.json'), `${JSON.stringify(brief, null, 2)}\n`)
+  fs.rmSync(path.join(episodeDir, 'recording-binding.json'))
+  fs.rmSync(path.join(episodeDir, 'ep58-逐字稿.md'))
+  const accepted = spawnSync(process.execPath, [cli, 'ep58', '--phase', 'brief', '--podcast-dir', podcastDir], { encoding: 'utf8' })
+  assert.equal(accepted.status, 0, `${accepted.stdout}${accepted.stderr}`)
+  const manifest = JSON.parse(fs.readFileSync(path.join(episodeDir, 'cowork/method-snapshots/manifest.json')))
+  const frozenAudience = manifest.inputs.find(input => input.role === 'audience_and_tone')
+  fs.writeFileSync(path.join(podcastDir, frozenAudience.snapshot_path), '# corrupted\n')
+  const blocked = validateAudienceBrief(brief, { expectedEpisode: 58, podcastDir })
+  assert.equal(blocked.ok, false)
+  assert.match(blocked.errors.join('\n'), /METHOD_SNAPSHOT_CORRUPT/u)
+  const rejected = spawnSync(process.execPath, [cli, 'ep58', '--phase', 'brief', '--podcast-dir', podcastDir], { encoding: 'utf8' })
+  assert.equal(rejected.status, 1, `${rejected.stdout}${rejected.stderr}`)
+  assert.match(`${rejected.stdout}${rejected.stderr}`, /METHOD_SNAPSHOT_CORRUPT/u)
+})
 
 function validCarouselOverride(scope = '每週台股大小事') {
   return {

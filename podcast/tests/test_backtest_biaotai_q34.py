@@ -8,6 +8,7 @@ import unittest
 
 
 MODULE_PATH = Path(__file__).resolve().parents[1] / "tools" / "backtest_biaotai_q34.py"
+FIXTURES_DIR = Path(__file__).resolve().parent / "fixtures"
 SPEC = importlib.util.spec_from_file_location("backtest_biaotai_q34", MODULE_PATH)
 assert SPEC and SPEC.loader
 BACKTEST = importlib.util.module_from_spec(SPEC)
@@ -42,7 +43,16 @@ class Round6AcceptanceTests(unittest.TestCase):
                 }
                 for episode, receipt in self.report["published_q12"].items()
             },
-            BACKTEST.PUBLISHED_Q12_EXPECTED,
+            {
+                "EP40": {
+                    "q1": [],
+                    "q2": ["3231", "6669", "2317"],
+                },
+                "EP42": {
+                    "q1": ["2881"],
+                    "q2": ["2610", "2357", "2006"],
+                },
+            },
         )
         replay = self.report["round6_q1_pool_replay"]
         self.assertEqual(
@@ -62,6 +72,52 @@ class Round6AcceptanceTests(unittest.TestCase):
                 len(replay["EP42"]["q1_removed"]),
             ),
             (11, 15, 6, 2),
+        )
+
+    def test_scanner_rankings_are_not_publication_authority(self) -> None:
+        scans = {
+            episode: BACKTEST.historical_scan(episode)
+            for episode in ("EP40", "EP42")
+        }
+        self.assertEqual(
+            [row["stock_id"] for row in scans["EP40"]["main_ranking"]],
+            ["1402", "2412"],
+        )
+        self.assertEqual(self.report["published_q12"]["EP40"]["q1"], [])
+        self.assertEqual(
+            [row["stock_id"] for row in scans["EP42"]["main_ranking"]],
+            ["2881", "2006", "2845"],
+        )
+        self.assertEqual(
+            self.report["published_q12"]["EP42"]["q1"],
+            ["2881"],
+        )
+
+    def test_unpublished_current_episode_is_not_a_completed_public_sample(self) -> None:
+        for fixture_name in (
+            "biaotai-publication-unpublished-ep46.json",
+            "biaotai-publication-unpublished.json",
+        ):
+            with self.subTest(fixture_name=fixture_name):
+                receipt = BACKTEST.published_q12_receipt(
+                    FIXTURES_DIR / fixture_name
+                )
+                self.assertEqual(receipt, {"q1": [], "q2": []})
+
+    def test_only_scored_quadrant_card_calls_enter_formal_sample(self) -> None:
+        receipt = BACKTEST.published_q12_receipt(
+            FIXTURES_DIR / "biaotai-publication-formal.json"
+        )
+        self.assertEqual(receipt, {"q1": ["1111"], "q2": ["4444"]})
+
+    def test_ep38_q1_uses_exact_legacy_card_and_transcript_evidence(self) -> None:
+        receipt = BACKTEST.published_q12_receipt(
+            BACKTEST.PODCAST_DIR / "ep38" / "published-calls.json"
+        )
+        self.assertEqual(receipt["q1"], ["2884", "2006", "2912"])
+        self.assertEqual(
+            BACKTEST.legacy_q12_published_ids("EP38", 1),
+            ("2884", "2006", "2912"),
         )
 
     def test_three_week_q3_q4_pools_and_b_ranks(self) -> None:

@@ -15,6 +15,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import crypto from 'node:crypto'
+import { supportsOfficialRelay, fetchViaOfficialRelay } from './official-vm-transport.mjs'
 
 const HERE = path.dirname(new URL(import.meta.url).pathname)
 export const podcastDir = path.resolve(HERE, '../..')
@@ -72,6 +73,10 @@ export function freezeRaw(payload) {
 const FETCH_TIMEOUT_MS = 90_000
 const FETCH_ATTEMPTS = 3
 const BACKOFF_MS = [1_000, 3_000]
+// Once the alternate route succeeds, reuse it within this collector process.
+// Otherwise a broken Mac route would cost 90 seconds again for every TPEx URL.
+let preferOfficialRelay = false
+let officialRelayUnavailable = false
 
 // 4xx 是真的錯（日期沒資料、參數打錯），重試只是白跑並打擾官方站；
 // 5xx／408／425／429 與連線層錯誤才值得再試一次。
@@ -126,6 +131,45 @@ async function fetchOfficialOnce(url, cacheKey) {
   }
 }
 
+/**
+ * 日期型 cacheKey 是不是「已經過去的交易日」（過去的官方檔內容不再變，可以重用 cache）。
+ *
+ * 「今天」必須用 Asia/Taipei 算。整條 pipeline 的交易日基準都是台北時間
+ * （collect-market-pack.mjs 的 todayTaipei）；這裡若用 toISOString()（UTC），
+ * 台北 00:00–08:00 之間 UTC 還停在昨天，當天的 cacheKey 就會被判成 historical，
+ * 於是直接吃舊 cache、完全不重抓——盤前補跑最容易中。
+ *
+ * `now` 可注入，否則這個分支只有在台北凌晨那 8 小時才驗得到，測試等於沒有牙。
+ */
+export function isHistoricalCacheKey(cacheKey, now = new Date()) {
+  if (!/\d{8}/.test(cacheKey)) return false
+  const todayTaipeiCompact = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Taipei' })
+    .format(now)
+    .replace(/-/g, '')
+  return !cacheKey.includes(todayTaipeiCompact)
+}
+
+/**
+ * 官方「查無資料」回應：TWSE `stat` 不是 OK（例如「很抱歉，沒有符合條件的資料!」）、
+ * total 為 0、或所有資料表都沒有列。盤後提早抓常常拿到它——不是「真的沒有」，
+ * 是「還沒公布」：EP60 在 16:02 抓到 T86 的空回應寫進 cache，之後每一輪都讀回
+ * 同一份空檔，研究交接連續卡 2 小時 44 分；隔天這個日期 key 變成 historical，
+ * 更會永遠不再重抓。所以查無資料一律不寫 cache，cache 裡讀到也當沒命中重抓。
+ * 寧可多打一次官方站（休市日每次都重抓），也不要把空結果凍結下來。
+ */
+export function isOfficialNoDataResponse(json) {
+  if (Array.isArray(json)) return json.length === 0
+  if (json === null || typeof json !== 'object') return false
+  if (typeof json.stat === 'string' && json.stat.trim().toUpperCase() !== 'OK') return true
+  if (json.total === 0 || json.totalCount === 0 || json.iTotalRecords === 0) return true
+  if (Array.isArray(json.tables)) {
+    return json.tables.every((table) => !Array.isArray(table?.data) || table.data.length === 0)
+  }
+  if (Array.isArray(json.data)) return json.data.length === 0
+  if (Array.isArray(json.aaData)) return json.aaData.length === 0
+  return false
+}
+
 /** 官方 GET。回傳 { json, fromCache }；forceRefresh 仍會把新版寫回 cache 並凍結 raw。 */
 export async function fetchOfficial(url, cacheKey, { maxAgeMs = 6 * 3600_000, forceRefresh = false } = {}) {
   fs.mkdirSync(HTTP_CACHE, { recursive: true })
@@ -134,24 +178,55 @@ export async function fetchOfficial(url, cacheKey, { maxAgeMs = 6 * 3600_000, fo
     const age = Date.now() - fs.statSync(cached).mtimeMs
     // 這層只按 key 判斷 cache；需要防盤後／回溯修訂的 caller 必須用 forceRefresh。
     // 未強制刷新時，日期型歷史 key 視為可重用，非日期型 key 才看 maxAge。
-    const isHistorical = /\d{8}/.test(cacheKey) && !cacheKey.includes(new Date().toISOString().slice(0, 10).replace(/-/g, ''))
+    const isHistorical = isHistoricalCacheKey(cacheKey)
     if (isHistorical || age < maxAgeMs) {
       try {
         const json = JSON.parse(fs.readFileSync(cached, 'utf8'))
-        return { json, fromCache: true, raw_sha256: freezeRaw(json) }
+        if (!isOfficialNoDataResponse(json)) return { json, fromCache: true, raw_sha256: freezeRaw(json) }
+        // 舊版留下的空回應：當沒命中，往下重抓。
       } catch { /* 壞檔就重抓 */ }
     }
   }
   let json
   let lastError
   let fetched = false
+  let transport
+  const relayFirst = preferOfficialRelay || process.env.PODCAST_OFFICIAL_TRANSPORT === 'jcv-dev'
   for (let attempt = 1; attempt <= FETCH_ATTEMPTS; attempt += 1) {
     try {
-      json = await fetchOfficialOnce(url, cacheKey)
+      const relayAttempt = relayFirst ? attempt !== 2 : attempt === 2
+      if (supportsOfficialRelay(url) && relayAttempt && !officialRelayUnavailable) {
+        let relayed
+        try { relayed = await fetchViaOfficialRelay(url) }
+        catch (cause) {
+          preferOfficialRelay = false
+          const error = new Error(`${cacheKey} 官方 VM 代取失敗：${cause.message}`)
+          // HTTP parameter/auth errors remain terminal; connection/body failures
+          // get the next bounded attempt on the other transport.
+          const status = String(cause.message).match(/HTTP (\d{3})/)
+          const unavailable = /Permission denied|Host key verification failed|REMOTE HOST IDENTIFICATION HAS CHANGED|node:.*not found|spawn.*ssh.*ENOENT/i.test(String(cause.message)) || cause.code === 'ENOENT'
+          // Infrastructure failure disables this optional route, not the direct
+          // official source. Never accept a changed host key or bypass SSH auth.
+          if (unavailable) officialRelayUnavailable = true
+          error.retriable = status ? isRetriableStatus(Number(status[1]))
+            : unavailable || /timeout|timed out|terminated|aborted|fetch failed|ECONN|ETIMEDOUT|Connection refused|Connection reset by peer|Could not resolve hostname|killed|Unexpected.*JSON|JSON.*position/i.test(String(cause.message)) || cause.killed === true
+          error.cause = cause
+          throw error
+        }
+        json = relayed.json
+        preferOfficialRelay = true
+        transport = relayed.provenance
+        console.error(`[official-fetch] ${cacheKey} ${JSON.stringify(transport)}`)
+      } else {
+        json = await fetchOfficialOnce(url, cacheKey)
+        transport = { transport: 'direct', official_url: url, fetched_at: new Date().toISOString() }
+        console.error(`[official-fetch] ${cacheKey} ${JSON.stringify(transport)}`)
+      }
       fetched = true
       break
     } catch (error) {
       lastError = error
+      console.error(`[official-fetch] ${cacheKey} attempt=${attempt}/${FETCH_ATTEMPTS} failed: ${error.message}`)
       if (!isRetriable(error)) break
       if (attempt < FETCH_ATTEMPTS) {
         await new Promise((r) => setTimeout(r, BACKOFF_MS[attempt - 1] ?? 3_000))
@@ -162,9 +237,13 @@ export async function fetchOfficial(url, cacheKey, { maxAgeMs = 6 * 3600_000, fo
 
   // 持久化留在 retry loop **外**。寫檔失敗（EACCES／ENOSPC／EISDIR）是本機問題，
   // 網路那邊已經成功了，回頭重抓一次官方站毫無意義。
-  fs.writeFileSync(cached, JSON.stringify(json))
+  if (isOfficialNoDataResponse(json)) {
+    console.error(`[official-fetch] ${cacheKey} 官方回查無資料，不寫 cache（可能尚未公布，下一輪重抓）`)
+  } else {
+    fs.writeFileSync(cached, JSON.stringify(json))
+  }
   await new Promise((r) => setTimeout(r, 1200)) // 官方站禮貌間隔
-  return { json, fromCache: false, raw_sha256: freezeRaw(json) }
+  return { json, fromCache: false, raw_sha256: freezeRaw(json), ...(transport ? { transport } : {}) }
 }
 
 const rocDotToIso = (value) => {

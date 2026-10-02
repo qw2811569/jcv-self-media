@@ -46,6 +46,7 @@ import {
   validateResearchMainlineSettlement,
 } from './lib/research-mainline-strategy.mjs'
 import { loadResearchMainlinePriceEvidenceResolver } from './lib/research-mainline-price-evidence.mjs'
+import { loadResearchMainlineCalendarForIssuance } from './lib/research-mainline-lineage.mjs'
 import {
   RESEARCH_MAINLINE_SETTLEMENT_DIRECTION,
   evaluateResearchMainlineSettlementProfile,
@@ -532,10 +533,12 @@ for (const callId of sourceByCall.keys()) {
   if (!parentCallIds.has(callId)) { console.error(`❌ ${sourceContractRel}: 多出不在公開計分母體的 contract ${callId}`); process.exit(1) }
 }
 
-// 研究主線埋伏股的計分起點是週一開盤，不是舊四象限的前週五收盤。
+// 研究主線埋伏股的計分起點依當版 policy（v1 週一、v2/v3 首個交易日），
+// 出場則依 v3 的當週最後交易日，不能沿用舊四象限的前週五收盤。
 // reveal-scan 仍為全母體提供統一的收盤價與公司行動背景，但這個 typed
 // profile 的 verdict 只讀 research-mainline settlement，禁止拿 adj_pct 假裝 Monday open。
 const researchSettlementByCallId = new Map()
+let researchReturnBasis = null
 const researchProfiles = Object.entries(sourceSnaps)
   .filter(([, profile]) => profile?.direction === RESEARCH_MAINLINE_SETTLEMENT_DIRECTION)
 if (researchProfiles.length) {
@@ -556,9 +559,17 @@ if (researchProfiles.length) {
   assertLockedSource(firstProfile.policy_ref, firstProfile.policy_ref.path, 'research_mainline_policy_ref')
   assertLockedSource(firstProfile.issuance_ref, firstProfile.issuance_ref.path, 'research_mainline_issuance_ref')
   const researchPolicy = validateResearchMainlinePolicy(readJson(firstProfile.policy_ref.path))
-  const researchIssuance = validateResearchMainlineIssuance(readJson(firstProfile.issuance_ref.path), {
+  const issuanceInput = readJson(firstProfile.issuance_ref.path)
+  const researchCalendar = loadResearchMainlineCalendarForIssuance({ podcastDir, issuance: issuanceInput })
+  const researchIssuance = validateResearchMainlineIssuance(issuanceInput, {
     policy: researchPolicy,
+    calendar: researchCalendar,
   })
+  researchReturnBasis = researchIssuance.policy_ref.version === 'research-mainline-shadow-v3'
+    ? 'first_trading_day_open_to_last_trading_day_close_total_return'
+    : researchIssuance.policy_ref.version === 'research-mainline-shadow-v2'
+      ? 'first_trading_day_open_to_friday_close_total_return'
+      : 'monday_open_to_friday_close_total_return'
   if (JSON.stringify(researchIssuance.policy_ref) !== JSON.stringify(firstProfile.policy_ref)) {
     console.error('❌ research-mainline issuance.policy_ref 與 forecast profile 不一致')
     process.exit(1)
@@ -580,6 +591,7 @@ if (researchProfiles.length) {
   const settlement = validateResearchMainlineSettlement(settlementInput, {
     issuance: researchIssuance,
     priceEvidence,
+    calendar: researchCalendar,
   })
   if (settlement.status !== 'CLOSED_POSITIONS') {
     console.error(`❌ ${settlementRel} status=${settlement.status}，研究主線個股 call 尚未關閉`)
@@ -931,6 +943,8 @@ for (const call of parent.calls || []) {
 
   const researchSettlementResult = researchSettlementByCallId.get(call.call_id) ?? null
   const individualReturnPct = researchSettlementResult?.return_pct ?? Number(row.adj_pct)
+  const researchV2 = researchSettlementResult && researchReturnBasis === 'first_trading_day_open_to_friday_close_total_return'
+  const researchV3 = researchSettlementResult && researchReturnBasis === 'first_trading_day_open_to_last_trading_day_close_total_return'
   results.push({ call_id: call.call_id, code, name: call.name, quadrant: call.quadrant,
     issuance_profile: issuanceProfileId, profile: profileId, baseline_verdict: baselineVerdict,
     post_result_ruling: ruling?.ruling_id || null,
@@ -938,10 +952,12 @@ for (const call of parent.calls || []) {
     metric_values: {
       excess_return_vs_taiex_total_return_pp: Number(excess.toFixed(4)),
       individual_total_return_adjusted_pct: Number(row.adj_pct),
-      monday_open_to_friday_close_return_pct: researchSettlementResult?.return_pct ?? null,
+      monday_open_to_friday_close_return_pct: (researchV2 || researchV3) ? null : researchSettlementResult?.return_pct ?? null,
+      ...(researchV2 ? { first_trading_day_open_to_friday_close_return_pct: researchSettlementResult.return_pct } : {}),
+      ...(researchV3 ? { first_trading_day_open_to_last_trading_day_close_return_pct: researchSettlementResult.return_pct } : {}),
     },
     individual_return_pct: Number(individualReturnPct),
-    return_basis: researchSettlementResult ? 'monday_open_to_friday_close_total_return' : 'previous_close_to_friday_close_total_return',
+    return_basis: researchSettlementResult ? researchReturnBasis : 'previous_close_to_friday_close_total_return',
     verdict, trace })
 }
 
@@ -1014,6 +1030,98 @@ const out = {
     ? `不計算：仍有 ${pending} 筆 data_pending，母體不完整（缺料縮分母算出來的百分比不誠實）`
     : '（大中＋中）÷（大中＋中＋失準）；平手不進分母',
   results,
+}
+
+function buildCardFirstScoringPopulation() {
+  const cardEvidence = parent.card_source
+  const cardPath = typeof cardEvidence === 'string' ? path.join(podcastDir, cardEvidence) : null
+  if (!cardPath || !fs.existsSync(cardPath)) {
+    console.error(`❌ ${parentRel} 缺可讀 card_source；不得憑空建立 scoring-population card_evidence`)
+    process.exit(1)
+  }
+  const proofRank = { absent: -1, local_seal: 0, url_claimed: 1, url_verified: 2 }
+  const publicationProofLevel = (parent.published_versions || []).reduce((best, version) => {
+    const type = version.proof?.type ?? (version.url ? 'url_claimed' : 'local_seal')
+    return (proofRank[type] ?? -1) > proofRank[best] ? type : best
+  }, 'absent')
+  const callsById = new Map(scoredParent.map((call) => [call.call_id, call]))
+  const items = results.map((result) => {
+    const call = callsById.get(result.call_id)
+    const row = byCode.get(result.code)
+    if (!call || !row || String(call.code) !== result.code || call.name !== result.name) {
+      console.error(`❌ ${result.call_id}: 無法由 frozen published call ＋ reveal row 建立 scoring item`)
+      process.exit(1)
+    }
+    return {
+      id: `卡④-${result.call_id}`,
+      stock: `${result.code} ${result.name}`,
+      verdict: result.verdict,
+      excess_pp: result.excess_pp,
+      layer: 'card',
+      spoken_in_broadcast: false,
+      card_evidence: cardEvidence,
+      case_status: 'closed',
+      quadrant: `q${call.quadrant}`,
+      slot: call.slot,
+      raw_return_pct: ['monday_open_to_friday_close_total_return', 'first_trading_day_open_to_friday_close_total_return', 'first_trading_day_open_to_last_trading_day_close_total_return'].includes(result.return_basis)
+        ? result.individual_return_pct
+        : row.raw_pct,
+      published_return_pct: ['monday_open_to_friday_close_total_return', 'first_trading_day_open_to_friday_close_total_return', 'first_trading_day_open_to_last_trading_day_close_total_return'].includes(result.return_basis)
+        ? Number(result.individual_return_pct.toFixed(4))
+        : row.published_return_pct,
+      metric_values: result.metric_values,
+      contract_profile: result.issuance_profile,
+      verdict_trace: result.trace,
+      effective_profile: result.profile,
+      baseline_verdict: result.baseline_verdict,
+      post_result_ruling: result.post_result_ruling,
+      effect_on_host: expectedEffects.get(result.call_id)?.effect_on_host ?? null,
+    }
+  })
+  return {
+    episode: ep.toUpperCase(),
+    call_episode: String(srcEp).toUpperCase(),
+    reveal_date: scan.meta?.resolved_end,
+    forecast_role_policy: parent.forecast_role_policy,
+    _forecast_role_note: '卡④四象限為計分角色；卡③籌碼具名不計分。',
+    scoring_basis: 'total_return_adjusted vs TAIEX 發行量加權股價報酬指數（TWSE MI_INDEX type=IND）',
+    verification_status: 'computed',
+    publication_proof_level: publicationProofLevel,
+    publication_proof_note: publicationProofLevel === 'absent'
+      ? `${String(srcEp).toUpperCase()} published-calls.json 沒有發布版本；母體與卡 bytes 可驗，但不得宣稱已公開。`
+      : `${String(srcEp).toUpperCase()} publication proof level=${publicationProofLevel}。`,
+    note: '本檔由 tools/compute-verdicts.mjs --write 從 frozen published-calls、reveal scan、source issuance contract 與 reveal adjudication 建立；不得手改派生欄。',
+    expected_strip: strip,
+    hit_rate_pct: out.hit_rate_pct,
+    hit_rate_basis: out.hit_rate_basis,
+    items,
+    withdrawn: [],
+    broadcast_disclosure: [],
+    legacy_closure: [],
+    observation_only: [],
+    _verdict_vocab: VERDICTS,
+    _ruleset: {
+      benchmark: scan.meta?._benchmark_source ?? null,
+      evaluation_order: evaluationOrder,
+    },
+    verdict_provenance: {
+      source_contracts: sourceContractRel,
+      reveal_adjudication: revealAdjudicationSourceRel,
+      reveal_adjudication_mode: revealAdjudicationMode,
+      post_result_adjudication: adjudication ? {
+        schema_version: adjudication.schema_version ?? null,
+        source_episode: adjudication.source_episode,
+        target_episode: adjudication.target_episode ?? ep.toUpperCase(),
+        decided_at: adjudication.decided_at ?? invalidationVoid?.decided_at ?? null,
+        authority: adjudication.authority,
+        timing: adjudication.timing,
+        authority_provenance: adjudication.authority_provenance ?? null,
+        invalidation_void: invalidationVoid,
+        favorable_effect_disclosure: computedFavorableDisclosure,
+        effects: computedEffects,
+      } : null,
+    },
+  }
 }
 
 // ── 輸出 ───────────────────────────────────────────────────
@@ -1107,6 +1215,11 @@ if (doWrite) {
   const p = path.join(podcastDir, ep, 'verdicts.computed.json')
   fs.writeFileSync(p, `${JSON.stringify(out, null, 2)}\n`)
   console.log(`\n寫出 ${ep}/verdicts.computed.json`)
+  const populationPath = path.join(podcastDir, ep, 'scoring-population.json')
+  if (!fs.existsSync(populationPath)) {
+    fs.writeFileSync(populationPath, `${JSON.stringify(buildCardFirstScoringPopulation(), null, 2)}\n`)
+    console.log(`建立 ${ep}/scoring-population.json（frozen card-first 母體）`)
+  }
 }
 
 if (doSyncScoringPopulation) {

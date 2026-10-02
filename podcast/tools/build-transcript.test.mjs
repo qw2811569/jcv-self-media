@@ -53,10 +53,11 @@ function makeCase() {
   const ep = path.join(root, 'ep99')
   mkdirSync(lib, { recursive: true })
   mkdirSync(ep)
-  for (const name of ['build-transcript.mjs', 'suggest-shorts.mjs']) {
+  for (const name of ['build-transcript.mjs', 'suggest-shorts.mjs', 'voice-lexicon-candidates.py', 'voice-lexicon-attribution.py', 'script-vs-delivery.py']) {
     copyFileSync(path.join(toolsDir, name), path.join(tools, name))
   }
   copyFileSync(path.join(toolsDir, 'lib', 'shorts-candidates.mjs'), path.join(lib, 'shorts-candidates.mjs'))
+  copyFileSync(path.join(toolsDir, 'lib', 'post-transcript-voice.mjs'), path.join(lib, 'post-transcript-voice.mjs'))
   writeFileSync(path.join(tools, 'asr-fixes.json'), JSON.stringify({ global: [], ep99: [] }))
   writeFileSync(path.join(ep, 'fixture.srt'), fixtureSrt)
   return { root, tools, ep }
@@ -86,6 +87,9 @@ test('逐字稿寫出後自動產生候選，且候選綁 current transcript-tim
     assert.equal(candidates.transcript_timing_sha256, timingSha)
     assert.ok(candidates.candidates.length >= 1, JSON.stringify(candidates))
     assert.match(result.stdout, /已自動產生短影音候選/)
+    const voice = JSON.parse(readFileSync(path.join(root, 'data/voice-lexicon-candidates/ep99.json'), 'utf8'))
+    assert.equal(voice.status, 'GAP', '缺稿不可當歸屬完成')
+    assert.equal(voice.auto_promote, false)
   } finally {
     rmSync(root, { recursive: true, force: true })
   }
@@ -99,7 +103,167 @@ test('--check 維持只驗不寫，不偷生候選檔', () => {
     for (const name of ['ep99-逐字稿.md', 'transcript-timing.json', 'collapsed-cues.json', 'shorts-candidates.json']) {
       assert.equal(existsSync(path.join(ep, name)), false, `--check 不得寫 ${name}`)
     }
+    assert.equal(existsSync(path.join(root, 'data/voice-lexicon-candidates/ep99.json')), false)
   } finally {
     rmSync(root, { recursive: true, force: true })
   }
+})
+
+test('有聲空窗補段綁原 SRT SHA，原檔不改且時間碼插入正確', () => {
+  const { root, tools, ep } = makeCase()
+  try {
+    const srtPath = path.join(ep, 'fixture.srt')
+    const raw = readFileSync(srtPath, 'utf8').replace('00:00:10,000 --> 00:00:20,000', '00:00:12,000 --> 00:00:20,000')
+    writeFileSync(srtPath, raw)
+    writeFileSync(path.join(ep, 'transcript-gap-recovery.json'), JSON.stringify({
+      schema: 'podcast-transcript-gap-recovery/v1',
+      source_srt: 'ep99/fixture.srt',
+      source_sha256: createHash('sha256').update(raw).digest('hex'),
+      inserts: [{ start: 10, end: 12, text: '補回原本漏掉的語句', evidence: '獨立局部重轉' }],
+    }))
+    const result = runBuild(tools)
+    assert.equal(result.status, 0, `${result.stdout}\n${result.stderr}`)
+    assert.match(result.stdout, /補回有聲空窗 1 句/)
+    const timing = JSON.parse(readFileSync(path.join(ep, 'transcript-timing.json'), 'utf8'))
+    assert.equal(timing.recovered_gap_cues, 1)
+    assert.equal(timing.cues[1].text, '補回原本漏掉的語句')
+    assert.equal(timing.cues[1].start, 10)
+    assert.equal(readFileSync(srtPath, 'utf8'), raw)
+  } finally { rmSync(root, { recursive: true, force: true }) }
+})
+
+test('空窗補段來源漂移或壓到原 cue 都判紅', () => {
+  const { root, tools, ep } = makeCase()
+  try {
+    const srtPath = path.join(ep, 'fixture.srt')
+    const raw = readFileSync(srtPath, 'utf8').replace('00:00:10,000 --> 00:00:20,000', '00:00:12,000 --> 00:00:20,000')
+    writeFileSync(srtPath, raw)
+    const manifestPath = path.join(ep, 'transcript-gap-recovery.json')
+    const manifest = {
+      schema: 'podcast-transcript-gap-recovery/v1',
+      source_srt: 'ep99/fixture.srt',
+      source_sha256: 'wrong-sha',
+      inserts: [{ start: 10, end: 12, text: '補段', evidence: '局部重轉' }],
+    }
+    writeFileSync(manifestPath, JSON.stringify(manifest))
+    assert.match(runBuild(tools, ['--check']).stderr, /source SRT 身分、SHA 或結構不符/)
+    manifest.source_sha256 = createHash('sha256').update(raw).digest('hex')
+    manifest.inserts[0].start = 9
+    writeFileSync(manifestPath, JSON.stringify(manifest))
+    assert.match(runBuild(tools, ['--check']).stderr, /不在原 SRT 空窗內/)
+    manifest.inserts[0].start = 10
+    manifest.source_audio = 'ep99/fixture.mp3'
+    manifest.source_audio_sha256 = 'wrong-sha'
+    writeFileSync(path.join(ep, 'fixture.mp3'), 'fixture-audio')
+    writeFileSync(manifestPath, JSON.stringify(manifest))
+    assert.match(runBuild(tools, ['--check']).stderr, /原音檔路徑或 SHA 不符/)
+  } finally { rmSync(root, { recursive: true, force: true }) }
+})
+
+test('句內漏字由來源 cue 錨定補回，時間只延伸到下一 cue 前', () => {
+  const { root, tools, ep } = makeCase()
+  try {
+    const srtPath = path.join(ep, 'fixture.srt')
+    const raw = readFileSync(srtPath, 'utf8')
+      .replace('00:00:10,000 --> 00:00:20,000', '00:00:12,000 --> 00:00:20,000')
+      .replace('00:00:40,000 --> 00:00:50,000', '00:00:42,000 --> 00:00:50,000')
+    writeFileSync(srtPath, raw)
+    const replacement = {
+      start: 30, end: 40,
+      text: '先把兩個數字放在一起看',
+      replacement_end: 42,
+      replacement_text: '先把兩個數字和漏掉的話放在一起看',
+      evidence: '局部重轉與另一模型一致',
+    }
+    const manifestPath = path.join(ep, 'transcript-gap-recovery.json')
+    const manifest = {
+      schema: 'podcast-transcript-gap-recovery/v1',
+      source_srt: 'ep99/fixture.srt',
+      source_sha256: createHash('sha256').update(raw).digest('hex'),
+      inserts: [{ start: 10, end: 12, text: '另補空窗', evidence: '局部重轉' }],
+      replace_cues: [replacement],
+    }
+    writeFileSync(manifestPath, JSON.stringify(manifest))
+    const built = runBuild(tools)
+    assert.equal(built.status, 0)
+    assert.match(built.stdout, /補回句內漏字 1 句/)
+    const timing = JSON.parse(readFileSync(path.join(ep, 'transcript-timing.json'), 'utf8'))
+    assert.equal(timing.recovered_cue_replacements, 1)
+    assert.ok(timing.cues.some((cue) => cue.text === replacement.replacement_text && cue.end === 42))
+    assert.equal(readFileSync(srtPath, 'utf8'), raw)
+
+    manifest.replace_cues[0].replacement_end = 42.01
+    writeFileSync(manifestPath, JSON.stringify(manifest))
+    assert.match(runBuild(tools, ['--check']).stderr, /壓到下一個 cue 或補段/)
+    manifest.replace_cues[0].replacement_end = 42
+    manifest.replace_cues[0].text = '不是原 SRT 的文字'
+    writeFileSync(manifestPath, JSON.stringify(manifest))
+    assert.match(runBuild(tools, ['--check']).stderr, /沒對上唯一原 SRT cue/)
+  } finally { rmSync(root, { recursive: true, force: true }) }
+})
+
+test('真 build-transcript 寫出後直接完成詞庫候選與累積時序，不必第二條人工指令', () => {
+  const { root, tools, ep } = makeCase()
+  try {
+    writeFileSync(path.join(ep, 'draft.md'), '各位好，問題是這段內容為什麼值得停下來看。')
+    const r = runBuild(tools)
+    assert.equal(r.status, 0, r.stderr)
+    const j = JSON.parse(readFileSync(path.join(root, 'data/voice-lexicon-candidates/ep99.json'), 'utf8'))
+    assert.equal(j.status, 'CANDIDATES_READY')
+    assert.equal(j.timeline[0].episode, 'ep99')
+    assert.equal(j.corpus.sources[0].transcript.sha256, createHash('sha256').update(readFileSync(path.join(ep, 'ep99-逐字稿.md'))).digest('hex'))
+    assert.equal(existsSync(path.join(root, 'voice-lexicon-奎叔.md')), false)
+  } finally { rmSync(root, { recursive: true, force: true }) }
+})
+
+test('歸屬工具故障不毀逐字稿，舊 READY 改 GAP，避免新實錄誤吃舊候選', () => {
+  const { root, tools, ep } = makeCase()
+  try {
+    writeFileSync(path.join(ep, 'draft.md'), '大家好，問題是這段內容為什麼值得停下來看。')
+    assert.equal(runBuild(tools).status, 0)
+    const candidate = path.join(root, 'data/voice-lexicon-candidates/ep99.json')
+    assert.equal(JSON.parse(readFileSync(candidate)).status, 'CANDIDATES_READY')
+    rmSync(path.join(tools, 'voice-lexicon-candidates.py'))
+    const r = runBuild(tools)
+    assert.equal(r.status, 0, '完成逐字稿仍應保留')
+    assert.match(r.stderr, /VOICE_CANDIDATES_GAP/)
+    assert.equal(JSON.parse(readFileSync(candidate)).status, 'GAP')
+    assert.ok(existsSync(path.join(ep, 'ep99-逐字稿.md')))
+  } finally { rmSync(root, { recursive: true, force: true }) }
+})
+
+test('上架音檔前置廣告清楚標示，固定收尾校正及雙模型疑點標註，錯集來源不接受', () => {
+  const { root, tools, ep } = makeCase()
+  try {
+    writeFileSync(path.join(ep, 'fixture.srt'), `${fixtureSrt}\n8\n00:01:10,000 --> 00:01:20,000\n我們是蔡之森\n\n9\n00:01:20,000 --> 00:01:25,000\n買進就掌停，賣出就別停\n\n10\n00:01:25,000 --> 00:01:30,000\n我是虧書，禮拜五見\n\n11\n00:01:30,000 --> 00:01:35,000\n大家好，歡迎主聽韭菜之聲，我是奎叔\n\n12\n00:01:35,000 --> 00:01:40,000\n綁花綁手\n`)
+    writeFileSync(path.join(tools, 'asr-fixes.json'), JSON.stringify({ global: [], ep99: [
+      ['歡迎主聽韭菜之聲', '歡迎收聽韭菜之聲'],
+      ['我們是蔡之森', '韭菜之聲'], ['買進就掌停', '買進就漲停'], ['賣出就別停', '賣出就跌停'],
+      ['我是虧書', '我是奎叔'], ['禮拜五見', '星期五見'],
+      ['綁花綁手', '［辨識不清：雙模型結果不一致］'],
+    ] }))
+    const source = {
+      episode: 'ep99',
+      kind: 'official_published_audio_not_recording_master',
+      transcript_policy: '片頭含廣告，ASR 未聽校。',
+      pre_roll_ad: { start_seconds: 0, end_seconds: 20, label: '上架前置廣告，非主持人節目內容' },
+    }
+    const file = path.join(ep, 'published-audio-source.json')
+    writeFileSync(file, JSON.stringify(source))
+    assert.equal(runBuild(tools).status, 0)
+    const md = readFileSync(path.join(ep, 'ep99-逐字稿.md'), 'utf8')
+    assert.match(md, /正式上架音檔，非錄音母帶/)
+    assert.match(md, /片頭含廣告，ASR 未聽校/)
+    assert.match(md, /\[00:00\] \[上架前置廣告，非主持人節目內容\]/)
+    assert.match(md, /\[00:10\] \[上架前置廣告，非主持人節目內容\]/)
+    assert.match(md, /\[00:20\] 第二層證據/)
+    assert.match(md, /\[01:10\] 韭菜之聲/)
+    assert.match(md, /\[01:20\] 買進就漲停，賣出就跌停/)
+    assert.match(md, /\[01:25\] 我是奎叔，星期五見/)
+    assert.match(md, /\[01:30\] 大家好，歡迎收聽韭菜之聲，我是奎叔/)
+    assert.match(md, /\[01:35\] ［辨識不清：雙模型結果不一致］/)
+    assert.doesNotMatch(md, /我們是蔡之森|掌停|別停|虧書|禮拜五見|歡迎主聽|綁花綁手/)
+    writeFileSync(file, JSON.stringify({ ...source, episode: 'ep98' }))
+    assert.notEqual(runBuild(tools).status, 0)
+  } finally { rmSync(root, { recursive: true, force: true }) }
 })

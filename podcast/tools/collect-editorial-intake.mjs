@@ -521,7 +521,7 @@ async function collectPostclose({ podcastDir, contract, week, baseline }) {
     builtAt: taipeiTimestamp(),
     currentMarketPack: pack,
     currentMarketPackReceipt: stagedReceipt(podcastDir, packSnapshot, finalPack, {
-      validation: marketPackReceiptValidation(pack, { passLabel: 'PASS' }),
+      validation: marketPackReceiptValidation(pack, { passLabel: 'PASS', airDate: contract.registry.air_date }),
     }),
     currentSectorBoard: JSON.parse(fs.readFileSync(boardSnapshot, 'utf8')),
     currentSectorBoardReceipt: stagedReceipt(podcastDir, boardSnapshot, finalBoard, { validation: 'PASS_FULL_MARKET' }),

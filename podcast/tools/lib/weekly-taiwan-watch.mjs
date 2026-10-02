@@ -235,7 +235,7 @@ function shiftIsoDate(isoDate, days) {
   return date.toISOString().slice(0, 10)
 }
 
-function semanticSources(sources, { observedAt, window }) {
+function semanticSources(sources, { observedAt, window, retrospectiveCorrection = false }) {
   const sourceIds = sources.map((source) => source.source_id)
   if (unique(sourceIds).length !== sourceIds.length) throw new Error('calendar source_id 重複')
   const hasReceiptProfile = sources.some((source) => Object.hasOwn(source, 'raw_sha256'))
@@ -273,7 +273,7 @@ function semanticSources(sources, { observedAt, window }) {
       throw new Error(`source ${source.source_id} retrieved_at 晚於 calendar export/generation`)
     }
     const retrievedLocalDate = datePartsInTaipei(retrievedAt).date
-    if (retrievedLocalDate < shiftIsoDate(window.start, -14) || retrievedLocalDate > window.end) {
+    if (retrievedLocalDate < shiftIsoDate(window.start, -14) || (!retrospectiveCorrection && retrievedLocalDate > window.end)) {
       throw new Error(`source ${source.source_id} retrieved_at 與目標週年份或交易窗不相容`)
     }
     const parsed = parseHttpsSource(source)
@@ -292,13 +292,13 @@ function semanticSources(sources, { observedAt, window }) {
   }
 }
 
-function semanticEvents({ window, sources, events, observedAt }) {
+function semanticEvents({ window, sources, events, observedAt, retrospectiveCorrection = false }) {
   assertIsoDate(window.start, 'calendar window.start')
   assertIsoDate(window.end, 'calendar window.end')
   if (window.start > window.end) {
     throw new Error(`calendar window 順序錯誤：${window.start} > ${window.end}`)
   }
-  semanticSources(sources, { observedAt, window })
+  semanticSources(sources, { observedAt, window, retrospectiveCorrection })
   const sourceMap = new Map(sources.map((source) => [source.source_id, source]))
   const eventIds = events.map((event) => event.event_id)
   if (unique(eventIds).length !== eventIds.length) throw new Error('calendar event_id 重複')
@@ -355,6 +355,10 @@ function semanticEvents({ window, sources, events, observedAt }) {
         if (!source) throw new Error(`event ${event.event_id} 引用不存在的 source_id ${id}`)
         return source
       })
+      const failed = groupSources.find((source) => source.retrieval_status === 'fetch_failed')
+      if (failed) {
+        throw new Error(`event ${event.event_id} claim ${group.claim_id} 引用抓取失敗的 source ${failed.source_id}`)
+      }
       if (!groupSources.some((source) => source.kind === 'official')) {
         throw new Error(`event ${event.event_id} claim ${group.claim_id} 缺官方來源`)
       }
@@ -400,7 +404,8 @@ function semanticEvents({ window, sources, events, observedAt }) {
 function semanticFeed(feed) {
   const exportedAt = assertTimestamp(feed.export.exported_at, 'feed export.exported_at')
   const exportedLocalDate = datePartsInTaipei(exportedAt).date
-  if (exportedLocalDate < shiftIsoDate(feed.window.start, -14) || exportedLocalDate > feed.window.end) {
+  const retrospectiveCorrection = feed.export.mode === 'retrospective_correction'
+  if (retrospectiveCorrection ? exportedLocalDate <= feed.window.end : (exportedLocalDate < shiftIsoDate(feed.window.start, -14) || exportedLocalDate > feed.window.end)) {
     throw new Error('feed export.exported_at 與目標週年份或交易窗不相容')
   }
   semanticEvents({
@@ -408,6 +413,7 @@ function semanticFeed(feed) {
     sources: feed.sources,
     events: feed.candidates,
     observedAt: exportedAt,
+    retrospectiveCorrection,
   })
   const usesRawReceipts = feed.sources.some((source) => Object.hasOwn(source, 'raw_sha256'))
   if (
@@ -428,6 +434,7 @@ function calendarFromValidatedFeed(feed, feedRaw) {
     generation: {
       adapter_id: 'weekly-taiwan-watch-feed',
       adapter_version: 1,
+      ...(feed.export.mode === 'retrospective_correction' ? { mode: feed.export.mode } : {}),
       input_file: FEED_FILE,
       input_sha256: hashText(feedRaw),
       generated_at: feed.export.exported_at,
@@ -459,6 +466,7 @@ function semanticCalendar(calendar) {
     sources: calendar.sources,
     events: calendar.events,
     observedAt: generatedAt,
+    retrospectiveCorrection: calendar.generation.mode === 'retrospective_correction',
   })
 }
 
@@ -884,11 +892,7 @@ export function buildWeeklyTaiwanWatch(input, { requireApproval = false } = {}) 
     schema_version: 'weekly-taiwan-watch-card-data/v3',
     episode: calendar.episode,
     series: profile.seriesName,
-    window: {
-      start: selectedDates[0],
-      end: selectedDates.at(-1),
-      timezone: calendar.window.timezone,
-    },
+    window: { ...calendar.window },
     built_from: {
       feed_sha256: hashText(feedRaw),
       calendar_sha256: hashText(calendarRaw),
@@ -899,7 +903,7 @@ export function buildWeeklyTaiwanWatch(input, { requireApproval = false } = {}) 
       role: COVER_ROLE,
       kicker: editorial.cover.kicker.trim(),
       scope: editorial.cover.scope?.trim() ?? `${selectedDates.length} 個交易日 · ${selectedEvents.length} 件事`,
-      date_range: editorial.cover.date_range?.trim() ?? `${cardDateLabel(selectedDates[0])} 至 ${cardDateLabel(selectedDates.at(-1))}`,
+      date_range: editorial.cover.date_range?.trim() ?? `${cardDateLabel(calendar.window.start)} 至 ${cardDateLabel(calendar.window.end)}`,
       headline: editorial.cover.headline.trim(),
       box_label: editorial.cover.box_label?.trim() ?? '判讀主軸',
       question: editorial.cover.question.trim(),

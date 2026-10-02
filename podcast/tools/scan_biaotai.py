@@ -125,7 +125,7 @@ import time
 import urllib.parse
 import urllib.request
 from collections import defaultdict
-from datetime import date, datetime, timedelta
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any, Callable, Iterable, NamedTuple
 from zoneinfo import ZoneInfo
@@ -140,6 +140,36 @@ SELECTION_EXPERIMENT_CONTRACT_VERSION = "selected-prefix-union-preflight-v1"
 SELECTION_EXPERIMENT_ID = "q1-a2-live-vs-a1-shadow"
 EPISODE_CONTRACT_VERSION = "episode-slot-contract-v1"
 MARKET_CALENDAR_CONTRACT_VERSION = "dual-market-session-calendar-v1"
+COMPANY_PROFILE_REPLAY_CONTRACT_VERSION = "company-profile-pinned-intake-replay-v1"
+# 官方盤後定價交易 14:30 收盤。早於這個時點抓到的公司基本資料是盤中觀測，
+# 不能宣稱是「那個交易日收盤後所知」，回放一律只收盤後觀測。
+COMPANY_PROFILE_REPLAY_MIN_OBSERVED_HHMM = (14, 30)
+# TWSE t187ap03_L 的出表日期實測會落後選股日一個交易日（EP52：as-of 09-04、出表 09-03）。
+# 再舊就不是「當時所知的最新」，是拿舊週資料補敘事，一律拒收。
+COMPANY_PROFILE_REPLAY_MAX_LAG_SESSIONS = 1
+COMPANY_PROFILE_REPLAY_ENDPOINTS = {
+    "twse_master": "TWSE t187ap03_L",
+    "tpex_master": "TPEx mopsfin_t187ap03_O",
+    "twse_recent_listings": "TWSE company/newlisting",
+}
+COMPANY_PROFILE_REPLAY_URLS = {
+    "twse_master": "https://openapi.twse.com.tw/v1/opendata/t187ap03_L",
+    "tpex_master": "https://www.tpex.org.tw/openapi/v1/mopsfin_t187ap03_O",
+    "twse_recent_listings": (
+        "https://www.twse.com.tw/rwd/zh/company/newlisting?response=json"
+    ),
+}
+COMPANY_PROFILE_REPLAY_CACHE_NAMES = {
+    "twse_master": "twse_ind.replay.json",
+    "tpex_master": "tpex_ind.replay.json",
+    "twse_recent_listings": "twse_newlisting.replay.json",
+}
+# One key name shared by the producer (pending source_hashes), the receipt verifier
+# and the tests, so a rename cannot silently unbind the two passes.
+COMPANY_PROFILE_SOURCE_HASH_KEY = "company_profile_source"
+COMPANY_PROFILE_SOURCE_IDENTITY_CONTRACT_VERSION = (
+    "company-profile-source-identity-v1"
+)
 SELECTION_EXPERIMENT_Q1_PROFILE_ID = "quadrants-v2.q1-latent@1"
 SELECTION_EXPERIMENT_Q1_PROFILE_SNAPSHOT: dict[str, Any] = {
     "direction": "outperform",
@@ -891,6 +921,7 @@ def materialize_selected_prefix_receipt(
     experiment_issuance_contract: dict[str, Any] | None = None,
     taxonomy_sha256: str | None = None,
     sector_context_sha256: str | None = None,
+    company_profile_source_sha256: str | None = None,
 ) -> tuple[dict[str, Any], dict[str, list[dict[str, Any]]]]:
     """Fail closed while materializing a runner receipt into the canonical scan."""
     try:
@@ -946,6 +977,24 @@ def materialize_selected_prefix_receipt(
     ):
         raise DataAbort("selected-prefix receipt source hash 缺失或不一致")
 
+    receipt_company_profile_source = hashes.get(COMPANY_PROFILE_SOURCE_HASH_KEY)
+    if company_profile_source_sha256 is None:
+        # The first pass always writes this key and preflight-new-call.mjs copies the
+        # whole map forward, so a receipt that carries it while this side has nothing
+        # to compare against means the caller dropped the wiring.  Refuse rather than
+        # let the absence of an expected value turn the check off.
+        if receipt_company_profile_source is not None:
+            raise DataAbort(
+                "selected-prefix receipt 帶 company-profile source identity，"
+                "但本次沒有提供比對值；不得略過來源身分比對"
+            )
+    elif receipt_company_profile_source != company_profile_source_sha256:
+        raise DataAbort(
+            "selected-prefix receipt company-profile source identity 與本次不一致："
+            f"receipt {receipt_company_profile_source or 'missing'}，"
+            f"本次 {company_profile_source_sha256}"
+        )
+
     expected_exclusion = owner_override_exclusion
     if (
         not isinstance(expected_exclusion, dict)
@@ -999,9 +1048,10 @@ def materialize_selected_prefix_receipt(
         ):
             raise DataAbort("receipt.scan_sha256 未綁 immutable first-pass raw bytes")
         verifier = Path(__file__).resolve().with_name("preflight-new-call.mjs")
+        node_binary = os.environ.get("PODCAST_NODE_BIN", "node")
         completed = subprocess.run(
             [
-                "node",
+                node_binary,
                 str(verifier),
                 "--scan",
                 str(first_pass_path),
@@ -1668,6 +1718,7 @@ class OfficialFetcher:
         validator: Callable[[Any], None] | None = None,
         max_age_seconds: int | None = None,
         frozen_as_of_cache: bool = False,
+        bypass_cache: bool = False,
     ) -> Any:
         cache_path = self.cache_dir / cache_name
         cache_is_fresh = bool(
@@ -1677,7 +1728,7 @@ class OfficialFetcher:
                 or time.time() - cache_path.stat().st_mtime <= max_age_seconds
             )
         )
-        cache_hit = cache_is_fresh and (not self.refresh or frozen_as_of_cache)
+        cache_hit = cache_is_fresh and not bypass_cache and (not self.refresh or frozen_as_of_cache)
         transport = "cache" if cache_hit else "urllib"
         if cache_hit:
             with cache_path.open(encoding="utf-8") as handle:
@@ -1938,7 +1989,12 @@ def institutional_flow_observation(
     }
 
 
-def fetch_price_day(fetcher: OfficialFetcher, day: date) -> dict[str, dict[str, dict[str, Any]]] | None:
+def fetch_price_day(
+    fetcher: OfficialFetcher,
+    day: date,
+    *,
+    require_complete: bool = False,
+) -> dict[str, dict[str, dict[str, Any]]] | None:
     compact_day = compact(day)
     twse_url = (
         "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX"
@@ -1948,8 +2004,21 @@ def fetch_price_day(fetcher: OfficialFetcher, day: date) -> dict[str, dict[str, 
         "https://www.tpex.org.tw/www/zh-tw/afterTrading/dailyQuotes"
         f"?date={urllib.parse.quote(slash(day))}&response=json"
     )
-    twse = fetcher.json("TWSE MI_INDEX", twse_url, f"mi_{compact_day}.json")
-    tpex = fetcher.json("TPEx dailyQuotes", tpex_url, f"tpexq_{compact_day}.json")
+    def validate_market(body: dict[str, Any], label: str, parser: Callable[[dict[str, Any]], dict[str, Any]]) -> None:
+        validate_exact_date(body, day, label)
+        if not parser(body):
+            raise DataAbort(f"{date_label(day)} {label} 當日行情尚未完整；不得當休市或寫入 cache")
+
+    twse = fetcher.json(
+        "TWSE MI_INDEX", twse_url, f"mi_{compact_day}.json",
+        validator=(lambda body: validate_market(body, "TWSE MI_INDEX", parse_twse_prices)) if require_complete else None,
+        bypass_cache=require_complete,
+    )
+    tpex = fetcher.json(
+        "TPEx dailyQuotes", tpex_url, f"tpexq_{compact_day}.json",
+        validator=(lambda body: validate_market(body, "TPEx dailyQuotes", parse_tpex_prices)) if require_complete else None,
+        bypass_cache=require_complete,
+    )
     twse_rows = parse_twse_prices(twse)
     tpex_rows = parse_tpex_prices(tpex)
     for body, label in ((twse, "TWSE MI_INDEX"), (tpex, "TPEx dailyQuotes")):
@@ -1990,18 +2059,35 @@ def fetch_flow_day(
     return {"上市": twse_rows, "上櫃": tpex_rows}
 
 
+SAME_DAY_SELECTION_EARLIEST_HOUR = 15
+
+
 def fetch_price_history(
     fetcher: OfficialFetcher,
     end: date,
     required_dates: Iterable[date],
     minimum_sessions: int = 20,
     now_taipei: datetime | None = None,
+    verified_closure_last_session: date | None = None,
 ) -> tuple[
     dict[date, dict[str, dict[str, dict[str, Any]]]],
     dict[str, Any],
 ]:
     now = now_taipei or datetime.now(ZoneInfo("Asia/Taipei"))
-    if end > now.date() or (end == now.date() and now.hour < 20):
+    if verified_closure_last_session is not None and (
+        end.weekday() != 4
+        or not verified_closure_last_session < end
+        or (end - verified_closure_last_session).days > 4
+    ):
+        raise DataAbort("已驗休市的最後交易日與週五選股槽不相鄰")
+    # 當日行情是否完整由下方 require_complete（雙市場 exact date＋非空解析）與
+    # 「當日行情缺失」兩道資料檢查負責；時鐘只擋收盤前（13:30 收盤、行情 14:30 前上架）。
+    # 舊版寫死 20:00，但證交所 18:10 前就公布齊全：EP60 在 19:4x 提前跑與 20:01 正式跑
+    # 結果逐行相同，週五錄音（19:00 前後）卻因此永遠拿不到「誰先表態」榜單。
+    if end > now.date() or (
+        end == now.date() and now.hour < SAME_DAY_SELECTION_EARLIEST_HOUR
+        and verified_closure_last_session is None
+    ):
         raise DataAbort(
             f"selection slot {date_label(end)} 尚未到安全盤後時間；不得把未完成交易日當休市"
         )
@@ -2010,7 +2096,17 @@ def fetch_price_history(
     cursor = end
     for _ in range(75):
         if cursor.weekday() < 5:
-            data = fetch_price_day(fetcher, cursor)
+            # Only the caller's independently verified dual-market closure may
+            # bypass the same-day complete-quote gate. An empty response alone
+            # never proves that the market was closed.
+            if cursor == end and end == now.date() and verified_closure_last_session is None:
+                data = fetch_price_day(fetcher, cursor, require_complete=True)
+            else:
+                data = fetch_price_day(fetcher, cursor)
+            if cursor == end and verified_closure_last_session is not None and data:
+                raise DataAbort(f"{date_label(end)} 已驗休市卻取得完整交易行情；請重驗日曆")
+            if cursor == end and end == now.date() and not data and verified_closure_last_session is None:
+                raise DataAbort(f"{date_label(end)} 當日行情缺失；不得把出刊日當休市")
             compact_day = compact(cursor)
             twse_source = fetcher.sources.get(f"mi_{compact_day}.json")
             tpex_source = fetcher.sources.get(f"tpexq_{compact_day}.json")
@@ -2033,6 +2129,11 @@ def fetch_price_history(
     if len(sessions) < minimum_sessions:
         raise DataAbort(f"月線需要 {minimum_sessions} 個交易日，實得 {len(sessions)}")
     market_as_of_date = max(sessions)
+    if verified_closure_last_session is not None and market_as_of_date != verified_closure_last_session:
+        raise DataAbort(
+            f"已驗休市的最後交易日應為 {date_label(verified_closure_last_session)}，"
+            f"實抓行情停在 {date_label(market_as_of_date)}"
+        )
     calendar_payload = {
         "contract_version": MARKET_CALENDAR_CONTRACT_VERSION,
         "selection_slot_date": end.isoformat(),
@@ -2139,9 +2240,552 @@ def validate_company_profile_as_of(
         )
 
 
+class CompanyProfileReplay(NamedTuple):
+    """Company master exactly as it was observed at a pinned postclose intake."""
+
+    twse_rows: list[dict[str, Any]]
+    tpex_rows: list[dict[str, Any]]
+    recent_body: dict[str, Any]
+    twse_reporting_date: date
+    witness: dict[str, Any]
+    source_receipts: dict[str, dict[str, Any]]
+
+
+def _replay_abort(message: str) -> None:
+    raise DataAbort(f"company-profile replay 拒收：{message}")
+
+
+def _replay_market_close(market_as_of_date: date) -> datetime:
+    """Asia/Taipei close of the target session; never hand-compute an epoch."""
+    hour, minute = COMPANY_PROFILE_REPLAY_MIN_OBSERVED_HHMM
+    return datetime(
+        market_as_of_date.year,
+        market_as_of_date.month,
+        market_as_of_date.day,
+        hour,
+        minute,
+        tzinfo=ZoneInfo("Asia/Taipei"),
+    )
+
+
+def _replay_taipei_datetime(value: Any, label: str) -> datetime:
+    """Parse a pinned timestamp as Asia/Taipei; never hand-compute an epoch."""
+    text = str(value or "").strip()
+    parsed: datetime | None = None
+    try:
+        parsed = datetime.strptime(text, "%Y-%m-%d %H:%M:%S")
+    except ValueError:
+        try:
+            parsed = datetime.fromisoformat(text)
+        except ValueError:
+            parsed = None
+    if parsed is None:
+        _replay_abort(f"{label} 不是可解析的時間戳：{text or 'missing'}")
+    assert parsed is not None  # _replay_abort always raises
+    if parsed.tzinfo is None:
+        return parsed.replace(tzinfo=ZoneInfo("Asia/Taipei"))
+    return parsed.astimezone(ZoneInfo("Asia/Taipei"))
+
+
+def _replay_iso_date(value: Any, label: str) -> date:
+    text = str(value or "").strip()
+    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", text):
+        _replay_abort(f"{label} 不是 YYYY-MM-DD：{text or 'missing'}")
+    try:
+        return date.fromisoformat(text)
+    except ValueError as exc:
+        raise DataAbort(f"company-profile replay 拒收：{label} 非法日期 {text}") from exc
+
+
+def _replay_json(path: Path, label: str) -> Any:
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as exc:
+        raise DataAbort(f"company-profile replay 拒收：{label} 讀取失敗：{exc}") from exc
+
+
+def load_company_profile_replay(
+    intake_path: Path,
+    *,
+    episode: int,
+    selection_slot_date: date,
+    market_as_of_date: date,
+    trading_sessions: Iterable[date],
+    expected_intake_sha256: str,
+    podcast_dir: Path | None = None,
+    now_taipei: datetime | None = None,
+) -> CompanyProfileReplay:
+    """Replay the company master exactly as the pinned postclose intake observed it.
+
+    This is the ONLY path allowed to accept a company-profile 出表日期 older than the
+    selection as-of.  An ordinary live run keeps `validate_company_profile_as_of` on
+    the exact as-of, because a live fetch can always be re-run and a lagging master
+    there means "we do not know today's roster yet".
+
+    A replay is different in kind: the observation already happened, is already bound
+    into a pinned intake, and cannot be re-taken. A closed Friday may observe the
+    prior trading session's master on Friday, but cannot claim Friday trading data
+    or admit a master dated after that prior session. The entry point is unreachable
+    unless the caller names the intake digest up front and the whole chain re-hashes
+    to the pinned values —
+    expected intake sha256 -> intake bytes -> `current_source_receipts` sector-board
+    sha256 -> content-addressed raw bodies — and every date is cross-checked against the trading calendar this run
+    actually fetched, not against an assumed weekday.
+
+    What it deliberately does NOT do: it never claims same-day live provenance.  The
+    witness records reporting_date / observed_at / replayed_at separately so a formal
+    downstream gate can tell a replay apart from a live same-day source.
+    """
+    expected_intake = str(expected_intake_sha256 or "").strip().lower()
+    if not re.fullmatch(r"[0-9a-f]{64}", expected_intake):
+        _replay_abort(
+            "缺少配對的 expected intake sha256（64 位 hex）："
+            f"{expected_intake_sha256 or 'missing'}。"
+            "鏈內自洽不代表這是原本那份 intake，頂層必須先鎖 bytes"
+        )
+    now = now_taipei or datetime.now(ZoneInfo("Asia/Taipei"))
+    base = (podcast_dir or Path(__file__).resolve().parents[1]).resolve()
+    episode_dir = (base / f"ep{episode}").resolve()
+    raw_dir = (base / "data" / "raw").resolve()
+
+    sessions = sorted(set(trading_sessions))
+    if not sessions:
+        _replay_abort("本次執行沒有實抓交易 calendar，無從驗證回放日期")
+    if market_as_of_date not in sessions:
+        _replay_abort(
+            f"market as-of {date_label(market_as_of_date)} 不在本次實抓交易 calendar 內"
+        )
+    live_sessions = set(sessions)
+    session_index = {day: position for position, day in enumerate(sessions)}
+    target_position = session_index[market_as_of_date]
+    # A Friday market holiday can have its postclose intake on the Friday while
+    # the last actual session is Thursday.  The pinned intake must still carry
+    # company rows dated no later than that last session, and the verified
+    # calendar must contain no intervening trading day.  An ordinary live fetch
+    # remains subject to the exact market-as-of gate.
+    holiday_slot = selection_slot_date > market_as_of_date
+    if holiday_slot and (
+        selection_slot_date.weekday() != 4
+        or (selection_slot_date - market_as_of_date).days > 4
+        or any(market_as_of_date < day <= selection_slot_date for day in sessions)
+    ):
+        _replay_abort("休市 slot 與最後交易日不相鄰，或期間另有交易 session")
+    observation_date = selection_slot_date if holiday_slot else market_as_of_date
+    # target close <= observed <= snapshot <= intake built <= replayed now.
+    target_close = _replay_market_close(market_as_of_date)
+
+    intake_path = Path(intake_path).resolve()
+    if not intake_path.is_relative_to(episode_dir):
+        _replay_abort(f"intake 必須位於 ep{episode} 目錄 {episode_dir} 內：{intake_path}")
+    if not intake_path.is_file():
+        _replay_abort(f"intake 不存在：{intake_path}")
+    intake_sha256 = sha256_file(intake_path)
+    # Lock the top of the chain BEFORE parsing anything out of it.  An operator who
+    # edits the board and re-writes the intake's board sha256 produces a perfectly
+    # self-consistent chain; only a caller-supplied digest catches that.
+    if intake_sha256 != expected_intake:
+        _replay_abort(
+            f"intake sha256 不符 caller 指定值：期待 {expected_intake}，"
+            f"實檔 {intake_sha256}"
+        )
+    intake = _replay_json(intake_path, "intake")
+    if not isinstance(intake, dict):
+        _replay_abort("intake 不是 object")
+    if intake.get("schema_version") != "editorial-intake/postclose-delta-v1":
+        _replay_abort(f"intake schema_version 不符：{intake.get('schema_version')}")
+    if intake.get("phase") != "postclose_delta":
+        _replay_abort(f"intake phase 必須是 postclose_delta：{intake.get('phase')}")
+    if str(intake.get("episode")) != f"EP{episode}":
+        _replay_abort(f"intake episode {intake.get('episode')} 不是 EP{episode}")
+    if str(intake.get("air_date")) != date_label(selection_slot_date):
+        _replay_abort(
+            f"intake air_date {intake.get('air_date')} 不是 selection slot "
+            f"{date_label(selection_slot_date)}"
+        )
+    built_at = _replay_taipei_datetime(intake.get("built_at"), "intake built_at")
+    if built_at > now:
+        _replay_abort(f"intake built_at {intake.get('built_at')} 在未來")
+
+    receipts = intake.get("current_source_receipts")
+    if not isinstance(receipts, list) or not receipts:
+        _replay_abort("intake 缺 current_source_receipts")
+    board_receipts = [
+        row for row in receipts
+        if isinstance(row, dict) and row.get("role") == "closing_candidate_delta"
+    ]
+    if len(board_receipts) != 1:
+        _replay_abort(
+            f"closing_candidate_delta receipt 必須唯一，實得 {len(board_receipts)}"
+        )
+    board_receipt = board_receipts[0]
+    if board_receipt.get("id") != "current_sector_board":
+        _replay_abort(
+            f"closing_candidate_delta receipt id 不符：{board_receipt.get('id')}"
+        )
+    board_rel = str(board_receipt.get("path") or "")
+    board_path = (base / board_rel).resolve() if board_rel else base
+    if not board_rel or not board_path.is_relative_to(episode_dir):
+        _replay_abort(
+            f"sector-board 必須位於 ep{episode} 目錄內：{board_rel or 'missing'}"
+        )
+    if not board_path.is_file():
+        _replay_abort(f"sector-board 不存在：{board_path}")
+    board_declared = str(board_receipt.get("sha256") or "")
+    if not re.fullmatch(r"[0-9a-f]{64}", board_declared):
+        _replay_abort(
+            f"sector-board sha256 不是 64 位 hex：{board_declared or 'missing'}"
+        )
+    board_actual = sha256_file(board_path)
+    if board_actual != board_declared:
+        _replay_abort(
+            f"sector-board sha256 不符：intake 記 {board_declared}，實檔 {board_actual}"
+        )
+
+    board = _replay_json(board_path, "sector-board")
+    if not isinstance(board, dict):
+        _replay_abort("sector-board 不是 object")
+    if board.get("schema_version") != "sector-board/v1":
+        _replay_abort(f"sector-board schema_version 不符：{board.get('schema_version')}")
+    if board.get("episode") != episode:
+        _replay_abort(f"sector-board episode {board.get('episode')} 不是 {episode}")
+    window = board.get("window")
+    if not isinstance(window, dict):
+        _replay_abort("sector-board 缺 window")
+    if not holiday_slot and str(window.get("as_of")) != selection_slot_date.isoformat():
+        _replay_abort(
+            f"sector-board window.as_of {window.get('as_of')} 不是 selection slot "
+            f"{selection_slot_date.isoformat()}"
+        )
+    if str(window.get("as_of")) != market_as_of_date.isoformat():
+        _replay_abort(
+            f"sector-board window.as_of {window.get('as_of')} 不是本次 market as_of "
+            f"{market_as_of_date.isoformat()}"
+        )
+    raw_session_dates = window.get("session_dates")
+    if not isinstance(raw_session_dates, list) or not raw_session_dates:
+        _replay_abort("sector-board window.session_dates 為空")
+    board_sessions = [
+        _replay_iso_date(value, "sector-board session_dates") for value in raw_session_dates
+    ]
+    if board_sessions != sorted(set(board_sessions)):
+        _replay_abort("sector-board session_dates 重複或未排序")
+    if board_sessions[-1] != market_as_of_date:
+        _replay_abort(
+            f"sector-board session_dates 末日 {board_sessions[-1].isoformat()} "
+            f"不是 market as-of {market_as_of_date.isoformat()}"
+        )
+    outside = [day.isoformat() for day in board_sessions if day not in live_sessions]
+    if outside:
+        _replay_abort(
+            "sector-board session_dates 不在本次實抓交易 calendar 內："
+            + "、".join(outside)
+        )
+    snapshot_at = _replay_taipei_datetime(
+        window.get("fetched_at"), "sector-board window.fetched_at"
+    )
+    if snapshot_at > now:
+        _replay_abort(f"sector-board snapshot 時間 {window.get('fetched_at')} 在未來")
+    if built_at.date() != observation_date:
+        _replay_abort(
+            f"intake built_at {intake.get('built_at')} 不在目標 as-of "
+            f"{observation_date.isoformat()} 當天（Asia/Taipei）"
+        )
+    if snapshot_at > built_at:
+        _replay_abort(
+            f"sector-board snapshot 時間 {window.get('fetched_at')} 晚於 intake built_at "
+            f"{intake.get('built_at')}"
+        )
+
+    evidence_rows = board.get("source_evidence")
+    if not isinstance(evidence_rows, list) or not evidence_rows:
+        _replay_abort("sector-board 缺 source_evidence")
+    wanted: dict[str, dict[str, Any]] = {}
+    for row in evidence_rows:
+        if not isinstance(row, dict):
+            continue
+        source_id = str(row.get("source_id") or "")
+        if source_id not in COMPANY_PROFILE_REPLAY_ENDPOINTS:
+            continue
+        if source_id in wanted:
+            _replay_abort(f"source_evidence 有重複的 {source_id}")
+        wanted[source_id] = row
+    for source_id, endpoint in COMPANY_PROFILE_REPLAY_ENDPOINTS.items():
+        row = wanted.get(source_id)
+        if row is None:
+            _replay_abort(f"source_evidence 缺 {source_id}")
+            continue
+        if row.get("role") != "master":
+            _replay_abort(f"{source_id} role 必須是 master：{row.get('role')}")
+        if str(row.get("endpoint")) != endpoint:
+            _replay_abort(
+                f"{source_id} endpoint 不符：期待 {endpoint}，實為 {row.get('endpoint')}；"
+                "不得用別的 endpoint（例如 MI_QFIIS 的發行股數）冒充公司基本資料 master"
+            )
+
+    loaded: dict[str, dict[str, Any]] = {}
+    for source_id in COMPANY_PROFILE_REPLAY_ENDPOINTS:
+        row = wanted[source_id]
+        digest = str(row.get("raw_sha256") or "")
+        if not re.fullmatch(r"[0-9a-f]{64}", digest):
+            _replay_abort(f"{source_id} raw sha256 不是 64 位 hex：{digest or 'missing'}")
+        raw_path = (raw_dir / f"{digest}.json").resolve()
+        if not raw_path.is_relative_to(raw_dir):
+            _replay_abort(f"{source_id} raw 路徑逃出 data/raw：{raw_path}")
+        if not raw_path.is_file():
+            _replay_abort(f"{source_id} raw 不存在：{raw_path}")
+        raw_actual = sha256_file(raw_path)
+        if raw_actual != digest:
+            _replay_abort(
+                f"{source_id} raw sha256 不符：宣告 {digest}，實檔 {raw_actual}"
+            )
+        observed_at = _replay_taipei_datetime(
+            row.get("fetched_at"), f"{source_id} fetched_at"
+        )
+        if observed_at > now:
+            _replay_abort(f"{source_id} 觀測時間 {row.get('fetched_at')} 在未來")
+        if observed_at > snapshot_at:
+            _replay_abort(
+                f"{source_id} 觀測時間 {row.get('fetched_at')} 晚於原 snapshot "
+                f"{window.get('fetched_at')}"
+            )
+        if observed_at.date() != observation_date:
+            expected_label = (
+                f"intake 日 {observation_date.isoformat()}" if holiday_slot
+                else f"目標 as-of {market_as_of_date.isoformat()}"
+            )
+            _replay_abort(
+                f"{source_id} 觀測日 {observed_at.date().isoformat()} 不是{expected_label}；"
+                "前一個交易 session 的觀測不是"
+                "「當時所知」"
+            )
+        if observed_at < target_close:
+            hour, minute = COMPANY_PROFILE_REPLAY_MIN_OBSERVED_HHMM
+            _replay_abort(
+                f"{source_id} 觀測時間 {row.get('fetched_at')} 不在收盤後"
+                f"（{hour:02d}:{minute:02d} 之後才算）"
+            )
+        reporting_date = _replay_iso_date(
+            row.get("returned_date"), f"{source_id} returned_date"
+        )
+        if reporting_date > market_as_of_date:
+            _replay_abort(
+                f"{source_id} returned_date {reporting_date.isoformat()} 晚於 market as-of "
+                f"{market_as_of_date.isoformat()}"
+            )
+        if reporting_date not in session_index:
+            _replay_abort(
+                f"{source_id} returned_date {reporting_date.isoformat()} 不是實際交易 session"
+            )
+        lag = target_position - session_index[reporting_date]
+        if lag > COMPANY_PROFILE_REPLAY_MAX_LAG_SESSIONS:
+            _replay_abort(
+                f"{source_id} returned_date {reporting_date.isoformat()} 落後 market as-of "
+                f"{lag} 個交易 session，上限 {COMPANY_PROFILE_REPLAY_MAX_LAG_SESSIONS}"
+            )
+        if reporting_date > observed_at.date():
+            _replay_abort(
+                f"{source_id} returned_date {reporting_date.isoformat()} 晚於觀測日 "
+                f"{observed_at.date().isoformat()}"
+            )
+        body = _replay_json(raw_path, f"{source_id} raw")
+        loaded[source_id] = {
+            "body": body,
+            "digest": digest,
+            "raw_path": raw_path,
+            "observed_at": observed_at,
+            "observed_at_text": str(row.get("fetched_at")),
+            "reporting_date": reporting_date,
+            "lag": lag,
+        }
+
+    # The declared returned_date must match what the bytes actually say.  Without this
+    # an operator could pair any raw body with any as-of and the SHA chain would still
+    # verify — the chain proves the file is untouched, not that it is the right file.
+    validate_company_profile_as_of(
+        loaded["twse_master"]["body"],
+        expected=loaded["twse_master"]["reporting_date"],
+        date_field="出表日期",
+        source="TWSE company profile (replay)",
+    )
+    validate_company_profile_as_of(
+        loaded["tpex_master"]["body"],
+        expected=loaded["tpex_master"]["reporting_date"],
+        date_field="Date",
+        source="TPEx company profile (replay)",
+    )
+    recent_body = loaded["twse_recent_listings"]["body"]
+    if not isinstance(recent_body, dict):
+        _replay_abort("twse_recent_listings replay body 不是 object")
+    recent_semantics = str(wanted["twse_recent_listings"].get("date_semantics"))
+    if recent_semantics != "request_as_of_endpoint_response_date_null":
+        _replay_abort(
+            f"twse_recent_listings date_semantics 不符：{recent_semantics}"
+        )
+    if response_date(recent_body) is not None:
+        _replay_abort(
+            "twse_recent_listings date_semantics 宣告 endpoint 沒有回應日期，"
+            f"但 body 帶了 date={recent_body.get('date')}"
+        )
+    if loaded["twse_recent_listings"]["reporting_date"] != market_as_of_date:
+        _replay_abort(
+            "twse_recent_listings returned_date 是 request as-of，必須等於 market as-of "
+            f"{market_as_of_date.isoformat()}"
+        )
+
+    def relative(path: Path) -> str:
+        try:
+            return str(path.relative_to(base))
+        except ValueError:
+            return str(path)
+
+    def row_count(source_id: str) -> int:
+        body = loaded[source_id]["body"]
+        if isinstance(body, list):
+            return len(body)
+        data = body.get("data") or ((body.get("tables") or [{}])[0].get("data") or [])
+        return len(data)
+
+    witness: dict[str, Any] = {
+        "contract_version": COMPANY_PROFILE_REPLAY_CONTRACT_VERSION,
+        "mode": "replay_pinned_intake",
+        # Formal downstream gates must be able to tell this apart from a live
+        # same-day fetch.  Never flip this to True.
+        "claims_live_same_day_source": False,
+        "selection_slot_date": selection_slot_date.isoformat(),
+        "market_as_of_date": market_as_of_date.isoformat(),
+        "holiday_slot_replay": holiday_slot,
+        "replayed_at": now.isoformat(),
+        "max_reporting_lag_sessions": COMPANY_PROFILE_REPLAY_MAX_LAG_SESSIONS,
+        "trading_calendar_basis": "scanner_verified_actual_trading_days",
+        "intake": {
+            "path": relative(intake_path),
+            "sha256": intake_sha256,
+            "episode": str(intake.get("episode")),
+            "air_date": str(intake.get("air_date")),
+            "built_at": str(intake.get("built_at")),
+        },
+        "sector_board": {
+            "path": relative(board_path),
+            "sha256": board_declared,
+            "as_of": str(window.get("as_of")),
+            "session_dates": [day.isoformat() for day in board_sessions],
+            "snapshot_fetched_at": str(window.get("fetched_at")),
+        },
+        "sources": {
+            source_id: {
+                "endpoint": COMPANY_PROFILE_REPLAY_ENDPOINTS[source_id],
+                "raw_path": relative(entry["raw_path"]),
+                "raw_sha256": entry["digest"],
+                "reporting_date": entry["reporting_date"].isoformat(),
+                "reporting_lag_sessions": entry["lag"],
+                "observed_at": entry["observed_at_text"],
+                "row_count": row_count(source_id),
+            }
+            for source_id, entry in sorted(loaded.items())
+        },
+        "note": (
+            "回放的是原 postclose intake 當時真的抓到的 company master。"
+            "reporting_date 可能早於 selection as-of；不得對外宣稱為同日 live 取數。"
+        ),
+    }
+
+    source_receipts = {
+        COMPANY_PROFILE_REPLAY_CACHE_NAMES[source_id]: {
+            "source": f"{COMPANY_PROFILE_REPLAY_ENDPOINTS[source_id]} (replay)",
+            "url": COMPANY_PROFILE_REPLAY_URLS[source_id],
+            "cache": str(entry["raw_path"]),
+            "cache_hit": False,
+            "transport": "replay_pinned_intake",
+            "sha256": entry["digest"],
+            "reporting_date": entry["reporting_date"].isoformat(),
+            "reporting_lag_sessions": entry["lag"],
+            "observed_at": entry["observed_at_text"],
+            "replayed_at": now.isoformat(),
+            "replay_intake_sha256": intake_sha256,
+            "replay_sector_board_sha256": board_declared,
+            "claims_live_same_day_source": False,
+        }
+        for source_id, entry in loaded.items()
+    }
+
+    return CompanyProfileReplay(
+        twse_rows=loaded["twse_master"]["body"],
+        tpex_rows=loaded["tpex_master"]["body"],
+        recent_body=recent_body,
+        twse_reporting_date=loaded["twse_master"]["reporting_date"],
+        witness=witness,
+        source_receipts=source_receipts,
+    )
+
+
+def company_profile_source_identity(
+    *,
+    market_as_of_date: date,
+    replay: CompanyProfileReplay | None,
+) -> dict[str, Any]:
+    """Stable identity of where this run read the company master from.
+
+    `replayed_at` is deliberately excluded: a legitimate second pass runs at a
+    different wall clock and must still match the first pass.  Everything that could
+    change *which bytes were read* is in — mode, the pinned intake and sector-board
+    digests, and per-source endpoint / raw digest / reporting date / observation time.
+
+    A live run has no pinned bytes to bind (it re-fetches, and is held to the exact
+    as-of gate instead), so its identity is only mode + as-of.  That is the honest
+    whole of it, and it still makes a live<->replay switch between the two passes a
+    hash mismatch, which is the failure this identity exists to catch.
+    """
+    if replay is None:
+        return {
+            "contract_version": COMPANY_PROFILE_SOURCE_IDENTITY_CONTRACT_VERSION,
+            "mode": "live_exact_as_of",
+            "market_as_of_date": market_as_of_date.isoformat(),
+        }
+    witness = replay.witness
+    return {
+        "contract_version": COMPANY_PROFILE_SOURCE_IDENTITY_CONTRACT_VERSION,
+        "mode": witness["mode"],
+        "market_as_of_date": market_as_of_date.isoformat(),
+        "intake_sha256": witness["intake"]["sha256"],
+        "sector_board_sha256": witness["sector_board"]["sha256"],
+        "sources": {
+            source_id: {
+                "endpoint": entry["endpoint"],
+                "raw_sha256": entry["raw_sha256"],
+                "reporting_date": entry["reporting_date"],
+                "observed_at": entry["observed_at"],
+            }
+            for source_id, entry in sorted(witness["sources"].items())
+        },
+    }
+
+
+def company_profile_source_identity_sha256(
+    *,
+    market_as_of_date: date,
+    replay: CompanyProfileReplay | None,
+) -> str:
+    return canonical_payload_sha256(
+        company_profile_source_identity(
+            market_as_of_date=market_as_of_date, replay=replay
+        )
+    )
+
+
 def fetch_company_maps(
-    fetcher: OfficialFetcher, as_of: date
+    fetcher: OfficialFetcher,
+    as_of: date,
+    replay: CompanyProfileReplay | None = None,
 ) -> dict[str, dict[str, dict[str, Any]]]:
+    if replay is not None:
+        # Historical replay: transport is the pinned intake, not the network.
+        # Parsing, ordinary-share filtering and the issued-shares field read below
+        # stay byte-identical to the live path.
+        twse = replay.twse_rows
+        tpex = replay.tpex_rows
+        recent = replay.recent_body
+        fetcher.sources.update(replay.source_receipts)
+        return _build_company_maps(as_of, twse, tpex, recent, replay=replay)
     twse_url = "https://openapi.twse.com.tw/v1/opendata/t187ap03_L"
     twse_csv_url = "https://mopsfin.twse.com.tw/opendata/t187ap03_L.csv"
     tpex_url = "https://www.tpex.org.tw/openapi/v1/mopsfin_t187ap03_O"
@@ -2183,6 +2827,16 @@ def fetch_company_maps(
     recent = fetcher.json(
         "TWSE recent listings", recent_url, "twse_newlisting.json", max_age_seconds=21_600
     )
+    return _build_company_maps(as_of, twse, tpex, recent)
+
+
+def _build_company_maps(
+    as_of: date,
+    twse: list[dict[str, Any]],
+    tpex: list[dict[str, Any]],
+    recent: dict[str, Any],
+    replay: CompanyProfileReplay | None = None,
+) -> dict[str, dict[str, dict[str, Any]]]:
     companies = {
         "上市": {
             str(row.get("公司代號", "")).strip(): {
@@ -2213,6 +2867,7 @@ def fetch_company_maps(
         date_idx = fields.index("股票上市買賣日期")
     except ValueError as exc:
         raise DataAbort(f"TWSE recent listings 欄位不完整：{fields}") from exc
+    fallback_codes: list[str] = []
     for row in rows:
         stock_id = str(row[code_idx] or "").strip()
         match = re.fullmatch(r"(\d{3})[./](\d{2})[./](\d{2})", str(row[date_idx] or "").strip())
@@ -2234,6 +2889,24 @@ def fetch_company_maps(
                 "issued_common_shares": None,
                 "issued_common_shares_field": ISSUED_SHARES_FIELDS["上市"],
             }
+            fallback_codes.append(stock_id)
+    if replay is not None:
+        # A master that is one session stale cannot describe a company that listed
+        # after it was published.  Such a code would reach the universe through the
+        # recent-listing fallback with issued_common_shares=None — a denominator gap
+        # created by the replay itself, not by the official data.  Fail closed.
+        lagged = sorted(
+            stock_id for stock_id in fallback_codes
+            if date.fromisoformat(companies["上市"][stock_id]["listed_at"])
+            > replay.twse_reporting_date
+        )
+        if lagged:
+            _replay_abort(
+                f"回放的 TWSE master 出表日 {replay.twse_reporting_date.isoformat()} "
+                "早於這些個股的上市日，它們會沒有官方股數欄位就進入母體："
+                + "、".join(lagged)
+            )
+        replay.witness["recent_listing_fallback_codes"] = list(fallback_codes)
     return companies
 
 
@@ -2447,6 +3120,87 @@ def called_entries(history: dict[str, Any], stock_id: str) -> list[dict[str, Any
     return [entry for entry in raw if isinstance(entry, dict)]
 
 
+def owner_publication_confirmation(
+    podcast_dir: Path,
+    episode_label: str,
+    ledger_path: Path,
+    ledger_sha256: str,
+    ledger: dict[str, Any],
+    selection_week_end: date | None,
+) -> tuple[str, dict[str, str]] | None:
+    """Prospective public-card evidence; never backfill published_at itself.
+
+    A frozen calls file without published_at is not enough. The owner must
+    separately confirm the *card* was posted, and that confirmation must be
+    tied to this frozen population (exact ledger SHA or a reviewed public URL
+    plus current HTML/image hashes). A confirmation made on the selection day
+    is excluded: this loader has a date, not an intra-day decision timestamp.
+    """
+    proofs: list[tuple[datetime, str, Path, dict[str, Any]]] = []
+    for file in sorted(podcast_dir.glob("ep*/publication-confirmations/*.json")):
+        try:
+            proof = json.loads(file.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError) as exc:
+            raise DataAbort(f"公開確認檔無法解析：{file}：{exc}") from exc
+        if str(proof.get("episode") or "").upper() != episode_label:
+            continue
+        if proof.get("source_type") != "direct_owner_reply":
+            continue
+        try:
+            recorded = datetime.fromisoformat(str(proof["recorded_at"]).replace("Z", "+00:00"))
+            if recorded.tzinfo is None:
+                raise ValueError("timezone missing")
+        except (KeyError, ValueError) as exc:
+            raise DataAbort(f"本人發布確認缺合法 recorded_at：{file}") from exc
+        if selection_week_end is not None and recorded.astimezone(timezone(timedelta(hours=8))).date() >= selection_week_end:
+            continue
+        proofs.append((recorded, str(file.relative_to(podcast_dir.parent)), file, proof))
+    if not proofs:
+        return None
+    recorded, relative, file, proof = max(proofs, key=lambda row: row[0])
+    if proof.get("published") is not True:
+        return None
+    anchor = proof.get("local_population_ref") or {}
+    ledger_relative = str(ledger_path.relative_to(podcast_dir))
+    if anchor:
+        if anchor.get("path") != ledger_relative or anchor.get("sha256") != ledger_sha256:
+            raise DataAbort(f"本人公開確認所指母體與當版 published-calls 不符：{file}")
+        return "owner_confirmed_exact_ledger", {relative: sha256_file(file)}
+
+    # Some older owner replies name the public IG post and record a reviewed
+    # four-image comparison, but did not store a per-image SHA in that reply.
+    # Recheck every image against the already-frozen ledger; this is a lower
+    # evidence tier than an exact ledger reference, never a claim that the
+    # current IG sidecar was downloaded again in this run.
+    url = str(proof.get("published_url") or "")
+    review = proof.get("verification") or {}
+    if not (proof.get("published_version_verified") is True
+        and url.startswith(("https://www.instagram.com/p/", "https://www.instagram.com/jiucaivoice/p/"))
+        and isinstance(review.get("verified_at"), str)
+        and isinstance(review.get("method"), str)
+        and str(review.get("local_source") or "").startswith(f"{episode_label.lower()}/")):
+        return None
+    html_relative = str(ledger.get("card_source") or "")
+    html = podcast_dir / html_relative.removeprefix("podcast/")
+    if (not html_relative.startswith(f"{episode_label.lower()}/")
+        or not html.resolve().is_relative_to((podcast_dir / episode_label.lower()).resolve())
+        or not html.is_file() or html.is_symlink()):
+        raise DataAbort(f"本人公開確認的卡 HTML 缺件：{ledger_path}")
+    if sha256_file(html) != ledger.get("card_html_sha256"):
+        raise DataAbort(f"本人公開確認的卡 HTML 與凍結母體不符：{html}")
+    hashes = {relative: sha256_file(file), str(html.relative_to(podcast_dir.parent)): sha256_file(html)}
+    for asset in ledger.get("assets") or []:
+        target = html.parent / str(asset.get("file") or "")
+        if (not target.resolve().is_relative_to(html.parent.resolve())
+            or not target.is_file() or target.is_symlink()
+            or sha256_file(target) != asset.get("sha256")):
+            raise DataAbort(f"本人公開確認的卡圖與凍結母體不符：{target}")
+        hashes[str(target.relative_to(podcast_dir.parent))] = sha256_file(target)
+    if len(ledger.get("assets") or []) < 4:
+        raise DataAbort(f"本人公開確認缺四張凍結圖：{ledger_path}")
+    return "owner_confirmed_reviewed_post", hashes
+
+
 def load_published_call_ledger(
     podcast_dir: Path,
     *,
@@ -2457,8 +3211,8 @@ def load_published_call_ledger(
     `issued_at` is publication workflow metadata, not the scanner's week end. The
     selection week is therefore read from the hash-recorded source
     `biaotai-scan.json`. Null `published_at` ledgers are ignored except the explicit
-    EP38 legacy migration used by the pre-existing Q3/Q4 cooldown; Q2 separately
-    requires `formally_published=True`.
+    EP38 legacy migration and a later owner-confirmed public card tied to the
+    frozen ledger. Q2 separately requires `formally_published=True`.
     """
     # Verdicts annotate cooldown receipts but never affect eligibility/ranking, so
     # they are intentionally not part of preregistration input hashes.
@@ -2496,6 +3250,13 @@ def load_published_call_ledger(
             raise DataAbort(f"published calls episode 不合法：{path}")
         published_at = str(payload.get("published_at") or "").strip()
         formally_published = bool(published_at)
+        owner_proof = None
+        if not formally_published:
+            owner_proof = owner_publication_confirmation(
+                podcast_dir, episode_label, path, ledger_sha256, payload,
+                selection_week_end,
+            )
+            formally_published = owner_proof is not None
         legacy_q34_publication = (
             not formally_published
             and episode_label in Q34_LEGACY_NULL_PUBLISHED_AT_EPISODES
@@ -2558,6 +3319,8 @@ def load_published_call_ledger(
             continue
         input_hashes[ledger_path] = ledger_sha256
         input_hashes[source_scan_path] = source_scan_sha256
+        if owner_proof:
+            input_hashes.update(owner_proof[1])
 
         for row in payload.get("calls", []):
             quadrant = row.get("quadrant")
@@ -2578,8 +3341,8 @@ def load_published_call_ledger(
                 "formally_published": formally_published,
                 "publication_evidence": (
                     "published_at"
-                    if formally_published
-                    else "legacy_migration_ep38"
+                    if published_at
+                    else owner_proof[0] if owner_proof else "legacy_migration_ep38"
                 ),
                 "verdict": verdicts.get(call_id),
                 "ledger_path": ledger_path,
@@ -4621,6 +5384,10 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--week-end", type=parse_iso_date, required=True, help="法人週窗末日 YYYY-MM-DD")
     parser.add_argument("--price-start", type=parse_iso_date, required=True, help="週報酬基期交易日 YYYY-MM-DD")
     parser.add_argument(
+        "--verified-closure-last-session", type=parse_iso_date,
+        help="只由 run-slot 已驗上市與上櫃休市後傳入；選股仍用當週最後交易日收盤",
+    )
+    parser.add_argument(
         "--history",
         type=Path,
         default=Path(__file__).resolve().with_name("biaotai-history.json"),
@@ -4672,6 +5439,21 @@ def parse_args() -> argparse.Namespace:
         default=repo_root / ".tmp" / "biaotai-cache",
         help="官方 JSON cache 目錄",
     )
+    parser.add_argument(
+        "--company-profile-replay",
+        type=Path,
+        help=(
+            "歷史回放（操作者明選才生效）：綁定原 postclose intake 的 SHA 鏈，"
+            "回放當時真的抓到的公司基本資料 master。普通現抓維持 exact-date gate。"
+        ),
+    )
+    parser.add_argument(
+        "--company-profile-replay-intake-sha256",
+        help=(
+            "回放必附：呼叫端事先鎖定的原 postclose intake sha256。"
+            "鏈內自洽鎖不住『這是不是原本那份 intake』，頂層一定要先鎖 bytes。"
+        ),
+    )
     parser.add_argument("--refresh", action="store_true", help="忽略 cache，重抓官方資料")
     parser.add_argument("--no-history-write", action="store_true", help="驗證用：不更新 history")
     parser.add_argument(
@@ -4686,6 +5468,14 @@ def main() -> int:
     args = parse_args()
     if args.episode <= 0:
         raise DataAbort("episode 必須是正整數")
+    if (args.company_profile_replay is None) != (
+        args.company_profile_replay_intake_sha256 is None
+    ):
+        raise DataAbort(
+            "--company-profile-replay 與 --company-profile-replay-intake-sha256 "
+            "必須成對給定：回放入口不收沒有事先鎖定 bytes 的 intake，"
+            "也不收沒有 intake 的孤兒 SHA"
+        )
     if not (args.price_start < args.week_start <= args.week_end):
         raise DataAbort("日期必須滿足 price-start < week-start <= week-end")
     if args.week_end.weekday() != 4:
@@ -4733,7 +5523,8 @@ def main() -> int:
 
     required_price_dates = {args.price_start}
     price_history, market_calendar = fetch_price_history(
-        fetcher, args.week_end, required_price_dates
+        fetcher, args.week_end, required_price_dates,
+        verified_closure_last_session=args.verified_closure_last_session,
     )
     market_as_of_date = date.fromisoformat(market_calendar["market_as_of_date"])
     trading_days = [
@@ -4762,7 +5553,22 @@ def main() -> int:
         )
     flow_by_day = {day: fetch_flow_day(fetcher, day) for day in trading_days}
     benchmarks = fetch_benchmarks(fetcher, args.price_start, market_as_of_date)
-    companies = fetch_company_maps(fetcher, market_as_of_date)
+    company_profile_replay = None
+    if args.company_profile_replay is not None:
+        company_profile_replay = load_company_profile_replay(
+            args.company_profile_replay,
+            episode=args.episode,
+            selection_slot_date=args.week_end,
+            market_as_of_date=market_as_of_date,
+            trading_sessions=list(price_history),
+            expected_intake_sha256=args.company_profile_replay_intake_sha256,
+        )
+    companies = fetch_company_maps(
+        fetcher, market_as_of_date, replay=company_profile_replay
+    )
+    company_profile_source_sha256 = company_profile_source_identity_sha256(
+        market_as_of_date=market_as_of_date, replay=company_profile_replay
+    )
     # 公司行動的取數範圍必須覆蓋所有下游指標中最長的回看窗，不是觀察窗。
     # MA20 是目前最長的（20 個交易日）；未來加 ma60／布林／RSI 要同步改 MAX_LOOKBACK_DAYS，
     # 否則會重演 2026-07-26 那次上櫃 178 檔漏還原。
@@ -5349,6 +6155,7 @@ def main() -> int:
                 experiment_issuance_contract=experiment_issuance_contract,
                 taxonomy_sha256=taxonomy_sha256,
                 sector_context_sha256=sector_context_sha256,
+                company_profile_source_sha256=company_profile_source_sha256,
             )
         )
         selected = {
@@ -5510,6 +6317,9 @@ def main() -> int:
         "selection_snapshot": selection_snapshot_sha256,
         "episode_contract": episode_contract["snapshot_sha256"],
         "market_calendar": market_calendar["snapshot_sha256"],
+        # Written on every run, live or replay, so the second pass always has
+        # something to compare against instead of an absent key.
+        COMPANY_PROFILE_SOURCE_HASH_KEY: company_profile_source_sha256,
     }
     if taxonomy_sha256 is not None and sector_context_sha256 is not None:
         pending_source_hashes.update({
@@ -5744,8 +6554,19 @@ def main() -> int:
         "exits": exits,
         "evidence": evidence,
         "sources": sorted(fetcher.sources.values(), key=lambda item: item["cache"]),
+        "company_profile_replay": (
+            company_profile_replay.witness if company_profile_replay else None
+        ),
         "validation": {
             "official_date_gate": "PASS",
+            # official_date_gate covers the price/flow/benchmark endpoints, which are
+            # always fetched live on the exact target session.  The company master is
+            # a separate axis: state its mode explicitly so a downstream formal gate
+            # can refuse to treat a replay as a live same-day source.
+            "company_profile_source_mode": (
+                "replay_pinned_intake" if company_profile_replay else "live_exact_as_of"
+            ),
+            "company_profile_source_identity_sha256": company_profile_source_sha256,
             "target_year": args.week_end.year,
             "dual_market_price": "PASS",
             "dual_market_institutional": "PASS",

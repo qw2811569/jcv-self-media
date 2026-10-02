@@ -26,6 +26,71 @@ SPEC.loader.exec_module(SCAN)
 
 
 class OfficialFetcherTransportTests(unittest.TestCase):
+    @staticmethod
+    def price_payload(market: str, *, complete: bool) -> dict:
+        day = "20260918"
+        if market == "twse":
+            row = ["2330", "台積電", "1000", "", "100000", "", "101", "", "100", ""]
+            title = "每日收盤行情"
+        else:
+            row = ["5483", "中美晶", "100", "", "", "101", "", "", "1000", "100000"]
+            title = "上櫃股票行情"
+        return {"date": day, "tables": [{"title": title, "data": [row] if complete else []}]}
+
+    def test_current_day_empty_payload_does_not_poison_cache_and_retry_recovers(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            cache = Path(temporary)
+            fetcher = SCAN.OfficialFetcher(cache)
+            twse_ready = False
+
+            def official_response(request, timeout):
+                market = "twse" if "twse.com.tw" in request.full_url else "tpex"
+                return io.BytesIO(json.dumps(self.price_payload(market, complete=twse_ready)).encode())
+
+            with (
+                mock.patch.object(SCAN.urllib.request, "urlopen", side_effect=official_response),
+                mock.patch.object(SCAN.time, "sleep"),
+            ):
+                with self.assertRaisesRegex(SCAN.DataAbort, "當日行情尚未完整"):
+                    SCAN.fetch_price_day(fetcher, date(2026, 9, 18), require_complete=True)
+                self.assertFalse((cache / "mi_20260918.json").exists())
+                self.assertFalse((cache / "tpexq_20260918.json").exists())
+                twse_ready = True
+                data = SCAN.fetch_price_day(fetcher, date(2026, 9, 18), require_complete=True)
+            self.assertIn("2330", data["上市"])
+            self.assertIn("5483", data["上櫃"])
+            self.assertTrue((cache / "mi_20260918.json").exists())
+            self.assertTrue((cache / "tpexq_20260918.json").exists())
+
+    def test_current_day_one_sided_payload_recovers_without_reusing_cache(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            cache = Path(temporary)
+            fetcher = SCAN.OfficialFetcher(cache)
+            tpex_ready = False
+
+            def official_response(request, timeout):
+                market = "twse" if "twse.com.tw" in request.full_url else "tpex"
+                ready = market == "twse" or tpex_ready
+                return io.BytesIO(json.dumps(self.price_payload(market, complete=ready)).encode())
+
+            with (
+                mock.patch.object(SCAN.urllib.request, "urlopen", side_effect=official_response) as urlopen,
+                mock.patch.object(SCAN.time, "sleep"),
+            ):
+                with self.assertRaisesRegex(SCAN.DataAbort, "當日行情尚未完整"):
+                    SCAN.fetch_price_day(fetcher, date(2026, 9, 18), require_complete=True)
+                self.assertTrue((cache / "mi_20260918.json").exists())
+                self.assertFalse((cache / "tpexq_20260918.json").exists())
+                # Simulate an empty TPEx cache left by the old implementation.
+                (cache / "tpexq_20260918.json").write_text(
+                    json.dumps(self.price_payload("tpex", complete=False)), encoding="utf-8"
+                )
+                first_calls = urlopen.call_count
+                tpex_ready = True
+                data = SCAN.fetch_price_day(fetcher, date(2026, 9, 18), require_complete=True)
+            self.assertEqual(urlopen.call_count, first_calls + 2)
+            self.assertIn("5483", data["上櫃"])
+
     def test_certificate_verification_failure_falls_back_to_verified_curl(self) -> None:
         certificate_error = ssl.SSLCertVerificationError(
             1, "certificate verify failed: Missing Subject Key Identifier"

@@ -28,6 +28,7 @@ import {
   rocSlash,
 } from './lib/market-fetch.mjs'
 import { isOrdinaryShare, runCanary, rule as ordinaryRule } from './lib/ordinary-share.mjs'
+import { resolveTpexQuote } from './lib/market-pack-quote-raw.mjs'
 import { parseEpisodeArg } from './lib/slot-params.mjs'
 import { tradingSessionDates } from './lib/sector-card-window.mjs'
 
@@ -86,10 +87,24 @@ const addEvidence = (id, role, market, endpoint, returnedDate, rawSha256, paths,
   })
 
 // ---- 兩市當日行情 ----------------------------------------------------------
+// 近期交易日的官方 payload 還會變（法人數值盤後改版、當日收盤行情要等定稿），
+// 但 HTTP cache 的 key 只含日期，同一個 key 會一直回舊 payload。
+// collect-market-pack.mjs 早就用「最近 7 個日曆日強制刷新」處理這件事；
+// 這裡的 `mi_<date>` 還跟 collect-reveal-daily.mjs 共用同一顆 cache 檔，
+// 那邊每次 forceRefresh 重抓、這邊不重抓，等於看同一個檔卻拿到不同新鮮度。
+const todayTaipeiIso = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Taipei' }).format(new Date())
+const mutableQuoteFloor = (() => {
+  const d = new Date(`${todayTaipeiIso}T00:00:00Z`)
+  d.setUTCDate(d.getUTCDate() - 7)
+  return d.toISOString().slice(0, 10)
+})()
+const fetchQuoteOfficial = (url, cacheKey, iso) =>
+  fetchOfficial(url, cacheKey, { forceRefresh: iso >= mutableQuoteFloor && iso <= todayTaipeiIso })
+
 const quoteRaw = new Map()
 async function quotesTwse(iso) {
-  const { json, raw_sha256: rawSha256 } = await fetchOfficial(
-    `https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?date=${ymd(iso)}&type=ALL&response=json`, `mi_${ymd(iso)}`)
+  const { json, raw_sha256: rawSha256 } = await fetchQuoteOfficial(
+    `https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?date=${ymd(iso)}&type=ALL&response=json`, `mi_${ymd(iso)}`, iso)
   quoteRaw.set(`twse:${iso}`, rawSha256)
   if (json.stat !== 'OK') return null
   const t = (json.tables ?? []).find((x) => Array.isArray(x.fields) && x.fields.includes('證券代號') && x.fields.includes('成交金額'))
@@ -104,8 +119,16 @@ async function quotesTwse(iso) {
   return out
 }
 async function quotesTpex(iso) {
-  const { json, raw_sha256: rawSha256 } = await fetchOfficial(
-    `https://www.tpex.org.tw/www/zh-tw/afterTrading/dailyQuotes?date=${rocSlash(iso)}&response=json`, `tpex_q_${ymd(iso)}`)
+  const url = `https://www.tpex.org.tw/www/zh-tw/afterTrading/dailyQuotes?date=${rocSlash(iso)}&response=json`
+  const fetchOfficialQuote = () => fetchQuoteOfficial(url, `tpex_q_${ymd(iso)}`, iso)
+  // EP60 起，同集 market-pack 已綁並凍結的逐檔行情直接供族群榜使用。
+  // 基期若不在 pack 交易窗、或法人尚未齊到能建立 flow_cross，仍照原路抓官方。
+  // 此見證重用分支不作用於 EP59 與歷史集；壞掉的已宣告見證會阻擋，不轉去重抓掩蓋。
+  const { json, raw_sha256: rawSha256 } = episode >= 60
+    ? await resolveTpexQuote({
+      pack: marketPack, episode, date: iso, rawDir: path.join(podcastDir, 'data/raw'), fetchOfficialQuote,
+    })
+    : await fetchOfficialQuote()
   quoteRaw.set(`tpex:${iso}`, rawSha256)
   const t = json.tables?.[0]
   if (!t?.data?.length) return null

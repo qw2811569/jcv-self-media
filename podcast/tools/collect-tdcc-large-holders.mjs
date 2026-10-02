@@ -547,7 +547,7 @@ async function main() {
   )
 }
 
-const isMain = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)
+const isMain = process.argv[1] && fs.realpathSync(process.argv[1]) === fs.realpathSync(fileURLToPath(import.meta.url))
 if (isMain) {
   main().catch((error) => {
     process.stderr.write(`FAIL ${error.message}\n`)

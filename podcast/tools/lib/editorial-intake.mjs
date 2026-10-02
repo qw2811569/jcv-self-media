@@ -1,4 +1,5 @@
 import crypto from 'node:crypto'
+import { confirmedDualMarketClosure, requiredClosureRecheck } from './market-closure.mjs'
 
 const WEEKDAYS = Object.freeze(['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'])
 
@@ -360,6 +361,64 @@ function membershipDelta(beforeRows, afterRows) {
   }
 }
 
+const POSTCLOSE_RELEVANCE_BASIS = 'preclose_cross_signal_candidates'
+const POSTCLOSE_MANUAL_RECHECK_MARKER = 'MOPS_IR_AFTER_SNAPSHOT_MANUAL_RECHECK'
+
+function postcloseConferenceSnapshot({ preclose, precloseReceipt, currentEvents, presentationAdded, builtAt }) {
+  const airDate = preclose.air_date.slice(0, 10)
+  const relevantStockIds = (preclose.candidate_union ?? [])
+    .filter((candidate) => (
+      Array.isArray(candidate.origins)
+      && candidate.origins.includes('investor_conference')
+      && candidate.origins.some((origin) => origin !== 'investor_conference')
+    ))
+    .map((candidate) => candidate.stock_id)
+    .sort()
+  const relevant = new Set(relevantStockIds)
+  const decksAdded = new Set(presentationAdded.map((item) => item.event_id))
+  const snapshotAt = Date.parse(builtAt)
+  const pending = []
+
+  for (const event of currentEvents ?? []) {
+    if (!relevant.has(event.stock_id) || event.start_date !== airDate) continue
+    const timeMatch = String(event.time ?? '').match(/^([01][0-9]|2[0-3]):([0-5][0-9])$/u)
+    const scheduledAt = timeMatch ? `${airDate}T${timeMatch[0]}:00+08:00` : null
+    let reason = null
+    if (scheduledAt !== null && Date.parse(scheduledAt) > snapshotAt) {
+      reason = 'scheduled_after_snapshot'
+    } else if (scheduledAt === null) {
+      reason = 'scheduled_time_unavailable'
+    } else if (!decksAdded.has(event.event_id)) {
+      reason = 'no_new_presentation_observed_at_snapshot'
+    }
+    if (reason === null) continue
+    pending.push({
+      event_id: event.event_id,
+      stock_id: event.stock_id,
+      name: event.name,
+      scheduled_at: scheduledAt,
+      status: 'PENDING_AFTER_SNAPSHOT',
+      reason,
+      checkpoint: 'manual_recheck_after_event',
+    })
+  }
+  pending.sort((a, b) => (
+    String(a.scheduled_at).localeCompare(String(b.scheduled_at))
+    || a.stock_id.localeCompare(b.stock_id)
+    || a.event_id.localeCompare(b.event_id)
+  ))
+
+  return {
+    mops_ir_as_of: builtAt,
+    mainline_relevance: {
+      basis: POSTCLOSE_RELEVANCE_BASIS,
+      source: { path: precloseReceipt.path, sha256: precloseReceipt.sha256 },
+      stock_ids: relevantStockIds,
+    },
+    pending_after_snapshot: pending,
+  }
+}
+
 export function buildPostcloseDelta({
   preclose,
   precloseReceipt,
@@ -383,8 +442,13 @@ export function buildPostcloseDelta({
     throw new Error('postclose MOPS receipts 至少要覆蓋 sii/otc')
   }
   const airDate = preclose.air_date.slice(0, 10)
-  if (currentMarketPack?.as_of !== airDate) {
+  const closure = confirmedDualMarketClosure(airDate)
+  const expectedMarketDate = closure?.last_complete_session ?? airDate
+  if (currentMarketPack?.as_of !== expectedMarketDate) {
     throw new Error(`postclose market pack as_of 必須是 air_date ${airDate}，收到 ${currentMarketPack?.as_of}`)
+  }
+  if (closure && preclose.data_cutoff.market_as_of.slice(0, 10) !== expectedMarketDate) {
+    throw new Error(`休市日 preclose 市場截點必須是 ${expectedMarketDate}`)
   }
 
   const beforeRanking = preclose.market_candidates
@@ -442,6 +506,7 @@ export function buildPostcloseDelta({
     }))
 
   const requiredRechecks = []
+  if (closure) requiredRechecks.push(requiredClosureRecheck(airDate))
   if (topDelta.entered.length || topDelta.exited.length || bottomDelta.entered.length || bottomDelta.exited.length) {
     requiredRechecks.push('強弱榜成員改變：新進／退出個股要重新拆產品、事件與同業，不沿用盤前分類。')
   }
@@ -451,7 +516,18 @@ export function buildPostcloseDelta({
   if (changedReturns.length) {
     requiredRechecks.push('價格排序有 delta：只更新市場表現，不得用收盤漲跌倒推原先因果。')
   }
-  if (!requiredRechecks.length) requiredRechecks.push('收盤後沒有候選或簡報異動；保留盤前 thesis，但仍重驗 checkpoint。')
+  const conferenceSnapshot = postcloseConferenceSnapshot({
+    preclose,
+    precloseReceipt,
+    currentEvents: currentConferenceEvents,
+    presentationAdded,
+    builtAt,
+  })
+  requiredRechecks.push(
+    `${POSTCLOSE_MANUAL_RECHECK_MARKER}：canonical frozen as-of ${builtAt}；`
+    + `pending_after_snapshot=${conferenceSnapshot.pending_after_snapshot.length}；`
+    + '15:30 成功後不由 17:30 補寫；as-of 後的 IR 不在 snapshot，episode research 必須人工重驗。',
+  )
 
   return {
     schema_version: 'editorial-intake/postclose-delta-v1',
@@ -483,6 +559,7 @@ export function buildPostcloseDelta({
       changed_returns: changedReturns.sort((a, b) => Math.abs(b.delta_pp) - Math.abs(a.delta_pp)),
     },
     conference_delta: {
+      ...conferenceSnapshot,
       added_events: addedEvents,
       removed_events: removedEvents,
       presentation_added: presentationAdded,

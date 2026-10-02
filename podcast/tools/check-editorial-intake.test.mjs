@@ -150,8 +150,22 @@ function makeFixture(t, { episode = 50 } = {}) {
     candidate_delta: {
       top_entered: [], top_exited: [], bottom_entered: [], bottom_exited: [], changed_returns: [],
     },
-    conference_delta: { added_events: [], removed_events: [], presentation_added: [] },
-    required_rechecks: ['收盤後重驗 checkpoint。'],
+    conference_delta: {
+      mops_ir_as_of: '2026-08-28T15:40:00+08:00',
+      mainline_relevance: {
+        basis: 'preclose_cross_signal_candidates',
+        source: {
+          path: `${episodeArg}/editorial-intake.preclose.json`,
+          sha256: sha256File(preclosePath),
+        },
+        stock_ids: [],
+      },
+      pending_after_snapshot: [],
+      added_events: [],
+      removed_events: [],
+      presentation_added: [],
+    },
+    required_rechecks: ['MOPS_IR_AFTER_SNAPSHOT_MANUAL_RECHECK：snapshot frozen as-of 2026-08-28T15:40:00+08:00。'],
   }
   const postclosePath = path.join(root, episodeArg, 'editorial-intake.postclose-delta.json')
   writeJson(postclosePath, postclose)
@@ -191,6 +205,44 @@ test('valid：EP50 preclose 與 postclose delta 都通過，CLI 也回 PASS', (t
   assert.match(child.stdout, /EDITORIAL_INTAKE_PASS EP50 phase=postclose candidates=1/u)
 })
 
+test('valid：已確認休市日可交零市場差分，但拒絕假造當日交易列', (t) => {
+  const fixture = makeFixture(t)
+  const registryFile = path.join(fixture.root, 'episode-registry.json')
+  const registryValue = JSON.parse(fs.readFileSync(registryFile, 'utf8'))
+  registryValue.episodes.ep50.air_date = '2026-09-25'
+  writeJson(registryFile, registryValue)
+  const preMarketFile = path.join(fixture.root, fixture.preSources.market.path)
+  writeJson(preMarketFile, { as_of: '2026-09-24' })
+  fixture.rewritePreclose((value) => {
+    value.air_date = '2026-09-25(Fri)'
+    value.captured_at = '2026-09-25T09:10:00+08:00'
+    value.market_close_deadline = '2026-09-25T13:30:00+08:00'
+    value.data_cutoff.market_as_of = '2026-09-24(Thu)'
+    value.data_cutoff.completed_sessions = ['2026-09-24(Thu)']
+    value.source_receipts.find((item) => item.role === 'market_context').sha256 = sha256File(preMarketFile)
+  })
+  const postMarketFile = path.join(fixture.root, fixture.postSources.market.path)
+  writeJson(postMarketFile, { as_of: '2026-09-24', session_dates: ['2026-09-24'] })
+  fixture.rewritePostclose((value) => {
+    value.air_date = '2026-09-25(Fri)'
+    value.built_at = '2026-09-25T13:17:04+08:00'
+    value.preclose.sha256 = sha256File(fixture.preclosePath)
+    value.current_source_receipts.find((item) => item.role === 'closing_market_delta').sha256 = sha256File(postMarketFile)
+    value.market_delta = {
+      before_as_of: '2026-09-24(Thu)', after_as_of: '2026-09-24(Thu)',
+      new_sessions: [], rows: [],
+    }
+    value.conference_delta.mops_ir_as_of = value.built_at
+    value.conference_delta.mainline_relevance.source.sha256 = sha256File(fixture.preclosePath)
+    value.required_rechecks.push('2026-09-25 上市與上櫃中秋節休市；行情截至 2026-09-24，不存在 2026-09-25 收盤或當日法人資料。')
+  })
+  assert.equal(errorsOf(fixture, 'postclose'), '')
+  fixture.rewritePostclose((value) => {
+    value.market_delta.new_sessions = ['2026-09-25(Fri)']
+  })
+  assert.match(errorsOf(fixture, 'postclose'), /休市日 postclose.market_delta.new_sessions 必須為空/u)
+})
+
 test('hostile：盤後偽造 preclose 必須 BLOCK', (t) => {
   const fixture = makeFixture(t)
   fixture.rewritePreclose((value) => { value.captured_at = '2026-08-28T13:31:00+08:00' })
@@ -215,6 +267,34 @@ test('hostile：postclose parent SHA drift 必須 BLOCK', (t) => {
   const fixture = makeFixture(t)
   fs.appendFileSync(fixture.preclosePath, '\n')
   assert.match(errorsOf(fixture, 'postclose'), /postclose\.preclose\.sha256 與 current source 不一致/u)
+})
+
+test('hostile：postclose 缺 MOPS/IR as-of 必須 BLOCK', (t) => {
+  const fixture = makeFixture(t)
+  fixture.rewritePostclose((value) => { delete value.conference_delta.mops_ir_as_of })
+  assert.match(errorsOf(fixture, 'postclose'), /mops_ir_as_of/u)
+})
+
+test('hostile：pending_after_snapshot 股票不在 data-driven relevance 必須 BLOCK', (t) => {
+  const fixture = makeFixture(t)
+  fixture.rewritePostclose((value) => {
+    value.conference_delta.pending_after_snapshot = [{
+      event_id: 'sii:1001:2026-08-28:fixture',
+      stock_id: '1001',
+      name: '測試公司',
+      scheduled_at: '2026-08-28T16:00:00+08:00',
+      status: 'PENDING_AFTER_SNAPSHOT',
+      reason: 'scheduled_after_snapshot',
+      checkpoint: 'manual_recheck_after_event',
+    }]
+  })
+  assert.match(errorsOf(fixture, 'postclose'), /不在 mainline_relevance\.stock_ids/u)
+})
+
+test('hostile：postclose 沒有 frozen snapshot 的人工重驗 marker 必須 BLOCK', (t) => {
+  const fixture = makeFixture(t)
+  fixture.rewritePostclose((value) => { value.required_rechecks = ['一般 checkpoint。'] })
+  assert.match(errorsOf(fixture, 'postclose'), /MOPS_IR_AFTER_SNAPSHOT_MANUAL_RECHECK/u)
 })
 
 test('hostile：TWSE／TPEx scanned count 任一為零必須 BLOCK', (t) => {

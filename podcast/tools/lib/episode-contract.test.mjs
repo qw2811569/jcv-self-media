@@ -12,6 +12,8 @@ import {
   loadEpisodeContract,
 } from './episode-contract.mjs'
 
+const productionTypesPath = path.resolve(import.meta.dirname, '..', 'episode-types.json')
+
 function fixtureType(overrides = {}) {
   return {
     id: 'fri',
@@ -108,6 +110,21 @@ test('auto 只讀 registry active_episode，producer 明列 recording/release la
     'recording',
     'release',
   ])
+})
+
+test('current wed 對帳單 producer 與 manifest 都鎖同一個系列子目錄', () => {
+  const types = JSON.parse(fs.readFileSync(productionTypesPath, 'utf8'))
+  const wed = types.types.wed
+  const producer = wed.producer_artifacts.find((artifact) => artifact.id === 'weeklyScorecard')
+  assert.deepEqual(producer.canonical_files, [
+    'weekly-scorecard-*-data.json',
+    '每週對帳單/EP{episode}-每週對帳單-*.html',
+    '每週對帳單/EP{episode}-每週對帳單-*.jpg',
+  ])
+  assert.equal(
+    wed.manifest_artifacts.weekly_scorecard,
+    '每週對帳單/EP{episode}-每週對帳單-{window_end}.jpg',
+  )
 })
 
 test('無 consumer 的 work/check 政策欄位不得回塞成假 authority', (t) => {
@@ -318,6 +335,48 @@ test('manifest role 不得缺少、多出或漂移 static descriptor', (t) => {
   assert.throws(
     () => assertManifestMatchesContract(drifted, contract),
     /artifacts\.draft.*static descriptor 漂移/,
+  )
+})
+
+test('window_end descriptor 接受合法 materialized 日期，但不接受改名或任意路徑', (t) => {
+  const base = fixtureType()
+  const type = fixtureType({
+    required_artifact_roles: [...base.required_artifact_roles, 'weekly_scorecard'],
+    prohibited_artifact_roles: [],
+    manifest_artifacts: {
+      ...base.manifest_artifacts,
+      weekly_scorecard: 'EP{episode}-每週對帳單-{window_end}.jpg',
+    },
+  })
+  const podcastDir = makeRoot(t, { type })
+  const contract = loadEpisodeContract({ podcastDir, episodeArg: 'ep44' })
+  const manifest = buildManifest(contract)
+
+  assert.equal(manifest.artifacts.weekly_scorecard, 'EP44-每週對帳單-{window_end}.jpg')
+  manifest.artifacts.weekly_scorecard = 'EP44-每週對帳單-2026-08-07.jpg'
+  assert.doesNotThrow(() => assertManifestMatchesContract(manifest, contract))
+
+  for (const invalid of [
+    'EP44-每週對帳單.jpg',
+    'EP44-每週對帳單-2026-02-31.jpg',
+    'cards/EP44-每週對帳單-2026-08-07.jpg',
+    'EP44-本週族群榜-2026-08-07.jpg',
+  ]) {
+    manifest.artifacts.weekly_scorecard = invalid
+    assert.throws(
+      () => assertManifestMatchesContract(manifest, contract),
+      /weekly_scorecard.*static descriptor 漂移/,
+    )
+  }
+})
+
+test('manifest descriptor 的未知 placeholder 要 fail closed', (t) => {
+  const type = fixtureType()
+  type.manifest_artifacts.draft = '{guessed_date}-draft.md'
+  const podcastDir = makeRoot(t, { type })
+  assert.throws(
+    () => loadEpisodeContract({ podcastDir, episodeArg: 'ep44' }),
+    /不支援的 placeholder：guessed_date/,
   )
 })
 

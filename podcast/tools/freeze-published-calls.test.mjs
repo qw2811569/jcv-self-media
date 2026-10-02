@@ -15,6 +15,37 @@ function linkWorkspaceNodeModules(root) {
   fs.symlinkSync(workspaceNodeModules, path.join(root, 'node_modules'), 'dir')
 }
 
+// EP54+ 的 freeze 會呼叫 tools/selection-validation.mjs 的 freezeSelectionValidation。
+// 合成 fixture（ep99）永遠不會有真實 selection validation 的輸入母體 — policy、scan、
+// published calls 全都是假的 — 所以這裡放一支**契約 stub**：它只證明本檔的接線
+// （有沒有呼叫、參數對不對、回傳怎麼處置），不證明 root 核心算得對。
+// 真實模組落地後的整合驗證是另一輪 QA，不是這支測試涵蓋的範圍。
+const SELECTION_VALIDATION_STUB = `import fs from 'node:fs'
+import path from 'node:path'
+
+export function freezeSelectionValidation({ podcastDir, episodeArg, previewCalls }) {
+  if (previewCalls) return { status: 'READY_TO_FREEZE' }
+  const marker = path.join(podcastDir, 'stub-freeze-calls.json')
+  const rows = fs.existsSync(marker) ? JSON.parse(fs.readFileSync(marker, 'utf8')) : []
+  rows.push({ podcastDir, episodeArg })
+  fs.writeFileSync(marker, JSON.stringify(rows, null, 2))
+  const modeFile = path.join(podcastDir, 'stub-freeze-mode.txt')
+  const mode = fs.existsSync(modeFile) ? fs.readFileSync(modeFile, 'utf8').trim() : 'FROZEN'
+  if (mode === 'THROW') throw new Error('policy drift: source sha 不一致')
+  if (mode === 'BAD_RETURN') return {}
+  return { status: mode }
+}
+`
+
+function writeSelectionValidationStub(root) {
+  fs.writeFileSync(path.join(root, 'tools/selection-validation.mjs'), SELECTION_VALIDATION_STUB)
+}
+
+function stubFreezeCalls(root) {
+  const marker = path.join(root, 'stub-freeze-calls.json')
+  return fs.existsSync(marker) ? JSON.parse(fs.readFileSync(marker, 'utf8')) : []
+}
+
 // 凍結是不可逆的：published_at 一回填就啟動 append-only 鎖。
 // 2026-08-21 之前來源是 `readdirSync(cardDir).find(f => f.endsWith('.html'))`，
 // 也就是讓檔名排序決定要凍哪一張卡——目錄裡多一份舊版存檔就會凍到錯的來源，
@@ -48,8 +79,16 @@ function fixture() {
     path.join(root, 'tools/lib/hybrid-quadrant-selection.mjs'),
   )
   fs.copyFileSync(
+    path.join(toolsDir, 'lib/market-closure.mjs'),
+    path.join(root, 'tools/lib/market-closure.mjs'),
+  )
+  fs.copyFileSync(
     path.join(toolsDir, 'lib/research-mainline-strategy.mjs'),
     path.join(root, 'tools/lib/research-mainline-strategy.mjs'),
+  )
+  fs.copyFileSync(
+    path.join(toolsDir, 'lib/research-mainline-lineage.mjs'),
+    path.join(root, 'tools/lib/research-mainline-lineage.mjs'),
   )
   fs.cpSync(path.join(podcastDir, 'ep46'), path.join(root, 'ep46'), { recursive: true })
   return root
@@ -100,9 +139,18 @@ function publicFixture(t, { zeroCall = false } = {}) {
     path.join(tools, 'lib/hybrid-quadrant-selection.mjs'),
   )
   fs.copyFileSync(
+    path.join(toolsDir, 'lib/market-closure.mjs'),
+    path.join(tools, 'lib/market-closure.mjs'),
+  )
+  fs.copyFileSync(
     path.join(toolsDir, 'lib/research-mainline-strategy.mjs'),
     path.join(tools, 'lib/research-mainline-strategy.mjs'),
   )
+  fs.copyFileSync(
+    path.join(toolsDir, 'lib/research-mainline-lineage.mjs'),
+    path.join(tools, 'lib/research-mainline-lineage.mjs'),
+  )
+  writeSelectionValidationStub(root)
 
   fs.writeFileSync(path.join(episodeDir, 'editorial-thesis.md'), '# ABF thesis\n')
   writeJson(path.join(episodeDir, 'biaotai-scan.json'), { episode: 'EP99', evidence: [] })
@@ -1020,4 +1068,78 @@ test('thesis-led finalized 0-call 合法，舊 policy 的空母體仍 BLOCK', (t
   const legacyEmpty = runEpisode(fixture.root, 'ep99', ['--force'])
   assert.notEqual(legacyEmpty.status, 0)
   assert.match(legacyEmpty.stderr, /thesis-led card／policy 需要 public-issuance\.json 與 finalization/)
+})
+
+// ── selection validation freeze 接線 ────────────────────────────────────────
+// 驗的是「snapshot 成功之後才呼叫、失敗一律非零、失敗不動已寫出的 snapshot」。
+// 契約 stub 的說明見檔頭 SELECTION_VALIDATION_STUB。
+function setStubMode(root, mode) {
+  fs.writeFileSync(path.join(root, 'stub-freeze-mode.txt'), `${mode}\n`)
+}
+
+test('EP54 以前不觸發 selection validation freeze', (t) => {
+  const root = fixture()
+  t.after(() => fs.rmSync(root, { recursive: true, force: true }))
+  writeSelectionValidationStub(root)
+  const result = run(root, ['--force'])
+  assert.equal(result.status, 0, result.stderr || result.stdout)
+  assert.match(result.stdout, /FROZEN/u)
+  assert.deepEqual(stubFreezeCalls(root), [])
+  assert.doesNotMatch(result.stdout, /selection validation freeze/u)
+})
+
+test('EP54 起 snapshot 寫成功後才凍 selection validation，狀態原樣印出', (t) => {
+  const f = publicFixture(t)
+  const result = runEpisode(f.root, 'ep99', ['--policy', 'thesis-led-public-issuance-v1'])
+  assert.equal(result.status, 0, result.stderr || result.stdout)
+  const calls = stubFreezeCalls(f.root)
+  assert.equal(calls.length, 1)
+  assert.equal(calls[0].episodeArg, 'ep99')
+  assert.equal(fs.realpathSync(calls[0].podcastDir), fs.realpathSync(f.root))
+  assert.match(result.stdout, /selection validation freeze：FROZEN/u)
+  // 呼叫必須在 snapshot 之後：snapshot 不在就沒有母體可 pin。
+  assert.equal(fs.existsSync(path.join(f.episodeDir, 'published-calls.json')), true)
+  assert.ok(result.stdout.indexOf('FROZEN:') < result.stdout.indexOf('selection validation freeze'))
+})
+
+test('過窗第一次 freeze 記 MISSED 而不是靜靜成功或回填時間', (t) => {
+  const f = publicFixture(t)
+  setStubMode(f.root, 'MISSED')
+  const result = runEpisode(f.root, 'ep99', ['--policy', 'thesis-led-public-issuance-v1'])
+  assert.equal(result.status, 0, result.stderr || result.stdout)
+  assert.match(result.stdout, /selection validation freeze：MISSED/u)
+  assert.doesNotMatch(result.stdout, /FROZEN$/u)
+})
+
+test('policy／source drift 一律非零，且已寫出的 snapshot 保留原樣不被回捲', (t) => {
+  const f = publicFixture(t)
+  const first = runEpisode(f.root, 'ep99', ['--policy', 'thesis-led-public-issuance-v1'])
+  assert.equal(first.status, 0, first.stderr || first.stdout)
+  const snapshotPath = path.join(f.episodeDir, 'published-calls.json')
+  const before = sha256(snapshotPath)
+
+  setStubMode(f.root, 'THROW')
+  const drift = runEpisode(f.root, 'ep99', ['--policy', 'thesis-led-public-issuance-v1', '--force'])
+  assert.notEqual(drift.status, 0, drift.stdout)
+  assert.match(drift.stderr, /BLOCK: selection validation freeze 失敗：policy drift/u)
+  // snapshot 是 freeze 的產物，drift 不回捲它；重跑同一支指令會再寫出同樣的 bytes。
+  assert.equal(sha256(snapshotPath), before)
+})
+
+test('freezeSelectionValidation 回傳形狀不合約也 BLOCK，不當成成功', (t) => {
+  const f = publicFixture(t)
+  setStubMode(f.root, 'BAD_RETURN')
+  const result = runEpisode(f.root, 'ep99', ['--policy', 'thesis-led-public-issuance-v1'])
+  assert.notEqual(result.status, 0, result.stdout)
+  assert.match(result.stderr, /必須回傳 \{ status: <非空字串> \}/u)
+})
+
+test('EP54 起缺 selection-validation.mjs 直接 BLOCK，不 fail-open', (t) => {
+  const f = publicFixture(t)
+  fs.rmSync(path.join(f.root, 'tools/selection-validation.mjs'))
+  const result = runEpisode(f.root, 'ep99', ['--policy', 'thesis-led-public-issuance-v1'])
+  assert.notEqual(result.status, 0, result.stdout)
+  assert.match(result.stderr, /需要 selection validation freeze，但 tools\/selection-validation\.mjs 載入或來源預驗失敗/u)
+  assert.match(result.stderr, /不得手造 issuance 或回填時間/u)
+  assert.equal(fs.existsSync(path.join(f.episodeDir, 'published-calls.json')), false)
 })

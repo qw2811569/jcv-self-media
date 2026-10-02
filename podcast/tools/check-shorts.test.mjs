@@ -20,6 +20,8 @@ function runCase(seconds, ultrashort = undefined, {
   clipCount = 3,
   audioReceiptMode = 'valid',
   timingCuesTransform = (cues) => cues,
+  followingCues = [3, 4, 2],
+  keepSegmentsOverride,
 } = {}) {
   const root = mkdtempSync(path.join(tmpdir(), 'check-shorts-'))
   try {
@@ -55,11 +57,11 @@ function runCase(seconds, ultrashort = undefined, {
     writeFileSync(path.join(ep, `${episode}.mp3`), outputAudio)
     const sourceSha = createHash('sha256').update(sourceAudio).digest('hex')
     const outputSha = createHash('sha256').update(outputAudio).digest('hex')
-    const keepSegments = audioReceiptMode === 'unmapped'
+    const keepSegments = keepSegmentsOverride ?? (audioReceiptMode === 'unmapped'
       ? [[0, 50], [100, 400]]
       : audioReceiptMode === 'crossing-cue'
         ? [[0, 30], [40, 400]]
-        : [[0, 400]]
+        : [[0, 400]])
     const filterSegments = audioReceiptMode === 'tampered-map' ? [[0, 400]] : keepSegments
     const keptDuration = keepSegments.reduce((sum, [from, to]) => sum + to - from, 0)
     const filterScriptRaw = `${filterSegments
@@ -129,7 +131,7 @@ function runCase(seconds, ultrashort = undefined, {
         },
       } : {}),
       ...shortsMetaOverrides,
-      clips: [first, ...[3, 4, 2].slice(0, clipCount - 1).map((cue, index) => ({
+      clips: [first, ...followingCues.slice(0, clipCount - 1).map((cue, index) => ({
         n: index + 2,
         title: `測試${index + 2}`,
         type: '認錯',
@@ -163,6 +165,50 @@ function runCase(seconds, ultrashort = undefined, {
 }
 
 test('普通片 59 秒仍擋', () => assert.notEqual(runCase(59).status, 0))
+
+function runAnchorCuts({ episode = 'ep99', cuts = [{ cue: 2, whole: true }, { cue: 5, whole: true }], finalSeconds = 64, keepSegmentsOverride } = {}) {
+  return runCase(finalSeconds, undefined, {
+    episode,
+    clipCount: 2,
+    followingCues: [10],
+    keepSegmentsOverride,
+    timingCuesTransform: () => [
+      [1, 0, 2], [2, 4, 12], [3, 12, 64], [4, 64, 70],
+      [5, 70, 78], [6, 78, 80], [10, 200, 260],
+    ].map(([i, start, end]) => ({ i, start, end, dur: end - start, text: `測試句${i}` })),
+    firstOverrides: {
+      from_cue: 1, to_cue: 6, subject_cue: 3, answer_cue: 3, closing_cue: 4,
+      cuts, final_seconds: finalSeconds,
+    },
+  })
+}
+
+test('v2/v3 semantic anchors and closing tail use the whole-cut clip timeline', () => {
+  for (const episode of ['ep47', 'ep99']) {
+    const result = runAnchorCuts({ episode })
+    assert.equal(result.status, 0, `${result.stdout}\n${result.stderr}`)
+  }
+})
+
+test('source keep-map gaps and shorts whole cuts are composed without double subtraction', () => {
+  const result = runAnchorCuts({ keepSegmentsOverride: [[0, 2], [4, 400]], finalSeconds: 62 })
+  assert.equal(result.status, 0, `${result.stdout}\n${result.stderr}`)
+})
+
+test('retained material still triggers the unchanged eight-second anchor and tail limits', () => {
+  const result = runAnchorCuts({ cuts: [], finalSeconds: 80 })
+  assert.notEqual(result.status, 0)
+  assert.match(result.stderr, /主角在第 12\.0s，超過前 8s/)
+  assert.match(result.stderr, /答案在第 12\.0s，超過前 8s/)
+  assert.match(result.stderr, /收尾後還拖了 10\.0s，超過 8s/)
+})
+
+test('partial cuts cannot use estimated text duration to pass semantic timing gates', () => {
+  const result = runAnchorCuts({ cuts: [{ cue: 2, text: '測試' }, { cue: 5, text: '測試' }], finalSeconds: 72 })
+  assert.notEqual(result.status, 0)
+  assert.match(result.stderr, /答案在第 12\.0s/)
+  assert.match(result.stderr, /收尾後還拖了 10\.0s/)
+})
 test('普通片 27 與 31 秒仍擋', () => {
   assert.notEqual(runCase(27).status, 0)
   assert.notEqual(runCase(31).status, 0)

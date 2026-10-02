@@ -13,6 +13,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import crypto from 'node:crypto'
+import { createRequire } from 'node:module'
 import { pathToFileURL } from 'node:url'
 import { validatePublicIssuance } from './lib/biaotai-public-issuance.mjs'
 import { validateHybridQuadrantSelection } from './lib/hybrid-quadrant-selection.mjs'
@@ -503,7 +504,11 @@ for (const role of SCORED_ROLES) {
         source_status: sourceStatus,
         source_status_code: sourceStatusCode,
         evaluation_basis: quadrant === 1 && hybridSelectionContext?.q1_stock_ids.includes(code[1])
-          ? 'research_mainline_settlement: Monday open → Friday close absolute total return band'
+          ? `research_mainline_settlement: ${hybridSelectionContext.policy?.policy_version === 'research-mainline-shadow-v3'
+            ? 'first trading day open → last trading day close'
+            : hybridSelectionContext.policy?.policy_version === 'research-mainline-shadow-v2'
+              ? 'first trading day open → Friday close'
+              : 'Monday open → Friday close'} absolute total return band`
           : 'quadrants-v2 profile-specific benchmark/return band',
         issuance_qualifiers: publicIssuanceContext
           ? [...(thesisLedFrozenQualifiers.get(`${epArg.toUpperCase()}-${code[1]}`) ?? [])]
@@ -757,7 +762,11 @@ const snapshot = {
       ? '這是 legacy 口徑：卡③與卡④點名的股票都算公開預測。'
       : '計分只算卡④點名的正式預測；證據頁只補理由，卡③只回顧已發生的籌碼，都不會多算一檔。',
   benchmark: hybridSelectionContext
-    ? 'profile-specific：①研究主線採週一開盤→週五收盤絕對總報酬；②③④依各自 contract profile'
+    ? `profile-specific：①研究主線採${hybridSelectionContext.policy?.policy_version === 'research-mainline-shadow-v3'
+      ? '首個交易日開盤→最後交易日收盤'
+      : hybridSelectionContext.policy?.policy_version === 'research-mainline-shadow-v2'
+        ? '首個交易日開盤→週五收盤'
+        : '週一開盤→週五收盤'}絕對總報酬；②③④依各自 contract profile`
     : '個股除權息還原總報酬，扣同窗 TAIEX 發行量加權股價報酬指數（TWSE MI_INDEX type=IND）',
   window: evalWindow,
   reveal_episode: null,
@@ -815,10 +824,49 @@ if (evalWindow.source === 'PARSE_FAILED') {
   console.error('BLOCK: 抽不到卡④觀察週日期 — 評估窗不明不得凍結')
   process.exit(1)
 }
-fs.writeFileSync(outPath, `${JSON.stringify(snapshot, null, 2)}\n`)
+// 新 shadow 需要原始契約，先驗來源與既存決策，再寫公開 snapshot。
+// 缺件/漂移不能留下「公開檔已被覆寫，但 shadow 失敗」的半成品。
+const SELECTION_VALIDATION_FIRST_EPISODE = 54
+let freezeSelectionValidation
+if (episodeNumber >= SELECTION_VALIDATION_FIRST_EPISODE) {
+  try {
+    ;({ freezeSelectionValidation } = createRequire(import.meta.url)('./selection-validation.mjs'))
+    if (typeof freezeSelectionValidation !== 'function') throw new Error('未匯出 freezeSelectionValidation')
+    freezeSelectionValidation({ podcastDir, episodeArg: epArg, previewCalls: snapshot })
+  } catch (error) {
+    console.error(`BLOCK: EP${episodeNumber} 需要 selection validation freeze，但 tools/selection-validation.mjs 載入或來源預驗失敗：${error.message}`)
+    console.error('  公開 snapshot 尚未寫入；先依最終名單建立 forecast-contracts.json 並備妥 scan，再重跑。不得手造 issuance 或回填時間。')
+    process.exit(1)
+  }
+}
+// tmp + rename：寫到一半崩潰不能留下截斷的公開 snapshot（下游 producer 會把它當來路不明而擋住）。
+const tmpOut = `${outPath}.${process.pid}.tmp`
+fs.writeFileSync(tmpOut, `${JSON.stringify(snapshot, null, 2)}\n`)
+fs.renameSync(tmpOut, outPath)
 console.log(`FROZEN: ${path.relative(podcastDir, outPath)}`)
 console.log(`  計分母體 ${calls.length} 檔${calls.length ? `：${calls.map((c) => `${c.name} ${c.code}`).join('、')}` : '（finalized no-call）'}`)
 console.log(
   `  ${publicIssuanceContext ? '比較脈絡' : '回顧層'} ${disclosure.length} 筆（不重複計分）· PNG ${assets.length} 張已存指紋`,
 )
 console.log('  ⚠ 卡實際發佈後，回填 published_at／published_urls 才算 freeze 完成')
+
+// EP54 起，snapshot 寫成功之後才凍 selection validation issuance：先有實際卡面母體，
+// 才有東西可以 pin。這不是另一支排程，是同一條 freeze 路徑上的第二個動作。
+// 過窗第一次 freeze 由 root 的工具判成 MISSED 並明寫，這裡不回填時間、不重寫已凍結的決策。
+if (episodeNumber >= SELECTION_VALIDATION_FIRST_EPISODE) {
+  let freezeResult
+  try {
+    freezeResult = freezeSelectionValidation({ podcastDir, episodeArg: epArg })
+  } catch (error) {
+    // policy／source drift 走這條：凍結是不可逆的，寧可停在這裡也不留一份對不上來源的 issuance。
+    console.error(`BLOCK: selection validation freeze 失敗：${error.message}`)
+    console.error(`  公開 snapshot 已保留；修正後只跑 node tools/selection-validation.mjs --episode ${epArg} --freeze，不使用 --force 重凍公開檔。`)
+    process.exit(1)
+  }
+  const status = freezeResult?.status
+  if (typeof status !== 'string' || !status.trim()) {
+    console.error('BLOCK: freezeSelectionValidation 必須回傳 { status: <非空字串> }')
+    process.exit(1)
+  }
+  console.log(`  selection validation freeze：${status}`)
+}

@@ -1,0 +1,21 @@
+{
+  "episode": "EP48",
+  "published_at": null,
+  "published_versions": [],
+  "calls": [
+    {
+      "call_id": "EP48-8422",
+      "code": "8422",
+      "card_role": "quadrants",
+      "quadrant": 1,
+      "scored": true
+    },
+    {
+      "call_id": "EP48-1815",
+      "code": "1815",
+      "card_role": "quadrants",
+      "quadrant": 2,
+      "scored": true
+    }
+  ]
+}

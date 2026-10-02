@@ -16,6 +16,8 @@ import {
   isCodeFirst,
   researchVoiceRoleLeaks,
 } from './build-cowork-brief.mjs'
+import { hasBoundSourceFreeze, readActiveBoundMethodSnapshots } from './lib/bound-method-snapshots.mjs'
+import { compatibleFridayBriefRegistrySha } from './lib/card-registry-source.mjs'
 
 const DEFAULT_PODCAST_DIR = path.resolve(import.meta.dirname, '..')
 const SCHEMA_PATH = path.join(import.meta.dirname, 'cowork-brief.schema.json')
@@ -78,7 +80,7 @@ function schemaErrors(brief) {
   ))
 }
 
-function compareReceipts(actual, expected) {
+export function compareReceipts(actual, expected, { podcastDir, episodeArg }) {
   const errors = []
   const actualInputs = actual.required_inputs
   const expectedInputs = expected.required_inputs
@@ -100,10 +102,15 @@ function compareReceipts(actual, expected) {
     if (actualReceipt.path !== expectedReceipt.path) {
       errors.push(`path 漂移 role=${role} expected=${expectedReceipt.path} actual=${actualReceipt.path}`)
     }
-    if (actualReceipt.bytes !== expectedReceipt.bytes) {
+    const priorWednesdayPublished = role === 'episode_registry'
+      && actualReceipt.path === 'episode-registry.json'
+      && expectedReceipt.path === 'episode-registry.json'
+      && compatibleFridayBriefRegistrySha(path.join(podcastDir, actualReceipt.path),
+        episodeArg, actualReceipt.sha256, actualReceipt.bytes)
+    if (actualReceipt.bytes !== expectedReceipt.bytes && !priorWednesdayPublished) {
       errors.push(`bytes 漂移 role=${role} expected=${expectedReceipt.bytes} actual=${actualReceipt.bytes}`)
     }
-    if (actualReceipt.sha256 !== expectedReceipt.sha256) {
+    if (actualReceipt.sha256 !== expectedReceipt.sha256 && !priorWednesdayPublished) {
       errors.push(`SHA 漂移 role=${role} expected=${expectedReceipt.sha256} actual=${actualReceipt.sha256}`)
     }
     if (actualReceipt.producer_lane !== expectedReceipt.producer_lane) {
@@ -218,8 +225,12 @@ export function checkCoworkBrief({
 
   let expected
   try {
+    const frozen = Number(episodeArg?.slice(2)) >= 58
+      && hasBoundSourceFreeze({ podcastDir, episode: episodeArg })
+      ? readActiveBoundMethodSnapshots({ podcastDir, episode: episodeArg }) : null
     expected = buildCoworkBrief({
       podcastDir, episodeArg, phase, dailyAnalysis, verifySelectionValidation,
+      boundMethodSnapshots: frozen,
       resumeRecording: Object.hasOwn(actualRecord.value, 'recording_resume'),
       replay: Object.hasOwn(actualRecord.value, 'replay'),
       validatedAt: actualRecord.value.recording_resume?.validated_at,
@@ -258,7 +269,7 @@ export function checkCoworkBrief({
       }
     }
   }
-  errors.push(...compareReceipts(actualRecord.value, expected))
+  errors.push(...compareReceipts(actualRecord.value, expected, { podcastDir, episodeArg }))
   errors.push(...compareForbiddenBaseline(
     actualRecord.value.guardrails.forbidden_path_baseline,
     expected.guardrails.forbidden_path_baseline,

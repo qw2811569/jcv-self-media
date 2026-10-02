@@ -6,8 +6,8 @@
 // 45 秒的成品。輸出完全由 SRT ＋ asr-fixes.json 決定，會再跑，所以進 runner。
 //
 // 用法：
-//   node tools/build-transcript.mjs ep42 --srt ep42/42最終版.srt
-//   node tools/build-transcript.mjs ep42 --srt ... --check   # 只驗不寫
+//   node tools/build-transcript.mjs ep42 --srt ep42/42最終版.srt --model large-v3
+//   node tools/build-transcript.mjs ep42 --srt ... --model large-v3 --check   # 只驗不寫
 //
 // 產出：
 //   ep<N>/ep<N>-逐字稿.md        給人看／貼 Notion（每行 [MM:SS]）
@@ -19,10 +19,11 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 import { buildShortCandidates } from './lib/shorts-candidates.mjs'
+import { runPostTranscriptVoice } from './lib/post-transcript-voice.mjs'
 
 const podcastDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const argv = process.argv.slice(2)
-const ep = argv.find((a) => /^ep\d+$/.test(a))
+const ep = argv.find((a) => /^ep[1-9]\d*$/.test(a))
 const arg = (flag) => { const i = argv.indexOf(flag); return i >= 0 ? argv[i + 1] : null }
 const checkOnly = argv.includes('--check')
 
@@ -32,6 +33,7 @@ if (!ep) {
 }
 const srtRel = arg('--srt')
 if (!srtRel) { console.error('缺 --srt <路徑>'); process.exit(2) }
+const asrModel = arg('--model') || 'large-v3'
 const srtPath = path.resolve(podcastDir, srtRel)
 if (!fs.existsSync(srtPath)) { console.error(`找不到 SRT：${srtPath}`); process.exit(2) }
 
@@ -139,7 +141,78 @@ const speakerAtIndex = (i) => {
 
 // ── 主流程 ──────────────────────────────────────────────────
 const raw = fs.readFileSync(srtPath, 'utf8')
-let cues = parseSrt(raw).map((c) => ({ ...c, text: applyFixes(c.text) }))
+let sourceCues = parseSrt(raw)
+// Whisper can omit real speech between cues or within a too-short cue. A
+// source-anchored per-episode receipt restores independently retranscribed
+// speech; the raw SRT stays intact.
+const recoveryPath = path.join(podcastDir, ep, 'transcript-gap-recovery.json')
+let recoveredCues = []
+let recoveredReplacements = 0
+if (fs.existsSync(recoveryPath)) {
+  const recovery = JSON.parse(fs.readFileSync(recoveryPath, 'utf8'))
+  const sourceRel = path.relative(podcastDir, srtPath).split(path.sep).join('/')
+  const sourceSha = createHash('sha256').update(raw).digest('hex')
+  if (recovery.schema !== 'podcast-transcript-gap-recovery/v1' ||
+      recovery.source_srt !== sourceRel || recovery.source_sha256 !== sourceSha ||
+      !Array.isArray(recovery.inserts) || recovery.inserts.length === 0) {
+    throw new Error(`${ep}/transcript-gap-recovery.json source SRT 身分、SHA 或結構不符`)
+  }
+  if (recovery.source_audio || recovery.source_audio_sha256) {
+    const audioPath = path.resolve(podcastDir, recovery.source_audio || '')
+    const epRoot = path.join(podcastDir, ep) + path.sep
+    if (!audioPath.startsWith(epRoot) || !fs.existsSync(audioPath) ||
+        createHash('sha256').update(fs.readFileSync(audioPath)).digest('hex') !== recovery.source_audio_sha256) {
+      throw new Error(`${ep}/transcript-gap-recovery.json 原音檔路徑或 SHA 不符`)
+    }
+  }
+  recoveredCues = recovery.inserts.map((entry, i) => {
+    if (!Number.isFinite(entry.start) || !Number.isFinite(entry.end) ||
+        entry.start < 0 || entry.end <= entry.start ||
+        typeof entry.text !== 'string' || !entry.text.trim() ||
+        typeof entry.evidence !== 'string' || !entry.evidence.trim()) {
+      throw new Error(`transcript-gap-recovery insert ${i + 1} 缺時間、正文或證據`)
+    }
+    return { start: entry.start, end: entry.end, text: entry.text.trim() }
+  })
+  for (const insert of recoveredCues) {
+    if (!sourceCues.some((_, i) => i + 1 < sourceCues.length &&
+        sourceCues[i].end <= insert.start && insert.end <= sourceCues[i + 1].start)) {
+      throw new Error(`transcript-gap-recovery ${insert.start}-${insert.end} 不在原 SRT 空窗內`)
+    }
+  }
+  const ordered = [...recoveredCues].sort((a, b) => a.start - b.start)
+  if (ordered.some((cue, i) => i > 0 && ordered[i - 1].end > cue.start)) {
+    throw new Error('transcript-gap-recovery 補段彼此重疊')
+  }
+  const replacements = recovery.replace_cues ?? []
+  if (!Array.isArray(replacements)) throw new Error('transcript-gap-recovery replace_cues 必須是陣列')
+  const replaced = new Set()
+  for (const [i, entry] of replacements.entries()) {
+    if (!Number.isFinite(entry.start) || !Number.isFinite(entry.end) ||
+        typeof entry.text !== 'string' || !entry.text.trim() ||
+        typeof entry.replacement_text !== 'string' || !entry.replacement_text.trim() ||
+        typeof entry.evidence !== 'string' || !entry.evidence.trim()) {
+      throw new Error(`transcript-gap-recovery replace_cues ${i + 1} 缺原 cue、替換正文或證據`)
+    }
+    const matches = sourceCues.map((cue, index) => ({ cue, index })).filter(({ cue }) =>
+      Math.abs(cue.start - entry.start) < 0.001 && Math.abs(cue.end - entry.end) < 0.001 && cue.text === entry.text)
+    if (matches.length !== 1 || replaced.has(matches[0].index)) {
+      throw new Error(`transcript-gap-recovery replace_cues ${i + 1} 沒對上唯一原 SRT cue`)
+    }
+    const index = matches[0].index
+    const nextStart = sourceCues[index + 1]?.start ?? Infinity
+    const replacementEnd = entry.replacement_end ?? entry.end
+    if (!Number.isFinite(replacementEnd) || replacementEnd < entry.end || replacementEnd > nextStart ||
+        recoveredCues.some((cue) => cue.start < replacementEnd && entry.start < cue.end)) {
+      throw new Error(`transcript-gap-recovery replace_cues ${i + 1} 壓到下一個 cue 或補段`)
+    }
+    sourceCues[index] = { ...sourceCues[index], end: replacementEnd, text: entry.replacement_text.trim() }
+    replaced.add(index)
+  }
+  recoveredReplacements = replaced.size
+  sourceCues = [...sourceCues, ...recoveredCues].sort((a, b) => a.start - b.start)
+}
+let cues = sourceCues.map((c) => ({ ...c, text: applyFixes(c.text) }))
 
 // large-v3 偶爾把同一句連吐 N 次。連續完全相同才收斂。
 //
@@ -202,8 +275,12 @@ validateSpeakers(cues)
 const timing = {
   episode: ep,
   source_srt: path.relative(podcastDir, srtPath),
+  asr_model: asrModel,
   total_seconds: Math.round(total),
   cue_count: cues.length,
+  recovered_gap_cues: recoveredCues.length,
+  ...(recoveredReplacements ? { recovered_cue_replacements: recoveredReplacements } : {}),
+  ...(recoveredCues.length ? { recovery_manifest: `${ep}/transcript-gap-recovery.json` } : {}),
   collapsed_duplicate_cues: collapsed,
   _note: '刪除線預算＝窗內 cue 的 dur 加總；short-video-tagging.md 要求「原窗 − 刪除 ≥ 60 秒」。',
   cues: cues.map((c, i) => ({
@@ -218,21 +295,43 @@ const timing = {
   })),
 }
 
+const publishedSourcePath = path.join(podcastDir, ep, 'published-audio-source.json')
+let publishedSource = null
+if (fs.existsSync(publishedSourcePath)) {
+  publishedSource = JSON.parse(fs.readFileSync(publishedSourcePath, 'utf8'))
+  if (publishedSource.episode !== ep || publishedSource.kind !== 'official_published_audio_not_recording_master' ||
+      typeof publishedSource.transcript_policy !== 'string' || !publishedSource.transcript_policy.trim()) {
+    throw new Error('published-audio-source 身分或逐字稿使用界線不合法')
+  }
+  const ad = publishedSource.pre_roll_ad
+  if (ad && (!Number.isFinite(ad.start_seconds) || !Number.isFinite(ad.end_seconds) ||
+      ad.start_seconds < 0 || ad.end_seconds <= ad.start_seconds ||
+      typeof ad.label !== 'string' || !ad.label.trim())) {
+    throw new Error('published-audio-source pre_roll_ad 時間或標示不合法')
+  }
+}
+
 // md 只在講者切換時印前綴：每行都印會把 476 行洗成雜訊，切換點才是讀者要的資訊。
 let lastSpeaker = null
 const lines = cues.map((c, i) => {
   const at = `[${mmss(c.start)}]`
-  if (!speakerConf) return `${at} ${c.text}`
+  const ad = publishedSource?.pre_roll_ad
+  const label = ad && c.start >= ad.start_seconds && c.start < ad.end_seconds
+    ? `[${ad.label}] `
+    : ''
+  if (!speakerConf) return `${at} ${label}${c.text}`
   const s = speakerAtIndex(i)
-  if (s.key === lastSpeaker) return `${at} ${c.text}`
+  if (s.key === lastSpeaker) return `${at} ${label}${c.text}`
   lastSpeaker = s.key
-  return `${at} **${s.name}**：${c.text}`
+  return `${at} ${label}**${s.name}**：${c.text}`
 })
 
 const md = [
-  `# ${ep.toUpperCase()} 逐字稿（真集錄音 · large-v3 · 全長 ${mmss(total)}）`,
+  `# ${ep.toUpperCase()} 逐字稿（${publishedSource ? '正式上架音檔，非錄音母帶' : '真集錄音'} · ${asrModel} · 字幕末句 ${mmss(total)}）`,
   '',
   `> 由 \`tools/build-transcript.mjs\` 從 \`${timing.source_srt}\` 產生，**不要手改**——改了下次重跑會被蓋掉。`,
+  '> 這是帶時間碼的 **ASR 初稿，尚未全篇人工聽校**；已核過的短影音字幕修正另由 `shorts.json` 綁定。',
+  ...(publishedSource ? [`> 來源及限制見 \`${ep}/published-audio-source.json\`：${publishedSource.transcript_policy}`] : []),
   '> 專有名詞修正表在 `tools/asr-fixes.json`；**口誤與數字一律保留原樣**，差異列在 `recording-corrections.md`。',
   `> 連續完全相同的句子已收斂 ${collapsed} 句、重疊幻覺 cue 已刪 ${dropped.length} 句` +
     `（逐句證據見 \`collapsed-cues.json\`；講者真的重複的寫進 \`${ep}/keep-repeats.json\` 保留）。`,
@@ -261,7 +360,9 @@ const candidates = buildShortCandidates({
 })
 
 console.log(`=== ${ep.toUpperCase()} 逐字稿 ===`)
-console.log(`全長 ${mmss(total)}（${Math.round(total)} 秒）· ${cues.length} 句 · 收斂重複 ${collapsed} 句`)
+console.log(`字幕末句 ${mmss(total)}（${Math.round(total)} 秒）· ${cues.length} 句 · 收斂重複 ${collapsed} 句`)
+if (recoveredCues.length) console.log(`補回有聲空窗 ${recoveredCues.length} 句（證據：${ep}/transcript-gap-recovery.json）`)
+if (recoveredReplacements) console.log(`補回句內漏字 ${recoveredReplacements} 句（證據：${ep}/transcript-gap-recovery.json）`)
 if (speakerConf) {
   const tally = new Map()
   cues.forEach((_, i) => { const n = speakerAtIndex(i).name; tally.set(n, (tally.get(n) || 0) + 1) })
@@ -299,3 +400,4 @@ console.log(`寫出 ${path.relative(podcastDir, collapsedPath)}`)
 // 只寫機械候選；shorts.json 的取捨、標題與證據仍是編輯決定。
 fs.writeFileSync(path.join(podcastDir, ep, 'shorts-candidates.json'), `${JSON.stringify(candidates, null, 2)}\n`)
 console.log(`已自動產生短影音候選 ${ep}/shorts-candidates.json（不等於已定案或已進 Notion）`)
+runPostTranscriptVoice({ podcastDir, episode: ep })

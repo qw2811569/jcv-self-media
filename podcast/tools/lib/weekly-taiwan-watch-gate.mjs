@@ -87,6 +87,36 @@ function expectedDescriptor(episodeLabel, roles, profile = seriesProfile()) {
   }
 }
 
+export function eventReviewLineageErrors({ priorPreview, priorReview, currentReview }) {
+  const errors = []
+  const announced = new Set(priorPreview.slots.map((slot) => slot.event_id))
+  for (const slot of currentReview.slots) {
+    if (!announced.has(slot.event_id)) errors.push(`後來呢事件 ${slot.event_id} 未在前一週五集「每週台股大小事」預告`)
+  }
+  if (currentReview.window.start <= priorReview.window.end) {
+    errors.push(`後來呢事件窗 ${currentReview.window.start} 與前集截至 ${priorReview.window.end} 重疊`)
+  }
+  const priorHeadlines = new Set(priorReview.slots.map((slot) => slot.headline))
+  for (const slot of currentReview.slots) {
+    if (priorHeadlines.has(slot.headline)) errors.push(`後來呢重複前集卡標題：${slot.headline}`)
+  }
+  return errors
+}
+
+function priorFridayReviewLineage(podcastDir, episode, currentReview) {
+  const registry = JSON.parse(fs.readFileSync(path.join(podcastDir, 'episode-registry.json'), 'utf8'))
+  const current = registry.episodes?.[`ep${episode}`]
+  if (!current?.air_date || current.slot_type !== 'fri') throw new Error('registry 缺本集週五播出日')
+  const prior = Object.values(registry.episodes)
+    .filter((item) => item.slot_type === 'fri' && item.air_date < current.air_date)
+    .sort((a, b) => b.air_date.localeCompare(a.air_date))[0]
+  if (!prior) throw new Error('registry 找不到前一週五集')
+  const priorDir = path.join(podcastDir, `ep${prior.episode}`)
+  const priorPreview = JSON.parse(fs.readFileSync(path.join(priorDir, '每週台股大小事', 'editorial.json'), 'utf8'))
+  const priorReview = JSON.parse(fs.readFileSync(path.join(priorDir, '上週大小事開獎', 'editorial.json'), 'utf8'))
+  return eventReviewLineageErrors({ priorPreview, priorReview, currentReview })
+}
+
 function checkWeeklyTaiwanWatchProfile({ podcastDir, episodeArg, slot, runCardLint, requireApproval = true }, profile) {
   const match = String(episodeArg ?? '').match(/^ep([1-9]\d*)$/i)
   if (!match) return { applicable: true, errors: ['episode 必須是 ep<正整數>'], lines: [] }
@@ -227,6 +257,10 @@ function checkWeeklyTaiwanWatchProfile({ podcastDir, episodeArg, slot, runCardLi
     const inputProfile = seriesProfileFromEditorial(input.editorial)
     if (inputProfile.scopeId !== profile.scopeId) {
       throw new Error(`editorial scope_id 必須 ${profile.scopeId}，目前 ${inputProfile.scopeId}`)
+    }
+    if (profile.scopeId === 'weekly_event_review' && episode >= 54) {
+      const lineageErrors = priorFridayReviewLineage(podcastDir, episode, input.editorial)
+      if (lineageErrors.length) throw new Error(lineageErrors.join('；'))
     }
     const rebuilt = buildWeeklyTaiwanWatch(input, { requireApproval })
     const rebuiltRoles = seriesRolesFromCards(rebuilt.cards)
