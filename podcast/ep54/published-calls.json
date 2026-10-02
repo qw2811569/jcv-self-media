@@ -1,0 +1,244 @@
+{
+  "episode": "EP54",
+  "issued_at": "2026-09-11",
+  "card_source": "ep54/下週族群風向/EP54-下週族群風向.html",
+  "card_html_sha256": "d08e33be9f9200fd6bfc4dc052e1c9056dc191ed7311ee304dc01f4b9f479ccd",
+  "forecast_role_policy": "quadrants-v2",
+  "scoring_basis": "計分只算卡④點名的正式預測；證據頁只補理由，卡③只回顧已發生的籌碼，都不會多算一檔。",
+  "benchmark": "profile-specific：①研究主線採週一開盤→週五收盤絕對總報酬；②③④依各自 contract profile",
+  "window": {
+    "start": "2026-09-14",
+    "end": "2026-09-18",
+    "source": "卡④觀察週"
+  },
+  "reveal_episode": null,
+  "published_at": null,
+  "published_urls": [],
+  "published_versions": [],
+  "assets": [
+    {
+      "file": "EP54-下週族群風向-01-封面.png",
+      "sha256": "442ac22bcbfe3e608d24f74af97b3679c6b7b710e6eca169c7363c92634f7f0b",
+      "bytes": 113947
+    },
+    {
+      "file": "EP54-下週族群風向-02-上週開獎.png",
+      "sha256": "0ec8c665e1803b079b8dfb06c4765639ebf1b13e2659de2cac5f5ae1f6251113",
+      "bytes": 149222
+    },
+    {
+      "file": "EP54-下週族群風向-03-籌碼矩陣.png",
+      "sha256": "9c0a020a5ab11db0a2bbaa76a9bb4a655b956ef6dc88578e992f2ad3eed7b5cf",
+      "bytes": 142413
+    },
+    {
+      "file": "EP54-下週族群風向-04-排行.png",
+      "sha256": "123fd960ac8da7422bd4e2af21539201681da588a35eed9e482e01ce332fe9a7",
+      "bytes": 141035
+    }
+  ],
+  "calls": [
+    {
+      "call_id": "EP54-3017",
+      "code": "3017",
+      "name": "奇鋐",
+      "card_role": "quadrants",
+      "quadrant": 1,
+      "slot": "值得埋伏",
+      "price_at_issue": null,
+      "signal": "",
+      "source_status": "埋伏",
+      "source_status_code": "research_mainline_ambush",
+      "evaluation_basis": "research_mainline_settlement: Monday open → Friday close absolute total return band",
+      "issuance_qualifiers": [],
+      "scored": true,
+      "attribution": {
+        "q": -0.113617,
+        "foreign_lots": -133.899,
+        "trust_lots": -311.412,
+        "recent2_foreign": 180.53,
+        "recent2_trust": 54,
+        "price_state": "building",
+        "raw_return_pct": -5.602241,
+        "excess_pct_points": -4.815407,
+        "avg_daily_volume_lots": 2740.881,
+        "industry": "電腦及週邊設備",
+        "q2_entry_class": null,
+        "q2_entry_rule_id": null,
+        "q2_entry_gate_pass": null
+      }
+    },
+    {
+      "call_id": "EP54-3211",
+      "code": "3211",
+      "name": "順達",
+      "card_role": "quadrants",
+      "quadrant": 3,
+      "slot": "雙賣，流出要避",
+      "price_at_issue": null,
+      "signal": "",
+      "source_status": "流出要避",
+      "source_status_code": "flow_out_avoid",
+      "evaluation_basis": "quadrants-v2 profile-specific benchmark/return band",
+      "issuance_qualifiers": [],
+      "scored": true,
+      "attribution": {
+        "q": -0.360189,
+        "foreign_lots": -846.828,
+        "trust_lots": -1187,
+        "recent2_foreign": -457.103,
+        "recent2_trust": -36,
+        "price_state": "building",
+        "raw_return_pct": -6.217617,
+        "excess_pct_points": -4.488338,
+        "avg_daily_volume_lots": 3295.495,
+        "industry": "電腦及週邊設備",
+        "q2_entry_class": null,
+        "q2_entry_rule_id": null,
+        "q2_entry_gate_pass": null
+      }
+    },
+    {
+      "call_id": "EP54-3227",
+      "code": "3227",
+      "name": "原相",
+      "card_role": "quadrants",
+      "quadrant": 3,
+      "slot": "雙賣，流出要避",
+      "price_at_issue": null,
+      "signal": "",
+      "source_status": "流出要避",
+      "source_status_code": "flow_out_avoid",
+      "evaluation_basis": "quadrants-v2 profile-specific benchmark/return band",
+      "issuance_qualifiers": [],
+      "scored": true,
+      "attribution": {
+        "q": -2.07857,
+        "foreign_lots": -1441.098,
+        "trust_lots": -349,
+        "recent2_foreign": -451.932,
+        "recent2_trust": -132,
+        "price_state": "building",
+        "raw_return_pct": -5.46875,
+        "excess_pct_points": -3.739472,
+        "avg_daily_volume_lots": 693.312,
+        "industry": "半導體",
+        "q2_entry_class": null,
+        "q2_entry_rule_id": null,
+        "q2_entry_gate_pass": null
+      }
+    },
+    {
+      "call_id": "EP54-3406",
+      "code": "3406",
+      "name": "玉晶光",
+      "card_role": "quadrants",
+      "quadrant": 4,
+      "slot": "看戲別當佈局",
+      "price_at_issue": null,
+      "signal": "",
+      "source_status": "看戲別當佈局",
+      "source_status_code": "divergence_watch_only",
+      "evaluation_basis": "quadrants-v2 profile-specific benchmark/return band",
+      "issuance_qualifiers": [],
+      "scored": true,
+      "attribution": {
+        "q": -0.798856,
+        "foreign_lots": -4812.156,
+        "trust_lots": 3874,
+        "recent2_foreign": -3541.257,
+        "recent2_trust": 3025,
+        "price_state": "latent",
+        "raw_return_pct": 0.473934,
+        "excess_pct_points": 1.260767,
+        "avg_daily_volume_lots": 6023.811,
+        "industry": "光電",
+        "q2_entry_class": null,
+        "q2_entry_rule_id": null,
+        "q2_entry_gate_pass": null
+      }
+    },
+    {
+      "call_id": "EP54-3105",
+      "code": "3105",
+      "name": "穩懋",
+      "card_role": "quadrants",
+      "quadrant": 4,
+      "slot": "看戲別當佈局",
+      "price_at_issue": null,
+      "signal": "",
+      "source_status": "看戲別當佈局",
+      "source_status_code": "divergence_watch_only",
+      "evaluation_basis": "quadrants-v2 profile-specific benchmark/return band",
+      "issuance_qualifiers": [],
+      "scored": true,
+      "attribution": {
+        "q": -0.317473,
+        "foreign_lots": -6551.631,
+        "trust_lots": 9222.488,
+        "recent2_foreign": -5342.121,
+        "recent2_trust": 1906,
+        "price_state": "latent",
+        "raw_return_pct": -2.669633,
+        "excess_pct_points": -0.940354,
+        "avg_daily_volume_lots": 20636.812,
+        "industry": "半導體",
+        "q2_entry_class": null,
+        "q2_entry_rule_id": null,
+        "q2_entry_gate_pass": null
+      }
+    }
+  ],
+  "disclosure": [
+    {
+      "code": "3017",
+      "name": "奇鋐",
+      "card_role": "matrix",
+      "layer": "retrospective",
+      "nature": "① 埋伏股",
+      "scored": false,
+      "is_recommendation": false,
+      "note": "卡③籌碼矩陣＝回顧已發生法人籌碼，不是下週承諾（§2.2.6 R14）"
+    },
+    {
+      "code": "3211",
+      "name": "順達",
+      "card_role": "matrix",
+      "layer": "retrospective",
+      "nature": "③ 雙賣風險",
+      "scored": false,
+      "is_recommendation": false,
+      "note": "卡③籌碼矩陣＝回顧已發生法人籌碼，不是下週承諾（§2.2.6 R14）"
+    },
+    {
+      "code": "3227",
+      "name": "原相",
+      "card_role": "matrix",
+      "layer": "retrospective",
+      "nature": "③ 雙賣風險",
+      "scored": false,
+      "is_recommendation": false,
+      "note": "卡③籌碼矩陣＝回顧已發生法人籌碼，不是下週承諾（§2.2.6 R14）"
+    },
+    {
+      "code": "3406",
+      "name": "玉晶光",
+      "card_role": "matrix",
+      "layer": "retrospective",
+      "nature": "④ 法人分歧",
+      "scored": false,
+      "is_recommendation": false,
+      "note": "卡③籌碼矩陣＝回顧已發生法人籌碼，不是下週承諾（§2.2.6 R14）"
+    },
+    {
+      "code": "3105",
+      "name": "穩懋",
+      "card_role": "matrix",
+      "layer": "retrospective",
+      "nature": "④ 法人分歧",
+      "scored": false,
+      "is_recommendation": false,
+      "note": "卡③籌碼矩陣＝回顧已發生法人籌碼，不是下週承諾（§2.2.6 R14）"
+    }
+  ]
+}

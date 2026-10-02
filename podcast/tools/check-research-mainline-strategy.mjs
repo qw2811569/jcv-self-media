@@ -34,6 +34,7 @@ import {
   loadResearchMainlineCalendarForIssuance,
   loadResearchMainlinePolicyLineage,
 } from './lib/research-mainline-lineage.mjs'
+import { checkResearchMainlineRawManifest } from './lib/research-mainline-raw-manifest.mjs'
 import { confirmedDualMarketClosure } from './lib/market-closure.mjs'
 
 const USAGE = `Usage:
@@ -469,6 +470,8 @@ export function main(argv = process.argv.slice(2), {
   }
   if (argv.length === 1 && argv[0] === '--all') {
     try {
+      try { checkResearchMainlineRawManifest(podcastDir) }
+      catch (error) { fail(error.message) }
       const result = checkAllResearchMainlineStrategyState(podcastDir)
       stdout.write(
         `PASS research-mainline strategy mode=all `

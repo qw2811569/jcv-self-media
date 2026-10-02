@@ -34,6 +34,12 @@ import {
 } from './lib/research-mainline-strategy.mjs'
 import { assertNoIssuanceTerminalTiming, checkResearchMainlineStrategyState, main as checkMain } from './check-research-mainline-strategy.mjs'
 
+import { RAW_MANIFEST_PATH, deriveResearchMainlineRawManifest } from './lib/research-mainline-raw-manifest.mjs'
+
+function sealRawManifest(podcastDir) {
+  writeJson(join(podcastDir, RAW_MANIFEST_PATH), deriveResearchMainlineRawManifest(podcastDir))
+}
+
 const H = (seed) => researchMainlineSha256Bytes(seed)
 
 function clone(value) {
@@ -1034,6 +1040,7 @@ test('recording reveal validates source CASH while current Friday issuance remai
   const output=capture(); const error=capture()
   assert.equal(checkMain(['--reveal','ep54'],{podcastDir:f.podcastDir,stdout:output.stream,stderr:error.stream}),0,error.get())
   assert.match(output.get(),/source=ep52 settlement=CLOSED_CASH/)
+  sealRawManifest(f.podcastDir)
   for(const argv of [['--all'],['ep54']]) {
     const err=capture()
     assert.equal(checkMain(argv,{podcastDir:f.podcastDir,stdout:capture().stream,stderr:err.stream}),1)
@@ -1089,6 +1096,7 @@ test('CLI leaves EP50 pilot optional but fails closed on a missing EP52 Friday i
 
   const allOut = capture()
   const allErr = capture()
+  sealRawManifest(fixture.podcastDir)
   assert.equal(checkMain(['--all'], {
     podcastDir: fixture.podcastDir,
     stdout: allOut.stream,
@@ -1127,6 +1135,7 @@ test('CLI accepts terminal MISSED_ISSUANCE and VOID rows without issuance while 
     }])
     writeJson(join(fixture.podcastDir, CANONICAL_RESEARCH_MAINLINE_INDEX), index)
     const out = capture()
+    sealRawManifest(fixture.podcastDir)
     assert.equal(checkMain(['--all'], {
       podcastDir: fixture.podcastDir,
       stdout: out.stream,
@@ -1149,6 +1158,7 @@ test('CLI accepts terminal MISSED_ISSUANCE and VOID rows without issuance while 
       index.entries[0].settlement_ref.sha256 = contradictorySha
       writeJson(join(fixture.podcastDir, CANONICAL_RESEARCH_MAINLINE_INDEX), index)
       const err = capture()
+      sealRawManifest(fixture.podcastDir)
       assert.equal(checkMain(['--all'], {
         podcastDir: fixture.podcastDir,
         stdout: capture().stream,
@@ -1216,6 +1226,7 @@ test('CLI verifies the canonical policy/index/episode issuance and every source 
   assert.match(out.get(), /required=true/u)
 
   const allOut = capture()
+  sealRawManifest(fixture.podcastDir)
   assert.equal(checkMain(['--all'], {
     podcastDir: fixture.podcastDir,
     stdout: allOut.stream,
