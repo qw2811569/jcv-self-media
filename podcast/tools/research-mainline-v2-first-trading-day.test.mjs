@@ -39,6 +39,7 @@ import { researchMainlineSettlementProfileProblems } from './lib/research-mainli
 import { main as checkMain } from './check-research-mainline-strategy.mjs'
 import { loadResearchMainlinePolicyLineage } from './lib/research-mainline-lineage.mjs'
 import { recordMissedIssuance } from './record-research-mainline-missed.mjs'
+import { RAW_MANIFEST_PATH, deriveResearchMainlineRawManifest } from './lib/research-mainline-raw-manifest.mjs'
 
 const TOOLS_DIR = dirname(fileURLToPath(import.meta.url))
 const PODCAST_DIR = resolve(TOOLS_DIR, '..')
@@ -662,6 +663,9 @@ function lineageFixture(t, { mutate = () => {} } = {}) {
     reviews: [],
   }
   writeJson(podcastDir, CANONICAL_RESEARCH_MAINLINE_INDEX, index)
+  // `--all` 先驗 raw 原件閉包（7892bb6 起），fixture 要依自己的 settlement 封一份清單，
+  // 否則每個案例都在清單 ENOENT 就停，看不到下面要驗的 policy／lineage 錯誤。
+  writeJson(podcastDir, RAW_MANIFEST_PATH, deriveResearchMainlineRawManifest(podcastDir))
   return { podcastDir, index }
 }
 
