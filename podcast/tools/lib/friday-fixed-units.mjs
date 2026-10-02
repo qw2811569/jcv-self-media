@@ -133,6 +133,17 @@ export function inspectFridayFixedUnits({ script, contract, podcastDir, inputs =
       previews = Array.isArray(doc?.slots) ? doc.slots : []
     } else previews = []
   }
+  // 非空母體裡的壞列不能被濾掉當成「沒有義務」：`[{}]` 跟合法的 `[]` 意思不同。
+  // 每列都要帶身分欄位，缺了就指名第幾列擋下（Codex R6 新 F2）。
+  const malformed = (rows, label, valid) => rows.forEach((row, i) => {
+    if (!valid(row)) issues.push(`${label} 第 ${i + 1} 列缺身分欄位，無法核對開獎`)
+  })
+  const nonEmptyString = (value) => typeof value === 'string' && value.trim() !== ''
+  malformed(calls, `${priorFriday ?? '上一個週五'}/published-calls.json`, (row) => nonEmptyString(row?.name))
+  malformed(events, `${priorFriday ?? '上一個週五'}/event-forward-register.json`, (row) => nonEmptyString(row?.event_id))
+  malformed(previews, `${priorFriday ?? '上一個週五'}/每週台股大小事 slots`,
+    (row) => nonEmptyString(row?.section) && (row.section !== 'preview' || nonEmptyString(row.event_id)))
+
   const scan = inputs?.biaotai
     ?? readJson(path.join(podcastDir, contract.episodeArg, 'biaotai-scan.json'))
     ?? readJson(path.join(podcastDir, contract.episodeArg, 'biaotai-preview', 'biaotai-scan.json'))

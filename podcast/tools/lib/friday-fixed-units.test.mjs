@@ -174,3 +174,26 @@ test('BLOCK：無效代號（____、ABCD、0050）不能當有效榜單列', () 
     assert.match(result.issues.join('\n'), /main_ranking 第 1 列缺有效 stock_id／name/u, stockId)
   }
 })
+
+test('BLOCK：開獎母體裡的壞列（[{}]、缺 event_id 的預告格）不能被濾成「沒有義務」', () => {
+  // Codex R6 新 F2：`calls:[{}]`／`events:[{}]` 原本 filter(Boolean)／continue 後等於空母體，真 CLI PASS。
+  const run = (patch) => inspectFridayFixedUnits({ script: good, contract, podcastDir: '/nonexistent', inputs: { ...inputs, ...patch } }).issues
+  const callIssues = run({ calls: [...inputs.calls, {}] })
+  assert.ok(callIssues.some((issue) => /published-calls\.json 第 3 列缺身分欄位/u.test(issue)), callIssues.join('\n'))
+  const eventIssues = run({ events: [...inputs.events, { stance: '沒有 id' }] })
+  assert.ok(eventIssues.some((issue) => /event-forward-register\.json 第 2 列缺身分欄位/u.test(issue)), eventIssues.join('\n'))
+  const previewIssues = run({ previews: [...inputs.previews, { section: 'preview', headline: '缺 id' }] })
+  assert.ok(previewIssues.some((issue) => /每週台股大小事 slots 第 3 列缺身分欄位/u.test(issue)), previewIssues.join('\n'))
+  const sectionIssues = run({ previews: [...inputs.previews, { event_id: 'no-section' }] })
+  assert.ok(sectionIssues.some((issue) => /每週台股大小事 slots 第 3 列缺身分欄位/u.test(issue)), sectionIssues.join('\n'))
+  const blankName = run({ calls: [{ name: '  ' }] })
+  assert.ok(blankName.some((issue) => /published-calls\.json 第 1 列缺身分欄位/u.test(issue)), blankName.join('\n'))
+})
+
+test('合法空母體（[]）仍然 PASS：沒有上週主張就沒有開獎義務', () => {
+  const script = good
+    .replace('光頡上週模型叫你避開，結果漲了 5%。臻鼎這週跌 2%。\n', '')
+    .replace(/<!-- event-review:[^\n]+\n[^\n]+\n<!-- weekly-preview:[^\n]+\n[^\n]+\n/u, '')
+  const result = inspectFridayFixedUnits({ script, contract, podcastDir: '/nonexistent', inputs: { ...inputs, calls: [], events: [], previews: [] } })
+  assert.deepEqual(result.issues, [])
+})
