@@ -13,6 +13,7 @@ import {
   verifySelectionPreflightReceipt,
 } from './preflight-new-call.mjs'
 import { loadEpisodeContract } from './lib/episode-contract.mjs'
+import { q2ProofRefShapeError, q2PublicationProvenanceError } from './lib/q2-publication-provenance.mjs'
 import {
   A2_SELECTION_POLICY_VERSION,
   A3_SELECTION_POLICY_VERSION,
@@ -470,19 +471,10 @@ function verifyBaselineSourceHash(relativePath, expectedHash, label, errors) {
   }
 }
 
-// Q2 出處 v2（Codex R8 §4 × Claude R9；與 scan_biaotai.py 的 validate_q2_publication_evidence 同一契約）：
-// 本人確認證明「卡有發出」，recorded_at 是「何時得知」，不得當 source_published_at。
-const Q2_PUBLICATION_PROVENANCE_CONTRACT = 'q2-publication-provenance/v2'
-const Q2_OWNER_EVIDENCE = new Set(['owner_confirmed_exact_ledger', 'owner_confirmed_reviewed_post'])
-const Q2_PROOF_REF_ROLES = new Set(['owner_confirmation', 'card_html', 'card_asset'])
-
 function verifyProofRef(ref, errors) {
-  const keys = ref && typeof ref === 'object' ? Object.keys(ref).sort().join(',') : ''
-  if (keys !== 'bytes,path,role,sha256' || !Q2_PROOF_REF_ROLES.has(ref.role) ||
-      typeof ref.path !== 'string' || !ref.path.startsWith('podcast/') ||
-      ref.path.split('/').some((part) => part === '' || part === '.' || part === '..') ||
-      !/^[0-9a-f]{64}$/.test(ref.sha256 ?? '') || !Number.isSafeInteger(ref.bytes) || ref.bytes < 0) {
-    errors.push(`Q2 baseline proof ref 形狀不合法：${JSON.stringify(ref)}`)
+  const shapeError = q2ProofRefShapeError(ref)
+  if (shapeError) {
+    errors.push(shapeError)
     return
   }
   let cursor = path.resolve(podcastDir, '..')
@@ -497,68 +489,6 @@ function verifyProofRef(ref, errors) {
   if (fs.existsSync(cursor) && fs.statSync(cursor).size !== ref.bytes) {
     errors.push(`Q2 baseline proof ${ref.role} bytes 不一致：${ref.path}`)
   }
-}
-
-const Q2_V2_BASELINE_FIELDS = [
-  'publication_provenance_contract', 'source_episode', 'source_selection_week_end', 'source_selection_week_end_label',
-  'source_published_calls_path', 'source_published_calls_sha256', 'source_scan_path', 'source_scan_sha256',
-  'source_publication_evidence', 'source_published_at', 'source_owner_confirmation_recorded_at',
-  'source_publication_proof_refs', 'public_q2_stock_ids',
-].sort()
-const taipeiDay = (iso) => new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Taipei' }).format(new Date(iso))
-// 與 scan_biaotai.py canonical_proof_refs 同序：(path, role, sha256, bytes) 嚴格遞增＝已排序且不重複。
-const refKeyLess = (a, b) => {
-  for (const key of ['path', 'role', 'sha256']) {
-    if (a[key] !== b[key]) return a[key] < b[key]
-  }
-  return a.bytes < b.bytes
-}
-
-// 回傳 null 表示出處合法；否則回傳錯誤訊息。只檢查出處種類、時間與 refs 組成，來源檔雜湊另驗。
-// 與 scan_biaotai.py 的 validate_q2_publication_evidence 同一份語義（Codex R10 H6：同日／未來確認、
-// 重複或亂序 refs、未定義欄位，這裡原本都放行）。selectionDay 是 scan 本期選擇日（YYYY-MM-DD）。
-function q2PublicationProvenanceError(baseline, selectionDay) {
-  if (!Object.hasOwn(baseline, 'publication_provenance_contract')) {
-    return typeof baseline.source_published_at === 'string' && baseline.source_published_at.length > 0
-      ? null
-      : 'q2_entry_baseline 缺正式 published calls／source scan provenance'
-  }
-  if (baseline.publication_provenance_contract !== Q2_PUBLICATION_PROVENANCE_CONTRACT) {
-    return `q2_entry_baseline 出處契約版本不明：${String(baseline.publication_provenance_contract)}`
-  }
-  if (Object.keys(baseline).sort().join(',') !== Q2_V2_BASELINE_FIELDS.join(',')) {
-    return 'q2_entry_baseline 欄位集合與 v2 契約不符（缺欄位或有未定義欄位）'
-  }
-  const evidence = baseline.source_publication_evidence
-  const refs = baseline.source_publication_proof_refs
-  if (!Array.isArray(refs)) return 'q2_entry_baseline source_publication_proof_refs 必須是陣列'
-  if (evidence === 'published_at') {
-    return typeof baseline.source_published_at === 'string' && baseline.source_published_at.length > 0 &&
-      baseline.source_owner_confirmation_recorded_at === null && refs.length === 0
-      ? null
-      : 'q2_entry_baseline published_at 證據須有真發布時間，且不得帶本人確認欄位'
-  }
-  if (!Q2_OWNER_EVIDENCE.has(evidence)) return `q2_entry_baseline source_publication_evidence 不合法：${String(evidence)}`
-  if (baseline.source_published_at !== null) return 'q2_entry_baseline 本人確認證據不得填 source_published_at'
-  const recordedAt = baseline.source_owner_confirmation_recorded_at
-  if (typeof recordedAt !== 'string' || !/(Z|[+-]\d{2}:\d{2})$/.test(recordedAt) || Number.isNaN(Date.parse(recordedAt))) {
-    return 'q2_entry_baseline source_owner_confirmation_recorded_at 須是帶時區的 ISO datetime'
-  }
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(selectionDay ?? '') || !(taipeiDay(recordedAt) < selectionDay)) {
-    return 'q2_entry_baseline 本人確認必須嚴格早於本期選擇日（Asia/Taipei）'
-  }
-  if (refs.some((ref, index) => index > 0 && !refKeyLess(refs[index - 1], ref))) {
-    return 'q2_entry_baseline source_publication_proof_refs 必須排序且去重'
-  }
-  const roles = refs.map((ref) => ref?.role)
-  const count = (role) => roles.filter((value) => value === role).length
-  const distinctAssets = new Set(refs.filter((ref) => ref?.role === 'card_asset').map((ref) => ref.path)).size
-  if (evidence === 'owner_confirmed_exact_ledger'
-    ? roles.length !== 1 || count('owner_confirmation') !== 1
-    : count('owner_confirmation') !== 1 || count('card_html') !== 1 || distinctAssets < 4) {
-    return `q2_entry_baseline ${evidence} 的 proof refs 組成不合法`
-  }
-  return null
 }
 
 let scan

@@ -4741,6 +4741,14 @@ def selection_snapshot_payload(
 
 
 Q2_PROOF_REF_ROLES = frozenset({"owner_confirmation", "card_html", "card_asset"})
+# 與 tools/lib/q2-publication-provenance.mjs 的 ISO_DATETIME 同一格式（Codex R11 H6）：fromisoformat 另外接受
+# 空白分隔、無時區、緊湊寫法等形狀，而且寬鬆程度隨版本變（3.12 起 T24:00 會當隔天零點），所以時分秒與時區的
+# 範圍寫進 regex，兩邊先過同一個 regex，fromisoformat 只剩驗「這一天存在」。
+Q2_ISO_DATETIME_RE = re.compile(
+    r"\d{4}-\d{2}-\d{2}T(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d{3}|\.\d{6})?"
+    r"(?:Z|[+-](?:[01]\d|2[0-3]):[0-5]\d)",
+    re.ASCII,
+)
 
 
 def validate_q2_publication_evidence(
@@ -4774,11 +4782,17 @@ def validate_q2_publication_evidence(
         raise DataAbort(
             "q2_entry_baseline 本人確認證據不得填 source_published_at（確認時間不是發布時間）"
         )
+    if not isinstance(recorded_at, str) or not Q2_ISO_DATETIME_RE.fullmatch(recorded_at):
+        raise DataAbort(
+            "q2_entry_baseline source_owner_confirmation_recorded_at 不是帶時區的 ISO datetime（缺時區或格式不符）"
+        )
     try:
-        recorded = datetime.fromisoformat(str(recorded_at))
+        recorded = datetime.fromisoformat(
+            recorded_at[:-1] + "+00:00" if recorded_at.endswith("Z") else recorded_at
+        )
     except ValueError as exc:
         raise DataAbort(
-            "q2_entry_baseline source_owner_confirmation_recorded_at 不是 ISO datetime"
+            "q2_entry_baseline source_owner_confirmation_recorded_at 不是日曆上存在的 ISO datetime"
         ) from exc
     if recorded.tzinfo is None:
         raise DataAbort("q2_entry_baseline source_owner_confirmation_recorded_at 缺時區")
@@ -4799,7 +4813,7 @@ def validate_q2_publication_evidence(
             raise DataAbort(f"q2_entry_baseline proof ref role 不合法：{ref['role']!r}")
         if not re.fullmatch(r"[0-9a-f]{64}", str(ref["sha256"])):
             raise DataAbort(f"q2_entry_baseline proof ref sha256 不合法：{path}")
-        if type(ref["bytes"]) is not int or ref["bytes"] < 0:
+        if type(ref["bytes"]) is not int or not 0 <= ref["bytes"] <= 2**53 - 1:
             raise DataAbort(f"q2_entry_baseline proof ref bytes 不合法：{path}")
         if not isinstance(input_hashes, dict) or input_hashes.get(f"published:{path}") != ref["sha256"]:
             raise DataAbort(f"q2_entry_baseline proof ref 未以同一 sha256 進 input_hashes：{path}")
@@ -4812,10 +4826,10 @@ def validate_q2_publication_evidence(
     elif (
         roles.count("owner_confirmation") != 1
         or roles.count("card_html") != 1
-        or roles.count("card_asset") < 4
+        or len({ref["path"] for ref in refs if ref["role"] == "card_asset"}) < 4
     ):
         raise DataAbort(
-            "q2_entry_baseline reviewed-post 證據須有本人確認、凍結 HTML 與至少四張卡圖"
+            "q2_entry_baseline reviewed-post 證據須有本人確認、凍結 HTML 與至少四張卡圖（不同路徑）"
         )
 
 
