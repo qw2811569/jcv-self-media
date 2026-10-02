@@ -1,0 +1,64 @@
+{
+  "contract_version": "research-mainline-shadow-policy-v3",
+  "strategy_id": "research-mainline-shadow-v1",
+  "policy_version": "research-mainline-shadow-v3",
+  "effective_from": {
+    "episode": "ep60",
+    "selection_date": "2026-10-02"
+  },
+  "cadence": {
+    "slot_type": "fri",
+    "max_stock_calls": 2,
+    "cash_allowed": true,
+    "execution_timing": "FIRST_TRADING_DAY_OPEN",
+    "friday_close_entry_allowed": false,
+    "review_every_weekly_sequences": 4
+  },
+  "calendar_contract": {
+    "market": "TWSE",
+    "evidence_role": "CALENDAR",
+    "source": "https://openapi.twse.com.tw/v1/holidaySchedule/holidaySchedule",
+    "entry_rule": "FIRST_TWSE_TRADING_DAY_OF_WEEK_AFTER_SELECTION",
+    "exit_rule": "LAST_TWSE_TRADING_DAY_OF_WEEK_CLOSE",
+    "closed_friday": "USE_LAST_TRADING_DAY_CLOSE",
+    "no_entry_before_friday": "ALLOW_FRIDAY_OPEN_TO_CLOSE"
+  },
+  "selection_contract": {
+    "lane": "research_first",
+    "nomination_basis": [
+      "supply_chain_role",
+      "expectation_gap",
+      "fundamental_comparison",
+      "next_week_catalyst",
+      "peer_comparison"
+    ],
+    "chips_role": "risk_only",
+    "chips_nomination_authority": false,
+    "legacy_strategy_nomination_authority": false,
+    "ambush_momentum_ceiling_pct": 3,
+    "momentum_may_be_labeled_ambush": false
+  },
+  "verdict_contract": {
+    "metric": "first_trading_day_open_to_last_trading_day_close_return_pct",
+    "large_hit_min_inclusive": 20,
+    "hit_min_exclusive": 10,
+    "hit_max_exclusive": 20,
+    "tie_min_inclusive": 5,
+    "tie_max_inclusive": 10,
+    "miss_max_exclusive": 5
+  },
+  "revision": {
+    "kind": "AMENDMENT",
+    "parent_policy_ref": {
+      "path": "data/strategy-evaluation/research-mainline-shadow-policy-v2.json",
+      "version": "research-mainline-shadow-v2",
+      "sha256": "d19777d657edf76452ca4d3b86215a7951ad2d5b826743d245b61d6315cfa171"
+    },
+    "reviewed_range": null,
+    "authority_ref": {
+      "path": "data/strategy-evaluation/research-mainline-shadow-v3-amendment-authority-2026-09-26.json",
+      "sha256": "dcbc7c5460c25a2e77485a6deae3170e369c4b8f9aaa0ee73b8d2ad502aeadb1"
+    },
+    "retroactive": false
+  }
+}

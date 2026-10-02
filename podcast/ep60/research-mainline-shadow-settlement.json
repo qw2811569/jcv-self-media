@@ -1,0 +1,15 @@
+{
+  "contract_version": "research-mainline-shadow-settlement-v1",
+  "strategy_id": "research-mainline-shadow-v1",
+  "episode": "ep60",
+  "cohort_kind": "WEEKLY",
+  "sequence": 5,
+  "settled_at": "2026-10-02T16:00:57.194Z",
+  "issuance_ref": null,
+  "price_evidence_ref": null,
+  "status": "MISSED_ISSUANCE",
+  "window": null,
+  "results": [],
+  "reason": "選股日截止前沒有正式發行紀錄；截止後依已驗官方交易日曆與 index 登記漏發，並非事前 CASH。",
+  "source_refs": []
+}

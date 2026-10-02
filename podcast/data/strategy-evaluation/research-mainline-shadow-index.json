@@ -2,9 +2,9 @@
   "contract_version": "research-mainline-shadow-index-v1",
   "strategy_id": "research-mainline-shadow-v1",
   "active_policy_ref": {
-    "path": "data/strategy-evaluation/research-mainline-shadow-policy-v2.json",
-    "version": "research-mainline-shadow-v2",
-    "sha256": "d19777d657edf76452ca4d3b86215a7951ad2d5b826743d245b61d6315cfa171"
+    "path": "data/strategy-evaluation/research-mainline-shadow-policy-v3.json",
+    "version": "research-mainline-shadow-v3",
+    "sha256": "17d2f226b121c23360c6b818adecb4ba28f778eb118d407f9d4256f37264db84"
   },
   "entries": [
     {
@@ -69,6 +69,17 @@
       "settlement_ref": {
         "path": "ep58/research-mainline-shadow-settlement.json",
         "sha256": "7de18fa997ebda7f2c731d885b44792173ca188473ce2e6ac53da6a0c874930a"
+      }
+    },
+    {
+      "episode": "ep60",
+      "cohort_kind": "WEEKLY",
+      "sequence": 5,
+      "selection_date": "2026-10-02",
+      "issuance_ref": null,
+      "settlement_ref": {
+        "path": "ep60/research-mainline-shadow-settlement.json",
+        "sha256": "5b7c93b8c84394bc4d058f4d8404f601b16ccc3c92865da09b9bc54a6ba53ccc"
       }
     }
   ],

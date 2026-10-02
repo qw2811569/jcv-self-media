@@ -1,0 +1,26 @@
+{
+  "contract_version": "research-mainline-policy-amendment-authority-v1",
+  "strategy_id": "research-mainline-shadow-v1",
+  "policy_version": "research-mainline-shadow-v3",
+  "parent_policy_version": "research-mainline-shadow-v2",
+  "effective_from": {
+    "episode": "ep60",
+    "selection_date": "2026-10-02"
+  },
+  "amended_fields": [
+    "calendar_contract.closed_friday",
+    "calendar_contract.exit_rule",
+    "calendar_contract.no_entry_before_friday",
+    "verdict_contract.metric"
+  ],
+  "ruling": {
+    "date": "2026-09-26",
+    "source_type": "OWNER_DIRECT_VERBATIM",
+    "owner_words_verbatim": true,
+    "summary": "本人原話：『休市跟選股有什麼關聯，就記錄到禮拜四的收盤價，當週最後一天開市的收盤價』。選股照常進行；進場仍是選股週後第一個 TWSE 交易日開盤，出場改為同週最後一個 TWSE 交易日收盤。週五休市而週四開市時用週四收盤；整週無交易日才因無價格證據擋下。選股門檻、檔數、CASH、四週檢討與既有 v1/v2 cohort 不變。",
+    "relay_evidence": "2026-09-26 本人於此工作對話直接裁示；本欄 summary 首句引號內為本人原話，其餘為 Codex 將規則操作化的解釋。"
+  },
+  "retroactive": false,
+  "recorded_by": "codex",
+  "recorded_at": "2026-09-26T16:25:48+08:00"
+}

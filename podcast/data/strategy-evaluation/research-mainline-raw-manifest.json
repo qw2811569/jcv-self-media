@@ -21,6 +21,10 @@
     {
       "path": "ep58/research-mainline-shadow-settlement.json",
       "sha256": "7de18fa997ebda7f2c731d885b44792173ca188473ce2e6ac53da6a0c874930a"
+    },
+    {
+      "path": "ep60/research-mainline-shadow-settlement.json",
+      "sha256": "5b7c93b8c84394bc4d058f4d8404f601b16ccc3c92865da09b9bc54a6ba53ccc"
     }
   ],
   "artifacts": [
@@ -88,6 +92,11 @@
       "path": "ep58/research-mainline-shadow-settlement.json",
       "sha256": "7de18fa997ebda7f2c731d885b44792173ca188473ce2e6ac53da6a0c874930a",
       "bytes": 483
+    },
+    {
+      "path": "ep60/research-mainline-shadow-settlement.json",
+      "sha256": "5b7c93b8c84394bc4d058f4d8404f601b16ccc3c92865da09b9bc54a6ba53ccc",
+      "bytes": 507
     }
   ],
   "raw": [
