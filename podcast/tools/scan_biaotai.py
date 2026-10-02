@@ -190,6 +190,34 @@ Q2_ENTRY_POLICY_OWNER_OVERRIDE_EPISODE = 46
 # EP38 predates the published_at field. It remains valid for the pre-existing Q3/Q4
 # cooldown only; a null timestamp is never enough for Q2 continuation provenance.
 Q34_LEGACY_NULL_PUBLISHED_AT_EPISODES = frozenset({"EP38"})
+# Q2 continuation provenance v2 (Codex R8 §4, signed by Codex R8 and Claude R9,
+# 2026-10-03). An owner confirmation proves the card was posted; its recorded_at
+# is "when we learned", never a publication timestamp. New weeks carry the
+# typed evidence; weeks already preregistered in the old shape replay in the old
+# shape, and the 18 historical ledger lines are never rewritten.
+Q2_PUBLICATION_PROVENANCE_CONTRACT = "q2-publication-provenance/v2"
+Q2_OWNER_EVIDENCE_KINDS = frozenset({
+    "owner_confirmed_exact_ledger",
+    "owner_confirmed_reviewed_post",
+})
+Q2_PUBLICATION_EVIDENCE_KINDS = Q2_OWNER_EVIDENCE_KINDS | {"published_at"}
+Q2_LEGACY_BASELINE_FIELDS = (
+    "source_episode",
+    "source_selection_week_end",
+    "source_selection_week_end_label",
+    "source_published_calls_path",
+    "source_published_calls_sha256",
+    "source_scan_path",
+    "source_scan_sha256",
+    "source_published_at",
+    "public_q2_stock_ids",
+)
+Q2_V2_BASELINE_EXTRA_FIELDS = (
+    "publication_provenance_contract",
+    "source_publication_evidence",
+    "source_owner_confirmation_recorded_at",
+    "source_publication_proof_refs",
+)
 Q2_ENTRY_POLICY: dict[str, Any] = {
     "policy_version": Q2_ENTRY_POLICY_VERSION,
     "entry_class_source": "latest_prior_published_episode_public_q2_seats",
@@ -375,6 +403,29 @@ def sha256_file(path: Path) -> str:
         for chunk in iter(lambda: handle.read(1024 * 1024), b""):
             digest.update(chunk)
     return digest.hexdigest()
+
+
+def publication_proof_ref(role: str, file: Path, repo_root: Path) -> dict[str, Any]:
+    """Typed proof reference: repo-root relative `podcast/...` path and exact bytes."""
+    data = file.read_bytes()
+    return {
+        "role": role,
+        "path": str(file.relative_to(repo_root)),
+        "sha256": hashlib.sha256(data).hexdigest(),
+        "bytes": len(data),
+    }
+
+
+def canonical_proof_refs(refs: Iterable[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Sorted, de-duplicated proof refs so the same evidence always hashes alike."""
+    unique = {
+        (str(ref["path"]), str(ref["role"]), str(ref["sha256"]), int(ref["bytes"])): ref
+        for ref in refs
+    }
+    return [
+        {"role": role, "path": path, "sha256": sha256, "bytes": size}
+        for path, role, sha256, size in sorted(unique)
+    ]
 
 
 def issued_common_shares(row: dict[str, Any], market: str) -> float:
@@ -3127,7 +3178,7 @@ def owner_publication_confirmation(
     ledger_sha256: str,
     ledger: dict[str, Any],
     selection_week_end: date | None,
-) -> tuple[str, dict[str, str]] | None:
+) -> dict[str, Any] | None:
     """Prospective public-card evidence; never backfill published_at itself.
 
     A frozen calls file without published_at is not enough. The owner must
@@ -3135,9 +3186,14 @@ def owner_publication_confirmation(
     tied to this frozen population (exact ledger SHA or a reviewed public URL
     plus current HTML/image hashes). A confirmation made on the selection day
     is excluded: this loader has a date, not an intra-day decision timestamp.
+
+    Returns the typed evidence (kind, recorded_at, proof refs) so the Q2 baseline
+    can carry where publication was proven, instead of only input hashes.
     """
     proofs: list[tuple[datetime, str, Path, dict[str, Any]]] = []
     for file in sorted(podcast_dir.glob("ep*/publication-confirmations/*.json")):
+        if file.is_symlink() or not file.resolve().is_relative_to(podcast_dir.resolve()):
+            raise DataAbort(f"本人公開確認檔不得是 symlink 或指到 podcast 目錄外：{file}")
         try:
             proof = json.loads(file.read_text(encoding="utf-8"))
         except (OSError, json.JSONDecodeError) as exc:
@@ -3165,7 +3221,12 @@ def owner_publication_confirmation(
     if anchor:
         if anchor.get("path") != ledger_relative or anchor.get("sha256") != ledger_sha256:
             raise DataAbort(f"本人公開確認所指母體與當版 published-calls 不符：{file}")
-        return "owner_confirmed_exact_ledger", {relative: sha256_file(file)}
+        return {
+            "kind": "owner_confirmed_exact_ledger",
+            "recorded_at": recorded.isoformat(),
+            "hashes": {relative: sha256_file(file)},
+            "refs": [publication_proof_ref("owner_confirmation", file, podcast_dir.parent)],
+        }
 
     # Some older owner replies name the public IG post and record a reviewed
     # four-image comparison, but did not store a per-image SHA in that reply.
@@ -3189,6 +3250,10 @@ def owner_publication_confirmation(
     if sha256_file(html) != ledger.get("card_html_sha256"):
         raise DataAbort(f"本人公開確認的卡 HTML 與凍結母體不符：{html}")
     hashes = {relative: sha256_file(file), str(html.relative_to(podcast_dir.parent)): sha256_file(html)}
+    refs = [
+        publication_proof_ref("owner_confirmation", file, podcast_dir.parent),
+        publication_proof_ref("card_html", html, podcast_dir.parent),
+    ]
     for asset in ledger.get("assets") or []:
         target = html.parent / str(asset.get("file") or "")
         if (not target.resolve().is_relative_to(html.parent.resolve())
@@ -3196,9 +3261,15 @@ def owner_publication_confirmation(
             or sha256_file(target) != asset.get("sha256")):
             raise DataAbort(f"本人公開確認的卡圖與凍結母體不符：{target}")
         hashes[str(target.relative_to(podcast_dir.parent))] = sha256_file(target)
+        refs.append(publication_proof_ref("card_asset", target, podcast_dir.parent))
     if len(ledger.get("assets") or []) < 4:
         raise DataAbort(f"本人公開確認缺四張凍結圖：{ledger_path}")
-    return "owner_confirmed_reviewed_post", hashes
+    return {
+        "kind": "owner_confirmed_reviewed_post",
+        "recorded_at": recorded.isoformat(),
+        "hashes": hashes,
+        "refs": canonical_proof_refs(refs),
+    }
 
 
 def load_published_call_ledger(
@@ -3320,7 +3391,7 @@ def load_published_call_ledger(
         input_hashes[ledger_path] = ledger_sha256
         input_hashes[source_scan_path] = source_scan_sha256
         if owner_proof:
-            input_hashes.update(owner_proof[1])
+            input_hashes.update(owner_proof["hashes"])
 
         for row in payload.get("calls", []):
             quadrant = row.get("quadrant")
@@ -3342,8 +3413,12 @@ def load_published_call_ledger(
                 "publication_evidence": (
                     "published_at"
                     if published_at
-                    else owner_proof[0] if owner_proof else "legacy_migration_ep38"
+                    else owner_proof["kind"] if owner_proof else "legacy_migration_ep38"
                 ),
+                "owner_confirmation_recorded_at": (
+                    owner_proof["recorded_at"] if owner_proof else None
+                ),
+                "publication_proof_refs": owner_proof["refs"] if owner_proof else [],
                 "verdict": verdicts.get(call_id),
                 "ledger_path": ledger_path,
                 "ledger_sha256": ledger_sha256,
@@ -3360,9 +3435,13 @@ def latest_prior_published_q2_baseline(
 ) -> dict[str, Any]:
     """Resolve Q2 continuation identity from the latest prior published episode.
 
-    Current and future selection weeks are intentionally ignored. Only calls with a
-    real publication timestamp qualify, so the EP38 Q3/Q4 legacy migration and an
-    unpublished current episode can never define Q2 continuation identity.
+    Current and future selection weeks are intentionally ignored. Only formally
+    published calls qualify: a real publication timestamp, or an owner
+    confirmation the loader already verified against the frozen ledger. The EP38
+    Q3/Q4 legacy migration and an unpublished current episode can never define Q2
+    continuation identity. The returned baseline (q2-publication-provenance/v2)
+    says which kind of evidence it rests on; source_published_at is set only by a
+    real timestamp and is null for owner-confirmed sources.
     """
     prior: list[tuple[date, dict[str, Any]]] = []
     for call in published_calls:
@@ -3377,6 +3456,7 @@ def latest_prior_published_q2_baseline(
         prior.append((call_week_end, call))
     if not prior:
         return {
+            "publication_provenance_contract": Q2_PUBLICATION_PROVENANCE_CONTRACT,
             "source_episode": None,
             "source_selection_week_end": None,
             "source_selection_week_end_label": None,
@@ -3384,7 +3464,10 @@ def latest_prior_published_q2_baseline(
             "source_published_calls_sha256": None,
             "source_scan_path": None,
             "source_scan_sha256": None,
+            "source_publication_evidence": None,
             "source_published_at": None,
+            "source_owner_confirmation_recorded_at": None,
+            "source_publication_proof_refs": [],
             "public_q2_stock_ids": [],
         }
 
@@ -3398,6 +3481,13 @@ def latest_prior_published_q2_baseline(
             str(call.get("source_scan_path") or ""),
             str(call.get("source_scan_sha256") or ""),
             str(call.get("published_at") or ""),
+            str(call.get("publication_evidence") or ""),
+            str(call.get("owner_confirmation_recorded_at") or ""),
+            json.dumps(
+                canonical_proof_refs(call.get("publication_proof_refs") or []),
+                ensure_ascii=False,
+                sort_keys=True,
+            ),
         )
         for call in latest_calls
     }
@@ -3413,12 +3503,25 @@ def latest_prior_published_q2_baseline(
         source_scan_path,
         source_scan_sha256,
         published_at,
+        evidence,
+        recorded_at,
+        refs_json,
     ) = next(iter(provenance_keys))
     if not re.fullmatch(r"[0-9a-f]{64}", ledger_sha256):
         raise DataAbort("Q2 baseline 的 published ledger 缺有效 sha256")
     if not re.fullmatch(r"[0-9a-f]{64}", source_scan_sha256):
         raise DataAbort("Q2 baseline 的 source scan 缺有效 sha256")
+    refs = json.loads(refs_json)
+    if evidence == "published_at":
+        if not published_at or recorded_at or refs:
+            raise DataAbort("Q2 baseline 以 published_at 為證據時不得同時帶本人確認")
+    elif evidence in Q2_OWNER_EVIDENCE_KINDS:
+        if published_at or not recorded_at or not refs:
+            raise DataAbort("Q2 baseline 以本人確認為證據時必須有 recorded_at 與 proof refs，且不得有 published_at")
+    else:
+        raise DataAbort(f"Q2 baseline 出處種類不合法：{evidence or '(空)'}")
     return {
+        "publication_provenance_contract": Q2_PUBLICATION_PROVENANCE_CONTRACT,
         "source_episode": episode,
         "source_selection_week_end": latest_week_end.isoformat(),
         "source_selection_week_end_label": date_label(latest_week_end),
@@ -3426,13 +3529,51 @@ def latest_prior_published_q2_baseline(
         "source_published_calls_sha256": ledger_sha256,
         "source_scan_path": source_scan_path,
         "source_scan_sha256": source_scan_sha256,
-        "source_published_at": published_at,
+        "source_publication_evidence": evidence,
+        "source_published_at": published_at if evidence == "published_at" else None,
+        "source_owner_confirmation_recorded_at": recorded_at or None,
+        "source_publication_proof_refs": refs,
         "public_q2_stock_ids": sorted({
             str(call["stock_id"])
             for call in latest_calls
             if call.get("quadrant") == 2
         }),
     }
+
+
+def legacy_q2_entry_baseline(baseline: dict[str, Any]) -> dict[str, Any]:
+    """Re-emit a v2 baseline in the pre-v2 shape to replay an old-schema week.
+
+    Only a timestamp source (or no source) has an honest old-shape encoding. An
+    owner-confirmed source cannot be written as published_at, so replaying such a
+    week aborts and has to go through an explicit migration review.
+    """
+    if baseline.get("source_publication_evidence") not in (None, "published_at"):
+        raise DataAbort(
+            "舊 schema 週無法表示本人確認出處；不得把確認時間冒充 published_at，"
+            "需另走明文 migration review"
+        )
+    return {field: baseline[field] for field in Q2_LEGACY_BASELINE_FIELDS}
+
+
+def q2_entry_baseline_for_ledger_week(
+    policy_ledger_path: Path, week_end: date, baseline: dict[str, Any]
+) -> dict[str, Any]:
+    """Keep each week in the shape of its first ledger row.
+
+    A week already preregistered before v2 replays in the old shape, so an exact
+    rerun stays idempotent instead of reading as a changed baseline. New weeks get
+    the v2 baseline as resolved.
+    """
+    week_rows = [
+        row for row in load_policy_week_records(policy_ledger_path)
+        if row.get("selection_week_end") == week_end.isoformat()
+    ]
+    if week_rows and "publication_provenance_contract" not in (
+        week_rows[0].get("q2_entry_baseline") or {}
+    ):
+        return legacy_q2_entry_baseline(baseline)
+    return baseline
 
 
 def q2_entry_policy_review_eligible(episode: int) -> bool:
@@ -4561,6 +4702,131 @@ def selection_snapshot_payload(
     return payload
 
 
+Q2_PROOF_REF_ROLES = frozenset({"owner_confirmation", "card_html", "card_asset"})
+
+
+def validate_q2_publication_evidence(
+    baseline: dict[str, Any], input_hashes: Any, selection_week_end: date
+) -> None:
+    """Shape check of a v2 baseline's typed publication evidence.
+
+    This only proves the record is self-consistent. Whether the files really say
+    so is checked at append time by verify_q2_entry_baseline_provenance.
+    """
+    evidence = baseline.get("source_publication_evidence")
+    published_at = baseline.get("source_published_at")
+    recorded_at = baseline.get("source_owner_confirmation_recorded_at")
+    refs = baseline.get("source_publication_proof_refs")
+    if evidence not in Q2_PUBLICATION_EVIDENCE_KINDS:
+        raise DataAbort(f"q2_entry_baseline source_publication_evidence 不合法：{evidence!r}")
+    if not isinstance(refs, list):
+        raise DataAbort("q2_entry_baseline source_publication_proof_refs 必須是 list")
+    if evidence == "published_at":
+        if (
+            not isinstance(published_at, str)
+            or not published_at.strip()
+            or recorded_at is not None
+            or refs
+        ):
+            raise DataAbort(
+                "q2_entry_baseline published_at 證據須有真發布時間，且不得帶本人確認欄位"
+            )
+        return
+    if published_at is not None:
+        raise DataAbort(
+            "q2_entry_baseline 本人確認證據不得填 source_published_at（確認時間不是發布時間）"
+        )
+    try:
+        recorded = datetime.fromisoformat(str(recorded_at))
+    except ValueError as exc:
+        raise DataAbort(
+            "q2_entry_baseline source_owner_confirmation_recorded_at 不是 ISO datetime"
+        ) from exc
+    if recorded.tzinfo is None:
+        raise DataAbort("q2_entry_baseline source_owner_confirmation_recorded_at 缺時區")
+    if recorded.astimezone(timezone(timedelta(hours=8))).date() >= selection_week_end:
+        raise DataAbort("q2_entry_baseline 本人確認必須嚴格早於本期選擇日（Asia/Taipei）")
+    for ref in refs:
+        if not isinstance(ref, dict) or set(ref) != {"role", "path", "sha256", "bytes"}:
+            raise DataAbort("q2_entry_baseline proof ref 必須恰為 role/path/sha256/bytes")
+        path = ref["path"]
+        if (
+            not isinstance(path, str)
+            or not path.startswith("podcast/")
+            or "\\" in path
+            or any(part in {"", ".", ".."} for part in path.split("/"))
+        ):
+            raise DataAbort(f"q2_entry_baseline proof ref 路徑不合法：{path!r}")
+        if ref["role"] not in Q2_PROOF_REF_ROLES:
+            raise DataAbort(f"q2_entry_baseline proof ref role 不合法：{ref['role']!r}")
+        if not re.fullmatch(r"[0-9a-f]{64}", str(ref["sha256"])):
+            raise DataAbort(f"q2_entry_baseline proof ref sha256 不合法：{path}")
+        if type(ref["bytes"]) is not int or ref["bytes"] < 0:
+            raise DataAbort(f"q2_entry_baseline proof ref bytes 不合法：{path}")
+        if not isinstance(input_hashes, dict) or input_hashes.get(f"published:{path}") != ref["sha256"]:
+            raise DataAbort(f"q2_entry_baseline proof ref 未以同一 sha256 進 input_hashes：{path}")
+    if refs != canonical_proof_refs(refs):
+        raise DataAbort("q2_entry_baseline source_publication_proof_refs 必須排序且去重")
+    roles = [ref["role"] for ref in refs]
+    if evidence == "owner_confirmed_exact_ledger":
+        if roles != ["owner_confirmation"]:
+            raise DataAbort("q2_entry_baseline exact-ledger 證據只能有一份本人確認")
+    elif (
+        roles.count("owner_confirmation") != 1
+        or roles.count("card_html") != 1
+        or roles.count("card_asset") < 4
+    ):
+        raise DataAbort(
+            "q2_entry_baseline reviewed-post 證據須有本人確認、凍結 HTML 與至少四張卡圖"
+        )
+
+
+def verify_q2_entry_baseline_provenance(
+    podcast_dir: Path, record: dict[str, Any]
+) -> None:
+    """Root-aware check before append: re-run loader and resolver, compare exactly.
+
+    A schema validator cannot prove the caller verified the evidence it filled
+    in. This re-derives the baseline from the podcast root at append time,
+    requires the record to match it field by field, requires every loader hash
+    in input_hashes, and re-hashes each proof ref inside the root (no symlinks).
+    """
+    week_end = date.fromisoformat(str(record["selection_week_end"]))
+    calls, hashes = load_published_call_ledger(podcast_dir, selection_week_end=week_end)
+    expected = latest_prior_published_q2_baseline(calls, selection_week_end=week_end)
+    baseline = record["q2_entry_baseline"]
+    if "publication_provenance_contract" not in baseline:
+        expected = legacy_q2_entry_baseline(expected)
+    if baseline != expected:
+        drifted = sorted(
+            key for key in set(expected) | set(baseline)
+            if expected.get(key) != baseline.get(key)
+        )
+        raise DataAbort(
+            "q2_entry_baseline 與 podcast root 重算結果不符，不 append："
+            + ", ".join(drifted)
+        )
+    input_hashes = record.get("input_hashes") or {}
+    missing = sorted(
+        name for name, digest in hashes.items()
+        if input_hashes.get(f"published:{name}") != digest
+    )
+    if missing:
+        raise DataAbort("published calls／公開確認雜湊未完整進 input_hashes：" + ", ".join(missing))
+    repo_root = podcast_dir.resolve().parent
+    for ref in baseline.get("source_publication_proof_refs") or []:
+        target = repo_root
+        for part in str(ref["path"]).split("/"):
+            target = target / part
+            if target.is_symlink():
+                raise DataAbort(f"q2_entry_baseline proof ref 不得經過 symlink：{ref['path']}")
+        if not target.resolve().is_relative_to(podcast_dir.resolve()) or not target.is_file():
+            raise DataAbort(f"q2_entry_baseline proof ref 缺件或越界：{ref['path']}")
+        data = target.read_bytes()
+        if hashlib.sha256(data).hexdigest() != ref["sha256"] or len(data) != ref["bytes"]:
+            raise DataAbort(f"q2_entry_baseline proof ref bytes 已變動：{ref['path']}")
+
+
 def validate_policy_week_record(record: dict[str, Any]) -> None:
     required = {
         "schema_version",
@@ -4608,22 +4874,30 @@ def validate_policy_week_record(record: dict[str, Any]) -> None:
     if not isinstance(record["q2_entry_baseline"], dict):
         raise DataAbort("policy week record q2_entry_baseline 必須是 object")
     baseline = record["q2_entry_baseline"]
-    baseline_required = {
-        "source_episode",
-        "source_selection_week_end",
-        "source_selection_week_end_label",
-        "source_published_calls_path",
-        "source_published_calls_sha256",
-        "source_scan_path",
-        "source_scan_sha256",
-        "source_published_at",
-        "public_q2_stock_ids",
-    }
+    # 有契約欄位就是 v2；版本不明一律拒絕，不能降回 legacy 規則過關。
+    is_v2_baseline = "publication_provenance_contract" in baseline
+    if (
+        is_v2_baseline
+        and baseline["publication_provenance_contract"]
+        != Q2_PUBLICATION_PROVENANCE_CONTRACT
+    ):
+        raise DataAbort(
+            "policy week record q2_entry_baseline 出處契約版本不明："
+            f"{baseline['publication_provenance_contract']!r}"
+        )
+    baseline_required = set(Q2_LEGACY_BASELINE_FIELDS) | (
+        set(Q2_V2_BASELINE_EXTRA_FIELDS) if is_v2_baseline else set()
+    )
     baseline_missing = sorted(baseline_required - set(baseline))
     if baseline_missing:
         raise DataAbort(
             "policy week record q2_entry_baseline 缺欄位："
             + ", ".join(baseline_missing)
+        )
+    if is_v2_baseline and set(baseline) - baseline_required:
+        raise DataAbort(
+            "policy week record q2_entry_baseline 有未定義欄位："
+            + ", ".join(sorted(set(baseline) - baseline_required))
         )
     baseline_stock_ids = baseline.get(
         "public_q2_stock_ids"
@@ -4803,9 +5077,15 @@ def validate_policy_week_record(record: dict[str, Any]) -> None:
             baseline.get("source_episode"),
             baseline.get("source_published_calls_path"),
             baseline.get("source_scan_path"),
-            baseline.get("source_published_at"),
+            True if is_v2_baseline else baseline.get("source_published_at"),
         )):
             raise DataAbort("policy week record q2_entry_baseline 缺 source provenance")
+        if is_v2_baseline:
+            validate_q2_publication_evidence(
+                baseline,
+                record.get("input_hashes"),
+                parsed_dates["selection_week_end"],
+            )
         for hash_field in (
             "source_published_calls_sha256",
             "source_scan_sha256",
@@ -4822,8 +5102,10 @@ def validate_policy_week_record(record: dict[str, Any]) -> None:
         for field in baseline_required - {
             "source_selection_week_end",
             "public_q2_stock_ids",
+            "publication_provenance_contract",
+            "source_publication_proof_refs",
         }
-    ):
+    ) or (is_v2_baseline and baseline.get("source_publication_proof_refs") != []):
         raise DataAbort(
             "policy week record 空 Q2 baseline 不得夾帶 source provenance／席位"
         )
@@ -5075,12 +5357,19 @@ def legacy_finalization_matches(
     )
 
 
-def append_policy_week_record(path: Path, record: dict[str, Any]) -> str:
+def append_policy_week_record(
+    path: Path, record: dict[str, Any], *, podcast_dir: Path | None = None
+) -> str:
     """Append one preregistration record; exact reruns are idempotent.
 
     A changed rerun never replaces prior bytes. Selection-critical changes append a
     week_void revision; disclosure or deliverable-only changes append an explicit,
     still-valid non_selection_revision.
+
+    Q2 provenance v2: a week's first preregistration must use the v2 baseline (a
+    missing version is not allowed to fall back to the timestamp-only rule), and a
+    week keeps the shape of its first row. A v2 record is appended only after
+    verify_q2_entry_baseline_provenance re-derives it from podcast_dir.
     """
     validate_policy_week_record(record)
     existing = load_policy_week_records(path)
@@ -5089,6 +5378,19 @@ def append_policy_week_record(path: Path, record: dict[str, Any]) -> str:
         row for row in existing
         if row.get("selection_week_end") == identity
     ]
+    is_v2_baseline = "publication_provenance_contract" in record["q2_entry_baseline"]
+    if not prior and not is_v2_baseline:
+        raise DataAbort(
+            "新週首次 preregistration 必須用 q2-publication-provenance/v2；缺版本不得降級成舊規則"
+        )
+    if prior and (
+        "publication_provenance_contract" in (prior[0].get("q2_entry_baseline") or {})
+    ) != is_v2_baseline:
+        raise DataAbort("同一週的 q2_entry_baseline 形狀必須沿用該週第一筆，不得混用新舊契約")
+    if is_v2_baseline and podcast_dir is None:
+        raise DataAbort("q2-publication-provenance/v2 append 前必須以 podcast root 重驗出處")
+    if podcast_dir is not None:
+        verify_q2_entry_baseline_provenance(podcast_dir, record)
     comparable = {
         key: value for key, value in record.items()
         if key not in POLICY_LEDGER_MANAGED_FIELDS
@@ -5512,6 +5814,9 @@ def main() -> int:
     q2_entry_baseline = latest_prior_published_q2_baseline(
         published_calls,
         selection_week_end=args.week_end,
+    )
+    q2_entry_baseline = q2_entry_baseline_for_ledger_week(
+        policy_ledger_path, args.week_end, q2_entry_baseline
     )
     q2_continuation_stock_ids = set(
         q2_entry_baseline["public_q2_stock_ids"]
@@ -6471,7 +6776,9 @@ def main() -> int:
     policy_ledger_operation = (
         "skipped"
         if args.no_policy_ledger_write
-        else append_policy_week_record(policy_ledger_path, policy_week_record)
+        else append_policy_week_record(
+            policy_ledger_path, policy_week_record, podcast_dir=podcast_dir
+        )
     )
 
     result = {

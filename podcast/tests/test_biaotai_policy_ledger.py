@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import copy
+import hashlib
 import importlib.util
 import json
 from pathlib import Path
@@ -26,6 +27,14 @@ SELECTION_POLICY, SELECTION_POLICY_SHA256 = SCAN.load_selection_policy(
     SELECTION_POLICY_PATH
 )
 TRACKED_LEDGER_PATH = REPO_ROOT / "podcast/tools/biaotai-policy-ledger.jsonl"
+# Q2 provenance v2：append 前要以 podcast root 重驗 baseline。這些測試的週沒有任何
+# 已公開集，所以給一個空 podcast root，重算結果就是空 baseline。
+EMPTY_PODCAST_ROOT = Path(tempfile.mkdtemp(prefix="empty-podcast-root-")) / "podcast"
+EMPTY_PODCAST_ROOT.mkdir()
+
+
+def append_record(path: Path, record: dict) -> str:
+    return SCAN.append_policy_week_record(path, record, podcast_dir=EMPTY_PODCAST_ROOT)
 
 
 def record() -> dict:
@@ -91,6 +100,7 @@ def record() -> dict:
         "rule_version": SCAN.RULE_VERSION,
         "q2_entry_policy": SCAN.Q2_ENTRY_POLICY,
         "q2_entry_baseline": {
+            "publication_provenance_contract": SCAN.Q2_PUBLICATION_PROVENANCE_CONTRACT,
             "source_episode": None,
             "source_selection_week_end": None,
             "source_selection_week_end_label": None,
@@ -98,7 +108,10 @@ def record() -> dict:
             "source_published_calls_sha256": None,
             "source_scan_path": None,
             "source_scan_sha256": None,
+            "source_publication_evidence": None,
             "source_published_at": None,
+            "source_owner_confirmation_recorded_at": None,
+            "source_publication_proof_refs": [],
             "public_q2_stock_ids": [],
         },
         "q2_entry_review_eligible": True,
@@ -327,16 +340,22 @@ class PolicyLedgerTests(unittest.TestCase):
         self.assertEqual(a2_override["supersedes_run_id"], override["run_id"])
         # EP46 的三筆歷史列仍全部排除；EP48 後來切到 A3，latest revision
         # 已是 material week_void，不能拿較早的 A2 rev1 復活。EP50 的
-        # selection-critical facts 沒變，typed rev4 應成為唯一有效樣本。
-        valid_rows = SCAN.valid_policy_week_records(
-            TRACKED_LEDGER_PATH, POLICY_SHA256
-        )
-        self.assertEqual(
+        # selection-critical facts 沒變，typed rev4 仍是有效樣本。
+        # 這裡原本斷言「EP50 是唯一樣本」，是在帳本只寫到 EP50 時寫的；之後
+        # EP52／54／56 各 append 一筆 preregistration，oracle 跟著帳本長大而漂移
+        # （Codex R8）。改成只看 Q2 v2 前的 18 行，四個樣本由下面的定案測試釘住。
+        with tempfile.TemporaryDirectory(prefix="ledger-first-18-") as raw:
+            first_18 = Path(raw) / "ledger.jsonl"
+            first_18.write_bytes(b"".join(
+                TRACKED_LEDGER_PATH.read_bytes().splitlines(keepends=True)[:18]
+            ))
+            valid_rows = SCAN.valid_policy_week_records(first_18, POLICY_SHA256)
+        self.assertIn(
+            (50, 4, "non_selection_revision"),
             [
                 (row["episode"], row["revision"], row.get("revision_kind"))
                 for row in valid_rows
             ],
-            [(50, 4, "non_selection_revision")],
         )
 
     def test_exact_rerun_is_idempotent_and_changed_rerun_voids_week(self) -> None:
@@ -344,11 +363,11 @@ class PolicyLedgerTests(unittest.TestCase):
             path = Path(raw) / "ledger.jsonl"
             first = record()
             self.assertEqual(
-                SCAN.append_policy_week_record(path, first), "appended_valid"
+                append_record(path, first), "appended_valid"
             )
             first_bytes = path.read_bytes()
             self.assertEqual(
-                SCAN.append_policy_week_record(path, copy.deepcopy(first)),
+                append_record(path, copy.deepcopy(first)),
                 "already_recorded",
             )
             self.assertEqual(path.read_bytes(), first_bytes)
@@ -358,7 +377,7 @@ class PolicyLedgerTests(unittest.TestCase):
             changed["policy_sha256"] = "b" * 64
             changed["policy"] = {**POLICY, "q4_public_capacity": 1}
             self.assertEqual(
-                SCAN.append_policy_week_record(path, changed),
+                append_record(path, changed),
                 "appended_week_void",
             )
             rows = [json.loads(line) for line in path.read_text().splitlines()]
@@ -377,7 +396,7 @@ class PolicyLedgerTests(unittest.TestCase):
             path = Path(raw) / "ledger.jsonl"
             first = record()
             self.assertEqual(
-                SCAN.append_policy_week_record(path, first), "appended_valid"
+                append_record(path, first), "appended_valid"
             )
 
             source_html = copy.deepcopy(first)
@@ -391,7 +410,7 @@ class PolicyLedgerTests(unittest.TestCase):
                 },
             }
             self.assertEqual(
-                SCAN.append_policy_week_record(path, source_html),
+                append_record(path, source_html),
                 "appended_non_selection_revision",
             )
 
@@ -419,7 +438,7 @@ class PolicyLedgerTests(unittest.TestCase):
             }
             disclosure["policy_sha256"] = "3" * 64
             self.assertEqual(
-                SCAN.append_policy_week_record(path, disclosure),
+                append_record(path, disclosure),
                 "appended_non_selection_revision",
             )
             rows = SCAN.load_policy_week_records(path)
@@ -455,7 +474,7 @@ class PolicyLedgerTests(unittest.TestCase):
             )
 
             self.assertEqual(
-                SCAN.append_policy_week_record(path, current),
+                append_record(path, current),
                 "appended_non_selection_revision",
             )
 
@@ -467,7 +486,7 @@ class PolicyLedgerTests(unittest.TestCase):
                 "selection_snapshot_sha256"
             ] = "9" * 64
             self.assertEqual(
-                SCAN.append_policy_week_record(path, changed),
+                append_record(path, changed),
                 "appended_week_void",
             )
             self.assertFalse(
@@ -479,7 +498,7 @@ class PolicyLedgerTests(unittest.TestCase):
             with self.assertRaisesRegex(
                 SCAN.DataAbort, "缺 selection finalization identity"
             ):
-                SCAN.append_policy_week_record(path, missing_identity)
+                append_record(path, missing_identity)
 
     def test_legacy_material_revision_cannot_be_reclassified_as_non_selection(self) -> None:
         with tempfile.TemporaryDirectory(prefix="biaotai-policy-ledger-") as raw:
@@ -519,7 +538,7 @@ class PolicyLedgerTests(unittest.TestCase):
             )
 
             self.assertEqual(
-                SCAN.append_policy_week_record(path, record()),
+                append_record(path, record()),
                 "appended_week_void",
             )
             latest = SCAN.load_policy_week_records(path)[-1]
@@ -537,7 +556,7 @@ class PolicyLedgerTests(unittest.TestCase):
         with self.assertRaisesRegex(
             SCAN.DataAbort, "Q3/Q4 與 public_ranks 不一致"
         ):
-            SCAN.append_policy_week_record(Path("unused.jsonl"), bad)
+            append_record(Path("unused.jsonl"), bad)
 
     def test_schema_version_must_be_exact_supported_integer(self) -> None:
         for bad_version in (0, "1", 2, None, True):
@@ -549,7 +568,7 @@ class PolicyLedgerTests(unittest.TestCase):
                 with self.assertRaisesRegex(
                     SCAN.DataAbort, "schema_version 必須是整數 1"
                 ):
-                    SCAN.append_policy_week_record(Path(raw) / "ledger.jsonl", bad)
+                    append_record(Path(raw) / "ledger.jsonl", bad)
 
     def test_rank_or_input_change_remains_week_void(self) -> None:
         for mutation in ("rank", "input"):
@@ -559,7 +578,7 @@ class PolicyLedgerTests(unittest.TestCase):
                 path = Path(raw) / "ledger.jsonl"
                 first = record()
                 self.assertEqual(
-                    SCAN.append_policy_week_record(path, first), "appended_valid"
+                    append_record(path, first), "appended_valid"
                 )
                 changed = copy.deepcopy(first)
                 if mutation == "rank":
@@ -570,7 +589,7 @@ class PolicyLedgerTests(unittest.TestCase):
                 else:
                     changed["input_hashes"]["fixture"] = "9" * 64
                 self.assertEqual(
-                    SCAN.append_policy_week_record(path, changed),
+                    append_record(path, changed),
                     "appended_week_void",
                 )
                 row = SCAN.load_policy_week_records(path)[-1]
@@ -583,13 +602,13 @@ class PolicyLedgerTests(unittest.TestCase):
             aborted = record()
             aborted["data_gate"] = "ABORT"
             with self.assertRaisesRegex(SCAN.DataAbort, "不得 append"):
-                SCAN.append_policy_week_record(path, aborted)
+                append_record(path, aborted)
             self.assertFalse(path.exists())
 
             mislabeled = record()
             mislabeled["selection_week_end_label"] = "2026-08-07(Thu)"
             with self.assertRaisesRegex(SCAN.DataAbort, r"2026-08-07\(Fri\)"):
-                SCAN.append_policy_week_record(path, mislabeled)
+                append_record(path, mislabeled)
             self.assertFalse(path.exists())
 
     def test_prospective_review_excludes_old_rule_and_rejects_wrong_slot_flag(self) -> None:
@@ -608,8 +627,108 @@ class PolicyLedgerTests(unittest.TestCase):
             bad_slot["episode"] = 47
             bad_slot["q2_entry_review_eligible"] = True
             with self.assertRaisesRegex(SCAN.DataAbort, "owner adoption"):
-                SCAN.append_policy_week_record(Path(raw) / "bad.jsonl", bad_slot)
+                append_record(Path(raw) / "bad.jsonl", bad_slot)
 
 
 if __name__ == "__main__":
     unittest.main()
+
+
+# Q2 provenance v2 的 18 行相容性（Codex R8 §4 settling tests）：v2 只適用新週首次
+# preregistration；Q2 v2 之前的 18 行逐 byte 不變、有效樣本集不變，舊週 replay 照舊形狀。
+FIRST_18_LINES_SHA256 = "c6cc6e84a952d088a1865a077229601d54a312fbdc4a8ebefaa4e2bc017927fc"
+
+
+class Q2ProvenanceV2LedgerCompatibilityTests(unittest.TestCase):
+    def first_18_lines(self) -> bytes:
+        return b"".join(TRACKED_LEDGER_PATH.read_bytes().splitlines(keepends=True)[:18])
+
+    def test_first_18_lines_are_byte_identical(self) -> None:
+        self.assertEqual(
+            hashlib.sha256(self.first_18_lines()).hexdigest(), FIRST_18_LINES_SHA256
+        )
+
+    def test_first_18_lines_keep_exactly_the_four_prospective_samples(self) -> None:
+        with tempfile.TemporaryDirectory(prefix="ledger-first-18-") as raw:
+            ledger = Path(raw) / "ledger.jsonl"
+            ledger.write_bytes(self.first_18_lines())
+            valid_rows = SCAN.valid_policy_week_records(ledger, POLICY_SHA256)
+        self.assertEqual(
+            [(row["selection_week_end"], row["revision"]) for row in valid_rows],
+            [("2026-08-28", 4), ("2026-09-04", 1), ("2026-09-11", 1), ("2026-09-18", 1)],
+        )
+
+    def test_historical_rows_have_no_v2_fields_and_old_week_replay_stays_old_shape(self) -> None:
+        rows = [
+            json.loads(line)
+            for line in self.first_18_lines().decode("utf-8").splitlines()
+            if line.strip()
+        ]
+        for row in rows:
+            baseline = row.get("q2_entry_baseline")
+            if baseline is not None:
+                self.assertNotIn("publication_provenance_contract", baseline)
+        old_week = next(row for row in rows if row.get("q2_entry_baseline"))
+        legacy = old_week["q2_entry_baseline"]
+        v2 = {
+            **legacy,
+            "publication_provenance_contract": SCAN.Q2_PUBLICATION_PROVENANCE_CONTRACT,
+            "source_publication_evidence": "published_at",
+            "source_owner_confirmation_recorded_at": None,
+            "source_publication_proof_refs": [],
+        }
+        self.assertEqual(SCAN.legacy_q2_entry_baseline(v2), legacy)
+        with self.assertRaisesRegex(SCAN.DataAbort, "舊 schema 週無法表示本人確認出處"):
+            SCAN.legacy_q2_entry_baseline({
+                **v2,
+                "source_publication_evidence": "owner_confirmed_exact_ledger",
+            })
+
+    def test_scanner_keeps_each_week_in_the_shape_of_its_first_ledger_row(self) -> None:
+        rows = [
+            json.loads(line)
+            for line in self.first_18_lines().decode("utf-8").splitlines()
+            if line.strip()
+        ]
+        old_week = next(row for row in rows if row.get("q2_entry_baseline"))
+        week_end = SCAN.date.fromisoformat(old_week["selection_week_end"])
+        resolved_v2 = {
+            **old_week["q2_entry_baseline"],
+            "publication_provenance_contract": SCAN.Q2_PUBLICATION_PROVENANCE_CONTRACT,
+            "source_publication_evidence": "published_at",
+            "source_owner_confirmation_recorded_at": None,
+            "source_publication_proof_refs": [],
+        }
+        with tempfile.TemporaryDirectory(prefix="q2-week-shape-") as raw:
+            ledger = Path(raw) / "ledger.jsonl"
+            ledger.write_bytes(self.first_18_lines())
+            self.assertEqual(
+                SCAN.q2_entry_baseline_for_ledger_week(ledger, week_end, resolved_v2),
+                old_week["q2_entry_baseline"],
+                "已用舊形狀預登記的週，重跑要逐欄等於舊列",
+            )
+            new_week = SCAN.date.fromisoformat("2026-10-09")
+            self.assertEqual(
+                SCAN.q2_entry_baseline_for_ledger_week(ledger, new_week, resolved_v2),
+                resolved_v2,
+            )
+
+    def test_new_week_without_contract_cannot_downgrade_to_legacy(self) -> None:
+        legacy_shaped = record()
+        for field in SCAN.Q2_V2_BASELINE_EXTRA_FIELDS:
+            del legacy_shaped["q2_entry_baseline"][field]
+        with tempfile.TemporaryDirectory(prefix="q2-no-downgrade-") as raw:
+            ledger = Path(raw) / "ledger.jsonl"
+            with self.assertRaisesRegex(SCAN.DataAbort, "缺版本不得降級"):
+                append_record(ledger, legacy_shaped)
+            self.assertFalse(ledger.exists())
+            unknown = record()
+            unknown["q2_entry_baseline"]["publication_provenance_contract"] = "q2-publication-provenance/v3"
+            with self.assertRaisesRegex(SCAN.DataAbort, "出處契約版本不明"):
+                append_record(ledger, unknown)
+            self.assertFalse(ledger.exists())
+            self.assertEqual(append_record(ledger, record()), "appended_valid")
+            with self.assertRaisesRegex(SCAN.DataAbort, "不得混用新舊契約"):
+                append_record(ledger, legacy_shaped)
+            with self.assertRaisesRegex(SCAN.DataAbort, "必須以 podcast root 重驗"):
+                SCAN.append_policy_week_record(ledger, record())

@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import copy
-from datetime import date, datetime
+from datetime import date, datetime, timedelta
 import hashlib
 import importlib.util
 import json
@@ -115,6 +115,8 @@ def evaluate_12(**overrides: object) -> dict:
     values.update(overrides)
     return SCAN.evaluate_quadrants_1_2(**values)
 
+
+Q2_FIXTURE_RECORD_EPISODE = 46
 
 class PolicyAndSharesTests(unittest.TestCase):
     def test_policy_locks_round6_parameters_and_round7_q4_disclosure(self) -> None:
@@ -1457,7 +1459,7 @@ class PublishedQ2BaselineTests(unittest.TestCase):
                 "policy_version": POLICY["policy_version"],
                 "policy_sha256": POLICY_SHA256,
                 "policy": POLICY,
-                "input_hashes": hashes,
+                "input_hashes": {f"published:{name}": digest for name, digest in hashes.items()},
                 "raw_pool": {key: [] for key in ("q1", "q2", "q3", "q4")},
                 "dedup_after_pool": {
                     key: [] for key in ("q1", "q2", "q3", "q4")
@@ -1469,7 +1471,9 @@ class PublishedQ2BaselineTests(unittest.TestCase):
             }
             policy_ledger = Path(raw) / "policy.jsonl"
             self.assertEqual(
-                SCAN.append_policy_week_record(policy_ledger, record),
+                SCAN.append_policy_week_record(
+                    policy_ledger, record, podcast_dir=podcast_dir
+                ),
                 "appended_valid",
             )
             appended = json.loads(policy_ledger.read_text(encoding="utf-8"))
@@ -1481,6 +1485,248 @@ class PublishedQ2BaselineTests(unittest.TestCase):
             self.assertEqual(
                 SCAN.valid_policy_week_records(policy_ledger), []
             )
+
+    # ── Q2 publication provenance v2（Codex R8 §4 × Claude R9）────────────────
+    # 每個 expected SHA／bytes 都由測試從自己寫進去的檔案算，不讀被測程式的輸出。
+    @staticmethod
+    def ref(podcast_dir: Path, role: str, rel: str) -> dict:
+        data = (podcast_dir / rel).read_bytes()
+        return {"role": role, "path": f"podcast/{rel}",
+                "sha256": hashlib.sha256(data).hexdigest(), "bytes": len(data)}
+
+    def owner_exact_fixture(self, podcast_dir: Path, **proof_overrides: object) -> Path:
+        self.write_episode(podcast_dir, 54, published_at=None,
+            scan_week_end="2026-09-11", calls=[("3037", 2), ("3227", 3)], issued_at="2026-09-11")
+        ledger = podcast_dir / "ep54/published-calls.json"
+        confirmation = podcast_dir / "ep56/publication-confirmations/owner.json"
+        confirmation.parent.mkdir(parents=True, exist_ok=True)
+        proof = {
+            "episode": "EP54", "source_type": "direct_owner_reply", "published": True,
+            "recorded_at": "2026-09-19T09:22:55Z", "published_at": None,
+            "local_population_ref": {"path": "ep54/published-calls.json",
+                "sha256": hashlib.sha256(ledger.read_bytes()).hexdigest()},
+        }
+        proof.update(proof_overrides)
+        confirmation.write_text(json.dumps(proof), encoding="utf-8")
+        return confirmation
+
+    def reviewed_post_fixture(self, podcast_dir: Path) -> None:
+        self.write_episode(podcast_dir, 56, published_at=None,
+            scan_week_end="2026-09-18", calls=[("6147", 2)], issued_at="2026-09-19")
+        card_dir = podcast_dir / "ep56/下週族群風向"
+        card_dir.mkdir()
+        (card_dir / "EP56-下週族群風向.html").write_text("reviewed card", encoding="utf-8")
+        assets = []
+        for n in range(1, 5):
+            file = card_dir / f"card-{n}.png"
+            file.write_bytes(f"image-{n}".encode())
+            assets.append({"file": file.name, "sha256": hashlib.sha256(file.read_bytes()).hexdigest()})
+        ledger = podcast_dir / "ep56/published-calls.json"
+        value = json.loads(ledger.read_text(encoding="utf-8"))
+        value.update({"card_source": "ep56/下週族群風向/EP56-下週族群風向.html",
+            "card_html_sha256": hashlib.sha256((card_dir / "EP56-下週族群風向.html").read_bytes()).hexdigest(),
+            "assets": assets})
+        ledger.write_text(json.dumps(value), encoding="utf-8")
+        proof = podcast_dir / "ep56/publication-confirmations/owner.json"
+        proof.parent.mkdir()
+        proof.write_text(json.dumps({
+            "episode": "EP56", "source_type": "direct_owner_reply", "published": True,
+            "recorded_at": "2026-09-25T07:20:37Z", "published_url": "https://www.instagram.com/p/example/",
+            "published_version_verified": True, "verification": {
+                "verified_at": "2026-09-25T07:27:02Z", "method": "four public images reviewed",
+                "local_source": "ep56/下週族群風向/four cards",
+            },
+        }), encoding="utf-8")
+
+    def baseline_and_record(self, podcast_dir: Path, week_end: date, episode: int) -> tuple[dict, dict]:
+        # record 的 episode 只決定是否屬於前瞻 A1/A2 實驗（>46 要整套 experiment 欄位），
+        # 與 Q2 出處無關；一律記成 46 避開那層，baseline 仍由 week_end 與 fixture 決定。
+        del episode
+        episode = Q2_FIXTURE_RECORD_EPISODE
+        calls, hashes = SCAN.load_published_call_ledger(podcast_dir, selection_week_end=week_end)
+        baseline = SCAN.latest_prior_published_q2_baseline(calls, selection_week_end=week_end)
+        week_start = week_end - timedelta(days=4)
+        price_start = week_end - timedelta(days=7)
+        record = {
+            "schema_version": 1,
+            "selection_week_start": week_start.isoformat(),
+            "selection_week_start_label": SCAN.date_label(week_start),
+            "selection_week_end": week_end.isoformat(),
+            "selection_week_end_label": SCAN.date_label(week_end),
+            "price_start": price_start.isoformat(),
+            "price_start_label": SCAN.date_label(price_start),
+            "episode": episode,
+            "rule_version": SCAN.RULE_VERSION,
+            "q2_entry_policy": SCAN.Q2_ENTRY_POLICY,
+            "q2_entry_baseline": baseline,
+            "q2_entry_review_eligible": SCAN.q2_entry_policy_review_eligible(episode),
+            "policy_version": POLICY["policy_version"],
+            "policy_sha256": POLICY_SHA256,
+            "policy": POLICY,
+            "input_hashes": {f"published:{name}": digest for name, digest in hashes.items()},
+            "raw_pool": {key: [] for key in ("q1", "q2", "q3", "q4")},
+            "dedup_after_pool": {key: [] for key in ("q1", "q2", "q3", "q4")},
+            "same_quadrant_cooldown": [],
+            "shadow_ranks": {"q4": []},
+            "public_ranks": {"q3": [], "q4": []},
+            "data_gate": "PASS",
+        }
+        return baseline, record
+
+    def test_v2_owner_exact_ledger_baseline_is_typed_and_never_borrows_confirmation_time(self) -> None:
+        with tempfile.TemporaryDirectory(prefix="q2-v2-exact-") as raw:
+            podcast_dir = Path(raw) / "podcast"
+            self.owner_exact_fixture(podcast_dir)
+            baseline, record = self.baseline_and_record(podcast_dir, date(2026, 9, 25), 58)
+            self.assertEqual(baseline["publication_provenance_contract"], "q2-publication-provenance/v2")
+            self.assertEqual(baseline["source_episode"], "EP54")
+            self.assertEqual(baseline["source_publication_evidence"], "owner_confirmed_exact_ledger")
+            self.assertIsNone(baseline["source_published_at"], "確認時間不得冒充發布時間")
+            self.assertEqual(baseline["source_owner_confirmation_recorded_at"], "2026-09-19T09:22:55+00:00")
+            self.assertEqual(baseline["source_publication_proof_refs"], [
+                self.ref(podcast_dir, "owner_confirmation", "ep56/publication-confirmations/owner.json"),
+            ])
+            self.assertEqual(baseline["public_q2_stock_ids"], ["3037"])
+            ledger = Path(raw) / "policy.jsonl"
+            self.assertEqual(SCAN.append_policy_week_record(ledger, record, podcast_dir=podcast_dir), "appended_valid")
+            self.assertEqual(
+                SCAN.append_policy_week_record(ledger, copy.deepcopy(record), podcast_dir=podcast_dir),
+                "already_recorded",
+            )
+
+    def test_v2_reviewed_post_refs_cover_confirmation_html_and_every_asset(self) -> None:
+        with tempfile.TemporaryDirectory(prefix="q2-v2-reviewed-") as raw:
+            podcast_dir = Path(raw) / "podcast"
+            self.reviewed_post_fixture(podcast_dir)
+            baseline, record = self.baseline_and_record(podcast_dir, date(2026, 10, 2), 60)
+            self.assertEqual(baseline["source_publication_evidence"], "owner_confirmed_reviewed_post")
+            self.assertIsNone(baseline["source_published_at"])
+            expected = [self.ref(podcast_dir, "owner_confirmation", "ep56/publication-confirmations/owner.json"),
+                        self.ref(podcast_dir, "card_html", "ep56/下週族群風向/EP56-下週族群風向.html")]
+            expected += [self.ref(podcast_dir, "card_asset", f"ep56/下週族群風向/card-{n}.png") for n in range(1, 5)]
+            expected.sort(key=lambda ref: (ref["path"], ref["role"]))
+            self.assertEqual(baseline["source_publication_proof_refs"], expected)
+            ledger = Path(raw) / "policy.jsonl"
+            self.assertEqual(SCAN.append_policy_week_record(ledger, record, podcast_dir=podcast_dir), "appended_valid")
+
+    def test_v2_timestamp_baseline_has_no_owner_fields(self) -> None:
+        with tempfile.TemporaryDirectory(prefix="q2-v2-timestamp-") as raw:
+            podcast_dir = Path(raw) / "podcast"
+            self.build_podcast_fixture(podcast_dir)
+            baseline, _ = self.baseline_and_record(podcast_dir, date(2026, 8, 14), 46)
+            self.assertEqual(baseline["source_publication_evidence"], "published_at")
+            self.assertEqual(baseline["source_published_at"], "2026-08-14 05:31:31")
+            self.assertIsNone(baseline["source_owner_confirmation_recorded_at"])
+            self.assertEqual(baseline["source_publication_proof_refs"], [])
+
+    def test_v2_owner_confirmation_that_does_not_prove_publication_is_not_counted(self) -> None:
+        week = date(2026, 9, 25)
+        not_counted = {
+            "published=false": {"published": False},
+            "錯集": {"episode": "EP52"},
+            "同日確認": {"recorded_at": "2026-09-25T01:00:00+08:00"},
+            "未來確認": {"recorded_at": "2026-09-26T09:00:00+08:00"},
+        }
+        for label, overrides in not_counted.items():
+            with self.subTest(label), tempfile.TemporaryDirectory(prefix="q2-v2-neg-") as raw:
+                podcast_dir = Path(raw) / "podcast"
+                self.owner_exact_fixture(podcast_dir, **overrides)
+                baseline, record = self.baseline_and_record(podcast_dir, week, 58)
+                self.assertIsNone(baseline["source_episode"], label)
+                self.assertEqual(baseline["source_publication_proof_refs"], [], label)
+        with tempfile.TemporaryDirectory(prefix="q2-v2-notz-") as raw:
+            podcast_dir = Path(raw) / "podcast"
+            self.owner_exact_fixture(podcast_dir, recorded_at="2026-09-19T09:22:55")
+            with self.assertRaisesRegex(SCAN.DataAbort, "recorded_at"):
+                SCAN.load_published_call_ledger(podcast_dir, selection_week_end=week)
+        with tempfile.TemporaryDirectory(prefix="q2-v2-symlink-") as raw:
+            podcast_dir = Path(raw) / "podcast"
+            confirmation = self.owner_exact_fixture(podcast_dir)
+            outside = Path(raw) / "outside.json"
+            confirmation.rename(outside)
+            confirmation.symlink_to(outside)
+            with self.assertRaisesRegex(SCAN.DataAbort, "symlink"):
+                SCAN.load_published_call_ledger(podcast_dir, selection_week_end=week)
+
+    def test_v2_validator_rejects_forged_owner_records(self) -> None:
+        with tempfile.TemporaryDirectory(prefix="q2-v2-forged-") as raw:
+            podcast_dir = Path(raw) / "podcast"
+            self.reviewed_post_fixture(podcast_dir)
+            _, good = self.baseline_and_record(podcast_dir, date(2026, 10, 2), 60)
+            SCAN.validate_policy_week_record(good)
+
+            def forged(mutate):
+                record = copy.deepcopy(good)
+                mutate(record["q2_entry_baseline"], record)
+                return record
+
+            first_ref_path = good["q2_entry_baseline"]["source_publication_proof_refs"][0]["path"]
+            cases = {
+                "確認時間冒充 published_at": (lambda b, r: b.update(source_published_at="2026-09-25T07:20:37+00:00"), "不得填 source_published_at"),
+                "確認時間缺時區": (lambda b, r: b.update(source_owner_confirmation_recorded_at="2026-09-25T07:20:37"), "缺時區"),
+                "確認不早於選擇日": (lambda b, r: b.update(source_owner_confirmation_recorded_at="2026-10-02T01:00:00+08:00"), "嚴格早於"),
+                "refs 未排序": (lambda b, r: b["source_publication_proof_refs"].reverse(), "排序且去重"),
+                "refs 重複": (lambda b, r: b["source_publication_proof_refs"].append(dict(b["source_publication_proof_refs"][0])), "排序且去重"),
+                "ref 未進 input_hashes": (lambda b, r: r["input_hashes"].pop(f"published:{first_ref_path}"), "未以同一 sha256 進 input_hashes"),
+                "少一張卡圖": (lambda b, r: b.update(source_publication_proof_refs=[x for x in b["source_publication_proof_refs"] if not x["path"].endswith("card-4.png")]), "至少四張卡圖"),
+                "ref 越界路徑": (lambda b, r: b["source_publication_proof_refs"][0].update(path="podcast/../secret.json"), "路徑不合法"),
+                "出處種類不明": (lambda b, r: b.update(source_publication_evidence="owner_said_so"), "source_publication_evidence 不合法"),
+                "未定義欄位": (lambda b, r: b.update(source_extra="x"), "未定義欄位"),
+                "缺 v2 欄位": (lambda b, r: b.pop("source_owner_confirmation_recorded_at"), "缺欄位"),
+            }
+            for label, (mutate, message) in cases.items():
+                with self.subTest(label):
+                    with self.assertRaisesRegex(SCAN.DataAbort, message):
+                        SCAN.validate_policy_week_record(forged(mutate))
+
+    def test_v2_append_rederives_baseline_from_root_and_leaves_ledger_untouched_on_mismatch(self) -> None:
+        with tempfile.TemporaryDirectory(prefix="q2-v2-root-") as raw:
+            podcast_dir = Path(raw) / "podcast"
+            confirmation = self.owner_exact_fixture(podcast_dir)
+            _, record = self.baseline_and_record(podcast_dir, date(2026, 9, 25), 58)
+            ledger = Path(raw) / "policy.jsonl"
+            # 自洽但與 root 不符：席位被改（validator 看不出來）。
+            seat_forged = copy.deepcopy(record)
+            seat_forged["q2_entry_baseline"]["public_q2_stock_ids"] = ["2330"]
+            SCAN.validate_policy_week_record(seat_forged)
+            with self.assertRaisesRegex(SCAN.DataAbort, "重算結果不符"):
+                SCAN.append_policy_week_record(ledger, seat_forged, podcast_dir=podcast_dir)
+            self.assertFalse(ledger.exists())
+            # 證據檔在記錄產生後被改：重算出的 ref SHA 不同，同樣擋下。
+            value = json.loads(confirmation.read_text(encoding="utf-8"))
+            value["note"] = "edited after the record was built"
+            confirmation.write_text(json.dumps(value), encoding="utf-8")
+            with self.assertRaisesRegex(SCAN.DataAbort, "重算結果不符"):
+                SCAN.append_policy_week_record(ledger, record, podcast_dir=podcast_dir)
+            self.assertFalse(ledger.exists())
+
+    def test_v2_changed_evidence_for_the_same_week_is_a_critical_revision(self) -> None:
+        with tempfile.TemporaryDirectory(prefix="q2-v2-revision-") as raw:
+            podcast_dir = Path(raw) / "podcast"
+            self.owner_exact_fixture(podcast_dir)
+            _, first = self.baseline_and_record(podcast_dir, date(2026, 9, 25), 58)
+            ledger = Path(raw) / "policy.jsonl"
+            self.assertEqual(SCAN.append_policy_week_record(ledger, first, podcast_dir=podcast_dir), "appended_valid")
+            later = podcast_dir / "ep56/publication-confirmations/owner-later.json"
+            later.write_text(json.dumps({
+                **json.loads((podcast_dir / "ep56/publication-confirmations/owner.json").read_text(encoding="utf-8")),
+                "recorded_at": "2026-09-22T10:00:00+08:00",
+            }), encoding="utf-8")
+            _, second = self.baseline_and_record(podcast_dir, date(2026, 9, 25), 58)
+            self.assertNotEqual(first["q2_entry_baseline"], second["q2_entry_baseline"])
+            self.assertEqual(SCAN.append_policy_week_record(ledger, second, podcast_dir=podcast_dir), "appended_week_void")
+
+    def test_latest_published_episode_without_q2_does_not_fall_back_to_an_older_q2(self) -> None:
+        with tempfile.TemporaryDirectory(prefix="q2-v2-latest-empty-") as raw:
+            podcast_dir = Path(raw) / "podcast"
+            self.write_episode(podcast_dir, 44, published_at="2026-08-14 05:31:31",
+                scan_week_end="2026-08-07", calls=[("3017", 2)], issued_at="2026-08-08")
+            self.write_episode(podcast_dir, 48, published_at="2026-08-21 05:00:00",
+                scan_week_end="2026-08-14", calls=[("9938", 3)], issued_at="2026-08-15")
+            baseline, _ = self.baseline_and_record(podcast_dir, date(2026, 8, 21), 50)
+            self.assertEqual(baseline["source_episode"], "EP48")
+            self.assertEqual(baseline["public_q2_stock_ids"], [])
+            self.assertEqual(baseline["source_publication_evidence"], "published_at")
 
 
 class QuadrantEvaluationTests(unittest.TestCase):

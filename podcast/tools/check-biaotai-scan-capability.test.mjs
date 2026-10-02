@@ -1362,6 +1362,56 @@ test('Q2 baseline source 內容與宣告 hash 不同時 fail-closed', (t) => {
   assert.match(child.stderr, /Q2 baseline source scan source hash 不一致/)
 })
 
+// Q2 出處 v2（Codex R8 §4 × Claude R9）：與 scan_biaotai.py 同一契約。checker 從真的 tools
+// 目錄跑，proof ref 指向 worktree 已版本化的真檔；這裡只驗出處形狀與雜湊，組成正確性由 Python 端驗。
+function proofRef(role, rel) {
+  const bytes = fs.readFileSync(path.join(import.meta.dirname, '..', rel))
+  return { role, path: `podcast/${rel}`, sha256: crypto.createHash('sha256').update(bytes).digest('hex'), bytes: bytes.length }
+}
+function v2Baseline(payload, evidence) {
+  const base = { ...payload.q2_entry_baseline, publication_provenance_contract: 'q2-publication-provenance/v2' }
+  if (evidence === 'published_at') {
+    return { ...base, source_publication_evidence: 'published_at', source_owner_confirmation_recorded_at: null, source_publication_proof_refs: [] }
+  }
+  const refs = evidence === 'owner_confirmed_exact_ledger'
+    ? [proofRef('owner_confirmation', 'ep44/published-calls.json')]
+    : [proofRef('owner_confirmation', 'ep44/published-calls.json'), proofRef('card_html', 'ep44/biaotai-scan.json'),
+      proofRef('card_asset', 'ep46/biaotai-scan.json'), proofRef('card_asset', 'ep46/published-calls.json'),
+      proofRef('card_asset', 'episode-registry.json'), proofRef('card_asset', 'tools/biaotai-policy-ledger.jsonl')]
+  return { ...base, source_publication_evidence: evidence, source_published_at: null,
+    source_owner_confirmation_recorded_at: '2026-08-10T09:00:00+00:00', source_publication_proof_refs: refs }
+}
+
+test('Q2 出處 v2：時間戳、本人確認 exact-ledger、reviewed-post 三種合法出處都 PASS', (t) => {
+  for (const evidence of ['published_at', 'owner_confirmed_exact_ledger', 'owner_confirmed_reviewed_post']) {
+    const payload = fixture()
+    payload.q2_entry_baseline = v2Baseline(payload, evidence)
+    const child = run(t, payload)
+    assert.equal(child.status, 0, `${evidence}\n${child.stderr}`)
+  }
+})
+
+test('Q2 出處 v2：確認時間冒充發布時間、缺時區、版本不明、組成不對、證據檔被改都 fail-closed', (t) => {
+  const cases = {
+    確認時間冒充發布時間: [(b) => { b.source_published_at = b.source_owner_confirmation_recorded_at }, /本人確認證據不得填 source_published_at/],
+    確認時間缺時區: [(b) => { b.source_owner_confirmation_recorded_at = '2026-08-10T09:00:00' }, /須是帶時區的 ISO datetime/],
+    版本不明: [(b) => { b.publication_provenance_contract = 'q2-publication-provenance/v3' }, /出處契約版本不明/],
+    組成不對: [(b) => { b.source_publication_proof_refs = b.source_publication_proof_refs.slice(0, 2) }, /proof refs 組成不合法/],
+    出處種類不明: [(b) => { b.source_publication_evidence = 'owner_said_so' }, /source_publication_evidence 不合法/],
+    證據檔雜湊不符: [(b) => { b.source_publication_proof_refs[0].sha256 = 'c'.repeat(64) }, /Q2 baseline proof owner_confirmation source hash 不一致/],
+    證據檔大小不符: [(b) => { b.source_publication_proof_refs[0].bytes += 1 }, /bytes 不一致/],
+    證據路徑越界: [(b) => { b.source_publication_proof_refs[0].path = 'podcast/../secret.json' }, /proof ref 形狀不合法/],
+  }
+  for (const [label, [mutate, message]] of Object.entries(cases)) {
+    const payload = fixture()
+    payload.q2_entry_baseline = v2Baseline(payload, 'owner_confirmed_reviewed_post')
+    mutate(payload.q2_entry_baseline)
+    const child = run(t, payload)
+    assert.equal(child.status, 1, `${label} 應 fail-closed\n${child.stderr}`)
+    assert.match(child.stderr, message, label)
+  }
+})
+
 test('本週沒有 new-entry Q2 row 仍是合法 capability', (t) => {
   const payload = fixture()
   const q12 = payload.evidence[0].gates.quadrant_1_2

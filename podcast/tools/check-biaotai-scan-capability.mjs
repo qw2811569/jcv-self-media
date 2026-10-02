@@ -470,6 +470,70 @@ function verifyBaselineSourceHash(relativePath, expectedHash, label, errors) {
   }
 }
 
+// Q2 出處 v2（Codex R8 §4 × Claude R9；與 scan_biaotai.py 的 validate_q2_publication_evidence 同一契約）：
+// 本人確認證明「卡有發出」，recorded_at 是「何時得知」，不得當 source_published_at。
+const Q2_PUBLICATION_PROVENANCE_CONTRACT = 'q2-publication-provenance/v2'
+const Q2_OWNER_EVIDENCE = new Set(['owner_confirmed_exact_ledger', 'owner_confirmed_reviewed_post'])
+const Q2_PROOF_REF_ROLES = new Set(['owner_confirmation', 'card_html', 'card_asset'])
+
+function verifyProofRef(ref, errors) {
+  const keys = ref && typeof ref === 'object' ? Object.keys(ref).sort().join(',') : ''
+  if (keys !== 'bytes,path,role,sha256' || !Q2_PROOF_REF_ROLES.has(ref.role) ||
+      typeof ref.path !== 'string' || !ref.path.startsWith('podcast/') ||
+      ref.path.split('/').some((part) => part === '' || part === '.' || part === '..') ||
+      !/^[0-9a-f]{64}$/.test(ref.sha256 ?? '') || !Number.isSafeInteger(ref.bytes) || ref.bytes < 0) {
+    errors.push(`Q2 baseline proof ref 形狀不合法：${JSON.stringify(ref)}`)
+    return
+  }
+  let cursor = path.resolve(podcastDir, '..')
+  for (const part of ref.path.split('/')) {
+    cursor = path.join(cursor, part)
+    if (fs.existsSync(cursor) && fs.lstatSync(cursor).isSymbolicLink()) {
+      errors.push(`Q2 baseline proof ref 不得經過 symlink：${ref.path}`)
+      return
+    }
+  }
+  verifyBaselineSourceHash(ref.path, ref.sha256, `Q2 baseline proof ${ref.role}`, errors)
+  if (fs.existsSync(cursor) && fs.statSync(cursor).size !== ref.bytes) {
+    errors.push(`Q2 baseline proof ${ref.role} bytes 不一致：${ref.path}`)
+  }
+}
+
+// 回傳 null 表示出處合法；否則回傳錯誤訊息。只檢查出處種類與時間欄位，來源檔雜湊另驗。
+function q2PublicationProvenanceError(baseline) {
+  if (!Object.hasOwn(baseline, 'publication_provenance_contract')) {
+    return typeof baseline.source_published_at === 'string' && baseline.source_published_at.length > 0
+      ? null
+      : 'q2_entry_baseline 缺正式 published calls／source scan provenance'
+  }
+  if (baseline.publication_provenance_contract !== Q2_PUBLICATION_PROVENANCE_CONTRACT) {
+    return `q2_entry_baseline 出處契約版本不明：${String(baseline.publication_provenance_contract)}`
+  }
+  const evidence = baseline.source_publication_evidence
+  const refs = baseline.source_publication_proof_refs
+  if (!Array.isArray(refs)) return 'q2_entry_baseline source_publication_proof_refs 必須是陣列'
+  if (evidence === 'published_at') {
+    return typeof baseline.source_published_at === 'string' && baseline.source_published_at.length > 0 &&
+      baseline.source_owner_confirmation_recorded_at === null && refs.length === 0
+      ? null
+      : 'q2_entry_baseline published_at 證據須有真發布時間，且不得帶本人確認欄位'
+  }
+  if (!Q2_OWNER_EVIDENCE.has(evidence)) return `q2_entry_baseline source_publication_evidence 不合法：${String(evidence)}`
+  if (baseline.source_published_at !== null) return 'q2_entry_baseline 本人確認證據不得填 source_published_at'
+  const recordedAt = baseline.source_owner_confirmation_recorded_at
+  if (typeof recordedAt !== 'string' || !/(Z|[+-]\d{2}:\d{2})$/.test(recordedAt) || Number.isNaN(Date.parse(recordedAt))) {
+    return 'q2_entry_baseline source_owner_confirmation_recorded_at 須是帶時區的 ISO datetime'
+  }
+  const roles = refs.map((ref) => ref?.role)
+  const count = (role) => roles.filter((value) => value === role).length
+  if (evidence === 'owner_confirmed_exact_ledger'
+    ? roles.length !== 1 || count('owner_confirmation') !== 1
+    : count('owner_confirmation') !== 1 || count('card_html') !== 1 || count('card_asset') < 4) {
+    return `q2_entry_baseline ${evidence} 的 proof refs 組成不合法`
+  }
+  return null
+}
+
 let scan
 let policy
 let selectionPolicy
@@ -594,15 +658,16 @@ if (!q2Baseline ||
     typeof q2Baseline.source_episode !== 'string' ||
     !/^\d{4}-\d{2}-\d{2}$/.test(q2Baseline.source_selection_week_end ?? '') ||
     !/^\d{4}-\d{2}-\d{2}\([A-Z][a-z]{2}\)$/.test(q2Baseline.source_selection_week_end_label ?? '') ||
-    typeof q2Baseline.source_published_at !== 'string' ||
-    q2Baseline.source_published_at.length === 0 ||
     !/^[0-9a-f]{64}$/.test(q2Baseline.source_published_calls_sha256 ?? '') ||
     !/^[0-9a-f]{64}$/.test(q2Baseline.source_scan_sha256 ?? '') ||
     typeof q2Baseline.source_published_calls_path !== 'string' ||
     typeof q2Baseline.source_scan_path !== 'string' ||
     !Array.isArray(q2Baseline.public_q2_stock_ids)) {
   errors.push('q2_entry_baseline 缺正式 published calls／source scan provenance')
+} else if (q2PublicationProvenanceError(q2Baseline)) {
+  errors.push(q2PublicationProvenanceError(q2Baseline))
 } else {
+  for (const ref of q2Baseline.source_publication_proof_refs ?? []) verifyProofRef(ref, errors)
   verifyBaselineSourceHash(
     q2Baseline.source_published_calls_path,
     q2Baseline.source_published_calls_sha256,
