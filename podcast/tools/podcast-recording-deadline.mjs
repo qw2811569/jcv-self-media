@@ -12,6 +12,7 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 import { acquireGuard, releaseGuard } from './cowork-session-guard.mjs'
+import { contractIdentity, loadEpisodeContract } from './lib/episode-contract.mjs'
 import { notifyLaneResult } from './lib/production-notify.mjs'
 import { runAuthorChild } from './run-podcast-author-job.mjs'
 import { previewDir, runBiaotaiPreview } from './podcast-biaotai-preview.mjs'
@@ -109,9 +110,13 @@ function runFixedUnits(podcastDir, target, { draft = null, timeoutMs = 60_000 })
   try { verdict = JSON.parse(fs.readFileSync(verdictFile, 'utf8')) } catch { verdict = null } finally { fs.rmSync(verdictFile, { force: true }) }
   const detail = { exit: run.status, signal: run.signal ?? null, error: run.error ? String(run.error.code ?? run.error.message) : null,
     stderr_tail: String(run.stderr ?? '').slice(-2000), verdict_status: verdict?.status ?? null,
-    verdict_identity: verdict ? { episode: verdict.episode, slot_type: verdict.slot_type, air_date: verdict.air_date } : null }
+    verdict_identity: verdict ? { episode: verdict.episode, slot_type: verdict.slot_type, air_date: verdict.air_date,
+      contract_identity: verdict.contract_identity ?? null, pinned_contract_identity: target.contractIdentity ?? null } : null }
+  // 驗收契約版本也要相同：集數／集型／播出日不變、只改 episode-types 的段落規則，同一份稿可能從不合格變成合格
+  // （Codex R9 N1）。target.contractIdentity 是 runner 開工時釘住的值，沒釘住就一律不採用。
   const identity = verdict?.protocol === 'fixed-units-verdict/v1' && verdict.episode === target.episodeArg
     && verdict.slot_type === target.slotType && verdict.air_date === target.airDate
+    && /^[0-9a-f]{64}$/.test(target.contractIdentity ?? '') && verdict.contract_identity === target.contractIdentity
   const bytes = draft ? verdict?.script_sha256 === sha256File(draft) : verdict?.mode === 'inputs-only'
   return { verdict: identity && bytes ? verdict : null, run, detail, identityMismatch: Boolean(verdict) && !identity }
 }
@@ -163,6 +168,7 @@ const checkerInputs = (target) => [`${target.episodeArg}/biaotai-scan.json`, `${
 // 成功收據綁「寫稿當下的原料與檢查程式」：原料更正（例如本人補持倉）或檢查程式改版後，舊收據不再有效。
 export function fallbackInputDigest(podcastDir, target) {
   const entries = [
+    ['contract_identity', target.contractIdentity ?? null],
     ...materialList(podcastDir, target).map((m) => [m.rel, m.exists ? sha256File(path.join(podcastDir, m.rel)) : null]),
     ...[...CHECKER_FILES, ...checkerInputs(target)].map((rel) => [rel, fs.existsSync(path.join(podcastDir, rel)) ? sha256File(path.join(podcastDir, rel)) : null]),
   ]
@@ -172,6 +178,8 @@ export function fallbackInputDigest(podcastDir, target) {
 export async function runDeadline({ podcastDir = PODCAST_DIR, now = new Date(), deps = {} } = {}) {
   const target = todaysEpisode(podcastDir, now)
   if (!target) return { status: 'NOT_DUE' }
+  // 開工釘住驗收契約；讀不了就留 null，之後每個 verdict 都會因身分不符被當檢查器問題，不會誤放行。
+  try { target.contractIdentity = contractIdentity(loadEpisodeContract({ podcastDir, episodeArg: target.episodeArg })) } catch { target.contractIdentity = null }
   const isReady = deps.recordingReady ?? recordingReady
   if (isReady(podcastDir, target.episodeArg)) return { status: 'NORMAL_LANE_READY', episode: target.episodeArg }
   const dir = path.join(podcastDir, target.episodeArg, 'fallback')
@@ -192,7 +200,9 @@ export async function runDeadline({ podcastDir = PODCAST_DIR, now = new Date(), 
     if (verdict === 'CHECKER_ERROR') {
       return { status: 'FALLBACK_CHECKER_ERROR', episode: target.episodeArg, draft: rel, check_issues: recheck.issues, checker: recheck.detail ?? null }
     }
-    // 目前檢查器的輸入都在原料指紋裡，輸入一變捷徑就不成立；此分支被指紋支配，留作防線。
+    // 指紋相同不代表當初那份原料可判：寫稿時檢查器壞掉（只能回 CHECKER_ERROR）而原料其實也壞，收據就會綁著
+    // 壞原料存成待驗。只修好檢查器、原料不動時，指紋仍相同，這裡才會看到 INPUT_UNAVAILABLE——此時不能把
+    // 待驗稿判成不合格（Codex R9 N4 推翻了「此分支被指紋支配」的說法）。
     if (verdict === 'INPUT_UNAVAILABLE') {
       return { status: 'FALLBACK_INPUT_UNAVAILABLE', episode: target.episodeArg, draft: rel, check_issues: recheck.issues }
     }
@@ -205,13 +215,6 @@ export async function runDeadline({ podcastDir = PODCAST_DIR, now = new Date(), 
     if (verdict === 'PASS') return { status: 'FALLBACK_DRAFT_WRITTEN', episode: target.episodeArg, draft: rel, check_issues: [], verified_after_checker_error: true }
     staleIssues = recheck.issues
   }
-  // 驗收母體讀不到時重寫沒用：先判輸入，再談額度與重寫；不 rename 舊稿、不扣次數。
-  const inputs = (deps.checkInputs ?? checkInputs)(podcastDir, target)
-  if (inputs.status === 'INPUT_UNAVAILABLE') {
-    return { status: 'FALLBACK_INPUT_UNAVAILABLE', episode: target.episodeArg, draft: null, check_issues: inputs.issues,
-      ...(staleIssues ? { stale_receipt_issues: staleIssues } : {}) }
-  }
-  // 檢查器自己壞了不代表輸入有問題：照常寫稿，寫完驗不了就存待驗（R7 F1 的語意）。
   const attempts = readJson(receiptFile)?.attempts ?? 0
   if (attempts >= MAX_FALLBACK_ATTEMPTS) {
     return { status: 'FALLBACK_ATTEMPTS_EXHAUSTED', episode: target.episodeArg, attempts, reason: prior?.reason ?? prior?.status ?? null }
@@ -230,10 +233,19 @@ export async function runDeadline({ podcastDir = PODCAST_DIR, now = new Date(), 
     attempts: attempts + 1, checked_at: now.toISOString(), ...fields,
   }, null, 2)}\n`)
   try {
-    if (fs.existsSync(draft)) fs.renameSync(draft, path.join(dir, `fallback-draft.rejected-${attempts}.md`))
+    // 先做備援自己負責的確定性補產（缺榜時跑錄前早版 scan），再判輸入：順序反過來時，缺榜會被當成
+    // 輸入不可用而永遠走不到補產（Codex R9 N2，c22f10b 引入的回歸）。
     const biaotaiRc = fs.existsSync(path.join(previewDir(podcastDir, target.episodeArg), 'biaotai-scan.json'))
       ? 'PREVIEW_ALREADY_WRITTEN'
       : ((deps.biaotai ?? runBiaotaiPreview)(podcastDir, target)?.status ?? null)
+    // 驗收母體讀不到時重寫沒用：不 rename 舊稿、不扣次數、不叫模型。檢查器自己壞了（CHECKER_ERROR）
+    // 不代表輸入有問題：照常寫稿，寫完驗不了就存待驗（R7 F1 的語意）。
+    const inputs = (deps.checkInputs ?? checkInputs)(podcastDir, target)
+    if (inputs.status === 'INPUT_UNAVAILABLE') {
+      return { status: 'FALLBACK_INPUT_UNAVAILABLE', episode: target.episodeArg, draft: null, check_issues: inputs.issues,
+        biaotai_preview_rc: biaotaiRc, ...(staleIssues ? { stale_receipt_issues: staleIssues } : {}) }
+    }
+    if (fs.existsSync(draft)) fs.renameSync(draft, path.join(dir, `fallback-draft.rejected-${attempts}.md`))
     const materials = materialList(podcastDir, target)
     // 收據記「模型開始寫之前看到的原料」：稿件依據的是這一版。寫稿期間原料若被改（或壞掉後修好），
     // 下一次比對才分得出要重寫還是只重驗。

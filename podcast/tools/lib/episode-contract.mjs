@@ -347,6 +347,24 @@ export function buildManifest(contract) {
   }
 }
 
+// 驗收契約的版本身分：本集集型定義，加上本集 registry 中會影響驗收的欄位（不含 status，避免別的
+// 狀態更新被當成契約漂移）。備援 runner 開工時釘住，check-fixed-units 的 verdict 帶同一個值，
+// 兩邊不同就不採用那次 verdict（Codex R9 N1：只比集數／集型／播出日，改 episode-types 仍會錯放行）。
+export function contractIdentity(contract) {
+  const { status: _status, ...registry } = contract.registry
+  return createHash('sha256').update(stableJson({
+    episode: contract.episodeArg, slot_type: contract.slotType, type: contract.type, registry,
+  })).digest('hex')
+}
+
+function stableJson(value) {
+  if (Array.isArray(value)) return `[${value.map(stableJson).join(',')}]`
+  if (value && typeof value === 'object') {
+    return `{${Object.keys(value).sort().map((key) => `${JSON.stringify(key)}:${stableJson(value[key])}`).join(',')}}`
+  }
+  return JSON.stringify(value ?? null)
+}
+
 export function assertManifestMatchesContract(manifest, contract) {
   if (!manifest || typeof manifest !== 'object' || Array.isArray(manifest)) {
     fail('manifest 根節點必須是 object')

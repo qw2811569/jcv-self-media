@@ -366,8 +366,8 @@ test('一開始就沒有誰先表態榜：先判輸入，完全不叫模型、�
   assert.equal(fs.existsSync(fallbackFile(fx.root, 'receipt.json')), false)
 })
 
-// 檢查器讀的每個輸入都在原料指紋裡，所以輸入檔一改，捷徑就不成立、改由寫稿前的輸入預檢擋下。
-// 捷徑裡的 INPUT_UNAVAILABLE 分支目前被指紋支配（突變 M3 存活的原因），留作防線，不宣稱這條測試驗到它。
+// 已寫好後輸入檔一改，指紋變了、捷徑不成立，改由寫稿前的輸入預檢擋下。捷徑裡的 INPUT_UNAVAILABLE 分支
+// 另由下面「檢查器與原料同時壞」那條測試覆蓋（Codex R9 N4）。
 test('已寫好後前集預告檔壞掉：寫稿前輸入預檢擋下，不重寫、收據不動', async (t) => {
   const fx = realFriday(t)
   const companion = path.join(fx.root, 'ep60/每週台股大小事/editorial.json')
@@ -400,5 +400,134 @@ test('寫稿途中輸入被弄壞：稿存待驗、狀態是輸入不可用；�
   fs.writeFileSync(register, original)
   const verified = await realTick(fx.root, model)
   assert.equal(verified.status, 'FALLBACK_DRAFT_WRITTEN', JSON.stringify(verified))
+  assert.equal(runs, 1)
+})
+
+
+// ── Codex R9 N1–N4 ───────────────────────────────────────────────
+test('N1：集數／集型／播出日都不變、只改集型的段落規則，同一份稿不得在新規則下放行', async (t) => {
+  const fx = realFriday(t)
+  const typesFile = path.join(fx.root, 'tools/episode-types.json')
+  const original = fs.readFileSync(typesFile, 'utf8')
+  const script = fridayScript.replace('大盤週報', '甲').replace('開獎', '乙').replace('持倉', '丙')
+  let runs = 0
+  const model = () => {
+    runs += 1
+    fs.writeFileSync(fallbackFile(fx.root, 'fallback-draft.md'), script)
+    const types = JSON.parse(original)
+    types.types.fri.segment_roles.forEach((role, i) => { role.heading_lint_any_of = [['甲', '乙', '丙'][i] ?? '丁'] })
+    fs.writeFileSync(typesFile, `${JSON.stringify(types, null, 2)}\n`)
+  }
+  const first = await realTick(fx.root, model)
+  assert.notEqual(first.status, 'FALLBACK_DRAFT_WRITTEN', JSON.stringify(first))
+  assert.equal(first.status, 'FALLBACK_CHECKER_ERROR', JSON.stringify(first))
+  assert.ok(first.check_issues.some((issue) => issue.includes('檢查契約與本次目標不符')), first.check_issues.join('\n'))
+  assert.equal(JSON.parse(fs.readFileSync(fallbackFile(fx.root, 'receipt.json'), 'utf8')).status, 'FALLBACK_PENDING_VERIFY')
+  // 規則改回原版：同一份稿照原契約重驗，不合格就是不合格。
+  fs.writeFileSync(typesFile, original)
+  const settled = await realTick(fx.root, () => { runs += 1 })
+  assert.notEqual(settled.status, 'FALLBACK_DRAFT_WRITTEN', JSON.stringify(settled))
+  assert.equal(JSON.parse(fs.readFileSync(fallbackFile(fx.root, 'receipt.json'), 'utf8')).status !== 'FALLBACK_DRAFT_WRITTEN', true)
+})
+
+test('N2：沒有任何誰先表態榜，但備援補產得出來：同一個 tick 補產後寫好稿', async (t) => {
+  const fx = realFriday(t)
+  const scan = fs.readFileSync(path.join(fx.root, 'ep62/biaotai-scan.json'))
+  fs.rmSync(path.join(fx.root, 'ep62/biaotai-scan.json'))
+  let produced = 0
+  let runs = 0
+  const result = await runDeadline({ podcastDir: fx.root, now: ep62Evening, deps: {
+    recordingReady: () => false,
+    biaotai: (dir, target) => {
+      produced += 1
+      const out = path.join(dir, target.episodeArg, 'biaotai-preview')
+      fs.mkdirSync(out, { recursive: true })
+      fs.writeFileSync(path.join(out, 'biaotai-scan.json'), scan)
+      return { status: 'PREVIEW_WRITTEN' }
+    },
+    checkDraft: (dir, target, draft) => checkDraft(dir, target, draft, { timeoutMs: 3000 }),
+    checkInputs: (dir, target) => checkInputs(dir, target, { timeoutMs: 3000 }),
+    runModel: async () => { runs += 1; fs.writeFileSync(fallbackFile(fx.root, 'fallback-draft.md'), fridayScript); return { code: 0, group_gone: true } },
+  } })
+  assert.equal(produced, 1)
+  assert.equal(result.status, 'FALLBACK_DRAFT_WRITTEN', JSON.stringify(result))
+  assert.equal(runs, 1)
+})
+
+test('N2：沒有誰先表態榜、補產也失敗：不叫模型、不扣次數、不動舊稿', async (t) => {
+  const fx = realFriday(t)
+  fs.rmSync(path.join(fx.root, 'ep62/biaotai-scan.json'))
+  fs.mkdirSync(path.dirname(fallbackFile(fx.root, 'fallback-draft.md')), { recursive: true })
+  fs.writeFileSync(fallbackFile(fx.root, 'fallback-draft.md'), 'older draft\n')
+  let produced = 0
+  let runs = 0
+  const result = await runDeadline({ podcastDir: fx.root, now: ep62Evening, deps: {
+    recordingReady: () => false,
+    biaotai: () => { produced += 1; return { status: 'FAILED' } },
+    checkDraft: (dir, target, draft) => checkDraft(dir, target, draft, { timeoutMs: 3000 }),
+    checkInputs: (dir, target) => checkInputs(dir, target, { timeoutMs: 3000 }),
+    runModel: async () => { runs += 1; return { code: 0, group_gone: true } },
+  } })
+  assert.equal(produced, 1)
+  assert.equal(result.status, 'FALLBACK_INPUT_UNAVAILABLE', JSON.stringify(result))
+  assert.equal(result.biaotai_preview_rc, 'FAILED')
+  assert.equal(runs, 0)
+  assert.equal(fs.existsSync(fallbackFile(fx.root, 'receipt.json')), false)
+  assert.equal(fs.readFileSync(fallbackFile(fx.root, 'fallback-draft.md'), 'utf8'), 'older draft\n')
+})
+
+const realWednesday = (t, board) => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'deadline-wed-'))
+  t.after(() => fs.rmSync(root, { recursive: true, force: true }))
+  fs.cpSync(import.meta.dirname, path.join(root, 'tools'), { recursive: true,
+    filter: (src) => !/\.test\.mjs$|__pycache__|\/fixtures?\//u.test(src) })
+  fs.writeFileSync(path.join(root, 'episode-registry.json'), JSON.stringify({ schema_version: 1, active_episode: 'ep63', episodes: {
+    ep62: { episode: 62, air_date: '2026-10-09', weekday: 'fri', slot_type: 'fri', previous_published_episode: 'ep61', status: 'published', exception: null },
+    ep63: { episode: 63, air_date: '2026-10-14', weekday: 'wed', slot_type: 'wed', previous_published_episode: 'ep62', status: 'in_production', exception: null },
+  } }))
+  fs.mkdirSync(path.join(root, 'ep63/cowork'), { recursive: true })
+  fs.writeFileSync(path.join(root, 'ep63/sector-board.json'), board)
+  return root
+}
+
+test('N3：族群榜是合法 JSON 但格式壞掉（null、rows 不是陣列、代表 id 指不到列）：當輸入不可用，不叫模型、不扣次數', async (t) => {
+  const cases = {
+    'null 根節點': 'null',
+    'rows 不是陣列': JSON.stringify({ rows: {}, board: { strong_row_ids: ['2330'], weak_row_ids: ['2303'] } }),
+    '代表 id 指不到列': JSON.stringify({ rows: [{ security: { stock_id: '2330', name: '台積電' } }], board: { strong_row_ids: ['2330'], weak_row_ids: ['9999'] } }),
+  }
+  for (const [label, board] of Object.entries(cases)) {
+    const root = realWednesday(t, board)
+    let runs = 0
+    const result = await runDeadline({ podcastDir: root, now: new Date('2026-10-14T17:30:00+08:00'), deps: {
+      recordingReady: () => false, biaotai: () => null,
+      checkDraft: (dir, target, draft) => checkDraft(dir, target, draft, { timeoutMs: 3000 }),
+      checkInputs: (dir, target) => checkInputs(dir, target, { timeoutMs: 3000 }),
+      runModel: async () => { runs += 1; return { code: 0, group_gone: true } },
+    } })
+    assert.equal(result.status, 'FALLBACK_INPUT_UNAVAILABLE', `${label}: ${JSON.stringify(result)}`)
+    assert.ok(result.check_issues.some((issue) => issue.includes('ep63/sector-board.json')), `${label}: ${result.check_issues.join('\n')}`)
+    assert.equal(runs, 0, label)
+    assert.equal(fs.existsSync(path.join(root, 'ep63/fallback/receipt.json')), false, label)
+  }
+})
+
+test('N4：寫稿時檢查器與原料同時壞，之後只修好檢查器：捷徑回輸入不可用，待驗收據一個 byte 都不動', async (t) => {
+  const fx = realFriday(t)
+  const register = path.join(fx.root, 'ep60/event-forward-register.json')
+  fs.writeFileSync(register, '{broken')
+  fx.break('crash')
+  let runs = 0
+  const model = () => { runs += 1; fs.writeFileSync(fallbackFile(fx.root, 'fallback-draft.md'), fridayScript) }
+  const first = await realTick(fx.root, model)
+  assert.equal(first.status, 'FALLBACK_CHECKER_ERROR', JSON.stringify(first))
+  const receiptFile = fallbackFile(fx.root, 'receipt.json')
+  const pending = fs.readFileSync(receiptFile)
+  assert.equal(JSON.parse(pending).status, 'FALLBACK_PENDING_VERIFY')
+  fx.repair()
+  const second = await realTick(fx.root, model)
+  assert.equal(second.status, 'FALLBACK_INPUT_UNAVAILABLE', JSON.stringify(second))
+  assert.ok(second.check_issues.some((issue) => issue.includes('event-forward-register.json')), second.check_issues.join('\n'))
+  assert.deepEqual(fs.readFileSync(receiptFile), pending, '待驗收據不得被改成不合格')
   assert.equal(runs, 1)
 })
