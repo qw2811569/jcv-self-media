@@ -154,7 +154,7 @@ export function isHistoricalCacheKey(cacheKey, now = new Date()) {
  * total 為 0、或所有資料表都沒有列。盤後提早抓常常拿到它——不是「真的沒有」，
  * 是「還沒公布」：EP60 在 16:02 抓到 T86 的空回應寫進 cache，之後每一輪都讀回
  * 同一份空檔，研究交接連續卡 2 小時 44 分；隔天這個日期 key 變成 historical，
- * 更會永遠不再重抓。所以查無資料一律不寫 cache，cache 裡讀到也當沒命中重抓。
+ * 更會永遠不再重抓。所以查無資料一律不寫 cache；當天 key 在 cache 裡讀到也當沒命中重抓。
  * 寧可多打一次官方站（休市日每次都重抓），也不要把空結果凍結下來。
  */
 export function isOfficialNoDataResponse(json) {
@@ -182,8 +182,10 @@ export async function fetchOfficial(url, cacheKey, { maxAgeMs = 6 * 3600_000, fo
     if (isHistorical || age < maxAgeMs) {
       try {
         const json = JSON.parse(fs.readFileSync(cached, 'utf8'))
-        if (!isOfficialNoDataResponse(json)) return { json, fromCache: true, raw_sha256: freezeRaw(json) }
-        // 舊版留下的空回應：當沒命中，往下重抓。
+        // 當天 key 的查無資料＝「還沒公布」，當沒命中重抓（EP60 16:02 的空 T86 就是這種）。
+        // 歷史 key 的查無資料多半是真休市（9/25 中秋、9/28 教師節），也是測試用來模擬
+        // 「尚未發布」的方式，照舊信任；新版不再寫入空回應，所以不會再長出新的歷史毒檔。
+        if (isHistorical || !isOfficialNoDataResponse(json)) return { json, fromCache: true, raw_sha256: freezeRaw(json) }
       } catch { /* 壞檔就重抓 */ }
     }
   }

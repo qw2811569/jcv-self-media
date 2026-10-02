@@ -312,7 +312,8 @@ test('工具用到的外部套件都在 package.json 宣告過', () => {
 
   for (const gate of EXPECTED_CHILD_GATES) {
     const src = readFileSync(path.join(toolsDir, gate), 'utf8')
-    for (const m of src.matchAll(/(?:from|import|require_?)\s*\(?\s*'([^'.][^']*)'/g)) {
+    // (?<![\w$-])：`'--files-from', '-'` 這種 CLI 參數字串不是 import（backup-raw.mjs 誤判成套件 `, `）。
+    for (const m of src.matchAll(/(?<![\w$-])(?:from|import|require_?)\s*\(?\s*'([^'.][^']*)'/g)) {
       const spec = m[1]
       // 舊式寫法 `import fs from 'fs'` 沒有 node: 前綴，要靠 isBuiltin 認出來，
       // 否則會把內建模組誤報成沒宣告的套件。

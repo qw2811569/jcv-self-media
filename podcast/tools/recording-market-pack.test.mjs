@@ -252,7 +252,9 @@ function installCollectorFixture(root) {
   fs.mkdirSync(dataDir, { recursive: true })
   fs.mkdirSync(cacheDir, { recursive: true })
   fs.copyFileSync(COLLECTOR, path.join(toolsDir, 'collect-market-pack.mjs'))
-  for (const name of ['market-fetch.mjs', 'ordinary-share.mjs', 'recording-market-pack.mjs', 'slot-params.mjs']) {
+  // 影子樹整包複製 lib（不含測試）：寫死清單每加一個 import 就漂一次
+  // （official-vm-transport、market-closure 先後漏掉，CLI 一啟動就 ERR_MODULE_NOT_FOUND）。
+  for (const name of fs.readdirSync(path.join(import.meta.dirname, 'lib')).filter((file) => file.endsWith('.mjs') && !file.endsWith('.test.mjs'))) {
     fs.copyFileSync(path.join(import.meta.dirname, 'lib', name), path.join(libDir, name))
   }
   fs.copyFileSync(

@@ -232,11 +232,16 @@ test('官方查無資料（盤後提早抓）不寫 cache，下一輪重抓拿�
   assert.equal(fs.existsSync(cachePath), true, '正式資料照常寫 cache')
 })
 
-test('舊版留下的空 cache（歷史日期 key）當沒命中，重抓', async (t) => {
-  const cacheKey = 'fixture_poisoned_20000103'
-  const cachePath = path.join(podcastDir, '.cache/official', `${cacheKey}.json`)
-  fs.mkdirSync(path.dirname(cachePath), { recursive: true })
-  fs.writeFileSync(cachePath, JSON.stringify({ stat: '很抱歉，沒有符合條件的資料!', total: 0 }))
+test('當天 key 的空 cache 當沒命中重抓；歷史 key 的空 cache（休市）照舊信任', async (t) => {
+  const today = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Taipei' }).format(new Date()).replace(/-/g, '')
+  const todayKey = `fixture_poisoned_${today}`
+  const historicalKey = 'fixture_holiday_20000103'
+  const todayPath = path.join(podcastDir, '.cache/official', `${todayKey}.json`)
+  const historicalPath = path.join(podcastDir, '.cache/official', `${historicalKey}.json`)
+  fs.mkdirSync(path.dirname(todayPath), { recursive: true })
+  const empty = JSON.stringify({ stat: '很抱歉，沒有符合條件的資料!', total: 0 })
+  fs.writeFileSync(todayPath, empty)
+  fs.writeFileSync(historicalPath, empty)
   const originalFetch = globalThis.fetch
   const createdRaw = []
   let calls = 0
@@ -245,20 +250,24 @@ test('舊版留下的空 cache（歷史日期 key）當沒命中，重抓', asyn
     return {
       ok: true,
       headers: { get: () => 'application/json' },
-      text: async () => JSON.stringify({ stat: 'OK', date: '20000103', data: [['2330', '台積電', '1000']] }),
+      text: async () => JSON.stringify({ stat: 'OK', date: today, data: [['2330', '台積電', '1000']] }),
     }
   }
   t.after(() => {
     globalThis.fetch = originalFetch
-    if (fs.existsSync(cachePath)) fs.rmSync(cachePath)
+    for (const file of [todayPath, historicalPath]) if (fs.existsSync(file)) fs.rmSync(file)
     for (const rawPath of createdRaw) if (fs.existsSync(rawPath)) fs.rmSync(rawPath)
   })
-  assert.equal(isHistoricalCacheKey(cacheKey), true)
-  const result = await fetchOfficial('https://fixture.invalid/t86', cacheKey)
-  createdRaw.push(path.join(podcastDir, 'data/raw', `${result.raw_sha256}.json`))
-  assert.equal(calls, 1)
-  assert.equal(result.fromCache, false)
-  assert.equal(result.json.data.length, 1)
+  const fresh = await fetchOfficial('https://fixture.invalid/t86', todayKey)
+  createdRaw.push(path.join(podcastDir, 'data/raw', `${fresh.raw_sha256}.json`))
+  assert.equal(calls, 1, '當天空 cache 必須重抓')
+  assert.equal(fresh.fromCache, false)
+  assert.equal(fresh.json.data.length, 1)
+
+  const holiday = await fetchOfficial('https://fixture.invalid/t86', historicalKey)
+  createdRaw.push(path.join(podcastDir, 'data/raw', `${holiday.raw_sha256}.json`))
+  assert.equal(calls, 1, '歷史休市空 cache 不重抓')
+  assert.equal(holiday.fromCache, true)
 })
 
 test('查無資料判定：TWSE stat、total 0、空資料表；有資料的回應不誤判', () => {
