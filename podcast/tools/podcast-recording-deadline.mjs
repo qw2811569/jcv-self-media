@@ -93,13 +93,27 @@ export function buildBrief(podcastDir, target, materials) {
 
 const MIN_DRAFT_BYTES = 3000 // 一集口播稿至少數千字；低於這個量就是沒寫完或只寫了標題
 
-function checkDraft(podcastDir, target, draft) {
-  // 週三、週五都要過正文固定單元；零段落或缺單元的稿一律不算可錄。
+// 正文 gate 的三態結果：PASS／CONTENT_BLOCK（稿不合格，重寫才有用）／CHECKER_ERROR（檢查器自己壞了：
+// 崩潰、語法錯、逾時、集型設定不適用）。只有 CLI 正常跑完寫出、且綁同一份稿 SHA 的結果檔才算 PASS 或
+// CONTENT_BLOCK；其餘一律 CHECKER_ERROR——不扣寫稿次數、不動稿、不叫模型（Codex R7 新 F1）。
+export function checkDraft(podcastDir, target, draft, { timeoutMs = 60_000 } = {}) {
+  const verdictFile = path.join(path.dirname(draft), `.verdict-${process.pid}-${crypto.randomUUID()}.json`)
   const run = spawnSync(process.execPath, [path.join(podcastDir, 'tools/check-fixed-units.mjs'), target.episodeArg,
-    '--script', draft, '--apply-anyway'], { cwd: podcastDir, encoding: 'utf8', timeout: 60_000 })
-  const issues = String(run.stdout ?? '').split('\n').filter((line) => line.includes('BLOCK')).map((line) => line.replace(/^\s*BLOCK:\s*/u, '').trim())
-  return { ok: run.status === 0, issues: run.status === 0 ? [] : (issues.length ? issues : [`checker exit ${run.status}`]) }
+    '--script', draft, '--apply-anyway', '--verdict', verdictFile], { cwd: podcastDir, encoding: 'utf8', timeout: timeoutMs })
+  let verdict = null
+  try { verdict = JSON.parse(fs.readFileSync(verdictFile, 'utf8')) } catch { verdict = null } finally { fs.rmSync(verdictFile, { force: true }) }
+  const detail = { exit: run.status, signal: run.signal ?? null, error: run.error ? String(run.error.code ?? run.error.message) : null,
+    stderr_tail: String(run.stderr ?? '').slice(-2000), verdict_status: verdict?.status ?? null }
+  const bound = verdict?.protocol === 'fixed-units-verdict/v1' && verdict.script_sha256 === sha256File(draft)
+  if (bound && verdict.status === 'PASS' && run.status === 0) return { status: 'PASS', ok: true, issues: [], detail }
+  if (bound && verdict.status === 'CONTENT_BLOCK' && run.status === 1 && Array.isArray(verdict.issues) && verdict.issues.length) {
+    return { status: 'CONTENT_BLOCK', ok: false, issues: verdict.issues, detail }
+  }
+  return { status: 'CHECKER_ERROR', ok: false, detail,
+    issues: [`檢查程式沒有正常跑完（exit ${run.status}${run.signal ? `，signal ${run.signal}` : ''}${detail.error ? `，${detail.error}` : ''}${verdict?.status ? `，結果 ${verdict.status}` : ''}）`] }
 }
+// 測試替身只回 { ok, issues } 時視為正常跑完的內容結果。
+const verdictOf = (check) => check?.status ?? (check?.ok ? 'PASS' : 'CONTENT_BLOCK')
 
 function recordingReady(podcastDir, episodeArg) {
   const run = spawnSync(process.execPath, [path.join(podcastDir, 'tools/check-recording-ready.mjs'), episodeArg],
@@ -136,14 +150,26 @@ export async function runDeadline({ podcastDir = PODCAST_DIR, now = new Date(), 
   // 收據只證明「當時」過。檢查程式間接讀的規則檔（episode-types、registry、helper）列舉不完——
   // R4、R5、R6 三次都是補清單、三次都被穿過——所以捷徑一律當場重跑同一個正文 gate，現在不過就當失效、重寫。
   // input_digest 仍保留：本人補持倉這類原料更正，正文 gate 不一定看得出來，但稿子必須重寫。
+  // FALLBACK_PENDING_VERIFY＝模型寫完稿時檢查器壞了：稿保留，這一 tick 只重驗，不重寫。
   let staleIssues = null
-  if (fs.existsSync(draft) && fs.statSync(draft).size > 0 && prior?.status === 'FALLBACK_DRAFT_WRITTEN'
+  if (fs.existsSync(draft) && fs.statSync(draft).size > 0 && ['FALLBACK_DRAFT_WRITTEN', 'FALLBACK_PENDING_VERIFY'].includes(prior?.status)
       && prior.draft_sha256 === sha256File(draft) && prior.input_digest === fallbackInputDigest(podcastDir, target)) {
     const recheck = (deps.checkDraft ?? checkDraft)(podcastDir, target, draft)
-    if (recheck.ok) return { status: 'FALLBACK_ALREADY_WRITTEN', episode: target.episodeArg, draft: path.relative(podcastDir, draft) }
+    const verdict = verdictOf(recheck)
+    const rel = path.relative(podcastDir, draft)
+    if (verdict === 'CHECKER_ERROR') {
+      return { status: 'FALLBACK_CHECKER_ERROR', episode: target.episodeArg, draft: rel, check_issues: recheck.issues, checker: recheck.detail ?? null }
+    }
+    if (verdict === 'PASS' && prior.status === 'FALLBACK_DRAFT_WRITTEN') {
+      return { status: 'FALLBACK_ALREADY_WRITTEN', episode: target.episodeArg, draft: rel }
+    }
+    // 待驗稿的結果落定：次數維持模型實際呼叫的那一次，不另扣。
+    fs.writeFileSync(receiptFile, `${JSON.stringify({ ...prior, status: verdict === 'PASS' ? 'FALLBACK_DRAFT_WRITTEN' : 'FALLBACK_CHECK_FAILED',
+      checked_at: now.toISOString(), check_issues: recheck.issues, verified_after_checker_error: true }, null, 2)}\n`)
+    if (verdict === 'PASS') return { status: 'FALLBACK_DRAFT_WRITTEN', episode: target.episodeArg, draft: rel, check_issues: [], verified_after_checker_error: true }
     staleIssues = recheck.issues
   }
-  const attempts = prior?.attempts ?? 0
+  const attempts = readJson(receiptFile)?.attempts ?? 0
   if (attempts >= MAX_FALLBACK_ATTEMPTS) {
     return { status: 'FALLBACK_ATTEMPTS_EXHAUSTED', episode: target.episodeArg, attempts, reason: prior?.reason ?? prior?.status ?? null }
   }
@@ -193,7 +219,13 @@ export async function runDeadline({ podcastDir = PODCAST_DIR, now = new Date(), 
       return { ...base, status: 'FALLBACK_FAILED', draft: size ? path.relative(podcastDir, draft) : null, reason }
     }
     const check = (deps.checkDraft ?? checkDraft)(podcastDir, target, draft)
-    const status = check.ok ? 'FALLBACK_DRAFT_WRITTEN' : 'FALLBACK_CHECK_FAILED'
+    if (verdictOf(check) === 'CHECKER_ERROR') {
+      writeReceipt({ status: 'FALLBACK_PENDING_VERIFY', draft_sha256: sha256File(draft), input_digest: fallbackInputDigest(podcastDir, target),
+        model_exit: result.code, check_issues: check.issues, checker: check.detail ?? null })
+      return { ...base, status: 'FALLBACK_CHECKER_ERROR', draft: path.relative(podcastDir, draft), check_issues: check.issues,
+        checker: check.detail ?? null, pending_verify: true }
+    }
+    const status = verdictOf(check) === 'PASS' ? 'FALLBACK_DRAFT_WRITTEN' : 'FALLBACK_CHECK_FAILED'
     writeReceipt({ status, draft_sha256: sha256File(draft), input_digest: fallbackInputDigest(podcastDir, target),
       model_exit: result.code, check_issues: check.issues })
     return { ...base, status, draft: path.relative(podcastDir, draft), check_issues: check.issues }
@@ -205,11 +237,11 @@ export async function runDeadline({ podcastDir = PODCAST_DIR, now = new Date(), 
 async function main() {
   const result = await runDeadline()
   console.log(JSON.stringify(result, null, 2))
-  if (['FALLBACK_DRAFT_WRITTEN', 'FALLBACK_FAILED', 'FALLBACK_CHECK_FAILED', 'FALLBACK_GROUP_ALIVE', 'FALLBACK_ATTEMPTS_EXHAUSTED'].includes(result.status)) {
+  if (['FALLBACK_DRAFT_WRITTEN', 'FALLBACK_FAILED', 'FALLBACK_CHECK_FAILED', 'FALLBACK_CHECKER_ERROR', 'FALLBACK_GROUP_ALIVE', 'FALLBACK_ATTEMPTS_EXHAUSTED'].includes(result.status)) {
     const sent = await notifyLaneResult({ podcastDir: PODCAST_DIR, lane: 'deadline', result })
     console.log(`notify: ${sent.action}`)
   }
-  return ['FALLBACK_FAILED', 'FALLBACK_CHECK_FAILED', 'FALLBACK_GROUP_ALIVE', 'FALLBACK_ATTEMPTS_EXHAUSTED'].includes(result.status) ? 1 : 0
+  return ['FALLBACK_FAILED', 'FALLBACK_CHECK_FAILED', 'FALLBACK_CHECKER_ERROR', 'FALLBACK_GROUP_ALIVE', 'FALLBACK_ATTEMPTS_EXHAUSTED'].includes(result.status) ? 1 : 0
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

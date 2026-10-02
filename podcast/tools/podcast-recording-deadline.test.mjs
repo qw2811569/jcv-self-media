@@ -5,7 +5,7 @@ import os from 'node:os'
 import path from 'node:path'
 import test from 'node:test'
 
-import { buildBrief, materialList, runDeadline } from './podcast-recording-deadline.mjs'
+import { buildBrief, checkDraft, materialList, runDeadline } from './podcast-recording-deadline.mjs'
 import { classifyLaneResult } from './lib/production-notify.mjs'
 
 const fridayEvening = new Date('2026-10-02T09:30:00Z') // 台北 10/02（五）17:30
@@ -196,4 +196,99 @@ test('成功後規則改版、同一份稿現在不合格：捷徑當場重驗�
   assert.equal(again.status, 'FALLBACK_CHECK_FAILED')
   assert.deepEqual(again.stale_receipt_issues, ['第一段：缺必備段落'])
   assert.equal(runs, 2, '舊稿現在不合格就重寫')
+})
+
+// Codex R7 新 F1：檢查程式自己壞掉（崩潰、語法錯、逾時）不是稿不合格。舊版把它當 CHECK_FAILED，
+// 重叫模型、燒光次數，修好檢查器後同一份合格稿也救不回來（EXHAUSTED）。這裡用真的 check-fixed-units
+// 子程序，在它 import 的 helper 注入故障；模型是 callback。
+const realFriday = (t) => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'deadline-checker-'))
+  t.after(() => fs.rmSync(root, { recursive: true, force: true }))
+  fs.cpSync(import.meta.dirname, path.join(root, 'tools'), { recursive: true,
+    filter: (src) => !/\.test\.mjs$|__pycache__|\/fixtures?\//u.test(src) })
+  const put = (rel, doc) => {
+    fs.mkdirSync(path.dirname(path.join(root, rel)), { recursive: true })
+    fs.writeFileSync(path.join(root, rel), JSON.stringify(doc))
+  }
+  put('episode-registry.json', { schema_version: 1, active_episode: 'ep62', episodes: {
+    ep60: { episode: 60, air_date: '2026-10-02', weekday: 'fri', slot_type: 'fri', previous_published_episode: 'ep58', status: 'published', exception: null },
+    ep62: { episode: 62, air_date: '2026-10-09', weekday: 'fri', slot_type: 'fri', previous_published_episode: 'ep60', status: 'in_production', exception: null },
+  } })
+  put('ep60/published-calls.json', { calls: [] })
+  put('ep60/event-forward-register.json', { events: [] })
+  put('ep62/biaotai-scan.json', { episode_contract: { episode: 'ep62' }, market_calendar: { selection_slot_date: '2026-10-09' },
+    main_ranking: [{ stock_id: '2379', name: '瑞昱' }], expressed_ranking: [], flow_out_ranking: [], divergence_ranking: [] })
+  fs.mkdirSync(path.join(root, 'ep62/cowork'), { recursive: true })
+  const helper = path.join(root, 'tools/lib/episode-contract.mjs')
+  const original = fs.readFileSync(helper, 'utf8')
+  const faults = { crash: '\nthrow new Error("CHECKER_DOWN");\n', syntax: '\nexport const BROKEN = ;\n',
+    timeout: '\nawait new Promise((resolve) => setTimeout(resolve, 8000));\n' }
+  return { root, break: (mode) => fs.writeFileSync(helper, original + faults[mode]), repair: () => fs.writeFileSync(helper, original) }
+}
+const fridayScript = `## 第一段｜大盤週報
+下週法說沒有。下週營收沒有。下週除息沒有。下週美國沒有大事。
+## 第二段｜開獎
+誰先表態。瑞昱。
+## 第三段｜持倉
+${'本人確認這週沒有新的交易，維持原來的持倉條件。'.repeat(110)}
+`
+const ep62Evening = new Date('2026-10-09T17:30:00+08:00')
+const realTick = (root, onModel) => runDeadline({ podcastDir: root, now: ep62Evening, deps: {
+  recordingReady: () => false, biaotai: () => null,
+  checkDraft: (dir, target, draft) => checkDraft(dir, target, draft, { timeoutMs: 3000 }),
+  runModel: async () => { onModel(); return { code: 0, group_gone: true } } } })
+const fallbackFile = (root, name) => path.join(root, 'ep62/fallback', name)
+
+for (const mode of ['crash', 'syntax', 'timeout']) {
+  test(`檢查器${mode}：已寫好的稿不重寫、不扣次數，修好後照常認`, async (t) => {
+    const fx = realFriday(t)
+    let runs = 0
+    const model = () => { runs += 1; fs.writeFileSync(fallbackFile(fx.root, 'fallback-draft.md'), fridayScript) }
+    assert.equal((await realTick(fx.root, model)).status, 'FALLBACK_DRAFT_WRITTEN')
+    fx.break(mode)
+    const broken = await realTick(fx.root, model)
+    assert.equal(broken.status, 'FALLBACK_CHECKER_ERROR', JSON.stringify(broken))
+    assert.equal(runs, 1, '檢查器壞掉不能叫模型')
+    const receipt = JSON.parse(fs.readFileSync(fallbackFile(fx.root, 'receipt.json'), 'utf8'))
+    assert.equal(receipt.status, 'FALLBACK_DRAFT_WRITTEN')
+    assert.equal(receipt.attempts, 1)
+    assert.equal(fs.existsSync(fallbackFile(fx.root, 'fallback-draft.rejected-1.md')), false, '合格稿不能被搬走')
+    fx.repair()
+    assert.equal((await realTick(fx.root, model)).status, 'FALLBACK_ALREADY_WRITTEN')
+    assert.equal(runs, 1)
+  })
+
+  test(`檢查器${mode}：剛寫完就碰上，稿留成待驗；修好後只重驗、不重寫`, async (t) => {
+    const fx = realFriday(t)
+    let runs = 0
+    const model = () => { runs += 1; fs.writeFileSync(fallbackFile(fx.root, 'fallback-draft.md'), fridayScript) }
+    fx.break(mode)
+    const first = await realTick(fx.root, model)
+    assert.equal(first.status, 'FALLBACK_CHECKER_ERROR', JSON.stringify(first))
+    assert.equal(first.pending_verify, true)
+    assert.equal(JSON.parse(fs.readFileSync(fallbackFile(fx.root, 'receipt.json'), 'utf8')).status, 'FALLBACK_PENDING_VERIFY')
+    assert.equal((await realTick(fx.root, model)).status, 'FALLBACK_CHECKER_ERROR')
+    assert.equal(runs, 1, '還壞著也只重驗')
+    fx.repair()
+    const verified = await realTick(fx.root, model)
+    assert.equal(verified.status, 'FALLBACK_DRAFT_WRITTEN')
+    assert.equal(verified.verified_after_checker_error, true)
+    const receipt = JSON.parse(fs.readFileSync(fallbackFile(fx.root, 'receipt.json'), 'utf8'))
+    assert.equal(receipt.status, 'FALLBACK_DRAFT_WRITTEN')
+    assert.equal(receipt.attempts, 1, '模型只呼叫過一次')
+    assert.equal((await realTick(fx.root, model)).status, 'FALLBACK_ALREADY_WRITTEN')
+    assert.equal(runs, 1)
+  })
+}
+
+test('對照：真 CLI 判內容不合格時仍是 CHECK_FAILED、照常重寫（不能一律當檢查器故障）', async (t) => {
+  const fx = realFriday(t)
+  let runs = 0
+  const bad = fridayScript.replace('誰先表態。瑞昱。', '下週再說。')
+  const model = () => { runs += 1; fs.writeFileSync(fallbackFile(fx.root, 'fallback-draft.md'), bad) }
+  const first = await realTick(fx.root, model)
+  assert.equal(first.status, 'FALLBACK_CHECK_FAILED', JSON.stringify(first))
+  assert.ok(first.check_issues.some((issue) => issue.includes('誰先表態')), first.check_issues.join('\n'))
+  assert.equal((await realTick(fx.root, model)).status, 'FALLBACK_CHECK_FAILED')
+  assert.equal(runs, 2, '內容不合格要重寫')
 })
