@@ -1,0 +1,178 @@
+{
+  "schema_version": "weekly-taiwan-watch-card-data/v3",
+  "episode": "EP56",
+  "series": "大小事後來呢",
+  "window": {
+    "start": "2026-09-14",
+    "end": "2026-09-18",
+    "timezone": "Asia/Taipei"
+  },
+  "built_from": {
+    "feed_sha256": "1c489d9a81be9ba7ef74c8a0de7c66b76d3f0c8bd05b72c92796fc31574ef218",
+    "calendar_sha256": "e73b19a6f7d2d637735b27f64239abda0907de67466d52ca087eb8dd15010529",
+    "editorial_sha256": "1c21e7be838c26f5e916c2b547e94f49c5ea90c2b7fee7e86d3315fd8e7dcf6a"
+  },
+  "cover": {
+    "index": 1,
+    "role": "cover",
+    "kicker": "奇鋐、台積電、聯準會",
+    "scope": "回收上週三件預告；另補追至九月二十四日",
+    "date_range": "2026-09-14(Mon) 至 2026-09-18(Fri)",
+    "headline": "奇鋐論壇後也漲，與雙鴻差距卻擴大",
+    "box_label": "先看時間順序",
+    "question": "論壇前漲幅差近六個百分點，到九月二十四日擴到二十個。為什麼兩檔同漲，距離還拉開？",
+    "footer_left": "台灣事件 × 2",
+    "footer_right": "全球事件 × 1｜補追至 2026-09-24(Thu)",
+    "events": [
+      {
+        "date_label": "2026-09-16(Wed)",
+        "market_label": "台灣",
+        "title": "奇鋐論壇後的書面資料與股價",
+        "lens_label": "公開資料",
+        "lens_text": "九月十六日論壇附件仍是八月十二日簡報。"
+      },
+      {
+        "date_label": "2026-09-14(Mon)",
+        "market_label": "台灣",
+        "title": "台積電建廠計畫，回頭檢驗廠務股",
+        "lens_label": "現行合約",
+        "lens_text": "漢唐年報列台積電F20P3、F22P3、AP7P2。"
+      },
+      {
+        "date_label": "2026-09-17(Thu)",
+        "market_label": "全球",
+        "title": "聯準會決議後，利率壓力暫緩",
+        "lens_label": "上期待驗",
+        "lens_text": "CPI 3.37%→3.40%；核心2.48%→2.45%。"
+      }
+    ]
+  },
+  "cards": [
+    {
+      "index": 2,
+      "role": "review-1",
+      "event_id": "avc-q3-guidance-20260916",
+      "evidence_claim_ids": [
+        "avc-q3-guidance-20260916-date"
+      ],
+      "market": "taiwan",
+      "section": "review",
+      "date_label": "2026-09-16(Wed)",
+      "time_label": null,
+      "title": "奇鋐論壇後的書面資料與股價",
+      "headline": "漲幅差從七個百分點擴到二十個",
+      "fact": "奇鋐（3017）九月十六日論壇仍用八月十二日簡報。以九月十一日收盤為基準，十八日奇鋐漲1.78%、雙鴻漲8.82%；到九月二十四日則為漲5.49%、漲25.74%。",
+      "box_label": "消息之後",
+      "watch": "論壇後兩檔都漲，雙鴻卻繼續拉開差距；奇鋐由主線候選降為觀察。",
+      "details": [
+        {
+          "label": "公開資料",
+          "text": "九月十六日論壇附件仍是八月十二日簡報。"
+        },
+        {
+          "label": "漲幅差",
+          "text": "十八日7.04個百分點；二十四日20.25個百分點。"
+        },
+        {
+          "label": "目前判斷",
+          "text": "差距擴大，奇鋐暫降觀察，等新的獲利展望。"
+        },
+        {
+          "label": "下一個檢查點",
+          "text": "二十九日再比兩檔；二十五、二十八日休市。"
+        }
+      ],
+      "uncertainty": null,
+      "source_labels": [
+        "官方：公開資訊觀測站／證交所／櫃買中心",
+        "交叉：富聯網"
+      ],
+      "footer_note": null,
+      "tone": "light"
+    },
+    {
+      "index": 3,
+      "role": "review-2",
+      "event_id": "tsmc-ubs-20260914",
+      "evidence_claim_ids": [
+        "tsmc-ubs-20260914-date"
+      ],
+      "market": "taiwan",
+      "section": "review",
+      "date_label": "2026-09-14(Mon)",
+      "time_label": null,
+      "title": "台積電建廠計畫，回頭檢驗廠務股",
+      "headline": "漢唐廠期具名，法說前新單放緩",
+      "fact": "台積電九月十四日瑞銀場沿用舊簡報；七月法說提出未來數年在台灣建十三座先進製程與封裝廠。",
+      "box_label": "消息之後",
+      "watch": "漢唐現行台積電廠期具名；法說前的一到五月，全公司新接單約674億，比去年同期約837億少19%。",
+      "details": [
+        {
+          "label": "現行合約",
+          "text": "漢唐年報列台積電F20P3、F22P3、AP7P2。"
+        },
+        {
+          "label": "新單反差",
+          "text": "法說前1–5月新單674億，去年837億；在手1939億。"
+        },
+        {
+          "label": "目前判斷",
+          "text": "13座是多年建廠；新接單還得另看。"
+        },
+        {
+          "label": "下一個檢查點",
+          "text": "下次法說看新單；設備材料另追。"
+        }
+      ],
+      "uncertainty": null,
+      "source_labels": [
+        "官方：公開資訊觀測站／台積電／證交所",
+        "交叉：富聯網／FinMind"
+      ],
+      "footer_note": null,
+      "tone": "light"
+    },
+    {
+      "index": 4,
+      "role": "review-3",
+      "event_id": "fomc-september-decision",
+      "evidence_claim_ids": [
+        "fomc-september-dates"
+      ],
+      "market": "global",
+      "section": "review",
+      "date_label": "2026-09-17(Thu)",
+      "time_label": "台灣時間 02:00 利率決議",
+      "title": "聯準會決議後，利率壓力暫緩",
+      "headline": "升息後兩天，兩市累計收高",
+      "fact": "八月 CPI 九月十一日公布，十四日加權跌0.70%、櫃買跌0.21%。聯準會十七日台北凌晨升息一碼；到十八日收盤，兩市以十六日收盤為基準累計收高。",
+      "box_label": "消息之後",
+      "watch": "通膨一升一降；十年債5.01%→4.94%，兩市到十八日累計都漲。",
+      "details": [
+        {
+          "label": "上期待驗",
+          "text": "CPI 3.37%→3.40%；核心2.48%→2.45%。"
+        },
+        {
+          "label": "盤面反應",
+          "text": "十四日兩市跌；十六至十八日加權+2.90%、櫃買+3.37%。"
+        },
+        {
+          "label": "目前判斷",
+          "text": "利率壓力上週先鬆動，改看十年債走向。"
+        },
+        {
+          "label": "下一個檢查點",
+          "text": "九月二十五日再看殖利率是否續降。"
+        }
+      ],
+      "uncertainty": null,
+      "source_labels": [
+        "官方：聯準會／美國勞工統計局／美國財政部／證交所／櫃買中心",
+        "交叉：Kiplinger"
+      ],
+      "footer_note": null,
+      "tone": "dark"
+    }
+  ]
+}

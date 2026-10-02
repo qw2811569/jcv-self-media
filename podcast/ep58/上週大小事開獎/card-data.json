@@ -1,0 +1,166 @@
+{
+  "schema_version": "weekly-taiwan-watch-card-data/v3",
+  "episode": "EP58",
+  "series": "大小事後來呢",
+  "window": {
+    "start": "2026-09-21",
+    "end": "2026-09-25",
+    "timezone": "Asia/Taipei"
+  },
+  "built_from": {
+    "feed_sha256": "07a4f95bb603928ce0e474d613f839ef3c493a8855e96cd3f9b0ae4cd7b8a238",
+    "calendar_sha256": "1dc6f6a77f64d1bae1d3e24a6b88920a88b0b30a6ab6e4750441284f3ee4877a",
+    "editorial_sha256": "6c5c2403ca0b06a99a6780611cdac5bb157b0a8cbd104097ad58dc01b437c2f5"
+  },
+  "cover": {
+    "index": 1,
+    "role": "cover",
+    "kicker": "國巨、奇鋐、雙鴻",
+    "scope": "股價比較：2026-09-18(Fri) 至 2026-09-24(Thu)",
+    "date_range": "2026-09-21(Mon) 至 2026-09-25(Fri)",
+    "headline": "奇鋐降回觀察，雙鴻也不追",
+    "box_label": "這週的取捨",
+    "question": "同樣做散熱，健策漲了兩成五，奇鋐不到半成。市場到底在買誰？",
+    "footer_left": "台灣事件 × 3",
+    "footer_right": "全球事件 × 0｜收盤截至 2026-09-24(Thu)",
+    "events": [
+      {
+        "date_label": "2026-09-21(Mon) 至 2026-09-23(Wed)",
+        "market_label": "台灣",
+        "title": "國巨香港兩場法說之後",
+        "lens_label": "先前掛檔",
+        "lens_text": "同份九月八日簡報，九月十一日新北、十六日台北論壇就已掛出。"
+      },
+      {
+        "date_label": "2026-09-22(Tue) 至 2026-09-24(Thu)",
+        "market_label": "台灣",
+        "title": "奇鋐香港連場法說之後",
+        "lens_label": "上週條件",
+        "lens_text": "差距沒縮就降級；這週擴大，所以奇鋐降回觀察。"
+      },
+      {
+        "date_label": "2026-09-23(Wed)",
+        "market_label": "台灣",
+        "title": "雙鴻法說後，與奇鋐的差距",
+        "lens_label": "先前掛檔",
+        "lens_text": "九月十六日台北論壇已掛同份八月十八日簡報。"
+      }
+    ]
+  },
+  "cards": [
+    {
+      "index": 2,
+      "role": "review-1",
+      "event_id": "yageo-hk-conference",
+      "evidence_claim_ids": [
+        "yageo-hk-conference-result"
+      ],
+      "market": "taiwan",
+      "section": "review",
+      "date_label": "2026-09-21(Mon) 至 2026-09-23(Wed)",
+      "time_label": null,
+      "title": "國巨香港兩場法說之後",
+      "headline": "國巨漲5.45%，簡報仍是舊版",
+      "fact": "國巨（2327）九月二十一日與二十二至二十三日在香港兩場論壇都掛九月八日簡報；九月十八日收550元，二十四日收580元。",
+      "box_label": "消息之後",
+      "watch": "市場先拿舊資料漲價；這筆錢買的是期待，還不是已公布的獲利。",
+      "details": [
+        {
+          "label": "先前掛檔",
+          "text": "同份九月八日簡報，九月十一日新北、十六日台北論壇就已掛出。"
+        },
+        {
+          "label": "目前判斷",
+          "text": "被動元件暫不升級；股價先漲，第三季毛利率才是下一關。"
+        },
+        {
+          "label": "下一個檢查點",
+          "text": "十月看九月營收；第三季財報再核對報價與產品組合。"
+        }
+      ],
+      "uncertainty": null,
+      "source_labels": [
+        "官方：公開資訊觀測站（上市）／證交所",
+        "交叉：股市神探"
+      ],
+      "footer_note": null,
+      "tone": "light"
+    },
+    {
+      "index": 3,
+      "role": "review-2",
+      "event_id": "avc-hk-conference",
+      "evidence_claim_ids": [
+        "avc-hk-conference-result"
+      ],
+      "market": "taiwan",
+      "section": "review",
+      "date_label": "2026-09-22(Tue) 至 2026-09-24(Thu)",
+      "time_label": null,
+      "title": "奇鋐香港連場法說之後",
+      "headline": "奇鋐先降觀察，雙鴻漲幅領先",
+      "fact": "奇鋐（3017）九月二十二至二十四日赴香港兩場論壇，仍掛八月十二日第二季簡報。",
+      "box_label": "消息之後",
+      "watch": "兩場法說後，雙鴻與奇鋐自九月十一日起的漲幅差距，從7.04擴到20.25個百分點。",
+      "details": [
+        {
+          "label": "上週條件",
+          "text": "差距沒縮就降級；這週擴大，所以奇鋐降回觀察。"
+        },
+        {
+          "label": "目前判斷",
+          "text": "獲利改善判斷暫留；第三季毛利率低於30%，或伺服器占比下修，就撤回。"
+        },
+        {
+          "label": "下一個檢查點",
+          "text": "九月二十九日再比一次，差距縮回10個百分點內才重評。"
+        }
+      ],
+      "uncertainty": null,
+      "source_labels": [
+        "官方：公開資訊觀測站（上市）／證交所／櫃買中心",
+        "交叉：股市神探"
+      ],
+      "footer_note": null,
+      "tone": "light"
+    },
+    {
+      "index": 4,
+      "role": "review-3",
+      "event_id": "auras-hk-conference",
+      "evidence_claim_ids": [
+        "auras-hk-conference-result"
+      ],
+      "market": "taiwan",
+      "section": "review",
+      "date_label": "2026-09-23(Wed)",
+      "time_label": null,
+      "title": "雙鴻法說後，與奇鋐的差距",
+      "headline": "雙鴻有買盤，現在仍不追",
+      "fact": "雙鴻（3324）九月二十三日香港論壇仍掛八月十八日簡報。",
+      "box_label": "消息之後",
+      "watch": "九月十八日至二十四日，健策漲25.25%、雙鴻漲15.54%、奇鋐漲3.64%；同層各漲各的。",
+      "details": [
+        {
+          "label": "先前掛檔",
+          "text": "九月十六日台北論壇已掛同份八月十八日簡報。"
+        },
+        {
+          "label": "目前判斷",
+          "text": "第三季獲利還沒公布；這波先不追雙鴻。"
+        },
+        {
+          "label": "下一個檢查點",
+          "text": "第三季財報核對毛利率與產品組合，再決定要不要追。"
+        }
+      ],
+      "uncertainty": null,
+      "source_labels": [
+        "官方：公開資訊觀測站（上櫃）／證交所／櫃買中心",
+        "交叉：股市神探"
+      ],
+      "footer_note": null,
+      "tone": "dark"
+    }
+  ]
+}

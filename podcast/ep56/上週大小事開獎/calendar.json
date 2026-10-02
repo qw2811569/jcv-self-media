@@ -1,0 +1,458 @@
+{
+  "schema_version": "weekly-taiwan-watch-calendar/v2",
+  "episode": "EP56",
+  "series": "每週台股大小事",
+  "window": {
+    "start": "2026-09-14",
+    "end": "2026-09-18",
+    "timezone": "Asia/Taipei"
+  },
+  "generation": {
+    "adapter_id": "weekly-taiwan-watch-feed",
+    "adapter_version": 1,
+    "mode": "retrospective_correction",
+    "input_file": "calendar-feed.json",
+    "input_sha256": "1c489d9a81be9ba7ef74c8a0de7c66b76d3f0c8bd05b72c92796fc31574ef218",
+    "generated_at": "2026-09-25T05:46:34+08:00",
+    "coverage": "configured",
+    "candidate_count": 3,
+    "emitted_count": 3
+  },
+  "sources": [
+    {
+      "source_id": "mops-conferences-ep56",
+      "kind": "official",
+      "authority_id": "mops",
+      "publisher": "公開資訊觀測站",
+      "citation_label": "公開資訊觀測站",
+      "title": "EP56 9/18 封存法說公告：台積電 9/14 與奇鋐 9/16 場次及附件",
+      "url": "https://mopsov.twse.com.tw/mops/web/ajax_t100sb02_1",
+      "published_or_updated_at": null,
+      "retrieved_at": "2026-09-18T16:03:04+08:00"
+    },
+    {
+      "source_id": "moneylink-conferences-ep54",
+      "kind": "secondary",
+      "authority_id": null,
+      "publisher": "富聯網",
+      "citation_label": "富聯網",
+      "title": "EP54 封存法說日程：台積電 9/14、奇鋐 9/16",
+      "url": "https://www.moneylink.com.tw/TWStock/TWStockMarket.aspx?mainOptionType=2&optionType=6",
+      "published_or_updated_at": null,
+      "retrieved_at": "2026-09-11T13:37:57Z"
+    },
+    {
+      "source_id": "mops-avc-deck",
+      "kind": "official",
+      "authority_id": "mops",
+      "publisher": "公開資訊觀測站",
+      "citation_label": "公開資訊觀測站",
+      "title": "奇鋐 8/12 第二季簡報，仍為 9/16 論壇登記附件",
+      "url": "https://mopsov.twse.com.tw/nas/STR/301720260812M001.pdf",
+      "published_or_updated_at": "2026-08-12",
+      "retrieved_at": "2026-09-18T10:46:30Z"
+    },
+    {
+      "source_id": "mops-tsmc-deck",
+      "kind": "official",
+      "authority_id": "mops",
+      "publisher": "公開資訊觀測站",
+      "citation_label": "公開資訊觀測站",
+      "title": "台積電 7/16 簡報；9/14 瑞銀場公告引用已公開資訊",
+      "url": "https://mopsov.twse.com.tw/nas/STR/233020260716M001.pdf",
+      "published_or_updated_at": "2026-07-16",
+      "retrieved_at": "2026-09-18T10:46:30Z"
+    },
+    {
+      "source_id": "tsmc-q2-2026-transcript",
+      "kind": "official",
+      "authority_id": "tsmc",
+      "publisher": "Taiwan Semiconductor Manufacturing Company Limited",
+      "citation_label": "台積電",
+      "title": "2026 Q2 法說逐字稿：全年資本支出 600–640 億美元，70–80% 投先進製程",
+      "url": "https://investor.tsmc.com/english/encrypt/files/encrypt_file/reports/2026-07/547d1696765e05ce3adb81c108ce1c8c1682b80c/TSMC%202Q26%20Transcript.pdf",
+      "published_or_updated_at": "2026-07-16",
+      "retrieved_at": "2026-09-25T05:46:34+08:00"
+    },
+    {
+      "source_id": "mops-uis-backlog-20260611",
+      "kind": "official",
+      "authority_id": "mops",
+      "publisher": "公開資訊觀測站",
+      "citation_label": "公開資訊觀測站",
+      "title": "漢唐 6/11 法說簡報：具名台積電廠期；1–5 月新接單 674.14 億、5 月底未認列 1939.37 億",
+      "url": "https://mopsov.twse.com.tw/nas/STR/240420260611M001.pdf",
+      "published_or_updated_at": "2026-06-11",
+      "retrieved_at": "2026-09-20T07:28:04+08:00"
+    },
+    {
+      "source_id": "mops-uis-backlog-20250619",
+      "kind": "official",
+      "authority_id": "mops",
+      "publisher": "公開資訊觀測站",
+      "citation_label": "公開資訊觀測站",
+      "title": "漢唐 2025 年 6/19 法說簡報：2025 年 1–5 月新接單 836.77 億、5 月底未認列 1322.66 億",
+      "url": "https://mopsov.twse.com.tw/nas/STR/240420250619M001.pdf",
+      "published_or_updated_at": "2025-06-19",
+      "retrieved_at": "2026-09-25T05:46:34+08:00"
+    },
+    {
+      "source_id": "finmind-fab-services-q2-2026",
+      "kind": "secondary",
+      "authority_id": null,
+      "publisher": "FinMind",
+      "citation_label": "FinMind",
+      "title": "2026 Q2 財報漢唐營益率 19.96%，供第三季營益率比較",
+      "url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockFinancialStatements&start_date=2026-06-30&end_date=2026-06-30",
+      "published_or_updated_at": null,
+      "retrieved_at": "2026-09-16T16:11:14+08:00"
+    },
+    {
+      "source_id": "twse-market-20260924",
+      "kind": "official",
+      "authority_id": "twse",
+      "publisher": "臺灣證券交易所",
+      "citation_label": "證交所",
+      "title": "證交所 9/24 收盤行情及漢唐近四季本益比 19.38 倍",
+      "url": "https://www.twse.com.tw/exchangeReport/MI_INDEX?response=json&date=20260924&type=ALLBUT0999",
+      "published_or_updated_at": "2026-09-24",
+      "retrieved_at": "2026-09-25T05:46:11+08:00"
+    },
+    {
+      "source_id": "twse-close-20260911",
+      "kind": "official",
+      "authority_id": "twse",
+      "publisher": "臺灣證券交易所",
+      "citation_label": "證交所",
+      "title": "證交所 2026-09-11 收盤行情",
+      "url": "https://www.twse.com.tw/exchangeReport/MI_INDEX?response=json&date=20260911&type=ALLBUT0999",
+      "published_or_updated_at": "2026-09-11",
+      "retrieved_at": "2026-09-18T08:48:26Z"
+    },
+    {
+      "source_id": "twse-close-20260914",
+      "kind": "official",
+      "authority_id": "twse",
+      "publisher": "臺灣證券交易所",
+      "citation_label": "證交所",
+      "title": "證交所 2026-09-14 收盤行情",
+      "url": "https://www.twse.com.tw/exchangeReport/MI_INDEX?response=json&date=20260914&type=ALLBUT0999",
+      "published_or_updated_at": "2026-09-14",
+      "retrieved_at": "2026-09-18T08:48:26Z"
+    },
+    {
+      "source_id": "twse-close-20260916",
+      "kind": "official",
+      "authority_id": "twse",
+      "publisher": "臺灣證券交易所",
+      "citation_label": "證交所",
+      "title": "證交所 2026-09-16 收盤行情",
+      "url": "https://www.twse.com.tw/exchangeReport/MI_INDEX?response=json&date=20260916&type=ALLBUT0999",
+      "published_or_updated_at": "2026-09-16",
+      "retrieved_at": "2026-09-18T08:48:26Z"
+    },
+    {
+      "source_id": "twse-close-20260917",
+      "kind": "official",
+      "authority_id": "twse",
+      "publisher": "臺灣證券交易所",
+      "citation_label": "證交所",
+      "title": "證交所 2026-09-17 收盤行情",
+      "url": "https://www.twse.com.tw/exchangeReport/MI_INDEX?response=json&date=20260917&type=ALLBUT0999",
+      "published_or_updated_at": "2026-09-17",
+      "retrieved_at": "2026-09-18T08:48:26Z"
+    },
+    {
+      "source_id": "twse-close-20260918",
+      "kind": "official",
+      "authority_id": "twse",
+      "publisher": "臺灣證券交易所",
+      "citation_label": "證交所",
+      "title": "證交所 2026-09-18 收盤行情",
+      "url": "https://www.twse.com.tw/exchangeReport/MI_INDEX?response=json&date=20260918&type=ALLBUT0999",
+      "published_or_updated_at": "2026-09-18",
+      "retrieved_at": "2026-09-18T08:48:26Z"
+    },
+    {
+      "source_id": "twse-avc-20260924",
+      "kind": "official",
+      "authority_id": "twse",
+      "publisher": "臺灣證券交易所",
+      "citation_label": "證交所",
+      "title": "奇鋐 9/24 收盤 3555 元（月成交資訊）",
+      "url": "https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&date=20260924&stockNo=3017",
+      "published_or_updated_at": "2026-09-24",
+      "retrieved_at": "2026-09-24T16:52:28+08:00"
+    },
+    {
+      "source_id": "twse-tsmc-20260924",
+      "kind": "official",
+      "authority_id": "twse",
+      "publisher": "臺灣證券交易所",
+      "citation_label": "證交所",
+      "title": "台積電 9/24 收盤 2475 元（月成交資訊）",
+      "url": "https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&date=20260924&stockNo=2330",
+      "published_or_updated_at": "2026-09-24",
+      "retrieved_at": "2026-09-24T16:52:28+08:00"
+    },
+    {
+      "source_id": "twse-uis-20260924",
+      "kind": "official",
+      "authority_id": "twse",
+      "publisher": "臺灣證券交易所",
+      "citation_label": "證交所",
+      "title": "漢唐 9/24 收盤 1285 元（月成交資訊）",
+      "url": "https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&date=20260924&stockNo=2404",
+      "published_or_updated_at": "2026-09-24",
+      "retrieved_at": "2026-09-24T16:52:28+08:00"
+    },
+    {
+      "source_id": "twse-holidays-2026",
+      "kind": "official",
+      "authority_id": "twse",
+      "publisher": "臺灣證券交易所",
+      "citation_label": "證交所",
+      "title": "115 年開休市日期：9/25 中秋節、9/28 教師節休市",
+      "url": "https://www.twse.com.tw/holidaySchedule/holidaySchedule?response=html",
+      "published_or_updated_at": null,
+      "retrieved_at": "2026-09-24T16:52:28+08:00"
+    },
+    {
+      "source_id": "tpex-close-20260911",
+      "kind": "official",
+      "authority_id": "tpex",
+      "publisher": "證券櫃檯買賣中心",
+      "citation_label": "櫃買中心",
+      "title": "櫃買中心 2026-09-11 每日行情",
+      "url": "https://www.tpex.org.tw/www/zh-tw/afterTrading/dailyQuotes?date=2026%2F09%2F11&response=json",
+      "published_or_updated_at": "2026-09-11",
+      "retrieved_at": "2026-09-18T08:48:26Z"
+    },
+    {
+      "source_id": "tpex-close-20260916",
+      "kind": "official",
+      "authority_id": "tpex",
+      "publisher": "證券櫃檯買賣中心",
+      "citation_label": "櫃買中心",
+      "title": "櫃買中心 2026-09-16 每日行情",
+      "url": "https://www.tpex.org.tw/www/zh-tw/afterTrading/dailyQuotes?date=2026%2F09%2F16&response=json",
+      "published_or_updated_at": "2026-09-16",
+      "retrieved_at": "2026-09-18T08:48:26Z"
+    },
+    {
+      "source_id": "tpex-close-20260917",
+      "kind": "official",
+      "authority_id": "tpex",
+      "publisher": "證券櫃檯買賣中心",
+      "citation_label": "櫃買中心",
+      "title": "櫃買中心 2026-09-17 每日行情",
+      "url": "https://www.tpex.org.tw/www/zh-tw/afterTrading/dailyQuotes?date=2026%2F09%2F17&response=json",
+      "published_or_updated_at": "2026-09-17",
+      "retrieved_at": "2026-09-18T08:48:26Z"
+    },
+    {
+      "source_id": "tpex-close-20260918",
+      "kind": "official",
+      "authority_id": "tpex",
+      "publisher": "證券櫃檯買賣中心",
+      "citation_label": "櫃買中心",
+      "title": "櫃買中心 2026-09-18 每日行情",
+      "url": "https://www.tpex.org.tw/www/zh-tw/afterTrading/dailyQuotes?date=2026%2F09%2F18&response=json",
+      "published_or_updated_at": "2026-09-18",
+      "retrieved_at": "2026-09-18T08:48:26Z"
+    },
+    {
+      "source_id": "tpex-auras-20260924",
+      "kind": "official",
+      "authority_id": "tpex",
+      "publisher": "證券櫃檯買賣中心",
+      "citation_label": "櫃買中心",
+      "title": "雙鴻 9/24 收盤 1710 元（每日行情）",
+      "url": "https://www.tpex.org.tw/www/zh-tw/afterTrading/dailyQuotes?date=115/09/24&response=json",
+      "published_or_updated_at": "2026-09-24",
+      "retrieved_at": "2026-09-24T16:52:28+08:00"
+    },
+    {
+      "source_id": "tpex-index-20260914",
+      "kind": "official",
+      "authority_id": "tpex",
+      "publisher": "證券櫃檯買賣中心",
+      "citation_label": "櫃買中心",
+      "title": "櫃買中心 2026-09-14 highlight 指數收盤",
+      "url": "https://www.tpex.org.tw/www/zh-tw/afterTrading/highlight?date=115/09/14&response=json",
+      "published_or_updated_at": "2026-09-14",
+      "retrieved_at": "2026-09-18T20:44:09+08:00"
+    },
+    {
+      "source_id": "tpex-index-20260916",
+      "kind": "official",
+      "authority_id": "tpex",
+      "publisher": "證券櫃檯買賣中心",
+      "citation_label": "櫃買中心",
+      "title": "櫃買中心 2026-09-16 highlight 指數收盤",
+      "url": "https://www.tpex.org.tw/www/zh-tw/afterTrading/highlight?date=115/09/16&response=json",
+      "published_or_updated_at": "2026-09-16",
+      "retrieved_at": "2026-09-18T20:44:09+08:00"
+    },
+    {
+      "source_id": "tpex-index-20260918",
+      "kind": "official",
+      "authority_id": "tpex",
+      "publisher": "證券櫃檯買賣中心",
+      "citation_label": "櫃買中心",
+      "title": "櫃買中心 2026-09-18 highlight 指數收盤",
+      "url": "https://www.tpex.org.tw/www/zh-tw/afterTrading/highlight?date=115/09/18&response=json",
+      "published_or_updated_at": "2026-09-18",
+      "retrieved_at": "2026-09-18T20:44:09+08:00"
+    },
+    {
+      "source_id": "fed-september-decision",
+      "kind": "official",
+      "authority_id": "federal-reserve",
+      "publisher": "Federal Reserve",
+      "citation_label": "聯準會",
+      "title": "2026-09-16 FOMC 決議：升息一碼",
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260916a.htm",
+      "published_or_updated_at": "2026-09-16",
+      "retrieved_at": "2026-09-24T16:52:28+08:00"
+    },
+    {
+      "source_id": "bls-august-cpi",
+      "kind": "official",
+      "authority_id": "bls",
+      "publisher": "U.S. Bureau of Labor Statistics",
+      "citation_label": "美國勞工統計局",
+      "title": "EP56 事件帳封存八月 CPI 年增 3.40%、核心 2.45%",
+      "url": "https://api.bls.gov/publicAPI/v1/timeseries/data/",
+      "published_or_updated_at": "2026-09-11",
+      "retrieved_at": "2026-09-24T16:52:28+08:00"
+    },
+    {
+      "source_id": "treasury-yield-curve-ep56",
+      "kind": "official",
+      "authority_id": "us-treasury",
+      "publisher": "U.S. Department of the Treasury",
+      "citation_label": "美國財政部",
+      "title": "EP56 事件帳封存十年債殖利率 9/16 5.01%、9/17 4.94%",
+      "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_yield_curve&field_tdr_date_value=2026&page&_format=csv",
+      "published_or_updated_at": "2026-09-17",
+      "retrieved_at": "2026-09-24T16:52:28+08:00"
+    },
+    {
+      "source_id": "kiplinger-fed-calendar-ep54",
+      "kind": "news",
+      "authority_id": null,
+      "publisher": "Kiplinger",
+      "citation_label": "Kiplinger",
+      "title": "EP54 封存九月聯準會日期查證",
+      "url": "https://www.kiplinger.com/investing/when-is-the-next-fed-meeting",
+      "published_or_updated_at": null,
+      "retrieved_at": "2026-09-11T13:37:57Z"
+    }
+  ],
+  "events": [
+    {
+      "event_id": "avc-q3-guidance-20260916",
+      "event_type": "single",
+      "market": "taiwan",
+      "category": "earnings",
+      "local_date": "2026-09-16",
+      "time_precision": "date_only",
+      "milestones": [],
+      "title": "奇鋐論壇後的書面資料與股價",
+      "fact": "奇鋐（3017）九月十六日論壇仍用八月十二日簡報。以九月十一日收盤為基準，十八日奇鋐漲1.78%、雙鴻漲8.82%；到九月二十四日則為漲5.49%、漲25.74%。",
+      "entity_names": [
+        "奇鋐",
+        "雙鴻"
+      ],
+      "uncertainty": null,
+      "evidence_groups": [
+        {
+          "claim_id": "avc-q3-guidance-20260916-date",
+          "source_ids": [
+            "mops-conferences-ep56",
+            "moneylink-conferences-ep54",
+            "mops-avc-deck",
+            "twse-close-20260911",
+            "twse-close-20260916",
+            "twse-close-20260918",
+            "twse-avc-20260924",
+            "tpex-close-20260911",
+            "tpex-close-20260916",
+            "tpex-close-20260918",
+            "tpex-auras-20260924",
+            "twse-holidays-2026"
+          ]
+        }
+      ]
+    },
+    {
+      "event_id": "tsmc-ubs-20260914",
+      "event_type": "single",
+      "market": "taiwan",
+      "category": "earnings",
+      "local_date": "2026-09-14",
+      "time_precision": "date_only",
+      "milestones": [],
+      "title": "台積電建廠計畫，回頭檢驗廠務股",
+      "fact": "台積電九月十四日瑞銀場沿用舊簡報；七月法說提出未來數年在台灣建十三座先進製程與封裝廠。",
+      "entity_names": [
+        "台積電"
+      ],
+      "uncertainty": null,
+      "evidence_groups": [
+        {
+          "claim_id": "tsmc-ubs-20260914-date",
+          "source_ids": [
+            "mops-conferences-ep56",
+            "moneylink-conferences-ep54",
+            "mops-tsmc-deck",
+            "tsmc-q2-2026-transcript",
+            "mops-uis-backlog-20260611",
+            "mops-uis-backlog-20250619",
+            "finmind-fab-services-q2-2026",
+            "twse-close-20260911",
+            "twse-market-20260924"
+          ]
+        }
+      ]
+    },
+    {
+      "event_id": "fomc-september-decision",
+      "event_type": "single",
+      "market": "global",
+      "category": "policy",
+      "local_date": "2026-09-17",
+      "time_precision": "exact",
+      "milestones": [
+        {
+          "label": "利率決議",
+          "starts_at": "2026-09-17T02:00:00+08:00"
+        }
+      ],
+      "title": "聯準會決議後，利率壓力暫緩",
+      "fact": "八月 CPI 九月十一日公布，十四日加權跌0.70%、櫃買跌0.21%。聯準會十七日台北凌晨升息一碼；到十八日收盤，兩市以十六日收盤為基準累計收高。",
+      "entity_names": [
+        "聯準會"
+      ],
+      "uncertainty": null,
+      "evidence_groups": [
+        {
+          "claim_id": "fomc-september-dates",
+          "source_ids": [
+            "fed-september-decision",
+            "bls-august-cpi",
+            "treasury-yield-curve-ep56",
+            "twse-close-20260914",
+            "twse-close-20260916",
+            "twse-close-20260918",
+            "tpex-index-20260914",
+            "tpex-index-20260916",
+            "tpex-index-20260918",
+            "kiplinger-fed-calendar-ep54"
+          ]
+        }
+      ]
+    }
+  ]
+}

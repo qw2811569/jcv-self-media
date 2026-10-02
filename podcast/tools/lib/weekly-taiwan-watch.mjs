@@ -602,6 +602,7 @@ function semanticEditorial(calendar, calendarRaw, editorial, { requireApproval }
     assertEventReviewHeadlineSubject(editorial, selectedIds, eventMap)
   }
   const sourceMap = new Map(calendar.sources.map((source) => [source.source_id, source]))
+  if (profile.scopeId === 'weekly_event_review') assertEventReviewSourcesWithinWindow(editorial, eventMap, sourceMap)
   const claimOwnerIds = new Map()
   for (const event of calendar.events) {
     for (const group of event.evidence_groups) {
@@ -878,6 +879,25 @@ function eventDateLabel(event) {
   const start = cardDateLabel(event.local_date)
   if (!event.local_date_end || event.local_date_end === event.local_date) return start
   return `${start} 至 ${cardDateLabel(event.local_date_end)}`
+}
+
+// 「大小事後來呢」只結算事件窗內已經公布的事。EP56 的開獎卡（窗 2026-09-14 至 09-18）事後補進 09-24 收盤，
+// 讓它和 EP58 開獎卡講成同一個「奇鋐、雙鴻漲幅差 7→20 個百分點」故事；窗外的新資料要留給下一集。
+function assertEventReviewSourcesWithinWindow(editorial, eventMap, sourceMap) {
+  const end = editorial.window?.end
+  if (typeof end !== 'string') return
+  for (const slot of editorial.slots) {
+    for (const eventId of [slot.event_id, ...(slot.supporting_event_ids ?? [])]) {
+      for (const group of eventMap.get(eventId)?.evidence_groups ?? []) {
+        for (const sourceId of group.source_ids) {
+          const published = sourceMap.get(sourceId)?.published_or_updated_at
+          if (typeof published === 'string' && published.slice(0, 10) > end) {
+            throw new Error(`大小事後來呢只結算事件窗內已公布的資料：source ${sourceId} 發布於 ${published}，晚於事件窗 ${end}；窗外新資料留給下一集`)
+          }
+        }
+      }
+    }
+  }
 }
 
 export function buildWeeklyTaiwanWatch(input, { requireApproval = false } = {}) {

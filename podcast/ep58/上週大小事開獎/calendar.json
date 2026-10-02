@@ -1,0 +1,247 @@
+{
+  "schema_version": "weekly-taiwan-watch-calendar/v2",
+  "episode": "EP58",
+  "series": "每週台股大小事",
+  "window": {
+    "start": "2026-09-21",
+    "end": "2026-09-25",
+    "timezone": "Asia/Taipei"
+  },
+  "generation": {
+    "adapter_id": "weekly-taiwan-watch-feed",
+    "adapter_version": 1,
+    "input_file": "calendar-feed.json",
+    "input_sha256": "07a4f95bb603928ce0e474d613f839ef3c493a8855e96cd3f9b0ae4cd7b8a238",
+    "generated_at": "2026-09-25T13:18:15Z",
+    "coverage": "configured",
+    "candidate_count": 3,
+    "emitted_count": 3
+  },
+  "sources": [
+    {
+      "source_id": "mops-conferences-sii-202609",
+      "kind": "official",
+      "authority_id": "mops",
+      "publisher": "公開資訊觀測站",
+      "citation_label": "公開資訊觀測站（上市）",
+      "title": "MOPS 2026-09 上市法說一覽：國巨 9/21、9/22–23 香港兩場皆掛 9/8 簡報；奇鋐 9/22–24 香港兩場掛 8/12 第二季簡報",
+      "url": "https://mopsov.twse.com.tw/mops/web/ajax_t100sb02_1",
+      "published_or_updated_at": null,
+      "retrieved_at": "2026-09-25T13:17:01+08:00",
+      "raw_sha256": "47b60656138b5b50a8352e2b0f422b867f2451503a89a3cf01fcaa3b23c1257c",
+      "retrieval_status": "fetched",
+      "retrieval_note": null
+    },
+    {
+      "source_id": "mops-conferences-otc-202609",
+      "kind": "official",
+      "authority_id": "mops",
+      "publisher": "公開資訊觀測站",
+      "citation_label": "公開資訊觀測站（上櫃）",
+      "title": "MOPS 2026-09 上櫃法說一覽：雙鴻 9/23 09:00 香港美銀論壇，簡報 332420260818M001.pdf",
+      "url": "https://mopsov.twse.com.tw/mops/web/ajax_t100sb02_1",
+      "published_or_updated_at": null,
+      "retrieved_at": "2026-09-25T13:17:03+08:00",
+      "raw_sha256": "c542c9214de8f90e7b106a22b19797aba9e7bfdeeb6ca7654486879142f1f95f",
+      "retrieval_status": "fetched",
+      "retrieval_note": null
+    },
+    {
+      "source_id": "twse-close-20260924",
+      "kind": "official",
+      "authority_id": "twse",
+      "publisher": "臺灣證券交易所",
+      "citation_label": "證交所",
+      "title": "證交所 9/18、9/24 收盤行情：國巨 550→580、奇鋐 3430→3555、健策 5525→6920",
+      "url": "https://www.twse.com.tw/exchangeReport/MI_INDEX?response=json&date=20260924&type=ALLBUT0999",
+      "published_or_updated_at": "2026-09-24",
+      "retrieved_at": "2026-09-25T13:16:47+08:00",
+      "raw_sha256": "e8dafc437317a5a456c7ddf9e19dd63f3075f00d0dd17db5536e041784d4ff30",
+      "retrieval_status": "fetched",
+      "retrieval_note": null
+    },
+    {
+      "source_id": "tpex-close-20260924",
+      "kind": "official",
+      "authority_id": "tpex",
+      "publisher": "證券櫃檯買賣中心",
+      "citation_label": "櫃買中心",
+      "title": "櫃買中心 9/18、9/24 每日行情：雙鴻 1480→1710",
+      "url": "https://www.tpex.org.tw/www/zh-tw/afterTrading/dailyQuotes?date=115/09/24&response=json",
+      "published_or_updated_at": "2026-09-24",
+      "retrieved_at": "2026-09-25T13:16:47+08:00",
+      "raw_sha256": "cdc77506d601b67f6b167b57e9182373d4460523a077750f81319d52c150deae",
+      "retrieval_status": "fetched",
+      "retrieval_note": null
+    },
+    {
+      "source_id": "twse-close-20260918",
+      "kind": "official",
+      "authority_id": "twse",
+      "publisher": "臺灣證券交易所",
+      "citation_label": "證交所",
+      "title": "證交所 9/11、9/18 收盤行情：奇鋐 3370→3430",
+      "url": "https://www.twse.com.tw/exchangeReport/MI_INDEX?response=json&date=20260918&type=ALLBUT0999",
+      "published_or_updated_at": "2026-09-18",
+      "retrieved_at": "2026-09-18T16:02:26+08:00",
+      "raw_sha256": "6b0bbe5904d51df59d7ecd74deebf204eee57bfa23aa224ebdc5ea0891561179",
+      "retrieval_status": "fetched",
+      "retrieval_note": null
+    },
+    {
+      "source_id": "tpex-close-20260918",
+      "kind": "official",
+      "authority_id": "tpex",
+      "publisher": "證券櫃檯買賣中心",
+      "citation_label": "櫃買中心",
+      "title": "櫃買中心 9/11、9/18 每日行情：雙鴻 1360→1480",
+      "url": "https://www.tpex.org.tw/www/zh-tw/afterTrading/dailyQuotes?date=115/09/18&response=json",
+      "published_or_updated_at": "2026-09-18",
+      "retrieved_at": "2026-09-18T16:02:26+08:00",
+      "raw_sha256": "60c06f4078983c5e251411a5698b926a0a7fa189cb170aaba9ba3612426c9995",
+      "retrieval_status": "fetched",
+      "retrieval_note": null
+    },
+    {
+      "source_id": "sasugod-2327-20260924",
+      "kind": "secondary",
+      "authority_id": null,
+      "publisher": "股市神探",
+      "citation_label": "股市神探",
+      "title": "國巨 2026-09-24 成交資料：收盤 580.00 元（轉錄證交所）",
+      "url": "https://report.sasugod.com/tw/2327",
+      "published_or_updated_at": "2026-09-24",
+      "retrieved_at": "2026-09-25T15:07:45+08:00",
+      "raw_sha256": "dc0e767797c6bc6f7144f34b5ff2ec683ce8a4167a73f341a02e8b65139ed5ea",
+      "retrieval_status": "fetched",
+      "retrieval_note": null
+    },
+    {
+      "source_id": "sasugod-3017-20260924",
+      "kind": "secondary",
+      "authority_id": null,
+      "publisher": "股市神探",
+      "citation_label": "股市神探",
+      "title": "奇鋐 2026-09-24 成交資料：收盤 3,555.00 元（轉錄證交所）",
+      "url": "https://report.sasugod.com/tw/3017",
+      "published_or_updated_at": "2026-09-24",
+      "retrieved_at": "2026-09-25T15:07:46+08:00",
+      "raw_sha256": "f5a1fe2931e5ac34207cf8923e20927c4d214ffc8fa996b1f813061082c8758c",
+      "retrieval_status": "fetched",
+      "retrieval_note": null
+    },
+    {
+      "source_id": "sasugod-3324-20260924",
+      "kind": "secondary",
+      "authority_id": null,
+      "publisher": "股市神探",
+      "citation_label": "股市神探",
+      "title": "雙鴻 2026-09-24 成交資料：收盤 1,710.00 元（轉錄櫃買中心）",
+      "url": "https://report.sasugod.com/tw/3324",
+      "published_or_updated_at": "2026-09-24",
+      "retrieved_at": "2026-09-25T15:07:48+08:00",
+      "raw_sha256": "1803e6502d8f02b05cfabc01a303c997a55a7fea4d646ffbaeb5b5a089d1e7b1",
+      "retrieval_status": "fetched",
+      "retrieval_note": null
+    },
+    {
+      "source_id": "twse-holidays-2026",
+      "kind": "official",
+      "authority_id": "twse",
+      "publisher": "臺灣證券交易所",
+      "citation_label": "證交所",
+      "title": "115 年開休市日期：9/25 中秋節、9/28 教師節休市",
+      "url": "https://www.twse.com.tw/rwd/zh/holidaySchedule/holidaySchedule?response=json",
+      "published_or_updated_at": null,
+      "retrieved_at": "2026-09-25T15:05:59+08:00",
+      "raw_sha256": "7fefe785ea7155a5004a2eb74486ad865ea5c4b5f02ee0cffbbdacb1ca2ea390",
+      "retrieval_status": "fetched",
+      "retrieval_note": null
+    }
+  ],
+  "events": [
+    {
+      "event_id": "yageo-hk-conference",
+      "event_type": "single",
+      "market": "taiwan",
+      "category": "corporate_action",
+      "local_date": "2026-09-21",
+      "local_date_end": "2026-09-23",
+      "time_precision": "date_only",
+      "milestones": [],
+      "title": "國巨香港兩場法說之後",
+      "fact": "國巨（2327）九月二十一日與二十二至二十三日在香港兩場論壇都掛九月八日簡報；九月十八日收550元，二十四日收580元。",
+      "entity_names": [
+        "國巨"
+      ],
+      "uncertainty": null,
+      "evidence_groups": [
+        {
+          "claim_id": "yageo-hk-conference-result",
+          "source_ids": [
+            "mops-conferences-sii-202609",
+            "twse-close-20260924",
+            "sasugod-2327-20260924"
+          ]
+        }
+      ]
+    },
+    {
+      "event_id": "avc-hk-conference",
+      "event_type": "single",
+      "market": "taiwan",
+      "category": "corporate_action",
+      "local_date": "2026-09-22",
+      "local_date_end": "2026-09-24",
+      "time_precision": "date_only",
+      "milestones": [],
+      "title": "奇鋐香港連場法說之後",
+      "fact": "奇鋐（3017）九月二十二至二十四日赴香港兩場論壇，仍掛八月十二日第二季簡報。",
+      "entity_names": [
+        "奇鋐"
+      ],
+      "uncertainty": null,
+      "evidence_groups": [
+        {
+          "claim_id": "avc-hk-conference-result",
+          "source_ids": [
+            "mops-conferences-sii-202609",
+            "twse-close-20260924",
+            "tpex-close-20260924",
+            "sasugod-3017-20260924"
+          ]
+        }
+      ]
+    },
+    {
+      "event_id": "auras-hk-conference",
+      "event_type": "single",
+      "market": "taiwan",
+      "category": "corporate_action",
+      "local_date": "2026-09-23",
+      "time_precision": "date_only",
+      "milestones": [],
+      "title": "雙鴻法說後，與奇鋐的差距",
+      "fact": "雙鴻（3324）九月二十三日香港論壇仍掛八月十八日簡報。",
+      "entity_names": [
+        "雙鴻"
+      ],
+      "uncertainty": null,
+      "evidence_groups": [
+        {
+          "claim_id": "auras-hk-conference-result",
+          "source_ids": [
+            "mops-conferences-otc-202609",
+            "twse-close-20260918",
+            "tpex-close-20260918",
+            "twse-close-20260924",
+            "tpex-close-20260924",
+            "twse-holidays-2026",
+            "sasugod-3017-20260924",
+            "sasugod-3324-20260924"
+          ]
+        }
+      ]
+    }
+  ]
+}
