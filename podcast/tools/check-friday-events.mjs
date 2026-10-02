@@ -6,6 +6,7 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 import { loadEpisodeContract } from './lib/episode-contract.mjs'
+import { ambiguousPriorFridayMessage, resolvePriorFriday } from './lib/previous-friday.mjs'
 
 const THIS_FILE = fileURLToPath(import.meta.url)
 const DEFAULT_PODCAST_DIR = path.resolve(path.dirname(THIS_FILE), '..')
@@ -412,19 +413,18 @@ export function inspectFridayOutlookBlock(draft, contract) {
 const NEAREST_FRIDAY_FROM_EPISODE = 58
 
 function nearestPriorFriday(contract, registry, issues) {
-  const nearest = Object.entries(registry?.episodes ?? {})
-    .filter(([, entry]) => entry?.slot_type === 'fri'
-      && entry.status !== 'cancelled'
-      && Number.isInteger(entry.episode)
-      && entry.episode < Number(contract.episode)
-      && isIsoDate(entry.air_date)
-      && entry.air_date < contract.registry.air_date)
-    .sort((a, b) => b[1].air_date.localeCompare(a[1].air_date) || b[1].episode - a[1].episode)[0]
-  if (!nearest) {
+  const { prior, ambiguous } = resolvePriorFriday(registry?.episodes,
+    { airDate: contract.registry.air_date, episode: Number(contract.episode) })
+  if (ambiguous) {
+    issues.push(ambiguousPriorFridayMessage(ambiguous))
+    return null
+  }
+  if (!prior) {
     issues.push('找不到本集之前的 Friday')
     return null
   }
-  const [episodeArg, entry] = nearest
+  const { episodeArg, entry } = prior
+  const nearest = [episodeArg, entry]
   if (entry.status !== 'published') {
     issues.push(`上一個 Friday ${episodeArg}（${entry.air_date}）status=${entry.status}，尚未證明已上架；`
       + '先跑 python3 tools/sync-published-registry.py --write 以 Firstory RSS 對帳，不得退回更早的 Friday')

@@ -1,6 +1,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import crypto from 'node:crypto'
+import { resolvePriorFriday } from './previous-friday.mjs'
 
 const hash = value => crypto.createHash('sha256').update(value).digest('hex')
 
@@ -69,9 +70,11 @@ export function authorPrepareDigest({ podcastDir, episode }) {
   for (const name of ['event-review-verdicts.json', 'event-forward-register.json', 'holdings-source.md']) add(`${episode}/${name}`)
   // 週五錄前誰先表態早版：寫稿會消費它；出現、改動都算輸入改變（缺檔是 null hash）。
   for (const name of ['biaotai-scan.json', 'biaotai-scan.md']) add(`${episode}/biaotai-preview/${name}`)
-  const priorFriday = Object.entries(registry?.episodes ?? {})
-    .filter(([, entry]) => entry.slot_type === 'fri' && entry.air_date < registry?.episodes?.[episode]?.air_date)
-    .sort((a, b) => a[1].air_date.localeCompare(b[1].air_date)).at(-1)?.[0]
+  // 與 checker 同一個 resolver；同一天兩集沒有勝出者，就不把任一集的事件檔算進輸入（checker 會擋）。
+  const current = registry?.episodes?.[episode]
+  const priorFriday = current && registry?.episodes
+    ? resolvePriorFriday(registry.episodes, { airDate: current.air_date, episode: current.episode }).prior?.episodeArg
+    : undefined
   if (priorFriday) refs(json(`${priorFriday}/event-forward-register.json`))
   const inputs = Object.fromEntries([...files].sort(([a], [b]) => a.localeCompare(b)))
   const toolFiles = {}

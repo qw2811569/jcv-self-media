@@ -15,9 +15,9 @@ function fixture(t) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'recording-deadline-'))
   t.after(() => fs.rmSync(dir, { recursive: true, force: true }))
   fs.writeFileSync(path.join(dir, 'episode-registry.json'), JSON.stringify({ episodes: {
-    ep58: { air_date: '2026-09-25', slot_type: 'fri' },
-    ep59: { air_date: '2026-09-30', slot_type: 'wed' },
-    ep60: { air_date: '2026-10-02', slot_type: 'fri' },
+    ep58: { episode: 58, air_date: '2026-09-25', slot_type: 'fri' },
+    ep59: { episode: 59, air_date: '2026-09-30', slot_type: 'wed' },
+    ep60: { episode: 60, air_date: '2026-10-02', slot_type: 'fri' },
   } }))
   fs.mkdirSync(path.join(dir, 'ep58'), { recursive: true })
   fs.writeFileSync(path.join(dir, 'ep58', 'published-calls.json'), '{}')
@@ -573,6 +573,30 @@ test('H1：只是重排 registry 的集數順序（內容相同）：驗收身�
     withRegistry(fx.root, (registry) => { registry.episodes = Object.fromEntries(Object.entries(registry.episodes).reverse()) })
   }
   assert.equal((await realTick(fx.root, model)).status, 'FALLBACK_DRAFT_WRITTEN')
+})
+
+// Codex R11 H1：兩個前集週五同一天播出。舊版只按日期排序、吃 registry 列順序，反轉列順序就換開獎母體，
+// 候選身分（排序後）卻不變，寫稿照樣成功。現在唯一 resolver 對同日最晚候選回 ambiguous：兩種列順序都擋在輸入，
+// 不叫模型、不寫收據。
+test('R11 H1：上一個週五同一天兩集，不論 registry 列順序都是輸入問題，不替它挑一集', async (t) => {
+  for (const order of ['ep58 在前', 'ep60 在前']) {
+    const fx = realFriday(t)
+    withRegistry(fx.root, (registry) => {
+      const ep58 = { episode: 58, air_date: '2026-10-02', weekday: 'fri', slot_type: 'fri', previous_published_episode: 'ep56', status: 'published', exception: null }
+      registry.episodes = order === 'ep58 在前'
+        ? { ep58, ...registry.episodes }
+        : { ...registry.episodes, ep58 }
+    })
+    fs.mkdirSync(path.join(fx.root, 'ep58'), { recursive: true })
+    fs.writeFileSync(path.join(fx.root, 'ep58/published-calls.json'), JSON.stringify({ calls: [] }))
+    fs.writeFileSync(path.join(fx.root, 'ep58/event-forward-register.json'), JSON.stringify({ events: [] }))
+    let runs = 0
+    const result = await realTick(fx.root, () => { runs += 1 })
+    assert.equal(result.status, 'FALLBACK_INPUT_UNAVAILABLE', `${order}: ${JSON.stringify(result)}`)
+    assert.ok(result.check_issues.some((issue) => issue.includes('同一天播出')), `${order}: ${result.check_issues.join('\n')}`)
+    assert.equal(runs, 0, order)
+    assert.equal(fs.existsSync(fallbackFile(fx.root, 'receipt.json')), false, order)
+  }
 })
 
 test('H2：補產回失敗但已寫出半套 JSON：當作沒有早版，不叫模型、不扣次數、不動舊稿', async (t) => {

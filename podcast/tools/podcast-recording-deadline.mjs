@@ -16,6 +16,7 @@ import { loadEpisodeContract } from './lib/episode-contract.mjs'
 import { notifyLaneResult } from './lib/production-notify.mjs'
 import { runAuthorChild } from './run-podcast-author-job.mjs'
 import { runBiaotaiPreview } from './podcast-biaotai-preview.mjs'
+import { resolvePriorFriday } from './lib/previous-friday.mjs'
 import { PREVIEW_COMPLETE_FILE, readCompletePreview } from './lib/biaotai-preview-complete.mjs'
 import { acceptanceIdentity } from './lib/acceptance-identity.mjs'
 
@@ -32,17 +33,17 @@ export function todaysEpisode(podcastDir, now) {
   return { episodeArg: hit[0], slotType: hit[1].slot_type, airDate: today }
 }
 
-function previousFriday(podcastDir, airDate) {
+// 與 checker 同一個 resolver：同一天兩集時兩邊都沒有勝出者，原料不列前集、checker 報輸入問題（Codex R11 H1）。
+function previousFriday(podcastDir, target) {
   const registry = readJson(path.join(podcastDir, 'episode-registry.json'))
-  return Object.entries(registry?.episodes ?? {})
-    .filter(([, entry]) => entry?.slot_type === 'fri' && entry.air_date < airDate)
-    .sort((a, b) => a[1].air_date.localeCompare(b[1].air_date)).at(-1)?.[0] ?? null
+  if (!registry?.episodes) return null
+  return resolvePriorFriday(registry.episodes, { airDate: target.airDate, episode: Number(target.episodeArg.slice(2)) }).prior?.episodeArg ?? null
 }
 
 // 只列實際存在的檔：缺件就讓主筆知道缺，不叫它憑空補。
 export function materialList(podcastDir, target) {
   const ep = target.episodeArg
-  const prior = target.slotType === 'fri' ? previousFriday(podcastDir, target.airDate) : null
+  const prior = target.slotType === 'fri' ? previousFriday(podcastDir, target) : null
   const candidates = [
     ['受眾與口吻 canonical', 'audience-and-tone.md'],
     ['奎叔口吻 canonical', 'voice-profile-奎叔.md'],
