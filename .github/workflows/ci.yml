@@ -57,6 +57,11 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      # export-short-assets 的測試要真的切音檔；ubuntu runner 預設沒有 ffmpeg/ffprobe，
+      # 少了它那 5 條測試在 hosted CI 永遠紅（2026-10-02 第一次讓 npm test 跑完時才看到）。
+      - name: Install ffmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+
       # 研究主線埋伏股是獨立 shadow：先讀 tracked policy/index/issuance，
       # 讓其他既有測試即使先天為紅，也不能阻止這條 gate 在 hosted CI 實際執行。
       # 這一步仍然 fail-closed；失敗會讓整個 job 紅燈。
