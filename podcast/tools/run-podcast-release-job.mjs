@@ -5,6 +5,7 @@ import path from 'node:path'
 import { spawnSync } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
 import { inspectResearchMainlinePreflight, verifiedMainlineForEpisode } from './lib/research-mainline-preflight.mjs'
+import { confirmedDualMarketClosure } from './lib/market-closure.mjs'
 
 const ROOT = path.dirname(path.dirname(fileURLToPath(import.meta.url)))
 
@@ -44,7 +45,14 @@ export function planRelease({ registry, now = new Date(), mainline = null }) {
     air_date: entry.air_date, mainline_status: mainline?.status ?? 'UNAVAILABLE',
     next_action: '研究主線尚無本集已驗發行或正式終局；release 不重掃、不改 policy ledger。主線有自己的通知，下一個五分鐘 tick 再核對。' }
   const shift = days => new Date(friday.getTime() + days * 86_400_000).toISOString().slice(0, 10)
-  return { status: 'DUE', episode, air_date: entry.air_date, week: shift(-4), baseline: shift(-7), end: entry.air_date,
+  // 週報酬基期必須是有收盤價的交易日。上週五若是兩市場官方公告的休市日（例：2026-09-25 中秋），
+  // 改用同一張已驗休市表上的最後完整交易日；不在表上的日子照原值交給掃描器，休市就中止，不猜。
+  // week 只當法人窗邊界，週一休市不影響。
+  const scheduledBaseline = shift(-7)
+  const baselineClosure = confirmedDualMarketClosure(scheduledBaseline)
+  const baseline = baselineClosure?.last_complete_session ?? scheduledBaseline
+  return { status: 'DUE', episode, air_date: entry.air_date, week: shift(-4), baseline, end: entry.air_date,
+    ...(baselineClosure ? { baseline_scheduled: scheduledBaseline, baseline_closure: baselineClosure.reason } : {}),
     ...(saturdayRecovery ? { recovery: 'VERIFIED_MAINLINE' } : {}) }
 }
 

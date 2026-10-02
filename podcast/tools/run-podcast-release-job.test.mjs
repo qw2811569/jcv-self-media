@@ -129,3 +129,20 @@ test('先 dry-run 再正式跑；失敗停下，不冒稱來源完成', t => {
   assert.equal(unexpectedZero.status, 'BLOCKED', '正式 run-slot 只有 REVIEW_REQUIRED/exit 3 才是此 lane 的正常出口')
   assert.equal(unexpectedZero.phase, 'release')
 })
+
+test('上週五休市（2026-09-25 中秋）：週報酬基期改用已驗休市表的最後完整交易日，不用休市日', () => {
+  // EP60 實際事故：baseline=09-25 讓 scan_biaotai ABORT「價格窗缺目標交易日」，週五 release 每五分鐘失敗。
+  const registry = { active_episode: 'ep60', episodes: {
+    ep60: { episode: 60, air_date: '2026-10-02', slot_type: 'fri', status: 'in_production' },
+  } }
+  const plan = planRelease({ registry, now: new Date('2026-10-02T12:30:00Z'),
+    mainline: { episode: 'ep60', status: 'TERMINAL_VERIFIED', settlement_status: 'MISSED_ISSUANCE' } })
+  assert.equal(plan.status, 'DUE')
+  assert.equal(plan.baseline, '2026-09-24')
+  assert.equal(plan.baseline_scheduled, '2026-09-25')
+  assert.equal(plan.baseline_closure, '中秋節')
+  assert.equal(plan.week, '2026-09-28', '週起點只當法人窗邊界，週一教師節休市不改')
+  assert.equal(plan.end, '2026-10-02')
+  // 正常週不受影響：基期就是上週五本身。
+  assert.equal(planRelease({ registry: episode, now: due, mainline: { episode: 'ep58', status: 'ISSUED_VERIFIED' } }).baseline, '2026-09-18')
+})
