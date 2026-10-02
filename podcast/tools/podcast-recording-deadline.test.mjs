@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import { spawnSync } from 'node:child_process'
 import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
@@ -22,104 +23,125 @@ function fixture(t) {
   return dir
 }
 
-const notReady = () => false
-const noScan = () => null
+// 守門替身：記錄 acquire／release，模擬共用 writer guard。
+function guardStub() {
+  const log = { acquired: 0, released: 0, held: false }
+  return {
+    log,
+    acquire: () => {
+      if (log.held) throw new Error('BUSY：writer guard 已被持有')
+      log.held = true; log.acquired += 1
+      return { token: 'stub-token' }
+    },
+    release: () => { log.held = false; log.released += 1 },
+  }
+}
 
-test('非錄音日 NOT_DUE；正常 lane 已可錄就不叫模型', async (t) => {
+const good = '# 稿\n' + '口播'.repeat(2000)
+const deps = (dir, overrides) => {
+  const guard = guardStub()
+  return { guard, deps: { recordingReady: () => false, biaotai: () => null, checkDraft: () => ({ ok: true, issues: [] }),
+    acquire: guard.acquire, release: guard.release, ...overrides } }
+}
+const writeDraft = (dir, text) => {
+  fs.mkdirSync(path.join(dir, 'ep60', 'fallback'), { recursive: true })
+  fs.writeFileSync(path.join(dir, 'ep60', 'fallback', 'fallback-draft.md'), text)
+}
+
+test('非錄音日 NOT_DUE；正常 lane 已可錄就不叫模型、不拿鎖', async (t) => {
   const dir = fixture(t)
   assert.equal((await runDeadline({ podcastDir: dir, now: new Date('2026-10-01T09:30:00Z') })).status, 'NOT_DUE')
-  let called = false
-  const result = await runDeadline({ podcastDir: dir, now: fridayEvening,
-    deps: { recordingReady: () => true, biaotai: noScan, runModel: async () => { called = true } } })
-  assert.equal(result.status, 'NORMAL_LANE_READY')
-  assert.equal(called, false)
+  const { guard, deps: d } = deps(dir, { recordingReady: () => true, runModel: async () => { throw new Error('不該叫') } })
+  assert.equal((await runDeadline({ podcastDir: dir, now: fridayEvening, deps: d })).status, 'NORMAL_LANE_READY')
+  assert.equal(guard.log.acquired, 0)
 })
 
-test('截止點沒可錄稿：叫模型寫備援稿，寫出來就回報路徑', async (t) => {
+test('寫好並驗收：第一次 WRITTEN 留收據；第二次自然進入只認收據相符的稿', async (t) => {
   const dir = fixture(t)
   let brief = null
-  const result = await runDeadline({ podcastDir: dir, now: fridayEvening, deps: {
-    recordingReady: notReady, biaotai: noScan,
-    runModel: async (file) => {
-      brief = fs.readFileSync(file, 'utf8')
-      fs.writeFileSync(path.join(dir, 'ep60', 'fallback', 'fallback-draft.md'), '# 稿\n' + '口播'.repeat(2000))
-      return { code: 0, group_gone: true }
-    },
-    checkDraft: () => ({ ok: true, issues: [] }),
-  } })
-  assert.equal(result.status, 'FALLBACK_DRAFT_WRITTEN')
-  assert.match(brief, new RegExp(`工作目錄：${dir.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`, 'u'), 'brief 要指向注入的 podcastDir，不是正式目錄')
+  const { guard, deps: d } = deps(dir, { runModel: async (file) => { brief = fs.readFileSync(file, 'utf8'); writeDraft(dir, good); return { code: 0, group_gone: true } } })
+  const first = await runDeadline({ podcastDir: dir, now: fridayEvening, deps: d })
+  assert.equal(first.status, 'FALLBACK_DRAFT_WRITTEN')
+  assert.equal(guard.log.released, 1, '用完要放回共用 guard')
   assert.match(brief, /四類逐類交代/u)
-  assert.equal(result.draft, 'ep60/fallback/fallback-draft.md')
-  assert.match(brief, /check-friday-fixed-units\.mjs ep60 --script ep60\/fallback\/fallback-draft\.md/u)
-  assert.match(brief, /禁止週一到週五逐日各一行/u)
-  assert.match(brief, /（缺）ep60\/holdings-source\.md/u)
-  assert.ok(!fs.existsSync(path.join(dir, 'ep60', 'fallback', '.lock')), '鎖要釋放')
+  assert.ok(brief.includes(`工作目錄：${dir}`), 'brief 指向注入的 podcastDir')
+  const second = await runDeadline({ podcastDir: dir, now: fridayEvening, deps: { ...d, runModel: async () => { throw new Error('不該重叫') } } })
+  assert.equal(second.status, 'FALLBACK_ALREADY_WRITTEN')
+  // 稿件被改過：收據 SHA 不符，不能再算寫好
+  fs.appendFileSync(path.join(dir, 'ep60', 'fallback', 'fallback-draft.md'), '偷改')
+  const third = await runDeadline({ podcastDir: dir, now: fridayEvening, deps: { ...d, runModel: async () => { writeDraft(dir, good); return { code: 0, group_gone: true } } } })
+  assert.equal(third.status, 'FALLBACK_DRAFT_WRITTEN')
+  assert.ok(fs.existsSync(path.join(dir, 'ep60', 'fallback', 'fallback-draft.rejected-1.md')), '沒對上收據的舊稿要移開，不覆蓋證據')
 })
 
-test('空檔、逾時、檢查沒過都不能算備援稿寫好；程序沒結束就保留鎖', async (t) => {
+test('失敗稿第二次不放行：短稿、逾時、檢查沒過都重寫；兩次都失敗就 EXHAUSTED', async (t) => {
   const dir = fixture(t)
-  const draftFile = path.join(dir, 'ep60', 'fallback', 'fallback-draft.md')
-  const write = (text) => { fs.mkdirSync(path.dirname(draftFile), { recursive: true }); fs.writeFileSync(draftFile, text) }
-  const run = (runModel, checkDraft = () => ({ ok: true, issues: [] })) =>
-    runDeadline({ podcastDir: dir, now: fridayEvening, deps: { recordingReady: notReady, biaotai: noScan, runModel, checkDraft } })
-
-  const empty = await run(async () => { write(''); return { code: 0, group_gone: true } })
-  assert.equal(empty.status, 'FALLBACK_FAILED')
-  assert.match(empty.reason, /只有 0 bytes/u)
-  fs.rmSync(draftFile)
-
-  const timeout = await run(async () => { write('口播'.repeat(2000)); return { code: 124, group_gone: true } })
+  const { deps: d } = deps(dir)
+  const short = await runDeadline({ podcastDir: dir, now: fridayEvening, deps: { ...d, runModel: async () => { writeDraft(dir, '短'); return { code: 0, group_gone: true } } } })
+  assert.equal(short.status, 'FALLBACK_FAILED')
+  assert.match(short.reason, /bytes/u)
+  // 不刪稿，讓 runner 自然第二次進來：短稿沒有通過收據，必須重寫，不能回 ALREADY_WRITTEN
+  const timeout = await runDeadline({ podcastDir: dir, now: fridayEvening, deps: { ...d, runModel: async () => { writeDraft(dir, good); return { code: 124, group_gone: true } } } })
   assert.equal(timeout.status, 'FALLBACK_FAILED')
   assert.match(timeout.reason, /model exit 124/u)
-  fs.rmSync(draftFile)
+  const exhausted = await runDeadline({ podcastDir: dir, now: fridayEvening, deps: { ...d, runModel: async () => { throw new Error('不該叫第三次') } } })
+  assert.equal(exhausted.status, 'FALLBACK_ATTEMPTS_EXHAUSTED')
+})
 
-  const gaps = await run(async () => { write('口播'.repeat(2000)); return { code: 0, group_gone: true } },
-    () => ({ ok: false, issues: ['第二段缺週五固定單元「誰先表態」'] }))
+test('檢查沒過 → CHECK_FAILED，第二次自然進入會重寫而不是放行', async (t) => {
+  const dir = fixture(t)
+  const { deps: d } = deps(dir)
+  const gaps = await runDeadline({ podcastDir: dir, now: fridayEvening, deps: { ...d,
+    runModel: async () => { writeDraft(dir, good); return { code: 0, group_gone: true } },
+    checkDraft: () => ({ ok: false, issues: ['第二段缺週五固定單元「誰先表態」'] }) } })
   assert.equal(gaps.status, 'FALLBACK_CHECK_FAILED')
-  assert.deepEqual(gaps.check_issues, ['第二段缺週五固定單元「誰先表態」'])
-  fs.rmSync(draftFile)
+  let called = false
+  const again = await runDeadline({ podcastDir: dir, now: fridayEvening, deps: { ...d,
+    runModel: async () => { called = true; writeDraft(dir, good); return { code: 0, group_gone: true } } } })
+  assert.equal(called, true)
+  assert.equal(again.status, 'FALLBACK_DRAFT_WRITTEN')
+})
 
-  const alive = await run(async () => ({ code: 124, group_gone: false }))
+test('模型程序還活著：保留共用 guard，不放鎖', async (t) => {
+  const dir = fixture(t)
+  const { guard, deps: d } = deps(dir, { runModel: async () => { writeDraft(dir, good); return { code: 124, group_gone: false } } })
+  const alive = await runDeadline({ podcastDir: dir, now: fridayEvening, deps: d })
   assert.equal(alive.status, 'FALLBACK_GROUP_ALIVE')
-  assert.ok(fs.existsSync(path.join(dir, 'ep60', 'fallback', '.lock')), '程序還活著，鎖要留著')
+  assert.equal(guard.log.released, 0)
+  assert.equal(guard.log.held, true)
 })
 
-test('正常主筆持有 guard 時不啟動備援', async (t) => {
+test('正常主筆持有同一把 writer guard：GUARD_BUSY，不叫模型', async (t) => {
   const dir = fixture(t)
-  fs.mkdirSync(path.join(dir, 'ep60', 'cowork', '.session-lock'), { recursive: true })
-  const result = await runDeadline({ podcastDir: dir, now: fridayEvening,
-    deps: { recordingReady: notReady, biaotai: noScan, runModel: async () => { throw new Error('不該叫') } } })
-  assert.equal(result.status, 'NORMAL_AUTHOR_RUNNING')
+  const { guard, deps: d } = deps(dir, { runModel: async () => { throw new Error('不該叫') } })
+  guard.acquire() // 正常主筆先拿到
+  const result = await runDeadline({ podcastDir: dir, now: fridayEvening, deps: d })
+  assert.equal(result.status, 'GUARD_BUSY')
 })
 
-test('模型沒寫出稿＝FALLBACK_FAILED；已有備援稿不重叫；鎖住時不重複跑', async (t) => {
-  const dir = fixture(t)
-  const failed = await runDeadline({ podcastDir: dir, now: fridayEvening,
-    deps: { recordingReady: notReady, biaotai: noScan, runModel: async () => ({ code: 1 }) } })
-  assert.equal(failed.status, 'FALLBACK_FAILED')
-  assert.equal(failed.model_exit, 1)
-  fs.mkdirSync(path.join(dir, 'ep60', 'fallback', '.lock'))
-  const running = await runDeadline({ podcastDir: dir, now: fridayEvening,
-    deps: { recordingReady: notReady, biaotai: noScan, runModel: async () => { throw new Error('不該叫') } } })
-  assert.equal(running.status, 'FALLBACK_RUNNING')
-  fs.rmSync(path.join(dir, 'ep60', 'fallback', '.lock'), { recursive: true })
-  fs.writeFileSync(path.join(dir, 'ep60', 'fallback', 'fallback-draft.md'), '# 已有\n' + '口播'.repeat(2000))
-  const again = await runDeadline({ podcastDir: dir, now: fridayEvening,
-    deps: { recordingReady: notReady, biaotai: noScan, runModel: async () => { throw new Error('不該叫') } } })
-  assert.equal(again.status, 'FALLBACK_ALREADY_WRITTEN')
-})
-
-test('原料清單只認存在的檔；週五帶上一個週五的公開主張', (t) => {
+test('原料清單只認存在的檔；週三備援也要跑正文檢查', (t) => {
   const dir = fixture(t)
   const list = materialList(dir, { episodeArg: 'ep60', slotType: 'fri', airDate: '2026-10-02' })
   assert.equal(list.find((m) => m.rel === 'ep58/published-calls.json').exists, true)
   assert.equal(list.find((m) => m.rel === 'ep60/holdings-source.md').exists, false)
-  assert.match(buildBrief(dir, { episodeArg: 'ep59', slotType: 'wed', airDate: '2026-09-30' }, []), /本週族群榜、第二段每週對帳單/u)
+  assert.match(buildBrief(dir, { episodeArg: 'ep59', slotType: 'wed', airDate: '2026-09-30' }, []), /check-fixed-units\.mjs ep59/u)
 })
 
-test('通知分類：備援稿寫好歸本人、失敗歸 Code', () => {
+test('週三亂稿：12,000 bytes 但零段落，正文檢查 CLI 必須 BLOCK', (t) => {
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'wed-garbage-'))
+  t.after(() => fs.rmSync(tmp, { recursive: true, force: true }))
+  const file = path.join(tmp, 'garbage.md')
+  fs.writeFileSync(file, '亂'.repeat(4000))
+  const run = spawnSync(process.execPath, [path.join(import.meta.dirname, 'check-fixed-units.mjs'), 'ep59', '--script', file, '--apply-anyway'], { encoding: 'utf8' })
+  assert.notEqual(run.status, 0, run.stdout + run.stderr)
+  assert.match(run.stdout, /BLOCK/u)
+})
+
+test('通知分類：寫好歸本人；失敗、程序未結束、次數用完歸 Code；缺段兩邊都要看', () => {
   assert.equal(classifyLaneResult('deadline', { status: 'FALLBACK_DRAFT_WRITTEN', draft: 'ep60/fallback/fallback-draft.md' }).owner, '本人（可錄備援稿）')
-  assert.equal(classifyLaneResult('deadline', { status: 'FALLBACK_FAILED', model_exit: 1 }).owner, 'Code（備援稿失敗）')
-  assert.equal(classifyLaneResult('deadline', { status: 'NORMAL_LANE_READY' }), null)
+  for (const status of ['FALLBACK_FAILED', 'FALLBACK_GROUP_ALIVE', 'FALLBACK_ATTEMPTS_EXHAUSTED']) {
+    assert.equal(classifyLaneResult('deadline', { status, model_exit: 1 }).owner, 'Code（備援稿失敗）', status)
+  }
+  assert.equal(classifyLaneResult('deadline', { status: 'FALLBACK_CHECK_FAILED', draft: 'x', check_issues: ['缺'] }).owner, '本人＋Code（備援稿有缺段）')
+  assert.equal(classifyLaneResult('deadline', { status: 'GUARD_BUSY' }), null)
 })

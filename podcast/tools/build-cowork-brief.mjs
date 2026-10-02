@@ -1307,7 +1307,27 @@ function canonicalInputPaths(contract) {
   ]
 }
 
-function buildInputDispositions(contract, producerOf, dailyDisposition) {
+// 週五錄前「誰先表態」早版（podcast-biaotai-preview 產出）：有檔就鎖 path／sha256／bytes 給主筆消費；
+// 沒檔照實記 absent、不可讀。晚間 release 的正式 biaotai_scan 仍是 deferred，兩者不混用。
+export function biaotaiPreviewDisposition(podcastDir, episodeArg) {
+  const jsonRel = `${episodeArg}/biaotai-preview/biaotai-scan.json`
+  const mdRel = `${episodeArg}/biaotai-preview/biaotai-scan.md`
+  if (!fs.existsSync(path.resolve(podcastDir, jsonRel)) || !fs.existsSync(path.resolve(podcastDir, mdRel))) {
+    return { role: 'biaotai_preview', path: jsonRel, requirement: 'optional', state: 'absent',
+      producer_lane: 'preview', consumable: false, reason: 'not_present_at_prepare' }
+  }
+  const json = resolveRegularInput(podcastDir, jsonRel, 'biaotai_preview')
+  const md = resolveRegularInput(podcastDir, mdRel, 'biaotai_preview_md')
+  const jsonBytes = fs.readFileSync(json.absolute)
+  const mdBytes = fs.readFileSync(md.absolute)
+  if (!jsonBytes.length || !mdBytes.length) fail(`biaotai_preview 不得為空檔：${jsonRel}`)
+  const sha = bytes => crypto.createHash('sha256').update(bytes).digest('hex')
+  return { role: 'biaotai_preview', path: json.relative, requirement: 'optional', state: 'present',
+    producer_lane: 'preview', consumable: true, sha256: sha(jsonBytes), bytes: jsonBytes.length,
+    md_path: md.relative, md_sha256: sha(mdBytes), md_bytes: mdBytes.length }
+}
+
+function buildInputDispositions(contract, producerOf, dailyDisposition, previewDisposition = null) {
   if (contract.slotType !== 'fri') return { daily_analysis: dailyDisposition }
   const episodeArg = contract.episodeArg
   const disposition = ({ role, filename, requirement, state, reason = undefined }) => {
@@ -1347,6 +1367,7 @@ function buildInputDispositions(contract, producerOf, dailyDisposition) {
       requirement: 'deferred_release',
       state: 'deferred',
     }),
+    ...(previewDisposition ? { biaotai_preview: previewDisposition } : {}),
   }
 }
 
@@ -1851,7 +1872,8 @@ export function buildCoworkBrief({
     contract.registry.air_date,
     producerOf,
   )
-  const inputDispositions = buildInputDispositions(contract, producerOf, dailyDisposition)
+  const inputDispositions = buildInputDispositions(contract, producerOf, dailyDisposition,
+    contract.slotType === 'fri' && Number(contract.episode) >= 61 ? biaotaiPreviewDisposition(root, contract.episodeArg) : null)
   const slotInputs = slotInputPaths(root, contract, { makeReceipt, missingHintFor, trackingUniverseAuthority, phase })
   const priorTranscript = resolvePriorActualTranscript(root, contract)
   // Writing resume 也重驗同一份 current intake，時間戳只是前次 prepare 的紀錄。

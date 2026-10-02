@@ -67,6 +67,8 @@ export function authorPrepareDigest({ podcastDir, episode }) {
   // These are also builder inputs; promotion can leave a partial pair. Capture
   // the post-failure digest too, so the child's own partial writes cannot retry.
   for (const name of ['event-review-verdicts.json', 'event-forward-register.json', 'holdings-source.md']) add(`${episode}/${name}`)
+  // 週五錄前誰先表態早版：寫稿會消費它；出現、改動都算輸入改變（缺檔是 null hash）。
+  for (const name of ['biaotai-scan.json', 'biaotai-scan.md']) add(`${episode}/biaotai-preview/${name}`)
   const priorFriday = Object.entries(registry?.episodes ?? {})
     .filter(([, entry]) => entry.slot_type === 'fri' && entry.air_date < registry?.episodes?.[episode]?.air_date)
     .sort((a, b) => a[1].air_date.localeCompare(b[1].air_date)).at(-1)?.[0]

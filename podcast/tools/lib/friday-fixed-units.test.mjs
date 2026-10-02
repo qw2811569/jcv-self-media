@@ -1,4 +1,7 @@
 import assert from 'node:assert/strict'
+import fs from 'node:fs'
+import os from 'node:os'
+import path from 'node:path'
 import test from 'node:test'
 
 import { inspectFridayFixedUnits } from './friday-fixed-units.mjs'
@@ -22,13 +25,17 @@ const inputs = {
   calls: [{ name: '光頡' }, { name: '臻鼎-KY' }],
   events: [{ event_id: 'sep-revenue-20261010', stance: '九月營收守線' }],
   previews: [{ section: 'preview', event_id: 'us-jobs-20261002', headline: '就業報告' }, { section: 'review', event_id: 'old' }],
-  biaotai: { rows: [{ name: '瑞昱' }, { name: '矽創' }] },
+  biaotai: {
+    episode_contract: { episode: 'ep61' },
+    market_calendar: { selection_slot_date: '2026-10-09' },
+    main_ranking: [{ name: '瑞昱' }], expressed_ranking: [], flow_out_ranking: [{ name: '矽創' }], divergence_ranking: [],
+  },
 }
 
 const good = `# EP.61
 ## 第一段｜大盤週報：錢往零組件跑
 這週加權漲 1.2%，上櫃漲 2%。
-下週要盯什麼？10 月 13 日台積電法說；9 月營收陸續公布；除權息沒有大型權值股；美國 CPI 週三公布。
+下週要盯什麼？10 月 13 日台積電法說；9 月營收 10 月 12 日前公布完；除權息沒有大型權值股；美國 CPI 週三公布。
 ## 第二段｜開獎與下週預判
 光頡上週模型叫你避開，結果漲了 5%。臻鼎這週跌 2%。
 <!-- event-review:sep-revenue-20261010 -->
@@ -53,7 +60,7 @@ test('EP60 以前與週三不套用', () => {
 const cases = [
   ['逐日流水帳', (s) => s.replace('這週加權漲 1.2%，上櫃漲 2%。', '- 週二跌 300 點\n- 週三漲 200 點\n- 週四漲 400 點'), /逐日流水帳/u],
   ['禮拜開頭也算', (s) => s.replace('這週加權漲 1.2%，上櫃漲 2%。', '禮拜一大跌。\n禮拜二反彈。\n禮拜三再漲。'), /逐日流水帳/u],
-  ['缺行事曆', (s) => s.replace('下週要盯什麼？10 月 13 日台積電法說；9 月營收陸續公布；除權息沒有大型權值股；美國 CPI 週三公布。', '就這樣。'), /下週行事曆/u],
+  ['缺行事曆', (s) => s.replace('下週要盯什麼？10 月 13 日台積電法說；9 月營收 10 月 12 日前公布完；除權息沒有大型權值股；美國 CPI 週三公布。', '就這樣。'), /下週行事曆/u],
   ['行事曆漏一類（除權息沒交代）', (s) => s.replace('除權息沒有大型權值股；', ''), /沒交代：除權息/u],
   ['同一段逐日流水帳', (s) => s.replace('這週加權漲 1.2%，上櫃漲 2%。', '週二跌了 300 點，週三反彈 200 點，週四再漲 400 點。'), /逐日流水帳/u],
   ['行事曆日期不算流水帳', (s) => s.replace('美國 CPI 週三公布。', '美國 CPI 週三公布；10 月 6 日週二下午兩點半法說，10 月 8 日週四凌晨會議紀錄，週一到週四都開盤。'), null],
@@ -64,7 +71,7 @@ const cases = [
   ['缺事件 marker', (s) => s.replace('<!-- event-review:sep-revenue-20261010 -->\n', ''), /event-review:sep-revenue-20261010/u],
   ['缺大小事 marker', (s) => s.replace('<!-- weekly-preview:us-jobs-20261002 -->\n', ''), /weekly-preview:us-jobs-20261002/u],
   ['缺誰先表態（有點名但沒有單元）', (s) => s.replace('換下週的預判：誰先表態。第一格瑞昱。', '下週瑞昱可以看。'), /缺週五固定單元「誰先表態」/u],
-  ['誰先表態沒點名', (s) => s.replace('第一格瑞昱。', '名單看圖卡。'), /沒點到 biaotai-scan/u],
+  ['誰先表態沒點名', (s) => s.replace('第一格瑞昱。', '名單看圖卡。'), /正文沒點到榜上任何一檔/u],
   ['段落標題不算開獎', (s) => s.replace('光頡上週模型叫你避開，結果漲了 5%。', '上週五檔開獎。').replace('## 第二段｜開獎與下週預判', '## 第二段｜開獎：光頡'), /漏開獎：光頡/u],
 ]
 
@@ -93,7 +100,7 @@ test('BLOCK：marker 放第三段，後面接持倉文字', () => {
 })
 
 test('BLOCK：行事曆四類詞擠在一句回顧裡，沒有日期或「沒有」', () => {
-  const script = good.replace('下週要盯什麼？10 月 13 日台積電法說；9 月營收陸續公布；除權息沒有大型權值股；美國 CPI 週三公布。',
+  const script = good.replace('下週要盯什麼？10 月 13 日台積電法說；9 月營收 10 月 12 日前公布完；除權息沒有大型權值股；美國 CPI 週三公布。',
     '本週美國財報有消息，法說、營收、除息都講過了。下週看行情。')
   const result = inspectFridayFixedUnits({ script, contract, podcastDir: '/nonexistent', inputs })
   assert.match(result.issues.join('\n'), /下週行事曆沒交代/u)
@@ -110,4 +117,37 @@ test('BLOCK：沒有可核對的誰先表態掃描檔', () => {
   const { biaotai: _scan, ...rest } = inputs
   const result = inspectFridayFixedUnits({ script: good, contract, podcastDir: '/nonexistent', inputs: { ...rest, biaotai: null } })
   assert.match(result.issues.join('\n'), /沒有可核對的掃描檔/u)
+})
+
+// Codex R3 反例
+test('BLOCK：全形分號把四類詞擠進「下週看行情」同一句', () => {
+  const script = good.replace('下週要盯什麼？10 月 13 日台積電法說；9 月營收 10 月 12 日前公布完；除權息沒有大型權值股；美國 CPI 週三公布。',
+    '下週看行情；本週美國財報有消息，法說、營收、除息都講過了。')
+  const result = inspectFridayFixedUnits({ script, contract, podcastDir: '/nonexistent', inputs })
+  assert.match(result.issues.join('\n'), /下週行事曆沒交代/u)
+})
+
+test('BLOCK：空的 {} 或別集的掃描檔不能當榜單', () => {
+  for (const biaotai of [{}, { ...inputs.biaotai, episode_contract: { episode: 'ep59' } }, { ...inputs.biaotai, market_calendar: { selection_slot_date: '2026-10-02' } }]) {
+    const result = inspectFridayFixedUnits({ script: good, contract, podcastDir: '/nonexistent', inputs: { ...inputs, biaotai } })
+    assert.match(result.issues.join('\n'), /掃描檔無效/u)
+  }
+})
+
+test('合法空榜：正文要明說沒有股票入榜', () => {
+  const empty = { ...inputs.biaotai, main_ranking: [], flow_out_ranking: [] }
+  const silent = inspectFridayFixedUnits({ script: good.replace('第一格瑞昱。', '名單看圖卡。'), contract, podcastDir: '/nonexistent', inputs: { ...inputs, biaotai: empty } })
+  assert.match(silent.issues.join('\n'), /空榜/u)
+  const said = inspectFridayFixedUnits({ script: good.replace('第一格瑞昱。', '這週沒有股票入榜。'), contract, podcastDir: '/nonexistent', inputs: { ...inputs, biaotai: empty } })
+  assert.deepEqual(said.issues, [])
+})
+
+test('BLOCK：前集大小事檔存在但壞掉，不能當成沒做', (t) => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'friday-companion-'))
+  t.after(() => fs.rmSync(dir, { recursive: true, force: true }))
+  fs.mkdirSync(path.join(dir, 'ep60', '每週台股大小事'), { recursive: true })
+  fs.writeFileSync(path.join(dir, 'ep60', '每週台股大小事', 'editorial.json'), '{bad json')
+  const { previews: _p, ...rest } = inputs
+  const result = inspectFridayFixedUnits({ script: good, contract, podcastDir: dir, inputs: rest })
+  assert.match(result.issues.join('\n'), /存在但讀不到 slots/u)
 })

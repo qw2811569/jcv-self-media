@@ -1,0 +1,74 @@
+// 早版誰先表態必須是「有 SHA 約束的寫稿輸入」：Codex R3 證明只改 prompt 時，
+// 早版 md 從「瑞昱」改成「矽創」prepare digest 不變（preview_is_bound=false）。
+import assert from 'node:assert/strict'
+import fs from 'node:fs'
+import os from 'node:os'
+import path from 'node:path'
+import test from 'node:test'
+
+import Ajv from 'ajv'
+import { biaotaiPreviewDisposition } from './build-cowork-brief.mjs'
+import { authorPrepareDigest } from './lib/author-prepare-digest.mjs'
+
+function fixture(t) {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'biaotai-preview-binding-'))
+  t.after(() => fs.rmSync(dir, { recursive: true, force: true }))
+  fs.writeFileSync(path.join(dir, 'episode-registry.json'), JSON.stringify({ episodes: {
+    ep61: { episode: 61, air_date: '2026-10-09', slot_type: 'fri' },
+  } }))
+  fs.mkdirSync(path.join(dir, 'tools'))
+  fs.writeFileSync(path.join(dir, 'tools', 'x.mjs'), '// fixture\n')
+  return dir
+}
+const writePreview = (dir, md) => {
+  fs.mkdirSync(path.join(dir, 'ep61', 'biaotai-preview'), { recursive: true })
+  fs.writeFileSync(path.join(dir, 'ep61', 'biaotai-preview', 'biaotai-scan.json'), '{"main_ranking":[]}\n')
+  fs.writeFileSync(path.join(dir, 'ep61', 'biaotai-preview', 'biaotai-scan.md'), md)
+}
+
+test('沒有早版：記 absent、不可消費', (t) => {
+  const dir = fixture(t)
+  const d = biaotaiPreviewDisposition(dir, 'ep61')
+  assert.equal(d.state, 'absent')
+  assert.equal(d.consumable, false)
+})
+
+test('有早版：鎖 json 與 md 的 path、sha256、bytes', (t) => {
+  const dir = fixture(t)
+  writePreview(dir, '| 瑞昱 2379 | 新訊號 |\n')
+  const d = biaotaiPreviewDisposition(dir, 'ep61')
+  assert.equal(d.state, 'present')
+  assert.equal(d.consumable, true)
+  assert.equal(d.path, 'ep61/biaotai-preview/biaotai-scan.json')
+  assert.equal(d.md_path, 'ep61/biaotai-preview/biaotai-scan.md')
+  assert.match(d.sha256, /^[0-9a-f]{64}$/u)
+  assert.match(d.md_sha256, /^[0-9a-f]{64}$/u)
+})
+
+test('改早版內容：disposition 的 md_sha256 與 prepare digest 都要跟著變', (t) => {
+  const dir = fixture(t)
+  writePreview(dir, '| 瑞昱 2379 | 新訊號 |\n')
+  const before = biaotaiPreviewDisposition(dir, 'ep61')
+  const digestBefore = authorPrepareDigest({ podcastDir: dir, episode: 'ep61' }).sha256
+  writePreview(dir, '| 矽創 8016 | 新訊號 |\n')
+  const after = biaotaiPreviewDisposition(dir, 'ep61')
+  const digestAfter = authorPrepareDigest({ podcastDir: dir, episode: 'ep61' }).sha256
+  assert.notEqual(after.md_sha256, before.md_sha256)
+  assert.notEqual(digestAfter, digestBefore, '早版被改，續接指紋必須改變')
+})
+
+test('schema 實際驗證：absent／present 兩種形狀可過，缺 md_sha256 或亂標 consumable 擋下', (t) => {
+  const dir = fixture(t)
+  const schema = JSON.parse(fs.readFileSync(path.join(import.meta.dirname, 'cowork-brief.schema.json'), 'utf8'))
+  const ajv = new Ajv({ strict: false })
+  const validate = ajv.compile({ definitions: schema.definitions, $ref: '#/definitions/biaotaiPreviewDisposition' })
+  const absent = biaotaiPreviewDisposition(dir, 'ep61')
+  assert.equal(validate(absent), true, JSON.stringify(validate.errors))
+  writePreview(dir, '| 瑞昱 |\n')
+  const present = biaotaiPreviewDisposition(dir, 'ep61')
+  assert.equal(validate(present), true, JSON.stringify(validate.errors))
+  const { md_sha256: _drop, ...missingMd } = present
+  assert.equal(validate(missingMd), false)
+  assert.equal(validate({ ...absent, consumable: true }), false)
+  assert.ok(schema.definitions.fridayInputDispositions.properties.biaotai_preview)
+})

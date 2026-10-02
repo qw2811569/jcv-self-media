@@ -229,6 +229,42 @@
       "type": "string",
       "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]+)?(Z|[+-][0-9]{2}:[0-9]{2})$"
     },
+    "biaotaiPreviewDisposition": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["role", "path", "requirement", "state", "producer_lane", "consumable", "reason"],
+          "properties": {
+            "role": { "const": "biaotai_preview" },
+            "path": { "type": "string", "pattern": "^ep[1-9][0-9]*/biaotai-preview/biaotai-scan\\.json$" },
+            "requirement": { "const": "optional" },
+            "state": { "const": "absent" },
+            "producer_lane": { "const": "preview" },
+            "consumable": { "const": false },
+            "reason": { "const": "not_present_at_prepare" }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["role", "path", "requirement", "state", "producer_lane", "consumable", "sha256", "bytes", "md_path", "md_sha256", "md_bytes"],
+          "properties": {
+            "role": { "const": "biaotai_preview" },
+            "path": { "type": "string", "pattern": "^ep[1-9][0-9]*/biaotai-preview/biaotai-scan\\.json$" },
+            "requirement": { "const": "optional" },
+            "state": { "const": "present" },
+            "producer_lane": { "const": "preview" },
+            "consumable": { "const": true },
+            "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+            "bytes": { "type": "integer", "minimum": 1 },
+            "md_path": { "type": "string", "pattern": "^ep[1-9][0-9]*/biaotai-preview/biaotai-scan\\.md$" },
+            "md_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+            "md_bytes": { "type": "integer", "minimum": 1 }
+          }
+        }
+      ]
+    },
     "dailyAnalysisDisposition": {
       "oneOf": [
         {
@@ -285,6 +321,7 @@
       "required": ["daily_analysis", "recording_market_pack", "market_pack", "biaotai_scan"],
       "properties": {
         "daily_analysis": { "$ref": "#/definitions/dailyAnalysisDisposition" },
+        "biaotai_preview": { "$ref": "#/definitions/biaotaiPreviewDisposition" },
         "recording_market_pack": {
           "type": "object",
           "additionalProperties": false,

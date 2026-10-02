@@ -51,7 +51,7 @@ export function classifyLaneResult(lane, result = {}) {
         missing: list([`正常 lane 未交可錄稿；備援稿：${result.draft}`, ...(result.missing_materials ?? []).map((rel) => `缺原料：${rel}`)]),
         next: '先看備援稿；要上 Notion 跟 Claude 說一聲。' }
     }
-    if (status === 'FALLBACK_FAILED' || status === 'FALLBACK_GROUP_ALIVE') {
+    if (status === 'FALLBACK_FAILED' || status === 'FALLBACK_GROUP_ALIVE' || status === 'FALLBACK_ATTEMPTS_EXHAUSTED') {
       return { lane, episode, status, kind: 'blocked', owner: 'Code（備援稿失敗）',
         missing: list([result.reason ?? `model exit ${result.model_exit}`, ...(result.missing_materials ?? []).map((rel) => `缺原料：${rel}`)]),
         next: status === 'FALLBACK_GROUP_ALIVE' ? '備援模型程序還沒結束，鎖保留；先查 ep<N>/fallback/model.log。' : '看 ep<N>/fallback/model.log；這時已過截止點，直接手寫。' }

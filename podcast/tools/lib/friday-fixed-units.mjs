@@ -40,6 +40,19 @@ export function previousFridayEpisode(podcastDir, contract) {
   return prior.at(-1)?.[0] ?? null
 }
 
+// 有效榜單：綁本集、選股日是本集錄音日、四格欄位都在；`{}` 或別集的檔不能當榜單存在的證明。
+const RANKINGS = ['main_ranking', 'expressed_ranking', 'flow_out_ranking', 'divergence_ranking']
+export function scanBoard(scan, contract) {
+  if (scan === null || typeof scan !== 'object' || Array.isArray(scan)) return { error: '不是 JSON object' }
+  if (scan.episode_contract?.episode !== contract.episodeArg) return { error: `episode_contract.episode 不是 ${contract.episodeArg}` }
+  if (scan.market_calendar?.selection_slot_date !== contract.registry?.air_date) {
+    return { error: `market_calendar.selection_slot_date 不是本集錄音日 ${contract.registry?.air_date}` }
+  }
+  if (!RANKINGS.every((key) => Array.isArray(scan[key]))) return { error: `缺四格榜單欄位（${RANKINGS.join('、')}）` }
+  const names = [...new Set(RANKINGS.flatMap((key) => scan[key].map((row) => row?.name).filter(Boolean)))]
+  return { names }
+}
+
 function mentionedNames(text, names) {
   return names.filter((name) => nameVariants(name).some((variant) => text.includes(variant)))
 }
@@ -82,7 +95,8 @@ export function inspectFridayFixedUnits({ script, contract, podcastDir, inputs =
   const kinds = CALENDAR_KINDS.filter(([, pattern]) => pattern.test(firstBody)).map(([label]) => label)
   // 四類都要交代：有事件講事件，沒有就明說沒有（例「除權息下週沒有大型權值股」）；不准為湊數編事件。
   // 逐句判斷：同一句裡要同時有這一類的字，和日期／下週／星期幾，或「沒有」——只把四個詞擠進一句回顧不算。
-  const sentences = firstBody.split(/[。；！？\n]/u)
+  // firstBody 已 NFKC 正規化：全形「；！？」會變成半形，兩種都要切。
+  const sentences = firstBody.split(/[。；;！!？?\n]/u)
   const anchored = (sentence) => CALENDAR_ANCHOR.test(sentence)
   const missingKinds = CALENDAR_KINDS.filter(([, pattern]) => !sentences.some((sentence) => pattern.test(sentence) && anchored(sentence)))
     .map(([label]) => label)
@@ -101,9 +115,16 @@ export function inspectFridayFixedUnits({ script, contract, podcastDir, inputs =
   const calls = inputs?.calls ?? required('published-calls.json', (doc) => doc.calls)
   const events = inputs?.events ?? required('event-forward-register.json', (doc) => doc.events)
   // 每週台股大小事是 companion 系列，前集沒做就沒有預告可開；有檔才要求 marker。
-  const previews = inputs?.previews
-    ?? (priorFriday ? readJson(path.join(podcastDir, priorFriday, '每週台股大小事', 'editorial.json'))?.slots : null)
-    ?? []
+  // 「沒做」和「做了但檔壞了」要分開：存在卻讀不到 slots 就擋，不能靜默當成沒有。
+  let previews = inputs?.previews
+  if (!previews) {
+    const companion = priorFriday ? path.join(podcastDir, priorFriday, '每週台股大小事', 'editorial.json') : null
+    if (companion && fs.existsSync(companion)) {
+      const doc = readJson(companion)
+      if (!Array.isArray(doc?.slots)) issues.push(`${priorFriday}/每週台股大小事/editorial.json 存在但讀不到 slots，無法核對大小事開獎`)
+      previews = Array.isArray(doc?.slots) ? doc.slots : []
+    } else previews = []
+  }
   const scan = inputs?.biaotai
     ?? readJson(path.join(podcastDir, contract.episodeArg, 'biaotai-scan.json'))
     ?? readJson(path.join(podcastDir, contract.episodeArg, 'biaotai-preview', 'biaotai-scan.json'))
@@ -156,10 +177,12 @@ export function inspectFridayFixedUnits({ script, contract, podcastDir, inputs =
   } else if (!scan) {
     issues.push('「誰先表態」沒有可核對的掃描檔（ep<N>/biaotai-scan.json 或 biaotai-preview/）；先跑 podcast-biaotai-preview')
   } else {
-    const names = JSON.stringify(scan).match(/"name":\s*"([^"]+)"/gu)?.map((pair) => pair.replace(/^"name":\s*"|"$/gu, '')) ?? []
-    const listed = [...new Set(names)]
-    if (listed.length && !mentionedNames(secondBody, listed).length) {
-      issues.push('「誰先表態」正文沒點到 biaotai-scan.json 榜上任何一檔')
+    const board = scanBoard(scan, contract)
+    if (board.error) issues.push(`「誰先表態」掃描檔無效：${board.error}`)
+    else if (!board.names.length) {
+      if (!/沒有|無/u.test(secondBody)) issues.push('「誰先表態」掃描結果是空榜，正文要明說這週沒有股票入榜')
+    } else if (!mentionedNames(secondBody, board.names).length) {
+      issues.push(`「誰先表態」正文沒點到榜上任何一檔（${board.names.slice(0, 6).join('、')}）`)
     }
   }
   return {

@@ -6,10 +6,12 @@
 // 這支在截止點檢查「有沒有可錄稿」，沒有就直接叫一個 Claude 用現有原料寫備援稿，
 // 寫完自己過固定單元檢查，再推手機；不碰正常 lane 的 state、不寫 Notion、不 commit。
 import { spawnSync } from 'node:child_process'
+import crypto from 'node:crypto'
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
+import { acquireGuard, releaseGuard } from './cowork-session-guard.mjs'
 import { notifyLaneResult } from './lib/production-notify.mjs'
 import { runAuthorChild } from './run-podcast-author-job.mjs'
 import { previewDir, runBiaotaiPreview } from './podcast-biaotai-preview.mjs'
@@ -64,7 +66,7 @@ export function buildBrief(podcastDir, target, materials) {
   const out = `${target.episodeArg}/fallback/fallback-draft.md`
   const checker = target.slotType === 'fri'
     ? `node tools/check-friday-fixed-units.mjs ${target.episodeArg} --script ${out} --apply-anyway`
-    : `（週三）自行對照 ep-planning-checklist §1 週三固定單元：第一段本週族群榜、第二段每週對帳單`
+    : `node tools/check-fixed-units.mjs ${target.episodeArg} --script ${out} --apply-anyway`
   return [
     `# 錄音截止備援稿 · ${target.episodeArg}（${target.airDate} ${target.slotType === 'fri' ? '週五' : '週三'}）`,
     '',
@@ -92,10 +94,10 @@ export function buildBrief(podcastDir, target, materials) {
 const MIN_DRAFT_BYTES = 3000 // 一集口播稿至少數千字；低於這個量就是沒寫完或只寫了標題
 
 function checkDraft(podcastDir, target, draft) {
-  if (target.slotType !== 'fri') return { ok: true, issues: [] }
-  const run = spawnSync(process.execPath, [path.join(podcastDir, 'tools/check-friday-fixed-units.mjs'), target.episodeArg,
+  // 週三、週五都要過正文固定單元；零段落或缺單元的稿一律不算可錄。
+  const run = spawnSync(process.execPath, [path.join(podcastDir, 'tools/check-fixed-units.mjs'), target.episodeArg,
     '--script', draft, '--apply-anyway'], { cwd: podcastDir, encoding: 'utf8', timeout: 60_000 })
-  const issues = String(run.stdout ?? '').split('\n').filter((line) => line.includes('BLOCK:')).map((line) => line.replace(/^\s*BLOCK:\s*/u, ''))
+  const issues = String(run.stdout ?? '').split('\n').filter((line) => line.includes('BLOCK')).map((line) => line.replace(/^\s*BLOCK:\s*/u, '').trim())
   return { ok: run.status === 0, issues: run.status === 0 ? [] : (issues.length ? issues : [`checker exit ${run.status}`]) }
 }
 
@@ -105,30 +107,47 @@ function recordingReady(podcastDir, episodeArg) {
   return run.status === 0
 }
 
+const MAX_FALLBACK_ATTEMPTS = 2
+const sha256File = (file) => crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex')
+
 export async function runDeadline({ podcastDir = PODCAST_DIR, now = new Date(), deps = {} } = {}) {
   const target = todaysEpisode(podcastDir, now)
   if (!target) return { status: 'NOT_DUE' }
   const isReady = deps.recordingReady ?? recordingReady
   if (isReady(podcastDir, target.episodeArg)) return { status: 'NORMAL_LANE_READY', episode: target.episodeArg }
-  // 正常主筆正持有 guard（正在寫或正在 prepare）：不另起備援，避免兩個模型同時讀寫同一批原料。
-  if (fs.existsSync(path.join(podcastDir, target.episodeArg, 'cowork', '.session-lock'))) {
-    return { status: 'NORMAL_AUTHOR_RUNNING', episode: target.episodeArg }
-  }
   const dir = path.join(podcastDir, target.episodeArg, 'fallback')
   const draft = path.join(dir, 'fallback-draft.md')
-  if (fs.existsSync(draft) && fs.statSync(draft).size > 0) {
+  const receiptFile = path.join(dir, 'receipt.json')
+  const prior = readJson(receiptFile)
+  // 已有稿件只在「同一份 bytes 有通過的驗收收據」時才算寫好；沒收據或失敗收據的舊稿不能二次放行。
+  if (fs.existsSync(draft) && fs.statSync(draft).size > 0 && prior?.status === 'FALLBACK_DRAFT_WRITTEN'
+      && prior.draft_sha256 === sha256File(draft)) {
     return { status: 'FALLBACK_ALREADY_WRITTEN', episode: target.episodeArg, draft: path.relative(podcastDir, draft) }
   }
-  fs.mkdirSync(dir, { recursive: true })
-  const lock = path.join(dir, '.lock')
-  try { fs.mkdirSync(lock) } catch { return { status: 'FALLBACK_RUNNING', episode: target.episodeArg } }
-  let keepLock = false
+  const attempts = prior?.attempts ?? 0
+  if (attempts >= MAX_FALLBACK_ATTEMPTS) {
+    return { status: 'FALLBACK_ATTEMPTS_EXHAUSTED', episode: target.episodeArg, attempts, reason: prior?.reason ?? prior?.status ?? null }
+  }
+  // 跟正常主筆搶同一把 writer guard（ep<N>/cowork/.session-lock）：持有期間涵蓋掃描、模型與驗收。
+  let guard
   try {
+    guard = (deps.acquire ?? acquireGuard)({ podcastDirArg: podcastDir, episodeArg: target.episodeArg, actor: 'claude-code' })
+  } catch (error) {
+    if (String(error?.message ?? '').includes('BUSY')) return { status: 'GUARD_BUSY', episode: target.episodeArg }
+    throw error
+  }
+  let keepGuard = false
+  fs.mkdirSync(dir, { recursive: true })
+  const writeReceipt = (fields) => fs.writeFileSync(receiptFile, `${JSON.stringify({
+    attempts: attempts + 1, checked_at: now.toISOString(), ...fields,
+  }, null, 2)}\n`)
+  try {
+    if (fs.existsSync(draft)) fs.renameSync(draft, path.join(dir, `fallback-draft.rejected-${attempts}.md`))
     const biaotaiRc = fs.existsSync(path.join(previewDir(podcastDir, target.episodeArg), 'biaotai-scan.json'))
       ? 'PREVIEW_ALREADY_WRITTEN'
       : ((deps.biaotai ?? runBiaotaiPreview)(podcastDir, target)?.status ?? null)
     const materials = materialList(podcastDir, target)
-    const brief = path.join(dir, `brief-${now.toISOString().slice(11, 16).replace(':', '')}.md`)
+    const brief = path.join(dir, `brief-${attempts + 1}.md`)
     fs.writeFileSync(brief, `${buildBrief(podcastDir, target, materials)}\n`)
     const run = deps.runModel ?? ((briefFile) => runAuthorChild('/bin/bash',
       [path.join(WORKSPACE_ROOT, 'scripts/launch-claude.sh'), '--local', briefFile],
@@ -141,37 +160,35 @@ export async function runDeadline({ podcastDir = PODCAST_DIR, now = new Date(), 
       biaotai_preview_rc: biaotaiRc,
       missing_materials: materials.filter((m) => !m.exists).map((m) => m.rel),
     }
-    // 模型群組還活著：保留鎖，下一輪不再起第二個備援去寫同一個檔。
+    // 模型群組還活著：保留 guard，正常主筆與下一輪備援都不會在它寫到一半時進來。
     if (result?.group_gone === false) {
-      keepLock = true
+      keepGuard = true
+      writeReceipt({ status: 'FALLBACK_GROUP_ALIVE', reason: 'model group still alive' })
       return { ...base, status: 'FALLBACK_GROUP_ALIVE', draft: null }
     }
-    // 只有「模型正常結束＋稿件非空＋固定單元檢查過」才算可錄；存在不等於可用。
     const size = fs.existsSync(draft) ? fs.statSync(draft).size : 0
     if (result?.code !== 0 || size < MIN_DRAFT_BYTES) {
-      return { ...base, status: 'FALLBACK_FAILED', draft: size ? path.relative(podcastDir, draft) : null,
-        reason: result?.code !== 0 ? `model exit ${result?.code}` : `稿件只有 ${size} bytes` }
+      const reason = result?.code !== 0 ? `model exit ${result?.code}` : `稿件只有 ${size} bytes`
+      writeReceipt({ status: 'FALLBACK_FAILED', reason, draft_sha256: size ? sha256File(draft) : null })
+      return { ...base, status: 'FALLBACK_FAILED', draft: size ? path.relative(podcastDir, draft) : null, reason }
     }
     const check = (deps.checkDraft ?? checkDraft)(podcastDir, target, draft)
-    return {
-      ...base,
-      status: check.ok ? 'FALLBACK_DRAFT_WRITTEN' : 'FALLBACK_CHECK_FAILED',
-      draft: path.relative(podcastDir, draft),
-      check_issues: check.issues,
-    }
+    const status = check.ok ? 'FALLBACK_DRAFT_WRITTEN' : 'FALLBACK_CHECK_FAILED'
+    writeReceipt({ status, draft_sha256: sha256File(draft), model_exit: result.code, check_issues: check.issues })
+    return { ...base, status, draft: path.relative(podcastDir, draft), check_issues: check.issues }
   } finally {
-    if (!keepLock) fs.rmSync(lock, { recursive: true, force: true })
+    if (!keepGuard) (deps.release ?? releaseGuard)({ podcastDirArg: podcastDir, episodeArg: target.episodeArg, token: guard.token })
   }
 }
 
 async function main() {
   const result = await runDeadline()
   console.log(JSON.stringify(result, null, 2))
-  if (['FALLBACK_DRAFT_WRITTEN', 'FALLBACK_FAILED', 'FALLBACK_CHECK_FAILED', 'FALLBACK_GROUP_ALIVE'].includes(result.status)) {
+  if (['FALLBACK_DRAFT_WRITTEN', 'FALLBACK_FAILED', 'FALLBACK_CHECK_FAILED', 'FALLBACK_GROUP_ALIVE', 'FALLBACK_ATTEMPTS_EXHAUSTED'].includes(result.status)) {
     const sent = await notifyLaneResult({ podcastDir: PODCAST_DIR, lane: 'deadline', result })
     console.log(`notify: ${sent.action}`)
   }
-  return ['FALLBACK_FAILED', 'FALLBACK_CHECK_FAILED', 'FALLBACK_GROUP_ALIVE'].includes(result.status) ? 1 : 0
+  return ['FALLBACK_FAILED', 'FALLBACK_CHECK_FAILED', 'FALLBACK_GROUP_ALIVE', 'FALLBACK_ATTEMPTS_EXHAUSTED'].includes(result.status) ? 1 : 0
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
