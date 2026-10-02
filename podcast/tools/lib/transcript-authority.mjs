@@ -1,0 +1,230 @@
+// 前集逐字稿的「權威」：哪一份 bytes 是下一集回看的實錄，要有明文選擇，不靠檔名猜。
+// D-v2 第 4 項（D2）metadata 第二步（Codex R8 第三節 1、Claude R9 簽字）：
+// - 選擇收據 ep<N>/transcript-selection.g<gen>.json 綁 exact path/SHA/bytes、review_status、理由與選擇者，寫一次不改；
+// - 權威指標 ep<N>/transcript-authority.json 帶 generation，指向那張選擇收據；
+// - review_status 只能照實：build-transcript 收據說 asr_draft 就是 asr_draft，沒有收據就是 unknown，
+//   human_reviewed 必須另附綁同一 SHA 的審閱證據。mtime、副檔名、檔名都不是證據。
+// 換一份（rebind，第三步）尚未實作：指標已存在時一律拒絕，不覆寫。
+import crypto from 'node:crypto'
+import fs from 'node:fs'
+import path from 'node:path'
+
+export const TRANSCRIPT_AUTHORITY_SCHEMA = 'podcast-transcript-authority/v1'
+export const TRANSCRIPT_SELECTION_SCHEMA = 'podcast-transcript-selection/v1'
+const TRANSCRIPT_RECEIPT_SCHEMA = 'podcast-transcript-receipt/v1'
+const REVIEW_STATUSES = new Set(['asr_draft', 'unknown', 'human_reviewed'])
+const SHA = /^[a-f0-9]{64}$/u
+const hash = (bytes) => crypto.createHash('sha256').update(bytes).digest('hex')
+
+function episodeOf(episode) {
+  if (!/^ep[1-9][0-9]*$/u.test(String(episode))) throw Error(`TRANSCRIPT_AUTHORITY_EPISODE ${String(episode)}`)
+  return episode
+}
+
+// root 內、逐段非 symlink 的一般檔；不存在時回 null，其他異常一律丟出。
+function regularFile(root, relative) {
+  if (typeof relative !== 'string' || !relative || path.isAbsolute(relative)
+    || relative.split(/[\\/]/u).some((part) => !part || part === '.' || part === '..')) {
+    throw Error(`TRANSCRIPT_AUTHORITY_UNSAFE_PATH ${String(relative)}`)
+  }
+  let target = root
+  for (const part of relative.split('/')) {
+    target = path.join(target, part)
+    let stat
+    try { stat = fs.lstatSync(target) } catch (error) {
+      if (error.code === 'ENOENT') return null
+      throw error
+    }
+    if (stat.isSymbolicLink()) throw Error(`TRANSCRIPT_AUTHORITY_SYMLINK ${relative}`)
+  }
+  if (!fs.lstatSync(target).isFile()) throw Error(`TRANSCRIPT_AUTHORITY_NOT_FILE ${relative}`)
+  return target
+}
+
+function identity(root, relative) {
+  const file = regularFile(root, relative)
+  if (!file) return null
+  const bytes = fs.readFileSync(file)
+  return { path: relative, sha256: hash(bytes), bytes: bytes.length }
+}
+
+// 舊解析器的四層檔名規則，原樣保留；EP60 以前照舊依層挑，EP61 起只拿來圈候選。
+export function transcriptCandidateTiers(names, episode) {
+  const upper = episode.toUpperCase()
+  const lower = episode.toLowerCase()
+  const plainEpisodeTxt = names.filter((name) => name === `${upper}.txt`)
+  const exactTranscriptTxt = names.filter((name) => name === `${upper}.逐字稿.txt`)
+  const datedPlainTxt = names.filter((name) => {
+    const lowerName = name.toLowerCase()
+    return lowerName.endsWith('.txt') && lowerName.includes(lower) &&
+      !lowerName.includes('.raw.') && !lowerName.includes('逐字稿') && !lowerName.includes('asr-prompt')
+      && !lowerName.includes('audio-edit-filter') && !lowerName.includes('script-vs-delivery')
+  })
+  const markdownTranscript = names.filter((name) => name.toLowerCase() === `${lower}-逐字稿.md`)
+  return [plainEpisodeTxt, exactTranscriptTxt, markdownTranscript, datedPlainTxt]
+}
+
+export function episodeFileNames(podcastDir, episode) {
+  const directory = path.join(path.resolve(podcastDir), episode)
+  try {
+    return fs.readdirSync(directory).filter((name) => {
+      try {
+        const stats = fs.lstatSync(path.join(directory, name))
+        return stats.isFile() && !stats.isSymbolicLink()
+      } catch {
+        return false
+      }
+    })
+  } catch (error) {
+    if (error.code === 'ENOENT') return []
+    throw error
+  }
+}
+
+// build-transcript 收據若涵蓋這份 bytes，就照收據寫 review_status；否則 unknown。
+function transcriptReceiptFor(root, episode) {
+  const receiptPath = `${episode}/transcript-receipt.json`
+  const id = identity(root, receiptPath)
+  if (!id) return null
+  const receipt = JSON.parse(fs.readFileSync(regularFile(root, receiptPath), 'utf8'))
+  if (receipt.schema_version !== TRANSCRIPT_RECEIPT_SCHEMA || receipt.episode !== episode
+    || receipt.review_status !== 'asr_draft' || !Array.isArray(receipt.outputs)) {
+    throw Error(`TRANSCRIPT_AUTHORITY_RECEIPT_INVALID ${receiptPath}`)
+  }
+  return { id, receipt }
+}
+
+export function listTranscriptCandidates(podcastDir, episode) {
+  const root = path.resolve(podcastDir)
+  episodeOf(episode)
+  const names = transcriptCandidateTiers(episodeFileNames(root, episode), episode).flat()
+  const receipt = transcriptReceiptFor(root, episode)
+  const groups = new Map()
+  for (const name of [...new Set(names)].sort()) {
+    const id = identity(root, `${episode}/${name}`)
+    if (!id) continue
+    const covered = receipt?.receipt.outputs.find((row) => row?.path === id.path && row.sha256 === id.sha256)
+    const group = groups.get(id.sha256) ?? { sha256: id.sha256, bytes: id.bytes, paths: [], review_status: 'unknown', provenance: null }
+    group.paths.push(id.path)
+    if (covered) {
+      group.review_status = 'asr_draft'
+      group.provenance = { transcript_receipt: { path: receipt.id.path, sha256: receipt.id.sha256 } }
+    }
+    groups.set(id.sha256, group)
+  }
+  return [...groups.values()].sort((a, b) => a.paths[0].localeCompare(b.paths[0], 'en'))
+}
+
+const pointerRel = (episode) => `${episode}/transcript-authority.json`
+const selectionRel = (episode, generation) => `${episode}/transcript-selection.g${generation}.json`
+
+function readJsonExact(root, ref, label) {
+  const id = identity(root, ref?.path)
+  if (!id) throw Error(`TRANSCRIPT_AUTHORITY_MISSING ${label} ${String(ref?.path)}`)
+  if (id.sha256 !== ref.sha256 || id.bytes !== ref.bytes) throw Error(`TRANSCRIPT_AUTHORITY_DRIFT ${label} ${ref.path}`)
+  return JSON.parse(fs.readFileSync(regularFile(root, ref.path), 'utf8'))
+}
+
+function verifyReviewEvidence(root, evidence, selectedSha) {
+  const id = identity(root, evidence?.path)
+  if (!id || id.sha256 !== evidence.sha256 || id.bytes !== evidence.bytes) {
+    throw Error(`TRANSCRIPT_AUTHORITY_REVIEW_EVIDENCE_DRIFT ${String(evidence?.path)}`)
+  }
+  const text = fs.readFileSync(regularFile(root, evidence.path), 'utf8')
+  if (!text.split(/\r?\n/u).includes(`TRANSCRIPT_SHA256=${selectedSha}`)) {
+    throw Error(`TRANSCRIPT_AUTHORITY_REVIEW_EVIDENCE_UNBOUND ${evidence.path}`)
+  }
+}
+
+// 有指標就整條鏈驗到底；任何一環不符直接丟出，不退回檔名解析。沒有指標也沒有選擇收據時回 null。
+export function readTranscriptAuthority(podcastDir, episode) {
+  const root = path.resolve(podcastDir)
+  episodeOf(episode)
+  const pointerId = identity(root, pointerRel(episode))
+  if (!pointerId) {
+    if (episodeFileNames(root, episode).some((name) => /^transcript-selection\.g[0-9]+\.json$/u.test(name))) {
+      throw Error(`TRANSCRIPT_AUTHORITY_POINTER_MISSING ${episode}`)
+    }
+    return null
+  }
+  const pointer = JSON.parse(fs.readFileSync(regularFile(root, pointerRel(episode)), 'utf8'))
+  if (pointer.schema_version !== TRANSCRIPT_AUTHORITY_SCHEMA || pointer.episode !== episode
+    || !Number.isSafeInteger(pointer.generation) || pointer.generation < 1
+    || pointer.selection?.path !== selectionRel(episode, pointer.generation)) {
+    throw Error(`TRANSCRIPT_AUTHORITY_POINTER_INVALID ${episode}`)
+  }
+  const selection = readJsonExact(root, pointer.selection, 'selection')
+  const selected = selection.selected
+  if (selection.schema_version !== TRANSCRIPT_SELECTION_SCHEMA || selection.episode !== episode
+    || selection.generation !== pointer.generation || !REVIEW_STATUSES.has(selection.review_status)
+    || typeof selection.reason !== 'string' || !selection.reason.trim()
+    || typeof selection.selected_by !== 'string' || !selection.selected_by.trim()
+    || typeof selected?.path !== 'string' || !selected.path.startsWith(`${episode}/`)
+    || !SHA.test(selected.sha256 ?? '') || !Number.isSafeInteger(selected.bytes)) {
+    throw Error(`TRANSCRIPT_AUTHORITY_SELECTION_INVALID ${episode}`)
+  }
+  const now = identity(root, selected.path)
+  if (!now || now.sha256 !== selected.sha256 || now.bytes !== selected.bytes) {
+    throw Error(`TRANSCRIPT_AUTHORITY_SELECTED_DRIFT ${selected.path}`)
+  }
+  if (selection.review_status === 'human_reviewed') verifyReviewEvidence(root, selection.review_evidence, selected.sha256)
+  else if (selection.review_evidence != null) throw Error(`TRANSCRIPT_AUTHORITY_SELECTION_INVALID ${episode}`)
+  return {
+    episode, generation: pointer.generation, path: selected.path, sha256: selected.sha256, bytes: selected.bytes,
+    review_status: selection.review_status, pointer: pointerId,
+  }
+}
+
+function writeExclusive(file, text) {
+  const descriptor = fs.openSync(file, 'wx', 0o644)
+  try { fs.writeFileSync(descriptor, text); fs.fsyncSync(descriptor) } finally { fs.closeSync(descriptor) }
+}
+
+// 第一次選擇（generation 0→1）。呼叫者必須帶自己看過的 SHA：bytes 在選之前變了就拒絕。
+export function selectTranscript({ podcastDir, episode, path: selectedPath, sha256, reason, selectedBy, reviewEvidence = null }) {
+  const root = path.resolve(podcastDir)
+  episodeOf(episode)
+  if (readTranscriptAuthority(root, episode)) {
+    throw Error(`TRANSCRIPT_AUTHORITY_EXISTS ${episode}（換一份是 rebind，第三步尚未實作）`)
+  }
+  if (typeof reason !== 'string' || !reason.trim()) throw Error('TRANSCRIPT_AUTHORITY_REASON_REQUIRED')
+  if (typeof selectedBy !== 'string' || !selectedBy.trim()) throw Error('TRANSCRIPT_AUTHORITY_SELECTED_BY_REQUIRED')
+  const candidates = listTranscriptCandidates(root, episode)
+  const group = candidates.find((candidate) => candidate.paths.includes(selectedPath))
+  if (!group) throw Error(`TRANSCRIPT_AUTHORITY_NOT_A_CANDIDATE ${String(selectedPath)}`)
+  if (group.sha256 !== sha256) throw Error(`TRANSCRIPT_AUTHORITY_SHA_MISMATCH ${selectedPath}`)
+  let reviewStatus = group.review_status
+  let evidence = null
+  if (reviewEvidence) {
+    evidence = identity(root, reviewEvidence)
+    if (!evidence) throw Error(`TRANSCRIPT_AUTHORITY_MISSING review_evidence ${reviewEvidence}`)
+    verifyReviewEvidence(root, evidence, group.sha256)
+    reviewStatus = 'human_reviewed'
+  }
+  const generation = 1
+  const selection = {
+    schema_version: TRANSCRIPT_SELECTION_SCHEMA,
+    episode,
+    generation,
+    selected: { path: selectedPath, sha256: group.sha256, bytes: group.bytes },
+    review_status: reviewStatus,
+    review_evidence: evidence,
+    provenance: group.provenance,
+    reason: reason.trim(),
+    selected_by: selectedBy.trim(),
+    candidates_at_selection: candidates.map(({ sha256: sha, bytes, paths, review_status }) => ({ sha256: sha, bytes, paths, review_status })),
+  }
+  const selectionFile = path.join(root, selectionRel(episode, generation))
+  writeExclusive(selectionFile, `${JSON.stringify(selection, null, 2)}\n`)
+  const pointer = {
+    schema_version: TRANSCRIPT_AUTHORITY_SCHEMA,
+    episode,
+    generation,
+    selection: identity(root, selectionRel(episode, generation)),
+  }
+  // 先寫暫存再 link 成正式檔：link 遇到既有檔會失敗，兩個人同時選只會有一個成功。
+  const temporary = path.join(root, episode, `.transcript-authority-${process.pid}-${Date.now()}.tmp`)
+  writeExclusive(temporary, `${JSON.stringify(pointer, null, 2)}\n`)
+  try { fs.linkSync(temporary, path.join(root, pointerRel(episode))) } finally { fs.unlinkSync(temporary) }
+  return readTranscriptAuthority(root, episode)
+}

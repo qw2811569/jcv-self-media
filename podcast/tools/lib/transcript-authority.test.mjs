@@ -1,0 +1,145 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { spawnSync } from 'node:child_process'
+import crypto from 'node:crypto'
+import fs from 'node:fs'
+import os from 'node:os'
+import path from 'node:path'
+
+import { listTranscriptCandidates, readTranscriptAuthority, selectTranscript } from './transcript-authority.mjs'
+import { resolvePriorActualTranscript } from '../build-cowork-brief.mjs'
+
+// 每個 expected SHA 都由測試從自己寫進去的 bytes 算，不讀被測程式的輸出。
+const sha = (text) => crypto.createHash('sha256').update(Buffer.from(text)).digest('hex')
+const MLX = '[00:01] 大家好，歡迎收聽韭菜之聲。（mlx-turbo）\n'
+const MD = '# EP60 逐字稿\n> ASR 初稿，尚未全篇人工聽校\n[00:01] 大家好\n'
+
+function fixture(t) {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'transcript-authority-'))
+  t.after(() => fs.rmSync(root, { recursive: true, force: true }))
+  fs.mkdirSync(path.join(root, 'ep60'), { recursive: true })
+  const write = (rel, text) => fs.writeFileSync(path.join(root, rel), text)
+  const registryPath = path.join(root, 'episode-registry.json')
+  write('episode-registry.json', JSON.stringify({ episodes: {
+    ep60: { status: 'published', air_date: '2026-10-02', previous_published_episode: null },
+  } }))
+  const contract = (episode) => ({
+    episode, registry: { air_date: '2026-10-07', previous_published_episode: 'ep60' },
+    sources: { episodeRegistry: { path: registryPath } },
+  })
+  return { root, write, contract }
+}
+
+const receiptFor = (rows) => JSON.stringify({
+  schema_version: 'podcast-transcript-receipt/v1', episode: 'ep60', review_status: 'asr_draft',
+  outputs: rows.map(([role, rel, text]) => ({ role, path: rel, sha256: sha(text), bytes: Buffer.byteLength(text) })),
+})
+
+test('沒有權威：同 bytes 的別名算一份，直接用；EP61 消費者拿到它', (t) => {
+  const f = fixture(t)
+  f.write('ep60/ep60.mlx-turbo.txt', MLX)
+  f.write('ep60/EP60.txt', MLX)
+  const groups = listTranscriptCandidates(f.root, 'ep60')
+  assert.deepEqual(groups, [{ sha256: sha(MLX), bytes: Buffer.byteLength(MLX), paths: ['ep60/EP60.txt', 'ep60/ep60.mlx-turbo.txt'], review_status: 'unknown', provenance: null }])
+  assert.equal(resolvePriorActualTranscript(f.root, f.contract('61')), 'ep60/EP60.txt')
+})
+
+test('沒有權威：內容不同的兩份就擋下，列出 SHA 與 review_status，不依檔名猜', (t) => {
+  const f = fixture(t)
+  f.write('ep60/ep60.mlx-turbo.txt', MLX)
+  f.write('ep60/ep60-逐字稿.md', MD)
+  f.write('ep60/transcript-receipt.json', receiptFor([['transcript_markdown', 'ep60/ep60-逐字稿.md', MD]]))
+  assert.throws(() => resolvePriorActualTranscript(f.root, f.contract('61')), (error) => {
+    assert.match(error.message, /有 2 份內容不同的候選，須明確選擇/u)
+    assert.ok(error.message.includes(`ep60/ep60-逐字稿.md sha256=${sha(MD)} review_status=asr_draft`), error.message)
+    assert.ok(error.message.includes(`ep60/ep60.mlx-turbo.txt sha256=${sha(MLX)} review_status=unknown`), error.message)
+    assert.match(error.message, /select-prior-transcript\.mjs ep60/u)
+    return true
+  })
+  // EP60 以前的消費者不回溯收緊：照舊分層，md 排在 .txt sidecar 前。
+  assert.equal(resolvePriorActualTranscript(f.root, f.contract('60')), 'ep60/ep60-逐字稿.md')
+})
+
+test('選定後：EP61 讀權威那份；review_status 照收據記 asr_draft，不因檔名變成已校對', (t) => {
+  const f = fixture(t)
+  f.write('ep60/ep60.mlx-turbo.txt', MLX)
+  f.write('ep60/ep60-逐字稿.md', MD)
+  f.write('ep60/transcript-receipt.json', receiptFor([['transcript_markdown', 'ep60/ep60-逐字稿.md', MD]]))
+  const chosen = selectTranscript({ podcastDir: f.root, episode: 'ep60', path: 'ep60/ep60-逐字稿.md', sha256: sha(MD), reason: '有時間碼與修正表', selectedBy: 'Claude' })
+  assert.deepEqual([chosen.generation, chosen.path, chosen.review_status], [1, 'ep60/ep60-逐字稿.md', 'asr_draft'])
+  const selection = JSON.parse(fs.readFileSync(path.join(f.root, 'ep60/transcript-selection.g1.json'), 'utf8'))
+  assert.deepEqual(selection.selected, { path: 'ep60/ep60-逐字稿.md', sha256: sha(MD), bytes: Buffer.byteLength(MD) })
+  assert.equal(selection.candidates_at_selection.length, 2)
+  assert.equal(resolvePriorActualTranscript(f.root, f.contract('61')), 'ep60/ep60-逐字稿.md')
+  // 旁邊後來多一份 ASR 也不影響：權威先於候選。
+  f.write('ep60/EP60.txt', 'later ASR\n')
+  assert.equal(resolvePriorActualTranscript(f.root, f.contract('61')), 'ep60/ep60-逐字稿.md')
+})
+
+test('權威鏈任一環被動過就擋下，不退回檔名解析', (t) => {
+  const cases = {
+    選中的檔被改: (f) => f.write('ep60/ep60.mlx-turbo.txt', `${MLX}多一行\n`),
+    選擇收據被改: (f) => fs.appendFileSync(path.join(f.root, 'ep60/transcript-selection.g1.json'), ' '),
+    指標被刪但收據還在: (f) => fs.rmSync(path.join(f.root, 'ep60/transcript-authority.json')),
+    指標換成_symlink: (f) => {
+      const pointer = path.join(f.root, 'ep60/transcript-authority.json')
+      fs.renameSync(pointer, path.join(f.root, 'ep60/elsewhere.json'))
+      fs.symlinkSync(path.join(f.root, 'ep60/elsewhere.json'), pointer)
+    },
+  }
+  for (const [label, damage] of Object.entries(cases)) {
+    const f = fixture(t)
+    f.write('ep60/ep60.mlx-turbo.txt', MLX)
+    selectTranscript({ podcastDir: f.root, episode: 'ep60', path: 'ep60/ep60.mlx-turbo.txt', sha256: sha(MLX), reason: 'only one', selectedBy: 'Claude' })
+    damage(f)
+    assert.throws(() => resolvePriorActualTranscript(f.root, f.contract('61')), /權威鏈驗不過，不退回檔名解析/u, label)
+  }
+})
+
+test('選擇時的拒絕：SHA 不符、非候選檔、已有權威（rebind 未實作）、缺理由；拒絕時什麼都不寫', (t) => {
+  const f = fixture(t)
+  f.write('ep60/ep60.mlx-turbo.txt', MLX)
+  f.write('ep60/ep60-audio-edit-filter.txt', 'filter, not transcript\n')
+  const base = { podcastDir: f.root, episode: 'ep60', reason: 'x', selectedBy: 'Claude' }
+  assert.throws(() => selectTranscript({ ...base, path: 'ep60/ep60.mlx-turbo.txt', sha256: sha('other') }), /SHA_MISMATCH/u)
+  assert.throws(() => selectTranscript({ ...base, path: 'ep60/ep60-audio-edit-filter.txt', sha256: sha('filter, not transcript\n') }), /NOT_A_CANDIDATE/u)
+  assert.throws(() => selectTranscript({ ...base, reason: ' ', path: 'ep60/ep60.mlx-turbo.txt', sha256: sha(MLX) }), /REASON_REQUIRED/u)
+  assert.deepEqual(fs.readdirSync(path.join(f.root, 'ep60')).sort(), ['ep60-audio-edit-filter.txt', 'ep60.mlx-turbo.txt'])
+  selectTranscript({ ...base, path: 'ep60/ep60.mlx-turbo.txt', sha256: sha(MLX) })
+  const before = fs.readFileSync(path.join(f.root, 'ep60/transcript-authority.json'))
+  assert.throws(() => selectTranscript({ ...base, path: 'ep60/ep60.mlx-turbo.txt', sha256: sha(MLX) }), /TRANSCRIPT_AUTHORITY_EXISTS/u)
+  assert.deepEqual(fs.readFileSync(path.join(f.root, 'ep60/transcript-authority.json')), before)
+})
+
+test('human_reviewed 只能靠綁同一 SHA 的審閱證據；證據綁別份或之後被改都不算', (t) => {
+  const f = fixture(t)
+  f.write('ep60/ep60.mlx-turbo.txt', MLX)
+  f.write('ep60/review-wrong.md', `聽校完成\nTRANSCRIPT_SHA256=${sha(MD)}\n`)
+  const base = { podcastDir: f.root, episode: 'ep60', path: 'ep60/ep60.mlx-turbo.txt', sha256: sha(MLX), reason: '聽校過', selectedBy: '奎叔' }
+  assert.throws(() => selectTranscript({ ...base, reviewEvidence: 'ep60/review-wrong.md' }), /REVIEW_EVIDENCE_UNBOUND/u)
+  assert.equal(fs.existsSync(path.join(f.root, 'ep60/transcript-selection.g1.json')), false)
+  f.write('ep60/review.md', `聽校完成\nTRANSCRIPT_SHA256=${sha(MLX)}\n`)
+  assert.equal(selectTranscript({ ...base, reviewEvidence: 'ep60/review.md' }).review_status, 'human_reviewed')
+  fs.appendFileSync(path.join(f.root, 'ep60/review.md'), '後來補一句\n')
+  assert.throws(() => readTranscriptAuthority(f.root, 'ep60'), /REVIEW_EVIDENCE_DRIFT/u)
+})
+
+test('CLI：--list 印候選；選定後印 generation 與 review_status', (t) => {
+  const f = fixture(t)
+  const here = path.dirname(new URL(import.meta.url).pathname)
+  fs.mkdirSync(path.join(f.root, 'tools/lib'), { recursive: true })
+  fs.copyFileSync(path.join(here, '../select-prior-transcript.mjs'), path.join(f.root, 'tools/select-prior-transcript.mjs'))
+  fs.copyFileSync(path.join(here, 'transcript-authority.mjs'), path.join(f.root, 'tools/lib/transcript-authority.mjs'))
+  f.write('ep60/ep60.mlx-turbo.txt', MLX)
+  const run = (...args) => spawnSync(process.execPath, [path.join(f.root, 'tools/select-prior-transcript.mjs'), 'ep60', ...args], { encoding: 'utf8' })
+  const listed = run('--list')
+  assert.equal(listed.status, 0, listed.stderr)
+  assert.equal(JSON.parse(listed.stdout).candidates[0].sha256, sha(MLX))
+  assert.equal(run('--path', 'ep60/ep60.mlx-turbo.txt', '--sha256', sha(MLX), '--reason', 'x').status, 2)
+  const chosen = run('--path', 'ep60/ep60.mlx-turbo.txt', '--sha256', sha(MLX), '--reason', '唯一一份', '--by', 'Claude')
+  assert.equal(chosen.status, 0, chosen.stderr)
+  assert.match(chosen.stdout, /generation 1，review_status=unknown/u)
+  const again = run('--path', 'ep60/ep60.mlx-turbo.txt', '--sha256', sha(MLX), '--reason', '再選', '--by', 'Claude')
+  assert.equal(again.status, 1)
+  assert.match(again.stderr, /rebind，第三步尚未實作/u)
+})

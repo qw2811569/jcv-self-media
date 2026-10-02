@@ -26,8 +26,12 @@ import {
 } from './sync-tracking-universe.mjs'
 import {
   METHOD_CANONICAL_INPUTS, VOICE_CALIBRATION_INPUTS, BOUND_METHOD_ROLES, boundMethodRolesFor,
+  PRIOR_TRANSCRIPT_BINDING_FIRST_EPISODE,
 } from './lib/bound-method-roles.mjs'
 import { hasBoundSourceFreeze, readActiveBoundMethodSnapshots } from './lib/bound-method-snapshots.mjs'
+import {
+  episodeFileNames, listTranscriptCandidates, readTranscriptAuthority, transcriptCandidateTiers,
+} from './lib/transcript-authority.mjs'
 
 export { METHOD_CANONICAL_INPUTS, VOICE_CALIBRATION_INPUTS, BOUND_METHOD_ROLES }
 
@@ -684,37 +688,35 @@ export function resolvePriorActualTranscript(podcastDir, contract) {
     }
   }
 
+  // EP61 起不再依檔名分層猜（舊註解稱 md「已校對」，實檔寫的是 ASR 初稿）：先驗明文權威，
+  // 沒有權威時同 bytes 的別名視為一份；內容不同的多份就擋下要求明確選擇（D-v2 第 4 項 metadata 第二步）。
+  const byAuthority = Number(contract.episode) >= PRIOR_TRANSCRIPT_BINDING_FIRST_EPISODE
   for (const episode of candidates) {
-    const directory = path.join(path.resolve(podcastDir), episode)
+    if (byAuthority) {
+      let authority
+      let groups
+      try {
+        authority = readTranscriptAuthority(podcastDir, episode)
+        groups = authority ? null : listTranscriptCandidates(podcastDir, episode)
+      } catch (error) {
+        fail(`prior actual transcript ${episode} 權威鏈驗不過，不退回檔名解析：${error.message}`)
+      }
+      if (authority) return authority.path
+      if (groups.length === 0) continue
+      if (groups.length === 1) return groups[0].paths[0]
+      fail(`prior actual transcript ${episode} 有 ${groups.length} 份內容不同的候選，須明確選擇（不依檔名猜）：`
+        + groups.map((group) => `${group.paths.join('＝')} sha256=${group.sha256} review_status=${group.review_status}`).join('；')
+        + `。選定：node tools/select-prior-transcript.mjs ${episode} --path <path> --sha256 <sha256> --reason <理由> --by <誰>`)
+    }
     let names
     try {
-      names = fs.readdirSync(directory).filter((name) => {
-        try {
-          const stats = fs.lstatSync(path.join(directory, name))
-          return stats.isFile() && !stats.isSymbolicLink()
-        } catch {
-          return false
-        }
-      })
+      names = episodeFileNames(podcastDir, episode)
     } catch (error) {
-      if (error.code !== 'ENOENT') fail(`prior actual transcript 無法掃描 ${episode}：${error.message}`)
-      names = []
+      fail(`prior actual transcript 無法掃描 ${episode}：${error.message}`)
     }
-
-    const upper = episode.toUpperCase()
-    const lower = episode.toLowerCase()
-    const plainEpisodeTxt = names.filter((name) => name === `${upper}.txt`)
-    const exactTranscriptTxt = names.filter((name) => name === `${upper}.逐字稿.txt`)
-    const datedPlainTxt = names.filter((name) => {
-      const lowerName = name.toLowerCase()
-      return lowerName.endsWith('.txt') && lowerName.includes(lower) &&
-        !lowerName.includes('.raw.') && !lowerName.includes('逐字稿') && !lowerName.includes('asr-prompt')
-        && !lowerName.includes('audio-edit-filter') && !lowerName.includes('script-vs-delivery')
-    })
-    const markdownTranscript = names.filter((name) => name.toLowerCase() === `${lower}-逐字稿.md`)
     const selected = firstUniqueTier(
-      // 已校對的逐字稿優先於同集多份 ASR .txt sidecar；後者不能因檔名含集號就擠掉成品。
-      [plainEpisodeTxt, exactTranscriptTxt, markdownTranscript, datedPlainTxt],
+      // EP60 以前沿用舊分層：md 排在多份 ASR .txt sidecar 前面（舊判斷，不代表 md 已人工聽校）。
+      transcriptCandidateTiers(names, episode),
       `prior actual transcript ${episode}`,
     )
     if (selected) return `${episode}/${selected}`
