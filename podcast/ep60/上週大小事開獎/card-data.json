@@ -1,0 +1,179 @@
+{
+  "schema_version": "weekly-taiwan-watch-card-data/v3",
+  "episode": "EP60",
+  "series": "大小事後來呢",
+  "window": {
+    "start": "2026-09-29",
+    "end": "2026-10-02",
+    "timezone": "Asia/Taipei"
+  },
+  "built_from": {
+    "feed_sha256": "028e9a6a7fc114affde7ee44d0270416796a1595dd24fb9ee454c6e7e9ebc26a",
+    "calendar_sha256": "ad71c677ce924bafece5f6851308e849a2cf7e0631a05c071371e3e103af27f6",
+    "editorial_sha256": "abcee97de018a6c3599756bea97db9b8e174ca9c1d28aedb396855d9a70bb18b"
+  },
+  "cover": {
+    "index": 1,
+    "role": "cover",
+    "kicker": "外資、載板、美國物價與就業",
+    "scope": "股價比較：2026-09-24(Thu) 至 2026-10-02(Fri)",
+    "date_range": "2026-09-29(Tue) 至 2026-10-02(Fri)",
+    "headline": "利率壓在5%以上，南電一週漲近兩成",
+    "box_label": "這週的取捨",
+    "question": "美國物價與製造業訂單都在升溫，十年期衝到5.29%。外資只賣一天就連買三天，買了什麼？",
+    "footer_left": "台灣事件 × 1",
+    "footer_right": "全球事件 × 2｜收盤截至 2026-10-02(Fri)",
+    "events": [
+      {
+        "date_label": "2026-09-29(Tue) 至 2026-09-30(Wed)",
+        "market_label": "台灣",
+        "title": "連假後外資與載板",
+        "lens_label": "外資",
+        "lens_text": "九月二十九日賣超625.8億，之後三天買回；四天合計仍賣超71.7億。"
+      },
+      {
+        "date_label": "2026-09-30(Wed)",
+        "market_label": "全球",
+        "title": "美國八月 PCE 物價",
+        "lens_label": "年增",
+        "lens_text": "整體3.4%、核心3.0%，都還在聯準會目標2%之上。"
+      },
+      {
+        "date_label": "2026-10-01(Thu) 至 2026-10-02(Fri)",
+        "market_label": "全球",
+        "title": "美國九月 ISM 與就業報告",
+        "lens_label": "製造業",
+        "lens_text": "新訂單53.7升到55.3、賣價71.1跳到77.9；總指數54.5，略低於八月。"
+      }
+    ]
+  },
+  "cards": [
+    {
+      "index": 2,
+      "role": "review-1",
+      "event_id": "taiwan-reopen-20260929",
+      "evidence_claim_ids": [
+        "taiwan-reopen-result"
+      ],
+      "market": "taiwan",
+      "section": "review",
+      "date_label": "2026-09-29(Tue) 至 2026-09-30(Wed)",
+      "time_label": null,
+      "title": "連假後外資與載板",
+      "headline": "外資只賣一天，載板漲近兩成",
+      "fact": "外資九月二十九日賣超六百多億，九月三十日起連三天買回；南電（8046）、欣興、景碩這週外資都買超。",
+      "box_label": "消息之後",
+      "watch": "外資賣一天後連買三天，載板三家這週都獲外資買超；液冷卻往下走。",
+      "details": [
+        {
+          "label": "外資",
+          "text": "九月二十九日賣超625.8億，之後三天買回；四天合計仍賣超71.7億。"
+        },
+        {
+          "label": "三條線",
+          "text": "載板南電漲17.7%、欣興10.1%、景碩9.1%；液冷雙鴻跌12.0%；電源台達電跌1.3%。"
+        },
+        {
+          "label": "目前判斷",
+          "text": "三條線各走各的；利率只決定新錢放多少，不再一起升降級。"
+        },
+        {
+          "label": "下一個檢查點",
+          "text": "九月營收待公布；檢查線欣興170億、南電54億、景碩47億，十月十二日再核對。"
+        }
+      ],
+      "uncertainty": null,
+      "source_labels": [
+        "官方：證交所／櫃買中心",
+        "交叉：中央社／FinMind"
+      ],
+      "footer_note": null,
+      "tone": "light"
+    },
+    {
+      "index": 3,
+      "role": "review-2",
+      "event_id": "us-pce-august-20260930",
+      "evidence_claim_ids": [
+        "us-pce-august-result"
+      ],
+      "market": "global",
+      "section": "review",
+      "date_label": "2026-09-30(Wed)",
+      "time_label": null,
+      "title": "美國八月 PCE 物價",
+      "headline": "八月物價又加速，月增0.3%",
+      "fact": "八月 PCE 物價月增0.3%，七月修正後0.1%；核心月增0.2%，七月0.1%。十年期公債殖利率九月三十日收5.29%。",
+      "box_label": "消息之後",
+      "watch": "整體、核心都比七月快，聯準會降息更難；台股這次卻沒被打下去。",
+      "details": [
+        {
+          "label": "年增",
+          "text": "整體3.4%、核心3.0%，都還在聯準會目標2%之上。"
+        },
+        {
+          "label": "台股反應",
+          "text": "十年期收5.29%；隔天加權仍漲413點創新高。"
+        },
+        {
+          "label": "目前判斷",
+          "text": "利率高檔成常態；台股照獲利選股，載板漲、液冷跌。"
+        },
+        {
+          "label": "下一個檢查點",
+          "text": "十月十四日美國九月CPI。"
+        }
+      ],
+      "uncertainty": null,
+      "source_labels": [
+        "官方：美國經濟分析局／聯準會／美國財政部／證交所",
+        "交叉：Wichita Liberty／中央社"
+      ],
+      "footer_note": null,
+      "tone": "light"
+    },
+    {
+      "index": 4,
+      "role": "review-3",
+      "event_id": "us-ism-september-20261001",
+      "evidence_claim_ids": [
+        "us-ism-september-result",
+        "us-jobs-september-result"
+      ],
+      "market": "global",
+      "section": "review",
+      "date_label": "2026-10-01(Thu) 至 2026-10-02(Fri)",
+      "time_label": null,
+      "title": "美國九月 ISM 與就業報告",
+      "headline": "訂單與賣價升溫，就業卻冷掉",
+      "fact": "九月 ISM 新訂單55.3、物價77.9，都高於八月；十月二日九月非農只增2.9萬人，失業率4.2%。",
+      "box_label": "消息之後",
+      "watch": "製造業新訂單與賣價都上升，就業卻突然冷掉；報告一出，美債殖利率回落。",
+      "details": [
+        {
+          "label": "製造業",
+          "text": "新訂單53.7升到55.3、賣價71.1跳到77.9；總指數54.5，略低於八月。"
+        },
+        {
+          "label": "就業",
+          "text": "預期增8.4萬，實際2.9萬；七、八月合計下修6萬人。"
+        },
+        {
+          "label": "目前判斷",
+          "text": "物價熱、就業冷，聯準會兩難；利率較可能留在高檔，往上衝的壓力減輕。"
+        },
+        {
+          "label": "下一個檢查點",
+          "text": "十月五日台股反應；十月八日凌晨聯準會九月會議紀錄。"
+        }
+      ],
+      "uncertainty": null,
+      "source_labels": [
+        "官方：ISM／美國勞工統計局／聯準會",
+        "交叉：PR Newswire／FXStreet／CNBC"
+      ],
+      "footer_note": null,
+      "tone": "dark"
+    }
+  ]
+}
