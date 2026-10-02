@@ -499,8 +499,25 @@ function verifyProofRef(ref, errors) {
   }
 }
 
-// 回傳 null 表示出處合法；否則回傳錯誤訊息。只檢查出處種類與時間欄位，來源檔雜湊另驗。
-function q2PublicationProvenanceError(baseline) {
+const Q2_V2_BASELINE_FIELDS = [
+  'publication_provenance_contract', 'source_episode', 'source_selection_week_end', 'source_selection_week_end_label',
+  'source_published_calls_path', 'source_published_calls_sha256', 'source_scan_path', 'source_scan_sha256',
+  'source_publication_evidence', 'source_published_at', 'source_owner_confirmation_recorded_at',
+  'source_publication_proof_refs', 'public_q2_stock_ids',
+].sort()
+const taipeiDay = (iso) => new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Taipei' }).format(new Date(iso))
+// 與 scan_biaotai.py canonical_proof_refs 同序：(path, role, sha256, bytes) 嚴格遞增＝已排序且不重複。
+const refKeyLess = (a, b) => {
+  for (const key of ['path', 'role', 'sha256']) {
+    if (a[key] !== b[key]) return a[key] < b[key]
+  }
+  return a.bytes < b.bytes
+}
+
+// 回傳 null 表示出處合法；否則回傳錯誤訊息。只檢查出處種類、時間與 refs 組成，來源檔雜湊另驗。
+// 與 scan_biaotai.py 的 validate_q2_publication_evidence 同一份語義（Codex R10 H6：同日／未來確認、
+// 重複或亂序 refs、未定義欄位，這裡原本都放行）。selectionDay 是 scan 本期選擇日（YYYY-MM-DD）。
+function q2PublicationProvenanceError(baseline, selectionDay) {
   if (!Object.hasOwn(baseline, 'publication_provenance_contract')) {
     return typeof baseline.source_published_at === 'string' && baseline.source_published_at.length > 0
       ? null
@@ -508,6 +525,9 @@ function q2PublicationProvenanceError(baseline) {
   }
   if (baseline.publication_provenance_contract !== Q2_PUBLICATION_PROVENANCE_CONTRACT) {
     return `q2_entry_baseline 出處契約版本不明：${String(baseline.publication_provenance_contract)}`
+  }
+  if (Object.keys(baseline).sort().join(',') !== Q2_V2_BASELINE_FIELDS.join(',')) {
+    return 'q2_entry_baseline 欄位集合與 v2 契約不符（缺欄位或有未定義欄位）'
   }
   const evidence = baseline.source_publication_evidence
   const refs = baseline.source_publication_proof_refs
@@ -524,11 +544,18 @@ function q2PublicationProvenanceError(baseline) {
   if (typeof recordedAt !== 'string' || !/(Z|[+-]\d{2}:\d{2})$/.test(recordedAt) || Number.isNaN(Date.parse(recordedAt))) {
     return 'q2_entry_baseline source_owner_confirmation_recorded_at 須是帶時區的 ISO datetime'
   }
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(selectionDay ?? '') || !(taipeiDay(recordedAt) < selectionDay)) {
+    return 'q2_entry_baseline 本人確認必須嚴格早於本期選擇日（Asia/Taipei）'
+  }
+  if (refs.some((ref, index) => index > 0 && !refKeyLess(refs[index - 1], ref))) {
+    return 'q2_entry_baseline source_publication_proof_refs 必須排序且去重'
+  }
   const roles = refs.map((ref) => ref?.role)
   const count = (role) => roles.filter((value) => value === role).length
+  const distinctAssets = new Set(refs.filter((ref) => ref?.role === 'card_asset').map((ref) => ref.path)).size
   if (evidence === 'owner_confirmed_exact_ledger'
     ? roles.length !== 1 || count('owner_confirmation') !== 1
-    : count('owner_confirmation') !== 1 || count('card_html') !== 1 || count('card_asset') < 4) {
+    : count('owner_confirmation') !== 1 || count('card_html') !== 1 || distinctAssets < 4) {
     return `q2_entry_baseline ${evidence} 的 proof refs 組成不合法`
   }
   return null
@@ -654,6 +681,7 @@ if (scan.metadata?.episode === 46 &&
 }
 
 const q2Baseline = scan.q2_entry_baseline
+const q2SelectionDay = datePrefix(scan.metadata?.selection_slot_date ?? scan.metadata?.selection_week_end)
 if (!q2Baseline ||
     typeof q2Baseline.source_episode !== 'string' ||
     !/^\d{4}-\d{2}-\d{2}$/.test(q2Baseline.source_selection_week_end ?? '') ||
@@ -664,8 +692,8 @@ if (!q2Baseline ||
     typeof q2Baseline.source_scan_path !== 'string' ||
     !Array.isArray(q2Baseline.public_q2_stock_ids)) {
   errors.push('q2_entry_baseline 缺正式 published calls／source scan provenance')
-} else if (q2PublicationProvenanceError(q2Baseline)) {
-  errors.push(q2PublicationProvenanceError(q2Baseline))
+} else if (q2PublicationProvenanceError(q2Baseline, q2SelectionDay)) {
+  errors.push(q2PublicationProvenanceError(q2Baseline, q2SelectionDay))
 } else {
   for (const ref of q2Baseline.source_publication_proof_refs ?? []) verifyProofRef(ref, errors)
   verifyBaselineSourceHash(

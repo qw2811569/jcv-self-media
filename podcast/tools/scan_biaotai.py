@@ -3272,6 +3272,19 @@ def owner_publication_confirmation(
     }
 
 
+class PublishedCalls(list):
+    """Quadrant call rows plus the identity of every published population.
+
+    A published ledger with zero valid quadrant rows still defines which episode
+    is the latest public one. Rows alone lose it, and the Q2 baseline then falls
+    back to an older episode's seats (Codex R10 H5).
+    """
+
+    def __init__(self, rows: Iterable[dict[str, Any]] = (), populations: list[dict[str, Any]] | None = None):
+        super().__init__(rows)
+        self.populations = list(populations or [])
+
+
 def load_published_call_ledger(
     podcast_dir: Path,
     *,
@@ -3304,6 +3317,7 @@ def load_published_call_ledger(
 
     input_hashes: dict[str, str] = {}
     calls: list[dict[str, Any]] = []
+    populations: list[dict[str, Any]] = []
     for path in sorted(podcast_dir.glob("ep*/published-calls.json")):
         try:
             payload = json.loads(path.read_text(encoding="utf-8"))
@@ -3392,6 +3406,23 @@ def load_published_call_ledger(
         input_hashes[source_scan_path] = source_scan_sha256
         if owner_proof:
             input_hashes.update(owner_proof["hashes"])
+        populations.append({
+            "episode": payload.get("episode"),
+            "selection_week_end": selection_end.isoformat(),
+            "formally_published": formally_published,
+            "ledger_path": ledger_path,
+            "ledger_sha256": ledger_sha256,
+            "source_scan_path": source_scan_path,
+            "source_scan_sha256": source_scan_sha256,
+            "published_at": published_at,
+            "publication_evidence": (
+                "published_at"
+                if published_at
+                else owner_proof["kind"] if owner_proof else "legacy_migration_ep38"
+            ),
+            "owner_confirmation_recorded_at": owner_proof["recorded_at"] if owner_proof else None,
+            "publication_proof_refs": owner_proof["refs"] if owner_proof else [],
+        })
 
         for row in payload.get("calls", []):
             quadrant = row.get("quadrant")
@@ -3425,7 +3456,7 @@ def load_published_call_ledger(
                 "source_scan_path": source_scan_path,
                 "source_scan_sha256": source_scan_sha256,
             })
-    return calls, input_hashes
+    return PublishedCalls(calls, populations), input_hashes
 
 
 def latest_prior_published_q2_baseline(
@@ -3443,17 +3474,22 @@ def latest_prior_published_q2_baseline(
     says which kind of evidence it rests on; source_published_at is set only by a
     real timestamp and is null for owner-confirmed sources.
     """
+    # 從已公開母體的身分挑最新一集，再取該集的 Q2 列；最新一集即使沒有任何象限列，也是它（Q2=[]），
+    # 不能因為「沒有列」就退回更舊、有 Q2 的那一集（Codex R10 H5）。
+    populations = getattr(published_calls, "populations", None)
+    if populations is None:
+        raise DataAbort("Q2 baseline 需要 load_published_call_ledger 輸出的已公開母體身分（populations）")
     prior: list[tuple[date, dict[str, Any]]] = []
-    for call in published_calls:
-        if call.get("formally_published") is not True:
+    for population in populations:
+        if population.get("formally_published") is not True:
             continue
         try:
-            call_week_end = date.fromisoformat(str(call["selection_week_end"])[:10])
+            population_week_end = date.fromisoformat(str(population["selection_week_end"])[:10])
         except (KeyError, ValueError) as exc:
-            raise DataAbort(f"published call selection_week_end 不合法：{call}") from exc
-        if call_week_end >= selection_week_end:
+            raise DataAbort(f"published population selection_week_end 不合法：{population}") from exc
+        if population_week_end >= selection_week_end:
             continue
-        prior.append((call_week_end, call))
+        prior.append((population_week_end, population))
     if not prior:
         return {
             "publication_provenance_contract": Q2_PUBLICATION_PROVENANCE_CONTRACT,
@@ -3472,7 +3508,7 @@ def latest_prior_published_q2_baseline(
         }
 
     latest_week_end = max(day for day, _ in prior)
-    latest_calls = [call for day, call in prior if day == latest_week_end]
+    latest_calls = [population for day, population in prior if day == latest_week_end]
     provenance_keys = {
         (
             str(call.get("episode") or ""),
@@ -3535,8 +3571,10 @@ def latest_prior_published_q2_baseline(
         "source_publication_proof_refs": refs,
         "public_q2_stock_ids": sorted({
             str(call["stock_id"])
-            for call in latest_calls
-            if call.get("quadrant") == 2
+            for call in published_calls
+            if call.get("ledger_path") == ledger_path
+            and call.get("formally_published") is True
+            and call.get("quadrant") == 2
         }),
     }
 
@@ -4790,6 +4828,12 @@ def verify_q2_entry_baseline_provenance(
     in. This re-derives the baseline from the podcast root at append time,
     requires the record to match it field by field, requires every loader hash
     in input_hashes, and re-hashes each proof ref inside the root (no symlinks).
+
+    Trust boundary (Codex R10): this rejects a baseline that disagrees with the
+    current root. It does not independently prove that an owner confirmation
+    file in that root came from the owner, or that a card was really posted;
+    a forged confirmation committed to the root would pass. Those need a trusted
+    ingest or an independent review authority, which this check is not.
     """
     week_end = date.fromisoformat(str(record["selection_week_end"]))
     calls, hashes = load_published_call_ledger(podcast_dir, selection_week_end=week_end)

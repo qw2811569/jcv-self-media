@@ -1729,6 +1729,46 @@ class PublishedQ2BaselineTests(unittest.TestCase):
             self.assertEqual(baseline["source_publication_evidence"], "published_at")
 
 
+    def test_h5_latest_published_population_with_no_quadrant_rows_still_defines_the_source(self) -> None:
+        # Codex R10 H5：最新已公開集 calls=[]（或全是非象限列）時，baseline 是它、Q2=[]，不得退回 EP44 的 3017。
+        for label, rows in {
+            "calls 空": [],
+            "全是非象限列": [{"call_id": "EP48-x", "code": "2330", "card_role": "events", "quadrant": None}],
+        }.items():
+            with self.subTest(label), tempfile.TemporaryDirectory(prefix="q2-h5-") as raw:
+                podcast_dir = Path(raw) / "podcast"
+                self.write_episode(podcast_dir, 44, published_at="2026-08-14 05:31:31",
+                    scan_week_end="2026-08-07", calls=[("3017", 2)], issued_at="2026-08-08")
+                self.write_episode(podcast_dir, 48, published_at="2026-08-21 05:00:00",
+                    scan_week_end="2026-08-14", calls=[], issued_at="2026-08-15")
+                ledger = podcast_dir / "ep48/published-calls.json"
+                value = json.loads(ledger.read_text(encoding="utf-8"))
+                value["calls"] = rows
+                ledger.write_text(json.dumps(value), encoding="utf-8")
+                baseline, record = self.baseline_and_record(podcast_dir, date(2026, 8, 21), 50)
+                self.assertEqual(baseline["source_episode"], "EP48", label)
+                self.assertEqual(baseline["public_q2_stock_ids"], [], label)
+                self.assertEqual(baseline["source_published_calls_path"], "podcast/ep48/published-calls.json", label)
+                SCAN.validate_policy_week_record(record)
+                ledger_path = Path(raw) / "policy.jsonl"
+                self.assertEqual(SCAN.append_policy_week_record(ledger_path, record, podcast_dir=podcast_dir), "appended_valid")
+
+    def test_h5_two_published_populations_in_the_same_latest_week_abort(self) -> None:
+        with tempfile.TemporaryDirectory(prefix="q2-h5-conflict-") as raw:
+            podcast_dir = Path(raw) / "podcast"
+            self.write_episode(podcast_dir, 48, published_at="2026-08-21 05:00:00",
+                scan_week_end="2026-08-14", calls=[], issued_at="2026-08-15")
+            self.write_episode(podcast_dir, 49, published_at="2026-08-21 06:00:00",
+                scan_week_end="2026-08-14", calls=[("3017", 2)], issued_at="2026-08-15")
+            calls, _ = SCAN.load_published_call_ledger(podcast_dir, selection_week_end=date(2026, 8, 21))
+            with self.assertRaisesRegex(SCAN.DataAbort, "同一個前期 selection week 有多個已公開 episode"):
+                SCAN.latest_prior_published_q2_baseline(calls, selection_week_end=date(2026, 8, 21))
+
+    def test_h5_resolver_refuses_plain_rows_without_population_identities(self) -> None:
+        with self.assertRaisesRegex(SCAN.DataAbort, "populations"):
+            SCAN.latest_prior_published_q2_baseline([], selection_week_end=date(2026, 8, 21))
+
+
 class QuadrantEvaluationTests(unittest.TestCase):
     def evaluate_34(self, **overrides: object) -> dict:
         values = {

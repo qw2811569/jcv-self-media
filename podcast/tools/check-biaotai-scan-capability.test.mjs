@@ -1378,6 +1378,8 @@ function v2Baseline(payload, evidence) {
     : [proofRef('owner_confirmation', 'ep44/published-calls.json'), proofRef('card_html', 'ep44/biaotai-scan.json'),
       proofRef('card_asset', 'ep46/biaotai-scan.json'), proofRef('card_asset', 'ep46/published-calls.json'),
       proofRef('card_asset', 'episode-registry.json'), proofRef('card_asset', 'tools/biaotai-policy-ledger.jsonl')]
+  // 與 scan_biaotai.py canonical_proof_refs 同序：(path, role, sha256, bytes)。
+  refs.sort((a, b) => (a.path < b.path ? -1 : a.path > b.path ? 1 : a.role < b.role ? -1 : a.role > b.role ? 1 : 0))
   return { ...base, source_publication_evidence: evidence, source_published_at: null,
     source_owner_confirmation_recorded_at: '2026-08-10T09:00:00+00:00', source_publication_proof_refs: refs }
 }
@@ -1398,9 +1400,31 @@ test('Q2 出處 v2：確認時間冒充發布時間、缺時區、版本不明�
     版本不明: [(b) => { b.publication_provenance_contract = 'q2-publication-provenance/v3' }, /出處契約版本不明/],
     組成不對: [(b) => { b.source_publication_proof_refs = b.source_publication_proof_refs.slice(0, 2) }, /proof refs 組成不合法/],
     出處種類不明: [(b) => { b.source_publication_evidence = 'owner_said_so' }, /source_publication_evidence 不合法/],
-    證據檔雜湊不符: [(b) => { b.source_publication_proof_refs[0].sha256 = 'c'.repeat(64) }, /Q2 baseline proof owner_confirmation source hash 不一致/],
+    證據檔雜湊不符: [(b) => { b.source_publication_proof_refs[0].sha256 = 'c'.repeat(64) }, /Q2 baseline proof (owner_confirmation|card_html|card_asset) source hash 不一致/],
     證據檔大小不符: [(b) => { b.source_publication_proof_refs[0].bytes += 1 }, /bytes 不一致/],
     證據路徑越界: [(b) => { b.source_publication_proof_refs[0].path = 'podcast/../secret.json' }, /proof ref 形狀不合法/],
+  }
+  for (const [label, [mutate, message]] of Object.entries(cases)) {
+    const payload = fixture()
+    payload.q2_entry_baseline = v2Baseline(payload, 'owner_confirmed_reviewed_post')
+    mutate(payload.q2_entry_baseline)
+    const child = run(t, payload)
+    assert.equal(child.status, 1, `${label} 應 fail-closed\n${child.stderr}`)
+    assert.match(child.stderr, message, label)
+  }
+})
+
+test('Q2 出處 v2（Codex R10 H6）：同日／未來確認、重複卡圖、refs 反序、多一個欄位都 fail-closed，與 Python 同語義', (t) => {
+  const cases = {
+    同日確認: [(b) => { b.source_owner_confirmation_recorded_at = '2026-08-14T01:00:00+08:00' }, /嚴格早於本期選擇日/],
+    未來確認: [(b) => { b.source_owner_confirmation_recorded_at = '2026-08-15T09:00:00+08:00' }, /嚴格早於本期選擇日/],
+    同一張卡圖重複四次: [(b) => {
+      const asset = b.source_publication_proof_refs.find((ref) => ref.role === 'card_asset')
+      b.source_publication_proof_refs = [...b.source_publication_proof_refs.filter((ref) => ref.role !== 'card_asset'), asset, asset, asset, asset]
+        .sort((x, y) => (x.path < y.path ? -1 : x.path > y.path ? 1 : x.role < y.role ? -1 : x.role > y.role ? 1 : 0))
+    }, /排序且去重|組成不合法/],
+    refs反序: [(b) => { b.source_publication_proof_refs.reverse() }, /排序且去重/],
+    多一個欄位: [(b) => { b.source_extra = 'x' }, /欄位集合與 v2 契約不符/],
   }
   for (const [label, [mutate, message]] of Object.entries(cases)) {
     const payload = fixture()
