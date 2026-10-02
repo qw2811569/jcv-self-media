@@ -8,9 +8,9 @@
     "timezone": "Asia/Taipei"
   },
   "built_from": {
-    "feed_sha256": "25bccd8a90d303eafa6e57716c16229a9baafc8d19b76bcd2d41e7762b8565d8",
-    "calendar_sha256": "ab695fdb81cb4be2d164f0d047041baefc57630abcb2bfa3cbfbf84bdc352f16",
-    "editorial_sha256": "d4c4adb9dc836ea1879a580dd67271972eb341c277475e841993e3b3e731cf4b"
+    "feed_sha256": "222fa801be68e8ff4788fd3a056b034ffd72b49472b52efafb7bd16f4371a2fa",
+    "calendar_sha256": "9f0104b8a13fc9cf6ecffc655a3e6f76e9508c481fa80edc54beda48877414cd",
+    "editorial_sha256": "ab9525073f0a2b08701669da13914909c8ca6e98c6f50895fddf424f43826511"
   },
   "cover": {
     "index": 1,
@@ -43,7 +43,7 @@
         "market_label": "全球",
         "title": "聯準會九月會議紀錄",
         "lens_label": "公布時間",
-        "lens_text": "美東十月七日下午兩點，台股十月八日開盤就反應。"
+        "lens_text": "預計美東十月七日下午兩點，台股最快十月八日反應。"
       }
     ]
   },
@@ -72,7 +72,7 @@
         },
         {
           "label": "站上",
-          "text": "站上檢查線又往上跳一階，代表漲價還在加速，股價才撐得住。"
+          "text": "站上檢查線又往上跳一階，營收才接得上這段漲幅。"
         },
         {
           "label": "跌破",
@@ -142,16 +142,16 @@
       "market": "global",
       "section": "preview",
       "date_label": "2026-10-08(Thu)",
-      "time_label": "台灣時間 02:00 聯準會九月會議紀錄",
+      "time_label": null,
       "title": "聯準會九月會議紀錄",
       "headline": "聯準會紀錄，還在談升息嗎？",
-      "fact": "聯準會九月十六日升息一碼到3.75%至4%；會議紀錄於決策後三週公布，台北時間十月八日凌晨。",
+      "fact": "聯準會九月十六日升息一碼到3.75%至4%；會議紀錄依例在決策後三週公布，預計台北時間十月八日凌晨。",
       "box_label": "重點看什麼",
       "watch": "九月十六日升息一碼後，十年期一度到5.29%；紀錄若還在討論升息，5.3%是警戒線。",
       "details": [
         {
           "label": "公布時間",
-          "text": "美東十月七日下午兩點，台股十月八日開盤就反應。"
+          "text": "預計美東十月七日下午兩點，台股最快十月八日反應。"
         },
         {
           "label": "十年期",
@@ -166,7 +166,7 @@
           "text": "十年期衝過5.3%、外資又連兩天賣，載板、被動元件的漲勢要重看。"
         }
       ],
-      "uncertainty": null,
+      "uncertainty": "官方行事曆尚未列出本次紀錄公布日；依「決策後三週」與前次美東下午兩點推算。",
       "source_labels": [
         "官方：聯準會／美國財政部／美國勞工統計局",
         "交叉：CNBC"

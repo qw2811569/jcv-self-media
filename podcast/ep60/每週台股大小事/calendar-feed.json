@@ -348,19 +348,14 @@
       "market": "global",
       "category": "policy",
       "local_date": "2026-10-08",
-      "time_precision": "exact",
-      "milestones": [
-        {
-          "label": "聯準會九月會議紀錄",
-          "starts_at": "2026-10-08T02:00:00+08:00"
-        }
-      ],
+      "time_precision": "unannounced",
+      "milestones": [],
       "title": "聯準會九月會議紀錄",
-      "fact": "聯準會九月十六日升息一碼到3.75%至4%；會議紀錄於決策後三週公布，台北時間十月八日凌晨。",
+      "fact": "聯準會九月十六日升息一碼到3.75%至4%；會議紀錄依例在決策後三週公布，預計台北時間十月八日凌晨。",
       "entity_names": [
         "聯準會"
       ],
-      "uncertainty": null,
+      "uncertainty": "官方行事曆尚未列出本次紀錄公布日；依「決策後三週」與前次美東下午兩點推算。",
       "evidence_groups": [
         {
           "claim_id": "fomc-minutes",

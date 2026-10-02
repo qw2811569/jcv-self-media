@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "episode": 60,
+  "slot": "fri",
+  "artifacts": {
+    "draft": "draft.md",
+    "title_and_description": "title-and-description.md",
+    "research": "research.md",
+    "rundown": "rundown.md",
+    "biaotai_scan": "biaotai-scan.json",
+    "frozen_calls": "frozen-calls.json",
+    "friday_carousel": {
+      "source_html": "下週族群風向/EP60-下週族群風向.html",
+      "cover": "下週族群風向/EP60-下週族群風向-01-封面.png",
+      "reveal": "下週族群風向/EP60-下週族群風向-02-上週開獎.png",
+      "matrix": "下週族群風向/EP60-下週族群風向-03-籌碼矩陣.png",
+      "ranking": "下週族群風向/EP60-下週族群風向-04-排行.png"
+    },
+    "market_pack": "market-pack.json",
+    "weekly_taiwan_watch": {
+      "feed": "每週台股大小事/calendar-feed.json",
+      "calendar": "每週台股大小事/calendar.json",
+      "editorial": "每週台股大小事/editorial.json",
+      "card_data": "每週台股大小事/card-data.json",
+      "html": "每週台股大小事/EP60-每週台股大小事.html",
+      "cards": {
+        "cover": "每週台股大小事/EP60-每週台股大小事-01-cover.png",
+        "preview-1": "每週台股大小事/EP60-每週台股大小事-02-preview-1.png",
+        "preview-2": "每週台股大小事/EP60-每週台股大小事-03-preview-2.png",
+        "preview-3": "每週台股大小事/EP60-每週台股大小事-04-preview-3.png"
+      }
+    },
+    "weekly_event_review": {
+      "feed": "上週大小事開獎/calendar-feed.json",
+      "calendar": "上週大小事開獎/calendar.json",
+      "editorial": "上週大小事開獎/editorial.json",
+      "card_data": "上週大小事開獎/card-data.json",
+      "html": "上週大小事開獎/EP60-上週大小事開獎.html",
+      "cards": {
+        "cover": "上週大小事開獎/EP60-上週大小事開獎-01-cover.png",
+        "review-1": "上週大小事開獎/EP60-上週大小事開獎-02-review-1.png",
+        "review-2": "上週大小事開獎/EP60-上週大小事開獎-03-review-2.png",
+        "review-3": "上週大小事開獎/EP60-上週大小事開獎-04-review-3.png"
+      }
+    }
+  },
+  "contract_ref": {
+    "episode": "ep60",
+    "slot_type": "fri",
+    "type_sha256": "5593041fe7ee9486e938a9c7f109029dab43cc5d57dab8cc1d2f90268f1ea150",
+    "registry_sha256": "c9e71642231d6ad43622cb863842c41175e1fcc102a468cb958fb5f86e1033f4"
+  }
+}

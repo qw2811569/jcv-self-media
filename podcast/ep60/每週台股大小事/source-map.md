@@ -12,6 +12,7 @@
 
 - 營收：`raw/twse-t187ap05-L.json`（證交所 OpenData t187ap05_L，資料年月 11508），FinMind `raw/finmind-monthrevenue-abf-2026.json` 交叉核對。
 - 9/24→10/2 收盤：南電 1240→1460（+17.7%）、欣興 1185→1305（+10.1%）、景碩 962→1050（+9.1%）。上市收盤 `data/raw/e8dafc437317a5a456c7ddf9e19dd63f3075f00d0dd17db5536e041784d4ff30.json`（9/24）、`data/raw/c31b468c3d4a8ef404ba8332d5c3a9bf649ae5278269a2db9f1331fd8c8d73f2.json`（10/2）。
+- 卡面判讀：錄音說「站上檢查線又往上跳一階，代表漲價還在加速」。總營收高也可能來自量、產品組合或匯率，原件不足以判定漲價，卡面改寫成「營收才接得上這段漲幅」（Codex R6 REVISE）。
 - 申報期限：《上市公司資訊申報作業辦法》第 3 條第 5 款「每月十日前申報上月份營業額資料」（`raw/twse-reg-FL007250-art3.html`，修正日期 115-01-15）；投保中心文章交叉（`raw/sfipc-monthly-revenue.html`）。條文沒有遇假日順延的寫法，所以卡面**不寫**「最晚 10/12 出齊」，只寫可驗證的休市事實。
 - 休市：`raw/twse-holiday-schedule-2026.json`：10/9「國慶日為10月10日適逢星期六，於10月9日（星期五）補假」、10/10 國慶日。
 
@@ -26,7 +27,7 @@
 ## 卡④　聯準會九月會議紀錄
 
 - 9/16 決議：`raw/fed-fomc-statement-20260916.html`「raise the target range … by 1/4 percentage point to 3-3/4 to 4 percent」，12–0；CNBC 交叉 `raw/cnbc-fed-decision-20260916.html`。
-- 公布時刻：`raw/fed-fomc-calendar-2026.html`「minutes … are released three weeks after the date of the policy decision」→ 9/16 + 21 天 = 美東 10/7；`raw/fed-minutes-release-20260819.html` 前一次紀錄「For release at 2:00 p.m. EDT」→ 台北 10/8 02:00。這是依官方規則與前例推算，聯準會行事曆尚未列出本次紀錄的發布日。
+- 公布時刻：`raw/fed-fomc-calendar-2026.html`「minutes … are released three weeks after the date of the policy decision」→ 9/16 + 21 天 = 美東 10/7；`raw/fed-minutes-release-20260819.html` 前一次紀錄「For release at 2:00 p.m. EDT」→ 台北 10/8 02:00。這是依官方規則與前例推算，聯準會行事曆尚未列出本次紀錄的發布日。卡面因此用 `time_precision: unannounced` 並寫「預計」，不印確定時刻（Codex R6 REVISE）。
 - 十年期：`raw/treasury-par-yield-2026.csv` 欄 `10 Yr`：9/29 5.26、9/30 5.29、10/1 5.24；9/16 起最高為 9/30 的 5.29。
 - 就業：`raw/bls-api-ces-lns-2026.json`（CES0000000001、LNS14000000）9 月非農 +2.9 萬、失業率 4.2%；CNBC `raw/cnbc-jobs-sep-2026.html`。
 

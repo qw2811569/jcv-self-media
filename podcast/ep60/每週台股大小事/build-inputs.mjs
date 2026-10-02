@@ -120,11 +120,11 @@ const events = [
   },
   {
     event_id: 'us-fomc-minutes-20261008', event_type: 'single', market: 'global', category: 'policy',
-    local_date: '2026-10-08', time_precision: 'exact',
-    milestones: [{ label: '聯準會九月會議紀錄', starts_at: '2026-10-08T02:00:00+08:00' }],
+    local_date: '2026-10-08', time_precision: 'unannounced', milestones: [],
     title: '聯準會九月會議紀錄',
-    fact: '聯準會九月十六日升息一碼到3.75%至4%；會議紀錄於決策後三週公布，台北時間十月八日凌晨。',
-    entity_names: ['聯準會'], uncertainty: null,
+    fact: '聯準會九月十六日升息一碼到3.75%至4%；會議紀錄依例在決策後三週公布，預計台北時間十月八日凌晨。',
+    entity_names: ['聯準會'],
+    uncertainty: '官方行事曆尚未列出本次紀錄公布日；依「決策後三週」與前次美東下午兩點推算。',
     evidence_groups: [{ claim_id: 'fomc-minutes', source_ids: ['fed-fomc-calendar-2026', 'fed-minutes-release-20260819', 'fed-fomc-statement-20260916', 'cnbc-fed-decision-20260916', 'treasury-par-yield-2026', 'bls-api-empsit-sep-2026'] }],
   },
 ];
@@ -168,7 +168,7 @@ const editorial = {
       supporting_event_ids: [],
     }, [
       ['檢查線', '欣興170億、南電54億、景碩47億，是各自七、八月平均。'],
-      ['站上', '站上檢查線又往上跳一階，代表漲價還在加速，股價才撐得住。'],
+      ['站上', '站上檢查線又往上跳一階，營收才接得上這段漲幅。'],
       ['跌破', '掉到線下、外資又連續賣，就轉保守。'],
       ['時間差', '九日、十日才公布的，要到十月十二日（週一）才反應。'],
     ]),
@@ -188,7 +188,7 @@ const editorial = {
       watch: '九月十六日升息一碼後，十年期一度到5.29%；紀錄若還在討論升息，5.3%是警戒線。',
       supporting_event_ids: [],
     }, [
-      ['公布時間', '美東十月七日下午兩點，台股十月八日開盤就反應。'],
+      ['公布時間', '預計美東十月七日下午兩點，台股最快十月八日反應。'],
       ['十年期', '九月三十日5.29%、十月一日5.24%。'],
       ['就業', '九月非農只增2.9萬人，失業率升到4.2%。'],
       ['台股連動', '十年期衝過5.3%、外資又連兩天賣，載板、被動元件的漲勢要重看。'],
