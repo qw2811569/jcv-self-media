@@ -1,0 +1,244 @@
+{
+  "episode": "EP58",
+  "issued_at": "2026-09-26",
+  "card_source": "ep58/下週族群風向/EP58-下週族群風向.html",
+  "card_html_sha256": "0fcceb4b4fa4fed16b8b443265e5cfb10323428a1e4480b570f629c0531618a7",
+  "forecast_role_policy": "quadrants-v2",
+  "scoring_basis": "計分只算卡④點名的正式預測；證據頁只補理由，卡③只回顧已發生的籌碼，都不會多算一檔。",
+  "benchmark": "profile-specific：①研究主線採週一開盤→週五收盤絕對總報酬；②③④依各自 contract profile",
+  "window": {
+    "start": "2026-09-29",
+    "end": "2026-10-02",
+    "source": "卡④觀察週"
+  },
+  "reveal_episode": null,
+  "published_at": null,
+  "published_urls": [],
+  "published_versions": [],
+  "assets": [
+    {
+      "file": "EP58-下週族群風向-01-封面.png",
+      "sha256": "b9e32d8559e1337f87d8f7fe68f02f2ae1422091d58886a319f2909670a15903",
+      "bytes": 114955
+    },
+    {
+      "file": "EP58-下週族群風向-02-上週開獎.png",
+      "sha256": "23d1da7b7a55912b812343a98a65e56e6e6a4411721675cdffed4b49baa23a07",
+      "bytes": 172670
+    },
+    {
+      "file": "EP58-下週族群風向-03-籌碼矩陣.png",
+      "sha256": "deae0b87092edbfd7f1f7b78da245671bab4eaf055d389aac80eb54322163ea3",
+      "bytes": 147521
+    },
+    {
+      "file": "EP58-下週族群風向-04-排行.png",
+      "sha256": "d50a9dc5cbb650dceb7167c24408af175b59b2b4d4c4846856fe2a59aebc7d08",
+      "bytes": 145911
+    }
+  ],
+  "calls": [
+    {
+      "call_id": "EP58-3037",
+      "code": "3037",
+      "name": "欣興",
+      "card_role": "quadrants",
+      "quadrant": 2,
+      "slot": "已發動 · 追高別上",
+      "price_at_issue": null,
+      "signal": "",
+      "source_status": "新訊號",
+      "source_status_code": "new_signal",
+      "evaluation_basis": "quadrants-v2 profile-specific benchmark/return band",
+      "issuance_qualifiers": [],
+      "scored": true,
+      "attribution": {
+        "q": 0.051712,
+        "foreign_lots": 14323.352,
+        "trust_lots": 878.647,
+        "recent2_foreign": 7754.095,
+        "recent2_trust": 696.999,
+        "price_state": "expressed",
+        "raw_return_pct": 20.795107,
+        "excess_pct_points": 19.00656,
+        "avg_daily_volume_lots": 16991.252,
+        "industry": "電子零組件",
+        "q2_entry_class": "new",
+        "q2_entry_rule_id": "q2_new_raw_weekly_return_gt_20",
+        "q2_entry_gate_pass": true
+      }
+    },
+    {
+      "call_id": "EP58-2472",
+      "code": "2472",
+      "name": "立隆電",
+      "card_role": "quadrants",
+      "quadrant": 3,
+      "slot": "雙賣，流出要避",
+      "price_at_issue": null,
+      "signal": "",
+      "source_status": "流出要避",
+      "source_status_code": "flow_out_avoid",
+      "evaluation_basis": "quadrants-v2 profile-specific benchmark/return band",
+      "issuance_qualifiers": [],
+      "scored": true,
+      "attribution": {
+        "q": -0.344766,
+        "foreign_lots": -874.638,
+        "trust_lots": -824,
+        "recent2_foreign": -812.633,
+        "recent2_trust": -168,
+        "price_state": "latent",
+        "raw_return_pct": 1.157407,
+        "excess_pct_points": -0.63114,
+        "avg_daily_volume_lots": 2536.906,
+        "industry": "電子零組件",
+        "q2_entry_class": null,
+        "q2_entry_rule_id": null,
+        "q2_entry_gate_pass": null
+      }
+    },
+    {
+      "call_id": "EP58-4958",
+      "code": "4958",
+      "name": "臻鼎-KY",
+      "card_role": "quadrants",
+      "quadrant": 3,
+      "slot": "雙賣，流出要避",
+      "price_at_issue": null,
+      "signal": "",
+      "source_status": "流出要避",
+      "source_status_code": "flow_out_avoid",
+      "evaluation_basis": "quadrants-v2 profile-specific benchmark/return band",
+      "issuance_qualifiers": [],
+      "scored": true,
+      "attribution": {
+        "q": -0.365995,
+        "foreign_lots": -12082.732,
+        "trust_lots": -3621.586,
+        "recent2_foreign": -19762.354,
+        "recent2_trust": -1587,
+        "price_state": "latent",
+        "raw_return_pct": 0.528541,
+        "excess_pct_points": -1.260006,
+        "avg_daily_volume_lots": 33013.34,
+        "industry": "電子零組件",
+        "q2_entry_class": null,
+        "q2_entry_rule_id": null,
+        "q2_entry_gate_pass": null
+      }
+    },
+    {
+      "call_id": "EP58-6669",
+      "code": "6669",
+      "name": "緯穎",
+      "card_role": "quadrants",
+      "quadrant": 4,
+      "slot": "看戲別當佈局",
+      "price_at_issue": null,
+      "signal": "",
+      "source_status": "看戲別當佈局",
+      "source_status_code": "divergence_watch_only",
+      "evaluation_basis": "quadrants-v2 profile-specific benchmark/return band",
+      "issuance_qualifiers": [],
+      "scored": true,
+      "attribution": {
+        "q": -0.797812,
+        "foreign_lots": 1500.406,
+        "trust_lots": -3196.085,
+        "recent2_foreign": 354.065,
+        "recent2_trust": -1235.301,
+        "price_state": "latent",
+        "raw_return_pct": -1.168224,
+        "excess_pct_points": -2.956772,
+        "avg_daily_volume_lots": 4006.061,
+        "industry": "電腦及週邊設備",
+        "q2_entry_class": null,
+        "q2_entry_rule_id": null,
+        "q2_entry_gate_pass": null
+      }
+    },
+    {
+      "call_id": "EP58-4749",
+      "code": "4749",
+      "name": "新應材",
+      "card_role": "quadrants",
+      "quadrant": 4,
+      "slot": "看戲別當佈局",
+      "price_at_issue": null,
+      "signal": "",
+      "source_status": "看戲別當佈局",
+      "source_status_code": "divergence_watch_only",
+      "evaluation_basis": "quadrants-v2 profile-specific benchmark/return band",
+      "issuance_qualifiers": [],
+      "scored": true,
+      "attribution": {
+        "q": -0.979787,
+        "foreign_lots": 399.621,
+        "trust_lots": -547.11,
+        "recent2_foreign": 226.564,
+        "recent2_trust": -217.11,
+        "price_state": "latent",
+        "raw_return_pct": -1.754386,
+        "excess_pct_points": -1.829505,
+        "avg_daily_volume_lots": 558.397,
+        "industry": "半導體",
+        "q2_entry_class": null,
+        "q2_entry_rule_id": null,
+        "q2_entry_gate_pass": null
+      }
+    }
+  ],
+  "disclosure": [
+    {
+      "code": "3037",
+      "name": "欣興",
+      "card_role": "matrix",
+      "layer": "retrospective",
+      "nature": "② 已發動",
+      "scored": false,
+      "is_recommendation": false,
+      "note": "卡③籌碼矩陣＝回顧已發生法人籌碼，不是下週承諾（§2.2.6 R14）"
+    },
+    {
+      "code": "2472",
+      "name": "立隆電",
+      "card_role": "matrix",
+      "layer": "retrospective",
+      "nature": "③ 雙賣風險",
+      "scored": false,
+      "is_recommendation": false,
+      "note": "卡③籌碼矩陣＝回顧已發生法人籌碼，不是下週承諾（§2.2.6 R14）"
+    },
+    {
+      "code": "4958",
+      "name": "臻鼎-KY",
+      "card_role": "matrix",
+      "layer": "retrospective",
+      "nature": "③ 雙賣風險",
+      "scored": false,
+      "is_recommendation": false,
+      "note": "卡③籌碼矩陣＝回顧已發生法人籌碼，不是下週承諾（§2.2.6 R14）"
+    },
+    {
+      "code": "6669",
+      "name": "緯穎",
+      "card_role": "matrix",
+      "layer": "retrospective",
+      "nature": "④ 法人分歧",
+      "scored": false,
+      "is_recommendation": false,
+      "note": "卡③籌碼矩陣＝回顧已發生法人籌碼，不是下週承諾（§2.2.6 R14）"
+    },
+    {
+      "code": "4749",
+      "name": "新應材",
+      "card_role": "matrix",
+      "layer": "retrospective",
+      "nature": "④ 法人分歧",
+      "scored": false,
+      "is_recommendation": false,
+      "note": "卡③籌碼矩陣＝回顧已發生法人籌碼，不是下週承諾（§2.2.6 R14）"
+    }
+  ]
+}
