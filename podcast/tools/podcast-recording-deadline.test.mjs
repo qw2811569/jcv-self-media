@@ -7,7 +7,16 @@ import test from 'node:test'
 
 import { buildBrief, checkDraft, checkInputs, materialList, runDeadline } from './podcast-recording-deadline.mjs'
 import { classifyLaneResult } from './lib/production-notify.mjs'
-import { markPreviewComplete } from './lib/biaotai-preview-complete.mjs'
+import { newPreviewGeneration, publishPreviewGeneration } from './lib/biaotai-preview-complete.mjs'
+
+// 模擬一次補產：寫進自己的 generation；publish 時由包裝程式換上完成標記。
+const writePreviewGeneration = (dir, episodeArg, json, md, { publish = true } = {}) => {
+  const generation = newPreviewGeneration(dir, episodeArg)
+  fs.writeFileSync(path.join(generation.dir, 'biaotai-scan.json'), json)
+  if (md !== null) fs.writeFileSync(path.join(generation.dir, 'biaotai-scan.md'), md)
+  if (publish) assert.equal(publishPreviewGeneration(dir, episodeArg, generation.id), true)
+  return generation
+}
 
 const fridayEvening = new Date('2026-10-02T09:30:00Z') // 台北 10/02（五）17:30
 
@@ -181,20 +190,23 @@ test('成功後原料更正：第二次自然進入要重寫，不回 ALREADY_WR
   assert.equal(runs, 2, '原料改了要重新寫、重新驗')
 })
 
-// Codex R5 F1：檢查程式實際讀的榜單 JSON（正式／早版）換了，成功收據也要失效。
+// Codex R5 F1：檢查程式實際讀的榜單 JSON（正式／早版）換了，成功收據也要失效。早版換榜＝發布新的 generation。
 test('成功後只換榜單 JSON：第二次自然進入要重寫重驗', async (t) => {
-  for (const rel of [['ep60', 'biaotai-scan.json'], ['ep60', 'biaotai-preview', 'biaotai-scan.json']]) {
+  const swaps = {
+    正式榜: (dir, name) => fs.writeFileSync(path.join(dir, 'ep60', 'biaotai-scan.json'), `{"main_ranking":[{"stock_id":"2379","name":"${name}"}]}\n`),
+    早版: (dir, name) => writePreviewGeneration(dir, 'ep60', `{"main_ranking":[{"stock_id":"2379","name":"${name}"}]}\n`, '| 早版 |\n'),
+  }
+  for (const [label, swap] of Object.entries(swaps)) {
     const dir = fixture(t)
     const { deps: d } = deps(dir)
-    const file = path.join(dir, ...rel)
-    fs.mkdirSync(path.dirname(file), { recursive: true })
-    fs.writeFileSync(file, '{"main_ranking":[{"stock_id":"2379","name":"瑞昱"}]}\n')
+    fs.mkdirSync(path.join(dir, 'ep60'), { recursive: true })
+    swap(dir, '瑞昱')
     let runs = 0
     const model = async () => { runs += 1; writeDraft(dir, good); return { code: 0, group_gone: true } }
     assert.equal((await runDeadline({ podcastDir: dir, now: fridayEvening, deps: { ...d, runModel: model } })).status, 'FALLBACK_DRAFT_WRITTEN')
-    fs.writeFileSync(file, '{"main_ranking":[{"stock_id":"8016","name":"矽創"}]}\n')
+    swap(dir, '矽創')
     await runDeadline({ podcastDir: dir, now: fridayEvening, deps: { ...d, runModel: model } })
-    assert.equal(runs, 2, rel.join('/'))
+    assert.equal(runs, 2, label)
   }
 })
 
@@ -441,11 +453,7 @@ test('N2：沒有任何誰先表態榜，但備援補產得出來：同一個 ti
     recordingReady: () => false,
     biaotai: (dir, target) => {
       produced += 1
-      const out = path.join(dir, target.episodeArg, 'biaotai-preview')
-      fs.mkdirSync(out, { recursive: true })
-      fs.writeFileSync(path.join(out, 'biaotai-scan.json'), scan)
-      fs.writeFileSync(path.join(out, 'biaotai-scan.md'), '| 瑞昱 |\n')
-      markPreviewComplete(dir, target.episodeArg)
+      writePreviewGeneration(dir, target.episodeArg, scan, '| 瑞昱 |\n')
       return { status: 'PREVIEW_WRITTEN' }
     },
     checkDraft: (dir, target, draft) => checkDraft(dir, target, draft, { timeoutMs: 3000 }),
@@ -609,9 +617,7 @@ test('H2：補產回失敗但已寫出半套 JSON：當作沒有早版，不叫�
   const result = await runDeadline({ podcastDir: fx.root, now: ep62Evening, deps: {
     recordingReady: () => false,
     biaotai: (dir, target) => {
-      const out = path.join(dir, target.episodeArg, 'biaotai-preview')
-      fs.mkdirSync(out, { recursive: true })
-      fs.writeFileSync(path.join(out, 'biaotai-scan.json'), scan)
+      writePreviewGeneration(dir, target.episodeArg, scan, null, { publish: false })
       return { status: 'PREVIEW_NOT_READY', reason: 'EIO markdown' }
     },
     checkDraft: (dir, target, draft) => checkDraft(dir, target, draft, { timeoutMs: 3000 }),

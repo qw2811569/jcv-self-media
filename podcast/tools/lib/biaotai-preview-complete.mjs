@@ -1,15 +1,23 @@
-// 週五錄前「誰先表態」早版的完成標記。scan_biaotai 先 atomic 寫 JSON、再 atomic 寫 markdown，兩檔不是同一交易；
-// 子程序在兩者之間失敗時，留下的 JSON 看起來完整卻不是一次成功的產出。所以「檔案存在」不等於「補產完成」：
-// 只有包裝程式確認子程序成功、兩檔都在之後寫下的標記（綁兩檔 SHA／bytes）才算，消費端一律認標記（Codex R10 H2）。
+// 週五錄前「誰先表態」早版的產出交易。scan_biaotai 先 atomic 寫 JSON、再 atomic 寫 markdown，兩檔不是同一交易。
+//
+// v1 讓子程序直接寫共用的 biaotai-preview/，成功後對「當下」兩檔計 SHA 寫標記：兩個程序交錯時，
+// 標記會替 B 的 JSON＋A 的 markdown 背書；失敗輪一開始就撤標記，上一份完整版也跟著不能用（Codex R11 H2）。
+// v2：每次嘗試寫進自己私有的 generations/<id>/，子程序成功、兩檔齊全才用一次 rename 換上完成標記
+// （記 generation 與兩檔 SHA／bytes）。讀取端只照標記指的那一組讀，所以任何時刻看到的兩檔都出自同一次成功；
+// 失敗只丟掉自己的 generation，不碰標記，上一份完整版照舊可讀。
 import crypto from 'node:crypto'
 import fs from 'node:fs'
 import path from 'node:path'
 
-export const PREVIEW_COMPLETE_SCHEMA = 'biaotai-preview-complete/v1'
+export const PREVIEW_COMPLETE_SCHEMA = 'biaotai-preview-complete/v2'
 export const PREVIEW_COMPLETE_FILE = 'preview-complete.json'
 const NAMES = { json: 'biaotai-scan.json', md: 'biaotai-scan.md' }
+const GENERATION_ID = /^g\d{13}-\d+-[0-9a-f]{8}$/u
+// 沒被標記指到、又超過這麼久的 generation 才回收：一次早版最多三輪 × 15 分鐘，進行中的別人不會被刪。
+const STALE_GENERATION_MS = 2 * 60 * 60_000
 
-const dirOf = (podcastDir, episodeArg) => path.join(podcastDir, episodeArg, 'biaotai-preview')
+const rootOf = (podcastDir, episodeArg) => path.join(podcastDir, episodeArg, 'biaotai-preview')
+const generationRel = (episodeArg, id) => `${episodeArg}/biaotai-preview/generations/${id}`
 
 function fileId(file) {
   const stat = fs.lstatSync(file)
@@ -18,36 +26,68 @@ function fileId(file) {
   return { sha256: crypto.createHash('sha256').update(bytes).digest('hex'), bytes: bytes.length }
 }
 
-export function clearPreviewComplete(podcastDir, episodeArg) {
-  fs.rmSync(path.join(dirOf(podcastDir, episodeArg), PREVIEW_COMPLETE_FILE), { force: true })
+// 開一個只屬於這次嘗試的空目錄（mkdir 不覆蓋既有）。
+export function newPreviewGeneration(podcastDir, episodeArg) {
+  const id = `g${Date.now()}-${process.pid}-${crypto.randomBytes(4).toString('hex')}`
+  const dir = path.join(rootOf(podcastDir, episodeArg), 'generations', id)
+  fs.mkdirSync(path.dirname(dir), { recursive: true })
+  fs.mkdirSync(dir)
+  return { id, dir }
 }
 
-// 只在子程序成功後呼叫。兩檔缺一或空檔就不寫標記，回 false。
-export function markPreviewComplete(podcastDir, episodeArg) {
-  const dir = dirOf(podcastDir, episodeArg)
-  const json = path.join(dir, NAMES.json)
-  const md = path.join(dir, NAMES.md)
-  if (!fs.existsSync(json) || !fs.existsSync(md)) return false
-  const marker = { schema: PREVIEW_COMPLETE_SCHEMA, episode: episodeArg, json: fileId(json), md: fileId(md) }
-  if (!marker.json.bytes || !marker.md.bytes) return false
-  const temporary = path.join(dir, `.${PREVIEW_COMPLETE_FILE}.${process.pid}.tmp`)
+export function discardPreviewGeneration(podcastDir, episodeArg, id) {
+  if (!GENERATION_ID.test(id)) throw Error(`PREVIEW_GENERATION_ID_INVALID ${id}`)
+  fs.rmSync(path.join(rootOf(podcastDir, episodeArg), 'generations', id), { recursive: true, force: true })
+}
+
+// 只在子程序成功後呼叫。兩檔缺一或空檔就不發布、回 false；發布＝一次 rename 換上新標記。
+export function publishPreviewGeneration(podcastDir, episodeArg, id) {
+  if (!GENERATION_ID.test(id)) throw Error(`PREVIEW_GENERATION_ID_INVALID ${id}`)
+  const root = rootOf(podcastDir, episodeArg)
+  const dir = path.join(root, 'generations', id)
+  const ids = {}
+  for (const [key, name] of Object.entries(NAMES)) {
+    if (!fs.existsSync(path.join(dir, name))) return false
+    ids[key] = { path: `${generationRel(episodeArg, id)}/${name}`, ...fileId(path.join(dir, name)) }
+    if (!ids[key].bytes) return false
+  }
+  const marker = { schema: PREVIEW_COMPLETE_SCHEMA, episode: episodeArg, generation: id, ...ids }
+  const temporary = path.join(root, `.${PREVIEW_COMPLETE_FILE}.${id}.tmp`)
   fs.writeFileSync(temporary, `${JSON.stringify(marker, null, 2)}\n`)
-  fs.renameSync(temporary, path.join(dir, PREVIEW_COMPLETE_FILE))
+  fs.renameSync(temporary, path.join(root, PREVIEW_COMPLETE_FILE))
+  collectStaleGenerations(podcastDir, episodeArg)
   return true
 }
 
-// 完整的早版才回傳；標記缺、壞、或兩檔任一與標記 SHA 不符都回 null（當作沒有早版）。
+function collectStaleGenerations(podcastDir, episodeArg) {
+  const current = readCompletePreview(podcastDir, episodeArg)?.marker.generation
+  const dir = path.join(rootOf(podcastDir, episodeArg), 'generations')
+  for (const name of fs.readdirSync(dir)) {
+    if (name === current || !GENERATION_ID.test(name)) continue
+    const stat = fs.lstatSync(path.join(dir, name))
+    if (stat.isDirectory() && Date.now() - stat.mtimeMs > STALE_GENERATION_MS) {
+      fs.rmSync(path.join(dir, name), { recursive: true, force: true })
+    }
+  }
+}
+
+// 完整的早版才回傳 { scan, marker, jsonRel, mdRel }；標記缺、壞、舊版（v1）、路徑不是由 generation 推出來的，
+// 或兩檔任一與標記 SHA 不符，都回 null（當作沒有早版）。路徑由 generation id 推，不信標記裡寫的 path。
 export function readCompletePreview(podcastDir, episodeArg) {
-  const dir = dirOf(podcastDir, episodeArg)
+  const root = rootOf(podcastDir, episodeArg)
   let marker
-  try { marker = JSON.parse(fs.readFileSync(path.join(dir, PREVIEW_COMPLETE_FILE), 'utf8')) } catch { return null }
-  if (marker?.schema !== PREVIEW_COMPLETE_SCHEMA || marker.episode !== episodeArg) return null
+  try { marker = JSON.parse(fs.readFileSync(path.join(root, PREVIEW_COMPLETE_FILE), 'utf8')) } catch { return null }
+  if (marker?.schema !== PREVIEW_COMPLETE_SCHEMA || marker.episode !== episodeArg
+    || typeof marker.generation !== 'string' || !GENERATION_ID.test(marker.generation)) return null
+  const rels = {}
   try {
     for (const [key, name] of Object.entries(NAMES)) {
-      const now = fileId(path.join(dir, name))
-      if (now.sha256 !== marker[key]?.sha256 || now.bytes !== marker[key]?.bytes) return null
+      rels[key] = `${generationRel(episodeArg, marker.generation)}/${name}`
+      if (marker[key]?.path !== rels[key]) return null
+      const now = fileId(path.join(podcastDir, rels[key]))
+      if (now.sha256 !== marker[key].sha256 || now.bytes !== marker[key].bytes) return null
     }
-    return { scan: JSON.parse(fs.readFileSync(path.join(dir, NAMES.json), 'utf8')), marker }
+    return { scan: JSON.parse(fs.readFileSync(path.join(podcastDir, rels.json), 'utf8')), marker, jsonRel: rels.json, mdRel: rels.md }
   } catch {
     return null
   }

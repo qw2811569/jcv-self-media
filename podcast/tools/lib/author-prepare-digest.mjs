@@ -1,6 +1,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import crypto from 'node:crypto'
+import { PREVIEW_COMPLETE_FILE, readCompletePreview } from './biaotai-preview-complete.mjs'
 import { resolvePriorFriday } from './previous-friday.mjs'
 
 const hash = value => crypto.createHash('sha256').update(value).digest('hex')
@@ -68,8 +69,12 @@ export function authorPrepareDigest({ podcastDir, episode }) {
   // These are also builder inputs; promotion can leave a partial pair. Capture
   // the post-failure digest too, so the child's own partial writes cannot retry.
   for (const name of ['event-review-verdicts.json', 'event-forward-register.json', 'holdings-source.md']) add(`${episode}/${name}`)
-  // 週五錄前誰先表態早版：寫稿會消費它；出現、改動都算輸入改變（缺檔是 null hash）。
-  for (const name of ['biaotai-scan.json', 'biaotai-scan.md']) add(`${episode}/biaotai-preview/${name}`)
+  // 週五錄前誰先表態早版：寫稿會消費它。完成標記綁 generation 與兩檔 SHA，出現、換一組、被補上都會改它的 bytes；
+  // 再加上它指的那一組，標記與內容任一變動都算輸入改變（缺檔是 null hash）。只讀兩個固定檔名的舊寫法看不到
+  // 「檔案沒變、只補了完成標記」的修復，重試會被當成輸入沒變而擋下（Codex R11 第六讀取點）。
+  add(`${episode}/biaotai-preview/${PREVIEW_COMPLETE_FILE}`)
+  const preview = readCompletePreview(root, episode)
+  if (preview) for (const relative of [preview.jsonRel, preview.mdRel]) add(relative)
   // 與 checker 同一個 resolver；同一天兩集沒有勝出者，就不把任一集的事件檔算進輸入（checker 會擋）。
   const current = registry?.episodes?.[episode]
   const priorFriday = current && registry?.episodes

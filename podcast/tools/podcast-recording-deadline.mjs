@@ -58,8 +58,8 @@ export function materialList(podcastDir, target) {
       ['上週公開主張原文', prior && `${prior}/published-calls.json`],
       ['上週預告事件', prior && `${prior}/event-forward-register.json`],
       ['上週每週台股大小事預告', prior && `${prior}/每週台股大小事/editorial.json`],
-      // 早版只有帶完成標記的才給模型；半套檔當作沒有（Codex R10 H2）。
-      ['本週誰先表態掃描（錄前早版）', readCompletePreview(podcastDir, ep) && `${ep}/biaotai-preview/biaotai-scan.md`],
+      // 早版只給完成標記指的那一組；沒有完整的一組就不列（Codex R10／R11 H2）。
+      ['本週誰先表態掃描（錄前早版）', readCompletePreview(podcastDir, ep)?.mdRel],
     ] : [
       ['本週族群榜', `${ep}/sector-board.json`],
     ]),
@@ -165,8 +165,9 @@ function recordingReady(podcastDir, episodeArg) {
 const MAX_FALLBACK_ATTEMPTS = 2
 const sha256File = (file) => crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex')
 const CHECKER_FILES = ['tools/check-fixed-units.mjs', 'tools/lib/friday-fixed-units.mjs', 'tools/lib/wednesday-sector-board.mjs']
-// 檢查程式實際讀的榜單 JSON（正式與錄前早版）：brief 只列 md，JSON 換了也要讓舊收據失效。
-const checkerInputs = (target) => [`${target.episodeArg}/biaotai-scan.json`, `${target.episodeArg}/biaotai-preview/biaotai-scan.json`,
+// 檢查程式實際讀的榜單 JSON（正式與錄前早版）：brief 只列 md，JSON 換了也要讓舊收據失效。早版的完成標記綁
+// generation 與兩檔 SHA，換一組就換標記 bytes，所以列標記即可。
+const checkerInputs = (target) => [`${target.episodeArg}/biaotai-scan.json`,
   `${target.episodeArg}/biaotai-preview/${PREVIEW_COMPLETE_FILE}`,
   `${target.episodeArg}/sector-board.json`]
 
