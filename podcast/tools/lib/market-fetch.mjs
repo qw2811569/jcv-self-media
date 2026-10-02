@@ -170,6 +170,17 @@ export function isOfficialNoDataResponse(json) {
   return false
 }
 
+// 測試／重放用的明確離線開關：不打官方站，cache 沒有就失敗；cache 裡的查無資料照用。
+export const officialOffline = () => process.env.PODCAST_OFFICIAL_OFFLINE === '1'
+
+// cacheKey 裡的日期是週六或週日（台北日期）：官方查無資料就是沒開盤，可信。
+export function isWeekendCacheKey(cacheKey) {
+  const m = String(cacheKey).match(/(\d{4})(\d{2})(\d{2})/)
+  if (!m) return false
+  const day = new Date(Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3]))).getUTCDay()
+  return day === 0 || day === 6
+}
+
 /** 官方 GET。回傳 { json, fromCache }；forceRefresh 仍會把新版寫回 cache 並凍結 raw。 */
 export async function fetchOfficial(url, cacheKey, { maxAgeMs = 6 * 3600_000, forceRefresh = false } = {}) {
   fs.mkdirSync(HTTP_CACHE, { recursive: true })
@@ -182,12 +193,19 @@ export async function fetchOfficial(url, cacheKey, { maxAgeMs = 6 * 3600_000, fo
     if (isHistorical || age < maxAgeMs) {
       try {
         const json = JSON.parse(fs.readFileSync(cached, 'utf8'))
-        // 當天 key 的查無資料＝「還沒公布」，當沒命中重抓（EP60 16:02 的空 T86 就是這種）。
-        // 歷史 key 的查無資料多半是真休市（9/25 中秋、9/28 教師節），也是測試用來模擬
-        // 「尚未發布」的方式，照舊信任；新版不再寫入空回應，所以不會再長出新的歷史毒檔。
-        if (isHistorical || !isOfficialNoDataResponse(json)) return { json, fromCache: true, raw_sha256: freezeRaw(json) }
+        // 查無資料只在「週末」或「離線模式」才信任 cache：當天 key 是還沒公布（EP60 16:02 的空 T86），
+        // 平日的歷史 key 也可能是舊版在公布前寫下的毒檔，不能用「多半是休市」永久信任——重抓一次確認。
+        // 重抓仍是查無資料（真休市）也不寫 cache，所以每次讀都會再確認；成本是休市日多一次請求。
+        if (!isOfficialNoDataResponse(json) || isWeekendCacheKey(cacheKey) || officialOffline()) {
+          return { json, fromCache: true, raw_sha256: freezeRaw(json) }
+        }
       } catch { /* 壞檔就重抓 */ }
     }
+  }
+  if (officialOffline()) {
+    const error = new Error(`${cacheKey} 離線模式（PODCAST_OFFICIAL_OFFLINE=1）不打官方站，cache 也沒有可用檔`)
+    error.retriable = false
+    throw error
   }
   let json
   let lastError

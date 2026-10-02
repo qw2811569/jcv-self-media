@@ -4,6 +4,9 @@ import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
 import { spawnSync } from 'node:child_process'
+
+// 本檔用 cache 預置模擬「T86 尚未發布」；離線模式讓 collector 不打官方站，也照用預置的查無資料檔。
+process.env.PODCAST_OFFICIAL_OFFLINE = '1'
 import test from 'node:test'
 
 import {

@@ -4,7 +4,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import test from 'node:test'
 
-import { adjustedTotalReturnPct, fetchOfficial, freezeRaw, podcastDir, isHistoricalCacheKey, isOfficialNoDataResponse } from './market-fetch.mjs'
+import { adjustedTotalReturnPct, fetchOfficial, freezeRaw, podcastDir, isHistoricalCacheKey, isOfficialNoDataResponse, isWeekendCacheKey } from './market-fetch.mjs'
 
 test('純現金股利退化為 (P1 + cash) / P0 - 1', () => {
   const actual = adjustedTotalReturnPct(100, 98, [{
@@ -232,17 +232,22 @@ test('官方查無資料（盤後提早抓）不寫 cache，下一輪重抓拿�
   assert.equal(fs.existsSync(cachePath), true, '正式資料照常寫 cache')
 })
 
-test('當天 key 的空 cache 當沒命中重抓；歷史 key 的空 cache（休市）照舊信任', async (t) => {
+test('空 cache：當天與平日歷史 key 都重抓；週末 key 照用；離線模式照用且不打網路', async (t) => {
   const today = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Taipei' }).format(new Date()).replace(/-/g, '')
-  const todayKey = `fixture_poisoned_${today}`
-  const historicalKey = 'fixture_holiday_20000103'
-  const todayPath = path.join(podcastDir, '.cache/official', `${todayKey}.json`)
-  const historicalPath = path.join(podcastDir, '.cache/official', `${historicalKey}.json`)
-  fs.mkdirSync(path.dirname(todayPath), { recursive: true })
+  const keys = {
+    today: `fixture_poisoned_${today}`,
+    weekday: 'fixture_poisoned_20000103', // 2000-01-03 星期一
+    weekend: 'fixture_holiday_20000101', // 2000-01-01 星期六
+  }
+  const files = Object.fromEntries(Object.entries({ ...keys, absent: 'fixture_absent_20000104' })
+    .map(([k, key]) => [k, path.join(podcastDir, '.cache/official', `${key}.json`)]))
+  // 先清殘檔：上一輪若中途失敗（或 mutation 拿掉離線保護）會留下 absent key 的 cache，讓「離線必拒絕」誤過。
+  if (fs.existsSync(files.absent)) fs.rmSync(files.absent)
+  fs.mkdirSync(path.dirname(files.today), { recursive: true })
   const empty = JSON.stringify({ stat: '很抱歉，沒有符合條件的資料!', total: 0 })
-  fs.writeFileSync(todayPath, empty)
-  fs.writeFileSync(historicalPath, empty)
+  for (const [k, file] of Object.entries(files)) if (k !== 'absent') fs.writeFileSync(file, empty)
   const originalFetch = globalThis.fetch
+  const originalOffline = process.env.PODCAST_OFFICIAL_OFFLINE
   const createdRaw = []
   let calls = 0
   globalThis.fetch = async () => {
@@ -250,24 +255,40 @@ test('當天 key 的空 cache 當沒命中重抓；歷史 key 的空 cache（休
     return {
       ok: true,
       headers: { get: () => 'application/json' },
-      text: async () => JSON.stringify({ stat: 'OK', date: today, data: [['2330', '台積電', '1000']] }),
+      text: async () => JSON.stringify({ stat: 'OK', data: [['2330', '台積電', '1000']] }),
     }
   }
   t.after(() => {
     globalThis.fetch = originalFetch
-    for (const file of [todayPath, historicalPath]) if (fs.existsSync(file)) fs.rmSync(file)
+    if (originalOffline === undefined) delete process.env.PODCAST_OFFICIAL_OFFLINE
+    else process.env.PODCAST_OFFICIAL_OFFLINE = originalOffline
+    for (const file of Object.values(files)) if (fs.existsSync(file)) fs.rmSync(file)
     for (const rawPath of createdRaw) if (fs.existsSync(rawPath)) fs.rmSync(rawPath)
   })
-  const fresh = await fetchOfficial('https://fixture.invalid/t86', todayKey)
-  createdRaw.push(path.join(podcastDir, 'data/raw', `${fresh.raw_sha256}.json`))
+  const get = async (key) => {
+    const result = await fetchOfficial('https://fixture.invalid/t86', key)
+    createdRaw.push(path.join(podcastDir, 'data/raw', `${result.raw_sha256}.json`))
+    return result
+  }
+  const fresh = await get(keys.today)
   assert.equal(calls, 1, '當天空 cache 必須重抓')
-  assert.equal(fresh.fromCache, false)
   assert.equal(fresh.json.data.length, 1)
 
-  const holiday = await fetchOfficial('https://fixture.invalid/t86', historicalKey)
-  createdRaw.push(path.join(podcastDir, 'data/raw', `${holiday.raw_sha256}.json`))
-  assert.equal(calls, 1, '歷史休市空 cache 不重抓')
-  assert.equal(holiday.fromCache, true)
+  const weekday = await get(keys.weekday)
+  assert.equal(calls, 2, '平日歷史空 cache 也要重抓，不能永久信任')
+  assert.equal(weekday.fromCache, false)
+
+  const weekend = await get(keys.weekend)
+  assert.equal(calls, 2, '週末空 cache 照用，不重抓')
+  assert.equal(weekend.fromCache, true)
+
+  fs.writeFileSync(files.weekday, empty)
+  process.env.PODCAST_OFFICIAL_OFFLINE = '1'
+  const offline = await get(keys.weekday)
+  assert.equal(calls, 2, '離線模式不打網路')
+  assert.equal(offline.fromCache, true)
+  await assert.rejects(() => fetchOfficial('https://fixture.invalid/t86', 'fixture_absent_20000104'), /離線模式/u)
+  assert.equal(calls, 2)
 })
 
 test('查無資料判定：TWSE stat、total 0、空資料表；有資料的回應不誤判', () => {
@@ -279,4 +300,11 @@ test('查無資料判定：TWSE stat、total 0、空資料表；有資料的回�
   assert.equal(isOfficialNoDataResponse({ stat: 'ok', tables: [{ data: [] }, { data: [['x']] }] }), false)
   assert.equal(isOfficialNoDataResponse([{ Code: '2330' }]), false)
   assert.equal(isOfficialNoDataResponse({ date: '20991231', fixture_revision: 1 }), false)
+})
+
+test('週末判斷用 cacheKey 裡的日期', () => {
+  assert.equal(isWeekendCacheKey('t86_20261003'), true) // 星期六
+  assert.equal(isWeekendCacheKey('t86_20261004'), true) // 星期日
+  assert.equal(isWeekendCacheKey('t86_20261002'), false) // 星期五
+  assert.equal(isWeekendCacheKey('tpex_master'), false)
 })

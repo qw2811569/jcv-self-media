@@ -83,3 +83,31 @@ test('「review」格不要求 marker，只有 preview 格要', () => {
   const result = inspectFridayFixedUnits({ script: good, contract, podcastDir: '/nonexistent', inputs })
   assert.ok(!result.issues.some((issue) => issue.includes('weekly-preview:old')))
 })
+
+// Codex R2 反例：這幾種之前都會 PASS。
+test('BLOCK：marker 放第三段，後面接持倉文字', () => {
+  const script = good.replace('<!-- weekly-preview:us-jobs-20261002 -->\n就業報告比預期熱，十年期公債殖利率又往上走了一點。\n', '')
+    .replace('這週沒有新交易。', '<!-- weekly-preview:us-jobs-20261002 -->\n這週沒有新交易，持倉維持不動，下週再看看情況怎麼走。')
+  const result = inspectFridayFixedUnits({ script, contract, podcastDir: '/nonexistent', inputs })
+  assert.match(result.issues.join('\n'), /weekly-preview:us-jobs-20261002 --> 不在第二段/u)
+})
+
+test('BLOCK：行事曆四類詞擠在一句回顧裡，沒有日期或「沒有」', () => {
+  const script = good.replace('下週要盯什麼？10 月 13 日台積電法說；9 月營收陸續公布；除權息沒有大型權值股；美國 CPI 週三公布。',
+    '本週美國財報有消息，法說、營收、除息都講過了。下週看行情。')
+  const result = inspectFridayFixedUnits({ script, contract, podcastDir: '/nonexistent', inputs })
+  assert.match(result.issues.join('\n'), /下週行事曆沒交代/u)
+})
+
+test('BLOCK：上一個週五的開獎母體讀不到，不能當成沒有要開的獎', () => {
+  const { calls: _calls, events: _events, ...rest } = inputs
+  const result = inspectFridayFixedUnits({ script: good, contract, podcastDir: '/nonexistent', inputs: rest })
+  assert.match(result.issues.join('\n'), /讀不到上一個週五（ep60）的 published-calls\.json/u)
+  assert.match(result.issues.join('\n'), /讀不到上一個週五（ep60）的 event-forward-register\.json/u)
+})
+
+test('BLOCK：沒有可核對的誰先表態掃描檔', () => {
+  const { biaotai: _scan, ...rest } = inputs
+  const result = inspectFridayFixedUnits({ script: good, contract, podcastDir: '/nonexistent', inputs: { ...rest, biaotai: null } })
+  assert.match(result.issues.join('\n'), /沒有可核對的掃描檔/u)
+})

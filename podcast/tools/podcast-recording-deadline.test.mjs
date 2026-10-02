@@ -42,16 +42,55 @@ test('截止點沒可錄稿：叫模型寫備援稿，寫出來就回報路徑',
     recordingReady: notReady, biaotai: noScan,
     runModel: async (file) => {
       brief = fs.readFileSync(file, 'utf8')
-      fs.writeFileSync(path.join(dir, 'ep60', 'fallback', 'fallback-draft.md'), '# 稿\n')
-      return { code: 0 }
+      fs.writeFileSync(path.join(dir, 'ep60', 'fallback', 'fallback-draft.md'), '# 稿\n' + '口播'.repeat(2000))
+      return { code: 0, group_gone: true }
     },
+    checkDraft: () => ({ ok: true, issues: [] }),
   } })
   assert.equal(result.status, 'FALLBACK_DRAFT_WRITTEN')
+  assert.match(brief, new RegExp(`工作目錄：${dir.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`, 'u'), 'brief 要指向注入的 podcastDir，不是正式目錄')
+  assert.match(brief, /四類逐類交代/u)
   assert.equal(result.draft, 'ep60/fallback/fallback-draft.md')
   assert.match(brief, /check-friday-fixed-units\.mjs ep60 --script ep60\/fallback\/fallback-draft\.md/u)
   assert.match(brief, /禁止週一到週五逐日各一行/u)
   assert.match(brief, /（缺）ep60\/holdings-source\.md/u)
   assert.ok(!fs.existsSync(path.join(dir, 'ep60', 'fallback', '.lock')), '鎖要釋放')
+})
+
+test('空檔、逾時、檢查沒過都不能算備援稿寫好；程序沒結束就保留鎖', async (t) => {
+  const dir = fixture(t)
+  const draftFile = path.join(dir, 'ep60', 'fallback', 'fallback-draft.md')
+  const write = (text) => { fs.mkdirSync(path.dirname(draftFile), { recursive: true }); fs.writeFileSync(draftFile, text) }
+  const run = (runModel, checkDraft = () => ({ ok: true, issues: [] })) =>
+    runDeadline({ podcastDir: dir, now: fridayEvening, deps: { recordingReady: notReady, biaotai: noScan, runModel, checkDraft } })
+
+  const empty = await run(async () => { write(''); return { code: 0, group_gone: true } })
+  assert.equal(empty.status, 'FALLBACK_FAILED')
+  assert.match(empty.reason, /只有 0 bytes/u)
+  fs.rmSync(draftFile)
+
+  const timeout = await run(async () => { write('口播'.repeat(2000)); return { code: 124, group_gone: true } })
+  assert.equal(timeout.status, 'FALLBACK_FAILED')
+  assert.match(timeout.reason, /model exit 124/u)
+  fs.rmSync(draftFile)
+
+  const gaps = await run(async () => { write('口播'.repeat(2000)); return { code: 0, group_gone: true } },
+    () => ({ ok: false, issues: ['第二段缺週五固定單元「誰先表態」'] }))
+  assert.equal(gaps.status, 'FALLBACK_CHECK_FAILED')
+  assert.deepEqual(gaps.check_issues, ['第二段缺週五固定單元「誰先表態」'])
+  fs.rmSync(draftFile)
+
+  const alive = await run(async () => ({ code: 124, group_gone: false }))
+  assert.equal(alive.status, 'FALLBACK_GROUP_ALIVE')
+  assert.ok(fs.existsSync(path.join(dir, 'ep60', 'fallback', '.lock')), '程序還活著，鎖要留著')
+})
+
+test('正常主筆持有 guard 時不啟動備援', async (t) => {
+  const dir = fixture(t)
+  fs.mkdirSync(path.join(dir, 'ep60', 'cowork', '.session-lock'), { recursive: true })
+  const result = await runDeadline({ podcastDir: dir, now: fridayEvening,
+    deps: { recordingReady: notReady, biaotai: noScan, runModel: async () => { throw new Error('不該叫') } } })
+  assert.equal(result.status, 'NORMAL_AUTHOR_RUNNING')
 })
 
 test('模型沒寫出稿＝FALLBACK_FAILED；已有備援稿不重叫；鎖住時不重複跑', async (t) => {
@@ -65,7 +104,7 @@ test('模型沒寫出稿＝FALLBACK_FAILED；已有備援稿不重叫；鎖住�
     deps: { recordingReady: notReady, biaotai: noScan, runModel: async () => { throw new Error('不該叫') } } })
   assert.equal(running.status, 'FALLBACK_RUNNING')
   fs.rmSync(path.join(dir, 'ep60', 'fallback', '.lock'), { recursive: true })
-  fs.writeFileSync(path.join(dir, 'ep60', 'fallback', 'fallback-draft.md'), '# 已有\n')
+  fs.writeFileSync(path.join(dir, 'ep60', 'fallback', 'fallback-draft.md'), '# 已有\n' + '口播'.repeat(2000))
   const again = await runDeadline({ podcastDir: dir, now: fridayEvening,
     deps: { recordingReady: notReady, biaotai: noScan, runModel: async () => { throw new Error('不該叫') } } })
   assert.equal(again.status, 'FALLBACK_ALREADY_WRITTEN')

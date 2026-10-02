@@ -15,6 +15,7 @@ import { headingOf, nameVariants, selectSegments } from './wednesday-sector-boar
 export const FRIDAY_FIXED_UNIT_FIRST_EPISODE = 61
 
 const WEEKDAY_LINE = /^(?:[-*]\s*)?(?:週|禮拜|星期)([一二三四五])/u
+const CALENDAR_ANCHOR = /\d{1,2}\s*月\s*\d{1,2}\s*日|下週|下禮拜|下個禮拜|(?:週|禮拜|星期)[一二三四五]|沒有|無/u
 // 只算「星期幾＋漲跌／買賣超＋數字」；「週四下午兩點半法說」「週一到週四」這類行事曆日期不算報盤。
 const WEEKDAY_WITH_MOVE = /(?:週|禮拜|星期)([一二三四五])[^。；\n]{0,8}?(?:漲|跌|反彈|賣超|買超)[^。；\n]{0,6}?\d/gu
 const CALENDAR_KINDS = [
@@ -80,22 +81,32 @@ export function inspectFridayFixedUnits({ script, contract, podcastDir, inputs =
   // 2. 第一段下週行事曆：至少兩類，且要講「下週」。
   const kinds = CALENDAR_KINDS.filter(([, pattern]) => pattern.test(firstBody)).map(([label]) => label)
   // 四類都要交代：有事件講事件，沒有就明說沒有（例「除權息下週沒有大型權值股」）；不准為湊數編事件。
-  const missingKinds = CALENDAR_KINDS.filter(([, pattern]) => !pattern.test(firstBody)).map(([label]) => label)
+  // 逐句判斷：同一句裡要同時有這一類的字，和日期／下週／星期幾，或「沒有」——只把四個詞擠進一句回顧不算。
+  const sentences = firstBody.split(/[。；！？\n]/u)
+  const anchored = (sentence) => CALENDAR_ANCHOR.test(sentence)
+  const missingKinds = CALENDAR_KINDS.filter(([, pattern]) => !sentences.some((sentence) => pattern.test(sentence) && anchored(sentence)))
+    .map(([label]) => label)
   if (!/下週|下禮拜|下個禮拜/u.test(firstBody) || missingKinds.length) {
     issues.push(`第一段下週行事曆沒交代：${missingKinds.join('、') || '「下週」'}（四類逐類講，沒有事件就明說沒有）`)
   }
 
   const priorFriday = inputs?.priorFriday ?? previousFridayEpisode(podcastDir, contract)
-  const calls = inputs?.calls
-    ?? (priorFriday ? readJson(path.join(podcastDir, priorFriday, 'published-calls.json'))?.calls : null)
-    ?? []
-  const events = inputs?.events
-    ?? (priorFriday ? readJson(path.join(podcastDir, priorFriday, 'event-forward-register.json'))?.events : null)
-    ?? []
+  // 開獎母體缺檔不能當「沒有要開的獎」：上一個週五的公開主張與預告事件是必備輸入，讀不到就擋。
+  const required = (rel, pick) => {
+    const doc = priorFriday ? readJson(path.join(podcastDir, priorFriday, rel)) : null
+    const value = doc ? pick(doc) : null
+    if (!Array.isArray(value)) issues.push(`讀不到上一個週五（${priorFriday ?? '未知'}）的 ${rel}，無法核對開獎`)
+    return Array.isArray(value) ? value : []
+  }
+  const calls = inputs?.calls ?? required('published-calls.json', (doc) => doc.calls)
+  const events = inputs?.events ?? required('event-forward-register.json', (doc) => doc.events)
+  // 每週台股大小事是 companion 系列，前集沒做就沒有預告可開；有檔才要求 marker。
   const previews = inputs?.previews
     ?? (priorFriday ? readJson(path.join(podcastDir, priorFriday, '每週台股大小事', 'editorial.json'))?.slots : null)
     ?? []
-  const scan = inputs?.biaotai ?? readJson(path.join(podcastDir, contract.episodeArg, 'biaotai-scan.json'))
+  const scan = inputs?.biaotai
+    ?? readJson(path.join(podcastDir, contract.episodeArg, 'biaotai-scan.json'))
+    ?? readJson(path.join(podcastDir, contract.episodeArg, 'biaotai-preview', 'biaotai-scan.json'))
 
   // 3. 上週公開主張逐條開獎：每一檔名字都要出現在第二段。
   const callNames = calls.map((call) => call?.name).filter(Boolean)
@@ -105,12 +116,18 @@ export function inspectFridayFixedUnits({ script, contract, podcastDir, inputs =
   // 4. 上週預告事件、上週大小事預告：每件要有 marker（含還沒到期的，講「還沒到開獎日」也算）。
   // marker 必須在第二段裡，且後面（連續 marker 共用同一塊）真的有口播，不能只放註解。
   const rawLines = script.split(/\r?\n/u)
+  const roleTokens = (n) => contract.type.segment_roles.find((role) => role.n === n).heading_lint_any_of
+  const secondStart = rawLines.findIndex((line) => headingOf(line) && roleTokens(2).some((token) => headingOf(line).text.includes(token)))
+  const secondLevel = secondStart === -1 ? 0 : headingOf(rawLines[secondStart]).level
+  const thirdOffset = secondStart === -1 ? -1 : rawLines.slice(secondStart + 1).findIndex((line) => {
+    const heading = headingOf(line)
+    return heading && heading.level <= secondLevel && roleTokens(3).some((token) => heading.text.includes(token))
+  })
+  const secondEnd = thirdOffset === -1 ? rawLines.length : secondStart + 1 + thirdOffset
   const markerSpoken = (marker) => {
     const at = rawLines.findIndex((line) => line.trim() === marker)
     if (at === -1) return 'missing'
-    const before = rawLines.slice(0, at).join('\n')
-    if (!publicStyleText(before).text.split(/\r?\n/u).some((line) => headingOf(line) && contract.type.segment_roles
-      .find((role) => role.n === 2).heading_lint_any_of.some((token) => headingOf(line).text.includes(token)))) return 'outside'
+    if (secondStart === -1 || at <= secondStart || at >= secondEnd) return 'outside'
     let spoken = ''
     for (const line of rawLines.slice(at + 1)) {
       const trimmed = line.trim()
@@ -136,7 +153,9 @@ export function inspectFridayFixedUnits({ script, contract, podcastDir, inputs =
   // 5. 下週誰先表態：要有單元起點，且至少點到榜上一檔。
   if (!secondBody.includes('誰先表態')) {
     issues.push('第二段缺週五固定單元「誰先表態」')
-  } else if (scan) {
+  } else if (!scan) {
+    issues.push('「誰先表態」沒有可核對的掃描檔（ep<N>/biaotai-scan.json 或 biaotai-preview/）；先跑 podcast-biaotai-preview')
+  } else {
     const names = JSON.stringify(scan).match(/"name":\s*"([^"]+)"/gu)?.map((pair) => pair.replace(/^"name":\s*"|"$/gu, '')) ?? []
     const listed = [...new Set(names)]
     if (listed.length && !mentionedNames(secondBody, listed).length) {

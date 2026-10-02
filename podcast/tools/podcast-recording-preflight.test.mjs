@@ -38,7 +38,9 @@ test('前一晚就問本人持倉：週四晚上看週五那集', (t) => {
 test('持倉檔已在就 READY；週一 NOT_DUE', (t) => {
   const dir = fixture(t)
   fs.mkdirSync(path.join(dir, 'ep60'))
-  fs.writeFileSync(path.join(dir, 'ep60', 'holdings-source.md'), '# ok\n')
+  fs.writeFileSync(path.join(dir, 'ep60', 'holdings-source.md'), '# EP60 持倉\n')
+  assert.equal(inspectRecordingPreflight({ podcastDir: dir, now: thursdayNight, freeBytes: big }).status, 'OWNER_INPUT_REQUIRED', '只有標題的空檔不算確認')
+  fs.writeFileSync(path.join(dir, 'ep60', 'holdings-source.md'), '# EP60 持倉\n本人 10/01 回覆：九月三十日之後沒有新的買賣。\n')
   assert.equal(inspectRecordingPreflight({ podcastDir: dir, now: thursdayNight, freeBytes: big }).status, 'READY')
   assert.equal(targetAirDate(new Date('2026-10-05T02:00:00Z')), null) // 台北週一上午
   assert.equal(targetAirDate(new Date('2026-10-06T12:00:00Z')), '2026-10-07') // 台北週二晚上看週三
@@ -55,7 +57,7 @@ test('registry 還沒有下一集：用最大集數＋1 當預計集數', (t) =>
 test('磁碟不足 5 GiB 是 Code 要先處理的卡點', (t) => {
   const dir = fixture(t)
   fs.mkdirSync(path.join(dir, 'ep60'))
-  fs.writeFileSync(path.join(dir, 'ep60', 'holdings-source.md'), '# ok\n')
+  fs.writeFileSync(path.join(dir, 'ep60', 'holdings-source.md'), '# EP60 持倉\n本人 10/01 回覆：九月三十日之後沒有新的買賣。\n')
   const result = inspectRecordingPreflight({ podcastDir: dir, now: thursdayNight, freeBytes: 3 * 1024 ** 3 })
   assert.equal(result.status, 'CODE_ACTION_REQUIRED')
   assert.match(result.code_issues[0], /低於 5 GiB/u)
@@ -66,4 +68,14 @@ test('通知分類：本人要回答的歸本人，READY 不通知', () => {
   assert.equal(owner.owner, '本人（錄前確認）')
   assert.deepEqual(owner.missing, ['持倉確認'])
   assert.equal(classifyLaneResult('preflight', { status: 'READY' }), null)
+})
+
+test('上一個週五的事件預告檔壞掉要報 Code，不能靜默略過', (t) => {
+  const dir = fixture(t)
+  fs.writeFileSync(path.join(dir, 'ep58', 'event-forward-register.json'), '{ broken')
+  fs.mkdirSync(path.join(dir, 'ep60'))
+  fs.writeFileSync(path.join(dir, 'ep60', 'holdings-source.md'), '# EP60 持倉\n本人 10/01 回覆：九月三十日之後沒有新的買賣。\n')
+  const result = inspectRecordingPreflight({ podcastDir: dir, now: thursdayNight, freeBytes: big })
+  assert.equal(result.status, 'CODE_ACTION_REQUIRED')
+  assert.match(result.code_issues.join('\n'), /event-forward-register\.json 讀不到/u)
 })

@@ -70,7 +70,9 @@ export function inspectRecordingPreflight({ podcastDir = DEFAULT_PODCAST_DIR, no
 
   // 1. 本人要回答的：這段期間有沒有新交易（build-cowork-brief 的 holdings_source 必備輸入）。
   const holdings = path.join(podcastDir, target.episodeArg, 'holdings-source.md')
-  if (!fs.existsSync(holdings)) {
+  // 檔案存在不等於確認過：空檔或只有標題，一樣要問本人。
+  const holdingsText = fs.existsSync(holdings) ? fs.readFileSync(holdings, 'utf8').replace(/^#.*$/gmu, '').trim() : ''
+  if (Array.from(holdingsText.replace(/\s/gu, '')).length < 20) {
     const since = previousAirDate(podcastDir, airDate)
     ownerAsks.push(`${target.episodeArg}（${airDate}）持倉確認：${since ? `${since} 上一集之後` : '上一集之後'}到現在有沒有新的買賣？有的話給代號、買或賣、日期；沒有就回「沒有新交易」。`)
   }
@@ -82,12 +84,16 @@ export function inspectRecordingPreflight({ podcastDir = DEFAULT_PODCAST_DIR, no
     ? fs.readdirSync(cacheDir).filter((name) => name.endsWith('.json') && [...recent].some((day) => name.includes(day)))
       .filter((name) => isOfficialNoDataResponse(readJson(path.join(cacheDir, name))))
     : []
-  if (poisoned.length) notes.push(`官方 cache 有 ${poisoned.length} 份查無資料殘檔（新版讀到會重抓）：${poisoned.slice(0, 5).join('、')}`)
+  if (poisoned.length) notes.push(`官方 cache 有 ${poisoned.length} 份查無資料檔（平日的讀到會重抓，週末的照用）：${poisoned.slice(0, 5).join('、')}`)
 
   // 3. 週五：上一個週五預告、事件日在本集之後的事件——只能登記延後／待公布。
   if (target.slotType === 'fri') {
     const prior = previousFriday(podcastDir, airDate)
-    const register = prior ? readJson(path.join(podcastDir, prior, 'event-forward-register.json')) : null
+    const registerFile = prior ? path.join(podcastDir, prior, 'event-forward-register.json') : null
+    const register = registerFile ? readJson(registerFile) : null
+    if (registerFile && !Array.isArray(register?.events)) {
+      codeIssues.push(`${prior}/event-forward-register.json 讀不到或格式不對：下午事件開獎會卡住`)
+    }
     const future = (register?.events ?? []).filter((event) => typeof event?.date === 'string' && event.date > airDate)
     if (future.length) notes.push(`${prior} 預告的 ${future.map((event) => `${event.event_id}（${event.date}）`).join('、')} 在本集之後：稿裡講「還沒到開獎日」，review 登記延後／待公布`)
   }
