@@ -35,12 +35,21 @@ export function newPreviewGeneration(podcastDir, episodeArg) {
   return { id, dir }
 }
 
+// 標記正指著的 generation 一律不刪：就算呼叫端以為自己沒發布成功（例如發布後的清理丟錯），
+// 已提交的那一組也不能被當成半套丟掉（Codex R12 H2）。回傳是否真的刪了。
 export function discardPreviewGeneration(podcastDir, episodeArg, id) {
   if (!GENERATION_ID.test(id)) throw Error(`PREVIEW_GENERATION_ID_INVALID ${id}`)
+  if (markerGeneration(podcastDir, episodeArg) === id) return false
   fs.rmSync(path.join(rootOf(podcastDir, episodeArg), 'generations', id), { recursive: true, force: true })
+  return true
+}
+
+function markerGeneration(podcastDir, episodeArg) {
+  try { return JSON.parse(fs.readFileSync(path.join(rootOf(podcastDir, episodeArg), PREVIEW_COMPLETE_FILE), 'utf8'))?.generation ?? null } catch { return null }
 }
 
 // 只在子程序成功後呼叫。兩檔缺一或空檔就不發布、回 false；發布＝一次 rename 換上新標記。
+// rename 之後就是已提交：之後的回收失敗只是沒清到舊目錄，不能讓呼叫端以為沒發布（Codex R12 H2）。
 export function publishPreviewGeneration(podcastDir, episodeArg, id) {
   if (!GENERATION_ID.test(id)) throw Error(`PREVIEW_GENERATION_ID_INVALID ${id}`)
   const root = rootOf(podcastDir, episodeArg)
@@ -55,17 +64,24 @@ export function publishPreviewGeneration(podcastDir, episodeArg, id) {
   const temporary = path.join(root, `.${PREVIEW_COMPLETE_FILE}.${id}.tmp`)
   fs.writeFileSync(temporary, `${JSON.stringify(marker, null, 2)}\n`)
   fs.renameSync(temporary, path.join(root, PREVIEW_COMPLETE_FILE))
-  collectStaleGenerations(podcastDir, episodeArg)
+  try { collectStaleGenerations(podcastDir, episodeArg) } catch (error) {
+    console.error(`PREVIEW_GC_SKIPPED ${episodeArg}: ${error.message}`)
+  }
   return true
 }
 
+// 兩個程序可能同時回收同一個舊目錄：別人先刪掉了（ENOENT）就跳過，不當成錯誤。
 function collectStaleGenerations(podcastDir, episodeArg) {
-  const current = readCompletePreview(podcastDir, episodeArg)?.marker.generation
+  const current = markerGeneration(podcastDir, episodeArg)
   const dir = path.join(rootOf(podcastDir, episodeArg), 'generations')
   for (const name of fs.readdirSync(dir)) {
     if (name === current || !GENERATION_ID.test(name)) continue
-    const stat = fs.lstatSync(path.join(dir, name))
-    if (stat.isDirectory() && Date.now() - stat.mtimeMs > STALE_GENERATION_MS) {
+    let stat
+    try { stat = fs.lstatSync(path.join(dir, name)) } catch (error) {
+      if (error.code === 'ENOENT') continue
+      throw error
+    }
+    if (stat.isDirectory() && Date.now() - stat.mtimeMs > STALE_GENERATION_MS && markerGeneration(podcastDir, episodeArg) !== name) {
       fs.rmSync(path.join(dir, name), { recursive: true, force: true })
     }
   }

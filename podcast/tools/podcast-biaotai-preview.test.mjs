@@ -5,7 +5,7 @@ import path from 'node:path'
 import test from 'node:test'
 
 import { fridayTarget, runBiaotaiPreview } from './podcast-biaotai-preview.mjs'
-import { readCompletePreview } from './lib/biaotai-preview-complete.mjs'
+import { discardPreviewGeneration, readCompletePreview } from './lib/biaotai-preview-complete.mjs'
 
 // 假 scanner：成功時照真 scan_biaotai 的順序先寫 JSON 再寫 markdown；name 讓兩次產出可分辨。
 const writeOutputs = (args, { md = true, name = '瑞昱' } = {}) => {
@@ -118,4 +118,64 @@ test('scanner 回成功但 markdown 沒寫出：不標完成', (t) => {
   const result = runBiaotaiPreview(root, { episodeArg: 'ep62', slotType: 'fri', airDate: '2026-10-09' }, { spawn })
   assert.equal(result.status, 'PREVIEW_NOT_READY')
   assert.equal(readCompletePreview(root, 'ep62'), null)
+})
+
+// Codex R12 H2：發布（rename）之後的回收出錯。雙程序實測是 A 先刪掉了舊目錄、B 的 lstat 拿到 ENOENT，
+// 例外讓 B 以為沒發布、把已被標記指著的自己那組丟掉——標記指向不存在的目錄。這裡在同程序內重現同一個交錯：
+// lstat 舊目錄之前先把它刪掉（就像另一個程序剛刪），再呼叫真的 lstat，拿到的是檔案系統給的 ENOENT。
+const staleGeneration = (root, ep, id) => {
+  const dir = path.join(root, ep, 'biaotai-preview', 'generations', id)
+  fs.mkdirSync(dir, { recursive: true })
+  const old = new Date(Date.now() - 3 * 60 * 60_000)
+  fs.utimesSync(dir, old, old)
+  return dir
+}
+test('R12 H2：回收時舊目錄已被別的程序刪掉（真 ENOENT）：照常發布，其餘舊目錄照樣回收', (t) => {
+  const root = tempRoot(t)
+  const target = { episodeArg: 'ep62', slotType: 'fri', airDate: '2026-10-09' }
+  const goneFirst = staleGeneration(root, 'ep62', 'g1000000000000-1-aaaaaaaa')
+  const stillThere = staleGeneration(root, 'ep62', 'g1000000000000-2-bbbbbbbb')
+  const realLstat = fs.lstatSync
+  let raced = false
+  t.mock.method(fs, 'lstatSync', (file, ...rest) => {
+    if (!raced && (file === goneFirst || file === stillThere)) {
+      raced = true
+      fs.rmSync(file, { recursive: true, force: true })
+    }
+    return realLstat(file, ...rest)
+  })
+  const errors = t.mock.method(console, 'error', () => {})
+  const result = runBiaotaiPreview(root, target, { spawn: (_cmd, args) => { writeOutputs(args); return { status: 0 } } })
+  t.mock.restoreAll()
+  assert.equal(result.status, 'PREVIEW_WRITTEN')
+  assert.ok(raced, '交錯有發生')
+  assert.deepEqual(readPair(root, 'ep62'), ['瑞昱', '| 瑞昱 |\n'])
+  assert.deepEqual(generations(root, 'ep62'), [readCompletePreview(root, 'ep62').marker.generation], '另一個舊目錄也回收了')
+  assert.equal(errors.mock.callCount(), 0, '別人先刪掉不是錯誤')
+})
+
+test('R12 H2：回收碰到別的錯誤（EACCES）：已提交的那組仍算發布、仍可讀', (t) => {
+  const root = tempRoot(t)
+  const target = { episodeArg: 'ep62', slotType: 'fri', airDate: '2026-10-09' }
+  const stale = staleGeneration(root, 'ep62', 'g1000000000000-1-aaaaaaaa')
+  const realLstat = fs.lstatSync
+  t.mock.method(fs, 'lstatSync', (file, ...rest) => {
+    if (file === stale) { const error = Error(`EACCES: permission denied, lstat '${file}'`); error.code = 'EACCES'; throw error }
+    return realLstat(file, ...rest)
+  })
+  const errors = t.mock.method(console, 'error', () => {})
+  const result = runBiaotaiPreview(root, target, { spawn: (_cmd, args) => { writeOutputs(args); return { status: 0 } } })
+  t.mock.restoreAll()
+  assert.equal(result.status, 'PREVIEW_WRITTEN')
+  assert.deepEqual(readPair(root, 'ep62'), ['瑞昱', '| 瑞昱 |\n'])
+  assert.match(String(errors.mock.calls[0]?.arguments[0]), /PREVIEW_GC_SKIPPED/u)
+})
+
+test('R12 H2：丟棄不會刪掉標記正指著的那組', (t) => {
+  const root = tempRoot(t)
+  const target = { episodeArg: 'ep62', slotType: 'fri', airDate: '2026-10-09' }
+  assert.equal(runBiaotaiPreview(root, target, { spawn: (_cmd, args) => { writeOutputs(args); return { status: 0 } } }).status, 'PREVIEW_WRITTEN')
+  const current = readCompletePreview(root, 'ep62').marker.generation
+  assert.equal(discardPreviewGeneration(root, 'ep62', current), false)
+  assert.deepEqual(readPair(root, 'ep62'), ['瑞昱', '| 瑞昱 |\n'])
 })
