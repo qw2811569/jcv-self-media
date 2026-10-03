@@ -3168,6 +3168,15 @@ test('EP62：上週五有實錄候選但沒明文選定就擋並給選定指令�
     research.input_dispositions.parent_friday_transcript, '研究後才選定，寫稿不補挑')
 })
 
+test('EP62：凍結的研究 brief 沒記 parent_friday_transcript（舊版 brief）就擋，不在寫稿階段補挑', t => {
+  const fixture = parentFridayFixture(t)
+  const research = methodBuild(fixture, 'fri', 'research')
+  delete research.input_dispositions.parent_friday_transcript
+  writeCoworkBrief({ podcastDir: fixture.root, brief: research })
+  freezeResearch(fixture)
+  assert.throws(() => methodBuild(fixture, 'fri', 'writing'), /凍結的研究 brief 沒有 parent_friday_transcript，不在寫稿階段補挑/u)
+})
+
 test('EP62：上一個週五沒有實錄或沒發布就照實 absent，不拿週三頂替；開獎母體與 resolver 指不同集就擋', t => {
   const fixture = parentFridayFixture(t, { ep50Transcript: false })
   const { root } = fixture
