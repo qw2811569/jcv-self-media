@@ -207,6 +207,7 @@
     "tools/lib/post-transcript-voice.mjs",
     "tools/lib/production-lock.mjs",
     "tools/lib/public-style-rules.mjs",
+    "tools/lib/q2-publication-provenance.mjs",
     "tools/lib/q4-return-band.mjs",
     "tools/lib/recording-adaptation-chain.mjs",
     "tools/lib/recording-market-pack.mjs",
