@@ -3,7 +3,7 @@ import path from 'node:path'
 import crypto from 'node:crypto'
 import { PREVIEW_COMPLETE_FILE, readCompletePreview } from './biaotai-preview-complete.mjs'
 import { resolvePriorFriday } from './previous-friday.mjs'
-import { episodeFileNames, transcriptCandidateTiers } from './transcript-tiers.mjs'
+import { episodeFileNames, PARENT_FRIDAY_TRANSCRIPT_FIRST_EPISODE, transcriptCandidateTiers } from './transcript-tiers.mjs'
 
 const hash = value => crypto.createHash('sha256').update(value).digest('hex')
 
@@ -85,7 +85,8 @@ export function authorPrepareDigest({ podcastDir, episode }) {
   // 週五 brief 的 parent_friday_transcript 從上一個週五資料夾挑實錄：候選檔出現、消失、被改都會改變 prepare 結果
   // （多一份同層候選會判紅，刪掉就修好）。只收 builder 同一份規則圈出的候選，製作備註等其他檔不收——
   // 每集續接額度有限，無關檔的改動被當成修復，會把額度耗在沒修好的重試上，真正的修復反而被擋（Codex R19）。
-  if (priorFriday) {
+  // builder 只在 EP61 起的週五綁這一項；週三與更早的週五不收，理由同上。
+  if (priorFriday && current.slot_type === 'fri' && current.episode >= PARENT_FRIDAY_TRANSCRIPT_FIRST_EPISODE) {
     for (const name of transcriptCandidateTiers(episodeFileNames(root, priorFriday), priorFriday).flat().sort()) {
       add(`${priorFriday}/${name}`)
     }

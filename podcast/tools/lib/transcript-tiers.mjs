@@ -3,6 +3,9 @@
 import fs from 'node:fs'
 import path from 'node:path'
 
+// 週五 brief 從這一集起綁 parent_friday_transcript；builder 與 prepare 指紋用同一個起點。
+export const PARENT_FRIDAY_TRANSCRIPT_FIRST_EPISODE = 61
+
 // 舊解析器的四層檔名規則，原樣保留。
 export function transcriptCandidateTiers(names, episode) {
   const upper = episode.toUpperCase()

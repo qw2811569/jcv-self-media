@@ -108,3 +108,16 @@ test('續接指紋：上週五資料夾的實錄候選出現或被改就變；�
   write(dir, 'ep60/ep60.mlx-turbo.txt', '第二份候選')
   assert.ok('ep60/ep60.mlx-turbo.txt' in digest().inputs, '多一份同層候選會讓 build 判紅，指紋要看得到')
 })
+
+test('續接指紋：builder 不綁上週五實錄的集（週三、EP61 以前的週五）不收那些候選', (t) => {
+  const dir = fixture(t, { ep60: friday(60, '2026-10-02'), ep58: friday(58, '2026-09-25'),
+    ep59: { episode: 59, air_date: '2026-09-30', slot_type: 'wed', status: 'published' },
+    ep61: { episode: 61, air_date: '2026-10-07', slot_type: 'wed', status: 'in_production' } })
+  write(dir, 'ep58/ep58-逐字稿.md', 'EP58')
+  write(dir, 'ep60/ep60-逐字稿.md', 'EP60')
+  for (const [episode, candidate] of [['ep61', 'ep60/ep60-逐字稿.md'], ['ep60', 'ep58/ep58-逐字稿.md']]) {
+    const digest = authorPrepareDigest({ podcastDir: dir, episode })
+    assert.equal(candidate in digest.inputs, false, `${episode} 不收 ${candidate}`)
+  }
+  assert.ok('ep60/ep60-逐字稿.md' in authorPrepareDigest({ podcastDir: dir, episode: 'ep62' }).inputs, '對照：EP62 週五要收')
+})
