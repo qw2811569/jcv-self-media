@@ -148,91 +148,48 @@ test('R12 H1 gate 的牙齒：Codex 另寫的查找、舊版七處各自的寫�
   assert.deepEqual(rowDateOrderingHits('tools/x.mjs', '    if (event.date > contract.registry.air_date) {'), [])
 })
 
-// Codex R13 H1：語法 gate 連兩輪被普通寫法穿過，改成「行為 witness＋讀取者清單」。會找上一個週五的呼叫點逐一登記
-// 它的行為 witness（previous-friday-callers.test.mjs 或 deadline 測試裡的標題），而且必須真的 import 唯一 resolver；
-// 其餘讀 registry 的檔 2026-10-03 依 slot_type／air_date 排序比較的全掃（R12／R13 Claude 附 grep 原文）判定不找前集；
-// R14 換成欄位錨點後多出的 11 個檔，air_date 只用在單一集或本集日期的比較，同樣不找前集。
-// 新檔開始讀 registry 就紅：判斷它會不會找上一個週五——會，就改用 resolvePriorFriday 並補 witness；不會，就登記在
-// OTHER_REGISTRY_READERS。這份清單只會在「新增讀取者」時提醒，既有檔內新增的查找仍靠上面的警報與 review。
-const PRIOR_FRIDAY_CALLERS = new Map([
-  ['tools/lib/friday-fixed-units.mjs', ['previous-friday-callers.test.mjs', 'friday-fixed-units：同日兩集沒有前集']],
-  ['tools/check-friday-events.mjs', ['previous-friday-callers.test.mjs', 'check-friday-events：同日兩集回 source=null']],
-  ['tools/podcast-recording-preflight.mjs', ['previous-friday-callers.test.mjs', 'recording-preflight：同日兩集要 Code 處理']],
-  ['tools/lib/weekly-taiwan-watch-gate.mjs', ['previous-friday-callers.test.mjs', 'weekly gate（公開入口）：同日兩集只報 ambiguity']],
-  ['tools/lib/author-prepare-digest.mjs', ['previous-friday-callers.test.mjs', 'author-prepare-digest：同日兩集不把任一集']],
-  ['tools/lib/acceptance-identity.mjs', ['previous-friday-callers.test.mjs', 'acceptance-identity：列順序不改身分']],
-  ['tools/podcast-recording-deadline.mjs', ['podcast-recording-deadline.test.mjs', 'R11 H1：上一個週五同一天兩集']],
-])
-const OTHER_REGISTRY_READERS = new Set([
-  'tools/build-cowork-brief.mjs',
-  'tools/check-active-episode-date.mjs',
-  'tools/check-biaotai-scan-capability.mjs',
-  'tools/check-cowork-brief.mjs',
-  'tools/check-editorial-intake.mjs',
-  'tools/check-fixed-units.mjs',
-  'tools/check-industry-map-curriculum.mjs',
-  'tools/check-industry-q4-due.mjs',
-  'tools/check-post-close-witness.mjs',
-  'tools/check-production-receipt.mjs',
-  'tools/check-replay-isolation.mjs',
-  'tools/check-research-mainline-strategy.mjs',
-  'tools/collect-editorial-intake.mjs',
-  'tools/cowork-session-guard.mjs',
-  'tools/delivery-drill-fixture.mjs',
-  'tools/ensure-production-episode.mjs',
-  'tools/ep-deliverables.check-all.mjs',
-  'tools/lib/card-registry-source.mjs',
-  'tools/lib/editorial-intake.mjs',
-  'tools/lib/episode-contract.mjs',
-  'tools/lib/friday-selection-authority.mjs',
-  'tools/lib/podcast-author-policy.mjs',
-  'tools/lib/production-notify.mjs',
-  'tools/lib/production-receipt.mjs',
-  'tools/lib/q1-sector-confirmation.mjs',
-  'tools/lib/research-mainline-job.mjs',
-  'tools/lib/research-mainline-preflight.mjs',
-  'tools/lib/review-projection.mjs',
-  'tools/lib/strategy-evaluation-loop.mjs',
-  'tools/notify-research-mainline-startup.mjs',
-  'tools/podcast-biaotai-preview.mjs',
-  'tools/preflight-new-call.mjs',
-  'tools/prepare-cowork-materials.mjs',
-  'tools/prepare-friday-release.mjs',
-  'tools/prepare-research-mainline-calendar.mjs',
-  'tools/prepare-reveal-inputs.mjs',
-  'tools/prepare-shared-research.mjs',
-  'tools/promote-audience-brief.mjs',
-  'tools/record-research-mainline-missed.mjs',
-  'tools/render-friday-carousel-draft.mjs',
-  'tools/rollover-episode-registry.mjs',
-  'tools/run-cowork-handoff.mjs',
-  'tools/run-podcast-author-job.mjs',
-  'tools/run-podcast-card-job.mjs',
-  'tools/run-podcast-delivery-job.mjs',
-  'tools/run-podcast-inbox-job.mjs',
-  'tools/run-podcast-production-tick.mjs',
-  'tools/run-podcast-release-job.mjs',
-  'tools/run-slot.mjs',
-  'tools/run-weekly-scorecard.mjs',
-  'tools/vendor/cowork-brief-validator.mjs',
-])
-// 讀取者的錨點（Codex R14）：只認檔名、`registry.episodes`、`episodeRegistry` 三種字樣時，「呼叫端傳路徑、解構 episodes」
-// 的 helper 一個字樣都沒有。registry 列一定要讀 `air_date` 與 `slot_type` 才找得到上一個週五，所以同一檔裡兩個欄位名
-// 都出現（點號、中括號、解構都算）也算讀取者。動態拼出欄位名（'air' + '_date'）看不到，那是刻意規避，靠 review。
-const REGISTRY_READ_TEXT = /episode-registry\.json|registry\??\.episodes|episodeRegistry/u
-const readsRegistry = (text) => REGISTRY_READ_TEXT.test(text) || (/\bair_date\b/u.test(text) && /\bslot_type\b/u.test(text))
+// Codex R13–R15 H1：封閉保證在 previous-friday-callers.test.mjs 的行為 witness；這支負責「新模組一定被看到」。
+// R14、R15 兩輪都用內容錨點找讀取者（字樣、再加欄位名），兩輪都被普通 helper 穿過（傳路徑＋解構、只靠 weekday）。
+// 所以不再猜內容：每個已版控的 tools 模組都在 tools/previous-friday-inventory.json 分類，新增模組沒分類就紅。
+// 三類各有機械條件：callers 要 import 唯一 resolver＋有行為 witness；registry_field_users 檔案真的含 registry 字樣
+// 或欄位名；no_registry_fields 檔案裡一個 registry 欄位名或檔名字樣都沒有。
+const REGISTRY_TEXT = /episode-registry\.json|registry\??\.episodes|episodeRegistry/u
+const REGISTRY_FIELD = /\b(air_date|slot_type|previous_published_episode)\b/u
+export function inventoryProblems(podcastDir, inventory, files) {
+  const problems = []
+  const sections = [Object.keys(inventory.callers), Object.keys(inventory.registry_field_users), inventory.no_registry_fields]
+  const declared = sections.flat()
+  if (new Set(declared).size !== declared.length) problems.push('同一模組出現在兩類')
+  for (const file of files.filter((item) => !declared.includes(item))) {
+    problems.push(`新模組沒有分類：${file}——會自己找上一個週五就改用 resolvePriorFriday、列進 callers 並在 previous-friday-callers.test.mjs 補 witness；不會就依內容列 registry_field_users（寫判定依據）或 no_registry_fields`)
+  }
+  for (const file of declared.filter((item) => !files.includes(item))) problems.push(`清單裡的模組已不存在：${file}`)
+  const read = (file) => fs.readFileSync(path.join(podcastDir, file), 'utf8')
+  for (const [file, { witness_test: testFile, witness_title: title }] of Object.entries(inventory.callers)) {
+    if (!files.includes(file)) continue
+    if (!/from ['"][./]*(?:lib\/)?previous-friday\.mjs['"]/u.test(read(file))) problems.push(`${file} 沒有用唯一 resolver`)
+    if (!fs.readFileSync(path.join(podcastDir, 'tools', testFile), 'utf8').includes(`test('${title}`)) problems.push(`${file} 的行為 witness 不見了：${title}`)
+  }
+  for (const [file, basis] of Object.entries(inventory.registry_field_users)) {
+    if (!files.includes(file)) continue
+    if (typeof basis !== 'string' || !basis.trim()) problems.push(`${file} 缺判定依據`)
+    const text = read(file)
+    if (!REGISTRY_TEXT.test(text) && !REGISTRY_FIELD.test(text)) problems.push(`${file} 已不含 registry 字樣或欄位名，改列 no_registry_fields`)
+  }
+  for (const file of inventory.no_registry_fields) {
+    if (!files.includes(file)) continue
+    const text = read(file)
+    if (REGISTRY_TEXT.test(text) || REGISTRY_FIELD.test(text)) problems.push(`${file} 含 registry 字樣或欄位名，不能列 no_registry_fields`)
+  }
+  return problems
+}
 
-test('R13 H1：讀 registry 的檔都登記過；找上一個週五的呼叫點都有行為 witness 且用唯一 resolver', () => {
+test('R15 H1：每個 tools 模組都分類過；找上一個週五的模組都用唯一 resolver 且有行為 witness', () => {
   const podcastDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
   const files = execFileSync('git', ['ls-files', '--', 'tools/*.mjs', 'tools/**/*.mjs'], { cwd: podcastDir, encoding: 'utf8' })
     .split('\n').filter((file) => file && !file.endsWith('.test.mjs') && file !== 'tools/lib/previous-friday.mjs')
-  const readers = files.filter((file) => readsRegistry(fs.readFileSync(path.join(podcastDir, file), 'utf8')))
-  assert.deepEqual(readers.filter((file) => !PRIOR_FRIDAY_CALLERS.has(file) && !OTHER_REGISTRY_READERS.has(file)), [],
-    '新的 registry 讀取者：會找上一個週五就改用 resolvePriorFriday 並在 previous-friday-callers.test.mjs 補 witness，不會就登記 OTHER_REGISTRY_READERS')
-  const declared = [...PRIOR_FRIDAY_CALLERS.keys(), ...OTHER_REGISTRY_READERS]
-  assert.deepEqual(declared.filter((file) => !readers.includes(file)), [], '登記的檔已不再讀 registry，清單要跟著改')
-  for (const [file, [testFile, title]] of PRIOR_FRIDAY_CALLERS) {
-    assert.match(fs.readFileSync(path.join(podcastDir, file), 'utf8'), /from ['"][./]*(?:lib\/)?previous-friday\.mjs['"]/u, `${file} 沒有用唯一 resolver`)
-    assert.ok(fs.readFileSync(path.join(podcastDir, 'tools', testFile), 'utf8').includes(`test('${title}`), `${file} 的行為 witness 不見了：${title}`)
-  }
+  assert.ok(files.length > 200, `只掃到 ${files.length} 個模組，掃描範圍不對`)
+  const inventory = JSON.parse(fs.readFileSync(path.join(podcastDir, 'tools/previous-friday-inventory.json'), 'utf8'))
+  assert.equal(inventory.schema, 'previous-friday-inventory/v1')
+  assert.deepEqual(inventoryProblems(podcastDir, inventory, files), [])
 })
