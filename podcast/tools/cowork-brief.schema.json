@@ -229,6 +229,66 @@
       "type": "string",
       "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]+)?(Z|[+-][0-9]{2}:[0-9]{2})$"
     },
+    "parentFridayTranscriptDisposition": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["role", "requirement", "state", "consumable", "reason", "episode", "candidates"],
+          "properties": {
+            "role": { "const": "parent_friday_transcript" },
+            "requirement": { "const": "optional" },
+            "state": { "const": "absent" },
+            "consumable": { "const": false },
+            "reason": { "const": "prior_friday_ambiguous" },
+            "episode": { "type": "null" },
+            "candidates": { "type": "array", "minItems": 2, "uniqueItems": true, "items": { "type": "string", "pattern": "^ep[1-9][0-9]*$" } }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["role", "requirement", "state", "consumable", "reason", "episode"],
+          "properties": {
+            "role": { "const": "parent_friday_transcript" },
+            "requirement": { "const": "optional" },
+            "state": { "const": "absent" },
+            "consumable": { "const": false },
+            "reason": { "const": "no_prior_friday" },
+            "episode": { "type": "null" }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["role", "requirement", "state", "consumable", "reason", "episode"],
+          "properties": {
+            "role": { "const": "parent_friday_transcript" },
+            "requirement": { "const": "optional" },
+            "state": { "const": "absent" },
+            "consumable": { "const": false },
+            "reason": { "enum": ["prior_friday_not_published", "transcript_missing"] },
+            "episode": { "type": "string", "pattern": "^ep[1-9][0-9]*$" }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["role", "episode", "path", "requirement", "state", "producer_lane", "consumable", "sha256", "bytes"],
+          "properties": {
+            "role": { "const": "parent_friday_transcript" },
+            "episode": { "type": "string", "pattern": "^ep[1-9][0-9]*$" },
+            "path": { "type": "string", "pattern": "^ep[1-9][0-9]*/[^/]+$" },
+            "requirement": { "const": "optional" },
+            "state": { "const": "present" },
+            "producer_lane": { "type": "string", "minLength": 1 },
+            "consumable": { "const": true },
+            "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+            "bytes": { "type": "integer", "minimum": 1 }
+          }
+        }
+      ]
+    },
     "biaotaiPreviewDisposition": {
       "oneOf": [
         {
@@ -322,6 +382,7 @@
       "properties": {
         "daily_analysis": { "$ref": "#/definitions/dailyAnalysisDisposition" },
         "biaotai_preview": { "$ref": "#/definitions/biaotaiPreviewDisposition" },
+        "parent_friday_transcript": { "$ref": "#/definitions/parentFridayTranscriptDisposition" },
         "recording_market_pack": {
           "type": "object",
           "additionalProperties": false,

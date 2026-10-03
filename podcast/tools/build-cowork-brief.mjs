@@ -29,6 +29,7 @@ import {
 } from './lib/bound-method-roles.mjs'
 import { hasBoundSourceFreeze, readActiveBoundMethodSnapshots } from './lib/bound-method-snapshots.mjs'
 import { PREVIEW_COMPLETE_FILE, readCompletePreview } from './lib/biaotai-preview-complete.mjs'
+import { resolvePriorFriday } from './lib/previous-friday.mjs'
 
 export { METHOD_CANONICAL_INPUTS, VOICE_CALIBRATION_INPUTS, BOUND_METHOD_ROLES }
 
@@ -678,41 +679,47 @@ export function resolvePriorActualTranscript(podcastDir, contract) {
   }
 
   for (const episode of candidates) {
-    const directory = path.join(path.resolve(podcastDir), episode)
-    let names
-    try {
-      names = fs.readdirSync(directory).filter((name) => {
-        try {
-          const stats = fs.lstatSync(path.join(directory, name))
-          return stats.isFile() && !stats.isSymbolicLink()
-        } catch {
-          return false
-        }
-      })
-    } catch (error) {
-      if (error.code !== 'ENOENT') fail(`prior actual transcript 無法掃描 ${episode}：${error.message}`)
-      names = []
-    }
-
-    const upper = episode.toUpperCase()
-    const lower = episode.toLowerCase()
-    const plainEpisodeTxt = names.filter((name) => name === `${upper}.txt`)
-    const exactTranscriptTxt = names.filter((name) => name === `${upper}.逐字稿.txt`)
-    const datedPlainTxt = names.filter((name) => {
-      const lowerName = name.toLowerCase()
-      return lowerName.endsWith('.txt') && lowerName.includes(lower) &&
-        !lowerName.includes('.raw.') && !lowerName.includes('逐字稿') && !lowerName.includes('asr-prompt')
-        && !lowerName.includes('audio-edit-filter') && !lowerName.includes('script-vs-delivery')
-    })
-    const markdownTranscript = names.filter((name) => name.toLowerCase() === `${lower}-逐字稿.md`)
-    const selected = firstUniqueTier(
-      // 已校對的逐字稿優先於同集多份 ASR .txt sidecar；後者不能因檔名含集號就擠掉成品。
-      [plainEpisodeTxt, exactTranscriptTxt, markdownTranscript, datedPlainTxt],
-      `prior actual transcript ${episode}`,
-    )
-    if (selected) return `${episode}/${selected}`
+    const selected = episodeActualTranscript(podcastDir, episode)
+    if (selected) return selected
   }
   fail(`prior actual transcript 找不到已發布且有 actual 逐字稿的前集（已查 ${candidates.join(' → ')}）`)
+}
+
+// 某一集自己的 actual 逐字稿（ep<N>/<檔名>），沒有就回 null；同一層多份照樣判紅。
+function episodeActualTranscript(podcastDir, episode, label = 'prior actual transcript') {
+  const directory = path.join(path.resolve(podcastDir), episode)
+  let names
+  try {
+    names = fs.readdirSync(directory).filter((name) => {
+      try {
+        const stats = fs.lstatSync(path.join(directory, name))
+        return stats.isFile() && !stats.isSymbolicLink()
+      } catch {
+        return false
+      }
+    })
+  } catch (error) {
+    if (error.code !== 'ENOENT') fail(`${label} 無法掃描 ${episode}：${error.message}`)
+    names = []
+  }
+
+  const upper = episode.toUpperCase()
+  const lower = episode.toLowerCase()
+  const plainEpisodeTxt = names.filter((name) => name === `${upper}.txt`)
+  const exactTranscriptTxt = names.filter((name) => name === `${upper}.逐字稿.txt`)
+  const datedPlainTxt = names.filter((name) => {
+    const lowerName = name.toLowerCase()
+    return lowerName.endsWith('.txt') && lowerName.includes(lower) &&
+      !lowerName.includes('.raw.') && !lowerName.includes('逐字稿') && !lowerName.includes('asr-prompt')
+      && !lowerName.includes('audio-edit-filter') && !lowerName.includes('script-vs-delivery')
+  })
+  const markdownTranscript = names.filter((name) => name.toLowerCase() === `${lower}-逐字稿.md`)
+  const selected = firstUniqueTier(
+    // 已校對的逐字稿優先於同集多份 ASR .txt sidecar；後者不能因檔名含集號就擠掉成品。
+    [plainEpisodeTxt, exactTranscriptTxt, markdownTranscript, datedPlainTxt],
+    `${label} ${episode}`,
+  )
+  return selected ? `${episode}/${selected}` : null
 }
 
 function callsById(rows, label) {
@@ -1330,7 +1337,35 @@ export function biaotaiPreviewDisposition(podcastDir, episodeArg) {
     md_path: md.relative, md_sha256: sha(mdBytes), md_bytes: mdBytes.length }
 }
 
-function buildInputDispositions(contract, producerOf, dailyDisposition, previewDisposition = null) {
+// 週五第二段開獎對照的「上一個週五實錄」（Codex R18）。prior_actual_transcript 是播出日前最近一集
+// 已發布的實錄，週五集時多半是週三，只能拿來對照講稿與口條，不能當上週五。這裡由唯一 resolver
+// 找上一個週五，再取那一集自己的實錄；同一天兩集、沒發布、沒有實錄都照實記 absent，不拿別集頂替。
+export function parentFridayTranscriptDisposition(podcastDir, contract, producerOf) {
+  let registry
+  try {
+    registry = JSON.parse(fs.readFileSync(contract.sources.episodeRegistry.path, 'utf8'))
+  } catch (error) {
+    fail(`episode-registry.json 無法讀取 parent friday transcript：${error.message}`)
+  }
+  const { prior, ambiguous } = resolvePriorFriday(registry.episodes,
+    { airDate: contract.registry.air_date, episode: Number(contract.episode) })
+  const absent = (reason, extra = {}) => ({ role: 'parent_friday_transcript', requirement: 'optional', state: 'absent',
+    consumable: false, reason, ...extra })
+  if (ambiguous) return absent('prior_friday_ambiguous', { episode: null, candidates: ambiguous })
+  if (!prior) return absent('no_prior_friday', { episode: null })
+  if (prior.entry.status !== 'published') return absent('prior_friday_not_published', { episode: prior.episodeArg })
+  const selected = episodeActualTranscript(podcastDir, prior.episodeArg, 'parent friday transcript')
+  if (!selected) return absent('transcript_missing', { episode: prior.episodeArg })
+  const file = resolveRegularInput(podcastDir, selected, 'parent_friday_transcript')
+  const bytes = fs.readFileSync(file.absolute)
+  if (!bytes.length) fail(`parent_friday_transcript 不得為空檔：${selected}`)
+  return { role: 'parent_friday_transcript', episode: prior.episodeArg, path: file.relative, requirement: 'optional',
+    state: 'present', producer_lane: producerOf(file.relative).lane, consumable: true,
+    sha256: crypto.createHash('sha256').update(bytes).digest('hex'), bytes: bytes.length }
+}
+
+function buildInputDispositions(contract, producerOf, dailyDisposition, previewDisposition = null,
+  parentFridayDisposition = null) {
   if (contract.slotType !== 'fri') return { daily_analysis: dailyDisposition }
   const episodeArg = contract.episodeArg
   const disposition = ({ role, filename, requirement, state, reason = undefined }) => {
@@ -1371,6 +1406,7 @@ function buildInputDispositions(contract, producerOf, dailyDisposition, previewD
       state: 'deferred',
     }),
     ...(previewDisposition ? { biaotai_preview: previewDisposition } : {}),
+    ...(parentFridayDisposition ? { parent_friday_transcript: parentFridayDisposition } : {}),
   }
 }
 
@@ -1875,9 +1911,17 @@ export function buildCoworkBrief({
     contract.registry.air_date,
     producerOf,
   )
+  const fixedFriday = contract.slotType === 'fri' && Number(contract.episode) >= 61
   const inputDispositions = buildInputDispositions(contract, producerOf, dailyDisposition,
-    contract.slotType === 'fri' && Number(contract.episode) >= 61 ? biaotaiPreviewDisposition(root, contract.episodeArg) : null)
+    fixedFriday ? biaotaiPreviewDisposition(root, contract.episodeArg) : null,
+    fixedFriday ? parentFridayTranscriptDisposition(root, contract, producerOf) : null)
   const slotInputs = slotInputPaths(root, contract, { makeReceipt, missingHintFor, trackingUniverseAuthority, phase })
+  // 開獎母體（verdicts.parent_population）與開獎實錄必須是同一個上一個週五，不能各自解出不同集。
+  const parentFriday = inputDispositions.parent_friday_transcript
+  const parentCalls = slotInputs.pathPairs.find(([role]) => role === 'parent_published_calls')?.[1]
+  if (parentFriday?.episode && parentCalls && !parentCalls.startsWith(`${parentFriday.episode}/`)) {
+    fail(`上一個週五身分不一致：parent_published_calls=${parentCalls}，resolver=${parentFriday.episode}`)
+  }
   const priorTranscript = resolvePriorActualTranscript(root, contract)
   // Writing resume 也重驗同一份 current intake，時間戳只是前次 prepare 的紀錄。
   const intake = phase === 'research' || resumeRecording || contract.slotType === 'fri' || isCodeFirst(contract)
