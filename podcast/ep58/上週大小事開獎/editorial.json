@@ -4,54 +4,58 @@
   "episode": "EP58",
   "window": {
     "start": "2026-09-21",
-    "end": "2026-09-25",
+    "end": "2026-10-02",
     "timezone": "Asia/Taipei"
   },
-  "calendar_sha256": "1dc6f6a77f64d1bae1d3e24a6b88920a88b0b30a6ab6e4750441284f3ee4877a",
-  "authored_from": "EP56 公開預告三事件；ep58/event-review-verdicts.json 的主持人判斷；MOPS 與兩市行情取 ep58／ep56 封存原料；休市表本輪實抓並把 9/28 更正為休市。",
+  "calendar_sha256": "30b88006f46d88d5994c8b19175f4f2e5ac6e35bc4f27fa1b95ec70c87cca1e8",
+  "authored_from": "EP56 預告三事件、EP58 實錄；10/3 本人要前瞻預測（行情到 10/2，預測日 10/3）；10/4 本人要用三把尺＋四因子，照 editorial-method〈未來股價〉整條鏈推未來四季並比同期間同業（framework-20261004.py v3_chain）。",
   "cover": {
-    "kicker": "國巨、奇鋐、雙鴻",
-    "headline": "奇鋐降回觀察，雙鴻也不追",
+    "kicker": "國巨、奇鋐、雙鴻、健策",
+    "headline": "雙鴻贏奇鋐，國巨輸大盤",
     "headline_subject": {
-      "event_id": "avc-hk-conference",
-      "stock_name": "奇鋐",
-      "stock_code": "3017",
+      "event_id": "auras-hk-conference",
+      "stock_name": "雙鴻",
+      "stock_code": "3324",
       "evidence_claim_ids": [
-        "avc-hk-conference-result"
+        "auras-hk-conference-result",
+        "cooling-after-20261002",
+        "cooling-forward-pe-20261002"
       ]
     },
-    "question": "同樣做散熱，健策漲了兩成五，奇鋐不到半成。市場到底在買誰？",
-    "scope": "股價比較：2026-09-18(Fri) 至 2026-09-24(Thu)",
-    "date_range": "2026-09-21(Mon) 至 2026-09-25(Fri)",
-    "box_label": "這週的取捨",
+    "question": "照公司展望與共同假設推算，雙鴻25倍、奇鋐29倍、國巨31倍。到十一月十三日，雙鴻贏奇鋐、國巨輸大盤；做不到就認錯。",
+    "scope": "後來股價：2026-09-24(Thu) 至 2026-10-02(Fri)",
+    "date_range": "2026-09-21(Mon) 至 2026-10-02(Fri)",
+    "box_label": "接下來的預測",
     "footer_left": "台灣事件 × 3",
-    "footer_right": "全球事件 × 0｜收盤截至 2026-09-24(Thu)"
+    "footer_right": "全球事件 × 0｜收盤截至 2026-10-02(Fri)｜預測日 2026-10-03(Sat)"
   },
   "slots": [
     {
       "role": "review-1",
       "event_id": "yageo-hk-conference",
       "evidence_claim_ids": [
-        "yageo-hk-conference-result"
+        "yageo-hk-conference-result",
+        "yageo-after-20261002",
+        "yageo-forward-pe-20261002"
       ],
       "section": "review",
       "box_label": "消息之後",
       "date_label": "2026-09-21(Mon) 至 2026-09-23(Wed)",
       "tone": "light",
-      "headline": "國巨漲5.45%，簡報仍是舊版",
-      "watch": "市場先拿舊資料漲價；這筆錢買的是期待，還不是已公布的獲利。",
+      "headline": "國巨先假設平速，預測輸大盤",
+      "watch": "九月二十四日到十月二日再漲7.93%，收626元；七月曾從1,140元跌到456.5元。",
       "details": [
         {
-          "label": "先前掛檔",
-          "text": "同份九月八日簡報，九月十一日新北、十六日台北論壇就已掛出。"
+          "label": "估值",
+          "text": "照七、八月的營收速度推，未來四季每股約20.1元、31倍；同業華新科35倍、凱美25倍。"
         },
         {
           "label": "目前判斷",
-          "text": "被動元件暫不升級；股價先漲，第三季毛利率才是下一關。"
+          "text": "獲利已改善；先假設接下來營收不再加速，照這條路徑預測到十一月十三日國巨報酬輸加權指數。"
         },
         {
           "label": "下一個檢查點",
-          "text": "十月看九月營收；第三季財報再核對報價與產品組合。"
+          "text": "九月營收超過179億就提前撤回；到期沒輸加權指數也認錯。"
         }
       ]
     },
@@ -59,26 +63,29 @@
       "role": "review-2",
       "event_id": "avc-hk-conference",
       "evidence_claim_ids": [
-        "avc-hk-conference-result"
+        "avc-hk-conference-result",
+        "avc-after-20261002",
+        "avc-q2-mops",
+        "avc-forward-pe-20261002"
       ],
       "section": "review",
       "box_label": "消息之後",
       "date_label": "2026-09-22(Tue) 至 2026-09-24(Thu)",
       "tone": "light",
-      "headline": "奇鋐先降觀察，雙鴻漲幅領先",
-      "watch": "兩場法說後，雙鴻與奇鋐自九月十一日起的漲幅差距，從7.04擴到20.25個百分點。",
+      "headline": "差距縮回十點內，改看雙鴻",
+      "watch": "九月十一日起雙鴻比奇鋐多漲的幅度，從20.25縮到8.58個百分點，碰到上週定的重評線。",
       "details": [
         {
-          "label": "上週條件",
-          "text": "差距沒縮就降級；這週擴大，所以奇鋐降回觀察。"
+          "label": "估值",
+          "text": "公司說ASIC第四季大批量生產，推每股約117元、29倍。"
         },
         {
           "label": "目前判斷",
-          "text": "獲利改善判斷暫留；第三季毛利率低於30%，或伺服器占比下修，就撤回。"
+          "text": "奇鋐財已成立；第四季先假設多一成，倍數仍比雙鴻還高：預測雙鴻報酬贏奇鋐。"
         },
         {
           "label": "下一個檢查點",
-          "text": "九月二十九日再比一次，差距縮回10個百分點內才重評。"
+          "text": "雙鴻九月營收不到31億元就提前撤回；到十一月十三日雙鴻沒贏奇鋐也認錯。"
         }
       ]
     },
@@ -86,26 +93,30 @@
       "role": "review-3",
       "event_id": "auras-hk-conference",
       "evidence_claim_ids": [
-        "auras-hk-conference-result"
+        "auras-hk-conference-result",
+        "cooling-after-20261002",
+        "cooling-q2-mops",
+        "cooling-forward-pe-20261002",
+        "jentech-aug-self-20260929"
       ],
       "section": "review",
       "box_label": "消息之後",
       "date_label": "2026-09-23(Wed)",
       "tone": "dark",
-      "headline": "雙鴻有買盤，現在仍不追",
-      "watch": "九月十八日至二十四日，健策漲25.25%、雙鴻漲15.54%、奇鋐漲3.64%；同層各漲各的。",
+      "headline": "雙鴻贏奇鋐，健策先漲一成",
+      "watch": "九月二十四日到十月二日，雙鴻跌11.99%、健策跌1.73%；健策本益比153倍。",
       "details": [
         {
-          "label": "先前掛檔",
-          "text": "九月十六日台北論壇已掛同份八月十八日簡報。"
+          "label": "估值",
+          "text": "雙鴻假設明年上半年營收年增七成，推每股60.2元、25倍；健策每股86.1元、79倍。"
         },
         {
           "label": "目前判斷",
-          "text": "第三季獲利還沒公布；這波先不追雙鴻。"
+          "text": "健策毛利率、獲利兩關有實績，預測到十一月十三日先收盤達7,480元；雙鴻董事長看明年全年成長更高。"
         },
         {
           "label": "下一個檢查點",
-          "text": "第三季財報核對毛利率與產品組合，再決定要不要追。"
+          "text": "健策先收盤在6,120元以下，或到十一月十三日都沒達到7,480元，就認錯；雙鴻同期沒贏奇鋐也認錯。"
         }
       ]
     }

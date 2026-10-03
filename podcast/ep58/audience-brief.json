@@ -1,0 +1,43 @@
+{
+  "schema_version": "audience-brief/v1",
+  "episode": "EP58",
+  "audience_version": "1.6",
+  "canonical_refs": [
+    {"rel": "audience-and-tone.md", "sha256": "a2004667c8990fa0972d3e649119da4cd30d560266092f6b4343d203c173ffb4"},
+    {"rel": "voice-profile-奎叔.md", "sha256": "712d15fb02da02dc3d0955034b62aa1c02875d78450b126bc34f120adb68b687"},
+    {"rel": "card-format-system.md", "sha256": "3812ee68ab12d8cb695246af70e0f107be129d01e7071c5f6eeedb7edf0ed7cb"}
+  ],
+  "primary_entry_state": "newcomer",
+  "secondary_entry_state": "loyal",
+  "planned_outputs": ["podcast", "carousel"],
+  "carousel_scopes": [
+    {"scope": "下週族群風向", "audience_binding": "override", "named_subject": "EP56 已發布六檔開獎及 EP58 下週正式四象限名單", "current_conflict": "上週警示是否命中，不等於下週值得買進；研究主線未發行也不能假裝是主動空手。", "stock_or_financial_payoff": "分開看上一輪事前主張的正式結果與下一輪各格可採的行動，不把多檔都寫成觀察。", "next_public_checkpoint": "2026-09-29(Tue) 至 2026-10-02(Fri) 四個交易日按原契約驗證。"},
+    {"scope": "上週大小事開獎", "audience_binding": "override", "named_subject": "國巨、奇鋐、雙鴻、健策：用估值三把尺與轉缺漲財，推到 2026-11-13 的三個預測", "current_conflict": "上週定的重評線碰到了（雙鴻比奇鋐多漲縮到 8.58 個百分點），照公司展望推未來四季，倍數反而是雙鴻較低；國巨反彈後先假設平速，健策高倍數靠毛利與獲利兩關實績撐。", "stock_or_financial_payoff": "預測雙鴻報酬贏奇鋐、國巨輸加權、健策先收盤站上 7,480 元早於跌到 6,120 元；每條寫明假設與撤回線。", "next_public_checkpoint": "2026-10-10 前公布的九月營收（雙鴻低於 31 億、國巨高於 179 億就提前撤回）；2026-11-13(Fri) 收盤到期驗收。"},
+    {"scope": "每週台股大小事", "audience_binding": "override", "named_subject": "台股復市與美國八月 PCE、九月 ISM 製造業調查", "current_conflict": "9/24 上市外資整體賣超，載板三家外資與投信卻同買；美債殖利率 5.18% 是台股休市前尚未消化的後續資訊。", "stock_or_financial_payoff": "先看復市後各產業自己的法人與股價，不用總外資數字直接替所有高估值產業下同一結論。", "next_public_checkpoint": "2026-09-29(Tue) 至 2026-09-30(Wed) 台股復市；2026-09-30(Wed) 美國 PCE、2026-10-01(Thu) ISM 公布。"}
+  ],
+  "content_job_primary": "交付判讀",
+  "content_job_secondary": ["公開對帳", "留下下一步"],
+  "named_subject": "EP56 六檔事前主張的結果，以及本週載板、散熱、AI 電源的排序",
+  "current_conflict": "大盤與熱門股本週上漲，外資在最後一個交易日賣超；同日載板三家仍獲外資、投信買進，不能把總額直接當成每條產業的證據。",
+  "one_sentence_answer": "開獎照原母體認列；下週新錢不追已漲的股，奇鋐退出主線候選，其他產業按自己的數字與驗證日分開判斷。",
+  "minimum_context_for_newcomer": "公開的研究名單、本人實際持倉與下週事件預告是三件事；股價漲幅、法人總額和公司獲利也不能互相代替。",
+  "evidence": [
+    {"claim": "EP56 已發布六檔在 EP58 按原契約開獎，不以後見重選母體。", "source": "ep58/scoring-population.json"},
+    {"claim": "2026-09-24(Thu) 上市外資淨賣超過三百億元，欣興、南電、景碩的外資與投信皆為淨買。", "source": "ep58/每週台股大小事/sources/twse-bfi82u-20260924.json；ep58/每週台股大小事/sources/twse-t86-20260924.json"},
+    {"claim": "2026-09-28(Mon) 台股休市；美國十年期殖利率在 2026-09-24(Thu) 為 5.18%。", "source": "ep58/每週台股大小事/sources/twse-holiday-2026.html；ep58/每週台股大小事/sources/ust-par-yield-2026.csv"},
+    {"claim": "奇鋐 9/18 至 9/24 漲 3.64%，健策漲 25.25%、雙鴻漲 15.54%，只作同窗相對比較。", "source": "ep58/上週大小事開獎/card-data.json"}
+  ],
+  "stock_or_financial_payoff": "聽眾能分辨哪個先前判斷真要改、哪個事件只是舊資料，並知道下週先驗哪條線，避免把每檔都叫觀察。",
+  "next_public_checkpoint": "2026-09-29(Tue) 復市後先核對各產業流向，9/30 美國 PCE 與 10/1 ISM 再修正資金環境判斷。",
+  "conditional_topics": {
+    "performance": {"applies": true, "not_applicable_reason": null, "denominator": "EP56 已發布六檔全部納入，不排除失準、平手或警示標的。", "basis": "ep58/scoring-population.json 與 ep58/verdicts.computed.json 的原契約及完整結果；不把本週事後研究當下週命中率。", "tracking_vs_holdings_boundary": "六檔公開研究名單不是主持人的實際交易；持倉只依本人本集確認的交易事實。"},
+    "valuation": {"applies": true, "not_applicable_reason": null, "as_of": "2026-09-24（星期四）", "method_by_subject": "節目涉及載板與嘉晶的條件式獲利敏感度；不同期間與假設不能把倍數並列成同一目標價。三組事件卡不以估值倍數作選股結論。", "financial_quality_check": "公司營收、毛利率、營益率與價格分開比較；沒有新簡報或缺公司指引時，不把股價當成獲利已證。", "post_snapshot_evidence": "9/25 與 9/28 台股休市；9/29 起的市場反應尚未發生，不倒灌為 9/24 的事前證據。"}
+  },
+  "audience_evidence": {
+    "observed_facts": ["使用者要求下週族群表態不能漏，已發布的 EP56 名單要照原契約回收。", "9/24 上市總外資賣超與載板三家同日雙法人買超並存。"],
+    "inferences": ["單一市場總額不足以證明三條產業同時失效；需分線核對。"],
+    "unknowns": ["9/29 復市後各產業是否延續買盤、9/30 PCE 與 10/1 ISM 實際值。"],
+    "forbidden_inferences": ["不得從一週漲幅推成下週保證。", "不得從舊簡報推定法說沒有任何口頭新說法。", "不得以總外資賣超替代每條產業自己的價格與法人證據。"]
+  },
+  "measurement": {"hypothesis": "把原公開主張、不同產業的當週證據與下週事件拆開，會比逐檔重述觀察條件更容易讓聽眾知道何時改判。", "primary_metric": "各系列能否指向一項具名判斷的變化及下一個可公開核對的日期。"}
+}

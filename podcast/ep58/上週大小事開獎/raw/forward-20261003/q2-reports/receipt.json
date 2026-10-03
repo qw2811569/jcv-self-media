@@ -1,0 +1,32 @@
+{
+ "downloaded_at": "2026-10-04T05:12:17+08:00～05:12:23+08:00（doc.twse.com.tw 中繼頁取得的 /pdf/202602_{sid}_AI1_20261004_0512xx.pdf）",
+ "source_pattern": "https://doc.twse.com.tw/server-java/t57sb01?step=9&kind=A&co_id={sid}&filename=202602_{sid}_AI1.pdf（回傳中繼頁，連結指向實際 PDF）",
+ "files": {
+  "2327-2026Q2-AI1.pdf": {
+   "sha256": "cf0bc1a51edb3fc3fc0160310c7c903b36e3766ce80fb3eaa8d949bc0c4d9561",
+   "bytes": 2150692,
+   "pages_used": {
+    "p6": "損益表：租金收入",
+    "p43": "附註二四：股利收入",
+    "p47": "附註二六：每股盈餘、稀釋加權股數 2,054,090 仟股"
+   }
+  },
+  "3324-2026Q2-AI1.pdf": {
+   "sha256": "0b1a2ea4a13f78a83f30d326a584fec8becee490126c6a8427d58c00ad56f823",
+   "bytes": 7384748,
+   "pages_used": {
+    "p49": "附註（二十三）其他收入：樣品、賠償、模具、補助、其他",
+    "p52": "每股盈餘：稀釋 99,745 仟股、可轉債稅後利息加回 26,092 仟元"
+   }
+  },
+  "3653-2026Q2-AI1.pdf": {
+   "sha256": "05540cded70ab2d711abd18a36be93ccec53e769befaf678f1dfc7f5107b800b",
+   "bytes": 4393499,
+   "pages_used": {
+    "p37": "附註（十七）其他收入：租金、股利、其他",
+    "p41": "每股盈餘：稀釋 146,880 仟股"
+   }
+  }
+ },
+ "note": "奇鋐（3017）第二季財報用課程封存 stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/cooling-sources/3017-2026Q2-financial.pdf（p36 其他收入、p40 每股盈餘）。"
+}

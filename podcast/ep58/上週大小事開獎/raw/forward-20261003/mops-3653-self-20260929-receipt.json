@@ -1,0 +1,21 @@
+{
+  "url": "https://mopsov.twse.com.tw/mops/web/ajax_t05st01",
+  "method": "POST",
+  "request": {
+    "encodeURIComponent": "1",
+    "step": "2",
+    "firstin": "1",
+    "TYPEK": "sii",
+    "co_id": "3653",
+    "year": "115",
+    "month": "09",
+    "seq_no": "1",
+    "spoke_time": "155743",
+    "spoke_date": "20260929",
+    "off": "1"
+  },
+  "retrieved_at": "2026-10-03T23:55:49.931064+08:00",
+  "sha256": "b653497726f09f200664491f3f72af33e212037b8cad99c85ae9a4e3da7067c9",
+  "bytes": 7369,
+  "note": "請用實際公告日期時間判斷資料可用性，非取得時間"
+}
