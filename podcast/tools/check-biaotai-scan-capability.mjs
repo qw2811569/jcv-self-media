@@ -13,7 +13,7 @@ import {
   verifySelectionPreflightReceipt,
 } from './preflight-new-call.mjs'
 import { loadEpisodeContract } from './lib/episode-contract.mjs'
-import { q2ProofRefShapeError, q2PublicationProvenanceError } from './lib/q2-publication-provenance.mjs'
+import { q2BaselineError, q2ProofRefShapeError } from './lib/q2-publication-provenance.mjs'
 import {
   A2_SELECTION_POLICY_VERSION,
   A3_SELECTION_POLICY_VERSION,
@@ -612,18 +612,10 @@ if (scan.metadata?.episode === 46 &&
 
 const q2Baseline = scan.q2_entry_baseline
 const q2SelectionDay = datePrefix(scan.metadata?.selection_slot_date ?? scan.metadata?.selection_week_end)
-if (!q2Baseline ||
-    typeof q2Baseline.source_episode !== 'string' ||
-    !/^\d{4}-\d{2}-\d{2}$/.test(q2Baseline.source_selection_week_end ?? '') ||
-    !/^\d{4}-\d{2}-\d{2}\([A-Z][a-z]{2}\)$/.test(q2Baseline.source_selection_week_end_label ?? '') ||
-    !/^[0-9a-f]{64}$/.test(q2Baseline.source_published_calls_sha256 ?? '') ||
-    !/^[0-9a-f]{64}$/.test(q2Baseline.source_scan_sha256 ?? '') ||
-    typeof q2Baseline.source_published_calls_path !== 'string' ||
-    typeof q2Baseline.source_scan_path !== 'string' ||
-    !Array.isArray(q2Baseline.public_q2_stock_ids)) {
-  errors.push('q2_entry_baseline 缺正式 published calls／source scan provenance')
-} else if (q2PublicationProvenanceError(q2Baseline, q2SelectionDay)) {
-  errors.push(q2PublicationProvenanceError(q2Baseline, q2SelectionDay))
+// baseline 的共同語義與出處都在 lib/q2-publication-provenance.mjs，與 Python 由同一張對帳表約束（Codex R12 H6）。
+const q2BaselineProblem = q2BaselineError(q2Baseline, q2SelectionDay)
+if (q2BaselineProblem) {
+  errors.push(q2BaselineProblem)
 } else {
   for (const ref of q2Baseline.source_publication_proof_refs ?? []) verifyProofRef(ref, errors)
   verifyBaselineSourceHash(

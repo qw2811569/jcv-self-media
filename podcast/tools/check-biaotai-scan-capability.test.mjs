@@ -1600,3 +1600,20 @@ test('Q3 公開語意退回法人賣加價跌時 fail-closed', (t) => {
   assert.equal(child.status, 1)
   assert.match(child.stderr, /Q3 canonical machine\/public semantics 不一致/)
 })
+
+// Codex R12 H6：對帳表也要過真 CLI，不只匯出的函式。表上每組 baseline 的 bytes 原封不動放進 fixture scan，
+// 跑真的 capability CLI；結論必須等於表上宣告的值（Python 側：tests/test_q2_provenance_parity.py 走
+// full validate_policy_week_record，讀同一張表）。拒絕的那幾組要求錯誤真的出在 baseline，不是 fixture 其他地方壞了。
+test('Q2 出處對帳表：每組 baseline 走真 CLI，結論與表上宣告相同', (t) => {
+  const table = JSON.parse(fs.readFileSync(path.join(import.meta.dirname, '../tests/fixtures/q2-provenance-parity.json'), 'utf8'))
+  const verdicts = {}
+  for (const row of table.cases) {
+    const payload = fixture()
+    assert.equal(payload.metadata.selection_slot_date ?? payload.metadata.selection_week_end, table.selection_day, '表的本期選擇日與 fixture 一致')
+    payload.q2_entry_baseline = structuredClone(row.baseline)
+    const child = run(t, payload)
+    verdicts[row.label] = child.status === 0
+    if (!row.accept) assert.match(child.stderr, /q2_entry_baseline|Q2 baseline proof/u, `${row.label}\n${child.stderr}`)
+  }
+  assert.deepEqual(verdicts, Object.fromEntries(table.cases.map((row) => [row.label, row.accept])))
+})

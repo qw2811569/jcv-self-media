@@ -27,6 +27,19 @@ export function strictIsoDatetime(value) {
   return new Date(value)
 }
 
+const ISO_DAY = /^(\d{4})-(\d{2})-(\d{2})$/
+const WEEKDAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
+// 與 scan_biaotai.py 的 date.fromisoformat＋date_label 同一判定：先過固定格式，再驗「這一天存在」。
+function realDay(value) {
+  const match = typeof value === 'string' ? ISO_DAY.exec(value) : null
+  if (!match) return null
+  const [year, month, day] = match.slice(1).map(Number)
+  if (year < 1 || month < 1 || month > 12 || day < 1 || day > daysInMonth(year, month)) return null
+  const moment = new Date(0)
+  moment.setUTCFullYear(year, month - 1, day)
+  return `${value}(${WEEKDAYS[moment.getUTCDay()]})`
+}
+
 const taipeiDay = (moment) => new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Taipei' }).format(moment)
 
 // 與 scan_biaotai.py canonical_proof_refs 同序：(path, role, sha256, bytes) 嚴格遞增＝已排序且不重複。
@@ -35,6 +48,31 @@ const refKeyLess = (a, b) => {
     if (a[key] !== b[key]) return a[key] < b[key]
   }
   return a.bytes < b.bytes
+}
+
+// 整個 q2_entry_baseline 的共同語義（Codex R12 H6）：CLI 原本只驗日期／label 的 regex、來源欄位是字串、
+// 席位是陣列，Python 的 validate_policy_week_record 另外要求席位是排序後不重複的字串、來源日在日曆上存在且早於本期、
+// label 的星期與日期一致、來源身分不得為空。兩邊對同一份 bytes 的結論由 tests/fixtures/q2-provenance-parity.json 宣告。
+// 範圍：JS 這邊是單集 scan 的 capability 檢查，一定有前集，所以不接受 Python 早期週次允許的「空 baseline」。
+export function q2BaselineError(baseline, selectionDay) {
+  if (!baseline || typeof baseline !== 'object' || Array.isArray(baseline)) return 'q2_entry_baseline 缺正式 published calls／source scan provenance'
+  const ids = baseline.public_q2_stock_ids
+  if (!Array.isArray(ids) || !ids.every((id) => typeof id === 'string') || ids.some((id, index) => index > 0 && !(ids[index - 1] < id))) {
+    return 'q2_entry_baseline public_q2_stock_ids 必須是排序後的不重複字串'
+  }
+  const label = realDay(baseline.source_selection_week_end)
+  if (!label) return 'q2_entry_baseline source_selection_week_end 須是日曆上存在的 YYYY-MM-DD'
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(selectionDay ?? '') || !(baseline.source_selection_week_end < selectionDay)) {
+    return 'q2_entry_baseline 必須早於本期選擇日'
+  }
+  if (baseline.source_selection_week_end_label !== label) return 'q2_entry_baseline source date label 與日期不一致'
+  for (const field of ['source_episode', 'source_published_calls_path', 'source_scan_path']) {
+    if (typeof baseline[field] !== 'string' || !baseline[field]) return `q2_entry_baseline ${field} 必須是非空字串`
+  }
+  for (const field of ['source_published_calls_sha256', 'source_scan_sha256']) {
+    if (typeof baseline[field] !== 'string' || !/^[0-9a-f]{64}$/.test(baseline[field])) return `q2_entry_baseline ${field} 不合法`
+  }
+  return q2PublicationProvenanceError(baseline, selectionDay)
 }
 
 // 單一 proof ref 的形狀；null 表示合法。檔案雜湊與 symlink 由呼叫端在 root 內另驗。

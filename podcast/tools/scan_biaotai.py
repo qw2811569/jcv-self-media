@@ -5114,8 +5114,16 @@ def validate_policy_week_record(record: dict[str, Any]) -> None:
             )
     baseline_week_end = baseline.get("source_selection_week_end")
     if baseline_week_end is not None:
+        # 先過固定格式：date.fromisoformat 隨版本放寬（3.11 起收 20260807、2026-W32-5），JS 不收（Codex R12 H6）。
+        if not isinstance(baseline_week_end, str) or not re.fullmatch(
+            r"\d{4}-\d{2}-\d{2}", baseline_week_end, re.ASCII
+        ):
+            raise DataAbort(
+                "policy week record q2_entry_baseline.source_selection_week_end "
+                "不是 YYYY-MM-DD"
+            )
         try:
-            parsed_baseline_week_end = date.fromisoformat(str(baseline_week_end))
+            parsed_baseline_week_end = date.fromisoformat(baseline_week_end)
         except ValueError as exc:
             raise DataAbort(
                 "policy week record q2_entry_baseline.source_selection_week_end "
@@ -5131,11 +5139,15 @@ def validate_policy_week_record(record: dict[str, Any]) -> None:
             raise DataAbort(
                 "policy week record q2_entry_baseline source date label 不一致"
             )
+        # 來源欄位要是非空字串，不只是 truthy：數字 5 不是集數名稱（與 JS 共用語義，Codex R12 H6）。
         if not all((
-            baseline.get("source_episode"),
-            baseline.get("source_published_calls_path"),
-            baseline.get("source_scan_path"),
-            True if is_v2_baseline else baseline.get("source_published_at"),
+            *(
+                isinstance(baseline.get(field), str) and baseline.get(field)
+                for field in ("source_episode", "source_published_calls_path", "source_scan_path")
+            ),
+            True if is_v2_baseline else (
+                isinstance(baseline.get("source_published_at"), str) and baseline.get("source_published_at")
+            ),
         )):
             raise DataAbort("policy week record q2_entry_baseline 缺 source provenance")
         if is_v2_baseline:
