@@ -5,7 +5,8 @@ import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
 
-import { freezeBoundMethods, hasBoundSourceFreeze } from './bound-method-snapshots.mjs'
+import { freezeBoundMethods, hasBoundSourceFreeze, readBoundMethodSnapshots } from './bound-method-snapshots.mjs'
+import { selectPriorTranscriptPath } from '../build-cowork-brief.mjs'
 
 const sha = bytes => crypto.createHash('sha256').update(bytes).digest('hex')
 
@@ -76,4 +77,58 @@ test('已封存 manifest 卻遺失 source-freeze，不可退回 root 方法檔',
   const f = fixture(t)
   freezeBoundMethods(f)
   assert.throws(() => hasBoundSourceFreeze(f), /METHOD_SNAPSHOT_SOURCE_FREEZE_MISSING/u)
+})
+
+// D-v2 第 4 項（D2）：前集實錄逐字稿在本集 research 消費時就凍結；EP58–EP60 已簽快照不回溯收緊。
+function transcriptFixture(t, episode) {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'prior-transcript-'))
+  t.after(() => fs.rmSync(root, { recursive: true, force: true }))
+  fs.mkdirSync(path.join(root, episode, 'cowork'), { recursive: true })
+  fs.mkdirSync(path.join(root, 'ep59'), { recursive: true })
+  const method = Buffer.from('current editorial method\n')
+  const transcript = Buffer.from('[00:01] 大家好，歡迎收聽韭菜之聲。\n')
+  fs.writeFileSync(path.join(root, 'editorial-method.md'), method)
+  fs.writeFileSync(path.join(root, 'ep59', 'ep59.mlx-turbo.txt'), transcript)
+  const brief = { episode, phase: 'research', required_inputs: [
+    { role: 'editorial_method', path: 'editorial-method.md', sha256: sha(method), bytes: method.length, producer_lane: 'none' },
+    { role: 'prior_actual_transcript', path: 'ep59/ep59.mlx-turbo.txt', sha256: sha(transcript), bytes: transcript.length, producer_lane: 'none' },
+  ] }
+  const briefPath = path.join(root, episode, 'cowork/brief.research.json')
+  fs.writeFileSync(briefPath, `${JSON.stringify(brief)}\n`)
+  return { root, podcastDir: root, episode, briefPath, briefSha256: sha(fs.readFileSync(briefPath)), transcript }
+}
+
+test('EP61 起前集逐字稿進快照：之後原檔被改、旁邊多出 ASR 檔，讀到的仍是消費當下那一份', t => {
+  const f = transcriptFixture(t, 'ep61')
+  assert.equal(freezeBoundMethods(f).input_count, 2)
+  fs.writeFileSync(path.join(f.root, 'ep59', 'ep59.mlx-turbo.txt'), '[00:01] 改過的新版\n')
+  fs.writeFileSync(path.join(f.root, 'ep59', 'EP59.txt'), '[00:01] 新跑一輪的 ASR\n')
+  const manifest = readBoundMethodSnapshots(f)
+  const bound = manifest.inputs.find(input => input.role === 'prior_actual_transcript')
+  assert.equal(bound.source_path, 'ep59/ep59.mlx-turbo.txt')
+  assert.equal(fs.readFileSync(path.join(f.root, bound.snapshot_path), 'utf8'), f.transcript.toString())
+  // writing 階段選路徑：有凍結就回凍結來源，不呼叫解析器。
+  const frozenMethods = new Map(manifest.inputs.map(input => [input.role, input]))
+  const chosen = selectPriorTranscriptPath({ root: f.root, contract: {}, frozenMethods,
+    resolve: () => { throw Error('已凍結時不得重挑前集逐字稿') } })
+  assert.equal(chosen, 'ep59/ep59.mlx-turbo.txt')
+})
+
+test('未凍結時才依檔名解析；EP60 以前不凍結前集逐字稿，舊快照照樣可讀', t => {
+  assert.equal(selectPriorTranscriptPath({ root: '/x', contract: {}, frozenMethods: new Map(), resolve: () => 'ep59/ep59-逐字稿.md' }),
+    'ep59/ep59-逐字稿.md')
+  const f = transcriptFixture(t, 'ep60')
+  assert.equal(freezeBoundMethods(f).input_count, 1, 'EP60 只凍方法檔，不回溯收緊')
+  const manifest = readBoundMethodSnapshots(f)
+  assert.deepEqual(manifest.inputs.map(input => input.role), ['editorial_method'])
+})
+
+test('EP61 的快照清單少了前集逐字稿：判漂移擋下，不退回重挑', t => {
+  const f = transcriptFixture(t, 'ep61')
+  freezeBoundMethods(f)
+  const manifestPath = path.join(f.root, 'ep61/cowork/method-snapshots/manifest.json')
+  const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'))
+  manifest.inputs = manifest.inputs.filter(input => input.role !== 'prior_actual_transcript')
+  fs.writeFileSync(manifestPath, `${JSON.stringify(manifest, null, 2)}\n`)
+  assert.throws(() => readBoundMethodSnapshots(f), /METHOD_SNAPSHOT_ROLE_DRIFT/u)
 })

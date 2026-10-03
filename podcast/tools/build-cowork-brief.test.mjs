@@ -21,6 +21,7 @@ import { checkCoworkStaged } from './check-cowork-staged.mjs'
 import { inspectCoworkHandoff } from './run-cowork-handoff.mjs'
 import { freezeBoundMethods } from './lib/bound-method-snapshots.mjs'
 import { authorContext } from './lib/podcast-author-context.mjs'
+import { selectTranscript } from './lib/transcript-authority.mjs'
 
 const TOOL = path.join(import.meta.dirname, 'build-cowork-brief.mjs')
 const STAGED_CHECKER = path.join(import.meta.dirname, 'check-cowork-staged.mjs')
@@ -3089,14 +3090,30 @@ function methodFixtures(t, episodeNumber) {
 
 // Codex R18：週五第二段要對「上一個週五怎麼講」。prior_actual_transcript 是播出日前最近一集已發布的實錄，
 // 週五集時多半是週三，所以另有 parent_friday_transcript，由唯一 resolver 找上一個週五再取那一集的實錄。
-function parentFridayFixture(t) {
+function parentFridayFixture(t, { ep50Transcript = true } = {}) {
   const fixture = methodFriFixture(t, 62)
   rewriteFixtureJson(fixture, 'episode-registry.json', registry => {
     registry.episodes.ep50 = { episode: 50, air_date: '2026-08-28', weekday: 'fri', slot_type: 'fri',
       previous_published_episode: 'ep49', status: 'published', exception: null }
   })
-  writeText(path.join(fixture.root, 'ep50/ep50-逐字稿.md'), '上週五實錄：3374 兩段式，不追價')
-  return fixture
+  // EP61 起前集實錄都要先明文選定：週三 EP51 給前集回看，週五 EP50 給開獎。
+  const select = (episode, relative) => selectTranscript({ podcastDir: fixture.root, episode, path: relative,
+    sha256: sha256File(path.join(fixture.root, relative)), reason: 'fixture：唯一一份實錄', selectedBy: 'test' })
+  select('ep51', 'ep51/EP51.txt')
+  if (ep50Transcript) {
+    writeText(path.join(fixture.root, 'ep50/ep50-逐字稿.md'), '上週五實錄：3374 兩段式，不追價')
+    select('ep50', 'ep50/ep50-逐字稿.md')
+  }
+  return { ...fixture, select }
+}
+
+const freezeResearch = (fixture) => {
+  const { root, episodeArg: ep } = fixture
+  const boundSha = sha256File(path.join(root, ep, 'cowork/brief.research.json'))
+  freezeBoundMethods({ podcastDir: root, episode: ep, briefSha256: boundSha })
+  writeJson(path.join(root, ep, 'cowork/source-freeze.json'), {
+    schema_version: 'podcast-source-freeze/v1', episode: ep, brief_research_sha256: boundSha,
+  })
 }
 
 test('EP62 週五 brief：parent_friday_transcript 鎖上一個週五 EP50 的實錄，prior_actual_transcript 仍是最近的週三 EP51', t => {
@@ -3120,29 +3137,55 @@ test('EP62 週五 brief：parent_friday_transcript 鎖上一個週五 EP50 的�
   assert.equal(context.contract.input_dispositions.parent_friday_transcript.path, 'ep50/ep50-逐字稿.md')
   assert.equal(context.contract.required_inputs.find(input => input.role === 'prior_actual_transcript').path, 'ep51/EP51.txt')
   // 寫稿階段照真實流程先凍結研究 brief，再重建：上週五實錄的身分與 bytes 不變。
-  const boundSha = sha256File(path.join(root, ep, 'cowork/brief.research.json'))
-  freezeBoundMethods({ podcastDir: root, episode: ep, briefSha256: boundSha })
-  writeJson(path.join(root, ep, 'cowork/source-freeze.json'), {
-    schema_version: 'podcast-source-freeze/v1', episode: ep, brief_research_sha256: boundSha,
-  })
+  freezeResearch(fixture)
   const writing = methodBuild(fixture, 'fri', 'writing')
   assert.deepEqual(writing.input_dispositions.parent_friday_transcript, research.input_dispositions.parent_friday_transcript)
-  // 鎖的是 bytes：上週五實錄在 brief 寫出後被改，checker 重建出的 disposition 不同就判紅。
+  // 鎖的是 bytes：研究凍結後上週五實錄被改，寫稿不重挑、直接擋；研究 brief 的 checker 同樣判紅。
   fs.appendFileSync(transcript, '\n補一句')
+  assert.throws(() => methodBuild(fixture, 'fri', 'writing'), /parent_friday_transcript 在研究凍結後被改：ep50\/ep50-逐字稿\.md/u)
   const drifted = check()
   assert.equal(drifted.ok, false)
-  assert.match(drifted.errors.join('\n'), /input_dispositions 與 current registry/u)
+  assert.match(drifted.errors.join('\n'), /parent_friday_transcript 在研究凍結後被改/u)
+})
+
+test('EP62：上週五有實錄候選但沒明文選定就擋並給選定指令；研究凍結時缺件，之後才選定，寫稿仍沿用缺件', t => {
+  const fixture = parentFridayFixture(t, { ep50Transcript: false })
+  const { root } = fixture
+  writeText(path.join(root, 'ep50/ep50-逐字稿.md'), '上週五實錄')
+  assert.throws(() => methodBuild(fixture, 'fri', 'research'), error => {
+    assert.match(error.message, /parent friday transcript ep50 尚未明文選定/u)
+    assert.ok(error.message.includes('select-prior-transcript.mjs ep50 --list'), error.message)
+    return true
+  })
+  fs.rmSync(path.join(root, 'ep50/ep50-逐字稿.md'))
+  const research = methodBuild(fixture, 'fri', 'research')
+  assert.equal(research.input_dispositions.parent_friday_transcript.reason, 'transcript_missing')
+  writeCoworkBrief({ podcastDir: root, brief: research })
+  freezeResearch(fixture)
+  writeText(path.join(root, 'ep50/ep50-逐字稿.md'), '上週五實錄')
+  fixture.select('ep50', 'ep50/ep50-逐字稿.md')
+  assert.deepEqual(methodBuild(fixture, 'fri', 'writing').input_dispositions.parent_friday_transcript,
+    research.input_dispositions.parent_friday_transcript, '研究後才選定，寫稿不補挑')
+})
+
+test('EP62：凍結的研究 brief 沒記 parent_friday_transcript（舊版 brief）就擋，不在寫稿階段補挑', t => {
+  const fixture = parentFridayFixture(t)
+  const research = methodBuild(fixture, 'fri', 'research')
+  delete research.input_dispositions.parent_friday_transcript
+  writeCoworkBrief({ podcastDir: fixture.root, brief: research })
+  freezeResearch(fixture)
+  assert.throws(() => methodBuild(fixture, 'fri', 'writing'), /凍結的研究 brief 沒有 parent_friday_transcript，不在寫稿階段補挑/u)
 })
 
 test('EP62：上一個週五沒有實錄或沒發布就照實 absent，不拿週三頂替；開獎母體與 resolver 指不同集就擋', t => {
-  const fixture = parentFridayFixture(t)
+  const fixture = parentFridayFixture(t, { ep50Transcript: false })
   const { root } = fixture
-  fs.rmSync(path.join(root, 'ep50/ep50-逐字稿.md'))
   assert.deepEqual(methodBuild(fixture, 'fri', 'research').input_dispositions.parent_friday_transcript, {
     role: 'parent_friday_transcript', requirement: 'optional', state: 'absent', consumable: false,
     reason: 'transcript_missing', episode: 'ep50',
   })
   writeText(path.join(root, 'ep50/ep50-逐字稿.md'), '上週五實錄')
+  fixture.select('ep50', 'ep50/ep50-逐字稿.md')
   rewriteFixtureJson(fixture, 'episode-registry.json', registry => { registry.episodes.ep50.status = 'in_production' })
   const unpublished = methodBuild(fixture, 'fri', 'research').input_dispositions.parent_friday_transcript
   assert.deepEqual([unpublished.state, unpublished.consumable, unpublished.reason, unpublished.episode],

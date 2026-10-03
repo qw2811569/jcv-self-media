@@ -13,7 +13,7 @@ import { DEFAULT_MIN_FREE_BYTES, diskSpaceSnapshot } from './lib/podcast-disk-sp
 import { parseModelUsage, readModelLogSlice } from './lib/model-usage.mjs'
 import { loadVerifiedProcessTerminal, resolveResearchMainlineEntry } from './lib/friday-selection-authority.mjs'
 import { expectedResearchMainlinePolicyEntry, loadResearchMainlinePolicyLineage } from './lib/research-mainline-lineage.mjs'
-import { BOUND_METHOD_ROLES } from './lib/bound-method-roles.mjs'
+import { boundMethodRolesFor } from './lib/bound-method-roles.mjs'
 import { validateAudienceBrief } from './lib/audience-tone-contract.mjs'
 import { AUDIENCE_BRIEF_PROMOTION_SCHEMA } from './promote-audience-brief.mjs'
 import { DRAFT_ACCEPTANCE_SCHEMA, DRAFT_PROJECTION_SCHEMA, FIRST_GENERIC_RELEASE_EPISODE, RELEASE_RECEIPT } from './prepare-friday-release.mjs'
@@ -441,7 +441,7 @@ async function verifyBoundCardResearchInputs(root, ep, verifyReport = null) {
     if (!input || typeof input.role !== 'string' || roles.has(input.role)) throw Error('已綁 research brief role 缺失或重複')
     roles.add(input.role)
     if (methodRoles.has(input.role)) continue
-    if (BOUND_METHOD_ROLES.includes(input.role)) throw Error(`方法快照缺 role=${input.role}`)
+    if (boundMethodRolesFor(ep).includes(input.role)) throw Error(`方法快照缺 role=${input.role}`)
     if (!regular(root, input.path)) throw Error(`已綁來源缺件或非安全檔 role=${input.role} path=${input.path}`)
     const file = path.join(root, input.path)
     const bytes = fs.readFileSync(file)

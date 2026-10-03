@@ -1,9 +1,9 @@
-// 某一集資料夾裡「可能是 actual 逐字稿」的檔名。builder 挑前集／上一個週五實錄，與 prepare 續接指紋
-// 判斷「那個資料夾的改動會不會改變 prepare 結果」，都用這一份規則；製作備註等其他檔不在候選內。
+// 某一集資料夾裡「可能是 actual 逐字稿」的檔名。builder 挑前集／上一個週五實錄，與 transcript-authority
+// 圈候選，都用這一份規則；製作備註等其他檔不在候選內。
 import fs from 'node:fs'
 import path from 'node:path'
 
-// 週五 brief 從這一集起綁 parent_friday_transcript；builder 與 prepare 指紋用同一個起點。
+// 週五 brief 從這一集起綁 parent_friday_transcript。
 export const PARENT_FRIDAY_TRANSCRIPT_FIRST_EPISODE = 61
 
 // 舊解析器的四層檔名規則，原樣保留。

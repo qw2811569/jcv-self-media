@@ -2,11 +2,10 @@ import crypto from 'node:crypto'
 import fs from 'node:fs'
 import path from 'node:path'
 
-import { BOUND_METHOD_ROLES } from './bound-method-roles.mjs'
+import { boundMethodRolesFor } from './bound-method-roles.mjs'
 
 export const METHOD_SNAPSHOT_SCHEMA = 'podcast-bound-method-snapshots/v1'
 const SHA = /^[a-f0-9]{64}$/u
-const ROLES = new Set(BOUND_METHOD_ROLES)
 const hash = bytes => crypto.createHash('sha256').update(bytes).digest('hex')
 
 function regularWithin(root, relative) {
@@ -53,6 +52,7 @@ export function readBoundMethodSnapshots({ podcastDir, episode, briefSha256 }) {
   if (brief.episode !== episode || brief.phase !== 'research' || !Array.isArray(brief.required_inputs)) {
     throw Error('METHOD_SNAPSHOT_BRIEF_INVALID')
   }
+  const ROLES = new Set(boundMethodRolesFor(episode))
   const manifest = JSON.parse(fs.readFileSync(regularWithin(root, `${episode}/cowork/method-snapshots/manifest.json`)))
   if (manifest.schema_version !== METHOD_SNAPSHOT_SCHEMA || manifest.episode !== episode
     || manifest.brief_sha256 !== briefSha256 || !Array.isArray(manifest.inputs)) {
@@ -124,6 +124,7 @@ export function freezeBoundMethods({ podcastDir, episode, briefSha256 }) {
     throw Error('METHOD_SNAPSHOT_BRIEF_INVALID')
   }
   const directory = snapshotDirectory(root, episode)
+  const ROLES = new Set(boundMethodRolesFor(episode))
   const inputs = brief.required_inputs.filter(input => ROLES.has(input.role)).map(input => {
     if (!SHA.test(input.sha256) || !Number.isSafeInteger(input.bytes) || input.bytes <= 0) {
       throw Error(`METHOD_SNAPSHOT_RECEIPT_INVALID role=${input.role}`)

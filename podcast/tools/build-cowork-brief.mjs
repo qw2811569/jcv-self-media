@@ -25,9 +25,11 @@ import {
   TRACKING_SNAPSHOT_PATH,
 } from './sync-tracking-universe.mjs'
 import {
-  METHOD_CANONICAL_INPUTS, VOICE_CALIBRATION_INPUTS, BOUND_METHOD_ROLES,
+  METHOD_CANONICAL_INPUTS, VOICE_CALIBRATION_INPUTS, BOUND_METHOD_ROLES, boundMethodRolesFor,
+  PRIOR_TRANSCRIPT_BINDING_FIRST_EPISODE,
 } from './lib/bound-method-roles.mjs'
 import { hasBoundSourceFreeze, readActiveBoundMethodSnapshots } from './lib/bound-method-snapshots.mjs'
+import { formatTranscriptCandidates, listTranscriptCandidates, readTranscriptAuthority } from './lib/transcript-authority.mjs'
 import { PREVIEW_COMPLETE_FILE, readCompletePreview } from './lib/biaotai-preview-complete.mjs'
 import { resolvePriorFriday } from './lib/previous-friday.mjs'
 import { episodeFileNames, PARENT_FRIDAY_TRANSCRIPT_FIRST_EPISODE, transcriptCandidateTiers } from './lib/transcript-tiers.mjs'
@@ -636,6 +638,14 @@ function firstUniqueTier(tiers, label) {
   return null
 }
 
+// 已凍結（EP61 起 research 消費時存了快照）就沿用那一份，完全不重挑；未凍結才依檔名分層解析。
+// 重挑會讓 writing 階段在旁邊多出 ASR 檔或已校對稿出現後悄悄換來源（EP60 實例：research 綁 ep59.mlx-turbo.txt）。
+export function selectPriorTranscriptPath({ root, contract, frozenMethods, resolve = resolvePriorActualTranscript }) {
+  const frozen = frozenMethods?.get('prior_actual_transcript')
+  if (frozen) return frozen.source_path
+  return resolve(root, contract)
+}
+
 export function resolvePriorActualTranscript(podcastDir, contract) {
   const priorEpisode = contract.registry.previous_published_episode
   const registryPath = contract.sources.episodeRegistry.path
@@ -679,22 +689,46 @@ export function resolvePriorActualTranscript(podcastDir, contract) {
     }
   }
 
+  const byAuthority = Number(contract.episode) >= PRIOR_TRANSCRIPT_BINDING_FIRST_EPISODE
   for (const episode of candidates) {
-    const selected = episodeActualTranscript(podcastDir, episode)
+    const selected = episodeActualTranscript(podcastDir, episode, { byAuthority })
     if (selected) return selected
   }
   fail(`prior actual transcript 找不到已發布且有 actual 逐字稿的前集（已查 ${candidates.join(' → ')}）`)
 }
 
-// 某一集自己的 actual 逐字稿（ep<N>/<檔名>），沒有就回 null；同一層多份照樣判紅。
-function episodeActualTranscript(podcastDir, episode, label = 'prior actual transcript') {
+// 某一集自己的 actual 逐字稿（ep<N>/<檔名>），沒有就回 null。前集回看與上一個週五實錄共用。
+// EP61 起不再依檔名分層猜（舊註解稱 md「已校對」，實檔寫的是 ASR 初稿）：先驗明文權威，
+// 沒有權威時同 bytes 的別名視為一份；內容不同的多份就擋下要求明確選擇（D-v2 第 4 項 metadata 第二步）。
+function episodeActualTranscript(podcastDir, episode, { byAuthority, label = 'prior actual transcript' }) {
+  if (byAuthority) {
+    let authority
+    let groups
+    try {
+      authority = readTranscriptAuthority(podcastDir, episode)
+      groups = authority ? null : listTranscriptCandidates(podcastDir, episode)
+    } catch (error) {
+      fail(`${label} ${episode} 權威鏈驗不過，不退回檔名解析：${error.message}`)
+    }
+    if (authority) return authority.path
+    if (groups.length === 0) return null
+    // 只有一份候選也不是已選定：首次消費必須先有明文選擇收據與指標（Codex R9 N5；R8 契約原文）。
+    fail(`${label} ${episode} 尚未明文選定（候選 ${groups.length} 份，同 bytes 已合併），不依檔名猜：`
+      + formatTranscriptCandidates(groups)
+      + `。先列候選：node tools/select-prior-transcript.mjs ${episode} --list；`
+      + `非產出方檢視後選定：node tools/select-prior-transcript.mjs ${episode} --path <path> --sha256 <sha256> --reason <理由> --by <實際選擇者>`)
+  }
   let names
   try {
     names = episodeFileNames(podcastDir, episode)
   } catch (error) {
     fail(`${label} 無法掃描 ${episode}：${error.message}`)
   }
-  const selected = firstUniqueTier(transcriptCandidateTiers(names, episode), `${label} ${episode}`)
+  const selected = firstUniqueTier(
+    // EP60 以前沿用舊分層：md 排在多份 ASR .txt sidecar 前面（舊判斷，不代表 md 已人工聽校）。
+    transcriptCandidateTiers(names, episode),
+    `${label} ${episode}`,
+  )
   return selected ? `${episode}/${selected}` : null
 }
 
@@ -1330,7 +1364,8 @@ export function parentFridayTranscriptDisposition(podcastDir, contract, producer
   if (ambiguous) return absent('prior_friday_ambiguous', { episode: null, candidates: ambiguous })
   if (!prior) return absent('no_prior_friday', { episode: null })
   if (prior.entry.status !== 'published') return absent('prior_friday_not_published', { episode: prior.episodeArg })
-  const selected = episodeActualTranscript(podcastDir, prior.episodeArg, 'parent friday transcript')
+  const selected = episodeActualTranscript(podcastDir, prior.episodeArg,
+    { byAuthority: Number(contract.episode) >= PRIOR_TRANSCRIPT_BINDING_FIRST_EPISODE, label: 'parent friday transcript' })
   if (!selected) return absent('transcript_missing', { episode: prior.episodeArg })
   const file = resolveRegularInput(podcastDir, selected, 'parent_friday_transcript')
   const bytes = fs.readFileSync(file.absolute)
@@ -1338,6 +1373,25 @@ export function parentFridayTranscriptDisposition(podcastDir, contract, producer
   return { role: 'parent_friday_transcript', episode: prior.episodeArg, path: file.relative, requirement: 'optional',
     state: 'present', producer_lane: producerOf(file.relative).lane, consumable: true,
     sha256: crypto.createHash('sha256').update(bytes).digest('hex'), bytes: bytes.length }
+}
+
+// 研究 brief 已凍結（source-freeze＋方法快照）就沿用它記的那一筆，不重挑：和 prior_actual_transcript 的凍結同理，
+// 研究後才選定或換掉上週五實錄，不能讓寫稿悄悄換來源。有件就重驗 bytes；研究 brief 沒記這一筆＝舊版 brief，擋下。
+export function frozenParentFridayDisposition(podcastDir, episodeArg, methods) {
+  const brief = resolveRegularInput(podcastDir, `${episodeArg}/cowork/brief.research.json`, 'frozen_research_brief')
+  const bytes = fs.readFileSync(brief.absolute)
+  const sha = value => crypto.createHash('sha256').update(value).digest('hex')
+  if (sha(bytes) !== methods.brief_sha256) fail(`凍結的研究 brief 已被改：${brief.relative}`)
+  const frozen = JSON.parse(bytes.toString('utf8')).input_dispositions?.parent_friday_transcript
+  if (!frozen) fail(`凍結的研究 brief 沒有 parent_friday_transcript，不在寫稿階段補挑：${brief.relative}`)
+  if (frozen.state === 'present') {
+    const file = resolveRegularInput(podcastDir, frozen.path, 'parent_friday_transcript')
+    const current = fs.readFileSync(file.absolute)
+    if (sha(current) !== frozen.sha256 || current.length !== frozen.bytes) {
+      fail(`parent_friday_transcript 在研究凍結後被改：${frozen.path}`)
+    }
+  }
+  return frozen
 }
 
 function buildInputDispositions(contract, producerOf, dailyDisposition, previewDisposition = null,
@@ -1865,7 +1919,7 @@ export function buildCoworkBrief({
   const makeReceipt = (role, requestedPath) => {
     const frozen = frozenMethods.get(role)
     if (!frozen) return receiptFor(root, role, requestedPath, producerOf(requestedPath), witnessSummary)
-    if (frozen.source_path !== requestedPath || !BOUND_METHOD_ROLES.includes(role)) {
+    if (frozen.source_path !== requestedPath || !boundMethodRolesFor(episodeArg).includes(role)) {
       fail(`bound method path 漂移 role=${role}`)
     }
     const snapshot = receiptFor(root, role, frozen.snapshot_path, producerOf(frozen.snapshot_path), witnessSummary)
@@ -1891,7 +1945,9 @@ export function buildCoworkBrief({
   const inputDispositions = buildInputDispositions(contract, producerOf, dailyDisposition,
     fixedFriday ? biaotaiPreviewDisposition(root, contract.episodeArg) : null,
     contract.slotType === 'fri' && Number(contract.episode) >= PARENT_FRIDAY_TRANSCRIPT_FIRST_EPISODE
-      ? parentFridayTranscriptDisposition(root, contract, producerOf) : null)
+      ? (methods ? frozenParentFridayDisposition(root, episodeArg, methods)
+        : parentFridayTranscriptDisposition(root, contract, producerOf))
+      : null)
   const slotInputs = slotInputPaths(root, contract, { makeReceipt, missingHintFor, trackingUniverseAuthority, phase })
   // 開獎母體（verdicts.parent_population）與開獎實錄必須是同一個上一個週五，不能各自解出不同集。
   // resolver 判不出唯一的上一個週五（同一天兩集、沒有更早的週五）時，開獎母體的身分也無從核對，一樣擋下。
@@ -1905,7 +1961,7 @@ export function buildCoworkBrief({
       fail(`上一個週五身分不一致：parent_published_calls=${parentCalls}，resolver=${parentFriday.episode}`)
     }
   }
-  const priorTranscript = resolvePriorActualTranscript(root, contract)
+  const priorTranscript = selectPriorTranscriptPath({ root, contract, frozenMethods })
   // Writing resume 也重驗同一份 current intake，時間戳只是前次 prepare 的紀錄。
   const intake = phase === 'research' || resumeRecording || contract.slotType === 'fri' || isCodeFirst(contract)
     ? resolveEditorialIntake(root, contract)

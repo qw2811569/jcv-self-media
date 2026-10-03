@@ -8,10 +8,12 @@
 // 用法：
 //   node tools/build-transcript.mjs ep42 --srt ep42/42最終版.srt --model large-v3
 //   node tools/build-transcript.mjs ep42 --srt ... --model large-v3 --check   # 只驗不寫
+//   node tools/build-transcript.mjs ep42 --srt ... --audio ep42/42.mp3       # 收據綁原音檔
 //
 // 產出：
 //   ep<N>/ep<N>-逐字稿.md        給人看／貼 Notion（每行 [MM:SS]）
 //   ep<N>/transcript-timing.json 給工具算預算（cue 級 start/end/dur/text）
+//   ep<N>/transcript-receipt.json 來源與產出 bytes 收據；review_status 永遠是 asr_draft
 
 import { createHash } from 'node:crypto'
 import fs from 'node:fs'
@@ -36,6 +38,11 @@ if (!srtRel) { console.error('缺 --srt <路徑>'); process.exit(2) }
 const asrModel = arg('--model') || 'large-v3'
 const srtPath = path.resolve(podcastDir, srtRel)
 if (!fs.existsSync(srtPath)) { console.error(`找不到 SRT：${srtPath}`); process.exit(2) }
+const audioRel = arg('--audio')
+const audioPath = audioRel ? path.resolve(podcastDir, audioRel) : null
+if (audioPath && (!audioPath.startsWith(path.join(podcastDir, ep) + path.sep) || !fs.existsSync(audioPath))) {
+  console.error(`--audio 必須是 ${ep}/ 底下存在的檔：${audioRel}`); process.exit(2)
+}
 
 // ── SRT 解析 ────────────────────────────────────────────────
 const toSec = (stamp) => {
@@ -311,6 +318,35 @@ if (fs.existsSync(publishedSourcePath)) {
   }
 }
 
+// 音檔綁定在寫任何產出之前驗：SHA 不符時連 --check 都要紅，正文也不能先被覆寫。
+const relOf = (abs) => path.relative(podcastDir, abs).split(path.sep).join('/')
+const fileId = (abs) => {
+  const bytes = fs.readFileSync(abs)
+  return { path: relOf(abs), sha256: createHash('sha256').update(bytes).digest('hex'), bytes: bytes.length }
+}
+// 上架音檔來源檔有記 path／SHA 就一律獨立驗；`--audio` 不能拿來繞過它（Codex R9 N6）。兩者指不同檔時拒絕：
+// 標題、廣告標記與使用界線都跟著 published-audio-source 走，收據卻綁另一份音檔，就是自相矛盾的產物。
+let publishedBinding = null
+if (publishedSource?.path && publishedSource?.sha256) {
+  const declared = path.resolve(podcastDir, publishedSource.path)
+  const present = declared.startsWith(path.join(podcastDir, ep) + path.sep) && fs.existsSync(declared)
+  if (present && fileId(declared).sha256 !== publishedSource.sha256) {
+    throw new Error(`${ep}/published-audio-source.json 的音檔 SHA 與實檔不符`)
+  }
+  publishedBinding = {
+    binding: 'published_audio_source', path: publishedSource.path, sha256: publishedSource.sha256,
+    bytes: publishedSource.bytes ?? null, verified_against_file: present,
+  }
+}
+let sourceAudio = publishedBinding
+if (audioPath) {
+  const cli = fileId(audioPath)
+  if (publishedBinding && (cli.path !== publishedBinding.path || cli.sha256 !== publishedBinding.sha256)) {
+    throw new Error(`--audio ${cli.path} 與 ${ep}/published-audio-source.json 記的音檔（${publishedBinding.path}）不一致，拒絕產出`)
+  }
+  sourceAudio = publishedBinding ? { ...publishedBinding, verified_against_file: true } : { binding: 'cli_audio', ...cli }
+}
+
 // md 只在講者切換時印前綴：每行都印會把 476 行洗成雜訊，切換點才是讀者要的資訊。
 let lastSpeaker = null
 const lines = cues.map((c, i) => {
@@ -400,4 +436,39 @@ console.log(`寫出 ${path.relative(podcastDir, collapsedPath)}`)
 // 只寫機械候選；shorts.json 的取捨、標題與證據仍是編輯決定。
 fs.writeFileSync(path.join(podcastDir, ep, 'shorts-candidates.json'), `${JSON.stringify(candidates, null, 2)}\n`)
 console.log(`已自動產生短影音候選 ${ep}/shorts-candidates.json（不等於已定案或已進 Notion）`)
+
+// D-v2 第 4 項（D2）首次權威 metadata：誰要把這份逐字稿當「前集實錄」，先看這張收據。
+// 它只證明「這些 bytes 是這支程式從這些來源產的」，review_status 寫死 asr_draft——
+// 是否已人工聽校、能不能當 approved authority，要另一張綁 exact bytes 的 review receipt，
+// 這裡沒有任何參數能把它改成已校對。不記產生時間：同樣輸入重跑要得到同樣 bytes。
+const episodeInputs = [
+  ['speakers', speakersPath], ['drop_cues', dropPath], ['keep_repeats', keepPath],
+  ['gap_recovery', recoveryPath], ['published_audio_source', publishedSourcePath],
+  ['recording_corrections', correctionPath],
+].filter(([, abs]) => fs.existsSync(abs)).map(([role, abs]) => ({ role, ...fileId(abs) }))
+const receipt = {
+  schema_version: 'podcast-transcript-receipt/v1',
+  episode: ep,
+  review_status: 'asr_draft',
+  asr_model: asrModel,
+  source_srt: fileId(srtPath),
+  source_audio: sourceAudio,
+  asr_fixes: fileId(fixesPath),
+  producer: [
+    fileId(fileURLToPath(import.meta.url)),
+    fileId(path.join(podcastDir, 'tools/lib/shorts-candidates.mjs')),
+  ],
+  episode_inputs: episodeInputs,
+  outputs: [
+    { role: 'transcript_markdown', ...fileId(mdPath) },
+    { role: 'transcript_timing', ...fileId(timingPath) },
+    { role: 'collapsed_cues', ...fileId(collapsedPath) },
+    { role: 'shorts_candidates', ...fileId(path.join(podcastDir, ep, 'shorts-candidates.json')) },
+  ],
+}
+const receiptPath = path.join(podcastDir, ep, 'transcript-receipt.json')
+const receiptTemp = `${receiptPath}.${process.pid}.tmp`
+fs.writeFileSync(receiptTemp, `${JSON.stringify(receipt, null, 2)}\n`)
+fs.renameSync(receiptTemp, receiptPath)
+console.log(`寫出 ${relOf(receiptPath)}（review_status=asr_draft${sourceAudio ? '' : '；未綁原音檔'}）`)
 runPostTranscriptVoice({ podcastDir, episode: ep })
