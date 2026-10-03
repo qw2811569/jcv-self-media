@@ -3,13 +3,15 @@
   "how_to_classify": [
     "tools 底下每個已版控的程式檔（.mjs／.js／.cjs／.py／.sh，測試除外）都必須在下列三類之一；新增沒分類，previous-friday.test.mjs 就紅。",
     "callers：自己決定「上一個週五」的模組。必須是 JS 並 import lib/previous-friday.mjs，且在 witness 指的測試檔裡有同日兩集的行為測試；Python／shell 要找前集就改呼叫 JS 那一層。",
+    "own_rule_lookups：用自己的規則選前集、而且跟唯一 resolver 的契約不同（例如比對觀察窗、只挑已上架的逐字稿）。寫函式名、規則與行為測試；函式必須真的在檔案裡，測試標題必須存在。",
     "registry_field_users：讀 registry 列欄位或 registry 檔、但不找上一個週五。值寫判定依據；檔案必須真的含 registry 字樣或欄位名，否則應改列 no_registry_fields。",
     "no_registry_fields：檔案裡沒有 air_date／slot_type／previous_published_episode 欄位名，也沒有 registry 檔名字樣。含任一個就不能列在這裡。",
     "範圍：這份清單只保證「tools 下新增的程式檔一定要被分類」；既有檔內新增查找、執行期拼出欄位名、tools 以外的程式、plist 內嵌指令，靠 review。"
   ],
   "bases": {
     "scan-2026-10-03": "R12–R15 對 tools 全掃 slot_type／air_date 列間排序與比較（grep 原文在 .tmp/podcast-5h-rootcause/discussion.md 的 R12–R15 Claude 段）：只比本集或單一集日期、或是 schema／fixture 字串，不在多集之間選前集",
-    "scan-2026-10-03-r16": "R16 把 Python／shell 納入時逐檔看過：post-close-trigger.sh 只讀 active 那一集；public-release-context.py、sync-published-registry.py 只拿本集 air_date 比外部公開日期；scan_biaotai.py 的 Q2 baseline 從已發布的 published-calls 帳本找最近一次，屬另一份契約，不在 registry 列之間選前集"
+    "scan-2026-10-03-r16": "R16 把 Python／shell 納入時逐檔看過：post-close-trigger.sh 只讀 active 那一集；public-release-context.py、sync-published-registry.py 只拿本集 air_date 比外部公開日期；scan_biaotai.py 的 Q2 baseline 從已發布的 published-calls 帳本找最近一次，屬另一份契約，不在 registry 列之間選前集",
+    "codebase-memory-2026-10-03": "R17 用 codebase-memory-mcp 以函式為單位盤點：逐一走過 registry 各集的 20 個函式（search_code）逐個讀原始碼（get_code_snippet），找出 prepareRevealInputs、priorContextReceipts 兩個先前誤列為非查找的前集查找"
   },
   "callers": {
     "tools/lib/friday-fixed-units.mjs": {
@@ -41,6 +43,20 @@
       "witness_title": "R11 H1：上一個週五同一天兩集"
     }
   },
+  "own_rule_lookups": {
+    "tools/prepare-reveal-inputs.mjs": {
+      "function": "prepareRevealInputs",
+      "rule": "previous-window 模式：Friday、集號早於本集、published-calls 觀察窗結束日＝本集預期窗，必須恰好一集，零或多集都拒絕",
+      "witness_test": "prepare-reveal-inputs.test.mjs",
+      "witness_title": "previous-window用source觀察窗exact選擇"
+    },
+    "tools/collect-editorial-intake.mjs": {
+      "function": "priorContextReceipts",
+      "rule": "寫稿背景參考：只挑已上架、集號早於本集的集數，依集號排序；同集型取最近一集。上一個週五未上架時往前取較早已上架的那集",
+      "witness_test": "collect-editorial-intake-prior-context.test.mjs",
+      "witness_title": "上一個週五還沒上架"
+    }
+  },
   "registry_field_users": {
     "tools/build-cowork-brief.mjs": "scan-2026-10-03",
     "tools/check-active-episode-date.mjs": "scan-2026-10-03",
@@ -55,7 +71,6 @@
     "tools/check-recording-ready.mjs": "scan-2026-10-03",
     "tools/check-replay-isolation.mjs": "scan-2026-10-03",
     "tools/check-research-mainline-strategy.mjs": "scan-2026-10-03",
-    "tools/collect-editorial-intake.mjs": "scan-2026-10-03",
     "tools/cowork-session-guard.mjs": "scan-2026-10-03",
     "tools/delivery-drill-fixture.mjs": "scan-2026-10-03",
     "tools/ensure-production-episode.mjs": "scan-2026-10-03",
@@ -82,7 +97,6 @@
     "tools/prepare-friday-release.mjs": "scan-2026-10-03",
     "tools/prepare-industry-map-week.mjs": "scan-2026-10-03",
     "tools/prepare-research-mainline-calendar.mjs": "scan-2026-10-03",
-    "tools/prepare-reveal-inputs.mjs": "scan-2026-10-03",
     "tools/prepare-shared-research.mjs": "scan-2026-10-03",
     "tools/promote-audience-brief.mjs": "scan-2026-10-03",
     "tools/public-release-context.py": "scan-2026-10-03-r16",

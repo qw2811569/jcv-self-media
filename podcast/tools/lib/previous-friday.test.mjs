@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import { execFileSync } from 'node:child_process'
 import fs from 'node:fs'
+import os from 'node:os'
 import path from 'node:path'
 import test from 'node:test'
 import { fileURLToPath } from 'node:url'
@@ -52,8 +53,8 @@ const NOT_A_PRIOR_FRIDAY_LOOKUP = new Map([
 ])
 test('tools/ 裡沒有別處自己用 slot_type=fri＋air_date 比較找上一個週五', () => {
   const podcastDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
-  const files = execFileSync('git', ['ls-files', '--', 'tools/*.mjs', 'tools/**/*.mjs'], { cwd: podcastDir, encoding: 'utf8' })
-    .split('\n').filter((file) => file && !file.endsWith('.test.mjs') && file !== 'tools/lib/previous-friday.mjs')
+  const files = execFileSync('git', ['ls-files', '-z', '--', 'tools/*.mjs', 'tools/**/*.mjs'], { cwd: podcastDir, encoding: 'utf8' })
+    .split('\0').filter((file) => file && !file.endsWith('.test.mjs') && file !== 'tools/lib/previous-friday.mjs')
   assert.ok(files.length > 50, `只掃到 ${files.length} 個檔，掃描範圍不對`)
   const hits = []
   for (const file of files) {
@@ -118,8 +119,8 @@ export const rowDateOrderingHits = (file, text) => text.split('\n').flatMap((lin
 
 test('R12 H1：registry 列的 air_date 只在 previous-friday.mjs 比大小／排序；其他用途逐行登記', () => {
   const podcastDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
-  const files = execFileSync('git', ['ls-files', '--', 'tools/*.mjs', 'tools/**/*.mjs'], { cwd: podcastDir, encoding: 'utf8' })
-    .split('\n').filter((file) => file && !file.endsWith('.test.mjs') && file !== 'tools/lib/previous-friday.mjs')
+  const files = execFileSync('git', ['ls-files', '-z', '--', 'tools/*.mjs', 'tools/**/*.mjs'], { cwd: podcastDir, encoding: 'utf8' })
+    .split('\0').filter((file) => file && !file.endsWith('.test.mjs') && file !== 'tools/lib/previous-friday.mjs')
   assert.ok(files.length > 50, `只掃到 ${files.length} 個檔，掃描範圍不對`)
   const hits = files.flatMap((file) => rowDateOrderingHits(file, fs.readFileSync(path.join(podcastDir, file), 'utf8')))
   assert.deepEqual(hits, [])
@@ -160,11 +161,12 @@ const REGISTRY_TEXT = /episode-registry\.json|registry\??\.episodes|episodeRegis
 const REGISTRY_FIELD = /\b(air_date|slot_type|previous_published_episode)\b/u
 const PROGRAM = /\.(mjs|js|cjs|py|sh)$/u
 const TEST_FILE = /\.test\.(mjs|js|cjs)$|(^|\/)test_[^/]*\.py$|_test\.py$/u
-export const programFiles = (podcastDir) => execFileSync('git', ['ls-files', '--', 'tools'], { cwd: podcastDir, encoding: 'utf8' })
-  .split('\n').filter((file) => PROGRAM.test(file) && !TEST_FILE.test(file) && file !== 'tools/lib/previous-friday.mjs')
+// -z：Git 預設把中文路徑加引號並八進位跳脫，副檔名比對會漏（Codex R17）。
+export const programFiles = (podcastDir) => execFileSync('git', ['ls-files', '-z', '--', 'tools'], { cwd: podcastDir, encoding: 'utf8' })
+  .split('\0').filter((file) => PROGRAM.test(file) && !TEST_FILE.test(file) && file !== 'tools/lib/previous-friday.mjs')
 export function inventoryProblems(podcastDir, inventory, files) {
   const problems = []
-  const sections = [Object.keys(inventory.callers), Object.keys(inventory.registry_field_users), inventory.no_registry_fields]
+  const sections = [Object.keys(inventory.callers), Object.keys(inventory.own_rule_lookups), Object.keys(inventory.registry_field_users), inventory.no_registry_fields]
   const declared = sections.flat()
   if (new Set(declared).size !== declared.length) problems.push('同一模組出現在兩類')
   for (const file of files.filter((item) => !declared.includes(item))) {
@@ -178,6 +180,13 @@ export function inventoryProblems(podcastDir, inventory, files) {
     if (!/\.(mjs|js|cjs)$/u.test(file)) problems.push(`${file} 不是 JS：找上一個週五要經 lib/previous-friday.mjs`)
     else if (!/from ['"][./]*(?:lib\/)?previous-friday\.mjs['"]/u.test(read(file))) problems.push(`${file} 沒有用唯一 resolver`)
     if (!fs.readFileSync(path.join(podcastDir, 'tools', testFile), 'utf8').includes(`test('${title}`)) problems.push(`${file} 的行為 witness 不見了：${title}`)
+  }
+  // 自己規則的前集查找：函式要真的在檔案裡、規則要寫明、行為測試要存在（R17：codebase-memory 盤點找到兩個）。
+  for (const [file, { function: name, rule, witness_test: testFile, witness_title: title }] of Object.entries(inventory.own_rule_lookups)) {
+    if (!files.includes(file)) continue
+    if (typeof rule !== 'string' || !rule.trim()) problems.push(`${file} 缺規則說明`)
+    if (!new RegExp(`function ${name}\\(`, 'u').test(read(file))) problems.push(`${file} 找不到函式 ${name}`)
+    if (!fs.readFileSync(path.join(podcastDir, 'tools', testFile), 'utf8').includes(`test('${title}`)) problems.push(`${file} 的行為測試不見了：${title}`)
   }
   for (const [file, basis] of Object.entries(inventory.registry_field_users)) {
     if (!files.includes(file)) continue
@@ -201,4 +210,27 @@ test('R15／R16 H1：tools 下每個程式檔都分類過；找上一個週五�
   const inventory = JSON.parse(fs.readFileSync(path.join(podcastDir, 'tools/previous-friday-inventory.json'), 'utf8'))
   assert.equal(inventory.schema, 'previous-friday-inventory/v1')
   assert.deepEqual(inventoryProblems(podcastDir, inventory, files), [])
+})
+
+// Codex R17：中文檔名的新 Python reader 經已分類的 adapter 執行，枚舉卻看不到——Git 預設把非 ASCII 路徑加引號。
+// 在暫存 repo 裡重現：原始中文路徑要列得出來、reader 沒分類或硬塞 no_registry_fields 都紅、合法中文非讀取者可分類。
+const R16_PYTHON_READER = "import json, sys\nfrom datetime import date\ndef choose(data_file, current):\n    with open(data_file) as f: items=json.load(f)['episodes']\n    rows=[(key,row) for key,row in items.items()\n          if date.fromisoformat(row['air_date']).weekday()==4\n          and row['status']!='cancelled' and row['episode']<current['episode']\n          and row['air_date']<current['airDate']]\n    return sorted(rows,key=lambda item:item[1]['air_date'],reverse=True)[0][0] if rows else None\nif __name__=='__main__': print(json.dumps(choose(sys.argv[1],json.loads(sys.argv[2]))))\n"
+test('R17 H1：中文檔名的新程式檔照樣被枚舉、照內容分類', (t) => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'pf-quoted-path-'))
+  t.after(() => fs.rmSync(root, { recursive: true, force: true }))
+  const git = (...args) => execFileSync('git', ['-c', 'core.quotePath=true', ...args], { cwd: root, encoding: 'utf8' })
+  git('init', '-q')
+  fs.mkdirSync(path.join(root, 'tools', 'lib'), { recursive: true })
+  fs.writeFileSync(path.join(root, 'tools', 'lib', '前週五來源.py'), R16_PYTHON_READER)
+  fs.writeFileSync(path.join(root, 'tools', '說明工具.mjs'), 'export const note = () => \'只排版說明文字\'\n')
+  git('add', '-A')
+  assert.match(git('ls-files', '--', 'tools'), /"tools\/lib\/\\\d{3}/u, '前提：Git 真的把中文路徑加了引號')
+  const files = programFiles(root)
+  assert.deepEqual(files.sort(), ['tools/lib/前週五來源.py', 'tools/說明工具.mjs'])
+  const empty = { callers: {}, own_rule_lookups: {}, registry_field_users: {}, no_registry_fields: [] }
+  const unclassified = inventoryProblems(root, empty, files)
+  assert.equal(unclassified.filter((problem) => problem.startsWith('新模組沒有分類')).length, 2, unclassified.join('\n'))
+  const forced = inventoryProblems(root, { ...empty, no_registry_fields: files }, files)
+  assert.deepEqual(forced, ['tools/lib/前週五來源.py 含 registry 字樣或欄位名，不能列 no_registry_fields'])
+  assert.deepEqual(inventoryProblems(root, { ...empty, registry_field_users: { 'tools/lib/前週五來源.py': 'review' }, no_registry_fields: ['tools/說明工具.mjs'] }, files), [])
 })

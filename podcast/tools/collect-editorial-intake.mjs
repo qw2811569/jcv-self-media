@@ -207,7 +207,10 @@ function preferredTranscript(podcastDir, episodeArg) {
   return selected ? path.join(dir, selected) : null
 }
 
-function priorContextReceipts({ podcastDir, contract }) {
+// 寫稿背景參考：最近兩集＋最近一集同集型（週五集就是上一個週五）。只挑已上架的集數、依集號排序——拿的是逐字稿，
+// 沒上架就沒有實錄，所以上一個週五還沒標 published 時會往前拿更早那集，role 照實標 previous_same_format。
+// 這是跟「上一個週五」resolver 不同的契約，登記在 previous-friday-inventory.json 的 own_rule_lookups（R17 codebase-memory 盤點）。
+export function priorContextReceipts({ podcastDir, contract }) {
   const registry = JSON.parse(fs.readFileSync(contract.sources.episodeRegistry.path, 'utf8'))
   const entries = Object.entries(registry.episodes)
     .filter(([episodeArg, value]) => (
