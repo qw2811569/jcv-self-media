@@ -164,7 +164,7 @@ export const programFiles = (podcastDir) => execFileSync('git', ['ls-files', '--
   .split('\n').filter((file) => PROGRAM.test(file) && !TEST_FILE.test(file) && file !== 'tools/lib/previous-friday.mjs')
 export function inventoryProblems(podcastDir, inventory, files) {
   const problems = []
-  const sections = [Object.keys(inventory.callers), Object.keys(inventory.registry_field_users), inventory.no_registry_fields]
+  const sections = [Object.keys(inventory.callers), Object.keys(inventory.own_rule_lookups), Object.keys(inventory.registry_field_users), inventory.no_registry_fields]
   const declared = sections.flat()
   if (new Set(declared).size !== declared.length) problems.push('同一模組出現在兩類')
   for (const file of files.filter((item) => !declared.includes(item))) {
@@ -178,6 +178,13 @@ export function inventoryProblems(podcastDir, inventory, files) {
     if (!/\.(mjs|js|cjs)$/u.test(file)) problems.push(`${file} 不是 JS：找上一個週五要經 lib/previous-friday.mjs`)
     else if (!/from ['"][./]*(?:lib\/)?previous-friday\.mjs['"]/u.test(read(file))) problems.push(`${file} 沒有用唯一 resolver`)
     if (!fs.readFileSync(path.join(podcastDir, 'tools', testFile), 'utf8').includes(`test('${title}`)) problems.push(`${file} 的行為 witness 不見了：${title}`)
+  }
+  // 自己規則的前集查找：函式要真的在檔案裡、規則要寫明、行為測試要存在（R17：codebase-memory 盤點找到兩個）。
+  for (const [file, { function: name, rule, witness_test: testFile, witness_title: title }] of Object.entries(inventory.own_rule_lookups)) {
+    if (!files.includes(file)) continue
+    if (typeof rule !== 'string' || !rule.trim()) problems.push(`${file} 缺規則說明`)
+    if (!new RegExp(`function ${name}\\(`, 'u').test(read(file))) problems.push(`${file} 找不到函式 ${name}`)
+    if (!fs.readFileSync(path.join(podcastDir, 'tools', testFile), 'utf8').includes(`test('${title}`)) problems.push(`${file} 的行為測試不見了：${title}`)
   }
   for (const [file, basis] of Object.entries(inventory.registry_field_users)) {
     if (!files.includes(file)) continue
