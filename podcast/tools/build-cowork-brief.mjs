@@ -1376,6 +1376,25 @@ export function parentFridayTranscriptDisposition(podcastDir, contract, producer
     sha256: crypto.createHash('sha256').update(bytes).digest('hex'), bytes: bytes.length }
 }
 
+// 研究 brief 已凍結（source-freeze＋方法快照）就沿用它記的那一筆，不重挑：和 prior_actual_transcript 的凍結同理，
+// 研究後才選定或換掉上週五實錄，不能讓寫稿悄悄換來源。有件就重驗 bytes；研究 brief 沒記這一筆＝舊版 brief，擋下。
+export function frozenParentFridayDisposition(podcastDir, episodeArg, methods) {
+  const brief = resolveRegularInput(podcastDir, `${episodeArg}/cowork/brief.research.json`, 'frozen_research_brief')
+  const bytes = fs.readFileSync(brief.absolute)
+  const sha = value => crypto.createHash('sha256').update(value).digest('hex')
+  if (sha(bytes) !== methods.brief_sha256) fail(`凍結的研究 brief 已被改：${brief.relative}`)
+  const frozen = JSON.parse(bytes.toString('utf8')).input_dispositions?.parent_friday_transcript
+  if (!frozen) fail(`凍結的研究 brief 沒有 parent_friday_transcript，不在寫稿階段補挑：${brief.relative}`)
+  if (frozen.state === 'present') {
+    const file = resolveRegularInput(podcastDir, frozen.path, 'parent_friday_transcript')
+    const current = fs.readFileSync(file.absolute)
+    if (sha(current) !== frozen.sha256 || current.length !== frozen.bytes) {
+      fail(`parent_friday_transcript 在研究凍結後被改：${frozen.path}`)
+    }
+  }
+  return frozen
+}
+
 function buildInputDispositions(contract, producerOf, dailyDisposition, previewDisposition = null,
   parentFridayDisposition = null) {
   if (contract.slotType !== 'fri') return { daily_analysis: dailyDisposition }
@@ -1926,7 +1945,8 @@ export function buildCoworkBrief({
   const fixedFriday = contract.slotType === 'fri' && Number(contract.episode) >= 61
   const inputDispositions = buildInputDispositions(contract, producerOf, dailyDisposition,
     fixedFriday ? biaotaiPreviewDisposition(root, contract.episodeArg) : null,
-    fixedFriday ? parentFridayTranscriptDisposition(root, contract, producerOf) : null)
+    fixedFriday ? (methods ? frozenParentFridayDisposition(root, episodeArg, methods)
+      : parentFridayTranscriptDisposition(root, contract, producerOf)) : null)
   const slotInputs = slotInputPaths(root, contract, { makeReceipt, missingHintFor, trackingUniverseAuthority, phase })
   // 開獎母體（verdicts.parent_population）與開獎實錄必須是同一個上一個週五，不能各自解出不同集。
   const parentFriday = inputDispositions.parent_friday_transcript

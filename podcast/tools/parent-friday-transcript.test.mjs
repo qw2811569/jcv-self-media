@@ -1,6 +1,7 @@
 // 上一個週五實錄（parent_friday_transcript）的缺件原因、schema 形狀與續接指紋（Codex R18）。
 // 完整 EP62 brief 的綁定、checker 重建與主筆 context 在 build-cowork-brief.test.mjs。
 import assert from 'node:assert/strict'
+import crypto from 'node:crypto'
 import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
@@ -9,6 +10,7 @@ import test from 'node:test'
 import Ajv from 'ajv'
 import { parentFridayTranscriptDisposition } from './build-cowork-brief.mjs'
 import { authorPrepareDigest } from './lib/author-prepare-digest.mjs'
+import { selectTranscript } from './lib/transcript-authority.mjs'
 
 const friday = (episode, airDate, status = 'published') => ({ episode, air_date: airDate, slot_type: 'fri', status })
 
@@ -29,6 +31,12 @@ const write = (dir, relative, text) => {
   fs.mkdirSync(path.dirname(path.join(dir, relative)), { recursive: true })
   fs.writeFileSync(path.join(dir, relative), text)
 }
+// EP61 起上週五實錄要先明文選定（D2）；有件的情境都經這一步。
+const writeSelected = (dir, relative, text) => {
+  write(dir, relative, text)
+  selectTranscript({ podcastDir: dir, episode: relative.split('/')[0], path: relative,
+    sha256: crypto.createHash('sha256').update(text).digest('hex'), reason: 'fixture', selectedBy: 'test' })
+}
 
 test('同一天兩集週五：absent＋列出兩集，不替 registry 挑一集；registry 列順序對調結果不變', (t) => {
   const expected = { role: 'parent_friday_transcript', requirement: 'optional', state: 'absent',
@@ -42,7 +50,7 @@ test('同一天兩集週五：absent＋列出兩集，不替 registry 挑一集�
   }
   // 對照組：只有一集時就鎖那一集。
   const single = fixture(t, { ep60: friday(60, '2026-10-02') })
-  write(single, 'ep60/ep60-逐字稿.md', 'EP60')
+  writeSelected(single, 'ep60/ep60-逐字稿.md', 'EP60')
   assert.deepEqual([dispositionOf(single).state, dispositionOf(single).path], ['present', 'ep60/ep60-逐字稿.md'])
 })
 
@@ -75,7 +83,7 @@ test('schema 實際驗證：四種形狀可過；亂標 consumable、缺 sha256�
   assert.equal(missing.reason, 'transcript_missing')
   ok(missing)
   assert.equal(validate({ ...missing, consumable: true }), false)
-  write(dir, 'ep60/ep60-逐字稿.md', '上週五')
+  writeSelected(dir, 'ep60/ep60-逐字稿.md', '上週五')
   const present = dispositionOf(dir)
   ok(present)
   const { sha256: _sha, ...noSha } = present
