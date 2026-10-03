@@ -10,7 +10,13 @@ import test from 'node:test'
 import { fridayInputReadiness } from './lib/friday-fixed-units.mjs'
 import { resolvePreviousFridaySource } from './check-friday-events.mjs'
 import { inspectRecordingPreflight } from './podcast-recording-preflight.mjs'
-import { priorFridayReviewLineage } from './lib/weekly-taiwan-watch-gate.mjs'
+import { createHash } from 'node:crypto'
+import { checkWeeklyTaiwanWatch } from './lib/weekly-taiwan-watch-gate.mjs'
+import {
+  buildWeeklyTaiwanWatch, serializeJson, seriesCardFilename, seriesHtmlFilename, seriesProfile, seriesRolesFromCards,
+} from './lib/weekly-taiwan-watch.mjs'
+import { renderWeeklyTaiwanWatchHtml } from './lib/weekly-taiwan-watch-render.mjs'
+import { eventReviewFixture, fixtureForEpisode } from './lib/weekly-taiwan-watch.fixture.mjs'
 import { authorPrepareDigest } from './lib/author-prepare-digest.mjs'
 import { acceptanceIdentity } from './lib/acceptance-identity.mjs'
 
@@ -41,7 +47,9 @@ function root(t, episodes) {
   // 兩個同日候選都有完整可讀的原料：選錯集時看得出來，不會被「缺檔」掩蓋。
   for (const [episode, name] of [['ep58', '前集甲'], ['ep60', '前集乙']]) {
     put(`${episode}/published-calls.json`, { calls: [{ name }] })
-    put(`${episode}/event-forward-register.json`, { events: [{ event_id: `${episode}-event`, date: '2026-10-20' }] })
+    // 合法的前向事件 register（schema／集數／播出日／狀態齊全），對照組才能斷言「解出且 SHA 正確」（Codex R14）。
+    put(`${episode}/event-forward-register.json`, { schema_version: 'friday-event-forward/v1', episode, air_date: '2026-10-02',
+      status: 'recording_ready', events: [{ event_id: `${episode}-event`, date: '2026-10-20' }] })
     put(`${episode}/每週台股大小事/editorial.json`, { slots: [{ section: 'preview', event_id: `${episode}-a` }] })
     put(`${episode}/上週大小事開獎/editorial.json`, { window: { end: '2026-09-30' }, slots: [{ headline: `${episode} 舊卡` }] })
   }
@@ -77,9 +85,9 @@ test('check-friday-events：同日兩集回 source=null＋ambiguity；只有一�
   }
   const fx = root(t, SINGLE)
   const resolved = resolvePreviousFridaySource({ contract: fridayContract(fx.registryPath), podcastDir: fx.dir })
-  assert.ok(!resolved.issues.some((issue) => AMBIGUOUS.test(issue)), resolved.issues.join('\n'))
-  // fixture 的事件檔不是完整 register，所以 source 會被後續檢查擋下；要的是它擋在 ep60 而不是 ambiguity。
-  assert.ok(resolved.issues.some((issue) => /ep60|EP60/u.test(issue)) || resolved.source?.episodeArg === 'ep60', resolved.issues.join('\n'))
+  assert.deepEqual(resolved.issues, [])
+  assert.equal(resolved.source?.episodeArg, 'ep60')
+  assert.equal(resolved.source?.sha256, createHash('sha256').update(fs.readFileSync(path.join(fx.dir, 'ep60/event-forward-register.json'))).digest('hex'))
 })
 
 test('recording-preflight：同日兩集要 Code 處理；只有一集時照常列那一集的未到期事件', (t) => {
@@ -99,16 +107,63 @@ test('recording-preflight：同日兩集要 Code 處理；只有一集時照常�
   assert.ok(result.notes.some((note) => note.includes('ep60-event（2026-10-20）')), result.notes.join('\n'))
 })
 
-test('weekly gate lineage：同日兩集直接報錯；只有一集時拿那一集的預告比對', (t) => {
-  const current = { window: { start: '2026-10-05' }, slots: [{ event_id: 'ep60-a', headline: '新卡' }] }
+// weekly gate 走公開入口 checkWeeklyTaiwanWatch 全程（Codex R14：只測內部 lineage 函式時，外層漏接呼叫也全綠）。
+// 兩個系列都用已版控的合成 factory 備齊：feed／calendar／editorial、重算的 card-data、真 renderer 的 HTML、
+// 符合 gate 的 PNG header（不是渲染出來的卡圖）。card lint 固定回技術 PASS。
+function weeklySeries(fx) {
+  const artifacts = {}
+  const review = eventReviewFixture('EP62')
+  for (const [scope, value] of [['weekly_event_review', review], ['weekly_taiwan_watch', fixtureForEpisode('EP62')]]) {
+    const profile = seriesProfile(scope)
+    value.editorial.window = structuredClone(value.calendar.window)
+    value.editorialRaw = serializeJson(value.editorial)
+    const rebuilt = buildWeeklyTaiwanWatch(value, { requireApproval: true })
+    const dir = profile.seriesDirName
+    for (const [name, raw] of [['calendar-feed.json', value.feedRaw], ['calendar.json', value.calendarRaw], ['editorial.json', value.editorialRaw],
+      ['card-data.json', serializeJson(rebuilt)], [seriesHtmlFilename('EP62', profile), renderWeeklyTaiwanWatchHtml(rebuilt, { reviewStatus: 'approved' })]]) {
+      fx.put(`ep62/${dir}/${name}`, raw)
+    }
+    const cards = {}
+    for (const [index, role] of seriesRolesFromCards(rebuilt.cards).entries()) {
+      const name = seriesCardFilename('EP62', index + 1, role, profile)
+      const png = Buffer.alloc(25)
+      Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]).copy(png)
+      png.write('IHDR', 12)
+      png.writeUInt32BE(1080, 16)
+      png.writeUInt32BE(1080, 20)
+      png[24] = index
+      fs.mkdirSync(path.join(fx.dir, 'ep62', dir), { recursive: true })
+      fs.writeFileSync(path.join(fx.dir, 'ep62', dir, name), png)
+      cards[role] = `${dir}/${name}`
+    }
+    artifacts[scope] = { feed: `${dir}/calendar-feed.json`, calendar: `${dir}/calendar.json`, editorial: `${dir}/editorial.json`,
+      card_data: `${dir}/card-data.json`, html: `${dir}/${seriesHtmlFilename('EP62', profile)}`, cards }
+  }
+  fx.put('ep62/deliverables.json', { schema_version: 1, episode: 62, slot: 'fri', artifacts })
+  fs.mkdirSync(path.join(fx.dir, 'tools'), { recursive: true })
+  fs.copyFileSync(path.join(import.meta.dirname, 'episode-types.json'), path.join(fx.dir, 'tools/episode-types.json'))
+  // 兩個同日候選的前集預告都對得上本集回顧；選錯集不會因為預告對不上而被看出來，只能靠 ambiguity。
+  for (const episode of ['ep58', 'ep60']) {
+    fx.put(`${episode}/每週台股大小事/editorial.json`, { slots: review.editorial.slots.map((slot) => ({ event_id: slot.event_id })) })
+    fx.put(`${episode}/上週大小事開獎/editorial.json`, { window: { end: '2026-08-01' }, slots: [{ headline: '舊標題' }] })
+  }
+}
+const runWeekly = (fx) => checkWeeklyTaiwanWatch({ podcastDir: fx.dir, episodeArg: 'ep62', slot: 'fri',
+  runCardLint: () => ({ ok: true, message: 'synthetic lint callback' }), requireApproval: true })
+
+test('weekly gate（公開入口）：同日兩集只報 ambiguity；只有一集時通過，且真的拿那一集的預告比對', (t) => {
   for (const [order, episodes] of Object.entries(ORDERS)) {
     const fx = root(t, episodes)
-    assert.throws(() => priorFridayReviewLineage(fx.dir, 62, current), AMBIGUOUS, order)
+    weeklySeries(fx)
+    const result = runWeekly(fx)
+    assert.ok(result.errors.length > 0 && result.errors.every((error) => AMBIGUOUS.test(error)), `${order}: ${result.errors.join('\n')}`)
   }
   const fx = root(t, SINGLE)
-  assert.deepEqual(priorFridayReviewLineage(fx.dir, 62, current), [])
-  // 對照的牙齒：拿 ep58 的預告來比就會報「未在前一週五集預告」。
-  assert.notDeepEqual(priorFridayReviewLineage(fx.dir, 62, { ...current, slots: [{ event_id: 'ep58-a', headline: '新卡' }] }), [])
+  weeklySeries(fx)
+  assert.deepEqual(runWeekly(fx).errors, [])
+  // 對照的牙齒：把唯一前集 ep60 的預告換掉，公開入口就要報 lineage 錯——證明單一前集時 lineage 也被走到。
+  fx.put('ep60/每週台股大小事/editorial.json', { slots: [{ event_id: 'not-previewed' }] })
+  assert.ok(runWeekly(fx).errors.some((error) => /未在前一週五集/u.test(error)))
 })
 
 test('author-prepare-digest：同日兩集不把任一集的事件檔算進輸入；只有一集時算進那一集', (t) => {

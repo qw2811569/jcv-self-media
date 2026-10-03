@@ -104,8 +104,7 @@ export function eventReviewLineageErrors({ priorPreview, priorReview, currentRev
   return errors
 }
 
-// checkWeeklyTaiwanWatch 唯一讀 registry 的地方；匯出給上一個週五的行為 witness 直接測（Codex R13 H1）。
-export function priorFridayReviewLineage(podcastDir, episode, currentReview) {
+function priorFridayReviewLineage(podcastDir, episode, currentReview) {
   const registry = JSON.parse(fs.readFileSync(path.join(podcastDir, 'episode-registry.json'), 'utf8'))
   const current = registry.episodes?.[`ep${episode}`]
   if (!current?.air_date || current.slot_type !== 'fri') throw new Error('registry 缺本集週五播出日')
