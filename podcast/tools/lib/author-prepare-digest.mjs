@@ -51,7 +51,7 @@ export function authorPrepareDigest({ podcastDir, episode }) {
   const registry = json('episode-registry.json')
   add('episode-types.json')
   const brief = json(`${episode}/cowork/brief.research.json`)
-  add(`${episode}/cowork/source-freeze.json`)
+  const sourceFreeze = add(`${episode}/cowork/source-freeze.json`)
   // required_inputs includes the raw receipts and missing upstream sources.
   // A bound method uses its immutable snapshot instead of live root bytes.
   const methods = json(`${episode}/cowork/method-snapshots/manifest.json`)
@@ -86,9 +86,17 @@ export function authorPrepareDigest({ podcastDir, episode }) {
   // （多一份同層候選會判紅，刪掉就修好）。只收 builder 同一份規則圈出的候選，製作備註等其他檔不收——
   // 每集續接額度有限，無關檔的改動被當成修復，會把額度耗在沒修好的重試上，真正的修復反而被擋（Codex R19）。
   // builder 只在 EP61 起的週五綁這一項；週三與更早的週五不收，理由同上。
-  if (priorFriday && current.slot_type === 'fri' && current.episode >= PARENT_FRIDAY_TRANSCRIPT_FIRST_EPISODE) {
-    for (const name of transcriptCandidateTiers(episodeFileNames(root, priorFriday), priorFriday).flat().sort()) {
-      add(`${priorFriday}/${name}`)
+  // 研究 brief 已凍結時，寫稿沿用研究記下的那一筆，資料夾再怎麼變都不改 prepare 結果；那一筆有件時它的 path
+  // 已經從 input_dispositions 收進來（bytes 被改會擋，改回來才修好）。沒凍結才看資料夾：候選檔之外，明文選定的
+  // 指標、選擇收據與逐字稿收據也會改變結果（例如「尚未明文選定」被擋後補上選定），一起收。
+  if (priorFriday && sourceFreeze === null && current.slot_type === 'fri'
+    && current.episode >= PARENT_FRIDAY_TRANSCRIPT_FIRST_EPISODE) {
+    const names = episodeFileNames(root, priorFriday)
+    for (const name of transcriptCandidateTiers(names, priorFriday).flat().sort()) add(`${priorFriday}/${name}`)
+    refs(json(`${priorFriday}/transcript-authority.json`))
+    add(`${priorFriday}/transcript-receipt.json`)
+    for (const name of names.filter(item => /^transcript-selection\.g[0-9]+\.json$/u.test(item)).sort()) {
+      refs(json(`${priorFriday}/${name}`))
     }
   }
   const inputs = Object.fromEntries([...files].sort(([a], [b]) => a.localeCompare(b)))

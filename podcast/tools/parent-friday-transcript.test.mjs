@@ -129,3 +129,28 @@ test('續接指紋：builder 不綁上週五實錄的集（週三、EP61 以前�
   }
   assert.ok('ep60/ep60-逐字稿.md' in authorPrepareDigest({ podcastDir: dir, episode: 'ep62' }).inputs, '對照：EP62 週五要收')
 })
+
+// D2：沒凍結時，「尚未明文選定」被擋後補上選定是真正的修復，指紋要變；研究 brief 凍結後寫稿沿用研究那一筆，
+// 上週五資料夾的候選或選定再怎麼變都不改 prepare 結果，指紋不能變（否則又是無關改動耗續接額度）。
+test('續接指紋（D2）：沒凍結時補上明文選定會改變；研究凍結後上週五資料夾的改動不改變', (t) => {
+  const dir = fixture(t, { ep60: friday(60, '2026-10-02') })
+  write(dir, 'ep60/ep60-逐字稿.md', '上週五')
+  const digest = () => authorPrepareDigest({ podcastDir: dir, episode: 'ep62' })
+  const unselected = digest()
+  selectTranscript({ podcastDir: dir, episode: 'ep60', path: 'ep60/ep60-逐字稿.md',
+    sha256: crypto.createHash('sha256').update('上週五').digest('hex'), reason: 'fixture', selectedBy: 'test' })
+  const selected = digest()
+  assert.notEqual(selected.sha256, unselected.sha256)
+  assert.ok('ep60/transcript-authority.json' in selected.inputs && 'ep60/transcript-selection.g1.json' in selected.inputs)
+  // 研究 brief 記下那一筆（有件）後凍結：只有那份實錄的 bytes 還會改變結果（被改會擋、改回才修好）。
+  write(dir, 'ep62/cowork/brief.research.json', JSON.stringify({ input_dispositions: { parent_friday_transcript: dispositionOf(dir) } }))
+  write(dir, 'ep62/cowork/source-freeze.json', '{}')
+  const frozen = digest()
+  write(dir, 'ep60/ep60.mlx-turbo.txt', '凍結後才出現的候選')
+  write(dir, 'ep60/production-notes.md', '備註')
+  assert.equal(digest().sha256, frozen.sha256, '凍結後寫稿不重挑：新候選、備註都不是 prepare 輸入')
+  assert.deepEqual(Object.keys(frozen.inputs).filter(key => key.startsWith('ep60/') && key !== 'ep60/event-forward-register.json'),
+    ['ep60/ep60-逐字稿.md'])
+  write(dir, 'ep60/ep60-逐字稿.md', '上週五（凍結後被改）')
+  assert.notEqual(digest().sha256, frozen.sha256, '研究綁定的那份 bytes 被改仍要看得到')
+})
