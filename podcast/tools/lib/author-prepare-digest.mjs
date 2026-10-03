@@ -3,6 +3,7 @@ import path from 'node:path'
 import crypto from 'node:crypto'
 import { PREVIEW_COMPLETE_FILE, readCompletePreview } from './biaotai-preview-complete.mjs'
 import { resolvePriorFriday } from './previous-friday.mjs'
+import { episodeFileNames, transcriptCandidateTiers } from './transcript-tiers.mjs'
 
 const hash = value => crypto.createHash('sha256').update(value).digest('hex')
 
@@ -81,17 +82,12 @@ export function authorPrepareDigest({ podcastDir, episode }) {
     ? resolvePriorFriday(registry.episodes, { airDate: current.air_date, episode: current.episode }).prior?.episodeArg
     : undefined
   if (priorFriday) refs(json(`${priorFriday}/event-forward-register.json`))
-  // 週五 brief 的 parent_friday_transcript 從上一個週五資料夾挑實錄；那裡補檔、刪掉重複的一份都會改變 prepare 結果。
-  // 挑檔分層在 builder，這裡收該資料夾第一層全部 .txt／.md：多收只會多給一次重試，少收會把合法修復擋成「輸入沒變」。
+  // 週五 brief 的 parent_friday_transcript 從上一個週五資料夾挑實錄：候選檔出現、消失、被改都會改變 prepare 結果
+  // （多一份同層候選會判紅，刪掉就修好）。只收 builder 同一份規則圈出的候選，製作備註等其他檔不收——
+  // 每集續接額度有限，無關檔的改動被當成修復，會把額度耗在沒修好的重試上，真正的修復反而被擋（Codex R19）。
   if (priorFriday) {
-    const dir = path.join(root, priorFriday)
-    let names = []
-    try { names = fs.readdirSync(dir) } catch (error) { if (error.code !== 'ENOENT') throw error }
-    // builder 只挑一般檔（略過 symlink／目錄），這裡同樣略過，免得一個無關的 symlink 讓指紋直接丟錯。
-    for (const name of names.sort()) {
-      if (!/\.(txt|md)$/iu.test(name)) continue
-      const stat = fs.lstatSync(path.join(dir, name))
-      if (stat.isFile() && !stat.isSymbolicLink()) add(`${priorFriday}/${name}`)
+    for (const name of transcriptCandidateTiers(episodeFileNames(root, priorFriday), priorFriday).flat().sort()) {
+      add(`${priorFriday}/${name}`)
     }
   }
   const inputs = Object.fromEntries([...files].sort(([a], [b]) => a.localeCompare(b)))

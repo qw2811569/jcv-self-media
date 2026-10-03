@@ -30,6 +30,7 @@ import {
 import { hasBoundSourceFreeze, readActiveBoundMethodSnapshots } from './lib/bound-method-snapshots.mjs'
 import { PREVIEW_COMPLETE_FILE, readCompletePreview } from './lib/biaotai-preview-complete.mjs'
 import { resolvePriorFriday } from './lib/previous-friday.mjs'
+import { episodeFileNames, transcriptCandidateTiers } from './lib/transcript-tiers.mjs'
 
 export { METHOD_CANONICAL_INPUTS, VOICE_CALIBRATION_INPUTS, BOUND_METHOD_ROLES }
 
@@ -687,38 +688,13 @@ export function resolvePriorActualTranscript(podcastDir, contract) {
 
 // 某一集自己的 actual 逐字稿（ep<N>/<檔名>），沒有就回 null；同一層多份照樣判紅。
 function episodeActualTranscript(podcastDir, episode, label = 'prior actual transcript') {
-  const directory = path.join(path.resolve(podcastDir), episode)
   let names
   try {
-    names = fs.readdirSync(directory).filter((name) => {
-      try {
-        const stats = fs.lstatSync(path.join(directory, name))
-        return stats.isFile() && !stats.isSymbolicLink()
-      } catch {
-        return false
-      }
-    })
+    names = episodeFileNames(podcastDir, episode)
   } catch (error) {
-    if (error.code !== 'ENOENT') fail(`${label} 無法掃描 ${episode}：${error.message}`)
-    names = []
+    fail(`${label} 無法掃描 ${episode}：${error.message}`)
   }
-
-  const upper = episode.toUpperCase()
-  const lower = episode.toLowerCase()
-  const plainEpisodeTxt = names.filter((name) => name === `${upper}.txt`)
-  const exactTranscriptTxt = names.filter((name) => name === `${upper}.逐字稿.txt`)
-  const datedPlainTxt = names.filter((name) => {
-    const lowerName = name.toLowerCase()
-    return lowerName.endsWith('.txt') && lowerName.includes(lower) &&
-      !lowerName.includes('.raw.') && !lowerName.includes('逐字稿') && !lowerName.includes('asr-prompt')
-      && !lowerName.includes('audio-edit-filter') && !lowerName.includes('script-vs-delivery')
-  })
-  const markdownTranscript = names.filter((name) => name.toLowerCase() === `${lower}-逐字稿.md`)
-  const selected = firstUniqueTier(
-    // 已校對的逐字稿優先於同集多份 ASR .txt sidecar；後者不能因檔名含集號就擠掉成品。
-    [plainEpisodeTxt, exactTranscriptTxt, markdownTranscript, datedPlainTxt],
-    `${label} ${episode}`,
-  )
+  const selected = firstUniqueTier(transcriptCandidateTiers(names, episode), `${label} ${episode}`)
   return selected ? `${episode}/${selected}` : null
 }
 
