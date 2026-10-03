@@ -141,17 +141,24 @@ const SELECTION_FIELDS = ['candidates_at_selection', 'episode', 'generation', 'p
 const CANDIDATE_FIELDS = ['bytes', 'paths', 'review_status', 'sha256']
 const sameKeys = (value, keys) => value !== null && typeof value === 'object' && !Array.isArray(value)
   && JSON.stringify(Object.keys(value).sort()) === JSON.stringify(keys)
+// SHA.test 會把陣列等非字串隱式轉成字串，型別要先驗（Codex R12 H4）。
+const isSha = (value) => typeof value === 'string' && SHA.test(value)
+// 候選、選定與收據都是本集目錄下的單一檔名（episodeFileNames 只列一層）。歷史候選現在可能已不存在，
+// 所以用字面規則驗，不靠檔案系統：本集前綴＋一段不含斜線、反斜線、不是 . 或 .. 的檔名（Codex R12 H4）。
+const isEpisodeFile = (value, episode) => typeof value === 'string' && value.startsWith(`${episode}/`)
+  && /^[^/\\]+$/u.test(value.slice(episode.length + 1)) && !['.', '..'].includes(value.slice(episode.length + 1))
 
 // 選擇當下的候選清單是 g1 契約的一部分（R9：選擇收據含「選擇當下的候選清單」）：欄位閉合、每列型別正確、
-// SHA 不重複、選定的 path 恰好落在一列且 SHA／bytes 與該列相同；asr_draft 才有 provenance（Codex R11 H4）。
+// SHA 不重複、同一路徑只能屬於一列、選定的 path 恰好落在一列且 SHA／bytes 與該列相同；asr_draft 才有
+// provenance（Codex R11／R12 H4）。沒被選的列一樣驗：它們是審查紀錄的一部分。
 function verifySelectionCandidates(selection, episode) {
   const rows = selection.candidates_at_selection
   const valid = Array.isArray(rows) && rows.length > 0 && rows.every((row) => sameKeys(row, CANDIDATE_FIELDS)
-    && SHA.test(row.sha256 ?? '') && Number.isSafeInteger(row.bytes) && row.bytes >= 0
+    && isSha(row.sha256) && Number.isSafeInteger(row.bytes) && row.bytes >= 0
     && (row.review_status === 'asr_draft' || row.review_status === 'unknown')
-    && Array.isArray(row.paths) && row.paths.length > 0 && new Set(row.paths).size === row.paths.length
-    && row.paths.every((item) => typeof item === 'string' && item.startsWith(`${episode}/`)))
-  if (!valid || new Set(rows.map((row) => row.sha256)).size !== rows.length) {
+    && Array.isArray(row.paths) && row.paths.length > 0 && row.paths.every((item) => isEpisodeFile(item, episode)))
+  const allPaths = valid ? rows.flatMap((row) => row.paths) : []
+  if (!valid || new Set(rows.map((row) => row.sha256)).size !== rows.length || new Set(allPaths).size !== allPaths.length) {
     throw Error(`TRANSCRIPT_AUTHORITY_SELECTION_INVALID ${episode}（候選清單）`)
   }
   const { selected } = selection
@@ -163,8 +170,7 @@ function verifySelectionCandidates(selection, episode) {
   }
   const receipt = selection.provenance?.transcript_receipt
   if (selection.provenance !== null && (!sameKeys(selection.provenance, ['transcript_receipt'])
-    || !sameKeys(receipt, ['path', 'sha256']) || typeof receipt.path !== 'string'
-    || !receipt.path.startsWith(`${episode}/`) || !SHA.test(receipt.sha256 ?? ''))) {
+    || !sameKeys(receipt, ['path', 'sha256']) || !isEpisodeFile(receipt.path, episode) || !isSha(receipt.sha256))) {
     throw Error(`TRANSCRIPT_AUTHORITY_SELECTION_INVALID ${episode}（provenance）`)
   }
 }
@@ -180,8 +186,7 @@ function verifySelectionRecord(root, episode, selection, generation) {
     || selection.generation !== generation || !REVIEW_STATUSES.has(selection.review_status)
     || typeof selection.reason !== 'string' || !selection.reason.trim()
     || typeof selection.selected_by !== 'string' || !selection.selected_by.trim()
-    || typeof selected?.path !== 'string' || !selected.path.startsWith(`${episode}/`)
-    || !SHA.test(selected.sha256 ?? '') || !Number.isSafeInteger(selected.bytes)) {
+    || !isEpisodeFile(selected?.path, episode) || !isSha(selected.sha256) || !Number.isSafeInteger(selected.bytes)) {
     throw Error(`TRANSCRIPT_AUTHORITY_SELECTION_INVALID ${episode}`)
   }
   verifySelectionCandidates(selection, episode)
@@ -240,7 +245,7 @@ function orphanSelection(root, episode) {
   }
   const selection = JSON.parse(fs.readFileSync(regularFile(root, selectionRel(episode, 1)), 'utf8'))
   if (selection.schema_version !== TRANSCRIPT_SELECTION_SCHEMA || selection.episode !== episode || selection.generation !== 1
-    || typeof selection.selected?.path !== 'string' || !SHA.test(selection.selected?.sha256 ?? '')) {
+    || !isEpisodeFile(selection.selected?.path, episode) || !isSha(selection.selected?.sha256)) {
     throw Error(`TRANSCRIPT_AUTHORITY_SELECTION_INVALID ${episode}`)
   }
   return selection

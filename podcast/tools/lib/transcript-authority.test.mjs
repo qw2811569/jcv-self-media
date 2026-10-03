@@ -243,7 +243,15 @@ test('R11 H4：中斷後選擇收據的候選清單缺失、錯型別或與選�
     同SHA重複兩列: (s) => { s.candidates_at_selection.push(structuredClone(s.candidates_at_selection[0])) },
     多一個頂層欄位: (s) => { s.note = 'x' },
     非asr_draft卻帶provenance: (s) => { s.provenance = { transcript_receipt: { path: 'ep60/transcript-receipt.json', sha256: 'a'.repeat(64) } } },
+    // Codex R12 H4：只動沒被選的那一列也要擋。
+    未選列path跳出本集: (s) => { other(s).paths = ['ep60/../ep61/EP61.txt'] },
+    未選列path含反斜線: (s) => { other(s).paths = ['ep60/..\\ep61\\EP61.txt'] },
+    未選列sha256是陣列: (s) => { other(s).sha256 = [other(s).sha256] },
+    // 用沒被選的路徑：選定路徑重複會先被「恰落一列」擋下，測不到跨列唯一這條。
+    兩列宣稱同一個非選定路徑: (s) => { for (const row of s.candidates_at_selection) row.paths.push('ep60/shared.txt') },
+    選定sha256是陣列: (s) => { s.selected.sha256 = [s.selected.sha256] },
   }
+  const other = (s) => s.candidates_at_selection.find((row) => !row.paths.includes(s.selected.path))
   for (const [name, mutate] of Object.entries(cases)) {
     const f = fixture(t)
     f.write('ep60/ep60.mlx-turbo.txt', MLX)
