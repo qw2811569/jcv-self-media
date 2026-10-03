@@ -4,8 +4,10 @@ import os from 'node:os'
 import path from 'node:path'
 import test from 'node:test'
 
+import { spawnSync } from 'node:child_process'
+
 import { fridayTarget, runBiaotaiPreview } from './podcast-biaotai-preview.mjs'
-import { discardPreviewGeneration, readCompletePreview } from './lib/biaotai-preview-complete.mjs'
+import { discardPreviewGeneration, publishPreviewGeneration, readCompletePreview } from './lib/biaotai-preview-complete.mjs'
 
 // 假 scanner：成功時照真 scan_biaotai 的順序先寫 JSON 再寫 markdown；name 讓兩次產出可分辨。
 const writeOutputs = (args, { md = true, name = '瑞昱' } = {}) => {
@@ -123,6 +125,8 @@ test('scanner 回成功但 markdown 沒寫出：不標完成', (t) => {
 // Codex R12 H2：發布（rename）之後的回收出錯。雙程序實測是 A 先刪掉了舊目錄、B 的 lstat 拿到 ENOENT，
 // 例外讓 B 以為沒發布、把已被標記指著的自己那組丟掉——標記指向不存在的目錄。這裡在同程序內重現同一個交錯：
 // lstat 舊目錄之前先把它刪掉（就像另一個程序剛刪），再呼叫真的 lstat，拿到的是檔案系統給的 ENOENT。
+// 寫入程序已結束的 pid：跑一個立刻結束的子程序，拿它的 pid（R13 起回收只刪寫入程序不在的 generation）。
+const DEAD_PID = spawnSync(process.execPath, ['-e', '']).pid
 const staleGeneration = (root, ep, id) => {
   const dir = path.join(root, ep, 'biaotai-preview', 'generations', id)
   fs.mkdirSync(dir, { recursive: true })
@@ -133,8 +137,8 @@ const staleGeneration = (root, ep, id) => {
 test('R12 H2：回收時舊目錄已被別的程序刪掉（真 ENOENT）：照常發布，其餘舊目錄照樣回收', (t) => {
   const root = tempRoot(t)
   const target = { episodeArg: 'ep62', slotType: 'fri', airDate: '2026-10-09' }
-  const goneFirst = staleGeneration(root, 'ep62', 'g1000000000000-1-aaaaaaaa')
-  const stillThere = staleGeneration(root, 'ep62', 'g1000000000000-2-bbbbbbbb')
+  const goneFirst = staleGeneration(root, 'ep62', `g1000000000000-${DEAD_PID}-aaaaaaaa`)
+  const stillThere = staleGeneration(root, 'ep62', `g1000000000001-${DEAD_PID}-bbbbbbbb`)
   const realLstat = fs.lstatSync
   let raced = false
   t.mock.method(fs, 'lstatSync', (file, ...rest) => {
@@ -157,7 +161,7 @@ test('R12 H2：回收時舊目錄已被別的程序刪掉（真 ENOENT）：照�
 test('R12 H2：回收碰到別的錯誤（EACCES）：已提交的那組仍算發布、仍可讀', (t) => {
   const root = tempRoot(t)
   const target = { episodeArg: 'ep62', slotType: 'fri', airDate: '2026-10-09' }
-  const stale = staleGeneration(root, 'ep62', 'g1000000000000-1-aaaaaaaa')
+  const stale = staleGeneration(root, 'ep62', `g1000000000000-${DEAD_PID}-aaaaaaaa`)
   const realLstat = fs.lstatSync
   t.mock.method(fs, 'lstatSync', (file, ...rest) => {
     if (file === stale) { const error = Error(`EACCES: permission denied, lstat '${file}'`); error.code = 'EACCES'; throw error }
@@ -178,4 +182,19 @@ test('R12 H2：丟棄不會刪掉標記正指著的那組', (t) => {
   const current = readCompletePreview(root, 'ep62').marker.generation
   assert.equal(discardPreviewGeneration(root, 'ep62', current), false)
   assert.deepEqual(readPair(root, 'ep62'), ['瑞昱', '| 瑞昱 |\n'])
+})
+
+// Codex R13 H2：A 的兩檔已備妥、還沒發布就被暫停超過兩小時（目錄 mtime 很舊），B 發布並回收；舊版只看年齡＋
+// 刪前重讀標記，B 判 A 過期，A 醒來發布後 B 才 rm，標記指向已刪的 A。現在 A 的寫入程序還在，就不回收。
+test('R13 H2：寫入程序還在的舊 generation 不回收；它之後發布照樣可讀', (t) => {
+  const root = tempRoot(t)
+  const target = { episodeArg: 'ep62', slotType: 'fri', airDate: '2026-10-09' }
+  const paused = staleGeneration(root, 'ep62', `g1000000000000-${process.pid}-cccccccc`)
+  writeOutputs(['--output-dir', paused], { name: '聯發科' })
+  const old = new Date(Date.now() - 3 * 60 * 60_000)
+  fs.utimesSync(paused, old, old)
+  assert.equal(runBiaotaiPreview(root, target, { spawn: (_cmd, args) => { writeOutputs(args); return { status: 0 } } }).status, 'PREVIEW_WRITTEN')
+  assert.ok(fs.existsSync(paused), '寫入程序還在，不能回收')
+  assert.equal(publishPreviewGeneration(root, 'ep62', path.basename(paused)), true)
+  assert.deepEqual(readPair(root, 'ep62'), ['聯發科', '| 聯發科 |\n'])
 })
