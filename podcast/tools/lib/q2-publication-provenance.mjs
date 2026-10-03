@@ -42,10 +42,22 @@ function realDay(value) {
 
 const taipeiDay = (moment) => new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Taipei' }).format(moment)
 
+// Python 比字串用 Unicode code point，JS 的 < 比 UTF-16 code unit：U+E000 與 U+10000 兩邊排出相反的順序
+// （Codex R13 H6）。所有要跟 Python sorted() 對齊的字串比較都走這裡。
+export function codePointCompare(a, b) {
+  const left = Array.from(a)
+  const right = Array.from(b)
+  for (let index = 0; index < Math.min(left.length, right.length); index += 1) {
+    const diff = left[index].codePointAt(0) - right[index].codePointAt(0)
+    if (diff) return diff
+  }
+  return left.length - right.length
+}
+
 // 與 scan_biaotai.py canonical_proof_refs 同序：(path, role, sha256, bytes) 嚴格遞增＝已排序且不重複。
 const refKeyLess = (a, b) => {
   for (const key of ['path', 'role', 'sha256']) {
-    if (a[key] !== b[key]) return a[key] < b[key]
+    if (a[key] !== b[key]) return codePointCompare(a[key], b[key]) < 0
   }
   return a.bytes < b.bytes
 }
@@ -57,7 +69,7 @@ const refKeyLess = (a, b) => {
 export function q2BaselineError(baseline, selectionDay) {
   if (!baseline || typeof baseline !== 'object' || Array.isArray(baseline)) return 'q2_entry_baseline 缺正式 published calls／source scan provenance'
   const ids = baseline.public_q2_stock_ids
-  if (!Array.isArray(ids) || !ids.every((id) => typeof id === 'string') || ids.some((id, index) => index > 0 && !(ids[index - 1] < id))) {
+  if (!Array.isArray(ids) || !ids.every((id) => typeof id === 'string') || ids.some((id, index) => index > 0 && !(codePointCompare(ids[index - 1], id) < 0))) {
     return 'q2_entry_baseline public_q2_stock_ids 必須是排序後的不重複字串'
   }
   const label = realDay(baseline.source_selection_week_end)
@@ -82,6 +94,7 @@ export function q2ProofRefShapeError(ref) {
     || typeof ref.path !== 'string' || !ref.path.startsWith('podcast/') || ref.path.includes('\\')
     || ref.path.split('/').some((part) => part === '' || part === '.' || part === '..')
     || typeof ref.sha256 !== 'string' || !/^[0-9a-f]{64}$/.test(ref.sha256)
+    // JSON 數值語義：JSON.parse 把 8912.0 與 8912 讀成同一個數；Python 側同樣接受值為整數的 float（Codex R13 H6）。
     || !Number.isSafeInteger(ref.bytes) || ref.bytes < 0) {
     return `Q2 baseline proof ref 形狀不合法：${JSON.stringify(ref)}`
   }

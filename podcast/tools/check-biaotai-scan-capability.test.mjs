@@ -174,8 +174,8 @@ function refreshLegacyReceiptContract(payload) {
   ]) delete receipt[key]
 }
 
-function legacyFinalizationMarkerFor(payload) {
-  const scanRaw = `${JSON.stringify(payload)}\n`
+// scanRaw 預設是 JSON.stringify 的結果；嵌入原始 baseline 文字時要傳實際寫出的 bytes，標記才綁得上。
+function legacyFinalizationMarkerFor(payload, scanRaw = `${JSON.stringify(payload)}\n`) {
   const receiptRaw = `${JSON.stringify(payload.selection_preflight, null, 2)}\n`
   return {
     contract_version: 'selected-prefix-finalization-v1',
@@ -347,6 +347,9 @@ function run(t, payload, episode = 'ep46', {
   legacyFinalizationMarker = null,
   legacyFinalizationSymlinkEscape = false,
   selectionPolicyPath = canonicalSelectionPolicy,
+  checkerPath = checker,
+  policyPath = canonicalPolicy,
+  rawQ2Baseline = null,
 } = {}) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'biaotai-capability-'))
   t.after(() => fs.rmSync(dir, { recursive: true, force: true }))
@@ -354,12 +357,15 @@ function run(t, payload, episode = 'ep46', {
     dir,
     episode === 'ep46' ? 'biaotai-scan.json' : 'scan.json',
   )
-  const scanRaw = `${JSON.stringify(payload)}\n`
+  // rawQ2Baseline：把 baseline 的原始 JSON 文字原封嵌進 scan（例如保留 8912.0），不經 JSON.stringify 正規化。
+  const scanRaw = rawQ2Baseline == null
+    ? `${JSON.stringify(payload)}\n`
+    : `${JSON.stringify({ ...payload, q2_entry_baseline: '__RAW_Q2_BASELINE__' }).split('"__RAW_Q2_BASELINE__"').join(rawQ2Baseline)}\n`
   fs.writeFileSync(scan, scanRaw)
   if (episode === 'ep46') {
     const receiptRaw = `${JSON.stringify(payload.selection_preflight, null, 2)}\n`
     fs.writeFileSync(path.join(dir, 'selection-preflight.json'), receiptRaw)
-    const marker = legacyFinalizationMarker ?? legacyFinalizationMarkerFor(payload)
+    const marker = legacyFinalizationMarker ?? legacyFinalizationMarkerFor(payload, scanRaw)
     const markerRaw = `${JSON.stringify(marker, null, 2)}\n`
     const markerPath = path.join(dir, 'selection-finalization.json')
     if (legacyFinalizationSymlinkEscape) {
@@ -398,12 +404,12 @@ function run(t, payload, episode = 'ep46', {
   return spawnSync(
     process.execPath,
     [
-      checker,
+      checkerPath,
       episode,
       '--scan',
       scan,
       '--policy',
-      canonicalPolicy,
+      policyPath,
       ...selectionPolicyArgs,
       ...extraArgs,
     ],
@@ -1604,14 +1610,36 @@ test('Q3 公開語意退回法人賣加價跌時 fail-closed', (t) => {
 // Codex R12 H6：對帳表也要過真 CLI，不只匯出的函式。表上每組 baseline 的 bytes 原封不動放進 fixture scan，
 // 跑真的 capability CLI；結論必須等於表上宣告的值（Python 側：tests/test_q2_provenance_parity.py 走
 // full validate_policy_week_record，讀同一張表）。拒絕的那幾組要求錯誤真的出在 baseline，不是 fixture 其他地方壞了。
+// 真 CLI 跑在暫存根目錄：CLI 由自己的位置推 podcast 根，表上 Unicode 檔名那兩組需要的證據檔只放在這裡，
+// 不寫進 repo。複製的是 CLI 實際讀到的檔（sparse worktree 只有這幾個也能全過）。
+function isolatedCapabilityRoot(t, extraFiles) {
+  const base = fs.mkdtempSync(path.join(os.tmpdir(), 'q2-parity-cli-'))
+  t.after(() => fs.rmSync(base, { recursive: true, force: true }))
+  const root = path.join(base, 'podcast')
+  fs.cpSync(import.meta.dirname, path.join(root, 'tools'), { recursive: true, filter: (src) => !/\.test\.mjs$|__pycache__/u.test(src) })
+  fs.cpSync(path.join(import.meta.dirname, '..', 'data'), path.join(root, 'data'), { recursive: true })
+  for (const rel of ['episode-registry.json', 'ep44/published-calls.json', 'ep44/biaotai-scan.json', 'ep44/biaotai-scan.md',
+    'ep44/frozen-calls.json', 'ep46/biaotai-scan.json', 'ep46/published-calls.json']) {
+    fs.mkdirSync(path.dirname(path.join(root, rel)), { recursive: true })
+    fs.copyFileSync(path.join(import.meta.dirname, '..', rel), path.join(root, rel))
+  }
+  for (const [rel, text] of Object.entries(extraFiles)) fs.writeFileSync(path.join(base, rel), text)
+  return {
+    checkerPath: path.join(root, 'tools', 'check-biaotai-scan-capability.mjs'),
+    policyPath: path.join(root, 'data', path.basename(canonicalPolicy)),
+    selectionPolicyPath: path.join(root, 'data', path.basename(canonicalSelectionPolicy)),
+  }
+}
+
 test('Q2 出處對帳表：每組 baseline 走真 CLI，結論與表上宣告相同', (t) => {
   const table = JSON.parse(fs.readFileSync(path.join(import.meta.dirname, '../tests/fixtures/q2-provenance-parity.json'), 'utf8'))
+  const isolated = isolatedCapabilityRoot(t, Object.assign({}, ...table.cases.map((row) => row.extra_files ?? {})))
   const verdicts = {}
   for (const row of table.cases) {
     const payload = fixture()
     assert.equal(payload.metadata.selection_slot_date ?? payload.metadata.selection_week_end, table.selection_day, '表的本期選擇日與 fixture 一致')
-    payload.q2_entry_baseline = structuredClone(row.baseline)
-    const child = run(t, payload)
+    payload.q2_entry_baseline = row.baseline_json ? JSON.parse(row.baseline_json) : structuredClone(row.baseline)
+    const child = run(t, payload, 'ep46', { ...isolated, rawQ2Baseline: row.baseline_json ?? null })
     verdicts[row.label] = child.status === 0
     if (!row.accept) assert.match(child.stderr, /q2_entry_baseline|Q2 baseline proof/u, `${row.label}\n${child.stderr}`)
   }

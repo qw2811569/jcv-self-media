@@ -13,7 +13,7 @@ const table = JSON.parse(fs.readFileSync(tablePath, 'utf8'))
 test('Q2 出處對帳表：每一組 baseline 的 JS 結論與表上宣告相同', () => {
   assert.equal(table.schema, 'q2-provenance-parity/v1')
   assert.ok(table.cases.length >= 13)
-  const verdicts = Object.fromEntries(table.cases.map((row) => [row.label, q2BaselineError(row.baseline, table.selection_day) === null]))
+  const verdicts = Object.fromEntries(table.cases.map((row) => [row.label, q2BaselineError(row.baseline_json ? JSON.parse(row.baseline_json) : row.baseline, table.selection_day) === null]))
   assert.deepEqual(verdicts, Object.fromEntries(table.cases.map((row) => [row.label, row.accept])))
 })
 

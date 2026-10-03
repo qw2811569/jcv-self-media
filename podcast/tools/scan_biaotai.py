@@ -4813,7 +4813,9 @@ def validate_q2_publication_evidence(
             raise DataAbort(f"q2_entry_baseline proof ref role 不合法：{ref['role']!r}")
         if not re.fullmatch(r"[0-9a-f]{64}", str(ref["sha256"])):
             raise DataAbort(f"q2_entry_baseline proof ref sha256 不合法：{path}")
-        if type(ref["bytes"]) is not int or not 0 <= ref["bytes"] <= 2**53 - 1:
+        # JSON 數值語義與 JS 相同：8912.0 與 8912 是同一個數，值為整數的 float 也收；bool 不收（Codex R13 H6）。
+        size = ref["bytes"]
+        if not (type(size) is int or (type(size) is float and size.is_integer())) or not 0 <= size <= 2**53 - 1:
             raise DataAbort(f"q2_entry_baseline proof ref bytes 不合法：{path}")
         if not isinstance(input_hashes, dict) or input_hashes.get(f"published:{path}") != ref["sha256"]:
             raise DataAbort(f"q2_entry_baseline proof ref 未以同一 sha256 進 input_hashes：{path}")

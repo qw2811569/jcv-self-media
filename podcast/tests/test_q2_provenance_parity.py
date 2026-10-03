@@ -37,7 +37,8 @@ class Q2ProvenanceParityTests(unittest.TestCase):
         self.assertEqual(template["selection_week_end"], TABLE["selection_day"])
         verdicts = {}
         for case in TABLE["cases"]:
-            baseline = case["baseline"]
+            # baseline_json 保留原始 JSON 文字（例如 8912.0 解出 float），兩邊各自解析同一份 bytes。
+            baseline = json.loads(case["baseline_json"]) if "baseline_json" in case else case["baseline"]
             record = json.loads(json.dumps(template))
             record["q2_entry_baseline"] = baseline
             # input_hashes 依 baseline 自己宣告的雜湊補齊：這張表只對帳出處形狀，檔案雜湊由 root verifier 另驗。

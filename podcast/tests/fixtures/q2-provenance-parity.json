@@ -58,7 +58,7 @@
     {
       "label": "valid_reviewed",
       "accept": true,
-      "why": "本人確認＋凍結 HTML＋四張不同卡圖",
+      "why": "形狀 control：本人確認＋凍結 HTML＋四個不同卡圖路徑的組成合法（refs 為合成，用 EP44／EP46 歷史檔充當，不是真 HTML／卡圖，不證明發布事實）",
       "baseline": {
         "source_episode": "EP44",
         "source_selection_week_end": "2026-08-07",
@@ -1489,6 +1489,140 @@
             "bytes": 8912
           }
         ]
+      }
+    },
+    {
+      "label": "integral_float_bytes",
+      "accept": true,
+      "why": "proof bytes 寫成 8912.0（JSON 數值同 8912；R13）",
+      "baseline_json": "{\"source_episode\":\"EP44\",\"source_selection_week_end\":\"2026-08-07\",\"source_selection_week_end_label\":\"2026-08-07(Fri)\",\"source_published_calls_path\":\"podcast/ep44/published-calls.json\",\"source_published_calls_sha256\":\"354395eaedc58ca3d48972f4a66260f261686ea261e31a51de3d6eaaa67a75c2\",\"source_scan_path\":\"podcast/ep44/biaotai-scan.json\",\"source_scan_sha256\":\"ea4eaccd398f817e28c376e7cdf3864d0d3433fb50cdd39e1a20b8c90dc16fe9\",\"source_published_at\":null,\"public_q2_stock_ids\":[\"3017\",\"3081\"],\"publication_provenance_contract\":\"q2-publication-provenance/v2\",\"source_publication_evidence\":\"owner_confirmed_exact_ledger\",\"source_owner_confirmation_recorded_at\":\"2026-08-10T09:00:00+00:00\",\"source_publication_proof_refs\":[{\"role\":\"owner_confirmation\",\"path\":\"podcast/ep44/published-calls.json\",\"sha256\":\"354395eaedc58ca3d48972f4a66260f261686ea261e31a51de3d6eaaa67a75c2\",\"bytes\":8912.0}]}"
+    },
+    {
+      "label": "unicode_code_point_order",
+      "accept": true,
+      "why": "refs 依 code point 排序（Python sorted 的順序；R13）",
+      "baseline": {
+        "source_episode": "EP44",
+        "source_selection_week_end": "2026-08-07",
+        "source_selection_week_end_label": "2026-08-07(Fri)",
+        "source_published_calls_path": "podcast/ep44/published-calls.json",
+        "source_published_calls_sha256": "354395eaedc58ca3d48972f4a66260f261686ea261e31a51de3d6eaaa67a75c2",
+        "source_scan_path": "podcast/ep44/biaotai-scan.json",
+        "source_scan_sha256": "ea4eaccd398f817e28c376e7cdf3864d0d3433fb50cdd39e1a20b8c90dc16fe9",
+        "source_published_at": null,
+        "public_q2_stock_ids": [
+          "3017",
+          "3081"
+        ],
+        "publication_provenance_contract": "q2-publication-provenance/v2",
+        "source_publication_evidence": "owner_confirmed_reviewed_post",
+        "source_owner_confirmation_recorded_at": "2026-08-10T09:00:00+00:00",
+        "source_publication_proof_refs": [
+          {
+            "role": "card_html",
+            "path": "podcast/ep44/biaotai-scan.json",
+            "sha256": "ea4eaccd398f817e28c376e7cdf3864d0d3433fb50cdd39e1a20b8c90dc16fe9",
+            "bytes": 10934683
+          },
+          {
+            "role": "card_asset",
+            "path": "podcast/ep44/proof-.json",
+            "sha256": "f10eba822333f8f0b3c1206ac1a24b9120434579969bfac28aeeb9311a48fc8d",
+            "bytes": 24
+          },
+          {
+            "role": "card_asset",
+            "path": "podcast/ep44/proof-𐀀.json",
+            "sha256": "95a145ac8dfeb633f28aa40ee98764fd376ca6a05aaab7e1dcfe07a3676a0f08",
+            "bytes": 19
+          },
+          {
+            "role": "owner_confirmation",
+            "path": "podcast/ep44/published-calls.json",
+            "sha256": "354395eaedc58ca3d48972f4a66260f261686ea261e31a51de3d6eaaa67a75c2",
+            "bytes": 8912
+          },
+          {
+            "role": "card_asset",
+            "path": "podcast/ep46/biaotai-scan.json",
+            "sha256": "42e0de0b7145276bbda8b9b577c329b916b0e3c5389429efbf389cea1ed6ff5a",
+            "bytes": 11947090
+          },
+          {
+            "role": "card_asset",
+            "path": "podcast/ep46/published-calls.json",
+            "sha256": "38661ae8123c75beb17d4457c8b50a2d579d42ac6d64f6581d4d9137186f9a62",
+            "bytes": 10127
+          }
+        ]
+      },
+      "extra_files": {
+        "podcast/ep44/proof-.json": "{\"proof\":\"private-use\"}\n",
+        "podcast/ep44/proof-𐀀.json": "{\"proof\":\"astral\"}\n"
+      }
+    },
+    {
+      "label": "unicode_utf16_order",
+      "accept": false,
+      "why": "refs 依 UTF-16 code unit 排序，不是 code point 順序（R13）",
+      "baseline": {
+        "source_episode": "EP44",
+        "source_selection_week_end": "2026-08-07",
+        "source_selection_week_end_label": "2026-08-07(Fri)",
+        "source_published_calls_path": "podcast/ep44/published-calls.json",
+        "source_published_calls_sha256": "354395eaedc58ca3d48972f4a66260f261686ea261e31a51de3d6eaaa67a75c2",
+        "source_scan_path": "podcast/ep44/biaotai-scan.json",
+        "source_scan_sha256": "ea4eaccd398f817e28c376e7cdf3864d0d3433fb50cdd39e1a20b8c90dc16fe9",
+        "source_published_at": null,
+        "public_q2_stock_ids": [
+          "3017",
+          "3081"
+        ],
+        "publication_provenance_contract": "q2-publication-provenance/v2",
+        "source_publication_evidence": "owner_confirmed_reviewed_post",
+        "source_owner_confirmation_recorded_at": "2026-08-10T09:00:00+00:00",
+        "source_publication_proof_refs": [
+          {
+            "role": "card_html",
+            "path": "podcast/ep44/biaotai-scan.json",
+            "sha256": "ea4eaccd398f817e28c376e7cdf3864d0d3433fb50cdd39e1a20b8c90dc16fe9",
+            "bytes": 10934683
+          },
+          {
+            "role": "card_asset",
+            "path": "podcast/ep44/proof-𐀀.json",
+            "sha256": "95a145ac8dfeb633f28aa40ee98764fd376ca6a05aaab7e1dcfe07a3676a0f08",
+            "bytes": 19
+          },
+          {
+            "role": "card_asset",
+            "path": "podcast/ep44/proof-.json",
+            "sha256": "f10eba822333f8f0b3c1206ac1a24b9120434579969bfac28aeeb9311a48fc8d",
+            "bytes": 24
+          },
+          {
+            "role": "owner_confirmation",
+            "path": "podcast/ep44/published-calls.json",
+            "sha256": "354395eaedc58ca3d48972f4a66260f261686ea261e31a51de3d6eaaa67a75c2",
+            "bytes": 8912
+          },
+          {
+            "role": "card_asset",
+            "path": "podcast/ep46/biaotai-scan.json",
+            "sha256": "42e0de0b7145276bbda8b9b577c329b916b0e3c5389429efbf389cea1ed6ff5a",
+            "bytes": 11947090
+          },
+          {
+            "role": "card_asset",
+            "path": "podcast/ep46/published-calls.json",
+            "sha256": "38661ae8123c75beb17d4457c8b50a2d579d42ac6d64f6581d4d9137186f9a62",
+            "bytes": 10127
+          }
+        ]
+      },
+      "extra_files": {
+        "podcast/ep44/proof-.json": "{\"proof\":\"private-use\"}\n",
+        "podcast/ep44/proof-𐀀.json": "{\"proof\":\"astral\"}\n"
       }
     }
   ]
