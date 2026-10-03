@@ -9,6 +9,7 @@ import test from 'node:test'
 import Ajv from 'ajv'
 import { biaotaiPreviewDisposition } from './build-cowork-brief.mjs'
 import { authorPrepareDigest } from './lib/author-prepare-digest.mjs'
+import { newPreviewGeneration, publishPreviewGeneration, readCompletePreview } from './lib/biaotai-preview-complete.mjs'
 
 function fixture(t) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'biaotai-preview-binding-'))
@@ -20,11 +21,15 @@ function fixture(t) {
   fs.writeFileSync(path.join(dir, 'tools', 'x.mjs'), '// fixture\n')
   return dir
 }
-const writePreview = (dir, md) => {
-  fs.mkdirSync(path.join(dir, 'ep61', 'biaotai-preview'), { recursive: true })
-  fs.writeFileSync(path.join(dir, 'ep61', 'biaotai-preview', 'biaotai-scan.json'), '{"main_ranking":[]}\n')
-  fs.writeFileSync(path.join(dir, 'ep61', 'biaotai-preview', 'biaotai-scan.md'), md)
+// 模擬一次補產：寫進自己的 generation；complete 時由包裝程式發布（換上完成標記）。
+const writePreview = (dir, md, { complete = true } = {}) => {
+  const generation = newPreviewGeneration(dir, 'ep61')
+  fs.writeFileSync(path.join(generation.dir, 'biaotai-scan.json'), '{"main_ranking":[]}\n')
+  fs.writeFileSync(path.join(generation.dir, 'biaotai-scan.md'), md)
+  if (complete) assert.equal(publishPreviewGeneration(dir, 'ep61', generation.id), true)
+  return generation
 }
+const GENERATION = 'ep61/biaotai-preview/generations/g\\d{13}-\\d+-[0-9a-f]{8}'
 
 test('沒有早版：記 absent、不可消費', (t) => {
   const dir = fixture(t)
@@ -39,8 +44,9 @@ test('有早版：鎖 json 與 md 的 path、sha256、bytes', (t) => {
   const d = biaotaiPreviewDisposition(dir, 'ep61')
   assert.equal(d.state, 'present')
   assert.equal(d.consumable, true)
-  assert.equal(d.path, 'ep61/biaotai-preview/biaotai-scan.json')
-  assert.equal(d.md_path, 'ep61/biaotai-preview/biaotai-scan.md')
+  assert.match(d.path, new RegExp(`^${GENERATION}/biaotai-scan\\.json$`, 'u'))
+  assert.match(d.md_path, new RegExp(`^${GENERATION}/biaotai-scan\\.md$`, 'u'))
+  assert.equal(path.dirname(d.path), path.dirname(d.md_path), '兩檔出自同一個 generation')
   assert.match(d.sha256, /^[0-9a-f]{64}$/u)
   assert.match(d.md_sha256, /^[0-9a-f]{64}$/u)
 })
@@ -71,4 +77,28 @@ test('schema 實際驗證：absent／present 兩種形狀可過，缺 md_sha256 
   assert.equal(validate(missingMd), false)
   assert.equal(validate({ ...absent, consumable: true }), false)
   assert.ok(schema.definitions.fridayInputDispositions.properties.biaotai_preview)
+})
+
+// Codex R10／R11 H2：兩檔都在不等於補產完成。
+test('沒發布的 generation 不算早版；發布後檔被改：absent／incomplete，不可消費', (t) => {
+  const dir = fixture(t)
+  writePreview(dir, '| 瑞昱 2379 | 新訊號 |\n', { complete: false })
+  const unmarked = biaotaiPreviewDisposition(dir, 'ep61')
+  assert.deepEqual([unmarked.state, unmarked.consumable, unmarked.reason], ['absent', false, 'not_present_at_prepare'])
+  writePreview(dir, '| 瑞昱 2379 | 新訊號 |\n')
+  const present = biaotaiPreviewDisposition(dir, 'ep61')
+  assert.equal(present.state, 'present')
+  fs.writeFileSync(path.join(dir, present.md_path), '| 矽創 8016 | 標記後被改 |\n')
+  const tampered = biaotaiPreviewDisposition(dir, 'ep61')
+  assert.deepEqual([tampered.state, tampered.consumable, tampered.reason], ['absent', false, 'incomplete_preview_generation'])
+})
+
+// Codex R11 第六讀取點：兩檔 bytes 都沒變、只是補上完成標記（合法修復），續接指紋也要變，否則重試被擋。
+test('只補上完成標記：prepare digest 跟著變', (t) => {
+  const dir = fixture(t)
+  const generation = writePreview(dir, '| 瑞昱 2379 | 新訊號 |\n', { complete: false })
+  const before = authorPrepareDigest({ podcastDir: dir, episode: 'ep61' }).sha256
+  assert.equal(publishPreviewGeneration(dir, 'ep61', generation.id), true)
+  assert.ok(readCompletePreview(dir, 'ep61'))
+  assert.notEqual(authorPrepareDigest({ podcastDir: dir, episode: 'ep61' }).sha256, before)
 })

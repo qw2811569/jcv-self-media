@@ -28,6 +28,7 @@ import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
 import { spawnSync } from 'node:child_process'
+import { isCanonicalTranscriptHeading } from './lib/transcript-reading-heading.mjs'
 
 const API_BASE = 'https://api.notion.com/v1'
 const DEFAULT_NOTION_VERSION = '2022-06-28'
@@ -42,6 +43,7 @@ const ASR_MARKER = '〔ASR·待確認〕'
 const MAX_BLOCK_TEXT_CHARS = 1999
 const MUTATION_INTERVAL_MS = 375
 let lastMutationAt = 0
+let appendOnlyActive = false
 
 function usage(exitCode = 0) {
   const out = exitCode === 0 ? console.log : console.error
@@ -51,6 +53,9 @@ function usage(exitCode = 0) {
     '',
     'Options:',
     '  --apply                         寫入；未加時只抓取、落檔、diff',
+    '  --append-only                   保留快照前綴，只追加；不同或未知頁尾一律停',
+    '  --prefix-snapshot <file>        check 建立的前綴快照；預設 <out-dir>/notion-append-prefix.json',
+    '  --expect-prefix-snapshot-sha256 <hex>  append-only apply 必帶的快照檔 SHA-256',
     '  --negative-test                 在 canonical tmp 複本故意改一字，確認 diff 會失敗',
     '  --source-transcript <file>      原始含時間碼逐字稿；驗證每行、無前綴與抽樣 10 行',
     '  --expect-title-prefix <text>    live page 標題必須以此開頭',
@@ -77,6 +82,9 @@ function parseArgs(argv) {
   for (let i = 0; i < argv.length; i += 1) {
     const arg = argv[i]
     if (arg === '--apply') options.apply = true
+    else if (arg === '--append-only') options.appendOnly = true
+    else if (arg === '--prefix-snapshot') options.prefixSnapshot = argv[++i]
+    else if (arg === '--expect-prefix-snapshot-sha256') options.expectPrefixSnapshotSha256 = argv[++i]
     else if (arg === '--accept-live-drift') options.acceptLiveDrift = true
     else if (arg === '--accept-malformed-live-markers') {
       options.acceptMalformedLiveMarkers = true
@@ -112,6 +120,26 @@ function parseArgs(argv) {
       path.join(options.outDir, 'notion-ep41-removed-blocks.json'),
   )
   options.config = path.resolve(options.config)
+  if (options.appendOnly) {
+    if (!/^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/u.test(options.pageId)) {
+      throw new Error('--append-only 必須綁定 exact UUID --page-id')
+    }
+    if (!options.expectTitlePrefix) throw new Error('--append-only 必須帶 --expect-title-prefix')
+    if (options.acceptLiveDrift || options.acceptMalformedLiveMarkers || options.expectLiveTailSha256 ||
+        options.referencePageId || options.removedBlocksFile !== path.join(options.outDir, 'notion-ep41-removed-blocks.json') ||
+        options.descriptionHeading !== DEFAULT_DESCRIPTION_HEADING) {
+      throw new Error('--append-only 不接受取代模式的 override／reference／刪除備份選項')
+    }
+    options.prefixSnapshot = path.resolve(options.prefixSnapshot || path.join(options.outDir, 'notion-append-prefix.json'))
+    if (options.apply && !options.expectPrefixSnapshotSha256) {
+      throw new Error('--append-only --apply 必須帶 --expect-prefix-snapshot-sha256（先 check）')
+    }
+    if (options.expectPrefixSnapshotSha256 && !/^[0-9a-f]{64}$/u.test(options.expectPrefixSnapshotSha256)) {
+      throw new Error('--expect-prefix-snapshot-sha256 必須是 64 位小寫 SHA-256')
+    }
+  } else if (options.prefixSnapshot || options.expectPrefixSnapshotSha256) {
+    throw new Error('前綴快照選項只能搭配 --append-only')
+  }
   if (
     options.expectLiveTailSha256 &&
     !/^[0-9a-f]{64}$/u.test(options.expectLiveTailSha256)
@@ -233,6 +261,12 @@ function loadNotionHeaders(configPath) {
 }
 
 async function notionRequest(headers, method, endpoint, body, attempt = 0) {
+  // 此模式的失敗路徑也不能 archive/unarchive/delete；在 HTTP 邊界擋住誤接的舊 helper。
+  if (appendOnlyActive && method !== 'GET' &&
+      !(method === 'PATCH' && /^\/blocks\/[^/]+\/children$/u.test(endpoint) &&
+        Array.isArray(body?.children) && !Object.hasOwn(body, 'archived'))) {
+    throw new Error('APPEND_ONLY_DELETE_FORBIDDEN: 只允許 append children，禁止 delete/archive/update')
+  }
   if (method !== 'GET') {
     const waitMs = Math.max(0, MUTATION_INTERVAL_MS - (Date.now() - lastMutationAt))
     if (waitMs) await new Promise((resolve) => setTimeout(resolve, waitMs))
@@ -404,7 +438,7 @@ function buildTranscriptBlocks(source) {
 
   const titleMatch = lines[0]?.match(/^# (.+)$/u)
   if (!titleMatch) throw new Error('canonical 第一行必須是「# 逐字稿…」')
-  if (!/^逐字稿（真集錄音 · \d{4}-\d{2}-\d{2} 轉錄 · 含 \d+ 支短影音標記.*）$/u.test(titleMatch[1])) {
+  if (!isCanonicalTranscriptHeading(titleMatch[1])) {
     throw new Error(`canonical heading_1 格式不符：${JSON.stringify(titleMatch[1])}`)
   }
   if (lines[1] !== '') throw new Error('canonical heading_1 後必須恰有一個空白行')
@@ -704,9 +738,7 @@ function validateTranscriptRevisionTail(tail, { acceptMalformedMarkers = false }
   }
   const heading = blockText(first)
   if (
-    !/^逐字稿（真集錄音 · \d{4}-\d{2}-\d{2} 轉錄 · 含 \d+ 支短影音標記.*）$/u.test(
-      heading,
-    )
+    !isCanonicalTranscriptHeading(heading)
   ) {
     throw new Error(`既有逐字稿 heading_1 格式不符：${JSON.stringify(heading)}`)
   }
@@ -1172,7 +1204,7 @@ async function inspectReferencePage({
     throw new Error(`參考頁 divider 後第一個 block 不是 heading_1：${first?.type || 'missing'}`)
   }
   const transcriptTitle = blockText(first)
-  if (!/^逐字稿（真集錄音 · \d{4}-\d{2}-\d{2} 轉錄 · 含 \d+ 支短影音標記.*）$/u.test(transcriptTitle)) {
+  if (!isCanonicalTranscriptHeading(transcriptTitle)) {
     throw new Error(`參考頁 heading_1 格式不符：${JSON.stringify(transcriptTitle)}`)
   }
   for (const prefix of EXPECTED_LEGACY_SECTION_PREFIXES) {
@@ -1496,8 +1528,214 @@ function applyTermMap(line, map) {
   return out
 }
 
+// Append-only 快照獨立於取代模式的 description boundary 與 sidecar。
+// 首次 check 的整頁原件由操作者核對；此後不能重新猜界線或覆寫這份快照。
+function orderedJson(value) {
+  return JSON.stringify(value, (_, item) => item && typeof item === 'object' && !Array.isArray(item)
+    ? Object.fromEntries(Object.keys(item).sort().map((key) => [key, item[key]])) : item)
+}
+
+function appendPrefixEntries(trees) {
+  const treeProjection = (block) => ({
+    ...stableBlockProjection(block),
+    archived: Boolean(block.archived),
+    in_trash: Boolean(block.in_trash),
+    children: (block.children || []).map(treeProjection),
+  })
+  return trees.map((block, index) => ({
+    index,
+    id: block.id,
+    type: block.type,
+    has_children: Boolean(block.has_children),
+    payload_sha256: sha256(orderedJson(block[block.type])),
+    tree_sha256: sha256(orderedJson(treeProjection(block))),
+  }))
+}
+
+function readAppendSnapshot(options, canonicalSha256) {
+  if (!fs.existsSync(options.prefixSnapshot)) {
+    if (options.apply || options.expectPrefixSnapshotSha256) throw new Error('APPEND_SNAPSHOT_MISSING: 先 check 建立快照')
+    return null
+  }
+  const raw = fs.readFileSync(options.prefixSnapshot, 'utf8')
+  const hash = sha256(raw)
+  if (options.expectPrefixSnapshotSha256 && hash !== options.expectPrefixSnapshotSha256) {
+    throw new Error('APPEND_SNAPSHOT_HASH_MISMATCH: 快照檔 hash 不符')
+  }
+  const snapshot = JSON.parse(raw)
+  if (snapshot.schema !== 'notion-append-prefix/v1' || snapshot.page_id !== options.pageId ||
+      snapshot.canonical_sha256 !== canonicalSha256 || !Array.isArray(snapshot.blocks) ||
+      !Number.isInteger(snapshot.prefix_count) || snapshot.prefix_count !== snapshot.blocks.length ||
+      snapshot.prefix_sha256 !== sha256(orderedJson(snapshot.blocks)) ||
+      snapshot.blocks.some((block, index) => block.index !== index || !block.id || !block.type ||
+        !/^[0-9a-f]{64}$/u.test(block.payload_sha256 || '') || !/^[0-9a-f]{64}$/u.test(block.tree_sha256 || '')) ||
+      new Set(snapshot.blocks.map((block) => block.id)).size !== snapshot.blocks.length) {
+    throw new Error('APPEND_SNAPSHOT_INVALID: schema／exact page／canonical／前綴結構不符')
+  }
+  return { snapshot, hash }
+}
+
+function classifyAppendTail(tail, expectedBlocks, canonical, sourceEndsWithNewline) {
+  if (!tail.length) return 'append'
+  if (tail[0].type !== 'heading_1' || !isCanonicalTranscriptHeading(blockText(tail[0]))) {
+    throw new Error('APPEND_UNKNOWN_TAIL: 前綴後有不認得的頁尾')
+  }
+  if (tail.some((block) => block.has_children) ||
+      orderedJson(tail.map(blockDescriptor)) !== orderedJson(expectedBlocks.map(blockDescriptor)) ||
+      reconstructTranscript(tail, sourceEndsWithNewline) !== canonical) {
+    throw new Error('APPEND_DIFFERENT_TRANSCRIPT: 已有不同逐字稿或額外頁尾；禁止取代')
+  }
+  return 'synced'
+}
+
+async function inspectAppendPage({ headers, options, binding, expectedBlocks, canonical, sourceEndsWithNewline }) {
+  const page = await fetchPage(headers, options.pageId)
+  const title = pageTitle(page)
+  if (!title.startsWith(options.expectTitlePrefix) || (binding && title !== binding.snapshot.page_title)) {
+    throw new Error('APPEND_PAGE_TITLE_MISMATCH: exact page 標題與 check 不符')
+  }
+  const blocks = await fetchAllChildren(headers, options.pageId)
+  let prefixCount = binding?.snapshot.prefix_count
+  if (prefixCount === undefined) {
+    const transcriptIndex = blocks.findIndex((block) => block.type === 'heading_1' &&
+      isCanonicalTranscriptHeading(blockText(block)))
+    prefixCount = transcriptIndex < 0 ? blocks.length : transcriptIndex
+    if (blocks.slice(0, prefixCount).some((block) => block.type === 'heading_1' && /逐字稿/u.test(blockText(block)))) {
+      throw new Error('APPEND_UNKNOWN_TAIL: 不認得的逐字稿 heading，拒絕當成原稿前綴')
+    }
+  }
+  const prefixTrees = await blockTrees(headers, blocks.slice(0, prefixCount))
+  const entries = appendPrefixEntries(prefixTrees)
+  if (binding && orderedJson(entries) !== orderedJson(binding.snapshot.blocks)) {
+    throw new Error('APPEND_PREFIX_CHANGED: 前綴 block id／type／payload／子區塊／順序漂移')
+  }
+  const state = classifyAppendTail(blocks.slice(prefixCount), expectedBlocks, canonical, sourceEndsWithNewline)
+  return { page, title, blocks, prefixTrees, entries, prefixCount, state }
+}
+
+async function runAppendOnly({ options, canonical, canonicalSha256, expectedBlocks, sourceEndsWithNewline, timecodeValidation }) {
+  let binding = readAppendSnapshot(options, canonicalSha256)
+  const auth = loadNotionHeaders(options.config)
+  const inspect = () => inspectAppendPage({ headers: auth.headers, options, binding, expectedBlocks, canonical, sourceEndsWithNewline })
+  const before = await inspect()
+  writeJson(path.join(options.outDir, 'notion-append-before-page.json'), before.page)
+  writeJson(path.join(options.outDir, 'notion-append-before-blocks.json'), before.blocks)
+  writeJson(path.join(options.outDir, 'notion-append-before-prefix-trees.json'), before.prefixTrees)
+  if (!binding) {
+    const snapshot = {
+      schema: 'notion-append-prefix/v1',
+      created_at: new Date().toISOString(),
+      page_id: options.pageId,
+      page_title: before.title,
+      canonical_sha256: canonicalSha256,
+      prefix_count: before.prefixCount,
+      prefix_sha256: sha256(orderedJson(before.entries)),
+      blocks: before.entries,
+    }
+    fs.mkdirSync(path.dirname(options.prefixSnapshot), { recursive: true })
+    fs.writeFileSync(options.prefixSnapshot, `${JSON.stringify(snapshot, null, 2)}\n`, { flag: 'wx', mode: 0o600 })
+    binding = readAppendSnapshot(options, canonicalSha256)
+  }
+  const plan = {
+    mode: 'append-only',
+    page_id: options.pageId,
+    page_title: before.title,
+    canonical_path: options.transcript,
+    canonical_sha256: canonicalSha256,
+    prefix_snapshot: options.prefixSnapshot,
+    prefix_snapshot_sha256: binding.hash,
+    prefix_sha256: binding.snapshot.prefix_sha256,
+    preserved_blocks: before.prefixCount,
+    append_blocks: before.state === 'synced' ? 0 : expectedBlocks.length,
+    append_type_counts: before.state === 'synced' ? {} : blockTypeCounts(expectedBlocks),
+    existing_transcript_blocks: before.blocks.length - before.prefixCount,
+    delete_blocks: 0,
+    archive_blocks: 0,
+    live_state: before.state,
+    mutation_performed: false,
+    timecode_validation: timecodeValidation,
+  }
+  writeJson(path.join(options.outDir, 'notion-append-only-check-summary.json'), plan)
+  console.log(`auth_source=${auth.source}`)
+  console.log(`append_only_plan=${JSON.stringify(plan)}`)
+  if (!options.apply) {
+    console.log('CHECK_ONLY: live Notion 未修改；apply 必帶此 prefix_snapshot_sha256')
+    return
+  }
+
+  // fresh fetch 緊接在 mutation 前；固定快照不會被 apply 重寫。
+  const fresh = await inspect()
+  if (sha256(fs.readFileSync(options.transcript)) !== canonicalSha256) {
+    throw new Error('APPEND_CANONICAL_CHANGED: 寫入前來源檔已變')
+  }
+  const createdBlocks = []
+  try {
+    if (fresh.state === 'append') {
+      await appendChildren({
+        headers: auth.headers,
+        parentId: options.pageId,
+        children: expectedBlocks,
+        created: createdBlocks,
+        knownIds: new Set(fresh.blocks.map((block) => block.id)),
+      })
+    }
+    const after = await inspect()
+    const readbackAt = new Date().toISOString()
+    if (after.state !== 'synced' || after.blocks.length !== after.prefixCount + expectedBlocks.length) {
+      throw new Error('APPEND_READBACK_MISMATCH: 新增區塊不完整')
+    }
+    const reconstructed = reconstructTranscript(after.blocks.slice(after.prefixCount), sourceEndsWithNewline)
+    if (reconstructed !== canonical) throw new Error('APPEND_READBACK_BYTES_MISMATCH: canonical bytes 不符')
+    writeJson(path.join(options.outDir, 'notion-append-after-page.json'), after.page)
+    writeJson(path.join(options.outDir, 'notion-append-after-blocks.json'), after.blocks)
+    writeJson(path.join(options.outDir, 'notion-append-after-prefix-trees.json'), after.prefixTrees)
+    const actualPath = path.join(options.outDir, 'notion-append-after.txt')
+    fs.writeFileSync(actualPath, reconstructed)
+    const summary = {
+      ...plan,
+      mutation_performed: createdBlocks.length > 0,
+      append_blocks: createdBlocks.length,
+      fresh_prefix_sha256: sha256(orderedJson(fresh.entries)),
+      after_prefix_sha256: sha256(orderedJson(after.entries)),
+      prefix_sha256_match: true,
+      total_blocks: after.blocks.length,
+      transcript_blocks: expectedBlocks.length,
+      transcript_block_ids: after.blocks.slice(after.prefixCount).map((block) => block.id),
+      created_block_ids: createdBlocks.map((block) => block.id),
+      readback_at: readbackAt,
+      readback_sha256: sha256(reconstructed),
+      readback_bytes_match: true,
+      negative_test: options.negativeTest ? runNegativeTest(options.transcript, canonical, actualPath, options.outDir) : null,
+    }
+    writeJson(path.join(options.outDir, 'notion-append-only-summary.json'), summary)
+    // task-local：取代模式仍只讀原 sidecar，不會把追加頁冒充 description/divider 頁。
+    const statePath = path.join(options.outDir, 'notion-append-sync-state.json')
+    writeJsonDurable(statePath, { [options.pageId]: summary })
+    console.log(`readback_at=${readbackAt}`)
+    console.log(`appended_blocks=${createdBlocks.length}｜deleted_blocks=0｜archived_blocks=0`)
+    console.log(`sync_state_written=${statePath}`)
+    console.log('PASS: append-only 全頁讀回，前綴原樣、逐字稿 bytes 相符')
+  } catch (error) {
+    // 部分追加也不能以 archive 清掉；留下現場與收據，下一次遇到不同頁尾即停。
+    let failureReadbackAt = null
+    let failureReadbackError = null
+    try {
+      const blocks = await fetchAllChildren(auth.headers, options.pageId)
+      failureReadbackAt = new Date().toISOString()
+      writeJson(path.join(options.outDir, 'notion-append-failed-blocks.json'), blocks)
+    } catch (caught) { failureReadbackError = caught.message }
+    writeJson(path.join(options.outDir, 'notion-append-only-failure.json'), {
+      page_id: options.pageId, prefix_snapshot_sha256: binding.hash,
+      error: error.message, created_block_ids: createdBlocks.map((block) => block.id),
+      delete_blocks: 0, archive_blocks: 0, readback_at: failureReadbackAt, readback_error: failureReadbackError,
+    })
+    throw error
+  }
+}
+
 async function main() {
   const options = parseArgs(process.argv.slice(2))
+  appendOnlyActive = Boolean(options.appendOnly)
   const correctionMaps = loadCorrectionMaps(options.corrections)
   TERM_MAP = correctionMaps.termMap
   LIVE_EDIT_MAP = correctionMaps.liveEditMap
@@ -1548,6 +1786,9 @@ async function main() {
   const timecodeValidation = options.sourceTranscript
     ? validateTimecodes(canonical, options.sourceTranscript, options.outDir)
     : null
+  if (options.appendOnly) {
+    return runAppendOnly({ options, canonical, canonicalSha256, expectedBlocks, sourceEndsWithNewline, timecodeValidation })
+  }
   const auth = loadNotionHeaders(options.config)
 
   console.log(

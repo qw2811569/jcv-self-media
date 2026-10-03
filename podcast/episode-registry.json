@@ -218,7 +218,7 @@
       "weekday": "fri",
       "slot_type": "fri",
       "previous_published_episode": "ep59",
-      "status": "in_production",
+      "status": "published",
       "exception": null
     }
   }

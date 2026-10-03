@@ -679,13 +679,15 @@ class A2ProvisionalSelectionTests(unittest.TestCase):
         )
 
     def test_market_calendar_refuses_to_call_current_friday_closed_before_postclose(self) -> None:
+        # 5c7c9e7 把同日最早可選股時間改成 15:00（錄前早版要在下午跑，完整度另由雙市場檢查守），
+        # 所以「盤後前」要用 15:00 之前的時間測；原本的 19:00 已在門檻之後，會一路走到抓資料。
         with self.assertRaisesRegex(SCAN.DataAbort, "尚未到安全盤後時間"):
             SCAN.fetch_price_history(
                 mock.Mock(sources={}),
                 date(2026, 8, 14),
                 required_dates=[],
                 minimum_sessions=1,
-                now_taipei=datetime(2026, 8, 14, 19),
+                now_taipei=datetime(2026, 8, 14, 14, 59),
             )
 
     def test_market_calendar_refuses_empty_current_friday_after_postclose(self) -> None:

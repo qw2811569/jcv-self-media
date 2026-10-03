@@ -56,6 +56,11 @@ export function classifyLaneResult(lane, result = {}) {
         missing: list([result.reason ?? `model exit ${result.model_exit}`, ...(result.missing_materials ?? []).map((rel) => `缺原料：${rel}`)]),
         next: status === 'FALLBACK_GROUP_ALIVE' ? '備援模型程序還沒結束，鎖保留；先查 ep<N>/fallback/model.log。' : '看 ep<N>/fallback/model.log；這時已過截止點，直接手寫。' }
     }
+    if (status === 'FALLBACK_INPUT_UNAVAILABLE') {
+      return { lane, episode, status, kind: 'blocked', owner: 'Code（驗收輸入缺件）',
+        missing: list([...(result.draft ? [`備援稿：${result.draft}`] : []), ...(result.check_issues ?? [])]),
+        next: '前集開獎名單、預告或本集榜單讀不到或壞掉；重寫稿不會變好。補齊輸入後下一次排程只重驗，寫稿次數不扣。' }
+    }
     if (status === 'FALLBACK_CHECKER_ERROR') {
       return { lane, episode, status, kind: 'blocked', owner: 'Code（檢查程式故障）',
         missing: list([`備援稿：${result.draft}`, ...(result.check_issues ?? [])]),

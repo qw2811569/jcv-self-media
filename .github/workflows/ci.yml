@@ -61,8 +61,10 @@ jobs:
 
       # export-short-assets 的測試要真的切音檔；ubuntu runner 預設沒有 ffmpeg/ffprobe，
       # 少了它那 5 條測試在 hosted CI 永遠紅（2026-10-02 第一次讓 npm test 跑完時才看到）。
-      - name: Install ffmpeg
-        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      # Pillow：check-card-source-alignment 有一條必跑測試要比 ffmpeg 與 PIL 兩種真解碼（Codex R9 I1），
+      # 沒有 PIL 就紅，不退成 fallback 版本。
+      - name: Install ffmpeg and Pillow
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg python3-pil
 
       # 研究主線埋伏股是獨立 shadow：先讀 tracked policy/index/issuance，
       # 讓其他既有測試即使先天為紅，也不能阻止這條 gate 在 hosted CI 實際執行。

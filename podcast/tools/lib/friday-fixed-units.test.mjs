@@ -4,7 +4,7 @@ import os from 'node:os'
 import path from 'node:path'
 import test from 'node:test'
 
-import { inspectFridayFixedUnits } from './friday-fixed-units.mjs'
+import { fridayInputReadiness, inspectFridayFixedUnits } from './friday-fixed-units.mjs'
 
 const contract = {
   slotType: 'fri',
@@ -196,4 +196,18 @@ test('合法空母體（[]）仍然 PASS：沒有上週主張就沒有開獎義�
     .replace(/<!-- event-review:[^\n]+\n[^\n]+\n<!-- weekly-preview:[^\n]+\n[^\n]+\n/u, '')
   const result = inspectFridayFixedUnits({ script, contract, podcastDir: '/nonexistent', inputs: { ...inputs, calls: [], events: [], previews: [] } })
   assert.deepEqual(result.issues, [])
+})
+
+test('輸入問題與正文問題分開：缺榜是輸入，沒講誰先表態是正文；inputIssues 也留在 issues 給舊呼叫端', () => {
+  const noScan = { ...inputs, biaotai: undefined }
+  const script = good.replace('換下週的預判：誰先表態。第一格瑞昱。', '換下週的預判。')
+  const result = inspectFridayFixedUnits({ script, contract, podcastDir: '/nonexistent', inputs: noScan })
+  assert.ok(result.inputIssues.some((issue) => issue.includes('沒有可核對的掃描檔')), result.inputIssues.join('\n'))
+  assert.ok(!result.inputIssues.some((issue) => issue.includes('缺週五固定單元')), '正文缺段不是輸入問題')
+  assert.ok(result.issues.some((issue) => issue.includes('缺週五固定單元')))
+  for (const issue of result.inputIssues) assert.ok(result.issues.includes(issue), issue)
+  // 標題亂掉、提早回傳時，輸入問題也要帶出來（--inputs-only 靠這個）。
+  const early = inspectFridayFixedUnits({ script: '', contract, podcastDir: '/nonexistent', inputs: noScan })
+  assert.ok(early.inputIssues.length > 0 && early.issues.length > early.inputIssues.length)
+  assert.deepEqual(fridayInputReadiness({ contract, podcastDir: '/nonexistent', inputs }).inputIssues, [])
 })

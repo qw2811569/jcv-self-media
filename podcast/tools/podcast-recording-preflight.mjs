@@ -11,6 +11,7 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 import { isOfficialNoDataResponse } from './lib/market-fetch.mjs'
+import { ambiguousPriorFridayMessage, resolvePriorFriday } from './lib/previous-friday.mjs'
 import { notifyLaneResult } from './lib/production-notify.mjs'
 
 const DEFAULT_PODCAST_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
@@ -52,12 +53,10 @@ function previousAirDate(podcastDir, airDate) {
     .at(-1) ?? null
 }
 
-function previousFriday(podcastDir, airDate) {
+function previousFriday(podcastDir, airDate, target) {
   const registry = readJson(path.join(podcastDir, 'episode-registry.json'))
-  return Object.entries(registry?.episodes ?? {})
-    .filter(([, entry]) => entry?.slot_type === 'fri' && typeof entry.air_date === 'string' && entry.air_date < airDate)
-    .sort((a, b) => a[1].air_date.localeCompare(b[1].air_date))
-    .at(-1)?.[0] ?? null
+  if (!registry?.episodes) return { prior: null, ambiguous: null }
+  return resolvePriorFriday(registry.episodes, { airDate, episode: Number(target.episodeArg.slice(2)) })
 }
 
 export function inspectRecordingPreflight({ podcastDir = DEFAULT_PODCAST_DIR, now = new Date(), freeBytes = null } = {}) {
@@ -88,7 +87,9 @@ export function inspectRecordingPreflight({ podcastDir = DEFAULT_PODCAST_DIR, no
 
   // 3. 週五：上一個週五預告、事件日在本集之後的事件——只能登記延後／待公布。
   if (target.slotType === 'fri') {
-    const prior = previousFriday(podcastDir, airDate)
+    const resolution = previousFriday(podcastDir, airDate, target)
+    if (resolution.ambiguous) codeIssues.push(ambiguousPriorFridayMessage(resolution.ambiguous))
+    const prior = resolution.prior?.episodeArg ?? null
     const registerFile = prior ? path.join(podcastDir, prior, 'event-forward-register.json') : null
     const register = registerFile ? readJson(registerFile) : null
     if (registerFile && !Array.isArray(register?.events)) {

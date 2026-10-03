@@ -75,6 +75,9 @@ function week5(t, { calendar = 'real' } = {}) {
     f.copy(`${EVAL}/${name}`)
   }
   const index = JSON.parse(f.read(INDEX))
+  // 截到 seq 5 做決定前（2026-10-02 選股日之前）的狀態：正式 index 之後會結算出 seq 5 以後的 entry，
+  // 測試要的是「這一週還沒有自己的結果」，不能隨正式資料長大而變紅（Codex R8 G 類）。
+  index.entries = index.entries.filter(entry => entry.cohort_kind !== 'WEEKLY' || entry.sequence <= 4)
   assert.deepEqual(index.entries.filter(entry => entry.cohort_kind === 'WEEKLY').map(entry => entry.sequence), [1, 2, 3, 4])
   index.reviews = []
   f.write(INDEX, index)

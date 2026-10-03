@@ -349,7 +349,7 @@ function writingBriefText({ root, episode, airDate, slotType, workspaceRoot, log
         'EP60 起，在週五第二段的下週展望口播前，單獨放一行 <!-- friday-outlook -->；它不唸出來，也不是措辭模板。錨點後至下一個事件 marker 或第三段前至少 40 字實際口播，不能只寫「見圖卡」。writing check 與錄音 gate 共用這一條結構檢查；投資判斷是否有價值仍由互審決定。',
       ] : []),
       ...(Number(episode.slice(2)) >= 61 ? [
-        'EP61 起週五固定單元（writing check 與錄音 gate 共用 lib/friday-fixed-units.mjs）：第一段用累計口徑，不得週一到週五各起頭一行；第一段講下週行事曆，法說會、營收／財報、除權息、國際大事四類逐類交代：有事件講日期＋為什麼留意＋觀點，沒有就明說沒有。第二段：上一個週五 published-calls 的每一檔都要點名開獎；上一個週五 event-forward-register 的每件事件放 <!-- event-review:事件id -->，每週台股大小事 preview 每格放 <!-- weekly-preview:事件id -->，還沒到期的就講「還沒到開獎日、哪天對」；要有「誰先表態」單元並點到榜上至少一檔：錄前用 ep<N>/biaotai-preview/biaotai-scan.md（週五資料齊後由 podcast-biaotai-preview 產出的早版），晚間正式榜若不同，照實並陳。',
+        'EP61 起週五固定單元（writing check 與錄音 gate 共用 lib/friday-fixed-units.mjs）：第一段用累計口徑，不得週一到週五各起頭一行；第一段講下週行事曆，法說會、營收／財報、除權息、國際大事四類逐類交代：有事件講日期＋為什麼留意＋觀點，沒有就明說沒有。第二段：上一個週五 published-calls 的每一檔都要點名開獎；上一個週五 event-forward-register 的每件事件放 <!-- event-review:事件id -->，每週台股大小事 preview 每格放 <!-- weekly-preview:事件id -->，還沒到期的就講「還沒到開獎日、哪天對」；要有「誰先表態」單元並點到榜上至少一檔：錄前只用原 brief input_dispositions.biaotai_preview——consumable:true 時讀它 md_path 指的那一份（path／sha256／bytes 已鎖，週五資料齊後由 podcast-biaotai-preview 產出的早版）；consumable:false 就不得自己找檔，照實說早版榜未齊；晚間正式榜若不同，照實並陳。',
       ] : []),
       '價格有漲跌不等於升級或降級；須相對 parent_published_calls 真正改變狀態或具名優先序，例如觀察變可布局、排序移位或撤回。仍是觀察／追蹤／等待／先不動作，不得改名冒充升級。交稿前把第二段順讀一遍，逐段回答「這段提供哪個上一個週五沒有的判斷」；答不出來就移到研究包或刪短。若最後全是觀察／不追，必須直說相對最好的對象與仍不買的理由，不能把保守狀態當結論。即使結尾已說「現金第一」，也不能先用多段篇幅逐檔重播上週條件；開頭先講本週改判的新證據、現金與最強候選的取捨，其餘未變者合併一句或留在研究包／圖卡。',
     ]),

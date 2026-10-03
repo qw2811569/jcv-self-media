@@ -1792,28 +1792,41 @@ test('EP52 scope 擴充拒絕：prior 卡圖尺寸改變必紅', (t) => {
   assert.deepEqual(fs.readFileSync(receiptPath), beforeReceipt)
 })
 
-test('EP52 scope 擴充拒絕：prior 卡圖解碼方式與 receipt 不同時無法宣稱未變', (t) => {
+// 拿掉 ffmpeg：PATH 最前面放必失敗的 ffmpeg／ffprobe 替身。只限縮成 /usr/bin:/bin 不夠——Linux 的 apt
+// ffmpeg 就裝在 /usr/bin，hosted CI 上方法根本沒變。兩種退路各自是必跑的一條（Codex R9 I1）：
+// 真解碼對真解碼（ffmpeg_rgba_pixels 對 PIL 的 rgba_pixels）不能因環境沒 PIL 就改測另一件事。
+function rejectAfterDecoderChange(t, { shimPython3 }) {
   const { fixture, receiptPath, beforeReceipt } = makeScopeExtensionFixture(t)
   const priorReceipt = JSON.parse(beforeReceipt.toString('utf8'))
   assert.equal(priorReceipt.cards[0]?.method, 'ffmpeg_rgba_pixels', beforeReceipt.toString('utf8'))
-
   const second = addScopeDir(fixture, '大小事後來呢', { names: ['cover', 'reveal'] })
   writeStrictDeliverables(fixture, { ...FIRST_SCOPE_ROLE, weekly_event_review: second.descriptor })
-
-  // 拿掉 ffmpeg（限縮 PATH 到系統目錄），本機 /usr/bin/python3 有 PIL 可退到 rgba_pixels——
-  // 兩個都是「真的解碼像素」，但方法字串不同，不能拿來宣稱「跟 receipt 記的方式比對後沒變」。
+  const shims = fs.mkdtempSync(path.join(os.tmpdir(), 'no-ffmpeg-'))
+  t.after(() => fs.rmSync(shims, { recursive: true, force: true }))
+  for (const name of ['ffmpeg', 'ffprobe', ...(shimPython3 ? ['python3'] : [])]) {
+    fs.writeFileSync(path.join(shims, name), '#!/bin/sh\nexit 127\n', { mode: 0o755 })
+  }
+  const env = { ...process.env, PATH: `${shims}:/usr/bin:/bin`, NODE_OPTIONS: '--jitless' }
   const tool = path.join(fixture.podcastDir, 'tools', 'check-card-source-alignment.mjs')
   const rejected = spawnSync(process.execPath, [
     tool, 'ep52', '--record', '--scope-extend', '--reason', '測試解碼方式不同',
-  ], {
-    cwd: fixture.podcastDir,
-    encoding: 'utf8',
-    env: { ...process.env, PATH: '/usr/bin:/bin', NODE_OPTIONS: '--jitless' },
-    timeout: 30_000,
-  })
-  const all = `${rejected.stdout}${rejected.stderr}`
+  ], { cwd: fixture.podcastDir, encoding: 'utf8', env, timeout: 30_000 })
+  return { env, rejected, all: `${rejected.stdout}${rejected.stderr}`, receiptPath, beforeReceipt }
+}
+
+test('EP52 scope 擴充拒絕：prior 卡圖改用 PIL 真解碼（rgba_pixels）也不能跨方法宣稱未變', (t) => {
+  const pilCheck = spawnSync('/usr/bin/python3', ['-c', 'import PIL'], { stdio: 'ignore' })
+  assert.equal(pilCheck.status, 0, '這條必跑：需要 /usr/bin/python3 裝 Pillow（hosted CI 由「Install ffmpeg and Pillow」步驟提供），不得退成 fallback 版本')
+  const { rejected, all, receiptPath, beforeReceipt } = rejectAfterDecoderChange(t, { shimPython3: false })
   assert.equal(rejected.status, 1, all)
-  assert.match(all, /prior 卡圖 cards\/cover\.png 的解碼方式與 receipt 不同（ffmpeg_rgba_pixels／rgba_pixels），無法證明未變/)
+  assert.ok(all.includes('prior 卡圖 cards/cover.png 的解碼方式與 receipt 不同（ffmpeg_rgba_pixels／rgba_pixels），無法證明未變'), all)
+  assert.deepEqual(fs.readFileSync(receiptPath), beforeReceipt)
+})
+
+test('EP52 scope 擴充拒絕：prior 卡圖退化成檔案 bytes（file_bytes_fallback）時無法宣稱未變', (t) => {
+  const { rejected, all, receiptPath, beforeReceipt } = rejectAfterDecoderChange(t, { shimPython3: true })
+  assert.equal(rejected.status, 1, all)
+  assert.ok(all.includes('prior 卡圖 cards/cover.png 的解碼方式與 receipt 不同（ffmpeg_rgba_pixels／file_bytes_fallback），無法證明未變'), all)
   assert.deepEqual(fs.readFileSync(receiptPath), beforeReceipt)
 })
 
