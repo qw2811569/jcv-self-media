@@ -33,6 +33,7 @@ import {
   episodeFileNames, formatTranscriptCandidates, listTranscriptCandidates, readTranscriptAuthority, transcriptCandidateTiers,
 } from './lib/transcript-authority.mjs'
 import { PREVIEW_COMPLETE_FILE, readCompletePreview } from './lib/biaotai-preview-complete.mjs'
+import { resolvePriorFriday } from './lib/previous-friday.mjs'
 
 export { METHOD_CANONICAL_INPUTS, VOICE_CALIBRATION_INPUTS, BOUND_METHOD_ROLES }
 
@@ -689,41 +690,47 @@ export function resolvePriorActualTranscript(podcastDir, contract) {
     }
   }
 
-  // EP61 起不再依檔名分層猜（舊註解稱 md「已校對」，實檔寫的是 ASR 初稿）：先驗明文權威，
-  // 沒有權威時同 bytes 的別名視為一份；內容不同的多份就擋下要求明確選擇（D-v2 第 4 項 metadata 第二步）。
   const byAuthority = Number(contract.episode) >= PRIOR_TRANSCRIPT_BINDING_FIRST_EPISODE
   for (const episode of candidates) {
-    if (byAuthority) {
-      let authority
-      let groups
-      try {
-        authority = readTranscriptAuthority(podcastDir, episode)
-        groups = authority ? null : listTranscriptCandidates(podcastDir, episode)
-      } catch (error) {
-        fail(`prior actual transcript ${episode} 權威鏈驗不過，不退回檔名解析：${error.message}`)
-      }
-      if (authority) return authority.path
-      if (groups.length === 0) continue
-      // 只有一份候選也不是已選定：首次消費必須先有明文選擇收據與指標（Codex R9 N5；R8 契約原文）。
-      fail(`prior actual transcript ${episode} 尚未明文選定（候選 ${groups.length} 份，同 bytes 已合併），不依檔名猜：`
-        + formatTranscriptCandidates(groups)
-        + `。先列候選：node tools/select-prior-transcript.mjs ${episode} --list；`
-        + `非產出方檢視後選定：node tools/select-prior-transcript.mjs ${episode} --path <path> --sha256 <sha256> --reason <理由> --by <實際選擇者>`)
-    }
-    let names
-    try {
-      names = episodeFileNames(podcastDir, episode)
-    } catch (error) {
-      fail(`prior actual transcript 無法掃描 ${episode}：${error.message}`)
-    }
-    const selected = firstUniqueTier(
-      // EP60 以前沿用舊分層：md 排在多份 ASR .txt sidecar 前面（舊判斷，不代表 md 已人工聽校）。
-      transcriptCandidateTiers(names, episode),
-      `prior actual transcript ${episode}`,
-    )
-    if (selected) return `${episode}/${selected}`
+    const selected = episodeActualTranscript(podcastDir, episode, { byAuthority })
+    if (selected) return selected
   }
   fail(`prior actual transcript 找不到已發布且有 actual 逐字稿的前集（已查 ${candidates.join(' → ')}）`)
+}
+
+// 某一集自己的 actual 逐字稿（ep<N>/<檔名>），沒有就回 null。前集回看與上一個週五實錄共用。
+// EP61 起不再依檔名分層猜（舊註解稱 md「已校對」，實檔寫的是 ASR 初稿）：先驗明文權威，
+// 沒有權威時同 bytes 的別名視為一份；內容不同的多份就擋下要求明確選擇（D-v2 第 4 項 metadata 第二步）。
+function episodeActualTranscript(podcastDir, episode, { byAuthority, label = 'prior actual transcript' }) {
+  if (byAuthority) {
+    let authority
+    let groups
+    try {
+      authority = readTranscriptAuthority(podcastDir, episode)
+      groups = authority ? null : listTranscriptCandidates(podcastDir, episode)
+    } catch (error) {
+      fail(`${label} ${episode} 權威鏈驗不過，不退回檔名解析：${error.message}`)
+    }
+    if (authority) return authority.path
+    if (groups.length === 0) return null
+    // 只有一份候選也不是已選定：首次消費必須先有明文選擇收據與指標（Codex R9 N5；R8 契約原文）。
+    fail(`${label} ${episode} 尚未明文選定（候選 ${groups.length} 份，同 bytes 已合併），不依檔名猜：`
+      + formatTranscriptCandidates(groups)
+      + `。先列候選：node tools/select-prior-transcript.mjs ${episode} --list；`
+      + `非產出方檢視後選定：node tools/select-prior-transcript.mjs ${episode} --path <path> --sha256 <sha256> --reason <理由> --by <實際選擇者>`)
+  }
+  let names
+  try {
+    names = episodeFileNames(podcastDir, episode)
+  } catch (error) {
+    fail(`${label} 無法掃描 ${episode}：${error.message}`)
+  }
+  const selected = firstUniqueTier(
+    // EP60 以前沿用舊分層：md 排在多份 ASR .txt sidecar 前面（舊判斷，不代表 md 已人工聽校）。
+    transcriptCandidateTiers(names, episode),
+    `${label} ${episode}`,
+  )
+  return selected ? `${episode}/${selected}` : null
 }
 
 function callsById(rows, label) {
@@ -1341,7 +1348,36 @@ export function biaotaiPreviewDisposition(podcastDir, episodeArg) {
     md_path: md.relative, md_sha256: sha(mdBytes), md_bytes: mdBytes.length }
 }
 
-function buildInputDispositions(contract, producerOf, dailyDisposition, previewDisposition = null) {
+// 週五第二段開獎對照的「上一個週五實錄」（Codex R18）。prior_actual_transcript 是播出日前最近一集
+// 已發布的實錄，週五集時多半是週三，只能拿來對照講稿與口條，不能當上週五。這裡由唯一 resolver
+// 找上一個週五，再取那一集自己的實錄；同一天兩集、沒發布、沒有實錄都照實記 absent，不拿別集頂替。
+export function parentFridayTranscriptDisposition(podcastDir, contract, producerOf) {
+  let registry
+  try {
+    registry = JSON.parse(fs.readFileSync(contract.sources.episodeRegistry.path, 'utf8'))
+  } catch (error) {
+    fail(`episode-registry.json 無法讀取 parent friday transcript：${error.message}`)
+  }
+  const { prior, ambiguous } = resolvePriorFriday(registry.episodes,
+    { airDate: contract.registry.air_date, episode: Number(contract.episode) })
+  const absent = (reason, extra = {}) => ({ role: 'parent_friday_transcript', requirement: 'optional', state: 'absent',
+    consumable: false, reason, ...extra })
+  if (ambiguous) return absent('prior_friday_ambiguous', { episode: null, candidates: ambiguous })
+  if (!prior) return absent('no_prior_friday', { episode: null })
+  if (prior.entry.status !== 'published') return absent('prior_friday_not_published', { episode: prior.episodeArg })
+  const selected = episodeActualTranscript(podcastDir, prior.episodeArg,
+    { byAuthority: Number(contract.episode) >= PRIOR_TRANSCRIPT_BINDING_FIRST_EPISODE, label: 'parent friday transcript' })
+  if (!selected) return absent('transcript_missing', { episode: prior.episodeArg })
+  const file = resolveRegularInput(podcastDir, selected, 'parent_friday_transcript')
+  const bytes = fs.readFileSync(file.absolute)
+  if (!bytes.length) fail(`parent_friday_transcript 不得為空檔：${selected}`)
+  return { role: 'parent_friday_transcript', episode: prior.episodeArg, path: file.relative, requirement: 'optional',
+    state: 'present', producer_lane: producerOf(file.relative).lane, consumable: true,
+    sha256: crypto.createHash('sha256').update(bytes).digest('hex'), bytes: bytes.length }
+}
+
+function buildInputDispositions(contract, producerOf, dailyDisposition, previewDisposition = null,
+  parentFridayDisposition = null) {
   if (contract.slotType !== 'fri') return { daily_analysis: dailyDisposition }
   const episodeArg = contract.episodeArg
   const disposition = ({ role, filename, requirement, state, reason = undefined }) => {
@@ -1382,6 +1418,7 @@ function buildInputDispositions(contract, producerOf, dailyDisposition, previewD
       state: 'deferred',
     }),
     ...(previewDisposition ? { biaotai_preview: previewDisposition } : {}),
+    ...(parentFridayDisposition ? { parent_friday_transcript: parentFridayDisposition } : {}),
   }
 }
 
@@ -1886,9 +1923,17 @@ export function buildCoworkBrief({
     contract.registry.air_date,
     producerOf,
   )
+  const fixedFriday = contract.slotType === 'fri' && Number(contract.episode) >= 61
   const inputDispositions = buildInputDispositions(contract, producerOf, dailyDisposition,
-    contract.slotType === 'fri' && Number(contract.episode) >= 61 ? biaotaiPreviewDisposition(root, contract.episodeArg) : null)
+    fixedFriday ? biaotaiPreviewDisposition(root, contract.episodeArg) : null,
+    fixedFriday ? parentFridayTranscriptDisposition(root, contract, producerOf) : null)
   const slotInputs = slotInputPaths(root, contract, { makeReceipt, missingHintFor, trackingUniverseAuthority, phase })
+  // 開獎母體（verdicts.parent_population）與開獎實錄必須是同一個上一個週五，不能各自解出不同集。
+  const parentFriday = inputDispositions.parent_friday_transcript
+  const parentCalls = slotInputs.pathPairs.find(([role]) => role === 'parent_published_calls')?.[1]
+  if (parentFriday?.episode && parentCalls && !parentCalls.startsWith(`${parentFriday.episode}/`)) {
+    fail(`上一個週五身分不一致：parent_published_calls=${parentCalls}，resolver=${parentFriday.episode}`)
+  }
   const priorTranscript = selectPriorTranscriptPath({ root, contract, frozenMethods })
   // Writing resume 也重驗同一份 current intake，時間戳只是前次 prepare 的紀錄。
   const intake = phase === 'research' || resumeRecording || contract.slotType === 'fri' || isCodeFirst(contract)

@@ -166,9 +166,15 @@ export const programFiles = (podcastDir) => execFileSync('git', ['ls-files', '-z
   .split('\0').filter((file) => PROGRAM.test(file) && !TEST_FILE.test(file) && file !== 'tools/lib/previous-friday.mjs')
 export function inventoryProblems(podcastDir, inventory, files) {
   const problems = []
-  const sections = [Object.keys(inventory.callers), Object.keys(inventory.own_rule_lookups), Object.keys(inventory.registry_field_users), inventory.no_registry_fields]
-  const declared = sections.flat()
-  if (new Set(declared).size !== declared.length) problems.push('同一模組出現在兩類')
+  // callers／registry_field_users／no_registry_fields 互斥；own_rule_lookups 記的是函式，同一檔可以同時呼叫 resolver
+  // （列 callers）又有自己規則的查找（R18：build-cowork-brief），但有自訂查找就不能再說它只是讀欄位或沒碰 registry。
+  const exclusive = [Object.keys(inventory.callers), Object.keys(inventory.registry_field_users), inventory.no_registry_fields].flat()
+  if (new Set(exclusive).size !== exclusive.length) problems.push('同一模組出現在兩類')
+  const ownRuleFiles = Object.keys(inventory.own_rule_lookups)
+  for (const file of ownRuleFiles.filter((item) => item in inventory.registry_field_users || inventory.no_registry_fields.includes(item))) {
+    problems.push(`${file} 有自己規則的前集查找，不能同時列 registry_field_users／no_registry_fields`)
+  }
+  const declared = [...new Set([...exclusive, ...ownRuleFiles])]
   for (const file of files.filter((item) => !declared.includes(item))) {
     problems.push(`新模組沒有分類：${file}——會自己找上一個週五就改用 resolvePriorFriday、列進 callers 並在 previous-friday-callers.test.mjs 補 witness；不會就依內容列 registry_field_users（寫判定依據）或 no_registry_fields`)
   }
@@ -182,11 +188,18 @@ export function inventoryProblems(podcastDir, inventory, files) {
     if (!fs.readFileSync(path.join(podcastDir, 'tools', testFile), 'utf8').includes(`test('${title}`)) problems.push(`${file} 的行為 witness 不見了：${title}`)
   }
   // 自己規則的前集查找：函式要真的在檔案裡、規則要寫明、行為測試要存在（R17：codebase-memory 盤點找到兩個）。
-  for (const [file, { function: name, rule, witness_test: testFile, witness_title: title }] of Object.entries(inventory.own_rule_lookups)) {
+  for (const [file, lookups] of Object.entries(inventory.own_rule_lookups)) {
     if (!files.includes(file)) continue
-    if (typeof rule !== 'string' || !rule.trim()) problems.push(`${file} 缺規則說明`)
-    if (!new RegExp(`function ${name}\\(`, 'u').test(read(file))) problems.push(`${file} 找不到函式 ${name}`)
-    if (!fs.readFileSync(path.join(podcastDir, 'tools', testFile), 'utf8').includes(`test('${title}`)) problems.push(`${file} 的行為測試不見了：${title}`)
+    if (!Array.isArray(lookups) || lookups.length === 0) { problems.push(`${file} 的 own_rule_lookups 必須是非空陣列`); continue }
+    const text = read(file)
+    for (const { function: name, rule, witness_test: testFile, witness_title: title } of lookups) {
+      if (typeof rule !== 'string' || !rule.trim()) problems.push(`${file} 缺規則說明`)
+      // Python 用 def（R18：script-vs-delivery.py 的 pick_latest_before）；名稱只收識別字，免得 regex 被名稱本身改寫。
+      const definition = !/^[A-Za-z_$][\w$]*$/u.test(name ?? '') ? null
+        : file.endsWith('.py') ? new RegExp(`^\\s*def ${name}\\(`, 'mu') : new RegExp(`function ${name.replaceAll('$', '\\$')}\\(`, 'u')
+      if (!definition?.test(text)) problems.push(`${file} 找不到函式 ${name}`)
+      if (!fs.readFileSync(path.join(podcastDir, 'tools', testFile), 'utf8').includes(`test('${title}`)) problems.push(`${file} 的行為測試不見了：${title}`)
+    }
   }
   for (const [file, basis] of Object.entries(inventory.registry_field_users)) {
     if (!files.includes(file)) continue
@@ -233,4 +246,36 @@ test('R17 H1：中文檔名的新程式檔照樣被枚舉、照內容分類', (t
   const forced = inventoryProblems(root, { ...empty, no_registry_fields: files }, files)
   assert.deepEqual(forced, ['tools/lib/前週五來源.py 含 registry 字樣或欄位名，不能列 no_registry_fields'])
   assert.deepEqual(inventoryProblems(root, { ...empty, registry_field_users: { 'tools/lib/前週五來源.py': 'review' }, no_registry_fields: ['tools/說明工具.mjs'] }, files), [])
+})
+
+// Codex R18：同一檔可以同時呼叫 resolver 又有自己規則的查找；Python 查找用 def；自訂查找不能藏在 no_registry_fields。
+test('R18 H1：own_rule_lookups 一檔多函式、可與 callers 重疊、Python 用 def；不能同時列 no_registry_fields', (t) => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'pf-own-rule-'))
+  t.after(() => fs.rmSync(root, { recursive: true, force: true }))
+  fs.mkdirSync(path.join(root, 'tools', 'lib'), { recursive: true })
+  const put = (relative, text) => fs.writeFileSync(path.join(root, relative), text)
+  put('tools/brief.mjs', "import { resolvePriorFriday } from './lib/previous-friday.mjs'\nexport function latestActual() {}\nexport function parentFriday() { return resolvePriorFriday }\n")
+  put('tools/compare.py', 'def pick_latest_before(podcast_dir, before):\n    return None\n')
+  put('tools/witness.test.mjs', "test('brief 同日兩集', () => {})\ntest('brief 自訂查找', () => {})\ntest('compare 最近一集', () => {})\n")
+  const files = ['tools/brief.mjs', 'tools/compare.py']
+  const lookup = (name, title) => ({ function: name, rule: 'fixture rule', witness_test: 'witness.test.mjs', witness_title: title })
+  const inventory = {
+    callers: { 'tools/brief.mjs': { witness_test: 'witness.test.mjs', witness_title: 'brief 同日兩集' } },
+    own_rule_lookups: {
+      'tools/brief.mjs': [lookup('latestActual', 'brief 自訂查找')],
+      'tools/compare.py': [lookup('pick_latest_before', 'compare 最近一集')],
+    },
+    registry_field_users: {}, no_registry_fields: [],
+  }
+  assert.deepEqual(inventoryProblems(root, inventory, files), [])
+  const withMissing = { ...inventory, own_rule_lookups: { ...inventory.own_rule_lookups,
+    'tools/compare.py': [lookup('pick_latest_before', 'compare 最近一集'), lookup('pick_other', 'compare 最近一集')] } }
+  assert.deepEqual(inventoryProblems(root, withMissing, files), ['tools/compare.py 找不到函式 pick_other'])
+  // JS 的 function 寫法不能讓 Python 檔過關，反之亦然。
+  const jsStyle = { ...inventory, own_rule_lookups: { ...inventory.own_rule_lookups, 'tools/brief.mjs': [lookup('pick_latest_before', 'brief 自訂查找')] } }
+  assert.deepEqual(inventoryProblems(root, jsStyle, files), ['tools/brief.mjs 找不到函式 pick_latest_before'])
+  const hidden = { ...inventory, no_registry_fields: ['tools/compare.py'] }
+  assert.deepEqual(inventoryProblems(root, hidden, files), ['tools/compare.py 有自己規則的前集查找，不能同時列 registry_field_users／no_registry_fields'])
+  const empty = { ...inventory, own_rule_lookups: { ...inventory.own_rule_lookups, 'tools/compare.py': [] } }
+  assert.deepEqual(inventoryProblems(root, empty, files), ['tools/compare.py 的 own_rule_lookups 必須是非空陣列'])
 })

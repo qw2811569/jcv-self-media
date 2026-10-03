@@ -81,6 +81,19 @@ export function authorPrepareDigest({ podcastDir, episode }) {
     ? resolvePriorFriday(registry.episodes, { airDate: current.air_date, episode: current.episode }).prior?.episodeArg
     : undefined
   if (priorFriday) refs(json(`${priorFriday}/event-forward-register.json`))
+  // 週五 brief 的 parent_friday_transcript 從上一個週五資料夾挑實錄；那裡補檔、刪掉重複的一份都會改變 prepare 結果。
+  // 挑檔分層在 builder，這裡收該資料夾第一層全部 .txt／.md：多收只會多給一次重試，少收會把合法修復擋成「輸入沒變」。
+  if (priorFriday) {
+    const dir = path.join(root, priorFriday)
+    let names = []
+    try { names = fs.readdirSync(dir) } catch (error) { if (error.code !== 'ENOENT') throw error }
+    // builder 只挑一般檔（略過 symlink／目錄），這裡同樣略過，免得一個無關的 symlink 讓指紋直接丟錯。
+    for (const name of names.sort()) {
+      if (!/\.(txt|md)$/iu.test(name)) continue
+      const stat = fs.lstatSync(path.join(dir, name))
+      if (stat.isFile() && !stat.isSymbolicLink()) add(`${priorFriday}/${name}`)
+    }
+  }
   const inputs = Object.fromEntries([...files].sort(([a], [b]) => a.localeCompare(b)))
   const toolFiles = {}
   const walkTools = (relative = 'tools') => {
