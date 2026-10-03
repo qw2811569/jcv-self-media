@@ -250,6 +250,10 @@ test('R11 H4：中斷後選擇收據的候選清單缺失、錯型別或與選�
     // 用沒被選的路徑：選定路徑重複會先被「恰落一列」擋下，測不到跨列唯一這條。
     兩列宣稱同一個非選定路徑: (s) => { for (const row of s.candidates_at_selection) row.paths.push('ep60/shared.txt') },
     選定sha256是陣列: (s) => { s.selected.sha256 = [s.selected.sha256] },
+    // Codex R13 H4：一層檔名但根本不能當檔名的字串。
+    未選列path含NUL: (s) => { other(s).paths = ['ep60/ep60-history\u0000.txt'] },
+    未選列path含換行: (s) => { other(s).paths = ['ep60/ep60\nhistory.txt'] },
+    未選列檔名超過255bytes: (s) => { other(s).paths = [`ep60/${'逐'.repeat(86)}.txt`] },
   }
   const other = (s) => s.candidates_at_selection.find((row) => !row.paths.includes(s.selected.path))
   for (const [name, mutate] of Object.entries(cases)) {

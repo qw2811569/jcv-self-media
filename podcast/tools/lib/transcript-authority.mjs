@@ -144,9 +144,14 @@ const sameKeys = (value, keys) => value !== null && typeof value === 'object' &&
 // SHA.test 會把陣列等非字串隱式轉成字串，型別要先驗（Codex R12 H4）。
 const isSha = (value) => typeof value === 'string' && SHA.test(value)
 // 候選、選定與收據都是本集目錄下的單一檔名（episodeFileNames 只列一層）。歷史候選現在可能已不存在，
-// 所以用字面規則驗，不靠檔案系統：本集前綴＋一段不含斜線、反斜線、不是 . 或 .. 的檔名（Codex R12 H4）。
-const isEpisodeFile = (value, episode) => typeof value === 'string' && value.startsWith(`${episode}/`)
-  && /^[^/\\]+$/u.test(value.slice(episode.length + 1)) && !['.', '..'].includes(value.slice(episode.length + 1))
+// 所以用字面規則驗，不靠檔案系統：本集前綴＋一段「真的能當檔名」的名字——不含斜線、反斜線、NUL 與其他控制字元
+// （Node 的 path API 對 NUL 直接拒絕），不是 . 或 ..，UTF-8 不超過 255 bytes（APFS／ext4 的單一檔名上限）
+// （Codex R12／R13 H4）。
+const isEpisodeFile = (value, episode) => {
+  if (typeof value !== 'string' || !value.startsWith(`${episode}/`)) return false
+  const name = value.slice(episode.length + 1)
+  return /^[^/\\\u0000-\u001f\u007f]+$/u.test(name) && !['.', '..'].includes(name) && Buffer.byteLength(name, 'utf8') <= 255
+}
 
 // 選擇當下的候選清單是 g1 契約的一部分（R9：選擇收據含「選擇當下的候選清單」）：欄位閉合、每列型別正確、
 // SHA 不重複、同一路徑只能屬於一列、選定的 path 恰好落在一列且 SHA／bytes 與該列相同；asr_draft 才有
