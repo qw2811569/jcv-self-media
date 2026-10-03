@@ -11,9 +11,9 @@ function fixture(t) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'recording-preflight-'))
   t.after(() => fs.rmSync(dir, { recursive: true, force: true }))
   fs.writeFileSync(path.join(dir, 'episode-registry.json'), JSON.stringify({ episodes: {
-    ep58: { air_date: '2026-09-25', slot_type: 'fri' },
-    ep59: { air_date: '2026-09-30', slot_type: 'wed' },
-    ep60: { air_date: '2026-10-02', slot_type: 'fri' },
+    ep58: { episode: 58, air_date: '2026-09-25', slot_type: 'fri' },
+    ep59: { episode: 59, air_date: '2026-09-30', slot_type: 'wed' },
+    ep60: { episode: 60, air_date: '2026-10-02', slot_type: 'fri' },
   } }))
   fs.mkdirSync(path.join(dir, 'ep58'))
   fs.writeFileSync(path.join(dir, 'ep58', 'event-forward-register.json'), JSON.stringify({ events: [

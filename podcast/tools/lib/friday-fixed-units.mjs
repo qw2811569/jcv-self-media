@@ -8,6 +8,8 @@
 // 事件與大小事用 HTML 註解 marker（口播看不到、錄音頁不顯示）。
 import fs from 'node:fs'
 import path from 'node:path'
+import { readCompletePreview } from './biaotai-preview-complete.mjs'
+import { ambiguousPriorFridayMessage, resolvePriorFriday } from './previous-friday.mjs'
 
 import { publicStyleText } from './public-style-rules.mjs'
 import { headingOf, nameVariants, selectSegments } from './wednesday-sector-board.mjs'
@@ -29,15 +31,11 @@ function readJson(file) {
   try { return JSON.parse(fs.readFileSync(file, 'utf8')) } catch { return null }
 }
 
-// 上一個週五集：registry 裡 slot_type=fri、air_date 早於本集的最後一集。
-export function previousFridayEpisode(podcastDir, contract) {
+// 上一個週五集：唯一 resolver（lib/previous-friday.mjs）。registry 讀不到回 { prior: null }；同一天兩集回 ambiguous。
+function previousFridayResolution(podcastDir, contract) {
   const registry = readJson(path.join(podcastDir, 'episode-registry.json'))
-  const airDate = contract.registry?.air_date
-  if (!registry?.episodes || !airDate) return null
-  const prior = Object.entries(registry.episodes)
-    .filter(([, entry]) => entry?.slot_type === 'fri' && typeof entry.air_date === 'string' && entry.air_date < airDate)
-    .sort((a, b) => a[1].air_date.localeCompare(b[1].air_date))
-  return prior.at(-1)?.[0] ?? null
+  if (!registry?.episodes) return { prior: null, ambiguous: null }
+  return resolvePriorFriday(registry.episodes, { airDate: contract.registry?.air_date, episode: contract.episode })
 }
 
 // 有效榜單：綁本集、選股日是本集錄音日、四格欄位都在；`{}` 或別集的檔不能當榜單存在的證明。
@@ -69,7 +67,12 @@ function mentionedNames(text, names) {
 // 重寫稿子不會變好——是輸入問題，不是正文問題（Codex R8 F2）。與正文無關，所以先於 heading 定位執行。
 export function fridayInputReadiness({ contract, podcastDir, inputs = null }) {
   const inputIssues = []
-  const priorFriday = inputs?.priorFriday ?? previousFridayEpisode(podcastDir, contract)
+  let priorFriday = inputs?.priorFriday
+  if (priorFriday == null) {
+    const resolution = previousFridayResolution(podcastDir, contract)
+    if (resolution.ambiguous) inputIssues.push(ambiguousPriorFridayMessage(resolution.ambiguous))
+    priorFriday = resolution.prior?.episodeArg ?? null
+  }
   // 開獎母體缺檔不能當「沒有要開的獎」：上一個週五的公開主張與預告事件是必備輸入，讀不到就擋。
   const required = (rel, pick) => {
     const doc = priorFriday ? readJson(path.join(podcastDir, priorFriday, rel)) : null
@@ -101,9 +104,9 @@ export function fridayInputReadiness({ contract, podcastDir, inputs = null }) {
     (row) => nonEmptyString(row?.section) && (row.section !== 'preview' || nonEmptyString(row.event_id)))
   const scan = inputs?.biaotai
     ?? readJson(path.join(podcastDir, contract.episodeArg, 'biaotai-scan.json'))
-    ?? readJson(path.join(podcastDir, contract.episodeArg, 'biaotai-preview', 'biaotai-scan.json'))
+    ?? readCompletePreview(podcastDir, contract.episodeArg)?.scan
   const board = scan ? scanBoard(scan, contract) : null
-  if (!scan) inputIssues.push('「誰先表態」沒有可核對的掃描檔（ep<N>/biaotai-scan.json 或 biaotai-preview/）；先跑 podcast-biaotai-preview')
+  if (!scan) inputIssues.push('「誰先表態」沒有可核對的掃描檔（ep<N>/biaotai-scan.json，或帶完成標記的 biaotai-preview/）；先跑 podcast-biaotai-preview')
   else if (board.error) inputIssues.push(`「誰先表態」掃描檔無效：${board.error}`)
   return { priorFriday, calls, events, previews, scan, board, inputIssues }
 }

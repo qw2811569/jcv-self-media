@@ -237,12 +237,12 @@
           "required": ["role", "path", "requirement", "state", "producer_lane", "consumable", "reason"],
           "properties": {
             "role": { "const": "biaotai_preview" },
-            "path": { "type": "string", "pattern": "^ep[1-9][0-9]*/biaotai-preview/biaotai-scan\\.json$" },
+            "path": { "type": "string", "pattern": "^ep[1-9][0-9]*/biaotai-preview/preview-complete\\.json$" },
             "requirement": { "const": "optional" },
             "state": { "const": "absent" },
             "producer_lane": { "const": "preview" },
             "consumable": { "const": false },
-            "reason": { "const": "not_present_at_prepare" }
+            "reason": { "enum": ["not_present_at_prepare", "incomplete_preview_generation"] }
           }
         },
         {
@@ -251,14 +251,14 @@
           "required": ["role", "path", "requirement", "state", "producer_lane", "consumable", "sha256", "bytes", "md_path", "md_sha256", "md_bytes"],
           "properties": {
             "role": { "const": "biaotai_preview" },
-            "path": { "type": "string", "pattern": "^ep[1-9][0-9]*/biaotai-preview/biaotai-scan\\.json$" },
+            "path": { "type": "string", "pattern": "^ep[1-9][0-9]*/biaotai-preview/generations/g[0-9]{13}-[0-9]+-[0-9a-f]{8}/biaotai-scan\\.json$" },
             "requirement": { "const": "optional" },
             "state": { "const": "present" },
             "producer_lane": { "const": "preview" },
             "consumable": { "const": true },
             "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
             "bytes": { "type": "integer", "minimum": 1 },
-            "md_path": { "type": "string", "pattern": "^ep[1-9][0-9]*/biaotai-preview/biaotai-scan\\.md$" },
+            "md_path": { "type": "string", "pattern": "^ep[1-9][0-9]*/biaotai-preview/generations/g[0-9]{13}-[0-9]+-[0-9a-f]{8}/biaotai-scan\\.md$" },
             "md_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
             "md_bytes": { "type": "integer", "minimum": 1 }
           }

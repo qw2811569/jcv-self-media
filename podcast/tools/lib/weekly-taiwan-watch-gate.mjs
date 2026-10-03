@@ -19,6 +19,7 @@ import {
   SERIES_DIR_NAME,
   assertWeeklyTaiwanWatchEpisode,
 } from './weekly-taiwan-watch.mjs'
+import { ambiguousPriorFridayMessage, resolvePriorFriday } from './previous-friday.mjs'
 import { renderWeeklyTaiwanWatchHtml } from './weekly-taiwan-watch-render.mjs'
 import { assertWeeklyTaiwanWatchVisualLock } from './weekly-taiwan-watch-visual-lock.mjs'
 
@@ -107,11 +108,10 @@ function priorFridayReviewLineage(podcastDir, episode, currentReview) {
   const registry = JSON.parse(fs.readFileSync(path.join(podcastDir, 'episode-registry.json'), 'utf8'))
   const current = registry.episodes?.[`ep${episode}`]
   if (!current?.air_date || current.slot_type !== 'fri') throw new Error('registry 缺本集週五播出日')
-  const prior = Object.values(registry.episodes)
-    .filter((item) => item.slot_type === 'fri' && item.air_date < current.air_date)
-    .sort((a, b) => b.air_date.localeCompare(a.air_date))[0]
+  const { prior, ambiguous } = resolvePriorFriday(registry.episodes, { airDate: current.air_date, episode: current.episode })
+  if (ambiguous) throw new Error(ambiguousPriorFridayMessage(ambiguous))
   if (!prior) throw new Error('registry 找不到前一週五集')
-  const priorDir = path.join(podcastDir, `ep${prior.episode}`)
+  const priorDir = path.join(podcastDir, prior.episodeArg)
   const priorPreview = JSON.parse(fs.readFileSync(path.join(priorDir, '每週台股大小事', 'editorial.json'), 'utf8'))
   const priorReview = JSON.parse(fs.readFileSync(path.join(priorDir, '上週大小事開獎', 'editorial.json'), 'utf8'))
   return eventReviewLineageErrors({ priorPreview, priorReview, currentReview })

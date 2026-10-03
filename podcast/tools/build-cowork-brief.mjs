@@ -28,6 +28,7 @@ import {
   METHOD_CANONICAL_INPUTS, VOICE_CALIBRATION_INPUTS, BOUND_METHOD_ROLES,
 } from './lib/bound-method-roles.mjs'
 import { hasBoundSourceFreeze, readActiveBoundMethodSnapshots } from './lib/bound-method-snapshots.mjs'
+import { PREVIEW_COMPLETE_FILE, readCompletePreview } from './lib/biaotai-preview-complete.mjs'
 
 export { METHOD_CANONICAL_INPUTS, VOICE_CALIBRATION_INPUTS, BOUND_METHOD_ROLES }
 
@@ -1307,17 +1308,19 @@ function canonicalInputPaths(contract) {
   ]
 }
 
-// 週五錄前「誰先表態」早版（podcast-biaotai-preview 產出）：有檔就鎖 path／sha256／bytes 給主筆消費；
-// 沒檔照實記 absent、不可讀。晚間 release 的正式 biaotai_scan 仍是 deferred，兩者不混用。
+// 週五錄前「誰先表態」早版（podcast-biaotai-preview 產出）：有完成標記就鎖標記指的那一組 path／sha256／bytes
+// 給主筆消費；沒有就照實記 absent、不可讀。標記檔在但指不到完整的一組＝incomplete（Codex R10／R11 H2）。
+// 晚間 release 的正式 biaotai_scan 仍是 deferred，兩者不混用。
 export function biaotaiPreviewDisposition(podcastDir, episodeArg) {
-  const jsonRel = `${episodeArg}/biaotai-preview/biaotai-scan.json`
-  const mdRel = `${episodeArg}/biaotai-preview/biaotai-scan.md`
-  if (!fs.existsSync(path.resolve(podcastDir, jsonRel)) || !fs.existsSync(path.resolve(podcastDir, mdRel))) {
-    return { role: 'biaotai_preview', path: jsonRel, requirement: 'optional', state: 'absent',
-      producer_lane: 'preview', consumable: false, reason: 'not_present_at_prepare' }
+  const markerRel = `${episodeArg}/biaotai-preview/${PREVIEW_COMPLETE_FILE}`
+  const preview = readCompletePreview(podcastDir, episodeArg)
+  if (!preview) {
+    return { role: 'biaotai_preview', path: markerRel, requirement: 'optional', state: 'absent', producer_lane: 'preview',
+      consumable: false, reason: fs.existsSync(path.resolve(podcastDir, markerRel)) ? 'incomplete_preview_generation' : 'not_present_at_prepare' }
   }
+  const jsonRel = preview.jsonRel
   const json = resolveRegularInput(podcastDir, jsonRel, 'biaotai_preview')
-  const md = resolveRegularInput(podcastDir, mdRel, 'biaotai_preview_md')
+  const md = resolveRegularInput(podcastDir, preview.mdRel, 'biaotai_preview_md')
   const jsonBytes = fs.readFileSync(json.absolute)
   const mdBytes = fs.readFileSync(md.absolute)
   if (!jsonBytes.length || !mdBytes.length) fail(`biaotai_preview 不得為空檔：${jsonRel}`)

@@ -77,10 +77,21 @@ export function readFormalBoard(podcastDir, episodeArg) {
   } catch (error) {
     return { error: `${rel} 無法讀取（${error.code ?? error.message}），不能核對本週族群榜的正式強弱代表` }
   }
-  const rows = new Map((board.rows ?? []).map((row) => [row?.security?.stock_id, row]))
-  const pick = (ids) => (Array.isArray(ids) ? ids : []).map((id) => rows.get(id)?.security?.name).filter(Boolean)
-  const strong = pick(board.board?.strong_row_ids)
-  const weak = pick(board.board?.weak_row_ids)
+  // 合法 JSON 但形狀不對（null、rows 不是陣列、代表 id 指不到列）也是輸入問題，不能讓檢查程式崩潰
+  // 被當成檢查器故障而先叫模型（Codex R9 N3）。
+  const isObject = (value) => value !== null && typeof value === 'object' && !Array.isArray(value)
+  if (!isObject(board) || !Array.isArray(board.rows) || !isObject(board.board)
+    || !Array.isArray(board.board.strong_row_ids) || !Array.isArray(board.board.weak_row_ids)) {
+    return { error: `${rel} 格式無效（需要 rows 陣列與 board.strong_row_ids／weak_row_ids 陣列），不能核對本週族群榜` }
+  }
+  const rows = new Map(board.rows.filter(isObject).map((row) => [row.security?.stock_id, row]))
+  const unresolved = [...board.board.strong_row_ids, ...board.board.weak_row_ids]
+    .filter((id) => typeof rows.get(id)?.security?.name !== 'string' || !rows.get(id).security.name)
+  if (unresolved.length) {
+    return { error: `${rel} 的強弱代表 id 指不到有名稱的列（${unresolved.map(String).join('、')}），不能核對本週族群榜` }
+  }
+  const strong = board.board.strong_row_ids.map((id) => rows.get(id).security.name)
+  const weak = board.board.weak_row_ids.map((id) => rows.get(id).security.name)
   if (!strong.length || !weak.length) {
     return { error: `${rel} 缺正式榜 strong／weak 代表列，不能核對本週族群榜` }
   }
