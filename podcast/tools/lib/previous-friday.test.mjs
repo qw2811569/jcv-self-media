@@ -150,11 +150,18 @@ test('R12 H1 gate 的牙齒：Codex 另寫的查找、舊版七處各自的寫�
 
 // Codex R13–R15 H1：封閉保證在 previous-friday-callers.test.mjs 的行為 witness；這支負責「新模組一定被看到」。
 // R14、R15 兩輪都用內容錨點找讀取者（字樣、再加欄位名），兩輪都被普通 helper 穿過（傳路徑＋解構、只靠 weekday）。
-// 所以不再猜內容：每個已版控的 tools 模組都在 tools/previous-friday-inventory.json 分類，新增模組沒分類就紅。
+// 所以不再猜內容：tools 底下每個已版控的程式檔（.mjs／.js／.cjs／.py／.sh，測試除外）都在
+// tools/previous-friday-inventory.json 分類，新增沒分類就紅。R16：只列 .mjs 時，新 Python reader 由已登記的 .mjs adapter
+// 或 shell 入口呼叫就完全看不到——本 repo 本來就這樣跑 public-release-context.py、scan_biaotai.py、post-close-trigger.sh。
+// 範圍外：tools 以外的程式、plist 裡內嵌的指令。
 // 三類各有機械條件：callers 要 import 唯一 resolver＋有行為 witness；registry_field_users 檔案真的含 registry 字樣
 // 或欄位名；no_registry_fields 檔案裡一個 registry 欄位名或檔名字樣都沒有。
 const REGISTRY_TEXT = /episode-registry\.json|registry\??\.episodes|episodeRegistry/u
 const REGISTRY_FIELD = /\b(air_date|slot_type|previous_published_episode)\b/u
+const PROGRAM = /\.(mjs|js|cjs|py|sh)$/u
+const TEST_FILE = /\.test\.(mjs|js|cjs)$|(^|\/)test_[^/]*\.py$|_test\.py$/u
+export const programFiles = (podcastDir) => execFileSync('git', ['ls-files', '--', 'tools'], { cwd: podcastDir, encoding: 'utf8' })
+  .split('\n').filter((file) => PROGRAM.test(file) && !TEST_FILE.test(file) && file !== 'tools/lib/previous-friday.mjs')
 export function inventoryProblems(podcastDir, inventory, files) {
   const problems = []
   const sections = [Object.keys(inventory.callers), Object.keys(inventory.registry_field_users), inventory.no_registry_fields]
@@ -167,7 +174,9 @@ export function inventoryProblems(podcastDir, inventory, files) {
   const read = (file) => fs.readFileSync(path.join(podcastDir, file), 'utf8')
   for (const [file, { witness_test: testFile, witness_title: title }] of Object.entries(inventory.callers)) {
     if (!files.includes(file)) continue
-    if (!/from ['"][./]*(?:lib\/)?previous-friday\.mjs['"]/u.test(read(file))) problems.push(`${file} 沒有用唯一 resolver`)
+    // 唯一 resolver 是 JS；非 JS 的程式要找上一個週五，必須改成呼叫 JS 那一層，不能列成 caller 了事。
+    if (!/\.(mjs|js|cjs)$/u.test(file)) problems.push(`${file} 不是 JS：找上一個週五要經 lib/previous-friday.mjs`)
+    else if (!/from ['"][./]*(?:lib\/)?previous-friday\.mjs['"]/u.test(read(file))) problems.push(`${file} 沒有用唯一 resolver`)
     if (!fs.readFileSync(path.join(podcastDir, 'tools', testFile), 'utf8').includes(`test('${title}`)) problems.push(`${file} 的行為 witness 不見了：${title}`)
   }
   for (const [file, basis] of Object.entries(inventory.registry_field_users)) {
@@ -184,11 +193,11 @@ export function inventoryProblems(podcastDir, inventory, files) {
   return problems
 }
 
-test('R15 H1：每個 tools 模組都分類過；找上一個週五的模組都用唯一 resolver 且有行為 witness', () => {
+test('R15／R16 H1：tools 下每個程式檔都分類過；找上一個週五的模組都用唯一 resolver 且有行為 witness', () => {
   const podcastDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
-  const files = execFileSync('git', ['ls-files', '--', 'tools/*.mjs', 'tools/**/*.mjs'], { cwd: podcastDir, encoding: 'utf8' })
-    .split('\n').filter((file) => file && !file.endsWith('.test.mjs') && file !== 'tools/lib/previous-friday.mjs')
-  assert.ok(files.length > 200, `只掃到 ${files.length} 個模組，掃描範圍不對`)
+  const files = programFiles(podcastDir)
+  assert.ok(files.length > 200, `只掃到 ${files.length} 個程式檔，掃描範圍不對`)
+  assert.ok(files.some((file) => file.endsWith('.py')) && files.some((file) => file.endsWith('.sh')), 'Python／shell 沒進枚舉')
   const inventory = JSON.parse(fs.readFileSync(path.join(podcastDir, 'tools/previous-friday-inventory.json'), 'utf8'))
   assert.equal(inventory.schema, 'previous-friday-inventory/v1')
   assert.deepEqual(inventoryProblems(podcastDir, inventory, files), [])
