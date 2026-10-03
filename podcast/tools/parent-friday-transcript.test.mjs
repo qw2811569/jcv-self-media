@@ -84,15 +84,40 @@ test('schema 實際驗證：四種形狀可過；亂標 consumable、缺 sha256�
   assert.ok(schema.definitions.fridayInputDispositions.properties.parent_friday_transcript)
 })
 
-// 補上或刪掉上週五的實錄會改變 prepare 結果；續接指紋要跟著變，不然合法修復被當成「輸入沒變」擋下。
-test('續接指紋：上週五資料夾補一份實錄就改變；無關的 symlink 不讓指紋丟錯', (t) => {
+// 補上、改掉或刪掉上週五的實錄候選會改變 prepare 結果，續接指紋要跟著變；製作備註等非候選檔不能改變指紋，
+// 否則每集有限的續接額度會被沒修好的重試耗光，真正的修復反而被擋（Codex R19）。
+test('續接指紋：上週五資料夾的實錄候選出現或被改就變；製作備註、symlink 不改指紋', (t) => {
   const dir = fixture(t, { ep60: friday(60, '2026-10-02') })
   fs.mkdirSync(path.join(dir, 'ep60'))
-  fs.symlinkSync(path.join(dir, 'tools', 'x.mjs'), path.join(dir, 'ep60', 'link.md'))
-  const before = authorPrepareDigest({ podcastDir: dir, episode: 'ep62' }).sha256
+  const digest = () => authorPrepareDigest({ podcastDir: dir, episode: 'ep62' })
+  const base = digest()
+  write(dir, 'ep60/production-notes.md', 'ASR 標點 QA v1')
+  write(dir, 'ep60/notes.txt', '剪輯備註')
+  fs.symlinkSync(path.join(dir, 'tools', 'x.mjs'), path.join(dir, 'ep60', 'ep60-逐字稿.md'))
+  assert.equal(digest().sha256, base.sha256, '非候選檔與 symlink 不是 prepare 輸入')
+  fs.rmSync(path.join(dir, 'ep60', 'ep60-逐字稿.md'))
   write(dir, 'ep60/ep60-逐字稿.md', '上週五')
-  const after = authorPrepareDigest({ podcastDir: dir, episode: 'ep62' }).sha256
-  assert.notEqual(after, before)
-  fs.writeFileSync(path.join(dir, 'ep60', 'ep60-逐字稿.md'), '上週五（校對後）')
-  assert.notEqual(authorPrepareDigest({ podcastDir: dir, episode: 'ep62' }).sha256, after)
+  const added = digest()
+  assert.notEqual(added.sha256, base.sha256)
+  assert.ok('ep60/ep60-逐字稿.md' in added.inputs)
+  for (const note of ['ep60/production-notes.md', 'ep60/notes.txt']) assert.equal(note in added.inputs, false, note)
+  write(dir, 'ep60/production-notes.md', 'ASR 標點 QA v2')
+  assert.equal(digest().sha256, added.sha256)
+  write(dir, 'ep60/ep60-逐字稿.md', '上週五（校對後）')
+  assert.notEqual(digest().sha256, added.sha256)
+  write(dir, 'ep60/ep60.mlx-turbo.txt', '第二份候選')
+  assert.ok('ep60/ep60.mlx-turbo.txt' in digest().inputs, '多一份同層候選會讓 build 判紅，指紋要看得到')
+})
+
+test('續接指紋：builder 不綁上週五實錄的集（週三、EP61 以前的週五）不收那些候選', (t) => {
+  const dir = fixture(t, { ep60: friday(60, '2026-10-02'), ep58: friday(58, '2026-09-25'),
+    ep59: { episode: 59, air_date: '2026-09-30', slot_type: 'wed', status: 'published' },
+    ep61: { episode: 61, air_date: '2026-10-07', slot_type: 'wed', status: 'in_production' } })
+  write(dir, 'ep58/ep58-逐字稿.md', 'EP58')
+  write(dir, 'ep60/ep60-逐字稿.md', 'EP60')
+  for (const [episode, candidate] of [['ep61', 'ep60/ep60-逐字稿.md'], ['ep60', 'ep58/ep58-逐字稿.md']]) {
+    const digest = authorPrepareDigest({ podcastDir: dir, episode })
+    assert.equal(candidate in digest.inputs, false, `${episode} 不收 ${candidate}`)
+  }
+  assert.ok('ep60/ep60-逐字稿.md' in authorPrepareDigest({ podcastDir: dir, episode: 'ep62' }).inputs, '對照：EP62 週五要收')
 })

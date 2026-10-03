@@ -30,6 +30,7 @@ import {
 import { hasBoundSourceFreeze, readActiveBoundMethodSnapshots } from './lib/bound-method-snapshots.mjs'
 import { PREVIEW_COMPLETE_FILE, readCompletePreview } from './lib/biaotai-preview-complete.mjs'
 import { resolvePriorFriday } from './lib/previous-friday.mjs'
+import { episodeFileNames, PARENT_FRIDAY_TRANSCRIPT_FIRST_EPISODE, transcriptCandidateTiers } from './lib/transcript-tiers.mjs'
 
 export { METHOD_CANONICAL_INPUTS, VOICE_CALIBRATION_INPUTS, BOUND_METHOD_ROLES }
 
@@ -687,38 +688,13 @@ export function resolvePriorActualTranscript(podcastDir, contract) {
 
 // 某一集自己的 actual 逐字稿（ep<N>/<檔名>），沒有就回 null；同一層多份照樣判紅。
 function episodeActualTranscript(podcastDir, episode, label = 'prior actual transcript') {
-  const directory = path.join(path.resolve(podcastDir), episode)
   let names
   try {
-    names = fs.readdirSync(directory).filter((name) => {
-      try {
-        const stats = fs.lstatSync(path.join(directory, name))
-        return stats.isFile() && !stats.isSymbolicLink()
-      } catch {
-        return false
-      }
-    })
+    names = episodeFileNames(podcastDir, episode)
   } catch (error) {
-    if (error.code !== 'ENOENT') fail(`${label} 無法掃描 ${episode}：${error.message}`)
-    names = []
+    fail(`${label} 無法掃描 ${episode}：${error.message}`)
   }
-
-  const upper = episode.toUpperCase()
-  const lower = episode.toLowerCase()
-  const plainEpisodeTxt = names.filter((name) => name === `${upper}.txt`)
-  const exactTranscriptTxt = names.filter((name) => name === `${upper}.逐字稿.txt`)
-  const datedPlainTxt = names.filter((name) => {
-    const lowerName = name.toLowerCase()
-    return lowerName.endsWith('.txt') && lowerName.includes(lower) &&
-      !lowerName.includes('.raw.') && !lowerName.includes('逐字稿') && !lowerName.includes('asr-prompt')
-      && !lowerName.includes('audio-edit-filter') && !lowerName.includes('script-vs-delivery')
-  })
-  const markdownTranscript = names.filter((name) => name.toLowerCase() === `${lower}-逐字稿.md`)
-  const selected = firstUniqueTier(
-    // 已校對的逐字稿優先於同集多份 ASR .txt sidecar；後者不能因檔名含集號就擠掉成品。
-    [plainEpisodeTxt, exactTranscriptTxt, markdownTranscript, datedPlainTxt],
-    `${label} ${episode}`,
-  )
+  const selected = firstUniqueTier(transcriptCandidateTiers(names, episode), `${label} ${episode}`)
   return selected ? `${episode}/${selected}` : null
 }
 
@@ -1914,7 +1890,8 @@ export function buildCoworkBrief({
   const fixedFriday = contract.slotType === 'fri' && Number(contract.episode) >= 61
   const inputDispositions = buildInputDispositions(contract, producerOf, dailyDisposition,
     fixedFriday ? biaotaiPreviewDisposition(root, contract.episodeArg) : null,
-    fixedFriday ? parentFridayTranscriptDisposition(root, contract, producerOf) : null)
+    contract.slotType === 'fri' && Number(contract.episode) >= PARENT_FRIDAY_TRANSCRIPT_FIRST_EPISODE
+      ? parentFridayTranscriptDisposition(root, contract, producerOf) : null)
   const slotInputs = slotInputPaths(root, contract, { makeReceipt, missingHintFor, trackingUniverseAuthority, phase })
   // 開獎母體（verdicts.parent_population）與開獎實錄必須是同一個上一個週五，不能各自解出不同集。
   // resolver 判不出唯一的上一個週五（同一天兩集、沒有更早的週五）時，開獎母體的身分也無從核對，一樣擋下。
