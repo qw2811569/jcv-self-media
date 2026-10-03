@@ -12,9 +12,18 @@ import path from 'node:path'
 export const PREVIEW_COMPLETE_SCHEMA = 'biaotai-preview-complete/v2'
 export const PREVIEW_COMPLETE_FILE = 'preview-complete.json'
 const NAMES = { json: 'biaotai-scan.json', md: 'biaotai-scan.md' }
-const GENERATION_ID = /^g\d{13}-\d+-[0-9a-f]{8}$/u
-// 沒被標記指到、又超過這麼久的 generation 才回收：一次早版最多三輪 × 15 分鐘，進行中的別人不會被刪。
+const GENERATION_ID = /^g\d{13}-(\d+)-[0-9a-f]{8}$/u
+// 回收條件之一：沒被標記指到、而且超過這麼久。只靠年齡不夠——寫入程序可能在兩檔備妥後被暫停（主機睡眠、
+// SIGSTOP）再醒來發布（Codex R13 H2），所以另一個條件是寫入程序已經不在（見 writerGone）。
 const STALE_GENERATION_MS = 2 * 60 * 60_000
+
+// generation id 帶寫入程序的 pid。程序結束不會逆轉，所以「確認它不在、再刪」之間沒有它回來發布的空隙；
+// pid 被別的程序重用時只會被當成還在、不刪，錯也是往安全的方向。EPERM＝程序存在但不是我們的。
+function writerGone(id) {
+  const pid = Number(GENERATION_ID.exec(id)?.[1])
+  if (!Number.isSafeInteger(pid) || pid <= 0) return false
+  try { process.kill(pid, 0); return false } catch (error) { return error.code === 'ESRCH' }
+}
 
 const rootOf = (podcastDir, episodeArg) => path.join(podcastDir, episodeArg, 'biaotai-preview')
 const generationRel = (episodeArg, id) => `${episodeArg}/biaotai-preview/generations/${id}`
@@ -81,7 +90,8 @@ function collectStaleGenerations(podcastDir, episodeArg) {
       if (error.code === 'ENOENT') continue
       throw error
     }
-    if (stat.isDirectory() && Date.now() - stat.mtimeMs > STALE_GENERATION_MS && markerGeneration(podcastDir, episodeArg) !== name) {
+    if (stat.isDirectory() && Date.now() - stat.mtimeMs > STALE_GENERATION_MS && writerGone(name)
+      && markerGeneration(podcastDir, episodeArg) !== name) {
       fs.rmSync(path.join(dir, name), { recursive: true, force: true })
     }
   }
