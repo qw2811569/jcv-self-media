@@ -3,7 +3,7 @@
   "how_to_classify": [
     "tools 底下每個已版控的程式檔（.mjs／.js／.cjs／.py／.sh，測試除外）都必須在下列三類之一；新增沒分類，previous-friday.test.mjs 就紅。",
     "callers：自己決定「上一個週五」的模組。必須是 JS 並 import lib/previous-friday.mjs，且在 witness 指的測試檔裡有同日兩集的行為測試；Python／shell 要找前集就改呼叫 JS 那一層。",
-    "own_rule_lookups：用自己的規則選前集、而且跟唯一 resolver 的契約不同（例如比對觀察窗、只挑已上架的逐字稿）。寫函式名、規則與行為測試；函式必須真的在檔案裡，測試標題必須存在。",
+    "own_rule_lookups：用自己的規則選前集、而且跟唯一 resolver 的契約不同（例如比對觀察窗、只挑已上架的逐字稿、找上一個週三）。每檔一個陣列、一個函式一筆：函式名、規則與行為測試；函式必須真的在檔案裡（Python 用 def），測試標題必須存在。同一檔可以同時列 callers（呼叫 resolver 的部分），但不能再列 registry_field_users／no_registry_fields。",
     "registry_field_users：讀 registry 列欄位或 registry 檔、但不找上一個週五。值寫判定依據；檔案必須真的含 registry 字樣或欄位名，否則應改列 no_registry_fields。",
     "no_registry_fields：檔案裡沒有 air_date／slot_type／previous_published_episode 欄位名，也沒有 registry 檔名字樣。含任一個就不能列在這裡。",
     "範圍：這份清單只保證「tools 下新增的程式檔一定要被分類」；既有檔內新增查找、執行期拼出欄位名、tools 以外的程式、plist 內嵌指令，靠 review。"
@@ -11,7 +11,8 @@
   "bases": {
     "scan-2026-10-03": "R12–R15 對 tools 全掃 slot_type／air_date 列間排序與比較（grep 原文在 .tmp/podcast-5h-rootcause/discussion.md 的 R12–R15 Claude 段）：只比本集或單一集日期、或是 schema／fixture 字串，不在多集之間選前集",
     "scan-2026-10-03-r16": "R16 把 Python／shell 納入時逐檔看過：post-close-trigger.sh 只讀 active 那一集；public-release-context.py、sync-published-registry.py 只拿本集 air_date 比外部公開日期；scan_biaotai.py 的 Q2 baseline 從已發布的 published-calls 帳本找最近一次，屬另一份契約，不在 registry 列之間選前集",
-    "codebase-memory-2026-10-03": "R17 用 codebase-memory-mcp 以函式為單位盤點：逐一走過 registry 各集的 20 個函式（search_code）逐個讀原始碼（get_code_snippet），找出 prepareRevealInputs、priorContextReceipts 兩個先前誤列為非查找的前集查找"
+    "codebase-memory-2026-10-03": "R17 用 codebase-memory-mcp 以函式為單位盤點：逐一走過 registry 各集的 20 個函式（search_code）逐個讀原始碼（get_code_snippet），找出 prepareRevealInputs、priorContextReceipts 兩個先前誤列為非查找的前集查找",
+    "codex-r18-2026-10-03": "Codex R18 列出的自訂規則前集查找（ensure-production-episode／run-weekly-scorecard／collect-weekly-scorecard 兩處／script-vs-delivery.py）與 resolvePriorActualTranscript；build-cowork-brief 新增 parent_friday_transcript 後改列 callers"
   },
   "callers": {
     "tools/lib/friday-fixed-units.mjs": {
@@ -41,24 +42,77 @@
     "tools/podcast-recording-deadline.mjs": {
       "witness_test": "podcast-recording-deadline.test.mjs",
       "witness_title": "R11 H1：上一個週五同一天兩集"
+    },
+    "tools/build-cowork-brief.mjs": {
+      "witness_test": "parent-friday-transcript.test.mjs",
+      "witness_title": "同一天兩集週五"
     }
   },
   "own_rule_lookups": {
-    "tools/prepare-reveal-inputs.mjs": {
-      "function": "prepareRevealInputs",
-      "rule": "previous-window 模式：Friday、集號早於本集、published-calls 觀察窗結束日＝本集預期窗，必須恰好一集，零或多集都拒絕",
-      "witness_test": "prepare-reveal-inputs.test.mjs",
-      "witness_title": "previous-window用source觀察窗exact選擇"
-    },
-    "tools/collect-editorial-intake.mjs": {
-      "function": "priorContextReceipts",
-      "rule": "寫稿背景參考：只挑已上架、集號早於本集的集數，依集號排序；同集型取最近一集。上一個週五未上架時往前取較早已上架的那集",
-      "witness_test": "collect-editorial-intake-prior-context.test.mjs",
-      "witness_title": "上一個週五還沒上架"
-    }
+    "tools/prepare-reveal-inputs.mjs": [
+      {
+        "function": "prepareRevealInputs",
+        "rule": "previous-window 模式：Friday、集號早於本集、published-calls 觀察窗結束日＝本集預期窗，必須恰好一集，零或多集都拒絕",
+        "witness_test": "prepare-reveal-inputs.test.mjs",
+        "witness_title": "previous-window用source觀察窗exact選擇"
+      }
+    ],
+    "tools/collect-editorial-intake.mjs": [
+      {
+        "function": "priorContextReceipts",
+        "rule": "寫稿背景參考：只挑已上架、集號早於本集的集數，依集號排序；同集型取最近一集。上一個週五未上架時往前取較早已上架的那集",
+        "witness_test": "collect-editorial-intake-prior-context.test.mjs",
+        "witness_title": "上一個週五還沒上架"
+      }
+    ],
+    "tools/build-cowork-brief.mjs": [
+      {
+        "function": "resolvePriorActualTranscript",
+        "rule": "最近一集已上架的實錄：status=published、播出日早於本集，依播出日由近到遠（同日集號大者先），取第一個有 actual 逐字稿的集；不分週三週五，只供對照講稿與口條，不是上一個週五（上一個週五由 parentFridayTranscriptDisposition 經唯一 resolver 解出）",
+        "witness_test": "build-cowork-brief.test.mjs",
+        "witness_title": "EP62 週五 brief：parent_friday_transcript 鎖上一個週五 EP50 的實錄"
+      }
+    ],
+    "tools/ensure-production-episode.mjs": [
+      {
+        "function": "ensureProductionEpisode",
+        "rule": "輪替新集時寫入的 previous_published_episode：registry 裡 status=published 的集號最大者，不看播出日、不分週三週五",
+        "witness_test": "ensure-production-episode.test.mjs",
+        "witness_title": "真 CLI：9/15 T-1 → EP55"
+      }
+    ],
+    "tools/run-weekly-scorecard.mjs": [
+      {
+        "function": "resolveWindow",
+        "rule": "對帳窗承接上一個週三：slot_type=wed、集號早於本集的最大集號，不要求已上架；那一集缺檔或 partial 就停，不退回更早的週三",
+        "witness_test": "run-weekly-scorecard.test.mjs",
+        "witness_title": "最近週三缺檔或 partial 不得退回更早已發布集"
+      }
+    ],
+    "tools/collect-weekly-scorecard.mjs": [
+      {
+        "function": "priorScorecardSnapshot",
+        "rule": "掃集目錄、集號早於本集由近到遠，第一個有 weekly-scorecard-*-data.json 的集；不讀 registry；那一份不是完整 7 日窗就擋，不往更早退",
+        "witness_test": "collect-weekly-scorecard-prior.test.mjs",
+        "witness_title": "週報前一份對帳窗"
+      },
+      {
+        "function": "previousCardMarkers",
+        "rule": "掃集目錄、集號早於本集由近到遠，第一個有 EP*-每週對帳單-*.html 的集；不讀 registry；缺同日 data JSON 就擋",
+        "witness_test": "collect-weekly-scorecard-prior.test.mjs",
+        "witness_title": "週報前卡查找"
+      }
+    ],
+    "tools/script-vs-delivery.py": [
+      {
+        "function": "pick_latest_before",
+        "rule": "掃集目錄、集號嚴格小於 before 由近到遠，第一個稿與逐字稿都有的集；不讀 registry，不是機械的 before−1",
+        "witness_test": "voice-tools.test.mjs",
+        "witness_title": "--latest-before 挑最近一集「稿與逐字稿都有」的"
+      }
+    ]
   },
   "registry_field_users": {
-    "tools/build-cowork-brief.mjs": "scan-2026-10-03",
     "tools/check-active-episode-date.mjs": "scan-2026-10-03",
     "tools/check-biaotai-scan-capability.mjs": "scan-2026-10-03",
     "tools/check-cowork-brief.mjs": "scan-2026-10-03",
@@ -73,7 +127,6 @@
     "tools/check-research-mainline-strategy.mjs": "scan-2026-10-03",
     "tools/cowork-session-guard.mjs": "scan-2026-10-03",
     "tools/delivery-drill-fixture.mjs": "scan-2026-10-03",
-    "tools/ensure-production-episode.mjs": "scan-2026-10-03",
     "tools/ep-deliverables.check-all.mjs": "scan-2026-10-03",
     "tools/lib/card-registry-source.mjs": "scan-2026-10-03",
     "tools/lib/cowork-review-contract.mjs": "scan-2026-10-03",
@@ -113,7 +166,6 @@
     "tools/run-podcast-production-tick.mjs": "scan-2026-10-03",
     "tools/run-podcast-release-job.mjs": "scan-2026-10-03",
     "tools/run-slot.mjs": "scan-2026-10-03",
-    "tools/run-weekly-scorecard.mjs": "scan-2026-10-03",
     "tools/scan_biaotai.py": "scan-2026-10-03-r16",
     "tools/sync-published-registry.py": "scan-2026-10-03-r16",
     "tools/testlib/industry-season-fixture.mjs": "scan-2026-10-03",
@@ -185,7 +237,6 @@
     "tools/collect-reveal-scan.mjs",
     "tools/collect-sector-board.mjs",
     "tools/collect-tdcc-large-holders.mjs",
-    "tools/collect-weekly-scorecard.mjs",
     "tools/collect-weekly-taiwan-watch-calendar.mjs",
     "tools/collect-window-exdiv.mjs",
     "tools/compute-verdicts.mjs",
@@ -298,7 +349,6 @@
     "tools/run-negative-fixtures.mjs",
     "tools/run-research-mainline-job.mjs",
     "tools/run-research-mainline-preflight.mjs",
-    "tools/script-vs-delivery.py",
     "tools/selection-validation.mjs",
     "tools/send-ops-alert.mjs",
     "tools/settle-research-mainline.mjs",
