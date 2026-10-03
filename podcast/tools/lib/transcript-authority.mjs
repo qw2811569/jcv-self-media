@@ -9,6 +9,8 @@ import crypto from 'node:crypto'
 import fs from 'node:fs'
 import path from 'node:path'
 
+import { episodeFileNames, transcriptCandidateTiers } from './transcript-tiers.mjs'
+
 export const TRANSCRIPT_AUTHORITY_SCHEMA = 'podcast-transcript-authority/v1'
 export const TRANSCRIPT_SELECTION_SCHEMA = 'podcast-transcript-selection/v1'
 const TRANSCRIPT_RECEIPT_SCHEMA = 'podcast-transcript-receipt/v1'
@@ -48,38 +50,8 @@ function identity(root, relative) {
   return { path: relative, sha256: hash(bytes), bytes: bytes.length }
 }
 
-// 舊解析器的四層檔名規則，原樣保留；EP60 以前照舊依層挑，EP61 起只拿來圈候選。
-export function transcriptCandidateTiers(names, episode) {
-  const upper = episode.toUpperCase()
-  const lower = episode.toLowerCase()
-  const plainEpisodeTxt = names.filter((name) => name === `${upper}.txt`)
-  const exactTranscriptTxt = names.filter((name) => name === `${upper}.逐字稿.txt`)
-  const datedPlainTxt = names.filter((name) => {
-    const lowerName = name.toLowerCase()
-    return lowerName.endsWith('.txt') && lowerName.includes(lower) &&
-      !lowerName.includes('.raw.') && !lowerName.includes('逐字稿') && !lowerName.includes('asr-prompt')
-      && !lowerName.includes('audio-edit-filter') && !lowerName.includes('script-vs-delivery')
-  })
-  const markdownTranscript = names.filter((name) => name.toLowerCase() === `${lower}-逐字稿.md`)
-  return [plainEpisodeTxt, exactTranscriptTxt, markdownTranscript, datedPlainTxt]
-}
-
-export function episodeFileNames(podcastDir, episode) {
-  const directory = path.join(path.resolve(podcastDir), episode)
-  try {
-    return fs.readdirSync(directory).filter((name) => {
-      try {
-        const stats = fs.lstatSync(path.join(directory, name))
-        return stats.isFile() && !stats.isSymbolicLink()
-      } catch {
-        return false
-      }
-    })
-  } catch (error) {
-    if (error.code === 'ENOENT') return []
-    throw error
-  }
-}
+// 四層檔名規則與列檔在 transcript-tiers.mjs（builder、prepare 指紋與這裡共用一份）；EP60 以前照舊依層挑，EP61 起只拿來圈候選。
+export { episodeFileNames, transcriptCandidateTiers }
 
 // build-transcript 收據若涵蓋這份 bytes，就照收據寫 review_status；否則 unknown。
 function transcriptReceiptFor(root, episode) {

@@ -316,6 +316,7 @@
     "tools/lib/threshold-grammar.mjs",
     "tools/lib/transcript-authority.mjs",
     "tools/lib/transcript-reading-heading.mjs",
+    "tools/lib/transcript-tiers.mjs",
     "tools/lib/voice-05-contract.mjs",
     "tools/lib/voice-defense-candidates.mjs",
     "tools/lib/wednesday-sector-board.mjs",

@@ -138,6 +138,7 @@ test('CLI：--list 印候選；選定後印 generation 與 review_status', (t) =
   fs.mkdirSync(path.join(f.root, 'tools/lib'), { recursive: true })
   fs.copyFileSync(path.join(here, '../select-prior-transcript.mjs'), path.join(f.root, 'tools/select-prior-transcript.mjs'))
   fs.copyFileSync(path.join(here, 'transcript-authority.mjs'), path.join(f.root, 'tools/lib/transcript-authority.mjs'))
+  fs.copyFileSync(path.join(here, 'transcript-tiers.mjs'), path.join(f.root, 'tools/lib/transcript-tiers.mjs'))
   f.write('ep60/ep60.mlx-turbo.txt', MLX)
   const run = (...args) => spawnSync(process.execPath, [path.join(f.root, 'tools/select-prior-transcript.mjs'), 'ep60', ...args], { encoding: 'utf8' })
   const listed = run('--list')

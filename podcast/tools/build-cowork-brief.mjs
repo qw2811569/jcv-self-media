@@ -29,11 +29,10 @@ import {
   PRIOR_TRANSCRIPT_BINDING_FIRST_EPISODE,
 } from './lib/bound-method-roles.mjs'
 import { hasBoundSourceFreeze, readActiveBoundMethodSnapshots } from './lib/bound-method-snapshots.mjs'
-import {
-  episodeFileNames, formatTranscriptCandidates, listTranscriptCandidates, readTranscriptAuthority, transcriptCandidateTiers,
-} from './lib/transcript-authority.mjs'
+import { formatTranscriptCandidates, listTranscriptCandidates, readTranscriptAuthority } from './lib/transcript-authority.mjs'
 import { PREVIEW_COMPLETE_FILE, readCompletePreview } from './lib/biaotai-preview-complete.mjs'
 import { resolvePriorFriday } from './lib/previous-friday.mjs'
+import { episodeFileNames, PARENT_FRIDAY_TRANSCRIPT_FIRST_EPISODE, transcriptCandidateTiers } from './lib/transcript-tiers.mjs'
 
 export { METHOD_CANONICAL_INPUTS, VOICE_CALIBRATION_INPUTS, BOUND_METHOD_ROLES }
 
@@ -1945,8 +1944,10 @@ export function buildCoworkBrief({
   const fixedFriday = contract.slotType === 'fri' && Number(contract.episode) >= 61
   const inputDispositions = buildInputDispositions(contract, producerOf, dailyDisposition,
     fixedFriday ? biaotaiPreviewDisposition(root, contract.episodeArg) : null,
-    fixedFriday ? (methods ? frozenParentFridayDisposition(root, episodeArg, methods)
-      : parentFridayTranscriptDisposition(root, contract, producerOf)) : null)
+    contract.slotType === 'fri' && Number(contract.episode) >= PARENT_FRIDAY_TRANSCRIPT_FIRST_EPISODE
+      ? (methods ? frozenParentFridayDisposition(root, episodeArg, methods)
+        : parentFridayTranscriptDisposition(root, contract, producerOf))
+      : null)
   const slotInputs = slotInputPaths(root, contract, { makeReceipt, missingHintFor, trackingUniverseAuthority, phase })
   // 開獎母體（verdicts.parent_population）與開獎實錄必須是同一個上一個週五，不能各自解出不同集。
   // resolver 判不出唯一的上一個週五（同一天兩集、沒有更早的週五）時，開獎母體的身分也無從核對，一樣擋下。
