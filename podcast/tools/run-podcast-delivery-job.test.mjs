@@ -178,7 +178,7 @@ test('Wednesday and Friday: three separate model calls, exact adoption, recordin
     ])
     if (slot === 'fri') {
       for (const file of ['claude-1.md', 'codex-1.md', 'confirm-1.md']) {
-        assert.match(fs.readFileSync(path.join(f.root, f.job, file), 'utf8'), /prior_actual_transcript 與 parent_published_calls 所在的上一個週五/u)
+        assert.match(fs.readFileSync(path.join(f.root, f.job, file), 'utf8'), /parent_published_calls 與 input_dispositions\.parent_friday_transcript 所在的上一個週五；prior_actual_transcript 是播出日前最近一集已發布實錄（週五集時通常是週三），只對照口條，不是上週五/u)
         assert.match(fs.readFileSync(path.join(f.root, f.job, file), 'utf8'), /價格有漲跌不等於升級／降級/u)
         assert.match(fs.readFileSync(path.join(f.root, f.job, file), 'utf8'), /大盤外資總額與殖利率可管總曝險，不得單憑它們把不同產業一起降級/u)
         assert.match(fs.readFileSync(path.join(f.root, f.job, file), 'utf8'), /即使末段已有「現金第一」，前面若還逐檔重播上週的查核表也要 REJECT/u)

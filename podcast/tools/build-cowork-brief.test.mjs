@@ -20,6 +20,7 @@ import { resolveMaterialCandidates } from './prepare-cowork-materials.mjs'
 import { checkCoworkStaged } from './check-cowork-staged.mjs'
 import { inspectCoworkHandoff } from './run-cowork-handoff.mjs'
 import { freezeBoundMethods } from './lib/bound-method-snapshots.mjs'
+import { authorContext } from './lib/podcast-author-context.mjs'
 
 const TOOL = path.join(import.meta.dirname, 'build-cowork-brief.mjs')
 const STAGED_CHECKER = path.join(import.meta.dirname, 'check-cowork-staged.mjs')
@@ -3085,6 +3086,78 @@ function methodFixtures(t, episodeNumber) {
     { slot: 'fri', fixture: methodFriFixture(t, episodeNumber) },
   ]
 }
+
+// Codex R18：週五第二段要對「上一個週五怎麼講」。prior_actual_transcript 是播出日前最近一集已發布的實錄，
+// 週五集時多半是週三，所以另有 parent_friday_transcript，由唯一 resolver 找上一個週五再取那一集的實錄。
+function parentFridayFixture(t) {
+  const fixture = methodFriFixture(t, 62)
+  rewriteFixtureJson(fixture, 'episode-registry.json', registry => {
+    registry.episodes.ep50 = { episode: 50, air_date: '2026-08-28', weekday: 'fri', slot_type: 'fri',
+      previous_published_episode: 'ep49', status: 'published', exception: null }
+  })
+  writeText(path.join(fixture.root, 'ep50/ep50-逐字稿.md'), '上週五實錄：3374 兩段式，不追價')
+  return fixture
+}
+
+test('EP62 週五 brief：parent_friday_transcript 鎖上一個週五 EP50 的實錄，prior_actual_transcript 仍是最近的週三 EP51', t => {
+  const fixture = parentFridayFixture(t)
+  const { root, episodeArg: ep } = fixture
+  const research = methodBuild(fixture, 'fri', 'research')
+  assert.equal(research.required_inputs.find(input => input.role === 'prior_actual_transcript').path, 'ep51/EP51.txt')
+  const transcript = path.join(root, 'ep50/ep50-逐字稿.md')
+  assert.deepEqual(research.input_dispositions.parent_friday_transcript, {
+    role: 'parent_friday_transcript', episode: 'ep50', path: 'ep50/ep50-逐字稿.md', requirement: 'optional',
+    state: 'present', producer_lane: 'none', consumable: true,
+    sha256: sha256File(transcript), bytes: fs.statSync(transcript).size,
+  })
+  writeCoworkBrief({ podcastDir: root, brief: research })
+  const check = () => checkCoworkBrief({ podcastDir: root, episodeArg: ep, phase: 'research',
+    verifySelectionValidation: stubVerifier([`${ep}/biaotai-scan.json`]) })
+  const checked = check()
+  assert.equal(checked.ok, true, checked.errors.join('\n'))
+  // 主筆模型看到的 context：兩個身分各自出現，上週五那一份不是週三。
+  const context = authorContext(root, ep, 'research')
+  assert.equal(context.contract.input_dispositions.parent_friday_transcript.path, 'ep50/ep50-逐字稿.md')
+  assert.equal(context.contract.required_inputs.find(input => input.role === 'prior_actual_transcript').path, 'ep51/EP51.txt')
+  // 寫稿階段照真實流程先凍結研究 brief，再重建：上週五實錄的身分與 bytes 不變。
+  const boundSha = sha256File(path.join(root, ep, 'cowork/brief.research.json'))
+  freezeBoundMethods({ podcastDir: root, episode: ep, briefSha256: boundSha })
+  writeJson(path.join(root, ep, 'cowork/source-freeze.json'), {
+    schema_version: 'podcast-source-freeze/v1', episode: ep, brief_research_sha256: boundSha,
+  })
+  const writing = methodBuild(fixture, 'fri', 'writing')
+  assert.deepEqual(writing.input_dispositions.parent_friday_transcript, research.input_dispositions.parent_friday_transcript)
+  // 鎖的是 bytes：上週五實錄在 brief 寫出後被改，checker 重建出的 disposition 不同就判紅。
+  fs.appendFileSync(transcript, '\n補一句')
+  const drifted = check()
+  assert.equal(drifted.ok, false)
+  assert.match(drifted.errors.join('\n'), /input_dispositions 與 current registry/u)
+})
+
+test('EP62：上一個週五沒有實錄或沒發布就照實 absent，不拿週三頂替；開獎母體與 resolver 指不同集就擋', t => {
+  const fixture = parentFridayFixture(t)
+  const { root } = fixture
+  fs.rmSync(path.join(root, 'ep50/ep50-逐字稿.md'))
+  assert.deepEqual(methodBuild(fixture, 'fri', 'research').input_dispositions.parent_friday_transcript, {
+    role: 'parent_friday_transcript', requirement: 'optional', state: 'absent', consumable: false,
+    reason: 'transcript_missing', episode: 'ep50',
+  })
+  writeText(path.join(root, 'ep50/ep50-逐字稿.md'), '上週五實錄')
+  rewriteFixtureJson(fixture, 'episode-registry.json', registry => { registry.episodes.ep50.status = 'in_production' })
+  const unpublished = methodBuild(fixture, 'fri', 'research').input_dispositions.parent_friday_transcript
+  assert.deepEqual([unpublished.state, unpublished.consumable, unpublished.reason, unpublished.episode],
+    ['absent', false, 'prior_friday_not_published', 'ep50'])
+  rewriteFixtureJson(fixture, 'episode-registry.json', registry => { registry.episodes.ep50.status = 'published' })
+  for (const name of ['published-calls.json', 'frozen-calls.json', 'forecast-contracts.json']) {
+    fs.mkdirSync(path.join(root, 'ep49'), { recursive: true })
+    fs.copyFileSync(path.join(root, 'ep50', name), path.join(root, 'ep49', name))
+  }
+  rewriteFixtureJson(fixture, 'ep62/verdicts.computed.json', verdicts => {
+    verdicts.parent_population = 'ep49/published-calls.json'
+    verdicts.source_contracts = 'ep49/forecast-contracts.json'
+  })
+  assert.throws(() => methodBuild(fixture, 'fri', 'research'), /上一個週五身分不一致：parent_published_calls=ep49\/published-calls\.json，resolver=ep50/u)
+})
 
 test('EP58 已消費 brief 用當集方法快照續做 research/writing，行情來源仍嚴格驗', t => {
   const fixture = methodFriFixture(t, 58)
