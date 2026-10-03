@@ -1,0 +1,706 @@
+{
+  "schema_version": 1,
+  "episode": "EP58",
+  "friday_carousel_variant": "core4",
+  "generated_from": {
+    "definition-lock.json": "ba37ec0ecba8198b2df27654e3a10b5a9de82e07fa3a68c7592c0d08d1aebf8c",
+    "verdicts.computed.json": "4861bb513170a1c69c0d6f89be6219378497c533999e269f67af6e4d8dbea38d",
+    "scoring-population.json": "6f0096a09398d596e07f089e516bead29a88e0c04cca6ba92606336b704eb013",
+    "market-pack.json": "9b2cd4bf3ccbc4f436b14505d3847c0444a69b65ef5110a5b536be45375ebaf9",
+    "biaotai-scan.json": "8cb1ecc50216cb3eadcd6eaa5da2d05e3b77667ab68c0af040abb4546f39f9df",
+    "selection-first-pass.json": "f1b83ed6b72324c49cec1e53371c03a04cf085904f27633421afa25107fcaa39",
+    "selection-preflight.json": "503425dc25ddc38a8e1032ca5953561323454763e600bf725008b838947439d2",
+    "selection-finalization.json": "fa6d97f90caeaa1d25610cbd4ca1a961a0714f9f50292aa3b20a096ec180f079",
+    "selection-source-correction.json": "92b3ee16f388f23aec8e2d6eb4c8b86e02dc75d83c27ae7113374930d14aa610",
+    "superseded/selection-finalization-g1.json": "768a025e0df38211d3ba6f84b75b4cbcf9cfc5029d2d36629853a0f246170c5f",
+    "superseded/selection-preflight-g1.json": "1d1c29f356b58dd0af1beccfb0ba3add6c37e971463d60404c66fcfc2d56adf1",
+    "superseded/selection-first-pass-g1.json.gz": "f758961a538064af15c7a7f8bc0ac769804c07c0761a8a9d910ca0545dd95a8f",
+    "ep56/publication-confirmations/ep56-owner-20260925.json": "3f1817069397f9bf5e5a34c125fbab030629d3d7af478059687c90574d89582b",
+    "ep56/published-calls.json": "f8d8cf5a546ebbeb424f8d3634fec0f2311ec83d416d4b8d8818c21e6ca13c8d",
+    "下週族群風向/twse-holiday-schedule.json": "7644c1a8af784c09f54670fd7413f536b13eb76c54d658058e8873d1aee32117",
+    "research-mainline-shadow-settlement.json": "7de18fa997ebda7f2c731d885b44792173ca188473ce2e6ac53da6a0c874930a",
+    "research-mainline-shadow-policy-v2.json": "d19777d657edf76452ca4d3b86215a7951ad2d5b826743d245b61d6315cfa171",
+    "frozen-calls.json": "6d0c38c99597719f9e502ada640dc5c935db2ac6a97142007102c899af408788",
+    "forecast-contracts.json": "f0b7d8f2695900f3a3dff38cbec431b847e4ca66176faaaa5e51b6e1655f8870"
+  },
+  "q1_research_issuance": {
+    "lane": "research_mainline",
+    "state": "MISSED_ISSUANCE",
+    "verified_empty": false,
+    "issuance_ref": null,
+    "process_settlement_ref": {
+      "path": "ep58/research-mainline-shadow-settlement.json",
+      "sha256": "7de18fa997ebda7f2c731d885b44792173ca188473ce2e6ac53da6a0c874930a"
+    },
+    "index_entry": {
+      "episode": "ep58",
+      "cohort_kind": "WEEKLY",
+      "sequence": 4,
+      "selection_date": "2026-09-25"
+    },
+    "scanner_main_ranking_not_public": {
+      "codes": [],
+      "note": "A3 scanner Q1 是已停用策略的研究軌跡，只留內部；不回填公開 Q1（card-format-system §4.1 榜單來源 v3）。"
+    },
+    "release_blocker": null
+  },
+  "hybrid_selection_authority": {
+    "contract_version": "research-q1-scanner-q234-v2",
+    "copy_bindings": {
+      "cover_kicker": {
+        "metric": "both_markets_advancing_share_pct",
+        "value": 39.3
+      },
+      "cover_non_q1_count": {
+        "metric": "hybrid_roster_non_q1_count",
+        "value": 5
+      },
+      "cover_q1_count": {
+        "metric": "hybrid_roster_q1_count",
+        "value": 0
+      }
+    },
+    "q1": {
+      "lane": "research_mainline",
+      "capacity": 2,
+      "stock_ids": [],
+      "cash_slots": 2,
+      "issuance_ref": null,
+      "policy_ref": {
+        "path": "data/strategy-evaluation/research-mainline-shadow-policy-v2.json",
+        "version": "research-mainline-shadow-v2",
+        "sha256": "d19777d657edf76452ca4d3b86215a7951ad2d5b826743d245b61d6315cfa171"
+      },
+      "process_settlement_ref": {
+        "path": "ep58/research-mainline-shadow-settlement.json",
+        "sha256": "7de18fa997ebda7f2c731d885b44792173ca188473ce2e6ac53da6a0c874930a"
+      }
+    },
+    "q2_q4": {
+      "lane": "formal_scanner",
+      "stock_ids_by_quadrant": {
+        "q2": [
+          "3037"
+        ],
+        "q3": [
+          "2472",
+          "4958"
+        ],
+        "q4": [
+          "6669",
+          "4749"
+        ]
+      },
+      "finalization_ref": {
+        "path": "ep58/selection-finalization.json",
+        "sha256": "fa6d97f90caeaa1d25610cbd4ca1a961a0714f9f50292aa3b20a096ec180f079"
+      }
+    }
+  },
+  "draft": false,
+  "canonical_frozen_calls_sha256": "6d0c38c99597719f9e502ada640dc5c935db2ac6a97142007102c899af408788",
+  "dates": {
+    "drafted_at": "2026-09-25T16:00:35.525Z",
+    "price_start": "2026-09-18",
+    "actual_start": "2026-09-21",
+    "as_of": "2026-09-24",
+    "selection_slot_date": "2026-09-25",
+    "prediction_start": "2026-09-29",
+    "prediction_end": "2026-10-02",
+    "prediction_sessions": [
+      "2026-09-29",
+      "2026-09-30",
+      "2026-10-01",
+      "2026-10-02"
+    ],
+    "prediction_calendar_note": "觀察窗 4 個交易日；2026-09-28(Mon) 教師節休市（TWSE holidaySchedule sha256=7644c1a8af784c09f54670fd7413f536b13eb76c54d658058e8873d1aee32117）",
+    "issued_at": "2026-09-26"
+  },
+  "score": {
+    "reveal_mode": "owner-confirmed-publication",
+    "totals_public": true,
+    "source_episode": "EP56",
+    "source_publication_proof": "owner_confirmed",
+    "publication_confirmation_ref": {
+      "path": "ep56/publication-confirmations/ep56-owner-20260925.json",
+      "sha256": "3f1817069397f9bf5e5a34c125fbab030629d3d7af478059687c90574d89582b"
+    },
+    "source_publication_proof_note": "本人提供公開貼文；Instagram embed 公開 sidecar 四張與本機四張視覺對應。publication_date 未獨立取得，維持 null；本確認不改寫 9/19 當時尚未發布的歷史紀錄。",
+    "counts": {
+      "大中": 1,
+      "中": 3,
+      "失準": 1,
+      "平手": 1
+    },
+    "baseline_counts": {
+      "大中": 1,
+      "中": 3,
+      "失準": 1,
+      "平手": 1
+    },
+    "population_count": 6,
+    "hit_count": 4,
+    "tie_count": 1,
+    "scored_denominator": 6,
+    "hit_rate_pct": 80,
+    "baseline_hit_rate_pct": 80,
+    "items": [
+      {
+        "id": "卡④-EP56-6147",
+        "stock": "6147 頎邦",
+        "verdict": "中",
+        "excess_pp": -8.5644,
+        "layer": "card",
+        "spoken_in_broadcast": false,
+        "card_evidence": "ep56/下週族群風向/EP56-下週族群風向.html",
+        "case_status": "closed",
+        "quadrant": "q2",
+        "slot": "已發動 · 追高別上",
+        "raw_return_pct": -6.768559,
+        "published_return_pct": -6.7686,
+        "metric_values": {
+          "excess_return_vs_taiex_total_return_pp": -8.5644,
+          "individual_total_return_adjusted_pct": -6.768559,
+          "monday_open_to_friday_close_return_pct": null
+        },
+        "contract_profile": "quadrants-v2.q2-no-chase@2",
+        "verdict_trace": [
+          "excess = -8.5644 pp（total_return_adjusted）",
+          "issuance contract: ep56/forecast-contracts.json#EP56-6147 → quadrants-v2.q2-no-chase@2",
+          "invalidation: 本檔契約沒有 invalidation 原子",
+          "baseline: two_stage_no_chase（2026-08-08 stage_a 作廢）→ 中"
+        ],
+        "effective_profile": "quadrants-v2.q2-no-chase@2",
+        "baseline_verdict": "中",
+        "post_result_ruling": null,
+        "effect_on_host": null,
+        "return_basis": "previous_close_to_friday_close_total_return"
+      },
+      {
+        "id": "卡④-EP56-6620",
+        "stock": "6620 漢達",
+        "verdict": "大中",
+        "excess_pp": -18.5743,
+        "layer": "card",
+        "spoken_in_broadcast": false,
+        "card_evidence": "ep56/下週族群風向/EP56-下週族群風向.html",
+        "case_status": "closed",
+        "quadrant": "q2",
+        "slot": "已發動 · 追高別上",
+        "raw_return_pct": -16.778523,
+        "published_return_pct": -16.7785,
+        "metric_values": {
+          "excess_return_vs_taiex_total_return_pp": -18.5743,
+          "individual_total_return_adjusted_pct": -16.778523,
+          "monday_open_to_friday_close_return_pct": null
+        },
+        "contract_profile": "quadrants-v2.q2-no-chase@2",
+        "verdict_trace": [
+          "excess = -18.5743 pp（total_return_adjusted）",
+          "issuance contract: ep56/forecast-contracts.json#EP56-6620 → quadrants-v2.q2-no-chase@2",
+          "invalidation: 本檔契約沒有 invalidation 原子",
+          "baseline: two_stage_no_chase（2026-08-08 stage_a 作廢）→ 中",
+          "baseline large_hit_upgrade: |excess| 18.57 >= 10pp → 大中"
+        ],
+        "effective_profile": "quadrants-v2.q2-no-chase@2",
+        "baseline_verdict": "大中",
+        "post_result_ruling": null,
+        "effect_on_host": null,
+        "return_basis": "previous_close_to_friday_close_total_return"
+      },
+      {
+        "id": "卡④-EP56-3227",
+        "stock": "3227 原相",
+        "verdict": "中",
+        "excess_pp": -3.1399,
+        "layer": "card",
+        "spoken_in_broadcast": false,
+        "card_evidence": "ep56/下週族群風向/EP56-下週族群風向.html",
+        "case_status": "closed",
+        "quadrant": "q3",
+        "slot": "雙賣，流出要避",
+        "raw_return_pct": -1.344086,
+        "published_return_pct": -1.3441,
+        "metric_values": {
+          "excess_return_vs_taiex_total_return_pp": -3.1399,
+          "individual_total_return_adjusted_pct": -1.344086,
+          "monday_open_to_friday_close_return_pct": null
+        },
+        "contract_profile": "quadrants-v2.q3-flow-out@1",
+        "verdict_trace": [
+          "excess = -3.1399 pp（total_return_adjusted）",
+          "issuance contract: ep56/forecast-contracts.json#EP56-3227 → quadrants-v2.q3-flow-out@1",
+          "invalidation: 本檔契約沒有 invalidation 原子",
+          "baseline: threshold（underperform）→ 中"
+        ],
+        "effective_profile": "quadrants-v2.q3-flow-out@1",
+        "baseline_verdict": "中",
+        "post_result_ruling": null,
+        "effect_on_host": null,
+        "return_basis": "previous_close_to_friday_close_total_return"
+      },
+      {
+        "id": "卡④-EP56-3533",
+        "stock": "3533 嘉澤",
+        "verdict": "失準",
+        "excess_pp": 4.8288,
+        "layer": "card",
+        "spoken_in_broadcast": false,
+        "card_evidence": "ep56/下週族群風向/EP56-下週族群風向.html",
+        "case_status": "closed",
+        "quadrant": "q3",
+        "slot": "雙賣，流出要避",
+        "raw_return_pct": 6.624606,
+        "published_return_pct": 6.6246,
+        "metric_values": {
+          "excess_return_vs_taiex_total_return_pp": 4.8288,
+          "individual_total_return_adjusted_pct": 6.624606,
+          "monday_open_to_friday_close_return_pct": null
+        },
+        "contract_profile": "quadrants-v2.q3-flow-out@1",
+        "verdict_trace": [
+          "excess = 4.8288 pp（total_return_adjusted）",
+          "issuance contract: ep56/forecast-contracts.json#EP56-3533 → quadrants-v2.q3-flow-out@1",
+          "invalidation: 本檔契約沒有 invalidation 原子",
+          "baseline: threshold（underperform）→ 失準"
+        ],
+        "effective_profile": "quadrants-v2.q3-flow-out@1",
+        "baseline_verdict": "失準",
+        "post_result_ruling": null,
+        "effect_on_host": null,
+        "return_basis": "previous_close_to_friday_close_total_return"
+      },
+      {
+        "id": "卡④-EP56-2472",
+        "stock": "2472 立隆電",
+        "verdict": "中",
+        "excess_pp": -0.6384,
+        "layer": "card",
+        "spoken_in_broadcast": false,
+        "card_evidence": "ep56/下週族群風向/EP56-下週族群風向.html",
+        "case_status": "closed",
+        "quadrant": "q4",
+        "slot": "看戲別當佈局",
+        "raw_return_pct": 1.157407,
+        "published_return_pct": 1.1574,
+        "metric_values": {
+          "excess_return_vs_taiex_total_return_pp": -0.6384,
+          "individual_total_return_adjusted_pct": 1.157407,
+          "monday_open_to_friday_close_return_pct": null
+        },
+        "contract_profile": "quadrants-v2.q4-divergence-avoid@3",
+        "verdict_trace": [
+          "excess = -0.6384 pp（total_return_adjusted）",
+          "issuance contract: ep56/forecast-contracts.json#EP56-2472 → quadrants-v2.q4-divergence-avoid@3",
+          "invalidation: 本檔契約沒有 invalidation 原子",
+          "baseline: individual_total_return_adjusted_pct=1.157407% → 中",
+          "baseline large_hit_upgrade: profile.large_hit_policy=none，不套用超額報酬大中升級"
+        ],
+        "effective_profile": "quadrants-v2.q4-divergence-avoid@3",
+        "baseline_verdict": "中",
+        "post_result_ruling": null,
+        "effect_on_host": null,
+        "return_basis": "previous_close_to_friday_close_total_return"
+      },
+      {
+        "id": "卡④-EP56-6274",
+        "stock": "6274 台燿",
+        "verdict": "平手",
+        "excess_pp": 7.3283,
+        "layer": "card",
+        "spoken_in_broadcast": false,
+        "card_evidence": "ep56/下週族群風向/EP56-下週族群風向.html",
+        "case_status": "closed",
+        "quadrant": "q4",
+        "slot": "看戲別當佈局",
+        "raw_return_pct": 9.124088,
+        "published_return_pct": 9.1241,
+        "metric_values": {
+          "excess_return_vs_taiex_total_return_pp": 7.3283,
+          "individual_total_return_adjusted_pct": 9.124088,
+          "monday_open_to_friday_close_return_pct": null
+        },
+        "contract_profile": "quadrants-v2.q4-divergence-avoid@3",
+        "verdict_trace": [
+          "excess = 7.3283 pp（total_return_adjusted）",
+          "issuance contract: ep56/forecast-contracts.json#EP56-6274 → quadrants-v2.q4-divergence-avoid@3",
+          "invalidation: 本檔契約沒有 invalidation 原子",
+          "baseline: individual_total_return_adjusted_pct=9.124088% → 平手",
+          "baseline large_hit_upgrade: profile.large_hit_policy=none，不套用超額報酬大中升級"
+        ],
+        "effective_profile": "quadrants-v2.q4-divergence-avoid@3",
+        "baseline_verdict": "平手",
+        "post_result_ruling": null,
+        "effect_on_host": null,
+        "return_basis": "previous_close_to_friday_close_total_return"
+      }
+    ]
+  },
+  "ranking": [
+    {
+      "code": "3037",
+      "name": "欣興",
+      "quadrant": 2,
+      "source_array": "expressed_ranking",
+      "status": "新訊號",
+      "market": "上市",
+      "industry": "電子零組件",
+      "foreign_lots": 14323.352,
+      "trust_lots": 878.647,
+      "adjusted_return_pct": 20.795107,
+      "q2_entry_class": "new"
+    },
+    {
+      "code": "2472",
+      "name": "立隆電",
+      "quadrant": 3,
+      "source_array": "flow_out_ranking",
+      "status": "流出要避",
+      "market": "上市",
+      "industry": "電子零組件",
+      "foreign_lots": -874.638,
+      "trust_lots": -824,
+      "adjusted_return_pct": 1.157407,
+      "q2_entry_class": null
+    },
+    {
+      "code": "4958",
+      "name": "臻鼎-KY",
+      "quadrant": 3,
+      "source_array": "flow_out_ranking",
+      "status": "流出要避",
+      "market": "上市",
+      "industry": "電子零組件",
+      "foreign_lots": -12082.732,
+      "trust_lots": -3621.586,
+      "adjusted_return_pct": 0.528541,
+      "q2_entry_class": null
+    },
+    {
+      "code": "6669",
+      "name": "緯穎",
+      "quadrant": 4,
+      "source_array": "divergence_ranking",
+      "status": "看戲別當佈局",
+      "market": "上市",
+      "industry": "電腦及週邊設備",
+      "foreign_lots": 1500.406,
+      "trust_lots": -3196.085,
+      "adjusted_return_pct": -1.168224,
+      "q2_entry_class": null
+    },
+    {
+      "code": "4749",
+      "name": "新應材",
+      "quadrant": 4,
+      "source_array": "divergence_ranking",
+      "status": "看戲別當佈局",
+      "market": "上櫃",
+      "industry": "半導體",
+      "foreign_lots": 399.621,
+      "trust_lots": -547.11,
+      "adjusted_return_pct": -1.754386,
+      "q2_entry_class": null
+    }
+  ],
+  "matrix": [
+    {
+      "code": "3037",
+      "name": "欣興",
+      "quadrant": 2,
+      "source_array": "expressed_ranking",
+      "status": "② 已發動",
+      "source_status": "新訊號",
+      "q1_shadow": false,
+      "scored": false,
+      "included_in_card4_ranking": true
+    },
+    {
+      "code": "2472",
+      "name": "立隆電",
+      "quadrant": 3,
+      "source_array": "flow_out_ranking",
+      "status": "③ 雙賣風險",
+      "source_status": "流出要避",
+      "q1_shadow": false,
+      "scored": false,
+      "included_in_card4_ranking": true
+    },
+    {
+      "code": "4958",
+      "name": "臻鼎-KY",
+      "quadrant": 3,
+      "source_array": "flow_out_ranking",
+      "status": "③ 雙賣風險",
+      "source_status": "流出要避",
+      "q1_shadow": false,
+      "scored": false,
+      "included_in_card4_ranking": true
+    },
+    {
+      "code": "6669",
+      "name": "緯穎",
+      "quadrant": 4,
+      "source_array": "divergence_ranking",
+      "status": "④ 法人分歧",
+      "source_status": "看戲別當佈局",
+      "q1_shadow": false,
+      "scored": false,
+      "included_in_card4_ranking": true
+    },
+    {
+      "code": "4749",
+      "name": "新應材",
+      "quadrant": 4,
+      "source_array": "divergence_ranking",
+      "status": "④ 法人分歧",
+      "source_status": "看戲別當佈局",
+      "q1_shadow": false,
+      "scored": false,
+      "included_in_card4_ranking": true
+    }
+  ],
+  "empty_quadrants": [
+    1
+  ],
+  "q4_disclosure": {
+    "requirement": "required",
+    "record_source": {
+      "quadrant": 4,
+      "join_key": "call_id",
+      "as_of": "2026-09-24",
+      "before_episode": "EP58",
+      "published_calls": [
+        "podcast/ep38/published-calls.json",
+        "podcast/ep40/published-calls.json",
+        "podcast/ep42/published-calls.json",
+        "podcast/ep44/published-calls.json",
+        "podcast/ep46/published-calls.json",
+        "podcast/ep48/published-calls.json",
+        "podcast/ep50/published-calls.json",
+        "podcast/ep52/published-calls.json",
+        "podcast/ep54/published-calls.json",
+        "podcast/ep56/published-calls.json"
+      ],
+      "verdicts": [
+        "podcast/ep38/verdicts.computed.json",
+        "podcast/ep42/verdicts.computed.json",
+        "podcast/ep44/verdicts.computed.json",
+        "podcast/ep46/verdicts.computed.json",
+        "podcast/ep48/verdicts.computed.json",
+        "podcast/ep50/verdicts.computed.json",
+        "podcast/ep52/verdicts.computed.json",
+        "podcast/ep54/verdicts.computed.json",
+        "podcast/ep56/verdicts.computed.json",
+        "podcast/ep58/verdicts.computed.json"
+      ]
+    },
+    "historical_record": {
+      "published_count": 20,
+      "opened_count": 20,
+      "pending_count": 0,
+      "tie_count": 2,
+      "effective_denominator": 18,
+      "hit_count": 12,
+      "miss_count": 6
+    },
+    "opened_pairs": [
+      {
+        "episode": "EP38",
+        "calls": [
+          {
+            "call_id": "EP38-1303",
+            "stock_id": "1303",
+            "name": "南亞",
+            "excess_pp": -13.1921,
+            "verdict": "大中"
+          },
+          {
+            "call_id": "EP38-2618",
+            "stock_id": "2618",
+            "name": "長榮航",
+            "excess_pp": -3.6017,
+            "verdict": "中"
+          }
+        ]
+      },
+      {
+        "episode": "EP40",
+        "calls": [
+          {
+            "call_id": "EP40-2880",
+            "stock_id": "2880",
+            "name": "華南金",
+            "excess_pp": 8.5332,
+            "verdict": "失準"
+          },
+          {
+            "call_id": "EP40-2892",
+            "stock_id": "2892",
+            "name": "第一金",
+            "excess_pp": 8.3051,
+            "verdict": "失準"
+          }
+        ]
+      },
+      {
+        "episode": "EP42",
+        "calls": [
+          {
+            "call_id": "EP42-1303",
+            "stock_id": "1303",
+            "name": "南亞",
+            "excess_pp": 15.2689,
+            "verdict": "失準"
+          },
+          {
+            "call_id": "EP42-2330",
+            "stock_id": "2330",
+            "name": "台積電",
+            "excess_pp": -4.8675,
+            "verdict": "中"
+          }
+        ]
+      },
+      {
+        "episode": "EP44",
+        "calls": [
+          {
+            "call_id": "EP44-4551",
+            "stock_id": "4551",
+            "name": "智伸科",
+            "excess_pp": -6.9343,
+            "verdict": "中"
+          },
+          {
+            "call_id": "EP44-5434",
+            "stock_id": "5434",
+            "name": "崇越",
+            "excess_pp": 0.7581,
+            "verdict": "中"
+          }
+        ]
+      },
+      {
+        "episode": "EP46",
+        "calls": [
+          {
+            "call_id": "EP46-3583",
+            "stock_id": "3583",
+            "name": "辛耘",
+            "excess_pp": 0.2747,
+            "verdict": "中"
+          },
+          {
+            "call_id": "EP46-6515",
+            "stock_id": "6515",
+            "name": "穎崴",
+            "excess_pp": -3.926,
+            "verdict": "中"
+          }
+        ]
+      },
+      {
+        "episode": "EP48",
+        "calls": [
+          {
+            "call_id": "EP48-2316",
+            "stock_id": "2316",
+            "name": "楠梓電",
+            "excess_pp": 0.9947,
+            "verdict": "中"
+          },
+          {
+            "call_id": "EP48-2428",
+            "stock_id": "2428",
+            "name": "興勤",
+            "excess_pp": 3.2052,
+            "verdict": "平手"
+          }
+        ]
+      },
+      {
+        "episode": "EP50",
+        "calls": [
+          {
+            "call_id": "EP50-5274",
+            "stock_id": "5274",
+            "name": "信驊",
+            "excess_pp": 11.2857,
+            "verdict": "失準"
+          },
+          {
+            "call_id": "EP50-6515",
+            "stock_id": "6515",
+            "name": "穎崴",
+            "excess_pp": 12.7135,
+            "verdict": "失準"
+          }
+        ]
+      },
+      {
+        "episode": "EP52",
+        "calls": [
+          {
+            "call_id": "EP52-3491",
+            "stock_id": "3491",
+            "name": "昇達科",
+            "excess_pp": -5.2066,
+            "verdict": "中"
+          },
+          {
+            "call_id": "EP52-6831",
+            "stock_id": "6831",
+            "name": "邁科",
+            "excess_pp": -5.5075,
+            "verdict": "中"
+          }
+        ]
+      },
+      {
+        "episode": "EP54",
+        "calls": [
+          {
+            "call_id": "EP54-3105",
+            "stock_id": "3105",
+            "name": "穩懋",
+            "excess_pp": 12.0015,
+            "verdict": "失準"
+          },
+          {
+            "call_id": "EP54-3406",
+            "stock_id": "3406",
+            "name": "玉晶光",
+            "excess_pp": -10.5861,
+            "verdict": "中"
+          }
+        ]
+      },
+      {
+        "episode": "EP56",
+        "calls": [
+          {
+            "call_id": "EP56-2472",
+            "stock_id": "2472",
+            "name": "立隆電",
+            "excess_pp": -0.6384,
+            "verdict": "中"
+          },
+          {
+            "call_id": "EP56-6274",
+            "stock_id": "6274",
+            "name": "台燿",
+            "excess_pp": 7.3283,
+            "verdict": "平手"
+          }
+        ]
+      }
+    ],
+    "card_copy": "④ 歷史 20 筆：12 中、2 平手、6 失準。"
+  },
+  "company_profile_provenance": {
+    "source_mode": "replay_pinned_intake",
+    "source_identity_sha256": "9372253e08f6c3ec194e082ce7dd66b12bff3d37d8513beb803ae198467ccc7c",
+    "note": "當日官方公司基本資料；公開卡標明價格與籌碼截至日。"
+  }
+}

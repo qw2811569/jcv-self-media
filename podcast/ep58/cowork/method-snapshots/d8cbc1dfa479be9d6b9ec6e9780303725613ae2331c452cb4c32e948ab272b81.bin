@@ -1,0 +1,226 @@
+# 韭菜之聲·單集製作框架
+> 這是週三型與週五型的共同總覽。研究判準見 `editorial-method.md`，細部指令與 gates 見 `EPISODE-PLAYBOOK.md`；本檔負責回答「先做什麼、什麼真的要等、兩種集型差在哪」。
+
+## 節目承諾
+
+《韭菜之聲》不跟日更節目比誰更快念完收盤數字。每集要交付四件事：
+
+1. 市場還沒完全反映的端倪。
+2. 事件往產業鏈下一層傳時，誰會開始忙、誰只是新聞主角。
+3. 同一筆資金為什麼選 A，不選同業 B、事件主角 C 或現金。
+4. 可驗證的時間、反證，以及上次公開主張有沒有說中。
+
+第一段只提供理解主張所需的市場劇本；第二段交付研究與預判；第三段交代主持人真實動作。節目價值不是「今天漲所以看多」，而是有證據、敢排序、可被開獎。
+
+## 一條共同關鍵路徑
+
+```text
+集數／集型與前集債務
+  → 程式背景廣搜
+  → 主筆研究包（三項觀點依據見 editorial-method）
+  → Code 雙方反證，主筆回覆並選 editorial thesis
+  → 主筆廣播稿＋標題敘述；例行 audience 同輪處理
+  → Codex 驗收接 research／rundown／draft
+  → recording-ready
+  → 錄音
+  → 音檔／逐字稿／Notion／shorts；圖卡可從同批 raw 平行做
+  → final handoff
+  → 經使用者授權後發布、驗證與記帳
+```
+
+EP53 起依 `cowork-workflow.md` 固定交接；主筆身分依該檔開頭：2026-09-18(Fri) 起週五、2026-09-23(Wed) 起週三為本機 Claude Code CLI，Cowork 雲端排程只讀回報、不寫稿。錄音關鍵路徑到 `draft.md` 為止；標題敘述隨主筆稿一起交，圖卡可與研究平行做，兩者尚待修也不能延後錄音。shorts、最終逐字稿與 Notion 最終頁面在真實音檔後製作；實錄臨場改變內容時，再校正標題與圖卡。
+
+## 共同時序
+
+| 時點 | 工作 | 產物／完成定義 |
+|---|---|---|
+| T−1 | 核對 registry、Ledger、上 1–2 集實際逐字稿、上一個同型集與未回收主張 | `target_episode`、`slot_type`、`必回收／留別段／禁止重複` |
+| T−1 | 程式廣搜市場、法說、公告、事件與舊 calls，以 `editorial-intake.preclose.json` 凍結事前候選底 | raw、真實日期與來源；排名不是結論 |
+| 錄音日 | 程式更新 delta；主筆研究，Codex／Claude Code 各做短反證，同一 review 收斂 | 研究包、兩份反證 memo、`editorial-debate.md`、`editorial-thesis.md` |
+| thesis 後 | 主筆把主張翻成三段節目及標題敘述，例行 audience 同輪處理；Codex 驗收接 canonical | `audience-brief.json`、`research.md`、`rundown.md`、`draft.md`；標題不擋錄音 |
+| 錄音前 | 兩模型／主寫者做人眼敵意檢查：是否只是漲跌重述、是否有同業與資金替代、是否小數／術語過量；機器另驗檔案、順序、memo 篇幅範圍與段落切分 | 人眼確認主張沒有被寫軟，且 `check-recording-ready` READY；主持人可直接錄 |
+| 錄音後 | 綁音檔、校正逐字稿、依實錄校正標題敘述、Notion 與視覺／短影音 | release artifacts 與 final handoff PASS |
+| 發布後 | 查公開證據、替已凍結 calls 蓋章、回收錯誤與更新 Ledger | generated、published、verified 三種狀態分開回報 |
+
+## 錄音現場停止點（EP51 起，EP55+ 依 2026-09-12 免責裁示調整）
+
+`recording-ready` 只能守稿，守不到主持人臨場加講；錄音現場再用四個很短的停止點：
+
+1. **開場固定招呼語＋直接進主命題，不設秒數硬上限。** 生活開場留本人臨場決定，但不能讓影集、活動或製作心得把股票答案無限拖延；判定不明就人工聽開頭。
+2. **講成對聽眾的資產配置指令，就停下重說。** 「大家可以提高股票部位、把現金往下」改成可驗的市場條件，或只講「我自己的部位會怎麼做」；`你／大家` 只留中性問題。
+3. **第一次說「N 檔／N 家」就同段具名。** `script-focus-contract.json` 先守 draft；臨場新增集合仍要立即列完，否則連空殼數字一起刪掉。
+4. **同一催化劑第二次出現前，先問是不是新用途。** 第一次完整講機制與撤回條件；後面只有在新增持倉決策、事件時間或開獎結果時才能再提。只是重講同一需求或門檻就跳過。
+
+EP55 起口播不念免責聲明，免責只留 Podcast 節目描述（2026-09-12 本人裁示，見 `owner-rulings.jsonl` R033）；EP54 與更早已錄稿不回改。錄完、離開錄音狀態前先快聽開頭 90 秒與最後 45 秒，再搜尋一次核心事件名、`大家可以`／`你可以`／`關注一下`／`留意`／`資金部位`／`現金`。若踩到上面四項，當場決定重錄或留下具名錄後更正；不得等逐字稿、圖卡都做完才發現。
+
+## 什麼真的要等收盤
+
+| 項目 | 週三 | 週五 |
+|---|---|---|
+| 最新完整交易日 | 足夠；明說 as-of | 第一段足夠；正式開獎另見下一列 |
+| 當日收盤價／OHLC | 預設不等；只有會翻轉 thesis、排序或反證才補 | 要等觀察窗結束後的期末價格／必要 OHLC，供逐條開獎 |
+| 當日 T86／17:15 refresh／六點資料 | 不等 | 不等；只供錄後資料與卡片，除非它真的翻轉主張 |
+| 完整族群榜、卡片、freeze、contracts | 不等 | 不等；全部屬錄後 release lane |
+
+原則不是「永遠不用今天資料」，而是今天資料只有在會改變結論時才有資格拖動稿件。
+
+若開工時已錯過收盤前窗，不回填假 preclose。播出日 15:01 後改用 `editorial-intake.late-start.json`：候選底、產業籃子與事前主張仍取 air date 之前、本週最新已完整交易日，並固定明列「無 preclose→postclose 差分」、「選擇時點帶後見性」與 `air_date_market_session_intentionally_excluded`。標準 preclose＋postclose 與 late-start 互斥，不得混用或用人工 waiver 洗成同一種 provenance。
+
+當日收盤資料不是整包禁用。若 `recording-market-pack.json` 已通過 recording profile，第一段可只把大盤廣度更新到 air date 收盤；口播在同一句講 air-date 收盤與廣度比例，另交代產業／族群籃子仍停在哪個 frozen 日期，不講內部查詢流程。沒有 opt-in 時仍說 frozen exact as-of 與不含 air date；有 opt-in 時，pack 缺失、日期／集數不符、廣度比例不符或把口徑擴張成「所有市場資料到今天」都直接 BLOCKED。
+
+程式排程的現行規則見 `cowork-workflow.md`；2026-09-08／09-09 的歷史驗收見 `review/cowork-workflow-acceptance-2026-09-08-09.md`，不能當成本輪完成證據。T−1 preclose 保留原件，當日更新另外寫 delta；研究原料與圖卡 rendering 分開驗收，不把圖卡 PASS 當作研究已完成。
+
+## 週三型：中場研究更新
+
+### 產業地圖系列進度（EP51 起）
+
+產業教材仍以 `產業地圖/data/chains/*.json` 為唯一內容權威；跨集只留一份薄總表 `data/industry-map-series-state.json`，不複製公司、產業鏈或行情資料。週三開工、資料更新、錄前與發布後都使用同一支工具：
+
+```bash
+node tools/prepare-industry-map-week.mjs --status --episode auto
+node tools/prepare-industry-map-week.mjs --prepare --episode auto --write
+node tools/prepare-industry-map-week.mjs --check --episode ep<N>
+node tools/prepare-industry-map-week.mjs --finalize --episode ep<N> --outcome covered --transcript ep<N>/<actual> --anchor '<實際口播字串>' --write
+```
+
+`--prepare` 只重用 stable chain SHA，並刷新當集 market pack、sector board、雙模型研究與稿件 SHA；不因每週開工重抓整套產業研究。前一筆仍是 `prepared` 時，下一個週三不得猜它已講完。只有 registry 已驗 `published`、actual transcript SHA 與 anchor 都成立才算 `covered`；draft 或 rundown 不算。`check-recording-ready` 已自動執行 `--check`，缺本週動能、最不利證據、觀點修正、checkpoint 或 invalidation 都會 BLOCK；Friday 完全不受影響。
+
+### 節目任務
+
+週三回答「這一週走到中間，哪個原判斷正在被證實或推翻？下一個尚未被充分反映的傳導在哪？」不是替全部股票做一次績效播報。
+
+### 三段內容
+
+產業地圖是第二段的新主題，不取代週三固定單元。固定順序是：第一段「大盤週報＋本週族群榜」、第二段「每週對帳單＋本週主題」、第三段「持倉動作」；EP51 起錄音 gate 會檢查前兩個固定名稱是否真的出現在對應口播段落。
+
+1. **大盤週報｜市場劇本與本週族群榜，依內容估時，無三分鐘硬上限**
+   - 最多三個必要數字。
+   - 沒有主張相關的結構變化時，只留一句市場答案與驗證點，不硬點股票。
+   - 只有市場結構本身是 thesis 證據時才延長，點 2–4 檔具名代表股與具體子產業角色。
+   - 只講它如何改變本集主張及下一個驗證點。
+
+2. **追蹤清單對帳＋本集主張，核心段**
+   - 追蹤清單是舊主張的問責池，不是新機會池，也不是假設持有的投資組合。
+   - 先做中場更新，不正式計分或結清；挑 2–3 個最有教學價值的案例。
+   - 新主張必須來自全市場／事件研究，包含產業鏈下一層、同業比較、首選、資金替代與反證。
+
+3. **持倉動作**
+   - 沒有買賣：一句「這週沒有買賣」即可。
+   - 只有買進：標的＋一句核心理由；與主 thesis 無關不展開。
+   - 有賣出：深入講觸發條件、原判斷哪裡錯、資金移去哪；報酬用聽得懂的約數。
+
+### 週三完成線
+
+最新完整交易日已能支撐 thesis 就可以錄。每週對帳單使用它自己的週二到週二完整窗口，可在錄音日前先做；不必為了等週三六點資料拖住整集。
+
+### 每週對帳單自動出圖
+
+EP53 起，同一個 Mac `post-close-trigger.sh` 在**週二 18:30** 先產對帳單、再備週三原料，**20:30** 重驗／補跑。完整日期窗、除權息與官方來源通過後才畫固定 1080×1920 長卡；不等待稿件、音檔或 Cowork。
+
+2026-09-08(Tue) 已安裝並以 `launchctl kickstart` 驗過既有卡重驗；首次自然定時觸發仍待下個週二觀測。從零出卡與缺圖補件已由真 CLI 實跑，詳見 [本次驗收](review/weekly-scorecard-automation-2026-09-08.md)。
+
+- 固定查看入口：[`每週對帳單.html`](每週對帳單.html)。原圖保留在 `ep<N>/每週對帳單/`，每期交付紀錄為 `ep<N>/weekly-scorecard-delivery.json`。
+- 單一補跑命令：在 self-media repo 執行 `npm run scorecard:prepare`；只讀檢查為 `npm run scorecard:check`。只准產 active 週三集的週二到週二完整窗，未齊／錯日會留下 BLOCKED。
+- 週三人工補跑只補畫已存在的完整 raw，缺原料由當日盤後 producer 收集。執行中不要刪除 `.tmp/weekly-scorecard/` 的鎖檔；OS 會在程序結束時釋放鎖，無需人工解鎖。
+- 重試沿用已驗 raw；中斷的完整批次可接續，缺 JPG 可以補圖。已交付資料或既有圖片內容改動則停下保留原件；不自動覆寫、不重算成績。暫存完整批次只留到交付成功，之後自動清除。
+- `.tmp/weekly-scorecard/last-attempt.json` 記本輪是否成功，`latest.json` 記目前交付／失敗狀態。出卡和 preclose 各自驗證，一邊完成不冒充另一邊完成；Mac 桌面有完成或失敗通知。
+- `CARD_READY` 是資料、HTML 與 JPG 的機械驗收；社群上架仍走圖卡互審。追蹤報酬與真實持倉分開，交易只承接本人揭露。本條不代表 IG／Notion 已自動發布，也不宣稱週三會自動補圖。
+
+排程與節假日的當次成功以實際紀錄為準；Mac 需可執行且能取得完整官方資料。週三／週五 16:30、18:30 的研究寫稿窗口自 2026-09-18 起由本機 author runner 承接；Cowork 雲端排程只讀回報。
+
+## 週五型：正式開獎與下週預判
+
+### 節目任務
+
+週五回答「上次公開說法結果如何？扣掉大盤後還成立嗎？下週最值得押哪一條傳導，又該避開什麼？」
+
+### 三段內容
+
+1. **大盤週報｜市場劇本＋必要行事曆，依內容估時，無三分鐘硬上限**
+   - 只留會改變下週風險或 thesis 的市場結構。
+   - 法說、除權息、財報與國際事件先廣搜，口播只挑有投資含義者；不報活動清單。
+
+2. **全部舊 calls 正式開獎＋下週可反駁預判，核心段**
+   - 上次公開股票 calls 與事件 register 分別逐條驗收、口播整合成同一段；失準也講，不能只選贏家。事件母體讀 register，不讀圖卡精選槽位。
+   - 事件只在錄音 cutoff 前已發生且已有可驗結果時，才能算進「上週開獎／消息後來呢」的已發生組。尚未公布的事件保留在 `event-forward-register.json`，最多口播成下一關；若同一輪播需保留，必須放在 `section=preview`、頁籤與 box 都寫「待驗收」，且不得算入「已發生」件數。
+   - 正式結果用觀察窗結束後的期末價格／OHLC與原判定尺；不需要等 T86。
+   - 下週預判必須具名排序：首選、同業／事件主角比較、資金替代、驗證期與反證。
+   - 沒有足夠優勢時可以明講「這週先不做」，不能為了湊榜硬選。
+
+3. **持倉動作**
+   - 規則同週三；賣出與 thesis 衝突時優先深講，沒有交易就一句收掉。
+
+### 週五完成線
+
+週五唯一正常等待的是「正式開獎觀察窗是否已結束」。15:01 後補必要價格與路徑資料、重算 verdict；通過後即可錄。完整 T86、下週榜卡、forecast contracts 與發布 receipts 在錄後完成。
+
+若節目研究主線與錄後四象限榜是兩套獨立 calls，公開 caption／描述必須直接說兩邊「分開開獎、各算各的成績」，不能只把拆帳留在內部 brief；也不能為了解釋分流，把選股門檻或評分公式公開出去。
+
+### 研究主線埋伏股（EP50 pilot，EP52 起必備）
+
+這是正式選股 issuance 的獨立審查，不是再開第二份節目研究；節目主筆分工不改它的計分或事前凍結規則。
+
+埋伏股的選股引擎是獨立的 `research-mainline-shadow-v1`；唯一優化目標是提高下一週個股報酬超過 10% 的事前命中率，四象限只是對觀眾的呈現。當集已驗證、已凍結的 research-mainline STOCK calls exact 供給 Q1，空席以現金表示；Q2、Q3、Q4 仍由 formal scanner 供給。舊 A3／A2 Q1 籌碼策略不再擁有埋伏股提名權，也不得補人。每個週五批次先建立候選池：掃次週上市櫃 MOPS 場次，再沿供應鏈補同層 peer；候選池至少兩檔、至少一檔完整深挖，且不能虛稱已窮盡全市場。接著凍結 Codex、Claude 兩份獨立研究再互審；issuance 必須以 SHA 分別釘住候選池與三份審查檔，入選股也必須已列在候選池的 `deep_dive_stock_ids`。候選必須同時通過供應鏈位置、預期差、下週催化與同層比較，並回答為何它比同業與現金更可能跨過 10%；證據不足就少選或正式留現金。籌碼只作否決與風險揭露，單週最多兩檔、可以正式空手，前週漲逾 3% 的動能股不得進埋伏股 issuance。
+
+正式週固定用次週一官方開盤價進場、同週五官方收盤價開獎；不能用前週五收盤、盤中價或人工填值替代。週五 runner 必須先執行 `settle-research-mainline.mjs <reveal-episode> --write`，再進 checker 與 verdict 計算；已登錄 cohort 缺官方證據就整段 BLOCK，不能繞過 producer。`research-mainline-shadow-settlement.json` 必須以 SHA 釘住開獎集的 `reveal-daily.json`，checker 會重播其 content-addressed 官方原始資料，再逐檔核對 Monday `open` 與 Friday `close`；原始資料、交易日或任一價格缺漏就記 `VOID_SOURCE`／`VOID_CALENDAR`，不得 fallback。每四個連續 `WEEKLY` sequence 固定回顧一次，漏發、休市或來源作廢也要進流程檢討，不能跳過輸家湊漂亮樣本；勝率固定為 `(大中 + 中) / 所有股票 call`，平手仍留在分母。第 5 週發行前若缺前四週 review receipt，release 必須 BLOCK；修規則只能建立新版本並向後生效。EP50 僅是 2026-08-30(Sun) 凍結的 weekend pilot，不計正式四週時鐘。
+
+## 人與程式的分界
+
+| 角色 | 責任 | 不得做 |
+|---|---|---|
+| 程式／API | 廣搜、去重、計算、日期與來源存證、異常提示 | 用排名或分類替節目下結論 |
+| 主筆（現行為本機 Claude Code CLI） | 依三項觀點來源主筆研究、稿、標題與敘述，回覆反證 | 把排名當答案、把兩份 memo 全塞入稿 |
+| Codex＋Claude Code | 維護收料程式、讀原件做實質反證、同批 raw 平行圖卡 | 替主筆預選結論、另寫競爭主稿 |
+| Claude Cowork | 雲端排程只讀回報 | 取 guard、寫 staged／review／inbox 或呼叫主筆流程 |
+| 奎叔 | 拍板公開 call、補持倉真實動作與錄音 | 被迫替模型第一次提出「有戲在哪」 |
+| 額外 reviewer | hostile QA、語感或數據複核 | 重新成為前置單點或延後錄音 |
+
+EP53 起有固定主筆：原為 Cowork（歷史分工），2026-09-18(Fri) 起週五、2026-09-23(Wed) 起週三改由本機 Claude Code CLI，見 `cowork-workflow.md` 開頭；Code 雙方有完整研究與推論責任，用於反證、自我檢討與圖卡。日常資料產製由程式承擔，不逐集人工重建研究庫。
+
+## 錄前與錄後檔案
+
+### 錄前必須
+
+```text
+research-codex.md
+research-claude.md
+editorial-debate.md
+editorial-thesis.md
+audience-brief.json
+research.md
+rundown.md
+draft.md
+```
+
+EP51 起再加 `script-focus-contract.json`：每個「N 檔」數字集合必須綁定成員，第一次口播就在同一語意段展開；每個核心主題的每種角色最多一段，且要有專屬新資訊錨點。contract 必須綁 current `draft.md` SHA，改稿後未重審就不得錄音。
+
+週五另需正式開獎的 `reveal-scan-contract.json`、`reveal-daily.json`、`verdicts.computed.json`，以及事件生命週期的 `event-review-verdicts.json`／`event-forward-register.json`。週三沒有盤後 producer 前置。
+
+EP50 pilot 若已在 research-mainline index 登記 issuance，卡片必須同步走 hybrid Q1；不得略過 authority 退回舊空榜。EP52 起，每個週五 release 另需 `research-mainline-shadow-issuance.json`，並通過獨立 research-mainline checker；缺檔不是「本週無推薦」，而是漏發。空手必須以合格的 `CASH` decision 留下淘汰理由。
+
+EP50 起兩型都必須有一個 current intake 候選底：正常路徑用 preclose；週五若用 preclose，錄前再必須有 postclose delta。錯過窗的週三／週五可用 late-start 取代整組，由 `check-recording-ready` 根據實際 artifact 自動選 checker，不需要主持人手動選 gate。
+
+`check-recording-ready` 只能證明檔案存在、mtime 順序、memo 最低／最高篇幅、稿件 lint、第一段字數、數字集合具名與主題角色不重複等機械條件；它不能證明兩份研究真的獨立，也不能判斷傳導、同業比較或預判是否有洞察。這些仍須由兩模型的實際分開派工、互審與主寫者拍板負責。
+
+### 錄後才必須
+
+```text
+錄音 binding／清理版音檔
+最終逐字稿與 SRT
+title-and-description.md（依實錄校正的最終版；初稿隨主筆廣播稿交付）
+Notion 最終頁面
+圖卡、shorts 與 visual signoff
+published-calls／forecast contracts／release receipts
+final handoff 與 Ledger
+```
+
+主持人臨時要在 Notion 看口播稿時，可在 `recording-ready` 後先做一次窄幅 draft sync；每次都先 fetch 正確頁、更新指定區塊、再 fetch 驗證。這不代表標題、卡片或最終逐字稿已完成。
+
+## 狀態回報
+
+- `DRAFT READY`：口播稿可錄，尚未錄音。
+- `RECORDED`：音檔已穩定上傳並完成 binding 驗證。
+- `HANDOFF READY`：本地 release artifacts 與 final gates 已齊。
+- `PUBLISHED VERIFIED`：經使用者授權發布，且外部頁面／音檔／卡片已讀回驗證。
+
+不得用 renderer PASS、Notion 已更新或本地檔存在，冒充整集已發布。

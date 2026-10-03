@@ -1,0 +1,11 @@
+{
+  "schema_version": "podcast-source-freeze/v1",
+  "episode": "ep58",
+  "air_date": "2026-09-25",
+  "brief_research_sha256": "0eb8796b510c568eff4d8e676ca91f4e6dd6a0e22723fbf95ae71aef404f91df",
+  "created_at": "2026-09-25T06:09:12Z",
+  "created_by": "codex-recovery",
+  "window": "manual",
+  "attempt": 1,
+  "note": "本輪繞過 author runner 直接由本機 Claude Code 主筆，Codex 在 writing prepare 前補存已驗 research brief 所綁的 15 份方法原件；不是主筆消費 brief 前已建立的收據。"
+}
