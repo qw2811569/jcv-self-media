@@ -67,10 +67,10 @@ export function q2BaselineError(baseline, selectionDay) {
   }
   if (baseline.source_selection_week_end_label !== label) return 'q2_entry_baseline source date label 與日期不一致'
   for (const field of ['source_episode', 'source_published_calls_path', 'source_scan_path']) {
-    if (typeof baseline[field] !== 'string' || !baseline[field]) return `q2_entry_baseline ${field} 必須是非空字串`
+    if (typeof baseline[field] !== 'string' || !baseline[field]) return `q2_entry_baseline 缺正式 published calls／source scan provenance（${field} 必須是非空字串）`
   }
   for (const field of ['source_published_calls_sha256', 'source_scan_sha256']) {
-    if (typeof baseline[field] !== 'string' || !/^[0-9a-f]{64}$/.test(baseline[field])) return `q2_entry_baseline ${field} 不合法`
+    if (typeof baseline[field] !== 'string' || !/^[0-9a-f]{64}$/.test(baseline[field])) return `q2_entry_baseline 缺正式 published calls／source scan provenance（${field} 不合法）`
   }
   return q2PublicationProvenanceError(baseline, selectionDay)
 }
