@@ -3202,6 +3202,17 @@ test('EP62：上一個週五沒有實錄或沒發布就照實 absent，不拿週
   assert.throws(() => methodBuild(fixture, 'fri', 'research'), /上一個週五身分不一致：parent_published_calls=ep49\/published-calls\.json，resolver=ep50/u)
 })
 
+test('EP62：resolver 判不出唯一的上一個週五（同一天兩集、沒有更早的週五）時，開獎母體身分無從核對，擋下', t => {
+  const fixture = parentFridayFixture(t)
+  rewriteFixtureJson(fixture, 'episode-registry.json', registry => {
+    registry.episodes.ep49 = { ...registry.episodes.ep50, episode: 49, previous_published_episode: 'ep48' }
+  })
+  assert.throws(() => methodBuild(fixture, 'fri', 'research'),
+    /上一個週五無法唯一判定（prior_friday_ambiguous），parent_published_calls=ep50\/published-calls\.json 的身分無法核對/u)
+  rewriteFixtureJson(fixture, 'episode-registry.json', registry => { delete registry.episodes.ep49; delete registry.episodes.ep50 })
+  assert.throws(() => methodBuild(fixture, 'fri', 'research'), /上一個週五無法唯一判定（no_prior_friday）/u)
+})
+
 test('EP58 已消費 brief 用當集方法快照續做 research/writing，行情來源仍嚴格驗', t => {
   const fixture = methodFriFixture(t, 58)
   const ep = fixture.episodeArg

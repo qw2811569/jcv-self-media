@@ -1949,10 +1949,16 @@ export function buildCoworkBrief({
       : parentFridayTranscriptDisposition(root, contract, producerOf)) : null)
   const slotInputs = slotInputPaths(root, contract, { makeReceipt, missingHintFor, trackingUniverseAuthority, phase })
   // 開獎母體（verdicts.parent_population）與開獎實錄必須是同一個上一個週五，不能各自解出不同集。
+  // resolver 判不出唯一的上一個週五（同一天兩集、沒有更早的週五）時，開獎母體的身分也無從核對，一樣擋下。
   const parentFriday = inputDispositions.parent_friday_transcript
   const parentCalls = slotInputs.pathPairs.find(([role]) => role === 'parent_published_calls')?.[1]
-  if (parentFriday?.episode && parentCalls && !parentCalls.startsWith(`${parentFriday.episode}/`)) {
-    fail(`上一個週五身分不一致：parent_published_calls=${parentCalls}，resolver=${parentFriday.episode}`)
+  if (parentFriday && parentCalls) {
+    if (!parentFriday.episode) {
+      fail(`上一個週五無法唯一判定（${parentFriday.reason}），parent_published_calls=${parentCalls} 的身分無法核對`)
+    }
+    if (!parentCalls.startsWith(`${parentFriday.episode}/`)) {
+      fail(`上一個週五身分不一致：parent_published_calls=${parentCalls}，resolver=${parentFriday.episode}`)
+    }
   }
   const priorTranscript = selectPriorTranscriptPath({ root, contract, frozenMethods })
   // Writing resume 也重驗同一份 current intake，時間戳只是前次 prepare 的紀錄。
