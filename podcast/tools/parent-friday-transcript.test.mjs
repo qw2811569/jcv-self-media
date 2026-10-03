@@ -92,69 +92,40 @@ test('schema 實際驗證：四種形狀可過；亂標 consumable、缺 sha256�
   assert.ok(schema.definitions.fridayInputDispositions.properties.parent_friday_transcript)
 })
 
-// 補上、改掉或刪掉上週五的實錄候選會改變 prepare 結果，續接指紋要跟著變；製作備註等非候選檔不能改變指紋，
-// 否則每集有限的續接額度會被沒修好的重試耗光，真正的修復反而被擋（Codex R19）。
-test('續接指紋：上週五資料夾的實錄候選出現或被改就變；製作備註、symlink 不改指紋', (t) => {
+// 續接指紋只管寫稿 prepare；寫稿一定先研究凍結、再沿用研究 brief 記的那一筆，不重挑上一個週五資料夾。
+// 所以資料夾怎麼改都修不好失敗的寫稿 prepare，不能改變指紋——否則每集有限的續接額度會被沒修好的重試耗光，
+// 真正的修復反而被擋（Codex R19：製作備註；R20：已有高層實錄時的低層 ASR）。
+test('續接指紋：上一個週五資料夾的候選、低層 ASR、明文選定、備註、symlink 都不改變指紋', (t) => {
   const dir = fixture(t, { ep60: friday(60, '2026-10-02') })
   fs.mkdirSync(path.join(dir, 'ep60'))
   const digest = () => authorPrepareDigest({ podcastDir: dir, episode: 'ep62' })
   const base = digest()
+  write(dir, 'ep60/EP60.txt', '最高層實錄')
+  write(dir, 'ep60/ep60-逐字稿.md', '第三層')
+  write(dir, 'ep60/ep60-sidecar.txt', '低層 ASR v1')
   write(dir, 'ep60/production-notes.md', 'ASR 標點 QA v1')
-  write(dir, 'ep60/notes.txt', '剪輯備註')
-  fs.symlinkSync(path.join(dir, 'tools', 'x.mjs'), path.join(dir, 'ep60', 'ep60-逐字稿.md'))
-  assert.equal(digest().sha256, base.sha256, '非候選檔與 symlink 不是 prepare 輸入')
-  fs.rmSync(path.join(dir, 'ep60', 'ep60-逐字稿.md'))
-  write(dir, 'ep60/ep60-逐字稿.md', '上週五')
-  const added = digest()
-  assert.notEqual(added.sha256, base.sha256)
-  assert.ok('ep60/ep60-逐字稿.md' in added.inputs)
-  for (const note of ['ep60/production-notes.md', 'ep60/notes.txt']) assert.equal(note in added.inputs, false, note)
-  write(dir, 'ep60/production-notes.md', 'ASR 標點 QA v2')
-  assert.equal(digest().sha256, added.sha256)
-  write(dir, 'ep60/ep60-逐字稿.md', '上週五（校對後）')
-  assert.notEqual(digest().sha256, added.sha256)
-  write(dir, 'ep60/ep60.mlx-turbo.txt', '第二份候選')
-  assert.ok('ep60/ep60.mlx-turbo.txt' in digest().inputs, '多一份同層候選會讓 build 判紅，指紋要看得到')
+  fs.symlinkSync(path.join(dir, 'tools', 'x.mjs'), path.join(dir, 'ep60', 'ep60.逐字稿.txt'))
+  assert.equal(digest().sha256, base.sha256)
+  write(dir, 'ep60/ep60-sidecar.txt', '低層 ASR v2')
+  write(dir, 'ep60/EP60.txt', '最高層實錄（改）')
+  selectTranscript({ podcastDir: dir, episode: 'ep60', path: 'ep60/EP60.txt',
+    sha256: crypto.createHash('sha256').update('最高層實錄（改）').digest('hex'), reason: 'fixture', selectedBy: 'test' })
+  const after = digest()
+  assert.equal(after.sha256, base.sha256)
+  assert.deepEqual(Object.keys(after.inputs).filter(key => key.startsWith('ep60/')), ['ep60/event-forward-register.json'],
+    '上一個週五資料夾只剩事件檔（開獎登記本來就是輸入）')
 })
 
-test('續接指紋：builder 不綁上週五實錄的集（週三、EP61 以前的週五）不收那些候選', (t) => {
-  const dir = fixture(t, { ep60: friday(60, '2026-10-02'), ep58: friday(58, '2026-09-25'),
-    ep59: { episode: 59, air_date: '2026-09-30', slot_type: 'wed', status: 'published' },
-    ep61: { episode: 61, air_date: '2026-10-07', slot_type: 'wed', status: 'in_production' } })
-  write(dir, 'ep58/ep58-逐字稿.md', 'EP58')
-  write(dir, 'ep60/ep60-逐字稿.md', 'EP60')
-  for (const [episode, candidate] of [['ep61', 'ep60/ep60-逐字稿.md'], ['ep60', 'ep58/ep58-逐字稿.md']]) {
-    const digest = authorPrepareDigest({ podcastDir: dir, episode })
-    assert.equal(candidate in digest.inputs, false, `${episode} 不收 ${candidate}`)
-  }
-  assert.ok('ep60/ep60-逐字稿.md' in authorPrepareDigest({ podcastDir: dir, episode: 'ep62' }).inputs, '對照：EP62 週五要收')
-})
-
-// D2：沒凍結時，「尚未明文選定」被擋後補上選定是真正的修復，指紋要變；研究 brief 凍結後寫稿沿用研究那一筆，
-// 上週五資料夾的候選或選定再怎麼變都不改 prepare 結果，指紋不能變（否則又是無關改動耗續接額度）。
-test('續接指紋（D2）：沒凍結時補上明文選定會改變；研究凍結後上週五資料夾的改動不改變', (t) => {
+test('續接指紋：研究 brief 綁定的上週五實錄 bytes 被改就變，改回原 bytes 指紋也回到原值', (t) => {
   const dir = fixture(t, { ep60: friday(60, '2026-10-02') })
-  write(dir, 'ep60/ep60-逐字稿.md', '上週五')
-  const digest = () => authorPrepareDigest({ podcastDir: dir, episode: 'ep62' })
-  const unselected = digest()
-  // 沒選定時逐字稿收據只影響錯誤訊息裡的 review_status，仍是擋下，不算修復。
-  write(dir, 'ep60/transcript-receipt.json', '{"draft":true}')
-  assert.equal(digest().sha256, unselected.sha256)
-  fs.rmSync(path.join(dir, 'ep60/transcript-receipt.json'))
-  selectTranscript({ podcastDir: dir, episode: 'ep60', path: 'ep60/ep60-逐字稿.md',
-    sha256: crypto.createHash('sha256').update('上週五').digest('hex'), reason: 'fixture', selectedBy: 'test' })
-  const selected = digest()
-  assert.notEqual(selected.sha256, unselected.sha256)
-  assert.ok('ep60/transcript-authority.json' in selected.inputs && 'ep60/transcript-selection.g1.json' in selected.inputs)
-  // 研究 brief 記下那一筆（有件）後凍結：只有那份實錄的 bytes 還會改變結果（被改會擋、改回才修好）。
+  writeSelected(dir, 'ep60/ep60-逐字稿.md', '上週五')
   write(dir, 'ep62/cowork/brief.research.json', JSON.stringify({ input_dispositions: { parent_friday_transcript: dispositionOf(dir) } }))
   write(dir, 'ep62/cowork/source-freeze.json', '{}')
-  const frozen = digest()
-  write(dir, 'ep60/ep60.mlx-turbo.txt', '凍結後才出現的候選')
-  write(dir, 'ep60/production-notes.md', '備註')
-  assert.equal(digest().sha256, frozen.sha256, '凍結後寫稿不重挑：新候選、備註都不是 prepare 輸入')
-  assert.deepEqual(Object.keys(frozen.inputs).filter(key => key.startsWith('ep60/') && key !== 'ep60/event-forward-register.json'),
-    ['ep60/ep60-逐字稿.md'])
+  const digest = () => authorPrepareDigest({ podcastDir: dir, episode: 'ep62' })
+  const bound = digest()
+  assert.ok('ep60/ep60-逐字稿.md' in bound.inputs)
   write(dir, 'ep60/ep60-逐字稿.md', '上週五（凍結後被改）')
-  assert.notEqual(digest().sha256, frozen.sha256, '研究綁定的那份 bytes 被改仍要看得到')
+  assert.notEqual(digest().sha256, bound.sha256, '凍結檢查會擋，指紋要看得到')
+  write(dir, 'ep60/ep60-逐字稿.md', '上週五')
+  assert.equal(digest().sha256, bound.sha256, '改回原 bytes＝修好，指紋回到原值')
 })

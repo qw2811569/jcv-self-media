@@ -1401,23 +1401,39 @@ test('writing prepare 內容持續改變仍有跨窗四次續接上限', async t
   assert.equal(f.activity.models.length, 1)
 })
 
-// Codex R19：上一個週五資料夾只有製作備註在變、實錄候選沒動——不是修復，不能重進 handoff 或耗掉每集有限的
-// 續接額度；實錄候選真的改了才算輸入改變；真正的修復到來時仍要能續跑。
-test('上一個週五只改製作備註不算修復、不耗續接額度；實錄改了才算；真正修復仍可續跑', async t => {
+// Codex R19／R20：寫稿 prepare 沿用研究凍結的那一筆上週五實錄，不重挑資料夾。上一個週五資料夾的製作備註、
+// 已有高層實錄時的低層 ASR、新冒出的同層候選都修不好失敗的 prepare，不能重進 handoff 或耗掉每集有限的續接額度；
+// 研究綁定的那份實錄 bytes 被改才算輸入改變；真正的修復到來時仍要能續跑。
+test('上一個週五資料夾的備註／低層 ASR／新候選都不算修復、不耗續接額度；綁定實錄改了才算；真正修復仍可續跑', async t => {
   const f = fixture(t, { ep: 'ep62' })
   f.stage.raw(); f.stage.research(); f.activity.handoffCode = 9
   f.write('ep54/EP54.txt', 'Frozen Friday transcript\n')
   f.write('ep54/production-notes.md', 'ASR punctuation QA v0\n')
+  const briefPath = path.join(f.root, f.ep, 'cowork/brief.research.json')
+  const brief = JSON.parse(fs.readFileSync(briefPath, 'utf8'))
+  const bytes = fs.readFileSync(path.join(f.root, 'ep54/EP54.txt'))
+  brief.input_dispositions = { ...brief.input_dispositions, parent_friday_transcript: {
+    role: 'parent_friday_transcript', episode: 'ep54', path: 'ep54/EP54.txt', requirement: 'optional', state: 'present',
+    producer_lane: 'none', consumable: true, sha256: crypto.createHash('sha256').update(bytes).digest('hex'), bytes: bytes.length,
+  } }
+  f.write(`${f.ep}/cowork/brief.research.json`, brief)
   assert.equal((await runAuthorJob(f.options)).status, 'PREPARE_FAILED')
-  for (let i = 1; i <= PREPARE_RECOVERY_LIMIT; i++) {
-    f.write('ep54/production-notes.md', `ASR punctuation QA v${i}\n`)
+  const unrelated = [
+    () => f.write('ep54/production-notes.md', 'ASR punctuation QA v1\n'),
+    () => f.write('ep54/ep54-sidecar.txt', 'Lower priority ASR v1\n'),
+    () => f.write('ep54/ep54-sidecar.txt', 'Lower priority ASR v2\n'),
+    () => f.write('ep54/ep54.mlx-turbo.txt', 'Same-tier candidate that appeared later\n'),
+  ]
+  assert.equal(unrelated.length, PREPARE_RECOVERY_LIMIT)
+  for (const [i, change] of unrelated.entries()) {
+    change()
     const result = await runAuthorJob({ ...f.options, now: at(`${FRI}T18:30:00+08:00`) })
-    assert.equal(result.reason, 'PREPARE_DIGEST_UNCHANGED', `第 ${i} 次備註改動`)
+    assert.equal(result.reason, 'PREPARE_DIGEST_UNCHANGED', `第 ${i + 1} 次無關改動`)
   }
-  assert.equal(f.activity.handoffs, 1, '備註改動沒有重進 handoff')
+  assert.equal(f.activity.handoffs, 1, '無關改動沒有重進 handoff')
   assert.equal(stateOf(f).prepare_recovery_calls ?? 0, 0, '沒有耗掉續接額度')
-  // 對照組：實錄候選真的改了，指紋要變、要重進 handoff（證明指紋不是被凍住）。
-  f.write('ep54/EP54.txt', 'Frozen Friday transcript (proofread)\n')
+  // 對照組：研究綁定的那份實錄 bytes 真的改了，指紋要變、要重進 handoff（證明指紋不是被凍住）。
+  f.write('ep54/EP54.txt', 'Frozen Friday transcript (changed after freeze)\n')
   assert.equal((await runAuthorJob({ ...f.options, now: at(`${FRI}T18:31:00+08:00`) })).status, 'PREPARE_FAILED')
   assert.equal(f.activity.handoffs, 2)
   assert.equal(stateOf(f).prepare_recovery_calls, 1)

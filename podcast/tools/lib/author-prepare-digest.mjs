@@ -3,7 +3,6 @@ import path from 'node:path'
 import crypto from 'node:crypto'
 import { PREVIEW_COMPLETE_FILE, readCompletePreview } from './biaotai-preview-complete.mjs'
 import { resolvePriorFriday } from './previous-friday.mjs'
-import { episodeFileNames, PARENT_FRIDAY_TRANSCRIPT_FIRST_EPISODE, transcriptCandidateTiers } from './transcript-tiers.mjs'
 
 const hash = value => crypto.createHash('sha256').update(value).digest('hex')
 
@@ -51,7 +50,7 @@ export function authorPrepareDigest({ podcastDir, episode }) {
   const registry = json('episode-registry.json')
   add('episode-types.json')
   const brief = json(`${episode}/cowork/brief.research.json`)
-  const sourceFreeze = add(`${episode}/cowork/source-freeze.json`)
+  add(`${episode}/cowork/source-freeze.json`)
   // required_inputs includes the raw receipts and missing upstream sources.
   // A bound method uses its immutable snapshot instead of live root bytes.
   const methods = json(`${episode}/cowork/method-snapshots/manifest.json`)
@@ -82,25 +81,10 @@ export function authorPrepareDigest({ podcastDir, episode }) {
     ? resolvePriorFriday(registry.episodes, { airDate: current.air_date, episode: current.episode }).prior?.episodeArg
     : undefined
   if (priorFriday) refs(json(`${priorFriday}/event-forward-register.json`))
-  // 週五 brief 的 parent_friday_transcript 從上一個週五資料夾挑實錄：候選檔出現、消失、被改都會改變 prepare 結果
-  // （多一份同層候選會判紅，刪掉就修好）。只收 builder 同一份規則圈出的候選，製作備註等其他檔不收——
-  // 每集續接額度有限，無關檔的改動被當成修復，會把額度耗在沒修好的重試上，真正的修復反而被擋（Codex R19）。
-  // builder 只在 EP61 起的週五綁這一項；週三與更早的週五不收，理由同上。
-  // 研究 brief 已凍結時，寫稿沿用研究記下的那一筆，資料夾再怎麼變都不改 prepare 結果；那一筆有件時它的 path
-  // 已經從 input_dispositions 收進來（bytes 被改會擋，改回來才修好）。沒凍結才看資料夾：候選檔之外，明文選定的
-  // 指標與它指向的選擇收據也會改變結果（例如「尚未明文選定」被擋後補上選定），一起收；收據裡記的逐字稿收據、
-  // 審閱證據路徑順著 refs 進來。不另掃 transcript-selection.g*.json，也不單獨收 transcript-receipt.json：
-  // 只有收據沒有指標的半完成狀態前後都是擋下；沒選定時逐字稿收據只改錯誤訊息裡的 review_status，都不是修復。
-  if (priorFriday && sourceFreeze === null && current.slot_type === 'fri'
-    && current.episode >= PARENT_FRIDAY_TRANSCRIPT_FIRST_EPISODE) {
-    const names = episodeFileNames(root, priorFriday)
-    for (const name of transcriptCandidateTiers(names, priorFriday).flat().sort()) add(`${priorFriday}/${name}`)
-    const pointer = json(`${priorFriday}/transcript-authority.json`)
-    const selectionPath = pointer?.selection?.path
-    if (typeof selectionPath === 'string' && selectionPath.startsWith(`${priorFriday}/transcript-selection.g`)) {
-      refs(json(selectionPath))
-    }
-  }
+  // 週五 brief 的 parent_friday_transcript：這個指紋只管寫稿 prepare 的續接，而寫稿（EP58 起）一定先要研究凍結、
+  // 再沿用研究 brief 記下的那一筆，不會重挑上一個週五資料夾。所以那個資料夾裡的候選、低層 ASR、製作備註怎麼改，
+  // 都修不好失敗的寫稿 prepare；只有研究綁定的那份實錄 bytes 還會改結果（被改會擋、改回才修好），它已經從上面
+  // input_dispositions 的 consumable path 收進來。多收資料夾會把每集有限的續接額度耗在沒修好的重試上（Codex R19／R20）。
   const inputs = Object.fromEntries([...files].sort(([a], [b]) => a.localeCompare(b)))
   const toolFiles = {}
   const walkTools = (relative = 'tools') => {
