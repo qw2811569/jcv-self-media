@@ -137,6 +137,10 @@ test('續接指紋（D2）：沒凍結時補上明文選定會改變；研究凍
   write(dir, 'ep60/ep60-逐字稿.md', '上週五')
   const digest = () => authorPrepareDigest({ podcastDir: dir, episode: 'ep62' })
   const unselected = digest()
+  // 沒選定時逐字稿收據只影響錯誤訊息裡的 review_status，仍是擋下，不算修復。
+  write(dir, 'ep60/transcript-receipt.json', '{"draft":true}')
+  assert.equal(digest().sha256, unselected.sha256)
+  fs.rmSync(path.join(dir, 'ep60/transcript-receipt.json'))
   selectTranscript({ podcastDir: dir, episode: 'ep60', path: 'ep60/ep60-逐字稿.md',
     sha256: crypto.createHash('sha256').update('上週五').digest('hex'), reason: 'fixture', selectedBy: 'test' })
   const selected = digest()
