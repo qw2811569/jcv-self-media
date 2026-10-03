@@ -1,14 +1,15 @@
 {
   "schema": "previous-friday-inventory/v1",
   "how_to_classify": [
-    "每個已版控的 tools 模組（非測試）都必須在下列三類之一；新增模組不分類，previous-friday.test.mjs 就紅。",
-    "callers：自己決定「上一個週五」的模組。必須 import lib/previous-friday.mjs，並在 witness 指的測試檔裡有同日兩集的行為測試。",
+    "tools 底下每個已版控的程式檔（.mjs／.js／.cjs／.py／.sh，測試除外）都必須在下列三類之一；新增沒分類，previous-friday.test.mjs 就紅。",
+    "callers：自己決定「上一個週五」的模組。必須是 JS 並 import lib/previous-friday.mjs，且在 witness 指的測試檔裡有同日兩集的行為測試；Python／shell 要找前集就改呼叫 JS 那一層。",
     "registry_field_users：讀 registry 列欄位或 registry 檔、但不找上一個週五。值寫判定依據；檔案必須真的含 registry 字樣或欄位名，否則應改列 no_registry_fields。",
     "no_registry_fields：檔案裡沒有 air_date／slot_type／previous_published_episode 欄位名，也沒有 registry 檔名字樣。含任一個就不能列在這裡。",
-    "範圍：這份清單只保證「新模組一定要被分類」；既有模組內新增查找、或執行期拼出欄位名，靠 review。"
+    "範圍：這份清單只保證「tools 下新增的程式檔一定要被分類」；既有檔內新增查找、執行期拼出欄位名、tools 以外的程式、plist 內嵌指令，靠 review。"
   ],
   "bases": {
-    "scan-2026-10-03": "R12–R15 對 tools 全掃 slot_type／air_date 列間排序與比較（grep 原文在 .tmp/podcast-5h-rootcause/discussion.md 的 R12–R15 Claude 段）：只比本集或單一集日期、或是 schema／fixture 字串，不在多集之間選前集"
+    "scan-2026-10-03": "R12–R15 對 tools 全掃 slot_type／air_date 列間排序與比較（grep 原文在 .tmp/podcast-5h-rootcause/discussion.md 的 R12–R15 Claude 段）：只比本集或單一集日期、或是 schema／fixture 字串，不在多集之間選前集",
+    "scan-2026-10-03-r16": "R16 把 Python／shell 納入時逐檔看過：post-close-trigger.sh 只讀 active 那一集；public-release-context.py、sync-published-registry.py 只拿本集 air_date 比外部公開日期；scan_biaotai.py 的 Q2 baseline 從已發布的 published-calls 帳本找最近一次，屬另一份契約，不在 registry 列之間選前集"
   },
   "callers": {
     "tools/lib/friday-fixed-units.mjs": {
@@ -75,6 +76,7 @@
     "tools/lib/strategy-evaluation-loop.mjs": "scan-2026-10-03",
     "tools/notify-research-mainline-startup.mjs": "scan-2026-10-03",
     "tools/podcast-biaotai-preview.mjs": "scan-2026-10-03",
+    "tools/post-close-trigger.sh": "scan-2026-10-03-r16",
     "tools/preflight-new-call.mjs": "scan-2026-10-03",
     "tools/prepare-cowork-materials.mjs": "scan-2026-10-03",
     "tools/prepare-friday-release.mjs": "scan-2026-10-03",
@@ -83,6 +85,7 @@
     "tools/prepare-reveal-inputs.mjs": "scan-2026-10-03",
     "tools/prepare-shared-research.mjs": "scan-2026-10-03",
     "tools/promote-audience-brief.mjs": "scan-2026-10-03",
+    "tools/public-release-context.py": "scan-2026-10-03-r16",
     "tools/record-research-mainline-missed.mjs": "scan-2026-10-03",
     "tools/refresh-recording-market-pack.mjs": "scan-2026-10-03",
     "tools/render-friday-carousel-draft.mjs": "scan-2026-10-03",
@@ -97,12 +100,17 @@
     "tools/run-podcast-release-job.mjs": "scan-2026-10-03",
     "tools/run-slot.mjs": "scan-2026-10-03",
     "tools/run-weekly-scorecard.mjs": "scan-2026-10-03",
+    "tools/scan_biaotai.py": "scan-2026-10-03-r16",
+    "tools/sync-published-registry.py": "scan-2026-10-03-r16",
     "tools/testlib/industry-season-fixture.mjs": "scan-2026-10-03",
     "tools/vendor/cowork-brief-validator.mjs": "scan-2026-10-03"
   },
   "no_registry_fields": [
+    "tools/analyze-pre-spike-chips.py",
+    "tools/audio-clean.py",
     "tools/audit-price-indicators.mjs",
     "tools/audit-script-progression.mjs",
+    "tools/backtest_biaotai_q34.py",
     "tools/backup-raw.mjs",
     "tools/bind-recording.mjs",
     "tools/build-corporate-action-ledger.mjs",
@@ -110,6 +118,7 @@
     "tools/build-transcript-reading-projection.mjs",
     "tools/build-transcript.mjs",
     "tools/build-weekly-taiwan-watch.mjs",
+    "tools/build_biaotai_round6_fixture.py",
     "tools/calibrate-flow-tolerance.mjs",
     "tools/calls-stats.mjs",
     "tools/check-audience-tone.mjs",
@@ -146,11 +155,13 @@
     "tools/check-shorts.mjs",
     "tools/check-strategy-evaluation.mjs",
     "tools/check-strategy-issuance-registration.mjs",
+    "tools/check-tools-undef.sh",
     "tools/check-tracking-universe.mjs",
     "tools/check-vendored-validator.mjs",
     "tools/check-visual-signoff.mjs",
     "tools/check-weekly-market-events.mjs",
     "tools/check-weekly-taiwan-watch.mjs",
+    "tools/check_biaotai_issued_shares.py",
     "tools/collect-abf-valuation.mjs",
     "tools/collect-candidate-financials.mjs",
     "tools/collect-market-pack.mjs",
@@ -166,6 +177,7 @@
     "tools/compute-verdicts.mjs",
     "tools/export-fullmarket-weekly-returns.mjs",
     "tools/export-short-assets.mjs",
+    "tools/fetch-us-market.py",
     "tools/freeze-published-calls.mjs",
     "tools/gen-sector-card.mjs",
     "tools/gen-weekly-scorecard.mjs",
@@ -246,10 +258,15 @@
     "tools/lib/weekly-taiwan-watch-visual-lock.mjs",
     "tools/lib/weekly-taiwan-watch.fixture.mjs",
     "tools/lib/weekly-taiwan-watch.mjs",
+    "tools/lib/write-cowork-handoff-receipt.py",
     "tools/lint-deliverable.mjs",
     "tools/mark-published.mjs",
     "tools/monthly-performance.mjs",
     "tools/open-loops.mjs",
+    "tools/podcast-card-trigger.sh",
+    "tools/podcast-friday-author-trigger.sh",
+    "tools/podcast-mainline-preflight-trigger.sh",
+    "tools/podcast-release-trigger.sh",
     "tools/prepare-ep58-friday-release.mjs",
     "tools/promote-draft.mjs",
     "tools/promote-ep56-recording-set.mjs",
@@ -267,6 +284,7 @@
     "tools/run-negative-fixtures.mjs",
     "tools/run-research-mainline-job.mjs",
     "tools/run-research-mainline-preflight.mjs",
+    "tools/script-vs-delivery.py",
     "tools/selection-validation.mjs",
     "tools/send-ops-alert.mjs",
     "tools/settle-research-mainline.mjs",
@@ -278,10 +296,16 @@
     "tools/sync-tracking-universe.mjs",
     "tools/sync-transcript-to-notion.mjs",
     "tools/testlib/audience-brief-fixture.mjs",
+    "tools/transcribe-mlx.py",
+    "tools/transcribe-words-parallel.py",
+    "tools/transcribe.py",
     "tools/verify-publication.mjs",
     "tools/verify-published-calls.mjs",
     "tools/verify-shared-research.mjs",
     "tools/verify-weekly-scorecard.mjs",
-    "tools/voice-feedback.mjs"
+    "tools/voice-edit-verify.py",
+    "tools/voice-feedback.mjs",
+    "tools/voice-lexicon-attribution.py",
+    "tools/voice-lexicon-candidates.py"
   ]
 }
