@@ -161,7 +161,9 @@ if (fs.existsSync(recoveryPath)) {
   const sourceSha = createHash('sha256').update(raw).digest('hex')
   if (recovery.schema !== 'podcast-transcript-gap-recovery/v1' ||
       recovery.source_srt !== sourceRel || recovery.source_sha256 !== sourceSha ||
-      !Array.isArray(recovery.inserts) || recovery.inserts.length === 0) {
+      !Array.isArray(recovery.inserts) ||
+      // 只補句尾漏字（EP59 的 30 秒長 cue 段尾）時沒有空窗可插；兩種都空才算空收據。
+      (recovery.inserts.length === 0 && !(Array.isArray(recovery.replace_cues) && recovery.replace_cues.length))) {
     throw new Error(`${ep}/transcript-gap-recovery.json source SRT 身分、SHA 或結構不符`)
   }
   if (recovery.source_audio || recovery.source_audio_sha256) {
@@ -213,13 +215,20 @@ if (fs.existsSync(recoveryPath)) {
         recoveredCues.some((cue) => cue.start < replacementEnd && entry.start < cue.end)) {
       throw new Error(`transcript-gap-recovery replace_cues ${i + 1} 壓到下一個 cue 或補段`)
     }
-    sourceCues[index] = { ...sourceCues[index], end: replacementEnd, text: entry.replacement_text.trim() }
+    // 允許只有 replace_cues 之後，一筆跟原 cue 一模一樣的替換就能讓收據「非空」並印「補回 1 句」。
+    if (entry.replacement_text.trim() === sourceCues[index].text.trim() && replacementEnd === sourceCues[index].end) {
+      throw new Error(`transcript-gap-recovery replace_cues ${i + 1} 沒有改變正文或時間，不能當補字收據`)
+    }
+    sourceCues[index] ={ ...sourceCues[index], end: replacementEnd, text: entry.replacement_text.trim() }
     replaced.add(index)
   }
   recoveredReplacements = replaced.size
   sourceCues = [...sourceCues, ...recoveredCues].sort((a, b) => a.start - b.start)
 }
 let cues = sourceCues.map((c) => ({ ...c, text: applyFixes(c.text) }))
+// mlx 解碼偶爾吐出不完整的 UTF-8，落地成 U+FFFD（EP59 78 處，多在該斷句的地方）。
+// 以前照樣寫進逐字稿、一路同步到 Notion。套完修正表還留著就停，由集別修正指名處理。
+const garbled = cues.filter((c) => c.text.includes('\uFFFD'))
 
 // large-v3 偶爾把同一句連吐 N 次。連續完全相同才收斂。
 //
@@ -287,7 +296,7 @@ const timing = {
   cue_count: cues.length,
   recovered_gap_cues: recoveredCues.length,
   ...(recoveredReplacements ? { recovered_cue_replacements: recoveredReplacements } : {}),
-  ...(recoveredCues.length ? { recovery_manifest: `${ep}/transcript-gap-recovery.json` } : {}),
+  ...(recoveredCues.length || recoveredReplacements ? { recovery_manifest: `${ep}/transcript-gap-recovery.json` } : {}),
   collapsed_duplicate_cues: collapsed,
   _note: '刪除線預算＝窗內 cue 的 dur 加總；short-video-tagging.md 要求「原窗 − 刪除 ≥ 60 秒」。',
   cues: cues.map((c, i) => ({
@@ -412,6 +421,12 @@ if (collisions.length) {
   console.error(`\n❌ 修正表有 ${collisions.length} 組連鎖撞車：`)
   collisions.forEach((c) => console.error(`   ${c}`))
   console.error('   拆開或刪掉其中一條——否則產出的是兩次替換的疊加，不是任何人寫的規則。')
+  process.exit(1)
+}
+if (garbled.length) {
+  console.error(`\n❌ 套完修正表還有 ${garbled.length} 句含亂碼字元 U+FFFD：`)
+  garbled.slice(0, 10).forEach((c) => console.error(`   [${mmssRaw(c.start)}] ${c.text}`))
+  console.error(`   在 asr-fixes.json 的 ${ep} 段指名處理：落在斷句處換「，」，蓋住字的換〔此處辨識不清〕。`)
   process.exit(1)
 }
 

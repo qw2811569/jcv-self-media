@@ -109,6 +109,28 @@ test('--check 維持只驗不寫，不偷生候選檔', () => {
   }
 })
 
+test('SRT 含亂碼字元 U+FFFD：沒有集別修正就整次失敗、不寫逐字稿；指名處理後才放行', () => {
+  const { root, tools, ep } = makeCase()
+  try {
+    writeFileSync(path.join(ep, 'fixture.srt'), fixtureSrt.replace('營收成長 10% 不是結論', '營收成長 10%\uFFFD不是結論'))
+    for (const args of [['--check'], []]) {
+      const blocked = runBuild(tools, args)
+      assert.equal(blocked.status, 1, `${args.join(' ') || '正式寫出'} 應擋下\n${blocked.stdout}\n${blocked.stderr}`)
+      assert.match(blocked.stderr, /U\+FFFD/)
+      assert.match(blocked.stderr, /\[00:10\] 營收成長 10%\uFFFD不是結論/)
+      assert.equal(existsSync(path.join(ep, 'ep99-逐字稿.md')), false, '擋下時不得寫逐字稿')
+    }
+    writeFileSync(path.join(tools, 'asr-fixes.json'), JSON.stringify({ global: [], ep99: [['\uFFFD', '，']] }))
+    const fixed = runBuild(tools)
+    assert.equal(fixed.status, 0, `${fixed.stdout}\n${fixed.stderr}`)
+    const md = readFileSync(path.join(ep, 'ep99-逐字稿.md'), 'utf8')
+    assert.match(md, /營收成長 10%，不是結論/)
+    assert.equal(md.includes('\uFFFD'), false)
+  } finally {
+    rmSync(root, { recursive: true, force: true })
+  }
+})
+
 test('有聲空窗補段綁原 SRT SHA，原檔不改且時間碼插入正確', () => {
   const { root, tools, ep } = makeCase()
   try {
@@ -199,6 +221,52 @@ test('句內漏字由來源 cue 錨定補回，時間只延伸到下一 cue 前'
     manifest.replace_cues[0].text = '不是原 SRT 的文字'
     writeFileSync(manifestPath, JSON.stringify(manifest))
     assert.match(runBuild(tools, ['--check']).stderr, /沒對上唯一原 SRT cue/)
+  } finally { rmSync(root, { recursive: true, force: true }) }
+})
+
+test('只有句內補字、沒有空窗插段也可以；兩種都空仍判空收據', () => {
+  const { root, tools, ep } = makeCase()
+  try {
+    const raw = readFileSync(path.join(ep, 'fixture.srt'), 'utf8')
+    const manifestPath = path.join(ep, 'transcript-gap-recovery.json')
+    const manifest = {
+      schema: 'podcast-transcript-gap-recovery/v1',
+      source_srt: 'ep99/fixture.srt',
+      source_sha256: createHash('sha256').update(raw).digest('hex'),
+      inserts: [],
+      replace_cues: [{
+        start: 30, end: 40,
+        text: '先把兩個數字放在一起看',
+        replacement_text: '先把兩個數字放在一起看，段尾漏掉的話',
+        evidence: '兩個模型局部重轉一致',
+      }],
+    }
+    writeFileSync(manifestPath, JSON.stringify(manifest))
+    const built = runBuild(tools)
+    assert.equal(built.status, 0, `${built.stdout}\n${built.stderr}`)
+    assert.match(built.stdout, /補回句內漏字 1 句/)
+    assert.match(readFileSync(path.join(ep, 'ep99-逐字稿.md'), 'utf8'), /先把兩個數字放在一起看，段尾漏掉的話/)
+    assert.equal(JSON.parse(readFileSync(path.join(ep, 'transcript-timing.json'), 'utf8')).recovery_manifest, 'ep99/transcript-gap-recovery.json')
+
+    // 擋下的情況都不得動到已寫出的逐字稿
+    const mdPath = path.join(ep, 'ep99-逐字稿.md')
+    const before = readFileSync(mdPath, 'utf8')
+    const blocked = (m, pattern) => {
+      writeFileSync(manifestPath, JSON.stringify(m))
+      for (const args of [['--check'], []]) {
+        const r = runBuild(tools, args)
+        assert.equal(r.status, 1, `${args.join(' ') || '正式寫出'} 應擋下\n${r.stdout}\n${r.stderr}`)
+        assert.match(r.stderr, pattern)
+      }
+      assert.equal(readFileSync(mdPath, 'utf8'), before, '擋下時不得改寫既有逐字稿')
+    }
+    const sameText = { ...manifest.replace_cues[0], replacement_text: manifest.replace_cues[0].text }
+    blocked({ ...manifest, replace_cues: [sameText] }, /沒有改變正文或時間/)
+    blocked({ ...manifest, replace_cues: [{ ...sameText, replacement_text: `  ${sameText.text}  ` }] }, /沒有改變正文或時間/)
+    blocked({ ...manifest, replace_cues: [] }, /source SRT 身分、SHA 或結構不符/)
+    for (const inserts of [undefined, null, 'x']) {
+      blocked({ ...manifest, inserts }, /source SRT 身分、SHA 或結構不符/)
+    }
   } finally { rmSync(root, { recursive: true, force: true }) }
 })
 
