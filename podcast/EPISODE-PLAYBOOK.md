@@ -292,7 +292,7 @@ node tools/check-recording-ready.mjs ep<N>
   node tools/check-sector-board.mjs ep<N>/sector-board.draft.json --market-pack ep<N>/market-pack.json
   node tools/promote-draft.mjs ep<N> sector-board
   # 時間序列／美股一律走這支，禁手算 epoch（曾把 epoch 手算成 2025 年而產出假象）
-  #   四個參數全部 required（fetch-us-market.py:46-48）
+  #   四個參數全部 required；任一檔沒涵蓋目標交易日（錯年份、代碼錯、該市場休市）或收盤價不合法（NaN、無限大、非數字、≤0）就整次中止、不印任何行情數值
   python3 tools/fetch-us-market.py --start <ISO> --end <ISO> --expect <目標交易日> --symbols <代碼清單>
   ```
   `recording-market-pack.json` 如已存在，`price_as_of` 與 `institutional_as_of` 不同時，稿內法人累計只能算到後者。它不存在時就用最新已完整驗證交易日，明說 as-of；不得把上一日法人貼成當日資料。全市場掃描與 TOP N 名冊留在 research 反查，口播不照表念。第三段持倉數字**沒有機器來源**，向奎叔要（見 §7.3）。

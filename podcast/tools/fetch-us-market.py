@@ -13,10 +13,11 @@ Yahoo 回去年 7 月資料，且輸出只印 %m/%d 藏住年份，導致「美�
 Gate：
   G1 只吃 YYYY-MM-DD，用 datetime 轉 epoch（禁手算 epoch）。
   G2 每列印「完整 ISO 日期 + 星期 + 西元年」，年份無所遁形。
-  G3 --expect <YYYY-MM-DD>：斷言回傳資料「確實涵蓋且年份相符」該目標交易日；
-     不符 → 紅字 ABORT，不輸出數字（寧可空手，不給錯年份的數字）。
+  G3 --expect <YYYY-MM-DD>：斷言**每一檔**回傳資料都「確實涵蓋且年份相符」該目標交易日；
+     任一檔不符（出錯、無資料、沒涵蓋、收盤價不是有限正數）→ 紅字 ABORT，整次不輸出行情數值（寧可空手，不給錯年份的數字）。
+     以前只在「全部都沒涵蓋」才中止，涵蓋一檔就把其他檔照印——錯年份的那檔數字一樣流出去（followups #32）。
 """
-import json, urllib.request, urllib.parse, datetime, argparse, sys
+import json, math, urllib.request, urllib.parse, datetime, argparse, sys
 
 def die(msg):
     print(f"\n\033[91m[ABORT] {msg}\033[0m", file=sys.stderr); sys.exit(2)
@@ -37,8 +38,15 @@ def fetch(sym, d1, d2):
     rows = []
     for t, c in zip(ts, cl):
         if c is None: continue
+        # NaN／Infinity／true 都能通過 round 並印成「價格」；≤0 會讓漲跌幅除以零
+        if isinstance(c, bool) or not isinstance(c, (int, float)) or not math.isfinite(c) or c <= 0:
+            raise ValueError(f"收盤價不合法（timestamp {t!r}）：{c!r}")
         dt = datetime.datetime.utcfromtimestamp(t)
-        rows.append((dt, round(c, 4)))
+        # 原值是有限正數，四捨五入到小數 4 位後仍可能變 0（0.00002 → 0.0）
+        rounded = round(c, 4)
+        if not math.isfinite(rounded) or rounded <= 0:
+            raise ValueError(f"收盤價四捨五入後不是有限正數（{dt:%Y-%m-%d(%a)}）：{c!r}")
+        rows.append((dt, rounded))
     return rows
 
 def main():
@@ -51,32 +59,44 @@ def main():
     d2 = to_epoch(a.end) + 86400  # +1 天讓 end 日含入（Yahoo period2 為半開區間）
     exp = datetime.datetime.strptime(a.expect, "%Y-%m-%d").date()
     syms = [s.strip() for s in a.symbols.split(",") if s.strip()]
+    if not syms: die("--symbols 沒有任何代碼；零檔不算通過。")
     print(f"# 查詢窗 {a.start}..{a.end} | 目標交易日 {a.expect} | {len(syms)} 檔\n")
-    any_covers_expect = False
+    # 先全部抓完再決定印不印：只要有一檔不符就整次不印，連涵蓋的那幾檔也不印。
+    results, bad = [], []
     for s in syms:
         try:
             rows = fetch(s, d1, d2)
         except Exception as e:
-            print(f"{s}: ERR {e}"); continue
+            bad.append(f"{s}: ERR {e}"); continue
         if not rows:
-            print(f"{s}: (無資料)"); continue
-        dates = [dt.date() for dt, _ in rows]
-        covers = exp in dates
-        any_covers_expect = any_covers_expect or covers
+            bad.append(f"{s}: 無資料"); continue
+        if exp not in [dt.date() for dt, _ in rows]:
+            bad.append(f"{s}: 未涵蓋目標日（回傳 {rows[0][0]:%Y-%m-%d}..{rows[-1][0]:%Y-%m-%d}）"); continue
+        results.append((s, rows))
+    # G3：每一檔都要涵蓋目標交易日
+    if bad:
+        print("\n".join(bad), file=sys.stderr)
+        die(f"{len(bad)}/{len(syms)} 檔沒有涵蓋目標交易日 {a.expect}——可能抓到錯的年份、代碼錯，"
+            f"或該日尚無收盤（含該市場休市）。整次不輸出數字；修正 --start/--end 或代碼後重跑，或把那檔拿掉另查。")
+    # 先把全部輸出組好再一次印：格式化途中出錯時不會留下印了一半的價格
+    out = []
+    for s, rows in results:
         # G2：印完整年份+星期
         prev = None; parts = []
         for dt, c in rows:
-            pc = f"{(c/prev-1)*100:+.2f}%" if prev else ""
+            pc = ""
+            if prev is not None:
+                # 兩個收盤價都有限也可能溢位（0.0001 → 1e308 印成 +inf%）
+                change_pct = (c / prev - 1) * 100
+                if not math.isfinite(change_pct):
+                    die(f"{s}: {dt:%Y-%m-%d(%a)} 漲跌幅不是有限數值。整次不輸出行情數值。")
+                pc = f"{change_pct:+.2f}%"
             star = "  <=expect" if dt.date()==exp else ""
             parts.append(f"    {dt.strftime('%Y-%m-%d(%a)')} = {c} {pc}{star}")
             prev = c
-        cov = "\033[92m✓涵蓋目標日\033[0m" if covers else "\033[91m✗未涵蓋目標日\033[0m"
-        print(f"{s}  [{cov}]"); print("\n".join(parts)); print()
-    # G3：全部都沒涵蓋目標交易日 → 極可能抓錯年份，ABORT
-    if not any_covers_expect:
-        die(f"沒有任何 symbol 回傳涵蓋目標交易日 {a.expect} 的資料——"
-            f"極可能抓到錯的年份或該日尚無收盤。不輸出結論。請檢查 --start/--end 年份。")
-    print("# G3 通過：至少一檔涵蓋目標交易日，年份已核。仍請與當日新聞交叉一次再定稿。")
+        out += [f"{s}  [\033[92m✓涵蓋目標日\033[0m]", "\n".join(parts), ""]
+    print("\n".join(out))
+    print("# G3 通過：每一檔都涵蓋目標交易日，年份已核。仍請與當日新聞交叉一次再定稿。")
 
 if __name__ == "__main__":
     main()
