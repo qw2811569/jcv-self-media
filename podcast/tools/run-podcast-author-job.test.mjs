@@ -440,14 +440,21 @@ printf '%s\\n' "$reply"
 `)
   fs.chmodSync(fake, 0o755)
   f.write('brief.md', '只回 OK。\n')
+  // 主 repo #1245（S2a）起，只要設了 MODEL_HANDOFF_IDENTITY_FD（連空字串）就是要求身分 handoff，設定不全就拒絕啟動；
+  // 舊版「adapter 讀不到就默默走一般執行」已移除。要走一般路徑就把身分變數從 env 刪掉（外層有設也一樣），不是設成假值。
+  const plainLauncherEnv = extra => {
+    const env = { ...process.env, HOME: home, ...extra }
+    for (const key of Object.keys(env)) if (key.startsWith('MODEL_HANDOFF_')) delete env[key]
+    return env
+  }
   const workspaceRoot = path.resolve(import.meta.dirname, '../../../..')
   const launched = spawnSync('/bin/bash', [path.join(workspaceRoot, 'scripts/launch-claude.sh'), '--local', path.join(f.root, 'brief.md')], {
     cwd: workspaceRoot, encoding: 'utf8', timeout: 10_000,
-    env: { ...process.env, HOME: home, MODEL_HANDOFF_IDENTITY_FD: '99', MODEL_HANDOFF_IDENTITY_ADAPTER: '', CLAUDE_LOCAL_OUTPUT_FORMAT: 'json' },
+    env: plainLauncherEnv({ CLAUDE_LOCAL_OUTPUT_FORMAT: 'json' }),
   })
   assert.equal(launched.status, 0, launched.stderr)
   assert.equal(JSON.parse(launched.stdout.trim().split('\n').at(-1)).result, 'OK')
-  const plainEnv = { ...process.env, HOME: home, MODEL_HANDOFF_IDENTITY_FD: '99', MODEL_HANDOFF_IDENTITY_ADAPTER: '' }
+  const plainEnv = plainLauncherEnv({})
   delete plainEnv.CLAUDE_LOCAL_OUTPUT_FORMAT
   const plain = spawnSync('/bin/bash', [path.join(workspaceRoot, 'scripts/launch-claude.sh'), '--local', path.join(f.root, 'brief.md')], {
     cwd: workspaceRoot, encoding: 'utf8', timeout: 10_000, env: plainEnv,
