@@ -10,7 +10,7 @@
   "built_from": {
     "feed_sha256": "a7f5de6fb1bc74c9acbca66df752beb6686693ea29b031781acfd5de86dd595b",
     "calendar_sha256": "30b88006f46d88d5994c8b19175f4f2e5ac6e35bc4f27fa1b95ec70c87cca1e8",
-    "editorial_sha256": "88a65c01ac28f079c10e433c9e0d7be5ea2fff56aa1df707c552cac12be16af3"
+    "editorial_sha256": "ea61f739955b1f665b404503c4f41707e9d24a10b4409761772006851ddc1750"
   },
   "cover": {
     "index": 1,
@@ -43,7 +43,7 @@
         "market_label": "台灣",
         "title": "雙鴻法說後，與奇鋐的差距",
         "lens_label": "估值",
-        "lens_text": "雙鴻董事長看明年營收成長更快，以上半年營收增七成估；未來本益比雙鴻25倍、健策79倍。"
+        "lens_text": "雙鴻董事長看明年營收成長更快，以明年上半年增七成估；未來四季本益比雙鴻25倍、健策79倍。"
       }
     ]
   },
@@ -152,7 +152,7 @@
       "details": [
         {
           "label": "估值",
-          "text": "雙鴻董事長看明年營收成長更快，以上半年營收增七成估；未來本益比雙鴻25倍、健策79倍。"
+          "text": "雙鴻董事長看明年營收成長更快，以明年上半年增七成估；未來四季本益比雙鴻25倍、健策79倍。"
         },
         {
           "label": "目前判斷",

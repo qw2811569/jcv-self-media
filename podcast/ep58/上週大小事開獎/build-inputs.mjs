@@ -287,7 +287,7 @@ const editorial = {
       'light', ['avc-hk-conference-result', 'avc-after-20261002', 'avc-q2-mops', 'avc-forward-pe-20261002']),
     slot(3, 'auras-hk-conference', '雙鴻贏奇鋐，健策先漲一成',
       '九月二十四日到十月二日，雙鴻跌11.99%、健策跌1.73%；健策近四季本益比153倍。',
-      [['估值', '雙鴻董事長看明年營收成長更快，以上半年營收增七成估；未來本益比雙鴻25倍、健策79倍。'], ['目前判斷', '健策毛利率創新高、八月獲利還在加速，預測先漲一成。'], ['下一個檢查點', '健策先跌破6,120元就不看多；結果看十一月十三日收盤。']],
+      [['估值', '雙鴻董事長看明年營收成長更快，以明年上半年增七成估；未來四季本益比雙鴻25倍、健策79倍。'], ['目前判斷', '健策毛利率創新高、八月獲利還在加速，預測先漲一成。'], ['下一個檢查點', '健策先跌破6,120元就不看多；結果看十一月十三日收盤。']],
       'dark', ['auras-hk-conference-result', 'cooling-after-20261002', 'cooling-q2-mops', 'cooling-forward-pe-20261002', 'jentech-aug-self-20260929']),
   ],
   review: { status: 'pending', reviewers: [], approved_at: null },
