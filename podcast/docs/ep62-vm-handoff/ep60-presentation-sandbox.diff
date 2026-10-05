@@ -1,0 +1,79 @@
+--- /home/chenkuichen/app/test/docs/self-media/podcast/tools/lib/friday-carousel-presentation.mjs	2026-09-27 15:35:57.000000000 +0800
++++ /tmp/claude-1001/-home-chenkuichen-app-test/7f92521b-d42e-4f0b-9ef4-d96bc3913f2f/scratchpad/ep60-vm/root/docs/self-media/podcast/tools/lib/friday-carousel-presentation.mjs	2026-10-06 00:25:57.884910675 +0800
+@@ -28,7 +28,7 @@
+ const GLYPHS = ['①', '②', '③', '④']
+ const VERDICT_CLASSES = { 大中: 'big', 中: 'hit', 失準: 'miss', 平手: 'tbd' }
+ // ISSUED／CASH 有正式 issuance，卡面寫 N 檔（CASH＝0）；process terminal 是流程漏發，只能寫未發行。
+-const COUNTED_Q1_STATES = ['ISSUED', 'CASH']
++const COUNTED_Q1_STATES = ['ISSUED', 'CASH', 'OWNER_RULING_SCANNER_Q1']
+ const densityClass = (count) => count >= 8 ? ' density-8' : count >= 7 ? ' density-7' : ''
+ 
+ const fail = (message) => { throw new Error(`friday carousel presentation: ${message}`) }
+@@ -150,8 +150,9 @@
+   if (!counted && !HYBRID_PROCESS_TERMINAL_STATUSES.includes(state)) {
+     fail(`q1_research_issuance.state=${state ?? '(missing)'}；只畫已發行（ISSUED／CASH）或已登記 terminal（${HYBRID_PROCESS_TERMINAL_STATUSES.join('／')}），未發行不是空手`)
+   }
+-  if (state === 'ISSUED' && !counts[0]) fail('Q1 ISSUED 卻沒有第一象限個股')
+-  if (state !== 'ISSUED' && counts[0]) fail(`Q1 ${state} 不得有第一象限個股`)
++  const q1Listed = state === 'ISSUED' || state === 'OWNER_RULING_SCANNER_Q1'
++  if (q1Listed && !counts[0]) fail(`Q1 ${state} 卻沒有第一象限個股`)
++  if (!q1Listed && counts[0]) fail(`Q1 ${state} 不得有第一象限個股`)
+   const authority = cardData.hybrid_selection_authority
+   if (authority?.contract_version !== HYBRID_QUADRANT_SELECTION_CONTRACT) {
+     fail(`hybrid_selection_authority.contract_version 必須是 ${HYBRID_QUADRANT_SELECTION_CONTRACT}`)
+@@ -186,6 +187,13 @@
+   const week = forecastWeek(cardData.dates)
+   const chipStart = isoDate(cardData.dates.actual_start, 'dates.actual_start')
+   const priceStart = isoDate(cardData.dates.price_start, 'dates.price_start')
++  // 晚發（EP60 補發）：觀察週開盤後才公開，本週只追蹤不計分；卡②依前週公開證明決定是正式回看還是留存名單試算。
++  const late = cardData.late_issuance ?? null
++  if (late) {
++    isoDate(late.published_on, 'late_issuance.published_on')
++    isoDate(late.original_on, 'late_issuance.original_on')
++    if (!['owner_confirmed', 'retained_trial'].includes(late.reveal_mode)) fail('late_issuance.reveal_mode 只能是 owner_confirmed 或 retained_trial')
++  }
+   if (!(priceStart < chipStart && chipStart <= week.asOf)) fail(`已發生資料窗順序不合：週報酬基期 ${priceStart}、籌碼起點 ${chipStart}、截至 ${week.asOf}`)
+   for (const [day, name] of Object.entries(closedDayNames ?? {})) {
+     isoDate(day, 'closedDayNames key')
+@@ -199,7 +207,7 @@
+   const episodeNumber = episode.slice(2)
+ 
+   // ── 卡① 封面 ──
+-  const kicker = `週${zhWeekday(week.asOf)}兩市${q1.advanceShare < 50 ? '僅' : ''} ${Math.round(q1.advanceShare)}% 上漲之後`
++  const kicker = `週${zhWeekday(week.asOf)}兩市普通股${q1.advanceShare < 50 ? '僅' : ''} ${Number.isInteger(q1.advanceShare) ? q1.advanceShare : q1.advanceShare.toFixed(1)}% 上漲之後`
+   const coverSub = q1.counted
+     ? `下週 ${total} 檔，<span class="o">埋伏 ${roster.counts[0]} 檔</span>；<br>其餘 ${total - roster.counts[0]} 檔看發動與風險。`
+     : `下週 ${total} 檔看發動與風險；<br><span class="o">埋伏格本週未發行</span>。`
+@@ -237,14 +245,15 @@
+ <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${episode} 下週族群表態</title>
+ <style>
+ @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700;900&family=Noto+Sans+TC:wght@500;700;900&display=swap');
+-@font-face{font-family:'Gloock';src:url('file:///Users/chenkuichen/.claude/skills/canvas-design/canvas-fonts/Gloock-Regular.ttf')}
+-@font-face{font-family:'PlexMono';src:url('file:///Users/chenkuichen/.claude/skills/canvas-design/canvas-fonts/IBMPlexMono-Regular.ttf')}
+-@font-face{font-family:'PlexMonoB';src:url('file:///Users/chenkuichen/.claude/skills/canvas-design/canvas-fonts/IBMPlexMono-Bold.ttf')}
++@font-face{font-family:'Gloock';src:url('file:///home/chenkuichen/.claude/skills/canvas-design/canvas-fonts/Gloock-Regular.ttf')}
++@font-face{font-family:'PlexMono';src:url('file:///home/chenkuichen/.claude/skills/canvas-design/canvas-fonts/IBMPlexMono-Regular.ttf')}
++@font-face{font-family:'PlexMonoB';src:url('file:///home/chenkuichen/.claude/skills/canvas-design/canvas-fonts/IBMPlexMono-Bold.ttf')}
+ :root{--cream:#F4EEE1;--ink:#23201B;--orange:#F0501C;--micro:#A99A86;--gloss:#6F665B;--line:#D8CDBA;--grey:#8C8478}
+ *{margin:0;padding:0;box-sizing:border-box}html,body{min-width:1080px;background:var(--line)}body{font-family:'Noto Sans TC',sans-serif;padding:40px;display:flex;flex-wrap:wrap;gap:40px}
+ .card{width:1080px;height:1080px;overflow:hidden;position:relative;background:var(--cream);color:var(--ink)}.layer{height:100%;padding:64px 76px;position:relative;display:flex;flex-direction:column}
+ .top{height:30px;flex:none;display:flex;justify-content:space-between;align-items:baseline;gap:18px;position:relative;z-index:4;font-size:20px;font-weight:700;color:var(--gloss);letter-spacing:1.5px;white-space:nowrap}.top .brand{font-weight:900;color:var(--ink)}.top .pg{font-family:'PlexMonoB',monospace;font-size:20px;color:var(--orange);letter-spacing:.5px}
+ .wm{position:absolute;z-index:0;right:-4px;bottom:36px;font-family:'Noto Serif TC','Songti TC',serif;font-size:205px;font-weight:900;letter-spacing:16px;color:rgba(35,32,27,.045);pointer-events:none;white-space:nowrap}
++.reveal-window{margin-top:6px;font-size:22px;font-weight:700;letter-spacing:1px;color:var(--gloss)}.cover-late{position:relative;z-index:3;flex:none;margin-bottom:14px;font-size:20px;font-weight:700;line-height:1.4;letter-spacing:1px;color:var(--gloss)}
+ .foot{height:50px;flex:none;margin-top:auto;padding-top:15px;border-top:1px solid rgba(169,154,134,.55);display:flex;justify-content:space-between;align-items:flex-start;gap:14px;position:relative;z-index:4;font-family:'PlexMono',monospace;font-size:18px;color:var(--micro);letter-spacing:.3px;white-space:nowrap}
+ .cover-body{position:relative;z-index:2;flex:1}.cover-kicker{margin-top:108px;font-size:34px;font-weight:900;letter-spacing:5px;color:var(--orange)}.cover-title{margin-top:22px;font-family:'Noto Serif TC','Songti TC',serif;font-size:140px;font-weight:900;line-height:1.1;letter-spacing:4px;color:var(--ink)}.cover-week{margin-top:27px;font-size:31px;font-weight:900;letter-spacing:2px;color:var(--gloss)}.cover-week .range{color:var(--orange)}.cover-sub{margin-top:37px;font-family:'Noto Serif TC','Songti TC',serif;font-size:43px;font-weight:700;line-height:1.52;letter-spacing:3px;color:#3A352D}.o{color:var(--orange)}
+ .inner-title{position:relative;z-index:2;margin-top:18px;font-family:'Noto Serif TC','Songti TC',serif;font-size:48px;font-weight:900;line-height:1.22;letter-spacing:8px}
+@@ -259,10 +268,10 @@
+ .density-7 .open-table td{padding-top:14px;padding-bottom:14px}.density-8 .open-table td{padding-top:6px;padding-bottom:6px}
+ .density-7 .matrix td{padding-top:12px;padding-bottom:12px}.density-8 .matrix td{padding-top:4px;padding-bottom:4px}
+ </style></head><body data-subject="macro">
+-<section class="card" data-role="cover"><div class="layer">${top(episodeNumber, week.asOf, 1)}<div class="cover-body"><div class="cover-kicker">${kicker}</div><h1 class="cover-title">下週<br>誰先表態？</h1><div class="cover-week">下週＝<span class="range">${dateStamp(week.start)}–${dateStamp(week.end)}</span></div><p class="cover-sub">${coverSub}</p></div><div class="wm">表態</div><div class="foot"><span>觀念分享 · 非投資建議</span><span>四象限看位置，不是買進排序</span></div></div></section>
+-<section class="card${densityClass(reveal.rows.length)}" data-role="opening"><div class="layer">${top(episodeNumber, week.asOf, 2)}<h2 class="inner-title">上週 ${reveal.rows.length} 檔，<span class="o">這週對答案</span></h2><div class="score">${scoreStrip}</div><table class="open-table"><colgroup><col><col><col></colgroup><thead><tr><th>${reveal.sourceEpisode} 上週判斷</th><th>${monthDay(reveal.evaluation.start)}–${monthDay(reveal.evaluation.end)} 本週實際</th><th>判定</th></tr></thead><tbody>${revealRows}</tbody></table><div class="wm">開獎</div><div class="foot reveal-foot">${correction}${clockLines.map((line) => `<span>${line}</span>`).join('')}<span>依原卡判定 · 漲跌幅已納入除權息</span></div></div></section>
++<section class="card" data-role="cover"><div class="layer">${top(episodeNumber, week.asOf, 1)}<div class="cover-body"><div class="cover-kicker">${kicker}</div><h1 class="cover-title">下週<br>誰先表態？</h1><div class="cover-week">下週＝<span class="range">${dateStamp(week.start)}–${dateStamp(week.end)}</span></div><p class="cover-sub">${coverSub}</p></div><div class="wm">表態</div>${late ? `<p class="cover-late">EP${episodeNumber} 補發：原定 ${dateStamp(late.original_on)}，實際 ${dateStamp(late.published_on)} 公開。<br>沿用截至 ${dateStamp(week.asOf)} 的原始快照；觀察週已開始，本週僅追蹤、不計分。</p>` : cardData.cover_late_note ? `<p class="cover-late">${escapeHtml(text(cardData.cover_late_note, 'cover_late_note'))}</p>` : ''}<div class="foot"><span>觀念分享 · 非投資建議</span><span>四象限看位置，不是買進排序</span></div></div></section>
++<section class="card${densityClass(reveal.rows.length)}" data-role="opening"><div class="layer">${top(episodeNumber, week.asOf, 2)}${late ? `<h2 class="inner-title">${reveal.sourceEpisode} ${late.reveal_mode === 'retained_trial' ? '留存名單' : `${reveal.rows.length} 檔，`}<span class="o">回看結果</span></h2><p class="reveal-window">觀察窗：${dateStamp(reveal.evaluation.start)}–${dateStamp(reveal.evaluation.end)}${late.reveal_mode === 'retained_trial' ? '｜依留存名單試算；公開紀錄未核，不列公開預測績效。' : ''}</p>` : `<h2 class="inner-title">上週 ${reveal.rows.length} 檔，<span class="o">這週對答案</span></h2>`}<div class="score">${late?.reveal_mode === 'retained_trial' ? '<div class="score-item"><span class="t">試算</span></div>' : ''}${scoreStrip}</div><table class="open-table"><colgroup><col><col><col></colgroup><thead><tr><th>${reveal.sourceEpisode} ${late ? '' : '上週'}判斷</th><th>${late ? '實際結果' : `${monthDay(reveal.evaluation.start)}–${monthDay(reveal.evaluation.end)} 本週實際`}</th><th>判定</th></tr></thead><tbody>${revealRows}</tbody></table><div class="wm">開獎</div><div class="foot reveal-foot">${correction}${clockLines.map((line) => `<span>${line}</span>`).join('')}<span>依原卡判定 · 漲跌幅已納入除權息</span></div></div></section>
+ <section class="card${densityClass(total)}" data-role="matrix"><div class="layer">${top(episodeNumber, week.asOf, 3)}<h2 class="inner-title">下週 <span class="o">${total} 檔</span>｜本週籌碼</h2><p class="inner-note">${countNote}｜以下為已發生資料<br>籌碼：${dateStamp(chipStart)}–${dateStamp(week.asOf)}<br>週報酬：${dateStamp(priceStart)}收盤–${dateStamp(week.asOf)}收盤</p><table class="matrix"><colgroup><col><col><col><col><col></colgroup><thead><tr><th>代表股</th><th>外資</th><th>投信</th><th>週報酬</th><th>位置</th></tr></thead><tbody>${matrixRows}</tbody></table><div class="wm">籌碼</div><div class="foot"><span>上市／上櫃普通股 · 單位：張</span><span>${countBand}</span></div></div></section>
+-<section class="card dark" data-role="quadrants"><div class="layer">${top(episodeNumber, week.asOf, 4)}<h2 class="inner-title">${rankingTitle}</h2><p class="register-note">觀察週 ${dateStamp(week.start)}–${dateStamp(week.end)}，共 ${week.sessions.length} 個交易日｜下集逐檔回看。<br>${closedLine ? `${closedLine}｜` : ''}<span class="nowrap">格內百分比為本週已發生報酬。</span></p><div class="quad-list" id="quadrant-ranking">${quadrants}</div><div class="wm">表態</div><div class="foot"><span>下週 ${total} 檔 · 四象限觀察</span><span>觀念分享 · 非投資建議</span></div></div></section>
++<section class="card dark" data-role="quadrants"><div class="layer">${top(episodeNumber, week.asOf, 4)}<h2 class="inner-title">${rankingTitle}</h2>${late ? `<p class="register-note">原觀察週 ${dateStamp(week.start)}–${dateStamp(week.end)}，${week.sessions.length} 個交易日；本次晚發僅追蹤。<br>${closedLine ? `${closedLine}｜` : ''}<span class="nowrap">格內漲跌：${dateStamp(priceStart)}收盤→${dateStamp(week.asOf)}收盤。</span></p>` : `<p class="register-note">觀察週 ${dateStamp(week.start)}–${dateStamp(week.end)}，共 ${week.sessions.length} 個交易日｜下集逐檔回看。<br>${closedLine ? `${closedLine}｜` : ''}<span class="nowrap">格內百分比為本週已發生報酬。</span></p>`}<div class="quad-list" id="quadrant-ranking">${quadrants}</div><div class="wm">表態</div><div class="foot"><span>下週 ${total} 檔 · 四象限觀察</span><span>觀念分享 · 非投資建議</span></div></div></section>
+ </body></html>
+ `
+ }
