@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { Q1_TRIAL_PROFILE_ID, isQ1TrialCard, validateQ1TrialProfiles } from './lib/q1-rule-trial.mjs'
 // check-forecast-contracts.mjs — 契約覆蓋 gate（Codex R17 C3 · Q3 裁決）
 //
 // 規則：契約檔的 call_id 集合必須「完全等於」published-calls 的計分母體，不是子集也不是超集。
@@ -96,6 +97,25 @@ function checkAtomDirection(pack, push) {
 const errors = []
 checkAtomDirection(contract, (m) => errors.push(m))
 
+const trialCardDataPath = path.join(podcastDir, epArg, '下週族群風向', 'card-data.json')
+let publicCardData
+try {
+  publicCardData = fs.existsSync(trialCardDataPath)
+    ? JSON.parse(fs.readFileSync(trialCardDataPath, 'utf8'))
+    : undefined
+} catch (error) {
+  errors.push(`下週族群風向 card-data 無法讀取/解析：${error.message}`)
+}
+
+let verifiedHybrid = null
+if (isQ1TrialCard(publicCardData)) {
+  try {
+    verifiedHybrid = validateHybridQuadrantSelection({ podcastDir, episodeDir: path.join(podcastDir, epArg),
+      cardData: publicCardData, scan,
+      finalization: JSON.parse(fs.readFileSync(path.join(podcastDir, epArg, 'selection-finalization.json'), 'utf8')) })
+  } catch (error) { errors.push(`trial Q1 權威鏈無法驗證：${error.message}`) }
+}
+
 const DECAY_QUALIFIER = 'buy_flow_decay_below_50pct'
 const statusCodeForLabel = (value) => String(value ?? '').includes('衰退') ? 'continuation_decay' : null
 const publishedByCall = new Map((pop.calls ?? []).map((c) => [c.call_id ?? `${pop.episode}-${c.code}`, c]))
@@ -112,7 +132,11 @@ for (const callId of new Set([...publishedByCall.keys(), ...frozenByCall.keys()]
   const sourceStatus = publishedCall.source_status ?? frozenCall.source_status ?? null
   const sourceStatusCode = publishedCall.source_status_code ?? frozenCall.source_status_code ?? statusCodeForLabel(sourceStatus)
   const code = String(publishedCall.code ?? callId.match(/(\d{4,6}[A-Z]?)$/)?.[1] ?? '')
-  const scanStatus = scanStatusByCode.get(code) ?? null
+  // Trial Q1 has its own typed issuance and scoring profile, independent of the legacy signal label.
+  const trialQ1 = sourceStatusCode === 'q1_rule_trial' && isQ1TrialCard(publicCardData)
+    && Number(publishedCall.quadrant ?? frozenCall.quadrant) === 1
+    && verifiedHybrid?.q1_stock_ids.includes(code)
+  const scanStatus = trialQ1 ? null : scanStatusByCode.get(code) ?? null
   const scanStatusCode = statusCodeForLabel(scanStatus)
   const qualifiers = new Set([
     ...(publishedCall.issuance_qualifiers ?? []),
@@ -302,14 +326,6 @@ const publicFinalizationPath = path.join(episodeDir, 'public-issuance-finalizati
 const publicCardDataPath = path.join(episodeDir, '下週族群風向', 'card-data.json')
 const hasPublicIssuance = fs.existsSync(publicIssuancePath)
 const hasPublicFinalization = fs.existsSync(publicFinalizationPath)
-let publicCardData
-try {
-  publicCardData = fs.existsSync(publicCardDataPath)
-    ? JSON.parse(fs.readFileSync(publicCardDataPath, 'utf8'))
-    : undefined
-} catch (error) {
-  errors.push(`下週族群風向 card-data 無法讀取/解析：${error.message}`)
-}
 const researchMainlineIssuancePath = path.join(episodeDir, 'research-mainline-shadow-issuance.json')
 if (fs.existsSync(researchMainlineIssuancePath) && !publicCardData?.hybrid_selection_authority) {
   errors.push('episode 已有 research-mainline issuance，card-data 卻漏了 hybrid_selection_authority；禁止研究選股與公開卡斷線')
@@ -318,7 +334,7 @@ if (publicCardData?.hybrid_selection_authority) {
   try {
     const finalizationPath = path.join(episodeDir, 'selection-finalization.json')
     const finalization = JSON.parse(fs.readFileSync(finalizationPath, 'utf8'))
-    const hybrid = validateHybridQuadrantSelection({
+    const hybrid = verifiedHybrid ?? validateHybridQuadrantSelection({
       podcastDir,
       episodeDir,
       cardData: publicCardData,
@@ -328,13 +344,14 @@ if (publicCardData?.hybrid_selection_authority) {
     if (!isDeepStrictEqual(contract.selection_policy?.hybrid_selection_authority, publicCardData.hybrid_selection_authority)) {
       errors.push('forecast selection_policy.hybrid_selection_authority 必須 exact mirror card-data 權威')
     }
+    if (isQ1TrialCard(publicCardData)) validateQ1TrialProfiles(contract, hybrid.q1_stock_ids)
     const researchProfileIds = new Set(Object.entries(contract.profile_snapshots ?? {})
       .filter(([, profile]) => profile?.direction === RESEARCH_MAINLINE_SETTLEMENT_DIRECTION)
       .map(([profileId]) => profileId))
     const researchCallIds = (contract.contracts ?? [])
       .filter((row) => researchProfileIds.has(row.contract_profile))
       .map((row) => row.call_id)
-    const expectedResearchCallIds = hybrid.q1_stock_ids.map((code) => `${String(contract.episode).toUpperCase()}-${code}`)
+    const expectedResearchCallIds = (isQ1TrialCard(publicCardData) ? [] : hybrid.q1_stock_ids).map((code) => `${String(contract.episode).toUpperCase()}-${code}`)
     if (!isDeepStrictEqual(researchCallIds, expectedResearchCallIds)) {
       errors.push(`研究主線 profile calls 必須 exact 等於 hybrid Q1：actual=${researchCallIds.join(',')} expected=${expectedResearchCallIds.join(',')}`)
     }

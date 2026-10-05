@@ -363,6 +363,7 @@ const DECAY_QUALIFIER = 'buy_flow_decay_below_50pct'
 
 function statusCodeForLabel(sourceStatus) {
   const value = String(sourceStatus ?? '')
+  if (value === '試行') return 'q1_rule_trial'
   if (value.includes('研究埋伏') || value === '埋伏') return 'research_mainline_ambush'
   if (value.includes('衰退')) return 'continuation_decay'
   if (value.includes('流出要避')) return 'flow_out_avoid'
@@ -503,7 +504,9 @@ for (const role of SCORED_ROLES) {
         // 否則 forecast checker 只看見 q1/q2，會把混合 call 靜默當成純方向 call。
         source_status: sourceStatus,
         source_status_code: sourceStatusCode,
-        evaluation_basis: quadrant === 1 && hybridSelectionContext?.q1_stock_ids.includes(code[1])
+        evaluation_basis: quadrant === 1 && hybridSelectionContext?.q1_authority === 'rule_trial'
+          ? 'previous selection session close → observation last session close; individual total return minus TAIEX total return'
+          : quadrant === 1 && hybridSelectionContext?.q1_stock_ids.includes(code[1])
           ? `research_mainline_settlement: ${hybridSelectionContext.policy?.policy_version === 'research-mainline-shadow-v3'
             ? 'first trading day open → last trading day close'
             : hybridSelectionContext.policy?.policy_version === 'research-mainline-shadow-v2'
@@ -534,11 +537,12 @@ if (hybridSelectionContext) {
     )
     process.exit(1)
   }
+  const expectedQ1Status = hybridSelectionContext.q1_authority === 'rule_trial' ? 'q1_rule_trial' : 'research_mainline_ambush'
   const wrongResearchStatus = calls
     .filter((call) => call.quadrant === 1)
-    .filter((call) => call.source_status_code !== 'research_mainline_ambush')
+    .filter((call) => call.source_status_code !== expectedQ1Status)
   if (wrongResearchStatus.length) {
-    console.error(`BLOCK: hybrid Q1 必須全部是 typed research_mainline_ambush：${wrongResearchStatus.map((call) => call.call_id).join(',')}`)
+    console.error(`BLOCK: hybrid Q1 必須全部是 typed ${expectedQ1Status}：${wrongResearchStatus.map((call) => call.call_id).join(',')}`)
     process.exit(1)
   }
 }
@@ -761,7 +765,9 @@ const snapshot = {
     : policyArg === 'legacy-card03-card04'
       ? '這是 legacy 口徑：卡③與卡④點名的股票都算公開預測。'
       : '計分只算卡④點名的正式預測；證據頁只補理由，卡③只回顧已發生的籌碼，都不會多算一檔。',
-  benchmark: hybridSelectionContext
+  benchmark: hybridSelectionContext?.q1_authority === 'rule_trial'
+    ? '①試行採選股週最後交易日收盤→觀察週最後交易日收盤，含息報酬減 TAIEX 報酬指數；②③④依各自 contract profile'
+    : hybridSelectionContext
     ? `profile-specific：①研究主線採${hybridSelectionContext.policy?.policy_version === 'research-mainline-shadow-v3'
       ? '首個交易日開盤→最後交易日收盤'
       : hybridSelectionContext.policy?.policy_version === 'research-mainline-shadow-v2'
@@ -813,8 +819,9 @@ if (policyArg === 'quadrants-v2') {
 }
 
 const finalizedNoCall = Boolean(
-  publicIssuanceContext
-  && publicIssuanceContext.finalization.exact_call_ids.length === 0,
+  (publicIssuanceContext && publicIssuanceContext.finalization.exact_call_ids.length === 0)
+  || (hybridSelectionContext?.q1_authority === 'rule_trial'
+    && hybridSelectionContext.ranking_codes.length === 0),
 )
 if (!calls.length && !finalizedNoCall) {
   console.error('BLOCK: forecast role 抽不到任何個股 — DOM 結構可能已變，不寫出空 snapshot（fail-closed）')

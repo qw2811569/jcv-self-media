@@ -2155,3 +2155,14 @@ test('final scanner 留下 PASS scan 後 nonzero，resume 驗 frozen first-pass 
   assert.match(fs.readFileSync(path.join(podcastDir, 'spawn.log'), 'utf8'), /preflight-new-call\.mjs:verify/)
   assert.equal(fs.existsSync(path.join(podcastDir, 'ep46/selection-finalization.json')), true)
 })
+
+test('EP61/62/63 trial boundary preserves EP62 old-cohort reveal and drops research gate from new selection',()=>{
+  for(const episode of ['ep61','ep62','ep63']) {
+    const reveal=buildCommands('compute-verdicts',{episodeArg:episode})
+    const files=reveal.map(row=>path.basename(row.args[0]??''))
+    assert.equal(files.includes('settle-research-shadow-nonblocking.mjs'),episode==='ep63')
+    assert.equal(files.includes('check-research-mainline-strategy.mjs'),episode!=='ep63')
+    const select=buildCommands('check-ma20-coverage',{episodeArg:episode})
+    assert.equal(select.some(row=>row.args[0].endsWith('check-research-mainline-strategy.mjs')),episode==='ep61')
+  }
+})

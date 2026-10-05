@@ -890,7 +890,7 @@ export function validateFormalScannerProvenance({
 
   return {
     applicable: true,
-    lane: hybridSelection ? 'hybrid_research_q1_scanner_q234' : 'formal_scanner',
+    lane: hybridSelection?.q1_authority === 'rule_trial' ? 'q1_rule_trial_scanner_q234' : hybridSelection ? 'hybrid_research_q1_scanner_q234' : 'formal_scanner',
     episode: expectedEpisode,
     selection_policy_version: scanPolicyVersion,
     selection_policy_sha256: scanPolicyHash,

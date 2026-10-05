@@ -130,6 +130,11 @@ from pathlib import Path
 from typing import Any, Callable, Iterable, NamedTuple
 from zoneinfo import ZoneInfo
 
+# The public trial is independent of the retired scanner Q1 / research shadow.
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import q1_rule_trial
+
+
 
 RULE_VERSION = "v5.1-a2-provisional-r1-2026-08-15"
 A3_RULE_VERSION = "v5.2-a3-sector-first-r1-2026-08-23"
@@ -2143,7 +2148,15 @@ def fetch_price_history(
     # 「當日行情缺失」兩道資料檢查負責；時鐘只擋收盤前（13:30 收盤、行情 14:30 前上架）。
     # 舊版寫死 20:00，但證交所 18:10 前就公布齊全：EP60 在 19:4x 提前跑與 20:01 正式跑
     # 結果逐行相同，週五錄音（19:00 前後）卻因此永遠拿不到「誰先表態」榜單。
-    if end > now.date() or (
+    # A separately verified closed Friday may be witnessed after Thursday's
+    # complete close, without requesting or inventing a future Friday quote.
+    advance_closed_slot = (
+        verified_closure_last_session == now.date()
+        and end == now.date() + timedelta(days=1)
+        and end.weekday() == 4
+        and now.hour >= SAME_DAY_SELECTION_EARLIEST_HOUR
+    )
+    if (end > now.date() and not advance_closed_slot) or (
         end == now.date() and now.hour < SAME_DAY_SELECTION_EARLIEST_HOUR
         and verified_closure_last_session is None
     ):
@@ -2155,10 +2168,16 @@ def fetch_price_history(
     cursor = end
     for _ in range(75):
         if cursor.weekday() < 5:
+            if cursor == end and advance_closed_slot:
+                observations.append({"date": cursor.isoformat(), "status": "VERIFIED_CLOSED_ADVANCE",
+                                     "proof": "caller_independently_verified_dual_market_closure",
+                                     "last_complete_session": verified_closure_last_session.isoformat()})
+                cursor -= timedelta(days=1)
+                continue
             # Only the caller's independently verified dual-market closure may
             # bypass the same-day complete-quote gate. An empty response alone
             # never proves that the market was closed.
-            if cursor == end and end == now.date() and verified_closure_last_session is None:
+            if (cursor == end and end == now.date() and verified_closure_last_session is None) or (advance_closed_slot and cursor == verified_closure_last_session):
                 data = fetch_price_day(fetcher, cursor, require_complete=True)
             else:
                 data = fetch_price_day(fetcher, cursor)
@@ -6003,6 +6022,9 @@ def parse_args() -> argparse.Namespace:
             "鏈內自洽鎖不住『這是不是原本那份 intake』，頂層一定要先鎖 bytes。"
         ),
     )
+    parser.add_argument("--q1-authorized-env", type=Path, help="explicit authorized workspace .env; reads FINMIND_TOKEN only")
+    parser.add_argument("--q1-revenue-snapshot", type=Path, help="Pinned prospective revenue snapshot (offline replay)")
+    parser.add_argument("--q1-revenue-snapshot-sha256", help="Exact raw snapshot SHA; required with snapshot")
     parser.add_argument("--refresh", action="store_true", help="忽略 cache，重抓官方資料")
     parser.add_argument("--no-history-write", action="store_true", help="驗證用：不更新 history")
     parser.add_argument(
@@ -6589,6 +6611,8 @@ def main() -> int:
                     "recent2_trust_lots": rounded(recent2_trust, 3),
                     "avg_daily_volume_lots": rounded(avg_daily_volume_lots, 3),
                     "avg_daily_turnover_ntd": rounded(avg_daily_turnover, 0),
+                    **({"q1_trial_avg_daily_turnover_ntd": avg_daily_turnover}
+                       if q1_rule_trial.active(args.episode, args.week_end) else {}),
                     "issued_common_shares": rounded(issued_shares_value, 0),
                     "issued_common_shares_field": company.get(
                         "issued_common_shares_field"
@@ -6875,7 +6899,36 @@ def main() -> int:
             if str(week.get("week_end", "")) < args.week_end.isoformat()
         ],
     }
+    q1_trial_lane = None
+    q1_trial_hashes = {}
+    if q1_rule_trial.active(args.episode, args.week_end):
+        try:
+            pinned = None
+            if args.selection_preflight is not None:
+                first_pass = json.loads((output_dir / "selection-first-pass.json").read_text())
+                pinned = first_pass.get("q1_rule_trial", {}).get("snapshot_ref")
+                if not pinned:
+                    raise q1_rule_trial.TrialAbort("final pass 缺 first-pass trial snapshot；不得改抓新版")
+                if args.q1_revenue_snapshot_sha256 is not None and args.q1_revenue_snapshot_sha256 != pinned["sha256"]:
+                    raise q1_rule_trial.TrialAbort("final pass trial snapshot 與 first-pass pin 不同")
+            elif args.q1_revenue_snapshot is None:
+                pointer = output_dir / "q1-revenue" / "snapshot-ref.json"
+                if pointer.exists(): pinned = json.loads(pointer.read_text())
+            if args.q1_revenue_snapshot is None and pinned is not None:
+                args.q1_revenue_snapshot = output_dir / "q1-revenue" / Path(pinned["path"]).name
+                args.q1_revenue_snapshot_sha256 = pinned["sha256"]
+            q1_trial_lane, q1_trial_hashes = q1_rule_trial.build_lane(
+                evidence, args.episode, market_as_of_date, args.cache_dir.resolve(),
+                args.q1_revenue_snapshot, args.q1_revenue_snapshot_sha256,
+                selection_slot=args.week_end, env_path=args.q1_authorized_env,
+            )
+            q1_rule_trial.pin_for_episode(q1_trial_lane, output_dir.resolve())
+        except q1_rule_trial.TrialAbort as exc:
+            raise DataAbort(str(exc)) from exc
+    elif args.q1_revenue_snapshot is not None or args.q1_revenue_snapshot_sha256 is not None:
+        raise DataAbort("q1 trial revenue replay cannot be attached before EP62 effective slot")
     input_hashes = {
+        **q1_trial_hashes,
         **{
             f"official:{name}": source["sha256"]
             for name, source in sorted(fetcher.sources.items())
@@ -6997,6 +7050,7 @@ def main() -> int:
         "selection_policy_sha256": selection_policy_sha256,
         "selection_policy": selection_policy,
         "input_hashes": input_hashes,
+        **({"q1_rule_trial": q1_trial_lane} if q1_trial_lane is not None else {}),
         "raw_pool": {
             **raw_pool_12,
             "q3": [
@@ -7139,6 +7193,7 @@ def main() -> int:
             "policy_ledger_path": str(policy_ledger_path),
         },
         "market_summary": market_summary,
+        **({"q1_rule_trial": q1_trial_lane, "input_hashes": input_hashes} if q1_trial_lane is not None else {}),
         "main_ranking": selected["latent"],
         "q1_a1_shadow_ranking": quadrant_12_audit[
             "q1_shadow_ranked_candidates"

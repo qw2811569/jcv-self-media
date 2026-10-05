@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { Q1_TRIAL_CONTRACT, trialSourceFiles } from './lib/q1-rule-trial.mjs'
 
 import crypto from 'node:crypto'
 import { spawnSync } from 'node:child_process'
@@ -901,6 +902,10 @@ function currentResearchReceipts(root, contract, receipts, makeReceipt) {
   const contractPath = `${contract.episodeArg}/forecast-contracts.json`
   if (!receipts.some((receipt) => receipt.path === contractPath)) return []
   const { value: forecast } = readJsonInput(root, contractPath, 'current_forecast_contracts')
+  if (forecast.selection_policy?.hybrid_selection_authority?.contract_version === Q1_TRIAL_CONTRACT) {
+    const { value: scan } = readJsonInput(root, `${contract.episodeArg}/biaotai-scan.json`, 'current_trial_scan')
+    return trialSourceFiles(root, scan).map((file, i) => makeReceipt(`current_q1_trial_${i}`, file))
+  }
   const ref = forecast.selection_policy?.hybrid_selection_authority?.q1?.issuance_ref
   if (ref === undefined) return []
   const expectedPath = `${contract.episodeArg}/research-mainline-shadow-issuance.json`

@@ -20,6 +20,7 @@
     "check:biaotai-disclosure": "node podcast/tools/check-biaotai-disclosure.mjs",
     "check:biaotai-round6": "python3 podcast/tools/backtest_biaotai_q34.py && npm run check:biaotai-issued-shares && npm run check:biaotai-disclosure",
     "check:strategy-issuance-registration": "node podcast/tools/check-strategy-issuance-registration.mjs",
+    "check:q1-rule-trial": "node --test podcast/tools/q1-rule-trial-chain.test.mjs podcast/tools/check-q1-trial-pin.test.mjs && node --test --test-name-pattern='EP61/62/63|EP62' podcast/tools/run-podcast-card-job.test.mjs podcast/tools/run-slot.test.mjs && python3 -m unittest discover -s podcast/tests -p test_q1_rule_trial_main.py",
     "check:research-mainline-strategy": "node podcast/tools/check-research-mainline-strategy.mjs --all",
     "check:post-close-scheduler": "node podcast/tools/check-post-close-scheduler.mjs",
     "check:recording-refresh-scheduler": "node podcast/tools/check-recording-refresh-scheduler.mjs",

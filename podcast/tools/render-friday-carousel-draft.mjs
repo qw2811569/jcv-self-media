@@ -85,6 +85,7 @@ function sourceFile(root, epDir, key) {
   insist(typeof key === 'string' && key.length > 0 && !path.isAbsolute(key) && !key.includes('\\')
     && !key.split('/').some((part) => part === '' || part === '.' || part === '..'),
   `card-data.generated_from 路徑不合法：${key}`)
+  if (key === 'data/strategy-evaluation/q1-rule-trial-policy-v1.json') return path.join(root, key)
   if (/^ep\d+\//u.test(key)) return path.join(root, key)
   if (/^research-mainline-shadow-policy-v\d+\.json$/u.test(key)) return path.join(root, 'data/strategy-evaluation', key)
   return path.join(epDir, key)

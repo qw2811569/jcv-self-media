@@ -917,3 +917,36 @@ test('invalidation_void 的範圍必須互斥且指到真的存在的 call', (t)
     }
   }
 })
+
+test('Q1 rule trial profile：真 runner 讀回 ±2 邊界、大中與收盤 return_basis', async (t) => {
+  const { Q1_TRIAL_PROFILE_ID, Q1_TRIAL_PROFILE } = await import('./lib/q1-rule-trial.mjs')
+  for (const [excess, expected] of [[-2.000001,'失準'],[-2,'平手'],[0,'平手'],[2,'平手'],[2.000001,'中'],[10,'大中']]) {
+    await t.test(String(excess), () => {
+      const f = makeFixture()
+      t.after(() => fs.rmSync(f.root,{recursive:true,force:true}))
+      const source = readJson(f.podcastDir,'ep44/forecast-contracts.json')
+      const call = source.contracts.find(row=>row.call_id==='EP44-2610')
+      call.contract_profile = Q1_TRIAL_PROFILE_ID
+      delete call.overrides
+      source.profile_snapshots[Q1_TRIAL_PROFILE_ID] = Q1_TRIAL_PROFILE
+      writeJson(f.podcastDir,'ep44/forecast-contracts.json',source)
+      repinSourceContractFixture(f.podcastDir)
+      const target = readJson(f.podcastDir,'ep46/forecast-contracts.json')
+      target.post_result_adjudication = null
+      writeJson(f.podcastDir,'ep46/forecast-contracts.json',target)
+      const scan = readJson(f.podcastDir,'ep46/reveal-scan-contract.json')
+      scan.meta.benchmark.return_pct = 0
+      const trialRow = scan.rows.find(row=>String(row.id)==='2610')
+      trialRow.adj_pct = excess
+      trialRow.excess_pp_vs_taiex_total_return = excess
+      writeJson(f.podcastDir,'ep46/reveal-scan-contract.json',scan)
+      const run = runCompute(f.podcastDir,['--write'])
+      assert.equal(run.status,0,run.stderr||run.stdout)
+      const output = readJson(f.podcastDir,'ep46/verdicts.computed.json')
+      const row = output.results.find(row=>row.code==='2610')
+      assert.equal(row.verdict,expected)
+      assert.equal(row.profile,Q1_TRIAL_PROFILE_ID)
+      assert.equal(row.return_basis,'previous_close_to_friday_close_total_return')
+    })
+  }
+})

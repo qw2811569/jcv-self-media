@@ -128,3 +128,18 @@ jobs:
             echo "::error::檢查 package.json 的 test script 與 podcast/tools、podcast/tests 的實際結構。" >&2
             exit 1
           fi
+
+  q1-rule-trial:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Q1 rule trial chain and scanner gate
+        env:
+          Q1_TRIAL_REQUIRE_BROWSER: '1'
+        run: npm run check:q1-rule-trial

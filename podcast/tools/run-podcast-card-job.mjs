@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 // 圖卡獨立 consumer：研究交出後啟動 Code 雙模型，不佔用 Cowork 寫稿入口。
+import { q1TrialEpisode, trialSourceFiles, Q1_TRIAL_POLICY_PATH } from './lib/q1-rule-trial.mjs'
 import fs from 'node:fs'
 import { AUTHOR_TRANSACTION_RELATIVE } from './lib/podcast-author-policy.mjs'
 import path from 'node:path'
@@ -319,7 +320,7 @@ export function cardSourceSnapshot(root, ep) {
   const brief = read(path.join(root, ep, 'cowork/brief.research.json'))
   const indexPath = path.join(root, 'data/strategy-evaluation/research-mainline-shadow-index.json')
   let issuedCurrentCohort = false
-  if (Number(ep.slice(2)) >= 60 && regular(root, 'data/strategy-evaluation/research-mainline-shadow-index.json')) {
+  if (!q1TrialEpisode(ep) && Number(ep.slice(2)) >= 60 && regular(root, 'data/strategy-evaluation/research-mainline-shadow-index.json')) {
     const entry = resolveResearchMainlineEntry({ episode: ep, index: read(indexPath) })
     const issuance = `${ep}/research-mainline-shadow-issuance.json`
     issuedCurrentCohort = entry?.issuance_ref?.path === issuance && regular(root, issuance)
@@ -330,6 +331,17 @@ export function cardSourceSnapshot(root, ep) {
     ? readActiveBoundMethodSnapshots({ podcastDir: root, episode: ep }).inputs : null
   const frozenRoles = new Set((frozenMethods ?? []).map(input => input.role))
   const files = new Set(declared.filter(input => !frozenRoles.has(input.role)).map(input => input.path))
+  if (q1TrialEpisode(ep)) {
+    for (const file of [...files]) {
+      if (file === 'data/strategy-evaluation/research-mainline-shadow-index.json'
+        || /^data\/strategy-evaluation\/research-mainline-shadow-policy-v\d+\.json$/u.test(file)
+        || file.startsWith(`${ep}/research-mainline-shadow-`)) files.delete(file)
+    }
+    files.add(Q1_TRIAL_POLICY_PATH)
+    if (regular(root, `${ep}/biaotai-scan.json`)) {
+      for (const file of trialSourceFiles(root, read(path.join(root, ep, 'biaotai-scan.json')))) files.add(file)
+    }
+  }
   for (const method of frozenMethods ?? []) files.add(method.snapshot_path)
   for (const name of ['cowork/brief.research.json', 'cowork/staged/research-pack.md',
     'market-pack.json', 'recording-market-pack.json', 'sector-board.json', 'editorial-intake.preclose.json',
@@ -342,6 +354,7 @@ export function cardSourceSnapshot(root, ep) {
     // The same cohort's future outcome is not an input to its already-issued
     // prediction card. A procedural MISSED card has no issuance and continues
     // to bind the exact settlement bytes.
+    if (q1TrialEpisode(ep) && name.startsWith('research-mainline-shadow-')) continue
     if (name === 'research-mainline-shadow-settlement.json' && issuedCurrentCohort) continue
     files.add(`${ep}/${name}`)
   }
@@ -379,8 +392,8 @@ export function cardSourceSnapshot(root, ep) {
   // A review of unchanged pixels is stale if the authoritative roster or scoring
   // inputs changed. Bind the originals, not the renderer's own card-data copy.
   for (const p of [...(frozenMethods ? [] : ['card-format-system.md']),
-    'data/strategy-evaluation/research-mainline-shadow-policy-v1.json',
-    'data/strategy-evaluation/research-mainline-shadow-index.json']) files.add(p)
+    ...(q1TrialEpisode(ep) ? [Q1_TRIAL_POLICY_PATH] : ['data/strategy-evaluation/research-mainline-shadow-policy-v1.json',
+    'data/strategy-evaluation/research-mainline-shadow-index.json'])]) files.add(p)
   const definition = regular(root, `${ep}/definition-lock.json`)
     ? read(path.join(root, ep, 'definition-lock.json')) : null
   for (const key of ['source_contract_snapshot', 'source_published_snapshot']) {
@@ -515,7 +528,7 @@ export function inspectCardSets(root, contract) {
       ? ['biaotai-scan.json', 'selection-preflight.json', 'selection-first-pass.json', 'selection-finalization.json']
       : ROLE_INPUTS[role] ?? []
     const inputMissing = requiredInputs.filter(p => !regular(epDir, p))
-    if (role === 'friday_carousel' && Number(contract.episodeArg.slice(2)) >= 58
+    if (role === 'friday_carousel' && !q1TrialEpisode(contract.episodeArg) && Number(contract.episodeArg.slice(2)) >= 58
       && !regular(epDir, 'research-mainline-shadow-issuance.json')
       && !regular(epDir, 'research-mainline-shadow-settlement.json')) {
       inputMissing.push('research-mainline-shadow-issuance.json／research-mainline-shadow-settlement.json（二擇一正式核對）')
@@ -528,7 +541,8 @@ export function inspectCardSets(root, contract) {
 }
 function snapshot(root, episode) {
   const files = ['recording-binding.json', 'market-pack.json', 'recording-market-pack.json', 'sector-board.json',
-    'frozen-calls.json', 'published-calls.json', 'research-mainline-shadow-issuance.json', 'research-mainline-shadow-settlement.json',
+    'frozen-calls.json', 'published-calls.json',
+    ...(!q1TrialEpisode(episode) ? ['research-mainline-shadow-issuance.json', 'research-mainline-shadow-settlement.json'] : []),
     'editorial-intake.preclose.json', 'editorial-intake.postclose-delta.json',
     'cowork/brief.research.json', 'cowork/staged/research-pack.md',
     ...(Number(episode.slice(2)) >= 59 ? ['editorial-thesis.md', 'audience-brief.json'] : []),
@@ -694,7 +708,7 @@ function checkStateStatus(jobDir) {
     return null
   } catch { return { status: 'REVIEW_REQUIRED', state: null, state_invalid: true } }
 }
-export async function runCardJob({ podcastDir = DEFAULT_ROOT, workspaceRoot = path.resolve(DEFAULT_ROOT, '../../..'), now = new Date(), check = false,
+async function runCardJobInternal({ podcastDir = DEFAULT_ROOT, workspaceRoot = path.resolve(DEFAULT_ROOT, '../../..'), now = new Date(), check = false,
   episodeArg = 'auto', verifyReviewedOnly = false,
   runner = runChild, groupAlive = processGroupAlive, diskSpace = null, producerBusy = releaseProducerBusy,
   verifySelectionReport = null, inspectMainline = inspectResearchMainlinePreflight } = {}) {
@@ -711,14 +725,14 @@ export async function runCardJob({ podcastDir = DEFAULT_ROOT, workspaceRoot = pa
   // A procedural MISSED settlement cannot exist until the Friday deadline has
   // passed. Reserve the unspent card round until 02:00 on D+1, but only for a
   // real terminal file; it still must pass the indexed authority gate below.
-  const lateTerminalWindow = current.slotType === 'fri' && current.episode >= 58
+  const lateTerminalWindow = !q1TrialEpisode(current.episodeArg) && current.slotType === 'fri' && current.episode >= 58
     && date === dayAfter.toISOString().slice(0, 10) && hour < 2
     && regular(root, `${current.episodeArg}/research-mainline-shadow-settlement.json`)
     && !regular(root, `${current.episodeArg}/research-mainline-shadow-issuance.json`)
   // A legally issued STOCK/CASH decision can arrive after the ordinary 23:00
   // card cutoff. The release lane also accepts that verified issuance through
   // D+1 02:00; keep the last unspent card round available for the same window.
-  const lateIssuedCandidate = current.slotType === 'fri' && current.episode >= FIRST_GENERIC_RELEASE_EPISODE
+  const lateIssuedCandidate = !q1TrialEpisode(current.episodeArg) && current.slotType === 'fri' && current.episode >= FIRST_GENERIC_RELEASE_EPISODE
     && ((date === current.registry.air_date && hour >= 23)
       || (date === dayAfter.toISOString().slice(0, 10) && hour < 2))
     && regular(root, `${current.episodeArg}/research-mainline-shadow-issuance.json`)
@@ -821,7 +835,7 @@ export async function runCardJob({ podcastDir = DEFAULT_ROOT, workspaceRoot = pa
     // but it cannot turn old pixels or a stale WAITING receipt into approval.
     // Verify the registered exact bytes; a loose settlement file is not authority.
     if (state?.status === 'WAITING_CARD_INPUT' && !waitingAuthority
-      && current.slotType === 'fri' && current.episode >= 58) {
+      && current.slotType === 'fri' && current.episode >= 58 && !q1TrialEpisode(current.episodeArg)) {
       try {
         const index = read(path.join(root, 'data/strategy-evaluation/research-mainline-shadow-index.json'))
         const entry = resolveResearchMainlineEntry({ episode: current.episodeArg, index })
@@ -1044,7 +1058,7 @@ export async function runCardJob({ podcastDir = DEFAULT_ROOT, workspaceRoot = pa
     ...(prior?.manual_draft_confirm_binding ? { manual_draft_confirm_binding: prior.manual_draft_confirm_binding } : {}),
     ...(Number.isInteger(prior?.manual_draft_confirm_total_launches)
       ? { manual_draft_confirm_total_launches: prior.manual_draft_confirm_total_launches } : {}),
-    ...(current.slotType === 'fri' && current.episode >= 58
+    ...(!q1TrialEpisode(ep) && current.slotType === 'fri' && current.episode >= 58
       && regular(root, 'data/strategy-evaluation/research-mainline-shadow-index.json')
       ? { effective_policy_ref: effectiveCardPolicyRef(root,
         read(path.join(root, 'data/strategy-evaluation/research-mainline-shadow-index.json')), ep) }
@@ -1320,7 +1334,7 @@ export async function runCardJob({ podcastDir = DEFAULT_ROOT, workspaceRoot = pa
     }
     // A loose MISSED_ISSUANCE file is not authority. The post-deadline path
     // must prove the indexed exact bytes before accepting the blank Q1 card.
-    if (verifyReviewedOnly || regular(path.join(root, ep), 'research-mainline-shadow-settlement.json')) {
+    if (!q1TrialEpisode(ep) && (verifyReviewedOnly || regular(path.join(root, ep), 'research-mainline-shadow-settlement.json'))) {
       try {
         const index = read(path.join(root, 'data/strategy-evaluation/research-mainline-shadow-index.json'))
         const entry = resolveResearchMainlineEntry({ episode: ep, index })
@@ -1463,7 +1477,7 @@ export async function runCardJob({ podcastDir = DEFAULT_ROOT, workspaceRoot = pa
         const target = path.join(root, confirmFiles[who])
         const beforeSha = regular(root, confirmFiles[who]) ? sha(target) : null
         const brief = path.join(jobDir, `${label}-${prior?.attempts ?? 0}.md`)
-        fs.writeFileSync(brief, `本集 ${ep} (${current.registry.air_date})，cwd=${root}。你是 ${who === 'claude' ? 'Claude' : 'Codex'}，只讀覆核已修好的週五草稿，這是 canonical 升格前的獨立確認，不繪圖、不修改任何來源。核對 ${manualClaude} 與 ${manualCodex} 的主張、四張 PNG、HTML、card-data 與 projection；對照當集正式研究主線，不拿前集代替。若不同意請在 ${target} 寫 REJECT 與理由。只有自己確實查完、接受當版才在 ${target} 寫唯一各行：CARD_REVIEW_VERDICT: ACCEPT\nCARD_SUBJECT_SHA256: ${subject}\nCARD_SOURCE_SHA256: ${sourceDigest}\nCARD_DRAFT_PROJECTION_SHA256: ${projectionDigest}\nREVIEWER: ${who === 'claude' ? 'Claude' : 'Codex'}\nCARD_REVIEW_RUN_NONCE: ${nonce}\n不得代另一位簽，也不得修改其他檔案。`)
+        fs.writeFileSync(brief, `本集 ${ep} (${current.registry.air_date})，cwd=${root}。你是 ${who === 'claude' ? 'Claude' : 'Codex'}，只讀覆核已修好的週五草稿，這是 canonical 升格前的獨立確認，不繪圖、不修改任何來源。核對 ${manualClaude} 與 ${manualCodex} 的主張、四張 PNG、HTML、card-data 與 projection；${q1TrialEpisode(ep) ? '對照當集 scanner.q1_rule_trial 與政策／營收快照，不拿研究主線當出卡條件。' : '對照當集正式研究主線，不拿前集代替。'}若不同意請在 ${target} 寫 REJECT 與理由。只有自己確實查完、接受當版才在 ${target} 寫唯一各行：CARD_REVIEW_VERDICT: ACCEPT\nCARD_SUBJECT_SHA256: ${subject}\nCARD_SOURCE_SHA256: ${sourceDigest}\nCARD_DRAFT_PROJECTION_SHA256: ${projectionDigest}\nREVIEWER: ${who === 'claude' ? 'Claude' : 'Codex'}\nCARD_REVIEW_RUN_NONCE: ${nonce}\n不得代另一位簽，也不得修改其他檔案。`)
         const launched = await exec(label, '/bin/bash', [path.join(workspaceRoot, `scripts/${who === 'claude' ? 'launch-claude.sh' : 'launch-codex.sh'}`), '--local', brief],
           workspaceRoot, who === 'claude' ? { ...process.env, ...CLAUDE_MODEL_ENV, CLAUDE_LOCAL_OUTPUT_FORMAT: 'json' } : process.env)
         launchCounts[who] = (launchCounts[who] ?? 0) + 1
@@ -1680,10 +1694,29 @@ export async function runCardJob({ podcastDir = DEFAULT_ROOT, workspaceRoot = pa
     shared = shared.replace('用既有 renderer。',
       '週五「下週族群表態」先依本集正式 policy_ref、官方交易日曆與研究發行紀錄產出當集 card-data.json、draft-roster-projection.json；另建 render-options.json（schema_version=friday-carousel-render-options-v1、episode、revealWindows、closedDayNames、revealCorrection；開獎窗照 definition-lock，休市名稱照官方日曆，無更正填 null）。從 podcast 根執行 node tools/render-friday-carousel-draft.mjs --episode ' + ep + ' 產四頁 HTML／PNG／240 縮圖及 render-qa 收據，失敗就修當集輸入，不複製 EP58/下週族群風向/shot.mjs，也不重寫每集渲染程式。此 CLI 只證視覺草稿，不能代替 check-card-qa、雙方實看、正式升格與發布回執；不得拿 DRAFT_VISUAL_QA_PASS 冒充整組圖卡完成。')
   }
+  if (q1TrialEpisode(ep)) {
+    shared = shared.replace('Q1 只能投影正式 research-mainline issuance；缺發行紀錄不等於 CASH，禁止回退 scanner.main_ranking 或強迫每格兩檔。',
+      'Q1 exact 投影 scanner.q1_rule_trial.ranking，標試行，0 檔顯示本週無符合；研究主線為內部影子，不擋出卡。不得用舊 scanner.main_ranking 補位。')
+      .replace('依本集正式 policy_ref、官方交易日曆與研究發行紀錄產出', '依本集 scanner 與官方日曆產出')
+      .replace('新 renderer 須讀本集 issuance.policy_ref', '新 renderer 須讀本集 scanner.q1_rule_trial.policy_ref')
+      .replace('v3 進場為次週首個交易日開盤，出場為同週最後交易日收盤', 'trial 公開計分基期為選股週最後交易日收盤，期末為觀察週最後交易日收盤')
+    shared += `\nEP62+ 試行：從當集 scanner.q1_rule_trial 重算 Q1；寫好當集草稿的開獎與日期後，執行 node tools/prepare-q1-rule-trial-draft.mjs --episode ${ep}，再執行通用 renderer。Q1 不採研究主線 issuance 或 settlement；公開計分仍採選股週末收盤到觀察週末收盤。卡面須標試行與進場價差異，不宣稱勝率。\n`
+  }
   if (waiting.length && attempt === 1) shared = shared.replace(`第一組完成後繼續其他組；本集 ${inventory.length} 組全部列入 manifest，再做全體收據。`, '只完成本輪有來源的 scope；缺上游組不繪製、不登記為已完成，整集收據維持未完成。')
   const producerBrief = path.join(jobDir, `producer-${attempt}.md`)
   fs.writeFileSync(producerBrief, `${shared}\n你是 Claude Code 主責產製者。反駁只做一組/只跑gate算完成的想法。查看已完成部分避免重做，${waiting.length && attempt === 1 ? '完成本輪有來源的 scope；缺上游組等待下一輪' : '完成所有 scope'}。${attempt > 1 ? `先互讀 ${jobDir}/codex-review-${attempt - 1}.md，逐項同意或提出具體反證並解決分歧。` : ''}你只能記自己的審核，Codex 下一階段會獨立反證。最終原文寫 ${jobDir}/claude-review-${attempt}.md。`)
   const produced = await exec('claude-card-production', '/bin/bash', [path.join(workspaceRoot, 'scripts/launch-claude.sh'), '--local', producerBrief], workspaceRoot, { ...process.env, ...CLAUDE_MODEL_ENV, CLAUDE_LOCAL_OUTPUT_FORMAT: 'json' })
+  if (produced && releaseRound && q1TrialEpisode(ep)) {
+    if (!await exec('q1-trial-draft-projection', process.execPath,
+      [path.join(root, 'tools/prepare-q1-rule-trial-draft.mjs'), '--episode', ep, '--root', root], root)
+      || !await exec('q1-trial-draft-render', process.execPath,
+        [path.join(root, 'tools/render-friday-carousel-draft.mjs'), '--episode', ep, '--root', root], root)) {
+      result.status = 'RELEASE_BLOCKED'
+      result.error_code = 'Q1_TRIAL_DRAFT_BLOCKED'
+      result.next_action = '查 scanner snapshot、當集 draft 與 renderer 錯誤；未通過不得升格。'
+      persist(); return result
+    }
+  }
   // EP60+: the model renders a draft only. Both reviewers must accept the
   // exact draft before the deterministic producer writes anything canonical.
   // The draft card-data and projection are renderer outputs that the source
@@ -1712,9 +1745,13 @@ export async function runCardJob({ podcastDir = DEFAULT_ROOT, workspaceRoot = pa
   const reviewerBrief = path.join(jobDir, `reviewer-${attempt}.md`)
   // The reviewer needs an independent, current-version audit, not the
   // producer's full work order. EP58 spent more time re-reviewing than drawing.
-  const reviewerContext = Number(ep.slice(2)) >= 60
+  let reviewerContext = Number(ep.slice(2)) >= 60
     ? `${methodRead}\n本集 ${ep} (${current.registry.air_date}) 驗收範圍：${inventory.map(s => s.role).join('、')}；本輪缺上游者只記缺件，不補畫。原料入口 ${briefPath}。先看本輪實際圖片、card-data 與 ${cardFormatReference}${current.slotType === 'fri' ? ' §4.1' : ''}；有 source-map 的系列讀當版 source-map，週五族群風向沒有該檔時依 card-data.generated_from 及正式 issuance／settlement 逐項追到已驗來源與 SHA，不得要求它補一份不存在的 source-map。只查卡面實際主張及其關鍵反證，不重讀與卡面無關的整包原始檔，也不執行產製任務。四項分開下判斷：①每個數字／公司／日期與來源是否一致；②承諾的組數、正式發行名單及前週公開母體是否齊全；③交易日、政策版本與開獎期間是否正確；④逐張 1080／240 的可讀性、觀點與口吻。任何應有來源缺失、具體反證或卡面未看見即 REJECT，附檔名與定點修法；不得以省時為由略過既有 gate、改 SHA 或冒充實看。${current.slotType === 'fri' ? 'Q1 只認正式 research-mainline issuance；Q2–Q4 核對 final scanner。v3 以次週首個交易日開盤到同週最後交易日收盤，休市日不可當成交日；EP60+ 再用官方日曆與 resolveResearchMainlineExecutionWindow 獨立重算卡面的「下週＝」、card-data 與 contracts，不能只看它們互相一致。' : ''}禁止改廣播稿、標題敘述、研究 brief、canonical、registry、tools、排程、Notion 或已發圖卡。`
     : shared
+  if (q1TrialEpisode(ep)) reviewerContext = reviewerContext
+    .replace('及正式 issuance／settlement', '及當集 scanner、政策與原始營收快照')
+    .replace('Q1 只認正式 research-mainline issuance；Q2–Q4 核對 final scanner。v3 以次週首個交易日開盤到同週最後交易日收盤，休市日不可當成交日；EP60+ 再用官方日曆與 resolveResearchMainlineExecutionWindow 獨立重算卡面的「下週＝」、card-data 與 contracts，不能只看它們互相一致。',
+      'Q1 exact 核對 scanner.q1_rule_trial.ranking、政策與原始營收快照，標試行且不足不補；研究主線為內部影子，不作發卡條件。Q2–Q4 核對 final scanner。公開尺以選股週最後交易日收盤至觀察週最後交易日收盤，超額 ±2pp；用官方日曆獨立重算「下週＝」與契約窗口，休市日不可當成交日。卡面需揭露實際進場價可能不同，0 檔須寫本週無符合。')
   fs.writeFileSync(reviewerBrief, `${reviewerContext}\n你是 Codex 獨立卡面驗收者，先逐組用眼睛看實際 PNG/JPG 並核對數字、日期、來源與敘事，在 ${jobDir}/codex-review-${attempt}.md 先寫自己的暫定結論與具名反證；然後才讀 ${jobDir}/claude-review-${attempt}.md，逐項比對、修正或反駁並留痕，不得直接照抄 Claude 的結論。${releaseRound ? 'EP60+ 週五草稿這輪只審不改圖片、HTML、card-data 或 projection；有實質缺口就 REJECT 並寫明定點修法，下輪由產製者修，避免在另一位審核者看過後偷換草稿。' : '請實質反駁並只修圖卡需要修的地方。'}紀錄你的原文 ${jobDir}/codex-review-${attempt}.md；不得幫 Claude 簽名。Claude 產製程序成功=${produced}；失敗也先核對已交付再補缺件。跑既有來源綁定/visual/card-process/QA，審核不得只補收據。${releaseRound ? `EP60+ 週五草稿的三份本集收據不可沿用前集：只在雙方實際看過同一版、決定接受後，對缺收據或本輪改過的 scope 跑 node tools/check-card-process.mjs ${ep} --scope <scope> --init（此指令會重置該 scope 的人審欄位，不得對已驗未改的 scope 重跑），依 Claude 原文與你實際覆核填入真實 audited／reviewers／items；逐張實看 1080 與 240 後，對相應 scope 跑 node tools/check-visual-signoff.mjs ${ep} --sign Codex --scope <scope>；再跑 node tools/check-card-source-alignment.mjs ${ep} --record。任一收據或 gate 紅就記缺口，不得用舊集收據複製、手搬 SHA 或假簽。` : ''}若有實質分歧，記到該檔供下一輪 Claude 互讀回應。`)
   await exec('codex-card-review', '/bin/bash', [path.join(workspaceRoot, 'scripts/launch-codex.sh'), '--local', reviewerBrief], workspaceRoot)
   if (releaseRound) {
@@ -1819,6 +1856,23 @@ export async function runCardJob({ podcastDir = DEFAULT_ROOT, workspaceRoot = pa
     }
   }
 }
+export async function runCardJob(options = {}) {
+  try { return await runCardJobInternal(options) }
+  catch (error) {
+    if (!String(error.message).startsWith('q1 rule trial:')) throw error
+    const root = path.resolve(options.podcastDir ?? DEFAULT_ROOT)
+    const current = loadEpisodeContract({ podcastDir: root, episodeArg: options.episodeArg ?? 'auto' })
+    const statePath = path.join(root, 'data/card-jobs', current.episodeArg, 'latest.json')
+    let prior = {}
+    try { prior = read(statePath) } catch {}
+    const result = { ...prior, episode: current.episodeArg, slot_type: current.slotType,
+      status: 'INPUT_BLOCKED', input_errors: [error.message],
+      next_action: '核對當集 trial snapshot、raw bytes、政策及覆蓋證據；不得把缺件當本週無符合。' }
+    if (!options.check) { fs.mkdirSync(path.dirname(statePath), { recursive: true }); atomic(statePath, result) }
+    return result
+  }
+}
+
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   try {
     if (process.argv[2] === '--reconcile' && /^ep\d+$/.test(process.argv[3] ?? '') && process.argv.length === 4) {

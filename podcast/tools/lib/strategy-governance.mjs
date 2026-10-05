@@ -435,7 +435,7 @@ export function computeQ1Kpi({ publishedCalls, verdicts }) {
   const q1Calls = publishedCalls.calls.filter(
     (call) => call?.scored !== false
       && quadrant(call?.quadrant) === 1
-      && call?.source_status_code !== 'research_mainline_ambush',
+      && !['research_mainline_ambush', 'q1_rule_trial'].includes(call?.source_status_code),
   )
   const issuedIds = new Set()
   for (const [index, call] of q1Calls.entries()) {

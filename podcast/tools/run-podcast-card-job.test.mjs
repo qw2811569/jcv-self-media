@@ -4,7 +4,7 @@ import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
 import crypto from 'node:crypto'
-import { spawn } from 'node:child_process'
+import { spawn, spawnSync } from 'node:child_process'
 import { inspectCardSets, runCardJob, runChild, cardSubject, cardSourceSnapshot, cardGatesFor, reconcileOrphanedCardRun, cardModelUsage, releaseProducerBusy, fridayFinalizationInputError, draftProjectionDigest, releaseCompleted } from './run-podcast-card-job.mjs'
 import { buildManifest, loadEpisodeContract } from './lib/episode-contract.mjs'
 import { classifyLaneResult, tickExitCode } from './lib/production-notify.mjs'
@@ -12,9 +12,11 @@ import { productionCost } from './report-podcast-production-cost.mjs'
 import { freezeBoundMethods } from './lib/bound-method-snapshots.mjs'
 import { currentCanonicalRefs, readCanonicalAudienceVersion } from './lib/audience-tone-contract.mjs'
 
-function fixture(t, { slot = 'fri', episode = 56 } = {}) {
-  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'card-worker-'))
-  t.after(() => fs.rmSync(root, { recursive: true, force: true }))
+function fixture(t, { slot = 'fri', episode = 56, nested = false } = {}) {
+  const outer = fs.mkdtempSync(path.join(os.tmpdir(), 'card-worker-'))
+  const root = nested ? path.join(outer, 'workspace/podcast') : outer
+  fs.mkdirSync(root, { recursive: true })
+  t.after(() => fs.rmSync(outer, { recursive: true, force: true }))
   fs.mkdirSync(path.join(root, 'tools'))
   fs.copyFileSync(path.join(import.meta.dirname, 'episode-types.json'), path.join(root, 'tools/episode-types.json'))
   const ep = `ep${episode}`
@@ -2587,4 +2589,95 @@ test('EP60 人工草稿簽收：驗簽後、寫接受收據前來源被換版（
   assert.match(result.next_action, /人工簽收後來源、卡面或草稿投影又變動/u)
   assert.equal(h.labels.some(label => label.startsWith('release:')), false)
   assert.ok(h.canonicalAbsent())
+})
+
+function ep62TrialRound(t, { sourceFreeze=false }={}) {
+  const f=fixture(t,{episode:62,nested:true});f.writeBrief();f.populate()
+  const file=path.join(f.root,'case.json');fs.writeFileSync(file,JSON.stringify({stocks:[{code:'9991'}]}))
+  // The actual Python scanner main writes the trial lane, raw CAS and policy.
+  const scanRun=spawnSync('python3',[path.join(import.meta.dirname,'testlib/q1-trial-fixture.py'),'--root',f.root,'--case',file],{encoding:'utf8'})
+  assert.equal(scanRun.status,0,scanRun.stderr)
+  writePromotedAudienceBrief(f)
+  const dir=path.join(f.root,f.ep)
+  const scanFile=path.join(dir,'biaotai-scan.json');const scan=JSON.parse(fs.readFileSync(scanFile));scan.selection_preflight={gate:'PASS'}
+  fs.writeFileSync(scanFile,JSON.stringify(scan))
+  fs.writeFileSync(path.join(dir,'selection-preflight.json'),'{"gate":"PASS"}')
+  fs.writeFileSync(path.join(dir,'selection-first-pass.json'),'{}')
+  const shaFile=name=>crypto.createHash('sha256').update(fs.readFileSync(path.join(dir,name))).digest('hex')
+  fs.writeFileSync(path.join(dir,'selection-finalization.json'),JSON.stringify({episode:f.ep,scan_sha256:shaFile('biaotai-scan.json'),receipt_sha256:shaFile('selection-preflight.json'),first_pass_sha256:shaFile('selection-first-pass.json')}))
+  fs.writeFileSync(path.join(f.root,'data/strategy-evaluation/research-mainline-shadow-index.json'),'broken research index')
+  fs.writeFileSync(path.join(dir,'research-mainline-shadow-settlement.json'),'broken shadow settlement')
+  if(sourceFreeze){
+    const briefPath=path.join(dir,'cowork/brief.research.json')
+    const receipt=(role,rel)=>{const bytes=fs.readFileSync(path.join(f.root,rel));return {role,path:rel,bytes:bytes.length,producer_lane:'none',sha256:crypto.createHash('sha256').update(bytes).digest('hex')}}
+    fs.writeFileSync(briefPath,JSON.stringify({episode:f.ep,phase:'research',required_inputs:[receipt('audience_and_tone','audience-and-tone.md'),receipt('voice_profile','voice-profile-奎叔.md'),receipt('card_format_system','card-format-system.md')],optional_inputs:[]}))
+    const briefSha=crypto.createHash('sha256').update(fs.readFileSync(briefPath)).digest('hex')
+    freezeBoundMethods({podcastDir:f.root,episode:f.ep,briefSha256:briefSha})
+    fs.writeFileSync(path.join(dir,'cowork/source-freeze.json'),JSON.stringify({schema_version:'podcast-source-freeze/v1',episode:f.ep,brief_research_sha256:briefSha}))
+  }
+  f.options.now=new Date('2026-10-09T20:00:00+08:00')
+  return f
+}
+
+test('EP62 card job broken research index does not block; concurrent shadow writes are unprotected; trial draft failure is notified, nonzero and sticky',async t=>{
+  const f=ep62TrialRound(t);const labels=[]
+  const runner=async (_file,args)=>{
+    const script=path.basename(args[0]??'');labels.push(script)
+    if(script==='launch-claude.sh'){
+      fs.writeFileSync(path.join(f.root,f.ep,'research-mainline-shadow-issuance.json'),'shadow writer committed during production')
+    }
+    if(script==='prepare-q1-rule-trial-draft.mjs')return {code:2}
+    return {code:0}
+  }
+  const result=await runCardJob({...f.options,producerBusy:()=>false,runner})
+  assert.equal(result.status,'RELEASE_BLOCKED',JSON.stringify(result))
+  assert.equal(result.error_code,'Q1_TRIAL_DRAFT_BLOCKED')
+  assert.equal(result.effective_policy_ref,undefined)
+  assert.equal(result.process_settlement,undefined)
+  assert.ok(labels.includes('prepare-q1-rule-trial-draft.mjs'))
+  assert.equal(classifyLaneResult('cards',result).kind,'blocked')
+  assert.equal(tickExitCode({cards:result},{cards:true}),4)
+  const checked=await runCardJob({...f.options,check:true,runner:()=>assert.fail('check must be read-only')})
+  assert.equal(checked.status,'RELEASE_BLOCKED')
+  // This assertion executes snapshot() after a *successful* deterministic
+  // draft/render stage, so keeping the old protection list fails this test.
+  fs.rmSync(path.join(f.root,'data/card-jobs',f.ep),{recursive:true,force:true})
+  let reviewed=false
+  const concurrent=await runCardJob({...f.options,producerBusy:()=>false,runner:async (_file,args)=>{
+    const script=path.basename(args[0]??'')
+    if(script==='launch-claude.sh')fs.writeFileSync(path.join(f.root,f.ep,'research-mainline-shadow-issuance.json'),'another shadow revision')
+    if(script==='launch-codex.sh') {reviewed=true;return {code:1}}
+    return {code:0}
+  }})
+  assert.equal(reviewed,true,JSON.stringify(concurrent))
+  assert.equal(concurrent.status,'REVIEW_REQUIRED')
+})
+
+test('EP62 --verify-reviewed bypasses missing/malformed research entry without launching a model',async t=>{
+  const f=ep62TrialRound(t,{sourceFreeze:true});let models=0
+  const result=await runCardJob({...f.options,episodeArg:'ep62',verifyReviewedOnly:true,now:new Date('2026-10-10T12:00:00+08:00'),producerBusy:()=>false,
+    runner:async (_file,args)=>{if(args.some(a=>/launch-(claude|codex)\.sh$/.test(a)))models++;return {code:0}}})
+  assert.equal(result.status,'REPAIR_REQUIRED',JSON.stringify(result)) // no signatures yet
+  assert.equal(result.process_settlement,undefined);assert.equal(result.effective_policy_ref,undefined)
+  assert.equal(models,0)
+})
+
+test('EP62 replay failure at card source boundary returns INPUT_BLOCKED and persists it without buying models',async t=>{
+  const f=ep62TrialRound(t);const scan=JSON.parse(fs.readFileSync(path.join(f.root,f.ep,'biaotai-scan.json')))
+  const raw=path.join(f.root,path.dirname(scan.q1_rule_trial.snapshot_ref.path),scan.q1_rule_trial.snapshot.sources[0].path)
+  fs.appendFileSync(raw,' ')
+  const result=await runCardJob({...f.options,producerBusy:()=>false,runner:()=>assert.fail('invalid replay must precede a paid round')})
+  assert.equal(result.status,'INPUT_BLOCKED');assert.match(result.input_errors.join(' '),/revenue raw SHA drift/)
+  assert.equal(JSON.parse(fs.readFileSync(path.join(f.root,'data/card-jobs',f.ep,'latest.json'))).status,'INPUT_BLOCKED')
+  // Also corrupt the source *after* initial validation: this reaches the
+  // unguarded post-render snapshot boundary, rather than the early guard.
+  const later=ep62TrialRound(t);const laterScan=JSON.parse(fs.readFileSync(path.join(later.root,later.ep,'biaotai-scan.json')))
+  const laterRaw=path.join(later.root,path.dirname(laterScan.q1_rule_trial.snapshot_ref.path),laterScan.q1_rule_trial.snapshot.sources[0].path)
+  let corrupted=false
+  const afterRender=await runCardJob({...later.options,producerBusy:()=>false,runner:async (_file,args)=>{
+    if(path.basename(args[0]??'')==='prepare-q1-rule-trial-draft.mjs'){fs.appendFileSync(laterRaw,' ');corrupted=true}
+    return {code:0}
+  }})
+  assert.equal(corrupted,true)
+  assert.equal(afterRender.status,'INPUT_BLOCKED');assert.match(afterRender.input_errors.join(' '),/revenue raw SHA drift/)
 })

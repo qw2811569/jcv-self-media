@@ -5,8 +5,9 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { createHash, randomUUID } from 'node:crypto'
 import { fileURLToPath } from 'node:url'
+import { q1TrialEpisode } from './lib/q1-rule-trial.mjs'
 import { inspectResearchMainlineJob } from './lib/research-mainline-job.mjs'
-import { parseResearchMainlineTradingCalendar, RESEARCH_MAINLINE_V2_CALENDAR_CONTRACT } from './lib/research-mainline-strategy.mjs'
+import { parseResearchMainlineTradingCalendar, researchMainlineWeekday, RESEARCH_MAINLINE_V2_CALENDAR_CONTRACT } from './lib/research-mainline-strategy.mjs'
 import { notifyLaneResult } from './lib/production-notify.mjs'
 
 const ROOT = path.resolve(import.meta.dirname, '..')
@@ -61,7 +62,20 @@ export async function prepareResearchMainlineCalendar({ podcastDir = ROOT, episo
   const fridaySourceWindow = local.weekday === 'Fri' && local.minute >= 16 * 60 + 30
   if (!earlySourceWindow && !fridaySourceWindow) return { status: 'NOT_DUE' }
   const root = fs.realpathSync(podcastDir)
-  const gate = inspectResearchMainlineJob({ podcastDir: root, episode, now })
+  let registry
+  try { registry = JSON.parse(fs.readFileSync(safeFile(root, 'episode-registry.json'), 'utf8')) }
+  catch (error) { return { status: 'INPUT_BLOCKED', episode, error: `registry unavailable: ${error.message}` } }
+  const target = episode ?? registry.active_episode
+  const row = registry.episodes?.[target]
+  let friday = false
+  try { friday = researchMainlineWeekday(row?.air_date) === 'Fri' } catch {}
+  // Trial calendar authority comes from the Friday registry and official raw
+  // schedule, never the research index, policy lineage or journal.
+  const gate = q1TrialEpisode(target)
+    ? (friday && row?.slot_type === 'fri' && /^\d{4}-\d{2}-\d{2}$/u.test(row.air_date ?? '')
+      ? { episode: target, context: { v2: true, row, paths: { calendar: `${target}/research-mainline-trading-calendar-${row.air_date}.json` } } }
+      : { episode: target, blockers: [{ message: 'trial Friday registry missing or invalid' }] })
+    : inspectResearchMainlineJob({ podcastDir: root, episode, now })
   if (['ALREADY_ISSUED', 'ALREADY_TERMINAL'].includes(gate.status)) return { status: 'NOT_APPLICABLE', episode: gate.episode, reason: gate.status }
   const ctx = gate.context
   if (!ctx) return { status: 'INPUT_BLOCKED', episode: gate.episode, errors: gate.blockers }

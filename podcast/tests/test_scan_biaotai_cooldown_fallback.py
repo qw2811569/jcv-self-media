@@ -101,6 +101,11 @@ def make_tree(base: Path) -> Path:
     (podcast / "tools").mkdir()
     for name in DATA_FILES:
         shutil.copyfile(PODCAST / "data" / name, podcast / "data" / name)
+    shutil.copyfile(PODCAST / 'tools/q1_rule_trial.py', podcast / 'tools/q1_rule_trial.py')
+    (podcast / 'data/strategy-evaluation').mkdir()
+    for name in ('q1-rule-trial-policy-v1.json', 'q1-rule-trial-owner-rulings-2026-10-06.md',
+                 'q1-rule-trial-preregistration-2026-10-06.md'):
+        shutil.copyfile(PODCAST / 'data/strategy-evaluation' / name, podcast / 'data/strategy-evaluation' / name)
     # 被執行的 scanner 必須是真實檔案（不是 symlink），它的 __file__ 才會指向這棵樹。
     shutil.copyfile(MODULE_PATH, podcast / "tools" / "scan_biaotai.py")
     shutil.copyfile(PODCAST / "tools" / "episode-types.json",
@@ -282,6 +287,15 @@ class MainWiringTests(unittest.TestCase):
                 "--price-start", price_start.isoformat(), "--output-dir", str(output),
                 "--policy-ledger", str(self.ledger), "--cache-dir", str(self.base / "cache"),
                 "--history", str(self.base / "history.json"), "--no-history-write"]
+        if episode >= 62:
+            from q1_rule_trial import sha_bytes, latest_available_month
+            snapshot = {"schema_version": "q1-rule-trial-snapshot-v1", "selection_date": week_end.isoformat(),
+                        "observed_at": week_end.isoformat() + "T18:00:00+08:00",
+                        "latest_month": latest_available_month(week_end), "sources": []}
+            payload = json.dumps(snapshot).encode()
+            file = self.base / 'synthetic-empty-revenue.json'
+            file.write_bytes(payload)
+            argv += ['--q1-revenue-snapshot', str(file), '--q1-revenue-snapshot-sha256', sha_bytes(payload)]
         if not ledger_write:
             argv.append("--no-policy-ledger-write")
         self.q2_inputs: list[list[str]] = []

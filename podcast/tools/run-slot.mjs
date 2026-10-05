@@ -142,7 +142,7 @@ function actualBiaotaiPolicyPin(podcastDir, declared, label) {
   }
 }
 
-function resolveBiaotaiSelectionPolicy({
+export function resolveBiaotaiSelectionPolicy({
   podcastDir,
   declared,
   episode,
@@ -636,6 +636,10 @@ export function buildCommands(step, params) {
     case 'check-reveal-daily':
       return [nodeCommand('check-reveal-daily.mjs', episodeArg)]
     case 'compute-verdicts':
+      if (parseEpisodeArg(episodeArg) >= 63) return [
+        nodeCommand('settle-research-shadow-nonblocking.mjs', episodeArg),
+        nodeCommand('compute-verdicts.mjs', episodeArg, '--write'),
+      ]
       return [
         {
           ...nodeCommand('settle-research-mainline.mjs', episodeArg, '--write'),
@@ -721,7 +725,7 @@ export function buildCommands(step, params) {
       return [
         nodeCommand('check-biaotai-scan-capability.mjs', episodeArg),
         nodeCommand('check-ma20-coverage.mjs', episodeArg),
-        ...(parseEpisodeArg(episodeArg) >= 52
+        ...(parseEpisodeArg(episodeArg) >= 52 && parseEpisodeArg(episodeArg) < 62
           ? [{
               ...nodeCommand('check-research-mainline-strategy.mjs', episodeArg),
               failureGate: 'research-mainline-strategy',

@@ -40,6 +40,7 @@ function makeFixture() {
     'q4-return-band.mjs',
     'biaotai-public-issuance.mjs',
     'hybrid-quadrant-selection.mjs',
+    'q1-rule-trial.mjs',
     'research-mainline-strategy.mjs',
     'research-mainline-lineage.mjs',
     'market-closure.mjs',

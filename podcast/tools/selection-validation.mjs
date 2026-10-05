@@ -124,6 +124,17 @@ export function validateScanTradingSessions(scan, n) {
     }
     expected = weekdays.filter(day => {
       const row = byDate.get(day)
+      // Thursday trial witness uses independently verified Friday closure,
+      // not a future empty-quote response. Recheck the caller claim against
+      // this consumer's dual-market authority before accepting pinned replay.
+      if (n >= 62 && row?.status === 'VERIFIED_CLOSED_ADVANCE') {
+        const closure = confirmedDualMarketClosure(day)
+        if (day !== dateKey(m.week_end) || !closure
+          || row.proof !== 'caller_independently_verified_dual_market_closure'
+          || row.last_complete_session !== closure.last_complete_session
+          || calendar.market_as_of_date !== closure.last_complete_session) fail(`scan advance closure authority ep${n}`)
+        return false
+      }
       if (!row || !['COMPLETE', 'CLOSED'].includes(row.status)
         || !/^[a-f0-9]{64}$/u.test(row.twse_source_sha256)
         || !/^[a-f0-9]{64}$/u.test(row.tpex_source_sha256)) fail(`scan market calendar missing/invalid ${day} ep${n}`)

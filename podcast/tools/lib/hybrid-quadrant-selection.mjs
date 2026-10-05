@@ -1,3 +1,4 @@
+import { Q1_TRIAL_CONTRACT, q1TrialEpisode, validateQ1TrialAuthority } from './q1-rule-trial.mjs'
 import { createHash } from 'node:crypto'
 import fs from 'node:fs'
 import { isDeepStrictEqual } from 'node:util'
@@ -308,6 +309,8 @@ const cardRoster = (cardData) => Object.fromEntries(QUADRANTS.map((quadrant) => 
 ]))
 
 export function validateHybridQuadrantSelection({ podcastDir, episodeDir, cardData, scan, finalization }) {
+  if (cardData?.hybrid_selection_authority?.contract_version === Q1_TRIAL_CONTRACT) return validateQ1TrialAuthority({ podcastDir, episodeDir, cardData, scan, finalization })
+  if (q1TrialEpisode(path.basename(episodeDir))) fail('EP62 trial 必須使用規則 scanner authority')
   const authority = cardData?.hybrid_selection_authority
   exactKeys(authority, ['contract_version', 'copy_bindings', 'q1', 'q2_q4'], 'card-data.hybrid_selection_authority')
   if (authority.contract_version !== HYBRID_QUADRANT_SELECTION_CONTRACT) {

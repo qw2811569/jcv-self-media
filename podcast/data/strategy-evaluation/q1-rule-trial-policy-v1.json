@@ -1,0 +1,101 @@
+{
+  "schema_version": "q1-rule-trial-policy-v1",
+  "policy_version": "q1-rule-trial@1",
+  "effective_episode": "EP62",
+  "effective_selection_slot": "2026-10-09",
+  "trial_weeks": 26,
+  "report_weeks": [
+    4,
+    13,
+    26
+  ],
+  "profile_id": "quadrants-v2.q1-rule-trial@1",
+  "rule": "QUIET&R3&C1",
+  "universe": {
+    "stock_id_regex": "^[1-9]\\d{3}$",
+    "markets": [
+      "上市",
+      "上櫃"
+    ],
+    "exclude_prefixes": [
+      "91"
+    ],
+    "ordinary_share_rules": "scanner.is_ordinary_share",
+    "min_avg_daily_turnover_ntd": 50000000,
+    "min_last_raw_close": 5,
+    "require_future_price": false
+  },
+  "conditions": {
+    "quiet_abs_total_return_pct_lte": 3,
+    "revenue_yoy_gte": 0.2,
+    "acc_gt": 0,
+    "acc_prior_months": 3,
+    "revenue_positive_required": true,
+    "month_available_next_month_day": 14,
+    "foreign_weekly_net_gt": 0,
+    "trust_weekly_net_gt": 0,
+    "foreign_excludes_dealers": true
+  },
+  "ranking": [
+    "revenue_yoy_desc",
+    "avg_daily_turnover_desc",
+    "stock_id_asc_for_exact_ties"
+  ],
+  "capacity": 2,
+  "insufficient": "select_actual_count_including_zero",
+  "scoring": {
+    "metric": "individual_total_return_minus_TAIEX_total_return_index_pp",
+    "hit": "excess > +2",
+    "partial": "-2 <= excess <= +2",
+    "miss": "excess < -2",
+    "window": "selection_last_session_close_to_observation_last_session_close",
+    "large_hit_rule": "先 hit 成立，且超額 >= 10pp → large_hit",
+    "auxiliary_open_return": "report_only_never_changes_public_verdict"
+  },
+  "public_copy": {
+    "label": "① 埋伏股（試行）",
+    "empty": "本週無符合",
+    "disclosure": "以選股週最後交易日收盤計，實際進場價可能不同"
+  },
+  "research_mainline": "internal_shadow_only_not_a_release_prerequisite",
+  "owner_rulings": {
+    "path": "data/strategy-evaluation/q1-rule-trial-owner-rulings-2026-10-06.md",
+    "ids": [
+      "R-1006-1",
+      "R-1006-2",
+      "R-1006-5"
+    ],
+    "sha256": "f6c1a6281a1543a980412119e8f5bfb9e5ab883c8df6934578544def9cf65ce5"
+  },
+  "preregistration": {
+    "path": "data/strategy-evaluation/q1-rule-trial-preregistration-2026-10-06.md",
+    "sha256": "ede4148cc7f7622f70b7f3d04ade0e561dd75276cfbddb97a207febee195df13",
+    "sections": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "prospective_correction": "Do not require F_t+1 (survivorship gap found in Codex review round 2); the close >= 5 gate uses the scanner raw last close (Claude implementation brief, not an owner ruling)"
+  },
+  "revenue_snapshot": {
+    "official_first": true,
+    "fallback_dataset": "TaiwanStockMonthRevenue",
+    "availability": "latest month whose next month 14th <= selection last session",
+    "collection_window": "selection last session 13:30 to 23:00, Asia/Taipei; holiday selection slot only replays pinned bytes",
+    "vintage": "immutable raw bytes plus observed_at; no post-cutoff snapshot for prospective selection",
+    "replay": "explicit snapshot path and SHA, rehash every raw ref",
+    "absence": "ABSENT_FROM_COMPLETE_OFFICIAL_TABLES: both sii and otc tables pass schema, row floor and disjoint-code checks; stock absent from union AND a successful pinned FinMind response has no finite value for this month. Failed or unattempted FinMind is MISSING. Never certifies original historical non-filing.",
+    "official_min_rows": {
+      "sii": 800,
+      "otc": 600
+    },
+    "official_min_rows_reason": "EP62 required eight months (2025-05..08, 2026-05..08), fetched 2026-10-06: sii 1083..1087, otc 890..893. Floors 800/600 leave >25%/>32% headroom while rejecting severe row-boundary truncation; they are sanity floors, not proof of no truncation. Reassess before future market-size/schema changes.",
+    "source_semantics": "Preregistration specifies FinMind TaiwanStockMonthRevenue keyed by revenue_year/revenue_month; eligibility is selection-week listed/OTC status, not historical status. FinMind fallback may include emerging-market revenue before listing. Official-first precedence is a disclosed prospective implementation choice, not identical-vendor backtest parity. Mixed-source YoY/ACC values retain per-cell source; no claim of historical listed status or announcement-time PIT.",
+    "finmind_request_budget": {
+      "per_stock_max": 1,
+      "per_run_max_including_quota": 1000,
+      "weekly_estimate": "0 when all eligible cells official; up to eligible_base_count data calls plus 1 quota probe. EP58 eligible base=41 and complete official coverage: 0 data calls; not an EP62 forecast."
+    }
+  }
+}

@@ -74,6 +74,7 @@ function fixture() {
     path.join(toolsDir, 'lib/card-font-integrity.mjs'),
     path.join(root, 'tools/lib/card-font-integrity.mjs'),
   )
+  fs.copyFileSync(path.join(toolsDir, 'lib/q1-rule-trial.mjs'), path.join(root, 'tools/lib/q1-rule-trial.mjs'))
   fs.copyFileSync(
     path.join(toolsDir, 'lib/hybrid-quadrant-selection.mjs'),
     path.join(root, 'tools/lib/hybrid-quadrant-selection.mjs'),
@@ -134,6 +135,7 @@ function publicFixture(t, { zeroCall = false } = {}) {
     path.join(toolsDir, 'lib/card-font-integrity.mjs'),
     path.join(tools, 'lib/card-font-integrity.mjs'),
   )
+  fs.copyFileSync(path.join(toolsDir, 'lib/q1-rule-trial.mjs'), path.join(tools, 'lib/q1-rule-trial.mjs'))
   fs.copyFileSync(
     path.join(toolsDir, 'lib/hybrid-quadrant-selection.mjs'),
     path.join(tools, 'lib/hybrid-quadrant-selection.mjs'),

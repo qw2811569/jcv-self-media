@@ -1,3 +1,4 @@
+import { Q1_TRIAL_CONTRACT, isQ1TrialCard } from './q1-rule-trial.mjs'
 // 週五「下週族群表態」core4 的共用卡面：封面 → 上週逐檔開獎 → 籌碼矩陣 → 四象限
 // （card-format-system §4.1；CSS 與 DOM 自 EP58 已發行卡 derive，§4.5 DESIGN LOCK）。
 //
@@ -145,7 +146,8 @@ function rosterView(cardData) {
 }
 
 function q1View(cardData, counts, rowTotal) {
-  const state = cardData.q1_research_issuance?.state
+  const trial = isQ1TrialCard(cardData)
+  const state = trial ? (counts[0] ? 'ISSUED' : 'CASH') : cardData.q1_research_issuance?.state
   const counted = COUNTED_Q1_STATES.includes(state)
   if (!counted && !HYBRID_PROCESS_TERMINAL_STATUSES.includes(state)) {
     fail(`q1_research_issuance.state=${state ?? '(missing)'}；只畫已發行（ISSUED／CASH）或已登記 terminal（${HYBRID_PROCESS_TERMINAL_STATUSES.join('／')}），未發行不是空手`)
@@ -153,7 +155,7 @@ function q1View(cardData, counts, rowTotal) {
   if (state === 'ISSUED' && !counts[0]) fail('Q1 ISSUED 卻沒有第一象限個股')
   if (state !== 'ISSUED' && counts[0]) fail(`Q1 ${state} 不得有第一象限個股`)
   const authority = cardData.hybrid_selection_authority
-  if (authority?.contract_version !== HYBRID_QUADRANT_SELECTION_CONTRACT) {
+  if (authority?.contract_version !== (trial ? Q1_TRIAL_CONTRACT : HYBRID_QUADRANT_SELECTION_CONTRACT)) {
     fail(`hybrid_selection_authority.contract_version 必須是 ${HYBRID_QUADRANT_SELECTION_CONTRACT}`)
   }
   const bindings = authority.copy_bindings
@@ -162,7 +164,7 @@ function q1View(cardData, counts, rowTotal) {
   }
   const advanceShare = finite(bindings?.cover_kicker?.value, 'copy_bindings.cover_kicker.value')
   if (advanceShare < 0 || advanceShare > 100) fail(`兩市上漲占比 ${advanceShare} 不在 0–100`)
-  return { state, counted, advanceShare }
+  return { state, counted, advanceShare, trial }
 }
 
 const top = (episodeNumber, asOf, page) => `<div class="top"><span class="brand">韭菜之聲 EP.${episodeNumber} · 下週族群表態</span><span class="pg">截至 ${dateStamp(asOf)} · ${page}/4</span></div>`
@@ -226,7 +228,7 @@ export function renderFridayCarouselHtml(cardData, { revealWindows, closedDayNam
     // q-stock 內只放一層 q-head：freeze-published-calls 以 `</div></div>` 切出每一檔。
     const stockRows = stocks.map((row) => `<div class="q-stock" data-stock-code="${row.code}" data-source-status="${escapeHtml(row.status)}"><div class="q-head"><span><span class="q-name">${escapeHtml(row.name)}</span> <span class="q-code">${row.code}</span><span class="q-tag">${escapeHtml(row.status)}</span></span><span class="q-price" style="color:${row.returnPct >= 0 ? 'var(--orange)' : '#B9AE9C'}">${signedPct(row.returnPct)}</span></div></div>`).join('')
     const disclosure = index === 3 && stocks.length && q4Copy ? `<div class="q-disclosure">${escapeHtml(q4Copy)}</div>` : ''
-    return `<article class="quad ${QUADRANT_CSS[index]}" data-quadrant="${index + 1}"><div class="quad-label"><span class="dot"></span>${label}</div><h3>${QUADRANT_TITLES[index]}</h3>${stockRows}${disclosure}</article>`
+    return `<article class="quad ${QUADRANT_CSS[index]}" data-quadrant="${index + 1}"><div class="quad-label"><span class="dot"></span>${index === 0 && q1.trial ? escapeHtml(cardData.q1_rule_trial.public_copy.label) : label}</div><h3>${QUADRANT_TITLES[index]}</h3>${index === 0 && q1.trial && !stocks.length ? `<div class="q-disclosure">${escapeHtml(cardData.q1_rule_trial.public_copy.empty)}</div>` : ''}${stockRows}${disclosure}</article>`
   }).join('')
   const rankingTitle = q1.counted ? `埋伏格 <span class="o">${roster.counts[0]} 檔</span>` : '埋伏格 <span class="o">本週未發行</span>'
   // 休市名稱可能很長（例：臺灣光復暨金門古寧頭大捷紀念日），每一項與結尾句各自不斷行，折行只落在項目之間。
@@ -262,7 +264,7 @@ export function renderFridayCarouselHtml(cardData, { revealWindows, closedDayNam
 <section class="card" data-role="cover"><div class="layer">${top(episodeNumber, week.asOf, 1)}<div class="cover-body"><div class="cover-kicker">${kicker}</div><h1 class="cover-title">下週<br>誰先表態？</h1><div class="cover-week">下週＝<span class="range">${dateStamp(week.start)}–${dateStamp(week.end)}</span></div><p class="cover-sub">${coverSub}</p></div><div class="wm">表態</div><div class="foot"><span>觀念分享 · 非投資建議</span><span>四象限看位置，不是買進排序</span></div></div></section>
 <section class="card${densityClass(reveal.rows.length)}" data-role="opening"><div class="layer">${top(episodeNumber, week.asOf, 2)}<h2 class="inner-title">上週 ${reveal.rows.length} 檔，<span class="o">這週對答案</span></h2><div class="score">${scoreStrip}</div><table class="open-table"><colgroup><col><col><col></colgroup><thead><tr><th>${reveal.sourceEpisode} 上週判斷</th><th>${monthDay(reveal.evaluation.start)}–${monthDay(reveal.evaluation.end)} 本週實際</th><th>判定</th></tr></thead><tbody>${revealRows}</tbody></table><div class="wm">開獎</div><div class="foot reveal-foot">${correction}${clockLines.map((line) => `<span>${line}</span>`).join('')}<span>依原卡判定 · 漲跌幅已納入除權息</span></div></div></section>
 <section class="card${densityClass(total)}" data-role="matrix"><div class="layer">${top(episodeNumber, week.asOf, 3)}<h2 class="inner-title">下週 <span class="o">${total} 檔</span>｜本週籌碼</h2><p class="inner-note">${countNote}｜以下為已發生資料<br>籌碼：${dateStamp(chipStart)}–${dateStamp(week.asOf)}<br>週報酬：${dateStamp(priceStart)}收盤–${dateStamp(week.asOf)}收盤</p><table class="matrix"><colgroup><col><col><col><col><col></colgroup><thead><tr><th>代表股</th><th>外資</th><th>投信</th><th>週報酬</th><th>位置</th></tr></thead><tbody>${matrixRows}</tbody></table><div class="wm">籌碼</div><div class="foot"><span>上市／上櫃普通股 · 單位：張</span><span>${countBand}</span></div></div></section>
-<section class="card dark" data-role="quadrants"><div class="layer">${top(episodeNumber, week.asOf, 4)}<h2 class="inner-title">${rankingTitle}</h2><p class="register-note">觀察週 ${dateStamp(week.start)}–${dateStamp(week.end)}，共 ${week.sessions.length} 個交易日｜下集逐檔回看。<br>${closedLine ? `${closedLine}｜` : ''}<span class="nowrap">格內百分比為本週已發生報酬。</span></p><div class="quad-list" id="quadrant-ranking">${quadrants}</div><div class="wm">表態</div><div class="foot"><span>下週 ${total} 檔 · 四象限觀察</span><span>觀念分享 · 非投資建議</span></div></div></section>
+<section class="card dark" data-role="quadrants"><div class="layer">${top(episodeNumber, week.asOf, 4)}<h2 class="inner-title">${rankingTitle}</h2><p class="register-note">觀察週 ${q1.trial ? `<span data-date="${week.start}"></span>` : ''}${dateStamp(week.start)}–${q1.trial ? `<span data-date="${week.end}"></span>` : ''}${dateStamp(week.end)}，共 ${week.sessions.length} 個交易日｜下集逐檔回看。<br>${q1.trial ? escapeHtml(cardData.q1_rule_trial.public_copy.disclosure) + '。<br>' : ''}${closedLine ? `${closedLine}｜` : ''}<span class="nowrap">格內百分比為本週已發生報酬。</span></p><div class="quad-list" id="quadrant-ranking">${quadrants}</div><div class="wm">表態</div><div class="foot"><span>下週 ${total} 檔 · 四象限觀察</span><span>觀念分享 · 非投資建議</span></div></div></section>
 </body></html>
 `
 }

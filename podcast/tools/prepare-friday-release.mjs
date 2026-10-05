@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { q1TrialEpisode, validateQ1TrialProfiles } from './lib/q1-rule-trial.mjs'
 // Generic Friday release producer (EP60+). The card model renders a *draft*
 // projection only; this deterministic step is the single writer of
 // frozen-calls.json, forecast-contracts.json and (through
@@ -154,15 +155,18 @@ export function validateDraftProjection({ root, episodeArg, paths, projection, c
   const scan = JSON.parse(scanBytes)
   const finalization = readJson(paths.finalization, 'selection-finalization.json')
   insist(finalization.episode === episodeArg && finalization.scan_sha256 === shaBytes(scanBytes), 'finalization 未綁本集當版 scan')
-  const state = checkResearchMainlineStrategyState(root, episodeArg)
-  insist(state?.ok !== false, 'research mainline state 未通過')
+  const trial = q1TrialEpisode(episodeArg)
+  if (!trial) {
+    const state = checkResearchMainlineStrategyState(root, episodeArg)
+    insist(state?.ok !== false, 'research mainline state 未通過')
+  }
   const hybrid = validateHybridQuadrantSelection({ podcastDir: root, episodeDir: paths.epDir, cardData: card, scan, finalization })
   // Q1 authority must match the indexed formal record, not a loose file.
-  const index = readJson(path.join(root, 'data/strategy-evaluation/research-mainline-shadow-index.json'), 'research-mainline index')
-  const entry = resolveResearchMainlineEntry({ episode: episodeArg, index })
+  const index = trial ? null : readJson(path.join(root, 'data/strategy-evaluation/research-mainline-shadow-index.json'), 'research-mainline index')
+  const entry = trial ? null : resolveResearchMainlineEntry({ episode: episodeArg, index })
   const calls = roster.calls
   insist(Array.isArray(calls), 'draft roster 缺 calls')
-  if (paths.contract.episode >= FIRST_GENERIC_RELEASE_EPISODE) {
+  if (!trial && paths.contract.episode >= FIRST_GENERIC_RELEASE_EPISODE) {
     const selectionDate = paths.contract.registry.air_date
     insist(entry?.selection_date === selectionDate, 'research-mainline index 選股日與本集 air_date 不同')
     const lineage = loadResearchMainlinePolicyLineage({ podcastDir: root, activeRef: index.active_policy_ref })
@@ -187,11 +191,23 @@ export function validateDraftProjection({ root, episodeArg, paths, projection, c
       '正式 issuance 的進出場日期與圖卡預測窗不同')
     }
   }
-  const q1 = roster.q1_research_issuance ?? {}
-  insist(q1.release_blocker === null, 'Q1 有 release blocker')
-  insist(q1.state !== 'UNISSUED', 'Q1 尚未發行也未正式結算；等正式 issuance 或截止後 MISSED 結算')
-  insist(q1.state === card.q1_research_issuance?.state, 'Q1 projection／card-data 狀態不同')
-  insist(hybrid.q1_authority === (entry?.issuance_ref ? 'issuance' : 'process_settlement'), 'Q1 授權模式與 index 登記不符')
+  if (trial) {
+    insist(hybrid.q1_authority === 'rule_trial', 'EP62+ Q1 必須由 trial scanner 授權')
+    validateQ1TrialProfiles(contracts, hybrid.q1_stock_ids)
+    const selectionDate = paths.contract.registry.air_date
+    const calendarRel = `${episodeArg}/research-mainline-trading-calendar-${selectionDate}.json`
+    insist(regularFile(path.join(root, calendarRel)), `缺當集官方日曆 ${calendarRel}`)
+    validateForecastWindow({ selectionDate,
+      policy: { cadence: { execution_timing: 'FIRST_TRADING_DAY_OPEN' },
+        calendar_contract: { exit_rule: 'LAST_TWSE_TRADING_DAY_OF_WEEK_CLOSE' } },
+      calendarBytes: fs.readFileSync(path.join(root, calendarRel)), card, contracts, calls, html })
+  } else {
+    const q1 = roster.q1_research_issuance ?? {}
+    insist(q1.release_blocker === null, 'Q1 有 release blocker')
+    insist(q1.state !== 'UNISSUED', 'Q1 尚未發行也未正式結算；等正式 issuance 或截止後 MISSED 結算')
+    insist(q1.state === card.q1_research_issuance?.state, 'Q1 projection／card-data 狀態不同')
+    insist(hybrid.q1_authority === (entry?.issuance_ref ? 'issuance' : 'process_settlement'), 'Q1 授權模式與 index 登記不符')
+  }
   insist(isDeepStrictEqual(roster.hybrid_selection_authority, card.hybrid_selection_authority), 'hybrid authority projection／card-data 不同')
   // Roster = authority's exact ranking, in order, with quadrant and ids derived from it.
   const quadrantOf = new Map(Object.entries(hybrid.roster)
@@ -469,7 +485,7 @@ export function prepareFridayRelease({ podcastDir = DEFAULT_ROOT, episodeArg, mo
       const verified = accepted ? verifyDraftAcceptance({ root, episodeArg, paths, acceptance: accepted.value }) : null
       const issuedAt = now.toISOString()
       const plan = buildPlan({ root, paths, projection, draftHtml: html, draftCard: card, issuedAt })
-      const report = { status: 'READY', q1: checked.roster.q1_research_issuance.state,
+      const report = { status: 'READY', q1: checked.roster.q1_rule_trial?.state ?? checked.roster.q1_research_issuance?.state,
         calls: checked.roster.calls.map((row) => row.call_id), window: checked.window, inputs: hashes(paths),
         ...(accepted ? { draft_acceptance: accepted.relative } : {}) }
       if (mode === 'check') return { episode: episodeArg, ...report }

@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { q1TrialEpisode, isQ1TrialCard, evaluateQ1TrialPublicCopy } from './lib/q1-rule-trial.mjs'
 // check-card-qa.mjs — 視覺 QA gate（P0-4 §B／C1／C2 · R33 三方簽字）
 //
 // **不依賴 episode-local shot.mjs 存在。** 這是重點：
@@ -364,7 +365,13 @@ const evaluateFridayCarouselContract = ({ structure, frozenCodes, hybridSelectio
   if (quadrantPeerCount !== 0) {
     errors.push(`固定系列卡④ q-peer 必須為 0，實際 ${quadrantPeerCount}；comparison 不得填四象限`)
   }
-  const expectedLabels = hybridSelection ? FRIDAY_HYBRID_QUADRANT_LABELS : FRIDAY_LEGACY_QUADRANT_LABELS
+  const trialCopy = hybridSelection?.q1_authority === 'rule_trial' ? hybridSelection.policy.public_copy : null
+  const expectedLabels = trialCopy ? [trialCopy.label, ...FRIDAY_HYBRID_QUADRANT_LABELS.slice(1)]
+    : hybridSelection ? FRIDAY_HYBRID_QUADRANT_LABELS : FRIDAY_LEGACY_QUADRANT_LABELS
+  if (trialCopy) errors.push(...evaluateQ1TrialPublicCopy({
+    label: quadrantLabels[0], empty: structure.q1EmptyCopy ?? '',
+    registerNote: structure.registerNote ?? '', count: hybridSelection.q1_stock_ids.length, publicCopy: trialCopy,
+  }))
   if (!exactArray(quadrantLabels, expectedLabels)) {
     errors.push(`固定系列四象限標籤漂移：實際=${quadrantLabels.join('｜') || '(empty)'}；預期=${expectedLabels.join('｜')}`)
   }
@@ -699,11 +706,12 @@ for (const html of htmls) {
             throw new Error(`${epArg} 圖卡仍是草稿，不能因四張 PNG 已存在就當公開版`)
           }
         }
+        const trial = q1TrialEpisode(epArg)
         const researchIndexPath = path.join(podcastDir, 'data', 'strategy-evaluation', 'research-mainline-shadow-index.json')
-        const researchIndex = fs.existsSync(researchIndexPath)
+        const researchIndex = !trial && fs.existsSync(researchIndexPath)
           ? JSON.parse(fs.readFileSync(researchIndexPath, 'utf8'))
           : null
-        const researchEntry = resolveResearchMainlineEntry({ episode: epArg, index: researchIndex })
+        const researchEntry = trial ? null : resolveResearchMainlineEntry({ episode: epArg, index: researchIndex })
         const activeResearchEntry = researchEntry?.issuance_ref ? researchEntry : null
         // 無 issuance 的 entry：gate 自己從 index 登記的路徑回讀 settlement、驗 bytes／schema／episode／sequence。
         // card-data 只是聲明，這裡不讀它決定分支。
@@ -711,9 +719,9 @@ for (const html of htmls) {
           ? loadVerifiedProcessTerminal({ podcastDir, episode: epArg, entry: researchEntry })
           : null
         const researchPolicyPath = path.join(podcastDir, 'data', 'strategy-evaluation', 'research-mainline-shadow-policy-v1.json')
-        const researchPolicy = fs.existsSync(researchPolicyPath)
+        const researchPolicy = !trial && fs.existsSync(researchPolicyPath)
           ? JSON.parse(fs.readFileSync(researchPolicyPath, 'utf8')) : null
-        const researchAuthority = requireFridayResearchAuthority({
+        const researchAuthority = trial ? { mode: 'rule_trial' } : requireFridayResearchAuthority({
           episode: epArg,
           policy: researchPolicy,
           activeResearchEntry: activeResearchEntry ?? researchEntry,
@@ -721,15 +729,15 @@ for (const html of htmls) {
         })
         let hybridSelection = null
         let hybridExpectedMatrixRows = []
-        if (researchAuthority.mode === 'issuance' || researchAuthority.mode === 'process_settlement') {
-          if (cardData?.hybrid_selection_authority?.contract_version !== HYBRID_QUADRANT_SELECTION_CONTRACT) {
+        if (trial || researchAuthority.mode === 'issuance' || researchAuthority.mode === 'process_settlement') {
+          if (!trial && cardData?.hybrid_selection_authority?.contract_version !== HYBRID_QUADRANT_SELECTION_CONTRACT) {
             throw new Error(`${epArg} 已登記 research-mainline ${researchAuthority.mode === 'issuance' ? 'issuance' : `process settlement（${researchAuthority.status}）`}，card-data 卻沒有對應 hybrid authority`)
           }
           if (researchAuthority.mode === 'issuance') {
             if (JSON.stringify(cardData.hybrid_selection_authority.q1?.issuance_ref) !== JSON.stringify(activeResearchEntry.issuance_ref)) {
               throw new Error('card-data Q1 issuance_ref 不是 research-mainline index 當集 active ref')
             }
-          } else {
+          } else if (!trial) {
             const q1 = cardData.hybrid_selection_authority.q1 ?? {}
             if (q1.issuance_ref !== null) {
               throw new Error(`${epArg} index 登記 ${researchAuthority.status}，card-data Q1 卻宣告 issuance_ref；漏發週沒有 issuance`)
@@ -787,6 +795,8 @@ for (const html of htmls) {
             matrixVisibleText: matrix?.innerText ?? '',
             rankingTitle: document.querySelector('[data-role="quadrants"] .inner-title')?.innerText.trim() ?? '',
             rankingVisibleText: quadrants?.innerText ?? '',
+            registerNote: normalize(document.querySelector('[data-role="quadrants"] .register-note')?.innerText),
+            q1EmptyCopy: normalize(articles.find(article => article.getAttribute('data-quadrant') === '1')?.querySelector('.q-disclosure')?.innerText),
             q1QuadrantText: articles.find((article) => article.getAttribute('data-quadrant') === '1')?.innerText ?? '',
             openingRulingDisclosureCount: document.querySelectorAll('[data-role="opening"] .ruling-disclosure').length,
             coverWeek: document.querySelector('[data-role="cover"] .cover-week')?.innerText.trim() ?? '',
