@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "policy_version": "q34-cooldown-unproven-fallback-r1-2026-10-06",
+  "applies_to": "q34_same_quadrant_cooldown",
+  "effective_from_selection_week_end": "2026-10-09",
+  "base_policy": "q34-r6-2026-08-09 same_quadrant_cooldown_complete_weeks（8 個完整交易週、同股同格、不同格不擋、不看前次 verdict）不變；本檔只補「哪些過去帳本算進冷卻母體」。",
+  "reason": "EP46 起多數 ep*/published-calls.json 的 published_at 為 null、也沒有本人公開確認檔，正式 loader 只收已證明公開的帳本，所以冷卻從 EP48 起靜默失效（EP52→EP54 順達 3211、EP54→EP56 原相 3227 重複上榜）。本人 2026-10-05 指出公開紀錄在 IG 可查；本機缺證明不等於沒發。",
+  "population": {
+    "include": "目前集數之前的本機 ep*/published-calls.json：所在目錄與 episode 一致、source biaotai-scan.json 可驗且 official_date_gate=PASS、selection week 早於本次 selection week，沒有 published_at 也沒有本人公開確認。",
+    "exclude": [
+      "本集與未來集：用已驗 registry 的本次集數先排除，不讀它們的 scan，草稿缺件或 gate 失敗不得中止本次掃描。",
+      "最新一筆 direct_owner_reply（selection week 之前記錄）明寫 published=false 的集數。"
+    ],
+    "fail_closed": "符合 include 的過去帳本若 source scan 缺件、無法解析、episode 或 week 不一致、gate 非 PASS，整次掃描中止。"
+  },
+  "scope_limits": [
+    "只供③④同象限冷卻使用；Q2 baseline／continuation、Q4 disclosure 與其他 consumer 一律只收已證明公開的帳本。",
+    "不回填 published_at，不把本機帳本改寫成正式公開；冷卻收據逐筆標 publication_evidence=unproven_local_ledger。",
+    "selection week 早於生效週時完全不啟用：不讀額外帳本、不新增冷卻 input hash。",
+    "任何一週（生效前後都算）若 policy ledger 首筆登記既沒有本檔的 cooldown_policy hash、producer 也不是本版，寫 ledger 時 scanner 中止，不得以新 producer 重登成 week_void；歷史比較用 --no-policy-ledger-write，原樣重登用當時封存的 producer。",
+    "決定某集進或不進備案母體的最新本人回覆，其 bytes 綁進 input hash，並在掃描結果 same_quadrant_cooldown_fallback.decisions 逐集列出納入或排除與依據。"
+  ],
+  "termination": {
+    "per_episode": "某集補上 published_at 或本人公開確認後，自動改走已證明公開的路徑，不再屬於本備案母體。",
+    "whole_policy": "EP46 起各集公開證明補齊（掃描結果 same_quadrant_cooldown_fallback.fallback_episodes 在生效週之後連續為空）後，以新版政策檔明文退場；不得直接刪本檔讓冷卻改回只看已證明帳本。"
+  },
+  "decision": "Claude＋Codex A/B 級決策（CLAUDE.md 鐵律 14），Codex R1（2026-10-06）M1–M4 要求的明文界線；不代表本人另有「寧可犧牲預測品質」的裁示。"
+}

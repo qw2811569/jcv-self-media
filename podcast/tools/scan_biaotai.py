@@ -190,6 +190,14 @@ Q2_ENTRY_POLICY_OWNER_OVERRIDE_EPISODE = 46
 # EP38 predates the published_at field. It remains valid for the pre-existing Q3/Q4
 # cooldown only; a null timestamp is never enough for Q2 continuation provenance.
 Q34_LEGACY_NULL_PUBLISHED_AT_EPISODES = frozenset({"EP38"})
+# Versioned prospective fallback (Codex R1 M1, 2026-10-06): from its effective
+# selection week, past local ledgers without publication proof also feed the
+# Q3/Q4 same-quadrant cooldown, and nothing else. The data file declares the
+# effective week, population and exit; this scanner binds its bytes per week.
+COOLDOWN_UNPROVEN_FALLBACK_POLICY_FILE = (
+    "biaotai-q34-cooldown-unproven-fallback-r1-2026-10-06.json"
+)
+COOLDOWN_UNPROVEN_FALLBACK_POLICY_VERSION = "q34-cooldown-unproven-fallback-r1-2026-10-06"
 # Q2 continuation provenance v2 (Codex R8 §4, signed by Codex R8 and Claude R9,
 # 2026-10-03). An owner confirmation proves the card was posted; its recorded_at
 # is "when we learned", never a publication timestamp. New weeks carry the
@@ -3171,25 +3179,12 @@ def called_entries(history: dict[str, Any], stock_id: str) -> list[dict[str, Any
     return [entry for entry in raw if isinstance(entry, dict)]
 
 
-def owner_publication_confirmation(
+def latest_direct_owner_reply(
     podcast_dir: Path,
     episode_label: str,
-    ledger_path: Path,
-    ledger_sha256: str,
-    ledger: dict[str, Any],
     selection_week_end: date | None,
-) -> dict[str, Any] | None:
-    """Prospective public-card evidence; never backfill published_at itself.
-
-    A frozen calls file without published_at is not enough. The owner must
-    separately confirm the *card* was posted, and that confirmation must be
-    tied to this frozen population (exact ledger SHA or a reviewed public URL
-    plus current HTML/image hashes). A confirmation made on the selection day
-    is excluded: this loader has a date, not an intra-day decision timestamp.
-
-    Returns the typed evidence (kind, recorded_at, proof refs) so the Q2 baseline
-    can carry where publication was proven, instead of only input hashes.
-    """
+) -> tuple[datetime, str, Path, dict[str, Any]] | None:
+    """The owner's latest direct reply about one episode, recorded before selection day."""
     proofs: list[tuple[datetime, str, Path, dict[str, Any]]] = []
     for file in sorted(podcast_dir.glob("ep*/publication-confirmations/*.json")):
         if file.is_symlink() or not file.resolve().is_relative_to(podcast_dir.resolve()):
@@ -3211,9 +3206,32 @@ def owner_publication_confirmation(
         if selection_week_end is not None and recorded.astimezone(timezone(timedelta(hours=8))).date() >= selection_week_end:
             continue
         proofs.append((recorded, str(file.relative_to(podcast_dir.parent)), file, proof))
-    if not proofs:
+    return max(proofs, key=lambda row: row[0], default=None)
+
+
+def owner_publication_confirmation(
+    podcast_dir: Path,
+    episode_label: str,
+    ledger_path: Path,
+    ledger_sha256: str,
+    ledger: dict[str, Any],
+    selection_week_end: date | None,
+) -> dict[str, Any] | None:
+    """Prospective public-card evidence; never backfill published_at itself.
+
+    A frozen calls file without published_at is not enough. The owner must
+    separately confirm the *card* was posted, and that confirmation must be
+    tied to this frozen population (exact ledger SHA or a reviewed public URL
+    plus current HTML/image hashes). A confirmation made on the selection day
+    is excluded: this loader has a date, not an intra-day decision timestamp.
+
+    Returns the typed evidence (kind, recorded_at, proof refs) so the Q2 baseline
+    can carry where publication was proven, instead of only input hashes.
+    """
+    latest = latest_direct_owner_reply(podcast_dir, episode_label, selection_week_end)
+    if latest is None:
         return None
-    recorded, relative, file, proof = max(proofs, key=lambda row: row[0])
+    recorded, relative, file, proof = latest
     if proof.get("published") is not True:
         return None
     anchor = proof.get("local_population_ref") or {}
@@ -3280,15 +3298,63 @@ class PublishedCalls(list):
     back to an older episode's seats (Codex R10 H5).
     """
 
-    def __init__(self, rows: Iterable[dict[str, Any]] = (), populations: list[dict[str, Any]] | None = None):
+    def __init__(
+        self,
+        rows: Iterable[dict[str, Any]] = (),
+        populations: list[dict[str, Any]] | None = None,
+        fallback_decisions: list[dict[str, Any]] | None = None,
+    ):
         super().__init__(rows)
         self.populations = list(populations or [])
+        # Why each past unproven ledger entered or left the Q3/Q4 cooldown
+        # fallback, with the owner reply that decided it (Codex R2-N2).
+        self.fallback_decisions = list(fallback_decisions or [])
+
+
+def cooldown_unproven_fallback(
+    podcast_dir: Path, selection_week_end: date
+) -> dict[str, Any] | None:
+    """Resolve the Q3/Q4 cooldown fallback for one selection week.
+
+    None before the policy's effective week: those weeks keep the proven-only
+    cooldown population and gain no cooldown input hashes. That alone does not
+    keep a registered week's identity (the producer SHA is part of it), so
+    main() also refuses to re-register a week first registered by another
+    producer without this policy (Codex R2-N1).
+    """
+    path = podcast_dir / "data" / COOLDOWN_UNPROVEN_FALLBACK_POLICY_FILE
+    try:
+        policy = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        raise DataAbort(f"③④冷卻備案政策無法解析：{path}：{exc}") from exc
+    if (
+        not isinstance(policy, dict)
+        or policy.get("policy_version") != COOLDOWN_UNPROVEN_FALLBACK_POLICY_VERSION
+        or policy.get("applies_to") != "q34_same_quadrant_cooldown"
+    ):
+        raise DataAbort(f"③④冷卻備案政策版本或適用範圍不符：{path}")
+    try:
+        effective = date.fromisoformat(str(policy["effective_from_selection_week_end"]))
+    except (KeyError, ValueError) as exc:
+        raise DataAbort(f"③④冷卻備案政策缺合法生效週：{path}") from exc
+    if effective.weekday() != 4:
+        raise DataAbort(f"③④冷卻備案生效週必須是 selection Friday：{path}")
+    if selection_week_end < effective:
+        return None
+    return {
+        "policy_version": COOLDOWN_UNPROVEN_FALLBACK_POLICY_VERSION,
+        "policy_path": str(path.relative_to(podcast_dir.parent)),
+        "policy_sha256": sha256_file(path),
+        "effective_from_selection_week_end": effective.isoformat(),
+    }
 
 
 def load_published_call_ledger(
     podcast_dir: Path,
     *,
     selection_week_end: date | None = None,
+    unproven_fallback: dict[str, Any] | None = None,
+    current_episode: int | None = None,
 ) -> tuple[list[dict[str, Any]], dict[str, str]]:
     """Load frozen calls with their source scan's verified selection window.
 
@@ -3297,7 +3363,18 @@ def load_published_call_ledger(
     `biaotai-scan.json`. Null `published_at` ledgers are ignored except the explicit
     EP38 legacy migration and a later owner-confirmed public card tied to the
     frozen ledger. Q2 separately requires `formally_published=True`.
+
+    Only the Q3/Q4 cooldown passes `unproven_fallback` (the resolved policy from
+    `cooldown_unproven_fallback`). Then a past episode's local ledger without
+    publication proof is also loaded, marked `unproven_local_ledger`: that marks
+    missing proof, not a publication. Episodes at or after `current_episode` are
+    skipped before their scan is read, and an episode whose latest owner reply
+    says it was not published is left out.
     """
+    if unproven_fallback is not None and (
+        selection_week_end is None or current_episode is None
+    ):
+        raise DataAbort("③④冷卻備案需要 selection week 與本次集數")
     # Verdicts annotate cooldown receipts but never affect eligibility/ranking, so
     # they are intentionally not part of preregistration input hashes.
     verdicts: dict[str, str | None] = {}
@@ -3318,6 +3395,7 @@ def load_published_call_ledger(
     input_hashes: dict[str, str] = {}
     calls: list[dict[str, Any]] = []
     populations: list[dict[str, Any]] = []
+    fallback_decisions: list[dict[str, Any]] = []
     for path in sorted(podcast_dir.glob("ep*/published-calls.json")):
         try:
             payload = json.loads(path.read_text(encoding="utf-8"))
@@ -3346,10 +3424,46 @@ def load_published_call_ledger(
             not formally_published
             and episode_label in Q34_LEGACY_NULL_PUBLISHED_AT_EPISODES
         )
+        unproven_local = False
         if not formally_published and not legacy_q34_publication:
-            # A prepared local ledger is not a publication. In particular, an
-            # unpublished current episode must never feed its own selection.
-            continue
+            if unproven_fallback is None:
+                # A prepared local ledger is not a publication. In particular, an
+                # unpublished current episode must never feed its own selection.
+                continue
+            if path.parent.name != episode_label.lower():
+                raise DataAbort(f"本機帳本所在目錄與 episode 不一致：{path}")
+            if int(episode_label[2:]) >= current_episode:
+                # Identified by the registry-checked episode number before its scan
+                # is read: a current or future draft without a scan, or with a
+                # failed gate, must not abort this run (Codex R1 M4).
+                continue
+            latest_reply = latest_direct_owner_reply(
+                podcast_dir, episode_label, selection_week_end
+            )
+            owner_reply = None
+            if latest_reply is not None:
+                # The reply decides inclusion either way, so its bytes are an
+                # input even when the episode is left out (Codex R2-N2).
+                reply_recorded, reply_relative, reply_file, reply = latest_reply
+                owner_reply = {
+                    "path": reply_relative,
+                    "sha256": sha256_file(reply_file),
+                    "recorded_at": reply_recorded.isoformat(),
+                    "published": reply.get("published"),
+                }
+                input_hashes[reply_relative] = owner_reply["sha256"]
+            fallback_decision = {
+                "episode": episode_label,
+                "ledger_path": ledger_path,
+                "ledger_sha256": ledger_sha256,
+                "owner_reply": owner_reply,
+            }
+            if owner_reply is not None and owner_reply["published"] is False:
+                fallback_decisions.append(
+                    {**fallback_decision, "decision": "excluded_owner_reply_not_published"}
+                )
+                continue
+            unproven_local = True
 
         source_scan = path.with_name("biaotai-scan.json")
         try:
@@ -3406,6 +3520,10 @@ def load_published_call_ledger(
         input_hashes[source_scan_path] = source_scan_sha256
         if owner_proof:
             input_hashes.update(owner_proof["hashes"])
+        if unproven_local:
+            fallback_decisions.append(
+                {**fallback_decision, "decision": "included_unproven_local_ledger"}
+            )
         populations.append({
             "episode": payload.get("episode"),
             "selection_week_end": selection_end.isoformat(),
@@ -3418,10 +3536,15 @@ def load_published_call_ledger(
             "publication_evidence": (
                 "published_at"
                 if published_at
-                else owner_proof["kind"] if owner_proof else "legacy_migration_ep38"
+                else owner_proof["kind"] if owner_proof
+                else "unproven_local_ledger" if unproven_local else "legacy_migration_ep38"
             ),
             "owner_confirmation_recorded_at": owner_proof["recorded_at"] if owner_proof else None,
             "publication_proof_refs": owner_proof["refs"] if owner_proof else [],
+            **(
+                {"cooldown_fallback_policy": unproven_fallback["policy_version"]}
+                if unproven_local else {}
+            ),
         })
 
         for row in payload.get("calls", []):
@@ -3444,19 +3567,24 @@ def load_published_call_ledger(
                 "publication_evidence": (
                     "published_at"
                     if published_at
-                    else owner_proof["kind"] if owner_proof else "legacy_migration_ep38"
+                    else owner_proof["kind"] if owner_proof
+                    else "unproven_local_ledger" if unproven_local else "legacy_migration_ep38"
                 ),
                 "owner_confirmation_recorded_at": (
                     owner_proof["recorded_at"] if owner_proof else None
                 ),
                 "publication_proof_refs": owner_proof["refs"] if owner_proof else [],
+                **(
+                    {"cooldown_fallback_policy": unproven_fallback["policy_version"]}
+                    if unproven_local else {}
+                ),
                 "verdict": verdicts.get(call_id),
                 "ledger_path": ledger_path,
                 "ledger_sha256": ledger_sha256,
                 "source_scan_path": source_scan_path,
                 "source_scan_sha256": source_scan_sha256,
             })
-    return PublishedCalls(calls, populations), input_hashes
+    return PublishedCalls(calls, populations, fallback_decisions), input_hashes
 
 
 def latest_prior_published_q2_baseline(
@@ -5686,15 +5814,16 @@ def build_markdown(result: dict[str, Any]) -> str:
             "",
             "## Same-quadrant cooldown",
             "",
-            "| 股 | 原始名次 | 前次 call | 前次 verdict |",
-            "|---|---:|---|---|",
+            "| 股 | 原始名次 | 前次 call | 前次 verdict | 前次公開證據 |",
+            "|---|---:|---|---|---|",
         ])
         for row in result["same_quadrant_cooldown"]:
             previous = row["previous_published_call"]
             lines.append(
                 f"| {row['name']} {row['stock_id']} | {row['original_rank']} | "
                 f"{previous['call_id']}（{previous['selection_week_end_label']}） | "
-                f"{previous.get('verdict') or '尚未開獎'} |"
+                f"{previous.get('verdict') or '尚未開獎'} | "
+                f"{previous.get('publication_evidence') or 'n/a'} |"
             )
 
     lines.extend([
@@ -5748,6 +5877,52 @@ def build_markdown(result: dict[str, Any]) -> str:
         "",
     ])
     return "\n".join(lines)
+
+
+
+def frozen_episode_contract_for_final_pass(
+    current: dict[str, Any], receipt_path: Path, output_dir: Path
+) -> dict[str, Any]:
+    """Second pass carries the first pass's frozen episode contract.
+
+    Mirrors strategy-evaluation-loop.mjs assertFrozenEpisodeContractLifecycle:
+    stable registry fields must match today's registry; status may only stay or
+    move in_production -> published. Anything else aborts.
+    """
+    try:
+        receipt = json.loads(receipt_path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        raise DataAbort(f"final pass 無法讀 selected-prefix receipt：{exc}") from exc
+    first_pass_rel = receipt.get("first_pass_snapshot_path")
+    if first_pass_rel != "selection-first-pass.json":
+        raise DataAbort("final pass receipt first_pass_snapshot_path 非 canonical")
+    try:
+        first_pass = json.loads((output_dir / first_pass_rel).read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        raise DataAbort(f"final pass 無法讀 immutable first-pass：{exc}") from exc
+    frozen = first_pass.get("episode_contract")
+    if not isinstance(frozen, dict):
+        raise DataAbort("first-pass 缺 episode_contract")
+    payload = {key: value for key, value in frozen.items() if key != "snapshot_sha256"}
+    if canonical_payload_sha256(payload) != frozen.get("snapshot_sha256"):
+        raise DataAbort("first-pass episode_contract 未綁自身 canonical bytes")
+    if (receipt.get("source_hashes") or {}).get("episode_contract") != frozen.get("snapshot_sha256"):
+        raise DataAbort("receipt 未綁 first-pass episode_contract")
+    def stable(contract: dict[str, Any]) -> dict[str, Any]:
+        entry = {k: v for k, v in (contract.get("registry_entry") or {}).items() if k != "status"}
+        return {
+            "contract_version": contract.get("contract_version"),
+            "episode": contract.get("episode"),
+            "slot_type": contract.get("slot_type"),
+            "registry_entry": entry,
+        }
+    if stable(frozen) != stable(current):
+        raise DataAbort("frozen episode contract 與現行 registry 穩定欄位漂移")
+    before = (frozen.get("registry_entry") or {}).get("status")
+    after = (current.get("registry_entry") or {}).get("status")
+    if not (before == after or (before == "in_production" and after == "published")):
+        raise DataAbort(f"registry.status lifecycle 只允許不變或 in_production -> published：{before} -> {after}")
+    return frozen
 
 
 def parse_args() -> argparse.Namespace:
@@ -5868,6 +6043,10 @@ def main() -> int:
         registry_path=args.episode_registry.resolve(),
         types_path=args.episode_types.resolve(),
     )
+    if args.selection_preflight is not None:
+        episode_contract = frozen_episode_contract_for_final_pass(
+            episode_contract, args.selection_preflight.resolve(), output_dir
+        )
     validation_exclusion = owner_override_exclusion_snapshot(
         episode=args.episode,
         selection_policy=selection_policy,
@@ -5883,6 +6062,45 @@ def main() -> int:
         podcast_dir,
         selection_week_end=args.week_end,
     )
+    # Most EP46+ ledgers have published_at=null and no owner confirmation, which
+    # silently disabled the Q3/Q4 cooldown from EP48 on (EP52→EP54 3211, EP54→EP56
+    # 3227 repeated). From its effective week the versioned fallback policy also
+    # counts past unproven local ledgers, for this cooldown only; Q2 baselines,
+    # Q4 disclosure and every other consumer keep the proven population.
+    cooldown_fallback = cooldown_unproven_fallback(podcast_dir, args.week_end)
+    # Codex R1 M2 / R2-N1: a week whose first registration carries neither the
+    # fallback policy hash nor this producer was registered before this rollout.
+    # Re-registering it would append a week_void revision on either side of the
+    # effective week (the producer SHA alone changes its identity), so refuse.
+    # Historical comparison stays open through --no-policy-ledger-write.
+    if not args.no_policy_ledger_write:
+        registered = [
+            row for row in load_policy_week_records(policy_ledger_path)
+            if row.get("selection_week_end") == args.week_end.isoformat()
+        ]
+        anchor_hashes = (registered[0].get("input_hashes") or {}) if registered else {}
+        if (
+            registered
+            and not any(name.startswith("cooldown_policy:") for name in anchor_hashes)
+            and anchor_hashes.get("producer:scan_biaotai.py")
+            != sha256_file(Path(__file__).resolve())
+        ):
+            raise DataAbort(
+                f"{date_label(args.week_end)} 已由別的 scanner 版本登記 policy ledger"
+                "（首筆沒有③④冷卻備案標記、producer 也不同）；本版不得重登這週"
+                "（會變成 week_void）。歷史比較請加 --no-policy-ledger-write；"
+                "要原樣重登請用當時封存的 producer 與輸入"
+            )
+    if cooldown_fallback is None:
+        cooldown_calls = published_calls
+        cooldown_call_input_hashes = published_call_input_hashes
+    else:
+        cooldown_calls, cooldown_call_input_hashes = load_published_call_ledger(
+            podcast_dir,
+            selection_week_end=args.week_end,
+            unproven_fallback=cooldown_fallback,
+            current_episode=args.episode,
+        )
     q2_entry_baseline = latest_prior_published_q2_baseline(
         published_calls,
         selection_week_end=args.week_end,
@@ -6449,7 +6667,7 @@ def main() -> int:
         select_quadrants_3_4(
             evidence,
             policy=policy,
-            published_calls=published_calls,
+            published_calls=cooldown_calls,
             selection_week_end=args.week_end,
         )
     )
@@ -6666,6 +6884,19 @@ def main() -> int:
             f"published:{name}": digest
             for name, digest in sorted(published_call_input_hashes.items())
         },
+        **{
+            f"cooldown:{name}": digest
+            for name, digest in sorted(cooldown_call_input_hashes.items())
+            if name not in published_call_input_hashes
+        },
+        **(
+            {
+                f"cooldown_policy:{cooldown_fallback['policy_path']}":
+                    cooldown_fallback["policy_sha256"]
+            }
+            if cooldown_fallback is not None
+            else {}
+        ),
         "history:prior_semantic_payload": canonical_payload_sha256(history_input),
         # Formal card provenance must bind the producer implementation, not only
         # the policy bytes. Otherwise unchanged policy/version plus changed
@@ -6928,6 +7159,21 @@ def main() -> int:
         ],
         "quadrant_34_raw_rankings": quadrant_34_audit["raw_rankings"],
         "same_quadrant_cooldown": quadrant_34_audit["cooldown_exclusions"],
+        **(
+            {
+                "same_quadrant_cooldown_fallback": {
+                    **cooldown_fallback,
+                    "fallback_episodes": sorted(
+                        str(population["episode"])
+                        for population in cooldown_calls.populations
+                        if population["publication_evidence"] == "unproven_local_ledger"
+                    ),
+                    "decisions": cooldown_calls.fallback_decisions,
+                }
+            }
+            if cooldown_fallback is not None
+            else {}
+        ),
         "overflow_display": overflow_display,
         "overflow": overflow,
         "exits": exits,
