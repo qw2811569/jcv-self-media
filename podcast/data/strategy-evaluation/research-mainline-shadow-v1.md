@@ -41,7 +41,7 @@
 - 結構化 nomination provenance 必須固定為 research mainline 五項研究 basis；chips 與 Q1／Q4／A2／A3 legacy strategy 的 nomination authority 都必須為 false；
 - checkpoint 與 invalidation。
 
-單週最多兩檔，零檔是合法 `CASH` 決策，但必須留下空手理由與被淘汰候選。三檔、重複代號、缺欄、未來資料、來源晚於 cutoff、政策或來源 SHA 漂移一律 BLOCK。`CASH` 是主動決策；忘記發行是 `MISSED_ISSUANCE`，兩者不得混用。
+單週最多兩檔，零檔是合法 `CASH` 決策，但必須留下空手理由與被淘汰候選。三檔、重複代號、缺欄、未來資料、來源晚於 cutoff、政策或來源 SHA 漂移一律 BLOCK。cutoff＝選股日 23:00（台北）：在這之前已公開的資料都可以用，包含選股日收盤價、盤後法人買賣超與盤後看板；之後才公開的資料與下週行情不得引用（本人 2026-10-06 裁定：「收盤後到晚上定案前公布的資料都能用」）。23:00 是上限，不是提案凍結點：雙簽只認提案 source_refs 釘住的來源版本；提案產生後才公開或改版的資料只能用來質疑、拒簽或揭露缺口，不能成為已簽提案的肯定依據，也不能在 r2 補成來源（r2 來源資格見上方修訂規則）；需要靠新資料成立時具名停止，不湊簽、不冒充 CASH。`CASH` 是主動決策；忘記發行是 `MISSED_ISSUANCE`，兩者不得混用。
 
 ## 執行與開獎
 

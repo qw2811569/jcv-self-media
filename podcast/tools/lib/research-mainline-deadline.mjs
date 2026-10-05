@@ -4,11 +4,27 @@ import { inspectResearchMainlinePreflight } from './research-mainline-preflight.
 import { recordMissedIssuance } from '../record-research-mainline-missed.mjs'
 import { setTimeout as delay } from 'node:timers/promises'
 
+// Where the writer stood at the deadline, as recorded; unknown stays unknown.
+function writerStopReason(before) {
+  if (before.writer_state === 'MISSING') return '截止時沒有研究主線 writer state；是否曾啟動與實際停點無法由此確認。'
+  if (before.writer_state === 'UNREADABLE') return `截止時 writer state 無法判讀：${before.writer_error}。`
+  if (before.writer_state !== 'PRESENT') return '截止時 writer 停點未知（預檢沒有提供 writer state）。'
+  if (!before.writer_status) return '截止時 writer state 存在，但沒有記錄停點狀態。'
+  const at = `${before.writer_status}${before.writer_stage ? `/${before.writer_stage}` : ''}`
+  if (before.writer_status === 'DECISION_DISPUTED') {
+    return `截止時 writer 停在 ${at}：雙方具名分歧、未雙簽同一提案，不是忘記選股。`
+  }
+  const detail = typeof before.writer_next_action === 'string' && before.writer_next_action
+    ? `（${before.writer_next_action.slice(0, 300)}）` : ''
+  return `截止時 writer 停在 ${at}${detail}。`
+}
+
 export async function reconcileResearchMainlineDeadline({ podcastDir, now = new Date(),
   inspect = inspectResearchMainlinePreflight, record = recordMissedIssuance, pause = delay } = {}) {
   const before = inspect({ podcastDir, now })
   if (before.status !== 'MISSED_RECORDING_REQUIRED') return before
   const reason = '選股日截止前沒有正式發行紀錄；截止後依已驗官方交易日曆與 index 登記漏發，並非事前 CASH。'
+    + writerStopReason(before)
   const args = { podcastDir, episode: before.episode, reason, now }
   try {
     record({ ...args, write: false })

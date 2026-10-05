@@ -8,7 +8,9 @@ import { createHash } from 'node:crypto'
 import { runResearchMainlineJob, inspectResearchMainlineJob, commitIssuance,
   parseDecisionSignatures } from './lib/research-mainline-job.mjs'
 import { checkResearchMainlineStrategyState } from './check-research-mainline-strategy.mjs'
-import { main } from './run-research-mainline-job.mjs'
+import { main, launcherModelRunner } from './run-research-mainline-job.mjs'
+import { inspectResearchMainlinePreflight } from './lib/research-mainline-preflight.mjs'
+import { reconcileResearchMainlineDeadline } from './lib/research-mainline-deadline.mjs'
 import { prepareResearchMainlineCalendar } from './prepare-research-mainline-calendar.mjs'
 
 // Fixtures copy real bytes (real files, not symlinks: Node would realpath back
@@ -222,6 +224,182 @@ function ep52Models(f, { codexSha = null, failCodexMutualOnce = false } = {}) {
     return { code: 0 }
   })
 }
+
+test('memo 逾時、再遇容量錯誤，第三次成功仍可發行（memo 三次）', async t => {
+  const { f } = week1(t)
+  const models = ep52Models(f)
+  const failures = [124, 1]
+  const runner = async args => {
+    if (args.stage === 'codex_memo' && failures.length) return { code: failures.shift() }
+    return models.runner(args)
+  }
+  const run = () => runResearchMainlineJob({ podcastDir: f.root, episode: EP52, now: FRI_0904_1700,
+    modelRunner: runner, workspaceRoot: f.root })
+  assert.equal((await run()).status, 'MODEL_STAGE_FAILED')
+  assert.equal((await run()).status, 'MODEL_STAGE_FAILED')
+  const third = await run()
+  assert.equal(third.status, 'ISSUED', third.next_action)
+  const state = JSON.parse(f.read(`data/mainline-jobs/${EP52}/state.json`))
+  assert.deepEqual(state.stages.codex_memo.attempts.map(attempt => attempt.code), [124, 1, 0])
+})
+
+test('memo 三次都失敗才耗盡；互審只有兩次；state 與截止後的漏發原因都記到 stage', async t => {
+  const { f } = week1(t)
+  const models = ep52Models(f)
+  let failMutual = false
+  const runner = async args => {
+    if (args.stage === 'codex_memo') return { code: 124 }
+    if (failMutual && args.stage === 'claude_mutual') return { code: 1 }
+    return models.runner(args)
+  }
+  const run = () => runResearchMainlineJob({ podcastDir: f.root, episode: EP52, now: FRI_0904_1700,
+    modelRunner: runner, workspaceRoot: f.root })
+  for (let i = 0; i < 3; i += 1) assert.equal((await run()).status, 'MODEL_STAGE_FAILED')
+  const exhausted = await run()
+  assert.equal(exhausted.status, 'MODEL_ATTEMPTS_EXHAUSTED')
+  const stateRel = `data/mainline-jobs/${EP52}/state.json`
+  let state = JSON.parse(f.read(stateRel))
+  assert.equal(state.stages.codex_memo.attempts.length, 3)
+  assert.equal(state.last_stage, 'codex_memo')
+
+  // 截止後（週六）漏發原因要帶真 writer 寫下的停點，不是測試手填的。
+  const reasons = []
+  await reconcileResearchMainlineDeadline({ podcastDir: f.root, now: new Date('2026-09-05T00:05:00+08:00'),
+    inspect: args => inspectResearchMainlinePreflight({ ...args, verify: () => ({}),
+      inspectCalendar: () => ({ status: 'READY', blockers: [] }) }),
+    record: ({ reason }) => { reasons.push(reason); return { settlement_ref: null } } })
+  assert.ok(reasons.length >= 1, '截止後應進入漏發登記')
+  assert.match(reasons[0], /writer 停在 MODEL_ATTEMPTS_EXHAUSTED\/codex_memo/u)
+
+  // 互審 stage 維持兩次上限。
+  const second = week1(t)
+  const models2 = ep52Models(second.f)
+  const runner2 = async args => args.stage === 'claude_mutual' ? { code: 1 } : models2.runner(args)
+  const run2 = () => runResearchMainlineJob({ podcastDir: second.f.root, episode: EP52, now: FRI_0904_1700,
+    modelRunner: runner2, workspaceRoot: second.f.root })
+  assert.equal((await run2()).status, 'MODEL_STAGE_FAILED')
+  assert.equal((await run2()).status, 'MODEL_STAGE_FAILED')
+  assert.equal((await run2()).status, 'MODEL_ATTEMPTS_EXHAUSTED')
+  state = JSON.parse(second.f.read(stateRel))
+  assert.equal(state.stages.claude_mutual.attempts.length, 2)
+  assert.equal(state.last_stage, 'claude_mutual')
+})
+
+test('提案 producer 失敗、r2 互審跨過 23:00：state 都記下停在哪一步', async t => {
+  const { f } = week1(t)
+  fs.unlinkSync(path.join(f.root, `${EP52}/research-mainline-decision-${D52}.json`))
+  fs.unlinkSync(path.join(f.root, `${EP52}/research-mainline-candidate-universe-${D52}.json`))
+  const models = ep52Models(f)
+  const runProposal = () => runResearchMainlineJob({ podcastDir: f.root, episode: EP52, now: FRI_0904_1700,
+    workspaceRoot: f.root, modelRunner: async args => args.stage === 'claude_proposal' ? { code: 1 } : models.runner(args) })
+  assert.equal((await runProposal()).status, 'MODEL_STAGE_FAILED')
+  assert.equal((await runProposal()).status, 'MODEL_STAGE_FAILED')
+  // 第三次是耗盡：runStage 的這個回傳本身不帶 stage，要靠呼叫端標上。
+  assert.equal((await runProposal()).status, 'MODEL_ATTEMPTS_EXHAUSTED')
+  assert.equal(JSON.parse(f.read(`data/mainline-jobs/${EP52}/state.json`)).last_stage, 'claude_proposal')
+
+  const late = week1(t)
+  const revision = revisionModels(late.f)
+  let instant = FRI_0904_1700()
+  const result = await runResearchMainlineJob({ podcastDir: late.f.root, episode: EP52, now: () => instant,
+    workspaceRoot: late.f.root, modelRunner: async args => {
+      const output = await revision.runner(args)
+      if (args.stage === 'claude_proposal_r2') instant = new Date('2026-09-04T23:05:00+08:00')
+      return output
+    } })
+  assert.equal(result.status, 'DECISION_DISPUTED')
+  assert.equal(JSON.parse(late.f.read(`data/mainline-jobs/${EP52}/state.json`)).last_stage, 'claude_mutual_r2')
+})
+
+test('state 檔不見時，漏發原因不能推定 writer 沒啟動', async t => {
+  const { f } = week1(t)
+  const models = ep52Models(f)
+  const runner = async args => args.stage.endsWith('_memo') ? { code: 124 } : models.runner(args)
+  assert.equal((await runResearchMainlineJob({ podcastDir: f.root, episode: EP52, now: FRI_0904_1700,
+    modelRunner: runner, workspaceRoot: f.root })).status, 'MODEL_STAGE_FAILED')
+  // writer 真的跑過；只把 state 檔移走，模擬證據檔缺失。
+  const stateFile = path.join(f.root, `data/mainline-jobs/${EP52}/state.json`)
+  fs.renameSync(stateFile, `${stateFile}.archived`)
+  const reasons = []
+  await reconcileResearchMainlineDeadline({ podcastDir: f.root, now: new Date('2026-09-05T00:05:00+08:00'),
+    inspect: args => inspectResearchMainlinePreflight({ ...args, verify: () => ({}),
+      inspectCalendar: () => ({ status: 'READY', blockers: [] }) }),
+    record: ({ reason }) => { reasons.push(reason); return { settlement_ref: null } } })
+  assert.ok(reasons.length >= 1)
+  assert.match(reasons[0], /沒有研究主線 writer state；是否曾啟動與實際停點無法由此確認/u)
+  assert.doesNotMatch(reasons[0], /未啟動/u)
+})
+
+test('八個 stage 的 brief 都寫明選股日 23:00 截點，盤後資料可用', async t => {
+  const briefs = {}
+  const capture = runner => async args => {
+    briefs[args.stage] = fs.readFileSync(args.briefPath, 'utf8')
+    return runner(args)
+  }
+  // v1：memo、提案 producer、兩方互審。
+  const { f, proposal } = week1(t)
+  const proposalRel = `${EP52}/research-mainline-decision-${D52}.json`
+  const universeRel = `${EP52}/research-mainline-candidate-universe-${D52}.json`
+  const universe = f.read(universeRel)
+  fs.unlinkSync(path.join(f.root, proposalRel))
+  fs.unlinkSync(path.join(f.root, universeRel))
+  const models = ep52Models(f)
+  const v1 = await runResearchMainlineJob({ podcastDir: f.root, episode: EP52, now: FRI_0904_1700,
+    workspaceRoot: f.root, modelRunner: capture(async args => {
+      if (args.stage !== 'claude_proposal') return models.runner(args)
+      f.write(universeRel, universe)
+      f.write(proposalRel, proposal)
+      return { code: 0 }
+    }) })
+  assert.equal(v1.status, 'ISSUED', v1.next_action)
+  // r2：拒簽後的修訂提案與兩方 r2 互審。
+  const second = week1(t)
+  const revision = revisionModels(second.f)
+  const r2 = await runResearchMainlineJob({ podcastDir: second.f.root, episode: EP52, now: FRI_0904_1700,
+    workspaceRoot: second.f.root, modelRunner: capture(revision.runner) })
+  assert.equal(r2.status, 'ISSUED', r2.next_action)
+  assert.deepEqual(Object.keys(briefs).sort(), ['claude_memo', 'claude_mutual', 'claude_mutual_r2',
+    'claude_proposal', 'claude_proposal_r2', 'codex_memo', 'codex_mutual', 'codex_mutual_r2'])
+  for (const [stage, brief] of Object.entries(briefs)) {
+    assert.match(brief, new RegExp(`資料截點是 ${D52} 23:00（台北）`, 'u'), stage)
+    assert.match(brief, /包含 \S+ 當天收盤價、盤後法人買賣超與盤後看板/u, stage)
+    assert.match(brief, /23:00 之後才公開的資料與下週行情一律不得引用/u, stage)
+    assert.match(brief, /23:00 是可引用資料的最晚上限，不是提案的凍結時刻：雙簽只認提案 source_refs 釘住的版本/u, stage)
+    assert.match(brief, /提案產生後才公開或改版的資料，只能用來質疑、拒簽或揭露缺口，不能當成已簽提案的肯定依據，r2 也不得把它補成來源/u, stage)
+    assert.doesNotMatch(brief, /收盤前可得/u, stage)
+  }
+})
+
+test('launcher 逾時：memo 40 分鐘、其他 stage 20 分鐘，到期回 124 並收掉程序群', async t => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'mainline-timeout-'))
+  t.after(() => fs.rmSync(root, { recursive: true, force: true }))
+  fs.mkdirSync(path.join(root, 'scripts'))
+  // 假 launcher：不叫模型、不讀憑證，只睡一秒。
+  for (const party of ['codex', 'claude']) {
+    fs.writeFileSync(path.join(root, `scripts/launch-${party}.sh`), '#!/bin/bash\nexec /bin/sleep 1\n')
+  }
+  const briefPath = path.join(root, 'brief.md')
+  fs.writeFileSync(briefPath, 'timeout witness only\n')
+  const nativeTimer = globalThis.setTimeout
+  const requested = []
+  // 記下 runner 要求的 watchdog 時間，只把這個 timer 加速到 80ms，不真的等 40 分鐘。
+  globalThis.setTimeout = (callback, delay, ...args) => {
+    if (delay >= 10 * 60_000) requested.push(delay)
+    return nativeTimer(callback, delay >= 10 * 60_000 ? 80 : delay, ...args)
+  }
+  try {
+    for (const [stage, party, expected] of [['codex_memo', 'codex', 40], ['claude_memo', 'claude', 40],
+      ['claude_mutual', 'claude', 20], ['codex_mutual_r2', 'codex', 20]]) {
+      let pgid = null
+      const result = await launcherModelRunner({ workspaceRoot: root })({ stage, party, briefPath,
+        logPath: path.join(root, `${stage}.log`), onSpawn: spawned => { pgid = spawned.pgid } })
+      assert.equal(requested.at(-1), expected * 60_000, stage)
+      assert.equal(result.code, 124, stage)
+      assert.equal(result.group_gone, true, stage)
+      assert.equal(result.pgid, pgid, stage)
+    }
+  } finally { globalThis.setTimeout = nativeTimer }
+})
 
 test('index 宣稱已發行也須驗真檔與 commit journal，不把中斷寫入報成完成', async t => {
   const { f } = week1(t)
@@ -688,6 +866,7 @@ test('r2 仍拒簽：具名 DECISION_DISPUTED，重跑不叫模型、不發行�
   const first = await runResearchMainlineJob({ podcastDir: f.root, episode: EP52,
     now: FRI_0904_1700, modelRunner: models.runner, workspaceRoot: f.root })
   assert.equal(first.status, 'DECISION_DISPUTED')
+  assert.equal(JSON.parse(f.read(`data/mainline-jobs/${EP52}/state.json`)).last_stage, 'decision_r2')
   assert.equal(f.exists(`${EP52}/research-mainline-shadow-issuance.json`), false)
   const before = [models.firstMutual, models.secondMutual, models.secondProposal].map(rel => sha(f.read(rel)))
   const callCount = models.calls.length
@@ -711,6 +890,7 @@ test('v1 拒簽時已過 23:00：不再買 r2 模型，具名保留分歧', asyn
   const result = await runResearchMainlineJob({ podcastDir: f.root, episode: EP52,
     now: () => instant, modelRunner: runner, workspaceRoot: f.root })
   assert.equal(result.status, 'DECISION_DISPUTED')
+  assert.equal(JSON.parse(f.read(`data/mainline-jobs/${EP52}/state.json`)).last_stage, 'decision_v1')
   assert.equal(models.calls.includes('claude_proposal_r2'), false)
   assert.equal(f.exists(`${EP52}/research-mainline-shadow-issuance.json`), false)
 })

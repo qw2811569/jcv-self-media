@@ -40,6 +40,12 @@ export const DECISION_PROPOSAL_CONTRACT = 'research-mainline-decision-proposal-v
 export const SETTLEMENT_LOCK = 'data/strategy-evaluation/.process-settlement-lock'
 export const JOB_ROOT = 'data/mainline-jobs'
 export const MAX_ATTEMPTS_PER_STAGE = 2
+// EP60 lost its Codex memo to one 20-minute timeout plus one capacity error.
+// Only the two parallel memos get a third attempt and 40 minutes: every later
+// stage runs in sequence, and 3×40 minutes each cannot fit 16:30–23:00.
+export const MEMO_MAX_ATTEMPTS = 3
+const STAGE_TIMEOUT_MS = 20 * 60_000
+const MEMO_TIMEOUT_MS = 40 * 60_000
 export const MAX_DECISION_REVISIONS = 1
 const MODEL_SPAWN_START_MINUTE = 16 * 60 + 30
 const MODEL_SPAWN_END_MINUTE = 23 * 60 // last hour: assemble only, never buy
@@ -47,6 +53,14 @@ const PROPOSAL_ROLES = new Set(['MAINLINE', 'UNIVERSE', 'CATALYST', 'PEER', 'MAR
 const SIGN_LINE = /^MAINLINE_DECISION_SHA256\[(codex|claude)\]:[ \t]*([a-f0-9]{64})[ \t]*$/u
 const REVIEW_SOURCE_PATH = /(?:^|[\s`"'(「\/])((?:ep[1-9]\d*|data)\/[^\s`"'()<>「」\[\]{}，。；：、]+?\.(?:md|json|pdf|csv|txt|html))/gu
 const EXIT_ZERO = new Set(['ISSUED', 'ALREADY_ISSUED', 'NOT_DUE', 'READY'])
+
+export function stageAttemptLimit(stage) {
+  return STAGES[stage]?.output === 'memo' ? MEMO_MAX_ATTEMPTS : MAX_ATTEMPTS_PER_STAGE
+}
+
+export function stageTimeoutMs(stage) {
+  return STAGES[stage]?.output === 'memo' ? MEMO_TIMEOUT_MS : STAGE_TIMEOUT_MS
+}
 
 export const STAGES = Object.freeze({
   codex_memo: { party: 'codex', output: 'memo' },
@@ -584,7 +598,7 @@ function stageBrief({ stage, ctx, paths, proposalSha, workspaceRoot, revisionPri
   const { root } = ctx
   const ep = paths.issuance.split('/')[0]
   const date = ctx.row.air_date
-  const common = `工作根 ${root}。韭菜之聲研究主線 ${ep}（選股日 ${date}(Fri)，第 ${ctx.sequence} 週）。先讀 ${root}/data/strategy-evaluation/research-mainline-shadow-v1.md 與 ${root}/cowork-workflow.md。只准寫本 stage 指定的輸出；禁止寫 issuance、index、settlement、registry、policy、圖卡、稿件；非 proposal stage 也禁止改提案與候選池。禁止 git commit/push。資料只用 ${date} 收盤前可得、已驗來源，未來資料一律不得引用。缺證據就明講缺口，零檔（CASH）是合法結論，但不得為了發行而湊檔或捏造來源。\n`
+  const common = `工作根 ${root}。韭菜之聲研究主線 ${ep}（選股日 ${date}(Fri)，第 ${ctx.sequence} 週）。先讀 ${root}/data/strategy-evaluation/research-mainline-shadow-v1.md 與 ${root}/cowork-workflow.md。只准寫本 stage 指定的輸出；禁止寫 issuance、index、settlement、registry、policy、圖卡、稿件；非 proposal stage 也禁止改提案與候選池。禁止 git commit/push。資料截點是 ${date} 23:00（台北）：在這之前已公開、已驗的來源都可以用，包含 ${date} 當天收盤價、盤後法人買賣超與盤後看板（本人 2026-10-06 裁定）；23:00 之後才公開的資料與下週行情一律不得引用。23:00 是可引用資料的最晚上限，不是提案的凍結時刻：雙簽只認提案 source_refs 釘住的版本；提案產生後才公開或改版的資料，只能用來質疑、拒簽或揭露缺口，不能當成已簽提案的肯定依據，r2 也不得把它補成來源；若結論要靠這些新資料才成立，寫明缺口並停止，不湊簽、不改成 CASH。缺證據就明講缺口，零檔（CASH）是合法結論，但不得為了發行而湊檔或捏造來源。\n`
   if (stage === 'codex_memo' || stage === 'claude_memo') {
     const other = stage === 'codex_memo' ? paths.claude_memo : paths.codex_memo
     return `${common}你是${stage === 'codex_memo' ? ' Codex' : ' Claude'} 獨立研究者。依規格的每週決策 gate 完成本週埋伏股研究 memo（候選池、供應鏈位置、預期差、同期基本面、窗口內催化、同業與現金比較、失效條件），結論是最多兩檔或 CASH。不得讀 ${root}/${other}（獨立性）。原文寫到 ${root}/${stage === 'codex_memo' ? paths.codex_memo : paths.claude_memo}。`
@@ -729,7 +743,7 @@ async function runLocked({ gate, ctx, clock, modelRunner, workspaceRoot, checker
         return { status: 'DECISION_NOT_SIGNED', next_action: `${rel} 已有 ${STAGES[stage].party} 簽名行但不是本 lane stage 產生；不花錢重簽，交人工處理` }
       }
     }
-    if (record.attempts.length >= MAX_ATTEMPTS_PER_STAGE) return { status: 'MODEL_ATTEMPTS_EXHAUSTED' }
+    if (record.attempts.length >= stageAttemptLimit(stage)) return { status: 'MODEL_ATTEMPTS_EXHAUSTED' }
     if (!spawnAllowed()) return { status: 'SPAWN_WINDOW_CLOSED' }
     const attemptNo = record.attempts.length + 1
     const briefDir = path.join(workspaceRoot, '.tmp/podcast-mainline-job', ctx.paths.issuance.split('/')[0])
@@ -808,7 +822,8 @@ async function runLocked({ gate, ctx, clock, modelRunner, workspaceRoot, checker
   }
 
   // 1. two independent memos, spawned together so neither can read the other.
-  const memoRuns = await Promise.all(['codex_memo', 'claude_memo'].map(stage => runStage(stage)))
+  const memoRuns = await Promise.all(['codex_memo', 'claude_memo'].map(stage =>
+    runStage(stage).then(run => ({ stage, ...run }))))
   const memoFail = memoRuns.find(run => run.status)
   if (memoFail) return stop(memoFail.status, memoFail)
 
@@ -821,7 +836,7 @@ async function runLocked({ gate, ctx, clock, modelRunner, workspaceRoot, checker
     if (state.stages[stage].output_sha !== memoShas[stage]) return stop('SOURCE_DRIFT', { next_action: `${paths[stage]} 在 memo stage 完成後被改過` })
   }
   const produced = await runStage('claude_proposal')
-  if (produced.status) return stop(produced.status, produced)
+  if (produced.status) return stop(produced.status, { stage: 'claude_proposal', ...produced })
   let inputs = loadDecisionInputs(ctx)
   if (!inputs.ok) return stop(inputs.status, { next_action: inputs.message })
   if (state.proposal_sha && state.proposal_sha !== inputs.proposalSha) {
@@ -840,7 +855,7 @@ async function runLocked({ gate, ctx, clock, modelRunner, workspaceRoot, checker
   }
   for (const stage of ['claude_mutual', 'codex_mutual']) {
     const run = await runStage(stage, { proposalSha: inputs.proposalSha })
-    if (run.status) return stop(run.status, run)
+    if (run.status) return stop(run.status, { stage, ...run })
   }
   const signed = verifyMutualSignatures(ctx, state, inputs.proposalSha)
   let mutualRel = paths.mutual
@@ -865,10 +880,10 @@ async function runLocked({ gate, ctx, clock, modelRunner, workspaceRoot, checker
     const revision = state.revision
     if (MAX_DECISION_REVISIONS !== 1) throw new Error('unexpected revision policy')
     if (!spawnAllowed() && !state.stages.claude_proposal_r2?.done) {
-      return stop('DECISION_DISPUTED', { next_action: `v1 已具名拒簽，但 23:00 後不能新叫模型；保留 ${paths.proposal}、${paths.mutual}，不發行或改成 CASH` })
+      return stop('DECISION_DISPUTED', { stage: 'decision_v1', next_action: `v1 已具名拒簽，但 23:00 後不能新叫模型；保留 ${paths.proposal}、${paths.mutual}，不發行或改成 CASH` })
     }
     const revised = await runStage('claude_proposal_r2', { revisionPrior: revision })
-    if (revised.status) return stop(revised.status, revised)
+    if (revised.status) return stop(revised.status, { stage: 'claude_proposal_r2', ...revised })
     const second = loadRevisionDecisionInputs(ctx)
     if (!second.ok) return stop(second.status, { next_action: second.message })
     if (state.proposal_sha_r2 && state.proposal_sha_r2 !== second.proposalSha) {
@@ -885,13 +900,13 @@ async function runLocked({ gate, ctx, clock, modelRunner, workspaceRoot, checker
     for (const stage of ['claude_mutual_r2', 'codex_mutual_r2']) {
       const run = await runStage(stage, { proposalSha: second.proposalSha, revisionPrior: revision })
       if (run.status === 'SPAWN_WINDOW_CLOSED') {
-        return stop('DECISION_DISPUTED', { next_action: `r2 互審未能在 23:00 前完成；保留 ${paths.proposal_r2}、${paths.mutual_r2}，不發行或冒充 CASH` })
+        return stop('DECISION_DISPUTED', { stage, next_action: `r2 互審未能在 23:00 前完成；保留 ${paths.proposal_r2}、${paths.mutual_r2}，不發行或冒充 CASH` })
       }
-      if (run.status) return stop(run.status, run)
+      if (run.status) return stop(run.status, { stage, ...run })
     }
     const signedAgain = verifyMutualSignatures(ctx, state, second.proposalSha, { revision: true })
     if (!signedAgain.ok) return stop(signedAgain.status === 'DECISION_REFUSED' ? 'DECISION_DISPUTED' : signedAgain.status,
-      { next_action: `${signedAgain.message}；v1=${paths.mutual}，r2=${paths.mutual_r2}；不發行或冒充 CASH` })
+      { stage: 'decision_r2', next_action: `${signedAgain.message}；v1=${paths.mutual}，r2=${paths.mutual_r2}；不發行或冒充 CASH` })
     inputs = second
     mutualRel = paths.mutual_r2
   }

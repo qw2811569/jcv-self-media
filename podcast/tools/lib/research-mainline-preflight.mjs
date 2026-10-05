@@ -40,22 +40,42 @@ export function verifiedMainlineForEpisode(mainline, episode) {
       && FRIDAY_PROCESS_TERMINAL_STATUSES.includes(mainline.settlement_status)))
 }
 
-function pausedWriter(root, episode) {
+// One reader for both the daytime notice and the after-deadline diagnosis.
+// Only ENOENT means "no state"; anything unreadable says so.
+function readWriterState(root, episode) {
   const file = path.join(root, 'data/mainline-jobs', episode, 'state.json')
   let state
   try { state = JSON.parse(fs.readFileSync(file, 'utf8')) }
   catch (error) {
-    if (error.code === 'ENOENT') return null
-    return { status: 'INPUT_BLOCKED', error: `研究主線 writer state 無法讀取：${error.message}` }
+    if (error.code === 'ENOENT') return { kind: 'missing' }
+    return { kind: 'invalid', error: `研究主線 writer state 無法讀取：${error.message}` }
   }
   if (!state || state.contract_version !== JOB_STATE_CONTRACT
     || !state.stages || typeof state.stages !== 'object' || Array.isArray(state.stages)) {
-    return { status: 'INPUT_BLOCKED', error: `研究主線 writer state 契約不合法：${file}` }
+    return { kind: 'invalid', error: `研究主線 writer state 契約不合法：${file}` }
   }
+  if (state.last_status != null && (typeof state.last_status !== 'string' || !state.last_status)) {
+    return { kind: 'invalid', error: `研究主線 writer state last_status 不合法：${file}` }
+  }
+  return { kind: 'ok', state }
+}
+
+// After the Friday deadline nothing retries any more, so every recorded stop
+// counts, including the auto-retry ones a daytime notice may skip.
+function writerStopAtDeadline(root, episode) {
+  const read = readWriterState(root, episode)
+  if (read.kind === 'missing') return { writer_state: 'MISSING' }
+  if (read.kind === 'invalid') return { writer_state: 'UNREADABLE', writer_error: read.error }
+  return { writer_state: 'PRESENT', writer_status: read.state.last_status ?? null,
+    writer_stage: read.state.last_stage ?? null, writer_next_action: read.state.last_next_action ?? null }
+}
+
+function pausedWriter(root, episode) {
+  const read = readWriterState(root, episode)
+  if (read.kind === 'missing') return null
+  if (read.kind === 'invalid') return { status: 'INPUT_BLOCKED', error: read.error }
+  const { state } = read
   if (state.last_status == null) return null
-  if (typeof state.last_status !== 'string' || !state.last_status) {
-    return { status: 'INPUT_BLOCKED', error: `研究主線 writer state last_status 不合法：${file}` }
-  }
   if (WRITER_AUTO_RETRY_STATUSES.has(state.last_status)) return null
   return { status: 'WRITER_ATTENTION_REQUIRED', writer_status: state.last_status,
     writer_stage: state.last_stage ?? null,
@@ -171,10 +191,9 @@ export function inspectResearchMainlinePreflight({ podcastDir, now = new Date(),
   }
   if (pastFridayDeadline) {
     const dispute = pausedWriter(root, episode)
-    return { status: 'MISSED_RECORDING_REQUIRED', episode,
+    return { status: 'MISSED_RECORDING_REQUIRED', episode, ...writerStopAtDeadline(root, episode),
       ...(dispute?.writer_status === 'DECISION_DISPUTED'
-        ? { writer_status: dispute.writer_status,
-          next_action: `週五期限已過，依規登記 MISSED_ISSUANCE；但這次是雙方具名分歧，不是忘記選股。${dispute.next_action}；保留 v1／r2 證據，不回填 STOCK／CASH。` }
+        ? { next_action: `週五期限已過，依規登記 MISSED_ISSUANCE；但這次是雙方具名分歧，不是忘記選股。${dispute.next_action}；保留 v1／r2 證據，不回填 STOCK／CASH。` }
         : { next_action: '週五事前決策期限已過且未登記；前四週正式回顧已核對，依規登記 MISSED_ISSUANCE，不得回填 STOCK／CASH。' }) }
   }
   if (!issuanceDue) return { status: 'NOT_DUE', episode }

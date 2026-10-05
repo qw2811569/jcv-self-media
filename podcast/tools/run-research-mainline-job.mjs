@@ -9,7 +9,7 @@
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { runChild } from './lib/run-child.mjs'
-import { exitCodeFor, inspectResearchMainlineJob, loadDecisionInputs, loadRevisionDecisionInputs, runResearchMainlineJob } from './lib/research-mainline-job.mjs'
+import { exitCodeFor, inspectResearchMainlineJob, loadDecisionInputs, loadRevisionDecisionInputs, runResearchMainlineJob, stageTimeoutMs } from './lib/research-mainline-job.mjs'
 
 const PODCAST_DIR = path.resolve(import.meta.dirname, '..')
 const WORKSPACE_ROOT = path.resolve(PODCAST_DIR, '../../..')
@@ -19,9 +19,9 @@ const LAUNCHERS = { claude: 'scripts/launch-claude.sh', codex: 'scripts/launch-c
 // Real models only through the repo launchers (brief file under .tmp/, redaction
 // header auto-injected); never `codex exec` directly.
 export function launcherModelRunner({ workspaceRoot = WORKSPACE_ROOT } = {}) {
-  return ({ party, briefPath, logPath, onSpawn }) => runChild('/bin/bash',
+  return ({ stage, party, briefPath, logPath, onSpawn }) => runChild('/bin/bash',
     [path.join(workspaceRoot, LAUNCHERS[party]), '--local', briefPath],
-    { cwd: workspaceRoot, log: logPath, onSpawn, timeoutMs: 20 * 60_000,
+    { cwd: workspaceRoot, log: logPath, onSpawn, timeoutMs: stageTimeoutMs(stage),
       env: party === 'claude' ? { ...process.env, ...CLAUDE_MODEL_ENV } : process.env })
 }
 

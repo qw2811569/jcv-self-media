@@ -317,6 +317,47 @@ test('writer 已停在人工處理狀態，預檢通知具名卡點而非反覆�
     now: new Date('2026-10-02T08:30:00Z'), verify: () => ({}) }).status, 'ISSUANCE_REQUIRED')
 })
 
+test('自動登記漏發時，reason 照實寫 writer 停點：可重試狀態、壞 state、沒有 state 都不混成同一句', async t => {
+  const f = fixture(t)
+  f.index.reviews.push({ start_sequence: 1, end_sequence: 4,
+    review_ref: { path: 'data/strategy-evaluation/research-mainline-review-0001-0004-2026-09-26.json', sha256: hash } })
+  f.write()
+  const stateDir = path.join(f.root, 'data/mainline-jobs/ep60')
+  const saturday = new Date('2026-10-03T01:00:00Z')
+  const reasonFor = async raw => {
+    fs.rmSync(stateDir, { recursive: true, force: true })
+    if (raw !== null) {
+      fs.mkdirSync(stateDir, { recursive: true })
+      fs.writeFileSync(path.join(stateDir, 'state.json'),
+        typeof raw === 'string' ? raw : JSON.stringify({ contract_version: JOB_STATE_CONTRACT, stages: {}, ...raw }))
+    }
+    const reasons = []
+    await reconcileResearchMainlineDeadline({ podcastDir: f.root, now: saturday,
+      inspect: args => inspectResearchMainlinePreflight({ ...args, verify: () => ({}) }),
+      record: ({ reason }) => { reasons.push(reason); return { settlement_ref: null } } })
+    assert.ok(reasons.length >= 1)
+    assert.ok(reasons.every(reason => reason === reasons[0]))
+    return reasons[0]
+  }
+  const disputed = await reasonFor({ last_status: 'DECISION_DISPUTED', last_stage: 'decision_r2',
+    last_next_action: 'r2 仍拒簽；不發行或冒充 CASH' })
+  assert.match(disputed, /並非事前 CASH/u)
+  assert.match(disputed, /writer 停在 DECISION_DISPUTED\/decision_r2：雙方具名分歧/u)
+  // 白天會自動重試的狀態，截止後也是真停點，不能說成「沒有紀錄」。
+  const retryable = await reasonFor({ last_status: 'MODEL_STAGE_FAILED', last_stage: 'codex_memo',
+    last_next_action: 'codex_memo 第 2 次失敗' })
+  assert.match(retryable, /writer 停在 MODEL_STAGE_FAILED\/codex_memo（codex_memo 第 2 次失敗）。/u)
+  const overdue = inspectResearchMainlinePreflight({ podcastDir: f.root, now: saturday, verify: () => ({}) })
+  assert.equal(overdue.status, 'MISSED_RECORDING_REQUIRED')
+  assert.equal(overdue.writer_status, 'MODEL_STAGE_FAILED')
+  assert.equal(overdue.writer_stage, 'codex_memo')
+  assert.match(await reasonFor('{not json'), /writer state 無法判讀：研究主線 writer state 無法讀取/u)
+  assert.match(await reasonFor({ last_status: null }), /writer state 存在，但沒有記錄停點狀態/u)
+  const missing = await reasonFor(null)
+  assert.match(missing, /沒有研究主線 writer state；是否曾啟動與實際停點無法由此確認/u)
+  assert.doesNotMatch(missing, /未啟動/u)
+})
+
 test('發行存在但沒有 index 不可報完成；登記後也要完整 checker 通過', t => {
   const f = fixture(t)
   fs.mkdirSync(path.join(f.root, 'ep60'))
