@@ -56,9 +56,15 @@ node --test podcast/tools/run-research-mainline-job.test.mjs podcast/tools/lib/r
 - 只要 `ep60/published-calls.json` 存在，同資料夾就必須有 `biaotai-scan.json`，而且 `official_date_gate=PASS`，否則 EP62 掃描會整次中止。
 - 補登 EP60 時，帳本和 scan 要一起放；暫不登記就先不要放 `published-calls.json`。
 
+### EP60 補發卡：照原觀察週計分（本人 10-06 裁定）
+
+- 成品在同目錄的 `ep60-cards-scored/`，包含 4 張 PNG、HTML、card-data、projection 和出卡時用的 presentation。
+- 封面寫「名單依 10/2 收盤資料決定，照 10/5–10/8 計分」，卡② EP58 用正常開獎。
+- 正式登記 EP60 時，published-calls 和 forecast-contracts 要照原觀察週 2026-10-05～10-08 計分，**不要標成僅追蹤**。
+
 ## 4. 本人裁決補進 `podcast/decisions/owner-rulings.jsonl`
 
-內容在同目錄的 `owner-rulings-append.jsonl`，共 6 筆，`id` 留成 `R???`。請依 Mac 上最新的編號往下接（VM 上最後一筆是 R058）。這個檔只能往後加，舊行不改。
+內容在同目錄的 `owner-rulings-append.jsonl`，共 7 筆，`id` 留成 `R???`。請依 Mac 上最新的編號往下接（VM 上最後一筆是 R058）。這個檔只能往後加，舊行不改。
 
 ## 5. 還沒做、要知道的事
 

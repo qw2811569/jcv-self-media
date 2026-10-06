@@ -1,0 +1,258 @@
+{
+  "schema_version": "friday-draft-roster-projection-v1",
+  "episode": "EP60",
+  "status": "DRAFT — 未凍結、未發行、未發布",
+  "drafted_at": "2026-10-05T15:25:27.000Z",
+  "note": "本卡資料夾的草稿投影（沙箱）；不是 frozen-calls／forecast-contracts。",
+  "draft_roster": {
+    "episode": "EP60",
+    "drafted_at": "2026-10-05T15:25:27.000Z",
+    "status": "DRAFT — 未凍結、未發行、未發布",
+    "canonical_frozen_calls": null,
+    "note": "版本 B：Q1＝本人 10-05 裁示的 scanner main_ranking（瑞昱、矽創）；Q2–Q4＝ep60/biaotai-scan.json 原名單原順序。Q1 計分 profile 未定（null），待裁決。",
+    "q1_research_issuance": {
+      "lane": "owner_ruling_scanner_main_ranking",
+      "state": "OWNER_RULING_SCANNER_Q1",
+      "verified_empty": false,
+      "issuance_ref": null,
+      "research_mainline_status": "MISSED_ISSUANCE",
+      "process_settlement_ref": {
+        "path": "ep60/research-mainline-shadow-settlement.json",
+        "sha256": "5b7c93b8c84394bc4d058f4d8404f601b16ccc3c92865da09b9bc54a6ba53ccc"
+      },
+      "owner_ruling": {
+        "relayed_at": "2026-10-05T23:06+08:00",
+        "relayed_by": "coordinator（Claude Code 主對話轉述本人裁示）",
+        "ruling": "埋伏格放瑞昱（2379）、矽創（8016），跟節目一致；本人說從沒定過「埋伏格只能放研究主線發行」。",
+        "broadcast_ref": {
+          "path": "ep60/ep60-逐字稿.md",
+          "span": "[12:07]–[12:47]",
+          "sha256": "e69d99af4a5314d59bb6772154aeadb943c277a1f9551c9cf0d8afacffcaf1b5"
+        },
+        "scanner_source": {
+          "array": "main_ranking",
+          "codes": [
+            "2379",
+            "8016"
+          ],
+          "scan_sha256": "d257bf6922aeafea8711836c37c7afaf1aebe0a8156cc7c4aab437c48465ce43"
+        }
+      },
+      "release_blocker": "正式升格（prepare-friday-release → validateHybridQuadrantSelection）只收 research issuance 或 process terminal 空格；本版 Q1 需本人裁決落成 decision＋改碼後才能升格。card-format-system §4.1『Q1 exact 投影 research-mainline-shadow-issuance.json』與本人 10-05 說法衝突待回寫。"
+    },
+    "hybrid_selection_authority": {
+      "contract_version": "research-q1-scanner-q234-v2",
+      "copy_bindings": {
+        "cover_kicker": {
+          "metric": "both_markets_advancing_share_pct",
+          "value": 47.5
+        },
+        "cover_non_q1_count": {
+          "metric": "hybrid_roster_non_q1_count",
+          "value": 4
+        },
+        "cover_q1_count": {
+          "metric": "hybrid_roster_q1_count",
+          "value": 2
+        }
+      },
+      "q1": {
+        "lane": "owner_ruling_scanner_main_ranking",
+        "capacity": 2,
+        "stock_ids": [
+          "2379",
+          "8016"
+        ],
+        "cash_slots": 0,
+        "issuance_ref": null,
+        "process_settlement_ref": {
+          "path": "ep60/research-mainline-shadow-settlement.json",
+          "sha256": "5b7c93b8c84394bc4d058f4d8404f601b16ccc3c92865da09b9bc54a6ba53ccc"
+        }
+      },
+      "q2_q4": {
+        "lane": "formal_scanner",
+        "stock_ids_by_quadrant": {
+          "q2": [],
+          "q3": [
+            "3264",
+            "3624"
+          ],
+          "q4": [
+            "6223",
+            "6278"
+          ]
+        },
+        "finalization_ref": null,
+        "finalization_note": "VM 沙箱 final pass 未完成（10/02 公司基本資料已無法重抓；T86 10/5 重抓與 10/2 bytes 不同使 selected-prefix 快照不符）。名單取 ep60/biaotai-scan.json（＝selection-first-pass.json，10/03 00:11 以 10/02 官方資料產生）。"
+      }
+    },
+    "roster_source": {
+      "path": "ep60/biaotai-scan.json",
+      "sha256": "d257bf6922aeafea8711836c37c7afaf1aebe0a8156cc7c4aab437c48465ce43",
+      "mapping": {
+        "main_ranking": "q1（本人 10-05 裁示）",
+        "expressed_ranking": "q2",
+        "flow_out_ranking": "q3",
+        "divergence_ranking": "q4"
+      }
+    },
+    "calls": [
+      {
+        "call_id": "EP60-2379",
+        "code": "2379",
+        "group": "瑞昱",
+        "unit": "stock",
+        "named_constituents": [
+          "2379 瑞昱"
+        ],
+        "direction": "值得埋伏",
+        "quadrant": 1,
+        "window": {
+          "start": "2026-10-05",
+          "end": "2026-10-08"
+        },
+        "contract_profile": null,
+        "source_status": "新訊號",
+        "source_array": "main_ranking"
+      },
+      {
+        "call_id": "EP60-8016",
+        "code": "8016",
+        "group": "矽創",
+        "unit": "stock",
+        "named_constituents": [
+          "8016 矽創"
+        ],
+        "direction": "值得埋伏",
+        "quadrant": 1,
+        "window": {
+          "start": "2026-10-05",
+          "end": "2026-10-08"
+        },
+        "contract_profile": null,
+        "source_status": "新訊號",
+        "source_array": "main_ranking"
+      },
+      {
+        "call_id": "EP60-3264",
+        "code": "3264",
+        "group": "欣銓",
+        "unit": "stock",
+        "named_constituents": [
+          "3264 欣銓"
+        ],
+        "direction": "雙賣，流出要避",
+        "quadrant": 3,
+        "window": {
+          "start": "2026-10-05",
+          "end": "2026-10-08"
+        },
+        "contract_profile": "quadrants-v2.q3-flow-out@1",
+        "source_status": "流出要避",
+        "source_array": "flow_out_ranking"
+      },
+      {
+        "call_id": "EP60-3624",
+        "code": "3624",
+        "group": "光頡",
+        "unit": "stock",
+        "named_constituents": [
+          "3624 光頡"
+        ],
+        "direction": "雙賣，流出要避",
+        "quadrant": 3,
+        "window": {
+          "start": "2026-10-05",
+          "end": "2026-10-08"
+        },
+        "contract_profile": "quadrants-v2.q3-flow-out@1",
+        "source_status": "流出要避",
+        "source_array": "flow_out_ranking"
+      },
+      {
+        "call_id": "EP60-6223",
+        "code": "6223",
+        "group": "旺矽",
+        "unit": "stock",
+        "named_constituents": [
+          "6223 旺矽"
+        ],
+        "direction": "看戲別當佈局",
+        "quadrant": 4,
+        "window": {
+          "start": "2026-10-05",
+          "end": "2026-10-08"
+        },
+        "contract_profile": "quadrants-v2.q4-divergence-avoid@3",
+        "source_status": "看戲別當佈局",
+        "source_array": "divergence_ranking"
+      },
+      {
+        "call_id": "EP60-6278",
+        "code": "6278",
+        "group": "台表科",
+        "unit": "stock",
+        "named_constituents": [
+          "6278 台表科"
+        ],
+        "direction": "看戲別當佈局",
+        "quadrant": 4,
+        "window": {
+          "start": "2026-10-05",
+          "end": "2026-10-08"
+        },
+        "contract_profile": "quadrants-v2.q4-divergence-avoid@3",
+        "source_status": "看戲別當佈局",
+        "source_array": "divergence_ranking"
+      }
+    ]
+  },
+  "draft_contracts": {
+    "schema_version": "forecast-contracts-v2",
+    "episode": "EP60",
+    "drafted_at": "2026-10-05T15:25:27.000Z",
+    "note": "DRAFT：不是 ep60/forecast-contracts.json，只是本卡草稿投影；Q1 契約 profile 未定（本人裁示新增，待 decision）。",
+    "window": {
+      "start": "2026-10-05",
+      "end": "2026-10-08"
+    },
+    "contracts": [
+      {
+        "call_id": "EP60-2379",
+        "contract_profile": null,
+        "stance": "值得埋伏"
+      },
+      {
+        "call_id": "EP60-8016",
+        "contract_profile": null,
+        "stance": "值得埋伏"
+      },
+      {
+        "call_id": "EP60-3264",
+        "contract_profile": "quadrants-v2.q3-flow-out@1",
+        "stance": "雙賣，流出要避"
+      },
+      {
+        "call_id": "EP60-3624",
+        "contract_profile": "quadrants-v2.q3-flow-out@1",
+        "stance": "雙賣，流出要避"
+      },
+      {
+        "call_id": "EP60-6223",
+        "contract_profile": "quadrants-v2.q4-divergence-avoid@3",
+        "stance": "看戲別當佈局"
+      },
+      {
+        "call_id": "EP60-6278",
+        "contract_profile": "quadrants-v2.q4-divergence-avoid@3",
+        "stance": "看戲別當佈局"
+      }
+    ]
+  },
+  "late_issuance": {
+    "scoring": "SCORED",
+    "issuance_kind": "late_scored_original_window",
+    "formal_forecast_issuance": true
+  }
+}
