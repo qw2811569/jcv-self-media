@@ -55,3 +55,13 @@ Mac舊10個Podcastjobs已retired；dirty tracked files、Gitmetadata和source保
 - 430 entries 全項核對大小、SHA、symlink target/hardlink關聯，missing=0、mismatch=0。解壓及原 mode/link metadata 保留於 tar；還原先到新空目錄逐檔SHA核對，不覆蓋活動checkout或現行Codex設定。
 
 本批只含 2026 年 9 月以前的 430 個 rollout files。整棵 `sessions/2026/10` 留在 Mac；`.codex` 的 auth/config、SQLite runtime索引、AGENTS 和 memory不在刪除範圍。清理只unlink closed且freshsamehash的原檔；GitHub metadata不含對話內容。舊檔若需要回看，先依清單從VM archive還原指定檔到新目錄，勿把archive整棵覆蓋現在`.codex`。本機 RECONNECT.md及autoloadAGENTS pointer保留。
+
+## 完成本機清理
+
+- 狀態：Mac exact-file cleanup 完成；不變更產品 main、不部署、不改正式 VM。
+- 實際刪除 55596 entries；邏輯 bytes 17849253820。各批次同檔案系統 statvfs available 前後差合計 16727556096 bytes；背景寫入及 APFS clones 使此值不等於檔案邏輯大小。
+- 所有 archived entries 已由主責與 Claude Code 逐檔驗證；另有小範圍還原 witness，未做整批還原演練。VM 保存完整私有內容，GitHub 只保存 metadata／hash／審核及刪除收據。
+- 10 月對話目錄與 3 個本月寫入的 9 月對話保留；已封存但仍保留的檔案不算回收量。Mac 的 SSH credentials、Codex auth/config/memory/SQLite、原始 Git metadata、tracked/dirty source、root dependencies/build、本機 course-preview 的 lecture 消費路徑保留。
+- 原 Mac 10 個 Podcast launchd jobs 已 unloaded／disabled；原 plist 留 Mac 並完整封存 VM。開發與 Podcast 使用 VM，本機離線重連從 `~/.config/jcv-development/RECONNECT.md` 讀起；autoload AGENTS 已指向它。
+- 備份位於 VM 已掛載的 `/mnt/data`；還原前 `findmnt /mnt/data`。GNU tar 可加 `--warning=no-unknown-keyword`，先還原到新空目錄並逐檔核 SHA；指定 rollout 放回原 path 時用 `cp -n`，不整批覆蓋 `.codex` 或現行 VM checkout。
+- 本 archive 與 metadata 必須保持 private。舊 portfolio-dashboard archive 分支引用已移除；這不清除遠端 Git objects 或既有 clones。未来公開 repo 必須使用乾淨的受審來源，排除 `docs/archives/mac-local/` 與 archive 歷史，不能把刪分支當清除私人內容的證明。

@@ -1,0 +1,66 @@
+{
+  "status": "complete",
+  "completedAt": "2026-10-13T05:12:34.929288+08:00",
+  "batches": [
+    {
+      "receipt": "batch1-deletion-pass1.json",
+      "removedEntries": 47525,
+      "removedLogicalBytes": 4983526021,
+      "sameFilesystemAvailableDeltaBytes": 3834990592
+    },
+    {
+      "receipt": "batch1-deletion.json",
+      "removedEntries": 138,
+      "removedLogicalBytes": 249609276,
+      "sameFilesystemAvailableDeltaBytes": 252387328
+    },
+    {
+      "receipt": "conversations/deletion.json",
+      "removedEntries": 427,
+      "removedLogicalBytes": 9646501453,
+      "sameFilesystemAvailableDeltaBytes": 9649614848
+    },
+    {
+      "receipt": "mac-self-media/deletion.json",
+      "removedEntries": 7321,
+      "removedLogicalBytes": 2503587777,
+      "sameFilesystemAvailableDeltaBytes": 2524188672
+    },
+    {
+      "receipt": "mac-supporting-assets/deletion.json",
+      "removedEntries": 185,
+      "removedLogicalBytes": 466029293,
+      "sameFilesystemAvailableDeltaBytes": 466374656
+    }
+  ],
+  "removedEntries": 55596,
+  "removedLogicalBytes": 17849253820,
+  "sameFilesystemAvailableDeltaBytes": 16727556096,
+  "currentAvailableBytes": 19305046016,
+  "backupRoot": "/mnt/data/mac-archives/repo-slim-20261012",
+  "repository": "qw2811569/jcv-self-media",
+  "archiveBranch": "archive/mac-repo-cleanup-20261012",
+  "perEntryVerification": {
+    "batch1": 55503,
+    "conversations": 430,
+    "mac-self-media": 20343,
+    "mac-supporting-assets": 27744
+  },
+  "retainedFilesProof": "retained-files-verification.json",
+  "reconnectProof": "reconnect-final-verification.json",
+  "retainedOctoberConversationFiles": 9,
+  "retainedMonthUsedOlderFiles": 3,
+  "retainedMonthUsedOlderLogicalBytes": 6203010793,
+  "podcastJobsRetired": 10,
+  "crossModelReview": "Claude Code (claude-opus-5-5)",
+  "reviewSha256": "c89147fec06f988cd23f796d9b1a3d0b8f2362c57cffdcc50d99ac4080fb2311",
+  "sourceOnlyEngineeringRecord": "../repo-slim-batch1-20261012/implementation-result.md",
+  "notPerformed": [
+    "product main merge or deployment",
+    "full source suite or CI",
+    "whole-archive restore rehearsal",
+    "production VM mutation",
+    "MacBook endpoint verification",
+    "private Git object purging"
+  ]
+}

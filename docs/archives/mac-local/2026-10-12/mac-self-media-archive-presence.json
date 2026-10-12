@@ -1,0 +1,7 @@
+{
+  "archive": "/mnt/data/mac-archives/repo-slim-20261012/mac-self-media/archive.tar.gz",
+  "bytes": 2985962299,
+  "sha256": "61ba72deaa3e62727c1159c77c73e9ce6862d62c0bb427f72ef4b315f5402628",
+  "mount": "/mnt/data /dev/sdb",
+  "checkedAt": "2026-10-13T05:08:16.156874+08:00"
+}

@@ -1,0 +1,101 @@
+{
+  "applied": true,
+  "status": "success",
+  "jobs": [
+    {
+      "label": "com.jiucai.podcast.author",
+      "loadedBefore": true,
+      "plistSha256": "43beb7e7d831a3bdf9ec41d3af63044d8a7bb8782a9b5d34cecbdbb5be9ff107",
+      "bootoutRc": 0,
+      "disableRc": 0,
+      "loadedAfter": false,
+      "disabledAfter": true
+    },
+    {
+      "label": "com.jiucai.podcast.biaotai-preview",
+      "loadedBefore": true,
+      "plistSha256": "24c2efb96defcf68c3f463840b896542b5ffac313f673d0b00b52493ea34591b",
+      "bootoutRc": 0,
+      "disableRc": 0,
+      "loadedAfter": false,
+      "disabledAfter": true
+    },
+    {
+      "label": "com.jiucai.podcast.cards",
+      "loadedBefore": true,
+      "plistSha256": "5f0637371536a2c5c6ebdc10f7da80a443123f7569fbdbee9753e8de95a87d70",
+      "bootoutRc": 0,
+      "disableRc": 0,
+      "loadedAfter": false,
+      "disabledAfter": true
+    },
+    {
+      "label": "com.jiucai.podcast.mainline-deadline",
+      "loadedBefore": true,
+      "plistSha256": "781003c4dc918983b3e34950024d3003d1073980ed4324e3179258c6bc43fa1c",
+      "bootoutRc": 0,
+      "disableRc": 0,
+      "loadedAfter": false,
+      "disabledAfter": true
+    },
+    {
+      "label": "com.jiucai.podcast.mainline-preflight",
+      "loadedBefore": true,
+      "plistSha256": "7bb47d3e4931a1cd2933aea4c7e020721a73e0e37e03c7d4dd9d96e47a286490",
+      "bootoutRc": 0,
+      "disableRc": 0,
+      "loadedAfter": false,
+      "disabledAfter": true
+    },
+    {
+      "label": "com.jiucai.podcast.postclose",
+      "loadedBefore": true,
+      "plistSha256": "c67bea016545aecf6ecc0f8eb686a25aa65cc5f95dda2092e3c46f3222901dd3",
+      "bootoutRc": 0,
+      "disableRc": 0,
+      "loadedAfter": false,
+      "disabledAfter": true
+    },
+    {
+      "label": "com.jiucai.podcast.recording-deadline",
+      "loadedBefore": true,
+      "plistSha256": "5a7c1c5406b504622b4870764a84ad55784f4564b96a262cf70657578072590c",
+      "bootoutRc": 0,
+      "disableRc": 0,
+      "loadedAfter": false,
+      "disabledAfter": true
+    },
+    {
+      "label": "com.jiucai.podcast.recording-preflight",
+      "loadedBefore": true,
+      "plistSha256": "4c3e7d761b671eb23453569dd00f3224dc4525bbcce15dd6b90e72b79dc9facf",
+      "bootoutRc": 0,
+      "disableRc": 0,
+      "loadedAfter": false,
+      "disabledAfter": true
+    },
+    {
+      "label": "com.jiucai.podcast.recording-refresh",
+      "loadedBefore": true,
+      "plistSha256": "f469c499be82d67fd322c2c0a95e4c8e74548461616eaac43218e2e135955497",
+      "bootoutRc": 0,
+      "disableRc": 0,
+      "loadedAfter": false,
+      "disabledAfter": true
+    },
+    {
+      "label": "com.jiucai.podcast.release",
+      "loadedBefore": true,
+      "plistSha256": "c983735f8acfa83117270e0c988d70c2a698b08fba62daa23000f91ad487e35c",
+      "bootoutRc": 0,
+      "disableRc": 0,
+      "loadedAfter": false,
+      "disabledAfter": true
+    }
+  ],
+  "timestamp": "2026-10-12T17:57:55+0800",
+  "rollback": "launchctl enable gui/<uid>/<label>; launchctl bootstrap gui/<uid> <original-plist> (only if VM-only decision changed)",
+  "disabledOutputBefore": "\n\tdisabled services = {\n\t\t\"io.tailscale.ipn.macsys.login-item-helper\" => enabled\n\t\t\"com.deskin.session\" => enabled\n\t\t\"com.apple.ManagedClientAgent.enrollagent\" => disabled\n\t\t\"com.apple.Siri.agent\" => enabled\n\t\t\"com.google.keystone.system.agent\" => enabled\n\t\t\"com.openai.atlas.agent-xpc\" => enabled\n\t\t\"com.deskin.startup\" => enabled\n\t\t\"com.microsoft.update.agent\" => enabled\n\t\t\"com.microsoft.OneDriveLauncher\" => enabled\n\t\t\"com.jiucai.course-preview\" => disabled\n\t\t\"com.apple.FolderActionsDispatcher\" => disabled\n\t\t\"ai.openclaw.gateway\" => enabled\n\t\t\"com.openai.chat-helper\" => enabled\n\t\t\"com.google.keystone.system.xpcservice\" => enabled\n\t\t\"org.chromium.chromoting\" => enabled\n\t\t\"com.apple.appleseed.seedusaged.postinstall\" => disabled\n\t\t\"com.apple.ScriptMenuApp\" => disabled\n\t\t\"com.logi.cp-dev-mgr\" => enabled\n\t\t\"com.jcv.intraday.watch-2344\" => disabled\n\t}\n",
+  "disabledOutputAfter": "\n\tdisabled services = {\n\t\t\"io.tailscale.ipn.macsys.login-item-helper\" => enabled\n\t\t\"com.deskin.session\" => enabled\n\t\t\"com.jiucai.podcast.postclose\" => disabled\n\t\t\"com.apple.ManagedClientAgent.enrollagent\" => disabled\n\t\t\"com.jiucai.podcast.mainline-preflight\" => disabled\n\t\t\"com.apple.Siri.agent\" => enabled\n\t\t\"com.google.keystone.system.agent\" => enabled\n\t\t\"com.openai.atlas.agent-xpc\" => enabled\n\t\t\"com.deskin.startup\" => enabled\n\t\t\"com.microsoft.update.agent\" => enabled\n\t\t\"com.jiucai.podcast.author\" => disabled\n\t\t\"com.jiucai.podcast.biaotai-preview\" => disabled\n\t\t\"com.jiucai.podcast.mainline-deadline\" => disabled\n\t\t\"com.jiucai.podcast.recording-deadline\" => disabled\n\t\t\"com.jiucai.podcast.release\" => disabled\n\t\t\"com.microsoft.OneDriveLauncher\" => enabled\n\t\t\"com.jiucai.course-preview\" => disabled\n\t\t\"com.apple.FolderActionsDispatcher\" => disabled\n\t\t\"com.jiucai.podcast.recording-refresh\" => disabled\n\t\t\"ai.openclaw.gateway\" => enabled\n\t\t\"com.openai.chat-helper\" => enabled\n\t\t\"com.google.keystone.system.xpcservice\" => enabled\n\t\t\"org.chromium.chromoting\" => enabled\n\t\t\"com.apple.appleseed.seedusaged.postinstall\" => disabled\n\t\t\"com.jiucai.podcast.recording-preflight\" => disabled\n\t\t\"com.apple.ScriptMenuApp\" => disabled\n\t\t\"com.logi.cp-dev-mgr\" => enabled\n\t\t\"com.jcv.intraday.watch-2344\" => disabled\n\t\t\"com.jiucai.podcast.cards\" => disabled\n\t}\n",
+  "remainingPodcastsProcesses": []
+}

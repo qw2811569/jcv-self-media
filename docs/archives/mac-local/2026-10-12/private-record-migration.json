@@ -1,0 +1,61 @@
+{
+  "sourceRepository": "qw2811569/portfolio-dashboard",
+  "sourceCommitSha": "e78f5bb807733e2f2e74b27baab19181088cdb7d",
+  "targetRepository": "qw2811569/jcv-self-media",
+  "targetCommitSha": "5568b30113a99d36d2867e1c3d7f62e7b0a79e4d",
+  "branch": "archive/mac-repo-cleanup-20261012",
+  "sourceBranchRemoved": true,
+  "files": [
+    {
+      "path": "docs/archives/mac-local/2026-10-12/README.md",
+      "blobSha": "f9d29f28141ef8068154712ee8983e448e4dbe7e",
+      "sha256": "2e2df6066f53ce373743aa79a10aed784234610c75ac862275c13d6699f1f51c",
+      "bytes": 5038
+    },
+    {
+      "path": "docs/archives/mac-local/2026-10-12/batch1-archive-verification.json",
+      "blobSha": "f091fedee2d1f97d230e44a8b41fa5495d6cbf77",
+      "sha256": "dc42219a598b65571b74366339a21b9755e5258a7b4f32da5a8762058516f092",
+      "bytes": 453
+    },
+    {
+      "path": "docs/archives/mac-local/2026-10-12/batch1-file-manifest.json.gz",
+      "blobSha": "697935a6c6bce8d5624fc1ef22070fa43c3ab97f",
+      "sha256": "c1b5783345c4bd27e263ef5239489333a9c5111eab6792c114e23bb144cb3635",
+      "bytes": 2791706
+    },
+    {
+      "path": "docs/archives/mac-local/2026-10-12/launchd-file-manifest.json",
+      "blobSha": "1049e14979c881ad1e476b47175930114a724315",
+      "sha256": "6cf418f17d7ec5c7fb3a0cca8ab3c41018e8a82a5129e2a4255366b8ace7a6ad",
+      "bytes": 2355
+    },
+    {
+      "path": "docs/archives/mac-local/2026-10-12/mac-self-media-archive-verification.json",
+      "blobSha": "274fbffaa5a47b778a7a97b2faf560f24149d61a",
+      "sha256": "70e18699acc66f4f0cf158718811ff185baebccf87209a40338504932a1a40ed",
+      "bytes": 430
+    },
+    {
+      "path": "docs/archives/mac-local/2026-10-12/mac-self-media-file-manifest.json.gz",
+      "blobSha": "3cb8f3e4c3a88a354ff12c15a2170f93641c2b61",
+      "sha256": "44585f488a0c5e5d7bfeb821c6fe63b42040513ccb1e84562c9c198a40653cb6",
+      "bytes": 1366585
+    },
+    {
+      "path": "docs/archives/mac-local/2026-10-12/mac-supporting-assets-archive-verification.json",
+      "blobSha": "5da89a75fd6056d1250d4bd0d526b41ab1c5b384",
+      "sha256": "5a2d820a6d07b695691218805cbc08d5ed7128543dbea07f8ebec874ddf84497",
+      "bytes": 436
+    },
+    {
+      "path": "docs/archives/mac-local/2026-10-12/mac-supporting-assets-file-manifest.json.gz",
+      "blobSha": "45ebfe4d4ff40f064a10b9d2067b343e724260ea",
+      "sha256": "9135b2dcaf5c891f539f6241274773fa2723fc4ae86e759164b1be959c706ffb",
+      "bytes": 1652808
+    }
+  ],
+  "allNativeReadbackSha256Verified": true,
+  "private": true,
+  "sourceBranchRemovalReceipt": "source-archive-branch-removed.json"
+}

@@ -1,0 +1,7 @@
+{
+  "archive": "/mnt/data/mac-archives/repo-slim-20261012/conversations/archive.tar.gz",
+  "bytes": 9819104103,
+  "sha256": "d4c3ea5038dd0e8afa83fbcea6d0f6ef0bf612b375544185ecae0fc509829d0f",
+  "mount": "/mnt/data /dev/sdb",
+  "checkedAt": "2026-10-13T05:06:15.831471+08:00"
+}

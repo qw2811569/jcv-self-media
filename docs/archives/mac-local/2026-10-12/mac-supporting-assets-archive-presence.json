@@ -1,0 +1,7 @@
+{
+  "archive": "/mnt/data/mac-archives/repo-slim-20261012/mac-supporting-assets/archive.tar.gz",
+  "bytes": 806075125,
+  "sha256": "10f958b0fb0ad3ab8776f672c5097f438a6d8beb8190250481c46a95810185ae",
+  "mount": "/mnt/data /dev/sdb",
+  "checkedAt": "2026-10-13T05:09:00.959684+08:00"
+}

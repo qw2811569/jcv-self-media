@@ -25,7 +25,7 @@ gcloud compute firewall-rules describe jcv-code-ssh --project serious-courage-49
 ssh -o BatchMode=yes -o ConnectTimeout=15 -o ControlMaster=no -o ControlPath=none jcv-code-dev hostname
 ```
 
-2026-10-12 實查：instance RUNNING；外部 IP `34.81.197.227`；TCP/22 rule `jcv-code-ssh` enabled、target tag `jcv-code-ssh`，sourceRanges 當時是 `0.0.0.0/0`。這是當日快照，每次故障都重查，不能套用舊的 `/32` 失效診斷。今天從這台 Mac 以新 SSH 連線成功，hostname `jcv-code-dev.asia-east1-b.c.serious-courage-498515-g0.internal`。
+2026-10-13(Tue) 實查：instance RUNNING；外部 IP `34.81.197.227`；TCP/22 rule `jcv-code-ssh` enabled、target tag `jcv-code-ssh`，sourceRanges 當時是 `0.0.0.0/0`。這是當日快照，每次故障都重查，不能套用舊的 `/32` 失效診斷。當次從這台 Mac 以新 SSH 連線成功，hostname `jcv-code-dev.asia-east1-b.c.serious-courage-498515-g0.internal`。
 
 - IP 與 SSH HostName 不同：先確認 instance identity／已知 host key，再只更新對應 HostName；不關 StrictHostKeyChecking、不刪 known-hosts 迴避身份檢查。
 - VM 若非 RUNNING：先確認不是本人為節費刻意停機；需要恢復時 `gcloud compute instances start jcv-code-dev --project serious-courage-498515-g0 --zone asia-east1-b`，再讀 IP 與重測。

@@ -1,0 +1,121 @@
+{
+  "reviewer": "Claude Code (claude-opus-5-5)",
+  "modelFamily": "Claude",
+  "methodology": [
+    "static-diff",
+    "vm-mock-apply",
+    "vm-live-archive-sha (supporting archive on /mnt/data)",
+    "github-native-readback (gh api read-only)",
+    "no-live-mac: Mac native observations trusted from owner receipts only"
+  ],
+  "reviewFile": "claude-retention-final-review.md",
+  "reviewSha256": "c89147fec06f988cd23f796d9b1a3d0b8f2362c57cffdcc50d99ac4080fb2311",
+  "scriptSha256": "12f5402a2e7f9c5a8f7ed460ccd97bf4788d0505131530932fb101da723b2567",
+  "packetSha256": "d3c4701886807981ea3130c61ef3164b6df1d738359b9be5419c230898b50a1e",
+  "priorConditionsClosed": [
+    "C1",
+    "C2",
+    "C3",
+    "C4",
+    "C5",
+    "C6",
+    "B1",
+    "B2",
+    "B3",
+    "B4"
+  ],
+  "scopes": {
+    "conversations": {
+      "approved": true,
+      "status": "GO",
+      "modelFamily": "Claude",
+      "manifestSha256": "fb2dd49bbb0508d2a54d1056b72260a99b2045628379df9daf7877ece2b354fc",
+      "scriptSha256": "12f5402a2e7f9c5a8f7ed460ccd97bf4788d0505131530932fb101da723b2567",
+      "approvedPathsSha256": "012b0648aa8a7ae10c71ca01c05f23a2a75064117a9a4261684d4162b8802cdd",
+      "reviewSha256": "c89147fec06f988cd23f796d9b1a3d0b8f2362c57cffdcc50d99ac4080fb2311",
+      "entries": 427,
+      "logicalBytes": 9646501453,
+      "approvedPathsSource": "conversations/candidate-paths.txt",
+      "archiveSha256": "d4c3ea5038dd0e8afa83fbcea6d0f6ef0bf612b375544185ecae0fc509829d0f",
+      "archiveBytes": 9819104103,
+      "githubRepository": "qw2811569/jcv-self-media",
+      "githubCommitSha": "11be6bed614d1ac130e0962e56ba977d2998c752",
+      "allowlistRule": "candidate-paths.txt is the only deletable allowlist; copy byte-identical to approved-paths.txt; any eligible path outside it aborts",
+      "touchedThisMonthKept": 3
+    },
+    "mac-self-media": {
+      "approved": true,
+      "status": "GO",
+      "modelFamily": "Claude",
+      "manifestSha256": "f0ec47b9546c63bfbb44324e81049fec897d67c5c08b6dd155a6bb02ed381745",
+      "scriptSha256": "12f5402a2e7f9c5a8f7ed460ccd97bf4788d0505131530932fb101da723b2567",
+      "approvedPathsSha256": "47ba025c074e1d998059ef817ac62c9e3c0627d5089d4226510ede44f3875b2d",
+      "reviewSha256": "c89147fec06f988cd23f796d9b1a3d0b8f2362c57cffdcc50d99ac4080fb2311",
+      "entries": 7321,
+      "logicalBytes": 2503587777,
+      "approvedPathsSource": "mac-self-media/candidate-paths.txt",
+      "archiveSha256": "61ba72deaa3e62727c1159c77c73e9ce6862d62c0bb427f72ef4b315f5402628",
+      "archiveBytes": 2985962299,
+      "githubRepository": "qw2811569/jcv-self-media",
+      "githubCommitSha": "5568b30113a99d36d2867e1c3d7f62e7b0a79e4d",
+      "allowlistRule": "candidate-paths.txt is the only deletable allowlist; copy byte-identical to approved-paths.txt; any eligible path outside it aborts",
+      "preserved": {
+        "complete-dependency-tree-preserved": 829,
+        "course-preview-files-preserved": 4143
+      }
+    },
+    "mac-supporting-assets": {
+      "approved": true,
+      "status": "GO",
+      "modelFamily": "Claude",
+      "manifestSha256": "349369ed9b9ba67507313d459b54f790ee3e364da8beae924573286f3963dd7d",
+      "scriptSha256": "12f5402a2e7f9c5a8f7ed460ccd97bf4788d0505131530932fb101da723b2567",
+      "approvedPathsSha256": "8ce275e15f3fa94ce67c710c0e6405e869aca85c4a6b1012584622e9aef0949e",
+      "reviewSha256": "c89147fec06f988cd23f796d9b1a3d0b8f2362c57cffdcc50d99ac4080fb2311",
+      "entries": 185,
+      "logicalBytes": 466029293,
+      "approvedPathsSource": "mac-supporting-assets/candidate-paths.txt",
+      "archiveSha256": "10f958b0fb0ad3ab8776f672c5097f438a6d8beb8190250481c46a95810185ae",
+      "archiveBytes": 806075125,
+      "githubRepository": "qw2811569/jcv-self-media",
+      "githubCommitSha": "5568b30113a99d36d2867e1c3d7f62e7b0a79e4d",
+      "allowlistRule": "candidate-paths.txt is the only deletable allowlist; copy byte-identical to approved-paths.txt; any eligible path outside it aborts"
+    }
+  },
+  "sourceBranchRemoval": {
+    "approved": true,
+    "status": "GO",
+    "repository": "qw2811569/portfolio-dashboard",
+    "ref": "refs/heads/archive/mac-repo-cleanup-20261012",
+    "expectedSha": "e78f5bb807733e2f2e74b27baab19181088cdb7d",
+    "privateCopy": {
+      "repository": "qw2811569/jcv-self-media",
+      "commitSha": "5568b30113a99d36d2867e1c3d7f62e7b0a79e4d",
+      "blobsVerified": 8
+    },
+    "observed": {
+      "repoPrivate": true,
+      "branchCommits": [
+        "5425f08c2c9db13598c34f3ca751e59a3f3a436d",
+        "e8fd048fd28f4a9aae1e9cc3eaf949c05a667fc1",
+        "e78f5bb807733e2f2e74b27baab19181088cdb7d"
+      ],
+      "prsUsingBranch": 0,
+      "otherArchiveRefs": 0,
+      "mainMentionsShaOrBranch": 0
+    },
+    "method": "git push --force-with-lease=refs/heads/archive/mac-repo-cleanup-20261012:e78f5bb807733e2f2e74b27baab19181088cdb7d origin :refs/heads/archive/mac-repo-cleanup-20261012; then read back ref = 404",
+    "scope": "delete only this ref; main, all other refs, visibility unchanged; no history rewrite, no GC"
+  },
+  "conditions": [
+    "Execution binding (enforced fail-closed by the program): per scope copy candidate-paths.txt -> approved-paths.txt, claude-retention-final-review.md -> claude-review.md, and scopes.<scope> object -> cross-model-review.json, byte-identical; program file byte-identical to packet script (sha 12f5402a...)"
+  ],
+  "nonBlockingNotes": [
+    "Deleting the ref does not purge objects; commits may remain readable by full SHA until GitHub GC. Record in public-audit before any visibility change.",
+    "If ~/.local/bin/jcv-code-dev does not preserve argv (plain ssh host \"$@\"), the apply-time VM check fails closed before any unlink; fix by passing code via stdin.",
+    "self-media/supporting keep 15s cached open-file observation plus pre-unlink inode/mtime/size check; accepted.",
+    "course-preview receipt records only WorkingDirectory; service loaded:false; restore from self-media archive if re-enabled and something is missing.",
+    "Single content copy on VM /mnt/data (pd-standard, no snapshot evidence); reboot mount unverified; run findmnt before restore."
+  ],
+  "signedAt": "2026-10-13T05:00:09+08:00"
+}

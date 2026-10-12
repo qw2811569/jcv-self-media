@@ -1,0 +1,16 @@
+{
+  "repository": "qw2811569/portfolio-dashboard",
+  "ref": "refs/heads/archive/mac-repo-cleanup-20261012",
+  "deletedSha": "e78f5bb807733e2f2e74b27baab19181088cdb7d",
+  "atomicLeaseUsed": true,
+  "readback404": true,
+  "mainBefore": "55ccf7e81754823a190b9e4605e07da639d89275",
+  "mainAfter": "55ccf7e81754823a190b9e4605e07da639d89275",
+  "mainUnchanged": true,
+  "targetRepository": "qw2811569/jcv-self-media",
+  "targetCommitSha": "11be6bed614d1ac130e0962e56ba977d2998c752",
+  "reviewSha256": "c89147fec06f988cd23f796d9b1a3d0b8f2362c57cffdcc50d99ac4080fb2311",
+  "onlyOneRefOperation": true,
+  "purgedGitObjects": false,
+  "executedAt": "2026-10-13T05:10:45.195110+08:00"
+}
