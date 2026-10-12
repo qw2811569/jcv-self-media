@@ -1,0 +1,52 @@
+[
+  {
+    "label": "com.jiucai.podcast.author",
+    "source": "/Users/chenkuichen/Library/LaunchAgents/com.jiucai.podcast.author.plist",
+    "sha256": "43beb7e7d831a3bdf9ec41d3af63044d8a7bb8782a9b5d34cecbdbb5be9ff107"
+  },
+  {
+    "label": "com.jiucai.podcast.biaotai-preview",
+    "source": "/Users/chenkuichen/Library/LaunchAgents/com.jiucai.podcast.biaotai-preview.plist",
+    "sha256": "24c2efb96defcf68c3f463840b896542b5ffac313f673d0b00b52493ea34591b"
+  },
+  {
+    "label": "com.jiucai.podcast.cards",
+    "source": "/Users/chenkuichen/Library/LaunchAgents/com.jiucai.podcast.cards.plist",
+    "sha256": "5f0637371536a2c5c6ebdc10f7da80a443123f7569fbdbee9753e8de95a87d70"
+  },
+  {
+    "label": "com.jiucai.podcast.mainline-deadline",
+    "source": "/Users/chenkuichen/Library/LaunchAgents/com.jiucai.podcast.mainline-deadline.plist",
+    "sha256": "781003c4dc918983b3e34950024d3003d1073980ed4324e3179258c6bc43fa1c"
+  },
+  {
+    "label": "com.jiucai.podcast.mainline-preflight",
+    "source": "/Users/chenkuichen/Library/LaunchAgents/com.jiucai.podcast.mainline-preflight.plist",
+    "sha256": "7bb47d3e4931a1cd2933aea4c7e020721a73e0e37e03c7d4dd9d96e47a286490"
+  },
+  {
+    "label": "com.jiucai.podcast.postclose",
+    "source": "/Users/chenkuichen/Library/LaunchAgents/com.jiucai.podcast.postclose.plist",
+    "sha256": "c67bea016545aecf6ecc0f8eb686a25aa65cc5f95dda2092e3c46f3222901dd3"
+  },
+  {
+    "label": "com.jiucai.podcast.recording-deadline",
+    "source": "/Users/chenkuichen/Library/LaunchAgents/com.jiucai.podcast.recording-deadline.plist",
+    "sha256": "5a7c1c5406b504622b4870764a84ad55784f4564b96a262cf70657578072590c"
+  },
+  {
+    "label": "com.jiucai.podcast.recording-preflight",
+    "source": "/Users/chenkuichen/Library/LaunchAgents/com.jiucai.podcast.recording-preflight.plist",
+    "sha256": "4c3e7d761b671eb23453569dd00f3224dc4525bbcce15dd6b90e72b79dc9facf"
+  },
+  {
+    "label": "com.jiucai.podcast.recording-refresh",
+    "source": "/Users/chenkuichen/Library/LaunchAgents/com.jiucai.podcast.recording-refresh.plist",
+    "sha256": "f469c499be82d67fd322c2c0a95e4c8e74548461616eaac43218e2e135955497"
+  },
+  {
+    "label": "com.jiucai.podcast.release",
+    "source": "/Users/chenkuichen/Library/LaunchAgents/com.jiucai.podcast.release.plist",
+    "sha256": "c983735f8acfa83117270e0c988d70c2a698b08fba62daa23000f91ad487e35c"
+  }
+]

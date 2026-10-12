@@ -1,0 +1,48 @@
+# 2026-10-12 Mac repo 副本封存
+
+本人授權：VM 完整備份＋GitHub 清單即可刪本機副本；Podcast 作業端以 VM 為準。
+本 branch 只記錄備份 metadata、hash 和還原方式，未合併 main，未部署。完整內容留在私人 VM。
+
+## 第一批歷史測試／暫存
+
+- Mac root：`/Users/chenkuichen/app/test`。
+- VM：`/mnt/data/mac-archives/repo-slim-20261012/batch1/mac-artifacts.tar.gz`。
+- tar.gz：1727672320 bytes；SHA256 `37a259c5992449402bc132beeaf46977c361b638161e395d3e0a04348a0012be`。
+- 原逐檔 manifest：VM 同目錄 `mac-before.json`；SHA256 `7b86b17ed78ce8b10561eaebf95b13744888647278cc1ae2643ebc8ace3d0dc2`。
+- GitHub `batch1-file-manifest.json.gz`：相同 manifest 壓縮副本；SHA256 `c1b5783345c4bd27e263ef5239489333a9c5111eab6792c114e23bb144cb3635`。
+- 55503 files/symlinks 全部逐項核對類型、一般檔案大小與 SHA256、symlink target；missing=0、mismatch=0。symlink 只封存連結本身，外部 target 不在本批備份保證內。
+- 七個根目錄：`.tmp/podcast-5h-rootcause`, `.tmp/ep60-late`, `.tmp/rule-compliance-optimization`, `.tmp/1103-weekly-export-asof`, `.tmp/disk-20261003`, `.tmp/biaotai-cache`, `.tmp/conversation-bloat`。
+
+## Mac Podcast 排程 rollback 設定
+
+- VM `/mnt/data/mac-archives/repo-slim-20261012/launchd/podcast-launchd-backup.tar`。
+- 71680 bytes；SHA256 `722ba252f1de3eabdcbaf0c9a1dcf1c041b7601b2a52177caf1a9ae0a870cf3c`。
+- 設定完整內容不進 GitHub。逐 label / plist SHA metadata 在 `launchd-file-manifest.json`；停用及後續清理另附執行 receipt。
+
+## 刪除條件
+
+清單不是已刪除宣告。只刪逐 entry 核對通過、Mac 新鮮 inode/mtime/size/hash 未變、未被開啟的副本；跨模型 Claude disposition 必須對應這份 manifest。第一批保留所有 `.git` metadata、各根目錄頂層 `.md` 討論檔、open files 與父目錄。Mac Podcast 檔案另行完整封存後才納入。
+
+## 還原
+
+在 VM 核對 tar.gz 的 SHA256，先列出 `tar -tzf mac-artifacts.tar.gz`，再解壓到**新建的空目錄**。不要覆蓋現行 VM 工作樹或其他人的 Mac 修改。還原後依 manifest 核對每個檔案；tar 保留 modes 與 link metadata，manifest 記錄原 Mac inode/mtime 供清理 guard，還原後 inode 會改變。歷史 worktree 的 `.git` 指標可能含 Mac 絕對路徑，還原到不同位置時須修復指標，不能把 sandbox 當正式 checkout。
+
+排程需回復時：從 launchd archive 取回原 plist 並核對 SHA；逐 label 執行 `launchctl enable gui/<uid>/<label>` 與 `launchctl bootstrap gui/<uid> <plist>`。這會重新開啟 Mac 作業，僅在本人變更 VM-only 決策後執行。
+
+## mac-supporting-assets 完整備份（清理前紀錄）
+
+- Mac root `/Users/chenkuichen/app/test`；scope：`node_modules`, `tests/e2e`, `docs/portfolio-spec-report/assets`, `dist`。
+- VM archive `/mnt/data/mac-archives/repo-slim-20261012/mac-supporting-assets/archive.tar.gz`：806075125 bytes；SHA256 `10f958b0fb0ad3ab8776f672c5097f438a6d8beb8190250481c46a95810185ae`。
+- 原逐 entry manifest 在 VM 同目錄 `file-manifest.json`：SHA256 `349369ed9b9ba67507313d459b54f790ee3e364da8beae924573286f3963dd7d`；GitHub 壓縮 metadata `mac-supporting-assets-file-manifest.json.gz`，SHA256 `9135b2dcaf5c891f539f6241274773fa2723fc4ae86e759164b1be959c706ffb`。
+- 27744 entries 全項核對大小、SHA、symlink target/hardlink關聯，missing=0、mismatch=0。解壓及原 mode/link metadata 保留於 tar；還原先到新空目錄逐檔SHA核對，不覆蓋活動checkout或現行Codex設定。
+
+Mac root仍有4個active npm/node consumers，因此node_modules與dist保留；tracked files、PNG baselines、reportPNG、code、fonts、Gitindex也全部保留。最終候選只含closed且fresh samehash的untracked e2e artifacts，不做skip-worktree、不移除tracked files、不改Gitindex。
+
+## mac-self-media 完整備份（清理前紀錄）
+
+- Mac root `/Users/chenkuichen/app/test`；scope：`docs/self-media`, `docs/self-media.worktrees`。
+- VM archive `/mnt/data/mac-archives/repo-slim-20261012/mac-self-media/archive.tar.gz`：2985962299 bytes；SHA256 `61ba72deaa3e62727c1159c77c73e9ce6862d62c0bb427f72ef4b315f5402628`。
+- 原逐 entry manifest 在 VM 同目錄 `file-manifest.json`：SHA256 `f0ec47b9546c63bfbb44324e81049fec897d67c5c08b6dd155a6bb02ed381745`；GitHub 壓縮 metadata `mac-self-media-file-manifest.json.gz`，SHA256 `44585f488a0c5e5d7bfeb821c6fe63b42040513ccb1e84562c9c198a40653cb6`。
+- 20343 entries 全項核對大小、SHA、symlink target/hardlink關聯，missing=0、mismatch=0。解壓及原 mode/link metadata 保留於 tar；還原先到新空目錄逐檔SHA核對，不覆蓋活動checkout或現行Codex設定。
+
+Mac舊10個Podcastjobs已retired；dirty tracked files、Gitmetadata和source保留。完整dirty工作樹先冷封存，候選只有closed、samehash的untracked/ignored bulk，不把ignored當可重建。Gitindex/HEAD不改。不要把這份舊Macworkingtree覆蓋VM現行P3。

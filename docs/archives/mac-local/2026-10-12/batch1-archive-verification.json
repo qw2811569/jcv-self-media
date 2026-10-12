@@ -1,0 +1,13 @@
+{
+  "archive": "/mnt/data/mac-archives/repo-slim-20261012/batch1/mac-artifacts.tar.gz",
+  "archiveBytes": 1727672320,
+  "archiveSha256": "37a259c5992449402bc132beeaf46977c361b638161e395d3e0a04348a0012be",
+  "expectedEntries": 55503,
+  "verifiedEntries": 55503,
+  "directoryEntries": 12231,
+  "missing": [],
+  "errors": [],
+  "ok": true,
+  "elapsedSeconds": 85.04,
+  "manifestSha256": "7b86b17ed78ce8b10561eaebf95b13744888647278cc1ae2643ebc8ace3d0dc2"
+}
