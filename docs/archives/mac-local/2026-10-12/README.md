@@ -46,3 +46,12 @@ Mac root仍有4個active npm/node consumers，因此node_modules與dist保留；
 - 20343 entries 全項核對大小、SHA、symlink target/hardlink關聯，missing=0、mismatch=0。解壓及原 mode/link metadata 保留於 tar；還原先到新空目錄逐檔SHA核對，不覆蓋活動checkout或現行Codex設定。
 
 Mac舊10個Podcastjobs已retired；dirty tracked files、Gitmetadata和source保留。完整dirty工作樹先冷封存，候選只有closed、samehash的untracked/ignored bulk，不把ignored當可重建。Gitindex/HEAD不改。不要把這份舊Macworkingtree覆蓋VM現行P3。
+
+## conversations 完整備份（清理前紀錄）
+
+- Mac root `/Users/chenkuichen`；scope：`.codex/sessions/2026/09`, `.codex/archived_sessions/rollout-2026-05-06T14-51-08-019dfc0d-fbb5-7363-91fe-8dd49cfe33bb.jsonl`, `.codex/archived_sessions/rollout-2026-08-28T10-37-06-01a0463a-630c-7453-9498-ae6eb5260e99.jsonl`, `.codex/archived_sessions/rollout-2026-08-28T10-45-13-01a04641-d105-76c1-8316-6d436ffc0c0c.jsonl`, `.codex/archived_sessions/rollout-2026-08-28T10-45-25-01a04641-fe05-7351-857c-1ad0abf43c7e.jsonl`, `.codex/archived_sessions/rollout-2026-08-28T10-45-49-01a04642-5d91-7730-958b-63ae0e239bd8.jsonl`。
+- VM archive `/mnt/data/mac-archives/repo-slim-20261012/conversations/archive.tar.gz`：9819104103 bytes；SHA256 `d4c3ea5038dd0e8afa83fbcea6d0f6ef0bf612b375544185ecae0fc509829d0f`。
+- 原逐 entry manifest 在 VM 同目錄 `file-manifest.json`：SHA256 `fb2dd49bbb0508d2a54d1056b72260a99b2045628379df9daf7877ece2b354fc`；GitHub 壓縮 metadata `conversations-file-manifest.json.gz`，SHA256 `b238adbc60acc69bc913c50e2b4fe12ec474af283305c37d55143f94452d75c9`。
+- 430 entries 全項核對大小、SHA、symlink target/hardlink關聯，missing=0、mismatch=0。解壓及原 mode/link metadata 保留於 tar；還原先到新空目錄逐檔SHA核對，不覆蓋活動checkout或現行Codex設定。
+
+本批只含 2026 年 9 月以前的 430 個 rollout files。整棵 `sessions/2026/10` 留在 Mac；`.codex` 的 auth/config、SQLite runtime索引、AGENTS 和 memory不在刪除範圍。清理只unlink closed且freshsamehash的原檔；GitHub metadata不含對話內容。舊檔若需要回看，先依清單從VM archive還原指定檔到新目錄，勿把archive整棵覆蓋現在`.codex`。本機 RECONNECT.md及autoloadAGENTS pointer保留。
