@@ -1,0 +1,5 @@
+Apple Swift version 6.2 (swiftlang-6.2.0.19.9 clang-1700.3.19.1)
+Target: arm64-apple-macosx26.0
+ProductName:		macOS
+ProductVersion:		26.6.2
+BuildVersion:		25G83

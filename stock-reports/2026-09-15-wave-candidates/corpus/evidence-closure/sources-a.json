@@ -1,0 +1,325 @@
+{
+  "scope": [
+    "AI server/ODM",
+    "advanced packaging",
+    "HBM",
+    "ABF",
+    "2nm/facilities"
+  ],
+  "price_cutoff": "2026-09-14 close",
+  "information_cutoff": "2026-09-15 published",
+  "price_data_used": false,
+  "sources": [
+    {
+      "id": "nvidia-q2fy27",
+      "url": "https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-Financial-Results-for-Second-Quarter-Fiscal-2027/default.aspx",
+      "published_or_event_date": "2026-08-26",
+      "accessed_on": "2026-09-15",
+      "kind": "primary",
+      "evidence_paraphrase": "Rubin 已量產；合作夥伴機櫃開始運作。",
+      "locator": "Business highlights／Jensen Huang 發言",
+      "limitation": "公司出貨陳述，不辨認每家台廠訂單。",
+      "access_status": "web_open_read"
+    },
+    {
+      "id": "wiwynn-q226",
+      "url": "https://www.wiwynn.com/news/wiwynn-reports-second-quarter-2026-financial-results",
+      "published_or_event_date": "2026-08-07",
+      "accessed_on": "2026-09-15",
+      "kind": "primary",
+      "evidence_paraphrase": "部分記憶體採購自 4 月改代理模式，排除營收／成本；H2 capex 案。",
+      "locator": "Q2 財務說明",
+      "limitation": "採購口徑與 NRE 影響毛利率比較。",
+      "access_status": "web_open_read"
+    },
+    {
+      "id": "quanta-products",
+      "url": "https://www.quantatw.com/Quanta/english/product/qci_es.aspx",
+      "published_or_event_date": null,
+      "accessed_on": "2026-09-15",
+      "kind": "primary",
+      "evidence_paraphrase": "伺服器、儲存、網路與機櫃系統角色。",
+      "locator": "產品介紹",
+      "limitation": "無 H2 專案金額；只證明功能。",
+      "access_status": "web_open_read"
+    },
+    {
+      "id": "honhai-q226",
+      "url": "https://www.honhai.com/zh-tw/press-center/press-releases/latest-news/2094",
+      "published_or_event_date": "2026-08-12",
+      "accessed_on": "2026-09-15",
+      "kind": "primary",
+      "evidence_paraphrase": "伺服器 GPU／ASIC 方向與公司財報發布。",
+      "locator": "新聞稿",
+      "limitation": "合併財務不能直接拆 GPU／ASIC 獲利。",
+      "access_status": "web_open_read"
+    },
+    {
+      "id": "ap-nvidia",
+      "url": "https://apnews.com/article/dc8d556e709b50915cca9217a60b1991",
+      "published_or_event_date": "2026-08-26",
+      "accessed_on": "2026-09-15",
+      "kind": "independent",
+      "evidence_paraphrase": "NVIDIA 季報優於市場預期。",
+      "locator": "搜尋回傳摘要",
+      "limitation": "直接 open 失敗；不能聲稱讀到全文。",
+      "access_status": "search_summary_only"
+    },
+    {
+      "id": "axios-nvidia",
+      "url": "https://www.axios.com/2026/08/27/nvidia-ai-earnings-stock",
+      "published_or_event_date": "2026-08-27",
+      "accessed_on": "2026-09-15",
+      "kind": "independent",
+      "evidence_paraphrase": "當季營收倍增。",
+      "locator": "L47",
+      "limitation": "來源摘要字數上限 25 words；僅用這個簡短支持。",
+      "access_status": "web_open_read"
+    },
+    {
+      "id": "tsmc-q226",
+      "url": "https://investor.tsmc.com/english/encrypt/files/encrypt_file/reports/2026-08/3e494f0c14dd0890f897aa044415e21d93486cc4/TSMC%202Q26%20Transcript.pdf",
+      "published_or_event_date": "2026-07-16",
+      "accessed_on": "2026-09-15",
+      "kind": "primary",
+      "evidence_paraphrase": "N2 Q2 已有營收，H2 爬坡稀釋毛利 3–4pp；先進封裝容量仍受限。",
+      "locator": "PDF P2–4、P9、P15–16",
+      "limitation": "事件日為法說 7/16；來源網址 8 月不等於事件日；部分逐字稿有會後補充。",
+      "access_status": "web_open_read"
+    },
+    {
+      "id": "tsmc-3dfabric",
+      "url": "https://3dfabric.tsmc.com/english/dedicatedFoundry/technology/3DFabric.htm",
+      "published_or_event_date": null,
+      "accessed_on": "2026-09-15",
+      "kind": "primary",
+      "evidence_paraphrase": "多晶片整合及先進封裝功能。",
+      "locator": "技術頁",
+      "limitation": "角色證據，非當期財務證據。",
+      "access_status": "web_open_read"
+    },
+    {
+      "id": "ase-sec-q226",
+      "url": "https://www.sec.gov/Archives/edgar/data/1122411/000095010326011351/dp250868_6k.htm",
+      "published_or_event_date": "2026-07-30",
+      "accessed_on": "2026-09-15",
+      "kind": "primary",
+      "evidence_paraphrase": "Q2 ATM 毛利率 27.3%，前季 26.0%；EMS 8.9%，前季 9.5%。",
+      "locator": "Financial results by ATM／EMS",
+      "limitation": "不同業務分部，不能全部當 AI 封裝。",
+      "access_status": "web_open_read"
+    },
+    {
+      "id": "cna-ase-aug",
+      "url": "https://www.cna.com.tw/news/afe/202609090214.aspx",
+      "published_or_event_date": "2026-09-09",
+      "accessed_on": "2026-09-15",
+      "kind": "independent",
+      "evidence_paraphrase": "8 月合併營收 822.47 億；LEAP 翻倍是 2027 計畫。",
+      "locator": "本文 L291–298",
+      "limitation": "新聞引述公司資料；不是獨立查核訂單。",
+      "access_status": "web_open_read"
+    },
+    {
+      "id": "skhynix-q226",
+      "url": "https://news.skhynix.com/en/q2-2026-business-results/",
+      "published_or_event_date": "2026-07-29",
+      "accessed_on": "2026-09-15",
+      "kind": "primary",
+      "evidence_paraphrase": "HBM4 Q2 大量出貨，H2 加速爬坡。",
+      "locator": "Business outlook",
+      "limitation": "HBM4E 送樣不可當量產。",
+      "access_status": "web_open_read"
+    },
+    {
+      "id": "samsung-q226",
+      "url": "https://news.samsung.com/global/samsung-electronics-announces-second-quarter-2026-results",
+      "published_or_event_date": "2026-07-30",
+      "accessed_on": "2026-09-15",
+      "kind": "primary",
+      "evidence_paraphrase": "HBM4 銷售擴大；H2 2nm 行動產品與 4nm base die 等分列。",
+      "locator": "Memory／Foundry 章節",
+      "limitation": "多部門產品不同，HBM 不能一律當 2nm。",
+      "access_status": "web_open_read"
+    },
+    {
+      "id": "micron-q3fy26",
+      "url": "https://s25.q4cdn.com/621799436/files/doc_financials/2026/q3/Q3-FY26-Prepared-Remarks.pdf",
+      "published_or_event_date": "2026-06-24",
+      "accessed_on": "2026-09-15",
+      "kind": "primary",
+      "evidence_paraphrase": "HBM4 已出貨／爬坡；新世代每 bit 成本上升；新加坡 HBM 封裝貢獻預計 2027H1。",
+      "locator": "PDF P3、P5",
+      "limitation": "財年與曆年分清，新增能力不是 2026H2。",
+      "access_status": "web_open_read"
+    },
+    {
+      "id": "reuters-hynix-q226",
+      "url": "https://www.investing.com/news/stock-market-news/sk-hynix-q2-profit-jumps-557-on-ai-chip-demand-misses-forecasts-4818344",
+      "published_or_event_date": "2026-07-29",
+      "accessed_on": "2026-09-15",
+      "kind": "independent",
+      "evidence_paraphrase": "獲利創高仍不及預期；高階出貨時點、HBM 定價影響。",
+      "locator": "Reuters 授權本文",
+      "limitation": "不輸出本篇股票報酬率；只用營運反例。",
+      "access_status": "web_open_read"
+    },
+    {
+      "id": "ajinomoto-abf",
+      "url": "https://www.ajinomoto.com/innovation/our_innovation/buildupfilm",
+      "published_or_event_date": null,
+      "accessed_on": "2026-09-15",
+      "kind": "primary",
+      "evidence_paraphrase": "ABF 為封裝載板使用的絕緣材料。",
+      "locator": "創新產品說明",
+      "limitation": "不是完整載板／系統主板。",
+      "access_status": "web_open_read"
+    },
+    {
+      "id": "nanya-pcb-20260317",
+      "url": "https://www.nanyapcb.com.tw/nypcb/images/InvestorRelations/FinancialReport/NYPCBCH20260316.pdf",
+      "published_or_event_date": "2026-03-17",
+      "accessed_on": "2026-09-15",
+      "kind": "primary",
+      "evidence_paraphrase": "8046 IC 載板／PCB 分工；AI、ASIC、交換器載板開發方向。",
+      "locator": "封面、PDF P11–12",
+      "limitation": "封面日期 3/17 優先於 URL 0316；未列錦興 H2 投產。",
+      "access_status": "web_open_read"
+    },
+    {
+      "id": "kinsus-chairman",
+      "url": "https://www.kinsus.com.tw/en/html/message_from_the_chairman/index",
+      "published_or_event_date": null,
+      "accessed_on": "2026-09-15",
+      "kind": "primary",
+      "evidence_paraphrase": "2025 回顧及 2026 高階載板方向；原料與良率問題。",
+      "locator": "董事長訊息",
+      "limitation": "發布日未列；全年方向不是 H2 特定時點。",
+      "access_status": "web_open_read"
+    },
+    {
+      "id": "times-nanya-jinxing",
+      "url": "https://ww2.money-link.com.tw/RealtimeNews/NewsContent.aspx?sn=6173364001",
+      "published_or_event_date": "2026-05-14",
+      "accessed_on": "2026-09-15",
+      "kind": "independent",
+      "evidence_paraphrase": "錦興廠改造後預計 H2 生產先進封裝應用產品。",
+      "locator": "本文 L156",
+      "limitation": "媒體引述公司計畫；未取得同事件官方原件／實際投產更新。",
+      "access_status": "web_open_read"
+    },
+    {
+      "id": "cna-unimicron",
+      "url": "https://www.cna.com.tw/news/afe/202609080291.aspx",
+      "published_or_event_date": "2026-09-08",
+      "accessed_on": "2026-09-15",
+      "kind": "independent",
+      "evidence_paraphrase": "光復2廠預計2027、楊梅2廠預計2028量產；成本與供應鏈風險。",
+      "locator": "本文 L295–298",
+      "limitation": "公司自稱技術地位不當作獨立排名事實。",
+      "access_status": "web_open_read"
+    },
+    {
+      "id": "uis-role",
+      "url": "https://www.uisco.com.tw/aboutus.html",
+      "published_or_event_date": null,
+      "accessed_on": "2026-09-15",
+      "kind": "primary",
+      "evidence_paraphrase": "漢唐無塵室／機電整合及二次配工程。",
+      "locator": "L20–32",
+      "limitation": "未揭露本輪 H2 N2 具名專案金額。",
+      "access_status": "web_open_read"
+    },
+    {
+      "id": "mic-role",
+      "url": "https://www.micb2b.com/about/introduction/",
+      "published_or_event_date": null,
+      "accessed_on": "2026-09-15",
+      "kind": "primary",
+      "evidence_paraphrase": "帆宣廠務、供應系統、自動化、設備製造與資料中心工程。",
+      "locator": "L81–82、L150–151",
+      "limitation": "代理或多業務增長不能直接等同 N2。",
+      "access_status": "web_open_read"
+    },
+    {
+      "id": "acter-role",
+      "url": "https://www.acter.com.tw/investors/financial-report/company-profile",
+      "published_or_event_date": null,
+      "accessed_on": "2026-09-15",
+      "kind": "primary",
+      "evidence_paraphrase": "聖暉5536無塵室機電／製程設施設計建造。",
+      "locator": "公司基本資料",
+      "limitation": "無 N2 專案金額。",
+      "access_status": "web_open_read"
+    },
+    {
+      "id": "acter-spil",
+      "url": "https://www.acter.com.tw/achievements/vm/detail",
+      "published_or_event_date": null,
+      "accessed_on": "2026-09-15",
+      "kind": "primary",
+      "evidence_paraphrase": "矽品 ZKJ 棟樓層無塵室案例。",
+      "locator": "工程案例名稱",
+      "limitation": "表明客戶領域含封裝；無本輪新增訂單日期。",
+      "access_status": "web_open_read"
+    },
+    {
+      "id": "cna-tsmc-q226",
+      "url": "https://www.cna.com.tw/news/afe/202607160156.aspx",
+      "published_or_event_date": "2026-07-16",
+      "accessed_on": "2026-09-15",
+      "kind": "independent",
+      "evidence_paraphrase": "Q2 財報與法說的同期報導。",
+      "locator": "正文",
+      "limitation": "N2 稀釋精確口徑以公司原稿為準。",
+      "access_status": "web_open_read"
+    },
+    {
+      "id": "daja-annual",
+      "url": "https://www.yhmco.com.tw/investor/shareholder/115/114-annual-report.pdf",
+      "published_or_event_date": "2026-06-16",
+      "accessed_on": "2026-09-15",
+      "kind": "primary",
+      "evidence_paraphrase": "潔淨管材角色，高階關鍵製程認證仍是挑戰。",
+      "locator": "PDF P53–59",
+      "limitation": "全文搜不到台積；不能把產品用途當具名 N2 合約。",
+      "access_status": "web_open_read"
+    },
+    {
+      "id": "twse-monthrev",
+      "url": "https://openapi.twse.com.tw/v1/opendata/t187ap05_L",
+      "published_or_event_date": "2026-09-14",
+      "accessed_on": "2026-09-15",
+      "kind": "primary",
+      "evidence_paraphrase": "原列資料年月11508，出表1150914。",
+      "locator": "raw/official-twse-monthrev.json",
+      "limitation": "由主責下載，本代理逐列讀取；出表日不是營收期間／每筆原公告時刻。",
+      "access_status": "parent_download_child_readback"
+    },
+    {
+      "id": "tpex-monthrev",
+      "url": "https://www.tpex.org.tw/openapi/v1/mopsfin_t187ap05_O",
+      "published_or_event_date": "2026-09-15",
+      "accessed_on": "2026-09-15",
+      "kind": "primary",
+      "evidence_paraphrase": "原列資料年月11508，出表1150915。",
+      "locator": "raw/official-tpex-monthrev.json",
+      "limitation": "由主責下載，本代理逐列讀取；聖暉8月資料不能稱9/14已知。",
+      "access_status": "parent_download_child_readback"
+    }
+  ],
+  "failed_access": [
+    {
+      "url": "https://mopsov.twse.com.tw/nas/STR/303720260730M001.pdf",
+      "result": "web tool internal error"
+    },
+    {
+      "url": "https://mops.twse.com.tw/nas/STR/303720260730M001.pdf",
+      "result": "404"
+    },
+    {
+      "url": "https://www.unimicron.com/investors-presentations.html",
+      "result": "web tool internal error"
+    }
+  ]
+}

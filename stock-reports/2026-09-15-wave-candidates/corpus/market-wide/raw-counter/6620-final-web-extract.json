@@ -1,0 +1,13 @@
+{
+  "url": "https://handapharma.com/handa-oncology-receives-fda-final-approval-for-omcazio-cabozantinib-capsules/",
+  "retrieved_at": "2026-09-16T08:15:54.213264+00:00",
+  "retrieval_method": "web.open readable; direct urllib returned HTTPError",
+  "page_publication_date": "2026-09-12",
+  "release_dateline": "2026-09-11",
+  "paraphrased_claims": [
+    "Company announces FDA final approval and authorization for US commercialization.",
+    "Company says commercial availability will be announced later."
+  ],
+  "evidence_class": "company_primary_announcement; FDA database direct cross-check not obtained",
+  "not_a_full_raw_page": true
+}

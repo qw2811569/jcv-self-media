@@ -1,0 +1,86 @@
+[
+  {
+    "code": "2330",
+    "market": "TWSE",
+    "date": "2026-06-22",
+    "official": {
+      "close": 2510.0,
+      "Trading_Volume": 45207883.0,
+      "Trading_money": 112735082698.0
+    },
+    "provider_raw": {
+      "close": 2510.0,
+      "Trading_Volume": 45207883,
+      "Trading_money": 112735082698
+    },
+    "differences": {
+      "close": 0.0,
+      "Trading_Volume": 0.0,
+      "Trading_money": 0.0
+    },
+    "official_source": "official-anchor-2330-202606.json.gz"
+  },
+  {
+    "code": "2330",
+    "market": "TWSE",
+    "date": "2026-09-15",
+    "official": {
+      "close": 2385.0,
+      "Trading_Volume": 15215752.0,
+      "Trading_money": 36376152215.0
+    },
+    "provider_raw": {
+      "close": 2385.0,
+      "Trading_Volume": 15215752,
+      "Trading_money": 36376152215
+    },
+    "differences": {
+      "close": 0.0,
+      "Trading_Volume": 0.0,
+      "Trading_money": 0.0
+    },
+    "official_source": "close-listed.json.gz"
+  },
+  {
+    "code": "3324",
+    "market": "TPEx",
+    "date": "2026-06-22",
+    "official": {
+      "close": 1075.0,
+      "Trading_Volume": 2296215.0,
+      "Trading_money": 2495493520.0
+    },
+    "provider_raw": {
+      "close": 1075.0,
+      "Trading_Volume": 2296215,
+      "Trading_money": 2495493520
+    },
+    "differences": {
+      "close": 0.0,
+      "Trading_Volume": 0.0,
+      "Trading_money": 0.0
+    },
+    "official_source": "official-tpex-daily-20260622.json.gz"
+  },
+  {
+    "code": "3324",
+    "market": "TPEx",
+    "date": "2026-09-15",
+    "official": {
+      "close": 1260.0,
+      "Trading_Volume": 4312127.0,
+      "Trading_money": 5597933310.0
+    },
+    "provider_raw": {
+      "close": 1260.0,
+      "Trading_Volume": 4312127,
+      "Trading_money": 5597933310
+    },
+    "differences": {
+      "close": 0.0,
+      "Trading_Volume": 0.0,
+      "Trading_money": 0.0
+    },
+    "official_source": "close-otc.json.gz"
+  }
+]

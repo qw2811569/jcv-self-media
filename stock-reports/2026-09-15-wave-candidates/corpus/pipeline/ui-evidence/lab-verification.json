@@ -1,0 +1,23 @@
+{
+  "status": "PASS",
+  "checks": [
+    "default PE reproduces 2168.10 / 53.77%",
+    "unrounded input formula and negative return",
+    "historical model computed price not rounded target; edited price attribution",
+    "PB hypothetical and actual website input arithmetic",
+    "PS units, zero/blank shares rejected, reset",
+    "real website sales and share conversion example",
+    "negative and blank EPS refused",
+    "five cards, four stress scenarios",
+    "Q&A disclosure interaction",
+    "375px no page horizontal overflow",
+    "no browser script exceptions",
+    "rendered embedded data equals frozen lock"
+  ],
+  "errors": [],
+  "viewports": [
+    1440,
+    375
+  ],
+  "scope": "local standalone HTML interaction; not holding-dashboard or live stock data"
+}

@@ -1,0 +1,184 @@
+{
+  "status": "APPROVED_FOR_OBSERVER",
+  "model_identity_basis": "research-model-manifest.json company/model mapping and root-inspected input/output roles",
+  "models": {
+    "1560": {
+      "inputs": [
+        {
+          "file": "proof-extension/challengers-assumptions.json",
+          "pointer": "/companies/1560/scenarios/base/subsequent_qoq/0"
+        },
+        {
+          "file": "proof-extension/challengers-assumptions.json",
+          "pointer": "/companies/1560/scenarios/base/gross_margin_pct/1"
+        }
+      ],
+      "earnings": [
+        {
+          "file": "proof-extension/challengers-models.json",
+          "pointer": "/companies/1560/base/quarters/1/EPS"
+        }
+      ]
+    },
+    "3017": {
+      "inputs": [
+        {
+          "file": "cooling-common-window.json",
+          "pointer": "/assumptions/base/q4_qoq"
+        },
+        {
+          "file": "cooling-common-window.json",
+          "pointer": "/sources/4/facts/q4_qoq"
+        }
+      ],
+      "earnings": [
+        {
+          "file": "cooling-common-window.json",
+          "pointer": "/results/base/quarters/1/proforma_eps"
+        }
+      ]
+    },
+    "6213": {
+      "inputs": [
+        {
+          "file": "iteq-common-window.json",
+          "pointer": "/base_assumptions/volume_qoq/1"
+        },
+        {
+          "file": "iteq-common-window.json",
+          "pointer": "/base_assumptions/asp_qoq/1"
+        }
+      ],
+      "earnings": [
+        {
+          "file": "iteq-common-window.json",
+          "pointer": "/scenarios/base/quarters/1/eps"
+        }
+      ]
+    },
+    "6442": {
+      "inputs": [
+        {
+          "file": "optical-common-window.json",
+          "pointer": "/cases/base/revenue_bridges/0/passive_volume_factor"
+        },
+        {
+          "file": "optical-common-window.json",
+          "pointer": "/cases/base/revenue_bridges/0/same_product_asp_factor"
+        },
+        {
+          "file": "optical-common-window.json",
+          "pointer": "/cases/base/revenue_bridges/0/mix_value_factor"
+        }
+      ],
+      "earnings": [
+        {
+          "file": "optical-common-window.json",
+          "pointer": "/cases/base/quarters/1/proforma_eps"
+        }
+      ]
+    }
+  },
+  "approvals": {
+    "1303": {
+      "reviewer": "Claude Opus 5 high",
+      "decision": "APPROVED",
+      "row_sha256": "fddf197c32d9add3fd2e291a22f7cd4f72c94a9d078d69cb05d70d54c8025c66"
+    },
+    "1519": {
+      "reviewer": "Claude Opus 5 high",
+      "decision": "APPROVED",
+      "row_sha256": "ee67ab538680afc10767f5b699cc4710f131143ed08953b568638516cc17fb2d"
+    },
+    "1560": {
+      "reviewer": "Claude Opus 5 high",
+      "decision": "APPROVED",
+      "row_sha256": "ddbb39f022931c0e5b5263a558553d712f32a3cabe25965ee3e02c6d2110f615"
+    },
+    "2327": {
+      "reviewer": "Claude Opus 5 high",
+      "decision": "APPROVED",
+      "row_sha256": "5a69e22c8aed5196674d159f45da1f7823c2cd238fb883c47d2b7c8249d85f40"
+    },
+    "2330": {
+      "reviewer": "Claude Opus 5 high",
+      "decision": "APPROVED",
+      "row_sha256": "853de6f0a2386c597ad17fa6e6ec10f4623866cb8dd2b4fbc8fd3c7e1dc88152"
+    },
+    "2344": {
+      "reviewer": "Claude Opus 5 high",
+      "decision": "APPROVED",
+      "row_sha256": "2916804ff2d7cd6c556eec25d326fabf7711b7aa602d6e84f1c0b67aa1126130"
+    },
+    "2345": {
+      "reviewer": "Claude Opus 5 high",
+      "decision": "APPROVED",
+      "row_sha256": "bc00c6f019dff06cc0200682d1b4f54f27e292d620acb2b47896360e8b3e3f86"
+    },
+    "2404": {
+      "reviewer": "Claude Opus 5 high",
+      "decision": "APPROVED",
+      "row_sha256": "2fbadde959888e9f76e5334060811d6abe5ad1df708cccad90f6fc27fc7b7975"
+    },
+    "2883": {
+      "reviewer": "Claude Opus 5 high",
+      "decision": "APPROVED",
+      "row_sha256": "9019472e073db0ed37d163746020ca64a1afab8337306010d1c69569e198f8d2"
+    },
+    "3017": {
+      "reviewer": "Claude Opus 5 high",
+      "decision": "APPROVED",
+      "row_sha256": "e18ce7760b59d9403275c30abd8d9e3fd1132e28f5b36731fc7e918584be4e63"
+    },
+    "3029": {
+      "reviewer": "Claude Opus 5 high",
+      "decision": "APPROVED",
+      "row_sha256": "aab518873c42df2130b57db6691ff68cdac06a00576f3990dfa04a4efdac4f74"
+    },
+    "3037": {
+      "reviewer": "Claude Opus 5 high",
+      "decision": "APPROVED",
+      "row_sha256": "e9b7df1bff5ce5d59fc63e6eda1abf9fc56407aef25cec8682863cbce58f7779"
+    },
+    "3231": {
+      "reviewer": "Claude Opus 5 high",
+      "decision": "APPROVED",
+      "row_sha256": "842dbadf6f15dde27057d8787af235d9e99965ac593f475677ae86e030df4814"
+    },
+    "3491": {
+      "reviewer": "Claude Opus 5 high",
+      "decision": "APPROVED",
+      "row_sha256": "eb2a9f37ebdf6500a7af22d9952950893b3625723990758d74d0a4b8d2245a30"
+    },
+    "3661": {
+      "reviewer": "Claude Opus 5 high",
+      "decision": "APPROVED",
+      "row_sha256": "fe09173dde3c7e717999ff8a1377e9c8689117b6646879f0a365653c66ab2e8b"
+    },
+    "6213": {
+      "reviewer": "Claude Opus 5 high",
+      "decision": "APPROVED",
+      "row_sha256": "4c6ffe787b2fa47fd7d85fac34788ae52fad014bc99fb373cc4634699c4e7a3c"
+    },
+    "6442": {
+      "reviewer": "Claude Opus 5 high",
+      "decision": "APPROVED",
+      "row_sha256": "0827c18035d1442ff81aa175642e1c5da7cd63b39bcfea04cfead3826d520e5a"
+    },
+    "6446": {
+      "reviewer": "Claude Opus 5 high",
+      "decision": "APPROVED",
+      "row_sha256": "5ff7dfc04ac58c873e6e523ce9c5038c0eb172deb9c23de93fe64850e9064583"
+    },
+    "6781": {
+      "reviewer": "Claude Opus 5 high",
+      "decision": "APPROVED",
+      "row_sha256": "a8621d7c8a380206a2deb459a69e7a226523406b16f8b2b0140db48e3e4ee896"
+    },
+    "6782": {
+      "reviewer": "Claude Opus 5 high",
+      "decision": "APPROVED",
+      "row_sha256": "c4385fe299fcdc2b0e82b11a2c4b10e8a63c3acbae0e72aaac2a0382cc68c917"
+    }
+  }
+}

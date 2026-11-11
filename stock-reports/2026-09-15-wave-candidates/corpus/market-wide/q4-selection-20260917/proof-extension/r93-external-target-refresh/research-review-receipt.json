@@ -1,0 +1,16 @@
+{
+  "status": "RESEARCH_REVIEW_COMPLETE_NOT_PUBLISHED",
+  "scope": "六檔八筆外部目標比較及南電/昇達科估值背景；不改正式評分",
+  "root_accepts": "已核對Claude逐項修正、26筆來源hash、日期區分及獨立正文審查；接受vocus meta有發布日的反駁。",
+  "remaining": "券商原報、可比同窗獲利模型、正式評分採用與地圖發布尚未完成。",
+  "process_limit": "初輪超出每股5來源，修訂分類不會抹除已發生的超額工作；本輪沒有追加研究。",
+  "files": {
+    "comparison.json": "67e92a959c1f083e4e3e342edf1b8725bc92237d0220a87d8730aa35f7c13ed8",
+    "comparison-review.md": "5179591e0c8df61b69a3b23d74f66417faac8c03c975265c3f046ddc75f969e8",
+    "3491-context-supplement.json": "3b5d0dc95b218c24d7e80566b8ca6de35074137d037f3ce421362fe4c9ae09a7",
+    "research-conclusion.md": "6d17c56a636f7e91ab71e9f063352b1535768ce27f707dde2f44d293691be352",
+    "valuation-followup/evidence.json": "3fb3764aa0e7f9f7b2e43e911935b0925a7ff904393db450c43335c412534f6b",
+    "valuation-followup/review.md": "e638179e6dc6139dccb611b109686393cdf7084ff01f023902449a9edb70d29f",
+    "valuation-followup/source-content-check.md": "0f17f85616f13156e2818d355a30e686fb44cfcc21660125f4edf6e186060411"
+  }
+}

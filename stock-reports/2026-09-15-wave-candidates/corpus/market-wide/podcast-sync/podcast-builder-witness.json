@@ -1,0 +1,36 @@
+{
+  "scope": "actual course chapter bytes with isolated curriculum and market fixture; not production EP55 delivery",
+  "source_roadmap_sha256": "333439715a14a16fbfe7c631c81808a9b2ab205effc675ac85ff8a8228479100",
+  "source_roadmap_bytes": 40472,
+  "chapter_sha256": "21dc194fd6d7dd2b00a6ac924cef533e952105711063b4e02e19120b185b6d16",
+  "phases": {
+    "research": {
+      "receipt": {
+        "role": "industry_map_roadmap",
+        "path": "industry-map-roadmap.md",
+        "sha256": "9a9df18f4f9d84d1305f94c47b1b5749e39e407980e2e7fe40217af15b351ae9",
+        "bytes": 18279,
+        "producer_lane": "none"
+      },
+      "consumed_characters": 8974,
+      "baseline_pass": true,
+      "removed_content_rejected": true,
+      "missing_policy_rejected": true,
+      "restored_pass": true
+    },
+    "writing": {
+      "receipt": {
+        "role": "industry_map_roadmap",
+        "path": "industry-map-roadmap.md",
+        "sha256": "9a9df18f4f9d84d1305f94c47b1b5749e39e407980e2e7fe40217af15b351ae9",
+        "bytes": 18279,
+        "producer_lane": "none"
+      },
+      "consumed_characters": 8974,
+      "baseline_pass": true,
+      "removed_content_rejected": true,
+      "missing_policy_rejected": true,
+      "restored_pass": true
+    }
+  }
+}

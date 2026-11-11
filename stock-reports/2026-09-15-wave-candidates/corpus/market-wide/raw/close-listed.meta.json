@@ -1,0 +1,7 @@
+{
+  "url": "https://openapi.twse.com.tw/v1/exchangeReport/STOCK_DAY_ALL",
+  "retrieved_at": "2026-09-16T07:56:23.863212+00:00",
+  "sha256_received": "3f829c4e0668f077c9e8544b8d2c32e03232bd18b88d4084fa543ce8187ea84c",
+  "sha256_stored_json": "d50e0a8ddabd90bd428210d30674560ca4ed394862b4af33c031dfcaa0154a9d",
+  "received_bytes": 318948
+}

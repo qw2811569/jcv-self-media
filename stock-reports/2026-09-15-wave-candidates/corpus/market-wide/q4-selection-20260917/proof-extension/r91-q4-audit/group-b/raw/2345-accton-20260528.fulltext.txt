@@ -1,0 +1,400 @@
+===== PDF_PAGE 1/13 =====
+Trust | Passion | Courage | Collaboration | Perfection
+1
+Making Partnership Work | www.accton.com
+Copyright © 2026 Accton Technology Corporation. All rights reserved.
+2026.05.28
+Asia AI Summit
+
+===== PDF_PAGE 2/13 =====
+Making Partnership Work | www.accton.com
+Copyright © 2026 Accton Technology Corporation. All rights reserved.
+“In the AI era, 
+high-performance networking is 
+the foundation that enables every model 
+to scale, adapt, and respond in real time.”
+2
+
+===== PDF_PAGE 3/13 =====
+Making Partnership Work | www.accton.com
+Copyright © 2026 Accton Technology Corporation. All rights reserved.
+About Accton
+3
+1
+
+===== PDF_PAGE 4/13 =====
+Making Partnership Work | www.accton.com
+Copyright © 2026 Accton Technology Corporation. All rights reserved.
+1988
+Birth of Accton
+Accton was established on 
+February 9, 1988 in Hsinchu 
+Science Park, Taiwan.
+The company began by 
+designing and manufacturing 
+Ethernet and networking 
+products, focusing on 
+network hardware and 
+communications equipment.
+Beyond traditional Ethernet
+1998
+OEM/ODM supplier
+Accton provided network 
+equipment to major OEMs, 
+indicating early capacity for 
+large-scale manufacturing 
+and design flexibility.
+By early 2000s, Accton’s 
+revenue mix already 
+included switches, wireless 
+LAN, broadband/gateway 
+products
+Early 2000s
+1995
+In November 1995, Accton became 
+publicly listed on the Taiwan Stock 
+Exchange (stock code: 2345). 
+2004 - 2010
+Edgecore was founded in 2004, 
+and formally spun off in 2010 
+(as Accton’s subsidiary) to 
+handle global branded business
+Birth of Edgecore Networks
+2014
+Pioneering open-
+network switch designs
+In 2014 Accton submitted the first 
+network design fully approved by 
+Open Compute Project (OCP): a 10 
+GbE top-of-rack switch
+In 2015, Accton contributed the 
+industry’s first open-design 100 
+GbE Ethernet switch (and also a 
+design for 40 GbE) via OCP
+Late 2010s
+Growing role as major white-
+box / hyperscale supplier
+Accton’s white-box switch business 
+grew substantially; according to 
+market analyses, Accton became one 
+of the world’s top white-box switch 
+manufacturers.
+2021–2022
+Transition toward 400G and 
+preparation for AI / HPC 
+networking demands
+As demand for bandwidth surged 
+(5G, Wi-Fi 6, IoT, cloud, AI), Accton 
+responded by developing and 
+shipping 400G switches at scale
+2026
+Accton continues to 
+build the backbone 
+that connects the 
+world.
+2023-2025
+Push toward 800G - 1.6T, AI/ML-
+optimized fabrics, open infrastructure 
+& advanced system design
+The Age of Intelligent Acceleration
+4
+38 Years.
+
+===== PDF_PAGE 5/13 =====
+Making Partnership Work | www.accton.com
+Copyright © 2026 Accton Technology Corporation. All rights reserved.
+Composable Compute
+Our diverse compute solutions include 
+network appliances, GPU servers, and 
+CDI systems for optimal efficiency.
+Open Networking
+We deliver high-speed switching and 
+flexible, disaggregated platforms that 
+scale cloud and AI networks.
+Data Center Infrastructure
+Advanced rack systems and modular 
+setups tailored for optimal 
+performance in data centers.
+5
+Cloud Infrastructure
+Cloud Infra solutions power high-
+performance platforms for data centers 
+and AI.
+Telecom Solutions
+Our Telecom solutions deliver open 
+switch-routing platforms for access and 
+core networks.
+Enterprise Platforms
+Enterprise solutions offer feature-rich 
+Ethernet and wireless platforms that 
+balance price and performance.
+We Don't Just Design, We Build
+Provider of Innovative Technology Services
+
+===== PDF_PAGE 6/13 =====
+Making Partnership Work | www.accton.com
+Copyright © 2026 Accton Technology Corporation. All rights reserved.
+With cutting-edge manufacturing 
+built for the world's largest demands.
+6
+Globally Distributed 
+Production
+Automated & 
+Flexible Lines
+End-to-End Quality 
+Management
+
+===== PDF_PAGE 7/13 =====
+Making Partnership Work | www.accton.com
+Copyright © 2026 Accton Technology Corporation. All rights reserved.
+Our Locations
+7
+2
+
+===== PDF_PAGE 8/13 =====
+Making Partnership Work | www.accton.com
+Copyright © 2026 Accton Technology Corporation. All rights reserved.
+ASIA
+Singapore
+Mainly focusing on R&D Labs
+*Upcoming Expansions
+Malaysia
+Mainly focusing on Manufacturing
+*Upcoming Expansions
+Vietnam
+Vĩnh Phúc - Manufacturing
+23+ Production Lines (High Speed 
+SMT, Automated Backend Lines)
+Taiwan (HQ)
+Zhubei - Manufacturing, Tech   
+Support, RMA, Warehouses
+Hsinchu - R&D, Tech Support, RMA, 
+Warehouses
+Zhunan - Manufacturing
+Taoyuan - R&D, Manufacturing
+68+ Production Lines (High Speed 
+SMT, Automated Backend Lines)
+Making Partnership Work | www.accton.com
+8
+
+===== PDF_PAGE 9/13 =====
+Making Partnership Work | www.accton.com
+Copyright © 2026 Accton Technology Corporation. All rights reserved.
+NORTH AMERICA & EMEA
+California 
+San Jose
+Tech Support 
+Sunnyvale Office - R&D, Tech Support
+California
+Irvine
+Manufacturing, R&D, Sales, RMA, 
+Warehouses
+Texas Dallas
+Mainly focusing on Manufacturing
+*Upcoming Expansions
+Netherlands
+Eindhoven -
+RMA, Warehouses
+Making Partnership Work | www.accton.com
+9
+
+===== PDF_PAGE 10/13 =====
+Making Partnership Work | www.accton.com
+Copyright © 2026 Accton Technology Corporation. All rights reserved.
+Financial Result
+10
+3
+
+===== PDF_PAGE 11/13 =====
+Copyright ©  2023 Accton Technology Corporation. All rights reserved.
+Operating Revenue
+70,121 
+72,018 
+-3%
+70,121 
+42,751 
+64%
+Margin Rate
+19.5%
+17.9%
+1.6ppts
+19.5%
+20.1%
+-0.6ppts
+Operating Expenses
+3,652
+3,797
+-4%
+3,652
+2,699
+35%
+Operating Income Rate
+14.3%
+12.6%
+1.7ppts
+14.3%
+13.8%
+0.5ppts
+Non-Operating Income and Expenses
+313
+1,201
+-74%
+313
+377
+-17%
+Net Income
+8,333
+8,348
+0%
+8,333
+5,121 
+63%
+Net Income Rate
+11.9%
+11.6%
+0.3ppts
+11.9%
+12.0%
+-0.1ppts
+EPS (NTD)
+14.92
+14.95
+0%
+14.92
+9.17
+63%
+*In millions of NTD (except EPS)
+CONSOLIDATED INCOME (2026 Q1) 
+2026 Q1
+2025 Q4
+QoQ
+2026 Q1
+2025 Q1
+YoY
+
+===== PDF_PAGE 12/13 =====
+Copyright ©  2023 Accton Technology Corporation. All rights reserved.
+CONSOLIDATED BALANCE SHEET (2026 Q1) 
+Debt Ratio (%)
+60.24%
+59.76%
+59.47%
+Current Ratio (%)
+153.87%
+147.31%
+150.75%
+Cash Turnover (days)
+14.55
+11.37
+28.40 
+Current Liabilities
+93,449
+57%
+82,184
+57%
+14%
+55,812
+57%
+67%
+Total Liabilities 
+99,079 
+60%
+85,596
+60%
+16%
+58,355
+59%
+70%
+Capital
+5,611
+3%
+5,611 
+4%
+0%
+5,611
+6%
+0%
+Total Equity
+65,405 
+40%
+57,635
+40%
+13%
+39,767
+41%
+64%
+Total Liabilities and Equity
+164,484 
+100%
+143,231
+100%
+15%
+98,122 
+100%
+68%
+Cash and cash equivalents
+25,097
+15%
+27,891 
+20%
+-10%
+23,296 
+24%
+8%
+Notes and trade receivables, net 
+39,192
+24%
+37,275
+26%
+5%
+26,156
+27%
+50%
+Inventories
+50,480
+31%
+30,202
+21%
+67%
+23,945
+24%
+11%
+Property, plant and equipment
+9,262
+6%
+9,228 
+6%
+0%
+5,905
+6%
+57%
+Total Assets
+164,484
+100%
+143,231 
+100%
+15%
+98,122
+100%
+68%
+2026.03.31
+2025.12.31
+QoQ
+2025.03.31
+YoY
+Amount
+%
+Amount
+%
+Amount
+%
+12
+*In millions of NTD
+
+===== PDF_PAGE 13/13 =====
+Making Partnership Work | www.accton.com
+Copyright © 2026 Accton Technology Corporation. All rights reserved.
+Stay in touch!
+Thank You
+For Listening
+

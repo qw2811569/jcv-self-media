@@ -1,0 +1,8 @@
+{
+  "status": "APPROVED_ANNUAL_DISPLAY_ONLY",
+  "input_sha256": "2ba81b35a7e7671504bdf3b96e1d2ae0c9fcef0b62990c35ef0ef0dc1b83bc46",
+  "claude_review": "claude-recheck.md",
+  "root_adjudication": "root-adjudication.md",
+  "rank_effect": "none",
+  "review_scope": "research data and copy; root integration review for rendering"
+}

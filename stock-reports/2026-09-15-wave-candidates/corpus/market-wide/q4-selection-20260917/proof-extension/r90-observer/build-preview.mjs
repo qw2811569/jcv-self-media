@@ -1,0 +1,11 @@
+import fs from 'node:fs';
+import {scoreDirections} from '../../../pipeline/score-engine.mjs';
+import {SCORE_CSS} from '../../../pipeline/score-view.mjs';
+import {renderObserverScores} from './observer-score-view.mjs';
+import {renderNanyaResearch} from './nanya-view.mjs';
+const input=JSON.parse(fs.readFileSync(new URL('proposed-score-inputs.json',import.meta.url),'utf8'));
+const scores=scoreDirections(input);
+const overview=renderObserverScores(scores,input.price_date);
+const html=`<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>產業地圖研究預覽</title><style>body{margin:0;background:#f7f5ed;color:#203e35;font:18px/1.65 system-ui,sans-serif}main{max-width:1280px;margin:auto;padding:24px}h1,h2{line-height:1.25}a{color:#385e51}section{margin-bottom:36px}.eyebrow,.note{font-size:14px;color:#61716b}.lead{font-size:22px}*{box-sizing:border-box}${SCORE_CSS}</style><main><p class="eyebrow">內部研究預覽 · 尚未發布</p><h1>二十個方向，放在同一把尺上比較</h1><p>南亞補入電子材料與投產證據；凱基金補入兩項Q4基金籌資計畫。評分沿用轉20、缺16、漲14、財10、估值20、催化20。</p>${overview}${renderNanyaResearch()}</main></html>`;
+fs.writeFileSync(new URL('observer-preview.html',import.meta.url),html);
+console.log(JSON.stringify({cards:scores.length,bytes:Buffer.byteLength(html),output:'observer-preview.html',published:false}));

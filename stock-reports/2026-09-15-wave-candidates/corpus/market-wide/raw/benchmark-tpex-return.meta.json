@@ -1,0 +1,7 @@
+{
+  "url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockTotalReturnIndex&data_id=TPEx&start_date=2026-06-22&end_date=2026-09-15",
+  "retrieved_at": "2026-09-16T07:58:59.346177+00:00",
+  "sha256_received": "f07b47854bbeb3f4983245d74492cca0e401e3dd08b09f96905bae9bffe6c693",
+  "sha256_stored_json": "86ef48e6e38db9bdd27733f07b64b78c7e8b5677c70a936c235ae39e9d0c44a3",
+  "received_bytes": 3390
+}

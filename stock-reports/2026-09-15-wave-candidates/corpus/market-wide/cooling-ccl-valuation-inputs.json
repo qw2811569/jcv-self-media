@@ -1,0 +1,230 @@
+{
+  "schema_version": 1,
+  "produced_on": "2026-09-16(Wed)",
+  "price_as_of": "2026-09-15(Tue)",
+  "scope": "bounded valuation supplement; no fresh market fetch",
+  "sources": [
+    {
+      "id": "official-h1",
+      "type": "exchange-primary",
+      "url": "https://www.tpex.org.tw/openapi/v1/mopsfin_t187ap06_O_ci",
+      "local": "raw-new/tpex-income.json",
+      "retrieved_on": "2026-09-16",
+      "support": "2026H1累計EPS與歸母淨利；雙鴻23.01、台燿12.40"
+    },
+    {
+      "id": "3324-sellside-media",
+      "type": "secondary-sellside-summary",
+      "url": "https://tw.stock.yahoo.com/news/奇鋐-健策-雙鴻誰還有戲-法人點名-被關-031625024.html",
+      "published_label": "2026-09-03(Thu) 23:16，內文含9月4日盤中，時區／更新時間未釐清",
+      "support": "凱基55.69／81.55與1410；統一25.2／92.5×20＝1850；中信58.55／72.99無目標。原報告未取得。",
+      "read_method": "搜尋回傳完整內文；direct open 404"
+    },
+    {
+      "id": "3324-consensus",
+      "type": "secondary-consensus",
+      "url": "https://news.cnyes.com/news/id/6599080",
+      "published_on": "2026-09-07(Mon)",
+      "support": "2026EPS中位56.41、2027中位71.44，獨立刊載目標1353；歷史EPS錯置欄排除"
+    },
+    {
+      "id": "3324-near-catalyst",
+      "type": "named-management-interview-secondary",
+      "url": "https://money.udn.com/money/amp/story/11074/9741702",
+      "published_on": "2026-09-08(Tue)",
+      "support": "董事長預期11–12月營運高峰；7月含6月遞延船期"
+    },
+    {
+      "id": "6274-sinopac",
+      "type": "secondary-sellside-summary",
+      "url": "https://health.ftvnews.com.tw/news/detail/2026804W0188",
+      "published_on": "2026-08-04(Tue)",
+      "support": "永豐2027完全稀釋EPS72.27×30倍；報導目標2170；原稿／期限未取得"
+    },
+    {
+      "id": "6274-consensus",
+      "type": "secondary-consensus",
+      "url": "https://m.cnyes.com/news/id/6558498",
+      "published_on": "2026-08-04(Tue)",
+      "support": "2027EPS中位70.47，獨立刊載目標2032.5；不可倒推倍數；歷史EPS欄排除"
+    },
+    {
+      "id": "6274-cathay",
+      "type": "broker-primary-prior-audit",
+      "url": "https://www.cathayfut.com.tw/include/ShowPDF.ashx?fid=QV9odHRwOi8vMTAuOTMuMTk1Ljg2L3VwbG9hZC9GUlIvcmVzZWFyY2hSZXBvcnQvNmJjNzM5ODNkNTAwMDAwMDgyNjk0NjQ3MTdlNTZjMjAucGRm",
+      "published_on": "2026-08-27(Thu)",
+      "local_audit": "../evidence-closure/valuation-audit.md",
+      "support": "79.04、股數288.77百萬；無公開個股倍數／目標；Q4泰國量產為券商預期，Q3內文／表格及BVPS有矛盾；本輪沿用既有原件審查，不冒稱重抓原稿"
+    },
+    {
+      "id": "6274-company-ir",
+      "type": "company-primary-prior-audit",
+      "url": "https://www.tuc.com.tw/zh-tw/corporate/id/133",
+      "published_on": "2026-07-29(Wed)",
+      "local_audit": "../evidence-closure/valuation-audit.md",
+      "support": "官方Q2 PPTX；2026-06-30流通股290463仟；不可與國泰或其他日股數混合"
+    },
+    {
+      "id": "psc-public-index-attempt",
+      "type": "access-attempt",
+      "url": "https://www.pscnet.com.tw/pscnetInvestmentAdvisor/menuMain.do?main_id=39a552372e000000709bc0dfe2e62caa",
+      "outcome": "官網訪談報告連結本輪500；投資速報連結也500；定向搜尋未取得當期3324原稿。未登入、不推定原稿不存在"
+    }
+  ],
+  "companies": [
+    {
+      "code": "3324",
+      "name": "雙鴻",
+      "price": 1260,
+      "price_as_of": "2026-09-15(Tue)",
+      "price_source": "derived/stocks.json",
+      "cases": [
+        {
+          "author": "統一／媒體轉述",
+          "eps_year": 2027,
+          "eps": 92.5,
+          "pe": 20,
+          "target": 1850,
+          "source": "3324-sellside-media",
+          "confidence": "low-model-confidence; paired-quote-confirmed; 2026 anomaly unresolved",
+          "target_horizon_months": null,
+          "forecast_2_3_months_40pct_supported": false,
+          "price_gap_pct": 46.825396825396815,
+          "paired_formula_price": 1850.0,
+          "paired_formula_gap_pct": 46.825396825396815,
+          "crosses_40_arithmetic": true,
+          "crosses_50_arithmetic": false
+        },
+        {
+          "author": "凱基／媒體轉述",
+          "eps_year": 2027,
+          "eps": 81.55,
+          "pe": null,
+          "target": 1410,
+          "source": "3324-sellside-media",
+          "confidence": "medium attribution; original model unavailable",
+          "target_horizon_months": null,
+          "forecast_2_3_months_40pct_supported": false,
+          "price_gap_pct": 11.904761904761907,
+          "paired_formula_price": null,
+          "paired_formula_gap_pct": null,
+          "crosses_40_arithmetic": false,
+          "crosses_50_arithmetic": false
+        },
+        {
+          "author": "FactSet／鉅亨",
+          "eps_year": 2027,
+          "eps": 71.44,
+          "pe": null,
+          "target": 1353,
+          "source": "3324-consensus",
+          "confidence": "medium summary; EPS and target not single-author pair",
+          "target_horizon_months": null,
+          "forecast_2_3_months_40pct_supported": false,
+          "price_gap_pct": 7.380952380952377,
+          "paired_formula_price": null,
+          "paired_formula_gap_pct": null,
+          "crosses_40_arithmetic": false,
+          "crosses_50_arithmetic": false
+        },
+        {
+          "author": "中信／媒體轉述",
+          "eps_year": 2027,
+          "eps": 72.99,
+          "pe": null,
+          "target": null,
+          "source": "3324-sellside-media",
+          "confidence": "medium attribution; no target quoted",
+          "target_horizon_months": null,
+          "forecast_2_3_months_40pct_supported": false,
+          "price_gap_pct": null,
+          "paired_formula_price": null,
+          "paired_formula_gap_pct": null,
+          "crosses_40_arithmetic": false,
+          "crosses_50_arithmetic": false
+        }
+      ],
+      "base_case_selected": null,
+      "qualified_2_3_months_40pct": false,
+      "h1_official_basic_eps": 23.01,
+      "h1_parent_net_twd_thousand": 2132961,
+      "anomaly": {
+        "reported_2026_eps": 25.2,
+        "reported_july_self_report_eps": 6.47,
+        "approx_h1_plus_july": 29.48,
+        "status": "unresolved",
+        "interpretation": "與當期累計及同稿H2成長敘述有張力，不證明数学不可能；不得擅改為H2／52.2／2025",
+        "eps_2027_92_5_discarded": false,
+        "use_as_strong_valuation": false
+      }
+    },
+    {
+      "code": "6274",
+      "name": "台燿",
+      "price": 1370,
+      "price_as_of": "2026-09-15(Tue)",
+      "price_source": "derived/stocks.json",
+      "cases": [
+        {
+          "author": "永豐／民視",
+          "eps_year": 2027,
+          "eps": 72.27,
+          "pe": 30,
+          "target": 2170,
+          "source": "6274-sinopac",
+          "confidence": "medium attribution; original model and horizon unavailable",
+          "target_horizon_months": null,
+          "forecast_2_3_months_40pct_supported": false,
+          "price_gap_pct": 58.3941605839416,
+          "paired_formula_price": 2168.1,
+          "paired_formula_gap_pct": 58.25547445255474,
+          "crosses_40_arithmetic": true,
+          "crosses_50_arithmetic": true
+        },
+        {
+          "author": "FactSet／鉅亨",
+          "eps_year": 2027,
+          "eps": 70.47,
+          "pe": null,
+          "target": 2032.5,
+          "source": "6274-consensus",
+          "confidence": "medium summary; EPS and target not single-author pair",
+          "target_horizon_months": null,
+          "forecast_2_3_months_40pct_supported": false,
+          "price_gap_pct": 48.357664233576635,
+          "paired_formula_price": null,
+          "paired_formula_gap_pct": null,
+          "crosses_40_arithmetic": true,
+          "crosses_50_arithmetic": false
+        },
+        {
+          "author": "國泰公開原稿／前輪逐頁核對",
+          "eps_year": 2027,
+          "eps": 79.04,
+          "pe": null,
+          "target": null,
+          "source": "6274-cathay",
+          "confidence": "source high; model moderate due share-count and other-table inconsistencies",
+          "target_horizon_months": null,
+          "forecast_2_3_months_40pct_supported": false,
+          "price_gap_pct": null,
+          "paired_formula_price": null,
+          "paired_formula_gap_pct": null,
+          "crosses_40_arithmetic": false,
+          "crosses_50_arithmetic": false
+        }
+      ],
+      "base_case_selected": null,
+      "qualified_2_3_months_40pct": false,
+      "h1_official_basic_eps": 12.4
+    }
+  ],
+  "rules": [
+    "同作者同年份同分母配對，不拼國泰79.04與永豐30",
+    "媒體高情境可保留，無法等同base預期或2–3月到价機率",
+    "外部摘要的日期與EPS年份不是目標到價期限",
+    "FactSetEPS與目標分開讀，不用目標÷EPS創造合理倍數",
+    "40/50%只檢算術差，不保證到價"
+  ],
+  "primary_raw_sha256": "c4eadc4cba3fa3eebdb6c25ad888b012b489d922054c275ae398c294ebcad3a8"
+}

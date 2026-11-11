@@ -1,0 +1,31 @@
+{
+  "retrieved_on": "2026-09-16",
+  "method": "web.open readbacks, paraphrase not full raw HTML",
+  "cases": [
+    {
+      "source_id": "6782-SELLSIDE-SECONDARY",
+      "eps": 23.68,
+      "eps_year": 2027,
+      "pe": 12.5,
+      "computed_price": 296.0,
+      "source_target": 296,
+      "upside_from_20260915_pct": 28.13852813852813,
+      "q4_arrival_evidence": false,
+      "paired_same_source": true
+    },
+    {
+      "source_id": "6782-CONSENSUS-SECONDARY",
+      "eps_median_2026": 17.42,
+      "eps_median_2027": 20.48,
+      "reported_target": 249.5,
+      "upside_from_20260915_pct": 8.008658008658,
+      "pe": null,
+      "no_inferred_consensus_multiple": true
+    }
+  ],
+  "urls": [
+    "https://finance.ftvnews.com.tw/news/detail/2026824W0499",
+    "https://news.cnyes.com/news/print/6577886"
+  ],
+  "exclusion": "FactSet historical EPS numbers appear unit/schema corrupted; not used."
+}

@@ -1,0 +1,442 @@
+﻿<!DOCTYPE html>
+<html lang="zh-Hant">
+<!--en-->
+
+<head>
+<!-- Google tag (gtag.js) --> <script async src="https://www.googletagmanager.com/gtag/js?id=G-QC3TS5YY5C" integrity="sha384-Tgz9q3BSp4GFGaJoV8+9hGmQsb9xY2erO4H3kE4FdvHb0TpYo1HZeHPi++eKJ8N5" crossorigin="anonymous"></script><script> window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'G-QC3TS5YY5C'); 
+let scrollPercent = 0; // 預設捲動百分比
+ scroll_fn = function(){
+  let scrollY = window.scrollY;  // 取得捲動高度
+  let htmlElement = document.documentElement; // 取得 document 高度
+  let bodyElement = document.body;            // 取得 body 高度
+  let windowHeight = window.innerHeight;      // 瀏覽器視窗高度
+  // 取出由 document 和 body 最高的數值，作為頁面實際高度
+  let pageHeight = Math.max(
+      htmlElement.clientHeight, htmlElement.scrollHeight, htmlElement.offsetHeight,
+      bodyElement.scrollHeight, bodyElement.offsetHeight
+   );
+  scrollPercent = ~~(Math.round(scrollY/(pageHeight-windowHeight)*10000))/100; // 計算捲動百分比
+  console.log(`${scrollPercent}%`);
+}
+document.addEventListener('scroll',scroll_fn); // 監聽捲動事件
+
+// 定義捲動到 25% 的函式
+     scroll_25 = function(){
+     if(scrollPercent>=25){
+     // 發送 scroll_action 事件
+     gtag('event', 'scroll_action',{
+      'page_height':'25%'
+     });
+    document.removeEventListener('scroll',scroll_25); // 移除監聽，避免重複發送
+  }
+}
+document.addEventListener('scroll',scroll_25); // 監聽捲動到 25% 的事件
+
+
+// 定義捲動到 50% 的函式
+scroll_50 = function(){
+  // 發送 scroll_action 事件
+  if(scrollPercent>=50){
+    gtag('event', 'scroll_action',{
+      'page_height':'50%'
+    });
+    document.removeEventListener('scroll',scroll_50); // 移除監聽，避免重複發送
+  }
+}
+document.addEventListener('scroll',scroll_50); // 監聽捲動到 50% 的事件
+
+// 定義捲動到 75% 的函式
+scroll_75 = function(){
+  // 發送 scroll_action 事件
+  if(scrollPercent>=75){
+    gtag('event', 'scroll_action',{
+      'page_height':'75%'
+    });
+    document.removeEventListener('scroll',scroll_75); // 移除監聽，避免重複發送
+    document.removeEventListener('scroll',scroll_fn); // 移除監聽，避免重複發送
+  }
+}
+document.addEventListener('scroll',scroll_75); // 監聽捲動到 75% 的事件
+</script>
+
+    <meta charset="utf-8" />
+    <title>【投資人專區】財務報告</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5, user-scalable=1">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="description" content="">
+    <link rel="stylesheet" type="text/css" href="../js/plugin/bootstrap/bootstrap.min.css">
+    <link rel="stylesheet" type="text/css" href="../js/plugin/wow/animate.min.css">
+    <link rel="stylesheet" type="text/css" href="../css/scss.css">
+    <link rel="icon" href="../images/favicon.ico" type="image/x-icon" />
+    <!-- apple-touch-icon -->
+    <link rel="apple-touch-icon" href="../images/touch_icon_60.jpg" />
+    <link rel="apple-touch-icon" sizes="76x76" href="../images/touch_icon_76.jpg" />
+    <link rel="apple-touch-icon" sizes="120x120" href="../images/touch_icon_120.jpg" />
+    <link rel="apple-touch-icon" sizes="152x152" href="../images/touch_icon_152.jpg" />
+    <!-- facebook share -->
+    <meta property="og:title" content="" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="">
+    <meta property="og:image" content="http://www.viscovision.com.tw/images/fb_share.jpg" />
+    <meta property="og:image:width" content="600">
+    <meta property="og:image:height" content="315">
+    <meta property="og:site_name" content="VISCO VISION INC." />
+    <meta property="og:description" content="" />
+    <script>
+        if (navigator.userAgent.match('MSIE 10.0;')) {
+            window.location = "fallback.html";
+        }
+    </script>
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="mmenu">
+            <span></span>
+        </div>
+        <div class="logo">
+            <a href="index.html" title="首頁"><img src="../images/logo.png" alt=""></a>
+        </div>
+        <div class="text_right">
+            <div class="lang bold"><i class="icon-planet-earth"></i><span class=" h10">繁體中文</span><i class="h10 icon-down-open"></i>
+                <div class="lang_nav">
+                    <a href="investors_report.html" title="">繁體中文</a>
+                    <a href="../en/investors_report.html" title="">ENGLISH</a>
+                </div>
+            </div>
+            <div class="search_icon"><i class="icon-loupe"></i></div>
+        </div>
+    </header>
+    <div class="search_box">
+        <div class="in_box">
+            <span class="search_mmenu"></span>
+            <form role="search" method="get" id="searchform1" class="search-form" action="search.html">
+                <input type="hidden" name="cx" value="ea2c9a771c87225f2" />
+                <input type="text" name="q" size="31" placeholder="Google站內搜尋" value="" class="csetext">
+                <input type="submit" name="sa" value="搜尋" class="search_btn">
+                <span class="submit"></span>
+            </form>
+        </div>
+    </div>
+    <nav class="nav">
+        <div class="nav_box">
+            <div class="has_menu">
+                <a class="h8" href="javascript:;" title="關於視陽">關於視陽<i class="icon-down-open"></i></a>
+                <div class="submenu">
+                    <div>
+                        <a class="h9" href="about_management.html" title="願景與使命">願景與使命</a>
+                    </div>
+                    <div>
+                        <a class="h9" href="about_company.html" title="公司介紹">公司介紹</a>
+                    </div>
+                    <div>
+                        <a class="h9" href="about_history.html" title="公司發展">公司發展</a>
+                    </div>
+                </div>
+            </div>
+            <div>
+                <a class="h8" href="business_overview.html" title="事業概覽">事業概覽</a>
+            </div>
+            
+            <div class="has_menu">
+                <a class="h8" href="javascript:;" title="投資人專區">投資人專區<i class="icon-down-open"></i></a>
+                <div class="submenu">
+                    <div>
+                        <a class="h9" href="investors_company.html" title="公司治理">公司治理</a>
+                    </div>
+                    <div>
+                        <a class="h9" href="investors_finance.html" title="財務資訊">財務資訊</a>
+                    </div>
+                    <div>
+                        <a class="h9" href="investors_stock.html" title="股務資訊">股務資訊</a>
+                    </div>
+                </div>
+            </div>
+            <div class="has_menu">
+                <a class="h8" href="javascript:;" title="永續發展">永續發展<i class="icon-down-open"></i></a>
+                <div class="submenu">
+                    <div>
+                        <a class="h9" href="csr_principles.html" title="社會責任">社會責任</a>
+                    </div>
+                    <div>
+                        <a class="h9" href="csr_employee.html" title="利害關係人">利害關係人</a>
+                    </div>
+                    <div>
+                        <a class="h9" href="csr_risk.html" title="風險管理">風險管理</a>
+                    </div>
+                    <div>
+                        <a class="h9" href="csr_green.html" title="綠色營運">綠色營運</a>
+                    </div>
+                    <div>
+                        <a class="h9" href="csr_report.html" title="永續報告書">永續報告書</a>
+                    </div>                
+                </div>
+            </div>
+            <div class="has_menu">
+                <a class="h8" href="javascript:;" title="人力資源">人力資源<i class="icon-down-open"></i></a>
+                <div class="submenu">
+                    <div>
+                        <a class="h9" href="hr_welfare.html" title="員工福利">員工福利</a>
+                    </div>
+                    <div>
+                        <a class="h9" href="hr_recruit.html" title="人才招募">人才招募</a>
+                    </div>
+                </div>
+            </div>
+            <div>
+                <a class="h8" href="contact.html" title="聯絡我們">聯絡我們</a>
+            </div>
+            <div class="has_menu mob_lang">
+                <a class="h8" href="javascript:;" title="">選擇語系<i class="icon-down-open"></i></a>
+                <div class="submenu">
+                    <div>
+                        <a class="h9" href="investors_report.html" title="">繁體中文</a>
+                    </div>
+                    <div>
+                        <a class="h9" href="../en/investors_report.html" title="">ENGLISH</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+    <main class="main">
+        <div class="all_banner">
+            <img class="pc_box" src="../images/_temp/investors/banner_report.jpg" alt="">
+            <img class="mob_box" src="../images/_temp/investors/banner_report_m.jpg" alt="">
+            <div class="text_box">
+                <p class="h4_1 white">投資人專區-財務資訊</p>
+                <p class="h2_2 bold white wow fadeInDown">財務報告</p>
+            </div>
+        </div>
+        <div class="breadcrumb">
+            <div class="container text_right pd_top_30 pd_btm_45">
+                <a class="h9" href="index.html" title="首頁">首頁</a>
+                <span class="h9"></span>
+                <p class="h9">投資人專區</p>
+                <span class="h9"></span>
+                <a class="h9" href="investors_finance.html" title="財務資訊">財務資訊</a>
+                <span class="h9"></span>
+                <p class="h9">財務報告</p>
+            </div>
+        </div>
+        <div class="page_box">
+            <div class="container">
+                <div class="tabs_box wow fadeInUp" data-wow-delay=".5s">
+                    <ul class="tabs">
+                        <li><a class="h9" href="investors_revenue.html" title="">每月營收</a></li>
+                        <li class="active"><a class="h9" href="javascript:;" title="財務報告">財務報告</a></li>
+                        <li><a class="h9" href="investors_info.html" title="重大訊息">重大訊息</a></li>
+                    </ul>
+                </div>
+                <div class="date_box pd_btm_90">
+                    <p class="page_title bold h3 pd_btm_20 mg_btm_40 black text_center wow fadeInUp" data-wow-delay="1s">財務報告</p>
+                    <p class="row left-right mg_top_30 mg_btm_15 wow fadeInUp" data-wow-delay="1.2s">
+                        <span class="col-xs-3 h8 bold">合併財務季報</span>
+                        <span class="col-xs-9 h8 text-right">詳細月營收請見: <a class="blue2" href="investors_revenue.html">每月營收頁面</a></span>
+                    </p>
+                    <ul class="table_nav">
+                        <li class="left_scroll"></li>
+                        <li class="right_scroll"></li>
+                    </ul>
+                    <div class="table_box table_report">
+                        <div class="slider_table has_bar">
+                            <div class="pro-table-box bar_w">
+                                <table class="table h9">
+                                    <thead>
+                                        <tr>
+                                            <td class="title">年度</td>
+                                            <td class="scroll_width">第一季</td>
+                                            <td class="scroll_width">第二季</td>
+                                            <td class="scroll_width">第三季</td>
+                                            <td class="scroll_width">第四季</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td class="title">115</td>
+                                            <td><a download="視陽115Q1財報.pdf" href="pdf/report/視陽115Q1財報.pdf" title="視陽115Q1財報" target="_blank" rel="noopener noreferrer"><span class="h12 link_icon download"></span></a></td>
+                                            <td><a download="視陽115Q2財報.pdf" href="pdf/report/視陽115Q2財報.pdf" title="視陽115Q2財報" target="_blank" rel="noopener noreferrer"><span class="h12 link_icon download"></span></a></td>
+                                            <td></td>
+                                            <td></td>
+                                        </tr>
+                                        <tr>
+                                            <td class="title">114</td>
+                                            <td><a download="視陽114Q1財報.pdf" href="pdf/report/視陽114Q1財報.pdf" title="視陽114Q1財報" target="_blank" rel="noopener noreferrer"><span class="h12 link_icon download"></span></a></td>
+                                            <td><a download="視陽114Q2財報.pdf" href="pdf/report/視陽114Q2財報.pdf" title="視陽114Q2財報" target="_blank" rel="noopener noreferrer"><span class="h12 link_icon download"></span></a></td>
+                                            <td><a download="視陽114Q3財報.pdf" href="pdf/report/視陽114Q3財報.pdf" title="視陽114Q3財報" target="_blank" rel="noopener noreferrer"><span class="h12 link_icon download"></span></a></td>
+                                            <td><a download="視陽114Q4財報.pdf" href="pdf/report/視陽114Q4財報.pdf" title="視陽114Q4財報" target="_blank" rel="noopener noreferrer"><span class="h12 link_icon download"></span></a></td>
+                                        </tr>
+                                        <tr>
+                                            <td class="title">113</td>
+                                            <td><a download="視陽113Q1財報.pdf" href="pdf/report/視陽113Q1財報.pdf" title="視陽113Q1財報" target="_blank" rel="noopener noreferrer"><span class="h12 link_icon download"></span></a></td>
+                                            <td><a download="視陽113Q2財報.pdf" href="pdf/report/視陽113Q2財報.pdf" title="視陽113Q2財報" target="_blank" rel="noopener noreferrer"><span class="h12 link_icon download"></span></a></td>
+                                            <td><a download="視陽113Q3財報.pdf" href="pdf/report/視陽113Q3財報.pdf" title="視陽113Q3財報" target="_blank" rel="noopener noreferrer"><span class="h12 link_icon download"></span></a></td>
+                                            <td><a download="視陽113Q4財報.pdf" href="pdf/report/視陽113Q4財報.pdf" title="視陽113Q4財報" target="_blank" rel="noopener noreferrer"><span class="h12 link_icon download"></span></a></td>
+                                        </tr>
+                                        <tr>
+                                            <td class="title">112</td>
+                                            <td><a download="視陽112Q1財報.pdf" href="pdf/report/視陽112Q1財報.pdf" title="視陽112Q1財報" target="_blank" rel="noopener noreferrer"><span class="h12 link_icon download"></span></a></td>
+                                            <td><a download="視陽112Q2財報.pdf" href="pdf/report/視陽112Q2財報.pdf" title="視陽112Q2財報" target="_blank" rel="noopener noreferrer"><span class="h12 link_icon download"></span></a></td>
+                                            <td><a download="視陽112Q3財報.pdf" href="pdf/report/視陽112Q3財報.pdf" title="視陽112Q3財報" target="_blank" rel="noopener noreferrer"><span class="h12 link_icon download"></span></a></td>
+                                            <td><a download="視陽112Q4財報.pdf" href="pdf/report/視陽112Q4財報.pdf" title="視陽112Q4財報" target="_blank" rel="noopener noreferrer"><span class="h12 link_icon download"></span></a></td>
+                                        </tr>
+                                        <tr>
+                                            <td class="title">111</td>
+                                            <td><a download="視陽111Q1財報.pdf" href="pdf/report/視陽111Q1財報.pdf" title="視陽111Q1財報" target="_blank" rel="noopener noreferrer"><span class="h12 link_icon download"></span></a></td>
+                                            <td><a download="視陽111Q2財報.pdf" href="pdf/report/視陽111Q2財報.pdf" title="視陽111Q2財報" target="_blank" rel="noopener noreferrer"><span class="h12 link_icon download"></span></a></td>
+                                            <td><a download="視陽111Q3財報.pdf" href="pdf/report/視陽111Q3財報.pdf" title="視陽111Q3財報" target="_blank" rel="noopener noreferrer"><span class="h12 link_icon download"></span></a></td>
+                                            <td><a download="視陽111Q4財報.pdf" href="pdf/report/視陽111Q4財報.pdf" title="視陽111Q4財報" target="_blank" rel="noopener noreferrer"><span class="h12 link_icon download"></span></a></td>
+                                        </tr>
+					<tr>
+                                            <td class="title">110</td>
+                                            <td></td>
+                                            <td><a download="視陽110Q2財報.pdf" href="pdf/report/視陽110Q2財報.pdf" title="視陽110Q2財報" target="_blank" rel="noopener noreferrer"><span class="h12 link_icon download"></span></a></td>
+                                            <td></td>
+                                            <td><a download="視陽110年合併合併財報.pdf" href="pdf/report/視陽110年合併財報.pdf" title="視陽110年合併財報" target="_blank" rel="noopener noreferrer"><span class="h12 link_icon download"></span></a></td>
+                                        </tr>
+                                        <tr>
+                                            <td class="title">109</td>
+                                            <td></td>
+                                            <td><a download="視陽109Q2財報.pdf" href="pdf/report/視陽109Q2財報.pdf" title="視陽109Q2財報" target="_blank" rel="noopener noreferrer"><span class="h12 link_icon download"></span></a></td>
+                                            <td></td>
+                                            <td><a download="視陽109年合併財報.pdf" href="pdf/report/視陽109年合併財報.pdf" title="視陽109年合併財報" target="_blank" rel="noopener noreferrer"><span class="h12 link_icon download"></span></a></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <!--div class="bar">
+                            <span class="bar_nav"></span>
+                        </div-->
+                    </div>
+                    <div class="text_center wow fadeInUp pd_top_70">
+                        <a class="h9 go_back" href="investors_finance.html" title="">回到列表</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer class="footer pd_top_70 pd_btm_70">
+        <div class="container">
+            <div class="footer_top">
+                <div class="row inline-block">
+                    <div class="col-sm-4 col-md-3 footer_logo">
+                        <a href="index.html" title="首頁"><img src="../images/logo_w.png" alt=""></a>
+                    </div>
+                    <div class="col-sm-7 col-md-9 footer_nav">
+                        <div class="footer_nav_box">
+                            <div><a class="h9" href="about_company.html" title="關於視陽">關於視陽</a></div>
+                            <div><a class="h9" href="business_overview.html" title="事業概覽">事業概覽</a></div>
+                            <div><a class="h9" href="qc.html" title="品質認證">品質認證</a></div>
+                            <div><a class="h9" href="investors_company.html" title="投資人專區">投資人專區</a></div>
+                            <div><a class="h9" href="csr_principles.html" title="永續發展">永續發展</a></div>
+                            <div><a class="h9" href="hr_welfare.html" title="人力資源">人力資源</a></div>
+                            <div class="supplement"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="footer_bottom pd_top_80">
+                <div class="row inline-block v_top">
+                    <div class="footer_date col-sm-12 col-lg-9">
+                        <div>
+                            <div>
+                                <p class="title h9 medium mg_btm_20">地址</p>
+                                <p class="h9">33341 桃園市龜山區興業街1號</p>
+                            </div>
+                        </div>
+                        <div>
+                            <div>
+                                <p class="title h9 medium mg_btm_20">電話</p>
+                                <a class="h9" href="tel:88633596868" title="+886-3-359-6868">+886-3-359-6868</a>
+                            </div>
+                        </div>
+                        <div>
+                            <div>
+                                <p class="title h9 medium mg_btm_20">傳真</p>
+                                <p class="h9">+886-3-349-0202</p>
+                            </div>
+                        </div>
+                        <div>
+                            <div>
+                                <p class="title h9 medium mg_btm_20">電子信箱</p>
+                                <a class="h9" href="mailto:visco@viscovision.com.tw" title="visco@viscovision.com.tw">visco@viscovision.com.tw</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="footer_copyright col-sm-12 col-lg-3">
+                        <p class="h11">© Copyright by VISCO VISION INC. All Rights Reserved.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <div class="go_top"><img src="../images/go_top.png" alt=""></div>
+    <script src="../js/plugin/jquery-3.7.1.js"></script>
+    <script src="../js/plugin/wow/wow.min.js"></script>
+    <script src="../js/script.js"></script>
+    <script>
+    // function table_rwd() {
+    //     $(".slider_table").each(function(i) {
+    //         var table_html = $(this).html();
+    //         $(this).prev('.table_fix').html(table_html)
+    //     });
+    // }
+
+    function table_rwd_2() {
+        if (window.innerWidth < 768) {
+            $(".slider_table").each(function(i) {
+                var box_w = $(this).outerWidth() - 120;
+                $('.scroll_width').css('min-width', box_w);
+            });
+        } else {
+            $('.scroll_width').removeAttr("style");
+        }
+
+    }
+
+    $(window).on("load", function(e) {
+        // table_rwd()
+        table_rwd_2()
+    });
+    $(window).resize(function() {
+        setTimeout(function() {
+            table_rwd_2()
+        }, 100);
+    });
+
+    $('.right_scroll').click(function() {
+        var _len;
+            _len = parseInt(($('.table_nav').width() - 125) / 79);
+        (_len < 1) && (_len = 1);
+        $(this).parent().next().find('.has_bar').stop().animate({
+            scrollLeft: $('.has_bar').scrollLeft() + _len * 79
+        }, 500);
+    });
+    $('.left_scroll').click(function() {
+        var _len;
+        _len = parseInt(($('.table_nav').width() - 125) / 79);
+        (_len < 1) && (_len = 1);
+        $(this).parent().next().find('.has_bar').stop().animate({
+            scrollLeft: $('.has_bar').scrollLeft() - _len * 79
+        }, 500);
+    });
+    $('.select_years p').click(function() {
+        _ = $(this);
+        _.stop().toggleClass('active').next('div').stop().slideToggle(300);
+    })
+    $('.select_years a').click(function(e) {
+        e.preventDefault();
+        _ = $(this);
+        _.parent().stop().slideUp(300);
+        _.parent().prev().removeClass('active');
+        _id = _.attr('href');
+        console.log(_id);
+        $('.tab-pane').removeClass('in');
+        $(_id).addClass('in');
+    })
+    </script>
+</body>
+
+</html>

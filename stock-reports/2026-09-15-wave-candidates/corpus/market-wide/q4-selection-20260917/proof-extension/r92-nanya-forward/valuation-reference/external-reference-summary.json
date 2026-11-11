@@ -1,0 +1,38 @@
+{
+  "status": "EXTERNAL_TARGET_CANDIDATE_NOT_CORE_VALUATION",
+  "comparison_sha256": "beaa1117274dda07292730bde5a05acc2c360b317b4be42bd02de943e8692408",
+  "price_date": "2026-09-18(Fri)",
+  "close": 238.0,
+  "latest_per_broker": [
+    {
+      "broker": "永豐投顧",
+      "published": "2026-09-09(Wed)",
+      "target": 350,
+      "gap_percent": 47.058823529411775,
+      "external_price_gap_pass": true,
+      "same_window_q4_model_qualified": false,
+      "reason": "External target only; full EPS/multiple/target-date bridge not established",
+      "source": "ltn-20260909.html"
+    },
+    {
+      "broker": "摩根大通",
+      "published": "2026-09-02(Wed)",
+      "target": 350,
+      "gap_percent": 47.058823529411775,
+      "external_price_gap_pass": true,
+      "same_window_q4_model_qualified": false,
+      "reason": "External target only; full EPS/multiple/target-date bridge not established",
+      "source": "udn-jpm-20260902.html"
+    },
+    {
+      "broker": "富邦投顧",
+      "published": "2026-09-02(Wed)",
+      "target": 265,
+      "gap_percent": 11.344537815126055,
+      "external_price_gap_pass": false,
+      "same_window_q4_model_qualified": false,
+      "reason": "External target only; full EPS/multiple/target-date bridge not established",
+      "source": "yahoo-020650069.html"
+    }
+  ]
+}

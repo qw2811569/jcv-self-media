@@ -1,0 +1,36 @@
+{
+  "scope": "Content presence and decoding only; not full financial validation",
+  "checks": [
+    {
+      "file": "3231-mops-2026q2.html",
+      "encoding": "cp950",
+      "strict_decode": true,
+      "sha256": "acda605ce1d229d1d79c73e7c84a9121808eebb26d1ae9d3bc69705df6011ade",
+      "term_counts": {
+        "緯創": 89,
+        "綜合損益": 27
+      }
+    },
+    {
+      "file": "3231-moneydj-20260909.html",
+      "encoding": "utf-8",
+      "strict_decode": true,
+      "sha256": "0d89727d34cc96547d22b997ce92ef9ad31ce6f22db26670b0141b65b22b7bc3",
+      "term_counts": {
+        "緯創": 0,
+        "第四季": 0
+      }
+    },
+    {
+      "file": "3231-moneydj-20260909.web.txt",
+      "encoding": "utf-8",
+      "strict_decode": true,
+      "sha256": "a3e11efd8db78c9e47d386206365ff125ab95f98118733a662a43e2e07f1b368",
+      "term_counts": {
+        "緯創": 9,
+        "第四季": 2,
+        "基板": 2
+      }
+    }
+  ]
+}

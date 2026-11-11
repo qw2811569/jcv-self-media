@@ -1,6 +1,6 @@
 {
   "as_of": "2026-09-16(Wed)",
-  "checked": 13,
+  "checked": 14,
   "rows": [
     {
       "code": "3231",
@@ -79,6 +79,14 @@
       "close": 1205.0,
       "official_market": "twse",
       "finmind_match": true
+    },
+    {
+      "code": "3661",
+      "close": 3345.0,
+      "official_market": "twse",
+      "finmind_match": true,
+      "official_source": "raw/twse-20260916.json",
+      "secondary_source": "raw/3661-prices.json"
     }
   ]
 }

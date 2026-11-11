@@ -1,0 +1,24 @@
+{
+  "window": "2026-07-01(Wed)–2027-06-30(Wed)",
+  "interpretation": "Research seasonal allocation; shares are assumptions, not broker quarterly forecasts or probability bounds",
+  "rows": [
+    {
+      "assumed_2027_h1_share": 0.4,
+      "four_quarter_eps": 19.802,
+      "price_at_research_12_5": 247.525,
+      "upside_pct": 3.1354166666666794
+    },
+    {
+      "assumed_2027_h1_share": 0.4499467518636847,
+      "four_quarter_eps": 20.984739084132055,
+      "price_at_research_12_5": 262.3092385516507,
+      "upside_pct": 9.295516063187792
+    },
+    {
+      "assumed_2027_h1_share": 0.5,
+      "four_quarter_eps": 22.17,
+      "price_at_research_12_5": 277.125,
+      "upside_pct": 15.468750000000009
+    }
+  ]
+}

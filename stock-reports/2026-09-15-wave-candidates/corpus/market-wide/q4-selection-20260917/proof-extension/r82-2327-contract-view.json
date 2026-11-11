@@ -1,0 +1,20 @@
+{
+  "schema": "r82-yageo-zerone-contract-view/1",
+  "source_contract": "proof-extension/r82-yageo-zerone-contract.json",
+  "source_contract_sha256": "96d4fd4ce82d6fd4bdc6150d9f76846144cb5f66e3857a3e9a510f8415595d10",
+  "code": "2327",
+  "company": "國巨",
+  "direction": "被動元件",
+  "price": 536,
+  "price_date": "2026-09-16(Wed)",
+  "cases": {
+    "base": {
+      "forward_eps": 18.480267295653555,
+      "pe": 26,
+      "value": 480.48694968699243,
+      "upside_pct": -10.356912371829774
+    }
+  },
+  "multiple_quality": "research",
+  "multiple_basis": "9/15凱美TTM 28.25倍取約8%研究折讓為26倍；國巨自身TTM 36.16倍只作交叉參考"
+}

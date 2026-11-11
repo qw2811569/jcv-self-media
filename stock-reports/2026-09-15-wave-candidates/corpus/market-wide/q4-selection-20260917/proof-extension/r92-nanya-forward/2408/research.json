@@ -1,0 +1,262 @@
+{
+  "schema": "r92-nanya-forward/2408/1",
+  "information_cutoff": "2026-09-18(Fri)",
+  "forecast_window": {
+    "start": "2026-07-01(Wed)",
+    "end": "2027-06-30(Wed)"
+  },
+  "sources": [
+    {
+      "file": "proof-extension/r92-nanya-forward/2408/raw/official-q2-financial-report.pdf",
+      "url": "https://www.nanya.com/tw/Activity?Action=Get_IRFinancialReport_FileName&Id=130",
+      "published_date": "2026-08-05",
+      "data_as_of": "2026-06-30",
+      "sha256": "152cda6245307614e12551a25cf73faaf1c6c73e2b5178196403a7c7763647ce",
+      "bytes": 1245554,
+      "kind": "official financial report",
+      "location": "PDF p5 (extracted text p5)",
+      "notes": "公司財報頁列為2026 Q2合併財務報告；報表數字為新台幣千元。"
+    },
+    {
+      "file": "proof-extension/r92-nanya-forward/2408/raw/official-q2-press-release.pdf",
+      "url": "https://www.nanya.com/tw/Activity?Action=IR_investorcalendar_FileName&Id=4295&column=PressRelease",
+      "published_date": "2026-07-10",
+      "data_as_of": "2026-06-30",
+      "sha256": "d4670dda59fd5d2329e12835727c7cba14c9e64dc52cf2c1d684e8bbe3e46fbf",
+      "bytes": 494155,
+      "kind": "official company release",
+      "location": "PDF pp1-2",
+      "notes": "公司自結、尚未經會計師核閱。"
+    },
+    {
+      "file": "proof-extension/r92-nanya-forward/2408/raw/official-q2-news.html",
+      "url": "https://www.nanya.com/tw/IR/16/%E6%96%B0%E8%81%9E%E7%A8%BF?IRId=13150",
+      "published_date": "2026-07-10",
+      "data_as_of": "2026-06-30",
+      "sha256": "4c8eb8c405592eeb45faa546fb54e168b3585005493c4eab0f10263da2f7314e",
+      "bytes": 73777,
+      "kind": "official company release",
+      "location": "HTML lines 77-90",
+      "notes": "與PDF新聞稿相同口徑。"
+    },
+    {
+      "file": "proof-extension/r92-nanya-forward/2408/raw/official-q2-presentation.pdf",
+      "url": "https://www.nanya.com/tw/Activity?Action=IR_investorcalendar_FileName&Id=4295&column=Presentation",
+      "published_date": "2026-07-10",
+      "data_as_of": "2026-06-30",
+      "sha256": "e807838b4fb2b8ffedf6ce7c65c2bf4024fe9dd4bdb6e6c461603ab27df053e8",
+      "bytes": 911395,
+      "kind": "official investor presentation",
+      "location": "PDF pp5-7, 12, 14, 16-17",
+      "notes": "法說簡報。"
+    },
+    {
+      "file": "proof-extension/r92-nanya-forward/2408/raw/official-aug-revenue.html",
+      "url": "https://www.nanya.com/tw/IR/16/%E6%96%B0%E8%81%9E%E7%A8%BF?IRId=14172",
+      "published_date": "2026-09-02",
+      "data_as_of": "2026-08-31",
+      "sha256": "e8bfbe5626701aab866c9e35ff060ac3d5d812ae2eb27d91138019ab3bbb2f67",
+      "bytes": 72406,
+      "kind": "official monthly revenue release",
+      "location": "HTML article",
+      "notes": "8月自結營收；不是獲利財報。"
+    },
+    {
+      "file": "proof-extension/r92-nanya-forward/2408/raw/official-q1-news.html",
+      "url": "https://www.nanya.com/tw/IR/16/%E6%96%B0%E8%81%9E%E7%A8%BF?IRId=12105",
+      "published_date": "2026-04-13",
+      "data_as_of": "2026-03-31",
+      "sha256": "e41e50e9d2d7c74da4602c12af1db31b8db412e16761e7af7242cccbfbd04681",
+      "bytes": 73725,
+      "kind": "official company release",
+      "location": "HTML article",
+      "notes": "Q1比較背景。"
+    },
+    {
+      "file": "proof-extension/r92-nanya-forward/2408/raw/official-q1-presentation.pdf",
+      "url": "https://www.nanya.com/Content/InvestorCalendar/5692_20260413_1Q26_Investor%20Conference_CN.pdf",
+      "published_date": "2026-04-13",
+      "data_as_of": "2026-03-31",
+      "sha256": "46183584d5d919bb5e42f5c48798c09972092018ce40595aec441eb78b6fb70d",
+      "bytes": 847423,
+      "kind": "official investor presentation",
+      "location": "PDF p? 私募概況",
+      "notes": "私募與增資後持股說明。"
+    },
+    {
+      "file": "proof-extension/r92-nanya-forward/2408/raw/official-private-sandisk.html",
+      "url": "https://www.nanya.com/tw/IR/16/%E6%96%B0%E8%81%9E%E7%A8%BF?IRId=12095",
+      "published_date": "2026-03-25",
+      "data_as_of": "2026-03-25",
+      "sha256": "945f04903ba495bbaac6ad1a8c08ac3b0db89950f6d6547d1d5ef0c1c4424ec8",
+      "bytes": 71764,
+      "kind": "official material announcement",
+      "location": "HTML article",
+      "notes": "Sandisk認購私募。"
+    },
+    {
+      "file": "proof-extension/r92-nanya-forward/2408/raw/official-private-kioxia.html",
+      "url": "https://www.nanya.com/tw/IR/16/%E6%96%B0%E8%81%9E%E7%A8%BF?IRId=12094",
+      "published_date": "2026-03-25",
+      "data_as_of": "2026-03-25",
+      "sha256": "ad8c3f087d75b7f5d4e27b96e22d085490be071cdf384b864ed74674caff8bd7",
+      "bytes": 71690,
+      "kind": "official material announcement",
+      "location": "HTML article",
+      "notes": "Kioxia認購私募。"
+    },
+    {
+      "file": "proof-extension/r92-nanya-forward/2408/raw/secondary-moneyweekly-h2.html",
+      "url": "https://www.moneyweekly.com.tw/ArticleData/Info/Article/243868",
+      "published_date": "2026-08-20",
+      "data_as_of": "2026-08-20",
+      "sha256": "2cb410226d5460fb1335d858c0b36bf8749af55142e8fec6d8b71dd2adde358f",
+      "bytes": 99118,
+      "kind": "secondary news/analyst synthesis",
+      "location": "article body",
+      "notes": "含Q3 EPS 17-20元的媒體估計及Q4毛利率風險敘述；非公司指引。"
+    },
+    {
+      "file": "proof-extension/r92-nanya-forward/2408/raw/secondary-sinotrade-q3.html",
+      "url": "https://www.sinotrade.com.tw/richclub/StockNavigator/%E5%8D%97%E4%BA%9E%E7%A7%91--2408----3Q26%E6%95%B4%E9%AB%94%E7%87%9F%E6%94%B6%E5%84%AA%E6%96%BC%E9%A0%90%E6%9C%9F-%E8%A8%98%E6%86%B6%E9%AB%94%E5%83%B9%E6%A0%BC%E9%AB%98%E6%BC%B2%E6%8E%A8%E5%8D%872026%E5%8F%8A2027%E5%B9%B4%E7%87%9F%E9%81%8B%E7%BA%8C%E6%8F%9A-6a98c45216b93235bdd0434d",
+      "published_date": "2026-09-03",
+      "data_as_of": "2026-09-03",
+      "sha256": "71898b4420953d9c3a0312eddd9a6be16d3d7e0fa7d0fa47b1e13c9a8792361d",
+      "bytes": 105760,
+      "kind": "secondary sell-side article",
+      "location": "article body",
+      "notes": "引述永豐投顧Q3營收與ASP估計；非公司指引。"
+    }
+  ],
+  "actual_financials": {
+    "unit": "新台幣千元；EPS為新台幣元；股數為千股/百萬股依來源標示",
+    "source": "official-q2-financial-report.pdf PDF p5；Q2/ H1截至2026-06-30",
+    "reported": {
+      "2026Q2": {
+        "revenue": 82549073,
+        "operating_profit": 60826277,
+        "tax": 12137568,
+        "pretax": 62329337,
+        "net_income": 50191769,
+        "parent_net_income": 50192038,
+        "eps_basic": 14.66,
+        "weighted_average_shares_thousand": 3423161,
+        "status": "official reviewed interim consolidated financial report; accountant review conclusion on PDF p3 dated 2026-08-05"
+      },
+      "2026H1": {
+        "revenue": 131636005,
+        "operating_profit": 90937560,
+        "tax": 17797448,
+        "pretax": 94047471,
+        "net_income": 76250023,
+        "parent_net_income": 76251525,
+        "eps_basic": 23.38,
+        "weighted_average_shares_thousand": 3261791,
+        "status": "official reviewed interim consolidated financial report; accountant review conclusion on PDF p3 dated 2026-08-05"
+      }
+    },
+    "derived": {
+      "2026Q1_from_H1_minus_Q2": {
+        "revenue": 49086932,
+        "operating_profit": 30111283,
+        "tax": 5659880,
+        "pretax": 31718134,
+        "net_income": 26058254,
+        "parent_net_income": 26059487,
+        "eps_basic_reported_in_presentation": 8.41,
+        "note": "arithmetic difference of cumulative H1 and Q2; EPS is separately reported in official Q2 presentation, not derived by subtracting EPS."
+      }
+    },
+    "share_note": "3,423,161千股與3,261,791千股取自財報附註(十九) PDF p26 的基本EPS加權平均流通在外股數；新聞稿的34.23億股與32.62億股僅為四捨五入摘要。"
+  },
+  "operating_outlook": {
+    "official_company_guidance": [
+      {
+        "window": "2026Q3",
+        "statement": "營運將進一步提升",
+        "source": "official-q2-presentation.pdf PDF p16",
+        "numeric": false
+      },
+      {
+        "window": "未來數季（公司未指明終點）",
+        "statement": "未來數季營運將維持穩定",
+        "source": "official-q2-presentation.pdf PDF p16",
+        "numeric": false
+      },
+      {
+        "window": "2026H2",
+        "statement": "記憶體供給不足預期持續數季以上；2026年位元銷售量年成長目標為高十位數百分比",
+        "source": "official-q2-presentation.pdf PDF pp12,14",
+        "numeric": true,
+        "meaning": "位元量與供需方向；未給Q3/Q4單季出貨量或ASP數字"
+      }
+    ],
+    "external_estimates": [
+      {
+        "window": "2026Q3",
+        "eps_range": [
+          17,
+          20
+        ],
+        "source": "secondary-moneyweekly-h2.html",
+        "basis": "2026-08-20 article says if Aug/Sep revenue does not materially fall; not company guidance"
+      },
+      {
+        "window": "2026Q3",
+        "asp_qoq_range": ">60%",
+        "revenue_estimate_twd_million": 141000,
+        "source": "secondary-sinotrade-q3.html",
+        "basis": "2026-09-03 article attributes estimate to 永豐投顧; analyst estimate, not company guidance"
+      },
+      {
+        "window": "2026Q4",
+        "statement": "ASP仍升但漲幅可能收斂、毛利率可能回落",
+        "source": "secondary-moneyweekly-h2.html",
+        "basis": "media/analyst scenario; no numeric Q4 EPS or margin"
+      }
+    ],
+    "model_formula": "quarter EPS = (revenue × operating_margin + non_operating_income − tax − noncontrolling_interest) / weighted_average_shares; revenue must be tied to DRAM bit shipment × ASP plus other revenue.",
+    "readiness": "PARTIAL_NOT_NUMERICALLY_COMPLETE",
+    "missing_for_reliable_four_quarters": [
+      "研究者需為每季明示產品ASP、位元量、成本與營業利益率情境；官方只給方向性展望",
+      "季度非營業／權益法收益、稅率與非控制權益情境",
+      "私募後各季度期間加權股數（已知H1精確分母，後續需依交割與發行資料更新）"
+    ],
+    "anti_annualization": "Do not multiply Q2 EPS 14.66 by four: Q2 included ASP jump over 60% QoQ, flat bit volume, a low prior base, and the reviewed report shows 3,423,161 thousand weighted shares; Q3/Q4 need separate explicit price, volume, cost, non-operating, tax and share assumptions.",
+    "actual_base": [
+      {
+        "window": "2026Q2",
+        "statement": "DRAM ASP季增超過60%、位元銷售量持平；毛利率79.5%",
+        "source": "official-q2-presentation.pdf PDF pp5-7",
+        "status": "reported actual, not forward assumption"
+      }
+    ],
+    "scenario_inputs_available": [
+      {
+        "window": "2026Q3",
+        "input": "EPS 17–20元",
+        "source": "secondary-moneyweekly-h2.html",
+        "use": "可作低/中情境外部錨點；不可標成公司指引"
+      },
+      {
+        "window": "2026Q3",
+        "input": "營收1,410億元、ASP季增仍可能超過60%",
+        "source": "secondary-sinotrade-q3.html",
+        "use": "可作外部情境；不可與公司實績混寫"
+      },
+      {
+        "window": "2026Q4/2027Q1",
+        "input": "需研究者明示ASP、位元量、成本、業外、稅與股數情境",
+        "source": "model_formula",
+        "use": "可建敏感度，但目前沒有足夠公開數字產出唯一值"
+      }
+    ]
+  },
+  "private_placement_and_dilution": {
+    "official_q1_presentation": "四大客戶參與私募；私募總金額新台幣787.2億元；增資後持股10.19%",
+    "sandisk_shares_thousand": 138685,
+    "kioxia_shares_thousand": 70000,
+    "source_note": "兩份官方2026-03-25新聞稿；這些資料支持股本/持股結構變化，但不能反推南亞對2408 H1期間的權益法認列比例或直接填補認列差額。"
+  },
+  "conclusion": "可用於建立明示研究假設的四季EPS模型框架，已知Q1/Q2實績與公司H2方向；官方沒有給出四季完整數值。Q3可引用外部分析師區間作情境錨點，Q4/2027Q1仍須研究者明示輸入，不能冒充公司指引或產出唯一值。"
+}

@@ -1,0 +1,37 @@
+# 獨立查證清單
+
+## 1. 全球電感市場規模 2026
+- Grand View Research 電感市場預測 2026
+- Allied Market Research 電感行業規模
+- TrendForce 全球電感市場
+- Mordor Intelligence 電感市場
+
+## 2. AI 伺服器電感特定數據
+- AI 伺服器電感市場份額
+- High power inductor AI server
+- TLVR inductor market size
+- AI server power inductor demand
+
+## 3. AI 伺服器出貨量預期
+- Global AI server shipment 2026 forecast
+- Gartner AI server forecast
+- IDC data center AI server
+- Mercury Research server shipment
+
+## 4. GPU 時程（NVIDIA/AMD）
+- Rubin GPU launch date official
+- MI350 shipment timeline
+- Blackwell GPU production 2026
+- NVIDIA official guidance 2026
+
+## 5. 電感單價與毛利率
+- High power inductor price trend 2026
+- Inductor ASP analysis
+- Taiwan inductor manufacturer margin
+- TLVR premium pricing
+
+## 6. 產能分析
+- Taiwan inductor capacity 2026
+- TDK Sumida Chilisin production capacity
+- Thailand factory inductor production
+

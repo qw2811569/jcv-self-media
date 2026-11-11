@@ -1,0 +1,1298 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>新聞稿</title>
+    <meta name="description" content="南亞科技宣布Sandisk Technologies, Inc.參與私募認購">
+    <link rel="stylesheet" href="/Content/Template/css/bootstrap.css?20170331">
+    <link rel="stylesheet" href="/Content/Template/css/layout.css?20220527">
+    <script type="text/javascript" src="/Content/Template/js/jquery.js"></script>
+    <!--<script type="text/javascript" src="/Content/Template/js/jquery.mobile-events.min.js"></script>-->
+    <script type="text/javascript" src="/Content/Template/js/bootstrap.js"></script>
+    <script type="text/javascript" src="/Content/Template/js/jquery.mCustomScrollbar.concat.min.js"></script>
+    <script type="text/javascript" src="/Content/Template/js/Tool.js?20170510"></script>
+    <script type="text/javascript" src="/Content/Template/js/js.cookie.min.js"></script>
+    <link rel="stylesheet" href="/Content/Template/css/jquery.mCustomScrollbar.min.css?20170331">
+
+    
+    <link rel="stylesheet" href="/Content/Template/css/ir.css?TF=20260915">
+    <script type="text/javascript" src="/Content/Template/js/Fixpage.js?TF=20170510"></script>
+
+
+    <script>
+        var AdjPaddingBottom = true;
+    </script>
+</head>
+
+<body>
+
+<!-- start _header.html-->
+    <header class="header container-fluid">
+        <div class="row">
+            <div class="topBar col-xs-12">
+
+                <nav class="topBarMenu list-inline hidden-xs">
+                    
+                    <li><a class="topBarMenu-link" href="/tw/Ir">投資人關係</a></li>
+                    <span class="topBarMenu-separline"></span>
+                    <li><a class="topBarMenu-link" href="/tw/About">關於南亞科</a></li>
+                    <span class="topBarMenu-separline"></span>
+                    <li><a class="topBarMenu-link" href="https://www.nanya.com/ESG">企業永續ESG</a></li>
+                    <span class="topBarMenu-separline"></span>
+                    <li><a class="topBarMenu-link topBarMenu-link_last" href="/tw/Jobs">人才招募</a></li>
+                </nav>
+            </div>
+            <div class="col-xs-12">
+                <nav class="logoMenu row navbar navbar-default">
+                    <div class="col-xs-12">
+                        <script>
+                            //parseUri 1.2(套件): Split URLs in JavaScript
+                            function parseUri(str) {
+                                var o = parseUri.options,
+                                    m = o.parser[o.strictMode ? "strict" : "loose"].exec(str),
+                                    uri = {},
+                                    i = 14;
+
+                                while (i--) uri[o.key[i]] = m[i] || "";
+
+                                uri[o.q.name] = {};
+                                uri[o.key[12]].replace(o.q.parser, function ($0, $1, $2) {
+                                    if ($1) uri[o.q.name][$1] = $2;
+                                });
+
+                                return uri;
+                            };
+
+                            //parseUri 1.2(套件)
+                            parseUri.options = {
+                                strictMode: false,
+                                key: ["source", "protocol", "authority", "userInfo", "user", "password", "host", "port", "relative", "path", "directory", "file", "query", "anchor"],
+                                q: {
+                                    name: "queryKey",
+                                    parser: /(?:^|&)([^&=]*)=?([^&]*)/g
+                                },
+                                parser: {
+                                    strict: /^(?:([^:\/?#]+):)?(?:\/\/((?:(([^:@]*)(?::([^:@]*))?)?@)?([^:\/?#]*)(?::(\d*))?))?((((?:[^?#\/]*\/)*)([^?#]*))(?:\?([^#]*))?(?:#(.*))?)/,
+                                    loose: /^(?:(?![^:@]+:[^:@\/]*@)([^:\/?#.]+):)?(?:\/\/)?((?:(([^:@]*)(?::([^:@]*))?)?@)?([^:\/?#]*)(?::(\d*))?)(((\/(?:[^?#](?![^?#\/]*\.[^?#\/.]+(?:[?#]|$)))*\/?)?([^?#\/]*))(?:\?([^#]*))?(?:#(.*))?)/
+                                }
+                            };
+                            
+                            function search() {
+                                //[白箱弱點修正](修正前)
+                                //var param = $("#txt搜尋Keyword").val().replace(/</g, "").replace(/>/g, "");
+                                //location.href = "/tw/Page/88?q=" + encodeURI(param);
+
+                                //[白箱弱點修正](修正後)
+                                var param = $("#txt搜尋Keyword").val(); 
+
+                                //解法一(解法佳，但IE 11不支援，因URL物件是HTML5的物件)
+                                //var oUrl = new URL("/tw/Page/88?q=" + param, window.location.origin);
+                                //location.href = oUrl.href;
+
+                                //解法二(實作URL解析的方法，IE可支援，不依賴Browser皆可運作)
+                                location.href = parseUri("/tw/Page/88?q=" + param).relative;
+                            }
+
+                            function Mobile搜尋() {                                
+                                //[白箱弱點修正](修正前)
+                                //var param = $("#txtMobile搜尋").val().replace(/</g, "").replace(/>/g, "");
+                                //location.href = "/tw/Page/88?q=" + encodeURI(param);
+
+                                //[白箱弱點修正](修正後)
+                                var param = $("#txtMobile搜尋").val();
+
+                                //解法一(解法佳，但IE 11不支援，因URL物件是HTML5的物件)
+                                //var oUrl = new URL("/tw/Page/88?q=" + param, window.location.origin);
+                                //location.href = oUrl.href;
+
+                                //解法二(實作URL解析的方法，IE可支援，不依賴Browser皆可運作)
+                                location.href = parseUri("/tw/Page/88?q=" + param).relative;
+                            }   
+                        </script>
+
+                        <!-- Brand and toggle get grouped for better mobile display -->
+                        <div class="navbar-header">
+                            <button type="button" id="moblieTopMenu" class="navbar-toggle">
+                                <span class="icon-bar"></span>
+                                <span class="icon-bar"></span>
+                                <span class="icon-bar"></span>
+                            </button>
+                            <button type="button" id="mobile搜尋" class="btn btn_icon visible-xs-block" data-toggle="modal" data-target="#search">
+                                <svg version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" width="20px" height="20px" viewBox="0 0 24.343 24.342" enable-background="new 0 0 24.343 24.342" xml:space="preserve">
+                                <g>
+                                <line fill="none" stroke="#00afd4" stroke-width="3" x1="19.395" y1="19.393" x2="23.282" y2="23.281" />
+                                <circle fill="none" stroke="#00afd4" stroke-width="1.5" stroke-miterlimit="10" cx="11.671" cy="11.671" r="10.921" />
+    								</g>
+    							</svg>
+                            </button>
+                            <!--20191004(Lydia):登入功能作廢-->
+                            <!--<button type="button" id="mobileSignIn" class="btn btn_icon visible-xs-block" data-toggle="modal" data-target="#signIn"  onclick="return CheckLogout();">
+    							<svg version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" width="20px" height="20px" viewBox="0 0 24.838 24.54" enable-background="new 0 0 24.838 24.54" xml:space="preserve">
+    								<g>
+    									<g>
+    										<circle fill="none" stroke="#00afd4" stroke-width="1.5" stroke-miterlimit="10" cx="12.419" cy="7.035" r="6.284"/>
+    										<g>
+    											<path fill="none" stroke="#00afd4" stroke-width="1.5" stroke-miterlimit="10" d="M0.75,24.54c0,0,0-1.717,0-3.815
+    												s1.8-3.815,4-3.815h15.338c2.2,0,4,1.717,4,3.815s0,3.815,0,3.815"/>
+    										</g>
+    									</g>
+    								</g>
+    							</svg>
+                            </button>-->
+                            <a class="navbar-brand" href="/tw/"><img class="logoMenu-img" src="/Content/Template/img/layout/logo_nanya.png"></a>
+                        </div>
+                        <!-- Collect the nav links, forms, and other content for toggling -->
+                        <div class="collapse navbar-collapse">
+                            <ul class="nav navbar-nav nav-pills">
+
+                                <li class="logoMenu-list">
+                                    <a class="logoMenu-link1" href="/tw/Product/">產品</a>
+                                    <ul class="logoMenu-wrap2">
+                                        <!--TopProductCatalog S-->
+                                        <li>
+                                            <a href="#">標準型DRAM </a>
+                                            <ul class="logoMenu-wrap3">
+                                                
+                                                <li><a href="/tw/Product/List/450/2478">DDR5</a></li>
+
+                                                <li><a href="/tw/Product/List/450/2264">DDR4</a></li>
+
+                                                <li><a href="/tw/Product/List/450/2249">DDR3</a></li>
+
+                                                <li><a href="/tw/Product/List/450/7591">DDR3L</a></li>
+
+                                                <li><a href="/tw/Product/List/450/2250">DDR2</a></li>
+
+                                                <!--TopProdcutType S--><!--TopProdcutType E-->
+                                            </ul>
+                                        </li>
+                                        
+                                        <li>
+                                            <a href="#">低功率行動DRAM</a>
+                                            <ul class="logoMenu-wrap3">
+                                                
+                                                <li><a href="/tw/Product/List/547/6587">LPDDR5/5X</a></li>
+
+                                                <li><a href="/tw/Product/List/547/6586">LPDDR4/4X</a></li>
+
+                                                <li><a href="/tw/Product/List/547/2251">LPDDR3</a></li>
+
+                                                <li><a href="/tw/Product/List/547/2252">LPDDR2</a></li>
+
+                                                <!--TopProdcutType S--><!--TopProdcutType E-->
+                                            </ul>
+                                        </li>
+                                        
+                                        <li>
+                                            <a href="#">良裸晶KGD</a>
+                                            <ul class="logoMenu-wrap3">
+                                                
+                                                <li><a href="/tw/Product/List/452/2264">DDR4</a></li>
+
+                                                <li><a href="/tw/Product/List/452/2249">DDR3</a></li>
+
+                                                <li><a href="/tw/Product/List/452/2250">DDR2</a></li>
+
+                                                <li><a href="/tw/Product/List/452/6587">LPDDR5/5X</a></li>
+
+                                                <li><a href="/tw/Product/List/452/6586">LPDDR4/4X</a></li>
+
+                                                <li><a href="/tw/Product/List/452/2251">LPDDR3</a></li>
+
+                                                <li><a href="/tw/Product/List/452/2252">LPDDR2</a></li>
+
+                                                <!--TopProdcutType S--><!--TopProdcutType E-->
+                                            </ul>
+                                        </li>
+                                        
+                                        <li>
+                                            <a href="#">多晶片封裝</a>
+                                            <ul class="logoMenu-wrap3">
+                                                
+                                                <li><a href="/tw/Product/List/2466/2360">MCP LPDDR2</a></li>
+
+                                                <li><a href="/tw/Product/List/2466/2257">MCP LPDDR4X</a></li>
+
+                                                <li><a href="/tw/Product/List/2466/2411">eMCP LPDDR3</a></li>
+
+                                                <li><a href="/tw/Product/List/2466/2255">eMCP LPDDR4X</a></li>
+
+                                                <li><a href="/tw/Product/List/2466/7647">uMCP LPDDR4X</a></li>
+
+                                                <!--TopProdcutType S--><!--TopProdcutType E-->
+                                            </ul>
+                                        </li>
+                                        
+                                        <li>
+                                            <a href="#">模組DRAM</a>
+                                            <ul class="logoMenu-wrap3">
+                                                
+                                                <li><a href="/tw/Product/List/2418/7611">SODIMM</a></li>
+
+                                                <li><a href="/tw/Product/List/2418/7627">CSODIMM</a></li>
+
+                                                <li><a href="/tw/Product/List/2418/7612">UDIMM</a></li>
+
+                                                <li><a href="/tw/Product/List/2418/7628">CUDIMM</a></li>
+
+                                                <li><a href="/tw/Product/List/2418/7610">RDIMM</a></li>
+
+                                                <li><a href="/tw/Product/List/2418/7644">LPCAMM2</a></li>
+
+                                                <!--TopProdcutType S--><!--TopProdcutType E-->
+                                            </ul>
+                                        </li>
+                                        
+                                        <li>
+                                            <a href="#">Elixir 品牌</a>
+                                            <ul class="logoMenu-wrap3">
+                                                
+                                                <li><a href="/tw/Product/List/5574/2264">DDR4</a></li>
+
+                                                <li><a href="/tw/Product/List/5574/2249">DDR3</a></li>
+
+                                                <li><a href="/tw/Product/List/5574/7591">DDR3L</a></li>
+
+                                                <!--TopProdcutType S--><!--TopProdcutType E-->
+                                            </ul>
+                                        </li>
+                                        <!--TopProductCatalog E-->
+                                    </ul>
+                                </li>
+
+                                <li class="logoMenu-list">
+    								<a class="logoMenu-link1" href="/tw/Application">解決方案</a>
+                                    <ul class="logoMenu-wrap2">
+                                        <!--TopApplications S-->
+                                        <li><a href="/tw/Application/8/%e5%ae%b6%e7%94%a8%e5%bd%b1%e9%9f%b3%e5%a8%9b%e6%a8%82%e8%a8%ad%e5%82%99">家用影音娛樂設備</a></li>
+
+                                        <li><a href="/tw/Application/11/%e4%bc%81%e6%a5%ad%e8%88%87%e8%be%a6%e5%85%ac%e5%ae%a4">企業與辦公室</a></li>
+
+                                        <li><a href="/tw/Application/12/%e8%a1%8c%e5%8b%95%e8%88%87%e6%89%8b%e6%8c%81%e8%a3%9d%e7%bd%ae">行動與手持裝置</a></li>
+
+                                        <li><a href="/tw/Application/13/%e5%b7%a5%e6%a5%ad%e6%8e%a7%e5%88%b6%e8%a8%ad%e5%82%99">工業控制設備</a></li>
+
+                                        <li><a href="/tw/Application/14/%e8%bb%8a%e7%94%a8">車用</a></li>
+<!--TopApplications E-->
+                                    </ul>
+                                </li>
+
+                                <li class="logoMenu-list">
+                                    <a class="logoMenu-link1" href="/tw/Support">支援服務</a>
+                                    <ul class="logoMenu-wrap2">
+                                        <!--menu_Supportheader S-->
+                                        <li><a href="/tw/Support/50">產品編碼指南</a></li>
+
+                                        <li><a href="/tw/Support/63">綠色產品</a></li>
+
+                                        <li><a href="/tw/Support/64">客戶服務</a></li>
+
+                                        <li><a href="https://foundryservice.nanya.com/nfcss_iis/">代工服務</a></li>
+
+                                        <li><a href="/tw/Support/65">如何購買</a></li>
+
+                                        <li><a href="https://myntc.nanya.com/CDRM">技術資源</a></li>
+
+                                        <li><a href="/Files/2391">產品型錄</a></li>
+<!--menu_Supportheader E-->
+                                    </ul>
+                                </li>
+
+                            </ul>
+                            <ul class="nav navbar-nav navbar-right">
+
+                                <li class="dropdown">
+                                    <a href="#" class="dropdown-toggle">
+                                        <!--語言 S-->繁體中文<!--語言 E-->
+                                        <span class="dropdown-icon">
+                                            <svg version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" width="22px" height="22px" viewBox="0 0 26.514 26.514" enable-background="new 0 0 26.514 26.514" xml:space="preserve">
+                                            <g>
+                                            <circle fill="none" stroke="#00afd4" stroke-width="1.5" stroke-miterlimit="10" cx="13.257" cy="13.257" r="12.507" />
+
+    												
+                                            <ellipse fill="none" stroke="#00B7D5" stroke-width="1.5" stroke-miterlimit="10" cx="13.257" cy="13.257" rx="6.439" ry="12.507" />
+                                            <line fill="none" stroke="#00afd4" stroke-width="1.5" stroke-miterlimit="10" x1="0.75" y1="13.257" x2="25.764" y2="13.257" />
+                                            <line fill="none" stroke="#00afd4" stroke-width="1.5" stroke-miterlimit="10" x1="13.257" y1="25.764" x2="13.257" y2="0.75" />
+    											</g>
+    										</svg>
+                                        </span>
+                                    </a>
+                                    <ul class="dropdown-menu">
+                                        <li><a href="#" class="linken">English&nbsp;&nbsp;</a></li>
+                                        <li><a href="#" class="linktw">繁&#x9AD4;中文</a></li>
+                                        <li><a href="#" class="linkcn">简体中文</a></li>
+                                    </ul>
+                                </li>
+
+                                <!--20191004(Lydia):登入功能作廢-->
+                                <!--<li>
+                                    <a href="#" type="button" data-toggle="modal" data-target="#signIn" id="hlkLogin" onclick="return CheckLogout();">  -->
+                                        <!--IsLogout S-->
+                                        <!--<span id="spnCustomer">登入</span>-->
+                                        <!--IsLogout E-->
+                                        
+                                        <!--<span class="dropdown-icon">
+
+                                            <svg version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" width="22px" height="22px" viewBox="0 0 24.838 24.54" enable-background="new 0 0 24.838 24.54" xml:space="preserve">
+                                            <g>
+                                            <g>
+                                            <circle fill="none" stroke="#00afd4" stroke-width="1.5" stroke-miterlimit="10" cx="12.419" cy="7.035" r="6.284" />
+                                            <g>
+                                            <path fill="none" stroke="#00afd4" stroke-width="1.5" stroke-miterlimit="10" d="M0.75,24.54c0,0,0-1.717,0-3.815
+    															s1.8-3.815,4-3.815h15.338c2.2,0,4,1.717,4,3.815s0,3.815,0,3.815" />
+    													</g>
+    												</g>
+    											</g>
+    										</svg>
+                                        </span>
+                                    </a>
+                                </li>-->
+
+                                <li class="logoMenu-search">
+                                    <a href="#" id="logoMenu-searchToggle" class="hidden-xs logoMenu-searchToggle" data-toggle="dropdown">
+                                        <span class="dropdown-icon">
+                                            <svg version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" width="22px" height="22px" viewBox="0 0 24.343 24.342" enable-background="new 0 0 24.343 24.342" xml:space="preserve">
+                                            <g>
+                                            <line fill="none" stroke="#00afd4" stroke-width="3" x1="19.395" y1="19.393" x2="23.282" y2="23.281" />
+                                            <circle fill="none" stroke="#00afd4" stroke-width="1.5" stroke-miterlimit="10" cx="11.671" cy="11.671" r="10.921" />
+    											</g>
+    										</svg>
+                                        </span>
+                                    </a>
+                                    <div id="logoMenu-searchWrap" class="logoMenu-searchWrap">
+                                        <form class="form-inline">
+                                            <input type="text" class="form-control" placeholder="搜尋 NANYA.com" id="txt搜尋Keyword"><button class="btn btn_darkBlue" onclick="    search(); return false;">
+                                                <svg version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" width="22px" height="22px" viewBox="0 0 24.343 24.342" enable-background="new 0 0 24.343 24.342" xml:space="preserve">
+                                                <g>
+                                                <line fill="none" stroke="#00afd4" stroke-width="3" x1="19.395" y1="19.393" x2="23.282" y2="23.281" />
+                                                <circle fill="none" stroke="#00afd4" stroke-width="1.5" stroke-miterlimit="10" cx="11.671" cy="11.671" r="10.921" />
+    												</g>
+    											</svg>
+                                            </button>
+                                        </form>
+                                        <button type="button" class="close logoMenu-searchToggle"><span aria-hidden="true">&times;</span></button>
+                                    </div>
+                                </li>
+
+                            </ul>
+                        </div>
+                        <!-- /.collapse -->
+                    </div>
+                    <!-- /.logoMenu -->
+                </nav>
+            </div>
+        </div>
+    </header>
+<!-- end _header.html-->
+
+    <div class="content container-fluid">
+        
+        <div class="row">
+            <div class="banner col-xs-12">
+                <!--BgImg S-->
+                <style type="text/css">
+                    .banner-photo {
+                        background: url(/Upload/FixpageImages/2022081616351784.jpg) center no-repeat;
+                    }
+                </style>
+                <div class="banner-photo"></div>
+                <!--BgImg E-->
+                <div class="banner-underBar">
+                    <div class="container">
+                        <div class="row">
+                            <!--subtitle_Main S-->
+                            <p class="banner-title col-xs-12 col-sm-3">投資人關係</p>
+                            <!--subtitle_Main E-->
+                            <!--subtitle_sub S-->
+                            <p class="banner-subtitle hidden-xs col-sm-9">新聞稿</p>
+                            <!--subtitle_sub E-->
+                            <!-- start ir-subtitle -->
+                            <!-- end ir-subtitle -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="container">
+                <div class="row">
+                    <!--Left_container S-->
+                    <aside class="hidden-xs col-sm-3">
+                        <ul class="ir-aside">
+                            <!--left_menu S-->
+                            <!--無子連結 S-->
+                            <li><a class="ir-asideLink" href="/tw/IR/13">活動行事曆</a></li>
+                            <!--無子連結 E-->
+                            
+
+                            
+                            <!--有子連結 S-->
+                            <li class="ir-asideLink">
+                                財務資訊
+                                <ul class="ir-subUl">
+                                    <!--menu_sub S-->
+                                    <li><a class="ir-asideLink" href="/tw/IR/35">公司基本資料</a></li>
+
+                                    <li><a class="ir-asideLink" href="/tw/IR/36">每月營收</a></li>
+
+                                    <li><a class="ir-asideLink" href="/tw/IR/39">財務報告</a></li>
+
+                                    <li><a class="ir-asideLink" href="/tw/IR/42">公司年報</a></li>
+<!--menu_sub E-->
+                                </ul>
+                            </li>
+                            <!--有子連結 E-->
+
+                            
+                            <!--有子連結 S-->
+                            <li class="ir-asideLink">
+                                公司治理
+                                <ul class="ir-subUl">
+                                    <!--menu_sub S-->
+                                    <li><a class="ir-asideLink" href="/tw/IR/70">公司治理架構</a></li>
+
+                                    <li><a class="ir-asideLink" href="/tw/IR/44">董事會</a></li>
+
+                                    <li><a class="ir-asideLink" href="/tw/IR/74">委員會</a></li>
+
+                                    <li><a class="ir-asideLink" href="/tw/IR/75">內部控制</a></li>
+
+                                    <li><a class="ir-asideLink" href="/tw/IR/79">永續發展</a></li>
+
+                                    <li><a class="ir-asideLink" href="/tw/IR/80">誠信經營</a></li>
+
+                                    <li><a class="ir-asideLink" href="/tw/IR/40">重要內規</a></li>
+
+                                    <li><a class="ir-asideLink" href="/tw/IR/112">風險管理</a></li>
+
+                                    <li><a class="ir-asideLink" href="/tw/IR/111">智慧財產管理計畫</a></li>
+<!--menu_sub E-->
+                                </ul>
+                            </li>
+                            <!--有子連結 E-->
+
+                            
+                            <!--有子連結 S-->
+                            <li class="ir-asideLink">
+                                股東服務
+                                <ul class="ir-subUl">
+                                    <!--menu_sub S-->
+                                    <li><a class="ir-asideLink" href="/tw/IR/45">股東會議</a></li>
+
+                                    <li><a class="ir-asideLink" href="/tw/IR/81">分析師名單</a></li>
+<!--menu_sub E-->
+                                </ul>
+                            </li>
+                            <!--有子連結 E-->
+
+                            
+                            <!--有子連結 S-->
+                            <li class="ir-asideLink">
+                                新聞中心
+                                <ul class="ir-subUl">
+                                    <!--menu_sub S-->
+                                    <li><a class="ir-asideLink" href="/tw/IR/15">新聞資料</a></li>
+
+                                    <li><a class="ir-asideLink" href="/tw/IR/17">重要公告</a></li>
+<!--menu_sub E-->
+                                </ul>
+                            </li>
+                            <!--有子連結 E-->
+
+                            <!--無子連結 S-->
+                            <li><a class="ir-asideLink" href="/tw/IR/19">投資人聯絡</a></li>
+                            <!--無子連結 E-->
+                            
+
+                            <!--無子連結 S-->
+                            <li><a class="ir-asideLink" href="/tw/IR/71">電郵提示</a></li>
+                            <!--無子連結 E-->
+                            
+
+                            <!--無子連結 S-->
+                            <li><a class="ir-asideLink" href="/tw/IR/34">問答集</a></li>
+                            <!--無子連結 E-->
+                            
+<!--left_menu E-->
+                        </ul>
+                    </aside>
+                    <script>
+                        AddActive(".ir-subUl li a");
+                        AddActive("li.ir-asideLink a.ir-asideLink");
+                    </script>
+                    <!--Left_container E-->
+                    
+                    <!--Right_container S-->
+                    <section class="col-xs-12 col-sm-9">
+                        <div class="ir-wrap">
+                            <!--Fixpage_Content S--><p><!-- start ir-content -->
+<div class="ir-box visible-xs-block">&nbsp;</div>
+<!-- Press Release 內頁 -->
+
+<div class="ir-box">
+<p>2026/03/25</p>
+
+<h5 class="ir-title">南亞科技宣布Sandisk Technologies, Inc.參與私募認購</h5>
+
+<p>台北，2026年3月25日－南亞科技股份有限公司 (以下簡稱&quot;南亞科&quot;) 宣布Sandisk Technologies, Inc. (為Sandisk Corporation 100%持股之子公司) 認購南亞科私募普通股138,685千股，每股定價為新台幣223.9元。私募資金將用於投資先進記憶體製造之廠務與生產設備，以因應未來AI運算需求的成長。</p>
+</div>
+<!--Fixpage_Content E-->
+                            <!-- start ir-content -->
+                            <!-- end ir-content -->
+                        </div>
+                    </section>
+                    <!--Right_container E-->
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+
+                <div class="col-xs-12 col-sm-9 underLine footer-row1 footer-pathWrap">
+<!-- start footer-path -->
+    <a class="font_black pull-left" href="/tw/">首頁</a>
+                    
+                    <a class="font_black pull-left" href="/tw/IR">投資人關係</a>
+                    <!--FooterPath_detail S-->
+                    <a class="font_black pull-left" href="/tw/IR/15/%e6%96%b0%e8%81%9e%e7%a8%bf">新聞稿</a>
+                    <!--FooterPath_detail E-->
+
+<!-- end footer-pro-path -->
+
+<!-- end footer-path -->
+                </div>
+                <div class="col-xs-12 col-sm-3 underLine footer-row1">
+                    <a class="font_black pull-right" href="#">PAGE TOP <img class="topIcon" src="/Content/Template/img/icon/icon_up.svg" alt=""></a>
+                </div>
+
+<!-- start _footer.html-->
+    		<div class="modal-header modal-header_footer hidden">
+				<button type="button" id="moblieTopMenuClose" class="close">
+					<svg version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http:/www.w3.org/1999/xlink" x="0px" y="0px" width="20px" height="20px" viewBox="0 0 30 30" enable-background="new 0 0 30 30" xml:space="preserve">
+						<g>
+							<rect x="-5.529" y="14.315" transform="matrix(0.7071 -0.7071 0.7071 0.7071 -6.2129 15.0002)" fill="#00afd4" width="41.058" height="1.369"/>
+							<rect x="-5.529" y="14.316" transform="matrix(-0.7071 -0.7071 0.7071 -0.7071 14.9993 36.2136)" fill="#00afd4" width="41.059" height="1.368"/>
+						</g>
+					</svg>
+				</button>
+        		<h3 class="modal-title"></h3>
+        	</div>
+
+			<div class="col-xs-12">
+				<div class="row underLine">
+	        		<div class="col-xs-12 col-md-3 footer-logo">
+	        			<img src="/Content/Template/img/layout/logo_nanya_pic.svg">
+	        		</div>
+
+	        		<div class="col-xs-12 col-md-9">
+	        			<ul id="footerMenu" class="list-unstyled row underLine footer-row2">
+
+                            <li class="panel col-xs-12 col-sm-6 col-md-4">
+                                <a class="visible-xs-block list-arrow" data-toggle="collapse" data-parent="#footerMenu" href="#footerMenuOne">
+                                    <h5>產品</h5>
+                                </a>
+                                <h5 class="hidden-xs">產品</h5>
+                                <ul id="footerMenuOne" class="list-unstyled collapse">
+                                    <!--FootProductCatalog S-->
+                                    <li class="dropdown">
+                                        <a class="list-arrow" href="#" data-toggle="dropdown">標準型DRAM </a>
+                                        <ul class="dropdown-menu">
+                                            
+                                            <li><a href="/tw/Product/List/450/2478">DDR5</a></li>
+
+                                            <li><a href="/tw/Product/List/450/2264">DDR4</a></li>
+
+                                            <li><a href="/tw/Product/List/450/2249">DDR3</a></li>
+
+                                            <li><a href="/tw/Product/List/450/7591">DDR3L</a></li>
+
+                                            <li><a href="/tw/Product/List/450/2250">DDR2</a></li>
+
+                                            <!--FootProdcutType S--><!--FootProdcutType E-->
+                                        </ul>
+                                    </li>
+                                    
+                                    <li class="dropdown">
+                                        <a class="list-arrow" href="#" data-toggle="dropdown">低功率行動DRAM</a>
+                                        <ul class="dropdown-menu">
+                                            
+                                            <li><a href="/tw/Product/List/547/6587">LPDDR5/5X</a></li>
+
+                                            <li><a href="/tw/Product/List/547/6586">LPDDR4/4X</a></li>
+
+                                            <li><a href="/tw/Product/List/547/2251">LPDDR3</a></li>
+
+                                            <li><a href="/tw/Product/List/547/2252">LPDDR2</a></li>
+
+                                            <!--FootProdcutType S--><!--FootProdcutType E-->
+                                        </ul>
+                                    </li>
+                                    
+                                    <li class="dropdown">
+                                        <a class="list-arrow" href="#" data-toggle="dropdown">良裸晶KGD</a>
+                                        <ul class="dropdown-menu">
+                                            
+                                            <li><a href="/tw/Product/List/452/2264">DDR4</a></li>
+
+                                            <li><a href="/tw/Product/List/452/2249">DDR3</a></li>
+
+                                            <li><a href="/tw/Product/List/452/2250">DDR2</a></li>
+
+                                            <li><a href="/tw/Product/List/452/6587">LPDDR5/5X</a></li>
+
+                                            <li><a href="/tw/Product/List/452/6586">LPDDR4/4X</a></li>
+
+                                            <li><a href="/tw/Product/List/452/2251">LPDDR3</a></li>
+
+                                            <li><a href="/tw/Product/List/452/2252">LPDDR2</a></li>
+
+                                            <!--FootProdcutType S--><!--FootProdcutType E-->
+                                        </ul>
+                                    </li>
+                                    
+                                    <li class="dropdown">
+                                        <a class="list-arrow" href="#" data-toggle="dropdown">多晶片封裝</a>
+                                        <ul class="dropdown-menu">
+                                            
+                                            <li><a href="/tw/Product/List/2466/2360">MCP LPDDR2</a></li>
+
+                                            <li><a href="/tw/Product/List/2466/2257">MCP LPDDR4X</a></li>
+
+                                            <li><a href="/tw/Product/List/2466/2411">eMCP LPDDR3</a></li>
+
+                                            <li><a href="/tw/Product/List/2466/2255">eMCP LPDDR4X</a></li>
+
+                                            <li><a href="/tw/Product/List/2466/7647">uMCP LPDDR4X</a></li>
+
+                                            <!--FootProdcutType S--><!--FootProdcutType E-->
+                                        </ul>
+                                    </li>
+                                    
+                                    <li class="dropdown">
+                                        <a class="list-arrow" href="#" data-toggle="dropdown">模組DRAM</a>
+                                        <ul class="dropdown-menu">
+                                            
+                                            <li><a href="/tw/Product/List/2418/7611">SODIMM</a></li>
+
+                                            <li><a href="/tw/Product/List/2418/7627">CSODIMM</a></li>
+
+                                            <li><a href="/tw/Product/List/2418/7612">UDIMM</a></li>
+
+                                            <li><a href="/tw/Product/List/2418/7628">CUDIMM</a></li>
+
+                                            <li><a href="/tw/Product/List/2418/7610">RDIMM</a></li>
+
+                                            <li><a href="/tw/Product/List/2418/7644">LPCAMM2</a></li>
+
+                                            <!--FootProdcutType S--><!--FootProdcutType E-->
+                                        </ul>
+                                    </li>
+                                    
+                                    <li class="dropdown">
+                                        <a class="list-arrow" href="#" data-toggle="dropdown">Elixir 品牌</a>
+                                        <ul class="dropdown-menu">
+                                            
+                                            <li><a href="/tw/Product/List/5574/2264">DDR4</a></li>
+
+                                            <li><a href="/tw/Product/List/5574/2249">DDR3</a></li>
+
+                                            <li><a href="/tw/Product/List/5574/7591">DDR3L</a></li>
+
+                                            <!--FootProdcutType S--><!--FootProdcutType E-->
+                                        </ul>
+                                    </li>
+                                    <!--FootProductCatalog E-->
+                                </ul>
+                            </li>
+
+	        				<li class="panel col-xs-12 col-sm-6 col-md-3">
+                                <a class="visible-xs-block list-arrow" data-toggle="collapse" data-parent="#footerMenu" href="#footerMenuTwo">
+                                    <h5>解決方案</h5>
+                                </a>
+                                <h5 class="hidden-xs">解決方案</h5>
+                                <ul id="footerMenuTwo" class="list-unstyled collapse">
+                                    <!--menu_Application S-->
+                                    <li><a href="/tw/Application/8/%e5%ae%b6%e7%94%a8%e5%bd%b1%e9%9f%b3%e5%a8%9b%e6%a8%82%e8%a8%ad%e5%82%99">家用影音娛樂設備</a></li>
+
+                                    <li><a href="/tw/Application/11/%e4%bc%81%e6%a5%ad%e8%88%87%e8%be%a6%e5%85%ac%e5%ae%a4">企業與辦公室</a></li>
+
+                                    <li><a href="/tw/Application/12/%e8%a1%8c%e5%8b%95%e8%88%87%e6%89%8b%e6%8c%81%e8%a3%9d%e7%bd%ae">行動與手持裝置</a></li>
+
+                                    <li><a href="/tw/Application/13/%e5%b7%a5%e6%a5%ad%e6%8e%a7%e5%88%b6%e8%a8%ad%e5%82%99">工業控制設備</a></li>
+
+                                    <li><a href="/tw/Application/14/%e8%bb%8a%e7%94%a8">車用</a></li>
+<!--menu_Application E-->
+                                </ul>
+	        				</li>
+
+	        				<li class="underLine underLine_sm col-sm-12 visible-sm-block"></li>
+
+	        				<li class="panel col-xs-12 col-sm-6 col-md-5">
+                                <a class="visible-xs-block list-arrow" data-toggle="collapse" data-parent="#footerMenu" href="#footerMenuThree">
+                                    <h5>支援服務</h5>
+                                </a>
+                                <h5 class="hidden-xs">支援服務</h5>
+                                <ul id="footerMenuThree" class="list-unstyled collapse">
+                                    <!--menu_Support S-->
+                                    
+                                    <!--有子連結 S-->
+                                    <li class="dropdown">
+                                        <!--有下拉式dropdown -->
+                                        <a class="list-arrow" href="#" data-toggle="dropdown" aria-expanded="false">產品編碼指南</a>
+                                        <ul class="dropdown-menu">
+                                            <!--menu_sub S-->
+                                            <li><a href="/tw/Support/50">標準型DRAM</a></li>
+
+                                            <li><a href="/tw/Support/59">低功耗行動DRAM</a></li>
+
+                                            <li><a href="/tw/Support/61">良裸晶KGD</a></li>
+
+                                            <li><a href="/tw/Support/60">(e)MCP</a></li>
+
+                                            <li><a href="/tw/Support/114">模組DRAM</a></li>
+
+                                            <li><a href="/tw/Support/123">Elixir品牌</a></li>
+<!--menu_sub E-->
+                                        </ul>
+                                    </li>
+                                    <!--有子連結 E-->
+
+                                    <!--無子連結 S-->
+                                    <li><a href="/tw/Support/63">綠色產品</a></li>
+                                    <!--無子連結 E-->
+                                    
+
+                                    <!--無子連結 S-->
+                                    <li><a href="/tw/Support/64">客戶服務</a></li>
+                                    <!--無子連結 E-->
+                                    
+
+                                    <!--無子連結 S-->
+                                    <li><a href="https://foundryservice.nanya.com/nfcss_iis/">代工服務</a></li>
+                                    <!--無子連結 E-->
+                                    
+
+                                    <!--無子連結 S-->
+                                    <li><a href="/tw/Support/65">如何購買</a></li>
+                                    <!--無子連結 E-->
+                                    
+
+                                    <!--無子連結 S-->
+                                    <li><a href="https://myntc.nanya.com/CDRM">技術資源</a></li>
+                                    <!--無子連結 E-->
+                                    
+
+                                    <!--無子連結 S-->
+                                    <li><a href="/Files/2391">產品型錄</a></li>
+                                    <!--無子連結 E-->
+                                    
+<!--menu_Support E-->
+	        					</ul>
+	        				</li>
+
+	        				<li class="underLine underLine_sm col-md-12 hidden-xs hidden-sm"></li>
+
+	        				<li class="panel col-xs-12 col-sm-6 col-md-4">
+                                <a class="visible-xs-block list-arrow" data-toggle="collapse" data-parent="#footerMenu" href="#footerMenuFour">
+                                    <h5>投資人關係</h5>
+                                </a>
+                                <h5 class="hidden-xs">投資人關係</h5>
+                                <ul id="footerMenuFour" class="list-unstyled collapse">
+                                    <!--menu_IR S-->
+                                    <!--無子連結 S-->
+                                    <li><a href="/tw/IR/13">活動行事曆</a></li>
+                                    <!--無子連結 E-->
+                                    
+
+                                    
+                                    <!--有子連結 S-->
+                                    <li class="dropdown">
+                                        <!--有下拉式dropdown -->
+                                        <a class="list-arrow" href="#" data-toggle="dropdown" aria-expanded="false">財務資訊</a>
+                                        <ul class="dropdown-menu">
+                                            <!--menu_sub S-->
+                                            <li><a href="/tw/IR/35">公司基本資料</a></li>
+
+                                            <li><a href="/tw/IR/36">每月營收</a></li>
+
+                                            <li><a href="/tw/IR/39">財務報告</a></li>
+
+                                            <li><a href="/tw/IR/42">公司年報</a></li>
+<!--menu_sub E-->
+                                        </ul>
+                                    </li>
+                                    <!--有子連結 E-->
+
+                                    
+                                    <!--有子連結 S-->
+                                    <li class="dropdown">
+                                        <!--有下拉式dropdown -->
+                                        <a class="list-arrow" href="#" data-toggle="dropdown" aria-expanded="false">公司治理</a>
+                                        <ul class="dropdown-menu">
+                                            <!--menu_sub S-->
+                                            <li><a href="/tw/IR/70">公司治理架構</a></li>
+
+                                            <li><a href="/tw/IR/44">董事會</a></li>
+
+                                            <li><a href="/tw/IR/74">委員會</a></li>
+
+                                            <li><a href="/tw/IR/75">內部控制</a></li>
+
+                                            <li><a href="/tw/IR/79">永續發展</a></li>
+
+                                            <li><a href="/tw/IR/80">誠信經營</a></li>
+
+                                            <li><a href="/tw/IR/40">重要內規</a></li>
+
+                                            <li><a href="/tw/IR/112">風險管理</a></li>
+
+                                            <li><a href="/tw/IR/111">智慧財產管理計畫</a></li>
+<!--menu_sub E-->
+                                        </ul>
+                                    </li>
+                                    <!--有子連結 E-->
+
+                                    
+                                    <!--有子連結 S-->
+                                    <li class="dropdown">
+                                        <!--有下拉式dropdown -->
+                                        <a class="list-arrow" href="#" data-toggle="dropdown" aria-expanded="false">股東服務</a>
+                                        <ul class="dropdown-menu">
+                                            <!--menu_sub S-->
+                                            <li><a href="/tw/IR/45">股東會議</a></li>
+
+                                            <li><a href="/tw/IR/81">分析師名單</a></li>
+<!--menu_sub E-->
+                                        </ul>
+                                    </li>
+                                    <!--有子連結 E-->
+
+                                    
+                                    <!--有子連結 S-->
+                                    <li class="dropdown">
+                                        <!--有下拉式dropdown -->
+                                        <a class="list-arrow" href="#" data-toggle="dropdown" aria-expanded="false">新聞中心</a>
+                                        <ul class="dropdown-menu">
+                                            <!--menu_sub S-->
+                                            <li><a href="/tw/IR/15">新聞資料</a></li>
+
+                                            <li><a href="/tw/IR/17">重要公告</a></li>
+<!--menu_sub E-->
+                                        </ul>
+                                    </li>
+                                    <!--有子連結 E-->
+
+                                    <!--無子連結 S-->
+                                    <li><a href="/tw/IR/19">投資人聯絡</a></li>
+                                    <!--無子連結 E-->
+                                    
+
+                                    <!--無子連結 S-->
+                                    <li><a href="/tw/IR/71">電郵提示</a></li>
+                                    <!--無子連結 E-->
+                                    
+
+                                    <!--無子連結 S-->
+                                    <li><a href="/tw/IR/34">問答集</a></li>
+                                    <!--無子連結 E-->
+                                    
+<!--menu_IR E-->
+	        					</ul>
+	        				</li>
+
+	        				<li class="underLine underLine_sm col-sm-12 visible-sm-block"></li>
+
+	        				<li class="panel col-xs-12 col-sm-6 col-md-3">
+                                <a class="visible-xs-block list-arrow" data-toggle="collapse" data-parent="#footerMenu" href="#footerMenuFive">
+                                    <h5>關於南亞科</h5>
+                                </a>
+                                <h5 class="hidden-xs">關於南亞科</h5>
+                                <ul id="footerMenuFive" class="list-unstyled collapse">
+                                    <!--menu_About S-->
+                                    <li><a href="/tw/About/2/%e5%85%ac%e5%8f%b8%e7%b0%a1%e4%bb%8b">公司簡介</a></li>
+
+                                    <li><a href="/tw/About/27/%e5%85%ac%e5%8f%b8%e6%b2%bf%e9%9d%a9">公司沿革</a></li>
+
+                                    <li><a href="/tw/About/11/%e7%b6%93%e7%87%9f%e5%9c%98%e9%9a%8a">經營團隊</a></li>
+
+                                    <li><a href="/tw/About/28/%e4%bc%81%e6%a5%ad%e6%89%bf%e8%ab%be">企業承諾</a></li>
+
+                                    <li><a href="/tw/About/29/%e5%aa%92%e9%ab%94%e8%b3%87%e6%ba%90">媒體資源</a></li>
+
+                                    <li><a href="/tw/About/30/%e5%93%81%e8%b3%aa%e7%ae%a1%e7%90%86">品質管理</a></li>
+
+                                    <li><a href="/tw/About/125/%e5%ae%a2%e6%88%b6%e6%9c%8d%e5%8b%99%e6%94%bf%e7%ad%96">客戶服務政策</a></li>
+
+                                    <li><a href="/tw/About/31/%e9%8a%b7%e5%94%ae%e6%9c%8d%e5%8b%99%e6%93%9a%e9%bb%9e">銷售服務據點</a></li>
+
+                                    <li><a href="/tw/About/32/%e6%8e%88%e6%ac%8a%e7%b6%93%e9%8a%b7%e5%95%86">授權經銷商</a></li>
+
+                                    <li><a href="/tw/About/33/%e4%bb%a3%e7%90%86%e5%95%86">代理商</a></li>
+
+                                    <li><a href="/tw/About/7/%e8%81%af%e7%b5%a1%e6%88%91%e5%80%91">聯絡我們</a></li>
+<!--menu_About E-->
+	        					</ul>
+	        				</li>
+
+	        				<li class="panel col-xs-12 col-sm-6 col-md-5">
+                                <a class="visible-xs-block list-arrow" data-toggle="collapse" data-parent="#footerMenu" href="#footerMenuSix">
+                                    <h5>企業永續ESG</h5>
+                                </a>
+                                <h5 class="hidden-xs">企業永續ESG</h5>
+                                <ul id="footerMenuSix" class="list-unstyled collapse">
+                                    <!--menu_CSR S--><!--menu_CSR E-->
+                                    <li><a href="https://www.nanya.com/ESG">企業永續ESG專區</a></li>
+                                    <li><a href="https://www.nanya.com/ESG/tw/news_list">ESG最新消息</a></li>
+                                    <li class="dropdown">
+                                        <a class="list-arrow" href="#" data-toggle="dropdown" aria-expanded="false">永續企業</a>
+                                        <ul class="dropdown-menu">
+                                            <li><a href="https://www.nanya.com/ESG/tw/presidents_message">總經理的話</a></li>
+                                            <li><a href="https://www.nanya.com/ESG/tw/esg_organization">永續架構</a></li>
+                                            <li><a href="https://www.nanya.com/ESG/tw/commitment_to_sdgs">永續策略與影響力</a></li>
+                                            <li><a href="https://www.nanya.com/ESG/tw/materiality_analysis">利害關係人溝通</a></li>
+                                        </ul>
+                                    </li>
+                                    <li class="dropdown">
+                                        <a class="list-arrow" href="#" data-toggle="dropdown" aria-expanded="false">關注焦點</a>
+                                        <ul class="dropdown-menu">
+                                            <li><a href="https://www.nanya.com/ESG/tw/innovative_technology">創新</a></li>
+                                            <li><a href="https://www.nanya.com/ESG/tw/harmonious_workplace">人才</a></li>
+                                            <li><a href="https://www.nanya.com/ESG/tw/cleaner_production">綠色</a></li>
+                                            <li><a href="https://www.nanya.com/ESG/tw/responsible_procurement">責任採購</a></li>
+                                            <li><a href="https://www.nanya.com/ESG/tw/common_good">共榮社會</a></li>
+                                            <li><a href="https://www.nanya.com/ESG/tw/integrity_transparency">誠信透明</a></li>
+                                        </ul>
+                                    </li>
+                                    <li><a href="https://www.nanya.com/ESG/tw/csr_report">報告書與相關文件下載</a></li>
+	        					</ul>
+	        				</li>
+
+	        				<li class="panel col-xs-12 hidden-sm hidden-md hidden-lg">
+                                <a class="list-arrow" data-toggle="collapse" data-parent="#footerMenu" href="#footerMenuSeven">
+                                    <h5>人才招募</h5>
+                                </a>
+                                <ul id="footerMenuSeven" class="list-unstyled collapse">
+                                    <!--menu_Jobsm S-->
+                                    
+                                    <!--有子連結 S-->
+                                    <li class="dropdown">
+                                        <!--有下拉式dropdown -->
+                                        <a class="list-arrow" href="#" data-toggle="dropdown" aria-expanded="false">認識我們</a>
+                                        <ul class="dropdown-menu">
+                                            <!--menu_sub S-->
+                                            <li><a href="/tw/Jobs/47">南亞科生活</a></li>
+
+                                            <li><a href="/tw/Jobs/55">多元學習與發展</a></li>
+
+                                            <li><a href="/tw/Jobs/56">薪資福利</a></li>
+<!--menu_sub E-->
+                                        </ul>
+                                    </li>
+                                    <!--有子連結 E-->
+
+                                    
+                                    <!--有子連結 S-->
+                                    <li class="dropdown">
+                                        <!--有下拉式dropdown -->
+                                        <a class="list-arrow" href="#" data-toggle="dropdown" aria-expanded="false">加入南亞科</a>
+                                        <ul class="dropdown-menu">
+                                            <!--menu_sub S-->
+                                            <li><a href="/tw/Jobs/57">招募流程</a></li>
+
+                                            <li><a href="/tw/Jobs/58">校園招募</a></li>
+<!--menu_sub E-->
+                                        </ul>
+                                    </li>
+                                    <!--有子連結 E-->
+
+                                    
+                                    <!--有子連結 S-->
+                                    <li class="dropdown">
+                                        <!--有下拉式dropdown -->
+                                        <a class="list-arrow" href="#" data-toggle="dropdown" aria-expanded="false">Jobs in USA</a>
+                                        <ul class="dropdown-menu">
+                                            <!--menu_sub S-->
+                                            <li><a href="/tw/Jobs/118">Overview</a></li>
+
+                                            <li><a href="/tw/Jobs/121">Vermont Design Center</a></li>
+
+                                            <li><a href="/tw/Jobs/120">Texas Design Center</a></li>
+<!--menu_sub E-->
+                                        </ul>
+                                    </li>
+                                    <!--有子連結 E-->
+
+                                    <!--無子連結 S-->
+                                    <li><a href="/tw/Jobs/122">未來之星獎學金專區</a></li>
+                                    <!--無子連結 E-->
+                                    
+<!--menu_Jobsm E-->
+	        					</ul>
+	        				</li>
+
+	        			</ul>
+	        			<div class="row footer-row2 footer-row2_job">
+
+	        				<div class="hidden-xs col-sm-6 col-md-4">
+	        					<ul class="list-unstyled">
+	        						<li><h5>人才招募</h5></li>
+                                    <!--menu_Jobs S-->
+                                    
+                                    <!--有子連結 S-->
+                                    <li class="dropdown">
+                                        <!--有下拉式dropdown -->
+                                        <a class="" href="#" data-toggle="dropdown" aria-expanded="false">認識我們</a>
+                                        <ul class="dropdown-menu">
+                                            <!--menu_sub S-->
+                                            <li><a href="/tw/Jobs/47">南亞科生活</a></li>
+
+                                            <li><a href="/tw/Jobs/55">多元學習與發展</a></li>
+
+                                            <li><a href="/tw/Jobs/56">薪資福利</a></li>
+<!--menu_sub E-->
+                                        </ul>
+                                    </li>
+                                    <!--有子連結 E-->
+
+                                    
+                                    <!--有子連結 S-->
+                                    <li class="dropdown">
+                                        <!--有下拉式dropdown -->
+                                        <a class="" href="#" data-toggle="dropdown" aria-expanded="false">加入南亞科</a>
+                                        <ul class="dropdown-menu">
+                                            <!--menu_sub S-->
+                                            <li><a href="/tw/Jobs/57">招募流程</a></li>
+
+                                            <li><a href="/tw/Jobs/58">校園招募</a></li>
+<!--menu_sub E-->
+                                        </ul>
+                                    </li>
+                                    <!--有子連結 E-->
+
+                                    
+                                    <!--有子連結 S-->
+                                    <li class="dropdown">
+                                        <!--有下拉式dropdown -->
+                                        <a class="" href="#" data-toggle="dropdown" aria-expanded="false">Jobs in USA</a>
+                                        <ul class="dropdown-menu">
+                                            <!--menu_sub S-->
+                                            <li><a href="/tw/Jobs/118">Overview</a></li>
+
+                                            <li><a href="/tw/Jobs/121">Vermont Design Center</a></li>
+
+                                            <li><a href="/tw/Jobs/120">Texas Design Center</a></li>
+<!--menu_sub E-->
+                                        </ul>
+                                    </li>
+                                    <!--有子連結 E-->
+
+                                    <!--無子連結 S-->
+                                    <li><a href="/tw/Jobs/122">未來之星獎學金專區</a></li>
+                                    <!--無子連結 E-->
+                                    
+<!--menu_Jobs E-->
+	        					</ul>
+	        				</div>
+
+	        				<div class="col-xs-12 col-sm-6 col-md-5 col-md-offset-3">
+	        					<ul class="list-unstyled footer-langWrap">
+	        						<li class="footer-langTitle"><h5>語言</h5></li>
+	        						<li class="dropdown dropdown_lang">
+	                                    <a href="#" class="dropdown-toggle list-arrow list-arrow_lang" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false"><!--語言 S-->繁體中文<!--語言 E-->
+	                                    </a>
+                                        <ul class="dropdown-menu dropdown-menu_lang">
+                                            <li><a class="font_black linken" href="#">English&nbsp;&nbsp;</a></li>
+                                            <li><a class="font_black linktw" href="#">繁&#x9AD4;中文</a></li>
+                                            <li><a class="font_black linkcn" href="#">简体中文</a></li>
+                                        </ul>
+	                                </li>
+	        					</ul>
+	        				</div>
+
+	        			</div>
+	        		</div>
+
+	        	</div>
+	        </div>
+
+            <div class="col-xs-12 col-sm-4 footer-row3">
+                <!--修改單:2502052  20250225 Edit by Gema 自動更新copyRight年份 -->
+                <!--<p class="footer-copyRight">Copyright© 2017-2023 Nanya Technology. All rights reserved.</p><p>台塑企業 南亞科技提供。</p>-->
+                <p class="footer-copyRight" id="Copyright"></p><p>台塑企業 南亞科技提供。</p>
+            </div>
+
+			<div class="col-xs-12 col-sm-8 footer-row4">
+				<ul class="list-inline">
+					<li><a class="font_black" href="/tw/sitemap">網站索引</a></li>
+					<li class="footer-separline">|</li>
+                    <li><a class="font_black" href="/tw/Page/108">隱私權及cookie政策</a></li>
+                    <li class="footer-separline">|</li>
+                    <li><a class="font_black" href="/tw/Page/107">個人資料保護通知</a></li>
+                    <li class="footer-separline">|</li>
+					<li><a class="font_black" href="/tw/Page/54">網站使用條款</a></li>
+					<li class="footer-separline">|</li>
+                    <li><a class="font_black" href="/tw/Page/89">銷售條款</a></li>
+				</ul>
+			</div>
+
+    	</div>
+    </div>
+</footer>
+<!-- end _footer.html-->
+
+<!-- start _modal.html-->
+<div id="search" class="modal fade signIn" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+
+        	<div class="modal-header">
+        		<button type="button" class="close" data-dismiss="modal" aria-label="Close">
+					<svg version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http:/www.w3.org/1999/xlink" x="0px" y="0px" width="20px" height="20px" viewBox="0 0 30 30" enable-background="new 0 0 30 30" xml:space="preserve">
+						<g>
+							<rect x="-5.529" y="14.315" transform="matrix(0.7071 -0.7071 0.7071 0.7071 -6.2129 15.0002)" fill="#00afd4" width="41.058" height="1.369"/>
+							<rect x="-5.529" y="14.316" transform="matrix(-0.7071 -0.7071 0.7071 -0.7071 14.9993 36.2136)" fill="#00afd4" width="41.059" height="1.368"/>
+						</g>
+					</svg>
+        		</button>
+        		<h3 class="modal-title"></h3>
+        	</div>
+
+			<div class="form-group text-center">
+				<input type="text" class="form-control" placeholder="搜尋" id="txtMobile搜尋">
+				<button class="btn btn_searchIcon" onclick="Mobile搜尋(); return false;">
+					<svg version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" width="20px" height="20px" viewBox="0 0 24.343 24.342" enable-background="new 0 0 24.343 24.342" xml:space="preserve">
+						<g>
+							<line fill="none" stroke="#a0a0a0" stroke-width="3" x1="19.395" y1="19.393" x2="23.282" y2="23.281"/>
+							<circle fill="none" stroke="#a0a0a0" stroke-width="1.5" stroke-miterlimit="10" cx="11.671" cy="11.671" r="10.921"/>
+						</g>
+					</svg>
+				</button>
+			</div>
+
+        </div>
+    </div>
+</div>
+<!-- end _modal.html-->   
+
+<!--<div class="browser-notification">
+    <div class="wrapper">
+        <span>我瞭解</span>
+        <p>如果您使用IE11 (含)以下版本瀏覽器，建議您升級成 Edge 瀏覽器，或使用其他瀏覽器軟體 Google Chrome、Firefox，並搭配 1024 x 768 以上之螢幕解析度，以獲得最佳瀏覽體驗。本網站使用 cookies 以提昇您的使用體驗及統計網路流量相關資料。繼續使用本網站表示您同意我們使用 cookies。<br>我們的 <a href="https://www.nanya.com/tw/Page/108/%e9%9a%b1%e7%a7%81%e6%ac%8a%e5%8f%8aCookies%e6%94%bf%e7%ad%96" target="_blank">隱私及 Cookies 政策</a> 提供更多關於 cookies 使用及停用的相關資訊。</p>
+    </div>
+</div>-->
+
+    <script type="text/javascript">
+        (function () {
+            ////IE Alert
+            //var isIE = window.navigator.userAgent.indexOf('Trident/') > 0;
+            ////if (isIE) {
+            ////    document.querySelector(".browser-notification").classList.add('active');
+            ////}
+            
+            //if (!Cookies.get('browser_notification_ticket')) {
+            //    $('.browser-notification').addClass('active');
+
+            //                $('.browser-notification span').click(function () {
+            //        $(this).parents('.browser-notification').addClass('ttt').removeClass('active');
+            //        Cookies.set('browser_notification_ticket', 'confirmed', { expires: 365 }, { sameSite: 'lax' })
+            //    });
+            //}
+            
+            //mobile main menu
+    	    $('#moblieTopMenu').click(function() {
+    	    	$('body').toggleClass('showMobileMenu');
+                $('#mobile搜尋,#mobileSignIn,#moblieTopMenuClose').click(function() {
+                    $('body').removeClass('showMobileMenu');
+                })
+    	    })
+            //desktop search bar
+    	    $('.logoMenu-searchToggle').click(function() {
+    	    	$('#logoMenu-searchWrap').fadeToggle();
+            })
+            var date = new Date();
+            $('#Copyright').text('Copyright© 2017-' + date.getFullYear().toString() +' Nanya Technology. All rights reserved.');
+    	})();
+    </script>
+
+<!-- start javascript -->
+    <script type="text/javascript">
+        (function () {
+            //pro-level2 pro-level3 table scrollbar
+            $(window).on("load",function(){
+                $("#infoTable-container,.download-mobileWrap").mCustomScrollbar({
+                    axis:"x",
+                    scrollInertia:0,
+                    autoDraggerLength:false,
+                    scrollButtons:{ 
+                        enable: true,
+                        scrollSpeed:20,
+                        scrollAmount:10
+                    }
+                });
+            });
+        })();
+    </script>
+    <script>
+        var CustomerName = "";
+
+        $(function () {
+            var url = window.location.pathname + window.location.search;
+
+            if (url.toLowerCase().startsWith("/cn/")) {
+                $(".spnLang").html("简体中文");
+            }
+
+            if (url.length > 3) {
+                url = url.substr(3, url.length - 3);
+            }
+
+            $(".linken").attr("href", "/en" + url);
+            $(".linktw").attr("href", "/tw" + url);
+            $(".linkcn").attr("href", "/cn" + url);
+
+            if (CustomerName != "") {
+                $("#spnCustomer").html("登出");
+            }
+        })
+                 
+        //Message 放在這裡, 以便翻譯.
+        var MessageId = '';
+        var Message = "";
+        if (MessageId == '1') {
+            Message = "驗證碼錯誤.";
+        }
+
+        if (MessageId == '2') {
+            Message = "@You have not registered any email alerts.@";
+        }
+
+        if (MessageId == '3') {
+            Message = "請選擇取消訂閱項目.";
+        }
+
+        if (MessageId == '4') {
+            Message = "訂閱審核不通過.";
+        }
+        
+        if (Message != "") {
+            $(document).ready(function () {
+                alert(Message);
+            });
+        }
+
+    </script>    
+<!-- end javascript -->
+    
+    <script type="text/javascript">
+        AdjPaddingBottom = false;
+    </script>
+
+</body>
+
+</html>

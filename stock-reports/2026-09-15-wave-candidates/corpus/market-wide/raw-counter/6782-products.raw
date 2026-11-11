@@ -1,0 +1,1039 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<!--en-->
+
+<head>
+<!-- Google tag (gtag.js) --> <script async src="https://www.googletagmanager.com/gtag/js?id=G-QC3TS5YY5C" integrity="sha384-Tgz9q3BSp4GFGaJoV8+9hGmQsb9xY2erO4H3kE4FdvHb0TpYo1HZeHPi++eKJ8N5" crossorigin="anonymous"></script><script> window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'G-QC3TS5YY5C'); 
+let scrollPercent = 0; // 預設捲動百分比
+ scroll_fn = function(){
+  let scrollY = window.scrollY;  // 取得捲動高度
+  let htmlElement = document.documentElement; // 取得 document 高度
+  let bodyElement = document.body;            // 取得 body 高度
+  let windowHeight = window.innerHeight;      // 瀏覽器視窗高度
+  // 取出由 document 和 body 最高的數值，作為頁面實際高度
+  let pageHeight = Math.max(
+      htmlElement.clientHeight, htmlElement.scrollHeight, htmlElement.offsetHeight,
+      bodyElement.scrollHeight, bodyElement.offsetHeight
+   );
+  scrollPercent = ~~(Math.round(scrollY/(pageHeight-windowHeight)*10000))/100; // 計算捲動百分比
+  console.log(`${scrollPercent}%`);
+}
+document.addEventListener('scroll',scroll_fn); // 監聽捲動事件
+
+// 定義捲動到 25% 的函式
+     scroll_25 = function(){
+     if(scrollPercent>=25){
+     // 發送 scroll_action 事件
+     gtag('event', 'scroll_action',{
+      'page_height':'25%'
+     });
+    document.removeEventListener('scroll',scroll_25); // 移除監聽，避免重複發送
+  }
+}
+document.addEventListener('scroll',scroll_25); // 監聽捲動到 25% 的事件
+
+
+// 定義捲動到 50% 的函式
+scroll_50 = function(){
+  // 發送 scroll_action 事件
+  if(scrollPercent>=50){
+    gtag('event', 'scroll_action',{
+      'page_height':'50%'
+    });
+    document.removeEventListener('scroll',scroll_50); // 移除監聽，避免重複發送
+  }
+}
+document.addEventListener('scroll',scroll_50); // 監聽捲動到 50% 的事件
+
+// 定義捲動到 75% 的函式
+scroll_75 = function(){
+  // 發送 scroll_action 事件
+  if(scrollPercent>=75){
+    gtag('event', 'scroll_action',{
+      'page_height':'75%'
+    });
+    document.removeEventListener('scroll',scroll_75); // 移除監聽，避免重複發送
+    document.removeEventListener('scroll',scroll_fn); // 移除監聽，避免重複發送
+  }
+}
+document.addEventListener('scroll',scroll_75); // 監聽捲動到 75% 的事件
+</script>
+
+    <meta charset="utf-8" />
+    <title>視陽光學產品全覽</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5, user-scalable=1">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="description" content="視陽光學矽水膠隱形眼鏡產品全系列產品規格與資訊">
+    <meta name="keywords" content="隱形眼鏡, 視陽光學">
+    <link rel="stylesheet" type="text/css" href="../js/plugin/bootstrap/bootstrap.min.css">
+    <link rel="stylesheet" type="text/css" href="../js/plugin/wow/animate.min.css">
+    <link rel="stylesheet" type="text/css" href="../css/scss.css">
+    <link rel="icon" href="../images/favicon.ico" type="image/x-icon" />
+    <!-- apple-touch-icon -->
+    <link rel="apple-touch-icon" href="../images/touch_icon_60.jpg" />
+    <link rel="apple-touch-icon" sizes="76x76" href="../images/touch_icon_76.jpg" />
+    <link rel="apple-touch-icon" sizes="120x120" href="../images/touch_icon_120.jpg" />
+    <link rel="apple-touch-icon" sizes="152x152" href="../images/touch_icon_152.jpg" />
+    <!-- Open Graph meta tags -->
+    <meta property="og:title" content="視陽光學產品全覽">
+    <meta property="og:description" content="視陽光學全系列矽水膠產品線詳細資訊與使用手冊">
+    <meta property="og:image" content="https://www.viscovision.com.tw/images/meta og/products_list.png">
+    <meta property="og:url" content="https://www.viscovision.com.tw/">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="zh_TW">
+    <meta property="og:locale:alternate" content="en_US">
+    <meta property="og:site_name" content="視陽光學產品全覽">
+    <script>
+        if (navigator.userAgent.match('MSIE 10.0;')) {
+            window.location = "fallback.html";
+        }
+    </script>
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="mmenu">
+            <span></span>
+        </div>
+        <div class="logo">
+            <a href="index.html" title="首頁"><img src="../images/logo.png" alt=""></a>
+        </div>
+        <div class="text_right">
+            <div class="lang bold"><i class="icon-planet-earth"></i><span class=" h10">繁體中文</span><i class="h10 icon-down-open"></i>
+                <div class="lang_nav">
+                    <a href="products_list.html" title="">繁體中文</a>
+                    <a href="../en/products_list.html" title="">ENGLISH</a>
+                </div>
+            </div>
+            <div class="search_icon"><i class="icon-loupe"></i></div>
+        </div>
+    </header>
+    <div class="search_box">
+        <div class="in_box">
+            <span class="search_mmenu"></span>
+            <form role="search" method="get" id="searchform1" class="search-form" action="search.html">
+                <input type="hidden" name="cx" value="ea2c9a771c87225f2" />
+                <input type="text" name="q" size="31" placeholder="Google站內搜尋" value="" class="csetext">
+                <input type="submit" name="sa" value="搜尋" class="search_btn">
+                <span class="submit"></span>
+            </form>
+        </div>
+    </div>
+    <nav class="nav">
+        <div class="nav_box">
+            <div class="has_menu">
+                <a class="h8" href="javascript:;" title="關於視陽">關於視陽<i class="icon-down-open"></i></a>
+                <div class="submenu">
+                    <div>
+                        <a class="h9" href="about_management.html" title="願景與使命">願景與使命</a>
+                    </div>
+                    <div>
+                        <a class="h9" href="about_company.html" title="公司介紹">公司介紹</a>
+                    </div>
+                    <div>
+                        <a class="h9" href="about_history.html" title="公司發展">公司發展</a>
+                    </div>
+                </div>
+            </div>
+            <div>
+                <a class="h8" href="business_overview.html" title="事業概覽">事業概覽</a>
+            </div>
+            
+            <div class="has_menu">
+                <a class="h8" href="javascript:;" title="投資人專區">投資人專區<i class="icon-down-open"></i></a>
+                <div class="submenu">
+                    <div>
+                        <a class="h9" href="investors_company.html" title="公司治理">公司治理</a>
+                    </div>
+                    <div>
+                        <a class="h9" href="investors_finance.html" title="財務資訊">財務資訊</a>
+                    </div>
+                    <div>
+                        <a class="h9" href="investors_stock.html" title="股務資訊">股務資訊</a>
+                    </div>
+                </div>
+            </div>
+            <div class="has_menu">
+                <a class="h8" href="javascript:;" title="永續發展">永續發展<i class="icon-down-open"></i></a>
+                <div class="submenu">
+                    <div>
+                        <a class="h9" href="csr_principles.html" title="社會責任">社會責任</a>
+                    </div>
+                    <div>
+                        <a class="h9" href="csr_employee.html" title="利害關係人">利害關係人</a>
+                    </div>
+                    <div>
+                        <a class="h9" href="csr_risk.html" title="風險管理">風險管理</a>
+                    </div>
+                    <div>
+                        <a class="h9" href="csr_green.html" title="綠色營運">綠色營運</a>
+                    </div>
+                    <div>
+                        <a class="h9" href="csr_report.html" title="永續報告書">永續報告書</a>
+                    </div>                
+                </div>
+            </div>
+            <div class="has_menu">
+                <a class="h8" href="javascript:;" title="人力資源">人力資源<i class="icon-down-open"></i></a>
+                <div class="submenu">
+                    <div>
+                        <a class="h9" href="hr_welfare.html" title="員工福利">員工福利</a>
+                    </div>
+                    <div>
+                        <a class="h9" href="hr_recruit.html" title="人才招募">人才招募</a>
+                    </div>
+                </div>
+            </div>
+            <div>
+                <a class="h8" href="contact.html" title="聯絡我們">聯絡我們</a>
+            </div>
+            <div class="has_menu mob_lang">
+                <a class="h8" href="javascript:;" title="">選擇語系<i class="icon-down-open"></i></a>
+                <div class="submenu">
+                    <div>
+                        <a class="h9" href="products_list.html" title="">繁體中文</a>
+                    </div>
+                    <div>
+                        <a class="h9" href="../en/products_list.html" title="">ENGLISH</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+    <main class="main">
+        <div class="all_banner">
+            <img class="pc_box" src="../images/_temp/products/banner_products.jpg" alt="">
+            <img class="mob_box" src="../images/_temp/products/banner_products_m.jpg" alt="">
+            <div class="text_box">
+                <p class="h2_2 bold white wow fadeInDown">產品全覽</p>
+            </div>
+        </div>
+        <div class="breadcrumb">
+            <div class="container text_right pd_top_30 pd_btm_45">
+                <a class="h9" href="index.html" title="首頁">首頁</a>
+                <span class="h9"></span>
+                <p class="h9">事業概覽</p>
+                <span class="h9"></span>
+                <p class="h9">視光產品</p>
+                <span class="h9"></span>
+                <p class="h9">B2B事業</p>
+                <span class="h9"></span>
+                <p class="h9">產品全覽</p>
+            </div>
+        </div>
+        <div class="page_box">
+            <div class="container">
+                <div class="tabs_box wow fadeInUp" data-wow-delay=".5s">
+                    <ul class="tabs">
+                        <li class="active"><a class="h9" href="javascript:;" title="">產品全覽</a></li>
+                        <li><a class="h9" href="products_cer.html" title="">產品證照</a></li>
+                    </ul>
+                </div>
+                <div class="date_box pd_btm_200">
+                    <p class="page_title bold h3 pd_btm_20 mg_btm_20 black text_center wow fadeInUp" data-wow-delay="1s">產品全覽</p>
+                    <div class="wow fadeInUp" data-wow-delay="1.5s">
+                        <!--產品1-->
+                        <div class="products_box wow fadeInUp">
+                            <div class="products_top">
+                                <div class="row">
+                                    <div class="col-sm-3 img_box">
+                                        <div class="type_icon mob_box">
+                                            <span>日拋型</span><span>月拋型</span>
+                                        </div>
+                                        <div class="date_box mob_box">
+                                            <p class="h3 regular black">球面鏡</p>
+                                            <p class="h9 gary">矽水膠產品</p>
+                                        </div>
+                                        <img src="../images/_temp/products/products_01.png" alt="">
+                                    </div>
+                                    <div class="col-sm-9">
+                                        <div class="row">
+                                            <div class="type_icon pc_box">
+                                                <span>日拋型</span><span>月拋型</span>
+                                            </div>
+                                            <div class="date_box pc_box">
+                                                <p class="h3 regular black">球面鏡</p>
+                                                <p class="h9 gary">矽水膠產品</p>
+                                            </div>
+                                            <div class="four_box">
+                                                <div class="in_box">
+                                                    <div>
+                                                        <p class="h4_2 regular black">120 / 150</p>
+                                                        <p class="h9 black">透氧率</p>
+                                                    </div>
+                                                </div>
+                                                <div class="in_box">
+                                                    <div>
+                                                        <p class="h4_2 regular black">47</p>
+                                                        <p class="h9 black">含水率 (%)</p>
+                                                    </div>
+                                                </div>
+                                                <div class="in_box">
+                                                    <div>
+                                                        <p class="h4_2 regular black">0.5 / 0.6</p>
+                                                        <p class="h9 black">模數(MPa)</p>
+                                                    </div>
+                                                </div>
+                                                <div class="in_box">
+                                                    <div>
+                                                        <img src="../images/_temp/products/icon_01.png" alt="">
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <a class="products_nav" href="javascript:;" title="">
+                                                <p><span class="m_close">了解更多</span><span class="m_open">收合內容</span></p>
+                                                <span class="h12 link_icon"><i class="icon-right_icon"></i></span>
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="products_date">
+                                <ul class="table_nav">
+                                    <li class="left_scroll"></li>
+                                    <li class="right_scroll"></li>
+                                </ul>
+                                <div class="table_box mg_btm_40">
+                                    
+                                    <div class="slider_table has_bar">
+                                        <div class="pro-table-box bar_w">
+                                            <table class="table h9">
+                                                <thead>
+                                                    <tr>
+                                                        <td class="title">週期</td>
+                                                        <td class="scroll_width">日拋矽水膠</td>
+                                                        <td class="scroll_width">月拋矽水膠</td>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    <tr>
+                                                        <td class="title">透氧率</td>
+                                                        <td>120</td>
+                                                        <td>150</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="title">基弧 (mm)</td>
+                                                        <td>8.8</td>
+                                                        <td>8.7</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="title">直徑 (mm)</td>
+                                                        <td>14.1</td>
+                                                        <td>14.0</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="title">含水率</td>
+                                                        <td>47%</td>
+                                                        <td>47%</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="title">模數(MPa)</td>
+                                                        <td>0.5</td>
+                                                        <td>0.6</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="title">抗紫外線</td>
+                                                        <td>UVA / UVB 阻抗</td>
+                                                        <td>UVA / UVB 阻抗</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="title">度數範圍</td>
+                                                        <td>-10.00D to +8.00D<br>-0.25D to -6.00D (0.25D steps)<br>-6.50D to -10.00D (0.50D steps)<br>+0.25D to +6.00D (0.25D steps)<br>+6.50D to +8.00D (0.50D steps)</td>
+                                                        <td>-10.00D to +8.00D<br>-0.25D to -6.00D (0.25D steps)<br>-6.50D to -10.00D (0.50D steps)<br>+0.25D to +6.00D (0.25D steps)<br>+6.50D to +8.00D (0.50D steps)</td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                    <!--div class="bar">
+                                        <span class="bar_nav"></span>
+                                    </div-->
+                                </div>
+                            </div>
+                        </div>
+
+                        <!--產品1-->
+                        <div class="products_box wow fadeInUp">
+                            <div class="products_top">
+                                <div class="row">
+                                    <div class="col-sm-3 img_box">
+                                        <div class="type_icon mob_box">
+                                            <span>日拋型</span><span>月拋型</span>
+                                        </div>
+                                        <div class="date_box mob_box">
+                                            <p class="h3 regular black">漸進多焦點鏡片</p>
+                                            <p class="h9 gary">矽水膠產品</p>
+                                        </div>
+                                        <img src="../images/_temp/products/products_02.png" alt="">
+                                    </div>
+                                    <div class="col-sm-9">
+                                        <div class="row">
+                                            <div class="type_icon pc_box">
+                                                <span>日拋型</span><span>月拋型</span>
+                                            </div>
+                                            <div class="date_box pc_box">
+                                                <p class="h3 regular black">漸進多焦點鏡片</p>
+                                                <p class="h9 gary">矽水膠產品</p>
+                                            </div>
+                                            <div class="four_box">
+                                                <div class="in_box">
+                                                    <div>
+                                                        <p class="h4_2 regular black">120 / 150</p>
+                                                        <p class="h9 black">透氧率</p>
+                                                    </div>
+                                                </div>
+                                                <div class="in_box">
+                                                    <div>
+                                                        <p class="h4_2 regular black">47</p>
+                                                        <p class="h9 black">含水率 (%)</p>
+                                                    </div>
+                                                </div>
+                                                <div class="in_box">
+                                                    <div>
+                                                        <p class="h4_2 regular black">0.5 / 0.6</p>
+                                                        <p class="h9 black">模數(MPa)</p>
+                                                    </div>
+                                                </div>
+                                                <div class="in_box">
+                                                    <div>
+                                                        <img src="../images/_temp/products/icon_02.png" alt="">
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <a class="products_nav" href="javascript:;" title="">
+                                                <p><span class="m_close">了解更多</span><span class="m_open">收合內容</span></p>
+                                                <span class="h12 link_icon"><i class="icon-right_icon"></i></span>
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="products_date">
+                                <ul class="table_nav">
+                                    <li class="left_scroll"></li>
+                                    <li class="right_scroll"></li>
+                                </ul>
+                                <div class="table_box mg_btm_40">
+                                    
+                                    <div class="slider_table has_bar">
+                                        <div class="pro-table-box bar_w">
+                                            <table class="table h9">
+                                                <thead>
+                                                    <tr>
+                                                        <td class="title">週期</td>
+                                                        <td class="scroll_width">日拋多焦點矽水膠</td>
+                                                        <td class="scroll_width">月拋多焦點矽水膠</td>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    <tr>
+                                                        <td class="title">透氧率</td>
+                                                        <td>120</td>
+                                                        <td>150</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="title">基弧 (mm)</td>
+                                                        <td>8.6</td>
+                                                        <td>8.6</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="title">直徑 (mm)</td>
+                                                        <td>14.1</td>
+                                                        <td>14.0</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="title">含水率</td>
+                                                        <td>47%</td>
+                                                        <td>47%</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="title">模數(MPa)</td>
+                                                        <td>0.5</td>
+                                                        <td>0.6</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="title">老花度數</td>
+                                                        <td>LO (up to +1.25), MID (up to +2.00)</td>
+                                                        <td>LO (up to +1.25), MID (up to +2.00)</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="title">抗紫外線</td>
+                                                        <td>UVA / UVB 阻抗</td>
+                                                        <td>UVA / UVB 阻抗</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="title">度數範圍</td>
+                                                        <td>-10.00D to +8.00D<br>-0.25D to -6.00D (0.25D steps)<br>-6.50D to -10.00D (0.50D steps)<br>+0.25D to +6.00D (0.25D steps)<br>+6.50D to +8.00D (0.50D steps)</td>
+                                                        <td>-10.00D to +8.00D<br>-0.25D to -6.00D (0.25D steps)<br>-6.50D to -10.00D (0.50D steps)<br>+0.25D to +6.00D (0.25D steps)<br>+6.50D to +8.00D (0.50D steps)</td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                    <!--div class="bar">
+                                        <span class="bar_nav"></span>
+                                    </div-->
+                                </div>
+                            </div>
+                        </div>
+
+                        <!--產品1-->
+                        <div class="products_box wow fadeInUp">
+                            <div class="products_top">
+                                <div class="row">
+                                    <div class="col-sm-3 img_box">
+                                        <div class="type_icon mob_box">
+                                            <span>日拋型</span><span>月拋型</span>
+                                        </div>
+                                        <div class="date_box mob_box">
+                                            <p class="h3 regular black">散光鏡片</p>
+                                            <p class="h9 gary">矽水膠產品</p>
+                                        </div>
+                                        <img src="../images/_temp/products/products_03.png" alt="">
+                                    </div>
+                                    <div class="col-sm-9">
+                                        <div class="row">
+                                            <div class="type_icon pc_box">
+                                                <span>日拋型</span><span>月拋型</span>
+                                            </div>
+                                            <div class="date_box pc_box">
+                                                <p class="h3 regular black">散光鏡片</p>
+                                                <p class="h9 gary">矽水膠產品</p>
+                                            </div>
+                                            <div class="four_box">
+                                                <div class="in_box">
+                                                    <div>
+                                                        <p class="h4_2 regular black">120 / 150</p>
+                                                        <p class="h9 black">透氧率</p>
+                                                    </div>
+                                                </div>
+                                                <div class="in_box">
+                                                    <div>
+                                                        <p class="h4_2 regular black">47</p>
+                                                        <p class="h9 black">含水率 (%)</p>
+                                                    </div>
+                                                </div>
+                                                <div class="in_box">
+                                                    <div>
+                                                        <p class="h4_2 regular black">0.5 / 0.6</p>
+                                                        <p class="h9 black">模數(MPa)</p>
+                                                    </div>
+                                                </div>
+                                                <div class="in_box">
+                                                    <div>
+                                                        <img src="../images/_temp/products/icon_03.png" alt="">
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <a class="products_nav" href="javascript:;" title="">
+                                                <p><span class="m_close">了解更多</span><span class="m_open">收合內容</span></p>
+                                                <span class="h12 link_icon"><i class="icon-right_icon"></i></span>
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="products_date">
+                                <ul class="table_nav">
+                                    <li class="left_scroll"></li>
+                                    <li class="right_scroll"></li>
+                                </ul>
+                                <div class="table_box mg_btm_40">
+                                    
+                                    <div class="slider_table has_bar">
+                                        <div class="pro-table-box bar_w">
+                                            <table class="table h9">
+                                                <thead>
+                                                    <tr>
+                                                        <td class="title">週期</td>
+                                                        <td class="scroll_width">日拋散光矽水膠</td>
+                                                        <td class="scroll_width">月拋散光矽水膠</td>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    <tr>
+                                                        <td class="title">透氧率</td>
+                                                        <td>120</td>
+                                                        <td>150</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="title">基弧 (mm)</td>
+                                                        <td>8.7</td>
+                                                        <td>8.7</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="title">直徑 (mm)</td>
+                                                        <td>14.5</td>
+                                                        <td>14.5</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="title">含水率</td>
+                                                        <td>47%</td>
+                                                        <td>47%</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="title">模數(MPa)</td>
+                                                        <td>0.5</td>
+                                                        <td>0.6</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="title">散光</td>
+                                                        <td>-0.75, -1.25, -1.75, -2.25</td>
+                                                        <td>-0.75, -1.25, -1.75, -2.25</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="title">軸度</td>
+                                                        <td>10°, 80°, 90°, 100°, 170°, 180°</td>
+                                                        <td>10°, 80°, 90°, 100°, 170°, 180°</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="title">抗紫外線</td>
+                                                        <td>UVA / UVB 阻抗</td>
+                                                        <td>UVA / UVB 阻抗</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="title">度數範圍</td>
+                                                        <td>-8.00D to +6.00D<br>-0.25D to -6.00D (0.25D steps)<br>-6.50D to -8.00D (0.50D steps)<br>+0.25D to +6.00D (0.25D steps)</td>
+                                                        <td>-8.00D to +6.00D<br>-0.25D to -6.00D (0.25D steps)<br>-6.50D to -8.00D (0.50D steps)<br>+0.25D to +6.00D (0.25D steps)</td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                    <!--div class="bar">
+                                        <span class="bar_nav"></span>
+                                    </div-->
+                                </div>
+                            </div>
+                        </div>
+
+                        <!--產品1-->
+                        <div class="products_box wow fadeInUp">
+                            <div class="products_top">
+                                <div class="row">
+                                    <div class="col-sm-3 img_box">
+                                        <div class="type_icon mob_box">
+                                            <span>日拋型</span><span>月拋型</span>
+                                        </div>
+                                        <div class="date_box mob_box">
+                                            <p class="h3 regular black">彩色鏡片</p>
+                                            <p class="h9 gary">矽水膠產品</p>
+                                        </div>
+                                        <img src="../images/_temp/products/products_04.png" alt="">
+                                    </div>
+                                    <div class="col-sm-9">
+                                        <div class="row">
+                                            <div class="type_icon pc_box">
+                                                <span>日拋型</span><span>月拋型</span>
+                                            </div>
+                                            <div class="date_box pc_box">
+                                                <p class="h3 regular black">彩色鏡片</p>
+                                                <p class="h9 gary">矽水膠產品</p>
+                                            </div>
+                                            <div class="four_box">
+                                                <div class="in_box">
+                                                    <div>
+                                                        <p class="h4_2 regular black">120 / 150</p>
+                                                        <p class="h9 black">透氧率</p>
+                                                    </div>
+                                                </div>
+                                                <div class="in_box">
+                                                    <div>
+                                                        <p class="h4_2 regular black">47</p>
+                                                        <p class="h9 black">含水率 (%)</p>
+                                                    </div>
+                                                </div>
+                                                <div class="in_box">
+                                                    <div>
+                                                        <p class="h4_2 regular black">0.5 / 0.6</p>
+                                                        <p class="h9 black">模數(MPa)</p>
+                                                    </div>
+                                                </div>
+                                                <div class="in_box">
+                                                    <div>
+                                                        <img src="../images/_temp/products/icon_04.png" alt="">
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <a class="products_nav" href="javascript:;" title="">
+                                                <p><span class="m_close">了解更多</span><span class="m_open">收合內容</span></p>
+                                                <span class="h12 link_icon"><i class="icon-right_icon"></i></span>
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="products_date">
+                                <ul class="table_nav">
+                                    <li class="left_scroll"></li>
+                                    <li class="right_scroll"></li>
+                                </ul>
+                                <div class="table_box mg_btm_40">
+                                    
+                                    <div class="slider_table has_bar">
+                                        <div class="pro-table-box bar_w">
+                                            <table class="table h9">
+                                                <thead>
+                                                    <tr>
+                                                        <td class="title">週期</td>
+                                                        <td class="scroll_width">日拋放大片/變色片矽水膠</td>
+                                                        <td class="scroll_width">月拋放大片/變色片矽水膠</td>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    <tr>
+                                                        <td class="title">透氧率</td>
+                                                        <td>120</td>
+                                                        <td>150</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="title">基弧 (mm)</td>
+                                                        <td>8.8</td>
+                                                        <td>8.7</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="title">直徑 (mm)</td>
+                                                        <td>14.1</td>
+                                                        <td>14.0</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="title">含水率</td>
+                                                        <td>47%</td>
+                                                        <td>47%</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="title">模數(MPa)</td>
+                                                        <td>0.5</td>
+                                                        <td>0.6</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="title">抗紫外線</td>
+                                                        <td>UVA / UVB 阻抗</td>
+                                                        <td>UVA / UVB 阻抗</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="title">顏色</td>
+                                                        <td>Black, Brown, Blue, Green, Purple</td>
+                                                        <td>Black, Brown, Blue, Green, Purple</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="title">度數範圍</td>
+                                                        <td>-10.00D to +8.00D<br>-0.25D to -6.00D (0.25D steps)<br>-6.50D to -10.00D (0.50D steps)<br>+0.25D to +6.00D (0.25D steps)<br>+6.50D to +8.00D (0.50D steps)</td>
+                                                        <td>-10.00D to +8.00D<br>-0.25D to -6.00D (0.25D steps)<br>-6.50D to -10.00D (0.50D steps)<br>+0.25D to +6.00D (0.25D steps)<br>+6.50D to +8.00D (0.50D steps)</td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                    <!--div class="bar">
+                                        <span class="bar_nav"></span>
+                                    </div-->
+                                </div>
+                            </div>
+                        </div>
+
+                        <!--產品1-->
+                        <div class="products_box wow fadeInUp">
+                            <div class="products_top">
+                                <div class="row">
+                                    <div class="col-sm-3 img_box">
+                                        <div class="type_icon mob_box">
+                                            <span>日拋型</span><span>月拋型</span>
+                                        </div>
+                                        <div class="date_box mob_box">
+                                            <p class="h3 regular black">球面鏡</p>
+                                            <p class="h9 gary">水膠產品</p>
+                                        </div>
+                                        <img src="../images/_temp/products/products_05.png" alt="">
+                                    </div>
+                                    <div class="col-sm-9">
+                                        <div class="row">
+                                            <div class="type_icon pc_box">
+                                                <span>日拋型</span><span>月拋型</span>
+                                            </div>
+                                            <div class="date_box pc_box">
+                                                <p class="h3 regular black">球面鏡</p>
+                                                <p class="h9 gary">水膠產品</p>
+                                            </div>
+                                            <div class="four_box">
+                                                <div class="in_box">
+                                                    <div>
+                                                        <p class="h4_2 regular black">20</p>
+                                                        <p class="h9 black">透氧率</p>
+                                                    </div>
+                                                </div>
+                                                <div class="in_box">
+                                                    <div>
+                                                        <p class="h4_2 regular black">58 / 55</p>
+                                                        <p class="h9 black">含水率 (%)</p>
+                                                    </div>
+                                                </div>
+                                                <div class="in_box">
+                                                    <div>
+                                                        <p class="h4_2 regular black">0.3</p>
+                                                        <p class="h9 black">模數(MPa)</p>
+                                                    </div>
+                                                </div>
+                                                <div class="in_box">
+                                                    <div>
+                                                        <img src="../images/_temp/products/icon_05.png" alt="">
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <a class="products_nav" href="javascript:;" title="">
+                                                <p><span class="m_close">了解更多</span><span class="m_open">收合內容</span></p>
+                                                <span class="h12 link_icon"><i class="icon-right_icon"></i></span>
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="products_date">
+                                <ul class="table_nav">
+                                    <li class="left_scroll"></li>
+                                    <li class="right_scroll"></li>
+                                </ul>
+                                <div class="table_box mg_btm_40">
+                                    
+                                    <div class="slider_table has_bar">
+                                        <div class="pro-table-box bar_w">
+                                            <table class="table h9">
+                                                <thead>
+                                                    <tr>
+                                                        <td class="title">週期</td>
+                                                        <td class="scroll_width">日拋水膠</td>
+                                                        <td class="scroll_width">月拋水膠</td>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    <tr>
+                                                        <td class="title">透氧率</td>
+                                                        <td>20</td>
+                                                        <td>20</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="title">基弧 (mm)</td>
+                                                        <td>8.6</td>
+                                                        <td>8.6</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="title">直徑 (mm)</td>
+                                                        <td>14.2</td>
+                                                        <td>14.2</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="title">含水率</td>
+                                                        <td>58%</td>
+                                                        <td>55%</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="title">模數(MPa)</td>
+                                                        <td>0.3</td>
+                                                        <td>0.3</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="title">抗紫外線</td>
+                                                        <td>UVA / UVB 阻抗</td>
+                                                        <td>UVA / UVB 阻抗</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="title">度數範圍</td>
+                                                        <td>-10.00D to +8.00D<br>-0.25D to -6.00D (0.25D steps)<br>-6.50D to -10.00D (0.50D steps)<br>+0.25D to +6.00D (0.25D steps)<br>+6.50D to +8.00D (0.50D steps)</td>
+                                                        <td>-10.00D to +8.00D<br>-0.25D to -6.00D (0.25D steps)<br>-6.50D to -10.00D (0.50D steps)<br>+0.25D to +6.00D (0.25D steps)<br>+6.50D to +8.00D (0.50D steps)</td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                    <!--div class="bar">
+                                        <span class="bar_nav"></span>
+                                    </div-->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+    <footer class="footer pd_top_70 pd_btm_70">
+        <div class="container">
+            <div class="footer_top">
+                <div class="row inline-block">
+                    <div class="col-sm-4 col-md-3 footer_logo">
+                        <a href="index.html" title="首頁"><img src="../images/logo_w.png" alt=""></a>
+                    </div>
+                    <div class="col-sm-7 col-md-9 footer_nav">
+                        <div class="footer_nav_box">
+                            <div><a class="h9" href="about_company.html" title="關於視陽">關於視陽</a></div>
+                            <div><a class="h9" href="business_overview.html" title="事業概覽">事業概覽</a></div>
+                            <div><a class="h9" href="qc.html" title="品質認證">品質認證</a></div>
+                            <div><a class="h9" href="investors_company.html" title="投資人專區">投資人專區</a></div>
+                            <div><a class="h9" href="csr_principles.html" title="永續發展">永續發展</a></div>
+                            <div><a class="h9" href="hr_welfare.html" title="人力資源">人力資源</a></div>
+                            <div class="supplement"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="footer_bottom pd_top_80">
+                <div class="row inline-block v_top">
+                    <div class="footer_date col-sm-12 col-lg-9">
+                        <div>
+                            <div>
+                                <p class="title h9 medium mg_btm_20">地址</p>
+                                <p class="h9">33341 桃園市龜山區興業街1號</p>
+                            </div>
+                        </div>
+                        <div>
+                            <div>
+                                <p class="title h9 medium mg_btm_20">電話</p>
+                                <a class="h9" href="tel:88633596868" title="+886-3-359-6868">+886-3-359-6868</a>
+                            </div>
+                        </div>
+                        <div>
+                            <div>
+                                <p class="title h9 medium mg_btm_20">傳真</p>
+                                <p class="h9">+886-3-349-0202</p>
+                            </div>
+                        </div>
+                        <div>
+                            <div>
+                                <p class="title h9 medium mg_btm_20">電子信箱</p>
+                                <a class="h9" href="mailto:visco@viscovision.com.tw" title="visco@viscovision.com.tw">visco@viscovision.com.tw</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="footer_copyright col-sm-12 col-lg-3">
+                        <p class="h11">© Copyright by VISCO VISION INC. All Rights Reserved.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <div class="go_top"><img src="../images/go_top.png" alt=""></div>
+    <script src="../js/plugin/jquery-3.7.1.js"></script>
+    <script src="../js/plugin/wow/wow.min.js"></script>
+    <script src="../js/script.js"></script>
+    <script>
+        $(".products_nav").click(function() {
+            $(this).parentsUntil('.products_top').next('.products_date').slideDown();
+            setTimeout(function() {
+                table_rwd_2()
+                // table_rwd()
+            }, 100);
+            return false;
+        });
+
+        $(".products_nav").click(function() {
+            if ($(this).parents('.products_top').hasClass('open')) {
+                $('.products_date').stop().slideUp();
+                $('.products_top').stop().removeClass('open');
+
+            } else {
+                $('.products_date').stop().hide();
+                $('.products_top').stop().removeClass('open');
+                $(this).parents('.products_top').addClass('open').next('.products_date').slideDown();
+                // table_rwd()
+                setTimeout(function() {
+                    table_rwd_2()
+                    bar_rwd_2()
+                }, 100);
+            }
+            if ($(this).is(":visible")) {
+                var h_h = $('.header').outerHeight(),
+                    go_top = $(this).offset().top - h_h - 10;
+                $("html,body").animate({
+                    scrollTop: go_top
+                }, 500);
+            }
+        });
+
+
+        function bar_rwd_2() {
+            if ($('div').hasClass('has_bar')) {
+                $(".has_bar").each(function(i) {
+                    var window_w = $(this).outerWidth(),
+                        bar_w = $(this).find('.bar_w').outerWidth(),
+                        nav_w = window_w / bar_w * 100 + '%';
+                    var move_left = $(this).scrollLeft(),
+                        bar_move = move_left / bar_w * 100 + '%';
+                    $(this).next('.bar').children('.bar_nav').css('left', bar_move)
+
+                    if (bar_w > window_w) {
+                        $(this).next('.bar').show();
+                        $(this).parent('.table_box').prev('.table_nav').show();
+                    } else {
+                        $(this).next('.bar').hide();
+                        $(this).parent('.table_box').prev('.table_nav').hide();
+                    }
+                    $(this).next('.bar').children('.bar_nav').css('width', nav_w)
+                    $(this).scroll(function() {
+                        var move_left = $(this).scrollLeft(),
+                            bar_move = move_left / bar_w * 100 + '%';
+                        $(this).next('.bar').children('.bar_nav').css('left', bar_move)
+
+                    });
+                });
+            }
+        }
+
+        // function table_rwd() {
+        //     $(".slider_table").each(function(i) {
+        //         var table_html = $(this).html();
+        //         $(this).prev('.table_fix').html(table_html)
+        //     });
+        // }
+
+        function table_rwd_2() {
+            if (window.innerWidth < 768) {
+                $(".slider_table").each(function(i) {
+                    var box_w = $(this).outerWidth() - 120;
+                    $(this).find(".scroll_width").css('min-width', box_w);
+                });
+            } else {
+                $('.scroll_width').removeAttr("style");
+            }
+
+        }
+
+        $(window).on("load", function(e) {
+            // table_rwd()
+            table_rwd_2()
+        });
+        $(window).resize(function() {
+            setTimeout(function() {
+                table_rwd_2()
+                // table_rwd()
+            }, 100);
+        });
+
+        $('.right_scroll').click(function() {
+            var table_width = $(this).parent('ul').next('.table_box').children('.slider_table').width(),
+                table_group_width = $(this).parent('ul').next('.table_box').children('.slider_table').children('.pro-table-box').outerWidth(),
+                max_width = table_group_width - table_width;
+            var left_width = $(this).parent('ul').next('.table_box').children('.slider_table').scrollLeft(),
+                scroll_width = $(this).parent('ul').next('.table_box').children('.slider_table').find(".scroll_width").outerWidth()
+            if (left_width < max_width) {
+                var mov_w = left_width + scroll_width
+                $(this).parent('ul').next().find('.slider_table').stop().animate({
+                    scrollLeft: mov_w
+                }, 500);
+            }
+        });
+        $('.left_scroll').click(function() {
+            var left_width = $(this).parent('ul').next('.table_box').children('.slider_table').scrollLeft(),
+                scroll_width = $(this).parent('ul').next('.table_box').children('.slider_table').find(".scroll_width").outerWidth()
+            if (left_width > 0) {
+                var mov_w = left_width - scroll_width
+                $(this).parent('ul').next().find('.slider_table').stop().animate({
+                    scrollLeft: mov_w
+                }, 500);
+            }
+        });
+    </script>
+</body>
+
+</html>

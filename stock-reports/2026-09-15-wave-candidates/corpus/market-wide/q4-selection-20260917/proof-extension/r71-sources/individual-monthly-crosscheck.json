@@ -1,0 +1,214 @@
+{
+  "schema_version": 1,
+  "source_scope": "同一交易所、不同端點交叉核對；非獨立機構第二源",
+  "stocks": [
+    {
+      "code": "2376",
+      "name": "技嘉",
+      "market": "TWSE",
+      "endpoint_relation": "same exchange, different endpoint",
+      "checks": [
+        {
+          "date": "2026-05-27",
+          "close": 332.5,
+          "url": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?date=20260501&stockNo=2376&response=json",
+          "raw_sha256": "c6224abedc51f93588ff1dd53d23811f4bcb35bcfbf31d6137e1e978e8fd8281"
+        },
+        {
+          "date": "2026-05-28",
+          "close": 337.5,
+          "url": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?date=20260501&stockNo=2376&response=json",
+          "raw_sha256": "c6224abedc51f93588ff1dd53d23811f4bcb35bcfbf31d6137e1e978e8fd8281"
+        },
+        {
+          "date": "2026-09-18",
+          "close": 356.0,
+          "url": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?date=20260901&stockNo=2376&response=json",
+          "raw_sha256": "a54d78d97225785c6b255e3e7f8a9e7db6953358bf78244afda3b0b3f4f83240"
+        }
+      ]
+    },
+    {
+      "code": "3231",
+      "name": "緯創",
+      "market": "TWSE",
+      "endpoint_relation": "same exchange, different endpoint",
+      "checks": [
+        {
+          "date": "2026-05-27",
+          "close": 145.0,
+          "url": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?date=20260501&stockNo=3231&response=json",
+          "raw_sha256": "9d38906b235c67462c1d21c23d8aadbb8410f7e3652ea1e112099a039307c3ba"
+        },
+        {
+          "date": "2026-05-28",
+          "close": 144.5,
+          "url": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?date=20260501&stockNo=3231&response=json",
+          "raw_sha256": "9d38906b235c67462c1d21c23d8aadbb8410f7e3652ea1e112099a039307c3ba"
+        },
+        {
+          "date": "2026-09-18",
+          "close": 186.5,
+          "url": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?date=20260901&stockNo=3231&response=json",
+          "raw_sha256": "f99242f7bc1ad08de2d5005386a847034f424a6b07acdbaa208139baabd581c4"
+        }
+      ]
+    },
+    {
+      "code": "8086",
+      "name": "宏捷科",
+      "market": "TPEx",
+      "endpoint_relation": "same exchange, different endpoint",
+      "checks": [
+        {
+          "date": "2026-05-27",
+          "close": 173.5,
+          "url": "https://www.tpex.org.tw/www/zh-tw/afterTrading/tradingStock?code=8086&date=2026%2F05%2F01&response=json",
+          "raw_sha256": "4e395e4f51a556daa73ba2c1bf48bc6c4cb833ccf881df35dd4f699c5b49a107"
+        },
+        {
+          "date": "2026-05-28",
+          "close": 165.5,
+          "url": "https://www.tpex.org.tw/www/zh-tw/afterTrading/tradingStock?code=8086&date=2026%2F05%2F01&response=json",
+          "raw_sha256": "4e395e4f51a556daa73ba2c1bf48bc6c4cb833ccf881df35dd4f699c5b49a107"
+        },
+        {
+          "date": "2026-09-18",
+          "close": 111.0,
+          "url": "https://www.tpex.org.tw/www/zh-tw/afterTrading/tradingStock?code=8086&date=2026%2F09%2F01&response=json",
+          "raw_sha256": "565f6f90f0fce080e5a9c176a98b2a357325683a526805f8026a87625f7caa3c"
+        }
+      ]
+    },
+    {
+      "code": "2356",
+      "name": "英業達",
+      "market": "TWSE",
+      "endpoint_relation": "same exchange, different endpoint",
+      "checks": [
+        {
+          "date": "2026-05-27",
+          "close": 62.0,
+          "url": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?date=20260501&stockNo=2356&response=json",
+          "raw_sha256": "a96600e56a5d5108d7ed2de538cbb128d5fc134d9c104b798fb0b71dc5a05c12"
+        },
+        {
+          "date": "2026-05-28",
+          "close": 63.9,
+          "url": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?date=20260501&stockNo=2356&response=json",
+          "raw_sha256": "a96600e56a5d5108d7ed2de538cbb128d5fc134d9c104b798fb0b71dc5a05c12"
+        },
+        {
+          "date": "2026-09-18",
+          "close": 61.7,
+          "url": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?date=20260901&stockNo=2356&response=json",
+          "raw_sha256": "47a75f93784f93c2e2f7ddfb3a191d7334d2463f9c1968ce704986cf64ffa529"
+        }
+      ]
+    },
+    {
+      "code": "3324",
+      "name": "雙鴻",
+      "market": "TPEx",
+      "endpoint_relation": "same exchange, different endpoint",
+      "checks": [
+        {
+          "date": "2026-05-27",
+          "close": 1035.0,
+          "url": "https://www.tpex.org.tw/www/zh-tw/afterTrading/tradingStock?code=3324&date=2026%2F05%2F01&response=json",
+          "raw_sha256": "08eb9a4f5bf1028535fa7bf5050589d51e439cd07cbb0d62d73c3966fa0b0d2b"
+        },
+        {
+          "date": "2026-05-28",
+          "close": 1005.0,
+          "url": "https://www.tpex.org.tw/www/zh-tw/afterTrading/tradingStock?code=3324&date=2026%2F05%2F01&response=json",
+          "raw_sha256": "08eb9a4f5bf1028535fa7bf5050589d51e439cd07cbb0d62d73c3966fa0b0d2b"
+        },
+        {
+          "date": "2026-09-18",
+          "close": 1480.0,
+          "url": "https://www.tpex.org.tw/www/zh-tw/afterTrading/tradingStock?code=3324&date=2026%2F09%2F01&response=json",
+          "raw_sha256": "e65a4b3910abcda61c01dd3ecf6bbe5785824b662d1a9113d3abfdc1c5f72691"
+        }
+      ]
+    },
+    {
+      "code": "8210",
+      "name": "勤誠",
+      "market": "TWSE",
+      "endpoint_relation": "same exchange, different endpoint",
+      "checks": [
+        {
+          "date": "2026-05-27",
+          "close": 1395.0,
+          "url": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?date=20260501&stockNo=8210&response=json",
+          "raw_sha256": "5a7a59875015590c36ebae67930b311105615bee0da41e2a7b8b2aecf0d4c3ea"
+        },
+        {
+          "date": "2026-05-28",
+          "close": 1325.0,
+          "url": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?date=20260501&stockNo=8210&response=json",
+          "raw_sha256": "5a7a59875015590c36ebae67930b311105615bee0da41e2a7b8b2aecf0d4c3ea"
+        },
+        {
+          "date": "2026-09-18",
+          "close": 902.0,
+          "url": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?date=20260901&stockNo=8210&response=json",
+          "raw_sha256": "04c7a0f3546db5f15424c26bd54122646718a30ea2d89a2a34d3cbe0d5ba85cb"
+        }
+      ]
+    },
+    {
+      "code": "2451",
+      "name": "創見",
+      "market": "TWSE",
+      "endpoint_relation": "same exchange, different endpoint",
+      "checks": [
+        {
+          "date": "2026-05-27",
+          "close": 321.0,
+          "url": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?date=20260501&stockNo=2451&response=json",
+          "raw_sha256": "9b7b504bb10d78288b4ba02f07c0e0d5181f34d97aacc94703e1b01dddf8d48f"
+        },
+        {
+          "date": "2026-05-28",
+          "close": 322.0,
+          "url": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?date=20260501&stockNo=2451&response=json",
+          "raw_sha256": "9b7b504bb10d78288b4ba02f07c0e0d5181f34d97aacc94703e1b01dddf8d48f"
+        },
+        {
+          "date": "2026-09-18",
+          "close": 283.0,
+          "url": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?date=20260901&stockNo=2451&response=json",
+          "raw_sha256": "cc35d1805a44ca89ab0a21d11a744226609b52773eaa150b02408699b2e585c8"
+        }
+      ]
+    },
+    {
+      "code": "6446",
+      "name": "藥華藥",
+      "market": "TWSE",
+      "endpoint_relation": "same exchange, different endpoint",
+      "checks": [
+        {
+          "date": "2026-05-27",
+          "close": 877.0,
+          "url": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?date=20260501&stockNo=6446&response=json",
+          "raw_sha256": "2882180704223d39560272f20ad4c5286b30eb4167c5cd1095b587354eb1d7a6"
+        },
+        {
+          "date": "2026-05-28",
+          "close": 862.0,
+          "url": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?date=20260501&stockNo=6446&response=json",
+          "raw_sha256": "2882180704223d39560272f20ad4c5286b30eb4167c5cd1095b587354eb1d7a6"
+        },
+        {
+          "date": "2026-09-18",
+          "close": 1180.0,
+          "url": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?date=20260901&stockNo=6446&response=json",
+          "raw_sha256": "931a113a4a9d47956666a3d8427067c56524b5635890411c7bbfb20ca725dd37"
+        }
+      ]
+    }
+  ]
+}

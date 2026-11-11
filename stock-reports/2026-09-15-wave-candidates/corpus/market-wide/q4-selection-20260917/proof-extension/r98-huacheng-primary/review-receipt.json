@@ -1,0 +1,20 @@
+{
+  "status": "RESEARCH_RECONCILIATION_COMPLETED_NOT_PUBLISHED",
+  "claude_session": 58738,
+  "claude_exit_code": 0,
+  "review_before_root_edits_sha256": "0f5ccc8394f6b1993bb7ca3ff2d0549ec4557b60f9d4cc6c3ba1ef98d302baeb",
+  "review_sha256": "6ce087c87b95547127475de7a26a94bfff655c399f3c478a3e3debf1accfd299",
+  "root_corrections": [
+    "2025（114 年度盈餘，配股 1 元）",
+    "減數 6.52 又是舊股數口徑；同一條減法混兩種分母。",
+    "同時混用兩種分母，**應撤回**",
+    "只差員工酬勞轉股，可忽略",
+    "2026 會照同樣路徑走：2026Q3 財報（預計 2026-11 中）會把 2026Q1／Q2／H1 與 2025 各比較期全部改用 347,468,929 股。",
+    "這只影響展示欄位，不影響 `target`／`upside`",
+    "官方追溯後 2026H1 EPS 應 ≈ 5.93、2025 全年 ≈ 12.72；若不是，回頭查本檔 §2 的判定式。"
+  ],
+  "teaching_mutated": false,
+  "market_ranking_mutated": false,
+  "external_eps_adopted": false,
+  "remaining": "原券商加權股數、2027H1營運假設、公司EPS附註原件仍缺；不據此宣稱40%空間。"
+}

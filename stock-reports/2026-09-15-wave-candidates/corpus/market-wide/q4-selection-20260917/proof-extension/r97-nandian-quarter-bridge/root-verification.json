@@ -1,0 +1,20 @@
+{
+  "status": "TEXT_CORRECTED_AWAITING_FINAL_REVIEW",
+  "verified_at": "2026-09-20T11:35:39.506932+00:00",
+  "claude_process_completed": true,
+  "root_original_five_findings_corrected": true,
+  "remaining_findings": [],
+  "frozen_teaching_unchanged": true,
+  "files": {
+    "model.py": "265d93157626bd0c17e31d8653cb0d1fed8895320170472496d9565fe9a984fb",
+    "model.json": "cc52ca03206e5ffff297ca7331f58f4dfa6d07a1dda3a58c9cf11586bba4abe5",
+    "tables.md": "5770b316853ff5717d6652687266ed7f5ca5c11dea3e037fe5f03b54eda96d06",
+    "check.py": "ce0dc0c9675871ae92a94f67244f1937351449213883bb44ffa6a5a32b2f35c5",
+    "research.md": "93a1561fa463d7e0f28b805a64e2cd9fe4ca5011c7231f1727220b25825b80f0",
+    "story.md": "c73e9d4b2e497b83b6ebcf1ddfb3470f5b6755e43ace57fe1d678498e53cf467",
+    "README.md": "fd18e852ee86286b75ba3ebdac7f3c6bd9f06b9ac7ee4f9c88c1905b01b3353c",
+    "claude-response-to-root-review.md": "4871963c258797dddc24d372a206e3543f68dbc3502fddb4996770ddfe0aaa83",
+    "root-review.md": "6915cdb3cd04bc098affdb24162051a669ff3abb84141d28312731df8796382d"
+  },
+  "text_review_status": "pending"
+}

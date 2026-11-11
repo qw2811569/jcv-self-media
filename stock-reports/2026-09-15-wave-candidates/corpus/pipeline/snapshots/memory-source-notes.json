@@ -1,0 +1,83 @@
+{
+  "retrieved_on": "2026-09-15(Tue)",
+  "scope": "paraphrased source notes, not full archival copies",
+  "sources": [
+    {
+      "url": "https://www.trendforce.com/presscenter/news/20260914-13235.html",
+      "published": "2026-09-14(Mon)",
+      "notes": [
+        "高容量256Mb以上NOR預估2026H2平均價格續漲90–110%；128Mb以下預估2026Q4漲10–20%。",
+        "AI伺服器NOR用量約傳統伺服器3–5倍。",
+        "華邦製程移轉讓單片位元供給增加；兆易有效供給下半年漸恢復；旺宏新增產能優先NAND/eMMC。",
+        "以上是產業研究估計，不是華邦全公司ASP或EPS指引。"
+      ]
+    },
+    {
+      "url": "https://www.winbond.com/export/sites/winbond/about-winbond/investor/investor-conference/2Q26-investor-conference_EN_Final.pdf",
+      "published": "2026-08-06(Thu)",
+      "notes": [
+        "Q2營收59843百萬元、單季EPS5.40、H1 EPS7.65。",
+        "2026-06-30(Tue)BVPS36.67、45億股；2026-08-03(Mon)ECB全轉後預計47.2億股。",
+        "16nm顯著貢獻2027；CUBE與Si-Cap主要成長在2027之後。"
+      ]
+    },
+    {
+      "url": "https://www.winbond.com/hq/about-winbond/news-and-events/news/news00582.html?__locale=zh_TW",
+      "published": "2026-08-06(Thu)",
+      "notes": [
+        "Q2 CMS/Flash/Logic/Other營收占比53%/33%/13%/1%。",
+        "Flash不是全為NOR，高容量NOR占比未列。"
+      ]
+    },
+    {
+      "url": "https://www.nanya.com/en/IR/16/Press%20Release?IRId=13150",
+      "published": "2026-07-10(Fri)",
+      "notes": [
+        "Q2 EPS14.66、H1 EPS23.38、期末BVPS93.49；三者股數口徑不同。",
+        "Q2位元量持平、ASP季增60%以上；AI基礎建設/伺服器占H1營收逾20%。"
+      ]
+    },
+    {
+      "url": "https://cmnews.com.tw/article/cmoneyaicurator-0e5adeb8-ab73-11f1-a77f-b427841b5524",
+      "published": "2026-09-08(Tue)",
+      "notes": [
+        "國泰華邦評等摘要：2026 EPS25.85、營收2912億元、目標230；未列目標期與倍數。"
+      ]
+    },
+    {
+      "url": "https://news.cnyes.com/news/id/6600446",
+      "published": "2026-09-08(Tue)",
+      "notes": [
+        "華邦10人FactSet摘要：2026EPS中位25.37、2027中位50.05、目標233。",
+        "歷史EPS欄錯置疑似淨利，不採。"
+      ]
+    },
+    {
+      "url": "https://news.cnyes.com/news/print/6593373?embed=1",
+      "published": "2026-09-01(Tue)",
+      "notes": [
+        "南亞14人目標中位617.5、最高850、最低280；目標期未列。"
+      ]
+    }
+  ],
+  "calculation": {
+    "2344": {
+      "close": 160,
+      "targets_40_50": [
+        224,
+        240
+      ],
+      "target_230_upside_pct": 43.75,
+      "target_233_upside_pct": 45.625
+    },
+    "2408": {
+      "close": 473,
+      "targets_40_50": [
+        662.2,
+        709.5
+      ],
+      "target_617_5_upside_pct": 30.5497,
+      "target_650_upside_pct": 37.4207
+    }
+  }
+}

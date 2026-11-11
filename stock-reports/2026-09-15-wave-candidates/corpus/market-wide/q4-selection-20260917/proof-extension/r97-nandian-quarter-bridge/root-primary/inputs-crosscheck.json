@@ -1,0 +1,36 @@
+{
+  "source_sha256": "d91bd0cec85b1731002de5e63c5a40f70f4be9015e3e30cc333ca3cab64913b1",
+  "source_pages_pdf": [
+    5,
+    20,
+    21
+  ],
+  "units": "TWD thousand and thousand shares",
+  "shares": {
+    "basic_h1_thousand": 646166,
+    "basic_q2_thousand": 646166,
+    "diluted_h1_thousand": 646176,
+    "diluted_q2_thousand": 646173
+  },
+  "monthly_source_uncompressed_sha256": "51221770efe30191007ccb89cd741d3d75ca4de7ff8b67ab71abc5d5c88099d3",
+  "monthly_row": {
+    "出表日期": "1150915",
+    "資料年月": "11508",
+    "公司代號": "8046",
+    "公司名稱": "南電",
+    "產業別": "電子零組件業",
+    "營業收入-當月營收": "5352700",
+    "營業收入-上月營收": "5439751",
+    "營業收入-去年當月營收": "3807312",
+    "營業收入-上月比較增減(%)": "-1.6002754537845574",
+    "營業收入-去年同月增減(%)": "40.59000155490278",
+    "累計營業收入-當月累計營收": "35545167",
+    "累計營業收入-去年累計營收": "25468942",
+    "累計營業收入-前期比較增減(%)": "39.56279377447245",
+    "備註": "-"
+  },
+  "h1_plus_july_august_matches_ytd": true,
+  "q2_basic_diluted_eps_rounded": 3.5,
+  "h1_basic_diluted_eps_rounded": 5.53,
+  "forward_shares_assumption_required": true
+}

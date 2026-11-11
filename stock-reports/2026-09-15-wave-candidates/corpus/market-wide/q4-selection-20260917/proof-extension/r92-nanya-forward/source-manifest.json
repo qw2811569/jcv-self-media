@@ -1,0 +1,19 @@
+{
+  "status": "SOURCE_COLLECTION_NOT_RANKING_ADOPTION",
+  "information_cutoff": "2026-09-18(Fri)",
+  "retrieved_at": "2026-09-20T08:07:04.784877+00:00",
+  "sources": [
+    {
+      "file": "1303-monthly-revenue.html",
+      "url": "https://www.npc.com.tw/j2npc/zhtw/investor/Monthly%20Revenue",
+      "publication": "2026-09-09(Wed)",
+      "sha256": "112a0a0aff96dbde4fd81244a3f3e835c93834ca269dc4185436f025b0f4c8e8"
+    },
+    {
+      "file": "1303-202608-revenue.pdf",
+      "url": "https://www.npc.com.tw/npcfile/public/revenue/20260909160448540.pdf",
+      "publication": "2026-09-08(Tue)",
+      "sha256": "3874bc2261de2351cdf0d5e9fa438144cb35cd4179b7707f126b04e3587f257c"
+    }
+  ]
+}

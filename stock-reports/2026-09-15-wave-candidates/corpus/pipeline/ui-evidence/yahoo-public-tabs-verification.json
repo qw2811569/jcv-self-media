@@ -1,0 +1,37 @@
+[
+  {
+    "id": "eps-quarter",
+    "url": "https://tw.stock.yahoo.com/quote/6274.TWO/eps",
+    "chars": 2206,
+    "anchor": "單季每股盈餘",
+    "anchorFound": 1
+  },
+  {
+    "id": "eps-ttm",
+    "url": "https://tw.stock.yahoo.com/quote/6274.TWO/eps",
+    "chars": 2224,
+    "anchor": "年度/季別",
+    "anchorFound": 1
+  },
+  {
+    "id": "eps-annual",
+    "url": "https://tw.stock.yahoo.com/quote/6274.TWO/eps",
+    "chars": 1601,
+    "anchor": "年度每股盈餘",
+    "anchorFound": 1
+  },
+  {
+    "id": "revenue-month",
+    "url": "https://tw.stock.yahoo.com/quote/6274.TWO/revenue",
+    "chars": 5499,
+    "anchor": "年度/月份",
+    "anchorFound": 1
+  },
+  {
+    "id": "revenue-annual",
+    "url": "https://tw.stock.yahoo.com/quote/6274.TWO/revenue",
+    "chars": 1402,
+    "anchor": "30,340,235",
+    "anchorFound": 1
+  }
+]

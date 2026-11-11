@@ -1,0 +1,7 @@
+{
+  "url": "https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&date=20260601&stockNo=2330",
+  "retrieved_at": "2026-09-16T08:03:08.043390+00:00",
+  "sha256_received": "1f3d24c2d49921d29a723de582ef88f578c0b26fe69fb2f0866720d58341b813",
+  "sha256_stored_json": "a44128ce8b80e8edb6267a6e5e0496d0bd4befc119bc1f8996dbeabb62bd5e0b",
+  "received_bytes": 3179
+}

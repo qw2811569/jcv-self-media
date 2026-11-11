@@ -1,0 +1,247 @@
+{
+  "status": "PROPOSED_PENDING_Q4_REVIEW",
+  "hashes": {
+    "base": "0dfd655c6a76beda6b7391a02a92af4009280b3489fe3a16464f1c4c1250e7b3",
+    "evidence": "e58990d2185988c93aae187676e082555cc3cc1850dbf28fa5bd2ab826843547",
+    "kgiEvidence": "17fabcfe8dd06d06e510f151ce9005c90fe4e9f7d789f4d2bca999f96667fe19"
+  },
+  "nanya": {
+    "id": 19,
+    "direction": "塑化",
+    "representative": {
+      "code": "1303",
+      "name": "南亞"
+    },
+    "factors": {
+      "轉": {
+        "level": 1,
+        "reason": "電子材料營收占比升至52.7%，第二季產品升級、認證銷售及利益率已有改善。",
+        "sources": [
+          "https://www.npc.com.tw/npcfile/public/report/premat/20260910134353986.pdf#page=7"
+        ],
+        "evidencePeriod": "2026H1 / 2026Q2",
+        "note": "財報支持產品組合與獲利改變；沒有量化哪些新客戶、新品在Q4新增多少收入。"
+      },
+      "缺": {
+        "level": 0.5,
+        "reason": "公司描述材料市場供應緊，並揭露自身高利用率；未列南亞未交訂單與交期。",
+        "sources": [
+          "https://www.npc.com.tw/npcfile/public/report/premat/20260910134353986.pdf#page=7"
+        ],
+        "evidencePeriod": "2026Q2 retrospective / Q3 outlook",
+        "note": "市場缺口不等於南亞自身全產品售罄，也不等於南亞原料短缺必為利多。Q3展望不能延伸為Q4實績。"
+      },
+      "漲": {
+        "level": 1,
+        "reason": "公司稱調漲售價，但同時產品升級、銅價與利用率改變，未分拆同規格成交價。",
+        "sources": [
+          "https://www.npc.com.tw/npcfile/public/report/premat/20260910134353986.pdf#page=7"
+        ],
+        "evidencePeriod": "2026Q2 retrospective / Q3 outlook",
+        "note": "不能拿整體營收、毛利改善當成同規格漲價幅度，也不能說成本轉嫁全是新增利潤。"
+      },
+      "財": {
+        "level": 1,
+        "reason": "Q1營業利益37.42億元，Q2為113.57億元，符合相鄰單季本業改善。",
+        "sources": [
+          "https://www.npc.com.tw/npcfile/public/report/finreport/20260814172944001.pdf#page=6"
+        ],
+        "evidencePeriod": "2026Q1 versus 2026Q2",
+        "note": "EPS及歸母還受業外與非控制權益影響；不能把Q2本業或南亞科收益固定乘四。"
+      }
+    },
+    "valuation": {
+      "baseUpsidePct": null,
+      "basis": "同窗估值待補：電子材料四季量價、南亞科與其他轉投資收益、稅負及股數。",
+      "source": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-direction-evidence-matrix-20260918.json",
+      "comparable": false,
+      "multipleQuality": "missing",
+      "multipleSourceTier": "無可比倍數",
+      "sources": [
+        "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-direction-evidence-matrix-20260918.json"
+      ],
+      "priceDate": "2026-09-18(Fri)",
+      "originalBasis": "個人舊交易非本輪估值"
+    },
+    "catalyst": {
+      "event": true,
+      "dated": true,
+      "profitLink": false,
+      "reason": "公司列2026年10月離型膜兩套、軟質膠布預計投產；有事件與月份，新增獲利仍待量化。",
+      "sources": [
+        "https://www.npc.com.tw/npcfile/public/report/premat/20260910134353986.pdf#page=14"
+      ]
+    },
+    "headline": "電子材料升級、Q2獲利改善；10月離型膜與軟質膠布計畫投產。",
+    "evidence_depth": {
+      "scope": "Q4催化",
+      "status": "deep"
+    },
+    "score": 66,
+    "total": 66,
+    "max": 100,
+    "breakdown": {
+      "轉": 20,
+      "缺": 8,
+      "漲": 14,
+      "財": 10,
+      "valuation": 0,
+      "catalyst": 14
+    },
+    "deductions": [
+      {
+        "key": "缺",
+        "points": 8,
+        "reason": "公司描述材料市場供應緊，並揭露自身高利用率；未列南亞未交訂單與交期。"
+      },
+      {
+        "key": "valuation",
+        "points": 20,
+        "reason": "缺同窗估值"
+      },
+      {
+        "key": "catalyst.profitLink",
+        "points": 6,
+        "reason": "缺獲利傳導"
+      }
+    ],
+    "majorGaps": [
+      "缺同窗估值"
+    ],
+    "rank": 2
+  },
+  "kgi": {
+    "id": 16,
+    "direction": "金融",
+    "representative": {
+      "code": "2883",
+      "name": "凱基金"
+    },
+    "factors": {
+      "轉": {
+        "level": 0,
+        "reason": "未見具名Q4營運轉折",
+        "sources": [
+          "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-direction-evidence-matrix-20260918.json",
+          "docs/self-media/lecture/新手投資講座/課堂主稿.json"
+        ]
+      },
+      "缺": {
+        "level": 0,
+        "reason": "金融業不直接適用缺貨",
+        "sources": [
+          "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-direction-evidence-matrix-20260918.json",
+          "docs/self-media/lecture/新手投資講座/課堂主稿.json"
+        ]
+      },
+      "漲": {
+        "level": 0,
+        "reason": "未見具名價格改善",
+        "sources": [
+          "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-direction-evidence-matrix-20260918.json",
+          "docs/self-media/lecture/新手投資講座/課堂主稿.json"
+        ]
+      },
+      "財": {
+        "level": 1,
+        "reason": "淨收益235.66→384.54億元；本期淨利116.92→167.56億元",
+        "sources": [
+          "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/raw-new/kgi-h1-results.html",
+          "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/raw-new/twse-financial-holding-income.json",
+          "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-20-R76/research/raw/financial-qoq/mops-2883-2026Q1.big5.html",
+          "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-20-R76/research/raw/financial-qoq/mops-2883-2026Q2.big5.html"
+        ]
+      }
+    },
+    "valuation": {
+      "baseUpsidePct": 4.319464053251343,
+      "basis": "PB比較價：同業PB：112.50 ÷ 69.37 ≈ 1.6217倍；每股淨值25.28 × 1.6217 ≈ 41.00元；41.00 ÷ 2026-09-18(Fri)收盤 39.30 − 1 ≈ 4.32%",
+      "source": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-direction-evidence-matrix-20260918.json",
+      "comparable": true,
+      "multipleQuality": "research",
+      "multipleSourceTier": "研究選用同日國泰金PB作比較",
+      "sources": [
+        "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-direction-evidence-matrix-20260918.json",
+        "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/raw/twse-20260916.json",
+        "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/raw-new/twse-financial-holding-balance.json"
+      ],
+      "priceDate": "2026-09-18(Fri)",
+      "originalBasis": "9/16國泰金112.50÷Q2每股淨值69.37＝1.62174倍；凱基金25.28×1.62174＝40.99元，對9/16收39.15為+4.72%"
+    },
+    "catalyst": {
+      "event": true,
+      "dated": true,
+      "profitLink": false,
+      "reason": "中華開發資本的參號大健康基金與NexGen Fund II列2026 Q4籌資窗口；管理費與獲利貢獻未揭露。",
+      "sources": [
+        "https://www.irpro.co/2883/events/231/CH/20260831140317-1.pdf#page=35"
+      ]
+    },
+    "headline": "兩項基金籌資計畫落在Q4窗口；先看募資進度，再看管理費與收益貢獻。",
+    "evidence_depth": {
+      "scope": "Q4催化",
+      "status": "deep"
+    },
+    "score": 24,
+    "total": 24,
+    "max": 100,
+    "breakdown": {
+      "轉": 0,
+      "缺": 0,
+      "漲": 0,
+      "財": 10,
+      "valuation": 0,
+      "catalyst": 14
+    },
+    "deductions": [
+      {
+        "key": "轉",
+        "points": 20,
+        "reason": "未見具名Q4營運轉折"
+      },
+      {
+        "key": "缺",
+        "points": 16,
+        "reason": "金融業不直接適用缺貨"
+      },
+      {
+        "key": "漲",
+        "points": 14,
+        "reason": "未見具名價格改善"
+      },
+      {
+        "key": "valuation",
+        "points": 20,
+        "reason": "基準空間不足10%"
+      },
+      {
+        "key": "catalyst.profitLink",
+        "points": 6,
+        "reason": "缺獲利傳導"
+      }
+    ],
+    "majorGaps": [
+      "估值空間不足10%"
+    ],
+    "rank": 14
+  },
+  "priority": [
+    {
+      "code": "6213",
+      "name": "聯茂"
+    },
+    {
+      "code": "2345",
+      "name": "智邦"
+    },
+    {
+      "code": "3231",
+      "name": "緯創"
+    },
+    {
+      "code": "6442",
+      "name": "光聖"
+    }
+  ],
+  "teachingFilesModified": false
+}

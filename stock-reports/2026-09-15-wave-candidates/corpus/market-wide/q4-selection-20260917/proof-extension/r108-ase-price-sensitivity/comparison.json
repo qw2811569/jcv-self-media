@@ -1,0 +1,105 @@
+{
+  "code": "3711",
+  "price_date": "2026-09-18(Fri)",
+  "price": 638.0,
+  "forecast_window": "2026Q3–2027Q2",
+  "kind": "research_sensitivity_no_selected_fair_multiple",
+  "selected_pe": null,
+  "rank_effect": "none",
+  "grid": [
+    {
+      "scenario": "guide-low",
+      "eps": 16.4357,
+      "assumed_pe": 20,
+      "price": 328.714,
+      "gap_pct": -48.47742946708464
+    },
+    {
+      "scenario": "guide-low",
+      "eps": 16.4357,
+      "assumed_pe": 25,
+      "price": 410.89250000000004,
+      "gap_pct": -35.596786833855795
+    },
+    {
+      "scenario": "guide-low",
+      "eps": 16.4357,
+      "assumed_pe": 30,
+      "price": 493.071,
+      "gap_pct": -22.716144200626953
+    },
+    {
+      "scenario": "guide-mid",
+      "eps": 20.9316,
+      "assumed_pe": 20,
+      "price": 418.632,
+      "gap_pct": -34.383699059561124
+    },
+    {
+      "scenario": "guide-mid",
+      "eps": 20.9316,
+      "assumed_pe": 25,
+      "price": 523.29,
+      "gap_pct": -17.97962382445142
+    },
+    {
+      "scenario": "guide-mid",
+      "eps": 20.9316,
+      "assumed_pe": 30,
+      "price": 627.948,
+      "gap_pct": -1.575548589341691
+    },
+    {
+      "scenario": "guide-high",
+      "eps": 27.7568,
+      "assumed_pe": 20,
+      "price": 555.136,
+      "gap_pct": -12.988087774294677
+    },
+    {
+      "scenario": "guide-high",
+      "eps": 27.7568,
+      "assumed_pe": 25,
+      "price": 693.92,
+      "gap_pct": 8.764890282131654
+    },
+    {
+      "scenario": "guide-high",
+      "eps": 27.7568,
+      "assumed_pe": 30,
+      "price": 832.704,
+      "gap_pct": 30.517868338557985
+    }
+  ],
+  "sources": [
+    {
+      "path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-20-R82/research/ase/ase-model-output.json",
+      "sha256": "2b4eb943594ff8042ecb1db81c5d300c6915d6700b7479e28ae3b70c43e68840"
+    },
+    {
+      "path": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r89-observer/raw/twse-20260918.json",
+      "sha256": "c983f0b81d790ad8f20bf83ce83986d3dd85b9eee3d9ad4dc4b6c6241d48dcd0"
+    },
+    {
+      "path": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r108-ase-price-sensitivity/external-estimate.json",
+      "sha256": "20387408272c7e3e0ecef8b550495dc3f9cddf61a91f85f7b4aff0ced65d6ff2"
+    }
+  ],
+  "external_annual_comparison": {
+    "published": "2026-09-11(Fri)",
+    "source_url": "https://www.mirrormedia.mg/external/setn_1904796",
+    "source_identity": "Mirror relay of SETN; anonymous domestic investment adviser; no original broker report",
+    "earnings_period": "2027 calendar year",
+    "reported_eps": 26.91,
+    "reported_pe": 25,
+    "reported_target": 672,
+    "exact_eps_times_pe": 672.75,
+    "target_gap_pct": 5.3291536050156685,
+    "target_horizon": null,
+    "same_window": false
+  },
+  "multiple_provenance": {
+    "25": "Media-reported FY2027 multiple; application to our NTM model is a research cross-sensitivity, not the broker model",
+    "20_and_30": "Research sensitivities; not sourced fair-value endpoints"
+  }
+}

@@ -1,0 +1,313 @@
+{
+  "captured_at": "2026-09-17T01:21:24.305977+00:00",
+  "episode_files": {
+    "ep55/weekly-scorecard-2026-09-15-capital-events.json": {
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "bytes": 3
+    },
+    "ep55/holdings-source.md": {
+      "sha256": "008d15a0e3ed443627217388c4d251d4f17e67b340edded3619be9d4e7e68f12",
+      "bytes": 1570
+    },
+    "ep55/market-pack.json": {
+      "sha256": "bec9501149955497172bd745fc15c3f1eb4b413a2525b5bd955717f515826a44",
+      "bytes": 21272
+    },
+    "ep55/production-run-receipt.json": {
+      "sha256": "331ac6c4aab67634da3c6ec340133b34b8f9f8b88acd258249b69491aee851ac",
+      "bytes": 2533
+    },
+    "ep55/weekly-scorecard-delivery.json": {
+      "sha256": "8bdbd2cc4c41003f68ae1dcb14358687491894abadcae706e52fd5c1bcae10e7",
+      "bytes": 4479
+    },
+    "ep55/weekly-scorecard-2026-09-15-cumulative-events.json": {
+      "sha256": "93fa5cc2dd45c784ed2aa29cc92f70cabd375cc9517806a1da0a343422a6786f",
+      "bytes": 255
+    },
+    "ep55/editorial-intake.preclose.json": {
+      "sha256": "7f5b1beea3eef4178effec6f5a8dc38484d0f51b5121ec4f69c4741e41e6a562",
+      "bytes": 128175
+    },
+    "ep55/editorial-intake.postclose-delta.json": {
+      "sha256": "109d2ca0bab5a76f5884de2d45d6eaa1d44214f9a44350f8a2e67b3e0bed18f2",
+      "bytes": 18303
+    },
+    "ep55/weekly-scorecard-2026-09-15-cumulative-scan.json": {
+      "sha256": "977c8ad7bd9f5b7ce855466f52f017668c69299df04cd4929b3e464709169098",
+      "bytes": 16553
+    },
+    "ep55/weekly-scorecard-2026-09-15-data.json": {
+      "sha256": "2ef5cc405271e4644ca9f7a4d0ea21610b6ea7bd42169c06cde2cdba0c31bf21",
+      "bytes": 883012
+    },
+    "ep55/card-qa.config.json": {
+      "sha256": "5d5a8b942edafe65006352bfd6bbcc2924fc1c79b0442cb74515f700f5b284e2",
+      "bytes": 3675
+    },
+    "ep55/card-render-receipt.json": {
+      "sha256": "f02a83dfb44d38dad4cf5cdaee9c6f6417be883cffb75df5cf690d7611cb033e",
+      "bytes": 4570
+    },
+    "ep55/visual-signoff.json": {
+      "sha256": "9a4c5e1124732893e007b127bd7e1a3d24eb95aaa8bd3f555fa4f467b40f216c",
+      "bytes": 2097
+    },
+    "ep55/weekly-scorecard-2026-09-15-data.csv": {
+      "sha256": "3aa03d90a7d18127a99d9c7a385f59f66118efdf9ead54be699b3af4c0b10ff3",
+      "bytes": 3272
+    },
+    "ep55/sector-board.json": {
+      "sha256": "ba847374d4440345a91d785baf22540e87e9e8ccfac3f160bf4375aa7a6acd6a",
+      "bytes": 1754466
+    },
+    "ep55/deliverables.json": {
+      "sha256": "01c5e058f83b4b3369133d50fa16655565841201f95d13ffe0d832cdc8c221fe",
+      "bytes": 665
+    },
+    "ep55/weekly-scorecard-2026-09-15-weekly-scan.json": {
+      "sha256": "2192f17f89506c5211ecd866b83b52a4b421441fbb85d1ef72f5d5d7f35cafb1",
+      "bytes": 11918
+    },
+    "ep55/weekly-scorecard-2026-09-15-weekly-events.json": {
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "bytes": 3
+    },
+    "ep55/每週對帳單/EP55-每週對帳單-2026-09-15.html": {
+      "sha256": "db48293aa0e3a2e22daaf67f3ec01bd1412e857fc555311421233e41b4d0cca8",
+      "bytes": 11092
+    },
+    "ep55/每週對帳單/EP55-每週對帳單-2026-09-15.jpg": {
+      "sha256": "4c231c52e0d8197d8c450a577c6bbcd1fff321a9e397b80670ed50965450e1a6",
+      "bytes": 259840
+    },
+    "ep55/本週族群榜/card-data.json": {
+      "sha256": "fd33c3a51f34ac995a621d1d82ea9f1269f4447a28ab2e39859cabb2544b4b15",
+      "bytes": 4594
+    },
+    "ep55/本週族群榜/EP55-本週族群榜-2026-09-16.html": {
+      "sha256": "a5351a4a5637046690c0a1b383932e9dc7bc791e70e61decc06f920bd90ee0f8",
+      "bytes": 12203
+    },
+    "ep55/本週族群榜/EP55-本週族群榜-2026-09-16.jpg": {
+      "sha256": "ae5515dab81b7da347c9920b0ffe0f2a65ac414cc64b5af5155002819ac17bc0",
+      "bytes": 560525
+    },
+    "ep55/本週族群榜/card-verdict.json": {
+      "sha256": "0c9273dd86e049d869b4e1ddbccf564af89fb763dd5ce59d800b0c3681a33594",
+      "bytes": 146
+    },
+    "ep55/editorial-intake-sources/preclose/sector-board.preclose.json": {
+      "sha256": "7edd0d8aeb269a8153b142d6615c4f231aa2bdfa55cc5399f2e85bdcf2627924",
+      "bytes": 1753488
+    },
+    "ep55/editorial-intake-sources/preclose/mops-conferences-sii-202609.json": {
+      "sha256": "409b86d4d84c8f3f7ff6c1484fad542a984bac06556b4d275ea152dc56a28f9a",
+      "bytes": 169339
+    },
+    "ep55/editorial-intake-sources/preclose/mops-conferences-otc-202609.html": {
+      "sha256": "4e8ff239204230b70f647bd311f1931cde1f067af1d123eb50938b0098f965d2",
+      "bytes": 144957
+    },
+    "ep55/editorial-intake-sources/preclose/mops-conferences-otc-202609.json": {
+      "sha256": "69f95f46a6440f85e0224506300c87a136d2d39628a159f1cf4f98ce5b3097ea",
+      "bytes": 64636
+    },
+    "ep55/editorial-intake-sources/preclose/market-pack.provisional.json": {
+      "sha256": "a03756049460e4554541e398461cd533e7fb82c7f4372d36ae7a225fb4fee3df",
+      "bytes": 14551
+    },
+    "ep55/editorial-intake-sources/preclose/mops-conferences-sii-202609.html": {
+      "sha256": "44a846d29a621721ae1caada6247a49f03c42f2eef55c24ee7c37033c45c636e",
+      "bytes": 380134
+    },
+    "ep55/editorial-intake-sources/preclose/tracking-universe.snapshot.md": {
+      "sha256": "e6f37c02c996d436d236916cf5bc324984cb37114cb7075a9d95645d0c90cc7b",
+      "bytes": 18392
+    },
+    "ep55/editorial-intake-sources/research/candidate-financials.json": {
+      "sha256": "096dd3016d226becd6712367fe251c47e6da2e09420b17c32ef4410a76eeba86",
+      "bytes": 78604
+    },
+    "ep55/editorial-intake-sources/research/research-news.json": {
+      "sha256": "60d45ff67bb77627b03663dec1860078545733652baaec89e2e0ede8a2f036b3",
+      "bytes": 48867
+    },
+    "ep55/editorial-intake-sources/research/research-documents.json": {
+      "sha256": "969f9dcb17c702333c73d72f34a3eb03e7f56d5e5fe8f34addf6366ff704f7eb",
+      "bytes": 12289
+    },
+    "ep55/editorial-intake-sources/research/market-history.json": {
+      "sha256": "fbeb43681a1e4e807180d664075d8b62a05e615acc1cd749f71472714a1be5cf",
+      "bytes": 597735
+    },
+    "ep55/editorial-intake-sources/postclose/mops-conferences-sii-202609.json": {
+      "sha256": "d4b01b9cf3b213ce82a4deaabe179280533bf2ad784a52af0c996e0fe9ef95ff",
+      "bytes": 175321
+    },
+    "ep55/editorial-intake-sources/postclose/mops-conferences-otc-202609.html": {
+      "sha256": "9df2412360464cba438764d08ace354a1bbec4e32544cad87b37648f2b21ee50",
+      "bytes": 146551
+    },
+    "ep55/editorial-intake-sources/postclose/sector-board.postclose.json": {
+      "sha256": "15fef7098b6ed8cfbc00f19bfaf6fc7e61a0de4d5900d3b968d319b0b7ded43e",
+      "bytes": 1754466
+    },
+    "ep55/editorial-intake-sources/postclose/market-pack.postclose.json": {
+      "sha256": "fd30738952707c53daa69af72aca5db3cb6c2e83ed5da43b597dad05a1a2eb8c",
+      "bytes": 19307
+    },
+    "ep55/editorial-intake-sources/postclose/mops-conferences-otc-202609.json": {
+      "sha256": "72a5d41f8fb76c98995ed541791fbf1633e11a86992deb1dc2fdc87d4cd85d4b",
+      "bytes": 64942
+    },
+    "ep55/editorial-intake-sources/postclose/mops-conferences-sii-202609.html": {
+      "sha256": "cd9cf503aa8f1cd473cfa1bc7b8086dc56edbf9aacbda0025b62d4465cc2ebec",
+      "bytes": 394070
+    },
+    "ep55/cowork/shared-research.json": {
+      "sha256": "0095c34fe036b9a667c5ea7e6209cf9c03251aa992c0232cb0692c7cb1e01367",
+      "bytes": 118377
+    },
+    "ep55/cowork/code-revision-review-20260916.md": {
+      "sha256": "c11af9ff3fb67a6d4cad7a94f63f2fdbbfa2f5d3977b53f0e0eb4a79065662f9",
+      "bytes": 5804
+    },
+    "ep55/cowork/brief.writing.json": {
+      "sha256": "28052dd1c59903a6799298d64a079f0a2e2396ead47136e57c9dc0539f30114b",
+      "bytes": 51960
+    },
+    "ep55/cowork/research-claude-revised-20260916.md": {
+      "sha256": "82b217280568539922069cd9e2c8b1825476f34eb5f74ae2aae2ac2f705300fc",
+      "bytes": 2192
+    },
+    "ep55/cowork/brief.research.json": {
+      "sha256": "40fd7b0155a99f0ed2aff0edd5fc68169a6e4016a500c2cee2d3cbf3954947d6",
+      "bytes": 60129
+    },
+    "ep55/cowork/recording-completed.json": {
+      "sha256": "0ab28156a0ff0912a8cbafc4af566e3682129ee62a73160446d7838976f7f842",
+      "bytes": 472
+    },
+    "ep55/cowork/broadcast-script.pre-cowork-corrections-20260916.md": {
+      "sha256": "0ed2d707d87ae0fe2f83a1cfdabde7a90c545885e399fc8411b98b83b56aafb0",
+      "bytes": 19473
+    },
+    "ep55/cowork/review.md": {
+      "sha256": "f0c9240a3aabeafd716fc2ac63cbac2923fc815e043ea0b1b343f869a554b673",
+      "bytes": 22122
+    },
+    "ep55/cowork/notion-readback-receipt.json": {
+      "sha256": "1126957fd29d742caed7dced7349990d6bb193df78a68dcaf714884d912bd2bf",
+      "bytes": 5233
+    },
+    "ep55/cowork/.session-lock-released/0f5ba7b1-4737-4518-a30d-de3eb23a1af4/owner": {
+      "sha256": "6b634fd3e07575730e34d41ed3403179d5eb4aa4de99f442893b9b242811aecd",
+      "bytes": 36
+    },
+    "ep55/cowork/.session-lock-released/90bed7e1-ff22-4e7b-9e07-a2d3d14647d5/owner": {
+      "sha256": "f75d74a44f7c459c29fe2c50a40fad764900058c9d4c0b7febabc5ae1c27c9a9",
+      "bytes": 36
+    },
+    "ep55/cowork/.session-lock-released/be4fac41-39d9-434a-ba21-40a2c4d0ab66/owner": {
+      "sha256": "a4937bd8ea176dfd86a2d7a79d70c2d6d74e916c3cf5459d565a8fedea26e5c0",
+      "bytes": 36
+    },
+    "ep55/cowork/.session-lock-released/70fea0e0-62b7-44ed-913a-bb0826f79a10/owner": {
+      "sha256": "9cc427a13d6a436cd6fb8db733b3bfc5d0585d04209f966e7cc662e0ce1f24bb",
+      "bytes": 36
+    },
+    "ep55/cowork/.session-lock-released/894f6858-3216-4307-9696-62a266a509ed/owner": {
+      "sha256": "42b3e114c954d5996d5002f2bb45db5585dc9796b6f9c48adc59cce143da2fe5",
+      "bytes": 36
+    },
+    "ep55/cowork/.session-lock-released/42627209-898a-42c8-95fd-1a73f1201101/owner": {
+      "sha256": "461af3f0d8d402cf858ac4d893943af9bb172872a61b1435e15a67ac04e01f81",
+      "bytes": 36
+    },
+    "ep55/cowork/.session-lock-released/d91a44ec-f4dd-4abb-8d3f-49ebaa4fac74/owner": {
+      "sha256": "ed331ff2154c28d0e50afb28e6e45e76f4a0552bdf4ca93f26db62b1a109587f",
+      "bytes": 36
+    },
+    "ep55/cowork/.session-lock-released/67ab778d-a6a3-4500-b506-d3bd13e79d5d/owner": {
+      "sha256": "64176c623cea95e7ad1ff0d4bf134cfe20898282d72aa882f3950fa71f471d94",
+      "bytes": 36
+    },
+    "ep55/cowork/.session-lock-released/9eb8fb9d-4832-4152-9f24-66fcf6c7b247/owner": {
+      "sha256": "77480620109bf84b4a59002459ccda93ae6e319abcae6a535f834bf9fbd83116",
+      "bytes": 36
+    },
+    "ep55/cowork/.session-lock-released/603065c7-dcae-461e-80e0-45cf17be2f3d/owner": {
+      "sha256": "d21a15b94118268fc2384a9ea9c9063f88e555e2928f6a9bd5a0534fd0394e09",
+      "bytes": 36
+    },
+    "ep55/cowork/.session-lock-released/b9f599bf-e52f-4477-9dbf-5be922c017f7/owner": {
+      "sha256": "d6f61372fbbc0aa1c4c344975044273ce0004dae81209cd708e4d123b1fe0f06",
+      "bytes": 36
+    },
+    "ep55/cowork/.session-lock-released/e08ef9e2-c1d3-40ab-bb3e-887e8202b851/owner": {
+      "sha256": "2d930d07d6e53272c886c9addded6c483f2b0023bca6a52036af7b49867d1023",
+      "bytes": 36
+    },
+    "ep55/cowork/.session-lock-released/5b694e75-9fdb-4a05-b3d6-13e992e1ffeb/owner": {
+      "sha256": "4d75da30b94068bf575986ee438f5fc7de330e7b2242adbe198caec9e7a73417",
+      "bytes": 36
+    },
+    "ep55/cowork/.session-lock-released/e9000de1-b8f8-4b5c-980b-b3f03fc94af7/owner": {
+      "sha256": "9c1d6ff0b9ce4fe80462cdee3be35f581121f4123aab3b0c0a5e32eacf7157ad",
+      "bytes": 36
+    },
+    "ep55/cowork/.session-lock-released/b11876cc-1902-4249-95bb-f7e4f0dd2f98/owner": {
+      "sha256": "b87c3a863c14fd7e0b6e87039ef51e10a5efc703e28de94e8de274813b627322",
+      "bytes": 36
+    },
+    "ep55/cowork/.session-lock-released/15dbc12a-d59a-44eb-b5d8-7087952e6d10/owner": {
+      "sha256": "45967eed870ffc9f36de5fb4955be2a80c9b0c90968bb6018de3cd9e630daedd",
+      "bytes": 36
+    },
+    "ep55/cowork/.session-lock-released/3e9f07e7-e3fe-4a3e-ad04-e3248ab98bb0/owner": {
+      "sha256": "62c44e4111fca4498362774a763f40496304a081e25bf75f27cc5f5b8c64e54e",
+      "bytes": 36
+    },
+    "ep55/cowork/staged/title-and-description.md": {
+      "sha256": "7405e3b8d828a42b5f3066be07e73f4776e761f24274206b1d0a48aebbea5a82",
+      "bytes": 1023
+    },
+    "ep55/cowork/staged/apple-ai-opener-sources.md": {
+      "sha256": "710567282faabedad6b93492c6c74a22c74215e24a530a709b7fd13a5ee54130",
+      "bytes": 2835
+    },
+    "ep55/cowork/staged/broadcast-script.md": {
+      "sha256": "13ef742398413928bb2b70f6f22074ddafe44fbd8b1174abd7dcc657fffbfe22",
+      "bytes": 19372
+    },
+    "ep55/cowork/staged/research-pack.md": {
+      "sha256": "100d677d13cad577fc5a1bdc49bf31d27406dced6e62021c6ae31377625b3f66",
+      "bytes": 15179
+    }
+  },
+  "checks": {
+    "research": {
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "COWORK_BRIEF_BLOCKED bytes 漂移 role=cowork_workflow expected=57533 actual=55805\nCOWORK_BRIEF_BLOCKED SHA 漂移 role=cowork_workflow expected=0ed5fa24ef1e0d653213607dc9b7d7d0a38f266c9f381d15031eaebaf3baba7f actual=11aade4a5da0984bd1f32c792de059456a044b90f596acced079d68b098893b1\n"
+    },
+    "writing": {
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "COWORK_BRIEF_BLOCKED bytes 漂移 role=cowork_workflow expected=57533 actual=55805\nCOWORK_BRIEF_BLOCKED SHA 漂移 role=cowork_workflow expected=0ed5fa24ef1e0d653213607dc9b7d7d0a38f266c9f381d15031eaebaf3baba7f actual=11aade4a5da0984bd1f32c792de059456a044b90f596acced079d68b098893b1\n"
+    }
+  },
+  "handoff_status": {
+    "episode": "ep55",
+    "air_date": "2026-09-16",
+    "checked_at": "2026-09-17T01:21:24.295Z",
+    "state": "SKIPPED",
+    "next_action": "非本日 active 待製作集，保留既有稿件，不寫入",
+    "errors": [],
+    "read_only": true,
+    "scope": "Cowork staged preparation and self-review evidence; not recording-ready, mutual review or Notion delivery"
+  },
+  "roadmap_sha256": "333439715a14a16fbfe7c631c81808a9b2ab205effc675ac85ff8a8228479100",
+  "builder_sha256": "f6676c63103f95e922858503489bce4d25d13634fc68b59e854b2d80ef83b225"
+}

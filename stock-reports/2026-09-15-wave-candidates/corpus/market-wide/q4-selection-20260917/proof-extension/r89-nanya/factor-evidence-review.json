@@ -1,0 +1,110 @@
+{
+  "schema": "nanya-factor-evidence-review/1",
+  "as_of": "2026-09-20(Sun)",
+  "rubric_version": "2026-09-20-R76",
+  "rubric_sha256": "66270785f1fb3064ab04a571e1e33461545995dc28875126d13039cb6803efef",
+  "proposal_only": true,
+  "current_score_inputs_modified": false,
+  "factors": [
+    {
+      "factor": "轉",
+      "level": 1,
+      "weight": 20,
+      "points": 20,
+      "source": "2026h1-presentation.pdf",
+      "pdf_pages": [
+        7,
+        8,
+        11,
+        12
+      ],
+      "period": "2026H1 / 2026Q2",
+      "product_scope": "電子材料含 CCL、銅箔、玻纖及電路板；不是全體塑化",
+      "kind": "company_reported_realized",
+      "paraphrase": "電子材料營收占比升至52.7%，第二季產品升級、認證銷售及利益率已有改善。",
+      "boundary": "財報支持產品組合與獲利改變；沒有量化哪些新客戶、新品在Q4新增多少收入。"
+    },
+    {
+      "factor": "缺",
+      "level": 0.5,
+      "weight": 16,
+      "points": 8,
+      "source": "2026h1-presentation.pdf",
+      "pdf_pages": [
+        7,
+        11,
+        13
+      ],
+      "period": "2026Q2 retrospective / Q3 outlook",
+      "product_scope": "市場上下游玻纖布絲、銅箔、CCL、ABF；南亞揭露自身CCL等利用率九成以上",
+      "kind": "named_market_condition_and_company_outlook",
+      "paraphrase": "公司描述材料市場供應緊，並揭露自身高利用率；未列南亞未交訂單與交期。",
+      "boundary": "市場缺口不等於南亞自身全產品售罄，也不等於南亞原料短缺必為利多。Q3展望不能延伸為Q4實績。"
+    },
+    {
+      "factor": "漲",
+      "level": 1,
+      "weight": 14,
+      "points": 14,
+      "source": "2026h1-presentation.pdf",
+      "pdf_pages": [
+        7,
+        8,
+        11,
+        13
+      ],
+      "period": "2026Q2 retrospective / Q3 outlook",
+      "product_scope": "電子材料產品；化工另受成本、行情及庫存利益影響",
+      "kind": "company_reported_price_increase_without_constant_spec_bridge",
+      "paraphrase": "公司稱調漲售價，但同時產品升級、銅價與利用率改變，未分拆同規格成交價。",
+      "boundary": "不能拿整體營收、毛利改善當成同規格漲價幅度，也不能說成本轉嫁全是新增利潤。",
+      "scoring_note": "依現行R76具名公司已發生調價，與聯茂同標準給1；同規格ASP、產品組合與成本拆分保留為研究缺口，不另設單一公司扣分門檻。"
+    },
+    {
+      "factor": "財",
+      "level": 1,
+      "weight": 10,
+      "points": 10,
+      "source": "2026h1.pdf",
+      "pdf_pages": [
+        6
+      ],
+      "period": "2026Q1 versus 2026Q2",
+      "product_scope": "南亞合併本業同口徑",
+      "kind": "reviewed_financial_actual",
+      "paraphrase": "Q1營業利益37.42億元，Q2為113.57億元，符合相鄰單季本業改善。",
+      "boundary": "EPS及歸母還受業外與非控制權益影響；不能把Q2本業或南亞科收益固定乘四。"
+    }
+  ],
+  "factor_subtotal": 52,
+  "max_factor_subtotal": 60,
+  "financial_check": {
+    "unit": "TWD thousand",
+    "h1_operating_profit": 15099114,
+    "q2_operating_profit": 11357281,
+    "q1_operating_profit_derived": 3741833,
+    "q2_minus_q1": 7615448,
+    "rule": "Q2 operating profit > Q1 operating profit"
+  },
+  "valuation": {
+    "score": 0,
+    "reason": "缺2026H2–2027H1同窗EPS/倍數，無目標價"
+  },
+  "q4_events": {
+    "source": "2026h1-presentation.pdf PDF page 14",
+    "named_plans": [
+      "2026-10 離型膜第5及第6套預計投產",
+      "2026-10 美國軟質膠布預計投產",
+      "2026-12 太陽能系統預計完工"
+    ],
+    "date_precision": "month only",
+    "profit_bridge": null,
+    "core_thesis_link": "未量化Q4營收及獲利；不能拿銅箔2028-01預計投產當Q4催化"
+  },
+  "major_gaps": [
+    "缺同窗估值",
+    "電子材料核心主線缺具體Q4新增獲利事件橋接"
+  ],
+  "total_score": null,
+  "priority_eligible": false
+}

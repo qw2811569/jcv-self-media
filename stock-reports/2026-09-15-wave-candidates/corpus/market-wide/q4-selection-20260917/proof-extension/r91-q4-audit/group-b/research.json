@@ -1,0 +1,507 @@
+{
+  "schema_version": "r91-q4-audit-group-b/1",
+  "research_as_of": "2026-09-18(Fri)",
+  "scope": {
+    "window": "2026-10-01(Thu)至2026-12-31(Thu)",
+    "question": "三家公司截至2026-09-18(Fri)是否有具名Q4事件、可定位窗口日期及獲利傳導？",
+    "rules": [
+      "H2/2027不充Q4",
+      "例行財報、月營收、股利不充營運催化",
+      "官方判斷與二手綜合判斷分開",
+      "查不到不等於不存在",
+      "不推目標價"
+    ],
+    "actual_retrieval_date": "2026-09-20(Sun)",
+    "information_cutoff": "2026-09-18(Fri)"
+  },
+  "companies": [
+    {
+      "ticker": "2345",
+      "name": "智邦",
+      "as_of": "2026-09-18(Fri)",
+      "coverage": {
+        "status": "complete",
+        "pdfs_read": [
+          "raw/2345-accton-20260528.pdf 13/13頁",
+          "raw/2345-mops-2026q2.pdf 60/60頁"
+        ],
+        "method": "PyMuPDF逐頁文字，頁碼標記保留於fulltext；完整讀取，不以CMap零命中代替"
+      },
+      "q4_catalyst": {
+        "event": false,
+        "dated": false,
+        "profitLink": false
+      },
+      "catalyst_reasons": {
+        "event": {
+          "value": false,
+          "checked": true,
+          "found": false,
+          "reason": "官方13頁Asia AI Summit只講800G–1.6T長期產品與既有全球產能；官方60頁Q2財報是已發生財務基線。CNA/自由的可定位內容是2026Q3龜山放量或逐季成長，沒有2026Q4具名新事件。"
+        },
+        "dated": {
+          "value": false,
+          "checked": true,
+          "found": false,
+          "reason": "CNA原文日期為2026-06-11(Thu)，內容明載「第3季可望放量」；自由財經2026-08-06(Thu)也寫第三季，不能將Q3移入Q4。"
+        },
+        "profitLink": {
+          "value": false,
+          "checked": true,
+          "found": false,
+          "reason": "官方與二手來源未提供Q4量、價格、認列月份、毛利率或EPS橋；Q2 EPS與營益資料不是Q4傳導。"
+        }
+      },
+      "official_assessment": {
+        "event": false,
+        "dated": false,
+        "profitLink": false,
+        "reason": "完整讀13/13頁最新官方簡報與60/60頁Q2財報，未見Q4具名事件/日期/量化橋。"
+      },
+      "combined_assessment": {
+        "event": false,
+        "dated": false,
+        "profitLink": false,
+        "reason": "舊二手資料支持Q3龜山放量與800G已出貨，不足以支持Q4；2027H2/2028 Scale-up預估排除。"
+      },
+      "operational_background": "官方簡報第4頁說2023–2025推進800G–1.6T、AI/ML fabrics；第8頁台灣、越南等產能與擴充背景。Q2財報第5–7頁可核對H1/Q2財務，但都不是Q4事件。",
+      "legacy_claim_review": "observer原catalyst source全清單為CNA 2026-06-11(Thu)、自由財經 2026-08-06(Thu)、challengers-research.md。CNA原文：「今年第3季可望放量」；自由原文：「預估第三季營收可望季增」；challengers研究原文承認「Q4增量」是研究假設、非公司量化指引。三份均沒有公司已公告的2026Q4具名事件與日期，故撤銷原event/dated true。",
+      "plain_language_80": "智邦的800G已經出貨，龜山廠也確實在擴產，但官方與舊報導目前只落在第三季或長期產品路線。Q4沒有一個可點名、可定日期、能直接接到獲利的新增事件，不能把Q3放量故事往後延。",
+      "official_sources": [
+        {
+          "id": "accton-20260528-presentation",
+          "title": "智邦官方Asia AI Summit 2026簡報",
+          "url": "https://www.accton.com/wp-content/uploads/2026/05/Asia-AI-Summit-2026-EN.pdf",
+          "retrieved_at": "2026-09-20(Sun)",
+          "tier": "official",
+          "evidence": "PDF pages 1–13全讀；第4頁描述2023–2025推進800G–1.6T與AI/ML fabrics，第8–9頁為全球產能，第10–13頁為Q1財務與資產負債，未寫2026Q4事件或日期。",
+          "local_file": "raw/2345-accton-20260528.pdf",
+          "sha256": "d82cde3383814dfa8b875ffddbe37e35947d6acb2e84ce18ba33e7449c16b904",
+          "bytes_archived": true,
+          "information_as_of": "2026-09-18(Fri)",
+          "original_provenance": {
+            "copied_from": "既有 corpus 原件；本輪只複製至 r91 raw，不把複製日當原始發布日",
+            "copied_at": "2026-09-20(Sun)",
+            "original_retrieval_date": "依既有檔名/原 corpus；未重新捏造"
+          }
+        },
+        {
+          "id": "accton-q2-mops",
+          "title": "智邦2026年第2季MOPS合併財報",
+          "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=2345&SYEAR=2026&SSEASON=2&REPORT_ID=C",
+          "retrieved_at": "2026-09-20(Sun)",
+          "tier": "official",
+          "evidence": "PDF pages 1–60全讀；為2026-06-30(Tue)Q2/H1已發生財務報告，不能當Q4營運催化。",
+          "local_file": "raw/2345-mops-2026q2.pdf",
+          "sha256": "a86d9fc8fa021373b78d30f7c2838f95010fa794e0198d97bfe035e1f0eff36b",
+          "bytes_archived": true,
+          "information_as_of": "2026-09-18(Fri)",
+          "original_provenance": {
+            "copied_from": "既有 corpus 原件；本輪只複製至 r91 raw，不把複製日當原始發布日",
+            "copied_at": "2026-09-20(Sun)",
+            "original_retrieval_date": "依既有檔名/原 corpus；未重新捏造"
+          }
+        },
+        {
+          "id": "accton-monthly",
+          "title": "智邦官方合併營收頁",
+          "url": "https://www.accton.com/monthly-merge/",
+          "retrieved_at": "2026-09-20(Sun)",
+          "tier": "official",
+          "evidence": "官方頁截至2026-08-31(Mon)列月營收；例行月營收不算新催化。",
+          "local_file": null,
+          "sha256": null,
+          "bytes_archived": false,
+          "hash_status": "not_archived",
+          "hash_source": "本輪未取得可重現bytes；僅保留URL與查核結論",
+          "information_as_of": "2026-09-18(Fri)"
+        },
+        {
+          "id": "cna-20260611",
+          "title": "中央社引述智邦股東會說法",
+          "url": "https://www.cna.com.tw/news/afe/202606110180.aspx",
+          "retrieved_at": "2026-09-20(Sun)",
+          "tier": "secondary",
+          "evidence": "原文日期2026-06-11(Thu)，智邦表示龜山廠已小量出貨、2026Q3可望放量；另稱美國/新加坡明年量產。此為Q3/2027背景，非Q4。",
+          "local_file": "raw/2345-cna-20260611.html",
+          "sha256": "a9cba5fb5a1ed497982894e75d6e1718fcb816fb694ba31f916aa4063ed05450",
+          "bytes_archived": true,
+          "information_as_of": "2026-09-18(Fri)",
+          "original_provenance": {
+            "copied_from": "既有 corpus 原件；本輪只複製至 r91 raw，不把複製日當原始發布日",
+            "copied_at": "2026-09-20(Sun)",
+            "original_retrieval_date": "依既有檔名/原 corpus；未重新捏造"
+          }
+        },
+        {
+          "id": "ltn-20260806",
+          "title": "自由財經Q2報導",
+          "url": "https://ec.ltn.com.tw/article/breakingnews/5531148",
+          "retrieved_at": "2026-09-20(Sun)",
+          "tier": "secondary",
+          "evidence": "原文日期2026-08-06(Thu)，市場法人指800G出貨旺、1.6T小量出貨，預估第三季營收成長；未給Q4日期或獲利橋。",
+          "local_file": "raw/2345-ltn-20260806.html",
+          "sha256": "51a049ec5bb90119b446c61df33d2925d8e209f4663441fdd874cb1cd398ac81",
+          "bytes_archived": true,
+          "information_as_of": "2026-09-18(Fri)",
+          "original_provenance": {
+            "copied_from": "既有 corpus 原件；本輪只複製至 r91 raw，不把複製日當原始發布日",
+            "copied_at": "2026-09-20(Sun)",
+            "original_retrieval_date": "依既有檔名/原 corpus；未重新捏造"
+          }
+        },
+        {
+          "id": "challengers-research",
+          "title": "既有智邦挑戰者研究（原 catalyst source）",
+          "url": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/challengers-research.md",
+          "retrieved_at": "2026-09-20(Sun)",
+          "information_as_of": "2026-09-17(Thu)",
+          "tier": "internal_research",
+          "local_file": "raw/2345-challengers-research.md",
+          "sha256": "df6cea3395b693f0538ec8f8ba71bca0204638d4a82a7bdcab03e6323983cc09",
+          "bytes_archived": true,
+          "original_provenance": {
+            "copied_from": "既有 corpus challengers-research.md",
+            "copied_at": "2026-09-20(Sun)",
+            "original_retrieval_date": "2026-09-17(Thu)"
+          },
+          "evidence": "原文第智邦段落明寫「Q4增量是新產線與新品完整季度貢獻」且明列為研究假設；不是公司Q4量化指引。CNA原文只寫2026Q3，故不能把研究假設當已核事件。"
+        }
+      ],
+      "search_scope": [
+        "智邦官方IR/Press Room、2026-05-28(Thu)官方簡報、2026Q2財報、既有CNA/自由二手原件"
+      ],
+      "next_checkpoints": [
+        "2026-10回查公司是否公告Q4具名客戶/產品/量產事件；月營收本身不算催化"
+      ],
+      "research_information_cutoff": "2026-09-18(Fri)",
+      "actual_retrieved_at": "2026-09-20(Sun)"
+    },
+    {
+      "ticker": "6442",
+      "name": "光聖",
+      "as_of": "2026-09-18(Fri)",
+      "coverage": {
+        "status": "complete",
+        "pdfs_read": [
+          "raw/6442-ezconn-20260910.pdf 21/21頁",
+          "raw/6442-ezconn-20260313.pdf 21/21頁（較早背景）"
+        ],
+        "method": "PyMuPDF逐頁文字；2026-09-10最新官方簡報已補讀，頁碼標記保留於fulltext"
+      },
+      "q4_catalyst": {
+        "event": true,
+        "dated": true,
+        "profitLink": false,
+        "profitLink_status": "PENDING"
+      },
+      "catalyst_reasons": {
+        "event": {
+          "value": true,
+          "checked": true,
+          "found": true,
+          "reason": "綜合官方背景與2026-09-12(Sat)公司受訪紀錄，具名營運事項為「年底訂單大致在手」；但它是二手公司引述，不是合約公告。"
+        },
+        "dated": {
+          "value": true,
+          "checked": true,
+          "found": true,
+          "reason": "二手原文以「年底」定位2026Q4窗口；不是精確日，故只算窗口日期，不捏造月/日。官方簡報本身未給Q4日。"
+        },
+        "profitLink": {
+          "value": false,
+          "checked": true,
+          "found": false,
+          "reason": "現有官方/公司受訪證據仍未形成Q4量價、認列月份或EPS橋；但與既有研究模型、1560同口徑的正式評分裁決尚未完成，故狀態標PENDING，不宣稱已降級。",
+          "decision_status": "PENDING"
+        }
+      },
+      "official_assessment": {
+        "event": false,
+        "dated": false,
+        "profitLink": false,
+        "reason": "最新官方2026-09-10(Thu)法說21/21頁已補讀；第5/11/14–15頁仍未明載Q4日期、量價或EPS橋。3/13簡報僅作較早背景。"
+      },
+      "combined_assessment": {
+        "event": true,
+        "dated": true,
+        "profitLink": false,
+        "reason": "保留2026-09-12(Sat)公司受訪「年底訂單大致在手」的二手證據，故event/dated不因官方簡報未提Q4而直接抹掉；profitLink仍false。"
+      },
+      "operational_background": "官方第11頁列AI hyperscaler scale-out與scale-up，CPO-ELS標示expected 2026；第14–15頁為高密度光纖與CPO產品示意。這支持方向性背景，不提供Q4量化橋。 最新官方2026-09-10(Thu)簡報第5、11、14–15頁已補查；2026-09-14(Mon)公司受訪二手來源另稱努力維持毛利率六成，但不等於Q4獲利橋。",
+      "legacy_claim_review": "原score event/dated/profitLink全true需拆開：2026-09-12(Sat)二手原文的「年底訂單大致在手」支持event/dated窗口；2026-09-14(Mon)二手原文的「毛利率拚站穩六成」是條件式公司說法，沒有Q4量、認列月份或EPS橋，故profitLink改false。 profitLink目前只作研究稽核暫態標記，正式評分狀態為PENDING。",
+      "plain_language_80": "光聖不是只有故事：公司受訪說年底訂單大致在手，這足以保留Q4事件與窗口。但光纖原料仍可能卡住出貨，官方法說也沒有Q4數量、價格或EPS橋，所以只能說有待驗證的Q4營運線索，不能直接說獲利已鎖定。",
+      "official_sources": [
+        {
+          "id": "ezconn-20260313-presentation",
+          "title": "光聖官方2026-03-13法人說明會簡報",
+          "url": "https://www.ezconn.com/download/0326031309jy695614?open=0",
+          "retrieved_at": "2026-09-20(Sun)",
+          "tier": "official",
+          "evidence": "PDF pages 1–21全讀；第3頁寫2026 revenue expected to continue to grow；第11頁列AI hyperscaler與CPO-ELS expected 2026；第14–15頁為scale-out/scale-up產品；未明載Q4日期、訂單量或獲利橋。",
+          "local_file": "raw/6442-ezconn-20260313.pdf",
+          "sha256": "49ee96c5719feeabca3c9015458847af3278d0216eedd0fe1903939432c709b7",
+          "bytes_archived": true,
+          "information_as_of": "2026-09-18(Fri)"
+        },
+        {
+          "id": "ezconn-20260910-presentation",
+          "title": "光聖2026-09-10(Thu)官方法人說明會簡報",
+          "url": "https://mopsov.twse.com.tw/nas/STR/644220260908M001.pdf",
+          "retrieved_at": "2026-09-20(Sun)",
+          "information_as_of": "2026-09-18(Fri)",
+          "tier": "official",
+          "local_file": "raw/6442-ezconn-20260910.pdf",
+          "sha256": "5ef1f9c73d7bb295e1134f9af6f01344c5ee7efda5da901761e12ea318a123de",
+          "bytes_archived": true,
+          "evidence": "PDF pages 1–21全讀；第5頁H1營收/毛利率與EPS，第11頁產品及市場，第14–15頁AI scale-out/scale-up，未提供Q4具名日期；簡報本身不是3/13的最新文件。"
+        },
+        {
+          "id": "ezconn-conference-index",
+          "title": "光聖官方法人說明會頁",
+          "url": "https://www.ezconn.com/tw/investor/shareholders?shareholders-tab=meeting",
+          "retrieved_at": "2026-09-20(Sun)",
+          "tier": "official",
+          "evidence": "官方頁列最新法人說明會2026-03-13(Fri)、2026-03-12(Thu)，截至截點未列Q4法說日期。",
+          "local_file": null,
+          "sha256": null,
+          "bytes_archived": false,
+          "hash_status": "not_archived",
+          "hash_source": "本輪未取得可重現bytes；僅保留URL與查核結論",
+          "information_as_of": "2026-09-18(Fri)"
+        },
+        {
+          "id": "ezconn-q2-financial",
+          "title": "光聖官方投資人財務資訊入口",
+          "url": "https://www.ezconn.com/tw/investor/financial",
+          "retrieved_at": "2026-09-20(Sun)",
+          "tier": "official",
+          "evidence": "官方入口查核月營收/財報資訊；例行揭露不升格Q4催化。",
+          "local_file": null,
+          "sha256": null,
+          "bytes_archived": false,
+          "hash_status": "not_archived",
+          "hash_source": "本輪未取得可重現bytes；僅保留URL與查核結論",
+          "information_as_of": "2026-09-18(Fri)"
+        },
+        {
+          "id": "ezconn-year-end-order",
+          "title": "公司受訪：年底訂單大致在手",
+          "url": "https://tweb.money-link.com.tw/RealtimeNews/NewsContent.aspx?PU=1002&SN=6300863001",
+          "retrieved_at": "2026-09-20(Sun)",
+          "tier": "secondary",
+          "evidence": "2026-09-12(Sat)二手報導稱公司表示年底訂單大致在手，但實際出貨受光纖原料分配制約；未取得訂單合約原件，保留為二手證據，不補造數量。",
+          "local_file": null,
+          "sha256": null,
+          "bytes_archived": false,
+          "hash_status": "not_archived",
+          "hash_source": "本輪未取得可重現bytes；僅保留URL與查核結論",
+          "information_as_of": "2026-09-18(Fri)"
+        },
+        {
+          "id": "ezconn-ttv-20260914",
+          "title": "台視財經轉載公司說法：光聖毛利率拚站穩六成",
+          "url": "https://www.ttv.com.tw/finance/view/default.asp?from=587&i=09202614100488CA50A2F71940388003CFBF92355DA154CF",
+          "retrieved_at": "2026-09-20(Sun)",
+          "information_as_of": "2026-09-18(Fri)",
+          "tier": "secondary_company_quote",
+          "local_file": "raw/6442-ttv-20260914.html",
+          "sha256": "4a3746c3c80117fb361a6ca7419c938e515b48863770a66c447824cf0786f505",
+          "bytes_archived": true,
+          "evidence": "原文日期2026-09-14(Mon)；標題及內文記公司即時向客戶反映原料漲價、努力讓毛利率站穩六成，並提到美系客戶協助鎖料。這是公司受訪二手證據，不是Q4量化EPS橋。"
+        }
+      ],
+      "search_scope": [
+        "光聖官方投資人頁、2026-03-13(Fri)法說PDF、官方財務入口、既有公司受訪二手原件"
+      ],
+      "next_checkpoints": [
+        "2026-10回查訂單出貨量/原料供應；2026-11回查Q3毛利與認列；無數量與認列月份前維持profitLink false"
+      ],
+      "research_information_cutoff": "2026-09-18(Fri)",
+      "actual_retrieved_at": "2026-09-20(Sun)",
+      "profitLink_review_status": "PENDING — 與既有研究模型及1560同口徑交叉審查尚未完成，不把目前false寫成正式降級裁決。"
+    },
+    {
+      "ticker": "3231",
+      "name": "緯創",
+      "as_of": "2026-09-18(Fri)",
+      "coverage": {
+        "status": "financial_pdf_incomplete_but_mops_html_read",
+        "pdfs_read": [
+          "official Q2 PDF URL returned 403 and bytes not archived"
+        ],
+        "html_read": [
+          "raw/3231-mops-2026q2.html: MOPS inline XBRL; Big5/CP950-compatible content, not shell",
+          "raw/3231-moneydj-20260909.web.txt: web extraction 123 lines, article body L21-L22"
+        ],
+        "shells": [
+          "raw/3231-moneydj-20260909.html: UTF8 shell with no article body; excluded from evidence"
+        ],
+        "method": "MOPS HTML以正確Big5/CP950相容編碼檢查XBRL facts；MoneyDJ採Root保存web extraction全文；公司Q2 PDF仍403"
+      },
+      "q4_catalyst": {
+        "event": true,
+        "dated": true,
+        "profitLink": false,
+        "profitLink_status": "assessed_false"
+      },
+      "catalyst_reasons": {
+        "event": {
+          "value": true,
+          "checked": true,
+          "found": true,
+          "reason": "MoneyDJ可讀全文（2026-09-09(Wed)）明載AI伺服器系統出貨放量，且含新架構產品；這是具名營運事件，不因官方法說未寫Q4而撤銷。"
+        },
+        "dated": {
+          "value": true,
+          "checked": true,
+          "found": true,
+          "reason": "同一可讀全文明載「第四季將進一步優於第三季」，基板與系統出貨第四季均可望向上；屬Q4窗口，不捏造月日。"
+        },
+        "profitLink": {
+          "value": false,
+          "checked": true,
+          "found": false,
+          "reason": "文章未給Q4出貨量、ASP、毛利率或EPS增量橋；故event/dated可成立，profitLink仍false。"
+        }
+      },
+      "official_assessment": {
+        "event": false,
+        "dated": false,
+        "profitLink": false,
+        "reason": "官方2026-08-04(Tue)公告與MOPS財報可核對已發生投資/財務，未明載Q4事件；但不能覆蓋可讀的公司展望型二手來源。"
+      },
+      "combined_assessment": {
+        "event": true,
+        "dated": true,
+        "profitLink": false,
+        "reason": "MoneyDJ web extraction原文L21-L22明載AI系統/基板出貨與Q4優於Q3；BofA/FactSet另為市場預估。保留event/dated，拒絕把展望直接當profitLink。"
+      },
+      "operational_background": "2026-08-04(Tue)官方公告H1營收NTD1.74兆、營業淨利625.85億元、EPS7.78元；並核准新竹/高雄、美国、越南及AI算力中心投資。MOPS官方Q2 XBRL HTML以Big5/CP950相容內容保存並讀取；這些是已公告投資背景。另2026-09-09(Wed) MoneyDJ全文提供Q4基板與系統出貨向上展望。",
+      "legacy_claim_review": "原observer的MoneyDJ URL不是空白：web extraction全文L21-L22明載8月AI系統出貨放量、新架構產品，以及「第四季將進一步優於第三季」與基板/系統出貨向上；因此撤銷原event/dated是錯誤，應恢復true。原HTML UTF8版本只是shell，不作證據；BofA與FactSet仍分開 canonical。profitLink維持false，因未提供量價獲利橋。",
+      "plain_language_80": "緯創不是只有模型猜測：9月9日可讀原文記載AI系統與新架構已放量，並明說第四季優於第三季、基板和系統出貨都往上。這足以保留Q4事件與窗口；但文章沒有出貨量、價格、毛利或EPS橋，所以只能說Q4營運催化成立，不能直接換算獲利。",
+      "official_sources": [
+        {
+          "id": "wistron-q2-newsroom",
+          "title": "緯創官方2026上半年財報及重要議案公告",
+          "url": "https://www.wistron.com/cn/Newsroom/2026-08-04",
+          "retrieved_at": "2026-09-20(Sun)",
+          "tier": "official",
+          "evidence": "官方公告可核對2026-08-04(Tue)H1/Q2財務與投資決議；本輪網站回403，未封存可重現HTML，使用web查核內容但不冒充本機bytes。",
+          "local_file": null,
+          "sha256": null,
+          "bytes_archived": false,
+          "hash_status": "not_archived",
+          "hash_source": "本輪未取得可重現bytes；僅保留URL與查核結論",
+          "information_as_of": "2026-09-18(Fri)"
+        },
+        {
+          "id": "wistron-q2-report",
+          "title": "緯創官方2026 Q2 Consolidated Financial Report PDF",
+          "url": "https://www.wistron.com/file/ac89527f-3611-4aa9-b0a7-b922d25ef08b/274415_115Q2_%E5%90%88%E4%BD%B5_%E8%8B%B1%E6%96%87%E5%AE%8C%E7%A8%BF%E8%B2%A1%E5%A0%B1_IMSv5.pdf.pdf",
+          "retrieved_at": "2026-09-20(Sun)",
+          "tier": "official",
+          "evidence": "公司PDF URL回403，未取得bytes；coverage incomplete，不宣稱PDF逐頁完成。",
+          "local_file": null,
+          "sha256": null,
+          "bytes_archived": false,
+          "hash_status": "not_archived",
+          "hash_source": "本輪未取得可重現bytes；僅保留URL與查核結論",
+          "information_as_of": "2026-09-18(Fri)"
+        },
+        {
+          "id": "wistron-q2-mops",
+          "title": "緯創2026Q2 MOPS官方合併財報HTML",
+          "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=3231&SYEAR=2026&SSEASON=2&REPORT_ID=C",
+          "retrieved_at": "2026-09-20(Sun)",
+          "tier": "official",
+          "evidence": "MOPS inline XBRL HTML以Big5/CP950相容內容保存並讀取，不是空殼；可核對2026H1財務facts（例如EPS 7.78）。PDF另因403未取得。",
+          "local_file": "raw/3231-mops-2026q2.html",
+          "sha256": "acda605ce1d229d1d79c73e7c84a9121808eebb26d1ae9d3bc69705df6011ade",
+          "bytes_archived": true,
+          "information_as_of": "2026-09-18(Fri)",
+          "original_provenance": {
+            "copied_from": "既有 corpus 官方MOPS HTML",
+            "copied_at": "2026-09-20(Sun)",
+            "original_retrieval_date": "依既有 corpus；未重新捏造"
+          },
+          "encoding": "big5/cp950-compatible",
+          "coverage_status": "readable_xbrl_html"
+        },
+        {
+          "id": "wistron-bofa",
+          "title": "BofA 2026-09-10(Thu)市場報告原件",
+          "url": "https://finance.technews.tw/2026/09/10/wistron-ai-server-2/",
+          "retrieved_at": "2026-09-20(Sun)",
+          "tier": "secondary",
+          "evidence": "原件canonical為TechNews URL；2026-09-10(Thu)標題為AI伺服器出貨翻倍、美銀目標價265元，屬市場報告轉述，未提供公司公告的Q4具名交付日期。",
+          "local_file": "raw/3231-bofa-20260910.html",
+          "sha256": "8d67182d27546dd6191ae0650eac0d145b4f9c5d19bd67e6fccac325e0d58019",
+          "bytes_archived": true,
+          "information_as_of": "2026-09-18(Fri)",
+          "original_provenance": {
+            "copied_from": "既有 corpus 原件；本輪只複製至 r91 raw，不把複製日當原始發布日",
+            "copied_at": "2026-09-20(Sun)",
+            "original_retrieval_date": "依既有檔名/原 corpus；未重新捏造"
+          }
+        },
+        {
+          "id": "wistron-factset",
+          "title": "FactSet 2026-09-07(Mon)市場資料",
+          "url": "https://news.cnyes.com/news/id/6599172",
+          "retrieved_at": "2026-09-20(Sun)",
+          "tier": "secondary",
+          "evidence": "原件canonical為鉅亨URL；2026-09-07(Mon)FactSet調查EPS上修至16.65元、目標價277.5元，屬市場預估，不是公司Q4事件。",
+          "local_file": "raw/3231-factset-20260907.html",
+          "sha256": "3e801cf530bbba2738263ce93b8f4e96c448bb7545bc7608642ea57b88f134cf",
+          "bytes_archived": true,
+          "information_as_of": "2026-09-18(Fri)",
+          "original_provenance": {
+            "copied_from": "既有 corpus 原件；本輪只複製至 r91 raw，不把複製日當原始發布日",
+            "copied_at": "2026-09-20(Sun)",
+            "original_retrieval_date": "依既有檔名/原 corpus；未重新捏造"
+          }
+        },
+        {
+          "id": "wistron-moneydj-20260909",
+          "title": "MoneyDJ 2026-09-09(Wed)緯創8月營收報導",
+          "url": "https://www.moneydj.com/kmdj/news/newsviewer.aspx?a=11213422-bb4c-48bf-82dd-b8c9731639cc",
+          "retrieved_at": "2026-09-20(Sun)",
+          "information_as_of": "2026-09-18(Fri)",
+          "tier": "secondary",
+          "local_file": "raw/3231-moneydj-20260909.web.txt",
+          "sha256": "a3e11efd8db78c9e47d386206365ff125ab95f98118733a662a43e2e07f1b368",
+          "bytes_archived": true,
+          "original_provenance": {
+            "copied_from": "Root取得的web extraction",
+            "copied_at": "2026-09-20(Sun)"
+          },
+          "evidence": "Root保存web extraction全文123行；L21-L22明載2026-09-09(Wed) AI伺服器系統/新架構放量，且第四季優於第三季、基板與系統出貨向上。這支持event/dated，不含量價獲利橋。",
+          "encoding": "web_extraction_text"
+        },
+        {
+          "id": "wistron-moneydj-20260909-shell",
+          "title": "MoneyDJ原始HTML shell（排除）",
+          "url": "https://www.moneydj.com/kmdj/news/newsviewer.aspx?a=11213422-bb4c-48bf-82dd-b8c9731639cc",
+          "retrieved_at": "2026-09-20(Sun)",
+          "information_as_of": "2026-09-18(Fri)",
+          "tier": "secondary_shell",
+          "local_file": "raw/3231-moneydj-20260909.html",
+          "sha256": "0d89727d34cc96547d22b997ce92ef9ad31ce6f22db26670b0141b65b22b7bc3",
+          "bytes_archived": true,
+          "coverage_status": "shell_no_article_body",
+          "evidence": "UTF8直接抓取頁沒有正文；不作事件證據，正文改用web extraction text。"
+        }
+      ],
+      "search_scope": [
+        "緯創官方新聞室、官方財報頁、2026Q2 MOPS財報、既有BofA/FactSet二手來源"
+      ],
+      "next_checkpoints": [
+        "2026-10回查公司是否公布平台/整櫃交付或量產日期；2026-11回查Q3財報；Q4量價橋出現前維持false"
+      ],
+      "research_information_cutoff": "2026-09-18(Fri)",
+      "actual_retrieved_at": "2026-09-20(Sun)"
+    }
+  ],
+  "adversarial_summary": "本輪修正：3231不可因官方簡報未寫Q4就撤銷MoneyDJ可讀全文的event/dated；正文L21-L22明載Q4優於Q3及基板/系統出貨向上，但profitLink仍false。6442 profitLink暫標PENDING，尚未正式評分裁決。"
+}

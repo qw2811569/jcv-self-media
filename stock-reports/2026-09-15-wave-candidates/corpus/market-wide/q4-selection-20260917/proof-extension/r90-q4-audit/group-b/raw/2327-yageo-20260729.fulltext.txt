@@ -1,0 +1,236 @@
+===== PDF_PAGE 1/14 =====
+1
+Copyright © 2026 YAGEO Corporation. All Rights Reserved.
+                  
+                      
+       
+          
+            
+        
+          
+                  
+          
+            
+        
+          
+2026年第二季法人說明會
+YAGEO Corporation
+2026/07/29
+
+===== PDF_PAGE 2/14 =====
+2
+Copyright © 2026 YAGEO Corporation. All Rights Reserved.
+免責聲明
+本簡報係由國巨股份有限公司（以下簡稱「本公司」）製作。此簡報及所附材料不構成於任何司法管轄區內出售、發行
+、購買或取得本公司證券之要約或招攬，亦不構成參與任何投資活動之誘因，其全部或部分內容亦不得作為訂立任何合
+約或承諾之基礎或依據。任何有意購買證券之決定，應僅基於與該擬議發行相關之公開發行說明書（如有）所載之資訊
+而為之。
+本簡報所載之資訊並未經獨立驗證。本公司就簡報中資訊或意見不作出任何明示或暗示之聲明、保證或承諾其公正性、
+準確性、完整性或無誤性，且投資人不應依賴該等資訊或意見。簡報內之資訊應基於當時情境予以考量，且不會因簡報
+日期之後可能發生之重大發展而進行更新。本公司及其任何關係企業、顧問或代表均不對因使用本簡報或其內容，或與
+本簡報相關之任何情事所引起之任何損失（不論是否屬過失）承擔責任。
+
+===== PDF_PAGE 3/14 =====
+3
+Copyright © 2026 YAGEO Corporation. All Rights Reserved.
+議程
+●2026年第二季及上半年度財務總結
+●2026年第二季營收明細
+●結語
+●問答環節
+
+===== PDF_PAGE 4/14 =====
+4
+Copyright © 2026 YAGEO Corporation. All Rights Reserved.
+營業收入
+44,456
+[QoQ: +16.5% | YoY: +35.7%]
+• 營業收入季增16.5%、年增35.7%。
+• 營業收入之季增動能來自產品組合、終端應用、地理區域及銷
+售通路之全面成長；A.I. 持續為關鍵成長動能，標準品與特殊
+品亦同步成長。
+• 毛利率季增0.4 個百分點、年增2.9 個百分點，主要受惠於價
+格調整及A.I. 產品組合優化，惟部分為投入成本不斷上升及標
+準品需求增加；毛利季增17.7%、年增46.9%。
+• 營業利益季增22.2%、年增66.8%。
+• 淨利季增17.7%、年增88.5%。
+• 每股盈餘季增17.7%、年增88.4%。
+• 若排除認列未分配盈餘稅，第二季度每股盈餘將為4.81元。
+毛利率
+38.5%
+[QoQ: +0.4ppts | YoY: +2.9ppts]
+營業利潤率
+26.4%
+[QoQ: +1.2ppts | YoY: +4.9ppts]
+淨利
+9,418
+[QoQ: +17.7% | YoY: +88.5%]
+EBITDA 利潤率
+32.3%
+[QoQ: +0.5ppts | YoY: +4.1ppts]
+每股盈餘
+4.59
+[QoQ: +17.7% | YoY: +88.4%]
+2026年第二季財務總結
+單位：百萬台幣
+
+===== PDF_PAGE 5/14 =====
+5
+Copyright © 2026 YAGEO Corporation. All Rights Reserved.
+營業收入
+82,622
+[YoY: +29.3%]
+• 上半年營業收入年增29.3%。
+• 營收成長動能主要來自AI 以及標準品與特殊品共同驅動。
+• 毛利率持續擴張（年增2.7 個百分點），主要受惠於產品組合優
+化及出貨量成長，帶動毛利年增39.2%。
+• 營業利潤率亦受惠於營業費用效率提升，營業利益年增58.2%。
+• 淨利年增65.5%，其中包含稅務效益。
+• 若排除未分配盈餘稅提列，上半年度每股盈餘將為8.70 元。
+毛利率
+38.3%
+[YoY: +2.7ppts]
+營業利潤率
+25.9%
+[YoY: +4.7ppts]
+淨利
+17,419
+[YoY: +65.5%]
+EBITDA 利潤率
+32.1%
+[YoY: +4.0ppts]
+每股盈餘
+8.48
+[YoY: +65.4%]
+2026年上半年度財務總結
+單位：百萬台幣
+
+===== PDF_PAGE 6/14 =====
+6
+Copyright © 2026 YAGEO Corporation. All Rights Reserved.
+2026年第二季營收明細
+• AI 相關需求提升，持續帶動多個產品類別之成長。
+• 鉭質電容銷售金額季增14.1%、年增44%。
+• MLCC 與電阻成長幅度高於整體，主要來自標準品與特殊品需
+求強勁。
+• 所有終端應用之營收金額均呈現成長。
+• A.I. 持續為正向成長動能，目前占總營收16%。
+• PC 市場疲軟，進而抑低了運算與企業系統終端應用的銷售表。
+• 工業應用領域已連續六季維持成長態勢。
+• 汽車應用領域亦展現逐漸回溫，整體動能趨向正向。
+• 消費性產品需求維持強勁。
+依終端應用劃分
+依產品劃分
+28.2%
+28.7%
+29.0%
+28.4%
+25.2%
+24.1%
+24.9%
+27.3%
+17.8%
+18.3%
+17.1%
+15.9%
+13.6%
+13.7%
+13.0%
+12.2%
+11.3%
+11.0%
+11.7%
+12.2%
+4.0%
+4.2%
+4.3%
+4.0%
+3Q25
+4Q25
+1Q26
+2Q26
+Aero/Def/Med
+Telecom
+Consumer
+Automotive
+Computing & ESs
+Industrial
+
+===== PDF_PAGE 7/14 =====
+7
+Copyright © 2026 YAGEO Corporation. All Rights Reserved.
+2026年第二季營收明細
+• 所有區域營收金額均呈現成長。
+• 亞洲受惠於標準品與特殊品需求強勁，成長幅度相對突
+出。
+• 所有銷售通路持續展現成長動能。
+• 客戶對下半年之看法與展望正向。
+依銷售通路劃分
+依地理區域劃分
+
+===== PDF_PAGE 8/14 =====
+8
+Copyright © 2026 YAGEO Corporation. All Rights Reserved.
+淨金融負債／過去12 個月EBITDA
+2026年第二季財務彈性總結
+•
+穩健且持續的現金流來自：
+1. 強勁且具獲利能力的業務成長。
+1. 持續優化庫存水位。
+•
+持續專注於兼具財務靈活性與投入未來成長機會。
+•
+淨金融負債／過去12 個月EBITDA 因去年第四季併
+購芝浦電子攀升至高點後，持續改善。
+自由現金流（單位：新台幣百萬元）
+6,766 
+8,592 
+7,752 
+5,783 
+3Q25
+4Q25
+1Q26
+2Q26
+
+===== PDF_PAGE 9/14 =====
+9
+Copyright © 2026 YAGEO Corporation. All Rights Reserved.
+Q&A
+
+===== PDF_PAGE 10/14 =====
+10
+Copyright © 2026 YAGEO Corporation. All Rights Reserved.
+APPENDIX
+
+===== PDF_PAGE 11/14 =====
+11
+Copyright © 2026 YAGEO Corporation. All Rights Reserved.
+2026年第二季損益表
+- Q-Q/Y-Y Change of Net Sales, Cost of Sales , and EPS is in %, the rest of Changes is in percentage point.
+- The financial data is based on T-IFRS
+國巨合併(已檢閱)
+單位：百萬台幣
+
+===== PDF_PAGE 12/14 =====
+12
+Copyright © 2026 YAGEO Corporation. All Rights Reserved.
+2026年上半年度損益表
+- Q-Q/Y-Y Change of Net Sales, Cost of Sales , and EPS is in %, the rest of Changes is in percentage point.
+- The financial data is based on T-IFRS
+國巨合併(已檢閱)
+單位：百萬台幣
+
+===== PDF_PAGE 13/14 =====
+13
+Copyright © 2026 YAGEO Corporation. All Rights Reserved.
+2026年第二季資產負債表摘要
+- The financial data is based on T-IFRS
+國巨合併(已檢閱)
+單位：百萬台幣
+
+===== PDF_PAGE 14/14 =====
+14
+Copyright © 2026 YAGEO Corporation. All Rights Reserved.
+WWW.YAGEO.COM
+Thank you!謝謝你!
+

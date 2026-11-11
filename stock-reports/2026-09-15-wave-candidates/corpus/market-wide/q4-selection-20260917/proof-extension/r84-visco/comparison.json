@@ -1,0 +1,75 @@
+{
+  "asof": "2026-09-16(Wed)",
+  "price": 231.5,
+  "source": {
+    "url": "https://www.tpex.org.tw/www/zh-tw/afterTrading/peQryStock?date=2026/09/16&code=1565&response=json",
+    "sha256": "1ab130bb0672fb0581cc66f0398a4667124f9ea119c546807503621d49c35471",
+    "bytes": 2409,
+    "path": "tpex-1565-pe-20260916.json",
+    "subtitle": "1565 精華  115年09月",
+    "row": [
+      "115/09/16",
+      "11.93",
+      "6.05",
+      114,
+      "0.75",
+      "115Q2"
+    ]
+  },
+  "peer_ttm_pe": 11.93,
+  "interpretation": "精華歷史TTM本益比，是同業觀測錨；不是視陽前瞻公允倍數。",
+  "scenarios": [
+    {
+      "anchor": "元大年度預估橋",
+      "same_window_eps": 19.397277628032345,
+      "at_peer_ttm": {
+        "pe": 11.93,
+        "value": 231.40952210242588,
+        "upside_pct": -0.03908332508600898
+      },
+      "existing_sensitivity": [
+        {
+          "pe": 11,
+          "value": 213.3700539083558,
+          "upside_pct": -7.831510190775037
+        },
+        {
+          "pe": 12.5,
+          "value": 242.46597035040432,
+          "upside_pct": 4.7369202377556485
+        },
+        {
+          "pe": 14,
+          "value": 271.5618867924528,
+          "upside_pct": 17.305350666286312
+        }
+      ]
+    },
+    {
+      "anchor": "永豐年度預估橋",
+      "same_window_eps": 20.984739084132055,
+      "at_peer_ttm": {
+        "pe": 11.93,
+        "value": 250.3479372736954,
+        "upside_pct": 8.141657569630855
+      },
+      "existing_sensitivity": [
+        {
+          "pe": 11,
+          "value": 230.83212992545262,
+          "upside_pct": -0.2884967924610682
+        },
+        {
+          "pe": 12.5,
+          "value": 262.3092385516507,
+          "upside_pct": 13.308526372203321
+        },
+        {
+          "pe": 14,
+          "value": 293.78634717784877,
+          "upside_pct": 26.905549536867724
+        }
+      ]
+    }
+  ]
+}

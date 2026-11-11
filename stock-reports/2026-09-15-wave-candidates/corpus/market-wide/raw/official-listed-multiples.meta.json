@@ -1,0 +1,7 @@
+{
+  "url": "https://openapi.twse.com.tw/v1/exchangeReport/BWIBBU_ALL",
+  "retrieved_at": "2026-09-16T08:15:44.893603+00:00",
+  "sha256_received": "1674e62d58da3c5c309ef2f08023309e38d85f6066b825cf02c9fb0ba80ea940",
+  "sha256_stored_json": "a2dbde92dd1fdb1c7aed3c813b37e8cc71d07505617ab0d059c9f0766f17ebad",
+  "received_bytes": 116354
+}

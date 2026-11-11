@@ -1,0 +1,7 @@
+{
+  "url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockSuspended&start_date=2026-06-22&end_date=2026-09-15",
+  "retrieved_at": "2026-09-16T07:59:54.455555+00:00",
+  "sha256_received": "174b9dd2a270f0dab003e0521868e30147563033a040bb7c960e268a9bb4a1de",
+  "sha256_stored_json": "62ca3db9a2fbdf9cd41a7cac4677148d8a07e8ab3c52c1fce881ffe536a6f104",
+  "received_bytes": 10690
+}

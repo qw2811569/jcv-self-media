@@ -1,0 +1,7 @@
+{
+  "url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockTotalReturnIndex&data_id=TAIEX&start_date=2026-05-01&end_date=2026-09-16",
+  "retrieved_at": "2026-09-16T07:56:33.815796+00:00",
+  "sha256_received": "05e215a51801856415489f0e0b941a2c8f2ad736ca161cfeef0ee61761bf2b28",
+  "sha256_stored_json": "22e52e0626becda6ef763e24f3d46ada6386468616e377a66e04de6d3d5215ea",
+  "received_bytes": 5606
+}

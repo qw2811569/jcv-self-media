@@ -1,0 +1,9 @@
+{
+  "status": "APPROVED_FOR_OBSERVER",
+  "scope": "local build and isolated replay; live publication requires separate manifest approval",
+  "basis": "Claude static GO conditional B1 corrected with explicit unrounded division; B2 now shows all three score scenarios; native input review passed",
+  "files": {
+    "comparison.json": "99ed3af0e921c5a8aa39189d6ca49ec523381bb8f047777bebbcb7c93639a350",
+    "observer-policy.mjs": "6ba2f970197d032a2f0ef52b3992164acb19e8719f8bc5131078816d133b912d"
+  }
+}

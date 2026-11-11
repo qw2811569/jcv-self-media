@@ -1,0 +1,587 @@
+
+
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+    <script src="/js/key/core.js?version=20210524"></script>
+    <script src="/js/key/enc-base64.js?version=20210524"></script>
+    <script src="/js/key/cipher-core.js?version=20210524"></script>
+    <script src="/js/key/niubi.js?version=20210524"></script>
+    <script src="/js/jquery-Kit.min.js?version=20210524"></script> <!-- 版本3.5.1-->
+    <script src="/js/js.cookie.js?version=20210524"></script>
+    <script src="/js/Controller.js?version=20230117"></script>
+    <script src="https://www.gstatic.com/firebasejs/5.5.6/firebase.js"></script>
+    <script src="/js/AdColumn.js?version=20210524"></script>
+
+    
+    <script type='application/ld+json'>
+{
+  "@context": "http://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "首頁",
+      "item": "https://www.4gtv.tv/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "MONEY",
+      "item": "https://www.4gtv.tv/article/category/44"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "別只看台積電！富邦金、南亞、長榮、萬海…台股多頭行情外溢 10檔金融、傳產股接棒",
+      "item": "https://www.4gtv.tv/article/2026091604000010"
+    }
+  ]
+}
+</script>
+<script type='application/ld+json'>
+{
+  "@context": "http://schema.org",
+  "@type": "NewsArticle",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://www.4gtv.tv/article/2026091604000010"
+  },
+  "headline": "別只看台積電！富邦金、南亞、長榮、萬海…台股多頭行情外溢 10檔金融、傳產股接棒｜文章｜四季線上4gTV",
+  "image": "https://4gtvimg2.4gtv.tv/4gtv-Image/Production/Article/2026091604000010/202609160402180717.jpg",
+  "url": "https://www.4gtv.tv/article/2026091604000010",
+  "description": "撰文‧唐祖貽&nbsp;台股歷經修正後，近期又蓄勢待發，隨時準備突破新高。但這波領漲的主流已從電子，悄悄分散至金融與傳產，後兩者的類股指數還領先大盤、突破六月高點。其中有哪些個股值得留意呢？",
+  "datePublished": "2026-09-16T16:00:00+08:00",
+  "dateModified": "2026-09-16T16:00:00+08:00",
+  "author": {
+    "@type": "Organization",
+    "name": "四季線上4gTV"
+  },
+  "publisher": {
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://www.4gtv.tv/amp/img/LOGO4GTV.png",
+      "width": 271,
+      "height": 60
+    },
+    "@type": "Organization",
+    "name": "四季線上4gTV"
+  }
+}
+</script>
+<script type='application/ld+json'>
+{
+  "@context": "http://schema.org",
+  "@type": "ItemList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 0,
+      "url": "https://www.4gtv.tv/article/2026916W0423"
+    },
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "url": "https://www.4gtv.tv/article/2026916W0449"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "url": "https://www.4gtv.tv/article/2026091604000006"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "url": "https://www.4gtv.tv/article/2026916W0427"
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "url": "https://www.4gtv.tv/article/2026091604000012"
+    },
+    {
+      "@type": "ListItem",
+      "position": 5,
+      "url": "https://www.4gtv.tv/article/2026091502000004"
+    }
+  ]
+}
+</script>
+<title>
+	別只看台積電！富邦金、南亞、長榮、萬海…台股多頭行情外溢 10檔金融、傳產股接棒｜四季線上4gTV
+</title><meta charset="UTF-8" /><link rel="shortcut icon" href="/favicon-20171129111514165.ico" type="image/x-icon" />
+    <meta name="description" content="撰文‧唐祖貽&amp;nbsp;台股歷經修正後，近期又蓄勢待發，隨時準備突破新高。但這波領漲的主流已從電子，悄悄分散至金融與傳產，後兩者的類股指數還領先大盤、突破六月高點。其中有哪些個股值得留意呢？" />
+    <meta name="copyright" content="四季線上 4gTV 鳳梨傳媒股份有限公司" />
+    <meta property="og:title" content="別只看台積電！富邦金、南亞、長榮、萬海…台股多頭行情外溢 10檔金融、傳產股接棒｜四季線上4gTV" />
+    <meta property="og:description" content="撰文‧唐祖貽&amp;nbsp;台股歷經修正後，近期又蓄勢待發，隨時準備突破新高。但這波領漲的主流已從電子，悄悄分散至金融與傳產，後兩者的類股指數還領先大盤、突破六月高點。其中有哪些個股值得留意呢？" />
+    <meta property="og:url" content="https://www.4gtv.tv/article/2026091604000010" />
+    <meta property="og:image" content="https://4gtvimg2.4gtv.tv/4gtv-Image/Production/Article/2026091604000010/202609160402180717.jpg" />
+    <meta property="fb:pages" content="1459772070997662" />
+    
+    <link rel="canonical" href="https://www.ftvnews.com.tw/news/detail/2026916W0484" />
+
+    
+    <link rel="alternate" media="only screen and (max-width: 640px)" href="https://www.ftvnews.com.tw/news/detail/2026916W0484" />
+    <link rel="amphtml" href="https://www.4gtv.tv/amp/article/2026091604000010" />
+
+    
+    <meta name="keywords" content="別只看台積電！富邦金、南亞、長榮、萬海…台股多頭行情外溢 10檔金融、傳產股接棒,科技,財經,股市,台股,產業動態,熱門概念股" />
+    <meta name="image" content="https://4gtvimg2.4gtv.tv/4gtv-Image/Production/Article/2026091604000010/202609160402180717.jpg" />
+    <link rel="image_src" href="https://4gtvimg2.4gtv.tv/4gtv-Image/Production/Article/2026091604000010/202609160402180717.jpg" />
+    <meta property="og:type" content="article" /><meta property="og:site_name" content="四季線上4gTV" /><meta property="fb:app_id" content="706429862819437" /><meta property="article:author" content="https://www.facebook.com/4gtv.tv" /><meta property="article:publisher" content="https://www.facebook.com/4gtv.tv" /><meta name="viewport" content="width=device-width,minimum-scale=1,initial-scale=1,user-scalable=no" /><meta name="google-site-verification" content="zyKf_ZhayT82hMqKJAYlRr8aJitBLr4C6Bp4PK8uKRo" /><meta name="apple-mobile-web-app-capable" content="yes" /><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+
+    <!-- Dable -->
+    <meta property="article:section" content="MONEY"><meta property="article:published_time" content="2026-09-16T16:00:00Z"><meta property="dable:item_id" content="2026091604000010"><link rel="stylesheet" href="/css/jquery.bxslider.css?version=20210524" />
+    <script src="/js/jquery.bxslider.js?version=20210524"></script>
+    <script src="/js/jquery.lazy.js?version=20210524"></script>
+    <script src="/js/jquery.mobile-events.min.js?version=20210524"></script>
+
+    <!-- flowplayer主程式 -->
+    <script type="text/javascript" src="/library/package/flowplayer.js?version=20210524"></script>
+    <link rel="stylesheet" type="text/css" href="/library/skin/flowplayer7.css?version=20210524" /><link rel="stylesheet" type="text/css" href="/library/skin/flowplayervod.css?version=20210524" />
+    <script type="application/javascript" src="/library/package/flowplayer.vod-quality-selector.min.js?version=20210524"></script>
+
+    <!-- hls.js release -->
+    <script src="/library/package/hls.min.js?version=20210524"></script>
+
+    <!-- Google IMA SDK for HTML5 -->
+    <script type="text/javascript" src="//imasdk.googleapis.com/js/sdkloader/ima3.js?version=20210524"></script>
+    <!--  -->
+    <script type="text/javascript" src="/library/4gTVRecreationPlayer.js?version=20210524"></script>
+    <script type="text/javascript" src="/library/4gTVRecreationTool.js?version=20210524"></script>
+    <!-- mark -->
+    <script type="text/javascript" src="/library/4gTVmark.js?version=20210524"></script>
+    <link rel="stylesheet" type="text/css" href="/library/skin/4gTVmark.css?version=20210524" />
+
+    
+    <!-- AD 新版Start-->
+    <script>
+        var slot1, slot2, slot3, slot4;
+        var rankAD;
+        // Load GPT asynchronously
+        var googletag = googletag || {};
+        googletag.cmd = googletag.cmd || [];
+        googletag.cmd.push(function () {
+            //AD 970
+            slot1 = googletag.defineSlot(AdColumn_Entertainment_01, [[970, 250]], "div-gpt-ad-1516786718736-0").
+                addService(googletag.pubads());
+            //AD 300
+            slot2 = googletag.defineSlot(AdColumn_Entertainment_02, [[300, 250]], 'div-gpt-ad-1567139299921-0').
+                addService(googletag.pubads());
+            slot3 = googletag.defineSlot(AdColumn_Entertainment_03, [[300, 250]], 'div-gpt-ad-1567138388552-0').
+                addService(googletag.pubads());
+            slot4 = googletag.defineSlot(AdColumn_Entertainment_04, [[300, 250], [300, 600]], 'div-gpt-ad-1546483470570-0').
+                addService(googletag.pubads());
+
+            googletag.pubads().collapseEmptyDivs();
+            googletag.enableServices();
+            googletag.display("div-gpt-ad-1516786718736-0");
+            //googletag.display("div-gpt-ad-1567139299921-0");
+            googletag.display("div-gpt-ad-1567138388552-0");
+            googletag.display("div-gpt-ad-1546483470570-0");
+            //setInterval(function () { googletag.pubads().refresh([slot1, slot2, slot3, slot4]); }, timeGoogle);
+
+            //window_scroll();
+            //$(window).scroll(window_scroll);
+            //另外需求可調整
+            //googletag.pubads().addEventListener('slotRenderEnded', function (e) {
+            //    let slotName = e.slot.getAdUnitPath();
+            //    //console.log(slotName);
+            //    //console.log('看這裡:' + e.isEmpty);
+            //    if (slotName == AdColumn_Entertainment_02) {
+            //        if (e.isEmpty) {
+            //            //console.log("沒有廣告");
+            //            $('#div-gpt-ad-1567139299921-0').html('<a href="/purchase.html"><img src="/image/AD300x250.jpg" class="PropagandaAd" /></a>');
+            //        }
+            //    }
+            //    //if (slotName == '/538560311/4gTV_web_ET_display_Top') {
+            //    //    if (!e.isEmpty) {
+            //    //        //console.log('Top有廣告')
+            //    //    } else {
+            //    //        //console.log('Top無廣告');
+            //    //    }
+            //    //}
+            //});//slotRenderEnded---end
+
+
+
+
+        });
+
+    </script>
+
+    <link rel="stylesheet" type="text/css" href="/css/ovar_all.css?version=20210524" /><link rel="stylesheet" type="text/css" href="/css/Article/article_sub.min.css?version=20260917" />
+    
+    <script src="/js/Article/Article-sub-aspx.js?version=20230117"></script>
+    <script src="/js/Article/share.js?version=20210524"></script>
+    <script src="/js/Article/share01.js?version=20210524"></script>
+</head>
+<body>
+    <div id="header" string="文章"></div>
+    <div class="Header-nav">
+        <nav>
+            <ul class="mainnavl">
+                <li class='hasSubcat'><a href='/article/category/1' data-id='1' type='1' class='tit'>娛樂看過來</a><div class='nav-list' data-id='1' type='1'><div class='menu-item'><ul><li data-id='83' type='1'><a href='/article/category/83'>金鐘獎</a></li></ul></div><div class='content-item' data-id='1' type='1'><ul class='content_center_list_box'></ul><a href='/article/category/1' class='See-more'>看更多》</a></div><div class='content-item' data-id='83' type='1'><ul class='content_center_list_box'></ul><a href='/article/category/83' class='See-more'>看更多》</a></div></div></li><li class='hasSubcat'><a href='/article/category/2' data-id='2' type='1' class='tit'>民視戲劇</a><div class='nav-list' data-id='2' type='1'><div class='menu-item'><ul><li data-id='88' type='1'><a href='/article/category/88'>好運來</a></li><li data-id='92' type='1'><a href='/article/category/92'>豆腐媽媽</a></li><li data-id='79' type='1'><a href='/article/category/79'>愛的榮耀</a></li><li data-id='76' type='1'><a href='/article/category/76'>市井豪門</a></li><li data-id='52' type='1'><a href='/article/category/52'>黃金歲月</a></li><li data-id='7' type='1'><a href='/article/category/7'>多情城市</a></li><li data-id='8' type='1'><a href='/article/category/8'>鏡子森林</a></li></ul></div><div class='content-item' data-id='2' type='1'><ul class='content_center_list_box'></ul><a href='/article/category/2' class='See-more'>看更多》</a></div><div class='content-item' data-id='88' type='1'><ul class='content_center_list_box'></ul><a href='/article/category/88' class='See-more'>看更多》</a></div><div class='content-item' data-id='92' type='1'><ul class='content_center_list_box'></ul><a href='/article/category/92' class='See-more'>看更多》</a></div><div class='content-item' data-id='79' type='1'><ul class='content_center_list_box'></ul><a href='/article/category/79' class='See-more'>看更多》</a></div><div class='content-item' data-id='76' type='1'><ul class='content_center_list_box'></ul><a href='/article/category/76' class='See-more'>看更多》</a></div><div class='content-item' data-id='52' type='1'><ul class='content_center_list_box'></ul><a href='/article/category/52' class='See-more'>看更多》</a></div><div class='content-item' data-id='7' type='1'><ul class='content_center_list_box'></ul><a href='/article/category/7' class='See-more'>看更多》</a></div><div class='content-item' data-id='8' type='1'><ul class='content_center_list_box'></ul><a href='/article/category/8' class='See-more'>看更多》</a></div></div></li><li class='hasSubcat'><a href='/article/category/3' data-id='3' type='1' class='tit'>民視綜藝</a><div class='nav-list' data-id='3' type='1'><div class='menu-item'><ul><li data-id='10' type='1'><a href='/article/category/10'>綜藝大集合</a></li><li data-id='81' type='1'><a href='/article/category/81'>超級冰冰秀</a></li><li data-id='11' type='1'><a href='/article/category/11'>綜藝新時代</a></li><li data-id='82' type='1'><a href='/article/category/82'>姊妹亮起來</a></li><li data-id='33' type='1'><a href='/article/category/33'>醫學大聯盟</a></li><li data-id='13' type='1'><a href='/article/category/13'>GO GO Taiwan</a></li><li data-id='56' type='1'><a href='/article/category/56'>明星許願池</a></li><li data-id='73' type='1'><a href='/article/category/73'>最強綜藝秀</a></li><li data-id='77' type='1'><a href='/article/category/77'>全能歌手</a></li><li data-id='80' type='1'><a href='/article/category/80'>鬥陣大廟埕</a></li><li data-id='37' type='1'><a href='/article/category/37'>玩命街頭</a></li><li data-id='89' type='1'><a href='/article/category/89'>我的成長</a></li><li data-id='38' type='1'><a href='/article/category/38'>娛樂超skr</a></li><li data-id='40' type='1'><a href='/article/category/40'>幸福保衛戰</a></li></ul></div><div class='content-item' data-id='3' type='1'><ul class='content_center_list_box'></ul><a href='/article/category/3' class='See-more'>看更多》</a></div><div class='content-item' data-id='10' type='1'><ul class='content_center_list_box'></ul><a href='/article/category/10' class='See-more'>看更多》</a></div><div class='content-item' data-id='81' type='1'><ul class='content_center_list_box'></ul><a href='/article/category/81' class='See-more'>看更多》</a></div><div class='content-item' data-id='11' type='1'><ul class='content_center_list_box'></ul><a href='/article/category/11' class='See-more'>看更多》</a></div><div class='content-item' data-id='82' type='1'><ul class='content_center_list_box'></ul><a href='/article/category/82' class='See-more'>看更多》</a></div><div class='content-item' data-id='33' type='1'><ul class='content_center_list_box'></ul><a href='/article/category/33' class='See-more'>看更多》</a></div><div class='content-item' data-id='13' type='1'><ul class='content_center_list_box'></ul><a href='/article/category/13' class='See-more'>看更多》</a></div><div class='content-item' data-id='56' type='1'><ul class='content_center_list_box'></ul><a href='/article/category/56' class='See-more'>看更多》</a></div><div class='content-item' data-id='73' type='1'><ul class='content_center_list_box'></ul><a href='/article/category/73' class='See-more'>看更多》</a></div><div class='content-item' data-id='77' type='1'><ul class='content_center_list_box'></ul><a href='/article/category/77' class='See-more'>看更多》</a></div><div class='content-item' data-id='80' type='1'><ul class='content_center_list_box'></ul><a href='/article/category/80' class='See-more'>看更多》</a></div><div class='content-item' data-id='37' type='1'><ul class='content_center_list_box'></ul><a href='/article/category/37' class='See-more'>看更多》</a></div><div class='content-item' data-id='89' type='1'><ul class='content_center_list_box'></ul><a href='/article/category/89' class='See-more'>看更多》</a></div><div class='content-item' data-id='38' type='1'><ul class='content_center_list_box'></ul><a href='/article/category/38' class='See-more'>看更多》</a></div><div class='content-item' data-id='40' type='1'><ul class='content_center_list_box'></ul><a href='/article/category/40' class='See-more'>看更多》</a></div></div></li><li class='hasSubcat'><a href='/article/category/66' data-id='66' type='1' class='tit'>民視第一發發發</a><div class='nav-list' data-id='66' type='1'><div class='menu-item'><ul></ul></div><div class='content-item' data-id='66' type='1'><ul class='content_center_list_box'></ul><a href='/article/category/66' class='See-more'>看更多》</a></div></div></li><li class='hasSubcat'><a href='/article/category/4' data-id='4' type='1' class='tit'>好推薦</a><div class='nav-list' data-id='4' type='1'><div class='menu-item'><ul><li data-id='17' type='1'><a href='/article/category/17'>綜合</a></li><li data-id='18' type='1'><a href='/article/category/18'>戲劇</a></li><li data-id='19' type='1'><a href='/article/category/19'>電影與紀錄片</a></li><li data-id='20' type='1'><a href='/article/category/20'>音樂綜藝</a></li><li data-id='21' type='1'><a href='/article/category/21'>兒童與青少年</a></li><li data-id='22' type='1'><a href='/article/category/22'>新聞財經</a></li><li data-id='23' type='1'><a href='/article/category/23'>運動休閒</a></li><li data-id='24' type='1'><a href='/article/category/24'>生活旅遊時尚</a></li></ul></div><div class='content-item' data-id='4' type='1'><ul class='content_center_list_box'></ul><a href='/article/category/4' class='See-more'>看更多》</a></div><div class='content-item' data-id='17' type='1'><ul class='content_center_list_box'></ul><a href='/article/category/17' class='See-more'>看更多》</a></div><div class='content-item' data-id='18' type='1'><ul class='content_center_list_box'></ul><a href='/article/category/18' class='See-more'>看更多》</a></div><div class='content-item' data-id='19' type='1'><ul class='content_center_list_box'></ul><a href='/article/category/19' class='See-more'>看更多》</a></div><div class='content-item' data-id='20' type='1'><ul class='content_center_list_box'></ul><a href='/article/category/20' class='See-more'>看更多》</a></div><div class='content-item' data-id='21' type='1'><ul class='content_center_list_box'></ul><a href='/article/category/21' class='See-more'>看更多》</a></div><div class='content-item' data-id='22' type='1'><ul class='content_center_list_box'></ul><a href='/article/category/22' class='See-more'>看更多》</a></div><div class='content-item' data-id='23' type='1'><ul class='content_center_list_box'></ul><a href='/article/category/23' class='See-more'>看更多》</a></div><div class='content-item' data-id='24' type='1'><ul class='content_center_list_box'></ul><a href='/article/category/24' class='See-more'>看更多》</a></div></div></li><li class='hasSubcat'><a href='/article/category/6' data-id='6' type='1' class='tit'>HOT生活</a><div class='nav-list' data-id='6' type='1'><div class='menu-item'><ul><li data-id='47' type='1'><a href='/article/category/47'>藝想世界</a></li><li data-id='32' type='1'><a href='/article/category/32'>重要連線</a></li></ul></div><div class='content-item' data-id='6' type='1'><ul class='content_center_list_box'></ul><a href='/article/category/6' class='See-more'>看更多》</a></div><div class='content-item' data-id='47' type='1'><ul class='content_center_list_box'></ul><a href='/article/category/47' class='See-more'>看更多》</a></div><div class='content-item' data-id='32' type='1'><ul class='content_center_list_box'></ul><a href='/article/category/32' class='See-more'>看更多》</a></div></div></li><li class='hasSubcat'><a href='/article/category/45' data-id='45' type='1' class='tit'>來運動</a><div class='nav-list' data-id='45' type='1'><div class='menu-item'><ul></ul></div><div class='content-item' data-id='45' type='1'><ul class='content_center_list_box'></ul><a href='/article/category/45' class='See-more'>看更多》</a></div></div></li><li class='hasSubcat'><a href='/article/category/42' data-id='42' type='1' class='tit'>找健康</a><div class='nav-list' data-id='42' type='1'><div class='menu-item'><ul><li data-id='68' type='1'><a href='/article/category/68'>Now健康</a></li><li data-id='69' type='1'><a href='/article/category/69'>今健康</a></li><li data-id='70' type='1'><a href='/article/category/70'>健康醫療網</a></li><li data-id='71' type='1'><a href='/article/category/71'>每日健康</a></li><li data-id='72' type='1'><a href='/article/category/72'>潮健康</a></li></ul></div><div class='content-item' data-id='42' type='1'><ul class='content_center_list_box'></ul><a href='/article/category/42' class='See-more'>看更多》</a></div><div class='content-item' data-id='68' type='1'><ul class='content_center_list_box'></ul><a href='/article/category/68' class='See-more'>看更多》</a></div><div class='content-item' data-id='69' type='1'><ul class='content_center_list_box'></ul><a href='/article/category/69' class='See-more'>看更多》</a></div><div class='content-item' data-id='70' type='1'><ul class='content_center_list_box'></ul><a href='/article/category/70' class='See-more'>看更多》</a></div><div class='content-item' data-id='71' type='1'><ul class='content_center_list_box'></ul><a href='/article/category/71' class='See-more'>看更多》</a></div><div class='content-item' data-id='72' type='1'><ul class='content_center_list_box'></ul><a href='/article/category/72' class='See-more'>看更多》</a></div></div></li><li class='hasSubcat'><a href='/article/category/43' data-id='43' type='1' class='tit'>看天氣</a><div class='nav-list' data-id='43' type='1'><div class='menu-item'><ul></ul></div><div class='content-item' data-id='43' type='1'><ul class='content_center_list_box'></ul><a href='/article/category/43' class='See-more'>看更多》</a></div></div></li><li class='hasSubcat'><a href='/article/category/44' data-id='44' type='1' class='tit'>MONEY</a><div class='nav-list' data-id='44' type='1'><div class='menu-item'><ul></ul></div><div class='content-item' data-id='44' type='1'><ul class='content_center_list_box'></ul><a href='/article/category/44' class='See-more'>看更多》</a></div></div></li><li class='hasSubcat'><a href='/article/category/41' data-id='41' type='1' class='tit'>享美食</a><div class='nav-list' data-id='41' type='1'><div class='menu-item'><ul></ul></div><div class='content-item' data-id='41' type='1'><ul class='content_center_list_box'></ul><a href='/article/category/41' class='See-more'>看更多》</a></div></div></li><li class='hasSubcat'><a href='/article/category/46' data-id='46' type='1' class='tit'>出去玩</a><div class='nav-list' data-id='46' type='1'><div class='menu-item'><ul></ul></div><div class='content-item' data-id='46' type='1'><ul class='content_center_list_box'></ul><a href='/article/category/46' class='See-more'>看更多》</a></div></div></li>
+            </ul>
+        </nav>
+    </div>
+    <main>
+        <article>
+            
+            <div class="content">
+                <div class="EntertainmentStar">
+                    <div class="backgroundLayout">
+                        <a href="/">四季線上</a><i>＞</i><a href="/article/category/44">MONEY</a>
+                        
+                    </div>
+                </div>
+
+                <!-- ＊起始(Y)-->
+                <div class="section" itemprop="articleBody">
+                    <h1 class="title_name" id="title_name">
+                        別只看台積電！富邦金、南亞、長榮、萬海…台股多頭行情外溢 10檔金融、傳產股接棒
+                    </h1>
+                    <div class="TimeShare">
+                        <!--logo-->
+                        <img src='https://www.ftvnews.com.tw/images/logo.png' alt='民視新聞網' style='width: 20%;margin-right: .5em;'>
+                        <span class="time_doc" id="time_doc">
+                            2026-09-16 16:00
+                        </span>
+                        <div class="social-icon">
+                            <a href="#MessageAnchor" class="share-message"></a>
+                            <div class="share-fb" id="share-fb"></div>
+                            <!--<a href="#" class="share-fb" id="share-fb"></a>-->
+                            <a class="share-line" id="share-line"></a>
+                            <div class="LikeShare" style="">
+                                <!--按讚-->
+                                <div class="fb-like" data-href="https://www.facebook.com/4gtv.tv/" data-layout="button_count" data-action="like" data-size="small" data-show-faces="false" data-share="false"></div>
+                            </div>
+                        </div>
+                        <ul class="txt_level" id="txt_level">
+                            <li data-size="xs">小</li>
+                            <li class="active" data-size="mid">中</li>
+                            <li data-size="lg">大</li>
+                        </ul>
+                    </div>
+                    <div class="content-ImgOrVideo" id="content-ImgOrVideo">
+                        
+                        <img id="Image_HeadFrame" title="別只看台積電！富邦金、南亞、長榮、萬海…台股多頭行情外溢 10檔金融、傳產股接棒" src="https://4gtvimg2.4gtv.tv/4gtv-Image/Production/Article/2026091604000010/202609160402180717.jpg" alt="別只看台積電！富邦金、南亞、長榮、萬海…台股多頭行情外溢 10檔金融、傳產股接棒" />
+                    </div>
+
+                    <div id="audioVideo">
+                        
+                    </div>
+                    
+          
+                    <p class="description" id="description">
+                        撰文‧唐祖貽&amp;nbsp;台股歷經修正後，近期又蓄勢待發，隨時準備突破新高。但這波領漲的主流已從電子，悄悄分散至金融與傳產，後兩者的類股指數還領先大盤、突破六月高點。其中有哪些個股值得留意呢？
+                    </p>
+                    <!-- HTML編輯器呈現-->
+                    <div class="content-Body mid" id="content-Body">
+                        <p>撰文‧唐祖貽</p><p>&nbsp;台股歷經修正後，近期又蓄勢待發，隨時準備突破新高。但這波領漲的主流已從電子，悄悄分散至金融與傳產，後兩者的類股指數還領先大盤、突破六月高點。其中有哪些個股值得留意呢？</p><p>&nbsp;台股經歷六、七月的修正，八月展開反彈，加權指數近期又逼近歷史高點48218點，似乎隨時可以再創新高。</p><p><br><br></p><p>八月至今的指數雖然漲了不少，但並非如以往僅由AI族群單獨領軍，而是AI、半導體主要權值股，搭配上半年漲幅相對落後的金融與傳產股一起上攻，且金融與非金電指數都已領先突破六月高點，金融指數更是頻創歷史新高。金融、傳產等非電子股的助攻，將更有利於大盤穩健漲升。</p><p><br><br></p><p>金融股的大漲，有堅強基本面做後盾，今年前八月各金控自結稅後純益高達5788.96億元，年增率73.2％，是史上最佳紀錄。</p><p><br><br></p><p>台股成交熱 &nbsp;金融三業有利基</p><p><br><br></p><p>高成長的原因，概略來說，壽險方面是因投資型保單熱銷，以及會計制度改變，大幅降低匯率避險成本；銀行則是科技業貸款需求大增，利差擴大；證券業的成長因素不難理解，主要即受惠台股成交量熱絡，金融三業可說是各有利基。</p><p><br><br></p><p>尤其因為今年的高獲利，可以預期明年配息也會很大方，有機會價差、股息兩頭賺。有意布局金融股的投資人，除了可考慮藉由元大MSCI金融（0055）切入外，附表所挑選的市值前五大金控，獲利成長且配息優，亦可作為參考對象。</p><p><br><br></p><p>至於傳產股，從非金電指數的前十大權值股觀察，涵蓋塑化、航運等產業，生技股的藥華藥（6446）可說是一枝獨秀。其中，AI帶動的投資旋風，使得切入關鍵原材料的傳產股獲利水漲船高，以南亞（1303）最受矚目。</p><p><br><br></p><p>南亞在台塑集團中的分工，就是以電子材料事業為主，並轉投資南亞科（2408）、南電（8046）等公司。今年上半年電子材料營收占比由去年同期的44％升至52％，第二季更貢獻超過75％的營業利益，加上處分轉投資收益豐厚，使得第二季單季每股稅後純益（EPS）達3.37元，創下史上單季新高；上半年累計5.17元，也是同期新高。</p><p></p><figure><img alt='別只看台積電！富邦金、南亞、長榮、萬海…台股多頭行情外溢 10檔金融、傳產股接棒' src="https://4gtvimg2.4gtv.tv/4gtv-Image/Production/Article/2026091604000010/202609160404183085.jpg" class="fr-fic fr-dib"></figure><br><p></p><p><br></p><p>展望下半年營運，公司指出，電子材料如高階銅箔基板（CCL）、ABF載板等產品量價齊揚，電子材料產線持續高稼動率；第三季電子材料、電子用途聚酯膜及環氧樹脂都是成長來源。另外，乙二醇（EG）供需改善及塑膠加工需求，也能貢獻獲利，唯有聚酯紡織仍相對疲弱。</p><p><br><br></p><p>近期熱門的話題是，輝達正在尋找損耗因子更低的下一代CCL，可能由聚四氟乙烯（PTFE）取代現有的環氧樹脂或玻纖材料。</p><p><br><br></p><p>南亞的產品雖以環氧樹脂為主，但摩根大通最新報告指出，即使輝達最終選擇PTFE，由於南亞過去也有生產PTFE CCL的經驗，並取得多項相關專利，因此市場可能低估南亞在PTFE領域的能力。摩根大通並預估，南亞今年EPS可達13.38元，明年更跳至24.18元，目標價350元。</p><p><br><br></p><p>南亞掌握電子原材料的技術與產能，前景看好。今年以來市值大幅成長291.4％（還原權值），躍為非金電指數第一大權值股，惟近期短線漲幅已大，可等股價回檔到月線附近再行買進。</p><p><br><br></p><p>至於航運，受惠於傳統旺季來臨，以及地緣政治干擾船舶調度，運費易漲難跌，上海航交所運價指數（SCFI）已連漲七周，且中國十一長假將至，出貨需求提前啟動，無論貨櫃或散裝，業績都明顯提升。</p><p><br><br></p><p>貨運需求增溫 &nbsp;航運逢旺季</p><p><br><br></p><p>表中的長榮（2603）與萬海（2615）七月營收即已明顯跳升，八月繼續衝高。長榮前七月累計營收年增率已由負轉正，萬海八月營收則已是連續第五個月年增率與月增率同升。旺季效應逐漸顯現。</p><p><br><br></p><p>法人指出，由於美國新關稅與現況差距不大，短期影響進口貨量有限，可望延續旺季出貨動能。另外，若干碼頭出現壅塞狀況、運力供給相對緊縮，也有利於運價維持高檔，股價在月線附近都是不錯的布局點。</p><p><br></p><p>散裝航運龍頭之一慧洋－KY（2637），也受惠運價上揚，加上認列兩艘船舶處分利益，前八月自結稅前EPS達6.81元，已超越去年全年。公司看好第四季北美穀物出貨與冬季燃煤需求，運價可望維持高檔；加上公司將積極處分舊船，優化船隊結構，全年獲利可望創下2022年疫情後新高，可逢低買進。</p><p><br><br></p><p>(閱讀全文&hellip;<a href="https://btoday.cc/9m45j8)" target="_blank">https://btoday.cc/9m45j8)</a></p><p>延伸閱讀：</p><p><a href="https://www.businesstoday.com.tw/article/category/183030/post/202609130006/" target="_blank">2026中秋禮金／13縣市發錢了！這縣市最高領1.2萬&hellip;誰有資格領？發放金額、入帳時間方式一次看</a></p><p data-empty="true"><br></p><p><a href="https://www.businesstoday.com.tw/article/category/183008/post/202609140036/" target="_blank"> 賣掉玉山金、裕融！女工程師存股4年就財富自由、年領200萬股息：忘掉股價吧，你該專注在「張數」</a></p><p data-empty="true"><br></p><p><br><br></p><p style='color:#e83b2a;font-weight: 700;'>《民視新聞網》提醒您：內容僅供參考，投資人於決策時應審慎評估風險，並就投資結果自行負責。</p><p style="font-size: .8em;">【原文出處】：<a href="https://www.ftvnews.com.tw/news/detail/2026916W0484" target="_blank" style="color: #dc3632;">別只看台積電！富邦金、南亞、長榮、萬海…台股多頭行情外溢 10檔金融、傳產股接棒</a></p>
+                    </div>
+                    <div id="divSearch" class="content-search">
+                        <span title="關鍵字"></span>
+                        <div class="inline-search">
+                            <a href="/Search_results.html?KEYWORD=科技" target="_blank" title="科技">科技</a>,<a href="/Search_results.html?KEYWORD=財經" target="_blank" title="財經">財經</a>,<a href="/Search_results.html?KEYWORD=股市" target="_blank" title="股市">股市</a>,<a href="/Search_results.html?KEYWORD=台股" target="_blank" title="台股">台股</a>,<a href="/Search_results.html?KEYWORD=產業動態" target="_blank" title="產業動態">產業動態</a>,<a href="/Search_results.html?KEYWORD=熱門概念股" target="_blank" title="熱門概念股">熱門概念股</a>
+                            
+                        </div>
+                    </div>
+
+                    <div id="divFurtherReading" class="Further-reading">
+                        <div class="title">
+                            <h2>延伸閱讀</h2>
+                        </div>
+                        
+                        
+
+                        
+                        <div>
+                            <a href="https://www.ftvnews.com.tw/news/detail/2026916W0423" class="Reading" target="_blank"><div class="pic"><img src="https://cdn.ftvnews.com.tw/manasystem/FileData/News/1/03148765-9e11-4955-87fc-0915b821e5c8.jpg" alt="中國開通平陸運河直通大海　縮短運輸成本助區域貿易"/>{PLAYICON}</div><div class="tit-text"><h3>中國開通平陸運河直通大海　縮短運輸成本助區域貿易</h3><p>2026/09/16 15:09:22</p></div></a><a href="https://www.ftvnews.com.tw/news/detail/2026916W0449" class="Reading" target="_blank"><div class="pic"><img src="https://cdn.ftvnews.com.tw/manasystem/FileData/News/1/854bb9e6-3c92-4657-a99b-6ed468277220.jpg" alt="矽格、台星科、南茂...台廠封測小巨人出列！台積電、日月光砸近兆元衝刺最先進封裝"/>{PLAYICON}</div><div class="tit-text"><h3>矽格、台星科、南茂...台廠封測小巨人出列！台積電、日月光砸近兆元衝刺最先進封裝</h3><p>2026/09/16 15:34:43</p></div></a><a href="/article/2026091604000006" class="Reading" target="_blank"><div class="pic"><img src="https://4gtvimg2.4gtv.tv/4gtv-Image/Production/Article/2026091604000006/m_202609160402060105.jpg" alt="「燈不是亮就好」堤維西二代接班4年攻智慧車燈：不是把上一代的路改寫儒億如何搏對手"/></div><div class="tit-text"><h3>「燈不是亮就好」堤維西二代接班4年攻智慧車燈：不是把上一代的路改寫儒億如何搏對手</h3><p>2026-09-16 15:54</p></div></a><a href="https://www.ftvnews.com.tw/news/detail/2026916W0427" class="Reading" target="_blank"><div class="pic"><img src="https://cdn.ftvnews.com.tw/manasystem/FileData/News/1/2323d7bf-3b20-4ea0-8b84-ebd022646c44.jpg" alt="德天然氣庫存創同期新低　官方擬祭市場誘因穩定供氣"/>{PLAYICON}</div><div class="tit-text"><h3>德天然氣庫存創同期新低　官方擬祭市場誘因穩定供氣</h3><p>2026/09/16 15:19:23</p></div></a><a href="/article/2026091604000012" class="Reading" target="_blank"><div class="pic"><img src="https://4gtvimg2.4gtv.tv/4gtv-Image/Production/Article/2026091604000012/m_202609160413186259.jpg" alt="打造高資產金融服務平台 這家金控客戶資產管理規模近400億元"/></div><div class="tit-text"><h3>打造高資產金融服務平台 這家金控客戶資產管理規模近400億元</h3><p>2026-09-16 16:04</p></div></a><a href="/article/2026091502000004" class="Reading" target="_blank"><div class="pic"><img src="https://4gtvimg2.4gtv.tv/4gtv-Image/Production/Article/2026091502000004/m_202609150201063302.jpg" alt="崇越科技總部獲黃金級WELL健康建築認證 整合集團大健康資源　打造以人為本的幸福"/></div><div class="tit-text"><h3>崇越科技總部獲黃金級WELL健康建築認證 整合集團大健康資源　打造以人為本的幸福</h3><p>2026-09-15 13:54</p></div></a>
+                            
+                        </div>
+                    </div>
+                </div>
+                <!-- 結尾  -->
+
+
+                <div class="section FontArticle">
+                    <p class="tit-h2" id="MessageAnchor">我要留言<img src="../image/circular-message.png" alt="留言" /></p>
+                    <div id="fb_like"></div>
+                </div>
+
+                <!--<div class="section FontArticle">
+                    <h5>推薦內容</h5>
+                    <div class="content-data">
+                        <ul id="popular_rank">
+                            <li>
+                                <a href="entertainment_sub.html?ID=2019110804000004">
+                                    <div class="pic">
+                                        <img class="pic-img" src="https://cc.tvbs.com.tw/img/upload/2019/10/29/20191029104058-a834b089.jpg" />
+                                    </div>
+                                    <p>加州野火燒入豪宅區　阿諾半夜帶家人逃命</p>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="entertainment_sub.html?ID=2019110702000001">
+                                    <div class="pic">
+                                        <img class="pic-img" src="https://cc.tvbs.com.tw/img/upload/2019/10/29/20191029105825-47b16c01.jpg" />
+                                    </div>
+                                    <p>22歲拳擊手刺死母　90歲外婆目睹被孫亂拳打死</p>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="entertainment_sub.html?ID=2019111103000001">
+                                    <div class="pic">
+                                        <img class="pic-img" src="https://cc.tvbs.com.tw/img/upload/2019/10/29/20191029100429-a17bce52.jpg" />
+                                        <div class="file-hover-e">
+                                            <div class="play-img">
+                                                <img src="image/play.png">
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <p>難釋懷阿翔偷吃？Grace「雙眼全腫」憔悴現身曝近況</p>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="entertainment_sub.html?ID=2019111103000001">
+                                    <div class="pic">
+                                        <img class="pic-img" src="https://cc.tvbs.com.tw/img/upload/2019/10/29/20191029105825-47b16c01.jpg" />
+                                    </div>
+                                    <p>難釋懷阿翔偷吃？Grace「雙眼全腫」憔悴現身曝近況</p>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="entertainment_sub.html?ID=2019110804000004">
+                                    <div class="pic">
+                                        <img class="pic-img" src="https://cc.tvbs.com.tw/img/upload/2019/10/29/20191029104058-a834b089.jpg" />
+                                    </div>
+                                    <p>加州野火燒入豪宅區　阿諾半夜帶家人逃命</p>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="entertainment_sub.html?ID=2019110702000001">
+                                    <div class="pic">
+                                        <img class="pic-img" src="https://cc.tvbs.com.tw/img/upload/2019/10/29/20191029105825-47b16c01.jpg" />
+                                    </div>
+                                    <p>22歲拳擊手刺死母　90歲外婆目睹被孫亂拳打死</p>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="entertainment_sub.html?ID=2019111103000001">
+                                    <div class="pic">
+                                        <img class="pic-img" src="https://cc.tvbs.com.tw/img/upload/2019/10/29/20191029100429-a17bce52.jpg" />
+                                        <div class="file-hover-e">
+                                            <div class="play-img">
+                                                <img src="image/play.png">
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <p>難釋懷阿翔偷吃？Grace「雙眼全腫」憔悴現身曝近況</p>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="entertainment_sub.html?ID=2019111103000001">
+                                    <div class="pic">
+                                        <img class="pic-img" src="https://cc.tvbs.com.tw/img/upload/2019/10/29/20191029105825-47b16c01.jpg" />
+                                    </div>
+                                    <p>難釋懷阿翔偷吃？Grace「雙眼全腫」憔悴現身曝近況</p>
+                                </a>
+                            </li>
+                        </ul>
+                        <div class="more-drama">
+                            <div class="more-drama-btn">
+                                <span>＋載入更多</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>-->
+            </div>
+
+        </article>
+        <aside>
+            <div class="content_right">
+                <div class="ad-content margin_b20" id="div-gpt-ad-1567139299921-0"></div>
+
+                <!--<div class="sidebar margin_b20">
+                    <h3>大家都在看</h3>
+                    <div class="popular_text_rank">
+                        <div class="list_text">
+                            <a href="entertainment_sub.html">
+                                <div class="no">1</div>
+                                <h2 class="txt">謝霆鋒爆哭？83歲謝賢驚傳「腦中風離世」　公司回應了</h2>
+                            </a>
+                            <a href="entertainment_sub.html">
+                                <div class="no">2</div>
+                                <h2 class="txt">難釋懷阿翔偷吃？Grace「雙眼全腫」憔悴現身曝近況</h2>
+                            </a>
+                            <a href="entertainment_sub.html">
+                                <div class="no">3</div>
+                                <h2 class="txt">韓國瑜傾聽之旅被轟「滾出台灣」　謝震武幫說話了</h2>
+                            </a>
+                            <a href="entertainment_sub.html">
+                                <div class="no">4</div>
+                                <h2 class="txt">韓國瑜傾聽之旅被轟「滾出台灣」　謝震武幫說話了</h2>
+                            </a>
+                            <a href="entertainment_sub.html">
+                                <div class="no">5</div>
+                                <h2 class="txt">掰了洋尪！懷疑小三房事低潮　姚黛瑋驚爆斷20年婚姻</h2>
+                            </a>
+                        </div>
+                    </div>
+                </div>-->
+                <div class="ad-content margin_b20" id="div-gpt-ad-1567138388552-0"></div>
+                
+                <!--<div class="sidebar">
+                    <h3>今日焦點</h3>
+                    <div class="popular_text_rank_today">
+                        <div class="list_text">
+                            <a href="entertainment_sub.html">
+                                <div class="pic">
+                                    <img src="https://4gtvimg.4gtv.tv/4gtv-Image/Staging/Article/2020031101000001/m_202003110142392707.jpg" />
+                                    <div class="file-hover-e"><div class="play-img"><img src="/image/play.png"></div></div>
+                                </div>
+                                <h2 class="txt">謝霆鋒爆哭？83歲謝賢驚傳「腦中風離世」　公司回應了</h2>
+                            </a>
+                            <a href="entertainment_sub.html">
+                                <div class="pic">
+                                    <img src="https://4gtvimg.4gtv.tv/4gtv-Image/Staging/Article/2020031101000001/m_202003110142392707.jpg" />
+                                    <div class="file-hover-e"><div class="play-img"><img src="/image/play.png"></div></div>
+                                </div>
+                                <h2 class="txt">難釋懷阿翔偷吃？Grace「雙眼全腫」憔悴現身曝近況</h2>
+                            </a>
+                            <a href="entertainment_sub.html">
+                                <div class="pic">
+                                    <img src="https://4gtvimg.4gtv.tv/4gtv-Image/Staging/Article/2020031101000001/m_202003110142392707.jpg" />
+                                </div>
+                                <h2 class="txt">韓國瑜傾聽之旅被轟「滾出台灣」　謝震武幫說話了</h2>
+                            </a>
+                            <a href="entertainment_sub.html">
+                                <div class="pic">
+                                    <img src="https://4gtvimg.4gtv.tv/4gtv-Image/Staging/Article/2020031101000001/m_202003110142392707.jpg" />
+                                </div>
+                                <h2 class="txt">韓國瑜傾聽之旅被轟「滾出台灣」　謝震武幫說話了</h2>
+                            </a>
+                            <a href="entertainment_sub.html">
+                                <div class="pic">
+                                    <img src="https://4gtvimg.4gtv.tv/4gtv-Image/Staging/Article/2020031101000001/m_202003110142392707.jpg" />
+                                </div>
+                                <h2 class="txt">掰了洋尪！懷疑小三房事低潮　姚黛瑋驚爆斷20年婚姻</h2>
+                            </a>
+                        </div>
+                    </div>
+                </div>-->
+                <div class="ad-content margin_b20" id="div-gpt-ad-1546483470570-0"></div>
+            </div>
+        </aside>
+    </main>
+    <div id="footer"></div>
+
+    <div class="RestrictBox" id="RestrictBox">
+        <div class="InnerBox">
+            <div class="up">
+                <img class="client" src="https://cdn.ftvnews.com.tw/client/images/prompt.png" alt="提示圖">
+                <div class="warning-text">
+                    本文含有敏感或兒少不宜內容<br>
+                    請確定您已年滿18歲
+                </div>
+            </div>
+            <div class="but">
+                <a href="/" class="btnIndex">回首頁</a>
+                <a href="jacascript:;" class="btnClose" id="over18">我已滿18歲</a>
+            </div>
+        </div>
+       
+    </div>
+
+    
+    <script>
+        (function (d, s, id) {
+            var js, fjs = d.getElementsByTagName(s)[0];
+            if (d.getElementById(id)) return;
+            js = d.createElement(s); js.id = id;
+            js.src = 'https://connect.facebook.net/zh_TW/sdk.js#xfbml=1&version=v2.12&appId=706429862819437&autoLogAppEvents=1';
+            fjs.parentNode.insertBefore(js, fjs);
+        }(document, 'script', 'facebook-jssdk'));
+
+
+    </script>
+    <input type="hidden" name="ID" value="2026091604000010" /><input type="hidden" name="Video" value="N" /><input type="hidden" name="Live" value="" /><input type="hidden" name="Type" value="MONEY" /><input type="hidden" name="Creator" value="job" /><input type="hidden" name="Vendor" value="民視新聞" /><input type="hidden" name="Restrict" value="N" />
+    <script>       
+        $(function () {
+            if ( $('figure.media > iframe')[0]) {
+                  const iframe = $('figure.media > iframe')[0].contentWindow;
+                window.addEventListener('load', () => {
+                    iframe.postMessage(location.href, 'https://embed.4gtv.tv');
+                });
+            }        
+        });
+
+        //方法二
+        //var ID = $('input[name=ID]').val();
+        //var name = $('#title_name').text();
+        //if (ID) {
+        //    console.log('dimension1:' + ID);
+        //    console.log('dimension2:' + $.trim(name));
+        //    window.GA_Custom = {ArticleID: 'dimension1',ArticleTitle: 'dimension2'}
+        //    gtag('set',GA_Custom.ArticleID,ID);
+        //    gtag('set',GA_Custom.ArticleTitle,$.trim(name));
+
+        //    //gtag('set', { 'dimension1': ID });
+        //    //gtag('set', { 'dimension2': $.trim(name) });
+        //}
+        //gtag('config', GA_TRACKING_NEW);
+
+        //方法三 (必須要有數據層-參數必須與GTM變數裡的名稱相同,才能對應GTM)
+        //function gtag() {
+        //    dataLayer.push({
+        //        'event': 'pageview',
+        //        'Article ID': $('input[name=ID]').val(),
+        //        'Article title': $.trim($('#title_name').text())
+        //    });
+        //}
+        //gtag('js', new Date());
+
+        //方法一
+        const ID = $('input[name=ID]').val();
+        const name = $.trim($('#title_name').text());
+        const GAVideo = $('input[name=Video]').val();
+        const GALive = $('input[name=Live]').val();
+
+        dimensions.page_title = name;
+        dimensions.page_location = location.href;
+        dimensions.send_page_view = false;
+        //dimensions.custom_map = {
+        //    'dimension1': 'ContentID',
+        //    'dimension3': 'Mode',
+        //    'dimension5': 'Category',
+        //    'dimension11': 'ClientID',
+        //    'dimension12': 'AccountID',
+        //    'dimension15': "device_mode"
+        //};
+        window.AnalyticsLayer = function AnalyticsLayer() {
+            if (ID) {
+                //多對GAID
+                for (let i = 0; i < GA_Ids.length; i++) {
+                    let gtagId = GA_Ids[i];
+                    gtag('config', gtagId, dimensions);
+                }
+                console.log('page_view')
+                gtag('event', 'page_view', {
+                    'ContentID': ID,
+                    'Mode': GAMode,
+                    'Category': 'article'
+                });
+            }
+        }
+
+    </script>
+    <script> 
+        let Vendor = $('input[name=Vendor]').val();
+        if (Vendor === '民視新聞') {
+            $('#content-Body figure.fr-img-wrap').css('max-width', '100%');
+        }
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a3e25374d83e4a2d',t:'MTc4OTkyMjk5Mw=='};var a=document.createElement('script');a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

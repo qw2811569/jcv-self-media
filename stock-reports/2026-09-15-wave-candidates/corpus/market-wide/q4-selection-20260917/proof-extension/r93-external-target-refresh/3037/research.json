@@ -1,0 +1,36 @@
+{
+  "information_cutoff": "2026-09-18(Fri)",
+  "window": "2026-09-01 to 2026-09-18",
+  "target_use": "外部估值參考；不直接升格為Q4模型輸入。",
+  "price_source_basis": "TWSE/TPEx official daily market JSON archived in r89-observer; close row verified by code.",
+  "code": "3037",
+  "name": "欣興",
+  "official_close": {
+    "date": "2026-09-18(Fri)",
+    "price_twd": 981,
+    "source_file": "proof-extension/r89-observer/raw/twse-20260918.json",
+    "sha256": "c983f0b81d790ad8f20bf83ce83986d3dd85b9eee3d9ad4dc4b6c6241d48dcd0",
+    "encoding": "utf-8"
+  },
+  "sources": [
+    {
+      "source_published_date": "2026-09-17(Thu)",
+      "broker": "國泰證券",
+      "target_twd": 1200,
+      "profit_year_or_horizon": "未明載到價期限；來源列2026年度EPS",
+      "earnings_reference": "2026 EPS 22.99",
+      "source_url": "https://www.cmoney.tw/notes/note-detail.aspx?nid=1270467",
+      "archived_file": "proof-extension/r93-external-target-refresh/3037/raw/cmoney-20260917.html",
+      "sha256": "68f5ce7fbdb05fed8c283274cc6af067c785dbde3041b300f54c92b98368ddfd",
+      "encoding": "utf-8",
+      "quote": "欣興(3037)今日僅國泰發布績效評等報告，評價為看多，目標價為1,200元。預估 2026年度營收約1,926.74億元、EPS約22.99元。",
+      "source_quality": "secondary relay; original broker report not archived"
+    }
+  ],
+  "coverage_status": "NAMED_BROKER_FOUND",
+  "target_gap": {
+    "target_twd": 1200,
+    "absolute_twd": 219,
+    "percent_vs_close": 22.32
+  }
+}

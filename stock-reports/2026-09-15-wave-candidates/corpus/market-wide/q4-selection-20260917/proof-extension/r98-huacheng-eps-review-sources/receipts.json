@@ -1,0 +1,64 @@
+{
+  "fetched_on": "2026-09-20(Sun)",
+  "purpose": "r98 華城 EPS 股數口徑對帳的一手來源；XBRL 主表為 big5 原檔，未轉碼",
+  "files": [
+    {
+      "file": "mopsov-1519-2025Q1.big5.html",
+      "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=1519&SYEAR=2025&SSEASON=1&REPORT_ID=C",
+      "what": "2025Q1 合併財報 XBRL 主表原始申報（董事會 114/05/09）",
+      "sha256": "9ebac74fee9d112d169a73dedf40e28799d1b13d2007ae8fcb52a54f3a292abd",
+      "bytes": 557792
+    },
+    {
+      "file": "mopsov-1519-2025Q2.big5.html",
+      "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=1519&SYEAR=2025&SSEASON=2&REPORT_ID=C",
+      "what": "2025Q2（董事會 114/08/08）",
+      "sha256": "109d1ae23b3c9929c923b83667136427534238f9acd900bb72f96980a6f1933a",
+      "bytes": 622603
+    },
+    {
+      "file": "mopsov-1519-2025Q3.big5.html",
+      "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=1519&SYEAR=2025&SSEASON=3&REPORT_ID=C",
+      "what": "2025Q3（董事會 114/11/10）",
+      "sha256": "6eb50cfdf55a89e54f8b38c4d8ad17f38a25f16b1062c9a3bc6189e7c1341e43",
+      "bytes": 624573
+    },
+    {
+      "file": "mopsov-1519-2025Q4.big5.html",
+      "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=1519&SYEAR=2025&SSEASON=4&REPORT_ID=C",
+      "what": "2025 年報（董事會 115/03/09）",
+      "sha256": "889074b086af844fe3024b8eb400a9a0b1559972d4e264a1b640fdeb3a8aa144",
+      "bytes": 604579
+    },
+    {
+      "file": "ardf-ias33-translation.pdf",
+      "url": "https://www.ardf.org.tw/account/IAS33.pdf",
+      "what": "IAS 33 中譯本；第 64 段為追溯條件原文",
+      "sha256": "2a26f960e65566e2fb93957639f621cfc857cda804bed12df987a30420873cf6",
+      "bytes": 527468
+    }
+  ],
+  "web_only_not_archived": [
+    {
+      "url": "https://tw.stock.yahoo.com/news/公告-華城董事會決議除權息基準日-082737881.html",
+      "what": "2025 除權息公告：交易日 114/07/25、基準日 114/08/02"
+    },
+    {
+      "url": "https://news.cnyes.com/news/id/6530630",
+      "what": "2026 除權息公告：交易日 115/08/05、基準日 115/08/11"
+    },
+    {
+      "url": "https://www.ardf.org.tw/tifrs/IAS33.pdf",
+      "what": "ARDF IAS 33 個案釋例：釋例三／四註腳「該日為股票股利之增資基準日」"
+    },
+    {
+      "url": "https://www.twse.com.tw/rwd/zh/exRight/TWT49U?startDate=20250601&endDate=20251031&response=json",
+      "what": "TWSE 除權息計算結果表 2025-07-25 華城列"
+    }
+  ],
+  "not_obtained": [
+    "doc.twse.com.tw 202602_1519_AI1.pdf（2026Q2 財報 PDF 附註每股盈餘段）：step=9 連結一次有效但下載 0 bytes，之後三次無連結",
+    "202502_1519_AI1.pdf 同上",
+    "富邦 2026-08-11、摩根士丹利 2026-08-10 原始報告"
+  ]
+}

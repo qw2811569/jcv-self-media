@@ -1,0 +1,20 @@
+{
+  "source_count": 11,
+  "source_hashes_verified": [
+    "kgi-2026-h1-investor-presentation",
+    "kgi-investor-conference-index",
+    "kgi-2026-q2-financial-report-mops",
+    "zerone-2026-h1-investor-presentation",
+    "zerone-investor-meetings-index",
+    "zerone-monthly-revenue-index",
+    "zerone-2026-q2-financial-report-mops",
+    "visco-2026-q3-investor-forum-presentation",
+    "visco-investor-conference-index",
+    "visco-material-announcements-index",
+    "visco-2026-q2-financial-report-mops"
+  ],
+  "pure_q4_fundraising_events": 2,
+  "root_visually_read_p35": true,
+  "fundraising_not_revenue_or_profit": true,
+  "score_adoption_pending_full_review": true
+}

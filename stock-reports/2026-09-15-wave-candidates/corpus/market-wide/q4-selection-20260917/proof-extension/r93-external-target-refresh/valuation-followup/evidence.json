@@ -1,0 +1,770 @@
+{
+  "schema": "valuation-followup/2",
+  "as_of": "2026-09-18(Fri)",
+  "generated": "2026-09-20(Sun)",
+  "scope": "反駁 r93 初判（只看 CMoney 2026 EPS 故無法判定券商倍數）。原任務上限：每股最多 5 個有效來源。有效來源只計 role=valuation 的條目（8046：5；3491：1，另 1 筆 role=reused 為 r93 原有 CMoney 來源）。operations／background 條目是本檔自訂的超出上限補充，root 已指出不應自訂例外擴大：這些條目保留為研究原件，但**不計為有效來源、不支撐估值結論**，本輪起不再增加。",
+  "price_basis": {
+    "8046": {
+      "close_20260918": 1100.0,
+      "source": "proof-extension/r89-observer/raw/twse-20260918.json",
+      "sha256": "c983f0b81d790ad8f20bf83ce83986d3dd85b9eee3d9ad4dc4b6c6241d48dcd0",
+      "row": [
+        "8046",
+        "南電",
+        "10,172,303",
+        "10,989",
+        "11,129,578,355",
+        "1,105.00",
+        "1,120.00",
+        "1,065.00",
+        "1,100.00"
+      ],
+      "cross": "r93 twse-8046-202609.json 115/09/18 收盤 1,100.00 一致"
+    },
+    "3491": {
+      "close_20260918": 1565.0,
+      "source": "proof-extension/r89-observer/raw/tpex-20260918.json",
+      "sha256": "0acbb776858e35770553e50daf2bd723ecae59bbb5a5bc0584f45b7c76ee75f5",
+      "row": [
+        "3491",
+        "昇達科",
+        "1565.00",
+        "+80.00",
+        "1515.00",
+        "1565.00",
+        "1475.00"
+      ],
+      "cross": "r93 3491/research.json official_close 1565 一致"
+    }
+  },
+  "stocks": {
+    "8046": {
+      "company": "南電",
+      "close": 1100.0,
+      "sources": [
+        {
+          "role": "valuation",
+          "published": "2026-09-04(Fri)",
+          "outlet": "工商時報（簡威瑟）",
+          "attribution": "大和資本證券（具名）",
+          "url": "https://www.ctee.com.tw/news/20260904700073-430201",
+          "quote": "大和資本證券力挺指出…將推測合理股價升至2,460元，潛在漲幅超過1.2倍。…外資所做財務模型顯示，南電獲利將出現極大幅度跳增，2026～2028年每股稅後純益（EPS）分別是18.82元、62.05元、114.13元…第三季營收可望季增20％，同時，昆山廠利用率第四季達100％。",
+          "archived_file": "proof-extension/r93-external-target-refresh/valuation-followup/raw/8046-ctee-20260904-2028eps.html",
+          "sha256": "22439854ac61543fcb3763cb9ffd792624c4a96104fced819e9f64b575b800b6",
+          "note": "原文無倍數、無估值基準年、無達價期限。",
+          "retrieved": "2026-09-20(Sun)",
+          "fetch_status": "OK",
+          "content_verified": "raw 本文比對 quote 片段 10/10 命中；非拒絕頁",
+          "quote_mode": "verbatim（含表格欄位重排）",
+          "published_basis": "raw 內 JSON-LD datePublished=\"2026-09-04T03:00:00+0800\""
+        },
+        {
+          "role": "valuation",
+          "published": "2026-09-06(Sun)",
+          "outlet": "FTNN 新聞網（何亞軒）",
+          "attribution": "大和／摩根士丹利／美銀／高盛／花旗（具名，彙整）",
+          "url": "https://www.ftnn.com.tw/news/576525",
+          "quote": "日系外資大和資本…給予目標價到2460元；摩根士丹利（大摩）、美銀、高盛、花旗等則分別給到1550元、1700元、2500元及1600元。",
+          "archived_file": "proof-extension/r93-external-target-refresh/valuation-followup/raw/8046-ftnn-576525-five-brokers.html",
+          "sha256": "fb8ff444b824a6ce7b5879b03122f5ae9b9c4d3b7476af233762bae70d439c80",
+          "note": "五家只給目標價；EPS 18.82/62.05/114.13 三年數字為大和模型，不屬其他四家。美銀 1,700 與 CMoney 09-07「美林 1,700」同一家（美銀美林）。",
+          "retrieved": "2026-09-20(Sun)",
+          "fetch_status": "OK",
+          "content_verified": "raw 本文比對 quote 片段 4/4 命中；非拒絕頁",
+          "quote_mode": "verbatim（含表格欄位重排）",
+          "published_basis": "raw 內 JSON-LD datePublished=\"2026-09-06T10:35:00+08:00\""
+        },
+        {
+          "role": "valuation",
+          "published": "2026-09-16(Wed)",
+          "outlet": "Yahoo股市轉載旺得富理財網",
+          "attribution": "「龍頭金控旗下投顧」（未具名）",
+          "url": "https://tw.stock.yahoo.com/news/%E5%8D%97%E9%9B%BB%E5%8D%83%E5%85%83%E6%94%BB%E9%98%B2%E7%9C%8B%E4%BB%80%E9%BA%BC-%E6%AF%9B%E5%88%A9%E7%8E%87q4%E6%8B%9A33-%E6%B3%95%E4%BA%BA%E6%8F%ADabf-bt%E8%BC%89%E6%9D%BF%E9%9B%99%E7%BC%BA%E5%8F%A3-%E6%98%8E%E5%B9%B4eps%E4%BC%B0%E7%BF%BB%E5%80%8D-222530040.html",
+          "quote": "法人因此將2026年第3季毛利率預估由27.1%大幅上修至29.6%，EPS由4.71元升至5.34元；第4季毛利率則估33%，EPS達7.36元。全年EPS估18.23元，2027年再跳升至42.43元，維持正向評等，12個月目標價由1,480元調高至1,615元。",
+          "archived_file": "proof-extension/r93-external-target-refresh/valuation-followup/raw/8046-yahoo-q4-gm33-222530040.html",
+          "sha256": "d3f19a638e4166ae3349a886004f27e63fb11043fb3d921a5798d8e70352d998",
+          "note": "券商未具名；有 12 個月期限、2027 EPS。",
+          "retrieved": "2026-09-20(Sun)",
+          "fetch_status": "OK",
+          "content_verified": "raw 本文比對 quote 片段 10/10 命中；非拒絕頁",
+          "quote_mode": "verbatim（含表格欄位重排）",
+          "published_basis": "raw 內 JSON-LD datePublished=\"2026-09-15T22:25:30Z\""
+        },
+        {
+          "role": "valuation",
+          "published": "2026-09-16(Wed)",
+          "outlet": "FTNN 新聞網",
+          "attribution": "本土法人（未具名）",
+          "url": "https://www.ftnn.com.tw/news/579580",
+          "quote": "法人因此維持南電「增加持股」評等，預估今、明2年EPS分別上看18.23元、42.43元，並以明年預估EPS和38倍本益比得出目標價1615元；…南電8月營收達53.5億元，月減1.61%、年增40.6%，目前7至8月已達成法人先前所預估Q3營收的68%…嘉義新廠則規劃將於2029年上半開始貢獻。另外，PCB業務在美系HDI板訂單帶動下，Q4有望季增約30%。",
+          "archived_file": "proof-extension/r93-external-target-refresh/valuation-followup/raw/8046-ftnn-579580-1615.html",
+          "sha256": "a90f34df3f7891b9c48872afb20b43f1fddf986edd420471e7670186ff621147",
+          "note": "與 09-16 Yahoo 同一份報告的第二篇轉述，補上倍數 38x 與「明年」基準；仍未具名，不算第二家。發布 2026/9/16 23:30。",
+          "retrieved": "2026-09-20(Sun)",
+          "fetch_status": "OK",
+          "content_verified": "raw 本文比對 quote 片段 10/10 命中；非拒絕頁",
+          "quote_mode": "verbatim（含表格欄位重排）",
+          "published_basis": "raw 內 JSON-LD datePublished=\"2026-09-16T23:30:00+08:00\""
+        },
+        {
+          "role": "valuation",
+          "published": "2026-09-18(Fri)",
+          "outlet": "鉅亨網（Factset 調查）",
+          "attribution": "Factset 15 位分析師共識（非單一券商）",
+          "url": "https://news.cnyes.com/news/id/6609959",
+          "quote": "2026-09-18 12:13 根據FactSet最新調查，共15位分析師，對南電(8046-TW)做出2026年EPS預估：中位數由17.25元上修至17.61元，其中最高估值21.8元，最低估值11.88元，預估目標價為1600元。［表］2027年 最高值65.83 最低值21.66 平均值45.45 中位數44.11；2028年 最高值120.18 最低值42.03 平均值78.78 中位數82.62",
+          "archived_file": "proof-extension/r93-external-target-refresh/valuation-followup/raw/8046-cnyes-factset-6609959.html",
+          "sha256": "dd7fb81a2ce85926099e8c4329fb09bedec92a1557682f78c5b05543ef69451c",
+          "note": "共識非原件；用來衡量 2027 EPS 分散度。",
+          "retrieved": "2026-09-20(Sun)",
+          "fetch_status": "OK",
+          "content_verified": "raw 本文比對 quote 片段 10/19 命中；非拒絕頁",
+          "quote_mode": "verbatim（含表格欄位重排）",
+          "published_basis": "raw 內 JSON-LD datePublished=\"2026-09-18T04:13:44.000Z\""
+        }
+      ],
+      "operations": [
+        {
+          "role": "operations",
+          "published": "2026-09-03(Thu)",
+          "outlet": "鉅亨網營收速報",
+          "attribution": "公司公告轉載",
+          "url": "https://news.cnyes.com/news/id/6596496",
+          "quote": "南電(8046-TW)今天公告2026年8月營收為新台幣53.53億元，年增率40.59%，月增率-1.6%。今年1-8月累計營收為355.45億元",
+          "archived_file": "proof-extension/r93-external-target-refresh/valuation-followup/raw/8046-cnyes-20260903-aug-revenue-6596496.html",
+          "sha256": "4a3ab56ea39a102c8c375893f7406eccb6723c8824af055727fab0a479819251",
+          "retrieved": "2026-09-20(Sun)",
+          "fetch_status": "OK",
+          "content_verified": "raw 本文比對 quote 片段 4/5 命中；非拒絕頁",
+          "quote_mode": "verbatim（含表格欄位重排）",
+          "published_basis": "raw 內 JSON-LD datePublished=\"2026-09-03T09:20:21.000Z\""
+        },
+        {
+          "role": "operations",
+          "published": "2026-09-03(Thu)",
+          "outlet": "經濟日報",
+          "attribution": "公司法人電話會議（09-02）轉述",
+          "url": "https://money.udn.com/money/story/5607/9731359",
+          "quote": "南電日前2日受邀參加法人線上電話會議…目前無意自 2026 年第 4 季起進一步調漲 BT 載板價格…（昆山廠產能利用率）2026 年第 4 季可能達到 100%…股價3日早盤殺至跌停價1,080元（WebFetch 摘錄）",
+          "archived_file": "proof-extension/r93-external-target-refresh/valuation-followup/raw/8046-udn-20260903-callback.html",
+          "sha256": "10c42d46844e7106ad44bfd01e04ed6ac2299b0e8106159ddd4c8159f35b57bc",
+          "note": "TWSE 09-03 收盤 1,080.00 與報導跌停價一致。",
+          "retrieved": "2026-09-20(Sun)",
+          "fetch_status": "OK",
+          "content_verified": "raw 本文比對 quote 片段 10/11 命中；非拒絕頁",
+          "quote_mode": "paraphrase（WebFetch 摘錄，非逐字）；關鍵句已對 raw 本文核實",
+          "published_basis": "raw 內 JSON-LD datePublished=\"2026-09-03T09:53:21+08:00\""
+        },
+        {
+          "role": "operations",
+          "published": "2026-09-03(Thu)",
+          "outlet": "自由財經",
+          "attribution": "法人轉述",
+          "url": "https://ec.ltn.com.tw/article/breakingnews/5561496",
+          "quote": "維持南電第3季營收季增約20%的預估…預估8月毛利率將較7月改善6至7個百分點，第3季毛利率可達約30%…已取得一家美國ODM客戶的新AI HDI訂單，將帶動PCB業務第4季營收季增約30%（WebFetch 摘錄）",
+          "archived_file": "proof-extension/r93-external-target-refresh/valuation-followup/raw/8046-ltn-20260903-5561496.html",
+          "sha256": "4466736a347bbdf34358806caa1afcca33ddb91203a62a250c97432e784f4172",
+          "retrieved": "2026-09-20(Sun)",
+          "fetch_status": "OK",
+          "content_verified": "raw 本文比對 quote 片段 6/6 命中；非拒絕頁",
+          "quote_mode": "paraphrase（WebFetch 摘錄，非逐字）；關鍵句已對 raw 本文核實",
+          "published_basis": "raw 內 JSON-LD datePublished=\"2026-09-03T10:17:53+08:00\""
+        },
+        {
+          "role": "operations",
+          "published": "2026-09-03(Thu)",
+          "outlet": "FTNN 新聞網",
+          "attribution": "大和資本（具名）",
+          "url": "https://www.ftnn.com.tw/news/575856",
+          "quote": "南電近期已取得一家美國ODM客戶的新AI HDI訂單，預期後續將帶動公司PCB業務第4季營收季增約30%（WebFetch 摘錄；目標價 2,460 上調、重申買進）",
+          "archived_file": "proof-extension/r93-external-target-refresh/valuation-followup/raw/8046-ftnn-575856.html",
+          "sha256": "3ec9dc7dc32bfe734d388e50985fc81115b8407862b5e811372f7da72883b1f2",
+          "retrieved": "2026-09-20(Sun)",
+          "fetch_status": "OK",
+          "content_verified": "raw 本文比對 quote 片段 3/4 命中；非拒絕頁",
+          "quote_mode": "paraphrase（WebFetch 摘錄，非逐字）；關鍵句已對 raw 本文核實",
+          "published_basis": "raw 內 JSON-LD datePublished=\"2026-09-03T23:55:00+08:00\""
+        }
+      ],
+      "background_out_of_window": [
+        {
+          "role": "background",
+          "published": "2026-05-08(Fri)",
+          "outlet": "Yahoo股市（李宗莉）",
+          "attribution": "高盛（具名）",
+          "url": "https://tw.stock.yahoo.com/news/%E5%8D%97%E4%BA%9E%E7%8B%82%E7%A0%8D%E8%BF%916000%E5%BC%B5%E5%85%8D%E9%A9%9A-%E9%AB%98%E7%9B%9Babf%E5%A0%B1%E5%91%8A%E4%BE%86%E4%BA%86-%E5%8D%97%E9%9B%BB%E7%9B%AE%E6%A8%99%E5%83%B9-eps%E5%85%A8%E6%9B%9D%E5%85%89-%E6%AF%9B%E5%88%A9%E7%8E%8715-004403630.html",
+          "quote": "除列入確信買進名單，目標價喊上1115元…今明2年EPS分別來到20.48元、52.88元（WebFetch 摘錄）",
+          "archived_file": "proof-extension/r93-external-target-refresh/valuation-followup/raw/8046-yahoo-20260508-gs-1115.html",
+          "sha256": "9250e8844b1a3a5d715f0fa7ee7e50a6faa7d5c13a9456cd98f3d65ccf393b08",
+          "note": "高盛 2,500（08-11 旺得富標題）原頁 403 未能存檔；高盛在窗內只剩 FTNN 09-06 的目標價數字。",
+          "retrieved": "2026-09-20(Sun)",
+          "fetch_status": "OK",
+          "content_verified": "raw 本文比對 quote 片段 3/3 命中；非拒絕頁",
+          "quote_mode": "paraphrase（WebFetch 摘錄，非逐字）；關鍵句已對 raw 本文核實",
+          "published_basis": "raw 內 JSON-LD datePublished=\"2026-05-08T00:44:03Z\""
+        },
+        {
+          "role": "background",
+          "published": "2026-05-19(Tue)",
+          "outlet": "聯合新聞網",
+          "attribution": "美系大行（未具名）",
+          "url": "https://udn.com/news/story/7253/9511223",
+          "quote": "南電（8046）維持買進，目標價上修至1,275元（(以2027年54x P／E評價），2026-2027年EPS預估11.52 /23.78元（WebFetch 摘錄）",
+          "archived_file": "proof-extension/r93-external-target-refresh/valuation-followup/raw/8046-udn-20260519-us-broker-1275.html",
+          "sha256": "5488589fa9109492ce76476686d7793f281ab2775bc412fd2aea79075f54e341",
+          "note": "與 challenger-evidence.md:236 同一組數字；已過期。",
+          "retrieved": "2026-09-20(Sun)",
+          "fetch_status": "OK",
+          "content_verified": "raw 本文比對 quote 片段 8/8 命中；非拒絕頁",
+          "quote_mode": "paraphrase（WebFetch 摘錄，非逐字）；關鍵句已對 raw 本文核實",
+          "published_basis": "raw 內 JSON-LD datePublished=\"2026-05-19T09:26:58+08:00\""
+        },
+        {
+          "role": "background",
+          "published": "2026-09-18(Fri)",
+          "outlet": "vocus 個人沙龍（Frank Yeh）",
+          "attribution": "部落格彙整（非新聞、非原件）",
+          "url": "https://vocus.cc/article/6aace42cfd89780001182415",
+          "quote": "元富（9/4 新增，買進）1700 元 隱含 32 倍本益比；Daiwa（7/14）2444 元（最高）；1480 元（加碼）；1275 元（Industry）；1100 元（Buy）；1100 元（最低）；元富 9/4 這份報告…8 月營收 53.53 億元、月減 2%，第 3 季只達成原先預期的 63%",
+          "archived_file": "proof-extension/r93-external-target-refresh/valuation-followup/raw/8046-vocus-frankyeh-broker-table.html",
+          "sha256": "057719f755704a18944551391db25ffa8fde95b519f28f83fc97863bd12ea650",
+          "note": "部落格彙整，非新聞、非原件；數字與新聞矛盾（見 contradictions）。不採為有效來源。root 認為此頁「無發布日」：raw meta 有 published_time，故 published 保留並註明依據；頁內估值基準日另列 page_internal_as_of，不混用。",
+          "retrieved": "2026-09-20(Sun)",
+          "fetch_status": "OK",
+          "content_verified": "raw 本文比對 quote 片段 14/14 命中；非拒絕頁",
+          "quote_mode": "verbatim 片段（原表格欄位重排；券商名與價格對應以 raw 為準）",
+          "published_basis": "raw meta article:published_time=\"2026-09-18T07:12:11.835Z\"（UTC；台北 15:12）",
+          "page_internal_as_of": "估值基準日 2026-09-01；現價引用 2026-09-18（Shioaji 報價）"
+        },
+        {
+          "role": "background",
+          "published": "2026-09-03(Thu)",
+          "outlet": "知新聞（李宜儒）",
+          "attribution": "公司公告＋法人",
+          "url": "https://www.knews.com.tw/news/6CF4AD51C536907BB5E3E8883D7CD4FF",
+          "quote": "南電今天下午也公布8月營收為53.53億元，雖然較去年同月成長40.59%，但卻較7月的54.4億元小幅下滑1.6%，累計前8月營收達355.45億元，年增率為39.56%",
+          "archived_file": "proof-extension/r93-external-target-refresh/valuation-followup/raw/8046-knews-20260903-aug-revenue.html",
+          "sha256": "e9c10de179b6faec7678ac5fa60dce18c3c4c5809e3b4b3fb1912aa0199bfa30",
+          "note": "與鉅亨營收速報重複，作為第二來源交叉。",
+          "retrieved": "2026-09-20(Sun)",
+          "fetch_status": "OK",
+          "content_verified": "raw 本文比對 quote 片段 5/5 命中；非拒絕頁",
+          "quote_mode": "verbatim（含表格欄位重排）",
+          "published_basis": "raw 內 JSON-LD datePublished=\"2026-09-03T12:58:00+08:00\""
+        },
+        {
+          "role": "reused",
+          "published": "2026-09-07(Mon)",
+          "outlet": "CMoney 券商評等報告彙整",
+          "attribution": "美林證券（具名）",
+          "url": "https://www.cmoney.tw/notes/note-detail.aspx?nid=1263438",
+          "archived_file": "proof-extension/r93-external-target-refresh/8046-cmoney-20260907.html",
+          "sha256": "b9918b0cdc6c4192870b8b3ba85a2d0f94e58d395d8ebe17bb7a5eff12136c1d",
+          "quote": "南電(8046)今日僅美林證券發布績效評等報告，評價為看多，目標價為1,700元。預估 2026年度營收約593.49億元、EPS約19.02元。",
+          "note": "原 r93 來源；本輪未重做。",
+          "retrieved": "2026-09-20(Sun)",
+          "fetch_status": "OK",
+          "content_verified": "raw 本文比對 quote 片段 6/6 命中；非拒絕頁",
+          "quote_mode": "verbatim（含表格欄位重排）",
+          "published_basis": "raw 內 JSON-LD datePublished=\"2026-09-07T18:50:08+08:00\""
+        }
+      ],
+      "findings": {
+        "profit_year_available": {
+          "美林/美銀 1,700": {
+            "2026E": 19.02,
+            "2027E": null,
+            "2028E": null,
+            "basis_year": "未載",
+            "multiple": "未載",
+            "horizon": "未載",
+            "implied_2026_pe": 89.4,
+            "verdict": "初判成立：此券商倍數仍不可得。"
+          },
+          "大和 2,460": {
+            "2026E": 18.82,
+            "2027E": 62.05,
+            "2028E": 114.13,
+            "basis_year": "未載",
+            "multiple": "未載；2460/62.05=39.6x(2027)、2460/114.13=21.6x(2028) 為本檔算術，不代表大和的基準年",
+            "horizon": "未載",
+            "premium_vs_close_pct": 123.64
+          },
+          "龍頭金控投顧 1,615": {
+            "2026E": 18.23,
+            "2027E": 42.43,
+            "basis_year": "2027（明年）",
+            "multiple": "38x（FTNN 09-16 原文）",
+            "horizon": "12 個月",
+            "premium_vs_close_pct": 46.82,
+            "named": false
+          },
+          "Factset 共識 1,600": {
+            "2026E": 17.61,
+            "2027E": 44.11,
+            "2028E": 82.62,
+            "analysts": 15,
+            "implied_2027_pe": 36.3,
+            "premium_vs_close_pct": 45.45
+          },
+          "高盛 2,500／大摩 1,550／花旗 1,600": {
+            "eps": "窗內來源無",
+            "premium_vs_close_pct": {
+              "2500": 127.27,
+              "1550": 40.91,
+              "1600": 45.45
+            }
+          }
+        },
+        "dispersion_2027E": {
+          "min": 21.66,
+          "投顧": 42.43,
+          "factset_median": 44.11,
+          "大和": 62.05,
+          "max": 65.83,
+          "note": "2027 EPS 高低差 3 倍；close 1100 對 2027 中位數 24.9x、對大和 17.7x。",
+          "attribution": "目標價 1,550～2,500 的差異**不能量化歸因**：五家具名外資中只有大和給 EPS（無倍數、無年度），美林只有 2026 EPS，高盛／大摩／花旗三家 EPS／倍數／年度皆無；差異可能同時來自獲利年度、EPS、倍數與其他假設。"
+        },
+        "q4_dated_events": [
+          {
+            "date": "2026-09-02(Wed)",
+            "event": "法人線上電話會議：Q4 BT 載板暫不調漲；ABF 仍有調漲空間；昆山 Q4 稼動率 100%",
+            "source": "8046-udn-20260903-callback.html"
+          },
+          {
+            "date": "2026-09-03(Thu)",
+            "event": "8 月營收公告 53.53 億、MoM −1.6%、YoY +40.59%；股價跌停 1,080",
+            "source": "8046-cnyes-20260903-aug-revenue-6596496.html"
+          },
+          {
+            "date": "2026-10（月份；日期待公告）",
+            "event": "9 月營收公告",
+            "source": "待公告；本檔不推算法定截止日"
+          },
+          {
+            "date": "2026-11（月份；日期待公告）",
+            "event": "Q3 財報",
+            "source": "待公告；本檔不推算法定截止日"
+          },
+          {
+            "date": "待公告",
+            "event": "Q4 法說會：本輪來源未見公告（Yahoo 行事曆 09-20 抓取為後截點頁，僅證明該頁未列）",
+            "source": "無"
+          },
+          {
+            "date": "2026Q4（無日期）",
+            "event": "大和／法人：PCB 業務 Q4 營收季增約 30%（美系 ODM AI HDI 訂單）；Q4 毛利率估 33%",
+            "source": "8046-ftnn-575856.html, 8046-yahoo-q4-gm33-222530040.html"
+          }
+        ],
+        "q4_dated_events_removed": [
+          {
+            "was": "2026-08-27(Thu) 法說會",
+            "why": "唯一來源是 09-20 抓取的 Yahoo 行事曆（後截點頁），不得列為窗內資料"
+          },
+          {
+            "was": "2026-10-10(Sat) 前 9 月營收（法定）",
+            "why": "root：未核假期順延、無法規來源；改為月份＋待公告"
+          },
+          {
+            "was": "2026-11-14(Sat) 前 Q3 財報（法定）",
+            "why": "同上"
+          }
+        ]
+      },
+      "background_post_cutoff": [
+        {
+          "role": "background_post_cutoff",
+          "published": null,
+          "outlet": "Yahoo股市行事曆",
+          "attribution": "平台彙整",
+          "url": "https://tw.stock.yahoo.com/quote/8046.TW/calendar",
+          "quote": "2026 年 08/27 週四 法說會；06/25 週四 除權息；06/12 週五 法說會；05/14 週四 股東會；03/17 週二 法說會。2025 年 11/28 週五 法說會；09/04 週四 法說會",
+          "archived_file": "proof-extension/r93-external-target-refresh/valuation-followup/raw/8046-yahoo-calendar.html",
+          "sha256": "dcf47db52a8d3a735cad564f5030152576eeda1b211e370f0f50ac6444d92230",
+          "note": "抓取日 2026-09-20 在資料截止（09-18）之後：僅背景，不得列為窗內資料。該頁 9–12 月未列事件，只證明「該頁未列」，不證明公司未公告。",
+          "retrieved": "2026-09-20(Sun)",
+          "fetch_status": "OK",
+          "content_verified": "raw 本文比對 quote 片段 9/9 命中；非拒絕頁",
+          "quote_mode": "verbatim（含表格欄位重排）",
+          "published_basis": "平台彙整頁無發布日"
+        }
+      ]
+    },
+    "3491": {
+      "company": "昇達科",
+      "close": 1565.0,
+      "sources": [
+        {
+          "role": "valuation",
+          "published": "2026-09-14(Mon)",
+          "outlet": "工商時報（王逸芯）",
+          "attribution": "美系外資（未具名）",
+          "url": "https://www.ctee.com.tw/news/20260914700739-430201",
+          "quote": "外資將昇達科12個月目標價由原先2,513元調升至2,557元，相當於2027年預估本益比約61倍，高於昇達科歷史平均加1個標準差約42倍的水準。…預估9月至12月營收可望逐月成長17%至19%，第3季、第4季營收將分別年增91%、90%，維持「買進」評等。",
+          "archived_file": "proof-extension/r93-external-target-refresh/valuation-followup/raw/3491-ctee-20260914-gs-2557.html",
+          "sha256": "82b935a63fa7e334945010ec2228b2bb86c4625f28602e81cba4050b479d0d1d",
+          "note": "全文無「高盛」二字（grep 0 筆）、「美系外資」5 筆。歸屬只能寫「美系外資（未具名）」。CMoney 09-14 同日同目標價具名高盛，但同日同數字不足以確證同一報告；root 的 3491-context-supplement.json 已分開保存。",
+          "retrieved": "2026-09-20(Sun)",
+          "fetch_status": "OK",
+          "content_verified": "raw 本文比對 quote 片段 7/7 命中；非拒絕頁",
+          "quote_mode": "verbatim（含表格欄位重排）",
+          "published_basis": "raw 內 JSON-LD datePublished=\"2026-09-14T09:40:50+0800\""
+        },
+        {
+          "role": "reused",
+          "published": "2026-09-14(Mon)",
+          "outlet": "CMoney 券商評等報告彙整",
+          "attribution": "高盛證券（具名）",
+          "url": "https://www.cmoney.tw/notes/note-detail.aspx?nid=1268157",
+          "archived_file": "proof-extension/r93-external-target-refresh/3491/raw/cmoney-20260914.html",
+          "sha256": "3a223a2f68f3d3f8250f4712ee80cedef37175f147769cdfe5d3eec75dec1a28",
+          "quote": "昇達科(3491)今日僅高盛證券發布績效評等報告，評價為看多，目標價為2,557元。預估 2026年度營收約44.3億元、EPS約18.5元。",
+          "note": "原 r93 來源；本輪未重做。",
+          "retrieved": "2026-09-20(Sun)",
+          "fetch_status": "OK",
+          "content_verified": "raw 本文比對 quote 片段 6/6 命中；非拒絕頁",
+          "quote_mode": "verbatim（含表格欄位重排）",
+          "published_basis": "raw 內 JSON-LD datePublished=\"2026-09-14T10:20:10+08:00\""
+        }
+      ],
+      "background_out_of_window": [
+        {
+          "role": "background_attribution_hint",
+          "published": "2026-09-14(Mon)",
+          "outlet": "vocus「分析師的市場觀點」",
+          "attribution": "高盛 GS（標題具名）",
+          "url": "https://vocus.cc/article/6aa73c12fd897800013812ae",
+          "quote": "標題：外資高盛GS看昇達科UMT（3491.TWO）：低軌衛星發射加速且規格升級；8月反映機種轉換的影響減弱；買入（正文付費牆）",
+          "archived_file": "proof-extension/r93-external-target-refresh/valuation-followup/raw/3491-vocus-gs-20260914.html",
+          "sha256": "a3cef66361b1d7bca8fce278d1dfca9887cb02d2ff041eeeed7e06105e3a05c9",
+          "note": "只有標題寫「高盛GS」，正文付費牆。root 裁定：不得靠此頁或同目標價確證工商時報 09-14「美系外資」＝高盛原報告。本檔改列 attribution hint，不計為有效來源、不用於歸屬。",
+          "retrieved": "2026-09-20(Sun)",
+          "fetch_status": "PAYWALLED_TITLE_ONLY",
+          "content_verified": "raw 本文：標題與報告日期列可見；正文「付費即可解鎖／你目前無法檢視以下內容」。非拒絕頁，但無可核實數字。",
+          "quote_mode": "verbatim（含表格欄位重排）",
+          "published_basis": "raw meta article:published_time=\"2026-09-14T00:25:32.952Z\"（UTC）"
+        },
+        {
+          "role": "background",
+          "published": "2026-07-18(Sat)",
+          "outlet": "經濟日報（黃晶琳）",
+          "attribution": "美系外資（未具名）",
+          "url": "https://money.udn.com/money/story/5607/9635003",
+          "quote": "美系外資最新報告…預估2026年、2027年每股純益分別為18.39元及41.55元，給予「買進」評等，12個月目標價上看2,513元。",
+          "archived_file": "proof-extension/r93-external-target-refresh/valuation-followup/raw/3491-udn-9635003.html",
+          "sha256": "ddd91d7640568b07c97d1b2794aed7f39f1cd235082d587f06c67498c15d3b8a",
+          "note": "歷史算術參考：2,557÷41.55＝61.5x 是本檔用 7 月數字除 9 月目標價的算術，與工商時報 09-14「約 61 倍」數值相近，但**不得**據此推定 09-14 為同一家或同一模型；41.55 不是 09-14 原模型的 2027 EPS。",
+          "retrieved": "2026-09-20(Sun)",
+          "fetch_status": "OK",
+          "content_verified": "raw 本文比對 quote 片段 4/4 命中；非拒絕頁",
+          "quote_mode": "verbatim（含表格欄位重排）",
+          "published_basis": "raw 內 JSON-LD datePublished=\"2026-07-18T00:18:08+08:00\""
+        },
+        {
+          "role": "background",
+          "published": "2026-07-30(Thu)",
+          "outlet": "經濟日報",
+          "attribution": "外資（未具名）",
+          "url": "https://money.udn.com/money/story/5607/9659013",
+          "quote": "外資看好第2季因客戶更改設計影響營收已消除，營收可望恢復成長，重申買進及目標價2,513元。（WebFetch 摘錄）",
+          "archived_file": "proof-extension/r93-external-target-refresh/valuation-followup/raw/3491-udn-20260730-2513.html",
+          "sha256": "be5e378379e84b8af3691f72c6b4c2393503c3ee0ab85fb009003094ab243df9",
+          "retrieved": "2026-09-20(Sun)",
+          "fetch_status": "OK",
+          "content_verified": "raw 本文比對 quote 片段 4/4 命中；非拒絕頁",
+          "quote_mode": "paraphrase（WebFetch 摘錄，非逐字）；關鍵句已對 raw 本文核實",
+          "published_basis": "raw 內 JSON-LD datePublished=\"2026-07-30T00:27:24+08:00\""
+        },
+        {
+          "role": "background",
+          "published": "2026-03-27(Fri)",
+          "outlet": "CMoney 股市爆料同學會（薛俊原）",
+          "attribution": "富邦投顧（具名）",
+          "url": "https://www.cmoney.tw/forum/article/177736182",
+          "quote": "富邦投顧表示昇達科的今年EPS預估為21.5元及明年44.27元。…大幅上修…明年2027年EPS，從原先預估的30元上修至44元，並將目標價從先前的1350元大幅調升至2000元",
+          "archived_file": "proof-extension/r93-external-target-refresh/valuation-followup/raw/3491-cmoney-forum-fubon-2000.html",
+          "sha256": "6112b065698af4e7c83964cf253c22a45d3355af3444130515884c246e99a539",
+          "note": "頁面可見日期只印「03月27日」；年份由 raw JSON-LD 證實為 2026（非推定）。論壇轉述、窗外、不計為有效來源。",
+          "retrieved": "2026-09-20(Sun)",
+          "fetch_status": "OK",
+          "content_verified": "raw 本文比對 quote 片段 5/5 命中；非拒絕頁",
+          "quote_mode": "verbatim（含表格欄位重排）",
+          "page_date_seen": "「03月27日」（頁面可見文字未印年份）",
+          "published_basis": "raw 內 JSON-LD datePublished=\"2026-03-26T23:20:32Z\"（台北 2026-03-27 07:20）"
+        }
+      ],
+      "operations": [
+        {
+          "role": "operations",
+          "published": "2026-08-06(Thu)",
+          "outlet": "經濟日報",
+          "attribution": "公司法說（總經理吳東義）",
+          "url": "https://money.udn.com/money/story/11074/9675770",
+          "quote": "上半年低軌衛星占營收比重已達77%，第3季改款影響訂單重啟，第4季才是高點，可望帶動下半年毛利率達60%。另外，昇達科併巨頻科技營收在8月併表，合併營收增加預估僅15%至20%，主因巨頻科技現在產能不足，需待2028年橋頭新廠完工，才可明顯挹注營收。",
+          "archived_file": "proof-extension/r93-external-target-refresh/valuation-followup/raw/3491-udn-20260806-q4-peak.html",
+          "sha256": "9f6b6de04c009039b5d7724e2402a84662d9023aca9f3e796fc8f28a14887cc2",
+          "retrieved": "2026-09-20(Sun)",
+          "fetch_status": "OK",
+          "content_verified": "raw 本文比對 quote 片段 9/9 命中；非拒絕頁",
+          "quote_mode": "verbatim（含表格欄位重排）",
+          "published_basis": "raw 內 JSON-LD datePublished=\"2026-08-06T21:01:18+08:00\""
+        },
+        {
+          "role": "operations",
+          "published": "2026-09-07(Mon)",
+          "outlet": "富果直送（法說備忘錄）",
+          "attribution": "公司法說轉述",
+          "url": "https://blog.fugle.tw/post/earnings-call-3491-2026-08-28",
+          "quote": "為應對強勁的市場需求，公司積極在越南擴充產能，一座大型新廠預計於 2027 年 Q3 完工，將使總產能提升數倍。…重大事項：完成對巨頻的併購案",
+          "archived_file": "proof-extension/r93-external-target-refresh/valuation-followup/raw/3491-fugle-20260828-callback.html",
+          "sha256": "f4cc66372797ec82902658edbbf0fe52a816fb0ec1cf37a82a9745cc3a1780b6",
+          "note": "原記 published 2026-08-28 是法說日不是發布日（root 第 5 點所指的混用）；raw JSON-LD datePublished=2026-09-07T05:41:40Z，已改。 與 08-06 udn「2028 年橋頭新廠」不同：一為越南廠、一為橋頭廠，可能是兩座廠；原件未見，列矛盾待核。",
+          "retrieved": "2026-09-20(Sun)",
+          "fetch_status": "OK",
+          "content_verified": "raw 本文比對 quote 片段 7/7 命中；非拒絕頁",
+          "quote_mode": "verbatim（含表格欄位重排）",
+          "published_basis": "raw 內 JSON-LD datePublished=\"2026-09-07T05:41:40.000Z\"",
+          "event_date": "2026-08-28(Fri)（法說會日期，取自標題「20260828」與內文）"
+        },
+        {
+          "role": "operations",
+          "published": "2026-09-07(Mon)",
+          "outlet": "Yahoo股市（公告轉載）",
+          "attribution": "公司公告",
+          "url": "https://tw.stock.yahoo.com/news/%E5%85%AC%E5%91%8A-%E6%98%87%E9%81%94%E7%A7%91-2026%E5%B9%B48%E6%9C%88%E5%90%88%E4%BD%B5%E7%87%9F%E6%94%B63-21%E5%84%84%E5%85%83-%E5%B9%B4%E5%A2%9E93-093230164.html",
+          "quote": "2026年8月合併營收 321,180 仟元，去年同期 166,254 仟元，年增 93.19%；累計 2,473,503 仟元，去年同期 1,426,477 仟元，年增 73.4%（WebFetch 摘錄；發布 2026-09-07 17:32）",
+          "archived_file": "proof-extension/r93-external-target-refresh/valuation-followup/raw/3491-yahoo-aug-revenue-announcement-093230164.html",
+          "sha256": "2bc83392c732de8a38d718e00c057b1e37ab2f8d12d94f7688b875f04a5eed33",
+          "retrieved": "2026-09-20(Sun)",
+          "fetch_status": "OK",
+          "content_verified": "raw 本文比對 quote 片段 4/6 命中；非拒絕頁",
+          "quote_mode": "paraphrase（WebFetch 摘錄，非逐字）；關鍵句已對 raw 本文核實",
+          "published_basis": "raw 內 JSON-LD datePublished=\"2026-09-07T09:32:30Z\""
+        },
+        {
+          "role": "operations",
+          "published": "2026-09-18(Fri)",
+          "outlet": "鉅亨網",
+          "attribution": "公司新聞稿",
+          "url": "https://news.cnyes.com/news/id/6610176",
+          "quote": "8 月營收明顯回溫至新台幣 3.21 億元，繳出月增 39.56%、年增 93.19% 的亮眼成績…預期2026年 9 月至 12 月營收將具備逐月成長的動能。…SpaceX新一代Starship V3預計9月18日進行第3次飛行",
+          "archived_file": "proof-extension/r93-external-target-refresh/valuation-followup/raw/3491-cnyes-20260918-aug-revenue-6610176.html",
+          "sha256": "d799127f84a237c8db1cbe4a727d3df9a06b19ce22fdb7cac173ec7c9d190e20",
+          "note": "09-18 飛行結果本檔未查證（截止日當天）。",
+          "retrieved": "2026-09-20(Sun)",
+          "fetch_status": "OK",
+          "content_verified": "raw 本文比對 quote 片段 9/10 命中；非拒絕頁",
+          "quote_mode": "verbatim（含表格欄位重排）",
+          "published_basis": "raw 內 JSON-LD datePublished=\"2026-09-18T08:48:07.000Z\""
+        }
+      ],
+      "findings": {
+        "profit_year_available": {
+          "工商時報 09-14 美系外資（未具名）2,557": {
+            "2026E": "原文未列",
+            "2027E": "原文未列；2,557÷61≈41.9 為本檔算術（隱含值）",
+            "basis_year": "2027（原文）",
+            "multiple": "約 61x（原文）；原文另載歷史均值+1σ 約 42x",
+            "horizon": "12 個月（原文）",
+            "premium_vs_close_pct": 63.39,
+            "verdict": "初判「倍數不可得」對這一篇不成立：倍數、年度、期限三項原文都有。但券商未具名。"
+          },
+          "CMoney 09-14 高盛（具名）2,557": {
+            "2026E": 18.5,
+            "2027E": "未載",
+            "basis_year": "未載",
+            "multiple": "未載",
+            "horizon": "未載",
+            "implied_2026_pe": "138.2（2,557÷18.5 為本檔算術，不代表高盛的基準年）",
+            "verdict": "只有 2026 EPS 與目標價；倍數不可得。"
+          },
+          "same_report_question": "工商時報（美系外資）與 CMoney（高盛）同日同目標價 2,557，但同日同數字不足以確證同一報告；vocus 09-14 標題具名高盛但正文付費牆，不能用來確證。本檔不合併歸屬，不寫「高盛 2,557＝61x 2027」。root 的 3491-context-supplement.json 已分開保存工商時報版本。",
+          "historical_arithmetic_reference": {
+            "udn 07-18 美系外資（未具名）2,513": {
+              "2026E": 18.39,
+              "2027E": 41.55,
+              "horizon": "12 個月",
+              "arith": "2,557÷41.55＝61.5x 為本檔算術（9 月目標價除 7 月 EPS）；數值與 09-14「約 61 倍」相近，但不得據此推定同一家或同一模型。"
+            }
+          },
+          "富邦投顧 2,000（窗外；頁面年份未印）": {
+            "2026E": 21.5,
+            "2027E": 44.27,
+            "multiple": "未載（2000/44.27=45.2x 為本檔算術）"
+          }
+        },
+        "consensus": "窗內未找到 Factset 對 3491 的 9 月調查（鉅亨/豐雲最近一筆為 04-02 的 2026 EPS 20／目標價 1,700），此為缺口。",
+        "q4_dated_events": [
+          {
+            "date": "2026-08-06(Thu)",
+            "event": "法說：Q4 為全年高點；巨頻 8 月併表；橋頭新廠 2028",
+            "source": "3491-udn-20260806-q4-peak.html"
+          },
+          {
+            "date": "2026-08-28(Fri)",
+            "event": "法說（富果備忘錄）：越南大型新廠 2027Q3 完工",
+            "source": "3491-fugle-20260828-callback.html"
+          },
+          {
+            "date": "2026-09-07(Mon)",
+            "event": "8 月合併營收公告 321,180 仟元、YoY +93.19%",
+            "source": "3491-yahoo-aug-revenue-announcement-093230164.html"
+          },
+          {
+            "date": "2026-09-18(Fri)",
+            "event": "Starship V3 第 3 次飛行（預定；結果未查）",
+            "source": "3491-cnyes-20260918-aug-revenue-6610176.html"
+          },
+          {
+            "date": "2026-10（月份；日期待公告）",
+            "event": "9 月營收公告",
+            "source": "待公告；本檔不推算法定截止日"
+          },
+          {
+            "date": "2026-11（月份；日期待公告）",
+            "event": "Q3 財報",
+            "source": "待公告；本檔不推算法定截止日"
+          },
+          {
+            "date": "待公告",
+            "event": "Q4 法說會：本輪來源未見公告（Yahoo 行事曆 09-20 抓取為後截點頁，僅證明該頁未列）",
+            "source": "無"
+          },
+          {
+            "date": "2026-09 至 2026-12（無單日）",
+            "event": "美系外資（工商時報 09-14）：9–12 月營收逐月成長 17–19%，Q3/Q4 營收 YoY +91%/+90%；公司（鉅亨 09-18）：9–12 月逐月成長",
+            "source": "3491-ctee-20260914-gs-2557.html, 3491-cnyes-20260918-aug-revenue-6610176.html"
+          }
+        ],
+        "q4_dated_events_removed": [
+          {
+            "was": "2026-10-10(Sat) 前 9 月營收（法定）",
+            "why": "root：未核假期順延、無法規來源；改為月份＋待公告"
+          },
+          {
+            "was": "2026-11-14(Sat) 前 Q3 財報（法定）",
+            "why": "同上"
+          },
+          {
+            "was": "08-28 法說來源之一「Yahoo 行事曆」",
+            "why": "後截點頁；改只引富果 08-28"
+          }
+        ]
+      },
+      "background_post_cutoff": [
+        {
+          "role": "background_post_cutoff",
+          "published": null,
+          "outlet": "Yahoo股市行事曆",
+          "attribution": "平台彙整",
+          "url": "https://tw.stock.yahoo.com/quote/3491.TWO/calendar",
+          "quote": "2026 年 08/28 週五 法說會；08/06 週四 法說會；07/23 週四 除權息；07/16 週四 恢復交易；07/15 週三 暫停交易；06/01 週一 法說會；05/29 週五 股東會",
+          "archived_file": "proof-extension/r93-external-target-refresh/valuation-followup/raw/3491-yahoo-calendar.html",
+          "sha256": "200fe947279b9804a4b1501cc01f4b92b43174237b77af0b2ff0f6731b146963",
+          "note": "抓取日 2026-09-20 在資料截止（09-18）之後：僅背景，不得列為窗內資料。該頁 9–12 月未列事件，只證明「該頁未列」，不證明公司未公告。",
+          "retrieved": "2026-09-20(Sun)",
+          "fetch_status": "OK",
+          "content_verified": "raw 本文比對 quote 片段 10/10 命中；非拒絕頁",
+          "quote_mode": "verbatim（含表格欄位重排）",
+          "published_basis": "平台彙整頁無發布日"
+        }
+      ]
+    }
+  },
+  "contradictions": [
+    {
+      "id": "C1",
+      "stock": "8046",
+      "claim_a": "美林／美銀 1,700（CMoney 09-07；FTNN 09-06）",
+      "claim_b": "元富 9/4 報告 1,700、隱含 32x（vocus 部落格）",
+      "status": "未解：元富版本找不到第二來源；32x 反推 EPS 53.1 對不上任何窗內年度數字。本檔採美林/美銀。"
+    },
+    {
+      "id": "C2",
+      "stock": "8046",
+      "claim_a": "8 月營收 MoM −1.6%（鉅亨、知新聞）",
+      "claim_b": "月減 2%（vocus 部落格）",
+      "status": "部落格錯（或四捨五入）；採 −1.6%。"
+    },
+    {
+      "id": "C3",
+      "stock": "8046",
+      "claim_a": "大和 2,460（工商 09-04、FTNN 09-03/09-06）",
+      "claim_b": "大和 2,444（vocus 部落格，7/14）",
+      "status": "部落格為舊值；採 2,460。"
+    },
+    {
+      "id": "C4",
+      "stock": "8046",
+      "claim_a": "大和 2026E 18.82",
+      "claim_b": "投顧 18.23／Factset 中位 17.61／美林 19.02",
+      "status": "同年度四個數字差 8%；2027E 更是 42.43 vs 62.05。已知獲利預估分散；但目標價差異不能量化歸因到 EPS 或倍數（多數券商兩者皆未載）。"
+    },
+    {
+      "id": "C5",
+      "stock": "3491",
+      "claim_a": "橋頭新廠 2028 完工（udn 08-06）",
+      "claim_b": "越南大型新廠 2027Q3 完工（富果 08-28）",
+      "status": "可能是兩座不同廠；未取得公司簡報原件，不合併陳述。"
+    },
+    {
+      "id": "C6",
+      "stock": "3491",
+      "claim_a": "高盛 2026E 18.39（udn 07-18）",
+      "claim_b": "高盛 2026E 18.5（CMoney 09-14）",
+      "status": "小幅上修，方向一致，不衝突。"
+    },
+    {
+      "id": "C7",
+      "stock": "3491",
+      "claim_a": "工商時報 09-14 只寫「美系外資」",
+      "claim_b": "CMoney／vocus 09-14 寫高盛",
+      "status": "未解：同日同數字不足以確證同一報告；vocus 具名但付費牆。本檔分開列示（工商時報＝美系外資；CMoney＝高盛），不合併歸屬。root 3491-context-supplement.json 另存工商時報版本。"
+    },
+    {
+      "id": "C8",
+      "stock": "8046",
+      "claim_a": "7–8 月已達成法人 Q3 預估的 68%（FTNN 09-16）",
+      "claim_b": "第 3 季只達成原先預期的 63%（vocus 部落格引元富 9/4）",
+      "status": "分母是不同法人的 Q3 預估，數字不可互證；部落格版本無第二來源。"
+    }
+  ],
+  "gaps": [
+    "美林（美銀）南電 1,700 的獲利年度／倍數／期限：三篇轉述都沒有；原報未取得。",
+    "高盛南電 2,500 的 EPS 與倍數：08-11 旺得富原頁 403（FETCH_FAILED），窗內只剩 FTNN 09-06 一個數字。",
+    "大和 2,460 的估值基準年與倍數：原文沒寫。",
+    "3491 窗內 Factset 共識：未找到。",
+    "3491 工商時報 09-14（美系外資）與 CMoney 09-14（高盛）是否同一報告：未確證。",
+    "兩家 2026 Q4 法說會日期：本輪來源未見公告（不等於未公告）。",
+    "目標價期限：本輪樣本內可得者均為 12 個月；樣本內無 Q4 三個月期限來源。只描述樣本，不推論「Q4 不會達價」或「市場沒有 Q4 期限目標」。",
+    "所有來源皆為媒體／平台轉述，零券商原件、零公司簡報原件（MOPS 法說簡報未抓）。",
+    "9 月營收與 Q3 財報的公告日：待公告；本檔不推算法定截止日（未核假期順延、無法規來源）。"
+  ],
+  "revision": {
+    "date": "2026-09-20(Sun)",
+    "reason": "root 反駁 5 點之限縮修正：不新增來源、不改其他檔、不刪研究原件；只重標 role／published／retrieved／fetch_status，並修正推論文字。處置全文見 review.md 末段「root 反駁與處置」。",
+    "content_verification": "每個 archived_file 以 extract.py 同款去標籤後，逐片段比對 quote（含空白差異）；另掃 title 與前 3000 字有無 Access Denied／403／Just a moment／captcha 等拒絕頁標記。結果寫在各 entry 的 fetch_status 與 content_verified。"
+  },
+  "fetch_failed": [
+    {
+      "outlet": "旺得富理財網",
+      "date_seen": "2026-08-11",
+      "subject": "高盛 南電 2,500（標題）",
+      "status": "FETCH_FAILED（HTTP 403）",
+      "raw": "未保存（空殼已刪）",
+      "url": "本輪未記錄",
+      "counted": false
+    },
+    {
+      "outlet": "旺得富理財網",
+      "date_seen": "2026-06-01",
+      "subject": "未記錄",
+      "status": "FETCH_FAILED（HTTP 403）",
+      "raw": "未保存（空殼已刪）",
+      "url": "本輪未記錄",
+      "counted": false
+    }
+  ],
+  "root_rebuttal_disposition": "見 review.md 末段「root 反駁與處置」：1 concede；2 concede；3 concede；4 concede；5 部分反駁（vocus 兩頁 raw meta 有 published_time）、其餘 concede；來源上限 concede。"
+}

@@ -1,0 +1,7 @@
+{
+  "url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPrice&data_id=TPEx&start_date=2026-06-22&end_date=2026-09-15",
+  "retrieved_at": "2026-09-16T07:59:01.502470+00:00",
+  "sha256_received": "0acb6a8b01b65c31db7a7594420b5c5351e9fc2c8f6602fc93d0f0b73d44519a",
+  "sha256_stored_json": "a849ebf8e4a3865d4d08a661c3ab26bd077ec04d3416995109cef194c00d2203",
+  "received_bytes": 11760
+}

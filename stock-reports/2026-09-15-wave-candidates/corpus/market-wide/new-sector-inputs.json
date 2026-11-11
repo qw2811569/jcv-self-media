@@ -1,0 +1,795 @@
+{
+  "research_date": "2026-09-16(Wed)",
+  "price_asof": "2026-09-15(Tue)",
+  "scope": "2financialholding+3ITservices forced challengers from full-market screen, not full fundamental coverage",
+  "selected_challengers": [
+    "2883",
+    "3029"
+  ],
+  "selection_basis": "verified operating evidence and interpretability, independent of hardware-mainline membership; not proved40%picks",
+  "return_definition": "FinMind provider-adjusted price change, not exact dividend reinvestment total return",
+  "source_snapshot_caveat": "official income APIs retrievedSep16 showH1 filings availableAug; not price lookahead",
+  "sources": {
+    "income_ci": {
+      "url": "https://openapi.twse.com.tw/v1/opendata/t187ap06_L_ci",
+      "scope": "2026H1 cumulative, consolidated, TWD thousands; EPS TWD/share",
+      "raw": "twse-income.json",
+      "retrieved_date": "2026-09-16(Wed)"
+    },
+    "income_fh": {
+      "url": "https://openapi.twse.com.tw/v1/opendata/t187ap06_L_fh",
+      "scope": "2026H1 financial holding cumulative consolidated; EPS separately reported",
+      "raw": "twse-financial-holding-income.json",
+      "retrieved_date": "2026-09-16(Wed)"
+    },
+    "income_otc": {
+      "url": "https://www.tpex.org.tw/openapi/v1/mopsfin_t187ap06_O_ci",
+      "scope": "2026H1 cumulative consolidated, TWD thousands",
+      "raw": "tpex-income.json",
+      "retrieved_date": "2026-09-16(Wed)"
+    },
+    "balance_ci": {
+      "url": "https://openapi.twse.com.tw/v1/opendata/t187ap07_L_ci",
+      "scope": "2026-06-30 balance sheet; capital/equity TWD thousands, treasury shares exact shares",
+      "raw": "twse-balance.json",
+      "retrieved_date": "2026-09-16(Wed)"
+    },
+    "balance_otc": {
+      "url": "https://www.tpex.org.tw/openapi/v1/mopsfin_t187ap07_O_ci",
+      "scope": "2026-06-30 balance sheet",
+      "raw": "tpex-balance.json",
+      "retrieved_date": "2026-09-16(Wed)"
+    },
+    "kgi_h1": {
+      "url": "https://www.kgi.com/zh-tw/press/news-detail-content?dtlsrc=ce44e7f6813e4e76a4eacf65ef9388d8&id=a15fbeabc32043cf9d2fa6ba6787aa4c",
+      "publication_date": "2026-08-31(Mon)",
+      "scope": "H1 earnings, common book value, life CSM",
+      "raw": "kgi-h1-results.html",
+      "retrieved_date": "2026-09-16(Wed)"
+    },
+    "kgi_aug": {
+      "url": "https://www.kgi.com/zh-tw/press/news-detail-content?dtlsrc=ce44e7f6813e4e76a4eacf65ef9388d8&id=dcd6f149394d4b54861f7014b2f6b02b",
+      "publication_date": "2026-09-11(Fri)",
+      "scope": "August and Jan-Aug unaudited earnings; OCI disposals separately",
+      "raw": "kgi-august-profit.html",
+      "retrieved_date": "2026-09-16(Wed)"
+    },
+    "esun_ir": {
+      "url": "https://www.esunbank.com/en/-/media/ESUNFHC/Files/Investor-Relations/IR-events/Investor-Conference/2026/ESUNFHC_2026Q2_Preliminary_Asia",
+      "publication_date": "2026-08-31(Mon)",
+      "scope": "2026H1 preliminary, slides 4-5 and merger milestone slide27",
+      "raw": "esun-2026H1-ir.pdf",
+      "retrieved_date": "2026-09-16(Wed)"
+    },
+    "esun_aug": {
+      "url": "https://www.moneydj.com/KMDJ/news/newsviewer.aspx?a=5c03558e-c7bf-40f3-8538-c84c5b964b8d",
+      "publication_date": "2026-09-07(Mon)",
+      "scope": "Issuer MOPS announcement reproduced by MoneyDJ, original MOPS retrieval not completed",
+      "raw": "esun-august-issuer-announcement-mirror.html",
+      "tier": "issuer-authored announcement mirror",
+      "retrieved_date": "2026-09-16(Wed)"
+    },
+    "esun_div": {
+      "url": "https://www.esunfhc.com/zh-tw/investor-relations/shareholders/shareholder-Information",
+      "scope": "2026 cash dividend1.4, record date July7, pay date July27, stock dividend none",
+      "raw": "esun-dividend.html",
+      "retrieved_date": "2026-09-16(Wed)"
+    },
+    "zerone_ir": {
+      "url": "https://www.zerone.com.tw/assets/upload/financial_statement/2295e088e65f7e428e062e0813a29dfe.pdf?45b5eb54580ca9081924e4eb",
+      "publication_date": "2026-08-24(Mon)",
+      "scope": "H1 consolidated overview and H2/2027 qualitative business outlook; not full-year earnings guidance",
+      "raw": "zerone-2026H1-ir.pdf",
+      "retrieved_date": "2026-09-16(Wed)"
+    },
+    "tender": {
+      "url": "https://corp.taiwanmobile.com/press-release/news/press_20260827_824840.html",
+      "publication_date": "2026-08-27(Thu)",
+      "scope": "Conditional Systex tender, cash92.5 plus Taiwan Mobile0.84share; end October6",
+      "raw": "twm-systex-tender.html",
+      "retrieved_date": "2026-09-16(Wed)"
+    },
+    "revenue_listed": {
+      "url": "https://openapi.twse.com.tw/v1/opendata/t187ap05_L",
+      "scope": "2026Aug issuer-reported consolidated revenue; revenue is not profit",
+      "raw": "../raw/revenue-listed.json.gz",
+      "retrieved_date": "2026-09-16(Wed)"
+    },
+    "revenue_otc": {
+      "url": "https://www.tpex.org.tw/openapi/v1/mopsfin_t187ap05_O",
+      "scope": "2026Aug issuer-reported consolidated revenue and explanation",
+      "raw": "../raw/revenue-otc.json.gz",
+      "retrieved_date": "2026-09-16(Wed)"
+    },
+    "azion_case": {
+      "url": "https://www.azion.com.tw/news_page/123/830",
+      "publication_date": "2026-09-01(Tue)",
+      "scope": "Company medical AI security implementation case, no quantified sales/order backlog",
+      "retrieved_date": "2026-09-16(Wed)"
+    },
+    "zerone_forecast_secondary": {
+      "url": "https://www.cmoney.tw/notes/note-detail.aspx?nid=1212383",
+      "publication_date": "2026-06-09(Tue)",
+      "scope": "CMoney summary of Capital Securities same-date forecast; EPS7.72 FY2026, revenue28.679b, target116; original/multiple/target horizon unavailable",
+      "tier": "secondary only",
+      "retrieved_date": "2026-09-16(Wed)"
+    },
+    "kgi_forecast_secondary": {
+      "url": "https://cmnews.com.tw/article/liangwenqian-f56aaacb-add5-11f1-8ea2-6fa18f8a13a4",
+      "publication_date": "2026-09-11(Fri)",
+      "scope": "Blog lists Sept1named broker forecasts; not originals, do not treat consensus as verified",
+      "tier": "secondary only",
+      "retrieved_date": "2026-09-16(Wed)"
+    },
+    "systex_forecast_secondary": {
+      "url": "https://cmnews.com.tw/article/zhouzhehan-574252f2-ada3-11f1-b069-73d79a45c2e8",
+      "publication_date": "2026-09-11(Fri)",
+      "scope": "Reports Capital Aug13 FY2026EPS10.46,target180; also misstates tender as fixed184.5 so corroboration required",
+      "tier": "secondary only",
+      "retrieved_date": "2026-09-16(Wed)"
+    },
+    "balance_fh": {
+      "url": "https://openapi.twse.com.tw/v1/opendata/t187ap07_L_fh",
+      "scope": "2026H1 financialholding balances; exchange reference BPS differs common-share-only BPS",
+      "retrieved_date": "2026-09-16(Wed)",
+      "raw": "twse-financial-holding-balance.json"
+    },
+    "official_multiples": {
+      "url": "https://openapi.twse.com.tw/v1/exchangeReport/BWIBBU_ALL",
+      "scope": "2026-09-15(Tue) official PE/PB snapshot",
+      "retrieved_date": "2026-09-16(Wed)",
+      "raw": "../raw/official-listed-multiples.json.gz"
+    },
+    "zerone_div": {
+      "url": "https://www.zerone.com.tw/investor/shareholders/dividend-history/",
+      "scope": "2026 stockdividend0,cash5.5,exdate2026-03-19(Thu)",
+      "retrieved_date": "2026-09-16(Wed)"
+    }
+  },
+  "companies": [
+    {
+      "code": "2883",
+      "name": "凱基金",
+      "market": "TWSE",
+      "price_asof": "2026-09-15(Tue)",
+      "close_twd": 38.15,
+      "historical_windows": {
+        "5": {
+          "start": "2026-09-08",
+          "end": "2026-09-15",
+          "start_close": 37.3,
+          "end_close": 38.15,
+          "actual_close_sessions": 6,
+          "expected_sessions": 6,
+          "price_return_pct": 2.2788203753351333,
+          "own_benchmark": "TWSE",
+          "own_price_excess_pp": 5.663309497476831,
+          "common_taiex_price_excess_pp": 5.663309497476831,
+          "adjusted_minus_common_total_return_pp": 5.659387698019214,
+          "provider_adjusted_change_pct": 2.2788203753351333,
+          "adjusted_minus_own_total_return_pp_sensitivity": 5.659387698019214,
+          "adjustment_impact_pp": 0.0,
+          "missing_reasons": [],
+          "relative_direction_sensitive": false
+        },
+        "20": {
+          "start": "2026-08-18",
+          "end": "2026-09-15",
+          "start_close": 30.95,
+          "end_close": 38.15,
+          "actual_close_sessions": 21,
+          "expected_sessions": 21,
+          "price_return_pct": 23.263327948303726,
+          "own_benchmark": "TWSE",
+          "own_price_excess_pp": 22.815709522871774,
+          "common_taiex_price_excess_pp": 22.815709522871774,
+          "adjusted_minus_common_total_return_pp": 22.743495566319496,
+          "provider_adjusted_change_pct": 23.263327948303726,
+          "adjusted_minus_own_total_return_pp_sensitivity": 22.743495566319496,
+          "adjustment_impact_pp": 0.0,
+          "missing_reasons": [],
+          "relative_direction_sensitive": false
+        },
+        "60": {
+          "start": "2026-06-22",
+          "end": "2026-09-15",
+          "start_close": 30.35,
+          "end_close": 38.15,
+          "actual_close_sessions": 61,
+          "expected_sessions": 61,
+          "price_return_pct": 25.700164744645782,
+          "own_benchmark": "TWSE",
+          "own_price_excess_pp": 30.371194211455702,
+          "common_taiex_price_excess_pp": 30.371194211455702,
+          "adjusted_minus_common_total_return_pp": 33.869735748166796,
+          "provider_adjusted_change_pct": 30.087606074678597,
+          "adjusted_minus_own_total_return_pp_sensitivity": 33.869735748166796,
+          "adjustment_impact_pp": 4.387441330032814,
+          "missing_reasons": [],
+          "relative_direction_sensitive": false
+        }
+      },
+      "august_revenue_yoy_pct": null,
+      "ytd_revenue_yoy_pct": null,
+      "revenue_note": null,
+      "quarterly_provider_data": {
+        "q1": {
+          "revenue_twd": 23565513000.0,
+          "gross_profit_twd": null,
+          "operating_profit_twd": null,
+          "operating_margin_pct": null,
+          "attributable_profit_twd": 11689699000.0,
+          "basic_eps": null
+        },
+        "q2": {
+          "revenue_twd": 38453989000.0,
+          "gross_profit_twd": null,
+          "operating_profit_twd": null,
+          "operating_margin_pct": null,
+          "attributable_profit_twd": 16750427000.0,
+          "basic_eps": null
+        }
+      },
+      "claim_40_50_upside_supported": false,
+      "selected_sector_challenger": true,
+      "h1_eps": 1.64,
+      "h1_common_bps_twd": 26.71,
+      "bps_date": "2026-06-30(Tue)",
+      "h1_attributable_profit_twd_thousands": 28440126,
+      "august_net_profit_twd_100m": 57.61,
+      "ytd_aug_eps": 2.11,
+      "ytd_aug_net_profit_twd_100m": 362.9,
+      "ytd_aug_fvoci_disposal_retained_earnings_twd_100m": 500.06,
+      "valuation_method": "PB preferred with common equity bridge; PE crosscheck excludes FVOCI disposal from EPS",
+      "snapshot_pb_not_forward_fair_value": 1.4283040059902656,
+      "forward_scenario_status": "No verified current forward BPS and independently justified PB pair; historical broker pair 23.44*1.5=35.16 is stale and anonymous",
+      "forward_scenarios": {
+        "bear": {
+          "condition": "equity markets weaken, OCI reversal and credit provisions rise",
+          "bps": null,
+          "pb": null,
+          "fair_value": null
+        },
+        "base": {
+          "condition": "bank fee and securities flow remain strong, normalized profit supports common equity after dividends",
+          "bps": null,
+          "pb": null,
+          "fair_value": null
+        },
+        "bull": {
+          "condition": "realized gains replenish distributable equity and documented capital allows increased upstream dividends",
+          "bps": null,
+          "pb": null,
+          "fair_value": null
+        }
+      },
+      "warnings": [
+        "FVOCI disposals do not reclassify to profit; realized gain transfer must not be added to total equity twice",
+        "August bank loss2.99 hundred-million TWD due to added green-energy credit provision",
+        "CSM is not cash or immediate distributable common equity"
+      ],
+      "sources": [
+        "income_fh",
+        "kgi_h1",
+        "kgi_aug",
+        "balance_fh",
+        "official_multiples"
+      ],
+      "h1_exchange_reference_bps_twd": 25.28,
+      "exchange_pb": 1.51,
+      "exchange_pb_reproduced": 1.5090981012658227,
+      "exchange_reference_vs_common_note": "Officialreference25.28 versus issuercommon26.71; total capital includes preference shares; exact common bridge needs preference equity details. Never combinecommonBPSwithreference peerPB as identical basis.",
+      "peer_pb_sensitivity_not_forward_target": [
+        {
+          "peer_code": "2882",
+          "peer_pb": 1.59,
+          "reference_bps": 25.28,
+          "conditional_value_twd": 40.19520000000001,
+          "conditional_upside_pct": 5.360943643512472,
+          "current_snapshot_only": true
+        },
+        {
+          "peer_code": "2887",
+          "peer_pb": 1.6,
+          "reference_bps": 25.28,
+          "conditional_value_twd": 40.44800000000001,
+          "conditional_upside_pct": 6.0235910878112975,
+          "current_snapshot_only": true
+        },
+        {
+          "peer_code": "2881",
+          "peer_pb": 1.86,
+          "reference_bps": 25.28,
+          "conditional_value_twd": 47.0208,
+          "conditional_upside_pct": 23.252424639580617,
+          "current_snapshot_only": true
+        }
+      ]
+    },
+    {
+      "code": "2884",
+      "name": "玉山金",
+      "market": "TWSE",
+      "price_asof": "2026-09-15(Tue)",
+      "close_twd": 45.65,
+      "historical_windows": {
+        "5": {
+          "start": "2026-09-08",
+          "end": "2026-09-15",
+          "start_close": 45.55,
+          "end_close": 45.65,
+          "actual_close_sessions": 6,
+          "expected_sessions": 6,
+          "price_return_pct": 0.2195389681668436,
+          "own_benchmark": "TWSE",
+          "own_price_excess_pp": 3.604028090308542,
+          "common_taiex_price_excess_pp": 3.604028090308542,
+          "adjusted_minus_common_total_return_pp": 3.600106290850924,
+          "provider_adjusted_change_pct": 0.2195389681668436,
+          "adjusted_minus_own_total_return_pp_sensitivity": 3.600106290850924,
+          "adjustment_impact_pp": 0.0,
+          "missing_reasons": [],
+          "relative_direction_sensitive": false
+        },
+        "20": {
+          "start": "2026-08-18",
+          "end": "2026-09-15",
+          "start_close": 38.1,
+          "end_close": 45.65,
+          "actual_close_sessions": 21,
+          "expected_sessions": 21,
+          "price_return_pct": 19.816272965879268,
+          "own_benchmark": "TWSE",
+          "own_price_excess_pp": 19.368654540447316,
+          "common_taiex_price_excess_pp": 19.368654540447316,
+          "adjusted_minus_common_total_return_pp": 19.296440583895038,
+          "provider_adjusted_change_pct": 19.816272965879268,
+          "adjusted_minus_own_total_return_pp_sensitivity": 19.296440583895038,
+          "adjustment_impact_pp": 0.0,
+          "missing_reasons": [],
+          "relative_direction_sensitive": false
+        },
+        "60": {
+          "start": "2026-06-22",
+          "end": "2026-09-15",
+          "start_close": 35.8,
+          "end_close": 45.65,
+          "actual_close_sessions": 61,
+          "expected_sessions": 61,
+          "price_return_pct": 27.51396648044693,
+          "own_benchmark": "TWSE",
+          "own_price_excess_pp": 32.184995947256844,
+          "common_taiex_price_excess_pp": 32.184995947256844,
+          "adjusted_minus_common_total_return_pp": 36.69759502989468,
+          "provider_adjusted_change_pct": 32.91546535640648,
+          "adjusted_minus_own_total_return_pp_sensitivity": 36.69759502989468,
+          "adjustment_impact_pp": 5.40149887595955,
+          "missing_reasons": [],
+          "relative_direction_sensitive": false
+        }
+      },
+      "august_revenue_yoy_pct": 19.28818447821957,
+      "ytd_revenue_yoy_pct": 21.262494272560335,
+      "revenue_note": "-",
+      "quarterly_provider_data": {
+        "q1": {
+          "revenue_twd": 25169421000.0,
+          "gross_profit_twd": null,
+          "operating_profit_twd": null,
+          "operating_margin_pct": null,
+          "attributable_profit_twd": 10056957000.0,
+          "basic_eps": null
+        },
+        "q2": {
+          "revenue_twd": 28673885000.0,
+          "gross_profit_twd": null,
+          "operating_profit_twd": null,
+          "operating_margin_pct": null,
+          "attributable_profit_twd": 11377412000.0,
+          "basic_eps": null
+        }
+      },
+      "claim_40_50_upside_supported": false,
+      "selected_sector_challenger": false,
+      "h1_eps": 1.32,
+      "h1_attributable_profit_twd_thousands": 21434369,
+      "h1_preliminary_bps_twd": 17.4,
+      "august_net_profit_twd_100m": 35.95,
+      "ytd_aug_eps": 1.73,
+      "ytd_aug_net_profit_twd_100m": 280.4,
+      "valuation_method": "PB on post-Mercuries-acquisition common equity and diluted share count",
+      "forward_fair_value": null,
+      "warnings": [
+        "2026-09-01 share-swap merger requires new common equity/share denominator; do not multiply old17.40bynewmultiple as current fair value",
+        "August results precede life subsidiary consolidation"
+      ],
+      "sources": [
+        "income_fh",
+        "esun_ir",
+        "esun_aug",
+        "esun_div"
+      ]
+    },
+    {
+      "code": "3029",
+      "name": "零壹",
+      "market": "TWSE",
+      "price_asof": "2026-09-15(Tue)",
+      "close_twd": 118.5,
+      "historical_windows": {
+        "5": {
+          "start": "2026-09-08",
+          "end": "2026-09-15",
+          "start_close": 111.5,
+          "end_close": 118.5,
+          "actual_close_sessions": 6,
+          "expected_sessions": 6,
+          "price_return_pct": 6.278026905829592,
+          "own_benchmark": "TWSE",
+          "own_price_excess_pp": 9.662516027971291,
+          "common_taiex_price_excess_pp": 9.662516027971291,
+          "adjusted_minus_common_total_return_pp": 9.658594228513673,
+          "provider_adjusted_change_pct": 6.278026905829592,
+          "adjusted_minus_own_total_return_pp_sensitivity": 9.658594228513673,
+          "adjustment_impact_pp": 0.0,
+          "missing_reasons": [],
+          "relative_direction_sensitive": false
+        },
+        "20": {
+          "start": "2026-08-18",
+          "end": "2026-09-15",
+          "start_close": 107.5,
+          "end_close": 118.5,
+          "actual_close_sessions": 21,
+          "expected_sessions": 21,
+          "price_return_pct": 10.232558139534875,
+          "own_benchmark": "TWSE",
+          "own_price_excess_pp": 9.784939714102926,
+          "common_taiex_price_excess_pp": 9.784939714102926,
+          "adjusted_minus_common_total_return_pp": 9.712725757550643,
+          "provider_adjusted_change_pct": 10.232558139534875,
+          "adjusted_minus_own_total_return_pp_sensitivity": 9.712725757550643,
+          "adjustment_impact_pp": 0.0,
+          "missing_reasons": [],
+          "relative_direction_sensitive": false
+        },
+        "60": {
+          "start": "2026-06-22",
+          "end": "2026-09-15",
+          "start_close": 101.5,
+          "end_close": 118.5,
+          "actual_close_sessions": 61,
+          "expected_sessions": 61,
+          "price_return_pct": 16.748768472906406,
+          "own_benchmark": "TWSE",
+          "own_price_excess_pp": 21.419797939716325,
+          "common_taiex_price_excess_pp": 21.419797939716325,
+          "adjusted_minus_common_total_return_pp": 20.530898146394605,
+          "provider_adjusted_change_pct": 16.748768472906406,
+          "adjusted_minus_own_total_return_pp_sensitivity": 20.530898146394605,
+          "adjustment_impact_pp": 0.0,
+          "missing_reasons": [],
+          "relative_direction_sensitive": false
+        }
+      },
+      "august_revenue_yoy_pct": 44.443850807787626,
+      "ytd_revenue_yoy_pct": 20.12505547800622,
+      "revenue_note": "-",
+      "quarterly_provider_data": {
+        "q1": {
+          "revenue_twd": 6876938000.0,
+          "gross_profit_twd": 811379000.0,
+          "operating_profit_twd": 385472000.0,
+          "operating_margin_pct": 5.605285375555225,
+          "attributable_profit_twd": 295873000.0,
+          "basic_eps": 1.77
+        },
+        "q2": {
+          "revenue_twd": 7242340000.0,
+          "gross_profit_twd": 930468000.0,
+          "operating_profit_twd": 507284000.0,
+          "operating_margin_pct": 7.004421222974895,
+          "attributable_profit_twd": 308176000.0,
+          "basic_eps": 1.86
+        }
+      },
+      "claim_40_50_upside_supported": false,
+      "selected_sector_challenger": true,
+      "h1_eps": 3.63,
+      "h1_attributable_profit_twd_thousands": 604049,
+      "h1_total_profit_twd_thousands": 764766,
+      "h1_operating_profit_twd_thousands": 892756,
+      "h1_nonoperating_profit_twd_thousands": 67607,
+      "h1_pretax_twd_thousands": 960363,
+      "h1_nonoperating_share_of_pretax_pct": 7.039733933939562,
+      "bps_twd": 31.68,
+      "bps_date": "2026-06-30(Tue)",
+      "treasury_shares": 1800000,
+      "issued_capital_twd_thousands": 1670052,
+      "valuation_method": "PE on attributable profit and weighted diluted shares, not total consolidated profit",
+      "forward_eps_lead": {
+        "author": "群益證券",
+        "report_date": "2026-06-09(Tue)",
+        "forecast_year": 2026,
+        "eps": 7.72,
+        "revenue_twd": 28679000000,
+        "target_twd": 116,
+        "multiple": null,
+        "target_horizon": null,
+        "original_verified": false,
+        "source_id": "zerone_forecast_secondary"
+      },
+      "forward_fair_value": null,
+      "sources": [
+        "income_ci",
+        "balance_ci",
+        "zerone_ir",
+        "revenue_listed",
+        "zerone_div"
+      ],
+      "forward_scenarios": {
+        "bear": {
+          "condition": "project acceptances delayed; hardware share rises and service gross profit fails to scale",
+          "eps": null,
+          "pe": null,
+          "fair_value": null
+        },
+        "base": {
+          "condition": "H2 revenue growth continues with stable attributable margin and subscription/service contribution",
+          "eps": null,
+          "pe": null,
+          "fair_value": null
+        },
+        "bull": {
+          "condition": "verified FY2027 orders and service margin mix yield higher attributable EPS; multiple justified independently",
+          "eps": null,
+          "pe": null,
+          "fair_value": null
+        }
+      },
+      "warnings": [
+        "Consolidated H1profit764766includes minority160717; EPS belongs to parent604049",
+        "Do not annualize H1EPS or assign21x only to reach40%",
+        "IR services contribution12.6% is relative to gross profit, not share of total revenue"
+      ],
+      "corporate_action": {
+        "stockdividend2026": 0,
+        "cashdividend2026": 5.5,
+        "ex_date": "2026-03-19(Thu)",
+        "source": "zerone_div"
+      }
+    },
+    {
+      "code": "6214",
+      "name": "精誠",
+      "market": "TWSE",
+      "price_asof": "2026-09-15(Tue)",
+      "close_twd": 190.0,
+      "historical_windows": {
+        "5": {
+          "start": "2026-09-08",
+          "end": "2026-09-15",
+          "start_close": 185.0,
+          "end_close": 190.0,
+          "actual_close_sessions": 6,
+          "expected_sessions": 6,
+          "price_return_pct": 2.7027027027026973,
+          "own_benchmark": "TWSE",
+          "own_price_excess_pp": 6.087191824844396,
+          "common_taiex_price_excess_pp": 6.087191824844396,
+          "adjusted_minus_common_total_return_pp": 6.083270025386778,
+          "provider_adjusted_change_pct": 2.7027027027026973,
+          "adjusted_minus_own_total_return_pp_sensitivity": 6.083270025386778,
+          "adjustment_impact_pp": 0.0,
+          "missing_reasons": [],
+          "relative_direction_sensitive": false
+        },
+        "20": {
+          "start": "2026-08-18",
+          "end": "2026-09-15",
+          "start_close": 176.0,
+          "end_close": 190.0,
+          "actual_close_sessions": 21,
+          "expected_sessions": 21,
+          "price_return_pct": 7.954545454545459,
+          "own_benchmark": "TWSE",
+          "own_price_excess_pp": 7.506927029113508,
+          "common_taiex_price_excess_pp": 7.506927029113508,
+          "adjusted_minus_common_total_return_pp": 7.434713072561228,
+          "provider_adjusted_change_pct": 7.954545454545459,
+          "adjusted_minus_own_total_return_pp_sensitivity": 7.434713072561228,
+          "adjustment_impact_pp": 0.0,
+          "missing_reasons": [],
+          "relative_direction_sensitive": false
+        },
+        "60": {
+          "start": "2026-06-22",
+          "end": "2026-09-15",
+          "start_close": 141.0,
+          "end_close": 190.0,
+          "actual_close_sessions": 61,
+          "expected_sessions": 61,
+          "price_return_pct": 34.75177304964539,
+          "own_benchmark": "TWSE",
+          "own_price_excess_pp": 39.422802516455306,
+          "common_taiex_price_excess_pp": 39.422802516455306,
+          "adjusted_minus_common_total_return_pp": 44.52287041422895,
+          "provider_adjusted_change_pct": 40.74074074074075,
+          "adjusted_minus_own_total_return_pp_sensitivity": 44.52287041422895,
+          "adjustment_impact_pp": 5.988967691095361,
+          "missing_reasons": [],
+          "relative_direction_sensitive": false
+        }
+      },
+      "august_revenue_yoy_pct": 61.91075076871571,
+      "ytd_revenue_yoy_pct": 39.64975705779999,
+      "revenue_note": "8月同期營收增22.6億元，主係半導體軟硬體服務增18億元。",
+      "quarterly_provider_data": {
+        "q1": {
+          "revenue_twd": 11968686000.0,
+          "gross_profit_twd": 2441124000.0,
+          "operating_profit_twd": 591731000.0,
+          "operating_margin_pct": 4.943993016443074,
+          "attributable_profit_twd": 718327000.0,
+          "basic_eps": 2.64
+        },
+        "q2": {
+          "revenue_twd": 15399105000.0,
+          "gross_profit_twd": 2641120000.0,
+          "operating_profit_twd": 575388000.0,
+          "operating_margin_pct": 3.7365028681861707,
+          "attributable_profit_twd": 954766000.0,
+          "basic_eps": 3.51
+        }
+      },
+      "claim_40_50_upside_supported": false,
+      "selected_sector_challenger": false,
+      "h1_eps": 6.15,
+      "h1_attributable_profit_twd_thousands": 1673093,
+      "h1_operating_profit_twd_thousands": 1167119,
+      "h1_nonoperating_profit_twd_thousands": 979802,
+      "h1_pretax_twd_thousands": 2146921,
+      "h1_nonoperating_share_of_pretax_pct": 45.63754325380393,
+      "bps_twd": 67.56,
+      "tender": {
+        "cash_per_share_twd": 92.5,
+        "taiwan_mobile_shares_per_share": 0.84,
+        "minimum_tendered_shares": 106174796,
+        "minimum_pct_approx": 39,
+        "end": "2026-10-06(Tue)15:30 Asia/Taipei",
+        "condition": "minimum acceptance and Fair Trade Commission no-prohibition",
+        "formula": "92.5 + 0.84 * contemporaneous3045price",
+        "is_guaranteed_floor": false
+      },
+      "valuation_method": "PE normalized to recurring attributable income; conditional tender evaluated separately",
+      "forward_fair_value": null,
+      "sources": [
+        "income_ci",
+        "balance_ci",
+        "tender",
+        "revenue_listed"
+      ],
+      "warnings": [
+        "20d strength overlaps takeover; sector-theme attribution not established",
+        "Q2operatingmargin3.7365% belowQ1 4.9440% despite EPS growth",
+        "H1nonoperating contribution45.64% of pretax needs decomposition before forwardPE",
+        "AugustAI/hardware revenue not equal high-margin recurring software"
+      ]
+    },
+    {
+      "code": "6148",
+      "name": "驊宏資",
+      "market": "TPEx",
+      "price_asof": "2026-09-15(Tue)",
+      "close_twd": 37.5,
+      "historical_windows": {
+        "5": {
+          "start": "2026-09-08",
+          "end": "2026-09-15",
+          "start_close": 28.35,
+          "end_close": 37.5,
+          "actual_close_sessions": 6,
+          "expected_sessions": 6,
+          "price_return_pct": 32.27513227513228,
+          "own_benchmark": "TPEx",
+          "own_price_excess_pp": 36.80864243009678,
+          "common_taiex_price_excess_pp": 35.65962139727398,
+          "adjusted_minus_common_total_return_pp": 35.65569959781636,
+          "provider_adjusted_change_pct": 32.27513227513228,
+          "adjusted_minus_own_total_return_pp_sensitivity": 36.799504954475296,
+          "adjustment_impact_pp": 0.0,
+          "missing_reasons": [],
+          "relative_direction_sensitive": false
+        },
+        "20": {
+          "start": "2026-08-18",
+          "end": "2026-09-15",
+          "start_close": 27.7,
+          "end_close": 37.5,
+          "actual_close_sessions": 21,
+          "expected_sessions": 21,
+          "price_return_pct": 35.37906137184117,
+          "own_benchmark": "TPEx",
+          "own_price_excess_pp": 35.916379387346616,
+          "common_taiex_price_excess_pp": 34.93144294640922,
+          "adjusted_minus_common_total_return_pp": 34.85922898985694,
+          "provider_adjusted_change_pct": 35.37906137184117,
+          "adjusted_minus_own_total_return_pp_sensitivity": 35.76920171207664,
+          "adjustment_impact_pp": 0.0,
+          "missing_reasons": [],
+          "relative_direction_sensitive": false
+        },
+        "60": {
+          "start": "2026-06-22",
+          "end": "2026-09-15",
+          "start_close": 33.5,
+          "end_close": 37.5,
+          "actual_close_sessions": 61,
+          "expected_sessions": 61,
+          "price_return_pct": 11.940298507462677,
+          "own_benchmark": "TPEx",
+          "own_price_excess_pp": 26.2225476805608,
+          "common_taiex_price_excess_pp": 16.611327974272594,
+          "adjusted_minus_common_total_return_pp": 15.722428180950876,
+          "provider_adjusted_change_pct": 11.940298507462677,
+          "adjusted_minus_own_total_return_pp_sensitivity": 25.187104770069535,
+          "adjustment_impact_pp": 0.0,
+          "missing_reasons": [],
+          "relative_direction_sensitive": false
+        }
+      },
+      "august_revenue_yoy_pct": 95.40025077542401,
+      "ytd_revenue_yoy_pct": -34.765720711052694,
+      "revenue_note": "本月同期增加原因：係115/8政府機關專案交貨、驗收",
+      "quarterly_provider_data": {
+        "q1": {
+          "revenue_twd": 119489000.0,
+          "gross_profit_twd": 30589000.0,
+          "operating_profit_twd": 3486000.0,
+          "operating_margin_pct": 2.917423361146214,
+          "attributable_profit_twd": 3437000.0,
+          "basic_eps": 0.07
+        },
+        "q2": {
+          "revenue_twd": 122858000.0,
+          "gross_profit_twd": 31744000.0,
+          "operating_profit_twd": 4728000.0,
+          "operating_margin_pct": 3.8483452441029478,
+          "attributable_profit_twd": 4631000.0,
+          "basic_eps": 0.1
+        }
+      },
+      "claim_40_50_upside_supported": false,
+      "selected_sector_challenger": false,
+      "h1_eps": 0.17,
+      "h1_attributable_profit_twd_thousands": 8068,
+      "h1_operating_profit_twd_thousands": 8214,
+      "bps_twd": 11.94,
+      "valuation_method": "PE only once normalized earnings established; PB not a substitute for profitability evidence",
+      "forward_fair_value": null,
+      "sources": [
+        "income_otc",
+        "balance_otc",
+        "revenue_otc",
+        "azion_case"
+      ],
+      "warnings": [
+        "AugustYoY95.4%company explanation is government project delivery/acceptance;YTD-34.77%",
+        "AIcase gives existence of product, not Q4sales amount",
+        "Do not use H1EPS*2 as annual forecast or call quarterly profits loss-to-profit without prior comparable"
+      ]
+    }
+  ],
+  "unresolved": [
+    "Named broker original valuation and target horizon for prospective PE/PB",
+    "Current normalized forecast earnings/BPS after latest corporate actions",
+    "Complete corporate-action ledger for all five;20dadjustment evidence is price normalization crosscheck only",
+    "Q4 dated incremental orders/catalysts not general annual ambition"
+  ],
+  "validation": {
+    "all_five_20d_adjustment_impact_zero": true,
+    "no_claimed_40_50_qualifier": true,
+    "official_h1_profit_identity_reconciled": true,
+    "kgi_exchange_pb_reproduced_to_2dp": true
+  }
+}

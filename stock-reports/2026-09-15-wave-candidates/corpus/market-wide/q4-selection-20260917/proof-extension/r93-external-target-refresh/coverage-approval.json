@@ -1,0 +1,11 @@
+{
+  "status": "APPROVED_FOR_OBSERVER_COMPARISON",
+  "scope": "EXTERNAL_REFERENCE_ONLY_NO_SCORE_CHANGE",
+  "files": {
+    "coverage-view.mjs": "95e850c7be1724fa4fdfebc67103770c4745f5754dfc8400088da8f5f1fc79b7",
+    "comparison.json": "922bc05058e931bb3a6de941666e0b3f2eee726a968200f14d4729de98352af9",
+    "coverage-copy-review.md": "7b5eac9d2ebb041b5069bce7ce9b35e5a2978ee0e64050f73b039a156b8db34e",
+    "coverage-root-response.md": "361b09e71633ba53b76cfac78cb1fe0cc1cdb19380d9c9ee62f254edf71a56d0",
+    "3491-context-supplement.json": "580577e9ea0dd0a50aa99ae87a97df659c6fec7deae4cb2363655b279aac6fb7"
+  }
+}

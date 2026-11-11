@@ -1,0 +1,5 @@
+{
+  "universe_sha256": "04d33b5bc5920b627c3cd6fca98f4023abc8b69735cb31eb6da6be8c6ce38fe4",
+  "initial_method_brief_sha256": "a58af02a135c8a03d96f23b1b6d9685d10aae17bf4df4f3713d80bef12ffeeec",
+  "proof": "Initial method brief contains the full universe before the first return calculation in this session. Hashes support later equality checks, not a cryptographic proof of past time. No backtest or pre-period selection claim."
+}

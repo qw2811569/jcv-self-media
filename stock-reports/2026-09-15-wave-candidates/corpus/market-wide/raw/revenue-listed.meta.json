@@ -1,0 +1,7 @@
+{
+  "url": "https://openapi.twse.com.tw/v1/opendata/t187ap05_L",
+  "retrieved_at": "2026-09-16T07:56:23.352023+00:00",
+  "sha256_received": "46096b6564ab9e1c1d3b06f5bee207c6fc3fba145883bc1d77a054ff28e6ec01",
+  "sha256_stored_json": "51221770efe30191007ccb89cd741d3d75ca4de7ff8b67ab71abc5d5c88099d3",
+  "received_bytes": 603215
+}

@@ -1,0 +1,158 @@
+{
+  "schema": "r82-yageo-zerone-contract/1",
+  "as_of": "2026-09-20(Sun)",
+  "earnings_window": "2026H2–2027H1",
+  "policy": {
+    "model_scope": "company_level",
+    "multiple_quality": "research",
+    "valuation_score": 0,
+    "q4_gap": "缺具名Q4事件",
+    "note": "保留R73既定base EPS與倍數；官方月營收差異單列，不以新版PE或四捨五入數反推target。"
+  },
+  "source_pins": [
+    {
+      "id": "r73_model",
+      "path": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r73-yageo-zerone-models.json",
+      "sha256": "e89cd66b87206d4ac697ec296e6d8a963a9345d733c6c950e619e55c9b7f7099",
+      "role": "既定公司層級同窗模型與完整精度base EPS"
+    },
+    {
+      "id": "r73_official_manifest",
+      "path": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/raw/r73-yageo-zerone-official-source-manifest.json",
+      "sha256": "2212ecab98b7e0269bb78d3693fd61822d2423fe0acb074432f1bfecb0cffc69",
+      "role": "Q2財報、股數及公司基本資料原件清單；adapter另逐檔驗hash"
+    },
+    {
+      "id": "monthly_revenue",
+      "path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-20-R76/research/raw/twse-monthly-revenue.json",
+      "sha256": "83480ff80b337e936821b45e2cef1c2a48ba92f112fb3e31027501810e8bccf5",
+      "source_url": "https://openapi.twse.com.tw/v1/opendata/t187ap05_L",
+      "date_field": "資料年月",
+      "date_value": "11508",
+      "published_field": "出表日期",
+      "published_value": "1150917",
+      "code_field": "公司代號",
+      "fields": [
+        "營業收入-當月營收",
+        "營業收入-上月營收",
+        "累計營業收入-當月累計營收"
+      ]
+    },
+    {
+      "id": "price_20260916",
+      "path": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/raw/twse-20260916.json",
+      "sha256": "dd50d0643280c00a256a7f105782ad8f2a420afc659f4c9ad5caa242bb3389ff",
+      "source_url": "https://www.twse.com.tw/exchangeReport/MI_INDEX?response=json&date=20260916&type=ALLBUT0999",
+      "date_field": "date",
+      "date_value": "20260916",
+      "code_field": "證券代號",
+      "value_field": "收盤價"
+    },
+    {
+      "id": "bwibbu_2327",
+      "path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-20-R82/research/raw/bwibbu-2327-202609.json",
+      "sha256": "2981d5c32078c346951b8aa226f71864c2e9bb8aadf90105f681ee80d308f2fe",
+      "source_url": "https://www.twse.com.tw/rwd/zh/afterTrading/BWIBBU?date=20260916&stockNo=2327&response=json",
+      "code": "2327",
+      "date_field": "日期",
+      "date_value": "115年09月15日",
+      "value_field": "本益比",
+      "value": 36.16
+    },
+    {
+      "id": "bwibbu_2375",
+      "path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-20-R82/research/raw/bwibbu-2375-202609.json",
+      "sha256": "6292abae663e628ff9280ba8bb70783f6943a0e64960601ccb634aff66460ec1",
+      "source_url": "https://www.twse.com.tw/rwd/zh/afterTrading/BWIBBU?date=20260916&stockNo=2375&response=json",
+      "code": "2375",
+      "date_field": "日期",
+      "date_value": "115年09月15日",
+      "value_field": "本益比",
+      "value": 28.25
+    },
+    {
+      "id": "bwibbu_3029",
+      "path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-20-R82/research/raw/bwibbu-3029-202609.json",
+      "sha256": "c4600f54a352d0df36633d89341b5329d87f318fe2b26cbb78dccd195f63d6fe",
+      "source_url": "https://www.twse.com.tw/rwd/zh/afterTrading/BWIBBU?date=20260916&stockNo=3029&response=json",
+      "code": "3029",
+      "date_field": "日期",
+      "date_value": "115年09月15日",
+      "value_field": "本益比",
+      "value": 16.9
+    },
+    {
+      "id": "bwibbu_6112",
+      "path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-20-R82/research/raw/bwibbu-6112-202609.json",
+      "sha256": "9ac48b6abe0526be336954a64fbf256ec05ad7d288a7df6b3fcbb2c5d9dc712c",
+      "source_url": "https://www.twse.com.tw/rwd/zh/afterTrading/BWIBBU?date=20260916&stockNo=6112&response=json",
+      "code": "6112",
+      "date_field": "日期",
+      "date_value": "115年09月15日",
+      "value_field": "本益比",
+      "value": 14.86
+    }
+  ],
+  "companies": [
+    {
+      "code": "2327",
+      "company": "國巨",
+      "direction_id": 14,
+      "direction": "被動元件",
+      "price": 536,
+      "price_date": "2026-09-16(Wed)",
+      "cases": {
+        "base": {
+          "forward_eps": 18.480267295653555,
+          "pe": 26,
+          "value": 480.48694968699243,
+          "upside_pct": -10.356912371829774
+        }
+      },
+      "multiple_quality": "research",
+      "multiple_basis": "9/15凱美TTM 28.25倍取約8%研究折讓為26倍；國巨自身TTM 36.16倍只作交叉參考",
+      "valuation_score": 0,
+      "q4_gap": "缺具名Q4事件",
+      "monthly_revenue_check": {
+        "unit": "TWD_thousand",
+        "official_jul": 16131188,
+        "official_aug": 16332196,
+        "official_jan_aug": 115085359,
+        "r73_jul": 16131370,
+        "r73_aug": 16332000,
+        "r73_jan_aug": 115085370,
+        "resolution": "保留R73 base；官方7+8月合計只多14千元，重算EPS差約0.0000043，不改排序或得分。"
+      }
+    },
+    {
+      "code": "3029",
+      "company": "零壹",
+      "direction_id": 17,
+      "direction": "資訊服務",
+      "price": 119.5,
+      "price_date": "2026-09-16(Wed)",
+      "cases": {
+        "base": {
+          "forward_eps": 7.352766487278464,
+          "pe": 16.9,
+          "value": 124.26175363500604,
+          "upside_pct": 3.984731075318848
+        }
+      },
+      "multiple_quality": "research",
+      "multiple_basis": "9/15零壹自身TTM 16.90倍套同窗EPS；獲利窗口不同，屬研究假設",
+      "valuation_score": 0,
+      "q4_gap": "缺具名Q4事件",
+      "monthly_revenue_check": {
+        "unit": "TWD_thousand",
+        "official_jul": 3242008,
+        "official_aug": 3487591,
+        "official_jan_aug": 20848877,
+        "r73_jul": 3242008,
+        "r73_aug": 3487591,
+        "r73_jan_aug": 20848877,
+        "resolution": "逐欄一致。"
+      }
+    }
+  ]
+}

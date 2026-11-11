@@ -5,8 +5,8 @@
   "purpose": "Close the original-candidate bridge without converting external targets into base same-window models.",
   "method_boundary": "Annual external EPS is bridged only as a labelled conditional scenario. No target price is used to solve EPS or PE; no scenario is eligible for the 2–3 month core gate unless a dated catalyst and same-window source are added.",
   "prices": {
-    "2376": 344.5,
-    "8210": 884.0
+    "2376": 350.0,
+    "8210": 883.0
   },
   "2376": {
     "name": "技嘉",
@@ -20,12 +20,12 @@
     "external_targets": [
       {
         "target": 487,
-        "gap_pct": 41.36429608127721,
+        "gap_pct": 39.142857142857146,
         "implied_pe_on_bridge": 15.603973085549503
       },
       {
         "target": 490,
-        "gap_pct": 42.23512336719884,
+        "gap_pct": 39.99999999999999,
         "implied_pe_on_bridge": 15.700096123037488
       }
     ],
@@ -46,28 +46,28 @@
         "forward_eps_inferred": 54.675,
         "pe": 19,
         "conditional_value": 1038.825,
-        "gap_pct": 17.51414027149323
+        "gap_pct": 17.647225368063424
       },
       {
         "h2_2026_vs_h1_multiplier": 1.25,
         "forward_eps_inferred": 60.13249999999999,
         "pe": 19,
         "conditional_value": 1142.5175,
-        "gap_pct": 29.244061085972838
+        "gap_pct": 29.39043035107587
       },
       {
         "h2_2026_vs_h1_multiplier": 1.5,
         "forward_eps_inferred": 65.59,
         "pe": 19,
         "conditional_value": 1246.21,
-        "gap_pct": 40.97398190045249
+        "gap_pct": 41.13363533408834
       },
       {
         "h2_2026_vs_h1_multiplier": 2.0,
         "forward_eps_inferred": 76.505,
         "pe": 19,
         "conditional_value": 1453.5949999999998,
-        "gap_pct": 64.43382352941174
+        "gap_pct": 64.62004530011323
       }
     ],
     "status": "conditional_h2_sensitivity_not_core_2_3_month_gate",

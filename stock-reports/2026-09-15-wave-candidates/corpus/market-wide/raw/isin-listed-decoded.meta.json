@@ -1,0 +1,8 @@
+{
+  "url": "https://isin.twse.com.tw/isin/C_public.jsp?strMode=2",
+  "encoding": "cp950",
+  "replacement_count": 0,
+  "retrieved_at": "2026-09-16T07:58:12.323782+00:00",
+  "sha256_received": "39abc5404c6165e3c303830adcd7d23aa61a7b25d977b3c66ab96ded07bffbbd",
+  "sha256_stored_json": "c5b3e1bd2043cec49d6ad31d0ecd1ac29bded72bcc659c9feafdedc096065fa5"
+}

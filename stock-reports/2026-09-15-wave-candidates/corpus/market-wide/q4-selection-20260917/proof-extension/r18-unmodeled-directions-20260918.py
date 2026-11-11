@@ -366,7 +366,7 @@ rows.append({
     'earnings_window': WINDOW, 'eps': round(win, 2), 'multiple': mult, 'target': round(win * mult, 2),
     'upside': round(pct(win * mult, p), 2),
     'status': 'CONDITIONAL_MODEL_BELOW_40',
-    'status_reason': '公司 Q3 指引接上研究假設，先剔除 Q2 世界先進投資處分與評價利益，固定正常化業外，再延伸歸母留存比例：同窗 EPS %.2f 元。現價 2,380 元＝%.1f 倍；25 倍 +%.2f%%；要 +40%% 需 %.2f 倍。這是本輪獲利與倍數假設下的空間，不是由股本大小判定漲幅。' % (win, p / win, pct(win * mult, p), need40(p, win)),
+    'status_reason': '公司 Q3 指引接上研究假設，先剔除 Q2 世界先進投資處分與評價利益，固定正常化業外，再延伸歸母留存比例：同窗 EPS %.2f 元。現價 2,380 元＝%.1f 倍；25 倍 +%.2f%%；要 +40%% 需 %.2f 倍。這是本輪獲利與倍數假設下的空間，不是由股本大小判定漲幅。' % (win, p / win, pct(win * mult, p), p * 1.4 / win),
     'normalization': {'revision_date': '2026-09-19(Sat)', 'gain_pretax_m': 63000, 'gain_eps_rounded': 2.24, 'recurring_nonop_m': normalized_nonop, 'parent_retention_assumption': normalized_parent_retention, 'source_raw': 'raw/2330-financials-frozen.json', 'limitation': '公司 EPS 貢獻已四捨五入；正常化業外與歸母留存比例外推仍是研究假設，不是未來指引。'},
     'official_actuals': {'2026Q1_EPS': 22.08, '2026Q2_EPS': 27.25, 'H1_EPS': 49.33, '2026Q2_rev_m': 1270380.2, '2026Q2_GM_pct': round(860310.7 / 1270380.2 * 100, 2),
                          '2026Q2_OPM_pct': round(766602.7 / 1270380.2 * 100, 2), 'Jul2026_rev_m': 467580.5, 'Aug2026_rev_m': 514805.3,
@@ -375,7 +375,7 @@ rows.append({
                '2026Q4': {'eps': round(e4, 2), 'basis': '假設：+5% QoQ（公司全年美元營收 >40% 成長的展望不拆季度）'},
                '2027Q1': {'eps': round(e5, 2), 'basis': '假設：持平 Q4'}, '2027Q2': {'eps': round(e6, 2), 'basis': '假設：持平 Q4'}},
     'multiple_grid': grid(p, win, [18, 20, 22, 25, 27.6, 30]),
-    'multiple_required_for_40pct': need40(p, win),
+    'multiple_required_for_40pct': round(p * 1.4 / win, 2),
     'four_factors': {
         '需求': 'AI 加速器需要先進製程與高密度封裝；台積電供應相關製造能力。公司 7/16 上修全年美元營收展望，是需求進入接單與交付的觀察依據。',
         '台灣角色': '提供先進晶圓代工與 CoWoS 封裝。新製程與海外擴廠也有成本；公司指引提到 2nm 與海外廠對毛利率的稀釋。',
@@ -436,7 +436,7 @@ rows.append({
 # =====================================================================
 # 9. 華城 1519 — 重電／電網
 # =====================================================================
-p = CLOSE['1519']; sh = 315880800
+p = CLOSE['1519']; sh = 347468929
 jul, aug = 2049.9, 1916.4
 nm = 1021.3 / 5455.7  # Q2 parent net margin 18.7%
 q3_rev = jul + aug + aug
@@ -448,6 +448,11 @@ mult = 30
 rows.append({
     'direction': '重電／電網（變壓器、AIDC 電力）', 'ticker': '1519', 'company': '華城', 'market': 'twse',
     'price_date': PRICE_DATE, 'close': p, 'issued_shares': sh,
+    'share_basis': {'effective_date': '2026-09-04(Fri)',
+                   'original_shares': 315880844, 'stock_dividend_shares': 31588085,
+                   'source': 'https://www.moneydj.com/KMDJ/news/newsviewer.aspx?a=a36754f2-929a-45a8-9b33-2b692384a6b2',
+                   'source_type': '2026-08-31(Mon) 公司公開資訊觀測站公告轉載；新股9/4上市，早於9/16估值日',
+                   'correction': 'R79修正舊分母315880800；營運假設與30倍研究倍數不變'},
     'earnings_window': WINDOW, 'eps': round(win, 2), 'multiple': mult, 'target': round(win * mult, 2),
     'upside': round(pct(win * mult, p), 2),
     'status': 'CONDITIONAL_MODEL_BELOW_40',
@@ -469,8 +474,10 @@ rows.append({
         {'url': 'https://cmnews.com.tw/article/newsyoudeservetoknow-fb59db47-41c6-11f1-ae62-6b3c76ac6ecb', 'type': '外部轉述（市場估 2026 營收 330.6 億 +35%、EPS 20.9；AIDC 訂單 >150 億）'},
         {'url': 'https://today.line.me/tw/v3/article/Gg5KVMY', 'type': '外部整理（FactSet：2026 EPS 21.16、目標價 1,035）'},
         {'url': 'https://blog.fugle.tw/post/earnings-call-1519-2025-12-12', 'type': '外部轉述（2025-12-12 法說：交期 2.5–3 年、承接 2028 訂單）'},
-        {'url': TWSE_URL, 'type': '官方（TWSE 2026-09-16 收盤 706）'}],
-    'failure_condition': '本檔 <40%；若 Q3 淨利率跌破 16% 或 9 月營收年減，條件橋再降。反向：Q4 認列若重演 2025Q4 的 81 億以上且淨利率 20%，EPS 上修但仍需 ≥ 55 倍才 +40%。',
+        {'url': TWSE_URL, 'type': '官方（TWSE 2026-09-16 收盤 706）'},
+        {'url': 'https://www.moneydj.com/KMDJ/news/newsviewer.aspx?a=a36754f2-929a-45a8-9b33-2b692384a6b2',
+         'type': '公司公告轉載（2026-08-31：增資後347,468,929股，2026-09-04新股上市；R79據此修正估值分母）'}],
+    'failure_condition': '本檔 <40%；若 Q3 淨利率跌破 16% 或 9 月營收年減，條件橋再降。Q4收入認列與淨利率提高時須重算獲利，不能把多年訂單直接當成本季收入。',
 })
 
 # =====================================================================

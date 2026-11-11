@@ -1,0 +1,586 @@
+{
+  "verified_at": "2026-09-16T08:08:57.626356+00:00",
+  "python": "3.9.6 (default, Aug  8 2025, 19:06:38) \n[Clang 17.0.0 (clang-1700.3.19.1)]",
+  "dependencies": "Python standard library only",
+  "verified_packet_count": 144,
+  "packets": [
+    {
+      "file": "price-2026-07-16.json.gz",
+      "sha256_json": "d40592b4b3b27b7cf920a5f7f58b76ab7b329bdef022d11a1b082603c8ab5db0"
+    },
+    {
+      "file": "price-2026-07-02.json.gz",
+      "sha256_json": "bd0311d8fe3bcd7b93c9261177bd73bc414a35541fbed12bdcd2fe2df93cd9e6"
+    },
+    {
+      "file": "price-2026-08-19.json.gz",
+      "sha256_json": "1e4ade0b6e65070a549c9ffde90204fa8f6bedf2eda00472d1840aca8c470f4a"
+    },
+    {
+      "file": "companies-listed.json.gz",
+      "sha256_json": "0541d376c8673aaddd5647ac08411ee49f8e9a38423b4042633221a52bca8c30"
+    },
+    {
+      "file": "price-2026-07-23.json.gz",
+      "sha256_json": "52a2f7bda5c29d6c753df0d5d453578363aa10de7bc88f888190474cfd83774d"
+    },
+    {
+      "file": "adj-2026-09-11.json.gz",
+      "sha256_json": "21614252b3ab4f24d3eca7f533811dfab3ec4aed82455fac7a2d65943c773b29"
+    },
+    {
+      "file": "adj-2026-08-17.json.gz",
+      "sha256_json": "ec2f76fa647927c6dcf1e4db5f67e7858da89cca3cf5239717a1175fb35a0c8a"
+    },
+    {
+      "file": "price-2026-06-25.json.gz",
+      "sha256_json": "576c10aa738c26368ea0b8016d654fafadc5078258fb763aff563ad0bbf8be7e"
+    },
+    {
+      "file": "adj-2026-08-03.json.gz",
+      "sha256_json": "ca1d84f68a7c2e4978535952c513e91bc012125aa1a8f98dd13a2b5ef308c54b"
+    },
+    {
+      "file": "price-2026-08-14.json.gz",
+      "sha256_json": "f9178e7d841bee57f8876d19dbe75ef12e8eb497c472be0af603812e5f43137a"
+    },
+    {
+      "file": "adj-2026-06-26.json.gz",
+      "sha256_json": "35ebaac2a522c3f7a4534e398e6b6e28368bb02511345f9b18617a36c8d18c59"
+    },
+    {
+      "file": "adj-2026-07-20.json.gz",
+      "sha256_json": "0c06f82dd3ddf1f8a765a2569ffa04293c37604d1b617aeefba58cba98069eb3"
+    },
+    {
+      "file": "adj-2026-07-01.json.gz",
+      "sha256_json": "74f7e8ec9fe9004395c350370b5901b7defd94a3936cfd3b4e728a5dda3db433"
+    },
+    {
+      "file": "adj-2026-09-08.json.gz",
+      "sha256_json": "f08ebc4744c26627b9e85cbc8ccb735c6e6cdb2c07fe2c3a8735af0e9b0f3ecf"
+    },
+    {
+      "file": "adj-2026-07-15.json.gz",
+      "sha256_json": "bf7b0186707c4c358e65db9edf5f5be5639544353865a2336c4910e565e38b4e"
+    },
+    {
+      "file": "isin-listed-decoded.json.gz",
+      "sha256_json": "c5b3e1bd2043cec49d6ad31d0ecd1ac29bded72bcc659c9feafdedc096065fa5"
+    },
+    {
+      "file": "price-2026-08-21.json.gz",
+      "sha256_json": "d659b65eb6d9c9fbb8c1384a16a6ec6bbb3c7b103710a8ed0f765297366d654e"
+    },
+    {
+      "file": "price-2026-06-23.json.gz",
+      "sha256_json": "d1ce36d1d0bbcf2e2b47a6d98078c4cdd224fc007fd20141533a9c81167859cd"
+    },
+    {
+      "file": "adj-2026-08-11.json.gz",
+      "sha256_json": "34c88ec69289bc60ca5de528b4c44758ede34c08a033495a94ec576f26af97d7"
+    },
+    {
+      "file": "adj-2026-08-05.json.gz",
+      "sha256_json": "93dc9f13bfbee5b5b10371604a7462dfb8c2650440d0e68b2f703ca99cb7a38f"
+    },
+    {
+      "file": "price-2026-07-31.json.gz",
+      "sha256_json": "c23d6c3484e4603a75de67926988a545dd531d5b29520f53478a72c6676ae277"
+    },
+    {
+      "file": "adj-2026-09-03.json.gz",
+      "sha256_json": "c54e7bc6a595cc0c10b4278663039a7904bec008ca67ca1e824bb43a12e5b631"
+    },
+    {
+      "file": "adj-2026-08-24.json.gz",
+      "sha256_json": "46189239c52e29ad7423d4473d696041c3a429395ce070bcd8b78da5414cc2c3"
+    },
+    {
+      "file": "official-anchor-3324-202606.json.gz",
+      "sha256_json": "1bf10226a72398c7a2136662bb1d2aa930dee7cf8aebdd514aba1a306f27a666"
+    },
+    {
+      "file": "revenue-listed.json.gz",
+      "sha256_json": "51221770efe30191007ccb89cd741d3d75ca4de7ff8b67ab71abc5d5c88099d3"
+    },
+    {
+      "file": "suspensions.json.gz",
+      "sha256_json": "62ca3db9a2fbdf9cd41a7cac4677148d8a07e8ab3c52c1fce881ffe536a6f104"
+    },
+    {
+      "file": "price-2026-07-28.json.gz",
+      "sha256_json": "cdd04781c8d42ab28454dce629cb34389fb2f505a9307b7462830770e8875ff1"
+    },
+    {
+      "file": "adj-2026-07-07.json.gz",
+      "sha256_json": "ef06065741618ab039dec56a6082681fc2bc16b2c906d9e414e82f265dcee29e"
+    },
+    {
+      "file": "adj-2026-07-13.json.gz",
+      "sha256_json": "182bf9bdb4e66000c6553b362dcb716d8cbe141c6cfcec46d4330df97517213f"
+    },
+    {
+      "file": "price-2026-08-27.json.gz",
+      "sha256_json": "a399c4b70eec5ee4776347b65268d8d3f370f1388bdaa0a24f214cc63c1b4cb3"
+    },
+    {
+      "file": "benchmark-tpex-return.json.gz",
+      "sha256_json": "86ef48e6e38db9bdd27733f07b64b78c7e8b5677c70a936c235ae39e9d0c44a3"
+    },
+    {
+      "file": "price-2026-08-06.json.gz",
+      "sha256_json": "6250d65cc34c5e49705d865e45db90ab2c138ce9bb1addfc671e4f7bf3678ac0"
+    },
+    {
+      "file": "price-2026-08-12.json.gz",
+      "sha256_json": "763af0cec029259a2b5e7d975f1cd2a4492736ee6c90a55ca90e15e071d85d08"
+    },
+    {
+      "file": "price-2026-07-09.json.gz",
+      "sha256_json": "3d45d1d30497f95dabe632eb7102b384d571b7f0cc4b5a5d9d46de66588a774a"
+    },
+    {
+      "file": "official-anchor-2330-202606.json.gz",
+      "sha256_json": "a44128ce8b80e8edb6267a6e5e0496d0bd4befc119bc1f8996dbeabb62bd5e0b"
+    },
+    {
+      "file": "price-2026-09-14.json.gz",
+      "sha256_json": "058cc0c1d920028250275bb46802b6ed6df85a7e4173b25f60ad98e19df99294"
+    },
+    {
+      "file": "price-2026-07-03.json.gz",
+      "sha256_json": "e24148cfa57486c0c3c8fe439019bd210145161d29bd402b395acefa346710d5"
+    },
+    {
+      "file": "price-2026-08-18.json.gz",
+      "sha256_json": "89bd022be9d52d6cf549c7c17b5fe5e2a53feb93e3b53c6809eef02b8ffbfe96"
+    },
+    {
+      "file": "price-2026-07-17.json.gz",
+      "sha256_json": "4408f1932e751b2e4d27efe8402567c40f3fb527e462d92f46915d98cde69dfa"
+    },
+    {
+      "file": "price-2026-06-30.json.gz",
+      "sha256_json": "beff6cc9d1d169bc93015d7305502e9555c74f38d36f9943726531771c14338d"
+    },
+    {
+      "file": "adj-2026-09-04.json.gz",
+      "sha256_json": "55d88155f18cb84bf8f8d3d584f878788130366eb5094e09744e0185ab433b5d"
+    },
+    {
+      "file": "adj-2026-09-10.json.gz",
+      "sha256_json": "7df9ab76b62bf49b04a4079abf460dc2eedd35830240fcdab63ce083bf2a9251"
+    },
+    {
+      "file": "price-2026-07-22.json.gz",
+      "sha256_json": "24d5c30e9615d67bd2545caf68c604d6ebe09fab1f92b3d04dc7272902114db2"
+    },
+    {
+      "file": "price-2026-06-24.json.gz",
+      "sha256_json": "d60ede9eb980f08aa262e16d943a543a26692e0137680e003ced3f0530beb3b0"
+    },
+    {
+      "file": "adj-2026-07-21.json.gz",
+      "sha256_json": "37d5a547de60d0e748dc107c49913be1492530ac878a2645f7c7e463e7bbe247"
+    },
+    {
+      "file": "price-2026-09-07.json.gz",
+      "sha256_json": "ad6b461d7332529840b8f02d45cf626821c5799ba275fc5094c658f60718c1ac"
+    },
+    {
+      "file": "close-listed.json.gz",
+      "sha256_json": "d50e0a8ddabd90bd428210d30674560ca4ed394862b4af33c031dfcaa0154a9d"
+    },
+    {
+      "file": "adj-2026-07-14.json.gz",
+      "sha256_json": "ecf398619c060a135e525456c2c89abe0e90b1724f349c9b1090723b597eff5c"
+    },
+    {
+      "file": "adj-2026-09-09.json.gz",
+      "sha256_json": "ae56ed38396c7a377e3c1e3b385b8830637bef9ecdee412a9ec3d7540143a598"
+    },
+    {
+      "file": "price-2026-08-20.json.gz",
+      "sha256_json": "ac8da70f5a016c1a1dde957d84b79bc6c2a50b806aec4ab567a33fa74b3c4f4c"
+    },
+    {
+      "file": "price-2026-06-29.json.gz",
+      "sha256_json": "0dbdd65f8ae1aa5851d0e543686b4ef862bdd9c234849deb70f3d6df4f7116c8"
+    },
+    {
+      "file": "adj-2026-08-04.json.gz",
+      "sha256_json": "22e3e3dcfe7cbf743da0157f080e7061950828b774f3330b0dbb65a31bb953aa"
+    },
+    {
+      "file": "adj-2026-09-02.json.gz",
+      "sha256_json": "716e42ca24b7ab7b9b71938488ab07a7c1b23c22dd46d6b821f0b69ba69024e3"
+    },
+    {
+      "file": "price-2026-07-30.json.gz",
+      "sha256_json": "a9d8df2b62111c83f1e85de9895b74e9ed7e73ee989512ec1577dfedce89664d"
+    },
+    {
+      "file": "provider-adjustment-method.json.gz",
+      "sha256_json": "9446067a9b7e8b168ec7401724763c58f38129195463398a237ca18819a3b9c1"
+    },
+    {
+      "file": "price-2026-07-24.json.gz",
+      "sha256_json": "7ecd200551766a62fabdbcfd61896c4647a51b5158d30825bd1d01c3c05652ec"
+    },
+    {
+      "file": "adj-2026-09-16.json.gz",
+      "sha256_json": "0dc2481864598a0ea9889563d3927b73ec57be5645f05aa051c0cf9e488f7b92"
+    },
+    {
+      "file": "adj-2026-08-10.json.gz",
+      "sha256_json": "54aae8070d369175784ef4a47be0f939529c55dedc53b77226169224fe995c81"
+    },
+    {
+      "file": "price-2026-06-22.json.gz",
+      "sha256_json": "675d38338bf806dafe5fc260701acea3d671369529c074110bb34d4def607834"
+    },
+    {
+      "file": "adj-2026-08-31.json.gz",
+      "sha256_json": "7de14c8d7a42d0307535c2e3039676f1477944a86d1ca6bf348363cbfdc19c58"
+    },
+    {
+      "file": "adj-2026-08-25.json.gz",
+      "sha256_json": "83b81edd523c87b4ad2434348437110c421fa1787f0a78f298f0c9058a5ce47f"
+    },
+    {
+      "file": "calendar.json.gz",
+      "sha256_json": "22e52e0626becda6ef763e24f3d46ada6386468616e377a66e04de6d3d5215ea"
+    },
+    {
+      "file": "price-2026-08-26.json.gz",
+      "sha256_json": "ebab8d722f3b1a5535cea44ecb46f6e09f098f55de654a3013594de4f522cf12"
+    },
+    {
+      "file": "isin-otc.json.gz",
+      "sha256_json": "92f814ea198ae10003363d355837ecaa69078d004969e8d23bed648a000d0ee2"
+    },
+    {
+      "file": "adj-2026-07-06.json.gz",
+      "sha256_json": "019144e3ceebb94602d49941e259626718dd5d65328a7bbfd24185d0cb82e11d"
+    },
+    {
+      "file": "benchmark-tpex-price.json.gz",
+      "sha256_json": "a849ebf8e4a3865d4d08a661c3ab26bd077ec04d3416995109cef194c00d2203"
+    },
+    {
+      "file": "price-2026-07-29.json.gz",
+      "sha256_json": "d8d63153d52adc13a97ce51b0da7e123c301293e5047ba3240329569f5bf67c4"
+    },
+    {
+      "file": "price-2026-08-13.json.gz",
+      "sha256_json": "464db427e5ed96080171c622bac4816e0f03ca1378fde8b5817e0ddfdac71c8e"
+    },
+    {
+      "file": "adj-2026-07-27.json.gz",
+      "sha256_json": "043a4d099979a428995a8ebcde84e497218c6fd2d88f20c441e5e542b66abe0f"
+    },
+    {
+      "file": "price-2026-09-15.json.gz",
+      "sha256_json": "18080fdb0b4a23557630df3da9896d9fc8b7b6ef9881af74a6d9874289308ebb"
+    },
+    {
+      "file": "price-2026-07-08.json.gz",
+      "sha256_json": "d48e4a84524ff3d1c438af09198667051068fed8b780c781e82f130852b6d592"
+    },
+    {
+      "file": "price-2026-09-01.json.gz",
+      "sha256_json": "f6a9ebc02884b7541e50a0e905bee7151a47a2ebc17e5037cc2c8773bc46997d"
+    },
+    {
+      "file": "adj-2026-08-28.json.gz",
+      "sha256_json": "8b10e3c52bcc8a535cdea46ea843c5006333534d60b394342b87a52ba849981d"
+    },
+    {
+      "file": "price-2026-08-07.json.gz",
+      "sha256_json": "b5a31f922fdb7bdf51524af6bef911e35f801ae8ae0c177b75683dcac9c14aa8"
+    },
+    {
+      "file": "price-2026-07-21.json.gz",
+      "sha256_json": "8704ba2f610165acf50e01212eedda28781c4f6400b50a83e01879ddf5fb3474"
+    },
+    {
+      "file": "benchmark-taiex-price.json.gz",
+      "sha256_json": "d8b0f52d654a68a3538321e71f1d31fb893fce148a3bca3e0188f45585d04549"
+    },
+    {
+      "file": "adj-2026-09-07.json.gz",
+      "sha256_json": "53a9a535bedf482f6ecae869914ef245af2cc80ac1b2420f7009c777776451d7"
+    },
+    {
+      "file": "price-2026-09-09.json.gz",
+      "sha256_json": "33502164fcffde3f6f16a021dcc581ba46373f89398514eeda8c4911fe873f3d"
+    },
+    {
+      "file": "price-2026-07-14.json.gz",
+      "sha256_json": "97d08484c51f888d937c2f6ee82e0f190cead60d77f78b2026346a6b2ff1008f"
+    },
+    {
+      "file": "adj-2026-08-20.json.gz",
+      "sha256_json": "ff28b2f91d5ba86ec645f993d35e4565f9fae0993a013b6207ba7479b96aef7b"
+    },
+    {
+      "file": "adj-2026-06-29.json.gz",
+      "sha256_json": "a40e559a41afef9700fdfb9f2cef96d959c96bd774b7b65f41c37b083004f4fb"
+    },
+    {
+      "file": "companies-otc.json.gz",
+      "sha256_json": "c993df0d4d7d36cb3c19eb444d7423fb83f9f4320278e50d189538ffb8cd7561"
+    },
+    {
+      "file": "adj-2026-07-03.json.gz",
+      "sha256_json": "e9466eb8c37309f5a0334b5fadf27a109091601979d6c39a6e1dcaa18e8c5647"
+    },
+    {
+      "file": "adj-2026-08-18.json.gz",
+      "sha256_json": "f18795cd8f4b7fb6965e76032da97093c2232524f3ca710a9a694dc32ef9a611"
+    },
+    {
+      "file": "adj-2026-07-17.json.gz",
+      "sha256_json": "fc2de85fc8839afacca71e5537bdfdba251b53e30edbd1c3511bb30c9a41fdbe"
+    },
+    {
+      "file": "adj-2026-06-30.json.gz",
+      "sha256_json": "67a7b6017b12173b7e1373f3faacd6dc274987b2a0fd490ddc3919a5b5772234"
+    },
+    {
+      "file": "price-2026-09-04.json.gz",
+      "sha256_json": "42cd16de65159596f4c9a589ac5c1252196651ec6fb8685467af600ba9dd2d6c"
+    },
+    {
+      "file": "adj-2026-07-22.json.gz",
+      "sha256_json": "f345a5e06b65f242f70be9df68c6849d9572ac108d88821870aa726c8d705b56"
+    },
+    {
+      "file": "price-2026-09-10.json.gz",
+      "sha256_json": "4661632b8e5eb264f046034344296db40453e2bb8828bc1f662cb61a90625e0a"
+    },
+    {
+      "file": "adj-2026-06-24.json.gz",
+      "sha256_json": "4d06eaa93569fd69cfe17c6f4950ea06b01e90e77b48ded48807b7e9c0816317"
+    },
+    {
+      "file": "adj-2026-08-26.json.gz",
+      "sha256_json": "c1f69a4155589c3d94770bce4323097d4d56f8abfc541007068c7ce563c96c0d"
+    },
+    {
+      "file": "close-otc.json.gz",
+      "sha256_json": "e8984368dc97d0cc5d0f26cdf97be893d05c0e701d20ee99d4b4630d1239c4be"
+    },
+    {
+      "file": "adj-2026-07-29.json.gz",
+      "sha256_json": "be57057fd6ff83e437ae7b8017401965e15322cd959761ed3f5fc993f8a9c73b"
+    },
+    {
+      "file": "price-2026-07-06.json.gz",
+      "sha256_json": "e055c9ce1384b002322265b32528a7becb70db26716344cb4491f9a16ad1d0f9"
+    },
+    {
+      "file": "adj-2026-08-13.json.gz",
+      "sha256_json": "d22b86b93857ba39fe2c09817c62f84772802f6b8bfce30abce412f45bbc4312"
+    },
+    {
+      "file": "adj-2026-07-08.json.gz",
+      "sha256_json": "50d3a59cd47d358c11084ea2a879c6202ecac2fba4fd25a9255474b9c3f477aa"
+    },
+    {
+      "file": "adj-2026-09-15.json.gz",
+      "sha256_json": "74cd09396fd097dd7862e25e381a8755c7d8f81eed46209ac2792b2c11820fc7"
+    },
+    {
+      "file": "price-2026-07-27.json.gz",
+      "sha256_json": "439a1f427cc311d23efeeff87db61c2dff758ef1fa65fbf051a45fad1755fdff"
+    },
+    {
+      "file": "adj-2026-09-01.json.gz",
+      "sha256_json": "0ac59117a44bb3fa9fcad7bd28d1172971c505f80159fd732815e9df6f428a20"
+    },
+    {
+      "file": "adj-2026-08-07.json.gz",
+      "sha256_json": "6e326d7d4c355e6aced552829bef9e507d670334fa56c78e36fa5b0852573886"
+    },
+    {
+      "file": "price-2026-08-28.json.gz",
+      "sha256_json": "d81263d95b0f0ead22e4802d035b471b0a1936cb4cee694c5b67a530696270c0"
+    },
+    {
+      "file": "price-2026-08-04.json.gz",
+      "sha256_json": "4fe9353bef77f478b297b5585948fde229ede3692f969c7c6ac12dabb37d441d"
+    },
+    {
+      "file": "isin-listed.json.gz",
+      "sha256_json": "24019b03f9228d7682ce11eb4e49e9781a2d5273e5287df814e7efb694bdc59a"
+    },
+    {
+      "file": "adj-2026-07-30.json.gz",
+      "sha256_json": "70e9e4bd438c6c0d4bdaacc23b45678274881432708f2612cb0fc67c28611765"
+    },
+    {
+      "file": "price-2026-09-02.json.gz",
+      "sha256_json": "bfcc1480f6bd27f56413da6456d53e107089c7d1fe213357134948d066b3d761"
+    },
+    {
+      "file": "price-2026-09-16.json.gz",
+      "sha256_json": "23633398c376500398944e8373db82a8f4fd5ead1d5831735797ea388fab2916"
+    },
+    {
+      "file": "adj-2026-07-24.json.gz",
+      "sha256_json": "7518dc85ac01a92b6249258b4f3081bffbbfadaab0d3b41b171f01a35426ac22"
+    },
+    {
+      "file": "adj-2026-06-22.json.gz",
+      "sha256_json": "896023acbfb0a408609dbf97249debace6ea60531361d620c17103e0845a2761"
+    },
+    {
+      "file": "price-2026-08-10.json.gz",
+      "sha256_json": "bc020c6dd4ffe59e71556f6e1e4109d62f85edc7b0ac228999b80ed35404a850"
+    },
+    {
+      "file": "price-2026-08-31.json.gz",
+      "sha256_json": "2c7c64ba411c272d79f8f97061432bd7b6b99dbb09b2b076a403c0a470346826"
+    },
+    {
+      "file": "price-2026-08-25.json.gz",
+      "sha256_json": "ff25ee535195139f7b81dc786ee7ce107d7558595fc5286ae90178f30b138163"
+    },
+    {
+      "file": "price-2026-06-26.json.gz",
+      "sha256_json": "0bd741315be84d3f5975f9f186be7ffdfc12a02abf64714a9430d72cd29ba009"
+    },
+    {
+      "file": "adj-2026-08-14.json.gz",
+      "sha256_json": "61fdba1f72b4f69753c670f6d8d70229dd653e344ba06a07c8f90a34038c26e8"
+    },
+    {
+      "file": "price-2026-07-20.json.gz",
+      "sha256_json": "979ee516c441203308a631ddfd9c7ae7c8c37f97a24ebf67c71f38ecae463090"
+    },
+    {
+      "file": "isin-otc-decoded.json.gz",
+      "sha256_json": "8fba5d22e5d0607f4c554eeb10d6c63fde6b987a226410b7f70236923981fd1d"
+    },
+    {
+      "file": "price-2026-07-01.json.gz",
+      "sha256_json": "5599f18d335756515568be3627b0fd5df3bfb62091e0e65ea0339ee6ecf2efac"
+    },
+    {
+      "file": "delistings.json.gz",
+      "sha256_json": "f3eac56426d0960dc27fab458dbfb7f4f7b5a1e91f1ebb846602e2c4e67b5bd4"
+    },
+    {
+      "file": "price-2026-07-15.json.gz",
+      "sha256_json": "edcf38ef05ced6e5e3bcf75b780139bb091459ff17bc121be82c4f75dab8d14d"
+    },
+    {
+      "file": "price-2026-09-08.json.gz",
+      "sha256_json": "e5cac9acf3eb6a7723e6ad9ed85d39fe2223ee4bc524a34234dc392816298f39"
+    },
+    {
+      "file": "adj-2026-08-21.json.gz",
+      "sha256_json": "1528397fb66ff1bdceb2f6d706cdd017c3f1006453c61326a3bee0f036d8a634"
+    },
+    {
+      "file": "adj-2026-07-16.json.gz",
+      "sha256_json": "787084a72393af99804faafd1535d053494d99e63c3401cc63a9f9540ea91d67"
+    },
+    {
+      "file": "adj-2026-07-02.json.gz",
+      "sha256_json": "36838226171f44e6cc71ab5c0b4edb227db60c51fd199888d0ee73f5ea12ecf9"
+    },
+    {
+      "file": "adj-2026-08-19.json.gz",
+      "sha256_json": "6f2bee109165bf997a106a381fe9422cb8ad771a34abe99a2c0b803aa353cf84"
+    },
+    {
+      "file": "price-2026-09-11.json.gz",
+      "sha256_json": "849fed6694181081b123b50ddd0a2e83cab3bdcad76854c9d03e144112b28213"
+    },
+    {
+      "file": "adj-2026-07-23.json.gz",
+      "sha256_json": "fab126572501be70adbccd1c9744dcb27afb091a28f6d2b7057b062d4c2db99b"
+    },
+    {
+      "file": "adj-2026-06-25.json.gz",
+      "sha256_json": "10b0f9884099794c213915fb1fe3f2706823a153b5985001c5214a556073e8a3"
+    },
+    {
+      "file": "official-tpex-daily-20260622.json.gz",
+      "sha256_json": "7cfe0a427f518dd0a587f07dc8b17beaa5056f04cfc2e17c104ff4d4a1ed6fd1"
+    },
+    {
+      "file": "price-2026-08-17.json.gz",
+      "sha256_json": "68bee1799322c8ad8a4a98daf0a8803cfcb8e6f3e45d92b2208c47cecc7c167e"
+    },
+    {
+      "file": "price-2026-08-03.json.gz",
+      "sha256_json": "e7a5c999113358b7c07503b6619509c03cc9803be8d9916a443d5b4eb00ccbee"
+    },
+    {
+      "file": "price-2026-07-07.json.gz",
+      "sha256_json": "0ee78a7ea300440fe8b2e88a71b1fdbe366fd436b25d17f922e81c7232a14632"
+    },
+    {
+      "file": "adj-2026-07-28.json.gz",
+      "sha256_json": "f18c6df6bbb86ba5a33b910ab3a152dd27edb69ca9710f494fcd3d200cb21821"
+    },
+    {
+      "file": "price-2026-07-13.json.gz",
+      "sha256_json": "b62ae5576949b73d4431cb790aa16fe53a7a45d51d65331fbb05923f54f457da"
+    },
+    {
+      "file": "adj-2026-08-27.json.gz",
+      "sha256_json": "31f27769073247c2cc93ecd5eed7f0483496b23da0262aa1696ab0d90c2070cc"
+    },
+    {
+      "file": "adj-2026-08-06.json.gz",
+      "sha256_json": "8ecbc7f859ba2215bb613bc4b7d475cf3ae2e4f4310e3d122506554a5eed5b85"
+    },
+    {
+      "file": "adj-2026-08-12.json.gz",
+      "sha256_json": "c2818317235be341402819ef1a3f8b5307fb906338d683c4bda828f4d174874c"
+    },
+    {
+      "file": "adj-2026-09-14.json.gz",
+      "sha256_json": "b4c692c228f9ff429163267dbe229e96a5c2a8e77976bc246c92ecdc48942c49"
+    },
+    {
+      "file": "adj-2026-07-09.json.gz",
+      "sha256_json": "6515619f2aca8a2e196c3bfa251a0268329e3249c70e6eaa2381e15aa99502fb"
+    },
+    {
+      "file": "price-2026-08-11.json.gz",
+      "sha256_json": "ba322d24d91e8b1374bcb6bd2ffdba3d58192d401f7555c1381cf32ee9608484"
+    },
+    {
+      "file": "adj-2026-06-23.json.gz",
+      "sha256_json": "eb5b12f8a99d64d2abc9cfde9111d873f5c6bb2ed61017f2df31d0ef105bc305"
+    },
+    {
+      "file": "price-2026-08-05.json.gz",
+      "sha256_json": "610d38135681020c70900f350993a91157fd1915ad72cd84ea177d4e85b2d945"
+    },
+    {
+      "file": "price-2026-09-03.json.gz",
+      "sha256_json": "9f455bc761665d4ce4fc6bdc6a1486cca6467e2b6ed1a094e669403ed7f64bc4"
+    },
+    {
+      "file": "adj-2026-07-31.json.gz",
+      "sha256_json": "bf833b2b3a06cc71116e1e360f6a0b9ac4f4597fd7676f6801021a72f04e1c8f"
+    },
+    {
+      "file": "price-2026-08-24.json.gz",
+      "sha256_json": "a4a3e77888e7d87ea0f95a42c81e207538be59f4f6545579c2c5e23e3980b3cb"
+    },
+    {
+      "file": "revenue-otc.json.gz",
+      "sha256_json": "21a71a642b35fea531814c2a49893000d6ecd36d8c4221386f5143de0e680d2c"
+    }
+  ],
+  "collector_sha256": "767db068c5a4e7b5fbfe1e17329b9fdc0c757d39f4a1d408b380923de39b00da",
+  "coverage_sha256": "986e8eccf808b709f459308490320f0897cd2bf55ca637362a0570c8485b5603"
+}

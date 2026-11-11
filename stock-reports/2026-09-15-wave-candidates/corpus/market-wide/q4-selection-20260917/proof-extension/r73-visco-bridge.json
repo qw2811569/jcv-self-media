@@ -1,0 +1,254 @@
+{
+  "as_of": "2026-09-20",
+  "symbol": "6782",
+  "company": "視陽",
+  "price_reference": {
+    "date": "2026-09-18",
+    "weekday": "Fri",
+    "price_ntd": 240,
+    "source": "TWSE MI_INDEX raw JSON, 每日收盤行情 6782 視陽 row",
+    "url": "https://www.twse.com.tw/exchangeReport/MI_INDEX?response=json&date=20260918&type=ALLBUT0999",
+    "raw_file": "6782-sources/twse-mi-20260918.json",
+    "raw_sha256": "569283741277a4cd24b5f09c3f3c13c7965583a59f4d0fb93499f139c4f0fedb",
+    "verified_row": [
+      "6782",
+      "視陽",
+      "450,547",
+      "8,513",
+      "108,777,128",
+      "250.00",
+      "250.00",
+      "238.00",
+      "240.00"
+    ]
+  },
+  "official_actuals": {
+    "shares_million": 63.0,
+    "h1_2026_revenue_million_ntd": 2496,
+    "h1_2026_eps_ntd": 8.45,
+    "q1_2026_eps_ntd": 3.82,
+    "q2_2026_eps_ntd": 4.63,
+    "source": "2026 H1 consolidated financial report, note 18/19, PDF p22; 2026 Q3 IR deck pp4-5"
+  },
+  "raw_sources": [
+    {
+      "path": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/raw-counter/6782-h1.pdf",
+      "sha256": "73ccc393caad32fda4b5673e66774ed664b28d3709d51fb52cede21145c55c78"
+    },
+    {
+      "path": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/raw-counter/6782-ir-20260821.pdf",
+      "sha256": "63fed8c71edbe73572d52807d917e6c9b29fe22ba734be65684f51429cf7374e"
+    },
+    {
+      "path": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/raw-counter/6782-h1.txt",
+      "sha256": "044ffbcc061ea882f11181f931a0c03f1a86f10a9188a8b5e75f736cb1080d95"
+    },
+    {
+      "path": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/raw-counter/6782-ir-20260821.txt",
+      "sha256": "7a7bdde2c9ceaecf66b26dcb9a01894e71367e5f1e12c936706221f1dac96af2"
+    },
+    {
+      "path": "6782-sources/visco-6782-price-20260918.json",
+      "sha256": "dee5b36dcc43d0bfa83c452327770e22777574cdc790620608b65c3704726a3b",
+      "kind": "price_raw"
+    },
+    {
+      "path": "6782-sources/yuanta-20260416-public-copy.html",
+      "sha256": "8b409b303caf4fd2d57236ab1ed836e2b36fd40418da8bded4456853df219017",
+      "kind": "named_broker_public_copy"
+    },
+    {
+      "path": "6782-sources/sinopac-20260824-media.html",
+      "sha256": "46477ed4ef8b59bab191eb4a1f63890e72048c9ffe081ce37f78630803abf5b3",
+      "kind": "media_copy_of_named_broker_note"
+    },
+    {
+      "path": "6782-sources/twse-mi-20260918.json",
+      "sha256": "569283741277a4cd24b5f09c3f3c13c7965583a59f4d0fb93499f139c4f0fedb",
+      "kind": "official_exchange_raw"
+    }
+  ],
+  "analyst_estimates": {
+    "yuanta": {
+      "report_date": "2026-04-16",
+      "source_url": "https://www.scribd.com/document/1030190819/2026-0416%E5%85%83%E5%A4%A7%E6%8A%95%E9%A1%A7%E7%A0%94%E7%A9%B6%E5%A0%B1%E5%91%8A-6782-%E8%A6%96%E9%99%BD",
+      "source_quality": "named broker report public copy, not broker-hosted original",
+      "fy2026_revenue_million_ntd": 5058,
+      "fy2026_eps_ntd": 18.55,
+      "fy2027_revenue_million_ntd": 5243,
+      "fy2027_eps_ntd": 20.41,
+      "target_price_ntd": 260,
+      "target_formula": "18.55 * 14.0",
+      "target_pe": 14.0,
+      "target_eps_year": 2026,
+      "capacity_claim": "3Q26 +600萬片 and 1Q27 +800萬片; total monthly capacity 5,500/6,300萬片; pending company-original corroboration",
+      "source_local_raw": "6782-sources/yuanta-20260416-public-copy.html",
+      "source_sha256": "8b409b303caf4fd2d57236ab1ed836e2b36fd40418da8bded4456853df219017"
+    },
+    "sinopac": {
+      "report_date": "2026-08-24",
+      "source_url": "https://finance.ftvnews.com.tw/news/detail/2026824W0499",
+      "source_quality": "media report of named broker morning note, original PDF not located",
+      "fy2026_eps_ntd": 18.78,
+      "fy2027_eps_ntd": 23.68,
+      "target_price_ntd": 296,
+      "target_formula": "23.68 * 12.5",
+      "target_pe": 12.5,
+      "target_eps_year": 2027,
+      "capacity_claim": "new capacity absorbed; earliest further expansion 1Q27; pending original note/company corroboration",
+      "source_local_raw": "6782-sources/sinopac-20260824-media.html",
+      "source_sha256": "46477ed4ef8b59bab191eb4a1f63890e72048c9ffe081ce37f78630803abf5b3"
+    }
+  },
+  "bridge_method": {
+    "h2_2026_formula": "FY2026 EPS estimate - actual H1 2026 EPS",
+    "h1_2027_formula": "FY2027 EPS estimate * (actual H1 2026 EPS / corresponding FY2026 estimate)",
+    "seasonality_assumption": "same H1 share of FY earnings as 2026 actual-to-analyst-FY; this is a research assumption, not reported quarterly guidance",
+    "revenue_assumption": "only Yuanta revenue anchor; H2 = 5,058 - 2,496 = 2,562m; no fabricated Sinopac revenue"
+  },
+  "scenarios": [
+    {
+      "name": "conservative",
+      "analyst_anchor": "Yuanta",
+      "fy2026_eps": 18.55,
+      "h2_2026_eps": 10.1,
+      "fy2027_eps": 20.41,
+      "h1_2027_eps": 9.3,
+      "h2_2026_revenue_million_ntd": 2562,
+      "status": "annual-anchor bridge; not quarterly guidance"
+    },
+    {
+      "name": "base",
+      "analyst_anchor": "simple midpoint of named EPS estimates",
+      "fy2026_eps": 18.665,
+      "h2_2026_eps": 10.215,
+      "fy2027_eps": 22.045,
+      "h1_2027_eps": 9.98,
+      "h2_2026_revenue_million_ntd": 2562,
+      "status": "mechanical midpoint; not a broker consensus"
+    },
+    {
+      "name": "optimistic",
+      "analyst_anchor": "Sinopac",
+      "fy2026_eps": 18.78,
+      "h2_2026_eps": 10.33,
+      "fy2027_eps": 23.68,
+      "h1_2027_eps": 10.66,
+      "h2_2026_revenue_million_ntd": null,
+      "status": "annual-anchor bridge; Sinopac revenue not reported"
+    }
+  ],
+  "valuation_sensitivity": {
+    "multiples": [
+      11.0,
+      12.5,
+      14.0
+    ],
+    "targets_ntd_by_scenario_and_year": {
+      "conservative": {
+        "fy2026": {
+          "11.0x": 204.05,
+          "12.5x": 231.88,
+          "14.0x": 259.7
+        },
+        "fy2027": {
+          "11.0x": 224.51,
+          "12.5x": 255.13,
+          "14.0x": 285.74
+        }
+      },
+      "base": {
+        "fy2026": {
+          "11.0x": 205.32,
+          "12.5x": 233.31,
+          "14.0x": 261.31
+        },
+        "fy2027": {
+          "11.0x": 242.5,
+          "12.5x": 275.56,
+          "14.0x": 308.63
+        }
+      },
+      "optimistic": {
+        "fy2026": {
+          "11.0x": 206.58,
+          "12.5x": 234.75,
+          "14.0x": 262.92
+        },
+        "fy2027": {
+          "11.0x": 260.48,
+          "12.5x": 296.0,
+          "14.0x": 331.52
+        }
+      }
+    },
+    "upside_formula": "target / 240 - 1",
+    "source_boundaries": "11.0-14.0x is a sensitivity range anchored by Yuanta domestic-peer 2026/2027 averages 11.2x/10.8x and Yuanta 14x; 12.5x is Sinopac's reported 2027 target multiple. It is not selected to force a 40% result."
+  },
+  "do_not_claim": [
+    "Do not call the quarterly bridge company guidance or a verified broker quarterly model.",
+    "Do not average Yuanta 260 and Sinopac 296 into a single target.",
+    "Do not treat Scribd/media copies as primary issuer or broker-hosted originals.",
+    "Do not infer named customer or shipment month from the order-schedule wording."
+  ],
+  "status": "REVIEWED_RESEARCH_SENSITIVITY",
+  "review_gate": {
+    "state": "REVIEWED_RESEARCH_SENSITIVITY",
+    "reviewer": "Codex",
+    "scope": "已實際讀取公開元大複本與民視永豐轉述，原件hash核對；未取得永豐券商原件。僅採入課後條件敏感度，不改研究優先分數。",
+    "valuation_window": "2026H2–2027H1",
+    "ranking_eligible": false
+  },
+  "same_window_comparison": [
+    {
+      "anchor": "yuanta",
+      "label": "元大年度預估橋",
+      "h2_2026_eps": 10.100000000000001,
+      "h1_2027_eps": 9.297277628032344,
+      "same_window_eps": 19.397277628032345,
+      "assumption": "沿用H1實績占年度預估的比例拆分2027H1；研究假設",
+      "values": [
+        {
+          "pe": 11,
+          "price": 213.3700539083558,
+          "upside_pct": -11.095810871518418
+        },
+        {
+          "pe": 12.5,
+          "price": 242.46597035040432,
+          "upside_pct": 1.0274876460018012
+        },
+        {
+          "pe": 14,
+          "price": 271.5618867924528,
+          "upside_pct": 13.15078616352201
+        }
+      ]
+    },
+    {
+      "anchor": "sinopac",
+      "label": "永豐年度預估橋",
+      "h2_2026_eps": 10.330000000000002,
+      "h1_2027_eps": 10.654739084132054,
+      "same_window_eps": 20.984739084132055,
+      "assumption": "沿用H1實績占年度預估的比例拆分2027H1；研究假設",
+      "values": [
+        {
+          "pe": 11,
+          "price": 230.83212992545262,
+          "upside_pct": -3.819945864394747
+        },
+        {
+          "pe": 12.5,
+          "price": 262.3092385516507,
+          "upside_pct": 9.295516063187792
+        },
+        {
+          "pe": 14,
+          "price": 293.78634717784877,
+          "upside_pct": 22.41097799077032
+        }
+      ]
+    }
+  ]
+}

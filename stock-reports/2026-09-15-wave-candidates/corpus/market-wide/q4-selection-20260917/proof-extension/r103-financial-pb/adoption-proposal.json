@@ -1,0 +1,27 @@
+{
+  "status": "ADOPTED_AND_PUBLISHED_R104_MAP",
+  "scope": "market observer only; frozen teaching excluded",
+  "code": "2883",
+  "source_sha256": "99ed3af0e921c5a8aa39189d6ca49ec523381bb8f047777bebbcb7c93639a350",
+  "old": {
+    "target": 40.99754937292778,
+    "multiple": 1.6217385036759404,
+    "new_price": 39.3,
+    "new_upside_pct": 4.319464053251343
+  },
+  "proposed": {
+    "conditional_price": 40.26870405074239,
+    "multiple": 1.592907596943924,
+    "comparison_price": 39.3,
+    "upside_pct": 2.4648958034157653
+  },
+  "reason": "Refresh peer quotation and subject quotation to the same 2026-09-18(Fri) date; keep Q2 reference BPS consistently",
+  "claims_not_authorized": [
+    "formal target price",
+    "all financial peers covered",
+    "40pct probability",
+    "automatic score upgrade"
+  ],
+  "requires": [],
+  "publication_receipt": "publication-receipt.json"
+}

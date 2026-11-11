@@ -1,0 +1,144 @@
+{
+  "kind": "paraphrased research extraction; not original raw HTML",
+  "produced_on": "2026-09-16(Wed)",
+  "sources": [
+    {
+      "id": "official-h1",
+      "type": "exchange-primary",
+      "url": "https://www.tpex.org.tw/openapi/v1/mopsfin_t187ap06_O_ci",
+      "local": "raw-new/tpex-income.json",
+      "retrieved_on": "2026-09-16",
+      "support": "2026H1累計EPS與歸母淨利；雙鴻23.01、台燿12.40"
+    },
+    {
+      "id": "3324-sellside-media",
+      "type": "secondary-sellside-summary",
+      "url": "https://tw.stock.yahoo.com/news/奇鋐-健策-雙鴻誰還有戲-法人點名-被關-031625024.html",
+      "published_label": "2026-09-03(Thu) 23:16，內文含9月4日盤中，時區／更新時間未釐清",
+      "support": "凱基55.69／81.55與1410；統一25.2／92.5×20＝1850；中信58.55／72.99無目標。原報告未取得。",
+      "read_method": "搜尋回傳完整內文；direct open 404"
+    },
+    {
+      "id": "3324-consensus",
+      "type": "secondary-consensus",
+      "url": "https://news.cnyes.com/news/id/6599080",
+      "published_on": "2026-09-07(Mon)",
+      "support": "2026EPS中位56.41、2027中位71.44，獨立刊載目標1353；歷史EPS錯置欄排除"
+    },
+    {
+      "id": "3324-near-catalyst",
+      "type": "named-management-interview-secondary",
+      "url": "https://money.udn.com/money/amp/story/11074/9741702",
+      "published_on": "2026-09-08(Tue)",
+      "support": "董事長預期11–12月營運高峰；7月含6月遞延船期"
+    },
+    {
+      "id": "6274-sinopac",
+      "type": "secondary-sellside-summary",
+      "url": "https://health.ftvnews.com.tw/news/detail/2026804W0188",
+      "published_on": "2026-08-04(Tue)",
+      "support": "永豐2027完全稀釋EPS72.27×30倍；報導目標2170；原稿／期限未取得"
+    },
+    {
+      "id": "6274-consensus",
+      "type": "secondary-consensus",
+      "url": "https://m.cnyes.com/news/id/6558498",
+      "published_on": "2026-08-04(Tue)",
+      "support": "2027EPS中位70.47，獨立刊載目標2032.5；不可倒推倍數；歷史EPS欄排除"
+    },
+    {
+      "id": "6274-cathay",
+      "type": "broker-primary-prior-audit",
+      "url": "https://www.cathayfut.com.tw/include/ShowPDF.ashx?fid=QV9odHRwOi8vMTAuOTMuMTk1Ljg2L3VwbG9hZC9GUlIvcmVzZWFyY2hSZXBvcnQvNmJjNzM5ODNkNTAwMDAwMDgyNjk0NjQ3MTdlNTZjMjAucGRm",
+      "published_on": "2026-08-27(Thu)",
+      "local_audit": "../evidence-closure/valuation-audit.md",
+      "support": "79.04、股數288.77百萬；無公開個股倍數／目標；Q4泰國量產為券商預期，Q3內文／表格及BVPS有矛盾；本輪沿用既有原件審查，不冒稱重抓原稿"
+    },
+    {
+      "id": "6274-company-ir",
+      "type": "company-primary-prior-audit",
+      "url": "https://www.tuc.com.tw/zh-tw/corporate/id/133",
+      "published_on": "2026-07-29(Wed)",
+      "local_audit": "../evidence-closure/valuation-audit.md",
+      "support": "官方Q2 PPTX；2026-06-30流通股290463仟；不可與國泰或其他日股數混合"
+    },
+    {
+      "id": "psc-public-index-attempt",
+      "type": "access-attempt",
+      "url": "https://www.pscnet.com.tw/pscnetInvestmentAdvisor/menuMain.do?main_id=39a552372e000000709bc0dfe2e62caa",
+      "outcome": "官網訪談報告連結本輪500；投資速報連結也500；定向搜尋未取得當期3324原稿。未登入、不推定原稿不存在"
+    }
+  ],
+  "financial_rows": [
+    {
+      "Date": "1150916",
+      "Year": "115",
+      "Season": "2",
+      "SecuritiesCompanyCode": "3324",
+      "CompanyName": "雙鴻",
+      "營業收入": "17251778.00",
+      "營業成本": "12242784.00",
+      "原始認列生物資產及農產品之利益（損失）": "",
+      "生物資產當期公允價值減出售成本之變動利益（損失）": "",
+      "營業毛利（毛損）": "5008994.00",
+      "未實現銷貨（損）益": "",
+      "已實現銷貨（損）益": "",
+      "營業毛利（毛損）淨額": "5008994.00",
+      "營業費用": "2099071.00",
+      "其他收益及費損淨額": "",
+      "營業利益（損失）": "2909923.00",
+      "營業外收入及支出": "-22684.00",
+      "稅前淨利（淨損）": "2887239.00",
+      "所得稅費用（利益）": "582919.00",
+      "繼續營業單位本期淨利（淨損）": "2304320.00",
+      "停業單位損益": "",
+      "合併前非屬共同控制股權損益": "",
+      "本期淨利（淨損）": "2304320.00",
+      "其他綜合損益（淨額）": "-35321.00",
+      "合併前非屬共同控制股權綜合損益淨額": "",
+      "本期綜合損益總額": "2268999.00",
+      "淨利（淨損）歸屬於母公司業主": "2132961.00",
+      "淨利（淨損）歸屬於共同控制下前手權益": "",
+      "淨利（淨損）歸屬於非控制權益": "171359.00",
+      "綜合損益總額歸屬於母公司業主": "2090685.00",
+      "綜合損益總額歸屬於共同控制下前手權益": "",
+      "綜合損益總額歸屬於非控制權益": "178314.00",
+      "基本每股盈餘（元）": "23.01"
+    },
+    {
+      "Date": "1150916",
+      "Year": "115",
+      "Season": "2",
+      "SecuritiesCompanyCode": "6274",
+      "CompanyName": "台燿",
+      "營業收入": "24355008.00",
+      "營業成本": "17576879.00",
+      "原始認列生物資產及農產品之利益（損失）": "",
+      "生物資產當期公允價值減出售成本之變動利益（損失）": "",
+      "營業毛利（毛損）": "6778129.00",
+      "未實現銷貨（損）益": "",
+      "已實現銷貨（損）益": "",
+      "營業毛利（毛損）淨額": "6778129.00",
+      "營業費用": "1592657.00",
+      "其他收益及費損淨額": "",
+      "營業利益（損失）": "5185472.00",
+      "營業外收入及支出": "115316.00",
+      "稅前淨利（淨損）": "5300788.00",
+      "所得稅費用（利益）": "1699074.00",
+      "繼續營業單位本期淨利（淨損）": "3601714.00",
+      "停業單位損益": "",
+      "合併前非屬共同控制股權損益": "",
+      "本期淨利（淨損）": "3601714.00",
+      "其他綜合損益（淨額）": "459005.00",
+      "合併前非屬共同控制股權綜合損益淨額": "",
+      "本期綜合損益總額": "4060719.00",
+      "淨利（淨損）歸屬於母公司業主": "3601714.00",
+      "淨利（淨損）歸屬於共同控制下前手權益": "",
+      "淨利（淨損）歸屬於非控制權益": "",
+      "綜合損益總額歸屬於母公司業主": "4060719.00",
+      "綜合損益總額歸屬於共同控制下前手權益": "",
+      "綜合損益總額歸屬於非控制權益": "",
+      "基本每股盈餘（元）": "12.40"
+    }
+  ]
+}

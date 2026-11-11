@@ -1,0 +1,17 @@
+{
+  "source": "https://research.yuanta-consulting.com.tw/temp/ProductionYT/121682.pdf",
+  "report_date": "2026-04-22(Wed)",
+  "ticker": "3017",
+  "name": "奇鋐",
+  "historical_price": "2695",
+  "forecast_period": "2027",
+  "forecast_eps": "144.32",
+  "selected_pe": "25",
+  "computed_price": "3608.00",
+  "report_rounded_price": "3610",
+  "report_horizon_months": 12,
+  "rounded_target_upside_pct": 33.95176252319109,
+  "threshold_40pct_met_on_report_date": false,
+  "horizon_matches_2_to_3_months": false,
+  "scope": "Reproduces a historical published valuation; not a current valuation, forecast, or recommendation."
+}

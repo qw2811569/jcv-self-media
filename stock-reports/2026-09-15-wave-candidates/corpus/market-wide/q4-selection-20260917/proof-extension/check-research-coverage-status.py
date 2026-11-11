@@ -1,0 +1,231 @@
+#!/usr/bin/env python3
+"""Verify research-coverage-status.json without fetching data or wiring consumers."""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import math
+import re
+import tempfile
+from collections import Counter
+from pathlib import Path
+
+
+HERE = Path(__file__).resolve().parent
+STATUS_PATH = HERE / "research-coverage-status.json"
+REPO_ROOT = next(parent for parent in HERE.parents if (parent / "CLAUDE.md").is_file())
+ALLOWED = {
+    "operating_model",
+    "conditional_bridge",
+    "annual_estimate_bridge",
+    "alternate_valuation",
+    "unmodeled",
+}
+
+
+def fail(message: str) -> None:
+    raise SystemExit(f"FAIL: {message}")
+
+
+def sha256(path: Path) -> str:
+    digest = hashlib.sha256()
+    with path.open("rb") as handle:
+        for chunk in iter(lambda: handle.read(1024 * 1024), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def resolve_pointer(document: object, pointer: str) -> object:
+    if pointer == "":
+        return document
+    if not pointer.startswith("/"):
+        fail(f"invalid JSON pointer {pointer!r}")
+    value = document
+    for raw_part in pointer[1:].split("/"):
+        part = raw_part.replace("~1", "/").replace("~0", "~")
+        if isinstance(value, list):
+            value = value[int(part)]
+        elif isinstance(value, dict):
+            value = value[part]
+        else:
+            fail(f"pointer {pointer!r} traverses a scalar")
+    return value
+
+
+cache: dict[Path, object] = {}
+
+
+def verify_source(source: dict, expected: object | None = None) -> object:
+    path = REPO_ROOT / source["path"]
+    if not path.is_file():
+        fail(f"missing source: {source['path']}")
+    actual_hash = sha256(path)
+    if actual_hash != source["sha256"]:
+        fail(f"hash mismatch: {source['path']} expected {source['sha256']} got {actual_hash}")
+    if path not in cache:
+        cache[path] = json.loads(path.read_text())
+    value = resolve_pointer(cache[path], source["json_pointer"])
+    if expected is not None:
+        if isinstance(expected, float):
+            if not isinstance(value, (int, float)) or not math.isclose(value, expected, rel_tol=0, abs_tol=1e-12):
+                fail(f"value mismatch at {source['path']}#{source['json_pointer']}: {value!r} != {expected!r}")
+        elif value != expected:
+            fail(f"value mismatch at {source['path']}#{source['json_pointer']}: {value!r} != {expected!r}")
+    identity_pointer = source.get("identity_pointer")
+    if identity_pointer and resolve_pointer(cache[path], identity_pointer) != source["identity_value"]:
+        fail(f"identity mismatch at {source['path']}#{identity_pointer}")
+    return value
+
+
+status = json.loads(STATUS_PATH.read_text())
+directions = status["directions"]
+if len(directions) != 7 or status["summary"]["direction_count"] != 7:
+    fail("coverage must contain exactly seven directions")
+if len({row["direction"] for row in directions}) != 7:
+    fail("direction names must be unique")
+
+counts = Counter(row["category"] for row in directions)
+if set(counts) - ALLOWED:
+    fail(f"unknown categories: {sorted(set(counts) - ALLOWED)}")
+actual_counts = {category: counts[category] for category in status["summary"]["by_category"]}
+if actual_counts != status["summary"]["by_category"]:
+    fail(f"category summary mismatch: actual={actual_counts}")
+wiring = status["consumer_wiring"]
+if wiring["status"] != "SUPPLEMENTAL_VIEW":
+    fail("coverage must be wired only as a SUPPLEMENTAL_VIEW")
+if wiring["score_effect"] != "none" or wiring["modeled_company_count_effect"] != "none":
+    fail("supplemental coverage must not change scores or the modeled-company count")
+
+view_contract = wiring["view"]
+view_path = REPO_ROOT / view_contract["path"]
+if not view_path.is_file():
+    fail(f"missing supplemental view: {view_contract['path']}")
+view_source = view_path.read_text()
+if f"export function {view_contract['export']}" not in view_source:
+    fail(f"supplemental view export missing: {view_contract['export']}")
+if view_contract["coverage_source_literal"] not in view_source:
+    fail("supplemental view is not wired to research-coverage-status.json")
+if "score-engine" in view_source or "direction-score-inputs" in view_source:
+    fail("supplemental view must not read or mutate the scoring pipeline")
+def reaches_view(module: Path, target: Path, seen=None) -> bool:
+    seen = set() if seen is None else seen
+    module = module.resolve()
+    if module in seen or not module.is_file():
+        return False
+    if module == target.resolve():
+        return True
+    seen.add(module)
+    for literal in re.findall(r"from\s+['\"]([^'\"]+)['\"]", module.read_text()):
+        if literal.startswith('.') and reaches_view(module.parent / literal, target, seen):
+            return True
+    return False
+
+
+for consumer in wiring["consumers"]:
+    consumer_path = REPO_ROOT / consumer["path"]
+    if not consumer_path.is_file():
+        fail(f"missing supplemental consumer: {consumer['path']}")
+    consumer_source = consumer_path.read_text()
+    if not reaches_view(consumer_path, view_path):
+        fail(f"consumer import chain missing: {consumer['path']}")
+    if consumer_path.name == "build-observer.mjs" and not reaches_view(consumer_path, HERE / "r101-coverage-refresh/coverage-view.mjs"):
+        fail("market observer must include the current R101 coverage refresh")
+    if consumer_source.count(consumer["call_literal"]) != 1:
+        fail(f"consumer must render supplemental coverage exactly once: {consumer['path']}")
+
+for row in directions:
+    if row.get("eps"):
+        verify_source(row["eps"]["source"], row["eps"]["value"])
+    if row.get("representative_upside"):
+        verify_source(row["representative_upside"]["source"], row["representative_upside"]["value_pct"])
+    for company_model in row.get("additional_company_models", []):
+        verify_source(company_model["eps"]["source"], company_model["eps"]["value"])
+        if company_model["score_effect"] != "none":
+            fail(f"additional model must not alter representative score: {company_model['company']}")
+    for scenario in row.get("eps_scenarios", []):
+        verify_source(scenario["source"], scenario["value"])
+    if row.get("evidence"):
+        expected = row["evidence"].get("equals")
+        verify_source(row["evidence"], expected)
+
+huacheng = next(row for row in directions if row["representative"] == "華城 1519")
+source = huacheng["eps"]["source"]
+source_path = REPO_ROOT / source["path"]
+model_doc = cache[source_path]
+model = resolve_pointer(model_doc, "/models/8")
+if model["ticker"] != "1519":
+    fail("華城 model index changed")
+resolution = huacheng["share_denominator_resolution"]
+shares = model["issued_shares"]
+if shares != resolution["current_issued_shares"]:
+    fail("華城 current share denominator mismatch")
+net_margin = model["official_actuals"]["2026Q2_net_margin_pct"] / 100
+revenues = resolution["period_revenue_ntd_million"]
+recalculated = sum(revenue * net_margin * 1_000_000 / shares for revenue in revenues)
+# The stored builder uses the unrounded 1021.3/5455.7 margin, not the displayed 18.72%.
+recalculated = sum(revenue * (1021.3 / 5455.7) * 1_000_000 / shares for revenue in revenues)
+if not math.isclose(recalculated, huacheng["eps"]["unrounded_recalculation"], rel_tol=0, abs_tol=1e-12):
+    fail(f"華城 current-share recalculation mismatch: {recalculated}")
+if round(recalculated, 2) != huacheng["eps"]["value"]:
+    fail("華城 rounded EPS must be 14.27")
+old_result = recalculated * shares / resolution["old_pre_dividend_shares"]
+if not math.isclose(old_result, resolution["old_result_using_current_earnings_and_old_shares"], rel_tol=0, abs_tol=1e-12):
+    fail(f"華城 old-share recalculation mismatch: {old_result}")
+if round(old_result, 2) != resolution["stale_display_rounded"]:
+    fail("華城 stale denominator must reproduce 15.69")
+
+stale = huacheng["stale_conflict_evidence"]
+stale_value = verify_source(stale)
+if stale["contains"] not in stale_value:
+    fail("華城 stale 15.69 evidence disappeared without updating this adjudication")
+
+advanced_packaging = next(row for row in directions if row["direction"] == "先進封裝")
+if advanced_packaging["representative"] != "台積電 2330" or advanced_packaging["eps"]["value"] != 111.13 or advanced_packaging["representative_upside"]["value_pct"] != 16.73:
+    fail("先進封裝 representative must remain 2330 with EPS 111.13 and upside 16.73%")
+ase = next(model for model in advanced_packaging["additional_company_models"] if model["company"] == "日月光投控 3711")
+if ase["eps"]["value"] != 20.9316 or ase["score_effect"] != "none":
+    fail("ASE EPS must be read from the R82 guide-mid model, not the old 19.96 prototype")
+
+
+def require_negative_rejection(label: str, source: dict, expected: object, contains: str) -> None:
+    try:
+        verify_source(source, expected)
+    except SystemExit as error:
+        if contains not in str(error):
+            fail(f"{label} rejected for the wrong reason: {error}")
+    else:
+        fail(f"{label} unexpectedly passed")
+
+
+# Mutation witnesses use disposable source copies. They prove the verifier rejects
+# both changed bytes and a wrong claimed value without touching frozen research files.
+negative_root = REPO_ROOT / ".tmp"
+negative_root.mkdir(exist_ok=True)
+ase_source = ase["eps"]["source"]
+ase_path = REPO_ROOT / ase_source["path"]
+with tempfile.TemporaryDirectory(prefix="coverage-negative-", dir=negative_root) as temp_dir:
+    temp_path = Path(temp_dir) / "ase-model-output.json"
+    temp_path.write_bytes(ase_path.read_bytes() + b"\n")
+    tampered_hash_source = {
+        **ase_source,
+        "path": str(temp_path.relative_to(REPO_ROOT)),
+    }
+    require_negative_rejection("tampered source hash", tampered_hash_source, 20.9316, "hash mismatch")
+
+    temp_path.write_bytes(ase_path.read_bytes())
+    wrong_value_source = {
+        **ase_source,
+        "path": str(temp_path.relative_to(REPO_ROOT)),
+        "sha256": sha256(temp_path),
+    }
+    cache.pop(temp_path, None)
+    require_negative_rejection("wrong claimed source value", wrong_value_source, 19.96, "value mismatch")
+
+print("PASS research coverage: 7 directions; categories and source hashes/values verified")
+print("PASS 先進封裝 representative: 2330 EPS 111.13 / upside 16.73%; 3711 is an additional zero-score-effect model")
+print("PASS ASE guide-mid EPS: 20.9316 read from R82 model")
+print("PASS 華城 EPS: 14.27 with 347,468,929 shares; stale 15.69 reproduced with 315,880,844 shares")
+print("PASS negative witnesses: tampered source hash and wrong source value were rejected")
+print("PASS consumer wiring: SUPPLEMENTAL_VIEW in factor status and market observer")
+print("INFO scope: supplemental display only; no score/model-count effect and no VM publication claim")

@@ -1,0 +1,649 @@
+巨有科技(股)公司
+公司簡報
+PGC Company Profile
+2026 年 8 月
+股票代號: 8227
+
+免責聲明
+2
+本簡報係本公司基於簡報當時之主客觀情勢，所作之營運現況報告與
+未來展望評估。
+簡報中可能包含前瞻性陳述，包括但不限於對本公司未來營運成果、
+財務狀況、業務發展、市場趨勢及營運擴張計畫之預測。此類陳述係
+根據目前可得資訊及本公司管理階層之合理假設所作，惟實際結果可
+能因多項風險因素、變動情勢及不確定性而與預期有所差異。
+影響因素可能包括但不限於：整體經濟環境變化、產業競爭態勢、法
+令政策調整、市場需求波動、原物料價格變動及其他不可預測之事件。
+本公司對於簡報中所載之前瞻性資訊，並不負有隨時更新或修正之義
+務。投資人應審慎評估相關風險，並避免僅依賴本簡報所載資訊作為
+投資決策依據。
+公司簡介
+3
+• 成立於 1991 年 8 月，總部位於台北市內湖科技園區
+– 董事長賴志賢先生，股本新台幣3.95億 (USD 13M)
+– 台灣第一家ASIC設計服務公司 (櫃買中心掛牌，股票代號 8227)
+– 客戶遍布全球：歐洲、美國、日本、以色列、韓國、 新加坡、越南、中國及台灣...等
+– 主要應用：AI、AIoT、5G、電動車、機器人、HPC、高壓應用、影像處理、工控IC、類比IC…
+– 提供一站式ASIC統包服務 (ASIC Turnkey Service)
+• 台積電設計中心聯盟成員 (Member of TSMC DCA, Design Center Alliance)
+– 在台積電成功完成超過1,500件設計定案 (tape-out)
+– 每年成功完成超過100個專案 (tape-out)
+– 專注於6nm/5nm/4nm/3nm…等先進製程的設計服務
+– 提供台積電 CoWoS 統包服務，並與日月光 (ASE) 合作提供先進封裝服務
+• 新思科技 (Synopsys) IP OEM Program 合作夥伴
+– 為客戶提供新思科技矽智財 (PCIe, DDR, MIPI, USB, SerDes, and Die-to-Die) 解決方案
+• 與國內外 IP 及 EDA 公司建立長期穩定的合作關係
+– 全球合作夥伴包括新思科技(Synopsys), 益華 (Cadence), 西門子 (Siemens), M31, Rambus, TCI…等
+tsmc
+
+4
+PDK & IP
+ TSMC IP (PDK, Cell 
+Library, Memory, I/O)
+ Synopsys IP OEM 
+Program
+ ARM, Andes, RISC-V 
+Platform 
+ Customized Analog IP 
+(ADC, DAC, LDO, AFE…)
+ PGC IP
+ IP Licensing Service
+ PLL
+APR Service
+Front-end & Back-end
+ Spec-in/
+RTL-in/Netlist-in
+ APR  Design Service
+for TSMC 3nm
+(Synopsys ICC2 EDA)
+ PPA (Performance, 
+Power, Area)
+ DFT/SI/PI
+ DRC/LVS Verification
+(SiemensMentor EDA)
+ Low Power Design
+ TSMC Golden Signoff
+TSMC Foundry
+Service
+ TSMC (3/4/5/6nm…)
+ VIS (BCD/HV/…)
+ IP Merge
+ Tape-out
+ CyberShuttle/MPW/ 
+Prototype
+ COT/Foundry Service
+ Mask Transfer for MP
+ Supply Chain 
+Management
+ Mass Production
+Serviced by Serviced by Serviced by Serviced by
+ Approved OSAT 
+ Testing Program 
+Development
+ CP+FT Production
+ Load / DUT Board, 
+Probe Card Turnkey
+ Engineering, Pilot Run
+ Mass Production
+ Support Special MOQ
+ Reliability Test
+ Advantest 93000 
+Available
+Chip Package
+Serviced by
+ Approved OSAT 
+ 2.5D/ 3D Package
+ CoWoS
+ Chiplet
+ InFO
+ SOIC (Wafer on 
+Wafer)
+ SiP
+ FCBGA/ FCCSP
+ WLCSP
+ Mass Production
+ASIC Testing Service
+巨有科技 ASIC 設計統包服務
+5
+巨有科技 IP 解決方案
+ 與國際級 IP公司建立長期穩定的合作關係 (新思科技 Synopsys IP OEM Program)
+ 提供應用最廣泛、最全面的高速介面IP解決方案, 如PCI Express, DDR, USB, MIPI, SerDes...等
+ 高效能、低功耗、高信賴度、低風險
+ 所有介面 IP 解決方案皆奠基於標準的台積電邏輯製程
+
+6
+30+
+超過30年設計服務經驗
+100+
+每年成功完成超過100個
+tape-out 專案
+1500+
+在台積電成功完成超過
+1,500件設計定案
+100M+
+在日月光量產出貨已達
+數億顆 IC
+台積電先進製程 6/5/4/3nm Service
+台積電先進封裝 CoWoS Service
+新思科技 IP OEM Program Service
+新思科技 APR Layout Service
+世界先進 IC Design Service Strategy Partner
+ASIC 設計服務產業的
+先進技術提供者
+Synopsys 
+IP OEM 
+Program
+巨有科技 IP 解決方案
+7
+ASIC 設計服務
+(NRE)
+PGC provides PDK, 
+Cell Library, Memory, 
+I/O, various IPs, and 
+supports customer 
+with APR layout 
+service for PPA 
+(Performance, Power, 
+Area), tape-out to 
+TSMC/VIS for 
+Cybershuttle/MPW/ 
+Prototype or Full 
+Mask, CP/FT testing 
+and package to ASE.
+ASIC Turnkey 
+量產服務 (MP)
+PGC provides turnkey 
+services to 
+customers, including 
+mask, wafer, testing 
+and packaging. PGC 
+delivers GDSII to 
+TSMC/VIS, CP, FT 
+testing, and package 
+to ASE. PGC has 
+long-term 
+cooperation with 
+supply chain partners 
+to provide the shorter 
+lead-time and 
+support special MoQ
+for our customers.
+矽智財服務
+(IP)
+PGC collaborates 
+with IP partners such 
+as Synopsys IP OEM 
+Program and third 
+party IP partners to 
+deliver a fully 
+integrated IP solution 
+and licensing. To 
+meet customer 
+requirements, we 
+provide customized 
+IP solutions to 
+enhance product 
+differentiation and 
+accelerate time-to-
+market for our 
+customers.
+客製化類比 IP
+(Analog)
+PGC collaborates 
+with IP partners to 
+customize analog IP 
+based on specific 
+customer 
+requirements, 
+including ADC, DAC, 
+AFE, LDO, and more. 
+Some of which are 
+awarded U.S. patents. 
+With over 30 years 
+experience, PGC can 
+provide customized 
+analog IP solutions to 
+meet specific 
+application needs.
+巨有科技統包服務項目
+8
+Successfully 
+completed SiP 
+ASIC project
+2008
+Became ANDES 
+design service 
+partner and
+Successfully 
+taped out the 
+first 90nm SoC 
+project
+2009
+Successfully 
+taped out the 
+first 65nm ultra 
+low power SoC 
+project
+2010
+Successfully 
+taped out over 
+1000 ASIC/SoC 
+projects at 
+TSMC
+2012
+Successfully 
+taped out the 
+first 55nm SoC 
+project
+2013
+Successfully 
+taped out the 
+first 40nm low 
+power SoC 
+project
+2016
+Adopted Synopsys (ICC2) 
+Design-Flow for TSMC 
+5nm process
+2017
+Successfully taped 
+out the first 16mn, 
+22nm, and 28nm 
+ASIC project
+2018~2020
+Registered on 
+Taiwan’s 
+Emerging Stock 
+Board
+2021.07
+Successfully 
+taped out the 
+first 12nm ASIC 
+project
+2021.11
+Provided TSMC 
+5nm/6nm/7nm 
+ASIC turnkey 
+service
+2022
+TPEx-listed 
+Company 
+(TPEx: 8227)
+2022.12
+Provided TSMC 
+CoWoS(Chip-
+on-Wafer-on-
+Substrate)
+turnkey service
+2023.05
+Became the 
+Synopsys IP OEM
+Program Partner
+2024.08
+CP, FT
+Consign and 
+Outsourcing to Vate
+2024.08
+巨有科技里程碑 (1/2)
+2025.02
+Successfully taped 
+out the first 6nm 
+ASIC project
+2026.04
+TSMC 4nm 
+Design-In
+ISO27001
+Information Security 
+Management System
+2026.06
+9
+PGC ASIC design 
+service company 
+was founded
+1991
+Became the 
+TSMC ASIC 
+Service strategic 
+partner
+1992
+Adopted 
+Synopsys(Avanti) 
+EDA Design-Flow 
+for TSMC Gate 
+Array & Standard 
+Cell processes
+1993
+Offered TSMC 
+0.5um/0.35um 
+Gate Array ASIC 
+design service
+1994
+Qualified for 
+the ISO9001, 
+QC080000 
+certification
+1998
+Set up corporate 
+headquarters in 
+Taipei (Neihu 
+Technology Park)
+1998.08
+ASIC Testing Factory 
+established. Installed 
+Agilent 93000, Credence 
+D10 and Chroma 3650 
+testers for High/Low 
+temperature CP and FT 
+tests. Created ASIC 
+testing flows to fully 
+support high production 
+capacity on demand
+1998.09
+Became an 
+official 
+member of 
+the Taiwan 
+Semiconduct
+or Industry 
+Association
+(TSIA) 
+2000.01
+Received the 
+9th National 
+Award for 
+Outstanding 
+Small and 
+Medium 
+Enterprises
+2000.09
+Became the 
+TSMC DCA 
+(Design Center 
+Alliance) certified 
+strategy partner
+2001
+Became the 
+VIS IC design 
+service 
+strategy 
+partner
+2002
+Qualified as a 
+ARM Approved 
+Design Center
+2003
+Adopted Synopsys (ICC1) 
+Design-Flow for TSMC 
+40nm process
+2006
+巨有科技里程碑 (2/2)
+2023~2025 三年度損益表 (Income Statement)
+10
+年度 / 季度 (Period)
+主要損益表科目
+(Major I/S Items)
+金額
+(NT$ M)  ％  YoY
+Change
+金額
+(NT$ M)  ％  YoY
+Change
+金額
+(NT$ M)  ％  YoY
+Change
+營業收入 / Sales / (%)     1,104.74 100.0% 18.2%     682.23 100.0% -38.2%  1,349.27 100.0% 97.8%
+營業毛利 Gross Margin% / (ppts)        323.13 29.2% 2.6%     192.76 28.3% -1.0%     262.80 19.5% -8.8%
+營業費用 / OPEX % / (ppts) -129.48 -11.7% -2.5% -151.41 -22.2% 10.5% -165.02 -12.2% -10.0%
+營業利益 / OPM% / (ppts) 193.65 17.5% 5.1% 41.35 6.1% -11.5% 97.79 7.2% 1.2%
+營業外收支 / Non-OP% / (ppts) 6.15 0.6% 3.1% 37.44 5.5% 4.9% 9.88 0.7% -4.8%
+稅前淨利 Income Before Tax / (ppts) 199.80 18.1% 8.3% 78.79 11.5% -6.5% 107.67 8.0% -3.6%
+所得稅費用 Income Tax / (ppts) -39.69 -3.6% 1.6% -16.07 -2.4% -1.2% -26.28 -1.9% -0.4%
+稅後淨利 / Net Income / (ppts) 160.11 14.5% 6.7% 62.73 9.2% -5.3% 81.39 6.0% -3.2%
+每股稅後盈餘(元) / EPS (NT$) 4.29 - 1.65 - 2.06 -
+CY2025CY2024CY2023
+2026Q2/H1 損益表 (Income Statement)
+11
+年度 / 季度 (Period)
+主要損益表科目
+(Major I/S Items)
+金額
+(NT$ M)  ％  QoQ
+Change
+YoY
+Change
+金額
+(NT$ M)  ％  YoY
+Change
+金額
+(NT$ M)  ％  QoQ
+Change
+YoY
+Change
+金額
+(NT$ M)  ％  QoQ
+Change
+YoY
+Change
+金額
+(NT$ M)  ％  YoY
+Change
+營業收入 / Sales / (%)   276.49 100.0% 40.9% 60.0%   472.66 100.0% 41.9%   369.58 100.0% -10.9% 88.4%   613.02 100.0% 65.9% 121.7%   982.60 100.0% 107.9%
+營業毛利 Gross Margin% / (ppts)      72.74 26.3% 7.7% -1.1%   109.30 23.1% -1.6%      69.79 18.9% 3.3% 0.2%   104.69 17.1% -1.8% -9.2%   174.49 17.8% -5.4%
+營業費用 / OPEX % / (ppts) -37.36 -13.5% -5.3% -6.0% -74.27 -15.7% -4.1% -44.81 -12.1% 0.6% -6.7% -58.37 -9.5% -2.6% -4.0% -103.18 -10.5% -5.2%
+營業利益 / OPM% / (ppts) 35.38 12.8% 13.0% 4.9% 35.02 7.4% 2.5% 24.98 6.8% 2.7% 6.9% 46.32 7.6% 0.8% -5.2% 71.31 7.3% -0.2%
+營業外收支 / Non-OP% / (ppts) -37.07 -13.4% -18.1% -18.3% -27.78 -5.9% -13.3% 6.81 1.8% -1.8% -2.9% 66.82 10.9% 9.1% 24.3% 73.63 7.5% 13.4%
+稅前淨利 Income Before Tax / (ppts) -1.69 -0.6% -5.2% -13.4% 7.25 1.5% -10.8% 31.79 8.6% 0.9% 4.0% 113.15 18.5% 9.9% 19.1% 144.94 14.8% 13.2%
+所得稅費用 Income Tax / (ppts) -0.63 -0.2% -0.5% -3.1% -2.00 -0.4% -2.4% -6.67 -1.8% 0.4% 1.1% -10.64 -1.7% -0.1% 1.5% -17.30 -1.8% 1.3%
+稅後淨利 / Net Income / (ppts) -2.32 -0.8% -4.7% -10.4% 5.25 1.1% -8.5% 25.13 6.8% 0.5% 2.9% 102.51 16.7% 9.9% 17.6% 127.63 13.0% 11.9%
+每股稅後盈餘(元) / EPS (NT$) -0.06 - 0.13 - 0.64 - 2.59 - 3.23 -
+2025Q2 2026Q12025H1 2026Q2 2026H1
+2023~2025 三年度資產負債表 (Balance Sheet)
+12
+年度 (Period)
+主要資產負債科目
+(Major B/S Items)
+金額
+(NT$ M)  ％  金額
+(NT$ M)  ％  YoY
+Change
+金額
+(NT$ M)  ％  YoY
+Change
+現金及約當現金
+(Cash and cash equivalents) 565.87      52.2% 921.57      63.0% 62.9% 829.29      45.5% -10.0%
+透過損益按公允價值衡量之金融資產
+(Financial assets at fair value) 33.28        3.1% 126.04      8.6% 278.7% 164.33      9.0% 30.4%
+應收帳款 (Accounts receivable) 146.56      13.5% 73.35        5.0% -50.0% 70.69        3.9% -3.6%
+存貨 (Inventories) 104.38      9.6% 58.65        4.0% -43.8% 80.77        4.4% 37.7%
+預付款項 (Prepayments) 17.23        1.6% 12.03        0.8% -30.2% 423.71      23.2% 3421.5%
+    流動資產合計 (Total current assets) 941.81      86.9% 1,217.87  83.3% 29.3% 1,617.55  88.7% 32.8%
+不動產、廠房及設備
+(Property, plant and equipment) 121.57      11.2% 122.31      8.4% 0.6% 122.42      6.7% 0.1%
+無形資產 (Intangible assets) 0.23          0.0% 102.96      7.0% 44667.0% 58.91        3.2% -42.8%
+非流動資產合計 (Total non-current assets) 141.52      13.1% 244.28      16.7% 72.6% 207.03      11.3% -15.3%
+資產總計 (Total Assets) 1,083.34  100.0% 1,462.16  100.0% 35.0% 1,824.58  100.0% 24.8%
+合約負債 (Contract liabilities) 123.46      11.4% 153.90      10.5% 24.7% 466.12      25.5% 202.9%
+應付帳款 (Accounts payable) 79.81        7.4% 49.10        3.4% -38.5% 66.74        3.7% 35.9%
+其他應付款 (Other payables) 35.06        3.2% 71.39        4.9% 103.6% 74.88        4.1% 4.9%
+負債合計 (Total Liabilities) 284.73      26.3% 340.06      23.3% 19.4% 685.52      37.6% 101.6%
+股        本 (Share capital) 373.43      34.5% 395.43      27.0% 5.9% 395.43      21.7% 0.0%
+資本公積 (Capital surplus) 253.21      23.4% 575.07      39.3% 127.1% 575.07      31.5% 0.0%
+權益合計 (Total Equity) 798.61      73.7% 1,122.09  76.7% 40.5% 1,139.06  62.4% 1.5%
+負債及權益總計 (Total Liabilities & Equity) 1,083.34  100.0% 1,462.16  100.0% 35.0% 1,824.58  100.0% 24.8%
+2023/12/31 2024/12/31 2025/12/31
+2026/06/30 資產負債表 (Balance Sheet)
+13
+年度 (Period)
+主要資產負債科目
+(Major B/S Items)
+金額
+(NT$ M)  ％  QoQ
+Change
+YoY
+Change
+金額
+(NT$ M)  ％  QoQ
+Change
+YoY
+Change
+金額
+(NT$ M)  ％  QoQ
+Change
+YoY
+Change
+現金及約當現金
+(Cash and cash equivalents) 795.89      46.5% -0.2% 22.2% 793.99      38.5% -4.3% -0.4% 791.25      41.3% -0.3% -0.6%
+透過損益按公允價值衡量之金融資產
+(Financial assets at fair value) 127.27      7.4% -6.7% 100.2% 193.03      9.4% 17.5% 41.5% 233.48      12.2% 21.0% 83.4%
+應收帳款 (Accounts receivable) 211.22      12.3% 183.4% 213.1% 186.48      9.0% 163.8% 150.2% 70.69        3.7% -62.1% -66.5%
+存貨 (Inventories) 67.28        3.9% -17.0% 27.1% 72.92        3.5% -9.7% -10.1% 83.78        4.4% 14.9% 24.5%
+預付款項 (Prepayments) 244.46      14.3% 15.2% 5564.1% 568.45      27.6% 34.2% 167.9% 399.99      20.9% -29.6% 63.6%
+    流動資產合計 (Total current assets) 1,479.63  86.4% 10.8% 71.9% 1,860.66  90.2% 15.0% 39.3% 1,722.94  89.9% -7.4% 16.4%
+不動產、廠房及設備
+(Property, plant and equipment) 120.71      7.0% -0.6% -0.3% 128.86      6.2% 5.3% 6.1% 130.87      6.8% 1.6% 8.4%
+無形資產 (Intangible assets) 80.64        4.7% -12.2% -0.8% 47.84        2.3% -18.8% -47.9% 36.62        1.9% -23.5% -54.6%
+非流動資產合計 (Total non-current assets) 233.34      13.6% -0.2% 3.3% 202.39      9.8% -2.2% -13.4% 192.61      10.1% -4.8% -17.5%
+資產總計 (Total Assets) 1,712.97  100.0% 9.1% 57.6% 2,063.04  100.0% 13.1% 31.5% 1,915.55  100.0% -7.1% 11.8%
+合約負債 (Contract liabilities) 467.98      27.3% 47.0% 522.9% 754.40      36.6% 61.8% 137.0% 506.72      26.5% -32.8% 8.3%
+應付帳款 (Accounts payable) 18.37        1.1% -12.8% -68.9% 65.44        3.2% -1.9% 210.7% 63.11        3.3% -3.6% 243.6%
+其他應付款 (Other payables) 124.92      7.3% 90.6% -15.2% 36.76        1.8% -50.9% -43.9% 115.76      6.0% 214.9% -7.3%
+負債合計 (Total Liabilities) 648.90      37.9% 47.6% 89.6% 898.59      43.6% 31.1% 104.4% 715.67      37.4% -20.4% 10.3%
+股        本 (Share capital) 395.43      23.1% 0.0% 5.9% 395.43      19.2% 0.0% 0.0% 395.43      20.6% 0.0% 0.0%
+資本公積 (Capital surplus) 575.07      33.6% 0.0% 127.1% 575.07      27.9% 0.0% 0.0% 575.07      30.0% 0.0% 0.0%
+權益合計 (Total Equity) 1,064.07  62.1% -5.8% 42.9% 1,164.45  56.4% 2.2% 3.1% 1,199.88  62.6% 3.0% 12.8%
+負債及權益總計 (Total Liabilities & Equity) 1,712.97  100.0% 9.1% 57.6% 2,063.04  100.0% 13.1% 31.5% 1,915.55  100.0% -7.1% 11.8%
+2026/06/302026/03/312025/06/30
+CY2023~2025 & 2026Q2
+營收類別占比 (Sales Categories)
+14
+年度 / 季度 (Period)
+收入類別
+(Sales Categories)
+金額
+(NT$ 千元/000)
+占比
+(%)
+金額
+(NT$ 千元/000)
+占比
+(%)
+金額
+(NT$ 千元/000)
+占比
+(%)
+金額
+(NT$ 千元/000)
+占比
+(%)
+金額
+(NT$ 千元/000)
+占比
+(%)
+量產收入
+(MP) 727,669         66% 422,955         62% 519,497         39% 245,728         67% 374,408 61%
+工程收入
+(NRE) 355,711         32%           239,578 35% 813,095         60% 122,871         33% 237,593 39%
+其他收入
+(Other) 21,357           2% 19,702           3% 16,674           1% 980                 0% 1,021 0%
+合計
+(TOTAL) 1,104,737      100% 682,235         100% 1,349,266      100% 369,579         100% 613,022         100%
+2026/Q1CY2025CY2024CY2023 2026/Q2
+CY2023~2025 & 2026Q2
+營收製程占比 (Sales by Technology)
+15
+年度 / 季度 (Period)
+收入類別
+(Sales by Technology)
+金額
+(NT$ 千元/000)
+占比
+(%)
+金額
+(NT$ 千元/000)
+占比
+(%)
+金額
+(NT$ 千元/000)
+占比
+(%)
+金額
+(NT$ 千元/000)
+占比
+(%)
+金額
+(NT$ 千元/000)
+占比
+(%)
+6nm~28nm 408,753         37% 150,092         22% 744,501         55% 206,964          56% 475,092          78%
+40nm~90nm 176,758         16% 218,315         32% 305,842         23% 40,654            11% 45,364            7%
+um 519,226         47% 313,828         46% 298,923         22% 121,961          33% 92,566            15%
+合計
+(TOTAL) 1,104,737      100% 682,235         100% 1,349,266      100% 369,579         100% 613,022         100%
+2026/Q1CY2025CY2023 CY2024 2026/Q2
+CY2023~2025 & 2026Q2
+NRE營收製程占比 (NRE Sales by Technology)
+16
+年度 / 季度 (Period)
+工程收入類別
+(NRE by Technology)
+金額
+(NT$ 千元/000)
+占比
+(%)
+金額
+(NT$ 千元/000)
+占比
+(%)
+金額
+(NT$ 千元/000)
+占比
+(%)
+金額
+(NT$ 千元/000)
+占比
+(%)
+金額
+(NT$ 千元/000)
+占比
+(%)
+6nm~28nm 231,212          65% 103,019          43% 581,061         71% 73,722            60% 211,458          89%
+40nm~90nm 35,571            10% 59,895            25% 160,090         20% 23,345            19% 9,504              4%
+um 88,928            25% 76,665            32% 71,943           9% 25,803            21% 16,632            7%
+合計
+(TOTAL) 355,711         100% 239,578         100% 813,095         100% 122,871         100% 237,593         100%
+2026/Q1CY2025CY2023 CY2024 2026/Q2
+CY2023~2025 & 2026Q2
+MP營收製程占比 (MP Sales by Technology)
+17
+年度 / 季度 (Period)
+量產收入類別
+(MP by Technology)
+金額
+(NT$ 千元/000)
+占比
+(%)
+金額
+(NT$ 千元/000)
+占比
+(%)
+金額
+(NT$ 千元/000)
+占比
+(%)
+金額
+(NT$ 千元/000)
+占比
+(%)
+金額
+(NT$ 千元/000)
+占比
+(%)
+6nm~28nm 181,917          25% 46,525            11% 156,810         30% 130,236          53% 262,460          70%
+40nm~90nm 123,704          17% 139,575          33% 130,958         25% 4,915              2% 29,953            8%
+um 422,048          58% 236,855          56% 231,729         45% 110,578          45% 81,995            22%
+合計
+(TOTAL) 727,669         100% 422,955         100% 519,497         100% 245,728         100% 374,408         100%
+2026/Q2CY2023 CY2024 2026/Q1CY2025
+18
+Thank you!
+謝謝您!

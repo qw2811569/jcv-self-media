@@ -1,0 +1,28 @@
+{
+  "status": "OBSERVED_INPUTS_NO_FORECAST",
+  "price": {
+    "date": "2026-09-18(Fri)",
+    "close": 238,
+    "source_file": "proof-extension/r89-observer/raw/twse-20260918.json",
+    "source_sha256": "c983f0b81d790ad8f20bf83ce83986d3dd85b9eee3d9ad4dc4b6c6241d48dcd0"
+  },
+  "revenue_twd_thousand": {
+    "2026-07": 30572583,
+    "2026-08": 30601161
+  },
+  "august_company_disclosure": {
+    "electronic_revenue_share_percent": 59.8,
+    "electronic_revenue_monthly_change_twd_100m": 8.8,
+    "electronic_volume_effect_twd_100m": 1.1,
+    "electronic_price_effect_twd_100m": 7.7,
+    "total_volume_effect_twd_100m": -8.7,
+    "total_price_effect_twd_100m": 9.0,
+    "source": "1303-202608-revenue.pdf pages 1-2",
+    "price_effect_not_same_spec_price": true
+  },
+  "shares_thousand": 7930822,
+  "revenue_known_q3_first_two_months_twd_thousand": 61173744,
+  "september_revenue": null,
+  "forward_pe": null,
+  "forecast_eps": null
+}

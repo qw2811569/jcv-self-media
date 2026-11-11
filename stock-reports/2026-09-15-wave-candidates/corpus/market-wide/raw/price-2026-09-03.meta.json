@@ -1,0 +1,7 @@
+{
+  "url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPrice&start_date=2026-09-03",
+  "retrieved_at": "2026-09-16T08:05:53.705714+00:00",
+  "sha256_received": "878f46124254e3ddfde3fba4299fcbbd959e162c6d4bee5f5a6ce959e8ccfe08",
+  "sha256_stored_json": "9f455bc761665d4ce4fc6bdc6a1486cca6467e2b6ed1a094e669403ed7f64bc4",
+  "received_bytes": 7424807
+}

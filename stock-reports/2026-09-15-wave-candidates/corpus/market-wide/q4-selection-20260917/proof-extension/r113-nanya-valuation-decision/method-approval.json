@@ -1,0 +1,13 @@
+{
+  "status": "CONDITIONAL_METHOD_ACCEPTED_PENDING_CONSUMER",
+  "reference_scenario": "flat",
+  "selected_research_pe": 15,
+  "multipleQuality": "research",
+  "source": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r92-nanya-forward/valuation-reference/yahoo-020650069.html",
+  "source_sha256": "1b16f8d067fe416ee284c12a9ee3caa13a8842098f623d0d38ad7c2c280df0e0",
+  "claude_review": "claude-review.md",
+  "root_adjudication": "root-method-decision.md",
+  "probability_assigned": false,
+  "vm_published": false,
+  "rank_changed": false
+}

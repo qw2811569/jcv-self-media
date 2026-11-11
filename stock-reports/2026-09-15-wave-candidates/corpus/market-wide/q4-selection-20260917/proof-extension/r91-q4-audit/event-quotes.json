@@ -1,0 +1,112 @@
+{
+  "schema_version": "r91-q4-audit-event-quotes/1",
+  "information_cutoff": "2026-09-18(Fri)",
+  "event_quotes": {
+    "3231": {
+      "code": "3231",
+      "event_evidence": {
+        "file": "proof-extension/r91-q4-audit/source-text/3231-moneydj-20260909.web.txt",
+        "sha256": "a3e11efd8db78c9e47d386206365ff125ab95f98118733a662a43e2e07f1b368",
+        "encoding": "utf-8",
+        "quote": "第四季將進一步優於第三季。且第四季無論基板或系統出貨均可望持續向上",
+        "source_published_date": "2026-09-09",
+        "source_date_basis": "MoneyDJ文章封存檔名日期 2026-09-09；文章標題與正文來源",
+        "event_source": "https://www.moneydj.com/kmdj/news/newsviewer.aspx?a=11213422-bb4c-48bf-82dd-b8c9731639cc",
+        "window": "2026Q4"
+      }
+    },
+    "3017": {
+      "code": "3017",
+      "event_evidence": {
+        "file": "proof-extension/claude-sources/daiwa-3017-20260910.html",
+        "sha256": "309f6b75ead4d0040e8c96d4bf781e4b095dda4df45d08f99f96ee40cc831346",
+        "encoding": "utf-8",
+        "quote": "預估第三季營收將季增 17.6%，第四季再季增 20%",
+        "source_published_date": "2026-09-10",
+        "source_date_basis": "TechNews HTML頁面日期 2026-09-10；大和法人估計",
+        "event_source": "https://finance.technews.tw/2026/09/10/avc-gb300-asic-cold-plate/",
+        "window": "2026Q4"
+      }
+    },
+    "6213": {
+      "code": "6213",
+      "event_evidence": {
+        "file": "proof-extension/r91-q4-audit/source-text/6213-secondary-udn.text.txt",
+        "sha256": "e99b502ec1356f06826ec4886cc02d7a5210949d5897935e7db01bf0065228e2",
+        "encoding": "utf-8",
+        "quote": "第4季在E-glass玻纖布產能逐漸開出下，聯茂稼動率可望由目前的70%至75%進一步往上提升，搭配泰國廠第4季加入30萬月新產能",
+        "source_published_date": "2026-08-10",
+        "source_date_basis": "經濟日報文章封存內容日期 2026-08-10 12:52:26；新聞正文",
+        "event_source": "https://money.udn.com/money/story/5607/9681787?from=edn_newestlist_cate_side",
+        "window": "2026Q4"
+      }
+    },
+    "6442": {
+      "code": "6442",
+      "event_evidence": {
+        "file": "proof-extension/r91-q4-audit/source-text/6442-year-end-order-20260912.text.txt",
+        "sha256": "43366302c1b71f4fe7e086b4797191e1d989f9abcaad29ef86529f4b13b011be",
+        "encoding": "utf-8",
+        "quote": "2026年底前訂單大致在手",
+        "source_published_date": "2026-09-12",
+        "source_date_basis": "Money-Link文章封存檔名日期 2026-09-12；新聞正文",
+        "event_source": "https://tweb.money-link.com.tw/RealtimeNews/NewsContent.aspx?PU=1002&SN=6300863001",
+        "window": "2026Q4"
+      }
+    },
+    "1560": {
+      "code": "1560",
+      "event_evidence": {
+        "file": "proof-extension/r91-q4-audit/source-text/1560-20260811-presentation.txt",
+        "sha256": "40e75d0e8278eb5ca632b0acc664e43c80a4036b7190238d739f0409b57f7e0d",
+        "encoding": "utf-8",
+        "quote": "2026年第四季產能目標7萬顆以上",
+        "source_published_date": "2026-08-11",
+        "source_date_basis": "MOPS簡報檔名日期 2026-08-11；PDF page 13",
+        "event_source": "https://mopsov.twse.com.tw/nas/STR/156020260811M001.pdf",
+        "window": "2026Q4"
+      }
+    },
+    "6446": {
+      "code": "6446",
+      "event_evidence": {
+        "file": "proof-extension/r91-q4-audit/source-text/6446-20260825-presentation.txt",
+        "sha256": "c4045cd99c9a7871e2dc346ad525404800d55a6a987cf14ceea51037878bc8f1",
+        "encoding": "utf-8",
+        "quote": "• 中國 – 2026.11 \n• 韓國 – 2026.12",
+        "source_published_date": "2026-08-25",
+        "source_date_basis": "MOPS簡報檔名日期 2026-08-25；PDF page 16 的預計取證時間",
+        "event_source": "https://mopsov.twse.com.tw/nas/STR/644620260825M001.pdf",
+        "window": "2026Q4"
+      }
+    },
+    "2883": {
+      "code": "2883",
+      "event_evidence": {
+        "file": "proof-extension/r91-q4-audit/source-text/2883-kgi-2026-h1-investor-presentation.txt",
+        "sha256": "3aa9c324e835f1742f57faae4f9fb1f5b85fa41cc4dbe5611beea7330362e3f4",
+        "encoding": "utf-8",
+        "quote": "參號大健康基金\n30.0 億元+\n籌資中2026.4Q",
+        "source_published_date": "2026-08-31",
+        "source_date_basis": "IRPro PDF URL檔名日期 2026-08-31；PDF page 35",
+        "event_source": "https://www.irpro.co/2883/events/231/CH/20260831140317-1.pdf",
+        "window": "2026Q4",
+        "original_pdf_sha256": "7ca3a3f796ccb8c5541e93b44896bed157487dbdc4e77904172940b9e24fda32",
+        "original_pdf_file": "proof-extension/r90-q4-audit/group-c/raw/kgi-2026-h1-investor-presentation.pdf"
+      }
+    },
+    "1303": {
+      "code": "1303",
+      "event_evidence": {
+        "file": "proof-extension/r91-q4-audit/source-text/1303-2026h1-presentation.txt",
+        "sha256": "a7511c3df03ff740597da80c9fb23af174cf458cd6bd5315224adfceea9ce3fa",
+        "encoding": "utf-8",
+        "quote": "離型膜(第5套)",
+        "source_published_date": "2026-09-10",
+        "source_date_basis": "南亞官方簡報檔名日期 2026-09-10；PDF page 14，該列投產日 2026/10",
+        "event_source": "https://www.npc.com.tw/npcfile/public/report/premat/20260910134353986.pdf",
+        "window": "2026Q4"
+      }
+    }
+  }
+}

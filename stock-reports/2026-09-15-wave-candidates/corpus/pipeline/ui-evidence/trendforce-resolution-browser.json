@@ -1,0 +1,25 @@
+[
+  {
+    "id": "en",
+    "url": "https://www.trendforce.com/presscenter/news/20260914-13235.html",
+    "finalUrl": "https://www.trendforce.com/presscenter/news/20260914-13235.html",
+    "status": 200,
+    "title": "NOR Flash Price Trends Diverge in 2H26, with High-Capacity Products Poised for 90–110% Increases, Says TrendForce",
+    "chars": 5690,
+    "matches": [
+      "NOR Flash Price Trends Diverge in 2H26, with High-Capacity Products Poised for 90–110% Increases, Says TrendForce",
+      "Second-ranked GigaDevice offers a comprehensive portfolio ranging from 512Kb to 2Gb and is actively upgrading process technologies for products of 32Mb and above in 2026. However, transferring some NOR foundry production to overseas fabs created a transition period that constrained effective output in the first half of the year. Capacity is expected to recover gradually in the second half.",
+      "TrendForce notes that NOR Flash contract prices rose by a cumulative average of 100–120% in the first half of 2026. Price trends are expected to diverge across capacity segments in the second half. Products with capacities of 256Mb and above will continue to benefit from strong demand from AI servers and automotive applications. With leading Taiwanese suppliers able to add only limited bit supply, average prices for these products could rise another 90–110% in 2H26.",
+      "NOR Flash Price Trends Diverge in 2H26, with High-Capacity Products Poised for 90–110% Increases, Says TrendForce"
+    ]
+  },
+  {
+    "id": "tw",
+    "url": "https://www.trendforce.com.tw/presscenter/news/20260914-13235.html",
+    "finalUrl": "https://www.trendforce.com.tw/presscenter/news/20260914-13235.html",
+    "status": 404,
+    "title": "全球市場研究與顧問諮詢",
+    "chars": 158,
+    "matches": []
+  }
+]

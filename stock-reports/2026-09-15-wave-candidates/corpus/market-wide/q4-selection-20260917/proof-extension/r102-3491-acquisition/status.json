@@ -1,0 +1,25 @@
+{
+  "status": "RESEARCH_INPUTS_VERIFIED_REVIEW_COMPLETE_FORECAST_GAPS_OPEN",
+  "claude_session": 2081,
+  "math_review": "native-math-review.md",
+  "mops_live_verified": true,
+  "new_inputs": [
+    "34913 original issuance principal",
+    "2026-07-30 conversion-price relay",
+    "ownership and NCI fixed-share sensitivity"
+  ],
+  "not_established": [
+    "exact control date",
+    "Giopin post-acquisition profit",
+    "current CB outstanding and latest conversion terms",
+    "2027H1 operating assumptions"
+  ],
+  "teaching_changed": false,
+  "ranking_changed": false,
+  "published": false,
+  "claude_terminal_exit": 0,
+  "claude_rebuttal_session": 87359,
+  "claude_rebuttal_terminal_exit": 0,
+  "review_scope": "Primary inputs and fixed-condition arithmetic only; root rejected new unsupported inferences",
+  "final_adjudication": "root-adjudication.md"
+}

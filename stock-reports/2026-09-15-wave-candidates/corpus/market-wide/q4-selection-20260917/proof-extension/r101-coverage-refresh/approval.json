@@ -1,0 +1,18 @@
+{
+  "status": "APPROVED_OBSERVER_PROGRESS_ONLY",
+  "scope": "summary status and cross-reference only",
+  "files": {
+    "copy.json": "d26c03247addc8a854a74c3a18267850de5a4ca2b888bf4c1547800a6c075a36",
+    "coverage-view.mjs": "ddf250b4b0ce3167a6cedcef02e62d36884dbf3309e1de037b2c37579214ebca",
+    "claude-review.md": "5240ee1b07dba0122152b66196f899bd417b56bdab385a0aa55eb201e09f8253",
+    "root-review.md": "cbc554c1cb617ff60ddf531fb631695c896881f65285a0306988302e1c0b8ace"
+  },
+  "does_not_approve": [
+    "forward PE selection",
+    "40-50% qualification",
+    "teaching changes",
+    "score or ranking changes",
+    "category changes in historical status JSON"
+  ],
+  "review_boundary": "Claude reviewed proposal and earlier preview; root applied its specific corrections. Not independent final-code signoff."
+}

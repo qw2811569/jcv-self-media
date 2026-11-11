@@ -1,0 +1,20 @@
+{
+  "official-financial-page.html": {
+    "url": "https://www.nanyapcb.com.tw/nypcb/chinese/InvestorRelations/FinancialReports",
+    "sha256": "da713db18c57ba83afd9f5e2c8a8329be5e821441a881b963dcc53cf5b8f4306",
+    "bytes": 91712,
+    "retrieved_at": "2026-09-20T11:03:12.309742+00:00"
+  },
+  "20260827-presentation.pdf": {
+    "url": "https://www.nanyapcb.com.tw/nypcb/images/InvestorRelations/FinancialReport/NYPCBCH20260506.pdf",
+    "sha256": "41e3540db0a50da875542163b6f9495b5d5c3cb6e5c5927f4fa5f8a36add03f8",
+    "bytes": 302400,
+    "retrieved_at": "2026-09-20T11:03:12.455186+00:00"
+  },
+  "2026Q2-financial.pdf": {
+    "url": "https://www.nanyapcb.com.tw/nypcb/images/InvestorRelations/FinancialReport/115Q2.pdf",
+    "sha256": "d91bd0cec85b1731002de5e63c5a40f70f4be9015e3e30cc333ca3cab64913b1",
+    "bytes": 1110698,
+    "retrieved_at": "2026-09-20T11:03:12.737300+00:00"
+  }
+}

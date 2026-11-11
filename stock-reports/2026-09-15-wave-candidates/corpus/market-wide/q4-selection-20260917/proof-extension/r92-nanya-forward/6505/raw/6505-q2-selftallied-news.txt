@@ -1,0 +1,131 @@
+<!--
+        window["CFG_FSAD_PERIOD"] = '240000' || undefined;
+        window["CFG_FSAD_TIMES"] = '1' || undefined;
+        window["CFG_FSAD_TIMES2"] = '' || undefined;
+    -->
+<!--
+        window.MDJSRV_NOW = moment('2026/09/20');
+        window.MDJFULLAD = false;
+        window.realURLFieldID = 'realURL';
+    -->
+var googletag = googletag || {};
+        googletag.cmd = googletag.cmd || [];
+        (function() {
+        var gads = document.createElement('script');
+        gads.async = true;
+        gads.type = 'text/javascript';
+        var useSSL = 'https:' == document.location.protocol;
+        gads.src = (useSSL ? 'https:' : 'http:') + 
+        '//www.googletagservices.com/tag/js/gpt.js';
+        var node = document.getElementsByTagName('script')[0];
+        node.parentNode.insertBefore(gads, node);
+        })();
+var _pvmax = {"siteId": "e235f6bb-c226-4124-b0a6-753a68dcde1d"};
+        (function(d, s, id) {
+        var js, pjs = d.getElementsByTagName(s)[0];
+        if (d.getElementById(id)) return;
+        js = d.createElement(s); js.id = id; js.async = true;
+        js.src = "//api.pvmax.net/v1.0/pvmax.js";
+        pjs.parentNode.insertBefore(js, pjs);
+        }(document, 'script', 'pvmax-jssdk'));
+(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-XBJJ');
+(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-5LZ2CZPR');
+註冊
+登入
+歷史瀏覽記錄
+看盤
+VIP看盤室
+新聞
+全部新聞
+頭條新聞
+總體經濟
+國際股市
+國內外財經
+外匯債券
+基金新聞
+商品原物料
+產業情報
+深滬港股
+市場短波
+MoneyDJ社論
+基金報告
+市場瞭望台
+理財專欄
+專題報導
+台股
+加權指數
+櫃買指數
+上市類股
+上櫃類股
+選股宅急便
+基金
+國內基金類型
+境外基金類型
+國內英雄榜
+境外龍虎榜
+ETF
+ETF類型
+ETF龍虎榜
+財經
+全球指數
+經濟指標
+外匯資訊
+會員
+觀察名單
+投資組合
+個人理財
+工具
+關鍵字搜尋
+基金進階搜尋
+網頁發生錯誤
+回首頁
+首頁
+粉絲團
+手機版
+│
+電腦版
+版權所有嘉實資訊股份有限公司，未經合法授權請勿翻載。本資料僅供參考，投資人若依此以為買賣依據，須自負盈虧之責。
+//google-analytics 
+              (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+              (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+              m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+              })(window,document,'script','//www.google-analytics.com/analytics.js','ga');
+
+              ga('create', 'UA-8400411-9', 'auto');
+              ga('send', 'pageview');
+$(document).ready(function(){
+                    try {
+	                    FB.Event.subscribe('edge.create', function(opt_target) {
+		                   window.rcdShare('Facebook','like',opt_target);
+	                    });
+	                    FB.Event.subscribe('edge.remove', function(opt_target) {
+		                   window.rcdShare('Facebook','unlike',opt_target);
+	                    });
+                    } catch (e) {}
+                });
+googletag.cmd.push(function() {
+
+    googletag.defineSlot('/126805407/Mobile首頁', [300, 250],
+'div-gpt-ad-1458551438976-0').addService(googletag.pubads());
+
+    googletag.pubads().enableSingleRequest();
+
+    googletag.pubads().collapseEmptyDivs();
+
+    googletag.enableServices();
+
+  });
+_atrk_opts = { atrk_acct:"2V1dn1a4KM107i", domain:"moneydj.com",dynamic: true};
+
+	(function() { var as = document.createElement('script'); as.type = 'text/javascript'; as.async = true; as.src = "https://d31qbv1cthcecs.cloudfront.net/atrk.js"; var s = document.getElementsByTagName('script')[0];s.parentNode.insertBefore(as, s); })();
+window.onVM5AdLiteReady = function() {
+        VM5AdLite.init({ appKey: '58b669fa885b5cf777c98b38' });
+    };

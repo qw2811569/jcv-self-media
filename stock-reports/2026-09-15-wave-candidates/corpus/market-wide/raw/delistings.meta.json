@@ -1,0 +1,7 @@
+{
+  "url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockDelisting&start_date=2026-06-22&end_date=2026-09-15",
+  "retrieved_at": "2026-09-16T07:59:54.650015+00:00",
+  "sha256_received": "f706306689ac25adb807cc4e5a424cd007c42be338452ce9dca655331430be8d",
+  "sha256_stored_json": "f3eac56426d0960dc27fab458dbfb7f4f7b5a1e91f1ebb846602e2c4e67b5bd4",
+  "received_bytes": 335
+}

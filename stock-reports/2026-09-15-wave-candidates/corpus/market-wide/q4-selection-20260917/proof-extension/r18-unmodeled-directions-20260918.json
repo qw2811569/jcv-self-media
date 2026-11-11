@@ -817,7 +817,7 @@
       "target": 2778.28,
       "upside": 16.73,
       "status": "CONDITIONAL_MODEL_BELOW_40",
-      "status_reason": "公司 Q3 指引接上研究假設，先剔除 Q2 世界先進投資處分與評價利益，固定正常化業外，再延伸歸母留存比例：同窗 EPS 111.13 元。現價 2,380 元＝21.4 倍；25 倍 +16.73%；要 +40% 需 30.00 倍。這是本輪獲利與倍數假設下的空間，不是由股本大小判定漲幅。",
+      "status_reason": "公司 Q3 指引接上研究假設，先剔除 Q2 世界先進投資處分與評價利益，固定正常化業外，再延伸歸母留存比例：同窗 EPS 111.13 元。現價 2,380 元＝21.4 倍；25 倍 +16.73%；要 +40% 需 29.98 倍。這是本輪獲利與倍數假設下的空間，不是由股本大小判定漲幅。",
       "normalization": {
         "revision_date": "2026-09-19(Sat)",
         "gain_pretax_m": 63000,
@@ -890,7 +890,7 @@
           "gap_pct": 40.08
         }
       ],
-      "multiple_required_for_40pct": 30.0,
+      "multiple_required_for_40pct": 29.98,
       "four_factors": {
         "需求": "AI 加速器需要先進製程與高密度封裝；台積電供應相關製造能力。公司 7/16 上修全年美元營收展望，是需求進入接單與交付的觀察依據。",
         "台灣角色": "提供先進晶圓代工與 CoWoS 封裝。新製程與海外擴廠也有成本；公司指引提到 2nm 與海外廠對毛利率的稀釋。",
@@ -1070,14 +1070,22 @@
       "market": "twse",
       "price_date": "2026-09-16(Wed)",
       "close": 706.0,
-      "issued_shares": 315880800,
+      "issued_shares": 347468929,
+      "share_basis": {
+        "effective_date": "2026-09-04(Fri)",
+        "original_shares": 315880844,
+        "stock_dividend_shares": 31588085,
+        "source": "https://www.moneydj.com/KMDJ/news/newsviewer.aspx?a=a36754f2-929a-45a8-9b33-2b692384a6b2",
+        "source_type": "2026-08-31(Mon) 公司公開資訊觀測站公告轉載；新股9/4上市，早於9/16估值日",
+        "correction": "R79修正舊分母315880800；營運假設與30倍研究倍數不變"
+      },
       "earnings_window": "2026H2–2027H1",
-      "eps": 15.69,
+      "eps": 14.27,
       "multiple": 30,
-      "target": 470.78,
-      "upside": -33.32,
+      "target": 427.98,
+      "upside": -39.38,
       "status": "CONDITIONAL_MODEL_BELOW_40",
-      "status_reason": "訂單能見度到 2028、交期 2.5–3 年是真的，但認列是工程進度：H1 EPS 6.52 元、8 月營收年增只有 12.5%。用 Q2 淨利率 18.7% 與 +12.5% 成長做同窗橋得 EPS 15.7 元；現價 706 元＝45.0 倍；30 倍 -33.3%；+40% 需 63 倍。FactSet 目標 1,035 元對 2026 EPS 21.16 隱含 49 倍，本檔不採用。",
+      "status_reason": "訂單能見度到 2028、交期 2.5–3 年是真的，但認列是工程進度：H1 EPS 6.52 元、8 月營收年增只有 12.5%。用 Q2 淨利率 18.7% 與 +12.5% 成長做同窗橋得 EPS 14.3 元；現價 706 元＝49.5 倍；30 倍 -39.4%；+40% 需 69 倍。FactSet 目標 1,035 元對 2026 EPS 21.16 隱含 49 倍，本檔不採用。",
       "official_actuals": {
         "2026Q1_EPS": 3.29,
         "2026Q2_EPS": 3.23,
@@ -1093,17 +1101,17 @@
       },
       "bridge": {
         "2026Q3": {
-          "eps": 3.49,
+          "eps": 3.17,
           "rev_m": 5882.7,
           "basis": "官方 7+8 月 39.7 億；假設 9 月＝8 月；淨利率沿用 Q2 18.7%"
         },
         "2026Q4": {
-          "eps": 5.4,
+          "eps": 4.91,
           "rev_m": 9108.7,
           "basis": "假設：Q4 2025 81.0 億 × 1.125（8 月年增）"
         },
         "2027H1": {
-          "eps": 6.81,
+          "eps": 6.19,
           "rev_m": 11488.7,
           "basis": "假設：2026H1 × 1.125"
         }
@@ -1111,31 +1119,31 @@
       "multiple_grid": [
         {
           "multiple": 20,
-          "value": 313.86,
-          "gap_pct": -55.54
+          "value": 285.32,
+          "gap_pct": -59.59
         },
         {
           "multiple": 25,
-          "value": 392.32,
-          "gap_pct": -44.43
+          "value": 356.65,
+          "gap_pct": -49.48
         },
         {
           "multiple": 30,
-          "value": 470.78,
-          "gap_pct": -33.32
+          "value": 427.98,
+          "gap_pct": -39.38
         },
         {
           "multiple": 40,
-          "value": 627.71,
-          "gap_pct": -11.09
+          "value": 570.65,
+          "gap_pct": -19.17
         },
         {
           "multiple": 49,
-          "value": 768.95,
-          "gap_pct": 8.92
+          "value": 699.04,
+          "gap_pct": -0.99
         }
       ],
-      "multiple_required_for_40pct": 63.0,
+      "multiple_required_for_40pct": 69.3,
       "four_factors": {
         "需求": "北美電網汰換與 AIDC 變壓器；公司：已承接 2028 年訂單、交期由 2 年拉長到 2.5–3 年；市場估 AIDC 2026 佔比 >10%。",
         "台灣角色": "台灣重電三雄之一，美國 UL 認證變壓器出口；瓶頸是產能與工程認列節奏。",
@@ -1158,9 +1166,13 @@
         {
           "url": "https://www.twse.com.tw/exchangeReport/MI_INDEX?response=json&date=20260916&type=ALLBUT0999",
           "type": "官方（TWSE 2026-09-16 收盤 706）"
+        },
+        {
+          "url": "https://www.moneydj.com/KMDJ/news/newsviewer.aspx?a=a36754f2-929a-45a8-9b33-2b692384a6b2",
+          "type": "公司公告轉載（2026-08-31：增資後347,468,929股，2026-09-04新股上市；R79據此修正估值分母）"
         }
       ],
-      "failure_condition": "本檔 <40%；若 Q3 淨利率跌破 16% 或 9 月營收年減，條件橋再降。反向：Q4 認列若重演 2025Q4 的 81 億以上且淨利率 20%，EPS 上修但仍需 ≥ 55 倍才 +40%。"
+      "failure_condition": "本檔 <40%；若 Q3 淨利率跌破 16% 或 9 月營收年減，條件橋再降。Q4收入認列與淨利率提高時須重算獲利，不能把多年訂單直接當成本季收入。"
     },
     {
       "direction": "低軌衛星／高速互連（併巨頻）",

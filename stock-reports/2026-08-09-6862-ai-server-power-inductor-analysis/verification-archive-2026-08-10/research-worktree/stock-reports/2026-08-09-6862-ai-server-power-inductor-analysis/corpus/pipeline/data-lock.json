@@ -1,0 +1,16 @@
+{
+  "lock_version": 1,
+  "asOf": "2026-08-09（星期日）",
+  "entries": [
+    {
+      "key": "scope.target_stock_id",
+      "entity": "三集瑞-KY",
+      "value": "6862",
+      "unit": "ticker",
+      "source": "user-request",
+      "asOf": "2026-08-09（星期日）",
+      "methodology": "Phase 0 scope initialization"
+    }
+  ],
+  "overrides": []
+}

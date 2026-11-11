@@ -1,0 +1,23 @@
+[
+  {
+    "file": "ustv-20260903.html",
+    "url": "https://news.ustv.com.tw/newsdetail/20260903A001015?newsall=true&type=103",
+    "sha256": "1530ebbbce695784fecc87123bd85430a79dc9d0072eda939f5893013282b374",
+    "bytes": 1797043,
+    "fetched_at": "2026-09-20T16:49:54.224859+00:00"
+  },
+  {
+    "file": "4gtv-20260916.html",
+    "url": "https://www.4gtv.tv/article/2026091604000010",
+    "sha256": "95887e82324e86cebf40432f326c11eeb01d2c46ded50d2567a3ec633ef9cf08",
+    "bytes": 54327,
+    "fetched_at": "2026-09-20T16:49:53.496251+00:00"
+  },
+  {
+    "file": "nstock-20260917.html",
+    "url": "https://www.nstock.tw/news/article_c?id=20260917-055505560000",
+    "sha256": "b2c34fdc1ad90f6b4f1575f737f3a4d74c5d6af9ac973bc0c5e56b15a002434a",
+    "bytes": 166412,
+    "fetched_at": "2026-09-20T16:49:53.706377+00:00"
+  }
+]

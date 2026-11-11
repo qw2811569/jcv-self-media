@@ -1,0 +1,11 @@
+{
+  "status": "PUBLISHED_RESEARCH_COMPARISON_ONLY",
+  "vm_published": true,
+  "claude_reviewed": true,
+  "rank_changed": false,
+  "teaching_frozen": true,
+  "remaining": "Forward multiple selection and formal ranking adoption not established",
+  "external_multiple_source_archived": true,
+  "external_multiple_period": "2027 calendar year",
+  "release_id": "26f9a02b0434109fa37ca4c22f9b3d4f8f44a770244c11cbe78d090a893baee8"
+}

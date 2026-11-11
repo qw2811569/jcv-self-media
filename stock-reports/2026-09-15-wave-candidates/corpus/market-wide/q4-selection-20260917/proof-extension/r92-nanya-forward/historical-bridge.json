@@ -1,0 +1,84 @@
+{
+  "status": "HISTORICAL_RECONCILIATION_ONLY",
+  "units": "TWD thousand; shares thousand; EPS TWD/share",
+  "source_sha256": "6a3f43be6ab6d07badc08cbce760ca9afeae032bd91f6034c1fde7c5d156e668",
+  "source_locations": {
+    "income_statement": "2026h1.pdf p6",
+    "shares": "2026h1.pdf p32",
+    "associates": "2026h1.pdf p68"
+  },
+  "shares_thousand": 7930822,
+  "actuals": {
+    "2026H1": {
+      "revenue": 152243276,
+      "operating_profit": 15099114,
+      "equity_method_income": 31206659,
+      "nonoperating_income": 31744935,
+      "pretax": 46844049,
+      "tax": 4619050,
+      "net_income": 42224999,
+      "parent_net": 41007916,
+      "noncontrolling": 1217083,
+      "eps": 5.17,
+      "other_nonoperating_ex_equity": 538276,
+      "eps_unrounded": 5.170701851586128,
+      "operating_margin": 0.09917754265876412,
+      "reported_effective_tax_rate": 0.09860484092653904,
+      "tax_over_pretax_ex_equity_proxy": 0.2953849715329732
+    },
+    "2026Q2": {
+      "revenue": 83646883,
+      "operating_profit": 11357281,
+      "equity_method_income": 19088131,
+      "nonoperating_income": 19406602,
+      "pretax": 30763883,
+      "tax": 3213702,
+      "net_income": 27550181,
+      "parent_net": 26753199,
+      "noncontrolling": 796982,
+      "eps": 3.37,
+      "other_nonoperating_ex_equity": 318471,
+      "eps_unrounded": 3.3733198147682546,
+      "operating_margin": 0.13577649988464005,
+      "reported_effective_tax_rate": 0.10446347101242064,
+      "tax_over_pretax_ex_equity_proxy": 0.27524582570784306
+    },
+    "2026Q1": {
+      "revenue": 68596393,
+      "operating_profit": 3741833,
+      "equity_method_income": 12118528,
+      "nonoperating_income": 12338333,
+      "pretax": 16080166,
+      "tax": 1405348,
+      "net_income": 14674818,
+      "parent_net": 14254717,
+      "noncontrolling": 420101,
+      "other_nonoperating_ex_equity": 219805,
+      "eps_unrounded": 1.7973820368178735,
+      "operating_margin": 0.05454853872564407,
+      "reported_effective_tax_rate": 0.08739636145547254,
+      "tax_over_pretax_ex_equity_proxy": 0.3547391255839125
+    }
+  },
+  "h1_equity_income_split": {
+    "2408": 21271206,
+    "6505": 9517846,
+    "other_associates_and_adjustments": 417607
+  },
+  "h1_parent_profit_waterfall": {
+    "operating_profit": 15099114,
+    "2408_recognized_income": 21271206,
+    "6505_recognized_income": 9517846,
+    "other_equity_income": 417607,
+    "non_equity_nonoperating": 538276,
+    "tax": -4619050,
+    "noncontrolling": -1217083
+  },
+  "model_constraints": [
+    "Do not use segment pretax profit as operating profit.",
+    "Do not add subsidiary 8046 equity-method income to consolidated operating profit: it is already consolidated.",
+    "Tax-over-pretax-ex-equity is a modelling proxy, not an official tax rate or jurisdiction tax rule.",
+    "Disclosed H1 recognized income is authoritative; period-end holdings do not reconstruct weighted H1 recognition.",
+    "Do not add listed associate market value to an earnings valuation that already capitalizes the same associate income."
+  ]
+}

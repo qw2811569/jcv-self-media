@@ -1,0 +1,22 @@
+{
+  "verified_at": "2026-09-20T07:30:19.724449+00:00",
+  "text_lines_complete": true,
+  "line_range": "L0-L513",
+  "pdf_bytes_available": false,
+  "visual_full_deck_review": false,
+  "source_pdf_sha_null": true,
+  "files": [
+    {
+      "file": "6213-official-web-extraction.txt",
+      "sha256": "675824cddb347835790e790de22563596ab2090b069ea77ef0c462dc3ed2caea",
+      "line_count": 483
+    },
+    {
+      "file": "6213-official-web-tail.txt",
+      "sha256": "21181fe1bccb4368a0922efc109068fbedd4f2bff9850528aff9d679c55e77a0",
+      "line_count": 489
+    }
+  ],
+  "3017_flags_consistent": true,
+  "public_scores_changed": false
+}

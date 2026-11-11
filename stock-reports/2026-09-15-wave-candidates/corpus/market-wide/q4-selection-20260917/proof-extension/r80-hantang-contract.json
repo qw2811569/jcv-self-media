@@ -1,0 +1,16 @@
+{
+  "schema": "r80-hantang-contract/1",
+  "code": "2404",
+  "company": "漢唐",
+  "source_model": "proof-extension/r80-hantang-model.json",
+  "source_model_sha256": "ebd41060a8b3dfab93fc6704779842fb0296b66bc74a14a294a8e651d61379aa",
+  "earnings_window": "2026H2–2027H1",
+  "price": 1035,
+  "price_date": "2026-09-16(Wed)",
+  "cases": {
+    "base": {
+      "forward_eps": 62.30909451474612,
+      "pe": 18.49
+    }
+  }
+}

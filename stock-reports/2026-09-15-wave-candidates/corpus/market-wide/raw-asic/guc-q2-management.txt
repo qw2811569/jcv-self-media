@@ -1,0 +1,309 @@
+ 
+                                                                            
+ 
+                                                                                                                                                                 
+    
+July 30, 2026 
+- 1 - 
+                                                                                                           
+ 
+Global Unichip Corp. (GUC) Reports Financial Results for 2Q26    
+ 
+Hsinchu – Jul 30, 2026 -- Global Unichip Corporation (TAIEX: 3443) today announced 
+consolidated net sales of NT$13,896 million, and income from operations of NT$ 1,676million, 
+net income of NT$ 1,555 million, and basic earnings per share of NT$11.61 for the second 
+quarter ended July 30, 2026. 
+ 
+Financial Summary   
+Financial Highlights: 
+2nd Quarter 2026 
+ Net Sales was NT$13,896 million, which increased 2 1% compared to 1Q26 
+and also  increased 128% from 2Q25. 
+ In 2Q26, NRE & IP revenue was NT$ 2,310 million, i ncreasing 41% QoQ and 
+increasing 11% YoY. Turnkey revenue was NT$11,586 million, which increased 
+18% QoQ and also increased 188% YoY. 
+ Gross Margin was 21.5%, which is 5.7 percentage po ints lower than 1Q26 and 
+11.8 percentage points lower than 2Q25. Both GP(%) of NRE and TK declined 
+compared with 1Q26 because of product mix.  
+ Operating Margin was 12.1%, decreasing 3.8 percent age points from 1Q26 and 
+3.3 percentage points from 2Q25.   
+ Net Margin was 11.2%, 3.2 percentage points lower than 1Q26 and 1.6 
+percentage points lower than 2Q25. 
+ EPS was NT$11.61, which decreased 5% compared to 1 Q26 but increased 
+99% from 2Q26.  
+ 
+ 
+ 
+ 
+CONTACT 
+Asia Lin    
+Acting Spokesperson                                                   
+Global Unichip Corp.                                          
+Tel: 886-3-5646600# 216868 
+Email: 
+asialin@guc-asic.com  
+ 
+James Liao 
+Spokesperson 
+CFO 
+Global Unichip Corp. 
+Tel: 886-3-5646600  
+Topics in This 
+Report: 
+ Revenue Analysis 
+ 
+ Gross Margin 
+Analysis 
+ 
+ Expense Analysis 
+ 
+ Net Profit & EPS 
+ 
+ Financial 
+Condition Review 
+ 
+ Cash Flow 
+Analysis 
+ 
+                                                                            
+ 
+                                                                                                                                                                 
+    
+July 30, 2026 
+- 2 - 
+Revenue Analysis 
+ 
+ By Segment 
+ 
+ 
+ 
+ By Technology/Region 
+ 
+ 
+ 
+ 
+ 
+By segment, combined 7nm and 
+below accounted for 83% of total 
+NRE & IR revenue in 2Q26. 
+5nm accounted for 46% of total 
+NRE & IR revenue in 2Q26 is 
+because of major revenue 
+recognized this quarter were from 
+5nm Cloud application projects. 
+ 
+3nm& Below Turnkey revenue 
+contribution started in 4Q24.  
+3nm & Below accounted for 59% of 
+total Turnkey revenue in 2Q26, 
+mainly from Cloud application 
+projects. By segment, combined 7 
+nm and below accounted for 73% 
+of total Turnkey revenue in 2Q26. 
+ 
+ 
+ By technology, 7nm and below 
+revenue contribution of total 
+revenue in 2Q26 was 75%. 3nm & 
+below accounted for 51% of total 
+revenue, mainly from Turnkey 
+revenue. 
+ 
+Starting from 4Q25, GUC total 
+revenue is reclassified into Cloud, 
+Consumer, Edge AI, Automotive , 
+and Others. The Cloud category 
+accounted for 79% of total 
+revenue in 2Q26, continuing its 
+upward trend. Revenue in this 
+category in 2026 primarily comes 
+from CPU 
+，AI accelerators ，and 
+BMC projects. 
+ 
+From a geographic perspective, 
+revenue from Taiwan, China and 
+USA totally accounted for 88% in 
+2Q26. Revenue from USA 
+accounted for 68% this quarter, 
+mainly from TK revenue of Cloud 
+application. And revenue from 
+Europe increased significantly this 
+quarter. 
+  
+ 
+                                                                            
+ 
+                                                                                                                                                                 
+    
+July 30, 2026 
+- 3 - 
+ 
+Gross Margin Analysis 
+ 
+  
+ 
+ 
+Expenses Analysis 
+ 
+ 
+ 
+ 
+ 
+ 
+Net Profit & EPS 
+ 
+  
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Gross margin rate was 21.5% in 
+2Q26, lower than 27.2% in 1Q26 and 
+also lower than 33.3% in 2Q25. 
+Margin rate of both NRE and Turnkey 
+revenue is lower than previous 
+quarter, because of product mix.  
+.  
+Total operating expenses in 2Q26 
+represented 9.5% of net sales. 
+From the perspective of dollar 
+amount, operating expense 
+remained roughly flat compared to 
+the previous quarter. 
+Because of Turing Center 
+depreciation expense, 2026 
+operating expenses are projected to 
+increase significantly compared to 
+2025. 
+ 
+Net income in 2Q26 was 
+NT$1,555 million and EPS was 
+NT$11.61, which decreasing 5% 
+from 1Q26 but increasing 99% 
+on YoY basis. 
+ 
+                                                                            
+ 
+                                                                                                                                                                 
+    
+July 30, 2026 
+- 4 - 
+ 
+ 
+Financial Condition Review 
+ 
+ Liquidity Analysis   
+ 
+                                                                                                                     
+ Receivable and Inventory   
+ 
+ 
+Cash flow analysis 
+ 
+ 
+Unit: NT$M 
+3,31,2026 
+Assets 
+Cash and cash equivalents 10,034 7,672 6,695 
+Accounts receivable, net 3,933 4,752 1,602 
+Inventories 14,540 13,740 6,116 
+Other current assets 5,366 5,475 11,459 
+Total current assets 33,873 31,639 25,872 
+Property, plant and equipment 2,216 1,985 986 
+Other non-current assets 1,296 1,508 1,172 
+Total assets 37,385 35,132 28,030 
+Liabilities  
+Current liabilities 23,386 19,973 16,698 
+Non-current liabilities 534 575 529 
+Total liabilities 23,920 20,548 17,227 
+Equity 
+Total equity 13,465 14,584 10,803 
+Total liabilities and equity 37,385 35,132 28,030 
+Net working capital 10,487 11,666 9,174 
+Current ratio(%) 145 158 155 
+6,30,2026 6,30,2025 
+1Q26 
+A/R turnover days 29 33 24                 
+Inv. turnover days 119 131 118               
+2Q26 2Q25 
+Unit: NT$M 
+2Q26 1Q26 2Q25 
+Cash flows from operating activities: 3,477 1,746 187 
+Cash flows from investing activities: 1,582 (723) (718) 
+Cash flows from financing activities: (2,705) (25) (2,164) 
+8 24 (109) 
+Net increase (decrease) in cash and cash equivalents 2,362 1,022 (2,804) 
+Cash and cash equivalents, beginning of period 7,672 6,650 9,499 
+Cash and cash equivalents, end of period 10,034 7,672 6,695 
+Effect of exchange rate changes on cash and cash 
+equivalents 
+ 
+ 
+At the end of 1Q26, total 
+assets were NT$37,385 
+million, and total liabilities 
+were NT$23,920 million. 
+Both cash and contract 
+liability increased 
+compared with end of 
+previous quarter. 
+ 
+Inventories increased 
+continuously to prepare 
+for subsequent shipments. 
+However, Inv.turnover 
+days decreased compared 
+to the previous quarter. 
+ 
+ 
+ 
+Days of A/R turnover and 
+Inv. turnover in 2Q26 were 
+29 days and 119 days, 
+respectively. Both 
+decreased compared to the 
+previous quarter. 
+Cash inflow from operating 
+activities was 
+NT$3,477million, primarily 
+driven by an increase in 
+contract liabilities. 
+Cash inflow from investing 
+activities was NT$1,582 
+million, mainly resulting 
+from the redemption of 
+money market funds to fund 
+cash dividend payments. 
+Net cash outflow from 
+financing activities 
+amounted to NT$2,705 
+million, primarily due to  
+distribution of cash 
+dividends. 
+ 
+                                                                            
+ 
+                                                                                                                                                                 
+    
+July 30, 2026 
+- 5 - 
+ 
+GLOBAL UNICHIP CORP. (GUC) is the Advanced ASIC Leader 
+TM  whose customers target IC 
+devices to HPC(High Performance Computing), Communication Connectivity, Automotive and 
+Consumer applications.  Based in Hsin-chu, branch in Taipei Taiwan. GUC has developed a 
+global reputation with a presence in China, Europe, Japan, Korea, Vietnam and North America.  
+GUC is publicly traded on the Taiwan Stock Exchange under the symbol 3443.  For more 
+information, please visit GUC’s company website (http:// www.guc-asic.com) for details.     
+ 
+GLOBAL UNICHIP CORP., logo, and GUC are registered trademarks of Global Unichip Corporation.   All other 
+brands or product names are the property of their respective holders.  GLOBAL UNICHIP CORP., logo, and GUC are 
+used to represent Global Unichip Corporation and its regional subsidiaries. 
+ 

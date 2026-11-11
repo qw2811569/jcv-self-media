@@ -1,0 +1,20 @@
+{
+  "schema": "r82-yageo-zerone-contract-view/1",
+  "source_contract": "proof-extension/r82-yageo-zerone-contract.json",
+  "source_contract_sha256": "96d4fd4ce82d6fd4bdc6150d9f76846144cb5f66e3857a3e9a510f8415595d10",
+  "code": "3029",
+  "company": "零壹",
+  "direction": "資訊服務",
+  "price": 119.5,
+  "price_date": "2026-09-16(Wed)",
+  "cases": {
+    "base": {
+      "forward_eps": 7.352766487278464,
+      "pe": 16.9,
+      "value": 124.26175363500604,
+      "upside_pct": 3.984731075318848
+    }
+  },
+  "multiple_quality": "research",
+  "multiple_basis": "9/15零壹自身TTM 16.90倍套同窗EPS；獲利窗口不同，屬研究假設"
+}

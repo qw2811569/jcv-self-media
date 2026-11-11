@@ -1,0 +1,676 @@
+{
+ "schema": "r80-single-name-model/1",
+ "status": "research_scenario_model_not_company_guidance",
+ "company": "漢唐集成",
+ "code": "2404",
+ "as_of": "2026-09-20(Sun)",
+ "price": {
+  "value": 1035.0,
+  "currency": "TWD",
+  "date": "2026-09-16(Wed)",
+  "basis": "2026-09-16(Wed) 完整收盤，與 canonical direction-score-inputs.json 的 price_date 同日",
+  "source": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-20-R79/research/hantang/raw/twse-stockday-2404-202609.json"
+ },
+ "earnings_window": {
+  "label": "2026H2–2027H1",
+  "start": "2026-07-01(Wed)",
+  "end": "2027-06-30(Wed)",
+  "note": "與本輪其他方向同窗口；完整 2027 年度與券商 12 個月目標不混入。"
+ },
+ "shares": {
+  "count": 190586698,
+  "basis": "實收資本額 1,905,866,980 ÷ 面額 10 元",
+  "derived_not_read": true,
+  "derived_note": "t187ap03_L 這筆沒有「已發行普通股數」欄位，股數是由實收資本額除面額推導，不是直接讀到的。",
+  "snapshot_date": "2026-09-19(Sat)",
+  "validity_at_price_date": {
+   "accepted_basis": "夾擠（bracketing）＋ 期間無變動公告，不是 2026-09-16(Wed) 當日直接快照",
+   "evidence": [
+    "2026Q2 合併財報（出具日 2026-08-12(Wed)）資產負債表「普通股股本／股本合計」在 2026-06-30(Tue) 與 2025-12-31(Wed) 兩欄皆為 1,905,867 仟元，與 2026-09-19(Sat) 快照的 1,905,866,980 元（四捨五入至仟元）相同",
+    "MOPS t05st01 重大訊息 115/01–115/09 共 14 筆逐筆檢視，無增資／減資／註銷／轉換／庫藏／發行新股／變更登記；115/09 整月為零筆",
+    "2026Q2 財報附註「重大之期後事項」載明「無」"
+   ],
+   "residual_gap": "並非所有股數變動都必然走重大訊息（可轉債轉換、限制員工權利新股既得或註銷可能只反映在月報或變更登記）。本模型接受此口徑並標明，不再無限尋找 2026-09-16(Wed) 當日快照。",
+   "sensitivity": "股數若被低估逾 1.2%，base 上檔會落到 10% 以下，估值分由 4 變 0 並觸發重大缺口「估值空間不足10%」。"
+  }
+ },
+ "EPS": {
+  "base": 62.31,
+  "base_unrounded": "62.30909451474612358826921809",
+  "range_low": 43.7,
+  "range_high": 88.03,
+  "range_note": "區間端點來自 18 組情境（3 種比率 × 3 種營益率 × 2 種餘額行為），非機率分布。"
+ },
+ "PE": {
+  "value": 18.49,
+  "quality": "research",
+  "rule": "同業集合 ＝ TWSE／TPEx 產業別碼 31 且主業為半導體廠務／無塵室工程者，含漢唐自身；基準 ＝ 中位數；基準日 ＝ 2026-09-16(Wed)。規則在計算前寫定。",
+  "peers_2026_09_16": {
+   "6139 亞翔": 14.24,
+   "2404 漢唐": 15.61,
+   "6667 信紘科": 16.17,
+   "6691 洋基工程": 18.49,
+   "5536 聖暉*": 20.96,
+   "6196 帆宣": 23.6,
+   "7703 銳澤": 26.58
+  },
+  "alt_excluding_self": 19.725,
+  "sampling_rule_is_itself_a_research_setting": "同業集合、中位數、含不含自身、基準日四項都是本研究的選擇。公開它讓它可被反駁，不等於它不是選擇。選擇會翻轉結論：改用同業最低 14.24 倍，上檔為 −14.27%，估值分 0 並觸發「基準估值低於現價」。",
+  "peer_set_note": "已剔除家登 3680（產業別碼 24、做 EUV pod 載具，非廠務工程）；補入洋基 6691 與銳澤 7703。",
+  "lookahead_note": "同業本益比一律取 2026-09-16(Wed) 當日官方值（TWSE BWIBBU 個股、TPEx peQryDate）；2026-09-18(Fri) 另列對照，不套回 9/16 的股價。"
+ },
+ "target": {
+  "value": 1152.1,
+  "formula": "EPS 62.309... × 18.49"
+ },
+ "upside": {
+  "pct": 11.31,
+  "vs_price": 1035.0,
+  "vs_price_date": "2026-09-16(Wed)"
+ },
+ "base_assumptions": [
+  {
+   "name": "認列比率",
+   "value": "23.62%",
+   "kind": "明列假設",
+   "what_it_is": "歷史「半年營收 ÷ 期初已簽約未認列餘額」三期觀測（2025H1（期初 2024-12-31(Tue)）29.18%、2025H2（期初 2025-06-30(Mon)）23.62%、2026H1（期初 2025-12-31(Wed)）28.32%）中的最低值。分母一律是該期**期初**餘額，不是期末。",
+   "observations": [
+    {
+     "period": "2025H1",
+     "opening_date": "2024-12-31(Tue)",
+     "opening_unrecognised_k": "90133535",
+     "revenue_k": "26302707",
+     "ratio_pct": "29.18",
+     "contract_total_net_change_k": "86996579"
+    },
+    {
+     "period": "2025H2",
+     "opening_date": "2025-06-30(Mon)",
+     "opening_unrecognised_k": "168434803",
+     "revenue_k": "39790486",
+     "ratio_pct": "23.62",
+     "contract_total_net_change_k": "-14497880"
+    },
+    {
+     "period": "2026H1",
+     "opening_date": "2025-12-31(Wed)",
+     "opening_unrecognised_k": "163717410",
+     "revenue_k": "46368948",
+     "ratio_pct": "28.32",
+     "contract_total_net_change_k": "68961272"
+    }
+   ],
+   "what_it_is_not": "不是那批合約的實際消耗率。財報沒有 IFRS 15 尚未滿足履約義務的預計認列時程揭露，分子無法追溯到期初那批合約，所以此比率是消耗速度的**上界**。",
+   "why_lowest": "三個觀測值裡它最低，取它讓 EPS 落在自選區間下緣。這是一個選擇，不是被證明過的性質——沒有任何揭露能量化某一期受新約影響的程度。"
+  },
+  {
+   "name": "營業利益率",
+   "value": "19.788%",
+   "kind": "已實現值",
+   "what_it_is": "2026H1 實績營益率。",
+   "what_it_is_not": "不是保守值——它位於最近六季 13.879%–19.958% 區間的**上緣**。"
+  },
+  {
+   "name": "歸母淨利 ÷ 營業利益",
+   "value": "74.589%",
+   "kind": "已實現值，無模型",
+   "what_it_is": "2026H1 實績。",
+   "what_it_is_not": "此比在最近六季於 51.02%–94.89% 之間劇烈波動，本研究**未拆解原因**，也沒有為它建任何模型。"
+  },
+  {
+   "name": "餘額行為",
+   "value": "情境 A：僅消耗期初餘額，不加新約",
+   "kind": "明列假設",
+   "what_it_is_not": "不是保守情境。情境 A 假設未來無新約，卻用一個內含新約認列的比率去推，兩個假設不同口徑。",
+   "direction_of_error_is_unknown": "**R80 反駁 #2 成立，本版撤回「在情境 A 自己的世界裡此推法確實高估」。**能站住的只有一個恆等式：令 R＝當期總營收、O＝期初餘額、R＝R_舊＋R_新，則 R_舊/O ＝ R/O − R_新/O ≤ R/O，所以 R/O 是**歷史**那批合約消耗速度的上界。但把 R/O 拿去前推，等於額外假設「未來那批餘額的消耗速度不高於歷史那批」——未來餘額的專案組合與完工階段可能更快也可能更慢，而**能判定這件事的正是缺席的那一項揭露**（IFRS 15 尚未滿足履約義務的預計認列時程）。因此前推的誤差方向**不確定**，不宣稱高估也不宣稱低估。"
+  }
+ ],
+ "driver_attribution": {
+  "method": "三個乘數對 EPS 皆為線性，故以「半幅 ÷ 中點」直接比較各自的擺動幅度。",
+  "drivers": {
+   "ratio_revenue_over_opening_unrecognised": {
+    "low": "0.236237",
+    "high": "0.291819",
+    "high_over_low": "1.235",
+    "half_range_pct_of_mid": "10.5"
+   },
+   "operating_margin_six_quarter": {
+    "low": "0.13879521",
+    "high": "0.19957683",
+    "high_over_low": "1.438",
+    "half_range_pct_of_mid": "18.0"
+   },
+   "parent_profit_over_operating_profit_six_quarter": {
+    "low": "0.5102",
+    "high": "0.9489",
+    "high_over_low": "1.860",
+    "half_range_pct_of_mid": "30.1"
+   }
+  },
+  "widest": "parent_profit_over_operating_profit_six_quarter",
+  "finding": "被質疑的認列比率（±10.5%）是三個驅動因子裡**最小**的一個；營益率 ±18.0%；而**歸母÷營益 ±30.1% 最大，且正是本研究唯一沒有模型的那一格**。若要收斂這個估值，該補的是歸母÷營益的拆解，不是再爭論認列比率。"
+ },
+ "scenario_grid_limit": {
+  "grid": "18 組 ＝ 餘額行為 2 × 認列比率 3 × 營益率 3。",
+  "what_is_held_fixed": "歸母淨利÷營業利益固定為 2026H1 實績 74.589%，**18 組全部共用**。",
+  "why_that_matters": "**R80 反駁 #5 成立。**driver_attribution 量到這一項是三個驅動裡擺動最大的（±30.1%），網格卻把最大的那個固定住，只變動兩個較小的。因此 EPS 區間 43.70–88.03 **低估了真實的不確定性**，不能當作已涵蓋全部情境。",
+  "added_in_r80": "下方 parent_over_op_sensitivity 單獨掃這一項；它不改動既有 18 組（那是 R79 的凍結網格），是額外落地的對照。"
+ },
+ "parent_over_op_sensitivity": [
+  {
+   "parent_over_op": "0.5102",
+   "label": "六季最低 51.02%",
+   "eps": 42.62,
+   "target": 788.05,
+   "upside_pct": -23.86
+  },
+  {
+   "parent_over_op": "0.74589113",
+   "label": "模型採用 2026H1 74.589%",
+   "eps": 62.31,
+   "target": 1152.1,
+   "upside_pct": 11.31
+  },
+  {
+   "parent_over_op": "0.9489",
+   "label": "六季最高 94.89%",
+   "eps": 79.27,
+   "target": 1465.66,
+   "upside_pct": 41.61
+  }
+ ],
+ "scenarios": [
+  {
+   "mode": "A 僅消耗期初餘額（不加新約）",
+   "ratio": "低 23.62%",
+   "margin_basis": "sixQ_low_op_margin",
+   "window_revenue_k": "80458793",
+   "eps": 43.7,
+   "implied_pe_at_price": 23.68
+  },
+  {
+   "mode": "A 僅消耗期初餘額（不加新約）",
+   "ratio": "低 23.62%",
+   "margin_basis": "2026H1_op_margin",
+   "window_revenue_k": "80458793",
+   "eps": 62.31,
+   "implied_pe_at_price": 16.61
+  },
+  {
+   "mode": "A 僅消耗期初餘額（不加新約）",
+   "ratio": "低 23.62%",
+   "margin_basis": "sixQ_high_op_margin",
+   "window_revenue_k": "80458793",
+   "eps": 62.84,
+   "implied_pe_at_price": 16.47
+  },
+  {
+   "mode": "A 僅消耗期初餘額（不加新約）",
+   "ratio": "中 27.04%",
+   "margin_basis": "sixQ_low_op_margin",
+   "window_revenue_k": "90318095",
+   "eps": 49.06,
+   "implied_pe_at_price": 21.1
+  },
+  {
+   "mode": "A 僅消耗期初餘額（不加新約）",
+   "ratio": "中 27.04%",
+   "margin_basis": "2026H1_op_margin",
+   "window_revenue_k": "90318095",
+   "eps": 69.94,
+   "implied_pe_at_price": 14.8
+  },
+  {
+   "mode": "A 僅消耗期初餘額（不加新約）",
+   "ratio": "中 27.04%",
+   "margin_basis": "sixQ_high_op_margin",
+   "window_revenue_k": "90318095",
+   "eps": 70.55,
+   "implied_pe_at_price": 14.67
+  },
+  {
+   "mode": "A 僅消耗期初餘額（不加新約）",
+   "ratio": "高 29.18%",
+   "margin_basis": "sixQ_low_op_margin",
+   "window_revenue_k": "96257110",
+   "eps": 52.29,
+   "implied_pe_at_price": 19.79
+  },
+  {
+   "mode": "A 僅消耗期初餘額（不加新約）",
+   "ratio": "高 29.18%",
+   "margin_basis": "2026H1_op_margin",
+   "window_revenue_k": "96257110",
+   "eps": 74.54,
+   "implied_pe_at_price": 13.88
+  },
+  {
+   "mode": "A 僅消耗期初餘額（不加新約）",
+   "ratio": "高 29.18%",
+   "margin_basis": "sixQ_high_op_margin",
+   "window_revenue_k": "96257110",
+   "eps": 75.18,
+   "implied_pe_at_price": 13.77
+  },
+  {
+   "mode": "B 餘額持平（新約補足消耗）",
+   "ratio": "低 23.62%",
+   "margin_basis": "sixQ_low_op_margin",
+   "window_revenue_k": "91235380",
+   "eps": 49.56,
+   "implied_pe_at_price": 20.88
+  },
+  {
+   "mode": "B 餘額持平（新約補足消耗）",
+   "ratio": "低 23.62%",
+   "margin_basis": "2026H1_op_margin",
+   "window_revenue_k": "91235380",
+   "eps": 70.65,
+   "implied_pe_at_price": 14.65
+  },
+  {
+   "mode": "B 餘額持平（新約補足消耗）",
+   "ratio": "低 23.62%",
+   "margin_basis": "sixQ_high_op_margin",
+   "window_revenue_k": "91235380",
+   "eps": 71.26,
+   "implied_pe_at_price": 14.52
+  },
+  {
+   "mode": "B 餘額持平（新約補足消耗）",
+   "ratio": "中 27.04%",
+   "margin_basis": "sixQ_low_op_margin",
+   "window_revenue_k": "104439780",
+   "eps": 56.73,
+   "implied_pe_at_price": 18.24
+  },
+  {
+   "mode": "B 餘額持平（新約補足消耗）",
+   "ratio": "中 27.04%",
+   "margin_basis": "2026H1_op_margin",
+   "window_revenue_k": "104439780",
+   "eps": 80.88,
+   "implied_pe_at_price": 12.8
+  },
+  {
+   "mode": "B 餘額持平（新約補足消耗）",
+   "ratio": "中 27.04%",
+   "margin_basis": "sixQ_high_op_margin",
+   "window_revenue_k": "104439780",
+   "eps": 81.58,
+   "implied_pe_at_price": 12.69
+  },
+  {
+   "mode": "B 餘額持平（新約補足消耗）",
+   "ratio": "高 29.18%",
+   "margin_basis": "sixQ_low_op_margin",
+   "window_revenue_k": "112701301",
+   "eps": 61.22,
+   "implied_pe_at_price": 16.91
+  },
+  {
+   "mode": "B 餘額持平（新約補足消耗）",
+   "ratio": "高 29.18%",
+   "margin_basis": "2026H1_op_margin",
+   "window_revenue_k": "112701301",
+   "eps": 87.28,
+   "implied_pe_at_price": 11.86
+  },
+  {
+   "mode": "B 餘額持平（新約補足消耗）",
+   "ratio": "高 29.18%",
+   "margin_basis": "sixQ_high_op_margin",
+   "window_revenue_k": "112701301",
+   "eps": 88.03,
+   "implied_pe_at_price": 11.76
+  }
+ ],
+ "sensitivity_multiple_x_eps": [
+  {
+   "multiple_label": "規則值（含自身中位數）",
+   "multiple": 18.49,
+   "eps_label": "base",
+   "eps": 62.31,
+   "target": 1152.1,
+   "upside_pct": 11.31,
+   "valuation_score": 4
+  },
+  {
+   "multiple_label": "規則值（含自身中位數）",
+   "multiple": 18.49,
+   "eps_label": "全域下緣",
+   "eps": 43.7,
+   "target": 808.01,
+   "upside_pct": -21.93,
+   "valuation_score": 0
+  },
+  {
+   "multiple_label": "規則值（含自身中位數）",
+   "multiple": 18.49,
+   "eps_label": "全域上緣",
+   "eps": 88.03,
+   "target": 1627.67,
+   "upside_pct": 57.26,
+   "valuation_score": 16
+  },
+  {
+   "multiple_label": "排除自身中位數",
+   "multiple": 19.725,
+   "eps_label": "base",
+   "eps": 62.31,
+   "target": 1229.05,
+   "upside_pct": 18.75,
+   "valuation_score": 4
+  },
+  {
+   "multiple_label": "排除自身中位數",
+   "multiple": 19.725,
+   "eps_label": "全域下緣",
+   "eps": 43.7,
+   "target": 861.98,
+   "upside_pct": -16.72,
+   "valuation_score": 0
+  },
+  {
+   "multiple_label": "排除自身中位數",
+   "multiple": 19.725,
+   "eps_label": "全域上緣",
+   "eps": 88.03,
+   "target": 1736.39,
+   "upside_pct": 67.77,
+   "valuation_score": 16
+  },
+  {
+   "multiple_label": "同業最低",
+   "multiple": 14.24,
+   "eps_label": "base",
+   "eps": 62.31,
+   "target": 887.28,
+   "upside_pct": -14.27,
+   "valuation_score": 0
+  },
+  {
+   "multiple_label": "同業最低",
+   "multiple": 14.24,
+   "eps_label": "全域下緣",
+   "eps": 43.7,
+   "target": 622.29,
+   "upside_pct": -39.88,
+   "valuation_score": 0
+  },
+  {
+   "multiple_label": "同業最低",
+   "multiple": 14.24,
+   "eps_label": "全域上緣",
+   "eps": 88.03,
+   "target": 1253.55,
+   "upside_pct": 21.12,
+   "valuation_score": 8
+  },
+  {
+   "multiple_label": "同業最高",
+   "multiple": 26.58,
+   "eps_label": "base",
+   "eps": 62.31,
+   "target": 1656.18,
+   "upside_pct": 60.02,
+   "valuation_score": 16
+  },
+  {
+   "multiple_label": "同業最高",
+   "multiple": 26.58,
+   "eps_label": "全域下緣",
+   "eps": 43.7,
+   "target": 1161.55,
+   "upside_pct": 12.23,
+   "valuation_score": 4
+  },
+  {
+   "multiple_label": "同業最高",
+   "multiple": 26.58,
+   "eps_label": "全域上緣",
+   "eps": 88.03,
+   "target": 2339.84,
+   "upside_pct": 126.07,
+   "valuation_score": 16
+  }
+ ],
+ "major_gaps": {
+  "canonical_now": [
+   "缺Q4事件"
+  ],
+  "canonical_now_provenance": "由 score-engine.mjs 對 direction-score-inputs.json 實跑取得，非本檔寫死；majorGaps 是計算欄位，不存在於輸入檔中。",
+  "canonical_total_now": 14,
+  "canonical_breakdown_now": {
+   "轉": 0,
+   "缺": 0,
+   "漲": 0,
+   "財": 10,
+   "valuation": 4,
+   "catalyst": 0
+  },
+  "canonical_eligible_now": false,
+  "canonical_eligible_list_now": [
+   "6213:66",
+   "2345:56",
+   "3231:54",
+   "6442:54",
+   "3017:42"
+  ],
+  "canonical_priority_seat_cutoff_now": 54,
+  "canonical_rubric_version": "2026-09-20-R76",
+  "canonical_price_date": "2026-09-16(Wed)",
+  "canonical_valuation_field": {
+   "baseUpsidePct": 11.31,
+   "basis": "2026H2–2027H1情境EPS 62.30909451474612 × 18.49倍＝1152.10元；對2026-09-16(Wed)收盤1035元為11.31%",
+   "source": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r80-hantang-model.json",
+   "comparable": true,
+   "multipleQuality": "research",
+   "multipleSourceTier": "2026-09-16(Wed)官方PE；同業集合與中位數為研究選擇",
+   "sources": [
+    "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r80-hantang-model.json",
+    "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-20-R79/research/hantang/raw/twse-stockday-2404-202609.json",
+    "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-20-R79/research/hantang/raw/twse-bwibbu-2404-202609.json",
+    "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-20-R79/research/hantang/raw/twse-bwibbu-6139-202609.json",
+    "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-20-R79/research/hantang/raw/twse-bwibbu-6196-202609.json",
+    "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-20-R79/research/hantang/raw/twse-bwibbu-6691-202609.json",
+    "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-20-R79/research/hantang/raw/tpex-pe-20260916.json"
+   ],
+   "priceDate": "2026-09-16(Wed)"
+  },
+  "what_this_model_closes": "缺同窗估值——本模型提供同窗口、同價格日、可重跑的估值，multipleQuality 為 research。",
+  "what_this_model_does_not_close": "缺Q4事件——截至 2026-09-20(Sun) 查證日，MOPS 重大訊息 115/01–115/09 與法人說明會一覽表均未見第四季場次或具名得標公告。這不是「不會有」，是「查證日未見」。",
+  "eligibility_is_boolean_not_a_score_line": "score-engine.mjs 的 eligible ＝ !majorGaps.length && breakdown.valuation > 0，分數不參與判定。引擎實跑：catalyst.event 為 true 時，漢唐在 22／28／34 分皆 eligible（22 < 現有名單最低的 42，反證 42 不是門檻）；但任何組合都進不了優先方向（最高 34 < 目前第四席 54）。",
+  "not_requesting_any_change": "本模型不主張調整 catalyst；canonical 現況 event=false 維持不動。不為了湊 3–5 檔 40% 而更動任何參數。"
+ },
+ "usability_verdict": {
+  "question": "以「營收 ÷ 期初餘額」外推，在本案假設下能不能當可用的估值模型？",
+  "answer": "能，但只能當**明列假設的情境模型**，不能當對未來的預測；而且它不該進優先席——理由不是模型不夠好。",
+  "why_usable": [
+   "分子與分母都來自同一份經查核的財報揭露（承包契約總價、已收取或計價款、合約負債、合約資產），不是第三方估計。",
+   "三期觀測落在 23.62%–29.18%，帶寬 5.6 個百分點；其中 2025H2（期初 2025-06-30(Mon)）那期的契約總額淨增加為 -144.98 億元（負值），亦即這個比率在餘額收縮與擴張兩個方向都量得到，不是只在擴張期成立。",
+   "全部輸入公開、產出可重跑，18 組情境與四種倍數的敏感度一併落地，讀者可自行改假設重算。",
+   "canonical 已有 12 個方向採「內部凍結研究情境倍數」，凱基金採同日國泰金 PB 作比較——明列假設的自建估值在本語料庫是常規，不是例外。"
+  ],
+  "why_not_a_forecast": [
+   "分子無法追溯到期初那批合約，比率是**歷史**那批的上界不是消耗率；n=3 也不足以建立相關性。",
+   "前推的誤差方向不確定：用歷史比率推未來，額外假設了未來餘額的消化速度與歷史相當；未來的專案組合與完工階段可能更快也可能更慢，缺 IFRS 15 認列時程揭露就無法判定。",
+   "真正最大的不確定性不在這個比率，而在歸母÷營益（六季 51.02%–94.89%，±30.1%），本研究對它沒有模型。"
+  ],
+  "why_it_still_should_not_take_a_priority_seat": "約束在 catalyst.event=false，不在模型品質。即使估值完全成立，漢唐最高 34 分仍低於第四席 54，拿不到席次。爭論這個模型夠不夠好來換席次，是在爭錯的變數。",
+  "not_conceding_for_closure": "此判斷不因本輪要收尾而改動：我不認為應該撤掉這個模型，也不認為它可以被說成保守或無新約情境；兩邊都不讓。"
+ },
+ "checkpoints": [
+  {
+   "when": "2026 年 11 月中（前一年度同期為 2025-11-12(Wed) 董事會通過公告；本檔不斷言今年的確切日期）",
+   "what": "2026 年第三季合併財報",
+   "watch": "承包之契約總價與已依約收取或計價款兩個數字是否同步續增；總價停滯則認列比率上界須下修。",
+   "source": "MOPS 合併財報／t05st01 重大訊息"
+  },
+  {
+   "when": "每月 10 日前",
+   "what": "月營收",
+   "watch": "2026 下半年月營收能否維持上半年水準，是認列速度最快的旁證。",
+   "source": "TWSE openapi t187ap05_L"
+  },
+  {
+   "when": "隨第三季財報",
+   "what": "營業利益率與歸母÷營益",
+   "watch": "營益率落在 13.879%–19.958% 的哪一端，以及歸母÷營益是否仍在 51%–95% 間擺動——後者是本模型最大的未解變數。",
+   "source": "MOPS 合併財報附註"
+  },
+  {
+   "when": "待觀察",
+   "what": "第四季具名公司事件",
+   "watch": "法說會場次或具名得標公告；截至 2026-09-20(Sun) 未見，2026 年尚未結束。",
+   "source": "MOPS ajax_t100sb02_1 法人說明會一覽表／t05st01"
+  }
+ ],
+ "story_200w": "漢唐集成（2404）蓋的不是晶片，是放晶片那棟廠房裡的無塵室、機電與廠務系統；除了蓋新廠，機台搬進去的二次配管、交屋後的維護保養也都做。半導體廠要擴產或改造它才有活幹，站在 AI 需求鏈的最前段。\n\n2026 上半年營收年增 76.3%，每股盈餘從 17.96 元變成 36.23 元；6 月底已簽約、還沒認列成收入的工程約 1,931 億元，但財報沒寫這些錢哪一年認列。\n\n所以要分兩步假設：先假設工程按什麼速度變成營收（用歷史營收占期初未認列金額的比例），再估能留下多少獲利。得四季每股盈餘約 62.31 元，配同業中位數 18.49 倍，目標 1,152 元，比收盤 1,035 元高 11.31%，離四成還遠。\n\n年底看四件事：第三季財報、月營收、營益率落在 13.88%–19.96% 哪一端，還有業外、稅與少數股權——這項六季在 51%–95% 之間跳，單它就能讓上檔從 −23.9% 變 +41.6%。",
+ "sources": {
+  "research_model": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-20-R79/research/hantang/02-hantang-model.json",
+  "research_debate": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-20-R79/research/hantang/06-r79-final-review-response.md",
+  "canonical_score_inputs": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/pipeline/direction-score-inputs.json",
+  "raw_dir": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-20-R79/research/hantang/raw/",
+  "business_scope": "法人說明會簡報（2026-06-11(Thu)）p.4：「專業提供高科技產業建廠之系統集成服務」，系統含無塵室、機電、電氣、配管、製程支援、儀錶控制、通訊、生命安全、大宗及特殊氣體、超純水與廢水處理、**二次配管路工程**（英文版作 tool hook-up）；並「提供從採購、施工、試車、移交、保固到**維護保養**的服務」。故本檔不把業務窄化為「只有蓋新廠」。",
+  "primary_filings": [
+   "2026Q2 合併財報（出具 2026-08-12(Wed)）附註九(四) p38、附註六 p27 — 承包契約總價／已計價款／合約資產負債",
+   "2025 年度合併財報（出具 2026-03-12(Thu)）p61、p48 — 2025-12-31(Wed) 同兩欄，與上者一致",
+   "法人說明會簡報（2026-06-11(Thu)）p.19「截至115年05月已簽約未認列之金額」193,937,271 仟元 — 與本模型推導的 2026-06-30(Tue) 值相差 0.43%，僅作相容性檢查，非獨立交叉驗證（同一家公司、不同截止日）",
+   "TWSE openapi t187ap03_L（出表 2026-09-19(Sat)）— 實收資本額",
+   "TWSE BWIBBU 個股本益比與 TPEx peQryDate（2026-09-16(Wed)）— 同業倍數"
+  ],
+  "input_hashes": {
+   "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-20-R79/research/hantang/02-hantang-model.json": {
+    "sha256": "c56d9ef7afab55d553ab16c677286fa56426254261b26d38202845dd1459790c",
+    "bytes": 27802
+   },
+   "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/pipeline/direction-score-inputs.json": {
+    "sha256": "8d564be1909b3f2c0587f5d57f444f04da5f1c8fa4aa0d281011d0007bc8b7e9",
+    "bytes": 81108
+   },
+   "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/pipeline/score-engine.mjs": {
+    "sha256": "54e1f5b5bb92f9a97737e6b329f5ab65f8c75a65d5a839f0d4a2e22ce2af5bf0",
+    "bytes": 5616
+   },
+   "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-20-R79/research/hantang/raw/_tpex_pe.json": {
+    "sha256": "9104dc16de4b684b230b5ac2d4c454172401e0a6268c0d54da991f09927862e3",
+    "bytes": 472
+   },
+   "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-20-R79/research/hantang/raw/_twse_pe.json": {
+    "sha256": "0ad228b68c93df6f10e7bbaa408b1d760d4d684681bcc807868ca0b50b2b88e1",
+    "bytes": 360
+   },
+   "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-20-R79/research/hantang/raw/backlog-mops法說會簡報2024-20240820.pdf": {
+    "sha256": "c2c5a634c80d7efe6a7c278f1f9078c2da13f370320af6fe537354e7d362e66b",
+    "bytes": 2405362
+   },
+   "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-20-R79/research/hantang/raw/backlog-mops法說會簡報2025-20250619.pdf": {
+    "sha256": "cd5d7b57a791a6fb47fdfa681ac551f89e6f302cb0048630b240583dec1dbfec",
+    "bytes": 2410073
+   },
+   "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-20-R79/research/hantang/raw/backlog-mops法說會簡報2026-20260611.pdf": {
+    "sha256": "33c4eb73bfe487046b57d79dd992c1a21b35dcb2fe4047ef767db9684d19f069",
+    "bytes": 2081473
+   },
+   "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-20-R79/research/hantang/raw/backlog-合併財報2025年度-20260312.pdf": {
+    "sha256": "d7ccf804eeb03bec6398c4901573637965b0de4b3e7bbf5c11e7951cdd41d414",
+    "bytes": 1740208
+   },
+   "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-20-R79/research/hantang/raw/backlog-合併財報2026Q2-20260812.pdf": {
+    "sha256": "f77113362733d2d7bf975b9e7d69b219c110a4966e1028dc69436843a374b045",
+    "bytes": 1158622
+   },
+   "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-20-R79/research/hantang/raw/backlog-官網法說會簡報2025-20250619.pdf": {
+    "sha256": "cd5d7b57a791a6fb47fdfa681ac551f89e6f302cb0048630b240583dec1dbfec",
+    "bytes": 2410073
+   },
+   "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-20-R79/research/hantang/raw/backlog-官網法說會簡報2026-20260611.pdf": {
+    "sha256": "fe74218b17179af619ec743f3ccb91ed636f1d1af8bb8e7579bd0ba174987435",
+    "bytes": 2051681
+   },
+   "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-20-R79/research/hantang/raw/backlog-年報2025-20260529.pdf": {
+    "sha256": "c343f01bf0bfca86808f8eaf92fa667098932a3b1063c1bcff6b6c9c4dfc1e99",
+    "bytes": 2565795
+   },
+   "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-20-R79/research/hantang/raw/catalyst-uisco-ir-deck-2026.pdf": {
+    "sha256": "fe74218b17179af619ec743f3ccb91ed636f1d1af8bb8e7579bd0ba174987435",
+    "bytes": 2051681
+   },
+   "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-20-R79/research/hantang/raw/hantang-2404-2025Q3-official.pdf": {
+    "sha256": "abe852dfa99fe5d54abd7b2f09cd684f57c1098dee9659e2f1becd0762e055e9",
+    "bytes": 1202762
+   },
+   "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-20-R79/research/hantang/raw/hantang-2404-2025Q4-official.pdf": {
+    "sha256": "d7ccf804eeb03bec6398c4901573637965b0de4b3e7bbf5c11e7951cdd41d414",
+    "bytes": 1740208
+   },
+   "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-20-R79/research/hantang/raw/hantang-2404-2026Q2-official.pdf": {
+    "sha256": "f77113362733d2d7bf975b9e7d69b219c110a4966e1028dc69436843a374b045",
+    "bytes": 1158622
+   },
+   "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-20-R79/research/hantang/raw/mops-2404-2025Q3.big5.html": {
+    "sha256": "e77e0999697a3171ffc80bc4976bb6a0443183d4b4888e10ee496a46115a40aa",
+    "bytes": 656077
+   },
+   "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-20-R79/research/hantang/raw/mops-2404-2025Q4.big5.html": {
+    "sha256": "b6224bc465b02779dc424bc290d5d7a89ad311eda70da38bd6c7ee94b7069f79",
+    "bytes": 650565
+   },
+   "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-20-R79/research/hantang/raw/mops-2404-2026Q1.big5.html": {
+    "sha256": "d455936efc46de9af8277c98b6c9a8bb87e9f67e67b0faa751ccc379a208c702",
+    "bytes": 498816
+   },
+   "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-20-R79/research/hantang/raw/mops-2404-2026Q2.big5.html": {
+    "sha256": "e6be3358e075a24eed7a3793f4b3927ed2a7a385958fc8ba13aea6cc388362b8",
+    "bytes": 556925
+   },
+   "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-20-R79/research/hantang/raw/tpex-pe-20260916.json": {
+    "sha256": "4fe3f653e22a32afead49456ecfba8833abb84fa3df05aabfd89e29d259c03a7",
+    "bytes": 69762
+   },
+   "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-20-R79/research/hantang/raw/tpex-pe-20260918.json": {
+    "sha256": "b9089f997b808e907ee3f47fe5accc4340f71040dae1b3038dd33539b4f0f7fa",
+    "bytes": 69769
+   },
+   "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-20-R79/research/hantang/raw/twse-bwibbu-2404-202609.json": {
+    "sha256": "36a2c810d6d5c4e4b1fa5b0c52abfeb0e0045fb31ff1877b5e91b286029df4db",
+    "bytes": 1041
+   },
+   "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-20-R79/research/hantang/raw/twse-bwibbu-6139-202609.json": {
+    "sha256": "da12ddf94c28942bbdb07c2c340e25d7d9cb22b381f15930b157f86af2677b06",
+    "bytes": 1027
+   },
+   "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-20-R79/research/hantang/raw/twse-bwibbu-6196-202609.json": {
+    "sha256": "08aa65bd53e12cd74ff328344a167346c0b44a2abb989200055fb135551d6f87",
+    "bytes": 1027
+   },
+   "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-20-R79/research/hantang/raw/twse-bwibbu-6691-202609.json": {
+    "sha256": "d5cd2ecb00c1c25353474a3db4f581466a5124018f042e5d0e2b9700bfad6df0",
+    "bytes": 1037
+   },
+   "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-20-R79/research/hantang/raw/twse-company-basics-listed-20260920.json": {
+    "sha256": "bfa7949fece2942248568ffe1b174fd93fed6de3ec48e5698eab8a1cb606a22f",
+    "bytes": 1326320
+   },
+   "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-20-R79/research/hantang/raw/twse-monthly-revenue-20260920.json": {
+    "sha256": "83480ff80b337e936821b45e2cef1c2a48ba92f112fb3e31027501810e8bccf5",
+    "bytes": 606355
+   },
+   "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-20-R79/research/hantang/raw/twse-stockday-2404-202609.json": {
+    "sha256": "6cadc1614a51d2832f340ec2bf0ee4090a967f19b57e34aa62e323458022e1fc",
+    "bytes": 2320
+   }
+  }
+ },
+ "limits": [
+  "公司未揭露合約的預計認列時程，「消化多快」永遠是假設而非實績。",
+  "歸母÷營益六季 51.02%–94.89%，未拆解原因；這是本模型最大的未解變數。",
+  "2025-12-31(Wed) 起算期的承包契約總價較上期減少 144.98 億元，兩欄同時下修，形狀較像重編而非解約，但未查證原因。",
+  "無任何具名機構目標價；倍數為本研究依公開規則選取的同業中位數。",
+  "股數以夾擠證據接受，非價格日當日直接快照。",
+  "本檔為單一標的情境模型，未參與優先席次；不得視為建議或公司指引。"
+ ],
+ "produced_by": "q4-selection-20260917/proof-extension/build-r80-hantang.py",
+ "produced_at": "2026-09-20T00:28:09.128172+00:00"
+}

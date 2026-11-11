@@ -1,0 +1,242 @@
+{
+  "schema_version": 1,
+  "created_on": "2026-09-16",
+  "price_as_of": "2026-09-15",
+  "purpose": "Independently nominated omitted-sector challengers, not buy list",
+  "sources": [
+    {
+      "id": "6782-H1",
+      "url": "https://www.viscovision.com.tw/tw/pdf/report/%E8%A6%96%E9%99%BD115Q2%E8%B2%A1%E5%A0%B1.pdf",
+      "local_receipt": "raw-counter/6782-h1.meta.json",
+      "support": "官方合併財報，p5",
+      "type": "company-primary"
+    },
+    {
+      "id": "6782-IR",
+      "url": "https://www.viscovision.com.tw/tw/pdf/corporate/20260821%E6%B3%95%E8%AA%AA%E6%9C%83%E7%B0%A1%E5%A0%B1.pdf",
+      "local_receipt": "raw-counter/6782-ir-20260821.meta.json",
+      "support": "2026-08-21法說，p4–5、8",
+      "type": "company-primary"
+    },
+    {
+      "id": "6782-PRODUCT",
+      "url": "https://www.viscovision.com.tw/tw/products_list.html",
+      "local_receipt": "raw-counter/6782-products.meta.json",
+      "support": "官方矽水膠日拋／月拋／多焦鏡片",
+      "type": "company-primary"
+    },
+    {
+      "id": "1312-H1",
+      "url": "https://www.gppc.com.tw/gppc/Accounting_PDF/202602_1312_AI1_20260818_085921.pdf",
+      "local_receipt": "raw-counter/1312-h1.meta.json",
+      "support": "官方合併財報，p6損益及期後事項",
+      "type": "company-primary"
+    },
+    {
+      "id": "1312-IR",
+      "url": "https://www.gppc.com.tw/gppc/Investment_PDF/20260622-InvestorConference_C.pdf",
+      "local_receipt": "raw-counter/1312-ir-20260622.meta.json",
+      "support": "2026-06-22法說，p6、23、25",
+      "type": "company-primary"
+    },
+    {
+      "id": "6620-H1",
+      "url": "https://drive.google.com/uc?export=download&id=1BqWejnfhumtN-kEsEjaeRCwgXWuqI_Ct",
+      "local_receipt": "raw-counter/6620-h1.meta.json",
+      "support": "官方合併財報，p5",
+      "type": "company-primary"
+    },
+    {
+      "id": "6620-IR",
+      "url": "https://drive.google.com/uc?export=download&id=1je3IrUrsJI3qR2kQbcifRC9fyC78Il6n",
+      "local_receipt": "raw-counter/6620-ir-20260807.meta.json",
+      "support": "2026-08-07法說，p13–14、17",
+      "type": "company-primary"
+    },
+    {
+      "id": "6620-FINAL",
+      "url": "https://handapharma.com/handa-oncology-receives-fda-final-approval-for-omcazio-cabozantinib-capsules/",
+      "local_receipt": "raw-counter/6620-final-web-extract.json",
+      "support": "公司2026-09-12公告FDA最終核准，商業上市另行公告",
+      "type": "company-primary"
+    },
+    {
+      "id": "6782-AUG",
+      "url": "https://openapi.twse.com.tw/v1/opendata/t187ap05_L",
+      "local_packet": "raw/revenue-listed.json.gz",
+      "support": "2026-08營收與公司申報備註",
+      "type": "exchange-primary"
+    },
+    {
+      "id": "1312-AUG",
+      "url": "https://openapi.twse.com.tw/v1/opendata/t187ap05_L",
+      "local_packet": "raw/revenue-listed.json.gz",
+      "support": "2026-08營收與公司申報備註",
+      "type": "exchange-primary"
+    },
+    {
+      "id": "6620-AUG",
+      "url": "https://www.tpex.org.tw/openapi/v1/mopsfin_t187ap05_O",
+      "local_packet": "raw/revenue-otc.json.gz",
+      "support": "2026-08營收與公司申報備註",
+      "type": "exchange-primary"
+    },
+    {
+      "id": "6782-Q4-SECONDARY",
+      "url": "https://www.moneydj.com/KMDJ/News/NewsViewer.aspx?a=f26adab8-f249-4f50-b679-7f26edd3d2e8",
+      "support": "2026-08-25報導Q4月產能6300萬片；官方本輪簡報未提供相同數字，列待一手確認",
+      "type": "secondary-not-yet-primary-confirmed"
+    },
+    {
+      "id": "6782-SELLSIDE-SECONDARY",
+      "url": "https://finance.ftvnews.com.tw/news/detail/2026824W0499",
+      "type": "secondary-reporting-sellside",
+      "date": "2026-08-24",
+      "support": "2027 EPS23.68 times12.5 =296; price reference must be updated"
+    },
+    {
+      "id": "6782-CONSENSUS-SECONDARY",
+      "url": "https://news.cnyes.com/news/print/6577886",
+      "type": "secondary-reporting-consensus",
+      "date": "2026-08-15",
+      "support": "2026/2027 EPS medians17.42/20.48 and standalone target249.5; historical EPS table malformed and excluded"
+    }
+  ],
+  "companies": [
+    {
+      "code": "6782",
+      "name": "視陽",
+      "price_as_of": "2026-09-15",
+      "price": 231.0,
+      "market_observation": {
+        "revenue_aug_yoy_pct": 64.05265978828889,
+        "revenue_ytd_yoy_pct": 26.953267686426585,
+        "revenue_note": "主因客戶需求成長，使營收較去年同期增加逾50%。"
+      },
+      "raw_price_return_20_pct": 16.3727959697733,
+      "raw_price_return_60_pct": 16.962025316455698,
+      "provider_adjusted_return_60_pct": 22.241342967312928,
+      "financials": {
+        "h1_revenue_twd_thousand": 2496453,
+        "h1_operating_profit_twd_thousand": 724722,
+        "h1_parent_net_income_twd_thousand": 532601,
+        "h1_eps": 8.45,
+        "h1_prior_eps": 6.04,
+        "q2_eps": 4.63,
+        "h1_prior_operating_profit_twd_thousand": 504213,
+        "q2_gross_margin_pct": 48.79395011113232
+      },
+      "target_price_arithmetic_only": {
+        "plus40_pct": 323.4,
+        "plus50_pct": 346.5,
+        "is_forecast": false
+      },
+      "valuation_status": "UNQUALIFIED_FOR_40PCT_FORECAST",
+      "ruler": "Forward P/E; verify forecast EPS and independently anchored multiple",
+      "required_missing": [
+        "Primary validation of forward assumptions or independently constructed forward EPS",
+        "Q4 timing support for repricing; 2027 EPS is not Q4 realized earnings",
+        "Q4 expansion schedule primary confirmation"
+      ],
+      "external_valuation_cases": [
+        {
+          "source_id": "6782-SELLSIDE-SECONDARY",
+          "eps": 23.68,
+          "eps_year": 2027,
+          "pe": 12.5,
+          "computed_price": 296.0,
+          "source_target": 296,
+          "upside_from_20260915_pct": 28.13852813852813,
+          "q4_arrival_evidence": false,
+          "paired_same_source": true
+        },
+        {
+          "source_id": "6782-CONSENSUS-SECONDARY",
+          "eps_median_2026": 17.42,
+          "eps_median_2027": 20.48,
+          "reported_target": 249.5,
+          "upside_from_20260915_pct": 8.008658008658,
+          "pe": null,
+          "no_inferred_consensus_multiple": true
+        }
+      ]
+    },
+    {
+      "code": "1312",
+      "name": "國喬",
+      "price_as_of": "2026-09-15",
+      "price": 14.35,
+      "market_observation": {
+        "revenue_aug_yoy_pct": 89.22674829328686,
+        "revenue_ytd_yoy_pct": 20.162313431356427,
+        "revenue_note": "主要為去年8月泉州國亨停車進行設備改良致使營收減少，今年8月泉州國亨生產正常。"
+      },
+      "raw_price_return_20_pct": 21.61016949152541,
+      "raw_price_return_60_pct": 2.499999999999991,
+      "provider_adjusted_return_60_pct": 2.499999999999991,
+      "financials": {
+        "h1_revenue_twd_thousand": 12914268,
+        "h1_operating_profit_twd_thousand": -1440508,
+        "h1_parent_net_income_twd_thousand": -1857485,
+        "h1_eps": -1.68,
+        "h1_prior_eps": -1.53,
+        "q2_eps": -0.51,
+        "q2_prior_eps": -0.92,
+        "q2_operating_profit_twd_thousand": -546523,
+        "q2_prior_operating_profit_twd_thousand": -1039250,
+        "cash_issue_new_shares": 400000000,
+        "cash_issue_price_twd": 14,
+        "cash_issue_registration_date": "2026-07-27"
+      },
+      "target_price_arithmetic_only": {
+        "plus40_pct": 20.09,
+        "plus50_pct": 21.525,
+        "is_forecast": false
+      },
+      "valuation_status": "UNQUALIFIED_FOR_40PCT_FORECAST",
+      "ruler": "P/B with post-July-capital-increase common-equity denominator; negative EPS makes ordinary P/E unsuitable",
+      "required_missing": [
+        "Post-increase common BVPS and share-count reconciliation",
+        "Product spread/capacity utilization sufficient to restore earnings",
+        "Q4 specific rerating event beyond base effect"
+      ]
+    },
+    {
+      "code": "6620",
+      "name": "漢達",
+      "price_as_of": "2026-09-15",
+      "price": 122.0,
+      "market_observation": {
+        "revenue_aug_yoy_pct": -79.91967266913751,
+        "revenue_ytd_yoy_pct": -58.24666285413487,
+        "revenue_note": "營收差異主要係114年4月及8月認列Phyrago授權相關收入所致"
+      },
+      "raw_price_return_20_pct": 59.26892950391647,
+      "raw_price_return_60_pct": 35.706340378198,
+      "provider_adjusted_return_60_pct": 38.503433392262764,
+      "financials": {
+        "h1_revenue_twd_thousand": 421566,
+        "h1_operating_profit_twd_thousand": 107030,
+        "h1_net_income_twd_thousand": 107860,
+        "h1_eps": 0.65,
+        "h1_prior_eps": 2.42,
+        "q2_eps": 0.19,
+        "q2_prior_eps": 2.06,
+        "monthly_revenue_cumulative_diff_note": "公司網站上半年月營收累計423639仟元，財報421566仟元；不同口徑/調整原因本輪未確認，不混用代算EPS。"
+      },
+      "target_price_arithmetic_only": {
+        "plus40_pct": 170.8,
+        "plus50_pct": 183.0,
+        "is_forecast": false
+      },
+      "valuation_status": "UNQUALIFIED_FOR_40PCT_FORECAST",
+      "ruler": "Product-level probability-adjusted cash flow / sum-of-parts; milestone revenue stripped from recurring earnings",
+      "required_missing": [
+        "US commercial launch date",
+        "Net price/payer coverage/penetration/partner split/SG&A assumptions",
+        "Patent litigation and injunction probability",
+        "Updated diluted shares and cash requirements"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "schema_version": "common-window-adapter.v1",
+  "model_version": "R76b-adapter",
+  "stock": {
+    "code": "6446",
+    "name": "藥華藥",
+    "direction": "藥品／CDMO"
+  },
+  "window": "2026H2–2027H1",
+  "price": 1205.0,
+  "price_date": "2026-09-16(Wed)",
+  "multiple_basis": {
+    "multiple": 40.0,
+    "quality": "research",
+    "anchor_period": "2027FY",
+    "source": "raw/multiple-newtalk-ctbc-2026-08-14.html",
+    "note": "跨獲利窗口；40倍是研究採用倍數，不是同窗口券商預估。"
+  },
+  "assumptions": {
+    "h1_2026_actual_revenue_k": 11976809,
+    "h2_2026_method": "2025 H2 seasonality and Jul-Aug 2026 run-rate average",
+    "h1_2027_growth": "15%/30%/45% scenarios; base 30% is an explicit research assumption, not company guidance",
+    "base_operating_margin": "2026 H1 actual 43.772010%",
+    "parent_over_operating": "2026 H1 actual ratio",
+    "shares": "latest issued 422434636; fully diluted sensitivity remains separate",
+    "score_basis": "base scenario × 40; 2026-09-16 close 1205"
+  },
+  "results": {
+    "bear": {
+      "forward_eps": 25.07612860463187,
+      "pe": 40.0,
+      "value": 1003.0451441852747,
+      "price": 1205.0,
+      "upside_pct": -16.759739071761437
+    },
+    "base": {
+      "forward_eps": 28.59592811379899,
+      "pe": 40.0,
+      "value": 1143.8371245519597,
+      "price": 1205.0,
+      "upside_pct": -5.075757298592554
+    },
+    "bull": {
+      "forward_eps": 31.8169926200866,
+      "pe": 40.0,
+      "value": 1272.6797048034641,
+      "price": 1205.0,
+      "upside_pct": 5.616573012735615
+    }
+  },
+  "source_provenance": {
+    "research_source": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-20-R76/research/02-pec-6446-model.json",
+    "research_source_sha256": "eae6ab61aeebdb49bf09477977fee214fdd3cb98cef205bdc28e064c9eeb4ed6",
+    "official_raw": {
+      "pec-6446-2026Q2-official.pdf": "a51df5bb29a700d30574701d85bd78723d73e2881ee403617b09bc8afb286bb9",
+      "twse-company-basics-listed.json": "bfa7949fece2942248568ffe1b174fd93fed6de3ec48e5698eab8a1cb606a22f",
+      "twse-stockday-6446-202609.json": "931a113a4a9d47956666a3d8427067c56524b5635890411c7bbfb20ca725dd37",
+      "catalyst-mops-deck-kyi-20260825.json": "668e8697eaf7507c87d9177fa6d9da8caf938fd5e16a2b08db3a6303ee85db7e",
+      "multiple-newtalk-ctbc-2026-08-14.html": "7c8eda6ae5d2c954bcbc1a7112458e8f57befb1bc65b868838b07c44253dc549"
+    },
+    "source_hashes_note": "Raw hashes are retained from the R76 research source manifest; this adapter does not replace or rewrite source research."
+  },
+  "status": "research_adapter",
+  "not_company_guidance": "2027H1 growth assumptions and H2 revenue blend are research assumptions."
+}

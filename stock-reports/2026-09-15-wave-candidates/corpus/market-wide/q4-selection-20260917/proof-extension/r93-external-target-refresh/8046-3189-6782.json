@@ -1,0 +1,136 @@
+{
+  "schema": "external-broker-target-refresh/1",
+  "as_of": "2026-09-18(Fri)",
+  "scope": "外部券商目標價參考，不升格Q4核心模型；每檔最多3個有效來源；同券商轉載不計為多家共識。",
+  "price_source": {
+    "provider": "TWSE",
+    "url_template": "https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&date=20260901&stockNo={stock_id}",
+    "date": "2026-09-18(Fri)",
+    "unit": "TWD/share",
+    "raw_files": {
+      "8046": {
+        "local_file": "twse-8046-202609.json",
+        "sha256": "e4454a876337f8afbd6c2ba4be2ff5e6882fd93c7e24878aac194d6d7cf27131"
+      },
+      "3189": {
+        "local_file": "twse-3189-202609.json",
+        "sha256": "bcc826ce3ab3cf18c238f71fa523cc53fa06a15df529ff1e75ea2c37d552ba50"
+      },
+      "6782": {
+        "local_file": "twse-6782-202609.json",
+        "sha256": "a248f68ed210ee375794cb12d9f814f40b052619056eff162882ed700f59d12e"
+      }
+    }
+  },
+  "stocks": [
+    {
+      "stock_id": "8046",
+      "company": "南電",
+      "official_close_20260918": 1100.0,
+      "target_checks": [
+        {
+          "broker": "美林證券",
+          "report_date": "2026-09-07(Mon)",
+          "target_price": 1700.0,
+          "earnings_basis": "2026E EPS 19.02元；2026年度營收約593.49億元",
+          "rating": "看多",
+          "change": "本頁未提供前次目標價，無法判定是否上修",
+          "source_url": "https://www.cmoney.tw/notes/note-detail.aspx?nid=1263438",
+          "local_file": "8046-cmoney-20260907.html",
+          "sha256": "b9918b0cdc6c4192870b8b3ba85a2d0f94e58d395d8ebe17bb7a5eff12136c1d",
+          "source_identity": "CMoney券商評等彙整，具名美林；非美林原始報告",
+          "source_published_date": "2026-09-07(Mon)"
+        }
+      ],
+      "target_vs_close": [
+        {
+          "broker": "美林證券",
+          "target_price": 1700.0,
+          "premium_percent": 54.545455
+        }
+      ],
+      "window_check": "有2026-09-01至2026-09-18期間的9/7目標價；只找到一家具名券商，未宣稱共識。"
+    },
+    {
+      "stock_id": "3189",
+      "company": "景碩",
+      "official_close_20260918": 832.0,
+      "target_checks": [
+        {
+          "broker": "統一投顧",
+          "report_date": null,
+          "target_price": 900.0,
+          "earnings_basis": "2026E/2027E EPS 11.46/30.11元；以2027E展望，文中稱長線目標",
+          "rating": "買進",
+          "change": "報導未提供前次統一目標價，無法單獨確認上修幅度",
+          "source_url": "https://tw.stock.yahoo.com/news/abf%E4%B8%8D%E6%AD%BB%E9%B3%A5-%E6%AC%A3%E8%88%88-%E5%8D%97%E9%9B%BB-%E6%99%AF%E7%A2%A9-%E8%A2%AB%E7%A0%8D3%E5%88%80%E4%BB%8D%E4%BE%9B%E4%B8%8D%E6%87%89%E6%B1%82-023639604.html",
+          "local_file": "3189-yahoo-20260914.html",
+          "sha256": "d305b8fc71e947b4c4f813cd18a8d2fc9325a582fb316db17d2865ab28425cea",
+          "source_identity": "Yahoo新聞實際HTML原件，具名統一投顧；非統一原始報告。已核對Q3營收季增由10%上修至15%、Q4 Vera Rubin出貨、年底ABF UTR 95%、2026/2027 EPS 11.46/30.11、目標900元。",
+          "source_published_date": "2026-09-14(Mon)",
+          "report_date_note": "新聞未載券商報告確切日期；不得用新聞日期代填"
+        },
+        {
+          "broker": "玉山投顧",
+          "report_date": null,
+          "target_price": 950.0,
+          "earnings_basis": "2026E/2027E EPS 9.22/26.96元；以2027E EPS、35倍本益比",
+          "rating": "增加持股",
+          "change": "報導未提供前次玉山目標價，無法單獨確認上修幅度",
+          "source_url": "https://tw.stock.yahoo.com/news/abf%E4%B8%8D%E6%AD%BB%E9%B3%A5-%E6%AC%A3%E8%88%88-%E5%8D%97%E9%9B%BB-%E6%99%AF%E7%A2%A9-%E8%A2%AB%E7%A0%8D3%E5%88%80%E4%BB%8D%E4%BE%9B%E4%B8%8D%E6%87%89%E6%B1%82-023639604.html",
+          "local_file": "3189-yahoo-20260914.html",
+          "sha256": "d305b8fc71e947b4c4f813cd18a8d2fc9325a582fb316db17d2865ab28425cea",
+          "source_identity": "同一篇Yahoo新聞實際HTML原件，不能視為第二篇新聞；具名玉山投顧，已核對2026/2027 EPS 9.22/26.96、2027 EPS乘35倍、目標950元與增加持股。",
+          "source_published_date": "2026-09-14(Mon)",
+          "report_date_note": "新聞未載券商報告確切日期；不得用新聞日期代填"
+        }
+      ],
+      "target_vs_close": [
+        {
+          "broker": "統一投顧",
+          "target_price": 900.0,
+          "premium_percent": 8.173077
+        },
+        {
+          "broker": "玉山投顧",
+          "target_price": 950.0,
+          "premium_percent": 14.182692
+        }
+      ],
+      "window_check": "有2026-09-01至2026-09-18期間的9/14報導，具名兩家券商；同一篇轉載不計為兩個獨立來源。"
+    },
+    {
+      "stock_id": "6782",
+      "company": "視陽",
+      "official_close_20260918": 240.0,
+      "target_checks": [
+        {
+          "broker": "永豐投顧",
+          "report_date": null,
+          "target_price": 296.0,
+          "earnings_basis": "2026E/2027E EPS 18.78/23.68元；以2027E EPS、12.5倍本益比",
+          "rating": "買進",
+          "change": "由279元上調至296元（報導明載）",
+          "source_url": "https://finance.ftvnews.com.tw/news/detail/2026824W0499",
+          "local_file": "6782-ftv-20260824.html",
+          "sha256": "c2bd0a13ba475067c86313a632eb0318e37de9830aeadc52b57ea1db3e375df0",
+          "source_identity": "民視財經轉述，具名永豐投顧；非永豐原始報告",
+          "source_published_date": "2026-08-24(Mon)",
+          "report_date_note": "新聞未載券商報告確切日期；不得用新聞日期代填"
+        }
+      ],
+      "target_vs_close": [
+        {
+          "broker": "永豐投顧",
+          "target_price": 296.0,
+          "premium_percent": 23.333333
+        }
+      ],
+      "window_check": "在2026-09-01至2026-09-18期間未找到較新的具名券商目標價；保留8/24最新可讀來源，不把它誤標為9月上修。"
+    }
+  ],
+  "limitations": [
+    "可讀來源多為新聞或平台彙整，已標示非券商原始報告；未取得原始報告時不宣稱完整券商共識。",
+    "9/18收盤價取TWSE STOCK_DAY官方JSON；目標價與收盤價只是外部參考，不改Q4 event/dated/profitLink或正式地圖。"
+  ]
+}

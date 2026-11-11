@@ -1,0 +1,17 @@
+{
+  "status": "APPROVED_FOR_OBSERVER",
+  "scope": "FACTUAL_COVERAGE_ONLY",
+  "copy_sha256": "304351af368069b782d97687becf6313225b09dca4af121cd957cffd23dccd1f",
+  "renderer_sha256": "f96a620da9f56286f36d433740123628828264965a9c9eea6e2e600da6e60f1e",
+  "review_sha256": "9643b47a5e69e2b4b3c8bb19febb1853b211c4872ab9ddf8475e4ff2b272e98d",
+  "review_basis": [
+    "Claude correction: updated external targets and candidate classification",
+    "Claude historical review: subsidiary 8046 is consolidated",
+    "Root primary 1303 financial PDF p10/p68 and August revenue PDF verification"
+  ],
+  "does_not_approve": [
+    "forward PE selection",
+    "40%-50% core candidate qualification",
+    "teaching changes"
+  ]
+}

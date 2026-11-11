@@ -1,0 +1,112 @@
+{
+  "status": "CHALLENGE_NOT_ADOPTED_MODEL",
+  "basis": "Q3 5.34 and Q4 7.36 are unnamed broker relay. Annual2027 figures from different forecasters are separate references, not same report. H1 shares40/50/60% and38x same-window application are researcher sensitivity choices, not supported quarterly forecast or fair multiple.",
+  "not_probability_distribution": true,
+  "rows": [
+    {
+      "annual_2027_external_eps": 21.66,
+      "h1_share_assumption": 0.4,
+      "same_window_eps_scenario": 21.363999999999997,
+      "price_at_38_research_multiple": 811.8319999999999,
+      "upside_pct": -26.197090909090925
+    },
+    {
+      "annual_2027_external_eps": 21.66,
+      "h1_share_assumption": 0.5,
+      "same_window_eps_scenario": 23.53,
+      "price_at_38_research_multiple": 894.1400000000001,
+      "upside_pct": -18.71454545454545
+    },
+    {
+      "annual_2027_external_eps": 21.66,
+      "h1_share_assumption": 0.6,
+      "same_window_eps_scenario": 25.695999999999998,
+      "price_at_38_research_multiple": 976.4479999999999,
+      "upside_pct": -11.232000000000008
+    },
+    {
+      "annual_2027_external_eps": 42.43,
+      "h1_share_assumption": 0.4,
+      "same_window_eps_scenario": 29.672,
+      "price_at_38_research_multiple": 1127.536,
+      "upside_pct": 2.5032727272727318
+    },
+    {
+      "annual_2027_external_eps": 42.43,
+      "h1_share_assumption": 0.5,
+      "same_window_eps_scenario": 33.915,
+      "price_at_38_research_multiple": 1288.77,
+      "upside_pct": 17.160909090909083
+    },
+    {
+      "annual_2027_external_eps": 42.43,
+      "h1_share_assumption": 0.6,
+      "same_window_eps_scenario": 38.158,
+      "price_at_38_research_multiple": 1450.0040000000001,
+      "upside_pct": 31.81854545454548
+    },
+    {
+      "annual_2027_external_eps": 44.11,
+      "h1_share_assumption": 0.4,
+      "same_window_eps_scenario": 30.344,
+      "price_at_38_research_multiple": 1153.0720000000001,
+      "upside_pct": 4.824727272727292
+    },
+    {
+      "annual_2027_external_eps": 44.11,
+      "h1_share_assumption": 0.5,
+      "same_window_eps_scenario": 34.754999999999995,
+      "price_at_38_research_multiple": 1320.6899999999998,
+      "upside_pct": 20.062727272727265
+    },
+    {
+      "annual_2027_external_eps": 44.11,
+      "h1_share_assumption": 0.6,
+      "same_window_eps_scenario": 39.166,
+      "price_at_38_research_multiple": 1488.308,
+      "upside_pct": 35.30072727272726
+    },
+    {
+      "annual_2027_external_eps": 62.05,
+      "h1_share_assumption": 0.4,
+      "same_window_eps_scenario": 37.519999999999996,
+      "price_at_38_research_multiple": 1425.7599999999998,
+      "upside_pct": 29.61454545454543
+    },
+    {
+      "annual_2027_external_eps": 62.05,
+      "h1_share_assumption": 0.5,
+      "same_window_eps_scenario": 43.724999999999994,
+      "price_at_38_research_multiple": 1661.5499999999997,
+      "upside_pct": 51.049999999999976
+    },
+    {
+      "annual_2027_external_eps": 62.05,
+      "h1_share_assumption": 0.6,
+      "same_window_eps_scenario": 49.92999999999999,
+      "price_at_38_research_multiple": 1897.3399999999997,
+      "upside_pct": 72.48545454545452
+    },
+    {
+      "annual_2027_external_eps": 65.83,
+      "h1_share_assumption": 0.4,
+      "same_window_eps_scenario": 39.032,
+      "price_at_38_research_multiple": 1483.216,
+      "upside_pct": 34.83781818181817
+    },
+    {
+      "annual_2027_external_eps": 65.83,
+      "h1_share_assumption": 0.5,
+      "same_window_eps_scenario": 45.614999999999995,
+      "price_at_38_research_multiple": 1733.37,
+      "upside_pct": 57.5790909090909
+    },
+    {
+      "annual_2027_external_eps": 65.83,
+      "h1_share_assumption": 0.6,
+      "same_window_eps_scenario": 52.19799999999999,
+      "price_at_38_research_multiple": 1983.5239999999997,
+      "upside_pct": 80.32036363636361
+    }
+  ]
+}

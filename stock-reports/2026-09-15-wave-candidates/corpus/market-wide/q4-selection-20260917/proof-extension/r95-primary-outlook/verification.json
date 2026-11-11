@@ -1,0 +1,39 @@
+{
+  "status": "RESEARCH_ONLY_NOT_ADOPTED_FOR_SCORE_OR_PRICE",
+  "claude_review_completed": true,
+  "root_corrections_recorded": true,
+  "scenarios": 12,
+  "independent_revenue_calculations_match": true,
+  "prior_year_q3_revenue_twd_thousand": 483910,
+  "prior_year_q4_revenue_twd_thousand": 834470,
+  "frozen_files_unchanged": {
+    "課堂主稿.json": true,
+    "奎叔完整備課-2026-09-15.html": true,
+    "分享教材/classroom.html": true
+  },
+  "files": {
+    "3491-shares-receipt.json": "74f0e606cd8be468dda5bc324f524f3a4679065bd98f63d09e2ebccc5db32fff",
+    "build-profit-sensitivity.py": "d5435f18686f11f5197c4b32594e4652a197a159f2c9fb6d48598b0860c37917",
+    "3491-revenue-bridge.json": "5eaa0a0efaedbe387496fe2e26884fb3fd70dc3bbf79af6cc57205afeb1e53cb",
+    "claude-review.md": "708a3983f4c853f37e31815f0af1b6e7df3534c23877c92cd58dca0d93369445",
+    "3491-profit-sensitivity.json": "617658be3d5ae164ab700c6e455d924cf9afd5c0e768597ac1051cc454afedc1",
+    "3491-revenue-bridge.md": "65b6e3f5871db2d29334b55bf21db0fb97fd97421ae7d0976b4c82a2630f7daf",
+    "3491-capacity-audit.md": "72db2efaace6204dff654bf8a0a03fc5367ac9ee2118b73993ea5acc3c88a2db",
+    "README.md": "8761ece73094d2d8fd4fd701bd68e20b7f914939c83cd33764942c3bc9cafc2b",
+    "3491-primary-receipt.json": "495e5f5714a6000fcd86c9bc504ddccbb3afe20f84f2069398919f90e60c47c1",
+    "root-response.md": "a1ba5dfe944426437671487f53cef93f3b4e4c1ae4278f27bdc5896b6f295d72",
+    "3491-profit-bridge.md": "235498162ceeba2d2ecf732a7291b92c735791751c22d8e408e3ac05f674df03",
+    "raw/3491-2025q3-financial-report-page5.png": "341bf3b05f75d3402cdeb7429fb212ada82f2430d9b78e2d4425345ba792bc95",
+    "raw/3491-2025annual-financial-report.pdf": "6c4a6d0fd924427cf4ffc77b984fc0ba5a03a26a10662e61e44b78a3c37fa7d1",
+    "raw/3491-20260828.pdf": "d6ad5e322bebc13e10d08e65df084367eb535792f912d3ff6a6ce16faaedd11f",
+    "raw/3491-2025q3-financial-report.pdf": "905d7beb0b8052ed31d0a2b76633de0e967b922f5189b8eb502f48db90107e19",
+    "raw/3491-20260828-page13.png": "c735dc322e326d1e34c3872e21eaf9bd66e7b2bd1c8556c22c588a53f28fb842",
+    "raw/3491-2025q3-income-page5.png": "fc5d6b76008d20de0e7c237e90b47dbb61ef1a693a17a67612b40b9b04a005e2"
+  },
+  "remaining": [
+    "Acquisition-specific NCI and expense assumptions",
+    "Weighted diluted future shares",
+    "2027H1 forecast",
+    "Comparable fair value and ranking adoption"
+  ]
+}

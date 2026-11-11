@@ -1,0 +1,26 @@
+[
+  {
+    "id": "goodinfo-eps",
+    "url": "https://goodinfo.tw/tw/StockBzPerformance.asp?STOCK_ID=6274",
+    "title": "Just a moment...",
+    "body": "goodinfo.tw\nPerforming security verification\n\nThis website uses a security service to protect against malicious bots. This page is displayed while the website verifies you are not a bot.\n\nRay ID: a3b0",
+    "chars": 259,
+    "links": []
+  },
+  {
+    "id": "goodinfo-pe",
+    "url": "https://goodinfo.tw/tw/ShowK_ChartFlow.asp?STOCK_ID=6274&RPT_CAT=PER&CHT_CAT=MONTH",
+    "title": "Just a moment...",
+    "body": "goodinfo.tw\nPerforming security verification\n\nThis website uses a security service to protect against malicious bots. This page is displayed while the website verifies you are not a bot.\n\nRay ID: a3b0",
+    "chars": 259,
+    "links": []
+  },
+  {
+    "id": "goodinfo-pb",
+    "url": "https://goodinfo.tw/tw/ShowK_ChartFlow.asp?STOCK_ID=2408&RPT_CAT=PBR&CHT_CAT=MONTH",
+    "title": "Just a moment...",
+    "body": "goodinfo.tw\nPerforming security verification\n\nThis website uses a security service to protect against malicious bots. This page is displayed while the website verifies you are not a bot.\n\nRay ID: a3b0",
+    "chars": 259,
+    "links": []
+  }
+]

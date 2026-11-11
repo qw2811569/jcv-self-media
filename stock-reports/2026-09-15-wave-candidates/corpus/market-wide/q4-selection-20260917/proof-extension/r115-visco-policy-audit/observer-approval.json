@@ -1,0 +1,9 @@
+{
+  "status": "APPROVED_CONDITIONAL_OBSERVER",
+  "files": {
+    "verified-inputs.json": "aba48e92e45ac1c7f6cd860617bb96e621a83784d6fc229105d1886b201629b7",
+    "seasonality-sensitivity.json": "550621e941bdf7656a0e709fa1ab1441f050a09313aa95320b40a5c4aabc67a7",
+    "../r73-visco-bridge.json": "2f91ba3a44e26e48bd6b11763903f146730ad8b96f89148023d0e9c134625a0f",
+    "claude-review.md": "f1e8ce7cfb630bf5f5cbe133bd1604355b921fdeb1b57c9feb103ae8be645751"
+  }
+}

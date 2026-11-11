@@ -1,0 +1,12 @@
+{
+  "status": "REQUIRES_SOURCE_RECONCILIATION",
+  "company": "3037 欣興",
+  "field": "official_actuals.H1_EPS",
+  "legacy_bridge_value": 11.73,
+  "new_official_h1_value": 11.7,
+  "legacy_q1_eps": 3.28,
+  "q2_eps": 8.45,
+  "issue": "季度EPS相加不一定等於半年EPS，可能因加權平均股數不同；不得在未查Q1原件前把Q1改為H1減Q2。",
+  "scope": "本次只記錄研究差異，不動凍結講稿或既有22.01前瞻橋。",
+  "forward_bridge_uses_h1_eps_as_input": false
+}

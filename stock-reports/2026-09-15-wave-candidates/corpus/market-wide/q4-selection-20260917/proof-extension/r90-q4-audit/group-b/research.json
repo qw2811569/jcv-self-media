@@ -1,0 +1,460 @@
+{
+  "schema_version": "r90-q4-audit-group-b/1",
+  "research_as_of": "2026-09-20(Sun)",
+  "scope": {
+    "window": "2026-10-01(Thu) through 2026-12-31(Thu)",
+    "question": "截至2026-09-20(Sun)，四家公司是否已有具名、可定位日期的Q4事件，且可把事件接到獲利傳導。",
+    "date_rule": "已知日期一律完整西元年月日加星期；只知道月份時使用月份窗口，不捏造日。",
+    "exclusions": [
+      "例行月營收發布不算產業催化。",
+      "Q3財報或法說若尚未公告日期，不挪作Q4具名事件。",
+      "2027展望不挪進2026Q4。",
+      "本件不改direction-score-inputs.json、不改排名、不給目標價。"
+    ]
+  },
+  "companies": [
+    {
+      "ticker": "1519",
+      "name": "華城",
+      "as_of": "2026-09-20(Sun)",
+      "q4_catalyst": {
+        "event": null,
+        "dated": null,
+        "profitLink": null
+      },
+      "operational_background": "最新可取得官方簡報第4頁寫3B廠預計2026年投產、台中擴建廠預計2027年第二季投產；第10頁寫持續擴充產能、穩定接單。這是營運背景，未載明2026Q4日期、增量金額或Q4獲利橋。",
+      "conclusion": "event：官方最新2026法說bytes遭Incapsula攔截，無法完整評估Q4是否有具名營運事件；不可把未取得原件寫成沒有事件。；dated：現有官方動態頁與歷史簡報未提供可稽核的2026-10至12日期；最新官方原件不完整，故日期不可評估。；profitLink：沒有可封存的最新2026原件可檢查Q4數量、認列月份、毛利率或EPS橋；不得把長期擴產背景當獲利橋。",
+      "q4_event_search": {
+        "searched_scope": [
+          "公司重大訊息頁的2026年區段",
+          "公司法人說明會歷史頁",
+          "TDCC IR法說會及活動清單（查核至2026-09-20(Sun)）"
+        ],
+        "result": "未找到2026-10至2026-12具名且已定日期的華城法說、客戶訂單公告、產能啟用或其他公司事件；但最新法說的3B廠2026年投產屬未定日的營運事件，不能把它誤寫成不存在催化。這是截至查核日的搜尋結果，不宣稱未來不存在。",
+        "next_checkpoints": [
+          {
+            "window": "2026-10",
+            "check": "回查公司是否公告Q3法說或具名大型訂單；沒有公告日期前不填入事件。"
+          },
+          {
+            "window": "2026-11",
+            "check": "回查Q3財報是否把訂單轉成營收、營業利益與歸母獲利。"
+          },
+          {
+            "window": "2026-12",
+            "check": "回查年末接單／出貨更新；需有數量、金額或認列時點才可建立profitLink。"
+          }
+        ]
+      },
+      "profit_transmission_audit": "官方頁面可確認2026Q2財報於2026-08-10(Mon)通過，H1營收10,212,186仟元、營業利益2,214,375仟元、歸母淨利2,059,763仟元、EPS6.52元；但該已發生財報沒有提供2026Q4特定事件、增量金額、毛利率或認列月份，因此不能把長期電網需求直接寫成Q4獲利傳導。",
+      "official_sources": [
+        {
+          "id": "fortune-major-news",
+          "title": "華城官方投資人專區／重大訊息",
+          "url": "https://www.fortune.com.tw/tw/Investor_news.aspx",
+          "retrieved_at": "2026-09-20(Sun)",
+          "sha256": null,
+          "evidence": "2026年區段列出2026-08-10(Mon)第2季財報董事會通過及H1數字；頁面未列2026-10至2026-12具名事件。官方頁為動態頁，未保存可重現的固定HTML hash。 本次未封存頁面bytes；hash來源狀態已明列於hash_status/hash_source。",
+          "bytes_archived": false,
+          "hash_status": "not_archived",
+          "hash_source": "no reproducible bytes archived; URL/evidence only"
+        },
+        {
+          "id": "fortune-conference-history",
+          "title": "華城官方法人說明會資訊",
+          "url": "https://www.fortune.com.tw/tw/Investor_area_03.html",
+          "retrieved_at": "2026-09-20(Sun)",
+          "sha256": null,
+          "evidence": "頁面最新列示2025-12-12(Fri)法人說明會，2026年度尚未列出；歷史頁不足以推定2026Q4日期。 本次未封存頁面bytes；hash來源狀態已明列於hash_status/hash_source。",
+          "bytes_archived": false,
+          "hash_status": "not_archived",
+          "hash_source": "no reproducible bytes archived; URL/evidence only"
+        },
+        {
+          "id": "fortune-2025-presentation",
+          "title": "華城2025年法人說明會中文簡報（最新可取得官方原件）",
+          "url": "https://www.fortune.com.tw/tw/attached/investor/114%E5%B9%B4FE%E6%B3%95%E8%AA%AA%E6%9C%83%E7%B0%A1%E5%A0%B1-%E4%B8%AD.pdf",
+          "retrieved_at": "2026-09-20(Sun)",
+          "sha256": null,
+          "local_file": null,
+          "evidence": "第4頁（PDF page 4，印刷第6頁）寫台中廠擴建預計2026年初動工、2027年第二季投產；同頁3B廠預計2025年完工、2026年投產。第10頁（印刷第12頁）寫持續擴充產能、穩定接單；第11頁（印刷第13頁）載明已交付美國亞利桑那州525/13.8kV、130MVA GSU變壓器。官方站下載遭Incapsula回應，未取得可驗證PDF bytes，故不填hash並標coverage incomplete。 本次未封存頁面bytes；hash來源狀態已明列於hash_status/hash_source。",
+          "bytes_archived": false,
+          "hash_status": "not_archived",
+          "hash_source": "no reproducible bytes archived; URL/evidence only"
+        }
+      ],
+      "selection_effect": "none",
+      "q4_qualifying": false,
+      "coverage": {
+        "status": "incomplete",
+        "official_presentation_pages": "23（瀏覽器文字可見；PDF bytes 未封存）",
+        "method": "官方URL瀏覽器文字觀察；curl下載遭Incapsula攔截，未以錯誤頁冒充原件",
+        "missing": "2026最新法說/簡報可重跑原件"
+      },
+      "catalyst_reasons": {
+        "event": {
+          "value": false,
+          "checked": false,
+          "found": "unknown",
+          "status": "not_assessable",
+          "reason": "官方最新2026法說bytes遭Incapsula攔截，無法完整評估Q4是否有具名營運事件；不可把未取得原件寫成沒有事件。"
+        },
+        "dated": {
+          "value": false,
+          "checked": false,
+          "found": "unknown",
+          "status": "not_assessable",
+          "reason": "現有官方動態頁與歷史簡報未提供可稽核的2026-10至12日期；最新官方原件不完整，故日期不可評估。"
+        },
+        "profitLink": {
+          "value": false,
+          "checked": false,
+          "found": "unknown",
+          "status": "not_assessable",
+          "reason": "沒有可封存的最新2026原件可檢查Q4數量、認列月份、毛利率或EPS橋；不得把長期擴產背景當獲利橋。"
+        }
+      },
+      "adversarial_check": "1519：因最新官方原件未取得，event/dated/profitLink 均 not_assessable，不能把false解讀為已證明不存在。",
+      "previous_conclusion": "最新可取得的官方法說是2025-12-12(Fri)。其中3B廠寫明預計2026年投產，台中擴建廠預計2027年第二季投產；這是營運背景，不是已定的Q4事件。沒有給出2026Q4具體日期、增量金額或量化獲利橋，因此三項催化均為false。2026Q4 coverage incomplete。"
+    },
+    {
+      "ticker": "2404",
+      "name": "漢唐",
+      "as_of": "2026-09-20(Sun)",
+      "q4_catalyst": {
+        "event": false,
+        "dated": false,
+        "profitLink": false
+      },
+      "operational_background": "2026-06-11(Thu)法說內容揭露截至5月底未認列在手合約約1,939億元、預計2026年內認列逾50%，及美國營收約五成目標；沒有Q4月份、日期、毛利率或EPS橋，僅是背景。",
+      "conclusion": "event：完整讀完25/25頁；法說的在手合約與AI晶圓廠需求是背景，未明載2026Q4具名新事件。；dated：完整原件未見2026-10、11、12具名事件日期；2026年1–5月累計合約及全年認列逾50%不是Q4日期。；profitLink：完整原件沒有Q4月份認列金額、毛利率或EPS橋；全年方向性認列預期不能建立Q4 profitLink。",
+      "q4_event_search": {
+        "searched_scope": [
+          "漢唐官方115年法說會頁",
+          "漢唐官方投資人專區與重大訊息入口",
+          "TDCC IR法說會及活動清單（查核至2026-09-20(Sun)）"
+        ],
+        "result": "完整讀完官方法說25/25頁後，未找到2026-10至12已公告的具名新合約、產能啟用、客戶里程碑或事件日期。1–5月累計在手合約與2026全年認列逾50%是全年/累計背景，不是Q4事件；未建立Q4 profitLink。",
+        "next_checkpoints": [
+          {
+            "window": "2026-10",
+            "check": "回查Q3營收與公司是否公告新法說／合約；月營收本身不算催化。"
+          },
+          {
+            "window": "2026-11",
+            "check": "取得Q3官方財報後，對照工程合約轉收入、營益率及歸母EPS。"
+          },
+          {
+            "window": "2026-12",
+            "check": "查公司是否給出年末未認列合約與2027認列節奏；沒有日期與金額則不建立Q4事件。"
+          }
+        ]
+      },
+      "profit_transmission_audit": "最新官方法說簡報可支持未認列合約與2026年內認列的方向性背景；但未拆出Q4月份、毛利率或每股獲利，因此不能建立Q4 profitLink。",
+      "official_sources": [
+        {
+          "id": "uisco-2026-conference",
+          "title": "漢唐官方115年法說會公告頁",
+          "url": "https://www.uisco.com.tw/115introduction.htm",
+          "retrieved_at": "2026-09-20(Sun)",
+          "sha256": "df936a15d9d1006bf32bec4993e1cee8ff8db5eeae4a669baced6f6e8e4da98b",
+          "evidence": "頁面顯示真實發生日期2026-06-11(Thu)、法說日期2026-06-11(Thu)，摘要僅為說明財務及業務相關資訊；未列2026Q4活動。 本次未封存頁面bytes；hash來源狀態已明列於hash_status/hash_source。",
+          "bytes_archived": true,
+          "hash_status": "sha256_of_archived_file",
+          "hash_source": "local_file",
+          "local_file": "raw/uisco-2026-conference.html"
+        },
+        {
+          "id": "uisco-investor-index",
+          "title": "漢唐官方投資人專區入口",
+          "url": "https://www.uisco.com.tw/left.htm",
+          "retrieved_at": "2026-09-20(Sun)",
+          "sha256": "cf4ffb55715dc2708cd87d6b15d2cdf6208fb000a0dfa6d2c3007e07833f229f",
+          "evidence": "官方入口提供2026法說會頁、財務報告及重大訊息入口；本稽核沿入口查找，未見Q4已定日期。 本次未封存頁面bytes；hash來源狀態已明列於hash_status/hash_source。",
+          "bytes_archived": true,
+          "hash_status": "sha256_of_archived_file",
+          "hash_source": "local_file",
+          "local_file": "raw/uisco-investor-index.html"
+        },
+        {
+          "id": "uisco-2026-presentation",
+          "title": "漢唐2026-06-11(Thu)法人說明會中文簡報",
+          "url": "https://mopsov.twse.com.tw/nas/STR/240420260611M001.pdf",
+          "retrieved_at": "2026-09-20(Sun)",
+          "sha256": "33c4eb73bfe487046b57d79dd992c1a21b35dcb2fe4047ef767db9684d19f069",
+          "local_file": "raw/2404-uisco-20260611.pdf",
+          "evidence": "官方原件逐頁讀完25/25頁；PDF page 19（raw/2404-uisco-20260611.fulltext.txt）揭露115年1–5月接單合約NTD 67,414,390仟元、累計營收NTD 37,613,140仟元、截至5月底已簽約未認列NTD 193,937,271仟元；PDF page 22說明2026年初主要客戶陸續啟動多座晶圓廠投資。這支持營運方向，但未拆出Q4月份、毛利率或EPS。",
+          "bytes_archived": true,
+          "hash_status": "sha256_of_archived_file",
+          "hash_source": "local_file"
+        }
+      ],
+      "selection_effect": "none",
+      "q4_qualifying": false,
+      "coverage": {
+        "status": "complete",
+        "official_presentation_pages": "25/25",
+        "method": "PyMuPDF fitz逐頁文字抽取，頁碼標記保留於raw/2404-uisco-20260611.fulltext.txt；非CMap零命中捷徑",
+        "raw_pdf": "raw/2404-uisco-20260611.pdf",
+        "fulltext_bytes": true
+      },
+      "catalyst_reasons": {
+        "event": {
+          "value": false,
+          "checked": true,
+          "found": false,
+          "status": "assessed",
+          "reason": "完整讀完25/25頁；法說的在手合約與AI晶圓廠需求是背景，未明載2026Q4具名新事件。"
+        },
+        "dated": {
+          "value": false,
+          "checked": true,
+          "found": false,
+          "status": "assessed",
+          "reason": "完整原件未見2026-10、11、12具名事件日期；2026年1–5月累計合約及全年認列逾50%不是Q4日期。"
+        },
+        "profitLink": {
+          "value": false,
+          "checked": true,
+          "found": false,
+          "status": "assessed",
+          "reason": "完整原件沒有Q4月份認列金額、毛利率或EPS橋；全年方向性認列預期不能建立Q4 profitLink。"
+        }
+      },
+      "adversarial_check": "2404：逐頁讀完官方法說後，沒有原文明載2026Q4事件、日期與量化獲利橋；候選文字均只屬Q3/H2/全年或既有營運背景，因此三項不得為true。",
+      "scope_boundary": "2026年1–5月接單與全年認列逾50%是累計/全年口徑，沒有Q4月份分配；不把全年展望當2026Q4事件。",
+      "previous_conclusion": "官方2026-06-11(Thu)法說揭露截至5月底未認列在手合約約1,939億元、預計2026年內認列逾50%，並稱美國營收占比目標約五成；這是重要營運背景，但沒有把認列切到Q4具體日期、金額或利潤率，故三項催化均為false。"
+    },
+    {
+      "ticker": "2327",
+      "name": "國巨",
+      "as_of": "2026-09-20(Sun)",
+      "q4_catalyst": {
+        "event": false,
+        "dated": false,
+        "profitLink": false
+      },
+      "operational_background": "2026-07-29(Wed)法說方向性提到AI需求、Q3產能利用率逾九成預期及成本反映；這些是Q3／一般展望，沒有Q4具名事件、日期、量價與獲利橋。",
+      "conclusion": "event：完整讀完14/14頁；Q3利用率、下半年需求與成本反映是方向性背景，未明載2026Q4具名事件。；dated：完整原件未見2026-10、11、12的調價、客戶、產能或量產日期；9月法說活動不挪入Q4。；profitLink：完整原件未提供Q4量價、認列月份、毛利率或EPS增量橋；一般成本轉嫁條件不足以成立Q4 profitLink。",
+      "q4_event_search": {
+        "searched_scope": [
+          "TDCC IR官方法說會及活動清單（國巨近期活動）",
+          "國巨2026Q2官方法說影音／簡報入口",
+          "2026Q2 MOPS官方合併財務報告"
+        ],
+        "result": "完整讀完官方法說14/14頁後，未找到2026-10至12具名客戶、產品調價、產能或法說日期。Q3利用率、下半年需求與成本反映是方向性背景，不建立Q4 profitLink。",
+        "next_checkpoints": [
+          {
+            "window": "2026-10",
+            "check": "回查Q3法說後公司對被動元件需求、稼動率與價格的明確說法；不把Q3會議日期挪成Q4。"
+          },
+          {
+            "window": "2026-11",
+            "check": "取得Q3官方財報，核對毛利率、營益率、EPS與產品／區域營收。"
+          },
+          {
+            "window": "2026-12",
+            "check": "回查是否有公司公告的調價或產品組合事件，並要求能落到營收、毛利或EPS。"
+          }
+        ]
+      },
+      "profit_transmission_audit": "官方2026-07-29(Wed)法說可支持AI需求、稼動率提升與成本反映的方向性背景；但未給出Q4量價與日期，因此不能建立Q4 profitLink。",
+      "official_sources": [
+        {
+          "id": "tdcc-events",
+          "title": "TDCC公司投資人關係整合平台／法說會及活動",
+          "url": "https://irplatform.tdcc.com.tw/ir/event/list?lang=zh&max=20&offset=19",
+          "retrieved_at": "2026-09-20(Sun)",
+          "sha256": "4f34b507d7b5ef4bb5061012e479fbf23f0def3d229c07588f6da273db486ead",
+          "evidence": "官方清單列有國巨2026-09-21(Mon)、2026-09-22(Tue)法說活動；截至查核日未列2026-10至2026-12國巨活動。 本次未封存頁面bytes；hash來源狀態已明列於hash_status/hash_source。",
+          "bytes_archived": true,
+          "hash_status": "sha256_of_archived_file",
+          "hash_source": "local_file",
+          "local_file": "raw/tdcc-events.html"
+        },
+        {
+          "id": "yageo-q2-financial",
+          "title": "國巨2026年第2季MOPS官方合併財務報告",
+          "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=2327&SYEAR=2026&SSEASON=2&REPORT_ID=C",
+          "retrieved_at": "2026-09-20(Sun)",
+          "sha256": "fea50a6c9637e387c11d1c20ef492a34ae1f003fb1e09cad7a2423507ef6278c",
+          "evidence": "官方財報作為已發生獲利基線；本件不把Q2數字外推成Q4事件或Q4獲利承諾。 本次未封存頁面bytes；hash來源狀態已明列於hash_status/hash_source。",
+          "bytes_archived": true,
+          "hash_status": "sha256_of_archived_file",
+          "hash_source": "local_file",
+          "local_file": "raw/yageo-q2-financial.html"
+        },
+        {
+          "id": "yageo-q2-webpro",
+          "title": "TWSE WebPro國巨2026-07-29(Wed)法說影音頁",
+          "url": "https://webpro.twse.com.tw/WebPortal/vod/101/419839506FCC-D1255665-8F1B-11F1-AB80/?categoryId=148",
+          "retrieved_at": "2026-09-20(Sun)",
+          "sha256": null,
+          "evidence": "官方頁確認2026-07-29(Wed)Q2法說已發生；日期在Q4之前，不能當作Q4催化。 本次未封存頁面bytes；hash來源狀態已明列於hash_status/hash_source。",
+          "bytes_archived": false,
+          "hash_status": "not_archived",
+          "hash_source": "no reproducible bytes archived; URL/evidence only"
+        },
+        {
+          "id": "yageo-2026-presentation",
+          "title": "國巨2026-07-29(Wed)法人說明會簡報",
+          "url": "https://mopsov.twse.com.tw/nas/STR/232720260729M001.pdf",
+          "retrieved_at": "2026-09-20(Sun)",
+          "sha256": "02493b37a4b3a4e09738ed1fc89685a10ccf245ae4c594324281b0dc0febd510",
+          "local_file": "raw/2327-yageo-20260729.pdf",
+          "evidence": "官方原件逐頁讀完14/14頁；PDF page 7（raw/2327-yageo-20260729.fulltext.txt）寫各區域與通路成長、客戶對下半年展望正向；PDF pages 5–8及圖表為Q2/下半年方向，未明載2026Q4日期、量價事件或獲利橋。",
+          "bytes_archived": true,
+          "hash_status": "sha256_of_archived_file",
+          "hash_source": "local_file"
+        }
+      ],
+      "selection_effect": "none",
+      "q4_qualifying": false,
+      "coverage": {
+        "status": "complete",
+        "official_presentation_pages": "14/14",
+        "method": "PyMuPDF fitz逐頁文字抽取，頁碼標記保留於raw/2327-yageo-20260729.fulltext.txt；非CMap零命中捷徑",
+        "raw_pdf": "raw/2327-yageo-20260729.pdf",
+        "fulltext_bytes": true
+      },
+      "catalyst_reasons": {
+        "event": {
+          "value": false,
+          "checked": true,
+          "found": false,
+          "status": "assessed",
+          "reason": "完整讀完14/14頁；Q3利用率、下半年需求與成本反映是方向性背景，未明載2026Q4具名事件。"
+        },
+        "dated": {
+          "value": false,
+          "checked": true,
+          "found": false,
+          "status": "assessed",
+          "reason": "完整原件未見2026-10、11、12的調價、客戶、產能或量產日期；9月法說活動不挪入Q4。"
+        },
+        "profitLink": {
+          "value": false,
+          "checked": true,
+          "found": false,
+          "status": "assessed",
+          "reason": "完整原件未提供Q4量價、認列月份、毛利率或EPS增量橋；一般成本轉嫁條件不足以成立Q4 profitLink。"
+        }
+      },
+      "adversarial_check": "2327：逐頁讀完官方法說後，沒有原文明載2026Q4事件、日期與量化獲利橋；候選文字均只屬Q3/H2/全年或既有營運背景，因此三項不得為true。",
+      "previous_conclusion": "最新官方2026-07-29(Wed)法說揭露AI需求、Q3產能利用率預期逾九成、原物料上漲時適度反映成本；這是Q3／一般展望背景，沒有Q4具體日期、量價承諾或獲利橋，因此三項催化均為false。"
+    },
+    {
+      "ticker": "3491",
+      "name": "昇達科",
+      "as_of": "2026-09-20(Sun)",
+      "q4_catalyst": {
+        "event": false,
+        "dated": false,
+        "profitLink": false
+      },
+      "operational_background": "2026-08-28(Fri)簡報列2026H1低軌衛星營收占比77%、下半年成長展望、客戶認證與產能可維持至2028；簡報沒有2026Q4具名客戶、發射／出貨日期、數量或認列金額。",
+      "conclusion": "event：完整讀完14/14頁；衛星客戶數量、認證與產能是既有營運背景，未明載2026Q4新事件。；dated：完整原件未見2026-10、11、12客戶認證、發射、量產或出貨日期；H2成長不能替代Q4日期。；profitLink：完整原件未提供Q4特定客戶認列金額、出貨量、毛利率或EPS橋；既有關係延續不等於Q4 profitLink。",
+      "q4_event_search": {
+        "searched_scope": [
+          "昇達科官方法人說明會頁",
+          "TDCC官方公司基本資料與活動入口",
+          "2026Q2 MOPS官方合併財務報告"
+        ],
+        "result": "完整讀完官方簡報14/14頁後，未找到2026-10至12已定日期的法說、客戶認證、衛星發射或量產公告。既有客戶關係、H2成長與產能是未定日背景，不建立Q4 profitLink。",
+        "next_checkpoints": [
+          {
+            "window": "2026-10",
+            "check": "回查公司是否公告Q3法說或客戶／產品里程碑；需有日期及具名事件。"
+          },
+          {
+            "window": "2026-11",
+            "check": "取得Q3官方財報，核對低軌產品營收占比、毛利率與歸母EPS。"
+          },
+          {
+            "window": "2026-12",
+            "check": "回查出貨／認證／量產是否有可對應金額與認列期間；否則不建立profitLink。"
+          }
+        ]
+      },
+      "profit_transmission_audit": "2026-08-28(Fri)官方簡報提供H1低軌營收占比、下半年成長展望、客戶認證與產能資訊，但未給出Q4單一客戶日期、出貨量或認列金額，因此只作背景，不能建立Q4 profitLink。",
+      "official_sources": [
+        {
+          "id": "umt-conferences",
+          "title": "昇達科官方法人說明會",
+          "url": "https://www.umt-tw.com/tw/institutional_investors.php",
+          "retrieved_at": "2026-09-20(Sun)",
+          "sha256": "23c09c963810b9d1f99f2fc8394ff1860c836ce552aac7fad53b9b3ac0fcdcc7",
+          "evidence": "頁面列示2026-08-28(Fri)富邦企業日、2026-08-06(Thu)受邀法人說明會及更早活動；未列2026-10至2026-12活動。 本次未封存頁面bytes；hash來源狀態已明列於hash_status/hash_source。",
+          "bytes_archived": true,
+          "hash_status": "sha256_of_archived_file",
+          "hash_source": "local_file",
+          "local_file": "raw/umt-conferences.html"
+        },
+        {
+          "id": "umt-q2-financial",
+          "title": "昇達科2026年第2季MOPS官方合併財務報告",
+          "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=3491&SYEAR=2026&SSEASON=2&REPORT_ID=C",
+          "retrieved_at": "2026-09-20(Sun)",
+          "sha256": "c2c5b8531435447ef30a62a24fafd1825a2083daf330488749e102327409757b",
+          "evidence": "官方財報只作已發生獲利基線；本稽核未從財報建立Q4特定事件或日期。 本次未封存頁面bytes；hash來源狀態已明列於hash_status/hash_source。",
+          "bytes_archived": true,
+          "hash_status": "sha256_of_archived_file",
+          "hash_source": "local_file",
+          "local_file": "raw/umt-q2-financial.html"
+        },
+        {
+          "id": "umt-2026-08-28-presentation",
+          "title": "昇達科2026-08-28(Fri)富邦企業日簡報",
+          "url": "https://www.umt-tw.com/upload/Investors/(3491)_2026_0828.pdf",
+          "retrieved_at": "2026-09-20(Sun)",
+          "sha256": "d6ad5e322bebc13e10d08e65df084367eb535792f912d3ff6a6ce16faaedd11f",
+          "local_file": "raw/3491-umt-20260828.pdf",
+          "evidence": "官方原件逐頁讀完14/14頁；PDF page 5（raw/3491-umt-20260828.fulltext.txt）列2026H1低軌衛星營收占比77%；PDF page 11列S客戶下一代衛星5K+/年、A客戶尚有2900餘顆／下世代4500顆及多家新客戶開發認證；PDF page 13列產能可維持至2028。這些是營運背景，沒有Q4日期或單一客戶認列金額。",
+          "bytes_archived": true,
+          "hash_status": "sha256_of_archived_file",
+          "hash_source": "local_file"
+        }
+      ],
+      "selection_effect": "none",
+      "q4_qualifying": false,
+      "coverage": {
+        "status": "complete",
+        "official_presentation_pages": "14/14",
+        "method": "PyMuPDF fitz逐頁文字抽取，頁碼標記保留於raw/3491-umt-20260828.fulltext.txt；非CMap零命中捷徑",
+        "raw_pdf": "raw/3491-umt-20260828.pdf",
+        "fulltext_bytes": true
+      },
+      "catalyst_reasons": {
+        "event": {
+          "value": false,
+          "checked": true,
+          "found": false,
+          "status": "assessed",
+          "reason": "完整讀完14/14頁；衛星客戶數量、認證與產能是既有營運背景，未明載2026Q4新事件。"
+        },
+        "dated": {
+          "value": false,
+          "checked": true,
+          "found": false,
+          "status": "assessed",
+          "reason": "完整原件未見2026-10、11、12客戶認證、發射、量產或出貨日期；H2成長不能替代Q4日期。"
+        },
+        "profitLink": {
+          "value": false,
+          "checked": true,
+          "found": false,
+          "status": "assessed",
+          "reason": "完整原件未提供Q4特定客戶認列金額、出貨量、毛利率或EPS橋；既有關係延續不等於Q4 profitLink。"
+        }
+      },
+      "adversarial_check": "3491：逐頁讀完官方法說後，沒有原文明載2026Q4事件、日期與量化獲利橋；候選文字均只屬Q3/H2/全年或既有營運背景，因此三項不得為true。",
+      "continuity_note": "S、A、AS、F客戶機會與既有供應關係是持續性營運背景；未揭露新的Q4客戶取得、合約、發射或認列日期，不計為Q4事件。",
+      "previous_conclusion": "最新官方2026-08-28(Fri)簡報顯示2026H1低軌衛星占營收77%、客戶調整造成Q2出貨未如預期但相關因素已排除、下半年成長可期，且台灣／越南產能擴充足以支應未來三年；這是營運背景，沒有單一客戶、發射或出貨日期、數量與認列金額，因此三項催化均為false。"
+    }
+  ],
+  "coverage_policy": {
+    "fulltext_rule": "漢唐、國巨、昇達科最新官方簡報逐頁讀畢；保存PDF與PyMuPDF逐頁文字副本，頁碼標記保留。1519官方最新簡報bytes遭Incapsula攔截，coverage incomplete。",
+    "q4_boundary": "只認2026-10-01(Thu)至2026-12-31(Thu)具名事件、明確日期及可核對Q4獲利橋；Q3、H2、2026全年、2027及例行財報/月營收不挪入Q4。",
+    "self_adversarial_rule": "每項event、dated、profitLink分開判斷；沒有Q4原文明載就不得寫true。"
+  }
+}
