@@ -1,0 +1,16 @@
+{
+  "method": "Root opened English official PDF p7 rendered PNG and compared each legend color with each quarter column",
+  "source_pdf": "303720260729E001.pdf",
+  "image": "english-p7.png",
+  "source_sha256": "69840c6f7ae1550b1e159b9421efefd1675857e79459ce396cb6a8f8b031e4fa",
+  "verified_2Q26_percent": {
+    "ABF": 52,
+    "BT": 9,
+    "HDI": 27,
+    "PCB": 9,
+    "FPC": 2,
+    "Other": 1
+  },
+  "three_quarter_rows_match_research_json": true,
+  "fresh_official_downloads_match_archives": 3
+}

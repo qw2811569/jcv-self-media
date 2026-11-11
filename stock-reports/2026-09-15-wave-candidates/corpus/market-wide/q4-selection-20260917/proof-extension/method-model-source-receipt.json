@@ -1,0 +1,91 @@
+{
+  "as_of": "2026-09-17(Thu)",
+  "scope": "independent input-anchor audit; frozen model snapshots identified by hashes, no source model modified",
+  "files": [
+    {
+      "path": "../wistron-forward-model.json",
+      "sha256": "5256b241f55094c6a441b8b5220d9178834d75559d10269d06534e3b7e22aa17",
+      "bytes": 17242
+    },
+    {
+      "path": "../winbond-common-window.json",
+      "sha256": "b4d6d8fc8fbeba4fefe32c58232785a7b121fb39c2938e804f9406484f77b07b",
+      "bytes": 21984
+    },
+    {
+      "path": "../cooling-common-window.json",
+      "sha256": "e2ea9958d939428cc412412929954f3ade1dc3d452a575a7429ca231a9e445a8",
+      "bytes": 23260
+    },
+    {
+      "path": "../iteq-common-window.json",
+      "sha256": "5bded72278d31c86f3c36c832a79952ae3557466a789d2d99a6c84f0cae31dfe",
+      "bytes": 18031
+    },
+    {
+      "path": "../optical-common-window.json",
+      "sha256": "1680a4247d590cd278fc35ab25322f5d8dd1bc7eab70484370e58aed85a0a8d6",
+      "bytes": 21050
+    },
+    {
+      "path": "../tuc-forward-model.json",
+      "sha256": "14ff6947eb7b728b982a34836d09f3f213ffd50182a375ac540bc4ec69ce384b",
+      "bytes": 9531
+    },
+    {
+      "path": "../asic-common-window.json",
+      "sha256": "608d4257a8dfe4f9baac06823157415bbb532a115b53de366acdb14b56b01027",
+      "bytes": 52065
+    },
+    {
+      "path": "../wistron-forward-model.md",
+      "sha256": "64e2d13489aa2267fa05256106f8023f9397861e54e172b85a79f57a181aabb4",
+      "bytes": 14099
+    },
+    {
+      "path": "../winbond-common-window.md",
+      "sha256": "263e9db455dfa3afcedf5c7496dc311f545721414b39263f0cce532376e43afb",
+      "bytes": 11685
+    },
+    {
+      "path": "../cooling-common-window.md",
+      "sha256": "f3f692a50973abf023c3325f40f978c5a04b4159d570e80a195f633bd2f852b1",
+      "bytes": 14790
+    },
+    {
+      "path": "../iteq-common-window.md",
+      "sha256": "b112687e2efc32f8121234ba478feb68e6480c2fe2b43a82b3e2ef43b0f83844",
+      "bytes": 12380
+    },
+    {
+      "path": "../optical-common-window.md",
+      "sha256": "1b4838ffbb7a247a872fb084e1266449045a7157ad7cc03f37488a733c85d850",
+      "bytes": 12464
+    },
+    {
+      "path": "../tuc-forward-model.md",
+      "sha256": "535c8a80e495750a88bb6c370c9e1f9de9c2ca70bc9b5d8cdd4bf86666d4879e",
+      "bytes": 10814
+    },
+    {
+      "path": "../asic-common-window.md",
+      "sha256": "1d802fd435ab8b9c3d41aa3a2fff64eb0266a9015abf56d458788a038cbbbb21",
+      "bytes": 37789
+    },
+    {
+      "path": "../selection-comparison.json",
+      "sha256": "090a84e73a94b13c980a913b358ddc67a2ed8733ea2ca7f55c62e3dd35d7a7ca",
+      "bytes": 3743
+    },
+    {
+      "path": "../selection-decision.md",
+      "sha256": "947b3ecc53c16132dcc5a60ced2bfe5175d03d3401aea6aca003a7b7287a2369",
+      "bytes": 6938
+    },
+    {
+      "path": "root-evidence.md",
+      "sha256": "a7bb0332093725a55eb5c3c315d9a7b9f6e9496a99d3f8919abe25d1035adba9",
+      "bytes": 5095
+    }
+  ]
+}

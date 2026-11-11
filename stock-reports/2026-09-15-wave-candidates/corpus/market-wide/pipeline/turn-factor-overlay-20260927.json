@@ -1,0 +1,29 @@
+{
+  "as_of": "2026-09-27(Sun)",
+  "market_as_of": "2026-09-15(Tue)",
+  "price_date": "2026-09-18(Fri)",
+  "scope": "20方向的轉因子重判；估值價格仍以既有2026-09-18(Fri)版為準",
+  "definition": "轉＝產品、客戶、用途或商業模式改變公司原本的營收組合與本業獲利引擎。1須有公司原件支持新引擎已實質改變收入與本業獲利；0.5有具體新方向但新引擎獲利未驗；0只有舊業務景氣、缺貨、漲價、訂單、財報改善或未證轉向。市場是否已重估另由價格與估值檢查，不拿漲幅反證轉。",
+  "cases": [
+    {"code":"1303","level":1,"reason":"電子材料營收占比與本業營益同步改變；南亞科權益法收益分開計","basis":"南亞2026H1法說（2026-09-10上傳）第11–12頁與R89研究","source_additions":["https://www.npc.com.tw/npcfile/public/report/premat/20260910134353986.pdf#page=11","https://www.npc.com.tw/npcfile/public/report/premat/20260910134353986.pdf#page=12","docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r89-nanya/factor-evidence-review.md"]},
+    {"code":"6213","level":0.5,"reason":"低損耗材料升級已見，量產與獲利占比未拆","basis":"聯茂公司IR與R18矩陣"},
+    {"code":"3231","level":0.5,"reason":"整櫃新平台交付有展望，新業務利潤尚未拆分","basis":"緯創展望模型與R90原件"},
+    {"code":"2345","level":0.5,"reason":"800G新品交貨已見，系統整合占比與利潤橋未拆","basis":"智邦Q2原件與R90來源"},
+    {"code":"3017","level":0.5,"reason":"液冷新需求有具體展望，液冷獲利占比未拆","basis":"奇鋐8/12簡報與共同比較窗口"},
+    {"code":"6781","level":0.5,"reason":"BBU已有出貨，新業務占比與單組獲利未量化","basis":"AES-KY Q2原件與R90來源"},
+    {"code":"1560","level":0.5,"reason":"產品線升級與擴產已見，產品別獲利橋未拆","basis":"中砂8/11公司簡報"},
+    {"code":"3037","level":0.5,"reason":"高階AI產品組合有線索，Q2獲利含大量業外，缺本業橋","basis":"R18研究整理之2026-07-29法說與Q2業外數字"},
+    {"code":"6446","level":0.5,"reason":"ET新適應症核准已見，新增銷售及獲利尚未驗收","basis":"藥華藥公司核准公告"},
+    {"code":"3661","level":0.5,"reason":"先進製程收入占比升高，量產統包持續利潤未證","basis":"世芯Q2公司稿與R18矩陣"},
+    {"code":"3491","level":0.5,"reason":"併購切入AI RF有方向，併表與一次性項目干擾獲利","basis":"昇達科R18原件與財報"},
+    {"code":"2344","level":0,"reason":"現有證據主要是既有記憶體產品供需與報價變動","basis":"華邦電共同比較窗口與TrendForce 2026-09-14供需資料"},
+    {"code":"6442","level":0,"reason":"光被動產品交貨屬既有業務，未證利潤引擎轉移","basis":"光聖公司產品資料與R90來源"},
+    {"code":"1519","level":0,"reason":"電網訂單交付屬既有重電業務","basis":"R18矩陣與中央社2026-06-12管理層訪談"},
+    {"code":"2330","level":0,"reason":"先進封裝原有業務需求，未見新獲利引擎證據","basis":"R90既有審查"},
+    {"code":"2404","level":0,"reason":"在手廠務訂單未形成新業務結構證據","basis":"R90既有審查"},
+    {"code":"2327","level":0,"reason":"品項升級未落到新引擎收入與利潤實績","basis":"R90既有審查"},
+    {"code":"2883","level":0,"reason":"未見新的獲利結構已成形","basis":"R90既有審查"},
+    {"code":"3029","level":0,"reason":"新產品與新客戶的獲利引擎證據未見","basis":"R90既有審查"},
+    {"code":"6782","level":0,"reason":"新產品與新客戶的獲利引擎證據未見","basis":"R90既有審查"}
+  ]
+}

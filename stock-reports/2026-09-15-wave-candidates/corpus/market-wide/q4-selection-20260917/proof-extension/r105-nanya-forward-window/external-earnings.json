@@ -1,0 +1,51 @@
+{
+  "status": "EXTERNAL_ANNUAL_SCENARIOS_NOT_SAME_WINDOW_MODEL",
+  "information_cutoff": "2026-09-18(Fri)",
+  "research_date": "2026-09-21(Mon)",
+  "company": {
+    "code": "1303",
+    "name": "南亞"
+  },
+  "price": {
+    "date": "2026-09-18(Fri)",
+    "close": 238,
+    "source": "../r92-nanya-forward/1303-observed-inputs.json"
+  },
+  "estimates": [
+    {
+      "id": "jpm-ustv",
+      "source_file": "ustv-20260903.html",
+      "published": "2026-09-03(Thu)",
+      "broker": "摩根大通",
+      "source_tier": "媒體引述具名券商；未取得券商原報",
+      "eps_2026": 13.38,
+      "eps_2027": 24.18,
+      "target": 350,
+      "target_deadline": null,
+      "reported_pe": null,
+      "corroborating_media": "4gtv-20260916.html",
+      "source_sha256": "1530ebbbce695784fecc87123bd85430a79dc9d0072eda939f5893013282b374"
+    },
+    {
+      "id": "unnamed-ctimes",
+      "source_file": "nstock-20260917.html",
+      "published": "2026-09-17(Thu)",
+      "broker": null,
+      "source_tier": "時報新聞轉載；券商未具名",
+      "eps_2026": 13.37,
+      "eps_2027": 17.47,
+      "target": 290,
+      "target_deadline": null,
+      "reported_pe": null,
+      "source_sha256": "b2c34fdc1ad90f6b4f1575f737f3a4d74c5d6af9ac973bc0c5e56b15a002434a"
+    }
+  ],
+  "scope_correction": "Earlier reviewed two articles did not disclose EPS; newly located articles disclose annual EPS. Does not retroactively alter their contents.",
+  "limitations": [
+    "Two articles about JPM do not constitute two independent broker forecasts",
+    "Anonymous broker may overlap named broker; not counted as an additional distinct institution",
+    "Target/EPS is an arithmetic ratio, not evidence of broker valuation method",
+    "Annual earnings period is not a price-arrival deadline",
+    "No same-window acceptance or score change"
+  ]
+}

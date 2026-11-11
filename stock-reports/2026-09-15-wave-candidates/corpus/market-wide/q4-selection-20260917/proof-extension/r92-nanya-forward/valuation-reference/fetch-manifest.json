@@ -1,0 +1,38 @@
+[
+  {
+    "file": "twse-20260918.json",
+    "url": "https://www.twse.com.tw/exchangeReport/BWIBBU_d?response=json&date=20260918&selectType=ALL",
+    "sha256": "47f5b976b90b42fae2e170fb9f70b0478a85393ed07b5edab8035b846bfeacf7",
+    "bytes": 66109
+  },
+  {
+    "file": "ltn-20260824.html",
+    "url": "https://ec.ltn.com.tw/article/breakingnews/5550037",
+    "sha256": "572653ca986cfc0e2adccfcd0edb797a60bf05b29da79176dc2b4a9a5a16a06a",
+    "bytes": 136978
+  },
+  {
+    "file": "ftnn-576266.html",
+    "url": "https://www.ftnn.com.tw/news/576266",
+    "sha256": "6fef2ee5db024e66d00068123f2048c1bffd73e13f2e3ba5b694adf260d1c457",
+    "bytes": 38267
+  },
+  {
+    "file": "yahoo-020650069.html",
+    "url": "https://tw.stock.yahoo.com/news/%E5%8D%97%E4%BA%9E-ai-etf-%E8%A8%98%E6%86%B6%E9%AB%94-%E8%BC%89%E6%9D%BF-020650069.html",
+    "sha256": "1b16f8d067fe416ee284c12a9ee3caa13a8842098f623d0d38ad7c2c280df0e0",
+    "bytes": 460308
+  },
+  {
+    "file": "ltn-20260909.html",
+    "url": "https://ec.ltn.com.tw/article/breakingnews/5567797",
+    "sha256": "ad13f39c906059836d7df271d13fe1551ee190ddc965d310145ecd1778621554",
+    "bytes": 136463
+  },
+  {
+    "file": "udn-jpm-20260902.html",
+    "url": "https://money.udn.com/money/amp/story/5607/9730560",
+    "sha256": "bde478085196c616f2fa48e4c874b2a47fb8db2e1a1fd41427f1db3d8e7671d5",
+    "bytes": 38365
+  }
+]

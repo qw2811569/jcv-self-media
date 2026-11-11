@@ -1,0 +1,106 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-09-20(Sun)",
+  "primary_archives": [
+    {
+      "date": "2026-05-27",
+      "market": "TWSE",
+      "url": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?date=20260527&type=ALLBUT0999&response=json",
+      "returned_date": "20260527",
+      "archive_path": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r71-sources/twse-mi-20260527.json.gz",
+      "raw_bytes": 246900,
+      "raw_sha256": "cb60f66a728c188c27c042349e6eec9202cef8027b5c16b8880142a7a92540a1",
+      "gzip_bytes": 70126,
+      "gzip_sha256": "82dba654f694add58faf37b898987587fde2bd9bf480a782d2cb969088d8d534"
+    },
+    {
+      "date": "2026-05-27",
+      "market": "TPEx",
+      "url": "https://www.tpex.org.tw/www/zh-tw/afterTrading/dailyQuotes?date=2026%2F05%2F27&response=json",
+      "returned_date": "20260527",
+      "archive_path": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r71-sources/tpex-dailyquotes-20260527.json.gz",
+      "raw_bytes": 1589001,
+      "raw_sha256": "d20d9657e53d82ca0b78e238d0a2cbd33926f60f43f3d898f9ae90065fdb94f4",
+      "gzip_bytes": 353135,
+      "gzip_sha256": "917ddf87c80cef13359fcd622c09f473921e46aae2954884d944827800ff2be9"
+    },
+    {
+      "date": "2026-05-28",
+      "market": "TWSE",
+      "url": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?date=20260528&type=ALLBUT0999&response=json",
+      "returned_date": "20260528",
+      "archive_path": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r71-sources/twse-mi-20260528.json.gz",
+      "raw_bytes": 247370,
+      "raw_sha256": "7bf0d77db429fb4f9018d7883bd34a7a7f67499170ce3bae19f60da445a8d4c3",
+      "gzip_bytes": 70310,
+      "gzip_sha256": "236a8b36d1a0fc54516fc25bdba35de747c6b751ba859b4aea40a0230b19f480"
+    },
+    {
+      "date": "2026-05-28",
+      "market": "TPEx",
+      "url": "https://www.tpex.org.tw/www/zh-tw/afterTrading/dailyQuotes?date=2026%2F05%2F28&response=json",
+      "returned_date": "20260528",
+      "archive_path": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r71-sources/tpex-dailyquotes-20260528.json.gz",
+      "raw_bytes": 1594919,
+      "raw_sha256": "1cfa68b4735ced0fe4135570054a3ba7a248611e6cd26b078c28a46e8f4d80e9",
+      "gzip_bytes": 354531,
+      "gzip_sha256": "c08ea8a9017cb0e3c62fc31806a26a314be8413bed75b983babefb93d7d4e1c2"
+    }
+  ],
+  "secondary_crosscheck_note": "同一交易所的不同官方端點；不是獨立機構第二源。",
+  "secondary_crosscheck_path": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r71-sources/individual-monthly-crosscheck.json",
+  "end_date_primary_extract": {
+    "date": "2026-09-18(Fri)",
+    "result": "8/8 matched",
+    "rows": [
+      {
+        "code": "2376",
+        "market": "TWSE",
+        "close": 356.0,
+        "path": "docs/self-media/podcast/.cache/official/mi_20260918.json"
+      },
+      {
+        "code": "3231",
+        "market": "TWSE",
+        "close": 186.5,
+        "path": "docs/self-media/podcast/.cache/official/mi_20260918.json"
+      },
+      {
+        "code": "8086",
+        "market": "TPEx",
+        "close": 111.0,
+        "path": "docs/self-media/podcast/.cache/official/tpexq_20260918.json"
+      },
+      {
+        "code": "2356",
+        "market": "TWSE",
+        "close": 61.7,
+        "path": "docs/self-media/podcast/.cache/official/mi_20260918.json"
+      },
+      {
+        "code": "3324",
+        "market": "TPEx",
+        "close": 1480.0,
+        "path": "docs/self-media/podcast/.cache/official/tpexq_20260918.json"
+      },
+      {
+        "code": "8210",
+        "market": "TWSE",
+        "close": 902.0,
+        "path": "docs/self-media/podcast/.cache/official/mi_20260918.json"
+      },
+      {
+        "code": "2451",
+        "market": "TWSE",
+        "close": 283.0,
+        "path": "docs/self-media/podcast/.cache/official/mi_20260918.json"
+      },
+      {
+        "code": "6446",
+        "market": "TWSE",
+        "close": 1180.0,
+        "path": "docs/self-media/podcast/.cache/official/mi_20260918.json"
+      }
+    ]
+  }
+}

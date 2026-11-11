@@ -1,0 +1,14 @@
+{
+  "source": "../r94-operating-inputs/3491/raw/3491-2026q2-mops.html",
+  "sha256": "c2c5b8531435447ef30a62a24fafd1825a2083daf330488749e102327409757b",
+  "encoding": "big5",
+  "context": "2026Q2 financial report; policy note on group scope",
+  "board_decision": "2026-07-15(Wed)",
+  "ownership_confirmation_by": "2026-08-12(Wed)",
+  "purchase_price_twd_thousand": 1489650,
+  "acquired_pct": 41.66,
+  "before_pct": 9.66,
+  "after_pct": 51.32,
+  "exact_control_date_established": false,
+  "post_acquisition_giopin_profit_established": false
+}

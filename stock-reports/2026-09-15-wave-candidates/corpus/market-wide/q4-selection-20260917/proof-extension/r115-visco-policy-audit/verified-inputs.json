@@ -1,0 +1,16 @@
+{
+  "status": "SOURCE_HASH_AND_FORMULA_VERIFIED_PENDING_METHOD_REVIEW",
+  "source": "../r73-visco-bridge.json",
+  "source_sha256": "2f91ba3a44e26e48bd6b11763903f146730ad8b96f89148023d0e9c134625a0f",
+  "h1_actual_eps": 8.45,
+  "external_fy2026_eps": 18.78,
+  "external_fy2027_eps": 23.68,
+  "assumed_h1_share_2027": 0.4499467518636847,
+  "conditional_four_quarter_eps": 20.984739084132055,
+  "research_pe": 12.5,
+  "conditional_price": 262.3092385516507,
+  "reference_price": 240,
+  "reference_date": "2026-09-18(Fri)",
+  "upside_pct": 9.295516063187792,
+  "ranking_adoption": false
+}

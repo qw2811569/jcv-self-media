@@ -1,0 +1,667 @@
+[
+  {
+    "file": "raw/1513-adjusted.json",
+    "sha256": "b2604c28d9cc79fc06c223c386ee22671fc3a76fc805a52264127f9bbc1a51dd",
+    "bytes": 15666
+  },
+  {
+    "file": "raw/1513-dividend.json",
+    "sha256": "dd9235ac5a61f96581f20fb927c2a6a59ba85f36cc342c5e5369edf21396d779",
+    "bytes": 822
+  },
+  {
+    "file": "raw/1513-price.json",
+    "sha256": "8a6bbc46ec7b6b55c013e96a9b3c18be710d16ffe22eba615ddb1a0a8d5eb3ea",
+    "bytes": 15057
+  },
+  {
+    "file": "raw/1514-adjusted.json",
+    "sha256": "338c51012f43dd74196e0f6d745eb149bb6321c651b1b79af095113654e81eab",
+    "bytes": 15961
+  },
+  {
+    "file": "raw/1514-dividend.json",
+    "sha256": "d1c6251e03b43646536af4ee69cfa02eef540fff0a47d6fb9f0e1b42967188f7",
+    "bytes": 841
+  },
+  {
+    "file": "raw/1514-price.json",
+    "sha256": "c523c18f8ce3374ac7bd60c890e38c8498c2fc40002f610a9016bd2f3b85bc26",
+    "bytes": 14965
+  },
+  {
+    "file": "raw/1519-adjusted.json",
+    "sha256": "dd4510a5a4ff53112e745b12fee376e08bcfe4f90eeaa9ef874565b19b8f9d19",
+    "bytes": 16210
+  },
+  {
+    "file": "raw/1519-dividend.json",
+    "sha256": "0efad74e87a1f96d4ae351d2ebcb17bc0dbcd8f6881f22827981c7d78df4d8a1",
+    "bytes": 833
+  },
+  {
+    "file": "raw/1519-price.json",
+    "sha256": "6570d665e350e5f839b1adce2b59262ebe3a9817200e715a99dff5c0547d1f73",
+    "bytes": 15114
+  },
+  {
+    "file": "raw/2327-adjusted.json",
+    "sha256": "b053fa1bb879f96e576aa921151e256f3e60d2ff1c26def7aee919c41987c671",
+    "bytes": 15668
+  },
+  {
+    "file": "raw/2327-dividend.json",
+    "sha256": "de87f9872741a8b56d70fdff97b02651f1963c82feb889453ab929e9d4030556",
+    "bytes": 842
+  },
+  {
+    "file": "raw/2327-price.json",
+    "sha256": "f959152abd4a64ad7a83eb6a3e43cb862767f8beb9554c4f4b95a530d9dff3ae",
+    "bytes": 15443
+  },
+  {
+    "file": "raw/2330-adjusted.json",
+    "sha256": "c8fd113f91dd46f72090ffcc102e451dceb5d33851be1f892b159f6df8953903",
+    "bytes": 15908
+  },
+  {
+    "file": "raw/2330-dividend.json",
+    "sha256": "5fd3a26c050ce8755c653b8ac1b3764a25ec596c8216af082e2188787a13d9bc",
+    "bytes": 1633
+  },
+  {
+    "file": "raw/2330-price.json",
+    "sha256": "38581c9223e8138572192d0a7e3f82bc411c4807c12db3f17ba458f95e40d313",
+    "bytes": 15727
+  },
+  {
+    "file": "raw/2337-adjusted.json",
+    "sha256": "686474e3d4693c3e99901b66875ca1ad696b34f2623d1d903c4229f233cb24da",
+    "bytes": 15293
+  },
+  {
+    "file": "raw/2337-dividend.json",
+    "sha256": "0dc2481864598a0ea9889563d3927b73ec57be5645f05aa051c0cf9e488f7b92",
+    "bytes": 45
+  },
+  {
+    "file": "raw/2337-price.json",
+    "sha256": "686474e3d4693c3e99901b66875ca1ad696b34f2623d1d903c4229f233cb24da",
+    "bytes": 15293
+  },
+  {
+    "file": "raw/2344-adjusted.json",
+    "sha256": "ddb677e5959aae92e2b14f3fb38d821c99ca0d1b8253978754eec5ca8e13399b",
+    "bytes": 15434
+  },
+  {
+    "file": "raw/2344-dividend.json",
+    "sha256": "e0fb4e8a1a80205cef0660f34d283b6259877d85c8b7a3159f0c2acc7f9f284a",
+    "bytes": 835
+  },
+  {
+    "file": "raw/2344-flow.json",
+    "sha256": "f9b77c9c57e00425135c9ab96b05038e80fb1ec7b5ea3bbe21d3b292bff2c907",
+    "bytes": 16240
+  },
+  {
+    "file": "raw/2344-holding.json",
+    "sha256": "bcbdda69a1891fe33fee00390a14eab2b5838989b62b7978c6f3306674090025",
+    "bytes": 13796
+  },
+  {
+    "file": "raw/2344-official-tdcc-history.json",
+    "sha256": "14c1725976674291fb789056b366988457186f91564bd24b06d2bd9ec65293e4",
+    "bytes": 4342
+  },
+  {
+    "file": "raw/2344-price.json",
+    "sha256": "ddb677e5959aae92e2b14f3fb38d821c99ca0d1b8253978754eec5ca8e13399b",
+    "bytes": 15434
+  },
+  {
+    "file": "raw/2382-adjusted.json",
+    "sha256": "304e248971e4b195ecbcfc1bec1fe0d04968130dd06ca1d2e4c20ae8163da392",
+    "bytes": 16001
+  },
+  {
+    "file": "raw/2382-dividend.json",
+    "sha256": "c688c3730990c99968351a042e2eb1425a559ec0041e2e985261b26924470e18",
+    "bytes": 836
+  },
+  {
+    "file": "raw/2382-price.json",
+    "sha256": "f26c0b4e2c780a2217edccdd4c4c4b0e0a4bf77415194e70401e22d2c0deb105",
+    "bytes": 15251
+  },
+  {
+    "file": "raw/2383-adjusted.json",
+    "sha256": "8819dfa48d09352d2f80e1e2929f3f59a4935f8a16282b9a5d7abbd2f3486950",
+    "bytes": 17026
+  },
+  {
+    "file": "raw/2383-dividend.json",
+    "sha256": "6b8ef49172d9fcc52e7b52a08aa75e63dd3b290c78b4325c2005d6aeac7ec80c",
+    "bytes": 823
+  },
+  {
+    "file": "raw/2383-price.json",
+    "sha256": "4be99e014d1a54becabb62273076187c5095eaa542a71238d79073931efc1dbb",
+    "bytes": 15599
+  },
+  {
+    "file": "raw/2404-adjusted.json",
+    "sha256": "64f360a3fba31b231e0ea623786de92fb44b7eb0bdb846735bfde5e425fc282f",
+    "bytes": 16165
+  },
+  {
+    "file": "raw/2404-dividend.json",
+    "sha256": "8f55aaf59a2eb8e0b140fddbcfdb039277a1ffae91eab3f5866c4e9537f9ea74",
+    "bytes": 823
+  },
+  {
+    "file": "raw/2404-price.json",
+    "sha256": "597a72b0f3a83b464bd9725e37b309d7f9292e4992c7141639a531babc888f0c",
+    "bytes": 15434
+  },
+  {
+    "file": "raw/2408-adjusted.json",
+    "sha256": "a78c904cd3b7046fe76b21dc2c5b0d98d6cb61f1fa89d4aaaaa1bc8b574b4dfc",
+    "bytes": 16028
+  },
+  {
+    "file": "raw/2408-dividend.json",
+    "sha256": "25eb854418522b2eb29bdedea7f9704e8ee1391940cf773bb97cb4811061046a",
+    "bytes": 830
+  },
+  {
+    "file": "raw/2408-flow.json",
+    "sha256": "5ab6af46957f5b8d06c0f9dacc21a40669288fdf45742958ad5bac045ac8e9d7",
+    "bytes": 16207
+  },
+  {
+    "file": "raw/2408-holding.json",
+    "sha256": "1815cf90999ac33dabadb658f8af11ce90a6f80b0ceef8d79179827bd1fc63ad",
+    "bytes": 13758
+  },
+  {
+    "file": "raw/2408-official-tdcc-history.json",
+    "sha256": "aec33d2685fe9e5c4f4f70487a3c6b84f544615aef7e504d74df52076827d641",
+    "bytes": 4324
+  },
+  {
+    "file": "raw/2408-price.json",
+    "sha256": "25a230e396fcf14c284776e570be490f471d238e6420bb56f2c3659eede4fd87",
+    "bytes": 15412
+  },
+  {
+    "file": "raw/2472-adjusted.json",
+    "sha256": "29a2db5b2cb3df7e548b826a1b218ae2ceacd2ef0f32e5317f8432f67630ee64",
+    "bytes": 16476
+  },
+  {
+    "file": "raw/2472-dividend.json",
+    "sha256": "df9c2d4e6ab06def28c2d2785474cbead8483766db929e5ee3436125be94f1e2",
+    "bytes": 822
+  },
+  {
+    "file": "raw/2472-flow.json",
+    "sha256": "b7518b09f43308400a0c453a9d885e2e6c7009b99ee4516fae585d7a2a35bd63",
+    "bytes": 15690
+  },
+  {
+    "file": "raw/2472-holding.json",
+    "sha256": "a1ebbb04ce20a47a24c9c6474ec280026153accaec37a3a37de45cbb3458a7d0",
+    "bytes": 13552
+  },
+  {
+    "file": "raw/2472-official-tdcc-history.json",
+    "sha256": "0d6fc4cb7e03a6dec8acc872bb6c6695c59103ffcb70d010d2ccf6ac3b860e98",
+    "bytes": 4264
+  },
+  {
+    "file": "raw/2472-price.json",
+    "sha256": "792b817847d4a3d9df6952a53c89ebe59faadd39bab122d9b3c57acd84e81511",
+    "bytes": 15122
+  },
+  {
+    "file": "raw/2492-adjusted.json",
+    "sha256": "2b358baa9e41be47e582a5d6b3fee42314f2062cada12379fa83f48a55cc9a38",
+    "bytes": 15890
+  },
+  {
+    "file": "raw/2492-dividend.json",
+    "sha256": "b7fc8622a3872873e3682b55eadb3ac2018e5f50c1aefa04c8690fddeec56563",
+    "bytes": 829
+  },
+  {
+    "file": "raw/2492-price.json",
+    "sha256": "24ea8c5bfa6ad8bd523de07acb11643cdcf850c216ab97b787ae94320d932be9",
+    "bytes": 15222
+  },
+  {
+    "file": "raw/3017-adjusted.json",
+    "sha256": "985b84d109811e66378c7dd8631c5ae1fe5a6f77369fbf71b9a1e186546681eb",
+    "bytes": 16953
+  },
+  {
+    "file": "raw/3017-dividend.json",
+    "sha256": "34a12f27447a27897c38b271b0e1c3072889ac77e311400392588a50cc11a7b1",
+    "bytes": 837
+  },
+  {
+    "file": "raw/3017-flow.json",
+    "sha256": "0df8ff149915e83a89e16f45c07f74c0c9efe47502dacb3e290362d122f3a522",
+    "bytes": 15993
+  },
+  {
+    "file": "raw/3017-holding.json",
+    "sha256": "38b8f9940c6cdf3923056dd130f54fdfae1afcd2b99b03206cefc8cd4eb24003",
+    "bytes": 13636
+  },
+  {
+    "file": "raw/3017-official-tdcc-history.json",
+    "sha256": "7105a3716a00beed5c16f0a08e102f00c5bd43d6a39782f3b280dfba73d80175",
+    "bytes": 4290
+  },
+  {
+    "file": "raw/3017-price.json",
+    "sha256": "dbc10fb900decaa670e22cf7f21685bde4d11a7eb7b9f6464b98041b7e6f2eb4",
+    "bytes": 15594
+  },
+  {
+    "file": "raw/3037-adjusted.json",
+    "sha256": "fd21fb20adff96755a1625865a352de9fb42773e9c07307dd6c43e78ad0bfc46",
+    "bytes": 16007
+  },
+  {
+    "file": "raw/3037-dividend.json",
+    "sha256": "e34e5866cad95126748c086ca4a61839c675aaa3b5b61e671ce00b1195acbdd6",
+    "bytes": 830
+  },
+  {
+    "file": "raw/3037-price.json",
+    "sha256": "8f2a1860fe24b98b37cd56f1816553843a051cb002a509263e1543a3a59d419f",
+    "bytes": 15441
+  },
+  {
+    "file": "raw/3081-adjusted.json",
+    "sha256": "62b6b330c5c585ebfaa1f20366986a5a3c74ba8a05c6d2e71f0fa7ef90d2b5ee",
+    "bytes": 16237
+  },
+  {
+    "file": "raw/3081-dividend.json",
+    "sha256": "882c260c12ced48a6e7fcdc538e1ac4bd98d2d819741e5f0d7d069fd48b270e2",
+    "bytes": 831
+  },
+  {
+    "file": "raw/3081-price.json",
+    "sha256": "154fb024e2307a6b5b742f83fbae4d2f673995b2512a30af397b1e911963466a",
+    "bytes": 15553
+  },
+  {
+    "file": "raw/3163-adjusted.json",
+    "sha256": "93b9f21ce4c4ad052b3718e6b9bd46375d0c7c78cd94f0dbe54348fd516296ee",
+    "bytes": 16101
+  },
+  {
+    "file": "raw/3163-dividend.json",
+    "sha256": "3e51abb3a0392847af75f6deb63c50bba931813964ff8697f93d3e0b17207380",
+    "bytes": 833
+  },
+  {
+    "file": "raw/3163-price.json",
+    "sha256": "0c1e0cd9c0224ccf52f24676bded490028f13441fa198509cf59014fc33aa809",
+    "bytes": 15162
+  },
+  {
+    "file": "raw/3189-adjusted.json",
+    "sha256": "0bb2aa9b204c0dda7e04b423c0f261b5ce1a75e5a116a3c8ad91486071e6de1a",
+    "bytes": 15823
+  },
+  {
+    "file": "raw/3189-dividend.json",
+    "sha256": "132db87d6d4c4fe1a143da1fbcee91164a54e2fcf2023bf96f86b39fd040c382",
+    "bytes": 1619
+  },
+  {
+    "file": "raw/3189-price.json",
+    "sha256": "5cbfe6f461adfbd663f2f583cae5fa34008d67262ef55f8b71ab912d97e7901c",
+    "bytes": 15286
+  },
+  {
+    "file": "raw/3231-adjusted.json",
+    "sha256": "52f8ba994f043f49533eb5fc49575018b3fa1de80a7e47da7dc6d6128d8fd1a2",
+    "bytes": 15912
+  },
+  {
+    "file": "raw/3231-dividend.json",
+    "sha256": "8cb4f7ca0df1625d38b6e92ee5a1214f92e545f0088387e83e0d51c34ac1d6e1",
+    "bytes": 830
+  },
+  {
+    "file": "raw/3231-price.json",
+    "sha256": "abab634b8906f2fb9806aeceac9a42d8f003fd8d96dee19d22da995729a1186f",
+    "bytes": 15288
+  },
+  {
+    "file": "raw/3324-adjusted.json",
+    "sha256": "b3830bc6cf078eb93d0c7a389d8b9d998003633deeab0b1f44a6802c9897a1f4",
+    "bytes": 15574
+  },
+  {
+    "file": "raw/3324-dividend.json",
+    "sha256": "9577c3fc55f03c8c78c34e0612202c316847e5e30a5dfea3d179bb4228a6fc45",
+    "bytes": 829
+  },
+  {
+    "file": "raw/3324-flow.json",
+    "sha256": "342808cfea496c16a30914bd27c690a179d3ac37a43d3bb7a6e442aa8d702587",
+    "bytes": 15767
+  },
+  {
+    "file": "raw/3324-holding.json",
+    "sha256": "5fa3d7f3ed20edd0e82b269910e85c91b11a9db8527054ff742398ac4e314fe0",
+    "bytes": 13517
+  },
+  {
+    "file": "raw/3324-official-tdcc-history.json",
+    "sha256": "0ee2b774c8cffcaf95e4b90f1b4fab598258ee3137aadc92717513cc1c8c7619",
+    "bytes": 4254
+  },
+  {
+    "file": "raw/3324-price.json",
+    "sha256": "4510082d4440eddd1b6a6e3b249852c8a86dd210248b4c59d5535bf41465ffd0",
+    "bytes": 15362
+  },
+  {
+    "file": "raw/3583-adjusted.json",
+    "sha256": "ed8643123e9d82507ff39a115f79aee7f5ea1f0c2d1239698d7e574fb7bd421b",
+    "bytes": 16048
+  },
+  {
+    "file": "raw/3583-dividend.json",
+    "sha256": "77f8855399a615c94b14ab2431fedbfcef7fd257748031630c2338420c642382",
+    "bytes": 828
+  },
+  {
+    "file": "raw/3583-price.json",
+    "sha256": "29b5289ad92334bac2e030351b0046ed88cb0c4e97ca101f75f9aba4f26c2685",
+    "bytes": 15057
+  },
+  {
+    "file": "raw/3653-adjusted.json",
+    "sha256": "1610410861e07b47c2d7055924a29e190eb01a705389b9acad98688e6dddb50a",
+    "bytes": 16353
+  },
+  {
+    "file": "raw/3653-dividend.json",
+    "sha256": "c5c682386be141fa4c4b11c694dcaf45b3b32db26f8e562783aa14a4a963775c",
+    "bytes": 830
+  },
+  {
+    "file": "raw/3653-flow.json",
+    "sha256": "09e911f9c6eb30eac1c2f91b501edcdb1e41ce9c34c87ca82d170848eab7e49f",
+    "bytes": 15880
+  },
+  {
+    "file": "raw/3653-holding.json",
+    "sha256": "2dac648c8b28c6593efd565626cb8962948ba759dc03818f5457e8f1e0f277ba",
+    "bytes": 13532
+  },
+  {
+    "file": "raw/3653-official-tdcc-history.json",
+    "sha256": "db14a1ef715513eefc77896570665e59fe6c9cedf28b8925e95c58e06c94df06",
+    "bytes": 4256
+  },
+  {
+    "file": "raw/3653-price.json",
+    "sha256": "0651cafa2280b767da22b80882f5d5f61bbd4e0d8003e00f4c7b0e6405671381",
+    "bytes": 15510
+  },
+  {
+    "file": "raw/3711-adjusted.json",
+    "sha256": "7b073f26401f9194d2d37fa37f0e003ef0ab7ad463ac59c1c58e5b508405ac5c",
+    "bytes": 15893
+  },
+  {
+    "file": "raw/3711-dividend.json",
+    "sha256": "9859dbe24c14eefb2d20f78cc17ed5b0cd8cc23b205c9bf6e4f275f9fdacdadb",
+    "bytes": 830
+  },
+  {
+    "file": "raw/3711-price.json",
+    "sha256": "4ccf81fcf0ee2af1ae048ce8a13d06604014e0bc39497baff39dce9e934873f1",
+    "bytes": 15333
+  },
+  {
+    "file": "raw/5536-adjusted.json",
+    "sha256": "eb49067831d5cd8e03f1011bec0b62707865ebc8ba0bf6328e82c1c81d7a165e",
+    "bytes": 15822
+  },
+  {
+    "file": "raw/5536-dividend.json",
+    "sha256": "1b1be7415549e31c7bec2f2d7c89e6a6ac755332139032b75cff2c4a409036d2",
+    "bytes": 1626
+  },
+  {
+    "file": "raw/5536-price.json",
+    "sha256": "26a37631c1d171e50b0aeba18cf7222e9c5b7ecb9fdcdb7457045241c422b649",
+    "bytes": 15249
+  },
+  {
+    "file": "raw/6196-adjusted.json",
+    "sha256": "8ac141d6785c4aed0d51a96488986913f6a277403e7328e57df873bbb45a497b",
+    "bytes": 15436
+  },
+  {
+    "file": "raw/6196-dividend.json",
+    "sha256": "737f825c44d403dc1ec2a58224262f31f6a681b2ca2b53a5f397e058e8468eae",
+    "bytes": 829
+  },
+  {
+    "file": "raw/6196-price.json",
+    "sha256": "f67610c30a838552ebef78f92239db7ffe9906d41dd29e10aef49f75c07247f5",
+    "bytes": 15065
+  },
+  {
+    "file": "raw/6213-adjusted.json",
+    "sha256": "f9884efe7dbb38650dd6317a33ce32c8568874158a5f9c6110828880902222d5",
+    "bytes": 15707
+  },
+  {
+    "file": "raw/6213-dividend.json",
+    "sha256": "a0f4bf75e42d60dafd55ac90d6d00cd8f6eb0788ae72cd202c07e85bd3174833",
+    "bytes": 829
+  },
+  {
+    "file": "raw/6213-flow.json",
+    "sha256": "9ec6406248cba2c179d6605a2c033d93c6dcd6324aa6b59a53ff2cec503c696d",
+    "bytes": 15956
+  },
+  {
+    "file": "raw/6213-holding.json",
+    "sha256": "c51d1fd5844ed6fd760f137afaf7a941af99a93b56eff152b3ced1854d5e9d89",
+    "bytes": 13612
+  },
+  {
+    "file": "raw/6213-official-tdcc-history.json",
+    "sha256": "5f725ebf69ad458fb02708d9a743c4d099b45aff1869df8b24f144dbc9e9dbd4",
+    "bytes": 4284
+  },
+  {
+    "file": "raw/6213-price.json",
+    "sha256": "c7100f3d52dac73406999df6a80e71f533dd30dc4bd1cc6873c4a5c726955ab9",
+    "bytes": 15258
+  },
+  {
+    "file": "raw/6274-adjusted.json",
+    "sha256": "d3d314ea57176f7192d76ec6b4579edc0dc39c29d2be89499917a0747718d956",
+    "bytes": 15556
+  },
+  {
+    "file": "raw/6274-dividend.json",
+    "sha256": "71f8abe9cb554ac062fb3116780e7311b20616dc71029001fc94e9b0e8e942eb",
+    "bytes": 827
+  },
+  {
+    "file": "raw/6274-flow.json",
+    "sha256": "577d5f849306ef2fadb8b27fddeaa37b12c1f1936b43d9e01ccfb8412eda9edf",
+    "bytes": 15991
+  },
+  {
+    "file": "raw/6274-holding.json",
+    "sha256": "9761b3b86cd7868e7bd761190f2265c86a01e07f61f9ec92b6ca576536da8b22",
+    "bytes": 13623
+  },
+  {
+    "file": "raw/6274-official-tdcc-history.json",
+    "sha256": "1e124ae10def312b5d0488d7202c4f95bc413b5a917280e83f79c0acefbf2668",
+    "bytes": 4286
+  },
+  {
+    "file": "raw/6274-price.json",
+    "sha256": "d3d314ea57176f7192d76ec6b4579edc0dc39c29d2be89499917a0747718d956",
+    "bytes": 15556
+  },
+  {
+    "file": "raw/6442-adjusted.json",
+    "sha256": "229cf08b708c8e5e0eda1c660c366c464dfd8cd715a3ca8b79029606fe1bdca5",
+    "bytes": 16221
+  },
+  {
+    "file": "raw/6442-dividend.json",
+    "sha256": "e3dd59ff11b12bfabb3e1eeeaff9adf05e0cb9e12ff3470b3f5b4916f5732092",
+    "bytes": 829
+  },
+  {
+    "file": "raw/6442-flow.json",
+    "sha256": "cbc593ec16ea6e1dc846b01761a56b1023af1d60df6ae8abeea36a1f321bf286",
+    "bytes": 15766
+  },
+  {
+    "file": "raw/6442-holding.json",
+    "sha256": "b68cf64ee59a76c960a9195f0618266478331a786ecb66b5a661b42ee603ce1b",
+    "bytes": 13506
+  },
+  {
+    "file": "raw/6442-official-tdcc-history.json",
+    "sha256": "fd22789124939568b07afef6c2883d5fc1d74782fd5cdadd438956acadc2f551",
+    "bytes": 4247
+  },
+  {
+    "file": "raw/6442-price.json",
+    "sha256": "ce2fb11326d59841d69bf998293cea08a3aa45ad0f9e350095e9ae586bac2fc9",
+    "bytes": 15483
+  },
+  {
+    "file": "raw/6669-adjusted.json",
+    "sha256": "183b36aef1d7e4a84a6906a9d941941cedd3bb3098f0267dd61bcc9b30f1142a",
+    "bytes": 17151
+  },
+  {
+    "file": "raw/6669-dividend.json",
+    "sha256": "7fc865e900097bb146986b9757715a8fb63d78e6dbdf2cb790478aae4641df26",
+    "bytes": 1606
+  },
+  {
+    "file": "raw/6669-price.json",
+    "sha256": "96c9624f74c0eda4c9858f907b041b4703b24c7455a5169e625ba941e653f08b",
+    "bytes": 15574
+  },
+  {
+    "file": "raw/8046-adjusted.json",
+    "sha256": "2cee8435e6aa9032eb87e270271aa77b91a8788b2168b52ca6b6f815688dee20",
+    "bytes": 15963
+  },
+  {
+    "file": "raw/8046-dividend.json",
+    "sha256": "c37a0eecaa7340b01ace02890104f819628326e0556a54fb0ad2f04c30a99efc",
+    "bytes": 822
+  },
+  {
+    "file": "raw/8046-price.json",
+    "sha256": "08cf72a75c13ea47c58ae2a15e4dbb3ff5397d2f2c8211516891d0d5935c48f0",
+    "bytes": 15550
+  },
+  {
+    "file": "raw/TAIEX-price.json",
+    "sha256": "d6508f991262974d546dcccff5ffbbfe609e79c6a98ce8a1967922560b8effc0",
+    "bytes": 16941
+  },
+  {
+    "file": "raw/TAIEX-totalreturn.json",
+    "sha256": "131d870d02f053d7b0fdc11c1516e7ea2e6e5be017a815b29663459c6d988bc5",
+    "bytes": 4900
+  },
+  {
+    "file": "raw/TPEx-price.json",
+    "sha256": "96c8202fa43a35e2e494549458283cef0c3e7ca14d0c7f0cf9152e8f53599dfc",
+    "bytes": 15968
+  },
+  {
+    "file": "raw/TPEx-totalreturn.json",
+    "sha256": "01db9efd5114dba6e69ed768a39cb565e03f3d83113181872fbe6cbb3325387f",
+    "bytes": 4612
+  },
+  {
+    "file": "raw/official-tdcc-latest.csv",
+    "sha256": "cbb1fefcf39e7f9c88298065340992913075bb2048273e5b58667aa61e45f048",
+    "bytes": 2363628
+  },
+  {
+    "file": "raw/official-tdcc.csv",
+    "sha256": "cbb1fefcf39e7f9c88298065340992913075bb2048273e5b58667aa61e45f048",
+    "bytes": 2363628
+  },
+  {
+    "file": "raw/official-tpex-end.json",
+    "sha256": "ad9efc08410bbeaba0595c852bb8bd8558c8eda40e2b5642312332dc73b65f83",
+    "bytes": 1699180
+  },
+  {
+    "file": "raw/official-tpex-institution-end.json",
+    "sha256": "c3c770b7e3140dd6cf9ea2cb2297afa11785adef1b1983f01fb025e510093d8f",
+    "bytes": 145602
+  },
+  {
+    "file": "raw/official-tpex-monthrev.json",
+    "sha256": "fdc91f53417130fab02b17669d6d92fa68fb266a68b0924f517e27fe7625190f",
+    "bytes": 496010
+  },
+  {
+    "file": "raw/official-tpex-start20.json",
+    "sha256": "c7f067651d5b46f98be37bbbb8d2075f1480c5b55d29b8e5e11e9338ed10e6e6",
+    "bytes": 1581296
+  },
+  {
+    "file": "raw/official-tpex-start60.json",
+    "sha256": "3df10cc7648a28a7fa156cb0a4dcc21215db8be183deb65989babf0d0e518747",
+    "bytes": 1520379
+  },
+  {
+    "file": "raw/official-twse-end.json",
+    "sha256": "3a85bf0941a184587dbc722a3bd4bd7140a09396541566a17923badf7784f147",
+    "bytes": 248197
+  },
+  {
+    "file": "raw/official-twse-institution-end.json",
+    "sha256": "1baec624c2c4912ae5329e98b60cca771bb07d947e8718545e4ab34a1cd0d247",
+    "bytes": 193867
+  },
+  {
+    "file": "raw/official-twse-monthrev.json",
+    "sha256": "0faa1c9be0b758dc80804a735aba66c787e0f29f4224778a4ce836f5e16a4d32",
+    "bytes": 598834
+  },
+  {
+    "file": "raw/official-twse-start20.json",
+    "sha256": "7f7928313fdabfb2251412fc86ff8b7ecb5505be96d1fde88b995f5f4cdec44e",
+    "bytes": 248747
+  },
+  {
+    "file": "raw/official-twse-start60.json",
+    "sha256": "5dd146cd2e750f00ffaeddb6d924c4abd7bb5c9ec1913bcd619142731e6cfaf1",
+    "bytes": 247226
+  }
+]

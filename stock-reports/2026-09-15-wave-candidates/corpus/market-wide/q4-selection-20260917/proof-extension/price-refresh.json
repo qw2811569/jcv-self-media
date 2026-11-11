@@ -1,0 +1,278 @@
+{
+  "as_of": "2026-09-16(Wed)",
+  "rows": [
+    {
+      "code": "3231",
+      "status": "saved",
+      "prices": [
+        {
+          "date": "2026-09-15(Tue)",
+          "close": 182.5,
+          "volume_shares": 21186201
+        },
+        {
+          "date": "2026-09-16(Wed)",
+          "close": 183.0,
+          "volume_shares": 32629615
+        }
+      ],
+      "receipt": {
+        "file": "raw/3231-prices.json",
+        "url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPrice&data_id=3231&start_date=2026-09-15&end_date=2026-09-16",
+        "sha256": "54b1529ae9f53125b2de6b12a18ae0d3120fc9aa3c5f0036217075356cbcf140"
+      }
+    },
+    {
+      "code": "2344",
+      "status": "saved",
+      "prices": [
+        {
+          "date": "2026-09-15(Tue)",
+          "close": 159.5,
+          "volume_shares": 71179694
+        },
+        {
+          "date": "2026-09-16(Wed)",
+          "close": 169.0,
+          "volume_shares": 83218538
+        }
+      ],
+      "receipt": {
+        "file": "raw/2344-prices.json",
+        "url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPrice&data_id=2344&start_date=2026-09-15&end_date=2026-09-16",
+        "sha256": "ab9dbe01e9ec933833ff3676eeaa505d4a9d0a737ce2743d477600e5daa8508b"
+      }
+    },
+    {
+      "code": "3017",
+      "status": "saved",
+      "prices": [
+        {
+          "date": "2026-09-15(Tue)",
+          "close": 3115.0,
+          "volume_shares": 3217593
+        },
+        {
+          "date": "2026-09-16(Wed)",
+          "close": 3175.0,
+          "volume_shares": 2744795
+        }
+      ],
+      "receipt": {
+        "file": "raw/3017-prices.json",
+        "url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPrice&data_id=3017&start_date=2026-09-15&end_date=2026-09-16",
+        "sha256": "990a31bcf6cd88ef5ca5efa3e13b367bfd3182ad471ea95f2ef296fe370968af"
+      }
+    },
+    {
+      "code": "6213",
+      "status": "saved",
+      "prices": [
+        {
+          "date": "2026-09-15(Tue)",
+          "close": 519.0,
+          "volume_shares": 11540383
+        },
+        {
+          "date": "2026-09-16(Wed)",
+          "close": 550.0,
+          "volume_shares": 21280091
+        }
+      ],
+      "receipt": {
+        "file": "raw/6213-prices.json",
+        "url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPrice&data_id=6213&start_date=2026-09-15&end_date=2026-09-16",
+        "sha256": "f24e2aa279d48b9babb59b8d16d01a9a7c7d31ef83562ed970f46d54a7dfa6f3"
+      }
+    },
+    {
+      "code": "6442",
+      "status": "saved",
+      "prices": [
+        {
+          "date": "2026-09-15(Tue)",
+          "close": 1510.0,
+          "volume_shares": 2407912
+        },
+        {
+          "date": "2026-09-16(Wed)",
+          "close": 1575.0,
+          "volume_shares": 2503186
+        }
+      ],
+      "receipt": {
+        "file": "raw/6442-prices.json",
+        "url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPrice&data_id=6442&start_date=2026-09-15&end_date=2026-09-16",
+        "sha256": "f701dd37f1990cba37e800e446d9ccb605e97cb4d10423cfce36e8680cc3b75d"
+      }
+    },
+    {
+      "code": "6274",
+      "status": "saved",
+      "prices": [
+        {
+          "date": "2026-09-15(Tue)",
+          "close": 1370.0,
+          "volume_shares": 6653166
+        },
+        {
+          "date": "2026-09-16(Wed)",
+          "close": 1415.0,
+          "volume_shares": 7140413
+        }
+      ],
+      "receipt": {
+        "file": "raw/6274-prices.json",
+        "url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPrice&data_id=6274&start_date=2026-09-15&end_date=2026-09-16",
+        "sha256": "6919ea17e4a728801b069f89287bd4e0399f7d0f198cf8dc1fc16b8404d74860"
+      }
+    },
+    {
+      "code": "3443",
+      "status": "saved",
+      "prices": [
+        {
+          "date": "2026-09-15(Tue)",
+          "close": 6035.0,
+          "volume_shares": 2199061
+        },
+        {
+          "date": "2026-09-16(Wed)",
+          "close": 6170.0,
+          "volume_shares": 1261412
+        }
+      ],
+      "receipt": {
+        "file": "raw/3443-prices.json",
+        "url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPrice&data_id=3443&start_date=2026-09-15&end_date=2026-09-16",
+        "sha256": "ea1d022dbd008bd060e277658f7ba53f618eb7a5ab5d245614efb0c23a64c6de"
+      }
+    },
+    {
+      "code": "2345",
+      "status": "saved",
+      "prices": [
+        {
+          "date": "2026-09-15(Tue)",
+          "close": 1840.0,
+          "volume_shares": 2272078
+        },
+        {
+          "date": "2026-09-16(Wed)",
+          "close": 1840.0,
+          "volume_shares": 3116998
+        }
+      ],
+      "receipt": {
+        "file": "raw/2345-prices.json",
+        "url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPrice&data_id=2345&start_date=2026-09-15&end_date=2026-09-16",
+        "sha256": "7663777cf06df763b73ebcdc8af190be1274816495367921134b65b007316679"
+      }
+    },
+    {
+      "code": "6781",
+      "status": "saved",
+      "prices": [
+        {
+          "date": "2026-09-15(Tue)",
+          "close": 982.0,
+          "volume_shares": 313842
+        },
+        {
+          "date": "2026-09-16(Wed)",
+          "close": 1005.0,
+          "volume_shares": 212301
+        }
+      ],
+      "receipt": {
+        "file": "raw/6781-prices.json",
+        "url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPrice&data_id=6781&start_date=2026-09-15&end_date=2026-09-16",
+        "sha256": "afa9150f06862887b2d681562f1371f08782823410e9570b8b116cd7197d0ee3"
+      }
+    },
+    {
+      "code": "1560",
+      "status": "saved",
+      "prices": [
+        {
+          "date": "2026-09-15(Tue)",
+          "close": 735.0,
+          "volume_shares": 702383
+        },
+        {
+          "date": "2026-09-16(Wed)",
+          "close": 741.0,
+          "volume_shares": 672723
+        }
+      ],
+      "receipt": {
+        "file": "raw/1560-prices.json",
+        "url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPrice&data_id=1560&start_date=2026-09-15&end_date=2026-09-16",
+        "sha256": "f75c81df5258605c8ca19ecd7a6acf805e7ef1db1a5f0d1115708a1ffa9d8a4b"
+      }
+    },
+    {
+      "code": "3211",
+      "status": "saved",
+      "prices": [
+        {
+          "date": "2026-09-15(Tue)",
+          "close": 361.0,
+          "volume_shares": 1922012
+        },
+        {
+          "date": "2026-09-16(Wed)",
+          "close": 370.0,
+          "volume_shares": 2633626
+        }
+      ],
+      "receipt": {
+        "file": "raw/3211-prices.json",
+        "url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPrice&data_id=3211&start_date=2026-09-15&end_date=2026-09-16",
+        "sha256": "f2b8e722e2cba38bd4e6b5c8e733972466be237ba4289977a3a33c5d83693784"
+      }
+    },
+    {
+      "code": "3491",
+      "status": "saved",
+      "prices": [
+        {
+          "date": "2026-09-15(Tue)",
+          "close": 1355.0,
+          "volume_shares": 695432
+        },
+        {
+          "date": "2026-09-16(Wed)",
+          "close": 1440.0,
+          "volume_shares": 1346490
+        }
+      ],
+      "receipt": {
+        "file": "raw/3491-prices.json",
+        "url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPrice&data_id=3491&start_date=2026-09-15&end_date=2026-09-16",
+        "sha256": "6fa800cf9de7cd20fccbd43da5d07a8be182ff88361e0ee0ebe53d56b8b7e92e"
+      }
+    },
+    {
+      "code": "6446",
+      "status": "saved",
+      "prices": [
+        {
+          "date": "2026-09-15(Tue)",
+          "close": 1205.0,
+          "volume_shares": 2315449
+        },
+        {
+          "date": "2026-09-16(Wed)",
+          "close": 1205.0,
+          "volume_shares": 2565604
+        }
+      ],
+      "receipt": {
+        "file": "raw/6446-prices.json",
+        "url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPrice&data_id=6446&start_date=2026-09-15&end_date=2026-09-16",
+        "sha256": "fa3202c552928fbb67c1c58efaa8b2d627de37c6056506aa21fa7304fb6c6bf4"
+      }
+    }
+  ]
+}

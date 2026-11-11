@@ -1,0 +1,167 @@
+{
+  "schema": "nanya-forward-investee-audit/1",
+  "subject": {
+    "stock_id": "6505",
+    "company": "台塑石化股份有限公司",
+    "parent_stock_id": "1303",
+    "parent_company": "南亞塑膠工業股份有限公司"
+  },
+  "as_of": "2026-09-18(Fri)",
+  "window": {
+    "start": "2026-07-01(Wed)",
+    "end": "2027-06-30(Wed)"
+  },
+  "status": "H1_FACTS_AND_NORMALIZATION_EVIDENCE_ONLY",
+  "unit_convention": "official financial tables are TWD thousand; derived amounts below are TWD 100 million (億元; divide by 100,000); EPS is TWD/share",
+  "sources": [
+    {
+      "id": "6505_q2_financial_report",
+      "kind": "official_mops_html",
+      "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=6505&SYEAR=2026&SSEASON=2&REPORT_ID=C",
+      "published": "2026-08-14(Fri)",
+      "data_period": "2026-01-01(Thu) to 2026-06-30(Tue), with Q2 2026-04-01(Wed) to 2026-06-30(Tue)",
+      "local_file": "raw/6505-2026q2-mops.html",
+      "sha256": "f05d5c054d1c6b96b2a303c367a285fcf82af65468994e1c83f3bb1c940dbfaf",
+      "location": "HTML XBRL table lines 4560-4789; balance sheet lines 4075-4079 and 4124-4128; review qualification lines 6187-6198",
+      "note": "Official MOPS original. Table itself states unit TWD thousand; this is not a self-tallied press release."
+    },
+    {
+      "id": "6505_q2_self_tallied_mirror",
+      "kind": "secondary_mirror_of_company_filing",
+      "url": "https://goodinfo.tw/tw/StockAnnounceDetail.asp?CLAIM_TIME=2026%2F07%2F09+14%3A30%3A55&STOCK_ID=6505&SUBJECT=%E5%85%AC%E5%91%8A%E6%9C%AC%E5%85%AC%E5%8F%B82026%E5%B9%B4%E7%AC%AC2%E5%AD%A3%E8%87%AA%E7%B5%90%E5%90%88%E4%BD%B5%E6%90%8D%E7%9B%8A",
+      "published": "2026-07-09(Thu) 14:30:55",
+      "local_file": "raw/6505-q2-goodinfo-web-capture.txt",
+      "sha256": "a505af7901785999cfb88e5c9ea3e780921d841ef5d62aa3727868a4a3e0e993",
+      "location": "captured paragraphs 3-5",
+      "note": "文字收據明確標為次級鏡像收據，不冒充原始HTML；金額與MOPS財報交叉核對。"
+    },
+    {
+      "id": "6505_q1_presentation",
+      "kind": "official_mops_presentation",
+      "url": "https://mopsov.twse.com.tw/nas/STR/650520260602M001.pdf",
+      "published": "2026-06-02(Tue)",
+      "data_period": "2026 Q1",
+      "local_file": "raw/6505-2026q1-presentation.pdf",
+      "sha256": "97c40f7ffd98b58bd653b4d21ebd00fc4026170a7dca1f6a5f01efbd3a6d93cf",
+      "location": "8-page PDF, 2026 Q1業績報告",
+      "note": "官方法說原件；查核用途限於Q1歷史基準與公司揭露的營運背景，未將圖表或未量化方向當作H2獲利承諾。"
+    },
+    {
+      "id": "1303_equity_method",
+      "kind": "existing_official_parent_report",
+      "url": "https://www.npc.com.tw/npcfile/public/report/finreport/20260814172944001.pdf",
+      "published": "2026-08-14(Fri)",
+      "local_file": "../../r89-nanya/2026h1.pdf (既有原件)",
+      "sha256": "e6841a45e67c30712ae0d811db3943131f1768ecf3f08d07eb3c3a6d79641cf2",
+      "location": "r89-nanya/research.json associates source: financial PDF page 68 (printed page 66)",
+      "note": "本研究只引用既有官方原件，不複製或改寫r89檔。"
+    }
+  ],
+  "official_h1_q2_facts": {
+    "2026H1": {
+      "revenue_twd_thousand": 344972366,
+      "gross_profit_twd_thousand": 52621196,
+      "operating_profit_twd_thousand": 47397227,
+      "nonoperating_total_twd_thousand": 4187977,
+      "pretax_twd_thousand": 51585204,
+      "net_income_twd_thousand": 41181868,
+      "eps_twd": 4.32,
+      "source_location": "MOPS HTML lines 4560-4565, 4584-4597, 4648-4653, 4744-4757, 4784-4789",
+      "revenue_twd_100million": 3449.72366,
+      "gross_profit_twd_100million": 526.21196,
+      "operating_profit_twd_100million": 473.97227,
+      "nonoperating_total_twd_100million": 41.87977,
+      "pretax_twd_100million": 515.85204,
+      "net_income_twd_100million": 411.81868,
+      "parent_net_income_twd_thousand": 41185628,
+      "parent_net_income_twd_100million": 411.85628,
+      "parent_net_income_source_location": "MOPS HTML lines 4906-4909 (ProfitLossAttributableToOwnersOfParent)"
+    },
+    "2026Q2": {
+      "revenue_twd_thousand": 182982929,
+      "gross_profit_twd_thousand": 25430290,
+      "operating_profit_twd_thousand": 22883270,
+      "nonoperating_total_twd_thousand": 3085743,
+      "pretax_twd_thousand": 25969013,
+      "net_income_twd_thousand": 20775258,
+      "eps_twd": 2.18,
+      "source_location": "MOPS HTML same rows, Q2 contextRef From20260401To20260630",
+      "revenue_twd_100million": 1829.82929,
+      "gross_profit_twd_100million": 254.3029,
+      "operating_profit_twd_100million": 228.8327,
+      "nonoperating_total_twd_100million": 30.85743,
+      "pretax_twd_100million": 259.69013,
+      "net_income_twd_100million": 207.75258,
+      "parent_net_income_twd_thousand": 20777897,
+      "parent_net_income_twd_100million": 207.77897,
+      "parent_net_income_source_location": "MOPS HTML lines 4906-4908 (Q2 contextRef From20260401To20260630)"
+    },
+    "balance_sheet_context": {
+      "inventory_2026_06_30_twd_thousand": 109211573,
+      "equity_method_investments_2026_06_30_twd_thousand": 38035341,
+      "source_location": "MOPS HTML lines 4075-4079 and 4124-4128",
+      "inventory_2026_06_30_twd_100million": 1092.11573,
+      "equity_method_investments_2026_06_30_twd_100million": 380.35341
+    },
+    "review_scope": "MOPS auditor qualification says certain investee reports were not reviewed; 6505 equity-method investment and share figures are listed at lines 6193-6198."
+  },
+  "inventory_and_one_off_evidence": {
+    "company_filing_mirror": [
+      {
+        "item": "2026Q2 inventory valuation loss",
+        "item_type": "quarter-end inventory valuation",
+        "source": "raw/6505-q2-goodinfo-web-capture.txt, paragraph 4",
+        "official_crosscheck": "same company filing summarized by MOPS/Goodinfo; MOPS financial statement gives reported earnings but not this press-release decomposition in the extracted table",
+        "amount_twd_100million": 32.3
+      },
+      {
+        "item": "2026Q1 inventory valuation recovery gain",
+        "item_type": "quarter-end inventory valuation",
+        "source": "raw/6505-q2-goodinfo-web-capture.txt, paragraph 4",
+        "amount_twd_100million": 3.8
+      },
+      {
+        "item": "Q2 adverse swing versus Q1",
+        "item_type": "comparison",
+        "source": "raw/6505-q2-goodinfo-web-capture.txt, paragraph 4",
+        "amount_twd_100million": 36.1
+      },
+      {
+        "item": "2026H1 inventory valuation loss",
+        "item_type": "half-year inventory valuation",
+        "source": "raw/6505-q2-goodinfo-web-capture.txt, paragraph 5",
+        "amount_twd_100million": 28.5
+      }
+    ],
+    "interpretation": "存貨評價受油價、原料價格與期末價格影響，不能視為固定季度毛利；H1 EPS 4.32 內含28.5億元存貨評價損失，Q2單季含32.3億元損失與Q1 3.8億元回升的36.1億元擺動。這足以否定把H1 EPS直接乘二作為常態化基準。"
+  },
+  "nanya_1303_bridge": {
+    "holding_percent_at_2026_06_30": 23.11,
+    "h1_2026_recognized_6505_equity_method_income_twd_thousand": 9517846,
+    "source_location": "existing r89-nanya/research.json associates.formosa_petrochemical; official parent report page 68 (printed page 66)",
+    "bridge_rule": "23.11%是期末持股資訊，不能直接乘6505 H1歸母淨利取代1303已認列數；需期間加權持股、被投資公司可供認列淨利、股利／會計調整與認列時點。",
+    "h1_2026_recognized_6505_equity_method_income_twd_100million": 95.17846
+  },
+  "forward_normalization": {
+    "answer_to_h1_annualization": "不成立。可用H1/H2方向性基準，但不得將4.32 EPS直接年化；庫存評價有明確季度反轉，且Q2營運受原油價格與供應地緣事件影響。",
+    "computable_method": [
+      "先以6505官方H1營業利益473.97227億元、稅前利益515.85204億元、歸母／合併淨利411.81868億元作歷史基準；另列Q2營業利益228.83270億元、EPS 2.18，不把Q2當常態季度。",
+      "建立庫存正常化欄：將每期公布的存貨評價損失／回升獨立列示，至少以H1 -28.5億元、Q1 +3.8億元、Q2 -32.3億元作實際觀察值；H2必須填入每季期末存貨評價，缺數時保留情境空白。",
+      "再按煉油、烯烴、公用事業的量、價差、利用率、燃料與維修拆分營業利益；把權益法、股利、匯率與稅率另列，不能把全部業外當一次性，也不能把全部業外固定年化。",
+      "1303端以已認列95.17846億元為歷史基準；未取得期間加權持股與6505 H2可供認列數前，不外推1303未來權益法收益。"
+    ],
+    "h2_direction": "已知方向是H2獲利對油品／輕油價差、煉油與烯烴利用率、存貨期末評價、FPCC DILIGENCE等權益法與股利收入敏感；資料截點前未取得可重算的6505 H2 EPS或完整量化公司指引，因此只列為方向，不宣稱H2獲利確定改善。",
+    "missing_inputs": [
+      "2026Q3/Q4與2027H1煉油、烯烴、公用事業利用率及維修／停爐時程",
+      "各季產品價格、原油／輕油成本、裂解價差與銷量",
+      "各季期末存貨成本與NRV／評價影響，及是否有反轉",
+      "6505權益法投資（含FPCC DILIGENCE）與股利的H2可供認列數",
+      "1303對6505期間加權持股、認列基礎與會計調整、稅率及NCI"
+    ]
+  },
+  "conclusion": {
+    "investee_contribution": "6505是1303已實際認列的重要權益法來源：2026H1認列95.17846億元；但這是歷史確認值，不等於H2/2027H1可直接年化的收益承諾。",
+    "normalization_conclusion": "可實算的第一步是把存貨評價從營運基準拆出，再重建量價差與利用率；現有資料尚不足以給出不帶情境的H2 EPS或1303 forward earnings。",
+    "decision": "保留作為1303 forward模型的歷史基準與缺口證據；不抬高假設、不補目標價、不改正式score/map。"
+  }
+}

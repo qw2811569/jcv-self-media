@@ -1,0 +1,21 @@
+{
+  "status": "PUBLISHED_ANNUAL_COMPARISON_ONLY",
+  "price_date": "2026-09-18(Fri)",
+  "code": "3491",
+  "rank_changed": false,
+  "vm_published": true,
+  "next_model_lead": {
+    "code": "3711",
+    "reason": "Existing quarterly EPS bridge; assess a sourced forward multiple without substituting annual EPS",
+    "search_leads": [
+      "https://news.cnyes.com/news/id/6598375",
+      "https://cmnews.com.tw/article/zhouzhehan-b6085f47-adf2-11f1-bc62-9ecdb6d924a0"
+    ],
+    "lead_status": "search results only, not adopted inputs"
+  },
+  "review_report": "claude-recheck.md",
+  "teaching_frozen": true,
+  "release_id": "7d8576535e80c067567a429840ab8ae237b334073b89d6a0fa2e761de6c06aeb",
+  "public_url": "https://34-80-207-76.sslip.io/invest-class/materials/market-observer.html#umt-annual-comparison",
+  "remaining": "same-window valuation adoption and broader U24/U25/U61 remain open"
+}

@@ -1,0 +1,48 @@
+{
+  "status": "PUBLISHED_RESEARCH_DISPLAY_ONLY",
+  "recorded_at": "2026-09-20T15:04:06.491427+00:00",
+  "release_id": "db8a014800061f4d98dd4b124eb0d5492a0f47ef15be6e89d4913750d5248245",
+  "url": "https://34-80-207-76.sslip.io/invest-class/materials/market-observer.html#nandian-quarter-bridge",
+  "changed_public_routes": [
+    "market_observer"
+  ],
+  "unchanged_public_routes": 11,
+  "frozen_teaching_files_unchanged": true,
+  "browser_widths": [
+    1280,
+    390
+  ],
+  "evidence": [
+    {
+      "path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-20-R97-map/single-asset-boundary.json",
+      "sha256": "a6fd21f1cd4808358b0e2dcb41abc149c297e6ac32762c71625af708820914a1"
+    },
+    {
+      "path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-20-R97-map/live-browser.json",
+      "sha256": "4cae1ba6a6d78d6936085a488eaeee85d01929e643933369c8aa92a4c60de4ee"
+    },
+    {
+      "path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-20-R97-map/remote-publish.json",
+      "sha256": "4dbdf0da4efb98055f5c5db82916537755de3f12a3e5012b90baa1c1e200f13c"
+    },
+    {
+      "path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-20-R97-map/local-boundary.json",
+      "sha256": "d67e609bd32d5da620a8d77966fc3053f4d9f513b8158f4e9428d451086485e8"
+    },
+    {
+      "path": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r97-nandian-quarter-bridge/final-signoff.md",
+      "sha256": "c73f8a86cd0e732a070136e0b9bf86c77b735e3fd73e3326c005c74f8a9cd88c"
+    },
+    {
+      "path": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r97-nandian-quarter-bridge/display-signoff.md",
+      "sha256": "e41ab29d77467a12c07604ef80f932c2aaf60c3ba4c6bbae77471661a7ab3bf5"
+    },
+    {
+      "path": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r97-nandian-quarter-bridge/coverage-approval.json",
+      "sha256": "0decdb5ce2e6791baf97ae4205c1272df3197c1fc490e495d392bc1389dfb9de"
+    }
+  ],
+  "scope": "南電三組條件估值研究展示；未變更評分、排名或正式入選。",
+  "historical_status_note": "README 與 root-verification 的等待文字屬發布前快照；本收據記錄後續發布完成，不改寫舊審核紀錄。",
+  "full_goal_complete": false
+}

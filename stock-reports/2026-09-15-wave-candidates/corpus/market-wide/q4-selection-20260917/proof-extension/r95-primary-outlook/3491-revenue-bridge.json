@@ -1,0 +1,166 @@
+{
+  "company_code": "3491",
+  "company_name": "昇達科",
+  "as_of": "2026-09-18(Fri)",
+  "scope": "2026 Q3/Q4 revenue bridge only; no EPS or target-price model",
+  "unit": "TWD thousand (仟元); values are consolidated monthly revenue",
+  "finding": {
+    "wording": "CTEE原文為「預估9月至12月營收可望逐月成長17%至19%」",
+    "is_explicit_mom": false,
+    "is_explicit_yoy": false,
+    "usable_as": "analyst-reported range; fixed-rate MoM is an explicitly labelled sensitivity convention, not a disclosed monthly schedule"
+  },
+  "baseline": {
+    "2026-07": {
+      "revenue_twd_thousand": 230139,
+      "status": "official_TPEX_API_previous_month_field",
+      "formula": "official 2026-08 row field 營業收入-上月營收 = 230139",
+      "caveat": "API row is the official August release carrying July prior-month value; no separate July response file was retrieved"
+    },
+    "2026-08": {
+      "revenue_twd_thousand": 321180,
+      "status": "official_TPEX_API",
+      "prior_year_twd_thousand": 166254,
+      "yoy_percent": 93.19,
+      "url": "https://tw.stock.yahoo.com/news/%E5%85%AC%E5%91%8A-%E6%98%87%E9%81%94%E7%A7%91-2026%E5%B9%B48%E6%9C%88%E5%90%88%E4%BD%B5%E7%87%9F%E6%94%B63-21%E5%84%84%E5%85%83-%E5%B9%B4%E5%A2%9E93-093230164.html",
+      "local_file": "../../../r93-external-target-refresh/valuation-followup/raw/3491-yahoo-aug-revenue-announcement-093230164.html",
+      "sha256": "2bc83392c732de8a38d718e00c057b1e37ab2f8d12d94f7688b875f04a5eed33",
+      "caveat": "Official TPEX open API 2026-08 row; Yahoo is retained only as a corroborating repost."
+    }
+  },
+  "conditional_scenarios": [
+    {
+      "fixed_monthly_rate_percent": 17,
+      "interpretation": "conditional sequential MoM sensitivity; CTEE wording does not identify MoM or YoY",
+      "formula": "Sep=Aug×(1+r); Oct=Sep×(1+r); Nov=Oct×(1+r); Dec=Nov×(1+r)",
+      "monthly_revenue_twd_thousand": {
+        "2026-09": 375780.6,
+        "2026-10": 439663.302,
+        "2026-11": 514406.06334,
+        "2026-12": 601855.094108
+      },
+      "q3_revenue_twd_thousand": 927099.6,
+      "q4_revenue_twd_thousand": 1555924.459448,
+      "q3_yoy_percent_vs_2025": 91.585129,
+      "q4_yoy_percent_vs_2025": 86.456608
+    },
+    {
+      "fixed_monthly_rate_percent": 18,
+      "interpretation": "conditional sequential MoM sensitivity; CTEE wording does not identify MoM or YoY",
+      "formula": "Sep=Aug×(1+r); Oct=Sep×(1+r); Nov=Oct×(1+r); Dec=Nov×(1+r)",
+      "monthly_revenue_twd_thousand": {
+        "2026-09": 378992.4,
+        "2026-10": 447211.032,
+        "2026-11": 527709.01776,
+        "2026-12": 622696.640957
+      },
+      "q3_revenue_twd_thousand": 930311.4,
+      "q4_revenue_twd_thousand": 1597616.690717,
+      "q3_yoy_percent_vs_2025": 92.248848,
+      "q4_yoy_percent_vs_2025": 91.452861
+    },
+    {
+      "fixed_monthly_rate_percent": 19,
+      "interpretation": "conditional sequential MoM sensitivity; CTEE wording does not identify MoM or YoY",
+      "formula": "Sep=Aug×(1+r); Oct=Sep×(1+r); Nov=Oct×(1+r); Dec=Nov×(1+r)",
+      "monthly_revenue_twd_thousand": {
+        "2026-09": 382204.2,
+        "2026-10": 454822.998,
+        "2026-11": 541239.36762,
+        "2026-12": 644074.847468
+      },
+      "q3_revenue_twd_thousand": 933523.2,
+      "q4_revenue_twd_thousand": 1640137.213088,
+      "q3_yoy_percent_vs_2025": 92.912566,
+      "q4_yoy_percent_vs_2025": 96.548374
+    }
+  ],
+  "reported_quarter_yoy": {
+    "q3_percent": 91,
+    "q4_percent": 90,
+    "source": "CTEE報導",
+    "independent_reconciliation": "computed",
+    "comparison": {
+      "q3": "三種固定MoM情境為+91.585%至+92.913%，與報導+91%方向及量級相近，但非精確相等。",
+      "q4": "三種固定MoM情境為+86.457%至+96.548%；18%情境+91.453%接近但不等於報導+90%，17%與19%偏離較大。"
+    },
+    "caveat": "報導為四捨五入或不同逐月率組合的媒體轉述；固定17/18/19%只是本研究敏感度，不應冒稱原券商逐月表。"
+  },
+  "sources": [
+    {
+      "role": "analyst_context",
+      "url": "https://www.ctee.com.tw/news/20260914700739-430201",
+      "published": "2026-09-14(Mon)",
+      "local_file": "../../../r93-external-target-refresh/valuation-followup/raw/3491-ctee-20260914-gs-2557.html",
+      "sha256": "82b935a63fa7e334945010ec2228b2bb86c4625f28602e81cba4050b479d0d1d",
+      "short_paraphrase": "原文同時載明8月3.21億元、9–12月逐月17%–19%、Q3/Q4年增91%/90%；未界定17%–19%為MoM或YoY。"
+    },
+    {
+      "role": "official_H1_financial_report_input",
+      "local_file": "../../../r94-operating-inputs/3491/raw/3491-2026q2-mops.html",
+      "sha256": "c2c5b8531435447ef30a62a24fafd1825a2083daf330488749e102327409757b",
+      "short_paraphrase": "官方Q2財報H1營收1,922,184仟元；僅作7月推導算式基準，不是月營收原件。"
+    },
+    {
+      "role": "official_monthly_revenue",
+      "url": "https://www.tpex.org.tw/openapi/v1/mopsfin_t187ap05_O",
+      "retrieved_at": "2026-09-16T07:56:23+00:00",
+      "local_file": "../../../raw/revenue-otc.json.gz",
+      "meta_file": "../../../raw/revenue-otc.meta.json",
+      "sha256_received": "9708067350b894c4e605fc21be856b065b0b03893797b4ddaaa0bf60e56c21c2",
+      "sha256_stored_json": "21a71a642b35fea531814c2a49893000d6ecd36d8c4221386f5143de0e680d2c",
+      "short_paraphrase": "官方TPEX OTC API之3491資料年月11508列：當月321180、上月230139、去年同月166254、累計2473503；因此7/8月基準均有官方API欄位。"
+    },
+    {
+      "role": "official_2025_q3_financial_report",
+      "url": "https://www.umt-tw.com/upload/Finance/202503.pdf",
+      "published_or_report_period": "2025 Q3 (114年第3季)",
+      "local_file": "raw/3491-2025q3-financial-report.pdf",
+      "sha256": "905d7beb0b8052ed31d0a2b76633de0e967b922f5189b8eb502f48db90107e19",
+      "short_paraphrase": "合併損益表營業收入：Q3 483,910；2025年前三季累計1,617,694仟元。"
+    },
+    {
+      "role": "official_2025_annual_financial_report",
+      "url": "https://www.umt-tw.com/upload/Finance/202504_3491_AI1_20260513_165016.pdf",
+      "published_or_report_period": "2025 FY (114年度)",
+      "local_file": "raw/3491-2025annual-financial-report.pdf",
+      "sha256": "6c4a6d0fd924427cf4ffc77b984fc0ba5a03a26a10662e61e44b78a3c37fa7d1",
+      "short_paraphrase": "合併損益表營業收入：2025年度2,452,164仟元；扣除前三季後Q4為834,470仟元。"
+    },
+    {
+      "role": "visual_verification",
+      "local_file": "raw/3491-2025q3-financial-report-page5.png",
+      "sha256": "341bf3b05f75d3402cdeb7429fb212ada82f2430d9b78e2d4425345ba792bc95",
+      "short_paraphrase": "PDF第5頁欄頭依序為114年7/1–9/30、113年7/1–9/30、114年1/1–9/30、113年1/1–9/30；4000營業收入對應第一欄483,910、第三欄1,617,694。"
+    }
+  ],
+  "official_search_audit": {
+    "status": "official monthly source found in existing corpus",
+    "source": "TPEX open API OTC monthly revenue",
+    "url": "https://www.tpex.org.tw/openapi/v1/mopsfin_t187ap05_O",
+    "local_file": "../../../raw/revenue-otc.json.gz",
+    "meta_file": "../../../raw/revenue-otc.meta.json",
+    "result": "3491資料年月11508 row contains August current month 321180 and July previous month 230139; use this official row instead of treating Yahoo repost as primary",
+    "remaining_gap": "官方現有快照只涵蓋11508；沒有已保存的2025 Q3/Q4逐月全套基期或2026 Sep-Dec實績",
+    "mops_direct_attempts": [
+      "https://mops.twse.com.tw/mops/web/ajax_t164sb01?TYPEK=otc&step=1&co_id=3491&SYEAR=2025&SSEASON=3&REPORT_ID=C",
+      "https://mops.twse.com.tw/mops/web/ajax_t164sb01?TYPEK=otc&step=1&co_id=3491&SYEAR=2025&SSEASON=4&REPORT_ID=C"
+    ],
+    "mops_result": "兩個直接查詢均回傳 800 bytes security refusal，未保存拒絕頁，未把它們當財務資料；改保存公司官方IR核閱/查核財報作為同一數值的官方原件。"
+  },
+  "prior_year_quarters": {
+    "2025_q3_revenue_twd_thousand": 483910,
+    "2025_fy_revenue_twd_thousand": 2452164,
+    "2025_q4_revenue_twd_thousand": 834470,
+    "formula": "2025 Q4 = FY 2,452,164 − 9M 1,617,694",
+    "q3_source": "2025 Q3 official company financial report page 5, first amount column under 7/1–9/30",
+    "q4_source": "2025 annual official company financial report"
+  },
+  "correction_record": {
+    "date": "2026-09-20(Sun)",
+    "correction": "先前誤將2025 Q3財報第3欄1–9月累計1,617,694當成Q3單季；已改用第5頁欄頭7/1–9/30第一欄483,910。2025 Q4=FY2,452,164−9M1,617,694=834,470仍正確。",
+    "verification_page": 5,
+    "verification_image": "raw/3491-2025q3-financial-report-page5.png",
+    "verification_image_sha256": "341bf3b05f75d3402cdeb7429fb212ada82f2430d9b78e2d4425345ba792bc95"
+  }
+}

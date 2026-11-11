@@ -1,0 +1,38 @@
+{
+  "status": "DEPLOYED_R91_MAP",
+  "changes": [
+    {
+      "code": "6213",
+      "name": "聯茂",
+      "before": 70,
+      "after": 76,
+      "beforeRank": 1,
+      "afterRank": 1
+    },
+    {
+      "code": "3017",
+      "name": "奇鋐",
+      "before": 38,
+      "after": 44,
+      "beforeRank": 10,
+      "afterRank": 7
+    },
+    {
+      "code": "2345",
+      "name": "智邦",
+      "before": 56,
+      "after": 42,
+      "beforeRank": 4,
+      "afterRank": 9
+    },
+    {
+      "code": "3491",
+      "name": "昇達科",
+      "before": 10,
+      "after": 24,
+      "beforeRank": 17,
+      "afterRank": 14
+    }
+  ],
+  "release_id": "4e6725df1031664e383e54d3849ad284745b88c3017a6d8b7cdb26deac08fcd9"
+}

@@ -1,0 +1,938 @@
+{
+  "schema_version": 1,
+  "evidence_freeze": "2026-09-18",
+  "status_vocabulary": [
+    "不直接適用",
+    "事件／產品已確認",
+    "個股分化",
+    "公司展望或外部轉述",
+    "反作用",
+    "待驗",
+    "有實績，改善待驗",
+    "獲利已改善",
+    "當季轉弱",
+    "反作用（公司說法）"
+  ],
+  "directions": {
+    "1": {
+      "direction": "ODM／伺服器",
+      "factors": {
+        "轉": {
+          "status": "公司展望或外部轉述",
+          "claim": "緯創新平台整櫃交付，八月營收已跳升；Q4更好是公司展望",
+          "source": [
+            "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-direction-evidence-matrix-20260918.json",
+            "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/wistron-forward-model.json",
+            "https://www.moneydj.com/kmdj/news/newsviewer.aspx?a=11213422-bb4c-48bf-82dd-b8c9731639cc"
+          ]
+        },
+        "缺": {
+          "status": "待驗",
+          "claim": "若高階零件到料不順，會拖慢交付；現有資料未證明可售伺服器供不應求",
+          "source": [
+            "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-direction-evidence-matrix-20260918.json",
+            "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/wistron-forward-model.json"
+          ]
+        },
+        "漲": {
+          "status": "待驗",
+          "claim": "整櫃金額增加可能是零件更多更貴，不能當同規格加價",
+          "source": [
+            "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-direction-evidence-matrix-20260918.json",
+            "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/wistron-forward-model.json"
+          ]
+        },
+        "財": {
+          "status": "待驗",
+          "claim": "月營收增加已見，Q3毛利與歸母獲利尚待財報，模型EPS不是實績",
+          "source": [
+            "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-direction-evidence-matrix-20260918.json",
+            "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/wistron-forward-model.json"
+          ]
+        }
+      },
+      "next_check": "看Q3毛利／歸母比例與Q4平台交貨，確認營收增加有沒有留下股東獲利。",
+      "selection_reason": "候選：整櫃交付與營收跳升有線索；不足：毛利與歸母獲利尚未證明同步改善。",
+      "source_anchor": "wistron-bridge"
+    },
+    "2": {
+      "direction": "高速交換器",
+      "factors": {
+        "轉": {
+          "status": "公司展望或外部轉述",
+          "claim": "智邦高速規格升級及龜山廠放量展望",
+          "source": [
+            "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-direction-evidence-matrix-20260918.json",
+            "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/2345/20260911-factset.html",
+            "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/2345/2026Q2.txt",
+            "https://www.cna.com.tw/news/afe/202606110180.aspx",
+            "https://ec.ltn.com.tw/article/breakingnews/5531148"
+          ]
+        },
+        "缺": {
+          "status": "待驗",
+          "claim": "晶片/光模組能否到料，不能當智邦產品缺貨",
+          "source": [
+            "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-direction-evidence-matrix-20260918.json",
+            "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/2345/20260911-factset.html",
+            "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/2345/2026Q2.txt"
+          ]
+        },
+        "漲": {
+          "status": "待驗",
+          "claim": "800G/1.6T換規格，不等於同台交換器漲價",
+          "source": [
+            "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-direction-evidence-matrix-20260918.json",
+            "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/2345/20260911-factset.html",
+            "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/2345/2026Q2.txt"
+          ]
+        },
+        "財": {
+          "status": "有實績，改善待驗",
+          "claim": "Q2 EPS19.78；是否延續改善仍看毛利費用，不能用未來102.59當已實現",
+          "source": [
+            "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-direction-evidence-matrix-20260918.json",
+            "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/2345/20260911-factset.html",
+            "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/2345/2026Q2.txt",
+            "https://ec.ltn.com.tw/article/breakingnews/5531148",
+            "https://news.cnyes.com/news/id/6604896"
+          ]
+        }
+      },
+      "next_check": "看9月營收、Q3毛利／費用率與800G／1.6T出貨。",
+      "selection_reason": "候選：高速規格升級且已有Q2獲利；不足：供給與同品調價仍未證實。",
+      "source_anchor": "accton-switch"
+    },
+    "3": {
+      "direction": "散熱",
+      "factors": {
+        "轉": {
+          "status": "公司展望或外部轉述",
+          "claim": "奇鋐ASIC水冷Q4大批量，風冷轉液冷有具體產品路徑",
+          "source": [
+            "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-direction-evidence-matrix-20260918.json",
+            "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/cooling-common-window.json",
+            "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/cooling-sources/3017-20260812-presentation.txt"
+          ]
+        },
+        "缺": {
+          "status": "待驗",
+          "claim": "量產與合格零件門檻，尚不能直接判全族群缺貨",
+          "source": [
+            "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-direction-evidence-matrix-20260918.json",
+            "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/cooling-common-window.json",
+            "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/cooling-sources/3017-20260812-presentation.txt"
+          ]
+        },
+        "漲": {
+          "status": "公司展望或外部轉述",
+          "claim": "外部報告提醒集中採購可能壓冷板價格；目前還沒有同產品售價已下跌的確認。",
+          "source": [
+            "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-direction-evidence-matrix-20260918.json",
+            "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/cooling-common-window.json",
+            "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/cooling-sources/3017-20260812-presentation.txt"
+          ]
+        },
+        "財": {
+          "status": "獲利已改善",
+          "claim": "奇鋐Q2毛利32.57%、營益27.44%較Q1好；不能代替雙鴻等公司",
+          "source": [
+            "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-direction-evidence-matrix-20260918.json",
+            "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/cooling-common-window.json",
+            "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/cooling-sources/3017-20260812-presentation.txt"
+          ]
+        }
+      },
+      "next_check": "看10至11月液冷營收、ASIC水冷是否大批量，以及產品組合對毛利的影響。",
+      "selection_reason": "候選：液冷量產路徑與奇鋐獲利改善可查；不足：採購壓價可能抵銷內容增加。",
+      "source_anchor": "avc-evidence"
+    },
+    "4": {
+      "direction": "NOR／一般DRAM",
+      "factors": {
+        "轉": {
+          "status": "事件／產品已確認",
+          "claim": "華邦高容量NOR需求變化；旺宏/南亞科須各別驗",
+          "source": [
+            "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-direction-evidence-matrix-20260918.json",
+            "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/winbond-common-window.json",
+            "https://www.trendforce.com/presscenter/news/20260914-13235.html"
+          ]
+        },
+        "缺": {
+          "status": "公司展望或外部轉述",
+          "claim": "研究機構指出特定NOR品項供需吃緊；華邦新產能的良率與認證是後續檢查項目，不能當作已卡住交貨的證據。",
+          "source": [
+            "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-direction-evidence-matrix-20260918.json",
+            "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/winbond-common-window.json",
+            "https://www.trendforce.com/presscenter/news/20260914-13235.html"
+          ]
+        },
+        "漲": {
+          "status": "公司展望或外部轉述",
+          "claim": "既有研究指華邦相關品項報價上行，須保留產品與消息日期，不拿股價漲當報價漲",
+          "source": [
+            "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-direction-evidence-matrix-20260918.json",
+            "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/winbond-common-window.json",
+            "https://www.trendforce.com/presscenter/news/20260914-13235.html"
+          ]
+        },
+        "財": {
+          "status": "獲利已改善",
+          "claim": "華邦Q2營益率較Q1提高；新CB將影響未來每股口徑",
+          "source": [
+            "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-direction-evidence-matrix-20260918.json",
+            "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/winbond-common-window.json"
+          ]
+        }
+      },
+      "next_check": "看產品別報價、Q4量價與國內CB實際轉換條款。",
+      "selection_reason": "候選：華邦特定NOR品項有供需、報價及獲利改善線索；不足：不能外推全記憶體。",
+      "source_anchor": "decision-models"
+    },
+    "5": {
+      "direction": "CCL",
+      "factors": {
+        "轉": {
+          "status": "事件／產品已確認",
+          "claim": "低損耗材料升級，高階驗證完成不等於量產",
+          "source": [
+            "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-direction-evidence-matrix-20260918.json",
+            "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/iteq-common-window.json",
+            "https://www.iteqcorp.com/wp-content/uploads/2026/08/2026-Aug_ITEQ_IR-Presentation-%E4%B8%AD%E6%96%87.pdf"
+          ]
+        },
+        "缺": {
+          "status": "待驗",
+          "claim": "若玻纖、銅箔到料受限，作用是卡交付；不能當成CCL產品缺貨利多",
+          "source": [
+            "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-direction-evidence-matrix-20260918.json",
+            "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/iteq-common-window.json",
+            "https://www.iteqcorp.com/wp-content/uploads/2026/08/2026-Aug_ITEQ_IR-Presentation-%E4%B8%AD%E6%96%87.pdf"
+          ]
+        },
+        "漲": {
+          "status": "事件／產品已確認",
+          "claim": "聯茂8月公司申報稱營收受惠於漲價效應與AI相關需求成長；已確認的是公司層級漲價效應，品項、同品調價幅度及能否蓋過投入成本仍待拆。",
+          "source": [
+            "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/iteq-sources/frozen-stock-row.json",
+            "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/iteq-common-window.md",
+            "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/price-note-leads.json"
+          ],
+          "source_labels": [
+            {
+              "source": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/iteq-sources/frozen-stock-row.json",
+              "label": "聯茂8月公司申報原句",
+              "issuer": "聯茂（TWSE月營收申報封存列）",
+              "claim_scope": "只支持公司申報的『漲價效應＋AI需求成長』，不支持特定低階品項或調價幅度",
+              "reader_href": "#map-pcb-ccl"
+            },
+            {
+              "source": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/iteq-common-window.md",
+              "label": "聯茂漲價與成本邊界",
+              "issuer": "課後研究摘要（引用公司申報）",
+              "claim_scope": "支持漲價已發生及仍須拆成本轉嫁",
+              "reader_href": "#map-pcb-ccl"
+            },
+            {
+              "source": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/price-note-leads.json",
+              "label": "全市場月營收文字線索收據",
+              "issuer": "TWSE月營收申報衍生資料",
+              "claim_scope": "保留聯茂申報原句與人工判讀；不是品項價格原件",
+              "reader_href": "#map-pcb-ccl"
+            }
+          ]
+        },
+        "財": {
+          "status": "獲利已改善",
+          "claim": "聯茂Q2毛利率22.02%、營益率16.03%，高於Q1的11.42%、4.64%；上半年營業現金流仍為負。",
+          "source": [
+            "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-direction-evidence-matrix-20260918.json",
+            "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/iteq-common-window.json",
+            "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/iteq-common-window.md",
+            "https://www.iteqcorp.com/wp-content/uploads/2026/08/2026-Aug_ITEQ_IR-Presentation-%E4%B8%AD%E6%96%87.pdf"
+          ]
+        }
+      },
+      "next_check": "看收入與毛利是否同向、收款／存貨，以及高階材料是否真的量產。",
+      "selection_reason": "聯茂有漲價及Q2利潤率改善；接著比較現價空間，並追原料成本與收款。這不代表每家CCL公司同步改善。",
+      "source_anchor": "map-pcb-ccl"
+    },
+    "6": {
+      "direction": "光通訊／矽光子",
+      "factors": {
+        "轉": {
+          "status": "事件／產品已確認",
+          "claim": "光聖光被動產品已交貨；CPO等新平台時程不是所有台廠訂單",
+          "source": [
+            "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-direction-evidence-matrix-20260918.json",
+            "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/optical-common-window.json",
+            "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-unmodeled-directions-20260918.json",
+            "https://www.ezconn.com/en/application/Data_Communication",
+            "https://www.moneydj.com/KMDJ/News/NewsViewer.aspx?a=dac9ee94-2973-48b5-adef-8c9840b01745"
+          ]
+        },
+        "缺": {
+          "status": "反作用（公司說法）",
+          "claim": "光聖公司受訪表示年底訂單大致在手，但實際可出貨量仍受光纖原料分配制約；這是投入端限制，會卡交貨，不能算成光聖的缺貨利多。",
+          "source": [
+            "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/optical-common-window.md",
+            "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/claude-evidence.json",
+            "https://tweb.money-link.com.tw/RealtimeNews/NewsContent.aspx?PU=1002&SN=6300863001"
+          ],
+          "source_labels": [
+            {
+              "source": "https://tweb.money-link.com.tw/RealtimeNews/NewsContent.aspx?PU=1002&SN=6300863001",
+              "label": "光聖：光纖原料限制出貨",
+              "issuer": "光聖公司說法的時報媒體紀錄",
+              "claim_scope": "支持年底訂單大致在手、可出貨量受光纖原料分配制約；不是訂單合約原件"
+            },
+            {
+              "source": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/optical-common-window.md",
+              "label": "光聖共同窗口研究摘要",
+              "issuer": "課後研究摘要",
+              "claim_scope": "記錄採訪的證據層級與投入端缺料的負向機制",
+              "reader_href": "#map-optical"
+            }
+          ]
+        },
+        "漲": {
+          "status": "待驗",
+          "claim": "頻寬升級與光連接增加，尚不是同產品成交價上漲證據",
+          "source": [
+            "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-direction-evidence-matrix-20260918.json",
+            "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/optical-common-window.json",
+            "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-unmodeled-directions-20260918.json"
+          ]
+        },
+        "財": {
+          "status": "個股分化",
+          "claim": "光聖已有獲利；聯亞Q2 EPS較Q1升；上詮仍虧、波若威本業營益下滑，不能全族群勾財",
+          "source": [
+            "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-direction-evidence-matrix-20260918.json",
+            "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/optical-common-window.json",
+            "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-unmodeled-directions-20260918.json"
+          ]
+        }
+      },
+      "next_check": "看料源協調、月營收與約六成毛利是否能維持。",
+      "selection_reason": "候選：光連接需求與部分公司實績已見；不足：料源會卡交付，族群獲利高度分化。",
+      "source_anchor": "map-optical"
+    },
+    "7": {
+      "direction": "ASIC",
+      "factors": {
+        "轉": {
+          "status": "事件／產品已確認",
+          "claim": "世芯新平台量產及7/8月營收增加；巨有4nm案仍需驗進度",
+          "source": [
+            "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-direction-evidence-matrix-20260918.json",
+            "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/asic-common-window.json",
+            "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-unmodeled-directions-20260918.json"
+          ]
+        },
+        "缺": {
+          "status": "待驗",
+          "claim": "投片與專案進度是風險，現資料不證設計服務供不應求",
+          "source": [
+            "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-direction-evidence-matrix-20260918.json",
+            "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/asic-common-window.json",
+            "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-unmodeled-directions-20260918.json"
+          ]
+        },
+        "漲": {
+          "status": "不直接適用",
+          "claim": "NRE轉Turnkey改變組合，非同一服務漲價",
+          "source": [
+            "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-direction-evidence-matrix-20260918.json",
+            "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/asic-common-window.json",
+            "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-unmodeled-directions-20260918.json"
+          ]
+        },
+        "財": {
+          "status": "個股分化",
+          "claim": "世芯Q2獲利與後續營收已見；創意毛利率下降需看毛利額；巨有EPS含大量業外",
+          "source": [
+            "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-direction-evidence-matrix-20260918.json",
+            "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/asic-common-window.json",
+            "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-unmodeled-directions-20260918.json"
+          ]
+        }
+      },
+      "next_check": "看10月營收、Q3財報、新案是否進入量產服務。",
+      "selection_reason": "候選：世芯量產與營收已有進展；不足：NRE/Turnkey組合與業外讓族群不能一概而論。",
+      "source_anchor": "asic-compare"
+    },
+    "8": {
+      "direction": "BBU備援電源",
+      "factors": {
+        "轉": {
+          "status": "公司展望或外部轉述",
+          "claim": "順達官方簡報只確認H2整體營收預期較H1雙位數成長、Non-IT全年占比可能超過50%；Q4新增一家CSP與8kW／12kW機種來自工商時報採訪轉述。AES已有BBU需求與出貨，但新增客戶主要窗口在2027，不能當成2026Q4新客戶已落袋。",
+          "source": [
+            "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/extra-source-receipts.json",
+            "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/extra-challengers.md",
+            "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/challengers-research.md",
+            "https://mopsov.twse.com.tw/nas/STR/321120260729M001.pdf",
+            "https://ieknet.iek.org.tw/ieknews/news_open.aspx?nsl_id=494bc9f8dae84a5eae8c70ccfcc8b572",
+            "https://gfe-desktop.cnyes.com/news/id/6597559"
+          ],
+          "source_labels": [
+            {
+              "source": "https://mopsov.twse.com.tw/nas/STR/321120260729M001.pdf",
+              "label": "順達官方Q2法說",
+              "issuer": "順達 3211",
+              "evidence_tier": "公司原件",
+              "claim_scope": "只支持H2營收雙位數成長展望與Non-IT全年占比可能超過50%；不支持Q4新增CSP或8kW／12kW細節"
+            },
+            {
+              "source": "https://ieknet.iek.org.tw/ieknews/news_open.aspx?nsl_id=494bc9f8dae84a5eae8c70ccfcc8b572",
+              "label": "順達Q4新CSP與高功率機種",
+              "issuer": "工商時報採訪，IEK收錄",
+              "evidence_tier": "媒體轉述公司說法",
+              "claim_scope": "支持順達Q4新增一家CSP、H2出貨8kW／12kW機種；不能移作AES新客戶證據"
+            },
+            {
+              "source": "https://gfe-desktop.cnyes.com/news/id/6597559",
+              "label": "AES BBU需求與8月營收",
+              "issuer": "AES-KY 6781（鉅亨報導）",
+              "evidence_tier": "外部報導／法人轉述",
+              "claim_scope": "只支持AES的BBU需求與營運線索；不支持順達Q4新增CSP"
+            }
+          ]
+        },
+        "缺": {
+          "status": "待驗",
+          "claim": "認證未過是商業化障礙，不是市場缺電池證據",
+          "source": [
+            "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-direction-evidence-matrix-20260918.json",
+            "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/challengers-models.json",
+            "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-unmodeled-directions-20260918.json"
+          ]
+        },
+        "漲": {
+          "status": "待驗",
+          "claim": "容量更大/配置更多推升金額，不能當每單位電池漲價",
+          "source": [
+            "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-direction-evidence-matrix-20260918.json",
+            "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/challengers-models.json",
+            "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-unmodeled-directions-20260918.json"
+          ]
+        },
+        "財": {
+          "status": "個股分化",
+          "claim": "AES Q2毛利39.06%、EPS12.81；順達Q2 EPS/營益率低於Q1，勿合併勾利多",
+          "source": [
+            "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-direction-evidence-matrix-20260918.json",
+            "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/challengers-models.json",
+            "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-unmodeled-directions-20260918.json"
+          ]
+        }
+      },
+      "next_check": "看9、10月營收底座約17.8億元、Q3毛利是否守住38%。",
+      "selection_reason": "候選：BBU功率升級與AES獲利已見；不足：新客戶認證及順達獲利尚未轉強。",
+      "source_anchor": "aes-bbu"
+    },
+    "9": {
+      "direction": "半導體製程耗材",
+      "factors": {
+        "轉": {
+          "status": "公司展望或外部轉述",
+          "claim": "中砂製程耗材升級與再生晶圓需求；年底滿載屬展望",
+          "source": [
+            "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-direction-evidence-matrix-20260918.json",
+            "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/1560/20260811-presentation.txt",
+            "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/challengers-models.json",
+            "https://mopsov.twse.com.tw/nas/STR/156020260811M001.pdf"
+          ]
+        },
+        "缺": {
+          "status": "待驗",
+          "claim": "擴產與滿載目標不等於客戶現在買不到，需實際交期與稼動",
+          "source": [
+            "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-direction-evidence-matrix-20260918.json",
+            "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/1560/20260811-presentation.txt",
+            "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/challengers-models.json"
+          ]
+        },
+        "漲": {
+          "status": "公司展望或外部轉述",
+          "claim": "中砂ABU調價僅投顧報導，尚無公司原件；不能擴大到所有部門",
+          "source": [
+            "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-direction-evidence-matrix-20260918.json",
+            "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/1560/20260811-presentation.txt",
+            "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/challengers-models.json"
+          ]
+        },
+        "財": {
+          "status": "獲利已改善",
+          "claim": "中砂Q2每股賺3.49元，高於Q1的2.94元；已發生的改善與未來估值假設分開看。",
+          "source": [
+            "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-direction-evidence-matrix-20260918.json",
+            "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/1560/20260811-presentation.txt",
+            "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/challengers-models.json",
+            "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/challengers-research.md",
+            "https://mopsov.twse.com.tw/nas/STR/156020260811M001.pdf"
+          ]
+        }
+      },
+      "next_check": "看DBU月產能至少7萬顆、再生晶圓年底滿載與產品別毛利。",
+      "selection_reason": "中砂有Q2獲利改善、製程升級與擴產展望；本輪條件價仍低於現價，ABU調價則來自投顧報導。",
+      "source_anchor": "all-sector-decisions"
+    },
+    "10": {
+      "direction": "先進封裝",
+      "factors": {
+        "轉": {
+          "status": "待驗",
+          "claim": "晶粒與HBM整合是長期需求；還要確認哪家公司接到本季新增訂單，才有新的轉機。",
+          "source": [
+            "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-direction-evidence-matrix-20260918.json",
+            "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-unmodeled-directions-20260918.json",
+            "https://investor.tsmc.com/english/quarterly-results/2026/q2"
+          ]
+        },
+        "缺": {
+          "status": "待驗",
+          "claim": "合格產能/良率是關鍵，這份矩陣未給當期缺口量或交期",
+          "source": [
+            "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-direction-evidence-matrix-20260918.json",
+            "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-unmodeled-directions-20260918.json"
+          ]
+        },
+        "漲": {
+          "status": "待驗",
+          "claim": "高階占比提高不等於同規格封裝漲價",
+          "source": [
+            "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-direction-evidence-matrix-20260918.json",
+            "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-unmodeled-directions-20260918.json"
+          ]
+        },
+        "財": {
+          "status": "有實績，改善待驗",
+          "claim": "台積電有獲利實績，需剔除Q2一次性利益；集團整體獲利不等於封裝部門獲利已單列",
+          "source": [
+            "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-direction-evidence-matrix-20260918.json",
+            "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-unmodeled-directions-20260918.json",
+            "https://investor.tsmc.com/english/quarterly-results/2026/q2"
+          ]
+        }
+      },
+      "next_check": "看產能利用率、封裝交付與法說是否更新Q4認列時程。",
+      "selection_reason": "候選：先進封裝需求與台積電實績明確；不足：集團獲利不能視為封裝部門單獨獲利。",
+      "source_anchor": "map-packaging"
+    },
+    "11": {
+      "direction": "ABF載板",
+      "factors": {
+        "轉": {
+          "status": "公司展望或外部轉述",
+          "claim": "欣興高階AI產品組合提升，仍限具名公司",
+          "source": [
+            "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-direction-evidence-matrix-20260918.json",
+            "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-unmodeled-directions-20260918.json",
+            "https://cmnews.com.tw/article/cmoney-ad0e49b7-8b4f-11f1-896e-0247e0b10160"
+          ]
+        },
+        "缺": {
+          "status": "反作用（公司說法）",
+          "claim": "T-glass供應緊會卡欣興交貨，不自動變ABF缺貨利多",
+          "source": [
+            "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-direction-evidence-matrix-20260918.json",
+            "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-unmodeled-directions-20260918.json",
+            "https://cmnews.com.tw/article/cmoney-ad0e49b7-8b4f-11f1-896e-0247e0b10160"
+          ]
+        },
+        "漲": {
+          "status": "公司展望或外部轉述",
+          "claim": "欣興ABF漲15–20%，來源是法說轉述，未升格官方原件",
+          "source": [
+            "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-direction-evidence-matrix-20260918.json",
+            "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-unmodeled-directions-20260918.json",
+            "https://cmnews.com.tw/article/cmoney-ad0e49b7-8b4f-11f1-896e-0247e0b10160"
+          ]
+        },
+        "財": {
+          "status": "有實績，改善待驗",
+          "claim": "欣興Q2 EPS含大筆業外，不能把整筆改善歸因ABF本業",
+          "source": [
+            "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-direction-evidence-matrix-20260918.json",
+            "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-unmodeled-directions-20260918.json",
+            "https://cmnews.com.tw/article/cmoney-ad0e49b7-8b4f-11f1-896e-0247e0b10160"
+          ]
+        }
+      },
+      "next_check": "看高階產品稼動、出貨組合與新廠時程是否提前認列。",
+      "selection_reason": "候選：欣興高階組合與調價有外部轉述；不足：T-glass會限交付，Q2獲利含大額業外。",
+      "source_anchor": "map-abf"
+    },
+    "12": {
+      "direction": "重電／電網",
+      "factors": {
+        "轉": {
+          "status": "事件／產品已確認",
+          "claim": "華城訂單可見度增加；普通交貨本身不是新轉機",
+          "source": [
+            "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-direction-evidence-matrix-20260918.json",
+            "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-unmodeled-directions-20260918.json",
+            "https://www.cna.com.tw/news/afe/202606120113.aspx"
+          ]
+        },
+        "缺": {
+          "status": "公司展望或外部轉述",
+          "claim": "華城變壓器交期拉長，為供給吃緊線索，也限制當季認列",
+          "source": [
+            "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-direction-evidence-matrix-20260918.json",
+            "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-unmodeled-directions-20260918.json",
+            "https://www.cna.com.tw/news/afe/202606120113.aspx"
+          ]
+        },
+        "漲": {
+          "status": "待驗",
+          "claim": "大額工程/設備訂單不代表相同規格成交價上漲",
+          "source": [
+            "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-direction-evidence-matrix-20260918.json",
+            "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-unmodeled-directions-20260918.json"
+          ]
+        },
+        "財": {
+          "status": "當季轉弱",
+          "claim": "華城Q2 EPS略低Q1，不能寫當季改善；未來模型仍待交付驗收",
+          "source": [
+            "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-direction-evidence-matrix-20260918.json",
+            "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-unmodeled-directions-20260918.json"
+          ]
+        }
+      },
+      "next_check": "年底前看接單、出貨驗收消息、9–11月營收與Q3毛利；Q4完整毛利留待隔年財報確認。",
+      "selection_reason": "候選：華城訂單能見度與長交期可追；不足：長交期同時限制認列，Q2獲利未季增。",
+      "source_anchor": "map-heavy-electrical"
+    },
+    "13": {
+      "direction": "先進製程廠務",
+      "factors": {
+        "轉": {
+          "status": "待驗",
+          "claim": "先進製程建廠可能增加工程；這格需具體新增合約才可勾已轉",
+          "source": [
+            "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-direction-evidence-matrix-20260918.json",
+            "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/theme-cases.json"
+          ]
+        },
+        "缺": {
+          "status": "待驗",
+          "claim": "若人力或驗收卡關，作用是拖慢認列；現有資料未證明工程服務供不應求",
+          "source": [
+            "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-direction-evidence-matrix-20260918.json",
+            "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/theme-cases.json"
+          ]
+        },
+        "漲": {
+          "status": "待驗",
+          "claim": "合約金額不等於單價提高，需同範圍工程價款證據",
+          "source": [
+            "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-direction-evidence-matrix-20260918.json",
+            "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/theme-cases.json"
+          ]
+        },
+        "財": {
+          "status": "待驗",
+          "claim": "工程驗收影響收入認列；目前還不足以確認同一期間的獲利改善。",
+          "source": [
+            "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-direction-evidence-matrix-20260918.json",
+            "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/theme-cases.json"
+          ]
+        }
+      },
+      "next_check": "看工程進度、驗收與毛利率，而不是只看客戶資本支出。",
+      "selection_reason": "候選：先進製程建廠提供需求機制；不足：缺新增合約、同範圍價格與當期獲利。",
+      "source_anchor": "map-2nm"
+    },
+    "14": {
+      "direction": "被動元件",
+      "factors": {
+        "轉": {
+          "status": "待驗",
+          "claim": "要指明哪家哪種元件已換高階規格，現在只有機制",
+          "source": [
+            "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-direction-evidence-matrix-20260918.json",
+            "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/theme-cases.json"
+          ]
+        },
+        "缺": {
+          "status": "待驗",
+          "claim": "尚無本卡逐品項交期/庫存不足證據",
+          "source": [
+            "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-direction-evidence-matrix-20260918.json",
+            "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/theme-cases.json"
+          ]
+        },
+        "漲": {
+          "status": "待驗",
+          "claim": "尚無本卡同品項實際調價證據，成本差不是售價漲",
+          "source": [
+            "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-direction-evidence-matrix-20260918.json",
+            "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/theme-cases.json"
+          ]
+        },
+        "財": {
+          "status": "待驗",
+          "claim": "不同品項的量、價與利潤還要拆開看，目前不足以確認全族群獲利改善。",
+          "source": [
+            "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-direction-evidence-matrix-20260918.json",
+            "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/theme-cases.json"
+          ]
+        }
+      },
+      "next_check": "看高階品項出貨與報價是否同步進報表。",
+      "selection_reason": "候選：高階品項升級是合理機制；不足：目前沒有逐品項出貨、交期、調價與獲利閉環。",
+      "source_anchor": "map-passive"
+    },
+    "15": {
+      "direction": "藥品／CDMO",
+      "factors": {
+        "轉": {
+          "status": "事件／產品已確認",
+          "claim": "藥華藥核准與商業化進度；限具名藥品/市場，不推全CDMO",
+          "source": [
+            "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-direction-evidence-matrix-20260918.json",
+            "https://us.pharmaessentia.com/fda-approves-pharmaessentias-besremi-ropeginterferon-alfa-2b-njft-for-adults-with-essential-thrombocythemia-a-rare-blood-cancer/"
+          ]
+        },
+        "缺": {
+          "status": "待驗",
+          "claim": "未找到這份證據鏈有藥品供不應求；核准/給付障礙不能列缺貨",
+          "source": [
+            "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-direction-evidence-matrix-20260918.json"
+          ]
+        },
+        "漲": {
+          "status": "待驗",
+          "claim": "沒有同藥同市場淨實售價上調證據；給付擴大是可及性/數量",
+          "source": [
+            "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-direction-evidence-matrix-20260918.json"
+          ]
+        },
+        "財": {
+          "status": "待驗",
+          "claim": "新增病患和銷售不等於費用扣完已多賺",
+          "source": [
+            "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-direction-evidence-matrix-20260918.json"
+          ]
+        }
+      },
+      "next_check": "年底前看新增病患、給付、9–11月營收與Q3銷售／毛利；Q4完整損益留待隔年財報確認。",
+      "selection_reason": "候選：藥華藥核准與商業化進度已查；不足：核准不是缺貨，新增銷售也未證費用後獲利。",
+      "source_anchor": "all-sector-decisions"
+    },
+    "16": {
+      "direction": "金融",
+      "factors": {
+        "轉": {
+          "status": "待驗",
+          "claim": "利率/併表/組合是變數，要有具體改善才叫轉機",
+          "source": [
+            "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-direction-evidence-matrix-20260918.json",
+            "docs/self-media/lecture/新手投資講座/課堂主稿.json"
+          ]
+        },
+        "缺": {
+          "status": "不直接適用",
+          "claim": "不能拿製造業缺貨套金融服務",
+          "source": [
+            "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-direction-evidence-matrix-20260918.json",
+            "docs/self-media/lecture/新手投資講座/課堂主稿.json"
+          ]
+        },
+        "漲": {
+          "status": "待驗",
+          "claim": "利差/費率是指標名稱，尚未證明利差擴大或同服務費率提高",
+          "source": [
+            "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-direction-evidence-matrix-20260918.json",
+            "docs/self-media/lecture/新手投資講座/課堂主稿.json"
+          ]
+        },
+        "財": {
+          "status": "待驗",
+          "claim": "PB空間是估值不是財報改善，需月淨利/信用成本/OCI與股數核對",
+          "source": [
+            "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-direction-evidence-matrix-20260918.json",
+            "docs/self-media/lecture/新手投資講座/課堂主稿.json"
+          ]
+        }
+      },
+      "next_check": "看月獲利、呆帳、OCI與併表後每股淨值。",
+      "selection_reason": "候選：利率、併表與組合可形成轉機；不足：缺貨不適用，PB空間也不是財報改善。",
+      "source_anchor": "three-rulers-walkthrough"
+    },
+    "17": {
+      "direction": "資訊服務",
+      "factors": {
+        "轉": {
+          "status": "待驗",
+          "claim": "企業導入AI/資安可能改組合；未給新客戶或產品落地證據前待驗",
+          "source": [
+            "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-direction-evidence-matrix-20260918.json",
+            "docs/self-media/lecture/新手投資講座/課堂主稿.json"
+          ]
+        },
+        "缺": {
+          "status": "待驗",
+          "claim": "若交付人力不足，會增加成本或拖慢認列；目前未證明服務供不應求。",
+          "source": [
+            "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-direction-evidence-matrix-20260918.json",
+            "docs/self-media/lecture/新手投資講座/課堂主稿.json"
+          ]
+        },
+        "漲": {
+          "status": "待驗",
+          "claim": "專案金額大可能是工作更多，不能當同服務漲價",
+          "source": [
+            "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-direction-evidence-matrix-20260918.json",
+            "docs/self-media/lecture/新手投資講座/課堂主稿.json"
+          ]
+        },
+        "財": {
+          "status": "有實績，改善待驗",
+          "claim": "零壹H1 EPS3.63/Q2營益約7%；沒有比較期就不稱財報改善",
+          "source": [
+            "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-direction-evidence-matrix-20260918.json",
+            "docs/self-media/lecture/新手投資講座/課堂主稿.json",
+            "https://www.zerone.com.tw/assets/upload/financial_statement/2295e088e65f7e428e062e0813a29dfe.pdf?45b5eb54580ca9081924e4eb"
+          ]
+        }
+      },
+      "next_check": "看專案驗收、續約、營益率與現金回收。",
+      "selection_reason": "候選：零壹已有H1獲利實績；不足：AI/資安導入、同服務調價與改善比較仍待驗。",
+      "source_anchor": "map-zerone"
+    },
+    "18": {
+      "direction": "醫材／隱形眼鏡",
+      "factors": {
+        "轉": {
+          "status": "待驗",
+          "claim": "穩定視力需求不等於新轉機，需新產品/產線真的出貨",
+          "source": [
+            "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-direction-evidence-matrix-20260918.json",
+            "docs/self-media/lecture/新手投資講座/課堂主稿.json"
+          ]
+        },
+        "缺": {
+          "status": "待驗",
+          "claim": "產品核准與通路認證不代表缺貨",
+          "source": [
+            "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-direction-evidence-matrix-20260918.json",
+            "docs/self-media/lecture/新手投資講座/課堂主稿.json"
+          ]
+        },
+        "漲": {
+          "status": "待驗",
+          "claim": "缺同產品同市場售價提升證據",
+          "source": [
+            "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-direction-evidence-matrix-20260918.json",
+            "docs/self-media/lecture/新手投資講座/課堂主稿.json"
+          ]
+        },
+        "財": {
+          "status": "有實績，改善待驗",
+          "claim": "視陽H1 EPS8.45；需比較期與毛利確認是否改善",
+          "source": [
+            "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-direction-evidence-matrix-20260918.json",
+            "docs/self-media/lecture/新手投資講座/課堂主稿.json",
+            "https://www.viscovision.com.tw/tw/pdf/report/%E8%A6%96%E9%99%BD115Q2%E8%B2%A1%E5%A0%B1.pdf"
+          ]
+        }
+      },
+      "next_check": "看新產能、產品組合、通路銷售與毛利。",
+      "selection_reason": "候選：視陽H1獲利實績可查；不足：穩定需求、核准與產線尚未構成轉缺漲證據。",
+      "source_anchor": "map-visco"
+    },
+    "19": {
+      "direction": "塑化",
+      "factors": {
+        "轉": {
+          "status": "待驗",
+          "claim": "復工/價差改善只是可能路徑；南亞過往交易不是當期轉機證據",
+          "source": [
+            "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-direction-evidence-matrix-20260918.json",
+            "docs/self-media/lecture/新手投資講座/課堂主稿.json"
+          ]
+        },
+        "缺": {
+          "status": "待驗",
+          "claim": "低基期/復工不能證明客戶拿不到貨",
+          "source": [
+            "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-direction-evidence-matrix-20260918.json",
+            "docs/self-media/lecture/新手投資講座/課堂主稿.json"
+          ]
+        },
+        "漲": {
+          "status": "待驗",
+          "claim": "需同產品售價及原料價差；原料成本漲不是售價利多",
+          "source": [
+            "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-direction-evidence-matrix-20260918.json",
+            "docs/self-media/lecture/新手投資講座/課堂主稿.json"
+          ]
+        },
+        "財": {
+          "status": "待驗",
+          "claim": "本輪未完成當期利差/營益改善核對，不拿過去交易獲利充公司財",
+          "source": [
+            "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-direction-evidence-matrix-20260918.json",
+            "docs/self-media/lecture/新手投資講座/課堂主稿.json"
+          ]
+        }
+      },
+      "next_check": "看產品價差、利用率、庫存與營益率是否改善。",
+      "selection_reason": "候選：復工與利差可作觀察路徑；不足：本輪沒有當期供需、同品售價與營益改善證據。",
+      "source_anchor": "chips"
+    },
+    "20": {
+      "direction": "低軌衛星",
+      "factors": {
+        "轉": {
+          "status": "公司展望或外部轉述",
+          "claim": "昇達科客戶改版結束、恢復出貨及新訂單；併購另算",
+          "source": [
+            "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-direction-evidence-matrix-20260918.json",
+            "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-unmodeled-directions-20260918.json",
+            "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/extra-challengers.md",
+            "https://news.cnyes.com/news/id/6562930"
+          ]
+        },
+        "缺": {
+          "status": "待驗",
+          "claim": "現研究瓶頸是客戶改版節奏，不是已證實產能缺口",
+          "source": [
+            "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-direction-evidence-matrix-20260918.json",
+            "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-unmodeled-directions-20260918.json",
+            "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/extra-challengers.md"
+          ]
+        },
+        "漲": {
+          "status": "待驗",
+          "claim": "併表推升營收不是同產品漲價證據",
+          "source": [
+            "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-direction-evidence-matrix-20260918.json",
+            "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-unmodeled-directions-20260918.json",
+            "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/extra-challengers.md"
+          ]
+        },
+        "財": {
+          "status": "有實績，改善待驗",
+          "claim": "Q2有備料補償與業外；八月高年增含併表，不能當有機獲利改善",
+          "source": [
+            "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-direction-evidence-matrix-20260918.json",
+            "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-unmodeled-directions-20260918.json",
+            "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/extra-challengers.md",
+            "https://news.cnyes.com/news/id/6562930"
+          ]
+        }
+      },
+      "next_check": "看併購後有機營收、毛利與新訂單認列。",
+      "selection_reason": "候選：昇達科恢復出貨及新訂單有外部轉述；不足：瓶頸是客戶改版，獲利含一次性與併表。",
+      "source_anchor": "all-sector-decisions"
+    }
+  },
+  "editorial_rule": "狀態區分事件是否已發生、公司是否已多賺與研究仍缺哪一段；單期EPS不構成財因子改善。"
+}

@@ -1,0 +1,37 @@
+{
+  "as_of": "2026-09-29(Tue)",
+  "price_date": "2026-09-18(Fri)",
+  "rule": "漲滿分須證明同規格產品成交價提高，並區分原料成本轉嫁與產品升級；只有公司自述價格效應或混合毛利改善而未拆同規格成交價，列半分。",
+  "cases": [
+    {
+      "code": "6213",
+      "name": "聯茂",
+      "level": 0.5,
+      "reason": "公司8月營收申報稱受惠漲價效應與AI需求，未拆同規格CCL成交價、產品組合與原料成本後的利潤",
+      "sources": [
+        "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/price-note-leads.json",
+        "https://www.iteqcorp.com/investor-relations/monthly-revenues/",
+        "https://www.iteqcorp.com/wp-content/uploads/2026/08/2026-Aug_ITEQ_IR-Presentation-%E4%B8%AD%E6%96%87.pdf"
+      ]
+    },
+    {
+      "code": "1303",
+      "name": "南亞",
+      "level": 0.5,
+      "reason": "公司2026上半年簡報稱電子材料調漲售價，但同時產品升級、銅價、利用率與化工報價變動，未拆同規格成交價及成本轉嫁",
+      "sources": [
+        "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r91-q4-audit/source-text/1303-2026h1-presentation.txt",
+        "https://www.npc.com.tw/npcfile/public/report/premat/20260910134353986.pdf#page=7"
+      ]
+    },
+    {
+      "code": "2327",
+      "name": "國巨",
+      "level": 0.5,
+      "reason": "公司2026Q2法說稱毛利率增加受價格調整與AI產品組合優化共同影響，且投入成本上升；未拆同規格成交價與成本轉嫁",
+      "sources": [
+        "https://yageogroup.com/content/Resource%20Library/Financial/YAGEO%202Q26_Earnings%20Conference%20Presentation_CH.pdf#page=4"
+      ]
+    }
+  ]
+}

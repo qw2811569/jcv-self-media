@@ -1,0 +1,88 @@
+{
+  "status": "PASS",
+  "source_unchanged_during_run": true,
+  "producer_sha256": "ec830f30a11ca7835e69394f8d26ebe5a16cd7a1b5d6d9a2348dd8e58a96944f",
+  "verifier_sha256": "0e30e7bbc999b580a1c0ff589a444dea2f65ed8e0347e48bb677a77ce51bc9ec",
+  "mutation_runner_sha256": "b9e4d471861b5f83d43350d8989da80275d2f1cfef3d3ea0ec1bc1dde95493e4",
+  "cases": [
+    {
+      "case": "missing_raw_start",
+      "producer_exit": 0,
+      "observed": {
+        "primary": null,
+        "reasons": [
+          "no_actual_start_close"
+        ],
+        "unchanged_other_windows": true,
+        "valid_n_change": -1
+      },
+      "passed": true
+    },
+    {
+      "case": "missing_adj_start",
+      "producer_exit": 0,
+      "observed": {
+        "primary": null,
+        "reasons": [
+          "no_adjusted_start_close"
+        ],
+        "unchanged_other_windows": true,
+        "valid_n_change": -1
+      },
+      "passed": true
+    },
+    {
+      "case": "zero_raw_with_adj_price",
+      "producer_exit": 0,
+      "observed": {
+        "primary": null,
+        "reasons": [
+          "no_actual_start_close"
+        ],
+        "unchanged_other_windows": true,
+        "valid_n_change": -1
+      },
+      "passed": true
+    },
+    {
+      "case": "duplicate_stock",
+      "producer_exit": 1,
+      "passed": true,
+      "observed": "AssertionError: duplicate: price-2026-08-18.json.gz"
+    },
+    {
+      "case": "wrong_snapshot_date",
+      "producer_exit": 1,
+      "passed": true,
+      "observed": "AssertionError: wrong date: price-2026-08-18.json.gz"
+    },
+    {
+      "case": "wrong_market_mapping",
+      "producer_exit": 0,
+      "verifier_exit": 1,
+      "observed": [
+        "3324 market matches official ISIN"
+      ],
+      "passed": true
+    },
+    {
+      "case": "wrong_revenue_month",
+      "producer_exit": 1,
+      "passed": true,
+      "observed": "AssertionError: wrong revenue month: 2330"
+    },
+    {
+      "case": "relative_resilience_is_not_rising",
+      "producer_exit": 0,
+      "observed": {
+        "absolute": -5.000000000000004,
+        "relative": 9.999999999999996,
+        "signals": [
+          "aug_positive_yoy_above_ytd_yoy"
+        ]
+      },
+      "passed": true
+    }
+  ],
+  "scope": "isolated copies/symlinks of real inputs, real producer runs, originals never edited"
+}

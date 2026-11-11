@@ -1,0 +1,161 @@
+{
+  "status": "APPROVED",
+  "scope": "Observer-only; no frozen teaching changes; no factor or catalyst changes",
+  "code": "3491",
+  "before": {
+    "id": 20,
+    "direction": "低軌衛星",
+    "representative": {
+      "code": "3491",
+      "name": "昇達科"
+    },
+    "factors": {
+      "轉": {
+        "level": 0.5,
+        "reason": "新訂單線索屬外部轉述",
+        "sources": [
+          "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-direction-evidence-matrix-20260918.json",
+          "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-unmodeled-directions-20260918.json",
+          "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/extra-challengers.md",
+          "https://news.cnyes.com/news/id/6562930"
+        ]
+      },
+      "缺": {
+        "level": 0,
+        "reason": "缺產品缺貨數據",
+        "sources": [
+          "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-direction-evidence-matrix-20260918.json",
+          "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-unmodeled-directions-20260918.json",
+          "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/extra-challengers.md"
+        ]
+      },
+      "漲": {
+        "level": 0,
+        "reason": "缺同品調價數據",
+        "sources": [
+          "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-direction-evidence-matrix-20260918.json",
+          "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-unmodeled-directions-20260918.json",
+          "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/extra-challengers.md"
+        ]
+      },
+      "財": {
+        "level": 0,
+        "reason": "營益3.14→2.41億元；營益率30.74%→26.77%",
+        "sources": [
+          "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-unmodeled-directions-20260918.json",
+          "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-20-R76/research/raw/mops-3491-2026Q1.big5.html",
+          "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-20-R76/research/raw/mops-3491-2026Q2.big5.html"
+        ]
+      }
+    },
+    "valuation": {
+      "baseUpsidePct": -64.00511182108626,
+      "basis": "條件模型價：同窗EPS 16.09 × 35.00倍 ≈ 563.32元；563.32 ÷ 2026-09-18(Fri)收盤 1565.00 − 1 ≈ -64.01%",
+      "source": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-unmodeled-directions-20260918.json",
+      "comparable": true,
+      "multipleQuality": "research",
+      "multipleSourceTier": "內部凍結研究情境倍數",
+      "sources": [
+        "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-unmodeled-directions-20260918.json",
+        "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/latest-comparison.json"
+      ],
+      "priceDate": "2026-09-18(Fri)",
+      "originalBasis": "同窗EPS 16.09×35倍"
+    },
+    "catalyst": {
+      "event": true,
+      "dated": true,
+      "profitLink": false,
+      "reason": "客戶衛星改版後訂單重啟，公司預期第四季為年內高峰；下半年毛利目標60%，尚未接入季度獲利模型。",
+      "sources": [
+        "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-direction-evidence-matrix-20260918.json",
+        "https://www.cna.com.tw/news/afe/202608060341.aspx"
+      ]
+    },
+    "headline": "低軌衛星有新單線索，基準估值已低於現價。",
+    "evidence_depth": {
+      "scope": "Q4催化",
+      "status": "deep"
+    }
+  },
+  "after": {
+    "id": 20,
+    "direction": "低軌衛星",
+    "representative": {
+      "code": "3491",
+      "name": "昇達科"
+    },
+    "factors": {
+      "轉": {
+        "level": 0.5,
+        "reason": "新訂單線索屬外部轉述",
+        "sources": [
+          "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-direction-evidence-matrix-20260918.json",
+          "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-unmodeled-directions-20260918.json",
+          "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/extra-challengers.md",
+          "https://news.cnyes.com/news/id/6562930"
+        ]
+      },
+      "缺": {
+        "level": 0,
+        "reason": "缺產品缺貨數據",
+        "sources": [
+          "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-direction-evidence-matrix-20260918.json",
+          "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-unmodeled-directions-20260918.json",
+          "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/extra-challengers.md"
+        ]
+      },
+      "漲": {
+        "level": 0,
+        "reason": "缺同品調價數據",
+        "sources": [
+          "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-direction-evidence-matrix-20260918.json",
+          "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-unmodeled-directions-20260918.json",
+          "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/extra-challengers.md"
+        ]
+      },
+      "財": {
+        "level": 0,
+        "reason": "營益3.14→2.41億元；營益率30.74%→26.77%",
+        "sources": [
+          "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-unmodeled-directions-20260918.json",
+          "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-20-R76/research/raw/mops-3491-2026Q1.big5.html",
+          "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-20-R76/research/raw/mops-3491-2026Q2.big5.html"
+        ]
+      }
+    },
+    "valuation": {
+      "baseUpsidePct": null,
+      "basis": "同窗估值重估中。舊563.32元保留為歷史情境；Q3、Q4收入假設已更新。沿用舊2027H1假設與35倍時，敏感度仍低於2026-09-18(Fri)收盤1,565元；併購後歸母獲利、稀釋股數及2027H1尚待重建。",
+      "source": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-unmodeled-directions-20260918.json",
+      "comparable": false,
+      "multipleQuality": "missing",
+      "multipleSourceTier": "無可比倍數",
+      "sources": [
+        "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-unmodeled-directions-20260918.json",
+        "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/latest-comparison.json",
+        "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r95-primary-outlook/3491-profit-sensitivity.json",
+        "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r96-valuation-adoption/conditional-crosscheck.json"
+      ],
+      "priceDate": "2026-09-18(Fri)",
+      "originalBasis": "同窗EPS 16.09×35倍"
+    },
+    "catalyst": {
+      "event": true,
+      "dated": true,
+      "profitLink": false,
+      "reason": "客戶衛星改版後訂單重啟，公司預期第四季為年內高峰；下半年毛利目標60%，尚未接入季度獲利模型。",
+      "sources": [
+        "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-direction-evidence-matrix-20260918.json",
+        "https://www.cna.com.tw/news/afe/202608060341.aspx"
+      ]
+    },
+    "headline": "低軌衛星新單重啟；現價仍高於35倍研究情境，歸母估值待補。",
+    "evidence_depth": {
+      "scope": "Q4催化",
+      "status": "deep"
+    }
+  },
+  "historical_model": "../r18-unmodeled-directions-20260918.json#/models/9",
+  "decision_basis": "The old arithmetic remains a historical scenario. Its acquisition-adjusted parent-earnings bridge remains incomplete and newer revenue assumptions have not been integrated; it should not stand as a current strong exclusion claim."
+}

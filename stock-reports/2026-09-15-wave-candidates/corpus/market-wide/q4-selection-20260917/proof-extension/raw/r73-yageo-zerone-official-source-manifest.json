@@ -1,0 +1,47 @@
+{
+  "retrieved_date": "2026-09-20(Sun)",
+  "files": [
+    {
+      "path": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/raw/r73-yageo-2327-2026Q2-mops-xbrl.big5.html",
+      "source_url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=2327&SYEAR=2026&SSEASON=2&REPORT_ID=C",
+      "bytes": 1505965,
+      "sha256": "fea50a6c9637e387c11d1c20ef492a34ae1f003fb1e09cad7a2423507ef6278c"
+    },
+    {
+      "path": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/raw/r73-yageo-2327-2026Q2-official.pdf",
+      "source_url": "MOPS電子文件下載 filename=202602_2327_AI1.pdf; query https://doc.twse.com.tw/server-java/t57sb01?step=1&colorchg=1&co_id=2327&year=115&seamon=2&mtype=A",
+      "bytes": 2150692,
+      "sha256": "cf0bc1a51edb3fc3fc0160310c7c903b36e3766ce80fb3eaa8d949bc0c4d9561"
+    },
+    {
+      "path": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/raw/r73-twse-company-basics-listed-20260918.json",
+      "source_url": "https://openapi.twse.com.tw/v1/opendata/t187ap03_L",
+      "bytes": 1326320,
+      "sha256": "1055ea955680058ff68c913882124e7fddd2815182f8b62503deb10c6c090439"
+    },
+    {
+      "path": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/raw/r73-tpex-company-basics-otc-20260919.json",
+      "source_url": "https://www.tpex.org.tw/openapi/v1/mopsfin_t187ap03_O",
+      "bytes": 1073225,
+      "sha256": "0c246821c9b1cad92c04c7c75e02448b4451d72bb16cb0c0500b2ca3d5c40269"
+    },
+    {
+      "path": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/raw/r73-zerone-3029-2026Q2-mops-xbrl.big5.html",
+      "source_url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=3029&SYEAR=2026&SSEASON=2&REPORT_ID=C",
+      "bytes": 624262,
+      "sha256": "1db9c29646695714b283be170b945d5f1f384e995f0ba267640110d7271349f4"
+    },
+    {
+      "path": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/raw/r73-zerone-3029-2026Q2-official.pdf",
+      "source_url": "MOPS電子文件下載 filename=202602_3029_AI1.pdf; query https://doc.twse.com.tw/server-java/t57sb01?step=1&colorchg=1&co_id=3029&year=115&seamon=2&mtype=A",
+      "bytes": 1511098,
+      "sha256": "580c42df36d5458c32b9fbdaa847fe0fb48b18e2e93a7dacf5d74cfdcc0840d3"
+    },
+    {
+      "path": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/raw/r73-zerone-3029-2025Q4-mops-xbrl.big5.html",
+      "source_url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=3029&SYEAR=2025&SSEASON=4&REPORT_ID=C",
+      "bytes": 596935,
+      "sha256": "c0d7afdebef967e51ea89a14673ad148eac8345793908abe1f1ce81c53a2d021"
+    }
+  ]
+}

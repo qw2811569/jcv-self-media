@@ -1,0 +1,89 @@
+{
+  "schema_version": "r91-q4-audit-v1",
+  "as_of": "2026-09-18(Fri)",
+  "scope": "僅判斷2026年第四季（2026-10至2026-12）具名事件、日期窗口、獲利傳導；不改現行地圖、score、課程或VM。月份級來源保留月份，不補捏日期。",
+  "companies": [
+    {
+      "code": "1560",
+      "name": "中砂",
+      "sector": "半導體製程耗材",
+      "coverage": {
+        "official_documents": [
+          {"file": "raw/1560/20260811-presentation.pdf", "pages_read": "1-36/36", "text_snapshot": "raw/1560/20260811-presentation.txt", "visual_check": "raw/1560/page-13.png"},
+          {"file": "raw/1560/2026Q2-official.pdf", "pages_read": "1-59/59", "text_snapshot": "raw/1560/2026Q2-official.txt"},
+          {"file": "raw/1560/2026Q2-mops.html", "coverage": "官方MOPS HTML快照已保存；HTML為XBRL完整頁面，非逐頁PDF。"}
+        ],
+        "q4_search_result": "法說第13頁明列2026年第四季DBU月產能目標7萬顆以上；同頁明列SBU 12吋產能自2026年6月增至40萬片並將滿載至年底。未找到Q4具體營收、價格、毛利或認列金額。"
+      },
+      "verified_facts": [
+        {"fact": "2026-08-11(Tue)法說簡報第13頁，公司展望寫DBU 2026年第四季產能目標7萬顆以上。", "source": "raw/1560/20260811-presentation.pdf", "page": 13, "meaning": "具名且落在Q4的產能里程碑，但屬公司目標，不是已完成或客戶短缺。"},
+        {"fact": "同頁寫SBU 12吋產能自2026年6月增至40萬片並將滿載至年底，增加產能以先進製程客戶高階再生晶圓為主。", "source": "raw/1560/20260811-presentation.pdf", "page": 13, "meaning": "提供Q4時間窗與產品方向；仍是公司展望，沒有逐季量價或客戶訂單承諾。"},
+        {"fact": "法說第9頁列2Q26 DBU營收7.8億元、季增9.1%；第10頁列SBU 2Q26營收10.8億元、季增4.4%；第5頁列1H26營收47.9億元、年增23.1%、EPS 6.44。", "source": "raw/1560/20260811-presentation.pdf", "pages": [5,9,10], "meaning": "這是已發生的2026上半年／第二季財務與營運，不直接等於Q4獲利。"},
+        {"fact": "法說第13頁另寫2027年將增加至43萬片產能。", "source": "raw/1560/20260811-presentation.pdf", "page": 13, "meaning": "明確排除於2026 Q4催化之外。"}
+      ],
+      "counterevidence": [
+        {"point": "滿載目標不等於客戶買不到", "evidence": "官方只寫『將滿載至年底』，未揭露客戶名稱、訂單量、價格或供給缺口；因此不能把滿載轉寫成供不應求。", "source": "raw/1560/20260811-presentation.pdf", "page": 13},
+        {"point": "DBU 7萬顆是產能目標，不是獲利金額", "evidence": "官方同頁只有月產能目標，沒有單價、出貨率、產品組合、毛利率或Q4營益橋。", "source": "raw/1560/20260811-presentation.pdf", "page": 13},
+        {"point": "ABU調價證據不在官方原件", "evidence": "本輪保存並完整閱讀的官方法說與財報未找到Q4 ABU調價條款；舊研究所列投顧報導只能維持二手線索，不升為官方事實。", "source": "本輪官方文件coverage"}
+      ],
+      "old_profit_link_source_audit": {
+        "conclusion": "舊研究的profitLink並非只靠法說直接給EPS；既有模型確實建立『產能／組合假設→總營收→毛利／營益→歸母→Q4 EPS』的可重算橋，但這是研究模型假設，不是公司逐部門指引。依與其他方向相同的判據，綜合證據的profitLink可維持true；官方單獨證據仍為未量化。",
+        "source_chain": [
+          {"file": "proof-extension/challengers-research.md", "lines": "94-98", "evidence": "基準九月9.3億元、Q4營收29.869818億元（較Q2約+19.8%；原模型欄位為revenue_bn=2.9869818，單位十億元），明說已把DBU擴產、SBU新增容量完整季度及ABU調價／組合效應反映到總收入；並明示這是總體情境，不是公司逐部門訂單拆分。"},
+          {"file": "proof-extension/challengers-models.json", "json_pointer": "companies.1560.base.quarters[1]", "evidence": "原始欄位單位為十億元：revenue_bn=2.9869818（29.869818億元）、gross_profit_bn=1.254532356（12.54532356億元）、operating_profit_bn=0.806485086（8.06485086億元）、parent_profit_bn=0.679120182048（6.79120182048億元）、EPS=4.409871312；以歸母6.79120182048億元／1.54億股=EPS4.409871312重算一致。"},
+          {"file": "proof-extension/challengers-model-tables.md", "lines": "48-55", "evidence": "保存1560基準逐季盈利橋與Q4 EPS 4.4099。"}
+        ],
+        "limits": "該橋將DBU／SBU產能與ABU調價／組合效應合併進總體情境，沒有逐部門新增出貨量、ASP或毛利拆分；可支持模型有獲利傳導，不能改寫成公司已承諾Q4獲利。"
+      },
+      "q4_catalyst": {
+        "event": {"value": true, "reason": "官方具名DBU 2026年第四季月產能目標7萬顆以上，以及SBU 12吋產能年底滿載，均是具名營運里程碑；但未證明已完成。", "evidence": [{"file": "raw/1560/20260811-presentation.pdf", "page": 13}]},
+        "dated": {"value": true, "reason": "官方明列『2026年第四季』及『滿載至年底』；這是Q4窗口，未公告日級日期。", "evidence": [{"file": "raw/1560/20260811-presentation.pdf", "page": 13}]},
+        "profitLink": {"value": true, "reason": "既有模型可重算『Q4容量／組合假設→總營收29.869818億元→營益8.06485086億元→歸母6.79120182048億元→EPS4.409871312』；官方p13另明寫高階產品組合提高以提升營收及毛利率。模型原始revenue_bn／operating_profit_bn／parent_profit_bn欄位單位均為十億元，已按十億元×10轉為億元；歸母6.79120182048億元／1.54億股=EPS4.409871312。這是研究模型總體情境，不是公司逐部門Q4 guidance，官方單獨證據仍未量化。", "evidence": [{"file": "proof-extension/challengers-research.md", "lines": "94-98"}, {"file": "proof-extension/challengers-models.json", "json_pointer": "companies.1560.base.quarters[1]"}, {"file": "raw/1560/20260811-presentation.pdf", "page": 13}]}
+      },
+      "old_claim_correction": "舊說法『年底再生晶圓滿載與DBU月產能7萬顆』可保留為官方Q4展望；不得改寫成已完成或公司保證獲利。原profitLink=true有既有模型容量→總收入→EPS橋支持，維持true但標明為研究模型／非公司guidance。",
+      "plain_story": "中砂把2026年第四季寫成兩個產能里程碑：DBU月產能目標7萬顆以上，SBU再生晶圓產能預計滿載到年底；但公司沒有給Q4量價與獲利橋，故事成立在產能方向，還不到獲利已落袋。"
+    },
+    {
+      "code": "6446",
+      "name": "藥華藥",
+      "sector": "藥品／CDMO",
+      "coverage": {
+        "official_documents": [
+          {"file": "raw/6446/20260825-presentation.pdf", "pages_read": "1-30/30", "text_snapshot": "raw/6446/20260825-presentation.txt", "visual_check": "raw/6446/page-16.png"},
+          {"file": "raw/6446/20260812-presentation.pdf", "pages_read": "1-26/26", "text_snapshot": "raw/6446/20260812-presentation.txt"},
+          {"file": "raw/6446/2026Q2-official.pdf", "pages_read": "1-69/69", "text_snapshot": "raw/6446/2026Q2-official.txt"},
+          {"file": "raw/6446/2026Q2-mops.html", "coverage": "官方MOPS HTML快照已保存；HTML為XBRL完整頁面，非逐頁PDF。"}
+        ],
+        "q4_search_result": "2026-08-25法說第16頁與2026-08-12法說第17頁均列中國2026.11、韓國2026.12，標題為預計取證時間（申請日期）。未找到公司對Q4營收金額、取證後醫保／准入時程或獲利認列的明確數字。"
+      },
+      "verified_facts": [
+        {"fact": "2026-08-25(Tue)法說簡報第16頁列中國2026.11、韓國2026.12，並標示『預計取證時間（申請日期）』。", "source": "raw/6446/20260825-presentation.pdf", "page": 16, "meaning": "是公司列出的Q4月份級監管里程碑；日期未公告，不能補星期或日。"},
+        {"fact": "2026-08-12(Wed)玉山場法說第17頁交叉列相同中國2026.11、韓國2026.12。", "source": "raw/6446/20260812-presentation.pdf", "page": 17, "meaning": "獨立場次的公司簡報重複支持月份，但仍是預計、非核准完成。"},
+        {"fact": "2026-08-25法說第4頁列2026 Q2營收68.6億元、年增90%；第16頁同頁也列台灣2026-05-12、 日本2026-08-24已取證，美國2026-08-30 PDUFA date。", "source": "raw/6446/20260825-presentation.pdf", "pages": [4,16], "meaning": "Q2財務及台灣、日本已發生事件不挪作Q4；美國8月窗口亦已在截點前過去。"},
+        {"fact": "2026-08-25法說第18頁寫美國ET申請自2025-12-29進入實質審查，FDA自2026-02-23展開GCP現場查核。", "source": "raw/6446/20260825-presentation.pdf", "page": 18, "meaning": "提供美國審查背景，非2026 Q4事件。"}
+      ],
+      "counterevidence": [
+        {"point": "取證不是收入認列", "evidence": "公司簡報僅列中國、韓國預計月份，未給取證後醫保談判、醫院准入、定價、出貨或Q4認列時點；取證事件不能直接變成Q4獲利。", "source": "raw/6446/20260825-presentation.pdf", "page": 16},
+        {"point": "兩場法說的月份仍屬預計", "evidence": "2026-08-12與2026-08-25簡報都明列『預計取證時間』，而非已取證；截至2026-09-18(Fri)本輪官方文件未找到中國或韓國已核准的後續公告。", "source": "raw/6446/20260812-presentation.pdf p17; raw/6446/20260825-presentation.pdf p16"},
+        {"point": "不得把2027管線算進Q4", "evidence": "第24頁以2026–2027產品／臨床目標描述中長期進度，未納入本次Q4判斷。", "source": "raw/6446/20260825-presentation.pdf", "page": 24}
+      ],
+      "q4_catalyst": {
+        "event": {"value": true, "reason": "兩場公司法說均具名列出中國ET預計2026年11月、韓國ET預計2026年12月取證，屬Q4監管事件；狀態仍是預計。", "evidence": [{"file": "raw/6446/20260825-presentation.pdf", "page": 16}, {"file": "raw/6446/20260812-presentation.pdf", "page": 17}]},
+        "dated": {"value": true, "reason": "官方提供2026.11與2026.12月份窗口；精確日未公告，保留月份級，不虛構日期。", "evidence": [{"file": "raw/6446/20260825-presentation.pdf", "page": 16}]},
+        "profitLink": {"value": false, "reason": "沒有Q4營收金額、定價、醫保／醫院准入、出貨或認列時點；取證完成也不等同當季獲利已實現。", "evidence": [{"file": "raw/6446/20260825-presentation.pdf", "page": 16}]}
+      },
+      "old_claim_correction": "舊說法『中國ET預計2026.11取證』仍有兩場官方法說原文支持；應明示為月份級、申請日期／預計時間，保留event與dated，profitLink維持false，不把Q4取證推成收入。",
+      "plain_story": "藥華藥法說把中國ET取證放在2026年11月、韓國放在12月，兩場簡報都有寫；這是可追蹤的Q4監管窗口，但仍是預計且沒有醫保、准入、定價或認列數字，所以事件有，獲利橋還沒有。"
+    }
+  ],
+  "source_manifest": [
+    {"local_file": "raw/1560/20260811-presentation.pdf", "url": "https://mopsov.twse.com.tw/nas/STR/156020260811M001.pdf", "sha256": "4c7efae2a9cd1ee85d4e2cde82c2af00f23c8250f03d61848f2e401e2f78027f", "pages": 36},
+    {"local_file": "raw/6446/20260825-presentation.pdf", "url": "https://mopsov.twse.com.tw/nas/STR/644620260825M001.pdf", "sha256": "72069766fa7a922e53a84df536a0b539def1d680b4a44d1849779ccb5dec2bfe", "pages": 30},
+    {"local_file": "raw/6446/20260812-presentation.pdf", "url": "https://mopsov.twse.com.tw/nas/STR/644620260812M001.pdf", "sha256": "af547e6050f2b0ef3e045f0e672aab567f8ccc6a97cd6062bb9f07af89a42380", "pages": 26},
+    {"local_file": "raw/1560/2026Q2-official.pdf", "url": null, "sha256": "6f554b0e9180935ebab5ae90fc009884dec8fef4c1144fb475c175c33a0e8faa", "pages": 59, "provenance": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/1560/2026Q2.pdf", "url_note": "封存檔未保留可重現直鏈或查詢參數；t05st01僅為MOPS查詢入口。"},
+    {"local_file": "raw/6446/2026Q2-official.pdf", "url": null, "sha256": "a51df5bb29a700d30574701d85bd78723d73e2881ee403617b09bc8afb286bb9", "pages": 69, "provenance": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-20-R76/research/raw/pec-6446-2026Q2-official.pdf", "url_note": "封存檔未保留可重現直鏈或查詢參數；t05st01僅為MOPS查詢入口。"},
+    {"local_file": "raw/1560/2026Q2-mops.html", "url": null, "sha256": "1b5a4f7382a5700548c7d3820550cc5592cfc4aead1a0b5da63581340fa6db77", "provenance": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-20-R76/research/raw/financial-qoq/mops-1560-2026Q2.big5.html", "url_note": "封存檔未保留原始查詢參數；t05st01僅為MOPS查詢入口。"},
+    {"local_file": "raw/6446/2026Q2-mops.html", "url": null, "sha256": "21c7165133d3c549d639caa5e61b9ad5112abb25811d97a7ce699fcb9fcef2d1", "provenance": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-20-R76/research/raw/mops-6446-2026Q2.big5.html", "url_note": "封存檔未保留原始查詢參數；t05st01僅為MOPS查詢入口。"}
+  ],
+  "not_found_scope": "截至2026-09-18(Fri)，在上述兩家公司官方法說全文、2026H1官方財報全文、MOPS官方HTML快照及同場次交叉簡報中，未找到Q4具體營收／價格／獲利認列金額；這只表示本次查核範圍未取得，不表示事件不存在。"
+}

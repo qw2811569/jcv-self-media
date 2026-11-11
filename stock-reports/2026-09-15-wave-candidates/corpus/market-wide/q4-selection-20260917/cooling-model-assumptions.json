@@ -1,0 +1,197 @@
+{
+  "research_date": "2026-09-17(Thu)",
+  "price_date": "2026-09-15(Tue)",
+  "price_twd": 3115,
+  "earnings_window": "2026H2–2027H1",
+  "units": "NTD billion; shares billion; EPS/price NTD",
+  "shares": {
+    "registered_bn": 0.392670107,
+    "q2_diluted_weighted_bn": 0.39993,
+    "modeled_bn": 0.4,
+    "extra_dilution_stress_bn": 0.408,
+    "method": "Use 400 million as research proforma diluted denominator, informed by official Q2 399.930 million. Not formal future IAS33 EPS. No CB assumed."
+  },
+  "cases": {
+    "bear": {
+      "september_revenue_bn": 18,
+      "q4_qoq": 0.05,
+      "q1_2027_qoq": -0.1,
+      "q2_2027_qoq": 0.03,
+      "gross_margin": [
+        0.31,
+        0.3,
+        0.295,
+        0.3
+      ],
+      "opex_ratio": [
+        0.055,
+        0.055,
+        0.055,
+        0.055
+      ],
+      "nonop_ratio": -0.002,
+      "tax_rate": 0.28,
+      "parent_pat_share": 0.91,
+      "pe": 24,
+      "reason": "September below August: deliveries slip; limited Q4 recovery; Q1 seasonality; material/ramp cost pressure; multiple discount 20% from 30."
+    },
+    "base": {
+      "q3_vs_q2": 0.176,
+      "q4_qoq": 0.2,
+      "q1_2027_qoq": 0.03,
+      "q2_2027_qoq": 0.05,
+      "gross_margin": [
+        0.33,
+        0.34,
+        0.345,
+        0.35
+      ],
+      "opex_ratio": [
+        0.052,
+        0.051,
+        0.051,
+        0.05
+      ],
+      "nonop_ratio": 0.003,
+      "tax_rate": 0.27,
+      "parent_pat_share": 0.925,
+      "pe": 30,
+      "reason": "Q3/Q4 revenue growth from named Daiwa 2026-09-10 media summary; 2027Q1/Q2 +3/+5% are research assumptions before major new capacity starts Q3. Margin gradually improves with mix from actual Q2 32.57%; 30x uses named external current reference but a different independently modeled earnings window."
+    },
+    "bull": {
+      "september_revenue_bn": 21,
+      "q4_qoq": 0.25,
+      "q1_2027_qoq": 0.1,
+      "q2_2027_qoq": 0.1,
+      "gross_margin": [
+        0.34,
+        0.35,
+        0.36,
+        0.37
+      ],
+      "opex_ratio": [
+        0.05,
+        0.049,
+        0.048,
+        0.048
+      ],
+      "nonop_ratio": 0.005,
+      "tax_rate": 0.26,
+      "parent_pat_share": 0.93,
+      "pe": 33,
+      "reason": "Faster existing-line yield/utilization and liquid-cooling mix gains, no booking planned 2027Q3 new capacity early. Joint favorable stress, not a probability-weighted expectation. PE 10% premium to 30 only if execution warrants."
+    }
+  },
+  "joint_stress": {
+    "base_volume_multiplier": 0.9,
+    "asp_multiplier": 0.97,
+    "unit_cost_multiplier": 1.04,
+    "manufacturing_variable_share": 0.8,
+    "opex_variable_share": 0.3,
+    "tax_rate": 0.28,
+    "parent_pat_share": 0.91,
+    "nonop_ratio": -0.002,
+    "pe": 27,
+    "reason": "Delayed volume, mix/ASP pressure, cost inflation and fixed factory/engineering burden together. Manufacturing fixed portion 20% and opex fixed portion 70% are explicit research assumptions."
+  },
+  "sources": [
+    {
+      "id": "official_q2",
+      "url": "https://doc.twse.com.tw/server-java/t57sb01?step=9&kind=A&co_id=3017&filename=202602_3017_AI1.pdf",
+      "publication": "2026-08-12(Wed)",
+      "local": "cooling-sources/3017-2026Q2-financial.pdf",
+      "pages_pdf_1_based": [
+        6,
+        7,
+        29,
+        39,
+        40
+      ],
+      "scope": "Q1/H1 bridge, tax, parent/NCI, capital, diluted share count"
+    },
+    {
+      "id": "official_presentation",
+      "url": "https://mopsov.twse.com.tw/nas/STR/301720260812M001.pdf",
+      "publication": "2026-08-12(Wed)",
+      "local": "cooling-sources/3017-20260812-presentation.pdf",
+      "pages_pdf_1_based": [
+        3,
+        4,
+        13,
+        15,
+        16,
+        17,
+        18,
+        19
+      ],
+      "scope": "Q2 actuals, server mix, cash flow"
+    },
+    {
+      "id": "monthly_official",
+      "url": "https://openapi.twse.com.tw/v1/opendata/t187ap05_L",
+      "period": "2026-08",
+      "local": "../raw/revenue-listed.json.gz",
+      "scope": "July/August/YTD revenue"
+    },
+    {
+      "id": "capital_official",
+      "url": "https://openapi.twse.com.tw/v1/opendata/t187ap03_L",
+      "snapshot": "2026-09-15(Tue)",
+      "local": "../raw/companies-listed.json.gz",
+      "scope": "392670107 registered issued shares"
+    },
+    {
+      "id": "daiwa_media",
+      "url": "https://finance.technews.tw/2026/09/10/avc-gb300-asic-cold-plate/",
+      "publication": "2026-09-10(Thu)",
+      "source_level": "named broker media summary, not broker original",
+      "facts": {
+        "q3_qoq": 0.176,
+        "q4_qoq": 0.2,
+        "revenue_2026_bn": 225.252,
+        "revenue_2027_bn": 317.002,
+        "core_diluted_eps_2026": 105.88,
+        "core_diluted_eps_2027": 160.39,
+        "target_pe": 30,
+        "target_price_12_month": 4465,
+        "capacity_timing": "Most additional equipment in 2027Q2; production in 2027Q3"
+      },
+      "scope": "external forecast calibration, not 3 month price guarantee"
+    },
+    {
+      "id": "guidance_interview",
+      "url": "https://gfemobile.cnyes.com/news/id/6573281",
+      "publication": "2026-08-12(Wed)",
+      "scope": "Company interview: GPU gradual Q3 end ramp, ASIC volume Q4; H2 better than H1"
+    },
+    {
+      "id": "latest_capacity_news",
+      "url": "https://tw.stock.yahoo.com/news/asic%E6%BB%B2%E9%80%8F%E7%8E%87%E5%8D%87-%E5%A5%87%E9%8B%90%E6%98%8E%E5%B9%B4%E6%B6%B2%E5%86%B7%E6%93%B4%E7%94%A2%E9%80%BE5%E6%88%90-030300982.html",
+      "publication": "2026-09-14(Mon)",
+      "timezone_note": "Use article MoneyDJ original timestamp, not Yahoo US-local display",
+      "scope": "2027Q1 may grow sequentially; majority new factory equipment Q2 2027 then Q3 production"
+    },
+    {
+      "id": "capital_notice",
+      "url": "https://tw.stock.yahoo.com/news/%E5%A5%87%E9%8B%90%E5%93%A1%E5%B7%A5%E8%AA%8D%E8%82%A1%E6%AC%8A%E6%86%91%E8%AD%89%E6%96%BC%E7%AC%AC%E4%BA%8C%E5%AD%A3%E8%A1%8C%E4%BD%BF%E6%89%80%E7%99%BC%E8%A1%8C%E4%B9%8B%E6%99%AE%E9%80%9A%E8%82%A1%E5%B7%B2%E4%B8%8A%E5%B8%82127-100%E8%82%A1-015800297.html",
+      "publication": "2026-09-09(Wed)",
+      "event": "2026-09-04(Fri)",
+      "scope": "Issuer notice reprint: registered shares after 127100 new shares =392670107"
+    },
+    {
+      "id": "price_official",
+      "url": "https://openapi.twse.com.tw/v1/exchangeReport/BWIBBU_ALL",
+      "snapshot": "2026-09-15(Tue)",
+      "local": "../raw/official-listed-multiples.json.gz",
+      "scope": "TTM PE41.52 not a forward PE assumption"
+    },
+    {
+      "id": "close_official",
+      "url": "https://openapi.twse.com.tw/v1/exchangeReport/STOCK_DAY_ALL",
+      "snapshot": "2026-09-15(Tue)",
+      "local": "../raw/close-listed.json.gz",
+      "derived": "../derived/stocks.json",
+      "scope": "Frozen price3115 independently matched in preexisting full-market corpus"
+    }
+  ]
+}

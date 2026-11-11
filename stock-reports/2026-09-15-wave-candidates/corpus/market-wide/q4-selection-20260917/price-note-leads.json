@@ -1,0 +1,360 @@
+{
+  "source": "../derived/stocks.json",
+  "source_sha256": "941c6d5bfceb6750372bd57b2a5ea708cb36a7c622f045318af84e212fa44873",
+  "revenue_period": "2026-08",
+  "original_regex_n": 32,
+  "expanded_text_leads_n": 35,
+  "interpretation": "文字線索數，非證成漲價公司數；非全部漲價公司的完整清單。",
+  "rows": [
+    {
+      "code": "1709",
+      "name": "和益",
+      "issuer_quote": "因原料成本上漲，調高產品售價及本期三角貿易銷售較去年同期增加所致。",
+      "original_claude_regex_match": true,
+      "research_reading": "成本轉嫁與交易組合，仍須查利差",
+      "same_product_price_rise_proven": false,
+      "q4_continuation_proven": false,
+      "automatic_buy_signal": false
+    },
+    {
+      "code": "1714",
+      "name": "和桐",
+      "issuer_quote": "115年8月營收較去年同期增加達50%以上，主係產品銷量、售價皆較去年同期增加。",
+      "original_claude_regex_match": true,
+      "research_reading": "公司申報價格效應；同品／組合、漲幅、持續性與利潤仍需分解",
+      "same_product_price_rise_proven": false,
+      "q4_continuation_proven": false,
+      "automatic_buy_signal": false
+    },
+    {
+      "code": "1727",
+      "name": "中華化",
+      "issuer_quote": "115年8月月營收較去年同期增加達50%以上，主係出貨量增加及銷售單價上漲所致。",
+      "original_claude_regex_match": true,
+      "research_reading": "公司申報價格效應；同品／組合、漲幅、持續性與利潤仍需分解",
+      "same_product_price_rise_proven": false,
+      "q4_continuation_proven": false,
+      "automatic_buy_signal": false
+    },
+    {
+      "code": "2025",
+      "name": "千興",
+      "issuer_quote": "本月及本年營收較去年同期增加，係因鎳價上漲帶動不銹鋼售價提高，另一因素為去年基期較低，造成增加數大幅成長。",
+      "original_claude_regex_match": true,
+      "research_reading": "原料帶動售價且有低基期，不等於利潤擴張",
+      "same_product_price_rise_proven": false,
+      "q4_continuation_proven": false,
+      "automatic_buy_signal": false
+    },
+    {
+      "code": "2354",
+      "name": "鴻準",
+      "issuer_quote": "受IC板漲價，疊加客戶為應對價差及旺季提前備貨拉貨共同影響。",
+      "original_claude_regex_match": false,
+      "research_reading": "公司申報價格效應；同品／組合、漲幅、持續性與利潤仍需分解",
+      "same_product_price_rise_proven": false,
+      "q4_continuation_proven": false,
+      "automatic_buy_signal": false
+    },
+    {
+      "code": "2451",
+      "name": "創見",
+      "issuer_quote": "本月營收較去年同期增加主係市場價格上漲所致",
+      "original_claude_regex_match": true,
+      "research_reading": "公司申報價格效應；同品／組合、漲幅、持續性與利潤仍需分解",
+      "same_product_price_rise_proven": false,
+      "q4_continuation_proven": false,
+      "automatic_buy_signal": false
+    },
+    {
+      "code": "2905",
+      "name": "三商",
+      "issuer_quote": "當月較去年同期增加，主要係子公司人壽FVTPL及外匯價格變動準備淨變動所造成。",
+      "original_claude_regex_match": true,
+      "research_reading": "金融價格準備變動，非產品漲價；文字命中排除",
+      "same_product_price_rise_proven": false,
+      "q4_continuation_proven": false,
+      "automatic_buy_signal": false
+    },
+    {
+      "code": "3016",
+      "name": "嘉晶",
+      "issuer_quote": "受惠於市場需求暢旺與產品售價調整，帶動接單情形及整體營收較去年同期成長。",
+      "original_claude_regex_match": true,
+      "research_reading": "僅稱售價調整，未單獨量化方向與幅度",
+      "same_product_price_rise_proven": false,
+      "q4_continuation_proven": false,
+      "automatic_buy_signal": false
+    },
+    {
+      "code": "3033",
+      "name": "威健",
+      "issuer_quote": "全球半導體因AI需求爆發引發結構性產能排擠，市場預期漲價，除AI零組件業務同步成長外，也帶動其他零組件拉貨潮。",
+      "original_claude_regex_match": true,
+      "research_reading": "市場預期與提前拉貨，不等於本公司已同品漲價",
+      "same_product_price_rise_proven": false,
+      "q4_continuation_proven": false,
+      "automatic_buy_signal": false
+    },
+    {
+      "code": "3135",
+      "name": "凌航",
+      "issuer_quote": "市場價格上漲及需求增加。",
+      "original_claude_regex_match": true,
+      "research_reading": "公司申報價格效應；同品／組合、漲幅、持續性與利潤仍需分解",
+      "same_product_price_rise_proven": false,
+      "q4_continuation_proven": false,
+      "automatic_buy_signal": false
+    },
+    {
+      "code": "3305",
+      "name": "昇貿",
+      "issuer_quote": "價格上漲",
+      "original_claude_regex_match": true,
+      "research_reading": "公司申報價格效應；同品／組合、漲幅、持續性與利潤仍需分解",
+      "same_product_price_rise_proven": false,
+      "q4_continuation_proven": false,
+      "automatic_buy_signal": false
+    },
+    {
+      "code": "3715",
+      "name": "定穎投控",
+      "issuer_quote": "係產品組合優化及受惠於漲價效應",
+      "original_claude_regex_match": false,
+      "research_reading": "公司申報價格效應；同品／組合、漲幅、持續性與利潤仍需分解",
+      "same_product_price_rise_proven": false,
+      "q4_continuation_proven": false,
+      "automatic_buy_signal": false
+    },
+    {
+      "code": "4906",
+      "name": "正文",
+      "issuer_quote": "商業模式轉型陣痛期進入尾聲，營收築底回穩；此外，因應原物料成本上漲，調漲部分產品售價。",
+      "original_claude_regex_match": true,
+      "research_reading": "原料成本轉嫁，仍須查利差",
+      "same_product_price_rise_proven": false,
+      "q4_continuation_proven": false,
+      "automatic_buy_signal": false
+    },
+    {
+      "code": "4967",
+      "name": "十銓",
+      "issuer_quote": "因出貨量增加及銷售單價上漲所致。",
+      "original_claude_regex_match": true,
+      "research_reading": "公司申報價格效應；同品／組合、漲幅、持續性與利潤仍需分解",
+      "same_product_price_rise_proven": false,
+      "q4_continuation_proven": false,
+      "automatic_buy_signal": false
+    },
+    {
+      "code": "4989",
+      "name": "榮科",
+      "issuer_quote": "主係銷售量增加及售價增加",
+      "original_claude_regex_match": true,
+      "research_reading": "公司申報價格效應；同品／組合、漲幅、持續性與利潤仍需分解",
+      "same_product_price_rise_proven": false,
+      "q4_continuation_proven": false,
+      "automatic_buy_signal": false
+    },
+    {
+      "code": "6213",
+      "name": "聯茂",
+      "issuer_quote": "受惠於漲價效應和AI相關需求成長",
+      "original_claude_regex_match": true,
+      "research_reading": "公司申報價格效應；同品／組合、漲幅、持續性與利潤仍需分解",
+      "same_product_price_rise_proven": false,
+      "q4_continuation_proven": false,
+      "automatic_buy_signal": false
+    },
+    {
+      "code": "6505",
+      "name": "台塑化",
+      "issuer_quote": "本月營收較去年同期增加，主要係原油價格上漲帶動產品平均售價調漲所致。",
+      "original_claude_regex_match": true,
+      "research_reading": "油價成本傳導，仍須查煉油／產品利差",
+      "same_product_price_rise_proven": false,
+      "q4_continuation_proven": false,
+      "automatic_buy_signal": false
+    },
+    {
+      "code": "6672",
+      "name": "騰輝電子-KY",
+      "issuer_quote": "產品組合優化及漲價效應",
+      "original_claude_regex_match": false,
+      "research_reading": "公司申報價格效應；同品／組合、漲幅、持續性與利潤仍需分解",
+      "same_product_price_rise_proven": false,
+      "q4_continuation_proven": false,
+      "automatic_buy_signal": false
+    },
+    {
+      "code": "6770",
+      "name": "力積電",
+      "issuer_quote": "主係客戶需求上升，銷售量增加，銷售價格調漲。",
+      "original_claude_regex_match": true,
+      "research_reading": "公司申報價格效應；同品／組合、漲幅、持續性與利潤仍需分解",
+      "same_product_price_rise_proven": false,
+      "q4_continuation_proven": false,
+      "automatic_buy_signal": false
+    },
+    {
+      "code": "8112",
+      "name": "至上",
+      "issuer_quote": "營收大幅成長，主要係記憶體等零組件價格持續上漲，伺服器及手機客戶拉貨動能強勁所致。",
+      "original_claude_regex_match": true,
+      "research_reading": "公司申報價格效應；同品／組合、漲幅、持續性與利潤仍需分解",
+      "same_product_price_rise_proven": false,
+      "q4_continuation_proven": false,
+      "automatic_buy_signal": false
+    },
+    {
+      "code": "8271",
+      "name": "宇瞻",
+      "issuer_quote": "本月營收較去年同期增加係因市場價格大幅上漲所致",
+      "original_claude_regex_match": true,
+      "research_reading": "公司申報價格效應；同品／組合、漲幅、持續性與利潤仍需分解",
+      "same_product_price_rise_proven": false,
+      "q4_continuation_proven": false,
+      "automatic_buy_signal": false
+    },
+    {
+      "code": "7610",
+      "name": "聯友金屬-創",
+      "issuer_quote": "8月單月及累積合併營收較去年同期分別增加853%及564%，主要在於鎢製品出貨量及出貨價格較去年同期增加所致。",
+      "original_claude_regex_match": true,
+      "research_reading": "公司申報價格效應；同品／組合、漲幅、持續性與利潤仍需分解",
+      "same_product_price_rise_proven": false,
+      "q4_continuation_proven": false,
+      "automatic_buy_signal": false
+    },
+    {
+      "code": "1815",
+      "name": "富喬",
+      "issuer_quote": "主要受惠於AI伺服器與高速傳輸需求帶動高階產品出貨比重提高，電子級玻纖布產品市場價格走高。",
+      "original_claude_regex_match": true,
+      "research_reading": "公司申報價格效應；同品／組合、漲幅、持續性與利潤仍需分解",
+      "same_product_price_rise_proven": false,
+      "q4_continuation_proven": false,
+      "automatic_buy_signal": false
+    },
+    {
+      "code": "3260",
+      "name": "威剛",
+      "issuer_quote": "記憶體售價上漲",
+      "original_claude_regex_match": true,
+      "research_reading": "公司申報價格效應；同品／組合、漲幅、持續性與利潤仍需分解",
+      "same_product_price_rise_proven": false,
+      "q4_continuation_proven": false,
+      "automatic_buy_signal": false
+    },
+    {
+      "code": "3646",
+      "name": "艾恩特",
+      "issuer_quote": "8月營收成長率50.81%，主因為部分產品漲價生效、車用與工業用訂單增加，貢獻營收。",
+      "original_claude_regex_match": true,
+      "research_reading": "公司申報價格效應；同品／組合、漲幅、持續性與利潤仍需分解",
+      "same_product_price_rise_proven": false,
+      "q4_continuation_proven": false,
+      "automatic_buy_signal": false
+    },
+    {
+      "code": "4973",
+      "name": "廣穎",
+      "issuer_quote": "本月營收較去年同期增加係因市場價格上漲所致",
+      "original_claude_regex_match": true,
+      "research_reading": "公司申報價格效應；同品／組合、漲幅、持續性與利潤仍需分解",
+      "same_product_price_rise_proven": false,
+      "q4_continuation_proven": false,
+      "automatic_buy_signal": false
+    },
+    {
+      "code": "5289",
+      "name": "宜鼎",
+      "issuer_quote": "本月營收及本年累計營收較去年同期增加係因出貨量增加及銷售單價上漲所致",
+      "original_claude_regex_match": true,
+      "research_reading": "公司申報價格效應；同品／組合、漲幅、持續性與利潤仍需分解",
+      "same_product_price_rise_proven": false,
+      "q4_continuation_proven": false,
+      "automatic_buy_signal": false
+    },
+    {
+      "code": "5355",
+      "name": "佳總",
+      "issuer_quote": "營業額增加主要為原物料價格上漲而調漲產品售價，終端客戶預期產品售價持續走高而提前拉貨，帶動出貨量與營收的成長。",
+      "original_claude_regex_match": true,
+      "research_reading": "成本轉嫁加提前拉貨，不能直接外推持續需求",
+      "same_product_price_rise_proven": false,
+      "q4_continuation_proven": false,
+      "automatic_buy_signal": false
+    },
+    {
+      "code": "5460",
+      "name": "同協",
+      "issuer_quote": "營收變動超50%主因，除了 114年8月 營收較少因此基期較低外, 115年8月份有部分高單價產品訂單開始出貨，因此營收增加。",
+      "original_claude_regex_match": true,
+      "research_reading": "高單價新品與組合改變，非同品漲價證據",
+      "same_product_price_rise_proven": false,
+      "q4_continuation_proven": false,
+      "automatic_buy_signal": false
+    },
+    {
+      "code": "5475",
+      "name": "德宏",
+      "issuer_quote": "市場價格及需求數量上漲",
+      "original_claude_regex_match": true,
+      "research_reading": "公司申報價格效應；同品／組合、漲幅、持續性與利潤仍需分解",
+      "same_product_price_rise_proven": false,
+      "q4_continuation_proven": false,
+      "automatic_buy_signal": false
+    },
+    {
+      "code": "5498",
+      "name": "凱崴",
+      "issuer_quote": "主係鑽針收入成長，因AI產品暢旺，對鑽針的消耗大幅增加，鑽針需求量及價格皆有所提升。",
+      "original_claude_regex_match": true,
+      "research_reading": "公司申報價格效應；同品／組合、漲幅、持續性與利潤仍需分解",
+      "same_product_price_rise_proven": false,
+      "q4_continuation_proven": false,
+      "automatic_buy_signal": false
+    },
+    {
+      "code": "6175",
+      "name": "立敦",
+      "issuer_quote": "因整體產業趨勢向上，銷售單價及數量大幅成長所致",
+      "original_claude_regex_match": true,
+      "research_reading": "公司申報價格效應；同品／組合、漲幅、持續性與利潤仍需分解",
+      "same_product_price_rise_proven": false,
+      "q4_continuation_proven": false,
+      "automatic_buy_signal": false
+    },
+    {
+      "code": "6642",
+      "name": "富致",
+      "issuer_quote": "雖大陸地區客戶受預期漲價影響之備貨潮較前月降低，唯仍持續中。且去年同期相對基期較低所以YOY成長幅度較大。",
+      "original_claude_regex_match": true,
+      "research_reading": "預期漲價備貨與低基期，非已調價證明",
+      "same_product_price_rise_proven": false,
+      "q4_continuation_proven": false,
+      "automatic_buy_signal": false
+    },
+    {
+      "code": "8088",
+      "name": "品安",
+      "issuer_quote": "係因DRAM IC 報價上漲所致",
+      "original_claude_regex_match": true,
+      "research_reading": "公司申報價格效應；同品／組合、漲幅、持續性與利潤仍需分解",
+      "same_product_price_rise_proven": false,
+      "q4_continuation_proven": false,
+      "automatic_buy_signal": false
+    },
+    {
+      "code": "8444",
+      "name": "綠河-KY",
+      "issuer_quote": "由於去年平均售價偏低，為避免損失擴大，公司採取選擇性接單，使銷售量下降，但平均售價因此有所提升，待售價穩定將增加銷售量。",
+      "original_claude_regex_match": true,
+      "research_reading": "減少低價接單改善均價，非同品全面調價",
+      "same_product_price_rise_proven": false,
+      "q4_continuation_proven": false,
+      "automatic_buy_signal": false
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "checked_at": "2026-09-16T08:36:57.761898+00:00",
+  "scope": "podcast source-entry and consumer binding only; no new episode script or deployment",
+  "sources": [
+    {
+      "path": "podcast/industry-map-roadmap.md",
+      "sha256": "333439715a14a16fbfe7c631c81808a9b2ab205effc675ac85ff8a8228479100",
+      "bytes": 40472
+    },
+    {
+      "path": "podcast/tools/build-cowork-brief.mjs",
+      "sha256": "f6676c63103f95e922858503489bce4d25d13634fc68b59e854b2d80ef83b225",
+      "bytes": 110150
+    },
+    {
+      "path": "podcast/tools/build-cowork-brief.test.mjs",
+      "sha256": "72a8de19af19872dcef053e6731c40f6001ddc7e8eaafe58d9fe814d3f92bbe7",
+      "bytes": 193597
+    },
+    {
+      "path": "podcast/data/industry-map-curriculum.json",
+      "sha256": "b392428c85e7e8c810403b588c282552c1a167d4e2cf993856761b62ab231023",
+      "bytes": 20552
+    }
+  ],
+  "related_tests": {
+    "tests": 183,
+    "pass": 183,
+    "fail": 0,
+    "skipped": 0,
+    "files": [
+      "build-cowork-brief.test.mjs",
+      "check-cowork-brief.test.mjs",
+      "check-industry-map-curriculum.test.mjs"
+    ]
+  },
+  "curriculum": {
+    "status": "PASS",
+    "weeks": 25
+  },
+  "nonfixture_ep55": {
+    "read_only": true,
+    "research": "BLOCKED",
+    "writing": "BLOCKED",
+    "error": "status 只能是 READY 或 RECORDING_DATA_READY_RELEASE_BLOCKED",
+    "witness_path": "podcast/.tmp/post-close/latest.json",
+    "witness_sha256": "bc90ffe09dced0fad14090c4f60483c9b791e3a12783903d86ab7a5a732d646a",
+    "witness": {
+      "schema_version": "post-close-operational-witness/v1",
+      "run_id": "20260916T080005Z-42851",
+      "started_at": "2026-09-16T08:00:05Z",
+      "updated_at": "2026-09-16T08:02:25.729607Z",
+      "status": "BLOCKED",
+      "phase": "market-pack-collect",
+      "exit_code": 1,
+      "episode": "auto",
+      "node_path": "/Users/chenkuichen/.nvm/versions/node/v24.13.1/bin/node",
+      "node_version": "v24.13.1",
+      "recording_lane_exit_code": -1,
+      "release_lane_exit_code": -1,
+      "strategy_evaluation_exit_code": -1,
+      "message": "market pack 收集失敗（exit 1）",
+      "log_path": "/Users/chenkuichen/app/test/docs/self-media/podcast/.tmp/post-close/2026-09-16.log"
+    }
+  },
+  "limitations": [
+    "The two generated brief snapshots in this directory use isolated market/curriculum fixtures with actual chapter bytes.",
+    "They do not prove production EP55 or Cowork consumed this version.",
+    "Existing frozen episode inputs were not rewritten.",
+    "No Notion, website, native Artifact, or new episode transcript was published."
+  ]
+}

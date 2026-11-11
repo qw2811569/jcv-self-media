@@ -1,0 +1,12 @@
+{
+  "status": "APPROVED_FOR_OBSERVER_OPERATING_COMPARISON",
+  "scope": "historical financial bridge only; no score or future EPS changes",
+  "files": {
+    "coverage-view.mjs": "791cfab3778ca5c647e5e12e9bbf7411fd00e47222eabc5e47d1477b10c10dfb",
+    "verification.json": "ab8b0a7b663a668281b9084a020f213b2f932757167c769aef7e1d977bd462e3",
+    "map-review.md": "ae38812d4fd8a0332f95967490db6ff6c10831230dff5085963b7fa77f51ff2e",
+    "root-response.md": "8c4a3b52a3eeed095a3355d7c59fcbb195cb05ff13939b61055574ebaee84e34",
+    "8046/inputs.json": "ba056d658099bff8f0ec1be0e62867c1c46a54e5df767ee4a7cad83972c6d7f0",
+    "3491/inputs.json": "2ca6382bee3fea1fc0c6376ce61b000d72aea28b35d801515c4d14e302c4c6bd"
+  }
+}

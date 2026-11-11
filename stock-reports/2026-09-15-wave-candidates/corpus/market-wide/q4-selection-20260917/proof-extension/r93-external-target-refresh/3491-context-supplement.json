@@ -1,0 +1,27 @@
+{
+  "code": "3491",
+  "source_date": "2026-09-14(Mon)",
+  "source_url": "https://www.ctee.com.tw/news/20260914700739-430201",
+  "source_file": "valuation-followup/raw/3491-ctee-20260914-gs-2557.html",
+  "sha256": "82b935a63fa7e334945010ec2228b2bb86c4625f28602e81cba4050b479d0d1d",
+  "source_identity": "時報記者王逸芯報導；原文稱美系外資，沒有具名高盛",
+  "target_price": 2557,
+  "previous_target": 2513,
+  "target_horizon_months": 12,
+  "reported_valuation_basis": {
+    "earnings_year": 2027,
+    "approx_pe": 61,
+    "reported_historical_mean_plus_one_sd_pe": 42
+  },
+  "operating_forecasts": {
+    "sep_to_dec_monthly_growth_percent_range": [
+      17,
+      19
+    ],
+    "q3_revenue_yoy_percent": 91,
+    "q4_revenue_yoy_percent": 90
+  },
+  "interpretation": "報導提供第四季營運預期與12個月估值口徑；不是三個月達價承諾。與CMoney同日同目標價，不能僅憑數字相同就確證券商身份相同。",
+  "adoption": "APPROVED_FOR_OBSERVER_NEWS_CONTEXT",
+  "publication_status": "NOT_YET_PUBLISHED"
+}

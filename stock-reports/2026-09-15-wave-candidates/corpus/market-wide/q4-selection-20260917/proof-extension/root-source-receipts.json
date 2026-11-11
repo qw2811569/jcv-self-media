@@ -1,0 +1,65 @@
+[
+  {
+    "id": "wistron-bofa-20260910",
+    "url": "https://technews.tw/2026/09/10/wistron-ai-server-2/",
+    "final_url": "https://technews.tw/2026/09/10/wistron-ai-server-2/",
+    "status": 200,
+    "sha256": "8d67182d27546dd6191ae0650eac0d145b4f9c5d19bd67e6fccac325e0d58019",
+    "raw_path": "root-sources/wistron-bofa-20260910.html",
+    "accessed_at": "2026-09-17T11:33:38.244809+08:00"
+  },
+  {
+    "id": "wistron-factset-20260907",
+    "url": "https://m.cnyes.com/news/id/6599172",
+    "final_url": "https://m.cnyes.com/news/id/6599172",
+    "status": 200,
+    "sha256": "3e801cf530bbba2738263ce93b8f4e96c448bb7545bc7608642ea57b88f134cf",
+    "raw_path": "root-sources/wistron-factset-20260907.html",
+    "accessed_at": "2026-09-17T11:33:41.836548+08:00"
+  },
+  {
+    "id": "wistron-goldman-20260616",
+    "url": "https://technews.tw/?p=1572994",
+    "final_url": "https://technews.tw/?p=1572994",
+    "status": 200,
+    "sha256": "134fd318625d39c04c8ecf35d5a54edbbed6ab2feb0dbb4676c69215dd4c588b",
+    "raw_path": "root-sources/wistron-goldman-20260616.html",
+    "accessed_at": "2026-09-17T11:33:38.227187+08:00"
+  },
+  {
+    "id": "winbond-jpm-20260715",
+    "url": "https://news.ebc.net.tw/news/business/561315",
+    "final_url": "https://news.ebc.net.tw/news/business/561315",
+    "status": 200,
+    "sha256": "9c39b72025ef90e3bf5568492aeb5db7b4fb1c3ff56d141c52a0ca01134d7e90",
+    "raw_path": "root-sources/winbond-jpm-20260715.html",
+    "accessed_at": "2026-09-17T11:33:38.284017+08:00"
+  },
+  {
+    "id": "winbond-cathay-20260911",
+    "url": "https://money.udn.com/money/story/5739/9747131",
+    "final_url": "https://money.udn.com/money/story/5739/9747131",
+    "status": 200,
+    "sha256": "2331ab98b16b87ae4019dd44d080771d601d09c4c0b03ae7ed351b5874bd3d48",
+    "raw_path": "root-sources/winbond-cathay-20260911.html",
+    "accessed_at": "2026-09-17T11:33:38.600649+08:00"
+  },
+  {
+    "id": "winbond-kgi-esun-20260908",
+    "url": "https://news.tvbs.com.tw/money/4019297",
+    "final_url": "https://news.tvbs.com.tw/money/4019297",
+    "status": 200,
+    "sha256": "8c2525506c9e360df432995e4ba7359376a85ad3a935c76b290b985e94d1f1a4",
+    "raw_path": "root-sources/winbond-kgi-esun-20260908.html",
+    "accessed_at": "2026-09-17T11:33:39.186087+08:00"
+  },
+  {
+    "id": "winbond-jpm-second-20260715",
+    "url": "https://ww2.money-link.com.tw/realtimenews/NewsContent.aspx?PU=1002&SN=6239847001",
+    "final_url": "https://ww2.money-link.com.tw/realtimenews/NewsContent.aspx?PU=1002&SN=6239847001",
+    "status": 200,
+    "sha256": "fb2348aefed0989b0a7a46e1acfb58b736d5d089109460fc12868836dc3dcf6d",
+    "raw_path": "root-sources/winbond-jpm-second-20260715.html",
+    "accessed_at": "2026-09-17T11:33:38.484894+08:00"
+  }
+]

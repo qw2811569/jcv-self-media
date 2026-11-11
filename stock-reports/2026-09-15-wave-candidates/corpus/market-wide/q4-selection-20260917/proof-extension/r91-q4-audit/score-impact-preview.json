@@ -1,0 +1,397 @@
+{
+  "status": "PROVISIONAL_NOT_ADOPTED",
+  "scope": "Catalyst-only proposal; all valuation and factor inputs unchanged",
+  "score_note": "This artifact reports the 8/6/6 catalyst component delta only; it does not recalculate total score, rank, or tier.",
+  "weights": {
+    "event": 8,
+    "dated": 6,
+    "profitLink": 6
+  },
+  "source_hashes": {
+    "draft": "59994e96b748d8e939a8a1a0d64f767b7d13928c13e275892fcdb7962e9baf25",
+    "policy": "139feeb86441699267cecbed09344f7d0e672fb19d2023d35c9228cbe7a29aa7",
+    "observer": "bfde244d0666ad9b9ce21ddd3101bffc6e77a4e9c5c562cd6b024c424df44390"
+  },
+  "results": [
+    {
+      "code": "3231",
+      "name": "緯創",
+      "old_flags": {
+        "event": true,
+        "dated": true,
+        "profitLink": false
+      },
+      "proposed_flags": {
+        "event": true,
+        "dated": true,
+        "profitLink": false
+      },
+      "old_catalyst_points": 14,
+      "proposed_catalyst_points": 14,
+      "catalyst_point_delta": 0,
+      "tier": "qualitative_only",
+      "reason": "Q4平台交貨有窗口，尚缺量價或利潤傳導"
+    },
+    {
+      "code": "2345",
+      "name": "智邦",
+      "old_flags": {
+        "event": true,
+        "dated": true,
+        "profitLink": false
+      },
+      "proposed_flags": {
+        "event": false,
+        "dated": false,
+        "profitLink": false
+      },
+      "old_catalyst_points": 14,
+      "proposed_catalyst_points": 0,
+      "catalyst_point_delta": -14,
+      "tier": "no_event",
+      "reason": "來源明列Q3放量；Q4延續是模型假設，未找到具名Q4新增事件。"
+    },
+    {
+      "code": "3017",
+      "name": "奇鋐",
+      "old_flags": {
+        "event": true,
+        "dated": true,
+        "profitLink": false
+      },
+      "proposed_flags": {
+        "event": true,
+        "dated": true,
+        "profitLink": true
+      },
+      "old_catalyst_points": 14,
+      "proposed_catalyst_points": 20,
+      "catalyst_point_delta": 6,
+      "tier": "linked_research_bridge",
+      "reason": "公司法說訪談：ASIC水冷產品Q4大批量生產"
+    },
+    {
+      "code": "2344",
+      "name": "華邦電",
+      "old_flags": {
+        "event": false,
+        "dated": false,
+        "profitLink": false
+      },
+      "proposed_flags": {
+        "event": false,
+        "dated": false,
+        "profitLink": false
+      },
+      "old_catalyst_points": 0,
+      "proposed_catalyst_points": 0,
+      "catalyst_point_delta": 0,
+      "tier": "no_event",
+      "reason": "未找到2026-10至12具名日期；法說p21為3Q contract pricing potential與H2-26/2027展望，p22的16nm capacity ramp實質貢獻自2027年。2026-09-16(Wed)收購公告交割預計2027年下半年。"
+    },
+    {
+      "code": "6213",
+      "name": "聯茂",
+      "old_flags": {
+        "event": true,
+        "dated": true,
+        "profitLink": false
+      },
+      "proposed_flags": {
+        "event": true,
+        "dated": true,
+        "profitLink": true
+      },
+      "old_catalyst_points": 14,
+      "proposed_catalyst_points": 20,
+      "catalyst_point_delta": 6,
+      "tier": "linked_research_bridge",
+      "reason": "聯茂Q4月產能增30萬張、稼動率70–75%（法人預期）"
+    },
+    {
+      "code": "6442",
+      "name": "光聖",
+      "old_flags": {
+        "event": true,
+        "dated": true,
+        "profitLink": true
+      },
+      "proposed_flags": {
+        "event": true,
+        "dated": true,
+        "profitLink": true
+      },
+      "old_catalyst_points": 20,
+      "proposed_catalyst_points": 20,
+      "catalyst_point_delta": 0,
+      "tier": "linked_research_bridge",
+      "reason": "年底訂單大致在手，公司目標維持六成以上毛利"
+    },
+    {
+      "code": "3661",
+      "name": "世芯-KY",
+      "old_flags": {
+        "event": false,
+        "dated": false,
+        "profitLink": false
+      },
+      "proposed_flags": {
+        "event": false,
+        "dated": false,
+        "profitLink": false
+      },
+      "old_catalyst_points": 0,
+      "proposed_catalyst_points": 0,
+      "catalyst_point_delta": 0,
+      "tier": "no_event",
+      "reason": "官方法說p9只確認N3加速器自2026Q3持續爬坡；未見2026Q4日期、量產數字或具名新事件。"
+    },
+    {
+      "code": "6781",
+      "name": "AES-KY",
+      "old_flags": {
+        "event": false,
+        "dated": false,
+        "profitLink": false
+      },
+      "proposed_flags": {
+        "event": false,
+        "dated": false,
+        "profitLink": false
+      },
+      "old_catalyst_points": 0,
+      "proposed_catalyst_points": 0,
+      "catalyst_point_delta": 0,
+      "tier": "no_event",
+      "reason": "官方法人說明會／IR頁截至查核只列2025；未取得可稽核2026Q4法說、產品、認證或出貨原件。"
+    },
+    {
+      "code": "1560",
+      "name": "中砂",
+      "old_flags": {
+        "event": true,
+        "dated": true,
+        "profitLink": true
+      },
+      "proposed_flags": {
+        "event": true,
+        "dated": true,
+        "profitLink": true
+      },
+      "old_catalyst_points": 20,
+      "proposed_catalyst_points": 20,
+      "catalyst_point_delta": 0,
+      "tier": "linked_research_bridge",
+      "reason": "年底再生晶圓滿載與DBU月產能7萬顆"
+    },
+    {
+      "code": "2330",
+      "name": "台積電",
+      "old_flags": {
+        "event": false,
+        "dated": false,
+        "profitLink": false
+      },
+      "proposed_flags": {
+        "event": false,
+        "dated": false,
+        "profitLink": false
+      },
+      "old_catalyst_points": 0,
+      "proposed_catalyst_points": 0,
+      "catalyst_point_delta": 0,
+      "tier": "no_event",
+      "reason": "官方2Q26簡報p12的2026-10-08(Thu)是例行股利，不是催化；Transcript p3-4為3Q26指引與2026下半年2nm ramp，p12為封裝產能緊，均無2026Q4具名日期。"
+    },
+    {
+      "code": "3037",
+      "name": "欣興",
+      "old_flags": {
+        "event": false,
+        "dated": false,
+        "profitLink": false
+      },
+      "proposed_flags": {
+        "event": false,
+        "dated": false,
+        "profitLink": false
+      },
+      "old_catalyst_points": 0,
+      "proposed_catalyst_points": 0,
+      "catalyst_point_delta": 0,
+      "tier": "no_event",
+      "reason": "r90法說p7只證明2Q26 ABF產品平台占52%、p8 AI Data Center占61%；官方原件未給2026Q4具名客戶、產品、認證、產能或日期。"
+    },
+    {
+      "code": "1519",
+      "name": "華城",
+      "old_flags": {
+        "event": false,
+        "dated": false,
+        "profitLink": false
+      },
+      "proposed_flags": {
+        "event": false,
+        "dated": false,
+        "profitLink": false
+      },
+      "old_catalyst_points": 0,
+      "proposed_catalyst_points": 0,
+      "catalyst_point_delta": 0,
+      "tier": "no_event",
+      "reason": "最新可得官方簡報寫3B廠預計2026年投產、台中擴建廠預計2027年第二季；沒有2026Q4日期。2026法說原件遭Incapsula攔截。"
+    },
+    {
+      "code": "2404",
+      "name": "漢唐",
+      "old_flags": {
+        "event": false,
+        "dated": false,
+        "profitLink": false
+      },
+      "proposed_flags": {
+        "event": false,
+        "dated": false,
+        "profitLink": false
+      },
+      "old_catalyst_points": 0,
+      "proposed_catalyst_points": 0,
+      "catalyst_point_delta": 0,
+      "tier": "no_event",
+      "reason": "完整法說25/25頁未見2026-10至12具名新合約、產能啟用、客戶里程碑或日期；未認列在手合約約1,939億元、2026年內認列逾50%是全年背景。"
+    },
+    {
+      "code": "2327",
+      "name": "國巨",
+      "old_flags": {
+        "event": false,
+        "dated": false,
+        "profitLink": false
+      },
+      "proposed_flags": {
+        "event": false,
+        "dated": false,
+        "profitLink": false
+      },
+      "old_catalyst_points": 0,
+      "proposed_catalyst_points": 0,
+      "catalyst_point_delta": 0,
+      "tier": "no_event",
+      "reason": "2026-07-29(Wed)法說只寫Q3利用率逾九成預期、下半年需求與成本反映；全文未見2026-10至12調價、客戶、產能或量產日期。"
+    },
+    {
+      "code": "6446",
+      "name": "藥華藥",
+      "old_flags": {
+        "event": true,
+        "dated": true,
+        "profitLink": false
+      },
+      "proposed_flags": {
+        "event": true,
+        "dated": true,
+        "profitLink": false
+      },
+      "old_catalyst_points": 14,
+      "proposed_catalyst_points": 14,
+      "catalyst_point_delta": 0,
+      "tier": "qualitative_only",
+      "reason": "公司法說簡報列中國ET預計2026.11取證（申請日期）；尚無公司Q4收入金額或認列時點，因此不給profitLink"
+    },
+    {
+      "code": "2883",
+      "name": "凱基金",
+      "old_flags": {
+        "event": true,
+        "dated": true,
+        "profitLink": false
+      },
+      "proposed_flags": {
+        "event": true,
+        "dated": true,
+        "profitLink": false
+      },
+      "old_catalyst_points": 14,
+      "proposed_catalyst_points": 14,
+      "catalyst_point_delta": 0,
+      "tier": "qualitative_only",
+      "reason": "中華開發資本的參號大健康基金與NexGen Fund II列2026 Q4籌資窗口；管理費與獲利貢獻未揭露。"
+    },
+    {
+      "code": "3029",
+      "name": "零壹",
+      "old_flags": {
+        "event": false,
+        "dated": false,
+        "profitLink": false
+      },
+      "proposed_flags": {
+        "event": false,
+        "dated": false,
+        "profitLink": false
+      },
+      "old_catalyst_points": 0,
+      "proposed_catalyst_points": 0,
+      "catalyst_point_delta": 0,
+      "tier": "no_event",
+      "reason": "官方2026H1法說23/23頁：Q4/4Q/第四季與10–12月字樣0次；p17只有2026 H2及2027廣泛需求展望。"
+    },
+    {
+      "code": "6782",
+      "name": "視陽",
+      "old_flags": {
+        "event": false,
+        "dated": false,
+        "profitLink": false
+      },
+      "proposed_flags": {
+        "event": false,
+        "dated": false,
+        "profitLink": false
+      },
+      "old_catalyst_points": 0,
+      "proposed_catalyst_points": 0,
+      "catalyst_point_delta": 0,
+      "tier": "no_event",
+      "reason": "官方2026-08-21(Fri)法說10/10頁：Q4/第四季與10–12月0次；4Q僅p6歷史季度圖欄位，不是Q4事件。"
+    },
+    {
+      "code": "1303",
+      "name": "南亞",
+      "old_flags": {
+        "event": true,
+        "dated": true,
+        "profitLink": false
+      },
+      "proposed_flags": {
+        "event": true,
+        "dated": true,
+        "profitLink": false
+      },
+      "old_catalyst_points": 14,
+      "proposed_catalyst_points": 14,
+      "catalyst_point_delta": 0,
+      "tier": "qualitative_only",
+      "reason": "公司列2026年10月離型膜兩套、軟質膠布預計投產；有事件與月份，新增獲利仍待量化。"
+    },
+    {
+      "code": "3491",
+      "name": "昇達科",
+      "old_flags": {
+        "event": false,
+        "dated": false,
+        "profitLink": false
+      },
+      "proposed_flags": {
+        "event": true,
+        "dated": true,
+        "profitLink": false
+      },
+      "old_catalyst_points": 0,
+      "proposed_catalyst_points": 14,
+      "catalyst_point_delta": 14,
+      "tier": "qualitative_only",
+      "reason": "客戶衛星改版後訂單重啟，公司預期第四季為年內高峰；下半年毛利目標60%，尚未接入季度獲利模型。"
+    }
+  ]
+}

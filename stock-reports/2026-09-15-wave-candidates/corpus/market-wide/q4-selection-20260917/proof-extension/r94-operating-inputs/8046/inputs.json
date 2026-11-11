@@ -1,0 +1,111 @@
+{
+  "schema": "official-operating-inputs/1",
+  "stock_id": "8046",
+  "company": "南亞電路板股份有限公司",
+  "as_of": "2026-09-18(Fri)",
+  "report_period_end": "2026-06-30(Tue)",
+  "report_type": "2026Q2 consolidated financial report",
+  "units": {
+    "financial": "TWD thousand",
+    "eps": "TWD/share"
+  },
+  "source": {
+    "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=8046&SYEAR=2026&SSEASON=2&REPORT_ID=C",
+    "local_file": "raw/8046-2026q2-mops.html",
+    "sha256": "f24dd4e28b20748cb921b1620d8589d466686521d36b968ff3496321c5f46b60",
+    "provenance": "Fetched from the official MOPS URL on 2026-09-20(Sun); analytical cutoff remains 2026-09-18(Fri).",
+    "locations": {
+      "identity": "HTML lines 22, 88-95",
+      "income_statement": "HTML lines 4471-4682",
+      "parent_and_comprehensive": "HTML lines 4789-4794",
+      "eps": "HTML lines 4821-4826",
+      "issued_capital": "HTML lines 4336-4338"
+    }
+  },
+  "contexts": {
+    "2026H1": "From20260101To20260630",
+    "2026Q2": "From20260401To20260630"
+  },
+  "taxonomy_fields": {
+    "revenue": "ifrs-full:Revenue",
+    "gross_profit": "ifrs-full:GrossProfit",
+    "operating_expense": "ifrs-full:OperatingExpense",
+    "operating_profit": "ifrs-full:ProfitLossFromOperatingActivities",
+    "nonoperating": "tifrs-bsci-ci:NonoperatingIncomeAndExpenses",
+    "pretax": "ifrs-full:ProfitLossBeforeTax",
+    "tax": "ifrs-full:IncomeTaxExpenseContinuingOperations",
+    "net_income": "ifrs-full:ProfitLoss",
+    "parent_net_income": "ifrs-full:ProfitLossAttributableToOwnersOfParent",
+    "noncontrolling_interest": "ifrs-full:ProfitLossAttributableToNoncontrollingInterests",
+    "eps": "ifrs-full:BasicEarningsLossPerShare"
+  },
+  "periods": {
+    "2026H1": {
+      "revenue": 24752716,
+      "gross_profit": 5131055,
+      "operating_expense": 879450,
+      "operating_profit": 4251605,
+      "nonoperating": 322224,
+      "pretax": 4573829,
+      "tax": 1003419,
+      "net_income": 3570410,
+      "parent_net_income": 3570410,
+      "noncontrolling_interest": 0,
+      "eps": 5.53,
+      "gross_margin_pct": 20.729260578919906,
+      "operating_margin_pct": 17.176317136269006
+    },
+    "2026Q2": {
+      "revenue": 13575475,
+      "gross_profit": 3359610,
+      "operating_expense": 460242,
+      "operating_profit": 2899368,
+      "nonoperating": 76264,
+      "pretax": 2975632,
+      "tax": 713848,
+      "net_income": 2261784,
+      "parent_net_income": 2261784,
+      "noncontrolling_interest": 0,
+      "eps": 3.5,
+      "gross_margin_pct": 24.747642347689492,
+      "operating_margin_pct": 21.35739633419825
+    },
+    "2026Q1_calculated_as_H1_minus_Q2": {
+      "revenue": 11177241,
+      "gross_profit": 1771445,
+      "operating_expense": 419208,
+      "operating_profit": 1352237,
+      "nonoperating": 245960,
+      "pretax": 1598197,
+      "tax": 289571,
+      "net_income": 1308626,
+      "parent_net_income": 1308626,
+      "noncontrolling_interest": 0,
+      "eps": 2.03,
+      "gross_margin_pct": 15.848678578192954,
+      "operating_margin_pct": 12.098128688466144
+    }
+  },
+  "issued_capital_twd_thousand": 6461655,
+  "issued_shares": null,
+  "share_count_note": "Raw provides issued capital but no par-value field or weighted-average-share field. Do not convert issued capital into shares or use it as EPS denominator.",
+  "regression_2025Q2": {
+    "revenue": 9582919,
+    "gross_profit": 768811,
+    "operating_expense": 402732,
+    "operating_profit": 366079,
+    "nonoperating": -592659,
+    "pretax": -226580,
+    "tax": -39151,
+    "net_income": -187429,
+    "parent_net_income": -187429,
+    "noncontrolling_interest": 0,
+    "eps": -0.29
+  },
+  "notes": [
+    "Q1 is H1 minus Q2; EPS difference uses rounded reported basic EPS.",
+    "EPS is BasicEarningsLossPerShare extracted from XBRL, not hard-coded; diluted EPS is outside this input set.",
+    "Noncontrolling interest is zero because reported total net income equals parent-attributable net income in both 2026 periods.",
+    "No target price, forecast, score or selection claim is approved by this extraction."
+  ]
+}

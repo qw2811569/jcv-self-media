@@ -1,0 +1,11 @@
+{
+  "revision": "R93-map",
+  "release_id": "9b012929bb4e3324ee783a1f4939c42aa9c9c7f8162899972bf59343829ff121",
+  "map_sha256": "55560d8217b342830a0ae2bdec1d70d6a5af3db15873d7b399da92da9d86de79",
+  "url": "https://34-80-207-76.sslip.io/invest-class/materials/market-observer.html#candidate-comparison",
+  "http_routes_verified": 12,
+  "changed_routes": 1,
+  "teaching_frozen": "R88 / Version 94",
+  "comparison_sha256": "922bc05058e931bb3a6de941666e0b3f2eee726a968200f14d4729de98352af9",
+  "scope": "six company external comparison; no score changes"
+}

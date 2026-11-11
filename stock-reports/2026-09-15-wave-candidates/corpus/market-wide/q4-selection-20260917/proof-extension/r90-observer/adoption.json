@@ -1,0 +1,20 @@
+{
+  "scope": "market-observer only; R88 teaching freeze preserved",
+  "status": "APPROVED_FOR_OBSERVER",
+  "review": "source-adoption-review.md",
+  "hashes": {
+    "q4-selection-20260917/proof-extension/r90-observer/observer-score-inputs.json": "bfde244d0666ad9b9ce21ddd3101bffc6e77a4e9c5c562cd6b024c424df44390",
+    "q4-selection-20260917/proof-extension/r90-observer/source-adoption-review.md": "cc2a85edceebee64cb997924f5095170e3b47c8ebd8e490c3dd6f580e6d79b9a",
+    "q4-selection-20260917/proof-extension/r90-observer/build-proposal.mjs": "745ea2ca9b224287bcf4368c327e338e347ab52e291df3b7526480efb1e5fd57",
+    "q4-selection-20260917/proof-extension/r90-observer/observer-score-view.mjs": "e55288f4b2cecabcd0153b3a38e1587faf79b9fa400ec4f27c82d54a165d1bae",
+    "q4-selection-20260917/proof-extension/r90-observer/nanya-view.mjs": "9a1a724e3cf4f4469152528c16d5a70a0f52a3f5f231e5832d40940fcb676a5f",
+    "q4-selection-20260917/proof-extension/r89-nanya/research.json": "6a3f43be6ab6d07badc08cbce760ca9afeae032bd91f6034c1fde7c5d156e668",
+    "q4-selection-20260917/proof-extension/r89-nanya/factor-evidence-review.json": "e58990d2185988c93aae187676e082555cc3cc1850dbf28fa5bd2ab826843547",
+    "q4-selection-20260917/proof-extension/r90-abf/research.json": "f29cb63b5b842b45380c88ac26dfeeb56f4190d0fc23937f9b470247909c9c1b",
+    "q4-selection-20260917/proof-extension/r90-q4-audit/group-a/research.json": "73d76eb6da5f8dbf9630952bc5394761aa4bbeb9219669307be80efcbc48cce2",
+    "q4-selection-20260917/proof-extension/r90-q4-audit/group-b/research.json": "19d1156e1baf61af0c034ca3e2a972069beae7c0931cf32ca253c7e56d747935",
+    "q4-selection-20260917/proof-extension/r90-q4-audit/group-c/research.json": "17fabcfe8dd06d06e510f151ce9005c90fe4e9f7d789f4d2bca999f96667fe19"
+  },
+  "release_review_status": "GO",
+  "release_review_receipt": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-20-R90-map/claude-release-review.md"
+}

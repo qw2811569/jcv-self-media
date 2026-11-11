@@ -1,0 +1,7 @@
+{
+  "status": "APPROVED_RESEARCH_COMPARISON_ONLY",
+  "input_sha256": "1ddfcd31bbf6db73a04b34f2786616518857246e24669c6a85c5c5eb87e54e0a",
+  "review": "claude-review.md",
+  "root_disposition": "Specify investment adviser; public decision uses verified 672 scenario, not arbitrary 30x ceiling; no claim of exhaustive external coverage",
+  "rank_effect": "none"
+}

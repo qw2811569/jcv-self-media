@@ -1,0 +1,285 @@
+{
+  "schema_version": "r90-q4-audit-group-c-1",
+  "as_of": "2026-09-20(Sun)",
+  "scope": "只核對2883凱基金、3029零壹、6782視陽在2026年10–12月是否已有具名事件、日期與可追溯的獲利傳導；例行財報發布不列為催化，2026Q3與2027事件不挪入Q4。",
+  "render_verification": {
+    "source": "raw/kgi-2026-h1-investor-presentation.pdf",
+    "page": 35,
+    "rendered_file": "raw/kgi-2026-h1-investor-presentation-p35.png",
+    "rendered_sha256": "109522ef35567439e9624521711239417861bf2a6452311c3ee1d2a8f0ebb5c8",
+    "visual_check": "已視覺核對五個Q4卡片：參號大健康基金30.0億元+（2026.4Q）；NexGen Fund II 100 US$mn（2026.4Q）；開發丸紅能源基金30.0億元（2026 Q4 / 2027 1Q）；台灣全球智慧製造30.0億元（2026 Q4 / 2027 1Q）；台灣創新科技母基金60.0億元（2026 Q4 / 2027）。"
+  },
+  "companies": [
+    {
+      "ticker": "2883",
+      "name": "凱基金",
+      "official_sources": [
+        {
+          "id": "kgi-2026-h1-investor-presentation",
+          "title": "凱基金控 1H 2026 營運報告",
+          "url": "https://www.irpro.co/2883/events/231/CH/20260831140317-1.pdf",
+          "published_at": "2026-08-31(Mon)",
+          "sha256": "7ca3a3f796ccb8c5541e93b44896bed157487dbdc4e77904172940b9e24fda32",
+          "local_file": "raw/kgi-2026-h1-investor-presentation.pdf",
+          "rendered_evidence": "raw/kgi-2026-h1-investor-presentation-p35.png",
+          "evidence": [
+            {
+              "location": "PDF page 5",
+              "summary": "財務摘要頁，列示1H 2026營運摘要；用於確認法說原件與公司層財務背景。"
+            },
+            {
+              "location": "PDF page 35",
+              "summary": "中華開發資本重要指標列出『參號大健康基金』30.0億元以上、2026年第四季籌資；『台灣全球智慧製造』30.0億元、2026年第四季／2027年第一季籌資；『NexGen Fund II』100百萬美元、2026年第四季籌資；『開發丸紅能源基金』30.0億元、2026年第四季／2027年第一季籌資；另列台灣創新科技母基金60.0億元、2026年第四季／2027年籌資。"
+            }
+          ]
+        },
+        {
+          "id": "kgi-investor-conference-index",
+          "title": "凱基金控法人說明會專區",
+          "url": "https://kgi.irpro.co/tw/investor-conference.php",
+          "page_snapshot_sha256": "2d9db4921cb5cdf72122bf1aa1b10bfbf9458d682a385bfbded05895bcd76416",
+          "local_file": "raw/kgi-investor-conference.html",
+          "local_file_sha256": "2d9db4921cb5cdf72122bf1aa1b10bfbf9458d682a385bfbded05895bcd76416",
+          "accessed_at": "2026-09-20(Sun)",
+          "evidence": [
+            {
+              "location": "2026 Q2 row",
+              "summary": "官方索引確認2026 Q2法說日期為2026-08-31(Mon)，並連到上述原始PDF。"
+            }
+          ]
+        },
+        {
+          "id": "kgi-2026-q2-financial-report-mops",
+          "title": "公開資訊觀測站 2883 2026Q2 合併財務報告",
+          "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=2883&SYEAR=2026&SSEASON=2&REPORT_ID=C",
+          "sha256": "0b8f2336a948214be30c9e226523947108da89593485f275c81fc2b745bfbcb6",
+          "local_file": "raw/mops-2883-2026q2.html",
+          "accessed_at": "2026-09-20(Sun)",
+          "evidence": "官方財報原件入口；不把例行財報公告本身當作Q4催化。"
+        }
+      ],
+      "financial_anchor": {
+        "source": "kgi-2026-h1-investor-presentation",
+        "evidence": "法說原件第35頁同時呈現1H26中華開發資本稅後淨利7.5億元、AUM621億元與新基金籌集規模13億以上；這是獲利傳導的現況基礎，不是Q4已認列獲利。"
+      },
+      "q4_assessment": {
+        "event": true,
+        "dated": true,
+        "profitLink": false,
+        "event_date_precision": "quarter",
+        "event_semantics": "公司原文是『籌資中』，表示計畫／進行中的窗口，不表示基金必然在Q4完成、募集足額或對凱基金控合併獲利產生認列。",
+        "events": [
+          {
+            "name": "參號大健康基金籌資",
+            "announced_window": "2026 Q4（精確日未公告）",
+            "q4_only": true,
+            "stage": "籌資中（非完成）",
+            "completion_confirmed": false,
+            "official_evidence": "法說PDF第35頁明列『籌資中 2026.4Q』與30.0億元以上。"
+          },
+          {
+            "name": "台灣全球智慧製造基金籌資",
+            "announced_window": "2026 Q4 / 2027 Q1（精確日未公告）",
+            "q4_only": false,
+            "stage": "籌資中（非完成）",
+            "completion_confirmed": false,
+            "official_evidence": "法說PDF第35頁明列30.0億元、2026 4Q / 2027 1Q。"
+          },
+          {
+            "name": "NexGen Fund II 籌資",
+            "announced_window": "2026 Q4（精確日未公告）",
+            "q4_only": true,
+            "stage": "籌資中（非完成）",
+            "completion_confirmed": false,
+            "official_evidence": "法說PDF第35頁明列100 US$mn、籌資中2026.4Q。"
+          },
+          {
+            "name": "開發丸紅能源基金籌資",
+            "announced_window": "2026 Q4 / 2027 Q1（精確日未公告）",
+            "q4_only": false,
+            "stage": "籌資中（非完成）",
+            "completion_confirmed": false,
+            "official_evidence": "法說PDF第35頁明列與日本丸紅株式會社合作、30.0億元、2026 4Q / 2027 1Q。"
+          },
+          {
+            "name": "台灣創新科技母基金搭配投資人",
+            "announced_window": "2026 Q4 / 2027（精確日未公告）",
+            "q4_only": false,
+            "stage": "籌資中（非完成）",
+            "completion_confirmed": false,
+            "official_evidence": "法說PDF第35頁明列60.0億元、2026 Q4 / 2027。"
+          }
+        ],
+        "q4_only_rule": "只有參號大健康基金與NexGen Fund II的窗口完全落在2026 Q4；其餘三項跨到2027，保留作跨季背景，不當成純Q4事件。所有五項均只是公司標示的籌資中窗口，沒有把窗口當成已完成。",
+        "profit_link_assessment": "事件與季度窗口由公司明示，但原件沒有管理費率、績效報酬條款、首關／終關日期、基金認列時點或對凱基金控2026Q4稅後淨利的量化橋接；只能說募資完成後可能增加AUM與管理／投資收益機會，不能把募資金額直接當Q4獲利。"
+      },
+      "conclusion": "凱基金是三家公司中唯一在官方原件找到2026 Q4具名事件與季度日期者；事件成立，但獲利傳導仍未量化，故不能把profitLink標為true。"
+    },
+    {
+      "ticker": "3029",
+      "name": "零壹",
+      "official_sources": [
+        {
+          "id": "zerone-2026-h1-investor-presentation",
+          "title": "零壹科技 2026年度上半年法人說明會",
+          "url": "https://www.zerone.com.tw/assets/upload/financial_statement/2295e088e65f7e428e062e0813a29dfe.pdf?45b5eb54580ca9081924e4eb",
+          "published_at": "2026-08-24(Mon)",
+          "sha256": "5b4122e7fad02c434917c4abba6b30b471fc56ca099e090e1851eb86bf6676bf",
+          "local_file": "raw/zerone-2026-h1-investor-presentation.pdf",
+          "evidence": [
+            {
+              "location": "PDF page 9",
+              "summary": "2026H1營收141.19億元、毛利17.42億元、毛利率12.34%、稅後淨利7.65億元、EPS 3.63元；服務收入占毛利比重由2025H1的8.3%升至2026H1的12.6%。"
+            },
+            {
+              "location": "PDF page 17",
+              "summary": "公司寫的是『2026 H2及2027年展望』，以AI規模化、資安升級、雲端遷移三大需求動能描述市場機會，沒有指定2026年10–12月的客戶、合約、認證或出貨日期。"
+            }
+          ],
+          "coverage": {
+            "pages_read": 23,
+            "pages_total": 23,
+            "scope": "逐頁讀完法說全文，不只財務頁；第1–23頁均納入頁面文字與版面內容檢查。",
+            "q4_related_terms": {
+              "2026 H2": "1次，僅第17頁標題『2026 H2及2027年展望』",
+              "Q4/4Q/第四季": "0次",
+              "2026年10月、11月、12月／October、November、December": "0次",
+              "2027": "5次，均在第17頁市場展望，非2026 Q4具名事件"
+            },
+            "q4_result": "全文未取得2026 Q4具名事件或日期；這是本次官方全文查核範圍內未找到，不宣稱公司不存在未公告事件。"
+          }
+        },
+        {
+          "id": "zerone-investor-meetings-index",
+          "title": "零壹科技法人說明會專區",
+          "url": "https://www.zerone.com.tw/investor/financials/investor-meetings",
+          "local_file": "raw/zerone-investor-meetings.html",
+          "local_file_sha256": "a622e8d4368461b15df61f375b86ee127ba2144e401d2416dc220925a6231a3d",
+          "page_snapshot_sha256": "a622e8d4368461b15df61f375b86ee127ba2144e401d2416dc220925a6231a3d",
+          "accessed_at": "2026-09-20(Sun)",
+          "evidence": "官方索引列出2026年度上半年法人說明會及PDF下載，未列2026 Q3/Q4法說或其他Q4具名事件。"
+        },
+        {
+          "id": "zerone-monthly-revenue-index",
+          "title": "零壹科技 2026年度每月營收報告",
+          "url": "https://www.zerone.com.tw/investor/financials/monthly-revenue-report/31-2026",
+          "local_file": "raw/zerone-monthly-revenue-2026.html",
+          "sha256": "4a64ec29f83cec57f01ded19dc9e03588050787aedddf88c281dbb5d83ca17c6",
+          "accessed_at": "2026-09-20(Sun)",
+          "evidence": "官方頁面目前列出2026年1–7月，8–12月欄位尚無數值；這是後續回查窗口，不是已發生的Q4催化。"
+        },
+        {
+          "id": "zerone-2026-q2-financial-report-mops",
+          "title": "公開資訊觀測站 3029 2026Q2 合併財務報告",
+          "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=3029&SYEAR=2026&SSEASON=2&REPORT_ID=C",
+          "sha256": "1db9c29646695714b283be170b945d5f1f384e995f0ba267640110d7271349f4",
+          "local_file": "raw/mops-3029-2026q2.html",
+          "accessed_at": "2026-09-20(Sun)",
+          "evidence": "官方財報原件入口；例行財報事件不列作Q4催化。"
+        }
+      ],
+      "financial_anchor": {
+        "source": "zerone-2026-h1-investor-presentation",
+        "evidence": "法說第9頁顯示2026H1營收年增9%、毛利年增19%、淨利年增20%；第17頁的H2/2027內容屬廣泛需求展望，沒有將任何一個Q4具名事件接到公司獲利。"
+      },
+      "q4_assessment": {
+          "event": false,
+        "dated": false,
+        "profitLink": false,
+          "search_scope": [
+          "公司法人說明會專區（2026上半年法說及歷年索引）",
+          "公司2026年度每月營收報告",
+          "公司2026H1法說PDF全文23/23頁（第9、17頁為財務／展望重點）",
+          "MOPS 2026Q2合併財報入口"
+        ],
+        "coverage": "已逐頁讀完零壹法說PDF 23/23頁；Q4、4Q、第四季及10月／11月／12月字樣均未取得，僅第17頁出現1次『2026 H2』及5次『2027』市場展望。",
+        "not_found_statement": "在上述官方範圍內未找到2026年10–12月已具名且有明示日期的客戶訂單、專案驗收、產品上市、原廠認證或公司法說事件；只找到H2/2027的AI、資安、雲端需求方向。不能把『第四季通常是IT採購旺季』或市場需求預測改寫成零壹已確認的Q4事件。",
+        "profit_link_assessment": "服務收入占毛利提升是已發生的財務結構證據，但沒有一個Q4具名事件可連到新增營收、毛利或EPS。"
+      },
+      "conclusion": "零壹在本次官方重查範圍仍沒有可填入Q4催化三欄的具名事件；保留廣泛H2/2027展望與既有獲利改善，不能把它升格成2026Q4事件。"
+    },
+    {
+      "ticker": "6782",
+      "name": "視陽",
+      "official_sources": [
+        {
+          "id": "visco-2026-q3-investor-forum-presentation",
+          "title": "視陽光學 2026年第三季法說會／投資論壇簡報",
+          "url": "https://www.viscovision.com.tw/tw/pdf/corporate/20260821%E6%B3%95%E8%AA%AA%E6%9C%83%E7%B0%A1%E5%A0%B1.pdf",
+          "published_at": "2026-08-21(Fri)",
+          "sha256": "63fed8c71edbe73572d52807d917e6c9b29fe22ba734be65684f51429cf7374e",
+          "local_file": "raw/visco-2026-q3-investor-forum-presentation.pdf",
+          "evidence": [
+            {
+              "location": "PDF page 4",
+              "summary": "2026Q2營收12.68億元、營業毛利6.19億元、營業淨利3.79億元、歸母淨利2.92億元、EPS 4.63元；與2026Q1及2025Q2比較。"
+            },
+            {
+              "location": "PDF page 5",
+              "summary": "2026H1營收24.96億元、毛利11.82億元、營業淨利7.25億元、歸母淨利5.33億元、EPS 8.45元；這是已發生獲利，不是Q4事件。"
+            }
+          ],
+          "coverage": {
+            "pages_read": 10,
+            "pages_total": 10,
+            "scope": "逐頁讀完法說全文，不只財務頁；第1–10頁均納入頁面文字與版面內容檢查。",
+            "q4_related_terms": {
+              "4Q": "1次，僅第6頁歷史營收趨勢圖的季度欄位",
+              "Q4/第四季": "0次",
+              "2026年10月、11月、12月／October、November、December": "0次",
+              "2027": "0次"
+            },
+            "q4_result": "全文未取得2026 Q4具名事件或日期；這是本次官方全文查核範圍內未找到，不宣稱公司不存在未公告事件。"
+          }
+        },
+        {
+          "id": "visco-investor-conference-index",
+          "title": "視陽光學法人說明會資料",
+          "url": "https://www.viscovision.com.tw/tw/investors_corporate.html",
+          "page_snapshot_sha256": "85a9a7096cb5adb3b624fe46deaaf0aea1daa7c42e6eee4ab32dcc58573b4e3d",
+          "local_file": "raw/visco-investor-conference.html",
+          "local_file_sha256": "85a9a7096cb5adb3b624fe46deaaf0aea1daa7c42e6eee4ab32dcc58573b4e3d",
+          "accessed_at": "2026-09-20(Sun)",
+          "evidence": "官方索引列2026-08-21(Fri)受邀參加華南永昌證券投資論壇，並提供上述PDF；同頁未列2026年10–12月已公告的法說／投資論壇日期。"
+        },
+        {
+          "id": "visco-material-announcements-index",
+          "title": "視陽光學重大訊息公告",
+          "url": "https://www.viscovision.com.tw/tw/investors_info.html",
+          "local_file": "raw/visco-material-announcements.html",
+          "sha256": "d7c651d02f3e367c3d00aad4bbc0babdea212b8ac9896f3b455e89a24d93ba93",
+          "accessed_at": "2026-09-20(Sun)",
+          "evidence": "官方重大訊息索引列至2026-08-13(Thu)的投資論壇、2026-08-05(Wed)的Q2財報董事會通過與股利事項；在頁面可查範圍未列2026年10–12月具名營運事件。"
+        },
+        {
+          "id": "visco-2026-q2-financial-report-mops",
+          "title": "公開資訊觀測站 6782 2026Q2 合併財務報告",
+          "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=6782&SYEAR=2026&SSEASON=2&REPORT_ID=C",
+          "sha256": "46e523b1ecfe856b44e98d37e9a92debf632eb7bf5f3d1fd9a5c0571517bdf16",
+          "local_file": "raw/mops-6782-2026q2.html",
+          "accessed_at": "2026-09-20(Sun)",
+          "evidence": "官方財報原件入口；例行財報發布不列作Q4催化。"
+        }
+      ],
+      "financial_anchor": {
+        "source": "visco-2026-q3-investor-forum-presentation",
+        "evidence": "官方簡報第4–5頁確認2026Q2與H1獲利改善，但簡報未給2026年10–12月具名客戶、產品上市、認證、訂單或產能事件。"
+      },
+      "q4_assessment": {
+        "event": false,
+        "dated": false,
+        "profitLink": false,
+        "search_scope": [
+          "公司法人說明會資料索引（2026-08-21及歷年）",
+          "公司重大訊息公告索引",
+          "2026-08-21公司投資論壇簡報全文10/10頁（第4–5頁為財務重點）",
+          "MOPS 2026Q2合併財報入口"
+        ],
+        "coverage": "已逐頁讀完視陽法說PDF 10/10頁；4Q僅第6頁歷史季度趨勢欄位出現1次，Q4、第四季與10月／11月／12月均未取得，沒有把歷史欄位當成Q4事件。",
+        "not_found_statement": "在上述官方範圍內未找到2026年10–12月具名且有明示日期的客戶導入、產品上市／認證、合約、產能開出或其他公司事件；2026Q2/H1財務成長與法說日期均屬已發生資料，不挪為Q4催化。",
+        "profit_link_assessment": "H1營收年增23%、歸母淨利年增40%是已發生獲利表現，但沒有Q4事件可連到未來新增營收、毛利或EPS。"
+      },
+      "conclusion": "視陽在本次官方重查範圍沒有可支持2026Q4三欄催化的具名事件；保留H1獲利改善作背景，Q4 event、dated、profitLink均為false。"
+    }
+  ]
+}

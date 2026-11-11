@@ -1,0 +1,117 @@
+{
+  "scope": "Independent arithmetic replication of Claude v3 parameters, not approval of forecast assumptions. Fixed share count allows summing unrounded quarterly model EPS; this is not a rule for reported EPS.",
+  "results": [
+    {
+      "scenario": "stress",
+      "rows": [
+        {
+          "quarter": "2026Q3",
+          "revenue_ntdm": 231073.0725619344,
+          "op_ntdm": 25228.81617225632,
+          "op_margin": 0.1091811170057223,
+          "eps": 4.159667827062598
+        },
+        {
+          "quarter": "2026Q4",
+          "revenue_ntdm": 223004.10388696293,
+          "op_ntdm": 22871.35470581553,
+          "op_margin": 0.10256024130124816,
+          "eps": 3.7398111102154497
+        },
+        {
+          "quarter": "2027Q1",
+          "revenue_ntdm": 209938.89527970116,
+          "op_ntdm": 22571.195720349548,
+          "op_margin": 0.10751316801147301,
+          "eps": 3.686353707851125
+        },
+        {
+          "quarter": "2027Q2",
+          "revenue_ntdm": 219180.2797753893,
+          "op_ntdm": 23990.375766933765,
+          "op_margin": 0.10945499198887111,
+          "eps": 3.939105357647304
+        }
+      ],
+      "sum_eps_fixed_shares": 15.524938002776477,
+      "q3_below_official_op_margin": true
+    },
+    {
+      "scenario": "base",
+      "rows": [
+        {
+          "quarter": "2026Q3",
+          "revenue_ntdm": 232328.8148873849,
+          "op_ntdm": 26568.10747307506,
+          "op_margin": 0.11435562775953223,
+          "eps": 4.784854724881842
+        },
+        {
+          "quarter": "2026Q4",
+          "revenue_ntdm": 236731.48044977259,
+          "op_ntdm": 27006.095302796803,
+          "op_margin": 0.11407902004197831,
+          "eps": 4.864533263836314
+        },
+        {
+          "quarter": "2027Q1",
+          "revenue_ntdm": 230706.7915088631,
+          "op_ntdm": 27334.885505792136,
+          "op_margin": 0.11848322854744399,
+          "eps": 4.924346622152358
+        },
+        {
+          "quarter": "2027Q2",
+          "revenue_ntdm": 250239.47561883467,
+          "op_ntdm": 29862.54708752809,
+          "op_margin": 0.11933587621888558,
+          "eps": 5.384177622324271
+        }
+      ],
+      "sum_eps_fixed_shares": 19.957912233194786,
+      "q3_below_official_op_margin": true
+    },
+    {
+      "scenario": "optimistic",
+      "rows": [
+        {
+          "quarter": "2026Q3",
+          "revenue_ntdm": 233584.55721283544,
+          "op_ntdm": 28097.125365893808,
+          "op_margin": 0.12028674198822367,
+          "eps": 5.97047588814534
+        },
+        {
+          "quarter": "2026Q4",
+          "revenue_ntdm": 251507.33591561732,
+          "op_ntdm": 31384.781859891315,
+          "op_margin": 0.12478674526782453,
+          "eps": 6.577419032926978
+        },
+        {
+          "quarter": "2027Q1",
+          "revenue_ntdm": 254455.7068955211,
+          "op_ntdm": 32636.141344121475,
+          "op_margin": 0.12825863385929792,
+          "eps": 6.808435887028878
+        },
+        {
+          "quarter": "2027Q2",
+          "revenue_ntdm": 283487.26101125637,
+          "op_ntdm": 36551.31374987253,
+          "op_margin": 0.12893458993355328,
+          "eps": 7.53122643909762
+        }
+      ],
+      "sum_eps_fixed_shares": 26.887557247198817,
+      "q3_below_official_op_margin": false
+    }
+  ],
+  "claude_script_independent_arithmetic_match": true,
+  "not_verified": [
+    "Forecast assumption reasonableness",
+    "Independent forward valuation multiple",
+    "CB final accounting and dilution",
+    "Ranking against all sectors"
+  ]
+}

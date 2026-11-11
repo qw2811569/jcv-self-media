@@ -1,0 +1,21 @@
+{
+  "release_id": "1474152b78478229abec78cebce329c2060b67555d4a0da11b479b0587c3bc90",
+  "baseline_release": "651e03f9ffd6e4690b67570c9c6dfbb2b6b20d8aafb8ebcc1d7bd0b9f2ab1542",
+  "payload_sha256": "8369d1c2abd1941b572604e3889cc9bc64041bae3e1ef6a47f028262d8b2b10b",
+  "manifest_sha256": "85d31aa3992ec7262de3ce2b01f03aaf8dfb2034fbc02620bb16df4ca2910536",
+  "current": "/var/www/invest-class-public/releases/1474152b78478229abec78cebce329c2060b67555d4a0da11b479b0587c3bc90",
+  "local_manifest": [
+    "eb2c7dbef199e1ddfdce5ca1df5a67e1ddb5a3b43d6668cf493f2c305ea5a1c9  materials/market-observer.html"
+  ],
+  "local_payload_sha256": "8369d1c2abd1941b572604e3889cc9bc64041bae3e1ef6a47f028262d8b2b10b",
+  "release_file_boundary_pass": true,
+  "payload_streamed": true,
+  "payload_local_copy": false,
+  "revision": "R104-map",
+  "scope": "market observer only",
+  "browser_receipt": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-21-R104-map/live-browser.json",
+  "boundary_receipt": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-21-R104-map/single-asset-boundary.json",
+  "teaching_frozen": "R88",
+  "private_artifact": "Version 94 unchanged",
+  "url": "https://34-80-207-76.sslip.io/invest-class/materials/market-observer.html#financial-pb-comparison"
+}

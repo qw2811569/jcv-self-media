@@ -1,0 +1,173 @@
+{
+  "schema_version": "r90-abf-1",
+  "company": {
+    "ticker": "3037",
+    "name": "欣興電子股份有限公司",
+    "direction": "ABF載板",
+    "research_as_of": "2026-09-20(Sun)",
+    "scope_boundary": "本件只核對欣興官方2026H1/Q2財報、2026Q2法說及公司產品平台；市場缺貨或產業新聞不視為欣興自身缺貨證據。"
+  },
+  "existing_bridge": {
+    "source_path": "../r18-unmodeled-directions-20260918.json",
+    "json_pointer": "/models/7/eps",
+    "eps_twd_per_share": 22.01,
+    "window": "2026H2-2027H1",
+    "status": "CONDITIONAL_MODEL_BELOW_40",
+    "coverage_gap_before_r90": "指定 corpus 沒有3037官方法說與財報原件。"
+  },
+  "official_sources": [
+    {
+      "id": "q2-consolidated-financial-report",
+      "title": "3037 欣興電子股份有限公司 2026年第2季合併財務報告",
+      "published_date": "2026-07-28(Tue)",
+      "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=3037&SYEAR=2026&SSEASON=2&REPORT_ID=C",
+      "format": "HTML (inline XBRL)",
+      "local_file": "3037-q2-consolidated.html",
+      "sha256": "b1667c9306cdb3307bad5f9fd178d90515f014a687181b2123b3987f431a3693",
+      "evidence": [
+        {
+          "location": "綜合損益表，Q2欄",
+          "finding": "營收42,889,818仟元；營業毛利10,638,138仟元；營業利益6,651,152仟元；營業外收入及支出8,924,635仟元；稅前淨利15,575,787仟元；本期淨利13,342,387仟元；歸屬母公司13,114,938仟元；基本EPS 8.45元。"
+        },
+        {
+          "location": "綜合損益表，2026H1累計欄",
+          "finding": "營收80,336,273仟元；營業利益9,407,786仟元；營業外收入及支出12,466,846仟元；稅前淨利21,874,632仟元；歸屬母公司18,157,914仟元；基本EPS 11.70元。"
+        },
+        {
+          "location": "資產負債表，截至2026-06-30",
+          "finding": "普通股股本15,913,226仟元；以每股面額10元換算期末普通股約1,591,322,600股。"
+        }
+      ]
+    },
+    {
+      "id": "q2-investor-presentation-zh",
+      "title": "欣興電子2026第二季度法人說明會（中文）",
+      "published_date": "2026-07-29(Wed)",
+      "url": "https://mopsov.twse.com.tw/nas/STR/303720260729M001.pdf",
+      "format": "PDF",
+      "local_file": "303720260729M001.pdf",
+      "pages": 9,
+      "sha256": "40f687bb762d92d66a867d504f968d769d3521b533cea291f7113e5ba1ec4bc4",
+      "evidence": [
+        {
+          "page": 4,
+          "finding": "Q2-26營收42,890百萬元、營業利益6,651百萬元、營業利益率15.5%、營業外8,925百萬元、歸屬母公司13,115百萬元、基本EPS 8.45元；H1財報口徑可由官方HTML交叉核對。"
+        },
+        {
+          "page": 7,
+          "finding": "產品平台2Q26欄：ABF 52%、BT 9%、HDI 27%、PCB 9%、FPC 2%、Other 1%。這是產品平台營收占比，不是缺貨或供給中斷證據。",
+          "column_comparison": {
+            "columns": [
+              "2Q25",
+              "1Q26",
+              "2Q26"
+            ],
+            "unit": "percent of revenue",
+            "ABF": [
+              46,
+              49,
+              52
+            ],
+            "BT": [
+              12,
+              10,
+              9
+            ],
+            "HDI": [
+              27,
+              27,
+              27
+            ],
+            "PCB": [
+              11,
+              11,
+              9
+            ],
+            "FPC": [
+              3,
+              2,
+              2
+            ],
+            "Other": [
+              1,
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "page": 8,
+          "finding": "應用別Q2-26 AI Data Center 61%；此為應用分類，不能與ABF產品平台52%相加，也不能把AI Data Center占比當ABF占比。"
+        }
+      ]
+    },
+    {
+      "id": "q2-investor-presentation-en",
+      "title": "Unimicron 2026 Q2 Earnings Conference (English)",
+      "published_date": "2026-07-29(Wed)",
+      "url": "https://mopsov.twse.com.tw/nas/STR/303720260729E001.pdf",
+      "format": "PDF",
+      "local_file": "303720260729E001.pdf",
+      "pages": 9,
+      "sha256": "69840c6f7ae1550b1e159b9421efefd1675857e79459ce396cb6a8f8b031e4fa",
+      "evidence": "英文版與中文法說第4、7、8頁同口徑；作為原件可重現性備份，不新增中文件沒有的數字。"
+    }
+  ],
+  "product_and_supply_boundary": {
+    "abf": "官方法說第7頁支持Q2-26 ABF占產品平台營收52%；可支持欣興有ABF營收暴露與ABF方向研究。",
+    "bt": "官方法說第7頁另列BT占9%；BT不得併入ABF數字或當作ABF供給證據。",
+    "shortage": "官方原件未提供『欣興自身缺貨／無法供貨』的明確證明。本件不以市場缺貨、價格傳聞或產業敘述替代公司自身供給證據。"
+  },
+  "bridge_audit": {
+    "officially_supported": [
+      "Q2營收42,889.818百萬元、營業利益6,651.152百萬元、營業利益率約15.51%、歸屬母公司13,114.938百萬元、Q2 EPS8.45元。",
+      "H1營收80,336.273百萬元、營業利益9,407.786百萬元、H1歸屬母公司18,157.914百萬元、H1 EPS11.70元。",
+      "期末股本15,913,226仟元，換算期末普通股約1,591,322,600股；法說第4頁EPS以實際加權平均股數計算，不能用期末股數回推而忽略期間股數變動。",
+      "Q2 ABF產品平台占比52%、BT產品平台占比9%。"
+    ],
+    "research_estimates_or_unproven": [
+      "22.01元是研究橋的2026H2–2027H1條件EPS，不是欣興官方財測或法說指引。",
+      "橋中Q3/Q4營收、毛利率、業外正常化、稅率、少數股權與季度持平假設，官方原件沒有逐項承諾，應保留為估計。",
+      "ABF漲價15–20%、T-glass供給與2027–2028折舊等既有文字，不能由本次Q2財報／法說原件直接證明；本件不把它們升格為官方證據。",
+      "既有橋把Q2業外8,924.635百萬元視為不可直接年化的異常基礎，方向上與Q2官方損益表一致；但各業外組成及正常化金額仍需逐項附註拆解，不能宣稱已由本件完全證實。"
+    ],
+    "verified_corrections": {
+      "H1_EPS": {
+        "legacy": 11.73,
+        "official": 11.7,
+        "source": "q2-consolidated-financial-report"
+      },
+      "2026Q2_GM_pct": {
+        "legacy": 24.08,
+        "official_rounded": 24.8,
+        "calculation": "10638138 / 42889818 * 100",
+        "source": "q2-consolidated-financial-report"
+      },
+      "Q1_EPS": {
+        "official": 3.28,
+        "source": "q2-investor-presentation-zh page 4",
+        "note": "不以H1 EPS減Q2 EPS代替季度官方EPS。"
+      },
+      "forward_bridge_impact": "22.01條件EPS由各季收入與利潤假設直接推算，不使用上述H1 EPS或Q2毛利率為計算輸入；此處修正歷史引用，不調整前瞻假設。",
+      "frozen_course_modified": false
+    }
+  },
+  "q4_schedule_check": {
+    "as_of": "2026-09-20(Sun)",
+    "official_status": "查無欣興已公告的2026Q3法人說明會日期或2026Q3財報發布日期；因此既有『10月營收／11月中Q3財報』只能列研究回查窗口，不得寫成公司已確認時程。",
+    "reproducible_official_anchor": "2026Q2法說由公司原件標示July 2026並於2026-07-29(Wed)發布；此只能證明Q2法說已發生，不能外推Q3日期。",
+    "research_checkpoint": [
+      {
+        "window": "2026-10 (date not officially announced as of 2026-09-20)",
+        "check": "回查9月營收與公司是否公告Q3法說／財報日期。"
+      },
+      {
+        "window": "2026-11 (date not officially announced as of 2026-09-20)",
+        "check": "取得Q3官方財報後，核對營收、營業利益率、歸母EPS與業外是否回落；不得預先填入數字。"
+      }
+    ]
+  },
+  "ranking_and_valuation": {
+    "instruction": "本件不改排序、不重新湊PE、不主張40%空間。22.01僅保留為條件EPS並補上官方原件與限制。"
+  }
+}

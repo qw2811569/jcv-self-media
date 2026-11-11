@@ -1,0 +1,36 @@
+{
+  "method": "Hold revenue, tax rate, NCI and shares constant; remove only each quarterly nonoperating assumption",
+  "quarters": [
+    {
+      "quarter": "2026Q3",
+      "nonop_m": 300,
+      "tax": 0.14338910360944543,
+      "shares": 1591322600,
+      "eps_delta_remove_nonop": 0.16149036588631768
+    },
+    {
+      "quarter": "2026Q4",
+      "nonop_m": 300,
+      "tax": 0.14338910360944543,
+      "shares": 1591322600,
+      "eps_delta_remove_nonop": 0.16149036588631768
+    },
+    {
+      "quarter": "2027Q1",
+      "nonop_m": 300,
+      "tax": 0.14338910360944543,
+      "shares": 1591322600,
+      "eps_delta_remove_nonop": 0.16149036588631768
+    },
+    {
+      "quarter": "2027Q2",
+      "nonop_m": 300,
+      "tax": 0.14338910360944543,
+      "shares": 1591322600,
+      "eps_delta_remove_nonop": 0.16149036588631768
+    }
+  ],
+  "eps_delta": 0.6459614635452707,
+  "reported_base_eps": 22.01,
+  "note": "Subtract delta from unrounded base EPS for exact scenario; displayed base EPS is rounded."
+}

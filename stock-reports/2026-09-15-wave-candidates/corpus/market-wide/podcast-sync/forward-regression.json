@@ -1,0 +1,9 @@
+{
+  "node": "v24.13.1",
+  "command": "node --test podcast/tools/build-cowork-brief.test.mjs podcast/tools/check-cowork-brief.test.mjs podcast/tools/check-industry-map-curriculum.test.mjs podcast/tools/run-cowork-handoff.test.mjs podcast/tools/check-cowork-staged.test.mjs",
+  "passed": 235,
+  "failed": 0,
+  "skipped": 0,
+  "log_sha256": "b5b8aebc0ca55d33f285629e08cd20602d621aa79b90e6db9d1dc5a664a4d0ec",
+  "scope": "actual builders/checkers with isolated fixtures; no models, no market refetch, no formal future episode creation"
+}

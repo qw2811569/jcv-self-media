@@ -1,0 +1,175 @@
+{
+  "status": "TWENTY_DIRECTION_RESEARCH_INDEX_NOT_SCORE_ADOPTION",
+  "information_cutoff": "2026-09-18(Fri)",
+  "assembled_at": "2026-09-20(Sun)",
+  "scope": "20 representative companies; not all 1975 stocks modelled",
+  "count": 20,
+  "rows": [
+    {
+      "code": "6213",
+      "name": "聯茂",
+      "research_file": "group-a/research.json",
+      "company_index": 0,
+      "research_sha256": "6105e594c408faf80eaf3c4f0e9c9fd15f7e1606cf9bacb890be039f1efb971f",
+      "adoption_status": "PENDING"
+    },
+    {
+      "code": "3017",
+      "name": "奇鋐",
+      "research_file": "group-a/research.json",
+      "company_index": 1,
+      "research_sha256": "6105e594c408faf80eaf3c4f0e9c9fd15f7e1606cf9bacb890be039f1efb971f",
+      "adoption_status": "PENDING"
+    },
+    {
+      "code": "2345",
+      "name": "智邦",
+      "research_file": "group-b/research.json",
+      "company_index": 0,
+      "research_sha256": "a6afb00e544e522a4ca7269390a894030c3cec54908ad9c50040db230bb37598",
+      "adoption_status": "PENDING"
+    },
+    {
+      "code": "6442",
+      "name": "光聖",
+      "research_file": "group-b/research.json",
+      "company_index": 1,
+      "research_sha256": "a6afb00e544e522a4ca7269390a894030c3cec54908ad9c50040db230bb37598",
+      "adoption_status": "PENDING"
+    },
+    {
+      "code": "3231",
+      "name": "緯創",
+      "research_file": "group-b/research.json",
+      "company_index": 2,
+      "research_sha256": "a6afb00e544e522a4ca7269390a894030c3cec54908ad9c50040db230bb37598",
+      "adoption_status": "PENDING"
+    },
+    {
+      "code": "1560",
+      "name": "中砂",
+      "research_file": "group-c/research.json",
+      "company_index": 0,
+      "research_sha256": "233ade335004036a30774991dd07e26d165e2bd9c4f2c8e28a578c55f5bfe654",
+      "adoption_status": "PENDING"
+    },
+    {
+      "code": "6446",
+      "name": "藥華藥",
+      "research_file": "group-c/research.json",
+      "company_index": 1,
+      "research_sha256": "233ade335004036a30774991dd07e26d165e2bd9c4f2c8e28a578c55f5bfe654",
+      "adoption_status": "PENDING"
+    },
+    {
+      "code": "2344",
+      "name": "華邦電",
+      "research_file": "remaining-13-catalyst-audit.json",
+      "company_index": 0,
+      "research_sha256": "125e14d3230d57c3e1dd41abba66b38bf6f3c7b3fe17bf53d7bf1bac96fd3cd2",
+      "adoption_status": "PENDING"
+    },
+    {
+      "code": "3661",
+      "name": "世芯-KY",
+      "research_file": "remaining-13-catalyst-audit.json",
+      "company_index": 1,
+      "research_sha256": "125e14d3230d57c3e1dd41abba66b38bf6f3c7b3fe17bf53d7bf1bac96fd3cd2",
+      "adoption_status": "PENDING"
+    },
+    {
+      "code": "6781",
+      "name": "AES-KY",
+      "research_file": "remaining-13-catalyst-audit.json",
+      "company_index": 2,
+      "research_sha256": "125e14d3230d57c3e1dd41abba66b38bf6f3c7b3fe17bf53d7bf1bac96fd3cd2",
+      "adoption_status": "PENDING"
+    },
+    {
+      "code": "2330",
+      "name": "台積電",
+      "research_file": "remaining-13-catalyst-audit.json",
+      "company_index": 3,
+      "research_sha256": "125e14d3230d57c3e1dd41abba66b38bf6f3c7b3fe17bf53d7bf1bac96fd3cd2",
+      "adoption_status": "PENDING"
+    },
+    {
+      "code": "3037",
+      "name": "欣興",
+      "research_file": "remaining-13-catalyst-audit.json",
+      "company_index": 4,
+      "research_sha256": "125e14d3230d57c3e1dd41abba66b38bf6f3c7b3fe17bf53d7bf1bac96fd3cd2",
+      "adoption_status": "PENDING"
+    },
+    {
+      "code": "1519",
+      "name": "華城",
+      "research_file": "remaining-13-catalyst-audit.json",
+      "company_index": 5,
+      "research_sha256": "125e14d3230d57c3e1dd41abba66b38bf6f3c7b3fe17bf53d7bf1bac96fd3cd2",
+      "adoption_status": "PENDING"
+    },
+    {
+      "code": "2404",
+      "name": "漢唐",
+      "research_file": "remaining-13-catalyst-audit.json",
+      "company_index": 6,
+      "research_sha256": "125e14d3230d57c3e1dd41abba66b38bf6f3c7b3fe17bf53d7bf1bac96fd3cd2",
+      "adoption_status": "PENDING"
+    },
+    {
+      "code": "2327",
+      "name": "國巨",
+      "research_file": "remaining-13-catalyst-audit.json",
+      "company_index": 7,
+      "research_sha256": "125e14d3230d57c3e1dd41abba66b38bf6f3c7b3fe17bf53d7bf1bac96fd3cd2",
+      "adoption_status": "PENDING"
+    },
+    {
+      "code": "2883",
+      "name": "凱基金",
+      "research_file": "remaining-13-catalyst-audit.json",
+      "company_index": 8,
+      "research_sha256": "125e14d3230d57c3e1dd41abba66b38bf6f3c7b3fe17bf53d7bf1bac96fd3cd2",
+      "adoption_status": "PENDING"
+    },
+    {
+      "code": "3029",
+      "name": "零壹",
+      "research_file": "remaining-13-catalyst-audit.json",
+      "company_index": 9,
+      "research_sha256": "125e14d3230d57c3e1dd41abba66b38bf6f3c7b3fe17bf53d7bf1bac96fd3cd2",
+      "adoption_status": "PENDING"
+    },
+    {
+      "code": "6782",
+      "name": "視陽",
+      "research_file": "remaining-13-catalyst-audit.json",
+      "company_index": 10,
+      "research_sha256": "125e14d3230d57c3e1dd41abba66b38bf6f3c7b3fe17bf53d7bf1bac96fd3cd2",
+      "adoption_status": "PENDING"
+    },
+    {
+      "code": "1303",
+      "name": "南亞",
+      "research_file": "remaining-13-catalyst-audit.json",
+      "company_index": 11,
+      "research_sha256": "125e14d3230d57c3e1dd41abba66b38bf6f3c7b3fe17bf53d7bf1bac96fd3cd2",
+      "adoption_status": "PENDING"
+    },
+    {
+      "code": "3491",
+      "name": "昇達科",
+      "research_file": "remaining-13-catalyst-audit.json",
+      "company_index": 12,
+      "research_sha256": "125e14d3230d57c3e1dd41abba66b38bf6f3c7b3fe17bf53d7bf1bac96fd3cd2",
+      "adoption_status": "PENDING"
+    }
+  ],
+  "remaining_work": [
+    "bind event source and model company identity",
+    "adopt reviewed evidence rows",
+    "integrate observer-only scoring",
+    "validate and publish map-only release"
+  ]
+}

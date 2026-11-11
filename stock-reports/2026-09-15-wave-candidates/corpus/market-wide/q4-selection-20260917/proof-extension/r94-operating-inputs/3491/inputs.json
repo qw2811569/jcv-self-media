@@ -1,0 +1,111 @@
+{
+  "schema": "official-operating-inputs/1",
+  "stock_id": "3491",
+  "company": "昇達科技股份有限公司",
+  "period_end": "2026-06-30(Tue)",
+  "units": {
+    "financial": "TWD thousand",
+    "eps": "TWD/share"
+  },
+  "source": {
+    "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=3491&SYEAR=2026&SSEASON=2&REPORT_ID=C",
+    "local_file": "raw/3491-2026q2-mops.html",
+    "sha256": "c2c5b8531435447ef30a62a24fafd1825a2083daf330488749e102327409757b",
+    "provenance": "Reused archived R76 research/raw/mops-3491-2026Q2.big5.html; no new fetch."
+  },
+  "contexts": {
+    "2026H1": "From20260101To20260630",
+    "2026Q2": "From20260401To20260630"
+  },
+  "taxonomy_fields": {
+    "revenue": "ifrs-full:Revenue",
+    "gross_profit": "ifrs-full:GrossProfit",
+    "operating_expense": "ifrs-full:OperatingExpense",
+    "operating_profit": "ifrs-full:ProfitLossFromOperatingActivities",
+    "nonoperating": "tifrs-bsci-ci:NonoperatingIncomeAndExpenses",
+    "pretax": "ifrs-full:ProfitLossBeforeTax",
+    "tax": "ifrs-full:IncomeTaxExpenseContinuingOperations",
+    "net_income": "ifrs-full:ProfitLoss",
+    "parent_net_income": "ifrs-full:ProfitLossAttributableToOwnersOfParent",
+    "noncontrolling_interest": "ifrs-full:ProfitLossAttributableToNoncontrollingInterests",
+    "eps": "ifrs-full:BasicEarningsLossPerShare",
+    "diluted_eps": "ifrs-full:DilutedEarningsLossPerShare",
+    "investment_disposal_gain": "tifrs-notes:GainsLossesOnDisposalsOfInvestments_n"
+  },
+  "periods": {
+    "2026H1": {
+      "revenue": 1922184,
+      "gross_profit": 1093031,
+      "operating_expense": 537944,
+      "operating_profit": 555087,
+      "nonoperating": 119076,
+      "pretax": 674163,
+      "tax": 113197,
+      "net_income": 560966,
+      "parent_net_income": 560965,
+      "noncontrolling_interest": 1,
+      "eps": 8.15,
+      "diluted_eps": 8.11,
+      "investment_disposal_gain": 108602,
+      "gross_margin_pct": 56.86401509949099,
+      "operating_margin_pct": 28.877932601665606
+    },
+    "2026Q2": {
+      "revenue": 902029,
+      "gross_profit": 501509,
+      "operating_expense": 260066,
+      "operating_profit": 241443,
+      "nonoperating": 114324,
+      "pretax": 355767,
+      "tax": 47928,
+      "net_income": 307839,
+      "parent_net_income": 307838,
+      "noncontrolling_interest": 1,
+      "eps": 4.47,
+      "diluted_eps": 4.45,
+      "investment_disposal_gain": 108602,
+      "gross_margin_pct": 55.597879890779566,
+      "operating_margin_pct": 26.766656060947042
+    },
+    "2026Q1_calculated_as_H1_minus_Q2": {
+      "revenue": 1020155,
+      "gross_profit": 591522,
+      "operating_expense": 277878,
+      "operating_profit": 313644,
+      "nonoperating": 4752,
+      "pretax": 318396,
+      "tax": 65269,
+      "net_income": 253127,
+      "parent_net_income": 253127,
+      "noncontrolling_interest": 0,
+      "eps": 3.68,
+      "diluted_eps": 3.66,
+      "investment_disposal_gain": 0,
+      "gross_margin_pct": 57.98354171669992,
+      "operating_margin_pct": 30.744739769936924
+    }
+  },
+  "eps_basis": {
+    "eps": "reported basic EPS",
+    "diluted_eps": "reported diluted EPS; Q1 subtraction is only arithmetic, not separately reported diluted EPS"
+  },
+  "capital_structure": {
+    "h1_bond_issuance_cash_proceeds_twd_thousand": 1733648,
+    "source_tag": "tifrs-SCF:ProceedsFromIssuingBonds",
+    "note": "Cash proceeds are not face value or converted shares. Future dilution requires bond terms and conversion assumptions; basic/diluted EPS difference alone does not identify the dilutive instrument."
+  },
+  "acquisition_source_locator": {
+    "raw_text_search": "截至115年8月12日",
+    "purchased_interest_pct": 41.66,
+    "purchase_consideration_twd_thousand": 1489650,
+    "holding_before_pct": 9.66,
+    "holding_after_pct": 51.32,
+    "note": "Subsequent-event note in the same raw report; these percentages are ownership, not a forecast of parent-attributable profit."
+  },
+  "notes": [
+    "Q1 is H1 minus Q2; EPS arithmetic difference uses rounded reported numbers.",
+    "Investment disposal gain is pretax; do not subtract it directly from after-tax EPS.",
+    "Historical consolidated results precede August acquisition consolidation; they do not supply future NCI or expense assumptions.",
+    "No forward EPS, target price, score or selection claim is approved by this extraction."
+  ]
+}

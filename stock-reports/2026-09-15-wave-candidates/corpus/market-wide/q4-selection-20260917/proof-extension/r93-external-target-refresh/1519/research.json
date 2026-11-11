@@ -1,0 +1,64 @@
+{
+  "information_cutoff": "2026-09-18(Fri)",
+  "window": "2026-09-01 to 2026-09-18",
+  "target_use": "外部估值參考；不直接升格為Q4模型輸入。",
+  "price_source_basis": "TWSE/TPEx official daily market JSON archived in r89-observer; close row verified by code.",
+  "code": "1519",
+  "name": "華城",
+  "official_close": {
+    "date": "2026-09-18(Fri)",
+    "price_twd": 721,
+    "source_file": "proof-extension/r89-observer/raw/twse-20260918.json",
+    "sha256": "c983f0b81d790ad8f20bf83ce83986d3dd85b9eee3d9ad4dc4b6c6241d48dcd0",
+    "encoding": "utf-8"
+  },
+  "sources": [
+    {
+      "source_published_date": "2026-08-20(Thu)",
+      "broker": "富邦證券",
+      "target_twd": 919,
+      "profit_year_or_horizon": "報導列2026年度EPS，未明載目標價採用的獲利年度或到價期限",
+      "earnings_reference": "2026 EPS 16.96",
+      "source_url": "https://cmnews.com.tw/article/liangwenqian-49f19cae-9c98-11f1-af76-858324ce0a19",
+      "archived_file": "proof-extension/r93-external-target-refresh/1519/raw/cmnews-202608-targets.html",
+      "sha256": "fa82b9f8d7a442bf17a2e4579bf6f98471d32c3a0c99e6299e10829d9d68b273",
+      "encoding": "utf-8",
+      "quote": "富邦證券2026/8/11報告估華城2026年EPS 16.96元，給予目標價919元",
+      "source_quality": "secondary relay; original broker report not archived",
+      "report_date": "2026-08-11(Tue)"
+    },
+    {
+      "source_published_date": "2026-08-20(Thu)",
+      "broker": "摩根士丹利證券",
+      "target_twd": 736.36,
+      "profit_year_or_horizon": "報導列2026年度EPS，未明載目標價採用的獲利年度或到價期限",
+      "earnings_reference": "2026 EPS 16.39",
+      "source_url": "https://cmnews.com.tw/article/liangwenqian-49f19cae-9c98-11f1-af76-858324ce0a19",
+      "archived_file": "proof-extension/r93-external-target-refresh/1519/raw/cmnews-202608-targets.html",
+      "sha256": "fa82b9f8d7a442bf17a2e4579bf6f98471d32c3a0c99e6299e10829d9d68b273",
+      "encoding": "utf-8",
+      "quote": "摩根士丹利證券2026/8/10報告估2026年EPS 16.39元，給予目標價736.36元",
+      "source_quality": "secondary relay; original broker report not archived",
+      "report_date": "2026-08-10(Mon)"
+    }
+  ],
+  "coverage_status": "NO_IN_WINDOW_NAMED_UPDATE_FOUND",
+  "searched_scope": "公開網頁與既有corpus；2026-09-01至2026-09-18。",
+  "not_found": "截至截點未找到9/1-9/18具名券商新目標價原文。9/18新聞提及980元但未具名，未列為有效券商來源。兩筆列出之具名報告為8/10、8/11，僅作最近可核對背景。",
+  "target_gap": {
+    "targets": [
+      {
+        "broker": "富邦證券",
+        "target_twd": 919,
+        "absolute_twd": 198,
+        "percent_vs_close": 27.46
+      },
+      {
+        "broker": "摩根士丹利證券",
+        "target_twd": 736.36,
+        "absolute_twd": 15.36,
+        "percent_vs_close": 2.13
+      }
+    ]
+  }
+}

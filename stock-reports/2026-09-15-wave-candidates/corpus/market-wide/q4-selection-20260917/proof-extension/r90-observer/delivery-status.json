@@ -1,0 +1,33 @@
+{
+  "status": "PUBLISHED_VERIFIED",
+  "preview": "observer-preview.html",
+  "preview_sha256": "c40c303cda0e1f3413c59aa665307c74f2a5072ef4cf325a0e9e50745e203fb4",
+  "directions": 20,
+  "price_basis": "2026-09-18(Fri)",
+  "nanya_total": 66,
+  "kgi_total": 24,
+  "priority_unchanged": [
+    "6213",
+    "2345",
+    "3231",
+    "6442"
+  ],
+  "source_review_remaining": [],
+  "frozen_files": {
+    "課堂主稿.json": true,
+    "奎叔完整備課-2026-09-15.html": true,
+    "分享教材/classroom.html": true
+  },
+  "published": true,
+  "q4_evidence_coverage": {
+    "primary_reviewed": 11,
+    "existing_evidence": 7,
+    "primary_source_gap": 2
+  },
+  "release_id": "3cde9bfe5228ddc757d1a409c63f4164c5dc18d35f4595179db532700a11f836",
+  "map_sha256": "ab338692112f8558b8f083cfc1536ba9b5c2e7e4d8abd763dbefd800da043429",
+  "public_url": "https://34-80-207-76.sslip.io/invest-class/materials/market-observer.html",
+  "public_routes_verified": 12,
+  "changed_routes": 1,
+  "unchanged_routes": 11
+}

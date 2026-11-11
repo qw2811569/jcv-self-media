@@ -1,0 +1,62 @@
+{
+  "model_id": "6274-20260917-own-forward-v1",
+  "status": "Assumptions frozen before running price-output arithmetic; current price and prior external targets were already known, so this is not a blinded exercise.",
+  "period": "2026H2-2027H1",
+  "unit": "TWD billion for income; million shares for share counts",
+  "quarters": ["2026Q3", "2026Q4", "2027Q1", "2027Q2"],
+  "july_revenue": 5.908074,
+  "august_revenue": 5.91454,
+  "current_issued_shares_million": 299.460093,
+  "current_share_date": "2026-09-16(Wed)",
+  "cb_assumed_principal_billion": 10,
+  "cb_assumed_conversion_price": 1500,
+  "cb_conversion_price_is_disclosed": false,
+  "cb_treatment": "Assume all new CB converted for all four model quarters, to compare earnings on constant pro-forma capital; not IAS 33 weighted-average diluted EPS.",
+  "cases": {
+    "bear": {
+      "september_revenue": 5.5,
+      "q4_revenue": 17.4,
+      "q1_revenue": 16.53,
+      "q2_revenue": 17.36,
+      "gross_margin": [0.31, 0.29, 0.28, 0.29],
+      "opex_ratio": [0.065, 0.068, 0.07, 0.068],
+      "net_nonoperating_billion": [-0.05, -0.05, -0.05, -0.05],
+      "tax_rate": 0.32,
+      "minority_profit_share": 0,
+      "pe": 20,
+      "business_assumption": "September falls from July-August; Q4 output delayed; Q1 seasonality; lower mix and start-up costs prevent operating leverage. 20x is our downside compression scenario, not a verified historical floor."
+    },
+    "base": {
+      "september_revenue": 6.0,
+      "q4_revenue": 20.4,
+      "q1_revenue": 20.4,
+      "q2_revenue": 22.44,
+      "gross_margin": [0.35, 0.35, 0.355, 0.36],
+      "opex_ratio": [0.06, 0.058, 0.058, 0.056],
+      "net_nonoperating_billion": [0, 0, 0, 0],
+      "tax_rate": 0.30,
+      "minority_profit_share": 0,
+      "pe": 25,
+      "business_assumption": "July-August step-up persists; Q4 monthly revenue 6.8bn reflects approx13% installed-capacity increment plus modest mix/ramp effects; Q1 flat offsets ramp with seasonality; Q2 10% revenue growth. Gross margin needs mix/price benefit beyond Q2, direction checked against July reported net margin, not asserted as company guidance. 25x is own 16.7% haircut to documented named-analyst 30x growth valuation because of cash-flow, dilution and ramp uncertainty."
+    },
+    "bull": {
+      "september_revenue": 6.5,
+      "q4_revenue": 22.4,
+      "q1_revenue": 24.64,
+      "q2_revenue": 27.104,
+      "gross_margin": [0.37, 0.38, 0.39, 0.395],
+      "opex_ratio": [0.058, 0.056, 0.054, 0.052],
+      "net_nonoperating_billion": [0, 0, 0, 0],
+      "tax_rate": 0.28,
+      "minority_profit_share": 0,
+      "pe": 30,
+      "business_assumption": "Fast Thailand ramp and high-end mix/price raise Q4 monthly sales about26% vs August; Q1-Q2 each10% sequential revenue growth and margin expansion. Lower tax is an explicit upside assumption, not a verified incentive. 30x matches a named external growth-multiple precedent; applied to our own NTM-period earnings, not claimed as that broker target."
+    }
+  },
+  "unknowns": [
+    "New CB approval/issuance and actual conversion terms, potential adjustments and timing",
+    "Company did not publish exact quarterly gross-margin guidance for our model period",
+    "No contemporaneous full-market consensus for the same 2026H2-2027H1 earnings period",
+    "No calibrated probability of scenario realization or Q4 price arrival"
+  ]
+}

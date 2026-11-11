@@ -1,0 +1,87 @@
+[
+  {
+    "file": "guc-2025annual.pdf",
+    "bytes": 2133414,
+    "sha256": "221e96b1f1d360c90a066d61404d63a36fe7e5df8e7b3c4e95106bc54dfe0214"
+  },
+  {
+    "file": "guc-2025annual.txt",
+    "bytes": 328108,
+    "sha256": "227c19b0573344bba8b5100928ef459a905eeda2f192996acb1b4d50ac4b4ed0"
+  },
+  {
+    "file": "guc-2026h1.pdf",
+    "bytes": 1747785,
+    "sha256": "0a2625c92694968e8ecbc43313bc8cae7c0f68ac6a1168b5c9a33d0b092719a5"
+  },
+  {
+    "file": "guc-2026h1.txt",
+    "bytes": 92163,
+    "sha256": "e855dccc0ddf02293fb6fd9f0fb2768bd3fc46ba47152884551ed955f5fce255"
+  },
+  {
+    "file": "guc-financial.html",
+    "bytes": 355330,
+    "sha256": "860a58ae3a5b42c63c7f1ac3d82efa663bb3e50daa3c30ff2cbd3d79d27d31a9"
+  },
+  {
+    "file": "guc-q2-ir.pdf",
+    "bytes": 2135891,
+    "sha256": "96a82074f074c0300ecc6657b8cc26bb764bd3e09879abc5235c2d434e0db744"
+  },
+  {
+    "file": "guc-q2-ir.txt",
+    "bytes": 4097,
+    "sha256": "4e274eb060695e76263c2c4715e2ac68552ab08546a7c61a54f1c1cde60da897"
+  },
+  {
+    "file": "guc-q2-management.pdf",
+    "bytes": 1472767,
+    "sha256": "6976f1b73a7b49605145772a79de9f7e5ca6a12696ecb8edf7ae71dffcef21df"
+  },
+  {
+    "file": "guc-q2-management.txt",
+    "bytes": 8556,
+    "sha256": "3137487e3e660eee27d0128b8c0299800470ceeb132dfab4497d60a1ebbdd8d7"
+  },
+  {
+    "file": "pgc-2024annual.pdf",
+    "bytes": 827169,
+    "sha256": "14e623cf6a524360d8255d3014dad49dc6b4b90db832a59e78d5f3385fbb72fa"
+  },
+  {
+    "file": "pgc-2024annual.txt",
+    "bytes": 131590,
+    "sha256": "35393fa620f364e1fe1b067d02eb0f41a227dffc512c4d551b7b35f5c7014b40"
+  },
+  {
+    "file": "pgc-20260820-ir.pdf",
+    "bytes": 3485992,
+    "sha256": "5f9a8c4696a32b8920ef4c1c077772d99cda302c2d7e3885e52fb26b0acdc331"
+  },
+  {
+    "file": "pgc-20260820-ir.txt",
+    "bytes": 18349,
+    "sha256": "57eb67f8bfee1fa03e29a5d74650618395a7438fc0ebec8227ed4c7f0b74d512"
+  },
+  {
+    "file": "pgc-20260821-ir-404.txt",
+    "bytes": 157,
+    "sha256": "58c0dc14be7b5efb67ebe57c99ac921bc1870756a65267f1968fe57a8cc3d304"
+  },
+  {
+    "file": "pgc-2026h1-download-not-found.html",
+    "bytes": 252,
+    "sha256": "3b36ca8b601c1cb49e3a03d0f325a7472e2b8a50e5a59816642917a0d820cbf8"
+  },
+  {
+    "file": "pgc-financial.html",
+    "bytes": 533724,
+    "sha256": "e2141323b6c74db43ece47873b1846873f6615d114ff0a2e250b1a341c455ea7"
+  },
+  {
+    "file": "pgc-home.html",
+    "bytes": 521691,
+    "sha256": "db0cd8200e77793452d4f8d31ad661124b51b1bd33af5ca9df026ffa9f129b97"
+  }
+]

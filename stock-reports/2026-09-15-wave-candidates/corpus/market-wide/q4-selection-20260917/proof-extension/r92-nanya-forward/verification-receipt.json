@@ -1,0 +1,71 @@
+{
+  "status": "SOURCE_HASH_AND_FREEZE_CHECK_PASS",
+  "source_checks": [
+    {
+      "file": "2408/raw/official-q2-financial-report.pdf",
+      "sha256": "152cda6245307614e12551a25cf73faaf1c6c73e2b5178196403a7c7763647ce"
+    },
+    {
+      "file": "2408/raw/official-q2-press-release.pdf",
+      "sha256": "d4670dda59fd5d2329e12835727c7cba14c9e64dc52cf2c1d684e8bbe3e46fbf"
+    },
+    {
+      "file": "2408/raw/official-q2-news.html",
+      "sha256": "4c8eb8c405592eeb45faa546fb54e168b3585005493c4eab0f10263da2f7314e"
+    },
+    {
+      "file": "2408/raw/official-q2-presentation.pdf",
+      "sha256": "e807838b4fb2b8ffedf6ce7c65c2bf4024fe9dd4bdb6e6c461603ab27df053e8"
+    },
+    {
+      "file": "2408/raw/official-aug-revenue.html",
+      "sha256": "e8bfbe5626701aab866c9e35ff060ac3d5d812ae2eb27d91138019ab3bbb2f67"
+    },
+    {
+      "file": "2408/raw/official-q1-news.html",
+      "sha256": "e41e50e9d2d7c74da4602c12af1db31b8db412e16761e7af7242cccbfbd04681"
+    },
+    {
+      "file": "2408/raw/official-q1-presentation.pdf",
+      "sha256": "46183584d5d919bb5e42f5c48798c09972092018ce40595aec441eb78b6fb70d"
+    },
+    {
+      "file": "2408/raw/official-private-sandisk.html",
+      "sha256": "945f04903ba495bbaac6ad1a8c08ac3b0db89950f6d6547d1d5ef0c1c4424ec8"
+    },
+    {
+      "file": "2408/raw/official-private-kioxia.html",
+      "sha256": "ad8c3f087d75b7f5d4e27b96e22d085490be071cdf384b864ed74674caff8bd7"
+    },
+    {
+      "file": "2408/raw/secondary-moneyweekly-h2.html",
+      "sha256": "2cb410226d5460fb1335d858c0b36bf8749af55142e8fec6d8b71dd2adde358f"
+    },
+    {
+      "file": "2408/raw/secondary-sinotrade-q3.html",
+      "sha256": "71898b4420953d9c3a0312eddd9a6be16d3d7e0fa7d0fa47b1e13c9a8792361d"
+    },
+    {
+      "file": "6505/raw/6505-2026q2-mops.html",
+      "sha256": "f05d5c054d1c6b96b2a303c367a285fcf82af65468994e1c83f3bb1c940dbfaf"
+    },
+    {
+      "file": "6505/raw/6505-q2-goodinfo-web-capture.txt",
+      "sha256": "a505af7901785999cfb88e5c9ea3e780921d841ef5d62aa3727868a4a3e0e993"
+    },
+    {
+      "file": "6505/raw/6505-2026q1-presentation.pdf",
+      "sha256": "97c40f7ffd98b58bd653b4d21ebd00fc4026170a7dca1f6a5f01efbd3a6d93cf"
+    },
+    {
+      "file": "6505/../../r89-nanya/2026h1.pdf",
+      "sha256": "e6841a45e67c30712ae0d811db3943131f1768ecf3f08d07eb3c3a6d79641cf2"
+    }
+  ],
+  "frozen_teaching_files": {
+    "課堂主稿.json": "7e3e699249590633c865fd4237db11e3e5f08508c5ededb5f12768d535998f59",
+    "奎叔完整備課-2026-09-15.html": "751173779e3ad3425268e58f394e505bd190a7ccc2bbb36ef7476b4820bc6e7c",
+    "分享教材/classroom.html": "df0ab5d9206fbf72714e1edd407633a5e7627cead668bae514f7eecd6664739a"
+  },
+  "scope": "Source identity and frozen teaching hashes, not forecast accuracy or live deployment"
+}

@@ -1,0 +1,26 @@
+[
+  {
+    "file": "mirror-20260809.html",
+    "url": "https://www.mirrormedia.mg/external/setn_1886275",
+    "published": "2026-08-09(Sun)",
+    "bytes": 162478,
+    "sha256": "8bf57f6a762c1db6185e68a0b9ae6bb3a2dfe57222fce34e3bc270a83512302e",
+    "retrieved_at": "2026-09-20T17:14:23.034221+00:00"
+  },
+  {
+    "file": "ctimes-20260914.html",
+    "url": "https://ww2.money-link.com.tw/realtimenews/NewsContent.aspx?PU=0031&SN=6301822001",
+    "published": "2026-09-14(Mon)",
+    "bytes": 57777,
+    "sha256": "5a767a467b7597f04152a10d210d582fbe35987248b2bb56837f167fc91dfc52",
+    "retrieved_at": "2026-09-20T17:14:22.886339+00:00"
+  },
+  {
+    "file": "cna-20260806.html",
+    "url": "https://www.cna.com.tw/news/afe/202608060341.aspx",
+    "published": "2026-08-06(Thu)",
+    "bytes": 119912,
+    "sha256": "16b8a0427c2bc31c6dfc42fed6aa53f8c417b6fc91f22c7c9bcfb4cdd2d28c24",
+    "retrieved_at": "2026-09-20T17:14:23.416598+00:00"
+  }
+]

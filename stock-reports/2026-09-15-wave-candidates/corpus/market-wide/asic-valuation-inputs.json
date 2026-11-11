@@ -1,0 +1,559 @@
+{
+  "schema_version": 1,
+  "research_asof": "2026-09-16(Wed)",
+  "price_asof": null,
+  "price_status": "root supplies common verified market snapshot; intentionally no price or implied upside here",
+  "scope": "mandatory challenge cases, not final stock selection or full ASIC universe",
+  "sources": {
+    "guc_h1": {
+      "url": "https://www.guc-asic.com/upload/2026_07_30/8_202607301505036267hcvmS1.pdf",
+      "date": "2026-07-30",
+      "scope": "2026H1 consolidated financial statements",
+      "tier": "filing",
+      "raw": "guc-2026h1.pdf",
+      "accessed_at": "2026-09-16(Wed)",
+      "date_display": "2026-07-30(Thu)",
+      "sha256": "0a2625c92694968e8ecbc43313bc8cae7c0f68ac6a1168b5c9a33d0b092719a5"
+    },
+    "guc_ir": {
+      "url": "https://www.guc-asic.com/upload/2026_07_30/8_20260730150613pzdzkmEKs3.pdf",
+      "date": "2026-07-30",
+      "scope": "2026Q2 investor presentation",
+      "tier": "company",
+      "raw": "guc-q2-ir.pdf",
+      "accessed_at": "2026-09-16(Wed)",
+      "date_display": "2026-07-30(Thu)",
+      "sha256": "96a82074f074c0300ecc6657b8cc26bb764bd3e09879abc5235c2d434e0db744"
+    },
+    "guc_management": {
+      "url": "https://www.guc-asic.com/upload/2026_07_30/8_20260730150614vk7g0sPpn4.pdf",
+      "date": "2026-07-30",
+      "scope": "2026Q2 NRE/Turnkey and margin explanation",
+      "tier": "company",
+      "raw": "guc-q2-management.pdf",
+      "accessed_at": "2026-09-16(Wed)",
+      "date_display": "2026-07-30(Thu)",
+      "sha256": "6976f1b73a7b49605145772a79de9f7e5ca6a12696ecb8edf7ae71dffcef21df"
+    },
+    "guc_annual": {
+      "url": "https://www.guc-asic.com/upload/2026_04_16/8_202604161551145dnuwxrHk5.pdf",
+      "date": "2026-04-16",
+      "scope": "2025 annual report, ownership table as of 2026-03-23",
+      "tier": "filing",
+      "raw": "guc-2025annual.pdf",
+      "accessed_at": "2026-09-16(Wed)",
+      "date_display": "2026-04-16(Thu)",
+      "sha256": "221e96b1f1d360c90a066d61404d63a36fe7e5df8e7b3c4e95106bc54dfe0214"
+    },
+    "guc_monthly": {
+      "url": "https://www.guc-asic.com/en/investor/financial",
+      "date": "2026-09-07",
+      "scope": "2026 August and YTD revenue; financial calendar",
+      "tier": "company",
+      "raw": "guc-financial.html",
+      "accessed_at": "2026-09-16(Wed)",
+      "date_display": "2026-09-07(Mon)",
+      "sha256": "860a58ae3a5b42c63c7f1ac3d82efa663bb3e50daa3c30ff2cbd3d79d27d31a9"
+    },
+    "guc_vsora": {
+      "url": "https://www.guc-asic.com/en/news/PressRelease/PR_20260526",
+      "date": "2026-05-26",
+      "scope": "VSORA Jotunn8 named implementation customer; not revenue forecast",
+      "tier": "company",
+      "accessed_at": "2026-09-16(Wed)",
+      "date_display": "2026-05-26(Tue)"
+    },
+    "guc_wiwynn": {
+      "url": "https://www.guc-asic.com/en/news/PressRelease/PR_20260504",
+      "date": "2026-05-04",
+      "scope": "strategic technical collaboration; not purchase order",
+      "tier": "company",
+      "accessed_at": "2026-09-16(Wed)",
+      "date_display": "2026-05-04(Mon)"
+    },
+    "pgc_ir": {
+      "url": "https://mopsov.twse.com.tw/nas/STR/822720260820M001.pdf",
+      "date": "2026-08-20",
+      "event_date": "2026-08-21",
+      "scope": "2026Q2/H1 financials and milestones",
+      "tier": "company",
+      "raw": "pgc-20260820-ir.pdf",
+      "accessed_at": "2026-09-16(Wed)",
+      "date_display": "2026-08-20(Thu)",
+      "sha256": "5f9a8c4696a32b8920ef4c1c077772d99cda302c2d7e3885e52fb26b0acdc331"
+    },
+    "pgc_annual": {
+      "url": "https://www.pgc.com.tw/wordpress/wp-content/uploads/2025/09/113年度年報.pdf",
+      "date": null,
+      "scope": "2024 annual report, historical ownership/customer concentrations; not 2026 current ownership",
+      "tier": "filing",
+      "raw": "pgc-2024annual.pdf",
+      "accessed_at": "2026-09-16(Wed)",
+      "sha256": "14e623cf6a524360d8255d3014dad49dc6b4b90db832a59e78d5f3385fbb72fa"
+    },
+    "pgc_statement_notice": {
+      "url": "https://tw.stock.yahoo.com/quote/8227.TWO/announcement",
+      "date": "2026-08-11",
+      "scope": "company MOPS filing reprinted; exact H1 financial totals",
+      "tier": "filing-reprint",
+      "accessed_at": "2026-09-16(Wed)",
+      "date_display": "2026-08-11(Tue)"
+    },
+    "guc_ubs": {
+      "url": "https://cmnews.com.tw/article/cmoneyaicurator-f9720a2a-b0ab-11f1-b63a-898ece87035b",
+      "date": "2026-09-15",
+      "scope": "CMoney UBS summary; original research not obtained",
+      "tier": "media",
+      "accessed_at": "2026-09-16(Wed)",
+      "date_display": "2026-09-15(Tue)"
+    },
+    "guc_president": {
+      "url": "https://tw.stock.yahoo.com/news/asic%E5%A4%A7%E5%BB%A0%E5%89%8D8%E6%9C%88%E5%90%88%E4%BD%B5%E7%87%9F%E6%94%B6%E9%A3%86%E9%80%BE%E7%99%BE%E5%84%84-%E7%9B%AE%E6%A8%99%E5%83%B9%E8%AA%BF%E5%8D%87-%E6%9C%80%E5%A4%A7%E8%82%A1%E6%9D%B1%E6%98%AF%E5%8F%B0%E7%A9%8D%E9%9B%BB-195000869.html",
+      "date": "2026-09-08",
+      "scope": "SETN report of President Securities forecasts, no original or target horizon",
+      "tier": "media",
+      "accessed_at": "2026-09-16(Wed)",
+      "date_display": "2026-09-08(Tue)"
+    },
+    "guc_factset_old": {
+      "url": "https://news.cnyes.com/news/print/6440921",
+      "date": "2026-05-04",
+      "scope": "20 analyst FactSet snapshot, stale reference only; target median not paired with EPS median by author",
+      "tier": "estimate-reprint",
+      "accessed_at": "2026-09-16(Wed)",
+      "date_display": "2026-05-04(Mon)"
+    },
+    "guc_clsa_inconsistent": {
+      "url": "https://www.fugomedia.com.tw/Home/Info/News/139707",
+      "date": "2026-05-04",
+      "scope": "NOWnews CLSA summary; EPS*multiple does not reproduce target",
+      "tier": "media",
+      "accessed_at": "2026-09-16(Wed)",
+      "date_display": "2026-05-04(Mon)"
+    },
+    "pgc_broker": {
+      "url": "https://tw.stock.yahoo.com/news/%E9%80%99%E6%AA%94asic%E9%80%A3%E6%8B%894%E6%A0%B9%E6%BC%B2%E5%81%9C-%E8%82%A1%E5%83%B9%E8%B6%85%E8%BB%8A%E5%AE%98%E8%82%A1%E7%9B%AE%E6%A8%99%E5%83%B9-4%E5%A5%88%E7%B1%B3%E6%96%B0%E6%A1%88%E6%88%90%E4%B8%8B-%E9%97%9C-022736430.html",
+      "date": "2026-09-10",
+      "scope": "unnamed government-bank broker report dated 2026-09-09, explicit 2027 EPS and multiple; target horizon missing; page dateline/body date mismatch",
+      "tier": "media",
+      "accessed_at": "2026-09-16(Wed)",
+      "date_display": "2026-09-10(Thu)"
+    },
+    "pgc_uanalyze": {
+      "url": "https://uanalyze.com.tw/articles/8579055122",
+      "date": "2026-09-11",
+      "scope": "secondary timing: 12nm current, 6nm/4nm future; not substitute for company contracted sales",
+      "tier": "media",
+      "accessed_at": "2026-09-16(Wed)",
+      "date_display": "2026-09-11(Fri)"
+    }
+  },
+  "companies": [
+    {
+      "ticker": "3443",
+      "name": "創意",
+      "market": "TWSE",
+      "identity_source": "guc_h1",
+      "price": null,
+      "inputs": {
+        "issued_shares": {
+          "value": 134011911,
+          "unit": "shares",
+          "period": "2026-06-30",
+          "source_id": "guc_monthly",
+          "page": null,
+          "note": "Not verified as latest trading-date shares; recheck capital actions before price ratios"
+        },
+        "h1_eps_basic": {
+          "value": 23.89,
+          "unit": "TWD/share",
+          "period": "2026H1",
+          "source_id": "guc_h1",
+          "page": 5,
+          "note": null
+        },
+        "h1_eps_diluted": {
+          "value": 23.85,
+          "unit": "TWD/share",
+          "period": "2026H1",
+          "source_id": "guc_h1",
+          "page": 5,
+          "note": null
+        },
+        "q2_eps_basic": {
+          "value": 11.61,
+          "unit": "TWD/share",
+          "period": "2026Q2",
+          "source_id": "guc_h1",
+          "page": 5,
+          "note": null
+        },
+        "h1_revenue": {
+          "value": 25344369,
+          "unit": "TWD thousand",
+          "period": "2026H1",
+          "source_id": "guc_h1",
+          "page": 5,
+          "note": null
+        },
+        "h1_operating_profit": {
+          "value": 3500524,
+          "unit": "TWD thousand",
+          "period": "2026H1",
+          "source_id": "guc_h1",
+          "page": 5,
+          "note": null
+        },
+        "h1_net_profit": {
+          "value": 3201497,
+          "unit": "TWD thousand",
+          "period": "2026H1",
+          "source_id": "guc_h1",
+          "page": 5,
+          "note": null
+        },
+        "q2_revenue": {
+          "value": 13896557,
+          "unit": "TWD thousand",
+          "period": "2026Q2",
+          "source_id": "guc_h1",
+          "page": 5,
+          "note": null
+        },
+        "q2_gross_margin_pct": {
+          "value": 21.5,
+          "unit": "percent",
+          "period": "2026Q2",
+          "source_id": "guc_ir",
+          "page": 6,
+          "note": null
+        },
+        "q1_gross_margin_pct": {
+          "value": 27.2,
+          "unit": "percent",
+          "period": "2026Q1",
+          "source_id": "guc_ir",
+          "page": 6,
+          "note": null
+        },
+        "q2_nre_ip_revenue": {
+          "value": 2310,
+          "unit": "TWD million",
+          "period": "2026Q2",
+          "source_id": "guc_management",
+          "page": 1,
+          "note": null
+        },
+        "q2_turnkey_revenue": {
+          "value": 11586,
+          "unit": "TWD million",
+          "period": "2026Q2",
+          "source_id": "guc_management",
+          "page": 1,
+          "note": null
+        },
+        "cash_equivalents": {
+          "value": 10034146,
+          "unit": "TWD thousand",
+          "period": "2026-06-30",
+          "source_id": "guc_h1",
+          "page": 4,
+          "note": null
+        },
+        "equity": {
+          "value": 13465348,
+          "unit": "TWD thousand",
+          "period": "2026-06-30",
+          "source_id": "guc_h1",
+          "page": 4,
+          "note": null
+        },
+        "inventory": {
+          "value": 14539650,
+          "unit": "TWD thousand",
+          "period": "2026-06-30",
+          "source_id": "guc_h1",
+          "page": 4,
+          "note": null
+        },
+        "contract_liabilities": {
+          "value": 13214722,
+          "unit": "TWD thousand",
+          "period": "2026-06-30",
+          "source_id": "guc_h1",
+          "page": 4,
+          "note": null
+        },
+        "august_revenue": {
+          "value": 5840094,
+          "unit": "TWD thousand",
+          "period": "2026-08",
+          "source_id": "guc_monthly",
+          "page": null,
+          "note": null
+        },
+        "jan_aug_revenue": {
+          "value": 36953633,
+          "unit": "TWD thousand",
+          "period": "2026-01/08",
+          "source_id": "guc_monthly",
+          "page": null,
+          "note": null
+        }
+      },
+      "external_estimates": [
+        {
+          "source_id": "guc_ubs",
+          "author": "UBS via CMoney",
+          "report_date": "2026-09-15",
+          "eps": {
+            "2026": 58.01
+          },
+          "revenue_2026_twd_million": 64972,
+          "multiple": null,
+          "target_price": 6700,
+          "target_horizon": null,
+          "original_obtained": false,
+          "status": "reference-only, cannot reproduce target"
+        },
+        {
+          "source_id": "guc_president",
+          "author": "統一投顧 via SETN",
+          "report_date": null,
+          "publication_date": "2026-09-08",
+          "eps": {
+            "2026": 54.76,
+            "2027": 214.5,
+            "2028": 392.6
+          },
+          "multiple": null,
+          "target_price": 8600,
+          "target_horizon": null,
+          "original_obtained": false,
+          "status": "reference-only; do not reverse engineer 40x as analyst methodology"
+        },
+        {
+          "source_id": "guc_factset_old",
+          "author": "FactSet survey via Cnyes",
+          "report_date": "2026-05-04",
+          "analyst_count": 20,
+          "eps_median": {
+            "2026": 45.3,
+            "2027": 80.98
+          },
+          "eps_min": {
+            "2026": 35.64,
+            "2027": 65.67
+          },
+          "eps_max": {
+            "2026": 58.13,
+            "2027": 149.66
+          },
+          "target_price": 3500,
+          "target_horizon": null,
+          "status": "stale; not current baseline; EPS/target aggregation not same-author pairing"
+        },
+        {
+          "source_id": "guc_clsa_inconsistent",
+          "author": "CLSA via NOWnews",
+          "report_date": "2026-05-04",
+          "eps": {
+            "2026": 47.64,
+            "2027": 101.19
+          },
+          "multiple": 48,
+          "target_price": 6000,
+          "recomputed_price": 4857.12,
+          "status": "NOT_ADOPTED numerical mismatch and ambiguous target-year basis"
+        }
+      ],
+      "valuation_readiness": {
+        "pe": "H1 verified; forward denominator/multiple/target horizon same-report original incomplete",
+        "pb": "book denominator computable but no supported target PB; not asset-heavy valuation anchor",
+        "ps": "Revenue usable only with NRE/turnkey margin mix; no arbitrary PS target",
+        "bear_base_bull_numeric": null,
+        "reason": "Need contemporaneous attributable forward estimates and independently grounded multiple/time horizon; no invented cases"
+      },
+      "derived": {
+        "bps": 100.47874028152617,
+        "formula": "2026-06-30 equity / same-date issued shares"
+      }
+    },
+    {
+      "ticker": "8227",
+      "name": "巨有科技",
+      "market": "TPEx",
+      "identity_source": "pgc_ir",
+      "price": null,
+      "inputs": {
+        "issued_shares": {
+          "value": 39543000,
+          "unit": "shares",
+          "period": "2026-06-30",
+          "source_id": "pgc_ir",
+          "page": 13,
+          "note": "2024 annual exact shares, 2026Q2 capital unchanged at TWD395.43m; not latest trading-date registry"
+        },
+        "h1_eps_basic": {
+          "value": 3.23,
+          "unit": "TWD/share",
+          "period": "2026H1",
+          "source_id": "pgc_ir",
+          "page": 11,
+          "note": null
+        },
+        "q2_eps_basic": {
+          "value": 2.59,
+          "unit": "TWD/share",
+          "period": "2026Q2",
+          "source_id": "pgc_ir",
+          "page": 11,
+          "note": null
+        },
+        "h1_revenue": {
+          "value": 982601,
+          "unit": "TWD thousand",
+          "period": "2026H1",
+          "source_id": "pgc_statement_notice",
+          "page": null,
+          "note": null
+        },
+        "h1_operating_profit": {
+          "value": 71306,
+          "unit": "TWD thousand",
+          "period": "2026H1",
+          "source_id": "pgc_statement_notice",
+          "page": null,
+          "note": null
+        },
+        "h1_pretax_profit": {
+          "value": 144936,
+          "unit": "TWD thousand",
+          "period": "2026H1",
+          "source_id": "pgc_statement_notice",
+          "page": null,
+          "note": null
+        },
+        "h1_net_profit": {
+          "value": 127632,
+          "unit": "TWD thousand",
+          "period": "2026H1",
+          "source_id": "pgc_statement_notice",
+          "page": null,
+          "note": null
+        },
+        "q2_operating_profit": {
+          "value": 46.32,
+          "unit": "TWD million",
+          "period": "2026Q2",
+          "source_id": "pgc_ir",
+          "page": 11,
+          "note": null
+        },
+        "q2_nonoperating_profit": {
+          "value": 66.82,
+          "unit": "TWD million",
+          "period": "2026Q2",
+          "source_id": "pgc_ir",
+          "page": 11,
+          "note": null
+        },
+        "q2_pretax_profit": {
+          "value": 113.15,
+          "unit": "TWD million",
+          "period": "2026Q2",
+          "source_id": "pgc_ir",
+          "page": 11,
+          "note": null
+        },
+        "q2_gross_margin_pct": {
+          "value": 17.1,
+          "unit": "percent",
+          "period": "2026Q2",
+          "source_id": "pgc_ir",
+          "page": 11,
+          "note": null
+        },
+        "cash_equivalents": {
+          "value": 791.25,
+          "unit": "TWD million",
+          "period": "2026-06-30",
+          "source_id": "pgc_ir",
+          "page": 13,
+          "note": null
+        },
+        "equity": {
+          "value": 1199878,
+          "unit": "TWD thousand",
+          "period": "2026-06-30",
+          "source_id": "pgc_statement_notice",
+          "page": null,
+          "note": null
+        },
+        "contract_liabilities": {
+          "value": 506.72,
+          "unit": "TWD million",
+          "period": "2026-06-30",
+          "source_id": "pgc_ir",
+          "page": 13,
+          "note": null
+        },
+        "q2_nre_revenue": {
+          "value": 237593,
+          "unit": "TWD thousand",
+          "period": "2026Q2",
+          "source_id": "pgc_ir",
+          "page": 14,
+          "note": null
+        },
+        "q2_mp_revenue": {
+          "value": 374408,
+          "unit": "TWD thousand",
+          "period": "2026Q2",
+          "source_id": "pgc_ir",
+          "page": 14,
+          "note": null
+        },
+        "q2_6_to_28nm_revenue_share": {
+          "value": 78,
+          "unit": "percent",
+          "period": "2026Q2",
+          "source_id": "pgc_ir",
+          "page": 15,
+          "note": "This bucket includes 28nm; not all leading-edge AI, and not 4nm sales"
+        }
+      },
+      "external_estimates": [
+        {
+          "source_id": "pgc_broker",
+          "author": "未具名官股金控旗下投顧 via news",
+          "report_date": "2026-09-09",
+          "eps": {
+            "2026": 5.03,
+            "2027": 8.13
+          },
+          "multiple": 28,
+          "multiple_denominator_year": 2027,
+          "target_price": 230,
+          "recomputed_price": 227.64,
+          "target_horizon": null,
+          "original_obtained": false,
+          "status": "same-reported-pair arithmetic reproducible; attribution/horizon incomplete; not 2-3 month expected return"
+        }
+      ],
+      "valuation_readiness": {
+        "pe": "Avoid Q2 EPS annualization; non-operating contribution must be normalized with full notes",
+        "pb": "Book denominator verified by company filing, unsupported target multiple",
+        "ps": "Need MP/NRE gross-margin model; not substitute for earnings quality",
+        "bear_base_bull_numeric": null,
+        "reason": "No independent supported 3-case forward set; retain challenge research rather than reject company for missing data"
+      },
+      "derived": {
+        "bps": 30.343625926206915,
+        "q2_nonop_share_of_pretax_pct": 59.054352629253195,
+        "h1_nonop_share_of_pretax_pct": 50.80173317878236,
+        "formula": "same-period inputs, IR rounded values for Q2"
+      }
+    }
+  ]
+}

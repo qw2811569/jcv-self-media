@@ -1,0 +1,6 @@
+{
+  "declared_before_refresh_calculation": true,
+  "cross_window_strong": "20 and 60 interval relative return pp both strictly > 0",
+  "sample_group_heat": "at least 2 members 20 interval relative return pp > 0 and group median > 0",
+  "boundary": "Fixed 30 representative cases, not whole-market sector ranking. Mixed supply-chain roles cannot imply same-layer industry strength. No return target inference."
+}

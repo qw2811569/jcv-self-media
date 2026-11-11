@@ -1,0 +1,26 @@
+{
+  "retrieved_on": "2026-09-16(Wed)",
+  "purpose": "Additional quarterly financials and exchange valuation reference; supplements original price collection manifest without rewriting verified dataset hash",
+  "files": [
+    {
+      "path": "raw/income-all-q1.json.gz",
+      "bytes": 278864,
+      "sha256": "875dacf099fddc573cda29959639c8d828d4e930138061d481e9063e8348217b"
+    },
+    {
+      "path": "raw/income-all-q2-probe.json.gz",
+      "bytes": 348921,
+      "sha256": "16e5b08e60662539b7d63229aa5fad2fa315717853499dc54fb72c9884f4fda1"
+    },
+    {
+      "path": "raw/provider-financial-method.json.gz",
+      "bytes": 36468,
+      "sha256": "472d2e599fba3837f6ac8a8a760d523729a7041e5df97470be17d4dae7b3a6be"
+    },
+    {
+      "path": "raw/official-listed-multiples.json.gz",
+      "bytes": 19422,
+      "sha256": "73ad3db3bd5ef4c4bf7187258bca36aff9579b9339990cb305676911b970e476"
+    }
+  ]
+}

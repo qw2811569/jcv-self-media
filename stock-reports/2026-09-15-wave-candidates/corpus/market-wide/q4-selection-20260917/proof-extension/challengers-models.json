@@ -1,0 +1,1071 @@
+{
+  "research_as_of": "2026-09-17(Thu) 上午",
+  "price_as_of": "2026-09-16(Wed)",
+  "window": "2026H2–2027H1",
+  "horizon": "Q4可能重估的價值區間；不宣稱2026-12-31(Thu)前必達。",
+  "companies": {
+    "2345": {
+      "name": "智邦",
+      "price": 1840,
+      "price_snapshot": 1840,
+      "bear": {
+        "quarters": [
+          {
+            "quarter": "2026Q3",
+            "revenue_bn": 114.345148,
+            "cogs_bn": 93.76302136,
+            "gross_profit_bn": 20.58212664,
+            "opex_bn": 5.831602547999999,
+            "operating_profit_bn": 14.750524092,
+            "nonoperating_bn": 0.0,
+            "pretax_bn": 14.750524092,
+            "tax_bn": 3.687631023,
+            "consolidated_pat_bn": 11.062893069,
+            "parent_profit_bn": 11.062893069,
+            "shares_bn": 0.57,
+            "EPS": 19.408584331578947
+          },
+          {
+            "quarter": "2026Q4",
+            "revenue_bn": 108.62789059999999,
+            "cogs_bn": 89.074870292,
+            "gross_profit_bn": 19.553020307999986,
+            "opex_bn": 5.540022420599999,
+            "operating_profit_bn": 14.012997887399987,
+            "nonoperating_bn": 0.0,
+            "pretax_bn": 14.012997887399987,
+            "tax_bn": 3.5032494718499962,
+            "consolidated_pat_bn": 10.509748415549991,
+            "parent_profit_bn": 10.509748415549991,
+            "shares_bn": 0.57,
+            "EPS": 18.438155114999986
+          },
+          {
+            "quarter": "2027Q1",
+            "revenue_bn": 97.76510153999999,
+            "cogs_bn": 80.1673832628,
+            "gross_profit_bn": 17.597718277199988,
+            "opex_bn": 4.986020178539999,
+            "operating_profit_bn": 12.61169809865999,
+            "nonoperating_bn": 0.0,
+            "pretax_bn": 12.61169809865999,
+            "tax_bn": 3.1529245246649977,
+            "consolidated_pat_bn": 9.458773573994991,
+            "parent_profit_bn": 9.458773573994991,
+            "shares_bn": 0.57,
+            "EPS": 16.594339603499986
+          },
+          {
+            "quarter": "2027Q2",
+            "revenue_bn": 100.69805458619999,
+            "cogs_bn": 82.572404760684,
+            "gross_profit_bn": 18.125649825515993,
+            "opex_bn": 5.135600783896199,
+            "operating_profit_bn": 12.990049041619795,
+            "nonoperating_bn": 0.0,
+            "pretax_bn": 12.990049041619795,
+            "tax_bn": 3.2475122604049487,
+            "consolidated_pat_bn": 9.742536781214845,
+            "parent_profit_bn": 9.742536781214845,
+            "shares_bn": 0.57,
+            "EPS": 17.09216979160499
+          }
+        ],
+        "common_window_parent_bn": 40.773951839759825,
+        "common_window_revenue_bn": 421.4361947262,
+        "common_window_EPS": 71.53324884168391,
+        "pe": 20,
+        "valuation": 1430.6649768336783,
+        "return_pct": -22.246468650343566,
+        "snapshot_return_pct": -22.246468650343566,
+        "FY2026_revenue_bn": 388.6314736,
+        "FY2026_parent_bn": 40.96693048454999,
+        "FY2026_proforma_EPS": 71.87180786763157,
+        "FY2026_proforma_note": "全年歸母÷同一前瞻稀釋股數，非宣稱法定加權平均EPS",
+        "joint_stress": false
+      },
+      "base": {
+        "quarters": [
+          {
+            "quarter": "2026Q3",
+            "revenue_bn": 119.345148,
+            "cogs_bn": 96.07284413999999,
+            "gross_profit_bn": 23.272303860000008,
+            "opex_bn": 5.609221956,
+            "operating_profit_bn": 17.66308190400001,
+            "nonoperating_bn": 0.23869029600000002,
+            "pretax_bn": 17.90177220000001,
+            "tax_bn": 4.296425328000002,
+            "consolidated_pat_bn": 13.605346872000009,
+            "parent_profit_bn": 13.605346872000009,
+            "shares_bn": 0.564,
+            "EPS": 24.12295544680853
+          },
+          {
+            "quarter": "2026Q4",
+            "revenue_bn": 126.50585688,
+            "cogs_bn": 101.58420307464,
+            "gross_profit_bn": 24.921653805359995,
+            "opex_bn": 5.819269416479999,
+            "operating_profit_bn": 19.102384388879997,
+            "nonoperating_bn": 0.25301171376,
+            "pretax_bn": 19.355396102639997,
+            "tax_bn": 4.645295064633599,
+            "consolidated_pat_bn": 14.710101038006398,
+            "parent_profit_bn": 14.710101038006398,
+            "shares_bn": 0.564,
+            "EPS": 26.08173942908936
+          },
+          {
+            "quarter": "2027Q1",
+            "revenue_bn": 120.18056403599999,
+            "cogs_bn": 96.1444512288,
+            "gross_profit_bn": 24.0361128072,
+            "opex_bn": 5.648486509692,
+            "operating_profit_bn": 18.387626297508,
+            "nonoperating_bn": 0.240361128072,
+            "pretax_bn": 18.62798742558,
+            "tax_bn": 4.4707169821392,
+            "consolidated_pat_bn": 14.1572704434408,
+            "parent_profit_bn": 14.157270443440801,
+            "shares_bn": 0.564,
+            "EPS": 25.10154333943405
+          },
+          {
+            "quarter": "2027Q2",
+            "revenue_bn": 129.79500915888,
+            "cogs_bn": 103.836007327104,
+            "gross_profit_bn": 25.959001831775993,
+            "opex_bn": 5.970570421308479,
+            "operating_profit_bn": 19.988431410467513,
+            "nonoperating_bn": 0.25959001831776,
+            "pretax_bn": 20.248021428785272,
+            "tax_bn": 4.859525142908465,
+            "consolidated_pat_bn": 15.388496285876807,
+            "parent_profit_bn": 15.388496285876807,
+            "shares_bn": 0.564,
+            "EPS": 27.2845678827603
+          }
+        ],
+        "common_window_parent_bn": 57.86121463932401,
+        "common_window_revenue_bn": 495.82657807488,
+        "common_window_EPS": 102.59080609809223,
+        "pe": 25,
+        "valuation": 2564.770152452306,
+        "return_pct": 39.38968219849488,
+        "snapshot_return_pct": 39.38968219849488,
+        "FY2026_revenue_bn": 411.50943988,
+        "FY2026_parent_bn": 47.709736910006406,
+        "FY2026_proforma_EPS": 84.59173210994044,
+        "FY2026_proforma_note": "全年歸母÷同一前瞻稀釋股數，非宣稱法定加權平均EPS",
+        "joint_stress": false
+      },
+      "bull": {
+        "quarters": [
+          {
+            "quarter": "2026Q3",
+            "revenue_bn": 122.345148,
+            "cogs_bn": 97.26439266,
+            "gross_profit_bn": 25.080755339999996,
+            "opex_bn": 5.505531659999999,
+            "operating_profit_bn": 19.575223679999997,
+            "nonoperating_bn": 0.367035444,
+            "pretax_bn": 19.942259123999996,
+            "tax_bn": 4.586719598519999,
+            "consolidated_pat_bn": 15.355539525479998,
+            "parent_profit_bn": 15.35553952548,
+            "shares_bn": 0.564,
+            "EPS": 27.226133910425535
+          },
+          {
+            "quarter": "2026Q4",
+            "revenue_bn": 137.02656576,
+            "cogs_bn": 108.25098695040002,
+            "gross_profit_bn": 28.775578809599992,
+            "opex_bn": 6.0291688934400005,
+            "operating_profit_bn": 22.74640991615999,
+            "nonoperating_bn": 0.41107969728,
+            "pretax_bn": 23.157489613439992,
+            "tax_bn": 5.326222611091198,
+            "consolidated_pat_bn": 17.831267002348795,
+            "parent_profit_bn": 17.831267002348795,
+            "shares_bn": 0.564,
+            "EPS": 31.615721635370207
+          },
+          {
+            "quarter": "2027Q1",
+            "revenue_bn": 137.02656576,
+            "cogs_bn": 107.56585412160001,
+            "gross_profit_bn": 29.4607116384,
+            "opex_bn": 6.0291688934400005,
+            "operating_profit_bn": 23.431542744959998,
+            "nonoperating_bn": 0.41107969728,
+            "pretax_bn": 23.84262244224,
+            "tax_bn": 5.4838031617152,
+            "consolidated_pat_bn": 18.3588192805248,
+            "parent_profit_bn": 18.3588192805248,
+            "shares_bn": 0.564,
+            "EPS": 32.551098015114896
+          },
+          {
+            "quarter": "2027Q2",
+            "revenue_bn": 153.46975365120002,
+            "cogs_bn": 120.47375661619202,
+            "gross_profit_bn": 32.995997035008,
+            "opex_bn": 6.599199407001601,
+            "operating_profit_bn": 26.396797628006404,
+            "nonoperating_bn": 0.4604092609536001,
+            "pretax_bn": 26.857206888960004,
+            "tax_bn": 6.177157584460802,
+            "consolidated_pat_bn": 20.680049304499203,
+            "parent_profit_bn": 20.680049304499203,
+            "shares_bn": 0.564,
+            "EPS": 36.6667540859915
+          }
+        ],
+        "common_window_parent_bn": 72.2256751128528,
+        "common_window_revenue_bn": 549.8680331712001,
+        "common_window_EPS": 128.05970764690213,
+        "pe": 30,
+        "valuation": 3841.791229407064,
+        "return_pct": 108.79300159820997,
+        "snapshot_return_pct": 108.79300159820997,
+        "FY2026_revenue_bn": 425.03014876000003,
+        "FY2026_parent_bn": 52.58109552782879,
+        "FY2026_proforma_EPS": 93.22889277983829,
+        "FY2026_proforma_note": "全年歸母÷同一前瞻稀釋股數，非宣稱法定加權平均EPS",
+        "joint_stress": false
+      },
+      "joint_stress": {
+        "quarters": [
+          {
+            "quarter": "2026Q3",
+            "revenue_bn": 104.188314204,
+            "cogs_bn": 89.05952651777999,
+            "gross_profit_bn": 15.128787686220008,
+            "opex_bn": 5.609221956,
+            "operating_profit_bn": 9.519565730220009,
+            "nonoperating_bn": 0.208376628408,
+            "pretax_bn": 9.72794235862801,
+            "tax_bn": 2.3347061660707222,
+            "consolidated_pat_bn": 7.393236192557287,
+            "parent_profit_bn": 7.393236192557287,
+            "shares_bn": 0.564,
+            "EPS": 13.108574809498737
+          },
+          {
+            "quarter": "2026Q4",
+            "revenue_bn": 110.43961305623999,
+            "cogs_bn": 94.16855625019129,
+            "gross_profit_bn": 16.271056806048705,
+            "opex_bn": 5.819269416479999,
+            "operating_profit_bn": 10.451787389568706,
+            "nonoperating_bn": 0.22087922611248,
+            "pretax_bn": 10.672666615681186,
+            "tax_bn": 2.5614399877634844,
+            "consolidated_pat_bn": 8.111226627917702,
+            "parent_profit_bn": 8.111226627917702,
+            "shares_bn": 0.564,
+            "EPS": 14.381607496307984
+          },
+          {
+            "quarter": "2027Q1",
+            "revenue_bn": 104.91763240342799,
+            "cogs_bn": 89.1259062890976,
+            "gross_profit_bn": 15.791726114330388,
+            "opex_bn": 5.648486509692,
+            "operating_profit_bn": 10.143239604638389,
+            "nonoperating_bn": 0.20983526480685596,
+            "pretax_bn": 10.353074869445244,
+            "tax_bn": 2.4847379686668587,
+            "consolidated_pat_bn": 7.868336900778385,
+            "parent_profit_bn": 7.868336900778385,
+            "shares_bn": 0.564,
+            "EPS": 13.950951951734726
+          },
+          {
+            "quarter": "2027Q2",
+            "revenue_bn": 113.31104299570224,
+            "cogs_bn": 96.2559787922254,
+            "gross_profit_bn": 17.05506420347683,
+            "opex_bn": 5.970570421308479,
+            "operating_profit_bn": 11.084493782168352,
+            "nonoperating_bn": 0.2266220859914045,
+            "pretax_bn": 11.311115868159757,
+            "tax_bn": 2.714667808358341,
+            "consolidated_pat_bn": 8.596448059801416,
+            "parent_profit_bn": 8.596448059801416,
+            "shares_bn": 0.564,
+            "EPS": 15.241929184045064
+          }
+        ],
+        "common_window_parent_bn": 31.96924778105479,
+        "common_window_revenue_bn": 432.8566026593702,
+        "common_window_EPS": 56.68306344158651,
+        "pe": 20.0,
+        "valuation": 1133.6612688317302,
+        "return_pct": -38.38797452001466,
+        "snapshot_return_pct": -38.38797452001466,
+        "FY2026_revenue_bn": 380.28636226023997,
+        "FY2026_parent_bn": 34.89875182047499,
+        "FY2026_proforma_EPS": 61.877219539849285,
+        "FY2026_proforma_note": "全年歸母÷同一前瞻稀釋股數，非宣稱法定加權平均EPS",
+        "joint_stress": true
+      },
+      "base_pe_sensitivity": [
+        {
+          "pe": 20,
+          "valuation": 2051.8161219618446,
+          "return_pct": 11.5117457587959
+        },
+        {
+          "pe": 25,
+          "valuation": 2564.770152452306,
+          "return_pct": 39.38968219849488
+        },
+        {
+          "pe": 30,
+          "valuation": 3077.7241829427667,
+          "return_pct": 67.26761863819384
+        },
+        {
+          "pe": 35,
+          "valuation": 3590.678213433228,
+          "return_pct": 95.14555507789282
+        }
+      ],
+      "base_dilution_sensitivity": [
+        {
+          "extra_shares_pct": 0,
+          "EPS": 102.59080609809223,
+          "valuation": 2564.770152452306,
+          "return_pct": 39.38968219849488
+        },
+        {
+          "extra_shares_pct": 2,
+          "EPS": 100.57922166479631,
+          "valuation": 2514.480541619908,
+          "return_pct": 36.656551174995
+        },
+        {
+          "extra_shares_pct": 5,
+          "EPS": 97.7055296172307,
+          "valuation": 2442.6382404307674,
+          "return_pct": 32.75207828428084
+        }
+      ]
+    },
+    "6781": {
+      "name": "AES-KY",
+      "price": 1005,
+      "price_snapshot": 982,
+      "bear": {
+        "quarters": [
+          {
+            "quarter": "2026Q3",
+            "revenue_bn": 5.073988,
+            "cogs_bn": 3.2980922,
+            "gross_profit_bn": 1.7758957999999998,
+            "opex_bn": 0.6342485,
+            "operating_profit_bn": 1.1416472999999998,
+            "nonoperating_bn": 0.0,
+            "pretax_bn": 1.1416472999999998,
+            "tax_bn": 0.262578879,
+            "consolidated_pat_bn": 0.8790684209999998,
+            "parent_profit_bn": 0.8790684209999998,
+            "shares_bn": 0.086,
+            "EPS": 10.221725825581395
+          },
+          {
+            "quarter": "2026Q4",
+            "revenue_bn": 4.97250824,
+            "cogs_bn": 3.232130356,
+            "gross_profit_bn": 1.740377884,
+            "opex_bn": 0.62156353,
+            "operating_profit_bn": 1.118814354,
+            "nonoperating_bn": 0.0,
+            "pretax_bn": 1.118814354,
+            "tax_bn": 0.25732730142,
+            "consolidated_pat_bn": 0.86148705258,
+            "parent_profit_bn": 0.86148705258,
+            "shares_bn": 0.086,
+            "EPS": 10.017291309069769
+          },
+          {
+            "quarter": "2027Q1",
+            "revenue_bn": 4.5747075808,
+            "cogs_bn": 2.97355992752,
+            "gross_profit_bn": 1.60114765328,
+            "opex_bn": 0.5718384476,
+            "operating_profit_bn": 1.02930920568,
+            "nonoperating_bn": 0.0,
+            "pretax_bn": 1.02930920568,
+            "tax_bn": 0.2367411173064,
+            "consolidated_pat_bn": 0.7925680883735999,
+            "parent_profit_bn": 0.7925680883735999,
+            "shares_bn": 0.086,
+            "EPS": 9.215908004344186
+          },
+          {
+            "quarter": "2027Q2",
+            "revenue_bn": 4.7576958840320005,
+            "cogs_bn": 3.0925023246208005,
+            "gross_profit_bn": 1.6651935594112,
+            "opex_bn": 0.5947119855040001,
+            "operating_profit_bn": 1.0704815739072,
+            "nonoperating_bn": 0.0,
+            "pretax_bn": 1.0704815739072,
+            "tax_bn": 0.246210761998656,
+            "consolidated_pat_bn": 0.824270811908544,
+            "parent_profit_bn": 0.8242708119085439,
+            "shares_bn": 0.086,
+            "EPS": 9.584544324517953
+          }
+        ],
+        "common_window_parent_bn": 3.3573943738621437,
+        "common_window_revenue_bn": 19.378899704832,
+        "common_window_EPS": 39.0394694635133,
+        "pe": 20,
+        "valuation": 780.7893892702659,
+        "return_pct": -22.309513505446176,
+        "snapshot_return_pct": -20.489878893048274,
+        "FY2026_revenue_bn": 19.38439924,
+        "FY2026_parent_bn": 3.7434294735799996,
+        "FY2026_proforma_EPS": 43.528249692790695,
+        "FY2026_proforma_note": "全年歸母÷同一前瞻稀釋股數，非宣稱法定加權平均EPS",
+        "joint_stress": false
+      },
+      "base": {
+        "quarters": [
+          {
+            "quarter": "2026Q3",
+            "revenue_bn": 5.253988,
+            "cogs_bn": 3.2574725599999996,
+            "gross_profit_bn": 1.99651544,
+            "opex_bn": 0.60420862,
+            "operating_profit_bn": 1.39230682,
+            "nonoperating_bn": 0.02626994,
+            "pretax_bn": 1.4185767599999999,
+            "tax_bn": 0.3120868872,
+            "consolidated_pat_bn": 1.1064898727999999,
+            "parent_profit_bn": 1.1064898727999999,
+            "shares_bn": 0.0856,
+            "EPS": 12.926283560747663
+          },
+          {
+            "quarter": "2026Q4",
+            "revenue_bn": 5.67430704,
+            "cogs_bn": 3.4896988296,
+            "gross_profit_bn": 2.1846082104000004,
+            "opex_bn": 0.6468710025600001,
+            "operating_profit_bn": 1.5377372078400002,
+            "nonoperating_bn": 0.028371535200000002,
+            "pretax_bn": 1.5661087430400003,
+            "tax_bn": 0.3445439234688001,
+            "consolidated_pat_bn": 1.2215648195712001,
+            "parent_profit_bn": 1.2215648195712001,
+            "shares_bn": 0.0856,
+            "EPS": 14.270617051065422
+          },
+          {
+            "quarter": "2027Q1",
+            "revenue_bn": 5.5040778288,
+            "cogs_bn": 3.357487475568,
+            "gross_profit_bn": 2.146590353232,
+            "opex_bn": 0.632968950312,
+            "operating_profit_bn": 1.51362140292,
+            "nonoperating_bn": 0.027520389144,
+            "pretax_bn": 1.5411417920639998,
+            "tax_bn": 0.33905119425408,
+            "consolidated_pat_bn": 1.20209059780992,
+            "parent_profit_bn": 1.20209059780992,
+            "shares_bn": 0.0856,
+            "EPS": 14.04311446039626
+          },
+          {
+            "quarter": "2027Q2",
+            "revenue_bn": 6.0544856116800005,
+            "cogs_bn": 3.6932362231248,
+            "gross_profit_bn": 2.3612493885552004,
+            "opex_bn": 0.68415687411984,
+            "operating_profit_bn": 1.6770925144353603,
+            "nonoperating_bn": 0.030272428058400004,
+            "pretax_bn": 1.7073649424937603,
+            "tax_bn": 0.3756202873486273,
+            "consolidated_pat_bn": 1.3317446551451328,
+            "parent_profit_bn": 1.3317446551451328,
+            "shares_bn": 0.0856,
+            "EPS": 15.557764662910431
+          }
+        ],
+        "common_window_parent_bn": 4.8618899453262525,
+        "common_window_revenue_bn": 22.486858480480002,
+        "common_window_EPS": 56.797779735119775,
+        "pe": 24,
+        "valuation": 1363.1467136428746,
+        "return_pct": 35.63648891968902,
+        "snapshot_return_pct": 38.813310961596194,
+        "FY2026_revenue_bn": 20.26619804,
+        "FY2026_parent_bn": 4.3309286923712005,
+        "FY2026_proforma_EPS": 50.59496135947664,
+        "FY2026_proforma_note": "全年歸母÷同一前瞻稀釋股數，非宣稱法定加權平均EPS",
+        "joint_stress": false
+      },
+      "bull": {
+        "quarters": [
+          {
+            "quarter": "2026Q3",
+            "revenue_bn": 5.373988,
+            "cogs_bn": 3.2243928,
+            "gross_profit_bn": 2.1495952,
+            "opex_bn": 0.5911386799999999,
+            "operating_profit_bn": 1.55845652,
+            "nonoperating_bn": 0.02686994,
+            "pretax_bn": 1.58532646,
+            "tax_bn": 0.3329185566,
+            "consolidated_pat_bn": 1.2524079034,
+            "parent_profit_bn": 1.2524079034,
+            "shares_bn": 0.0856,
+            "EPS": 14.63093345093458
+          },
+          {
+            "quarter": "2026Q4",
+            "revenue_bn": 6.180086199999999,
+            "cogs_bn": 3.6462508579999997,
+            "gross_profit_bn": 2.5338353419999993,
+            "opex_bn": 0.6674493095999999,
+            "operating_profit_bn": 1.8663860323999995,
+            "nonoperating_bn": 0.030900430999999996,
+            "pretax_bn": 1.8972864633999995,
+            "tax_bn": 0.3984301573139999,
+            "consolidated_pat_bn": 1.4988563060859996,
+            "parent_profit_bn": 1.4988563060859996,
+            "shares_bn": 0.0856,
+            "EPS": 17.510003575771023
+          },
+          {
+            "quarter": "2027Q1",
+            "revenue_bn": 6.180086199999999,
+            "cogs_bn": 3.6462508579999997,
+            "gross_profit_bn": 2.5338353419999993,
+            "opex_bn": 0.6674493095999999,
+            "operating_profit_bn": 1.8663860323999995,
+            "nonoperating_bn": 0.030900430999999996,
+            "pretax_bn": 1.8972864633999995,
+            "tax_bn": 0.3984301573139999,
+            "consolidated_pat_bn": 1.4988563060859996,
+            "parent_profit_bn": 1.4988563060859996,
+            "shares_bn": 0.0856,
+            "EPS": 17.510003575771023
+          },
+          {
+            "quarter": "2027Q2",
+            "revenue_bn": 7.107099129999998,
+            "cogs_bn": 4.1931884866999996,
+            "gross_profit_bn": 2.9139106432999986,
+            "opex_bn": 0.7462454086499999,
+            "operating_profit_bn": 2.1676652346499985,
+            "nonoperating_bn": 0.03553549564999999,
+            "pretax_bn": 2.2032007302999985,
+            "tax_bn": 0.4626721533629997,
+            "consolidated_pat_bn": 1.740528576936999,
+            "parent_profit_bn": 1.7405285769369987,
+            "shares_bn": 0.0856,
+            "EPS": 20.333277767955593
+          }
+        ],
+        "common_window_parent_bn": 5.990649092508998,
+        "common_window_revenue_bn": 24.841259529999995,
+        "common_window_EPS": 69.98421837043223,
+        "pe": 28,
+        "valuation": 1959.5581143721024,
+        "return_pct": 94.98090690269676,
+        "snapshot_return_pct": 99.54766948799414,
+        "FY2026_revenue_bn": 20.8919772,
+        "FY2026_parent_bn": 4.754138209485999,
+        "FY2026_proforma_EPS": 55.53899777436916,
+        "FY2026_proforma_note": "全年歸母÷同一前瞻稀釋股數，非宣稱法定加權平均EPS",
+        "joint_stress": false
+      },
+      "joint_stress": {
+        "quarters": [
+          {
+            "quarter": "2026Q3",
+            "revenue_bn": 4.586731523999999,
+            "cogs_bn": 3.0196770631199996,
+            "gross_profit_bn": 1.5670544608799997,
+            "opex_bn": 0.60420862,
+            "operating_profit_bn": 0.9628458408799997,
+            "nonoperating_bn": 0.022933657619999995,
+            "pretax_bn": 0.9857794984999997,
+            "tax_bn": 0.21687148966999992,
+            "consolidated_pat_bn": 0.7689080088299998,
+            "parent_profit_bn": 0.7689080088299999,
+            "shares_bn": 0.0856,
+            "EPS": 8.982570196612148
+          },
+          {
+            "quarter": "2026Q4",
+            "revenue_bn": 4.95367004592,
+            "cogs_bn": 3.2349508150392,
+            "gross_profit_bn": 1.7187192308808,
+            "opex_bn": 0.6468710025600001,
+            "operating_profit_bn": 1.0718482283207997,
+            "nonoperating_bn": 0.0247683502296,
+            "pretax_bn": 1.0966165785503996,
+            "tax_bn": 0.24125564728108792,
+            "consolidated_pat_bn": 0.8553609312693117,
+            "parent_profit_bn": 0.8553609312693117,
+            "shares_bn": 0.0856,
+            "EPS": 9.992534243800371
+          },
+          {
+            "quarter": "2027Q1",
+            "revenue_bn": 4.8050599445424,
+            "cogs_bn": 3.112390889851536,
+            "gross_profit_bn": 1.6926690546908638,
+            "opex_bn": 0.632968950312,
+            "operating_profit_bn": 1.0597001043788639,
+            "nonoperating_bn": 0.024025299722711998,
+            "pretax_bn": 1.0837254041015758,
+            "tax_bn": 0.23841958890234669,
+            "consolidated_pat_bn": 0.8453058151992291,
+            "parent_profit_bn": 0.8453058151992291,
+            "shares_bn": 0.0856,
+            "EPS": 9.875067934570433
+          },
+          {
+            "quarter": "2027Q2",
+            "revenue_bn": 5.2855659389966405,
+            "cogs_bn": 3.42362997883669,
+            "gross_profit_bn": 1.8619359601599506,
+            "opex_bn": 0.68415687411984,
+            "operating_profit_bn": 1.1777790860401105,
+            "nonoperating_bn": 0.026427829694983203,
+            "pretax_bn": 1.2042069157350936,
+            "tax_bn": 0.2649255214617206,
+            "consolidated_pat_bn": 0.9392813942733731,
+            "parent_profit_bn": 0.9392813942733731,
+            "shares_bn": 0.0856,
+            "EPS": 10.972913484502023
+          }
+        ],
+        "common_window_parent_bn": 3.408856149571914,
+        "common_window_revenue_bn": 19.63102745345904,
+        "common_window_EPS": 39.823085859484976,
+        "pe": 19.200000000000003,
+        "valuation": 764.6032485021117,
+        "return_pct": -23.920074775909285,
+        "snapshot_return_pct": -22.138162066994738,
+        "FY2026_revenue_bn": 18.87830456992,
+        "FY2026_parent_bn": 3.6271429400993114,
+        "FY2026_proforma_EPS": 42.37316518807607,
+        "FY2026_proforma_note": "全年歸母÷同一前瞻稀釋股數，非宣稱法定加權平均EPS",
+        "joint_stress": true
+      },
+      "base_pe_sensitivity": [
+        {
+          "pe": 20,
+          "valuation": 1135.9555947023955,
+          "return_pct": 13.030407433074176
+        },
+        {
+          "pe": 22,
+          "valuation": 1249.551154172635,
+          "return_pct": 24.333448176381587
+        },
+        {
+          "pe": 24,
+          "valuation": 1363.1467136428746,
+          "return_pct": 35.63648891968902
+        },
+        {
+          "pe": 28,
+          "valuation": 1590.3378325833537,
+          "return_pct": 58.24257040630385
+        },
+        {
+          "pe": 30,
+          "valuation": 1703.9333920535933,
+          "return_pct": 69.54561114961126
+        }
+      ],
+      "base_dilution_sensitivity": [
+        {
+          "extra_shares_pct": 0,
+          "EPS": 56.797779735119775,
+          "valuation": 1363.1467136428746,
+          "return_pct": 35.63648891968902
+        },
+        {
+          "extra_shares_pct": 2,
+          "EPS": 55.68409777952919,
+          "valuation": 1336.4183467087005,
+          "return_pct": 32.976949921263724
+        },
+        {
+          "extra_shares_pct": 5,
+          "EPS": 54.093123557256924,
+          "valuation": 1298.2349653741662,
+          "return_pct": 29.177608494941907
+        }
+      ]
+    },
+    "1560": {
+      "name": "中砂",
+      "price": 741,
+      "price_snapshot": 735,
+      "bear": {
+        "quarters": [
+          {
+            "quarter": "2026Q3",
+            "revenue_bn": 2.625438,
+            "cogs_bn": 1.62777156,
+            "gross_profit_bn": 0.9976664399999999,
+            "opex_bn": 0.42007008,
+            "operating_profit_bn": 0.5775963599999999,
+            "nonoperating_bn": 0.02625438,
+            "pretax_bn": 0.6038507399999999,
+            "tax_bn": 0.1268086554,
+            "consolidated_pat_bn": 0.47704208459999997,
+            "parent_profit_bn": 0.46273082206199995,
+            "shares_bn": 0.157,
+            "EPS": 2.9473300768280253
+          },
+          {
+            "quarter": "2026Q4",
+            "revenue_bn": 2.67794676,
+            "cogs_bn": 1.6603269912,
+            "gross_profit_bn": 1.0176197688000002,
+            "opex_bn": 0.42847148160000004,
+            "operating_profit_bn": 0.5891482872000001,
+            "nonoperating_bn": 0.026779467600000002,
+            "pretax_bn": 0.6159277548000002,
+            "tax_bn": 0.12934482850800003,
+            "consolidated_pat_bn": 0.4865829262920002,
+            "parent_profit_bn": 0.47198543850324015,
+            "shares_bn": 0.157,
+            "EPS": 3.006276678364587
+          },
+          {
+            "quarter": "2027Q1",
+            "revenue_bn": 2.4637110192000002,
+            "cogs_bn": 1.5275008319040002,
+            "gross_profit_bn": 0.936210187296,
+            "opex_bn": 0.39419376307200005,
+            "operating_profit_bn": 0.542016424224,
+            "nonoperating_bn": 0.024637110192000003,
+            "pretax_bn": 0.566653534416,
+            "tax_bn": 0.11899724222736,
+            "consolidated_pat_bn": 0.44765629218864,
+            "parent_profit_bn": 0.4342266034229808,
+            "shares_bn": 0.157,
+            "EPS": 2.7657745440954193
+          },
+          {
+            "quarter": "2027Q2",
+            "revenue_bn": 2.5376223497760004,
+            "cogs_bn": 1.5733258568611204,
+            "gross_profit_bn": 0.9642964929148801,
+            "opex_bn": 0.40601957596416005,
+            "operating_profit_bn": 0.55827691695072,
+            "nonoperating_bn": 0.025376223497760003,
+            "pretax_bn": 0.58365314044848,
+            "tax_bn": 0.12256715949418082,
+            "consolidated_pat_bn": 0.4610859809542992,
+            "parent_profit_bn": 0.4472534015256702,
+            "shares_bn": 0.157,
+            "EPS": 2.8487477804182815
+          }
+        ],
+        "common_window_parent_bn": 1.8161962655138912,
+        "common_window_revenue_bn": 10.304718128976,
+        "common_window_EPS": 11.568129079706313,
+        "pe": 25,
+        "valuation": 289.20322699265785,
+        "return_pct": -60.971224427441584,
+        "snapshot_return_pct": -60.65262217786969,
+        "FY2026_revenue_bn": 10.089280760000001,
+        "FY2026_parent_bn": 1.8944512605652402,
+        "FY2026_proforma_EPS": 12.066568538632103,
+        "FY2026_proforma_note": "全年歸母÷同一前瞻稀釋股數，非宣稱法定加權平均EPS",
+        "joint_stress": false
+      },
+      "base": {
+        "quarters": [
+          {
+            "quarter": "2026Q3",
+            "revenue_bn": 2.7154380000000002,
+            "cogs_bn": 1.6021084200000004,
+            "gross_profit_bn": 1.1133295799999998,
+            "opex_bn": 0.40731570000000006,
+            "operating_profit_bn": 0.7060138799999998,
+            "nonoperating_bn": 0.054308760000000005,
+            "pretax_bn": 0.7603226399999997,
+            "tax_bn": 0.15206452799999995,
+            "consolidated_pat_bn": 0.6082581119999998,
+            "parent_profit_bn": 0.5960929497599998,
+            "shares_bn": 0.154,
+            "EPS": 3.870733439999999
+          },
+          {
+            "quarter": "2026Q4",
+            "revenue_bn": 2.9869818000000006,
+            "cogs_bn": 1.7324494440000004,
+            "gross_profit_bn": 1.2545323560000001,
+            "opex_bn": 0.44804727000000005,
+            "operating_profit_bn": 0.8064850860000001,
+            "nonoperating_bn": 0.05973963600000001,
+            "pretax_bn": 0.8662247220000001,
+            "tax_bn": 0.17324494440000002,
+            "consolidated_pat_bn": 0.6929797776000001,
+            "parent_profit_bn": 0.6791201820480001,
+            "shares_bn": 0.154,
+            "EPS": 4.409871312000001
+          },
+          {
+            "quarter": "2027Q1",
+            "revenue_bn": 2.9869818000000006,
+            "cogs_bn": 1.7025796260000006,
+            "gross_profit_bn": 1.284402174,
+            "opex_bn": 0.44804727000000005,
+            "operating_profit_bn": 0.836354904,
+            "nonoperating_bn": 0.05973963600000001,
+            "pretax_bn": 0.89609454,
+            "tax_bn": 0.179218908,
+            "consolidated_pat_bn": 0.716875632,
+            "parent_profit_bn": 0.7025381193600001,
+            "shares_bn": 0.154,
+            "EPS": 4.56193584
+          },
+          {
+            "quarter": "2027Q2",
+            "revenue_bn": 3.225940344000001,
+            "cogs_bn": 1.8065265926400007,
+            "gross_profit_bn": 1.4194137513600003,
+            "opex_bn": 0.4838910516000001,
+            "operating_profit_bn": 0.9355226997600001,
+            "nonoperating_bn": 0.06451880688000002,
+            "pretax_bn": 1.0000415066400001,
+            "tax_bn": 0.20000830132800004,
+            "consolidated_pat_bn": 0.8000332053120001,
+            "parent_profit_bn": 0.78403254120576,
+            "shares_bn": 0.154,
+            "EPS": 5.09112039744
+          }
+        ],
+        "common_window_parent_bn": 2.7617837923737603,
+        "common_window_revenue_bn": 11.915341944000003,
+        "common_window_EPS": 17.933660989440003,
+        "pe": 30,
+        "valuation": 538.0098296832001,
+        "return_pct": -27.39408506299593,
+        "snapshot_return_pct": -26.801383716571415,
+        "FY2026_revenue_bn": 10.488315800000002,
+        "FY2026_parent_bn": 2.2349481318080002,
+        "FY2026_proforma_EPS": 14.512650206545457,
+        "FY2026_proforma_note": "全年歸母÷同一前瞻稀釋股數，非宣稱法定加權平均EPS",
+        "joint_stress": false
+      },
+      "bull": {
+        "quarters": [
+          {
+            "quarter": "2026Q3",
+            "revenue_bn": 2.7754380000000003,
+            "cogs_bn": 1.5819996600000004,
+            "gross_profit_bn": 1.19343834,
+            "opex_bn": 0.4024385100000001,
+            "operating_profit_bn": 0.7909998299999998,
+            "nonoperating_bn": 0.055508760000000004,
+            "pretax_bn": 0.8465085899999999,
+            "tax_bn": 0.1608366321,
+            "consolidated_pat_bn": 0.6856719578999999,
+            "parent_profit_bn": 0.6719585187419999,
+            "shares_bn": 0.154,
+            "EPS": 4.363367004818181
+          },
+          {
+            "quarter": "2026Q4",
+            "revenue_bn": 3.27501684,
+            "cogs_bn": 1.8012592620000003,
+            "gross_profit_bn": 1.4737575779999998,
+            "opex_bn": 0.4585023576,
+            "operating_profit_bn": 1.0152552203999998,
+            "nonoperating_bn": 0.0655003368,
+            "pretax_bn": 1.0807555571999998,
+            "tax_bn": 0.20534355586799996,
+            "consolidated_pat_bn": 0.8754120013319999,
+            "parent_profit_bn": 0.85790376130536,
+            "shares_bn": 0.154,
+            "EPS": 5.57080364484
+          },
+          {
+            "quarter": "2027Q1",
+            "revenue_bn": 3.4387676820000004,
+            "cogs_bn": 1.8569345482800004,
+            "gross_profit_bn": 1.58183313372,
+            "opex_bn": 0.48142747548000003,
+            "operating_profit_bn": 1.10040565824,
+            "nonoperating_bn": 0.06877535364000001,
+            "pretax_bn": 1.16918101188,
+            "tax_bn": 0.2221443922572,
+            "consolidated_pat_bn": 0.9470366196228,
+            "parent_profit_bn": 0.928095887230344,
+            "shares_bn": 0.154,
+            "EPS": 6.026596670326909
+          },
+          {
+            "quarter": "2027Q2",
+            "revenue_bn": 3.8514198038400007,
+            "cogs_bn": 2.0797666940736006,
+            "gross_profit_bn": 1.7716531097664001,
+            "opex_bn": 0.5199416735184001,
+            "operating_profit_bn": 1.251711436248,
+            "nonoperating_bn": 0.07702839607680001,
+            "pretax_bn": 1.3287398323247999,
+            "tax_bn": 0.25246056814171197,
+            "consolidated_pat_bn": 1.0762792641830878,
+            "parent_profit_bn": 1.054753678899426,
+            "shares_bn": 0.154,
+            "EPS": 6.8490498629832866
+          }
+        ],
+        "common_window_parent_bn": 3.5127118461771296,
+        "common_window_revenue_bn": 13.340642325840001,
+        "common_window_EPS": 22.809817182968374,
+        "pe": 35,
+        "valuation": 798.3436014038931,
+        "return_pct": 7.738677652347237,
+        "snapshot_return_pct": 8.618177061754162,
+        "FY2026_revenue_bn": 10.836350840000001,
+        "FY2026_parent_bn": 2.48959728004736,
+        "FY2026_proforma_EPS": 16.166216104203635,
+        "FY2026_proforma_note": "全年歸母÷同一前瞻稀釋股數，非宣稱法定加權平均EPS",
+        "joint_stress": false
+      },
+      "joint_stress": {
+        "quarters": [
+          {
+            "quarter": "2026Q3",
+            "revenue_bn": 2.3705773740000002,
+            "cogs_bn": 1.4851545053400004,
+            "gross_profit_bn": 0.8854228686599999,
+            "opex_bn": 0.40731570000000006,
+            "operating_profit_bn": 0.4781071686599998,
+            "nonoperating_bn": 0.04741154748,
+            "pretax_bn": 0.5255187161399998,
+            "tax_bn": 0.10510374322799995,
+            "consolidated_pat_bn": 0.4204149729119998,
+            "parent_profit_bn": 0.41200667345375985,
+            "shares_bn": 0.154,
+            "EPS": 2.675368009439999
+          },
+          {
+            "quarter": "2026Q4",
+            "revenue_bn": 2.6076351114000005,
+            "cogs_bn": 1.6059806345880006,
+            "gross_profit_bn": 1.001654476812,
+            "opex_bn": 0.44804727000000005,
+            "operating_profit_bn": 0.5536072068119999,
+            "nonoperating_bn": 0.05215270222800001,
+            "pretax_bn": 0.60575990904,
+            "tax_bn": 0.121151981808,
+            "consolidated_pat_bn": 0.48460792723199997,
+            "parent_profit_bn": 0.47491576868735996,
+            "shares_bn": 0.154,
+            "EPS": 3.08386862784
+          },
+          {
+            "quarter": "2027Q1",
+            "revenue_bn": 2.6076351114000005,
+            "cogs_bn": 1.5782913133020007,
+            "gross_profit_bn": 1.0293437980979998,
+            "opex_bn": 0.44804727000000005,
+            "operating_profit_bn": 0.5812965280979998,
+            "nonoperating_bn": 0.05215270222800001,
+            "pretax_bn": 0.6334492303259999,
+            "tax_bn": 0.12668984606519998,
+            "consolidated_pat_bn": 0.5067593842607999,
+            "parent_profit_bn": 0.49662419657558393,
+            "shares_bn": 0.154,
+            "EPS": 3.2248324452959998
+          },
+          {
+            "quarter": "2027Q2",
+            "revenue_bn": 2.8162459203120007,
+            "cogs_bn": 1.6746501513772807,
+            "gross_profit_bn": 1.14159576893472,
+            "opex_bn": 0.4838910516000001,
+            "operating_profit_bn": 0.6577047173347199,
+            "nonoperating_bn": 0.056324918406240015,
+            "pretax_bn": 0.7140296357409599,
+            "tax_bn": 0.14280592714819199,
+            "consolidated_pat_bn": 0.5712237085927679,
+            "parent_profit_bn": 0.5597992344209125,
+            "shares_bn": 0.154,
+            "EPS": 3.635059963772159
+          }
+        ],
+        "common_window_parent_bn": 1.9433458731376163,
+        "common_window_revenue_bn": 10.402093517112002,
+        "common_window_EPS": 12.619129046348158,
+        "pe": 24.0,
+        "valuation": 302.8590971123558,
+        "return_pct": -59.12832697539058,
+        "snapshot_return_pct": -58.79468066498561,
+        "FY2026_revenue_bn": 9.764108485400001,
+        "FY2026_parent_bn": 1.8466574421411197,
+        "FY2026_proforma_EPS": 11.991282091825452,
+        "FY2026_proforma_note": "全年歸母÷同一前瞻稀釋股數，非宣稱法定加權平均EPS",
+        "joint_stress": true
+      },
+      "base_pe_sensitivity": [
+        {
+          "pe": 25,
+          "valuation": 448.3415247360001,
+          "return_pct": -39.49507088582994
+        },
+        {
+          "pe": 30,
+          "valuation": 538.0098296832001,
+          "return_pct": -27.39408506299593
+        },
+        {
+          "pe": 35,
+          "valuation": 627.6781346304001,
+          "return_pct": -15.293099240161933
+        },
+        {
+          "pe": 40,
+          "valuation": 717.3464395776001,
+          "return_pct": -3.192113417327924
+        }
+      ],
+      "base_dilution_sensitivity": [
+        {
+          "extra_shares_pct": 0,
+          "EPS": 17.933660989440003,
+          "valuation": 538.0098296832001,
+          "return_pct": -27.39408506299593
+        },
+        {
+          "extra_shares_pct": 2,
+          "EPS": 17.582020577882357,
+          "valuation": 527.4606173364707,
+          "return_pct": -28.817730453917576
+        },
+        {
+          "extra_shares_pct": 5,
+          "EPS": 17.079677132800004,
+          "valuation": 512.390313984,
+          "return_pct": -30.851509583805658
+        }
+      ]
+    }
+  },
+  "input_hashes": {
+    "challengers-assumptions.json": "40e51caf5330802d95c8ba104781c95dc50961a64728e525e7bb26216117d14c",
+    "challengers-frozen-inputs.json": "b8a63d6c65a559c76df8813f548abb9b908001e13a6fa48aaa5ecc6914476cf9",
+    "price-verification.json": "76fffa778a6f536224ed0f3170493235d0e690291153ca5a74fd5f813fc2a668"
+  }
+}

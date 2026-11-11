@@ -1,0 +1,25 @@
+{
+  "status": "PUBLISHED_R94_MAP",
+  "release_id": "caee593a85c05be84e28bc8454996b923746aa89686de70865d023f17d91287e",
+  "url": "https://34-80-207-76.sslip.io/invest-class/materials/market-observer.html#operating-comparison",
+  "verified_public_routes": 12,
+  "changed_asset": "market_observer",
+  "teaching_files_unchanged": true,
+  "live_browser": [
+    {
+      "width": 1280,
+      "overflow": false,
+      "errors": [],
+      "cards": 2,
+      "sourceExpanded": true
+    },
+    {
+      "width": 390,
+      "overflow": false,
+      "errors": [],
+      "cards": 2,
+      "sourceExpanded": true
+    }
+  ],
+  "scope": "Historical operating comparison only; future four-quarter valuation remains incomplete."
+}

@@ -1,0 +1,15 @@
+{
+  "scope": "market-observer only; R88 teaching freeze preserved",
+  "status": "APPROVED_FOR_OBSERVER",
+  "review": "review.md",
+  "hashes": {
+    "pipeline/direction-score-inputs.json": "6f68ecbd0eaacdd41ed106d57c45de30121da574eee822a21ad81e29d90b96bc",
+    "q4-selection-20260917/proof-extension/r72-fixed-model-reprice-20260918.json": "1ea68690d4456512a9f7886ffe7f9741310ceb42bf928c8a5266c8591b3a96cb",
+    "q4-selection-20260917/proof-extension/r89-observer/observer-score-inputs.json": "0dfd655c6a76beda6b7391a02a92af4009280b3489fe3a16464f1c4c1250e7b3",
+    "q4-selection-20260917/proof-extension/r89-observer/build-comparison.mjs": "bec72df346a6332280b7fb08838a8cf2f21f9cd714e51513e8fc821640109ed9",
+    "q4-selection-20260917/proof-extension/r89-observer/review.md": "c0ab450a7819b30878645f31e383b7f62b27fe958e094fb71f5e40fcf98fd254"
+  },
+  "release_review_status": "APPROVED_AFTER_REPLAY_REREAD",
+  "release_review_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-20-R89-map/claude-release-review.md",
+  "live_receipt_path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-20-R89-map/single-asset-boundary.json"
+}

@@ -1,0 +1,519 @@
+
+
+<!DOCTYPE html>
+
+<html>
+<head><meta http-equiv="Content-Type" content="text/html; charset=utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" /><title>
+	財務資訊
+</title><link rel="stylesheet" href="../../css/bootstrap.min.css" />
+    
+    <script src="../../js/jquery-3.5.1.min.js"></script>
+    <script src="../../js/popper.min.js"></script>
+    <script src="../../js/bootstrap.min.js"></script>
+    <style type="text/css">
+        .rowsp td:hover, th:hover {
+            color: #212529 !important;
+            background-color: rgba(0,0,0,.075) !important;
+        }
+    </style>
+</head>
+<body>
+    <form method="post" action="./FinancialReports" id="form1">
+<input type="hidden" name="__VIEWSTATE" id="__VIEWSTATE" value="Vf/nIXXdw7lEnfiOJOIvpU5T/GCnllUybZ0J3vLRD49kFGY1aTVPK4CuBkG80fOLYNLrux5o36hMyQGcebF1vq5x3ssOnQ5RGR1vBxZ6Bqo=" />
+
+<input type="hidden" name="__VIEWSTATEGENERATOR" id="__VIEWSTATEGENERATOR" value="0037DBC2" />
+        <div class="col-lg-12">
+            <!-- 導覽列 -->
+            <header class="row">
+                <div class="col-lg-12" id="includedContent">
+                    <!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <title>導覽列</title>
+    <script type="text/javascript">
+        $(function () {
+            // 點擊按鈕回頂部
+            $("#back-top").click(function () {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+            // 捲軸偵測距離頂部超過 50 才顯示按鈕
+            $(window).scroll(function () {
+                if ($(window).scrollTop() > 50) {
+                    if ($(".back-top").hasClass("hide")) {
+                        $(".back-top").toggleClass("hide");
+                    }
+                } else {
+                    $(".back-top").addClass("hide");
+                }
+            });
+        });
+        $(function () {
+            $('.dropdown-submenu > a').on("click", function (e) {
+                var submenu = $(this).next('.dropdown-menu');
+                if (!submenu.is(':visible')) {
+                    $('.dropdown-submenu .dropdown-menu').hide(); // 隱藏其他 submenu
+                }
+                submenu.toggle();
+                e.stopPropagation();
+                e.preventDefault();
+            });
+
+            // 點其他地方關閉
+            $(document).on("click", function () {
+                $('.dropdown-submenu .dropdown-menu').hide();
+            });
+        });
+    </script>
+    <style>
+        .language-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw; /* 保證滿版 */
+            background-color: #f8f9fa;
+            font-size: 1rem;
+            z-index: 1040;
+        }
+
+        .language-inner {
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            padding: 0.2rem 5rem;
+            max-width: 100%; /* 防止被外層限制寬度 */
+        }
+
+            .language-inner a {
+                text-decoration: none;
+                color: #007bff;
+                font-size: 1rem;
+            }
+
+        .navbar.fixed-top {
+            top: 15px; /* 語言欄高度 */
+            z-index: 1030;
+        }
+        @media (max-width: 1399.98px) {
+            .navbar-toggler {
+                order: -1;
+            }
+
+            .navbar-header {
+                display: flex;
+                align-items: center;
+                width: 100%;
+            }
+            .navbar-brand {
+                margin-left: auto;
+                margin-right: auto;
+            }
+            .Homeimg {
+                width: 210px;
+            }
+        }
+        @media (max-width: 576px) {
+            .Homeimg {
+                width: 180px;
+            }
+            .fs-5 {
+                font-size: 1rem !important;
+            }
+            .language-inner {
+                padding: 0.2rem 2rem;
+            }
+        }
+        
+    </style>
+</head>
+<body>
+    <header>
+        <div class="col-lg-12">
+            <div class="language-bar">
+                <div id="language-switcher" class="language-inner">
+                    <img src="/nypcb/images/icon/globe2.svg" alt="Language Icon">
+                    <a href="/nypcb/english/index" class="language-link" data-lang="english">English</a>
+                </div>
+            </div>
+            <nav class="navbar navbar-expand-xxl navbar-light fixed-top" style="background-color: #FCFCFC;">
+                <div class="navbar-header">
+                    <a class="navbar-brand" href="/nypcb/chinese/index"><img id="Homeimg" class="Homeimg" src="/nypcb/images/Home/Logo2.png" alt="南電Logo"></a>
+                    <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
+                    </div>
+                    <div class="collapse navbar-collapse navbar-nav-scroll" id="navbarSupportedContent">
+                        <ul class="nav navbar-nav mx-auto fs-5">
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle" href="#" role="button" data-toggle="dropdown" aria-expanded="false">關於南電</a>
+                                <ul class="dropdown-menu">
+                                    <li class="dropdown-submenu">
+                                        <a class="dropdown-item" href="#" role="button" data-toggle="dropdown" aria-expanded="false">公司資訊</a>
+                                        <ul class="dropdown-menu">
+                                            <li><a class="dropdown-item" href="/nypcb/chinese/AboutNanYaPCB/CompanyProfile/Vision">經營理念及願景</a></li>
+                                            <li><a class="dropdown-item" href="/nypcb/chinese/AboutNanYaPCB/CompanyProfile/Company">公司簡介</a></li>
+                                            <li><a class="dropdown-item" href="/nypcb/chinese/AboutNanYaPCB/CompanyProfile/Organization">公司組織</a></li>
+                                            <li><a class="dropdown-item" href="/nypcb/chinese/AboutNanYaPCB/CompanyProfile/Milestone">公司沿革</a></li>
+                                        </ul>
+                                    </li>
+                                    <li><a class="dropdown-item" href="/nypcb/chinese/AboutNanYaPCB/QualityPolicy/Awards">獲獎與認證</a></li>
+                                    <li><a class="dropdown-item" href="/nypcb/chinese/AboutNanYaPCB/Locations/Location">廠房位置</a></li>
+                                </ul>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle" href="#" role="button" data-toggle="dropdown" aria-expanded="false">
+                                    永續發展
+                                </a>
+                                <ul class="dropdown-menu">
+                                    <li><a class="dropdown-item" href="/nypcb/chinese/SocialResponsibility/CSRPolicy">南亞電路板永續發展承諾</a></li>
+                                    <li class="dropdown-submenu">
+                                        <a class="dropdown-item" href="#" role="button" data-toggle="dropdown" aria-expanded="false">環境保護</a>
+                                        <ul class="dropdown-menu">
+                                            <li><a class="dropdown-item" href="/nypcb/chinese/SocialResponsibility/EPPolicy">前言&環境安全衛生政策</a></li>
+                                            <li><a class="dropdown-item" href="/nypcb/chinese/SocialResponsibility/EPPolicyG">綠色計畫</a></li>
+                                            <li><a class="dropdown-item" href="/nypcb/chinese/SocialResponsibility/EPPolicyT">產品出貨檢驗與管制</a></li>
+                                        </ul>
+                                    </li>
+                                    <li><a class="dropdown-item" href="/nypcb/chinese/SocialResponsibility/HumanRightsPolicy">人權政策及具體作法</a></li>
+                                    <li><a class="dropdown-item" href="/nypcb/chinese/SocialResponsibility/Employee_hire">員工雇用</a></li>
+                                    <li><a class="dropdown-item" href="/nypcb/chinese/SocialResponsibility/Compensation">工作與生活</a></li>
+                                    <li><a class="dropdown-item" href="/nypcb/chinese/SocialResponsibility/PurchasePolicy">採購政策</a></li>
+                                    <li><a class="dropdown-item" href="/nypcb/chinese/SocialResponsibility/CSPolicy">社會公益</a></li>
+                                    <li><a class="dropdown-item" href="/nypcb/chinese/SocialResponsibility/Labor_Ethic">勞工及道德</a></li>
+                                    <li><a class="dropdown-item" href="/nypcb/chinese/SocialResponsibility/CSROrgnization">ESG推動組織架構</a></li>
+                                    <li><a class="dropdown-item" href="/nypcb/chinese/SocialResponsibility/CSRResult">執行成果</a></li>
+                                    <li><a class="dropdown-item" href="/nypcb/chinese/SocialResponsibility/CSRReport">歷年報告書</a></li>
+                                </ul>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle" href="#" role="button" data-toggle="dropdown" aria-expanded="false">
+                                    產品介紹與應用
+                                </a>
+                                <ul class="dropdown-menu">
+                                    <li class="dropdown-submenu">
+                                        <a class="dropdown-item" href="#" role="button" data-toggle="dropdown" aria-expanded="false">印刷電路板</a>
+                                        <ul class="dropdown-menu">
+                                            <li><a class="dropdown-item" href="/nypcb/chinese/Product/PCBIntroduction">產品介紹與應用</a></li>
+                                            <li><a class="dropdown-item" href="/nypcb/chinese/Product/PCBDevelopment">趨勢演進</a></li>
+                                        </ul>
+                                    </li>
+                                    <li class="dropdown-submenu">
+                                        <a class="dropdown-item" href="#" role="button" data-toggle="dropdown" aria-expanded="false">IC載板</a>
+                                        <ul class="dropdown-menu">
+                                            <li><a class="dropdown-item" href="/nypcb/chinese/Product/ICIntroduction">覆晶載板</a></li>
+                                            <li><a class="dropdown-item" href="/nypcb/chinese/Product/WBIntroduction">打線載板</a></li>
+                                            <li><a class="dropdown-item" href="/nypcb/chinese/Product/ICDevelopment">趨勢演進</a></li>
+                                        </ul>
+                                    </li>
+                                </ul>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle" href="#" role="button" data-toggle="dropdown" aria-expanded="false">
+                                    技術專區
+                                </a>
+                                <ul class="dropdown-menu">
+                                    <li class="dropdown-submenu">
+                                        <a class="dropdown-item" href="#" role="button" data-toggle="dropdown" aria-expanded="false">PCB</a>
+                                        <ul class="dropdown-menu">
+                                            <li><a class="dropdown-item" href="/nypcb/chinese/Technology/StandardPCBRoadmap">HLC Technology Roadmap</a></li>
+                                            <li><a class="dropdown-item" href="/nypcb/chinese/Technology/HDIPCBRoadmap">HDI Technology Roadmap</a></li>
+                                        </ul>
+                                    </li>
+                                    <li class="dropdown-submenu">
+                                        <a class="dropdown-item" href="#" role="button" data-toggle="dropdown" aria-expanded="false">IC Substrate</a>
+                                        <ul class="dropdown-menu">
+                                            <li><a class="dropdown-item" href="/nypcb/chinese/Technology/ABFSRoadmap">ABF Substrate TechnologyRoadmap</a></li>
+                                            <li><a class="dropdown-item" href="/nypcb/chinese/Technology/PPSRoadmap">PP Substrate TechnologyRoadmap</a></li>
+                                        </ul>
+                                    </li>
+                                </ul>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle" href="#" role="button" data-toggle="dropdown" aria-expanded="false">
+                                    最新消息
+                                </a>
+                                <ul class="dropdown-menu">
+                                    <li><a class="dropdown-item" href="/nypcb/chinese/News/NypcbNews">新聞中心</a></li>
+                                    <li><a class="dropdown-item" href="https://mops.twse.com.tw/mops/web/t05sr01_1">重大訊息</a></li>
+                                </ul>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle" href="#" role="button" data-toggle="dropdown" aria-expanded="false">
+                                    投資人關係
+                                </a>
+                                <ul class="dropdown-menu">
+                                    <li><a class="dropdown-item" href="/nypcb/chinese/InvestorRelations/EthicalCorporateManagement">誠信經營與從業道德行為</a></li>
+                                    <li><a class="dropdown-item" href="/nypcb/chinese/InvestorRelations/FinancialReports">財務資訊</a></li>
+                                    <li class="dropdown-submenu">
+                                        <a class="dropdown-item" href="#" role="button" data-toggle="dropdown" aria-expanded="false">公司治理</a>
+                                        <ul class="dropdown-menu">
+                                            <li><a class="dropdown-item" href="/nypcb/chinese/InvestorRelations/CorGovernanceOrg">公司治理架構及運作情形</a></li>
+                                            <li><a class="dropdown-item" href="/nypcb/chinese/InvestorRelations/BoardofDirectors">董事會</a></li>
+                                            <li><a class="dropdown-item" href="/nypcb/chinese/InvestorRelations/Committee">委員會</a></li>
+                                            <li><a class="dropdown-item" href="/nypcb/chinese/InvestorRelations/CorGovernanceRules">公司重要規章</a></li>
+                                            <li><a class="dropdown-item" href="/nypcb/chinese/InvestorRelations/InternalAudtingOrg">內部稽核組織及運作</a></li>
+                                            <li><a class="dropdown-item" href="/nypcb/chinese/InvestorRelations/RiskManagement">風險管理</a></li>
+                                            <li><a class="dropdown-item" href="/nypcb/chinese/InvestorRelations/InfoManagement">資通安全管理</a></li>
+                                            <li><a class="dropdown-item" href="/nypcb/chinese/InvestorRelations/IntellectualPropertyManagement">智慧財產權管理</a></li>
+                                        </ul>
+                                    </li>
+                                    <li class="dropdown-submenu">
+                                        <a class="dropdown-item" href="#" role="button" data-toggle="dropdown" aria-expanded="false">股東服務</a>
+                                        <ul class="dropdown-menu">
+                                            <li><a class="dropdown-item" href="/nypcb/chinese/InvestorRelations/StockStructure">股權結構</a></li>
+                                            <li><a class="dropdown-item" href="/nypcb/chinese/InvestorRelations/DividendHistory">股利分配與股利政策</a></li>
+                                            <li><a class="dropdown-item" href="/nypcb/chinese/InvestorRelations/meeting">股東會資訊</a></li>
+                                            <li><a class="dropdown-item" href="/nypcb/chinese/InvestorRelations/InvestorContact">聯絡窗口</a></li>
+                                            <li><a class="dropdown-item" href="https://mops.twse.com.tw/mops/web/t146sb05">台灣證券交易所公開資訊觀測站</a></li>
+                                        </ul>
+                                    </li>
+                                    <li><a class="dropdown-item" href="/nypcb/chinese/InvestorRelations/FAQ">問答集</a></li>
+
+                                </ul>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle" href="#" role="button" data-toggle="dropdown" aria-expanded="false">
+                                    人力資源
+                                </a>
+                                <ul class="dropdown-menu">
+                                    <li><a class="dropdown-item" href="/nypcb/chinese/Employment/Training">訓練發展</a></li>
+                                    <li><a class="dropdown-item" href="/nypcb/chinese/Employment/HotJobs">職缺招募</a></li>
+                                </ul>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a class="nav-link" href="/nypcb/chinese/Contact/ContactUs">利害關係人專區</a>
+                            </li>
+                        </ul>
+                        <!--<ul class="nav navbar-nav ml-auto">
+                           
+                            <li class="nav-item mb-5 text-nowrap">
+                                <img src="/nypcb/images/icon/globe2.svg" alt="Language Icon">
+                                <a href="/nypcb/english/index">English</a>
+                            </li>
+                        </ul>-->
+                    </div>
+            </nav>
+        </div>
+    </header>
+    <div class="pt-6 pt-xl-7">
+       
+    </div>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a3e0579dab1df23c',t:'MTc4OTkwMjE5Mg=='};var a=document.createElement('script');a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/v31edd6df95cf4e85bb4c19e7a9bdbcba1788362987495" integrity="sha512-iIg7k2xntmwu6/uSb5tpc/hySgZc4eoL31yB29W6tJFo2akwjPWcEqnCEdJvGexCL0KEQwVYv5BlowfhVz26hg==" data-cf-beacon='{"version":"2024.11.0","token":"[REDACTED-TOKEN]","spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>
+                </div>
+            </header>
+
+            <div class="container">
+                <h1 align="left">
+                    <img height="20" src="../../images/icon/dot.gif" width="21" />財務資訊</h1>
+                <br />
+                <br />
+                <ul class="nav nav-tabs" id="myTab" role="tablist">
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link active" id="revenue-tab" data-toggle="tab" data-target="#revenue" type="button" role="tab" aria-controls="revenue" aria-selected="true">月營收</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="statements-tab" data-toggle="tab" data-target="#statements" type="button" role="tab" aria-controls="statements" aria-selected="false">財務報表</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="Conference-tab" data-toggle="tab" data-target="#Conference" type="button" role="tab" aria-controls="Conference" aria-selected="false">法人說明會</button>
+                    </li>
+                </ul>
+                <div class="tab-content" id="myTabContent">
+                    <div class="tab-pane fade show active" id="revenue" role="tabpanel" aria-labelledby="revenue-tab">
+                        <br />
+                        <br />
+                        <h2 align="left" style="color: #FF6600">
+                            <img src="../../images/icon/BD10263_.GIF" />月營收</h2>
+                        <hr />
+                        <div id="Panel_MonthlySales">
+	
+                            <span id="lbl_MS"><font color="Red"></font></span>
+                        <div><div class='text-right'><font color='#000099'>單位:新台幣(百萬元)</font></div><table class='table table-bordered rowsp'><thead><tr class='table-secondary'><th scope='col' class='text-center'>年度</th><th scope='col' colSpan='6' class='text-center'>月份</th></tr></thead><tbody><tr><td class='text-center table-light' rowSpan='4'>115</br>(合併)</td><td class='text-center table-light''>1月</td><td class='text-center table-light''>2月</td><td class='text-center table-light''>3月</td><td class='text-center table-light''>4月</td><td class='text-center table-light''>5月</td><td class='text-center table-light''>6月</td></tr><tr><td class='text-center'>3,720</td><td class='text-center'>3,166</td><td class='text-center'>4,291</td><td class='text-center'>4,451</td><td class='text-center'>4,440</td><td class='text-center'>4,684</td></tr><tr><td class='text-center  table-light'>7月</td><td class='text-center  table-light'>8月</td><td class='text-center  table-light'>9月</td><td class='text-center  table-light'>10月</td><td class='text-center  table-light'>11月</td><td class='text-center  table-light'>12月</td></tr><tr><td class='text-center'>5,440</td><td class='text-center'>5,353</td><td class='text-center'></td><td class='text-center'></td><td class='text-center'></td><td class='text-center'></td></tr><tr><td class='text-center table-light' rowSpan='4'>114</br>(合併)</td><td class='text-center table-light''>1月</td><td class='text-center table-light''>2月</td><td class='text-center table-light''>3月</td><td class='text-center table-light''>4月</td><td class='text-center table-light''>5月</td><td class='text-center table-light''>6月</td></tr><tr><td class='text-center'>2,566</td><td class='text-center'>2,806</td><td class='text-center'>3,086</td><td class='text-center'>3,191</td><td class='text-center'>3,269</td><td class='text-center'>3,122</td></tr><tr><td class='text-center  table-light'>7月</td><td class='text-center  table-light'>8月</td><td class='text-center  table-light'>9月</td><td class='text-center  table-light'>10月</td><td class='text-center  table-light'>11月</td><td class='text-center  table-light'>12月</td></tr><tr><td class='text-center'>3,621</td><td class='text-center'>3,807</td><td class='text-center'>3,539</td><td class='text-center'>3,706</td><td class='text-center'>3,534</td><td class='text-center'>3,924</td></tr><tr><td class='text-center table-light' rowSpan='4'>113</br>(合併)</td><td class='text-center table-light''>1月</td><td class='text-center table-light''>2月</td><td class='text-center table-light''>3月</td><td class='text-center table-light''>4月</td><td class='text-center table-light''>5月</td><td class='text-center table-light''>6月</td></tr><tr><td class='text-center'>2,562</td><td class='text-center'>1,873</td><td class='text-center'>2,666</td><td class='text-center'>2,676</td><td class='text-center'>2,699</td><td class='text-center'>2,745</td></tr><tr><td class='text-center  table-light'>7月</td><td class='text-center  table-light'>8月</td><td class='text-center  table-light'>9月</td><td class='text-center  table-light'>10月</td><td class='text-center  table-light'>11月</td><td class='text-center  table-light'>12月</td></tr><tr><td class='text-center'>3,125</td><td class='text-center'>3,098</td><td class='text-center'>2,969</td><td class='text-center'>2,616</td><td class='text-center'>2,577</td><td class='text-center'>2,677</td></tr><tr><td class='text-center table-light' rowSpan='4'>112</br>(合併)</td><td class='text-center table-light''>1月</td><td class='text-center table-light''>2月</td><td class='text-center table-light''>3月</td><td class='text-center table-light''>4月</td><td class='text-center table-light''>5月</td><td class='text-center table-light''>6月</td></tr><tr><td class='text-center'>4,106</td><td class='text-center'>4,109</td><td class='text-center'>4,365</td><td class='text-center'>3,709</td><td class='text-center'>3,339</td><td class='text-center'>3,086</td></tr><tr><td class='text-center  table-light'>7月</td><td class='text-center  table-light'>8月</td><td class='text-center  table-light'>9月</td><td class='text-center  table-light'>10月</td><td class='text-center  table-light'>11月</td><td class='text-center  table-light'>12月</td></tr><tr><td class='text-center'>3,334</td><td class='text-center'>3,374</td><td class='text-center'>3,520</td><td class='text-center'>3,600</td><td class='text-center'>3,034</td><td class='text-center'>2,677</td></tr><tr><td class='text-center table-light' rowSpan='4'>111</br>(合併)</td><td class='text-center table-light''>1月</td><td class='text-center table-light''>2月</td><td class='text-center table-light''>3月</td><td class='text-center table-light''>4月</td><td class='text-center table-light''>5月</td><td class='text-center table-light''>6月</td></tr><tr><td class='text-center'>5,240</td><td class='text-center'>4,121</td><td class='text-center'>5,200</td><td class='text-center'>4,435</td><td class='text-center'>5,229</td><td class='text-center'>5,522</td></tr><tr><td class='text-center  table-light'>7月</td><td class='text-center  table-light'>8月</td><td class='text-center  table-light'>9月</td><td class='text-center  table-light'>10月</td><td class='text-center  table-light'>11月</td><td class='text-center  table-light'>12月</td></tr><tr><td class='text-center'>5,532</td><td class='text-center'>5,757</td><td class='text-center'>5,907</td><td class='text-center'>6,005</td><td class='text-center'>5,955</td><td class='text-center'>5,744</td></tr><tr><td class='text-center table-light' rowSpan='4'>110</br>(合併)</td><td class='text-center table-light''>1月</td><td class='text-center table-light''>2月</td><td class='text-center table-light''>3月</td><td class='text-center table-light''>4月</td><td class='text-center table-light''>5月</td><td class='text-center table-light''>6月</td></tr><tr><td class='text-center'>3,922</td><td class='text-center'>3,068</td><td class='text-center'>3,866</td><td class='text-center'>4,139</td><td class='text-center'>4,099</td><td class='text-center'>4,246</td></tr><tr><td class='text-center  table-light'>7月</td><td class='text-center  table-light'>8月</td><td class='text-center  table-light'>9月</td><td class='text-center  table-light'>10月</td><td class='text-center  table-light'>11月</td><td class='text-center  table-light'>12月</td></tr><tr><td class='text-center'>4,881</td><td class='text-center'>4,725</td><td class='text-center'> 4,508</td><td class='text-center'>5,102</td><td class='text-center'>4,763</td><td class='text-center'>4,908</td></tr><tr><td class='text-center table-light' rowSpan='4'>109</br>(合併)</td><td class='text-center table-light''>1月</td><td class='text-center table-light''>2月</td><td class='text-center table-light''>3月</td><td class='text-center table-light''>4月</td><td class='text-center table-light''>5月</td><td class='text-center table-light''>6月</td></tr><tr><td class='text-center'>2,481</td><td class='text-center'>2,349</td><td class='text-center'>3,087</td><td class='text-center'>2,938</td><td class='text-center'>2,923</td><td class='text-center'>3,244</td></tr><tr><td class='text-center  table-light'>7月</td><td class='text-center  table-light'>8月</td><td class='text-center  table-light'>9月</td><td class='text-center  table-light'>10月</td><td class='text-center  table-light'>11月</td><td class='text-center  table-light'>12月</td></tr><tr><td class='text-center'>3,378</td><td class='text-center'>3,636</td><td class='text-center'>3,492</td><td class='text-center'>3,602</td><td class='text-center'>3,653</td><td class='text-center'>3,731</td></tr><tr><td class='text-center table-light' rowSpan='4'>108</br>(合併)</td><td class='text-center table-light''>1月</td><td class='text-center table-light''>2月</td><td class='text-center table-light''>3月</td><td class='text-center table-light''>4月</td><td class='text-center table-light''>5月</td><td class='text-center table-light''>6月</td></tr><tr><td class='text-center'>2,458</td><td class='text-center'>1,638</td><td class='text-center'> 2,184</td><td class='text-center'>2,340</td><td class='text-center'>2,648</td><td class='text-center'>2,622</td></tr><tr><td class='text-center  table-light'>7月</td><td class='text-center  table-light'>8月</td><td class='text-center  table-light'>9月</td><td class='text-center  table-light'>10月</td><td class='text-center  table-light'>11月</td><td class='text-center  table-light'>12月</td></tr><tr><td class='text-center'>2,776</td><td class='text-center'>2,749</td><td class='text-center'>2,904</td><td class='text-center'>2,964</td><td class='text-center'>2,798</td><td class='text-center'>3,014</td></tr><tr><td class='text-center table-light' rowSpan='4'>107</br>(合併)</td><td class='text-center table-light''>1月</td><td class='text-center table-light''>2月</td><td class='text-center table-light''>3月</td><td class='text-center table-light''>4月</td><td class='text-center table-light''>5月</td><td class='text-center table-light''>6月</td></tr><tr><td class='text-center'>2,264</td><td class='text-center'>1,693</td><td class='text-center'>2,220</td><td class='text-center'>2,199</td><td class='text-center'>2,385</td><td class='text-center'>2,404</td></tr><tr><td class='text-center  table-light'>7月</td><td class='text-center  table-light'>8月</td><td class='text-center  table-light'>9月</td><td class='text-center  table-light'>10月</td><td class='text-center  table-light'>11月</td><td class='text-center  table-light'>12月</td></tr><tr><td class='text-center'>2,598</td><td class='text-center'>2,683</td><td class='text-center'>2,634</td><td class='text-center'>2,771</td><td class='text-center'>2,610</td><td class='text-center'>2,372</td></tr><tr><td class='text-center table-light' rowSpan='4'>106</br>(合併)</td><td class='text-center table-light''>1月</td><td class='text-center table-light''>2月</td><td class='text-center table-light''>3月</td><td class='text-center table-light''>4月</td><td class='text-center table-light''>5月</td><td class='text-center table-light''>6月</td></tr><tr><td class='text-center'>2,060</td><td class='text-center'>1,865</td><td class='text-center'>2,194</td><td class='text-center'>2,119</td><td class='text-center'>2,268</td><td class='text-center'>2,437</td></tr><tr><td class='text-center  table-light'>7月</td><td class='text-center  table-light'>8月</td><td class='text-center  table-light'>9月</td><td class='text-center  table-light'>10月</td><td class='text-center  table-light'>11月</td><td class='text-center  table-light'>12月</td></tr><tr><td class='text-center'>2,305</td><td class='text-center'>2,378</td><td class='text-center'>2,279</td><td class='text-center'>2,305</td><td class='text-center'>2,257</td><td class='text-center'>2,155</td></tr><tr><td class='text-center table-light' rowSpan='4'>105</br>(合併)</td><td class='text-center table-light''>1月</td><td class='text-center table-light''>2月</td><td class='text-center table-light''>3月</td><td class='text-center table-light''>4月</td><td class='text-center table-light''>5月</td><td class='text-center table-light''>6月</td></tr><tr><td class='text-center'>2,785</td><td class='text-center'>2,184</td><td class='text-center'>2,690</td><td class='text-center'>2,453</td><td class='text-center'>2,491</td><td class='text-center'>2,461</td></tr><tr><td class='text-center  table-light'>7月</td><td class='text-center  table-light'>8月</td><td class='text-center  table-light'>9月</td><td class='text-center  table-light'>10月</td><td class='text-center  table-light'>11月</td><td class='text-center  table-light'>12月</td></tr><tr><td class='text-center'>2,462</td><td class='text-center'>2,576</td><td class='text-center'>2,384</td><td class='text-center'>2,082</td><td class='text-center'>2,350</td><td class='text-center'>2,251</td></tr><tr><td class='text-center table-light' rowSpan='4'>104</br>(合併)</td><td class='text-center table-light''>1月</td><td class='text-center table-light''>2月</td><td class='text-center table-light''>3月</td><td class='text-center table-light''>4月</td><td class='text-center table-light''>5月</td><td class='text-center table-light''>6月</td></tr><tr><td class='text-center'> 2,838</td><td class='text-center'>2,221</td><td class='text-center'>2,977</td><td class='text-center'>2,722</td><td class='text-center'>2,547</td><td class='text-center'>2,417</td></tr><tr><td class='text-center  table-light'>7月</td><td class='text-center  table-light'>8月</td><td class='text-center  table-light'>9月</td><td class='text-center  table-light'>10月</td><td class='text-center  table-light'>11月</td><td class='text-center  table-light'>12月</td></tr><tr><td class='text-center'>2,290</td><td class='text-center'>2,317</td><td class='text-center'>2,484</td><td class='text-center'>2,425</td><td class='text-center'> 2,361</td><td class='text-center'>2,304</td></tr><tr><td class='text-center table-light' rowSpan='4'>103</br>(合併)</td><td class='text-center table-light''>1月</td><td class='text-center table-light''>2月</td><td class='text-center table-light''>3月</td><td class='text-center table-light''>4月</td><td class='text-center table-light''>5月</td><td class='text-center table-light''>6月</td></tr><tr><td class='text-center'>2,635</td><td class='text-center'>2,314</td><td class='text-center'>2,896</td><td class='text-center'>3,206</td><td class='text-center'>3,285</td><td class='text-center'>3,034</td></tr><tr><td class='text-center  table-light'>7月</td><td class='text-center  table-light'>8月</td><td class='text-center  table-light'>9月</td><td class='text-center  table-light'>10月</td><td class='text-center  table-light'>11月</td><td class='text-center  table-light'>12月</td></tr><tr><td class='text-center'>3,164</td><td class='text-center'>3,041</td><td class='text-center'>3,046</td><td class='text-center'>3,152</td><td class='text-center'>2,660</td><td class='text-center'>2,535</td></tr><tr><td class='text-center table-light' rowSpan='4'>102</br>(合併)</td><td class='text-center table-light''>1月</td><td class='text-center table-light''>2月</td><td class='text-center table-light''>3月</td><td class='text-center table-light''>4月</td><td class='text-center table-light''>5月</td><td class='text-center table-light''>6月</td></tr><tr><td class='text-center'>2,364</td><td class='text-center'>1,789</td><td class='text-center'>2,390</td><td class='text-center'>2,425</td><td class='text-center'>2,657</td><td class='text-center'>2,688</td></tr><tr><td class='text-center  table-light'>7月</td><td class='text-center  table-light'>8月</td><td class='text-center  table-light'>9月</td><td class='text-center  table-light'>10月</td><td class='text-center  table-light'>11月</td><td class='text-center  table-light'>12月</td></tr><tr><td class='text-center'>2,857</td><td class='text-center'>3,308</td><td class='text-center'>3,101</td><td class='text-center'>3,201</td><td class='text-center'>2,917</td><td class='text-center'>2,655</td></tr><tr><td class='text-center table-light' rowSpan='4'>101</td><td class='text-center table-light''>1月</td><td class='text-center table-light''>2月</td><td class='text-center table-light''>3月</td><td class='text-center table-light''>4月</td><td class='text-center table-light''>5月</td><td class='text-center table-light''>6月</td></tr><tr><td class='text-center'>2,312</td><td class='text-center'>2,162</td><td class='text-center'>2,742</td><td class='text-center'>2,168</td><td class='text-center'>2,511</td><td class='text-center'>2,394</td></tr><tr><td class='text-center  table-light'>7月</td><td class='text-center  table-light'>8月</td><td class='text-center  table-light'>9月</td><td class='text-center  table-light'>10月</td><td class='text-center  table-light'>11月</td><td class='text-center  table-light'>12月</td></tr><tr><td class='text-center'>2,445</td><td class='text-center'>2,451</td><td class='text-center'>2,445</td><td class='text-center'>2,663</td><td class='text-center'>2,353</td><td class='text-center'>2,158</td></tr><tr><td class='text-center table-light' rowSpan='4'>100</td><td class='text-center table-light''>1月</td><td class='text-center table-light''>2月</td><td class='text-center table-light''>3月</td><td class='text-center table-light''>4月</td><td class='text-center table-light''>5月</td><td class='text-center table-light''>6月</td></tr><tr><td class='text-center'>2,855</td><td class='text-center'>2,600</td><td class='text-center'>2,958</td><td class='text-center'>2,949</td><td class='text-center'>3,240</td><td class='text-center'>3,190</td></tr><tr><td class='text-center  table-light'>7月</td><td class='text-center  table-light'>8月</td><td class='text-center  table-light'>9月</td><td class='text-center  table-light'>10月</td><td class='text-center  table-light'>11月</td><td class='text-center  table-light'>12月</td></tr><tr><td class='text-center'>3,429</td><td class='text-center'>3,736</td><td class='text-center'>3,638</td><td class='text-center'>3,378</td><td class='text-center'>3,291</td><td class='text-center'>2,604</td></tr><tr><td class='text-center table-light' rowSpan='4'>99</td><td class='text-center table-light''>1月</td><td class='text-center table-light''>2月</td><td class='text-center table-light''>3月</td><td class='text-center table-light''>4月</td><td class='text-center table-light''>5月</td><td class='text-center table-light''>6月</td></tr><tr><td class='text-center'>2,671</td><td class='text-center'>2,364</td><td class='text-center'>2,998</td><td class='text-center'>3,013</td><td class='text-center'>3,015</td><td class='text-center'>3,016</td></tr><tr><td class='text-center  table-light'>7月</td><td class='text-center  table-light'>8月</td><td class='text-center  table-light'>9月</td><td class='text-center  table-light'>10月</td><td class='text-center  table-light'>11月</td><td class='text-center  table-light'>12月</td></tr><tr><td class='text-center'>3,180</td><td class='text-center'>2,993</td><td class='text-center'>2,979</td><td class='text-center'>3,159</td><td class='text-center'>3,351</td><td class='text-center'>3,070</td></tr><tr><td class='text-center table-light' rowSpan='4'>98</td><td class='text-center table-light''>1月</td><td class='text-center table-light''>2月</td><td class='text-center table-light''>3月</td><td class='text-center table-light''>4月</td><td class='text-center table-light''>5月</td><td class='text-center table-light''>6月</td></tr><tr><td class='text-center'>967</td><td class='text-center'>1,507</td><td class='text-center'>1,967</td><td class='text-center'>2,201</td><td class='text-center'>2,179</td><td class='text-center'>2,334</td></tr><tr><td class='text-center  table-light'>7月</td><td class='text-center  table-light'>8月</td><td class='text-center  table-light'>9月</td><td class='text-center  table-light'>10月</td><td class='text-center  table-light'>11月</td><td class='text-center  table-light'>12月</td></tr><tr><td class='text-center'>2,574</td><td class='text-center'>2,620</td><td class='text-center'>2,702</td><td class='text-center'>2,683</td><td class='text-center'>2,646</td><td class='text-center'>2,696</td></tr><tr><td class='text-center table-light' rowSpan='4'>97</td><td class='text-center table-light''>1月</td><td class='text-center table-light''>2月</td><td class='text-center table-light''>3月</td><td class='text-center table-light''>4月</td><td class='text-center table-light''>5月</td><td class='text-center table-light''>6月</td></tr><tr><td class='text-center'>3,689</td><td class='text-center'>2,542</td><td class='text-center'>2,868</td><td class='text-center'>2,952</td><td class='text-center'>3,301</td><td class='text-center'>3,440</td></tr><tr><td class='text-center  table-light'>7月</td><td class='text-center  table-light'>8月</td><td class='text-center  table-light'>9月</td><td class='text-center  table-light'>10月</td><td class='text-center  table-light'>11月</td><td class='text-center  table-light'>12月</td></tr><tr><td class='text-center'>3,574</td><td class='text-center'>3,501</td><td class='text-center'>3,551</td><td class='text-center'>3,517</td><td class='text-center'>2,469</td><td class='text-center'>1,896</td></tr><tr><td class='text-center table-light' rowSpan='4'>96</td><td class='text-center table-light''>1月</td><td class='text-center table-light''>2月</td><td class='text-center table-light''>3月</td><td class='text-center table-light''>4月</td><td class='text-center table-light''>5月</td><td class='text-center table-light''>6月</td></tr><tr><td class='text-center'>3,216</td><td class='text-center'>2,817</td><td class='text-center'>3,101</td><td class='text-center'>2,625</td><td class='text-center'>2,502</td><td class='text-center'>2,714</td></tr><tr><td class='text-center  table-light'>7月</td><td class='text-center  table-light'>8月</td><td class='text-center  table-light'>9月</td><td class='text-center  table-light'>10月</td><td class='text-center  table-light'>11月</td><td class='text-center  table-light'>12月</td></tr><tr><td class='text-center'>3,121</td><td class='text-center'>3,429</td><td class='text-center'>3,512</td><td class='text-center'>3,713</td><td class='text-center'>3,914</td><td class='text-center'>4,040</td></tr><tbody></table></div>
+</div>
+                    </div>
+                    <div class="tab-pane fade" id="statements" role="tabpanel" aria-labelledby="statements-tab">
+                        <br />
+                        <br />
+                        <h2 align="left" style="color: #FF6600">
+                            <img src="../../images/icon/BD10263_.GIF" />財務報表</h2>
+                        <hr />
+                        <div id="Panel_FinancialReport">
+	
+                            <span id="lbl_FR"><font color="Red"></font></span>
+                        <table class='table'><tr><td><img src='../../images/icon/arrow2.gif'><a target=_blank rel='noopener noreferrer' href='../../images/InvestorRelations/FinancialReport/115Q2.pdf'>115年第二季IFRSs合併財報</a></td><td></td></tr><tr><tr><td><img src='../../images/icon/arrow2.gif'><a target=_blank rel='noopener noreferrer' href='../../images/InvestorRelations/FinancialReport/115Q1.pdf'>115年第一季IFRSs合併財報</a></td><td></td></tr><tr><td colSpan=2><hr/></td></tr><tr><td><img src='../../images/icon/arrow2.gif'><a target=_blank rel='noopener noreferrer' href='../../images/InvestorRelations/FinancialReport/114Q4.pdf'>114年度IFRSs合併財報</a></td><td><img src='../../images/icon/arrow2.gif'><a target=_blank rel='noopener noreferrer' href='../../images/InvestorRelations/FinancialReport/114_Individual.pdf'>114年度IFRSs個體財報</a></td></tr><tr><tr><td><img src='../../images/icon/arrow2.gif'><a target=_blank rel='noopener noreferrer' href='../../images/InvestorRelations/FinancialReport/114Q3.pdf'>114年第三季IFRSs合併財報</a></td><td></td></tr><tr><tr><td><img src='../../images/icon/arrow2.gif'><a target=_blank rel='noopener noreferrer' href='../../images/InvestorRelations/FinancialReport/114Q2.pdf'>114年第二季IFRSs合併財報</a></td><td></td></tr><tr><tr><td><img src='../../images/icon/arrow2.gif'><a target=_blank rel='noopener noreferrer' href='../../images/InvestorRelations/FinancialReport/114Q1.pdf'>114年第一季IFRSs合併財報</a></td><td></td></tr><tr><td colSpan=2><hr/></td></tr><tr><td><img src='../../images/icon/arrow2.gif'><a target=_blank rel='noopener noreferrer' href='../../images/InvestorRelations/FinancialReport/113Q4.pdf'>113年度IFRSs合併財報</a></td><td><img src='../../images/icon/arrow2.gif'><a target=_blank rel='noopener noreferrer' href='../../images/InvestorRelations/FinancialReport/113_Individual.pdf'>113年度IFRSs個體財報</a></td></tr><tr><tr><td><img src='../../images/icon/arrow2.gif'><a target=_blank rel='noopener noreferrer' href='../../images/InvestorRelations/FinancialReport/113Q3.pdf'>113年第三季IFRSs合併財報</a></td><td></td></tr><tr><tr><td><img src='../../images/icon/arrow2.gif'><a target=_blank rel='noopener noreferrer' href='../../images/InvestorRelations/FinancialReport/113Q2.pdf'>113年第二季IFRSs合併財報</a></td><td></td></tr><tr><tr><td><img src='../../images/icon/arrow2.gif'><a target=_blank rel='noopener noreferrer' href='../../images/InvestorRelations/FinancialReport/113Q1.pdf'>113年第一季IFRSs合併財報</a></td><td></td></tr><tr><td colSpan=2><hr/></td></tr><tr><td><img src='../../images/icon/arrow2.gif'><a target=_blank rel='noopener noreferrer' href='../../images/InvestorRelations/FinancialReport/112Q4.pdf'>112年度IFRSs合併財報</a></td><td><img src='../../images/icon/arrow2.gif'><a target=_blank rel='noopener noreferrer' href='../../images/InvestorRelations/FinancialReport/112_Individual.pdf'>112年度IFRSs個體財報</a></td></tr><tr><tr><td><img src='../../images/icon/arrow2.gif'><a target=_blank rel='noopener noreferrer' href='../../images/InvestorRelations/FinancialReport/112Q3.pdf'>112年第三季IFRSs合併財報</a></td><td></td></tr><tr><tr><td><img src='../../images/icon/arrow2.gif'><a target=_blank rel='noopener noreferrer' href='../../images/InvestorRelations/FinancialReport/112Q2.pdf'>112年第二季IFRSs合併財報</a></td><td></td></tr><tr><tr><td><img src='../../images/icon/arrow2.gif'><a target=_blank rel='noopener noreferrer' href='../../images/InvestorRelations/FinancialReport/112Q1.pdf'>112年第一季IFRSs合併財報</a></td><td></td></tr><tr><td colSpan=2><hr/></td></tr><tr><td><img src='../../images/icon/arrow2.gif'><a target=_blank rel='noopener noreferrer' href='../../images/InvestorRelations/FinancialReport/111Q4.pdf'>111年度IFRSs合併財報</a></td><td><img src='../../images/icon/arrow2.gif'><a target=_blank rel='noopener noreferrer' href='../../images/InvestorRelations/FinancialReport/111_Individual.pdf'>111年度IFRSs個體財報</a></td></tr><tr><tr><td><img src='../../images/icon/arrow2.gif'><a target=_blank rel='noopener noreferrer' href='../../images/InvestorRelations/FinancialReport/111Q3.pdf'>111年第三季IFRSs合併財報</a></td><td></td></tr><tr><tr><td><img src='../../images/icon/arrow2.gif'><a target=_blank rel='noopener noreferrer' href='../../images/InvestorRelations/FinancialReport/111Q2.pdf'>111年第二季IFRSs合併財報</a></td><td></td></tr><tr><tr><td><img src='../../images/icon/arrow2.gif'><a target=_blank rel='noopener noreferrer' href='../../images/InvestorRelations/FinancialReport/111Q1.pdf'>111年第一季IFRSs合併財報</a></td><td></td></tr><tr><td colSpan=2><hr/></td></tr><tr><td><img src='../../images/icon/arrow2.gif'><a target=_blank rel='noopener noreferrer' href='../../images/InvestorRelations/FinancialReport/110Q4.pdf'>110年度IFRSs合併財報</a></td><td><img src='../../images/icon/arrow2.gif'><a target=_blank rel='noopener noreferrer' href='../../images/InvestorRelations/FinancialReport/110_Individual.pdf'>110年度IFRSs個體財報</a></td></tr><tr><tr><td><img src='../../images/icon/arrow2.gif'><a target=_blank rel='noopener noreferrer' href='../../images/InvestorRelations/FinancialReport/110Q3.pdf'>110年第三季IFRSs合併財報</a></td><td></td></tr><tr><tr><td><img src='../../images/icon/arrow2.gif'><a target=_blank rel='noopener noreferrer' href='../../images/InvestorRelations/FinancialReport/110Q2.pdf'>110年第二季IFRSs合併財報</a></td><td></td></tr><tr><tr><td><img src='../../images/icon/arrow2.gif'><a target=_blank rel='noopener noreferrer' href='../../images/InvestorRelations/FinancialReport/110Q1.pdf'>110年第一季IFRSs合併財報</a></td><td></td></tr><tr><td colSpan=2><hr/></td></tr><tr><td><img src='../../images/icon/arrow2.gif'><a target=_blank rel='noopener noreferrer' href='../../images/InvestorRelations/FinancialReport/109Q4.pdf'>109年度IFRSs合併財報</a></td><td><img src='../../images/icon/arrow2.gif'><a target=_blank rel='noopener noreferrer' href='../../images/InvestorRelations/FinancialReport/109_Individual.pdf'>109年度IFRSs個體財報</a></td></tr><tr><tr><td><img src='../../images/icon/arrow2.gif'><a target=_blank rel='noopener noreferrer' href='../../images/InvestorRelations/FinancialReport/109Q3.pdf'>109年第三季IFRSs合併財報</a></td><td></td></tr><tr><tr><td><img src='../../images/icon/arrow2.gif'><a target=_blank rel='noopener noreferrer' href='../../images/InvestorRelations/FinancialReport/109Q2.pdf'>109年第二季IFRSs合併財報</a></td><td></td></tr><tr><tr><td><img src='../../images/icon/arrow2.gif'><a target=_blank rel='noopener noreferrer' href='../../images/InvestorRelations/FinancialReport/109Q1.pdf'>109年第一季IFRSs合併財報</a></td><td></td></tr><tr><td colSpan=2><hr/></td></tr><tr><td><img src='../../images/icon/arrow2.gif'><a target=_blank rel='noopener noreferrer' href='../../images/InvestorRelations/FinancialReport/108Q4.pdf'>108年度IFRSs合併財報</a></td><td><img src='../../images/icon/arrow2.gif'><a target=_blank rel='noopener noreferrer' href='../../images/InvestorRelations/FinancialReport/108_Individual.pdf'>108年度IFRSs個體財報</a></td></tr><tr><tr><td><img src='../../images/icon/arrow2.gif'><a target=_blank rel='noopener noreferrer' href='../../images/InvestorRelations/FinancialReport/108Q3.pdf'>108年第三季IFRSs合併財報</a></td><td></td></tr><tr><tr><td><img src='../../images/icon/arrow2.gif'><a target=_blank rel='noopener noreferrer' href='../../images/InvestorRelations/FinancialReport/108Q2.pdf'>108年第二季IFRSs合併財報</a></td><td></td></tr><tr><tr><td><img src='../../images/icon/arrow2.gif'><a target=_blank rel='noopener noreferrer' href='../../images/InvestorRelations/FinancialReport/108Q1.pdf'>108年第一季IFRSs合併財報</a></td><td></td></tr><tr><td colSpan=2><hr/></td></tr><tr><td><img src='../../images/icon/arrow2.gif'><a target=_blank rel='noopener noreferrer' href='../../images/InvestorRelations/FinancialReport/107.pdf'>107年度IFRSs合併財報</a></td><td><img src='../../images/icon/arrow2.gif'><a target=_blank rel='noopener noreferrer' href='../../images/InvestorRelations/FinancialReport/107_Individual.pdf'>107年度IFRSs個體財報</a></td></tr><tr><tr><td><img src='../../images/icon/arrow2.gif'><a target=_blank rel='noopener noreferrer' href='../../images/InvestorRelations/FinancialReport/107Q3.pdf'>107年第三季IFRSs合併財報</a></td><td></td></tr><tr><tr><td><img src='../../images/icon/arrow2.gif'><a target=_blank rel='noopener noreferrer' href='../../images/InvestorRelations/FinancialReport/107Q2.pdf'>107年第二季IFRSs合併財報</a></td><td></td></tr><tr><tr><td><img src='../../images/icon/arrow2.gif'><a target=_blank rel='noopener noreferrer' href='../../images/InvestorRelations/FinancialReport/107Q1.pdf'>107年第一季IFRSs合併財報</a></td><td></td></tr><tr><td colSpan=2><hr/></td></tr><tr><td><img src='../../images/icon/arrow2.gif'><a target=_blank rel='noopener noreferrer' href='../../images/InvestorRelations/FinancialReport/106.pdf'>106年度IFRSs合併財報</a></td><td><img src='../../images/icon/arrow2.gif'><a target=_blank rel='noopener noreferrer' href='../../images/InvestorRelations/FinancialReport/106_Individual.pdf'>106年度IFRSs個體財報</a></td></tr><tr><tr><td><img src='../../images/icon/arrow2.gif'><a target=_blank rel='noopener noreferrer' href='../../images/InvestorRelations/FinancialReport/106Q3.pdf'>106年第三季IFRSs合併財報</a></td><td></td></tr><tr><tr><td><img src='../../images/icon/arrow2.gif'><a target=_blank rel='noopener noreferrer' href='../../images/InvestorRelations/FinancialReport/106Q2.pdf'>106年第二季IFRSs合併財報</a></td><td></td></tr><tr><tr><td><img src='../../images/icon/arrow2.gif'><a target=_blank rel='noopener noreferrer' href='../../images/InvestorRelations/FinancialReport/106Q1.pdf'>106年第一季IFRSs合併財報</a></td><td></td></tr><tr><td colSpan=2><hr/></td></tr><tr><td><img src='../../images/icon/arrow2.gif'><a target=_blank rel='noopener noreferrer' href='../../images/InvestorRelations/FinancialReport/105.pdf'>105年度IFRSs合併財報</a></td><td><img src='../../images/icon/arrow2.gif'><a target=_blank rel='noopener noreferrer' href='../../images/InvestorRelations/FinancialReport/105_Individual.pdf'>105年度IFRSs個體財報</a></td></tr><tr><tr><td><img src='../../images/icon/arrow2.gif'><a target=_blank rel='noopener noreferrer' href='../../images/InvestorRelations/FinancialReport/105Q3.pdf'>105年第三季IFRSs合併財報</a></td><td></td></tr><tr><tr><td><img src='../../images/icon/arrow2.gif'><a target=_blank rel='noopener noreferrer' href='../../images/InvestorRelations/FinancialReport/105Q2.pdf'>105年第二季IFRSs合併財報</a></td><td></td></tr><tr><tr><td><img src='../../images/icon/arrow2.gif'><a target=_blank rel='noopener noreferrer' href='../../images/InvestorRelations/FinancialReport/105Q1.pdf'>105年第一季IFRSs合併財報</a></td><td></td></tr><tr><td colSpan=2><hr/></td></tr><tr><td><img src='../../images/icon/arrow2.gif'><a target=_blank rel='noopener noreferrer' href='../../images/InvestorRelations/FinancialReport/104.pdf'>104年度IFRSs合併財報</a></td><td><img src='../../images/icon/arrow2.gif'><a target=_blank rel='noopener noreferrer' href='../../images/InvestorRelations/FinancialReport/104_Individual.pdf'>104年度IFRSs個體財報</a></td></tr><tr><tr><td><img src='../../images/icon/arrow2.gif'><a target=_blank rel='noopener noreferrer' href='../../images/InvestorRelations/FinancialReport/104Q3.pdf'>104年第三季IFRSs合併財報</a></td><td></td></tr><tr><tr><td><img src='../../images/icon/arrow2.gif'><a target=_blank rel='noopener noreferrer' href='../../images/InvestorRelations/FinancialReport/104Q2.pdf'>104年第二季IFRSs合併財報</a></td><td></td></tr><tr><tr><td><img src='../../images/icon/arrow2.gif'><a target=_blank rel='noopener noreferrer' href='../../images/InvestorRelations/FinancialReport/104Q1.pdf'>104年第一季IFRSs合併財報</a></td><td></td></tr><tr><td colSpan=2><hr/></td></tr><tr><td><img src='../../images/icon/arrow2.gif'><a target=_blank rel='noopener noreferrer' href='../../images/InvestorRelations/FinancialReport/103.pdf'>103年度IFRSs合併財報</a></td><td><img src='../../images/icon/arrow2.gif'><a target=_blank rel='noopener noreferrer' href='../../images/InvestorRelations/FinancialReport/103_Individual.pdf'>103年度IFRSs個體財報</a></td></tr><tr><tr><td><img src='../../images/icon/arrow2.gif'><a target=_blank rel='noopener noreferrer' href='../../images/InvestorRelations/FinancialReport/103Q3.pdf'>103年第三季IFRSs合併財報</a></td><td></td></tr><tr><tr><td><img src='../../images/icon/arrow2.gif'><a target=_blank rel='noopener noreferrer' href='../../images/InvestorRelations/FinancialReport/103Q2.pdf'>103年第二季IFRSs合併財報</a></td><td></td></tr><tr><tr><td><img src='../../images/icon/arrow2.gif'><a target=_blank rel='noopener noreferrer' href='../../images/InvestorRelations/FinancialReport/103Q1.pdf'>103年第一季IFRSs合併財報</a></td><td></td></tr><tr><td colSpan=2><hr/></td></tr><tr><td><img src='../../images/icon/arrow2.gif'><a target=_blank rel='noopener noreferrer' href='../../images/InvestorRelations/FinancialReport/102.pdf'>102年度IFRSs合併財報</a></td><td><img src='../../images/icon/arrow2.gif'><a target=_blank rel='noopener noreferrer' href='../../images/InvestorRelations/FinancialReport/102_Individual.pdf'>102年度IFRSs個體財報</a></td></tr><tr><tr><td><img src='../../images/icon/arrow2.gif'><a target=_blank rel='noopener noreferrer' href='../../images/InvestorRelations/FinancialReport/102Q3.pdf'>102年第三季IFRSs合併財報</a></td><td></td></tr><tr><tr><td><img src='../../images/icon/arrow2.gif'><a target=_blank rel='noopener noreferrer' href='../../images/InvestorRelations/FinancialReport/102Q2.pdf'>102年第二季IFRSs合併財報</a></td><td></td></tr><tr><tr><td><img src='../../images/icon/arrow2.gif'><a target=_blank rel='noopener noreferrer' href='../../images/InvestorRelations/FinancialReport/201301_8046_AI1_20130812_081725.pdf'>102年第一季IFRSs合併財報</a></td><td></td></tr><tr><td colSpan=2><hr/></td></tr><tr><td><img src='../../images/icon/arrow2.gif'><a target=_blank rel='noopener noreferrer' href='../../images/InvestorRelations/FinancialReport/2012Q1~Q4consolidated.pdf'>101年合併財報 </a></td><td><img src='../../images/icon/arrow2.gif'><a target=_blank rel='noopener noreferrer' href='../../images/InvestorRelations/FinancialReport/2012Q1~Q4unconsolidated.pdf'>101年財務報表</a></td></tr><tr><tr><td><img src='../../images/icon/arrow2.gif'><a target=_blank rel='noopener noreferrer' href='../../images/InvestorRelations/FinancialReport/201203_Q1~Q3consolidated.pdf'>101年前三季合併財報 </a></td><td><img src='../../images/icon/arrow2.gif'><a target=_blank rel='noopener noreferrer' href='../../images/InvestorRelations/FinancialReport/201203_Q1~Q3unconsolidated.pdf'>101年前三季財報 </a></td></tr><tr><tr><td><img src='../../images/icon/arrow2.gif'><a target=_blank rel='noopener noreferrer' href='../../images/InvestorRelations/FinancialReport/201202_8046_A02_20121018_090743.pdf'>101年合併半年報</a></td><td><img src='../../images/icon/arrow2.gif'><a target=_blank rel='noopener noreferrer' href='../../images/InvestorRelations/FinancialReport/201202_8046_A01_20121018_090731.pdf'>101年半年報</a></td></tr><tr><tr><td><img src='../../images/icon/arrow2.gif'><a target=_blank rel='noopener noreferrer' href='../../images/InvestorRelations/FinancialReport/201201_8046_A02_20121018_085030.pdf'>101年第一季合併財報</a></td><td><img src='../../images/icon/arrow2.gif'><a target=_blank rel='noopener noreferrer' href='../../images/InvestorRelations/FinancialReport/201201_8046_A01_20121018_085001.pdf'>101年第一季財報</a></td></tr><tr><td colSpan=2><hr/></td></tr><tr><td><img src='../../images/icon/arrow2.gif'><a target=_blank rel='noopener noreferrer' href='../../images/InvestorRelations/FinancialReport/2011048046consolidated.pdf'>一百年合併財報 </a></td><td><img src='../../images/icon/arrow2.gif'><a target=_blank rel='noopener noreferrer' href='../../images/InvestorRelations/FinancialReport/2011048046unconsolidated.pdf'>一百年財務報表</a></td></tr><tr><tr><td><img src='../../images/icon/arrow2.gif'><a target=_blank rel='noopener noreferrer' href='../../images/InvestorRelations/FinancialReport/201103_8046_A02_20111028_171214.pdf'>一百年前三季合併財報 </a></td><td><img src='../../images/icon/arrow2.gif'><a target=_blank rel='noopener noreferrer' href='../../images/InvestorRelations/FinancialReport/201103_8046_A01_20111028_170429.pdf'>一百年前三季財報 </a></td></tr><tr><tr><td><img src='../../images/icon/arrow2.gif'><a target=_blank rel='noopener noreferrer' href='../../images/InvestorRelations/FinancialReport/201102_8046_A02_20110901_143109.pdf'>一百年合併半年報 </a></td><td><img src='../../images/icon/arrow2.gif'><a target=_blank rel='noopener noreferrer' href='../../images/InvestorRelations/FinancialReport/201102_8046_A01_20110901_142943.pdf'>一百年半年報</a></td></tr><tr><tr><td><img src='../../images/icon/arrow2.gif'><a target=_blank rel='noopener noreferrer' href='../../images/InvestorRelations/FinancialReport/1Q11a.pdf'>一百年第一季合併財報</a></td><td><img src='../../images/icon/arrow2.gif'><a target=_blank rel='noopener noreferrer' href='../../images/InvestorRelations/FinancialReport/1Q11b.pdf'>一百年第一季財報
+</a></td></tr><tr><td colSpan=2><hr/></td></tr><tr><td><img src='../../images/icon/arrow2.gif'><a target=_blank rel='noopener noreferrer' href='../../images/InvestorRelations/FinancialReport/2010a.pdf'>九十九年合併財報</a></td><td><img src='../../images/icon/arrow2.gif'><a target=_blank rel='noopener noreferrer' href='../../images/InvestorRelations/FinancialReport/2010b.pdf'>九十九年財務報表</a></td></tr><tr><tr><td><img src='../../images/icon/arrow2.gif'><a target=_blank rel='noopener noreferrer' href='../../images/InvestorRelations/FinancialReport/3Q2010a.pdf'>九十九年前三季合併財報</a></td><td><img src='../../images/icon/arrow2.gif'><a target=_blank rel='noopener noreferrer' href='../../images/InvestorRelations/FinancialReport/3Q2010b.pdf'>九十九年前三季財報</a></td></tr><tr><tr><td><img src='../../images/icon/arrow2.gif'><a target=_blank rel='noopener noreferrer' href='../../images/InvestorRelations/FinancialReport/2010H1N.pdf'>九十九年合併半年報</a></td><td><img src='../../images/icon/arrow2.gif'><a target=_blank rel='noopener noreferrer' href='../../images/InvestorRelations/FinancialReport/2010H1NM.pdf'>九十九年半年報</a></td></tr><tr><tr><td><img src='../../images/icon/arrow2.gif'><a target=_blank rel='noopener noreferrer' href='../../images/InvestorRelations/FinancialReport/201001_8046_A02_20100503_175652.pdf'>九十九年第一季合併財報</a></td><td><img src='../../images/icon/arrow2.gif'><a target=_blank rel='noopener noreferrer' href='../../images/InvestorRelations/FinancialReport/201001_8046_A01_20100430_154346.pdf'>九十九年第一季財報</a></td></tr><tr><td colSpan=2><hr/></td></tr><tr><td><img src='../../images/icon/arrow2.gif'><a target=_blank rel='noopener noreferrer' href='../../images/InvestorRelations/FinancialReport/200904_8046_A02_20100430_154619.pdf'>九十八年合併財報</a></td><td><img src='../../images/icon/arrow2.gif'><a target=_blank rel='noopener noreferrer' href='../../images/InvestorRelations/FinancialReport/200904_8046_A01_20100430_154644.pdf'>九十八年財務報表</a></td></tr><tr><tr><td><img src='../../images/icon/arrow2.gif'><a target=_blank rel='noopener noreferrer' href='../../images/InvestorRelations/FinancialReport/98Q3a.pdf'>九十八年前三季合併財報</a></td><td><img src='../../images/icon/arrow2.gif'><a target=_blank rel='noopener noreferrer' href='../../images/InvestorRelations/FinancialReport/98Q3b.pdf'>九十八年前三季財報</a></td></tr><tr><tr><td><img src='../../images/icon/arrow2.gif'><a target=_blank rel='noopener noreferrer' href='../../images/InvestorRelations/FinancialReport/1H09.pdf'>九十八年合併半年報</a></td><td><img src='../../images/icon/arrow2.gif'><a target=_blank rel='noopener noreferrer' href='../../images/InvestorRelations/FinancialReport/1H09b.pdf'>九十八年半年報</a></td></tr><tr><tr><td><img src='../../images/icon/arrow2.gif'><a target=_blank rel='noopener noreferrer' href='../../images/InvestorRelations/FinancialReport/1Q09.pdf'>九十八年第一季合併財報</a></td><td><img src='../../images/icon/arrow2.gif'><a target=_blank rel='noopener noreferrer' href='../../images/InvestorRelations/FinancialReport/1Q09b.pdf'>九十八年第一季財報</a></td></tr><tr><td colSpan=2><hr/></td></tr><tr><td><img src='../../images/icon/arrow2.gif'><a target=_blank rel='noopener noreferrer' href='../../images/InvestorRelations/FinancialReport/FY08-2.pdf'>九十七年合併財報</a></td><td><img src='../../images/icon/arrow2.gif'><a target=_blank rel='noopener noreferrer' href='../../images/InvestorRelations/FinancialReport/FY08-1.pdf'>九十七年財務報表</a></td></tr><tr><tr><td><img src='../../images/icon/arrow2.gif'><a target=_blank rel='noopener noreferrer' href='../../images/InvestorRelations/FinancialReport/3Q08-2.pdf'>九十七年前三季合併財報</a></td><td><img src='../../images/icon/arrow2.gif'><a target=_blank rel='noopener noreferrer' href='../../images/InvestorRelations/FinancialReport/3Q08-1.pdf'>九十七年前三季財報</a></td></tr><tr><tr><td><img src='../../images/icon/arrow2.gif'><a target=_blank rel='noopener noreferrer' href='../../images/InvestorRelations/FinancialReport/2Q08-2.pdf'>九十七年合併半年報</a></td><td><img src='../../images/icon/arrow2.gif'><a target=_blank rel='noopener noreferrer' href='../../images/InvestorRelations/FinancialReport/2Q08-1.pdf'>九十七年半年報</a></td></tr><tr><tr><td><img src='../../images/icon/arrow2.gif'><a target=_blank rel='noopener noreferrer' href='../../images/InvestorRelations/FinancialReport/1Q08-2.pdf'>九十七年第一季合併財報</a></td><td><img src='../../images/icon/arrow2.gif'><a target=_blank rel='noopener noreferrer' href='../../images/InvestorRelations/FinancialReport/1Q08-1.pdf'>九十七年第一季財報</a></td></tr><tr><td colSpan=2><hr/></td></tr><tr><td><img src='../../images/icon/arrow2.gif'><a target=_blank rel='noopener noreferrer' href='../../images/InvestorRelations/FinancialReport/2007a.pdf'>九十六年合併財報</a></td><td><img src='../../images/icon/arrow2.gif'><a target=_blank rel='noopener noreferrer' href='../../images/InvestorRelations/FinancialReport/2007b.pdf'>九十六年財務報表</a></td></tr><tr><tr><td></td><td><img src='../../images/icon/arrow2.gif'><a target=_blank rel='noopener noreferrer' href='../../images/InvestorRelations/FinancialReport/3Q07b.pdf'>九十六年前三季財報</a></td></tr><tr><tr><td><img src='../../images/icon/arrow2.gif'><a target=_blank rel='noopener noreferrer' href='../../images/InvestorRelations/FinancialReport/2Q07a.pdf'>九十六年合併半年報</a></td><td><img src='../../images/icon/arrow2.gif'><a target=_blank rel='noopener noreferrer' href='../../images/InvestorRelations/FinancialReport/2Q07b.pdf'>九十六年半年報</a></td></tr><tr><tr><td></td><td><img src='../../images/icon/arrow2.gif'><a target=_blank rel='noopener noreferrer' href='../../images/InvestorRelations/FinancialReport/1Q07b.pdf'>九十六年第一季財報</a></td></tr><tr></table>
+</div>
+                        <br />
+                        <br />
+                        <br />
+                    </div>
+                    <div class="tab-pane fade" id="Conference" role="tabpanel" aria-labelledby="Conference-tab">
+                        <br />
+                        <br />
+                        <h2 align="left" style="color: #FF6600">
+                            <img src="../../images/icon/BD10263_.GIF" />法人說明會</h2>
+                        <hr />
+                        <div id="Panel_InvestorEvent">
+	
+                            <span id="lbl_IE"><font color="Red"></font></span>
+                        <table class='table table-bordered'><thead><tr class='table-secondary'><th scope='col' class='text-center'>參與法說會訊息</td><th scope='col' class='text-center'>地點</td><th scope='col' class='text-center'>日期</td><th scope='col' class='text-center'>簡報下載</td><th scope='col' class='text-center'>影片</td></tr></thead><tr><td class='text-center'>台新金證券2026年第三季投資論壇</td><td class='text-center'>台北晶華酒店</td><td class='text-center'>2026/08/27</td><td class='text-center'><a target='_blank' rel='noopener noreferrer' href='../../images/InvestorRelations/FinancialReport/NYPCBCH20260506.pdf'>下載</a></td><td class='text-center'></td></tr><tr><td class='text-center'>永豐金證券2026年第二季投資論壇</td><td class='text-center'>台北寒舍艾美酒店</td><td class='text-center'>2026/06/12</td><td class='text-center'><a target='_blank' rel='noopener noreferrer' href='../../images/InvestorRelations/FinancialReport/NYPCBCH20260612.pdf'>下載</a></td><td class='text-center'><a target='_blank' rel='noopener noreferrer' href='https://www.youtube.com/watch?v=kzWc1gGeZTI'>影片連結</a></td></tr><tr><td class='text-center'>群益證券2026 第一季投資論壇</td><td class='text-center'>台北茹曦酒店</td><td class='text-center'>2026/03/17</td><td class='text-center'><a target='_blank' rel='noopener noreferrer' href='../../images/InvestorRelations/FinancialReport/NYPCBCH20260316.pdf'>下載</a></td><td class='text-center'><a target='_blank' rel='noopener noreferrer' href='https://www.youtube.com/watch?v=kaxvrmlz-e0'>影片連結</a></td></tr><tr><td class='text-center'>富邦證券企業日</td><td class='text-center'>台北君悅酒店</td><td class='text-center'>2025/11/28</td><td class='text-center'><a target='_blank' rel='noopener noreferrer' href='../../images/InvestorRelations/FinancialReport/NYPCBCH20251022.pdf'>下載</a></td><td class='text-center'></td></tr><tr><td class='text-center'>國泰證券2025年第三季投資論壇</td><td class='text-center'>台北文華東方酒店</td><td class='text-center'>2025/09/04</td><td class='text-center'><a target='_blank' rel='noopener noreferrer' href='../../images/InvestorRelations/FinancialReport/NYPCBCH20250807.pdf'>下載</a></td><td class='text-center'></td></tr><tr><td class='text-center'>永豐金證券2025年第二季投資論壇</td><td class='text-center'>台北晶華酒店</td><td class='text-center'>2025/06/05</td><td class='text-center'><a target='_blank' rel='noopener noreferrer' href='../../images/InvestorRelations/FinancialReport/NYPCBCH20250505.pdf'>下載</a></td><td class='text-center'><a target='_blank' rel='noopener noreferrer' href='https://www.youtube.com/watch?v=meX9H2uzJQQ'>影片連結</a></td></tr><tr><td class='text-center'>國泰證券2025年第一季投資論壇</td><td class='text-center'>台北文華東方酒店</td><td class='text-center'>2025/03/12</td><td class='text-center'><a target='_blank' rel='noopener noreferrer' href='../../images/InvestorRelations/FinancialReport/NYPCBCH20250219.pdf'>下載</a></td><td class='text-center'><a target='_blank' rel='noopener noreferrer' href='https://www.youtube.com/watch?v=cKZ8p0JD0-E'>影片連結</a></td></tr><tr><td class='text-center'>南亞電路板公司法人說明會</td><td class='text-center'>康和證券</td><td class='text-center'>2024/12/23</td><td class='text-center'><a target='_blank' rel='noopener noreferrer' href='../../images/InvestorRelations/FinancialReport/NYPCBCH20241203.pdf'>下載</a></td><td class='text-center'><a target='_blank' rel='noopener noreferrer' href='https://www.youtube.com/watch?v=1dQrWIhnvL8'>影片連結</a></td></tr><tr><td class='text-center'>富邦證券企業日</td><td class='text-center'>台北君悅酒店</td><td class='text-center'>2024/08/22</td><td class='text-center'><a target='_blank' rel='noopener noreferrer' href='../../images/InvestorRelations/FinancialReport/NYPCBCH20240822.pdf'>下載</a></td><td class='text-center'></td></tr><tr><td class='text-center'>南亞電路板公司法人說明會</td><td class='text-center'>康和證券</td><td class='text-center'>2024/05/28</td><td class='text-center'><a target='_blank' rel='noopener noreferrer' href='../../images/InvestorRelations/FinancialReport/NYPCBCH20240423.pdf'>下載</a></td><td class='text-center'><a target='_blank' rel='noopener noreferrer' href='https://www.youtube.com/watch?v=DheSReB5JJo'>影片連結</a></td></tr><tr><td class='text-center'>永豐金證券2024年第一季產業投資論壇</td><td class='text-center'>台北晶華酒店</td><td class='text-center'>2024/03/06</td><td class='text-center'><a target='_blank' rel='noopener noreferrer' href='../../images/InvestorRelations/FinancialReport/NYPCBCH20240111.pdf'>下載</a></td><td class='text-center'></td></tr><tr><td class='text-center'>UBS Taiwan SMID公司日</td><td class='text-center'>國泰金融中心</td><td class='text-center'>2023/11/16</td><td class='text-center'><a target='_blank' rel='noopener noreferrer' href='../../images/InvestorRelations/FinancialReport/NYPCBCH20231023.pdf'>下載</a></td><td class='text-center'></td></tr><tr><td class='text-center'>富邦證券公司日</td><td class='text-center'>犇亞會議中心</td><td class='text-center'>2023/08/31</td><td class='text-center'><a target='_blank' rel='noopener noreferrer' href='../../images/InvestorRelations/FinancialReport/NYPCBCH20230719.pdf'>下載</a></td><td class='text-center'></td></tr><tr><td class='text-center'>南亞電路板公司法人說明會</td><td class='text-center'>康和證券</td><td class='text-center'>2023/05/23</td><td class='text-center'><a target='_blank' rel='noopener noreferrer' href='../../images/InvestorRelations/FinancialReport/NYPCB CH 20230511.pdf'>下載</a></td><td class='text-center'><a target='_blank' rel='noopener noreferrer' href='https://www.youtube.com/watch?v=aCARU8zf5h0'>影片連結</a></td></tr><tr><td class='text-center'>國泰證券2023年第一季產業論壇</td><td class='text-center'>台北茹曦酒店</td><td class='text-center'>2023/03/07</td><td class='text-center'><a target='_blank' rel='noopener noreferrer' href='../../images/InvestorRelations/FinancialReport/NYPCB CH 20230306.pdf'>下載</a></td><td class='text-center'></td></tr><tr><td class='text-center'>南亞電路板公司法人說明會</td><td class='text-center'>康和證券</td><td class='text-center'>2022/11/10</td><td class='text-center'><a target='_blank' rel='noopener noreferrer' href='../../images/InvestorRelations/FinancialReport/NYPCB CH 20221108.pdf'>下載</a></td><td class='text-center'></td></tr><tr><td class='text-center'>永豐金證券2022年第三季投資論壇</td><td class='text-center'>線上會議</td><td class='text-center'>2022/09/06</td><td class='text-center'><a target='_blank' rel='noopener noreferrer' href='../../images/InvestorRelations/FinancialReport/NYPCB CH 20220902.pdf'>下載</a></td><td class='text-center'></td></tr><tr><td class='text-center'>南亞電路板公司線上法人說明會</td><td class='text-center'>線上會議</td><td class='text-center'>2022/08/09</td><td class='text-center'><a target='_blank' rel='noopener noreferrer' href='../../images/InvestorRelations/FinancialReport/NYPCB CH 20220808.pdf'>下載</a></td><td class='text-center'></td></tr><tr><td class='text-center'>南亞電路板公司法人說明會</td><td class='text-center'>康和證券</td><td class='text-center'>2022/03/03</td><td class='text-center'><a target='_blank' rel='noopener noreferrer' href='../../images/InvestorRelations/FinancialReport/NYPCB CH 20220302.pdf'>下載</a></td><td class='text-center'></td></tr><tr><td class='text-center'>南亞電路板公司線上法人說明會</td><td class='text-center'>線上會議</td><td class='text-center'>2022/01/26</td><td class='text-center'><a target='_blank' rel='noopener noreferrer' href='../../images/InvestorRelations/FinancialReport/NYPCB CH 20220125.pdf'>下載</a></td><td class='text-center'></td></tr><tr><td class='text-center'>南亞電路板公司法人說明會</td><td class='text-center'>康和證券</td><td class='text-center'>2021/11/11</td><td class='text-center'><a target='_blank' rel='noopener noreferrer' href='../../images/InvestorRelations/FinancialReport/NYPCB CH 20211110.pdf'>下載</a></td><td class='text-center'></td></tr><tr><td class='text-center'>南亞電路板公司線上法人說明會</td><td class='text-center'>線上會議</td><td class='text-center'>2021/10/06</td><td class='text-center'><a target='_blank' rel='noopener noreferrer' href='../../images/InvestorRelations/FinancialReport/NYPCB CH 20211006.pdf'>下載</a></td><td class='text-center'></td></tr><tr><td class='text-center'>南亞電路板公司線上法人說明會</td><td class='text-center'>線上會議</td><td class='text-center'>2021/08/12</td><td class='text-center'><a target='_blank' rel='noopener noreferrer' href='../../images/InvestorRelations/FinancialReport/NYPCB CH 20210812.pdf'>下載</a></td><td class='text-center'></td></tr><tr><td class='text-center'>南亞電路板公司線上法人說明會</td><td class='text-center'>線上會議</td><td class='text-center'>2021/07/06</td><td class='text-center'><a target='_blank' rel='noopener noreferrer' href='../../images/InvestorRelations/FinancialReport/NYPCB CH 20210705.pdf'>下載</a></td><td class='text-center'></td></tr><tr><td class='text-center'>南亞電路板公司法人說明會</td><td class='text-center'>康和證券</td><td class='text-center'>2021/03/04</td><td class='text-center'><a target='_blank' rel='noopener noreferrer' href='../../images/InvestorRelations/FinancialReport/NYPCB CH 20210303.pdf'>下載</a></td><td class='text-center'></td></tr><tr><td class='text-center'>南亞電路板公司法人說明會</td><td class='text-center'>康和證券</td><td class='text-center'>2020/08/20</td><td class='text-center'><a target='_blank' rel='noopener noreferrer' href='../../images/InvestorRelations/FinancialReport/NYPCB CH 20200820.pdf'>下載</a></td><td class='text-center'></td></tr><tr><td class='text-center'>南亞電路板公司電話法人說明會</td><td class='text-center'>電話會議</td><td class='text-center'>2020/03/25</td><td class='text-center'><a target='_blank' rel='noopener noreferrer' href='../../images/InvestorRelations/FinancialReport/NYPCB CH 20200325.pdf'>下載</a></td><td class='text-center'></td></tr><tr><td class='text-center'>南亞電路板公司法人說明會</td><td class='text-center'>福邦證券</td><td class='text-center'>2019/12/04</td><td class='text-center'><a target='_blank' rel='noopener noreferrer' href='../../images/InvestorRelations/FinancialReport/NYPCB CH 20191204.pdf'>下載</a></td><td class='text-center'></td></tr><tr><td class='text-center'>南亞電路板公司法人說明會</td><td class='text-center'>福邦證券</td><td class='text-center'>2019/03/28</td><td class='text-center'><a target='_blank' rel='noopener noreferrer' href='../../images/InvestorRelations/FinancialReport/NYPCB_C20190328.pdf'>下載</a></td><td class='text-center'><a target='_blank' rel='noopener noreferrer' href='../../images/InvestorRelations/FinancialReport/InstitutionalInvestorsConference_20190328.mp4'>下載</a></td></tr><tr><td class='text-center'>南亞電路板公司法人說明會</td><td class='text-center'>福邦證券</td><td class='text-center'>2018/11/23</td><td class='text-center'><a target='_blank' rel='noopener noreferrer' href='../../images/InvestorRelations/FinancialReport/NYPCB_C20181123.pdf'>下載</a></td><td class='text-center'></td></tr><tr><td class='text-center'>南亞電路板公司法人說明會</td><td class='text-center'>福邦證券</td><td class='text-center'>2016/04/20</td><td class='text-center'><a target='_blank' rel='noopener noreferrer' href='../../images/InvestorRelations/FinancialReport/NYPCB_C20180420.pdf'>下載</a></td><td class='text-center'></td></tr><tr><td class='text-center'>國票綜合證券投資論壇</td><td class='text-center'>台北晶華酒店</td><td class='text-center'>2015/03/25</td><td class='text-center'><a target='_blank' rel='noopener noreferrer' href='../../images/InvestorRelations/FinancialReport/804620150323M001.pdf'>下載</a></td><td class='text-center'></td></tr><tr><td class='text-center'>台灣凱基證券2011亞洲投資說明會</td><td class='text-center'>新加坡、香港</td><td class='text-center'>2011/09/05~09/08 </td><td class='text-center'><a target='_blank' rel='noopener noreferrer' href='../../images/InvestorRelations/FinancialReport/NYPCB_20110819.pdf'>下載</a></td><td class='text-center'></td></tr><tr><td class='text-center'>港商麥格里證券2010亞洲投資論壇
+</td><td class='text-center'>新加坡、香港
+</td><td class='text-center'>2010/08/24~08/27
+</td><td class='text-center'><a target='_blank' rel='noopener noreferrer' href='../../images/InvestorRelations/FinancialReport/NYPCB-Macquarie.pdf'>下載</a></td><td class='text-center'></td></tr><tr><td class='text-center'>元大證券2010兩岸投資論壇
+</td><td class='text-center'>香港、上海</td><td class='text-center'>2010/01/06~01/07</td><td class='text-center'><a target='_blank' rel='noopener noreferrer' href='../../images/InvestorRelations/FinancialReport/NYPCB.pdf'>下載</a></td><td class='text-center'></td></tr><tr><td class='text-center'>港商里昂證券2010投資論壇</td><td class='text-center'>新加坡、香港</td><td class='text-center'>2010/03/11~03/12</td><td class='text-center'><a target='_blank' rel='noopener noreferrer' href='../../images/InvestorRelations/FinancialReport/NYPCB-CLSA.pdf'>下載</a></td><td class='text-center'></td></tr></table>
+</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- footer content -->
+            <footer class="row">
+                <div class="col-lg-12" id="includedFooter">
+                    <!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <title>footer</title>
+</head>
+<body>
+    <br />
+    <br />
+    <br />
+    <hr />
+    <div class="text-right">網站更新日期 2026/9/1</div>
+    <hr size="3" color="#1E88A8" />
+    <div class="back-top hide" title="回頂部" id="back-top"></div>
+    <!-- footer -->
+    <footer class="row">
+        <!-- footer content -->
+        <div class="col-lg-12" style="background-color: #555252;">
+            <div class="container">
+                <div class="row">
+                    <!-- 關於南電 -->
+                    <div class="col-lg-2 col-md-4 d-none d-md-block text-white">
+                        <h4 class="text-white">關於南電</h4>
+                        <ul class="list-unstyled">
+                            <li>><a class="text-white" href="/nypcb/chinese/AboutNanYaPCB/CompanyProfile/Vision">公司資訊</a></li>
+                            <li>><a class="text-white" href="/nypcb/chinese/AboutNanYaPCB/QualityPolicy/Awards">獲獎與認證</a></li>
+                            <li>><a class="text-white" href="/nypcb/chinese/AboutNanYaPCB/Locations/Location">廠房位置</a></li>
+                        </ul>
+                    </div>
+                    <!-- 產品介紹與應用 -->
+                    <div class="col-lg-2 col-md-4 d-none d-md-block text-white">
+                        <h4 class="text-white">產品介紹</h4>
+                        <ul class="list-unstyled">
+                            <li>><a class="text-white" href="/nypcb/chinese/Product/PCBIntroduction">印刷電路板</a></li>
+                            <li>><a class="text-white" href="/nypcb/chinese/Product/ICIntroduction">IC載板</a></li>
+                        </ul>
+                    </div>
+                    <!-- 投資人關係 -->
+                    <div class="col-lg-2 col-md-4 d-none d-md-block text-white">
+                        <h4 class="text-white">投資人關係</h4>
+                        <ul class="list-unstyled">
+                            <li>><a class="text-white" href="/nypcb/chinese/InvestorRelations/FinancialReports">財務資訊</a></li>
+                            <li>><a class="text-white" href="/nypcb/chinese/InvestorRelations/meeting">股東服務</a></li>
+                            <li>><a class="text-white" href="/nypcb/chinese/InvestorRelations/StockStructure">股東結構</a></li>
+                        </ul>
+                    </div>
+                    <!-- 永續發展 -->
+                    <div class="col-lg-2 col-md-4 d-none d-md-block text-white">
+                        <h4 class="text-white">永續發展</h4>
+                        <ul class="list-unstyled">
+                            <li>><a class="text-white" href="/nypcb/chinese/SocialResponsibility/CSRPolicy">永續發展承諾</a></li>
+                            <li>><a class="text-white" href="/nypcb/chinese/SocialResponsibility/EPPolicy">環境保護</a></li>
+                            <li>><a class="text-white" href="/nypcb/chinese/SocialResponsibility/CSRReport">歷年報告書</a></li>
+                        </ul>
+                    </div>
+                    <!-- 技術專區 -->
+                    <div class="col-lg-2 col-md-4 d-none d-md-block text-white">
+                        <h4 class="text-white">技術專區</h4>
+                        <ul class="list-unstyled">
+                            <li>><a class="text-white" href="/nypcb/chinese/Technology/StandardPCBRoadmap">PCB</a></li>
+                            <li>><a class="text-white" href="/nypcb/chinese/Technology/ABFSRoadmap">IC Substrate </a></li>
+                        </ul>
+                    </div>
+                    <!-- 人力資源 -->
+                    <div class="col-lg-2 col-md-4 d-none d-md-block text-white">
+                        <h4 class="text-white">人力資源</h4>
+                        <ul class="list-unstyled">
+                            <li>><a class="text-white" href="/nypcb/chinese/Employment/Training">訓練發展</a></li>
+                            <li>><a class="text-white" href="/nypcb/chinese/Employment/HotJobs">職缺招募</a></li>
+                        </ul>
+                    </div>
+                    <div class="col-lg-2 col-sm-12 d-lg-none d-md-none d-sm-inline text-white">
+                        <h4 class="text-white">熱門連結</h4>
+                        <ul class="list-unstyled">
+                            <li>><a class="text-white" href="/nypcb/chinese/AboutNanYaPCB/CompanyProfile/Vision">公司資訊</a></li>
+                            <li>><a class="text-white" href="/nypcb/chinese/SocialResponsibility/CSRReport">歷年報告書</a></li>
+                            <li>><a class="text-white" href="/nypcb/chinese/Employment/HotJobs">職缺招募</a></li>
+                            <li>><a class="text-white" href="/nypcb/chinese/InvestorRelations/Financials/FinancialReports">財務資訊</a></li>
+                        </ul>
+                    </div>
+                    <!--<div class="col-lg-3 col-sm-6 text-white">
+                        <form class="form-inline">
+                            <input class="form-control my-2 my-sm-0" type="search" placeholder="Search" aria-label="Search">
+                            <button class="btn btn-outline-success my-2 my-sm-0" type="submit">Search</button>
+                        </form>
+                    </div>-->
+                </div>
+            </div>
+        </div>
+        <!-- copyright -->
+        <div class="col-lg-12 py-4">
+            <div class="container">
+                <div class="row">
+                    <div class="col-sm-6 text-sm-left text-center">
+                        <p class="mb-0">
+                            地址：338  桃園市蘆竹區南崁路一段338號    電話：+886-3-3223751<br />
+                            Copyright &copy; Nan Ya PCB Co., Ltd. All right reserved.<br />
+                            <a href="https://www.nanyapcb.com.tw/eWIPCustomerWeb" target="_blank" rel="noopener noreferrer">WIP Status</a>
+                        </p>
+                    </div>
+                    <div class="col-sm-6 text-center text-sm-right">
+                        <!-- 第一列：選項橫向排列 -->
+                        <ul class="list-inline mb-2">
+                            <li class="list-inline-item">
+                                <a href="/nypcb/chinese/Contact/ContactUs">聯絡我們</a>
+                            </li>
+                            <li class="list-inline-item">|</li>
+                            <li class="list-inline-item">
+                                <a href="/nypcb/chinese/Footer/TermsofUse">網站使用條款</a>
+                            </li>
+                            <li class="list-inline-item">|</li>
+                            <li class="list-inline-item">
+                                <a href="/nypcb/chinese/Footer/Privacy">隱私權保護政策</a>
+                            </li>
+                            <li class="list-inline-item">|</li>
+                            <li class="list-inline-item">
+                                <a href="/nypcb/chinese/Footer/InformationSecurityPolicy">資訊安全政策</a>
+                            </li>
+                        </ul>
+
+                        <!-- 第二列：語言切換（含圖片） -->
+                        <div class="dropdown">
+                            <a href="#" role="button" class="dropdown-toggle" data-toggle="dropdown" aria-expanded="false">
+                                繁體中文
+                                <img src="/nypcb/images/icon/globe2.svg" alt="Language Icon">
+                            </a>
+                            <div class="dropdown-menu dropdown-menu-right">
+                                <a href="/nypcb/english/index" class="dropdown-item">English</a>
+                                <a href="/nypcb/chinese/index" class="dropdown-item">繁體中文</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
+                </div>
+            </footer>
+        </div>
+    </form>
+</body>
+</html>

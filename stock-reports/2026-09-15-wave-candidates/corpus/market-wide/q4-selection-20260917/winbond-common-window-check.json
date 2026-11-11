@@ -1,0 +1,24 @@
+{
+  "status": "arithmetic_and_source_hash_pass_not_economic_validation",
+  "scenarios": [
+    {
+      "scenario": "base",
+      "quarter_count": 4,
+      "price": 241.4078164421842,
+      "gap_pct": 51.35286297315624
+    },
+    {
+      "scenario": "joint_adverse",
+      "quarter_count": 4,
+      "price": 115.40048643217433,
+      "gap_pct": -27.648597848166567
+    },
+    {
+      "scenario": "upside",
+      "quarter_count": 4,
+      "price": 344.6322589014972,
+      "gap_pct": 116.0703817564246
+    }
+  ],
+  "source_hash_count": 6
+}

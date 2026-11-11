@@ -1,0 +1,9 @@
+{
+  "deterministic_rebuild": true,
+  "hashes": {
+    "market-refresh.json": "ea35a2f40db15ea1b37f894a170ff4990af4b12924bb74f17bd2b68c0ea3cfcb",
+    "market-refresh.md": "1b0fcff846af94f4d94bcc2b1905c0c15452b14f4a71a05ba3eff55f5993d6ec"
+  },
+  "weekday_errors": [],
+  "verification_scope": "Local frozen raw rebuild; official endpoint/flow/TDCC assertions run in build-market.py; no UI or deployment check."
+}

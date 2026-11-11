@@ -1,0 +1,54 @@
+{
+  "findings": [
+    {
+      "code": "2344",
+      "existing_rows_match": true,
+      "new_rows": [
+        {
+          "date": "20260821",
+          "stock_id": "2344",
+          "level": 16,
+          "label": "差異數調整（說明4）",
+          "holders": null,
+          "shares": -60000,
+          "percent": -0.0,
+          "is_adjustment": true
+        }
+      ]
+    },
+    {
+      "code": "6274",
+      "existing_rows_match": true,
+      "new_rows": [
+        {
+          "date": "20260821",
+          "stock_id": "6274",
+          "level": 16,
+          "label": "差異數調整（說明4）",
+          "holders": null,
+          "shares": -1000,
+          "percent": -0.0,
+          "is_adjustment": true
+        }
+      ]
+    },
+    {
+      "code": "3017",
+      "existing_rows_match": true,
+      "new_rows": [
+        {
+          "date": "20260911",
+          "stock_id": "3017",
+          "level": 16,
+          "label": "差異數調整（說明4）",
+          "holders": null,
+          "shares": -1000,
+          "percent": -0.0,
+          "is_adjustment": true
+        }
+      ]
+    }
+  ],
+  "negative_row_drop_mutation": "PASS: dropping negative adjustment row raises reconciliation assertion",
+  "raw_history_untouched": true
+}

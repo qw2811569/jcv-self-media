@@ -1,0 +1,150 @@
+{
+  "research_date": "2026-09-18(Fri)",
+  "price_date": "2026-09-16(Wed)",
+  "window": "2026H2–2027H1; two-to-three-month catalyst checks are listed per row",
+  "interpretation": "five transparent current-share price-space candidates; only Wistron is a same-window core base, the other four require the stated condition; the basket intentionally combines two same-window models with three R18 conditional bridges and must not be read as five equal-strength core picks",
+  "candidates": [
+    {
+      "code": "3231",
+      "name": "緯創",
+      "price": 183,
+      "condition_price": 269.11,
+      "space_pct": 47.05,
+      "base_condition_price": 269.11,
+      "base_space_pct": 47.05,
+      "space_basis": "同窗基準",
+      "price_source": "proof-extension/raw/3231-prices.json#date=2026-09-16",
+      "tier": "core_base",
+      "condition": "同窗 EPS 17.9406 × 15 倍；Q3 利潤品質與 Q4 系統交貨需延續",
+      "next_check": "Q3 營益率／歸母比例、Q4 平台交貨",
+      "space_label": "+47.05%",
+      "downside": {
+        "trigger": "Q3利潤率或歸母比例低於同窗假設，且Q4系統交貨沒有延續。",
+        "impact": "EPS橋接失效，15倍條件價不再是基準；先撤下核心席。",
+        "check": "Q3營益率／歸母比例與Q4平台交貨。"
+      }
+    },
+    {
+      "code": "2344",
+      "name": "華邦電",
+      "price": 169,
+      "condition_price": 235.42,
+      "space_pct": 39.3,
+      "base_condition_price": 235.42,
+      "base_space_pct": 39.3,
+      "headline_condition_price": 241.41,
+      "headline_space_pct": 42.84,
+      "space_basis": "納入新CB低緣基準；未計CB headline 另列",
+      "price_source": "proof-extension/raw/2344-prices.json#date=2026-09-16",
+      "tier": "conditional_base",
+      "condition": "同窗 EPS 30.176 × 8 倍；未計新CB為241.41／+42.84%；納入9/16新國內CB全額轉股敏感度後為235.42–237.29／39.30–40.41%，轉換條款未定；出貨面敏感度表以 9/16 兩筆國內可轉債上限合計 180 億元、轉換價假設 150–220 元逐列展開（此區間已見於出貨教材同一句，非本輪新增主張）；低緣未達40%門檻，僅上緣觸線",
+      "next_check": "Q4 報價／成本、CB 發行與轉換條款",
+      "space_label": "39.30–40.41%",
+      "qualifier_terms": ["40.41"],
+      "surface_anchor_terms": ["150", "220"],
+      "pre_cb_condition_price": 241.41,
+      "pre_cb_space_pct": 42.84,
+      "condition_price_high": 237.29,
+      "space_pct_high": 40.41,
+      "supersedes_bridge_disposition": {
+        "source": "not_applicable",
+        "source_status": "same_window_model_with_cb_sensitivity",
+        "current_treatment": "保留為邊界條件席；不把未稀釋的42.84%當成已確定空間",
+        "decision_date": "2026-09-19(Sat)",
+        "decision_owner": "Codex+Claude round4 integration"
+      },
+      "downside": {
+        "trigger": "Q4報價沒有延續，成本上升或CB發行／轉換條款造成股數稀釋。",
+        "impact": "同窗EPS或每股價值下修；不得使用未稀釋的241.41元當確定目標。",
+        "check": "Q4報價／成本與新國內CB正式條款。"
+      }
+    },
+    {
+      "code": "3661",
+      "name": "世芯-KY",
+      "price": 3345,
+      "condition_price": 4784,
+      "space_pct": 43.02,
+      "base_condition_price": 3827.2,
+      "base_space_pct": 14.41,
+      "headline_condition_price": 4784,
+      "headline_space_pct": 43.02,
+      "space_basis": "20倍敏感度基準；25倍 headline 只在研究定價成立",
+      "price_source": "proof-extension/raw/3661-prices.json#date=2026-09-16",
+      "tier": "multiple_sensitive",
+      "condition": "條件 EPS 191.36 × 25 倍；20 倍只有 +14.4%，25 倍是研究定價不是外部同窗原報",
+      "next_check": "9 月營收、Q3 毛利 21–27%、市場對量產型 ASIC 的倍數",
+      "space_label": "+43.02%只在25倍研究定價成立",
+      "qualifier_terms": ["只在", "25倍"],
+      "downside": {
+        "trigger": "量產型ASIC未放量、毛利落在下緣，或市場只給20倍而非25倍。",
+        "impact": "20倍敏感度只剩約+14.4%；+43.02%屬倍數敏感條件，不是基準。",
+        "check": "9月營收、Q3毛利21–27%與市場實際給予的倍數。"
+      }
+    },
+    {
+      "code": "2376",
+      "name": "技嘉",
+      "price": 350,
+      "condition_price": 490,
+      "space_pct": 40,
+      "base_condition_price": 487,
+      "base_space_pct": 39.14,
+      "headline_condition_price": 490,
+      "headline_space_pct": 40,
+      "space_basis": "外部目標低緣；490元為回推 headline",
+      "price_source": "proof-extension/original-candidates-price-20260916.json#TWSE-MI_INDEX-2026-09-16(Wed)",
+      "tier": "external_bridge",
+      "condition": "外部 FY2026／FY2027 EPS 拆成條件窗口 31.21 × 15.70 倍；490 ÷ 31.21 = 隱含 15.70 倍（回推，非本輪選定倍數）；年度與到價期限尚未由同一來源閉合",
+      "derivation": "back_solved_from_external_target",
+      "next_check": "Q3／Q4 營益率、伺服器組合與外部目標期限",
+      "space_label": "外部情境+39.14–40.00%（490÷31.21 回推 15.70 倍）",
+      "qualifier_terms": ["外部"],
+      "supersedes_bridge_disposition": {
+        "source": "original-candidate-bridge-20260918.json",
+        "source_status": "conditional_external_annual_bridge_not_core_2_3_month_gate",
+        "current_treatment": "保留為條件候選席，供分桌追蹤；不升格為同窗口2–3月核心",
+        "decision_date": "2026-09-19(Sat)",
+        "decision_owner": "Codex+Claude round4 integration"
+      },
+      "downside": {
+        "trigger": "年度EPS橋接未落地，伺服器組合或毛利率不及外部假設。",
+        "impact": "490元條件價失效；這檔維持外部年度橋接候選，不升格成2–3個月核心。",
+        "check": "Q3／Q4營益率、伺服器組合與外部目標期限。"
+      }
+    },
+    {
+      "code": "8210",
+      "name": "勤誠",
+      "price": 883,
+      "condition_price": 1246.21,
+      "space_pct": 41.13,
+      "base_condition_price": 1142.52,
+      "base_space_pct": 29.39,
+      "headline_condition_price": 1246.21,
+      "headline_space_pct": 41.13,
+      "space_basis": "H2為H1×1.25基準；1.5倍才是上行 headline",
+      "price_source": "proof-extension/original-candidates-price-20260916.json#TWSE-MI_INDEX-2026-09-16(Wed)",
+      "tier": "conditional_sensitivity",
+      "condition": "19 倍下，2026H2 EPS 必須是 H1 的 1.5 倍；1.0／1.25 倍只有 +17.65／+29.39%",
+      "next_check": "9 月下旬拉貨、CSP ASIC／水冷機櫃認列與 Q4 毛利",
+      "space_label": "基準+29.39%；+41.13%只是H2 EPS達H1的1.5倍上行情境",
+      "qualifier_terms": ["基準", "29.39", "1.5倍", "上行情境"],
+      "supersedes_bridge_disposition": {
+        "source": "original-candidate-bridge-20260918.json",
+        "source_status": "conditional_h2_sensitivity_not_core_2_3_month_gate",
+        "current_treatment": "保留為條件候選席，供分桌追蹤；不升格為同窗口2–3月核心",
+        "decision_date": "2026-09-19(Sat)",
+        "decision_owner": "Codex+Claude round4 integration"
+      },
+      "downside": {
+        "trigger": "2026H2 EPS未達H1的1.5倍，或CSP ASIC／水冷機櫃認列延後。",
+        "impact": "H2=H1.25倍只有約+29.39%，1.0倍約+17.65%；+41.13%不能當基本預期。",
+        "check": "9月下旬拉貨、認列時點與Q4毛利。"
+      }
+    }
+  ],
+  "strict_boundary": "條件候選可滿足「預估空間」的課程籃子，但不能改寫成五檔同等強度的核心基準或報酬保證；技嘉與勤誠仍遵守原研究的not_core_2_3_month_gate處置",
+  "downside_contract": "五檔均須同時列出觸發條件、影響與下一個查證點；下行情境是風險界線，不是把上行情境改稱成功率。",
+  "label_contract": "非 core_base 的 space_label 必須自己帶條件、基準或範圍，而且必須帶至少一個「不是 headline 自己」的數字或倍數假設——出貨面的誠實度 gate 就是從這個欄位推導 anchor 的（qualifier-terms.mjs），自由文字不算 anchor（實測作者宣告一個版面上到處都有的詞就能讓規則失效）；space_pct 是 condition_price 的衍生值，單看它會把上行情境讀成基準。"
+}

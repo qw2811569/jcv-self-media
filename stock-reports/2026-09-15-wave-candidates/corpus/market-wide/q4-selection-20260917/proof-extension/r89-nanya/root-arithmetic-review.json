@@ -1,0 +1,7 @@
+{
+  "official_source_hashes_match": true,
+  "h1_q2_financial_bridges": true,
+  "segment_revenue_sums": true,
+  "segment_profits_reconcile_to": "pretax, not operating profit",
+  "forward_model_created": false
+}

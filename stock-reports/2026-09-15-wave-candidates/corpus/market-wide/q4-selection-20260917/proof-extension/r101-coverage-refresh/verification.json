@@ -1,0 +1,43 @@
+{
+  "status": "PUBLISHED_OBSERVER_PROGRESS_ONLY",
+  "frozen_sha256": {
+    "課堂主稿.json": "7e3e699249590633c865fd4237db11e3e5f08508c5ededb5f12768d535998f59",
+    "奎叔完整備課-2026-09-15.html": "751173779e3ad3425268e58f394e505bd190a7ccc2bbb36ef7476b4820bc6e7c",
+    "分享教材/classroom.html": "df0ab5d9206fbf72714e1edd407633a5e7627cead668bae514f7eecd6664739a"
+  },
+  "browser": [
+    {
+      "width": 1280,
+      "cards": 7,
+      "overflow": false,
+      "nandianLink": true
+    },
+    {
+      "width": 390,
+      "cards": 7,
+      "overflow": false,
+      "nandianLink": true
+    }
+  ],
+  "published": true,
+  "scoring_changed": false,
+  "claude_session": 76560,
+  "claude_exit_code": 0,
+  "release_id": "651e03f9ffd6e4690b67570c9c6dfbb2b6b20d8aafb8ebcc1d7bd0b9f2ab1542",
+  "live_browser": [
+    {
+      "width": 1280,
+      "cards": 7,
+      "overflow": false,
+      "nandianLink": true
+    },
+    {
+      "width": 390,
+      "cards": 7,
+      "overflow": false,
+      "nandianLink": true
+    }
+  ],
+  "release_receipts": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-21-R101-map",
+  "scope": "research-coverage summary only; 1 asset changed, 11 routes unchanged"
+}

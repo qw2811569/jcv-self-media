@@ -1,0 +1,65 @@
+[
+  {
+    "file": "optical-sources/financial.html",
+    "url": "https://www.ezconn.com/tw/investor/financial",
+    "sha256": "c8d742aae6eb282485381fdc1fca7272b4ae787beb5f70ed3f67ff645b6fdded",
+    "retrieved": "2026-09-17(Thu)",
+    "html_csrf_redacted": true
+  },
+  {
+    "file": "optical-sources/shareholder.html",
+    "url": "https://www.ezconn.com/tw/investor/shareholders",
+    "sha256": "ace369a419dd21b05ea8aa96c4f814db7c1e66ba59e409dd22beb53dfddf9045",
+    "retrieved": "2026-09-17(Thu)",
+    "html_csrf_redacted": true
+  },
+  {
+    "file": "optical-sources/basics.json",
+    "url": "https://openapi.twse.com.tw/v1/opendata/t187ap03_L",
+    "sha256": "c338bdd502f60fd70b733257b08251e86eac52fb5a3324b6372f0aea03c32114",
+    "retrieved": "2026-09-17(Thu)",
+    "html_csrf_redacted": false
+  },
+  {
+    "file": "optical-sources/2026q1.pdf",
+    "url": "https://www.ezconn.com/download/03260610104m368130?open=0",
+    "sha256": "23ffada1ed4980841d8bb64028fb922f6f519bcef8f05d0e69c7bb239f26d145",
+    "retrieved": "2026-09-17(Thu)",
+    "html_csrf_redacted": false
+  },
+  {
+    "file": "optical-sources/20260910-ir.pdf",
+    "url": "https://mopsov.twse.com.tw/nas/STR/644220260908M001.pdf",
+    "sha256": "5ef1f9c73d7bb295e1134f9af6f01344c5ee7efda5da901761e12ea318a123de",
+    "retrieved": "2026-09-17(Thu)",
+    "html_csrf_redacted": false
+  },
+  {
+    "file": "optical-sources/company-quote-0914.html",
+    "url": "https://www.ttv.com.tw/finance/view/default.asp?from=587&i=09202614100488CA50A2F71940388003CFBF92355DA154CF",
+    "sha256": "6cc2077fc2cd9b980131f69f621959362c8db383f57c5616660db4e0183a9d17",
+    "retrieved": "2026-09-17(Thu)",
+    "html_csrf_redacted": true
+  },
+  {
+    "file": "optical-sources/gdr-announcement.html",
+    "url": "https://www.moneydj.com/kmdj/news/newsviewer.aspx?a=95ef0ec3-a6a5-469d-b5c5-a8a0ebf5b30b",
+    "sha256": "39079cc8f8e9c8c0a0b881a9c5e1d2a19ffd58355a677bbbfcfec918cd203c90",
+    "retrieved": "2026-09-17(Thu)",
+    "html_csrf_redacted": true
+  },
+  {
+    "file": "optical-sources/cb3-termination.html",
+    "url": "https://www.tpex.org.tw/storage/eb_data/11504/1150400330.html",
+    "sha256": "37c811e7d143230d1a01a891db5ff272ab7a6affdf72c93b16ebf3e85bf1167c",
+    "retrieved": "2026-09-17(Thu)",
+    "html_csrf_redacted": true
+  },
+  {
+    "file": "optical-sources/conference-index.html",
+    "url": "https://treelazy.com/stock/6442/conference",
+    "sha256": "46e899832a165475a9a5c7990280028614aa5aff92d3f5db969f2d081a809a6a",
+    "retrieved": "2026-09-17(Thu)",
+    "html_csrf_redacted": true
+  }
+]

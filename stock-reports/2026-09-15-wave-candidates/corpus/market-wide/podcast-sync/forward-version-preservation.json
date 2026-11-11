@@ -1,0 +1,45 @@
+{
+  "checked_at": "2026-09-17T01:47:24.517755+00:00",
+  "source_path": "podcast/course-transfer-current.md",
+  "source_sha256": "a1c1acd0a756c3bc3c961df69194e7230904942720aab1b727c75e3c5f207251",
+  "source_bytes": 8189,
+  "source_content_status": "complete_integrated_research_from_root",
+  "episode_file_count": 71,
+  "all_ep55_bytes_unchanged": true,
+  "roadmap_bytes_unchanged": true,
+  "formal_checks_equal_baseline": true,
+  "formal_checks": {
+    "research": {
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "COWORK_BRIEF_BLOCKED bytes 漂移 role=cowork_workflow expected=57533 actual=55805\nCOWORK_BRIEF_BLOCKED SHA 漂移 role=cowork_workflow expected=0ed5fa24ef1e0d653213607dc9b7d7d0a38f266c9f381d15031eaebaf3baba7f actual=11aade4a5da0984bd1f32c792de059456a044b90f596acced079d68b098893b1\n"
+    },
+    "writing": {
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "COWORK_BRIEF_BLOCKED bytes 漂移 role=cowork_workflow expected=57533 actual=55805\nCOWORK_BRIEF_BLOCKED SHA 漂移 role=cowork_workflow expected=0ed5fa24ef1e0d653213607dc9b7d7d0a38f266c9f381d15031eaebaf3baba7f actual=11aade4a5da0984bd1f32c792de059456a044b90f596acced079d68b098893b1\n"
+    }
+  },
+  "handoff_status": {
+    "episode": "ep55",
+    "air_date": "2026-09-16",
+    "checked_at": "2026-09-17T01:47:24.504Z",
+    "state": "SKIPPED",
+    "next_action": "非本日 active 待製作集，保留既有稿件，不寫入",
+    "errors": [],
+    "read_only": true,
+    "scope": "Cowork staged preparation and self-review evidence; not recording-ready, mutual review or Notion delivery"
+  },
+  "consumer_phases_verified": [
+    "research",
+    "writing"
+  ],
+  "negative_cases": [
+    "missing_on_build",
+    "mutated_source",
+    "removed_policy",
+    "missing_on_check"
+  ],
+  "not_formal_future_episode_or_publication": true,
+  "note": "Pre-existing cowork_workflow SHA drift retained; no claim that EP55 formal checker is green."
+}

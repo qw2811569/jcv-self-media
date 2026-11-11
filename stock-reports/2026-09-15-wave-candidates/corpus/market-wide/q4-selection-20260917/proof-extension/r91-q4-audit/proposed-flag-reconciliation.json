@@ -1,0 +1,132 @@
+{
+  "status": "DRAFT_NOT_ADOPTED",
+  "purpose": "Expose researcher disagreements before scores change",
+  "rows": [
+    {
+      "code": "6213",
+      "name": "聯茂",
+      "baseline": {
+        "event": true,
+        "dated": true,
+        "profitLink": false
+      },
+      "research_proposal": {
+        "event": true,
+        "dated": true,
+        "profitLink": false
+      },
+      "catalyst_delta_if_adopted": 0,
+      "source": "group-a/research.json",
+      "source_sha256": "5c2a2a5d50fb0a5166e173e7cf39e6e51452d961737d39ebb345148113f352c8",
+      "decision": "PENDING_CROSS_MODEL_REVIEW"
+    },
+    {
+      "code": "3017",
+      "name": "奇鋐",
+      "baseline": {
+        "event": true,
+        "dated": true,
+        "profitLink": false
+      },
+      "research_proposal": {
+        "event": true,
+        "dated": true,
+        "profitLink": false
+      },
+      "catalyst_delta_if_adopted": 0,
+      "source": "group-a/research.json",
+      "source_sha256": "5c2a2a5d50fb0a5166e173e7cf39e6e51452d961737d39ebb345148113f352c8",
+      "decision": "PENDING_CROSS_MODEL_REVIEW"
+    },
+    {
+      "code": "2345",
+      "name": "智邦",
+      "baseline": {
+        "event": true,
+        "dated": true,
+        "profitLink": false
+      },
+      "research_proposal": {
+        "event": false,
+        "dated": false,
+        "profitLink": false
+      },
+      "catalyst_delta_if_adopted": -14,
+      "source": "group-b/research.json",
+      "source_sha256": "a6afb00e544e522a4ca7269390a894030c3cec54908ad9c50040db230bb37598",
+      "decision": "PENDING_CROSS_MODEL_REVIEW"
+    },
+    {
+      "code": "6442",
+      "name": "光聖",
+      "baseline": {
+        "event": true,
+        "dated": true,
+        "profitLink": true
+      },
+      "research_proposal": {
+        "event": true,
+        "dated": true,
+        "profitLink": false
+      },
+      "catalyst_delta_if_adopted": -6,
+      "source": "group-b/research.json",
+      "source_sha256": "a6afb00e544e522a4ca7269390a894030c3cec54908ad9c50040db230bb37598",
+      "decision": "PENDING_RUBRIC_RECONCILIATION_NOT_A_DOWNGRADE"
+    },
+    {
+      "code": "3231",
+      "name": "緯創",
+      "baseline": {
+        "event": true,
+        "dated": true,
+        "profitLink": false
+      },
+      "research_proposal": {
+        "event": true,
+        "dated": true,
+        "profitLink": false
+      },
+      "catalyst_delta_if_adopted": 0,
+      "source": "group-b/research.json",
+      "source_sha256": "a6afb00e544e522a4ca7269390a894030c3cec54908ad9c50040db230bb37598",
+      "decision": "PENDING_CROSS_MODEL_REVIEW"
+    },
+    {
+      "code": "1560",
+      "name": "中砂",
+      "baseline": {
+        "event": true,
+        "dated": true,
+        "profitLink": true
+      },
+      "research_proposal": {
+        "event": true,
+        "dated": true,
+        "profitLink": true
+      },
+      "catalyst_delta_if_adopted": 0,
+      "source": "group-c/research.json",
+      "source_sha256": "233ade335004036a30774991dd07e26d165e2bd9c4f2c8e28a578c55f5bfe654",
+      "decision": "PENDING_CROSS_MODEL_REVIEW"
+    },
+    {
+      "code": "6446",
+      "name": "藥華藥",
+      "baseline": {
+        "event": true,
+        "dated": true,
+        "profitLink": false
+      },
+      "research_proposal": {
+        "event": true,
+        "dated": true,
+        "profitLink": false
+      },
+      "catalyst_delta_if_adopted": 0,
+      "source": "group-c/research.json",
+      "source_sha256": "233ade335004036a30774991dd07e26d165e2bd9c4f2c8e28a578c55f5bfe654",
+      "decision": "PENDING_CROSS_MODEL_REVIEW"
+    }
+  ]
+}

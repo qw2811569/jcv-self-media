@@ -1,0 +1,19 @@
+{
+  "status": "INPUT_SENSITIVITY_NOT_EPS_FORECAST",
+  "issued_share_reference": "68805125",
+  "third_cb_original_face_twd": 1200000000,
+  "conversion_price_relay": 1778.5,
+  "additional_shares_if_entire_original_face_converts_at_this_price": 674725.8926061287,
+  "additional_pct_of_reference": 0.9806331906324256,
+  "fixed_numerator_eps_reduction_pct": 0.971110162065606,
+  "giopin_nci_pct": 48.68,
+  "parent_eps_change_per_100m_twd_giopin_profit_at_reference_shares": 0.7458746713998412,
+  "limitations": [
+    "Original face, not verified currently outstanding balance",
+    "No conversion probability or assumed conversion date",
+    "Fixed numerator comparison excludes if-converted interest/tax adjustments",
+    "Reference issued shares are not future weighted-average diluted shares",
+    "Giopin profit means consolidation-basis profit after accounting adjustments; other NCI and intragroup eliminations must be separate"
+  ],
+  "nci_profit_twd_per_100m_twd_giopin_profit": 48680000
+}

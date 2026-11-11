@@ -1,0 +1,38 @@
+STRICT OWNER ACCEPTANCE GATE
+Result: NO-GO (static build is not owner completion)
+- U04/U28 [OPEN] Claude 原生私人頁與目前私人 HTML（R88）同步（VM 為 R88 release）
+  evidence: 目前私人 HTML 與原生 Artifact 原始回讀不一致：Native receipt evidence: wrapper/published length mismatch。實際 session model 以收據記錄為準。
+  close: 同一 Artifact ID 的 publish 版本與實體 raw readback 必須和**目前**的私人頁 SHA/bytes 相等；本機每重建一次就要重新發布一次。
+- U23 [CLOSED] 2–3 個月、3–5 檔、分散且可由分桌分配
+  evidence: 五席跨五個方向（ODM、記憶體、ASIC、板卡、機殼），三層決策表與一次只換一個輸入的重算入口已交付；投影也揭露它們共吃雲端資本支出，沒有把五檔說成五個獨立風險。40–50% 的研究結果另由 U24/U25 判定。
+  close: 五席、跨方向、可分配且有相關性揭露；不把 U24/U25 的 40–50% 門檻混進本列。
+- U24-U25 [OPEN] 現股先看 40–50%，且 40–50% 指現股本身
+  evidence: 在 2026-09-16 收盤、2026H2–2027H1 窗口下，已建模型或條件橋的 22 檔中，不靠挑選跨線假設就達 40% 的只有緯創 +47.05%；華邦納入新 CB 後為 39.30–40.41%，智邦為 39.39%，因此不存在三檔都達 40% 的組合。這是研究結果為否，不是把條件席冒充核心。
+  close: 若要關閉命題，必須新增至少三檔同窗口、同價格日、可重算且不靠挑選跨線假設的核心模型；否則維持 OPEN 並在課堂明講「已建模範圍湊不滿」。
+- U37 [OPEN] 嚴格 10/10 的真人、硬體與跨裝置驗收
+  evidence: U37 與最終清單均標真人彩排、駁二投影、iPhone Safari、跨帳號 viewer 待驗；現場表 A、B、C、E 尚未全部填滿。
+  close: 留下實際到場、投影後排、真機 Safari 與第二帳號 Artifact 的可回讀收據；記錄表自己寫「A–E 的證據附上後才能改」，所以各項現場結果都要填。
+- U27 [CLOSED] 互審到嚴謹（雙方逐條交鋒）
+  evidence: Codex 的 root-independent 再審與 Claude 的回應原文都還在 proof-extension（雙方各自的檔案，不是單方轉述）；U41 的 10/10 分數另列，不在本列混算。
+  close: 保留雙方原文與逐條交鋒收據；不得用單方摘要代替。
+- U41 [OPEN] 嚴格互審到 10/10 的重新評分收據
+  evidence: R45 的 10/10 只涵蓋本機 gate／驗收程式；目前沒有 U01–U70 課程內容層的雙方 10/10 收據，故維持 OPEN。
+  close: 修完 MUST 後由 Codex 與 Claude 各自重跑 correctness／coverage／regression-safety，留下日期與原文評分；未有收據就維持 OPEN。
+- U46 [CLOSED] 簡報研究已被 Podcast 生產流程實際消費
+  evidence: 現行 course-transfer-current.md 存在；若有 handoff receipt，其 input SHA 與現行檔相符。這只證明內容同步，不宣稱已錄製新節目。
+  close: 現行 transfer 檔存在且內容可核對；錄音／新 EP 另依使用者明確任務驗收。
+- U49 [CLOSED] 六個產業與選股挑戰已有逐題回答
+  evidence: 主稿逐題回答 AI與生活、散熱／記憶體／CCL、ASIC、光通訊、40–50%實際達標數及20方向四因子評分。研究順位與結果分離另有 2/3 個現行 surface，缺口不拿來改寫 U49 的回答範圍。
+  close: 六題各有直接回答；全市場勝出與結果分離另由 U61 判定。
+- U61 [PARTIAL] 原三主線若不能勝出就換線，並證明相對全市場勝出
+  evidence: 已換線，但研究順位與結果分離尚未同時出現在三面（目前 2/3），且沒有全市場勝出證據。
+  close: 補齊市場篩選到代表公司的可追溯路徑、關鍵挑戰方向同口徑模型與反方比較，並交代入選是否符合本人門檻；這是事前選擇依據，不要求等待Q4事後報酬，也不以研究順位文字代替研究。
+- U63 [CLOSED] 20 個產業方向的覆蓋層研究證明（不是20個方向都完成同窗估值）
+  evidence: 現行 R88 的 20 方向矩陣已完成覆蓋層：逐列填入需求、台灣角色、供給瓶頸、財務、Q4查證、失效條件與來源；13 個方向完成 14 家同窗口模型（其中 13 家有可比倍數），7 個方向仍待補，不能說成20個方向都已完成同深度估值。
+  close: 每一方向至少有同口徑需求、台灣角色、供給瓶頸、財務與失效條件；或保留明確待補狀態。
+- U67 [OPEN] 遊戲的真人互動與現場節奏
+  evidence: 腳本與投影已通過；U67 仍缺真人互動收據或 D 區欄位未填滿；不預設最低人數、分組方式、桌數或固定秒數。
+  close: 留下實際互動輪次、主持提示、學員卡住點與收尾結果；人數、分組方式與時間依現場安排記錄，不預設固定值。
+
+Sources: docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-18-U01-U70逐項對照.md; docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-18-最終清單複核.md
+Open checks: U04/U28, U24-U25, U37, U41, U61, U67

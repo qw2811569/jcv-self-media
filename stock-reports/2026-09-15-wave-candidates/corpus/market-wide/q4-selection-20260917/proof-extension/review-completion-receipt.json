@@ -1,0 +1,32 @@
+{
+  "date": "2026-09-17(Thu)",
+  "claude_rounds_completed": 3,
+  "recompute_exit_code": 0,
+  "files": [
+    {
+      "path": "review-history/README.md",
+      "sha256": "d4f58aa87db5c9d3c8474d867a8f026e42de417b444a087b139194cf93532056",
+      "bytes": 202
+    },
+    {
+      "path": "review-history/claude-evidence-round1-superseded.md",
+      "sha256": "01feabe69ed54b1e1120c23d558b754146bcbc5da2f438d77d76932a8c8decd6",
+      "bytes": 33872
+    },
+    {
+      "path": "review-history/claude-round1-complete.txt",
+      "sha256": "81cce608f6055061b5b1adda242cbbbb72cf563721651871299d362f2ba4c4a7",
+      "bytes": 4612
+    },
+    {
+      "path": "review-history/claude-round2-complete.txt",
+      "sha256": "64fb2f5282b5648fe61b962b9f30315bac2185b3cabf0f8af5f72d32ecc5ff16",
+      "bytes": 3222
+    },
+    {
+      "path": "review-history/claude-round3-complete.txt",
+      "sha256": "4c5ae399731b871cf040f77d86dcef9408a5e64706ba981e3800090fa001d883",
+      "bytes": 3741
+    }
+  ]
+}

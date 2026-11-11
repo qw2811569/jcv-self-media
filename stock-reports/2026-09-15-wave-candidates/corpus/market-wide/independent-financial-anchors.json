@@ -1,0 +1,66 @@
+[
+  {
+    "code": "3443",
+    "quarter": "q1",
+    "source": "raw-asic/guc-q2-ir.txt",
+    "page": "printed slide 6",
+    "statement_basis": "standalone quarter explicitly shown alongside other quarter",
+    "fields": {
+      "Revenue": 11448000000,
+      "GrossProfit": 3113000000,
+      "OperatingIncome": 1824000000,
+      "EquityAttributableToOwnersOfParent": 1646000000,
+      "EPS": 12.28
+    },
+    "monetary_precision_twd": 1000000,
+    "eps_precision_twd": 0.001
+  },
+  {
+    "code": "3443",
+    "quarter": "q2",
+    "source": "raw-asic/guc-q2-ir.txt",
+    "page": "printed slide 6",
+    "statement_basis": "standalone quarter explicitly shown alongside other quarter",
+    "fields": {
+      "Revenue": 13896000000,
+      "GrossProfit": 2994000000,
+      "OperatingIncome": 1676000000,
+      "EquityAttributableToOwnersOfParent": 1555000000,
+      "EPS": 11.61
+    },
+    "monetary_precision_twd": 1000000,
+    "eps_precision_twd": 0.001
+  },
+  {
+    "code": "6782",
+    "quarter": "q1",
+    "source": "raw-counter/6782-ir-20260821.txt",
+    "page": "page 4",
+    "statement_basis": "standalone quarter explicitly shown alongside other quarter",
+    "fields": {
+      "Revenue": 1229000000,
+      "GrossProfit": 563000000,
+      "OperatingIncome": 345000000,
+      "EquityAttributableToOwnersOfParent": 240000000,
+      "EPS": 3.82
+    },
+    "monetary_precision_twd": 1000000,
+    "eps_precision_twd": 0.001
+  },
+  {
+    "code": "6782",
+    "quarter": "q2",
+    "source": "raw-counter/6782-ir-20260821.txt",
+    "page": "page 4",
+    "statement_basis": "standalone quarter explicitly shown alongside other quarter",
+    "fields": {
+      "Revenue": 1268000000,
+      "GrossProfit": 619000000,
+      "OperatingIncome": 379000000,
+      "EquityAttributableToOwnersOfParent": 292000000,
+      "EPS": 4.63
+    },
+    "monetary_precision_twd": 1000000,
+    "eps_precision_twd": 0.001
+  }
+]

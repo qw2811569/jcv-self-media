@@ -1,0 +1,213 @@
+{
+  "status": "RESEARCH_SENSITIVITY_NOT_APPROVED_FORECAST",
+  "information_cutoff": "2026-09-18(Fri)",
+  "quarters": [
+    "2026Q3",
+    "2026Q4",
+    "2027Q1",
+    "2027Q2"
+  ],
+  "unit": "TWD thousand; shares thousand; ratios decimal",
+  "holding_assumptions": {
+    "2408": 0.263,
+    "6505": 0.2311
+  },
+  "holding_basis": "1303 2026H1 financial report p68 end-period holdings, assumed constant prospectively; no reconstruction of historical recognized income",
+  "2408_known_revenue": {
+    "2026-07": 43867609,
+    "2026-08": 44690268
+  },
+  "2408_known_revenue_source": "2408/raw/official-aug-revenue.html, official monthly table, 2026-09-02(Wed)",
+  "common": {
+    "other_equity_quarter": 208803.5,
+    "other_nonoperating_quarter": 269138,
+    "tax_rate_on_positive_non_equity_profit": 0.3,
+    "additional_tax_on_equity_income_rate": 0.0,
+    "nci_share_of_after_tax_non_equity_profit": 0.125,
+    "equity_recognition_adjustment_quarter": 0,
+    "6505_q2_inventory_loss_pretax": 3230000,
+    "6505_inventory_tax_rate": 0.2
+  },
+  "common_rationale": {
+    "other_equity_quarter": "H1 other equity-method income 417607 / 2; flat sensitivity assumption",
+    "other_nonoperating_quarter": "H1 non-equity nonoperating 538276 / 2; flat sensitivity assumption",
+    "tax_rate_on_positive_non_equity_profit": "30% rounded from H1 tax/(pretax-equity) proxy 29.54%; not a statutory rate",
+    "additional_tax_on_equity_income_rate": "0% incremental parent-level tax as simplifying sensitivity assumption; investee parent profit is already after tax; test 5% separately",
+    "nci_share_of_after_tax_non_equity_profit": "12.5% approximate same-mix proxy: H1 subsidiary 8046 net income / 1303 ex-equity after-tax profit × current minority 38.64%; subsidiary mix remains assumed, not structural consolidation",
+    "equity_recognition_adjustment_quarter": "Zero prospective adjustment assumption, not proof that adjustments will be absent",
+    "6505_q2_inventory_loss_pretax": "Company Q2 self-tallied announcement mirror: 32.3 億 inventory valuation loss; add back after assumed 20% tax, not full pretax amount to parent profit",
+    "6505_inventory_tax_rate": "20% illustrative marginal tax on inventory losses; assume effect attributable to parent; not evidence of tax recoverability"
+  },
+  "scenarios": [
+    {
+      "id": "stress",
+      "label": "景氣深度回落",
+      "1303_september_vs_august": 0.95,
+      "1303_next_quarter_revenue_multipliers": [
+        0.85,
+        0.8,
+        0.9
+      ],
+      "1303_operating_margins": [
+        0.1,
+        0.08,
+        0.06,
+        0.06
+      ],
+      "2408_september_vs_august": 0.95,
+      "2408_next_quarter_revenue_multipliers": [
+        0.85,
+        0.8,
+        0.9
+      ],
+      "2408_parent_net_margins": [
+        0.5,
+        0.4,
+        0.3,
+        0.2
+      ],
+      "rationale": "Research downside stress: subsequent quarterly revenues -15%/-20%/-10%, memory net margins decline to 20%, own operating margin 6%, refining earnings weaken and quarterly inventory losses 40億. These are stress assumptions, not forecasts.",
+      "6505_normalized_profit_vs_q2": [
+        0.8,
+        0.7,
+        0.6,
+        0.7
+      ],
+      "6505_inventory_loss_pretax": [
+        4000000,
+        4000000,
+        4000000,
+        4000000
+      ]
+    },
+    {
+      "id": "cooling",
+      "label": "景氣回落",
+      "1303_september_vs_august": 0.95,
+      "1303_next_quarter_revenue_multipliers": [
+        0.95,
+        0.9,
+        1.0
+      ],
+      "1303_operating_margins": [
+        0.1,
+        0.09,
+        0.08,
+        0.08
+      ],
+      "2408_september_vs_august": 0.95,
+      "2408_next_quarter_revenue_multipliers": [
+        0.9,
+        0.85,
+        1.0
+      ],
+      "2408_parent_net_margins": [
+        0.5,
+        0.45,
+        0.4,
+        0.4
+      ],
+      "rationale": "Research stress path: demand and prices cool, revenue and margins decline together; 1303 margins approach H1 9.92%; 2408 margins below Q2 60.80%; refining profit below Q2. Percentages are researcher choices, not company guidance. 6505 multipliers now apply to Q2 parent profit after illustrative after-tax inventory addback; quarterly inventory loss is independently specified.",
+      "6505_normalized_profit_vs_q2": [
+        0.8,
+        0.7,
+        0.7,
+        0.8
+      ],
+      "6505_inventory_loss_pretax": [
+        3230000,
+        3230000,
+        3230000,
+        3230000
+      ]
+    },
+    {
+      "id": "flat",
+      "label": "Q3營收水準持平",
+      "1303_september_vs_august": 1.0,
+      "1303_next_quarter_revenue_multipliers": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "1303_operating_margins": [
+        0.13,
+        0.13,
+        0.13,
+        0.13
+      ],
+      "2408_september_vs_august": 1.0,
+      "2408_next_quarter_revenue_multipliers": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "2408_parent_net_margins": [
+        0.55,
+        0.55,
+        0.55,
+        0.55
+      ],
+      "rationale": "Mechanical flat path, not the most probable forecast: known July/August plus September at August; 1303 margin near Q2 13.58%, 2408 margin below Q2 60.80%; 6505 holds Q2 parent profit including its inventory effects. 6505 multipliers now apply to Q2 parent profit after illustrative after-tax inventory addback; quarterly inventory loss is independently specified.",
+      "6505_normalized_profit_vs_q2": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "6505_inventory_loss_pretax": [
+        3230000,
+        3230000,
+        3230000,
+        3230000
+      ]
+    },
+    {
+      "id": "expansion",
+      "label": "持續成長",
+      "1303_september_vs_august": 1.05,
+      "1303_next_quarter_revenue_multipliers": [
+        1.05,
+        1.0,
+        1.05
+      ],
+      "1303_operating_margins": [
+        0.15,
+        0.15,
+        0.15,
+        0.15
+      ],
+      "2408_september_vs_august": 1.1,
+      "2408_next_quarter_revenue_multipliers": [
+        1.1,
+        1.0,
+        1.05
+      ],
+      "2408_parent_net_margins": [
+        0.6,
+        0.6,
+        0.6,
+        0.6
+      ],
+      "rationale": "Research upside path: electronics mix and memory momentum persist, 1303 margin improves beyond Q2 while 2408 approximately retains Q2 margin; refining parent profit rises 10%. Not a disclosed order or price forecast. 6505 multipliers now apply to Q2 parent profit after illustrative after-tax inventory addback; quarterly inventory loss is independently specified.",
+      "6505_normalized_profit_vs_q2": [
+        1.1,
+        1.1,
+        1.1,
+        1.1
+      ],
+      "6505_inventory_loss_pretax": [
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "valuation_multiple": null,
+  "adoption": "Research only; scenario paths have no probabilities and do not establish a fair price or ranking.",
+  "own_tax_sensitivity_rates": [
+    0.275,
+    0.355
+  ]
+}

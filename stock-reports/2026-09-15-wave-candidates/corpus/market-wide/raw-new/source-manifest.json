@@ -1,0 +1,268 @@
+{
+  "retrieved_date": "2026-09-16(Wed)",
+  "sources": {
+    "income_ci": {
+      "url": "https://openapi.twse.com.tw/v1/opendata/t187ap06_L_ci",
+      "scope": "2026H1 cumulative, consolidated, TWD thousands; EPS TWD/share",
+      "raw": "twse-income.json",
+      "retrieved_date": "2026-09-16(Wed)"
+    },
+    "income_fh": {
+      "url": "https://openapi.twse.com.tw/v1/opendata/t187ap06_L_fh",
+      "scope": "2026H1 financial holding cumulative consolidated; EPS separately reported",
+      "raw": "twse-financial-holding-income.json",
+      "retrieved_date": "2026-09-16(Wed)"
+    },
+    "income_otc": {
+      "url": "https://www.tpex.org.tw/openapi/v1/mopsfin_t187ap06_O_ci",
+      "scope": "2026H1 cumulative consolidated, TWD thousands",
+      "raw": "tpex-income.json",
+      "retrieved_date": "2026-09-16(Wed)"
+    },
+    "balance_ci": {
+      "url": "https://openapi.twse.com.tw/v1/opendata/t187ap07_L_ci",
+      "scope": "2026-06-30 balance sheet; capital/equity TWD thousands, treasury shares exact shares",
+      "raw": "twse-balance.json",
+      "retrieved_date": "2026-09-16(Wed)"
+    },
+    "balance_otc": {
+      "url": "https://www.tpex.org.tw/openapi/v1/mopsfin_t187ap07_O_ci",
+      "scope": "2026-06-30 balance sheet",
+      "raw": "tpex-balance.json",
+      "retrieved_date": "2026-09-16(Wed)"
+    },
+    "kgi_h1": {
+      "url": "https://www.kgi.com/zh-tw/press/news-detail-content?dtlsrc=ce44e7f6813e4e76a4eacf65ef9388d8&id=a15fbeabc32043cf9d2fa6ba6787aa4c",
+      "publication_date": "2026-08-31(Mon)",
+      "scope": "H1 earnings, common book value, life CSM",
+      "raw": "kgi-h1-results.html",
+      "retrieved_date": "2026-09-16(Wed)"
+    },
+    "kgi_aug": {
+      "url": "https://www.kgi.com/zh-tw/press/news-detail-content?dtlsrc=ce44e7f6813e4e76a4eacf65ef9388d8&id=dcd6f149394d4b54861f7014b2f6b02b",
+      "publication_date": "2026-09-11(Fri)",
+      "scope": "August and Jan-Aug unaudited earnings; OCI disposals separately",
+      "raw": "kgi-august-profit.html",
+      "retrieved_date": "2026-09-16(Wed)"
+    },
+    "esun_ir": {
+      "url": "https://www.esunbank.com/en/-/media/ESUNFHC/Files/Investor-Relations/IR-events/Investor-Conference/2026/ESUNFHC_2026Q2_Preliminary_Asia",
+      "publication_date": "2026-08-31(Mon)",
+      "scope": "2026H1 preliminary, slides 4-5 and merger milestone slide27",
+      "raw": "esun-2026H1-ir.pdf",
+      "retrieved_date": "2026-09-16(Wed)"
+    },
+    "esun_aug": {
+      "url": "https://www.moneydj.com/KMDJ/news/newsviewer.aspx?a=5c03558e-c7bf-40f3-8538-c84c5b964b8d",
+      "publication_date": "2026-09-07(Mon)",
+      "scope": "Issuer MOPS announcement reproduced by MoneyDJ, original MOPS retrieval not completed",
+      "raw": "esun-august-issuer-announcement-mirror.html",
+      "tier": "issuer-authored announcement mirror",
+      "retrieved_date": "2026-09-16(Wed)"
+    },
+    "esun_div": {
+      "url": "https://www.esunfhc.com/zh-tw/investor-relations/shareholders/shareholder-Information",
+      "scope": "2026 cash dividend1.4, record date July7, pay date July27, stock dividend none",
+      "raw": "esun-dividend.html",
+      "retrieved_date": "2026-09-16(Wed)"
+    },
+    "zerone_ir": {
+      "url": "https://www.zerone.com.tw/assets/upload/financial_statement/2295e088e65f7e428e062e0813a29dfe.pdf?45b5eb54580ca9081924e4eb",
+      "publication_date": "2026-08-24(Mon)",
+      "scope": "H1 consolidated overview and H2/2027 qualitative business outlook; not full-year earnings guidance",
+      "raw": "zerone-2026H1-ir.pdf",
+      "retrieved_date": "2026-09-16(Wed)"
+    },
+    "tender": {
+      "url": "https://corp.taiwanmobile.com/press-release/news/press_20260827_824840.html",
+      "publication_date": "2026-08-27(Thu)",
+      "scope": "Conditional Systex tender, cash92.5 plus Taiwan Mobile0.84share; end October6",
+      "raw": "twm-systex-tender.html",
+      "retrieved_date": "2026-09-16(Wed)"
+    },
+    "revenue_listed": {
+      "url": "https://openapi.twse.com.tw/v1/opendata/t187ap05_L",
+      "scope": "2026Aug issuer-reported consolidated revenue; revenue is not profit",
+      "raw": "../raw/revenue-listed.json.gz",
+      "retrieved_date": "2026-09-16(Wed)"
+    },
+    "revenue_otc": {
+      "url": "https://www.tpex.org.tw/openapi/v1/mopsfin_t187ap05_O",
+      "scope": "2026Aug issuer-reported consolidated revenue and explanation",
+      "raw": "../raw/revenue-otc.json.gz",
+      "retrieved_date": "2026-09-16(Wed)"
+    },
+    "azion_case": {
+      "url": "https://www.azion.com.tw/news_page/123/830",
+      "publication_date": "2026-09-01(Tue)",
+      "scope": "Company medical AI security implementation case, no quantified sales/order backlog",
+      "retrieved_date": "2026-09-16(Wed)"
+    },
+    "zerone_forecast_secondary": {
+      "url": "https://www.cmoney.tw/notes/note-detail.aspx?nid=1212383",
+      "publication_date": "2026-06-09(Tue)",
+      "scope": "CMoney summary of Capital Securities same-date forecast; EPS7.72 FY2026, revenue28.679b, target116; original/multiple/target horizon unavailable",
+      "tier": "secondary only",
+      "retrieved_date": "2026-09-16(Wed)"
+    },
+    "kgi_forecast_secondary": {
+      "url": "https://cmnews.com.tw/article/liangwenqian-f56aaacb-add5-11f1-8ea2-6fa18f8a13a4",
+      "publication_date": "2026-09-11(Fri)",
+      "scope": "Blog lists Sept1named broker forecasts; not originals, do not treat consensus as verified",
+      "tier": "secondary only",
+      "retrieved_date": "2026-09-16(Wed)"
+    },
+    "systex_forecast_secondary": {
+      "url": "https://cmnews.com.tw/article/zhouzhehan-574252f2-ada3-11f1-b069-73d79a45c2e8",
+      "publication_date": "2026-09-11(Fri)",
+      "scope": "Reports Capital Aug13 FY2026EPS10.46,target180; also misstates tender as fixed184.5 so corroboration required",
+      "tier": "secondary only",
+      "retrieved_date": "2026-09-16(Wed)"
+    },
+    "balance_fh": {
+      "url": "https://openapi.twse.com.tw/v1/opendata/t187ap07_L_fh",
+      "scope": "2026H1 financialholding balances; exchange reference BPS differs common-share-only BPS",
+      "retrieved_date": "2026-09-16(Wed)",
+      "raw": "twse-financial-holding-balance.json"
+    },
+    "official_multiples": {
+      "url": "https://openapi.twse.com.tw/v1/exchangeReport/BWIBBU_ALL",
+      "scope": "2026-09-15(Tue) official PE/PB snapshot",
+      "retrieved_date": "2026-09-16(Wed)",
+      "raw": "../raw/official-listed-multiples.json.gz"
+    },
+    "zerone_div": {
+      "url": "https://www.zerone.com.tw/investor/shareholders/dividend-history/",
+      "scope": "2026 stockdividend0,cash5.5,exdate2026-03-19(Thu)",
+      "retrieved_date": "2026-09-16(Wed)"
+    }
+  },
+  "files": [
+    {
+      "file": "esun-dividend.html",
+      "bytes": 115803,
+      "sha256": "8f8cba5559d272b82c1bdc21b5dec91cfac15229f699a7339117b7b4d1e96a00"
+    },
+    {
+      "file": "systex-linked-report.txt",
+      "bytes": 151869,
+      "sha256": "39829e30a610d59c5189197f4eb2b1b9512626ea84ea27c202368e187ff445b0"
+    },
+    {
+      "file": "systex-report-api.json",
+      "bytes": 21570,
+      "sha256": "1346299e1ac33f6cabdb14b3f135605efbe430cd2a6121c2be3b3bffc781ef1f"
+    },
+    {
+      "file": "esun-ir-index.html",
+      "bytes": 296108,
+      "sha256": "9e5754a8cd4dcd653b364cf1da9af235221447aa4027d0afeffce53ef8d9cf56"
+    },
+    {
+      "file": "zerone-2026H1-ir.pdf",
+      "bytes": 1236685,
+      "sha256": "5b4122e7fad02c434917c4abba6b30b471fc56ca099e090e1851eb86bf6676bf"
+    },
+    {
+      "file": "twse-balance.json",
+      "bytes": 893277,
+      "sha256": "5530e6cf72b4698017e4a27ce79cf83cb134a9128f3a87c136e3d39be75e84dd"
+    },
+    {
+      "file": "systex-linked-report.pdf",
+      "bytes": 1684112,
+      "sha256": "0ef3a3f40b5d2b7279aa1d8847e3b0a363a33c010c4588331425b0623da64802"
+    },
+    {
+      "file": "twse-financial-holding-income.json",
+      "bytes": 13539,
+      "sha256": "a3d713982231f78dd963bed68f5d512f0bfb85c10b144f2e8dc99f73640f3cd0"
+    },
+    {
+      "file": "twm-systex-tender.html",
+      "bytes": 58319,
+      "sha256": "f47992661a6213b7166501a9702c2c77a74b27092dd460b264c8210552a551af"
+    },
+    {
+      "file": "zerone-2026H1-ir.txt",
+      "bytes": 12515,
+      "sha256": "3a7af1f3400f22df57354780ece77f62ef47caa34ee7c1be8f85696afa425a76"
+    },
+    {
+      "file": "zerone-index.html",
+      "bytes": 66879,
+      "sha256": "12c5654348d935add060c2b3baeafc22fe2416143b978f5c1b2fe652546c8b45"
+    },
+    {
+      "file": "twse-income.json",
+      "bytes": 1416792,
+      "sha256": "196f9ac339375a0c093d2b97bce0c3fb733878e99115ca491ea83e1cabb008b8"
+    },
+    {
+      "file": "esun-2026H1-ir.pdf",
+      "bytes": 2054801,
+      "sha256": "bebc01376635617020d46c826c19f16383ce00674fc2345da8b2dd7aa04aec59"
+    },
+    {
+      "file": "azion-index.html",
+      "bytes": 32729,
+      "sha256": "303145e18f1e419837228f996742a8b205e687e4795e353e058f9fbfa73989e5"
+    },
+    {
+      "file": "systex-config.json",
+      "bytes": 91,
+      "sha256": "923df1bdead3e3bc1ed84dc800adf95b667ddadc42c2e3fdc8728fb40588ef5d"
+    },
+    {
+      "file": "kgi-august-profit.html",
+      "bytes": 78834,
+      "sha256": "3eafcc3ae32c269c7ecb99d7ae6633e576a24ac083c725d1214920cbde40e64a"
+    },
+    {
+      "file": "systex-index.html",
+      "bytes": 5464,
+      "sha256": "c5a6aa7414c247311d07d0b8959769dc50c6efe6ae7a9c52fb8bf762277a0ba1"
+    },
+    {
+      "file": "five-companies-official-extract.json",
+      "bytes": 10768,
+      "sha256": "a92a3bb42686bf1adcb5c8e4b0090a9433a769a6ea51e905e9a53fe479c586c9"
+    },
+    {
+      "file": "tpex-income.json",
+      "bytes": 1182017,
+      "sha256": "c4eadc4cba3fa3eebdb6c25ad888b012b489d922054c275ae398c294ebcad3a8"
+    },
+    {
+      "file": "esun-2026H1-ir.txt",
+      "bytes": 24116,
+      "sha256": "05c57b2ad8c06e7363c61ccaf321d47e1a87c567795505da40242a7a2b54460d"
+    },
+    {
+      "file": "twse-financial-holding-balance.json",
+      "bytes": 30998,
+      "sha256": "3e01dd59892d6ddc6be61b86d0f7a5541112366f7b3677a76f2d6093b398a06a"
+    },
+    {
+      "file": "esun-august-issuer-announcement-mirror.html",
+      "bytes": 64734,
+      "sha256": "63b030f159feb024ddcf3a1ddac22a09365e85d1b746030e468dcc632dbf93cc"
+    },
+    {
+      "file": "tpex-balance.json",
+      "bytes": 759708,
+      "sha256": "6734b1e18f3e560315770caaeb0686dd130219b3162923fd170095c7d8378298"
+    },
+    {
+      "file": "kgi-h1-results.html",
+      "bytes": 80201,
+      "sha256": "231a1c3e31da403b7d8dbe354f912ece532182068065df3fe7cb50e75d32377e"
+    }
+  ],
+  "acquisition_notes": [
+    "Systex site migration currentfinancial link wasQ1only; H1 figures instead retrieved directTWSEOpenAPI",
+    "Azion investor financial archive stopped2025; H1 figures instead retrieved directTPEXOpenAPI",
+    "TaiwanMobile .com.tw SSL mismatch; sameofficial page successfully retrieved .com",
+    "PDF text extracted; no PDF visual confirmation claimed"
+  ]
+}

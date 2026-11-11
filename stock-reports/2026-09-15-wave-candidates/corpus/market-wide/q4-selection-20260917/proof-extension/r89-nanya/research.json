@@ -1,0 +1,163 @@
+{
+  "schema": "nanya-research-gap/1",
+  "stock_id": "1303",
+  "as_of": "2026-09-20(Sun)",
+  "status": "FACT_BASE_COMPLETE_FORWARD_MODEL_NOT_ESTABLISHED",
+  "sources": [
+    {
+      "id": "financial",
+      "file": "2026h1.pdf",
+      "url": "https://www.npc.com.tw/npcfile/public/report/finreport/20260814172944001.pdf",
+      "site_upload_date": "2026-08-14(Fri)",
+      "sha256": "e6841a45e67c30712ae0d811db3943131f1768ecf3f08d07eb3c3a6d79641cf2",
+      "retrieved_at": "2026-09-20T05:57:02.289130+00:00"
+    },
+    {
+      "id": "presentation",
+      "file": "2026h1-presentation.pdf",
+      "url": "https://www.npc.com.tw/npcfile/public/report/premat/20260910134353986.pdf",
+      "site_upload_date": "2026-09-10(Thu)",
+      "sha256": "98ad1a7a6dfa6a89a33d1a757c9aa97358ce1cc3c13f0cae4cf94c5b43c8e0b6",
+      "retrieved_at": "2026-09-20T05:57:02.289526+00:00"
+    }
+  ],
+  "units": {
+    "financial": "TWD thousand",
+    "eps": "TWD per share"
+  },
+  "financials": {
+    "source": "financial PDF page 6 (printed page 5)",
+    "2026H1": {
+      "revenue": 152243276,
+      "operating_profit": 15099114,
+      "equity_method_income": 31206659,
+      "nonoperating_income": 31744935,
+      "pretax": 46844049,
+      "tax": 4619050,
+      "net_income": 42224999,
+      "parent_net": 41007916,
+      "noncontrolling": 1217083,
+      "eps": 5.17
+    },
+    "2026Q2": {
+      "revenue": 83646883,
+      "operating_profit": 11357281,
+      "equity_method_income": 19088131,
+      "nonoperating_income": 19406602,
+      "pretax": 30763883,
+      "tax": 3213702,
+      "net_income": 27550181,
+      "parent_net": 26753199,
+      "noncontrolling": 796982,
+      "eps": 3.37
+    }
+  },
+  "segments": {
+    "source": "financial PDF page 58 (printed page 56)",
+    "rows": [
+      {
+        "name": "塑膠製品",
+        "h1_external_revenue": 19323168,
+        "q2_external_revenue": 10200748,
+        "h1_reportable_segment_profit": 1920347,
+        "q2_reportable_segment_profit": 1017767
+      },
+      {
+        "name": "塑膠原料",
+        "h1_external_revenue": 25698792,
+        "q2_external_revenue": 14536313,
+        "h1_reportable_segment_profit": -1452066,
+        "q2_reportable_segment_profit": 313769
+      },
+      {
+        "name": "電子材料",
+        "h1_external_revenue": 80198173,
+        "q2_external_revenue": 43976075,
+        "h1_reportable_segment_profit": 13807340,
+        "q2_reportable_segment_profit": 8845676
+      },
+      {
+        "name": "纖維製品",
+        "h1_external_revenue": 24017754,
+        "q2_external_revenue": 13305612,
+        "h1_reportable_segment_profit": 474808,
+        "q2_reportable_segment_profit": 720024
+      },
+      {
+        "name": "其他部門",
+        "h1_external_revenue": 3005389,
+        "q2_external_revenue": 1628135,
+        "h1_reportable_segment_profit": 40083778,
+        "q2_reportable_segment_profit": 25935459
+      },
+      {
+        "name": "調整及銷除",
+        "h1_external_revenue": 0,
+        "q2_external_revenue": 0,
+        "h1_reportable_segment_profit": -7990158,
+        "q2_reportable_segment_profit": -6068812
+      }
+    ],
+    "profit_definition": "Segment profits reconcile to consolidated pretax, not operating profit; do not use as operating margins."
+  },
+  "associates": {
+    "source": "financial PDF page 68 (printed page 66)",
+    "nanya_technology": {
+      "holding_percent_at_20260630": 26.3,
+      "shares_thousand": 907304,
+      "h1_investee_profit": 76251524,
+      "h1_recognized_investment_income": 21271206,
+      "note": "Period-end holding percentage is not a substitute for period-weighted recognition; do not multiply 26.30% by H1 investee profit to overwrite disclosed investment income."
+    },
+    "formosa_petrochemical": {
+      "holding_percent": 23.11,
+      "h1_recognized_investment_income": 9517846
+    }
+  },
+  "derived": {
+    "electronic_revenue_share_h1_percent": 52.677645349670485,
+    "nonoperating_share_pretax_h1_percent": 67.7672739177606,
+    "nanya_tech_recognized_income_share_pretax_h1_percent": 45.40855552431003
+  },
+  "factors": {
+    "轉": {
+      "status": "已實現一部分",
+      "evidence": "電子材料 H1 營收占比 44.1% -> 52.7%；電子材料 Q1 -> Q2 營業利益率 13.1% -> 19.9%。",
+      "source": "presentation PDF pages 11-12"
+    },
+    "缺": {
+      "status": "公司揭露",
+      "evidence": "CCL 產能利用率九成以上，公司稱玻纖、銅箔、CCL、ABF 材料供應緊缺。",
+      "source": "presentation PDF page 11"
+    },
+    "漲": {
+      "status": "公司揭露",
+      "evidence": "Q2 電子材料提高售價與利用率；化工有成本、戰爭行情及庫存利益，不等於持續定價權。",
+      "source": "presentation PDF page 8"
+    },
+    "財": {
+      "status": "財報確認",
+      "evidence": "Q2 歸母 267.53 億、EPS 3.37；H1 410.08 億、EPS 5.17。",
+      "source": "financial PDF page 6"
+    }
+  },
+  "forward_window": {
+    "start": "2026-07-01(Wed)",
+    "end": "2027-06-30(Wed)",
+    "eps": null,
+    "pe": null,
+    "target_price": null,
+    "upside_percent": null,
+    "blockers": [
+      "各產品未來量價與營業利益率分拆；不能全年套Q2峰值。",
+      "南亞科四季獲利、期間持股變動及權益法調整。",
+      "台塑石化和其他投資的常態收益、庫存利益及一次性收益。",
+      "合併稅負、非控制權益、加權股數與匯率假設。",
+      "同窗口估值倍數證據與同日市場價格。",
+      "南亞科持股是一個獨立記憶體週期部位；須先建立南亞科同窗口獲利模型，再橋接南亞認列收益。"
+    ]
+  },
+  "selection_effect": "none",
+  "ranking_effect": "none",
+  "deck_effect": "none"
+}

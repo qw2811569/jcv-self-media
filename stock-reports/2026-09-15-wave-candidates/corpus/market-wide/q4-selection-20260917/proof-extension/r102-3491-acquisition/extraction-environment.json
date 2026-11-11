@@ -1,0 +1,6 @@
+{
+  "python": "3.9",
+  "pdf_extractor": "pypdf",
+  "pypdf_version": "6.14.2",
+  "note": "System Python used; no separate venv. PDF first page identifies Q1. MOPS HTML decoded big5 with stdlib HTMLParser."
+}

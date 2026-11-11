@@ -1,0 +1,49 @@
+{
+  "asOf": "2026-09-14（星期一）",
+  "input_freshness": {
+    "status": "PASS_FIXED_SNAPSHOT",
+    "note": "官方2026-09-14完整收盤，不是即時或9/20上課行情",
+    "checks": [
+      "2344: official/FinMind price and volume; thresholds and displayed upside",
+      "6274: official/FinMind price and volume; thresholds and displayed upside",
+      "6213: official/FinMind price and volume; thresholds and displayed upside",
+      "2472: official/FinMind price and volume; thresholds and displayed upside",
+      "2408: official/FinMind price and volume; thresholds and displayed upside",
+      "6442: official/FinMind price and volume; thresholds and displayed upside",
+      "3017: official/FinMind price and volume; thresholds and displayed upside",
+      "independent Decimal stress/PB/PS calculations",
+      "75 teaching + 20 breaks = 95 minutes"
+    ]
+  },
+  "formula_parity": {
+    "status": "PASS",
+    "rendered_lock_equal": true
+  },
+  "economic_assumptions": {
+    "status": "LIMITED_NOT_FULLY_QUALIFIED",
+    "qualified_count": 0,
+    "note": "目標原模型/期限/當前倍數/近期重估證據缺口保留；非預測準確率PASS"
+  },
+  "presentation": {
+    "status": "PASS_LOCAL",
+    "relative_links": 35,
+    "browser_checks": [
+      "default PE reproduces 2168.10 / 53.77%",
+      "unrounded input formula and negative return",
+      "historical model computed price not rounded target; edited price attribution",
+      "PB hypothetical and actual website input arithmetic",
+      "PS units, zero/blank shares rejected, reset",
+      "real website sales and share conversion example",
+      "negative and blank EPS refused",
+      "five cards, four stress scenarios",
+      "Q&A disclosure interaction",
+      "375px no page horizontal overflow",
+      "no browser script exceptions",
+      "rendered embedded data equals frozen lock"
+    ],
+    "note": "主責看過桌面及手機截圖；未驗持倉看板、未發佈"
+  },
+  "review_status": "See reviews.md for full normal-exit replies and issue closure",
+  "latest_research_and_native_delivery": "../evidence-closure/pipeline/verify_report.json",
+  "historical_scope_note": "本檔既有測試記錄保留其原驗證範圍；最新30股/9股研究與Version11原生讀回驗收見latest_research_and_native_delivery。"
+}

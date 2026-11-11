@@ -1,0 +1,229 @@
+{
+  "as_of": "2026-09-18(Fri)",
+  "scope": "六檔候選，非全市場券商共識",
+  "formula": "(外部目標價 / 同日收盤價 - 1) × 100",
+  "formal_q4_qualified_count": 0,
+  "rows": [
+    {
+      "code": "3491",
+      "name": "昇達科",
+      "close": 1565.0,
+      "broker": "高盛證券",
+      "target": 2557,
+      "news_date": "2026-09-14(Mon)",
+      "report_date": "2026-09-14(Mon)",
+      "earnings": "2026 EPS 18.5",
+      "url": "https://www.cmoney.tw/notes/note-detail.aspx?nid=1268157",
+      "target_horizon": "未明載",
+      "source": {
+        "file": "r93-external-target-refresh/3491/raw/cmoney-20260914.html",
+        "sha256": "3a223a2f68f3d3f8250f4712ee80cedef37175f147769cdfe5d3eec75dec1a28"
+      },
+      "price_source": {
+        "file": "r89-observer/raw/tpex-20260918.json",
+        "sha256": "0acbb776858e35770553e50daf2bd723ecae59bbb5a5bc0584f45b7c76ee75f5"
+      },
+      "gap_percent": 63.3866,
+      "external_gap_at_least_40": true,
+      "formal_q4_qualified": false,
+      "source_type": "新聞或平台轉述，非券商原始報告"
+    },
+    {
+      "code": "8046",
+      "name": "南電",
+      "close": 1100.0,
+      "broker": "美林證券",
+      "target": 1700.0,
+      "news_date": "2026-09-07(Mon)",
+      "report_date": "2026-09-07(Mon)",
+      "earnings": "2026E EPS 19.02元；2026年度營收約593.49億元",
+      "url": "https://www.cmoney.tw/notes/note-detail.aspx?nid=1263438",
+      "target_horizon": "未明載",
+      "source": {
+        "file": "r93-external-target-refresh/8046-cmoney-20260907.html",
+        "sha256": "b9918b0cdc6c4192870b8b3ba85a2d0f94e58d395d8ebe17bb7a5eff12136c1d"
+      },
+      "price_source": {
+        "file": "r93-external-target-refresh/twse-8046-202609.json",
+        "sha256": "e4454a876337f8afbd6c2ba4be2ff5e6882fd93c7e24878aac194d6d7cf27131"
+      },
+      "gap_percent": 54.5455,
+      "external_gap_at_least_40": true,
+      "formal_q4_qualified": false,
+      "source_type": "新聞或平台轉述，非券商原始報告"
+    },
+    {
+      "code": "1519",
+      "name": "華城",
+      "close": 721.0,
+      "broker": "富邦證券",
+      "target": 919,
+      "news_date": "2026-08-20(Thu)",
+      "report_date": "2026-08-11(Tue)",
+      "earnings": "2026 EPS 16.96",
+      "url": "https://cmnews.com.tw/article/liangwenqian-49f19cae-9c98-11f1-af76-858324ce0a19",
+      "target_horizon": "未明載",
+      "source": {
+        "file": "r93-external-target-refresh/1519/raw/cmnews-202608-targets.html",
+        "sha256": "fa82b9f8d7a442bf17a2e4579bf6f98471d32c3a0c99e6299e10829d9d68b273"
+      },
+      "price_source": {
+        "file": "r89-observer/raw/twse-20260918.json",
+        "sha256": "c983f0b81d790ad8f20bf83ce83986d3dd85b9eee3d9ad4dc4b6c6241d48dcd0"
+      },
+      "gap_percent": 27.4619,
+      "external_gap_at_least_40": false,
+      "formal_q4_qualified": false,
+      "source_type": "新聞或平台轉述，非券商原始報告"
+    },
+    {
+      "code": "6782",
+      "name": "視陽",
+      "close": 240.0,
+      "broker": "永豐投顧",
+      "target": 296.0,
+      "news_date": "2026-08-24(Mon)",
+      "report_date": null,
+      "earnings": "2026E/2027E EPS 18.78/23.68元；以2027E EPS、12.5倍本益比",
+      "url": "https://finance.ftvnews.com.tw/news/detail/2026824W0499",
+      "target_horizon": "未明載",
+      "source": {
+        "file": "r93-external-target-refresh/6782-ftv-20260824.html",
+        "sha256": "c2bd0a13ba475067c86313a632eb0318e37de9830aeadc52b57ea1db3e375df0"
+      },
+      "price_source": {
+        "file": "r93-external-target-refresh/twse-6782-202609.json",
+        "sha256": "a248f68ed210ee375794cb12d9f814f40b052619056eff162882ed700f59d12e"
+      },
+      "gap_percent": 23.3333,
+      "external_gap_at_least_40": false,
+      "formal_q4_qualified": false,
+      "source_type": "新聞或平台轉述，非券商原始報告"
+    },
+    {
+      "code": "3037",
+      "name": "欣興",
+      "close": 981.0,
+      "broker": "國泰證券",
+      "target": 1200,
+      "news_date": "2026-09-17(Thu)",
+      "report_date": "2026-09-17(Thu)",
+      "earnings": "2026 EPS 22.99",
+      "url": "https://www.cmoney.tw/notes/note-detail.aspx?nid=1270467",
+      "target_horizon": "未明載",
+      "source": {
+        "file": "r93-external-target-refresh/3037/raw/cmoney-20260917.html",
+        "sha256": "68f5ce7fbdb05fed8c283274cc6af067c785dbde3041b300f54c92b98368ddfd"
+      },
+      "price_source": {
+        "file": "r89-observer/raw/twse-20260918.json",
+        "sha256": "c983f0b81d790ad8f20bf83ce83986d3dd85b9eee3d9ad4dc4b6c6241d48dcd0"
+      },
+      "gap_percent": 22.3242,
+      "external_gap_at_least_40": false,
+      "formal_q4_qualified": false,
+      "source_type": "新聞或平台轉述，非券商原始報告"
+    },
+    {
+      "code": "3189",
+      "name": "景碩",
+      "close": 832.0,
+      "broker": "玉山投顧",
+      "target": 950.0,
+      "news_date": "2026-09-14(Mon)",
+      "report_date": null,
+      "earnings": "2026E/2027E EPS 9.22/26.96元；以2027E EPS、35倍本益比",
+      "url": "https://tw.stock.yahoo.com/news/abf%E4%B8%8D%E6%AD%BB%E9%B3%A5-%E6%AC%A3%E8%88%88-%E5%8D%97%E9%9B%BB-%E6%99%AF%E7%A2%A9-%E8%A2%AB%E7%A0%8D3%E5%88%80%E4%BB%8D%E4%BE%9B%E4%B8%8D%E6%87%89%E6%B1%82-023639604.html",
+      "target_horizon": "未明載",
+      "source": {
+        "file": "r93-external-target-refresh/3189-yahoo-20260914.html",
+        "sha256": "d305b8fc71e947b4c4f813cd18a8d2fc9325a582fb316db17d2865ab28425cea"
+      },
+      "price_source": {
+        "file": "r93-external-target-refresh/twse-3189-202609.json",
+        "sha256": "bcc826ce3ab3cf18c238f71fa523cc53fa06a15df529ff1e75ea2c37d552ba50"
+      },
+      "gap_percent": 14.1827,
+      "external_gap_at_least_40": false,
+      "formal_q4_qualified": false,
+      "source_type": "新聞或平台轉述，非券商原始報告"
+    },
+    {
+      "code": "3189",
+      "name": "景碩",
+      "close": 832.0,
+      "broker": "統一投顧",
+      "target": 900.0,
+      "news_date": "2026-09-14(Mon)",
+      "report_date": null,
+      "earnings": "2026E/2027E EPS 11.46/30.11元；以2027E展望，文中稱長線目標",
+      "url": "https://tw.stock.yahoo.com/news/abf%E4%B8%8D%E6%AD%BB%E9%B3%A5-%E6%AC%A3%E8%88%88-%E5%8D%97%E9%9B%BB-%E6%99%AF%E7%A2%A9-%E8%A2%AB%E7%A0%8D3%E5%88%80%E4%BB%8D%E4%BE%9B%E4%B8%8D%E6%87%89%E6%B1%82-023639604.html",
+      "target_horizon": "長線，未列日期",
+      "source": {
+        "file": "r93-external-target-refresh/3189-yahoo-20260914.html",
+        "sha256": "d305b8fc71e947b4c4f813cd18a8d2fc9325a582fb316db17d2865ab28425cea"
+      },
+      "price_source": {
+        "file": "r93-external-target-refresh/twse-3189-202609.json",
+        "sha256": "bcc826ce3ab3cf18c238f71fa523cc53fa06a15df529ff1e75ea2c37d552ba50"
+      },
+      "gap_percent": 8.1731,
+      "external_gap_at_least_40": false,
+      "formal_q4_qualified": false,
+      "source_type": "新聞或平台轉述，非券商原始報告"
+    },
+    {
+      "code": "1519",
+      "name": "華城",
+      "close": 721.0,
+      "broker": "摩根士丹利證券",
+      "target": 736.36,
+      "news_date": "2026-08-20(Thu)",
+      "report_date": "2026-08-10(Mon)",
+      "earnings": "2026 EPS 16.39",
+      "url": "https://cmnews.com.tw/article/liangwenqian-49f19cae-9c98-11f1-af76-858324ce0a19",
+      "target_horizon": "未明載",
+      "source": {
+        "file": "r93-external-target-refresh/1519/raw/cmnews-202608-targets.html",
+        "sha256": "fa82b9f8d7a442bf17a2e4579bf6f98471d32c3a0c99e6299e10829d9d68b273"
+      },
+      "price_source": {
+        "file": "r89-observer/raw/twse-20260918.json",
+        "sha256": "c983f0b81d790ad8f20bf83ce83986d3dd85b9eee3d9ad4dc4b6c6241d48dcd0"
+      },
+      "gap_percent": 2.1304,
+      "external_gap_at_least_40": false,
+      "formal_q4_qualified": false,
+      "source_type": "新聞或平台轉述，非券商原始報告"
+    }
+  ],
+  "related_news_context": [
+    {
+      "code": "3491",
+      "source_date": "2026-09-14(Mon)",
+      "source_url": "https://www.ctee.com.tw/news/20260914700739-430201",
+      "source_file": "valuation-followup/raw/3491-ctee-20260914-gs-2557.html",
+      "sha256": "82b935a63fa7e334945010ec2228b2bb86c4625f28602e81cba4050b479d0d1d",
+      "source_identity": "時報記者王逸芯報導；原文稱美系外資，沒有具名高盛",
+      "target_price": 2557,
+      "previous_target": 2513,
+      "target_horizon_months": 12,
+      "reported_valuation_basis": {
+        "earnings_year": 2027,
+        "approx_pe": 61,
+        "reported_historical_mean_plus_one_sd_pe": 42
+      },
+      "operating_forecasts": {
+        "sep_to_dec_monthly_growth_percent_range": [
+          17,
+          19
+        ],
+        "q3_revenue_yoy_percent": 91,
+        "q4_revenue_yoy_percent": 90
+      },
+      "interpretation": "報導提供第四季營運預期與12個月估值口徑；不是三個月達價承諾。與CMoney同日同目標價，不能僅憑數字相同就確證券商身份相同。",
+      "adoption": "APPROVED_FOR_OBSERVER_NEWS_CONTEXT",
+      "publication_status": "NOT_YET_PUBLISHED"
+    }
+  ]
+}

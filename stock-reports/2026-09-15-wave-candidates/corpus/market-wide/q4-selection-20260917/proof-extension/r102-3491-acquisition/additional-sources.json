@@ -1,0 +1,20 @@
+[
+  {
+    "file": "tpex-cb-issuance.html",
+    "url": "https://www.tpex.org.tw/storage/eb_data/11506/11500036011.html",
+    "sha256": "c11f4fc2d317470576b08234ebaec40987d5509a359c100ec084afaf0750963f",
+    "retrieved_at": "2026-09-20T16:09:13.155773+00:00"
+  },
+  {
+    "file": "cb-underwriting.pdf",
+    "url": "https://www.fbs.com.tw/wcm/new_web/trade/trade_20260525_690866/20260525.pdf",
+    "sha256": "2554656fa8b756a72f78080b950f467a2c14ff98fb28a4180a1b3c06e610097d",
+    "retrieved_at": "2026-09-20T16:09:13.380790+00:00"
+  },
+  {
+    "file": "cb-adjustment-relay.html",
+    "url": "https://news.cnyes.com/news/print/6532609",
+    "sha256": "856dd8955df164fd3759f8e45113b6bce16334d6805fe86c621203d836a81533",
+    "retrieved_at": "2026-09-20T16:09:13.398856+00:00"
+  }
+]

@@ -1,0 +1,13 @@
+{
+  "checks": [
+    "bear: income bridge, shares, EPS, valuation sum PASS",
+    "base: income bridge, shares, EPS, valuation sum PASS",
+    "bull: income bridge, shares, EPS, valuation sum PASS",
+    "joint_adverse: income bridge, shares, EPS, valuation sum PASS"
+  ],
+  "actual_H1_from_official": true,
+  "forecast_not_company_guidance": true,
+  "price_date": "2026-09-15(Tue)",
+  "earnings_window": "2026H2–2027H1",
+  "no_probability_or_qualified_recommendation_claim": true
+}
