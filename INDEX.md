@@ -1,7 +1,8 @@
-# 韭菜之聲 · 自媒體內容總入口（self-media）
+# 韭菜之聲 · 研究與歷史自媒體內容入口
 
-> 🔒 **只進 private repo `qw2811569/jcv-self-media`，不進持倉看板 repo／VM。** 本 repo 收奎叔自媒體的內容、內容規範與研究 gate；找自媒體任何東西，先看這份。
-> 最後更新：2026-08-10（星期一）
+> **研究從 [RESEARCH.md](RESEARCH.md) 開始。** `qw2811569/jcv-self-media` 是個股／族群研究的唯一正本，新研究沿用 [PLAYBOOK](research/PLAYBOOK.md) 與既有驗證器。
+> `podcast/`、`lecture/` 是搬到 P3／P4 前的歷史內容，停止更新；新節目與課程分別在 `jcv-podcast`、`jcv-courses` 維護。下方自媒體製作規範與路徑保留供歷史追溯，現行研究與引用邊界以 [RESEARCH.md](RESEARCH.md) 為準。本次只寫說明，不搬、不刪資料。
+> 最後更新：2026-11-12（星期四）
 
 ## git/VM 三層邊界（鐵則）
 
@@ -15,7 +16,7 @@
 
 | track                     | 入口 / 規範                                                        | trigger                                      | 產出                                                            |
 | ------------------------- | ------------------------------------------------------------------ | -------------------------------------------- | --------------------------------------------------------------- |
-| **Podcast / 圖卡**        | [`podcast/INDEX.md`](podcast/INDEX.md)                              | 「做這集圖卡 / 做最新一集 podcast」          | 逐字稿、個股解析/對帳單/族群榜圖卡、預測→開獎 ledger            |
+| **歷史 Podcast / 圖卡（停止更新）** | [`podcast/INDEX.md`](podcast/INDEX.md)                     | 僅供追溯；新製作改到 P3 `jcv-podcast`      | 舊逐字稿、圖卡與 ledger                                       |
 | **產業／個股完整研究**    | [`research/PLAYBOOK.md`](research/PLAYBOOK.md)                      | 「完整了解 X / 分析 XX 族群或個股 / 深度研究 X」 | `stock-reports/<report-id>/corpus/`＋可稽核 gate evidence        |
 | **個股深度報告**          | `stock-reports/report-workflow-system.md`                           | 「做一份個股深度報告 / 做成神達那種報告」    | 多頁 PDF/JPG → Notion DB「韭菜之聲·個股深度報告」               |
 | 未來 track                | 另定 `<track>/INDEX.md`                                             | 先定 trigger/folder/archive                   | —                                                               |
