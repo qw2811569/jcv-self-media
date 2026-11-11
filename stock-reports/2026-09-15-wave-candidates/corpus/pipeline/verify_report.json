@@ -6,7 +6,7 @@
   "historical_result_rerun": false,
   "provenance": {
     "validator_inputs": {
-      "stock-reports/2026-09-15-wave-candidates/corpus/admission/source-files.json": "53353394c22911b522426825d0c1924bfec6ea1223d78b4eae8f4ed59cda8960",
+      "stock-reports/2026-09-15-wave-candidates/corpus/admission/source-files.json": "73f7da89792e6b1c3f7ab3366385d4f729a276a95ecd1856c05c5214a041037a",
       "stock-reports/2026-09-15-wave-candidates/corpus/admission/archive.py": "7e5248e2ddd15bf82f51eb3c0c16c64b82de5f59d24ea5f3295db4c4edb65637",
       "stock-reports/2026-09-15-wave-candidates/corpus/pipeline/sources.jsonl": "d4a91aa7470a0e6ec5886f67c90ba7db225031a700e49c0cc1bb623805403c37",
       "stock-reports/2026-09-15-wave-candidates/corpus/pipeline/sources.md": "4d2418e853f046bb4d1f45264d87151cf06c4b2b752aa4881c175d195329f5f5",

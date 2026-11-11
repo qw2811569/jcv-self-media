@@ -3576,7 +3576,7 @@
     },
     {
       "path": "corpus/market-wide/q4-selection-20260917/proof-extension/1560/20260914-forecast.html",
-      "category": "output",
+      "category": "raw",
       "source_blob": "2758fbce7f83d5003a0bea22f755ede4f9767044",
       "source_bytes": 266543,
       "source_sha256": "6e07f1478a8d7cbaa526024cab380ca4ae40a99a06ce153e2729d62e37964743",
@@ -3630,7 +3630,7 @@
     },
     {
       "path": "corpus/market-wide/q4-selection-20260917/proof-extension/2345/20260506-times.html",
-      "category": "output",
+      "category": "raw",
       "source_blob": "3c68ed170f22d4ac27e67e6b7528ac75b38119f5",
       "source_bytes": 169103,
       "source_sha256": "75d4e45026cd7ac6c9de35a6c1d6f836d5a19fe6bd8f6f9c422ce494b50699c2",
@@ -3639,7 +3639,7 @@
     },
     {
       "path": "corpus/market-wide/q4-selection-20260917/proof-extension/2345/20260508-daiwa.html",
-      "category": "output",
+      "category": "raw",
       "source_blob": "7302660723f108670e088082294ec819b626cf55",
       "source_bytes": 272678,
       "source_sha256": "44a483f9d00051aafaee0b210b5f406e6ebc272d966951f6558ed252ffa1e24f",
@@ -3648,7 +3648,7 @@
     },
     {
       "path": "corpus/market-wide/q4-selection-20260917/proof-extension/2345/20260611-cna.html",
-      "category": "output",
+      "category": "raw",
       "source_blob": "cb1f9c7c780bb77c04466c93e6696ee49f3ed868",
       "source_bytes": 117186,
       "source_sha256": "a9cba5fb5a1ed497982894e75d6e1718fcb816fb694ba31f916aa4063ed05450",
@@ -3657,7 +3657,7 @@
     },
     {
       "path": "corpus/market-wide/q4-selection-20260917/proof-extension/2345/20260806-q2-news.html",
-      "category": "output",
+      "category": "raw",
       "source_blob": "22066efa6837e7020b0d01e0d836e719b27974b9",
       "source_bytes": 137656,
       "source_sha256": "51a049ec5bb90119b446c61df33d2925d8e209f4663441fdd874cb1cd398ac81",
@@ -3666,7 +3666,7 @@
     },
     {
       "path": "corpus/market-wide/q4-selection-20260917/proof-extension/2345/20260911-factset.html",
-      "category": "output",
+      "category": "raw",
       "source_blob": "4303418ad55eef2dc03535b58206e6b7c6974525",
       "source_bytes": 202205,
       "source_sha256": "1f2820a2e745eb5a64d538d22fa403ab3716793b412c04d54f3d7fa22d8b2a5a",
@@ -3937,7 +3937,7 @@
     },
     {
       "path": "corpus/market-wide/q4-selection-20260917/proof-extension/6781/20260904-cnyes.html",
-      "category": "output",
+      "category": "raw",
       "source_blob": "aac59c3c57e6ff1be55c887e665f94a102247bd7",
       "source_bytes": 329936,
       "source_sha256": "db77850a8569d46908b9fec1f6e70504b8b5b21bfc3dee7af53541b2fbe66284",
@@ -3950,7 +3950,7 @@
     },
     {
       "path": "corpus/market-wide/q4-selection-20260917/proof-extension/6781/20260910-bbu.html",
-      "category": "output",
+      "category": "raw",
       "source_blob": "de44756de4e6e61b80ac0cbdb56e9c3b6bd0cb53",
       "source_bytes": 108325,
       "source_sha256": "74b9234ba699bcf97143fb28b5dad14a1fd79827586acc9f30093eab491e199f",
@@ -4004,7 +4004,7 @@
     },
     {
       "path": "corpus/market-wide/q4-selection-20260917/proof-extension/6781/historical-pe.html",
-      "category": "output",
+      "category": "raw",
       "source_blob": "4a286ac0688e232f6f977aacebe1a09445a46f5b",
       "source_bytes": 51232,
       "source_sha256": "25c50694972cf5b0d0d723750ed2d26234c2908b97a24df218214c45fdda9553",
@@ -4794,7 +4794,7 @@
     },
     {
       "path": "corpus/market-wide/q4-selection-20260917/proof-extension/r102-3491-acquisition/cb-adjustment-relay.html",
-      "category": "output",
+      "category": "raw",
       "source_blob": "355e202c800f87599fef1aa17c4d96024c6977d1",
       "source_bytes": 32347,
       "source_sha256": "856dd8955df164fd3759f8e45113b6bce16334d6805fe86c621203d836a81533",
@@ -4883,7 +4883,7 @@
     },
     {
       "path": "corpus/market-wide/q4-selection-20260917/proof-extension/r102-3491-acquisition/mops-q2-live.html",
-      "category": "output",
+      "category": "raw",
       "source_blob": "d8cdfde6f31df7119e44e821bc77c3a7c9b869c3",
       "source_bytes": 668845,
       "source_sha256": "c2c5b8531435447ef30a62a24fafd1825a2083daf330488749e102327409757b",
@@ -5147,7 +5147,7 @@
     },
     {
       "path": "corpus/market-wide/q4-selection-20260917/proof-extension/r105-nanya-forward-window/4gtv-20260916.html",
-      "category": "output",
+      "category": "raw",
       "source_blob": "afa809c6e0467b0d2bff65be25e9f6c2ad17683a",
       "source_bytes": 54327,
       "source_sha256": "95887e82324e86cebf40432f326c11eeb01d2c46ded50d2567a3ec633ef9cf08",
@@ -5254,7 +5254,7 @@
     },
     {
       "path": "corpus/market-wide/q4-selection-20260917/proof-extension/r105-nanya-forward-window/nstock-20260917.html",
-      "category": "output",
+      "category": "raw",
       "source_blob": "06461581c672ea411810f747239f3f70e97c5b40",
       "source_bytes": 166412,
       "source_sha256": "b2c34fdc1ad90f6b4f1575f737f3a4d74c5d6af9ac973bc0c5e56b15a002434a",
@@ -5336,7 +5336,7 @@
     },
     {
       "path": "corpus/market-wide/q4-selection-20260917/proof-extension/r105-nanya-forward-window/ustv-20260903.html",
-      "category": "output",
+      "category": "raw",
       "source_blob": "f23bae6e9d330b1ab5dea54c47dabc94944d3dcd",
       "source_bytes": 1796875,
       "source_sha256": "e92c64e09345b008114318f6bfed6327f58de9de4b31304844e429e4d11f3ff6",
@@ -5424,7 +5424,7 @@
     },
     {
       "path": "corpus/market-wide/q4-selection-20260917/proof-extension/r107-umt-target-comparison/cna-20260806.html",
-      "category": "output",
+      "category": "raw",
       "source_blob": "ded2f7c0a923fbe0d53db30bda86eaef13a480db",
       "source_bytes": 119912,
       "source_sha256": "16b8a0427c2bc31c6dfc42fed6aa53f8c417b6fc91f22c7c9bcfb4cdd2d28c24",
@@ -5457,7 +5457,7 @@
     },
     {
       "path": "corpus/market-wide/q4-selection-20260917/proof-extension/r107-umt-target-comparison/ctimes-20260914.html",
-      "category": "output",
+      "category": "raw",
       "source_blob": "ba93f85f318827e468f33364f8a5a870b622a8dd",
       "source_bytes": 57777,
       "source_sha256": "5a767a467b7597f04152a10d210d582fbe35987248b2bb56837f167fc91dfc52",
@@ -5490,7 +5490,7 @@
     },
     {
       "path": "corpus/market-wide/q4-selection-20260917/proof-extension/r107-umt-target-comparison/mirror-20260809.html",
-      "category": "output",
+      "category": "raw",
       "source_blob": "4a758adace8f60bc250766f5bd47ab03c51a3e4f",
       "source_bytes": 162478,
       "source_sha256": "8bf57f6a762c1db6185e68a0b9ae6bb3a2dfe57222fce34e3bc270a83512302e",
@@ -5700,7 +5700,7 @@
     },
     {
       "path": "corpus/market-wide/q4-selection-20260917/proof-extension/r108-ase-price-sensitivity/mirror-20260911.html",
-      "category": "output",
+      "category": "raw",
       "source_blob": "9ba8d67953701f5a838d4f60f7b6ff77c777ddbc",
       "source_bytes": 161885,
       "source_sha256": "8351a4a1436dd8509199aef8c9402cef4f1c0143ced1d20c5b30981847a6115c",
@@ -6789,7 +6789,7 @@
     },
     {
       "path": "corpus/market-wide/q4-selection-20260917/proof-extension/r90-abf/3037-q2-consolidated.html",
-      "category": "output",
+      "category": "raw",
       "source_blob": "757cbf3f12fec568ba0b7a06ffec355574a2ba71",
       "source_bytes": 1075196,
       "source_sha256": "b1667c9306cdb3307bad5f9fd178d90515f014a687181b2123b3987f431a3693",
@@ -7260,7 +7260,7 @@
     },
     {
       "path": "corpus/market-wide/q4-selection-20260917/proof-extension/r90-q4-audit/group-a/2330-2026q2-mops.html",
-      "category": "output",
+      "category": "raw",
       "source_blob": "35540ff8ebe67d66c591c8e69f6c3f56bc4ed3d8",
       "source_bytes": 746575,
       "source_sha256": "0a4924d8260707efc363b14bae7ff94d8d98fcae6b32431b18caaa69c0d632ab",
@@ -7323,7 +7323,7 @@
     },
     {
       "path": "corpus/market-wide/q4-selection-20260917/proof-extension/r90-q4-audit/group-a/2344-2026q2-mops.html",
-      "category": "output",
+      "category": "raw",
       "source_blob": "8112f9d4ebef0071e2569f59ef2c0a754c032e6d",
       "source_bytes": 779010,
       "source_sha256": "d750a866388d3995e9f9b024c21ae875999f9a845fc8e8605cc3fa8ec14c790c",
@@ -7332,7 +7332,7 @@
     },
     {
       "path": "corpus/market-wide/q4-selection-20260917/proof-extension/r90-q4-audit/group-a/2344-infineon-acquisition.html",
-      "category": "output",
+      "category": "raw",
       "source_blob": "709bda8258a8ea8b24aa778307c0f6e6abc15327",
       "source_bytes": 49305,
       "source_sha256": "d7c732c693dc14cca74c18b768106668379cc22a405dc9de9cb0d5721589908b",
@@ -7362,7 +7362,7 @@
     },
     {
       "path": "corpus/market-wide/q4-selection-20260917/proof-extension/r90-q4-audit/group-a/3661-2026q2-mops.html",
-      "category": "output",
+      "category": "raw",
       "source_blob": "b096d167860b1a61f3083ba28c70e4caf3b2b9ff",
       "source_bytes": 597752,
       "source_sha256": "51b46d93cfc01b75237068b494e73440138cbdc58e324bc8ca486b4060bfaa0d",
@@ -7371,7 +7371,7 @@
     },
     {
       "path": "corpus/market-wide/q4-selection-20260917/proof-extension/r90-q4-audit/group-a/6781-2026q2-mops.html",
-      "category": "output",
+      "category": "raw",
       "source_blob": "f36f7002e20996d97918b8e88cc1208a51f55318",
       "source_bytes": 570856,
       "source_sha256": "ad7d31de52825ec2daa68ec4a7e8de6c33ca675298d71389cc42021748097dbd",
@@ -7857,7 +7857,7 @@
     },
     {
       "path": "corpus/market-wide/q4-selection-20260917/proof-extension/r91-q4-audit/group-a/3017-2026q2-mops.html",
-      "category": "output",
+      "category": "raw",
       "source_blob": "b190ef051ea8f9c0841bd047f7291b0fb90f48c9",
       "source_bytes": 815346,
       "source_sha256": "d85e06e1312417c7ae8839515c87275a193b543502aae9978af8296482debec7",
@@ -7866,7 +7866,7 @@
     },
     {
       "path": "corpus/market-wide/q4-selection-20260917/proof-extension/r91-q4-audit/group-a/3017-secondary-cnyes.html",
-      "category": "output",
+      "category": "raw",
       "source_blob": "ef81dd104e98f80086d245b7d2a0c353cc2a0ec0",
       "source_bytes": 200923,
       "source_sha256": "db11a9d6c09944af73bedc408ed084d5ef0903f164c00dcf4f24644437eea529",
@@ -7892,7 +7892,7 @@
     },
     {
       "path": "corpus/market-wide/q4-selection-20260917/proof-extension/r91-q4-audit/group-a/6213-2026q2-mops.html",
-      "category": "output",
+      "category": "raw",
       "source_blob": "6db36186a50b2e0712cd1cff77f84e4b5092815e",
       "source_bytes": 599383,
       "source_sha256": "c42d27c97dc98c1893cd34f021b7925b2775605e76ab7908e46fa037ab85cdc6",
@@ -7937,7 +7937,7 @@
     },
     {
       "path": "corpus/market-wide/q4-selection-20260917/proof-extension/r91-q4-audit/group-a/6213-secondary-udn.html",
-      "category": "output",
+      "category": "raw",
       "source_blob": "ae72f279707f0312406e2395ba2fe6671ee6e568",
       "source_bytes": 274186,
       "source_sha256": "066f5e26eebb7b8d8e7b068d11028a73fa90303bdfe31ec4eb802c8b170c3e30",
@@ -8595,7 +8595,7 @@
     },
     {
       "path": "corpus/market-wide/q4-selection-20260917/proof-extension/r92-nanya-forward/1303-monthly-revenue.html",
-      "category": "output",
+      "category": "raw",
       "source_blob": "93db66012eab5454c3319db3dfd29696568a4808",
       "source_bytes": 56658,
       "source_sha256": "112a0a0aff96dbde4fd81244a3f3e835c93834ca269dc4185436f025b0f4c8e8",
@@ -9306,7 +9306,7 @@
     },
     {
       "path": "corpus/market-wide/q4-selection-20260917/proof-extension/r93-external-target-refresh/3189-yahoo-20260914.html",
-      "category": "output",
+      "category": "raw",
       "source_blob": "b7ebd19a3f03584b389266a72f907585a5cb3993",
       "source_bytes": 458963,
       "source_sha256": "d305b8fc71e947b4c4f813cd18a8d2fc9325a582fb316db17d2865ab28425cea",
@@ -9352,7 +9352,7 @@
     },
     {
       "path": "corpus/market-wide/q4-selection-20260917/proof-extension/r93-external-target-refresh/6782-ftv-20260824.html",
-      "category": "output",
+      "category": "raw",
       "source_blob": "0d6701f53a83011b7b2bbdfc71094f02997a4707",
       "source_bytes": 158258,
       "source_sha256": "c2bd0a13ba475067c86313a632eb0318e37de9830aeadc52b57ea1db3e375df0",
@@ -9373,7 +9373,7 @@
     },
     {
       "path": "corpus/market-wide/q4-selection-20260917/proof-extension/r93-external-target-refresh/8046-cmoney-20260907.html",
-      "category": "output",
+      "category": "raw",
       "source_blob": "679dbf16eca73f138e9a00f065e4abc4fdc188bf",
       "source_bytes": 166323,
       "source_sha256": "a94cddaac144ce20c9341e132f1d36253ad664d166d70197ab3845af52cdb0a4",
@@ -10861,7 +10861,7 @@
     },
     {
       "path": "corpus/market-wide/q4-selection-20260917/proof-extension/r98-huacheng-primary/direct-download-response.html",
-      "category": "output",
+      "category": "raw",
       "source_blob": "749b6f2d60643baf7018fbf303ba2eb45d589e6e",
       "source_bytes": 212,
       "source_sha256": "d02032286070b4dd9d8fbd985a7bdca8af8edf52b89ff177db3bfcb2c8a9c43d",
@@ -10879,7 +10879,7 @@
     },
     {
       "path": "corpus/market-wide/q4-selection-20260917/proof-extension/r98-huacheng-primary/financial-index.html",
-      "category": "output",
+      "category": "raw",
       "source_blob": "749b6f2d60643baf7018fbf303ba2eb45d589e6e",
       "source_bytes": 212,
       "source_sha256": "d02032286070b4dd9d8fbd985a7bdca8af8edf52b89ff177db3bfcb2c8a9c43d",
@@ -18748,8 +18748,9 @@
       "action": "keep",
       "reason": "small-report",
       "admitted_path": "exports/valuation-lab.html",
-      "admitted_bytes": 24842,
-      "admitted_sha256": "3076637bbe0a8bae4e6cc8f0bb589bf3877f911286274c32ce8fec3d9fdec8f4"
+      "admitted_bytes": 24854,
+      "admitted_sha256": "4203b1698d0bb8ae1af15a9b24abc63f05fd394a86b544bfedb63fba427b9823",
+      "admission_note": "One visible date label gained its weekday; source bytes remain recoverable from the pinned backup."
     },
     {
       "path": "exports/valuation-lab.template.html",
@@ -18760,8 +18761,9 @@
       "action": "keep",
       "reason": "required-program",
       "admitted_path": "exports/valuation-lab.template.html",
-      "admitted_bytes": 12540,
-      "admitted_sha256": "fffd245f6ab7101e0de1c358492bb6fafb9c174a8cbfaaa77e5ad5e5429b7c5c"
+      "admitted_bytes": 12552,
+      "admitted_sha256": "e2b7de49a26bd442a39f95859b28312ee6e33dcebe1b95534c0b0a98b6968ec5",
+      "admission_note": "One visible date label gained its weekday; source bytes remain recoverable from the pinned backup."
     },
     {
       "path": "exports/verify-delivery.py",

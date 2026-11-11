@@ -19,6 +19,7 @@
 |恢復後執行 `pipeline/build-market.py --root <恢復的 market-wide> --output <該目錄>/rebuilt`|exit 0；1,975 檔、60 組|使用固定輸入重算歷史全市場描述統計|
 |`pipeline/verify-market.py --root <同上> --derived <同上>/rebuilt --receipt .tmp/rs1/market-verification.json`|PASS，144,122 checks、failure_count 0|既有獨立 Decimal 算式及來源驗證，`economic_assumptions_verified: false`|
 |本機瀏覽器開啟 `exports/valuation-lab.html`|桌面 1280×800、手機 390×844；輸入與重設正常，無整頁橫向溢出|本輪有限的報告呈現與互動抽查；預設 72.27×30＝2,168.10，修改 EPS 為 80 時顯示 2,400.00|
+|瀏覽器擷取互動報告的 rendered text，再跑 `validate_ledger.py --dates`|原頁首日期少星期而 FAIL；報告及模板補齊後重跑 PASS|實際畫面日期格式，另與 Markdown 檢查分列；不變更研究數字|
 
 實際指令輸出、截圖、來源比較與提交前秘密掃描／容量檢查放在本任務的 Proof artifact；這些暫存證據不進 Git。
 
